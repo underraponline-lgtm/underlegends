@@ -3257,7 +3257,8 @@ def anuncio_de_llave(g, anuncios=None, tomados=()):
     ⚠️ LA HORA NOMBRA PERO NO RESPALDA a quien nunca publicó una llave: eso lo
     decide `llave_de_broma()`, que pide además la misma cuenta.
 
-    🔴 UN AFICHE SIN HORA NO ES CANDIDATO (auditoría de los lectores, 19/11/2026).
+    🔴 UN AFICHE SIN HORA NO ES CANDIDATO SI SU CUENTA ANUNCIÓ OTRO CON HORA (auditoría de los lectores, 19/11/2026;
+    achicada en la revisión del frente del 20/11, ver el filtro de abajo).
     El #651 de DDF (15/11) se cargó «(sin titulo)» porque a esa hora había dos:
     RED BULL INTERNACIONAL («18:00🇨🇱») y el afiche «321 BATALA», que no dice la
     hora —sólo «DOMINGO 15 DE NOVIEMBRE»— y entraba por la de publicación. Los dos
@@ -3289,12 +3290,21 @@ def anuncio_de_llave(g, anuncios=None, tomados=()):
         if str(a.get('msg_id') or '') in tomados:
             continue
         mo = CU.momento(a)
-        if mo is None and a.get('de_imagen'):
-            continue
         ti = _ms_de(mo or a.get('cuando'))
         if ti is None or not ti - ANTES_MS <= t0 <= ti + DESPUES_MS:
             continue
-        cands.append((abs(t0 - ti), a))
+        cands.append((abs(t0 - ti), a, mo is None and bool(a.get('de_imagen'))))
+    # 🖼️ EL AFICHE SIN HORA SALE SÓLO SI SU MISMA CUENTA ANUNCIÓ OTRO CON HORA EN LA VENTANA (revisión del frente,
+    # 20/11/2026). Sacarlo siempre era más ancho de lo que se midió: 3 de las 4 llaves de la T1 que tomaron su nombre
+    # de un afiche se habrían quedado sin nombre —LOS QUE MANDAN 95 (FFA, 15/10), Freestyle Master Series ZZZ (#562,
+    # LKR, 02/11) y TORNEOS (#620, LKR, 05/11)—: en las tres el afiche era el único candidato (con el anuncios.json del
+    # commit en que apareció cada uno: antes, su nombre; sacándolo siempre, ninguno). La medición de arriba no las
+    # veía porque son más viejas que el caché. Y sacarlo siempre dejaba de frenar una adivinanza: un afiche sin hora
+    # que comparte la ventana con un anuncio de OTRA cuenta (FFA 05/10 y 15/10, DDF 24/10) ya no hacía «dos o más»,
+    # y la llave se llevaba el nombre del otro. El #651 es justo el caso de la misma cuenta: RED BULL INTERNACIONAL
+    # y «321 BATALA» los publicó 510af39b195956df, y ahí el que dice la hora manda
+    con_hora = {c[1].get('autor_h') for c in cands if not c[2] and c[1].get('autor_h')}
+    cands = [(d, a) for d, a, sin_hora in cands if not (sin_hora and a.get('autor_h') in con_hora)]
     if not cands:
         return None, 'ningún anuncio de %s a esa hora' % sv
     def _de(a):
@@ -4373,6 +4383,23 @@ def cargada_de(g, nom, sv, fec, cargadas=None):
         return None
     xs = [ll for ll in cargadas if ll.get('sv') == sv and ll.get('fecha') == fec and E.norm(ll.get('nombre')) == E.norm(nom)]
     return xs[0] if len(xs) == 1 else None
+
+
+def conservar_nombre_cargado(g, nom, inferido, por_hora, fec, ya, nombres_nuevos, cargadas=None):
+    """`(nombre, inferido, por_hora)` del grupo después de `nombre_de_la_cargada()`, como lo aplica `main()`: al final de
+    todos los caminos que escriben en `NOMBRES`, si el grupo ya tenía nombre guardado (`ya`) o uno de esos caminos le
+    acaba de dejar uno (`nombres_nuevos`). Si no cambia nada, lo mismo que entró.
+
+    🔴 VIVÍA SUELTO EN `main()` Y NINGÚN CASO LO MIRABA (revisión del frente, 20/11/2026): con el bloque apagado
+    (`if _nc and False`), `llaves_a_entrada.py --auto` seguía en 0 rojos, porque el caso del #651 llamaba a la función
+    directo. Ahora el self-check prueba ESTO con el grupo del #651 y lo guardado como RED BULL INTERNACIONAL."""
+    if not g.get('llaves') or not (ya or any(str(h.get('msg_id') or '') in nombres_nuevos for h in g['llaves'])):
+        return nom, inferido, por_hora
+    nc = nombre_de_la_cargada(g, nom, inferido, codigo_servidor(g['llaves'][0].get('guild'))[0], fec, nombres_nuevos,
+                              cargadas)
+    if not nc:
+        return nom, inferido, por_hora
+    return nc[0], nc[1], (por_hora + ' · ' if por_hora else '') + nc[2]
 
 
 def nombre_de_la_cargada(g, nom, inferido, sv, fec, nombres_nuevos, cargadas=None):
@@ -5822,12 +5849,42 @@ def _self_check():
     _r2 = nombre_de_la_cargada(_g651, 'RED BULL INTERNACIONAL', _rb, 'DDF', '15/11', _nn2, [_c651])
     _c470 = {'n': 470, 'nombre': 'Inserte Nombre de la Compe', 'sv': 'FFA', 'fecha': '14/10',
              'links': ['https://discord.com/channels/1468472442925092958/1487207377601040516/1559799289608151111']}
+    # 🖼️ los tres afiches sin hora que SÍ nombraron su llave en la T1, con el anuncios.json del commit en que apareció
+    # cada uno (revisión del frente, 20/11/2026): en los tres era el único candidato. Y uno de otra cuenta que comparte
+    # la ventana con el de RED BULL INTERNACIONAL (FFA 05/10 y 15/10, DDF 24/10 en la historia): ahí son dos, ninguno
+    _lkr8 = '1558611504046153750'
+    _afi = [('Freestyle Master Series ZZZ (#562, LKR, 02/11)', _lkr8, '2026-11-02T22:03:45+00:00',
+             {'servidor': 'LKR', 'nombre': 'Freestyle Master Series ZZZ', 'msg_id': '1566872940094554203',
+              'cuando': '2026-11-02T17:53:40', 'horario': '17:30HRS', 'fecha': '', 'autor_h': '80e0eb5c03ff9aaf',
+              'de_imagen': True}),
+            ('TORNEOS (#620, LKR, 05/11)', _lkr8, '2026-11-06T03:25:32+00:00',
+             {'servidor': 'LKR', 'nombre': 'TORNEOS', 'msg_id': '1568111536562503742', 'cuando': '2026-11-06T03:55:24',
+              'horario': '2:20:16', 'fecha': '', 'autor_h': 'c8d55d8b39f1b761', 'de_imagen': True}),
+            ('LOS QUE MANDAN 95 (FFA, 15/10)', '1468472442925092958', '2026-10-15T03:18:52+00:00',
+             {'servidor': 'FFA', 'nombre': 'LOS QUE MANDAN 95', 'msg_id': '1560102246736470056',
+              'cuando': '2026-10-15T01:29:20', 'horario': '', 'fecha': '11/11', 'autor_h': '797ecd0ceee716c6',
+              'de_imagen': True})]
+    _nom_afi = [(q, (anuncio_de_llave({'llaves': [{'guild': gd, 'cuando': c}]}, [a])[0] or {}).get('nombre'), a['nombre'])
+                for q, gd, c, a in _afi]
     casos = [
-        ('un afiche sin hora no es candidato: entre RED BULL INTERNACIONAL («18:00🇨🇱») y el afiche «321 BATALA», '
-         'que sólo dice el día, la llave es del primero',
+        ('un afiche sin hora no es candidato si su misma cuenta anunció otro con hora: entre RED BULL INTERNACIONAL '
+         '(«18:00🇨🇱») y el afiche «321 BATALA», que sólo dice el día, la llave es del primero',
          (anuncio_de_llave(_g651, [_rb, _321])[0] or {}).get('msg_id') == _rb['msg_id']),
         ('un anuncio de TEXTO sin horario sí sigue entrando, por cuándo se publicó: con los dos, ninguno',
          anuncio_de_llave(_g651, [_rb, dict(_321, de_imagen=False)])[0] is None),
+        ('pero el afiche sin hora que es el único sí nombra su llave: %s' % ', '.join(q for q, _n, _e in _nom_afi),
+         all(n == e for _q, n, e in _nom_afi)),
+        ('y el de OTRA cuenta en la misma ventana sigue frenando la adivinanza: son dos, ninguno',
+         anuncio_de_llave(_g651, [_rb, dict(_321, autor_h='otra')])[0] is None),
+        ('en `main()`: el grupo del #651 con lo guardado como RED BULL INTERNACIONAL vuelve a «(sin titulo)», con el '
+         'anuncio guardado, y uno sin nombre nuevo ni guardado no se toca',
+         conservar_nombre_cargado(_g651, 'RED BULL INTERNACIONAL', dict(_ya651), 'a esa hora', '15/11', True,
+                                  {_m651: dict(_ya651)}, [_c651])[0] == SIN_TITULO
+         # (y la primera vez, sin nada guardado: el camino de la sin título le acaba de dejar el nombre del anuncio)
+         and conservar_nombre_cargado(_g651, 'RED BULL INTERNACIONAL', _rb, '', '15/11', False, {_m651: dict(_ya651)},
+                                      [_c651])[0] == SIN_TITULO
+         and conservar_nombre_cargado(_g651, 'RED BULL INTERNACIONAL', None, '', '15/11', False, {}, [_c651])
+         == ('RED BULL INTERNACIONAL', None, '')),
         ('la llave cargada como «(sin titulo)» sigue «(sin titulo)», con el anuncio guardado: lo que ya estaba '
          'guardado con otro nombre y lo que se iba a guardar',
          bool(_r1) and _r1[0] == SIN_TITULO and _nn1 == _bien and bool(_r2) and _r2[0] == SIN_TITULO
@@ -6561,12 +6618,7 @@ def main():
         # 🔴 Y NUNCA OTRO NOMBRE PARA UNA LLAVE YA CARGADA (19/11/2026, #651): ni el que se iba a guardar recién ni el que
         # ya estaba guardado. Al final de todos los caminos de arriba, que son los que escriben en `NOMBRES`; una llave
         # con título que no pasa por ahí sigue como siempre (`ya_cargada()`). Ver `nombre_de_la_cargada()`
-        if g['llaves'] and (_ya or any(str(h.get('msg_id') or '') in nombres_nuevos for h in g['llaves'])):
-            _nc = nombre_de_la_cargada(g, nom, inferido, codigo_servidor(g['llaves'][0].get('guild'))[0], fec,
-                                       nombres_nuevos)
-            if _nc:
-                nom, inferido = _nc[0], _nc[1]
-                por_hora = (por_hora + ' · ' if por_hora else '') + _nc[2]
+        nom, inferido, por_hora = conservar_nombre_cargado(g, nom, inferido, por_hora, fec, _ya, nombres_nuevos)
         # 🗑️ Y LA LLAVE BORRADA, CON EL NOMBRE QUE SE GUARDA PARA SU GRUPO (20/11/2026): es su primer link
         # (`links_del_grupo()`), y por el mensaje de ese link el calendario cruza la llave con su anuncio
         # (`llaves_web.cruzar()`) y `gente_evento` la encuentra. Lo mismo que se hace con cada mensaje del grupo
