@@ -3246,6 +3246,24 @@ def anuncio_de_llave(g, anuncios=None, tomados=()):
 
     ⚠️ LA HORA NOMBRA PERO NO RESPALDA a quien nunca publicó una llave: eso lo
     decide `llave_de_broma()`, que pide además la misma cuenta.
+
+    🔴 UN AFICHE SIN HORA NO ES CANDIDATO (auditoría de los lectores, 19/11/2026).
+    El #651 de DDF (15/11) se cargó «(sin titulo)» porque a esa hora había dos:
+    RED BULL INTERNACIONAL («18:00🇨🇱») y el afiche «321 BATALA», que no dice la
+    hora —sólo «DOMINGO 15 DE NOVIEMBRE»— y entraba por la de publicación. Los dos
+    eran de la misma cuenta y la llave de otra, así que no se elegía ninguno. El
+    18/11 el afiche salió de `datos/anuncios.json`, quedó uno solo y la llave ya
+    cargada pasó a llamarse RED BULL INTERNACIONAL: otro evento, una pregunta que
+    sobraba (la #34) y la #17, que seguía abierta con el link del #651 ya pagado.
+    ⚠️ SÓLO EL AFICHE (`de_imagen`, `bot/anuncios.py`): un anuncio de texto sin
+    horario sigue entrando por cuándo se publicó, que es la regla de arriba.
+    Medido el 20/11 sobre las 18 llaves sin título del caché del lector: con los
+    anuncios que había al cargarlo (del 16 al 18/11) cambia sólo el #651, de
+    ninguno a RED BULL INTERNACIONAL; con los de hoy y con los 565 de la historia
+    de `anuncios.json`, ninguna (en la historia el #651 sigue con dos: RED BULL
+    INTERNACIONAL se anunció dos veces). Las 2 con título de una cuenta nueva, que
+    también pasan por acá, no cambian. Sacar a todo anuncio sin horario le quitaba
+    el suyo a 1 de las 7 que lo tienen hoy (a 2 con la historia entera).
     """
     import cuando as CU
     hs = g.get('llaves') or []
@@ -3260,7 +3278,10 @@ def anuncio_de_llave(g, anuncios=None, tomados=()):
             continue
         if str(a.get('msg_id') or '') in tomados:
             continue
-        ti = _ms_de(CU.momento(a) or a.get('cuando'))
+        mo = CU.momento(a)
+        if mo is None and a.get('de_imagen'):
+            continue
+        ti = _ms_de(mo or a.get('cuando'))
         if ti is None or not ti - ANTES_MS <= t0 <= ti + DESPUES_MS:
             continue
         cands.append((abs(t0 - ti), a))
@@ -3478,7 +3499,7 @@ def nombre_de_choque(g, nom, anuncio=None, usados=()):
     return '%s (%d)' % (base, k)
 
 
-def choques_de_titulo(grupos, guardados=None, anuncios=None):
+def choques_de_titulo(grupos, guardados=None, anuncios=None, cargadas=None):
     """Los grupos CON título que se llaman igual que OTRO evento del mismo servidor y día, cada uno con el nombre que lo
     separa. Deja `g['_choque']` en el que cambia y `g['_choque_queda']` en el que se queda con el título
     (`{'nombre', 'de', 'anuncio', 'autor_h', 'sv', 'por'}`), y devuelve `[(antes, después, sv, fecha, por qué)]`.
@@ -3499,9 +3520,15 @@ def choques_de_titulo(grupos, guardados=None, anuncios=None):
     y la primera aparece después, la que ya tenía el título lo sigue teniendo.
 
     ⚠️ NO: las sin título (las nombra su anuncio, con la regla del 06/10), un pedazo `_chico` (una final sola no dice
-    de qué evento es), los 5 vidas, ni un nombre ya guardado."""
+    de qué evento es), los 5 vidas, ni un nombre ya guardado.
+
+    🔴 Y LA QUE YA ESTÁ CARGADA CON ESE NOMBRE SE QUEDA CON ÉL, como la guardada (19/11/2026): su mensaje está en los
+    `links` del evento (`cargada_de()`). «La primera» no siempre es ésa, y desde el #651 a una llave cargada no se le
+    cambia el nombre (`nombre_de_la_cargada()`): si se la renombraba acá, el bucle la devolvía a su nombre y las dos
+    quedaban otra vez en un evento, que es justo lo que esto arregla."""
     guardados = _nombres_guardados() if guardados is None else guardados
     anuncios = _anuncios() if anuncios is None else anuncios
+    cargadas = _cargadas() if cargadas is None else cargadas
     por_clave, por_dia = collections.OrderedDict(), {}
     for g in grupos:
         hs = g.get('llaves') or []
@@ -3517,7 +3544,9 @@ def choques_de_titulo(grupos, guardados=None, anuncios=None):
             nom = nombre_de(g)
             if nom == '(sin titulo)':
                 continue
-        por_clave.setdefault((nom, sv, fec), []).append((g, bool(_ya)))
+        _cl = None if _ya else cargada_de(g, SIN_TITULO, sv, fec, cargadas)
+        por_clave.setdefault((nom, sv, fec), []).append(
+            (g, bool(_ya) or bool(_cl and E.norm(_cl.get('nombre')) == E.norm(nom))))
         por_dia.setdefault((sv, fec), {}).setdefault(nom, []).append(g)
     out = []
     for (nom, sv, fec), gs in por_clave.items():
@@ -4125,6 +4154,45 @@ def cargada_de(g, nom, sv, fec, cargadas=None):
         return None
     xs = [ll for ll in cargadas if ll.get('sv') == sv and ll.get('fecha') == fec and E.norm(ll.get('nombre')) == E.norm(nom)]
     return xs[0] if len(xs) == 1 else None
+
+
+def nombre_de_la_cargada(g, nom, inferido, sv, fec, nombres_nuevos, cargadas=None):
+    """🔴 `(nombre, inferido, por qué)` de un grupo cuya llave YA ESTÁ CARGADA con OTRO nombre: el del evento cargado,
+    que queda escrito en `nombres_nuevos` para cada mensaje del grupo, con el anuncio que ya tenía; o `None`.
+
+    A UNA LLAVE YA CARGADA NO SE LE CAMBIA EL NOMBRE (07/10/2026, la PRITTY FREE: el #412 entró otra vez como #417 por
+    un nombre cambiado). El nombre es un tercio de la identidad del evento —(nombre, servidor, fecha)—: con otro, la
+    llave se lee como otro evento. `ya_cargada()` frena que se pague dos veces, pero no que se lea mal.
+
+    🔴 #651 (DDF, 15/11/2026, auditoría de los lectores del 19/11): se cargó «(sin titulo)» —dos anuncios a esa hora,
+    ver `anuncio_de_llave()`— y el 18/11 a las 4:03 PM ET el ciclo le escribió «RED BULL INTERNACIONAL» en `NOMBRES`
+    (4d4e6221e), cuando el afiche que empataba salió de `datos/anuncios.json`. Desde entonces la llave se leía con otro
+    nombre: la respuesta del organizador (Walker campeón, guardada con la clave del «(sin titulo)») ya no le caía, la
+    final volvía sin ganador y nació la #34 de ✅ Decidir, un «Bracket incompleto» de un evento ya pagado a 16 personas.
+
+    ⚠️ POR EL MENSAJE DE LA LLAVE (`cargada_de()` sin nombre): los `links` del evento cargado, que es lo que no cambia.
+    Ni por el nombre ni por las batallas: eso es `ya_cargada()`. ⚠️ CON EL ANUNCIO QUE YA TENÍA: el calendario cruza
+    por ese id (`llaves_web.cruzar()`) y `gente_evento` lo lee —es lo que se hizo a mano con la #624 en la 6.22—.
+    ⚠️ LA MISMA FORMA NO ES OTRO NOMBRE: el #470 se cargó «Inserte Nombre de la Compe» y su mensaje dice
+    «__ Inserte Nombre de la Compe __» (`E.norm()` los iguala). ⚠️ Y UN EVENTO MEZCLADO SE SIGUE PUDIENDO PARTIR: la
+    llave del link se queda con el nombre y las otras llevan el suyo, como el #533 de IRLANDA (6e857397f) y
+    `choques_de_titulo()` / `choques_sin_titulo()`; lo que ya no pasa es que la del link cambie de identidad sola. Y
+    en el recálculo, lo que se relee por número no está cargado (`herramientas/recalcular_t1.py` lo saca de
+    `_CARGADAS`): ahí un nombre se puede cambiar a propósito."""
+    cl = cargada_de(g, SIN_TITULO, sv, fec, cargadas)
+    if not cl or not (cl.get('nombre') or '').strip() or E.norm(cl.get('nombre')) == E.norm(nom):
+        return None
+    viejo = cl['nombre']
+    # el anuncio, de lo que se iba a guardar —el `inferido` de una sin título es el anuncio mismo, sin `anuncio`— o de
+    # lo ya guardado
+    ya = next((nombres_nuevos[str(h.get('msg_id'))] for h in g.get('llaves') or []
+               if str(h.get('msg_id') or '') in nombres_nuevos), None) or inferido or {}
+    inf = {'nombre': viejo, 'anuncio': str(ya.get('anuncio') or ''), 'sv': sv, 'autor_h': ya.get('autor_h') or ''}
+    for h in g.get('llaves') or []:
+        if h.get('msg_id'):
+            nombres_nuevos[str(h['msg_id'])] = inf
+    return viejo, inf, 'ya está cargada como el #%s «%s»: no se le cambia el nombre (iba a ser «%s»)' % (
+        cl.get('n'), viejo, nom)
 
 
 def de_veredicto_cargado(d_grupo, cargada, k=None):
@@ -5395,9 +5463,9 @@ def _self_check():
     _c1, _c2, _c3 = '2026-10-27T18:35:17+00:00', '2026-10-27T19:27:41+00:00', '2026-10-27T23:35:00+00:00'
     _ll = lambda tx, c, m, gd=_frz: {'texto': tx, 'guild': gd, 'cuando': c, 'msg_id': m}   # noqa: E731
 
-    def _ch(llaves, guardados=None, anuncios=None):
+    def _ch(llaves, guardados=None, anuncios=None, cargadas=()):
         gs = agrupar([dict(h) for h in llaves])
-        out = choques_de_titulo(gs, guardados or {}, _ia if anuncios is None else anuncios)
+        out = choques_de_titulo(gs, guardados or {}, _ia if anuncios is None else anuncios, list(cargadas))
         return gs, {n for _a, n, _s, _f, _p in out}
 
     _tres = [_ll(_i1, _c1, 'L1'), _ll(_i2, _c2, 'L2'), _ll(_i3, _c3, 'L3')]
@@ -5444,6 +5512,55 @@ def _self_check():
          and titulo(_d2) == 'EL CAMINO HACIA LA GLORIA COMIENZA AQUÍ'),
         ('un guion no es lo que el renglón agrega: «- IRLANDA FREESTYLE - 3:23 PM» y no «… - - -»',
          nombre_propio({'llaves': [{'texto': _i1}]}, _irl_n, {'cuando': '2026-10-27T19:23:11'}) == _irl_n + ' 3:23 PM'),
+        # 🔴 y la que ya está cargada con el título se queda con él aunque no sea la primera (19/11/2026): ver
+        # `nombre_de_la_cargada()`, que la devolvería a su nombre
+        ('la que ya está cargada con el título —su mensaje en los links del evento— se queda con él, aunque no sea '
+         'la primera: cambian las otras dos',
+         _ch(_tres, cargadas=[{'n': 533, 'nombre': _irl_n, 'sv': 'FRZ', 'fecha': '27/10',
+                               'links': ['https://discord.com/channels/%s/838595860275003402/L2' % _frz]}])[1]
+         == {_irl_n + ' 2:32 PM', _irl_n + ' 7:33 PM'}),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+
+    # 🔴 #651 (DDF, 15/11/2026, auditoría de los lectores del 19/11): se cargó «(sin titulo)» por un afiche sin hora que
+    # empataba con RED BULL INTERNACIONAL, y el 18/11 el ciclo le guardó ese nombre a la llave ya cargada. Ver
+    # `anuncio_de_llave()` y `nombre_de_la_cargada()`
+    print('\n  la llave ya cargada no cambia de nombre (#651, DDF)')
+    _m651 = '1571643167667916952'
+    _g651 = {'llaves': [{'guild': _ddf, 'canal_id': '1571614058874933278', 'msg_id': _m651,
+                         'cuando': '2026-11-15T21:48:50.890000+00:00'}]}
+    _rb = {'servidor': 'DDF', 'nombre': 'RED BULL INTERNACIONAL', 'msg_id': '1571575774190772337',
+           'cuando': '2026-11-15T17:21:03', 'horario': '18:00🇨🇱', 'fecha': '', 'autor_h': '510af39b195956df'}
+    _321 = {'servidor': 'DDF', 'nombre': '321 BATALA', 'msg_id': '1571615314238771422', 'cuando': '2026-11-15T19:58:10',
+            'horario': '', 'fecha': 'DOMINGO 15 DE NOVIEMBRE', 'autor_h': '510af39b195956df', 'de_imagen': True}
+    _c651 = {'n': 651, 'nombre': SIN_TITULO, 'sv': 'DDF', 'fecha': '15/11',
+             'links': ['https://discord.com/channels/%s/1571614058874933278/%s' % (_ddf, _m651)]}
+    _bien = {_m651: {'nombre': SIN_TITULO, 'anuncio': _rb['msg_id'], 'sv': 'DDF', 'autor_h': _rb['autor_h']}}
+    # lo que ya estaba guardado (4d4e6221e), y lo que el camino de la sin título iba a guardar (`inferido` es el anuncio)
+    _ya651 = {'nombre': 'RED BULL INTERNACIONAL', 'anuncio': _rb['msg_id'], 'sv': 'DDF', 'autor_h': _rb['autor_h']}
+    _nn1, _nn2 = {}, {_m651: dict(_ya651)}
+    _r1 = nombre_de_la_cargada(_g651, 'RED BULL INTERNACIONAL', dict(_ya651), 'DDF', '15/11', _nn1, [_c651])
+    _r2 = nombre_de_la_cargada(_g651, 'RED BULL INTERNACIONAL', _rb, 'DDF', '15/11', _nn2, [_c651])
+    _c470 = {'n': 470, 'nombre': 'Inserte Nombre de la Compe', 'sv': 'FFA', 'fecha': '14/10',
+             'links': ['https://discord.com/channels/1468472442925092958/1487207377601040516/1559799289608151111']}
+    casos = [
+        ('un afiche sin hora no es candidato: entre RED BULL INTERNACIONAL («18:00🇨🇱») y el afiche «321 BATALA», '
+         'que sólo dice el día, la llave es del primero',
+         (anuncio_de_llave(_g651, [_rb, _321])[0] or {}).get('msg_id') == _rb['msg_id']),
+        ('un anuncio de TEXTO sin horario sí sigue entrando, por cuándo se publicó: con los dos, ninguno',
+         anuncio_de_llave(_g651, [_rb, dict(_321, de_imagen=False)])[0] is None),
+        ('la llave cargada como «(sin titulo)» sigue «(sin titulo)», con el anuncio guardado: lo que ya estaba '
+         'guardado con otro nombre y lo que se iba a guardar',
+         bool(_r1) and _r1[0] == SIN_TITULO and _nn1 == _bien and bool(_r2) and _r2[0] == SIN_TITULO
+         and _nn2 == _bien and '#651' in _r1[2]),
+        ('la misma forma no es otro nombre (#470, «__ Inserte Nombre de la Compe __»), y una llave que no está en los '
+         'links del evento no se toca',
+         nombre_de_la_cargada({'llaves': [{'msg_id': '1559799289608151111'}]}, '__ Inserte Nombre de la Compe __', None,
+                              'FFA', '14/10', {}, [_c470]) is None
+         and nombre_de_la_cargada({'llaves': [{'msg_id': '1'}]}, 'RED BULL INTERNACIONAL', None, 'DDF', '15/11', {},
+                                  [_c651]) is None),
     ]
     for que, ok in casos:
         mal += not ok
@@ -5950,6 +6067,15 @@ def main():
                 if h.get('vidas') and h.get('msg_id'):
                     nombres_nuevos[str(h['msg_id'])] = {'nombre': nom, 'anuncio': '', 'autor_h': '',
                                                         'sv': codigo_servidor(h.get('guild'))[0]}
+        # 🔴 Y NUNCA OTRO NOMBRE PARA UNA LLAVE YA CARGADA (19/11/2026, #651): ni el que se iba a guardar recién ni el que
+        # ya estaba guardado. Al final de todos los caminos de arriba, que son los que escriben en `NOMBRES`; una llave
+        # con título que no pasa por ahí sigue como siempre (`ya_cargada()`). Ver `nombre_de_la_cargada()`
+        if g['llaves'] and (_ya or any(str(h.get('msg_id') or '') in nombres_nuevos for h in g['llaves'])):
+            _nc = nombre_de_la_cargada(g, nom, inferido, codigo_servidor(g['llaves'][0].get('guild'))[0], fec,
+                                       nombres_nuevos)
+            if _nc:
+                nom, inferido = _nc[0], _nc[1]
+                por_hora = (por_hora + ' · ' if por_hora else '') + _nc[2]
         if inferido is not None or nom == '(sin titulo)':
             sin_titulo.append((nom, codigo_servidor((g['llaves'] or [{}])[0].get('guild'))[0], fec, por_hora,
                                inferido is not None))

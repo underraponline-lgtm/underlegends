@@ -532,6 +532,76 @@ def _su_propia_pregunta(detalle, match):
     return ''
 
 
+#: la ronda como la dice la razón de un cierre
+_RONDA_DICHA = {'final': 'final', 'semifinal': 'semifinal', 'cuartos': 'ronda de cuartos', 'octavos': 'ronda de octavos'}
+
+
+def final_ya_cargada(detalle, match, cargadas=None, canon=None):
+    """🏆 `(n, ronda)` del EVENTO CARGADO que ya tiene la última ronda de un «Bracket incompleto» —el mismo mensaje de
+    la llave que el link de la fila, cada batalla de esa ronda con su ganador y el evento con su campeón—, o `None`. Es
+    la prueba con la que `_resuelto_ya()` lo cierra. `cargadas` es `(llaves, por_msg)` (`_cargadas()`); `canon(sv)`
+    da el `f(lado)` de cada servidor (`decidir._canon()`).
+
+    🔴 #651 (DDF, 15/11/2026, auditoría de los lectores del 19/11). La llave se cargó «(sin titulo)» y el organizador
+    contestó con el botón que Walker ganó la final: el #651 paga a 16 personas. Quedaron dos preguntas: la #17,
+    «(sin titulo) · DDF · 15/11», de antes de la respuesta —una «(sin titulo)» no se cerraba nunca por el campeón,
+    porque el nombre no dice de qué evento es—, y la #34, «RED BULL INTERNACIONAL · DDF · 15/11», de cuando el ciclo le
+    cambió el nombre a la llave ya cargada (`llaves_a_entrada.nombre_de_la_cargada()`), un evento que no está en
+    `Eventos Procesados`. Las dos llevan el link del #651 y su final, «Walker🇨🇴 vs Carlos», es la de ese evento
+    (Carlos es Carlosss en DDF). Un «No cuenta» en la #17 borraba el #651 —tiene su clave, y `decidir.borraria_otra()`
+    no lo frena porque es la misma llave: medido el 20/11—, y el 13/12 R24 les iba a contestar «Sin campeón» a las dos
+    (`decidir.SIN_CAMPEON_DIAS`).
+
+    ⚠️ EL LINK SOLO NO ALCANZA: la #7 (LKR, 10/11) lleva el link de la llave del #601 y su final es SWEET P vs Rife,
+    que el #601 no tiene (ahí la final fue Adriagner vs Calíz): era otra llave del mismo día con la misma clave. Por eso
+    también la ronda, como R12 (`decidir.pedazo_de()`) pero con una sola batalla, porque el link ya dice de qué evento
+    es. ⚠️ Y CON GANADOR: la misma final cargada sin ganador es justamente lo que la pregunta pregunta."""
+    try:
+        import decidir as _D
+        partes = [x.strip() for x in str(detalle or '').split(' · ')]
+        m = _MSG_LINK.search(str(match or ''))
+        if len(partes) != 3 or not m:
+            return None
+        sv = partes[1]
+        ll, por_msg = _cargadas() if cargadas is None else cargadas
+        ns = sorted(n for n in (por_msg.get(m.group(1)) or ()) if (ll.get(n) or {}).get('sv') == sv)
+        if len(ns) != 1:
+            return None
+        L = ll[ns[0]]
+        if not any(len(t) > 1 and _es_campeon(t[1]) for t in L.get('tabla') or []):
+            return None
+        ult, segs = _D.ultima_ronda(match)
+        if not segs:
+            return None
+        if canon is None:
+            if ('canon', sv) not in _SG:
+                _SG[('canon', sv)] = _D._canon(_D._dos_datos()[0], sv)
+            c = _SG[('canon', sv)]
+        else:
+            c = canon(sv)
+        # cada batalla con ganador del evento como (ronda, su gente); una triple viene en filas con el mismo ganador
+        ganadas = []
+        for R in L.get('rondas') or []:
+            rc, por_g = _D.ronda_canon(R.get('r')), {}
+            for b in R.get('b') or []:
+                nota = str(b[2] if len(b) > 2 else '').lower()
+                if len(b) < 2 or not str(b[1] or '').strip() or 'sin ganador' in nota:
+                    continue
+                gente = {c(p) for lado in b[0] or () for p in _D._personas(lado)}
+                if 'triple' in nota:
+                    por_g.setdefault(c(b[1]), set()).update(gente)
+                else:
+                    ganadas.append((rc, gente))
+            ganadas += [(rc, g) for g in por_g.values()]
+        for r, lados, _p in segs:
+            gente = {c(p) for lado in lados for p in _D._personas(lado)}
+            if not any(rc == r and g == gente for rc, g in ganadas):
+                return None
+        return ns[0], _RONDA_DICHA.get(ult, ult)
+    except Exception:                                    # noqa: BLE001
+        return None
+
+
 def _resuelto_ya(fila, resolver):
     """Por qué esa fila ya no hace falta. `''` si todavía hace falta.
 
@@ -662,6 +732,11 @@ def _resuelto_ya(fila, resolver):
         # evento de otro, y cerrar la fila por el campeón de OTRO evento
         # sin título esconde la duda, que es el peor daño para una cola.
         nombre = detalle.split(' · ')[0].strip()
+        # 🔴 Y POR EL LINK, TAMBIÉN LA «(sin titulo)», SI LA FINAL ESTÁ EN ESE EVENTO (19/11/2026, #651): ver
+        # `final_ya_cargada()`. Antes que el nombre, que en el #651 no servía de ninguna de las dos maneras
+        fc = final_ya_cargada(detalle, fila.get('Posible match', ''))
+        if fc:
+            return 'la %s ya está ganada en el #%s cargado, que es esta misma llave (su link)' % (fc[1], fc[0])
         if not nombre or nombre == '(sin titulo)':
             # 🔴 salvo la de una llave que desde el 19/11 tiene su propio nombre y su propia pregunta, con la misma final
             otra = _su_propia_pregunta(detalle, fila.get('Posible match', '')) if nombre else ''
@@ -975,6 +1050,68 @@ def _self_check():
            'la #7 se cierra cuando la llave de su final tiene su propia pregunta (la de las 9:49 PM), y si no, sigue')
     finally:
         _BRACKETS.clear()
+
+    # 🔴 #651 (DDF, 15/11/2026, auditoría de los lectores del 19/11): la #17 «(sin titulo) · DDF · 15/11» y la #34
+    # «RED BULL INTERNACIONAL · DDF · 15/11» llevan el link del #651 y su final, que Walker ya ganó (Carlos es Carlosss en
+    # DDF); la #7 lleva el link del #601 y otra final. Ver `final_ya_cargada()`. Sin tocar los datos: lo cargado y el
+    # canon van de mentira en `_SG`
+    import decidir as _Dc
+    _l651 = 'https://discord.com/channels/1469009547971526659/1571614058874933278/1571643167667916952'
+    _l601 = 'https://discord.com/channels/1558611504046153750/1560645507095728278/1569860821947777190'
+    _ll = {'651': {'n': 651, 'nombre': '(sin titulo)', 'sv': 'DDF', 'fecha': '15/11', 'links': [_l651],
+                   'rondas': [{'r': 'Semifinales', 'b': [[['Walker', 'Miniboy'], 'Walker', ''],
+                                                         [['Carlosss', 'Desio'], 'Carlosss', '']]},
+                              {'r': 'Final', 'b': [[['Walker', 'Carlosss'], 'Walker', 'ganador: ✅ Decidir']]}],
+                   'tabla': [['Walker', 'Campeón', 10000], ['Carlosss', 'Subcampeón', 7500]]},
+           '601': {'n': 601, 'nombre': '(sin titulo)', 'sv': 'LKR', 'fecha': '10/11', 'links': [_l601],
+                   'rondas': [{'r': 'Final', 'b': [[['Adriagner', 'Calíz'], 'Adriagner', 'ganador: ✅ Decidir']]}],
+                   'tabla': [['Adriagner', 'Campeón', 7500], ['Calíz', 'Subcampeón', 5000]]}}
+
+    def _pm(ll):
+        out = {}
+        for n, L in ll.items():
+            for u in L['links']:
+                out.setdefault(u.rsplit('/', 1)[-1], set()).add(n)
+        return ll, out
+
+    def _cn(sv):
+        al = {'carlos': 'carlosss'} if sv == 'DDF' else {}
+        return lambda x: (lambda k: al.get(k, k))(_Dc.norm(_Dc._sin_bandera(_Dc.lado_limpio(x))))
+    _i651 = ('sin campeón y sin tocar hace 12 h o más: la guía (Parte 1) lo descarta y NO se sumó nada. Si cuenta, '
+             'completa la final en la llave | final: %s · %s')
+    _m651 = _i651 % ('Walker🇨🇴 vs Carlos', _l651)
+    # (con y sin campeón en la tabla: cada prueba por separado)
+    _sin = dict(_ll, **{'651': dict(_ll['651'], rondas=[
+        {'r': 'Final', 'b': [[['Walker', 'Carlosss'], '', 'sin ganador: espera en ✅ Decidir']]}])})
+    _sin_c = dict(_ll, **{'651': dict(_ll['651'], tabla=[['Walker', 'Finalista', 8750], ['Carlosss', 'Finalista', 8750]])})
+    ok((final_ya_cargada('(sin titulo) · DDF · 15/11', _m651, _pm(_ll), _cn) or (0,))[0] == '651'
+       and (final_ya_cargada('RED BULL INTERNACIONAL · DDF · 15/11', _m651, _pm(_ll), _cn) or (0,))[0] == '651',
+       'la #17 y la #34 (#651, DDF): el link es el del #651 y su final ya está ganada ahí')
+    ok(final_ya_cargada('(sin titulo) · LKR · 10/11', _i651 % ('SWEET P 🇪🇸 vs Rife 🇦🇷', _l601), _pm(_ll), _cn) is None,
+       'la #7 (LKR, 10/11) no: el link es el del #601, pero su final es SWEET P vs Rife y la del #601, Adriagner vs Calíz')
+    ok(final_ya_cargada('(sin titulo) · DDF · 15/11', _m651, _pm(_sin), _cn) is None
+       and final_ya_cargada('(sin titulo) · DDF · 15/11', _m651, _pm(_sin_c), _cn) is None
+       and final_ya_cargada('(sin titulo) · DDF · 15/11', _i651 % ('Walker🇨🇴 vs Carlos', _l601[:-3] + '000'),
+                            _pm(_ll), _cn) is None
+       and final_ya_cargada('(sin titulo) · DDF · 15/11', _m651, _pm(_ll), lambda sv: _cn('LKR')) is None,
+       'ni la misma final cargada sin ganador, ni el evento sin campeón, ni con el link de otro mensaje, ni con otra '
+       'gente')
+    _viejo = {k: _SG[k] for k in ('cargadas', ('canon', 'DDF'), ('canon', 'LKR')) if k in _SG}
+    try:
+        _SG['cargadas'] = _pm(_ll)
+        _SG[('canon', 'DDF')], _SG[('canon', 'LKR')] = _cn('DDF'), _cn('LKR')
+        _f17 = {'Tipo': 'Bracket incompleto', 'Estado': 'Pendiente', 'Detalle': '(sin titulo) · DDF · 15/11',
+                'Posible match': _m651}
+        v17 = _resuelto_ya(_f17, r)
+        v34 = _resuelto_ya(dict(_f17, Detalle='RED BULL INTERNACIONAL · DDF · 15/11'), r)
+        _BRACKETS.clear()
+        v7b = _resuelto_ya(dict(_f7, **{'Posible match': _i651 % ('SWEET P 🇪🇸 vs Rife 🇦🇷', _l601)}), r)
+        ok('#651' in v17 and '#651' in v34 and v7b == '',
+           'en la barrida: la #17 y la #34 se cierran («%s») y la #7 sigue abierta' % v17)
+    finally:
+        for k in ('cargadas', ('canon', 'DDF'), ('canon', 'LKR')):
+            _SG.pop(k, None)
+        _SG.update(_viejo)
 
     # el alta, por Discord ID
     ok(_did('JOVEN E R E M I T A⚕️ = 1266639530291') == '1266639530291'
