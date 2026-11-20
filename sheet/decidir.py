@@ -1588,8 +1588,11 @@ def juntos_en_llaves(real, k, llaves, alias=None):
     """⚔️ `(mismo, ronda)`: dónde `real` (su nombre en la Lista) y el nombre `k` aparecen JUNTOS en las llaves guardadas.
     Pura sobre `llaves` (`datos/llaves_t1.json`) y `alias` (`_alias_norm()`).
 
-      · `mismo` = `[(número, ronda, 'lado' | 'batalla')]`: en el MISMO LADO o en la MISMA BATALLA (enfrentados, o en una
-        de varias bandas). Ahí son dos personas siempre: nadie hace pareja consigo mismo ni pelea contra sí mismo.
+      · `mismo` = `[(número, ronda, 'lado' | 'lado_de_mas' | 'batalla')]`: en el MISMO LADO o en la MISMA BATALLA
+        (enfrentados, o en una de varias bandas). Ahí son dos personas siempre: nadie hace pareja consigo mismo ni pelea
+        contra sí mismo. ⚠️ SALVO EL LADO CON UN NOMBRE DE MÁS (`lado_de_mas`, revisión del punto 18, 20/11/2026): en la
+        OKINAWA V.2 (#492, FFA, 19/10) el lado de Snake es «NC, Snake, Snake NC» contra «Teo, DO-C», un 2v2 con un nombre
+        de más del lector. Ahí no se sabe si son dos: frena igual, pero no se dice «son dos personas».
       · `ronda` = `[(número, ronda)]`: en la misma ronda, pero en batallas distintas. Lo normal es que también sean dos,
         pero un REPECHAJE pone a la misma persona dos veces en la ronda: en IDS V.3 (#549, URBF, 30/10) Makmah pierde
         con Agus y vuelve en la batalla de cuatro con Vandu, Walker y ONDADISKO —que también se repiten—. Eso solo no
@@ -1620,13 +1623,26 @@ def juntos_en_llaves(real, k, llaves, alias=None):
         return [o for x in {pk} | {a for a in al if per(a) == pk} for o in idx.get(x, ())]
     mismo, ronda = {}, set()
     de_r = donde(kr)
+
+    def de_mas(n, i, j, s_):
+        """¿El lado `s_` de esa batalla tiene más nombres que todos los demás? «NC, Snake, Snake NC» contra dos."""
+        try:
+            lados = (llaves[n]['rondas'][i]['b'][j][0]) or []
+            cuantos = [len(_nombres_lado(x)) for x in lados]
+            return len(cuantos) >= 2 and cuantos[s_] > max(c for t, c in enumerate(cuantos) if t != s_)
+        except (KeyError, IndexError, TypeError, ValueError):
+            return False
     for a in donde(kk):
         for b in de_r:
             # el mismo lugar no cuenta (pasa cuando `k` ya es alias de `real`); otra llave u otra ronda, tampoco
             if a == b or a[:2] != b[:2]:
                 continue
             if a[3] == b[3]:
-                mismo[a[:3]] = 'lado' if a[4] == b[4] or mismo.get(a[:3]) == 'lado' else 'batalla'
+                if a[4] == b[4]:
+                    tipo = 'lado_de_mas' if de_mas(a[0], a[1], a[3], a[4]) else 'lado'
+                    mismo[a[:3]] = 'lado' if 'lado' in (tipo, mismo.get(a[:3])) else tipo
+                else:
+                    mismo[a[:3]] = mismo.get(a[:3]) or 'batalla'
             else:
                 ronda.add(a[:3])
 
@@ -1639,11 +1655,17 @@ def juntos_en_llaves(real, k, llaves, alias=None):
             [] if kk == kr else [(c[0], c[2]) for c in sorted(ronda - set(mismo), key=orden)])
 
 
-def juntos_dicho(como, real, mismo, ronda):
+def juntos_dicho(como, real, mismo, ronda, por_eso=True, aunque='aunque la cuenta diga que es %s'):
     """⚔️ Lo que dice `juntos_en_llaves()`, en una línea para las pistas de la pregunta, o `''`. Pura.
 
     «⚔️ En el #602 «DANU» y Vilca van en el mismo lado (Octavos, Cuartos y Semifinales): son dos personas, aunque la
-    cuenta diga que es Vilca. Por eso no se une solo»."""
+    cuenta diga que es Vilca. Por eso no se une solo».
+
+    ⚠️ SÓLO LO QUE SE SABE (revisión del punto 18, 20/11/2026): «por eso no se une solo» va sólo si `por_eso` —si
+    `por_discord()` la habría unido por la cuenta—; si no, se dice el hecho. Y el lado con un nombre de más
+    (`lado_de_mas`, el «NC, Snake, Snake NC» del #492) no es «son dos personas»: es un lado con un nombre de más.
+    `aunque`: lo que dice que es `real`, con un `%s` («aunque la cuenta diga que es %s», «aunque la cuenta que se anotó así
+    sea la de %s»)."""
     def por_ev(xs):
         out = collections.OrderedDict()
         for x in xs:
@@ -1652,22 +1674,27 @@ def juntos_dicho(como, real, mismo, ronda):
 
     def que(xs):
         out = []
-        for tipo, txt in (('lado', 'van en el mismo lado'), ('batalla', 'pelean en la misma batalla')):
+        for tipo, txt in (('lado', 'van en el mismo lado'), ('lado_de_mas', 'van en un lado con un nombre de más'),
+                          ('batalla', 'pelean en la misma batalla')):
             rs = [x[1] for x in xs if x[2] == tipo]
             if rs:
                 out.append('%s (%s)' % (txt, _y(rs) or 'una ronda'))
         return ' y '.join(out)
+    fin = '. Por eso no se une solo' if por_eso else ''
     if mismo:
         evs = por_ev(mismo)
         resto = ['en el #%s %s' % (n, que(xs)) for n, xs in evs[1:3]]
-        return ('⚔️ En el #%s «%s» y %s %s%s: son dos personas, aunque la cuenta diga que es %s. Por eso no se une solo'
-                % (evs[0][0], como, real, que(evs[0][1]), ', y %s' % _y(resto) if resto else '', real))
+        if all(x[2] == 'lado_de_mas' for x in mismo):
+            return ('⚔️ En el #%s «%s» y %s %s%s: puede ser el mismo escrito dos veces o dos personas, %s%s'
+                    % (evs[0][0], como, real, que(evs[0][1]), ', y %s' % _y(resto) if resto else '', aunque % real, fin))
+        return ('⚔️ En el #%s «%s» y %s %s%s: son dos personas, %s%s'
+                % (evs[0][0], como, real, que(evs[0][1]), ', y %s' % _y(resto) if resto else '', aunque % real, fin))
     if ronda:
         evs = por_ev(ronda)
         return ('⚔️ En el #%s «%s» y %s están en %s, en batallas distintas%s: si fue un repechaje son la misma persona; '
-                'si no, son dos. Por eso no se une solo'
+                'si no, son dos%s'
                 % (evs[0][0], como, real, _y([x[1] for x in evs[0][1]]) or 'la misma ronda',
-                   ' (y lo mismo en %s)' % _y(['el #%s' % n for n, _xs in evs[1:3]]) if evs[1:] else ''))
+                   ' (y lo mismo en %s)' % _y(['el #%s' % n for n, _xs in evs[1:3]]) if evs[1:] else '', fin))
     return ''
 
 
@@ -1728,9 +1755,33 @@ def juntos_en_ligas(real, k, ligas, alias=None, ps_de=None):
     return [o[1:] for o in sorted(out)]
 
 
+def _uniria_por_cuenta(p, did, fuente, real):
+    """¿`por_discord()` habría unido esta pregunta con `real` por la cuenta `did`, si no fuera por la llave? Las mismas
+    condiciones, en el mismo orden: un nombre de 3 letras o más que no es troll, fragmento ni pareja; la cuenta en algún
+    servidor de la Liga y, si salió sólo por el nombre, en el del evento; y sin un «no es» en AKAs."""
+    det = p.get('detalle') or ''
+    k = norm(_sin_bandera(det))
+    if len(k) < 3 or k in no_rankear() or es_fragmento(det) or len(_nombres_insc(det)) > 1:
+        return False
+    donde = _servidores_de(did, _datos('servidores_de') or {})
+    if not donde:
+        return False
+    if fuente not in ('inscripción', 'podio', 'llave'):
+        ev = (_DATOS.get('eventos') or {}).get(_num_evento(p)) or ()
+        if len(ev) < 2 or ev[1] not in donde:
+            return False
+    import construir_akas as AK
+    if not _AKAS:
+        _AKAS.append(AK.cargar() or {})
+    return not AK.son_distintos(det, real, _AKAS[0])
+
+
 def _pista_juntos(p):
     """⚔️ La pista de una pregunta «¿quién es X?» cuando la cuenta dice una persona y la llave dice dos (ver
-    `juntos_en_llaves()`), o `''`. La cuenta es la misma que miraría `por_discord()` (`_cuenta_de()`)."""
+    `juntos_en_llaves()`), o `''`. La cuenta es la misma que miraría `por_discord()` (`_cuenta_de()`).
+
+    ⚠️ «Por eso no se une solo» SÓLO si `por_discord()` la habría unido (`_uniria_por_cuenta()`, revisión del punto 18,
+    20/11/2026): si la cuenta no está en el servidor del evento, o hay un «no es», no la unía de todos modos."""
     k = norm(_sin_bandera(p.get('detalle')))
     if not k:
         return ''
@@ -1741,7 +1792,30 @@ def _pista_juntos(p):
     if not real:
         return ''
     m, r = juntos_en_llaves(real, k, _llaves_t1(), _alias_norm())
-    return juntos_dicho(_sin_bandera(p['detalle']), real, m, r)
+    if not (m or r):
+        return ''
+    return juntos_dicho(_sin_bandera(p['detalle']), real, m, r, por_eso=_uniria_por_cuenta(p, ids[0], _f, real))
+
+
+def _pista_juntos_de(p, personas, ya=()):
+    """⚔️ La misma pista para las personas que nombran OTRAS pistas de la pregunta: el dueño de la cuenta que se anotó
+    así (✍️ `_insc`, 📜 el historial). `[línea]`, sin las de `ya` (lo que ya dijo `_pista_juntos()`).
+
+    🔴 SIN ESTO LA PRUEBA FALTABA JUSTO CUANDO DLX TIENE QUE DECIDIR (revisión del punto 18, 20/11/2026). Después de
+    «Deshacer» DANU → Vilca, con el caché de apodos de verdad —la cuenta de Vilca es «🐉 | Vilca», «VILKA» y
+    «vilca_16», sin «danu»—, `_cuenta_de()` ya no da una cuenta y la pregunta del #602 decía sólo «📜 En la temporada
+    se anotó así la cuenta de Vilca (4 vez/veces, en LKR)»: una pista que empuja a «Es Vilca», sin decir que en el #602
+    van en el mismo lado."""
+    k = norm(_sin_bandera(p.get('detalle')))
+    out, vistos = [], {norm(_sin_bandera(x)) for x in ya}
+    for real, quien in personas:
+        if not real or not k or norm(_sin_bandera(real)) in vistos:
+            continue
+        vistos.add(norm(_sin_bandera(real)))
+        m, r = juntos_en_llaves(real, k, _llaves_t1(), _alias_norm())
+        if m or r:
+            out.append(juntos_dicho(_sin_bandera(p['detalle']), real, m, r, por_eso=False, aunque=quien))
+    return out
 
 
 def por_discord(preguntas, respuestas, eventos, dry=True):
@@ -5332,12 +5406,13 @@ def juntos_contra_dicho(jj):
     por = collections.OrderedDict()
     for donde, como in jj:
         por.setdefault(como, []).append(donde)
-    frases = {'lado': 'van en el mismo lado en %s', 'batalla': 'se enfrentan en %s',
+    frases = {'lado': 'van en el mismo lado en %s', 'lado_de_mas': 'van en un lado con un nombre de más en %s',
+              'batalla': 'se enfrentan en %s',
               'liga': 'se enfrentaron en %s', 'liga_lado': 'fueron pareja en %s', 'llave': 'jugaron la misma llave (%s)'}
     out = []
     for como, ds in por.items():
         ds = list(dict.fromkeys(ds))
-        if como in ('lado', 'batalla'):
+        if como in ('lado', 'lado_de_mas', 'batalla'):
             ds = ['el %s' % d for d in ds]               # «en el #512 y el #536»
         out.append(frases.get(como, '%s') % (_y(ds) if len(ds) <= 3 else '%s y %d más' % (', '.join(ds[:3]), len(ds) - 3)))
     return _y(out)
@@ -5421,7 +5496,8 @@ def _pistas(p):
         sug = []
         for x in _sugerencias(p['match']):
             try:
-                jx = _jugaron_juntos(x, k, resultados=False)
+                # ⚠️ el lado con un nombre de más no prueba que sean dos (revisión del punto 18): no descarta
+                jx = [y for y in _jugaron_juntos(x, k, resultados=False) if y[1] != 'lado_de_mas']
             except Exception:                            # noqa: BLE001
                 jx = []
             if jx:
@@ -5485,7 +5561,17 @@ def _pistas(p):
         # Vilca» y, al lado, por qué `por_discord()` no lo unió —en el #602 «DANU» y Vilca van en el mismo lado—. Ver
         # `juntos_en_llaves()`. ⚠️ Una pista rota no frena la pregunta
         try:
-            out.append(_pista_juntos(p))
+            _pj = _pista_juntos(p)
+            out.append(_pj)
+            # ⚔️ …y lo mismo para el dueño de la cuenta que se anotó así (✍️, 📜), con la misma llave (revisión del punto
+            # 18, 20/11/2026): DANU (#602) después de «Deshacer», con la cuenta de Vilca sin «danu» en Discord
+            _ids_pj = _cuenta_de(p, _DATOS.get('eventos') or {})[0]
+            _ya_pj = [(_lista_por_id().get(str(_ids_pj[0])) or _dueno_de_cuenta(_ids_pj[0]) or '')] if _pj and len(_ids_pj) == 1 else []
+            _pers = [(c.get('real') or c.get('dueno'), 'aunque la cuenta que se anotó así sea la de %s')
+                     for c in p.get('_insc') or []]
+            _pers += [(_lista_por_id().get(d_) or _dueno_de_cuenta(d_), 'aunque la cuenta que se anotó así sea la de %s')
+                      for d_ in _historial_de_nombre(norm(_sin_bandera(p.get('detalle'))))]
+            out += _pista_juntos_de(p, _pers, _ya_pj)
         except Exception as e:                           # noqa: BLE001
             print('   ⚠️ no pude mirar la llave de «%s» (%s)' % (str(p.get('detalle'))[:40], str(e)[:60]))
         # 📜 quién se anotó con ESE nombre en toda la temporada (el historial que sobrevive a los canales vaciados), si no
@@ -9131,7 +9217,10 @@ def _self_check():
                                        [['Vilca, DANU', 'Nobu, NIT NATION'], 'Vilca, DANU', '']]},
                 {'r': 'Cuartos', 'b': [[['Vilca, DANU', 'CrisZJ, NXUZ'], 'Vilca, DANU', '']]},
                 {'r': 'Semifinales', 'b': [[['AbrahamH, Chop', 'Vilca, DANU'], 'AbrahamH, Chop', '']]}]}
-            # IDS V.3 (#549, URBF, 30/10): Makmah pierde con Agus y vuelve en la batalla de cuatro, con otra grafía
+            # IDS V.3 (#549, URBF, 30/10): Makmah pierde con Agus y vuelve en la batalla de cuatro. ⚠️ EL REPECHAJE ES REAL Y
+            # LA GRAFÍA ES SUPUESTA (revisión del punto 18, 20/11/2026): la llave guardada dice «Makmah» las dos veces desde
+            # su primera versión (d6727f615), y ninguna pregunta «MAKMA» salió del #549. El caso real de punta a punta de
+            # «misma ronda» es la réplica del #632, más abajo
             _L549 = {'n': 549, 'sv': 'URBF', 'fecha': '30/10', 'rondas': [
                 {'r': 'Octavos', 'b': [[['Agus', 'Makmah'], 'Agus', ''],
                                        [['Vandu', 'Walker', 'MAKMA', 'ONDADISKO'], 'Vandu, Walker',
@@ -9153,9 +9242,13 @@ def _self_check():
                'si ya es la misma persona, la misma ronda no dice nada: el repechaje no se marca')
             ok(juntos_en_llaves('Vilca', 'danu', {'1': {'rondas': [{'r': 'Final', 'b': [[['Vilca', 'DANU'], 'Vilca', '']]}]}})
                == ([('1', 'Final', 'batalla')], []), 'enfrentados también son dos: nadie pelea contra sí mismo')
-            ok(juntos_en_llaves('Snake', 'snakenc', {'492': {'rondas': [{'r': 'Cuartos', 'b': [
-                [['NC, Snake, Snake NC', 'Teo, DO-C'], 'NC, Snake, Snake NC', '']]}]}}) == ([('492', 'Cuartos', 'lado')], []),
-               '«Snake NC» en el lado de Snake (#492, OKINAWA V.2, 19/10): la llamada lo unió por parecido; ahora se pregunta')
+            _l492 = {'492': {'rondas': [{'r': 'Cuartos', 'b': [[['NC, Snake, Snake NC', 'Teo, DO-C'], 'NC, Snake, Snake NC', '']]}]}}
+            _j492 = juntos_en_llaves('Snake', 'snakenc', _l492)
+            ok(_j492 == ([('492', 'Cuartos', 'lado_de_mas')], [])
+               and 'puede ser el mismo escrito dos veces o dos personas' in juntos_dicho('Snake NC', 'Snake', *_j492)
+               and 'son dos personas' not in juntos_dicho('Snake NC', 'Snake', *_j492),
+               '«Snake NC» en el lado de Snake (#492, OKINAWA V.2, 19/10): se pregunta, pero en un 2v2 un lado de tres tiene '
+               'un nombre de más, y no se dice «son dos personas»')
             ok(juntos_en_llaves('Raizer', 'replicaraizer', {'632': {'rondas': [{'r': 'Cuartos', 'b': [
                 [['Dios', 'Raizer', "4'C 🇲🇽"], 'Dios', 'triple (3 bandas)'], [['Dios', 'REPLICA : RAIZER'], 'Dios', '']]}]}})
                == ([], [('632', 'Cuartos')]),
@@ -9191,6 +9284,61 @@ def _self_check():
             ok(por_discord(q18, {}, ev18, dry=True) == {q18[0]['id'], q18[1]['id']}
                and [x['escribio'] for x in _SOLAS] == [{'alias': ['DANU', 'Vilca']}, {'alias': ['MAKMA', 'Makmah']}],
                'sin esas llaves se unen como antes: lo que frena es la llave')
+            _SOLAS[:] = []
+            # ⚔️ LOS OTROS CAMINOS DE `por_discord()` (revisión del punto 18, 20/11/2026): el commit decía «por ninguno de
+            # sus cuatro caminos» y sólo se probaba el de la cuenta
+            _LLAVES_T1[:] = [_ll18]
+            _DATOS.update({'apodos': {}, 'donde': {}})
+            # (1) «el nombre que crece»: la llave del #602 escribe «DANU» y después «Vilca», y sin cuenta
+            _DATOS['identidad'] = {'sintitulo|DDS|10/10': {'crece': [['DANU', 'Vilca']]}}
+            q18c = armar([(142, {'Tipo': nd, 'Detalle': 'DANU', 'Origen': 'evento #602'})], ev18)
+            _crece = por_discord(q18c, {}, ev18, dry=True)
+            _LLAVES_T1[:] = [{}]
+            _crece_sin = por_discord(q18c, {}, ev18, dry=True)
+            _SOLAS[:] = []
+            ok(_crecio_de(q18c[0], ev18, _DATOS['padron'], {}) == 'Vilca' and _crece == set() and _crece_sin == {q18c[0]['id']},
+               'el nombre que crece tampoco une lo que la llave desmiente (#602); sin la llave, sí')
+            # (2) «la cuenta se anotó como alguien de la Lista»: una cuenta fuera de la Lista que se llama «danu» y se anotó
+            # «Vilca», con la fila de Vilca sin cuenta
+            _DATOS['identidad'] = {}
+            _DATOS.update({'padron': [{'raw': 'Vilca', 'pais': 'Perú', 'discord_id': ''}],
+                           'apodos': {'danu': {'777'}}, 'donde': {'777': ['DDS']}, 'inscritos': {'DDS': {'vilca': {'777'}}}})
+            _DATOS.pop('lista_por_id', None)
+            q18i = armar([(143, {'Tipo': nd, 'Detalle': 'DANU', 'Origen': 'evento #602'})], ev18)
+            _LLAVES_T1[:] = [_ll18]
+            _insc_c = por_discord(q18i, {}, ev18, dry=True)
+            _LLAVES_T1[:] = [{}]
+            _insc_sin = por_discord(q18i, {}, ev18, dry=True)
+            _SOLAS[:] = []
+            ok(_se_anoto_como('777', _DATOS['padron']) == 'Vilca' and _insc_c == set() and _insc_sin == {q18i[0]['id']},
+               '… ni la cuenta que se anotó como alguien de la Lista (Vilca, sin cuenta cargada); sin la llave, sí')
+            # 📜 LA PISTA CON EL HISTORIAL (revisión del punto 18, 20/11/2026): después de «Deshacer», con el caché de
+            # verdad la cuenta de Vilca ya no se llama «danu», y lo único que queda es que se anotó así 4 veces en LKR
+            _LLAVES_T1[:] = [_ll18]
+            _DATOS.update({'padron': [{'raw': 'Vilca', 'pais': 'Perú', 'discord_id': _VI}], 'apodos': {}, 'donde': {},
+                           'inscritos': {}, 'inscritos_hist': {'filas': [
+                               ['1561000000000000000', 'LKR', _VI, 'danu', ''], ['1563000000000000000', 'LKR', _VI, 'danu', ''],
+                               ['1565000000000000000', 'LKR', _VI, 'danu', ''], ['1569000000000000000', 'LKR', _VI, 'danu', '']]}})
+            for _k18 in ('lista_por_id', 'hist_idx', 'hist_por', 'veces_idx'):
+                _DATOS.pop(_k18, None)
+            q18h = armar([(144, {'Tipo': nd, 'Detalle': 'DANU', 'Origen': 'evento #602'})], ev18)
+            ok('📜 En la temporada se anotó así la cuenta de Vilca' in q18h[0]['pistas']
+               and '⚔️ En el #602 «DANU» y Vilca van en el mismo lado (Octavos, Cuartos y Semifinales): son dos personas, '
+                   'aunque la cuenta que se anotó así sea la de Vilca' in q18h[0]['pistas']
+               and 'Por eso no se une solo' not in q18h[0]['pistas'],
+               'sin el apodo «danu», la pista del historial va con lo que dice la llave del #602 (y sin «por eso»)')
+            # ⚠️ «por eso no se une solo» sólo si `por_discord()` la habría unido: con la cuenta fuera de DDS, no
+            _DATOS.update({'apodos': {'danu': {_VI}}, 'donde': {_VI: ['DDS']}, 'inscritos_hist': {'filas': []}})
+            for _k18 in ('hist_idx', 'hist_por', 'veces_idx'):
+                _DATOS.pop(_k18, None)
+            _q18d = armar([(145, {'Tipo': nd, 'Detalle': 'DANU', 'Origen': 'evento #602'})], ev18)
+            _DATOS['donde'] = {_VI: ['URBF']}
+            _q18f = armar([(146, {'Tipo': nd, 'Detalle': 'DANU', 'Origen': 'evento #602'})], ev18)
+            ok('van en el mismo lado (Octavos, Cuartos y Semifinales): son dos personas, aunque la cuenta diga que es Vilca. '
+               'Por eso no se une solo' in _q18d[0]['pistas']
+               and 'aunque la cuenta diga que es Vilca' in _q18f[0]['pistas']
+               and 'Por eso no se une solo' not in _q18f[0]['pistas'],
+               '«por eso no se une solo» sólo si la habría unido: con la cuenta de Vilca fuera de DDS, se dice el hecho')
         finally:
             _DATOS.clear()
             _DATOS.update(_g18[0])
