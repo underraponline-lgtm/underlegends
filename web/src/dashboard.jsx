@@ -4042,6 +4042,8 @@ const HACE = [
   [/^Es la cuenta /, 'ese nombre es de esa cuenta de Discord: suma a su persona.'],
   [/^Terminó: la ganó /, 'ése es el campeón de la liga: entra al Salón, con el 2º y el 3º de la tabla, y se publica.'],
   [/^Todavía no terminó$/, 'no se vuelve a preguntar hasta que compita y pare otra vez.'],
+  // 🎯 la que vale sólo en los eventos de la pregunta (la revisión del punto 27, 20/11/2026): no se vuelve alias
+  [/\((en este evento|en sus \d+ eventos)\)$/, 'ese nombre es de esa persona sólo en este evento: no pasa a ser su alias.'],
   [/^Es /, 'ese nombre es de esa persona de la Lista.'],
   [/^(Ya está resuelto|Ya lo revisé)$/, 'sólo cierra la pregunta.'],
   [/^Sí, es el mismo/, 'se saca el repetido y queda uno solo.'],

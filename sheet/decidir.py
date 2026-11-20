@@ -4448,6 +4448,11 @@ def _svs_pregunta(p, ll=None, eventos=None):
     `None` si de alguno no se sabe —sin servidor, `distintos_aca()` no puede ver que un «no es» de FVS vale ahí—."""
     ll = _llaves_t1() if ll is None else ll
     eventos = (_DATOS.get('eventos') or {}) if eventos is None else eventos
+    # ⚠️ sin número de evento tampoco se sabe (revisión del punto 27, 20/11/2026): una pregunta de «bot /card» o del
+    # «backfill» daba `set()`, la pregunta ofrecía «Es X (en este evento)» y `aplicar()` la frenaba con «no sé de qué
+    # evento es: falta en Eventos Procesados», cuando no hay evento
+    if not _nums(p):
+        return None
     out = set()
     for n in _nums(p):
         e = tuple(eventos.get(str(n)) or ())
@@ -4473,6 +4478,35 @@ def claves_quien_de(p, ll=None, eventos=None):
             return {}
         out['%s · %s · %s · %s' % (nom, sv, fe, p['detalle'])] = str(n)
     return out
+
+
+def _contra_evidencia(p, real, padron):
+    """🎯 Lo que el repo dice en contra de que `p['detalle']` sea `real` en el evento de la pregunta, en palabras, o `''`:
+    su cuenta no está en ese servidor (`servidores_de`), su bandera es otra, o se anotó así desde otra cuenta. La #62
+    (Force 🇪🇸, #619, LKR): ForceGP no está en LKR, es 🇲🇽, y a «Force 🇪🇸» lo anotó la cuenta de MaYeuTyK (revisión
+    del punto 27, 20/11/2026)."""
+    out = []
+    fila = next((x for x in padron or () if norm(x.get('raw') or x.get('full') or '') == norm(real)), {}) or {}
+    did = str(fila.get('discord_id') or '')
+    svs_q = _svs_pregunta(p) or set()
+    if did and svs_q:
+        donde = _servidores_de(did, _datos('servidores_de') or {})
+        fuera = sorted(svs_q - set(donde)) if donde else []
+        if fuera:
+            out.append('%s no está en el servidor de %s' % (real, _y(fuera)))
+    try:
+        from padron_t1 import PAIS_ISO
+        iso = PAIS_ISO.get(str(fila.get('pais') or '').strip(), '') if fila else _iso_de_real(real)
+    except Exception:                                    # noqa: BLE001
+        iso = _iso_de_real(real)
+    bs = {_iso(b) for b in _BANDERA.findall(p.get('detalle') or '')}
+    if iso and bs and iso not in bs:
+        out.append('su bandera es %s' % ''.join(chr(0x1F1E6 + ord(c) - 97) for c in iso))
+    otras = [c for c in p.get('_insc') or [] if str(c.get('id') or '') != did]
+    if otras:
+        quien = otras[0].get('real') or otras[0].get('dueno') or otras[0].get('usuario') or 'otra persona'
+        out.append('a «%s» lo anotó la cuenta de %s' % (_sin_bandera(p.get('detalle')).strip(), quien))
+    return (' — y ' + _y(out)) if out else ''
 
 
 def _nota_distintos(det, real, akas):
@@ -5909,6 +5943,14 @@ def _pregunta(p):
         distinto = _son_distintos_de(det, svs_q if svs_q is not None else
                                      {((_DATOS.get('eventos') or {}).get(n) or ('', ''))[1] for n in _nums(p)})
         es = [x for x in dict.fromkeys(de_insc + dc + ll + sug + de_staff) if not distinto(x)]
+        # ⚠️ sin el servidor de algún evento, `aplicar()` frena lo que AKAs separa en algún lado (revisión del punto 27,
+        # 20/11/2026): ofrecerlo era ofrecer algo que después no se aplica
+        if svs_q is None:
+            try:
+                import construir_akas as AK
+                es = [x for x in es if not AK.son_distintos(det, x, _AKAS[0] if _AKAS else AK.cargar() or {})]
+            except Exception:                            # noqa: BLE001
+                pass
         return ('¿Quién es «%s»?%s' % (det, tambien),
                 ', '.join(sug) if sug else '—',
                 opciones_es(es, _alcance_de(det, svs_q) if svs_q is not None else (lambda y: ''),
@@ -6929,11 +6971,32 @@ def aplicar(preguntas, respuestas, repetidas, dry=True, padron=None, akas=None):
                                     'personas distintas en AKAs' % (p['detalle'], real)
                                     + (' — %s. Si eso cambió, avisa y se saca de AKAs' % nota[:160] if nota else ''))
                 continue
+            # 🔴 EL «ES X» DE SIEMPRE NO SE CONVIERTE SOLO EN «SÓLO EN ESTE EVENTO» (revisión del punto 27, 20/11/2026). La
+            # #62 de hoy («Force 🇪🇸», #619, LKR, Cuartos, 2.000) dice «Es ForceGP», contestada cuando la opción era ésa, y
+            # la prueba del repo la contradice: ForceGP no está en LKR, es 🇲🇽, y a «Force 🇪🇸» lo anotó la cuenta de
+            # MaYeuTyK. Es la regla del 17/11 («evidencia antes de corregir»): una decisión de Dlx es evidencia, y si la
+            # prueba la contradice se le pregunta. Queda frenada con lo que se sabe; para que valga sólo ahí, Dlx elige
+            # «Es X (en este evento)», que la pregunta ya ofrece y se aplica
+            if que == 'alias' and alc == 'evento':
+                n_ev = max(1, len(_nums(p)))
+                estados[p['id']] = ('⚠️ «%s» y «%s» están marcados como personas distintas en AKAs para otra bandera u '
+                                    'otro servidor%s%s. Si es %s sólo acá, elige «%s»'
+                                    % (p['detalle'], real, ' (%s)' % _nota_distintos(p['detalle'], real, akas)[:120]
+                                       if _nota_distintos(p['detalle'], real, akas) else '',
+                                       _contra_evidencia(p, real, padron), real, es_en_evento(real, n_ev)))
+                continue
             if que == 'quien' or alc == 'evento':
                 claves = claves_quien_de(p)
                 if not claves:
                     estados[p['id']] = ('⚠️ «%s» es %s sólo en este evento, y no sé de qué evento es: '
                                         'falta en Eventos Procesados' % (p['detalle'], real))
+                    continue
+                # ⚠️ y si ya jugó esa llave con su nombre, serían dos lugares de una persona (revisión del punto 27)
+                ya_esta = [n for n in dict.fromkeys(claves.values())
+                           if norm(_sin_bandera(real)) in _nombres_de_llave(_llaves_t1().get(str(n)) or {})]
+                if ya_esta:
+                    estados[p['id']] = ('⚠️ %s ya jugó el %s con su nombre: «%s» sería él dos veces en la misma llave'
+                                        % (real, ', '.join('#%s' % n for n in ya_esta), p['detalle']))
                     continue
                 nota = _nota_distintos(p['detalle'], real, akas).rstrip('. ')
                 por_que = ('Dlx en ✅ Decidir: «%s»' % r[0]
@@ -10529,10 +10592,10 @@ def _self_check():
            and distintos_aca('JAHNO 🇦🇷', 'Juano', _ak16, {'FFA'}, _sg),
            'R16: el «no es» de Dlx vale con su bandera y en su servidor; sin ninguno de los dos, en todos')
         # (16b) 🎯 Y LA RESPUESTA SE APLICA CON EL MISMO FRENO QUE LA PREGUNTA (la auditoría de los lectores, punto 27,
-        # 19/11/2026). La #58 era «Force 🇪🇸» del #619 ((sin titulo), LKR, 05/11, Cuartos, 2.000): la pregunta ofrecía
-        # «Es ForceGP», Dlx la contestó el 13/11 y `aplicar()` la frenaba con el `son_distintos()` global, por lo del Force
-        # 🇲🇽 de FVS. La #2 es el Force de FVS UNDER (#461, 26/09): ahí lo del 12/10 sí vale
-        _g27, _g27a = list(_LLAVES_T1), list(_AKAS)
+        # 19/11/2026). «Force 🇪🇸» del #619 ((sin titulo), LKR, 05/11, Cuartos, 2.000; la #62 de la grilla el 20/11): la
+        # pregunta ofrecía «Es ForceGP», Dlx la contestó el 13/11 y `aplicar()` la frenaba con el `son_distintos()` global,
+        # por lo del Force 🇲🇽 de FVS. El Force de FVS UNDER (#461, 26/09) es otra: ahí lo del 12/10 sí vale
+        _g27 = (list(_LLAVES_T1), list(_AKAS), dict(_DATOS))
         try:
             _LLAVES_T1[:] = [{'619': {'n': 619, 'nombre': '(sin titulo)', 'sv': 'LKR', 'fecha': '05/11'},
                               '461': {'n': 461, 'nombre': 'FVS UNDER', 'sv': 'FVS', 'fecha': '26/09'}}]
@@ -10557,40 +10620,72 @@ def _self_check():
                and interpretar(dict(_f619, tipo='alta'), 'Es ForceGP (en este evento)')[0] == 'alias',
                '«Es X (en este evento)» se lee como X sólo en ese evento, no como alguien llamado «X (en este evento)»')
             _f2ev = dict(_f619, origenes=['evento #619', 'evento #999'])
+            _fsin = dict(_f619, id='fsin', origen='bot /card', origenes=['bot /card'])
             ok(claves_quien_de(_f619) == {'(sin titulo) · LKR · 05/11 · Force 🇪🇸': '619'} and claves_quien_de(_f999) == {}
                and claves_quien_de(_f2ev) == {} and _svs_pregunta(_f619) == {'LKR'} and _svs_pregunta(_f999) is None
-               and _svs_pregunta(_f2ev) is None,
-               'la clave de `quien` es la de R21 (la llave guardada); si falta un evento, ninguna: no se aplica a medias')
-            _pd27 = [{'raw': 'ForceGP', 'pais': 'México'}, {'raw': 'Florez'}]
-            _e27 = aplicar([_f619, _f461, _f999], {'f619': ('Es ForceGP', ''), 'f461': ('Es ForceGP', ''),
-                                                   'f999': ('Es ForceGP', '')}, [], dry=True, padron=_pd27, akas=_ak16)
-            _q27 = dict(aplicar.quien)
-            ok('f619' not in _e27 and list(_q27) == ['(sin titulo) · LKR · 05/11 · Force 🇪🇸']
-               and _q27['(sin titulo) · LKR · 05/11 · Force 🇪🇸']['es'] == 'ForceGP' and aplicar.pares == [],
-               'la #58 se aplica en seco: Force 🇪🇸 es ForceGP sólo en el #619, y nada va a AKAs')
+               and _svs_pregunta(_f2ev) is None and _svs_pregunta(_fsin) is None,
+               'la clave de `quien` es la de R21 (la llave guardada); si falta un evento, ninguna; y sin número de evento '
+               '(«bot /card»), tampoco se sabe el servidor')
+            # 🗂️ el servidor de la llave guardada, cuando el evento no está en `Eventos Procesados` (revisión del punto 27)
+            _LLAVES_T1[0]['700'] = {'n': 700, 'nombre': 'X', 'sv': 'FFA', 'fecha': '01/11'}
+            ok(_svs_pregunta(dict(_f619, origen='evento #700', origenes=['evento #700'])) == {'FFA'},
+               'sin el evento en Eventos Procesados, el servidor sale de la llave guardada')
+            del _LLAVES_T1[0]['700']
+            # 🔴 la respuesta vieja «Es ForceGP» del #619 NO se convierte sola (revisión del punto 27, 20/11/2026): la prueba
+            # del repo la contradice —ForceGP no está en LKR, es 🇲🇽, y a «Force 🇪🇸» lo anotó la cuenta de MaYeuTyK—
+            _pd27 = [{'raw': 'ForceGP', 'pais': 'México', 'discord_id': '884190151180447744'}, {'raw': 'Florez'}]
+            _DATOS['servidores_de'] = {'884190151180447744': ['DRA', 'FFA', 'URBF', 'FFS', 'ACAD', 'FVS']}
+            _DATOS['donde'] = {}
+            _f619i = dict(_f619, _insc=[{'id': '756958777126682674', 'usuario': 'mayeutyk', 'real': 'MaYeuTyK', 'sv': ['LKR']}])
+            _e27 = aplicar([_f619i, _f461, _f999], {'f619': ('Es ForceGP', ''), 'f461': ('Es ForceGP', ''),
+                                                    'f999': ('Es ForceGP', '')}, [], dry=True, padron=_pd27, akas=_ak16)
+            ok(_e27.get('f619', '').startswith('⚠️ «Force 🇪🇸» y «ForceGP» están marcados como personas distintas en AKAs '
+                                               'para otra bandera u otro servidor')
+               and 'ForceGP no está en el servidor de LKR' in _e27['f619'] and 'su bandera es 🇲🇽' in _e27['f619']
+               and 'lo anotó la cuenta de MaYeuTyK' in _e27['f619']
+               and _e27['f619'].endswith('elige «Es ForceGP (en este evento)»')
+               and not aplicar.quien and aplicar.pares == [],
+               'el «Es ForceGP» viejo del #619 queda frenado con lo que dice el repo, y nada se escribe  %s' % _e27.get('f619'))
             ok(_e27.get('f461', '').startswith('⚠️ «Force» y «ForceGP» están marcados como personas distintas')
                and 'el Force 🇲🇽 de FVS no es ForceGP' in _e27['f461'],
-               'la #2 (FVS UNDER) sigue frenada, y dice qué la frena: lo de Dlx del 12/10')
+               'FVS UNDER (#461) sigue frenada, y dice qué la frena: lo de Dlx del 12/10')
             ok(_e27.get('f999', '').startswith('⚠️ «Force 🇪🇸» y «ForceGP» están marcados'),
                'sin el servidor del evento no se sabe si lo del 12/10 vale ahí: queda frenada')
             _e27 = aplicar([_f619, _f461], {'f619': ('Es ForceGP (en este evento)', ''),
                                             'f461': ('Es ForceGP (en este evento)', '')}, [], dry=True, padron=_pd27,
                            akas=_ak16)
-            ok('f619' not in _e27 and list(aplicar.quien) == list(_q27) and _e27.get('f461', '').startswith('⚠️'),
-               'la opción nueva hace lo mismo, y en FVS UNDER tampoco pasa')
+            ok('f619' not in _e27 and list(aplicar.quien) == ['(sin titulo) · LKR · 05/11 · Force 🇪🇸']
+               and aplicar.quien['(sin titulo) · LKR · 05/11 · Force 🇪🇸']['es'] == 'ForceGP' and aplicar.pares == []
+               and _e27.get('f461', '').startswith('⚠️'),
+               '«Es ForceGP (en este evento)», elegido, vale sólo en el #619 y no va a AKAs; en FVS UNDER no pasa')
+            # 🎯 lo que Dlx dice «sólo en este evento» queda así aunque AKAs no los separe (revisión del punto 27, M7)
+            aplicar([_f619], {'f619': ('Es Florez (en este evento)', '')}, [], dry=True, padron=_pd27, akas=_ak16)
+            ok(list(aplicar.quien) == ['(sin titulo) · LKR · 05/11 · Force 🇪🇸'] and not aplicar.pares,
+               '«Es Florez (en este evento)» queda en `quien`, no como alias global')
             aplicar([_f619], {'f619': ('Es Florez', '')}, [], dry=True, padron=_pd27, akas=_ak16)
             ok(aplicar.pares == [['Force', 'Florez', '🇪🇸']] and not aplicar.quien,
                'lo que AKAs no separa sigue siendo el alias de siempre')
+            # ⚠️ y si ya jugó esa llave con su nombre, serían dos lugares de una persona
+            _LLAVES_T1[0]['619']['tabla'] = [['ForceGP', 'Octavos', 625]]
+            _e27 = aplicar([_f619], {'f619': ('Es ForceGP (en este evento)', '')}, [], dry=True, padron=_pd27, akas=_ak16)
+            ok(_e27.get('f619', '').startswith('⚠️ ForceGP ya jugó el #619 con su nombre') and not aplicar.quien,
+               'si ForceGP ya está en la tabla del #619, «Force 🇪🇸» no puede ser él también')
+            _LLAVES_T1[0]['619'].pop('tabla')
             # y la pregunta de verdad, con las sugerencias de su fila de `Pendientes` («ForceGP, Florez, Flores»)
             _AKAS[:] = [_ak16]
             _o619 = _pregunta(dict(_f619, match='ForceGP, Florez, Flores'))[2]
             _o461 = _pregunta(dict(_f461, match='ForceGP, Florez, Flores'))[2]
+            _osin = _pregunta(dict(_fsin, match='ForceGP, Florez, Flores'))[2]
             ok('Es ForceGP (en este evento)' in _o619 and 'Es ForceGP' not in _o619 and 'Es Florez' in _o619
-               and not any('ForceGP' in o for o in _o461) and 'Es Florez' in _o461,
-               'la #58 ofrece «Es ForceGP (en este evento)»; la #2 (FVS UNDER), ningún ForceGP')
+               and not any('ForceGP' in o for o in _o461) and 'Es Florez' in _o461
+               and not any('ForceGP' in o for o in _osin) and 'Es Florez' in _osin,
+               'el #619 ofrece «Es ForceGP (en este evento)»; FVS UNDER, ningún ForceGP; y sin servidor (bot /card) '
+               'tampoco: no se ofrece lo que después no se aplica')
         finally:
-            _LLAVES_T1[:] = _g27
-            _AKAS[:] = _g27a
+            _LLAVES_T1[:] = _g27[0]
+            _AKAS[:] = _g27[1]
+            _DATOS.clear()
+            _DATOS.update(_g27[2])
         # (18) el Dashboard lee `t` como número
         _SOLAS_D['d'] = {'solas': [{'id': 'z', 't': _ahora_ms()}, {'id': 'v', 't': '2020-01-01T00:00:00Z'}]}
         _sw = solas_web()
