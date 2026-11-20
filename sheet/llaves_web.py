@@ -557,8 +557,10 @@ def _juntar(bs):
     return out
 
 
-#: 🏆 la parte de la nota con los demás que pasan de un grupo (`llaves_a_entrada.TAMBIEN_PASA`)
-_TAMBIEN = re.compile(r'también pasa\s*:\s*([^;|]+)')
+#: 🏆 la parte de la nota con los demás que pasan de un grupo (`llaves_a_entrada.TAMBIEN_PASA`). Se corta también en
+#: «·», que es como el lector pega la ruta del evento al final de cada nota (« · cuenta nueva, con su anuncio»): sin
+#: eso el último que pasa se dibujaba con la ruta pegada. El mismo corte que el motor (20/11/2026, #593)
+_TAMBIEN = re.compile(r'también pasa\s*:\s*([^;|·]+)')
 _RESOLVER = []
 
 
@@ -1192,6 +1194,13 @@ def _self_check():
        and _con_los_que_pasan([[['A', 'B'], 'A', 'triple (4 bandas, pasan 2)']]) == [[['A', 'B'], 'A', 'triple (4 bandas, pasan 2)']],
        'un grupo donde pasan varios: los demás de la nota entran al grupo, con su nombre de la Lista, y el ganador dice '
        'todos; sin esa parte de la nota, queda como estaba  %s' % ([g_tp, g_tp2],))
+    # ⚠️ y con la ruta del evento pegada al final (« · cuenta nueva, con su anuncio», 20/11/2026, el corte del motor en
+    #    #593): el último que pasa se dibuja solo, sin la ruta pegada
+    g_rt = _con_los_que_pasan([[['Gocho', 'Lord'], 'Gocho',
+                                'triple (6 bandas, pasan 3); también pasa: cronox / za · cuenta nueva, con su anuncio']],
+                              resolver=lambda x: {'za': 'Provenza'}.get(x, x))
+    ok(g_rt[0][0] == ['Gocho', 'cronox', 'Provenza', 'Lord'],
+       'y con « · cuenta nueva, con su anuncio» al final de la nota, el último que pasa sin la ruta  %s' % (g_rt,))
     ok(r['nombre'] == 'PRUEBA VOL.2', 'el nombre sin el subrayado de Discord')
     ok(r['tabla'][0][:2] == ['Ana', 'Campeón'], 'la tabla, de más puntos a menos')
     ok(r['dia'] == '2026-09-24', 'la fecha con año  (%s)' % r['dia'])

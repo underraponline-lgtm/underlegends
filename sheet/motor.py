@@ -1224,6 +1224,11 @@ def procesar(batallas, num, fecha, servidor, participantes=None,
         if not puesto:
             continue
         g = str(b.get('ganador') or '').strip()
+        # ⚠️ y se corta también en «·»: es como el lector le pega a TODAS las notas de un evento la ruta por la que entró
+        # (`llaves_a_entrada.RUTA_CUENTA_NUEVA`, « · cuenta nueva, con su anuncio»). Sin ese corte el último que pasa
+        # quedaba «Solo · cuenta nueva, con su anuncio», `equipo()` lo partía por la coma y el que pasa solo era un
+        # equipo de dos fantasmas: medido con las filas de #593 y ese sufijo, 5 nombres inventados y ~2.200 puntos.
+        # Ningún nombre del padrón lleva «·»
         tambien = [x.strip() for mq in re.finditer(r'también pasa\s*:\s*([^;|·]+)', str(b.get('notas') or ''), re.I)
                    for x in mq.group(1).split(' / ')]
         pk = _pk(b)
@@ -1834,6 +1839,16 @@ def _self_check():
     ok('… y el pokemon del equipo de la nota no cobra ni divide',
        'Poke' not in _p593k and _p593k.get('GHV', {}).get('puntos') == t16['16+']['r32'] // 2,
        '%s · %s' % (_p593k.get('GHV'), _p593k.get('Poke')))
+    # ⚠️ y con la ruta del evento pegada al final de cada nota, como la pega el lector cuando la llave es de una cuenta
+    #    nueva (`llaves_a_entrada.RUTA_CUENTA_NUEVA`): «…; también pasa: Okam + GHV / Mini / Solo · cuenta nueva, con su
+    #    anuncio». Sin cortar en «·» el que pasa solo era «Solo · cuenta nueva» + «con su anuncio», un equipo de dos
+    #    fantasmas que cobraba, y Okam y GHV dividían de más
+    _ruta = ' · cuenta nueva, con su anuncio'
+    _p593r, _ = _pp([dict(b, notas=(b.get('notas') or '') + _ruta) for b in _l593])
+    _fant = sorted(k for k in _p593r if '·' in k or 'anuncio' in k or 'cuenta' in k)
+    ok('#593 con « · cuenta nueva, con su anuncio» al final de la nota: ningún fantasma, y GHV sigue en la mitad de 625',
+       not _fant and _p593r.get('GHV', {}).get('puntos') == t16['16+']['r32'] // 2 and 'Solo' not in _p593r,
+       '%s · %s' % (_fant, _p593r.get('GHV')))
     # 👥 la llave que escribe sus equipos con « y » (la DDS del 10/10, #444) y 🚫 «WALKOVER», que no es nadie
     _cy, _ecy = _pp([{'ronda': 'cuartos', 'ladoA': 'Sol Y Sad', 'ladoB': 'WALKOVER', 'ganador': 'Sol Y Sad',
                       'notas': 'Revivido: WALKOVER'},

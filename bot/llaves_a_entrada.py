@@ -2204,8 +2204,11 @@ def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None, formato='', hi
             caen = [l for l in lados if l not in pasan]
             # 🏆 Y LOS DEMÁS QUE PASAN, EN LA NOTA (Dlx, 14/10/2026, con la PRITTY FREE: «la llave no fue detectada
             # correctamente que digamos»). Cada fila es «el primero que pasó contra uno que cayó», así que al segundo
-            # que pasa no lo anotaba nadie: verc, agus, Nemi, cronox y za no salían en los octavos de su grupo. No
-            # cambia ningún pago (el motor sólo mira quién cayó); la llave de la página lo dibuja (`llaves_web.armar()`)
+            # que pasa no lo anotaba nadie: verc, agus, Nemi, cronox y za no salían en los octavos de su grupo. La llave
+            # de la página lo dibuja (`llaves_web.armar()`). ⚠️ Y DESDE EL 20/11/2026 CAMBIA PAGOS: el motor la lee en
+            # el bucle de la regla 4.51 («Ganó en equipo y no siguió»), así que el EQUIPO de esta nota que no sigue
+            # cobra su parte de la ronda, como el ganador de la fila (PichulaMc en #563, GHV en #593). El que pasa solo
+            # y no sigue, no: ése es el 1 contra 1 de Geoka
             nota = 'triple (%d bandas, pasan %d)' % (len(lados), len(pasan))
             if len(pasan) > 1:
                 nota += '; ' + TAMBIEN_PASA + ' ' + ' / '.join(_v(x) for x in pasan[1:])
@@ -2465,7 +2468,9 @@ def _nombres_de_fila(fila):
     out = [fila.get(k) for k in ('ladoA', 'ladoB', 'ganador') if fila.get(k)]
     notas = str(fila.get('notas') or '')
     out += [q.group(2) for q in re.finditer(r'(cobra\s*:\s*)([^;|]+)', notas, re.I)]
-    out += [x.strip() for q in re.finditer(r'(también pasa\s*:\s*)([^;|]+)', notas) for x in q.group(2).split(' / ')]
+    # ⚠️ «también pasa:» se corta también en «·», como en el motor (20/11/2026): es como se pega al final de cada nota
+    # la ruta del evento (« · cuenta nueva, con su anuncio», `RUTA_CUENTA_NUEVA`)
+    out += [x.strip() for q in re.finditer(r'(también pasa\s*:\s*)([^;|·]+)', notas) for x in q.group(2).split(' / ')]
     out += [q.group(2) for q in NOTA_CON_NOMBRE.finditer(notas)]
     return out
 
@@ -2494,8 +2499,10 @@ def _en_cada_nombre(filas, f):
                                    fila['notas'], flags=re.I)
         # 🏆 y los demás que pasan de un grupo (14/10/2026): son nombres de ese servidor como los de los lados
         if TAMBIEN_PASA in str(fila.get('notas') or ''):
-            fila['notas'] = re.sub(r'(también pasa\s*:\s*)([^;|]+)',
-                                   lambda q: q.group(1) + ' / '.join(cambia(x.strip()) for x in q.group(2).split(' / ')),
+            # (cortado también en «·», como `_nombres_de_fila()`, y con el espacio de antes del «·» en su lugar)
+            fila['notas'] = re.sub(r'(también pasa\s*:\s*)([^;|·]+)',
+                                   lambda q: q.group(1) + ' / '.join(cambia(x.strip()) for x in q.group(2).split(' / '))
+                                   + q.group(2)[len(q.group(2).rstrip()):],
                                    fila['notas'])
     return filas
 
@@ -7336,6 +7343,14 @@ def _self_check():
          _nn_ev[0]['ladoB'] == 'AKARK'
          and _nn_ev[0]['notas'] == 'triple (3 bandas, pasan 2); también pasa: DESUU 🇨🇱; Drafteado: AKARK'
          and _nn_pb[0]['notas'] == 'Revivido: Carlosss'),
+        # ⚠️ «también pasa:» con la ruta del evento al final (« · cuenta nueva, con su anuncio», 20/11/2026, el corte del
+        #    motor en #593): el último que pasa cambia, y la ruta queda como estaba, con su espacio
+        ('y «también pasa:» con « · cuenta nueva, con su anuncio» al final: el último cambia y la ruta queda intacta',
+         otro_en_servidor([{'ladoA': 'A', 'ladoB': 'B', 'ganador': 'A',
+                            'notas': 'triple (4 bandas, pasan 2); también pasa: Yo mc 🇨🇱 · ' + RUTA_CUENTA_NUEVA}],
+                          'FFA', mapa={'FFA': {'yomc': 'Cronox'}})[0]['notas']
+         == 'triple (4 bandas, pasan 2); también pasa: Cronox · ' + RUTA_CUENTA_NUEVA
+         and _nombres_de_fila({'notas': 'también pasa: Okam + GHV / Solo · ' + RUTA_CUENTA_NUEVA})[-1] == 'Solo'),
         ('ganó su octavo y no siguió: con la decisión de Dlx, su batalla dice «cobra: Geoka» y nada más cambia',
          _fc_si[0]['notas'] == 'triple (3 bandas); cobra: Geoka 🇦🇷' and _fc_si[1]['notas'] == ''
          and not any('cobra' in f['notas'] for f in _fc_no)),
