@@ -1035,15 +1035,17 @@ def rotular_afiche(texto, publicado=None):
     repite «Freestyle Master Series» / «LINE UP» / «#FMSColombia» en cada tarjeta, y debajo «CONFIRMADO» / «ZZZ», el
     primer confirmado. Al título se le pega un renglón corto que aparezca antes del primer campo, así que el evento
     quedó «Freestyle Master Series ZZZ» y así llegó a la página y a Discord. Los rótulos del line-up (`_ROTULO_LINEUP`)
-    no son nombre, y lo que viene debajo de uno es la gente, no el evento. ⚠️ NO SE PIDE QUE EL CORTO SEA EL SEGUNDO
+    no son nombre, y lo que viene debajo de uno que va DESPUÉS del nombre es la gente, no el evento. ⚠️ Un rótulo al
+    principio, antes de cualquier nombre, es el encabezado del afiche: el nombre viene abajo («LINE UP» / «LA COMPE» /
+    «VOL2» es LA COMPE VOL2). ⚠️ NO SE PIDE QUE EL CORTO SEA EL SEGUNDO
     RENGLÓN: «Red Bull» / «19 CONTRA» / «TODOS» (DDF, 09/11) y «321» / «Red Bull» / «BATALA» (DDF, 15/11) se llaman
     «Red Bull TODOS» y «321 BATALA» justamente por eso; medido sobre los 88 afiches leídos, pedirlo cambiaba esos dos
     nombres y otros dos.
 
     🔴 EL AFICHE DE OTRA FECHA NO ES UN ANUNCIO (auditoría de los lectores, 19/11/2026). Con `publicado` —cuándo se
     subió—, si la fecha escrita ya pasó o cae a más de `AFICHE_DIAS` días, se devuelve vacío: la JORNADA 1 de FMS en
-    Vorterix (LKR, 02/11: «DOM. 18 DE OCTUBRE», dos semanas antes) y la Red Bull Batalla del «7 DE FEBRERO» (LKR, 30/10,
-    tres veces) entraron al calendario: 56 horas la JORNADA, hasta 20 la Red Bull. Ver `_fecha_fuera()`. ⚠️ NO SE
+    Vorterix (LKR, 02/11: «DOM. 18 DE OCTUBRE», dos semanas antes) y la Red Bull Batalla del «7 DE FEBRERO» (LKR, 30/10
+    dos veces y 02/11) entraron al calendario: 56 horas la JORNADA, hasta 20 la Red Bull. Ver `_fecha_fuera()`. ⚠️ NO SE
     PIDE una hora que se pueda convertir: `cuando.momento()` no sabe cuándo es en 19 de los 26 afiches que entraron,
     y pedirla sacaría del calendario al menos 9 eventos reales (MUERTE SUBITA, RED BULL CREW ×2, DUO STYLE, 321
     BATALA, TORNEO CLASIFICATORIO…). Sin fecha con el mes escrito, el afiche queda como hasta hoy."""
@@ -1084,16 +1086,22 @@ def rotular_afiche(texto, publicado=None):
 
 #: los rótulos de un line-up, que van arriba de cada nombre y no son el nombre del evento (#562, ver `rotular_afiche()`)
 _ROTULO_LINEUP = re.compile(r'^(?:LINE ?-? ?UP|CONFIRMAD[OA]S?)$')
-#: 📅 a cuántos días de publicado puede caer la fecha del afiche. Medido sobre los 26 afiches que entraron al
-#: calendario: los eventos de verdad caen entre el mismo día y 17 días después (FREESTYLE MASTER HONGO, 07/10 para el
-#: 24/10); lo que no era de Discord, a 100 días (la Red Bull del 7 de febrero) o ya jugado (JORNADA 1)
+#: 📅 a cuántos días de publicado puede caer la fecha del afiche. Medido sobre los afiches leídos por la IA (el historial
+#: de `datos/ocr_anuncios.json`, 96 al 20/11): los eventos de verdad caen entre el mismo día y 21 días después (DISCORD
+#: STYLE 20, DDS, subido el 08/11 para el 29/11; después, FREESTYLE MASTER HONGO a 17); lo que no era de Discord, a 97 y
+#: 100 días (la Red Bull del 7 de febrero) o ya jugado (la JORNADA 1: a 350, contada hacia adelante)
 AFICHE_DIAS = 45
 
 
 def _fecha_fuera(resto, publicado):
     """¿La fecha escrita del afiche (con el mes: `cuando._fecha_escrita()`) ya pasó, o cae a más de `AFICHE_DIAS` días de
     `publicado`? `resto` son los renglones ya rotulados. La FECHA primero y, si no trae el mes, el HORARIO, igual que
-    `cuando.hora_bandera()`. Un día de tolerancia hacia atrás, para el que se sube pasada la medianoche."""
+    `cuando.hora_bandera()`. Un día de tolerancia hacia atrás, para el que se sube pasada la medianoche.
+
+    🔴 TAMBIÉN EN EL CAMBIO DE AÑO (revisión del 20/11/2026). Se probaba el año de `publicado` y el siguiente, nunca el
+    anterior: «31 DE DICIEMBRE» subido el 01/01 a las 02:30 UTC —el 31 a la noche en América— daba el 31/12 del año
+    que viene y se descartaba. La T1 cierra el 31/12, y esa noche puede haber eventos. Un año que no tiene esa fecha
+    (el 29 de febrero) se saltea; si ninguno la tiene, no está fuera, como antes."""
     import datetime as dt
     import cuando as _C
     pub = _C._leer_iso(str(publicado or '').replace('Z', ''))
@@ -1104,14 +1112,16 @@ def _fecha_fuera(resto, publicado):
     fe = next((f for k in ('fecha', 'horario') for l, t in tipo if t == k for f in [_C._fecha_escrita(l)] if f), None)
     if not fe:
         return False
-    for y in (pub.year, pub.year + 1):
+    valida = False
+    for y in (pub.year - 1, pub.year, pub.year + 1):
         try:
             d = dt.date(y, fe[0], fe[1])
         except ValueError:
-            return False
+            continue
+        valida = True
         if d >= pub.date() - dt.timedelta(days=1):
             return (d - pub.date()).days > AFICHE_DIAS
-    return True
+    return valida
 
 
 def _ocr_memoria(ruta=None):
@@ -2038,25 +2048,47 @@ def _self_check():
     print('   %s la imagen que sube la Liga (Dlx o su bot) no se lee como afiche; la de un organizador, sí%s'
           % ('✅' if ok else '🔴', '' if cuentas else '  (las cuentas no son las de avisos.js o verificados.py)'))
     # 🔴 EL AFICHE DE OTRA FECHA (LKR, con el texto que devolvió la IA): la JORNADA 1 de FMS en Vorterix, subida el 02/11
-    # para el 18/10, y la Red Bull Batalla del 7 de febrero, subida el 30/10. Sin cuándo se publicó, como hasta hoy
-    _jor = ('JORNADA 1\nBUENOS AIRES\nDOM. 18 DE OCTUBRE\nLUGAR: TEATRO VORTERIX\nINICIO FMS: 17:30H\n'
+    # para el 18/10, y la Red Bull Batalla del 7 de febrero, subida el 30/10 (dos veces) y el 02/11. Sin cuándo se
+    # publicó, como hasta hoy. Y el más lejano de verdad, que estuvo en el calendario: DISCORD STYLE 20 (DDS, msg
+    # 1568858360151941140), subido el 08/11 para el 29/11, a 21 días (el texto de la IA, sin los horarios de cada país)
+    _jor =('JORNADA 1\nBUENOS AIRES\nDOM. 18 DE OCTUBRE\nLUGAR: TEATRO VORTERIX\nINICIO FMS: 17:30H\n'
             'ENTRADAS EN: FMS.TV\nOCB | VORTERIX | mts | ALLACCESS')
     _rb = ('Red Bull\nBATALLA\n5 VIDAS\n\nY O I K E R \t\t\t\t\tJ O T A\n8 : 0 0 \t\t\t\t\t\t8 : 0 0\n\nC H U T Y\n\n'
            '7 DE FEBRERO\n\n16 HRS MEX | 17 HRS COL | 19 HRS ARG | 23 HRS ESP\n\nredbull.com/batalla')
     _hongo = 'FREESTYLE MASTER\nHONGO\n24 DE OCTUBRE\n20:00'
+    _ds20 = ('DISCORD STYLE FREESTYLE LEAGUE\n\nDISCORD STYLE 20\n\nUNA ÚLTIMA JORNADA\nUN RECUERDO MÁS QUE DEJAR\n\n'
+             'FECHA: DOMINGO \n29 DE NOVIEMBRE\n\nHORA: 7:00 PM PERÚ\n\nHORARIOS INTERNACIONALES\n\nPERÚ: 7:00 PM\n'
+             'ESPAÑA: 1:00 AM DEL LUNES 30\n\nINSCRIPCIONES\nSE ABRIRÁN UNOS DÍAS ANTES.')
     ok = (rotular_afiche(_jor, '2026-11-02T11:19:25+00:00') == ''
           and parsear(dict(afiche, content='@everyone\n' + rotular_afiche(_jor, '2026-11-02T11:19:25+00:00')),
                       'LKR', 'anuncios') is None
           and rotular_afiche(_rb, '2026-10-30T00:23:47+00:00') == ''
           and parsear(dict(afiche, content='@everyone\n' + rotular_afiche(_rb)), 'LKR', 'anuncios') is not None
           and rotular_afiche(_hongo, '2026-10-07T04:02:39+00:00') != ''
+          and rotular_afiche(_ds20, '2026-11-08T05:23:01+00:00') != ''
           and rotular_afiche(leido, afiche['timestamp']) == rotular_afiche(leido)
           and rotular_afiche(_dds, af_dds['timestamp']) == rotular_afiche(_dds)
           # ⚠️ pasada la medianoche, el de ayer sigue: un día de tolerancia
-          and rotular_afiche('LA COMPE\n18 DE OCTUBRE\n9 PM', '2026-10-19T03:30:00') != '')
+          and rotular_afiche('LA COMPE\n18 DE OCTUBRE\n9 PM', '2026-10-19T03:30:00') != ''
+          # 🔴 y en el cambio de año: el 31/12 subido el 01/01 a las 02:30 UTC (el 31 a la noche en América) sigue;
+          # subido el 03/01, ya pasó
+          and rotular_afiche('GRAN CIERRE\n31 DE DICIEMBRE\n11 PM ARGENTINA', '2027-01-01T02:30:00+00:00') != ''
+          and rotular_afiche('GRAN CIERRE\n31 DE DICIEMBRE\n11 PM ARGENTINA', '2027-01-03T02:30:00+00:00') == ''
+          # ⚠️ el 29 de febrero no corta la búsqueda: 2026 y 2027 no lo tienen, 2028 sí (a 90 días: fuera; a 9, no)
+          and rotular_afiche('LA COMPE\n29 DE FEBRERO\n9 PM', '2027-12-01T18:00:00') == ''
+          and rotular_afiche('LA COMPE\n29 DE FEBRERO\n9 PM', '2028-02-20T18:00:00') != '')
+    # ⚠️ y `leer()` le pasa cuándo se publicó: sin eso, nada de lo de arriba llega al ciclo y estos casos seguirían en
+    # verde, porque prueban `rotular_afiche()` suelta
+    try:
+        import inspect as _ins
+        pasa_pub = "rotular_afiche(t_img, m.get('timestamp'))" in _ins.getsource(leer)
+    except (OSError, TypeError):
+        pasa_pub = False
+    ok = ok and pasa_pub
     mal += not ok
     print('   %s un afiche cuya fecha ya pasó (JORNADA 1, 02/11 para el 18/10) o cae a más de %d días (Red Bull, 30/10 '
-          'para el 7/2) no es un anuncio; el de 17 días (HONGO), sí' % ('✅' if ok else '🔴', AFICHE_DIAS))
+          'y 02/11 para el 7/2) no es un anuncio; el de 21 días (DISCORD STYLE 20) y el 31/12 subido el 01/01, sí%s'
+          % ('✅' if ok else '🔴', AFICHE_DIAS, '' if pasa_pub else '  (leer() no le pasa cuándo se publicó)'))
     # 🔴 #562 (LKR, 02/11/2026): el line-up de la FMS Colombia, con el texto que devolvió la IA. El «ZZZ» de abajo del
     # «CONFIRMADO» se pegaba al nombre; ahora el nombre es «Freestyle Master Series», VALHALLA VOL1 sigue entero y
     # «Red Bull» / «19 CONTRA» / «TODOS» (DDF, 09/11/2026) sigue siendo «Red Bull TODOS»
