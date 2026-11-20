@@ -4001,7 +4001,32 @@ def _ms_de_id(mid):
     return (i >> 22) + 1420070400000 if i > 0 else None
 
 
-def publicaciones_conocidas(ver_llaves=None, releer=None):
+def _borradas_guardadas(ruta=None):
+    """`{id del mensaje borrado: {'canal', 'sv', 'ronda', 'pares', 'fecha', 'de'}}`: las publicaciones borradas que el
+    lector ya reconoció (`fecha_de_la_borrada()`), guardadas en `NOMBRES` (`borradas`) con `--aplicar`. Sin vencimiento:
+    ver `publicaciones_conocidas()`."""
+    try:
+        with io.open(ruta or NOMBRES, encoding='utf-8') as f:
+            return (json.load(f) or {}).get('borradas') or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def borradas_a_guardar(grupos, guardadas):
+    """`{id del mensaje borrado: lo que se guarda}` de los grupos que `marcar_borradas()` marcó con una publicación borrada
+    que no estaba guardada todavía. Pura. Ver `publicaciones_conocidas()`."""
+    out = {}
+    for g in grupos:
+        b = g.get('_borrada') or {}
+        for c in b.get('conocidas') or ():
+            if c.get('id') and c['id'] not in guardadas:
+                out[c['id']] = {'canal': c.get('canal') or '', 'sv': c.get('sv') or '', 'ronda': c.get('ronda') or '',
+                                'pares': c.get('pares') or [], 'fecha': b.get('fecha') or '',
+                                'de': sorted(str(h.get('msg_id')) for h in g.get('llaves') or [] if h.get('msg_id'))}
+    return out
+
+
+def publicaciones_conocidas(ver_llaves=None, releer=None, guardadas=None):
     """🗑️ `[{'id', 'canal', 'sv', 'ms', 'ronda', 'pares', 'de'}]`: los mensajes de llave que el repo recuerda aunque
     Discord ya no los devuelva, cada uno con su primera ronda (`_primera_ronda()`). Para `fecha_de_la_borrada()`.
 
@@ -4011,7 +4036,14 @@ def publicaciones_conocidas(ver_llaves=None, releer=None):
     · La cola de relectura (`releer_llaves.json`), con la primera ronda que guarda desde el 20/11/2026
       (`marcar_releer()`) y, en `antes`, la publicación borrada que esa llave ya tenía: así la fecha sigue mientras la
       nueva espera, aunque la vieja ya no esté ni en #veredictos. ⚠️ Las entradas de antes no traen parejas: no cuentan,
-      y el nombre solo no alcanza (el título se reutiliza: ver el encabezado)."""
+      y el nombre solo no alcanza (el título se reutiliza: ver el encabezado).
+    · 🔴 Y LO QUE EL LECTOR YA RECONOCIÓ, guardado en `NOMBRES` (`borradas`, `_borradas_guardadas()`), SIN VENCIMIENTO
+      (revisión del frente, 20/11/2026). Las dos de arriba se olvidan: #veredictos a los `escuchar.VER_DIAS` (21) días, y
+      la cola sólo anota las llaves incompletas. Una llave que se queda sin cargar —con «No cuenta», esperando ✅ Decidir
+      o retenida— pasaba al día 21 a leerse con su propia fecha, y las decisiones se guardan por nombre · servidor ·
+      fecha: un «No cuenta» guardado como «RANKED 1 · FDS · 10/11» dejaba de verla y entraba «RANKED 1 · FDS · 12/11»,
+      un evento nuevo que se pagaba. En FDS no es raro: en la lectura del 16/11 faltan 4 mensajes de llave de su canal
+      en tres semanas, y tiene llaves que esperan semanas en ✅ Decidir. Es lo que `NOMBRES` ya hacía con el nombre."""
     out = []
     for x in ver_llaves or ():
         mid = str((x or {}).get('id') or '')
@@ -4029,11 +4061,18 @@ def publicaciones_conocidas(ver_llaves=None, releer=None):
                                                    for u in v.get('antes') or ()) if m]:
             out.append({'id': mid, 'canal': canal, 'sv': v.get('sv') or '', 'ms': _ms_de_id(mid), 'ronda': v['ronda'],
                         'pares': p, 'de': 'la cola de relectura'})
+    for k, v in (guardadas or {}).items():
+        v = v or {}
+        p = {frozenset(q) for q in v.get('pares') or () if len(set(q)) >= 2}
+        if v.get('ronda') and p:
+            out.append({'id': str(k), 'canal': str(v.get('canal') or ''), 'sv': v.get('sv') or '', 'ms': _ms_de_id(k),
+                        'ronda': v['ronda'], 'pares': p, 'de': 'lo guardado (nombres_llaves.json)'})
     return [c for c in out if c['ms']]
 
 
 def fecha_de_la_borrada(g, conocidas, leidos, sv, nombres=(), cargadas=None):
-    """🗑️ `{'fecha', 'links', 'por'}` de un grupo cuya llave se publicó antes en un mensaje que ya no está; o `None`.
+    """🗑️ `{'fecha', 'links', 'por'}` (y `conocidas`, lo que se guarda) de un grupo cuya llave se publicó antes en un
+    mensaje que esta lectura ya no trae; o `None`.
 
     🔴 RANKED 1 (FDS, auditoría de los lectores del 19/11/2026). La llave se publicó el 10/11 a las 6:53 PM ET y esa
     noche se votaron 11 batallas en #votaciones; después el organizador la borró y el 12/11 a las 7:35 PM la volvió a
@@ -4081,7 +4120,7 @@ def fecha_de_la_borrada(g, conocidas, leidos, sv, nombres=(), cargadas=None):
         if not viejos:
             return None
         return {'fecha': cls[0]['fecha'], 'links': [u for _t, u in viejos],
-                'por': 'ya está cargada como el #%s del %s, con la llave que ya no está: se queda esa fecha'
+                'por': 'ya está cargada como el #%s del %s, con una llave que esta lectura ya no trae: se queda esa fecha'
                        % (cls[0].get('n'), cls[0]['fecha'])}
     nn = {E.norm(n) for n in nombres or () if n and E.norm(n) != E.norm(SIN_TITULO)}
     if any(ll.get('sv') == sv and ll.get('fecha') == suya and E.norm(ll.get('nombre')) in nn for ll in cargadas):
@@ -4108,11 +4147,55 @@ def fecha_de_la_borrada(g, conocidas, leidos, sv, nombres=(), cargadas=None):
         t = datetime.datetime.fromtimestamp(ms / 1000.0, ZoneInfo('America/New_York'))
     except Exception:                                    # noqa: BLE001
         t = datetime.datetime.fromtimestamp(ms / 1000.0, datetime.timezone(datetime.timedelta(hours=-5)))
+    # ⚠️ «ESTA LECTURA YA NO LO TRAE», NO «SE BORRÓ» (revisión del frente, 20/11/2026): la regla no comprueba que el
+    # mensaje se borró, sólo que esta lectura —los últimos 25 de cada canal, `escuchar.barrer()`— no lo trae. Hoy en FDS
+    # es lo mismo (la ventana llega al 31/08 y faltan sólo los borrados), pero con el canal lleno una llave que sigue en
+    # Discord sale de la ventana. En la lectura del 16/11 hay 223 pares de llaves de eventos distintos del mismo canal a
+    # 3 días o menos, y ninguno pasa el criterio de parejas
     return {'fecha': _ddmm(_iso_de(ms)),
             'links': ['https://discord.com/channels/%s/%s/%s' % (gid, x[1]['canal'], x[1]['id']) for x in orden],
-            'por': 'se publicó el %s a las %s ET (%s) y ese mensaje ya no está: %d de %d parejas de %s iguales, de %s'
+            # lo que se guarda en `NOMBRES` (`borradas_a_guardar()`): así la fecha no depende de que #veredictos o la
+            # cola de relectura se acuerden
+            'conocidas': [{'id': x[1]['id'], 'canal': x[1]['canal'], 'sv': sv, 'ronda': x[1]['ronda'],
+                           'pares': sorted(sorted(q) for q in x[1]['pares'])} for x in orden],
+            'por': 'se publicó el %s a las %s ET (%s) y esta lectura ya no lo trae: %d de %d parejas de %s iguales, de %s'
                    % (t.strftime('%d/%m'), t.strftime('%I:%M %p').lstrip('0'), c['id'], n, de, c['ronda'].lower(),
                       c['de'])}
+
+
+def marcar_borradas(grupos, conocidas, leidos, guardados, cargadas=None):
+    """🗑️ `[(nombre, sv, fecha de su mensaje, borrada)]`: los grupos cuya llave se publicó antes en un mensaje que esta
+    lectura no trae (`fecha_de_la_borrada()`), con `g['_borrada']` puesto. Lo que `main()` hace antes que nada; los
+    nombres que busca son el del grupo y lo guardado en `NOMBRES` (`guardados`) para sus mensajes.
+
+    🔴 VIVÍA SUELTO EN `main()` (revisión del frente, 20/11/2026): sacar la llamada, o no copiar el nombre a la borrada,
+    dejaba `--auto` en verde, y comparar_lector tampoco lo veía (el #627 está cargado y la regla no se activa)."""
+    out = []
+    for g in grupos:
+        if not g.get('llaves'):
+            continue
+        sv = codigo_servidor(g['llaves'][0].get('guild'))[0]
+        ns = [nombre_de(g)] + [(guardados.get(str(h.get('msg_id') or '')) or {}).get('nombre') for h in g['llaves']]
+        b = fecha_de_la_borrada(g, conocidas, leidos, sv, ns, cargadas)
+        if b:
+            out.append((ns[0], sv, fecha_de(g), b))
+            g['_borrada'] = b
+    return out
+
+
+def nombres_de_la_borrada(g, nombres_nuevos, guardados):
+    """`{id del mensaje borrado: el nombre}`: el nombre que se guarda para el grupo, también para su publicación borrada
+    —es su primer link (`links_del_grupo()`), y por ese mensaje el calendario cruza la llave con su anuncio
+    (`llaves_web.cruzar()`) y `gente_evento` la encuentra—. Lo que ya está guardado igual no se repite. Pura."""
+    if not g.get('_borrada'):
+        return {}
+    nb = next((nombres_nuevos.get(str(h.get('msg_id'))) or guardados.get(str(h.get('msg_id')))
+               for h in g['llaves'] if str(h.get('msg_id') or '') in nombres_nuevos
+               or str(h.get('msg_id') or '') in guardados), None)
+    if not nb:
+        return {}
+    return {_id_de_link(u): nb for u in g['_borrada'].get('links') or ()
+            if _id_de_link(u) and guardados.get(_id_de_link(u)) != nb}
 
 
 def links_del_grupo(g):
@@ -6284,6 +6367,33 @@ def _self_check():
          and fecha_de_la_borrada({'llaves': [dict(_P, vidas={'x': 1})]}, publicaciones_conocidas([_O]), _leidos,
                                  'FDS', cargadas=[]) is None),
     ]
+    # 🔴 (revisión del frente, 20/11/2026) LA FECHA DE LA BORRADA SE GUARDA, como el nombre: a los 21 días #veredictos se
+    # olvida y la cola sólo anota las incompletas; una llave sin cargar («No cuenta», en ✅ Decidir, retenida) pasaba a
+    # leerse con su propia fecha y entraba como otro evento. Lo guardado (`borradas` de `NOMBRES`) no vence
+    _gb0 = dict(_gP(), _borrada=_b0 or {})
+    _guard = borradas_a_guardar([_gb0], {})
+    _sinmem = (lambda: fecha_de_la_borrada(_gP(), publicaciones_conocidas((), None, _guard), _leidos, 'FDS', ('RANKED 1',),
+                                           []))()
+    # y lo que hace `main()`: el grupo de RANKED 1, sin el #627 cargado y con él; y el nombre guardado, también para la borrada
+    _gm1, _gm2 = _gP(), _gP()
+    _mb1 = marcar_borradas([_gm1], publicaciones_conocidas([_O, _V]), _leidos, {}, [])
+    _mb2 = marcar_borradas([_gm2], publicaciones_conocidas([_O, _V]), _leidos, {}, [_c627])
+    _nomR = {'nombre': 'RANKED 1', 'anuncio': '', 'sv': 'FDS', 'autor_h': ''}
+    casos += [
+        ('la del 12/11 sin cargar, sin #veredictos ni la cola, sigue del 10/11 con lo guardado (el mensaje borrado, su '
+         'primera ronda y su fecha)', set(_guard) == {'1569862472523980801'} and _guard['1569862472523980801']['fecha']
+         == '10/11' and len(_guard['1569862472523980801']['pares']) == 6 and (_sinmem or {}).get('fecha') == '10/11'),
+        ('y lo ya guardado no se vuelve a guardar', borradas_a_guardar([_gb0], _guard) == {}),
+        ('el «por» dice que esta lectura ya no lo trae, no que se borró (la regla no lo comprueba)',
+         'esta lectura ya no lo trae' in (_b0 or {}).get('por', '') and 'ya no está' not in (_b0 or {}).get('por', '')),
+        ('en `main()`: RANKED 1 sin el #627 cargado queda del 10/11 con los links [10/11, 12/11]; con el #627, nada',
+         [(n, f, b['fecha']) for n, _s, f, b in _mb1] == [('RANKED 1', '12/11', '10/11')] and fecha_de(_gm1) == '10/11'
+         and links_del_grupo(_gm1) == [_l_o, _l_p] and _mb2 == [] and not _gm2.get('_borrada')),
+        ('y el nombre que se guarda para el grupo va también al mensaje borrado (por ahí cruza el calendario)',
+         nombres_de_la_borrada(_gm1, {'1570597974667432037': _nomR}, {}) == {'1569862472523980801': _nomR}
+         and nombres_de_la_borrada(_gm1, {}, {'1569862472523980801': _nomR, '1570597974667432037': _nomR}) == {}
+         and nombres_de_la_borrada(_gm2, {'1570597974667432037': _nomR}, {}) == {}),
+    ]
     for que, ok in casos:
         mal += not ok
         print('   %s %s' % ('✅' if ok else '🔴', que))
@@ -6412,27 +6522,20 @@ def main():
     formatos_viejos, formatos_nuevos = _formatos_guardados(), {}
     # 🗑️ LA LLAVE QUE SE BORRÓ Y SE VOLVIÓ A PUBLICAR TIENE LA FECHA DE LA PRIMERA (20/11/2026, RANKED 1 de FDS, #627):
     # ver `fecha_de_la_borrada()`. Antes que lo demás, que ya pregunta la fecha: los anuncios de ese día y los choques
-    borradas = []
+    # ⚠️ Con lo ya reconocido y guardado en `NOMBRES` (`borradas`), que no vence: ver `publicaciones_conocidas()`
+    borradas, borradas_g, borradas_nuevas = [], _borradas_guardadas(), {}
     try:
-        _conocidas = publicaciones_conocidas(E._VER_LLAVES[0], E.releer_pendientes())
-        for g in grupos:
-            if not g['llaves']:
-                continue
-            _sv_b = codigo_servidor(g['llaves'][0].get('guild'))[0]
-            _ns = [nombre_de(g)] + [(guardados.get(str(h.get('msg_id') or '')) or {}).get('nombre')
-                                    for h in g['llaves']]
-            _b = fecha_de_la_borrada(g, _conocidas, leidos, _sv_b, _ns)
-            if _b:
-                borradas.append((_ns[0], _sv_b, fecha_de(g), _b))
-                g['_borrada'] = _b
+        _conocidas = publicaciones_conocidas(E._VER_LLAVES[0], E.releer_pendientes(), borradas_g)
+        borradas = marcar_borradas(grupos, _conocidas, leidos, guardados)
+        borradas_nuevas = borradas_a_guardar(grupos, borradas_g)
     except Exception as e:                               # noqa: BLE001
         for g in grupos:
             g.pop('_borrada', None)
-        borradas = []
+        borradas, borradas_nuevas = [], {}
         print('   ⚠️ no pude buscar las llaves borradas (%s): cada una con la fecha de su mensaje, como siempre'
               % str(e)[:80])
     if borradas:
-        print('   -- una llave que se borró y se volvió a publicar: la fecha es la de la primera --')
+        print('   -- una llave que esta lectura ya no trae y se volvió a publicar: la fecha es la de la primera --')
         for _n_b, _sv_b, _f_b, _b in borradas:
             print('     %s · %s · %s -> %s  %s' % (_n_b, _sv_b, _f_b, _b['fecha'], _b['por']))
         print('')
@@ -6622,13 +6725,7 @@ def main():
         # 🗑️ Y LA LLAVE BORRADA, CON EL NOMBRE QUE SE GUARDA PARA SU GRUPO (20/11/2026): es su primer link
         # (`links_del_grupo()`), y por el mensaje de ese link el calendario cruza la llave con su anuncio
         # (`llaves_web.cruzar()`) y `gente_evento` la encuentra. Lo mismo que se hace con cada mensaje del grupo
-        if g.get('_borrada'):
-            _nb = next((nombres_nuevos.get(str(h.get('msg_id'))) or guardados.get(str(h.get('msg_id')))
-                        for h in g['llaves'] if str(h.get('msg_id') or '') in nombres_nuevos
-                        or str(h.get('msg_id') or '') in guardados), None)
-            for _u in g['_borrada']['links'] if _nb else ():
-                if _id_de_link(_u) and guardados.get(_id_de_link(_u)) != _nb:
-                    nombres_nuevos[_id_de_link(_u)] = _nb
+        nombres_nuevos.update(nombres_de_la_borrada(g, nombres_nuevos, guardados))
         if inferido is not None or nom == '(sin titulo)':
             sin_titulo.append((nom, codigo_servidor((g['llaves'] or [{}])[0].get('guild'))[0], fec, por_hora,
                                inferido is not None))
@@ -7152,7 +7249,7 @@ def main():
 
     # el nombre que su anuncio le dio a cada llave sin título, sumado a lo de antes: el anuncio se va del canal y la
     # llave no (ver `NOMBRES`)
-    if nombres_nuevos:
+    if nombres_nuevos or borradas_nuevas:
         try:
             with io.open(NOMBRES, 'w', encoding='utf-8', newline='\n') as _f:
                 json.dump({'_leeme': 'El nombre que le dio su anuncio a cada llave SIN título, por id del mensaje de '
@@ -7160,7 +7257,10 @@ def main():
                                      'huella, nunca la cuenta). Se guarda porque el anuncio se va del canal y la llave '
                                      'no: sin esto volvería a «(sin titulo)», otro evento con otro número. Lo escribe '
                                      'anuncio_de_llave() de bot/llaves_a_entrada.py. Dlx, 03/10/2026.',
-                           'llaves': dict(guardados, **nombres_nuevos)}, _f, ensure_ascii=False, indent=1,
+                           'llaves': dict(guardados, **nombres_nuevos),
+                           # 🗑️ y las publicaciones borradas que el lector ya reconoció (`fecha_de_la_borrada()`), por
+                           # id del mensaje que esta lectura ya no trae: su primera ronda y la fecha que le dio a su llave
+                           'borradas': dict(borradas_g, **borradas_nuevas)}, _f, ensure_ascii=False, indent=1,
                           sort_keys=True)
                 _f.write('\n')
         except OSError as e:

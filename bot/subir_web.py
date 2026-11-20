@@ -2709,10 +2709,12 @@ def _calendario(ann, regs, llaves, LW, CU, ahora, info=None):
         ms = LW._primero(r.get('links'))
         if ms is None:
             continue
+        # 🗑️ el link, el MÁS NUEVO: el primero puede ser el de una llave borrada y vuelta a publicar (revisión del frente,
+        # 20/11/2026, `llaves_a_entrada.links_del_grupo()`). El instante sí es el del más viejo (`_primero()`)
         items.append({'nombre': r.get('nombre') or '', 'sv': r.get('sv') or '',
                       'cuando': _d.datetime.fromtimestamp(ms / 1000, _d.timezone.utc)
                       .strftime('%Y-%m-%dT%H:%M:%S'),
-                      'sh': 0, 'link': (r.get('links') or [''])[0], 'llave': int(n)})
+                      'sh': 0, 'link': (r.get('links') or [''])[-1], 'llave': int(n)})
     out = []
     # 🔁 una llave, un evento: dos anuncios del mismo evento se llevan la misma (`llaves_web._mismo_evento()`, para «Lo que
     # pasó») y el calendario lo mostraba dos veces (IRLANDA FREESTYLE #533, RAP SIN GROSERIAS 5 #626, 16/11/2026)

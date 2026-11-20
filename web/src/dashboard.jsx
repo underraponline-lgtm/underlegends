@@ -4226,7 +4226,8 @@ function LlaveAlCostado({ s }) {
         </div>
       ))}
       <p className="dl-pie">{ll ? <><span className="dl-l dl-gano">ganó</span> </> : null}<span className="dl-l dl-marca">de la pregunta</span>
-        {ll && (ll.links || [])[0] ? <> · <a href={ll.links[0]} target="_blank" rel="noopener noreferrer">abrirla en Discord ↗</a></> : null}</p>
+        {/* 🗑️ el link MÁS NUEVO: el primero puede ser el de una llave que se borró y se volvió a publicar (20/11/2026) */}
+        {ll && (ll.links || []).length ? <> · <a href={ll.links[ll.links.length - 1]} target="_blank" rel="noopener noreferrer">abrirla en Discord ↗</a></> : null}</p>
     </aside>
   );
 }

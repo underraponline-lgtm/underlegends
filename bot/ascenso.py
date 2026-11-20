@@ -529,15 +529,22 @@ def correr(aplicar=False):
                 n = str(v.get('n'))
                 rg = rangos_cache.get(n)
                 if not rg:
-                    link = (v.get('links') or [''])[0]
-                    mm = re.search(r'channels/\d+/(\d+)/(\d+)', link)
+                    # 🗑️ DEL LINK MÁS NUEVO AL MÁS VIEJO, hasta que uno conteste y traiga el rango (revisión del frente,
+                    # 20/11/2026): desde que la llave borrada y vuelta a publicar lleva primero el link del mensaje que ya
+                    # no está (`llaves_a_entrada.links_del_grupo()`, RANKED 1 de FDS), `links[0]` daba un 404, el rango
+                    # quedaba vacío y la compe no sumaba en la tabla de ascenso para siempre («sin rango no suma»)
                     rg = ''
-                    if mm:
+                    for link in reversed(v.get('links') or []):
+                        mm = re.search(r'channels/\d+/(\d+)/(\d+)', str(link))
+                        if not mm:
+                            continue
                         try:
                             rl = s.get('%s/channels/%s/messages/%s' % (API, mm.group(1), mm.group(2)), timeout=20)
                             rg = rango_de_llave(rl.json().get('content') or '') if rl.ok else ''
                         except (OSError, ValueError):
                             rg = ''
+                        if rg:
+                            break
                     if rg:
                         rangos_cache[n] = rg
                 if not rg:
