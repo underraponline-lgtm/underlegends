@@ -134,7 +134,9 @@
     if (/^<a?:[123][a-zº°]*_?puesto\w*:\d+>$/i.test(m[4]) || paisDelEmoji(m[4], m[5]) !== m[4]) return l;
     return m[1] + m[3] + ' 🆚 ' + m[6];
   }
-  var TERCER_ENC = /\b(?:3\s*(?:er|ro|º|°)?|tercer[oa]?)\s*(?:y\s*(?:4\s*(?:to|º|°|o)?|cuarto)\s*)?(?:puesto|lugar)\b/i;
+  /* 🥉 `escuchar.TERCER_ENC`, con el `3ERO Y 4RTO` de DDS sin «PUESTO» (#578, 07/10/2026): sin él la batalla por el
+     tercero era una tercera semi. Sin «PUESTO» sólo con los dos ordinales escritos: un «3 y 4» suelto no */
+  var TERCER_ENC = /\b(?:(?:3\s*(?:ero|er|ro|º|°)?|tercer[oa]?)\s*(?:y\s*(?:4\s*(?:rto|to|º|°|o)?|cuarto)\s*)?(?:puesto|lugar)\b|(?:3\s*(?:ero|er|ro|º|°)|tercer[oa]?)\s*y\s*(?:4\s*(?:rto|to)\b|4\s*[º°]|cuarto\b))/i;
   var PAIS_DE_EMOJI = { ar: ['ARG', 'ARGENTINA'], bo: ['BOL', 'BOLIVIA'], br: ['BRA', 'BRASIL', 'BRAZIL'],
     cl: ['CHI', 'CHL', 'CHILE'], co: ['COL', 'COLOMBIA'], cr: ['CRC', 'CRI', 'COSTARICA'], cu: ['CUB', 'CUBA'],
     do: ['DOM', 'DOMINICANA', 'REPUBLICADOMINICANA', 'REPDOM'], ec: ['ECU', 'ECUADOR'],
@@ -238,10 +240,12 @@
     return todo;
   }
 
-  /* `escuchar._sin_espaciar()`: `[ G R A N - F I N A L]` -> `[ GRAN - FINAL]`, si así se lee una ronda */
+  /* `escuchar._sin_espaciar()`: `[ G R A N - F I N A L]` -> `[ GRAN - FINAL]`, si así se lee una ronda. 🥉 Y el
+     tercer puesto cuenta como ronda: `🥉 T E R C E R   P U E S T O 🥉` (DDS, #581, 27/10/2026) */
   function sinEspaciar(l) {
     var j = l.replace(ESPACIADA, function (_m, a, x) { return a + x.replace(/ /g, ''); });
-    return j !== l && buscarRonda(j) && !buscarRonda(l) ? j : l;
+    var ronda = function (x) { return buscarRonda(x) || TERCER_ENC.test(x); };
+    return j !== l && ronda(j) && !ronda(l) ? j : l;
   }
 
   /* `escuchar._equipo_con_x()`: `Nemi x presagio x dantedelux🇦🇷 🇦🇷 🇦🇷` -> `Nemi + presagio + dantedelux…` (PRITTY
@@ -274,18 +278,55 @@
   var CONTEO_PODIO = /^\d{1,3}\s+(?:participantes|clasificad[oa]s|jugadores|inscrit[oa]s|cupos|competidores|raperos|batallas|mcs?)\b/i;
   // con la aclaración entre paréntesis: `3ER LUGAR (3ER PUESTO):` (`escuchar.TERCERO`, 19 CUP de DDF)
   // y con guion, `TERCER-PUESTO: Ortiz🇪🇸` (18/11/2026): Python lo lee desde el 14/10 y esta copia no lo había traído
-  var TERCERO = /(?:\b3\s*(?:ER|RO)|TERC?ER)[\s-]*(?:PUESTO|LUGAR)(?:\s*\([^)\n]*\))?\s*:?\s*[*_`~|]*\s*([^\n]{1,80})/i;
+  // 🥉 y sin `\b` adelante del 3, como `escuchar.TERCERO` (allá con lookbehind; acá lo de adelante va en el match):
+  // `**__3ER PUESTO:__** Soul B 🇨🇱` (LKR, ALL VALLEY, #650, 15/11/2026) no tiene borde de palabra entre el subrayado y el 3
+  var TERCERO = /(?:(?:^|[^\p{L}\p{N}])3\s*(?:ER|RO)|TERC?ER)[\s-]*(?:PUESTO|LUGAR)(?:\s*\([^)\n]*\))?\s*:?\s*[*_`~|]*\s*([^\n]{1,80})/iu;
+  /* 🥉 `escuchar.FORMATO_RONDA`: `TERCER LUGAR | 4x4 - 4 entradas` y el `No hubo` (FDS, #653 y #519) no nombran al 3.º */
+  var FORMATO_RONDA = /^\W*(?:\d+\s*[x×]\s*\d+(?![\p{L}\p{N}])|no\s+hubo\b)/iu;
+  /* 🥉 `escuchar._encabezado_tercero()`: sin dos puntos y con una batalla abajo —aunque no tenga «vs»: `》 [ dante ]
+     [ criz ]`, DDS, #616— es el título de la ronda, no el podio (`# 🇪🇨 LA CREW ••• TERCER LUGAR ••• LA CREW 🇻🇪`, ACAD,
+     #623, 07/11/2026) */
+  function encabezadoTercero(texto, m) {
+    if (/[:：]/.test(m[0].slice(0, m[0].length - m[1].length))) return false;
+    var fin = texto.indexOf('\n', m.index + 1);
+    if (fin < 0) return false;
+    var sig = texto.slice(fin + 1).split('\n').filter(function (x) { return x.trim(); })[0] || '';
+    return nombresDeLinea(sig).length > 0;
+  }
+  /* 🥉 `escuchar._terceros_del_podio()`: los `3ER PUESTO: X` que nombran a alguien, en orden. Ni el encabezado con su
+     batalla abajo, ni el formato, ni el título con adorno: con ellos el `🥉 [ sosa ]` del pie no se leía (FDS, #529) */
+  function tercerosDelPodio(texto) {
+    var re = new RegExp(TERCERO.source, 'giu'), m, out = [];
+    texto = String(texto || '');
+    while ((m = re.exec(texto))) {
+      var g = m[1];
+      if (!(norm(g.replace(/<@!?\d+>/g, '')) || /<@!?\d+>/.test(g)) || SEP.test(g) || FORMATO_RONDA.test(g)) continue;
+      if (encabezadoTercero(texto, m)) continue;
+      out.push(m);
+    }
+    return out;
+  }
   function hayCampeon(texto) {
     var re = /(SUB[\s\-]?)?(?:CAMPE[OÓ]N|\b(?:1\s*(?:ER|RO)|PRIMER)\s+(?:PUESTO|LUGAR))\s*:?\s*[*_`~|┋]*\s*([^\n]{1,60})/gi, m;
     while ((m = re.exec(texto))) { if (!m[1]) return true; }
     return false;
+  }
+  /* 🥉 `escuchar._podio_partido()`: `SUBCAMPEÓN: ABRAHAM 🥉 | VILCA` en dos renglones (DDS, #578), si antes de la
+     medalla ya hay un puesto con su nombre: `SUBCAMPEÓN 🥈: X` es una etiqueta con su medalla */
+  function podioPartido(l) {
+    var m = /[ \t]+(?=[\u{1F948}\u{1F949}][ \t]*[|:┋])/u.exec(l);
+    if (!m) return l;
+    var antes = l.slice(0, m.index);
+    if (!norm(lineaCampeon(antes) || lineaSubcampeon(antes))) return l;
+    return antes + '\n' + l.slice(m.index + m[0].length);
   }
   function podioConMedallas(ls) {
     var ult = -1;
     ls.forEach(function (l, i) { if (CONTRA.test(l) && nombresDeLinea(l).length) ult = i; });
     if (ult < 0) return ls;
     var todo = ls.join('\n');
-    var ya = { 'CAMPEÓN': hayCampeon(todo), 'SUBCAMPEÓN': !!lineaSubcampeon(todo), '3ER PUESTO': TERCERO.test(todo) };
+    // 🥉 el 3.º «ya escrito» es el que nombra a alguien, no el encabezado `TERCER LUGAR |` (FDS, #529): `tercerosDelPodio()`
+    var ya = { 'CAMPEÓN': hayCampeon(todo), 'SUBCAMPEÓN': !!lineaSubcampeon(todo), '3ER PUESTO': tercerosDelPodio(todo).length > 0 };
     for (var i = ult + 1; i < ls.length; i++) {
       var s = ls[i].trim().replace(/^[>#*_ ]+/, '');
       var c = Array.from(s)[0], et = c && MEDALLA_PODIO[c];
@@ -432,7 +473,8 @@
     t = t.replace(/⌞([^⌞⌝\n]{1,80})⌝/gu, function (_m, x) { return '⌞' + equipoDeBanderas(equipoConX(x)) + '⌝'; });
     t = t.replace(/\[([^\[\]\n]{1,80})\]/gu, function (_m, x) { return '[' + equipoDeBanderas(equipoConX(x)) + ']'; });
     // 🔧 el `⌝` que falta al final del cruce (FMS Ceuta, 27/10): `escuchar.MARCO_SIN_CERRAR`
-    var ls0 = t.split('\n');
+    // 🥉 el 2.º y el 3.º en un renglón (`SUBCAMPEÓN: X 🥉 | Y`, DDS, #578): `escuchar._podio_partido()`
+    var ls0 = t.split('\n').map(podioPartido).join('\n').split('\n');
     for (var i0 = 0; i0 < ls0.length; i0++) {
       if (!MARCO_SIN_CERRAR.test(ls0[i0])) continue;
       var sig0 = ls0.slice(i0 + 1).find(function (x) { return x.trim(); }) || '';
@@ -878,15 +920,21 @@
     if (rondasDe(l).length || /@(?:everyone|here)\b/i.test(l)) return false;
     return /<@!?\d+>/.test(l) || norm(l).length >= 2;
   }
+  /* 🥉 `escuchar._solo_menciones()`: el renglón con nada más que menciones son las etiquetas de los del podio */
+  function soloMenciones(l) {
+    l = String(l || '');
+    return (/<@!?\d+>/.test(l) || l.indexOf('@') >= 0) && !norm(l.replace(/<@!?\d+>/g, '').replace(/@[\w.]+/g, ''));
+  }
   function terceroDelPodio(texto) {
-    var re = new RegExp(TERCERO.source, 'gi'), m;
     // la primera que nombra a alguien y no es una batalla: el encabezado `TERCER LUGAR` de su cruce también matchea
-    while ((m = re.exec(texto || ''))) {
-      if ((norm(m[1]) || /<@!?\d+>/.test(m[1])) && !SEP.test(m[1])) break;
-    }
+    // 🥉 y tampoco el formato ni el título con adorno: `tercerosDelPodio()`
+    var m = tercerosDelPodio(texto)[0];
     if (!m) return '';
-    if (continuacionPodio(String(texto).slice(m.index + m[0].length).split('\n').concat(['', ''])[1])) return '';
-    var partes = m[1].replace(/<@!?\d+>/g, '').split(/\s[-–—/]\s|,|\s+y\s+|\+|&/).filter(function (x) { return norm(x); });
+    var linea = m[1].replace(/<@!?\d+>/g, '');
+    // 🥉 las menciones de abajo de un 3.º con nombre son sus etiquetas, no otro 3.º (FDS, #591, 08/11/2026)
+    var sig = String(texto).slice(m.index + m[0].length).split('\n').concat(['', ''])[1];
+    if (continuacionPodio(sig) && !(norm(linea) && soloMenciones(sig))) return '';
+    var partes = linea.split(/\s[-–—/]\s|,|\s+y\s+|\+|&/).filter(function (x) { return norm(x); });
     return partes.length === 1 ? partes[0] : '';
   }
 

@@ -384,9 +384,15 @@ PODIO_PROPIO = re.compile(r'<a?:([123])[a-z\u00ba\u00b0]*_?puesto\w*:\d+>', re.I
 #: `3er PUESTO`, `3er Y 4º PUESTO`: un ENCABEZADO, si lo que sigue es una batalla
 #: \ud83d\udd11 y escrito con letras, `\ud83e\udd49 TERCER PUESTO` (19 CUP, DDF, 10/10/2026): sin esto la batalla por el tercero quedaba
 #: sumada a las semifinales
+#: 🥉 Y COMO LO ESCRIBE DDS, SIN «PUESTO»: `••• 3ERO Y 4RTO •••` (DISCORD STYLE ED. 15, #578, 07/10/2026, y otras 12 de DDS
+#: y la ACADEMIA). No se leía, y la batalla por el tercero quedaba como una TERCERA SEMIFINAL: en #604 (MF DOOM, 10/11)
+#: CrisZJ cobró dos semis, 7.000 en vez de los 3.000 del 4.º, y el 3.º que el podio sí nombra no cobraba Tercero.
+#: ⚠️ SIN «PUESTO», SÓLO CON LOS DOS ORDINALES ESCRITOS (`3ero y 4to`, `tercero y cuarto`): un «3 y 4» suelto puede ser
+#: cualquier cosa arriba de una batalla («GRUPO 3 Y 4»), y ese renglón pasaría a ser el tercer puesto
 TERCER_ENC = re.compile(
-    r'\b(?:3\s*(?:er|ro|\u00ba|\u00b0)?|tercer[oa]?)\s*(?:y\s*(?:4\s*(?:to|\u00ba|\u00b0|o)?|cuarto)\s*)?'
-    r'(?:puesto|lugar)\b', re.I)
+    r'\b(?:(?:3\s*(?:ero|er|ro|\u00ba|\u00b0)?|tercer[oa]?)\s*(?:y\s*(?:4\s*(?:rto|to|\u00ba|\u00b0|o)?|cuarto)\s*)?'
+    r'(?:puesto|lugar)'
+    r'|(?:3\s*(?:ero|er|ro|\u00ba|\u00b0)|tercer[oa]?)\s*y\s*(?:4\s*(?:rto|to|\u00ba|\u00b0)|cuarto))\b', re.I)
 _BANDERA = '[\U0001F1E6-\U0001F1FF]'
 
 #: el país que nombra un emoji propio. Lo que dicen de verdad los nombres de
@@ -431,11 +437,18 @@ def _sin_espaciar(l):
 
     ⚠️ SÓLO SI JUNTAS DICEN UNA RONDA Y SEPARADAS NO: un renglón con nombres
     queda como vino, aunque alguien se llame con letras sueltas.
+
+    🥉 Y EL TERCER PUESTO CUENTA COMO RONDA: DDS escribe `🥉 T E R C E R   P U E S T O 🥉` (MASTER STYLE REMAKE, #581,
+    27/10/2026, y otras cinco). Junto dice «TERCER   PUESTO», que no es `RONDA` (ésa lee `TERCER LUGAR`) sino
+    `TERCER_ENC`, así que quedaba separado y la batalla de abajo era una tercera semifinal.
     """
     if not ESPACIADA.search(l):
         return l
     j = ESPACIADA.sub(lambda m: m.group(0).replace(' ', ''), l)
-    return j if RONDA.search(j) and not RONDA.search(l) else l
+
+    def _ronda(x):
+        return RONDA.search(x) or TERCER_ENC.search(x)
+    return j if _ronda(j) and not _ronda(l) else l
 
 
 def _bandera(cc):
@@ -585,8 +598,11 @@ def _podio_con_medallas(ls):
     if ult < 0:
         return ls
     todo = '\n'.join(ls)
+    # 🥉 EL 3.º «YA ESCRITO» ES EL QUE NOMBRA A ALGUIEN (`_terceros_del_podio()`), no cualquier `TERCER LUGAR`: GG
+    # SANGRERAP #6 (FDS, #529, 26/10/2026) titula `TERCER LUGAR |` arriba de su batalla, y por eso el `🥉 [ sosa 🇺🇾 ]`
+    # del pie no se leía: sosa y okam cobraban el promedio. Lo mismo en ocho llaves más de FDS, FFA y LKR
     ya = {'CAMPEÓN': bool(CAMPEON.search(todo)), 'SUBCAMPEÓN': bool(SUBCAMPEON.search(todo)),
-          '3ER PUESTO': bool(TERCERO.search(todo))}
+          '3ER PUESTO': next(_terceros_del_podio(todo), None) is not None}
     for i in range(ult + 1, len(ls)):
         s = ls[i].strip().lstrip('>#*_ ')
         et = MEDALLA_PODIO.get(s[:1])
@@ -598,6 +614,23 @@ def _podio_con_medallas(ls):
         ls[i] = '%s: %s' % (et, resto)
         ya[et] = True
     return ls
+
+
+def _podio_partido(l):
+    """`SUBCAMPEÓN: ABRAHAM 🥉 | VILCA` -> `SUBCAMPEÓN: ABRAHAM` y, en otro renglón, `🥉 | VILCA`.
+
+    🥉 DDS ESCRIBE EL 2.º Y EL 3.º EN UN SOLO RENGLÓN (DISCORD STYLE ED. 15, #578, 07/10/2026, y #579, #580, #583 y
+    #584). El 🥉 no estaba al principio, así que `_podio_con_medallas()` no lo veía: el 3.º que la llave nombra no se
+    leía —en #578 la pregunta por «Vilka 🆚 CRIZJ» sigue abierta con el podio diciendo «🥉 | VILCA»—.
+    ⚠️ SÓLO SI ANTES DE LA MEDALLA YA HAY UN PUESTO CON SU NOMBRE: `SUBCAMPEÓN 🥈: X` es una etiqueta con su medalla."""
+    m = re.search(r'[ \t]+(?=[\U0001F948\U0001F949][ \t]*[|:┋])', l)
+    if not m:
+        return l
+    antes = l[:m.start()]
+    p = CAMPEON.search(antes) or SUBCAMPEON.search(antes)
+    if not p or not norm(p.group(1)):
+        return l
+    return antes + '\n' + l[m.end():]
 
 
 #: «MATCH 1:», «PARTIDA 3 -», «CRUCE #2)» al principio del renglón. Ver `traducir()`. ⚠️ Sin «BATALLA»: hay llaves
@@ -893,7 +926,8 @@ def traducir(texto):
     # 🔧 EL `⌝` QUE FALTA AL FINAL DEL CRUCE (ME QUISIERA MORIR… MULTIVERSE VOL.1, FMS Ceuta, 27/10/2026): `⌞Teo ⌝ ❄️ ⌞ ZiarKI 🇪🇸`
     # sin cerrar, y `unir_continuadas()` le pegaba los tres cruces de abajo: UN cruce de ocho. Si el renglón ya trae un marco
     # cerrado, un separador y el segundo abierto hasta el final, y el que sigue arranca otro marco, el `⌝` era un tipeo
-    ls = t.split('\n')
+    ls = [_podio_partido(l) for l in t.split('\n')]
+    ls = '\n'.join(ls).split('\n')
     for i, l in enumerate(ls):
         if MARCO_SIN_CERRAR.match(l) and next((x for x in ls[i + 1:] if x.strip()), '').lstrip().startswith('⌞'):
             ls[i] = l.rstrip() + '⌝'
@@ -2896,6 +2930,8 @@ def resolver(texto, conocidos=None, ids=None, quien=None, separar=None):
                                 'de la batalla'))
             else:
                 out.append((ronda, b, None, 'última ronda y no dice campeón'))
+    # 🥉 la batalla por el 3.º que no es entre los que perdieron las semis, otra semi: ver `_tercero_entre_semis()`
+    out = _tercero_entre_semis(out)
     # 🔑 LA NEGRITA, CUANDO NADA MÁS LO DICE. Ver `_por_negrita()`. Va antes del
     # filtro de abajo: un grupo que la negrita resuelve no es «pasan 0».
     if '**' in texto:
@@ -3115,9 +3151,49 @@ def _por_negrita(out, rs, negr):
 #: sin esto el «nombre» del tercero era `(3ER PUESTO):`
 #: 🔴 y con guion: `🥉 𝄆 TERCER-PUESTO: Ortiz🇪🇸` (FF FREESTYLE CLÁSICO, URBF, 14/10/2026) no se leía, y la batalla por
 #: el tercero quedaba sin ganador y afuera
+#: 🥉 `(?<![^\W_])` Y NO `\b` ADELANTE DEL 3: LKR escribe `🔱🥉 𝄆 **__3ER PUESTO:__** Soul B 🇨🇱` (ALL VALLEY, #650,
+#: 15/11/2026), y entre el subrayado y el 3 no hay borde de palabra —los dos son `\w`—: el podio no se leía y los dos
+#: semifinalistas cobraban el promedio. Lo que no puede haber adelante es una letra o un número
 TERCERO = re.compile(
-    r'(?:\b3\s*(?:ER|RO)|TERC?ER)[\s\-]*(?:PUESTO|LUGAR)(?:\s*\([^)\n]*\))?\s*:?\s*[*_`~|]*\s*'
+    r'(?:(?<![^\W_])3\s*(?:ER|RO)|TERC?ER)[\s\-]*(?:PUESTO|LUGAR)(?:\s*\([^)\n]*\))?\s*:?\s*[*_`~|]*\s*'
     r'([^\n]{1,80})', re.I)
+#: 🥉 lo que FDS escribe al lado del título de la ronda: `TERCER LUGAR | 4x4 - 4 entradas` (RAP SIN GROSERIAS #6, #653,
+#: 13/11/2026), y el `No hubo` de abajo (Shaoling Battles, #519, 27/09). Es el formato, no el nombre del 3.º: tomado como
+#: «el podio ya lo dice», el `🥉 [ mcarepa ]` de abajo no se leía
+FORMATO_RONDA = re.compile(r'^\W*(?:\d+\s*[x×]\s*\d+(?![^\W_])|no\s+hubo\b)', re.I)
+
+
+def _encabezado_tercero(texto, m):
+    """¿El `TERCERO` que encontró `m` es el título de la ronda y no el podio? Lo es si abajo viene una batalla.
+
+    🥉 Red Bull Crew VENEC (ACAD, #623, 07/11/2026) escribe `# 🇪🇨 LA CREW ••• 3ERO Y 4RTO ••• LA CREW 🇻🇪`, que
+    `traducir()` deja como `… TERCER LUGAR ••• LA CREW 🇻🇪`: «LA CREW» parecía el nombre del 3.º, se tomaba ése y el
+    `3ER PUESTO: 19🇻🇪` de abajo no se leía nunca.
+    ⚠️ LA BATALLA, AUNQUE NO TENGA «VS»: no se k poner style (DDS, #616, 28/10) escribe `》 [ dante ]    [ criz ]`, con
+    el VS en un emoji que no llegó, y sin podio: «dante» salía tercero. Es la misma pregunta que hace `traducir()`.
+    ⚠️ CON DOS PUNTOS ES EL PODIO, aunque abajo venga una batalla: la misma regla que `traducir()` (`3ER PUESTO: X`)."""
+    if re.search(r'[:：]', texto[m.start():m.start(1)]):
+        return False
+    fin = texto.find('\n', m.start())
+    sig = next((x for x in texto[fin + 1:].split('\n') if x.strip()), '') if fin >= 0 else ''
+    return bool(nombres_de_linea(sig))
+
+
+def _terceros_del_podio(texto):
+    """Las líneas `3ER PUESTO: X` de `texto` que nombran a alguien, en orden (lo que es de `TERCERO`).
+
+    ⚠️ LA QUE NOMBRA A ALGUIEN, no cualquiera: un encabezado `TERCER LUGAR` arriba de su batalla también es `TERCERO`.
+    Afuera el que no nombra a nadie (`[ •TERCER LUGAR• ]`, #600), el que trae una batalla abajo (`TERCER LUGAR |` y
+    `① [ sosa 🇺🇾 ] vs [ okam🇨🇷 ]`, #529), el formato (`| 4x4`, ver `FORMATO_RONDA`) y el título con adorno
+    (`_encabezado_tercero()`). Lo usan `_tercero_del_podio()` y `_podio_con_medallas()`: con uno solo de los dos, el
+    otro decía «el podio ya nombra al 3.º» por el encabezado, y el `🥉 [ sosa ]` no se traducía."""
+    for m in TERCERO.finditer(texto or ''):
+        g = m.group(1)
+        if not (norm(MENCION.sub('', g)) or MENCION.search(g)) or SEP.search(g) or FORMATO_RONDA.search(g):
+            continue
+        if _encabezado_tercero(texto, m):
+            continue
+        yield m
 
 
 def _continuacion_podio(l):
@@ -3131,6 +3207,71 @@ def _continuacion_podio(l):
     if rondas_de(l) or re.search(r'@(?:everyone|here)\b', l, re.I):
         return False
     return bool(MENCION.search(l) or len(norm(l)) >= 2)
+
+
+def _solo_menciones(l):
+    """¿El renglón no tiene más que menciones (`<@…>`, `@dan666._`)? Son las etiquetas de los del podio, no otro nombre."""
+    return bool(MENCION.search(l) or '@' in (l or '')) and not norm(re.sub(r'@[\w.]+', '', MENCION.sub('', l or '')))
+
+
+def _lados_del_tercero(b, perd):
+    """`('si', lados, de)` si la batalla `b` es entre los dos que perdieron las semis (`perd`): `lados` son los de `b`
+    con el nombre que tienen en las semis cuando se escribió distinto, y `de[i]` el de `perd` que es `lados[i]`.
+    `('no', None, None)` si no lo es; `('?', None, None)` si no se puede decir.
+
+    🥉 EL MISMO CHEQUEO QUE `decidir.tercer_puesto()` (R23, Dlx 12/11/2026): igual, uno empieza con el otro (tres
+    letras o más) o 0,8 de parecido. En RAP SIN GROSERIAS #6 (#653) las semis dicen «mcarepa» y «nxux», y la batalla
+    por el 3.º «MCAREPA» y «nexux».
+    🔴 CON EL NOMBRE DE LAS SEMIS: el motor no paga la semifinal cuando hay batalla por el 3.º (`motor.procesar()`), así
+    que si la batalla dice «MARTINES» y la semi «MARTINEZ» (LLAVES PARA LA DISCORD STYLE 17, #580, 23/10) el 4.º lo
+    cobraba un MARTINES que no perdió ninguna semi y el que sí la perdió se quedaba en 0.
+    ⚠️ CON EQUIPOS, SÓLO IGUALES, Y SI NO «NO SE SABE»: en el híbrido de Snake Rap (#360, 2v2 en las semis) y en el 2v2 2
+    de FDS (#527) el 3.º lo juegan DOS de los cuatro que perdieron —`⌞DYNOCO🇦🇷⌝ 🆚 ⌞ERIAN🇵🇦⌝`—, y eso no es «otra
+    semi». Además «vilca» empieza como «vilca + danu»."""
+    if len(b) != 2 or len(perd) != 2:
+        return '?', None, None
+
+    def k(n):
+        return norm(HISTORIA.sub('', n or ''))
+
+    if any(_equipo(x) for x in list(b) + list(perd)):
+        de = next((p for p in (list(perd), list(perd)[::-1])
+                   if all(_equipo(x) == _equipo(y) and (_equipo(x) or k(x) == k(y)) for x, y in zip(b, p))), None)
+        return ('si', list(b), de) if de else ('?', None, None)
+
+    def igual(a, c):
+        a, c = k(a), k(c)
+        return bool(a and c) and (a == c or (min(len(a), len(c)) >= 3 and (a.startswith(c) or c.startswith(a)))
+                                  or difflib.SequenceMatcher(None, a, c).ratio() >= 0.8)
+    ok = [p for p in (list(perd), list(perd)[::-1]) if igual(b[0], p[0]) and igual(b[1], p[1])]
+    if not ok:
+        return 'no', None, None
+    exactos = [sum(k(x) == k(y) for x, y in zip(b, p)) for p in ok]
+    if len(ok) == 2 and exactos[0] == exactos[1]:
+        return '?', None, None
+    de = ok[exactos.index(max(exactos))]
+    # la grafía de la batalla se queda si es el mismo nombre («MCAREPA» y «mcarepa»): el motor los compara normalizados
+    return 'si', [x if k(x) == k(y) else y for x, y in zip(b, de)], de
+
+
+def _tercero_entre_semis(out):
+    """La batalla de TERCER LUGAR que NO es entre los dos que perdieron las semis vuelve a ser una semifinal más.
+
+    🔴 EL MOTOR DEJA DE PAGAR LA SEMIFINAL EN CUANTO HAY BATALLA POR EL 3.º (`motor.procesar()`: paga 3.º y 4.º a sus
+    dos lados y la rama de las semis es un `elif`). En MASTER STYLE REMAKE (DDS, #581, 27/10/2026) el 3.º lo jugó ramses
+    de reemplazo —`[ nxus ] 🆚 [ ramses ]`— y Vilca, que perdió su semi, se quedaba en 0; en no se k poner style (#616,
+    28/10) `[ dante ] 🆚 [ criz ]`, sin podio, dejaba en 0 a CrisZJ, Delux, criz y Dantemx; y en el walkover contra
+    walkover del #603 (12/10), a Dominick y a Vilca.
+    ⚠️ ASÍ QUEDA COMO ANTES de que se leyera `3ERO Y 4RTO`: una semi sin ganador, que contesta R23 o Dlx (#581 y #616
+    ya tienen «nadie siguió»). Va antes de la negrita, que a esa semi le podía poner el ganador."""
+    semis = [(b, g) for r, b, g, _z in out if r == 'SEMIFINALES']
+    perd = [n for b, g in semis if g is not None for n in b if n != g]
+    if len(semis) != 2 or len(perd) != 2:
+        return out
+    for i, (r, b, g, _z) in enumerate(out):
+        if r == 'TERCER LUGAR' and g is None and _lados_del_tercero(b, perd)[0] == 'no':
+            out[i] = ('SEMIFINALES', b, None, 'no aparece nadie después')
+    return out
 
 
 def _tercero_del_podio(texto, out, ids=None):
@@ -3158,10 +3299,8 @@ def _tercero_del_podio(texto, out, ids=None):
     # encabezado `TERCER LUGAR` arriba de su batalla también matchea, y
     # sin esto tapaba al `3ER PUESTO: X` del podio de abajo.
     # ⚠️ Y SI LO DE ABAJO ES UNA BATALLA (`TERCER LUGAR` / `• CRISZJ vs JEIXDER`), es el encabezado, no el podio
-    m = next((x for x in TERCERO.finditer(texto or '')
-              if (norm(MENCION.sub('', x.group(1))) or MENCION.search(x.group(1)))
-              and not SEP.search(x.group(1))),
-             None)
+    # 🥉 Y TAMPOCO EL FORMATO NI EL TÍTULO CON ADORNO: ver `_terceros_del_podio()`
+    m = next(_terceros_del_podio(texto), None)
     if not m:
         return out
     linea = MENCION.sub('', m.group(1))
@@ -3171,7 +3310,11 @@ def _tercero_del_podio(texto, out, ids=None):
     # la etiqueta había UN nombre, así que EZEE salía tercero y MOLUSCO
     # cuarto — el orden que la guía pide no inventar (§10.7). Un renglón que
     # sigue sin etiqueta propia es otro nombre del mismo puesto: el promedio.
-    if _continuacion_podio(((texto or '')[m.end():].split('\n') + ['', ''])[1]):
+    # 🥉 ⚠️ SALVO QUE SEA SÓLO MENCIONES Y EL 3.º YA TENGA NOMBRE: RAP SIN GROSERIAS #4 (FDS, #591, 08/11/2026) pone
+    # `3ER PUESTO: [  MCAREPA]` y abajo `<@…>`, `<@…>`, `@dan666._` —las etiquetas de los tres del podio—, y eso se
+    # contaba como un segundo 3.º. Con el 3.º escrito sólo con su mención (Snake Rap), la de abajo sí es otro
+    sig = ((texto or '')[m.end():].split('\n') + ['', ''])[1]
+    if _continuacion_podio(sig) and not (norm(linea) and _solo_menciones(sig)):
         return out
     partes = [x for x in re.split(r'\s[-\u2013\u2014/]\s|,|\s+y\s+|\+|&', linea)
               if norm(x)]
@@ -3199,10 +3342,15 @@ def _tercero_del_podio(texto, out, ids=None):
         return out
     otro = next(n for n in perd if n != t)
     # si la llave ya trae la batalla del tercero, se le pone el ganador
+    # 🥉 SÓLO SI ES ENTRE LOS DOS QUE PERDIERON LAS SEMIS, y con los nombres de las semis (`_lados_del_tercero()`). Era
+    # `t in b`, que pedía la misma grafía —«mcarepa» de las semis contra «MCAREPA» de la batalla, #653— y no miraba al
+    # otro lado: con un reemplazo en el 3.º (#581, ramses) el 4.º lo cobraba él y Vilca se quedaba sin su semi
     for i, (r, b, g, z) in enumerate(out):
-        if r == 'TERCER LUGAR' and g is None and t in b:
-            out[i] = (r, b, t, 'línea TERCER PUESTO')
-            return out
+        if r == 'TERCER LUGAR' and g is None:
+            est, lados, de = _lados_del_tercero(b, perd)
+            if est == 'si':
+                out[i] = (r, lados, lados[de.index(t)], 'línea TERCER PUESTO')
+                return out
     if any(r == 'TERCER LUGAR' for r, _b, _g, _z in out):
         return out
     out.append(('TERCER LUGAR', [t, otro], t,
@@ -5679,6 +5827,7 @@ def _self_check():
     mal += _check_veredicto_ganador()
     mal += _check_votos_en_vivo()
     mal += _check_llave_veredictos()
+    mal += _check_tercero()
     print('\n  la Parte 2 de la guía: cupo vacío, letras de fantasía')
     casos = [
         ('`X 🆚 [SUPLENTE]` no es una batalla',
@@ -5953,7 +6102,129 @@ def _self_check():
     for que, ok in casos:
         mal += not ok
         print('   %s %s' % ('✅' if ok else '🔴', que))
+    return mal
 
+
+def _check_tercero():
+    """🥉 El 3.º que la llave escribe y no se pagaba (auditoría de los lectores del 19/11/2026, punto 6), con las llaves
+    de verdad recortadas: el encabezado de DDS, el podio de FDS, y la batalla que NO es del 3.º."""
+    mal = 0
+    print('\n  el 3.º que la llave escribe')
+    linea = '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'
+
+    def res(t):
+        return [(r, g) for r, _b, g, _z in resolver(traducir(plano(t)))
+                if r in ('SEMIFINALES', 'TERCER LUGAR', 'FINAL')]
+
+    def ter(t):
+        return [(b, g, z) for r, b, g, z in resolver(traducir(plano(t))) if r == 'TERCER LUGAR']
+    # MF DOOM Y MADLIB EDICION 1 (DDS, #604, 10/11/2026): CrisZJ cobraba dos semis
+    t604 = ('🌪️ SEMIFINALES 🌪️\n\n》🎙️ A. [ DIOS ]  🆚  [ CRISZJ ]\n\n》🎙️ B. [ MONET ]  🆚  [ VILCA ]\n\n' + linea
+            + '\n\n🥉 T E R C E R   P U E S T O 🥉\n\n》⚖️ [ CRISZJ ]  🆚  [ MONET ]\n\n' + linea
+            + '\n\n👑 GRAN   FINAL 👑\n\n》🏆 [ DIOS ]  🆚  [ VILCA ]\n\n' + linea
+            + '\n\n🌟 P O D I O   Y   P R E M I A C I O N E S 🌟\n\n🥇 CAMPEÓN: [ DIOS ]\n\n🥈 2DO PUESTO: [ VILCA ]\n\n'
+            '🥉 3ER PUESTO: [ MONET ]\n\n💎 MVP DEL TORNEO: [ MONET ]')
+    # DISCORD STYLE ED. 15 (DDS, #578, 07/10/2026): «3ERO Y 4RTO» y el 3.º en el renglón del 2.º
+    sep = '─────────────────────────────'
+    t578 = ('🔱 ••• SEMIFINALES ••• 🔱\n\n[ CRIZJ] VS [CHASE ]\n[ ABRAHAM] VS [ VILKA]\n\n' + sep
+            + '\n\n••• 3ERO Y 4RTO •••\n\n[VILKA ] VS [CRIZJ ]\n\n' + sep + '\n\n👑 ••• FINAL ••• 👑\n\n'
+            '[ CHASE] VS [ ABRAHAM]\n\n' + sep + '\n\nCAMPEÓN: CHASE\n\nSUBCAMPEÓN: ABRAHAM 🥉 | VILCA')
+    # Red Bull Crew VENEC (ACAD, #623, 07/11/2026): el encabezado con adorno a los dos lados
+    t623 = ('# 🇪🇨 LA CREW ••• SEMIFINALES ••• LA CREW 🇻🇪\n\n[🇪🇨Carlos🇪🇨] VS [🇻🇪Makmah🇻🇪]\n[🇻🇪19🇻🇪] VS [🇻🇪OG🇻🇪]\n\n'
+            + sep + '\n\n# 🇪🇨 LA CREW ••• 3ERO Y 4RTO ••• LA CREW 🇻🇪\n\n [🇻🇪Makmah🇻🇪] VS [🇻🇪19🇻🇪]\n\n' + sep
+            + '\n\n# 🇪🇨 LA CREW ••• FINAL ••• LA CREW 🇻🇪\n\n [🇪🇨Carlos🇪🇨] VS [🇻🇪Og🇻🇪]\n\n' + sep
+            + '\n\nCAMPEÓN: Carlos🇪🇨\nSUBCAMPEÓN: Og🇻🇪\n3ER PUESTO: 19🇻🇪')
+    # SIX SEVEN STYLE 3 (DDS, #652, 16/11/2026): el encabezado en negrita y el «3ER» partido en dos renglones
+    t652 = ('🌪️ **SEMIFINALES** 🌪️\n\n》🎙️ I. [Bootraxx  ]  🆚  [crizj]\n\n》🎙️ II. [ Mito] 🆚  [ dominic]\n\n' + linea
+            + '\n\n🥉 **T E R C E R   P U E S T O** 🥉\n\n》⚖️ [  dominic]  🆚  [crizj ]\n\n' + linea
+            + '\n\n👑 **GRAN   FINAL** 👑\n\n》🏆 [ bootraxx]  🆚  [  mito]\n\n' + linea
+            + '\n\n🥇 **CAMPEÓN:** [bootraxx ]\n\n🥈 **2DO PUESTO:** [  mito]\n🥉 **3ER\n\n PUESTO:**[ dominic]')
+    # MASTER STYLE REMAKE (DDS, #581, 27/10/2026): el 3.º lo jugó ramses de reemplazo, y Vilca perdió su semi
+    t581 = ('🌪️ SEMIFINALES 🌪️\n\n》🎙️ I. [sosa ]  🆚  [ vilca ]\n\n》🎙️ II. [ nxus ] 🆚  [ crizj ]\n\n' + linea
+            + '\n\n🥉 T E R C E R   P U E S T O 🥉\n\n》⚖️ [ nxus ]  🆚  [ ramses ]\n\n' + linea
+            + '\n\n👑 GRAN   FINAL 👑\n\n》🏆 [ sosa ]  🆚  [ crizj ]\n\n' + linea
+            + '\n\n🥇 CAMPEÓN: [ crizj ]\n\n🥈 2DO PUESTO: [ sosa ]\n\n🥉 3ER PUESTO: [ nxus ]')
+    # (sin titulo) (DDS, #603, 12/10/2026): walkover contra walkover, y el podio nombra a dos
+    t603 = ('🔱 ••• SEMIFINALES •••  🔱\n [DOMINICK] VS [NXUS]\n [VILCA] VS [CRIZJ]\n\n' + sep
+            + '\n\n••• 3ERO Y 4RTO •••\n [walkover] VS [walkover]\n\n' + sep + '\n\n👑  ••• FINAL •••  👑\n'
+            ' [NXUS] VS [CRIZJ]\n\n' + sep + '\n\nCAMPEÓN: CRIZJ\nSUBCAMPEÓN: NEXUS\n3ER PUESTO: VILCA Y DOMINICK')
+    # no se k poner style (DDS, #616, 28/10/2026): sin podio, y la batalla sin «vs» (el VS era un emoji)
+    t616 = (' SEMIFINALES \n\n》 I. [ nc ]    [ crizj ]\n\n》 II. [ delux ]   [ BASTY]\n\n' + linea
+            + '\n\n T E R C E R   P U E S T O \n\n》 [ dante ]    [ criz ]\n\n' + linea + '\n\n GRAN   FINAL \n\n'
+            '》 [ NC ]    [ bastty]')
+    # GG SANGRERAP #6 (FDS, #529, 26/10/2026) y RAP SIN GROSERIAS #6 (FDS, #653, 13/11/2026): `TERCER LUGAR |` arriba
+    fds = ('SEMIFINALES | MIN IDA Y VUELTA - 4x4 - 3 entradas\n\n① [ sosa 🇺🇾 ] vs [ Nxuz 🇵🇪 ] \n'
+           '② [ okam🇨🇷 ] vs [ giansito🇵🇪 ] \n\nFINAL |\n① [ Nxuz 🇵🇪 ] vs [ giansito🇵🇪 ] \n\nTERCER LUGAR | \n'
+           '① [ sosa 🇺🇾 ] vs [ okam🇨🇷 ]\n\n────────── RESULTADOS ──────────\n\nCAMPEÓN: [ giansito🇵🇪 ]\n'
+           'SUBCAMPEÓN: [ Nxuz🇵🇪 ]\n🥉 [ sosa 🇺🇾 ]\n\n|| @everyone  ||')
+    t653 = ('SEMIFINALES | round mode | kickback 3 preguntas 4x4 4 entradas \n\n① [mcarepa  ] vs [  sentidice] \n'
+            '② [  nxux] vs [dios  ] \n\nFINAL | 8x8- 4x4| 4 entradas\n① [ dios] vs [  SENTIDICE] \n\n'
+            'TERCER LUGAR | 4x4\n① [ MCAREPA ] vs [nexux  ]\n\n────────── RESULTADOS ──────────\n\nCAMPEÓN: [ dios ]\n'
+            'SUBCAMPEÓN: [senticide  ]\n🥉 [mcarepa  ]\n\n|| @everyone  ||')
+    # Shaoling Battles 1v1 #2 (FDS, #519, 27/09/2026): «3ER PUESTO | 4x4» y «No hubo»
+    t519 = ('SEMIFINALES | MIN IDA Y VUELTA\n\n① [ nzux 🇵🇪 ] vs [ leyenda.x5 🇦🇷 ] \n② [ vilca 🇵🇪 ] vs [ Habraham 🇭🇳 ] \n\n'
+            'FINAL | 8x8\n① [ nzux 🇵🇪 ] vs [ vilca 🇵🇪 ] \n\n3ER PUESTO | 4x4\nNo hubo\n\n'
+            '────────── RESULTADOS ──────────\n\nCAMPEÓN: [ nzux 🇵🇪 ]\nSUBCAMPEÓN: [ vilca 🇵🇪 ]\n🥉 [ Habraham 🇭🇳 ]')
+    # RAP SIN GROSERIAS #4 (FDS, #591, 08/11/2026): las etiquetas de los del podio abajo del 3.º
+    t591 = ('Semis | 8x8 4x4 2x2 \n \n[Scot] vs [dios]\n[Mcarepa] Vs [sin limites]\n\n\nFINAL | 8x8- 4x4 2x2\n'
+            '① [sin límites  ] vs [ dios] \n\n────────── RESULTADOS ──────────\n\nCAMPEÓN: [ DIOS ]\n'
+            'SUBCAMPEÓN: [SIN LIMITES]\n3ER PUESTO: [  MCAREPA]\n<@1> \n<@2>\n@dan666._ \n')
+    # ALL VALLEY (LKR, #650, 15/11/2026): `**__3ER PUESTO:__**`
+    t650 = ('♦️ **🛡️`[•SEMIFINALES•]`🛡️**\n\n♦️   [**erian 🇩🇴**] 🛡️ [Soul B 🇨🇱] (×1)\n'
+            '♦️   [Sin Limites🇵🇪] 🛡️ [**Simon Henriksson 🇺🇸**]\n\n🔹 **🥋`[•TERCER LUGAR•]`🥋**\n\n'
+            '🔹   [**Soul B 🇨🇱**] 🆚 [Sin Limites🇵🇪]\n\n💠 **☯️`[•GRAN FINAL•]`☯️**\n\n'
+            '💠   [erian 🇩🇴] ☯️ [Simon Henriksson 🇺🇸]\n\n☯️👑 𝄆 **__CAMPEON:__** ⌞erian 🇩🇴⌝\n'
+            '🛡️🥈 𝄆 **__SUBCAMPEON: __** Simon Henriksson 🇺🇸\n🔱🥉 𝄆 **__3ER PUESTO:__** Soul B 🇨🇱')
+    # LLAVES PARA LA DISCORD STYLE 17 (DDS, #580, 23/10/2026): la batalla dice MARTINES y la semi MARTINEZ
+    t580 = ('🔱 ••• SEMIFINALES ••• 🔱\n\n[**MARTINEZ**] VS [**NXUS**]\n[**VILCA**] VS [**CARLOS**]\n\n' + sep
+            + '\n\n••• 3ERO Y 4RTO •••\n\n[**CARLOS**] VS [**MARTINES**]\n\n' + sep + '\n\n👑 ••• FINAL ••• 👑\n\n'
+            '[**NEXUS** ] VS [**VILCA**]\n\n' + sep + '\n\nCAMPEÓN: NEXUS\n\nSUBCAMPEÓN: VILCA 🥉 | CARLOS')
+    casos = [
+        ('MF DOOM (#604): «T E R C E R   P U E S T O» es el encabezado, y el podio dice el 3.º (no una tercera semi)',
+         res(t604) == [('SEMIFINALES', 'DIOS'), ('SEMIFINALES', 'VILCA'), ('TERCER LUGAR', 'MONET'), ('FINAL', 'DIOS')]),
+        ('DISCORD STYLE ED. 15 (#578): «••• 3ERO Y 4RTO •••» y «SUBCAMPEÓN: ABRAHAM 🥉 | VILCA» (el podio manda)',
+         res(t578)[2:] == [('TERCER LUGAR', 'VILKA'), ('FINAL', 'CHASE')]
+         and 'SUBCAMPEÓN: ABRAHAM\n3ER PUESTO: VILCA' in traducir(plano(t578))),
+        ('Red Bull Crew VENEC (#623): «LA CREW ••• 3ERO Y 4RTO ••• LA CREW» no es el podio; el 3.º es 19',
+         [(r, g) for r, g in res(t623) if r == 'TERCER LUGAR'] == [('TERCER LUGAR', '19🇻🇪')]),
+        ('SIX SEVEN STYLE 3 (#652): «T E R C E R   P U E S T O» en negrita, y el «3ER» del podio partido en dos renglones',
+         [(r, g) for r, g in res(t652) if r == 'TERCER LUGAR'] == [('TERCER LUGAR', 'dominic')]),
+        ('MASTER STYLE REMAKE (#581): el 3.º con un reemplazo (ramses) sigue siendo una semi más, como antes: si no, '
+         'Vilca se quedaba sin su semifinal',
+         [r for r, _b in rondas_de(traducir(plano(t581)))] == ['SEMIFINALES', 'TERCER LUGAR', 'FINAL']
+         and res(t581) == [('SEMIFINALES', 'sosa'), ('SEMIFINALES', 'crizj'), ('SEMIFINALES', None), ('FINAL', 'crizj')]),
+        ('… y el walkover contra walkover (#603) y la batalla sin podio con un reemplazo (#616), también',
+         [r for r, _g in res(t603)].count('SEMIFINALES') == 3 and [r for r, _g in res(t616)].count('SEMIFINALES') == 3
+         and not ter(t603) and not ter(t616)),
+        ('GG SANGRERAP #6 (#529): con `TERCER LUGAR |` arriba de su batalla, el `🥉 [ sosa ]` del pie es el 3.º',
+         [(b, g) for b, g, _z in ter(fds)] == [(['sosa 🇺🇾', 'okam🇨🇷'], 'sosa 🇺🇾')]),
+        ('RAP SIN GROSERIAS #6 (#653): «4x4» no es un nombre, «MCAREPA» es el «mcarepa» de la semi y «nexux» el '
+         '«nxux»: la batalla va con el nombre de las semis',
+         [(b, g) for b, g, _z in ter(t653)] == [(['MCAREPA', 'nxux'], 'MCAREPA')]),
+        ('Shaoling Battles #2 (#519): «3ER PUESTO | 4x4» y «No hubo»: el 3.º sale del podio, sin batalla',
+         [(g, z) for _b, g, z in ter(t519)] == [('Habraham 🇭🇳', 'podio: tercer puesto sin batalla en la llave')]),
+        ('RAP SIN GROSERIAS #4 (#591): las menciones de abajo de «3ER PUESTO: [ MCAREPA]» son etiquetas, no otro 3.º',
+         [g for _b, g, _z in ter(t591)] == ['Mcarepa']),
+        ('… pero con el 3.º escrito sólo con su mención, la de abajo sí es otro: el promedio (FFA WORLD CUP)',
+         not [x for x in _tercero_del_podio('3ER PUESTO: <@1>\n<@2>', [('SEMIFINALES', ['A', 'B'], 'A', ''),
+                                                                       ('SEMIFINALES', ['C', 'D'], 'C', '')],
+                                             {'1': ['B'], '2': ['D']}) if x[0] == 'TERCER LUGAR']),
+        ('ALL VALLEY (#650): `**__3ER PUESTO:__** Soul B` (sin borde de palabra entre el subrayado y el 3)',
+         [g for _b, g, _z in ter(t650)] == ['Soul B 🇨🇱']),
+        ('LLAVES PARA LA DISCORD STYLE 17 (#580): «MARTINES» en el 3.º es el «MARTINEZ» de la semi, con su nombre: si no, '
+         'el 4.º lo cobraba alguien que no perdió ninguna semi',
+         [(b, g) for b, g, _z in ter(t580)] == [(['CARLOS', 'MARTINEZ'], 'CARLOS')]),
+        ('«3 Y 4» suelto arriba de una batalla no es el tercer puesto; «3ERO Y 4RTO: A / B» es el podio',
+         not TERCER_ENC.search('GRUPO 3 Y 4') and bool(TERCER_ENC.search('••• 3ERO Y 4RTO •••'))
+         and traducir('3ERO Y 4RTO: Ana / Bea\n[A] vs [B]') == '3ERO Y 4RTO: Ana / Bea\n[A] vs [B]'),
+        ('«SUBCAMPEÓN 🥈: X» es una etiqueta con su medalla: no se parte',
+         _podio_partido('SUBCAMPEÓN 🥈: ANA') == 'SUBCAMPEÓN 🥈: ANA'),
+        ('y traducir sigue siendo idempotente', all(traducir(traducir(plano(t))) == traducir(plano(t))
+                                                  for t in (t578, t604, t652, fds, t653, t591))),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
     return mal
 
 

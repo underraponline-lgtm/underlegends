@@ -486,6 +486,33 @@ console.log('\n9 · lo de la pasada del 18/11: participantes, el tercero y el ar
   const c2 = casos.find((x) => /la 🥉 sola/.test(x.que));
   const T2 = c2 ? LV.aLlave({ id: '1', texto: c2.texto }).rondas.find((R) => R.r === 'Tercer puesto') : null;
   ok('un tercero compartido («Bea + Dora») sigue sin ganador', !!T2 && T2.b[0][1] === '', js(T2 && T2.b[0]));
+  // 🥉 el 3.º que la llave escribe (auditoría de los lectores, 19/11/2026, punto 6): la página lo muestra como Python
+  const ter3 = (re) => {
+    const c3 = casos.find((x) => re.test(x.que));
+    const L3 = c3 ? LV.aLlave({ id: '1', texto: c3.texto }) : null;
+    const R3 = L3 && L3.rondas.find((R) => R.r === 'Tercer puesto');
+    return R3 ? R3.b.map((b) => b[1]) : null;
+  };
+  ok('MF DOOM (DDS, #604): «T E R C E R   P U E S T O» es el tercer puesto y el podio dice MONET', js(ter3(/#604/)) === js(['MONET']),
+    js(ter3(/#604/)));
+  ok('GG SANGRERAP #6 (FDS, #529): con «TERCER LUGAR |» arriba, el «🥉 [ sosa ]» del pie es el 3.º',
+    js(ter3(/#529.*TERCER LUGAR/)) === js(['sosa 🇺🇾']), js(ter3(/#529.*TERCER LUGAR/)));
+  ok('RAP SIN GROSERIAS #6 (FDS, #653): «4x4» no es el nombre del 3.º', js(ter3(/#653/)) === js(['MCAREPA']), js(ter3(/#653/)));
+  ok('ALL VALLEY (LKR, #650): `**__3ER PUESTO:__** Soul B`, sin borde de palabra adelante del 3',
+    js(ter3(/#650/)) === js(['Soul B 🇨🇱']), js(ter3(/#650/)));
+  ok('no se k poner style (DDS, #616): sin podio, la batalla sin «vs» de abajo no es el 3.º', js(ter3(/#616/)) === js(['']),
+    js(ter3(/#616/)));
+  const trad = (re) => { const c3 = casos.find((x) => re.test(x.que)); return c3 ? LV.traducir(LV.plano(c3.texto)) : ''; };
+  ok('DISCORD STYLE ED. 15 (DDS, #578): «SUBCAMPEÓN: ABRAHAM 🥉 | VILCA» son dos renglones, y el segundo es el 3.º',
+    trad(/#578/).indexOf('SUBCAMPEÓN: ABRAHAM\n3ER PUESTO: VILCA') >= 0, trad(/#578/).slice(-80));
+  ok('Shaoling Battles #2 (FDS, #519): «3ER PUESTO | 4x4» es el formato, así que el «🥉 [ Habraham ]» del pie es el 3.º',
+    trad(/#519/).indexOf('3ER PUESTO: [ Habraham') >= 0, trad(/#519/).slice(-80));
+  // RAP SIN GROSERIAS #4 (FDS, #591, 08/11/2026) escribe las etiquetas del podio abajo del 3.º; acá, con su batalla
+  const t591 = 'SEMIFINALES\n[Scot] vs [dios]\n[Mcarepa] vs [sin limites]\nTERCER LUGAR |\n① [ Scot ] vs [ Mcarepa ]\n' +
+    'FINAL\n[sin limites] vs [dios]\nCAMPEÓN: [ DIOS ]\nSUBCAMPEÓN: [SIN LIMITES]\n3ER PUESTO: [  MCAREPA]\n<@1> \n<@2>\n@dan666._ \n';
+  const T591 = LV.aLlave({ id: '1', texto: t591 }).rondas.find((R) => R.r === 'Tercer puesto');
+  ok('las menciones de abajo de «3ER PUESTO: [ MCAREPA]» son sus etiquetas, no otro 3.º (FDS, #591)',
+    !!T591 && T591.b[0][1] === 'Mcarepa', js(T591 && T591.b[0]));
   const fuenteLV = readFileSync(join(aqui, 'paginas', 'llave_vivo.js'), 'utf8');
   ok('llave_vivo.js sin lookbehind (Safari < 16.4 no lo entiende y tumba el archivo entero)', !/\(\?<[=!]/.test(fuenteLV),
     (fuenteLV.match(/.*\(\?<[=!].*/g) || []).join('\n'));
