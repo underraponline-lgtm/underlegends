@@ -27,6 +27,9 @@ lista; y el ciclo la **aplica**:
     «Es X»                 el nombre pasa a ser alias de X en la hoja AKAs
                            (o, si vino del bot, su Discord ID va a la fila
                            de X en la Lista de Raperos)
+    «Es X (en este evento)» es X sólo en esa llave (`quien` de
+                           `datos/decisiones.json`): AKAs los separa, pero con
+                           otra bandera u otro servidor (`alcance_alias()`)
     «Es alguien nuevo»     se cierra: queda con su nombre
     «Sí cuenta» / «No»     la decisión sobre un evento queda en
                            `datos/decisiones.json` y el lector la respeta
@@ -3944,6 +3947,95 @@ def distintos_aca(det, otro, akas, svs=(), siglas=()):
     return False
 
 
+#: 🎯 «Es X (en este evento)» / «Es X (en sus 3 eventos)»: la respuesta que vale SÓLO en los eventos de la pregunta
+#: (`quien` de `datos/decisiones.json`). La ofrece la pregunta cuando `alcance_alias()` da 'evento', y con ella cierra R21
+_EN_EVENTO_RE = re.compile(r'^(?:es\s+)?(.+?)\s*\(\s*en\s+(?:este\s+evento|sus\s+\d+\s+eventos)\s*\)$', re.I)
+
+
+def es_en_evento(real, n=1):
+    """«Es X (en este evento)», o «Es X (en sus N eventos)» si la pregunta junta N eventos. Pura."""
+    return 'Es %s (en %s)' % (real, 'este evento' if n <= 1 else 'sus %d eventos' % n)
+
+
+def alcance_alias(det, real, akas, svs=(), siglas=()):
+    """🎯 Hasta dónde llega «Es <real>» para el nombre `det`. Pura.
+
+      ''        el alias de siempre, en AKAs: nada dice que sean dos personas
+      'evento'  sólo en los eventos de la pregunta (`quien`): un `no_confundir` de AKAs los separa, pero con otra
+                bandera o en otro servidor (`distintos_aca()` dice que no vale acá)
+      'no'      el `no_confundir` vale para esta pregunta: la respuesta no se aplica
+
+    🔴 (la auditoría de los lectores, punto 27, 19/11/2026) EL BOT RECHAZABA UNA OPCIÓN QUE ÉL MISMO OFRECÍA. «Force 🇪🇸»
+    del #619 (LKR, 05/11, Cuartos, 2.000) ofrecía «Es ForceGP», porque la pregunta se arma con `distintos_aca()` —el «no
+    es» de Dlx del 12/10 habla del Force 🇲🇽 de FVS—, y la respuesta se aplicaba con `son_distintos()`, que es global:
+    Dlx contestó «Es ForceGP» el 13/11 y quedó trabada 6 días con «⚠️ están marcados como personas distintas». Escribirla
+    como alias GLOBAL tampoco servía: `construir_akas` lo retracta porque gana el `no_confundir` a mano, o, si no, el Force
+    de FVS UNDER (#461) pasa a ser ForceGP contra lo que Dlx decidió. Por eso vale sólo en ESE evento, como R21."""
+    import construir_akas as AK
+    if not AK.son_distintos(det, real, akas):
+        return ''
+    return 'no' if distintos_aca(det, real, akas, svs, siglas) else 'evento'
+
+
+def _alcance_de(det, svs=()):
+    """`f(nombre) -> alcance_alias()` con los AKAs y las siglas de la corrida; `''` si no se pueden leer."""
+    try:
+        import construir_akas as AK
+        if not _AKAS:
+            _AKAS.append(AK.cargar() or {})
+        sig = _siglas()
+        return lambda y: alcance_alias(det, y, _AKAS[0], svs, sig)
+    except Exception:                                    # noqa: BLE001
+        return lambda y: ''
+
+
+def opciones_es(nombres, alcance=lambda y: '', n=1):
+    """Las opciones «Es X» de un nombre desconocido: «Es X (en este evento)» para quien `alcance` da 'evento'. Pura."""
+    return [es_en_evento(x, n) if alcance(x) == 'evento' else 'Es %s' % x for x in nombres]
+
+
+def _svs_pregunta(p, ll=None, eventos=None):
+    """Los servidores de los eventos de una pregunta: el de `Eventos Procesados` y, si no está, el de la llave guardada.
+    `None` si de alguno no se sabe —sin servidor, `distintos_aca()` no puede ver que un «no es» de FVS vale ahí—."""
+    ll = _llaves_t1() if ll is None else ll
+    eventos = (_DATOS.get('eventos') or {}) if eventos is None else eventos
+    out = set()
+    for n in _nums(p):
+        e = tuple(eventos.get(str(n)) or ())
+        sv = str((e[1] if len(e) > 1 else '') or (ll.get(str(n)) or {}).get('sv') or '').strip()
+        if not sv:
+            return None
+        out.add(sv)
+    return out
+
+
+def claves_quien_de(p, ll=None, eventos=None):
+    """`{«evento · sv · fecha · nombre»: número}`: las claves de `quien` (`datos/decisiones.json`) de cada evento de la
+    pregunta, como las arma R21 —el nombre, el servidor y la fecha de la llave guardada, o de `Eventos Procesados`—. `{}`
+    si de alguno no se sabe: un nombre a medias se aplicaría en unos eventos y no en otros. Pura con `ll` y `eventos`."""
+    ll = _llaves_t1() if ll is None else ll
+    eventos = (_DATOS.get('eventos') or {}) if eventos is None else eventos
+    out = {}
+    for n in _nums(p):
+        L = ll.get(str(n)) or {}
+        nom, sv, fe = ((L.get('nombre'), L.get('sv'), L.get('fecha')) if L.get('sv')
+                       else (tuple(eventos.get(str(n)) or ()) + ('', '', ''))[:3])
+        if not (str(nom or '').strip() and str(sv or '').strip() and str(fe or '').strip()):
+            return {}
+        out['%s · %s · %s · %s' % (nom, sv, fe, p['detalle'])] = str(n)
+    return out
+
+
+def _nota_distintos(det, real, akas):
+    """La nota del `no_confundir` que separa a `det` de `real` (quién lo dijo y cuándo), o `''`."""
+    kd, kr = norm(_sin_bandera(det)), norm(_sin_bandera(real))
+    for x in (akas or {}).get('no_confundir') or []:
+        a, b, nota = (list(x) + ['', '', ''])[:3]
+        if {norm(_sin_bandera(a)), norm(_sin_bandera(b))} == {kd, kr}:
+            return str(nota or '').strip()
+    return ''
+
+
 def _iso_de_real(real):
     """El país (iso) de alguien de la Lista, por su nombre; `''` si no se sabe."""
     try:
@@ -4494,7 +4586,7 @@ def reglas(preguntas, eventos, dry=True, todas=None):
         # 🎭 el disfraz trae una clave por evento (`disfraz_en()`: {clave: cómo lo escribe esa llave}), y su propia regla
         claves = clave_q if isinstance(clave_q, dict) else {clave_q: p['detalle']}
         regla = disf[0] if disf else 'R21'
-        resp = 'Es %s (en %s)' % (real, 'este evento' if len(claves) == 1 else 'sus %d eventos' % len(claves))
+        resp = es_en_evento(real, len(claves))
         if resolver_solo(p, resp, regla, porque, escribio={'quien': clave_q if not disf else sorted(claves)}):
             ids_q.add(p['id'])
             hechas.add(p['id'])
@@ -5179,11 +5271,17 @@ def _pregunta(p):
         cuentas = [_op_cuenta(c) for c in p['_insc'] if not c.get('real') and c.get('usuario')] + cuentas
         # 🔑 R16 (13/10/2026): Y NO SE OFRECE A QUIEN DLX DIJO QUE NO ES. «Force» ofrecía «Es ForceGP» después de que
         # Dlx dijo «el Force 🇲🇽 de FVS no es ForceGP» (`no_confundir` de AKAs)
-        distinto = _son_distintos_de(det, {((_DATOS.get('eventos') or {}).get(n) or ('', ''))[1] for n in _nums(p)})
+        # 🎯 Y SI ESE «NO ES» ES DE OTRA BANDERA U OTRO SERVIDOR, LA OPCIÓN DICE QUE VALE SÓLO ACÁ (la auditoría, punto 27,
+        # 19/11/2026): «Force 🇪🇸» del #619 (LKR) ofrecía «Es ForceGP» y `aplicar()` la frenaba. Ahora es «Es ForceGP (en
+        # este evento)», y se aplica así (`alcance_alias()`). Los servidores, los mismos que mira `aplicar()`
+        svs_q = _svs_pregunta(p)
+        distinto = _son_distintos_de(det, svs_q if svs_q is not None else
+                                     {((_DATOS.get('eventos') or {}).get(n) or ('', ''))[1] for n in _nums(p)})
         es = [x for x in dict.fromkeys(de_insc + dc + ll + sug + de_staff) if not distinto(x)]
         return ('¿Quién es «%s»?%s' % (det, tambien),
                 ', '.join(sug) if sug else '—',
-                ['Es %s' % x for x in es] + list(dict.fromkeys(cuentas)) + [NUEVO, TROLL])
+                opciones_es(es, _alcance_de(det, svs_q) if svs_q is not None else (lambda y: ''),
+                            max(1, len(_nums(p)))) + list(dict.fromkeys(cuentas)) + [NUEVO, TROLL])
     if t == 'alta':
         quien = _sin_decoracion(_reparar(det.split(' = ')[0].strip()))
         did = det.split(' = ')[-1].strip() if ' = ' in det else ''
@@ -5323,6 +5421,7 @@ def interpretar(p, respuesta):
 
         ('cerrar', resolución)   se cierra con ese texto
         ('alias', nombre)        es otra persona de la lista
+        ('quien', nombre)        lo es sólo en los eventos de la pregunta («Es X (en este evento)»)
         ('evento', decisión)     'cuenta' / 'no cuenta'
         ('esperar', nota)        queda abierta
         ('error', motivo)        no se entiende; queda abierta y se dice
@@ -5455,6 +5554,11 @@ def interpretar(p, respuesta):
             return ('evento', 'cuenta' if r == 'Sí cuenta' else 'no cuenta')
         return ('error', '«%s» no aplica a esta pregunta' % r)
     if p['tipo'] in ('Nombre desconocido', 'alta'):
+        # 🎯 «Es X (en este evento)»: X sólo en los eventos de esta pregunta (`alcance_alias()`). ⚠️ ANTES QUE EL ALIAS:
+        # leído como alias buscaría en la Lista a «ForceGP (en este evento)»
+        m = _EN_EVENTO_RE.match(r) if p['tipo'] == 'Nombre desconocido' else None
+        if m and m.group(1).strip():
+            return ('quien', m.group(1).strip())
         nombre = r[3:].strip() if r.lower().startswith('es ') else r
         if nombre:
             return ('alias', nombre)
@@ -6008,18 +6112,24 @@ def _poner_ids(ids):
     return errores
 
 
-def aplicar(preguntas, respuestas, repetidas, dry=True):
+def aplicar(preguntas, respuestas, repetidas, dry=True, padron=None, akas=None):
     """Aplica lo contestado. Devuelve `{id: estado}` para la hoja.
 
     ⚠️ UNA RESPUESTA QUE NO SE PUEDE APLICAR NO SE PIERDE: queda escrita en
     su celda con el motivo al lado. Borrarla sería hacerle creer a quien
     contestó que se aplicó.
+
+    `padron` y `akas`, para el self-check; si no, los de `datos/`. Deja en `aplicar.quien` y `aplicar.pares` lo que
+    escribiría —también en seco—.
     """
     import construir_akas as AK
-    padron = json.load(io.open(os.path.join(BASE, 'datos', 'padron.json'),
-                               encoding='utf-8'))
-    akas = AK.cargar() or {}
+    if padron is None:
+        padron = json.load(io.open(os.path.join(BASE, 'datos', 'padron.json'),
+                                   encoding='utf-8'))
+    akas = (AK.cargar() or {}) if akas is None else akas
     estados, cierres, pares, eventos, ids = {}, [], [], {}, []
+    # 🎯 «Es X» que vale sólo en los eventos de la pregunta (`alcance_alias()`): `{clave de quien: {es, antes, …}}`
+    quien_n = {}
     # 👥 los que Dlx dijo que son otra persona (`interpretar()`): a la tabla de distintos de AKAs
     distintos = []
     # 🔎 las altas con la cuenta que eligió Dlx (`Es la cuenta @usuario`)
@@ -6137,7 +6247,7 @@ def aplicar(preguntas, respuestas, repetidas, dry=True):
         elif que == 'distintos':
             distintos.append([dato[0], dato[1], 'Dlx en ✅ Decidir (%s): es otra persona' % _ahora_et()])
             cierres += [(n, 'otra persona: quedan separados') for n in p['filas']]
-        elif que == 'alias':
+        elif que in ('alias', 'quien'):
             x = _persona(dato, padron, akas)
             if x is None:
                 estados[p['id']] = ('⚠️ no encontré «%s» en la Lista de '
@@ -6148,21 +6258,48 @@ def aplicar(preguntas, respuestas, repetidas, dry=True):
                 did = p['detalle'].split(' = ')[-1].strip()
                 ids.append((real, did, p))
                 continue
-            if AK.son_distintos(p['detalle'], real, akas):
+            # 🎯 EL MISMO FRENO QUE LA PREGUNTA (la auditoría, punto 27, 19/11/2026): el «no es» de AKAs con su bandera y
+            # su servidor (`alcance_alias()`). «Force 🇪🇸» del #619 (LKR) es ForceGP SÓLO en ese evento: lo del 12/10 es
+            # del Force 🇲🇽 de FVS. ⚠️ Sin el servidor de algún evento no se sabe si ese «no es» vale ahí: queda frenada
+            svs_q = _svs_pregunta(p)
+            alc = alcance_alias(p['detalle'], real, akas, svs_q or (), _siglas())
+            if alc == 'evento' and svs_q is None:
+                alc = 'no'
+            if alc == 'no':
+                # y quién lo dijo: la #2 (FVS UNDER, #461) choca con lo de Dlx del 12/10, y así se ve con qué
+                nota = _nota_distintos(p['detalle'], real, akas).rstrip('. ')
                 estados[p['id']] = ('⚠️ «%s» y «%s» están marcados como '
-                                    'personas distintas en AKAs' % (p['detalle'], real))
+                                    'personas distintas en AKAs' % (p['detalle'], real)
+                                    + (' — %s. Si eso cambió, avisa y se saca de AKAs' % nota[:160] if nota else ''))
+                continue
+            if que == 'quien' or alc == 'evento':
+                claves = claves_quien_de(p)
+                if not claves:
+                    estados[p['id']] = ('⚠️ «%s» es %s sólo en este evento, y no sé de qué evento es: '
+                                        'falta en Eventos Procesados' % (p['detalle'], real))
+                    continue
+                nota = _nota_distintos(p['detalle'], real, akas).rstrip('. ')
+                por_que = ('Dlx en ✅ Decidir: «%s»' % r[0]
+                           + ('. Vale sólo en %s: lo que separa AKAs es de otra bandera u otro servidor (%s)'
+                              % ('este evento' if len(claves) == 1 else 'estos eventos', nota[:160]) if alc else ''))
+                for kq in claves:
+                    quien_n[kq] = {'es': real, 'antes': _sin_bandera(p['detalle']).strip(), 'por': POR, 'nota': por_que}
+                donde = ', '.join('#%s' % n for n in dict.fromkeys(claves.values()))
+                cierres += [(n, 'es %s sólo en %s: el alias no va a AKAs' % (real, donde)) for n in p['filas']]
                 continue
             flags = ''.join(_BANDERA.findall(p['detalle']))
             pares.append([_sin_bandera(p['detalle']), real, flags])
             cierres += [(n, 'alias de %s' % real) for n in p['filas']]
     cierres += [(n, 'repetida de la fila %d' % m) for n, m in repetidas]
 
-    print('   %d respuesta(s) · %d fila(s) se cierran · %d alias nuevo(s) · '
+    print('   %d respuesta(s) · %d fila(s) se cierran · %d alias nuevo(s) · %d sólo en su evento · '
           '%d decisión(es) de evento · %d Discord ID'
           % (sum(1 for p in preguntas if p['id'] in respuestas),
-             len(cierres), len(pares), len(eventos), len(ids)))
+             len(cierres), len(pares), len(quien_n), len(eventos), len(ids)))
     for a, b, _f in pares:
         print('      alias: %s -> %s' % (a, b))
+    for kq, v in quien_n.items():
+        print('      sólo en ese evento: %s -> %s' % (kq, v['es']))
     for ev, dec in eventos.items():
         print('      evento: %s -> %s' % (ev, dec))
     for det, g in batallas.items():
@@ -6172,7 +6309,8 @@ def aplicar(preguntas, respuestas, repetidas, dry=True):
     for det, (c, _p) in campeones.items():
         print('      campeón: %s -> %s' % (det, c['ganador']))
     aplicar.hubo = bool(cierres or pares or eventos or ids or trolls or batallas or altas or distintos or campeones
-                        or sin_campeon or cuentas_nuevas)
+                        or sin_campeon or cuentas_nuevas or quien_n)
+    aplicar.quien, aplicar.pares = quien_n, pares
     # ⚠️ LAS NOTAS DE LO QUE SE CIERRA NO SE PIERDEN: van a
     # `datos/decisiones.json` con la pregunta, para quien tenga que actuar.
     cerradas = {n for n, _d in cierres}
@@ -6212,6 +6350,17 @@ def aplicar(preguntas, respuestas, repetidas, dry=True):
                             for n in p['filas']]
     if pares or distintos:
         _agregar_akas(pares, distintos)
+    if quien_n:
+        # 🎯 lo que vale sólo en ese evento, como R21: lo lee `llaves_a_entrada.otro_en_evento()`. Gana lo último que
+        # contestó Dlx. ⚠️ ANTES DE CERRAR: si la escritura falla, la pregunta sigue abierta
+        d = _decisiones()
+        ahora = _ahora_et()
+        for kq, v in quien_n.items():
+            d.setdefault('quien', {})[kq] = {'es': v['es'], 'antes': v['antes'], 'cuando': ahora, 'por': v['por'],
+                                             'nota': v['nota']}
+        with io.open(DECISIONES, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(d, f, ensure_ascii=False, indent=1)
+            f.write('\n')
     if eventos:
         d = _decisiones()
         d.setdefault('_leeme', [
@@ -9064,6 +9213,69 @@ def _self_check():
            and distintos_aca('Force', 'ForceGP', _ak16, {'FVS'}, _sg)
            and distintos_aca('JAHNO 🇦🇷', 'Juano', _ak16, {'FFA'}, _sg),
            'R16: el «no es» de Dlx vale con su bandera y en su servidor; sin ninguno de los dos, en todos')
+        # (16b) 🎯 Y LA RESPUESTA SE APLICA CON EL MISMO FRENO QUE LA PREGUNTA (la auditoría de los lectores, punto 27,
+        # 19/11/2026). La #58 era «Force 🇪🇸» del #619 ((sin titulo), LKR, 05/11, Cuartos, 2.000): la pregunta ofrecía
+        # «Es ForceGP», Dlx la contestó el 13/11 y `aplicar()` la frenaba con el `son_distintos()` global, por lo del Force
+        # 🇲🇽 de FVS. La #2 es el Force de FVS UNDER (#461, 26/09): ahí lo del 12/10 sí vale
+        _g27, _g27a = list(_LLAVES_T1), list(_AKAS)
+        try:
+            _LLAVES_T1[:] = [{'619': {'n': 619, 'nombre': '(sin titulo)', 'sv': 'LKR', 'fecha': '05/11'},
+                              '461': {'n': 461, 'nombre': 'FVS UNDER', 'sv': 'FVS', 'fecha': '26/09'}}]
+            _DATOS['eventos'] = {'619': ('(sin titulo)', 'LKR', '05/11'), '461': ('FVS UNDER', 'FVS', '26/09')}
+            _sg27 = _sg | {'LKR'}
+            ok(alcance_alias('Force 🇪🇸', 'ForceGP', _ak16, {'LKR'}, _sg27) == 'evento'
+               and alcance_alias('Force', 'ForceGP', _ak16, {'FVS'}, _sg27) == 'no'
+               and alcance_alias('Force 🇪🇸', 'Florez', _ak16, {'LKR'}, _sg27) == '',
+               'R16 al aplicar: «Es ForceGP» en el #619 vale sólo ahí; en FVS UNDER no vale; Florez, el alias de siempre')
+            _a27 = lambda y: alcance_alias('Force 🇪🇸', y, _ak16, {'LKR'}, _sg27)   # noqa: E731
+            ok(opciones_es(['ForceGP', 'Florez'], _a27) == ['Es ForceGP (en este evento)', 'Es Florez']
+               and opciones_es(['ForceGP'], _a27, 2) == ['Es ForceGP (en sus 2 eventos)'],
+               'y la opción lo dice: «Es ForceGP (en este evento)», la que se aplica')
+            _f619 = {'id': 'f619', 'tipo': nd, 'detalle': 'Force 🇪🇸', 'origen': 'evento #619',
+                     'origenes': ['evento #619'], 'filas': [113], 'variantes': ['Force 🇪🇸'], 'sug': '', 'match': ''}
+            _f461 = dict(_f619, id='f461', detalle='Force', origen='evento #461', origenes=['evento #461'], filas=[7],
+                         variantes=['Force'])
+            _f999 = dict(_f619, id='f999', origen='evento #999', origenes=['evento #999'], filas=[9])
+            ok(interpretar(_f619, 'Es ForceGP (en este evento)') == ('quien', 'ForceGP')
+               and interpretar(_f619, es_en_evento('Verc', 3)) == ('quien', 'Verc')
+               and interpretar(_f619, 'Es ForceGP') == ('alias', 'ForceGP')
+               and interpretar(dict(_f619, tipo='alta'), 'Es ForceGP (en este evento)')[0] == 'alias',
+               '«Es X (en este evento)» se lee como X sólo en ese evento, no como alguien llamado «X (en este evento)»')
+            _f2ev = dict(_f619, origenes=['evento #619', 'evento #999'])
+            ok(claves_quien_de(_f619) == {'(sin titulo) · LKR · 05/11 · Force 🇪🇸': '619'} and claves_quien_de(_f999) == {}
+               and claves_quien_de(_f2ev) == {} and _svs_pregunta(_f619) == {'LKR'} and _svs_pregunta(_f999) is None
+               and _svs_pregunta(_f2ev) is None,
+               'la clave de `quien` es la de R21 (la llave guardada); si falta un evento, ninguna: no se aplica a medias')
+            _pd27 = [{'raw': 'ForceGP', 'pais': 'México'}, {'raw': 'Florez'}]
+            _e27 = aplicar([_f619, _f461, _f999], {'f619': ('Es ForceGP', ''), 'f461': ('Es ForceGP', ''),
+                                                   'f999': ('Es ForceGP', '')}, [], dry=True, padron=_pd27, akas=_ak16)
+            _q27 = dict(aplicar.quien)
+            ok('f619' not in _e27 and list(_q27) == ['(sin titulo) · LKR · 05/11 · Force 🇪🇸']
+               and _q27['(sin titulo) · LKR · 05/11 · Force 🇪🇸']['es'] == 'ForceGP' and aplicar.pares == [],
+               'la #58 se aplica en seco: Force 🇪🇸 es ForceGP sólo en el #619, y nada va a AKAs')
+            ok(_e27.get('f461', '').startswith('⚠️ «Force» y «ForceGP» están marcados como personas distintas')
+               and 'el Force 🇲🇽 de FVS no es ForceGP' in _e27['f461'],
+               'la #2 (FVS UNDER) sigue frenada, y dice qué la frena: lo de Dlx del 12/10')
+            ok(_e27.get('f999', '').startswith('⚠️ «Force 🇪🇸» y «ForceGP» están marcados'),
+               'sin el servidor del evento no se sabe si lo del 12/10 vale ahí: queda frenada')
+            _e27 = aplicar([_f619, _f461], {'f619': ('Es ForceGP (en este evento)', ''),
+                                            'f461': ('Es ForceGP (en este evento)', '')}, [], dry=True, padron=_pd27,
+                           akas=_ak16)
+            ok('f619' not in _e27 and list(aplicar.quien) == list(_q27) and _e27.get('f461', '').startswith('⚠️'),
+               'la opción nueva hace lo mismo, y en FVS UNDER tampoco pasa')
+            aplicar([_f619], {'f619': ('Es Florez', '')}, [], dry=True, padron=_pd27, akas=_ak16)
+            ok(aplicar.pares == [['Force', 'Florez', '🇪🇸']] and not aplicar.quien,
+               'lo que AKAs no separa sigue siendo el alias de siempre')
+            # y la pregunta de verdad, con las sugerencias de su fila de `Pendientes` («ForceGP, Florez, Flores»)
+            _AKAS[:] = [_ak16]
+            _o619 = _pregunta(dict(_f619, match='ForceGP, Florez, Flores'))[2]
+            _o461 = _pregunta(dict(_f461, match='ForceGP, Florez, Flores'))[2]
+            ok('Es ForceGP (en este evento)' in _o619 and 'Es ForceGP' not in _o619 and 'Es Florez' in _o619
+               and not any('ForceGP' in o for o in _o461) and 'Es Florez' in _o461,
+               'la #58 ofrece «Es ForceGP (en este evento)»; la #2 (FVS UNDER), ningún ForceGP')
+        finally:
+            _LLAVES_T1[:] = _g27
+            _AKAS[:] = _g27a
         # (18) el Dashboard lee `t` como número
         _SOLAS_D['d'] = {'solas': [{'id': 'z', 't': _ahora_ms()}, {'id': 'v', 't': '2020-01-01T00:00:00Z'}]}
         _sw = solas_web()
