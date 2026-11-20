@@ -182,6 +182,20 @@ def dia_del_nombre(nombre):
     return _DIAS[d] if d is not None else ''
 
 
+def fecha_con_nombre(fecha, nombre):
+    """La fecha que se le pasa a `hora_bandera()`: la del anuncio y, si viene vacía o es sólo la edición («Fecha 7»,
+    `_NUMERO_SUELTO`), el día que dice el nombre (`dia_del_nombre()`).
+
+    🔴 EL NÚMERO SUELTO NO TAPA EL DÍA DEL NOMBRE (revisión del 20/11/2026). Desde que «7» cuenta como si no hubiera
+    fecha, «GENESIS SÁBADO» con «Fecha 7» publicado el jueves salía el jueves: `momento()` sólo miraba el nombre con
+    la fecha vacía. Antes daba `None`. Hoy ningún anuncio de verdad lo tiene (las 14 FECHAS sueltas son de SR y sus
+    nombres no dicen un día). Igual que `fechaConNombre()` de bot/avisos.js."""
+    f = str(fecha or '')
+    if not f.strip() or _NUMERO_SUELTO.match(f):
+        return dia_del_nombre(nombre) or f
+    return f
+
+
 _MESES = ('ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO', 'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE',
           'DICIEMBRE')
 _FECHA_MES = re.compile(r'\b(\d{1,2})\s*(?:DE\s+)?(%s|SETIEMBRE)\b' % '|'.join(_MESES))
@@ -207,6 +221,21 @@ _FECHA_NUM = re.compile(r'(?<![0-9/])([0-9]{1,2})\s*/\s*([0-9]{1,2})(?:\s*/\s*([
 _NUMERO_SUELTO = re.compile(r'^\s*[0-9]{1,3}\s*$')
 #: hasta cuántos días después del anuncio se cree una fecha con números. Una hacia atrás, como la del mes escrito
 FECHA_NUM_DIAS = 45
+#: ⏱️ LA FECHA QUE CUENTA DESDE LA PUBLICACIÓN: «AHORA», «YAAA», «right now», «en 20 minutos», «en media hora». Tiene
+#: que EMPEZAR así (revisión del 20/11/2026): `desfase()` reconoce la frase en cualquier parte, y con «21:00 🇦🇷»
+#: publicado el 20/11 a las 15:00 «EN 2 SEMANAS» daba las 15:02, «en 3 dias» las 15:03, y «Arrancamos mañana», «ya se
+#: anunciará», «Mañana ya» y «EN VIVO por twitch» la hora de publicación: un evento de dentro de días, con el aviso de
+#: «empieza ya». Antes daban `None`. De las 128 FECHAS distintas de la historia, sólo DISCORD STYLE 19 («AHORA (si
+#: completamos)») cae acá. `_FECHA_NO_YA` se mira sin tildes. Igual que `FECHA_YA` de bot/avisos.js
+_FECHA_YA = re.compile(r'^[\W_]*(?:ahora|(?:ya)+a*|right\s+now|en\s+media\s+hora|'
+                       r'en\s+[0-9]{1,3}\s*(?:m|min|mins|minutos?|h|hs|hr|hrs|horas?)?)\b', re.I)
+_FECHA_NO_YA = re.compile(r'\b(?:MANANA|DIAS?|SEMANAS?|MES(?:ES)?|ANUNCIA\w*)\b')
+
+
+def _fecha_ya(fecha):
+    """¿La FECHA dice que arranca al publicarse, o en unos minutos («AHORA», «en 20 minutos»)? Ver `_FECHA_YA`."""
+    f = str(fecha or '')
+    return bool(_FECHA_YA.match(f)) and not _FECHA_NO_YA.search(_sin_tildes(f))
 
 
 def _fecha_numerica(texto):
@@ -296,9 +325,9 @@ def hora_bandera(horario, publicado, fecha=''):
     # 📅 «FECHA: 06/11» (Duo Style Vol.5, DDS, publicado el 12/10/2026 con «🇵🇪 Perú: 7:00 PM»): era el viernes 6 de
     # noviembre, y sin hora salió en el calendario el día del anuncio, figuró 25 días como pasado y su staff cayó en las
     # MES AWARDS de octubre. Se lee como día/mes sólo entre −1 y +`FECHA_NUM_DIAS` días: medido el 20/11/2026, entran
-    # las 21 fechas con números de datos/anuncios.json y 31 de las 34 de su historia. Las tres que no son una plantilla
-    # vieja —«01/08/26» publicada el 08/08 (CELEBRITY DEATH MATCH Vol. 2, CH)— y dos capturas de la Liga en FFA, «1/1»
-    # y «28/37 D». (La primera versión de CHOP COMPE CHILL V1, CH, decía «17/11/2026» el 19/11: también queda afuera, y
+    # las 21 fechas con números de datos/anuncios.json y 31 de las 34 de su historia. Las tres que quedan afuera son una
+    # plantilla vieja —«01/08/26» publicada el 08/08 (CELEBRITY DEATH MATCH Vol. 2, CH)— y dos capturas de la Liga en
+    # FFA, «1/1» y «28/37 D». (La primera versión de CHOP COMPE CHILL V1, CH, decía «17/11/2026» el 19/11: también queda afuera, y
     # después la corrigieron.) Fuera de esa ventana es una fecha que no se entiende: sin hora, como antes
     fn = _fecha_numerica(f)
     if fn:
@@ -327,7 +356,9 @@ def hora_bandera(horario, publicado, fecha=''):
             # ⚠️ SÓLO ACÁ, CON UNA HORA Y SU PAÍS QUE LA FECHA ANULABA, y no en `momento()` para cualquier anuncio:
             # sin hora que leer el calendario toma la de la llave cuando se juega (`sh` en `bot/subir_web.py`), y con
             # la de publicación otros cuatro de DDS se corrían (SIX SEVEN STYLE del 16/11, «hoy y ahora», 18 horas antes)
-            d0 = desfase(f)
+            # 🔴 Y SÓLO SI LA FECHA EMPIEZA CON ESO (`_fecha_ya()`, revisión del 20/11/2026): «EN 2 SEMANAS» o
+            # «Arrancamos mañana» no son la hora de publicación
+            d0 = desfase(f) if _fecha_ya(f) else None
             if d0 is None:
                 return None                 # una fecha aparte que no es un día
             return (pub + _dt.timedelta(minutes=d0)).strftime('%Y-%m-%dT%H:%M:%S')
@@ -361,7 +392,7 @@ def momento(anuncio):
     if d is None:
         # 🔑 «22:30 🇨🇱»: ver `hora_bandera()`
         return hora_bandera(anuncio.get('horario'), anuncio.get('cuando'),
-                            anuncio.get('fecha') or dia_del_nombre(anuncio.get('nombre')))
+                            fecha_con_nombre(anuncio.get('fecha'), anuncio.get('nombre')))
     t = _leer_iso(anuncio.get('cuando'))
     if t is None:
         return None
@@ -550,6 +581,21 @@ def _self_check():
        % momento(ds19))
     ok(hora_bandera('22:30 🇨🇱', '2026-09-26T22:10:00', 'en 20 minutos') == '2026-09-26T22:30:00',
        '«FECHA: en 20 minutos», con su hora: 20 minutos después de publicarse')
+    # 🔴 sólo si la FECHA EMPIEZA con eso (revisión del 20/11/2026): `desfase()` la encuentra en cualquier parte, y «EN 2
+    # SEMANAS» daba las 15:02 del día de publicación. Estas no son la hora de publicación: sin hora, como antes
+    _no_ya = ('EN 2 SEMANAS', 'en 3 dias', 'Arrancamos mañana', 'ya se anunciará', 'Mañana ya', 'EN VIVO por twitch')
+    _mal_ya = [f for f in _no_ya if hora_bandera('21:00 🇦🇷', '2026-11-20T15:00:00', f) is not None]
+    ok(not _mal_ya and hora_bandera('21:00 🇦🇷', '2026-11-20T15:00:00', 'YAAA') == '2026-11-20T15:00:00'
+       and hora_bandera('21:00 🇦🇷', '2026-11-20T15:00:00', 'en media hora') == '2026-11-20T15:30:00',
+       '«EN 2 SEMANAS», «en 3 dias», «Arrancamos mañana», «ya se anunciará»…: no son la hora de publicación; «YAAA» y '
+       '«en media hora», sí  %s' % _mal_ya)
+    # 🔴 y el número suelto no tapa el día que dice el nombre: «GENESIS SÁBADO» con «Fecha 7», publicado el jueves 24/09
+    # a las 7 PM de Chile, es el sábado a las 22:30 y no el jueves (`fecha_con_nombre()`)
+    ok(momento({'nombre': 'GENESIS SABADO', 'horario': '22:30 🇨🇱', 'fecha': '7', 'cuando': '2026-09-24T22:00:00'})
+       == '2026-09-27T01:30:00'
+       and momento({'nombre': 'GENESIS BATTLES', 'horario': '22:30 🇨🇱', 'fecha': '7', 'cuando': '2026-09-26T00:57:15'})
+       == '2026-09-26T01:30:00' and fecha_con_nombre('7', 'COPA') == '7' and fecha_con_nombre('', 'LA DEL LUNES') == 'LUNES',
+       '«Fecha 7» con «SÁBADO» en el nombre es el sábado; sin día en el nombre, la edición, como antes')
     ok(momento({'horario': '', 'fecha': 'hoy y ahora', 'cuando': '2026-11-16T00:26:14'}) is None
        and momento({'horario': '', 'fecha': 'en 20 minutos', 'cuando': '2026-11-10T21:01:25'}) is None,
        'sin hora que leer, la FECHA relativa no da una (SIX SEVEN STYLE y COMPE SIN NOMBRE, DDS: la pone la llave)')

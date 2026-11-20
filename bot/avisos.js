@@ -3552,6 +3552,23 @@ const FECHA_NUM = /(?<![0-9/])([0-9]{1,2})\s*\/\s*([0-9]{1,2})(?:\s*\/\s*([0-9]{
 // 🔢 un número suelto es la edición («Fecha 7» de GENESIS BATTLES, SR), no un día: `cuando._NUMERO_SUELTO`
 const NUMERO_SUELTO = /^\s*[0-9]{1,3}\s*$/;
 const FECHA_NUM_DIAS = 45;
+// ⏱️ la FECHA que cuenta desde la publicación —«AHORA», «YAAA», «en 20 minutos»— tiene que EMPEZAR así, y sin «mañana»,
+// «días», «semanas», «mes» ni «anuncia» (revisión del 20/11/2026: «EN 2 SEMANAS» daba las 15:02 del día de publicación).
+// `cuando._FECHA_YA` y `cuando._FECHA_NO_YA`, con el mismo `\s` y `\b` de Python (`S` y `B`)
+const FECHA_YA = re('^[^\\p{L}\\p{N}]*(?:ahora|(?:ya)+a*|right' + S + '+now|en' + S + '+media' + S + '+hora|en' + S +
+  '+[0-9]{1,3}' + S + '*(?:m|min|mins|minutos?|h|hs|hr|hrs|horas?)?)' + B, 'i');
+const FECHA_NO_YA = re(B + '(?:MANANA|DIAS?|SEMANAS?|MES(?:ES)?|ANUNCIA' + W + '*)' + B);
+/** `cuando._fecha_ya()`: ¿la FECHA dice que arranca al publicarse, o en unos minutos? */
+function fechaYa(fecha) {
+  const f = String(fecha || '');
+  return FECHA_YA.test(f) && !FECHA_NO_YA.test(sinTildes(f));
+}
+/** `cuando.fecha_con_nombre()`: la fecha del anuncio y, si viene vacía o es sólo la edición («Fecha 7»), el día que dice
+ *  el nombre: «GENESIS SÁBADO» con «Fecha 7» es el sábado (revisión del 20/11/2026) */
+export function fechaConNombre(fecha, nombre) {
+  const f = String(fecha || '');
+  return !f.trim() || NUMERO_SUELTO.test(f) ? (diaDelNombre(nombre) || f) : f;
+}
 /** `cuando._fecha_numerica()`: `[día, mes, año o null]` de «06/11» o «30/8/2026», o `null` */
 function fechaNumerica(texto) {
   const m = FECHA_NUM.exec(String(texto || ''));
@@ -3638,7 +3655,8 @@ export function horaBandera(horario, publicado, fecha) {
     // «hoy» daba las 6:40 de la mañana siguiente). Sólo acá, con una hora que la fecha anulaba: sin hora, el
     // calendario toma la de la llave. `cuando.hora_bandera()`
     if (dia == null && !/^hoy\b/i.test(f)) {
-      const d0 = desfase(f);
+      // 🔴 y sólo si la FECHA empieza con eso (`fechaYa()`): «EN 2 SEMANAS» o «Arrancamos mañana» no son la publicación
+      const d0 = fechaYa(f) ? desfase(f) : null;
       return d0 == null ? null : pub + d0 * MIN;
     }
   }
@@ -15115,7 +15133,7 @@ export class Avisos {
       if (!c.afiche && esAfiche(m)) { try { this.encolarAfiche(m, c, ahora); } catch (e) { /* sigue */ } }
       return descartar();
     }
-    const ini = momentoMs(a.horario, m.timestamp, a.fecha || diaDelNombre(a.nombre));
+    const ini = momentoMs(a.horario, m.timestamp, fechaConNombre(a.fecha, a.nombre));
     // 🔴 LA REGLA: tarde es peor que nunca
     if (ini != null ? ini < ahora - GRACIA : ahora - publicado > EDAD_SIN_HORA) {
       return descartar();
@@ -15271,7 +15289,10 @@ export class Avisos {
           'discord ' + r.status, f.id);
       }
     }
-    this.sql.exec('DELETE FROM ev_discord WHERE t < ?', ahora - 30 * DIA_MS);
+    // 🔴 POR CUÁNDO TERMINA Y NO POR CUÁNDO SE ANOTÓ (revisión del 20/11/2026): se borraba a los 30 días de anotado, y la
+    // fecha con números se cree hasta 45 días después (`FECHA_NUM_DIAS`; con el mes escrito, sin tope). Un evento a 31
+    // días perdía su fila antes de la hora: nunca pasaba a EN VIVO ni a terminado, ni seguía una cancelación
+    this.sql.exec('DELETE FROM ev_discord WHERE fin < ?', ahora - 30 * DIA_MS);
   }
 
   /** 📅 `{SV: {creados, error}}`: los eventos de Discord de los últimos 7 días, para el Dashboard. */

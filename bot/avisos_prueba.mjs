@@ -650,7 +650,8 @@ const ok = (cond, que, det) => {
   let mal = 0;
   for (const c of casos) {
     const a = A.parsearAnuncio({ content: c.content });
-    const ms = a ? A.momentoMs(a.horario, c.timestamp, a.fecha || A.diaDelNombre(a.nombre)) : null;
+    // (con la fecha que le pasa el vigía: `fechaConNombre()`, igual que `cuando.momento()`)
+    const ms = a ? A.momentoMs(a.horario, c.timestamp, A.fechaConNombre(a.fecha, a.nombre)) : null;
     const js = {
       es: !!a,
       nombre: a ? a.nombre : '',
@@ -694,6 +695,15 @@ const ok = (cond, que, det) => {
     ['21:00 🇦🇷', '2026-10-05T06:09:00', '31/02', null],
     ['6:40 🇵🇪 Perú', '2026-11-01T23:20:51', 'AHORA (si completamos)', '2026-11-01T23:20:51'],   // DISCORD STYLE 19
     ['22:30 🇨🇱', '2026-09-26T22:10:00', 'en 20 minutos', '2026-09-26T22:30:00'],
+    // 🔴 la FECHA que cuenta desde la publicación tiene que EMPEZAR así (revisión del 20/11/2026): éstas, sin hora
+    ['21:00 🇦🇷', '2026-11-20T15:00:00', 'EN 2 SEMANAS', null],
+    ['21:00 🇦🇷', '2026-11-20T15:00:00', 'en 3 dias', null],
+    ['21:00 🇦🇷', '2026-11-20T15:00:00', 'Arrancamos mañana', null],
+    ['21:00 🇦🇷', '2026-11-20T15:00:00', 'ya se anunciará', null],
+    ['21:00 🇦🇷', '2026-11-20T15:00:00', 'Mañana ya', null],
+    ['21:00 🇦🇷', '2026-11-20T15:00:00', 'EN VIVO por twitch', null],
+    ['21:00 🇦🇷', '2026-11-20T15:00:00', 'YAAA', '2026-11-20T15:00:00'],
+    ['21:00 🇦🇷', '2026-11-20T15:00:00', 'en media hora', '2026-11-20T15:30:00'],
   ];
   const malB = bordes.filter(([h, p, f, e]) => {
     const ms = A.horaBandera(h, p, f);
@@ -707,6 +717,14 @@ const ok = (cond, que, det) => {
     && new Date(A.momentoMs('22:00 HS ARG (45 minutos dps d', '2026-10-29T00:15:00', 'HOY YAYAYA')).toISOString().slice(0, 19)
     === '2026-10-29T01:00:00',
   '«FECHA: AHORA» (DISCORD STYLE 19, DDS) es la hora de publicación; «HOY» sigue sin hora; sin hora que leer, la fecha relativa no da una; y «HOY YAYAYA» con «22:00 HS ARG» sigue siendo hoy');
+  // 🔴 el número suelto no tapa el día del nombre (revisión del 20/11/2026): lo mismo que `cuando.fecha_con_nombre()`
+  const sab = A.momentoMs('22:30 🇨🇱', '2026-09-24T22:00:00', A.fechaConNombre('7', 'GENESIS SABADO'));
+  const gen = A.momentoMs('22:30 🇨🇱', '2026-09-26T00:57:15', A.fechaConNombre('7', 'GENESIS BATTLES'));
+  ok(sab != null && new Date(sab).toISOString().slice(0, 19) === '2026-09-27T01:30:00'
+    && gen != null && new Date(gen).toISOString().slice(0, 19) === '2026-09-26T01:30:00'
+    && A.fechaConNombre('7', 'COPA') === '7' && A.fechaConNombre('', 'LA DEL LUNES') === 'LUNES',
+  '«Fecha 7» con «SÁBADO» en el nombre es el sábado; sin día en el nombre, la edición: lo mismo que Python',
+  JSON.stringify([sab, gen]));
   // 🔑 la tarjeta del Centro de Competencias de DRA: sin texto, en un embed
   // (el contrato guarda sólo texto; ver el self-check de bot/anuncios.py)
   const inscr = '¡Inscríbete presionando el botón de abajo!';
@@ -1393,6 +1411,16 @@ const ok = (cond, que, det) => {
       await o.eventosDiscord(t0 + 120e3);
       ok(est('e4').estado === 9 && est('e4').error === 'permiso' && (o.eventosDiscordEstado(t0 + 200e3).FFA || {}).error === 'permiso',
         'sin el permiso de crear eventos queda anotado para el Dashboard, sin reintentar', JSON.stringify(est('e4')));
+      // 🔴 se borra por cuándo termina, no por cuándo se anotó (revisión del 20/11/2026): la fecha con números se cree
+      // hasta 45 días después, y una fila anotada hace 31 días para un evento de dentro de una hora se borraba creada
+      fila('e5', 'FFA', t0 + 3600e3);
+      o.sql.exec("UPDATE ev_discord SET estado = 1, ev = 'EV5', t = ? WHERE id = 'e5'", t0 - 31 * 86400e3);
+      fila('e6', 'FFA', t0 - 32 * 86400e3);
+      o.sql.exec("UPDATE ev_discord SET estado = 3, ev = 'EV6' WHERE id = 'e6'");
+      await o.eventosDiscord(t0 + 180e3);
+      ok(est('e5').estado === 1 && est('e5').ev === 'EV5' && est('e6').estado === undefined,
+        'la fila de un evento anotado hace 31 días que todavía no empezó sigue; la de uno que terminó hace más de 30, no',
+        JSON.stringify([est('e5'), est('e6')]));
       ok(A.ajusteValido('eventos_discord', { FFA: true, DRA: false }) && A.ajusteValido('eventos_discord', { ffa: true }) === undefined,
         'el ajuste: siglas de servidor y sí o no');
       o.ajuste({ cual: 'eventos_discord', valor: null });
