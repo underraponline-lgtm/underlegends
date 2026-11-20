@@ -3609,10 +3609,41 @@ def _nombres_guardados(ruta=None):
 SIN_TITULO = '(sin titulo)'
 
 
-def _huella_grupo(g, k):
-    """`(gente, {final})` de un grupo, para `dos_sin_titulo()`: todos los lados de todas sus llaves y los de la final de
-    la más nueva que la trae —CON o SIN ganador: las tres llaves incompletas de LKR del 10/11 no dicen el campeón, y su
-    final es lo único que las separa del #601—, como los cuenta el ranking (`k`, de `_clave_rapero()`)."""
+def _gente_lado(lado, k, alias=None):
+    """Las PERSONAS de un lado, como las carga el lector, para comparar huellas (`_huella_grupo()`, `_huella_cargada()`).
+
+    🔴 UN EQUIPO ESCRITO CON «Y» NO ERA NADIE DEL EVENTO CARGADO (revisión del frente, 20/11/2026). La huella comparaba
+    el lado entero de la llave contra el ya resuelto del evento cargado: «ABRAHAM Y CHOP» daba 'abrahamychop' y el #602
+    (DDS, 10/10, DUO STYLE 2 VS 2 EDICION 4) tiene «AbrahamH, Chop». Su propia llave contra su versión cargada daba
+    parecido 0,00 y finales distintas, así que la llave reposteada (otro mensaje, el mismo texto) salía «(sin titulo)
+    2:29 PM»: el evento otra vez, con otro número, 18 personas pagadas dos veces. Ahora cada lado se parte en personas
+    por donde las parte el lector —«+», «,», «&», « y » y « -» (`_SEP_PARTES`, lo de `equipos.con_y()` y la pareja
+    «okam🇨🇷 -sosa🇺🇾» de la FDS)—, sin el paréntesis del reemplazo («CRIZJ(REMPLAZO)»), sin los lugares vacíos
+    («WALKOVER»), con la regla de su servidor (`akas_a_mano.json`: en DDS «CARLOS» es Carlosss) y como las cuenta el
+    ranking (`k`). ⚠️ SÓLO PARA COMPARAR: partir un nombre con « y » de más acá no paga a nadie."""
+    try:
+        import equipos as EQ
+        nadie = EQ.no_es_nadie
+    except Exception:                                    # noqa: BLE001
+        def nadie(x):
+            return False
+    out = set()
+    for p in re.split(_SEP_PARTES, str(lado or ''))[::2]:
+        p = re.sub(r'[(（][^)）]*[)）]?', '', p).strip()
+        if not p or nadie(p):
+            continue
+        if alias:
+            p = alias.get(E.norm(p), p)
+        x = k(p)
+        if x:
+            out.add(x)
+    return out
+
+
+def _huella_grupo(g, k, alias=None):
+    """`(gente, {final})` de un grupo, para `dos_sin_titulo()`: las personas de todos los lados de todas sus llaves y las
+    de la final de la más nueva que la trae —CON o SIN ganador: las tres llaves incompletas de LKR del 10/11 no dicen el
+    campeón, y su final es lo único que las separa del #601—, como las carga el lector (`_gente_lado()`)."""
     if '_huella_st' not in g:
         gente, final = set(), None
         for h in sorted(g.get('llaves') or [], key=lambda x: str(x.get('cuando') or '')):
@@ -3623,7 +3654,7 @@ def _huella_grupo(g, k):
             for r in rs or ():
                 if not isinstance(r, (list, tuple)) or len(r) < 2:
                     continue
-                ks = {k(x) for x in r[1] or ()} - {''}
+                ks = set().union(*[_gente_lado(x, k, alias) for x in r[1] or ()]) if r[1] else set()
                 gente |= ks
                 if E.ALIAS.get(str(r[0]).upper(), str(r[0]).upper()) == 'FINAL' and len(ks) >= 2:
                     final = frozenset(ks)
@@ -3631,7 +3662,7 @@ def _huella_grupo(g, k):
     return g['_huella_st']
 
 
-def _huella_cargada(ll, k):
+def _huella_cargada(ll, k, alias=None):
     """`(gente, {finales})` de un evento ya cargado (`datos/llaves_t1.json`), como `_huella_grupo()`. Las finales son un
     conjunto porque un evento mezclado —el #601 entre el 11 y el 16/11, con la llave de Erian y la de Adriagner— trae
     dos."""
@@ -3639,27 +3670,47 @@ def _huella_cargada(ll, k):
     for R in ll.get('rondas') or []:
         r = E.norm(R.get('r'))
         for b in R.get('b') or []:
-            ks = {k(x) for x in (b[0] if b else None) or ()} - {''}
+            ks = set().union(*[_gente_lado(x, k, alias) for x in (b[0] if b else None) or ()]) if b and b[0] else set()
             gente |= ks
             if 'final' in r and 'semi' not in r and len(ks) >= 2:
                 finales.add(frozenset(ks))
     return gente, finales
 
 
-def dos_sin_titulo(a, b):
+def _cargada_completa(ll):
+    """¿El evento cargado `ll` tiene campeón (la tabla, o la final con ganador)? Para `dos_sin_titulo()`."""
+    if any(len(t) > 1 and E.norm(t[1]) == E.norm('Campeón') for t in (ll or {}).get('tabla') or []):
+        return True
+    return any(len(b) > 1 and str(b[1] or '').strip() for R in (ll or {}).get('rondas') or []
+               if 'final' in E.norm(R.get('r')) and 'semi' not in E.norm(R.get('r')) for b in R.get('b') or [])
+
+
+def dos_sin_titulo(a, b, completo=False):
     """`(sí/no, por qué)`: ¿dos llaves «(sin titulo)» del mismo servidor y día son DOS eventos? Pura, sobre las huellas
     de `_huella_grupo()` / `_huella_cargada()`.
 
     Son dos sólo si las tres cosas: la gente no se parece como la de un mismo evento (`IGUAL`, el corte de `agrupar()`),
     la de una no está toda en la otra —una llave en dos mensajes: las rondas que siguen repiten a la gente de las
     primeras— y cada una trae su propia final, con otros finalistas —una reposteada trae la misma, y una partida en dos
-    mensajes la trae en uno solo—. Ante la duda, una: es lo que pasaba siempre (`dos_eventos()`)."""
+    mensajes la trae en uno solo—. Ante la duda, una: es lo que pasaba siempre (`dos_eventos()`).
+
+    ⚠️ LA MISMA FINAL ES LA MISMA GENTE, NO EL MISMO TEXTO (revisión del frente, 20/11/2026): las finales se comparan
+    persona por persona y con el corte de `IGUAL` —«ABRAHAM + CHOP vs SOL + SADIK» y «AbrahamH, Chop vs Sadik, Sol»
+    comparten tres de cinco—, no exactas.
+
+    🔴 Y CONTRA UN EVENTO COMPLETO, AUNQUE A ESTA LE FALTE LA FINAL (`completo`: `b` es el evento cargado con campeón, o su
+    llave). Una llave abandonada en semis el mismo día que el #601 compartía su clave porque no traía final; con un «Ganó
+    X» de Dlx o R26 su campeón se guardaba en esa clave, y `con_campeon()` cargaba sus semis dentro del #601: se mezclaban
+    como el #601 de la auditoría. Un evento completo no se continúa con gente nueva: es otra si la mayoría de su gente no
+    está en el evento. ⚠️ La mayoría, y no «alguien nuevo»: un pedazo con un reemplazo sigue siendo el evento."""
     (ga, fa), (gb, fb) = a, b
     if ga and gb and (parecido(ga, gb) >= IGUAL or ga <= gb or gb <= ga):
         return False, 'la misma gente: es la misma llave'
-    if fa and fb and not fa & fb:
+    if fa and fb and not any(parecido(x, y) >= IGUAL for x in fa for y in fb):
         return True, 'otra llave, con su propia final (%s, contra %s)' % (
             ' vs '.join(sorted(next(iter(fa)))), ' vs '.join(sorted(next(iter(fb)))))
+    if completo and fb and not fa and ga and len(ga & gb) * 2 < len(ga):
+        return True, 'otra llave: el evento ya está completo, y %d de sus %d no están ahí' % (len(ga - gb), len(ga))
     return False, 'no trae su propia final'
 
 
@@ -3706,19 +3757,25 @@ def choques_sin_titulo(grupos, guardados=None, cargadas=None):
         por_dia.setdefault(clave, []).append(g)
     out = []
     k = None
+    alias_sv = None
     for (sv, fec), gs in por_dia.items():
         ll = next((x for x in cargadas if x.get('sv') == sv and x.get('fecha') == fec
                    and E.norm(x.get('nombre')) == st), None)
         if len(gs) < 2 and ll is None:
             continue
         k = k or _clave_rapero()
+        if alias_sv is None:
+            alias_sv = _otros_por_servidor()
+        al = alias_sv.get(sv) or {}
         mids = {str(u).rstrip('/').rsplit('/', 1)[-1] for u in (ll or {}).get('links') or []}
         gs = sorted(gs, key=_t0)
         suyas = [g for g in gs if mids & {str(h.get('msg_id') or '') for h in g['llaves']}]
+        # (la huella, qué es, y si es el evento cargado con campeón: contra eso, una sin final también es otra)
+        completo = ll is not None and _cargada_completa(ll)
         if suyas:
-            quedan = [(_huella_grupo(g, k), 'la llave del #%s' % ll.get('n')) for g in suyas]
+            quedan = [(_huella_grupo(g, k, al), 'la llave del #%s' % ll.get('n'), completo) for g in suyas]
         elif ll is not None:
-            quedan = [(_huella_cargada(ll, k), 'el #%s, ya cargado' % ll.get('n'))]
+            quedan = [(_huella_cargada(ll, k, al), 'el #%s, ya cargado' % ll.get('n'), completo)]
         else:
             quedan = []
         # los nombres que ya tiene otro evento de ese día: el nuevo no puede ser uno de ésos
@@ -3728,13 +3785,14 @@ def choques_sin_titulo(grupos, guardados=None, cargadas=None):
         for g in gs:
             if any(g is x for x in suyas):
                 continue
-            hg = _huella_grupo(g, k)
+            hg = _huella_grupo(g, k, al)
             if not quedan:
-                quedan.append((hg, 'la primera llave sin título de ese día'))
+                quedan.append((hg, 'la primera llave sin título de ese día', False))
                 continue
-            motivos = [dos_sin_titulo(hg, q) for q, _d in quedan]
+            motivos = [dos_sin_titulo(hg, q, c) for q, _d, c in quedan]
             if not all(m[0] for m in motivos):
-                quedan.append((hg, 'la misma que %s' % next(d for (q, d), m in zip(quedan, motivos) if not m[0])))
+                quedan.append((hg, 'la misma que %s' % next(d for (q, d, _c), m in zip(quedan, motivos) if not m[0]),
+                               False))
                 continue
             nuevo = next((n for h2, n in nuevos if not dos_sin_titulo(hg, h2)[0]), None)
             if nuevo is None:
@@ -4406,6 +4464,15 @@ def de_veredicto_cargado(d_grupo, cargada, k=None, vigente=None):
                 if len(gan) == 1 and not any(o is d for o, _g in out):
                     out.append((d, gan[0]))
     return out
+
+
+def pregunta_retenida(motivo, clave, link_de, link=''):
+    """El «Posible match» del «Evento dudoso» de una llave retenida: el motivo y el link de SU grupo (`link`, el de la
+    llave más nueva del grupo que se retuvo), o si no lo trae, el de la clave (`link_de`). Ver el `retenidos.append()`
+    de `main()`: el de la clave puede ser de otro grupo con el mismo nombre, servidor y fecha."""
+    t = motivo + '. NO se sumó nada.'
+    lk = link or link_de.get(clave)
+    return '%s · %s' % (t, lk) if lk else t
 
 
 def veredicto_vigente(lados, llaves, batallas=None, quien=None):
@@ -5836,6 +5903,83 @@ def _self_check():
          _st([_lk_e, _lk_a], [_c601], {_ms_e: {'nombre': 'OTRO'}})[1][_ms_e] == SIN_TITULO
          and not any(g.get('_sin_titulo') for g in _st([_vid, _lk_a], [_c601])[0])),
     ]
+    # 🔴 LA REPOSTEADA DEL #602 (DDS, 10/10, DUO STYLE 2 VS 2 EDICION 4), recortada: la llave escribe los equipos «ABRAHAM
+    # Y CHOP» y el evento cargado los tiene resueltos, «AbrahamH, Chop». Comparando lados enteros daba parecido 0,00 y
+    # «otra final»: salía «(sin titulo) 2:29 PM», un evento nuevo con las 18 personas del #602 (revisión del frente,
+    # 20/11/2026). Ver `_gente_lado()`
+    _dds = '1443770831598649528'
+    _t602 = ('# ‼️ DUO STYLE 2 VS 2 EDICION 4 🔥🎶\n# 🧨 •••OCTAVOS••• 🧨\n[ABRAHAM Y CHOP] VS [CRIZJ Y PIPA]\n'
+             '[TOBALSILLO Y MARK] VS [DOMINICK Y SAMGAMING]\n[RAIBLES Y V1UDON] VS [CRIZJ(REMPLAZO) Y NEXUS]\n'
+             '[CHASE Y MCO] VS [MANU Y ALEJOZZ]\n[DIOS Y ICON] VS [WALKOVER]\n[SOL Y SADIK] VS [WALKOVER]\n'
+             '# 🪓 ••• CUARTOS ••• ⛏️\n[ABRAHAM Y CHOP] VS [MARK Y TOBALSILLO]\n[CHASE Y MCO ] VS [DIOS Y ICON]\n'
+             '[SOL Y SADIK] VS [RAIBLES Y V1UDON]\n# 🔱 ••• SEMIFINALES ••• 🔱\n[ABRAHAM Y CHOP] VS [RAIBLES Y V1UDON]\n'
+             '[CHASE Y MCO] VS [SOL Y SADIK]\n# 👑 ••• FINAL ••• 👑\n[ABRAHAM Y CHOP] VS [SOL Y SADIK]')
+    _c602 = {'n': 602, 'nombre': SIN_TITULO, 'sv': 'DDS', 'fecha': '10/10',
+             'links': ['https://discord.com/channels/%s/1558236459247468608/1558531979949899898' % _dds],
+             'tabla': [['SOL', 'Campeón', 5000], ['Sadik', 'Campeón', 5000]],
+             'rondas': [{'r': 'Octavos', 'b': [[['AbrahamH, Chop', 'CrisZJ, PIPA'], 'AbrahamH, Chop'],
+                                               [['TOBALSILLO, Mark98', 'Dominick, SAMGAMING'], 'TOBALSILLO, Mark98'],
+                                               [['RAIBLES, V1UDON', 'CrisZJ, NXUZ'], 'RAIBLES, V1UDON'],
+                                               [['Chase, MCO', 'MANU, alejozz'], 'Chase, MCO'], [['Dios, ICON']],
+                                               [['SOL, Sadik']]]},
+                        {'r': 'Cuartos', 'b': [[['AbrahamH, Chop', 'Mark98, TOBALSILLO'], 'AbrahamH, Chop'],
+                                               [['Chase, MCO', 'Dios, ICON'], 'Chase, MCO'],
+                                               [['SOL, Sadik', 'RAIBLES, V1UDON'], 'SOL, Sadik']]},
+                        {'r': 'Semifinales', 'b': [[['AbrahamH, Chop', 'RAIBLES, V1UDON'], 'AbrahamH, Chop'],
+                                                   [['SOL, Sadik', 'Chase, MCO'], 'SOL, Sadik']]},
+                        {'r': 'Final', 'b': [[['SOL, Sadik', 'AbrahamH, Chop'], 'SOL, Sadik']]}]}
+    _r602 = {'texto': _t602, 'guild': _dds, 'cuando': '2026-10-10T18:29:40+00:00', 'msg_id': '999000000000000001'}
+    # la llave del link con los nombres que el evento cargado tiene de OTRA forma (como si los hubiera resuelto una regla
+    # de servidor que el ranking no conoce): sólo el link dice que es la suya
+    _c601x = dict(_c601, rondas=[{'r': 'Final', 'b': [[['Uno', 'Dos'], 'Uno']]},
+                                 {'r': 'Cuartos', 'b': [[['Tres', 'Cuatro'], 'Tres'], [['Cinco', 'Seis'], 'Cinco']]}])
+    # ⚠️ las piezas de `dos_sin_titulo()`, cada una sola (con dos grupos de `agrupar()` no se puede: agrupar ya junta lo
+    # que se parece). `a`/`b` son (gente, {final})
+    _fA, _fB = frozenset({'ana', 'bea'}), frozenset({'ana', 'cid'})
+    _ab8 = set('abcdefgh')
+    casos += [
+        ('la reposteada del #602 (DDS, 10/10) sola, con otro mensaje: los equipos con «Y» son la misma gente que el '
+         'evento cargado, y sigue siendo el #602', _st([_r602], [_c602])[1] == {_r602['msg_id']: SIN_TITULO}),
+        ('… persona por persona: «ABRAHAM Y CHOP» son dos, y «CRIZJ(REMPLAZO)» es CrisZJ',
+         {'chop', 'abraham'} <= _gente_lado('ABRAHAM Y CHOP', _clave_rapero())
+         and len(_gente_lado('ABRAHAM Y CHOP', _clave_rapero())) == 2
+         and _gente_lado('WALKOVER', _clave_rapero()) == set()
+         and _gente_lado('CRIZJ(REMPLAZO) Y NEXUS', _clave_rapero()) == _gente_lado('CRIZJ Y NEXUS', _clave_rapero())),
+        ('la llave cuyo mensaje es el del #601 se queda con «(sin titulo)» aunque sus nombres no se parezcan a los ya '
+         'resueltos: lo decide el link', _st([_lk_a], [_c601x])[1] == {_ms_a: SIN_TITULO}),
+        ('la gente parecida (IGUAL) es la misma llave, aunque traiga otra final',
+         dos_sin_titulo((set('abcdefgy'), {_fA}), (set('abcdefgz'), {_fB}))[0] is False),
+        ('y la que está toda en la otra (una final corregida, en otro mensaje con menos rondas), también',
+         dos_sin_titulo((set('abcd'), {_fA}), (_ab8, {_fB}))[0] is False
+         and dos_sin_titulo((set('abcd') | {'x', 'y'}, {_fA}), (_ab8, {_fB}))[0] is True),
+        ('la misma final escrita con otra gente de su equipo («ABRAHAM» y «AbrahamH») es la misma final',
+         dos_sin_titulo((set('mnop'), {frozenset({'abraham', 'chop', 'sol', 'sadik'})}),
+                        (set('qrst'), {frozenset({'abrahamh', 'chop', 'sol', 'sadik'})}))[0] is False),
+        ('una abandonada en semis (sin final) con otra gente, contra el evento cargado con campeón: es otra llave; '
+         'contra uno sin campeón, o un pedazo con un reemplazo, no',
+         dos_sin_titulo((set('wxyz'), set()), (_ab8, {_fB}), completo=True)[0] is True
+         and dos_sin_titulo((set('wxyz'), set()), (_ab8, {_fB}))[0] is False
+         and dos_sin_titulo((set('abcz') | {'q'}, set()), (_ab8, {_fB}), completo=True)[0] is False),
+        ('… y en `choques_sin_titulo()`: las semis de SWEET P sin su final, el mismo día que el #601 completo, llevan su '
+         'nombre', _st([dict(_lk_s, texto=_sweet.split('# FINAL')[0])], [dict(_c601, tabla=[['Adriagner', 'Campeón']])])[1]
+         == {_ms_s: SIN_TITULO + ' 9:49 PM'}),
+    ]
+    # 🃏 y la renombrada no tiene anuncio: si la publicó una cuenta nueva, se retiene como cualquier sin título («no trae
+    # título»), no con «por la hora es «(sin titulo) 9:49 PM», pero no sé quién publicó ese anuncio»
+    _gb = {'llaves': [dict(_lk_s, autor='nueva', autor_id='1', autor_h='h-nueva')]}
+    _mb = llave_de_broma(_gb, set(), [], SIN_TITULO + ' 9:49 PM', 'LKR', '10/11',
+                         inferido={'nombre': SIN_TITULO + ' 9:49 PM', 'anuncio': '', 'sv': 'LKR', 'autor_h': ''},
+                         por_hora='ninguna', roles={})
+    # 🔗 la pregunta de la retenida lleva el link de SU grupo, no el último de la clave: con la de broma y la del #601 en
+    # la misma clave, el de la clave era el del #601 y `borraria_otra()` no frenaba su «No cuenta»
+    _ldk = {('(sin titulo)', 'LKR', '10/11'): _c601['links'][0]}
+    casos.append(('la retenida lleva el link de su llave aunque la clave tenga el de otra (la del #601)',
+                  pregunta_retenida('de broma', ('(sin titulo)', 'LKR', '10/11'), _ldk, 'https://x/1/2/3')
+                  == 'de broma. NO se sumó nada. · https://x/1/2/3'
+                  and pregunta_retenida('de broma', ('(sin titulo)', 'LKR', '10/11'), _ldk).endswith(_ms_a)))
+    casos.append(('la renombrada de una cuenta nueva se retiene «no trae título», como cualquier sin título  (%s)'
+                  % (_mb or '')[:60], bool(_mb) and 'no trae título (' in _mb and 'anuncio lo publicó' not in _mb
+                  and 'no sé quién' not in _mb))
     for que, ok in casos:
         mal += not ok
         print('   %s %s' % ('✅' if ok else '🔴', que))
@@ -6655,7 +6799,12 @@ def main():
             if not _mv or dec == 'cuenta':
                 VL.sumar(_prev_v, (nom, ligas[0], fec), limpias, ligas[0], _dia_v, g)
         if ligas and motivo and dec != 'cuenta':
-            retenidos.append((nom, ligas[0], fec, motivo))
+            # 🔗 CON EL LINK DE ESTE GRUPO, no el de la clave (revisión del frente, 20/11/2026): `link_de` guarda uno por
+            # (nombre, servidor, fecha) y con dos grupos en la misma clave gana el último que pasó por acá —la misma causa
+            # que le dio a la #7 el link del #601—. Una llave de broma sin final que comparte la clave con el evento
+            # cargado llevaba el link del cargado, y entonces `decidir.borraria_otra()` (sin batallas, por el link) no
+            # frenaba su «No cuenta», que borraba los dos
+            retenidos.append((nom, ligas[0], fec, motivo, _lk[-1] if _lk else ''))
             continue
         # 🔑 LA BATALLA QUE DECIDIÓ DLX EN ✅ DECIDIR entra como una batalla
         # más: el que perdió cobra su ronda y, de a dos, es un duelo. La que
@@ -6903,7 +7052,7 @@ def main():
             print('     %-32s %s · %s' % (ev[:32], sv_i, fec_i))
     if retenidos:
         print('\n   -- retenidos: la guía no deja sumarlos --')
-        for ev, sv_i, fec_i, mot in retenidos:
+        for ev, sv_i, fec_i, mot, *_ in retenidos:
             print('     %-32s %s · %s\n        %s' % (ev[:32], sv_i, fec_i,
                                                    mot))
     if sin_titulo:
@@ -7121,8 +7270,8 @@ def main():
     # que con el nombre solo se volverían una fila.
     lote += [('Evento dudoso', 'llaves de Discord',
               '%s · %s · %s' % (ev, sv_i, fec_i),
-              con_link(mot + '. NO se sumó nada.', (ev, sv_i, fec_i)))
-             for ev, sv_i, fec_i, mot in retenidos]
+              pregunta_retenida(mot, (ev, sv_i, fec_i), link_de, *x))
+             for ev, sv_i, fec_i, mot, *x in retenidos]
     lote += [('Bracket incompleto', 'llaves de Discord',
               '%s · %s · %s' % (ev, sv_i, fec_i),
               ' | '.join(['sin campeón y sin tocar hace %d h o más: la '

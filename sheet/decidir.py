@@ -5732,16 +5732,27 @@ def link_de_franja(tit, ps):
 
     Si todas traen el mismo, ése. Si traen varios, el de la llave del evento cargado de la sección (`#N` en el título) y
     cada pregunta de otro mensaje lleva el suyo, «de otra llave»; si ninguno es el del evento, la franja va sin link y
-    cada una lleva el suyo —ante la duda, sin link, que es mejor que el equivocado—. Sin ninguno, el del evento."""
+    cada una lleva el suyo —ante la duda, sin link, que es mejor que el equivocado—. Sin ninguno, el del evento.
+
+    ⚠️ «DE OTRA LLAVE» ES DE NINGUNO DE LOS MENSAJES DEL EVENTO (revisión del frente, 20/11/2026): se comparaba sólo con el
+    último de sus `links`, y un evento cargado de una llave en dos mensajes tiene dos. Ver `links_de_seccion()`: la
+    pregunta del otro mensaje es de la misma llave."""
     lks = list(dict.fromkeys(p['link'] for p in ps if p.get('link')))
-    m = re.search(r' · #(\d+)$', str(tit or ''))
-    del_ev = (((_llaves_t1().get(m.group(1)) or {}).get('links') or [''])[-1]) if m else ''
+    del_ev_l = links_de_seccion(tit)
+    del_ev = del_ev_l[-1] if del_ev_l else ''
     if len(lks) == 1:
         return lks[0], ''
     if lks:
-        return (del_ev, 'de otra llave') if del_ev in lks else ('', 'su llave')
+        suyo = next((u for u in reversed(del_ev_l) if u in lks), '')
+        return (suyo, 'de otra llave') if suyo else ('', 'su llave')
     return next((((_llaves_t1().get(_num_evento(p)) or {}).get('links') or [''])[-1]
                  for p in ps if _num_evento(p)), '') or del_ev, ''
+
+
+def links_de_seccion(tit):
+    """Los `links` del evento cargado de una sección de ✅ Decidir (el `#N` al final de su título), o `[]`."""
+    m = re.search(r' · #(\d+)$', str(tit or ''))
+    return [str(u) for u in ((_llaves_t1().get(m.group(1)) or {}).get('links') or []) if u] if m else []
 
 
 def con_links(texto):
@@ -5837,7 +5848,16 @@ def pintar(preguntas, estados, respuestas, hechas, dry=True):
     n = 0
     for tit, ps in secs:
         fila_sec.append((len(filas), ps[0]['grupo'][1]))
+        k0 = (ps[0].get('seccion') or _seccion(ps[0]))[0]
         link, otras = link_de_franja(tit, ps)
+        # 🔗 EL RÓTULO POR PREGUNTA, SÓLO EN LA SECCIÓN DE UN EVENTO (revisión del frente, 20/11/2026). En las de grupo —👤
+        # Nombre, 🏆 Evento— cada pregunta es de su llave, hay muchos links y ningún #N: `link_de_franja()` daba «su llave»
+        # y 197 de las 273 preguntas abiertas (casi todas «Nombre desconocido») ganaban una línea «🔗 su llave: ver la
+        # llave ↗», contra «LA PREGUNTA, CORTA» de arriba. Ahí sólo se saca el link de la franja, que con varios era el de
+        # la primera pregunta. ⚠️ Y nunca para un link que es de los mensajes del evento (`links_de_seccion()`)
+        if not str(k0).startswith('ev:'):
+            otras = ''
+        del_ev = set(links_de_seccion(tit))
         txt, runs = con_links('▸  %s%s' % (tit, ('   ·   %s' % link) if link else ''))
         if runs:
             links.append((len(filas), 0, txt, runs))
@@ -5845,7 +5865,6 @@ def pintar(preguntas, estados, respuestas, hechas, dry=True):
         # ⚡ el evento entero, cuando tiene varios nombres fuera de la Lista.
         # ⚠️ Una fila y no la franja: la franja está combinada de A a H.
         nd = [p for p in ps if p['tipo'] == 'Nombre desconocido']
-        k0 = (ps[0].get('seccion') or _seccion(ps[0]))[0]
         if len(nd) >= BLOQUE_MIN and str(k0).startswith('ev:'):
             b = id_bloque(k0)
             rb = respuestas.get(b)
@@ -5863,7 +5882,7 @@ def pintar(preguntas, estados, respuestas, hechas, dry=True):
             # borrara, parecería aplicada
             fila_preg.append((len(filas), p))
             que, runs = con_links(p['que'] + (('\n🔗 %s: %s' % (otras, p['link'])) if otras and p.get('link')
-                                              and p['link'] != link else ''))
+                                              and p['link'] != link and p['link'] not in del_ev else ''))
             if runs:
                 links.append((len(filas), 2, que, runs))
             filas.append([str(n), p['grupo'][1], que, p.get('pistas') or p['sug'],
@@ -7070,6 +7089,28 @@ def _self_check():
             ok(link_de_franja('(sin titulo) · LKR · 17/11', _s30) == ('', 'su llave')
                and link_de_franja('X', [q for q in _s30 if q['tipo'] == 'Batalla sin ganador']) == (_lk659, ''),
                'si ninguna es la del evento, la franja va sin link y cada una con el suyo; con una sola, la de siempre')
+            # 🔗 (revisión del frente, 20/11/2026) el #659 cargado de una llave en DOS mensajes: la pregunta del primero es
+            # de la misma llave, no «de otra llave» (se comparaba sólo con el último de sus links)
+            _lk659a = _g + '1558611505040064607/1572440000000000001'
+            _LLAVES_T1[:] = [dict(_l601, **{'659': dict(_l601['659'], links=[_lk659a, _lk659])})]
+            _s30b = [dict(q, link=_lk659a) if q['tipo'] == 'Batalla sin ganador' else q for q in _s30]
+            _s30b.append(dict(_s30b[0], id='x-659b', link=_lk659, detalle=_s30b[0]['detalle'].replace('Caquiña', 'Otro')))
+            pintar(_s30b, {}, {}, [], dry=True)
+            _rot = [f[-1] for f in pintar.filas if len(f) > 2 and '🔗' in str(f[2])]
+            ok(_rot == [next(q['id'] for q in _s30b if q['tipo'] == 'Bracket incompleto')],
+               'con el evento en dos mensajes, sólo la #30 (otro mensaje) lleva «de otra llave»; la del primer mensaje del '
+               '#659 no  (%d)' % len(_rot))
+            # y en una sección de grupo (sin #N), cada pregunta es de su llave: ni link en la franja ni «🔗 su llave» en
+            # cada una. Sin `Eventos Procesados`, los nombres van por grupo: así 197 de 273 ganaban la línea
+            _LLAVES_T1[:] = [_l601]
+            _gr = armar([(41, {'Tipo': 'Nombre desconocido', 'Origen': 'evento #601', 'Detalle': 'Zeta🇦🇷',
+                               'Posible match': ' · ' + _lk601, 'Estado': 'Pendiente'}),
+                         (42, {'Tipo': 'Nombre desconocido', 'Origen': 'evento #659', 'Detalle': 'Ypsilon🇦🇷',
+                               'Posible match': ' · ' + _lk659, 'Estado': 'Pendiente'})])
+            _kg = {str((q.get('seccion') or _seccion(q))[0])[:3] for q in _gr}
+            pintar(_gr, {}, {}, [], dry=True)
+            ok(_kg == {'gru'} and not any('🔗' in str(f[2]) for f in pintar.filas if len(f) > 2),
+               'en una sección de grupo (👤 Nombre) ninguna pregunta gana la línea «🔗 su llave»  (%s)' % sorted(_kg))
             # y el número de la sección, del evento de SU servidor: «(sin titulo)» del 10/10 es el #444 de DDF y el #602 de DDS
             _LLAVES_T1[:] = [{'444': {'nombre': '(sin titulo)', 'sv': 'DDF', 'fecha': '10/10'},
                               '602': {'nombre': '(sin titulo)', 'sv': 'DDS', 'fecha': '10/10'}}]

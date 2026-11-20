@@ -1114,6 +1114,13 @@ def _resuelto_ya(fila, resolver):
         # final se cortaba en `⌞makma 🇻🇪 + tam 🇻🇪 + agus🇦🇷⌝ vs ⌞Hassan…`.
         # Hoy el motor la resuelve entera —3 campeones y 3 subcampeones,
         # con los puntos repartidos— así que la duda ya no existe.
+        #
+        # 🔴 SALVO LA LLAVE SIN TÍTULO, CON O SIN HORA (revisión del frente, 20/11/2026): el detalle es sólo el nombre, y
+        # `_tiene_campeon()` lo busca en todos los servidores y fechas. «(sin titulo)» no distingue un evento de otro, y
+        # «(sin titulo) 9:49 PM» —la segunda sin título del mismo día, desde el 19/11— tampoco entre días: con hora al
+        # minuto y muchas por noche en LKR, el choque es esperable en la temporada, y una fila cerrada no vuelve
+        if norm_simple(detalle).startswith(norm_simple('(sin titulo)')):
+            return ''
         return ('el evento ya tiene campeón' if _tiene_campeon(detalle)
                 else '')
     if tipo == 'Bracket incompleto':
@@ -1664,6 +1671,24 @@ def _self_check():
                                  ('Bracket incompleto', _rbb), ('Bracket incompleto', _rk1), ('Evento dudoso', _op))]
         ok(_vr[:4] == ['', '', '', ''] and '#627' in _vr[4] and '#378' in _vr[5],
            'en la barrida: las cuatro siguen abiertas, y RANKED 1 y ONE PIECE se cierran  (%s | %s)' % (_vr[4], _vr[5]))
+        # ⏰ LA SIN TÍTULO RENOMBRADA NO SE CIERRA POR EL CAMPEÓN DE OTRO DÍA (revisión del frente, 20/11/2026). «(sin
+        # titulo) 9:49 PM · LKR · 10/11» es la de SWEET P; un «(sin titulo) 9:49 PM» de LKR del 02/12 con campeón no es
+        # ella: ni por el link, ni por las batallas, ni por el nombre (no cuenta como nombre)
+        _st949 = ('(sin titulo) 9:49 PM · LKR · 10/11',
+                  _b14 % ('final: SWEET P 🇪🇸 vs Rife 🇦🇷 | semifinales: SWEET P 🇪🇸 vs LOBO E. | semifinales: RIFE vs '
+                          'TEOREMA', _dc + '1558611504046153750/1560645507095728278/1569906887166529648'))
+        _l949 = dict(_l14, **{'712': _ev('(sin titulo) 9:49 PM', 'LKR', '02/12', [], [('Final', [(('Mecha', '99'), 'Mecha', '')])],
+                                         'Mecha')})
+        _SG['cargadas'] = _pm(_l949)
+        _SG[('canon', 'LKR')] = _c14('LKR')
+        _HOJAS.update({'ep': [['712', '(sin titulo) 9:49 PM', 'LKR', '02/12']], 'res': [['712', '', '', '', 'Mecha', '', 'Campeón']]})
+        ok(all(_resuelto_ya({'Tipo': t, 'Estado': 'Pendiente', 'Origen': 'llaves de Discord', 'Detalle': d,
+                             'Posible match': m}, r) == ''
+               for t, d, m in (('Bracket incompleto',) + _st949, ('Evento dudoso',) + _st949,
+                               ('Llave sin resolver', '(sin titulo) 9:49 PM', ''), ('Llave sin resolver', '(sin titulo)', ''))),
+           'la renombrada «(sin titulo) 9:49 PM» (LKR, 10/11) no se cierra por el campeón de otra con su nombre (02/12): ni '
+           'el bracket, ni el evento dudoso, ni la «Llave sin resolver», que sólo trae el nombre')
+        _HOJAS.clear()
     finally:
         for k in [k for k in list(_SG) if k == 'cargadas' or (isinstance(k, tuple) and k[0] == 'canon')]:
             _SG.pop(k, None)

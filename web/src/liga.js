@@ -86,7 +86,11 @@ export function resultado(r, corto = false) {
 }
 // 🏷️ LA LLAVE SIN NOMBRE (18/11/2026): el lector guarda «(sin titulo)», y crudo llegaba a Lo último, a la llave y a Eventos.
 // `esSinTitulo()` lo reconoce; `nombreEv()` da el que se lee —«la llave #N» o «un evento»— (la convención de _worker.js)
-export const esSinTitulo = (s) => /^\(?\s*sin\s+t[ií]tulo\s*\)?$/i.test(limpio(s));
+// ⏰ Y LA QUE LLEVA LA HORA (20/11/2026): desde que dos llaves sin título del mismo servidor y día son dos eventos, la
+// segunda se llama «(sin titulo) 9:49 PM», o «… (2)» (`choques_sin_titulo()` de bot/llaves_a_entrada.py). Es la marca
+// del lector, no un nombre: la misma regla que en _worker.js, og_links.py y dashboard.jsx
+export const SIN_TITULO_RE = /^\(?\s*sin\s+t[ií]tulo\s*\)?(?:\s+\d{1,2}:\d{2}\s*[AP]M)?(?:\s*\(\d+\))?$/i;
+export const esSinTitulo = (s) => SIN_TITULO_RE.test(limpio(s));
 export function nombreEv(ev, ll) {
   const s = limpio(ev);
   return !s || esSinTitulo(s) || esExplicito(ev) ? (ll ? 'la llave #' + ll : 'un evento') : s;

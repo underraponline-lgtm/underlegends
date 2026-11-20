@@ -6,7 +6,7 @@
 // entrar; con otra cuenta, «esta página es del dueño» y nada más. Los ajustes pasan por la misma puerta
 // (`/avisos/dueno/ajuste`), y el servidor valida cada valor antes de guardarlo.
 import { Fragment, createContext, useContext, useEffect, useRef, useState } from 'react';
-import { diaISO, hora, limpio, mult, num, siglaDe } from './liga.js';
+import { SIN_TITULO_RE, diaISO, hora, limpio, mult, num, siglaDe } from './liga.js';
 import { Cara, DosToques, Ico, usePerfiles } from './piezas.jsx';
 import { urlFondo } from './fondos.js';
 import { pedirCrews, useCrews } from './crews.js';
@@ -2995,8 +2995,9 @@ async function pedirLlaveCuenta(cuerpo) {
   return j.llaves_cuenta;
 }
 
-// «(sin titulo)» es como el lector guarda la llave sin nombre: en pantalla, con su tilde
-const sinTitulo = (n) => (/^\(?sin t[ií]tulo\)?$/i.test(String(n || '').trim()) ? 'Sin título' : n);
+// «(sin titulo)» es como el lector guarda la llave sin nombre: en pantalla, con su tilde. También «(sin titulo) 9:49 PM»,
+// la segunda del mismo servidor y día (`SIN_TITULO_RE` de liga.js, 20/11/2026)
+const sinTitulo = (n) => (SIN_TITULO_RE.test(String(n || '').trim()) ? 'Sin título' : n);
 
 function LlavesCuentan({ L, liga, alCambiar }) {
   const todas = useLlavesTodas();
