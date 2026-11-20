@@ -4647,22 +4647,22 @@
      "CUARTOS",
      [
       [
-       "》 A.  nc",
+       "nc",
        "bootrax humilde",
        "miniboy"
       ],
       [
-       "》 B. nxus",
+       "nxus",
        "crizj",
        "lvel"
       ],
       [
-       "》 C. delux",
+       "delux",
        "number elixir",
        "vilca"
       ],
       [
-       "》 D. kochi",
+       "kochi",
        "noone",
        "bastyretro",
        "artezzy"
@@ -5240,42 +5240,42 @@
      "OCTAVOS",
      [
       [
-       "1\\.  MINIBOY 🇨🇱",
+       "MINIBOY 🇨🇱",
        "MAYEUTYK 🇺🇾"
       ],
       [
-       "2\\. BOOTRAX 🇵🇪",
+       "BOOTRAX 🇵🇪",
        "HOTARU 🇦🇷",
        "RUVICK 🇨🇴"
       ],
       [
-       "3\\. CHOP 🇭🇳",
+       "CHOP 🇭🇳",
        "NUMBER 🇻🇪",
        "KARDIOLOGO 🇬🇹"
       ],
       [
-       "4\\. RYUK 🇦🇷",
+       "RYUK 🇦🇷",
        "MAKMAH 🇻🇪",
        "LORD 🇨🇴"
       ],
       [
-       "5\\. CARLOS 🇪🇨",
+       "CARLOS 🇪🇨",
        "SNX 🇻🇪",
        "SOSA 🇺🇾"
       ],
       [
-       "6\\. DREXX 🇵🇪",
+       "DREXX 🇵🇪",
        "KRISH 🇪🇸",
        "FISICS 🇵🇪"
       ],
       [
-       "7\\. MOLUSCO 🇦🇷",
+       "MOLUSCO 🇦🇷",
        "NEXUZ 🇵🇪",
        "VANDU 🇨🇴",
        "IZAYA 🇨🇱"
       ],
       [
-       "8\\. CALIZ 🇲🇽",
+       "CALIZ 🇲🇽",
        "ERIAN 🇵🇦",
        "KRAVITZ 🇦🇷"
       ]
@@ -5474,6 +5474,200 @@
       [
        "ABRAHAM Y CHOP",
        "SOL Y SADIK"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "Fms ceuta · SUPREMACIA 1 (16/11/2026): los cruces numerados con keycaps, «1️⃣ Last 🆚 Geoka», contando de una ronda a la otra (cuartos 1 a 4, semis 5 y 6, la final 7): los cuartos sin título no se pierden",
+   "texto": "# SUPREMACIA 1 \n\n1️⃣ Last 🇺🇾 🆚 Geoka 🇦🇷\n2️⃣ Monet 🇨🇳 🆚 K-Oz 🇨🇱\n3️⃣ Liam 🇭🇳 🆚 Fin🏳️‍⚧️ \n4️⃣ Dominic 🇲🇽 🆚Sosa\n\n🔥 SEMIFINALES\n\n5️⃣ Geoka🇦🇷  🆚 Monet🇨🇳 \n6️⃣ Fin🏳️‍⚧️  🆚 Sosa\n\n👑 GRAN FINAL\n\n7️⃣ Geoka🇦🇷 👑  🆚 Fin🏳️‍⚧️",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "Last 🇺🇾",
+       "Geoka 🇦🇷"
+      ],
+      [
+       "Monet 🇨🇳",
+       "K-Oz 🇨🇱"
+      ],
+      [
+       "Liam 🇭🇳",
+       "Fin🏳️‍⚧"
+      ],
+      [
+       "Dominic 🇲🇽",
+       "Sosa"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Geoka🇦🇷",
+       "Monet🇨🇳"
+      ],
+      [
+       "Fin🏳️‍⚧",
+       "Sosa"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "Geoka🇦🇷 👑",
+       "Fin🏳️‍⚧"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "… las otras formas del número del cruce: «》 A.» a «D.» y después «》 I.», «II.» (DDS), «1\\.» con el punto escapado (ACAD) y el número sin punto que sigue el orden",
+   "texto": "# OCTAVOS\n》 A.  ana vs bea vs cami\n》 B. dora vs eva\n》 C. flor vs gia\n》 D. hana vs iris\n# CUARTOS\n》 I. ana vs dora\n》 II. flor vs hana\n# FINAL\n1\\. ana vs flor\n",
+   "rondas": [
+    [
+     "OCTAVOS",
+     [
+      [
+       "ana",
+       "bea",
+       "cami"
+      ],
+      [
+       "dora",
+       "eva"
+      ],
+      [
+       "flor",
+       "gia"
+      ],
+      [
+       "hana",
+       "iris"
+      ]
+     ]
+    ],
+    [
+     "CUARTOS",
+     [
+      [
+       "ana",
+       "dora"
+      ],
+      [
+       "flor",
+       "hana"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "ana",
+       "flor"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "… y lo que NO es el número del cruce: «- 7 VS MAKMA» (7 es una persona, FFA), «- 3 VS ATR» (el 3 seguiría el orden, pero sin él el renglón pierde un lado) y «- 🇨🇱99 VS LARRIX» (LKR, 12/11/2026: la bandera adelante)",
+   "texto": "# CUARTOS\n1. ana vs bea\n2. cami vs dora\n- 3 VS ATR\n- 7 VS MAKMA\n- 🇨🇱99 VS LARRIX🇦🇷\n",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "ana",
+       "bea"
+      ],
+      [
+       "cami",
+       "dora"
+      ],
+      [
+       "3",
+       "ATR"
+      ],
+      [
+       "7",
+       "MAKMA"
+      ],
+      [
+       "99 🇨🇱",
+       "LARRIX🇦🇷"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "… y la llave con un número marcado fuera de orden («II.» después de «D.») queda como está",
+   "texto": "# CUARTOS\nA. ana vs bea\nB. cami vs dora\nC. eva vs flor\nD. gia vs hana\n# SEMIFINALES\nII. ana vs cami\n",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "A. ana",
+       "bea"
+      ],
+      [
+       "B. cami",
+       "dora"
+      ],
+      [
+       "C. eva",
+       "flor"
+      ],
+      [
+       "D. gia",
+       "hana"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "II. ana",
+       "cami"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "… y con un solo número marcado tampoco: no alcanza para decir que la llave está numerada",
+   "texto": "# CUARTOS\n1. ana vs bea\ncami vs dora\n# FINAL\nana vs cami\n",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "1. ana",
+       "bea"
+      ],
+      [
+       "cami",
+       "dora"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "ana",
+       "cami"
       ]
      ]
     ]

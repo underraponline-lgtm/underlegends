@@ -1380,6 +1380,87 @@ def _sin_numeracion(rs):
 
 #: 🔢 las rondas que se pueden escribir con un título por cruce («SEMIFINAL 1», «SEMIFINAL 2»): ver `_rondas_crudas()`
 RONDA_NUMERADA = ('DIECISEISAVOS', 'OCTAVOS', 'CUARTOS', 'SEMIFINALES')
+#: 🔢 el número del cruce al principio del renglón, en las formas que `_NUM_BAT` no veía: «1\.» (el punto escapado de
+#: Discord), «1️⃣» (el keycap), «A.» y «II.». Lo de adelante —viñetas, `#`, negrita, un emoji de adorno— se deja, salvo
+#: la flecha «》», que es del número. ⚠️ Nunca una bandera adelante: «- 🇨🇱99 VS LARRIX» (LKR, 12/11/2026) es «99», una
+#: persona, y por eso los emojis son los de `_EMOJI_ETIQUETA` y no «todo lo que no sea una letra». ⚠️ Y `🔟` no es
+#: adorno: es el 10. Ver `_sin_numero_de_cruce()`
+#: ⚠️ `[0-9]` y no `\d`, que en Python también es «٣»: igual que `NUMERO_CRUCE` de `llave_vivo.js`
+NUMERO_CRUCE = re.compile(r'^(?P<lead>(?:[ \t>#*_~•·▪▸►➢➤◦‣\-–—》»]|(?!\U0001F51F)[' + _EMOJI_ETIQUETA + r'])*?)'
+                          r'(?:(?P<k>[0-9])\ufe0f?\u20e3|(?P<diez>\U0001F51F)'
+                          r'|(?P<n>[0-9]{1,2})[ \t]*(?P<p>\\?[.)\-–])?'
+                          r'|(?P<r>VIII|VII|VI|IV|V|III|II|I)\\?[.)]|(?P<a>[A-Za-z])\\?[.)])[ \t]+(?=\S)')
+#: los números romanos que una llave usa para numerar sus cruces (de I a VIII)
+_ROMANOS = {'I': 1, 'II': 2, 'III': 3, 'IV': 4, 'V': 5, 'VI': 6, 'VII': 7, 'VIII': 8}
+
+
+def _valores_del_numero(m):
+    """`(marcado, [(serie, valor)])` de un `NUMERO_CRUCE`: «2.» es `(True, [('n', 2)])`, «2» `(False, [('n', 2)])`.
+    La «I» y la «V» pueden ser letra o romano: van las dos, y elige el orden de la llave."""
+    if m.group('k') or m.group('diez'):
+        return True, [('n', int(m.group('k') or 10))]
+    if m.group('n'):
+        return bool(m.group('p')), [('n', int(m.group('n')))]
+    if m.group('r'):
+        r = m.group('r')
+        return True, [('r', _ROMANOS[r])] + ([('a', ord(r) - 64)] if len(r) == 1 else [])
+    return True, [('a', ord(m.group('a').upper()) - 64)]
+
+
+def _sin_numero_de_cruce(lineas):
+    """🔢 Los renglones de la llave sin el número de cada cruce adelante, si la llave ENTERA está numerada en orden.
+
+    🔴 Tres llaves tenían el número adentro del nombre (auditoría de los lectores del 19/11/2026, punto 33), porque
+    `_NUM_BAT` sólo conocía «1.» y «1)»:
+    - ELITE FESTIVAL VOL. 1 (ACAD, #630, 13/11/2026) escribe «1\\.  MINIBOY 🇨🇱 vs MAYEUTYK 🇺🇾», con el punto escapado
+      de Discord. «3\\. CHOP», «5\\. CARLOS» y «6\\. DREXX» no eran los de cuartos: en la página quedaban sin ganador
+      tres octavos y el evento contaba 28 personas en vez de 24. El ciclo lo salvaba por parecido, de casualidad, y
+      «3\\. CHOP» terminó de aka de Chop.
+    - no se k poner style (DDS, #616, 28/10/2026) escribe «》 A.  nc vs bootrax humilde vs miniboy»: la página mostraba
+      «》 A.  nc» y dos cuartos sin ganador, y contaba 19 donde jugaron 17.
+    - SUPREMACIA 1 (Fms ceuta, 16/11/2026) numera con keycaps —«1️⃣ Last 🇺🇾 🆚 Geoka 🇦🇷»— y perdía los cuartos
+      enteros: sin título, son la ronda de antes de las semis sólo si comparten dos nombres con ellas
+      (`_rondas_crudas()`), y «5️⃣ Geoka» no era «Geoka». Por eso va ANTES de armar las rondas y no después, como
+      `_sin_numeracion()`: ahí la ronda ya se había perdido.
+
+    ⚠️ EL ORDEN SE MIRA SOBRE TODA LA LLAVE, NO POR RONDA: SUPREMACIA sigue contando de una ronda a la otra (cuartos 1 a
+    4, semis 5 y 6, la final 7), y la ACADEMIA vuelve a 1 en cada ronda (FAT BATTLES, 31/10/2026). Vale cada número que
+    sigue al anterior (de la misma serie: 1·2·3, A·B·C, I·II) o que vuelve a empezar (1, A o I). Y hacen falta dos
+    marcados —con punto, paréntesis o keycap— y ninguno marcado fuera de orden: un «04.» suelto (FFA, 02/11/2026) o
+    un «II.» después de una «D.» dejan la llave como estaba. El número sin punto («## 2 ALVA», FAT BATTLES T.3, 09/10)
+    sale sólo si sigue el orden; si no, es un nombre: «19» y «7» son personas.
+    ⚠️ Y SÓLO SI EL RENGLÓN SIGUE TENIENDO LOS MISMOS LADOS sin el número: «7 vs ATR» es 7 contra ATR, no un cruce
+    numerado de ATR solo.
+    ⚠️ «B. DEMON🇪🇨» (DDF, 14/11/2026) es un nombre y no esto: va adentro del marco, y en octavos es «B.DEMON»."""
+    cambios, prev, marcados = {}, None, 0
+    for i, l in enumerate(lineas):
+        m = NUMERO_CRUCE.match(l)
+        if not m:
+            continue
+        antes = nombres_de_linea(l)
+        if not antes:
+            continue
+        nuevo = m.group('lead').replace('》', '').replace('»', '') + l[m.end():]
+        marcado, valores = _valores_del_numero(m)
+        if len(nombres_de_linea(nuevo)) != len(antes):
+            if marcado:
+                return lineas
+            continue
+        sigue = [v for v in valores if prev and v[0] == prev[0] and v[1] == prev[1] + 1]
+        elegido = (sigue or [v for v in valores if v[1] == 1] or [None])[0]
+        if elegido is None:
+            # un número marcado fuera de orden: la llave no está numerada, y no se toca nada
+            if marcado:
+                return lineas
+            continue
+        prev = elegido
+        marcados += marcado
+        cambios[i] = nuevo
+    if marcados < 2:
+        return lineas
+    return [cambios.get(i, l) for i, l in enumerate(lineas)]
+
+
 #: la ronda previa que se nombra en el texto y no como título: «Los 3 ganadores de Play-In avanzan a OCTAVOS»
 PLAY_IN = re.compile(r'\bplay[\s-]?in\b|\bpreliminar(?:es)?\b|\bprevias?\b', re.I)
 
@@ -1407,7 +1488,8 @@ def _rondas_crudas(texto, _play_off=True):
     # ⚠️ PRIMERO SE UNEN LAS CONTINUADAS. Ver `unir_continuadas()`: sin
     # esto, un equipo partido en dos lineas se pierde y la ronda entera
     # puede quedar a medias sin que nada falle.
-    for l in unir_continuadas(texto).splitlines():
+    # 🔢 y sin el número de cada cruce («1\.», «1️⃣», «A.»), antes de armar las rondas: ver `_sin_numero_de_cruce()`
+    for l in _sin_numero_de_cruce(unir_continuadas(texto).splitlines()):
         # 🔑 lo que cuenta algo de una batalla no es una batalla: ver `LINEA_DESTACADA`
         if LINEA_DESTACADA.match(l):
             continue
@@ -6083,6 +6165,7 @@ def _self_check():
     mal += _check_llave_veredictos()
     mal += _check_tercero()
     mal += _check_lado_corto()
+    mal += _check_numero_de_cruce()
     mal += _check_mencion_siguiente()
     mal += _check_corona()
     mal += _check_con_y()
@@ -6399,6 +6482,83 @@ def _check_lado_corto():
         ('NO dos cortos, ni la negrita, ni la cita: «- L VS 7», «**L** vs Ana», «> - L vs Ana»',
          nombres_de_linea('- L VS 7') == [] and nombres_de_linea('**L** vs Ana') == []
          and nombres_de_linea('> - L vs Ana') == []),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+    return mal
+
+
+def _check_numero_de_cruce():
+    """🔢 El número de cada cruce fuera del nombre, antes de armar las rondas (auditoría de los lectores del 19/11/2026,
+    punto 33): ELITE FESTIVAL VOL. 1 (ACAD, #630, 13/11/2026), no se k poner style (DDS, #616, 28/10/2026) y SUPREMACIA 1
+    (Fms ceuta, 16/11/2026) enteras, como las escribió el organizador, y lo que NO es el número de un cruce. Ver
+    `_sin_numero_de_cruce()`."""
+    mal = 0
+    print('\n  el número del cruce: «3\\. CHOP», «》 A.  nc», «5️⃣ Geoka»')
+    t630 = ('# ELITE FESTIVAL VOL. 1 🏛️\n\n1\\.  MINIBOY 🇨🇱 vs MAYEUTYK 🇺🇾\n\n2\\. BOOTRAX 🇵🇪 🆚 HOTARU 🇦🇷 🆚 RUVICK 🇨🇴\n\n'
+            '3\\. CHOP 🇭🇳 🆚 NUMBER 🇻🇪 🆚 KARDIOLOGO 🇬🇹\n\n4\\. RYUK 🇦🇷 🆚 MAKMAH 🇻🇪🆚 LORD 🇨🇴\n\n'
+            '5\\. CARLOS 🇪🇨 🆚 SNX 🇻🇪 🆚 SOSA 🇺🇾\n\n6\\. DREXX 🇵🇪 🆚️ KRISH 🇪🇸 🆚 FISICS 🇵🇪\n\n'
+            '7\\. MOLUSCO 🇦🇷 🆚 NEXUZ 🇵🇪 🆚 VANDU 🇨🇴 vs IZAYA 🇨🇱\n\n8\\. CALIZ 🇲🇽 🆚 ERIAN 🇵🇦 🆚 KRAVITZ 🇦🇷\n\n\n'
+            '# CUARTOS 🎤\n\nMAYEUTYK 🇺🇾 vs HOTARU 🇦🇷\n\nCHOP 🇭🇳 vs MAKMAH 🇻🇪\n\nCARLOS 🇪🇨 vs DREXX 🇵🇪\n\n'
+            'IZAYA 🇨🇱 vs MOLUSCO 🇦🇷\n\n\n# SEMIS  ⚔️\n\nHOTARU 🇦🇷 vs CHOP 🇭🇳\n\nCARLOS 🇪🇨 vs IZAYA 🇨🇱\n\n\n# FINAL\n\n'
+            'CARLOS 🇪🇨 vs CHOP 🇭🇳\n\n# 👑CARLOS👑')
+    t616 = ('CUARTOS   D E   FINAL \n\n》 A.  nc vs bootrax humilde vs miniboy\n\n》 B. nxus vs crizj vs lvel\n\n'
+            '》 C. delux vs number elixir vs vilca\n\n》 D. kochi vs  noone vs bastyretro vs artezzy\n\n'
+            '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n SEMIFINALES \n\n》 I. [ nc ]    [ crizj ]\n\n》 II. [ delux ]   [ BASTY]\n\n'
+            '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n T E R C E R   P U E S T O \n\n》 [ dante ]    [ criz ]\n\n'
+            '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n GRAN   FINAL \n\n》 [ NC ]    [ bastty]')
+    tceu = ('# SUPREMACIA 1 \n\n1️⃣ Last 🇺🇾 🆚 Geoka 🇦🇷\n2️⃣ Monet 🇨🇳 🆚 K-Oz 🇨🇱\n3️⃣ Liam 🇭🇳 🆚 Fin🏳️‍⚧️ \n'
+            '4️⃣ Dominic 🇲🇽 🆚Sosa\n\n🔥 SEMIFINALES\n\n5️⃣ Geoka🇦🇷  🆚 Monet🇨🇳 \n6️⃣ Fin🏳️‍⚧️  🆚 Sosa\n\n'
+            '👑 GRAN FINAL\n\n7️⃣ Geoka🇦🇷 👑  🆚 Fin🏳️‍⚧️')
+
+    def leer(t):
+        t = traducir(plano(t))
+        return (rondas_de(t), {(r, b[0]): (g, z) for r, b, g, z in resolver(t)},
+                len(_gente_de([(b, '') for _r, bs in _rondas_crudas(t) for b, _l in bs])))
+
+    def primeros(t):
+        return [b[0] for _r, bs in rondas_de(traducir(plano(t))) for b in bs]
+    r630, g630, n630 = leer(t630)
+    r616, g616, n616 = leer(t616)
+    rceu, gceu, nceu = leer(tceu)
+    sig = 'ronda siguiente'
+    casos = [
+        ('#630: «1\\.» … «8\\.» con el punto escapado salen del nombre: CHOP, CARLOS y DREXX pasan por la ronda siguiente, '
+         'sin parecidos, y son 24 personas y no 28',
+         [b[0] for b in r630[0][1]] == ['MINIBOY 🇨🇱', 'BOOTRAX 🇵🇪', 'CHOP 🇭🇳', 'RYUK 🇦🇷', 'CARLOS 🇪🇨', 'DREXX 🇵🇪',
+                                        'MOLUSCO 🇦🇷', 'CALIZ 🇲🇽']
+         and all(g630.get(('OCTAVOS', n)) == (n, sig) for n in ('CHOP 🇭🇳', 'CARLOS 🇪🇨', 'DREXX 🇵🇪')) and n630 == 24),
+        ('#616: «》 A.  nc» es «nc» —sin la flecha ni la letra— y gana su cuarto, como «》 C. delux»; 17 y no 19',
+         [b[0] for b in r616[0][1]] == ['nc', 'nxus', 'delux', 'kochi']
+         and g616.get(('CUARTOS', 'nc')) == ('nc', sig) and g616.get(('CUARTOS', 'delux')) == ('delux', sig) and n616 == 17),
+        ('SUPREMACIA 1: con los keycaps «1️⃣ … 4️⃣» afuera, los cuartos sin título no se pierden, aunque las semis sigan '
+         'contando (5 y 6) y la final sea la 7',
+         [(r, len(b)) for r, b in rceu] == [('CUARTOS', 4), ('SEMIFINALES', 2), ('FINAL', 1)]
+         and [gceu.get(('CUARTOS', n), (None,))[0] for n in ('Last 🇺🇾', 'Monet 🇨🇳', 'Liam 🇭🇳', 'Dominic 🇲🇽')]
+         == ['Geoka 🇦🇷', 'Monet 🇨🇳', 'Fin🏳️‍⚧', 'Sosa'] and nceu == 8),
+        ('la ACADEMIA vuelve a 1 en cada ronda, y el número sin punto sale si sigue el orden («## 2 ALVA», FAT BATTLES)',
+         primeros('# OCTAVOS\n## 1. 🇨🇱 PANCHOK 🆚 DAMIAN 🇵🇪\n## 2 ALVA 🇲🇽 🆚 SHADOW 🇨🇴\n# CUARTOS\n1. PANCHOK vs ALVA\n'
+                  '2. LORD vs MCO\n') == ['PANCHOK 🇨🇱', 'ALVA 🇲🇽', 'PANCHOK', 'LORD']),
+        ('«A.» a «D.» y después «I.», «II.» (otra serie, que vuelve a empezar), y «1\\.» en la final',
+         primeros('# CUARTOS\n》 A.  ana vs bea\n》 B. cami vs dora\n》 C. eva vs flor\n》 D. gia vs hana\n'
+                  '# SEMIFINALES\n》 I. ana vs cami\n》 II. eva vs gia\n# FINAL\n1\\. ana vs eva\n')
+         == ['ana', 'cami', 'eva', 'gia', 'ana', 'eva', 'ana']),
+        ('NO las personas que se llaman con un número: «- 7 VS ATR», «- 3 VS ATR» (el 3 seguiría el orden, pero sin él '
+         'el renglón pierde un lado) y «- 🇨🇱99 VS LARRIX» (LKR, 12/11/2026: con la bandera adelante)',
+         rondas_de('# CUARTOS\n1. ana vs bea\n2. cami vs dora\n- 3 VS ATR\n- 7 VS MAKMA\n- 🇨🇱99 VS LARRIX🇦🇷\n')
+         == [('CUARTOS', [['ana', 'bea'], ['cami', 'dora'], ['3', 'ATR'], ['7', 'MAKMA'], ['99 🇨🇱', 'LARRIX🇦🇷']])]),
+        ('NO una llave con un número marcado fuera de orden («II.» después de «D.»; un «04.» suelto, FFA 02/11/2026): '
+         'queda como está',
+         primeros('# CUARTOS\nA. ana vs bea\nB. cami vs dora\nC. eva vs flor\nD. gia vs hana\n# SEMIFINALES\n'
+                  'II. ana vs cami\n') == ['A. ana', 'B. cami', 'C. eva', 'D. gia', 'II. ana']
+         and primeros('# CUARTOS\n04. ana vs bea\n05. cami vs dora\n') == ['04. ana', '05. cami']),
+        ('NO un solo número marcado, ni una letra con punto que es parte del nombre: «B. DEMON🇪🇨» adentro del marco (DDF)',
+         primeros('# CUARTOS\n1. ana vs bea\ncami vs dora\n') == ['1. ana', 'cami']
+         and primeros('# CUARTOS\n⚡ ⌞WALKER🇨🇴⌝  🆚  ⌞B. DEMON🇪🇨⌝\n⚡ ⌞ECLIPSE🇨🇱⌝  🆚  ⌞NEXUS🇵🇪⌝\n') == ['WALKER🇨🇴', 'ECLIPSE🇨🇱']),
+        ('y es idempotente: leer la llave ya sin números la deja igual',
+         _sin_numero_de_cruce(_sin_numero_de_cruce(traducir(plano(t630)).splitlines()))
+         == _sin_numero_de_cruce(traducir(plano(t630)).splitlines())),
     ]
     for que, ok in casos:
         mal += not ok

@@ -831,7 +831,8 @@
   function rondasDe(texto, sinPlayOff) {
     var out = [], actual = null, bats = [], previas = [], bloques = [[]], playOff = false, texto0 = texto;
     texto = plano(texto);
-    lineas(unirContinuadas(texto)).forEach(function (l) {
+    // 🔢 sin el número de cada cruce («1\.», «1️⃣», «A.»), antes de armar las rondas: ver `sinNumeroDeCruce()`
+    sinNumeroDeCruce(lineas(unirContinuadas(texto))).forEach(function (l) {
       if (LINEA_DESTACADA.test(l)) return;
       var m = buscarRonda(l), nombres = nombresDeLinea(l);
       var cy = !m && !nombres.length && CYPHER_ENC.test(l.trim());
@@ -890,6 +891,54 @@
         return m && resto ? [sinMarcas(resto)].concat(b.slice(1)) : b;
       })];
     });
+  }
+
+  /* 🔢 `escuchar._sin_numero_de_cruce()`: los renglones sin el número de cada cruce adelante —«1\.» (el punto escapado
+     de Discord), «1️⃣», «A.», «II.»—, ANTES de armar las rondas y sólo si la llave ENTERA está numerada en orden: cada
+     número sigue al anterior de su serie o vuelve a empezar, hay dos marcados (punto, paréntesis o keycap) y ninguno
+     marcado fuera de orden. Auditoría de los lectores del 19/11/2026, punto 33: ELITE FESTIVAL VOL. 1 (ACAD, #630)
+     dejaba tres octavos sin ganador en la página («3\. CHOP» no era el CHOP de cuartos), no se k poner style (DDS, #616)
+     mostraba «》 A.  nc», y SUPREMACIA 1 (Fms ceuta, 16/11) perdía los cuartos enteros por «5️⃣ Geoka». ⚠️ Nunca una
+     bandera adelante («- 🇨🇱99 VS LARRIX», LKR: «99» es una persona), y `🔟` es el 10, no un adorno */
+  var NUMERO_CRUCE = new RegExp('^((?:[ \\t>#*_~•·▪▸►➢➤◦‣\\-–—》»]|(?!\\u{1F51F})[' + EMOJI_ETIQUETA + '])*?)' +
+    '(?:([0-9])\\uFE0F?\\u20E3|(\\u{1F51F})|([0-9]{1,2})[ \\t]*(\\\\?[.)\\-–])?' +
+    '|(VIII|VII|VI|IV|V|III|II|I)\\\\?[.)]|([A-Za-z])\\\\?[.)])[ \\t]+(?=\\S)', 'u');
+  var ROMANOS = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8 };
+  // [marcado, [[serie, valor]…]]: la «I» y la «V» pueden ser letra o romano, y elige el orden de la llave
+  function valoresDelNumero(m) {
+    if (m[2] || m[3]) return [true, [['n', m[2] ? parseInt(m[2], 10) : 10]]];
+    if (m[4]) return [!!m[5], [['n', parseInt(m[4], 10)]]];
+    if (m[6]) return [true, [['r', ROMANOS[m[6]]]].concat(m[6].length === 1 ? [['a', m[6].charCodeAt(0) - 64]] : [])];
+    return [true, [['a', m[7].toUpperCase().charCodeAt(0) - 64]]];
+  }
+  function sinNumeroDeCruce(ls) {
+    var cambios = {}, prev = null, marcados = 0;
+    for (var i = 0; i < ls.length; i++) {
+      var l = ls[i], m = NUMERO_CRUCE.exec(l);
+      if (!m) continue;
+      var antes = nombresDeLinea(l);
+      if (!antes.length) continue;
+      // la flecha «》» es del número; lo demás de adelante (viñeta, `#`, negrita, emoji) se queda
+      var nuevo = m[1].replace(/[》»]/g, '') + l.slice(m[0].length);
+      var vv = valoresDelNumero(m), marcado = vv[0];
+      // sin el número, el renglón tiene que seguir teniendo los mismos lados: «7 vs ATR» es 7 contra ATR
+      if (nombresDeLinea(nuevo).length !== antes.length) {
+        if (marcado) return ls;
+        continue;
+      }
+      var sigue = vv[1].filter(function (v) { return prev && v[0] === prev[0] && v[1] === prev[1] + 1; });
+      var elegido = sigue.length ? sigue[0] : vv[1].filter(function (v) { return v[1] === 1; })[0];
+      if (!elegido) {
+        // un número marcado fuera de orden: la llave no está numerada, y no se toca nada
+        if (marcado) return ls;
+        continue;
+      }
+      prev = elegido;
+      if (marcado) marcados++;
+      cambios[i] = nuevo;
+    }
+    if (marcados < 2) return ls;
+    return ls.map(function (l, j) { return Object.prototype.hasOwnProperty.call(cambios, j) ? cambios[j] : l; });
   }
 
   /* 👥 LA « Y » DE UNA LLAVE QUE ESCRIBE ASÍ SUS EQUIPOS: `equipos.con_y()` (sheet/equipos.py) y `escuchar._con_su_y()`.
@@ -1347,6 +1396,15 @@
 
   /* el nombre del evento: `llaves_a_entrada.titulo()`, limpio para mostrarlo */
   function titulo(texto) {
+    // ⚽ con fase de grupos, el título está ANTES del primer grupo: lo de adentro son nombres («* TROT 🇪🇸»), no títulos.
+    // Sin el corte, sacar «Grupo 1» del título no alcanzaba: el nombre del evento pasaba a ser «TROT» (punto 33)
+    if (gruposDe(texto)) {
+      var ls0 = lineas(texto), corte = ls0.length;
+      for (var c = 0; c < ls0.length; c++) {
+        if (GRUPO_CAB.test(plano(ls0[c]).replace(/<a?:\w+:\d+>/g, ' ').trim())) { corte = c; break; }
+      }
+      texto = ls0.slice(0, corte).join('\n');
+    }
     var ls = lineas(texto).slice(0, 6);
     for (var i = 0; i < ls.length; i++) {
       var l = ls[i];
@@ -1357,7 +1415,8 @@
         .replace(/[^\p{L}\p{N}_\s.\-]/gu, ' ').replace(/(^|\s)[-.]{2,}(?=\s|$)/g, '$1 ')
         .replace(/\s+/g, ' ').trim();
       if (s.length < 3 || !/\p{L}/u.test(s)) continue;
-      if (/^(?:llaves?|brackets?|llaves? oficial(?:es)?|cruces|enfrentamientos?|emparejamientos)$/i.test(s)) continue;
+      // ⚽ y un grupo no es el nombre de nada: `llaves_a_entrada.TITULO_GENERICO`
+      if (/^(?:llaves?|brackets?|llaves? oficial(?:es)?|cruces|enfrentamientos?|emparejamientos|(?:fase de )?grupos?(?:\s+[a-z0-9]{1,2})?)$/i.test(s)) continue;
       if (buscarRonda(s) || nombresDeLinea(l).length) continue;
       return quitarBordes(s.slice(0, 60), ['_', '*', '~', ' ']).trim();
     }
@@ -1521,7 +1580,9 @@
      ⚠️ Se parte por `+ , /` y « - », NO por `&`: igual que Python y que los
      puntos (`sheet/equipos.py`), porque hay gente que se llama `prove&shows`. */
   var PAREN = /[(（][^)）]*[)）]?/g;
-  function plantel(rs) {
+  // ⚽ `gr` es la fase de grupos (`gruposDe()`): los que cayeron en su grupo no están en ninguna batalla y también
+  // jugaron, como en `llaves_a_entrada.plantel()`. Entran si no son alguien ya contado
+  function plantel(rs, gr) {
     var out = {}, adentro = {};
     rs.forEach(function (R) {
       R[1].forEach(function (b) {
@@ -1540,11 +1601,15 @@
         });
       });
     });
-    Object.keys(adentro).sort().forEach(function (k) {
-      var ya = out[k] || Object.keys(out).some(function (c) {
+    var ya = function (k) {
+      return out[k] || Object.keys(out).some(function (c) {
         return Math.min(k.length, c.length) >= 4 && (c.indexOf(k) === 0 || k.indexOf(c) === 0);
       });
-      if (!ya) out[k] = 1;
+    };
+    Object.keys(adentro).sort().forEach(function (k) { if (!ya(k)) out[k] = 1; });
+    (gr || []).forEach(function (x) {
+      var k = norm(x[1]);
+      if (k && !ya(k)) out[k] = 1;
     });
     return Object.keys(out).length;
   }
@@ -1655,6 +1720,44 @@
     return out;
   }
 
+  /* ⚽ LA FASE DE GRUPOS: `escuchar.grupos_de()`, [[grupo, nombre, pasa]…] o null. El MUNDIALITO (ACAD, #482, 17/10/2026)
+     abre con «### 🏆 Grupo 1» y cuatro renglones `* PANCHOK 🇨🇱 ⚽️`, cuatro grupos, y después semis y final; la COPA DE
+     GRUPOS (ACAD, #401, 03/10/2026), seis grupos y después cuartos. Sin esto la página en vivo los llamaba «Grupo 1» y
+     «GRUPO A» —el primer renglón— y contaba sólo a los de las rondas: 4 donde jugaron 13 y 13 donde jugaron 26
+     (auditoría de los lectores del 19/11/2026, punto 33). ⚠️ Desde dos grupos y seis nombres; se corta en la primera
+     ronda, batalla o podio. La marca (⚽, ✅…) dice quién pasa */
+  var GRUPO_CAB = /^[^\p{L}\p{N}]*grupo\s*([a-z0-9]{1,2})[^\p{L}\p{N}]*$/iu;
+  var PASA_GRUPO = ['⚽', '✅', '✔', '➡', '⭐', '\u{1F51D}'];
+  function gruposDe(texto) {
+    var out = [], g = null, ls = lineas(plano(texto || ''));
+    for (var i = 0; i < ls.length; i++) {
+      var l = ls[i], s = l.replace(/<a?:\w+:\d+>/g, ' ').trim();
+      if (!s) continue;
+      var m = GRUPO_CAB.exec(s);
+      if (m) { g = m[1].toUpperCase(); continue; }
+      if (g === null) continue;
+      if (nombresDeLinea(l).length || buscarRonda(l) || PODIO.test(l) ||
+          Object.keys(MEDALLA).some(function (x) { return l.indexOf(x) >= 0; })) break;
+      var u = unoDeRenglon(l);
+      if (!u) continue;
+      var pasa = PASA_GRUPO.some(function (x) { return l.indexOf(x) >= 0; });
+      var n = u[0];
+      PASA_GRUPO.forEach(function (x) { n = n.split(x).join(' '); });
+      n = recortarCon(n.split('️').join(' ').replace(/\s+/g, ' '), ' *-•·');
+      if (norm(n)) out.push([g, n, pasa]);
+    }
+    var gs = {};
+    out.forEach(function (x) { gs[x[0]] = 1; });
+    return Object.keys(gs).length >= 2 && out.length >= 6 ? out : null;
+  }
+  // `str.strip(chars)` de Python: lo de las puntas que está en `chars`
+  function recortarCon(s, chars) {
+    var a = Array.from(String(s || ''));
+    while (a.length && chars.indexOf(a[0]) >= 0) a.shift();
+    while (a.length && chars.indexOf(a[a.length - 1]) >= 0) a.pop();
+    return a.join('');
+  }
+
   /* 🔑 LA LLAVE PARA LA PÁGINA, con la misma forma que `datos/llaves_t1.json` */
   function aLlave(b, quien) {
     var texto = traducir(plano(b.texto));
@@ -1686,8 +1789,8 @@
       Rf.b[Rf.b.length - 1][1];
     return {
       vivo: true, id: b.id, nombre: titulo(b.texto) || 'La llave', sv: b.sv || '',
-      // la misma cuenta que el ciclo (`filas_de()`): la que elige la escala de puntos
-      participantes: Math.max(plantel(rs) + repetidosEnLaPrimera(rs) + faltanEnEquipos(rs), fu ? fu.length : 0),
+      // la misma cuenta que el ciclo (`filas_de()`): la que elige la escala de puntos. ⚽ Con la fase de grupos adentro
+      participantes: Math.max(plantel(rs, gruposDe(texto)) + repetidosEnLaPrimera(rs) + faltanEnEquipos(rs), fu ? fu.length : 0),
       rondas: enlazar(rondas), tabla: [],
       sin: equiposConNombre(rs)[0],
       funa: fu ? fu.map(function (x, i) { return fr && fr[i] ? [x[0], x[1], fr[i]] : x; }) : undefined,
@@ -2282,6 +2385,6 @@
     parecido: parecidoEv,
     unirContinuadas: unirContinuadas, rondasDe: rondasDe, resolver: resolver, enlazar: enlazar,
     titulo: titulo, unirPartidas: unirPartidas, aLlave: aLlave, lineaCampeon: lineaCampeon,
-    veredictos: veredictos, funaDe: funaDe, funaRondas: funaRondas, medallasDe: medallasDe };
+    veredictos: veredictos, funaDe: funaDe, funaRondas: funaRondas, medallasDe: medallasDe, gruposDe: gruposDe };
   raiz.LlaveVivo = LlaveVivo;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -257,6 +257,49 @@ ok('en un 1vs1 no hay equipos', !LV.aLlave({ id: '1', texto: '# CUARTOS\n[A] �
     de('# CUARTOS\n[<@1>] vs [<@2>]\n[<@3>] vs [<@4>]\n# SEMIFINAL\n[<@1>] vs [<@3>]\n[<@1>] vs [<@4>]\n', 'Cuartos') === ' | ',
     de('# CUARTOS\n[<@1>] vs [<@2>]\n[<@3>] vs [<@4>]\n# SEMIFINAL\n[<@1>] vs [<@3>]\n[<@1>] vs [<@4>]\n', 'Cuartos'));
 }
+// 🔢 el número de cada cruce y ⚽ la fase de grupos (auditoría de los lectores, 19/11/2026, punto 33). Lo que cuenta es lo
+// que ve la página: cuántos jugaron, el nombre del evento y quién pasó. Los textos de los grupos son las llaves reales
+{
+  const deCaso = (re) => { const c = casos.find((x) => re.test(x.que)); return c ? LV.aLlave({ id: '1', texto: c.texto }) : null; };
+  const pasan = (L, r) => ((L && L.rondas.find((R) => R.r === r)) || { b: [] }).b.map((b) => b[1]).join(' | ');
+  const L630 = deCaso(/#630/);
+  ok('ELITE FESTIVAL VOL. 1 (ACAD, #630): «3\\. CHOP» es CHOP, así que CHOP, CARLOS y DREXX pasan octavos, y son 24 y no 28',
+    pasan(L630, 'Octavos') === 'MAYEUTYK 🇺🇾 | HOTARU 🇦🇷 | CHOP 🇭🇳 | MAKMAH 🇻🇪 | CARLOS 🇪🇨 | DREXX 🇵🇪 |  | ' &&
+    L630.participantes === 24, `${pasan(L630, 'Octavos')} · ${L630 && L630.participantes}`);
+  const L616 = deCaso(/#616/);
+  ok('no se k poner style (DDS, #616): «》 A.  nc» es «nc» y gana su cuarto, como «》 C. delux»; son 17 y no 19',
+    !!L616 && L616.rondas[0].b[0][0][0] === 'nc' && pasan(L616, 'Cuartos') === 'nc | crizj | delux | ' &&
+    L616.participantes === 17, js(L616 && [L616.rondas[0].b[0][0], pasan(L616, 'Cuartos'), L616.participantes]));
+  const Lceu = deCaso(/SUPREMACIA 1/);
+  ok('SUPREMACIA 1 (Fms ceuta, 16/11/2026): con «1️⃣ … 7️⃣» los cuartos no se pierden, y Geoka, Monet, Fin y Sosa pasan',
+    pasan(Lceu, 'Cuartos') === 'Geoka 🇦🇷 | Monet 🇨🇳 | Fin🏳️‍⚧ | Sosa' && pasan(Lceu, 'Semifinales') === 'Geoka🇦🇷 | Fin🏳️‍⚧' &&
+    Lceu.participantes === 8, `${pasan(Lceu, 'Cuartos')} · ${pasan(Lceu, 'Semifinales')} · ${Lceu && Lceu.participantes}`);
+  const t482 = '### 🏆 Grupo 1\n\n* TROT 🇪🇸\n\n* PANCHOK 🇨🇱 ⚽️\n\n* DREXX 🇵🇪\n\n* ARIAXER 🇦🇷\n\n### 🏆 Grupo 2\n\n* MAKMAH 🇻🇪 \n\n' +
+    '* LVEL 🇻🇪\n\n* MAJIZTRAL 🇨🇴\n\n* ERIAN 🇵🇦 ⚽️\n\n### 🏆 Grupo 3\n\n* KOURIER 🇲🇽\n\n* EMILIO ALVA 🇲🇽 ⚽️\n\n* JÚPITER 🇲🇽\n\n' +
+    '* CÁLIZ 🇲🇽\n\n### 🏆 Grupo 4\n\n* JUPITER 🇲🇽 ⚽️\n\n* LVEL 🇻🇪\n\n* LEYENDA 🇦🇷\n\n* CALIZ 🇲🇽\n\n\n### SEMIS ⚔️\n\n' +
+    'EMILIO ALVA 🇲🇽 vs JÚPITER 🇲🇽\n\nPANCHOK 🇨🇱 vs ERIAN 🇵🇦\n\n### FINAL 👑\n\nEMILIO ALVA 🇲🇽 vs PANCHOK 🇨🇱\n\nCAMPEÓN: PANCHOK 🇨🇱';
+  const t401 = '# GRUPO A\n\n* ARDEAN 🇵🇪 ⚽️\n\n* TROT 🇪🇸\n\n* VELATZ 🇨🇱 ⚽️\n\n* MC GLOCK 🇲🇽\n\n# GRUPO B\n\n* EFÍMERO 🇨🇱 ⚽️\n\n' +
+    '* CALIZ 🇲🇽\n\n* CORVO 🇧🇴\n\n* EMILIO ALVA 🇲🇽 ⚽️\n\n# GRUPO C\n\n* LORD 🇨🇴\n\n* ZETRYKO 🇨🇱 ⚽️\n\n* DREXX 🇵🇪\n\n' +
+    '* FLAMA 🇦🇷 ⚽️\n\n# GRUPO D\n\n* UDDIZIM 🇧🇷\n\n* UZI 🇨🇱 ⚽️\n\n* FOL 🇦🇷 ⚽️\n\n* BLAXX 🇨🇱\n\n# GRUPO E\n\n' +
+    '* REDSTONITA 🇸🇻\n\n* PANCHOK 🇨🇱 ⚽️\n\n* CARLOS 🇪🇨 ⚽️\n\n* LVEL 🇻🇪\n\n# GRUPO F\n\n* SEKKA 🇦🇷\n\n* ABYSSUS 🇨🇦 ⚽️\n\n' +
+    '* MONET 🇲🇽\n\n* KUDE 🇦🇷 ⚽️\n\n\n# CUARTOS ⚔️\n\n\nARDEAN 🇵🇪 vs EFÍMERO 🇨🇱 vs ZETRYKO 🇨🇱\n\n' +
+    'UZI 🇨🇱 vs PANCHOK 🇨🇱 vs ABYSSUS 🇨🇦\n\nVELATZ 🇨🇱 vs EMILIO 🇲🇽 vs FLAMA 🇦🇷\n\nFOL 🇦🇷 vs ABYSSUS 🇨🇦 vs KUDE 🇦🇷\n\n\n' +
+    '# SEMIFINAL\n\nZETRYKO 🇨🇱 vs PANCHOK 🇨🇱\n\nEMILIO ALVA 🇲🇽 vs ABYSSUS 🇨🇦\n\n\n# FINAL \n\nZETRYKO 🇨🇱 vs ABYSSUS 🇨🇦';
+  const L482 = LV.aLlave({ id: '1', texto: t482 }), L401 = LV.aLlave({ id: '1', texto: t401 });
+  // (el ciclo: 13 y 26 —25 y ABYSSUS dos veces en cuartos—, `llaves_a_entrada.plantel()`)
+  ok('MUNDIALITO (ACAD, #482): cuentan los cuatro grupos, 13 y no 4, y el evento no se llama «Grupo 1» ni como alguien de adentro',
+    L482.participantes === 13 && L482.nombre === 'La llave', js([L482.participantes, L482.nombre]));
+  ok('COPA DE GRUPOS (ACAD, #401): seis grupos, 26 y no 13, y el evento no se llama «GRUPO A» ni «ARDEAN»',
+    L401.participantes === 26 && L401.nombre === 'La llave', js([L401.participantes, L401.nombre]));
+  ok('… y el nombre que va arriba del primer grupo sí es el del evento; «FASE DE GRUPOS» suelto no',
+    LV.titulo('# MUNDIALITO\n' + t482) === 'MUNDIALITO' && LV.titulo('## FASE DE GRUPOS\n' + t482) === '',
+    js([LV.titulo('# MUNDIALITO\n' + t482), LV.titulo('## FASE DE GRUPOS\n' + t482)]));
+  ok('… quién pasa de cada grupo es la marca (⚽), y un «Grupo 1» suelto con dos nombres no es una fase',
+    js((LV.gruposDe(t482) || []).filter((x) => x[2]).map((x) => x[0] + ':' + x[1])) ===
+      js(['1:PANCHOK 🇨🇱', '2:ERIAN 🇵🇦', '3:EMILIO ALVA 🇲🇽', '4:JUPITER 🇲🇽']) &&
+    LV.gruposDe('### Grupo 1\n* a\n* b\n# FINAL\na vs b') === null,
+    js((LV.gruposDe(t482) || []).filter((x) => x[2])));
+}
 
 console.log('\n3 · lo que guarda el vigía (bot/avisos.js)\n');
 const { pareceLlave, conNombres } = await import('./avisos.js');
