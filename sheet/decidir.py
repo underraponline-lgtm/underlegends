@@ -2084,6 +2084,41 @@ def _nombres_en_resultados():
     return _DATOS['resultados']
 
 
+def cierre_dos(a, b, real_de, con_puntos, nota=None):
+    """🧹 Por qué «¿`a` es `b`?» (`Alias posible`: DOS NOMBRES o DOS CUENTAS) ya no hace falta preguntarlo, o `''`.
+    Pura. `nota`: la del `no_confundir` de AKAs que dice que son dos (`nota_no_confundir()`), o `None` si ninguno.
+
+      · «otra persona»: Dlx ya dijo que son dos personas
+      · «la misma persona»: `a` ya es alias de `b` (lo unió otro camino, como `por_discord()` en la misma corrida)
+      · «ya no hace falta»: `a` ya no suma aparte en el ranking
+
+    🔴 «OTRA PERSONA» ES LA RESPUESTA QUE DLX YA DIO (auditoría de los lectores, 19/11/2026). «¿Kochi2011 es otra cuenta
+    de Kochi?» (#100 de ✅ Decidir, hoy la #101) seguía abierta con el `no_confundir` de Dlx del 12/11 («Sí, pásalos»: dos
+    personas, dos cuentas) escrito en AKAs. Nació la misma noche que esa nota: `decidir.py` corre antes que
+    `construir_akas.py` en el ciclo (`bot/pipeline.py`), así que `dos_cuentas()` todavía no la veía, y después nada la
+    cerraba. Cerrarla no escribe nada: el par ya está marcado como distinto, y `dos_cuentas()` y `dos_nombres()` ya no
+    lo vuelven a preguntar.
+
+    ⚠️ Si los AKAs dicen las dos cosas —el alias Y el `no_confundir`— no se cierra de ninguna manera: es un choque de
+    datos y lo mira Dlx. (`construir_akas.py` ya hace ganar al «no confundir», así que hoy no pasa.)
+
+    🔴 NUNCA POR «JUGARON LA MISMA LLAVE». Parece la prueba obvia de que son dos, y en los dos casos reales es un error
+    del lector: «0223» y Geoka en el #628 —el mismo equipo escrito distinto en cada ronda— y «Mato» y MAT MC en el #521
+    —una R21 que le dio a MAT MC el nombre de otro, «Evanlyne», que esa noche su cuenta anotó junto con «Mato»—. En el
+    #628 contestaría al revés. Sólo la palabra de Dlx cierra como «otra»."""
+    misma = real_de(a) == real_de(b)
+    if nota is not None:
+        if misma:
+            return ''
+        return ('otra persona: Dlx ya dijo que «%s» y «%s» son dos personas (AKAs, no confundir%s)'
+                % (_sin_bandera(a).strip(), _sin_bandera(b).strip(), ': «%s»' % nota[:220] if nota else ''))
+    if misma:
+        return 'la misma persona: «%s» ya es alias de %s' % (a, b)
+    if real_de(a) not in con_puntos:
+        return 'ya no hace falta: «%s» ya no suma aparte en el ranking' % a
+    return ''
+
+
 def cierres_solos(preguntas, dry=True):
     """`{id: motivo}` de lo que no hace falta preguntar, y lo cierra (en seco, sólo lo dice).
 
@@ -2095,6 +2130,8 @@ def cierres_solos(preguntas, dry=True):
         Lista —la de «o.e.p» es la de MILICA—, o ya no está en ningún servidor de la Liga. Las dos respuestas
         cierran igual (la Lista se queda con la cuenta que tiene): se cierra diciendo cuál y por qué. Los que
         siguen abiertos son los de verdad: dos cuentas de la Liga para un mismo nombre.
+      · «¿X es Y?» de `una_cuenta_dos_nombres()` y `dos_cuentas()` cuando X ya es alias de Y, ya no suma aparte, o
+        Dlx ya dijo que son dos personas (`no_confundir`, desde el 19/11/2026, por Kochi2011): ver `cierre_dos()`.
       · «¿quién es X?» cuando X ya no está en ningún resultado: el lector lo lee distinto (`SIX 🇦🇷 R` ahora es
         `SIX 🇦🇷`) o ya es alias de alguien. ⚠️ Sólo con `Resultados` leído: si no se pudo, no se cierra nada.
     """
@@ -2118,17 +2155,26 @@ def cierres_solos(preguntas, dry=True):
                 except Exception:                        # noqa: BLE001
                     dos = False
             if dos:
-                real_de, con_puntos = dos[0], dos[1]
-                if real_de(m.group(1)) == real_de(m.group(2)):
-                    out[p['id']] = 'la misma persona: «%s» ya es alias de %s' % (m.group(1), m.group(2))
+                real_de, con_puntos, akas = dos[0], dos[1], dos[3]
+                # 🔴 Y SI DLX YA DIJO QUE SON DOS, TAMBIÉN (auditoría de los lectores, 19/11/2026): ver `cierre_dos()`
+                nota = nota_no_confundir(m.group(1), m.group(2), akas, real_de)
+                if nota is None:
+                    try:
+                        import construir_akas as AK
+                        if AK.son_distintos(m.group(1), m.group(2), akas):
+                            nota = ''
+                    except Exception:                    # noqa: BLE001
+                        pass
+                r = cierre_dos(m.group(1), m.group(2), real_de, con_puntos, nota)
+                if r:
+                    out[p['id']] = r
+                if r.startswith('la misma persona'):
                     # 🔗 si es gracias al alias que R2 escribió en esta corrida, va atada a esa unión: «Deshacer» la
                     # unión la reabre también (`_UNION_DE`, `deshacer()`)
                     u = next((_UNION_DE[norm(_sin_bandera(n))] for n in (m.group(1), m.group(2))
                               if norm(_sin_bandera(n)) in _UNION_DE), None)
                     if u:
                         esc_de[p['id']] = dict(u)
-                elif real_de(m.group(1)) not in con_puntos:
-                    out[p['id']] = 'ya no hace falta: «%s» ya no suma aparte en el ranking' % m.group(1)
             continue
         if p['tipo'] == 'Alias posible':
             m = _ALIAS_ID.search(det)
@@ -2926,6 +2972,12 @@ def _preguntas_de_alias(preguntas, alias, real, real_de=None):
 def _distintos_persona(a, b, akas, real_de=None):
     """¿Un `no_confundir` de AKAs dice que `a` no es `b`? POR PERSONA (`real_de`): «Ckl no es Hinjkybesuk» es también
     «Ckl no es BNA» si Hinjkybesuk ya es BNA. Para `dos_nombres()`, donde antes se comparaban los nombres escritos."""
+    return nota_no_confundir(a, b, akas, real_de) is not None
+
+
+def nota_no_confundir(a, b, akas, real_de=None):
+    """La nota del `no_confundir` de AKAs que dice que `a` no es `b` (`''` si no trae), o `None` si ninguno lo dice. Por
+    persona, como `_distintos_persona()`. La usa `cierre_dos()` para decir en la respuesta QUIÉN lo dijo y cuándo."""
     per = _persona_de(real_de)
     pa, pb = per(a), per(b)
     na, nb = norm(_sin_bandera(a)), norm(_sin_bandera(b))
@@ -2934,8 +2986,8 @@ def _distintos_persona(a, b, akas, real_de=None):
             continue
         if ({per(x[0]), per(x[1])} == {pa, pb}
                 or {norm(_sin_bandera(x[0])), norm(_sin_bandera(x[1]))} == {na, nb}):
-            return True
-    return False
+            return str((x[2] if len(x) > 2 else '') or '').strip()
+    return None
 
 
 def _lo_que_dlx_contesto(preguntas, respuestas, hechas, real_de=None):
@@ -3175,6 +3227,75 @@ def cobran_ronda(ll, nums, puesto):
     return '; '.join(out)
 
 
+#: `SUMA: el puesto «Subcampeón» reparte 12500 y vale 5000 — …`, de `motor.procesar()` (guía, Parte 2 §13)
+_SUMA_RE = re.compile(r'^SUMA: el puesto «([^»]+)» reparte (\d+) y vale (\d+)')
+
+
+def _suma_de(L, etq, tablas):
+    """`(reparte, vale, sin_campeon)` del puesto `etq` en el evento cargado `L`: lo que suman los PUNTOS de su tabla en
+    ese puesto, y lo que vale hoy con su escala y su final (`motor.vale_el_puesto()`); `None` si no se puede contar. ⚠️
+    Los puntos, no los aportes que suma el motor: ver por qué no alcanza solo en `suma_ya_no()`."""
+    import motor as MO
+    pu = next((k for k, v in MO.ETIQUETA.items() if MO.norm(v) == MO.norm(etq)), None)
+    tab = (tablas or {}).get(str((L or {}).get('escala') or ''))
+    if pu not in MO.PUESTOS_SUMA or not tab:
+        return None
+    tabla = (L or {}).get('tabla') or []
+    ahi = [f for f in tabla if len(f) > 2 and MO.norm(f[1]) == MO.norm(etq)]
+    if not ahi or any(not isinstance(f[2], (int, float)) for f in ahi):
+        return None
+    rondas = (L or {}).get('rondas') or []
+    doble = any(MO.ronda_de(R.get('r')) == MO.DOBLE_P for R in rondas)
+    final = next((b for R in rondas if MO.ronda_de(R.get('r')) == 'final' for b in R.get('b') or []), None)
+    # la de R24 como la ve el motor —la primera final, sin ganador y con la nota— y sin nadie cobrando de campeón
+    sin = bool(final and not doble and MO.final_sin_campeon(final[1] if len(final) > 1 else '',
+                                                             final[2] if len(final) > 2 else '')
+               and not any(MO.norm(f[1]) == MO.norm(MO.ETIQUETA['campeon']) for f in tabla if len(f) > 1))
+    return int(sum(f[2] for f in ahi)), MO.vale_el_puesto(tab, pu, sin), sin
+
+
+def suma_ya_no(det, ll, nums, tablas):
+    """🧹 La prueba de que el aviso de SUMA `det` de los eventos `nums` ya no sale, o `''`. Pura (`ll`: las llaves
+    cargadas; `tablas`: `{escala: {puesto: puntos}}`).
+
+    🔴 #8 Y #9 DE ✅ DECIDIR (auditoría de los lectores, 19/11/2026). El motor avisaba «el puesto «Subcampeón» reparte
+    12500 y vale 5000» en el #611 (Shaoling Battles 1v1 3, FDS, 29/09) y «reparte 17500 y vale 7500» en el #613 (RED
+    BULL LKR, 18/10): una final sin campeón (R24) le paga a cada finalista el promedio de 1.º y 2.º, y el chequeo lo
+    comparaba contra el subcampeón solo. El 17/11 el motor dejó de dar ese aviso (`motor.vale_el_puesto()`), pero las
+    dos preguntas seguían abiertas: nada sabe que un aviso del motor dejó de salir. Se cierran como R19 cierra uno de
+    ESCALA: mirando el evento cargado (`datos/llaves_t1.json`, la tabla con la que pagó el motor).
+
+    ⚠️ SÓLO SI EL REPARTO ES EL MISMO QUE AVISÓ Y AHORA ENTRA EN LO QUE VALE. La tabla tiene los puntos finales y el
+    motor suma los aportes del puesto, y no son lo mismo: medido el 19/11/2026 sobre las 298 llaves cargadas, con los
+    puntos de la tabla 47 puestos de 27 eventos parecen repartir de más —pandillas con su piso de equipo, revividos,
+    drafteados, walk-ins— y el motor no avisó de ninguno. «Ya entra» sola no prueba nada. Si lo que reparte cambió (otro
+    reparto, otra carga), no se adivina: queda para Dlx. Así sólo cierra cuando lo único que cambió es cuánto vale el
+    puesto, que es justo lo que arregló el 17/11.
+
+    ⚠️ Y QUE NINGÚN OTRO EVENTO CARGADO DÉ ESE MISMO AVISO. `pendientes.anotar_varios()` no repite una pregunta con el
+    mismo texto, así que una fila puede estar hablando por varios: el #616 (no se k poner style, DDS, 28/10) avisaba lo
+    mismo que el #613 y cayó en su fila. Si alguno todavía reparte eso de más, la pregunta sigue."""
+    m = _SUMA_RE.match(str(det or ''))
+    if not m or not nums:
+        return ''
+    etq, reparte, vale_antes = m.group(1), int(m.group(2)), int(m.group(3))
+    out = []
+    for n in nums:
+        s = _suma_de((ll or {}).get(str(n)), etq, tablas)
+        if not s or s[0] != reparte or s[0] > s[1]:
+            return ''
+        out.append('en el #%s cargado «%s» reparte %d y hoy vale %d%s' % (
+            n, etq, s[0], s[1],
+            ' (final sin campeón: 1.º + 2.º entre los dos finalistas, desde el 17/11)' if s[2] else ''))
+    for k, L in (ll or {}).items():
+        if str(k) in {str(n) for n in nums}:
+            continue
+        s = _suma_de(L, etq, tablas)
+        if s and s[0] == reparte and s[1] == vale_antes and s[0] > s[1]:
+            return ''
+    return '; '.join(out)
+
+
 def _siglas():
     """Las siglas de los servidores de la Liga (las de las llaves cargadas y de `Eventos Procesados`)."""
     out = {str(L.get('sv') or '') for L in _llaves_t1().values()}
@@ -3294,7 +3415,8 @@ def reglas(preguntas, eventos, dry=True, todas=None):
       R16 el nombre cuya única cuenta es de alguien que Dlx dijo que NO es, con su bandera y su servidor
           (`distintos_aca()`): «Es alguien nuevo». Sin el caché de apodos, no
       R19 el aviso de ESCALA de una ronda que ahora paga (`motor.pago_fuera_de_escala()`) Y que en el evento cargado ya
-          cobra (`cobran_ronda()`)
+          cobra (`cobran_ronda()`). Y, sin número de regla porque sólo cierra («cierre», como el de R8): el aviso de
+          SUMA que el motor ya no da sobre el evento cargado (`suma_ya_no()`, 19/11/2026)
       R21 el nombre que se anotó desde la cuenta de alguien de la Lista que esa noche no jugó con su nombre (`r21()`):
           es él, EN ESE EVENTO (`quien` de `datos/decisiones.json`)
       R22 la batalla de EQUIPOS sin ganador, que no sea la final (`de_equipos()`): «nadie siguió». Dlx, 11/11/2026, a
@@ -3365,6 +3487,8 @@ def reglas(preguntas, eventos, dry=True, todas=None):
     con_quien = []
     # R24: el campeón «sin campeón», que se escribe en la decisión del evento
     con_camp = []
+    # el aviso de SUMA: las tablas de `Config` (su copia), una vez y sólo si hay uno
+    tablas_esc = None
 
     def sola(p, r, regla, porque, escribio=None):
         if resolver_solo(p, r, regla, porque, escribio=escribio):
@@ -3498,6 +3622,17 @@ def reglas(preguntas, eventos, dry=True, todas=None):
                     sola(p, 'Está bien así', 'R19', 'la ronda «%s» de la escala %s paga %d desde la regla de Dlx del '
                          '13/10 («la ronda que la escala 8-15 no tiene paga 625»), y en el evento cargado ya cobran: %s'
                          % (m.group(1), m.group(2), pago, ya))
+            # 🧹 el aviso de SUMA que el motor ya no da (#8 del #611 y #9 del #613, 19/11/2026): ver `suma_ya_no()`. Como
+            # el de R8 de arriba, sólo cierra —no cambia ningún punto— y sólo lo que nadie contestó (`ps`)
+            elif _SUMA_RE.match(det) and MO is not None and nums:
+                if tablas_esc is None:
+                    try:
+                        tablas_esc = MO.tablas_guardadas()[0]
+                    except Exception:                    # noqa: BLE001
+                        tablas_esc = {}
+                ya = suma_ya_no(det, ll, nums, tablas_esc)
+                if ya:
+                    sola(p, YA_NO, 'cierre', 'el motor ya no da este aviso: %s' % ya)
             continue
         # ── R12 · el bracket incompleto que ya está cargado con otro nombre
         if t == 'Bracket incompleto':
@@ -6615,6 +6750,43 @@ def _self_check():
                'sin Resultados leído no se cierra ningún nombre')
         finally:
             globals()['_nombres_en_resultados'] = _guarda
+        # 🔴 «¿Kochi2011 es otra cuenta de Kochi?» (#100 de ✅ Decidir, hoy #101) con el «no confundir» de Dlx del 12/11
+        # en AKAs: se cierra como «otra persona», citando la nota. «¿0223 es Geoka?» (el #628: jugaron la misma llave
+        # porque el lector escribió distinto al mismo equipo) sigue abierta: eso no es la palabra de Dlx
+        _guarda_dd, _solas_dd = _dos_datos, list(_SOLAS)
+        _SOLAS[:] = []
+        try:
+            _akk = {'no_confundir': [['Kochi 🇨🇱', 'Kochi2011', 'Dlx, 12/11/2026 («Sí, pásalos»): dos personas, dos '
+                                      'cuentas; el de la Lista no es miembro de DDS y el de DDS es el que se anota ahí']]}
+            _rdk = lambda n: norm(_sin_bandera(n))      # noqa: E731
+            globals()['_dos_datos'] = lambda: (_rdk, {'kochi': 'Kochi', 'kochi2011': 'Kochi2011', '0223': '0223',
+                                                      'geoka': 'Geoka'}, {'kochi': {'1'}}, _akk)
+            _qk = armar([(1334, {'Tipo': 'Alias posible', 'Origen': DOS_C_ORIGEN,
+                                 'Detalle': 'DOS CUENTAS: «Kochi2011» → «Kochi» · cuentas 1564405977493545130 y '
+                                            '1357885526404894870'}),
+                         (1350, {'Tipo': 'Alias posible', 'Origen': DOS_ORIGEN,
+                                 'Detalle': 'DOS NOMBRES: «0223» → «Geoka» · cuenta 777'})], ev5)
+            _ck = cierres_solos(_qk, dry=True)
+            _kq = next(q['id'] for q in _qk if 'Kochi2011' in q['detalle'])
+            ok(set(_ck) == {_kq} and _ck[_kq].startswith('otra persona') and '12/11/2026' in _ck[_kq]
+               and any(x['p']['id'] == _kq and x['r'] == OTRA for x in _SOLAS),
+               'cierres_solos: «¿Kochi2011 es Kochi?» se cierra «Es otra persona» con la nota de Dlx (12/11); «¿0223 es '
+               'Geoka?» sigue abierta')
+        finally:
+            globals()['_dos_datos'] = _guarda_dd
+            _SOLAS[:] = _solas_dd
+        _rdx = lambda n: {'leopoldsedar': 'verc'}.get(norm(_sin_bandera(n)), norm(_sin_bandera(n)))  # noqa: E731
+        _cpx = {'kochi': 1, 'kochi2011': 1, '0223': 1, 'geoka': 1, 'mato': 1, 'matmc': 1}
+        _nk = nota_no_confundir('Kochi2011', 'Kochi', _akk, _rdx)
+        ok(_nk and _nk.startswith('Dlx, 12/11/2026') and nota_no_confundir('0223', 'Geoka', _akk, _rdx) is None
+           and cierre_dos('Kochi2011', 'Kochi', _rdx, _cpx, _nk).startswith('otra persona')
+           and cierre_dos('0223', 'Geoka', _rdx, _cpx, None) == '' and cierre_dos('Mato', 'MAT MC', _rdx, _cpx, None) == ''
+           # el alias Y el «no confundir» a la vez: choque de datos, no se cierra de ninguna manera
+           and cierre_dos('Leopold sedar', 'Verc', _rdx, _cpx, '') == ''
+           and cierre_dos('Leopold sedar', 'Verc', _rdx, _cpx, None).startswith('la misma persona')
+           and cierre_dos('Nadie', 'Geoka', _rdx, _cpx, None).startswith('ya no hace falta'),
+           'cierre_dos: «otra persona» sólo con un «no confundir» (Kochi2011, 12/11), nunca por jugar la misma llave '
+           '(0223 y Geoka en el #628, Mato y MAT MC en el #521); con alias Y «no confundir», abierta')
         ok(_sugerencias('PichulaMc, PichulaMc, PichulaMc') == ['PichulaMc'], 'las sugerencias no se repiten')
     finally:
         _DATOS.clear()
@@ -7167,6 +7339,54 @@ def _self_check():
         ok(cobran_ronda(_l19, ['418'], 'octavos').startswith('#418: Badterne 625')
            and cobran_ronda(_l19, ['422'], 'octavos') == '' and cobran_ronda(_l19, ['999'], 'octavos') == '',
            'R19: el aviso de ESCALA se cierra sólo si en el evento cargado los de esa ronda ya cobran')
+        # (11b) 🧹 el aviso de SUMA que el motor ya no da: #8 del #611 (FDS, 29/09) y #9 del #613 (LKR, 18/10), las dos
+        # finales sin campeón (R24) que el chequeo comparaba contra el subcampeón solo hasta el 17/11
+        _n24 = 'sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)'
+        _fin = lambda a, b, g='', n=_n24: [                                        # noqa: E731
+            {'r': 'Semifinales', 'b': [[[a, 'X'], a, ''], [[b, 'Y'], b, '']]}, {'r': 'Final', 'b': [[[a, b], g, n]]}]
+        _ts = {'8-15': {'campeon': 7500, 'subcampeon': 5000}, '16+': {'campeon': 10000, 'subcampeon': 7500}}
+        _lsu = {'611': {'escala': '8-15', 'rondas': _fin('Abraham', 'CrisZJ'),
+                       'tabla': [['Abraham', 'Subcampeón', 6250], ['CrisZJ', 'Subcampeón', 6250],
+                                 ['NXUZ', 'Semifinal', 3500]]},
+               '613': {'escala': '16+', 'rondas': _fin('BTRX', 'Leonart'),
+                       'tabla': [['BTRX', 'Subcampeón', 8750], ['Leonart', 'Subcampeón', 8750]]},
+               '616': {'escala': '16+', 'rondas': _fin('NC', 'bastty'),
+                       'tabla': [['NC', 'Subcampeón', 8750], ['bastty', 'Subcampeón', 8750]]}}
+        _s611 = 'SUMA: el puesto «Subcampeón» reparte 12500 y vale 5000 — ¿un equipo que no se dividió? (guía, Parte 2 §13)'
+        _s613 = 'SUMA: el puesto «Subcampeón» reparte 17500 y vale 7500 — ¿un equipo que no se dividió? (guía, Parte 2 §13)'
+        _y611, _y613 = suma_ya_no(_s611, _lsu, ['611'], _ts), suma_ya_no(_s613, _lsu, ['613'], _ts)
+        # lo mismo, con un campeón (no es R24: el subcampeón vale 5.000), con otro reparto, sin el evento, y con otro
+        # evento —el #616 cayó en la fila del #613, que tiene su mismo texto— que todavía avisaría eso
+        _lc = dict(_lsu, **{'611': dict(_lsu['611'], rondas=_fin('Abraham', 'CrisZJ', 'Abraham', ''),
+                                       tabla=[['Abraham', 'Campeón', 6250], ['CrisZJ', 'Subcampeón', 6250],
+                                              ['Kai', 'Subcampeón', 6250]])})
+        _lr = dict(_lsu, **{'611': dict(_lsu['611'], tabla=[['Abraham', 'Subcampeón', 6250],
+                                                             ['CrisZJ', 'Subcampeón', 5000]])})
+        _l616 = dict(_lsu, **{'616': dict(_lsu['616'], rondas=_fin('NC', 'bastty', 'NC', ''),
+                                         tabla=[['NC', 'Campeón', 10000], ['bastty', 'Subcampeón', 8750],
+                                                ['Lvel', 'Subcampeón', 8750]])})
+        ok('#611' in _y611 and '12500' in _y611 and 'sin campeón' in _y611 and '#613' in _y613 and '17500' in _y613
+           and suma_ya_no(_s611, _lc, ['611'], _ts) == '' and suma_ya_no(_s611, _lr, ['611'], _ts) == ''
+           and suma_ya_no(_s611, _lsu, ['999'], _ts) == '' and suma_ya_no(_s613, _l616, ['613'], _ts) == ''
+           and suma_ya_no(_s613, _lsu, [], _ts) == '' and suma_ya_no(_m19, _lsu, ['611'], _ts) == '',
+           'SUMA: el aviso del #611 y del #613 se cierra si el evento cargado reparte lo mismo y hoy entra (final sin '
+           'campeón: 1.º + 2.º); con campeón, con otro reparto, sin el evento o si otro evento todavía lo da, sigue')
+        _qs = armar([(1276, {'Tipo': 'Evento dudoso', 'Origen': 'evento #611', 'Detalle': _s611}),
+                     (1277, {'Tipo': 'Evento dudoso', 'Origen': 'evento #613', 'Detalle': _s613})],
+                    {'611': ('Shaoling Battles 1v1 3', 'FDS', '29/09'), '613': ('RED BULL LKR', 'LKR', '18/10')})
+        import motor as _MOs
+        _gll, _gtg, _solas_s = _llaves_t1, _MOs.tablas_guardadas, list(_SOLAS)
+        _SOLAS[:] = []
+        try:
+            globals()['_llaves_t1'] = lambda: _lsu
+            _MOs.tablas_guardadas = lambda: (_ts, {})
+            _rs = reglas(_qs, {'611': ('x', 'FDS', '29/09'), '613': ('x', 'LKR', '18/10')}, dry=True)
+            ok(_rs == {q['id'] for q in _qs} and all(x['r'] == YA_NO and x['regla'] == 'cierre' for x in _SOLAS),
+               'reglas(): las dos preguntas de SUMA (#8 y #9) se cierran solas, «Ya no hace falta», sin regla nueva')
+        finally:
+            globals()['_llaves_t1'] = _gll
+            _MOs.tablas_guardadas = _gtg
+            _SOLAS[:] = _solas_s
         # (15) Deshacer: sólo la fila que sigue siendo la que se cerró, y la unión entera
         _hay = [{'tipo': 'alta', 'rk': 'R3', 'por': 'el ciclo', 'variantes': ['Seba = 1'], 'filas': [5, 6, 7]}]
         _hj = {5: {'Tipo': 'alta', 'Estado': 'Resuelto', 'Detalle': 'Seba = 1', 'Resuelto por': 'el ciclo (R3)'},

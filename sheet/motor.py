@@ -93,6 +93,31 @@ def pago_fuera_de_escala(esc, puesto):
     """Lo que paga `puesto` en la escala `esc` cuando `Config` no lo tiene (`FUERA_DE_ESCALA`, R19), o 0."""
     return (FUERA_DE_ESCALA.get(esc) or {}).get(puesto, 0)
 
+
+def final_sin_campeon(ganador, notas):
+    """🏆 R24: ¿la final no tiene ganador y lleva la nota «sin campeón» de ✅ Decidir? (La doble no: eso lo mira
+    `procesar()`.) Una función y no una línea suelta porque la usan dos: `procesar()` para pagar el promedio, y
+    `decidir.suma_ya_no()` para saber si el aviso de SUMA de un evento ya cargado sigue saliendo."""
+    return not str(ganador or '').strip() and 'sin campeón' in str(notas or '').lower()
+
+
+#: los puestos de un solo dueño, los únicos que mira el chequeo de SUMA (§13): en semis y cuartos hay tantos perdedores
+#: como batallas
+PUESTOS_SUMA = ('campeon', 'subcampeon', 'tercero', 'cuarto')
+
+
+def vale_el_puesto(tab, pu, sin_campeon=False):
+    """🔴 Lo que un puesto de un solo dueño puede repartir, para el chequeo de SUMA (guía, Parte 2 §13): lo que dice la
+    tabla, salvo el subcampeón de una final sin campeón (R24), que se lleva 1.º + 2.º entre los dos finalistas.
+
+    ⚠️ UN SOLO LUGAR PARA ESTA REGLA (auditoría de los lectores, 19/11/2026): el arreglo del 17/11 la escribió dentro de
+    `procesar()`, y las preguntas que el aviso viejo ya había abierto en ✅ Decidir —#8 del #611 y #9 del #613— seguían
+    ahí, porque nada sabía que el aviso había dejado de salir. `decidir.suma_ya_no()` las cierra con esta misma cuenta:
+    si mañana la regla cambia otra vez, el cierre la sigue sola."""
+    if pu == 'subcampeon' and sin_campeon:
+        return tab.get('campeon', 0) + tab.get('subcampeon', 0)
+    return tab.get(pu, 0)
+
 #: la fase de eliminación de una NAVE DE FUNA: paga por lugar, con empate.
 #: Ver `procesar()` y `llaves_a_entrada.filas_funa()`.
 FUNA_R = 'fase de eliminacion'
@@ -1028,8 +1053,7 @@ def procesar(batallas, num, fecha, servidor, participantes=None,
     # 🏆 R24 DE ✅ DECIDIR: LA FINAL SIN CAMPEÓN (Dlx, 12/11/2026: «me gustan todas»). Nadie dijo quién ganó en 7 días: los
     # dos finalistas cobran el promedio de 1.º y 2.º, como la semifinal es el de 3.º y 4.º. Quedan como Subcampeón
     # —llegaron a la final y no se sabe más— y el campeonato no lo cobra nadie
-    sin_campeon = (final and not doble and not str(final.get('ganador') or '').strip()
-                   and 'sin campeón' in str(final.get('notas') or '').lower())
+    sin_campeon = bool(final and not doble and final_sin_campeon(final.get('ganador'), final.get('notas')))
     if sin_campeon:
         prom = (tab.get('campeon', 0) + tab.get('subcampeon', 0)) // 2
         for lado in (final.get('ladoA'), final.get('ladoB')):
@@ -1288,13 +1312,11 @@ def procesar(batallas, num, fecha, servidor, participantes=None,
     # la guía lo da como el falso positivo que hay que saber separar. Y
     # sólo los puestos de un solo dueño: en semis y cuartos hay tantos
     # perdedores como batallas, y en las amenazas más.
-    for pu in ('campeon', 'subcampeon', 'tercero', 'cuarto'):
-        base = tab.get(pu, 0)
+    for pu in PUESTOS_SUMA:
         # ⚠️ una final sin campeón (R24) le paga a cada finalista el promedio de 1.º y 2.º, anotado como «subcampeon»: lo
         # que se reparte es 1.º + 2.º. Sin esto, cada evento así avisaba «reparte 17500 y vale 7500» en cada corrida
-        # (#611, #613 y #616), un falso positivo que tapaba a los de verdad (revisión del 17/11/2026)
-        if pu == 'subcampeon' and sin_campeon:
-            base = tab.get('campeon', 0) + tab.get('subcampeon', 0)
+        # (#611, #613 y #616), un falso positivo que tapaba a los de verdad (revisión del 17/11/2026). Ver `vale_el_puesto()`
+        base = vale_el_puesto(tab, pu, sin_campeon)
         tot = sum(c for ap in aportes.values() for x, c in ap if x == pu)
         if base and tot > base:
             avisos.append('SUMA: el puesto «%s» reparte %d y vale %d — ¿un '
@@ -1765,15 +1787,23 @@ def _self_check():
        and _cy.get('Kun', {}).get('puntos') == _cy.get('Car', {}).get('puntos') < t16['16+']['subcampeon'] // 2
        and _cy.get('Dio', {}).get('puntos') == t16['16+']['cuartos'] // 2, '%s' % _cy)
     # 🏆 R24: la final sin campeón, los dos con el promedio de 1.º y 2.º; los de antes, su ronda
-    _sc, _ = _pp([{'ronda': 'semifinales', 'ladoA': 'Ana', 'ladoB': 'Beto', 'ganador': 'Ana'},
-                  {'ronda': 'semifinales', 'ladoA': 'Caro', 'ladoB': 'Dani', 'ganador': 'Caro'},
-                  {'ronda': 'final', 'ladoA': 'Ana', 'ladoB': 'Caro', 'ganador': '', 'notas': 'sin campeón: ✅ Decidir'}])
+    _sc, _esc = _pp([{'ronda': 'semifinales', 'ladoA': 'Ana', 'ladoB': 'Beto', 'ganador': 'Ana'},
+                     {'ronda': 'semifinales', 'ladoA': 'Caro', 'ladoB': 'Dani', 'ganador': 'Caro'},
+                     {'ronda': 'final', 'ladoA': 'Ana', 'ladoB': 'Caro', 'ganador': '', 'notas': 'sin campeón: ✅ Decidir'}])
     _pr = (t16['16+']['campeon'] + t16['16+']['subcampeon']) // 2
     ok('una final sin campeón paga a los dos finalistas el promedio de 1.º y 2.º, y nadie es campeón',
        _sc.get('Ana', {}).get('puntos') == _sc.get('Caro', {}).get('puntos') == _pr
        and _sc['Ana']['posicion'] == ETIQUETA['subcampeon'] and 'sin campeón' in _sc['Ana']['notas'].lower()
        and _sc.get('Beto', {}).get('puntos') == t16['16+']['semifinal']
        and not any(r.get('posicion') == ETIQUETA['campeon'] for r in _sc.values()), '%s' % _sc)
+    # … y no avisa SUMA (#613, RED BULL LKR 18/10: «reparte 17500 y vale 7500» hasta el 17/11), con la misma cuenta que
+    # usa `decidir.suma_ya_no()` para cerrar las preguntas que ese aviso abrió (`vale_el_puesto()`)
+    ok('… y no avisa SUMA: el subcampeón de una final sin campeón vale 1.º + 2.º (#613, 17.500)',
+       not any(a.startswith('SUMA:') for a in _esc['avisos'])
+       and vale_el_puesto(t16['16+'], 'subcampeon', True) == t16['16+']['campeon'] + t16['16+']['subcampeon']
+       and vale_el_puesto(t16['16+'], 'subcampeon') == t16['16+']['subcampeon']
+       and final_sin_campeon('', 'sin campeón: ✅ Decidir') and not final_sin_campeon('Ana', 'sin campeón')
+       and not final_sin_campeon('', ''), '%s' % ([a for a in _esc['avisos'] if a.startswith('SUMA:')] or '—'))
     # 🥈 R26: sin final, los de las semis cobran la semifinal con `cobra:` (también el que ganó la suya)
     _sf, _ = _pp([{'ronda': 'semifinales', 'ladoA': 'Ana', 'ladoB': 'Beto', 'ganador': 'Ana',
                    'notas': 'cobra: Ana; sin final: ✅ Decidir'},
