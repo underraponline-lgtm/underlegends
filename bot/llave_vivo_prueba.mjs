@@ -63,6 +63,24 @@ ok('la ronda que se juega, en una llave sin final', LV.aLlave({ id: '1', texto:
 ok('el SUB-CAMPEÓN nunca es el campeón',
   LV.lineaCampeon('SUB-CAMPEÓN: Pollo\nCAMPEÓN: Hassan') === 'Hassan' &&
   LV.lineaCampeon('SUB-CAMPEÓN: Pollo') === '');
+// 👥 LA MANIJA Y NUEVA ERA VOL.1 (CH, 29/09/2026, #569) recortada: «Number 🇺🇾» y «Number 🇻🇪» pelean dos octavos y en
+// cuartos sigue el uruguayo. Como `escuchar._sigue_con_su_bandera()` (revisión del 20/11/2026): el octavo del veneco no
+// lo gana él. En FFA no se separa (Six, #593), y sin servidor tampoco
+{
+  const mj = '# MANIJA Y NUEVA ERA VOL.1\n[OCTAVOS DE FINAL]\n[Blitz 🇵🇪 ] 🆚 [Number 🇺🇾  ] 🆚 [Iguana 🇵🇪]\n' +
+    '[ Number 🇻🇪 ] 🆚 [el familiar ] 🆚 [Xclusivo 🇻🇪  ]\n[Snow 🇨🇴 ] 🆚 [NC 🇪🇬 ]\n[Soul B 🇨🇱 ] 🆚 [Cronox 🇨🇱 ]\n' +
+    '[CUARTOS DE FINAL]\n[ Number 🇺🇾 ] 🆚 [Makma 🇻🇪]\n[Snow 🇨🇴 ] 🆚 [Soul b 🇨🇱]\n[LA FINAL]\n[Makma 🇻🇪] 🆚 [Soul b 🇨🇱]\n' +
+    'CAMPEÓN: Soul b 🇨🇱\n';
+  const oct = (sv) => {
+    const x = LV.aLlave({ id: '1', sv: sv, texto: mj });
+    return x ? x.rondas.filter((R) => R.r === 'Octavos')[0].b.slice(0, 2).map((b) => b[1]) : null;
+  };
+  ok('MANIJA (#569, CH): «Number 🇺🇾» gana su octavo y «Number 🇻🇪» no gana el suyo por la bandera de cuartos',
+    js(oct('CH')) === js(['Number 🇺🇾', '']), js(oct('CH')));
+  ok('… y en FFA, o sin servidor, la bandera no separa: como antes, pasan los dos',
+    js(oct('FFA')) === js(['Number 🇺🇾', 'Number 🇻🇪']) && js(oct('')) === js(['Number 🇺🇾', 'Number 🇻🇪']),
+    js([oct('FFA'), oct('')]));
+}
 // VERSO ELITE MATS (CH, 15/11/2026): «PRIMER LUGAR», como `escuchar.CAMPEON`
 ok('«PRIMER LUGAR» es la línea del campeón', LV.lineaCampeon('PRIMER LUGAR: Hassan') === 'Hassan',
   LV.lineaCampeon('PRIMER LUGAR: Hassan'));

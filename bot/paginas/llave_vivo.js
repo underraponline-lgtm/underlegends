@@ -886,9 +886,10 @@
      persona de un nombre. Un lado de esta ronda pasa si su persona es la de UN nombre de la ronda siguiente que ningún
      lado de esta ronda explica por su propio nombre, y uno a uno; pasa con el nombre de después, para que el cuadro lo
      una. Sin `quien`, como siempre: el vigía de «te toca» llama sin él. */
-  function porPersona(R, sig, quien) {
+  function porPersona(R, sig, quien, sep) {
     var ren = {};
     if (!quien || !sig) return ren;
+    sep = sep || {};
     var propios = {};
     R[1].forEach(function (bb) { bb.forEach(function (s) { propios[clave(s)] = 1; }); });
     var libres = {};
@@ -902,7 +903,8 @@
     var tomados = {};
     R[1].forEach(function (bb) {
       bb.forEach(function (s) {
-        if (equipo(s).length) return;
+        // 👥 y al que la bandera separa no se le busca otro nombre: ya se sabe que son dos (`escuchar.resolver()`)
+        if (equipo(s).length || sep[clave(s)]) return;
         var xs = [];
         (quien(String(s).replace(HISTORIA, '')) || []).forEach(function (q) {
           (libres[q] || []).forEach(function (x) { if (xs.indexOf(x) < 0) xs.push(x); });
@@ -957,31 +959,89 @@
     return rs.map(function (R) { return [R[0], R[1].map(function (b) { return [b, gan[k++], '']; })]; });
   }
 
-  function resolver(rs, texto, quien) {
+  /* 👥 EL MISMO NOMBRE CON OTRA BANDERA EN DOS BATALLAS DE LA MISMA RONDA (revisión del 20/11/2026, punto 15 de la
+     auditoría de los lectores): `llaves_a_entrada.homonimos_de_ronda()` y `escuchar._sigue_con_su_bandera()`, con lo que
+     la página tiene. En la MANIJA Y NUEVA ERA VOL.1 (CH, 29/09/2026, #569) «Number 🇺🇾» y «Number 🇻🇪» pelean dos
+     octavos, y en cuartos está «Number 🇺🇾»: la página comparaba sin bandera y le daba el octavo también a Number VE —el
+     veneco ganaba en vivo el octavo que perdió—. Python ya no lo hace desde d9a5423b4.
+     Las mismas condiciones que Python: sólo lados de uno, cada vez con UNA bandera y no la misma, y nunca en FFA, en un
+     draft (`escuchar.DRAFT`) ni en la doble eliminación. Esos pasan de ronda sólo con SU bandera.
+     ⚠️ Y SIN LA LISTA NI LAS FIRMAS, SIEMPRE SE SEPARAN. Python junta a los dos cuando la misma cuenta firmó las dos
+     combinaciones ('uno', JEIXDER 🇦🇷 y JEIXDER🇵🇪 en VALHALLA VOL1, ACAD, #400); la página no tiene `inscritos_hist`,
+     así que ahí deja la batalla sin ganador, que es lo que dice cuando no sabe. En VALHALLA no cambia nada: ningún
+     JEIXDER llega a octavos. ⚠️ Y sin servidor no se separa: el vigía y la página lo pasan siempre (`b.sv`), y sin
+     él no se sabe si es FFA. */
+  var DRAFT = /draft|reclut|absorbid|pandilla/i;
+  function banderasDe(s) {
+    return (String(s || '').replace(HISTORIA, '').match(new RegExp(BANDERA + BANDERA, 'gu')) || []).sort();
+  }
+  function deUno(s) {
+    return String(s || '').indexOf(',') < 0 &&
+      String(s || '').replace(HISTORIA, '').split(/[+&]/).filter(function (m) { return norm(m); }).length < 2;
+  }
+  function homonimosDeRonda(rs, texto, sv) {
+    var sep = {};
+    if (!sv || sv === 'FFA' || DRAFT.test(texto || '') || rs.some(function (R) { return R[0] === DOBLE_P; })) return sep;
+    rs.forEach(function (R) {
+      if (R[0] === 'TERCER LUGAR') return;
+      var vistos = {};
+      R[1].forEach(function (b, i) {
+        b.forEach(function (s) {
+          var k = clave(s);
+          if (!k || !deUno(s)) return;
+          var bs = banderasDe(s).filter(function (x, j, a) { return a.indexOf(x) === j; });
+          (vistos[k] = vistos[k] || {})[i] = (vistos[k][i] || []).concat([bs]);
+        });
+      });
+      Object.keys(vistos).forEach(function (k) {
+        var bats = Object.keys(vistos[k]);
+        if (bats.length < 2 || sep[k]) return;
+        var todas = [].concat.apply([], bats.map(function (i) { return vistos[k][i]; }));
+        if (todas.some(function (bs) { return bs.length !== 1; })) return;
+        if (todas.some(function (bs) { return bs[0] !== todas[0][0]; })) sep[k] = 1;
+      });
+    });
+    return sep;
+  }
+  /* ¿`s` aparece en la ronda siguiente (`crudos`: los lados y sus integrantes, como están escritos) con SU bandera?
+     Siempre sí si no es de los que la bandera separa */
+  function sigueConSuBandera(s, crudos, sep) {
+    var k = clave(s);
+    if (!sep[k]) return true;
+    var bs = banderasDe(s).join();
+    return crudos.some(function (x) { return clave(x) === k && banderasDe(x).join() === bs; });
+  }
+
+  function resolver(rs, texto, quien, sv) {
     if (rs.some(function (R) { return R[0] === DOBLE_P; })) return resolverDoble(rs, texto);
     var arbol = rs.filter(function (R) { return R[0] !== 'TERCER LUGAR'; });
     var camp = lineaCampeon(texto), camp2 = renglonDeAbajo(texto), ter = null;
+    var sep = homonimosDeRonda(rs, texto, sv);
     return rs.map(function (R) {
       var k = arbol.indexOf(R), sig = k >= 0 && k + 1 < arbol.length ? arbol[k + 1] : null;
-      var lados = [], miembros = [], eqs = [];
+      var lados = [], miembros = [], eqs = [], crudos = [];
       if (sig) {
         sig[1].forEach(function (b) {
           b.forEach(function (x) {
             x = sinPokemon(x);
             lados.push(clave(x));
+            crudos.push(x);
             if (equipo(x).length) eqs.push(equipo(x));
-            String(x).replace(HISTORIA, '').split(/[+&]/).forEach(function (m) { if (norm(m)) miembros.push(norm(m)); });
+            String(x).replace(HISTORIA, '').split(/[+&]/).forEach(function (m) {
+              if (norm(m)) { miembros.push(norm(m)); crudos.push(m.trim()); }
+            });
           });
         });
       }
-      var ren = porPersona(R, sig, quien);
+      var ren = porPersona(R, sig, quien, sep);
       return [R[0], R[1].map(function (b) {
         // el lado que es otra persona con otro nombre pasa con el nombre de después
         if (sig && Object.keys(ren).length && b.some(function (s) { return ren[s]; })) {
           var gp = b.filter(function (s) { return ren[s]; });
           var bp = b.map(function (s) { return ren[s] || s; });
           var otros = b.filter(function (s) {
-            return !ren[s] && (lados.indexOf(clave(s)) >= 0 || (!equipo(s).length && miembros.indexOf(clave(s)) >= 0));
+            return !ren[s] && (lados.indexOf(clave(s)) >= 0 || (!equipo(s).length && miembros.indexOf(clave(s)) >= 0)) &&
+              sigueConSuBandera(s, crudos, sep);
           });
           // y si con él pasan varios (un grupo de tres donde siguen dos), «pasan N», como abajo
           var npasan = gp.length + otros.length;
@@ -1031,7 +1091,9 @@
           return [b, g.length === 1 ? g[0] : '', ''];
         }
         var ganan = b.filter(function (s) {
-          return lados.indexOf(clave(s)) >= 0 || (!equipo(s).length && miembros.indexOf(clave(s)) >= 0);
+          return (lados.indexOf(clave(s)) >= 0 || (!equipo(s).length && miembros.indexOf(clave(s)) >= 0)) &&
+            // 👥 el que la bandera separa pasa sólo con su bandera: ver `homonimosDeRonda()`
+            sigueConSuBandera(s, crudos, sep);
         });
         if (!ganan.length) ganan = b.filter(function (s) { return equipo(s).length && eqs.some(function (e) { return mismos(e, equipo(s)); }); });
         if (!ganan.length) {
@@ -1435,7 +1497,7 @@
     var fr = fu ? funaRondas(texto) : null;
     if (rs.length < 1 && !fu) return null;
     var coma = function (s) { return String(s || '').split(/\s*[+&]\s*/).filter(Boolean).join(', '); };
-    var rondas = resolver(rs, texto, quien).map(function (R) {
+    var rondas = resolver(rs, texto, quien, b.sv).map(function (R) {
       return { r: ETIQUETA[R[0]] || R[0], b: R[1].map(function (x) {
         return [x[0].map(coma), coma(x[1]), x[2], []];
       }) };

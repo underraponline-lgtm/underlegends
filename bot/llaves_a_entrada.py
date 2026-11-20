@@ -778,17 +778,35 @@ def hallazgo_de_veredicto(V, h0, quien=None, conocidos=None):
     siguiente con su nombre y UNA persona de esa ronda —que nadie de la suya explica por su nombre— es él, es ella.
 
     🔑 Y CADA NOMBRE, COMO SE ANOTÓ (`conocidos`, la canonización del lector: `escuchar.canonizador()`): en #votaciones
-    dice «Kurlw🇦🇷» y la inscripción, «kurl 🇦🇷» —Jult—. Sin esto entraba como alguien nuevo."""
+    dice «Kurlw🇦🇷» y la inscripción, «kurl 🇦🇷» —Jult—. Sin esto entraba como alguien nuevo.
+
+    👥 SALVO EL MISMO NOMBRE CON OTRA BANDERA EN DOS BATALLAS DE LA MISMA RONDA (revisión del 20/11/2026): como en
+    `filas_de()` con `separar`, ésos se quedan como los escribió #votaciones —la inscripción les cambiaba la bandera, y
+    con ella quién es cada uno: la GG SANGRERAP 1 (FDS, 14/10, #521) por este camino volvía a dar UN «Abraham»— y no
+    pasan a otro nombre. Lo demás de los homónimos (el nombre de la Lista de cada bandera y la pregunta) lo hace
+    `filas_de()` sobre el texto que sale de acá, que los trae con su bandera. Medido el 20/11 sobre las 69 llaves de
+    #veredictos del caché: hoy no hay ninguna así."""
     _c = E.canonizador(conocidos) if conocidos else None
+    lineas, ult = [], None
+    for r, lados, _g, _r, _p in V['batallas']:
+        if r != ult:
+            lineas.append('`[ %s ]`' % r)
+            ult = r
+        lineas.append(' 🆚 '.join('⌞%s⌝' % x for x in lados))
+    _sv = codigo_servidor(V.get('g') or h0.get('guild'))[0]
+    sep = {k for k, d in homonimos_de_ronda('\n'.join(lineas), _sv).items() if d['es'] != 'uno'}
+
+    def _aparte(x):
+        return bool(sep) and E.norm(E.HISTORIA.sub('', x or '')) in sep
 
     def c(x):
-        return _c(x) if (_c is not None and x) else x
+        return _c(x) if (_c is not None and x and not _aparte(x)) else x
     bats = [[r, [c(x) for x in lados], c(gan), razon, [c(x) for x in (pasan or [])]]
             for r, lados, gan, razon, pasan in V['batallas']]
     if quien is not None:
         idx = {r: E.ORDEN.index(r) for r in {b[0] for b in bats} if r in E.ORDEN}
         for b in bats:
-            if not b[2] or b[0] not in idx:
+            if not b[2] or b[0] not in idx or _aparte(b[2]):
                 continue
             sig = [x for bb in bats if idx.get(bb[0], -1) > idx[b[0]] for x in bb[1]]
             if not sig or E.norm(b[2]) in {E.norm(x) for x in sig}:
@@ -1431,8 +1449,8 @@ def codigo_servidor(guild_id):
     return None, 'desconocido'
 
 
-def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None):
-    """(filas para `Entrada`, dudas, sabidas) de UNA llave.
+def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None, formato=''):
+    """(filas para `Entrada`, dudas, sabidas) de UNA llave. `formato`: lo que dice su anuncio (`formato_de()`).
 
     🔴 `nombre` LO PONE EL GRUPO, Y ESO CIERRA UNA GRIETA DE COMPOSICION.
     `titulo()` dice en su propio docstring *«solo para NOMBRARLO, nunca
@@ -1524,10 +1542,13 @@ def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None):
     if hallazgo.get('res') is None:
         _q = quien_con_grafias(_q0, sv, [hallazgo])
     # 👥 EL MISMO NOMBRE CON OTRA BANDERA EN DOS BATALLAS DE LA MISMA RONDA: ver `homonimos_de_ronda()`. Los que son dos
-    # —o no se sabe— van a `resolver()` como están escritos; los 'dos', después, con su nombre de la Lista
-    homs = {} if hallazgo.get('res') is not None else homonimos_de_ronda(txt, sv)
+    # —o no se sabe— van a `resolver()` como están escritos; los 'dos', después, con su nombre de la Lista. ⚠️ Con el
+    # formato del anuncio (revisión del 20/11/2026), como `marcar_revividos()`: si no, en un evento que dice
+    # «Pandillas» sólo en el anuncio, uno los separaba y el otro no. Y también la llave de #veredictos: viene resuelta,
+    # pero `hallazgo_de_veredicto()` deja a esos dos con su bandera, y acá reciben su nombre de la Lista y su pregunta
+    homs = homonimos_de_ronda(txt, sv, formato=formato)
     # 🔑 la llave como se jugó, de #veredictos, ya viene resuelta: ver `hallazgo_de_veredicto()`
-    res = hallazgo['res'] if hallazgo.get('res') is not None else _con_su_nombre(
+    res = _con_su_nombre(hallazgo['res'], homs) if hallazgo.get('res') is not None else _con_su_nombre(
         E.resolver(txt, conocidos=inscriptos_de(sv), ids=ids, quien=_q,
                    separar={k for k, d in homs.items() if d['es'] != 'uno'}), homs)
     # y los que no se sabe, para preguntarlos: ver `main()`
@@ -2247,9 +2268,10 @@ def quien_es_cada_bandera(escritos, padron=None, firmas=None):
     return {'es': None, 'a': {cc: v for cc, v in a.items() if v}}
 
 
-def homonimos_de_ronda(texto, sv='', padron=None, firmas=None):
+def homonimos_de_ronda(texto, sv='', padron=None, firmas=None, formato=''):
     """👥 `{nombre normalizado: {'ronda', 'escritos', 'es', 'a'}}`: el mismo nombre en DOS BATALLAS DE LA MISMA RONDA,
-    cada vez con una bandera, y no la misma. `es` y `a` los decide `quien_es_cada_bandera()`.
+    cada vez con una bandera, y no la misma. `es` y `a` los decide `quien_es_cada_bandera()`. `formato` es lo que dice
+    el ANUNCIO (`formato_de()`): un draft puede decirlo sólo ahí.
 
     🔴 LA BANDERA SE PERDÍA ANTES DE QUE NADIE LA MIRARA (auditoría del 19/11/2026, punto 15). `resolver()` canoniza cada
     nombre contra las inscripciones del servidor, y la inscripción no trae la bandera de la llave —o trae otra—:
@@ -2265,8 +2287,11 @@ def homonimos_de_ronda(texto, sv='', padron=None, firmas=None):
     son casi siempre de broma. Ni la doble eliminación, donde el que pierde vuelve por reglamento.
     ⚠️ Y CADA VEZ CON UNA BANDERA: «Abraham» sin bandera y «Abraham 🇭🇳» no dicen nada, y sigue la regla de la guía
     (§3.7): el mismo nombre dos veces en la misma ronda es el revivido.
+    ⚠️ EL DRAFT, TAMBIÉN DEL ANUNCIO (revisión del 20/11/2026): `marcar_revividos()` ya lo sacaba del texto Y del
+    formato —LA REDENCIÓN VOL.4 y GENESIS BATTLES dicen «MODALIDAD: Pandillas» sólo en el anuncio—, y esto miraba sólo
+    el texto: en un evento así, `resolver()` separaba a los dos y `marcar_revividos()` no, y cada uno decidía distinto.
     """
-    if not texto or sv == 'FFA' or E.DRAFT.search(texto):
+    if not texto or sv == 'FFA' or E.DRAFT.search(texto) or E.DRAFT.search(formato or ''):
         return {}
     if padron is None or firmas is None:
         padron, firmas = _datos_bandera()
@@ -2313,12 +2338,26 @@ def pregunta_homonimos(ev, sv, fecha, d):
 
     🔑 «Si no se puede saber, preguntar; nunca juntar en silencio» (auditoría del 19/11/2026, punto 15). La llave
     los deja separados —no hay revivido—, pero el motor junta por nombre (`motor.procesar()`, «una clave, una persona,
-    dentro del evento»), así que hasta que alguien diga quién es cada uno cobran como uno solo."""
+    dentro del evento»), así que hasta que alguien diga quién es cada uno cobran como uno solo.
+
+    🔴 Y TIENE QUE DECIR QUÉ HACER CON CADA RESPUESTA (revisión del 20/11/2026). Sale como «Evento dudoso», con «Está
+    bien así» y «Hay que revisarlo», y ninguna de las dos dice quién es cada uno ni cambia nada: contestarla no
+    arreglaba el #521 —AbrahamH sigue en 0—. No hay todavía una respuesta que lo aplique sola: la decisión por evento
+    (`quien` en `decisiones.json`, `decidir.quien_en_evento()`) va por el nombre SIN bandera, así que «Abraham 🇭🇳 es
+    AbrahamH» se llevaría también al Abraham 🇻🇪. Hasta que exista, la pregunta dice lo que se sabe de cada bandera
+    (la fila de la Lista de ese país, `d['a']`), que «Está bien así» los deja cobrando como uno —lo de hoy— y que
+    para dos va «Hay que revisarlo» con quién es cada uno en 📝 NOTA, que se guarda (`decidir.COLS`) y se carga a
+    mano."""
     ns = ['«%s»' % n for n in d['escritos'].values()]
     quienes = ns[0] if len(ns) == 1 else '%s y %s' % (', '.join(ns[:-1]), ns[-1])
-    return ('%s pelean en dos batallas de %s de %s (%s, %s), y la bandera no dice de qué cuenta es cada uno. No se leen '
-            'como un revivido, pero el motor les paga como a una sola persona. Si son dos, hay que decir quién es '
-            'cada uno.' % (quienes, str(d.get('ronda') or '').lower(), ev, sv, fecha))
+    a = d.get('a') or {}
+    sabe = ['«%s» es %s, de la Lista' % (n, a[cc]) for cc, n in d['escritos'].items() if a.get(cc)]
+    return ('%s pelean en dos batallas de %s de %s (%s, %s), y la bandera no dice de qué cuenta es cada uno.%s No se '
+            'leen como un revivido, pero el motor les paga como a una sola persona. Si es la misma persona, contesta '
+            '«Está bien así»: siguen cobrando como uno. Si son dos, contesta «Hay que revisarlo» y escribe en 📝 NOTA '
+            'quién es cada uno (un nombre de la Lista, o «nuevo»): todavía no hay una respuesta que lo cargue sola, así '
+            'que se corrige a mano.' % (quienes, str(d.get('ronda') or '').lower(), ev, sv, fecha,
+                                        (' ' + '; '.join(sabe) + '.') if sabe else ''))
 
 
 def _con_su_nombre(res, homs):
@@ -3581,6 +3620,20 @@ def marcar_revividos(filas, textos=(), formato=''):
             señale a otro de la Lista (`quien_por_bandera()`: «CARLOS🇪🇨» es Carlosss).
         Y LOS DE `apartes` SE SEPARAN SIEMPRE: la propia llave los puso en dos batallas de la misma ronda con dos
         banderas (`homonimos_de_ronda()`), así que ahí la bandera sí dice quién es cada uno.
+
+        🔴 Y TAMBIÉN, SIEMPRE, LOS QUE DLX DECLARÓ DOS PERSONAS QUE SÓLO CAMBIAN DE BANDERA (revisión del 20/11/2026).
+        La regla de la fila única es la mitad de la de Dlx del 25/09; la otra mitad es su excepción: la guía de formatos
+        (23/09/2026, parte 5) tiene «Zeta 🇨🇴 ≠ Zeta 🇲🇽» en `no_confundir` de `akas.json`, y `rankings._grafia()` ya lo
+        respeta (`_POR_BANDERA`: «aunque Zeta esté en el padrón, ahí la bandera manda»). Zeta tiene una sola fila en la
+        Lista, así que sin esto el Zeta 🇨🇴 de SR y el Zeta 🇲🇽 de La Copa Underap se juntaban como un revivido en
+        cuanto uno perdiera y el otro siguiera en la misma llave. Con d9a5423b4^ no salía ninguna nota; con d9a5423b4,
+        «Revivido: Zeta 🇨🇴». Es un par con las dos claves iguales: `escuchar._distintos()` lo guarda como
+        `frozenset({'zeta'})`.
+        ⚠️ «Volk 🇲🇽 y volk 🇨🇴 NO se juntan» (Dlx, 24/09/2026) está escrito en el `_leeme` de `akas_a_mano.json` y no
+        en `no_confundir`, así que esto no lo ve. Y sumarlo ahí no es gratis: `rankings._grafia()` separa por la bandera
+        ESCRITA EN EL NOMBRE, y el #354 guarda «Volk 🇲🇽» mientras el #353, el #501 y el #504 guardan «Volk» con «mx»
+        aparte. Medido el 20/11 con `rankings.agregar()` sobre `t1_resultados.json`: Volk pasaba de 6.375 a dos filas de
+        la vitrina, «Volk» 3.750 y «Volk 🇲🇽» 2.625 —la misma persona partida en dos—. Va aparte.
         """
         def _de(x):
             return [p for p in re.split(r'[+,&]', E.HISTORIA.sub('', x or '')) if _k(p) == m]
@@ -3589,7 +3642,7 @@ def marcar_revividos(filas, textos=(), formato=''):
         if not (aca and alla and all(E._banderas(a) and E._banderas(b) and E._banderas(a) != E._banderas(b)
                                      for a, _l in aca for b, _l2 in alla)):
             return False
-        if m in apartes:
+        if m in apartes or frozenset([m]) in E._distintos():
             return True
         if any(_de_equipo(p, l) for p, l in aca + alla):
             return False
@@ -7049,6 +7102,33 @@ def _self_check():
                 _fr('semifinales', 'gocho🇨🇴+ezee🇦🇷+agus🇦🇷', 'xr 🇧🇼'),
                 _fr('final', 'Rizas🇻🇪', 'gocho🇨🇴+ezee🇦🇷+agus🇦🇷')]
         _fq17 = marcar_revividos([dict(f) for f in _q17])
+        # 🔴 revisión del 20/11/2026: «Zeta 🇨🇴 ≠ Zeta 🇲🇽» (guía de Dlx, 23/09, parte 5, `no_confundir`) con Zeta de UNA
+        # fila de la Lista: el de SR pierde octavos y el de La Copa Underap juega cuartos. El `no_confundir`, de mentira
+        # y fijo como lo demás; sin él, la fila única sigue juntándolos (lo de d9a5423b4)
+        _PERS[0] = (dict(_PERS[0][0], zeta={'id:535'}), _PERS[0][1] | {'id:535'})
+        _zeta = [dict(_fr('octavos', 'ANDY 🇵🇪', 'Zeta 🇨🇴'), servidor='ACAD'),
+                 dict(_fr('cuartos', 'Zeta 🇲🇽', 'Bea 🇦🇷'), servidor='ACAD')]
+        _dist_antes = E._DISTINTOS[0]
+        try:
+            E._DISTINTOS[0] = {frozenset(['zeta'])}
+            _fzeta = marcar_revividos([dict(f) for f in _zeta])
+            E._DISTINTOS[0] = set()
+            _fzeta_x = marcar_revividos([dict(f) for f in _zeta])
+        finally:
+            E._DISTINTOS[0] = _dist_antes
+        # la llave de #veredictos (`hallazgo_de_veredicto()`): la GG SANGRERAP 1 como si viniera de #votaciones, con la
+        # inscripción «Abraham» de FDS; y el draft que dice sólo el anuncio
+        _t521 = _ms_de('2026-10-14T23:00:00+00:00')
+        _V521 = {'batallas': [['OCTAVOS', ['Sin límites 🇵🇪', 'Abraham 🇻🇪'], 'Sin límites 🇵🇪', '', []],
+                              ['OCTAVOS', ['Abraham 🇭🇳', 'Leyenda.X5 🇦🇷'], 'Abraham 🇭🇳', '', []],
+                              ['CUARTOS', ['ChopAntiTrans🇭🇳', 'Abraham 🇭🇳'], 'ChopAntiTrans🇭🇳', '', []],
+                              ['FINAL', ['Sin límites 🇵🇪', 'ChopAntiTrans🇭🇳'], 'ChopAntiTrans🇭🇳', '', []]],
+                 'canal': 'v', 'id': str((_t521 - 1420070400000) << 22), 'pub': _t521, 'ed': _t521, 'g': _g['FDS']}
+        _hv521 = hallazgo_de_veredicto(_V521, {'guild': _g['FDS'], 'servidor': 'FDS', 'fecha': '14/10'},
+                                       conocidos=['Abraham'])
+        _fv521 = filas_de(_hv521, nombre='GG SANGRERAP 1', fecha='14/10')[0]
+        _hgg_p = {'texto': _gg, 'guild': _g['FDS'], 'servidor': 'FDS', 'fecha': '14/10'}
+        filas_de(_hgg_p, formato='Pandillas · GG SANGRERAP 1')
         _PERS[0] = ({}, set())
         _fq17x = marcar_revividos([dict(f) for f in _q17])
         _hom_gg = homonimos_de_ronda(_gg, 'FDS')
@@ -7073,6 +7153,22 @@ def _self_check():
          _hom_gg.get('abraham', {}).get('es') is None and _hgg.get('_homonimos')
          and pregunta_homonimos('GG SANGRERAP 1', 'FDS', '14/10', _hgg['_homonimos'][0]).startswith(
              '«Abraham 🇻🇪» y «Abraham 🇭🇳» pelean en dos batallas de octavos de GG SANGRERAP 1 (FDS, 14/10)')),
+        ('… y la pregunta dice lo que se sabe de cada bandera y qué hace cada respuesta (revisión del 20/11: «Está bien '
+         'así» y «Hay que revisarlo» no decían quién es cada uno)',
+         all(x in pregunta_homonimos('GG SANGRERAP 1', 'FDS', '14/10', _hgg['_homonimos'][0])
+             for x in ('«Abraham 🇻🇪» es Abraham, de la Lista', '«Está bien así»: siguen cobrando como uno',
+                       '«Hay que revisarlo» y escribe en 📝 NOTA'))),
+        ('… también si la llave viene de #veredictos: «Abraham 🇻🇪» y «Abraham 🇭🇳» no pasan a la inscripción «Abraham» '
+         '(`hallazgo_de_veredicto()`), y se pregunta igual',
+         ('octavos', 'Sin límites 🇵🇪', 'Abraham 🇻🇪') in [(f['ronda'], f['ladoA'], f['ladoB']) for f in _fv521]
+         and ('cuartos', 'ChopAntiTrans🇭🇳', 'Abraham 🇭🇳') in [(f['ronda'], f['ladoA'], f['ladoB']) for f in _fv521]
+         and bool(_hv521.get('_homonimos'))),
+        ('… y en un evento que dice «Pandillas» sólo en el anuncio, `filas_de()` tampoco separa: lo mismo que decide '
+         '`marcar_revividos()` con ese formato',
+         homonimos_de_ronda(_gg, 'FDS', formato='Pandillas · GG SANGRERAP 1') == {} and not _hgg_p.get('_homonimos')),
+        ('«Zeta 🇨🇴 ≠ Zeta 🇲🇽» (guía de Dlx, parte 5): una fila de la Lista, pero declarados dos por la bandera; el que '
+         'pierde octavos y el que juega cuartos no son un revivido (sin la declaración, sí)',
+         'Revivido' not in _notas(_fzeta) and 'Revivido: Zeta 🇨🇴' in _notas(_fzeta_x)),
         ('MANIJA Y NUEVA ERA VOL.1 (#569, CH, 29/09): «Number 🇺🇾» gana su octavo y pierde los cuartos, y «Number 🇻🇪» —Number '
          'VE— ya no «pasa» con él: su batalla espera en ✅ Decidir',
          [(f['ronda'], f['ladoA'], f['ladoB']) for f in _fmj if 'Number' in f['ladoA'] + f['ladoB']]
@@ -7592,7 +7688,9 @@ def main():
             g = dict(g, llaves=[_hv], plantel=plantel(_hv['texto']))
             de_veredictos.append((nom, codigo_servidor(_v['g'])[0], fec, len(_v['batallas'])))
         # 🔑 EL FORMATO, TAMBIÉN DEL ANUNCIO (14/10/2026): por el nombre, o el anuncio que se le dio a la llave sin título;
-        # si ya no está en la lista, el que se guardó la vez anterior. Ver `formato_de()`
+        # si ya no está en la lista, el que se guardó la vez anterior. Ver `formato_de()`. ⚠️ Antes de `filas_de()`
+        # (revisión del 20/11/2026), para que `homonimos_de_ronda()` vea el draft que sólo dice el anuncio, como
+        # `marcar_revividos()`; se arma igual que antes, con las llaves que quedan después de #veredictos
         _sv_f = codigo_servidor((g['llaves'][0] if g['llaves'] else {}).get('guild'))[0]
         _clf = '|'.join((nom, _sv_f, fec))
         try:
@@ -7937,6 +8035,20 @@ def main():
         if ya:
             ya_cargadas.append((nom, ligas[0], fec, ya))
             continue
+        # 👥 y el mismo nombre con dos banderas en una ronda, si no se sabe quién es cada uno: se pregunta
+        # (`homonimos_de_ronda()`; lo deja `filas_de()` en cada llave). ⚠️ ANTES DEL 🔒 (revisión del 20/11/2026): FAT
+        # BATTLES PALOOZA T.3 FECHA 6 (#438, ACAD, 09/10) la corrigió el recálculo, y el `continue` de abajo se saltaba
+        # la pregunta: «ZETRYKO 🇨🇴» se quedaba en 0 en la tabla cargada sin que nadie preguntara quién es. Lo cargado no
+        # cambia —el 🔒 sigue mandando—; sólo se pregunta
+        if limpias:
+            _vh = set()
+            for h in g['llaves']:
+                for d in h.get('_homonimos') or ():
+                    _kh = tuple(sorted(d['escritos'].items()))
+                    if _kh not in _vh:
+                        _vh.add(_kh)
+                        homonimos_q.append((limpias[0].get('evento') or nom, limpias[0].get('servidor') or '',
+                                            limpias[0].get('fecha') or fec, d))
         # 🔒 lo que corrigió el recálculo y no cambió desde entonces se queda como está (`corregido_por_recalculo()`)
         _rc = corregido_por_recalculo(nom, ligas[0], fec, g, _recs) if ligas else None
         if _rc:
@@ -7969,16 +8081,6 @@ def main():
                 ident_ev['%s|%s|%s' % (DEC.norm(limpias[0].get('evento') or nom),
                                        limpias[0].get('servidor') or '',
                                        limpias[0].get('fecha') or fec)] = _id
-            # 👥 y el mismo nombre con dos banderas en una ronda, si no se sabe quién es cada uno: se pregunta
-            # (`homonimos_de_ronda()`; lo deja `filas_de()` en cada llave)
-            _vh = set()
-            for h in g['llaves']:
-                for d in h.get('_homonimos') or ():
-                    _kh = tuple(sorted(d['escritos'].items()))
-                    if _kh not in _vh:
-                        _vh.add(_kh)
-                        homonimos_q.append((limpias[0].get('evento') or nom, limpias[0].get('servidor') or '',
-                                            limpias[0].get('fecha') or fec, d))
             # 🔤 y la grafía corta o con una letra cambiada que se le dio a quien se anotó (`grafias_del_evento()`)
             for _e, _p, _por in sorted({x for h in g['llaves'] for x in h.get('_grafias') or ()}):
                 grafias_q.append((limpias[0].get('evento') or nom, limpias[0].get('servidor') or '',
