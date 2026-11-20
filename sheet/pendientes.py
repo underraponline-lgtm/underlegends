@@ -602,6 +602,116 @@ def final_ya_cargada(detalle, match, cargadas=None, canon=None):
         return None
 
 
+#: una mención de Discord («<@425356695309516810>»): la llave la trae así y el evento cargado, con su nombre
+_MENCION = re.compile(r'<@!?\d+>')
+
+
+def la_llave_cargada(detalle, match, cargadas=None, canon=None):
+    """🏆 `(n, cómo se sabe)` del EVENTO CARGADO que es ESTA llave —del mismo servidor y con su campeón—, o `None`. Es la
+    prueba con la que `_resuelto_ya()` cierra un «Bracket incompleto» o un «Evento dudoso» con nombre. `cargadas` y
+    `canon`, como en `final_ya_cargada()`.
+
+    🔴 ERA EL NOMBRE SOLO (auditoría de los lectores, 19/11/2026). `_tiene_campeon()` buscaba un evento con ese nombre y
+    un campeón, de cualquier servidor y de cualquier fecha: 11 cierres no tenían un evento que coincidiera en nombre,
+    servidor y fecha, y cinco eran falsos:
+      · RAP SIN GROSERIAS 1 · FDS · 11/10 (8 personas, final Mato yt vs Chop), por el #548, otra llave con ese nombre del
+        26/10 cuya final fue Lucky vs Mc arepa. Con la pregunta abierta, R24 les pagaba desde el 08/11;
+      · MINI COMPE LLAVES · DDS · 08/10 (9 personas), por el #606 del 20/10;
+      · las dos ME QUISIERA MORIR PERO NO MULTIVERSE VOL.1 de CEU (26 y 27/10, «sale campeón de su propia llave»), por el
+        #454, que es de FFA;
+      · RED BULL BATALLA · CEU · 11/11 (la plantilla del organizador con nombres de broma), por el #649 del 15/11.
+    ⚠️ «LA MISMA LLAVE LA DICEN LOS MENSAJES DE DISCORD, NO EL NOMBRE» (la verificación de llaves, 11/11/2026). Tres pruebas:
+      1. EL MENSAJE: el del link de la fila está entre los `links` del evento, que se llama igual, y las batallas de su
+         última ronda no lo contradicen —ninguna falta del evento en esa ronda—. Con dos llaves del mismo nombre, servidor
+         y día, la fila lleva el link de la más nueva (`link_de`, `llaves_a_entrada.py`), que puede ser la otra: es la #7
+         de LKR contra el #601. Una mención («<@…>») no contradice, porque el evento la tiene con su nombre (COMPE CHOP
+         NUEVO CEO, #656, CH 13/11).
+      2. LAS BATALLAS, para la llave reposteada en otro mensaje o renombrada: todas las de la fila están en el evento y en
+         su ronda, como R12 (`decidir.pedazo_de()`). Tienen que ser dos o más, o una sola si es la final y el evento se
+         llama igual. Una batalla de la fila que es parte de una de tres o más del evento también está: en Cuentas
+         Pendientes V.1 (#435), «ALDRE vs Erian» es «Aldre, Ram, Erian».
+         ⚠️ SIN «±1 DÍA». RANKED 1 · FDS · 10/11 es el #627 del 12/11: la misma final, Dios vs Artezzy, publicada
+         completa dos días después. Con ±1 quedaba abierta, y R24 la pagaba dos veces.
+         ⚠️ LA FINAL SOLA NO ALCANZA SIN EL NOMBRE. En las 243 finales de uno contra uno cargadas al 20/11 hay 7 parejas
+         repetidas en el mismo servidor (Oasis vs Snow es la final de cuatro eventos de FFA), y ninguna con el mismo
+         nombre.
+      3. SIN NADA QUE COMPARAR: la fila no trae batallas y el evento del mismo nombre, servidor y fecha no tiene `links`
+         (Fecha Rempalago Vol. 64, #456). No hay un mensaje que diga que es otra llave.
+    Si calzan dos eventos, ninguno: ante la duda, la pregunta queda. Un nombre «(sin titulo)…» no cuenta como nombre."""
+    try:
+        import decidir as _D
+        partes = [x.strip() for x in str(detalle or '').split(' · ')]
+        if len(partes) != 3 or not partes[0]:
+            return None
+        ev, sv, fe = partes
+        ll, por_msg = _cargadas() if cargadas is None else cargadas
+        if canon is None:
+            if ('canon', sv) not in _SG:
+                _SG[('canon', sv)] = _D._canon(_D._dos_datos()[0], sv)
+            c = _SG[('canon', sv)]
+        else:
+            c = canon(sv)
+        nombre = _D.norm(_D._limpio(ev))
+        con_nombre = not norm_simple(ev).startswith(norm_simple('(sin titulo)'))
+        evs = {n: L for n, L in ll.items()
+               if L.get('sv') == sv and any(len(t) > 1 and _es_campeon(t[1]) for t in L.get('tabla') or [])}
+
+        def mismo_nombre(L):
+            return _D.norm(_D._limpio(L.get('nombre'))) == nombre
+
+        def gente(lados):
+            return frozenset(c(p) for lado in lados or () for p in _D._personas(lado))
+
+        def batallas(L):
+            # (ronda, su gente) de cada batalla del evento; una triple viene en filas con el mismo ganador
+            out = []
+            for R in L.get('rondas') or []:
+                rc, por_g = _D.ronda_canon(R.get('r')), {}
+                for b in R.get('b') or []:
+                    if not b:
+                        continue
+                    if len(b) > 1 and str(b[1] or '').strip() and 'triple' in str(b[2] if len(b) > 2 else '').lower():
+                        por_g.setdefault(c(b[1]), set()).update(gente(b[0]))
+                    else:
+                        out.append((rc, gente(b[0])))
+                out += [(rc, frozenset(g)) for g in por_g.values()]
+            return out
+
+        def esta(bs, r, lados):
+            g0 = gente(lados)
+            return len(g0) >= 2 and any((r not in _D.ORDEN_RONDAS or rc == r) and (g == g0 or (len(g) > 2 and g0 <= g))
+                                        for rc, g in bs)
+        # 1. el mensaje
+        m = _MSG_LINK.search(str(match or ''))
+        if m:
+            ns = sorted(n for n in por_msg.get(m.group(1)) or () if n in evs and mismo_nombre(evs[n]))
+            if len(ns) == 1:
+                bs = batallas(evs[ns[0]])
+                if all(esta(bs, r, lados) for r, lados, _p in _D.ultima_ronda(match)[1]
+                       if not any(_MENCION.search(str(x)) for x in lados)):
+                    return ns[0], 'su link es un mensaje de esa llave'
+        # 2. las batallas
+        segs = _D.segmentos_llave(match)
+        if segs:
+            distintas = {(r, gente(lados)) for r, lados, _p in segs}
+            sola_final = len(distintas) == 1 and next(iter(distintas))[0] == 'final'
+            if len(distintas) < 2 and not (sola_final and con_nombre):
+                return None
+            ns = sorted(n for n, L in evs.items()
+                        if (not sola_final or mismo_nombre(L)) and all(esta(batallas(L), r, lados) for r, lados, _p in segs))
+            if len(ns) != 1:
+                return None
+            return ns[0], ('la misma final, con el mismo nombre' if sola_final
+                           else 'sus %d batallas están ahí, cada una en su ronda' % len(distintas))
+        # 3. sin nada que comparar
+        ns = [n for n, L in evs.items() if con_nombre and L.get('fecha') == fe and mismo_nombre(L) and not L.get('links')]
+        if len(ns) == 1:
+            return ns[0], 'el mismo nombre, servidor y fecha, y el evento no tiene un link con qué comparar'
+    except Exception:                                    # noqa: BLE001
+        pass
+    return None
+
+
 def _resuelto_ya(fila, resolver):
     """Por qué esa fila ya no hace falta. `''` si todavía hace falta.
 
@@ -727,10 +837,12 @@ def _resuelto_ya(fila, resolver):
         # un evento sin campeón, así que si hoy tiene Campeón es que
         # alguien completó la final y el ciclo lo cargó entero.
         #
-        # ⚠️ El detalle es `evento · servidor · fecha`, y se pregunta por
-        # el nombre. SALVO `(sin titulo)`: ese nombre no distingue un
+        # ⚠️ El detalle es `evento · servidor · fecha`. Se preguntaba por
+        # el nombre, SALVO `(sin titulo)`: ese nombre no distingue un
         # evento de otro, y cerrar la fila por el campeón de OTRO evento
         # sin título esconde la duda, que es el peor daño para una cola.
+        # Desde el 19/11/2026 tampoco se pregunta por el nombre cuando lo
+        # tiene: ver abajo.
         nombre = detalle.split(' · ')[0].strip()
         # 🔴 Y POR EL LINK, TAMBIÉN LA «(sin titulo)», SI LA FINAL ESTÁ EN ESE EVENTO (19/11/2026, #651): ver
         # `final_ya_cargada()`. Antes que el nombre, que en el #651 no servía de ninguna de las dos maneras
@@ -741,7 +853,10 @@ def _resuelto_ya(fila, resolver):
             # 🔴 salvo la de una llave que desde el 19/11 tiene su propio nombre y su propia pregunta, con la misma final
             otra = _su_propia_pregunta(detalle, fila.get('Posible match', '')) if nombre else ''
             return ('esa llave ya tiene su propia pregunta, con la misma última ronda: «%s»' % otra) if otra else ''
-        return 'el evento ya tiene campeón' if _tiene_campeon(nombre) else ''
+        # 🔴 Y CON NOMBRE, TAMBIÉN POR LA LLAVE Y NO POR EL NOMBRE (auditoría de los lectores, 19/11/2026): RAP SIN
+        # GROSERIAS 1 del 11/10 (FDS) se cerró por el #548 del 26/10, que se llama igual. Ver `la_llave_cargada()`
+        ya = la_llave_cargada(detalle, fila.get('Posible match', ''))
+        return ('el evento ya tiene campeón: es el #%s cargado (%s)' % ya) if ya else ''
     if tipo == 'alta':
         # 🔑 «USÓ /card Y NO ESTÁ EN LA LISTA» DEJA DE SER CIERTO cuando su
         # Discord ID está en la Lista: la pregunta era a qué fila ponérselo,
@@ -758,11 +873,19 @@ def _resuelto_ya(fila, resolver):
         # hace falta. La misma señal que `Bracket incompleto`: el evento tiene
         # Campeón. Una retenida por Interserver no se carga hasta el «Sí
         # cuenta», así que ésa sigue abierta.
+        #
+        # 🔴 PERO EL EVENTO TIENE QUE SER ESTA LLAVE, NO OTRO CON EL MISMO NOMBRE (auditoría de los lectores,
+        # 19/11/2026). Las dos ME QUISIERA MORIR PERO NO MULTIVERSE VOL.1 de CEU (26 y 27/10), retenidas porque el que
+        # las publicó sale campeón, se cerraron por el #454, que es de FFA: la pregunta «¿se jugó de verdad?» no le llegó
+        # a Dlx. Y la copia de una llave cargada que se llama como la original («es casi la misma llave que la #625»,
+        # - LIGA INMORTAL -, FRZ 12/11) se cerraba en la barrida siguiente, porque la original ya tiene campeón: es
+        # justo la que la verificación de llaves quiere preguntar. Ver `la_llave_cargada()`: acá no hay batallas, así
+        # que es su mensaje, o el nombre, el servidor y la fecha de un evento sin link
         if 'llaves' in (fila.get('Origen') or '').lower():
             nombre = detalle.split(' · ')[0].strip()
-            if nombre and nombre != '(sin titulo)' and _tiene_campeon(nombre):
-                return 'el evento ya se cargó'
-            return ''
+            ya = (la_llave_cargada(detalle, fila.get('Posible match', ''))
+                  if nombre and nombre != '(sin titulo)' else None)
+            return ('el evento ya se cargó: es el #%s (%s)' % ya) if ya else ''
         return _escala_ya_paga(fila)
     # 🔴 `Alias posible` NO SE CIERRA SOLO, Y LO INTENTE. La regla era
     # «si ese AKA ya está en el padrón, la duda se cerró» — y es
@@ -856,6 +979,14 @@ def _tiene_campeon(nombre_evento):
     ⚠️ Y NO LEVANTA: esto decide si se cierra una fila de una cola, no
     si se carga un evento. Si el Sheet no contesta, la fila se queda
     abierta, que es el lado seguro.
+
+    🔴 DESDE EL 19/11/2026 SÓLO LA USA «Llave sin resolver». Un nombre
+    vale para cualquier servidor y cualquier fecha: el «Bracket
+    incompleto» y el «Evento dudoso» se cerraban por el campeón de otro
+    evento que se llamaba igual, y van por `la_llave_cargada()`. Las 6
+    «Llave sin resolver» que hay (FFA, 22 al 24/09, de antes de que una
+    batalla sin ganador fuera su propia pregunta) tienen un solo evento
+    con su nombre, y el detalle no trae servidor ni fecha.
     """
     try:
         objetivo = norm_simple(nombre_evento)
@@ -1110,6 +1241,112 @@ def _self_check():
            'en la barrida: la #17 y la #34 se cierran («%s») y la #7 sigue abierta' % v17)
     finally:
         for k in ('cargadas', ('canon', 'DDF'), ('canon', 'LKR')):
+            _SG.pop(k, None)
+        _SG.update(_viejo)
+
+    # 🔴 EL BRACKET Y EL EVENTO DUDOSO NO SE CIERRAN POR OTRO EVENTO QUE SE LLAMA IGUAL (auditoría de los lectores,
+    # 19/11/2026). Ver `la_llave_cargada()`. Los eventos son los de `datos/llaves_t1.json` del 20/11, recortados; los
+    # links y las batallas de las filas, los de `Pendientes`
+    _dc = 'https://discord.com/channels/'
+    _fds, _ffa, _ceu = _dc + '1489848581203689535/1500675902042931280/', _dc + '1468472442925092958/', \
+        _dc + '1513624656538636459/1518202754294612028/'
+    _b14 = ('sin campeón y sin tocar hace 12 h o más: la guía (Parte 1) lo descarta y NO se sumó nada. Si cuenta, completa '
+            'la final en la llave | %s · %s')
+
+    def _ev(nombre, sv, fecha, links, rondas, campeon):
+        return {'nombre': nombre, 'sv': sv, 'fecha': fecha, 'links': links, 'tabla': [[campeon, 'Campeón', 7500]],
+                'rondas': [{'r': r, 'b': [[list(l), g, n] for l, g, n in bs]} for r, bs in rondas]}
+    _l14 = {
+        '548': _ev('RAP SIN GROSERIAS 1', 'FDS', '26/10', [_fds + '1564459897188515963', _fds + '1564489599374463087'],
+                   [('Semifinales', [(('Mc arepa', 'Sin Limites'), 'Mc arepa', ''), (('Lucky', 'AL3'), 'Lucky', '')]),
+                    ('Final', [(('Lucky', 'Mc arepa'), 'Lucky', '')])], 'Lucky'),
+        '606': _ev('MINI COMPE LLAVES', 'DDS', '20/10', [_dc + '1443770831598649528/1556751961431220266/1562251347020218479'],
+                   [('Cuartos', [(('NXUZ', 'MaYeuTyK'), 'NXUZ', ''), (('Vilca', 'alejozz'), 'Vilca', '')]),
+                    ('Semifinales', [(('NXUZ', 'Vilca'), 'NXUZ', '')]), ('Final', [(('NXUZ', 'Benji 🇵🇪'), 'NXUZ', '')])],
+                   'NXUZ'),
+        '454': _ev('ME QUISIERA MORIR PERO NO MULTIVERSE VOL.1', 'FFA', '12/10', [_ffa + '1487207377601040516/1559209586454700144'],
+                   [('Final', [(('yinn, Provenza', 'ONZASS'), 'yinn, Provenza', '')])], 'yinn'),
+        '649': _ev('RED BULL BATALLA', 'CEU', '15/11', [_ceu + '1571558610293760035'],
+                   [('Semifinales', [(('Majiztral', 'ALFINPAPA'), 'Majiztral', ''), (('mats', 'Marcos'), 'mats', '')]),
+                    ('Final', [(('mats', 'Majiztral'), 'mats', '')])], 'mats'),
+        '627': _ev('RANKED 1', 'FDS', '12/11', [_fds + '1570597974667432037'],
+                   [('Semifinales', [(('Dios', 'NXUZ'), 'Dios', ''), (('Artezzy', 'OKAM'), 'Artezzy', '')]),
+                    ('Final', [(('Dios', 'Artezzy'), 'Dios', '')])], 'Dios'),
+        '435': _ev('Cuentas Pendientes V.1', 'FFA', '08/10', [_ffa + '1487206164864438513/1557966243867271220'],
+                   [('Cuartos', [(('Makmah', 'Tenor'), 'Makmah', ''), (('Aldre', 'Ram', 'Erian'), 'Aldre', 'triple (3 bandas)')]),
+                    ('Final', [(('Aldre', 'Provenza'), 'Aldre', '')])], 'Aldre'),
+        '633': _ev('KISS OF SHINIGAMI', 'FFA', '13/11', [_ffa + '1487207377601040516/1570927914487386304'],
+                   [('Final', [(('Oasis', 'Snow'), 'Oasis', '')])], 'Oasis'),
+        '656': _ev('COMPE CHOP NUEVO CEO', 'CH', '13/11', [_dc + '1074328197400887388/1222379620494741604/1571020068995866745',
+                                                          _dc + '1074328197400887388/1222379620494741604/1571061445796302879'],
+                   [('Final', [(('OG', 'Makmah'), 'OG', '')])], 'OG'),
+        '378': _ev('ONE PIECE - REGRESO A SABAODY RANGO C', 'FFA', '30/09', [_ffa + '1487207377601040516/1554721194614333482'],
+                   [('Final', [(('PRAISERIZA', 'PichulaMc'), 'PRAISERIZA', '')])], 'PRAISERIZA'),
+        '456': _ev('Fecha Rempalago Vol. 64 compe express por plata', 'FFA', '11/10', [],
+                   [('Final', [(('Verc, Snow, Makmah', 'Guess, BNA, Six, JJ'), 'Verc, Snow, Makmah', '')])], 'Makmah'),
+        '625': _ev('- LIGA INMORTAL -', 'FRZ', '12/11', [_dc + '838593179187544064/838595860275003402/1570569149141221410'],
+                   [('Final', [(('MTZ', 'Berrun'), 'MTZ', '')])], 'MTZ')}
+
+    def _c14(sv):
+        return lambda x: _Dc.norm(_Dc._sin_bandera(_Dc.lado_limpio(x)))
+
+    def _lc(det, m, ll=None):
+        return (la_llave_cargada(det, m, _pm(ll or _l14), _c14) or (None,))[0]
+    _rsg1 = ('RAP SIN GROSERIAS 1 · FDS · 11/10', _b14 % ('final: Mato yt 🇵🇪🤡 vs Chop🇭🇳', _fds + '1558965596106793002'))
+    _mini = ('MINI COMPE LLAVES · DDS · 08/10', _b14 % ('semifinales: Chop🇭🇳 vs abram | cuartos: nexus vs PIPAS 🇵🇪 | '
+                                                       'cuartos: ozu vs xeuz | cuartos: rai vs Vilka🇵🇪',
+                                                       _dc + '1443770831598649528/1556751961431220266/1557868348211994756'))
+    _ceu27 = ('ME QUISIERA MORIR PERO NO MULTIVERSE VOL.1 · CEU · 27/10',
+              'la publicó marcosq_14 y sale campeón de su propia llave (completa 48 min después de publicarla). Si se jugó '
+              'de verdad, «Sí cuenta». NO se sumó nada. · ' + _ceu + '1564688565101666369')
+    _rbb = ('RED BULL BATALLA · CEU · 11/11', _b14 % ('final: Medster vs PUTO NEGRO | semifinales: TEITO vs BABIPH | '
+                                                     'semifinales: Lrs🇦🇷 vs Medster', _ceu + '1570154061720846410'))
+    ok(_lc(*_rsg1) is None and _lc(*_mini) is None and _lc(*_ceu27) is None and _lc(*_rbb) is None,
+       'RAP SIN GROSERIAS 1 del 11/10 (FDS) no es el #548 del 26/10, MINI COMPE LLAVES del 08/10 (DDS) no es el #606, la '
+       'ME QUISIERA MORIR de CEU (27/10) no es el #454 de FFA y la RED BULL BATALLA de CEU del 11/11 no es el #649')
+    ok(_lc(_ceu27[0], _ceu27[1], dict(_l14, **{'454': dict(_l14['454'], sv='CEU', fecha='27/10')})) is None,
+       'ni aunque fuera de CEU y del mismo día: el #454 tiene sus links, y el de la fila es otro mensaje')
+    _rk1 = ('RANKED 1 · FDS · 10/11', _b14 % ('final: Dios 🇲🇽 vs Artezzy 🇵🇪', _fds + '1569862472523980801'))
+    ok(_lc(*_rk1) == '627', 'RANKED 1 del 10/11 (FDS) sí es el #627 del 12/11: la misma final, publicada completa dos días '
+                            'después, y el mismo nombre. Sin «±1 día», que la dejaba abierta y R24 la pagaba dos veces')
+    _dtk = ('DESGRACIAS EN TOKYO VOL 25 1v1 · FFA · 06/10', _b14 % ('final: Oasis vs Snow', _ffa + '1/1'))
+    ok(_lc(*_dtk) is None, 'pero la final sola, sin el nombre, no: Oasis vs Snow es la final del #413 (DESGRACIAS EN '
+                           'TOKYO VOL 25 1v1, 06/10) y la del #633 (KISS OF SHINIGAMI, 13/11), entre otras de FFA')
+    _cp = ('Cuentas Pendientes V.1 · FFA · 09/10', _b14 % ('filtros: ⚔️ Cuartos: MAKMAH vs tenor | cuartos: ⚔️ Cuartos: '
+                                                           'ALDRE vs Erian', _ffa + '1468472443843776659/1557978006977519657'))
+    ok(_lc(*_cp) == '435', 'Cuentas Pendientes V.1 del 09/10 (FFA), reposteada, es el #435 del 08/10: sus dos cuartos están '
+                           'ahí, y «ALDRE vs Erian» es la triple Aldre, Ram, Erian')
+    _cch = ('COMPE CHOP NUEVO CEO · CH · 13/11', _b14 % ('final: <@425356695309516810> vs <@897942226955563068>',
+                                                        _dc + '1074328197400887388/1222379620494741604/1571061445796302879'))
+    ok(_lc(*_cch) == '656', 'COMPE CHOP NUEVO CEO (CH, 13/11): su link es un mensaje del #656, y la final con menciones no '
+                            'lo contradice')
+    ok(_lc('COMPE CHOP NUEVO CEO · CH · 13/11', _b14 % ('final: SWEET P 🇪🇸 vs Rife 🇦🇷', _cch[1].rsplit(' · ', 1)[-1]))
+       is None, 'pero una final con nombres que el evento no tiene lo contradice, y no se cierra: el link puede ser de otra '
+                'llave con la misma clave, como la #7 de LKR con el #601')
+    _op = ('ONE PIECE - REGRESO A SABAODY RANGO C · FFA · 30/09', 'la publicó luffy_0308, que nunca había publicado una '
+           'llave. NO se sumó nada. · ' + _ffa + '1487207377601040516/1554721194614333482')
+    _frp = ('Fecha Rempalago Vol. 64 compe express por plata · FFA · 11/10', 'la publicó colesito. NO se sumó nada. · '
+            + _ffa + '1487207377601040516/1558963593406587072')
+    _lin = ('- LIGA INMORTAL - · FRZ · 12/11', 'es casi la misma llave que la #625 (misma final o las mismas batallas, FRZ): '
+            'parece la misma cargada dos veces. Si es otro evento, «Sí cuenta». NO se sumó nada. · '
+            + _dc + '838593179187544064/838595860275003402/1570624328968699945')
+    ok(_lc(*_op) == '378' and _lc(*_frp) == '456' and _lc(*_lin) is None,
+       'el Evento dudoso: ONE PIECE (FFA, 30/09) es el #378 por su mensaje, Fecha Rempalago Vol. 64 (FFA, 11/10) el #456, '
+       'que no tiene links con qué comparar, y la copia de - LIGA INMORTAL - (FRZ, 12/11) no es el #625: es otro mensaje')
+    _viejo = {k: _SG[k] for k in list(_SG) if k == 'cargadas' or (isinstance(k, tuple) and k[0] == 'canon')}
+    try:
+        _SG['cargadas'] = _pm(_l14)
+        for _sv in ('FDS', 'DDS', 'CEU', 'FFA', 'CH', 'FRZ'):
+            _SG[('canon', _sv)] = _c14(_sv)
+        _BRACKETS.clear()
+        _vr = [_resuelto_ya({'Tipo': t, 'Estado': 'Pendiente', 'Origen': 'llaves de Discord', 'Detalle': d,
+                             'Posible match': m}, r)
+               for t, (d, m) in (('Bracket incompleto', _rsg1), ('Bracket incompleto', _mini), ('Evento dudoso', _ceu27),
+                                 ('Bracket incompleto', _rbb), ('Bracket incompleto', _rk1), ('Evento dudoso', _op))]
+        ok(_vr[:4] == ['', '', '', ''] and '#627' in _vr[4] and '#378' in _vr[5],
+           'en la barrida: las cuatro siguen abiertas, y RANKED 1 y ONE PIECE se cierran  (%s | %s)' % (_vr[4], _vr[5]))
+    finally:
+        for k in [k for k in list(_SG) if k == 'cargadas' or (isinstance(k, tuple) and k[0] == 'canon')]:
             _SG.pop(k, None)
         _SG.update(_viejo)
 
