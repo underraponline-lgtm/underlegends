@@ -6751,11 +6751,18 @@ def lista_web():
             for x in pad if isinstance(x, dict) and (x.get('full') or x.get('raw'))][:3000]
 
 
-def para_web(preguntas):
-    """`[{id, tipo, sec, que, pistas, opciones, link, libre, grupo, imp}]`: las preguntas como las ve Dlx en el
+def para_web(preguntas, staff=()):
+    """`[{id, tipo, sec, que, pistas, opciones, link, libre, grupo, imp, staff}]`: las preguntas como las ve Dlx en el
     Dashboard, por evento y en el orden de la hoja. Sin los «Reporte»: ésos tienen su pestaña. `libre`: se puede
-    escribir «Es <nombre>». `grupo` y `imp` son para los filtros (`GRUPO`, `IMPORTANCIA`)."""
+    escribir «Es <nombre>». `grupo` y `imp` son para los filtros (`GRUPO`, `IMPORTANCIA`).
+
+    🏟️ `staff`: las que Dlx no ve y el staff de su servidor sí (`solo_staff()`, punto 29, 19/11/2026). Viajan en la misma
+    lista porque el panel «¿quién es?» lee la del Dashboard y contesta por su camino (`duenoDecidir()`, que sólo acepta
+    lo que está ahí); el Dashboard de Dlx las saca (`decidirDueno()`). ⚠️ Van al final: el objeto guarda 150, y si
+    sobran, se cortan éstas y no las de Dlx."""
     out = []
+    solo = {p['id'] for p in staff or ()}
+    preguntas = list(preguntas) + [p for p in staff or () if p['id'] not in {q['id'] for q in preguntas}]
     try:
         import motor as MO
         tab = MO.tablas_guardadas()[0]
@@ -6782,7 +6789,8 @@ def para_web(preguntas):
                         # 🧮 qué cobra cada uno con cada respuesta, y ⏳ cuándo se cierra sola (11/11/2026)
                         'efectos': {k[:80]: [[str(n)[:40], int(v)] for n, v in xs[:12]] for k, xs in ef.items()},
                         'igual': bool(ef) and igual, 'vence': vence_de(p, fin),
-                        'sug': sug[:80]})
+                        'sug': sug[:80], 'staff': p['id'] in solo})
+    out.sort(key=lambda x: x['staff'])
     return out[:150]
 
 
@@ -6825,12 +6833,15 @@ def deshacer_web():
     return {str(x).strip() for x in (_decidir_ciclo().get('deshacer') or []) if str(x).strip()}
 
 
-def publicar_web(preguntas):
+def publicar_web(preguntas, staff=()):
     """Las preguntas abiertas, al Dashboard, y lo que se resolvió solo en los últimos `SOLAS_DIAS` días (`solas`, con
-    la regla y la prueba, para «Deshacer»). El objeto borra lo contestado de las que ya no están (se aplicaron)."""
-    d = _objeto('POST', '/avisos/decidir-estados', {'preguntas': para_web(preguntas), 'solas': solas_web(),
-                                                     'lista': lista_web()})
-    print('   🌐 %s' % ('%d pregunta(s) en el Dashboard' % len(para_web(preguntas)) if d else
+    la regla y la prueba, para «Deshacer»). El objeto borra lo contestado de las que ya no están (se aplicaron).
+    `staff`: las que sólo ve el staff de su servidor (`solo_staff()`)."""
+    w = para_web(preguntas, staff=staff)
+    d = _objeto('POST', '/avisos/decidir-estados', {'preguntas': w, 'solas': solas_web(), 'lista': lista_web()})
+    n_st = sum(1 for x in w if x['staff'])
+    print('   🌐 %s' % ('%d pregunta(s) en el Dashboard%s' % (len(w) - n_st, ' · %d sólo para el staff de su servidor' % n_st
+                                                             if n_st else '') if d else
                         '⚠️ el objeto no contestó: el Dashboard queda con las de antes'))
     return bool(d)
 
@@ -7271,6 +7282,58 @@ def _dia_de_pregunta(p, eventos):
     return d if d <= hoy + datetime.timedelta(days=1) else datetime.date(hoy.year - 1, d.month, d.day)
 
 
+#: 🏟️ ¿la «¿quién es?» cuya ÚNICA cuenta no está en el servidor del evento va sólo al staff de ese servidor? (la auditoría
+#: de los lectores, punto 29, 19/11/2026). `False` se la vuelve a mostrar a Dlx, como antes. Ver `cuenta_fuera()`
+SOLO_STAFF_FUERA = True
+
+
+def cuenta_fuera(p, eventos, ids=None, fuente=None):
+    """🏟️ El servidor del evento si la ÚNICA cuenta que `_cuenta_de()` le da a este «¿quién es?» es una que
+    `por_discord()` descarta por no estar en ese servidor; `''` si no.
+
+    🔴 ALTER 🇨🇱 (#414, FFA, 06/10): *«En Discord hay una cuenta con ese nombre, que no está en la Lista, y esa cuenta no
+    está en el servidor de FFA»*. `por_discord()` no la usa —quien jugó un evento de FFA está en FFA—, pero `para_dlx()`
+    la contaba como «una cuenta que no se pudo confirmar sola» y se la mostraba a Dlx. Así no se resuelve nunca: el bot no
+    la une, y Dlx tampoco sabe quién es. Medido el 19/11/2026 sobre la hoja de las 10 PM: 16 nombres con esa pista, y 12
+    sin nada más —ni parecido reciente, ni inscripción—, de 19 a 57 días (Steven, ALTER, LKS, PETER, Cody, MATUK, Zack,
+    FABRI, Isabella, ZBK, Manolito y PIPA).
+
+    Sólo lo que `por_discord()` descarta por el servidor, y de eso, sólo lo que no tiene otra prueba que el nombre:
+      · UNA cuenta. Con dos o más, `por_discord()` ni llega a mirar el servidor —no se elige— y las pistas no dicen si
+        están ahí: «LUIS» (#557) o «MANU» (#602) siguen como hasta hoy;
+      · que salió SÓLO POR EL NOMBRE (`Discord`): la inscripción, el podio y la llave valen aunque la cuenta no esté (se
+        anotó ahí, la mencionó el organizador), y la de la llamada se vio en ese servidor aunque el caché no lo diga;
+      · y que no está en el servidor del evento —o en ninguno de la Liga—, sabiendo cuál es: sin el servidor del evento no
+        se afirma nada, igual que la pista (`_en_discord()`).
+    """
+    if p.get('tipo') != 'Nombre desconocido':
+        return ''
+    if ids is None:
+        ids, fuente = _cuenta_de(p, eventos)
+    if len(ids or ()) != 1 or fuente != 'Discord':
+        return ''
+    ev = eventos.get(_num_evento(p)) or ()
+    sv = ev[1] if len(ev) > 1 else ''
+    if not sv or sv in _servidores_de(ids[0], _datos('servidores_de') or {}):
+        return ''
+    return sv
+
+
+def solo_staff(preguntas, vistas, eventos):
+    """🏟️ Las «¿quién es?» que `para_dlx()` no le muestra a Dlx SÓLO porque su única cuenta está fuera del servidor
+    (`cuenta_fuera()`). No se cierran ni se interpretan: van al panel «¿quién es?» del staff de ese servidor, que Dlx
+    aprobó el 16/11/2026 (5.83, *«Me gustan todas»*; `socioStaff()` de bot/avisos.js), con `staff` en `para_web()` para
+    que el Dashboard de Dlx no las cuente.
+
+    🔑 EL STAFF ES QUIEN PUEDE SABERLO. Dlx, 12/10/2026: *«la idea es que la gran mayoría lo soluciones tú, y ahora con
+    los organizadores»*. Quién era ALTER en la llave de FFA lo sabe quien la armó, no quien mira la Lista. Lo que el
+    staff contesta vuelve por el mismo camino que el Dashboard y se aplica igual (`_respuestas()`, `aplicar()`)."""
+    if not SOLO_STAFF_FUERA:
+        return []
+    ya = {p.get('id') for p in vistas}
+    return [p for p in preguntas if p.get('id') not in ya and cuenta_fuera(p, eventos)]
+
+
 def para_dlx(preguntas, eventos, respuestas=None, hoy=None, nacidas=None):
     """🙈 LO QUE ✅ DECIDIR LE MUESTRA A DLX: sólo lo que de verdad necesita su decisión.
 
@@ -7282,7 +7345,9 @@ def para_dlx(preguntas, eventos, respuestas=None, hoy=None, nacidas=None):
     · NOMBRE DESCONOCIDO: sólo si hay cuentas que no se pudieron confirmar solas (`_cuenta_de()`), o si se parece a
       alguien de la Lista y el evento —o la pregunta (`nacidas`, ver `nacidas()`)— es de los últimos `DIAS_PARECIDO`
       días. Sin nada de eso, Dlx tampoco sabe quién es: queda en `Pendientes` y se cierra sola si algún día resuelve
-      (`pendientes.barrer()`).
+      (`pendientes.barrer()`). 🏟️ La única cuenta que no está en el servidor del evento no es alguien a quien elegir: ésas
+      van al staff de ese servidor (`cuenta_fuera()`, `solo_staff()`), salvo que se haya anotado alguna cuenta con ese
+      nombre para el evento.
     · BATALLA SIN GANADOR y BRACKET INCOMPLETO: los primeros `DIAS_ORGANIZADOR` días son del organizador, que tiene la
       pregunta con botones (`bot/finales.py`).
     · Lo demás —altas dudosas, eventos dudosos, alias, conflictos—, siempre: eso sí es raro.
@@ -7298,6 +7363,12 @@ def para_dlx(preguntas, eventos, respuestas=None, hoy=None, nacidas=None):
         t, d = p.get('tipo'), _dia_de_pregunta(p, eventos)
         if t == 'Nombre desconocido':
             ids, _f = _cuenta_de(p, eventos)
+            # 🏟️ la única cuenta, fuera del servidor del evento: no hay a quién elegir, y va al staff (`solo_staff()`).
+            # ⚠️ SALVO QUE UNA CUENTA SE HAYA ANOTADO ASÍ PARA ESE EVENTO (`_insc`): «PHOBOS 🇲🇽» (#610, FFA, 11/11) lo
+            # escribió @fobosrap17, que el índice de inscripciones descarta («Phobia» una vez) y la pregunta ofrece como
+            # «Es la cuenta @fobosrap17». Ésa sí es alguien a quien elegir, y escondida se perdía
+            if SOLO_STAFF_FUERA and ids and not p.get('_insc') and cuenta_fuera(p, eventos, ids, _f):
+                ids = []
             # 🐣 desde el evento O desde que nació la pregunta: la llave que entra tarde no nace vencida (`nacidas()`)
             reciente = any(x is not None and (hoy - x).days <= DIAS_PARECIDO
                            for x in (d, (nacidas or {}).get(p.get('id'))))
@@ -7415,12 +7486,20 @@ def correr(dry=True):
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ no pude anotar cuándo nació cada pregunta (%s)' % str(e)[:80])
         nac = {}
+    todas = preguntas
     preguntas = para_dlx(preguntas, eventos, respuestas, nacidas=nac)
-    print('   🙈 %d de %d pregunta(s) se le muestran a Dlx: lo demás espera al organizador o no tiene a quién elegir'
-          % (len(preguntas), antes))
+    # 🏟️ y las que van sólo al staff de su servidor: su única cuenta no está ahí (`solo_staff()`)
+    try:
+        staff = solo_staff(todas, preguntas, eventos)
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ no pude separar las del staff (%s)' % str(e)[:80])
+        staff = []
+    print('   🙈 %d de %d pregunta(s) se le muestran a Dlx: lo demás espera al organizador o no tiene a quién elegir%s'
+          % (len(preguntas), antes, ' · %d sólo al staff de su servidor (su única cuenta no está ahí)' % len(staff)
+             if staff else ''))
     # 🌐 y las mismas, al Dashboard (pestaña «Decisiones»): ver `para_web()`
     if not dry:
-        publicar_web(preguntas)
+        publicar_web(preguntas, staff=staff)
     pintar(preguntas, estados, respuestas, hechas, dry=dry)
     return 0
 
@@ -7991,6 +8070,76 @@ def _self_check():
             _SOLAS[:] = _g7[2]
             _LLAVES_T1[:] = _g7[3]
             globals()['PARECIDO_SOLO'] = _g7[4]
+        # 🏟️ LA ÚNICA CUENTA, FUERA DEL SERVIDOR DEL EVENTO (la auditoría de los lectores, punto 29, 19/11/2026). «ALTER
+        # 🇨🇱» (#414, FFA, 06/10): una sola cuenta con ese nombre, que no está en FFA. `por_discord()` no la usa y
+        # `para_dlx()` se la mostraba a Dlx: 44 días sin respuesta. Ver `cuenta_fuera()` y `solo_staff()`. Las cuentas
+        # son de mentira (el caché de apodos es del runner); dónde está cada una, lo que dijo la pista del 19/11
+        print('\n  la única cuenta fuera del servidor (ALTER, #414): sólo al staff de FFA')
+        _g29 = (dict(_DATOS), SOLO_STAFF_FUERA)
+        try:
+            ev29 = {'414': ('__ DESGRACIAS EN TOKYO VOL 26 PANDILLAS __', 'FFA', '06/10'),
+                    '633': ('KISS OF SHINIGAMI', 'FFA', '13/11'), '610': ('__qcyo rapeen Pandillas__', 'FFA', '11/11'),
+                    '551': ('Rap para Raperos 2', 'FFA', '31/10'), '512': ('__ FREESTYLE FOR ALL ESPECIAL 1800 2v2 __', 'FFA', '24/10')}
+            _DATOS.update({'inscritos': {}, 'podio': {}, 'identidad': {}, 'en': {}, 'llamada': {},
+                           'anuncios': {'inscripciones': []}, 'servidores_de': {},
+                           'apodos': {'alter': {'70'}, 'xxxx': {'71'}, 'phobos': {'72'}, 'kaiser': {'74', '75'}, 'oni': {'76'}},
+                           'donde': {'70': ['DRA'], '71': ['SR'], '72': ['DRA'], '74': ['DRA'], '75': ['URBF'], '76': ['FFA', 'DRA']}})
+            q29 = armar([(140, {'Tipo': nd, 'Detalle': 'ALTER 🇨🇱', 'Origen': 'evento #414', 'Posible match': 'Ale, Walker, Leiter'}),
+                         (141, {'Tipo': nd, 'Detalle': 'Xxxx', 'Origen': 'evento #633', 'Posible match': 'Xubaru'}),
+                         (142, {'Tipo': nd, 'Detalle': 'PHOBOS 🇲🇽', 'Origen': 'evento #610'}),
+                         (143, {'Tipo': nd, 'Detalle': 'kaiser🇵🇷', 'Origen': 'evento #551', 'Posible match': 'Kartier'}),
+                         (144, {'Tipo': nd, 'Detalle': 'Oni 🇦🇷', 'Origen': 'evento #414', 'Posible match': 'Onix'})], ev29)
+            _q = {p['detalle']: p for p in q29}
+            # ✍️ @fobosrap17 se anotó «PHOBOS» para el #610 y el índice de inscripciones la descarta: sólo R17 la ve
+            _q['PHOBOS 🇲🇽']['_insc'] = [{'id': '73', 'usuario': 'fobosrap17', 'nombre': 'PHOBOS', 'sv': ['FFA'], 'real': None}]
+            _h29 = datetime.date(2026, 11, 19)
+            globals()['SOLO_STAFF_FUERA'] = True
+            ok(cuenta_fuera(_q['ALTER 🇨🇱'], ev29) == 'FFA' and _cuenta_de(_q['ALTER 🇨🇱'], ev29) == (['70'], 'Discord')
+               and 'esa cuenta no está en el servidor de FFA' in _q['ALTER 🇨🇱']['pistas'],
+               '«ALTER 🇨🇱» (#414): su única cuenta, por el nombre, no está en FFA (lo mismo que dice su pista)')
+            ok(cuenta_fuera(_q['Oni 🇦🇷'], ev29) == '' and cuenta_fuera(_q['kaiser🇵🇷'], ev29) == ''
+               and cuenta_fuera(dict(_q['ALTER 🇨🇱'], origen='evento #9999', origenes=['evento #9999']), ev29) == '',
+               'no si la cuenta está en FFA, ni con dos cuentas («kaiser🇵🇷», #551), ni sin saber el servidor del evento')
+            ok(cuenta_fuera(_q['ALTER 🇨🇱'], ev29, ['70'], 'inscripción') == '' and cuenta_fuera(_q['ALTER 🇨🇱'], ev29, ['70'], 'llamada') == '',
+               'ni si la cuenta se anotó así o estaba en la llamada: ésas valen aunque la cuenta no figure en el servidor')
+            _v29 = para_dlx(q29, ev29, {}, hoy=_h29)
+            _vi = [p['detalle'] for p in _v29]
+            ok('ALTER 🇨🇱' not in _vi and 'Oni 🇦🇷' in _vi and 'kaiser🇵🇷' in _vi,
+               'a Dlx no se le muestra ALTER (44 días, nadie a quien elegir); Oni, con su cuenta en FFA, y kaiser, con dos, sí')
+            ok('Xxxx' in _vi and 'Xxxx' not in [p['detalle'] for p in para_dlx(q29, ev29, {}, hoy=datetime.date(2026, 11, 21))],
+               '«Xxxx» (#633, 13/11) se le parece a Xubaru y es reciente: sigue; a los 8 días, ya no')
+            ok('PHOBOS 🇲🇽' in _vi and 'PHOBOS 🇲🇽' not in [p['detalle'] for p in para_dlx(
+                [dict(_q['PHOBOS 🇲🇽'], _insc=[])], ev29, {}, hoy=_h29)],
+               '«PHOBOS 🇲🇽» (#610) sigue: @fobosrap17 se anotó así y la pregunta la ofrece; sin esa inscripción, no')
+            _id29 = _q['ALTER 🇨🇱']['id']
+            ok([p['detalle'] for p in para_dlx(q29, ev29, {_id29: ('Es Ale', '')}, hoy=_h29)].count('ALTER 🇨🇱') == 1,
+               'lo que ya se contestó (Dlx o el staff de FFA) se muestra siempre, o la respuesta se perdería')
+            _s29 = solo_staff(q29, _v29, ev29)
+            ok([p['detalle'] for p in _s29] == ['ALTER 🇨🇱'] and solo_staff(q29, q29, ev29) == [],
+               'va sólo al staff de FFA la que Dlx no ve por eso; lo que Dlx ve, no')
+            globals()['SOLO_STAFF_FUERA'] = False
+            ok('ALTER 🇨🇱' in [p['detalle'] for p in para_dlx(q29, ev29, {}, hoy=_h29)] and solo_staff(q29, [], ev29) == [],
+               'con `SOLO_STAFF_FUERA` apagado, Dlx la vuelve a ver, como antes')
+            globals()['SOLO_STAFF_FUERA'] = True
+            # la batalla sin ganador del #414 pone su sección primero (mueve puntos): sin el orden, ALTER iría antes que lo
+            # que sí es de Dlx
+            _s414 = ('ev:414', '__ DESGRACIAS EN TOKYO VOL 26 PANDILLAS __ · FFA · 06/10 · #414')
+            _pw29 = [{'id': 'a3', 'tipo': 'Batalla sin ganador', 'detalle': 'y', 'que': '¿Quién ganó?', 'pistas': 'p',
+                      'opciones': ['Ganó A', 'Ganó B'], 'link': '', 'seccion': _s414, 'grupo': (0, 'b'), 'filas': [2]},
+                     {'id': 'a4', 'tipo': 'Nombre desconocido', 'detalle': 'Xxxx', 'que': '¿Quién es «Xxxx»?', 'pistas': '—',
+                      'opciones': ['Es alguien nuevo'], 'link': '', 'seccion': ('ev:633', 'KISS OF SHINIGAMI · FFA · 13/11 · #633'),
+                      'grupo': (1, 'n'), 'filas': [3]}]
+            _st29 = [{'id': 'a9', 'tipo': 'Nombre desconocido', 'detalle': 'ALTER 🇨🇱', 'que': '¿Quién es «ALTER 🇨🇱»?',
+                      'pistas': '—', 'opciones': ['Es alguien nuevo'], 'link': '', 'seccion': _s414, 'grupo': (1, 'n'), 'filas': [1]}]
+            _w29 = para_web(_pw29, staff=_st29)
+            ok([(x['id'], x['staff']) for x in _w29] == [('a3', False), ('a4', False), ('a9', True)] and _w29[2]['libre']
+               and 'FFA' in [x.strip() for x in _w29[2]['sec'].split(' · ')],
+               'al Dashboard viaja con `staff` y al final (si sobran, se corta antes que las de Dlx), con su servidor en la '
+               'sección: así lo encuentra el panel de FFA')
+        finally:
+            _DATOS.clear()
+            _DATOS.update(_g29[0])
+            globals()['SOLO_STAFF_FUERA'] = _g29[1]
         # 🎭 EL DISFRAZ CON BANDERA DE BROMA (la auditoría de los lectores, punto 9, 19/11/2026): «Leopold sedar 🇸🇳» en
         # los #563 (02/11), #565 (03/11) y #593 (08/11) de FFA es Verc —su cuenta lo escribió 4 veces— y R21 no lo unía
         # porque la bandera no es la de Chile. Ver `disfraz_de()` y `disfraz_en()`

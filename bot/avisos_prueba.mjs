@@ -4569,6 +4569,20 @@ const ok = (cond, que, det) => {
         && m1.ok && m1.ocultos[0].id === 'abc123abc123' && m2.error === 'no_es_tuya' && (mkv.ocultos || []).includes('abc123abc123'),
       'lo demás del staff: contesta «¿quién es?» sólo de sus eventos (el asistente no), dice quién es un nombre, elige un fondo aprobado, anuncia un evento y oculta una publicación SUYA (que viaja en muro:no)',
         JSON.stringify([q1.error, q2.error, q3.error, q4.error, n1.error, v1.error, v2.error, ag1.error, ag2.error, m1.error, m2.error, mkv]).slice(0, 500));
+      // 🏟️ LA QUE DLX NO VE Y EL STAFF SÍ (punto 29 de la auditoría de los lectores, 19/11/2026): «ALTER 🇨🇱» (#414, FFA,
+      // 06/10) tiene una sola cuenta con ese nombre, y no está en FFA. El ciclo la publica con `staff`
+      // (`decidir.solo_staff()`); el Dashboard de Dlx no la muestra y el panel «¿quién es?» del staff de FFA sí
+      o.decidirEstados({ preguntas: [
+        { id: 'q5', tipo: 'Nombre desconocido', libre: true, staff: true, sec: 'FFA 1V1 · FFA · 06/10 · #414', que: '¿Quién es «ALTER 🇨🇱»?', opciones: ['Es alguien nuevo'] },
+        { id: 'q6', tipo: 'Nombre desconocido', libre: true, staff: 'sí', sec: 'FFA 1V1 · FFA · 06/10 · #414', que: '¿Quién es «Oni 🇦🇷»?', opciones: [] }] });
+      const pq = (o.leer('decidir_preguntas') || {}).preguntas || [];
+      const dq = o.decidirDueno().preguntas.map((p) => p.id);
+      const q5 = await st('400000000000000001', 'quien', 'ver');
+      const q6 = await st('400000000000000001', 'quien', 'contestar', { id: 'q5', r: 'Es Ana' });
+      ok(pq.length === 2 && pq[0].staff === true && pq[1].staff === false && dq.join() === 'q6' && q5.preguntas.map((p) => p.id).join() === 'q5,q6'
+        && q6.ok && q6.respuestas.q5.r === 'Es Ana' && o.decidirCiclo().respuestas.q5.r === 'Es Ana',
+      'la «¿quién es?» del staff: el objeto la guarda con su marca (sólo con `true`), el Dashboard de Dlx no la muestra, el panel del staff de FFA sí, y lo que contesta le llega al ciclo',
+        JSON.stringify([pq.map((p) => p.staff), dq, q5.error, q6.error]));
       // 🌙 las horas sin bot y 🧪 probar el canal (16/11/2026)
       o._cfgT = new Map();
       const hs1 = await aj('400000000000000001', 'silencio', { desde: '01:00', hasta: '09:00' });

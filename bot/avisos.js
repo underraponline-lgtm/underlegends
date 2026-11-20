@@ -17831,7 +17831,11 @@ export class Avisos {
        efectos: Object.fromEntries(Object.entries((p.efectos && typeof p.efectos === 'object' && !Array.isArray(p.efectos)) ? p.efectos : {})
          .slice(0, 14).filter(([, xs]) => Array.isArray(xs)).map(([k, xs]) => [String(k).slice(0, 80),
            xs.slice(0, 12).filter((y) => Array.isArray(y)).map((y) => [String(y[0] || '').slice(0, 40), Math.max(0, Math.min(100000, Number(y[1]) || 0))])])),
-       igual: p.igual === true, vence: Number(p.vence) > 0 ? Number(p.vence) : 0, sug: String(p.sug || '').slice(0, 120) }));
+       igual: p.igual === true, vence: Number(p.vence) > 0 ? Number(p.vence) : 0, sug: String(p.sug || '').slice(0, 120),
+       // 🏟️ la que Dlx no ve y el staff de su servidor sí (`decidir.solo_staff()`, punto 29 de la auditoría, 19/11/2026): su
+       // única cuenta no está en ese servidor. Queda en esta lista —el panel «¿quién es?» la lee y la contesta por
+       // `duenoDecidir()`— y `decidirDueno()` la saca. ⚠️ Sin esto el objeto se la comía, como pasó con el grupo
+       staff: p.staff === true }));
     this.guardar('decidir_preguntas', { t: Date.now(), preguntas: ps });
     // 🔎 la Lista entera para el buscador de «Es alguien de la Lista» (11/11/2026): `[nombre con bandera, país]`. Se
     // reemplaza sólo si cambió (`h`): son ~1.100 nombres y casi nunca se mueven
@@ -17891,11 +17895,13 @@ export class Avisos {
     return { ok: true, decidir: this.decidirDueno() };
   }
 
-  /** ✅ Decidir para el Dashboard: las preguntas, cuándo las publicó el ciclo y lo ya contestado. */
+  /** ✅ Decidir para el Dashboard: las preguntas, cuándo las publicó el ciclo y lo ya contestado. 🏟️ Sin las que son sólo
+   * del staff de su servidor (`staff`, `decidir.solo_staff()`): ALTER (#414, FFA) tiene una sola cuenta con ese nombre y
+   * no está en FFA, así que Dlx no tiene a quién elegir; el staff de FFA, que armó la llave, sí (`socioStaff()`). */
   decidirDueno() {
     const x = this.leer('decidir_preguntas') || {};
     const c = this.decidirCiclo();
-    return { t: x.t || null, preguntas: x.preguntas || [], respuestas: c.respuestas,
+    return { t: x.t || null, preguntas: (x.preguntas || []).filter((p) => !(p && p.staff)), respuestas: c.respuestas,
       solas: (this.leer('decidir_solas') || {}).solas || [], deshacer: c.deshacer,
       lista: (this.leer('decidir_lista') || {}).lista || [] };
   }
@@ -21208,6 +21214,8 @@ export class Avisos {
    * 🛡️ MÁS COSAS DEL STAFF DE CADA SERVIDOR (Dlx, 16/11/2026: «me gustan todas las ideas»). `que`:
    * · `quien`: las «¿Quién es X?» de ✅ Decidir de SUS eventos, y contestarlas (moderador para arriba) por el mismo
    *   camino que el Dashboard (`duenoDecidir()`), con la nota de quién fue. Lo aplica el ciclo (`sheet/decidir.py`).
+   *   🏟️ También las que Dlx ya no ve (`staff`, 19/11/2026): su única cuenta no está en ese servidor, y quién era lo sabe
+   *   el staff que armó la llave (`decidir.solo_staff()`).
    * · `nombres`: sus inscripciones de los últimos 3 días y «este nombre es tal persona» en SU servidor (moderador para
    *   arriba): el AKA de ese servidor, lo aplica el ciclo (`bot/reportes.py`, `nombres_socios()`).
    * · `vs`: el fondo del VS de su servidor, uno de los aprobados (`vs:<sv>` o `ev:<sv>`, del repo; admin para arriba).
