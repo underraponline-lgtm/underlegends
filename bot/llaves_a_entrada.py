@@ -87,23 +87,17 @@ MIN_PLANTEL = 4
 IGUAL = 0.6
 
 
-def no_suman(hallazgos, fuera=None, solo_temp=None):
-    """🤝 `(los que suman, los que no)`: las llaves de un servidor que no suma al ranking (Tier 2 y 3, o `suma` apagado
-    en el Dashboard: `tiers.guilds_sin('suma')`) se leen y se siguen en vivo, pero NO entran a `Entrada` (Dlx,
-    20/10/2026: «tier 2 y 3 no cuentan para el ranking»). Es la única puerta: lo que no pasa por acá no llega al ranking.
-    Sin poder leer los niveles, no entra ninguna de las que ya se sabía que no suman: la lista de antes."""
+def _puerta(fuera=None, solo_temp=None):
+    """🤝 Lo que mira la puerta de `no_suman()`: `(fuera, solo_temp, minimo, desde)`. `fuera` son los guilds que no suman
+    (`suma` apagado), `solo_temp` los que suman sólo a la Temporada (sin `competitivo`) y `minimo` la gente que éstos
+    piden. Vive aparte porque `para_ver()` tiene que decir POR QUÉ no sumó una llave, y eso lo dice esta misma puerta,
+    no una copia de la regla (punto 35 de la auditoría de los lectores, 19/11/2026)."""
     if fuera is None:
         try:
             import tiers as _TI
             fuera = _TI.guilds_sin('suma')
         except Exception:                                # noqa: BLE001
             fuera = set()
-    si, no = [], []
-    for h in hallazgos:
-        (no if str(h.get('guild') or '') in fuera else si).append(h)
-    # 🏆 LOS QUE SUMAN SÓLO A LA TEMPORADA (T2 y T3 desde el 26/10/2026, `tiers.PRESET`) PIDEN 8 PARTICIPANTES: un evento
-    # chico no entra. Se cuenta por EVENTO y no por mensaje —una llave se postea por rondas, y la de la final sola son
-    # dos nombres—: las llaves del servidor se agrupan como el resto (`agrupar()`) y cuenta el plantel del grupo
     if solo_temp is None:
         try:
             import tiers as _TI
@@ -112,6 +106,21 @@ def no_suman(hallazgos, fuera=None, solo_temp=None):
             solo_temp, minimo, desde = set(), 8, ''
     else:
         minimo, desde = 8, ''
+    return fuera, solo_temp, minimo, desde
+
+
+def no_suman(hallazgos, fuera=None, solo_temp=None):
+    """🤝 `(los que suman, los que no)`: las llaves de un servidor que no suma al ranking (Tier 2 y 3, o `suma` apagado
+    en el Dashboard: `tiers.guilds_sin('suma')`) se leen y se siguen en vivo, pero NO entran a `Entrada` (Dlx,
+    20/10/2026: «tier 2 y 3 no cuentan para el ranking»). Es la única puerta: lo que no pasa por acá no llega al ranking.
+    Sin poder leer los niveles, no entra ninguna de las que ya se sabía que no suman: la lista de antes."""
+    fuera, solo_temp, minimo, desde = _puerta(fuera, solo_temp)
+    si, no = [], []
+    for h in hallazgos:
+        (no if str(h.get('guild') or '') in fuera else si).append(h)
+    # 🏆 LOS QUE SUMAN SÓLO A LA TEMPORADA (T2 y T3 desde el 26/10/2026, `tiers.PRESET`) PIDEN 8 PARTICIPANTES: un evento
+    # chico no entra. Se cuenta por EVENTO y no por mensaje —una llave se postea por rondas, y la de la final sola son
+    # dos nombres—: las llaves del servidor se agrupan como el resto (`agrupar()`) y cuenta el plantel del grupo
     # (y un corte propio de fecha si `tiers.SOLO_TEMPORADA_DESDE` lo tiene; hoy no: cuentan desde el arranque de la T1)
     chicas = {id(h) for h in si if str(h.get('guild') or '') in solo_temp and str(h.get('cuando') or '') < desde}
     for g in set(str(h.get('guild') or '') for h in si) & set(solo_temp):
@@ -130,7 +139,7 @@ SIN_SUMAR = os.path.join(BASE, 'datos', 'llaves_sin_sumar.json')
 BASE_N = 10 ** 8
 
 
-def para_ver(sin_sumar, aplicar=False):
+def para_ver(sin_sumar, aplicar=False, fuera=None, solo_temp=None):
     """👀 Las llaves de los servidores que no suman, armadas como las de `datos/llaves_t1.json` pero en
     `datos/llaves_sin_sumar.json`, que lee SÓLO la página (`subir_web.py`: el calendario y «Ver llave»).
 
@@ -139,9 +148,17 @@ def para_ver(sin_sumar, aplicar=False):
     Wanted, las insignias, los multiplicadores y los MES AWARDS. El motor sólo arma la tabla —quién llegó a dónde— y los
     puntos van en 0, así ni la página dice que alguien sumó.
 
+    Cada registro lleva además su gente y, si no sumó por eso, el mínimo que no alcanzó (`con_personas()`).
+
     Lo de cada corrida reemplaza a lo anterior, salvo las que Discord ya no muestra: ésas se quedan."""
     import motor
     import llaves_web as LW
+    fuera, solo_temp, minimo, _desde = _puerta(fuera, solo_temp)
+
+    def _pide(guild):
+        # 👥 lo que la puerta pide a ese servidor: el mínimo si suma sólo a la Temporada, nada si no suma o suma entero
+        g = str(guild or '')
+        return minimo if g in solo_temp and g not in fuera else 0
     mods = {'walkin': {0: 0.0, 1: 0.0, 2: 0.0, 3: 0.0}, 'revivido': 0.0, 'invitado': 0.0}
     try:
         # la copia de `Config` alcanza: los puntos van en 0, la tabla sólo dice quién llegó a dónde
@@ -198,6 +215,9 @@ def para_ver(sin_sumar, aplicar=False):
         # `vidas_sin_terminar()`. Y sus avisos `VIDAS:` del motor se dicen acá: en el camino que suma van a Pendientes, y
         # en éste se perdían (lo que no suma no le pregunta nada a Dlx: «No cuenta para nada»)
         r, sin_t = vidas_sin_terminar(r)
+        # 👥 LA GENTE QUE CONTÓ LA PUERTA, no el formato (punto 35): el plantel del grupo, que es lo que mide `no_suman()`.
+        # ⚠️ Un 5 vidas de #veredictos no trae texto y su plantel da 0: ahí, la gente de sus batallas (`personas_de()`)
+        r = con_personas(r, len(g['plantel']) or None, _pide(h0.get('guild')))
         if any(h.get('vidas') for h in g['llaves']):
             # (una vez cada uno: «pelea después de perder» sale en cada batalla de más)
             avs = list(dict.fromkeys(a for a in ev.get('avisos') or () if str(a).startswith('VIDAS:')
@@ -219,6 +239,11 @@ def para_ver(sin_sumar, aplicar=False):
         if sin_t and r != regs[k]:
             print('   ❤️ %s (%s · %s): guardado con podio y sin terminar, %d en pie: el tablero, sin podio'
                   % (r.get('nombre'), r.get('sv'), r.get('fecha'), sin_t['en_pie']))
+        # 👥 y su gente, si se guardó antes de que la llevara (punto 35): contada en el registro —ya no hay plantel—, con
+        # el guild de su link. La que ya la tiene se queda con la suya: es la que contó la puerta ese día
+        if 'personas' not in r:
+            r = con_personas(r, None, _pide(_guild_de(r)))
+        if r != regs[k]:
             regs[k] = r
             nuevas += 1
     print('   👀 %d llave(s) de servidores que no suman, para verlas en la página (%d nueva(s) o cambiada(s))'
@@ -324,6 +349,58 @@ def vidas_sin_terminar(r):
     nueva = [[t[0], EN_PIE] + list(t[2:]) for t in en_pie] + [list(t) for t in fuera]
     return dict(r, tabla=nueva, sin_terminar=1), {'en_pie': len(en_pie), 'cayeron': len(fuera),
                                                   'sin_ganador': sin_g, 'vidas': N}
+
+
+def personas_de(r):
+    """👥 La gente distinta de un registro ya armado (`llaves_web.armar()`), normalizada: los lados de sus batallas —con
+    los equipos partidos: «Habraham 🇭🇳, Raizer» son dos—, la fase de una nave de funa y la tabla. Es lo que se puede
+    contar cuando ya no hay plantel: lo guardado que la corrida no vuelve a leer, y el 5 vidas de #veredictos, que no trae
+    texto (`con_personas()`)."""
+    out = set()
+    for R in (r or {}).get('rondas') or []:
+        for b in R.get('b') or []:
+            for x in (b[0] if b else None) or []:
+                for p in str(x or '').split(','):
+                    if E.norm(p):
+                        out.add(E.norm(p))
+    for f in list((r or {}).get('funa') or []) + list((r or {}).get('tabla') or []):
+        if f and E.norm(f[0]):
+            out.add(E.norm(f[0]))
+    return out
+
+
+def con_personas(r, personas=None, pide=0):
+    """👥 El registro de una llave que no suma con `personas` —la gente distinta— y `pide` —el mínimo que no alcanzó, si
+    es por eso que no sumó—. Sin `personas`, las cuenta en el registro (`personas_de()`).
+
+    🔴 «10 RAPEROS · NO SUMA» CON 7 (punto 35 de la auditoría de los lectores, 19/11/2026). La página ponía
+    `participantes`, que es el FORMATO: el que revive ocupa dos lugares y el equipo con un solo nombre cuenta por dos,
+    porque eso elige la escala (Dlx, 28/09/2026, por la COMPE DEL VACILE: *«en sí el formato es de 16»*). Pero la
+    puerta de un Tier 3 (`no_suman()`) cuenta GENTE —el plantel del evento— contra `tiers.MIN_SOLO_TEMPORADA`, y el
+    Dashboard le dice al socio que sus eventos de 8 o más suman. Así que DISOBEY (CEU, 25/09, msg 1553149282754760759)
+    decía «10 raperos · No suma al ranking» con 7 personas —LAST, Telmex y Krish juegan dos veces en cuartos—, y YYY891
+    (CEU, 24/09, msg 1552719256368578631) «9» con 7: 13 llaves que no suman mostraban 8 o más.
+    ⚠️ `participantes` NO SE TOCA: es la escala del motor (`motor.escala_de()`), la regla de Dlx del 28/09. Esto es un
+    campo aparte, sólo para la página: «7 raperos · No suma: pide 8».
+    ⚠️ `pide` sólo si de verdad no llegó: con la gente del mínimo para arriba no sumó por otra cosa (el servidor no
+    sumaba cuando se leyó, como la RAP SIN GROSERIAS 1 de FDS del 11/10, con 8), y la página no puede decir «pide 8».
+    Y nunca en un servidor que no suma entero (`suma` apagado): ahí dice «No suma al ranking», como antes."""
+    if personas is None:
+        personas = len(personas_de(r))
+    out = dict(r or {}, personas=int(personas))
+    out.pop('pide', None)
+    if pide and personas < pide:
+        out['pide'] = int(pide)
+    return out
+
+
+def _guild_de(r):
+    """El guild de un registro guardado, de su link de Discord (`https://discord.com/channels/<guild>/<canal>/<msg>`)."""
+    for l in (r or {}).get('links') or []:
+        m = re.search(r'/channels/(\d+)/', str(l))
+        if m:
+            return m.group(1)
+    return ''
 
 
 def nombre_por_anuncio(g, guardados=None, anuncios=None, tomados=None):
@@ -7502,19 +7579,32 @@ def _self_check():
             'msg_id': '1570949682635481330', 'cuando': '2026-11-13T23:53:11+00:00', 'texto': '', 'fecha': '13/11',
             'vidas': {'id': '1570949682635481330', 'n': 7, 'vidas': 5, 'ronda': '5 vidas', 'terminada': False,
                       'pub': 1794613991174, 'batallas': _bv}}
+    # 👥 (punto 35) y una llave común de un Tier 3, tal como se leyó: INICIO (CEU, 01/11, msg 1566557928419233924), dos
+    # triples en cuartos y la final sin jugar. La puerta contó 7 personas; el registro trae 6, porque los triples sin
+    # ganador no dan filas: tiene que quedar la de la puerta
+    _hini = {'servidor': 'Fms ceuta', 'guild': '1513624656538636459', 'canal_id': '1518202754294612028',
+             'msg_id': '1566557928419233924', 'cuando': '2026-11-01T21:01:55.374000+00:00', 'fecha': '01/11',
+             'autor': 'krishsss11111', 'autor_id': '1513620494199558295', 'menciones': {},
+             'texto': '# INICIO \nMARCOS VS ADRIANEX VS GEOKA \nLVEL VS KRISH VS SHADOW \n\nSEMI FINAL\n[Marcos] VS '
+                      '[Caliz] \n[Krish] VS [Geoka] \n\nFINAL\n[] VS []\n\nCAMPEON🏆\n\n\nSUB CAMPEON🥈 \n\nTERCER '
+                      'PUESTO🥉\n\nMVP🌟\n\n@everyone'}
+    # (los dos servidores suman sólo a la Temporada, como hoy: así no depende de `datos/niveles.json`)
+    _solo = {'1558611504046153750', '1513624656538636459'}
     # (y el 18/11 ya guardado con su campeón, que esta corrida no vuelve a leer: se queda, pero sin el podio)
+    _l18 = 'https://discord.com/channels/1558611504046153750/1564463626855645234/1572796666162057348'
     _ss = SIN_SUMAR
     with _tf.TemporaryDirectory() as _tmp:
         globals()['SIN_SUMAR'] = os.path.join(_tmp, 'llaves_sin_sumar.json')
         with io.open(SIN_SUMAR, 'w', encoding='utf-8') as f:
-            json.dump({'162057348': _r18}, f, ensure_ascii=False)
+            json.dump({'162057348': dict(_r18, links=[_l18])}, f, ensure_ascii=False)
         try:
-            _pv = para_ver([_h13])
+            _pv = para_ver([_h13, _hini], fuera=set(), solo_temp=_solo)
         except Exception as _e:                          # noqa: BLE001
             print('   🔴 para_ver() no armó el 5 vidas: %s' % str(_e)[:80])
             _pv = {}
         finally:
             globals()['SIN_SUMAR'] = _ss
+    _pini = _pv.pop('119233924', {})
     _pv0 = next((v for k, v in _pv.items() if k != '162057348'), {})
     _bs0 = ((_pv0.get('rondas') or [{}])[0].get('b') or [])
     ok = (len(_pv) == 2 and not _pod(_pv0) and _pv0.get('sin_terminar') == 1 and len(_bs0) == 23 and not _bs0[-1][1]
@@ -7526,6 +7616,60 @@ def _self_check():
     mal += not ok
     print('   %s … y el 18/11, guardado con Hedorah campeón y que esta corrida no vuelve a leer, queda sin el podio'
           % ('✅' if ok else '🔴'))
+
+    print('\n  👥 «N raperos» en lo que no suma: la gente, no el formato (punto 35)')
+    # DISOBEY (CEU, 25/09, msg 1553149282754760759), tal como está guardada: la página decía «10 raperos · No suma» y en
+    # la llave hay 7 —LAST, Telmex y Krish vuelven a jugar en un cuarto de cuatro—
+    _dis = {'n': 154760759, 'nombre': 'DISOBEY', 'sv': 'CEU', 'fecha': '25/09', 'escala': '8-15', 'participantes': 10,
+            'ns': 1, 'links': ['https://discord.com/channels/1513624656538636459/1518202754294612028/1553149282754760759'],
+            'rondas': [{'r': 'Cuartos', 'b': [[['TOXIKO', 'Krish'], 'TOXIKO', ''], [['Marcos', 'LAST'], 'Marcos', ''],
+                                              [['LAST', 'Telmex', 'Dominick', 'Krish'], 'LAST', 'triple (4 bandas)'],
+                                              [['Trot', 'Telmex'], 'Trot', '']]},
+                       {'r': 'Semifinales', 'b': [[['Trot', 'TOXIKO'], 'Trot', ''], [['LAST', 'Marcos'], 'LAST', '']]},
+                       {'r': 'Final', 'b': [[['Trot', 'LAST'], 'Trot', '']]}],
+            'tabla': [['Trot', 'Campeón', 0], ['LAST', 'Subcampeón', 0], ['Marcos', 'Semifinal', 0],
+                      ['TOXIKO', 'Semifinal', 0], ['Dominick', 'Cuartos', 0], ['Krish', 'Cuartos', 0],
+                      ['Telmex', 'Cuartos', 0]]}
+    _cdis = con_personas(_dis, None, 8)
+    # RAP SIN GROSERIAS 1 (FDS, 11/10, msg 1558965596106793002), guardada sin la final: 8 personas, que llegan al mínimo.
+    # No sumó porque FDS no sumaba cuando se leyó: decir «pide 8» con 8 sería mentir
+    _rsg = {'n': 106793002, 'sv': 'FDS', 'participantes': 8, 'ns': 1,
+            'rondas': [{'r': 'Cuartos', 'b': [[['Mato yt 🇵🇪🤡', 'Raizer'], 'Mato yt 🇵🇪🤡', ''], [['Artezzy', 'NXUZ'], 'Artezzy', ''],
+                                              [['Chop', 'Abraham 🇻🇪'], 'Chop', ''],
+                                              [['Vilca conchatumare🇵🇪', 'Leyenda'], 'Vilca conchatumare🇵🇪', '']]},
+                       {'r': 'Semifinales', 'b': [[['Mato yt 🇵🇪🤡', 'Artezzy'], 'Mato yt 🇵🇪🤡', ''],
+                                                  [['Chop', 'Vilca conchatumare🇵🇪'], 'Chop', '']]}],
+            'tabla': [['Artezzy', 'Semifinal', 0], ['Vilca conchatumare🇵🇪', 'Semifinal', 0], ['Abraham 🇻🇪', 'Cuartos', 0],
+                      ['Leyenda', 'Cuartos', 0], ['NXUZ', 'Cuartos', 0], ['Raizer', 'Cuartos', 0]]}
+    # 2v2 1 (FDS, 25/09): una semifinal de equipos guardada, «Habraham 🇭🇳, Raizer» son dos (y sin partir, la cuenta
+    # daba 4 igual: «habrahamraizer» y «cinexfilomato» en vez de los dos que pasaron. Por eso se mira quiénes)
+    _2v2 = {'rondas': [{'r': 'Semifinales', 'b': [[['Habraham 🇭🇳, Raizer', 'Cinexfilo, Mato 🇵🇪'], 'Habraham 🇭🇳, Raizer', '']]}],
+            'tabla': [['Cinexfilo', 'Semifinal', 0], ['Mato 🇵🇪', 'Semifinal', 0]]}
+    _p18 = _pv.get('162057348', {})
+    casos = [
+        ('DISOBEY (CEU 25/09): 7 raperos y «pide 8», no los 10 del formato',
+         _cdis.get('personas') == 7 and _cdis.get('pide') == 8),
+        ('… y `participantes` sigue en 10: es la escala del motor (Dlx, 28/09), no se toca',
+         _cdis.get('participantes') == 10 and _cdis.get('escala') == '8-15'),
+        ('RAP SIN GROSERIAS 1 (FDS 11/10): 8 raperos, sin «pide» aunque el servidor pida 8: llegó al mínimo',
+         con_personas(_rsg, None, 8).get('personas') == 8 and 'pide' not in con_personas(_rsg, None, 8)),
+        ('un servidor que no suma entero (sin mínimo) no dice «pide»: «No suma al ranking», como antes',
+         'pide' not in con_personas(_dis, None, 0) and con_personas(_dis, None, 0).get('personas') == 7),
+        ('los equipos se cuentan de a uno: la semifinal del 2v2 1 (FDS 25/09) son Habraham, Raizer, Cinexfilo y Mato',
+         personas_de(_2v2) == {'habraham', 'raizer', 'cinexfilo', 'mato'}),
+        ('dos veces da lo mismo, y un «pide» viejo se va si ya no corresponde',
+         con_personas(_cdis, 7, 8) == _cdis and 'pide' not in con_personas(_cdis, 7, 0)),
+        ('`para_ver()`, INICIO (CEU 01/11): los 7 que contó la puerta —el registro sólo trae 6— y «pide 8»',
+         _pini.get('personas') == 7 and _pini.get('pide') == 8 and len(personas_de(_pini)) == 6
+         and _pini.get('participantes') == 7),
+        ('`para_ver()`, el 5 vidas del 13/11 de #veredictos, que no trae texto: 7 raperos (no 0) y «pide 8»',
+         _pv0.get('personas') == 7 and _pv0.get('pide') == 8),
+        ('`para_ver()`, el 18/11 guardado antes, que no se vuelve a leer: 6 raperos y «pide 8», por el guild de su link',
+         _p18.get('personas') == 6 and _p18.get('pide') == 8 and _guild_de(_p18) == '1558611504046153750'),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
 
     print('\n  🏁 qué se le pregunta al organizador')
     import datetime as _dt

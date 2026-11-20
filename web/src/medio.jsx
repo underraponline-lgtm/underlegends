@@ -1,6 +1,6 @@
 // El medio del Inicio: Fechas, Lo último, Los que mandan y el panel de abajo. Traducido de docs/remake/reales.py
 // (fechas, noticias, raperos, panel, tus_eventos, tu_temporada, numeros).
-import { DIAS, hora, ksDe, limpio, minutosDelDia, num, resultado, siglaDe, srcLogo, utc } from './liga.js';
+import { DIAS, hora, ksDe, limpio, minutosDelDia, num, raperosDe, resultado, siglaDe, srcLogo, utc } from './liga.js';
 import { miReaccion, reaccionesDe, useAplausos } from './aplausos.js';
 import { PjDentro, autorDe, comentarAca, delHilo, pjDe, pjFondo, useComentarios } from './comentarios.jsx';
 import { Escudo, escudoDe } from './escudo.jsx';
@@ -105,7 +105,7 @@ export function Fechas({ liga }) {
   const porFecha = liga.llaves().slice().sort((a, b) => utc(liga.fechaLlave(b)) - utc(liga.fechaLlave(a)));
   porFecha.slice(0, Math.max(t.length > 4 ? 0 : 1, fila - t.length)).forEach((ll) => {
     const g = liga.campeon(ll);
-    t.push({ c: 'hecho', dia: liga.cuando(liga.fechaLlave(ll)).toUpperCase(), hora: 'TERMINÓ · ' + ll.participantes + ' raperos', sv: ll.sv,
+    t.push({ c: 'hecho', dia: liga.cuando(liga.fechaLlave(ll)).toUpperCase(), hora: 'TERMINÓ · ' + raperosDe(ll) + ' raperos', sv: ll.sv,
       ev: limpio(ll.nombre), det: g.length ? <>{g.length > 1 ? 'Campeones: ' : 'Campeón: '}<Algunos liga={liga} nombres={g} link={false} /></> : 'Sin campeón cargado', llave: ll.n });
   });
   if (!t.length) return null;
@@ -1006,7 +1006,7 @@ export function TusEventos({ liga, dc }) {
           {mios.map(([ll, res, pts]) => (
             <li key={ll.n}><button type="button" className="sin-boton te-b" onClick={() => accion.llave(ll.n)}>
               <img alt="" src={liga.logo(ll.sv)} />
-              <div><b>{limpio(ll.nombre)}</b><small>{siglaDe(ll.sv)} · {liga.cuando(liga.fechaLlave(ll))} · {ll.participantes} raperos</small></div>
+              <div><b>{limpio(ll.nombre)}</b><small>{siglaDe(ll.sv)} · {liga.cuando(liga.fechaLlave(ll))} · {raperosDe(ll)} raperos</small></div>
               <span className={'te-vos' + (res === 'Campeón' ? ' campeon' : '')}>{resultado(res, true)}<small>+{num(pts)} pts</small></span>
             </button></li>
           ))}

@@ -10,7 +10,7 @@
 // (`L.sin`); el Clásico, el 🎯 del Most Wanted, los puntos por puesto y «¿Algo está mal?». En la compu, el cuadro
 // entero con sus ramas (en espejo si entra), como antes.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { PAIS, capital, esSinTitulo, limpio, norm, normNombre, num } from './liga.js';
+import { PAIS, capital, esSinTitulo, limpio, norm, normNombre, num, raperosDe } from './liga.js';
 import { anotarMods, deshechaMods, useModsEstado } from './mods.js';
 import { Alguien, Algunos, Bandera, Cara, Compartir, Ico, Medalla, PUESTO_MEDALLA, enlace, silueta } from './piezas.jsx';
 import { SigueRivales } from './sugeridos.jsx';
@@ -1529,7 +1529,8 @@ function Numeros({ ctx, L, G, jur = null, vs = [] }) {
     t.push(['La figura', <><i className="lk-nu-star" aria-hidden="true">★</i>{N.v[N.mvp].toFixed(1)}</>, <>{nombreDe(ctx, N.mvp)}{', la nota más alta'}</>]);
   }
   if (N.bat) t.push(['El batacazo', <><i aria-hidden="true">🔥</i>{nombreDe(ctx, N.bat)}</>, 'ganó con 35 % de chance o menos']);
-  if (L.participantes) t.push(['Raperos', L.participantes, nIns ? nIns + ' se anotaron en el canal' : '']);
+  // 👥 en una que no suma, la gente y no el formato (`raperosDe()`, punto 35)
+  if (raperosDe(L)) t.push(['Raperos', raperosDe(L), nIns ? nIns + ' se anotaron en el canal' : '']);
   if (bats) t.push(['Batallas', bats, multi && bats > multi ? multi + ' de 3 a 5 MCs, ' + (bats - multi) + ' mano a mano' : multi ? 'todas de 3 a 5 MCs' : '']);
   if (js.length) {
     t.push(['El jurado', <>{js.length === 1 ? <CaraCtx ctx={ctx} m={js[0]} /> : null}{js.length === 1 ? nombreDe(ctx, js[0]) : js.length + ' jueces'}</>,
@@ -2417,9 +2418,12 @@ export function Llave({ liga, vivoL, n: n0, raiz, dc }) {
               <ul className="lk-datos">
                 {mod ? <li><b>{mod}</b></li> : null}
                 {rgo ? <li title={asc ? 'Puntos de ascenso en ' + (sv.nombre || L.sv) + ' (no en la Liga): ' + asc : undefined}>{rgo}{asc ? <small> · {asc}</small> : null}</li> : null}
-                {L.participantes ? <li><b>{L.participantes}</b> raperos</li> : null}
-                {/* 👀 la llave de un servidor que no suma (Tier 2 y 3): se ve, pero no cuenta (`llaves_a_entrada.para_ver()`) */}
-                {L.ns ? <li>No suma al ranking</li> : null}
+                {raperosDe(L) ? <li><b>{raperosDe(L)}</b> raperos</li> : null}
+                {/* 👀 la llave de un servidor que no suma (Tier 2 y 3): se ve, pero no cuenta (`llaves_a_entrada.para_ver()`).
+                    👥 Y si no sumó por la gente, cuánta pide (punto 35, 19/11/2026): «7 raperos · No suma: pide 8». DISOBEY
+                    (CEU 25/09) decía «10 raperos · No suma al ranking» con 7, y el panel del socio dice que con 8 suma */}
+                {L.ns ? <li title={L.pide ? 'Los eventos de su servidor suman a la Temporada desde ' + L.pide + ' raperos distintos' : undefined}>
+                  {L.pide ? 'No suma: pide ' + L.pide : 'No suma al ranking'}</li> : null}
                 {orgsL.length ? <li className="lk-orgs">{L.vivo && !L.terminada ? 'organiza' : 'organizó'}{orgYJ ? ' y juzgó' : ''}{' '}
                   {orgsL.map(({ n: on, f }, i) => [i ? ', ' : '', f
                     ? <a key={on} href={'#/r/' + encodeURIComponent(f.k)}><Cara liga={liga} k={f.k} nombre={f.n} cls="cara lk-oc" />{limpio(f.n)}</a>

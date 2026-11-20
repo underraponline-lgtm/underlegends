@@ -1,7 +1,7 @@
 // Lo de arriba del Inicio: la cabecera negra, las historias, el escenario (el carrusel de momentos), la Tira de
 // «Esta semana» y la barra IR A. Traducido de docs/remake/reales.py (cabecera, historias, momentos, hero, semana, ir_a).
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { MESES, capital, diaISO, hora, horaET, ksDe, limpio, mult, norm, num, recorte, resultado, siglaDe, srcLogo, utc } from './liga.js';
+import { MESES, capital, diaISO, hora, horaET, ksDe, limpio, mult, norm, num, raperosDe, recorte, resultado, siglaDe, srcLogo, utc } from './liga.js';
 import { Escudo, escudoDe } from './escudo.jsx';
 import { Alguien, Algunos, Anotados, Cara, Carta, Chevron, Compartir, Ico, Poster, aDiscord, accion, diaET, enlace, nombrePais, silueta, subirSiEsta, useCampana } from './piezas.jsx';
 import { Miniatura, abrirVideo } from './video.jsx';
@@ -2433,7 +2433,7 @@ function titularCampeon(liga, ll, misma, f, g0) {
         sello: semana + ' en 7 días', hora: semana + ' títulos' }]);
     }
     if (Number(f.oro) === 1 && n === 1) {
-      op.push([80, { peso: 76, tit: 'Primera corona para ' + nombre, sub: 'Ganó ' + limpio(ll.nombre) + ' (' + ll.participantes + ' raperos): es su primer campeonato en la Liga.',
+      op.push([80, { peso: 76, tit: 'Primera corona para ' + nombre, sub: 'Ganó ' + limpio(ll.nombre) + ' (' + raperosDe(ll) + ' raperos): es su primer campeonato en la Liga.',
         sello: 'Primer título', hora: 'Primer título' }]);
     }
     // la final: ¿a quién le ganó?
@@ -2449,8 +2449,8 @@ function titularCampeon(liga, ll, misma, f, g0) {
     }
   }
   // sólo con UN campeón con su fila: con un equipo salía «<el primero del equipo> se impuso…» (revisión del 16/11)
-  if (ll.participantes >= 30 && n === 1 && f && nombre) {
-    op.push([60, { peso: 72, tit: nombre + ' se impuso entre ' + ll.participantes, sub: 'La llave más grande de la noche: ' + limpio(ll.nombre) + ', ' + siglaDe(ll.sv) + '.', hora: ll.participantes + ' raperos' }]);
+  if (raperosDe(ll) >= 30 && n === 1 && f && nombre) {
+    op.push([60, { peso: 72, tit: nombre + ' se impuso entre ' + raperosDe(ll), sub: 'La llave más grande de la noche: ' + limpio(ll.nombre) + ', ' + siglaDe(ll.sv) + '.', hora: raperosDe(ll) + ' raperos' }]);
   }
   op.sort((a, b) => b[0] - a[0]);
   return op.length ? op[0][1] : { tit: limpio(ll.nombre) };
@@ -2517,7 +2517,7 @@ function Camino({ liga, ll, nombre, k }) {
   if (!ps.length) return null;
   return (
     <div className="es-camino">
-      <div className="es-camino-h"><b>{limpio(ll.nombre)}</b><small>{ll.participantes} raperos</small></div>
+      <div className="es-camino-h"><b>{limpio(ll.nombre)}</b><small>{raperosDe(ll)} raperos</small></div>
       {ps.map((p, i) => {
         const fin = i === ps.length - 1 && p.gano;
         return (
@@ -2564,7 +2564,7 @@ function momentosTuyos(liga) {
       tipo: 'tuevento', et: 'Tu evento', sv: ll.sv, hora: liga.cuando(liga.fechaLlave(ll)), peso: 75,
       txt: <><div className="hero-t"><span className="tag tg-seguis">TU ÚLTIMO EVENTO · {liga.cuando(liga.fechaLlave(ll)).toUpperCase()}</span></div>
         <Tit c="hero-ev">{resultado(res)}</Tit>
-        <p className="hero-p">{limpio(ll.nombre)} · {siglaDe(ll.sv)} · {ll.participantes} raperos.</p>
+        <p className="hero-p">{limpio(ll.nombre)} · {siglaDe(ll.sv)} · {raperosDe(ll)} raperos.</p>
         <Camino liga={liga} ll={ll} nombre={yo.n} k={yo.k} />
         <div className="hero-acc"><button type="button" className="btn verde" onClick={() => accion.llave(ll.n)}>Ver la llave</button>
           {carta ? <Compartir cls="btn borde" url={carta} texto="Mi carta de la Liga Global" etiqueta="Compartir mi carta" /> : null}</div></>,
@@ -2781,8 +2781,8 @@ function momentos(liga, vivoL, ctx = {}) {
       tipo: 'llave', et: cu.charAt(0).toUpperCase() + cu.slice(1), sv: ll.sv, lay: 'A', peso: T.peso || 70,
       hora: T.hora || (varias ? 'Campeón ×' + misma.length : g0 ? 'Campeón: ' + g0 : ''),
       txt: <><div className="hero-t"><span className="tag tg-llave">{cu.toUpperCase()} · {siglaDe(ll.sv)}</span></div><Tit c={largo(tit)}>{juntos(tit)}</Tit>
-        <p className="hero-p">{T.sub || (varias ? misma.map((x) => limpio(x.nombre) + ' (' + x.participantes + ' raperos)').join(' y ') + '. Nadie le ganó en toda la noche.'
-          : <>{siglaDe(ll.sv) + ' · ' + ll.participantes + ' raperos. ' + (gana.length > 1 ? 'Campeones: ' : 'Campeón: ')}<Algunos liga={liga} nombres={gana} cara={false} />.</>)}</p>
+        <p className="hero-p">{T.sub || (varias ? misma.map((x) => limpio(x.nombre) + ' (' + raperosDe(x) + ' raperos)').join(' y ') + '. Nadie le ganó en toda la noche.'
+          : <>{siglaDe(ll.sv) + ' · ' + raperosDe(ll) + ' raperos. ' + (gana.length > 1 ? 'Campeones: ' : 'Campeón: ')}<Algunos liga={liga} nombres={gana} cara={false} />.</>)}</p>
         {f ? <div className="es-datos">{f.pos ? <span>#{f.pos} <b>Temporada</b></span> : null}{f.rg ? <span>Rango <b style={{ color: f.rgc || undefined }}>{f.rg}</b></span> : null}{f.ovr ? <span>OVR <b>{f.ovr}</b></span> : null}</div> : null}
         <div className="hero-acc">{k ? <button type="button" className="btn verde" onClick={() => accion.carta(k, 'temporada')}>Ver su carta</button> : null}
           <button type="button" className={'btn ' + (k ? 'borde' : 'verde')} onClick={() => accion.llave(ll.n)}>{varias ? 'Ver la llave' : 'Ver la llave entera'}</button>

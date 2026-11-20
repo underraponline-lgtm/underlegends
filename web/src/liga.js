@@ -95,6 +95,11 @@ export function nombreEv(ev, ll) {
   const s = limpio(ev);
   return !s || esSinTitulo(s) || esExplicito(ev) ? (ll ? 'la llave #' + ll : 'un evento') : s;
 }
+// 👥 «N RAPEROS» DE UNA LLAVE (punto 35 de la auditoría de los lectores, 19/11/2026): la gente, en las que no suman. Su
+// `participantes` es el FORMATO —el que revive cuenta dos veces, porque eso elige la escala (Dlx, 28/09/2026)— y la puerta
+// de un Tier 3 cuenta gente: DISOBEY (CEU 25/09) decía «10 raperos · No suma» con 7. `personas` lo pone
+// `llaves_a_entrada.para_ver()`; las que suman siguen con `participantes`, que no se toca
+export const raperosDe = (ll) => (ll && ll.ns && ll.personas != null ? Number(ll.personas) || 0 : Number((ll || {}).participantes) || 0);
 export const num = (n) => String(Math.trunc(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 export const mult = (x) => '×' + String(x || 1).replace('.', ',');
 // 🕐 una hora del este (0–23) en 12 h: «11 PM»
