@@ -4356,7 +4356,7 @@ def nombre_de_la_cargada(g, nom, inferido, sv, fec, nombres_nuevos, cargadas=Non
         cl.get('n'), viejo, nom)
 
 
-def de_veredicto_cargado(d_grupo, cargada, k=None):
+def de_veredicto_cargado(d_grupo, cargada, k=None, vigente=None):
     """⚖️ `[(duda, ganador)]`: las batallas sin ganador de esta lectura que el EVENTO CARGADO ya tiene ganadas por
     #veredictos. `ganador` es el lado de la duda, como lo escribe esta lectura. Pura con `k` (`_clave_rapero()`).
 
@@ -4371,7 +4371,14 @@ def de_veredicto_cargado(d_grupo, cargada, k=None):
 
     ⚠️ SÓLO LO QUE DECIDIÓ #VEREDICTOS. Otra batalla ganada en el evento cargado y sin ganador en la lectura es otra
     cosa —una copia de la llave con los nombres crudos, la R4 de ✅ Decidir—. Y sólo si los lados son los mismos, uno a
-    uno, por cómo los cuenta el ranking («RICARD» es Richard): si no se sabe cuál es el ganador, no vuelve."""
+    uno, por cómo los cuenta el ranking («RICARD» es Richard): si no se sabe cuál es el ganador, no vuelve.
+
+    🔴 Y SÓLO SI DE VERDAD VENCIÓ (revisión del frente, 20/11/2026). `escuchar.ganador_por_veredicto()` devuelve `None`
+    también a propósito: cuando hay dos veredictos de la misma pareja con ganadores distintos —una revancha, una
+    corrección—. Si el segundo llega después de cargado el evento, esto volvía a poner sin avisar el primer ganador en vez
+    de preguntarle a Dlx. Hoy no pasa, pero en la memoria de veredictos hay cuatro parejas así en LKR (snx/player,
+    caliz/player, last/caliz y caliz/hedorah). `vigente(lados)` dice si queda algún veredicto de esa pareja en la memoria
+    (`veredicto_vigente()`): entonces la duda es de verdad, y se queda."""
     k = k or _clave_rapero()
     try:
         import decidir as DEC
@@ -4386,6 +4393,8 @@ def de_veredicto_cargado(d_grupo, cargada, k=None):
         q = [k(x) for x in d[4]]
         if '' in q or len(set(q)) != len(q):
             continue
+        if vigente is not None and vigente(list(d[4])):
+            continue
         for R in (cargada or {}).get('rondas') or []:
             if rc(R.get('r')) != rc(d[1]):
                 continue
@@ -4397,6 +4406,46 @@ def de_veredicto_cargado(d_grupo, cargada, k=None):
                 if len(gan) == 1 and not any(o is d for o, _g in out):
                     out.append((d, gan[0]))
     return out
+
+
+def veredicto_vigente(lados, llaves, batallas=None, quien=None):
+    """¿Queda en la memoria de #veredictos (`escuchar._VER_BATALLAS`, o `batallas`) algún veredicto de la pareja `lados`
+    para alguna de las `llaves` (sus hallazgos: el mismo servidor y a menos de `escuchar.VER_VENTANA_H`)? Es lo que separa
+    un veredicto que VENCIÓ de uno AMBIGUO: los dos hacen que `ganador_por_veredicto()` diga `None`. Ver
+    `de_veredicto_cargado()`. Por cada veredicto suelto, con la misma comparación que usa el lector (`quien`, el suyo)."""
+    if len(lados or ()) != 2:
+        return False
+    bats = E._VER_BATALLAS[0] if batallas is None else batallas
+    for v in bats or ():
+        for h in llaves or ():
+            if E.ganador_por_veredicto(list(lados), h.get('guild'), h.get('cuando'), quien=quien, batallas=[v]):
+                return True
+    return False
+
+
+def sumar_veredicto_vencido(limpias, d_grupo, cargada, base, nom, sv, fec, n_plantel, k=None, vigente=None):
+    """⚖️ `(filas nuevas, d_grupo que queda, [(duda, ganador)])`: lo que decidió #veredictos y ya venció, del evento
+    cargado (`de_veredicto_cargado()`), como lo suma `main()`. Pura: `main()` le pasa el evento cargado
+    (`cargada_de()`), `k` (`_clave_rapero()`) y `vigente` (`veredicto_vigente()` con los hallazgos del grupo), y después
+    corrige los nombres de las filas nuevas (`otro_en_servidor()`, `otro_en_evento()`, `por_bandera()`).
+
+    🔴 VIVÍA SUELTO EN `main()` Y NINGÚN CASO LO MIRABA (revisión del frente, 20/11/2026): con `if False and` puesto
+    adelante, `llaves_a_entrada.py --auto` y `llaves_casos.py --auto` seguían en verde. Probado con el #597."""
+    if not (d_grupo and limpias and cargada):
+        return [], list(d_grupo or ()), []
+    rv = de_veredicto_cargado(d_grupo, cargada, k, vigente=vigente)
+    nuevas = []
+    for d, gan in rv:
+        for otro in [x for x in d[4] if x != gan]:
+            nuevas.append({
+                'evento': base.get('evento') or nom, 'servidor': base.get('servidor') or sv,
+                'fecha': base.get('fecha') or fec, 'participantes': base.get('participantes') or n_plantel,
+                'ronda': d[1].lower(), 'ladoA': gan, 'ladoB': otro, 'ganador': gan,
+                # ⚠️ LA MISMA NOTA QUE CUANDO EL VEREDICTO ESTABA (`filas_de()`, que sólo lo usa con dos lados): la carga
+                # sale igual, y la corrida siguiente lo vuelve a encontrar en el evento cargado
+                'notas': 'ganador según #veredictos'})
+    usadas = {id(d) for d, _g in rv}
+    return nuevas, [d for d in d_grupo if id(d) not in usadas], rv
 
 
 def _cargadas():
@@ -5926,6 +5975,27 @@ def _self_check():
         ('ni si los lados no son los mismos', de_veredicto_cargado(
             [_fin[:4] + (['RICARD', 'MOSQUI'],)], _c597, _k597) == []),
     ]
+    # ⚖️ lo que suma `main()` (revisión del frente, 20/11/2026): la final vuelve como fila, con la misma nota, y la duda
+    # sale de las que se preguntan. Con un veredicto de esa pareja todavía en la memoria, en cambio, no: es una revancha
+    # o una corrección (`ganador_por_veredicto()` da `None` a propósito), y se le pregunta a Dlx
+    _b597 = {'evento': 'RED BULL COLOMBIA', 'servidor': 'LKR', 'fecha': '09/11', 'participantes': 16}
+    _nv, _dq, _rv1 = sumar_veredicto_vencido([_b597], [_cua, _fin], _c597, _b597, 'RED BULL COLOMBIA', 'LKR', '09/11',
+                                             16, _k597)
+    _h597 = [{'guild': '1558611504046153750', 'cuando': '2026-11-10T02:00:00+00:00'}]
+    _vv = [{'g': '1558611504046153750', 'a': 'RICARD', 'b': 'VANDU', 'ganador': 'VANDU',
+            'pub': int(datetime.datetime(2026, 11, 10, 3, 0, tzinfo=datetime.timezone.utc).timestamp() * 1000)}]
+    _nv2, _dq2, _rv2 = sumar_veredicto_vencido([_b597], [_cua, _fin], _c597, _b597, 'RED BULL COLOMBIA', 'LKR', '09/11',
+                                               16, _k597, vigente=lambda lados: veredicto_vigente(lados, _h597, _vv))
+    casos += [
+        ('el #597 en `main()`: la final vuelve como una fila RICARD gana a VANDU con «ganador según #veredictos», y en '
+         'las dudas queda sólo la de cuartos',
+         [(f['ronda'], f['ladoA'], f['ladoB'], f['ganador'], f['notas']) for f in _nv]
+         == [('final', 'RICARD', 'VANDU', 'RICARD', 'ganador según #veredictos')] and _dq == [_cua]),
+        ('pero con un veredicto de esa pareja todavía en la memoria (otro ganador: una revancha), no vuelve nada: la duda '
+         'se queda para Dlx', _nv2 == [] and _rv2 == [] and _dq2 == [_cua, _fin]
+         and veredicto_vigente(['RICARD', 'VANDU'], _h597, _vv) and not veredicto_vigente(['RICARD', 'VANDU'], _h597, [])
+         and not veredicto_vigente(['RICARD', 'VANDU'], [{'guild': '1', 'cuando': _h597[0]['cuando']}], _vv)),
+    ]
     for que, ok in casos:
         mal += not ok
         print('   %s %s' % ('✅' if ok else '🔴', que))
@@ -6634,25 +6704,17 @@ def main():
         d_grupo = quedan
         # ⚖️ Y LO QUE DECIDIÓ #VEREDICTOS Y YA VENCIÓ, del evento cargado (19/11/2026): ver `de_veredicto_cargado()`. Sin
         # esto el #597 —cargado, con campeón— pasaba a «sin campeón» a los 7 días del veredicto de su final
+        # ⚠️ y sólo lo que de verdad venció: con un veredicto de esa pareja todavía en la memoria, la duda es una revancha
+        # o una corrección, y se le pregunta a Dlx (`veredicto_vigente()`)
         _rv = []
         if ligas and d_grupo and limpias:
             _cv = cargada_de(g, nom, ligas[0], fec)
-            _rv = de_veredicto_cargado(d_grupo, _cv) if _cv else []
-            for d, gan in _rv:
-                for otro in [x for x in d[4] if x != gan]:
-                    limpias.append({
-                        'evento': base.get('evento') or nom, 'servidor': base.get('servidor') or ligas[0],
-                        'fecha': base.get('fecha') or fec,
-                        'participantes': base.get('participantes') or len(g['plantel']),
-                        'ronda': d[1].lower(), 'ladoA': gan, 'ladoB': otro, 'ganador': gan,
-                        # ⚠️ LA MISMA NOTA QUE CUANDO EL VEREDICTO ESTABA (`filas_de()`, que sólo lo usa con dos
-                        # lados): la carga sale igual, y la corrida siguiente lo vuelve a encontrar en el evento cargado
-                        'notas': 'ganador según #veredictos'})
+            _nv, d_grupo, _rv = sumar_veredicto_vencido(
+                limpias, d_grupo, _cv, base, nom, ligas[0], fec, len(g['plantel']),
+                vigente=lambda lados, _ll=g.get('llaves') or []: veredicto_vigente(lados, _ll, quien=_quien))
             if _rv:
-                _usadas = {id(d) for d, _g in _rv}
-                d_grupo = [d for d in d_grupo if id(d) not in _usadas]
+                limpias = por_bandera(otro_en_evento(otro_en_servidor(limpias + _nv, ligas[0])))
                 de_veredicto_viejo.append((nom, ligas[0], fec, len(_rv), _cv.get('n')))
-                limpias = por_bandera(otro_en_evento(otro_en_servidor(limpias, ligas[0])))
         # y las filas que sumó ✅ Decidir, con los nombres que en ESE servidor son otra persona (`otro_en_servidor()` ya
         # corrió sobre las leídas; aplicarlo otra vez no cambia lo que ya estaba): «Yo mc» en FFA es Cronox (07/10/2026)
         if decididas and ligas:
