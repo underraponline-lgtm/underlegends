@@ -4052,14 +4052,16 @@ def podio_de_grupo(g, filas, norm_nombre):
 #   · la mención que el lector hizo pasar a la ronda siguiente con un nombre
 #     (`<@1273…>` en octavos, «SHULIOT🇦🇷» en cuartos): ese nombre es esa cuenta;
 #   · el nombre que crece de una ronda a otra (`escuchar._crecio()`): PARIA en
-#     octavos, «PARIA SIN REMEDIO» en cuartos, con el mismo compañero.
+#     octavos, «PARIA SIN REMEDIO» en cuartos, con el mismo compañero;
+#   · y el que pasó de ronda por parecido (19/11/2026): «BTRX» en semis,
+#     «botrax» en la final. Una pista, no una prueba: ver `decidir._parecio_de()`.
 #
 # Va a `IDENTIDAD`, por evento, y lo usa ✅ Decidir (`decidir._cuenta_de()` y
 # `decidir.por_discord()`), igual que el podio. Medido el 01/10/2026: de las 39
 # preguntas «¿quién es?» abiertas, SHULIOT tenía su cuenta en la propia llave.
 #
 #: `{'<evento normalizado>|<sv>|<dd/mm>': {'menciones': {nombre normalizado: id},
-#:   'crece': [[antes, después], …]}}`
+#:   'crece': [[antes, después], …], 'parecido': [[antes, después], …]}}`
 IDENTIDAD = os.path.join(BASE, 'datos', 'identidad_llaves.json')
 #: lo que en un renglón del podio es una etiqueta y no un nombre
 _ETIQUETA = re.compile(
@@ -4101,10 +4103,14 @@ def menciones_con_nombre(texto):
 
 
 def identidad_de_grupo(g):
-    """`{'menciones': {nombre normalizado: id}, 'crece': [[antes, después]]}` de las
+    """`{'menciones': {nombre normalizado: id}, 'crece': [[antes, después]], 'parecido': [[antes, después]]}` de las
     llaves de un grupo: lo que dicen sus renglones y lo que `resolver()` aprendió
-    (`_cambios`, que deja `filas_de()` en cada llave). `{}` si no dice nada."""
-    menc, crece = {}, []
+    (`_cambios`, que deja `filas_de()` en cada llave). `{}` si no dice nada.
+
+    🔑 `parecido` (19/11/2026): el que pasó de ronda porque el nombre de la ronda siguiente se le parece —«BTRX» en
+    semis, «botrax» en la final de SIX SEVEN STYLE (DDS, 27/10)—. Es una pista y no una prueba: ✅ Decidir lo une sólo
+    con las trabas de `decidir._parecio_de()`."""
+    menc, crece, parec = {}, [], []
     for h in g.get('llaves') or []:
         for k, did in menciones_con_nombre(h.get('texto') or '').items():
             menc.setdefault(k, set()).add(did)
@@ -4113,12 +4119,16 @@ def identidad_de_grupo(g):
                 menc.setdefault(E.norm(c[2]), set()).add(c[1])
             elif c[0] == 'crece' and [c[1], c[2]] not in crece:
                 crece.append([c[1], c[2]])
+            elif c[0] == 'parecido' and [c[1], c[2]] not in parec:
+                parec.append([c[1], c[2]])
     menc = {k: next(iter(v)) for k, v in menc.items() if len(v) == 1}
     out = {}
     if menc:
         out['menciones'] = menc
     if crece:
         out['crece'] = crece
+    if parec:
+        out['parecido'] = parec
     return out
 
 
@@ -7886,6 +7896,10 @@ def _self_check():
          identidad_de_grupo({'llaves': [{'texto': 'MVP: SOL🇵🇪 <@8>', '_cambios': [
              ('mencion', '9', 'SHULIOT🇦🇷'), ('crece', 'MATI🇦🇷', 'MATICERNA🇦🇷')]}]})
          == {'menciones': {'sol': '8', 'shuliot': '9'}, 'crece': [['MATI🇦🇷', 'MATICERNA🇦🇷']]}),
+        ('… y el que pasó de ronda por parecido, una vez aunque lo digan dos llaves del grupo (SIX SEVEN STYLE, #582)',
+         identidad_de_grupo({'llaves': [{'texto': '', '_cambios': [('parecido', 'Btrx', 'botrax')]},
+                                        {'texto': '', '_cambios': [('parecido', 'Btrx', 'botrax')]}]})
+         == {'parecido': [['Btrx', 'botrax']]}),
         ('el que pasó octavos escrito como mención no es walk-in (MARRUECOS)',
          not any('Walk-in' in f['notas'] for f in fwm)),
         ('… y sin los nombres de la mención lo era: la prueba mide algo',
@@ -10549,18 +10563,21 @@ def main():
         with io.open(IDENTIDAD, 'w', encoding='utf-8', newline='\n') as _f:
             json.dump({'_leeme': 'Quién es quién según cada llave: evento|sv|fecha -> menciones '
                                  '{nombre normalizado: Discord ID} (renglones «NOMBRE <@id>» y la '
-                                 'mención que pasó de ronda con un nombre) y crece [[antes, después]] '
-                                 '(el mismo, escrito más largo o más corto de una ronda a otra). Lo '
+                                 'mención que pasó de ronda con un nombre), crece [[antes, después]] '
+                                 '(el mismo, escrito más largo o más corto de una ronda a otra) y '
+                                 'parecido [[antes, después]] (pasó de ronda porque el nombre de '
+                                 'después se le parece: una pista, no una prueba). Lo '
                                  'escribe identidad_de_grupo() de bot/llaves_a_entrada.py y lo usa '
                                  'sheet/decidir.py. Dlx, 01/10/2026: «mejorar la detección de '
                                  'personas automáticamente».',
                        'eventos': ident_todo}, _f, ensure_ascii=False, indent=1, sort_keys=True)
             _f.write('\n')
         if ident_ev:
-            print('   🪪 las llaves dicen quién es quién: %d mención(es) con nombre y %d nombre(s) '
-                  'que cambian, en %d evento(s)'
+            print('   🪪 las llaves dicen quién es quién: %d mención(es) con nombre, %d nombre(s) '
+                  'que cambian y %d que pasan por parecido, en %d evento(s)'
                   % (sum(len(v.get('menciones') or {}) for v in ident_ev.values()),
-                     sum(len(v.get('crece') or ()) for v in ident_ev.values()), len(ident_ev)))
+                     sum(len(v.get('crece') or ()) for v in ident_ev.values()),
+                     sum(len(v.get('parecido') or ()) for v in ident_ev.values()), len(ident_ev)))
     except OSError as e:
         print('   ⚠️ no pude guardar quién es quién de las llaves (%s)' % str(e)[:60])
 

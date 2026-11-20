@@ -3086,6 +3086,25 @@ def _resolver(texto, rs, conocidos, ids, quien, separar=None):
                         b = [crecio[1] if x == crecio[0] else x for x in b]
                         ganan = [crecio[1]]
                         cambios.append(('crece',) + crecio[2])
+                # 🔑 Y EL QUE PASÓ POR PARECIDO, ANOTADO (la auditoría de los lectores, 19/11/2026). SIX SEVEN STYLE
+                # (DDS, 27/10) escribe «BTRX» en semis y «botrax» en la final: el parecido decide que pasó BTRX, pero la
+                # final la gana «botrax», que no es nadie, y BTRX queda sin fila —7.500 y la 🥇 para un fantasma—. Lo
+                # mismo «bastty» por BastyRetro (#616) y «NOON» por Noone (#400). El lector ya lo sabía para decidir
+                # quién pasó y no lo decía: va a `cambios` como el que crece, y ✅ Decidir mira si se pueden unir
+                # (`decidir._parecio_de()`).
+                # ⚠️ SÓLO LO QUE DE VERDAD ES OTRA GRAFÍA: lados de uno —un equipo no es un nombre—, sin la historia
+                # entre paréntesis («SAITO(blody)» es SAITO), y si normalizados no son iguales («Btrx» y «BTRX» no
+                # enseñan nada). Y sólo de la batalla que se resolvió: con dos que «pasan» en un uno contra uno, el
+                # parecido no eligió a nadie.
+                if ganan and (len(ganan) == 1 or len(ganan) < len(b)):
+                    for n in ganan:
+                        if _equipo(n):
+                            continue
+                        nl = HISTORIA.sub('', n)
+                        s = _parecido(n, sig) or _parecido(nl, sig_l) or _parecido(nl, miembros)
+                        sl = HISTORIA.sub('', s or '')
+                        if s and not _equipo(sl) and norm(sl) and norm(nl) != norm(sl):
+                            cambios.append(('parecido', nl.strip(), sl.strip()))
                 if len(ganan) == 1:
                     out.append((ronda, b, ganan[0],
                                 'ronda siguiente, con el nombre más largo o más corto'
@@ -3334,6 +3353,8 @@ class Resueltas(list):
 
         ('mencion', discord_id, nombre)   el `<@id>` que pasó con ese nombre
         ('crece', antes, después)         el mismo, escrito distinto
+        ('parecido', antes, después)      pasó de ronda porque se le parece
+                                          (BTRX -> botrax, SIX SEVEN STYLE)
 
     ⚠️ ES UNA LISTA A PROPÓSITO, como `Batalla` es una tupla: todos los que
     llaman la recorren igual, y el que no pregunta por `.cambios` no se
@@ -6673,6 +6694,13 @@ def _self_check():
                       '# CUARTOS\n[EZE 🇦🇷 + ZIGNOS 🇩🇴] 🆚 [PARIA SIN REMEDIO 🇦🇷 + JAWA 🇺🇾]')
     otros = resolver('# OCTAVOS\n[PROSU] 🆚 [ZETA]\n[VELATZ] 🆚 [PLAYER]\n'
                      '# CUARTOS\n[PROSU VELATZ NUEVO] 🆚 [OTRO]')
+    # 🔁 SIX SEVEN STYLE (DDS, 27/10/2026, #582), como la escribió el organizador: «Btrx» en semis, «botrax» en la final
+    six_t = ('💥 **CUARTOS   D E   FINAL** 💥\n\n》🥊 A. [Sosa ]  🆚  [  btrx]\n\n》🥊 B. [  Sin límites ]  🆚  [nexus  ]\n\n'
+             '》🥊 C. [ Richard ]  🆚  [fotosintesis ]\n\n》🥊 D. [Drexc ]  🆚  [ number]\n\n🌪️ **SEMIFINALES** 🌪️\n\n'
+             '》🎙️ I. [Btrx  ]  🆚  [ nexus ]\n\n》🎙️ II. [ Foto] 🆚  [Richard]\n\n👑 **GRAN   FINAL** 👑\n\n'
+             '》🏆 [botrax  ]  🆚  [richard ]\n\n🥇 **CAMPEÓN:** [botraxx  ]')
+    six = resolver(six_t)
+    six_igual = resolver(six_t.replace('[botrax  ]', '[BTRX  ]'))
     fvs = rondas_de(traducir(plano(
         '# FVS UNDER <:VSCUP:1383245195436363816> \n「Rfran」<:vs:1310348233545093140> 「Force」<:vs:1310348233545093140> '
         '「Draax」\n\n「Sosa」<:vs:1310348233545093140> 「Joacoflz」<:vs:1310348233545093140> 「Dxg」\n\n-# CUARTOS\n'
@@ -6833,6 +6861,11 @@ def _self_check():
          and ('crece', 'MATI🇦🇷', 'MATICERNA🇦🇷') in crece.cambios),
         ('el equipo con un integrante que crece: PARIA -> PARIA SIN REMEDIO, con JAWA igual',
          equipo[0][2] == 'PARIA SIN REMEDIO 🇦🇷 + JAWA 🇺🇾'),
+        ('«Btrx» pasa la semi porque «botrax» se le parece, y la llave lo enseña (SIX SEVEN STYLE, DDS, 27/10, #582)',
+         [x[2] for x in six if x[0] == 'SEMIFINALES'][:1] == ['Btrx']
+         and six.cambios == [('parecido', 'Btrx', 'botrax')]),
+        ('… y con el mismo nombre en la final no enseña nada: «btrx» y «Btrx» tampoco',
+         [x[2] for x in six_igual if x[0] == 'SEMIFINALES'][:1] == ['Btrx'] and not six_igual.cambios),
         ('lo que se agrega no puede ser otra persona de la llave (`PROSU VELATZ NUEVO`)',
          otros[0][2] is None),
         ('la negrita de un lado entero decide, si ya acertó tres veces en la llave',

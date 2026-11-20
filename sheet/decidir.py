@@ -944,6 +944,77 @@ def _crecio_de(p, eventos, padron, akas):
     return None
 
 
+#: 🔁 ¿`_parecio_de()` une sola? 🔴 APAGADA HASTA QUE DLX DIGA (la auditoría de los lectores, punto 8, 19/11/2026). Es
+#: una regla nueva: la de 1.68 que aprobó une un parecido sólo si esa persona estaba en la llamada, y ésta no lo pide.
+#: Mientras esté apagada la prueba va a las pistas de la pregunta (`_pistas()`) y Dlx contesta con un toque.
+PARECIDO_SOLO = False
+
+
+def _parecio_de(p, eventos, padron, akas):
+    """`(nombre en la Lista, cómo lo escribe la llave antes, número de evento)` de quien la llave hizo pasar de ronda con
+    este nombre parecido, o None.
+
+    🔑 SIX SEVEN STYLE (DDS, 27/10, #582): «Btrx» en semis y «botrax» en la final. El lector ya usa el parecido para
+    decidir que pasó BTRX (`escuchar.resolver()`), pero la final la gana «botrax» —7.500 y la 🥇 para alguien que no
+    existe— y BTRX queda sin fila. Lo mismo «bastty» por BastyRetro (#616, 8.750 de subcampeón) y «NOON» por Noone
+    (#400, 1.250). El lector lo deja en `identidad_llaves.json` (`parecido`); si se une como alias, `canon()` junta las
+    filas en la vitrina sin releer ni recalcular nada.
+
+    ⚠️ ES UN PARECIDO Y NO UNA PRUEBA, como sí lo es `_crecio_de()` (exacto). Por eso las cinco trabas:
+      · el de antes es alguien de la Lista o un alias suyo (`_persona()`);
+      · el de después —esta pregunta— no es nadie;
+      · el cruce es 1 a 1: en los eventos de la pregunta este nombre viene de UN solo nombre de antes, ese nombre de antes
+        no pasó como ningún otro, y nunca están los dos en la misma ronda de la llave (si pelean la misma ronda, son
+        dos);
+      · no hay banderas distintas: ni entre las dos grafías, ni contra el país de la persona;
+      · el par no está declarado distinto en AKAs (`no_confundir`) ni Dlx deshizo esa unión (`pares_deshechos()`).
+    """
+    k = norm(_sin_bandera(p['detalle']))
+    if not k:
+        return None
+    n_ = lambda s: norm(_sin_bandera(s))
+    # ⚠️ primero lo que dice la llave, que es un diccionario: casi ninguna pregunta tiene un `parecido`, y la Lista
+    # (1.186 filas) se recorre sólo para las que sí. Lo llama `_pistas()` para cada «¿quién es?» de cada corrida
+    hallado = None
+    for n in _nums(p):
+        pares = [(a, d) for a, d in (_identidad(eventos.get(n)).get('parecido') or ()) if n_(a) and n_(d)]
+        de_k = [(a, d) for a, d in pares if n_(d) == k]
+        if not de_k:
+            continue
+        if len({n_(a) for a, _d in de_k}) != 1:
+            return None
+        a, d = de_k[0]
+        if {n_(d2) for a2, d2 in pares if n_(a2) == n_(a)} != {k}:
+            return None
+        if hallado and n_(hallado[1]) != n_(a):
+            return None
+        for r in (_llaves_t1().get(str(n)) or {}).get('rondas') or ():
+            lados = {n_(x) for b in r.get('b') or () for x in (b[0] if b and isinstance(b[0], list) else ())}
+            if k in lados and n_(a) in lados:
+                return None
+        b_a, b_d = set(_BANDERA.findall(a)), set(_BANDERA.findall(d))
+        if b_a and b_d and b_a != b_d:
+            return None
+        hallado = (a, d, n)
+    if not hallado or _persona(p['detalle'], padron, akas):
+        return None
+    a, d, n = hallado
+    x = _persona(a, padron, akas)
+    if not x:
+        return None
+    real = x.get('raw') or x.get('full')
+    if not real or n_(real) == k:
+        return None
+    iso = _iso_de_real(real)
+    if iso and any(_iso(b) != iso for b in _BANDERA.findall(p['detalle']) + _BANDERA.findall(d)):
+        return None
+    import construir_akas as AK
+    if AK.son_distintos(p['detalle'], real, akas) or AK.son_distintos(p['detalle'], a, akas) \
+            or (k, n_(real)) in pares_deshechos():
+        return None
+    return real, _sin_bandera(a), n
+
+
 def _se_anoto_como(did, padron):
     """El nombre en la Lista con el que esa cuenta se anotó SOLA, si es uno y esa fila no tiene otra cuenta; o None.
 
@@ -1329,6 +1400,16 @@ def por_discord(preguntas, respuestas, eventos, dry=True):
             hechas.append((p, 'alias de %s: la llave lo escribe así de una ronda a otra' % real_c,
                            ('Es %s' % real_c, {'alias': [_sin_bandera(det), real_c]})))
             continue
+        # 🔁 Y EL QUE PASÓ DE RONDA POR PARECIDO (19/11/2026): la regla hermana de la de arriba, con sus cinco trabas y su
+        # propia regla en el Dashboard (`parecido`), para que «Deshacer» la muestre aparte. Ver `_parecio_de()`.
+        # 🔴 APAGADA (`PARECIDO_SOLO`): es una pregunta para Dlx
+        real_p = _parecio_de(p, eventos, padron_l, akas) if PARECIDO_SOLO else None
+        if real_p and not AK.son_distintos(det, real_p[0], akas):
+            pares.append([_sin_bandera(det), real_p[0], ''.join(_BANDERA.findall(det))])
+            hechas.append((p, 'alias de %s: en la llave del #%s pasa de ronda como «%s» y en la siguiente aparece «%s»'
+                           % (real_p[0], real_p[2], real_p[1], _sin_bandera(det)),
+                           ('Es %s' % real_p[0], {'alias': [_sin_bandera(det), real_p[0]]}), 'parecido'))
+            continue
         # 🔑 LA CUENTA: la que se anotó con ese nombre en el servidor del
         # evento, o si no, la única de la Liga con ese apodo. Ver `_cuenta_de()`
         ids, fuente = _cuenta_de(p, eventos)
@@ -1415,8 +1496,8 @@ def por_discord(preguntas, respuestas, eventos, dry=True):
     for _p, n, cc, did, fu in nuevos:
         print('      nuevo: %s %s (Discord %s, por %s)' % (n, cc or '(sin bandera)', did, fu))
     if dry:
-        for p, res, (r, esc) in hechas:
-            resolver_solo(p, r, 'Discord', res, por=POR_DISCORD, escribio=esc)
+        for p, res, (r, esc), *rg in hechas:
+            resolver_solo(p, r, rg[0] if rg else 'Discord', res, por=POR_DISCORD, escribio=esc)
         for p, n, cc, did, fu in nuevos:
             resolver_solo(p, '%s: alta con su cuenta %s' % (NUEVO, did), 'Discord', 'entraría a la Lista con la cuenta '
                           '%s (%s)' % (did, fu), por=POR_DISCORD, escribio={'alta': [n, did]})
@@ -1424,8 +1505,9 @@ def por_discord(preguntas, respuestas, eventos, dry=True):
     import lista_raperos as LR
     # 📝 TODO ANOTADO ANTES DE ESCRIBIR AFUERA (`anotar_pendientes()`), y lo que no se pudo escribir se retira. La fila de
     # `Pendientes` la cierra `flush_solas()` al final, con la regla y la prueba (Dlx, 13/10/2026)
-    for p, res, (r, esc) in hechas:
-        resolver_solo(p, r, 'Discord', res, por=POR_DISCORD, escribio=esc)
+    # 🔁 la regla de cada una: `Discord`, o `parecido` (`_parecio_de()`), que va aparte en «Lo que se resolvió solo»
+    for p, res, (r, esc), *rg in hechas:
+        resolver_solo(p, r, rg[0] if rg else 'Discord', res, por=POR_DISCORD, escribio=esc)
     ids_alias = {p['id'] for p, *_ in hechas}
     de_alta = {}
     for p, n, cc, did, fu in nuevos:
@@ -2267,6 +2349,8 @@ NADIE_DIAS = 28
 #: qué hace cada regla, en palabras: va con cada pregunta que cerró o contestó
 REGLAS = {
     'Discord': 'su cuenta de Discord: la inscripción, el podio, la llave o la llamada',
+    # 🔁 apagada hasta que Dlx diga (`PARECIDO_SOLO`): ver `_parecio_de()`
+    'parecido': 'la llave lo hace pasar de ronda con otro nombre parecido, y ese nombre no es nadie',
     'tipeo': 'el nombre de alguien de la Lista con una letra de diferencia',
     'cierre': 'ya no hacía falta preguntarlo',
     'R1': 'lo que ya no existe: un evento sacado, un 5 vidas ya decidido, un duplicado ya sacado',
@@ -2467,7 +2551,9 @@ def _guardar_solas(d):
     d['solas'] = [x for x in d.get('solas') or [] if x.get('deshecha') or _t_ms(x.get('t')) >= corte]
     d['_leeme'] = ('Lo que ✅ Decidir cerró o contestó solo, con la regla y la prueba (sheet/decidir.py, '
                    'resolver_solo()), para «Lo que se resolvió solo» del Dashboard y su «Deshacer». '
-                   '«deshechas»: lo que Dlx deshizo; ninguna regla lo vuelve a tocar. Dlx, 13/10/2026.')
+                   '«deshechas»: lo que Dlx deshizo; ninguna regla lo vuelve a tocar. Dlx, 13/10/2026. '
+                   '«nacidas»: el día (hora del este) que cada pregunta abierta apareció por primera vez, para los '
+                   'DIAS_PARECIDO de para_dlx(); «» = ya estaba abierta el 19/11/2026 y cuenta desde su evento.')
     with io.open(SOLAS, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
         f.write('\n')
@@ -4057,6 +4143,18 @@ def _pistas(p):
         sug = [x for x in _sugerencias(p['match'])]
         if sug:
             out.append('¿Será %s?' % ' o '.join(sug))
+        # 🔁 LA LLAVE LO HIZO PASAR DE RONDA POR PARECIDO (19/11/2026, `_parecio_de()`): con la regla apagada, ésta es la
+        # prueba, dicha en una línea. «botrax» (#582): el bot ya dio por BTRX a «Btrx» para decidir quién pasó
+        try:
+            import construir_akas as AK
+            if not _AKAS:
+                _AKAS.append(AK.cargar() or {})
+            _pp = _parecio_de(p, _DATOS.get('eventos') or {}, _datos('padron') or [], _AKAS[0])
+        except Exception:                                # noqa: BLE001
+            _pp = None
+        if _pp:
+            out.append('🔁 En la llave del #%s, «%s» (%s, de la Lista) pasa de ronda y en la siguiente aparece con este '
+                       'nombre: el bot ya lo tomó por %s para decidir quién pasó' % (_pp[2], _pp[1], _pp[0], _pp[0]))
         try:
             _sv_ev = (_ventana(_num_evento(p))[0] or ('', ''))[1]
         except Exception:                                # noqa: BLE001
@@ -6163,8 +6261,57 @@ def pintar(preguntas, estados, respuestas, hechas, dry=True):
 
 #: 🙈 los días que una batalla o una llave sin campeón le tocan al organizador (`bot/finales.py`) antes que a Dlx
 DIAS_ORGANIZADOR = 2
-#: los días que un nombre desconocido con un parecido en la Lista se le muestra a Dlx
+#: los días que un nombre desconocido con un parecido en la Lista se le muestra a Dlx. 🐣 Desde que NACE LA PREGUNTA, no
+#: sólo desde el evento (19/11/2026): ver `nacidas()`
 DIAS_PARECIDO = 7
+
+
+def _hoy_et():
+    """Hoy, en hora del este (`datetime.date`): el día que queda escrito. Nunca UTC (Dlx, 24/09/2026)."""
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo('America/New_York')).date()
+    except Exception:                                    # noqa: BLE001
+        return (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=5)).date()
+
+
+def nacidas(preguntas, dry=True, hoy=None):
+    """🐣 `{id: datetime.date | None}`: el día que ✅ Decidir vio cada pregunta abierta por primera vez, para que los
+    `DIAS_PARECIDO` de `para_dlx()` cuenten desde ahí y no sólo desde el evento (la auditoría de los lectores, punto 8,
+    19/11/2026).
+
+    🔴 UNA PREGUNTA QUE NACE TARDE NACÍA VENCIDA, Y DLX NO LA VEÍA NI UN DÍA. SIX SEVEN STYLE (DDS, 27/10, #582) entró
+    al ciclo el 09/11, trece días después de jugarse: «¿Quién es botrax?» —el campeón, 7.500, que es BTRX escrito
+    distinto— ya tenía el evento a más de 7 días el día que apareció. Igual «bastty» (#616, 28/10, cargado el 12/11) y
+    «NOON» (#400, 04/10): el evento se cargó al otro día, pero el lector empezó a leer «NOON» en vez de Noone el 06/11.
+
+    Vive en `SOLAS` (`decidir_solas.json`, que el ciclo ya guarda), bajo «nacidas»: `{id: 'AAAA-MM-DD'}`, en hora del
+    este. Sólo las abiertas: la que se cierra se olvida, y si alguien la reabre nace de nuevo.
+
+    ⚠️ LAS QUE YA ESTABAN ABIERTAS LA PRIMERA VEZ QUEDAN CON `''` y cuentan desde su evento, como antes: si nacieran
+    todas ese día, Dlx vería de golpe, durante una semana, todos los parecidos viejos —lo contrario de «sólo cosas muy
+    raras» (12/10)—. ⚠️ En seco no escribe: lo nuevo nace hoy sólo en memoria. ⚠️ Y una corrida sin preguntas no borra
+    lo anotado: con `Pendientes` vacío por un error, la siguiente las haría nacer todas de nuevo."""
+    hoy = hoy or _hoy_et()
+    d = _solas_d()
+    previas = d.get('nacidas')
+    ids = [p['id'] for p in preguntas if p.get('id')]
+    if not ids:
+        nuevas = dict(previas or {})
+    elif previas is None:
+        nuevas = {i: '' for i in ids}
+    else:
+        nuevas = {i: previas.get(i, hoy.isoformat()) for i in ids}
+    if not dry and nuevas != previas:
+        d['nacidas'] = nuevas
+        _guardar_solas(d)
+    out = {}
+    for i, v in nuevas.items():
+        try:
+            out[i] = datetime.date.fromisoformat(v) if v else None
+        except ValueError:
+            out[i] = None
+    return out
 
 
 def _dia_de_pregunta(p, eventos):
@@ -6185,7 +6332,7 @@ def _dia_de_pregunta(p, eventos):
     return d if d <= hoy + datetime.timedelta(days=1) else datetime.date(hoy.year - 1, d.month, d.day)
 
 
-def para_dlx(preguntas, eventos, respuestas=None, hoy=None):
+def para_dlx(preguntas, eventos, respuestas=None, hoy=None, nacidas=None):
     """🙈 LO QUE ✅ DECIDIR LE MUESTRA A DLX: sólo lo que de verdad necesita su decisión.
 
     Dlx, 12/10/2026: *«esa página hasta ahora sólo la he visto 2 veces desde que se creó… sólo cosas muy raras que no se
@@ -6194,15 +6341,16 @@ def para_dlx(preguntas, eventos, respuestas=None, hoy=None):
     Discord ni se parecen a nadie de la Lista —no hay a quién elegir—.
 
     · NOMBRE DESCONOCIDO: sólo si hay cuentas que no se pudieron confirmar solas (`_cuenta_de()`), o si se parece a
-      alguien de la Lista y el evento es de los últimos `DIAS_PARECIDO` días. Sin nada de eso, Dlx tampoco sabe quién
-      es: queda en `Pendientes` y se cierra sola si algún día resuelve (`pendientes.barrer()`).
+      alguien de la Lista y el evento —o la pregunta (`nacidas`, ver `nacidas()`)— es de los últimos `DIAS_PARECIDO`
+      días. Sin nada de eso, Dlx tampoco sabe quién es: queda en `Pendientes` y se cierra sola si algún día resuelve
+      (`pendientes.barrer()`).
     · BATALLA SIN GANADOR y BRACKET INCOMPLETO: los primeros `DIAS_ORGANIZADOR` días son del organizador, que tiene la
       pregunta con botones (`bot/finales.py`).
     · Lo demás —altas dudosas, eventos dudosos, alias, conflictos—, siempre: eso sí es raro.
     · Y lo que Dlx ya contestó en la hoja no se esconde nunca, o la respuesta se perdería.
 
     ⚠️ NO CIERRA NADA: sólo decide qué se pinta. Todo sigue en `Pendientes`."""
-    hoy = hoy or datetime.date.today()
+    hoy = hoy or _hoy_et()
     out = []
     for p in preguntas:
         if respuestas and p.get('id') in respuestas:
@@ -6211,7 +6359,9 @@ def para_dlx(preguntas, eventos, respuestas=None, hoy=None):
         t, d = p.get('tipo'), _dia_de_pregunta(p, eventos)
         if t == 'Nombre desconocido':
             ids, _f = _cuenta_de(p, eventos)
-            reciente = d is not None and (hoy - d).days <= DIAS_PARECIDO
+            # 🐣 desde el evento O desde que nació la pregunta: la llave que entra tarde no nace vencida (`nacidas()`)
+            reciente = any(x is not None and (hoy - x).days <= DIAS_PARECIDO
+                           for x in (d, (nacidas or {}).get(p.get('id'))))
             if not ids and not (p.get('match') and reciente):
                 continue
         elif t in ('Batalla sin ganador', 'Bracket incompleto'):
@@ -6319,9 +6469,14 @@ def correr(dry=True):
     if not dry and getattr(aplicar, 'hubo', True):
         abiertas, repetidas, hechas = _abiertas_de_pendientes()
         preguntas = armar(abiertas, eventos)
-    # 🙈 y a Dlx, sólo lo que necesita su decisión (`para_dlx()`)
+    # 🙈 y a Dlx, sólo lo que necesita su decisión (`para_dlx()`), con el día que nació cada pregunta (`nacidas()`)
     antes = len(preguntas)
-    preguntas = para_dlx(preguntas, eventos, respuestas)
+    try:
+        nac = nacidas(preguntas, dry=dry)
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ no pude anotar cuándo nació cada pregunta (%s)' % str(e)[:80])
+        nac = {}
+    preguntas = para_dlx(preguntas, eventos, respuestas, nacidas=nac)
     print('   🙈 %d de %d pregunta(s) se le muestran a Dlx: lo demás espera al organizador o no tiene a quién elegir'
           % (len(preguntas), antes))
     # 🌐 y las mismas, al Dashboard (pestaña «Decisiones»): ver `para_web()`
@@ -6801,6 +6956,97 @@ def _self_check():
         ok(_se_anoto_como('55', _DATOS['padron']) == 'Paria'
            and _se_anoto_como('55', [{'raw': 'Paria', 'discord_id': '99'}]) is None,
            'la cuenta que se anotó sola como alguien de la Lista sin cuenta es esa persona; con otra cuenta, no')
+        # 🔁 EL QUE PASÓ DE RONDA POR PARECIDO (la auditoría de los lectores, punto 8, 19/11/2026): SIX SEVEN STYLE (DDS,
+        # 27/10, #582) escribe «Btrx» en semis y «botrax» en la final, y BTRX quedaba sin sus 7.500. Ver `_parecio_de()`
+        print('\n  el que pasó de ronda por parecido (BTRX, #582) y el día que nace la pregunta')
+        _g7 = (dict(_DATOS), dict(_SOLAS_D), list(_SOLAS), list(_LLAVES_T1), PARECIDO_SOLO)
+        try:
+            ev7 = {'582': ('SIX SEVEN STYLE', 'DDS', '27/10'), '583': ('LLAVES PARA LA DISCORD STYLE 18', 'DDS', '30/10')}
+            _DATOS['identidad'] = {'sixsevenstyle|DDS|27/10': {'parecido': [['Btrx', 'botrax']]},
+                                   'llavesparaladiscordstyle18|DDS|30/10': {'parecido': [['BOTRAXX', 'BROTAXX']]}}
+            _DATOS['padron'] = [{'raw': 'BTRX', 'pais': 'Perú', 'discord_id': ''}, {'raw': 'Richard', 'discord_id': ''}]
+            _DATOS.pop('lista_por_id', None)
+            _SOLAS_D['d'] = {'solas': [], 'deshechas': []}
+            _SOLAS[:] = []
+            _LLAVES_T1[:] = [{'582': {'rondas': [{'r': 'Semifinales', 'b': [[['BTRX', 'NXUZ'], 'BTRX', '']]},
+                                                 {'r': 'Final', 'b': [[['botrax', 'Richard'], 'botrax', '']]}]}}]
+            q7 = armar([(130, {'Tipo': nd, 'Detalle': 'botrax', 'Origen': 'evento #582', 'Posible match': 'BTRX'}),
+                        (131, {'Tipo': nd, 'Detalle': 'BROTAXX', 'Origen': 'evento #583', 'Posible match': 'BTRX'})], ev7)
+            pad7 = _DATOS['padron']
+            ok(_parecio_de(q7[0], ev7, pad7, {}) == ('BTRX', 'Btrx', '582'),
+               '«botrax» es BTRX: la llave del #582 lo hace pasar de semis como «Btrx», y «botrax» no es nadie')
+            ok(_parecio_de(q7[1], ev7, pad7, {}) is None,
+               '«BROTAXX» (#583) no: el de antes, «BOTRAXX», tampoco es nadie de la Lista')
+            globals()['PARECIDO_SOLO'] = False
+            ok(por_discord(q7[:1], {}, ev7, dry=True) == set() and '🔁 En la llave del #582, «Btrx» (BTRX' in q7[0]['pistas'],
+               'con la regla apagada no une: queda la pregunta, con la prueba en las pistas')
+            globals()['PARECIDO_SOLO'] = True
+            _hecha = por_discord(q7[:1], {}, ev7, dry=True)
+            _s7 = next((x for x in _SOLAS if x['p']['id'] == q7[0]['id']), {})
+            ok(_hecha == {q7[0]['id']} and _s7.get('regla') == 'parecido' and _s7.get('r') == 'Es BTRX'
+               and _s7.get('escribio') == {'alias': ['botrax', 'BTRX']},
+               'encendida, une como alias con su propia regla y lo que «Deshacer» tiene que sacar')
+            _SOLAS[:] = []
+            _SOLAS_D['d'] = {'solas': [], 'deshechas': [q7[0]['id']]}
+            ok(por_discord(q7[:1], {}, ev7, dry=True) == set(), 'lo que Dlx deshizo no se vuelve a unir')
+            _SOLAS_D['d'] = {'solas': [], 'deshechas': [], 'pares_deshechos': [['botrax', 'btrx']]}
+            ok(_parecio_de(q7[0], ev7, pad7, {}) is None, '… tampoco con otra pregunta: el par deshecho no se une nunca')
+            _SOLAS_D['d'] = {'solas': [], 'deshechas': []}
+            # las cinco trabas, de a una
+            ok(_parecio_de(q7[0], ev7, pad7 + [{'raw': 'botrax', 'discord_id': ''}], {}) is None,
+               'si el de después ya es alguien de la Lista, no se toca')
+            _DATOS['identidad']['sixsevenstyle|DDS|27/10'] = {'parecido': [['Btrx', 'botrax'], ['Richard', 'botrax']]}
+            _uno_a_uno = _parecio_de(q7[0], ev7, pad7, {})
+            _DATOS['identidad']['sixsevenstyle|DDS|27/10'] = {'parecido': [['Btrx', 'botrax'], ['Btrx', 'botraz']]}
+            ok(_uno_a_uno is None and _parecio_de(q7[0], ev7, pad7, {}) is None,
+               'el cruce es 1 a 1: si dos de antes pasan como «botrax», o «Btrx» pasa como dos, no se elige')
+            _DATOS['identidad']['sixsevenstyle|DDS|27/10'] = {'parecido': [['Btrx 🇵🇪', 'botrax 🇦🇷']]}
+            _dos_b = _parecio_de(q7[0], ev7, pad7, {})
+            _DATOS['identidad']['sixsevenstyle|DDS|27/10'] = {'parecido': [['Btrx', 'botrax']]}
+            q7b = armar([(132, {'Tipo': nd, 'Detalle': 'botrax 🇦🇷', 'Origen': 'evento #582', 'Posible match': 'BTRX'})], ev7)
+            ok(_dos_b is None and _parecio_de(q7b[0], ev7, pad7, {}) is None,
+               'con banderas distintas no: ni entre las dos grafías, ni contra el país de BTRX (Perú)')
+            _LLAVES_T1[:] = [{'582': {'rondas': [{'r': 'Semifinales', 'b': [[['BTRX', 'botrax'], 'BTRX', '']]}]}}]
+            ok(_parecio_de(q7[0], ev7, pad7, {}) is None, 'si los dos pelean la misma ronda de la llave, son dos')
+            _LLAVES_T1[:] = [{}]
+            ok(_parecio_de(q7[0], ev7, pad7, {'no_confundir': [['botrax', 'BTRX', '']]}) is None
+               and _parecio_de(q7[0], ev7, pad7, {}) == ('BTRX', 'Btrx', '582'),
+               'y el par declarado distinto en AKAs tampoco; sin la llave guardada se decide con lo demás')
+            # 🐣 el día que nace la pregunta (`nacidas()`, `para_dlx()`): «botrax» nació el 09/11, con su evento del
+            # 27/10 ya a 13 días, y Dlx no la vio nunca
+            _hoy7 = datetime.date(2026, 11, 19)
+            _escrito, _gs7 = [], globals()['_guardar_solas']
+            globals()['_guardar_solas'] = lambda d: _escrito.append(dict(d.get('nacidas') or {}))
+            try:
+                _SOLAS_D['d'] = {'solas': [], 'deshechas': []}
+                _n1 = nacidas(q7, dry=False, hoy=_hoy7)
+                ok(_n1 == {q7[0]['id']: None, q7[1]['id']: None} and _escrito[-1] == {q7[0]['id']: '', q7[1]['id']: ''},
+                   'la primera vez, las que ya estaban abiertas cuentan desde su evento: no aparecen todas de golpe')
+                _n2 = nacidas(q7[:1] + q7b, dry=False, hoy=_hoy7)
+                ok(_n2 == {q7[0]['id']: None, q7b[0]['id']: _hoy7}
+                   and _escrito[-1] == {q7[0]['id']: '', q7b[0]['id']: '2026-11-19'},
+                   'la nueva nace hoy; la que se cerró se olvida')
+                _k = len(_escrito)
+                ok(nacidas([], dry=False, hoy=_hoy7) == _n2 and len(_escrito) == _k
+                   and nacidas(q7, dry=True, hoy=_hoy7)[q7[1]['id']] == _hoy7 and len(_escrito) == _k,
+                   'una corrida sin preguntas no borra lo anotado, y en seco no se escribe')
+            finally:
+                globals()['_guardar_solas'] = _gs7
+            _id7 = q7[0]['id']
+            ok(not para_dlx(q7[:1], ev7, hoy=_hoy7)
+               and para_dlx(q7[:1], ev7, hoy=_hoy7, nacidas={_id7: datetime.date(2026, 11, 15)}) == q7[:1]
+               and not para_dlx(q7[:1], ev7, hoy=_hoy7, nacidas={_id7: datetime.date(2026, 11, 9)})
+               and not para_dlx(q7[:1], ev7, hoy=_hoy7, nacidas={_id7: None}),
+               'los 7 días cuentan desde que nace la pregunta: del 27/10, nacida el 15/11, se ve el 19/11; nacida el '
+               '09/11, ya no')
+        finally:
+            _DATOS.clear()
+            _DATOS.update(_g7[0])
+            _SOLAS_D.clear()
+            _SOLAS_D.update(_g7[1])
+            _SOLAS[:] = _g7[2]
+            _LLAVES_T1[:] = _g7[3]
+            globals()['PARECIDO_SOLO'] = _g7[4]
         # 🔑 09/11/2026 (Dlx: «Sí, los 20»): la única cuenta con ese nombre EN EL SERVIDOR DEL EVENTO, aunque en la Liga
         # haya otra; con dos ahí, o con un nombre de dos letras, no
         ev6 = {'568': ('LA COPA CH', 'CH', '05/11'), '461': ('FVS UNDER', 'FVS', '22/10')}
