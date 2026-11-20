@@ -2113,6 +2113,15 @@ def es_cypher(texto):
 #: que lo cortan. Es el mismo criterio que `sheet/equipos._PAREN`.
 HISTORIA = re.compile(r'\s*[(\uff08][^()\uff08\uff09]*[)\uff09]?\s*$')
 
+#: \ud83d\udd01 el r\u00f3tulo de la batalla pegado al principio de un lado sin marco: \u00ab\u300b A.  nc\u00bb, \u00ab3\. CHOP \ud83c\udded\ud83c\uddf3\u00bb, \u00abII. delux\u00bb,
+#: \u00ab5\ufe0f\u20e3 Geoka\ud83c\udde6\ud83c\uddf7\u00bb. S\u00d3LO para anotar el `parecido` de `resolver()` (revisi\u00f3n del punto 8, 20/11/2026): ah\u00ed \u00ab\u300b A.  nc\u00bb y
+#: \u00abnc\ud83c\uddf0\ud83c\uddf7\u00bb son el mismo nombre, y anotarlo como otra graf\u00eda ensuciaba `identidad_llaves.json`
+#: \u26a0\ufe0f la letra o el n\u00famero romano, S\u00d3LO detr\u00e1s del adorno (\u00ab\u300b A.\u00bb, \u00ab\u300b II.\u00bb): suelto, \u00abB. DEMON\U0001f1ea\U0001f1e8\u00bb (CLASIFICATORIA
+#: DE RED BULL #2, DDF, 14/11) es un nombre, y sin el adorno se le com\u00eda la \u00abB.\u00bb
+_ROTULO_LADO = re.compile(r'^\s*(?:[\u300b\u00bb>\u2022\u00b7*|\-\u2013\u2014]+\s*(?:[A-Za-z]|[IVX]{1,4}|\d{1,2})\s*\\?[.)]\s+|\d{1,2}\s*\\?[.)]\s+|[0-9#*]\ufe0f?\u20e3\s*)')
+#: \u2026 y el equipo escrito con \u00abY\u00bb entre dos nombres, que `_equipo()` no parte a prop\u00f3sito: \u00abCRIZJ(REMPLAZO) Y NEXUS\u00bb
+_Y_EQUIPO = re.compile(r'\S\s+(?:y|Y)\s+\S')
+
 #: \ud83d\udd11 EL REFUERZO ADENTRO DEL MARCO: alguien entre par\u00e9ntesis, CON SU BANDERA,
 #: al principio del lado o al final con un espacio delante. Las finales de
 #: DESGRACIAS EN TOKYO (FFA) suman as\u00ed a uno que ya qued\u00f3 afuera para que
@@ -3096,6 +3105,12 @@ def _resolver(texto, rs, conocidos, ids, quien, separar=None):
                 # entre paréntesis («SAITO(blody)» es SAITO), y si normalizados no son iguales («Btrx» y «BTRX» no
                 # enseñan nada). Y sólo de la batalla que se resolvió: con dos que «pasan» en un uno contra uno, el
                 # parecido no eligió a nadie.
+                # ⚠️ Y SIN EL RÓTULO NI LA «Y» DE UN EQUIPO (revisión del punto 8, 20/11/2026). Sobre el caché, 5 de los 41
+                # que anotaba el ciclo no eran una persona escrita distinto: el rótulo pegado al nombre —«》 A.  nc» → «nc»
+                # (no se k poner style, DDS, 28/10), «3\. CHOP 🇭🇳» → «CHOP 🇭🇳» (ELITE FESTIVAL VOL. 1, ACAD, 13/11),
+                # «5️⃣ Geoka🇦🇷» → «7️⃣ Geoka🇦🇷 👑» (SUPREMACIA 1, CEU, 16/11)— y el equipo con «Y», que `_equipo()` no
+                # parte a propósito: «CRIZJ(REMPLAZO) Y NEXUS» → «CRIZJ Y NEXUS» (#602, DDS, 10/10). No hacían daño —el
+                # de antes no es nadie de la Lista— pero ensuciaban `identidad_llaves.json`. Sólo acá: las filas no cambian
                 if ganan and (len(ganan) == 1 or len(ganan) < len(b)):
                     for n in ganan:
                         if _equipo(n):
@@ -3103,8 +3118,12 @@ def _resolver(texto, rs, conocidos, ids, quien, separar=None):
                         nl = HISTORIA.sub('', n)
                         s = _parecido(n, sig) or _parecido(nl, sig_l) or _parecido(nl, miembros)
                         sl = HISTORIA.sub('', s or '')
-                        if s and not _equipo(sl) and norm(sl) and norm(nl) != norm(sl):
-                            cambios.append(('parecido', nl.strip(), sl.strip()))
+                        if any(_Y_EQUIPO.search(x) for x in (n, s or '')):
+                            continue
+                        # ⚠️ IGUALES CON O SIN EL RÓTULO, NO ENSEÑAN NADA: «》 A.  nc» y «nc», pero también «B.DEMON» y «B. DEMON»
+                        nr, sr = _ROTULO_LADO.sub('', nl), _ROTULO_LADO.sub('', sl)
+                        if s and not _equipo(sl) and norm(sr) and norm(nl) != norm(sl) and norm(nr) != norm(sr):
+                            cambios.append(('parecido', nr.strip(), sr.strip()))
                 if len(ganan) == 1:
                     out.append((ronda, b, ganan[0],
                                 'ronda siguiente, con el nombre más largo o más corto'
@@ -6701,6 +6720,20 @@ def _self_check():
              '》🏆 [botrax  ]  🆚  [richard ]\n\n🥇 **CAMPEÓN:** [botraxx  ]')
     six = resolver(six_t)
     six_igual = resolver(six_t.replace('[botrax  ]', '[BTRX  ]'))
+    # 🔁 …y lo que NO es otra grafía (revisión del punto 8, 20/11/2026), con las llaves como las escribieron: el rótulo
+    # pegado al nombre en «no se k poner style» (DDS, 28/10, #616) y en SUPREMACIA 1 (CEU, 16/11), y el equipo con «Y» del
+    # DUO STYLE 2 VS 2 EDICION 4 (#602, DDS, 10/10). BASTY → bastty, de la misma llave, sigue
+    nck = resolver('CUARTOS   D E   FINAL \n\n》 A.  nc vs bootrax humilde vs miniboy\n\n》 B. nxus vs crizj vs lvel\n\n'
+                   '》 C. delux vs number elixir vs vilca\n\n》 D. kochi vs  noone vs bastyretro vs artezzy\n\n SEMIFINALES \n\n'
+                   '》 I. [ nc ]    [ crizj ]\n\n》 II. [ delux ]   [ BASTY]\n\n GRAN   FINAL \n\n》 [ NC ]    [ bastty]')
+    sup = resolver('# SUPREMACIA 1 \n\n1️⃣ Last 🇺🇾 🆚 Geoka 🇦🇷\n2️⃣ Monet 🇨🇳 🆚 K-Oz 🇨🇱\n3️⃣ Liam 🇭🇳 🆚 Fin🏳️‍⚧️ \n'
+                   '4️⃣ Dominic 🇲🇽 🆚Sosa\n\n🔥 SEMIFINALES\n\n5️⃣ Geoka🇦🇷  🆚 Monet🇨🇳 \n6️⃣ Fin🏳️‍⚧️  🆚 Sosa\n\n'
+                   '👑 GRAN FINAL\n\n7️⃣ Geoka🇦🇷 👑  🆚 Fin🏳️‍⚧️')
+    demon = resolver('🪬 ⌞**OCTAVOS DE FINAL**⌝🪬\n🔥 ⌞WALKER🇨🇴⌝  🆚  ⌞MOLUSCO🇦🇷⌝\n🔥 ⌞B.DEMON🇪🇨⌝  🆚  ⌞DREXX🇵🇪⌝\n'
+                     '🔥 ⌞MAKMA🇻🇪⌝  🆚  ⌞MAUZZ🇻🇪⌝\n🔥 ⌞KRISH🇪🇸⌝  🆚  ⌞S1LENCE🇵🇪⌝\n\n🌃 ⌞**CUARTOS DE FINAL**⌝🌃\n'
+                     '⚡ ⌞WALKER🇨🇴⌝  🆚  ⌞B. DEMON🇪🇨⌝\n⚡ ⌞MAKMA🇻🇪⌝  🆚  ⌞SILENCE🇵🇪⌝')
+    duo = resolver('# 🧨 •••OCTAVOS••• 🧨\n\n[ABRAHAM Y CHOP] VS [CRIZJ Y PIPA]\n[RAIBLES Y V1UDON] VS [CRIZJ(REMPLAZO) Y NEXUS]\n\n'
+                   '# 🪓 ••• CUARTOS ••• ⛏️\n\n[ABRAHAM Y CHOP] VS [CRIZJ Y NEXUS]')
     fvs = rondas_de(traducir(plano(
         '# FVS UNDER <:VSCUP:1383245195436363816> \n「Rfran」<:vs:1310348233545093140> 「Force」<:vs:1310348233545093140> '
         '「Draax」\n\n「Sosa」<:vs:1310348233545093140> 「Joacoflz」<:vs:1310348233545093140> 「Dxg」\n\n-# CUARTOS\n'
@@ -6866,6 +6899,13 @@ def _self_check():
          and six.cambios == [('parecido', 'Btrx', 'botrax')]),
         ('… y con el mismo nombre en la final no enseña nada: «btrx» y «Btrx» tampoco',
          [x[2] for x in six_igual if x[0] == 'SEMIFINALES'][:1] == ['Btrx'] and not six_igual.cambios),
+        ('el rótulo pegado al nombre no es otra grafía: «》 A.  nc» es «nc» (#616) y «5️⃣ Geoka🇦🇷» es «7️⃣ Geoka🇦🇷 👑» '
+         '(SUPREMACIA 1); BASTY → bastty sí',
+         [c for c in nck.cambios if c[0] == 'parecido'] == [('parecido', 'BASTY', 'bastty')] and not sup.cambios),
+        ('y el equipo con «Y» tampoco: «CRIZJ(REMPLAZO) Y NEXUS» → «CRIZJ Y NEXUS» (#602)', not duo.cambios),
+        ('… y sin el adorno, «B.» es del nombre: «B.DEMON🇪🇨» y «B. DEMON🇪🇨» son el mismo (CLASIFICATORIA DE RED BULL #2, '
+         'DDF, 14/11), y «S1LENCE🇵🇪» → «SILENCE🇵🇪» sí se anota',
+         [c for c in demon.cambios if c[0] == 'parecido'] == [('parecido', 'S1LENCE🇵🇪', 'SILENCE🇵🇪')]),
         ('lo que se agrega no puede ser otra persona de la llave (`PROSU VELATZ NUEVO`)',
          otros[0][2] is None),
         ('la negrita de un lado entero decide, si ya acertó tres veces en la llave',
