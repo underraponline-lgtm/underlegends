@@ -4100,6 +4100,9 @@ VER_TOPE = 300
 #: evento está guardado, su batalla sin ganador sigue en la lista del
 #: lector; cuando sale, `pendientes._resuelto_ya()` cierra la pregunta. Tres
 #: semanas le dan tiempo a Dlx; una pregunta más vieja ya no se contesta.
+#: ⚠️ ESO ES SÓLO PARA EL 5 VIDAS (19/11/2026): una batalla de una llave ya no
+#: se cierra por faltar de la lista, sino con una prueba de quién ganó, y la de
+#: dieciseisavos, octavos o cuartos la cierra R25 a los 28 días (Dlx).
 VER_DIAS = 21
 VER_MEMORIA = os.path.join(BASE, 'datos', 'veredictos.json')
 _EPOCA_DISCORD = 1420070400000

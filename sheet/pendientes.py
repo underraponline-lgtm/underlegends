@@ -210,6 +210,26 @@ def anotar_varios(dudas, dry=False):
              if str((list(f) + [''] * ANCHO)[1]).strip() == 'alta'
              and str((list(f) + [''] * ANCHO)[5]).strip().lower() in ('', 'pendiente')}
     altas.discard('')
+    # ↩️ LA BATALLA QUE VUELVE A LA LISTA SIN GANADOR, Y QUE EL CICLO HABÍA DADO POR RESUELTA (19/11/2026): no se repite
+    # —la cola no duplica—, se reabre la que ya estaba. El #630 ELITE FESTIVAL (ACAD, 13/11) faltó de la lista en una
+    # sola corrida, se cerró «la llave ya dice quién ganó», volvió a los 34 minutos y siguió cerrada. Las reglas, en
+    # `reabrir_batallas()`: sólo lo que cerró el ciclo con esa razón y hoy no tiene prueba de que se resolvió
+    # ⚠️ La lista del lector se relee: la escribe `llaves_a_entrada.py` justo antes de llamar acá. Y EN TRY: lo nuevo
+    # de abajo se anota aunque esto falle
+    _SG.pop('lista', None)
+    try:
+        reab = reabrir_batallas(con_n, _deshechas_filas(),
+                                solo={f[3] for f in nuevas if f[1] == 'Batalla sin ganador' and (f[1], f[3]) in ya})
+        if reab:
+            match_de = {f[3]: f[4] for f in nuevas}
+            for n, det, por in reab:
+                print('   ↩️ %sse reabre f%d «%s»: %s' % ('[dry] ' if dry else '', n, det[:70], por))
+            if not dry:
+                _pedir('POST', '/values:batchUpdate', json={'valueInputOption': 'RAW', 'data': [
+                    {'range': '%s!E%d:H%d' % (HOJA, n, n), 'values': [[match_de.get(det, ''), 'Pendiente', '', '']]}
+                    for n, det, _por in reab]})
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ no pude reabrir las batallas que volvieron sin ganador (%s)' % str(e)[:80])
     nuevas = [f for f in nuevas if (f[1], f[3]) not in ya
               and not (f[1] == 'alta' and _did(f[3]) in altas)]
     if dry:
@@ -314,6 +334,170 @@ def _reportes_cerrados():
     return _CERRADOS[0]
 
 
+#: ✅ cómo se cierra una «Batalla sin ganador» que el evento cargado ya tiene ganada. ⚠️ Hasta el 19/11/2026 era la
+#: razón ENTERA de todas las que faltaban de la lista del lector, con prueba o sin ella: `reabrir_batallas()` busca
+#: las que se cerraron así y su evento cargado sigue sin ganador
+LLAVE_DICE = 'la llave ya dice quién ganó'
+#: la ronda de una batalla de 5 vidas («5 vidas, batalla 3», `llaves_a_entrada.filas_vidas()`)
+_ES_VIDAS = re.compile(r',\s*batalla\s+\d+\s*$', re.I)
+#: el mensaje de la llave, del link que lleva la fila («… · https://discord.com/channels/<g>/<c>/<msg>»)
+_MSG_LINK = re.compile(r'discord(?:app)?\.com/channels/\d+/\d+/(\d+)')
+#: `{clave_batalla: {detalle}}` de las «Batalla sin ganador» abiertas: lo arma `barrer()` antes de mirar fila por fila
+_ABIERTAS = {}
+#: lo que se lee una vez por corrida: `cargadas` (`datos/llaves_t1.json` y sus mensajes) y `lista` (la del lector)
+_SG = {}
+
+
+def _lista_sin_ganador():
+    """El `set` de las batallas que el lector dejó sin ganador en ESTA corrida (`datos/batallas_sin_ganador.json`), o
+    `None` si la lista no es de las últimas 3 horas o no está: una vieja cerraría preguntas que siguen abiertas."""
+    if 'lista' not in _SG:
+        try:
+            import datetime
+            with io.open(os.path.join(BASE, 'datos', 'batallas_sin_ganador.json'), encoding='utf-8') as f:
+                d = json.load(f) or {}
+            t = datetime.datetime.strptime(d.get('t', ''), '%Y-%m-%dT%H:%M:%SZ')
+            # naive y en UTC, como `t`: `utcnow()` está deprecado desde 3.12
+            ahora = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+            _SG['lista'] = set(d.get('batallas') or []) if (ahora - t).total_seconds() < 3 * 3600 else None
+        except (OSError, ValueError, TypeError):
+            _SG['lista'] = None
+    return _SG['lista']
+
+
+def _cargadas():
+    """`({n: llave}, {msg_id: {n}})`: los eventos cargados de `datos/llaves_t1.json` y de qué mensajes salió cada uno
+    (sus `links`). Una lectura por corrida; sin el archivo, nada (la fila se queda como está, que es lo seguro)."""
+    if 'cargadas' not in _SG:
+        try:
+            with io.open(os.path.join(BASE, 'datos', 'llaves_t1.json'), encoding='utf-8') as f:
+                ll = {str(k): v for k, v in (json.load(f) or {}).items() if isinstance(v, dict)}
+        except (OSError, ValueError, AttributeError):
+            ll = {}
+        por_msg = {}
+        for n, L in ll.items():
+            for u in L.get('links') or []:
+                m = _MSG_LINK.search(str(u))
+                if m:
+                    por_msg.setdefault(m.group(1), set()).add(n)
+        _SG['cargadas'] = (ll, por_msg)
+    return _SG['cargadas']
+
+
+def lo_que_dice_la_cargada(detalle, match=''):
+    """🔎 Qué dice el EVENTO CARGADO de la «Batalla sin ganador» `detalle`: `('ganador', n)`, `('sin ganador', n)` o
+    `('', n o None)`. Es la prueba con la que `_resuelto_ya()` cierra y `reabrir_batallas()` reabre.
+
+    ⚠️ EL EVENTO, POR EL MENSAJE DE LA LLAVE: el link que lleva la fila (`match`) contra los `links` de cada evento. Si
+    ninguno lo tiene, por nombre, servidor y fecha, y sólo si es UNO y no es «(sin titulo)»: el 10/11 LKR tuvo cinco
+    llaves sin título, y la batalla de una no prueba nada de otra.
+
+    ⚠️ LA BATALLA, POR SUS LADOS COMO VENGAN: la que sigue sin ganador se guarda como se leyó («caliz 🇲🇽», #630) y la
+    que tiene ganador, con el nombre del ranking («Richard» por «RICARD», #597). Se compara de las dos maneras —sin
+    banderas ni tildes, y por `rankings.canon()`—, cada equipo integrante por integrante. Si el evento tiene la misma
+    batalla dos veces (la copia del #415, «Erian vs CrisZJ» ganada y «erian 🇵🇦 vs CrisZJ🇵🇪» sin ganador), manda la
+    ganada: es la copia que R4 ya sabe cerrar."""
+    try:
+        import decidir as _D
+        x = _D.partes_batalla(detalle)
+        if not x or len(x[4]) < 2:
+            return '', None
+        ev, sv, fe, ronda, lados = x
+        ll, por_msg = _cargadas()
+        m = _MSG_LINK.search(str(match or ''))
+        ns = sorted(n for n in (por_msg.get(m.group(1)) or ()) if (ll.get(n) or {}).get('sv') == sv) if m else []
+        if not ns:
+            ns = [n for n, L in ll.items() if L.get('sv') == sv and L.get('fecha') == fe
+                  and _D.norm(_D._limpio(L.get('nombre'))) == _D.norm(_D._limpio(ev))]
+            if len(ns) != 1 or _D.norm(_D._limpio(ev)) == _D.norm('(sin titulo)'):
+                return '', None
+        try:
+            import rankings as _RK
+            canon = _RK.canon
+        except Exception:                                # noqa: BLE001
+            def canon(s):
+                return s
+
+        def claves(lado, c):
+            partes = [p for p in re.split(r'\s*[+,&]\s*', _D._sin_bandera(_D.lado_limpio(lado))) if p.strip()]
+            return '+'.join(sorted(_D.norm(c(p.strip())) for p in partes)) or _D.clave_lado(lado)
+
+        def igual(ls):
+            if len(ls) != len(lados):
+                return False
+            return ({_D.clave_lado(a) for a in ls} == {_D.clave_lado(a) for a in lados}
+                    or {claves(a, lambda s: s) for a in ls} == {claves(a, lambda s: s) for a in lados}
+                    or {claves(a, canon) for a in ls} == {claves(a, canon) for a in lados})
+        hay = {}
+        for n in ns:
+            for R in ll[n].get('rondas') or []:
+                if _D.ronda_canon(R.get('r')) != _D.ronda_canon(ronda):
+                    continue
+                for b in R.get('b') or []:
+                    if not b or not igual(list(b[0] or [])):
+                        continue
+                    nota = str(b[2] if len(b) > 2 else '').lower()
+                    if 'sin ganador' in nota:
+                        hay.setdefault('sin ganador', n)
+                    elif len(b) > 1 and str(b[1] or '').strip() and 'nadie siguió' not in nota:
+                        hay.setdefault('ganador', n)
+        for que in ('ganador', 'sin ganador'):
+            if que in hay:
+                return que, hay[que]
+        return '', ns[0]
+    except Exception:                                    # noqa: BLE001
+        return '', None
+
+
+def reabrir_batallas(filas, no=frozenset(), solo=None):
+    """↩️ `[(n, detalle, por)]`: las «Batalla sin ganador» que el ciclo cerró con «la llave ya dice quién ganó» y que
+    SIGUEN sin ganador. Ver la regla de `_resuelto_ya()` del 19/11/2026: hasta ese día una batalla que faltaba de la
+    lista del lector se cerraba así, con prueba o sin ella, y no se reabría nunca (`anotar_varios()` no repite una
+    pregunta resuelta).
+
+    Se reabre sólo con la prueba al revés, la que dice que sigue sin ganador: su evento cargado la tiene «sin ganador»
+    (`lo_que_dice_la_cargada()`), o la lista de ESTA corrida la trae otra vez con ese mismo texto. Y nunca:
+      · lo que no cerró el ciclo con esa razón —lo contestado por Dlx o por una regla de ✅ Decidir no se toca—;
+      · lo que Dlx deshizo en el Dashboard (`no`, como en `barrer()`);
+      · lo que hoy SÍ tiene prueba de que se resolvió (una decisión, la batalla ganada en el evento cargado);
+      · si la misma batalla ya tiene otra fila abierta (`decidir.clave_batalla()`): el #630 tiene la vieja cerrada y la
+        nueva, «caliz 🇲🇽 🆚 erian 🇵🇦», abierta. De dos cerradas iguales vuelve una, la última.
+    ⚠️ REABRIR ES UNA PREGUNTA, NO UN PAGO: lo que pague después es lo que ya decidió Dlx (R25, «nadie siguió» a los 28
+    días, en ✅ Decidir). `filas` es `[(n, valores A:H)]`; `solo`, los detalles que se pueden reabrir (`anotar_varios()`
+    pasa los que el lector acaba de anotar)."""
+    if solo is not None and not solo:
+        return []
+    try:
+        import decidir as _D
+    except Exception:                                    # noqa: BLE001
+        return []
+    filas = [(n, [str(x).strip() for x in list(f) + [''] * ANCHO]) for n, f in filas]
+    abiertas = {_D.clave_batalla(f[3]) for _n, f in filas
+                if f[1] == 'Batalla sin ganador' and f[5].lower() in ('', 'pendiente')}
+    lista = _lista_sin_ganador()
+    out = []
+    for n, f in sorted(filas, key=lambda x: -x[0]):
+        if (f[1] != 'Batalla sin ganador' or f[5].lower() != 'resuelto' or not f[6].startswith(LLAVE_DICE)
+                or f[7] != 'el ciclo' or (n, f[1]) in no or (solo is not None and f[3] not in solo)):
+            continue
+        k = _D.clave_batalla(f[3])
+        if k in abiertas:
+            continue
+        d = dict(zip(COLS, f), Estado='Pendiente')
+        if _resuelto_ya(d, None):
+            continue
+        que, num = lo_que_dice_la_cargada(f[3], f[4])
+        if que == 'sin ganador':
+            por = 'el #%s cargado la tiene sin ganador' % num
+        elif lista is not None and f[3] in lista:
+            por = 'la llave volvió a traerla sin ganador'
+        else:
+            continue
+        abiertas.add(k)
+        out.append((n, f[3], por))
+    return sorted(out)
+
+
 def _resuelto_ya(fila, resolver):
     """Por qué esa fila ya no hace falta. `''` si todavía hace falta.
 
@@ -378,25 +562,45 @@ def _resuelto_ya(fila, resolver):
         return ''
     if tipo == 'Batalla sin ganador':
         # 🔑 SE CIERRA SI YA SE DECIDIÓ, O SI LA LLAVE YA DICE QUIÉN GANÓ.
-        # Lo segundo lo sabe el lector, que deja en cada corrida la lista
-        # de las que siguen sin ganador. ⚠️ Sólo si esa lista es de las
-        # últimas horas: una vieja cerraría preguntas que siguen abiertas.
+        #
+        # 🔴 Y «LA LLAVE YA DICE QUIÉN GANÓ» TIENE QUE ESTAR ESCRITO EN ALGÚN LADO (19/11/2026). Era «no está en la lista
+        # que deja el lector» (`datos/batallas_sin_ganador.json`), y de esa lista una batalla sale por muchas razones que
+        # no son un ganador: la llave no se leyó en esa corrida (los últimos 25 mensajes del canal), el evento pasó a «sin
+        # campeón», ya estaba cargado con otro nombre o lo congeló el recálculo. 166 preguntas se cerraron así y 35 de
+        # ésas siguen «sin ganador» en su evento cargado. Tres casos de la auditoría del 19/11/2026:
+        #   · #630 ELITE FESTIVAL (ACAD, 13/11): «Calíz 🆚 erian 🆚 KRAVITZ» faltó en UNA corrida (c9a9bf205, 17/11
+        #     3:34 PM ET), se cerró, volvió a la lista a las 4:08 PM y la pregunta siguió cerrada;
+        #   · #387 MIDNIGHT MIAMI (DDF, 01/10): Miniboy y Nexuz, 49 días sin fila — con la pregunta abierta, R25 les
+        #     pagaba la ronda a los 28;
+        #   · #597 RED BULL COLOMBIA (LKR, 09/11): venció el veredicto de la final, la llave pasó a «sin campeón», sus dudas
+        #     dejaron de salir y «Majiztral 🆚 RICARD» se cerró en esa misma corrida. Majiztral tiene 0.
+        # Ahora cierra sólo una PRUEBA: una decisión, o el evento cargado (`datos/llaves_t1.json`) con esa batalla ganada.
+        # Lo leído en la corrida llega ahí antes que esto: el paso 1 carga (`procesar_entrada`) y recién el 2d barre.
+        # Sin prueba la pregunta se queda, y la de dieciseisavos, octavos o cuartos la cierra R25 a los 28 días (Dlx).
         try:
-            import datetime
-            import json
             import decidir as _D
             g = _D.decision_batalla(detalle)
             if g is not None:
                 return 'decidido: %s' % (('ganó ' + g) if g else 'no se jugó')
-            with io.open(os.path.join(BASE, 'datos', 'batallas_sin_ganador.json'),
-                         encoding='utf-8') as f:
-                d = json.load(f) or {}
-            t = datetime.datetime.strptime(d.get('t', ''), '%Y-%m-%dT%H:%M:%SZ')
-            # naive y en UTC, como `t`: `utcnow()` está deprecado desde 3.12
-            ahora = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
-            fresca = (ahora - t).total_seconds() < 3 * 3600
-            if fresca and detalle not in set(d.get('batallas') or []):
-                return 'la llave ya dice quién ganó'
+            lista = _lista_sin_ganador()
+            que, n = lo_que_dice_la_cargada(detalle, fila.get('Posible match'))
+            # ⚠️ SALVO QUE EL LECTOR LA SIGA TRAYENDO SIN GANADOR: entonces es una copia de la llave con los nombres
+            # crudos (FVS UNDER, #461) y la cierra R4 de ✅ Decidir escribiendo «No se jugó». Cerrada acá, sin decisión,
+            # el lector la seguiría trayendo, y se le preguntaría al organizador por una batalla que ya está cargada
+            if que == 'ganador' and not (lista is not None and detalle in lista):
+                return '%s: está ganada en el #%s cargado' % (LLAVE_DICE, n)
+            if lista is not None and detalle not in lista:
+                # ⚠️ EL 5 VIDAS SÍ SE CIERRA CUANDO SALE DE LA LISTA: su evento espera entero esta respuesta mientras está
+                # en la memoria de #veredictos (`escuchar.VER_DIAS`, 21 días), y cuando sale ya no se puede cargar. Lo
+                # dice el comentario de `VER_DIAS`; la razón dice eso y no que la llave lo resolvió
+                if _ES_VIDAS.search(str((_D.partes_batalla(detalle) or ('',) * 4)[3])):
+                    return 'el 5 vidas ya no está entre las batallas sin ganador del lector (sale de la memoria de #veredictos)'
+                # 🔤 y la misma batalla escrita de otra manera, que sigue abierta EN OTRA FILA y que el lector sí trae: el
+                # #630 pasó de «Calíz 🇲🇽 🆚 erian» a «caliz 🇲🇽 🆚 erian 🇵🇦» y quedaron dos preguntas. Antes la vieja se
+                # cerraba con la razón falsa; ahora con ésta, y sólo si la otra existe (`_ABIERTAS`, lo arma `barrer()`)
+                otra = sorted(x for x in _ABIERTAS.get(_D.clave_batalla(detalle), ()) if x != detalle and x in lista)
+                if otra:
+                    return 'la misma batalla sigue abierta, escrita «%s»' % otra[0].rsplit(' · ', 1)[-1]
         except Exception:                                # noqa: BLE001
             pass
         return ''
@@ -602,7 +806,18 @@ def barrer(dry=True):
     # ↩️ lo que Dlx deshizo en el Dashboard lo decide él: un alta deshecha cuyo Discord ya está en la Lista se volvía a
     # cerrar acá en la corrida siguiente (la revisión del 14/10/2026)
     no = _deshechas_filas()
-    for n, f in _filas_con_n(h):
+    con_n = list(_filas_con_n(h))
+    # 🔤 las batallas abiertas, para la que sigue abierta escrita de otra manera (ver `_resuelto_ya()`)
+    _ABIERTAS.clear()
+    try:
+        import decidir as _D
+        for _n, f in con_n:
+            f = [str(x).strip() for x in list(f) + [''] * ANCHO]
+            if f[1] == 'Batalla sin ganador' and f[5].lower() in ('', 'pendiente'):
+                _ABIERTAS.setdefault(_D.clave_batalla(f[3]), set()).add(f[3])
+    except Exception:                                    # noqa: BLE001
+        _ABIERTAS.clear()
+    for n, f in con_n:
         f = list(f) + [''] * ANCHO
         d = {c: str(f[j]).strip() for j, c in enumerate(COLS)}
         if (n, d['Tipo']) in no:
@@ -610,6 +825,10 @@ def barrer(dry=True):
         por = _resuelto_ya(d, resolver)
         if por:
             cierres.append((n, d['Tipo'], d['Detalle'], por))
+            # ⚠️ y la que se cierra ya no cuenta como abierta para las de abajo: dos grafías viejas no se cierran entre sí
+            if d['Tipo'] == 'Batalla sin ganador':
+                for v in _ABIERTAS.values():
+                    v.discard(d['Detalle'])
     if dry or not cierres:
         return cierres
     # 🔴 UNA SOLA LLAMADA. La cuota de escritura son 60 por minuto y el
@@ -759,6 +978,113 @@ def _self_check():
         _pedir, _hoja, _filas_con_n = _p, _h, _f
     ok(n == 1 and pedidos and pedidos[0][2]['json']['data'][0]['values'] == [['nuevo', 'Pendiente', '', '']],
        'la pregunta del campeón que ya no calza vuelve, con las batallas de ahora; la que se cerró con otra cosa, no')
+
+    # 🔴 LA BATALLA SE CIERRA CON UNA PRUEBA, NO PORQUE FALTÓ DE LA LISTA (19/11/2026). Los casos de la auditoría, con
+    # eventos cargados de mentira (los de verdad, recortados) y sin las decisiones de verdad: no cambian con el ciclo
+    import decidir as _DC
+    _db = _DC.decision_batalla
+    _sg, _cer = dict(_SG), list(_CERRADOS)
+    _lk = 'no aparece nadie después · https://discord.com/channels/%s'
+    _630 = 'ELITE FESTIVAL VOL. 1 · ACAD · 13/11 · octavos · caliz 🇲🇽 🆚 erian 🇵🇦 🆚 KRAVITZ 🇦🇷'
+    _630v = 'ELITE FESTIVAL VOL. 1 · ACAD · 13/11 · octavos · Calíz 🇲🇽 🆚 erian 🆚 KRAVITZ 🇦🇷'
+    _387 = 'MIDNIGHT MIAMI · DDF · 01/10 · cuartos · MINIBOY🇨🇱 🆚 NEXUZ🇵🇪'
+    _415 = 'NOCHE DE BOOMBAP · DDF · 06/10 · semifinales · ERIAN🇱🇰 🆚 CrisZJ🇵🇪'
+    _ll = {'630': {'nombre': 'ELITE FESTIVAL VOL. 1', 'sv': 'ACAD', 'fecha': '13/11',
+                   'links': ['https://discord.com/channels/765045834647339038/1309234583023124531/1570917198128615515'],
+                   'rondas': [{'r': 'Octavos', 'b': [[['caliz 🇲🇽', 'erian 🇵🇦', 'KRAVITZ 🇦🇷'], '',
+                                                      'sin ganador: espera en ✅ Decidir']]}]},
+           '387': {'nombre': 'MIDNIGHT MIAMI', 'sv': 'DDF', 'fecha': '01/10', 'links': [],
+                   'rondas': [{'r': 'Cuartos', 'b': [[['MINIBOY🇨🇱', 'NEXUZ🇵🇪'], '', 'sin ganador: espera en ✅ Decidir']]}]},
+           # la copia del #415: la misma semi ganada («Erian») y escrita otra vez sin ganador
+           '415': {'nombre': 'NOCHE DE BOOMBAP', 'sv': 'DDF', 'fecha': '06/10', 'links': [],
+                   'rondas': [{'r': 'Semifinales', 'b': [[['Erian', 'CrisZJ'], 'Erian', ''],
+                                                          [['erian 🇵🇦', 'CrisZJ🇵🇪'], '', 'sin ganador: espera en ✅ Decidir']]}]}}
+    try:
+        _DC.decision_batalla = lambda det: None
+        _SG['cargadas'] = (_ll, {'1570917198128615515': {'630'}})
+        # la lista de c9a9bf205 (17/11, 3:34 PM ET): fresca y SIN la batalla del #630
+        _SG['lista'] = {'COMPE CHOP NUEVO CEO · CH · 13/11 · octavos · Gocho 🆚 Eze'}
+        _ABIERTAS.clear()
+        v = _resuelto_ya({'Tipo': 'Batalla sin ganador', 'Estado': 'Pendiente', 'Detalle': _630,
+                          'Posible match': _lk % '765045834647339038/1309234583023124531/1570917198128615515'}, r)
+        ok(v == '', 'el #630 (ACAD, 13/11) faltó de la lista de UNA corrida y su evento cargado la tiene sin ganador: '
+                    'sigue abierta (era «%s»)' % LLAVE_DICE)
+        ok(_resuelto_ya({'Tipo': 'Batalla sin ganador', 'Estado': '', 'Detalle': _387, 'Posible match': ''}, r) == '',
+           'el #387 MIDNIGHT MIAMI (DDF, 01/10): su llave ya no se lee, pero no ganó nadie — sigue abierta, y R25 la '
+           'paga a los 28 días')
+        ok(_resuelto_ya({'Tipo': 'Batalla sin ganador', 'Estado': '', 'Posible match': '',
+                         'Detalle': 'X · FFA · 01/10 · octavos · A 🆚 B'}, r) == '',
+           'ni la de un evento que no está cargado: faltar de la lista no es una prueba')
+        v = _resuelto_ya({'Tipo': 'Batalla sin ganador', 'Estado': '', 'Detalle': _415, 'Posible match': ''}, r)
+        ok(v.startswith(LLAVE_DICE) and '#415' in v,
+           'la que el evento cargado tiene ganada (la copia del #415) sí se cierra, y dice dónde  (%s)' % v)
+        _SG['lista'] = {_415}
+        ok(_resuelto_ya({'Tipo': 'Batalla sin ganador', 'Estado': '', 'Detalle': _415, 'Posible match': ''}, r) == '',
+           'salvo que el lector la siga trayendo sin ganador: esa copia la cierra R4 escribiendo «No se jugó»')
+        _SG['lista'] = {'COMPE CHOP NUEVO CEO · CH · 13/11 · octavos · Gocho 🆚 Eze'}
+        _DC.decision_batalla = lambda det: 'NEXUZ🇵🇪' if det == _387 else None
+        ok(_resuelto_ya({'Tipo': 'Batalla sin ganador', 'Estado': '', 'Detalle': _387, 'Posible match': ''},
+                        r).startswith('decidido'), 'y la decidida, como siempre')
+        _DC.decision_batalla = lambda det: None
+        # 🔤 la misma batalla escrita de otra manera: la vieja se cierra sólo si la nueva está abierta Y en la lista
+        _SG['lista'] = {_630}
+        _ABIERTAS.update({_DC.clave_batalla(_630): {_630, _630v}})
+        v = _resuelto_ya({'Tipo': 'Batalla sin ganador', 'Estado': '', 'Detalle': _630v, 'Posible match': ''}, r)
+        ok(v.startswith('la misma batalla sigue abierta'),
+           'el #630 escrito «Calíz 🆚 erian» se cierra porque «caliz 🇲🇽 🆚 erian 🇵🇦» sigue abierta  (%s)' % v)
+        ok(_resuelto_ya({'Tipo': 'Batalla sin ganador', 'Estado': '', 'Detalle': _630, 'Posible match': ''}, r) == '',
+           'y la nueva, que el lector trae, no')
+        _ABIERTAS.clear()
+        ok(_resuelto_ya({'Tipo': 'Batalla sin ganador', 'Estado': '', 'Detalle': _630v, 'Posible match': ''}, r) == '',
+           'sin la otra abierta, la vieja tampoco se cierra')
+        # ❤️ el 5 vidas sale de la lista cuando sale de la memoria de #veredictos (`escuchar.VER_DIAS`): eso sí cierra
+        ok(_resuelto_ya({'Tipo': 'Batalla sin ganador', 'Estado': '', 'Posible match': '',
+                         'Detalle': 'MAÑANA DE LLUVIA · FFA · 07/10 · 5 vidas, batalla 3 · A 🆚 B'}, r).startswith('el 5 vidas'),
+           'el 5 vidas que ya no está en la lista se cierra, y la razón no dice que la llave lo resolvió')
+
+        # ↩️ lo que se cerró sin prueba, de vuelta
+        _SG['lista'] = set()
+        _fl = [(250, ['', 'Batalla sin ganador', 'llaves de Discord', _387, 'x', 'Resuelto', LLAVE_DICE, 'el ciclo']),
+               (251, ['', 'Batalla sin ganador', 'llaves de Discord', _387.replace('NEXUZ🇵🇪', 'Nexuz'), 'x', 'Resuelto',
+                      LLAVE_DICE, 'el ciclo']),
+               (386, ['', 'Batalla sin ganador', 'llaves de Discord', _415, 'x', 'Resuelto', LLAVE_DICE, 'el ciclo']),
+               (1348, ['', 'Batalla sin ganador', 'llaves de Discord', _630v, 'x', 'Resuelto', LLAVE_DICE, 'el ciclo']),
+               (1514, ['', 'Batalla sin ganador', 'llaves de Discord', _630, 'x', 'Pendiente', '', ''])]
+        rb = reabrir_batallas(_fl)
+        ok([x[0] for x in rb] == [251] and '#387' in rb[0][2],
+           'el #387 vuelve a ✅ Decidir porque su evento cargado la tiene sin ganador, una vez aunque esté escrita dos '
+           '(la última); el #415, que la tiene ganada, no; y el #630, que ya tiene la nueva abierta, tampoco  (%s)' % rb)
+        ok(reabrir_batallas([(250, _fl[0][1][:6] + ['decidido: ganó X', 'el ciclo'])]) == []
+           and reabrir_batallas([(250, _fl[0][1][:7] + ['Dlx'])]) == []
+           and reabrir_batallas([_fl[0]], no={(250, 'Batalla sin ganador')}) == [],
+           'lo que se cerró con otra razón, lo que contestó Dlx y lo que deshizo en el Dashboard no se reabren')
+        _DC.decision_batalla = lambda det: '(nadie siguió)'
+        ok(reabrir_batallas([_fl[0]]) == [], 'ni lo que hoy ya tiene decisión')
+        _DC.decision_batalla = lambda det: None
+        # y la que vuelve a la lista con el mismo texto, desde `anotar_varios()` (el #630 a las 4:08 PM del 17/11)
+        _SG['lista'] = {_630v}
+        pedidos[:] = []
+        _pedir = lambda metodo, cola, **kw: pedidos.append((metodo, cola, kw)) or {}   # noqa: E731
+        _hoja = lambda: _H()                                                           # noqa: E731
+        # (una fila que no existe: `anotar_varios()` mira también lo que Dlx deshizo en el Dashboard, que es de verdad)
+        _filas_con_n = lambda h: [(91348, _fl[3][1])]                                  # noqa: E731
+        _lst = globals()['_lista_sin_ganador']
+        try:
+            # ⚠️ `anotar_varios()` relee la lista del archivo (la escribe el lector justo antes): acá, la de mentira
+            globals()['_lista_sin_ganador'] = lambda: {_630v}
+            n = anotar_varios([('Batalla sin ganador', 'llaves de Discord', _630v, 'no aparece nadie después · L')])
+        finally:
+            globals()['_lista_sin_ganador'] = _lst
+        ok(n == 0 and [x[2]['json']['data'] for x in pedidos if x[0] == 'POST']
+           == [[{'range': 'Pendientes!E91348:H91348', 'values': [['no aparece nadie después · L', 'Pendiente', '', '']]}]],
+           'la que vuelve a la lista sin ganador y el ciclo había cerrado se reabre, en su fila y con el link de hoy')
+    finally:
+        _pedir, _hoja, _filas_con_n = _p, _h, _f
+        _DC.decision_batalla = _db
+        _SG.clear()
+        _SG.update(_sg)
+        _CERRADOS[:] = _cer
+        _ABIERTAS.clear()
     # ↩️ barrer saltea sólo las filas que deshacer reabrió de verdad
     import shutil
     import tempfile

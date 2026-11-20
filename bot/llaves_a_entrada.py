@@ -3963,6 +3963,65 @@ def _eventos_cargados():
         except (OSError, ValueError, AttributeError):
             _EVENTOS_CARGADOS[0] = {}
     return _EVENTOS_CARGADOS[0]
+def cargada_de(g, nom, sv, fec, cargadas=None):
+    """El evento YA CARGADO (`datos/llaves_t1.json`) que es este grupo, o None.
+
+    ⚠️ POR EL MENSAJE DE LA LLAVE, que es lo que no cambia: los `links` que guardó el evento contra los mensajes del
+    grupo. Si ninguno, por (nombre, servidor, fecha) cuando es UNO solo y no es «(sin titulo)» —el 10/11 LKR tuvo cinco
+    llaves sin título, y la de una no es la de otra—. Dos eventos con el mismo mensaje: ninguno, que no se elige."""
+    cargadas = _cargadas() if cargadas is None else cargadas
+    mids = {str(h.get('msg_id') or '') for h in g.get('llaves') or []} - {''}
+    xs = [ll for ll in cargadas if ll.get('sv') == sv
+          and mids & {str(u).rstrip('/').rsplit('/', 1)[-1] for u in ll.get('links') or []}]
+    if xs:
+        return xs[0] if len(xs) == 1 else None
+    if E.norm(nom) == E.norm('(sin titulo)'):
+        return None
+    xs = [ll for ll in cargadas if ll.get('sv') == sv and ll.get('fecha') == fec and E.norm(ll.get('nombre')) == E.norm(nom)]
+    return xs[0] if len(xs) == 1 else None
+
+
+def de_veredicto_cargado(d_grupo, cargada, k=None):
+    """⚖️ `[(duda, ganador)]`: las batallas sin ganador de esta lectura que el EVENTO CARGADO ya tiene ganadas por
+    #veredictos. `ganador` es el lado de la duda, como lo escribe esta lectura. Pura con `k` (`_clave_rapero()`).
+
+    🔴 EL VEREDICTO VENCE Y EL EVENTO NO (19/11/2026). La batalla de #veredictos se guarda `escuchar.VER_BAT_DIAS` (7
+    días) y la llave se sigue leyendo semanas. A los 7 días la final que sólo decía #veredictos volvía sin ganador: el
+    evento —ya cargado, con su campeón en `Resultados`— pasaba a «sin campeón», iba como «Bracket incompleto» falso,
+    sus dudas dejaban de salir y entraba a la cola de relectura para siempre. En el #597 RED BULL COLOMBIA (LKR, 09/11)
+    «Majiztral 🆚 RICARD» se cerró en esa misma corrida (`pendientes._resuelto_ya()`) y Majiztral sigue con 0. En la
+    cola de relectura, el 19/11 a las 10 PM ET: el #526 llevaba 888 corridas, el #557 407, el #594 139 y el #597 128. Lo
+    que el veredicto dijo ya está escrito en el evento cargado («ganador según #veredictos»): de ahí vuelve, con la
+    misma nota, así cargarlo otra vez no cambia nada.
+
+    ⚠️ SÓLO LO QUE DECIDIÓ #VEREDICTOS. Otra batalla ganada en el evento cargado y sin ganador en la lectura es otra
+    cosa —una copia de la llave con los nombres crudos, la R4 de ✅ Decidir—. Y sólo si los lados son los mismos, uno a
+    uno, por cómo los cuenta el ranking («RICARD» es Richard): si no se sabe cuál es el ganador, no vuelve."""
+    k = k or _clave_rapero()
+    try:
+        import decidir as DEC
+        rc = DEC.ronda_canon
+    except Exception:                                    # noqa: BLE001
+        def rc(r):
+            return E.norm(r)
+    out = []
+    for d in d_grupo or ():
+        if len(d) < 5 or len(d[4] or ()) < 2:
+            continue
+        q = [k(x) for x in d[4]]
+        if '' in q or len(set(q)) != len(q):
+            continue
+        for R in (cargada or {}).get('rondas') or []:
+            if rc(R.get('r')) != rc(d[1]):
+                continue
+            for b in R.get('b') or []:
+                if (len(b) < 3 or 'veredictos' not in str(b[2] or '').lower() or not str(b[1] or '').strip()
+                        or sorted(k(x) for x in b[0] or []) != sorted(q)):
+                    continue
+                gan = [x for x in d[4] if k(x) == k(b[1])]
+                if len(gan) == 1 and not any(o is d for o, _g in out):
+                    out.append((d, gan[0]))
+    return out
 
 
 def _cargadas():
@@ -5348,6 +5407,41 @@ def _self_check():
         mal += not ok
         print('   %s %s' % ('✅' if ok else '🔴', que))
 
+    # ⚖️ EL #597 RED BULL COLOMBIA (LKR, 09/11/2026): la final la decía sólo #veredictos, el veredicto venció a los 7 días
+    # y el evento cargado —campeón Richard— volvía «sin campeón». Del evento cargado vuelve la final, y nada más
+    print('\n  ⚖️ lo que decidió #veredictos y ya venció')
+    _c597 = {'n': 597, 'nombre': 'RED BULL COLOMBIA', 'sv': 'LKR', 'fecha': '09/11',
+             'links': ['https://discord.com/channels/1558611504046153750/1560645507095728278/1569438907714769002'],
+             'rondas': [{'r': 'Cuartos', 'b': [[['Richard', 'Mosqui'], 'Richard', ''],
+                                               [['Majiztral 🇨🇴', 'RICARD'], '', 'sin ganador: espera en ✅ Decidir']]},
+                        {'r': 'Final', 'b': [[['Richard', 'Vandu'], 'Richard', 'ganador según #veredictos']]}]}
+    _otra = dict(_c597, n=601, nombre='(sin titulo)', links=[], rondas=[])
+    _k597 = lambda x: {'ricard': 'richard'}.get(E.norm(x), E.norm(x))      # noqa: E731  (el ranking: RICARD es Richard)
+    _fin = ('RED BULL COLOMBIA', 'FINAL', 'RICARD vs VANDU', 'última ronda y no dice campeón', ['RICARD', 'VANDU'])
+    _cua = ('RED BULL COLOMBIA', 'CUARTOS', 'Majiztral 🇨🇴 vs RICARD', 'no aparece nadie después',
+            ['Majiztral 🇨🇴', 'RICARD'])
+    _rv0 = de_veredicto_cargado([_cua, _fin], _c597, _k597)
+    _g597 = {'llaves': [{'msg_id': '1569438907714769002'}]}
+    casos = [
+        ('el grupo es el evento cargado por el mensaje de su llave, aunque se llame distinto; sin el mensaje, por el '
+         'nombre, y un «(sin titulo)» sin mensaje no es ninguno',
+         (cargada_de(_g597, 'OTRO NOMBRE', 'LKR', '09/11', [_c597, _otra]) or {}).get('n') == 597
+         and (cargada_de({'llaves': [{'msg_id': '1'}]}, 'RED BULL COLOMBIA', 'LKR', '09/11', [_c597]) or {}).get('n')
+         == 597 and cargada_de({'llaves': [{'msg_id': '1'}]}, '(sin titulo)', 'LKR', '09/11', [_otra]) is None),
+        ('la final que dijo #veredictos vuelve del evento cargado, con el lado como lo escribe la llave (RICARD)',
+         [(d[1], g_) for d, g_ in _rv0] == [('FINAL', 'RICARD')]),
+        ('y la de cuartos que el evento cargado tiene sin ganador sigue siendo una duda',
+         not any(d is _cua for d, _g in _rv0)),
+        ('lo que el evento cargado ganó sin #veredictos no vuelve: eso es otra cosa (la copia, R4 de ✅ Decidir)',
+         de_veredicto_cargado([_fin], dict(_c597, rondas=[{'r': 'Final', 'b': [[['Richard', 'Vandu'], 'Richard', '']]}]),
+                              _k597) == []),
+        ('ni si los lados no son los mismos', de_veredicto_cargado(
+            [_fin[:4] + (['RICARD', 'MOSQUI'],)], _c597, _k597) == []),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+
     # 📬 EL BUZÓN EN VEZ DE LA HOJA `Entrada` (etapa 3a, 11/11/2026): lo que deja el lector es lo que lee el procesador,
     # sin duplicar en dos corridas seguidas, y el 5 vidas no pierde sus revanchas. Sin credenciales: anda en CI
     print('\n  el buzón, de ida y vuelta')
@@ -5514,6 +5608,7 @@ def main():
     _releer = E.releer_pendientes()   # 🔁 las llaves incompletas que se releen antes de preguntar (`marcar_releer()`)
     esperan, vidas_cargados, vidas_b = [], [], []   # los 5 vidas de #veredictos
     de_veredictos = []                                # las llaves que se cargaron como se jugaron, de #veredictos
+    de_veredicto_viejo = []                           # ⚖️ lo de #veredictos que venció, del evento cargado
     links_llaves = {}                   # 'evento|servidor|fecha' -> [links]
     podio_ev = {}                       # 'evento|servidor|fecha' -> {nombre: id}
     ident_ev = {}                       # 'evento|servidor|fecha' -> lo de identidad_de_grupo()
@@ -5889,6 +5984,27 @@ def main():
                     'notas': ('triple (%d bandas); ' % len(d[4]) if len(d[4]) > 2 else '')
                     + 'ganador: ✅ Decidir'})
         d_grupo = quedan
+        # ⚖️ Y LO QUE DECIDIÓ #VEREDICTOS Y YA VENCIÓ, del evento cargado (19/11/2026): ver `de_veredicto_cargado()`. Sin
+        # esto el #597 —cargado, con campeón— pasaba a «sin campeón» a los 7 días del veredicto de su final
+        _rv = []
+        if ligas and d_grupo and limpias:
+            _cv = cargada_de(g, nom, ligas[0], fec)
+            _rv = de_veredicto_cargado(d_grupo, _cv) if _cv else []
+            for d, gan in _rv:
+                for otro in [x for x in d[4] if x != gan]:
+                    limpias.append({
+                        'evento': base.get('evento') or nom, 'servidor': base.get('servidor') or ligas[0],
+                        'fecha': base.get('fecha') or fec,
+                        'participantes': base.get('participantes') or len(g['plantel']),
+                        'ronda': d[1].lower(), 'ladoA': gan, 'ladoB': otro, 'ganador': gan,
+                        # ⚠️ LA MISMA NOTA QUE CUANDO EL VEREDICTO ESTABA (`filas_de()`, que sólo lo usa con dos
+                        # lados): la carga sale igual, y la corrida siguiente lo vuelve a encontrar en el evento cargado
+                        'notas': 'ganador según #veredictos'})
+            if _rv:
+                _usadas = {id(d) for d, _g in _rv}
+                d_grupo = [d for d in d_grupo if id(d) not in _usadas]
+                de_veredicto_viejo.append((nom, ligas[0], fec, len(_rv), _cv.get('n')))
+                limpias = por_bandera(otro_en_evento(otro_en_servidor(limpias, ligas[0])))
         # y las filas que sumó ✅ Decidir, con los nombres que en ESE servidor son otra persona (`otro_en_servidor()` ya
         # corrió sobre las leídas; aplicarlo otra vez no cambia lo que ya estaba): «Yo mc» en FFA es Cronox (07/10/2026)
         if decididas and ligas:
@@ -5903,7 +6019,7 @@ def main():
         # quien jugó una batalla decidida no constaba en esa ronda: en la DEM UZBEKISTAN (FFA, 06/10) Provenza ganó sus
         # cuartos como «za» —«pasó Za», Dlx— y salía «Walk-in 2» en semis; y Saz, que entró de reemplazo a esos
         # cuartos, no salía walk-in. Sólo en las llaves con algo decidido en esta corrida: las demás no cambian.
-        if decididas > _dec0 and limpias and not any(h.get('vidas') for h in g['llaves']):
+        if (decididas > _dec0 or _rv) and limpias and not any(h.get('vidas') for h in g['llaves']):
             for f in limpias:
                 if 'Walk-in' in str(f.get('notas') or ''):
                     f['notas'] = '; '.join(x for x in re.split(r'\s*;\s*', f['notas'])
@@ -6042,6 +6158,8 @@ def main():
         print('   ❤️ %s (%s · %s): 5 vidas de #veredictos, %d batalla(s)' % (ev, sv_i, fec_i, nb))
     for ev, sv_i, fec_i, nb in de_veredictos:
         print('   ⚖️ %s (%s · %s): la llave como se jugó, de #veredictos (%d batallas)' % (ev, sv_i, fec_i, nb))
+    for ev, sv_i, fec_i, nb, n_c in de_veredicto_viejo:
+        print('   ⚖️ %s (%s · %s): %d batalla(s) de #veredictos que ya venció, del #%s cargado' % (ev, sv_i, fec_i, nb, n_c))
     for ev, nb in esperan:
         print('   ⏸️ %s: 5 vidas que espera %d batalla(s) en ✅ Decidir' % (ev, nb))
     if decididas:
@@ -6274,9 +6392,12 @@ def main():
              if not any(d[0] == ev for d in batallas_q)]
     # 📢 las canceladas nuevas, antes que nada: lo de abajo ya depende de que se sepa que se retuvieron
     guardar_canceladas()
-    # ⚠️ Y LA LISTA DE LAS QUE SIGUEN SIN GANADOR, para que `Pendientes` cierre
-    # sola la pregunta de una batalla que el organizador completó en Discord
-    # (ver `pendientes._resuelto_ya()`). Se escribe en cada corrida.
+    # ⚠️ Y LA LISTA DE LAS QUE SIGUEN SIN GANADOR. Se escribe en cada corrida.
+    # 🔴 Faltar de acá NO es «el organizador la completó» (19/11/2026): una
+    # batalla sale también si su llave no se leyó o su evento pasó a «sin
+    # campeón». `pendientes._resuelto_ya()` la cierra con una prueba —una
+    # decisión, o ganada en el evento cargado—, y `anotar_varios()` reabre la
+    # que vuelve acá después de cerrada (`pendientes.reabrir_batallas()`).
     try:
         with io.open(os.path.join(BASE, 'datos', 'batallas_sin_ganador.json'), 'w',
                      encoding='utf-8', newline='\n') as _f:
