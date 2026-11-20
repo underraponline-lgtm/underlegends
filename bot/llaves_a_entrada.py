@@ -1449,8 +1449,10 @@ def codigo_servidor(guild_id):
     return None, 'desconocido'
 
 
-def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None, formato=''):
+def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None, formato='', hist=None, conocidos=None):
     """(filas para `Entrada`, dudas, sabidas) de UNA llave. `formato`: lo que dice su anuncio (`formato_de()`).
+    `hist` y `conocidos` —opcionales, para el self-check— reemplazan a `datos/inscritos_hist.json` y a las
+    inscripciones de `anuncios.json` (`inscriptos_de()`), así la prueba no depende de qué se cayó de la ventana.
 
     🔴 `nombre` LO PONE EL GRUPO, Y ESO CIERRA UNA GRIETA DE COMPOSICION.
     `titulo()` dice en su propio docstring *«solo para NOMBRARLO, nunca
@@ -1538,9 +1540,15 @@ def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None, formato=''):
     # siendo él (02/10/2026, Oasis como «Park-Ji Sung🇰🇷»). Ver `personas()`.
     _q0 = _q = personas(sv, hallazgo.get('menciones'))
     # 🔤 Y LA GRAFÍA CORTA DE QUIEN SE ANOTÓ PARA ESTE EVENTO, cuando desaparece justo donde entra él (OJITOS y SOUL B,
-    # #648): ver `quien_con_grafias()`. La llave de #veredictos ya viene resuelta y no pasa por acá
+    # #648): ver `quien_con_grafias()`. La llave de #veredictos ya viene resuelta y no pasa por acá. ⚠️ Sin los nombres
+    # que Dlx decidió para ESTE evento (revisión del 20/11/2026): ésos los cambia `otro_en_evento()` después
     if hallazgo.get('res') is None:
-        _q = quien_con_grafias(_q0, sv, [hallazgo])
+        try:
+            import decidir as DEC
+            _dec = DEC.quien_en_evento(ev, sv, fecha) or {}
+        except Exception:                                # noqa: BLE001
+            _dec = {}
+        _q = quien_con_grafias(_q0, sv, [hallazgo], hist=hist, decididos=_dec)
     # 👥 EL MISMO NOMBRE CON OTRA BANDERA EN DOS BATALLAS DE LA MISMA RONDA: ver `homonimos_de_ronda()`. Los que son dos
     # —o no se sabe— van a `resolver()` como están escritos; los 'dos', después, con su nombre de la Lista. ⚠️ Con el
     # formato del anuncio (revisión del 20/11/2026), como `marcar_revividos()`: si no, en un evento que dice
@@ -1549,7 +1557,7 @@ def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None, formato=''):
     homs = homonimos_de_ronda(txt, sv, formato=formato)
     # 🔑 la llave como se jugó, de #veredictos, ya viene resuelta: ver `hallazgo_de_veredicto()`
     res = _con_su_nombre(hallazgo['res'], homs) if hallazgo.get('res') is not None else _con_su_nombre(
-        E.resolver(txt, conocidos=inscriptos_de(sv), ids=ids, quien=_q,
+        E.resolver(txt, conocidos=inscriptos_de(sv) if conocidos is None else conocidos, ids=ids, quien=_q,
                    separar={k for k, d in homs.items() if d['es'] != 'uno'}), homs)
     # y los que no se sabe, para preguntarlos: ver `main()`
     hallazgo['_homonimos'] = [d for d in homs.values() if d['es'] is None]
@@ -1725,8 +1733,9 @@ def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None, formato=''):
     # con el de las grafías: con ése, el nombre que hay que cambiar ya «es alguien» y no se cambiaba, y lo hacía después
     # `main()` según hubiera o no una batalla decidida antes en la corrida (#479, #372: el resultado dependía del orden)
     if filas and hallazgo.get('res') is None:
-        filas = con_integrantes(filas, sv, [hallazgo])
-        filas, hallazgo['_grafias'] = grafias_del_evento(filas, sv, [hallazgo], gente_grupo or gente, quien=_q0)
+        filas = con_integrantes(filas, sv, [hallazgo], conocidos=conocidos, hist=hist)
+        filas, hallazgo['_grafias'] = grafias_del_evento(filas, sv, [hallazgo], gente_grupo or gente, quien=_q0,
+                                                         hist=hist)
     return filas, dudas, sabidas
 
 
@@ -1737,7 +1746,15 @@ def con_integrantes(filas, sv, llaves, conocidos=None, hist=None):
     """👥 Las filas con cada integrante de un equipo que nadie conoce llevado a la inscripción de una persona que se anotó
     para ESTE evento (`llaves`, ver `inscritos_del_evento()`): la regla 3 de la canonización, integrante por integrante
     (`escuchar.canonizador()`, `integrantes`). Los lados, el ganador y los equipos de «cobra:» y «también pasa:».
-    `conocidos` —opcional— son las inscripciones (`inscriptos_de()`), y `hist` las de `inscritos_hist.json`."""
+    `conocidos` —opcional— son las inscripciones (`inscriptos_de()`), y `hist` las de `inscritos_hist.json`.
+
+    ⚠️ QUIÉN SE ANOTÓ SALE DE `inscritos_hist.json`, PERO EL NOMBRE QUE SE PONE SALE DE `anuncios.json` (revisión del
+    20/11/2026). `del_evento` sólo filtra el mapa de `escuchar.canonizador()`, que se arma con `inscriptos_de()`: las
+    4.000 inscripciones más nuevas. La de la #629, «Park-Ji Sung🇰🇷» (ACAD, 13/11), está hoy en esa ventana —el 20/11
+    iba del 17/10 al 20/11— y se cae a mediados de diciembre; desde ahí, releer la #629 o recalcularla vuelve a dar
+    «Park ji sunk» y Oasis pierde los 2.625 de la semi. `inscritos_hist.json` no guarda la inscripción como se escribió
+    (sólo el nombre normalizado y la bandera), así que armar el candidato con eso le pondría a la fila «parkjisung🇰🇷».
+    Queda para un punto aparte, medido antes con `comparar_lector`."""
     if conocidos is None:
         if sv not in _INTEG:
             c = E.canonizador(inscriptos_de(sv))
@@ -1766,15 +1783,15 @@ def con_integrantes(filas, sv, llaves, conocidos=None, hist=None):
     return filas
 
 
-def _con_grafias_de_grupo(filas, sv, g, quien=None):
+def _con_grafias_de_grupo(filas, sv, g, quien=None, hist=None, conocidos=None):
     """Las filas de un grupo con `con_integrantes()` y `grafias_del_evento()` otra vez: las que suma ✅ Decidir salen de
     la pregunta con el nombre como se leyó. Lo leído ya pasó por `filas_de()`, y pasarlo otra vez no lo cambia. Lo que
-    cambia se suma a lo de la primera llave del grupo, para el resumen."""
+    cambia se suma a lo de la primera llave del grupo, para el resumen. `hist` y `conocidos`, para el self-check."""
     if not filas or not sv:
         return filas
     llaves = g.get('llaves') or []
-    filas, cambios = grafias_del_evento(con_integrantes(filas, sv, llaves), sv, llaves, g.get('plantel') or (),
-                                        quien=quien)
+    filas, cambios = grafias_del_evento(con_integrantes(filas, sv, llaves, conocidos=conocidos, hist=hist), sv, llaves,
+                                        g.get('plantel') or (), quien=quien, hist=hist)
     if cambios and g.get('llaves'):
         g['llaves'][0]['_grafias'] = list(g['llaves'][0].get('_grafias') or []) + cambios
     return filas
@@ -1880,6 +1897,28 @@ def _en_cada_nombre(filas, f):
 #     misma prueba de arriba (`grafias_del_evento()`), o con la de `quien_con_grafias()`: que ese nombre desaparezca
 #     justo cuando entra, como walk-in, la persona de esa cuenta.
 # Y con letras suficientes: un nombre de 3 o 4 letras a una de otro es otro nombre, no un tipeo («123» y «223»).
+#
+# 🔴 UNA INSCRIPCIÓN SUELTA CON OTRO NOMBRE NO ES UN DISFRAZ (revisión del 20/11/2026). La regla de arriba daba por buena
+# la inscripción de una cuenta con un nombre que no es el suyo, y el repo ya decía lo contrario: `decidir.dos_nombres()`
+# (2.49, con el «sí» de Dlx) pide dos pruebas porque «una inscripción suelta con otro nombre es casi siempre alguien
+# anotando a un amigo» —Player a «Steven» en la COMPE DEL VACILE 1 (#368, URBF, 28/09)—, y `_inscripciones_solas()` y
+# `indiceVivo()` de `avisos.js` toman por anotador a la cuenta que usa dos nombres. «Que el dueño no juegue con otro
+# nombre» no separa al amigo del disfraz: en los dos casos el dueño no juega. Medido sobre `llaves_t1.json` con estos
+# `_objetivos()`: «Stevenn🇨🇴» pasaba a Player en #368; «LARIX🇦🇷» a Terry en TORNEOS (#620, LKR, 05/11), cuando para
+# el sistema «larrix» es Filozico; «Nitroo🇨🇱» a Hedorah en #654 (LKR, 16/11), y «nitro» lo anotaron otras dos cuentas.
+# Por eso, en los objetivos de inscripción (`_objetivos()`):
+#   (a) nunca un nombre que el sistema le da a OTRA persona (`personas(sv)`): «larrix» es Filozico;
+#   (b) nunca uno que anotaron dos cuentas o más en ese servidor, desde siempre hasta que terminó el evento
+#       (`firmas_hasta()`): «nitro», «kodigo»;
+#   (c) y para la fila (`grafias_del_evento()`), sólo la grafía de un nombre que el sistema YA le da a esa persona
+#       —la Lista, los AKAs o la inscripción de su propia cuenta (`personas(sv)`)—: así la grafía nunca confía más que
+#       el nombre exacto, que antes quedaba desconocido mientras su abreviatura sí era alguien («Lobo Estepario» y
+#       «LOBO E.»). «Mr Still Billin» es Over porque «Mr Still Ballin» ya es Over en los AKAs (#479), «CEEGE» es IFX
+#       por «Ceegee» (#372), y «LANCER L» es Player por el alias de LKR (#659); «wei shenlong» (#416) y «LOBO E.» (LKR,
+#       10/11) vuelven a ✅ Decidir con su pista.
+# La progresión (`quien_con_grafias()`) se queda sin (c): su segunda prueba —que el nombre desaparezca justo donde entra
+# esa persona como walk-in— sí separa al amigo, que no se va de la llave cuando entra el dueño. Con (a) y (b), «OJITOS»
+# sigue siendo Soulb en la #648.
 
 #: el comienzo de otro nombre, desde estas letras: «OJITOS» de «Ojitos melancólicos», «LOBO E.» de «Lobo Estepario»
 GRAFIA_PREFIJO = 5
@@ -1941,25 +1980,46 @@ def _hist_por_sv():
     return _HIST[0]
 
 
+def _ventana_evento(llaves):
+    """`(desde, hasta)` en ms: de `GRAFIA_VENTANA_H` horas antes de la primera llave a la última vez que se tocó una.
+    `None` si las llaves no dicen cuándo."""
+    ts = [m for h in llaves or () for m in (_ms_de(h.get('cuando')), _ms_de(h.get('editado'))) if m]
+    if not ts:
+        return None
+    return min(_ms_de(h.get('cuando')) or min(ts) for h in llaves) - GRAFIA_VENTANA_H * 3600000, max(ts)
+
+
+def _filas_hist(sv, hist=None):
+    """`[(ms, cuenta, nombre normalizado)]` de `sv`: las de `datos/inscritos_hist.json`, o las de `hist` (el self-check)."""
+    if hist is None:
+        return _hist_por_sv().get(sv) or ()
+    return [((int(f[0]) >> 22) + 1420070400000, str(f[2]), E.norm(f[3])) for f in hist
+            if (f[1] or '') == sv and str(f[0]).isdigit() and f[2] and E.norm(f[3])]
+
+
 def inscritos_del_evento(sv, llaves, hist=None):
     """`{cuenta: {nombres normalizados}}`: quién se anotó en `sv` para el evento de `llaves` y con qué nombres.
 
     El evento va de `GRAFIA_VENTANA_H` horas antes de la primera llave hasta la última vez que se tocó una. `hist`
     —opcional, para el self-check— son filas como las de `datos/inscritos_hist.json`."""
-    ts = [m for h in llaves or () for m in (_ms_de(h.get('cuando')), _ms_de(h.get('editado'))) if m]
-    if not ts:
+    v = _ventana_evento(llaves)
+    if not v:
         return {}
-    desde = min(_ms_de(h.get('cuando')) or min(ts) for h in llaves) - GRAFIA_VENTANA_H * 3600000
-    hasta = max(ts)
-    if hist is None:
-        filas = _hist_por_sv().get(sv) or ()
-    else:
-        filas = [((int(f[0]) >> 22) + 1420070400000, str(f[2]), E.norm(f[3])) for f in hist
-                 if (f[1] or '') == sv and str(f[0]).isdigit() and f[2] and E.norm(f[3])]
     out = collections.defaultdict(set)
-    for t, did, n in filas:
-        if desde <= t <= hasta:
+    for t, did, n in _filas_hist(sv, hist):
+        if v[0] <= t <= v[1]:
             out[did].add(n)
+    return dict(out)
+
+
+def firmas_hasta(sv, llaves, hist=None):
+    """`{nombre normalizado: {cuentas}}`: qué cuentas anotaron cada nombre en `sv`, desde siempre hasta que terminó el
+    evento de `llaves`. Hasta el evento y no hasta hoy, para que releer la llave dé lo mismo dentro de un mes."""
+    v = _ventana_evento(llaves)
+    out = collections.defaultdict(set)
+    for t, did, n in (_filas_hist(sv, hist) if v else ()):
+        if t <= v[1]:
+            out[n].add(did)
     return dict(out)
 
 
@@ -1985,11 +2045,14 @@ def _nombre_de_persona():
     return _NOMBRE_DE[0]
 
 
-def _objetivos(sv, ev_insc, alias_sv=None):
+def _objetivos(sv, ev_insc, alias_sv=None, firmas=None, conocido=False):
     """`[(nombre normalizado, persona, por qué)]`: contra qué se acepta una grafía en ESTE evento. Ver arriba.
 
-    Sin `alias_sv`, sólo las inscripciones del evento; con él, también los alias de ese servidor de quien se anotó."""
+    Sin `alias_sv`, sólo las inscripciones del evento; con él, también los alias de ese servidor de quien se anotó.
+    `firmas` (`firmas_hasta()`) saca el nombre que anotaron dos cuentas o más —(b), revisión del 20/11/2026—, y
+    `conocido` deja sólo el que el sistema ya le da a esa persona —(c), para la fila—. (a) va siempre."""
     idx, lista = _personas_base()
+    q = personas(sv)
     out = []
     for did, ns in ev_insc.items():
         p = 'id:%s' % did
@@ -1999,6 +2062,17 @@ def _objetivos(sv, ev_insc, alias_sv=None):
         # ⚠️ y lo escrito no es OTRA persona de la Lista: entonces anotó a un amigo, no se disfrazó (como
         # `gente_evento._quien_jugo()`, 17/11/2026, «Motera»)
         if ((idx.get(n) or set()) & lista) - {p}:
+            continue
+        # 🔴 (a) ni de otra persona para el sistema: «larrix» es Filozico (su cuenta lo anotó tres veces en LKR), y
+        # Terry lo anotó una sola, en TORNEOS (#620, 05/11)
+        ps = set(q(n))
+        if ps - {p}:
+            continue
+        # 🔴 (b) ni un nombre que anotaron dos cuentas o más hasta el evento: «nitro» en LKR (#654, 16/11)
+        if firmas is not None and len(firmas.get(n) or ()) > 1:
+            continue
+        # 🔴 (c) para la fila, sólo lo que el sistema ya sabe de esa persona: «steven» no es Player (#368)
+        if conocido and p not in ps:
             continue
         out.append((n, p, 'su cuenta se anotó «%s» para este evento' % n))
     for a, r in (alias_sv or {}).items():
@@ -2034,15 +2108,19 @@ def _lo_que_dijo_dlx():
 
 def _se_puede_unir(k, t, real):
     """¿Nada de lo decidido impide que `k` (escrito) sea `real` por la grafía `t`? Ni troll, ni unión deshecha, ni un
-    par «no confundir» de `akas.json` (`Blood`/`Bloody`)."""
+    par «no confundir» de `akas.json` (`Blood`/`Bloody`).
+
+    🔴 NI EN LO ESCRITO NI EN LO INSCRIPTO (revisión del 20/11/2026). Se miraba sólo `k`, y la grafía lo esquivaba: Dlx
+    marcó «Los dueños de tu burra» como troll (`no_rankear`), la cuenta de Prodigy lo anotó en la #405 (FFA, 05/10) como
+    nombre de pareja, y «LOS DUEÑOS DE TU BURR» pasaba a Prodigy por prefijo. Hoy no está en ninguna llave cargada."""
     trolls, deshechos = _lo_que_dijo_dlx()
     r = E.norm(real)
     dist = E._distintos()
-    return (k not in trolls and (k, r) not in deshechos
+    return (k not in trolls and t not in trolls and (k, r) not in deshechos and (t, r) not in deshechos
             and frozenset((k, r)) not in dist and frozenset((k, t)) not in dist)
 
 
-def quien_con_grafias(quien, sv, llaves, hist=None):
+def quien_con_grafias(quien, sv, llaves, hist=None, decididos=None):
     """🔤 `quien` (`personas()`) que, para el nombre que no conoce, da la persona que se anotó para ESTE evento con un
     nombre del que ése es una grafía corta o con una letra cambiada. Ver arriba, punto 20.
 
@@ -2051,16 +2129,37 @@ def quien_con_grafias(quien, sv, llaves, hist=None):
     V.3 (#648, CH, 15/11): «OJITOS» no sigue después de octavos y en cuartos aparece «SOUL B», que no jugó octavos; la
     cuenta de Soulb se anotó «Ojitos melancólicos 🇨🇱» a las 9:02 PM y la llave es de las 9:04. Pasa OJITOS, con el
     nombre de cuartos: Lvel cobra sus octavos (no tenía nada) y Soulb los cuartos enteros (cobraba la mitad, walk-in).
+
+    🔴 REVISIÓN DEL 20/11/2026, tres cosas:
+      · los objetivos sin (a) ni (b) —ver arriba—: «LARIX🇦🇷» de TORNEOS (#620) no es Terry, y «Nitroo🇨🇱» de la #654
+        no es Hedorah;
+      · NI UN NOMBRE QUE DLX DECIDIÓ PARA ESTE EVENTO (`decididos`, `decidir.quien_en_evento()`), como en
+        `grafias_del_evento()`. Acá hacía más falta: `resolver()` le pone el nombre de la ronda siguiente —OJITOS pasa
+        a «SOUL B» en su fila de octavos—, y después `otro_en_evento()` ya no encuentra el nombre para aplicar lo que
+        Dlx dijo;
+      · ⚠️ Y EL NOMBRE EXACTO DE LA INSCRIPCIÓN NO, aunque eso deje una incoherencia: la abreviatura se une y el nombre
+        entero no —`grafia_cerca()` no da nada si son iguales, y `personas()` deja afuera a la cuenta que anota dos
+        nombres—, así que una llave con «OJITOS» y «Ojitos melancólicos» partiría a la misma persona en Soulb y un
+        desconocido (hoy no hay ninguna así). Se probó unir también el exacto con la misma prueba, y `comparar_lector`
+        mostró el problema: en RAP SIN GROSERIAS 4 (#591, FDS, 08/11) la cuenta de Scot anotó «Santiki» 26 minutos
+        antes, «Santiki 🇦🇷» gana cuartos (✅ Decidir) y Scot entra en semis de walk-in, y la progresión los juntaba.
+        Para la revisión del 20/11 ése es uno de los casos donde el dueño de la cuenta juega aparte, o sea dos
+        personas: quién es Santiki lo dice Dlx, no un walk-in.
+    ⚠️ EN VIVO NO ES ASÍ, A PROPÓSITO: el vigía (`avisos.js`, `indiceVivo()`) y la página reconocen sólo el nombre
+    exacto, y nunca a una cuenta que anota dos nombres. No tienen `inscritos_hist` ni corren esto, así que en la #648
+    la llave en vivo muestra OJITOS sin ganador y a SOUL B como walk-in, y la cargada a SOUL B ganando octavos. Es la
+    dirección segura: en vivo no se le da a nadie lo que no es suyo, y lo que cobra lo decide el ciclo.
     """
-    obj = _objetivos(sv, inscritos_del_evento(sv, llaves, hist))
+    obj = _objetivos(sv, inscritos_del_evento(sv, llaves, hist), firmas=firmas_hasta(sv, llaves, hist))
     if not obj:
         return quien
     nombres = _nombre_de_persona()
+    decididos = decididos or {}
 
     def q(nombre):
         ps = quien(nombre) if quien else frozenset()
         k = E.norm(nombre)
-        if ps or not _desconocido(k, None):
+        if ps or not _desconocido(k, None) or k in decididos:
             return ps
         cands = {p for t, p, _por in obj if grafia_cerca(k, t) and nombres.get(p)
                  and _se_puede_unir(k, t, nombres[p])}
@@ -2076,10 +2175,16 @@ def grafias_del_evento(filas, sv, llaves, plantel=(), quien=None, hist=None, map
     grupo, más los nombres de las filas) —entonces el nombre de la llave juega en su lugar— y que ningún otro nombre
     del evento sea también una grafía de ella. En la #659, «LANCER L🇻🇪» pasa a Player: el alias de LKR «Lancer», la
     cuenta de Player anotada para el evento, y Player no está en la llave con otro nombre.
+
+    🔴 Y LA INSCRIPCIÓN, SÓLO SI EL SISTEMA YA LE DA ESE NOMBRE A ESA PERSONA (revisión del 20/11/2026, (c) de arriba):
+    esa segunda prueba no separa al amigo del disfraz. «Stevenn🇨🇴» pasaba a Player en la #368 y «LOBO E.🇲🇽» a Mc Glock
+    en la (sin titulo) de LKR del 10/11 —su cuenta anotó también «Kodigo 🇦🇷», que anotaron cuatro cuentas—. El alias de
+    ESE servidor sigue como estaba: ése lo decidió Dlx.
     """
     alias_sv = (_otros_por_servidor() if mapa is None else mapa).get(sv) or {}
     q = quien or personas(sv)
-    obj = _objetivos(sv, inscritos_del_evento(sv, llaves, hist), alias_sv)
+    obj = _objetivos(sv, inscritos_del_evento(sv, llaves, hist), alias_sv, firmas=firmas_hasta(sv, llaves, hist),
+                     conocido=True)
     if not obj or not filas:
         return filas, []
     nombres = _nombre_de_persona()
@@ -7266,6 +7371,78 @@ def _self_check():
     _l629 = [{'cuando': '2026-11-13T17:33:49+00:00'}]
     _h629 = [['1570850848764854353', 'ACAD', '979878316846768139', 'parkjisung', 'kr']]
     _ins629 = ['Park-Ji Sung🇰🇷', 'Park-Ji Sung🇰🇷 + Sebita🇱🇷', 'Chuwin 🇪🇸']
+    # 🔴 REVISIÓN DEL 20/11/2026: lo que el sistema sabe de cada nombre por las inscripciones de `anuncios.json`
+    # (`_inscripciones_solas()`) va de mentira y fijo, para que la prueba no cambie cuando algo se cae de la ventana;
+    # las inscripciones de cada evento son filas reales de `inscritos_hist.json`, y los dueños de las cuentas, los de
+    # verdad de la Lista (Terry, Filozico, Hedorah, Player, Mc Glock, Prodigy, Soulb, Over)
+    _sv_antes, _nt_antes = dict(_PERS_SV), _NO_TOCAR[0]
+    try:
+        _PERS_SV.update({'LKR': {}, 'URBF': {}, 'FFA': {}, 'CH': {}})
+        _NO_TOCAR[0] = ({'losduenosdetuburra'}, set())
+        # (a) TORNEOS (#620, LKR, 05/11): «LARIX🇦🇷» y la inscripción «larrix» de Terry, 1:44 AM, la única hasta ahí
+        _l620 = [{'cuando': '2026-11-06T03:25:32+00:00'}]
+        _h620 = [['1568078643769376771', 'LKR', '1562656457034440835', 'larrix', 'ar']]
+        _q620_terry = quien_con_grafias(personas('LKR'), 'LKR', _l620, hist=_h620)('LARIX🇦🇷')
+        _PERS_SV['LKR'] = {'larrix': {'id:1498441174728577025'}}     # para el sistema, «larrix» es Filozico
+        _q620 = quien_con_grafias(personas('LKR'), 'LKR', _l620, hist=_h620)('LARIX🇦🇷')
+        _g620 = grafias_del_evento([_f1('LARIX🇦🇷', 'Kravitz', 'LARIX🇦🇷')], 'LKR', _l620, {'larix', 'kravitz'},
+                                   hist=_h620, mapa={}, decididos={})[0][0]['ladoA']
+        _PERS_SV['LKR'] = {}
+        # (b) la (sin titulo) de LKR del 16/11 (#654): «Nitroo🇨🇱» y la inscripción «nitro» de Hedorah, 12:46 AM; la
+        # cuenta de TøKīØ ya había anotado «nitro» el 06/11
+        _l654 = [{'cuando': '2026-11-17T01:03:04+00:00'}]
+        _hed = ['1572050347743125566', 'LKR', '1168982381156388998', 'nitro', 'cl']
+        _tok = ['1568105101850050561', 'LKR', '1249980492951060561', 'nitro', 'cl']
+        _q654_solo = quien_con_grafias(personas('LKR'), 'LKR', _l654, hist=[_hed])('Nitroo🇨🇱')
+        _q654 = quien_con_grafias(personas('LKR'), 'LKR', _l654, hist=[_tok, _hed])('Nitroo🇨🇱')
+        # (c) COMPE DEL VACILE 1 (#368, URBF, 28/09): la cuenta de Player anotó «Steven» 18 minutos antes de la llave
+        _l368 = [{'cuando': '2026-09-28T18:48:58+00:00'}]
+        _h368 = [['1554198759163039826', 'URBF', '817387658656874536', 'steven', 'co']]
+        _g368 = lambda: grafias_del_evento([_f1('Stevenn🇨🇴', 'Nobu', 'Stevenn🇨🇴')], 'URBF', _l368,  # noqa: E731
+                                           {'stevenn', 'nobu'}, hist=_h368, mapa={}, decididos={})[0][0]['ladoA']
+        _s368 = _g368()
+        _PERS_SV['URBF'] = {'steven': {'id:817387658656874536'}}      # como si su cuenta sólo se anotara «Steven»
+        _s368_si = _g368()
+        _PERS_SV['URBF'] = {}
+        # la (sin titulo) de LKR del 10/11: «Lobo Estepario» de Mc Glock, que en LKR anotó también «Kodigo 🇦🇷»
+        _lobo = grafias_del_evento([_f1('LOBO E.🇲🇽', 'Fat N🇨🇴', 'LOBO E.🇲🇽')], 'LKR',
+                                   [{'cuando': '2026-11-11T02:49:29+00:00'}], {'loboe', 'fatn'}, decididos={}, mapa={},
+                                   hist=[['1569905092109533185', 'LKR', '1520281483309224017', 'loboestepario', 'mx']]
+                                   )[0][0]['ganador']
+        # el troll en lo inscripto: «Los dueños de tu burra» (no_rankear), de la cuenta de Prodigy en la #405 (FFA, 05/10)
+        _l405 = [{'cuando': '2026-10-05T20:40:00+00:00'}]
+        _h405 = [['1556764437233537105', 'FFA', '748841088676003932', 'losduenosdetuburra', '']]
+        _burra = quien_con_grafias(personas('FFA'), 'FFA', _l405, hist=_h405)('LOS DUEÑOS DE TU BURR')
+        _NO_TOCAR[0] = (set(), set())
+        _burra_si = quien_con_grafias(personas('FFA'), 'FFA', _l405, hist=_h405)('LOS DUEÑOS DE TU BURR')
+        _NO_TOCAR[0] = ({'losduenosdetuburra'}, set())
+        # lo que Dlx decide para ESE evento, y el nombre exacto de la inscripción (#648)
+        _q648_dec = quien_con_grafias(personas('CH'), 'CH', _l648, hist=_h648, decididos={'ojitos': 'Lvel'})('OJITOS')
+        _q648_exacto = quien_con_grafias(personas('CH'), 'CH', _l648, hist=_h648)('Ojitos melancólicos 🇨🇱')
+        # por `filas_de()` entera: la CHOP COMPE (#648) y la semi de la #629 recortada, con sus inscripciones de verdad
+        _f648 = filas_de({'texto': _chop, 'guild': '1074328197400887388', 'servidor': 'CH',
+                          'cuando': '2026-11-16T02:04:55+00:00'}, hist=_h648)[0]
+        # … y si Dlx hubiera dicho de quién es «OJITOS» en ESE evento, `filas_de()` no lo une por la progresión
+        import decidir as _DEC
+        _qe_antes = _DEC.quien_en_evento
+        try:
+            _DEC.quien_en_evento = lambda ev, sv, fe: {'ojitos': 'Lvel'} if sv == 'CH' else {}
+            _f648_dec = filas_de({'texto': _chop, 'guild': '1074328197400887388', 'servidor': 'CH',
+                                  'cuando': '2026-11-16T02:04:55+00:00'}, hist=_h648)[0]
+        finally:
+            _DEC.quien_en_evento = _qe_antes
+        _t629 = ('# PANDILLAS DE RAP VOL.1\n`[ SEMIFINALES ]`\n⌞Leyenda + monet⌝ 🆚 ⌞Park ji sunk🇰🇷 + Chuwin🇪🇸⌝\n'
+                 '`[ FINAL ]`\n⌞Leyenda + monet⌝ 🆚 ⌞Zanti + Keider⌝\n')
+        _f629 = filas_de({'texto': _t629, 'guild': '765045834647339038', 'servidor': 'ACAD',
+                          'cuando': '2026-11-13T17:33:49+00:00'}, conocidos=_ins629, hist=_h629)[0]
+        # y las filas que suma ✅ Decidir (`_con_grafias_de_grupo()`): la de la #479, con la inscripción de Over
+        _g479 = _con_grafias_de_grupo([_f1('Panchok 🇨🇱', 'Mr Still Billin 🇧🇻', 'Panchok 🇨🇱', 'ganador: ✅ Decidir')],
+                                      'ACAD', {'llaves': [dict(_h479)], 'plantel': {'panchok', 'mrstillbillin'}},
+                                      hist=[['1560741110752481392', 'ACAD', '794200141023412244', 'mrstillballin', 'no']])
+    finally:
+        _PERS_SV.clear()
+        _PERS_SV.update(_sv_antes)
+        _NO_TOCAR[0] = _nt_antes
     casos = [
         ('#659 (LKR, 17/11): «LANCER L🇻🇪» es Player —el alias de LKR «Lancer» (Dlx, 17/11) con una letra de más, y la '
          'cuenta de Player anotada para el evento—; no cobra los 2.000 alguien que no existe',
@@ -7286,15 +7463,38 @@ def _self_check():
          and _oct(_q648(_h648 + [['1571706996900499550', 'CH', '645308964141137952', 'abel', 'ar']])) == [None]
          and not quien_con_grafias(personas('URBF'), 'URBF', _l_ort, hist=_ort)('MOTER')),
         ('PRADERAP VOL.1 (#479, ACAD, 16/10): «Mr Still Billin 🇧🇻» es Over (su cuenta se anotó «mr still ballin» 44 '
-         'minutos antes); y la (sin titulo) de LKR del 10/11: «LOBO E.🇲🇽» es Mc Glock («Lobo Estepario», 7 minutos antes)',
+         'minutos antes, y «Mr Still Ballin» ya es Over en los AKAs)',
          grafias_del_evento([_f1('Panchok 🇨🇱', 'Mr Still Billin 🇧🇻', 'Panchok 🇨🇱')], 'ACAD',
                             [{'cuando': '2026-10-16T20:31:59+00:00'}], {'panchok', 'mrstillbillin'}, decididos={},
                             hist=[['1560741110752481392', 'ACAD', '794200141023412244', 'mrstillballin', 'no']],
-                            mapa={})[0][0]['ladoB'] == 'Over'
-         and grafias_del_evento([_f1('LOBO E.🇲🇽', 'Fat N🇨🇴', 'LOBO E.🇲🇽')], 'LKR', [{'cuando': '2026-11-11T02:49:29+00:00'}],
-                                {'loboe', 'fatn'}, decididos={}, mapa={},
-                                hist=[['1569905092109533185', 'LKR', '1520281483309224017', 'loboestepario', 'mx']]
-                                )[0][0]['ganador'] == 'Mc Glock'),
+                            mapa={})[0][0]['ladoB'] == 'Over'),
+        ('… pero la (sin titulo) de LKR del 10/11: «LOBO E.🇲🇽» ya NO es Mc Glock por «Lobo Estepario» (revisión del 20/11): '
+         'su cuenta anotó también «Kodigo» en LKR, el sistema no le da ese nombre, y vuelve a ✅ Decidir',
+         _lobo == 'LOBO E.🇲🇽'),
+        ('(a) TORNEOS (#620, LKR, 05/11): «LARIX🇦🇷» no es Terry —anotó «larrix» una vez— si para el sistema «larrix» es '
+         'Filozico; sin eso, sí lo sería',
+         not _q620 and _g620 == 'LARIX🇦🇷' and _q620_terry == frozenset({'id:1562656457034440835'})),
+        ('(b) la (sin titulo) de LKR del 16/11 (#654): «Nitroo🇨🇱» no es Hedorah si «nitro» lo anotaron dos cuentas hasta el '
+         'evento (la de TøKīØ, el 06/11); con la de Hedorah sola, sí',
+         not _q654 and _q654_solo == frozenset({'id:1168982381156388998'})),
+        ('(c) COMPE DEL VACILE 1 (#368, URBF, 28/09): «Stevenn🇨🇴» no es Player porque su cuenta anotó «Steven» una vez: '
+         'una inscripción suelta con otro nombre es alguien anotando a un amigo (`decidir.dos_nombres()`); sólo si el '
+         'sistema ya le diera «Steven» a Player',
+         _s368 == 'Stevenn🇨🇴' and _s368_si == 'Player'),
+        ('el troll también en lo inscripto: «LOS DUEÑOS DE TU BURR» no pasa a Prodigy por «Los dueños de tu burra», que '
+         'Dlx marcó como troll (#405, FFA, 05/10)',
+         not _burra and _burra_si == frozenset({'id:748841088676003932'})),
+        ('#648: lo que Dlx decide para ESE evento manda —con «OJITOS» decidido, la progresión no lo une, tampoco por '
+         '`filas_de()`—; y el nombre exacto de la inscripción no se une por la progresión (Santiki y Scot, #591)',
+         not _q648_dec and not _q648_exacto
+         and not any(f['ronda'] == 'octavos' and E.norm(f['ladoB']) == 'lvel' for f in _f648_dec)),
+        ('por `filas_de()` entera, con sus inscripciones: en la CHOP COMPE (#648) Lvel cobra su octavo contra SOUL B, y en '
+         'la semi de la #629 «Park ji sunk🇰🇷» es «Park-Ji Sung🇰🇷»',
+         any(f['ronda'] == 'octavos' and f['ganador'] == 'SOUL B' and E.norm(f['ladoB']) == 'lvel' for f in _f648)
+         and any('Park-Ji Sung🇰🇷' in f['ladoB'] and 'Chuwin' in f['ladoB'] and 'sunk' not in f['ladoB']
+                 for f in _f629 if f['ronda'] == 'semifinales')),
+        ('… y las filas que suma ✅ Decidir pasan por lo mismo (`_con_grafias_de_grupo()`): «Mr Still Billin 🇧🇻» es Over',
+         _g479[0]['ladoB'] == 'Over'),
         ('… y por `filas_de()`, en la misma corrida y siempre: el nombre que la grafía ya une para la progresión se cambia '
          'igual en la fila (si no, lo cambiaba `main()` sólo si antes había habido una batalla decidida)',
          [(f['ladoA'], f['ladoB']) for f in filas_de(dict(_h479))[0]][:1] == [('Panchok 🇨🇱', 'Over')]),

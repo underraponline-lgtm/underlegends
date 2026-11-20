@@ -7091,6 +7091,9 @@ export function indiceVivo(inscritos, voz, menciones) {
     por.get(id).push(ns[0]);
   }
   // dos grafías del mismo («prr» y «prrr») valen; dos nombres distintos desde una cuenta son alguien anotando a otros
+  // ⚠️ Y SÓLO EL NOMBRE EXACTO, A PROPÓSITO (20/11/2026): el ciclo reconoce además la grafía corta de quien se anotó
+  // si desaparece justo donde él entra de walk-in (`llaves_a_entrada.quien_con_grafias()`, «OJITOS» de la #648), con
+  // `inscritos_hist` y reglas que acá no están. En vivo no se le da a nadie lo que no es suyo; lo que cobra, el ciclo
   for (const [id, ns] of por) {
     const corto = ns.reduce((a, b) => (b.length < a.length ? b : a));
     if (ns.every((n) => n.indexOf(corto) >= 0)) ns.forEach((n) => poner(n, id));
