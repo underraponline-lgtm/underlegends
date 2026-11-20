@@ -1990,6 +1990,14 @@ def marcar_releer(g, nom, sv, fec, releer, ahora=None):
     if x is None:
         x = releer[k] = {'canal': str(h.get('canal_id') or ''), 'evento': nom, 'sv': sv, 'fecha': fec, 'vistas': 0,
                          'desde': (ahora or datetime.datetime.now(datetime.timezone.utc)).isoformat(timespec='seconds')}
+    # 🗑️ Y SU PRIMERA RONDA, y la publicación borrada que ya tenía (20/11/2026): si el organizador la borra y la vuelve
+    # a publicar, la nueva se reconoce por sus parejas y conserva la fecha (`publicaciones_conocidas()`). Una entrada de
+    # antes, o la que anotó R24 (`decidir.releer_por_r24()`), la gana en la corrida siguiente
+    r, p = _primera_ronda(h)
+    if r and p and not x.get('pares'):
+        x['ronda'], x['pares'] = r, sorted(sorted(q) for q in p)
+    if (g.get('_borrada') or {}).get('links') and not x.get('antes'):
+        x['antes'] = list(g['_borrada']['links'])
     x['_hoy'] = True
     return int(x.get('vistas') or 0) >= E.RELEER_VECES
 
@@ -2010,7 +2018,9 @@ def guardar_releer(releer, aplicar=True):
                                  'el ciclo vuelve a pedir a Discord en las corridas siguientes, aunque ya no estén entre '
                                  'los últimos mensajes de su canal; recién después de 3 relecturas se le pregunta al '
                                  'organizador. Lo escribe bot/llaves_a_entrada.py (marcar_releer) y lo lee '
-                                 'bot/escuchar.py (a_releer). Dlx, 16/10/2026.',
+                                 'bot/escuchar.py (a_releer). Dlx, 16/10/2026. Con su primera ronda (pares) y la '
+                                 'publicación borrada que ya tenía (antes): si se borra y se vuelve a publicar, la '
+                                 'nueva conserva la fecha (llaves_a_entrada.fecha_de_la_borrada).',
                        'llaves': out}, f, ensure_ascii=False, indent=1, sort_keys=True)
             f.write('\n')
     return out
@@ -3890,10 +3900,161 @@ def fecha_de(grupo):
     que llega después, a veces días; el evento se jugó cuando se
     publicó la primera. Es la misma razón por la que `_ddmm()` usa
     `timestamp` y no `edited_timestamp`.
+
+    🗑️ Y SI LA PRIMERA SE BORRÓ, LA DE ELLA (20/11/2026, RANKED 1 de FDS,
+    #627): la que `fecha_de_la_borrada()` le dejó al grupo antes que nada
+    de la corrida. Ver ahí.
     """
+    if (grupo.get('_borrada') or {}).get('fecha'):
+        return grupo['_borrada']['fecha']
     fs = [h.get('cuando') or '' for h in grupo['llaves']]
     fs = [f for f in fs if f]
     return _ddmm(min(fs)) if fs else ''
+
+
+#: 🗑️ LA LLAVE BORRADA Y VUELTA A PUBLICAR (`fecha_de_la_borrada()`): hasta cuántos días antes del mensaje más viejo del
+#: grupo pudo publicarse la que se borró, y cuántas parejas de la primera ronda tienen que ser las mismas —y también la
+#: mitad de la ronda más chica—. RANKED 1 (FDS) se publicó el 10/11 a las 6:53 PM ET y volvió el 12/11 a las 7:35 PM:
+#: dos días, con sus 6 octavos entre los 8 de la nueva. ⚠️ VARIAS PAREJAS A LA VEZ: una sola se repite entre eventos
+#: —DIOS vs RAIZER está también en RANKED 2 (13/11) y DIOS vs OKAM en RAP SIN GROSERIAS #5 (12/11)—
+BORRADA_DIAS = 3
+BORRADA_PAREJAS = 3
+
+
+def _id_de_link(link):
+    """El ID del mensaje de un link de Discord (o el ID solo), o `''`."""
+    m = re.search(r'(\d{15,22})/?$', str(link or '').strip())
+    return m.group(1) if m else ''
+
+
+def _ms_de_id(mid):
+    """Cuándo se publicó un mensaje de Discord, en ms: lo trae su ID, como en `llaves_web.instante()`. O `None`."""
+    i = int(_id_de_link(mid) or 0)
+    return (i >> 22) + 1420070400000 if i > 0 else None
+
+
+def publicaciones_conocidas(ver_llaves=None, releer=None):
+    """🗑️ `[{'id', 'canal', 'sv', 'ms', 'ronda', 'pares', 'de'}]`: los mensajes de llave que el repo recuerda aunque
+    Discord ya no los devuelva, cada uno con su primera ronda (`_primera_ronda()`). Para `fecha_de_la_borrada()`.
+
+    · Las llaves de #veredictos guardadas (`escuchar.vidas()`, `datos/veredictos.json`, `escuchar.VER_DIAS` días). En
+      FDS el canal de las llaves también se lee como de veredictos, así que ahí queda cada versión de la llave del
+      organizador: la de RANKED 1 del 10/11 (1569862472523980801) sigue guardada aunque Discord ya no la devuelve.
+    · La cola de relectura (`releer_llaves.json`), con la primera ronda que guarda desde el 20/11/2026
+      (`marcar_releer()`) y, en `antes`, la publicación borrada que esa llave ya tenía: así la fecha sigue mientras la
+      nueva espera, aunque la vieja ya no esté ni en #veredictos. ⚠️ Las entradas de antes no traen parejas: no cuentan,
+      y el nombre solo no alcanza (el título se reutiliza: ver el encabezado)."""
+    out = []
+    for x in ver_llaves or ():
+        mid = str((x or {}).get('id') or '')
+        r, p = _primera_ronda({'texto': (x or {}).get('texto') or ''})
+        if mid and r and p:
+            out.append({'id': mid, 'canal': str(x.get('canal') or ''), 'sv': codigo_servidor(x.get('g'))[0],
+                        'ms': int(x.get('pub') or 0) or _ms_de_id(mid), 'ronda': r, 'pares': p, 'de': '#veredictos'})
+    for k, v in (releer or {}).items():
+        v = v or {}
+        p = {frozenset(q) for q in v.get('pares') or () if len(set(q)) >= 2}
+        if not v.get('ronda') or not p:
+            continue
+        for mid, canal in [(str(k), str(v.get('canal') or ''))] + [
+                (m.group(2), m.group(1)) for m in (re.search(r'/channels/\d+/(\d+)/(\d+)', str(u))
+                                                   for u in v.get('antes') or ()) if m]:
+            out.append({'id': mid, 'canal': canal, 'sv': v.get('sv') or '', 'ms': _ms_de_id(mid), 'ronda': v['ronda'],
+                        'pares': p, 'de': 'la cola de relectura'})
+    return [c for c in out if c['ms']]
+
+
+def fecha_de_la_borrada(g, conocidas, leidos, sv, nombres=(), cargadas=None):
+    """🗑️ `{'fecha', 'links', 'por'}` de un grupo cuya llave se publicó antes en un mensaje que ya no está; o `None`.
+
+    🔴 RANKED 1 (FDS, auditoría de los lectores del 19/11/2026). La llave se publicó el 10/11 a las 6:53 PM ET y esa
+    noche se votaron 11 batallas en #votaciones; después el organizador la borró y el 12/11 a las 7:35 PM la volvió a
+    publicar completa, en otro mensaje. `fecha_de()` y `llaves_web.instantes()` sólo veían el que sigue en el canal, y
+    el evento se cargó del 12/11 (#627). Medido con `rankings.agregar_temporada()` sobre `datos/t1_resultados.json`, con
+    el instante del 10/11 cambia la Asistencia de esa semana —días distintos— de cuatro, y nada más: hoy CrisZJ cobra
+    1.000 que no le tocan, y Crk, Mc arepa y Raizer no cobran los suyos (y la racha 🔥 de Dios dice 4/4 y no 3/3). Es lo
+    que `nombres_nuevos` ya hacía con el nombre —«si la llave se reposteó y el mensaje viejo se borra, el nombre
+    sigue»—, con la fecha: el mensaje viejo se recuerda (`publicaciones_conocidas()`), y la fecha y el primer link salen
+    de él.
+
+    ⚠️ ES ESTA LLAVE si es del mismo servidor y del MISMO CANAL que un mensaje del grupo, se publicó hasta
+    `BORRADA_DIAS` días ANTES del más viejo del grupo y su primera ronda es la misma, con `BORRADA_PAREJAS` parejas
+    iguales o más y la mitad de la más chica. ⚠️ Y ESTA LECTURA NO LO TRAE: si lo trae, `agrupar()` ya decidió —en el
+    grupo, `fecha_de()` lo cuenta sola; en otro, es otro evento—. ⚠️ Lo de #votaciones NO: esas batallas también son
+    del 10/11, pero el mensaje no es la llave y sigue ahí, en otro canal (1569865021301858345, con 4 de sus 7 octavos en
+    la llave).
+
+    🔴 Y SÓLO SI LA LLAVE TODAVÍA NO SE CARGÓ. La fecha es un tercio de la identidad
+    (`procesar_entrada.numeros_por_evento()`): a una cargada, otra fecha la vuelve a cargar con otro número. Con un
+    mensaje del grupo en los `links` de un evento cargado no se busca nada —el #627 se queda del 12/11: corregirlo es
+    una pregunta para Dlx—, y tampoco con el mismo (nombre, servidor, fecha) de un cargado (`nombres`: el título y lo
+    guardado en `NOMBRES`).
+    ⚠️ PERO LA QUE YA SE CARGÓ CON LA FECHA DE LA BORRADA LA CONSERVA: el evento cargado tiene el link viejo y ese
+    mensaje sigue sin estar. Sin esto, cuando #veredictos se olvida de la borrada (`escuchar.VER_DIAS`), la llave
+    volvería a la fecha de su mensaje y entraría otra vez, y con el mismo nombre ni `ya_cargada()` la frena. ⚠️ Sólo si
+    la fecha cambia: con la misma, los links se rehacen con lo que se lee, como siempre, y así es como se limpia un
+    evento que juntó dos llaves —el #601 de LKR (10/11), cuyas otras llaves se publicaron antes que la suya—."""
+    hs = [h for h in g.get('llaves') or [] if h.get('msg_id')]
+    if not hs or any(h.get('vidas') or h.get('_chico') for h in hs):
+        return None
+    t0 = min((t for t in (_ms_de(h.get('cuando')) for h in hs) if t is not None), default=None)
+    if t0 is None:
+        return None
+    propios = {str(h['msg_id']) for h in hs}
+    leidos = set(leidos or ()) | propios
+    cargadas = _cargadas() if cargadas is None else cargadas
+    suya = _ddmm(_iso_de(t0))
+    cls = [ll for ll in cargadas if propios & {_id_de_link(u) for u in ll.get('links') or []}]
+    if cls:
+        if len(cls) != 1 or not cls[0].get('fecha') or cls[0]['fecha'] == suya:
+            return None
+        viejos = sorted((t, u) for u in cls[0].get('links') or () for t in [_ms_de_id(u)]
+                        if t is not None and t < t0 and _id_de_link(u) not in leidos)
+        if not viejos:
+            return None
+        return {'fecha': cls[0]['fecha'], 'links': [u for _t, u in viejos],
+                'por': 'ya está cargada como el #%s del %s, con la llave que ya no está: se queda esa fecha'
+                       % (cls[0].get('n'), cls[0]['fecha'])}
+    nn = {E.norm(n) for n in nombres or () if n and E.norm(n) != E.norm(SIN_TITULO)}
+    if any(ll.get('sv') == sv and ll.get('fecha') == suya and E.norm(ll.get('nombre')) in nn for ll in cargadas):
+        return None
+    canales = {str(h.get('canal_id') or '') for h in hs} - {''}
+    primeras = [(r, p) for r, p in map(_primera_ronda, hs) if r and p]
+    cands = {}
+    for c in conocidas or ():
+        if (c.get('sv') != sv or c.get('canal') not in canales or c.get('id') in leidos
+                or not t0 - BORRADA_DIAS * 86400000 <= int(c.get('ms') or 0) < t0):
+            continue
+        for r, p in primeras:
+            n = len(p & c['pares'])
+            if r == c['ronda'] and n >= BORRADA_PAREJAS and n >= 0.5 * min(len(p), len(c['pares'])):
+                cands.setdefault(c['id'], (int(c['ms']), c, n, len(p)))
+                break
+    if not cands:
+        return None
+    orden = sorted(cands.values(), key=lambda x: x[0])
+    ms, c, n, de = orden[0]
+    gid = next((str(h['guild']) for h in hs if h.get('guild')), '')
+    try:
+        from zoneinfo import ZoneInfo
+        t = datetime.datetime.fromtimestamp(ms / 1000.0, ZoneInfo('America/New_York'))
+    except Exception:                                    # noqa: BLE001
+        t = datetime.datetime.fromtimestamp(ms / 1000.0, datetime.timezone(datetime.timedelta(hours=-5)))
+    return {'fecha': _ddmm(_iso_de(ms)),
+            'links': ['https://discord.com/channels/%s/%s/%s' % (gid, x[1]['canal'], x[1]['id']) for x in orden],
+            'por': 'se publicó el %s a las %s ET (%s) y ese mensaje ya no está: %d de %d parejas de %s iguales, de %s'
+                   % (t.strftime('%d/%m'), t.strftime('%I:%M %p').lstrip('0'), c['id'], n, de, c['ronda'].lower(),
+                      c['de'])}
+
+
+def links_del_grupo(g):
+    """Los links de la llave en Discord, del más viejo al más nuevo: los mensajes del grupo y, primero, la publicación
+    borrada que es esta misma llave (`fecha_de_la_borrada()`). De ahí salen el instante del evento
+    (`llaves_web.instantes()`, el más viejo) y el «Ver llave» del hub."""
+    vivos = ['https://discord.com/channels/%s/%s/%s' % (h['guild'], h['canal_id'], h['msg_id'])
+             for h in sorted(g['llaves'], key=lambda x: str(x.get('cuando') or ''))
+             if h.get('guild') and h.get('canal_id') and h.get('msg_id')]
+    return [u for u in (g.get('_borrada') or {}).get('links') or [] if u not in vivos] + vivos
 
 
 def sin_repetir(filas):
@@ -5769,6 +5930,93 @@ def _self_check():
         mal += not ok
         print('   %s %s' % ('✅' if ok else '🔴', que))
 
+    # 🗑️ RANKED 1 (FDS, #627): se publicó el 10/11 a las 6:53 PM ET (1569862472523980801, seis octavos), el organizador
+    # la borró y el 12/11 a las 7:35 PM la volvió a publicar completa (1570597974667432037). Esa noche se votaron 11
+    # batallas en #votaciones (1569865021301858345, otro canal). La lectura del 16/11 ya no trae el mensaje del 10/11
+    print('\n  🗑️ la llave que se borró y se volvió a publicar')
+    _gfd, _cfd, _cvo = '1489848581203689535', '1500675902042931280', '1536574435761332334'
+    _lnk = lambda c, m: 'https://discord.com/channels/%s/%s/%s' % (_gfd, c, m)      # noqa: E731
+    _l_o, _l_p = _lnk(_cfd, '1569862472523980801'), _lnk(_cfd, '1570597974667432037')
+    _oct6 = [('Scot 🇦🇷', 'Raizer🇵🇪'), ('Dios 🇲🇽', 'Lrs🇦🇷'), ('CRK 🇲🇽', 'Soul B 🇨🇱'),
+             ('Leyenda.X5 🇦🇷', 'Artezzy 🇵🇪'), ('Scot 🇦🇷', 'Nxuz🇵🇪'), ('CrisZJ 🇵🇪', 'Mat MC 🇧🇴')]
+    _ver = lambda bs: '`[ OCTAVOS ]`\n' + '\n'.join('⌞%s⌝ 🆚 ⌞%s⌝' % b for b in bs)    # noqa: E731
+    # la del 12/11, como la escribió el organizador
+    _P = {'msg_id': '1570597974667432037', 'guild': _gfd, 'canal_id': _cfd, 'servidor': 'FDS',
+          'cuando': '2026-11-13T00:35:37.460000+00:00',
+          'texto': 'RANKED | #1\n\nOCTAVOS DE FINAL | 4x4 - 5 entradas\n\n'
+                   + '\n'.join('%s [ %s ] vs [ %s ]' % (n, a, b) for n, (a, b) in zip(
+                       '①②③④①②③④', _oct6 + [('Calíz 🇲🇽', 'Mcarepa 🇻🇪'), ('OKAM🇨🇷', 'Vilca🇧🇲')]))
+                   + '\n\nCUARTOS DE FINAL  | MIN. IDA Y VUELTA\n\n① [ Raizer🇵🇪 ] vs [ Dios 🇲🇽 ]\n'
+                     '② [ Nxuz🇵🇪 ] vs [ CrisZJ 🇵🇪 ]\n③  [ Soul B 🇨🇱 ] vs [ Artezzy 🇵🇪 ]\n'
+                     '④ [ Mcarepa 🇻🇪 ] vs [ OKAM🇨🇷 ]'}
+    _gP = lambda: {'llaves': [dict(_P)], 'plantel': plantel(_P['texto'])}          # noqa: E731
+    # la del 10/11, como la guardó #veredictos (`datos/veredictos.json`): en FDS ese canal también es de veredictos
+    _O = {'id': '1569862472523980801', 'g': _gfd, 'canal': _cfd, 'pub': 1794354780084, 'texto': _ver(_oct6)}
+    _V = {'id': '1569865021301858345', 'g': _gfd, 'canal': _cvo, 'pub': 1794355387760, 'texto': _ver([
+        ('CALIZ', 'MCAREPA'), ('NC', 'RAIZER'), ('DIOS', 'LRS'), ('CRK', 'SOUL B'), ('ARTESI', 'MITO.X10'),
+        ('NXUZ', 'SCOT'), ('CRISZJ', 'MATO MC')])}
+    _leidos = {'1570597974667432037', '1570572793651798197'}
+    _bor = lambda ver=(_O, _V), rl=None, le=_leidos, cg=(), ns=('RANKED 1',): fecha_de_la_borrada(   # noqa: E731
+        _gP(), publicaciones_conocidas(list(ver), rl), le, 'FDS', ns, list(cg))
+    _b0 = _bor()
+    _c627 = {'n': 627, 'nombre': 'RANKED 1', 'sv': 'FDS', 'fecha': '12/11', 'links': [_l_p]}
+    # la cola de relectura, como la deja `marcar_releer()` con la llave del 10/11
+    _rl = {}
+    marcar_releer({'llaves': [{'msg_id': '1569862472523980801', 'canal_id': _cfd, 'texto': _ver(_oct6)}]},
+                  'RANKED 1', 'FDS', '10/11', _rl)
+    _rl = guardar_releer(_rl, aplicar=False)
+    _gPb = dict(_gP(), _borrada=_b0 or {})
+    _rlP = {}
+    marcar_releer(_gPb, 'RANKED 1', 'FDS', '10/11', _rlP)
+    _rlP = guardar_releer(_rlP, aplicar=False)
+    casos = [
+        ('la del 12/11 sin cargar lleva la fecha del 10/11 y, primero, el link del mensaje borrado; fecha_de() la dice',
+         bool(_b0) and _b0['fecha'] == '10/11' and _b0['links'] == [_l_o] and fecha_de(_gPb) == '10/11'
+         and links_del_grupo(_gPb) == [_l_o, _l_p] and '6 de 8 parejas de octavos' in _b0['por']),
+        ('ya cargada (el #627, por el link de su mensaje), no se toca: corregirla es una pregunta para Dlx; tampoco si '
+         'se cargó con otro nombre',
+         _bor(cg=[_c627]) is None and _bor(cg=[dict(_c627, nombre='(sin titulo)')]) is None),
+        ('ni con su mismo nombre, servidor y fecha cargado aunque sin el link (una llave cargada a mano)',
+         _bor(cg=[dict(_c627, links=[])]) is None and bool(_bor(cg=[dict(_c627, links=[], nombre='RANKED 2')]))),
+        ('si la lectura trae el mensaje del 10/11, agrupar() ya decidió: no es una borrada',
+         _bor(le=_leidos | {'1569862472523980801'}) is None),
+        ('#votaciones no: 4 de sus 7 octavos están en la llave, pero es otro canal y el mensaje sigue ahí',
+         _bor(ver=[_V]) is None),
+        ('más de 3 días antes, o después, no es esta llave',
+         _bor(ver=[dict(_O, pub=_O['pub'] - 2 * 86400000)]) is None
+         and _bor(ver=[dict(_O, pub=1794530137460 + 60000)]) is None),
+        ('con 2 parejas iguales no alcanza aunque sean la mitad: se repiten entre eventos (DIOS vs RAIZER en RANKED 2)',
+         _bor(ver=[dict(_O, texto=_ver(_oct6[:2] + [('Okam', 'Ezze'), ('Tomy', 'Luck')]))]) is None),
+        ('ni 3 de 8: menos de la mitad',
+         _bor(ver=[dict(_O, texto=_ver(_oct6[:3] + [('Okam', 'Ezze'), ('Tomy', 'Luck'), ('Izaya', 'Choza'),
+                                                    ('Nito', 'Tokio'), ('Showsero', 'Vilca')]))]) is None),
+        ('ni con otra primera ronda (los mismos seis, como cuartos)',
+         _bor(ver=[dict(_O, texto=_ver(_oct6).replace('OCTAVOS', 'CUARTOS'))]) is None),
+        ('la cola de relectura guarda la primera ronda, y con ella alcanza aunque #veredictos ya no la tenga',
+         _rl.get('1569862472523980801', {}).get('ronda') == 'OCTAVOS'
+         and len(_rl['1569862472523980801'].get('pares') or []) == 6
+         and (_bor(ver=(), rl=_rl) or {}).get('fecha') == '10/11'),
+        ('una entrada de la cola sin parejas (las de antes) no cuenta',
+         _bor(ver=(), rl={'1569862472523980801': {'canal': _cfd, 'sv': 'FDS', 'evento': 'RANKED 1'}}) is None),
+        ('la del 12/11 que sigue esperando guarda la borrada (antes), y la corrida siguiente la conserva sin nada más',
+         _rlP.get('1570597974667432037', {}).get('antes') == [_l_o]
+         and (_bor(ver=(), rl=_rlP) or {}).get('fecha') == '10/11'),
+        ('la que ya se cargó con la fecha del 10/11 la conserva, con su link viejo, aunque nadie recuerde la borrada',
+         (_bor(ver=(), cg=[dict(_c627, fecha='10/11', links=[_l_o, _l_p])]) or {}).get('links') == [_l_o]
+         and (_bor(ver=(), cg=[dict(_c627, fecha='10/11', links=[_l_o, _l_p])]) or {}).get('fecha') == '10/11'),
+        ('y si el mensaje viejo está en la lectura, o la cargada ya es de esa fecha, no hay nada que conservar',
+         _bor(ver=(), cg=[dict(_c627, fecha='10/11', links=[_l_o, _l_p])], le=_leidos | {'1569862472523980801'})
+         is None and _bor(ver=(), cg=[dict(_c627, links=[_l_o, _l_p])]) is None),
+        ('un 5 vidas o un pedazo suelto (_chico) no se buscan',
+         fecha_de_la_borrada({'llaves': [dict(_P, _chico=True)]}, publicaciones_conocidas([_O]), _leidos, 'FDS',
+                             cargadas=[]) is None
+         and fecha_de_la_borrada({'llaves': [dict(_P, vidas={'x': 1})]}, publicaciones_conocidas([_O]), _leidos,
+                                 'FDS', cargadas=[]) is None),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+
     # 📬 EL BUZÓN EN VEZ DE LA HOJA `Entrada` (etapa 3a, 11/11/2026): lo que deja el lector es lo que lee el procesador,
     # sin duplicar en dos corridas seguidas, y el 5 vidas no pierde sus revanchas. Sin credenciales: anda en CI
     print('\n  el buzón, de ida y vuelta')
@@ -5834,6 +6082,9 @@ def main():
     # que este paso entre en un ciclo por hora. Ver `escuchar.conocidos()`.
     # Llamar a `barrer` directo anda igual y cuesta 48 s todas las veces.
     hallazgos, info = E.escuchar(s)
+    # 🗑️ los mensajes de llave que trajo esta lectura, todos: lo que no está acá puede ser una llave borrada
+    # (`fecha_de_la_borrada()`)
+    leidos = {str(h.get('msg_id') or '') for h in hallazgos} - {''}
     # 🤝 las de los servidores que no suman: leídas (y seguidas en vivo), afuera del ranking. Ver `no_suman()`
     hallazgos, sin_sumar = no_suman(hallazgos)
     if sin_sumar:
@@ -5888,6 +6139,32 @@ def main():
     import llaves_web as LW
     guardados, nombres_nuevos, sin_titulo = _nombres_guardados(), {}, []
     formatos_viejos, formatos_nuevos = _formatos_guardados(), {}
+    # 🗑️ LA LLAVE QUE SE BORRÓ Y SE VOLVIÓ A PUBLICAR TIENE LA FECHA DE LA PRIMERA (20/11/2026, RANKED 1 de FDS, #627):
+    # ver `fecha_de_la_borrada()`. Antes que lo demás, que ya pregunta la fecha: los anuncios de ese día y los choques
+    borradas = []
+    try:
+        _conocidas = publicaciones_conocidas(E._VER_LLAVES[0], E.releer_pendientes())
+        for g in grupos:
+            if not g['llaves']:
+                continue
+            _sv_b = codigo_servidor(g['llaves'][0].get('guild'))[0]
+            _ns = [nombre_de(g)] + [(guardados.get(str(h.get('msg_id') or '')) or {}).get('nombre')
+                                    for h in g['llaves']]
+            _b = fecha_de_la_borrada(g, _conocidas, leidos, _sv_b, _ns)
+            if _b:
+                borradas.append((_ns[0], _sv_b, fecha_de(g), _b))
+                g['_borrada'] = _b
+    except Exception as e:                               # noqa: BLE001
+        for g in grupos:
+            g.pop('_borrada', None)
+        borradas = []
+        print('   ⚠️ no pude buscar las llaves borradas (%s): cada una con la fecha de su mensaje, como siempre'
+              % str(e)[:80])
+    if borradas:
+        print('   -- una llave que se borró y se volvió a publicar: la fecha es la de la primera --')
+        for _n_b, _sv_b, _f_b, _b in borradas:
+            print('     %s · %s · %s -> %s  %s' % (_n_b, _sv_b, _f_b, _b['fecha'], _b['por']))
+        print('')
     tomados = {str(x.get('anuncio') or '') for x in guardados.values()}
     # 🔴 Y DE QUÉ ANUNCIO ES CADA NOMBRE YA GUARDADO: `(nombre, servidor, fecha) -> anuncio`. Ver «dos anuncios con el
     # mismo nombre el mismo día», abajo
@@ -6076,6 +6353,16 @@ def main():
             if _nc:
                 nom, inferido = _nc[0], _nc[1]
                 por_hora = (por_hora + ' · ' if por_hora else '') + _nc[2]
+        # 🗑️ Y LA LLAVE BORRADA, CON EL NOMBRE QUE SE GUARDA PARA SU GRUPO (20/11/2026): es su primer link
+        # (`links_del_grupo()`), y por el mensaje de ese link el calendario cruza la llave con su anuncio
+        # (`llaves_web.cruzar()`) y `gente_evento` la encuentra. Lo mismo que se hace con cada mensaje del grupo
+        if g.get('_borrada'):
+            _nb = next((nombres_nuevos.get(str(h.get('msg_id'))) or guardados.get(str(h.get('msg_id')))
+                        for h in g['llaves'] if str(h.get('msg_id') or '') in nombres_nuevos
+                        or str(h.get('msg_id') or '') in guardados), None)
+            for _u in g['_borrada']['links'] if _nb else ():
+                if _id_de_link(_u) and guardados.get(_id_de_link(_u)) != _nb:
+                    nombres_nuevos[_id_de_link(_u)] = _nb
         if inferido is not None or nom == '(sin titulo)':
             sin_titulo.append((nom, codigo_servidor((g['llaves'] or [{}])[0].get('guild'))[0], fec, por_hora,
                                inferido is not None))
@@ -6492,14 +6779,14 @@ def main():
         # columnas y el mensaje no es una. Van todos los del grupo —un
         # organizador que corrige y re-publica deja dos—, el más nuevo al
         # final. Ver `sheet/llaves_web.py`.
+        # 🗑️ Y PRIMERO EL DE LA LLAVE QUE SE BORRÓ, si es ésta (20/11/2026,
+        # RANKED 1 de FDS): el instante del evento es el del link más viejo
+        # (`llaves_web.instantes()`), y de ahí la Asistencia de la semana. Ver
+        # `links_del_grupo()`.
         if limpias:
             k = '|'.join(str(limpias[0].get(c) or '').strip()
                          for c in ('evento', 'servidor', 'fecha'))
-            links_llaves[k] = [
-                'https://discord.com/channels/%s/%s/%s'
-                % (h['guild'], h['canal_id'], h['msg_id'])
-                for h in sorted(g['llaves'], key=lambda x: str(x.get('cuando') or ''))
-                if h.get('guild') and h.get('canal_id') and h.get('msg_id')]
+            links_llaves[k] = links_del_grupo(g)
     if repes:
         print('   %d batalla(s) repetida(s) entre mensajes del mismo '
               'evento: se cuentan una vez\n' % repes)
