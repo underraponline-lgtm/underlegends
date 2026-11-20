@@ -1092,6 +1092,16 @@ def _resuelto_ya(fila, resolver):
         # nombra con un solo nombre (Dlx, 29/09/2026). No hay a quién buscar.
         return 'es un equipo, no una persona'
     if tipo == 'Nombre desconocido':
+        # 🚫 «REPECHAJE», «WALKOVER», «BYE»: el lugar vacío de la llave
+        # (`equipos.NADIE`). Desde el 20/11/2026 el motor no le paga ni lo
+        # anota, pero la pregunta de antes —«Nombre desconocido · evento
+        # #640 · REPECHAJE», PORNO MASCOTAS (CEU, 29/10)— no se cerraba
+        # nunca: el resolvedor sigue sin encontrar a nadie con ese nombre,
+        # y no lo va a encontrar, porque no es nadie.
+        from equipos import no_es_nadie
+        if no_es_nadie(detalle):
+            return 'es el lugar vacío de la llave, no una persona'
+    if tipo == 'Nombre desconocido':
         # ⚠️ SE PREGUNTA POR CADA INTEGRANTE. Las filas viejas traen el
         # lado entero —«A + B + C»— porque se anotaron antes de que se
         # partieran; hoy el motor resuelve los tres por separado, así
@@ -1548,6 +1558,14 @@ def _self_check():
     cuatro = _resuelto_ya({'Tipo': 'Nombre desconocido', 'Detalle': 'Ana',
                            'Estado': 'Resuelto'}, r)
     ok(cuatro == '', 'lo que ya tiene Estado no se vuelve a tocar')
+    # 🚫 el lugar vacío de la llave no es nadie: «Nombre desconocido · evento #640 · REPECHAJE» (PORNO MASCOTAS, CEU,
+    # 29/10) se cierra sola (20/11/2026); un nombre que sólo lo contiene, no
+    _rep = _resuelto_ya({'Tipo': 'Nombre desconocido', 'Origen': 'evento #640', 'Detalle': 'REPECHAJE',
+                         'Estado': 'Pendiente'}, r)
+    ok(_rep == 'es el lugar vacío de la llave, no una persona'
+       and _resuelto_ya({'Tipo': 'Nombre desconocido', 'Detalle': 'WALKOVER', 'Estado': 'Pendiente'}, r) != ''
+       and _resuelto_ya({'Tipo': 'Nombre desconocido', 'Detalle': 'Repechaje Kid', 'Estado': 'Pendiente'}, r) == '',
+       '«REPECHAJE» (#640) y «WALKOVER» se cierran: son el lugar vacío; «Repechaje Kid» sigue abierta  (%s)' % _rep)
 
     # 🔴 «SUBCAMPEON» CONTIENE «CAMPEON». Es el error que ya costó una
     # vuelta en `lobby.py` (ya borrado): con `'campe' in pos` el subcampeón cierra la

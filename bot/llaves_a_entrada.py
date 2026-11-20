@@ -1957,6 +1957,24 @@ def equipos_de_lo_decidido(filas, textos, cuando, informe, **kw):
     return filas
 
 
+def lo_sumado_con_equipos(filas, desde, textos, cuando, informe, sv=None, vidas=False, **kw):
+    """👥🔀 Si `filas` creció desde la fila `desde` (lo que sumó ✅ Decidir, o la final marcada en la llave): sus equipos
+    (`equipos_de_lo_decidido()`) y, con `sv`, los nombres por servidor, por evento y por bandera, en ese orden.
+
+    🔴 EL ORDEN ES LO QUE ARREGLA (20/11/2026). La final marcada en la llave (`ganador_marcado()`) y la de ✅ Decidir
+    (`decidir.final_decidida()`) entraban DESPUÉS del último `otro_en_servidor()`: el guion aceptaba «223🇦🇹» porque
+    Dlx dijo que en FFA es Six, y la pieza le llegaba cruda al motor, que la pagaba como un fantasma (con una final de
+    FFA hecha a mano: «223🇦🇹» 5.000 y Liberia 5.000, en vez de Six 5.000 y Liberia 5.000). Aplicarlos otra vez no
+    cambia lo que ya cambiaron (12/11/2026). ⚠️ El 5 vidas no se marca (`vidas`): sus lados ya los arma su lector."""
+    if len(filas) <= desde:
+        return filas
+    if not vidas:
+        filas = equipos_de_lo_decidido(filas, textos, cuando, informe, **kw)
+    if sv:
+        filas = por_bandera(otro_en_evento(otro_en_servidor(filas, sv)))
+    return filas
+
+
 def parecido(a, b):
     return len(a & b) / float(len(a | b)) if (a or b) else 0.0
 
@@ -7128,6 +7146,27 @@ def _self_check():
     # … y si Liberia juega además en otro lado de la llave, no se adivina (la misma regla que la inscripción)
     _e492o, _e492o_i = marcar_equipos(_f492(), [_t492.replace('[Luz + Dyzz]', '[Liberia + Dyzz]')],
                                       cuando='2026-10-19T23:00:00+00:00', inscripciones=[], decidir=_nada)
+    # … y TRES piezas que son alguien en un 2v2 no son la pareja: el tamaño del formato manda (20/11/2026). Con Konan y
+    # Axinu, que no juegan en otro lado de esa llave: con Snow y Dyzz, que sí, lo frenaba igual la regla del otro lado
+    _e492t, _e492t_i = marcar_equipos(
+        [dict(_f492()[0], ladoB='Liberia-Konan-Axinu')], [_t492.replace('223🇦🇹-LIBERIA🇦🇪', 'Liberia-Konan-Axinu')],
+        cuando='2026-10-19T23:00:00+00:00', inscripciones=[], decidir=_nada)
+    # 🔀 y lo que entra DESPUÉS del último `otro_en_servidor()` —la final marcada en la llave o la de ✅ Decidir, y una
+    # batalla de «nadie siguió»— con sus equipos marcados y los nombres de ESE servidor (`lo_sumado_con_equipos()`,
+    # 20/11/2026): una final de FFA decidida a mano, «223🇦🇹-LIBERIA🇦🇪» contra «Snow + PichulaMc», tiene que cobrarla
+    # Six y no un «223🇦🇹» que no es nadie
+    _b_g = {'evento': 'PRUEBA GUION', 'servidor': 'FFA', 'fecha': '19/10', 'participantes': 16}
+    _lei_g = [dict(_b_g, ronda='semifinales', ladoA='Snow + PichulaMc', ladoB='NC + Snake', ganador='Snow + PichulaMc',
+                   notas='')]
+    _sum_g = [dict(_b_g, ronda='final', ladoA='223🇦🇹-LIBERIA🇦🇪', ladoB='Snow + PichulaMc', ganador='223🇦🇹-LIBERIA🇦🇪',
+                   notas='final: ✅ Decidir'),
+              dict(_b_g, ronda='semifinales', ladoA='223🇦🇹-LIBERIA🇦🇪', ladoB='Andres + Tam', ganador='',
+                   notas='cobra: 223🇦🇹-LIBERIA🇦🇪; cobra: Andres + Tam; nadie siguió: ✅ Decidir')]
+    _inf_g = []
+    _s_g = lo_sumado_con_equipos([dict(f) for f in _lei_g + _sum_g], len(_lei_g), [_t492], '2026-10-19T23:00:00+00:00',
+                                 _inf_g, sv='FFA', inscripciones=[], decidir=_nada)
+    _s_g0 = lo_sumado_con_equipos([dict(f) for f in _lei_g], len(_lei_g), [_t492], '2026-10-19T23:00:00+00:00', [],
+                                  sv='FFA', inscripciones=[], decidir=_nada)
     # 🥈 #621 (2v2 1, FDS, 25/09): la semi sin final (R26) entra DESPUÉS de marcar lo leído, con el lado de la llave
     _t621 = ('SEMIFINALES | 4x4 - 8x8 libre\n'
              '① [ Cinexfilo 🇻🇪 + Mato 🇵🇪  ] vs [ Habraham 🇭🇳 + raizer 🇵🇪  ]\n'
@@ -7413,6 +7452,17 @@ def _self_check():
         ('… y si una pieza juega además en otro lado de la llave, no se adivina',
          _e492o[0]['ladoB'] == '223🇦🇹-LIBERIA🇦🇪' and 'Sin integrantes' in _e492o[0]['notas']
          and 'otro lado' in _e492o_i[0][5]),
+        ('… y tres piezas que son alguien («Liberia-Konan-Axinu») en un 2v2 no son la pareja: «Sin integrantes»',
+         integrantes_por_guion('Liberia-Konan-Axinu', 'FFA') == ['Liberia', 'Konan', 'Axinu']
+         and _e492t[0]['ladoB'] == 'Liberia-Konan-Axinu' and 'Sin integrantes' in _e492t[0]['notas']
+         and _e492t_i[0][4] == []),
+        ('🔀 la final y el «nadie siguió» que entran después del último otro_en_servidor: con su equipo y con «223» ya '
+         'Six (FFA), también en el «cobra:»; lo leído no cambia, y sin filas nuevas no se toca nada',
+         'Six' in _s_g[1]['ladoA'].split(' + ') and _s_g[1]['ganador'] == _s_g[1]['ladoA']
+         and '223' not in _s_g[1]['ladoA'] and 'Equipo: 223🇦🇹-LIBERIA🇦🇪' in _s_g[1]['notas']
+         and 'Six' in _s_g[2]['ladoA'].split(' + ') and re.search(r'cobra: Six \+ ', _s_g[2]['notas'])
+         and '223' not in _s_g[2]['notas'].replace('Equipo: 223🇦🇹-LIBERIA🇦🇪', '')
+         and _s_g[0] == dict(_lei_g[0]) and _s_g0 == _lei_g and [x[4] for x in _inf_g] == [['223🇦🇹', 'LIBERIA🇦🇪']]),
         ('#621 (FDS, 25/09): la semi sin final (R26) de «last 🏳️‍⚧️ - Leyenda x5 🇦🇷:» ya no cobra como UNA persona: '
          'LAST + Leyenda, también en el «cobra:»',
          [f['ladoB'] for f in _e621 if 'Vilca' in f['ladoA']] == ['last 🏳️‍⚧️ + Leyenda x5 🇦🇷']
@@ -9837,8 +9887,8 @@ def main():
         # 👥 y los equipos de las filas que sumó ✅ Decidir, ANTES de los nombres por servidor: ver `equipos_de_lo_decidido()`
         _vidas_g = any(h.get('vidas') for h in g['llaves'])
         _cu_g = min((str(h.get('cuando') or '') for h in g['llaves']), default='')
-        if decididas > _dec0 and limpias and not _vidas_g:
-            limpias = equipos_de_lo_decidido(limpias, _txt, _cu_g, equipos_inf)
+        # (los nombres por servidor y por bandera de esas filas van justo abajo, para lo decidido de todas las llaves)
+        limpias = lo_sumado_con_equipos(limpias, n_leidas, _txt, _cu_g, equipos_inf, vidas=_vidas_g)
         # y las filas que sumó ✅ Decidir, con los nombres que en ESE servidor son otra persona (`otro_en_servidor()` ya
         # corrió sobre las leídas; aplicarlo otra vez no cambia lo que ya estaba): «Yo mc» en FFA es Cronox (07/10/2026)
         if decididas and ligas:
@@ -9893,9 +9943,11 @@ def main():
                     'participantes': base.get('participantes') or len(g['plantel']),
                     'ronda': 'final', 'ladoA': fd['ganador'], 'ladoB': otro, 'ganador': fd['ganador'],
                     'notas': 'final: ✅ Decidir'})
-        # 👥 y los equipos de esas finales (la marcada en la llave y la de ✅ Decidir), como los de arriba
-        if len(limpias) > _n_fin and not _vidas_g:
-            limpias = equipos_de_lo_decidido(limpias, _txt, _cu_g, equipos_inf)
+        # 👥 y los equipos de esas finales (la marcada en la llave y la de ✅ Decidir), como los de arriba, y 🔀 DESPUÉS sus
+        # nombres por servidor y por bandera: entran después del último `otro_en_servidor()`, y «223🇦🇹-LIBERIA🇦🇪» le
+        # llegaba al motor con «223🇦🇹» crudo, que en FFA es Six (20/11/2026). Ver `lo_sumado_con_equipos()`
+        limpias = lo_sumado_con_equipos(limpias, _n_fin, _txt, _cu_g, equipos_inf, sv=ligas[0] if ligas else None,
+                                        vidas=_vidas_g)
         # 🏆 Y EL CAMPEÓN QUE DLX ELIGIÓ EN UN «BRACKET INCOMPLETO» (13/10/2026): ver `con_campeon()`
         cd = DEC.campeon_decidido(nom, ligas[0], fec) if ligas else None
         if cd and not tiene_campeon(limpias):
