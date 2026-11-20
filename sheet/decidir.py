@@ -2153,8 +2153,9 @@ def cierres_solos(preguntas, dry=True):
             # 🔑 R11 (13/10/2026): Y SI ESTÁ, QUE SEA EN SU EVENTO. G8 (#425) se preguntaba porque «g8» seguía en el #354 y
             # el #381, pero en el #425 ya no estaba: ahí la cuenta de Gocho se había anotado «Akutagawa🇹🇼»
             # ⚠️ Y QUE ESE MISMO NOMBRE, CON SUS BANDERAS, NO SIGA EN OTRO EVENTO: la fila de `Pendientes` es UNA por
-            # nombre —no se vuelve a anotar en el evento siguiente—, así que «Volk 🇲🇽» del #352 es también el que sigue
-            # sin resolver en el #353 y el #354. Cerrarla lo escondía
+            # nombre —mientras está abierta no se vuelve a anotar en el evento siguiente; cerrada así, sí
+            # (`pendientes.nombre_que_vuelve()`, 19/11/2026)—, así que «Volk 🇲🇽» del #352 es también el que sigue sin
+            # resolver en el #353 y el #354. Cerrarla lo escondía
             # 🔴 Y CON `Resultados` LEÍDO Y CON ALGO: `{}` es un dict, y con la hoja vacía (o recién borrada) cerraba todo
             elif (nombres and isinstance(nombres, dict) and not any(nombres.get(k, set()) & set(_nums(p)) for k in ks)
                   and not any((norm(_sin_bandera(v)), ''.join(sorted(_BANDERA.findall(v))))
@@ -3254,7 +3255,11 @@ def r21(det, cs, L, iso_real=lambda real: '', distinto=lambda real: False):
       · Dlx no dijo que no es esa persona (`no_confundir`).
 
     ⚠️ VALE PARA ESE EVENTO Y NADA MÁS: va a `quien` de `datos/decisiones.json`, no a la hoja AKAs. «MC 1» puede ser
-    otra persona la semana que viene. Y queda en «Lo que se resolvió solo», con «Deshacer»."""
+    otra persona la semana que viene. Y queda en «Lo que se resolvió solo», con «Deshacer».
+
+    🔁 Y EL EVENTO SIGUIENTE CON ESE NOMBRE TIENE SU PROPIA FILA (19/11/2026): antes no volvía a la cola —«dyzzcord» en el
+    #587 después del #574, «LARRIX» en el #620 después del #619— y nadie lo miraba. Ahora se abre una por evento
+    (`pendientes.nombre_que_vuelve()`) y R21 mira la inscripción de ESE evento: no copia la respuesta de otro."""
     if len(cs or ()) != 1 or not L:
         return None
     c = cs[0]
@@ -3535,6 +3540,8 @@ def reglas(preguntas, eventos, dry=True, todas=None):
                      'nombre' % (_sin_bandera(det), ' ni '.join(sorted(set(quienes)))))
                 continue
         # ── R21 · la cuenta que se anotó así es de alguien de la Lista que esa noche no jugó con su nombre
+        # ⚠️ DE UN SOLO EVENTO, a propósito: la respuesta es de ese evento. El siguiente se pregunta en su propia fila
+        # cuando ésta se cierra (`pendientes.nombre_que_vuelve()`), con su propia inscripción
         if t == 'Nombre desconocido' and len(_nums(p)) == 1 and p['id'] not in hechas:
             n = str(_nums(p)[0])
             L = ll.get(n)

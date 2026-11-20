@@ -37,6 +37,11 @@ veces —reintento de Actions, el mismo evento reprocesado— y la cola no
 puede llenarse de la misma duda repetida: una cola con la misma fila
 veinte veces se deja de leer, y entonces deja de existir.
 
+🔁 Salvo un «Nombre desconocido» cuya pregunta se cerró por UN evento
+—R21, o porque no estaba en `Resultados`— y que vuelve: ése se abre para
+el evento que llega (`nombre_que_vuelve()`, 19/11/2026). Sigue habiendo
+una sola fila abierta por nombre, y el mismo evento no se repite.
+
 ⚠️ **SOLO SE ESCRIBEN LAS COLUMNAS A:H.** A la derecha, en la J, viven
 el panel `📊 Estado` y las `📖 Instrucciones` de la hoja. `Hoja.ancho`
 da 10 porque cuenta hasta ahi, y escribir 10 columnas **pisa el panel** —
@@ -164,6 +169,82 @@ def anotar(tipo, origen, detalle, match='', dry=False):
     return anotar_varios([(tipo, origen, detalle, match)], dry=dry) == 1
 
 
+def _num_de(origen):
+    """El número de evento de un Origen («evento #587»), o `''`."""
+    m = re.match(r'evento\s*#\s*(\d+)', str(origen or '').strip(), re.I)
+    return m.group(1) if m else ''
+
+
+def _cierre_de_nombre(f):
+    """🔁 Por qué se cerró una fila de «Nombre desconocido» (valores A:H), para saber si el nombre vuelve a preguntarse
+    cuando reaparece (`nombre_que_vuelve()`):
+
+      · `'evento'`   algo de ESE evento y nada más: la contestó R21 —«Es X (en este evento)», `decidir.r21()`—, o R1 la
+                     cerró porque el evento ya no existe —«Ya no hace falta — el #605 ya no está en Eventos Procesados»—;
+      · `'ausente'`  la cerró el ciclo porque el nombre no estaba en `Resultados` —«ya no está en ningún resultado», «ya
+                     no está en su evento» (`decidir.cierres_solos()`)—: no dice quién es, dice que en ese momento no
+                     había a quién preguntarle. Es lo único que vuelve a abrirse EN SU MISMO EVENTO;
+      · `'copia'`    «repetida de la fila N»: la decisión es la de la otra fila;
+      · `''`         una decisión sobre el NOMBRE —nuevo, troll, alias de X, una cuenta, «el nombre ya resuelve»…—, o lo
+                     que contestó una persona: vale en todos los eventos y no se vuelve a preguntar.
+
+    ⚠️ SÓLO LO QUE CERRÓ «EL CICLO», como en `reabrir_batallas()`: lo que contestó Dlx no lo reabre nadie. ⚠️ Y el
+    evento que R1 dio por sacado no se reabre en su mismo evento aunque quede algo suyo en `Resultados`: R1 la volvería a
+    cerrar en la corrida siguiente, y así cada hora."""
+    r, por = str(f[6]).strip(), str(f[7]).strip()
+    if r.startswith('repetida de la fila'):
+        return 'copia'
+    if not por.startswith('el ciclo'):
+        return ''
+    rl = r.lower()
+    if '(en este evento)' in rl.split(' — ')[0]:
+        return 'evento'
+    sin = rl[len('ya no hace falta — '):] if rl.startswith('ya no hace falta — ') else rl
+    if sin.startswith(('ya no está en ningún resultado', 'ya no está en su evento')):
+        return 'ausente'
+    if rl.startswith('ya no hace falta'):
+        return 'evento'
+    return ''
+
+
+def nombre_que_vuelve(filas, n):
+    """🔁 «Nombre desconocido» del evento `n` cuando la cola YA TIENE filas con ese nombre: `('nueva', None)` abre una
+    fila para ese evento, `('reabrir', fila)` vuelve a abrir la de ese mismo evento y `(None, None)` no hace nada. Pura.
+    `filas`: `[(fila, valores A:H)]` con el mismo detalle.
+
+    🔴 UN NOMBRE VOLVÍA DESPUÉS DE CERRADA SU PREGUNTA Y NADIE LO MIRABA (auditoría de los lectores, 19/11/2026). La cola
+    no repite (tipo, detalle), tampoco lo resuelto, así que el evento siguiente del mismo nombre no se anotaba:
+      · «dyzzcord🇨🇱» lo contestó R21 como Dyzz EN EL #574, y en el #587 (FFA, 07/11) siguió cobrando aparte: 2.500;
+      · «LARRIX🇦🇷» lo contestó R21 como Terry en el #619 (LKR, 05/11), y el #620 —el mismo día, el mismo lote— quedó
+        aparte, otros 2.500;
+      · «Dm🇵🇪» lo contestó R21 como Dominick en el #415, y en el #428 (DDF, 27/09) sigue aparte: 2.000;
+      · ocho que el ciclo cerró «ya no está en ningún resultado» volvieron a estar: Akutagawa #425, VEPG #462, BLUE BURKA
+        #497, LUIS 🇦🇷 #504, LEITAN y Lamborguini #571 en su mismo evento, y Respawm (#599) y Dominic 🇲🇽 (#652) en otro.
+    Lo que se abre, sólo con lo que no dice quién es el nombre (`_cierre_de_nombre()`):
+      · un evento NUEVO, si todas las filas se cerraron por un evento (R21, R1) o por ausencia: una fila para ese evento,
+        y R21 —que contesta preguntas de UN evento— vuelve a mirar la inscripción de ESE (la cuenta de Filozico también se
+        anotó «larrix» en LKR, el 10 y el 11/11: copiar la respuesta de un evento a otro podía darle los puntos a otro);
+      · el MISMO evento, si su fila se cerró por ausencia: ya no es cierto, el nombre está otra vez en `Resultados`.
+    ⚠️ Lo que se cerró con «nuevo», «troll», «alias de X» o cualquier otra decisión sobre el nombre, no: vale en todos los
+    eventos. ⚠️ Y CON UNA FILA ABIERTA, NADA: la cola tiene UNA pregunta abierta por nombre —✅ Decidir cierra la segunda
+    como «repetida» (`decidir._abiertas_de_pendientes()`)—, y lo que conteste Dlx es del nombre, no de un evento. El
+    evento siguiente se abre cuando ésa se cierre (`los_que_volvieron()` lo vuelve a mandar en cada barrida). La misma
+    persona escrita de otra manera es otro detalle: la junta `decidir.armar()`, como siempre («Dm🇵🇪» del #428 entra en la
+    pregunta abierta de «DM🇵🇪», #433)."""
+    fs = [(fn, [str(x).strip() for x in list(f) + [''] * ANCHO]) for fn, f in filas]
+    if not fs or any(f[5].lower() in ('', 'pendiente') for _fn, f in fs):
+        return None, None
+    cl = [(fn, _num_de(f[2]), _cierre_de_nombre(f)) for fn, f in fs]
+    if any(c == '' for _fn, _m, c in cl) or all(c == 'copia' for _fn, _m, c in cl):
+        return None, None
+    n = str(n)
+    if any(m == n for _fn, m, _c in cl):
+        # el mismo evento: sólo si su última fila (que no sea una copia) se cerró por ausencia
+        suyas = [(fn, c) for fn, m, c in cl if m == n and c != 'copia']
+        return ('reabrir', suyas[-1][0]) if suyas and suyas[-1][1] == 'ausente' else (None, None)
+    return 'nueva', None
+
+
 def anotar_varios(dudas, dry=False):
     """Pone varias dudas en la cola con UNA lectura y UN pedido. Cuántas.
 
@@ -176,8 +257,14 @@ def anotar_varios(dudas, dry=False):
 
     `dudas` es `[(tipo, origen, detalle, match), …]`. Se descartan las
     que ya están en la hoja y las repetidas dentro del mismo lote.
+
+    🔁 SALVO EL NOMBRE QUE VUELVE (19/11/2026): un «Nombre desconocido» que
+    ya está en la hoja, cerrado por un evento (R21) o porque no estaba en
+    `Resultados`, se abre para el evento que llega. Ver `nombre_que_vuelve()`.
     """
-    nuevas, vistas = [], set()
+    # 🔁 `mismos`: TODAS las filas de cada nombre del lote, no sólo la primera: el #619 y el #620 de LKR llegaron juntos
+    # con «LARRIX🇦🇷», y si la del #619 ya está cerrada por R21, la que tiene que abrirse es la del #620
+    nuevas, vistas, mismos = [], set(), {}
     for tipo, origen, detalle, match in dudas:
         if tipo not in TIPOS:
             print('   ⚠️ tipo %r no está en la hoja (%s)'
@@ -193,11 +280,13 @@ def anotar_varios(dudas, dry=False):
         # 554330098812059679 quedó en dos filas con dos nombres (10:55 y
         # 11:23 AM) y a las 11:53 entró solo a la Lista con un tercero.
         clave = (tipo, _did(detalle) or detalle) if tipo == 'alta' else (tipo, detalle)
+        fila = ['', tipo, str(origen).strip(), detalle, str(match).strip(), 'Pendiente', '', '']
+        if tipo == 'Nombre desconocido':
+            mismos.setdefault(detalle, []).append(fila)
         if clave in vistas:
             continue
         vistas.add(clave)
-        nuevas.append(['', tipo, str(origen).strip(), detalle,
-                       str(match).strip(), 'Pendiente', '', ''])
+        nuevas.append(fila)
     if not nuevas:
         return 0
     h = _hoja()
@@ -230,8 +319,44 @@ def anotar_varios(dudas, dry=False):
                     for n, det, _por in reab]})
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ no pude reabrir las batallas que volvieron sin ganador (%s)' % str(e)[:80])
-    nuevas = [f for f in nuevas if (f[1], f[3]) not in ya
-              and not (f[1] == 'alta' and _did(f[3]) in altas)]
+    # 🔁 EL NOMBRE QUE VUELVE (auditoría de los lectores, 19/11/2026): ver `nombre_que_vuelve()`. De cada nombre que ya
+    # está en la hoja, el evento del lote que lo reabre —primero el de su misma fila, que no agrega nada a la cola—, o si
+    # no, el primero nuevo. ⚠️ EN TRY, como las batallas: si esto falla, el resto se anota igual que antes
+    elegida, reab_n = {}, []
+    try:
+        por_det = {}
+        for fn, f in con_n:
+            f = [str(x).strip() for x in list(f) + [''] * ANCHO]
+            if f[1] == 'Nombre desconocido' and f[3] in mismos:
+                por_det.setdefault(f[3], []).append((fn, f))
+        for det, cands in mismos.items():
+            if ('Nombre desconocido', det) not in ya:
+                continue
+            hay_ = [(nombre_que_vuelve(por_det.get(det, []), _num_de(c[2])), c) for c in cands]
+            x = (next((a for a in hay_ if a[0][0] == 'reabrir'), None)
+                 or next((a for a in hay_ if a[0][0] == 'nueva'), None))
+            if not x:
+                continue
+            (que, fila), c = x
+            if que == 'reabrir':
+                reab_n.append((fila, det, c[2]))
+            else:
+                elegida[det] = c
+        for fila, det, org in reab_n:
+            print('   🔁 %sse reabre f%d «%s»: el nombre volvió a %s' % ('[dry] ' if dry else '', fila, det[:60], org))
+        for det, c in elegida.items():
+            print('   🔁 %s«%s» vuelve en el %s: fila nueva para ese evento' % ('[dry] ' if dry else '', det[:60],
+                                                                              c[2].replace('evento ', '')))
+        if reab_n and not dry:
+            _pedir('POST', '/values:batchUpdate', json={'valueInputOption': 'RAW', 'data': [
+                {'range': '%s!F%d:H%d' % (HOJA, fila, fila), 'values': [['Pendiente', '', '']]}
+                for fila, _d, _o in reab_n]})
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ no pude revisar los nombres que volvieron (%s)' % str(e)[:80])
+        elegida = {}
+    nuevas = [elegida[f[3]] if f[1] == 'Nombre desconocido' and f[3] in elegida else f for f in nuevas
+              if (f[1] == 'Nombre desconocido' and f[3] in elegida)
+              or ((f[1], f[3]) not in ya and not (f[1] == 'alta' and _did(f[3]) in altas))]
     if dry:
         for f in nuevas:
             print('   [dry] %s · %s · %s' % (f[1], f[2], f[3]))
@@ -1097,6 +1222,41 @@ def barrer(dry=True):
     return out
 
 
+def los_que_volvieron(dry=True, resolver=None):
+    """🔁 Los nombres que hoy están en `Resultados` y el motor no resuelve, otra vez a `anotar_varios()`. Cuántas filas
+    nuevas.
+
+    `anotar_varios()` sabe qué hacer con un nombre que vuelve (`nombre_que_vuelve()`), pero se entera sólo cuando
+    `procesar_entrada.py` carga un evento. Así no le llegaban nunca lo que volvió antes de este arreglo —dyzzcord en el
+    #587, Respawm en el #599, Akutagawa otra vez en el #425…— ni el segundo evento de un mismo lote: el #620 llegó junto al
+    #619 con «LARRIX🇦🇷», y cuando R21 cerró la del #619 no había nada que volviera a mandar el #620. Esto se los manda en
+    cada barrida, como los manda `procesar_entrada.py`: el nombre de la fila, «evento #N» y los parecidos.
+
+    ⚠️ NO ABRE NADA QUE `anotar_varios()` NO ABRIRÍA: un nombre con su pregunta abierta, o cerrada con una decisión sobre
+    el nombre, se queda como está, y lo que ya está en la cola con ese evento no se repite. ⚠️ Sin `Resultados`, nada."""
+    import motor
+    import espejo_t1 as EJ
+    if resolver is None:
+        resolver, _c = motor._resolvedor()
+    fallo = getattr(resolver, 'fallo', None)
+    if fallo is None:
+        return 0
+    dudas, vistas = [], set()
+    for f in EJ.fuente('Resultados', 'pendientes') or []:
+        f = [str(x).strip() for x in list(f) + [''] * 5]
+        n, nom = f[0], f[4]
+        if not n.isdigit() or not nom or (n, nom) in vistas:
+            continue
+        vistas.add((n, nom))
+        # ⚠️ el set acumula: se saca el nombre antes de medir, como en `_resuelto_ya()`
+        fallo.discard(nom)
+        antes = set(fallo)
+        resolver(nom)
+        if set(fallo) - antes:
+            dudas.append(('Nombre desconocido', 'evento #%s' % n, nom, ', '.join(motor.parecidos(nom, resolver))))
+    return anotar_varios(dudas, dry=dry) if dudas else 0
+
+
 def _self_check():
     print('\n  pendientes.py — self-check\n')
     mal = 0
@@ -1562,6 +1722,107 @@ def _self_check():
         globals()['BASE'] = _base
         shutil.rmtree(_tmp, ignore_errors=True)
 
+    # 🔁 EL NOMBRE QUE VUELVE DESPUÉS DE CERRADA SU PREGUNTA (auditoría de los lectores, 19/11/2026). Las filas son las de
+    # `Pendientes` del 20/11, con su número y su resolución recortada. Ver `nombre_que_vuelve()`
+    _nd, POR_DLX = 'Nombre desconocido', 'Dlx (✅ Decidir)'
+
+    def _fp(n, det, res, por, estado='Resuelto'):
+        return ['', _nd, 'evento #%s' % n, det, '', estado, res, por]
+    _r21d = _fp(574, 'dyzzcord🇨🇱', 'Es Dyzz (en este evento) — la cuenta @dyzzmc · en la Lista: Dyzz se anotó como '
+                '«dyzzcord» para ese evento', 'el ciclo (R21)')
+    _r21l = _fp(619, 'LARRIX🇦🇷', 'Es Terry (en este evento) — la cuenta @terry_0053 · en la Lista: Terry se anotó como '
+                '«LARRIX» para ese evento', 'el ciclo (R21)')
+    _aku = _fp(425, 'Akutagawa🇹🇼', 'ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien',
+               'el ciclo')
+    _res = _fp(450, 'Respawm🇭🇳', 'Ya no hace falta — ya no está en ningún resultado: el lector lo lee distinto, o ya es '
+               'alias de alguien', 'el ciclo (cierre)')
+    _r1 = _fp(605, 'X', 'Ya no hace falta — el #605 ya no está en Eventos Procesados', 'el ciclo (R1)')
+    _r11 = _fp(425, 'G8', 'Ya no hace falta — ya no está en su evento (#425): el lector lo lee distinto', 'el ciclo (R11)')
+    ok([_cierre_de_nombre(f) for f in (_r21d, _aku, _res, _r11, _r1)] == ['evento', 'ausente', 'ausente', 'ausente', 'evento'],
+       'por qué se cerró: R21 y R1 son de UN evento; «ya no está en ningún resultado / en su evento», por ausencia')
+    _no = [_fp(356, 'Teito🇨🇴', 'nuevo: queda con este nombre', POR_DLX),
+           _fp(357, 'PROVENZAL 🇦🇷', 'alias de Provenza', POR_DLX),
+           _fp(350, 'TRRR', 'troll: no cuenta (ya decidido)', 'el ciclo'),
+           _fp(504, 'Edd🇮🇹', 'Es Dominick — alias de Dominick: estaba en la llamada del evento con ese nombre',
+               'el ciclo (su cuenta de Discord) (Discord)'),
+           _fp(363, 'KIRITO', 'el nombre ya resuelve', 'el ciclo'),
+           _fp(574, 'dyzzcord🇨🇱', 'Es Dyzz (en este evento)', POR_DLX)]
+    ok(all(_cierre_de_nombre(f) == '' for f in _no) and _cierre_de_nombre(_fp(350, 'KIPMC 🇧🇷', 'repetida de la fila 6',
+                                                                              'el ciclo')) == 'copia',
+       'y «nuevo», un alias, «troll», «el nombre ya resuelve» o lo que contestó Dlx (aunque diga «en este evento») son '
+       'del NOMBRE; «repetida de la fila N», una copia')
+    ok(nombre_que_vuelve([(1116, _r21d)], 587) == ('nueva', None)
+       and nombre_que_vuelve([(1293, _r21l)], '620') == ('nueva', None),
+       'dyzzcord (R21, #574) vuelve en el #587 (FFA, 07/11) y LARRIX (R21, #619) en el #620 (LKR, 05/11): fila nueva, y '
+       'R21 mira la inscripción de ESE evento')
+    ok(nombre_que_vuelve([(1116, _r21d)], 574) == (None, None),
+       'en el #574 mismo, no: R21 ya dijo quién es en ese evento')
+    ok(nombre_que_vuelve([(420, _aku)], 425) == ('reabrir', 420) and nombre_que_vuelve([(718, _res)], 599) == ('nueva', None),
+       'Akutagawa (#425) volvió a su mismo evento: se reabre su fila (la 420); Respawm, cerrado en el #450, volvió en el '
+       '#599: fila nueva')
+    ok(nombre_que_vuelve([(9, _r1)], 605) == (None, None) and nombre_que_vuelve([(9, _r1)], 606) == ('nueva', None),
+       'el evento que R1 dio por sacado no se reabre en sí mismo (R1 la cerraría cada hora); en otro evento, sí')
+    ok(all(nombre_que_vuelve([(1116, _r21d), (2000, f)], 600) == (None, None) for f in _no)
+       and nombre_que_vuelve([(55, _fp(350, 'KIPMC 🇧🇷', 'repetida de la fila 6', 'el ciclo'))], 350) == (None, None),
+       'con una decisión sobre el nombre en cualquiera de sus filas, nada; y con sólo una copia, tampoco')
+    # (la abierta, vuelta a «Pendiente» a mano con la resolución vieja todavía escrita: sin mirar el Estado parecería
+    # cerrada por ausencia)
+    ok(nombre_que_vuelve([(1116, _r21d), (1200, _res[:5] + ['Pendiente'] + _res[6:])], 600) == (None, None)
+       and nombre_que_vuelve([(1116, _r21d), (1200, _fp(563, 'dyzzcord🇨🇱', '', '', 'Pendiente'))], 600) == (None, None),
+       'y con una fila abierta, nada: una pregunta abierta por nombre (✅ Decidir cierra la segunda como «repetida»)')
+
+    # 🔁 y en `anotar_varios()`: el #619 y el #620 de LKR llegan en el mismo lote, y la del #619 ya está cerrada por R21
+    pedidos[:] = []
+    try:
+        _pedir = lambda metodo, cola, **kw: pedidos.append((metodo, cola, kw)) or {}   # noqa: E731
+        _hoja = lambda: _H()                                                           # noqa: E731
+        _filas_con_n = lambda h: [(1116, _r21d), (1293, _r21l), (420, _aku), (1092, _no[0]),   # noqa: E731
+                                  (1203, _fp(563, '0223 🇧🇧', '', '', 'Pendiente'))]
+        n = anotar_varios([(_nd, 'evento #619', 'LARRIX🇦🇷', ''), (_nd, 'evento #620', 'LARRIX🇦🇷', ''),
+                           (_nd, 'evento #574', 'dyzzcord🇨🇱', ''), (_nd, 'evento #587', 'dyzzcord🇨🇱', ''),
+                           (_nd, 'evento #425', 'Akutagawa🇹🇼', ''), (_nd, 'evento #400', 'Teito🇨🇴', ''),
+                           (_nd, 'evento #574', '0223 🇧🇧', 'Geoka'), (_nd, 'evento #660', '__otro__', '')])
+    finally:
+        _pedir, _hoja, _filas_con_n = _p, _h, _f
+    _put = [kw['json']['values'] for m, c, kw in pedidos if m == 'PUT']
+    _post = [kw['json']['data'] for m, c, kw in pedidos if m == 'POST']
+    ok(n == 3 and _put and [(x[2], x[3]) for x in _put[0]] == [('evento #620', 'LARRIX🇦🇷'), ('evento #587', 'dyzzcord🇨🇱'),
+                                                               ('evento #660', '__otro__')],
+       'anotar_varios: LARRIX en el #620 (no otra vez en el #619), dyzzcord en el #587 y el nombre nuevo; Teito («nuevo») '
+       'y 0223 (pregunta abierta) no  (%s)' % [(x[2], x[3]) for x in (_put or [[]])[0]])
+    ok(_post == [[{'range': 'Pendientes!F420:H420', 'values': [['Pendiente', '', '']]}]],
+       'y la de Akutagawa (#425) se reabre en su fila, en una escritura')
+
+    # 🔁 `los_que_volvieron()`: lo que `Resultados` no resuelve, como lo manda `procesar_entrada.py`
+    import espejo_t1 as _EJ
+    _fu, _av = _EJ.fuente, globals()['anotar_varios']
+    _mandado = []
+
+    class _RV(object):
+        padron = {}
+
+        def __init__(s):
+            s.fallo = set()
+
+        def __call__(s, x):
+            if x != 'Dyzz':                     # sólo Dyzz está en la Lista
+                s.fallo.add(x)
+            return x
+    try:
+        _EJ.fuente = lambda hoja, quien='': [[587, '07/11', 'FFA', '16+', 'dyzzcord🇨🇱', '', 'Cuartos', 2500],
+                                            [587, '07/11', 'FFA', '16+', 'Dyzz', 'cl', 'Campeón', 10000],
+                                            [587, '07/11', 'FFA', '16+', 'dyzzcord🇨🇱', '', 'Cuartos', 0],
+                                            [425, '07/10', 'FFA', '16+', 'Akutagawa🇹🇼', '', 'Octavos', 1250]]
+        globals()['anotar_varios'] = lambda dudas, dry=False: _mandado.extend(dudas) or 0
+        los_que_volvieron(dry=True, resolver=_RV())
+    except Exception as e:                               # noqa: BLE001
+        _mandado.append(('error', str(e)[:60]))
+    finally:
+        _EJ.fuente = _fu
+        globals()['anotar_varios'] = _av
+    ok([(d[1], d[2]) for d in _mandado] == [('evento #587', 'dyzzcord🇨🇱'), ('evento #425', 'Akutagawa🇹🇼')],
+       'los_que_volvieron manda lo que el motor no resuelve, una vez por evento y nombre  (%s)' % _mandado)
+
     print('\n  %s\n' % ('todo ok' if not mal else '🔴 %d problema(s)' % mal))
     return 1 if mal else 0
 
@@ -1579,13 +1840,22 @@ def main():
         if not c:
             print('   nada que cerrar: todo lo que hay sigue haciendo '
                   'falta\n')
-            return 0
         for n, tipo, det, por in c:
             print('   f%-4d %-20s %-34s  %s'
                   % (n, tipo, str(det)[:34], por))
-        _r = sum(1 for x in c if x[3].startswith('se reabre: '))
-        print('\n   %d fila(s): %d se cierran y %d se reabren%s\n'
-              % (len(c), len(c) - _r, _r, '' if not dry else '  (simulacro: --aplicar)'))
+        if c:
+            _r = sum(1 for x in c if x[3].startswith('se reabre: '))
+            print('\n   %d fila(s): %d se cierran y %d se reabren%s\n'
+                  % (len(c), len(c) - _r, _r, '' if not dry else '  (simulacro: --aplicar)'))
+        # 🔁 Y LOS NOMBRES QUE VOLVIERON (19/11/2026), después de los cierres: ver `los_que_volvieron()`. ⚠️ Antes de
+        # ✅ Decidir, que corre después en el mismo paso (2d): R21 contesta en esta misma corrida la fila que se abre.
+        # Y en try: esto no puede tumbar la barrida
+        try:
+            print('\n   🔁 los nombres de `Resultados` que la cola no pregunta:')
+            k = los_que_volvieron(dry=dry)
+            print('   %d fila(s) nueva(s)%s\n' % (k, '' if not dry else '  (simulacro: --aplicar)'))
+        except Exception as e:                           # noqa: BLE001
+            print('   ⚠️ no pude revisar los nombres que volvieron (%s)\n' % str(e)[:80])
         return 0
 
     if '--probar' in sys.argv:
