@@ -92,7 +92,12 @@ LIGAS = {
     'fmh-andes': {'n': 'FMH Andes', 'sv': 'URBF', 'fam': 'U', 'vre': r'(?:FMH|MASTER\s+HONGO).*ANDES|ANDES.*(?:FMH|MASTER\s+HONGO)', 'ver': '1511969253325017178',
                   'tabla': '1511969122961850448', 'an': '1511969014782365846', 'cc': 'CL'},
     'fmh-carimex': {'n': 'FMH Carimex', 'sv': 'URBF', 'fam': 'U', 'vre': r'(?:FMH|MASTER\s+HONGO).*CARIMEX|CARIMEX.*(?:FMH|MASTER\s+HONGO)', 'ver': '1511969585770004532',
-                    'tabla': '1511969454794477598', 'an': '1511969434531528814', 'cc': 'MX'},
+                    'tabla': '1511969454794477598', 'an': '1511969434531528814', 'cc': 'MX',
+                    # 🃏 «# Mierdatax vs Mierplink» (26/09/2026) es una broma escrita como título —se leen Kasaatx y Plink
+                    # deformados—, no una batalla: nadie se llama así, nunca cerró y quedaba «Sin veredicto todavía» en la
+                    # página (auditoría del 19/11, punto 42). No hay regla que la separe de un nombre raro de verdad: va
+                    # por su mensaje
+                    'anular': {'1553440578547748988': 'no es una batalla: «Mierdatax vs Mierplink», una broma, 26/09/2026'}},
     'fmh-tricolor': {'n': 'FMH Tricolor', 'sv': 'URBF', 'fam': 'U', 'vre': r'(?:FMH|MASTER\s+HONGO).*TRICOLOR|TRICOLOR.*(?:FMH|MASTER\s+HONGO)', 'ver': '1511973074973626428',
                      'tabla': '1511972739215261917', 'an': '1511972607338221680', 'cc': 'CO'},
     'fmh-under': {'n': 'FMH Under', 'sv': 'URBF', 'fam': 'U', 'vre': r'(?:FMH|MASTER\s+HONGO).*UNDER|UNDER.*(?:FMH|MASTER\s+HONGO)', 'ver': '1527565480003637268',
@@ -207,6 +212,20 @@ JORNADA = re.compile(r'\bJORNADA\s*-?\s*(\d{1,2})\b|\bBATALLA\s+J\s*(\d{1,2})\b'
 #: 🎤 un renglón que dice EXHIBICIÓN (sobre `_plano()`, sin tildes): la batalla que viene abajo no es de la liga (`_u()`)
 EXHIBICION = re.compile(r'\bEXHIBICION\b', re.I)
 REPLICA = re.compile(r'\bR[EÉ]PLICA\b', re.I)
+#: 🗓️ la jornada al final del título no es del nombre: «… - JORNADA 4» (FMH Under), «…| Jornada 2» (FDS) y, SIN
+#: separador, «MOCHI vs PROSU jornada 1» (FMH Tricolor, 06/09/2026, msg 1546261125560270858). Se pedía la raya o la
+#: barra, y quedó una persona «PROSU jornada 1» que no existe: `_quien()` buscaba «prosujornada1», ningún veredicto se le
+#: pudo pegar y la batalla sigue «Sin veredicto todavía» en la página. Punto 42 de la auditoría del 19/11/2026. ⚠️ El
+#: mismo en `lados()` de bot/ligas_vivo.js
+COLA_JORNADA = re.compile(r'(?:\s*[-|]\s*|\s+)JORNADA\s*\d+.*$', re.I)
+#: 🧾 «SUMATORIA TOTAL DEL BNA vs EIDP» (FMH Albiceleste, 29/08/2026, msg 1543067862237974548): el rótulo de una suma de
+#: puntos, no una batalla, como el `PTB TOTAL` que `lados()` ya descarta. ⚠️ No se lee como el cierre de EIDP vs BNA:
+#: el texto ya no está para ver qué decía (auditoría del 19/11, punto 42)
+SUMATORIA = re.compile(r'\bSUMATORIA\b', re.I)
+#: 🪧 «MC 1 vs MC 2» (FDS Perú, jornada 5, 10/11/2026, msg 1569678234612801619): la plantilla sin llenar, el mismo nombre
+#: con otro número a cada lado. Es el «PARTICIPANTE 1» de las llaves (`escuchar.CAJA_CUPO`) escrito como título. Sobre
+#: `clave()`: «mc1» y «mc2»
+CUPO = re.compile(r'(.*?[a-z])(\d{1,2})')
 
 
 def _letras(t):
@@ -256,9 +275,10 @@ def lados(linea, primera=False):
     a, b = partes
     # 🏛️ el número romano de la batalla adelante («V. LAST», «IV. TOKIO»: FMS Coliseo), con su punto y un espacio
     a = re.sub(r'^\s*[IVXLC]{1,6}\.\s+', '', a)
-    # «… - JORNADA 4» al final del título de FMH Under, y «…| Jornada 2» en el de FDS
+    # «… - JORNADA 4» al final del título de FMH Under, «…| Jornada 2» en el de FDS y «… jornada 1» sin nada (`COLA_JORNADA`)
     # 🔁 y «- RECUPERATIVA» (FMH España, 05/11/2026): «EFE - RECUPERATIVA» salía como si fuera su nombre, también en el chat
-    b = re.sub(r'\s*[-|]\s*(?:JORNADA\s*\d+|RECUPERATIVA\b).*$', '', b, flags=re.I)
+    b = COLA_JORNADA.sub('', b)
+    b = re.sub(r'\s*[-|]\s*RECUPERATIVA\b.*$', '', b, flags=re.I)
     # 💥 «KUSOH VS RICARDFLEX 💥 MAIN EVENT» (FMS LATAM, 12/11/2026): «MAIN EVENT» no es parte del nombre
     b = re.sub(r'\s*[-|]?\s*\b(?:CO-?)?MAIN\s+EVENT\b.*$', '', b, flags=re.I)
     a = re.sub(r'^.*?\b(?:CO-?)?MAIN\s+EVENT\b\s*[:|-]?\s*', '', a, flags=re.I)
@@ -268,6 +288,21 @@ def lados(linea, primera=False):
     if not (re.search(r'[A-Za-z]', a) and re.search(r'[A-Za-z]', b)) or len(a) > 40 or len(b) > 40:
         return None
     return a, b, ea, eb
+
+
+def no_es_batalla(a, b):
+    """¿Los dos lados de un título son de un rótulo (`SUMATORIA`) o de una plantilla sin llenar (`CUPO`), y no de dos
+    personas? Punto 42 de la auditoría de los lectores (19/11/2026): leídas como batallas quedaban pendientes para
+    siempre —nadie se llama «MC 1»— y salían en la página entre las «Sin veredicto todavía».
+
+    ⚠️ EL TÍTULO SE LEE IGUAL y se deja afuera al final (`leer_liga()`, como una exhibición): lo que viene abajo en ese
+    mensaje es de esa «batalla» y no se le pega a la de arriba. Si `lados()` lo descartara, un «# RÉPLICA» o un «DF» de
+    ese mensaje marcaría a la anterior (`_u_cierre()` y `_fd()` miran `bats[-1]`). Y lo guardado pasa por acá también
+    (`repasar()`)."""
+    if SUMATORIA.search(_plano(a)) or SUMATORIA.search(_plano(b)):
+        return True
+    ca, cb = CUPO.fullmatch(clave(a)), CUPO.fullmatch(clave(b))
+    return bool(ca and cb and ca.group(1) == cb.group(1) and ca.group(2) != cb.group(2))
 
 
 def _quien(texto, a, b):
@@ -1230,7 +1265,12 @@ def leer_liga(lid, msgs, ptb=None, dfs=None):
             dfs.extend(puntos_df(b))
         if b.get('df') or b.get('nulo') or df_suma or b.get('exh'):
             continue
+        # 🪧 un rótulo o una plantilla sin llenar («SUMATORIA TOTAL DEL BNA vs EIDP», «MC 1 vs MC 2»): se leyó para que lo
+        # de abajo no se le pegue a otra, y no es una batalla (`no_es_batalla()`, punto 42 de la auditoría del 19/11)
+        if no_es_batalla(b['a'], b['b']):
+            continue
         # el mismo título publicado dos veces (Faso vs MTZ, Albiceleste): cuenta el de después, que es el que se cerró
+        # (entre las tres que siguen; lo guardado de antes, con más tiempo de por medio, lo mira `repasar()`)
         par = {clave(b['a']), clave(b['b'])}
         if not b.get('gana') and any({clave(x['a']), clave(x['b'])} == par for x in bats[i + 1:i + 4]):
             continue
@@ -1239,6 +1279,56 @@ def leer_liga(lid, msgs, ptb=None, dfs=None):
         if ptb is not None and b.get('ptbv'):
             ptb[b['id']] = [round(b['ptbv'][0], 1), round(b['ptbv'][1], 1)]
     return out
+
+
+#: 🔁 hasta cuántos días después el mismo par CERRADO deja sin efecto la pendiente de antes (`repasar()`): los
+#: `CIERRA_DIAS` de silencio con que una liga se toma por terminada. Más allá puede ser otra temporada, y otra batalla
+REPETIDA_DIAS = CIERRA_DIAS
+
+
+def repasar(bats, cs=None):
+    """🧹 Lo GUARDADO, con las reglas de hoy (`correr()`, antes de seguir con lo leído). Punto 42 de la auditoría de los
+    lectores (19/11/2026): `correr()` une lo leído con lo que ya tenía y nunca saca una pendiente, y un arreglo al lector
+    no llegaba a lo que el canal ya no vuelve a mostrar (se leen 200 mensajes por corrida). Tres cosas:
+
+        · la que no es una batalla (`no_es_batalla()`) se va, como si se leyera hoy
+        · «PROSU jornada 1» pasa a «PROSU» (`COLA_JORNADA`, lo que `lados()` saca al leer). Sigue pendiente: el veredicto
+          de esa batalla ya no se vuelve a leer
+        · la PENDIENTE del mismo par que después CERRÓ, en la misma liga y en `REPETIDA_DIAS`, se va: el título se
+          publicó dos veces y vale el de después, lo que ya hace `leer_liga()` entre las tres siguientes. Jupiter vs MTZ
+          (FMH Tricolor, jornada 4): quedó pendiente el del 13/10 (msg 1559364406263939113) y cerró el del 18/10
+          (1561187791872721068), cinco días después; Masino vs Lvel (FMS Plaza Underground, LKR): el del 23/10
+          (1563275766467141643) y el del 25/10 (1563989380857598105). Los dos se guardaron antes de que existiera el cierre
+
+    ⚠️ El par es el mismo NOMBRE (`clave()`), no uno parecido: GUTI y GUTY son dos cuentas (🇨🇱 y 🇨🇴, NOVEDADES 4.37), y
+    para juntar dos grafías está «el mismo que otro de esta liga», que lo decide el staff (6.85). Y no se toca:
+        · la de OTRA jornada: es una revancha (Keider vs Nexus en FMS Titans, jornadas 2 y 4)
+        · la que el staff de la liga nombró en un cambio (`cs`, `aplicar_cambios()`): ésa la miró una persona
+        · la pendiente que va DESPUÉS de una cerrada (Last vs Marcos, FMS Ceuta): todavía puede cerrar
+    No mueve puntos: una pendiente no suma ni resta. `bats`: las listas de `leer_liga()`, de la más vieja a la más nueva
+    (`_orden()`); devuelve otras, sin tocar las de entrada."""
+    nombradas = {str((c.get('dato') or {}).get('bat') or '').split('-')[0] for c in cs or [] if isinstance(c, dict)}
+    out = []
+    for b in bats or []:
+        if no_es_batalla(b[3], b[4]):
+            continue
+        nb = COLA_JORNADA.sub('', str(b[4] or '')).strip()
+        if nb != b[4] and re.search(r'[A-Za-z]', nb):
+            b = [b[0], b[1], b[2], b[3], nb, nb if b[5] and clave(b[5]) == clave(b[4]) else b[5]] + list(b[6:])
+        out.append(b)
+    fuera = set()
+    for i, b in enumerate(out):
+        if b[5] or str(b[0]).split('-')[0] in nombradas:
+            continue
+        par, t0 = {clave(b[3]), clave(b[4])}, _instante(b[1])
+        for x in out[i + 1:]:
+            if not x[5] or {clave(x[3]), clave(x[4])} != par or (b[2] and x[2] and b[2] != x[2]):
+                continue
+            t1 = _instante(x[1])
+            if t0 and t1 and t1 - t0 <= dt.timedelta(days=REPETIDA_DIAS):
+                fuera.add(i)
+                break
+    return [b for i, b in enumerate(out) if i not in fuera]
 
 
 def cambios_staff():
@@ -2525,7 +2615,11 @@ def correr(aplicar=False):
         for b in nuevas:
             # la que se vuelve a leer reemplaza a la guardada: pudo cerrarse después
             guardadas[b[0]] = b
-        bats = [guardadas[k] for k in sorted(guardadas, key=_orden)]
+        # 🏟️ lo que cambió el staff (más abajo, `aplicar_cambios()`): `repasar()` no saca una batalla que el staff nombró
+        cs = (staff.get(lid) or []) if staff is not None else list(v.get('cambios') or [])
+        # 🧹 y lo guardado con las reglas de hoy: lo que no es una batalla, la jornada pegada al nombre y la pendiente cuyo
+        # par cerró después (`repasar()`, punto 42 de la auditoría del 19/11/2026). Lo nuevo ya viene así
+        bats = repasar([guardadas[k] for k in sorted(guardadas, key=_orden)], cs)
         # 📋 las FMH publican un RESUMEN con su tabla: cierra lo que el canal de veredictos dejó pendiente (`u_resumen()`)
         if L['fam'] == 'U' and L.get('tabla') and L['tabla'] not in muerto and any(not b[5] for b in bats):
             if L['tabla'] not in por_tabla:
@@ -2533,8 +2627,7 @@ def correr(aplicar=False):
                 time.sleep(0.3)
             u_resumen(por_tabla[L['tabla']], bats)
         # 🏟️ LO QUE CAMBIÓ EL STAFF DE SU SERVIDOR (Dlx, 16/11/2026: «todo»; `aplicar_cambios()`): sobre lo leído, que queda
-        # aparte en `leidas` (y `df_leidos`), así deshacer un cambio devuelve lo que dice el canal
-        cs = (staff.get(lid) or []) if staff is not None else list(v.get('cambios') or [])
+        # aparte en `leidas` (y `df_leidos`), así deshacer un cambio devuelve lo que dice el canal (`cs`, de más arriba)
         leidas, df_leidos = bats, dfs
         if cs:
             bats, dfs = aplicar_cambios(lid, leidas, dfs, cs)
@@ -3368,7 +3461,8 @@ def _self_check():
     def ok(c, q, extra=''):
         nonlocal mal
         mal += not c
-        print('   %s %s%s' % ('✅' if c else '🔴', q, ('  ' + extra) if extra and not c else ''))
+        # `str()`: varios pasan la lista que dio, y un caso del contrato que fallaba tiraba un TypeError en vez del rojo
+        print('   %s %s%s' % ('✅' if c else '🔴', q, ('  ' + str(extra)) if extra and not c else ''))
 
     def ms(*textos):
         return [{'id': str(1000 + i), 't': '2026-10-0%dT20:00:00Z' % (1 + i % 9), 'content': x} for i, x in enumerate(textos)]
@@ -3422,6 +3516,59 @@ def _self_check():
     ok(t[0][0] == 'SOL' and t[0][1:] == [2, 2, 5], 'la tabla: directa 3, réplica 2 y 1', str(t))
     ok(lados('# <:FMH_UNDER:1> MTZ 🇲🇽 VS NEISMC 🇦🇷 (EXHIBICION)') is None and lados('# PTB TOTAL X3') is None,
        'una exhibición o un PTB TOTAL no abren una batalla')
+
+    # 🧹 PUNTO 42 DE LA AUDITORÍA DE LOS LECTORES (19/11/2026), con las filas guardadas de verdad (`datos/ligas.json`): de
+    # las 82 «Sin veredicto todavía» de la página, 4 títulos no eran batallas y 2 eran pendientes de un par que ya cerró
+    ok(lados('# <:FMH_Tricolor:1> MOCHI 🇨🇴 VS PROSU 🇨🇴 jornada 1 <:FMH_Tricolor:1>')[:2] == ('MOCHI', 'PROSU')
+       and lados('# CINEXFILO 🇻🇪 VS MAKMA 🇻🇪 - JORNADA 4')[:2] == ('CINEXFILO', 'MAKMA')
+       and lados('# EFE VS ORTIZ - RECUPERATIVA')[:2] == ('EFE', 'ORTIZ'),
+       'la jornada al final del título se va también sin raya («PROSU jornada 1», FMH Tricolor, 06/09); con raya, y la '
+       'recuperativa, como antes')
+    ok(no_es_batalla('SUMATORIA TOTAL DEL BNA', 'EIDP') and no_es_batalla('MC 1', 'MC 2') and no_es_batalla('MC1', 'MC2')
+       and not no_es_batalla('MC AREPA', 'TELMEX') and not no_es_batalla('LEYENDA.X5', 'SOUL B')
+       and not no_es_batalla('TOKIO', 'TOKIO 2') and not no_es_batalla('HN 56', 'MTZ'),
+       '«SUMATORIA TOTAL DEL BNA vs EIDP» (FMH Albiceleste, 29/08) y «MC 1 vs MC 2» (FDS Perú, jornada 5, 10/11) no son '
+       'batallas; un nombre con número de verdad, sí')
+    u = leer_liga('fds-peru', ms('# <:FDSPERU:1> MC 1 <:vs:2> MC 2 | Jornada 5 <:FDSPERU:1>\nTotal:\nMC 1: (40)\nMC 2: (38)',
+                                 '# <:FDSPERU:1> TELMEX <:vs:2> CINEXFILO | Jornada 3 <:FDSPERU:1>\n## Gana CINEXFILO'))
+    ok([x[3:7] for x in u] == [['TELMEX', 'CINEXFILO', 'CINEXFILO', 'directa']],
+       'la plantilla de FDS se lee y se deja afuera: la batalla de verdad que sigue, igual', str(u))
+    _bnc = [{'id': '1553440578547748988', 't': '2026-09-26T16:18:15Z', 'content': '# Mierdatax vs Mierplink'}]
+    ok(leer_liga('fmh-carimex', _bnc) == [] and len(leer_liga('fmh-carimex', [dict(_bnc[0], id='1')])) == 1,
+       '«Mierdatax vs Mierplink» (FMH Carimex, 26/09) va por su mensaje (`anular`), no por una regla')
+    tri = [['1546261125560270858', '2026-09-06T20:49:40Z', None, 'MOCHI', 'PROSU jornada 1', '', '', ''],
+           ['1559364406263939113', '2026-10-13T00:37:26Z', 4, 'JUPITER', 'MTZ', '', '', 'b'],
+           ['1559685231768764508', '2026-10-13T21:52:16Z', 4, 'BLOODY', 'PROSU', 'BLOODY', 'directa', ''],
+           ['1561187791872721068', '2026-10-18T01:22:55Z', 4, 'JUPITER', 'MTZ', 'JUPITER', 'directa', 'b']]
+    rt = repasar(tri)
+    ok([x[0] for x in rt] == ['1546261125560270858', '1559685231768764508', '1561187791872721068']
+       and rt[0][3:6] == ['MOCHI', 'PROSU', ''] and tri[0][4] == 'PROSU jornada 1',
+       'lo guardado con las reglas de hoy (FMH Tricolor): «PROSU jornada 1» pasa a PROSU y sigue pendiente, y el Jupiter vs '
+       'MTZ pendiente del 13/10 se va porque cerró el 18/10, en la misma jornada; lo de entrada no se toca', str(rt))
+    alb = [['1543042429547057184', '2026-08-28T23:39:43Z', None, 'EIDP', 'BNA', '', '', ''],
+           ['1543067862237974548', '2026-08-29T01:20:47Z', None, 'SUMATORIA TOTAL DEL BNA', 'EIDP', '', '', '']]
+    fds = [['1569563665345019948', '2026-11-10T04:05:38Z', 3, 'TELMEX', 'CINEXFILO', 'CINEXFILO', 'directa', ''],
+           ['1569678234612801619', '2026-11-10T11:40:54Z', 5, 'MC 1', 'MC 2', '', '', '']]
+    ok([x[0] for x in repasar(alb)] == ['1543042429547057184'] and [x[0] for x in repasar(fds)] == ['1569563665345019948'],
+       'lo guardado que no es una batalla se va: la SUMATORIA (EIDP vs BNA sigue pendiente: no se lee como su cierre) y la '
+       'plantilla de FDS')
+    pla = [['1563275766467141643', '2026-10-23T19:39:46Z', None, 'MASINO', 'LVEL', '', '', ''],
+           ['1563989380857598105', '2026-10-25T18:55:25Z', None, 'MASINO', 'LVEL', 'MASINO', 'directa', '']]
+    ok([x[0] for x in repasar(pla)] == ['1563989380857598105']
+       and len(repasar(pla, [{'id': 1, 'tipo': 'ganador', 'dato': {'bat': '1563275766467141643', 'gana': 'LVEL'}}])) == 2,
+       'Masino vs Lvel (FMS Plaza, 23/10 y 25/10): la pendiente se va; si el staff de la liga la nombró, se queda')
+    # y lo que NO se saca: GUTI no es GUTY (dos cuentas), otra jornada es una revancha, la pendiente que va después de una
+    # cerrada puede cerrar todavía (FMS Ceuta, Last vs Marcos), y pasados los 21 días puede ser otra temporada.
+    # ⚠️ La GUTY vs TOKIO cerrada y las de ANA y BETO son de ejemplo: no son de nadie
+    gut = [['1543775380148846633', '2026-08-31T00:12:12Z', None, 'GUTI', 'TOKIO', '', '', ''],
+           ['1547000000000000000', '2026-09-08T20:00:00Z', None, 'GUTY', 'TOKIO', 'GUTY', 'directa', '']]
+    ceu = [['1562560267026698243', '2026-10-21T20:16:38Z', None, 'MARCOS', 'LAST', 'MARCOS', 'replica', ''],
+           ['1565402894189207644', '2026-10-29T16:32:13Z', None, 'LAST', 'MARCOS', '', '', '']]
+    rev = [['1', '2026-10-09T20:00:00Z', 2, 'ANA', 'BETO', '', '', ''], ['2', '2026-10-16T20:00:00Z', 4, 'ANA', 'BETO', 'ANA', 'directa', '']]
+    lej = [['1', '2026-09-01T20:00:00Z', None, 'ANA', 'BETO', '', '', ''], ['2', '2026-10-01T20:00:00Z', None, 'BETO', 'ANA', 'ANA', 'directa', '']]
+    ok(all(len(repasar(x)) == 2 for x in (gut, ceu, rev, lej)),
+       'no se saca: GUTI pendiente con GUTY cerrada (dos cuentas), otra jornada, la pendiente de después y la de 30 días antes',
+       str([len(repasar(x)) for x in (gut, ceu, rev, lej)]))
 
     # 🔱 FRZ, la FZ LEAGUE: cada jornada cerrada en un mensaje, sólo la temporada más nueva
     fz = leer_liga('fzl', [

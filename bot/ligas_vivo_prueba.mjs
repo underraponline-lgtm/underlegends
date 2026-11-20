@@ -32,8 +32,8 @@ for (const c of casos) {
   c.msgs.forEach((content, i) => V.leerMensajes(c.fam, [{ id: String(i + 1), t: '2026-11-04T00:0' + (i % 10) + ':00Z', content }], bats));
   // lo provisorio se decide al final, como en Python (`resolverU()`)
   bats.forEach((b) => V.resolverU(b, Date.parse('2026-11-05T00:00:00Z')));
-  // sin los DF ni las exhibiciones, como `leer_liga()`
-  const res = bats.filter((b) => !b.df && !b.exh).map((b) => [b.a, b.b, b.gana, b.como]);
+  // sin los DF, las exhibiciones ni las plantillas (`pl`, `noEsBatalla()`), como `leer_liga()`
+  const res = bats.filter((b) => !b.df && !b.exh && !b.pl).map((b) => [b.a, b.b, b.gana, b.como]);
   ok(JSON.stringify(res) === JSON.stringify(c.res), c.n + (JSON.stringify(res) === JSON.stringify(c.res) ? '' : ' → ' + JSON.stringify(res)));
 }
 
@@ -64,6 +64,14 @@ ok(b5[0].gana === 'BETO', '«GANA DIRECTO» cierra en el momento');
 
 ok(V.titulosDe('# BLOODY 🇨🇴 <:vs:1> VARGAS 🇨🇴\ntexto').length === 1 && !V.titulosDe('# IMAGENES: 8x8').length && !V.titulosDe('').length,
   'en Visuales sólo cuenta el título con los dos; las imágenes y las temáticas, no');
+// 🪧 la plantilla y el rótulo (punto 42 de la auditoría, 19/11/2026): ni candidata en Visuales ni alta en el vigía, así no se
+// anuncia «MC 1 vs MC 2 está arrancando» en el chat
+const bpl = [];
+const npl = V.leerMensajes('U', [{ id: '1', t: '2026-11-04T00:00:00Z', content: '# MC 1 🇵🇪 VS MC 2 🇵🇪' },
+  { id: '2', t: '2026-11-04T00:01:00Z', content: '# SUMATORIA TOTAL DEL BNA VS EIDP' }], bpl);
+ok(!npl.length && bpl.length === 2 && bpl.every((b) => b.pl) && !V.titulosDe('# MC 1 VS MC 2').length
+  && !V.titulosDe('# SUMATORIA TOTAL DEL BNA VS EIDP').length,
+  'la plantilla «MC 1 vs MC 2» y la «SUMATORIA TOTAL» se leen (lo de abajo es suyo) y no se dan de alta ni salen en Visuales');
 
 // 🚦 los estados
 const T = 1_000_000_000;
