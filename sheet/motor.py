@@ -527,13 +527,22 @@ def _resolvedor():
 JUNTOS_MAX = 3
 
 
-def juntos(nombre, resolver):
+def juntos(nombre, resolver, otros_lados=()):
     """👥 Los nombres de la Lista que un nombre desconocido junta sin «+», o `None`. Dlx, 12/10/2026, «2. Me gusta».
 
     La Fecha Rempalago Vol. 64 (FFA, 11/10) escribe los equipos «[Plink BNA Six JJ]», y el ranking los cargaba como UNA
     persona que no existe. Sólo si el nombre NO está en la Lista, no tiene separadores (eso ya es `equipo()`) y se arma
     ENTERO, palabra por palabra, con dos o más de la Lista —los alias cuentan: Plink es Guess—. Si sobra una palabra
-    («Scot yinn guty», «Agustín la reliquia») no se adivina: queda como está y va a `Pendientes`."""
+    («Scot yinn guty», «Agustín la reliquia») no se adivina: queda como está y va a `Pendientes`.
+
+    🔴 Y NO SI UNA PIEZA YA JUEGA OTRO LADO DE LA MISMA RONDA (20/11/2026). LA BELLA ARTE DE LA DESGRACIA VOL5 (#467,
+    FFA, 13/10) escribe «MAGIC OG» —el nombre de Discord de Magic, cuya cuenta se anotó «magicog»— y esto lo partía en
+    Magic + OG con OG en el OTRO lado del mismo triple de octavos; en ME QUISIERA MORIR PERO NO MULTIVERSE VOL.2 (#489,
+    19/10) OG jugaba otro filtro de la misma ronda. Nadie juega dos lados de una ronda, así que eso no es un equipo:
+    Magic cobraba la mitad de un equipo de dos (−625 y −313). `otros_lados` son las claves de quienes juegan OTRO lado
+    en las rondas de ese nombre (`_otros_de_la_ronda()`); con una pieza ahí no se adivina, y el nombre va a `Pendientes`.
+    ⚠️ LA RONDA, NUNCA EL EVENTO: en la #456 de arriba Guess, BNA y Six juegan los cuartos de a uno y la final como
+    equipo, y mirando el evento entero se rompía justo el caso que aprobó Dlx."""
     pad = getattr(resolver, 'padron', None) or {}
     try:
         from comun.claves import clave
@@ -556,7 +565,43 @@ def juntos(nombre, resolver):
         else:
             return None
     partes = list(dict.fromkeys(partes))
-    return partes if len(partes) >= 2 else None
+    if len(partes) < 2 or any(clave(p) in otros_lados for p in partes):
+        return None
+    return partes
+
+
+def _otros_de_la_ronda(nombre, batallas, resolver, piezas=()):
+    """Las claves de quienes juegan OTRO lado en las rondas donde juega el lado `nombre`, para `juntos()`.
+
+    Un lado por equipos cuenta con cada integrante. ⚠️ Y EL MISMO EQUIPO ESCRITO CON «+» NO ES OTRO LADO: con los
+    mismos integrantes que `piezas` («Guess + BNA + Six + JJ» en otra batalla de esa ronda —un triple de cuatro bandas,
+    una llave de perdedores—) es el mismo equipo y no lo frena. Escrito sin «+» de otra forma («[plink bna six jj]🇦🇷»)
+    no hace falta: no está en el padrón y no suma a nadie.
+
+    ⚠️ MIRA EL PADRÓN Y NO LLAMA AL RESOLVEDOR: el resolvedor anota en `fallo` lo que no encuentra, y acá pasan lados
+    que todavía no se resolvieron; uno que después se parte por `juntos()` quedaría en `Pendientes` como un nombre
+    desconocido que nunca se cargó así."""
+    from comun.claves import clave
+    pad = getattr(resolver, 'padron', None) or {}
+    n = str(nombre or '').strip()
+    mismo = {clave(p) for p in piezas}
+    lados = lambda b: [str(b.get(c) or '').strip() for c in ('ladoA', 'ladoB')]
+    rondas = {ronda_de(b.get('ronda')) for b in batallas if n in lados(b)}
+    out = set()
+    for b in batallas:
+        if ronda_de(b.get('ronda')) not in rondas:
+            continue
+        for y in lados(b):
+            if not y or y == n:
+                continue
+            ks = set()
+            for m in equipo(y) or [y]:
+                v = pad.get(clave(m)) or pad.get(clave(_sin_anotaciones(m)))
+                if v:
+                    ks.add(clave(v))
+            if not (mismo and ks == mismo):
+                out |= ks
+    return out
 
 
 def parecidos(nombre, resolver, n=3):
@@ -702,15 +747,24 @@ def procesar(batallas, num, fecha, servidor, participantes=None,
             setattr(resolver, _at, getattr(_base_res, _at))
 
     res, avisos = {}, []
-    # 👥 LOS NOMBRES JUNTOS SIN «+», como equipo: ver `juntos()`. Se cambia el lado entero, también donde es el ganador
-    cambio = {}
+    # 👥 LOS NOMBRES JUNTOS SIN «+», como equipo: ver `juntos()`. Se cambia el lado entero, también donde es el ganador.
+    # Y no si una pieza ya juega otro lado de la misma ronda («MAGIC OG» contra OG, #467): se dice y no se parte
+    cambio, _no_parte = {}, set()
     for b in batallas:
         for c in ('ladoA', 'ladoB', 'ganador'):
             x = str(b.get(c) or '').strip()
-            if x and x not in cambio:
+            if x and x not in cambio and x not in _no_parte:
                 j = juntos(x, resolver)
-                if j:
+                if not j:
+                    continue
+                _ot = _otros_de_la_ronda(x, batallas, resolver, j)
+                if juntos(x, resolver, _ot):
                     cambio[x] = ' + '.join(j)
+                else:
+                    _no_parte.add(x)
+                    from comun.claves import clave as _cl_j
+                    avisos.append('JUNTOS NO: «%s» no se parte en %s: %s ya juega otro lado de la misma ronda'
+                                  % (x, ' + '.join(j), ', '.join(p for p in j if _cl_j(p) in _ot)))
     # 👥 Y LA LLAVE QUE ESCRIBE SUS EQUIPOS CON « Y » («SOL Y SADIK», la DDS del 10/10, #444), y 🚫 «WALKOVER», que es
     # el lugar vacío y no un rapero (cobraba 1.875). Ver `equipos.con_y()`. Dlx, 12/11/2026: «Sí, arréglalo»
     from equipos import con_y, no_es_nadie
@@ -1863,6 +1917,68 @@ def _self_check():
         ok('y en la carga cobra cada uno su parte, no una persona inventada',
            'Plink BNA Six JJ' not in _jr and _jr.get('Guess', {}).get('puntos') == 7500 // 4
            and any(x.startswith('JUNTOS:') for x in _jt['avisos']), '%s' % sorted(_jr))
+
+        # 🔴 «MAGIC OG» NO ES MAGIC + OG SI OG JUEGA OTRO LADO DE LA MISMA RONDA (20/11/2026). LA BELLA ARTE DE LA
+        #    DESGRACIA VOL5 (#467, FFA, 13/10): OG gana el triple de octavos contra «MAGIC OG» y Xubaru. En ME QUISIERA
+        #    MORIR PERO NO MULTIVERSE VOL.2 (#489, 19/10) OG juega OTRO filtro de esa ronda. Magic cobraba la mitad
+        _lm = dict(_lista, magic='Magic', og='OG', xubaru='Xubaru', colesito='Colesito', trot='Trot', vandu='Vandu',
+                   valen='Valen')
+
+        def _rm(x):
+            return _rm.padron.get(_cl(x), str(x or '').strip())
+        _rm.padron = {_cl(k): v for k, v in _lm.items()}
+        _l467 = [{'ronda': 'octavos', 'ladoA': 'OG🇻🇪', 'ladoB': 'MAGIC OG', 'ganador': 'OG🇻🇪',
+                  'notas': 'triple (3 bandas)'},
+                 {'ronda': 'octavos', 'ladoA': 'OG🇻🇪', 'ladoB': 'Xubaru', 'ganador': 'OG🇻🇪',
+                  'notas': 'triple (3 bandas)'},
+                 {'ronda': 'final', 'ladoA': 'Colesito', 'ladoB': 'OG🇻🇪', 'ganador': 'Colesito'}]
+        _l489 = [{'ronda': 'filtros', 'ladoA': 'Trot', 'ladoB': 'MAGIC OG', 'ganador': 'Trot'},
+                 {'ronda': 'filtros', 'ladoA': 'Vandu', 'ladoB': 'OG🇻🇪', 'ganador': 'Vandu'},
+                 {'ronda': 'filtros', 'ladoA': 'Vandu', 'ladoB': 'Valen', 'ganador': 'Vandu'}]
+        ok('#467 y #489: «MAGIC OG» no se parte si OG juega otro lado de la ronda, en la misma batalla o en otra',
+           juntos('MAGIC OG', _rm) == ['Magic', 'OG']
+           and juntos('MAGIC OG', _rm, _otros_de_la_ronda('MAGIC OG', _l467, _rm)) is None
+           and juntos('MAGIC OG', _rm, _otros_de_la_ronda('MAGIC OG', _l489, _rm)) is None)
+        _e467 = procesar(_l467, num=467, fecha='13/10', servidor='FFA', participantes=24, tab=t16, mods=mods,
+                         resolver=_rm)
+        _p467 = {r['rapero']: (r['posicion'], r['puntos']) for r in _e467['resultados']}
+        ok('#467: y en la carga Magic no cobra la mitad de un equipo con OG: «MAGIC OG» queda entero y se avisa',
+           'Magic' not in _p467 and _p467.get('MAGIC OG') == ('Octavos', 1250)
+           and _p467.get('OG') == ('Subcampeón', 7500)
+           and any(a.startswith('JUNTOS NO: «MAGIC OG»') for a in _e467['avisos'])
+           and not any(a.startswith('JUNTOS:') for a in _e467['avisos']), '%s · %s' % (_p467, _e467['avisos']))
+        # ⚠️ y la RONDA, no el evento: la #456 (Dlx, 12/10) juega los cuartos de a uno y la final como equipo
+        _l456 = [{'ronda': 'cuartos', 'ladoA': 'Guess', 'ladoB': 'Six', 'ganador': 'Guess'},
+                 {'ronda': 'cuartos', 'ladoA': 'Guess', 'ladoB': 'BNA', 'ganador': 'Guess'},
+                 {'ronda': 'final', 'ladoA': 'Snow', 'ladoB': 'Plink BNA Six JJ', 'ganador': 'Snow'}]
+        _todo456 = {_cl(_rm(y)) for b in _l456 for y in (b['ladoA'], b['ladoB']) if y != 'Plink BNA Six JJ'}
+        _e456 = procesar(_l456, num=456, fecha='11/10', servidor='FFA', participantes=14,
+                         tab={'8-15': dict(t16['16+'])}, mods=mods, resolver=_rm)
+        _g4 = ['Guess', 'BNA', 'Six', 'JJ']
+        ok('#456: el equipo de la final se sigue partiendo aunque sus integrantes jugaran los cuartos de a uno',
+           juntos('Plink BNA Six JJ', _rm, _otros_de_la_ronda('Plink BNA Six JJ', _l456, _rm, _g4)) == _g4
+           and juntos('Plink BNA Six JJ', _rm, _todo456) is None
+           and any(a.startswith('JUNTOS:') for a in _e456['avisos'])
+           and not any(a.startswith('JUNTOS NO:') for a in _e456['avisos'])
+           and 'JJ' in {r['rapero'] for r in _e456['resultados']}, '%s' % _e456['avisos'])
+        # y el mismo equipo en dos batallas de la ronda, escrito de otra forma, no se frena a sí mismo
+        _l2v = [{'ronda': 'final', 'ladoA': 'Snow', 'ladoB': 'Plink BNA Six JJ', 'ganador': 'Snow'},
+                {'ronda': 'final', 'ladoA': 'Valen', 'ladoB': '[plink bna six jj]🇦🇷', 'ganador': 'Valen'},
+                {'ronda': 'final', 'ladoA': 'Trot', 'ladoB': 'Guess + BNA + Six + JJ', 'ganador': 'Trot'}]
+        ok('el mismo equipo escrito de otra forma en otra batalla de la ronda no es «otro lado»',
+           _otros_de_la_ronda('Plink BNA Six JJ', _l2v, _rm, _g4) == {'snow', 'valen', 'trot'},
+           '%s' % _otros_de_la_ronda('Plink BNA Six JJ', _l2v, _rm, _g4))
+        # y con el alias de `akas_a_mano.json` («Magic OG» es Magic) cobra su octavo entero
+        _la = dict(_lm, **{'magic og': 'Magic'})
+
+        def _ra(x):
+            return _ra.padron.get(_cl(x), str(x or '').strip())
+        _ra.padron = {_cl(k): v for k, v in _la.items()}
+        _pa = {r['rapero']: (r['posicion'], r['puntos'])
+               for r in procesar(_l467, num=467, fecha='13/10', servidor='FFA', participantes=24, tab=t16, mods=mods,
+                                 resolver=_ra)['resultados']}
+        ok('#467 con el alias «Magic OG» -> Magic: Magic cobra su octavo entero (1.250, no 625)',
+           _pa.get('Magic') == ('Octavos', 1250) and 'MAGIC OG' not in _pa, '%s' % _pa)
     except ImportError:
         pass
 
