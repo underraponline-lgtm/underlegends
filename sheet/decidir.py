@@ -1596,6 +1596,14 @@ def dos_nombres(inscripciones, menciones, lista, con_puntos, juegan, real_de,
             if propios:
                 real = sorted(propios)[0]
                 b = como_figura.get(real, real)
+                # ⚠️ «JUGARON EL MISMO EVENTO» SE QUEDA, aunque frene a «0223» → Geoka: en TORNEO CLANDESTINO V.2 (#628,
+                # FFA, 12/11/2026) es el mismo equipo en cuartos y en la semi, no dos personas. La auditoría del 19/11
+                # propuso sacarlo y se midió el 20/11 sobre los datos del ciclo: frena 7 pares y, mirados por lado
+                # (el mismo lado, rivales o la misma ronda), sólo «0223» → Geoka no se cruza; los otros 6 juegan la misma
+                # ronda. Sin el freno no se une ni se engancha nadie: sale UNA pregunta más, «¿TheOg es OG?», con una
+                # prueba y jugando la misma ronda del #571. Por lado no cambia nada: «¿0223 es Geoka?» ya está
+                # preguntada, y R2 no la contesta porque esa cuenta se anota con 🇧🇧 y Geoka es 🇦🇷. Se gana cero y se
+                # toca una condición que Dlx aprobó el 06/10
                 if son_distintos(a, b) or any(juegan.get(k, set()) & juegan.get(r, set()) for r in propios):
                     continue                                 # marcados distintos, o jugaron el mismo evento
                 par = frozenset((real_de(a), real_de(b)))

@@ -294,9 +294,12 @@ _IDS = [None]
 _INSC = [None]
 
 
-#: una bandera con un nombre antes y otro después: ahí va un «+»
+#: la palabra que une a los dos de una pareja: «y», «e», «x», «ft». Suelta, con un espacio después: «yinn», «xx» o
+#: «ezee» son nombres, no conectores
+_CONECTOR_LETRA = '(?:[yYeExX]|[fF][tT]\\.?)'
+#: una bandera con un nombre antes y otro después: ahí va un «+», y el conector que estaba se va (ver `con_mas()`)
 _BANDERA_ENTRE = re.compile('([^\\s\U0001F1E6-\U0001F1FF]\\s*(?:[\U0001F1E6-\U0001F1FF]{2})+)'
-                            '\\s+(?=[^\\s\U0001F1E6-\U0001F1FF+&,/(])')
+                            '\\s+(?:' + _CONECTOR_LETRA + '\\s+|-\\s*)?(?=[^\\s\U0001F1E6-\U0001F1FF+&,/(])')
 
 
 def con_mas(texto):
@@ -308,14 +311,32 @@ def con_mas(texto):
     («TEAM VENECIA 🇲🇦 🇻🇪», «Garxziiscity 🇦🇿🇲🇽 🇻🇪🇦🇷») ni la de adelante
     («🇦🇷 DELUXE»): sólo la que tiene un nombre a cada lado. Es la misma regla
     que `decidir._ENTRE_BANDERAS`.
+
+    🔴 Y EL CONECTOR QUE YA ESTABA SE VA: si no, es el nombre del segundo. La cuenta de Geoka anotó «0223 🇧🇧 y Jahno
+    🇧🇧» para TORNEO CLANDESTINO V.2 (#628, FFA, 12/11/2026) y esto lo dejaba «0223 🇧🇧 + y Jahno 🇧🇧». La llave
+    escribe «[0223 🇺🇦 + Jahno 🇺🇦]», la canonización le ponía la inscripción por parecido, y así cobró cuartos
+    (1.250) «y Jahno», una persona que no existe, que entró a la vitrina, a MW, a las misiones y a los debutantes —y
+    ULAYA lo nombró como debutante en el chat de FFA—. Se come «y», «e», «x» y «ft» (sueltos, con espacio después)
+    y el «-»: medido sobre las 4.000 inscripciones de `anuncios.json` del 20/11, cambian 18 textos y los 18 son
+    conectores (10 de letra: «Ozu 🇺🇾 x Havo 🇺🇾», «Luz 🇨🇱 X GARXZII», «Yinn🇲🇦 ft xx🇮🇨 y tam🇻🇪»; 8 de guion:
+    «yinn 🇨🇦 - mezu 🇨🇦», «okam🇨🇷 -sosa🇺🇾»). El de guion no hacía daño —`norm()` se come el guion— pero es el
+    mismo conector. El «&» ya no recibía «+» y se queda: ya es un separador de equipo. «🆚» y «VS» tampoco se tocan:
+    no son una pareja.
+
+    ⚠️ ESTO NO DICE QUE «0223» SEA GEOKA. En la semi de esa llave el mismo equipo es «[Geoka 🇺🇦 + Jahno 🇺🇦]», y la
+    cuenta de Geoka se anotó como «0223» unas 20 veces, pero quién es quién lo contesta Dlx (✅ Decidir, «¿"0223" es
+    Geoka?»): hasta entonces «0223 🇧🇧» sigue cobrando aparte. Con el «y» fuera, «Jahno 🇧🇧» es melomaniaco, que ya
+    cobra la semi, así que el «nadie siguió» de cuartos no le paga dos veces (`motor`: sólo cobra quien no tiene puesto).
     """
     return _BANDERA_ENTRE.sub(r'\1 + ', str(texto or ''))
 
 
 #: una mención en una inscripción, también la de un rol: la misma de `inscripciones._aka()`
 _MENCION_INSC = re.compile(r'<@[&!]?\d+>')
-#: la mención pegada a un «+», «&», «,» o «/»: es un integrante de una pareja, no un adorno
-_MENCION_EN_EQUIPO = re.compile('\x00[\\s\U0001F1E6-\U0001F1FF]*[+&,/]|[+&,/][\\s\U0001F1E6-\U0001F1FF]*\x00')
+#: la mención pegada a un «+», «&», «,» o «/», o a un «y», «e», «x» o «ft» suelto: es un integrante de una pareja, no
+#: un adorno. «Akkamarru🇪🇸 y <@1385…>» (FFA, 25/10/2026) sin la mención quedaba «Akkamarru🇪🇸 + y»: el «y» de pareja
+_MENCION_EN_EQUIPO = re.compile('\x00[\\s\U0001F1E6-\U0001F1FF]*(?:[+&,/]|\\s' + _CONECTOR_LETRA + '\\s)'
+                                '|(?:[+&,/]|(?:^|\\s)' + _CONECTOR_LETRA + '\\s)[\\s\U0001F1E6-\U0001F1FF]*\x00')
 
 
 def sin_mencion(texto):
@@ -7084,6 +7105,11 @@ def _self_check():
     print('\n  la inscripción, como candidato de la canonización')
     _liz = '<@1469704413013737585> Lizzenin 🇦🇷'
     _krv = [candidato_de(t) for t in ('+Kravitz🇨🇷', '<@1555067257376346122>🇪🇸+KRAVITZ🇨🇷')]
+    # el lado de cuartos del #628 canonizado con las inscripciones de FFA de esa noche (y la de Jahno solo), partido como
+    # lo parte el motor
+    import equipos as _EQ
+    _eq628 = _EQ.integrantes(E.canonizador([candidato_de(t) for t in (
+        'Jahno 🇦🇷', '0223 🇧🇧 y Jahno 🇧🇧', 'Jahno 🇦🇷 + El que pinte')])('0223 🇺🇦 + Jahno 🇺🇦'))
     casos = [
         ('MULTIVERS VIDA O MUERTE (#658, LKR, 12/11): «<@1469…> Lizzenin 🇦🇷», que anotó otra cuenta, es «Lizzenin 🇦🇷»; '
          'la semifinal no la cobra «1469704413013737585 Lizzenin 🇦🇷»',
@@ -7094,6 +7120,18 @@ def _self_check():
         ('… y la pareja escrita con «+» o con banderas sigue siendo una pareja',
          candidato_de('Zaik 🇪🇸  + Kravitz 🇨🇷') == 'Zaik 🇪🇸  + Kravitz 🇨🇷'
          and candidato_de('27 🇺🇸 Piyi 🇲🇽') == '27 🇺🇸 + Piyi 🇲🇽'),
+        ('TORNEO CLANDESTINO V.2 (#628, FFA, 12/11): «0223 🇧🇧 y Jahno 🇧🇧» es 0223 + Jahno —el «y» se va y no cobra '
+         'cuartos «y Jahno»—, y los otros conectores también («x», «ft», «-»); «yinn» y «xx» no son conectores',
+         _eq628[0] == ['0223 🇧🇧', 'Jahno 🇧🇧']
+         and candidato_de('Yinn🇲🇦 ft xx🇮🇨 y tam🇻🇪') == 'Yinn🇲🇦 + xx🇮🇨 + tam🇻🇪'
+         and candidato_de('Luz 🇨🇱 X GARXZII') == 'Luz 🇨🇱 + GARXZII'
+         and candidato_de('okam🇨🇷 -sosa🇺🇾') == 'okam🇨🇷 + sosa🇺🇾'
+         and candidato_de('yinn 🇨🇦 - mezu 🇨🇦') == 'yinn 🇨🇦 + mezu 🇨🇦'
+         and candidato_de('Oasis🇨🇱 & Rizas🇻🇪') == 'Oasis🇨🇱 & Rizas🇻🇪'),
+        ('… y la mención después del «y» es el otro de la pareja (FFA, 25/10): «Akkamarru🇪🇸 y <@1385…>» no queda '
+         '«Akkamarru🇪🇸 + y»; la mención se queda y el canonizador no se la da a un lado que no la trae',
+         candidato_de('Akkamarru🇪🇸 y <@1385452830684614697>') == 'Akkamarru🇪🇸 + <@1385452830684614697>'
+         and candidato_de('<@1525996330042921081>  yooooo DarnBless 🇨🇴') == 'yooooo DarnBless 🇨🇴'),
     ]
     for que, ok in casos:
         mal += not ok
