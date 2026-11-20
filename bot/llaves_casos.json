@@ -4941,6 +4941,121 @@
      ]
     ]
    ]
+  },
+  {
+   "que": "LKR · RED BULL COLOMBIA (#597, 09/11/2026): «- L VS LIZENINN», el lado de una letra es una persona (16 y no 14)",
+   "texto": "# RED BULL COLOMBIA 🇨🇴 \n# OCTAVOS\n- NEXOR VS CINEXFILO\n- MAKMA VS CARLOS\n- LVEL VS SHADOW\n- VANDU VS UNDER\n- MATTHIAS VS RICARD\n- MAJIZTRAL VS KOJIRO\n- L VS LIZENINN\n- MINIBOY VS NUMBER\n# CUARTOS\n- NEXOR VS MAKMA\n- LVEL VS VANDU\n- MAJIZTRAL VS RICARD\n- L VS MINIBOY\n# SEMIFINAL\n- MAKMA VS VANDU\n- RICARD VS L\n# FINAL\n- RICARD VS VANDU\n@everyone",
+   "rondas": [
+    [
+     "OCTAVOS",
+     [
+      [
+       "NEXOR",
+       "CINEXFILO"
+      ],
+      [
+       "MAKMA",
+       "CARLOS"
+      ],
+      [
+       "LVEL",
+       "SHADOW"
+      ],
+      [
+       "VANDU",
+       "UNDER"
+      ],
+      [
+       "MATTHIAS",
+       "RICARD"
+      ],
+      [
+       "MAJIZTRAL",
+       "KOJIRO"
+      ],
+      [
+       "L",
+       "LIZENINN"
+      ],
+      [
+       "MINIBOY",
+       "NUMBER"
+      ]
+     ]
+    ],
+    [
+     "CUARTOS",
+     [
+      [
+       "NEXOR",
+       "MAKMA"
+      ],
+      [
+       "LVEL",
+       "VANDU"
+      ],
+      [
+       "MAJIZTRAL",
+       "RICARD"
+      ],
+      [
+       "L",
+       "MINIBOY"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "MAKMA",
+       "VANDU"
+      ],
+      [
+       "RICARD",
+       "L"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "RICARD",
+       "VANDU"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "… «7» también (FFA, #355 y #462) y con tres lados; NO sin viñeta, ni una modalidad («- 1 VS 1», «- 2 VS 2 | 4 minutos»), ni la plantilla con viñeta, ni dos lados cortos",
+   "texto": "# CUARTOS\n- 7 VS MAKMA\n• L 🆚 ANA 🆚 BEA\n\n- 2 VS 2 | 4 minutos\n\n- 1 VS 1\n\nL VS LIZENINN\n\n- ① [  ] vs [  ]\n# FINAL\n- 7 VS L\n- RICARD VS L\n",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "7",
+       "MAKMA"
+      ],
+      [
+       "L",
+       "ANA",
+       "BEA"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "RICARD",
+       "L"
+      ]
+     ]
+    ]
+   ]
   }
  ],
  "veredictos": [

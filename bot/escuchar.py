@@ -1088,14 +1088,17 @@ def nombres_de_linea(l):
     # lado se caía entero y Nemi y Personality no figuraban. Los que pelean son los de adentro
     l = EQUIPO_NOMBRADO.sub(lambda m: m.group(1) + re.sub(r'\s+(?:y|e)\s+|\s*&\s*', ' + ', m.group(2))
                             + m.group(3), l)
+    # la viñeta se mira antes de que la etiqueta del cruce se la lleve: ver `_lado_corto_vale()`
+    con_vineta = l
     # 🔑 Y LA ETIQUETA DEL CRUCE: `• Cruce 1: JULIX vs NUMBER`, `• Semifinal 1: PICHULA vs CRISZJ` (19 CUP, DDF,
     # 10/10/2026). «• Semifinal 1: PICHULA» era una persona: el campeón de la VOL. 2 no salía de su semi, y CrisZJ
     # —tercero en el podio—, Jeixder, Lrs y Keider se quedaban sin puntos
     if SEP.search(l):
         l = ETIQUETA_CRUCE.sub('', l)
     if SEP.search(l):
-        lados = []
-        for seg in SEP.split(l):
+        lados, cortos = [], []
+        segs = SEP.split(l)
+        for seg in segs:
             enm = []
             for d in DELIMS:
                 enm = [x.strip() for x in d.findall(seg) if norm(x)]
@@ -1121,6 +1124,12 @@ def nombres_de_linea(l):
                 if (len(partes) > 1 and all(len(norm(p)) <= 28 for p in partes)) \
                         or 1 < len(norm(t)) <= 28:
                     lados.append(t)
+                # 🔑 el lado de un carácter, `- L VS LIZENINN` (LKR, #597): se queda sólo si `_lado_corto_vale()`
+                elif len(norm(t)) == 1:
+                    cortos.append(len(lados))
+                    lados.append(t)
+        if cortos and not _lado_corto_vale(con_vineta, len(segs), lados, cortos):
+            lados = [x for i, x in enumerate(lados) if i not in cortos]
         # el cupo vacío no es un lado: `X 🆚 [SUPLENTE]` es X que pasa solo
         n_lados = len(lados)
         lados = [x for x in lados if norm(x) not in VACIO]
@@ -1151,6 +1160,45 @@ def nombres_de_linea(l):
 
 #: el lugar vacío de la plantilla: `⌞⌝`, `⌞ ⌝`, `[ ]`. El rival que todavía no se sabe
 VACIO_MARCO = re.compile(r'⌞\s*⌝|\[\s*\]')
+
+#: 🔑 la viñeta de una lista de batallas: `- L VS LIZENINN` (RED BULL COLOMBIA, LKR, #597, 09/11/2026). Ver
+#: `_lado_corto_vale()`. ⚠️ El `*` sólo con espacio detrás: `**L**` es negrita, no una viñeta. ⚠️ Y sin la cita `> `
+#: delante: la etiqueta del cruce no la saca, y el lado salía «> - L»
+VINETA = re.compile(r'^\s*(?:[-–—•·▪▫▸►➢➤◦‣]|\*\s)')
+
+
+def _lado_corto_vale(l, segs, lados, cortos):
+    """🔑 ¿El lado de UN carácter de este renglón es una persona? `l` es el renglón como vino, `segs` cuántos pedazos dejó
+    el «vs», `lados` los lados con nombre y `cortos` las posiciones de los de un carácter dentro de `lados`.
+
+    🔴 RED BULL COLOMBIA (LKR, #597, 09/11/2026) escribe `- L VS LIZENINN`, `- L VS MINIBOY` y `- RICARD VS L`. Un lado
+    sin marco pedía dos caracteres —el tope es para que un texto suelto no pase por nombre—, así que «L» se caía y con
+    él el renglón entero: L, Lizeninn, Majiztral y Number VE quedaban sin fila, el evento contaba 14 personas en vez de
+    16 (escala 8-15 y no 16+, la de todos), Majiztral vs RICARD quedó sin ganador y la duda de octavos «Miniboy vs
+    NUMBER» le llegó al organizador cuando la llave ya la contestaba. Es lo que Dlx vio en la 5.79 —*«una compe de
+    cuartos no debería tener 8 personas?»*—: el octavo era L.
+
+    Vale sólo así, que es la forma de una batalla y no la de un texto suelto:
+    - el renglón empieza con una viñeta (`VINETA`) y tiene el «vs» (`SEP`);
+    - hay UN lado corto y todos los demás pedazos son nombres: `① [  ] vs [  ]` (la plantilla de FDS) no, porque del
+      otro lado no hay nadie, y `- L VS` (el rival abajo) tampoco;
+    - y no es una modalidad: `- 1 VS 1`, `- 2 VS 2 | 4 minutos` (un número contra algo que empieza con un número).
+    ⚠️ NO SÓLO LETRAS: «7» es una persona de verdad (FFA, #355 y #462), así que se pide un carácter y no una letra.
+    Entre marcos ya entraba (`DELIMS` acepta uno); sin marco se habría caído igual que L.
+    ⚠️ Y «DENTRO DE UNA RONDA» LO PONE EL LECTOR, no este renglón: `_rondas_crudas()` toma una batalla debajo de un
+    título de ronda, y las de antes del primero sólo si forman una ronda (la previa sin título de FVS UNDER, el play-in)
+    o, sin ningún título, la escalera de una llave (`_rondas_por_forma()`, `_rondas_por_mitades()`). Un renglón así
+    suelto arriba de todo no pasa a ser una batalla.
+    🔴 PERO DEJA DE SER EL TÍTULO DEL EVENTO (`llaves_a_entrada.titulo()` salta las batallas), y eso es identidad: LKR
+    del 16/11/2026 (msg 1572068382935875685) se llamaba «- L VS MOSQUI» por su renglón «- 🇨🇴L VS MOSQUI🇦🇷» y pasa a
+    «(sin titulo)», como la #654 de ese mismo día. Ver el punto 2 de la auditoría del 19/11 y `llaves_web.limpio()`."""
+    if len(cortos) != 1 or len(lados) != segs or segs < 2 or not VINETA.match(l):
+        return False
+    corto = norm(lados[cortos[0]])
+    otros = [norm(x) for i, x in enumerate(lados) if i != cortos[0]]
+    if any(len(o) < 2 for o in otros):
+        return False
+    return not (corto.isdigit() and any(o[:1].isdigit() for o in otros))
 
 
 def unir_continuadas(texto):
@@ -5828,6 +5876,7 @@ def _self_check():
     mal += _check_votos_en_vivo()
     mal += _check_llave_veredictos()
     mal += _check_tercero()
+    mal += _check_lado_corto()
     print('\n  la Parte 2 de la guía: cupo vacío, letras de fantasía')
     casos = [
         ('`X 🆚 [SUPLENTE]` no es una batalla',
@@ -6098,6 +6147,49 @@ def _self_check():
          == [('CUARTOS', [['mati cerna', 'vandu'], ['tuca', 'malasia'], ['soneto', 'makma'], ['agus', 'nc']])]),
         ('y un equipo partido en dos renglones se sigue juntando (`⌞Hassan +` con los otros abajo)',
          unir_continuadas('⌞Hassan 🇪🇬 +\nAna + Bea⌝ vs ⌞C + D + E⌝') == '⌞Hassan 🇪🇬 + Ana + Bea⌝ vs ⌞C + D + E⌝'),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+    return mal
+
+
+def _check_lado_corto():
+    """🔑 El lado de un carácter (auditoría de los lectores del 19/11/2026, punto 4): RED BULL COLOMBIA (LKR, #597,
+    09/11/2026) entera, como la escribió el organizador, y lo que NO es una persona aunque tenga un carácter."""
+    mal = 0
+    print('\n  el lado de un carácter: «- L VS LIZENINN»')
+    t597 = ('# RED BULL COLOMBIA 🇨🇴 \n# OCTAVOS\n- NEXOR VS CINEXFILO\n- MAKMA VS CARLOS\n- LVEL VS SHADOW\n'
+            '- VANDU VS UNDER\n- MATTHIAS VS RICARD\n- MAJIZTRAL VS KOJIRO\n- L VS LIZENINN\n- MINIBOY VS NUMBER\n'
+            '# CUARTOS\n- NEXOR VS MAKMA\n- LVEL VS VANDU\n- MAJIZTRAL VS RICARD\n- L VS MINIBOY\n# SEMIFINAL\n'
+            '- MAKMA VS VANDU\n- RICARD VS L\n# FINAL\n- RICARD VS VANDU\n@everyone')
+    rs = rondas_de(traducir(plano(t597)))
+    res = {(r, tuple(b)): g for r, b, g, _z in resolver(traducir(plano(t597)))}
+    casos = [
+        ('#597: 8 octavos, 4 cuartos, 2 semis y la final, con las tres batallas de L',
+         [len(b) for _r, b in rs] == [8, 4, 2, 1]
+         and ['L', 'LIZENINN'] in rs[0][1] and ['L', 'MINIBOY'] in rs[1][1] and ['RICARD', 'L'] in rs[2][1]),
+        ('#597: 16 personas y no 14 (la escala 16+, no la 8-15)',
+         len(_gente_de([(b, '') for _r, bs in _rondas_crudas(traducir(plano(t597))) for b, _l in bs])) == 16),
+        ('#597: L pasa octavos y cuartos, Miniboy cae en cuartos y RICARD gana la semi: Majiztral y Number VE tienen fila',
+         res.get(('OCTAVOS', ('L', 'LIZENINN'))) == 'L' and res.get(('OCTAVOS', ('MINIBOY', 'NUMBER'))) == 'MINIBOY'
+         and res.get(('CUARTOS', ('MAJIZTRAL', 'RICARD'))) == 'RICARD'
+         and res.get(('CUARTOS', ('L', 'MINIBOY'))) == 'L' and res.get(('SEMIFINALES', ('RICARD', 'L'))) == 'RICARD'),
+        ('la bandera pegada también: «- 🇨🇴L VS MOSQUI🇦🇷» (LKR, 16/11/2026)',
+         nombres_de_linea('- 🇨🇴L VS MOSQUI🇦🇷') == ['L 🇨🇴', 'MOSQUI🇦🇷']),
+        ('no sólo letras: «7» es una persona (FFA, #355 y #462)',
+         nombres_de_linea('- 7 VS MAKMA') == ['7', 'MAKMA'] and nombres_de_linea('• L 🆚 Ana') == ['L', 'Ana']),
+        ('… y en una de tres, con los otros dos nombres', nombres_de_linea('- L VS ANA VS BEA') == ['L', 'ANA', 'BEA']),
+        ('NO sin viñeta: «L VS LIZENINN» suelto sigue sin ser una batalla', nombres_de_linea('L VS LIZENINN') == []),
+        # (el «①» es un «1» para `norm()`: con viñeta y sin pedir el otro lado, salía una persona «①» esperando rival)
+        ('NO la plantilla de FDS: «① [  ] vs [  ]» no tiene a nadie del otro lado, tampoco con viñeta',
+         nombres_de_linea('① [  ] vs [  ]') == [] and nombres_de_linea('- ① [  ] vs [  ]') == []
+         and nombres_de_linea('- L VS') == []),
+        ('NO una modalidad: «- 1 VS 1», «- 2 VS 2 | 4 minutos»',
+         nombres_de_linea('- 1 VS 1') == [] and nombres_de_linea('- 2 VS 2 | 4 minutos') == []),
+        ('NO dos cortos, ni la negrita, ni la cita: «- L VS 7», «**L** vs Ana», «> - L vs Ana»',
+         nombres_de_linea('- L VS 7') == [] and nombres_de_linea('**L** vs Ana') == []
+         and nombres_de_linea('> - L vs Ana') == []),
     ]
     for que, ok in casos:
         mal += not ok

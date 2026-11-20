@@ -121,7 +121,9 @@ def limpio(nombre):
     ⚔️ Y una batalla no es un nombre (17/11/2026): «- L VS MOSQUI» (LKR) salió del renglón «- 🇨🇴L VS MOSQUI🇦🇷», que
     `llaves_a_entrada.titulo()` no reconoce como batalla porque «L» tiene una letra. Se arregla SÓLO AL MOSTRARLO: en el
     lector cambiaría la identidad del evento —(nombre, servidor, fecha)— y, medido con `comparar_lector --fresco`, lo
-    juntaba con la otra «(sin titulo)» de LKR de ese día. Un renglón con viñeta y «VS» se muestra como sin título"""
+    juntaba con la otra «(sin titulo)» de LKR de ese día. Un renglón con viñeta y «VS» se muestra como sin título.
+    ⚠️ Desde el 20/11/2026 el lector sí lee «L» (`escuchar._lado_corto_vale()`, punto 4 de la auditoría del 19/11), así
+    que `titulo()` ya no da ese nombre; esto queda para los que ya se guardaron así (`datos/llaves_sin_sumar.json`)"""
     s = str(nombre or '').strip().strip('_*~ ').strip()
     if re.match(r'[-•*·]\s', str(nombre or '').strip()) and re.search(r'(?i)\S\s*\bv\.?s\.?\b\s*\S', s):
         return '(sin titulo)'

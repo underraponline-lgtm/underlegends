@@ -521,18 +521,35 @@
     return out;
   }
 
+  /* 🔑 `escuchar.VINETA` y `escuchar._lado_corto_vale()`: el lado de UN carácter, `- L VS LIZENINN` (RED BULL
+     COLOMBIA, LKR, #597, 09/11/2026), es una persona si el renglón empieza con una viñeta, hay un solo lado corto,
+     todos los demás pedazos del «vs» son nombres y no es una modalidad (`- 1 VS 1`). Sin esto L se caía y con él el
+     renglón entero. No sólo letras: «7» es una persona de verdad (FFA, #355 y #462) */
+  var VINETA = /^\s*(?:[-–—•·▪▫▸►➢➤◦‣]|\*\s)/;
+  function ladoCortoVale(l, segs, lados, cortos) {
+    if (cortos.length !== 1 || lados.length !== segs || segs < 2 || !VINETA.test(l)) return false;
+    var corto = norm(lados[cortos[0]]);
+    var otros = lados.filter(function (_x, i) { return i !== cortos[0]; }).map(function (x) { return norm(x); });
+    if (otros.some(function (o) { return o.length < 2; })) return false;
+    return !(/^\d$/.test(corto) && otros.some(function (o) { return /^\d/.test(o); }));
+  }
+
   /* `escuchar.nombres_de_linea()` */
   function nombresDeLinea(l) {
-    var i, lados, enm;
+    var i, lados, enm, cortos, segs;
     // `[Nombre del equipo (A y B)]` -> `[A + B]` (`escuchar.EQUIPO_NOMBRADO`)
     l = String(l || '').replace(EQUIPO_NOMBRADO, function (_m, a, adentro, c) {
       return a + adentro.replace(/\s+(?:y|e)\s+|\s*&\s*/gi, ' + ') + c;
     });
+    // la viñeta se mira antes de que la etiqueta del cruce se la lleve (`ladoCortoVale()`)
+    var conVineta = l;
     // y la etiqueta del cruce: `• Cruce 1: JULIX vs NUMBER` (`escuchar.ETIQUETA_CRUCE`)
     if (SEP.test(l)) l = l.replace(ETIQUETA_CRUCE, '');
     if (SEP.test(l)) {
       lados = [];
-      l.split(SEP_G).forEach(function (seg) {
+      cortos = [];
+      segs = l.split(SEP_G);
+      segs.forEach(function (seg) {
         enm = [];
         for (i = 0; i < DELIMS.length; i++) {
           enm = hallar(DELIMS[i], seg).map(function (x) { return x.trim(); }).filter(function (x) { return norm(x); });
@@ -548,8 +565,13 @@
           var partes = t.split(/[+&]/).filter(function (p) { return norm(p); });
           if ((partes.length > 1 && partes.every(function (p) { return norm(p).length <= 28; })) ||
               (norm(t).length > 1 && norm(t).length <= 28)) lados.push(t);
+          // el lado de un carácter (`- L VS LIZENINN`): se queda sólo si `ladoCortoVale()`
+          else if (norm(t).length === 1) { cortos.push(lados.length); lados.push(t); }
         }
       });
+      if (cortos.length && !ladoCortoVale(conVineta, segs.length, lados, cortos)) {
+        lados = lados.filter(function (_x, k) { return cortos.indexOf(k) < 0; });
+      }
       var n = lados.length;
       lados = lados.filter(function (x) { return !VACIO[norm(x)]; });
       if (lados.length >= 2) return lados.map(function (x) { return sinRefuerzos(sinMarcas(x)); });

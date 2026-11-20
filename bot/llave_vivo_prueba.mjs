@@ -221,6 +221,17 @@ ok('TEAM VENECIA va como equipo sin integrantes (`sin`), y cuenta dos para la es
   JSON.stringify(lv16.sin) === JSON.stringify(['TEAM VENECIA 🇲🇦 🇻🇪']) && lv16.participantes === 16,
   JSON.stringify([lv16.sin, lv16.participantes]));
 ok('en un 1vs1 no hay equipos', !LV.aLlave({ id: '1', texto: '# CUARTOS\n[A] 🆚 [B]\n[C] 🆚 [D]\n' }).sin.length);
+// 🔑 el lado de una letra (auditoría de los lectores, 19/11/2026, punto 4): RED BULL COLOMBIA (LKR, #597, 09/11/2026)
+{
+  const c597 = casos.find((x) => /#597/.test(x.que));
+  const L597 = c597 ? LV.aLlave({ id: '1', texto: c597.texto }) : null;
+  const pasan = (r) => ((L597 && L597.rondas.find((R) => R.r === r)) || { b: [] }).b.map((b) => b[1]).join(' | ');
+  ok('RED BULL COLOMBIA (LKR, #597): «- L VS LIZENINN» cuenta, así que son 16 personas y no 14',
+    !!L597 && L597.participantes === 16, js(L597 && L597.participantes));
+  ok('… L pasa octavos y cuartos, Miniboy cae con L, y RICARD gana la semi contra L',
+    pasan('Cuartos') === 'MAKMA | VANDU | RICARD | L' && pasan('Semifinales') === 'VANDU | RICARD',
+    `${pasan('Cuartos')} · ${pasan('Semifinales')}`);
+}
 
 console.log('\n3 · lo que guarda el vigía (bot/avisos.js)\n');
 const { pareceLlave, conNombres } = await import('./avisos.js');
