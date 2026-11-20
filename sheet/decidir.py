@@ -1021,6 +1021,9 @@ def _se_anoto_como(did, padron):
     🔑 «PARIA SIN REMEDIO» es el apodo de UNA cuenta de FFA que no está en la Lista, y `por_discord()` no la daba de
     alta porque Paria se llama parecido —podía ser él sin su cuenta cargada—. Era él: esa misma cuenta se anotó dos
     veces como «Paria🇦🇷» en las inscripciones. La cuenta firmó las dos cosas.
+
+    ⚠️ SÓLO FILAS SIN CUENTA, a propósito: si la fila ya tiene otra, esto no la decide. Cuando quien se anota así es la
+    cuenta de OTRA fila (Abraham anotándose «mcarepa»), lo pregunta `se_anota_como_otra()`.
     """
     nombres = {n for sv, por_n in _inscritos().items() for n, ids in por_n.items() if str(did) in ids}
     if not nombres:
@@ -1672,7 +1675,9 @@ def dos_nombres(inscripciones, menciones, lista, con_puntos, juegan, real_de,
             if k not in con_puntos or k in fuera:
                 continue                                     # sin puntos aparte no hay nada partido
             if cuenta_de.get(k) not in (None, did) or usado[k] - {did}:
-                continue                                     # es la fila de otra cuenta, o lo usó otra
+                # es la fila de otra cuenta, o lo usó otra. 🪪 La de otra cuenta no se une acá, pero tampoco se pierde:
+                # si se repite, la pregunta «¿son la misma persona?» `se_anota_como_otra()` (Abraham y Mc arepa)
+                continue
             n, a = len(por[k]), con_puntos[k]
             visto = sorted(como[did][k])
             equipo = bool(_EQUIPO_RE.search(a)) or es_equipo(a)
@@ -1979,6 +1984,220 @@ def dos_cuentas(lista, con_puntos, juegan, real_de, son_distintos=lambda a, b: F
     return out
 
 
+# ── 🪪 dos filas, una persona: la cuenta que se anota con el nombre de otra fila ──
+
+#: 🪪 cuántas veces —en servidores o días distintos— la cuenta de una fila tiene que anotarse con el nombre de OTRA fila
+#: que ya tiene su propia cuenta para preguntar «¿son la misma persona?» (la auditoría de los lectores, punto 17).
+#: ⚠️ POR SERVIDOR Y DÍA, NO POR MENSAJE, como `dos_nombres()`: la cuenta de DARK ANGEL escribió «infected» tres veces en
+#: FFA el 03/11 en hora y media, y eso es una prueba, no tres
+JUNTAR_VECES = 3
+JUNTAR_ORIGEN = 'el ciclo · dos filas, una persona'
+#: 🪪 cómo termina el detalle de esa pregunta: qué cuenta se anotó como quién. ⚠️ SIN LAS VECES: el detalle es la clave de
+#: la fila en `Pendientes` (`pendientes.anotar_varios()`), y con un número adentro cada inscripción nueva escribiría la
+#: misma pregunta otra vez. Las veces van en las pistas, contadas en cada corrida (`_pistas_juntar()`)
+_SE_ANOTA_RE = re.compile(r' · la cuenta de «(.+?)» se anota como «(.+?)»$')
+
+
+def _dia_et(ms):
+    """`'AAAA-MM-DD'` en hora del este de una hora en ms UTC, o `''`."""
+    if ms is None:
+        return ''
+    t = datetime.datetime.fromtimestamp(ms / 1000, datetime.timezone.utc)
+    try:
+        from zoneinfo import ZoneInfo
+        return t.astimezone(ZoneInfo('America/New_York')).strftime('%Y-%m-%d')
+    except Exception:                                    # noqa: BLE001
+        return (t - datetime.timedelta(hours=4)).strftime('%Y-%m-%d')
+
+
+def anotaciones_de(hist, inscripciones):
+    """📜 `[(mensaje, servidor, cuenta, nombre normalizado, {iso}, día ET)]`: cada inscripción de UN nombre, una vez. Pura.
+
+    `hist` son las filas de `datos/inscritos_hist.json` —lo único que sobrevive a los canales que los organizadores
+    vacían— y `inscripciones` las de `datos/anuncios.json` que todavía no pasaron ahí; el mismo mensaje en los dos cuenta
+    una vez. El día sale del id del mensaje (`_ms_de_mensaje()`). En `anuncios.json` se saltan las que traen una nota
+    entre paréntesis («Jr (me pidió que lo inscriba)» es para otro) y las de varios nombres; el historial ya las guarda
+    así (`bot/autoidentificar.fila_hist()`)."""
+    out, vistos = [], set()
+    for f in hist or ():
+        if len(f) >= 4 and str(f[2]).isdigit() and f[3] and str(f[0]) not in vistos:
+            vistos.add(str(f[0]))
+            b = str(f[4]) if len(f) > 4 and f[4] else ''
+            out.append((str(f[0]), str(f[1] or ''), str(f[2]), str(f[3]),
+                        frozenset(b[i:i + 2] for i in range(0, len(b) - 1, 2)), _dia_et(_ms_de_mensaje(f[0]))))
+    for i, x in enumerate(inscripciones or ()):
+        m, t, did = str(x.get('msg_id') or ''), str(x.get('texto') or ''), str(x.get('discord_id') or '')
+        if (m and m in vistos) or '(' in t or not did.isdigit():
+            continue
+        ns = _nombres_insc(t)
+        if len(ns) != 1:
+            continue
+        vistos.add(m)
+        out.append((m or 'a%d' % i, str(x.get('servidor') or ''), did, ns[0],
+                    frozenset(_iso(b) for b in _BANDERA.findall(t)),
+                    _dia_et(_ms_de_mensaje(m)) or str(x.get('cuando') or '')[:10]))
+    return out
+
+
+def _anotaciones():
+    """`anotaciones_de()` con los datos de la corrida, armado una vez."""
+    if 'anotaciones' not in _DATOS:
+        _DATOS['anotaciones'] = anotaciones_de((_datos('inscritos_hist') or {}).get('filas') or [],
+                                               (_datos('anuncios') or {}).get('inscripciones') or [])
+    return _DATOS['anotaciones']
+
+
+def anotado_por(anotaciones, real_de):
+    """`({cuenta: {persona: {(servidor, día)}}}, {(cuenta, persona): Counter(iso)}, {(cuenta, persona): Counter(nombre)})`:
+    con qué nombres se anotó cada cuenta, ya pasados por los AKAs (`real_de`), con qué banderas y cómo los escribió
+    («infected» es Infecte). Pura."""
+    por = collections.defaultdict(lambda: collections.defaultdict(set))
+    banderas = collections.defaultdict(collections.Counter)
+    formas = collections.defaultdict(collections.Counter)
+    for _m, sv, did, n, isos, dia in anotaciones or ():
+        k = real_de(n)
+        if len(k) < 2:
+            continue
+        por[did][k].add((sv, dia))
+        banderas[(did, k)].update(isos)
+        formas[(did, k)][n] += 1
+    return por, banderas, formas
+
+
+def se_anota_como_otra(lista, anotaciones, con_puntos, juegan, real_de, son_distintos=lambda a, b: False,
+                       preguntados=()):
+    """🪪 DOS FILAS, UNA PERSONA: la cuenta de una fila que se anota con el nombre de OTRA fila que tiene su propia cuenta.
+    `[{alias, real, did_alias, did_real, quien, como, did, veces, svs, propio}]` para preguntar «Juntar filas» en
+    ✅ Decidir. Pura. NUNCA JUNTA NADA SOLA: dos cuentas las decide Dlx, como en `dos_cuentas()`.
+
+    🔑 La auditoría de los lectores (punto 17, 19/11/2026). La cuenta de la fila «Abraham 🇻🇪» (1489469731168845894) se
+    anotó 6 de 6 veces como «mcarepa»: en la #611 (FDS, 29/09) escribió «mcarepa» quince minutos antes de la llave, y la
+    llave lo pone «Abraham», subcampeón con 6.250. Abraham juega hasta el 14/10 y Mc arepa —otra fila, con otra cuenta—
+    desde el 21/10, los dos 🇻🇪 y nunca en la misma llave: 18.925 puntos aparte de los 72.437 de Mc arepa. Y la de
+    «DARK ANGEL 🇨🇴» se anotó una vez «Dark Angel» y siete «Infected», que es Infecte, con otra cuenta. Es lo mismo que
+    Volg y Rodas (6.29, 17/11): la cuenta de la fila Volg se anotó «volg» una vez y «roda» 29.
+
+    Nadie lo veía porque los dos caminos que miran esto se lo saltan a propósito: `dos_nombres()` deja pasar el nombre de
+    una fila que tiene otra cuenta (puede ser alguien anotando a un amigo) y `_se_anoto_como()` mira sólo filas SIN
+    cuenta. Las dos cosas siguen bien para unir sola; para PREGUNTAR, alcanza con esto:
+      · la cuenta es la de UNA fila de la Lista (su Discord ID) y se anotó `JUNTAR_VECES` o más —servidores o días
+        distintos— con el nombre de otra fila, que tiene en la Lista OTRO Discord ID;
+      · las dos suman puntos y NUNCA jugaron el mismo evento (si no, son dos, o no hay nada partido);
+      · los nombres NO se parecen (`_se_parecen()`): «.SosaATR» anotándose «sosa» o «Number VE» anotándose «number» son
+        homónimos que escriben su propio nombre, y ésos los pregunta `dos_cuentas()`, con el mismo país;
+      · ni marcados distintos en AKAs (`son_distintos`: Kochi y Kochi2011, Dlx, 12/11) ni ya preguntados.
+
+    ⚠️ SIN EL PAÍS NI LAS BANDERAS COMO TRABA. Volg era 🇵🇦 en la Lista, Rodas 🇵🇷, y sus «roda» llevaban 🇵🇦, 🇦🇷 o 🇦🇸:
+    con cualquiera de las dos trabas, el caso que la motivó no salía. Van a las pistas, con el rol de staff
+    (`_pistas_juntar()`), y Dlx contesta con un toque.
+
+    📏 Medido el 20/11/2026 sobre las 6.656 inscripciones de un nombre (`inscritos_hist` más `anuncios`, 659 cuentas):
+    5 preguntas. Las dos del informe —Abraham y Mc arepa (6 veces), DARK ANGEL e Infecte (4)— y tres más: Simon y Mito
+    (4, con 🇺🇸 y 🇸🇪), El Wachin y Mosquitrap (6, todas en ACAD, donde esa cuenta es staff) y El Hombre Eyau y Senticide
+    (4). Con la Lista de antes de la 6.29 (17/11, 8:29 PM ET) sale además Volg y Rodas (24). No salen los homónimos que
+    escriben su nombre: Number VE como «number», .SosaATR como «sosa», Carlosss, AbrahamH, Kochi2011…
+
+    El alias es la fila con menos eventos, como en `dos_cuentas()`; empatadas, la de la cuenta que se anota como la otra.
+    Contestar «Juntar» hace lo de «dos cuentas, una persona» (`interpretar()`): el nombre pasa a ser alias, la cuenta de
+    la Lista sigue siendo la del real, y la del alias pasa a ser su otra cuenta (`cuentas` de `akas_a_mano.json`).
+    """
+    fila_de = collections.defaultdict(set)              # cuenta -> personas cuya fila tiene ese Discord ID
+    cuenta_de, como = {}, {}
+    for r in lista or ():
+        k = real_de(r.get('raw') or r.get('full') or '')
+        if not k:
+            continue
+        como.setdefault(k, r.get('raw') or r.get('full'))
+        did = str(r.get('discord_id') or '').strip()
+        if did.isdigit():
+            fila_de[did].add(k)
+            cuenta_de.setdefault(k, did)
+    # ⚠️ LAS OTRAS CUENTAS (`akas_a_mano.cuentas`) NO CUENTAN COMO FILA: la de Volg era a la vez el ID de su fila y la otra
+    # cuenta de Rodas, y justo eso es lo que hay que preguntar
+    por = anotado_por([x for x in anotaciones or () if x[2] in fila_de], real_de)[0]
+    ya = {frozenset((real_de(a), real_de(b))) for a, b in preguntados or ()}
+    out, vistos = [], set()
+    for did in sorted(por):
+        propios = fila_de[did]
+        if len(propios) != 1:
+            continue                                     # una cuenta en dos filas: eso es otra pregunta
+        a = next(iter(propios))
+        for k in sorted(por[did]):
+            if k == a or k not in como or cuenta_de.get(k) in (None, did):
+                continue                                 # su propio nombre, o una fila sin otra cuenta
+            veces = len(por[did][k])
+            if veces < JUNTAR_VECES or _se_parecen(como[a], como[k]):
+                continue
+            if not (a in con_puntos and k in con_puntos and juegan.get(a) and juegan.get(k)):
+                continue                                 # sin puntos de los dos lados no hay nada partido
+            if juegan[a] & juegan[k]:
+                continue                                 # jugaron el mismo evento: son dos
+            par = frozenset((a, k))
+            if par in ya or par in vistos or son_distintos(como[a], como[k]):
+                continue
+            vistos.add(par)
+            al, re_ = (k, a) if len(juegan[k]) < len(juegan[a]) else (a, k)
+            out.append({'alias': como[al], 'real': como[re_], 'did_alias': cuenta_de[al], 'did_real': cuenta_de[re_],
+                        'quien': como[a], 'como': como[k], 'did': did, 'veces': veces,
+                        'svs': sorted({sv for sv, _d in por[did][k] if sv}), 'propio': len(por[did].get(a) or ())})
+    return out
+
+
+def detalle_juntar(x):
+    """El detalle de la pregunta de `se_anota_como_otra()`: el de `dos_cuentas()` (`_DOS_C_RE`) y quién se anota como
+    quién (`_SE_ANOTA_RE`). Así `interpretar()`, `cierres_solos()` y lo que Dlx ya contestó la leen como «dos cuentas»."""
+    return 'DOS CUENTAS: «%s» → «%s» · cuentas %s y %s · la cuenta de «%s» se anota como «%s»' % (
+        x['alias'], x['real'], x['did_alias'], x['did_real'], x['quien'], x['como'])
+
+
+def _pistas_juntar(det):
+    """🪪 Las pistas de «¿son la misma persona?» de `se_anota_como_otra()`, contadas en esta corrida: cuántas veces y
+    dónde se anotó así esa cuenta, con qué banderas, si tiene rol de staff ahí, de qué país es cada fila, y qué otras
+    cuentas se anotan con el nombre de la fila cuyos puntos se moverían. ⚠️ En la #521 (14/10) hubo dos «Abraham»
+    distintos —AbrahamH se anota «abraham» en DDS y FDS—: no todo lo de esa fila es de Mc arepa, y eso se dice."""
+    m, j = _DOS_C_RE.match(det or ''), _SE_ANOTA_RE.search(det or '')
+    if not (m and j):
+        return []
+    alias, real, da, dr = m.groups()
+    quien, como = j.groups()
+    did = da if norm(_sin_bandera(quien)) == norm(_sin_bandera(alias)) else dr
+    try:
+        real_de = _DATOS['dos_pistas'][0] if 'dos_pistas' in _DATOS else _DATOS.setdefault('dos_pistas', _dos_datos())[0]
+    except Exception:                                    # noqa: BLE001
+        real_de = lambda n: norm(_sin_bandera(n))      # noqa: E731
+    if 'por_pistas' not in _DATOS:
+        _DATOS['por_pistas'] = anotado_por(_anotaciones(), real_de)
+    por, banderas, formas = _DATOS['por_pistas']
+    kq, kc, ka = real_de(quien), real_de(como), real_de(alias)
+    veces, svs = len(por.get(did, {}).get(kc) or ()), sorted({sv for sv, _d in por.get(did, {}).get(kc) or () if sv})
+    propio = len(por.get(did, {}).get(kq) or ())
+    # cómo lo escribió, si no es el nombre de la fila: «infected» por Infecte
+    escrito = [n for n, _v in (formas.get((did, kc)) or {}).most_common() if n != norm(_sin_bandera(como))][:3]
+    out = ['🪪 La cuenta de %s se anotó %d %s como «%s»%s%s, y %s con su nombre'
+           % (_sin_bandera(quien).strip(), veces, 'vez' if veces == 1 else 'veces', _sin_bandera(como).strip(),
+              (' (escrito %s)' % ', '.join('«%s»' % n for n in escrito)) if escrito else '',
+              (' en %s' % _y(svs)) if svs else '', 'ninguna' if not propio else '%d' % propio)]
+    bs = banderas.get((did, kc)) or {}
+    paises = [(n, _iso_de_real(n)) for n in (quien, como)]
+    if bs or any(p for _n, p in paises):
+        out.append('🏳️ Banderas que escribió como «%s»: %s · en la Lista, %s' % (
+            _sin_bandera(como).strip(),
+            ', '.join('%s ×%d' % (''.join(chr(0x1F1E6 + ord(c) - 97) for c in b), v) for b, v in bs.most_common()) or 'ninguna',
+            ' y '.join('%s %s' % (_sin_bandera(n).strip(), ''.join(chr(0x1F1E6 + ord(c) - 97) for c in p) if p else 'sin país')
+                       for n, p in paises)))
+    rol = [sv for sv in svs if _con_rol_en(did, sv)]
+    if rol:
+        out.append('⚠️ Esa cuenta tiene rol de organizador, staff, host o socio en %s: el staff a veces anota a otros'
+                   % _y(rol))
+    por_id = _lista_por_id()
+    otras = sorted(((len(xs[ka]), d) for d, xs in por.items() if d not in (da, dr) and xs.get(ka)), reverse=True)
+    if otras:
+        out.append('👥 Otras cuentas también se anotan «%s»: %s. No todo lo de esa fila tiene que ser de la misma persona'
+                   % (_sin_bandera(alias).strip(), ', '.join(
+                       '%s (%d)' % (por_id.get(d) or (_nombres_de(d) or [d])[0], v) for v, d in otras[:3])))
+    return out
+
+
 def dos_cuentas_corrida(dry=True, preguntas=()):
     """👥 `dos_cuentas()` con los datos de la corrida: lo que encuentra va a ✅ Decidir, nada más."""
     import construir_akas as AK
@@ -1987,18 +2206,31 @@ def dos_cuentas_corrida(dry=True, preguntas=()):
                    if p.get('tipo') == 'Alias posible' and _DOS_C_RE.match(p.get('detalle') or '')]
     r = dos_cuentas(_datos('padron') or [], con_puntos, juegan, real_de,
                     son_distintos=lambda a, b: AK.son_distintos(a, b, akas), preguntados=preguntados)
-    if not r:
+    # 🪪 Y LA CUENTA DE UNA FILA QUE SE ANOTA CON EL NOMBRE DE OTRA (`se_anota_como_otra()`): Abraham y Mc arepa. Lo que
+    # `dos_cuentas()` ya pregunta en esta corrida no se pregunta dos veces
+    j = se_anota_como_otra(_datos('padron') or [], _anotaciones(), con_puntos, juegan, real_de,
+                           son_distintos=lambda a, b: AK.son_distintos(a, b, akas)
+                           or _distintos_persona(a, b, akas, real_de),
+                           preguntados=list(preguntados) + [(x['alias'], x['real']) for x in r])
+    if not (r or j):
         return r
-    print('\n   👥 dos cuentas, una persona: %d a ✅ Decidir' % len(r))
+    print('\n   👥 dos cuentas, una persona: %d a ✅ Decidir' % (len(r) + len(j)))
     for x in r:
         print('      pregunta: ¿%s es otra cuenta de %s?' % (x['alias'], x['real']))
+    for x in j:
+        print('      pregunta: ¿%s y %s son la misma persona? La cuenta de %s se anotó %d veces como «%s»%s'
+              % (x['alias'], x['real'], x['quien'], x['veces'], x['como'], (' (en %s)' % _y(x['svs'])) if x['svs'] else ''))
     if not dry:
         import pendientes as PE
         PE.anotar_varios([('Alias posible', DOS_C_ORIGEN,
                            'DOS CUENTAS: «%s» → «%s» · cuentas %s y %s' % (x['alias'], x['real'], x['did_alias'],
                                                                         x['did_real']),
-                           'el mismo país, nombres parecidos y nunca jugaron el mismo evento') for x in r])
-    return r
+                           'el mismo país, nombres parecidos y nunca jugaron el mismo evento') for x in r]
+                         + [('Alias posible', JUNTAR_ORIGEN, detalle_juntar(x),
+                             'la cuenta de %s se anotó %d veces como «%s»%s y nunca jugaron el mismo evento'
+                             % (x['quien'], x['veces'], x['como'], (' (en %s)' % _y(x['svs'])) if x['svs'] else ''))
+                            for x in j])
+    return r + j
 
 
 def numeros_a_sacar():
@@ -4434,6 +4666,11 @@ def _pistas(p):
         m4 = _DOS_C_RE.match(p['detalle'])
         if m4:
             out += ['La de «%s»: ' % m4.group(1) + _cuenta(m4.group(3)), 'La de %s: ' % m4.group(2) + _cuenta(m4.group(4))]
+            # 🪪 y si es de `se_anota_como_otra()`, la prueba contada hoy (⚠️ no le frena una pista rota a la pregunta)
+            try:
+                out += _pistas_juntar(p['detalle'])
+            except Exception as e:                       # noqa: BLE001
+                print('   ⚠️ no pude armar las pistas de «%s» (%s)' % (p['detalle'][:40], str(e)[:60]))
         elif m:
             out += ['La que tiene: ' + _cuenta(m.group(1)), 'La otra: ' + _cuenta(m.group(2))]
         elif m2:
@@ -4521,6 +4758,18 @@ def _conflicto_en_palabras(det):
     # persona» parecía que la Lista pasaba a la cuenta nueva.
     # 👥 la de `una_cuenta_dos_nombres()`: ésta SÍ hace algo, y lo dice
     m = _DOS_C_RE.match(det)
+    j = _SE_ANOTA_RE.search(det) if m else None
+    if j:
+        # 🪪 la de `se_anota_como_otra()`: los nombres NO se parecen, así que no se dice que se parecen. Lo que la
+        # motiva es quién se anota como quién; las veces y las banderas van en las pistas
+        a, b, da, db = m.groups()
+        quien, como = j.groups()
+        return ('¿«%s» y %s son la misma persona con dos filas? La cuenta de Discord de %s se anota en las inscripciones '
+                'como «%s», que en la Lista tiene otra cuenta, y nunca jugaron el mismo evento. Si es la misma persona, se '
+                'juntan las dos filas: los puntos de «%s» pasan a %s, la cuenta de %s sigue siendo la de la Lista y la de '
+                '«%s» pasa a ser su otra cuenta (las dos abren sus cartas).\nLa de «%s»: https://discord.com/users/%s\n'
+                'La de %s: https://discord.com/users/%s'
+                % (a, b, quien, como, a, b, b, a, a, da, b, db))
     if m:
         a, b, da, db = m.groups()
         return ('¿«%s» es otra cuenta de %s? Tienen cuentas de Discord distintas, son del mismo país, los nombres se '
@@ -4678,8 +4927,10 @@ def _pregunta(p):
         # REVISÉ»: contestar no decía qué se había decidido. Las dos cierran
         # igual —no hay nada que mover: la Lista se queda con la cuenta que
         # tiene—, pero queda escrito cuál fue.
+        # 🪪 la de `se_anota_como_otra()` dice qué hace el «sí»: juntar las dos filas (`JUNTAR_FILAS`, como el conflicto
+        # de /card con dos filas)
         return (_conflicto_en_palabras(det), match or '—',
-                [MISMA, OTRA, 'Dejar para después'])
+                [JUNTAR_FILAS if _SE_ANOTA_RE.search(det) and _DOS_C_RE.match(det) else MISMA, OTRA, 'Dejar para después'])
     if t == 'Batalla sin ganador':
         x = partes_batalla(det)
         lados = x[4] if x else [det]
@@ -4789,10 +5040,10 @@ def interpretar(p, respuesta):
         a, b, _did = _DOS_RE.match(p['detalle']).groups()
         return ('unir' if r == MISMA else 'distintos', (a, b))
     # 👥 DOS CUENTAS, UNA PERSONA (`dos_cuentas()`): «es la misma» une los nombres y la cuenta del alias pasa a ser la
-    # otra cuenta del real; «otra» los marca distintos
-    if p['tipo'] == 'Alias posible' and r in (MISMA, OTRA) and _DOS_C_RE.match(p['detalle']):
+    # otra cuenta del real; «otra» los marca distintos. 🪪 «Juntar las dos filas» (`se_anota_como_otra()`) es lo mismo
+    if p['tipo'] == 'Alias posible' and r in (MISMA, OTRA, JUNTAR_FILAS) and _DOS_C_RE.match(p['detalle']):
         a, b, da, _db = _DOS_C_RE.match(p['detalle']).groups()
-        return ('dos_cuentas', (a, b, da)) if r == MISMA else ('distintos', (a, b))
+        return ('distintos', (a, b)) if r == OTRA else ('dos_cuentas', (a, b, da))
     # 👯 EL MISMO EVENTO DOS VECES (`duplicados_corrida()`): «sí» saca el de número más alto —por número, no por
     # nombre: el #421 se llamaba casi igual que el #419—; «no» los marca distintos y no se vuelve a preguntar
     if p['tipo'] == 'Evento duplicado' and _DUP_RE.match(p['detalle']):
@@ -7622,6 +7873,105 @@ def _self_check():
        '«es la misma» la hace la otra cuenta de Erian; «otra», distintos')
     ok('otra cuenta de Erian' in _conflicto_en_palabras(_q2['detalle']) and '6815' in _conflicto_en_palabras(_q2['detalle']),
        'y la pregunta lleva las dos cuentas')
+    # 🪪 DOS FILAS, UNA PERSONA (la auditoría de los lectores, punto 17, 19/11/2026): la cuenta de Abraham 🇻🇪 se anotó
+    # 6 de 6 veces «mcarepa» —en la #611 (FDS, 29/09) quince minutos antes de la llave que lo pone subcampeón—, la de DARK
+    # ANGEL «infected» (Infecte) y la de Volg «roda» (antes de la 6.29). Las inscripciones, como las guarda el historial
+    print('\n  dos filas, una persona: la cuenta que se anota con el nombre de otra fila (Abraham y Mc arepa)')
+    _AB, _MC, _DA, _IN = '1489469731168845894', '1528203989152174110', '1451400270264274944', '1174409397397631030'
+    _VO, _RO, _AH, _BT = '1492592375812587551', '1428556720510079168', '1027996523117690901', '1122273746099638354'
+    _l17 = [{'raw': 'Abraham', 'pais': 'Venezuela', 'discord_id': _AB},
+            {'raw': 'Mc arepa', 'pais': 'Venezuela', 'discord_id': _MC},
+            {'raw': 'DARK ANGEL', 'pais': 'Colombia', 'discord_id': _DA},
+            {'raw': 'Infecte', 'pais': 'Colombia', 'discord_id': _IN},
+            {'raw': 'Volg', 'pais': 'Panamá', 'discord_id': _VO},
+            {'raw': 'Rodas', 'pais': 'Puerto Rico', 'discord_id': _RO},
+            {'raw': 'AbrahamH', 'pais': 'El Salvador', 'discord_id': _AH},
+            {'raw': 'BTRX', 'pais': 'Perú', 'discord_id': _BT},
+            {'raw': 'Fisics', 'pais': 'Perú', 'discord_id': '1232411599940223026'}]
+    _h17 = ([[m, sv, _AB, 'mcarepa', b] for m, sv, b in (
+        ('1546402182243287140', 'FVS', 've'), ('1548458742243270677', 'ACAD', 've'), ('1554636802730754190', 'FDS', ''),
+        ('1565915807819759798', 'FFA', 've'), ('1570606624928829572', 'FFA', 've'), ('1570972145419554828', 'FFA', 've'))]
+        # ⚠️ las tres primeras de DARK ANGEL son de FFA el 03/11, en hora y media: una prueba, no tres
+        + [[m, sv, _DA, 'infected', b] for m, sv, b in (
+            ('1567330082479935562', 'FFA', ''), ('1567330362873614437', 'FFA', 'co'), ('1567355144528466023', 'FFA', 'co'),
+            ('1567677391277658123', 'DDF', 'co'), ('1569821138123489352', 'LKR', 'co'), ('1569849199581732865', 'ACAD', 'co'))]
+        + [[m, sv, _VO, 'roda', b] for m, sv, b in (
+            ('1553591789850730539', 'SR', 'as'), ('1556458502916935772', 'FFA', 'ar'), ('1557067664851996725', 'DDF', 'ar'))]
+        # el «Abraham» de DDS (AbrahamH, 🇸🇻) se anota «abraham»: un homónimo que escribe su nombre
+        + [[m, sv, _AH, 'abraham', ''] for m, sv in (
+            ('1557872147911807017', 'DDS'), ('1559321047772430398', 'DDS'), ('1560060266673078354', 'FDS'))]
+        # la cuenta de BTRX se anota «fisics», y jugaron los dos el #396 y el #526: son dos
+        + [[m, sv, _BT, 'fisics', 'pe'] for m, sv in (
+            ('1555330877188341903', 'FFA'), ('1556822824897880245', 'DDF'), ('1565144787441549323', 'DDS'))])
+    _rd17 = lambda n: {'infected': 'infecte', 'roda': 'rodas'}.get(norm(_sin_bandera(n)), norm(_sin_bandera(n)))  # noqa: E731
+    _cp17 = {_rd17(r['raw']): r['raw'] for r in _l17}
+    _jg17 = {'abraham': {475, 519, 520, 521, 611}, 'mcarepa': {524, 527, 548, 550, 591, 626, 627, 628, 632, 653},
+             'darkangel': {503}, 'infecte': {364, 398, 535, 578, 579, 580, 655}, 'volg': {435, 561},
+             'rodas': {362, 412, 427, 440, 441, 464, 465, 470, 486, 507, 565, 577, 599}, 'abrahamh': {578, 579, 602, 603},
+             'btrx': {367, 384, 396, 526, 589}, 'fisics': {396, 526, 583}}
+    _a17 = anotaciones_de(_h17, [])
+    ok(len(_a17) == 21 and _a17[2][5] == '2026-09-29' and _a17[8][5] == '2026-11-03',
+       'el día de cada inscripción sale de su id y en hora del este: la de la #611 es del 29/09, y la de DARK ANGEL de las '
+       '8:49 PM del 03/11 sigue siendo del 03/11 (en UTC ya era el 04)  %s' % [x[5] for x in _a17[:9]])
+    _a17b = anotaciones_de(_h17[:1], [{'msg_id': '1546402182243287140', 'discord_id': _AB, 'texto': 'mcarepa 🇻🇪',
+                                       'servidor': 'FVS'},
+                                      {'msg_id': '1', 'discord_id': _AB, 'texto': 'Mc arepa (me pidió que lo anote)'},
+                                      {'msg_id': '2', 'discord_id': _AB, 'texto': 'Diz🇨🇱 + MCAREPA 🇻🇪'},
+                                      {'msg_id': '1570000000000000000', 'discord_id': _AB, 'texto': 'Mc arepa 🇻🇪',
+                                       'servidor': 'FFA'}])
+    ok([(x[0], x[3], sorted(x[4])) for x in _a17b] == [('1546402182243287140', 'mcarepa', ['ve']),
+                                                       ('1570000000000000000', 'mcarepa', ['ve'])],
+       'el historial más anuncios: el mismo mensaje una vez, y sin la nota para otro ni la pareja  %s' % _a17b)
+    _j17 = se_anota_como_otra(_l17, _a17, _cp17, _jg17, _rd17)
+    ok([(x['alias'], x['real'], x['did_alias'], x['did_real'], x['quien'], x['veces']) for x in _j17]
+       == [('DARK ANGEL', 'Infecte', _DA, _IN, 'DARK ANGEL', 4), ('Abraham', 'Mc arepa', _AB, _MC, 'Abraham', 6),
+           ('Volg', 'Rodas', _VO, _RO, 'Volg', 3)],
+       'las dos filas de una persona: Abraham y Mc arepa, DARK ANGEL e Infecte, y Volg y Rodas; el alias es el de menos '
+       'eventos  %s' % [(x['alias'], x['real'], x['veces']) for x in _j17])
+    ok(not se_anota_como_otra(_l17, anotaciones_de(_h17[6:10], []), _cp17, _jg17, _rd17),
+       'tres «infected» en FFA el mismo día y uno en DDF son dos pruebas, no cuatro: no se pregunta')
+    ok(not any('AbrahamH' in (x['alias'], x['real']) for x in _j17),
+       'el homónimo que escribe su propio nombre (AbrahamH como «abraham») no: eso es de `dos_cuentas()`')
+    ok(not any('BTRX' in (x['alias'], x['real']) for x in _j17), 'si jugaron el mismo evento (#396, #526), son dos')
+    ok(not any(x['real'] == 'Mc arepa' for x in se_anota_como_otra(
+        _l17, _a17, {k: v for k, v in _cp17.items() if k != 'mcarepa'}, _jg17, _rd17)),
+       'sin puntos de los dos lados no hay nada partido')
+    ok([x['alias'] for x in se_anota_como_otra(_l17, _a17, _cp17, _jg17, _rd17, preguntados=[('Mc arepa', 'Abraham')],
+                                               son_distintos=lambda a, b: {a, b} == {'DARK ANGEL', 'Infecte'})] == ['Volg'],
+       'lo ya preguntado (por persona, en cualquier orden) y lo marcado distinto no se vuelve a preguntar')
+    ok(not any(x['alias'] == 'Volg' for x in se_anota_como_otra([r for r in _l17 if r['raw'] != 'Volg'], _a17, _cp17,
+                                                                 _jg17, _rd17)),
+       'después de la 6.29 la cuenta de Volg ya no es de ninguna fila (es la otra de Rodas): no se pregunta más')
+    _dj = detalle_juntar(_j17[1])
+    _qj17 = {'tipo': 'Alias posible', 'detalle': _dj, 'match': '', 'sug': '—'}
+    _pj = _pregunta(_qj17)
+    ok(_DOS_C_RE.match(_dj).groups() == ('Abraham', 'Mc arepa', _AB, _MC) and _pj[2][0] == JUNTAR_FILAS
+       and interpretar(_qj17, JUNTAR_FILAS) == ('dos_cuentas', ('Abraham', 'Mc arepa', _AB))
+       and interpretar(_qj17, OTRA) == ('distintos', ('Abraham', 'Mc arepa'))
+       and _pregunta(dict(_q2, match=''))[2][0] == MISMA,
+       '«Juntar las dos filas» hace lo de «dos cuentas, una persona», y la pregunta de siempre sigue con «Es la misma»')
+    ok('se juntan las dos filas' in _pj[0] and 'se anota en las inscripciones como «Mc arepa»' in _pj[0]
+       and 'se parecen' not in _pj[0] and _AB in _pj[0] and _MC in _pj[0],
+       'y dice quién se anota como quién, sin decir que los nombres se parecen  %s' % _pj[0][:80])
+    _g17, _r17 = dict(_DATOS), globals()['_con_rol_en']
+    try:
+        _DATOS.clear()
+        _DATOS.update({'padron': _l17, 'lista_por_id': {r['discord_id']: r['raw'] for r in _l17}, 'apodos': {},
+                       'nombres_de': {}, 'dos_pistas': (_rd17, _cp17, _jg17, {}),
+                       'por_pistas': anotado_por(_a17, _rd17)})
+        globals()['_con_rol_en'] = lambda did, sv: did == _AB and sv in ('FDS', 'FFA')
+        _pp = _pistas_juntar(_dj)
+        ok(any('🪪 La cuenta de Abraham se anotó 6 veces como «Mc arepa» en ACAD, FDS, FFA y FVS, y ninguna' in x for x in _pp)
+           and any('rol de organizador, staff, host o socio en FDS y FFA' in x for x in _pp)
+           and any('Otras cuentas también se anotan «Abraham»: AbrahamH (3)' in x for x in _pp)
+           and any('🇻🇪 ×5' in x for x in _pp),
+           'las pistas: cuántas veces y dónde, el rol de staff, las banderas y el otro «Abraham» (#521)  %s' % _pp)
+        ok(any('(escrito «infected»)' in x for x in _pistas_juntar(detalle_juntar(_j17[0]))),
+           'y cómo lo escribió, si no es el nombre de la fila: «infected» por Infecte')
+    finally:
+        globals()['_con_rol_en'] = _r17
+        _DATOS.clear()
+        _DATOS.update(_g17)
     # 👯 el mismo evento dos veces (`duplicados_corrida()`): «sí» saca el número más alto, POR NÚMERO; «no», nunca más
     _qd = {'tipo': 'Evento duplicado', 'detalle': 'DUPLICADO: #409 «(sin titulo)» · FFA · 27/09 = #366 «FFA WORLD CUP '
                                                   'EL ESTADIO DEL FREESTYLE 2026» · 7 de 7 batallas', 'match': '', 'sug': '—'}
