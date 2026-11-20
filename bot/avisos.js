@@ -2922,7 +2922,9 @@ const NO_TITULOS = ['SUPLENTES', 'CLASIFICADOS', 'RESULTADOS', 'FELICIDADES',
 // `anuncios.py`: el contrato (`avisos_casos.json`) los ata
 const NO_EVENTO = /^(UNANSE|UNETE|ENTREN+(?![A-Z])|INICI[OA] LA COMPE|YA (?:INICIA|COMIENZA|EMPIEZA|EMPEZAMOS|ARRANCA)|EMPEZAMOS|ARRANCAMOS|COMENZAMOS|VENGAN A LA LLAMADA|A LA LLAMADA|CONECTENSE)/;
 const SOLO_STAFF = new Set(['organizador', 'jurado', 'dj', 'host', 'mencion']);
-const NO_NOMBRE = /^(NOMBRE(?: (?:DEL?|DE LA) [A-Z]+)?\W*$|TITULO\W*$|DATOS DEL EVENTO|INFORMACION\b|INDICACIONES|RECOMENDACIONES|REGLAS\b|HORARIOS? DE INSCRIPCION|INSCRIPCIONES?\W*:)/;
+// ⚠️ y «DETALLES DEL EVENTO» (#531, FFA, 26/10) y el «Inserte nombre de la compe» de la plantilla de FFA (#470): punto 36
+// de la auditoría del 19/11/2026, igual que en `anuncios.py`
+const NO_NOMBRE = /^(NOMBRE(?: (?:DEL?|DE LA) [A-Z]+)?\W*$|TITULO\W*$|DATOS DEL EVENTO|DETALLES DEL EVENTO|INSERTE (?:AQUI )?(?:EL )?NOMBRE|INFORMACION\b|INDICACIONES|RECOMENDACIONES|REGLAS\b|HORARIOS? DE INSCRIPCION|INSCRIPCIONES?\W*:)/;
 /** 🏷️ «COMPE» y su formato, o «COMPE SIN NOMBRE»: `anuncios.sin_nombre()` */
 export function sinNombre(modalidad) {
   const m = String(modalidad || '').replace(/<a?:\w+:\d+>|[^\p{L}\p{N}_\s/+-]/gu, ' ').replace(/\s+/g, ' ').trim().toUpperCase();

@@ -4028,10 +4028,23 @@ def formato_de(anuncio):
 #: canal de voz en la captura que Caliz subió media hora después de la llave). ⚠️ Esto mira el título de la LLAVE: el
 #: nombre del #620 vino del anuncio y está guardado en `datos/nombres_llaves.json`, así que no cambia. Que un anuncio
 #: con un nombre así no nombre la llave espera la regla de las dos «(sin titulo)» del mismo día (punto 2 de la
-#: auditoría del 19/11): sin el anuncio, el #620 sería «(sin titulo)» como el #619 y los dos caerían en un evento
-TITULO_VACIO = re.compile(r'^\s*(?:el\s+|la\s+)?(?:bracket|brackets|llave|llaves|cuadro|fixture|torneos?|compe|competencia|'
-                          r'nombre de la compe(?:tencia)?)(?:\s+(?:del?|de la)\s+(?:torneo|evento|compe|competencia))?\s*$',
-                          re.I)
+#: auditoría del 19/11): sin el anuncio, el #620 sería «(sin titulo)» como el #619 y los dos caerían en un evento solo.
+#: 🏷️ Y LA PLANTILLA SIN LLENAR (punto 36 de la auditoría, 19/11/2026): «__ Inserte Nombre de la Compe __» (#470, FFA,
+#: 14/10) y «ORDEN DEL CHYPHER» (#596, FFA, 05/11) tenían a mano el anuncio de la misma cuenta con el nombre de verdad
+#: —FREESTYLE LEAGUE, 7 minutos antes; LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6, 14 minutos antes— y no lo tomaron:
+#: el `match` con `^\s*` no pasaba los subrayados, y las dos frases no estaban. Ahora va con `search` (ver
+#: `titulo_vacio()`): el título entero, con lo que lo adorna alrededor («__ BRACKET __»), o la plantilla de
+#: `llaves_web.PLANTILLA`, que es la misma que mira la página
+import llaves_web as _LWT                                # noqa: E402
+TITULO_VACIO = re.compile(r'^[\W_]*(?:el\s+|la\s+)?(?:bracket|brackets|llave|llaves|cuadro|fixture|torneos?|compe|'
+                          r'competencia)(?:\s+(?:del?|de la)\s+(?:torneo|evento|compe|competencia))?[\W_]*$|'
+                          + _LWT.PLANTILLA.pattern, re.I)
+
+
+def titulo_vacio(nom):
+    """¿El título de la llave no dice qué evento es? `TITULO_VACIO` con `search`: «BRACKET DEL TORNEO», «TORNEOS»,
+    «__ Inserte Nombre de la Compe __», «ORDEN DEL CHYPHER»; «TORNEO CLANDESTINO V.2» o «COPA X», no."""
+    return bool(TITULO_VACIO.search(str(nom or '')))
 
 
 def _hora_et(ms):
@@ -4126,6 +4139,53 @@ def anuncio_de_llave(g, anuncios=None, tomados=()):
         return propios[0][1], '%s: de %d anuncios a esa hora, el de la misma cuenta' % (_de(propios[0][1]), len(cands))
     return None, '%d anuncios de %s a esa hora (%s)' % (
         len(cands), sv, ', '.join(_de(c[1]) for c in sorted(cands, key=lambda c: c[0])))
+
+
+def nombre_de_plantilla(g, nom, anuncio, cargadas=None, de_anuncio=None):
+    """El nombre de una llave cuyo TÍTULO no dice qué evento es (`titulo_vacio()`): el de su anuncio (`anuncio`, el de
+    `anuncio_de_llave()`), si lo publicó la MISMA cuenta que la llave. `(nombre, por qué)` o `(None, por qué no)`.
+
+    🏷️ Punto 36 de la auditoría de los lectores (19/11/2026): #470 «__ Inserte Nombre de la Compe __» (FFA, 14/10) y
+    #596 «ORDEN DEL CHYPHER» (FFA, 05/11) tenían el anuncio de su misma cuenta —FREESTYLE LEAGUE, 7 minutos antes; LA
+    SUPERVIVENCIA DEL MAS FUERTE la vuelta #6, 14 minutos antes— y quedaron con la plantilla. Sirve para las dos ramas
+    de `main()`: la cuenta nueva (12/10/2026) y la que ya publicó llaves, que antes no miraba el título.
+
+    Y SI NO ESTÁ SEGURO, LA LLAVE SE QUEDA CON SU TÍTULO, que es lo que hacía siempre:
+    - 🔴 la llave YA CARGADA no se renombra (`cargadas`, por el link de su mensaje): el nombre es un tercio de la
+      identidad y con otro entra como OTRO evento —la regla del 07/10, la PRITTY FREE 3 (#417) con el #412 cargado—.
+      Los cuatro de la auditoría están cargados: se arreglan sólo al mostrarlos (`llaves_web.nombre_visible()`).
+    - un anuncio de otra cuenta no nombra una llave con título: la hora sola no alcanza.
+    - ⚠️ el nombre con número que YA ES de otro evento cargado de ese servidor, otro día, no se copia: el número dice
+      que es aquél. #530 «NOMBRE DE LA COMPETENCIA» (DDF, 26/10, 6:03 PM): 3 minutos antes, el anuncio «GRISELDA
+      RECORDS VOL. 6», que es el nombre del #511 del 25/10.
+    - dos anuncios distintos que se llaman igual el mismo día ya son de otro evento (`de_anuncio`, como en las sin
+      título): el título queda."""
+    if not titulo_vacio(nom):
+        return None, 'el título dice qué evento es'
+    hs = g.get('llaves') or []
+    if not anuncio or not hs:
+        return None, 'sin anuncio a esa hora'
+    nuevo = (anuncio.get('nombre') or '').strip()
+    if not nuevo or titulo_vacio(nuevo):
+        return None, 'su anuncio tampoco dice el nombre'
+    if not anuncio.get('autor_h') or anuncio['autor_h'] not in {huella_autor(h) for h in hs}:
+        return None, 'el anuncio de esa hora es de otra cuenta'
+    cargadas = _cargadas() if cargadas is None else cargadas
+    import llaves_web as LW
+    mios = {str(h.get('msg_id') or '') for h in hs} - {''}
+    ya = next((ll for ll in cargadas if mios & {LW._id_mensaje(x) for x in ll.get('links') or ()}), None)
+    if ya:
+        return None, 'ya está cargada como #%s: su nombre no cambia' % ya.get('n')
+    sv, fec = codigo_servidor(hs[0].get('guild'))[0], fecha_de(g)
+    if LW._numeros(nuevo)[1]:
+        otro = next((ll for ll in cargadas if ll.get('sv') == sv and ll.get('fecha') != fec
+                     and LW.clave_nombre(ll.get('nombre')) == LW.clave_nombre(nuevo)), None)
+        if otro:
+            return None, '«%s» ya es el #%s (%s): el anuncio repite el número' % (nuevo, otro.get('n'), otro.get('fecha'))
+    _otro = (de_anuncio or {}).get((nuevo, sv, fec))
+    if _otro and _otro != str(anuncio.get('msg_id') or ''):
+        return None, '«%s» ya es de otro anuncio ese día' % nuevo
+    return nuevo, 'el título es una plantilla («%s»): el de su anuncio, de la misma cuenta' % str(nom).strip()
 
 
 def nombre_propio(g, nom, anuncio=None):
@@ -7873,11 +7933,54 @@ def _self_check():
         mal += not ok
         print('   %s %s' % ('✅' if ok else '🔴', que))
     # 🏷️ EL TÍTULO QUE NO DICE QUÉ EVENTO ES, también en plural (#620, LKR, 05/11/2026: «TORNEOS»); uno con nombre, no
-    ok = all(TITULO_VACIO.match(t) for t in ('BRACKET DEL TORNEO', 'TORNEOS', 'torneo', 'Llaves')) \
-        and not any(TITULO_VACIO.match(t) for t in ('TORNEOS DE LA ACADEMIA', 'TORNEO CLANDESTINO V.2', 'COPA X'))
+    ok = all(titulo_vacio(t) for t in ('BRACKET DEL TORNEO', 'TORNEOS', 'torneo', 'Llaves')) \
+        and not any(titulo_vacio(t) for t in ('TORNEOS DE LA ACADEMIA', 'TORNEO CLANDESTINO V.2', 'COPA X'))
     mal += not ok
     print('   %s un título como «TORNEOS» no dice qué evento es (#620); «TORNEO CLANDESTINO V.2» sí'
           % ('✅' if ok else '🔴'))
+    # 🏷️ LA PLANTILLA SIN LLENAR (punto 36, 19/11/2026), con los cuatro títulos de verdad y lo que los adorna: #470 (FFA,
+    # 14/10), #530 (DDF, 26/10), #531 (FFA, 26/10) y #596 (FFA, 05/11); los nombres de sus anuncios, no
+    ok = all(titulo_vacio(t) for t in ('__ Inserte Nombre de la Compe __', 'NOMBRE DE LA COMPETENCIA',
+                                       'DETALLES DEL EVENTO', 'ORDEN DEL CHYPHER', '`[ORDEN DEL CYPHER]`', '__ BRACKET __')) \
+        and not any(titulo_vacio(t) for t in ('FREESTYLE LEAGUE', 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6',
+                                              'GRISELDA RECORDS VOL. 6', 'NOMBRE DE LA COMPETENCIA: COPA X', 'BRACKET 2'))
+    mal += not ok
+    print('   %s la plantilla sin llenar tampoco (#470 «__ Inserte Nombre de la Compe __», #596 «ORDEN DEL CHYPHER», #530, '
+          '#531), con sus subrayados; «NOMBRE DE LA COMPETENCIA: COPA X», sí dice' % ('✅' if ok else '🔴'))
+    # y el nombre de su anuncio, si es de la MISMA cuenta y la llave no está cargada. #596: la llave de las 11:15 AM ET y
+    # «LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6», de esa cuenta, a las 11:00. #530: el anuncio de 3 minutos antes es
+    # «GRISELDA RECORDS VOL. 6», que con ese número ya es el #511 del 25/10
+    _f596 = {'llaves': [{'autor_id': 'K596', 'guild': _ffa, 'msg_id': '1567935310438867005',
+                         'cuando': '2026-11-05T16:15:08+00:00'}]}
+    _a596 = {'nombre': 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6', 'servidor': 'FFA', 'msg_id': '1567931721117204662',
+             'cuando': '2026-11-05T16:00:53', 'horario': '', 'autor_h': huella_autor({'autor_id': 'K596'})}
+    _c596 = [{'n': 596, 'sv': 'FFA', 'fecha': '05/11', 'nombre': 'ORDEN DEL CHYPHER',
+              'links': ['https://discord.com/channels/%s/1487207377601040516/1567935310438867005' % _ffa]}]
+    _ddf = '1469009547971526659'
+    _f530 = {'llaves': [{'autor_id': 'K530', 'guild': _ddf, 'msg_id': '1564399046649708647',
+                         'cuando': '2026-10-26T22:03:17+00:00'}]}
+    _a530 = {'nombre': 'GRISELDA RECORDS VOL. 6', 'servidor': 'DDF', 'msg_id': '1564398230580756483',
+             'cuando': '2026-10-26T22:00:03', 'horario': '', 'autor_h': huella_autor({'autor_id': 'K530'})}
+    _c511 = [{'n': 511, 'sv': 'DDF', 'fecha': '25/10', 'nombre': 'GRISELDA RECORDS VOL. 6',
+              'links': ['https://discord.com/channels/%s/1470097588635176960/1563766194366844972' % _ddf]}]
+    casos_p = [
+        ('#596: «ORDEN DEL CHYPHER» lleva el nombre de su anuncio, de la misma cuenta',
+         nombre_de_plantilla(_f596, 'ORDEN DEL CHYPHER', _a596, cargadas=[])[0]
+         == 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6'),
+        ('pero no si el anuncio es de otra cuenta, ni si la llave ya está cargada (#596 lo está: se arregla al mostrarla)',
+         nombre_de_plantilla(_f596, 'ORDEN DEL CHYPHER', dict(_a596, autor_h='otra'), cargadas=[])[0] is None
+         and nombre_de_plantilla(_f596, 'ORDEN DEL CHYPHER', _a596, cargadas=_c596)[0] is None),
+        ('ni si ese nombre ya es de otro anuncio ese día, ni si el título dice qué evento es',
+         nombre_de_plantilla(_f596, 'ORDEN DEL CHYPHER', _a596, cargadas=[], de_anuncio={
+             ('LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6', 'FFA', '05/11'): '1'})[0] is None
+         and nombre_de_plantilla(_f596, 'COPA X', _a596, cargadas=[])[0] is None),
+        ('#530: «GRISELDA RECORDS VOL. 6» ya es el #511 (25/10) y no se copia; sin el #511, sí',
+         nombre_de_plantilla(_f530, 'NOMBRE DE LA COMPETENCIA', _a530, cargadas=_c511)[0] is None
+         and nombre_de_plantilla(_f530, 'NOMBRE DE LA COMPETENCIA', _a530, cargadas=[])[0] == 'GRISELDA RECORDS VOL. 6'),
+    ]
+    for que, ok in casos_p:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
     return mal
 
 
@@ -8108,8 +8211,13 @@ def main():
                 and not any(huella_autor(h) in conocidos for h in g['llaves'])):
             _a, _c = anuncio_de_llave(g, anuncios_l, tomados)
             if _a and _a.get('autor_h') and _a['autor_h'] in {huella_autor(h) for h in g['llaves']}:
-                if TITULO_VACIO.match(nom):
-                    nom = (_a.get('nombre') or nom).strip()
+                # 🏷️ con las salvaguardas de `nombre_de_plantilla()` (punto 36, 19/11/2026): ni una ya cargada, ni el
+                # nombre con número de otro evento
+                _nv, _ = nombre_de_plantilla(g, nom, _a, de_anuncio=de_anuncio)
+                if _nv:
+                    nom = _nv
+                    de_anuncio.setdefault((nom, codigo_servidor(g['llaves'][0].get('guild'))[0], fec),
+                                          str(_a.get('msg_id') or ''))
                 tomados.add(str(_a.get('msg_id') or ''))
                 _sv_i = codigo_servidor(g['llaves'][0].get('guild'))[0]
                 inferido = {'nombre': nom, 'anuncio': str(_a.get('msg_id') or ''), 'sv': _sv_i, 'autor_h': _a['autor_h']}
@@ -8119,6 +8227,26 @@ def main():
                 por_hora = 'su anuncio, de la misma cuenta: «%s»' % (_a.get('nombre') or '').strip()
                 # 🧭 y la fila lo dice, para el aviso de Logs de `procesar_entrada.rutas_raras()`
                 g['_ruta'] = RUTA_CUENTA_NUEVA
+        # 🏷️ CON TÍTULO DE PLANTILLA Y DE UNA CUENTA QUE YA PUBLICÓ LLAVES (punto 36 de la auditoría, 19/11/2026): el de su
+        # anuncio, pero SÓLO si lo publicó esa misma cuenta a esa hora; si no, el título queda como está. La rama de
+        # arriba sólo miraba las cuentas nuevas, así que «__ Inserte Nombre de la Compe __» (#470) o «ORDEN DEL CHYPHER»
+        # (#596) de una cuenta conocida quedaban así. ⚠️ No a un pedazo suelto (`_chico`), como en las sin título, y nunca
+        # a una ya cargada (`nombre_de_plantilla()`): el nombre es un tercio de su identidad. Queda guardado (`NOMBRES`),
+        # porque el anuncio se va de la lista y la llave se vuelve a leer
+        elif (nom != '(sin titulo)' and titulo_vacio(nom) and g['llaves'] and not g['llaves'][0].get('_chico')
+                and not any(h.get('vidas') for h in g['llaves'])):
+            _a, _c = anuncio_de_llave(g, anuncios_l, tomados)
+            _nv, _pq = nombre_de_plantilla(g, nom, _a, de_anuncio=de_anuncio)
+            if _nv:
+                _sv_i, _aid = codigo_servidor(g['llaves'][0].get('guild'))[0], str(_a.get('msg_id') or '')
+                nom = _nv
+                tomados.add(_aid)
+                de_anuncio.setdefault((nom, _sv_i, fec), _aid)
+                inferido = {'nombre': nom, 'anuncio': _aid, 'sv': _sv_i, 'autor_h': _a['autor_h']}
+                for h in g['llaves']:
+                    if h.get('msg_id'):
+                        nombres_nuevos[str(h['msg_id'])] = inferido
+                por_hora = _pq
         elif nom == '(sin titulo)' and g['llaves'] and not g['llaves'][0].get('_chico') \
                 and not any(h.get('vidas') for h in g['llaves']):
             inferido, por_hora = anuncio_de_llave(g, anuncios_l, tomados)

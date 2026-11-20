@@ -733,10 +733,18 @@ def armar():
         # las filas cuyo nombre comparte más de una persona. Ver `_quien()`.
         llaves = _con_claves(llaves, _de)
         todas = _con_claves(todas, _de)
+        # 🏷️ LA PLANTILLA SIN LLENAR NO SE MUESTRA COMO NOMBRE (punto 36 de la auditoría de los lectores, 19/11/2026): el
+        # #470 «__ Inserte Nombre de la Compe __» se ve FREESTYLE LEAGUE, el #596 «ORDEN DEL CHYPHER», LA SUPERVIVENCIA
+        # DEL MAS FUERTE la vuelta #6, y el #530 y el #531, sin título. SÓLO EN LO QUE VA A LA PÁGINA, y después de todo
+        # lo que cruza por nombre: en `regs` —y en datos/llaves_t1.json— el nombre es su identidad, y con él se buscan el
+        # formato (`_formatos()`), los anuncios y las decisiones. Ver `llaves_web.nombre_visible()`
+        _vis = _LW.a_la_vista(regs)
+        llaves, todas = _a_la_vista(_vis, regs, llaves, todas, calendario, _LW)
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ sin llaves para «Lo que pasó» (%s)' % str(e)[:60])
         regs, llaves, calendario, todas = {}, {}, [], {}
         n_eventos = 0
+        _vis = {}
 
     # 🔑 LA FASE: prueba hasta que arranca la temporada, y sus fechas. La
     # página decide qué mostrar según el día de quien mira. Ver `FECHAS`.
@@ -783,6 +791,11 @@ def armar():
             _pf['redes'] = _RE.para_web()
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ las imágenes de redes no entraron a la web (%s)' % str(e)[:60])
+    # 🏷️ y en el historial de cada perfil, el mismo nombre que en la llave (`_vis`, arriba; punto 36). Después de
+    # `debutantes()`, que guarda el evento con su nombre de siempre en datos/debutantes.json
+    for _n, _v in _vis.items():
+        if isinstance((_pf or {}).get('e'), dict) and _n in _pf['e'] and _pf['e'][_n]:
+            _pf['e'][_n][0] = _v
     # 👥 quién organiza, con su perfil —también el staff que no compite y los de fuera de la tabla— (14/10/2026)
     _orgs_pago = _orgs(ann, tabla, pool, staff=_staff_rol, perfiles=set(_pf or {}))
     _en_t = {f.get('k') for f in tabla}
@@ -2632,6 +2645,22 @@ _NO_EVENTO = re.compile(r'(?i)horarios? de inscrip|equipo de trabajo|nuevo desti
 
 def _no_evento(nombre):
     return bool(_NO_EVENTO.search(str(nombre or '')))
+
+
+def _a_la_vista(vis, regs, llaves, todas, calendario, LW):
+    """🏷️ `(llaves, todas)` con el nombre que se muestra (`vis`, de `llaves_web.a_la_vista()`), y el calendario igual,
+    en su lugar: la llave que sale sola, sin anuncio, con el nombre de la llave. Punto 36 de la auditoría (19/11/2026):
+    el #470 «Inserte Nombre de la Compe» se ve FREESTYLE LEAGUE. ⚠️ `regs` no se toca: ahí el nombre es su identidad.
+    ⚠️ Un evento del calendario que viene de su ANUNCIO lleva el nombre del anuncio, y ése no se cambia"""
+    if not vis:
+        return llaves, todas
+    llaves = {n: dict(r, nombre=vis[str(n)]) if str(n) in vis else r for n, r in llaves.items()}
+    todas = {n: dict(r, nombre=vis[str(n)]) if str(n) in vis else r for n, r in todas.items()}
+    for c in calendario:
+        n = str(c.get('ll') or '')
+        if n in vis and n in regs and LW.clave_nombre(c.get('n')) == LW.clave_nombre(regs[n].get('nombre')):
+            c['n'] = vis[n]
+    return llaves, todas
 
 
 def _calendario(ann, regs, llaves, LW, CU, ahora, info=None):
@@ -4999,6 +5028,18 @@ def _self_check():
     _vll = [c['ll'] for c in (_calf or []) if c.get('ll')]
     ok(len(_vll) == len(set(_vll)), 'ninguna llave sale dos veces en el calendario  (%d eventos con llave)' % len(_vll))
     import llaves_web as _LWs
+    # 🏷️ LA PLANTILLA SIN LLENAR, CON EL NOMBRE QUE SE MUESTRA (punto 36, 19/11/2026): en la llave, en todas y en el
+    # calendario de la llave que sale sola; el calendario que viene de un anuncio y `regs`, como estaban
+    _rg = {'470': {'nombre': 'Inserte Nombre de la Compe'}, '596': {'nombre': 'ORDEN DEL CHYPHER'}}
+    _cal = [{'ll': 470, 'n': 'Inserte Nombre de la Compe'}, {'ll': 596, 'n': 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6'}]
+    _vi = {'470': 'FREESTYLE LEAGUE', '596': 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6'}
+    _lv, _tv = _a_la_vista(_vi, _rg, {'470': dict(_rg['470'])}, {'470': dict(_rg['470']), '9': {'nombre': 'X'}}, _cal,
+                           _LWs)
+    ok(_lv['470']['nombre'] == 'FREESTYLE LEAGUE' and _tv['470']['nombre'] == 'FREESTYLE LEAGUE'
+       and _tv['9']['nombre'] == 'X' and _cal[0]['n'] == 'FREESTYLE LEAGUE'
+       and _cal[1]['n'] == 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6' and _rg['470']['nombre'] == 'Inserte Nombre de la Compe'
+       and (todas or {}).get('470', {}).get('nombre', 'FREESTYLE LEAGUE') == 'FREESTYLE LEAGUE',
+       'la llave con la plantilla como nombre se muestra con el de su anuncio (#470 FREESTYLE LEAGUE), y su identidad queda')
 
     def _ll(nombre, sv, iso):
         ms = int(__import__('datetime').datetime.fromisoformat(iso + '+00:00').timestamp() * 1000)

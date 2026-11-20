@@ -1295,6 +1295,30 @@
     "horario": "",
     "ini": null
    }
+  },
+  {
+   "sv": "FFA",
+   "id": "9000000000000000531",
+   "timestamp": "2026-10-26T22:09:18.000000+00:00",
+   "content": "# DETALLES DEL EVENTO\nORGANIZADOR: KRAVITZ\nRANGO: BRONCE III\nFECHA: HOY\nHORARIO: CUANDO TODO ESTÉ LISTO\nPREMIOS: ROL CAMPEON Y PUNTOS RANKING\nJURADO: Kravitz\nHOST: 🎤 KRAVITZ 🇨🇷\nDJ: Kravitz\n@everyone",
+   "espera": {
+    "es": true,
+    "nombre": "COMPE SIN NOMBRE",
+    "horario": "CUANDO TODO ESTÉ LISTO",
+    "ini": null
+   }
+  },
+  {
+   "sv": "FFA",
+   "id": "9000000000000000470",
+   "timestamp": "2026-10-14T05:18:09.000000+00:00",
+   "content": "# __ Inserte Nombre de la Compe __\nMODALIDAD: 1 🆚 1\nORGANIZADOR: KRAVITZ\nRANGO: BRONCE III\nFECHA: HOY\nHORARIO: CUANDO TODO ESTÉ LISTO\nPREMIOS: ROL CAMPEON Y PUNTOS RANKING\nJURADO: Kravitz\nHOST: 🎤 KRAVITZ 🇨🇷\nDJ: Kravitz\n@everyone",
+   "espera": {
+    "es": true,
+    "nombre": "COMPE 1 1",
+    "horario": "CUANDO TODO ESTÉ LISTO",
+    "ini": null
+   }
   }
  ]
 }

@@ -130,6 +130,69 @@ def limpio(nombre):
     return s
 
 
+#: 🏷️ LA PLANTILLA SIN LLENAR NO ES UN NOMBRE (auditoría de los lectores, 19/11/2026, punto 36). Cuatro eventos se
+#: cargaron con la plantilla como nombre: #470 «__ Inserte Nombre de la Compe __» (FFA, 14/10), #530 «NOMBRE DE LA
+#: COMPETENCIA» (DDF, 26/10), #531 «DETALLES DEL EVENTO» (FFA, 26/10; en MES AWARDS, «yinn, campeón de DETALLES DEL
+#: EVENTO») y #596 «ORDEN DEL CHYPHER» (FFA, 05/11). Va con `search`: la plantilla llega entre subrayados, corchetes,
+#: comillas o emojis. «Inserte… nombre», en cualquier parte (nadie se llama así); lo demás, sólo si es el título entero,
+#: porque «NOMBRE DE LA COMPETENCIA: COPA X» sí trae su nombre. Un solo lugar: lo usan el lector
+#: (`llaves_a_entrada.TITULO_VACIO`) y la página (`nombre_visible()`)
+PLANTILLA = re.compile(r'inserte\s+(?:aqu[ií]\s+)?(?:el\s+)?nombre|'
+                       r'^[\W_]*(?:detalles\s+del\s+evento|orden\s+del?\s+ch?[iy]ph?er|'
+                       r'nombre\s+(?:del?|de\s+la)\s+(?:compe(?:tencia)?|evento|torneo))[\W_]*$', re.I)
+#: `datos/nombres_llaves.json`, leído una vez (`_nombres_llaves()`)
+_NOMBRES_LLAVES = [None]
+
+
+def _nombres_llaves():
+    """`{id del mensaje de la llave: registro}` de `datos/nombres_llaves.json`, leído una vez."""
+    if _NOMBRES_LLAVES[0] is None:
+        try:
+            with io.open(os.path.join(BASE, 'datos', 'nombres_llaves.json'), encoding='utf-8') as f:
+                _NOMBRES_LLAVES[0] = (json.load(f) or {}).get('llaves') or {}
+        except (OSError, ValueError):
+            _NOMBRES_LLAVES[0] = {}
+    return _NOMBRES_LLAVES[0]
+
+
+def nombre_visible(nombre, links=(), nombres=None):
+    """El nombre de una llave como se MUESTRA: el de `limpio()` y, si es una plantilla sin llenar (`PLANTILLA`), el
+    nombre de su anuncio guardado con su mensaje en `datos/nombres_llaves.json` (`nombre_anuncio`), o «(sin titulo)».
+
+    #470 «__ Inserte Nombre de la Compe __» se muestra «FREESTYLE LEAGUE» y #596 «ORDEN DEL CHYPHER», «LA SUPERVIVENCIA
+    DEL MAS FUERTE la vuelta #6»: los dos anuncios eran de la misma cuenta que la llave, y el nombre se guardó a mano
+    porque `datos/anuncios.json` guarda sólo los últimos de cada canal (el del #470 ya salió). #530 y #531 no tienen uno
+    seguro y quedan sin título (la página pone el del calendario o «la llave #N»).
+
+    🔴 SÓLO AL MOSTRAR, NUNCA EN `datos/llaves_t1.json` (punto 36, 19/11/2026). Ahí el nombre funciona como identidad:
+    `llaves_a_entrada.ya_cargada()` busca el mismo evento cargado con OTRO nombre, `finales.py` guarda las decisiones
+    del evento con ese nombre y `decidir.entrada_evento()` las busca por nombre, servidor y fecha, y `_formatos()` de
+    `subir_web.py` busca el formato con él. Con otro nombre ahí, el #470 pasa a ser «otro evento»: es la regla del 07/10
+    (la PRITTY FREE 3 entró como #417 con el #412 cargado). Por eso no lo hace `limpio()` —que llena ese archivo desde
+    `armar()`— sino `subir_web.py` sobre lo que ya va a la página, como el «- L VS MOSQUI» de Dlx del 17/11."""
+    s = limpio(nombre)
+    if not PLANTILLA.search(s):
+        return s
+    guardados = _nombres_llaves() if nombres is None else nombres
+    for link in links or ():
+        r = guardados.get(_id_mensaje(link)) or {}
+        if str(r.get('nombre_anuncio') or '').strip():
+            return limpio(r['nombre_anuncio'])
+    return '(sin titulo)'
+
+
+def a_la_vista(regs, nombres=None):
+    """`{n: nombre que se muestra}` de las llaves de `regs` cuyo nombre visible no es el de `limpio()` (ver
+    `nombre_visible()`). Vacío casi siempre: hoy son 4 de 298."""
+    out = {}
+    for n, r in (regs or {}).items():
+        if isinstance(r, dict):
+            v = nombre_visible(r.get('nombre'), r.get('links') or (), nombres)
+            if v != limpio(r.get('nombre')):
+                out[str(n)] = v
+    return out
+
+
 def clave_nombre(s):
     """Para comparar: minúsculas, sin tildes y sólo letras y números."""
     s = unicodedata.normalize('NFKD', str(s or '').lower())
@@ -1396,6 +1459,22 @@ def _self_check():
     _nt = notas({'n': 654}, _nd)
     ok(_nt == {'v': {'puppy': 8.4, 'nitro': 5.6, 'doble j': 6.4}, 'mvp': 'puppy'} and notas({'n': 1}, _nd) is None,
        'la nota de bot/notas.py, con cada integrante por clave_nota(); una llave sin nota, sin nada  %s' % _nt)
+
+    # 🏷️ LA PLANTILLA SIN LLENAR, SÓLO AL MOSTRARLA (punto 36, 19/11/2026): #470 con el nombre de su anuncio guardado,
+    # #530 sin ninguno; las demás como siempre, y `armar()` —que llena datos/llaves_t1.json— no la toca
+    _nl = {'1559799289608151111': {'nombre': '__ Inserte Nombre de la Compe __', 'nombre_anuncio': 'FREESTYLE LEAGUE'}}
+    _l470 = ['https://discord.com/channels/1468472442925092958/1487207377601040516/1559799289608151111']
+    _l530 = ['https://discord.com/channels/1469009547971526659/1470097588635176960/1564399046649708647']
+    ok(nombre_visible('__ Inserte Nombre de la Compe __', _l470, _nl) == 'FREESTYLE LEAGUE'
+       and nombre_visible('NOMBRE DE LA COMPETENCIA', _l530, _nl) == '(sin titulo)'
+       and nombre_visible('DETALLES DEL EVENTO', [], _nl) == '(sin titulo)'
+       and nombre_visible('__ TOKYO __', _l470, _nl) == 'TOKYO'
+       and nombre_visible('NOMBRE DE LA COMPETENCIA: COPA X', _l530, _nl) == 'NOMBRE DE LA COMPETENCIA: COPA X',
+       'la plantilla (#470 «Inserte Nombre de la Compe», #530) se muestra con el nombre de su anuncio o sin título')
+    _r470 = armar(dict(ev, num=470, nombre='__ Inserte Nombre de la Compe __'), _l470)
+    ok(_r470['nombre'] == 'Inserte Nombre de la Compe'
+       and a_la_vista({'470': _r470, '360': armar(ev, [])}, _nl) == {'470': 'FREESTYLE LEAGUE'},
+       'y sólo al mostrarla: en datos/llaves_t1.json el #470 sigue con el suyo, que es su identidad')
 
     print('')
     print('   %s' % ('todo bien' if not mal else '🔴 %d mal' % mal))

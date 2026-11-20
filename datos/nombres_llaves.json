@@ -99,6 +99,9 @@
    "anuncio": "1559797442134806589",
    "autor_h": "275527176611c43b",
    "nombre": "__ Inserte Nombre de la Compe __",
+   "nombre_anuncio": "FREESTYLE LEAGUE",
+   "nota": "el título de la llave es la plantilla sin llenar y su anuncio, de la misma cuenta y 7 minutos antes, se llamaba así. Se muestra con este nombre (llaves_web.nombre_visible()); «nombre» NO se cambia: el evento ya está cargado y es su identidad (la regla del 07/10, PRITTY FREE 3). Queda escrito acá porque el anuncio se va de datos/anuncios.json (guarda los últimos de cada canal).",
+   "por": "auditoría de los lectores, punto 36 (19/11/2026)",
    "sv": "FFA"
   },
   "1560060653392105494": {
@@ -225,6 +228,9 @@
    "anuncio": "1567931721117204662",
    "autor_h": "6b35a4d4e6f57111",
    "nombre": "ORDEN DEL CHYPHER",
+   "nombre_anuncio": "LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6",
+   "nota": "el título de la llave es la plantilla sin llenar y su anuncio, de la misma cuenta y 14 minutos antes, se llamaba así. Se muestra con este nombre (llaves_web.nombre_visible()); «nombre» NO se cambia: el evento ya está cargado y es su identidad (la regla del 07/10, PRITTY FREE 3). Queda escrito acá porque el anuncio se va de datos/anuncios.json (guarda los últimos de cada canal).",
+   "por": "auditoría de los lectores, punto 36 (19/11/2026)",
    "sv": "FFA"
   },
   "1567985136035827782": {

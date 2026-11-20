@@ -208,7 +208,11 @@ SOLO_STAFF = frozenset({'organizador', 'jurado', 'dj', 'host', 'mencion'})
 # 🏷️ Y LO QUE ESTÁ DONDE VA EL NOMBRE PERO NO LO ES: la etiqueta de la plantilla sin llenar («NOMBRE», «NOMBRE DE LA
 # COMPETENCIA», DDF), un encabezado («DATOS DEL EVENTO», ACADEMIA) o un campo que el lector no conocía («HORARIOS DE
 # INSCRIPCION: ya», DDS). Ahí el evento SÍ es un evento: queda, con el nombre de su formato (`sin_nombre()`)
-NO_NOMBRE = re.compile(r'(NOMBRE(?: (?:DEL?|DE LA) [A-Z]+)?\W*$|TITULO\W*$|DATOS DEL EVENTO|INFORMACION\b|INDICACIONES|'
+# ⚠️ «DETALLES DEL EVENTO» también (#531, FFA, 26/10/2026: el anuncio de Kravitz se leyó con ese nombre, la llave sin
+# título lo heredó media hora después y MES AWARDS dijo «yinn, campeón de DETALLES DEL EVENTO»), y el «Inserte nombre
+# de la compe» de la plantilla de FFA (#470, 14/10, que estaba en la llave). Punto 36 de la auditoría del 19/11
+NO_NOMBRE = re.compile(r'(NOMBRE(?: (?:DEL?|DE LA) [A-Z]+)?\W*$|TITULO\W*$|DATOS DEL EVENTO|DETALLES DEL EVENTO|'
+                       r'INSERTE (?:AQUI )?(?:EL )?NOMBRE|INFORMACION\b|INDICACIONES|'
                        r'RECOMENDACIONES|REGLAS\b|HORARIOS? DE INSCRIPCION|INSCRIPCIONES?\W*:)')
 
 
@@ -2072,6 +2076,23 @@ def _self_check():
     print('   %s un afiche de line-up: ni «CONFIRMADO» ni el nombre de abajo se pegan al título (#562 «ZZZ»); '
           '«Red Bull TODOS», sí%s' % ('✅' if ok else '🔴', '' if ok else '  %s · %s · %s' % (
               a4 and a4['nombre'], a5 and a5['nombre'], a6 and a6['nombre'])))
+
+    # 🏷️ #531 (FFA, 26/10/2026): el anuncio de Kravitz, armado con los campos que guardó `datos/anuncios.json` ese día
+    # (el texto ya no está). Se leía «DETALLES DEL EVENTO» y la llave sin título lo heredó; ahora es un evento con el
+    # nombre de su formato, como «DATOS DEL EVENTO». Y la plantilla de FFA del #470 (14/10), igual
+    _det = ('# DETALLES DEL EVENTO\nORGANIZADOR: KRAVITZ\nRANGO: BRONCE III\nFECHA: HOY\nHORARIO: CUANDO TODO ESTÉ LISTO\n'
+            'PREMIOS: ROL CAMPEON Y PUNTOS RANKING\nJURADO: Kravitz\nHOST: 🎤 KRAVITZ 🇨🇷\nDJ: Kravitz\n@everyone')
+    a7 = parsear({'content': _det, 'id': '1564400559778300125', 'timestamp': '2026-10-26T22:09:18'}, 'FFA', 'eventos')
+    a8 = parsear({'content': _det.replace('# DETALLES DEL EVENTO', '# __ Inserte Nombre de la Compe __\nMODALIDAD: 1 🆚 1'),
+                  'id': '8', 'timestamp': '2026-10-14T05:18:09'}, 'FFA', 'eventos')
+    a9 = parsear({'content': _det.replace('# DETALLES DEL EVENTO', '# FREESTYLE LEAGUE'), 'id': '9',
+                  'timestamp': '2026-10-14T05:18:09'}, 'FFA', 'eventos')
+    ok = bool(a7) and a7['nombre'] == 'COMPE SIN NOMBRE' and bool(a8) and a8['nombre'] == 'COMPE 1 1' \
+        and bool(a9) and a9['nombre'] == 'FREESTYLE LEAGUE'
+    mal += not ok
+    print('   %s «DETALLES DEL EVENTO» (#531) e «Inserte Nombre de la Compe» (#470) no son el nombre: queda el formato%s'
+          % ('✅' if ok else '🔴', '' if ok else '  %s · %s · %s' % (a7 and a7['nombre'], a8 and a8['nombre'],
+                                                                     a9 and a9['nombre'])))
 
     # 📢 LOS ANUNCIOS OFICIALES: un anuncio de verdad sí; un «@everyone» solo, lo del bot de la Liga y lo vacío, no
     real = {'id': '1560000000000000001', 'timestamp': '2026-11-12T18:00:00+00:00', 'author': {'id': '9'},
