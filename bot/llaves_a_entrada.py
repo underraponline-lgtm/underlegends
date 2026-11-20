@@ -1164,6 +1164,111 @@ def llave_de_veredictos_para(g, llaves_v=None, motivo=None, elegida=None):
     return dict(V, batallas=previa + list(V['batallas'])) if previa else V
 
 
+def _canal_de(link):
+    """El canal de un link de Discord (`…/channels/<guild>/<canal>/<mensaje>`), o `''`."""
+    p = str(link or '').rstrip('/').split('/')
+    return p[-2] if len(p) >= 3 and p[-1].isdigit() and p[-2].isdigit() else ''
+
+
+def _canales_veredictos():
+    """Los #veredictos de la Liga que recuerda el barrido (`escuchar.canales_veredictos()`, en `E.MEMORIA`)."""
+    try:
+        with io.open(E.MEMORIA, encoding='utf-8') as f:
+            return set(((json.load(f) or {}).get('veredictos') or {}).keys())
+    except (OSError, ValueError, AttributeError):
+        return set()
+
+
+def ligas_de(g):
+    """Los códigos de servidor de las llaves de `g` que CUENTAN (de la Liga), en orden. Es la clave con que se anota y se
+    busca lo que Dlx decide de un evento: `ligas[0]` en `main()`, y la respuesta de «Dos llaves» se busca con lo mismo
+    (20/11/2026: se buscaba con el servidor de la primera llave del grupo, que puede no contar)."""
+    return [codigo_servidor(h.get('guild'))[0] for h in g.get('llaves') or () if codigo_servidor(h.get('guild'))[1] == 'liga']
+
+
+def cargado_como(nom, sv, fec, cargadas=None):
+    """El evento YA CARGADO (`datos/llaves_t1.json`) con esta identidad —nombre, servidor y fecha—, o `None`."""
+    return next((ll for ll in (_cargadas() if cargadas is None else cargadas)
+                 if ll.get('sv') == sv and ll.get('fecha') == fec and E.norm(ll.get('nombre')) == E.norm(nom)), None)
+
+
+def cargada_de_veredictos(nom, sv, fec, g, cargadas=None, canales=None):
+    """⚖️ El evento YA CARGADO como `(nom, sv, fec)` que entró con la llave de #veredictos, o `None`.
+
+    Se sabe por el LINK que quedó guardado en `datos/llaves_t1.json`: el de una llave de #veredictos es el mensaje de
+    #votaciones (en #556, el canal 1487206164864438513) y no el de la llave del organizador. Tiene que ser TODO de un
+    #veredictos y no ser de este grupo: FDS publica algunas llaves en su propio #veredictos, y ésa es la del
+    organizador. ⚠️ Por el link y no por la memoria de #veredictos (`escuchar.VER_DIAS`, 21 días): cuando esa memoria
+    vence, la llave de los jueces deja de estar, y el lector cargaría la del organizador sin que nadie lo elija."""
+    canales = _canales_veredictos() if canales is None else canales
+    if not canales:
+        return None
+    propios = {'https://discord.com/channels/%s/%s/%s' % (h.get('guild'), h.get('canal_id'), h.get('msg_id'))
+               for h in g.get('llaves') or () if h.get('msg_id')}
+    for ll in (_cargadas() if cargadas is None else cargadas):
+        if ll.get('sv') != sv or ll.get('fecha') != fec or E.norm(ll.get('nombre')) != E.norm(nom):
+            continue
+        ls = [x for x in ll.get('links') or () if x]
+        if ls and all(_canal_de(x) in canales for x in ls) and not set(ls) & propios:
+            return ll
+    return None
+
+
+def _puntos_por_persona(tabla):
+    """`{clave: puntos}` de una tabla `[(nombre, puesto, puntos)]` o de los `resultados` del motor."""
+    from comun.claves import clave
+    out = collections.Counter()
+    for x in tabla or ():
+        n, p = (x.get('rapero'), x.get('puntos')) if isinstance(x, dict) else (x[0], x[2])
+        out[clave(n)] += int(p or 0)
+    return dict(out)
+
+
+def _puntos_con_motor(filas, ll):
+    """Lo que pagaría el motor con `filas`, como lo carga `procesar_entrada.py`: `{clave: puntos}`, o `None`."""
+    try:
+        import motor
+        ev = motor.procesar([dict(f) for f in filas], num=int(ll.get('n') or 0), fecha=ll.get('fecha'),
+                            servidor=ll.get('sv'), tab=motor.tablas(), mods=motor.modificadores())
+    except Exception:                                    # noqa: BLE001
+        return None
+    return _puntos_por_persona(ev.get('resultados'))
+
+
+def traba_de_veredictos(nom, sv, fec, g, filas, elegida=None, cargadas=None, canales=None, puntos=None):
+    """🔒 `(retener, qué)`: si el evento YA ESTÁ CARGADO con la llave de #veredictos y esta corrida cargaría otra cosa.
+
+    🔴 #556 «la palera del edi» (FFA, 01/11) y #564 «Rayos y Centellas» (URBF, 03/11) se cargaron con una llave de
+    #veredictos recortada, y desde el 19/11 la recortada deja la del organizador (`llave_de_veredictos_para()`). Pero
+    cargar es REEMPLAZAR: `procesar_entrada.numeros_por_evento()` reusa el número del evento con el mismo nombre,
+    servidor y fecha, y todo lo de abajo lo pisa. O sea que la corrida siguiente los volvía a pagar sin que Dlx dijera
+    nada —#556 de 19.500 a 48.000 y #564 de 15.875 a 29.500— y con errores de identidad en la del organizador (en #556
+    «Zaik 🇪🇸+KRAVITZ🇨🇷» como un lado y lisen pegado a Mito; en #564 «Dominick el disonantico🇵🇪» sin resolver). Y lo
+    mismo pasa solo, con el código de antes, cuando vence la memoria de #veredictos (21 días).
+
+    Así que lo cargado con #veredictos no cambia solo: se retiene (el lector hace `continue`, y lo cargado queda como
+    está) y se le pregunta a Dlx en ✅ Decidir como «Dos llaves», con los puntos de antes y los de después.
+      · `elegida == 'organizador'`: Dlx eligió la del organizador, y se carga;
+      · `elegida == 'veredictos'`: queda la cargada, sin preguntar otra vez;
+      · y si con lo de ahora el motor paga exactamente lo mismo a cada uno, no hay nada que preguntar.
+    `puntos(filas, ll)` -> `{clave: puntos}` (por defecto, el motor: `_puntos_con_motor()`); `None` si no se pudo, y
+    entonces se retiene igual, que es lo seguro."""
+    ll = cargada_de_veredictos(nom, sv, fec, g, cargadas, canales)
+    if not ll or elegida == 'organizador':
+        return False, ''
+    if elegida == 'veredictos':
+        return True, ''
+    antes = _puntos_por_persona(ll.get('tabla'))
+    despues = (puntos or _puntos_con_motor)(filas, ll)
+    if despues is not None and despues == antes:
+        return False, ''
+    que = ('ya está cargado con la de #veredictos (#%s: %s pts entre %d personas), y con la del organizador sería %s'
+           % (ll.get('n'), '{:,}'.format(sum(antes.values())).replace(',', '.'), len(antes),
+              ('%s pts entre %d personas' % ('{:,}'.format(sum(despues.values())).replace(',', '.'), len(despues)))
+              if despues is not None else 'otra cosa (el motor no la pudo calcular)'))
+    return True, que
+
+
 def _ronda_siguiente(bats):
     """Quién pasa de cada batalla SIN VOTO de una llave de #veredictos, con los nombres ya canonizados. Toca `bats`
     (`[ronda, lados, ganador, razón, pasan]`) en su lugar, como `hallazgo_de_veredicto()` los arma.
@@ -3255,6 +3360,9 @@ def _preguntar_h():
         return QUIETA_H
 
 
+#: 🔒 el origen de «Dos llaves» cuando el evento YA está cargado con la de #veredictos (`traba_de_veredictos()`): no se
+#: cierra sola por tener campeón (`pendientes._resuelto_ya()`), y ✅ Decidir dice que no se sumó nada nuevo
+ORIGEN_TRABADA = 'llaves de Discord · ya cargado con #veredictos'
 #: 🧭 la nota de las filas de una llave de cuenta nueva que entró por su anuncio (ver `procesar_entrada.rutas_raras()`)
 RUTA_CUENTA_NUEVA = 'cuenta nueva, con su anuncio'
 #: 🏁 una llave se le pregunta al organizador mientras está fresca: Dlx, 12/10/2026, *«al finalizar el evento, o sea
@@ -7037,6 +7145,13 @@ def _self_check():
         _rrep = _par(_orep, ['# [ CUARTOS ]', '⌞Anita⌝ 🆚 ⌞Beto⌝', '⌞REPLICA : Anita⌝ 🆚 ⌞Beto⌝', 'Anita',
                              '⌞Caro⌝ 🆚 ⌞Dani⌝', 'Caro', '# [ SEMIFINALES ]', '⌞Anita⌝ 🆚 ⌞Caro⌝', 'Anita',
                              '⌞Evaristo⌝ 🆚 ⌞Gabo⌝', 'Evaristo', '# [ FINAL ]', '⌞Anita⌝ 🆚 ⌞Evaristo⌝', 'Anita'])
+        # ⚠️ y la réplica tampoco es una batalla DE MÁS al emparejar (20/11/2026): a ésta le falta la de tres de los
+        # cuartos, que se jugó, y trae una réplica de la de Anita. Recortada y no «dos»: si la réplica contara, sobraría
+        # una batalla y el evento entero esperaría a Dlx
+        _rrp = _par(_odos, ['# [ CUARTOS ]', '⌞Anita⌝ 🆚 ⌞Beto⌝', '⌞REPLICA : Anita⌝ 🆚 ⌞Beto⌝', 'Anita',
+                            '⌞Caro⌝ 🆚 ⌞Dani⌝', 'Caro', '⌞Evaristo⌝ 🆚 ⌞Fito⌝', 'Evaristo', '# [ SEMIFINALES ]',
+                            '⌞Anita⌝ 🆚 ⌞Caro⌝', 'Anita', '⌞Evaristo⌝ 🆚 ⌞Gabo⌝', 'Evaristo', '# [ FINAL ]',
+                            '⌞Anita⌝ 🆚 ⌞Evaristo⌝', 'Anita'])
         _eldos = (llave_de_veredictos_para(_rdos[3], _rdos[4], elegida='veredictos'),
                   llave_de_veredictos_para(_rdos[3], _rdos[4], motivo=[], elegida='organizador'),
                   llave_de_veredictos_para(_rdos[3], _rdos[4], elegida=lambda: 'veredictos'))
@@ -7833,6 +7948,8 @@ def _self_check():
          _rrep[2] is not None and E.completa(_rrep[2]) and _rrep[0] is None),
         ('si le falta una que se jugó Y trae una que el organizador no tiene, no se adivina: a ✅ Decidir',
          _rdos[0] is None and [m[0] for m in _rdos[1]] == ['dos'] and 'tercer lugar: Caro 🆚 Gabo' in _rdos[1][0][1]),
+        ('… y con una réplica, a la que le falta una que se jugó: recortada, no «dos» (la réplica no sobra)',
+         _rrp[0] is None and [m[0] for m in _rrp[1]] == ['recortada']),
         ('… y lo que Dlx elige manda: «veredictos» la carga, «organizador» no pregunta más (también como función)',
          _eldos[0] is not None and _eldos[1] is None and _eldos[2] is not None),
         ('«ronda siguiente» con los nombres anotados: del de tres de #556 pasan BLITZ y Mr Still Ballin, no BLITZ solo',
@@ -7911,6 +8028,48 @@ def _self_check():
          len(sin_sorteos_viejos([hn, {'texto': llena, 'cuando': '2026-09-28T19:00:00+00:00'}])) == 2),
         ('y la mitad de una llave partida, que empieza en otra ronda, no se toca',
          len(sin_sorteos_viejos([hn, {'texto': semis, 'cuando': '2026-09-28T20:00:00+00:00'}])) == 2),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+
+    # 🔒 LO YA CARGADO CON LA DE #VEREDICTOS NO CAMBIA SOLO (20/11/2026, #556 «la palera del edi», FFA, 01/11): el
+    # link guardado en `datos/llaves_t1.json` es el de #votaciones, y la del organizador pagaría otra cosa
+    print('\n  lo ya cargado con la de #veredictos')
+    _vch, _ffa_g = '1487206164864438513', '1468472442925092958'
+    _l556 = {'n': 556, 'nombre': 'la palera del edi', 'sv': 'FFA', 'fecha': '01/11',
+             'links': ['https://discord.com/channels/%s/%s/1566317222245310496' % (_ffa_g, _vch)],
+             'tabla': [['Over', 'Campeón', 4375], ['makmah', 'Subcampeón', 3000], ['geoka', 'Semifinal', 1250]]}
+    _g556 = {'llaves': [{'guild': _ffa_g, 'canal_id': '1487207377601040516', 'msg_id': '1566300000000000000'}]}
+    _desp = lambda f, ll: {'over': 10000, 'makmah': 7500, 'geoka': 5250, 'kravitz': 1250}   # noqa: E731
+    _igual = lambda f, ll: {'over': 4375, 'makmah': 3000, 'geoka': 1250}                     # noqa: E731
+    _tb = lambda **kw: traba_de_veredictos('la palera del edi', 'FFA', '01/11', kw.pop('g', _g556), [],  # noqa: E731
+                                           cargadas=kw.pop('cargadas', [_l556]), canales=kw.pop('canales', {_vch}),
+                                           puntos=kw.pop('puntos', _desp), **kw)
+    _t_si = _tb()
+    casos = [
+        ('#556 (FFA, 01/11): cargada con la de #votaciones y la del organizador pagaría otra cosa: se retiene y se '
+         'pregunta, con los puntos de antes y de después',
+         _t_si[0] and '8.625 pts entre 3 personas' in _t_si[1] and '24.000 pts entre 4 personas' in _t_si[1]),
+        ('… Dlx eligió la del organizador: se carga; eligió la de #veredictos: queda la cargada, sin preguntar otra vez',
+         _tb(elegida='organizador') == (False, '') and _tb(elegida='veredictos') == (True, '')),
+        ('… si el motor paga exactamente lo mismo a cada uno, no hay nada que preguntar; si no lo pudo calcular, se '
+         'retiene igual',
+         _tb(puntos=_igual) == (False, '') and _tb(puntos=lambda f, ll: None)[0]
+         and 'otra cosa' in _tb(puntos=lambda f, ll: None)[1]),
+        ('… y por el LINK guardado, no por la memoria de #veredictos (vence a los 21 días): sin la llave de los jueces '
+         'en la lectura, igual se retiene',
+         traba_de_veredictos('la palera del edi', 'FFA', '01/11', _g556, [], elegida=None, cargadas=[_l556],
+                             canales={_vch}, puntos=_desp)[0]),
+        ('no es de #veredictos si el link es de la llave de este grupo (FDS publica algunas en su #veredictos), si el '
+         'canal no es un #veredictos o si no está cargado',
+         _tb(g={'llaves': [{'guild': _ffa_g, 'canal_id': _vch, 'msg_id': '1566317222245310496'}]}) == (False, '')
+         and _tb(canales={'1'}) == (False, '') and _tb(cargadas=[dict(_l556, fecha='02/11')]) == (False, '')
+         and _canal_de(_l556['links'][0]) == _vch and _canal_de('x') == ''),
+        # ⚠️ y la respuesta de Dlx se busca con la MISMA clave con que se anota la pregunta: el servidor de la primera llave
+        # que cuenta, aunque el grupo empiece con una de un servidor que no (20/11/2026)
+        ('la clave de «Dos llaves» es el servidor de la primera llave que CUENTA, no el de la primera del grupo',
+         ligas_de({'llaves': [{'guild': '123'}, {'guild': _ffa_g}]}) == ['FFA'] and ligas_de({'llaves': []}) == []),
     ]
     for que, ok in casos:
         mal += not ok
@@ -9526,6 +9685,8 @@ def main():
     # ⚖️ la de #veredictos que no reemplazó a la del organizador porque estaba recortada, y la que dice otra cosa y
     # espera a Dlx en ✅ Decidir: ver `llave_de_veredictos_para()`
     ver_recortadas, dos_llaves = [], []
+    # 🔒 y la que ya está cargada con la de #veredictos y esta corrida cambiaría: ver `traba_de_veredictos()`
+    ver_trabadas = []
     links_llaves = {}                   # 'evento|servidor|fecha' -> [links]
     podio_ev = {}                       # 'evento|servidor|fecha' -> {nombre: id}
     ident_ev = {}                       # 'evento|servidor|fecha' -> lo de identidad_de_grupo()
@@ -9681,7 +9842,11 @@ def main():
         # las del organizador: ver `llave_de_veredictos_para()`. El nombre, la fecha y el link siguen siendo del grupo
         # 🔴 Y SÓLO SI TIENE TODAS LAS BATALLAS QUE SE JUGARON (19/11/2026, #556 y #564): la recortada deja la del
         # organizador, y la que además trae otras se pregunta (`dos_llaves`, más abajo) con lo que Dlx haya elegido
-        _sv_g = codigo_servidor((g['llaves'] or [{}])[0].get('guild'))[0]
+        # ⚠️ CON LA MISMA CLAVE CON QUE SE ANOTA LA PREGUNTA (`dos_llaves`, con `ligas[0]`): el servidor de la primera
+        # llave que CUENTA, no el de la primera del grupo. Si el grupo empezaba con una de un servidor que no cuenta, la
+        # respuesta de Dlx no se encontraba nunca y el evento quedaba retenido (20/11/2026)
+        _lg_g = ligas_de(g)
+        _sv_g = _lg_g[0] if _lg_g else codigo_servidor((g['llaves'] or [{}])[0].get('guild'))[0]
         _mot_v = []
         _v = llave_de_veredictos_para(g, motivo=_mot_v, elegida=lambda: DEC.llave_elegida(nom, _sv_g, fec))
         _dos_v = None
@@ -9796,8 +9961,7 @@ def main():
         # ⚠️ Sólo en servidores que CUENTAN: las llaves de los de
         # `solo_identidad` no dan filas por diseño, y sin esto cada una
         # parecería un evento sin campeón.
-        ligas = [codigo_servidor(h.get('guild'))[0] for h in g['llaves']
-                 if codigo_servidor(h.get('guild'))[1] == 'liga']
+        ligas = ligas_de(g)
         # 🔴 LO QUE LA GUÍA NO DEJA SUMAR SE RETIENE ENTERO, antes de
         # preguntar por el campeón: una fase previa sin batallas descarta
         # el evento (Parte 2, §12) y una llave rumbo al Interserver usa
@@ -9899,8 +10063,22 @@ def main():
         # ⚖️ LA DEL ORGANIZADOR Y LA DE #VEREDICTOS DICEN COSAS DISTINTAS (`llave_de_veredictos_para()`): no se carga
         # ninguna hasta que Dlx elija en ✅ Decidir. Cargar una y que después elija la otra pediría un recálculo
         if ligas and _dos_v:
-            dos_llaves.append((nom, ligas[0], fec, _dos_v))
+            # 🔒 y si el evento YA está cargado (con cualquiera de las dos), la pregunta lo dice y no se cierra sola por
+            # tener campeón, que lo tiene desde antes (`pendientes._resuelto_ya()`, 20/11/2026)
+            if cargado_como(nom, ligas[0], fec):
+                ver_trabadas.append((nom, ligas[0], fec, 'ya está cargado, y ' + _dos_v))
+            else:
+                dos_llaves.append((nom, ligas[0], fec, _dos_v))
             continue
+        # 🔒 Y LA QUE YA ESTÁ CARGADA CON LA DE #VEREDICTOS NO CAMBIA SOLA (20/11/2026, #556 y #564): cargar es reemplazar,
+        # así que la recortada —o la memoria de #veredictos vencida— la volvía a pagar con la del organizador sin que Dlx
+        # lo eligiera. Se retiene y se pregunta, con los puntos de antes y de después: ver `traba_de_veredictos()`
+        if ligas and not _v and not any(h.get('vidas') for h in g['llaves']):
+            _tr, _tq = traba_de_veredictos(nom, ligas[0], fec, g, limpias,
+                                           elegida=DEC.llave_elegida(nom, ligas[0], fec))
+            if _tr:
+                ver_trabadas.append((nom, ligas[0], fec, _tq))
+                continue
         # 🔑 LA BATALLA QUE DECIDIÓ DLX EN ✅ DECIDIR entra como una batalla
         # más: el que perdió cobra su ronda y, de a dos, es un duelo. La que
         # sigue sin decidir se pregunta sola, UNA POR BATALLA (ver
@@ -10167,6 +10345,9 @@ def main():
         print('   ⚖️ %s (%s · %s): se queda la del organizador, %s' % (ev, sv_i, fec_i, que))
     for ev, sv_i, fec_i, que in dos_llaves:
         print('   ⚖️ %s (%s · %s): espera en ✅ Decidir, %s' % (ev, sv_i, fec_i, que))
+    for ev, sv_i, fec_i, que in ver_trabadas:
+        print('   🔒 %s (%s · %s): queda como está cargado, %s'
+              % (ev, sv_i, fec_i, que or 'porque Dlx eligió la de #veredictos'))
     for ev, nb in esperan:
         print('   ⏸️ %s: 5 vidas que espera %d batalla(s) en ✅ Decidir' % (ev, nb))
     if decididas:
@@ -10452,6 +10633,11 @@ def main():
     lote += [('Dos llaves', 'llaves de Discord', '%s · %s · %s' % (ev, sv_i, fec_i),
               con_link(que[0].upper() + que[1:] + '. NO se sumó nada.', (ev, sv_i, fec_i)))
              for ev, sv_i, fec_i, que in dos_llaves]
+    # 🔒 y la ya cargada con la de #veredictos, que esta corrida cambiaría (`traba_de_veredictos()`). Con otro ORIGEN:
+    # ésta no se cierra sola porque el evento tenga campeón, que lo tiene desde antes (`pendientes._resuelto_ya()`)
+    lote += [('Dos llaves', ORIGEN_TRABADA, '%s · %s · %s' % (ev, sv_i, fec_i),
+              con_link(que[0].upper() + que[1:] + '. Queda como está hasta que elijas.', (ev, sv_i, fec_i)))
+             for ev, sv_i, fec_i, que in ver_trabadas if que]
     if lote:
         k = P.anotar_varios(lote)
         print('   ✅ %d nueva(s) en `Pendientes` (%d ya estaban)'

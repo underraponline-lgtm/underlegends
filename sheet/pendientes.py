@@ -1271,8 +1271,17 @@ def _resuelto_ya(fila, resolver):
         # ⚖️ LA DEL ORGANIZADOR CONTRA LA DE #VEREDICTOS (19/11/2026): el evento no se carga hasta que Dlx elige
         # (`llaves_a_entrada.llave_de_veredictos_para()`). Si igual se cargó —el organizador o los jueces completaron la
         # suya y las dos ya coinciden—, la pregunta no hace falta: la misma señal que el «Evento dudoso»
-        nombre = detalle.split(' · ')[0].strip()
-        if nombre and nombre != '(sin titulo)' and _tiene_campeon(nombre):
+        # 🔒 SALVO SI EL EVENTO YA ESTABA CARGADO cuando se preguntó (`llaves_a_entrada.ORIGEN_TRABADA`, 20/11/2026: #556
+        # y #564, cargados con la de #veredictos): ése tiene campeón desde antes, y cerrarla así dejaba el evento retenido
+        # para siempre sin preguntarle a nadie. Ésa la cierra Dlx
+        if 'ya cargado' in (fila.get('Origen') or '').lower():
+            return ''
+        # ⚠️ Y CON EL SERVIDOR Y LA FECHA, no sólo el nombre: PRITTY FREE se jugó seis veces, y una «Dos llaves» de la
+        # nueva se cerraba por el campeón de la vieja (20/11/2026)
+        partes = [x.strip() for x in detalle.rsplit(' · ', 2)]
+        nombre = partes[0] if partes else ''
+        if (nombre and nombre != '(sin titulo)' and len(partes) == 3
+                and _tiene_campeon(nombre, sv=partes[1], fecha=partes[2])):
             return 'el evento ya se cargó'
         return ''
     # 🔴 `Alias posible` NO SE CIERRA SOLO, Y LO INTENTE. La regla era
@@ -1356,8 +1365,11 @@ def _en_la_lista():
 _HOJAS = {}
 
 
-def _tiene_campeon(nombre_evento):
-    """`True` si ese evento ya dejó un Campeón en `Resultados`.
+def _tiene_campeon(nombre_evento, sv=None, fecha=None):
+    """`True` si ese evento ya dejó un Campeón en `Resultados`. Con `sv` y `fecha`, sólo el evento de ese servidor y
+    esa fecha: 32 de los 298 eventos de la T1 comparten nombre (PRITTY FREE seis veces), y por el nombre solo una
+    pregunta se cerraba por el campeón de OTRO evento (20/11/2026, «Dos llaves»). Las columnas son las de
+    `procesar_entrada.numeros_por_evento()`: número, nombre, servidor, fecha.
 
     ⚠️ CRUZA POR EL NUMERO Y NO POR EL NOMBRE. `Resultados` guarda el
     número de evento y `Eventos Procesados` la pareja número↔nombre; el
@@ -1387,7 +1399,8 @@ def _tiene_campeon(nombre_evento):
         nums = set()
         for f in _HOJAS['ep']:
             f = list(f) + [''] * 3
-            if norm_simple(f[1]) == objetivo and str(f[0]).strip().isdigit():
+            if (norm_simple(f[1]) == objetivo and str(f[0]).strip().isdigit()
+                    and (sv is None or str(f[2]).strip() == sv) and (fecha is None or str(f[3]).strip() == fecha)):
                 nums.add(str(f[0]).strip())
         if not nums:
             return False
@@ -1862,15 +1875,34 @@ def _self_check():
     _ESC.clear()
     # ⚖️ «Dos llaves» (19/11/2026): se cierra sola sólo si el evento igual se cargó —las dos llaves pasaron a coincidir—
     _tc = globals()['_tiene_campeon']
-    globals()['_tiene_campeon'] = lambda n: n == 'DOS'
+    globals()['_tiene_campeon'] = lambda n, sv=None, fecha=None: n == 'DOS'
     try:
         _dl = {'Tipo': 'Dos llaves', 'Estado': '', 'Origen': 'llaves de Discord'}
         ok(_resuelto_ya(dict(_dl, Detalle='DOS · URBF · 03/11'), r) == 'el evento ya se cargó'
            and _resuelto_ya(dict(_dl, Detalle='OTRA · URBF · 03/11'), r) == ''
            and _resuelto_ya(dict(_dl, Detalle='(sin titulo) · URBF · 03/11'), r) == '',
            'dos llaves: la pregunta se cierra sola sólo si el evento ya se cargó (y nunca la de una llave sin título)')
+        # 🔒 y la de un evento que YA estaba cargado cuando se preguntó (#556 y #564, 20/11/2026) no se cierra sola
+        ok(_resuelto_ya(dict(_dl, Origen='llaves de Discord · ya cargado con #veredictos',
+                             Detalle='DOS · URBF · 03/11'), r) == '',
+           'dos llaves: la de un evento que ya estaba cargado (con la de #veredictos) no se cierra por tener campeón')
     finally:
         globals()['_tiene_campeon'] = _tc
+    # ⚠️ y por nombre, servidor Y fecha (20/11/2026): PRITTY FREE se jugó seis veces en FFA. Con `Eventos Procesados` y
+    # `Resultados` de mentira, la del 05/10 tiene campeón y la del 12/10 todavía no
+    _hj = dict(_HOJAS)
+    try:
+        _HOJAS.clear()
+        _HOJAS.update({'ep': [['402', 'PRITTY FREE', 'FFA', '05/10'], ['610', 'PRITTY FREE', 'FFA', '12/10']],
+                       'res': [['402', '', '', '', '', 'Ana', 'Campeón', '']]})
+        _dl = {'Tipo': 'Dos llaves', 'Estado': '', 'Origen': 'llaves de Discord'}
+        ok(_resuelto_ya(dict(_dl, Detalle='PRITTY FREE · FFA · 05/10'), r) == 'el evento ya se cargó'
+           and _resuelto_ya(dict(_dl, Detalle='PRITTY FREE · FFA · 12/10'), r) == ''
+           and _resuelto_ya(dict(_dl, Detalle='PRITTY FREE · DDF · 05/10'), r) == '',
+           'dos llaves: dos eventos con el mismo nombre y otra fecha (PRITTY FREE): se cierra sólo la que tiene campeón')
+    finally:
+        _HOJAS.clear()
+        _HOJAS.update(_hj)
     try:
         import decidir as _DC
         ok(set(_DC.GRUPO) == set(TIPOS), 'los tipos son los mismos que pregunta ✅ Decidir')

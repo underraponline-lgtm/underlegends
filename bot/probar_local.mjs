@@ -4839,5 +4839,41 @@ console.log('\n🧱 LA FORMA DE CADA RESPUESTA\n');
   ok('y los avisos (errores, el freno) son un recuadro chico, efímero, sin color ni franja', errores.length > 40, String(errores.length));
 }
 
+console.log('\nLA LLAVE EN VIVO CON #VEREDICTOS: LO QUE SE JUGÓ Y LOS JUECES NO ANOTARON SE QUEDA\n');
+
+// ⚖️ `conVeredictos()` (paginas/datos.js, 20/11/2026). Tiraba toda batalla de la llave que quedaba sin pareja en una ronda
+// ya pasada, y #556 «la palera del edi» (FFA, 01/11) se dibujaba sin el octavo de seis, que se jugó y #votaciones no
+// anotó. Ahora es la regla del ciclo (`llaves_a_entrada._cobertura()`): se va si nadie de esa batalla aparece esa noche,
+// o si es un 1 contra 1 y aparece uno solo (no se presentó); si no, se queda. La función, sacada del archivo como está
+{
+  const { readFileSync } = await import('node:fs');
+  const vm = await import('node:vm');
+  const src = readFileSync(new URL('paginas/datos.js', import.meta.url), 'utf8');
+  const i = src.indexOf('function conVeredictos(L, lvs) {');
+  const j = src.indexOf('\n/* ── de app.js: los perfiles', i);
+  const ctx = {
+    LlaveVivo: { norm: (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, ''), enlazar: () => {} },
+    quienVivo: () => () => [],
+  };
+  vm.createContext(ctx);
+  vm.runInContext(src.slice(i, j) + '\nthis.conVeredictos = conVeredictos;', ctx);
+  const L = { sv: 'FFA', pub: 1000, ed: 2000, rondas: [
+    { r: 'Octavos', b: [[['praiseriza', 'Millonari-O', 'Calíz', 'snow'], 'snow', '', []],
+      [['lrs', 'lisen', 'makmah', 'Monet', 'Kravitz', 'geoka'], '', '', []],
+      [['Lizen', 'BLITZ', 'mr still ballin'], '', '', []], [['okam', 'nc'], '', '', []],
+      [['nadie1', 'nadie2'], '', '', []], [['solo', 'izaya'], '', '', []]] },
+    { r: 'Cuartos', b: [[['makmah', 'snow'], '', '', []]] }] };
+  const V = [{ sv: 'FFA', pub: 1500, batallas: [
+    ['OCTAVOS', ['PRAISERIZA', 'MILLONARIO', 'CALIZ', 'SNOW'], 'SNOW'], ['OCTAVOS', ['LIZEN', 'BLITZ', 'MR STILL BALLIN'], 'BLITZ'],
+    ['OCTAVOS', ['okam', 'nc'], 'nc'], ['CUARTOS', ['makmah', 'SNOW'], 'makmah'], ['CUARTOS', ['BLITZ', 'nc'], 'BLITZ'],
+    ['CUARTOS', ['geoka', 'solo'], 'geoka'], ['SEMIFINALES', ['makmah', 'geoka'], 'makmah']] }];
+  const puso = ctx.conVeredictos(L, V);
+  const oct = L.rondas.filter((R) => R.r === 'Octavos')[0].b.map((b) => b[0].join(' 🆚 '));
+  ok('#556: el octavo de seis que se jugó y #votaciones no anotó se queda en la llave',
+     puso && oct.some((x) => x.includes('Kravitz')), JSON.stringify(oct));
+  ok('… y se van el octavo en el que no aparece nadie esa noche y el 1 contra 1 con uno solo (no se presentó)',
+     !oct.some((x) => x.includes('nadie1')) && !oct.some((x) => x.includes('izaya')), JSON.stringify(oct));
+}
+
 console.log(mal ? `\n${mal} fallo(s)\n` : '\nTodo bien: la firma es lo único que hay que probar contra Discord.\n');
 process.exit(mal ? 1 : 0);

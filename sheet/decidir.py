@@ -4383,10 +4383,21 @@ def _pregunta(p):
                                                      else []) + ['No cuenta', 'La completo en Discord'])
     if t == 'Dos llaves':
         # ⚖️ la del organizador y la de #veredictos no coinciden (`llaves_a_entrada.llave_de_veredictos_para()`)
-        mot = re.sub(r'\.?\s*NO se sumó nada\.?\s*$', '', match or '').strip()
+        mot = re.sub(r'\.?\s*(?:NO se sumó nada|Queda como está hasta que elijas)\.?\s*$', '', match or '').strip()
+        # ⚠️ lo que la comparación de las dos no distingue (20/11/2026): quien no se presentó a un 1 contra 1 de la
+        # primera ronda y una batalla que #veredictos anota en otra ronda (un 3.er puesto). Se dice, para que lo mire
+        ojo = (' Ojo: si en la primera ronda alguien no se presentó, las dos lo pueden contar distinto, y una batalla '
+               'que #veredictos anota en otra ronda (un 3.er puesto) cuenta como distinta.')
+        # 🔒 la que YA ESTÁ CARGADA con la de #veredictos (`llaves_a_entrada.traba_de_veredictos()`, #556 y #564):
+        # no se sumó nada nuevo, y lo cargado sigue como está
+        if 'ya cargado' in str(p.get('origen') or '').lower():
+            return ('Este evento ya está cargado con la llave de #veredictos (la que escriben los jueces mientras se '
+                    'juega), y la del organizador dice otra cosa%s. Sigue cargado como está hasta que elijas cuál vale. '
+                    '¿Cuál vale?%s' % (': %s' % (mot[0].lower() + mot[1:]) if mot else '', ojo),
+                    '—', [LLAVE_ORG, LLAVE_VER, 'No cuenta', 'Dejar para después'])
         return ('Este evento tiene dos llaves que no coinciden, la del organizador y la de #veredictos (la que '
-                'escriben los jueces mientras se juega)%s. No sumó nada hasta que elijas cuál vale. ¿Cuál vale?'
-                % (': %s' % (mot[0].lower() + mot[1:]) if mot else ''),
+                'escriben los jueces mientras se juega)%s. No sumó nada hasta que elijas cuál vale. ¿Cuál vale?%s'
+                % (': %s' % (mot[0].lower() + mot[1:]) if mot else '', ojo),
                 '—', [LLAVE_ORG, LLAVE_VER, 'No cuenta', 'Dejar para después'])
     if t == 'Evento dudoso' and 'llaves' in p['origen'].lower():
         mot = re.sub(r'\.?\s*NO se sumó nada\.?\s*$', '', match).strip()
@@ -7015,6 +7026,16 @@ def _self_check():
        and llave_elegida('OTRA', 'FFA', '01/11', _el) is None and llave_elegida('DOS', 'URBF', '04/11', _el) is None,
        'dos llaves que no coinciden: se elige la del organizador o la de #veredictos (o no cuenta), y el lector la '
        'encuentra por evento, servidor y fecha')
+    # 🔒 y la de un evento YA cargado con la de #veredictos (#556, FFA, 01/11; 20/11/2026): no dice «no sumó nada»
+    _qc = dict(_ql, detalle='la palera del edi · FFA · 01/11', origen='llaves de Discord · ya cargado con #veredictos',
+               match='Ya está cargado con la de #veredictos (#556: 19.500 pts entre 13 personas), y con la del '
+                     'organizador sería 48.000 pts entre 17 personas. Queda como está hasta que elijas.')
+    _pc = _pregunta(_qc)
+    ok(_pc[2][:3] == [LLAVE_ORG, LLAVE_VER, 'No cuenta'] and 'ya está cargado' in _pc[0]
+       and '19.500' in _pc[0] and '48.000' in _pc[0] and 'No sumó nada' not in _pc[0] and 'Queda como está' not in _pc[0]
+       and '3.er puesto' in _pc[0] and interpretar(_qc, LLAVE_ORG) == ('llave', 'organizador'),
+       'dos llaves de un evento ya cargado con la de #veredictos (#556): dice que sigue cargado, con los puntos de antes '
+       'y de después, y no que no sumó nada')
     # 🔤 el tipeo obvio (`tipeo_de()`)
     _pt = [{'raw': 'Enkill', 'pais': 'Argentina'}, {'raw': 'Hassan', 'pais': 'Argentina'},
            {'raw': 'HadaH', 'pais': 'México'}, {'raw': 'Olaf', 'pais': 'México'},

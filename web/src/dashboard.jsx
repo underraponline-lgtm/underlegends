@@ -4015,6 +4015,9 @@ const QUE_ES = {
   'Evento duplicado': 'El mismo evento quedó cargado dos veces. Si es el mismo, se saca el repetido.',
   'Llave sin resolver': 'El bot no pudo leer esta llave.',
   'Liga terminada': 'Una liga de los servidores lleva tres semanas sin batallas. Si terminó, elige quién la ganó: entra al Salón de campeones con su insignia.',
+  // ⚖️ (20/11/2026) la del organizador contra la de #veredictos: `llaves_a_entrada.llave_de_veredictos_para()` y, si ya
+  // estaba cargado, `traba_de_veredictos()` (#556 y #564)
+  'Dos llaves': 'Este evento tiene dos llaves que dicen cosas distintas: la del organizador y la de #veredictos, la que escriben los jueces mientras se juega. Elige cuál vale; hasta entonces no cambia nada.',
 };
 const HACE = [
   [/^No cuenta$/, 'la llave no suma nada, para nadie.'],
@@ -4038,6 +4041,8 @@ const HACE = [
   [/^(Ya está resuelto|Ya lo revisé)$/, 'sólo cierra la pregunta.'],
   [/^Sí, es el mismo/, 'se saca el repetido y queda uno solo.'],
   [/^No, son eventos distintos$/, 'quedan los dos.'],
+  [/^Vale la del organizador$/, 'se carga la llave del organizador, y cobran todos los que están en ella.'],
+  [/^Vale la de #veredictos$/, 'se carga la de los jueces, y lo que el organizador tiene de más no cobra.'],
 ];
 const haceQue = (o) => (HACE.find(([re]) => re.test(o)) || [0, ''])[1];
 
