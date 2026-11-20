@@ -582,8 +582,12 @@ def con_mas(texto):
     cuenta de Geoka se anotó como «0223» unas 20 veces, pero quién es quién lo contesta Dlx (✅ Decidir, «¿"0223" es
     Geoka?»): hasta entonces «0223 🇧🇧» sigue cobrando aparte. Con el «y» fuera, «Jahno 🇧🇧» es melomaniaco, que ya
     cobra la semi, así que el «nadie siguió» de cuartos no le paga dos veces (`motor`: sólo cobra quien no tiene puesto).
+    👯 Y LA «X» ENTRE DOS NOMBRES CON BANDERA, ANTES (DUO STYLE, DDS, 06/11/2026). La dupla se anotó «LSD 🇵🇪 X Jeixder
+    🇵🇪» (27/10) y «Ozu 🇺🇾 x Havo 🇺🇾»: el «+» caía detrás de la primera bandera y la «X» quedaba pegada al segundo, así
+    que el candidato era «LSD 🇵🇪 + X Jeixder 🇵🇪» y la llave, canonizada contra él, cargaba a alguien llamado «X Jeixder».
+    Con una bandera por nombre, como mínimo (`escuchar._equipo_con_x()`): una «x» suelta puede ser parte de un nombre.
     """
-    return _BANDERA_ENTRE.sub(r'\1 + ', str(texto or ''))
+    return _BANDERA_ENTRE.sub(r'\1 + ', E._equipo_con_x(str(texto or '')))
 
 
 #: una mención en una inscripción, también la de un rol: la misma de `inscripciones._aka()`
@@ -6268,9 +6272,47 @@ def otro_evento(g, h):
     return False
 
 
+#: 🖼️ cuánto de la gente de una imagen vieja tiene que estar en la nueva para ser la misma llave (`sin_imagenes_viejas()`)
+IMAGEN_DENTRO = 0.8
+
+
+def sin_imagenes_viejas(g):
+    """El grupo `g` sin las imágenes que la más nueva ya trae: la misma llave, más vieja.
+
+    🖼️ DUO STYLE (DDS, 06/11/2026) SE PUBLICÓ EN CINCO IMÁGENES, una por ronda jugada: una imagen no se edita, así que
+    cada avance es un mensaje nuevo, y la IA lee cada una un poco distinto. Las tres que son llave, leídas como duplas
+    (`escuchar.duplas_de_imagen()`), caen en el mismo grupo, y las dos viejas sólo agregaban lo que la IA leyó mal:
+    «REPLUSAN», «RAUBLES», «BLACK DMON» y «BLACKDMAN» —gente que no existe— en el plantel, que daba 36 participantes
+    donde hubo 32; y la de las 9:18 PM, con las semis
+    copiadas tres veces, 19 batallas sin ganador para ✅ Decidir. `sin_sorteos_viejos()` las tiraba de casualidad, como
+    sorteos rehechos, porque la de las 8:44 PM comparte 6 de sus 8 octavos con la última (el corte es 80 %). Probado
+    con «RAIBLES» bien leído en esa imagen: se quedaba, y entraban un octavo de más («SADIK + SOL 🆚 BLACK DMON +
+    CARLOS») y 36 participantes.
+    La más nueva manda, como en `sin_sorteos_viejos()`, y una vieja se va si su gente está en la nueva (`IMAGEN_DENTRO`)
+    y no trae más rondas. ⚠️ Sólo imágenes: las de texto no se repiten, se editan. Y la mitad de una llave publicada en
+    otra imagen no se va: su gente no está en la otra mitad. El plantel del grupo se vuelve a contar sin ellas."""
+    imgs = sorted([h for h in g['llaves'] if h.get('imagen')], key=lambda h: str(h.get('cuando') or ''), reverse=True)
+    if len(imgs) < 2:
+        return g
+    n0 = imgs[0]
+    p0 = plantel(n0.get('texto') or '', ids_de(n0))
+    r0 = {E.ALIAS.get(r, r) for r, bs in E.rondas_de(n0.get('texto') or '') if bs}
+    fuera = set()
+    for h in imgs[1:]:
+        p = plantel(h.get('texto') or '', ids_de(h))
+        r = {E.ALIAS.get(x, x) for x, bs in E.rondas_de(h.get('texto') or '') if bs}
+        if p and len(p & p0) >= IMAGEN_DENTRO * len(p) and len(r) <= len(r0):
+            h['_imagen_vieja'] = True
+            fuera.add(id(h))
+    if fuera:
+        g['llaves'] = [h for h in g['llaves'] if id(h) not in fuera]
+        g['plantel'] = set().union(*(plantel(h.get('texto') or '', ids_de(h)) for h in g['llaves']))
+    return g
+
+
 def agrupar(hallazgos):
     """Junta las llaves que son el MISMO evento, por plantel (y no dos eventos jugados en días distintos con la misma
-    gente: `otro_evento()`)."""
+    gente: `otro_evento()`). De una llave en imágenes queda la más nueva: `sin_imagenes_viejas()`."""
     grupos = []
     for h in hallazgos:
         p = plantel(h['texto'], ids_de(h))
@@ -6287,7 +6329,7 @@ def agrupar(hallazgos):
                 break
         else:
             grupos.append({'plantel': p, 'llaves': [h]})
-    return grupos
+    return [sin_imagenes_viejas(g) for g in grupos]
 
 
 def _self_check():
@@ -7476,6 +7518,50 @@ def _self_check():
          len(sin_sorteos_viejos([hn, {'texto': llena, 'cuando': '2026-09-28T19:00:00+00:00'}])) == 2),
         ('y la mitad de una llave partida, que empieza en otra ronda, no se toca',
          len(sin_sorteos_viejos([hn, {'texto': semis, 'cuando': '2026-09-28T20:00:00+00:00'}])) == 2),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+
+    # 👯 DUO STYLE (DDS, 06/11/2026): la llave en imágenes, leída como duplas (`escuchar.duplas_de_imagen()`), con lo que
+    # la IA devolvió de verdad de sus tres imágenes que son llave. Ver `sin_imagenes_viejas()` y `con_mas()`
+    print('\n  DUO STYLE: una llave de duplas en cinco imágenes')
+    _dds, _bom = '1443770831598649528', E.pares_con_x(E.DUO_STYLE_AFICHES)
+    _ms_id = lambda m: datetime.datetime.fromtimestamp(((int(m) >> 22) + 1420070400000) / 1000.0,   # noqa: E731
+                                                       datetime.timezone.utc).isoformat()
+    _imgs = [{'texto': E.duplas_de_imagen(E.traducir(E.plano(E.juntar_rondas(E.sin_vacios(t)))), _bom),
+              'guild': _dds, 'servidor': 'DDS', 'msg_id': m, 'cuando': _ms_id(m), 'fecha': '06/11', 'imagen': True}
+             for m, t in sorted(E.DUO_STYLE_IA.items(), reverse=True)]
+    _gd = agrupar([dict(h) for h in _imgs])
+    _ul = (_gd[0]['llaves'] if len(_gd) == 1 else [{}])[0]
+    _fd, _dd, _sd = filas_de(dict(_ul), nombre='DUO STYLE', fecha='06/11', gente_grupo=_gd[0]['plantel']) \
+        if _ul.get('texto') else ([], [], {})
+    _con = dict(_ul, texto=(_ul.get('texto') or '') + '\nCAMPEÓN: CHASE + MCO')
+    _fc = filas_de(_con, nombre='DUO STYLE', fecha='06/11', gente_grupo=_gd[0]['plantel'])[0] if _ul.get('texto') else []
+    _miembros = [q.strip() for f in _fd for x in (f['ladoA'], f['ladoB']) for q in re.split(r'[+,]', x)]
+    casos = [
+        ('las tres imágenes que son llave son UN evento, con la más nueva (10:45 PM)',
+         len(_gd) == 1 and len(_gd[0]['llaves']) == 1 and _ul.get('msg_id') == '1568471424459345951'),
+        ('… y el plantel son las 32 personas de las 16 duplas, sin «REPLUSAN», «RAUBLES» ni «BLACK DMON»',
+         len(_gd[0]['plantel']) == 32 and not {'replusan', 'raubles', 'blackdmon', 'blackdman'} & _gd[0]['plantel']),
+        ('14 batallas con su ganador (8 octavos, 4 cuartos, 2 semis) y la final, sin campeón escrito, a preguntar',
+         len(_fd) == 14 and [d[1] for d in _dd] == ['FINAL'] and all(f['ganador'] == f['ladoA'] for f in _fd)),
+        ('… con el campeón, 15: CHASE + MCO ganan la final',
+         len(_fc) == 15 and any(f['ronda'] == 'final' and E.norm(f['ganador']) in ('chasemco', 'mcochase') for f in _fc)),
+        ('nadie se llama «X Jeixder»: la inscripción «LSD 🇵🇪 X Jeixder 🇵🇪» es una dupla',
+         _miembros and not any(re.match(r'(?i)x\s', q) for q in _miembros)
+         and con_mas('LSD 🇵🇪 X Jeixder 🇵🇪') == 'LSD 🇵🇪 + Jeixder 🇵🇪'
+         and con_mas('Ozu 🇺🇾 x Havo 🇺🇾') == 'Ozu 🇺🇾 + Havo 🇺🇾'
+         and con_mas('27 🇺🇸 Piyi 🇲🇽') == '27 🇺🇸 + Piyi 🇲🇽' and con_mas('Rex x Ana') == 'Rex x Ana'),
+        # la mitad de una llave publicada en otra imagen no es una imagen vieja: su gente no está en la otra mitad
+        ('dos mitades de una llave en dos imágenes se quedan las dos',
+         len(sin_imagenes_viejas({'plantel': set(), 'llaves': [
+             dict(_imgs[0], texto='OCTAVOS\nANA + BETO 🆚 CARO + DANI\nEZE + FER 🆚 GALA + HUGO\nCUARTOS\n'
+                                  'ANA + BETO 🆚 EZE + FER'),
+             dict(_imgs[1], texto='OCTAVOS\nIVO + JUAN 🆚 KIKE + LUZ\nMAX + NOE 🆚 OLGA + PIA\nCUARTOS\n'
+                                  'IVO + JUAN 🆚 MAX + NOE')]})['llaves']) == 2),
+        ('y una llave de texto nunca se va por esto: se edita, no se repite',
+         len(sin_imagenes_viejas({'plantel': set(), 'llaves': [dict(h, imagen=False) for h in _imgs]})['llaves']) == 3),
     ]
     for que, ok in casos:
         mal += not ok

@@ -4539,7 +4539,8 @@ def barrer(s, por_canal=25, solo=None, guilds=None, hondo=(), extra=None):
 # ⚠️ Una por adjunto (`datos/ocr_llaves.json`): la llave que se edita cambiando la imagen se vuelve a leer.
 OCR_LLAVES = os.path.join(BASE, 'datos', 'ocr_llaves.json')
 OCR_LLAVES_TOPE = 4
-_OCR = {'mem': None, 'cuenta': [0]}
+#: 👯 `afiches`: los ya leídos de `datos/ocr_anuncios.json`, para las duplas con «X» (`duplas_de_afiches()`)
+_OCR = {'mem': None, 'cuenta': [0], 'afiches': None}
 
 
 def canal_de_llaves(nombre):
@@ -4620,7 +4621,10 @@ def llave_de_imagen(m, canal, cid=''):
     a = A.imagen_de(m) or {}
     t = A.texto_de_imagen(m, _OCR['mem'], _OCR['cuenta'], tipo='llave', tope=OCR_LLAVES_TOPE,
                           clave='%s:%s' % (m.get('id'), a.get('id') or ''))
-    return traducir(plano(juntar_rondas(sin_vacios(t)))) if t else ''
+    if not t:
+        return ''
+    # 👯 y las duplas que la IA copió como cruces, con las «X» de los afiches de esos días: ver `duplas_de_imagen()`
+    return duplas_de_imagen(traducir(plano(juntar_rondas(sin_vacios(t)))), duplas_de_afiches(A, m.get('id')))
 
 
 def sin_vacios(t):
@@ -4638,6 +4642,257 @@ def sin_vacios(t):
         return m.group(1) if m else None
     ult = {num(l): i for i, l in enumerate(ls) if num(l)}
     return '\n'.join(l for i, l in enumerate(ls) if not num(l) or ult[num(l)] == i)
+
+
+# ── las duplas que la IA copió como cruces ─────────────────────────────
+# 👯 DUO STYLE (DDS, 06/11/2026): 32 personas en 16 duplas, la llave en cinco imágenes, y no entró a ningún lado. El
+# afiche escribe cada dupla en su casillero —«MARK X SEÑOR G»—, y como el pedido de la IA dice «copia cada cruce A vs
+# B», la IA copió cada DUPLA como un cruce: «MARK vs SEÑOR G». Leída así, en cada «batalla» pasaban los dos, nadie
+# ganaba nada y la llave daba cero filas. El pedido ya escribe «A + B vs C + D» (`OCR_PEDIDO_LLAVE` de `avisos.js`);
+# esto es para cuando la IA no le hace caso, y para las imágenes ya leídas con el pedido de antes.
+#
+# ⚠️ CON DOS PRUEBAS, NO CON UNA (como `decidir.dos_nombres()`):
+#   1. que pasen las dos en los cruces que tienen ronda siguiente —el mismo «A vs B» otra vez—, en dos o más, y cada una
+#      saliendo de un cruce distinto de la ronda de antes: en una llave de 1 contra 1 la ronda siguiente es «el que ganó
+#      acá contra el que ganó allá», nunca el mismo cruce;
+#   2. y que un afiche de esos días escriba con «X» la mitad o más de las duplas de la primera ronda
+#      (`datos/ocr_anuncios.json`: los BOMBOS de DUO STYLE traen las 16).
+# Si una sola cosa no calza —un cruce que no estaba en la ronda de antes, dos que salen del mismo, un tercer puesto que
+# no son las que perdieron las semis—, la llave queda como vino: la imagen de las 9:18 PM, con las semis copiadas tres
+# veces, queda así.
+#
+# Medido sobre las cinco imágenes guardadas en `datos/ocr_llaves.json`: tres son llaves (la de las 6:58 PM es la
+# plantilla con «1 vs 2» y la de las 7:42 PM tiene sólo los octavos). Con el código de antes, dos eventos «DUO STYLE»,
+# 0 filas y 51 dudas; ahora la de las 8:44 PM y la de las 10:45 PM se leen como duplas, y queda un evento con la más
+# nueva (`llaves_a_entrada.sin_imagenes_viejas()`): 16 duplas, 14 batallas con ganador y la final LSD + JEIXDER 🆚
+# CHASE + MCO, que la imagen no dice quién ganó.
+#: de cuántos días antes de la llave se miran los afiches (el sorteo de DUO STYLE salió un día antes; las primeras
+#: «DUPLA CONFIRMADA», tres)
+DUPLAS_DIAS = 10
+#: un cruce de la copia de la IA: «A vs B», con el «3:» de adelante si numeró los cruces
+_CRUCE_IA = re.compile(r'^\s*(?:\d{1,2}\s*[:.)]\s+)?(.+?)\s*(?:🆚|\bvs\.?)\s*(.+?)\s*$', re.I)
+
+
+def pares_con_x(textos):
+    """Los pares «A X B» de unos afiches: `[(a, b)]`. La «X» sola en su renglón une el de arriba con el de abajo
+    («OZu» / «X» / «HAVO», DUO STYLE). «8 X 8 - 3 ENTRADAS» no es una dupla: un lado sin letras no es nadie."""
+    out = []
+    for t in textos:
+        ls = [l.strip() for l in str(t or '').splitlines() if l.strip()]
+        juntos, i = [], 0
+        while i < len(ls):
+            if ls[i].upper() == 'X' and juntos and i + 1 < len(ls):
+                juntos[-1] += ' X ' + ls[i + 1]
+                i += 2
+                continue
+            juntos.append(ls[i])
+            i += 1
+        for l in juntos:
+            p = [x.strip() for x in _X_EQUIPO.split(l)]
+            if len(p) == 2 and all(re.search(r'[^\W\d_]', x) and len(x) <= 30 for x in p):
+                out.append((p[0], p[1]))
+    return out
+
+
+def duplas_de_afiches(A, mid, dias=DUPLAS_DIAS):
+    """Los pares «A X B» de los afiches ya leídos (`datos/ocr_anuncios.json`) publicados entre `dias` antes de la llave
+    `mid` y uno después. De cualquier servidor: la memoria no guarda de cuál, y una dupla de otro no puede calzar con
+    TODOS los cruces de esta llave."""
+    try:
+        t = _ms(mid)
+    except (TypeError, ValueError):
+        return []
+    if _OCR.get('afiches') is None:
+        try:
+            _OCR['afiches'] = A._ocr_memoria(A.OCR)
+        except Exception:                                # noqa: BLE001
+            _OCR['afiches'] = {'msgs': {}}
+    textos = []
+    for k, v in (_OCR['afiches'].get('msgs') or {}).items():
+        try:
+            tk = _ms(str(k).split(':')[0])
+        except ValueError:
+            continue
+        if t - dias * 86400000 <= tk <= t + 86400000:
+            textos.append((v or {}).get('texto') or '')
+    return pares_con_x(textos)
+
+
+def _cruce_ia(s):
+    """`(a, b)` si el renglón es un cruce de DOS nombres sueltos, o `None`. Un lado con `+`, `&`, `,` o `/` ya es un
+    equipo: la IA hizo caso y no hay nada que juntar."""
+    m = _CRUCE_IA.match(s)
+    if not m or len(SEP.split(s)) != 2:
+        return None
+    a, b = m.group(1).strip(), m.group(2).strip()
+    if not norm(a) or not norm(b) or re.search(r'[+&,/]', a + b):
+        return None
+    return a, b
+
+
+def _podio_con_nombre(s):
+    """¿Es `s` un renglón del podio con alguien escrito («CAMPEÓN: CHASE X MCO»)? «3ER PUESTO» solo es una ronda."""
+    for rx in (CAMPEON, SUBCAMPEON, TERCERO):
+        m = rx.search(s)
+        if m and re.search(r'[^\W_]', m.group(1)):
+            return m
+    return None
+
+
+def _duplas_ia(texto, pares=()):
+    """`(texto con las duplas, por qué)` o `(None, por qué no)`. Ver arriba y `duplas_de_imagen()`."""
+    antes, resto, rondas, orden, actual = [], [], {}, [], None
+    for l in str(texto or '').split('\n'):
+        s = l.strip()
+        if not s:
+            continue
+        if _podio_con_nombre(s):
+            resto.append(s)
+            continue
+        c = _cruce_ia(s)
+        if c:
+            if actual is None:
+                return None, 'un cruce antes de la primera ronda'
+            rondas[actual].append(c)
+            continue
+        if nombres_de_linea(s):
+            return None, 'un renglón que no es «A vs B»: %s' % s[:40]
+        m = RONDA.search(s)
+        if m:
+            r = re.sub(r'\s+', ' ', m.group(1).upper())
+            r = ALIAS.get(r, r)
+            if r not in ESCALERA and r != 'TERCER LUGAR':
+                return None, 'una ronda que no es de eliminación directa: %s' % r
+            actual = r
+            if r not in rondas:
+                rondas[r] = []
+                orden.append(r)
+            continue
+        (antes if actual is None else resto).append(s)
+    escalera = [r for r in ESCALERA if rondas.get(r)]
+    if not escalera:
+        return None, 'sin cruces'
+    i0 = ESCALERA.index(escalera[0])
+    if escalera != list(ESCALERA[i0:i0 + len(escalera)]):
+        return None, 'falta una ronda en el medio'
+
+    def k(c):
+        return frozenset((norm(c[0]), norm(c[1])))
+    for cs in rondas.values():
+        if any(len(k(c)) < 2 for c in cs) or len({k(c) for c in cs}) < len(cs):
+            return None, 'un cruce repetido, o con la misma persona de los dos lados'
+    if len(rondas[escalera[0]]) % 2:
+        return None, 'en la primera ronda queda una dupla sin rival'
+    # el lugar de cada dupla en su ronda: en la primera, el orden en que vienen; después, el del cruce que ganó
+    lugar = {escalera[0]: list(range(len(rondas[escalera[0]])))}
+    pasan = 0
+    for a, b in zip(escalera, escalera[1:]):
+        pos = {k(c): i for i, c in enumerate(rondas[a])}
+        ls = []
+        for c in rondas[b]:
+            if k(c) not in pos:
+                return None, 'en %s hay un cruce que no estaba en %s' % (b.lower(), a.lower())
+            ls.append(lugar[a][pos[k(c)]] // 2)
+        if len(set(ls)) < len(ls):
+            return None, 'dos de %s salen del mismo cruce de %s' % (b.lower(), a.lower())
+        lugar[b] = ls
+        pasan += len(ls)
+    if len(rondas.get('FINAL') or ()) > 2:
+        return None, 'una final de más de dos'
+    ter = rondas.get('TERCER LUGAR') or []
+    if ter:
+        sem = {k(c) for c in rondas.get('SEMIFINALES') or ()}
+        fin = {k(c) for c in rondas.get('FINAL') or ()}
+        if len(ter) > 2 or any(k(c) not in sem or k(c) in fin for c in ter):
+            return None, 'el tercer puesto no son las dos que perdieron las semis'
+
+    def con_x(c):
+        return any(_mismos_integrantes('%s + %s' % c, '%s + %s' % p, corte=0.8) for p in pares)
+    primera = rondas[escalera[0]]
+    n_x = sum(1 for c in primera if con_x(c))
+    if pasan < 2 or 2 * n_x < len(primera):
+        return None, 'sin las dos pruebas: pasan las dos en %d cruce(s), %d de %d con «X» en un afiche' % (
+            pasan, n_x, len(primera))
+    por = 'pasan las dos en %d cruce(s), y %d de %d duplas están escritas con «X» en un afiche' % (
+        pasan, n_x, len(primera))
+    # cada dupla, como la escribió la primera ronda en que aparece: la IA la copia distinto de una ronda a otra
+    # («SEÑOR G» y «SEÑORG») y el lector no tiene por qué adivinar que son la misma
+    nombre = {}
+    for r in orden:
+        for c in rondas[r]:
+            nombre.setdefault(k(c), '%s + %s' % c)
+    out = list(antes)
+    for r in orden:
+        # ⚠️ la ronda que todavía no se jugó queda con su título, como vino: con la primera ronda sola, son los títulos
+        # de las que faltan los que hacen que la imagen siga siendo una llave (`es_llave()`)
+        out.append(r)
+        cs = rondas[r]
+        if not cs:
+            continue
+        if r == 'TERCER LUGAR':
+            bats = [tuple(cs)] if len(cs) == 2 else []
+        else:
+            en = dict(zip(lugar[r], cs))
+            # la que todavía espera rival no es un cruce: es el «A vs ?» que `sin_vacios()` ya saca
+            bats = [(en[j], en[j + 1]) for j in range(0, max(en) + 1, 2) if j in en and j + 1 in en]
+        out += ['%s 🆚 %s' % (nombre[k(x)], nombre[k(y)]) for x, y in bats]
+    for s in resto:
+        m = _podio_con_nombre(s)
+        if m:
+            q = [x for x in re.split(r'\s+(?:[xX]|vs\.?|y|Y)\s+|\s*[+&]\s*', m.group(1).strip()) if norm(x)]
+            kk = frozenset(norm(x) for x in q)
+            out.append(s[:m.start(1)] + nombre[kk] if len(q) == 2 and kk in nombre else s)
+        elif not re.search(r'CAMPE[OÓ]N', s, re.I):
+            # «No hay información sobre el ganador, por lo que no se puede escribir el renglón de CAMPEÓN.» (la IA, en
+            # la segunda imagen de DUO STYLE) no es un podio: leída como uno, ningún cruce coincidía con su campeón
+            out.append(s)
+    return '\n'.join(out), por
+
+
+def duplas_de_imagen(texto, pares=()):
+    """La copia de una llave en imagen con las duplas juntas —«LSD + JEIXDER 🆚 REPLISAN + FECHA»—, si las dos pruebas
+    de arriba lo dicen; si no, el mismo texto. `pares` son los «A X B» de los afiches (`duplas_de_afiches()`)."""
+    nuevo, _por = _duplas_ia(texto, pares)
+    return nuevo if nuevo is not None else texto
+
+
+#: 👯 LO QUE LA IA DEVOLVIÓ DE VERDAD de tres de las cinco imágenes de DUO STYLE (`datos/ocr_llaves.json`, que se borra a
+#: los 30 días), por mensaje: la última (10:45 PM ET), la que salió con las semis copiadas tres veces (9:18 PM) y la de
+#: los octavos y los cuartos, con los cruces numerados (8:44 PM). Para los `_self_check()` de acá y de
+#: `llaves_a_entrada.py`
+DUO_STYLE_IA = {
+    '1568471424459345951': (
+        'DUO STYLE\nOCTAVOS\nLSD vs JEIXDER\nREPLISAN vs FECHA\nMARK vs SEÑOR G\nNXUS vs TAYO\nABRAHAM vs NRE\n'
+        'DIOS vs RAIBLES\nSILENCE vs KOCHI\nOZU vs HAVO\nOCTAVOS\nTOBALSILLO vs NUMBER\nBOOTRAX vs ANTORCHA\n'
+        'SADIK vs SOL\nBLACK DIWON vs CARLOS\nCRISZJ vs CAQUINA\nDANU vs VILCA\nCHASE vs MCO\nELIOT vs CHOP\nCUARTOS\n'
+        'LSD vs JEIXDER\nMARK vs SEÑOR G\nABRAHAM vs NRE\nSILENCE vs KOCHI\nCUARTOS\nBOOTRAX vs ANTORCHA\nSADIK vs SOL\n'
+        'CRISZJ vs CAQUINA\nCHASE vs MCO\nSEMIFINAL\nLSD vs JEIXDER\nABRAHAM vs NRE\nSEMIFINAL\nSADIK vs SOL\n'
+        'CHASE vs MCO\nFINAL\nLSD vs JEIXDER\nCHASE vs MCO\n3ER PUESTO\nABRAHAM vs NRE\nSADIK vs SOL'),
+    '1568449521074311238': (
+        'Duo Style\nOCTAVOS\nLSD vs JEIXDER\nREPLUSAN vs FECHA\nMARK vs SEÑOR G\nNXUS vs TAYO\nABRAHAM vs NRE\n'
+        'DIOS vs RAUBLES\nSILENCE vs KOCHI\nOZU vs HAVO\nCUARTOS\nLSD vs JEIXDER\nMARK vs SEÑORG\nABRAHAM vs NRE\n'
+        'SILENCE vs KOCHI\nSEMIFINAL\nLSD vs JEIXDER \nFINAL \n? vs ?\nSEMIFINAL\nBOOTRAX vs ANTORCHA\nSADIK vs SOL\n'
+        'CRISZJ vs CAQUINA\nDANU vs VILCA\nCHASE vs MCO\nTOBALSILLO vs NUMBER\nSADIK vs SOL\nBLACKDMAN vs CARLOS\n'
+        'CRISZJ vs CAQUINA\nCHASE vs MCO\nELIOT vs CHOP\nCUARTOS \n? vs ?\n? vs ?\n? vs ?\n? vs ?'),
+    '1568440861061287986': (
+        'DUO STYLE\nOCTAVOS\n1: LSD vs JEIXDER\n2: REPLISAN vs FECHA\n3: MARK vs SEÑOR G\n4: NXUS vs TAYO\n'
+        '5: ABRAHAM vs NRE\n6: DIOS vs RAUBLES\n7: SILENCE vs KOCHI\n8: OZU vs HAVO\nCUARTOS\nLSD vs JEIXDER\n'
+        'MARK vs SEÑOR G\nABRAHAM vs NRE\nSILENCE vs KOCHI\nSEMIFINAL\n?\nFINAL\n?\n3ER PUESTO \n?\nOCTAVOS\n'
+        '9: TOBALSILLO vs NUMBER\n10: BOOTRAX vs ANTORCHA\n11: SADIK vs SOL\n12: BLACK DMON vs CARLOS\n'
+        '13: CRISZJ vs CAQUINA\n14: DANU vs VILCA\n15: CHASE vs MCO\n16: ELIOT vs CHOP\nCUARTOS\nBOOTRAX vs ANTORCHA\n'
+        'SADIK vs SOL\nCRISZJ vs CAQUINA\nCHASE vs MCO\nSEMIFINAL \n?'),
+}
+#: y dos afiches de esos días (`datos/ocr_anuncios.json`): los BOMBOS (1568023754892771419, 05/11) y una «DUPLA
+#: CONFIRMADA» con la «X» en su propio renglón (1567298411437494393, 03/11), más el del formato (recortado), que no
+#: trae duplas
+DUO_STYLE_AFICHES = (
+    'DUO STYLE\n2023 FREESTYLE BATTLE\n\nBOMBOS\nLA JAULA\n\nBOMBO 1\nCRISZJ X CAQUIÑA\nMARK X SEÑOR G\nSADIK X SOL\n'
+    'ABRAHAM X NXRE\nBLACK DMON X CARLOS\nELIOT X CHOP\nCHASE X MCO\nTOBALSILLO X NUMBER\n\nBOMBO 2\nDIOS X RAIBLES\n'
+    'BOOTRAX X ANTORCHA\nDANU X VILCA\nSILENCE X KOCHI\nNXUS X TAYO\nREPLISAN X FECHA\nOZU X HAVO\nLSD X JEIXDER\n\n'
+    '¡CONOCE LOS BOMBOS!\nDUO STYLE 5',
+    'DUO STYLE\n\nOZu \nX \nHAVO\n\nDUPLA \nCONFIRMADA\n\n6 DE NOVIEMBRE 7 PM \nDISCORD STYLE',
+    'DUO\nSTYLE\n1VS1 FREESTYLE BATTLE\n\nFORMATO\n\nOCTAVOS          CUARTOS\n8 X 8 - 3 ENTRADAS          MINUTOS IDA Y '
+    'VUELTA\nPOR EQUIPO CON TEMÁTICA\n4 X 4 - 4 ENTRADAS          1 VS 1')
 
 
 _MATCH_PAL = r'(?:MATCH|PARTIDA|PARTIDO|COMBATE|ENFRENTAMIENTO|CRUCE|GAME)'
@@ -5947,6 +6202,50 @@ def _self_check():
              and llave_de_imagen({'id': '1', 'attachments': [{'filename': 'rb-batalla-llave.png',
                                                              'content_type': 'image/png'}]}, 'llaves') == ''
              and not es_de_red_bull({'attachments': [{'filename': 'Llaves_Matanza.jpg'}]}))):
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+    # 👯 DUO STYLE (DDS, 06/11/2026): la IA copió cada dupla como un cruce. Ver `duplas_de_imagen()` y `DUO_STYLE_IA`
+    _duo, _mal_leida = DUO_STYLE_IA['1568471424459345951'], DUO_STYLE_IA['1568449521074311238']
+    _bombos = pares_con_x(DUO_STYLE_AFICHES)
+
+    def _de_ia(t, pares=_bombos):
+        return duplas_de_imagen(traducir(plano(juntar_rondas(sin_vacios(t)))), pares)
+    _rd = resolver(_de_ia(_duo))
+    _gan = {r: [x[2] for x in _rd if x[0] == r] for r in ('OCTAVOS', 'CUARTOS', 'SEMIFINALES', 'FINAL')}
+    _ter = [x[1] for x in _rd if x[0] == 'TERCER LUGAR']
+    _ia = traducir(plano(juntar_rondas(sin_vacios(_duo))))
+    for que, ok in (
+            ('los afiches traen las 16 duplas con «X» (y «OZu / X / HAVO» en tres renglones), pero no «8 X 8»',
+             len(_bombos) == 17 and ('OZu', 'HAVO') in _bombos and not any('ENTRADAS' in a + b for a, b in _bombos)),
+            ('👯 DUO STYLE: las 16 duplas en 8 octavos, con su ganador: «LSD + JEIXDER 🆚 REPLISAN + FECHA»',
+             len(_gan['OCTAVOS']) == 8 and _gan['OCTAVOS'][0] == 'LSD + JEIXDER' and all(_gan['OCTAVOS'])
+             and [x[1] for x in _rd if x[0] == 'OCTAVOS'][3] == ['SILENCE + KOCHI', 'OZU + HAVO']),
+            ('… 4 cuartos y 2 semis con su ganador, cada una en su lugar de la llave',
+             _gan['CUARTOS'] == ['LSD + JEIXDER', 'ABRAHAM + NRE', 'SADIK + SOL', 'CHASE + MCO']
+             and _gan['SEMIFINALES'] == ['LSD + JEIXDER', 'CHASE + MCO']),
+            ('… la final LSD + JEIXDER 🆚 CHASE + MCO, sin campeón escrito: no se inventa',
+             [x[1] for x in _rd if x[0] == 'FINAL'] == [['LSD + JEIXDER', 'CHASE + MCO']] and _gan['FINAL'] == [None]),
+            ('… y el tercer puesto, las dos que perdieron las semis', _ter == [['ABRAHAM + NRE', 'SADIK + SOL']]),
+            ('… con el campeón escrito «CHASE X MCO», gana la dupla',
+             [x[2] for x in resolver(_de_ia(_duo + '\nCAMPEÓN: CHASE X MCO')) if x[0] == 'FINAL'] == ['CHASE + MCO']),
+            ('la de las 8:44 PM, con los cruces numerados («1: LSD vs JEIXDER»): 8 octavos y 4 cuartos, sin el «1:»',
+             [len(b) for _r, b in rondas_de(_de_ia(DUO_STYLE_IA['1568440861061287986']))] == [8, 4]
+             and rondas_de(_de_ia(DUO_STYLE_IA['1568440861061287986']))[0][1][0] == ['LSD + JEIXDER', 'REPLISAN + FECHA']),
+            ('sin el afiche no alcanza con que pasen las dos: hacen falta las dos pruebas', _de_ia(_duo, ()) == _ia),
+            ('la imagen mal leída (las semis repetidas) queda como vino', _de_ia(_mal_leida) == traducir(plano(
+                juntar_rondas(sin_vacios(_mal_leida))))),
+            # lo que la IA agregó de suyo en la imagen de las 7:42 PM (1568425388466503812): no es el podio
+            ('«No hay información sobre el ganador… CAMPEÓN.» no es un campeón: se va, y la final sigue sin ganador',
+             [x[2] for x in resolver(_de_ia(_duo + '\nNo hay información sobre el ganador, por lo que no se puede '
+                                            'escribir el renglón de CAMPEÓN.')) if x[0] == 'FINAL'] == [None]
+             and 'No hay' not in _de_ia(_duo + '\nNo hay información sobre el ganador… CAMPEÓN.')),
+            ('una llave de 1 contra 1 no cambia, aunque sus nombres estén en un afiche con «X»',
+             _de_ia(_mtz, [('Luzzano', 'MCO'), ('Juanpa', 'Zeta')]) == traducir(plano(juntar_rondas(sin_vacios(_mtz))))),
+            # la misma copia, con un cuartos que la IA hubiera leído mal: las dos duplas del primer octavo
+            ('dos que pasan del mismo cruce no son duplas: queda como vino',
+             _de_ia(_duo.replace('CUARTOS\nLSD vs JEIXDER\nMARK vs SEÑOR G', 'CUARTOS\nLSD vs JEIXDER\nREPLISAN vs FECHA'))
+             == traducir(plano(juntar_rondas(sin_vacios(_duo.replace('CUARTOS\nLSD vs JEIXDER\nMARK vs SEÑOR G',
+                                                                     'CUARTOS\nLSD vs JEIXDER\nREPLISAN vs FECHA'))))))):
         mal += not ok
         print('   %s %s' % ('✅' if ok else '🔴', que))
     # 🖼️ el voto que es una imagen (12/10/2026, `_voto_de_imagen()`): lo ya leído de la memoria, sin red. Una captura

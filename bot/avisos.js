@@ -4413,8 +4413,16 @@ export const OCR_PEDIDO = 'Copia TODO el texto que se lee en esta imagen, rengl�
 // 🏆 LA LLAVE QUE ES UNA IMAGEN (Dlx, 07/10/2026: «ya deberías poder reconocer las imágenes, ¿no?»): la IA la copia en
 // el formato que lee `bot/escuchar.py` —las rondas, o las dos llaves de la doble eliminación con «MATCH N: A vs B»— y
 // el ciclo la lee como cualquier otra. Sólo transcribe: quién ganó lo decide el lector por dónde sigue cada uno
+// 👯 Y UN LADO PUEDE SER UNA DUPLA (DUO STYLE, DDS, 06/11/2026): el afiche escribe cada dupla en su casillero, «MARK X
+// SEÑOR G», y como el pedido decía «copia cada cruce A vs B», la IA copió cada DUPLA como un cruce —«MARK vs SEÑOR G»—:
+// en cada «batalla» pasaban los dos y la llave de 32 personas dio cero filas. Ahora el equipo va unido con « + », que
+// el lector ya lee como equipo (la edición 4, en texto, lo escribía «[ABRAHAM Y CHOP] VS [CRIZJ Y PIPA]»), y el «vs»
+// separa sólo a los que se enfrentan. Para lo que ya se leyó con el pedido de antes, `escuchar.duplas_de_imagen()`
 export const OCR_PEDIDO_LLAVE = 'Esta imagen es la llave (bracket) de un torneo. Copia cada cruce que tenga nombres, '
   + 'con los nombres EXACTAMENTE como están escritos, en este formato y nada más:\n'
+  + 'si un casillero tiene un EQUIPO o una DUPLA (dos o más nombres juntos, por ejemplo «MARK X SEÑOR G», «A + B» o '
+  + '«A Y B»), escribe sus nombres unidos con « + » y el cruce como «A + B vs C + D»: el «vs» va sólo entre los que se '
+  + 'enfrentan, nunca entre los de un mismo casillero;\n'
   + 'el título del torneo en el primer renglón, si se ve;\n'
   + 'si es de doble eliminación, un renglón «WINNER BRACKET» y abajo «MATCH 1: A vs B» por cada cruce, en orden de '
   + 'número; después «LOSER BRACKET» con los suyos; después «GRAN FINAL» con el suyo (o los dos, si hay revancha). '

@@ -6915,6 +6915,23 @@ const ok = (cond, que, det) => {
   }
 }
 
+// 👯 LA LLAVE EN IMAGEN CON DUPLAS (DUO STYLE, DDS, 06/11/2026): el pedido de la llave le dice a la IA que una dupla va
+// unida con « + » y el «vs» sólo entre los que se enfrentan (`OCR_PEDIDO_LLAVE`); el del afiche no cambia
+{
+  const pedidos = [];
+  const env = { AI: { run: async (_m, q) => {
+    pedidos.push(q.messages[0].content[0].text);
+    return { response: 'LSD + JEIXDER vs REPLISAN + FECHA' };
+  } } };
+  const jpg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 16, 74, 70]);
+  const r = await A.textoDeImagen(env, jpg, 'llave');
+  await A.textoDeImagen(env, jpg, 'afiche');
+  ok(pedidos[0] === A.OCR_PEDIDO_LLAVE && /«A \+ B vs C \+ D»/.test(pedidos[0]) && /MARK X SEÑOR G/.test(pedidos[0]),
+    'la llave en imagen pide las duplas unidas: «A + B vs C + D» (no «MARK vs SEÑOR G»)');
+  ok(r.texto === 'LSD + JEIXDER vs REPLISAN + FECHA', 'y lo que copia la IA vuelve tal cual');
+  ok(pedidos[1] === A.OCR_PEDIDO && !/A \+ B vs/.test(pedidos[1]), 'el afiche se sigue pidiendo como antes');
+}
+
 if (fallas) {
   console.log(`\n❌ ${fallas} prueba(s) fallaron`);
   process.exit(1);
