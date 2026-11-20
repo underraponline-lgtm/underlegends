@@ -251,6 +251,26 @@ if (!DatabaseSync) {
   await vuelta(403);
   ok(estadoDe().filter((x) => x === 'terminada').length === 2 && mandados.length === nMand, 'LKR: cierra, y sin canal del bot en vivo no dice nada');
 
+  // 🪧 EL RÓTULO Y SU RÉPLICA EN DOS PASADAS (revisión del 20/11/2026, punto 42): la «SUMATORIA TOTAL» sale en una vuelta y
+  // el «# RÉPLICA» en la siguiente. Sin guardar el rótulo, la réplica caía en CECI vs DANI, que había cerrado por 3 puntos,
+  // y el chat decía «sin resultado». Guardado quieto ('vieja'), la réplica es suya, y CECI gana
+  pub(VER, '# CECI VS DANI', 500);
+  await vuelta(500);
+  pub(VER, '**CECI : 36**\nDANI: 33\n# CECI Por 3 Puntos', 515);
+  await vuelta(515);
+  pub(VER, '# SUMATORIA TOTAL DE CECI VS DANI', 516);
+  await vuelta(516);
+  pub(VER, '# ⚔️ RÉPLICA ⚔️', 517);
+  await vuelta(517);
+  await vuelta(530);
+  const filasCD = sql.exec('SELECT estado, datos FROM liga_vivo ORDER BY ini').toArray().map((f) => [f.estado, JSON.parse(f.datos)]);
+  const cd = filasCD.find(([, d]) => d.a === 'CECI' && d.b === 'DANI');
+  const rot = filasCD.find(([, d]) => d.pl);
+  ok(cd && !cd[1].rep && cd[1].gana === 'CECI' && cd[0] === 'terminada' && rot && rot[0] === 'vieja' && rot[1].rep
+    && !o.ligasAhora(T0 + 530 * M).some((x) => /SUMATORIA/i.test(JSON.stringify(x))),
+  'el rótulo y su réplica en dos vueltas: la réplica es del rótulo (guardado quieto), y CECI vs DANI cierra con CECI',
+  JSON.stringify(filasCD.slice(-2).map(([e, d]) => [e, d.a, d.b, d.gana, d.rep, d.pl])));
+
   globalThis.fetch = antesF;
 }
 

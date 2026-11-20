@@ -16120,6 +16120,19 @@ export class Avisos {
           const fresca = ahora - (Date.parse(b.t) || 0) <= LIV.TITULO_FRESCO;
           await alta(b, !fresca ? 'vieja' : L.fam === 'U' ? 'arranca' : 'definiendo');
         }
+        // 🪧 LA PLANTILLA O EL RÓTULO SE GUARDA, QUIETO (revisión del 20/11/2026). `leerMensajes()` la deja en `bats` y no en
+        // las nuevas, así no se anuncia; pero sin guardarla, la protección valía sólo en esta pasada: un «# RÉPLICA» o un
+        // «DF» que llega en la siguiente caía en la batalla de verdad de antes, y el chat decía «sin resultado» en vez del
+        // ganador. Va como 'vieja' —no se mueve, no sale en la página ni en el chat— y sin `ligaGente()`; con su propia id,
+        // porque la de la batalla es la del mensaje y uno puede traer las dos
+        for (const b of bats) {
+          if (!b.pl || mias.some((f) => f.d === b)) continue;
+          const tb = Date.parse(b.t) || ahora;
+          b.n = L.n; b.sv = L.sv; b.t0 = tb;
+          const f = { id: L.id + ':' + b.id + ':pl', liga: L.id, ini: tb, ult: ahora, estado: 'vieja', d: b, antes: '' };
+          filas.push(f);
+          mias.push(f);
+        }
       }
       // 3️⃣ las señales de cada una, y a qué estado pasa
       const seMovioBeat = (b) => !!L.beat && !!ultimo.get(L.beat) && ultimo.get(L.beat) !== b.beat;

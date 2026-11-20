@@ -1302,7 +1302,11 @@ def repasar(bats, cs=None):
 
     ⚠️ El par es el mismo NOMBRE (`clave()`), no uno parecido: GUTI y GUTY son dos cuentas (🇨🇱 y 🇨🇴, NOVEDADES 4.37), y
     para juntar dos grafías está «el mismo que otro de esta liga», que lo decide el staff (6.85). Y no se toca:
-        · la de OTRA jornada: es una revancha (Keider vs Nexus en FMS Titans, jornadas 2 y 4)
+        · la de OTRA jornada: es una revancha (Keider vs Nexus en FMS Titans, jornadas 2 y 4). ⚠️ Sólo si LAS DOS dicen
+          su jornada y no es la misma (revisión del 20/11/2026): una fila sin jornada no frena, y en FMH `None` no quiere
+          decir que no la tenga —`_u()` la toma de un renglón aparte, así que «MOCHI vs PROSU jornada 1» quedó con
+          `None`—. Una pendiente sin jornada con el mismo par cerrado en otra jornada, dentro de los 21 días, se sacaría;
+          hoy no hay ninguna, y una pendiente no suma
         · la que el staff de la liga nombró en un cambio (`cs`, `aplicar_cambios()`): ésa la miró una persona
         · la pendiente que va DESPUÉS de una cerrada (Last vs Marcos, FMS Ceuta): todavía puede cerrar
     No mueve puntos: una pendiente no suma ni resta. `bats`: las listas de `leer_liga()`, de la más vieja a la más nueva
@@ -3745,9 +3749,15 @@ def _self_check():
            ['1565402894189207644', '2026-10-29T16:32:13Z', None, 'LAST', 'MARCOS', '', '', '']]
     rev = [['1', '2026-10-09T20:00:00Z', 2, 'ANA', 'BETO', '', '', ''], ['2', '2026-10-16T20:00:00Z', 4, 'ANA', 'BETO', 'ANA', 'directa', '']]
     lej = [['1', '2026-09-01T20:00:00Z', None, 'ANA', 'BETO', '', '', ''], ['2', '2026-10-01T20:00:00Z', None, 'BETO', 'ANA', 'ANA', 'directa', '']]
-    ok(all(len(repasar(x)) == 2 for x in (gut, ceu, rev, lej)),
-       'no se saca: GUTI pendiente con GUTY cerrada (dos cuentas), otra jornada, la pendiente de después y la de 30 días antes',
-       str([len(repasar(x)) for x in (gut, ceu, rev, lej)]))
+    # 🔴 y la pendiente que tiene OTRA PENDIENTE del mismo par después (revisión del 20/11/2026): sólo la saca una CERRADA.
+    # ADRIAGNER vs TOKIO (FMS World Series, jornada 2), las dos filas de verdad de datos/ligas.json, las dos sin ganador:
+    # sin pedir que la de después esté cerrada (`not x[5]`), la del 19/10 se perdía y nada se ponía rojo
+    wse = [['1561878838181629982', '2026-10-19T23:08:53Z', 2, 'ADRIAGNER', 'TOKIO', '', '', ''],
+           ['1562828337028665354', '2026-10-22T14:01:51Z', 2, 'ADRIAGNER', 'TOKIO', '', '', '']]
+    ok(all(len(repasar(x)) == 2 for x in (gut, ceu, rev, lej, wse)),
+       'no se saca: GUTI pendiente con GUTY cerrada (dos cuentas), otra jornada, la pendiente de después, la de 30 días '
+       'antes y la que tiene otra pendiente después (ADRIAGNER vs TOKIO, World Series, 19/10 y 22/10)',
+       str([len(repasar(x)) for x in (gut, ceu, rev, lej, wse)]))
 
     # 🔱 FRZ, la FZ LEAGUE: cada jornada cerrada en un mensaje, sólo la temporada más nueva
     fz = leer_liga('fzl', [

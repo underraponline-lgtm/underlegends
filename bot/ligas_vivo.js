@@ -381,7 +381,8 @@ export function leerMensajes(fam, msgs, bats, dosHoras = 2 * 3600 * 1000) {
         const pr = par(ls[0], ls[1]);
         const hay = bats.find((b) => par(b.a, b.b) === pr && Math.abs(tm - (Date.parse(b.t) || 0)) <= dosHoras);
         // 🪧 la plantilla o el rótulo (`noEsBatalla()`): entra a `bats` para que su mensaje no cierre a la de arriba, pero no a
-        // `nuevas`, así el vigía no la da de alta ni la anuncia en el chat
+        // `nuevas`, así el vigía no la da de alta ni la anuncia en el chat. ⚠️ El vigía la guarda quieta, como 'vieja'
+        // (`ligasVuelta()` en bot/avisos.js): si no, en la pasada siguiente ya no estaba y la réplica caía en la de arriba
         if (!hay) {
           const b = nueva(m, ls, j); if (fam === 'K') b.df = DF_K.test(pp); if (exh) b.exh = true;
           if (noEsBatalla(ls[0], ls[1])) b.pl = true;
