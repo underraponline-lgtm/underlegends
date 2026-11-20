@@ -4418,6 +4418,10 @@ export const OCR_PEDIDO = 'Copia TODO el texto que se lee en esta imagen, rengl�
 // en cada «batalla» pasaban los dos y la llave de 32 personas dio cero filas. Ahora el equipo va unido con « + », que
 // el lector ya lee como equipo (la edición 4, en texto, lo escribía «[ABRAHAM Y CHOP] VS [CRIZJ Y PIPA]»), y el «vs»
 // separa sólo a los que se enfrentan. Para lo que ya se leyó con el pedido de antes, `escuchar.duplas_de_imagen()`
+// junta las duplas cuando hay dos pruebas (que pasen las dos, y un afiche con la «X»). ⚠️ Sin probar con la IA de
+// verdad: una llave de 1 contra 1 que escriba el cruce «A X B» en un casillero podría salir como UNA dupla. Hay que
+// mirar la primera llave en imagen de 1 contra 1 que se lea con este pedido (en las 242 llaves de texto guardadas,
+// ninguna usa la «X» como «vs»)
 export const OCR_PEDIDO_LLAVE = 'Esta imagen es la llave (bracket) de un torneo. Copia cada cruce que tenga nombres, '
   + 'con los nombres EXACTAMENTE como están escritos, en este formato y nada más:\n'
   + 'si un casillero tiene un EQUIPO o una DUPLA (dos o más nombres juntos, por ejemplo «MARK X SEÑOR G», «A + B» o '

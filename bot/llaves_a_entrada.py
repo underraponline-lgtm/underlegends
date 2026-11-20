@@ -125,7 +125,9 @@ def no_suman(hallazgos, fuera=None, solo_temp=None):
     chicas = {id(h) for h in si if str(h.get('guild') or '') in solo_temp and str(h.get('cuando') or '') < desde}
     for g in set(str(h.get('guild') or '') for h in si) & set(solo_temp):
         for grupo in agrupar([h for h in si if str(h.get('guild') or '') == g]):
-            if len(grupo['plantel']) < minimo:
+            # 🖼️ el plantel sin las imágenes viejas, que traen lo que la IA leyó mal, y en «chicas» TODAS las llaves del
+            # grupo: si no, la imagen vieja de un evento chico sumaba sola (20/11/2026, `sin_imagenes_viejas()`)
+            if len(sin_imagenes_viejas(grupo)['plantel']) < minimo:
                 chicas |= {id(h) for h in grupo['llaves']}
     if chicas:
         no += [h for h in si if id(h) in chicas]
@@ -194,7 +196,8 @@ def para_ver(sin_sumar, aplicar=False, fuera=None, solo_temp=None):
                 nom = nombre_por_anuncio(g, guardados, anuncios, tomados) or nom
             sv = codigo_servidor(h0.get('guild'))[0] or ''
             filas = []
-            for h in g['llaves']:
+            # 🖼️ las filas, de la imagen más nueva; el nombre y la fecha, de todas (`sin_imagenes_viejas()`)
+            for h in sin_imagenes_viejas(g)['llaves']:
                 f_h, d_h, _s_h = filas_de(h, nom, fec)
                 # ❤️ la batalla de un 5 vidas que quedó sin ganador va al tablero, en su lugar (ver `vidas_con_dudas()`)
                 filas += vidas_con_dudas(f_h, d_h) if h.get('vidas') else f_h
@@ -6460,23 +6463,38 @@ IMAGEN_DENTRO = 0.8
 
 
 def sin_imagenes_viejas(g):
-    """El grupo `g` sin las imágenes que la más nueva ya trae: la misma llave, más vieja.
+    """Un grupo NUEVO, sin las imágenes que la más nueva ya trae —la misma llave, más vieja—; las que se tiraron, en
+    `_viejas`. `g` no se toca.
 
     🖼️ DUO STYLE (DDS, 06/11/2026) SE PUBLICÓ EN CINCO IMÁGENES, una por ronda jugada: una imagen no se edita, así que
     cada avance es un mensaje nuevo, y la IA lee cada una un poco distinto. Las tres que son llave, leídas como duplas
-    (`escuchar.duplas_de_imagen()`), caen en el mismo grupo, y las dos viejas sólo agregaban lo que la IA leyó mal:
-    «REPLUSAN», «RAUBLES», «BLACK DMON» y «BLACKDMAN» —gente que no existe— en el plantel, que daba 36 participantes
-    donde hubo 32; y la de las 9:18 PM, con las semis
-    copiadas tres veces, 19 batallas sin ganador para ✅ Decidir. `sin_sorteos_viejos()` las tiraba de casualidad, como
-    sorteos rehechos, porque la de las 8:44 PM comparte 6 de sus 8 octavos con la última (el corte es 80 %). Probado
-    con «RAIBLES» bien leído en esa imagen: se quedaba, y entraban un octavo de más («SADIK + SOL 🆚 BLACK DMON +
-    CARLOS») y 36 participantes.
+    (`escuchar.duplas_de_imagen()`), caen en el mismo grupo, y las dos viejas agregaban al plantel lo que la IA leyó
+    mal: «REPLUSAN» y «RAUBLES» —gente que no existe— y «BLACKDMAN», que daban 36 participantes donde hubo 32; y la de
+    las 9:18 PM, con las semis copiadas tres veces, 19 batallas sin ganador para ✅ Decidir. `sin_sorteos_viejos()` las
+    tiraba de casualidad, como sorteos rehechos, porque la de las 8:44 PM comparte 6 de sus 8 octavos con la última (el
+    corte es 80 %). Probado con «RAIBLES» bien leído en esa imagen: se quedaba, y entraban un octavo de más («SADIK +
+    SOL 🆚 BLACK DMON + CARLOS») y 36 participantes.
+    ⚠️ LA MÁS NUEVA TAMBIÉN LEE MAL, y por eso esto no decide quién es quién. «BLACK DMON» SÍ existe: Black Dmon
+    🇪🇨🇺🇸, inscripto con su cuenta (698611862031433779, LA ISLA DE OKINAWA V.4, FFA, 30/10), y el afiche de los
+    BOMBOS escribe «BLACK DMON X CARLOS». La imagen de las 8:44 PM lo leyó bien y la que se queda, la de las 10:45 PM,
+    lo leyó «BLACK DIWON». Antes de cargar DUO STYLE hace falta el alias BLACK DIWON -> Black Dmon, o el octavo que
+    perdieron (625) va a un nombre que no es nadie.
+
     La más nueva manda, como en `sin_sorteos_viejos()`, y una vieja se va si su gente está en la nueva (`IMAGEN_DENTRO`)
     y no trae más rondas. ⚠️ Sólo imágenes: las de texto no se repiten, se editan. Y la mitad de una llave publicada en
-    otra imagen no se va: su gente no está en la otra mitad. El plantel del grupo se vuelve a contar sin ellas."""
+    otra imagen no se va: su gente no está en la otra mitad. El plantel se vuelve a contar sin ellas.
+
+    🔴 Y NO VA EN `agrupar()` (20/11/2026): corre recién al armar las filas (`main()`, `para_ver()`) y al contar el
+    plantel de los que suman sólo a la Temporada (`no_suman()`). Adentro de `agrupar()` cambiaba dos cosas que no debía:
+      · la IDENTIDAD del evento —nombre, fecha, lo ya guardado, el anuncio—, que sale de todas las llaves del grupo: una
+        imagen nueva publicada después de medianoche ET le movía la fecha del 06/11 al 07/11, contra la regla de
+        `fecha_de()` («el evento se jugó cuando se publicó la primera»), y una sin título le cambiaba el nombre a
+        «(sin titulo)»; eso deja huérfano lo que Dlx ya decidió de ese evento;
+      · y en `no_suman()` las imágenes tiradas no entraban a «chicas»: un evento de 6 personas en un servidor que pide 8
+        (Tier 2 y 3, `tiers.PRESET`) quedaba con su imagen vieja sumando sola al ranking."""
     imgs = sorted([h for h in g['llaves'] if h.get('imagen')], key=lambda h: str(h.get('cuando') or ''), reverse=True)
     if len(imgs) < 2:
-        return g
+        return dict(g, _viejas=[])
     n0 = imgs[0]
     p0 = plantel(n0.get('texto') or '', ids_de(n0))
     r0 = {E.ALIAS.get(r, r) for r, bs in E.rondas_de(n0.get('texto') or '') if bs}
@@ -6485,17 +6503,18 @@ def sin_imagenes_viejas(g):
         p = plantel(h.get('texto') or '', ids_de(h))
         r = {E.ALIAS.get(x, x) for x, bs in E.rondas_de(h.get('texto') or '') if bs}
         if p and len(p & p0) >= IMAGEN_DENTRO * len(p) and len(r) <= len(r0):
-            h['_imagen_vieja'] = True
             fuera.add(id(h))
-    if fuera:
-        g['llaves'] = [h for h in g['llaves'] if id(h) not in fuera]
-        g['plantel'] = set().union(*(plantel(h.get('texto') or '', ids_de(h)) for h in g['llaves']))
-    return g
+    if not fuera:
+        return dict(g, _viejas=[])
+    quedan = [h for h in g['llaves'] if id(h) not in fuera]
+    return dict(g, llaves=quedan, _viejas=[h for h in g['llaves'] if id(h) in fuera],
+                plantel=set().union(*(plantel(h.get('texto') or '', ids_de(h)) for h in quedan)))
 
 
 def agrupar(hallazgos):
     """Junta las llaves que son el MISMO evento, por plantel (y no dos eventos jugados en días distintos con la misma
-    gente: `otro_evento()`). De una llave en imágenes queda la más nueva: `sin_imagenes_viejas()`."""
+    gente: `otro_evento()`). ⚠️ Con TODAS sus imágenes: de cuál salen las filas lo dice `sin_imagenes_viejas()`, que
+    corre después."""
     grupos = []
     for h in hallazgos:
         p = plantel(h['texto'], ids_de(h))
@@ -6512,7 +6531,7 @@ def agrupar(hallazgos):
                 break
         else:
             grupos.append({'plantel': p, 'llaves': [h]})
-    return [sin_imagenes_viejas(g) for g in grupos]
+    return grupos
 
 
 def _self_check():
@@ -7907,17 +7926,43 @@ def _self_check():
               'guild': _dds, 'servidor': 'DDS', 'msg_id': m, 'cuando': _ms_id(m), 'fecha': '06/11', 'imagen': True}
              for m, t in sorted(E.DUO_STYLE_IA.items(), reverse=True)]
     _gd = agrupar([dict(h) for h in _imgs])
-    _ul = (_gd[0]['llaves'] if len(_gd) == 1 else [{}])[0]
-    _fd, _dd, _sd = filas_de(dict(_ul), nombre='DUO STYLE', fecha='06/11', gente_grupo=_gd[0]['plantel']) \
+    # las filas salen de la más nueva (`sin_imagenes_viejas()`), que corre DESPUÉS de agrupar
+    _gn = sin_imagenes_viejas(_gd[0]) if len(_gd) == 1 else {'llaves': [{}], 'plantel': set(), '_viejas': []}
+    _ul = _gn['llaves'][0]
+    _fd, _dd, _sd = filas_de(dict(_ul), nombre='DUO STYLE', fecha='06/11', gente_grupo=_gn['plantel']) \
         if _ul.get('texto') else ([], [], {})
     _con = dict(_ul, texto=(_ul.get('texto') or '') + '\nCAMPEÓN: CHASE + MCO')
-    _fc = filas_de(_con, nombre='DUO STYLE', fecha='06/11', gente_grupo=_gd[0]['plantel'])[0] if _ul.get('texto') else []
+    _fc = filas_de(_con, nombre='DUO STYLE', fecha='06/11', gente_grupo=_gn['plantel'])[0] if _ul.get('texto') else []
+    # 🔴 y la IDENTIDAD sale de TODAS las imágenes (20/11/2026): una llave de 1 contra 1 en dos imágenes, la misma gente
+    # y las mismas rondas; la vieja a las 11:40 PM ET del 06/11 con su título, la nueva a las 00:41 ET del 07/11 sin él.
+    # Con el filtro adentro de `agrupar()` el evento pasaba a ser «(sin titulo)» del 07/11
+    _cp = 'OCTAVOS\nANA 🆚 BETO\nCARO 🆚 DANI\nEZE 🆚 FER\nGALA 🆚 HUGO\nCUARTOS\nANA 🆚 CARO\nEZE 🆚 GALA\n'
+    _gid = agrupar([{'texto': 'COPA PRUEBA\n' + _cp, 'guild': _dds, 'servidor': 'DDS', 'msg_id': '1',
+                     'cuando': '2026-11-07T04:40:00+00:00', 'fecha': '06/11', 'imagen': True},
+                    {'texto': _cp, 'guild': _dds, 'servidor': 'DDS', 'msg_id': '2',
+                     'cuando': '2026-11-07T05:41:00+00:00', 'fecha': '07/11', 'imagen': True}])
+    # 🏆 y un evento chico de un servidor que pide 8 (DDS suma sólo a la Temporada), en dos imágenes: no suma NINGUNA.
+    # Con el filtro adentro de `agrupar()`, la vieja quedaba fuera de «chicas» y sumaba sola
+    _ch6 = 'OCTAVOS\nANA 🆚 BETO\nCARO 🆚 DANI\nEZE 🆚 FER\nCUARTOS\nANA 🆚 CARO\nFINAL\nANA 🆚 EZE\nCAMPEÓN: ANA\n'
+    _si6, _no6 = no_suman([{'texto': 'VIEJA\n' + _ch6, 'guild': _dds, 'servidor': 'DDS', 'msg_id': '3',
+                            'cuando': '2026-11-07T01:00:00+00:00', 'imagen': True},
+                           {'texto': 'NUEVA\n' + _ch6, 'guild': _dds, 'servidor': 'DDS', 'msg_id': '4',
+                            'cuando': '2026-11-07T02:00:00+00:00', 'imagen': True}], fuera=set(), solo_temp={_dds})
     _miembros = [q.strip() for f in _fd for x in (f['ladoA'], f['ladoB']) for q in re.split(r'[+,]', x)]
     casos = [
-        ('las tres imágenes que son llave son UN evento, con la más nueva (10:45 PM)',
-         len(_gd) == 1 and len(_gd[0]['llaves']) == 1 and _ul.get('msg_id') == '1568471424459345951'),
-        ('… y el plantel son las 32 personas de las 16 duplas, sin «REPLUSAN», «RAUBLES» ni «BLACK DMON»',
-         len(_gd[0]['plantel']) == 32 and not {'replusan', 'raubles', 'blackdmon', 'blackdman'} & _gd[0]['plantel']),
+        ('las tres imágenes que son llave son UN evento, y las filas salen de la más nueva (10:45 PM)',
+         len(_gd) == 1 and len(_gd[0]['llaves']) == 3 and len(_gn['llaves']) == 1 and len(_gn['_viejas']) == 2
+         and _ul.get('msg_id') == '1568471424459345951'),
+        # ⚠️ «BLACK DMON» SÍ existe (Black Dmon 🇪🇨🇺🇸): lo leyó bien la imagen vieja de las 8:44 PM, y la que se queda
+        # lo leyó «BLACK DIWON». Hace falta el alias antes de cargar DUO STYLE (`sin_imagenes_viejas()`)
+        ('… y el plantel son las 32 personas de las 16 duplas, sin «REPLUSAN», «RAUBLES» ni «BLACKDMAN»',
+         len(_gn['plantel']) == 32 and not {'replusan', 'raubles', 'blackdman'} & _gn['plantel']),
+        ('la identidad sale de TODAS las imágenes: la nueva de después de medianoche y sin título no le cambia la fecha '
+         'ni el nombre (COPA PRUEBA, 06/11)',
+         len(_gid) == 1 and fecha_de(_gid[0]) == '06/11' and nombre_de(_gid[0]) == 'COPA PRUEBA'
+         and len(sin_imagenes_viejas(_gid[0])['llaves']) == 1),
+        ('un evento de 6 en dos imágenes, en un servidor que pide 8: no suma ninguna de las dos',
+         _si6 == [] and sorted(h['msg_id'] for h in _no6) == ['3', '4']),
         ('14 batallas con su ganador (8 octavos, 4 cuartos, 2 semis) y la final, sin campeón escrito, a preguntar',
          len(_fd) == 14 and [d[1] for d in _dd] == ['FINAL'] and all(f['ganador'] == f['ladoA'] for f in _fd)),
         ('… con el campeón, 15: CHASE + MCO ganan la final',
@@ -9622,6 +9667,13 @@ def main():
             for _h in g['llaves']:
                 link_de[(nom, codigo_servidor(_h.get('guild'))[0], fec)] = _lk[-1]
             link_de[nom] = None if nom in link_de else _lk[-1]
+        # 🖼️ DE UNA LLAVE EN IMÁGENES, LAS FILAS SALEN DE LA MÁS NUEVA (`sin_imagenes_viejas()`), y recién acá: el nombre,
+        # la fecha, lo ya guardado, el anuncio y el link de arriba salen de TODAS las del grupo. Si el filtro corría antes
+        # (en `agrupar()`), una imagen publicada después de medianoche le movía la fecha al evento (20/11/2026)
+        _gi = sin_imagenes_viejas(g)
+        if _gi['_viejas']:
+            sabidas['imagen vieja de la misma llave: se queda la más nueva'] += len(_gi['_viejas'])
+            g = _gi
         # 🔑 LA LLAVE COMO SE JUGÓ, DE #VEREDICTOS, MANDA (02/10/2026). Dlx: *«el orden verdadero de las llaves para ese
         # evento estaba en el canal de veredictos»*. La DOS GENERACIONES VOL 2 (FFA) tenía la llave del organizador mal
         # actualizada —ACH y DXG que no pelearon, un «pasan 2» que no fue, un octavo sin nadie— y en #votaciones estaba

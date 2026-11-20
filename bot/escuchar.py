@@ -4663,7 +4663,7 @@ def sin_vacios(t):
 #
 # Medido sobre las cinco imágenes guardadas en `datos/ocr_llaves.json`: tres son llaves (la de las 6:58 PM es la
 # plantilla con «1 vs 2» y la de las 7:42 PM tiene sólo los octavos). Con el código de antes, dos eventos «DUO STYLE»,
-# 0 filas y 51 dudas; ahora la de las 8:44 PM y la de las 10:45 PM se leen como duplas, y queda un evento con la más
+# 0 filas y 32 dudas (16 + 16, con `sin_sorteos_viejos()` aplicado como en `main()`; 51 sin él); ahora la de las 8:44 PM y la de las 10:45 PM se leen como duplas, y queda un evento con la más
 # nueva (`llaves_a_entrada.sin_imagenes_viejas()`): 16 duplas, 14 batallas con ganador y la final LSD + JEIXDER 🆚
 # CHASE + MCO, que la imagen no dice quién ganó.
 #: de cuántos días antes de la llave se miran los afiches (el sorteo de DUO STYLE salió un día antes; las primeras
@@ -4675,7 +4675,10 @@ _CRUCE_IA = re.compile(r'^\s*(?:\d{1,2}\s*[:.)]\s+)?(.+?)\s*(?:🆚|\bvs\.?)\s*(
 
 def pares_con_x(textos):
     """Los pares «A X B» de unos afiches: `[(a, b)]`. La «X» sola en su renglón une el de arriba con el de abajo
-    («OZu» / «X» / «HAVO», DUO STYLE). «8 X 8 - 3 ENTRADAS» no es una dupla: un lado sin letras no es nadie."""
+    («OZu» / «X» / «HAVO», DUO STYLE). «8 X 8 - 3 ENTRADAS» no es una dupla: un lado sin letras no es nadie. ⚠️ Y tampoco
+    uno con una cifra suelta pegada a la «X» (20/11/2026): el afiche FORMATO de DUO STYLE (1567992127894593638) escribe
+    «SIEMPRE SERÁ 4 X 4 - 5 ENTRADAS», y los dos lados tienen letras —«SIEMPRE SERÁ 4» y «4 - 5 ENTRADAS»—. Hoy no hacía
+    daño, porque un par sólo confirma cruces, pero era un formato leído como dupla."""
     out = []
     for t in textos:
         ls = [l.strip() for l in str(t or '').splitlines() if l.strip()]
@@ -4689,7 +4692,8 @@ def pares_con_x(textos):
             i += 1
         for l in juntos:
             p = [x.strip() for x in _X_EQUIPO.split(l)]
-            if len(p) == 2 and all(re.search(r'[^\W\d_]', x) and len(x) <= 30 for x in p):
+            if (len(p) == 2 and all(re.search(r'[^\W\d_]', x) and len(x) <= 30 for x in p)
+                    and not re.search(r'(?:^|\s)\d+$', p[0]) and not re.match(r'\d+(?:\s|$)', p[1])):
                 out.append((p[0], p[1]))
     return out
 
@@ -6217,6 +6221,10 @@ def _self_check():
     for que, ok in (
             ('los afiches traen las 16 duplas con «X» (y «OZu / X / HAVO» en tres renglones), pero no «8 X 8»',
              len(_bombos) == 17 and ('OZu', 'HAVO') in _bombos and not any('ENTRADAS' in a + b for a, b in _bombos)),
+            # ⚠️ el afiche FORMATO de DUO STYLE (1567992127894593638, 20/11/2026): las cifras pegadas a la «X» son reglas
+            ('… ni «SIEMPRE SERÁ 4 X 4 - 5 ENTRADAS» del afiche FORMATO: una cifra suelta pegada a la «X» no es una dupla',
+             pares_con_x(['RÉPLICA\nSIEMPRE SERÁ 4 X 4 - 5 ENTRADAS\nY SALDRÁ 1 POR EQUIPO']) == []
+             and pares_con_x(['MARK X SEÑOR G']) == [('MARK', 'SEÑOR G')]),
             ('👯 DUO STYLE: las 16 duplas en 8 octavos, con su ganador: «LSD + JEIXDER 🆚 REPLISAN + FECHA»',
              len(_gan['OCTAVOS']) == 8 and _gan['OCTAVOS'][0] == 'LSD + JEIXDER' and all(_gan['OCTAVOS'])
              and [x[1] for x in _rd if x[0] == 'OCTAVOS'][3] == ['SILENCE + KOCHI', 'OZU + HAVO']),
