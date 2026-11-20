@@ -3064,9 +3064,13 @@ def _resolver(texto, rs, conocidos, ids, quien):
                 # contra TG más abajo; la primera quedaba sin ganador.
                 # ⚠️ CON OTRA BANDERA ES OTRA PERSONA: FAT BATTLES FECHA 6 (la ACADEMIA, 09/10/2026) tiene «🇨🇴 ZETRYKO» y
                 # «ZETRYKO 🇨🇱» en octavos, y el campeón salía revivido —la mitad—.
+                # ⚠️ Y NUNCA CON EL NOMBRE VACÍO DE UNA MENCIÓN: `norm()` borra `<@1>` y `<@3>` enteras, y «'' == ''» hacía
+                # revivido a la mención que pasó por su número (`_por_mencion()`) si más abajo había OTRA mención: el otro
+                # lado ganaba una batalla en la que pasaron los dos. Apareció al llevar esta regla a la página en vivo
+                # (auditoría de los lectores, punto 32); medido, no cambia ninguna de las 242 llaves del caché
                 if len(b) == 2 and len(ganan) == 2:
                     abajo = [m for bb in bats[_ib + 1:] for m in bb]
-                    rev = [n for n in ganan if any(
+                    rev = [n for n in ganan if norm(HISTORIA.sub('', n)) and any(
                         norm(HISTORIA.sub('', m)) == norm(HISTORIA.sub('', n))
                         and not (_banderas(m) and _banderas(n) and _banderas(m) != _banderas(n)) for m in abajo)]
                     if len(rev) == 1:
@@ -6294,6 +6298,7 @@ def _self_check():
     mal += _check_lado_corto()
     mal += _check_numero_de_cruce()
     mal += _check_mencion_siguiente()
+    mal += _check_vivo_igual()
     mal += _check_corona()
     mal += _check_con_y()
     mal += _check_replica()
@@ -6773,6 +6778,46 @@ def _check_numero_de_cruce():
         ('y es idempotente: leer la llave ya sin números la deja igual',
          _sin_numero_de_cruce(_sin_numero_de_cruce(traducir(plano(t630)).splitlines()))
          == _sin_numero_de_cruce(traducir(plano(t630)).splitlines())),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+    return mal
+
+
+def _check_vivo_igual():
+    """🔍 Lo que la página en vivo trajo de acá (auditoría de los lectores del 19/11/2026, punto 32): `bot/paginas/llave_vivo.js`
+    decide quién pasó con estas mismas reglas de texto, y `llaves_casos.json` («ganadores») ata los dos lectores. Acá, las
+    dos cosas que ese traslado tocó del lado de Python:
+      · el emoji `<:CAMPEON1:…>` NO se saca antes de buscar la línea del campeón: en GODZ (SR, #460, 12/10/2026) es lo
+        único que la marca. La auditoría proponía sacarlo en los dos lectores; sin él la final queda «sin campeón»;
+      · el revivido no toma el nombre vacío de una mención cruda por el mismo nombre (la forma de COMPE CHOP NUEVO CEO,
+        CH, #656, 13/11/2026: los lados como `<@id>`)."""
+    mal = 0
+    print('\n  lo que la página en vivo trajo del ciclo (punto 32)')
+    t460 = ('🌧️ ─ **SEMIFINAL** ─ 🌧️\n\n⌞ZIGNOS 🇩🇴⌝  🆚  ⌞**PROSU 🇨🇴**⌝\n⌞VELATZ 🇨🇱⌝  🆚  ⌞**ABYSSUS 🇵🇦**⌝\n\n'
+            '🌤️  ─  **FINAL**  ─  🌤️\n\n⌞PROSU 🇨🇴⌝  🆚  ⌞ABYSSUS 🇵🇦⌝\n\n'
+            '══════════ ✦ <:mercante:1446236833347403836>✦ ════════════\n\n'
+            '<:CAMPEON1:1446236128779698288> ⋯ ⌞🇨🇴 <@1> 🇨🇴⌝ ⋯ <:CAMPEON1:1446236128779698288>\n'
+            ' 2DO PUESTO:  ⋯ ⌞🇵🇦 <@2> 🇵🇦⌝ ⋯  2DO PUESTO: \n')
+    ids = {'1': ['Prosu'], '2': ['Viper tapestry']}
+
+    def final(t, ids_=None):
+        return [(x[2], x[3]) for x in resolver(t, ids=ids_) if x[0] == 'FINAL']
+    sin_emoji = re.sub(r'<a?:\w+:\d+>', '', t460)
+    # un 1 contra 1 donde la mención pasó por su número y el otro por su nombre: «pasan 2», no un ganador
+    t_rev = '# OCTAVOS\n[<@1>] vs [ANA]\n[<@3>] vs [BEA]\n# CUARTOS\n[<@1>] vs [BEA]\n[ANA] vs [CAMI]\n'
+    oct_ = [x for x in resolver(t_rev) if x[0] == 'OCTAVOS']
+    casos = [
+        ('GODZ (#460): la línea del campeón es el emoji <:CAMPEON1:…>, y con el padrón es PROSU',
+         final(t460, ids) == [('PROSU 🇨🇴', 'línea CAMPEÓN, por mención')]),
+        ('… y sin el emoji la línea no existe: por eso no se saca, ni acá ni en la página',
+         [g for g, _z in final(sin_emoji, ids)] == [None]),
+        ('el revivido no es la mención cruda: <@1> y ANA siguen los dos, así que «pasan 2»',
+         oct_[0][2] is None and sorted(getattr(oct_[0], 'pasan', [])) == ['<@1>', 'ANA']),
+        ('… y con nombres sí: el que vuelve más abajo es el revivido (COMPE DEL VACILE #1, URBF, 28/09/2026)',
+         [x[2] for x in resolver('# OCTAVOS\n[Majiztral] vs [Motera]\n[Majiztral] vs [TG]\n'
+                                 '# CUARTOS\n[Motera] vs [Majiztral]\n') if x[0] == 'OCTAVOS'][0] == 'Motera'),
     ]
     for que, ok in casos:
         mal += not ok

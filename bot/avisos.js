@@ -2353,7 +2353,7 @@ export function favoritoDe(a, b, na, nb, mas = [], nmas = []) {
   return n && !n.includes(',') ? n : '';
 }
 
-export function ladoGanador(L, ronda, a, b, mas = []) {
+export function ladoGanador(L, ronda, a, b, mas = [], unico = false) {
   const rondas = (L && L.rondas) || [];
   // 🧮 con N lados (un «todos contra todos»): la letra del que pasó, o '' si todavía no se sabe
   const kl = [a, b].concat(mas || []).map(claveTurno);
@@ -2362,6 +2362,11 @@ export function ladoGanador(L, ronda, a, b, mas = []) {
     for (const bt of batallasDe(rondas[k])) {
       const ks = (bt[0] || []).map(claveTurno);
       if (!kl.every((x) => ks.includes(x))) continue;
+      // 🎲 `unico` (las apuestas): con un ganador «disputado» todavía no se sabe. Desde el 20/11/2026 la llave en vivo
+      // decide quién pasó también por parecido, como el ciclo (auditoría de los lectores, punto 32), y lo que se paga con
+      // Puntos de Tienda no se deshace: si otro lado de la ronda reclama el mismo nombre de la ronda siguiente, uno de los
+      // dos no es (CEU, 11/11/2026: «TEITO» y «Teito rap» los dos al «TEITO» de las semis). Ver `LlaveVivo.resolver()`
+      if (unico && bt[4] === 'disputado') return '';
       const pas = pasaronChat(rondas, k, bt).map(claveTurno);
       if (pas.length !== 1) return '';
       const i = kl.indexOf(pas[0]);
@@ -14186,7 +14191,8 @@ export class Avisos {
     for (const ap of vivas) {
       if (pedidos >= 3) break;
       const L = llaves.get(ap.llave);
-      const g = L ? ladoGanador(L, ap.ronda, ap.a, ap.b) : '';
+      // 🎲 sólo con un ganador único: el «disputado» no se paga (ver `ladoGanador()`), y a las horas se devuelve
+      const g = L ? ladoGanador(L, ap.ronda, ap.a, ap.b, [], true) : '';
       let estado = '', d = {};
       const vence = ahora - ap.abre > (L ? 8 : 6) * HORA;
       if (g || vence) {

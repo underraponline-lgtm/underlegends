@@ -4034,6 +4034,15 @@ const ok = (cond, que, det) => {
     { r: 'Semifinales', b: [[['Oasis 🇨🇱', 'OG'], '', '']] }] };
   ok(A.ladoGanador(L, 'Cuartos', 'Snow 🇨🇴', 'Oasis 🇨🇱') === 'B' && A.ladoGanador(L, 'Cuartos', 'OG', 'Ana') === 'A'
     && A.ladoGanador(L, 'Semifinales', 'Oasis 🇨🇱', 'OG') === '', 'quién ganó: el de la ronda siguiente o el escrito; si no, todavía no');
+  // 🎲 el ganador «disputado» (auditoría de los lectores, punto 32): RED BULL BATALLA (CEU, 11/11/2026), «TEITO» pasa por
+  // su nombre y «Teito rap», de la otra batalla, por parecido al mismo «TEITO». La llave lo muestra; la apuesta no se paga
+  {
+    const LD = { rondas: [{ r: 'Cuartos', b: [[['TEITO', 'KRIGAY'], 'TEITO', '', []], [['MARCOS', 'Teito rap'], 'Teito rap', '', [], 'disputado']] },
+      { r: 'Semifinales', b: [[['TEITO', 'BABIPH'], '', '', []]] }] };
+    ok(A.ladoGanador(LD, 'Cuartos', 'MARCOS', 'Teito rap') === 'B' && A.ladoGanador(LD, 'Cuartos', 'MARCOS', 'Teito rap', [], true) === ''
+      && A.ladoGanador(LD, 'Cuartos', 'TEITO', 'KRIGAY', [], true) === 'A',
+    'el ganador disputado se ve, pero la apuesta (con «único») no se paga; el de su nombre exacto sí');
+  }
   // 🌙 los duelos de esta noche (04/11/2026): entran a la forma y al cara a cara, y no se cuentan dos veces
   {
     const genteH = (l) => (l === 'Trio' ? [{ k: 'a', n: 'A' }, { k: 'b', n: 'B' }] : [{ k: l.toLowerCase(), n: l }]);
