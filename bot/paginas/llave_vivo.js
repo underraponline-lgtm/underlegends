@@ -45,7 +45,9 @@
     'SEMI FINAL': 'SEMIFINALES', 'SEMIFINAL': 'SEMIFINALES', 'SEMIS': 'SEMIFINALES',
     // y el plural con espacio de Urban Freestyle: ver `escuchar.ALIAS`
     'SEMI - FINALES': 'SEMIFINALES', 'SEMI-FINALES': 'SEMIFINALES', 'SEMI FINALES': 'SEMIFINALES',
-    'SEMI': 'SEMIFINALES', 'GRAN FINAL': 'FINAL' };
+    'SEMI': 'SEMIFINALES', 'GRAN FINAL': 'FINAL',
+    // 🔢 y en singular: «CUARTO DE FINAL» se leía FINAL (`escuchar.RONDA_NUMERO`)
+    'CUARTO DE FINAL': 'CUARTOS', 'OCTAVO DE FINAL': 'OCTAVOS' };
   // y `[ CYPHER ]` solo en su renglón es la fase previa (POESÍA CRUDA, 01/10): `escuchar.CYPHER_ENC`
   var CYPHER_ENC = /^[\W_]*(?:(?:fase|ronda)\s+(?:de\s+)?)?c[iy]pher[\W_]*$/i;
   // 🔑 y `PLAY - OFF | 4x4` como PRIMER título es la previa, si tiene menos batallas que lugares la ronda siguiente (GG
@@ -61,8 +63,22 @@
     // «Winner's Final», «Lost Bracket 1st round», «Loser's Final» (FFA, 07/10/2026): `escuchar.RONDA`
     '(?:WINNER|LOSER)[\\x27\\u2019]?S?\\s+FINAL|' +
     '(?:WINNERS?|LOSERS?|LOST|UPPER|LOWER)\\s*-?\\s*BRACKETS?|' +
+    // 🔢 «8vos de Final», «4tos», «16avos» y «1/8 de final» no son la final (#562 FMS ZZZ, LKR, 02/11/2026: una sola
+    // «Final» de 8 batallas, y Calíz campeón por ganar una de primera ronda). La fracción, sólo con «final» detrás
+    // («RAP EXHIBITION 1/8» es la edición 1 de 8), y el ordinal sólo en plural («4to lugar» es el podio). Ver
+    // `escuchar.RONDA_NUMERO`; el nombre lo da `nombreDeRonda()`
+    '(?:16|8)\\s*-?\\s*A?VOS|4\\s*-?\\s*TOS|1\\s*\\/\\s*(?:16|8|4|2)\\s*(?:DE\\s+)?FINAL(?:ES)?|' +
+    '(?:OCTAVO|CUARTO)\\s+DE\\s+FINAL|' +
     'FILTROS?|CLASIFICATORIAS?|PRELIMINARES|DIECISEISAVOS|OCTAVOS|' +
     'CUARTOS(?:\\s+DE\\s+FINAL)?|SEMI\\s*-?\\s*FINAL(?:ES)?|SEMIS?|TERCER\\s+LUGAR|GRAN\\s+FINAL|FINAL';
+  // 🔢 el nombre de la ronda de lo que encontró `buscarRonda()`, también la que dice el número: `escuchar.nombre_de_ronda()`
+  var RONDA_DE_NUMERO = { '16': 'DIECISEISAVOS', '8': 'OCTAVOS', '4': 'CUARTOS', '2': 'SEMIFINALES' };
+  function nombreDeRonda(e) {
+    e = String(e || '').toUpperCase().replace(/\s+/g, ' ').trim();
+    var m = /^(?:1\s*\/\s*)?(16|8|4|2)(?!\d)/.exec(e);
+    if (m) return RONDA_DE_NUMERO[m[1]];
+    return ALIAS[e] || e;
+  }
   var PALABRA = /[\p{L}\p{N}_]/u;
   var SEP = /🆚|<a?:VSF?:\d+>|:vsf?:|\bvs\.?\b/i;
   // y «Ganado #» / «Ganador:» delante del primero (MORTAL KOMBAT MAPACHE CUP, DDF, 11/10/2026): `escuchar.ETIQUETA_CRUCE`
@@ -839,12 +855,13 @@
       // el «PLAY-OFF» de arriba: se confirma abajo, con la ronda siguiente (`escuchar.PLAY_OFF`)
       var po = sinPlayOff !== true && !actual && !m && !nombres.length && PLAY_OFF.test(l.trim());
       if ((m || cy || po) && !nombres.length) {
-        var e = (cy || po) ? 'FILTROS' : m[0].toUpperCase().replace(/\s+/g, ' ').trim();
+        // 🔢 también la ronda que dice el número («8vos de Final»): `nombreDeRonda()`
+        var e = (cy || po) ? 'FILTROS' : nombreDeRonda(m[0]);
         // 🔢 «SEMIFINAL 1» y «SEMIFINAL 2» son una sola ronda (Backtime, FFA, 25/11/2026): `escuchar._rondas_crudas()`
         if (m && actual && doble(ALIAS[e] || e) === actual && RONDA_NUMERADA.indexOf(actual) >= 0 &&
             /\d/.test(l.slice(m.index + m[0].length))) return;
         if (actual && bats.length) out.push([actual, bats]);
-        actual = doble(ALIAS[e] || e);
+        actual = doble(e);
         bats = [];
         if (po) playOff = true;
         return;
@@ -2052,8 +2069,8 @@
             return;
           }
           if (r && !ns.length) {
-            var e = r[0].toUpperCase().replace(/\s+/g, ' ').trim();
-            e = ALIAS[e] || e;
+            // 🔢 también la ronda que dice el número («8vos de Final»): `nombreDeRonda()`
+            var e = nombreDeRonda(r[0]);
             if (ORDEN.indexOf(e) < 0) return;
             if (cur && cur.bats.length && cur.r && ORDEN.indexOf(e) < ORDEN.indexOf(cur.r)) { cerrar(cur); cur = null; }
             if (!cur) cur = { canal: c, sv: m.sv || '', g: String(m.g || ''), id: String(m.id), pub: pub, ed: +m.ed || pub, r: null, bats: [] };

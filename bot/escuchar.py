@@ -162,7 +162,9 @@ ALIAS = {'CLASIFICATORIA': 'CLASIFICATORIAS', 'CUARTOS DE FINAL': 'CUARTOS',
          'SEMI - FINALES': 'SEMIFINALES', 'SEMI-FINALES': 'SEMIFINALES',
          'SEMI FINALES': 'SEMIFINALES',
          'SEMIS': 'SEMIFINALES', 'SEMI': 'SEMIFINALES',
-         'GRAN FINAL': 'FINAL'}
+         'GRAN FINAL': 'FINAL',
+         # 🔢 y en singular: «CUARTO DE FINAL» se leía FINAL (ver `RONDA_NUMERO`)
+         'CUARTO DE FINAL': 'CUARTOS', 'OCTAVO DE FINAL': 'OCTAVOS'}
 
 # 🔑 DOBLE ELIMINACIÓN. Dlx, 07/10/2026, con la plantilla de 8 de PLEXKITS: *«haz que el bot reconozca este tipo de
 # llaves y formato»*, y a las preguntas: el puesto «por dónde cae» y las batallas de las dos llaves cuentan como duelos.
@@ -205,15 +207,47 @@ CYPHER_ENC = re.compile(r'^[\W_]*(?:(?:fase|ronda)\s+(?:de\s+)?)?c[iy]pher[\W_]*
 # ⚠️ Y `FILTROS` ES UNA RONDA. La guia de formatos de Dlx (§3.6) dice que
 # aparece en ~18 de 78 eventos; sin esto sus batallas quedaban antes del
 # primer encabezado reconocido y se tiraban enteras.
+#
+# 🔢 «8VOS DE FINAL» NO ES LA FINAL (#562 FMS ZZZ, LKR, 02/11/2026). `RONDA` conocía «OCTAVOS» y «CUARTOS DE FINAL» con
+# letras; escrito con el número —«8vos de Final», «4tos», «16avos», «1/8 de final»— lo único que encontraba era el
+# «FINAL» del final del renglón, y cada ronda de la llave pasaba a ser una final. En el #562 el ciclo leyó UNA ronda
+# «Final» con 8 batallas, una con ganador, y la cargó: Calíz cobró campeón (10.000) por ganar una batalla de primera
+# ronda, y Leonart subcampeón (3.750). Su texto ya no existe —se borró de Discord antes de la corrida siguiente—, así
+# que es la causa probable y no la comprobada; la forma sí está en el caché del lector: FMS DAY de FDS (26 y
+# 27/04/2026) titula «## 8vos de Final :» y «## 4tos de Final :»: el 26 se leía FINAL ×8, FINAL ×2 y la semi, y
+# el 27, FINAL ×3 y la semi. El freno de después, por si otra forma lo vuelve a hacer, es
+# `llaves_a_entrada.tiene_campeon()`.
+# ⚠️ LA FRACCIÓN, SÓLO CON «FINAL» DETRÁS: «RAP EXHIBITION 1/8» (Snake Rap, 22/09/2026) es la edición 1 de 8, no los
+# octavos. Y EL ORDINAL, SÓLO EN PLURAL: «4to lugar» es el podio (`CUARTO`) y «3ERO Y 4TO», el tercer puesto
+# (`TERCER_ENC`). El singular con letras va sólo con «DE FINAL» («CUARTO DE FINAL»), que es lo que hoy se leía FINAL.
+# El nombre de la ronda lo da `nombre_de_ronda()`.
+RONDA_NUMERO = (r'(?:16|8)\s*-?\s*A?VOS|4\s*-?\s*TOS|1\s*/\s*(?:16|8|4|2)\s*(?:DE\s+)?FINAL(?:ES)?|'
+                r'(?:OCTAVO|CUARTO)\s+DE\s+FINAL')
 RONDA = re.compile(
     r'\b((?:LLAVES?|BRACKETS?|CUADROS?|LADOS?)\s+DE\s+(?:LOS\s+)?(?:GANADORES|PERDEDORES)|'
     # 🔑 COMO LO ESCRIBE FFA (Doble Eliminación Vol. 2, 07/10/2026): «Winner's Final», «Lost Bracket 1st round»,
     # «Loser's Final». Sin esto «Winner's Final» se leía FINAL —la gran final— y la de perdedores no se veía
     r'(?:WINNER|LOSER)[\x27\u2019]?S?\s+FINAL|'
-    r'(?:WINNERS?|LOSERS?|LOST|UPPER|LOWER)\s*-?\s*BRACKETS?|'
+    r'(?:WINNERS?|LOSERS?|LOST|UPPER|LOWER)\s*-?\s*BRACKETS?|' + RONDA_NUMERO + '|'
     r'FILTROS?|CLASIFICATORIAS?|PRELIMINARES|DIECISEISAVOS|OCTAVOS|'
     r'CUARTOS(?:\s+DE\s+FINAL)?|SEMI\s*-?\s*FINAL(?:ES)?|SEMIS?|'
     r'TERCER\s+LUGAR|GRAN\s+FINAL|FINAL)\b', re.I)
+#: 🔢 la ronda que dice el número: «8vos» y «1/8 de final» son octavos (`RONDA_NUMERO`)
+_RONDA_DE_NUMERO = {'16': 'DIECISEISAVOS', '8': 'OCTAVOS', '4': 'CUARTOS', '2': 'SEMIFINALES'}
+
+
+def nombre_de_ronda(e):
+    """El nombre de la ronda —el de `ORDEN`, o el que traía— de lo que encontró `RONDA` (`m.group(1)`).
+
+    🔢 Existe por `RONDA_NUMERO`: «8vos de Final» y «1 / 8 de final» se escriben de mil maneras y no entran en
+    `ALIAS`, que busca el texto exacto. Los lectores que arman rondas pasan por acá —`_rondas_crudas()`,
+    `llaves_de_veredictos()` y `llaves_a_entrada.fase_sin_batallas()`—, y la página por su gemela, `nombreDeRonda()` de
+    `bot/paginas/llave_vivo.js`."""
+    e = re.sub(r'\s+', ' ', str(e or '').upper()).strip()
+    m = re.match(r'(?:1\s*/\s*)?(16|8|4|2)(?!\d)', e)
+    if m:
+        return _RONDA_DE_NUMERO[m.group(1)]
+    return ALIAS.get(e, e)
 
 # 🔑 EL «PLAY-OFF» DE FDS ES LA PREVIA, NO LOS OCTAVOS. GG SANGRERAP #6 (#529, 26/10/2026) abre con `PLAY - OFF | 4x4 -
 # 4 entradas` y abajo dos batallas —Raizer vs Teo, Tokio vs giansito vs Miniboy— por dos lugares en los cuartos; los
@@ -1502,7 +1536,8 @@ def _rondas_crudas(texto, _play_off=True):
         # 🔑 y `PLAY - OFF | 4x4` como PRIMER título es la previa, si no llena la ronda siguiente: ver `PLAY_OFF`
         po = _play_off and actual is None and not nombres and not m and PLAY_OFF.match(l.strip())
         if (m or cy or po) and not nombres:
-            e = 'FILTROS' if (cy or po) else re.sub(r'\s+', ' ', m.group(1).upper()).strip()
+            e = 'FILTROS' if (cy or po) else nombre_de_ronda(m.group(1))
+            # 🔢 el nombre de la ronda, también la que dice el número («8vos de Final»): ver `nombre_de_ronda()`
             # 🔢 «SEMIFINAL 1» Y «SEMIFINAL 2» SON UNA SOLA RONDA (Backtime, FFA, 25/11/2026): con un título por batalla
             # la ronda salía partida en dos, y los cuartos miraban sólo la primera para saber quién pasó: Monet y Drex,
             # que estaban en la segunda, «no aparecían después». Sólo con el número del cruce en el título y en las
@@ -1512,7 +1547,7 @@ def _rondas_crudas(texto, _play_off=True):
                 continue
             if actual and bats:
                 out.append((actual, bats))
-            actual, bats = _doble(ALIAS.get(e, e)), []
+            actual, bats = _doble(e), []
             play_off = play_off or bool(po)
             continue
         # 🔴 LA LINEA DEL PODIO NO ES UNA BATALLA. `CAMPEÓN: [Cj] [Zignos]`
@@ -5365,8 +5400,8 @@ def llaves_de_veredictos(rows):
                            'lineas': ['`[ FILTROS ]`'], 'po': True, 'en_po': True, 'po_n': 1}
                     continue
                 if r and not ns:
-                    e = re.sub(r'\s+', ' ', r.group(1).upper()).strip()
-                    e = ALIAS.get(e, e)
+                    # 🔢 también la ronda que dice el número («8vos de Final»): ver `nombre_de_ronda()`
+                    e = nombre_de_ronda(r.group(1))
                     if e not in ORDEN:
                         continue
                     if cur and cur['bats'] and cur['r'] and ORDEN.index(e) < ORDEN.index(cur['r']):
@@ -6262,6 +6297,7 @@ def _self_check():
     mal += _check_corona()
     mal += _check_con_y()
     mal += _check_replica()
+    mal += _check_ronda_numero()
     print('\n  la Parte 2 de la guía: cupo vacío, letras de fantasía')
     casos = [
         ('`X 🆚 [SUPLENTE]` no es una batalla',
@@ -6532,6 +6568,91 @@ def _self_check():
          == [('CUARTOS', [['mati cerna', 'vandu'], ['tuca', 'malasia'], ['soneto', 'makma'], ['agus', 'nc']])]),
         ('y un equipo partido en dos renglones se sigue juntando (`⌞Hassan +` con los otros abajo)',
          unir_continuadas('⌞Hassan 🇪🇬 +\nAna + Bea⌝ vs ⌞C + D + E⌝') == '⌞Hassan 🇪🇬 + Ana + Bea⌝ vs ⌞C + D + E⌝'),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+    return mal
+
+
+#: 🔢 FMS DAY, Clasificatorio God Level (FDS, 26/04/2026), entera y como la escribió el organizador: «8vos de Final» y
+#: «4tos de Final» se leían FINAL ×8 y FINAL ×2. Es la forma de la que salió el #562 (ver `RONDA_NUMERO`)
+LLAVE_FMS_DAY = (
+    '```fix\n-   〢FMS DAY --> Clasificatorio God Level:  Domingo 26/04/2026〡16:40 \n```\n-# || @everyone ||\n'
+    '## __**<:GodLevelBlack:1497645327300431992> 8vos de Final : **__\n'
+    '-#  >  〢Manolo <:vs:1490425762552221766>  ŤøƘĪØ 〡 __** <t:1777153200:t>     **__ \n'
+    '-#  >  〢Tuvieja <:vs:1490425762552221766>  gluee〡 __**  <t:1777154400:t>  **__\n'
+    '-#  >  〢Tamalezzy <:vs:1490425762552221766>  Oshoee〡 __**  <t:1777155600:t>   **__ \n'
+    '-#  >  〢Sol <:vs:1490425762552221766>  Zack_159654〡 __** <t:1777156800:t>   **__\n'
+    '-#  >  〢eseeka <:vs:1490425762552221766> Juancito〡 __** <t:1777158000:t>   **__\n'
+    '-#  >  〢Oh <:vs:1490425762552221766> céim〡 __** <t:1777159200:t>   **__\n'
+    '-#  >  〢Cholito <:vs:1490425762552221766> Mijail〡 __** <t:1777160400:t>   **__\n'
+    '-#  >  〢Alejo Goat <:vs:1490425762552221766> Mato〡 __** <t:1777161600:t>   **__\n\n'
+    '## __**<:GodLevelBlack:1497645327300431992> 4tos de Final : **__\n'
+    '-#  >  〢¿¿ <:vs:1490425762552221766>  ??〡 __** <t:1777162800:t>    **__ \n'
+    '-#  >  〢¿¿ <:vs:1490425762552221766>  ??〡 __** <t:1777164000:t>    **__ \n'
+    '-#  >  〢¿¿ <:vs:1490425762552221766>  ??〡 __** <t:1777165200:t>    **__ \n'
+    '-#  >  〢¿¿ <:vs:1490425762552221766>  ??〡 __** <t:1777166400:t>    **__ \n\n'
+    '## __**<:GodLevelBlack:1497645327300431992> Semifinales : **__\n'
+    '-#  >  〢¿¿ <:vs:1490425762552221766>  ??〡 __** <t:1777168800:t>     **__ \n'
+    '-#  >  〢¿¿ <:vs:1490425762552221766>  ??〡 __** <t:1777170000:t>     **__ \n\n'
+    '## __**<:GodLevelBlack:1497645327300431992> La Gran Final : **__\n'
+    '-#  >  〢¿¿ <:vs:1490425762552221766>  ??〡 __** <t:1777171200:t>      **__')
+#: 🔢 las 8 batallas del #562 (FMS ZZZ, LKR, 02/11/2026), como quedaron en `datos/llaves_t1.json`, con su primera ronda
+#: titulada con el número. El texto de verdad se borró de Discord: es la causa probable, no la comprobada
+LLAVE_562 = ('# Freestyle Master Series ZZZ\n## 8VOS DE FINAL\nCalíz 🆚 Leonar-T 🇲🇽\n'
+             'Bootrax humilde🇵🇪 🆚 Hotaru Adeyemi 🇮🇹\nHirex🇨🇴 🆚 teito 🇨🇴\nKeish🇪🇸 🆚 Chop 🇭🇳\nLiam 🇭🇳 🆚 Ricard 🇪🇨\n'
+             'Mc dl 🇲🇽 🆚 revivimos\nMrkude 🇦🇷 🆚 King Chile🇨🇱\nTerry 🇦🇷 🆚 Dios 🇲🇽\n## 4TOS DE FINAL\nCalíz 🆚 ⌞⌝\n')
+
+
+def _check_ronda_numero():
+    """🔢 Las rondas escritas con número no son la final (auditoría de los lectores del 19/11/2026, punto 7): el FMS DAY
+    de FDS (26/04/2026) entero, la forma del #562 (FMS ZZZ, LKR, 02/11/2026) y lo que NO es una ronda aunque traiga el
+    número. Ver `RONDA_NUMERO` y `nombre_de_ronda()`."""
+    mal = 0
+    print('\n  las rondas con número: «8vos de Final» no es la final')
+
+    def forma(t):
+        return [(r, len(b)) for r, b in rondas_de(traducir(plano(t)))]
+
+    def ronda(l):
+        m = RONDA.search(l)
+        return nombre_de_ronda(m.group(1)) if m else None
+    t0 = 1793656800000                     # 02/11/2026 22:00 UTC, la hora del #562
+
+    def fila(seg, texto):
+        ms = t0 + seg * 1000
+        return {'id': str((ms - _EPOCA_DISCORD) << 22), 'canal': 'v', 'sv': 'LKR', 'g': '77', 'autor': 'org',
+                'pub': ms, 'ed': ms, 'texto': texto}
+    ver = llaves_de_veredictos([fila(0, '# 8VOS DE FINAL'), fila(10, 'Calíz 🆚 Leonar-T 🇲🇽'), fila(20, 'Calíz'),
+                                fila(30, 'Hirex🇨🇴 🆚 teito 🇨🇴'), fila(40, 'teito'),
+                                fila(50, '# 4TOS DE FINAL'), fila(60, 'Calíz 🆚 teito 🇨🇴'), fila(70, 'Calíz')])
+    casos = [
+        ('FMS DAY (FDS, 26/04/2026): «8vos de Final» son los octavos y «4tos de Final» los cuartos, no dos finales',
+         forma(LLAVE_FMS_DAY) == [('OCTAVOS', 8), ('CUARTOS', 2), ('SEMIFINALES', 1)]),
+        ('#562 (LKR, 02/11/2026): «8VOS DE FINAL» son 8 octavos y Calíz pasa a cuartos; no hay final ni campeón',
+         forma(LLAVE_562) == [('OCTAVOS', 8), ('CUARTOS', 1)]
+         and [g for r, _l, g, _z in resolver(traducir(plano(LLAVE_562))) if g] == ['Calíz']
+         and not any(r == 'FINAL' for r, _l, _g, _z in resolver(traducir(plano(LLAVE_562))))),
+        ('… y el freno de antes no cambia: «FINAL» sola sigue siendo la final (así se leyó el #562)',
+         forma(LLAVE_562.replace('8VOS DE FINAL', 'FINAL').replace('## 4TOS DE FINAL\nCalíz 🆚 ⌞⌝\n', ''))
+         == [('FINAL', 8)]),
+        ('las otras formas: «16avos», «16vos», «1/8 de final», «1 / 4 de final», «1/2 final» y «CUARTO DE FINAL»',
+         [ronda(x) for x in ('# 16AVOS DE FINAL', '16vos', '**1/8 de final**', '1 / 4 de final', '1/2 final',
+                             '[ CUARTO DE FINAL ]', 'OCTAVO DE FINAL', '1/16 de finales')]
+         == ['DIECISEISAVOS', 'DIECISEISAVOS', 'OCTAVOS', 'CUARTOS', 'SEMIFINALES', 'CUARTOS', 'OCTAVOS',
+             'DIECISEISAVOS']),
+        ('lo de antes, igual: «OCTAVOS DE FINAL», «CUARTOS DE FINAL», «GRAN FINAL», «FINAL»',
+         [ronda(x) for x in ('OCTAVOS DE FINAL', 'CUARTOS DE FINAL', 'GRAN FINAL', '# FINAL')]
+         == ['OCTAVOS', 'CUARTOS', 'FINAL', 'FINAL']),
+        ('#veredictos también: «# 8VOS DE FINAL» y «# 4TOS DE FINAL» son octavos y cuartos',
+         bool(ver) and [b[0] for b in ver[0]['batallas']] == ['OCTAVOS', 'OCTAVOS', 'CUARTOS']),
+        ('NO la fracción sin «final»: «RAP EXHIBITION 1/8» (Snake Rap, 22/09/2026) es la edición 1 de 8',
+         ronda('🎙️🥷🏼 __**RAP EXHIBITION 1/8**__ 🥷🏼🎙️') is None and ronda('Sábado 1/8') is None),
+        ('NO el ordinal en singular: «4to lugar» es el podio y «3ERO Y 4TO» el tercer puesto',
+         ronda('# VANDU 🏅 **4to lugar**') is None and ronda('••• 3ERO Y 4TO •••') is None
+         and bool(TERCER_ENC.search('••• 3ERO Y 4TO •••'))),
+        ('NO un número pegado a un nombre: «J8vos» ni «34tos»', ronda('J8vos') is None and ronda('34tos') is None),
     ]
     for que, ok in casos:
         mal += not ok

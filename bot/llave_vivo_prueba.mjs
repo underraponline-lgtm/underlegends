@@ -681,6 +681,27 @@ console.log('\n9 · lo de la pasada del 18/11: participantes, el tercero y el ar
     ganDe('# CUARTOS\n[Ana] vs [Bea]\n[Cami] vs [Juan y Pedro]\n# FINAL\n[Ana] vs [Pedro y Juan]\n', 'Cuartos', 'Cami') === '' &&
     ganDe(t602, 'Octavos', 'TOBALSILLO Y MARK') === 'TOBALSILLO Y MARK' &&
     ganDe('# CUARTOS\n[Ana] vs [Bea]\n[Cami] vs [TOBALSILLO Y MARK]\n# FINAL\n[Ana] vs [MARK Y TOBALSILLO]\n', 'Cuartos', 'Cami') === '');
+  // 🔢 las rondas escritas con número no son la final (auditoría de los lectores del 19/11/2026, punto 7): lo que muestra
+  // la página. Ver `escuchar.RONDA_NUMERO` y `nombreDeRonda()`
+  const llaveDe = (re) => { const c = casos.find((x) => re.test(x.que)); return c ? LV.aLlave({ id: '1', texto: c.texto }) : null; };
+  const formaDe = (Ln) => (Ln ? Ln.rondas.map((R) => R.r + ' ' + R.b.length) : null);
+  const fms = llaveDe(/^FDS · FMS DAY, Clasificatorio/), l562 = llaveDe(/^#562 FMS ZZZ/), otrasN = llaveDe(/^… las otras formas: «16avos/);
+  ok('FMS DAY (FDS, 26/04/2026): la página muestra octavos, cuartos y semis, no dos finales',
+    js(formaDe(fms)) === js(['Octavos 8', 'Cuartos 2', 'Semifinales 1']), js(formaDe(fms)));
+  const pasa562 = l562 ? l562.rondas[0].b.filter((b) => b[1]).map((b) => b[1]) : null;
+  ok('#562 (LKR, 02/11/2026): con «8VOS DE FINAL», 8 octavos y Calíz pasa a cuartos; sin final, la llave no terminó',
+    js(formaDe(l562)) === js(['Octavos 8', 'Cuartos 1']) && js(pasa562) === js(['Calíz']) && l562.terminada === false,
+    js([formaDe(l562), pasa562, l562 && l562.terminada]));
+  ok('«16avos de final», «1/8 DE FINAL», «CUARTO DE FINAL» y «1 / 2 FINAL», cada una su ronda; «🏅 4to lugar» no es una batalla',
+    js(formaDe(otrasN)) === js(['Dieciseisavos 2', 'Octavos 4', 'Cuartos 2', 'Semifinales 1', 'Final 1']), js(formaDe(otrasN)));
+  // (en #veredictos, como `escuchar.llaves_de_veredictos()`: «# 8VOS DE FINAL» abre los octavos)
+  const t0v = 1793656800000, idv = (s) => String((BigInt(t0v + s * 1000) - 1420070400000n) << 22n);
+  const filaV = (s, texto) => ({ id: idv(s), canal: 'v', sv: 'LKR', g: '77', autor: 'org', pub: t0v + s * 1000, ed: t0v + s * 1000, texto });
+  const lv562 = LV.llavesDeVeredictos([filaV(0, '# 8VOS DE FINAL'), filaV(10, 'Calíz 🆚 Leonar-T 🇲🇽'), filaV(20, 'Calíz'),
+    filaV(30, 'Hirex🇨🇴 🆚 teito 🇨🇴'), filaV(40, 'teito'), filaV(50, '# 4TOS DE FINAL'), filaV(60, 'Calíz 🆚 teito 🇨🇴'), filaV(70, 'Calíz')]);
+  ok('#veredictos también: «# 8VOS DE FINAL» y «# 4TOS DE FINAL» son octavos y cuartos (`escuchar.llaves_de_veredictos()`)',
+    lv562.length === 1 && js(lv562[0].batallas.map((b) => b[0])) === js(['OCTAVOS', 'OCTAVOS', 'CUARTOS']),
+    js(lv562.map((x) => x.batallas.map((b) => b[0]))));
   const fuenteLV = readFileSync(join(aqui, 'paginas', 'llave_vivo.js'), 'utf8');
   ok('llave_vivo.js sin lookbehind (Safari < 16.4 no lo entiende y tumba el archivo entero)', !/\(\?<[=!]/.test(fuenteLV),
     (fuenteLV.match(/.*\(\?<[=!].*/g) || []).join('\n'));

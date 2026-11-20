@@ -3507,8 +3507,8 @@ def fase_sin_batallas(texto):
             if cy:
                 actual = 'CYPHER'
             else:
-                e = re.sub(r'\s+', ' ', m.group(1).upper()).strip()
-                e = E.ALIAS.get(e, e)
+                # 🔢 también la ronda que dice el número («8vos de Final»): ver `escuchar.nombre_de_ronda()`
+                e = E.nombre_de_ronda(m.group(1))
                 actual = e if e in FASE_PREVIA else None
             gente, bats = 0, 0
             continue
@@ -5521,12 +5521,78 @@ def duplicados_cargados(cargadas=None):
     return sorted(out)
 
 
-def tiene_campeon(filas):
+def final_como_llave(filas, dudas=()):
+    """🔎 La final de una llave como la leyó el bot, armada como las de `datos/llaves_t1.json` —`{'rondas': [{'r':
+    'Final', 'b': [[lados, ganador, nota], …]}]}`— para preguntarle a `finales.forma_ok()` si tiene forma de llave.
+
+    Cada batalla UNA vez. La de tres o cuatro bandas es una fila por cada uno que cae (`filas_de()`), y la de «nadie
+    siguió» de ✅ Decidir, una por cada uno contra el primero: acá vuelven a ser una —el mismo primero, el mismo que
+    pasó y la misma marca—, como al guardarla (`llaves_web._juntar()`). `dudas`: las batallas sin ganador de
+    `filas_de()`, `(evento, ronda, quiénes, razón, lados, …)`."""
+    bats, juntas = [], {}
+    for f in filas or ():
+        if str(f.get('ronda') or '').strip().lower() != 'final':
+            continue
+        nota = str(f.get('notas') or '')
+        b = [[f.get('ladoA') or '', f.get('ladoB') or ''], f.get('ganador') or '', nota]
+        if 'banda' in nota.lower() or 'nadie siguió' in nota.lower():
+            k = (E.norm(f.get('ladoA')), E.norm(f.get('ganador')), nota.split(';')[0].strip())
+            if k in juntas:
+                juntas[k][0].append(b[0][1])
+                continue
+            juntas[k] = b
+        bats.append(b)
+    for d in dudas or ():
+        if len(d) >= 5 and E.nombre_de_ronda(d[1]) == 'FINAL':
+            bats.append([list(d[4]), '', 'sin ganador'])
+    return {'rondas': [{'r': 'Final', 'b': bats}]}
+
+
+def sin_campeon(limpias, d_grupo, hq, en_pausa=lambda: False, forma=True):
+    """🏁 Qué se hace con la llave de este grupo: `None` si tiene campeón y se carga; si no, `'en curso'` (espera, sin
+    preguntar nada a Dlx), `'mal leída'` o `'incompleta'` («Bracket incompleto» en ✅ Decidir). `hq`: las horas que lleva
+    quieta (`horas_quieta()`); `en_pausa()`, si el organizador avisó que sigue otro día (`pausada()`: se le pregunta
+    sólo si hace falta).
+
+    🔎 `'mal leída'` es la que tiene ganador en la final y no forma de llave (`tiene_campeon()`: el #562). Va a ✅
+    Decidir como «Evento dudoso» —«No cuenta», o «Sí cuenta», que la carga como está— y NO como «Bracket incompleto»:
+    ahí cada «Ganó X» le pagaría la final a todos los de las otras batallas (`con_campeon()`: «nadie siguió», y cada uno
+    cobra esa ronda). Mientras se juega espera igual que cualquiera: el #562 se leyó 21 minutos después de publicado.
+    `forma=False`: lo que Dlx ya dijo —un «Sí cuenta», la final o el campeón que eligió— manda sobre la forma."""
+    if tiene_campeon(limpias, d_grupo if forma else None):
+        return None
+    # 📢 o en pausa, si el organizador avisó que sigue otro día (`pausada()`; sólo se le pregunta al vigía cuando ya pasó
+    # la espera de siempre)
+    if hq is not None and (hq < QUIETA_H or (hq < PAUSADA_H and en_pausa())):
+        return 'en curso'
+    return 'mal leída' if forma and tiene_campeon(limpias) else 'incompleta'
+
+
+def tiene_campeon(filas, dudas=None):
     """`True` si alguna fila es la FINAL con ganador: se sabe quién ganó.
 
     🔴 EN LA DOBLE, LA ÚLTIMA FINAL (FFA, Doble Eliminación Vol. 2, 08/10/2026). Si el que viene de perdedores gana
     la gran final, se juega otra —la revancha— y la primera ya tiene ganador (`escuchar._resolver_doble()`): con
-    «alguna fila» la llave se cargaba mientras se jugaba la segunda, sin campeón. Ahí manda la última."""
+    «alguna fila» la llave se cargaba mientras se jugaba la segunda, sin campeón. Ahí manda la última.
+
+    🔎 Y CON FORMA DE LLAVE, si vienen las batallas sin ganador (`dudas`): #562 FMS ZZZ (LKR, 02/11/2026). El ciclo la
+    vio a medio jugar, unos 21 minutos después de publicada, leyó UNA ronda «Final» con 8 batallas —una con ganador— y
+    la cargó: Calíz cobró campeón (10.000) por ganar una batalla de primera ronda, y Leonart subcampeón (3.750). Antes
+    de la corrida siguiente la llave se borró de Discord, y el evento quedó así. Una final tiene a lo sumo dos batallas
+    (la final y el tercer puesto): es la regla de `finales.forma_ok()`, que hasta hoy se miraba recién al preguntarle
+    al organizador y a las 48 h, con el evento ya cargado. Medido el 20/11/2026 sobre los 298 eventos de
+    `datos/llaves_t1.json`: sólo la #562 no la cumple (la #533, con sus tres finales, ya se partió en tres eventos).
+    Una llave sin forma de llave NO tiene campeón: no se carga, y quien llama decide qué se hace con ella. Sin
+    `dudas`, como antes: quien sólo quiere saber si ya hay ganador —para no ir a buscarlo a la llave, a la final o al
+    campeón de ✅ Decidir— no mira la forma."""
+    if dudas is not None:
+        try:
+            import finales as FIN
+            if not FIN.forma_ok(final_como_llave(filas, dudas)):
+                return False
+        except ImportError:
+            pass
+
     def es(f, r):
         return str(f.get('ronda') or '').strip().lower() == r
     fin = [f for f in filas if es(f, 'final')]
@@ -5539,6 +5605,9 @@ def tiene_campeon(filas):
                for f in fin)
 
 
+#: 🔎 por qué no se cargó la llave sin forma de llave (`tiene_campeon()`): lo lee Dlx en ✅ Decidir, «No sumó nada porque…»
+MAL_LEIDA = ('la final tiene %d batallas, y una final tiene a lo sumo dos (la final y el tercer puesto): lo más seguro '
+             'es que el bot leyó mal la llave. Si la llave está bien, «Sí cuenta» la carga como está')
 #: 🏆 la nota de la final que se carga sin campeón (R24 de ✅ Decidir): la lee `motor.procesar()`
 SIN_CAMPEON_NOTA = 'sin campeón'
 #: 🥈 la nota de las semis de una llave «sin final» (R26): cobran la semifinal con `cobra:`
@@ -5875,6 +5944,66 @@ def _self_check():
         ('sin ninguna hora: None, y quien llama la da por quieta',
          horas_quieta({'llaves': [{'cuando': '', 'editado': ''}]},
                       ahora) is None),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+
+    # 🔎 LA LLAVE SIN FORMA DE LLAVE NO TIENE CAMPEÓN (auditoría de los lectores del 19/11/2026, punto 7): #562 FMS ZZZ
+    # (LKR, 02/11/2026), con sus 8 batallas como quedaron en `datos/llaves_t1.json` y el veredicto que le dio a Calíz la
+    # suya (#veredictos, 22:14 UTC, unos 11 minutos después de publicada la llave). Ver `tiene_campeon()`
+    print('\n  la llave sin forma de llave no tiene campeón: la «Final» de 8 del #562')
+    _v562 = [{'id': '1566938693443391491', 'sv': 'LKR', 'g': str(h.get('guild')), 'pub': 1793657696000,
+              'a': 'Leonar-T 🇲🇽', 'b': 'Calíz', 'ganador': 'Calíz', 'votos': '2–1'}]
+    _t562 = E.LLAVE_562.replace('8VOS DE FINAL', 'FINAL').replace('## 4TOS DE FINAL\nCalíz 🆚 ⌞⌝\n', '')
+    _ver_antes = E._VER_BATALLAS[0]
+    E._VER_BATALLAS[0] = _v562
+    try:
+        f562, d562, _s = filas_de(dict(h, texto=_t562, cuando='2026-11-02T22:03:45+00:00'))
+        f8v, d8v, _s = filas_de(dict(h, texto=E.LLAVE_562, cuando='2026-11-02T22:03:45+00:00'))
+    finally:
+        E._VER_BATALLAS[0] = _ver_antes
+
+    def fin(a, b, g='', nota=''):
+        return {'ronda': 'final', 'ladoA': a, 'ladoB': b, 'ganador': g, 'notas': nota}
+    _tri = [fin('Ana', 'Bea', 'Ana', 'triple (3 bandas)'), fin('Ana', 'Cami', 'Ana', 'triple (3 bandas)')]
+    _cero = [dict(fin('', x), notas='triple (4 bandas, pasan 0)') for x in ('Ana', 'Bea', 'Cami', 'Dora')]
+    _nadie = [fin('Ana', 'Bea', '', 'cobra: Ana; cobra: Bea; cobra: Cami; nadie siguió: ✅ Decidir'),
+              fin('Ana', 'Cami', '', 'cobra: Ana; cobra: Bea; cobra: Cami; nadie siguió: ✅ Decidir')]
+    _n = lambda f, d=(): len(final_como_llave(f, d)['rondas'][0]['b'])     # noqa: E731
+    casos = [
+        ('#562 como se leyó —una «Final» de 8, y Calíz ganó la suya por #veredictos—: sin mirar la forma había campeón '
+         '(y se cargó); mirándola, no',
+         tiene_campeon(f562) and not tiene_campeon(f562, d562) and _n(f562, d562) == 8
+         and [f['ganador'] for f in f562 if f['ronda'] == 'final'] == ['Caliz🇲🇽']),
+        ('… y con «8VOS DE FINAL» son octavos: Calíz pasa, y sin final no hay campeón (`escuchar.RONDA_NUMERO`)',
+         [f['ronda'] for f in f8v] == ['octavos'] and {str(d[1]) for d in d8v} == {'OCTAVOS'}
+         and not tiene_campeon(f8v, d8v)),
+        ('una final de verdad sigue teniendo campeón: la final y el tercer puesto que la llave no marcó',
+         tiene_campeon([fin('Ana', 'Bea', 'Ana')], [('X', 'FINAL', 'Cami vs Dora', 'x', ['Cami', 'Dora'])])),
+        ('… la de tres bandas (dos filas, una batalla), y la doble con la revancha (FFA, 08/10)',
+         _n(_tri) == 1 and tiene_campeon(_tri, [])
+         and tiene_campeon([{'ronda': 'llave de perdedores', 'ganador': 'Pi'}, fin('Ma', 'Pi', 'Pi'),
+                            fin('Ma', 'Pi', 'Ma')], [])),
+        ('… la de cuatro donde no pasa nadie (cuatro filas) y el «nadie siguió» de ✅ Decidir (dos): una batalla cada una',
+         _n(_cero) == 1 and _n(_nadie) == 1 and _n(_nadie + [fin('Dora', 'Eva', 'Dora')]) == 2),
+        ('tres finales con ganador no tienen forma de llave (IRLANDA FREESTYLE, FRZ, 27/10: tres llaves en un número)',
+         not tiene_campeon([fin('Dynoco', 'MTZ', 'Dynoco'), fin('Dynoco', 'Erian', 'Dynoco'),
+                            fin('Ragna', 'Andresito', 'Ragna')], [])),
+        ('sin las batallas sin ganador, como antes: no mira la forma (`ganador_marcado()`, la final y el campeón de Dlx)',
+         tiene_campeon([fin('Dynoco', 'MTZ', 'Dynoco'), fin('Dynoco', 'Erian', 'Dynoco'),
+                        fin('Ragna', 'Andresito', 'Ragna')])),
+        # 🏁 y qué se hace con ella (`sin_campeon()`): el #562 se leyó a los 21 minutos de publicado
+        ('#562 a los 21 minutos: espera como cualquier llave que se está jugando, sin cargar ni preguntar nada',
+         sin_campeon(f562, d562, 0.35) == 'en curso'),
+        ('#562 quieta 13 h: «mal leída», a ✅ Decidir como «Evento dudoso» (No cuenta / Sí cuenta), no como «Bracket '
+         'incompleto»', sin_campeon(f562, d562, 13) == 'mal leída' and '8 batallas' in MAL_LEIDA % _n(f562, d562)),
+        ('… con el «Sí cuenta» de Dlx (o la final o el campeón que eligió) se carga como está',
+         sin_campeon(f562, d562, 13, forma=False) is None),
+        ('… y lo de antes, igual: con campeón se carga, sin final quieta es «Bracket incompleto», y en pausa espera',
+         sin_campeon([fin('Ana', 'Bea', 'Ana')], [], 13) is None and sin_campeon(f8v, d8v, 13) == 'incompleta'
+         and sin_campeon(f8v, d8v, 20, lambda: True) == 'en curso'
+         and sin_campeon(f8v, d8v, 20, lambda: False) == 'incompleta'),
     ]
     for que, ok in casos:
         mal += not ok
@@ -8374,7 +8503,10 @@ def main():
         # 🔑 LA FINAL QUE LA LLAVE NO ESCRIBIÓ, si Dlx dijo cuál fue (`final` en la decisión del evento): COMPE DE
         # UDDI (22/09) puso en la final sólo «ERIAN» —el ganador— y nunca la batalla (Dlx: *«3. Sí»*, ganó Erian).
         fd = DEC.final_decidida(nom, ligas[0], fec) if ligas else None
+        # 🔎 lo que Dlx dijo de la final o del campeón, ya puesto: manda sobre la forma (ver abajo, `tiene_campeon()`)
+        _por_dlx = False
         if fd and not tiene_campeon(limpias):
+            _por_dlx = True
             for otro in [x for x in fd['lados'] if x != fd['ganador']]:
                 limpias.append({
                     'evento': base.get('evento') or nom, 'servidor': base.get('servidor') or ligas[0],
@@ -8395,17 +8527,28 @@ def main():
                 campeon_viejo.add('%s · %s · %s' % (nom, ligas[0], fec))
             else:
                 campeon_bien.add('%s · %s · %s' % (nom, ligas[0], fec))
+                _por_dlx = True
             # 🔀 y las filas que sumó, con las mismas reglas por nombre que las leídas: salen de la decisión con el nombre
             # tal cual, y «Pepe Mujica🇦🇷» de una semifinal sin final (#622, FDS) seguía siendo Pepe Mujica y no LRS —el
             # paso 0c lo corregía y esto lo volvía a escribir—. Aplicarlas otra vez no cambia lo ya cambiado (12/11/2026)
             limpias = por_bandera(otro_en_evento(_con_grafias_de_grupo(otro_en_servidor(limpias, ligas[0]), ligas[0], g,
                                                                        _quien)))
-        if ligas and not tiene_campeon(limpias):
-            hq = horas_quieta(g)
-            # 📢 o en pausa, si el organizador avisó que sigue otro día (`pausada()`; sólo se le pregunta al vigía
-            # cuando ya pasó la espera de siempre)
-            if hq is not None and (hq < QUIETA_H or (hq < PAUSADA_H and pausada(g, ligas[0]))):
+        # 🔎 Y LA QUE NO TIENE FORMA DE LLAVE TAMPOCO TIENE CAMPEÓN (#562 FMS ZZZ, LKR, 02/11/2026): más de dos batallas
+        # en la final. Ver `tiene_campeon()` y `sin_campeon()`. Salvo que Dlx ya haya dicho algo: un «Sí cuenta», o la
+        # final o el campeón que eligió en ✅ Decidir
+        _forma = not (dec == 'cuenta' or _por_dlx)
+        hq = horas_quieta(g) if ligas else None
+        _como = sin_campeon(limpias, d_grupo, hq, lambda: pausada(g, ligas[0]), forma=_forma) if ligas else None
+        if _como:
+            # 🔎 la final tiene ganador y no forma de llave: se dice también mientras espera
+            _n_fin = len(final_como_llave(limpias, d_grupo)['rondas'][0]['b'])
+            if _forma and tiene_campeon(limpias):
+                print('   🔎 %s · %s · %s: la leí con %d batallas en la final, y una final tiene a lo sumo dos: no tiene '
+                      'forma de llave y no se carga' % (nom[:30], ligas[0], fec, _n_fin))
+            if _como == 'en curso':
                 en_curso.append((nom, hq))
+            elif _como == 'mal leída':
+                retenidos.append((nom, ligas[0], fec, MAL_LEIDA % _n_fin))
             else:
                 # 🏆 la última ronda primero, también lo que sí tiene ganador: de ahí salen los «Ganó X» (`ultima_ronda_de()`)
                 incompletos.append((nom, ligas[0], fec, ultima_ronda_de(limpias, d_grupo)))

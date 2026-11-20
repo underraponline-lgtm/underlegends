@@ -383,7 +383,12 @@ def forma_ok(L):
     ⚠️ SÓLO LA FINAL, A PROPÓSITO. Se probó también «ninguna ronda con más batallas que la anterior» y marcaba 10 de 240
     llaves sanas: los Filtros y las Clasificatorias van antes con pocas batallas, la doble eliminación tiene 14 en la de
     perdedores y GG SANGRERAP 6 tiene 2 octavos por los pases directos. Con la final sola caen 2: la #562 y la IRLANDA
-    FREESTYLE de FRZ (3 finales), que sólo quiere decir que ésa no se descarta sola."""
+    FREESTYLE de FRZ (3 finales), que sólo quiere decir que ésa no se descarta sola.
+
+    🔎 Y DESDE EL 20/11/2026 TAMBIÉN DECIDE SI SE CARGA (auditoría de los lectores del 19/11, punto 7): la mira
+    `llaves_a_entrada.tiene_campeon()` antes de sumar nada, con la final armada por `final_como_llave()`. Acá se
+    miraba recién a las 48 h, y para entonces el #562 ya le había pagado el campeonato a Calíz. Cambiar esta regla
+    cambia qué llaves se cargan."""
     fin = [len(r.get('b') or []) for r in L.get('rondas') or [] if str(r.get('r') or '').strip().lower() == 'final']
     return all(n <= 2 for n in fin)
 
