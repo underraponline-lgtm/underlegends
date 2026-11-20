@@ -48,6 +48,10 @@
     'SEMI': 'SEMIFINALES', 'GRAN FINAL': 'FINAL' };
   // y `[ CYPHER ]` solo en su renglón es la fase previa (POESÍA CRUDA, 01/10): `escuchar.CYPHER_ENC`
   var CYPHER_ENC = /^[\W_]*(?:(?:fase|ronda)\s+(?:de\s+)?)?c[iy]pher[\W_]*$/i;
+  // 🔑 y `PLAY - OFF | 4x4` como PRIMER título es la previa, si tiene menos batallas que lugares la ronda siguiente (GG
+  // SANGRERAP #6, FDS, 26/10/2026: leída como octavos, seis salían «Walk-in 1»; RANKED 2, 13/11: la batalla se tiraba).
+  // No va en `RONDA_ALT`: las ligas escriben PLAYOFFS para la fase final. Ver `escuchar.PLAY_OFF`
+  var PLAY_OFF = /^[^\p{L}\p{N}]*play\s*-?\s*offs?(?![\p{L}\p{N}_])/iu;
   // cómo se lee cada ronda en la página: lo mismo que `llaves_web.ETIQUETA`
   var ETIQUETA = { 'FILTROS': 'Filtros', 'CLASIFICATORIAS': 'Clasificatorias',
     'PRELIMINARES': 'Preliminares', 'DIECISEISAVOS': 'Dieciseisavos', 'OCTAVOS': 'Octavos',
@@ -744,21 +748,24 @@
     }
     return [];
   }
-  function rondasDe(texto) {
-    var out = [], actual = null, bats = [], previas = [], bloques = [[]];
+  function rondasDe(texto, sinPlayOff) {
+    var out = [], actual = null, bats = [], previas = [], bloques = [[]], playOff = false, texto0 = texto;
     texto = plano(texto);
     lineas(unirContinuadas(texto)).forEach(function (l) {
       if (LINEA_DESTACADA.test(l)) return;
       var m = buscarRonda(l), nombres = nombresDeLinea(l);
       var cy = !m && !nombres.length && CYPHER_ENC.test(l.trim());
-      if ((m || cy) && !nombres.length) {
-        var e = cy ? 'FILTROS' : m[0].toUpperCase().replace(/\s+/g, ' ').trim();
+      // el «PLAY-OFF» de arriba: se confirma abajo, con la ronda siguiente (`escuchar.PLAY_OFF`)
+      var po = sinPlayOff !== true && !actual && !m && !nombres.length && PLAY_OFF.test(l.trim());
+      if ((m || cy || po) && !nombres.length) {
+        var e = (cy || po) ? 'FILTROS' : m[0].toUpperCase().replace(/\s+/g, ' ').trim();
         // 🔢 «SEMIFINAL 1» y «SEMIFINAL 2» son una sola ronda (Backtime, FFA, 25/11/2026): `escuchar._rondas_crudas()`
         if (m && actual && doble(ALIAS[e] || e) === actual && RONDA_NUMERADA.indexOf(actual) >= 0 &&
             /\d/.test(l.slice(m.index + m[0].length))) return;
         if (actual && bats.length) out.push([actual, bats]);
         actual = doble(ALIAS[e] || e);
         bats = [];
+        if (po) playOff = true;
         return;
       }
       if (nombres.length && actual && !(PODIO.test(l) && !CONTRA.test(l))) bats.push(nombres);
@@ -766,6 +773,9 @@
       else if (!actual && l.trim() && bloques[bloques.length - 1].length) bloques.push([]);
     });
     if (actual && bats.length) out.push([actual, bats]);
+    // 🔑 la previa sólo si tiene batallas y no llena la ronda siguiente; si no, se lee de nuevo sin él (`escuchar._rondas_crudas()`)
+    if (playOff && !(out.length >= 2 && out[0][0] === 'FILTROS' &&
+        out[0][1].length < out[1][1].reduce(function (a, b) { return a + b.length; }, 0))) return rondasDe(texto0, true);
     if (!out.length) {
       var pf = rondasPorForma(bloques.filter(function (b) { return b.length; }));
       return sinNumeracion(equiposConEspacios(equiposConGuiones(pf.length ? pf : rondasPorMitades(previas))));
@@ -1711,6 +1721,18 @@
       porCanal[m.canal].push(m);
     });
     function cerrar(cur) {
+      // 🔑 el «PLAY-OFF» que abrió la llave es la previa sólo si no llena la ronda siguiente (RANKED 2: 1 batalla y 9
+      // lugares en cuartos); si no, sus batallas se van, como antes de leerlo (`escuchar.llaves_de_veredictos()`)
+      if (cur && cur.po) {
+        var noPo = cur.bats.filter(function (b) { return !b.po; });
+        var sig = noPo.length ? noPo[0].r : null, nPo = cur.bats.length - noPo.length;
+        var lug = cur.bats.reduce(function (a, b) { return a + (b.r === sig ? b.lados.length : 0); }, 0);
+        if (nPo && !(sig && nPo < lug)) {
+          cur.bats = noPo;
+          // y la llave empieza —su id y su hora— en el primer título de verdad
+          if (cur.sinPo) { cur.id = cur.sinPo[0]; cur.pub = cur.sinPo[1]; }
+        }
+      }
       if (!cur || !cur.bats.length) return;
       var bats = cur.bats;
       bats.forEach(function (b) {
@@ -1748,6 +1770,14 @@
         ult = pub;
         lineas(unirContinuadas(traducir(plano(m.texto || '')))).forEach(function (l) {
           var r = buscarRonda(l), ns = nombresDeLinea(l);
+          // 🔑 «# PLAY - OFF» abriendo la llave es la previa (RANKED 2, FDS, 13/11/2026): `escuchar.PLAY_OFF`. Se confirma en `cerrar()`
+          if (!r && !ns.length && PLAY_OFF.test(l.trim())) {
+            if (cur && cur.bats.length && cur.r && cur.r !== 'FILTROS') { cerrar(cur); cur = null; }
+            if (cur) return;
+            cur = { canal: c, sv: m.sv || '', g: String(m.g || ''), id: String(m.id), pub: pub, ed: +m.ed || pub,
+              r: 'FILTROS', bats: [], po: true, enPo: true };
+            return;
+          }
           if (r && !ns.length) {
             var e = r[0].toUpperCase().replace(/\s+/g, ' ').trim();
             e = ALIAS[e] || e;
@@ -1755,6 +1785,7 @@
             if (cur && cur.bats.length && cur.r && ORDEN.indexOf(e) < ORDEN.indexOf(cur.r)) { cerrar(cur); cur = null; }
             if (!cur) cur = { canal: c, sv: m.sv || '', g: String(m.g || ''), id: String(m.id), pub: pub, ed: +m.ed || pub, r: null, bats: [] };
             cur.r = e;
+            if (cur.enPo) { cur.enPo = false; cur.sinPo = [String(m.id), pub]; }
             return;
           }
           if (!cur || !cur.r) return;
@@ -1762,7 +1793,7 @@
             if (trasLaFinal(cur.bats.map(function (b) { return [b.r, b.lados, ganadorVotos(b.votos)]; }), ns.map(sinMarcas))) {
               cerrar(cur); cur = null; return;
             }
-            cur.bats.push({ r: cur.r, lados: ns.map(sinMarcas), votos: [] });
+            cur.bats.push({ r: cur.r, lados: ns.map(sinMarcas), votos: [], po: !!cur.enPo });
             cur.ed = Math.max(cur.ed, +m.ed || pub);
             return;
           }

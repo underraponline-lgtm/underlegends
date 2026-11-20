@@ -214,6 +214,22 @@ RONDA = re.compile(
     r'CUARTOS(?:\s+DE\s+FINAL)?|SEMI\s*-?\s*FINAL(?:ES)?|SEMIS?|'
     r'TERCER\s+LUGAR|GRAN\s+FINAL|FINAL)\b', re.I)
 
+# 🔑 EL «PLAY-OFF» DE FDS ES LA PREVIA, NO LOS OCTAVOS. GG SANGRERAP #6 (#529, 26/10/2026) abre con `PLAY - OFF | 4x4 -
+# 4 entradas` y abajo dos batallas —Raizer vs Teo, Tokio vs giansito vs Miniboy— por dos lugares en los cuartos; los
+# otros seis entraban directo. Sin título, esas dos batallas quedaban antes del primer encabezado, y la regla de la
+# primera ronda sin título (`_rondas_crudas()`) las nombraba OCTAVOS porque comparten dos nombres con los cuartos: los
+# seis que entraron directo salían «Walk-in 1» y cobraban la mitad (NXUZ 2.500, OKAM 1.750, y Vilca, Artezzy, CrisZJ
+# y Leyenda 1.000 cada uno). En RANKED 2 (#632, 13/11/2026) el play-off es UNA batalla —SOSATR vs Nxuz vs Dios, y en
+# #veredictos «# PLAY - OFF»—, así que ni eso: se tiraba, y SOSATR y Nxuz quedaban fuera del evento.
+# ⚠️ NO VA EN `RONDA`, porque las ligas escriben PLAYOFFS para la fase final, después de la tabla, y ahí son los
+# cuartos o las semis de verdad. Es la previa (`FILTROS`) SÓLO si es el primer bloque con título y tiene menos
+# batallas que lugares tiene la ronda siguiente —la previa que no llena la siguiente, la misma prueba que hace
+# `llaves_a_entrada.marcar_walkins()`—; si no, la línea se lee como antes, como si no fuera un título. Una ronda
+# entera nunca pasa esa prueba: N batallas dejan N que pasan, y llenan N lugares.
+# ⚠️ Y «REPECHAJE» NO ES ESTO: en la T1 es una ronda de segunda oportunidad —entre cuartos y semis (Shaoling Battles,
+# FDS, 03/09), dentro de octavos (qcyo rapeen 17, FFA, 15/11)— o el nombre de un cupo («[REPECHAJE] VS [KRISH]», CEU).
+PLAY_OFF = re.compile(r'^[\W_]*play\s*-?\s*offs?\b', re.I)
+
 # ⚠️ CUATRO ESTILOS MEDIDOS, no inventados. Sobre 100 mensajes:
 # `⌞x⌝` 52 %, nada reconocible 29 %, `[x]` 12 %, `vs` suelto 7 %.
 # ⚠️ `{1,30}` Y NO `{2,30}`: HAY NOMBRES DE UNA LETRA. Nacio pidiendo dos
@@ -1260,13 +1276,23 @@ RONDA_NUMERADA = ('DIECISEISAVOS', 'OCTAVOS', 'CUARTOS', 'SEMIFINALES')
 PLAY_IN = re.compile(r'\bplay[\s-]?in\b|\bpreliminar(?:es)?\b|\bprevias?\b', re.I)
 
 
-def _rondas_crudas(texto):
+def _lugares(bats):
+    """Cuántos lugares tiene una ronda `[(competidores, línea)]`: un lado de cada batalla, solo o en equipo."""
+    return sum(len(ns) for ns, _l in bats)
+
+
+def _rondas_crudas(texto, _play_off=True):
     """Lo de `rondas_de()` con la LÍNEA de cada batalla al lado:
     `[(ronda, [(competidores, línea), …])]`, antes de partir los equipos con
     espacios —que no cambia ni cuántas batallas hay ni su orden—. Existe para
-    que `_negritas()` mire exactamente las mismas líneas."""
+    que `_negritas()` mire exactamente las mismas líneas.
+
+    `_play_off=False` es la segunda lectura, la de cuando el «PLAY-OFF» de arriba no resultó la previa: ver
+    `PLAY_OFF`."""
     out, actual, bats = [], None, []
     previas = []
+    # 🔑 el primer título fue un «PLAY-OFF» (`PLAY_OFF`): se confirma abajo, con la ronda siguiente
+    play_off = False
     # 🌲 las batallas de antes de cualquier título, partidas por los renglones que no son batallas: ver `_rondas_por_forma()`
     bloques = [[]]
     texto = plano(texto)
@@ -1283,8 +1309,10 @@ def _rondas_crudas(texto):
         # `FINAL: A vs B` existe y perderla corta la llave al medio.
         # 🔑 y `[ CYPHER ]` solo en su renglón es la fase previa: ver `CYPHER_ENC`
         cy = not nombres and not m and CYPHER_ENC.match(l.strip())
-        if (m or cy) and not nombres:
-            e = 'FILTROS' if cy else re.sub(r'\s+', ' ', m.group(1).upper()).strip()
+        # 🔑 y `PLAY - OFF | 4x4` como PRIMER título es la previa, si no llena la ronda siguiente: ver `PLAY_OFF`
+        po = _play_off and actual is None and not nombres and not m and PLAY_OFF.match(l.strip())
+        if (m or cy or po) and not nombres:
+            e = 'FILTROS' if (cy or po) else re.sub(r'\s+', ' ', m.group(1).upper()).strip()
             # 🔢 «SEMIFINAL 1» Y «SEMIFINAL 2» SON UNA SOLA RONDA (Backtime, FFA, 25/11/2026): con un título por batalla
             # la ronda salía partida en dos, y los cuartos miraban sólo la primera para saber quién pasó: Monet y Drex,
             # que estaban en la segunda, «no aparecían después». Sólo con el número del cruce en el título y en las
@@ -1295,6 +1323,7 @@ def _rondas_crudas(texto):
             if actual and bats:
                 out.append((actual, bats))
             actual, bats = _doble(ALIAS.get(e, e)), []
+            play_off = play_off or bool(po)
             continue
         # 🔴 LA LINEA DEL PODIO NO ES UNA BATALLA. `CAMPEÓN: [Cj] [Zignos]`
         # trae dos nombres entre corchetes y cae dentro de la seccion
@@ -1321,6 +1350,11 @@ def _rondas_crudas(texto):
             bloques.append([])
     if actual and bats:
         out.append((actual, bats))
+    # 🔑 el «PLAY-OFF» es la previa sólo si tiene batallas y no llena la ronda siguiente (#529: 2 batallas y 10
+    # lugares en cuartos). Si no —la fase final de una liga, PLAYOFFS y abajo los cuartos enteros—, se lee de nuevo
+    # sin él, como antes
+    if play_off and not (len(out) >= 2 and out[0][0] == 'FILTROS' and len(out[0][1]) < _lugares(out[1][1])):
+        return _rondas_crudas(texto, _play_off=False)
     if not out:
         return _rondas_por_forma([b for b in bloques if b]) or _rondas_por_mitades(previas)
     # 🔑 LA PRIMERA RONDA SIN ENCABEZADO (FVS UNDER, FVS, 26/09/2026): cuatro tríos `「Rfran」 vs 「Force」 vs 「Draax」`
@@ -4708,6 +4742,17 @@ def llaves_de_veredictos(rows):
 
     def cerrar(cur):
         bats = cur['bats'] if cur else []
+        # 🔑 el «PLAY-OFF» que abrió la llave es la previa sólo si no llena la ronda siguiente (`PLAY_OFF`; RANKED 2:
+        # 1 batalla y 9 lugares en cuartos). Si no, sus batallas se van, como antes de leerlo: sin un título que las
+        # abriera no eran de ninguna llave, y la llave empieza —su id y su hora— en el primer título de verdad
+        if cur and cur.get('po'):
+            sig = next((b['r'] for b in bats if not b.get('po')), None)
+            po = [b for b in bats if b.get('po')]
+            if po and not (sig and len(po) < sum(len(b['lados']) for b in bats if b['r'] == sig)):
+                bats = cur['bats'] = [b for b in bats if not b.get('po')]
+                cur['lineas'] = cur['lineas'][cur['po_n']:]
+                if cur.get('sin_po'):
+                    cur['id'], cur['pub'] = cur['sin_po']
         if not bats:
             return
         for i, b in enumerate(bats):
@@ -4749,6 +4794,19 @@ def llaves_de_veredictos(rows):
             for l in unir_continuadas(t).splitlines():
                 r = RONDA.search(l)
                 ns = nombres_de_linea(l)
+                # 🔑 «# PLAY - OFF» abriendo la llave es la previa (RANKED 2, FDS, 13/11/2026: abajo «## NXUZ VS DIOS VS
+                # SOSATR», que se tiraba por no tener título): ver `PLAY_OFF`. Se confirma en `cerrar()`. Sólo si abre
+                # una llave —después de otra que ya se jugó, vuelve para atrás y la corta, como cualquier ronda—
+                if not r and not ns and PLAY_OFF.match(l.strip()):
+                    if cur and cur['bats'] and cur['r'] and cur['r'] != 'FILTROS':
+                        cerrar(cur)
+                        cur = None
+                    if cur:
+                        continue
+                    cur = {'canal': c, 'sv': m.get('sv') or '', 'g': str(m.get('g') or ''), 'id': str(m['id']),
+                           'pub': pub, 'ed': int(m.get('ed') or pub), 'r': 'FILTROS', 'bats': [],
+                           'lineas': ['`[ FILTROS ]`'], 'po': True, 'en_po': True, 'po_n': 1}
+                    continue
                 if r and not ns:
                     e = re.sub(r'\s+', ' ', r.group(1).upper()).strip()
                     e = ALIAS.get(e, e)
@@ -4761,6 +4819,9 @@ def llaves_de_veredictos(rows):
                         cur = {'canal': c, 'sv': m.get('sv') or '', 'g': str(m.get('g') or ''), 'id': str(m['id']),
                                'pub': pub, 'ed': int(m.get('ed') or pub), 'r': None, 'bats': [], 'lineas': []}
                     cur['r'] = e
+                    if cur.get('en_po'):
+                        # dónde habría empezado la llave sin el play-off, por si al cerrar no resulta la previa
+                        cur['en_po'], cur['sin_po'] = False, (str(m['id']), pub)
                     cur['lineas'].append('`[ %s ]`' % e)
                     continue
                 if not cur or not cur['r']:
@@ -4771,8 +4832,11 @@ def llaves_de_veredictos(rows):
                         cerrar(cur)
                         cur = None
                         continue
-                    cur['bats'].append({'r': cur['r'], 'lados': [_sin_marcas(x) for x in ns], 'votos': []})
+                    cur['bats'].append({'r': cur['r'], 'lados': [_sin_marcas(x) for x in ns], 'votos': [],
+                                        'po': bool(cur.get('en_po'))})
                     cur['lineas'].append(' 🆚 '.join('⌞%s⌝' % _sin_marcas(x) for x in ns))
+                    if cur.get('en_po'):
+                        cur['po_n'] = len(cur['lineas'])
                     cur['ed'] = max(cur['ed'], int(m.get('ed') or pub))
                     continue
                 if cur['bats']:
@@ -5683,6 +5747,22 @@ def _self_check():
         '「Draax」\n\n「Sosa」<:vs:1310348233545093140> 「Joacoflz」<:vs:1310348233545093140> 「Dxg」\n\n-# CUARTOS\n'
         '[🇪🇸Rfran🇪🇸] <:vs:1310348233545093140> [🇪🇨Ricard🇪🇨]\n[🇨🇱 Joaco 🇨🇱 ] <:vs:1310348233545093140> [Tokio🇦🇷]\n'
         '[Draax] <:vs:1310348233545093140> [Dxg]\n\n-# FINAL\n[Rfran 🇪🇸] <:vs:1310348233545093140> [Joaco 🇨🇱]')))
+    # 🔑 el «PLAY-OFF» de FDS es la previa (GG SANGRERAP #6, #529, 26/10/2026; RANKED #2, #632, 13/11/2026): ver `PLAY_OFF`
+    _cuartos529 = ('CUARTOS DE FINAL | 8x8 -> tematica \n\n① [ Vilca 🇵🇪 ] vs [ sosa🇺🇾 ] \n② [ Artezzy 🇵🇪 ] vs [ Nxuz 🇵🇪 ] \n'
+                   '③ [ okam🇨🇷 ] vs [ Luck 🇵🇾 ]  vs [ Raizer🇵🇪 ]\n'
+                   '④ [ CrisZJ 🇵🇪 ] vs [ Leyenda.X5 🇦🇷 ] vs [ giansito🇵🇪 ]\n\n'
+                   'SEMIFINALES | MIN IDA Y VUELTA - 4x4 - 3 entradas\n\n① [ sosa 🇺🇾 ] vs [ Nxuz 🇵🇪 ] \n'
+                   '② [ okam🇨🇷 ] vs [ giansito🇵🇪 ] \n\nFINAL |\n① [ Nxuz 🇵🇪 ] vs [ giansito🇵🇪 ] \n')
+    po529 = rondas_de(traducir(plano(
+        'GG SANGRERAP| #6\n\nPLAY - OFF | 4x4 - 4 entradas\n\n① [ Raizer🇵🇪 ] vs [ Teo 🇨🇴 ] \n'
+        '② [ Tokio🇬🇩 ] vs [ giansito🇵🇪 ] vs [ Miniboy🇨🇱 ]\n\n' + _cuartos529)))
+    po632 = rondas_de(traducir(plano(
+        'RANKED | #2\n\nPLAY-OFF - 4x4 - 4 entradas\n\n[~~ SOSATR 🇺🇾~~  ] vs [ ~~Nxuz 🇵🇪~~ ] vs [ Dios 🇲🇽 ]\n\n'
+        'CUARTOS DE FINAL  | 4x4 - 5 entradas\n\n① [~~ Izaya 🇨🇱~~ ] vs [ MCAREPA 🇻🇪 ] \n'
+        '② [ tomyhilfiger1312🇾🇹 ] vs [ ~~CrisZJ🇵🇪~~ ]\n③ [ Artezzy 🇵🇪 ] vs [ ~~Araya 🇦🇸~~ ] \n'
+        '④  [ ~~4\'C 🇲🇽~~ ] vs [~~ Raizer🇵🇪~~ ]  vs [ Dios 🇲🇽 ]\n\nFINAL | 12x12\n① [ tomyhilfiger1312🇾🇹 ] vs [ Dios 🇲🇽 ]')))
+    po_liga = rondas_de('# PLAYOFFS\n[ANA] vs [BEA]\n[CAMI] vs [DORA]\n[EVA] vs [FLOR]\n[GIA] vs [HANA]\n'
+                        '# SEMIFINALES\n[ANA] vs [CAMI]\n[EVA] vs [GIA]\n# FINAL\n[ANA] vs [EVA]')
     cup19 = resolver(traducir(plano(
         'CUARTOS DE FINAL\n• Cruce 1: PICHULA vs LRS\n• Cruce 2: CRISZJ vs GEROX\n• Cruce 3: JEIXDER vs KEIDER\n'
         '• Cruce 4: NOA vs ERIAN\n\nSEMIFINALES\n• Semifinal 1: PICHULA vs CRISZJ\n• Semifinal 2: JEIXDER vs NOA\n\n'
@@ -5703,6 +5783,20 @@ def _self_check():
          and fvs[1][1][1] == ['Joaco 🇨🇱', 'Tokio🇦🇷'] and fvs[1][1][0][0] == 'Rfran🇪🇸'),
         ('una línea suelta arriba de la primera ronda no es una ronda',
          [r for r, _b in rondas_de('[A] vs [B]\n# CUARTOS\n[C] vs [D]\n[E] vs [F]')] == ['CUARTOS']),
+        ('GG SANGRERAP #6 (FDS, #529): «PLAY - OFF | 4x4» es la previa (FILTROS), no los octavos: 2 batallas por 2 '
+         'lugares de 10 (los walk-ins que no existieron: `llaves_a_entrada.py --auto`)',
+         [r for r, _b in po529] == ['FILTROS', 'CUARTOS', 'SEMIFINALES', 'FINAL']
+         and po529[0][1] == [['Raizer🇵🇪', 'Teo 🇨🇴'], ['Tokio🇬🇩', 'giansito🇵🇪', 'Miniboy🇨🇱']]),
+        ('… RANKED #2 (#632): el play-off de UNA batalla también, y ya no se tira',
+         [r for r, _b in po632] == ['FILTROS', 'CUARTOS', 'FINAL']
+         and po632[0][1] == [['SOSATR 🇺🇾', 'Nxuz 🇵🇪', 'Dios 🇲🇽']]),
+        ('… y unos PLAYOFFS que llenan la ronda siguiente (la fase final de una liga) se leen como antes: CUARTOS; '
+         'tampoco si no son el primer título, ni con «repechaje»',
+         [r for r, _b in po_liga] == ['CUARTOS', 'SEMIFINALES', 'FINAL']
+         and [r for r, _b in rondas_de('# CUARTOS\n[A] vs [B]\n[C] vs [D]\nPLAY-OFF\n[E] vs [F]\n# FINAL\n[A] vs [C]')]
+         == ['CUARTOS', 'FINAL']
+         and [r for r, _b in rondas_de(traducir(plano('REPECHAJE\n① [ Raizer ] vs [ Teo ]\n\n' + _cuartos529)))]
+         == ['CUARTOS', 'SEMIFINALES', 'FINAL']),
         ('el guion entre dos nombres con bandera es un equipo; pegado, no: «Eliot🇲🇽 - Respawm🇭🇳»',
          nombres_de_linea(traducir('[Eliot🇲🇽 - Respawm🇭🇳] 🆚 [Krinkross🇪🇸]')) == ['Eliot🇲🇽 + Respawm🇭🇳', 'Krinkross🇪🇸']
          and nombres_de_linea(traducir('[Agus-51🇨🇱] 🆚 [Krinkross🇪🇸]')) == ['Agus-51🇨🇱', 'Krinkross🇪🇸']),
@@ -6297,6 +6391,23 @@ def _check_llave_veredictos():
                                             ['FINAL', ['C', 'A'], 'A'], ['FINAL', ['B', 'D'], None],
                                             ['FINAL', ['A', 'E'], 'A']])] == ['B', 'C', 'A']
          and len(hasta_la_final([['FINAL', ['A', 'B'], None], ['FINAL', ['C', 'D'], 'C']])) == 2),
+        # 🔑 RANKED 2 (FDS, 13/11/2026): «# PLAY - OFF» y abajo la batalla de tres, que se tiraba por no tener título
+        ('«# PLAY - OFF» abriendo la llave es la previa: «NXUZ VS DIOS VS SOSATR» entra como FILTROS (RANKED 2, #632)',
+         [(b[0], b[1], b[2]) for b in (llaves_de_veredictos([
+             fila(0, '# <:FDSARGENTINA:1543046627089059900> RANKED #2'), fila(6, '# PLAY - OFF'),
+             fila(26, '## NXUZ VS DIOS VS SOSATR'), fila(29, '### DIOS'), fila(395, '#  CUARTOS'),
+             fila(427, '## RAIZER VS DIOS VS 4´C'), fila(610, '### DIOS'), fila(938, '## CRAKERO VS CRISZJ'),
+             fila(1033, '### crakero'), fila(1397, '## SORAYA VS ARTEZZY'), fila(1409, 'Ganador:  ARTEZZY'),
+             fila(1453, '# SEMIFINALES'), fila(1459, '## MC AREPA VS CRAKERO'), fila(1971, '### CRAKERO'),
+             fila(2062, '## ARTEZZY VS DIOS'), fila(2558, 'Dios'), fila(3290, '# FINAL'),
+             fila(3297, '## DIOS VS CRAKERO'), fila(3319, 'Se la lleva')]) or [{}])[0].get('batallas') or []][:2]
+         == [('FILTROS', ['NXUZ', 'DIOS', 'SOSATR'], 'DIOS'), ('CUARTOS', ['RAIZER', 'DIOS', '4´C'], 'DIOS')]),
+        ('… pero unos PLAYOFFS que llenan la ronda siguiente (la fase final de una liga) se leen como antes: se van, y '
+         'la llave empieza en su primer título de verdad',
+         [([b[0] for b in x['batallas']], x['id'], x['texto']) for x in llaves_de_veredictos([
+             fila(0, '# PLAYOFFS'), fila(10, '## ANA VS BEA'), fila(20, 'ANA'), fila(30, '## CAMI VS DORA'),
+             fila(40, 'CAMI'), fila(50, '# FINAL'), fila(60, '## ANA VS CAMI'), fila(70, 'ANA')])]
+         == [(['FINAL'], fila(50, '')['id'], '`[ FINAL ]`\n⌞ANA⌝ 🆚 ⌞CAMI⌝')]),
     ]:
         print('   %s %s' % ('✅' if ok else '❌', que))
         mal += 0 if ok else 1

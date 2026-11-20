@@ -759,12 +759,26 @@ def llave_de_veredictos_para(g, llaves_v=None):
     # dantedelux`). El reemplazo es para la llave recortada de un 1 contra 1 (DOS GENERACIONES VOL 2)
     if any('+' in str(x) for r in rs for b in r[1] for x in b):
         return None
+    previa = []
     if rs:
         r0 = E.ALIAS.get(rs[0][0], rs[0][0])
+        # 🔑 LA PREVIA DEL ORGANIZADOR QUE #VEREDICTOS NO TRAE SE LE SUMA ADELANTE (19/11/2026). RANKED 2 (#632, FDS,
+        # 13/11) se cargó con la llave de #veredictos —la que Dlx aprobó el 16/11 (5.65)—, guardada en
+        # `datos/veredictos.json` antes de que se leyera «# PLAY - OFF» (`escuchar.PLAY_OFF`); ese canal ya no se relee.
+        # Con el play-off leído en la del organizador, las dos dejaban de empezar igual y la del organizador se quedaba
+        # con todo: Izaya, que no peleó («MC AREPA PASA DEFRENTE»), cobraba cuartos, y se perdía el 3.er puesto que esa
+        # llave no deja leer. La de #veredictos sigue mandando si empieza en la SEGUNDA ronda del organizador y lo único
+        # que le falta es la previa: se le pone adelante, con el ganador que da la llave del organizador. Así entran
+        # SOSATR y Nxuz, que jugaron el play-off, y lo demás queda como se aprobó
+        if (r0 == 'FILTROS' and V['batallas'][0][0] != 'FILTROS' and len(rs) > 1
+                and E.ALIAS.get(rs[1][0], rs[1][0]) == V['batallas'][0][0]):
+            previa = [[b[0], list(b[1]), b[2], b[3], list(getattr(b, 'pasan', None) or [])]
+                      for h in g['llaves'] for b in E.resolver(h.get('texto') or '') if b[0] == 'FILTROS']
+            rs, r0 = rs[1:], V['batallas'][0][0]
         vr0 = [bt for bt in V['batallas'] if bt[0] == V['batallas'][0][0]]
         if V['batallas'][0][0] != r0 or len(vr0) < 0.75 * len(rs[0][1]):
             return None
-    return V
+    return dict(V, batallas=previa + list(V['batallas'])) if previa else V
 
 
 def hallazgo_de_veredicto(V, h0, quien=None, conocidos=None):
@@ -5872,6 +5886,19 @@ def _self_check():
     wc2 = wc.replace('⌞YINN⌝ 🆚 ⌞MOLUSCO⌝', '⌞YINN⌝ 🆚 ⌞ZETA⌝').replace(
         '⌞FULLY⌝ 🆚 ⌞MOLUSCO⌝', '⌞FULLY⌝ 🆚 ⌞ZETA⌝')
     fwc2 = marcar_walkins(filas_de(dict(h, texto=wc2))[0], [wc2])
+    # 🔑 GG SANGRERAP #6 (FDS, #529, 26/10/2026), la llave de verdad: el «PLAY - OFF» es la previa de dos batallas por
+    # dos lugares (`escuchar.PLAY_OFF`). Leído como octavos, los seis que entraron directo a cuartos eran «Walk-in 1» y
+    # cobraban la mitad: NXUZ, OKAM, Vilca, Artezzy, CrisZJ y Leyenda
+    w529 = ('╔══════════════════════╗\n                 GG SANGRERAP| #6\n╚══════════════════════╝\n\n'
+            'PLAY - OFF | 4x4 - 4 entradas\n\n① [ Raizer🇵🇪 ] vs [ Teo 🇨🇴 ] \n'
+            '② [ Tokio🇬🇩 ] vs [ giansito🇵🇪 ] vs [ Miniboy🇨🇱 ]\n\nCUARTOS DE FINAL | 8x8 -> tematica \n\n'
+            '① [ Vilca 🇵🇪 ] vs [ sosa🇺🇾 ] \n② [ Artezzy 🇵🇪 ] vs [ Nxuz 🇵🇪 ] \n'
+            '③ [ okam🇨🇷 ] vs [ Luck 🇵🇾 ]  vs [ Raizer🇵🇪 ]\n④ [ CrisZJ 🇵🇪 ] vs [ Leyenda.X5 🇦🇷 ] vs [ giansito🇵🇪 ]\n\n'
+            'SEMIFINALES | MIN IDA Y VUELTA - 4x4 - 3 entradas\n\n① [ sosa 🇺🇾 ] vs [ Nxuz 🇵🇪 ] \n'
+            '② [ okam🇨🇷 ] vs [ giansito🇵🇪 ] \n\nFINAL |\n① [ Nxuz 🇵🇪 ] vs [ giansito🇵🇪 ] \n\nTERCER LUGAR | \n'
+            '① [ sosa 🇺🇾 ] vs [ okam🇨🇷 ]\n\n────────── RESULTADOS ──────────\n\nCAMPEÓN: [ giansito🇵🇪 ]\n'
+            'SUBCAMPEÓN: [ Nxuz🇵🇪 ]\n🥉 [ sosa 🇺🇾 ]\n')
+    fw529 = marcar_walkins(filas_de(dict(h, texto=w529))[0], [w529])
     # MARRUECOS EN VENTA V.1 recortada: octavos sólo con menciones, una
     # batalla de cuatro donde pasan dos (OKAM y PROVENZA)
     wm = ('# OCTAVOS\n[<@41>] 🆚 [<@42>] 🆚 [<@43>] 🆚 [<@44>]\n'
@@ -5948,6 +5975,18 @@ def _self_check():
         _fver = filas_de(hallazgo_de_veredicto(_V, _hv0), nombre='Dos Generaciones', fecha='01/10')[0] if _V else []
         # la de veredictos que empieza en la FINAL (a mitad del evento) no reemplaza a nada
         _V2 = llave_de_veredictos_para(_gv, E.llaves_de_veredictos(_rv[5:]))
+        # 🔑 y la de #veredictos guardada sin el play-off del organizador (RANKED 2, #632, FDS, 13/11/2026, recortada):
+        # sigue mandando, con la previa del organizador adelante
+        _org_po = ('RANKED | #2\n\nPLAY-OFF - 4x4 - 4 entradas\n\n[ Sosatr ] vs [ Nxuz ] vs [ Dios ]\n\n'
+                   'CUARTOS DE FINAL | 4x4\n\n[ Izaya ] vs [ Mcarepa ]\n[ Raizer ] vs [ Dios ]\n\nFINAL | 12x12\n'
+                   '[ Mcarepa ] vs [ Dios ]\n\nCAMPEÓN: [ Dios ]')
+        _hv_po = dict(_hv0, texto=_org_po)
+        _rv_po = [_fv(0, '# CUARTOS'), _fv(10, '## IZAYA VS MCAREPA'), _fv(20, 'MCAREPA'), _fv(30, '## RAIZER VS DIOS'),
+                  _fv(40, '### DIOS'), _fv(50, '# FINAL'), _fv(60, '## MCAREPA VS DIOS'), _fv(70, 'Dios')]
+        _g_po = {'llaves': [_hv_po], 'plantel': plantel(_org_po, {})}
+        _V_po = llave_de_veredictos_para(_g_po, E.llaves_de_veredictos(_rv_po))
+        _f_po = filas_de(hallazgo_de_veredicto(_V_po, _hv_po), nombre='RANKED 2', fecha='13/11')[0] if _V_po else []
+        _V_po2 = llave_de_veredictos_para(_g_po, E.llaves_de_veredictos(_rv_po[5:]))
         # 🔑 un nombre de dos letras vale sólo si Dlx dijo de quién es: «za» es Provenza (`_cortos_a_mano()`)
         _PERS[0] = ({'za': {'id:5'}, 'provenzal': {'id:5'}, 'zz': {'id:6'}}, {'id:5', 'id:6'})
         _CORTOS[0] = {'za'}
@@ -6257,6 +6296,11 @@ def _self_check():
             'MATICERNA' in f['notas'] for f in fwc)),
         ('pero el que aparece recién en cuartos sigue siendo walk-in',
          [f['notas'] for f in fwc2 if 'Walk-in' in f['notas']] == ['Walk-in 1: ZETA']),
+        ('GG SANGRERAP #6 (FDS, #529): el «PLAY - OFF» es la previa (filtros), así que los seis que entraron directo a '
+         'cuartos no son walk-in',
+         not any('Walk-in' in f['notas'] for f in fw529)
+         and [f['ronda'] for f in fw529][:3] == ['filtros'] * 3
+         and sum(1 for f in fw529 if f['ronda'] == 'cuartos') == 6),
         ('el que revive en la primera ronda ocupa dos lugares: la escala es del formato',
          repetidos_en_la_primera('# OCTAVOS\n⌞MAJI⌝ 🆚 ⌞MOTE⌝\n⌞TG⌝ 🆚 ⌞MAJI⌝\n'
                                  '# CUARTOS\n⌞MOTE⌝ 🆚 ⌞MAJI⌝\n') == 1
@@ -6461,6 +6505,13 @@ def _self_check():
          not any('ACH' in (f['ladoA'], f['ladoB']) for f in _fver)
          and any(f['ronda'] == 'octavos' and f['ganador'] == 'Six' and f['ladoB'] == 'Abyssus' for f in _fver)),
         ('… pero la que empieza a mitad del evento no reemplaza a nadie', _V2 is None),
+        ('RANKED 2 (FDS, #632): la de #veredictos guardada sin el «PLAY-OFF» del organizador sigue mandando, con la '
+         'previa adelante: SOSATR y Nxuz entran por los filtros y los cuartos son los que se votaron',
+         bool(_V_po) and [b[0] for b in _V_po['batallas']] == ['FILTROS', 'CUARTOS', 'CUARTOS', 'FINAL']
+         and [b[3] for b in _V_po['batallas'][1:]] == ['veredicto'] * 3
+         and sorted(f['ladoB'] for f in _f_po if f['ronda'] == 'filtros') == ['Nxuz', 'Sosatr']
+         and tiene_campeon(_f_po)),
+        ('… y la que empieza más adelante que la segunda ronda sigue sin reemplazar a nadie', _V_po2 is None),
         ('filtros con nombres y sin batallas: se descarta',
          fase_sin_batallas('# COPA\nFILTROS\nAna\nBeto\nCaro\nDani\n'
                            'SEMIFINALES\nAna vs Beto\nCaro vs Dani\n'
