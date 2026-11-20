@@ -34,10 +34,12 @@ hora del mensaje la pone Discord en UTC.
 
 🔑 SALVO CON BANDERA, DESDE EL 27/09/2026: «22:30 🇨🇱» dice de dónde. Snake
 Rap anuncia así casi siempre, y esos eventos salían «sin hora» en el
-calendario (Dlx: *«ahí ve tú»*). Ver `hora_bandera()`: el día sale del
-día de la semana si lo dice, y si no, SÓLO si el anuncio no trae una fecha
-aparte y la hora cae en las 18 horas siguientes — lo demás sigue en `None`,
-porque un evento en el día equivocado es peor que uno sin hora.
+calendario (Dlx: *«ahí ve tú»*). Ver `hora_bandera()`: el día sale de la
+fecha si la trae —con el mes escrito, o con números y dentro de los 45 días
+siguientes—, del día de la semana si lo dice, y si no, SÓLO si el anuncio no
+trae una fecha aparte y la hora cae en las 18 horas siguientes — lo demás
+sigue en `None`, porque un evento en el día equivocado es peor que uno sin
+hora. Y con una hora así, «FECHA: AHORA» es la hora de publicación.
 """
 import datetime as _dt
 import io
@@ -186,13 +188,34 @@ _FECHA_MES = re.compile(r'\b(\d{1,2})\s*(?:DE\s+)?(%s|SETIEMBRE)\b' % '|'.join(_
 
 
 def _fecha_escrita(texto):
-    """`(mes, día)` de «29 de noviembre» / «29 NOVIEMBRE», o `None`. Sólo con el mes escrito: «04/10» solo sigue sin
-    alcanzar (ver `hora_bandera()`). Igual que `fechaEscrita()` de bot/avisos.js."""
+    """`(mes, día)` de «29 de noviembre» / «29 NOVIEMBRE», o `None`. Sólo con el mes escrito; la de números
+    («06/11») es `_fecha_numerica()`, que tiene ventana. Igual que `fechaEscrita()` de bot/avisos.js."""
     m = _FECHA_MES.search(_sin_tildes(texto))
     if not m:
         return None
     mes = 9 if m.group(2) == 'SETIEMBRE' else _MESES.index(m.group(2)) + 1
     return (mes, int(m.group(1))) if 1 <= int(m.group(1)) <= 31 else None
+
+
+#: 📅 «06/11», «30/8/2026», «(15/8/2026)», «19/09/26»: la fecha con números, día y después mes, como la escribe
+#: la Liga. ⚠️ SÓLO DEL CAMPO FECHA, no del horario: ahí un «8/12» es un cupo y un «1/8» un rango. Con `[0-9]` y
+#: no `\d`, para que lea lo mismo que el `\d` de JS.
+_FECHA_NUM = re.compile(r'(?<![0-9/])([0-9]{1,2})\s*/\s*([0-9]{1,2})(?:\s*/\s*([0-9]{4}|[0-9]{2}))?(?![0-9/])')
+#: 🔢 UN NÚMERO SUELTO ES LA EDICIÓN, NO EL DÍA: «Fecha 7» de GENESIS BATTLES (SR) es la séptima fecha de la liga.
+#: Medido sobre los 596 anuncios de la historia de datos/anuncios.json (19/11/2026): las 14 FECHAS que son sólo un
+#: número (del 1 al 8) son todas de SR —GENESIS BATTLES, FLEIVA FREE y MITSUBISHI— y todas son eso.
+_NUMERO_SUELTO = re.compile(r'^\s*[0-9]{1,3}\s*$')
+#: hasta cuántos días después del anuncio se cree una fecha con números. Una hacia atrás, como la del mes escrito
+FECHA_NUM_DIAS = 45
+
+
+def _fecha_numerica(texto):
+    """`(día, mes, año o None)` de «06/11» o «30/8/2026», o `None`. Igual que `fechaNumerica()` de bot/avisos.js."""
+    m = _FECHA_NUM.search(str(texto or ''))
+    if not m:
+        return None
+    a = m.group(3)
+    return int(m.group(1)), int(m.group(2)), ((2000 + int(a)) if len(a) == 2 else int(a)) if a else None
 
 
 def _hora_de(texto):
@@ -219,10 +242,17 @@ def hora_bandera(horario, publicado, fecha=''):
     ⚠️ EL DÍA ES LO DELICADO, no la hora. Con día de la semana —«Domingo
     00:00 🇦🇷»— es el próximo domingo. Sin día, se asume el mismo en que se
     anunció SÓLO si el anuncio no trae una fecha aparte (`fecha`: «FECHA:
-    4/10») y la hora cae dentro de las 18 horas siguientes: medido sobre los
-    11 anuncios reales con bandera, todos arrancaban entre 12 minutos y 9
-    horas después de publicarse. Una hora de tolerancia hacia atrás, para el
-    que se anuncia cuando ya empezó.
+    HORARIOS DEL FIN DE SEMANA») y la hora cae dentro de las 18 horas
+    siguientes: medido sobre los 11 anuncios reales con bandera, todos
+    arrancaban entre 12 minutos y 9 horas después de publicarse. Una hora de
+    tolerancia hacia atrás, para el que se anuncia cuando ya empezó.
+
+    📅 LA FECHA CON NÚMEROS ES UN DÍA, DESDE EL 20/11/2026 (el punto 38 de la
+    auditoría de los lectores): «FECHA: 06/11» es el 6 de noviembre si cae
+    entre un día antes del anuncio y `FECHA_NUM_DIAS` después; si no, sigue
+    siendo «una fecha aparte» y no hay hora. Un número suelto («7») es la
+    edición, así que cuenta como si no hubiera fecha. Y «FECHA: AHORA» es la
+    hora de publicación (con «en 20 minutos», 20 después), no «hoy».
     """
     t = str(horario or '')
     b = _BANDERA.search(t)
@@ -257,12 +287,50 @@ def hora_bandera(horario, publicado, fecha=''):
                 cand = _dt.datetime(d.year, d.month, d.day, hm[0], hm[1], tzinfo=z)
                 return cand.astimezone(utc).replace(tzinfo=None).strftime('%Y-%m-%dT%H:%M:%S')
         return None
-    dia = _dia_de(t)
     f = str(fecha or '').strip()
+    # 🔢 «Fecha 7» ES LA EDICIÓN (GENESIS BATTLES, SR, 26/09/2026, msg 1553208802965323837): «INICIO: 22:30 🇨🇱»,
+    # publicado 33 minutos antes, quedaba sin cuenta atrás porque el «7» se tomaba por una fecha que no es un día.
+    # Lo mismo las fechas 5 y 6 de GENESIS, la 1 de MITSUBISHI y la 2 de FLEIVA FREE
+    if _NUMERO_SUELTO.match(f):
+        f = ''
+    # 📅 «FECHA: 06/11» (Duo Style Vol.5, DDS, publicado el 12/10/2026 con «🇵🇪 Perú: 7:00 PM»): era el viernes 6 de
+    # noviembre, y sin hora salió en el calendario el día del anuncio, figuró 25 días como pasado y su staff cayó en las
+    # MES AWARDS de octubre. Se lee como día/mes sólo entre −1 y +`FECHA_NUM_DIAS` días: medido el 20/11/2026, entran
+    # las 21 fechas con números de datos/anuncios.json y 31 de las 34 de su historia. Las tres que no son una plantilla
+    # vieja —«01/08/26» publicada el 08/08 (CELEBRITY DEATH MATCH Vol. 2, CH)— y dos capturas de la Liga en FFA, «1/1»
+    # y «28/37 D». (La primera versión de CHOP COMPE CHILL V1, CH, decía «17/11/2026» el 19/11: también queda afuera, y
+    # después la corrigieron.) Fuera de esa ventana es una fecha que no se entiende: sin hora, como antes
+    fn = _fecha_numerica(f)
+    if fn:
+        hoy0 = pub.replace(tzinfo=utc).astimezone(z).date()
+        d = None
+        for y in ((fn[2],) if fn[2] else (hoy0.year, hoy0.year + 1)):
+            try:
+                d = _dt.date(y, fn[1], fn[0])
+            except ValueError:
+                return None
+            if d >= hoy0 - _dt.timedelta(days=1):
+                break
+        if not hoy0 - _dt.timedelta(days=1) <= d <= hoy0 + _dt.timedelta(days=FECHA_NUM_DIAS):
+            return None
+        cand = _dt.datetime(d.year, d.month, d.day, hm[0], hm[1], tzinfo=z)
+        return cand.astimezone(utc).replace(tzinfo=None).strftime('%Y-%m-%dT%H:%M:%S')
+    dia = _dia_de(t)
     if dia is None and f:
         dia = _dia_de(f)
         if dia is None and not re.match(r'^hoy\b', f, re.I):
-            return None                     # una fecha aparte que no es un día
+            # ⏱️ «FECHA: AHORA» ES LA HORA DE PUBLICACIÓN, no «hoy» (DISCORD STYLE 19, DDS, 01/11/2026, msg
+            # 1566592890958774393: «FECHA: AHORA (si completamos)» con «HORA: 6:40 🇵🇪 Perú», publicado a las 6:20 PM
+            # de Lima). Como «hoy», el «6:40» sin PM daba las 6:40 de la MAÑANA siguiente —dentro de las 18 horas, así
+            # que una hora inventada con 12 de error—; la publicación queda 20 minutos antes de lo real, que es lo que
+            # el anuncio dice: ahora, si se completa. Con «en 20 minutos», 20 después.
+            # ⚠️ SÓLO ACÁ, CON UNA HORA Y SU PAÍS QUE LA FECHA ANULABA, y no en `momento()` para cualquier anuncio:
+            # sin hora que leer el calendario toma la de la llave cuando se juega (`sh` en `bot/subir_web.py`), y con
+            # la de publicación otros cuatro de DDS se corrían (SIX SEVEN STYLE del 16/11, «hoy y ahora», 18 horas antes)
+            d0 = desfase(f)
+            if d0 is None:
+                return None                 # una fecha aparte que no es un día
+            return (pub + _dt.timedelta(minutes=d0)).strftime('%Y-%m-%dT%H:%M:%S')
     utc = _dt.timezone.utc
     loc = pub.replace(tzinfo=utc).astimezone(z)
     d = loc.date() + _dt.timedelta(days=(dia - loc.weekday()) % 7 if dia is not None else 0)
@@ -438,8 +506,60 @@ def _self_check():
         ok(got == esp, '%-20s publicado %s -> %s' % (h, pub[5:16], got))
     ok(hora_bandera('22:30 🇨🇱', '2026-09-26T00:57:15', 'Sábado 4/10') is not None,
        'con el día en la fecha, se usa ese día')
-    ok(hora_bandera('22:30 🇨🇱', '2026-09-26T00:57:15', '04/10') is None,
+    ok(hora_bandera('22:30 🇨🇱', '2026-09-26T00:57:15', 'Sábado') == '2026-09-27T01:30:00',
+       'con sólo el día de la semana, el próximo')
+    ok(hora_bandera('22:30 🇨🇱', '2026-09-26T00:57:15', '[PRÓXIMAMENTE]') is None,
        'con una fecha aparte que no es un día: sin hora (podría ser otro día)')
+
+    # 📅 EL PUNTO 38 DE LA AUDITORÍA DE LOS LECTORES (19/11/2026): la FECHA anulaba una hora que se podía leer
+    print('\n  la fecha con números, el número suelto y «AHORA» (los casos reales)')
+    casos = [
+        # Duo Style Vol.5 (DDS, msg 1559343495137726485): el viernes 6/11, no el día del anuncio
+        ('🇵🇪 Perú: 7:00 PM', '2026-10-12T23:14:20', '06/11', '2026-11-07T00:00:00'),
+        # RAPEROS UNDERDOGS y la COMPE C (CEU, agosto): con el año, y entre paréntesis
+        ('21:00🇪🇸', '2026-08-27T14:05:09', '30/8/2026', '2026-08-30T19:00:00'),
+        ('(16:30🇪🇸 )', '2026-08-14T15:21:54', '(15/8/2026)', '2026-08-15T14:30:00'),
+        ('22:30 🇨🇱', '2026-09-26T00:57:15', '04/10', '2026-10-05T01:30:00'),     # antes daba sin hora
+        ('22:30 🇨🇱', '2026-09-26T00:57:15', '25/09/26', '2026-09-26T01:30:00'),  # el día es el de Chile, no el UTC
+        ('23:30 🇨🇱', '2026-09-26T04:00:00', '25/09/26', '2026-09-26T02:30:00'),  # subido pasada la medianoche
+        # GENESIS BATTLES «Fecha 7» (SR, msg 1553208802965323837), MITSUBISHI «1» y FLEIVA FREE «2»: la edición
+        ('22:30 🇨🇱', '2026-09-26T00:57:15', '7', '2026-09-26T01:30:00'),
+        ('18:00 🇨🇱', '2026-08-30T21:30:27', '1', '2026-08-30T22:00:00'),
+        ('23 HS 🇦🇷', '2026-08-25T01:30:52', '2', '2026-08-25T02:00:00'),
+    ]
+    for h, pub, f, esp in casos:
+        got = hora_bandera(h, pub, f)
+        ok(got == esp, '%-20s %-12r publicado %s -> %s' % (h, f, pub[5:16], got))
+    # la ventana: lo de antes de ayer y lo de más de 45 días es una plantilla vieja o la captura de otra cosa
+    ok(hora_bandera('21:00 🇲🇽', '2026-11-19T19:46:46', '17/11/2026') is None,
+       '«17/11/2026» publicado el 19/11 (CHOP COMPE CHILL V1, CH): sin hora')
+    ok(hora_bandera('21:00 🇦🇷', '2026-10-05T06:09:00', '1/1') is None,
+       '«1/1» publicado el 05/10 (la captura de FREESTYLE FOR ALL 57): a 88 días, sin hora')
+    ok(hora_bandera('21:00 🇦🇷', '2026-10-05T06:09:00', '19/11') == '2026-11-20T00:00:00'
+       and hora_bandera('21:00 🇦🇷', '2026-10-05T06:09:00', '20/11') is None,
+       'el 19/11 está a 45 días del 05/10 y entra; el 20/11, no')
+    ok(hora_bandera('21:00 🇦🇷', '2026-10-05T06:09:00', '28/37 D') is None
+       and hora_bandera('21:00 🇦🇷', '2026-10-05T06:09:00', '31/02') is None,
+       'un mes o un día que no existen («28/37 D», FFA, y «31/02»): sin hora')
+    ok(hora_bandera('21:00 🇦🇷', '2026-10-05T06:09:00', '3 2V2') is None,
+       'un número con algo más («3 2V2», FFA) no es suelto: sigue siendo una fecha aparte')
+    ds19 = {'nombre': 'DISCORD STYLE 19', 'horario': '6:40 🇵🇪 Perú', 'fecha': 'AHORA (si completamos)',
+            'cuando': '2026-11-01T23:20:51'}
+    ok(momento(ds19) == '2026-11-01T23:20:51',
+       '«FECHA: AHORA» (DISCORD STYLE 19, DDS) es la hora de publicación, no las 6:40 AM del día siguiente: %s'
+       % momento(ds19))
+    ok(hora_bandera('22:30 🇨🇱', '2026-09-26T22:10:00', 'en 20 minutos') == '2026-09-26T22:30:00',
+       '«FECHA: en 20 minutos», con su hora: 20 minutos después de publicarse')
+    ok(momento({'horario': '', 'fecha': 'hoy y ahora', 'cuando': '2026-11-16T00:26:14'}) is None
+       and momento({'horario': '', 'fecha': 'en 20 minutos', 'cuando': '2026-11-10T21:01:25'}) is None,
+       'sin hora que leer, la FECHA relativa no da una (SIX SEVEN STYLE y COMPE SIN NOMBRE, DDS: la pone la llave)')
+    ok(momento({'horario': '22:00 HS ARG (45 minutos dps d', 'fecha': 'HOY YAYAYA', 'nombre': 'no se k poner style',
+                'cuando': '2026-10-29T00:15:00'}) == '2026-10-29T01:00:00',
+       '«HOY YAYAYA» con «22:00 HS ARG» (DDS, 29/10) sigue siendo hoy a las 22')
+    ok(momento({'horario': 'EN 30', 'fecha': 'AHORIIITA', 'cuando': '2026-11-13T17:11:34'}) == '2026-11-13T17:41:34',
+       'con las dos, manda el horario (COMPE PASA Y LLEVATE A 1, ACAD)')
+    ok(momento({'horario': 'CUANDO TODO ESTÉ LISTO', 'fecha': 'HOY', 'cuando': '2026-10-26T22:09:18'}) is None,
+       '«HOY» no es una hora: sigue sin hora')
     ok(hora_bandera('20:00 🇨🇱', '2026-09-26T00:57:15', '') is None,
        'sin día y a más de 18 h: sin hora')
     ok(hora_bandera('21:00', '2026-09-26T00:57:15', '') is None,

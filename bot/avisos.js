@@ -3546,6 +3546,19 @@ function fechaEscrita(texto) {
   const d = parseInt(m[1], 10);
   return d >= 1 && d <= 31 ? [m[2] === 'SETIEMBRE' ? 9 : MESES_JS.indexOf(m[2]) + 1, d] : null;
 }
+// 📅 «06/11», «30/8/2026», «(15/8/2026)»: la fecha con números, día y mes. Sólo del campo FECHA (en el horario un
+// «8/12» es un cupo). El mismo patrón que `cuando._FECHA_NUM`, y la misma ventana (`FECHA_NUM_DIAS`)
+const FECHA_NUM = /(?<![0-9/])([0-9]{1,2})\s*\/\s*([0-9]{1,2})(?:\s*\/\s*([0-9]{4}|[0-9]{2}))?(?![0-9/])/;
+// 🔢 un número suelto es la edición («Fecha 7» de GENESIS BATTLES, SR), no un día: `cuando._NUMERO_SUELTO`
+const NUMERO_SUELTO = /^\s*[0-9]{1,3}\s*$/;
+const FECHA_NUM_DIAS = 45;
+/** `cuando._fecha_numerica()`: `[día, mes, año o null]` de «06/11» o «30/8/2026», o `null` */
+function fechaNumerica(texto) {
+  const m = FECHA_NUM.exec(String(texto || ''));
+  if (!m) return null;
+  const a = m[3] ? parseInt(m[3], 10) : null;
+  return [parseInt(m[1], 10), parseInt(m[2], 10), a == null ? null : (m[3].length === 2 ? 2000 + a : a)];
+}
 function horaDe(texto) {
   const t = String(texto || '');
   let h, mi, ap;
@@ -3598,11 +3611,36 @@ export function horaBandera(horario, publicado, fecha) {
     }
     return null;
   }
+  let f = String(fecha || '').trim();
+  // 🔢 «Fecha 7» es la edición (GENESIS BATTLES, SR, 26/09/2026): cuenta como si no hubiera fecha. `cuando.hora_bandera()`
+  if (NUMERO_SUELTO.test(f)) f = '';
+  // 📅 «FECHA: 06/11» (Duo Style Vol.5, DDS, 12/10/2026) es ese día si cae entre −1 y +45 días; si no, sin hora
+  const fn = fechaNumerica(f);
+  if (fn) {
+    const loc1 = pared(zona, pub);
+    const hoy1 = loc1.ms - (loc1.ms % DIA_MS);
+    const y1 = new Date(loc1.ms).getUTCFullYear();
+    let base = null;
+    for (const y of (fn[2] != null ? [fn[2]] : [y1, y1 + 1])) {
+      const b = Date.UTC(y, fn[1] - 1, fn[0]);
+      const x = new Date(b);
+      if (x.getUTCFullYear() !== y || x.getUTCMonth() !== fn[1] - 1 || x.getUTCDate() !== fn[0]) return null;
+      base = b;
+      if (b >= hoy1 - DIA_MS) break;
+    }
+    if (base < hoy1 - DIA_MS || base > hoy1 + FECHA_NUM_DIAS * DIA_MS) return null;
+    return deLaPared(zona, base + (hm[0] * 60 + hm[1]) * MIN);
+  }
   let dia = diaDe(t);
-  const f = String(fecha || '').trim();
   if (dia == null && f) {
     dia = diaDe(f);
-    if (dia == null && !/^hoy\b/i.test(f)) return null;
+    // ⏱️ «FECHA: AHORA» es la hora de publicación, no «hoy» (DISCORD STYLE 19, DDS, 01/11/2026: con «6:40 🇵🇪» sin PM,
+    // «hoy» daba las 6:40 de la mañana siguiente). Sólo acá, con una hora que la fecha anulaba: sin hora, el
+    // calendario toma la de la llave. `cuando.hora_bandera()`
+    if (dia == null && !/^hoy\b/i.test(f)) {
+      const d0 = desfase(f);
+      return d0 == null ? null : pub + d0 * MIN;
+    }
   }
   const loc = pared(zona, pub);
   const hoy = loc.ms - (loc.ms % DIA_MS);

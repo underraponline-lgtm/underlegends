@@ -674,6 +674,39 @@ const ok = (cond, que, det) => {
     && A.horaBandera('21:00 🇦🇷', '2026-12-20T15:00:00', '2 de enero') === Date.parse('2027-01-03T00:00:00Z'),
   '«HORA: 7:00 PM 🇵🇪» le gana a «HORARIOS INTERNACIONALES», y «Domingo 29 de noviembre» es ese día (y «2 de enero», el año que viene)',
   JSON.stringify(dds));
+  // 📅 el punto 38 de la auditoría (19/11/2026): la fecha con números, el número suelto y «AHORA». Los bordes de la
+  // ventana no vienen en ningún mensaje real, así que van acá con lo que da `cuando.hora_bandera()` (su self-check)
+  const bordes = [
+    ['🇵🇪 Perú: 7:00 PM', '2026-10-12T23:14:20', '06/11', '2026-11-07T00:00:00'],   // Duo Style Vol.5 (DDS)
+    ['21:00🇪🇸', '2026-08-27T14:05:09', '30/8/2026', '2026-08-30T19:00:00'],
+    ['(16:30🇪🇸 )', '2026-08-14T15:21:54', '(15/8/2026)', '2026-08-15T14:30:00'],
+    ['22:30 🇨🇱', '2026-09-26T00:57:15', '04/10', '2026-10-05T01:30:00'],
+    ['22:30 🇨🇱', '2026-09-26T00:57:15', '25/09/26', '2026-09-26T01:30:00'],
+    ['23:30 🇨🇱', '2026-09-26T04:00:00', '25/09/26', '2026-09-26T02:30:00'],
+    ['22:30 🇨🇱', '2026-09-26T00:57:15', '7', '2026-09-26T01:30:00'],               // GENESIS BATTLES «Fecha 7» (SR)
+    ['23 HS 🇦🇷', '2026-08-25T01:30:52', '2', '2026-08-25T02:00:00'],
+    ['21:00 🇲🇽', '2026-11-19T19:46:46', '17/11/2026', null],
+    ['21:00 🇦🇷', '2026-10-05T06:09:00', '1/1', null],
+    ['21:00 🇦🇷', '2026-10-05T06:09:00', '19/11', '2026-11-20T00:00:00'],
+    ['21:00 🇦🇷', '2026-10-05T06:09:00', '20/11', null],
+    ['21:00 🇦🇷', '2026-10-05T06:09:00', '28/37 D', null],
+    ['21:00 🇦🇷', '2026-10-05T06:09:00', '3 2V2', null],
+    ['21:00 🇦🇷', '2026-10-05T06:09:00', '31/02', null],
+    ['6:40 🇵🇪 Perú', '2026-11-01T23:20:51', 'AHORA (si completamos)', '2026-11-01T23:20:51'],   // DISCORD STYLE 19
+    ['22:30 🇨🇱', '2026-09-26T22:10:00', 'en 20 minutos', '2026-09-26T22:30:00'],
+  ];
+  const malB = bordes.filter(([h, p, f, e]) => {
+    const ms = A.horaBandera(h, p, f);
+    return (ms == null ? null : new Date(ms).toISOString().slice(0, 19)) !== e;
+  });
+  ok(!malB.length, 'la fecha con números entre −1 y +45 días, y «7» es la edición: lo mismo que Python', JSON.stringify(malB));
+  ok(new Date(A.momentoMs('6:40 🇵🇪 Perú', '2026-11-01T23:20:51', 'AHORA (si completamos)')).toISOString().slice(0, 19)
+    === '2026-11-01T23:20:51' && A.momentoMs('CUANDO TODO ESTÉ LISTO', '2026-10-26T22:09:18', 'HOY') == null
+    && A.momentoMs('', '2026-11-16T00:26:14', 'hoy y ahora') == null
+    && A.momentoMs('', '2026-11-10T21:01:25', 'en 20 minutos') == null
+    && new Date(A.momentoMs('22:00 HS ARG (45 minutos dps d', '2026-10-29T00:15:00', 'HOY YAYAYA')).toISOString().slice(0, 19)
+    === '2026-10-29T01:00:00',
+  '«FECHA: AHORA» (DISCORD STYLE 19, DDS) es la hora de publicación; «HOY» sigue sin hora; sin hora que leer, la fecha relativa no da una; y «HOY YAYAYA» con «22:00 HS ARG» sigue siendo hoy');
   // 🔑 la tarjeta del Centro de Competencias de DRA: sin texto, en un embed
   // (el contrato guarda sólo texto; ver el self-check de bot/anuncios.py)
   const inscr = '¡Inscríbete presionando el botón de abajo!';
