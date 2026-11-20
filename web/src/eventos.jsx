@@ -575,8 +575,9 @@ function LlaveRondas({ liga, ll, vivo }) {
     </div>
   );
 }
-// 🏅 el orden de los puestos, el mismo de `ORD_P` en llave.jsx (no se exporta: llave.jsx se baja aparte)
-const ORD_P = ['Campeón', 'Subcampeón', 'Tercero', 'Cuarto', 'Semifinal', 'Cuartos', 'Octavos', 'Dieciseisavos', 'R32'];
+// 🏅 el orden de los puestos, el mismo de `ORD_P` en llave.jsx (no se exporta: llave.jsx se baja aparte). «En pie»
+// primero: quien sigue con vidas en un 5 vidas sin terminar va antes que los que cayeron (revisión del 20/11/2026)
+const ORD_P = ['En pie', 'Campeón', 'Subcampeón', 'Tercero', 'Cuarto', 'Semifinal', 'Cuartos', 'Octavos', 'Dieciseisavos', 'R32'];
 const puestoDe = (x) => { const i = ORD_P.indexOf(x); return i < 0 ? 99 : i; };
 // el podio de un evento: del 1 al 4, con su cara
 // 🔴 POR PUESTO Y NO POR PUNTOS (18/11/2026): `tabla` viene de más puntos a menos, y con un walk-in o puntos de equipo el

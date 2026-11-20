@@ -26,6 +26,8 @@ const PU = {
   Campeón: ['1º', '#E7B622', '#030304'], Subcampeón: ['2º', '#C9CDD4', '#030304'], Tercero: ['3º', '#D9782F', '#030304'],
   Cuarto: ['4º', '#D9782F', '#030304'], Semifinal: ['SEMI', '#E8803A', '#030304'], Cuartos: ['CUAR', '#29B298', '#030304'],
   Octavos: ['OCT', '#2A4D47', '#E9F6F3'],
+  // ❤️ «PIE» y no «EN P» (revisión del 20/11/2026): quien siguió en pie en un 5 vidas sin terminar, con el gris de siempre
+  'En pie': ['PIE', '#3A3A3E', '#F6F6F6'],
 };
 const pu = (x) => PU[x] || [String(x || '').slice(0, 4).toUpperCase(), '#3A3A3E', '#F6F6F6'];
 const SEMIS = ['Campeón', 'Subcampeón', 'Tercero', 'Cuarto', 'Semifinal'];

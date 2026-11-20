@@ -313,8 +313,19 @@ def vidas_sin_terminar(r):
 
     ⚠️ TERMINÓ es lo que `escuchar._vidas_de_tanda()` llama `terminada` —todos menos uno sin vidas—, pero contado sobre
     el REGISTRO (los nombres que ya resolvió el motor) y no sobre el hallazgo: así sirve también para lo que ya estaba
-    guardado y esta corrida no vuelve a armar. Y una batalla sin ganador (`vidas_con_dudas()`) tampoco deja terminar:
-    *«cambia quién cayó y cuándo»* (el camino que suma, en `main()`).
+    guardado y esta corrida no vuelve a armar.
+
+    🔴 UNA BATALLA SIN GANADOR NO SACA AL CAMPEÓN (revisión del 20/11/2026). Decía que tampoco dejaba terminar, y hacía
+    lo contrario de lo que quería: con todos menos uno sin vidas, el que sigue en pie pasaba a «En pie» y los que cayeron
+    se quedaban con Subcampeón, Tercero… —una tabla con subcampeón y sin campeón—. Lo que una batalla sin ganador puede
+    mover es el orden de los que cayeron, no al campeón: él sólo caería si la perdió teniendo ya todas menos una vida
+    perdida, y ése es el único caso en que no terminó. Hoy no hay ninguno real (de las 49 llaves que no suman, los únicos
+    5 vidas son los dos de LKR).
+
+    ⚠️ EL LUGAR DE QUIEN CAYÓ NO ES TAN SEGURO SI EL MOTOR AVISA QUE PELEÓ DESPUÉS (`VIDAS:` en el log de la corrida). El
+    13/11, Rbk pierde su quinta vida en la 16 y después gana la 19 y pierde la 20; y la 10 y la 11 son Tokio contra Rbk
+    seguidas, las dos 1–0, con forma de una réplica leída como dos batallas. Si la 10 fue réplica, Rbk cayó en la 20 y no
+    en la 16. Hoy no cambia nada a la vista —Rbk 7.º y Calíz 6.º, los dos «Cuartos»—, pero el lugar se da por el conteo.
 
     ⚠️ NO TOCA `datos/llaves_t1.json`: un 5 vidas que suma y se cortó lo ordena la regla de Dlx, con su confirmación."""
     rs = [R for R in (r or {}).get('rondas') or [] if R.get('b')]
@@ -322,7 +333,7 @@ def vidas_sin_terminar(r):
     if not m or not int(m.group(1)):
         return r, None
     N = int(m.group(1))
-    perd, cae, sin_g = {}, {}, 0
+    perd, cae, sin_g, en_sin_g = {}, {}, 0, set()
     for i, b in enumerate(rs[0]['b'], 1):
         lados = [x for x in (b[0] if b else None) or [] if x]
         g = (b[1] if len(b) > 1 else '') or ''
@@ -331,6 +342,8 @@ def vidas_sin_terminar(r):
         if not g:
             if 'réplica' not in str(b[2] if len(b) > 2 else ''):
                 sin_g += 1
+                # quién estaba en ella: ver abajo
+                en_sin_g |= {E.norm(x) for x in lados}
             continue
         p = [x for x in lados if E.norm(x) != E.norm(g)]
         if len(lados) != 2 or len(p) != 1:
@@ -339,7 +352,10 @@ def vidas_sin_terminar(r):
         perd[k] += 1
         if perd[k] == N:
             cae[k] = i
-    if len(perd) > 1 and len(cae) == len(perd) - 1 and not sin_g:
+    # 🔴 terminó: todos menos uno sin vidas. Una batalla sin ganador sólo lo impide si el que queda en pie la peleó y
+    # termina con todas menos una perdidas: si la perdió, cayó él también. Ver arriba
+    if len(perd) > 1 and len(cae) == len(perd) - 1 \
+            and not any(k in en_sin_g and perd[k] == N - 1 for k in perd if k not in cae):
         return r, None
     tabla = list(r.get('tabla') or [])
     pos = {id(t): i for i, t in enumerate(tabla)}
@@ -7620,6 +7636,43 @@ def _self_check():
          vidas_sin_terminar(_v13)[0] == _v13 and vidas_sin_terminar(_v18)[0] == _v18),
         ('la SNAKE ARENA VOL. 2, que terminó, y una llave común quedan como estaban',
          _rsa is not None and vidas_sin_terminar(_rsa) == (_rsa, None) and vidas_sin_terminar(_llave) == (_llave, None)),
+    ]
+    # 🔴 (revisión del 20/11/2026) cuatro partes que seguían verdes al deshacerlas, porque en los dos casos de LKR el motor
+    # ya daba ese orden. Con la tabla del motor en otro orden: los en pie, por vidas perdidas (y a igual, como venían);
+    # los que cayeron, del último en caer al primero (el 13/11, Calíz cayó en la 21 y Rbk en la 16)
+    _v18r, _ = vidas_sin_terminar(_reg_v(_b18, [('Player', 'Cuartos'), ('Calíz', 'Cuartos'), ('Mathhias', 'Subcampeón'),
+                                                ('Liam', 'Subcampeón'), ('LAST', 'Subcampeón'), ('Hedorah', 'Campeón')]))
+    _v13r, _ = vidas_sin_terminar(_reg_v(_b13, [('Rbk', 'Cuartos'), ('Calíz', 'Cuartos'), ('LAST', 'Cuartos'),
+                                                ('Tokio', 'Cuarto'), ('Player', 'Tercero'), ('Shadow', 'Campeón'),
+                                                ('Lastima', 'Campeón')], '13/11'))
+    # 🔴 la batalla sin ganador no saca al campeón (armados, 2 vidas): A queda en pie y B y C cayeron, con una B~C sin
+    # ganador en el medio: terminó, con su campeón. Pero si la peleó A y termina con una sola vida perdida, no se sabe:
+    # si la perdió, cayó él también
+    _rv = lambda bs: {'n': 1, 'nombre': 'VIDAS', 'sv': 'LKR', 'fecha': '13/11', 'ns': 1,  # noqa: E731
+                      'tabla': [['A', 'Campeón', 0], ['C', 'Subcampeón', 0], ['B', 'Tercero', 0]],
+                      'rondas': [{'r': '2 vidas', 'b': [[[a, b], g, n] for a, b, g, n in bs]}]}
+    _sg1 = _rv([('A', 'B', 'A', 'batalla 1'), ('B', 'C', '', 'batalla 2 · sin ganador'), ('A', 'C', 'A', 'batalla 3'),
+                ('A', 'B', 'A', 'batalla 4'), ('A', 'C', 'A', 'batalla 5')])
+    _sg2 = _rv([('B', 'A', 'B', 'batalla 1'), ('A', 'C', '', 'batalla 2 · sin ganador'), ('A', 'B', 'A', 'batalla 3'),
+                ('A', 'C', 'A', 'batalla 4'), ('A', 'B', 'A', 'batalla 5'), ('A', 'C', 'A', 'batalla 6')])
+    # ⚠️ la réplica empatada no es una batalla sin ganador (la decide la de después): el 18/11 con una al final
+    _r18rep = _reg_v(_b18, [('Hedorah', 'Campeón'), ('LAST', 'Subcampeón'), ('Liam', 'Subcampeón'),
+                            ('Mathhias', 'Subcampeón'), ('Calíz', 'Cuartos'), ('Player', 'Cuartos')])
+    _r18rep['rondas'][0]['b'].append([['Hedorah', 'LAST'], '', 'batalla 14 · réplica empatada'])
+    _, _i18rep = vidas_sin_terminar(_r18rep)
+    casos += [
+        ('con la tabla del motor al revés, los en pie siguen yendo por vidas perdidas (Hedorah 1; Mathhias, Liam y LAST 2; '
+         'Player y Calíz 3)',
+         _v18r is not None and [t[0] for t in _v18r['tabla']] == ['Hedorah', 'Mathhias', 'Liam', 'LAST', 'Player', 'Calíz']),
+        ('… y los que cayeron, del último al primero: Calíz (cayó en la 21) antes que Rbk (en la 16)',
+         _v13r is not None and [t[0] for t in _v13r['tabla']][-2:] == ['Calíz', 'Rbk']),
+        ('una batalla sin ganador entre dos que cayeron no saca al campeón: terminó, y la tabla queda',
+         vidas_sin_terminar(_sg1) == (_sg1, None)),
+        ('… pero si la peleó el que queda en pie con todas menos una perdidas, no terminó: «En pie», sin campeón',
+         (vidas_sin_terminar(_sg2)[1] or {}).get('sin_ganador') == 1
+         and [t[:2] for t in vidas_sin_terminar(_sg2)[0]['tabla']][0] == ['A', EN_PIE]),
+        ('la réplica empatada no cuenta como batalla sin ganador (LKR 18/11 con una al final)',
+         _i18rep is not None and _i18rep['sin_ganador'] == 0),
     ]
     for que, ok in casos:
         mal += not ok

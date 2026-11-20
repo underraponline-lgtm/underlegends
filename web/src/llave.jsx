@@ -32,7 +32,11 @@ import { AccesoGrabado, CartelPrevia, MarcaFila, PartesEvento } from './grabado.
 usarCss('llave', CSS_PAGINA);
 
 const MEDALLA = PUESTO_MEDALLA;
-const ORD_P = ['Campeón', 'Subcampeón', 'Tercero', 'Cuarto', 'Semifinal', 'Cuartos', 'Octavos', 'Dieciseisavos', 'R32'];
+// ❤️ «En pie» primero (revisión del 20/11/2026): es el «lugar» de quien sigue con vidas en un 5 vidas sin terminar
+// (`llaves_a_entrada.vidas_sin_terminar()`). Esa tabla nunca tiene «Campeón», y todos los que siguen en pie van antes que
+// cualquiera que cayó, sea cual sea el puesto que éste conserva. Sin estar acá quedaba en 99, después de «Cuartos», y la
+// primera fila de Puntos —la resaltada— era la de Calíz y Rbk, los dos que cayeron (LKR, 13/11). Igual en eventos.jsx
+const ORD_P = ['En pie', 'Campeón', 'Subcampeón', 'Tercero', 'Cuarto', 'Semifinal', 'Cuartos', 'Octavos', 'Dieciseisavos', 'R32'];
 const PREVIAS = ['Filtros', 'Clasificatorias', 'Preliminares'];
 const BANDERAS = /[\u{1F1E6}-\u{1F1FF}]/gu;
 
@@ -1137,6 +1141,10 @@ function Vidas({ ctx, L, N }) {
   (L.tabla || []).forEach((r, i) => gente.forEach((s) => { if (!(s in lugar) && comparten(r[0], s)) lugar[s] = i; }));
   const ordenVivo = (s) => (cae[s] ? 1000 - cae[s] : perd[s]);
   gente.sort((a, b) => ((L.tabla || []).length ? (a in lugar ? lugar[a] : 99) - (b in lugar ? lugar[b] : 99) : ordenVivo(a) - ordenVivo(b)));
+  // ❤️ SIN NÚMERO PARA QUIEN SIGUE EN PIE SI NO TERMINÓ (revisión del 20/11/2026): el 13/11 de LKR numeraba 1.º a 5.º a los
+  // cinco en pie, por vidas perdidas —«1.º Lastima», la escalera que se sacó de la tabla—. El número, sólo para los que
+  // cayeron, que sí tienen lugar (`llaves_a_entrada.vidas_sin_terminar()`)
+  const sinLugar = (s) => !cae[s] && (!!L.sin_terminar || ((L.tabla || [])[lugar[s]] || [])[1] === 'En pie');
   return (
     <div className={'lk-vd' + (ctx.sigo ? ' siguiendo' : '')}>
       <ol className="lk-vd-t">
@@ -1144,7 +1152,7 @@ function Vidas({ ctx, L, N }) {
             (estilo.css): la fila de quien sigue en pie salía con margen, raya arriba y otro relleno. Ningún CSS la usa */}
         {gente.map((s, i) => (
           <li key={s} className={(cae[s] ? '' : 'lk-vd-pie') + (partes(s).some((m) => ctx.idDe(m) === ctx.sigo) ? ' sigue' : '')}>
-            <b className="lk-vd-l">{i + 1}.º</b>
+            <b className="lk-vd-l">{sinLugar(s) ? '—' : (i + 1) + '.º'}</b>
             <span className="lk-vd-n"><Persona ctx={ctx} x={s} /></span>
             <span className="lk-vd-cs" aria-label={(N - perd[s]) + ' de ' + N + ' vidas'}>
               {Array.from({ length: N }, (_, k) => <i key={k} className={k < N - perd[s] ? '' : 'x'}>{k < N - perd[s] ? '♥' : '♡'}</i>)}
@@ -1229,7 +1237,8 @@ function Barra({ ctx, tb }) {
   const nombre = f ? limpio(f.n) : ctx.nombres[ctx.sigo] || '';
   const p = ctx.pts[ctx.sigo];
   // 🏁 una en vivo con la final decidida no «se juega ahora» (18/11/2026): la cabecera ya decía «TERMINÓ» y la barra no
-  const res = p ? <><Medalla p={MEDALLA[p[0]]} />{(MEDALLA[p[0]] ? p[0] : 'Quedó en ' + p[0]) + ' · ' + num(p[1]) + ' pts'}</>
+  // ❤️ «Siguió en pie» y no «Quedó en En pie» (revisión del 20/11/2026): el lugar de quien no cayó en un 5 vidas sin terminar
+  const res = p ? <><Medalla p={MEDALLA[p[0]]} />{(MEDALLA[p[0]] ? p[0] : p[0] === 'En pie' ? 'Siguió en pie' : 'Quedó en ' + p[0]) + ' · ' + num(p[1]) + ' pts'}</>
     : ctx.L.vivo ? (ctx.L.terminada ? 'Terminó: los puntos llegan cuando se procese' : 'Se disputa ahora') : 'Sin puntos en esta llave';
   return (
     <aside className="lk-barra" style={{ '--lk-tb': tb + 'px' }} aria-live="polite">
