@@ -2094,13 +2094,52 @@ def canonizador(conocidos):
     Vive afuera para que la use también la llave de #veredictos (`llaves_a_entrada.hallazgo_de_veredicto()`,
     02/10/2026): sus nombres llegan como los escribió el organizador en #votaciones —«Kurlw🇦🇷»— y sin esto no
     pasaban por la inscripción —«kurl 🇦🇷», que es Jult— y entraban como alguien nuevo.
+
+    🔴 ENTRE VARIAS INSCRIPCIONES CON EL MISMO NOMBRE, LA ÚLTIMA DE LA LISTA NO ALCANZA. Hasta el 19/11/2026 esto era
+    `{norm(c): c for c in conocidos}`, que se queda con la última, y `conocidos` llega de la más nueva a la más vieja
+    (`llaves_a_entrada.inscriptos_de()`, el orden de `datos/anuncios.json`): ganaba **la más vieja**, dijera lo que
+    dijera la llave. Tres eventos cobraban mal por eso:
+      · ELITE FESTIVAL VOL. 1 (#630, ACAD, 13/11): la llave dice «SOSA 🇺🇾» y ganaba un «sosa» sin bandera del 27/10.
+        Sin la bandera, `por_bandera()` no podía decir que era .SosaATR y le pagaba 1.250 a Sosa 🇦🇷;
+      · JKWODJAKB V.1 (#595, FFA, 09/11): Kravitz jugó solo y ganaba «<@…>🇪🇸+KRAVITZ🇨🇷», la pareja con Zaik que
+        Kravitz anotó el 18/10. `norm()` borra la mención, así que daba «kravitz», y `_equipo()` no la cuenta, así que
+        pasaba por uno solo: Zaik cobraba 2.625 sin haber jugado;
+      · MULTIVERS VIDA O MUERTE (#658, LKR, 12/11): «Lizzenin 🇦🇷» pasaba a la inscripción que otro escribió con una
+        mención adelante, y cobraba la semifinal «1469704413013737585 Lizzenin 🇦🇷», un nombre que no es nadie (eso lo
+        arregla `llaves_a_entrada.sin_mencion()`, antes de llegar acá).
+    Ahora, entre las del mismo nombre y la misma forma, y nunca una con una mención que el lado de la llave no trae
+    —la mención es otra cuenta—: la que trae la bandera que escribe la llave; si ninguna, la de siempre.
+
+    ⚠️ «LA DE SIEMPRE» ES LA MÁS VIEJA, Y NO LA MÁS NUEVA, A PROPÓSITO. La auditoría del 19/11 pedía la más nueva,
+    para que el resultado no dependa de qué inscripción se cae de la ventana. Medido con `herramientas/comparar_lector.py`
+    sobre las 242 llaves del caché: la más nueva cambiaba **587 filas en 121 eventos**, y en 95 de ellos lo que cambiaba
+    era la BANDERA escrita —«Monet 🇲🇽» pasaba a «Monet 🇨🇳», «Mco 🇮🇱» a «MCO 🇦🇷», «Last🇬🇶» a «Last🇺🇾»—, que es
+    justo lo que `por_bandera()` usa para separar a dos personas con el mismo nombre. Con la más vieja de desempate
+    cambian sólo los eventos donde la llave trae una bandera que la más vieja no tiene, o donde la más vieja es de otra
+    cuenta: 108 filas en 44 eventos, casi todas la bandera de la llave que vuelve al nombre, y QUIÉN cobra (la `clave()`
+    de cada nombre y de cada nota, que es lo que mira el motor) cambia sólo en el #630 y el #595. Pasar a la más nueva
+    va después de que la fila guarde la bandera de la llave tal como está escrita.
     """
     if not conocidos:
         return None
     canon = {}
-    mapa = {norm(c): c for c in conocidos if norm(c)}
+    mapa = {}
+    for c in conocidos:
+        if norm(c):
+            mapa.setdefault(norm(c), []).append(c)
     personas = _personas()
     distintos = _distintos()
+
+    def _de(k, n):
+        """La inscripción de nombre `k` que le toca al lado `n`, o None. Ver arriba."""
+        forma, suyas = bool(_equipo(n)), set(MENCION.findall(n))
+        # 🔴 LA FORMA Y LA MENCIÓN, ANTES DE ELEGIR: ver la regla 1 de abajo («27 🇺🇸 + PIYI 🇲🇽») y el #595
+        cands = [c for c in mapa.get(k) or () if bool(_equipo(c)) == forma and set(MENCION.findall(c)) <= suyas]
+        # la bandera es la del nombre, no la de la historia `A(B🇦🇷)`: esa es de a quién le ganó
+        bs = set(_banderas(HISTORIA.sub('', n)))
+        con = [c for c in cands if bs and bs <= set(_banderas(c))]
+        # la última de la lista, la más vieja: la de siempre (ver arriba por qué no la más nueva)
+        return (con or cands or [None])[-1]
 
     def _c(n):
         # 🔴 EL PARECIDO PUEDE CORREGIR UN TYPO, PERO NUNCA CONVERTIR A
@@ -2149,8 +2188,7 @@ def canonizador(conocidos):
         # pareja escrita sin «+»— y la canonización lo dejaba así: el
         # equipo campeón pasaba a ser UNA persona con los 10.000 enteros.
         if nb in mapa:
-            if bool(_equipo(n)) == bool(_equipo(mapa[nb])):
-                r = mapa[nb]
+            r = _de(nb, n) or n
         elif nb and nb not in personas:
             cerca = difflib.get_close_matches(nb, list(mapa), n=1,
                                               cutoff=0.85)
@@ -2162,11 +2200,11 @@ def canonizador(conocidos):
                 cerca = []
             # ⚠️ Y UN EQUIPO, SÓLO CON UN EQUIPO DE LOS MISMOS: ver
             # `_mismos_integrantes()` — el trío inscripto se comía al
-            # cuarto integrante (el MULTIVERSE del 28/09/2026).
-            if cerca and (bool(_equipo(n))
-                          == bool(_equipo(mapa[cerca[0]]))) and (
-                    not _equipo(n) or _mismos_integrantes(n, mapa[cerca[0]])):
-                r = mapa[cerca[0]]
+            # cuarto integrante (el MULTIVERSE del 28/09/2026). La forma
+            # ya la mira `_de()`.
+            c = _de(cerca[0], n) if cerca else None
+            if c and (not _equipo(n) or _mismos_integrantes(n, c)):
+                r = c
         # 🔴 Y EL EQUIPO SE QUEDA CON SU «+». LA REDENCION (FFA, 10/10/2026): la llave dice «OASIS🇨🇱 LETRAO🇨🇱»
         # —la pareja con dos banderas, que el lector lee como equipo— y la inscripción «Oasis🇨🇱 & Letrao🇨🇱». La
         # regla 1 le ponía el nombre de la inscripción con su «&», y el motor (`sheet/equipos.py`) no parte por «&»
@@ -5609,6 +5647,17 @@ def _self_check():
          and rondas_de('# CUARTOS\nBatalla 1: AM vs ANA\n# FINAL\nFinal: AM vs BEA\n')[1][1] == [['AM', 'BEA']]),
         ('el equipo que toma el nombre de su inscripción «Oasis🇨🇱 & Letrao🇨🇱» se queda con «+» (LA REDENCION, FFA)',
          canonizador(['Oasis🇨🇱 & Letrao🇨🇱'])('OASIS🇨🇱 + LETRAO🇨🇱') == 'Oasis🇨🇱 + Letrao🇨🇱'),
+        # 🔴 19/11/2026: las inscripciones van de la más nueva a la más vieja, como en `anuncios.json`, y ganaba la
+        # última —la más vieja—. Inscripciones reales de ACAD y de FFA, en su orden
+        ('ELITE FESTIVAL VOL. 1 (#630, ACAD, 13/11): «SOSA 🇺🇾» toma la inscripción con su bandera, no el «sosa» más viejo',
+         canonizador(['sosa', 'sosa🇺🇾', 'sosa', 'sosa'])('SOSA 🇺🇾') == 'sosa🇺🇾'),
+        ('… y si ninguna trae la bandera de la llave, la de siempre, la más vieja: la más nueva cambiaba 587 filas',
+         canonizador(['Kravitz 🇨🇷', 'KRAVITZ🇨🇷'])('Kravitz 🇨🇺') == 'KRAVITZ🇨🇷'),
+        ('JKWODJAKB V.1 (#595, FFA, 09/11): el Kravitz que jugó solo no es «<@…>🇪🇸+KRAVITZ🇨🇷», la pareja con Zaik',
+         canonizador(['<@1555067257376346122>🇪🇸+KRAVITZ🇨🇷'])('Kravitz 🇨🇺') == 'Kravitz 🇨🇺'
+         and canonizador(['Kravitz 🇨🇷', '<@1555067257376346122>🇪🇸+KRAVITZ🇨🇷'])('Kravitz 🇨🇺') == 'Kravitz 🇨🇷'),
+        ('… y la forma se mira antes de elegir: el lado-equipo toma la inscripción-equipo aunque haya una más vieja suelta',
+         canonizador(['27 🇺🇸 + Piyi 🇲🇽', '27 piyi'])('27 🇺🇸 + PIYI 🇲🇽') == '27 🇺🇸 + Piyi 🇲🇽'),
         ('`[El hijo y el primo del sol (Nemi y Personality)]` es el equipo Nemi + Personality',
          nombres_de_linea('[El hijo y el primo del sol (Nemi y Personality)] 🆚 [kurl+alexiz]')
          == ['Nemi + Personality', 'kurl+alexiz']),

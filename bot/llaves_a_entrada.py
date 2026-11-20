@@ -312,6 +312,57 @@ def con_mas(texto):
     return _BANDERA_ENTRE.sub(r'\1 + ', str(texto or ''))
 
 
+#: una mención en una inscripción, también la de un rol: la misma de `inscripciones._aka()`
+_MENCION_INSC = re.compile(r'<@[&!]?\d+>')
+#: la mención pegada a un «+», «&», «,» o «/»: es un integrante de una pareja, no un adorno
+_MENCION_EN_EQUIPO = re.compile('\x00[\\s\U0001F1E6-\U0001F1FF]*[+&,/]|[+&,/][\\s\U0001F1E6-\U0001F1FF]*\x00')
+
+
+def sin_mencion(texto):
+    """La inscripción sin la mención de adelante: «<@1469…> Lizzenin 🇦🇷» -> «Lizzenin 🇦🇷».
+
+    🔴 LA MENCIÓN NO ES EL NOMBRE, Y TAMPOCO ES QUIÉN ES. MULTIVERS VIDA O MUERTE (#658, LKR, 12/11/2026) le pagó la
+    semifinal, 3.500, a «1469704413013737585 Lizzenin 🇦🇷»: la inscripción la escribió otra cuenta (@martinez4080)
+    con una mención adelante, la canonización le ponía ese texto al «Lizzenin 🇦🇷» de la llave y `nombre_visible()`
+    cambiaba la mención por el número. Y la mención tampoco identifica: esa cuenta no es la de nadie del padrón. Se
+    saca, como ya hace `inscripciones._aka()`; el nombre que queda es el que se compara.
+
+    ⚠️ PERO SI LA MENCIÓN ES UN INTEGRANTE, SE QUEDA. «<@1555…>🇪🇸+KRAVITZ🇨🇷» (FFA, 18/10/2026) es Zaik + Kravitz:
+    sin la mención quedaba «🇪🇸+KRAVITZ🇨🇷», o sea UNO llamado Kravitz, y así es como el #595 le pagó a Zaik. Con la
+    mención adentro, `escuchar.canonizador()` no se la da a un lado que no la trae.
+    """
+    t = str(texto or '')
+    if not _MENCION_INSC.search(t):
+        return t
+    if _MENCION_EN_EQUIPO.search(_MENCION_INSC.sub('\x00', t)):
+        return t
+    return re.sub(r'\s+', ' ', _MENCION_INSC.sub(' ', t)).strip()
+
+
+#: el «+» suelto de una inscripción: «+Kravitz🇨🇷», «vandu 🇨🇦 +» (FFA), «VR🇨🇴 +» (ACAD)
+_SEP_SUELTO = re.compile(r'^[\s+&,/]+|[\s+&,/]+$')
+
+
+def sin_separador_suelto(texto):
+    """«vandu 🇨🇦 +» -> «vandu 🇨🇦»: el «+» de «me anoto», no un equipo cortado.
+
+    🔴 COMO NOMBRE, ESE «+» TIRA LA BATALLA ENTERA. `sheet/equipos.integrantes()` lee un separador sin nadie al lado
+    como un lado que vino cortado, y eso no se carga: va a Pendientes. Le toca al lado cuando es la inscripción que la
+    canonización elige: sacada la pareja con la mención de Zaik (ver `sin_mencion()`), «+Kravitz🇨🇷» (FFA, 05/11) es la
+    que queda para el Kravitz de JKWODJAKB V.1 (#595) en cuanto las «Kravitz 🇨🇷» más viejas se caen de la ventana. Y ya
+    le tocaba a VR en ACAD: con el `anuncios.json` del 19/11, releer FAT BATTLES PALOOZA T.3 FECHA 6 (#438) y GALACTICOS
+    DEL FREESTYLE VOL.1 (#608) le ponía «VR🇨🇴 +». Son 8 de 4.000 (19/11/2026).
+    """
+    return _SEP_SUELTO.sub('', str(texto or ''))
+
+
+def candidato_de(texto):
+    """Una inscripción como candidato de la canonización: sin mención, sin «+» suelto y la pareja con su «+». '' si no
+    queda nombre. Es lo que hace `inscriptos_de()` con cada una; vive aparte para que el self-check pruebe lo mismo."""
+    t = sin_separador_suelto(sin_mencion((texto or '').strip()))
+    return con_mas(t) if t else ''
+
+
 def inscriptos_de(sv):
     """Los nombres que se anotaron en el canal de inscripciones de `sv`.
 
@@ -347,6 +398,12 @@ def inscriptos_de(sv):
     ⚠️ Y SALE DE `datos/anuncios.json`, que el ciclo ya refresca en el
     paso anterior. Pedirle a Discord otra vez sería una segunda fuente
     para lo mismo, y la que se quede vieja no avisa.
+
+    🔑 EN EL ORDEN DE `anuncios.json`, DE LA MÁS NUEVA A LA MÁS VIEJA, y
+    ese orden importa: entre dos con el mismo nombre y sin la bandera de
+    la llave, la canonización se queda con la última, la más vieja (ver
+    `escuchar.canonizador()`, 19/11/2026). Y sin la mención de adelante
+    ni el «+» suelto: ver `candidato_de()`.
     """
     if _INSC[0] is None:
         d = {}
@@ -354,9 +411,9 @@ def inscriptos_de(sv):
             p = os.path.join(BASE, 'datos', 'anuncios.json')
             with io.open(p, encoding='utf-8') as f:
                 for x in (json.load(f) or {}).get('inscripciones') or []:
-                    t = (x.get('texto') or '').strip()
+                    t = candidato_de(x.get('texto'))
                     if t:
-                        d.setdefault(x.get('servidor') or '', []).append(con_mas(t))
+                        d.setdefault(x.get('servidor') or '', []).append(t)
         except (OSError, ValueError):
             # ⚠️ SIN INSCRIPTOS SE SIGUE, con el comportamiento de antes.
             # Quedarse sin procesar una llave porque falta un json es peor
@@ -6393,6 +6450,26 @@ def _self_check():
          nombres_de_la_borrada(_gm1, {'1570597974667432037': _nomR}, {}) == {'1569862472523980801': _nomR}
          and nombres_de_la_borrada(_gm1, {}, {'1569862472523980801': _nomR, '1570597974667432037': _nomR}) == {}
          and nombres_de_la_borrada(_gm2, {'1570597974667432037': _nomR}, {}) == {}),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+
+    # 🔴 LA INSCRIPCIÓN COMO CANDIDATO (19/11/2026): sin la mención que no es el nombre, con la que es un integrante, y
+    # sin el «+» de «me anoto». Son inscripciones reales de `anuncios.json`, en su orden (la más nueva primero)
+    print('\n  la inscripción, como candidato de la canonización')
+    _liz = '<@1469704413013737585> Lizzenin 🇦🇷'
+    _krv = [candidato_de(t) for t in ('+Kravitz🇨🇷', '<@1555067257376346122>🇪🇸+KRAVITZ🇨🇷')]
+    casos = [
+        ('MULTIVERS VIDA O MUERTE (#658, LKR, 12/11): «<@1469…> Lizzenin 🇦🇷», que anotó otra cuenta, es «Lizzenin 🇦🇷»; '
+         'la semifinal no la cobra «1469704413013737585 Lizzenin 🇦🇷»',
+         candidato_de(_liz) == 'Lizzenin 🇦🇷' and E.canonizador([candidato_de(_liz)])('Lizzenin 🇦🇷') == 'Lizzenin 🇦🇷'),
+        ('JKWODJAKB V.1 (#595, FFA, 09/11): la mención que es un integrante se queda —«<@1555…>🇪🇸+KRAVITZ🇨🇷» es Zaik + '
+         'Kravitz— y el «+» de «+Kravitz🇨🇷» se va: el Kravitz que jugó solo es «Kravitz🇨🇷», no la pareja ni un lado cortado',
+         _krv[1] == '<@1555067257376346122>🇪🇸+KRAVITZ🇨🇷' and E.canonizador(_krv)('Kravitz 🇨🇺') == 'Kravitz🇨🇷'),
+        ('… y la pareja escrita con «+» o con banderas sigue siendo una pareja',
+         candidato_de('Zaik 🇪🇸  + Kravitz 🇨🇷') == 'Zaik 🇪🇸  + Kravitz 🇨🇷'
+         and candidato_de('27 🇺🇸 Piyi 🇲🇽') == '27 🇺🇸 + Piyi 🇲🇽'),
     ]
     for que, ok in casos:
         mal += not ok
