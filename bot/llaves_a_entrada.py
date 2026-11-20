@@ -1638,7 +1638,6 @@ _INSC_EQUIPO_ANTES = re.compile(r'^[(\uff08](?P<nom>[^()\uff08\uff09]{2,60})[)\u
 #: cuánto se tiene que parecer el nombre del equipo en la inscripción al de la llave (`_mismo_equipo()`; #512: 0,966)
 EQUIPO_PARECIDO = 0.85
 _INSC_T = [None]
-_RAW_DE = [None]
 
 
 def _mismo_equipo(a, b):
@@ -1675,31 +1674,6 @@ def _persona_unica(nombre):
     return next(iter(ps)) if len(ps) == 1 else None
 
 
-def nombre_en_lista(nombre):
-    """El nombre de la Lista de quien es `nombre` (`_persona_unica()`), o `nombre` tal cual si no se sabe.
-
-    🔑 #512 (FFA, 24/10/2026): la inscripción dice «bna🇦🇫 + neo🇦🇫» y en la Lista los dos son 🇦🇷. Con el nombre
-    alcanza —hay un solo BNA y un solo Neo—, y la bandera que alguien escribe al anotarse no es la que dice de dónde es:
-    escrita así, en el lado del equipo, quedaba a merced de lo que mira banderas (`por_bandera()` cambia «CARLOS🇪🇨»
-    por Carlosss). Con el nombre de la Lista, cada uno es quien es.
-    """
-    p = _persona_unica(nombre)
-    if p is None:
-        return nombre
-    if _RAW_DE[0] is None:
-        raw = {}
-        try:
-            import construir_padron as PAD
-            for x in PAD.cargar() or []:
-                q = ('id:%s' % x['discord_id']) if x.get('discord_id') else ('n:%s' % E.norm(x.get('raw') or ''))
-                if (x.get('raw') or '').strip():
-                    raw.setdefault(q, x['raw'].strip())
-        except Exception:                                # noqa: BLE001
-            pass
-        _RAW_DE[0] = raw
-    return _RAW_DE[0].get(p) or nombre
-
-
 def _instante(x):
     """Un ISO de Discord o de `anuncios.json` -> datetime UTC sin zona, o None."""
     import datetime as _dt
@@ -1711,7 +1685,7 @@ def _instante(x):
         d.astimezone(_dt.timezone.utc).replace(tzinfo=None)
 
 
-def integrantes_inscritos(equipo, sv, cuando=None, inscripciones=None):
+def integrantes_inscritos(equipo, sv, cuando=None, inscripciones=None, otros_equipos=()):
     """Con quiénes se anotó un equipo, según su inscripción; `[]` si no se sabe.
 
     🔑 «Me tiene sin cuidado🇯🇲🔥(PARIA+KRAVITZ)» (FFA, 25/09/2026): el nombre
@@ -1720,12 +1694,23 @@ def integrantes_inscritos(equipo, sv, cuando=None, inscripciones=None):
     nombre de equipo es de ESE evento (Dlx: *«solo un equipo creado x este
     evento»*), y otra noche el mismo nombre puede ser otra gente.
 
-    🔑 Y TAMBIÉN «(NOMBRE) A + B», con el nombre del equipo con un typo, y
-    cada integrante con su nombre de la Lista (#512, FFA, 24/10/2026: «(El
-    terror de tu waa) bna🇦🇫 + neo🇦🇫» es BNA + Neo de «EL TERROR DE TU WA
-    🇦🇷»). Ver `_INSC_EQUIPO_ANTES`, `_mismo_equipo()` y `nombre_en_lista()`.
-    ⚠️ El nombre igual gana al parecido; y si dos inscripciones se parecen al
-    nombre y dicen gente distinta, no se elige: `[]`.
+    🔑 Y TAMBIÉN «(NOMBRE) A + B», con el nombre del equipo con un typo (#512,
+    FFA, 24/10/2026: «(El terror de tu waa) bna🇦🇫 + neo🇦🇫» es la inscripción
+    de «EL TERROR DE TU WA 🇦🇷»). Ver `_INSC_EQUIPO_ANTES` y `_mismo_equipo()`.
+    ⚠️ El nombre igual gana al parecido; si dos inscripciones se parecen al
+    nombre y dicen gente distinta, no se elige: `[]`; y un parecido que es
+    EXACTAMENTE otro equipo de la misma llave (`otros_equipos`, las claves
+    `E.norm`) es la inscripción de ése: «LAS INVENCIBLES» no se queda con la
+    de «LOS INVENCIBLES» (0,929), que son otra gente.
+
+    🔴 LOS INTEGRANTES VAN COMO LOS ESCRIBIERON, CON SU BANDERA (20/11/2026).
+    Hubo un paso que los pasaba a su nombre de la Lista sin mirar la bandera, y
+    corría ANTES de las dos reglas de Dlx que leen el nombre como se escribió:
+    `otro_en_servidor()` (03/10, «8. A 9. A») y `por_bandera()` (12/11). Con él,
+    «(AGUSTIN + Tito)» en DDF cobraba Agus y no EIDP, y «CARLOS🇪🇨» en FFA
+    Carlos 🇲🇽 y no Carlosss: siete identidades de la bandera y tres alias por
+    servidor que se perdían. Y #512 no lo necesitaba: el motor ya resuelve
+    «bna🇦🇫» como BNA y «neo🇦🇫» como Neo.
     """
     k = E.norm(E.HISTORIA.sub('', equipo or ''))
     if not k:
@@ -1752,11 +1737,13 @@ def integrantes_inscritos(equipo, sv, cuando=None, inscripciones=None):
             m = _INSC_EQUIPO.match(renglon.strip()) or _INSC_EQUIPO_ANTES.match(renglon.strip())
             if not m or not _mismo_equipo(E.norm(m.group('nom')), k):
                 continue
+            # ⚠️ el parecido que es EXACTAMENTE otro equipo de esa llave es la inscripción de ése, no un typo de éste
+            if E.norm(m.group('nom')) != k and E.norm(m.group('nom')) in otros_equipos:
+                continue
             ms = [p.strip() for p in re.split(r'[+,&/]|\s+y\s+', m.groupdict().get('par') or m.group('pos') or '')
                   if E.norm(p)]
             if len(ms) < 2:
                 continue
-            ms = [nombre_en_lista(p) for p in ms]
             if E.norm(m.group('nom')) == k:
                 return ms
             parecidos.append(ms)
@@ -1873,8 +1860,8 @@ def marcar_equipos(filas, textos=(), cuando=None, inscripciones=None, decidir=No
                 for lado in b:
                     for m in E._miembros(lado):
                         otros.add(E.norm(E.HISTORIA.sub('', m)))
-    # 🔑 y por PERSONA, no sólo por cómo está escrito: la inscripción ya viene con el nombre de la Lista
-    # (`nombre_en_lista()`, #512), y la llave puede poner a esa misma persona con un AKA
+    # 🔑 y por PERSONA, no sólo por cómo está escrito: la inscripción y la llave pueden nombrar a la misma persona de
+    # dos formas —«TEAM VENECIA: BNA + Rudo» anotado, y «[HINJKYBESUK + NC]» en la llave, que es un AKA de BNA—
     otros_p = {p for p in (_persona_unica(o) for o in otros) if p}
 
     def _en_otro_lado(m):
@@ -1898,7 +1885,8 @@ def marcar_equipos(filas, textos=(), cuando=None, inscripciones=None, decidir=No
         ms = decidir(ev, sv, fe, nombre)
         por = 'lo decidió Dlx'
         if ms is None:
-            ms = integrantes_inscritos(nombre, sv, cuando, inscripciones)
+            # (con los OTROS equipos de la llave: el parecido que es exactamente uno de ellos es su inscripción)
+            ms = integrantes_inscritos(nombre, sv, cuando, inscripciones, otros_equipos=set(equipos) - {k})
             por = 'su inscripción'
             if ms and len(ms) != n:
                 ms, por = [], 'la inscripción nombra a %d y el formato es de %d' % (len(ms), n)
@@ -7188,12 +7176,39 @@ def _self_check():
         return f, inf, f2 == f
     _e621, _e621_i, _e621_igual = _r621(_l621)
     _e621s, _e621s_i, _e621s_igual = _r621('TEAM VENECIA')
-    # 🔑 la inscripción pasa a la Lista («Hinjkybesuk» es BNA: Dlx, 12/10/2026, y así se anotó en #449), y el que la
-    # llave pone en otro lado con ese mismo AKA se tiene que seguir viendo: por persona, no por cómo quedó escrito
+    # 🔑 la inscripción y la llave nombran a la misma persona de dos formas («Hinjkybesuk» es BNA: Dlx, 12/10/2026, y
+    # así se anotó en #449): la inscripción dice «BNA + Rudo» y la llave pone a «HINJKYBESUK» en otro lado. Se tiene que
+    # seguir viendo: por persona, no por cómo quedó escrito
     _e_aka, _e_aka_i = marcar_equipos(_feq(), [_teq.replace('[SNOW + NC]', '[HINJKYBESUK + NC]')], cuando=_cu,
                                       decidir=_nada, inscripciones=[
-                                          {'servidor': 'FFA', 'texto': 'TEAM VENECIA: Hinjkybesuk + Rudo',
+                                          {'servidor': 'FFA', 'texto': 'TEAM VENECIA: BNA + Rudo',
                                            'cuando': '2026-09-28T23:00:00'}])
+    # 🔴 GUARDIA (20/11/2026): los integrantes de una inscripción van COMO LOS ESCRIBIERON, y las dos reglas de Dlx que
+    # leen el nombre así —`otro_en_servidor()` (03/10) y `por_bandera()` (12/11)— los siguen encontrando. Con la
+    # cadena entera, como en el ciclo: en FFA «CARLOS🇪🇨» es Carlosss, y en DDF «AGUSTIN» es EIDP. Pasarlos antes a su
+    # nombre de la Lista los dejaba en Carlos 🇲🇽 y en Agus
+    def _guardia(sv, insc):
+        _t = ('# CUARTOS\n[LOS PROBADOS] VS [Ana + Beto]\n[Caro + Dani] VS [Eze + Fer]\n'
+              '# FINAL\n[LOS PROBADOS] VS [Caro + Dani]\n')
+        _f = [{'evento': 'PRUEBA GUARDIA', 'servidor': sv, 'fecha': '01/11', 'ronda': 'final', 'ladoA': 'LOS PROBADOS',
+               'ladoB': 'Caro + Dani', 'ganador': 'LOS PROBADOS', 'notas': ''}]
+        _f, _ = marcar_equipos(_f, [_t], cuando='2026-11-02T01:00:00+00:00', decidir=_nada, inscripciones=[
+            {'servidor': sv, 'texto': insc, 'cuando': '2026-11-02T00:10:00'}])
+        return por_bandera(otro_en_evento(otro_en_servidor(_f, sv)))[0]['ganador']
+    _g_ffa = _guardia('FFA', 'LOS PROBADOS (CARLOS🇪🇨 + Tito)')
+    _g_ddf = _guardia('DDF', 'LOS PROBADOS (AGUSTIN + Tito)')
+    # 👯 y el parecido no le da a un equipo la inscripción de OTRO equipo de la misma llave: «LOS INVENCIBLES» se anotó
+    # como Juan + Pedro y «LAS INVENCIBLES» no tiene inscripción (se parecen 0,929)
+    _tin = ('# CUARTOS\n[LOS INVENCIBLES] VS [Ana + Beto]\n[LAS INVENCIBLES] VS [Caro + Dani]\n'
+            '[Gus + Hugo] VS [Ines + Juli]\n[Kiko + Leo] VS [Mia + Nico]\n'
+            '# FINAL\n[LOS INVENCIBLES] VS [LAS INVENCIBLES]\n')
+    _e_inv, _e_inv_i = marcar_equipos(
+        [{'evento': 'PRUEBA INV', 'servidor': 'FFA', 'fecha': '01/11', 'ronda': 'final', 'ladoA': 'LOS INVENCIBLES',
+          'ladoB': 'LAS INVENCIBLES', 'ganador': 'LOS INVENCIBLES', 'notas': ''}],
+        [_tin], cuando='2026-11-02T01:00:00+00:00', decidir=_nada,
+        inscripciones=[{'servidor': 'FFA', 'texto': 'LOS INVENCIBLES (Juan + Pedro)', 'cuando': '2026-11-02T00:10:00'}])
+    # ✂️ y un nombre corto sólo vale igual: «DUO (A+B)» no es la inscripción de «DUOS» (se parecen 0,857)
+    _i_duo = integrantes_inscritos('DUOS', 'FFA', inscripciones=[{'servidor': 'FFA', 'texto': 'DUO (Ana+Beto)'}])
     _pv = E._PERSONAS[0]
     E._PERSONAS[0] = {'teamvenecia'}            # como si fuera alguien del padrón
     try:
@@ -7422,12 +7437,21 @@ def _self_check():
         ('… también en un MULTIVERSE, donde el formato no dice nada, y sin tocar al otro lado (qcyo rapeen 2, #497)',
          _eq_mix[0]['ladoA'] == 'Provenza + Tam + Tenor' and _eq_mix[0]['ganador'] == 'Provenza + Tam + Tenor'
          and _eq_mix[0]['ladoB'] == 'Six' and 'Equipo: Ed, Edd y Eddy' in _eq_mix[0]['notas'] and len(_eq_mix_i) == 1),
-        ('#512 (FFA, 24/10): «(El terror de tu waa) bna🇦🇫 + neo🇦🇫» es BNA + Neo de «EL TERROR DE TU WA 🇦🇷» —el nombre '
-         'adelante, con un typo, y cada uno con su nombre de la Lista, no con la bandera que escribió—',
-         integrantes_inscritos('EL TERROR DE TU WA 🇦🇷', 'FFA', _cu512, _i512) == ['BNA', 'Neo']),
-        ('… y el campeón cobra: la final pasa a BNA + Neo, también de ganador',
-         _e512[1]['ladoA'] == 'BNA + Neo' and _e512[1]['ganador'] == 'BNA + Neo'
-         and 'Equipo: EL TERROR DE TU WA' in _e512[1]['notas'] and 'Sin integrantes' not in _e512[1]['notas']),
+        ('#512 (FFA, 24/10): «(El terror de tu waa) bna🇦🇫 + neo🇦🇫» es la inscripción de «EL TERROR DE TU WA 🇦🇷» —el '
+         'nombre adelante y con un typo—, con los integrantes como los escribieron',
+         integrantes_inscritos('EL TERROR DE TU WA 🇦🇷', 'FFA', _cu512, _i512) == ['bna🇦🇫', 'neo🇦🇫']),
+        ('… y el campeón cobra: la final pasa a bna + neo, también de ganador, y el motor se los paga a BNA y a Neo',
+         [E.norm(x) for x in _e512[1]['ladoA'].split(' + ')] == ['bna', 'neo'] and _e512[1]['ganador'] == _e512[1]['ladoA']
+         and 'Equipo: EL TERROR DE TU WA' in _e512[1]['notas'] and 'Sin integrantes' not in _e512[1]['notas']
+         and [__import__('motor')._resolvedor()[0](x) for x in _e512[1]['ganador'].split(' + ')] == ['BNA', 'Neo']),
+        ('🛡️ guardia: los integrantes de la inscripción llegan a las reglas de Dlx como los escribieron: en FFA '
+         '«CARLOS🇪🇨» es Carlosss (por_bandera) y en DDF «AGUSTIN» es EIDP (por_servidor)',
+         _g_ffa.split(' + ')[0] == 'Carlosss' and _g_ddf.split(' + ')[0] == 'EIDP'),
+        ('el parecido no le da a «LAS INVENCIBLES» la inscripción de «LOS INVENCIBLES», otro equipo de la llave: Juan y '
+         'Pedro cobran una vez',
+         _e_inv[0]['ladoA'] == 'Juan + Pedro' and _e_inv[0]['ladoB'] == 'LAS INVENCIBLES'
+         and 'Sin integrantes: LAS INVENCIBLES' in _e_inv[0]['notas']),
+        ('y un nombre de menos de 6 letras sólo vale igual: «DUO (Ana+Beto)» no es «DUOS»', _i_duo == []),
         ('… y LOS LAPICES DEL EXAMEN CHUNIN sigue sin integrantes: NC juega además con Lukas',
          _e512[0]['ladoB'] == 'LOS LAPICES DEL EXAMEN CHUNIN 🇦🇷'
          and 'Sin integrantes: LOS LAPICES DEL EXAMEN CHUNIN' in _e512[0]['notas']
@@ -7435,8 +7459,7 @@ def _self_check():
         ('el parecido no junta «LOS PIBES 1» con «LOS PIBES 2», ni elige entre dos parecidos con gente distinta, y '
          '«(Nxuz + tayo)🇵🇪» no es un equipo con nombre',
          _i_num == [] and _i_dos == [] and _i_nx == []),
-        ('con la inscripción pasada a la Lista (Hinjkybesuk -> BNA), el que la llave pone en otro lado con ese AKA se '
-         'sigue viendo',
+        ('la inscripción dice BNA y la llave pone en otro lado a HINJKYBESUK, su AKA: se sigue viendo, por persona',
          _e_aka[0]['ladoB'] == 'TEAM VENECIA' and 'otro lado' in _e_aka_i[0][5]),
         # ➖ la pareja con guion (19/11/2026)
         ('#492 (FFA, 19/10): «223🇦🇹-LIBERIA🇦🇪» es una pareja —«223» es Six en FFA y Liberia está en la Lista—, y se '
