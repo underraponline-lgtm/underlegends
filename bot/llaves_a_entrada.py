@@ -154,7 +154,7 @@ def para_ver(sin_sumar, aplicar=False):
     except (OSError, ValueError):
         viejo = {}
     regs = {k: v for k, v in viejo.items() if not k.startswith('_')}
-    nuevas = 0
+    nuevas, hechas = 0, set()
     grupos = agrupar(sin_sumar)
     # 🔑 SIN TÍTULO, EL NOMBRE DE SU ANUNCIO, como en el camino de las que suman (`nombre_por_anuncio()`). Primero los
     # anuncios que ya tienen su llave por el nombre: dos llaves no se llevan el mismo
@@ -178,7 +178,9 @@ def para_ver(sin_sumar, aplicar=False):
             sv = codigo_servidor(h0.get('guild'))[0] or ''
             filas = []
             for h in g['llaves']:
-                filas += filas_de(h, nom, fec)[0]
+                f_h, d_h, _s_h = filas_de(h, nom, fec)
+                # ❤️ la batalla de un 5 vidas que quedó sin ganador va al tablero, en su lugar (ver `vidas_con_dudas()`)
+                filas += vidas_con_dudas(f_h, d_h) if h.get('vidas') else f_h
             if not filas or nom == '(sin titulo)':
                 continue
             n = BASE_N + int(h0['msg_id']) % BASE_N
@@ -192,9 +194,33 @@ def para_ver(sin_sumar, aplicar=False):
         r = dict(LW.armar(ev, links, pendientes=[]), ns=1)
         # los puntos del motor ordenan la tabla (el campeón primero) y después se borran: no sumó nada
         r['tabla'] = [[q, pos, 0] for q, pos, _p in r.get('tabla') or []]
+        # ❤️ UN 5 VIDAS SIN TERMINAR NO TIENE PODIO (punto 34 de la auditoría de los lectores, 19/11/2026): ver
+        # `vidas_sin_terminar()`. Y sus avisos `VIDAS:` del motor se dicen acá: en el camino que suma van a Pendientes, y
+        # en éste se perdían (lo que no suma no le pregunta nada a Dlx: «No cuenta para nada»)
+        r, sin_t = vidas_sin_terminar(r)
+        if any(h.get('vidas') for h in g['llaves']):
+            # (una vez cada uno: «pelea después de perder» sale en cada batalla de más)
+            avs = list(dict.fromkeys(a for a in ev.get('avisos') or () if str(a).startswith('VIDAS:')
+                                     and not (sin_t and 'terminan' in str(a))))
+            if sin_t:
+                print('   ❤️ %s (%s · %s): sin terminar, %d en pie%s: el tablero, sin podio'
+                      % (nom, sv, fec, sin_t['en_pie'], ' y %d batalla(s) sin ganador' % sin_t['sin_ganador']
+                         if sin_t['sin_ganador'] else ''))
+            for a in avs:
+                print('   ❤️ %s (%s · %s): %s' % (nom, sv, fec, a))
         if regs.get(str(n)) != r:
             nuevas += 1
         regs[str(n)] = r
+        hechas.add(str(n))
+    # ❤️ y los que ya estaban guardados y esta corrida no volvió a armar —Discord ya no los muestra, o #veredictos los
+    # olvidó—: se quedan (ver arriba), y con el podio que se les inventó si no se les saca acá
+    for k in [k for k in regs if k not in hechas]:
+        r, sin_t = vidas_sin_terminar(regs[k])
+        if sin_t and r != regs[k]:
+            print('   ❤️ %s (%s · %s): guardado con podio y sin terminar, %d en pie: el tablero, sin podio'
+                  % (r.get('nombre'), r.get('sv'), r.get('fecha'), sin_t['en_pie']))
+            regs[k] = r
+            nuevas += 1
     print('   👀 %d llave(s) de servidores que no suman, para verlas en la página (%d nueva(s) o cambiada(s))'
           % (len(regs), nuevas))
     if aplicar and nuevas:
@@ -207,6 +233,97 @@ def para_ver(sin_sumar, aplicar=False):
             json.dump(d, f, ensure_ascii=False, indent=1, sort_keys=True)
             f.write('\n')
     return regs
+
+
+#: ❤️ el «lugar» de quien todavía tiene vidas en un 5 vidas sin terminar (`vidas_sin_terminar()`): no es un puesto, y es
+#: la palabra que ya usa el tablero de la página (`Vidas` en web/src/llave.jsx: «en pie» / «cayó en la batalla N»)
+EN_PIE = 'En pie'
+_VIDAS_R = re.compile(r'^(\d+)\s*vidas?$', re.I)
+
+
+def vidas_con_dudas(filas, dudas):
+    """❤️ Las filas de un 5 vidas con las batallas que quedaron SIN GANADOR, en su lugar y con el ganador vacío. Sólo
+    para la página (`para_ver()`): el motor no le saca una vida a nadie por ellas (`motor.lugares_vidas()`), y el
+    tablero las muestra como «Sin ganador: no le sacó vida a nadie».
+
+    🔴 LKR, 13/11/2026 (msg 1570949682635481330): la batalla 23, TOKIO vs PLAYER, no tuvo un solo voto en texto.
+    `filas_vidas()` la manda a ✅ Decidir como duda, y `para_ver()` se quedaba sólo con las filas (`filas_de(...)[0]`):
+    la batalla desaparecía sin aviso, y era la que decía que el evento seguía. En el camino que suma esa misma duda
+    congela el evento entero hasta que alguien la conteste; acá —«No cuenta para nada»— no se pregunta, se muestra.
+
+    ⚠️ La réplica empatada no es una duda (la decide la de después) y sigue afuera, como en el camino que suma."""
+    extra = []
+    for d in dudas or ():
+        m = re.search(r'batalla (\d+)$', str(d[1] if len(d) > 1 else ''))
+        lados = list(d[4]) if len(d) > 4 and d[4] else []
+        if not m or len(lados) != 2 or not filas:
+            continue
+        extra.append(dict(filas[0], ladoA=lados[0], ladoB=lados[1], ganador='',
+                          notas='batalla %s · sin ganador: %s' % (m.group(1), d[3] if len(d) > 3 else '')))
+    if not extra:
+        return filas
+
+    def _n(f):
+        m = re.match(r'batalla (\d+)', str(f.get('notas') or ''))
+        return int(m.group(1)) if m else 0
+    return sorted(list(filas) + extra, key=_n)
+
+
+def vidas_sin_terminar(r):
+    """❤️ `(registro, info)`: el registro de un 5 vidas que no terminó, con su tabla sin podio. `info` es `None` si
+    terminó o si no es de vidas (y el registro vuelve igual); si no, `{'en_pie', 'cayeron', 'sin_ganador', 'vidas'}`.
+
+    🔴 EL PODIO INVENTADO (punto 34 de la auditoría de los lectores, 19/11/2026). `motor.lugares_vidas()` ordena a los
+    que terminan en pie por las vidas que les quedan, y los que tienen las mismas empatan: es la regla de Dlx para un 5
+    vidas CORTADO que suma (28/09/2026, «A y b»), y ahí se carga después de 45 minutos y él lo confirma en ✅ Decidir
+    («❤️ Vidas»). Lo que no suma no pasa por ✅ Decidir, así que ese orden salía publicado como si fuera el resultado:
+      · LKR 13/11 (msg 1570949682635481330): 23 batallas, 7 raperos, sólo 2 se quedaron sin vidas, y la página ponía a
+        Lastima y a Shadow como «Campeón» —una derrota cada uno—, y al perfil de los dos les sumaba un título.
+      · LKR 18/11 (msg 1572796666162057348): 13 batallas, 6 raperos, nadie perdió más de 3 vidas, y Hedorah salía
+        campeón con LAST, Liam y Mathhias de subcampeones.
+    Sin terminar, quien sigue con vidas va como «En pie» (`EN_PIE`), sin lugar, y quien ya las perdió conserva el suyo:
+    ése sí se sabe —el primero en caer es el último—. La tabla va en el orden del tablero: los en pie, de menos vidas
+    perdidas a más, y después los que cayeron, del último en caer al primero (antes, a igual puesto, por el nombre:
+    Calíz, que cayó en la 21, salía antes que LAST, en pie). Y el registro lleva `sin_terminar`.
+
+    ⚠️ TERMINÓ es lo que `escuchar._vidas_de_tanda()` llama `terminada` —todos menos uno sin vidas—, pero contado sobre
+    el REGISTRO (los nombres que ya resolvió el motor) y no sobre el hallazgo: así sirve también para lo que ya estaba
+    guardado y esta corrida no vuelve a armar. Y una batalla sin ganador (`vidas_con_dudas()`) tampoco deja terminar:
+    *«cambia quién cayó y cuándo»* (el camino que suma, en `main()`).
+
+    ⚠️ NO TOCA `datos/llaves_t1.json`: un 5 vidas que suma y se cortó lo ordena la regla de Dlx, con su confirmación."""
+    rs = [R for R in (r or {}).get('rondas') or [] if R.get('b')]
+    m = _VIDAS_R.match(str(rs[0].get('r') or '').strip()) if len(rs) == 1 else None
+    if not m or not int(m.group(1)):
+        return r, None
+    N = int(m.group(1))
+    perd, cae, sin_g = {}, {}, 0
+    for i, b in enumerate(rs[0]['b'], 1):
+        lados = [x for x in (b[0] if b else None) or [] if x]
+        g = (b[1] if len(b) > 1 else '') or ''
+        for x in lados:
+            perd.setdefault(E.norm(x), 0)
+        if not g:
+            if 'réplica' not in str(b[2] if len(b) > 2 else ''):
+                sin_g += 1
+            continue
+        p = [x for x in lados if E.norm(x) != E.norm(g)]
+        if len(lados) != 2 or len(p) != 1:
+            continue
+        k = E.norm(p[0])
+        perd[k] += 1
+        if perd[k] == N:
+            cae[k] = i
+    if len(perd) > 1 and len(cae) == len(perd) - 1 and not sin_g:
+        return r, None
+    tabla = list(r.get('tabla') or [])
+    pos = {id(t): i for i, t in enumerate(tabla)}
+    en_pie = sorted((t for t in tabla if E.norm(t[0]) not in cae),
+                    key=lambda t: (perd.get(E.norm(t[0]), 0), pos[id(t)]))
+    fuera = sorted((t for t in tabla if E.norm(t[0]) in cae), key=lambda t: (-cae[E.norm(t[0])], pos[id(t)]))
+    nueva = [[t[0], EN_PIE] + list(t[2:]) for t in en_pie] + [list(t) for t in fuera]
+    return dict(r, tabla=nueva, sin_terminar=1), {'en_pie': len(en_pie), 'cayeron': len(fuera),
+                                                  'sin_ganador': sin_g, 'vidas': N}
 
 
 def nombre_por_anuncio(g, guardados=None, anuncios=None, tomados=None):
@@ -7302,6 +7419,113 @@ def _self_check():
     for que, ok in casos:
         mal += not ok
         print('   %s %s' % ('✅' if ok else '🔴', que))
+
+    # ❤️ UN 5 VIDAS SIN TERMINAR NO TIENE PODIO (punto 34 de la auditoría de los lectores, 19/11/2026): los dos de LKR, que
+    # no suma, con las batallas de #veredictos («G>P» ganó G; «A~B» sin ganador) y la tabla que se guardó
+    print('\n  ❤️ un 5 vidas sin terminar, sin podio')
+
+    def _vds(s):
+        """`(a, b, ganador)` de cada batalla."""
+        return [tuple(x.split('>')) + (x.split('>')[0],) if '>' in x else tuple(x.split('~')) + ('',)
+                for x in s.split()]
+
+    def _reg_v(bs, tabla, fecha='18/11'):
+        return {'n': 1, 'nombre': '5 VIDAS 21:12', 'sv': 'LKR', 'fecha': fecha, 'ns': 1,
+                'tabla': [[q, p, 0] for q, p in tabla],
+                'rondas': [{'r': '5 vidas', 'b': [[[a, b], g, 'batalla %d' % i] for i, (a, b, g) in enumerate(bs, 1)]}]}
+    # LKR 18/11 (msg 1572796666162057348): 13 batallas, 6 raperos, nadie perdió más de 3 vidas, y Hedorah salía campeón
+    _b18 = _vds('Calíz>Liam Player>Calíz Mathhias>Player Hedorah>Mathhias Hedorah>Liam Hedorah>Calíz Hedorah>Player '
+                'Hedorah>Mathhias Hedorah>LAST Calíz>Hedorah Calíz>Player Calíz>LAST Hedorah>Calíz')
+    _r18 = _reg_v(_b18, [('Hedorah', 'Campeón'), ('LAST', 'Subcampeón'), ('Liam', 'Subcampeón'),
+                         ('Mathhias', 'Subcampeón'), ('Calíz', 'Cuartos'), ('Player', 'Cuartos')])
+    _v18, _i18 = vidas_sin_terminar(_r18)
+    # LKR 13/11 (msg 1570949682635481330): 22 batallas con ganador y la 23, TOKIO vs PLAYER, sin un voto en texto. Sólo
+    # Rbk (el SNX de #veredictos) y Calíz se quedaron sin vidas; Lastima y Shadow salían «Campeón» con una derrota
+    _b13 = _vds('Player>Shadow Player>Rbk Player>Calíz Player>LAST Player>Tokio Player>Rbk Calíz>Player Calíz>LAST '
+                'Tokio>Calíz Tokio>Rbk Tokio>Rbk LAST>Tokio Calíz>LAST Rbk>Calíz Rbk>Player Tokio>Rbk Tokio>Lastima '
+                'Tokio>Calíz Rbk>Tokio LAST>Rbk LAST>Calíz Player>LAST')
+    _f13 = [{'evento': '5 VIDAS 18:53', 'servidor': 'LKR', 'fecha': '13/11', 'participantes': 7, 'ronda': '5 vidas',
+             'ladoA': g, 'ladoB': b if g == a else a, 'ganador': g, 'notas': 'batalla %d · votos 1–0' % i}
+            for i, (a, b, g) in enumerate(_b13, 1)]
+    _d23 = ('5 VIDAS 18:53', '5 vidas, batalla 23', 'TOKIO vs PLAYER', 'ningún juez votó con texto', ['Tokio', 'Player'])
+    _f13d = vidas_con_dudas(_f13, [_d23])
+    # y una sin ganador en el medio (la 5) va en su lugar, no al final
+    _f13m = vidas_con_dudas(_f13[:4] + _f13[5:], [('5 VIDAS 18:53', '5 vidas, batalla 5', 'PLAYER vs TOKIO', 'x',
+                                                    ['Player', 'Tokio'])])
+    _t13 = [('Lastima', 'Campeón'), ('Shadow', 'Campeón'), ('Player', 'Tercero'), ('Tokio', 'Cuarto'),
+            ('Calíz', 'Cuartos'), ('LAST', 'Cuartos'), ('Rbk', 'Cuartos')]
+    _r13 = _reg_v([(f['ladoA'], f['ladoB'], f['ganador']) for f in _f13d], _t13, '13/11')
+    _v13, _i13 = vidas_sin_terminar(_r13)
+    _v13b, _i13b = vidas_sin_terminar(_reg_v(_b13, _t13, '13/11'))
+    # la SNAKE ARENA VOL. 2 (#365) sí terminó: DELUXE, el único en pie
+    _rsa = _reg_v([(f['ladoA'], f['ladoB'], f['ganador']) for f in f2], [('DELUXE 🇦🇷', 'Campeón')]) if f2 else None
+    _llave = {'n': 2, 'tabla': [['Ana', 'Campeón', 0]], 'rondas': [{'r': 'Final', 'b': [[['Ana', 'Beto'], 'Ana', '']]}]}
+
+    def _pod(r):
+        return [t[0] for t in r.get('tabla') or [] if t[1] in ('Campeón', 'Subcampeón')]
+    casos = [
+        ('LKR 18/11: Hedorah ya no sale campeón, ni LAST, Liam y Mathhias subcampeones: los seis «En pie»',
+         not _pod(_v18) and [t[1] for t in _v18['tabla']] == [EN_PIE] * 6 and _v18.get('sin_terminar')
+         and _i18 and _i18['en_pie'] == 6 and not _i18['sin_ganador']),
+        ('… en el orden del tablero: de menos vidas perdidas a más (Hedorah 1, LAST, Liam y Mathhias 2, Calíz y Player 3)',
+         [t[0] for t in _v18['tabla']] == ['Hedorah', 'LAST', 'Liam', 'Mathhias', 'Calíz', 'Player']),
+        ('LKR 13/11: la batalla 23, TOKIO vs PLAYER, va al tablero sin ganador y en su lugar; antes se perdía',
+         len(_f13d) == 23 and _f13d[-1]['ganador'] == '' and _f13d[-1]['notas'].startswith('batalla 23 · sin ganador')
+         and _f13d[:22] == _f13 and len(_f13m) == 22 and _f13m[4]['notas'].startswith('batalla 5 · sin ganador')),
+        ('LKR 13/11: ni Lastima ni Shadow son campeones; cinco en pie, y Calíz y Rbk, que cayeron, conservan su lugar',
+         not _pod(_v13) and _i13 and _i13['en_pie'] == 5 and _i13['sin_ganador'] == 1
+         and [t[:2] for t in _v13['tabla']] == [['Lastima', EN_PIE], ['Shadow', EN_PIE], ['Player', EN_PIE],
+                                                ['Tokio', EN_PIE], ['LAST', EN_PIE], ['Calíz', 'Cuartos'],
+                                                ['Rbk', 'Cuartos']]),
+        ('… y también sin la batalla 23: con cinco en pie no terminó (lo guardado se arregla aunque no se vuelva a leer)',
+         _i13b and not _pod(_v13b) and _i13b['en_pie'] == 5),
+        ('dos veces da lo mismo (la corrida siguiente no lo vuelve a cambiar)',
+         vidas_sin_terminar(_v13)[0] == _v13 and vidas_sin_terminar(_v18)[0] == _v18),
+        ('la SNAKE ARENA VOL. 2, que terminó, y una llave común quedan como estaban',
+         _rsa is not None and vidas_sin_terminar(_rsa) == (_rsa, None) and vidas_sin_terminar(_llave) == (_llave, None)),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+    # y `para_ver()` entero, con el 13/11 de verdad tal como lo arma #veredictos —sin lo ya guardado—: la página no
+    # recibe un «Campeón», recibe la batalla 23 y el evento marcado
+    import tempfile as _tf
+    # («A,B:G»: los dos lados como los escribió el canal y el que ganó; la 23 sin ganador)
+    _crudo = ('SHADOW,PLAYER:PLAYER PLAYER,SNX:PLAYER PLAYER,CALIZ:PLAYER PLAYER,LAST:PLAYER TOKIO,PLAYER:PLAYER '
+              'PLAYER,SNX:PLAYER PLAYER,CALIZ:CALIZ CALIZ,LAST:CALIZ CALIZ,TOKIO:TOKIO TOKIO,SNX:TOKIO TOKIO,SNX:TOKIO '
+              'TOKIO,LAST:LAST LAST,CALIZ:CALIZ SNX,CALIZ:SNX PLAYER,SNX:SNX SNX,TOKIO:TOKIO Lastima,TOKIO:TOKIO '
+              'TOKIO,CALIZ:TOKIO SNX,TOKIO:SNX SNX,LAST:LAST CALIZ,LAST:LAST LAST,PLAYER:PLAYER TOKIO,PLAYER:')
+    _bv = [[x.split(':')[0].split(','), x.split(':')[1], 'votos 1–0' if x.split(':')[1] else '', '']
+           for x in _crudo.split()]
+    _bv[0][3] = '1570949682635481330'
+    _h13 = {'servidor': '🔥LKR (Champios Legue)🐉', 'guild': '1558611504046153750', 'canal_id': '1564463626855645234',
+            'msg_id': '1570949682635481330', 'cuando': '2026-11-13T23:53:11+00:00', 'texto': '', 'fecha': '13/11',
+            'vidas': {'id': '1570949682635481330', 'n': 7, 'vidas': 5, 'ronda': '5 vidas', 'terminada': False,
+                      'pub': 1794613991174, 'batallas': _bv}}
+    # (y el 18/11 ya guardado con su campeón, que esta corrida no vuelve a leer: se queda, pero sin el podio)
+    _ss = SIN_SUMAR
+    with _tf.TemporaryDirectory() as _tmp:
+        globals()['SIN_SUMAR'] = os.path.join(_tmp, 'llaves_sin_sumar.json')
+        with io.open(SIN_SUMAR, 'w', encoding='utf-8') as f:
+            json.dump({'162057348': _r18}, f, ensure_ascii=False)
+        try:
+            _pv = para_ver([_h13])
+        except Exception as _e:                          # noqa: BLE001
+            print('   🔴 para_ver() no armó el 5 vidas: %s' % str(_e)[:80])
+            _pv = {}
+        finally:
+            globals()['SIN_SUMAR'] = _ss
+    _pv0 = next((v for k, v in _pv.items() if k != '162057348'), {})
+    _bs0 = ((_pv0.get('rondas') or [{}])[0].get('b') or [])
+    ok = (len(_pv) == 2 and not _pod(_pv0) and _pv0.get('sin_terminar') == 1 and len(_bs0) == 23 and not _bs0[-1][1]
+          and sum(1 for t in _pv0.get('tabla') or [] if t[1] == EN_PIE) == 5)
+    mal += not ok
+    print('   %s y `para_ver()` entero, con el 13/11 crudo de #veredictos: sin campeón, 5 en pie y las 23 batallas'
+          % ('✅' if ok else '🔴'))
+    ok = _pv.get('162057348', {}).get('tabla') == _v18['tabla'] and _pv['162057348'].get('sin_terminar') == 1
+    mal += not ok
+    print('   %s … y el 18/11, guardado con Hedorah campeón y que esta corrida no vuelve a leer, queda sin el podio'
+          % ('✅' if ok else '🔴'))
 
     print('\n  🏁 qué se le pregunta al organizador')
     import datetime as _dt
