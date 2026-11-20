@@ -7136,9 +7136,99 @@ export function mencionesDe(m) {
   return out;
 }
 
-/** `Map(nombre normalizado -> Set(cuentas))` con las tres pistas. Ver el encabezado de esta sección. */
-export function indiceVivo(inscritos, voz, menciones) {
+// ── 🔤 DOS GRAFÍAS DEL MISMO NOMBRE, CON UN ERROR DE TIPEO (la auditoría de los lectores, punto 30, 19/11/2026) ──
+// Es `decidir.grafias_de_cuenta()`, y las tres copias tienen que decir lo mismo (la tercera es
+// `llaves_a_entrada._inscripciones_solas()`). La regla de siempre pedía que el nombre más corto estuviera DENTRO de los
+// demás («prr» y «prrr»): @fobosrap17 se anotó «PHOBOS 🇲🇽» dos veces en FFA (11 y 13/11) y «Phobia 🇲🇽» una (10/11), y
+// quedaba como alguien que anota a otros. Ahora también vale un parecido de 0,8 o más, o hasta 2 letras de diferencia
+// con 5 letras o más, sin dos banderas distintas. «campoy» y «canoiy» (la cuenta de Campoy, 15 y 16/11) siguen sin ser
+// una: 0,67 y 3 letras.
+export const GRAFIA_PARECIDO = 0.8;
+export const GRAFIA_LETRAS = 2;
+export const GRAFIA_LARGO = 5;
+
+/** `difflib.SequenceMatcher(None, a, b).ratio()`, para nombres cortos (como `parecidoEv()` de llave_vivo.js). */
+export function parecidoNombres(a, b) {
+  if (!a.length && !b.length) return 1;
+  const mm = (a0, a1, b0, b1) => {
+    let k = 0, ia = a0, jb = b0;
+    for (let i = a0; i < a1; i++) {
+      for (let j = b0; j < b1; j++) {
+        let n = 0;
+        while (i + n < a1 && j + n < b1 && a[i + n] === b[j + n]) n++;
+        if (n > k) { k = n; ia = i; jb = j; }
+      }
+    }
+    return k ? k + mm(a0, ia, b0, jb) + mm(ia + k, a1, jb + k, b1) : 0;
+  };
+  return 2 * mm(0, a.length, 0, b.length) / (a.length + b.length);
+}
+
+/** Cuántas letras separan a `a` de `b`: agregar, sacar, cambiar una o dar vuelta dos seguidas (`decidir._letras()`). */
+export function letrasEntre(a, b) {
+  const d = [];
+  for (let i = 0; i <= a.length; i++) { d.push([]); for (let j = 0; j <= b.length; j++) d[i].push(i * j ? 0 : i + j); }
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1] ? 1 : 0));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  }
+  return d[a.length][b.length];
+}
+
+/** ¿Dos nombres normalizados son el mismo escrito distinto? `decidir.misma_grafia()`. */
+export function mismaGrafia(a, b) {
+  if (!a || !b) return false;
+  if (a.indexOf(b) >= 0 || b.indexOf(a) >= 0 || parecidoNombres(a, b) >= GRAFIA_PARECIDO) return true;
+  return Math.min(a.length, b.length) >= GRAFIA_LARGO && letrasEntre(a, b) <= GRAFIA_LETRAS;
+}
+
+/** Las banderas de un texto, ordenadas y juntas («🇲🇽»), sin la nota entre paréntesis (`decidir._banderas_insc()`). */
+export function banderasInscripcion(texto) {
+  const t = String(texto || '').replace(/\(.*?\)|\(.*$/g, ' ');
+  return [...new Set(t.match(/[\u{1F1E6}-\u{1F1FF}]{2}/gu) || [])].sort().join('');
+}
+
+/** 'siempre', 'parecido' o '': `decidir.grafias_de_cuenta()`. `xs` es `[[nombre normalizado, banderas]]`. */
+export function grafiasDeCuenta(xs) {
+  const ns = (xs || []).map((x) => x[0]).filter(Boolean);
+  if (!ns.length) return '';
+  const corto = ns.reduce((a, b) => (b.length < a.length ? b : a));
+  if (ns.every((n) => n.indexOf(corto) >= 0)) return 'siempre';
+  if (new Set((xs || []).map((x) => x[1]).filter(Boolean)).size > 1) return '';
+  const ds = [...new Set(ns)].sort();
+  for (let i = 0; i < ds.length; i++) for (let j = i + 1; j < ds.length; j++) if (!mismaGrafia(ds[i], ds[j])) return '';
+  return 'parecido';
+}
+
+/** El primero de `nombres` que ya es de OTRA cuenta, o ''. `decidir.de_otra_cuenta()`: `duenos` (la Lista y AKAs) y
+ *  `usados` (otras cuentas que se anotaron con ese nombre), como `{nombre: [cuentas]}`; `hermanas`: las de la misma persona. */
+export function deOtraCuenta(nombres, id, duenos, usados, hermanas) {
+  const yo = new Set([String(id), ...(hermanas || []).map(String)]);
+  for (const n of [...new Set(nombres || [])].sort()) {
+    const ids = ((duenos || {})[n] || []).map(String);
+    if (ids.length && !ids.some((x) => yo.has(x))) return n;
+    if (((usados || {})[n] || []).some((x) => !yo.has(String(x)))) return n;
+  }
+  return '';
+}
+
+/** ¿El nombre de la llave lleva banderas y ninguna es de las que usó la cuenta al anotarse? `decidir.choca_bandera()`. */
+export function chocaBandera(nombre, banderas) {
+  const q = String(nombre || '').match(/[\u{1F1E6}-\u{1F1FF}]{2}/gu) || [];
+  const b = String(banderas || '').match(/[\u{1F1E6}-\u{1F1FF}]{2}/gu) || [];
+  return !!(q.length && b.length && !q.some((x) => b.indexOf(x) >= 0));
+}
+
+/** `Map(nombre normalizado -> Set(cuentas))` con las tres pistas. Ver el encabezado de esta sección.
+ *  🔤 `resguardo` (`{duenos, usados, hermanas}`, opcional) es el de `decidir.de_otra_cuenta()` para la grafía nueva; a
+ *  `usados` se le suman las inscripciones que llegan. ⚠️ El vigía no tiene la Lista, así que lo que falta lo cubre la
+ *  página: `kDe()` prueba la tabla y los alias ANTES que `VIVO.quien` —«Infected» es Infecte por AKAs aunque la cuenta de
+ *  DARK ANGEL se anote así—. Lo que entra por la grafía nueva deja su bandera en `idx.banderas` (ver `quienesDe()`). */
+export function indiceVivo(inscritos, voz, menciones, resguardo) {
   const idx = new Map();
+  idx.banderas = new Map();
   const poner = (n, id) => {
     const k = normPagina(n);
     if (k.length < 3 || !id) return;
@@ -7146,33 +7236,44 @@ export function indiceVivo(inscritos, voz, menciones) {
     idx.get(k).add(String(id));
   };
   const por = new Map();
+  const r = resguardo || {};
+  const usados = {};
+  for (const [n, ids] of Object.entries(r.usados || {})) usados[n] = [...(ids || [])].map(String);
   for (const x of inscritos || []) {
     const id = String((x && x.autor_id) || '');
     const ns = nombresInscripcion(x && x.texto);
     if (!/^\d+$/.test(id) || ns.length !== 1) continue;
     if (!por.has(id)) por.set(id, []);
-    por.get(id).push(ns[0]);
+    por.get(id).push([ns[0], banderasInscripcion(x && x.texto)]);
+    (usados[ns[0]] = usados[ns[0]] || []).push(id);
   }
-  // dos grafías del mismo («prr» y «prrr») valen; dos nombres distintos desde una cuenta son alguien anotando a otros
-  // ⚠️ Y SÓLO EL NOMBRE EXACTO, A PROPÓSITO (20/11/2026): el ciclo reconoce además la grafía corta de quien se anotó
-  // si desaparece justo donde él entra de walk-in (`llaves_a_entrada.quien_con_grafias()`, «OJITOS» de la #648), con
-  // `inscritos_hist` y reglas que acá no están. En vivo no se le da a nadie lo que no es suyo; lo que cobra, el ciclo
-  for (const [id, ns] of por) {
-    const corto = ns.reduce((a, b) => (b.length < a.length ? b : a));
-    if (ns.every((n) => n.indexOf(corto) >= 0)) ns.forEach((n) => poner(n, id));
+  // dos grafías del mismo («prr» y «prrr», o «PHOBOS» y «Phobia») valen; dos nombres distintos desde una cuenta son
+  // alguien anotando a otros
+  for (const [id, xs] of por) {
+    const g = grafiasDeCuenta(xs);
+    if (!g || (g === 'parecido' && deOtraCuenta(xs.map((x) => x[0]), id, r.duenos, usados, (r.hermanas || {})[id]))) continue;
+    const fl = (xs.find((x) => x[1]) || [])[1] || '';
+    for (const [n] of xs) {
+      poner(n, id);
+      if (g === 'parecido') idx.banderas.set(n + '|' + id, fl);
+    }
   }
-  for (const [id, e] of Object.entries(voz || {})) for (const n of (e && e.n) || []) poner(n, id);
-  for (const [id, ns] of Object.entries(menciones || {})) for (const n of ns || []) poner(n, id);
+  // la llamada y la mención no pasan por la bandera: sólo lo que entró por un tipeo de la inscripción
+  const otra = (n, id) => { poner(n, id); idx.banderas.delete(normPagina(n) + '|' + String(id)); };
+  for (const [id, e] of Object.entries(voz || {})) for (const n of (e && e.n) || []) otra(n, id);
+  for (const [id, ns] of Object.entries(menciones || {})) for (const n of ns || []) otra(n, id);
   return idx;
 }
 
-/** `{nombre normalizado: cuenta}` de los nombres que tienen UNA sola cuenta en el índice. */
+/** `{nombre normalizado: cuenta}` de los nombres que tienen UNA sola cuenta en el índice. 🔤 Lo que entró por la grafía
+ *  nueva no vale para un nombre de la llave con otra bandera (`chocaBandera()`). */
 export function quienesDe(nombres, idx) {
   const out = {};
+  const fl = (idx && idx.banderas) || new Map();
   for (const n of nombres || []) {
     const k = normPagina(n);
-    const s = idx.get(k);
-    if (k.length >= 3 && s && s.size === 1) out[k] = [...s][0];
+    const s = [...(idx.get(k) || [])].filter((id) => !(fl.size && chocaBandera(n, fl.get(k + '|' + id))));
+    if (k.length >= 3 && s.length === 1) out[k] = s[0];
   }
   return out;
 }

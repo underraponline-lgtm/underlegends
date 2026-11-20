@@ -1061,6 +1061,45 @@ const ok = (cond, que, det) => {
     'la mención trae el apodo, el nombre visible y el usuario; un id que no es un número, no');
 }
 
+// ── 🔤 un tipeo de su propio nombre no es anotar a otros (la auditoría de los lectores, punto 30, 19/11/2026) ──
+// @fobosrap17 se anotó «PHOBOS 🇲🇽» el 11 y el 13/11 y «Phobia 🇲🇽» el 10/11 en FFA: la #55 («¿quién es PHOBOS?», #610).
+// Las mismas cuentas y los mismos pares que el self-check de sheet/decidir.py: las tres copias dicen lo mismo
+{
+  console.log('\n  un tipeo de su propio nombre (PHOBOS y Phobia, #610), como decidir.grafias_de_cuenta()');
+  ok(A.mismaGrafia('phobos', 'phobia') && A.mismaGrafia('tenor', 'tnor') && A.mismaGrafia('mato', 'matito') &&
+    A.mismaGrafia('k1ngt0', 'kingto') && A.mismaGrafia('prr', 'prrr'),
+  'una grafía: 2 letras con 5 o más, 0,8 o más, o uno dentro del otro');
+  ok(!A.mismaGrafia('campoy', 'canoiy') && !A.mismaGrafia('player', 'steven') && !A.mismaGrafia('ola', 'olx') &&
+    Math.abs(A.parecidoNombres('tenor', 'tnor') - 8 / 9) < 1e-9 && Math.abs(A.parecidoNombres('campoy', 'canoiy') - 2 / 3) < 1e-9 &&
+    A.letrasEntre('campoy', 'canoiy') === 3 && A.letrasEntre('ab', 'ba') === 1,
+  'no: «campoy» y «canoiy» (3 letras, 0,67), Player y Steven; el parecido y las letras dan lo mismo que difflib y _letras()');
+  ok(A.grafiasDeCuenta([['phobos', '🇲🇽'], ['phobos', '🇲🇽'], ['phobia', '🇲🇽']]) === 'parecido' &&
+    A.grafiasDeCuenta([['prr', ''], ['prrr', '🇦🇴']]) === 'siempre' && A.grafiasDeCuenta([['player', ''], ['steven', '']]) === '' &&
+    A.grafiasDeCuenta([['phobos', '🇲🇽'], ['phobia', '🇦🇷']]) === '' && A.grafiasDeCuenta([['prr', '🇲🇽'], ['prrr', '🇦🇷']]) === 'siempre',
+  'PHOBOS es una grafía nueva; «prr» la de siempre; Player y Steven no; con dos banderas la nueva no vale (la de siempre sí)');
+  const insc = [
+    { autor_id: '721593404726968451', texto: 'PHOBOS 🇲🇽' }, { autor_id: '721593404726968451', texto: 'PHOBOS 🇲🇽' },
+    { autor_id: '721593404726968451', texto: 'Phobia 🇲🇽' },
+    { autor_id: '1451400270264274944', texto: 'Infected🇨🇴' }, { autor_id: '1451400270264274944', texto: 'Incfected🇨🇴' },
+    { autor_id: '1533174828855722102', texto: 'Campoy🇪🇸' }, { autor_id: '1533174828855722102', texto: 'canoiy🇪🇸' },
+  ];
+  const res = { duenos: { infected: ['1174409397397631030'] } };
+  const idx = A.indiceVivo(insc, {}, {}, res);
+  const q = A.quienesDe(['PHOBOS 🇲🇽', 'Phobia', 'Infected 🇨🇴', 'Incfected', 'Campoy'], idx);
+  ok(q.phobos === '721593404726968451' && q.phobia === '721593404726968451' && !q.infected && !q.incfected && !q.campoy,
+    'PHOBOS y Phobia son @fobosrap17; la cuenta de DARK ANGEL no («Infected» es de Infecte); Campoy tampoco: ' + JSON.stringify(q));
+  ok(A.quienesDe(['Infected'], A.indiceVivo(insc, {}, {})).infected === '1451400270264274944' &&
+    !A.quienesDe(['Incfected'], A.indiceVivo([...insc, { autor_id: '1174409397397631030', texto: 'Infected' }], {}, {})).incfected,
+  'sin la Lista entraba; y que la cuenta de Infecte se anote «Infected» alcanza para frenarla');
+  ok(!A.quienesDe(['PHOBOS 🇵🇪'], idx).phobos &&
+    A.quienesDe(['PHOBOS 🇵🇪'], A.indiceVivo(insc, { '721593404726968451': { n: ['PHOBOS'] } }, {}, res)).phobos === '721593404726968451' &&
+    A.chocaBandera('X 🇵🇪', '🇲🇽') && !A.chocaBandera('X', '🇲🇽') && !A.chocaBandera('X 🇲🇽', '🇲🇽🇨🇴'),
+  'un «PHOBOS 🇵🇪» no es lo que entró por un tipeo con 🇲🇽; si la llamada lo dice, sí (la bandera es sólo de la inscripción)');
+  ok(A.deOtraCuenta(['shadw', 'shadow'], '2', { shadow: ['1', '2'] }, { shadow: ['1'] }, ['1']) === '' &&
+    A.deOtraCuenta(['mato', 'matito'], '1555731451180482560', {}, { mato: ['702969188121313352'] }) === 'mato',
+  'la otra cuenta de la misma persona no es «otra»; la que se anotó «Mato» en FDS sí (frena a MAT MC)');
+}
+
 
 // 🙋 LOS ANOTADOS (03/10/2026): qué cuenta como inscripción, de qué evento es, y de quién es la cara
 {

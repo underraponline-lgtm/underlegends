@@ -902,6 +902,10 @@ def _inscripciones_solas(sv):
     ⚠️ SÓLO LAS DE UN NOMBRE, Y NO LAS DE QUIEN ANOTA A OTROS: es la regla de `decidir._inscritos()`. Una
     inscripción de pareja no dice quién es quién, y una cuenta que se anotó con dos nombres distintos («Player» y
     «Steven», desde la del organizador) está anotando gente, no a sí misma. Dos grafías del mismo sí valen.
+    🔤 Y EL MISMO CON UN ERROR DE TIPEO TAMBIÉN, con el resguardo y la bandera de `decidir` (la auditoría de los
+    lectores, punto 30, 19/11/2026): «PHOBOS 🇲🇽» y «Phobia 🇲🇽» desde @fobosrap17 en FFA. Ver
+    `decidir.grafias_de_cuenta()`, `de_otra_cuenta()` y `choca_bandera()`; lo que entró así deja su bandera en
+    `_PERS_SV_B`, y `personas()` no se lo da a un nombre de la llave con otra.
     """
     if sv not in _PERS_SV:
         try:
@@ -910,28 +914,81 @@ def _inscripciones_solas(sv):
                 ins = (json.load(f) or {}).get('inscripciones') or []
         except (OSError, ValueError, ImportError):
             ins, D = [], None
-        por = collections.defaultdict(list)
-        for x in ins:
-            did = str(x.get('discord_id') or '')
-            if D is None or (x.get('servidor') or '') != sv or not did.isdigit():
-                continue
-            t = re.sub(r'\(.*?\)|\(.*$', ' ', str(x.get('texto') or ''))
-            partes = [q for p in D._SEP_INSC.split(t) for q in D._ENTRE_BANDERAS.split(p)]
-            ns = [E.norm(p) for p in partes if len(E.norm(p)) >= 2]
-            if len(ns) == 1:
-                por[did].append(ns[0])
-        out = collections.defaultdict(set)
-        for did, ns in por.items():
-            corto = min(ns, key=len)
-            if all(corto in n for n in ns):
-                for n in ns:
-                    out[n].add('id:%s' % did)
-        # 🔑 y el de la pareja con la bandera de la cuenta: «belleza🇮🇨» es Provenza (`decidir.suyos_de_pareja()`)
-        for did, sv2, n in (D.suyos_de_pareja(ins) if D is not None else ()):
-            if sv2 == sv:
-                out[n].add('id:%s' % did)
-        _PERS_SV[sv] = out
+        _PERS_SV[sv], _PERS_SV_B[sv] = inscripciones_solas_de(ins, sv, D) if D is not None else ({}, {})
     return _PERS_SV[sv]
+
+
+def inscripciones_solas_de(ins, sv, D, resguardo=None):
+    """`({nombre: {id:<cuenta>}}, {(nombre, persona): banderas})` de `_inscripciones_solas()`, de la lista cruda de
+    inscripciones. `D` es `decidir`; `resguardo`, `(duenos, usados, hermanas)` (sin eso, `_resguardo()`)."""
+    por, usado = collections.defaultdict(list), collections.defaultdict(set)
+    for x in ins or ():
+        did = str(x.get('discord_id') or '')
+        if not did.isdigit():
+            continue
+        t = re.sub(r'\(.*?\)|\(.*$', ' ', str(x.get('texto') or ''))
+        partes = [q for p in D._SEP_INSC.split(t) for q in D._ENTRE_BANDERAS.split(p)]
+        ns = [E.norm(p) for p in partes if len(E.norm(p)) >= 2]
+        if len(ns) == 1:
+            # ⚠️ quién usó cada nombre, en TODOS los servidores: el resguardo es el de `decidir`, que mira todos
+            usado[ns[0]].add(did)
+            if (x.get('servidor') or '') == sv:
+                por[did].append((ns[0], frozenset(D._BANDERA.findall(t))))
+    out, flags = collections.defaultdict(set), {}
+    duenos, usados, hermanas = resguardo or (_resguardo(D) if por else ({}, {}, {}))
+    for n, ds in usados.items():
+        usado[n] |= set(ds)
+    for did, xs in por.items():
+        g = D.grafias_de_cuenta(xs)
+        if not g or (g == 'parecido' and D.de_otra_cuenta({n for n, _b in xs}, did, duenos, usado,
+                                                           hermanas.get(did))):
+            continue
+        fl = next(iter({b for _n, b in xs if b}), frozenset())
+        for n, _b in xs:
+            out[n].add('id:%s' % did)
+            if g == 'parecido':
+                flags[(n, 'id:%s' % did)] = fl
+    # 🔑 y el de la pareja con la bandera de la cuenta: «belleza🇮🇨» es Provenza (`decidir.suyos_de_pareja()`)
+    for did, sv2, n in D.suyos_de_pareja(ins):
+        if sv2 == sv:
+            out[n].add('id:%s' % did)
+    return out, flags
+
+
+#: 🔤 `{servidor: {(nombre, persona): banderas}}` de lo que `_inscripciones_solas()` tomó por la grafía nueva
+_PERS_SV_B = {}
+#: el resguardo de `decidir.de_otra_cuenta()`, con los nombres como los compara este lector (`escuchar.norm`)
+_RESGUARDO = [None]
+
+
+def _resguardo(D):
+    """`(duenos, usados, hermanas)` para `decidir.de_otra_cuenta()`: la Lista, la hoja AKAs, las otras cuentas, el
+    historial de inscripciones y las menciones de llaves y podios. Los mismos datos que `decidir._resguardo()`, con la
+    clave de este lector. Se arma una vez."""
+    if _RESGUARDO[0] is None:
+        def leer(nombre):
+            try:
+                with io.open(os.path.join(BASE, 'datos', nombre + '.json'), encoding='utf-8') as f:
+                    return json.load(f) or {}
+            except (OSError, ValueError):
+                return {}
+        try:
+            import construir_padron as PAD
+            filas = PAD.cargar() or []
+        except Exception:                                # noqa: BLE001
+            filas = []
+        try:
+            import construir_akas as AK
+            mapa = (AK.cargar() or {}).get('alias') or {}
+        except Exception:                                # noqa: BLE001
+            mapa = {}
+        cuentas = leer('akas_a_mano').get('cuentas') or {}
+        _RESGUARDO[0] = (D.duenos_de(filas, mapa, cuentas, norm_=E.norm),
+                         D.usados_de(leer('inscritos_hist').get('filas') or [],
+                                     leer('identidad_llaves').get('eventos') or {},
+                                     leer('podio_menciones').get('eventos') or {}, norm_=E.norm),
+                         D.hermanas_de(filas, cuentas))
+    return _RESGUARDO[0]
 
 
 def personas(sv='', menciones=None):
@@ -958,17 +1015,25 @@ def personas(sv='', menciones=None):
     """
     idx, lista = _personas_base()
     insc = _inscripciones_solas(sv or '')
+    flags = _PERS_SV_B.get(sv or '') or {}
     men = collections.defaultdict(set)
     for did, ns in (menciones or {}).items():
         for n in ns or ():
             if E.norm(n):
                 men[E.norm(n)].add('id:%s' % did)
+    try:
+        import decidir as D
+        choca = D.choca_bandera
+    except ImportError:
+        choca = lambda _n, _b: False                    # noqa: E731
 
     def quien(nombre):
         k = E.norm(nombre)
         if len(k) < 3 and k not in _cortos_a_mano():
             return frozenset()
-        ps = set(idx.get(k) or ()) | set(insc.get(k) or ()) | set(men.get(k) or ())
+        # 🔤 lo que entró por un tipeo de su propio nombre, sólo con su bandera (`decidir.choca_bandera()`, punto 30)
+        de_insc = {x for x in insc.get(k) or () if not (flags and choca(nombre, flags.get((k, x))))}
+        ps = set(idx.get(k) or ()) | de_insc | set(men.get(k) or ())
         if len(ps & lista) > 1:
             return frozenset()
         return frozenset(ps)
@@ -7184,6 +7249,33 @@ def _self_check():
         _CORTOS[0] = None
         _PERS_SV.clear()
         _PERS_SV.update(_sv_antes)
+    # 🔤 UN TIPEO DE SU PROPIO NOMBRE (la auditoría de los lectores, punto 30, 19/11/2026): @fobosrap17 se anotó «PHOBOS
+    # 🇲🇽» el 11 y el 13/11 y «Phobia 🇲🇽» el 10/11 en FFA, y la cuenta de DARK ANGEL «Infected🇨🇴» en FFA y LKR y
+    # «Incfected🇨🇴» en DDS. Las inscripciones y las cuentas son las de verdad; el resguardo, el de `decidir`
+    import decidir as _D30
+    _i30 = [{'servidor': 'FFA', 'texto': 'PHOBOS 🇲🇽', 'discord_id': '721593404726968451'},
+            {'servidor': 'FFA', 'texto': 'PHOBOS 🇲🇽', 'discord_id': '721593404726968451'},
+            {'servidor': 'FFA', 'texto': 'Phobia 🇲🇽', 'discord_id': '721593404726968451'},
+            {'servidor': 'FFA', 'texto': 'Infected🇨🇴', 'discord_id': '1451400270264274944'},
+            {'servidor': 'FFA', 'texto': 'Infected🇨🇴', 'discord_id': '1451400270264274944'},
+            {'servidor': 'FFA', 'texto': 'Incfected🇨🇴', 'discord_id': '1451400270264274944'},
+            {'servidor': 'FFA', 'texto': 'Player 🇻🇪', 'discord_id': '7'}, {'servidor': 'FFA', 'texto': 'Steven', 'discord_id': '7'}]
+    _r30 = (_D30.duenos_de([{'raw': 'Infecte', 'discord_id': '1174409397397631030'}], {'Infected': 'Infecte'},
+                           norm_=E.norm), {}, {})
+    _s30, _b30 = inscripciones_solas_de(_i30, 'FFA', _D30, _r30)
+    _s30b, _b30b = inscripciones_solas_de(_i30, 'FFA', _D30, ({}, {}, {}))
+    _pers30 = (_PERS[0], dict(_PERS_SV), dict(_PERS_SV_B))
+    _PERS[0] = ({}, set())
+    _PERS_SV['FFA'], _PERS_SV_B['FFA'] = _s30, _b30
+    try:
+        _q30 = personas('FFA')
+        _q30 = (_q30('PHOBOS 🇲🇽'), _q30('Phobia'), _q30('PHOBOS 🇵🇪'))
+    finally:
+        _PERS[0] = _pers30[0]
+        _PERS_SV.clear()
+        _PERS_SV.update(_pers30[1])
+        _PERS_SV_B.clear()
+        _PERS_SV_B.update(_pers30[2])
     # las llaves de broma: A publicó en la pre-temporada, B una que se cargó
     # (su mensaje está en los links) y C una que nunca se cargó
     _hb = [{'autor_id': 'A1', 'autor': 'viejo', 'cuando': '2026-09-10T02:00:00+00:00', 'msg_id': '11'},
@@ -7914,6 +8006,15 @@ def _self_check():
          _ox and _ox[0][2] is None),
         ('… y un nombre de dos personas de la Lista no es de ninguna',
          _sol == frozenset()),
+        ('un tipeo de su propio nombre no es anotar a otros: «PHOBOS» y «Phobia» son @fobosrap17 en FFA (#610)',
+         _s30.get('phobos') == {'id:721593404726968451'} and _s30.get('phobia') == {'id:721593404726968451'}
+         and _q30[0] == _q30[1] == frozenset({'id:721593404726968451'})),
+        ('… pero no para un «PHOBOS 🇵🇪»: lo que entró por un tipeo va con su bandera',
+         _q30[2] == frozenset() and _b30.get(('phobos', 'id:721593404726968451')) == frozenset(['🇲🇽'])),
+        ('… ni la cuenta de DARK ANGEL: «Infected» es de Infecte, otra fila con otra cuenta (sin eso entraba)',
+         'infected' not in _s30 and 'incfected' not in _s30 and _s30b.get('infected') == {'id:1451400270264274944'}),
+        ('… y Player y Steven siguen siendo alguien que anota a otros',
+         'player' not in _s30 and 'steven' not in _s30 and 'player' not in _s30b),
         ('un nombre de dos letras no es de nadie, salvo que Dlx haya dicho de quién: «za» es Provenza',
          _za == (frozenset({'id:5'}), frozenset())),
         ('la final sin campeón la decide #veredictos: hay campeón y la fila lo dice (POESÍA CRUDA)',

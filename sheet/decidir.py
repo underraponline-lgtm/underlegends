@@ -802,29 +802,217 @@ def _inscritos():
     «guty» y «guty campeón…») sí valen. Medido el 28/09/2026 sobre 249
     inscripciones: 140 de un nombre, de 126 cuentas; 14 con más de un nombre,
     y de ésas 6 eran el mismo escrito distinto.
+    🔤 Y EL MISMO CON UN ERROR DE TIPEO TAMBIÉN (la auditoría de los lectores,
+    punto 30, 19/11/2026): «PHOBOS» y «Phobia» son una grafía, aunque ninguno
+    esté dentro del otro. Ver `grafias_de_cuenta()`.
     """
     if 'inscritos' not in _DATOS:
+        _DATOS['inscritos_b'] = {}
         try:
             with io.open(os.path.join(BASE, 'datos', 'anuncios.json'), encoding='utf-8') as f:
-                _DATOS['inscritos'] = indice_inscritos((json.load(f) or {}).get('inscripciones') or [])
+                d_, u_, h_ = _resguardo()
+                _DATOS['inscritos'] = indice_inscritos((json.load(f) or {}).get('inscripciones') or [], duenos=d_,
+                                                       banderas=_DATOS['inscritos_b'], usados=u_, hermanas=h_)
         except (OSError, ValueError):
             _DATOS['inscritos'] = {}
     return _DATOS['inscritos']
 
 
-def indice_inscritos(inscripciones):
-    """El índice de `_inscritos()`, de la lista cruda de `datos/anuncios.json`. Pura."""
+#: 🔤 DOS GRAFÍAS DEL MISMO NOMBRE, CON UN ERROR DE TIPEO (la auditoría de los lectores, punto 30, 19/11/2026). La regla
+#: de siempre pedía que el nombre más corto estuviera DENTRO de los demás («prr» y «prrr»), y un tipeo no lo está: la
+#: cuenta @fobosrap17 se anotó «PHOBOS 🇲🇽» dos veces en FFA (11 y 13/11) y «Phobia 🇲🇽» una (10/11), así que quedaba
+#: como alguien que anota a otros y la #55 («¿quién es PHOBOS?», #610, cuartos, 2.500) no se contestaba sola. Ahora
+#: también es una grafía lo que se parece 0,8 o más, o lo que tiene hasta 2 letras de diferencia (`_letras()`, como
+#: `tipeos()`) con 5 letras o más. «campoy» y «canoiy» (la cuenta de Campoy, URBF 15/11 y CEU 16/11) siguen sin ser una:
+#: 0,67 y 3 letras. ⚠️ Copiado en `llaves_a_entrada._inscripciones_solas()` y en `indiceVivo()` de bot/avisos.js
+GRAFIA_PARECIDO = 0.8
+GRAFIA_LETRAS = 2
+GRAFIA_LARGO = 5
+
+
+def misma_grafia(a, b):
+    """¿`a` y `b` (normalizados) son el mismo nombre escrito distinto? Pura. Uno dentro del otro, parecido de
+    `GRAFIA_PARECIDO` o más («tenor» y «tnor»: 0,89; «mato» y «matito»: 0,80), o hasta `GRAFIA_LETRAS` letras de
+    diferencia con `GRAFIA_LARGO` letras o más («phobos» y «phobia», «k1ngt0» y «kingto»: 2)."""
+    if not a or not b:
+        return False
+    if a in b or b in a or difflib.SequenceMatcher(None, a, b).ratio() >= GRAFIA_PARECIDO:
+        return True
+    return min(len(a), len(b)) >= GRAFIA_LARGO and _letras(a, b) <= GRAFIA_LETRAS
+
+
+def grafias_de_cuenta(xs):
+    """¿Los nombres con que una cuenta se anotó SOLA son uno solo escrito distinto? Pura. `xs` es
+    `[(nombre normalizado, banderas)]`, una por inscripción. Devuelve:
+
+        'siempre'    todos llevan adentro al más corto: la regla de siempre («prr» y «prrr», 28/09/2026)
+        'parecido'   no, pero cada par es `misma_grafia()` y no hay dos banderas distintas («PHOBOS 🇲🇽» y «Phobia 🇲🇽»)
+        ''           son nombres distintos: está anotando a otros («Player» y «Steven»)
+
+    ⚠️ LA BANDERA PESA SÓLO EN LA NUEVA, a propósito: la regla de siempre no la miraba y no se le cambia nada. En la
+    nueva sí, porque un parecido no prueba nada solo: en la temporada hay dos «Mato», 🇵🇪 y 🇧🇴, y la cuenta de MAT MC
+    (🇧🇴) se anota «Mato 🇧🇴» y «Matito 🇧🇴». Una inscripción sin bandera no choca con ninguna.
+    """
+    ns = [n for n, _b in xs or () if n]
+    if not ns:
+        return ''
+    corto = min(ns, key=len)
+    if all(corto in n for n in ns):
+        return 'siempre'
+    if len({frozenset(b) for _n, b in xs if b}) > 1:
+        return ''
+    ds = sorted(set(ns))
+    return 'parecido' if all(misma_grafia(a, b) for i, a in enumerate(ds) for b in ds[i + 1:]) else ''
+
+
+def de_otra_cuenta(nombres, did, duenos, usados=None, hermanas=()):
+    """El primero de `nombres` que ya es de OTRA cuenta que `did`, o None. Pura. Dos pruebas, las de la auditoría:
+
+        `duenos`   la Lista o la hoja AKAs lo dan por de una fila con otra cuenta (`duenos_de()`)
+        `usados`   otra cuenta se anotó sola con ese nombre en la temporada, o la llave o el podio la mencionan con él
+                   (`{nombre: {cuentas}}`, ver `usados_de()`)
+
+    `hermanas`: las cuentas de la misma persona que `did` (`hermanas_de()`): la otra cuenta de Shadow no es «otra».
+
+    🔴 EL RESGUARDO DE LA GRAFÍA NUEVA (la auditoría de los lectores, punto 30). Medido el 20/11/2026 sobre las 474
+    cuentas que se anotan solas, frena las dos de las ocho que entraban:
+      · la de DARK ANGEL (@jake_osuna) se anotó «Infected🇨🇴» seis veces (ACAD, LKR, DDF, FFA, entre el 03 y el 10/11)
+        y «Incfected🇨🇴» una (DDS, 03/11). Con la regla de siempre quedaba afuera sólo por esa letra de más; con la
+        nueva entraba «infected → la cuenta de DARK ANGEL» en cuatro servidores, y «Infected» es alias de Infecte, otra
+        fila con otra cuenta (@mxrio_xtz, que también se anota «Infected» y que R21 ya resolvió en el #535). Si son la
+        misma persona lo pregunta `se_anota_como_otra()`; acá no se decide.
+      · la de MAT MC se anota «Mato 🇧🇴» y «Matito 🇧🇴», y en la temporada OTRA cuenta (fuera de la Lista) se anotó
+        «Mato» y «Matito» en FDS. Además en el #521 (FDS, 14/10) «Mato 🇧🇴» y MAT MC juegan los dos los octavos.
+        «¿Mato es MAT MC?» ya es una pregunta para Dlx (`dos_nombres()`).
+    """
+    yo = {str(did)} | {str(x) for x in hermanas or ()}
+    for n in sorted(nombres or ()):
+        ids = set((duenos or {}).get(n) or ())
+        if (ids and not ids & yo) or set((usados or {}).get(n) or ()) - yo:
+            return n
+    return None
+
+
+def choca_bandera(nombre, banderas):
+    """¿El nombre de la llave lleva banderas y ninguna es de las que usó la cuenta al anotarse? Pura.
+
+    ⚠️ SÓLO PARA LO QUE ENTRÓ POR LA GRAFÍA NUEVA (`banderas` de `indice_inscritos()`): la regla de siempre no miraba la
+    bandera y no se le cambia nada. Con un parecido hace falta, porque la bandera separa a dos con el mismo nombre: en
+    la temporada hay un «Mato 🇧🇴» (#521 y #578) y un «MATO 🇵🇪» (#520, FDS, 04/10). Sin bandera de un lado o del otro,
+    no choca."""
+    q = set(_BANDERA.findall(str(nombre or '')))
+    return bool(q and banderas and q.isdisjoint(banderas))
+
+
+def duenos_de(padron, alias=None, cuentas=None, norm_=None):
+    """`{nombre normalizado: {cuentas}}`: de qué cuentas es cada nombre que la Lista o la hoja AKAs ya dan por de
+    alguien. Pura. Son la cuenta de su fila y las otras que Dlx le dio (`akas_a_mano.json` → `cuentas`: la otra de
+    Shadow es Shadow); una fila sin cuenta no aparece. Los alias siguen la cadena, como
+    `llaves_a_entrada._personas_base()`. `norm_`: la de quien compara (`escuchar.norm` en llaves_a_entrada)."""
+    n_ = norm_ or (lambda s: norm(_sin_bandera(s)))
+    filas = _filas_y_cuentas(padron, cuentas, n_)
+    out = {n: set(ids) for n, ids in filas.items() if ids}
+    mapa = {n_(a): n_(b) for a, b in (alias or {}).items() if n_(a) and n_(b)}
+    for a in mapa:
+        vis, k = set(), a
+        while k in mapa and k not in vis:
+            vis.add(k)
+            k = mapa[k]
+        if filas.get(k):
+            out.setdefault(a, set()).update(filas[k])
+    return out
+
+
+def _filas_y_cuentas(padron, cuentas, n_):
+    """`{nombre de la fila: {sus cuentas}}`: la de la Lista y las de `akas_a_mano.json` → `cuentas`."""
+    otras = collections.defaultdict(set)
+    for quien, ids in (cuentas or {}).items():
+        otras[n_(quien)].update(str(x) for x in ids or () if str(x).strip().isdigit())
+    filas = collections.defaultdict(set)
+    for r in padron or ():
+        did = str(r.get('discord_id') or '').strip()
+        ids = ({did} if did.isdigit() else set()) | otras.get(n_(r.get('raw') or r.get('full') or ''), set())
+        for n in {n_(r.get('raw')), n_(r.get('full'))} - {''}:
+            filas[n] |= ids
+    return filas
+
+
+def hermanas_de(padron, cuentas=None):
+    """`{cuenta: {todas las cuentas de esa persona}}`, de la Lista y de `akas_a_mano.json` → `cuentas`. Pura."""
+    out = {}
+    for ids in _filas_y_cuentas(padron, cuentas, lambda s: norm(_sin_bandera(s))).values():
+        for d in ids:
+            out.setdefault(d, set()).update(ids)
+    return out
+
+
+def usados_de(hist=(), identidad=None, podio=None, norm_=None):
+    """`{nombre normalizado: {cuentas}}`: qué cuentas usaron cada nombre en la temporada. Pura. Las inscripciones de un
+    nombre de `datos/inscritos_hist.json` (`[msg, sv, cuenta, nombre, banderas]`), y las menciones de las llaves
+    (`identidad_llaves.json` → `menciones`) y de los podios (`podio_menciones.json`), que escribió el organizador."""
+    n_ = norm_ or norm
+    out = collections.defaultdict(set)
+    for f in hist or ():
+        if len(f) >= 4 and str(f[2]).isdigit() and n_(f[3]):
+            out[n_(f[3])].add(str(f[2]))
+    for x in (identidad or {}).values():
+        for n, did in ((x or {}).get('menciones') or {}).items():
+            if str(did).isdigit() and n_(n):
+                out[n_(n)].add(str(did))
+    for x in (podio or {}).values():
+        for n, did in (x or {}).items():
+            if str(did).isdigit() and n_(n):
+                out[n_(n)].add(str(did))
+    return out
+
+
+def _resguardo():
+    """`(duenos, usados, hermanas)` de esta corrida, para `de_otra_cuenta()`. Se arma una vez."""
+    if 'resguardo' not in _DATOS:
+        import construir_akas as AK
+        if not _AKAS:
+            _AKAS.append(AK.cargar() or {})
+        padron, cuentas = _datos('padron') or [], (_datos('akas_a_mano') or {}).get('cuentas') or {}
+        _DATOS['resguardo'] = (duenos_de(padron, (_AKAS[0] or {}).get('alias') or {}, cuentas),
+                               usados_de((_datos('inscritos_hist') or {}).get('filas') or [], _identidad(), _podio()),
+                               hermanas_de(padron, cuentas))
+    return _DATOS['resguardo']
+
+
+def _banderas_insc(texto):
+    """Las banderas de una inscripción, sin las de la nota entre paréntesis (como `_nombres_insc()`)."""
+    return frozenset(_BANDERA.findall(re.sub(r'\(.*?\)|\(.*$', ' ', str(texto or ''))))
+
+
+def indice_inscritos(inscripciones, duenos=None, banderas=None, usados=None, hermanas=None):
+    """El índice de `_inscritos()`, de la lista cruda de `datos/anuncios.json`. Pura.
+
+    Lo demás es para la grafía nueva (`grafias_de_cuenta()` → 'parecido'): `duenos`, `usados` y `hermanas` son el
+    resguardo de `de_otra_cuenta()` —a `usados` se le suman las inscripciones de `inscripciones`, así que sin nada igual
+    frena lo que la ventana ya muestra de otra cuenta—, y `banderas`, si es un dict, se llena con
+    `{(servidor, nombre, cuenta): banderas}` de lo que entró así (ver `choca_bandera()`)."""
     solos = collections.defaultdict(list)
     for x in inscripciones or []:
         ns, did = _nombres_insc(x.get('texto')), str(x.get('discord_id') or '')
         if len(ns) == 1 and did.isdigit():
-            solos[did].append((x.get('servidor') or '', ns[0]))
+            solos[did].append((x.get('servidor') or '', ns[0], _banderas_insc(x.get('texto'))))
+    usado = collections.defaultdict(set)
+    for n, ds in (usados or {}).items():
+        usado[n].update(ds)
+    for did, xs in solos.items():
+        for _s, n, _b in xs:
+            usado[n].add(did)
     idx = {}
     for did, xs in solos.items():
-        corto = min((n for _s, n in xs), key=len)
-        if all(corto in n for _s, n in xs):
-            for sv, n in xs:
-                idx.setdefault(sv, {}).setdefault(n, set()).add(did)
+        g = grafias_de_cuenta([(n, b) for _s, n, b in xs])
+        if not g or (g == 'parecido' and de_otra_cuenta({n for _s, n, _b in xs}, did, duenos, usado,
+                                                         (hermanas or {}).get(did))):
+            continue
+        fl = next(iter({b for _s, _n, b in xs if b}), frozenset())
+        for sv, n, _b in xs:
+            idx.setdefault(sv, {}).setdefault(n, set()).add(did)
+            if g == 'parecido' and banderas is not None:
+                banderas[(sv, n, did)] = fl
     # 🔑 y el de la pareja que lleva la bandera de la cuenta: «belleza🇮🇨» es Provenza (`suyos_de_pareja()`)
     for did, sv, n in suyos_de_pareja(inscripciones):
         idx.setdefault(sv, {}).setdefault(n, set()).add(did)
@@ -861,6 +1049,9 @@ def _cuenta_de_uno(p, eventos, sin_apodo=False):
     k = norm(_sin_bandera(p['detalle']))
     ev = eventos.get(_num_evento(p)) or ()
     ins = sorted(((_inscritos().get(ev[1]) or {}).get(k) or set()) if len(ev) > 1 else set())
+    # 🔤 lo que entró por un tipeo de su propio nombre, sólo con su bandera (`choca_bandera()`, punto 30)
+    fl = _DATOS.get('inscritos_b') or {}
+    ins = [d for d in ins if not choca_bandera(p['detalle'], fl.get((ev[1], k, d)))] if fl and ins else ins
     if ins:
         return ins, 'inscripción'
     # 🔑 EL PODIO CON MENCIÓN (Dlx, 28/09/2026: «A · sí, como las
@@ -8090,7 +8281,8 @@ def _self_check():
                          (143, {'Tipo': nd, 'Detalle': 'kaiser🇵🇷', 'Origen': 'evento #551', 'Posible match': 'Kartier'}),
                          (144, {'Tipo': nd, 'Detalle': 'Oni 🇦🇷', 'Origen': 'evento #414', 'Posible match': 'Onix'})], ev29)
             _q = {p['detalle']: p for p in q29}
-            # ✍️ @fobosrap17 se anotó «PHOBOS» para el #610 y el índice de inscripciones la descarta: sólo R17 la ve
+            # ✍️ @fobosrap17 se anotó «PHOBOS» para el #610; el índice de inscripciones la descartaba hasta el punto 30 y acá
+            # va vacío: sólo R17 la ve
             _q['PHOBOS 🇲🇽']['_insc'] = [{'id': '73', 'usuario': 'fobosrap17', 'nombre': 'PHOBOS', 'sv': ['FFA'], 'real': None}]
             _h29 = datetime.date(2026, 11, 19)
             globals()['SOLO_STAFF_FUERA'] = True
@@ -8140,6 +8332,108 @@ def _self_check():
             _DATOS.clear()
             _DATOS.update(_g29[0])
             globals()['SOLO_STAFF_FUERA'] = _g29[1]
+        # 🔤 UN TIPEO DE SU PROPIO NOMBRE NO ES ANOTAR A OTROS (la auditoría de los lectores, punto 30, 19/11/2026).
+        # @fobosrap17 se anotó «PHOBOS 🇲🇽» el 11 y el 13/11 y «Phobia 🇲🇽» el 10/11, todo en FFA: el índice la daba por
+        # alguien que anota a otros y la #55 («¿quién es PHOBOS?», #610, 11/11, cuartos, 2.500) no se contestaba sola.
+        # Las inscripciones, las cuentas y las filas son las de verdad (`datos/anuncios.json`, `inscritos_hist.json`)
+        print('\n  un tipeo de su propio nombre (PHOBOS y Phobia, #610) y sus dos resguardos')
+        _g30 = (dict(_DATOS), list(_LLAVES_T1), list(_AKAS))
+        try:
+            ok(misma_grafia('phobos', 'phobia') and misma_grafia('tenor', 'tnor') and misma_grafia('mato', 'matito')
+               and misma_grafia('k1ngt0', 'kingto') and misma_grafia('prr', 'prrr'),
+               'una grafía: 2 letras con 5 o más (phobos/phobia, k1ngt0/kingto), 0,8 o más (tenor/tnor, mato/matito), '
+               'o uno dentro del otro')
+            ok(not misma_grafia('campoy', 'canoiy') and not misma_grafia('player', 'steven')
+               and not misma_grafia('ola', 'olx') and not misma_grafia('', 'ola'),
+               'no: «campoy» y «canoiy» (3 letras, 0,67), Player y Steven, ni dos cortos a una letra (0,67)')
+            _mx, _ar = frozenset(['🇲🇽']), frozenset(['🇦🇷'])
+            ok(grafias_de_cuenta([('phobos', _mx), ('phobos', _mx), ('phobia', _mx)]) == 'parecido'
+               and grafias_de_cuenta([('prr', frozenset()), ('prrr', frozenset(['🇦🇴']))]) == 'siempre'
+               and grafias_de_cuenta([('player', frozenset()), ('steven', frozenset())]) == ''
+               and grafias_de_cuenta([('tenor', frozenset(['🇻🇪'])), ('tenor', frozenset()), ('tnor', frozenset(['🇻🇪']))])
+               == 'parecido',
+               'la cuenta de PHOBOS es una grafía nueva; «prr» y «prrr» la de siempre; Player y Steven anotan a otros; una '
+               'inscripción sin bandera no choca («tenor» sin bandera)')
+            ok(grafias_de_cuenta([('phobos', _mx), ('phobia', _ar)]) == ''
+               and grafias_de_cuenta([('prr', _mx), ('prrr', _ar)]) == 'siempre',
+               'con dos banderas distintas la nueva no vale; la de siempre no miraba la bandera y sigue igual')
+            _i30 = [{'servidor': 'FFA', 'texto': 'PHOBOS 🇲🇽', 'discord_id': '721593404726968451', 'msg_id': '1570943676228571247'},
+                    {'servidor': 'FFA', 'texto': 'PHOBOS 🇲🇽', 'discord_id': '721593404726968451', 'msg_id': '1570284723643748375'},
+                    {'servidor': 'FFA', 'texto': 'Phobia 🇲🇽', 'discord_id': '721593404726968451', 'msg_id': '1569585440284090439'},
+                    {'servidor': 'URBF', 'texto': 'Campoy🇪🇸', 'discord_id': '1533174828855722102', 'msg_id': '1571453885472571513'},
+                    {'servidor': 'CEU', 'texto': 'canoiy🇪🇸', 'discord_id': '1533174828855722102', 'msg_id': '1571994005783322795'},
+                    {'servidor': 'ACAD', 'texto': 'Infected🇨🇴', 'discord_id': '1451400270264274944', 'msg_id': '1569849199581732865'},
+                    {'servidor': 'FFA', 'texto': 'Infected', 'discord_id': '1451400270264274944', 'msg_id': '1567330082479935562'},
+                    {'servidor': 'DDS', 'texto': 'Incfected🇨🇴', 'discord_id': '1451400270264274944', 'msg_id': '1567355656028037281'},
+                    {'servidor': 'DDS', 'texto': 'Mato 🇧🇴', 'discord_id': '1555731451180482560'},
+                    {'servidor': 'FDS', 'texto': 'Matito 🇧🇴', 'discord_id': '1555731451180482560'}]
+            _pad30 = [{'raw': 'Infecte', 'discord_id': '1174409397397631030'},
+                      {'raw': 'DARK ANGEL', 'full': 'DARK ANGEL 🇨🇴', 'discord_id': '1451400270264274944'},
+                      {'raw': 'MAT MC', 'discord_id': '1555731451180482560'}, {'raw': 'Sin cuenta'}]
+            _du30 = duenos_de(_pad30, {'Infected': 'Infecte', 'Infectado': 'Infected'})
+            ok(_du30.get('infected') == {'1174409397397631030'} and _du30.get('infectado') == {'1174409397397631030'}
+               and _du30.get('darkangel') == {'1451400270264274944'} and 'sincuenta' not in _du30,
+               '«Infected» es de la cuenta de Infecte por AKAs (y un alias de alias también); una fila sin cuenta no es de '
+               'nadie  %s' % _du30)
+            _b30 = {}
+            _x30 = indice_inscritos(_i30, duenos=_du30, banderas=_b30)
+            ok(_x30.get('FFA', {}).get('phobos') == {'721593404726968451'} and _x30['FFA'].get('phobia') == {'721593404726968451'}
+               and _b30.get(('FFA', 'phobos', '721593404726968451')) == _mx,
+               'PHOBOS y Phobia entran con la cuenta de @fobosrap17, y con su bandera  %s' % _x30.get('FFA'))
+            ok('infected' not in _x30.get('ACAD', {}) and 'incfected' not in _x30.get('DDS', {})
+               and 'campoy' not in _x30.get('URBF', {}),
+               'la cuenta de DARK ANGEL no: «Infected» es de Infecte, otra fila con otra cuenta (ni su «Incfected»); '
+               'Campoy y canoiy tampoco')
+            _x30b = indice_inscritos(_i30)
+            ok(_x30b.get('ACAD', {}).get('infected') == {'1451400270264274944'}
+               and _x30b.get('DDS', {}).get('mato') == {'1555731451180482560'},
+               'sin el resguardo, «infected» entraba como la cuenta de DARK ANGEL en ACAD, y «Mato» como MAT MC')
+            _u30 = usados_de([['1539782826092793866', 'FDS', '702969188121313352', 'mato', 'bo'],
+                              ['1541985192086999101', 'FDS', '702969188121313352', 'matito', 'bo']],
+                             {'x|FFA|01/10': {'menciones': {'otro': '5'}}}, {'y|SR|02/10': {'otro2': '6'}})
+            ok(_u30.get('mato') == {'702969188121313352'} and _u30.get('otro') == {'5'} and _u30.get('otro2') == {'6'},
+               'quién usó cada nombre: el historial de inscripciones, las menciones de la llave y las del podio')
+            ok('mato' not in indice_inscritos(_i30, duenos=_du30, usados=_u30).get('DDS', {}),
+               'MAT MC tampoco: OTRA cuenta se anotó «Mato» y «Matito» en FDS en la temporada (y en el #521 juegan los dos)')
+            _i30c = _i30 + [{'servidor': 'DDS', 'texto': 'Infected', 'discord_id': '1174409397397631030'}]
+            ok('incfected' not in indice_inscritos(_i30c).get('DDS', {}),
+               'y sin la Lista también: que la cuenta de Infecte se anote «Infected» alcanza para frenarla')
+            _h30 = hermanas_de([{'raw': 'Shadow', 'discord_id': '1'}], {'Shadow': ['1548906948307451906']})
+            _i30d = [{'servidor': 'LKR', 'texto': 'Shadow', 'discord_id': '1548906948307451906'},
+                     {'servidor': 'LKR', 'texto': 'Shadw', 'discord_id': '1548906948307451906'}]
+            _du30d = duenos_de([{'raw': 'Shadow', 'discord_id': '1'}], {}, {'Shadow': ['1548906948307451906']})
+            ok(_h30.get('1548906948307451906') == {'1', '1548906948307451906'}
+               and indice_inscritos(_i30d, duenos=_du30d, usados={'shadow': {'1'}}, hermanas=_h30).get('LKR', {}).get('shadw')
+               == {'1548906948307451906'},
+               'la otra cuenta de Shadow (Dlx, 10/11) escribiendo su nombre no es «otra»: sus dos cuentas son una persona')
+            ok(choca_bandera('PHOBOS 🇵🇪', _mx) and not choca_bandera('PHOBOS 🇲🇽', _mx) and not choca_bandera('PHOBOS', _mx)
+               and not choca_bandera('PHOBOS 🇵🇪', None),
+               'la bandera de la llave contra la de la cuenta: otra choca; la misma, ninguna, o sin bandera de la cuenta, no')
+            # de punta a punta: la #55 se contesta sola, y un «PHOBOS 🇵🇪» no se lo lleva
+            _LLAVES_T1[:] = [{}]
+            ev30 = {'610': ('__qcyo rapeen Pandillas__', 'FFA', '11/11')}
+            _DATOS.update({'inscritos': _x30, 'inscritos_b': _b30, 'podio': {}, 'identidad': {}, 'en': {}, 'llamada': {},
+                           'apodos': {}, 'donde': {'721593404726968451': ['FFA']}, 'servidores_de': {},
+                           'padron': [r for r in _pad30 if r.get('discord_id')]})
+            _DATOS.pop('lista_por_id', None)
+            q30 = armar([(150, {'Tipo': nd, 'Detalle': 'PHOBOS 🇲🇽', 'Origen': 'evento #610'}),
+                         (151, {'Tipo': nd, 'Detalle': 'PHOBOS 🇵🇪', 'Origen': 'evento #610'})], ev30)
+            _q = {p['detalle']: p for p in q30}
+            ok(_cuenta_de(_q['PHOBOS 🇲🇽'], ev30) == (['721593404726968451'], 'inscripción')
+               and _cuenta_de(_q['PHOBOS 🇵🇪'], ev30)[0] == [],
+               'la #55: «PHOBOS 🇲🇽» del #610 es la cuenta que se anotó así; un «PHOBOS 🇵🇪» no')
+            _SOLAS[:] = []
+            _r30 = por_discord(q30, {}, ev30, dry=True)
+            _a30 = [x for x in _SOLAS if x['p']['id'] == _q['PHOBOS 🇲🇽']['id']]
+            ok(_r30 == {_q['PHOBOS 🇲🇽']['id']} and _a30 and _a30[0]['escribio'] == {'alta': ['PHOBOS', '721593404726968451']},
+               'y se contesta sola, como cualquier inscripción: alta en la Lista con su cuenta  %s' % [x['r'] for x in _SOLAS])
+            _SOLAS[:] = []
+        finally:
+            _DATOS.clear()
+            _DATOS.update(_g30[0])
+            _LLAVES_T1[:] = _g30[1]
+            _AKAS[:] = _g30[2]
+            _SOLAS[:] = []
         # 🎭 EL DISFRAZ CON BANDERA DE BROMA (la auditoría de los lectores, punto 9, 19/11/2026): «Leopold sedar 🇸🇳» en
         # los #563 (02/11), #565 (03/11) y #593 (08/11) de FFA es Verc —su cuenta lo escribió 4 veces— y R21 no lo unía
         # porque la bandera no es la de Chile. Ver `disfraz_de()` y `disfraz_en()`
