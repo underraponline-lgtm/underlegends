@@ -344,6 +344,9 @@ _ES_VIDAS = re.compile(r',\s*batalla\s+\d+\s*$', re.I)
 _MSG_LINK = re.compile(r'discord(?:app)?\.com/channels/\d+/\d+/(\d+)')
 #: `{clave_batalla: {detalle}}` de las «Batalla sin ganador» abiertas: lo arma `barrer()` antes de mirar fila por fila
 _ABIERTAS = {}
+#: `{(sv, fecha): [(detalle, match)]}` de los «Bracket incompleto» abiertos, para `_su_propia_pregunta()`: también lo
+#: arma `barrer()`
+_BRACKETS = {}
 #: lo que se lee una vez por corrida: `cargadas` (`datos/llaves_t1.json` y sus mensajes) y `lista` (la del lector)
 _SG = {}
 
@@ -498,6 +501,37 @@ def reabrir_batallas(filas, no=frozenset(), solo=None):
     return sorted(out)
 
 
+def _su_propia_pregunta(detalle, match):
+    """El detalle de OTRO «Bracket incompleto» abierto (`_BRACKETS`) del mismo servidor y día, de una llave sin título
+    con nombre propio —«(sin titulo) 9:49 PM»— y la misma última ronda que `match`; o `''`.
+
+    🔴 LA PREGUNTA VIEJA DE DOS LLAVES QUE COMPARTÍAN LA CLAVE (auditoría de los lectores, 19/11/2026). Las tres llaves
+    incompletas de LKR del 10/11 tenían una sola fila, «(sin titulo) · LKR · 10/11», con la final SWEET P vs Rife y el
+    link de otra llave —la #7 de ✅ Decidir, que colgaba del #601—; desde ese día cada una lleva su nombre
+    (`llaves_a_entrada.choques_sin_titulo()`) y su pregunta. La vieja no se cerraba nunca: una «(sin titulo)» no se
+    cierra por el campeón, porque el nombre no dice de qué evento es, y quedaban dos preguntas por la misma final.
+    ⚠️ POR LA ÚLTIMA RONDA Y NO POR EL LINK: el de la vieja era el de la llave del #601."""
+    try:
+        import decidir as _D
+        partes = [x.strip() for x in str(detalle or '').split(' · ')]
+        if len(partes) != 3:
+            return ''
+
+        def bats(m):
+            return sorted(tuple(sorted(_D.clave_lado(x) for x in lados)) for _r, lados, _p in _D.ultima_ronda(m)[1])
+        mias = bats(match)
+        if not mias:
+            return ''
+        st = norm_simple('(sin titulo)')
+        for det, m in _BRACKETS.get((partes[1], partes[2]), ()):
+            nom = det.split(' · ')[0].strip()
+            if det != detalle and norm_simple(nom) != st and norm_simple(nom).startswith(st) and bats(m) == mias:
+                return det
+    except Exception:                                    # noqa: BLE001
+        pass
+    return ''
+
+
 def _resuelto_ya(fila, resolver):
     """Por qué esa fila ya no hace falta. `''` si todavía hace falta.
 
@@ -629,7 +663,9 @@ def _resuelto_ya(fila, resolver):
         # sin título esconde la duda, que es el peor daño para una cola.
         nombre = detalle.split(' · ')[0].strip()
         if not nombre or nombre == '(sin titulo)':
-            return ''
+            # 🔴 salvo la de una llave que desde el 19/11 tiene su propio nombre y su propia pregunta, con la misma final
+            otra = _su_propia_pregunta(detalle, fila.get('Posible match', '')) if nombre else ''
+            return ('esa llave ya tiene su propia pregunta, con la misma última ronda: «%s»' % otra) if otra else ''
         return 'el evento ya tiene campeón' if _tiene_campeon(nombre) else ''
     if tipo == 'alta':
         # 🔑 «USÓ /card Y NO ESTÁ EN LA LISTA» DEJA DE SER CIERTO cuando su
@@ -810,14 +846,20 @@ def barrer(dry=True):
     con_n = list(_filas_con_n(h))
     # 🔤 las batallas abiertas, para la que sigue abierta escrita de otra manera (ver `_resuelto_ya()`)
     _ABIERTAS.clear()
+    _BRACKETS.clear()
     try:
         import decidir as _D
         for _n, f in con_n:
             f = [str(x).strip() for x in list(f) + [''] * ANCHO]
             if f[1] == 'Batalla sin ganador' and f[5].lower() in ('', 'pendiente'):
                 _ABIERTAS.setdefault(_D.clave_batalla(f[3]), set()).add(f[3])
+            # 🏆 y los brackets abiertos, para la pregunta vieja de una llave que ya tiene la suya (`_su_propia_pregunta()`)
+            _pb = [x.strip() for x in f[3].split(' · ')]
+            if f[1] == 'Bracket incompleto' and f[5].lower() in ('', 'pendiente') and len(_pb) == 3:
+                _BRACKETS.setdefault((_pb[1], _pb[2]), []).append((f[3], f[4]))
     except Exception:                                    # noqa: BLE001
         _ABIERTAS.clear()
+        _BRACKETS.clear()
     for n, f in con_n:
         f = list(f) + [''] * ANCHO
         d = {c: str(f[j]).strip() for j, c in enumerate(COLS)}
@@ -916,6 +958,23 @@ def _self_check():
     v = _resuelto_ya({'Tipo': 'Bracket incompleto', 'Estado': '',
                       'Detalle': '(sin titulo) · FFA · 23/09'}, r)
     ok(v == '', 'un Bracket incompleto «(sin titulo)» no se cierra solo')
+    # 🔴 SALVO LA VIEJA DE UNA LLAVE QUE YA TIENE SU NOMBRE Y SU PREGUNTA (LKR, 10/11/2026): la #7 de ✅ Decidir era
+    # «(sin titulo) · LKR · 10/11» con la final SWEET P vs Rife y el link de la llave del #601. Ver `_su_propia_pregunta()`
+    _inc = ('sin campeón y sin tocar hace 12 h o más: la guía (Parte 1) lo descarta y NO se sumó nada. Si cuenta, completa '
+            'la final en la llave | final: %s · https://discord.com/channels/1558611504046153750/1/%s')
+    _f7 = {'Tipo': 'Bracket incompleto', 'Estado': 'Pendiente', 'Detalle': '(sin titulo) · LKR · 10/11',
+           'Posible match': _inc % ('SWEET P 🇪🇸 vs Rife 🇦🇷', '1569860821947777190')}
+    _BRACKETS.clear()
+    try:
+        _BRACKETS[('LKR', '10/11')] = [(_f7['Detalle'], _f7['Posible match']),
+                                       ('(sin titulo) 9:49 PM · LKR · 10/11', _inc % ('SWEET P 🇪🇸 vs Rife🇦🇷', '1569906887166529648')),
+                                       ('(sin titulo) 8:02 PM · LKR · 10/11', _inc % ('Letra 🇻🇪 vs Replik 🇦🇷', '1569880063934201927'))]
+        v7 = _resuelto_ya(_f7, r)
+        _BRACKETS[('LKR', '10/11')] = [x for x in _BRACKETS[('LKR', '10/11')] if '9:49' not in x[0]]
+        ok('«(sin titulo) 9:49 PM · LKR · 10/11»' in v7 and _resuelto_ya(_f7, r) == '',
+           'la #7 se cierra cuando la llave de su final tiene su propia pregunta (la de las 9:49 PM), y si no, sigue')
+    finally:
+        _BRACKETS.clear()
 
     # el alta, por Discord ID
     ok(_did('JOVEN E R E M I T A⚕️ = 1266639530291') == '1266639530291'

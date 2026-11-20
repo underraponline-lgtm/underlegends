@@ -511,8 +511,11 @@ def _seccion(p):
     if not ev:
         return ('grupo:' + p['grupo'][1], p['grupo'][1])
     if not num:
+        # ⚠️ CON EL SERVIDOR (19/11/2026): «(sin titulo)» del 10/10 son dos eventos, el #444 de DDF y el #602 de DDS, y la
+        # pregunta de uno se titulaba con el número del otro
         for n, L in _llaves_t1().items():
-            if norm(_limpio(L.get('nombre'))) == norm(_limpio(ev)) and L.get('fecha') == fecha:
+            if (norm(_limpio(L.get('nombre'))) == norm(_limpio(ev)) and L.get('fecha') == fecha
+                    and (not L.get('sv') or L.get('sv') == sv)):
                 num = n
                 break
     tit = '%s · %s · %s%s' % (_limpio(ev), sv, fecha, ' · #%s' % num if num else '')
@@ -3057,6 +3060,49 @@ def pedazo_de(match, sv, fecha, ll, canon):
     return None
 
 
+def borraria_otra(p, ll, canon):
+    """🔴 `(número, por qué)` del evento CARGADO que «No cuenta» en esta pregunta borraría siendo OTRA llave, o `None`.
+    Pura sobre `ll` (`datos/llaves_t1.json`) y `canon` (`_canon()`).
+
+    La decisión de un evento se guarda por «nombre · sv · fecha» (`_decision_de_evento()`), y con esa clave el lector
+    lo descarta y `procesar_entrada.sacar_descartados()` borra sus filas de las tres hojas. Dos llaves «(sin titulo)» del
+    mismo servidor y día tenían la misma: la #7 de ✅ Decidir (LKR, 10/11, «final: SWEET P vs Rife») colgaba del #601,
+    cuya final es Adriagner vs Calíz, y «No cuenta» ahí borraba el #601 entero —8 personas, 27.500 pts—; la #30 (LKR,
+    17/11, «final: Soul B vs Adriagner») hacía lo mismo con el #659 de Puppy (auditoría de los lectores, 19/11/2026).
+    Desde ese día el lector les da nombre propio (`llaves_a_entrada.choques_sin_titulo()`), pero las preguntas que ya
+    estaban siguen con la clave compartida.
+
+    Es OTRA llave si alguna batalla de la última ronda que trae la pregunta no está en el evento cargado —ni la misma
+    ronda ni la misma gente—; si no trae batallas (un «Evento dudoso»), si su link no es uno de los del evento. ⚠️ POR LAS
+    BATALLAS ANTES QUE POR EL LINK: el de la #7 era el de la llave del #601 —el lector lo tomaba por (nombre, servidor,
+    fecha), que era el mismo—, y una reposteada es el mismo evento con otro mensaje. ⚠️ Y la misma llave sí se puede
+    sacar: la que se cargó y después el organizador dejó sin campeón trae sus batallas. Los 5 vidas («Vidas cargado») no
+    pasan por acá: «No cuenta» existe justamente para sacarlos."""
+    if p.get('tipo') not in ('Bracket incompleto', 'Evento dudoso'):
+        return None
+    partes = [x.strip() for x in str(p.get('detalle') or '').split(' · ')]
+    if len(partes) != 3:
+        return None
+    n, L = _evento_llave(partes[0], partes[1], partes[2], ll)
+    if not L:
+        return None
+    segs = ultima_ronda(p.get('match'))[1]
+    if not segs:
+        mids = {str(u).rstrip('/').rsplit('/', 1)[-1] for u in L.get('links') or []}
+        cm = _msg_de_link(p.get('link'))
+        return (n, 'su llave es otro mensaje') if cm and mids and cm[1] not in mids else None
+    bats = [(ronda_canon(R.get('r')), {canon(x) for lado in (b[0] if b else []) for x in _personas(lado)})
+            for R in L.get('rondas') or [] for b in R.get('b') or []]
+    for r, lados, _p in segs:
+        gente = {canon(x) for lado in lados for x in _personas(lado)}
+        if not any(rc == r and g == gente for rc, g in bats):
+            fin = [' vs '.join(_sin_bandera(x).strip() for x in (b[0] if b else []))
+                   for R in L.get('rondas') or [] if ronda_canon(R.get('r')) == r for b in R.get('b') or []]
+            return n, 'su %s es %s; la de esta pregunta, %s' % (
+                r, ' y '.join(fin) or 'otra', ' vs '.join(_sin_bandera(x).strip() for x in lados))
+    return None
+
+
 def nadie_como_las_demas(det, bat_dec, abiertas):
     """🔑 R6: `[decisiones]` de las OTRAS batallas de esa misma ronda, si TODAS se contestaron «nadie siguió» —por el
     organizador o por Dlx— y no queda otra sin contestar; si no, `None`. Pura.
@@ -4889,6 +4935,7 @@ def aplicar(preguntas, respuestas, repetidas, dry=True):
     # 🏆 las ligas que terminaron (al Salón) y las que siguen: ver `ligas_terminadas()`
     ligas_fin, ligas_sigue = [], []
     fuera = no_rankear()
+    canon_de = {}                         # el `_canon()` de cada servidor, para `borraria_otra()`
     for p in preguntas:
         r = respuestas.get(p['id'])
         # un nombre que ya se sabe troll no se vuelve a preguntar
@@ -4915,6 +4962,17 @@ def aplicar(preguntas, respuestas, repetidas, dry=True):
             if p['tipo'] == 'Bracket incompleto':
                 sin_campeon.append(p['detalle'])
         elif que == 'evento':
+            # 🔴 «No cuenta» en la pregunta de OTRA llave con la misma clave no borra el evento cargado: ver `borraria_otra()`
+            if dato == 'no cuenta' and p['tipo'] in ('Bracket incompleto', 'Evento dudoso'):
+                _sv = (str(p.get('detalle') or '').split(' · ') + ['', ''])[1].strip()
+                if _sv not in canon_de:
+                    canon_de[_sv] = _canon(_dos_datos()[0], _sv)
+                _otra = borraria_otra(p, _llaves_t1(), canon_de[_sv])
+                if _otra:
+                    estados[p['id']] = ('⚠️ «No cuenta» acá borraría el #%s, que es otra llave del mismo día (%s). Esta '
+                                        'llave no está cargada, así que no suma nada: si sale con su propio nombre, '
+                                        'contéstala ahí' % _otra)
+                    continue
             eventos[p['detalle']] = dato
             # 🔴 UN 5 VIDAS YA ESTÁ EN EL RANKING: «no cuenta» lo saca
             # `procesar_entrada.sacar_descartados()` en la corrida siguiente
@@ -5520,6 +5578,30 @@ def _u16(texto):
     return len(texto.encode('utf-16-le')) // 2
 
 
+def link_de_franja(tit, ps):
+    """`(link, rótulo)` de la franja de una sección de ✅ Decidir: el link que va arriba, y cómo se llama en cada pregunta
+    el suyo cuando no es ése (`''` si todas llevan al mismo). Pura salvo `_llaves_t1()`.
+
+    🔴 ERA EL LINK DE LA PRIMERA PREGUNTA (auditoría de los lectores, 19/11/2026). En «(sin titulo) · LKR · 17/11 · #659»
+    la primera era «Caquiña vs Alek», de la llave del #659, y la #30 —la final Soul B vs Adriagner— es de OTRO mensaje: la
+    franja llevaba a una llave y la pregunta hablaba de otra. Dos llaves sin título del mismo día compartían la sección
+    porque compartían el nombre (`llaves_a_entrada.choques_sin_titulo()`), y una llave en dos mensajes también trae dos
+    links.
+
+    Si todas traen el mismo, ése. Si traen varios, el de la llave del evento cargado de la sección (`#N` en el título) y
+    cada pregunta de otro mensaje lleva el suyo, «de otra llave»; si ninguno es el del evento, la franja va sin link y
+    cada una lleva el suyo —ante la duda, sin link, que es mejor que el equivocado—. Sin ninguno, el del evento."""
+    lks = list(dict.fromkeys(p['link'] for p in ps if p.get('link')))
+    m = re.search(r' · #(\d+)$', str(tit or ''))
+    del_ev = (((_llaves_t1().get(m.group(1)) or {}).get('links') or [''])[-1]) if m else ''
+    if len(lks) == 1:
+        return lks[0], ''
+    if lks:
+        return (del_ev, 'de otra llave') if del_ev in lks else ('', 'su llave')
+    return next((((_llaves_t1().get(_num_evento(p)) or {}).get('links') or [''])[-1]
+                 for p in ps if _num_evento(p)), '') or del_ev, ''
+
+
 def con_links(texto):
     """`(texto, [(desde, hasta, url)])`: cada URL cambiada por una palabra
     que se toca —«perfil ↗», «ver la llave ↗»—.
@@ -5613,9 +5695,7 @@ def pintar(preguntas, estados, respuestas, hechas, dry=True):
     n = 0
     for tit, ps in secs:
         fila_sec.append((len(filas), ps[0]['grupo'][1]))
-        link = next((p['link'] for p in ps if p.get('link')), '') or next(
-            (((_llaves_t1().get(_num_evento(p)) or {}).get('links') or [''])[-1]
-             for p in ps if _num_evento(p)), '')
+        link, otras = link_de_franja(tit, ps)
         txt, runs = con_links('▸  %s%s' % (tit, ('   ·   %s' % link) if link else ''))
         if runs:
             links.append((len(filas), 0, txt, runs))
@@ -5640,7 +5720,8 @@ def pintar(preguntas, estados, respuestas, hechas, dry=True):
             # la respuesta se conserva si la pregunta sigue abierta: si se
             # borrara, parecería aplicada
             fila_preg.append((len(filas), p))
-            que, runs = con_links(p['que'])
+            que, runs = con_links(p['que'] + (('\n🔗 %s: %s' % (otras, p['link'])) if otras and p.get('link')
+                                              and p['link'] != link else ''))
             if runs:
                 links.append((len(filas), 2, que, runs))
             filas.append([str(n), p['grupo'][1], que, p.get('pistas') or p['sug'],
@@ -6749,6 +6830,74 @@ def _self_check():
         ok(pedazo_de(_mr3, 'FFA', '10/10', _l447, _cn) == ('447', 'LA REDENCION')
            and pedazo_de(_mr3, 'DDF', '10/10', _l447, _cn) is None and pedazo_de(_m22, 'FFA', '10/10', _l447, _cn) is None,
            'R12: un bracket incompleto con las mismas batallas que un evento del mismo servidor y día es un pedazo')
+        # 🔴 «No cuenta» en la pregunta de OTRA llave con la misma clave (LKR, 10/11 y 17/11/2026: la #7 colgaba del #601
+        # y la #30 del #659, dos llaves «(sin titulo)» cada día). Ver `borraria_otra()`
+        _g = 'https://discord.com/channels/1558611504046153750/'
+        _lk601, _lk659 = _g + '1560645507095728278/1569860821947777190', _g + '1558611505040064607/1572443914546450443'
+        _l601 = {'601': {'nombre': '(sin titulo)', 'sv': 'LKR', 'fecha': '10/11', 'links': [_lk601], 'rondas': [
+            {'r': 'Semifinales', 'b': [[['Adriagner', 'MaYeuTyK'], 'Adriagner'], [['Calíz', 'Miniboy'], 'Calíz']]},
+            {'r': 'Final', 'b': [[['Adriagner', 'Calíz'], 'Adriagner']]}]},
+                 '659': {'nombre': '(sin titulo)', 'sv': 'LKR', 'fecha': '17/11', 'links': [_lk659], 'rondas': [
+                     {'r': 'Final', 'b': [[['Puppy', 'MaYeuTyK'], 'Puppy']]}]}}
+        _inc = 'sin campeón y sin tocar hace 12 h o más: la guía (Parte 1) lo descarta y NO se sumó nada | '
+        _p7 = {'tipo': 'Bracket incompleto', 'detalle': '(sin titulo) · LKR · 10/11',
+               'match': _inc + 'final: SWEET P 🇪🇸 vs Rife 🇦🇷', 'link': _lk601}
+        _p30 = {'tipo': 'Bracket incompleto', 'detalle': '(sin titulo) · LKR · 17/11',
+                'match': _inc + 'final: Soul B 🇨🇱 vs Adriagner🇳🇮', 'link': _g + '1558611505040064607/1572429715107741818'}
+        _b7 = borraria_otra(_p7, _l601, _cn)
+        ok(_b7 is not None and _b7[0] == '601' and 'Adriagner vs Calíz' in _b7[1] and 'SWEET P vs Rife' in _b7[1]
+           and (borraria_otra(_p30, _l601, _cn) or ('',))[0] == '659',
+           '«No cuenta» en la #7 borraría el #601 siendo otra llave (otra final, aunque el link era el del #601), y en '
+           'la #30 el #659: no se aplica  %s' % (_b7,))
+        _dud = {'tipo': 'Evento dudoso', 'detalle': '(sin titulo) · LKR · 10/11', 'match': 'la publicó X. NO se sumó nada.'}
+        ok(borraria_otra(dict(_p7, match=_inc + 'final: ADRIAGNER vs CALIZ'), _l601, _cn) is None
+           and borraria_otra(dict(_p7, match=_inc + 'final: ADRIAGNER vs CALIZ', link=_p30['link']), _l601, _cn) is None
+           and borraria_otra(dict(_p7, detalle='(sin titulo) 9:49 PM · LKR · 10/11'), _l601, _cn) is None
+           and borraria_otra(dict(_p7, tipo='Vidas cargado'), _l601, _cn) is None
+           and borraria_otra(dict(_p7, detalle='(sin titulo) · DDF · 10/11'), _l601, _cn) is None,
+           'pero sí la misma llave (su final, también reposteada con otro mensaje), la que tiene su propio nombre, un 5 '
+           'vidas o la de otro servidor')
+        ok(borraria_otra(dict(_dud, link=_p30['link']), _l601, _cn) == ('601', 'su llave es otro mensaje')
+           and borraria_otra(dict(_dud, link=_lk601), _l601, _cn) is None,
+           'y el «Evento dudoso», que no trae batallas, por el link: de otro mensaje no se aplica, del suyo sí')
+        _viejas_ll = list(_LLAVES_T1)
+        _LLAVES_T1[:] = [_l601]
+        try:
+            # y de verdad, por `aplicar()`: la #7 queda con el motivo y sin decisión; la misma pregunta de la llave del #601
+            # (su final), sí se cierra
+            _q7, _q7b = armar([
+                (7, {'Tipo': 'Bracket incompleto', 'Origen': 'llaves de Discord', 'Detalle': '(sin titulo) · LKR · 10/11',
+                     'Posible match': _p7['match'] + ' · ' + _lk601, 'Estado': 'Pendiente'}),
+                (8, {'Tipo': 'Bracket incompleto', 'Origen': 'llaves de Discord', 'Detalle': '(sin titulo) · LKR · 17/11',
+                     'Posible match': _inc + 'final: Puppy vs MaYeuTyK · ' + _lk659, 'Estado': 'Pendiente'})])
+            _e7 = aplicar([_q7, _q7b], {_q7['id']: ('No cuenta', ''), _q7b['id']: ('No cuenta', '')}, [], dry=True)
+            ok(str(_e7.get(_q7['id']) or '').startswith('⚠️ «No cuenta» acá borraría el #601') and _q7b['id'] not in _e7,
+               '«No cuenta» en la #7 no se aplica (queda escrito por qué) y en la del propio #659, sí  %s'
+               % str(_e7.get(_q7['id']))[:90])
+            # 🔗 la franja: con dos llaves en la sección, la del evento cargado arriba y la otra en su pregunta (la #30)
+            _s30 = armar([
+                (29, {'Tipo': 'Batalla sin ganador', 'Origen': 'llaves de Discord',
+                      'Detalle': '(sin titulo) · LKR · 17/11 · cuartos · Caquiña🇵🇪 🆚 Alek🇪🇸',
+                      'Posible match': 'no aparece nadie después · ' + _lk659, 'Estado': 'Pendiente'}),
+                (30, {'Tipo': 'Bracket incompleto', 'Origen': 'llaves de Discord', 'Detalle': '(sin titulo) · LKR · 17/11',
+                      'Posible match': _p30['match'] + ' · ' + _p30['link'], 'Estado': 'Pendiente'})])
+            pintar(_s30, {}, {}, [], dry=True)
+            _fr = [(f, [u for _a, _b, u in rs]) for f, c, t, rs in pintar.links if c == 0]
+            _pr = [(f, [u for _a, _b, u in rs]) for f, c, t, rs in pintar.links if c == 2]
+            ok(link_de_franja('(sin titulo) · LKR · 17/11 · #659', _s30) == (_lk659, 'de otra llave')
+               and [u for _f, u in _fr] == [[_lk659]] and [u for _f, u in _pr] == [[_p30['link']]]
+               and any('de otra llave: ver la llave ↗' in str(f[2]) for f in pintar.filas),
+               'la franja del #659 lleva a su llave, no a la de la primera pregunta, y la #30 lleva a la suya')
+            ok(link_de_franja('(sin titulo) · LKR · 17/11', _s30) == ('', 'su llave')
+               and link_de_franja('X', [q for q in _s30 if q['tipo'] == 'Batalla sin ganador']) == (_lk659, ''),
+               'si ninguna es la del evento, la franja va sin link y cada una con el suyo; con una sola, la de siempre')
+            # y el número de la sección, del evento de SU servidor: «(sin titulo)» del 10/10 es el #444 de DDF y el #602 de DDS
+            _LLAVES_T1[:] = [{'444': {'nombre': '(sin titulo)', 'sv': 'DDF', 'fecha': '10/10'},
+                              '602': {'nombre': '(sin titulo)', 'sv': 'DDS', 'fecha': '10/10'}}]
+            ok(_seccion({'tipo': 'Bracket incompleto', 'detalle': '(sin titulo) · DDS · 10/10', 'grupo': (1, 'x')})[1]
+               == '(sin titulo) · DDS · 10/10 · #602', 'la sección lleva el número del evento de su servidor (#602, no #444)')
+        finally:
+            _LLAVES_T1[:] = _viejas_ll
         # R6 · «nadie siguió» como contestaron todas las demás (DEM UZBEKISTAN FECHA 2)
         _bd = {'demuzbekistanfecha2|FFA|13/10|octavos|chop|marto|sinlimites': {'ganador': NADIE, 'por': 'el organizador'},
                'demuzbekistanfecha2|FFA|13/10|octavos|bna|vandu|yor': {'ganador': NADIE, 'por': 'el organizador'}}
