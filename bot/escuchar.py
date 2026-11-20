@@ -2213,6 +2213,52 @@ def canonizador(conocidos):
             r = re.sub(r'\s*&\s*', ' + ', r)
         canon[n] = r
         return r
+
+    def _integrantes(n, del_evento=()):
+        """👥 El lado-equipo `n` con cada integrante que nadie conoce llevado a su inscripción. `n` si no cambia nada.
+
+        Auditoría del 19/11/2026, punto 20. PANDILLAS DE RAP VOL.1 (#629, ACAD, 13/11): en cuartos va solo «Park ji
+        sunk🇰🇷» y la regla 3 de `_c()` lo lleva a «Park-Ji Sung🇰🇷» —la inscripción que la cuenta de Oasis escribió 13
+        minutos antes—; en la semi va «Park ji sunk🇰🇷 + Chuwin🇪🇸», y como equipo no se parece a ninguna inscripción
+        (la única pareja con Park-Ji Sung es con Sebita), así que quedaba como estaba. El motor lo partía y «Park ji
+        sunk» cobraba la semifinal, 2.625, como alguien que no existe, y Oasis 2.500 en vez de 5.125.
+
+        Cada integrante va con la regla 3 del mismo nombre solo —parecido a 0.85 con la inscripción de UNA persona
+        (`_de()` mira la forma: nunca la de una pareja), nunca sobre un par distinto—, pero más estricta en dos cosas:
+          · SÓLO CONTRA LAS INSCRIPCIONES DE ESTE EVENTO (`del_evento`, los nombres normalizados que se anotaron para
+            él: `llaves_a_entrada.inscritos_del_evento()`). Medido sobre los «Nombre desconocido» pendientes del
+            19/11: contra las de todo el servidor, «Habraham 🇭🇳» de la 2v2 1 (#621, FDS, 25/09) pasaba a «Abraham»,
+            una inscripción sin bandera de otro día, y sin la bandera el motor se lo habría dado al Abraham 🇻🇪 de la
+            Lista;
+          · y si la llave escribe una bandera y la inscripción trae otra, no.
+        Y SÓLO el que nadie conoce: el que ya es alguien de la Lista, o tiene una inscripción con ese nombre exacto, se
+        queda como lo escribió la llave —cambiarle la grafía no cambia quién es, y sí la bandera escrita—. Los
+        separadores, también como los escribió la llave. Con la historia `A(B+C)` o una mención adentro no se parte.
+
+        ⚠️ NO VA ANTES DE LA PROGRESIÓN, A PROPÓSITO: lo llama `llaves_a_entrada.filas_de()` sobre las filas ya
+        resueltas. Medido en la #629: canonizado antes, «Park-Ji Sung + Chuwin» quedaba ENTERO adentro del equipo de la
+        final y la regla del equipo que llega con uno más le daba la semi, cuando #veredictos dice que la ganaron
+        Leyenda + monet (1–0). Con la grafía de la llave la progresión no ve a nadie y decide el veredicto, como
+        siempre; la canonización cambia sólo cómo se llama quien cobra.
+        """
+        if not del_evento or not _equipo(n) or HISTORIA.search(n) or MENCION.search(n):
+            return n
+        del_ev = [k for k in mapa if k in set(del_evento)]
+        partes = re.split(r'(\s*[+&]\s*)', n)
+        for i in range(0, len(partes), 2):
+            m = partes[i]
+            nm = norm(m)
+            if not nm or nm in personas or nm in mapa:
+                continue
+            cerca = difflib.get_close_matches(nm, del_ev, n=1, cutoff=0.85)
+            if cerca and frozenset((nm, cerca[0])) not in distintos:
+                c = _de(cerca[0], m)
+                bs, bc = set(_banderas(m)), set(_banderas(c or ''))
+                if c and not _equipo(c) and not (bs and bc and not bs <= bc):
+                    # el espacio de alrededor es del separador, y se queda
+                    partes[i] = m[:len(m) - len(m.lstrip())] + c.strip() + m[len(m.rstrip()):]
+        return ''.join(partes)
+    _c.integrantes = _integrantes
     return _c
 
 
@@ -5605,6 +5651,19 @@ def _self_check():
                      '# CUARTOS\n[SNOW🇨🇴] 🆚 [MATICERNA🇦🇷]')
     _manija = ('# OCTAVOS\n[Blitz 🇵🇪] 🆚 [Number 🇺🇾]\n[Number 🇻🇪] 🆚 [Xclusivo 🇻🇪]\n'
                '# CUARTOS\n[Number 🇺🇾] 🆚 [Makma 🇻🇪]')
+    # 👥 la llave de PANDILLAS DE RAP VOL.1 (#629, ACAD, 13/11/2026), entera, con las inscripciones de su evento
+    _pandillas = ('# 💎 | PANDILLAS DE  RAP VOL.1| 💎\n▬▬▬▬▬▬▬▬▬▬\n🪬 [CUARTOS] 🪬 \n'
+                  '⌞Damian🇵🇪⌝VS⌞Monet🇨🇳⌝VS ⌞Leyenda X5🇦🇷⌝VS  [Caliz🇲🇽  ]\n'
+                  '⌞Chuwin🇪🇸⌝VS⌞Yinn⌝VS ⌞Molusco🇦🇷⌝VS [Park ji sunk🇰🇷 ]\n'
+                  '⌞Jupiter🇲🇽⌝VS⌞Zanti🇦🇷⌝VS ⌞Maximiliano calvo🇲🇽⌝VS [Keider🇧🇷 ]\n'
+                  '⌞Miniboy🇫🇷⌝VS⌞Marcos🇪🇸⌝VS ⌞MaYeutyK 🇺🇾⌝VS [Trueno🇺🇾 ] vs  molusco vs damian vs yinn\n'
+                  '▬▬▬▬▬▬▬▬▬▬\n🌃 [SEMIFINAL] 🌃\n⌞Leyenda + monet⌝VS⌞Park ji sunk🇰🇷  + Chuwin🇪🇸⌝\n'
+                  '⌞Zanti🇦🇷 + keider🇧🇷⌝VS ⌞MAYEUTYK + MINIBOY⌝\n▬▬▬▬▬▬▬▬▬▬\n🏯 [ GRAN - FINAL] 🏯\n'
+                  '⌞leyenda + Chuwin + park ji sung⌝VS ⌞MAYEUTYK + MINIBOY + ZANTI⌝\n▬▬▬▬▬▬▬▬▬▬\n'
+                  '⌞🉐⌝P O D I O⌞🉐⌝\nCAMPEÓN [🥇 MAYEUTYK + MINIBOY + ZANTI  \n'
+                  'SEGUNDO LUGAR   leyenda + Chuwin + park ji sung \n')
+    _ins629 = ['Park-Ji Sung🇰🇷', 'Park-Ji Sung🇰🇷 + Sebita🇱🇷', 'Chuwin 🇪🇸', 'Monet 🇨🇳', 'Leyenda.X5 🇦🇷']
+    _c629 = canonizador(_ins629)
     equipo = resolver('# OCTAVOS\n[ELPIBE 🇦🇷 + LOLO 🇦🇷] 🆚 [PARIA 🇦🇷 + JAWA 🇺🇾]\n'
                       '[EZE 🇦🇷 + ZIGNOS 🇩🇴] 🆚 [MARTO 🇦🇷 + GUS 🇺🇾]\n'
                       '# CUARTOS\n[EZE 🇦🇷 + ZIGNOS 🇩🇴] 🆚 [PARIA SIN REMEDIO 🇦🇷 + JAWA 🇺🇾]')
@@ -5696,6 +5755,22 @@ def _self_check():
          and canonizador(['Kravitz 🇨🇷', '<@1555067257376346122>🇪🇸+KRAVITZ🇨🇷'])('Kravitz 🇨🇺') == 'Kravitz 🇨🇷'),
         ('… y la forma se mira antes de elegir: el lado-equipo toma la inscripción-equipo aunque haya una más vieja suelta',
          canonizador(['27 🇺🇸 + Piyi 🇲🇽', '27 piyi'])('27 🇺🇸 + PIYI 🇲🇽') == '27 🇺🇸 + Piyi 🇲🇽'),
+        # 👥 19/11/2026 (auditoría, punto 20): el integrante que nadie conoce, contra las inscripciones de SU evento
+        ('PANDILLAS DE RAP VOL.1 (#629, ACAD, 13/11): «Park ji sunk🇰🇷 + Chuwin🇪🇸» de la semi pasa a «Park-Ji Sung🇰🇷» '
+         'integrante por integrante —la inscripción de una persona, no la pareja con Sebita— y Chuwin queda como está',
+         _c629.integrantes('Park ji sunk🇰🇷  + Chuwin🇪🇸', {'parkjisung', 'chuwin'}) == 'Park-Ji Sung🇰🇷  + Chuwin🇪🇸'
+         and canonizador(['Park-Ji Sung🇰🇷 + Sebita🇱🇷']).integrantes('Park ji sunk🇰🇷 + Chuwin🇪🇸', {'parkjisungsebita'})
+         == 'Park ji sunk🇰🇷 + Chuwin🇪🇸'),
+        ('… sólo con una inscripción de ESE evento y con su bandera: «Habraham 🇭🇳» (#621, FDS) no pasa a un «Abraham» '
+         'de otro día ni a uno 🇻🇪',
+         _c629.integrantes('Park ji sunk🇰🇷  + Chuwin🇪🇸', {'chuwin'}) == 'Park ji sunk🇰🇷  + Chuwin🇪🇸'
+         and canonizador(['Abraham']).integrantes('Habraham 🇭🇳 + raizer 🇵🇪', ()) == 'Habraham 🇭🇳 + raizer 🇵🇪'
+         and canonizador(['Abraham 🇻🇪']).integrantes('Habraham 🇭🇳 + raizer 🇵🇪', {'abraham'})
+         == 'Habraham 🇭🇳 + raizer 🇵🇪'),
+        ('… y DESPUÉS de la progresión: canonizado antes, «Park-Ji Sung + Chuwin» quedaba entero en el equipo de la final '
+         'y se llevaba la semi que #veredictos le da a Leyenda + monet (1–0); así la semi queda para el veredicto',
+         _c629('Park ji sunk🇰🇷  + Chuwin🇪🇸') == 'Park ji sunk🇰🇷  + Chuwin🇪🇸'
+         and [b[2] for b in resolver(_pandillas, conocidos=_ins629) if b[0] == 'SEMIFINALES'][:1] == [None]),
         # 👥 19/11/2026 (auditoría, punto 15): la MANIJA recortada, con la única inscripción de CH
         ('MANIJA Y NUEVA ERA VOL.1 (#569, CH, 29/09): con `separar`, «Number 🇺🇾» y «Number 🇻🇪» quedan como los escribió '
          'la llave y pasa sólo el de la bandera de cuartos; sin `separar`, los dos eran «Number 🇻🇪» y pasaba el otro',
