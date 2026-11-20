@@ -89,10 +89,12 @@ class Datos:
         return sorted({str(f[0]) for f in self.res if norm(f[4]) == k}, key=lambda x: int(x) if x.isdigit() else 0)
 
     def juntos(self, a, b):
-        ev = {}
-        for f in self.res:
-            ev.setdefault(str(f[0]), set()).add(norm(f[4]))
-        return sorted((n for n, s in ev.items() if norm(a) in s and norm(b) in s), key=lambda x: int(x) if x.isdigit() else 0)
+        """⚔️ `[(dónde, cómo)]` de `decidir._jugaron_juntos()`: el lado y la batalla de las llaves guardadas, las ligas y la
+        misma llave de `Resultados`. 🔴 Hasta el 20/11/2026 era una copia del de antes, que miraba sólo `Resultados`, y
+        con el alias Pipas → CrisZJ decía «nunca jugaron la misma llave» de dos que se enfrentaron en FMS Perú y fueron
+        pareja en el #602 (revisión del punto 19). Un solo lugar: el docstring dice que esto es lo mismo que las pistas."""
+        import decidir as DEC
+        return DEC._jugaron_juntos(a, b)
 
 
 def _sesion():
@@ -177,9 +179,10 @@ def nombre(nom, D, evento=''):
                                                                       xs[-1].get('servidor'), xs[0].get('quien')))
         dueno = cuenta(did, D, s, guilds, sv)
         if dueno:
+            import decidir as DEC
             jj = D.juntos(dueno, nom)
-            print('      ⚔️ %s y «%s» %s' % (dueno, nom, ('jugaron la misma llave: #%s → son dos personas' % ', #'.join(jj)) if jj
-                                                  else 'nunca jugaron la misma llave'))
+            print('      ⚔️ %s y «%s» %s' % (dueno, nom, ('%s → son dos personas' % DEC.juntos_contra_dicho(jj)) if jj
+                                                  else 'nunca jugaron la misma llave ni se enfrentaron en una liga'))
     print('4·  cuentas de Discord que se llaman así:')
     if s and guilds:
         vistos = set()

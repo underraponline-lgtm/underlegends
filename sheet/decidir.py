@@ -1581,7 +1581,9 @@ def _alias_norm(akas=None):
     if not c or c[0] is not akas:
         c = (akas, {norm(_sin_bandera(a)): norm(_sin_bandera(b)) for a, b in ((akas or {}).get('alias') or {}).items()})
         _DATOS['al_norm'] = c
-    return dict(c[1], **_ALIAS_EXTRA)
+    # ⚠️ sin copiarlo cuando R2 no unió nada en esta corrida (revisión del punto 19, 20/11/2026): lo pide `_pistas()` para
+    # cada sugerencia de cada «¿quién es?», y la copia de 1.000 alias cada vez era lo que más pesaba. Nadie lo modifica
+    return c[1] if not _ALIAS_EXTRA else dict(c[1], **_ALIAS_EXTRA)
 
 
 def juntos_en_llaves(real, k, llaves, alias=None):
@@ -1698,7 +1700,7 @@ def juntos_dicho(como, real, mismo, ronda, por_eso=True, aunque='aunque la cuent
     return ''
 
 
-def juntos_en_ligas(real, k, ligas, alias=None, ps_de=None):
+def juntos_en_ligas(real, k, ligas, alias=None, ps_de=None, por_alias=True):
     """⚔️ `[(liga, 'DD/MM', id del mensaje, 'contra' | 'lado')]`: las batallas de LIGA (`datos/ligas.json`) donde `real`
     (su nombre en la Lista) y el nombre `k` se enfrentaron —o van en el mismo lado, si la liga es de parejas—. Pura sobre
     `ligas`, `alias` (`_alias_norm()`) y `ps_de(sv)` (`_por_servidor()`: el nombre que EN ESE servidor es otra persona).
@@ -1712,7 +1714,11 @@ def juntos_en_ligas(real, k, ligas, alias=None, ps_de=None):
     tabla de esa liga: primero el alias de ESE servidor, después los AKAs. El lado de `k` vale si es `k` tal cual, o si
     da la misma persona que `k` (cuando `k` todavía no es `real`).
     ⚠️ SI `k` YA ES ALIAS DE `real`, UNA BATALLA DE LOS DOS ES DE ALGUIEN CONTRA SÍ MISMO: eso es justamente la prueba
-    («CRIZJ vs PIPAS» con el alias puesto), y por eso un lado tiene que ser `k` escrito así."""
+    («CRIZJ vs PIPAS» con el alias puesto), y por eso un lado tiene que ser `k` escrito así.
+    ⚠️ `por_alias=False`: el lado de `real` cuenta sólo si es `real` escrito así o el alias de ESE servidor, no por los
+    AKAs (revisión del punto 19, 20/11/2026). Es para DESCARTAR una sugerencia (`_pistas()`): justo cuando una batalla
+    de liga da alguien contra sí mismo hay un AKA equivocado, y con «Pipas» → CrisZJ una pregunta abierta por «CRIZJ»
+    descartaba a CrisZJ —la respuesta correcta— porque «CRIZJ vs PIPAS». Para la pista de la cuenta sí sirven."""
     al = alias or {}
     ps_de = ps_de or (lambda sv: {})
 
@@ -1723,6 +1729,10 @@ def juntos_en_ligas(real, k, ligas, alias=None, ps_de=None):
             vistos.add(x)
             x = al[x]
         return x
+
+    def per_r(x, ps):
+        """Lo de `real`: con AKAs, o sólo como lo escribe la liga (`por_alias=False`)."""
+        return per(x, ps) if por_alias else (norm(_sin_bandera(ps[x])) if x in ps else x)
     kn = norm(_sin_bandera(k))
     kr = per(norm(_sin_bandera(real)), {})
     if not kn or not kr:
@@ -1744,9 +1754,9 @@ def juntos_en_ligas(real, k, ligas, alias=None, ps_de=None):
                 ks = [j for j, n in enumerate(lados[i]) if n == kn or (kk != kr and per(n, ps) == kk)]
                 if not ks:
                     continue
-                if any(per(n, ps) == kr for n in lados[1 - i]):
+                if any(per_r(n, ps) == kr for n in lados[1 - i]):
                     como = 'contra'
-                elif any(per(n, ps) == kr for j, n in enumerate(lados[i]) if j not in ks):
+                elif any(per_r(n, ps) == kr for j, n in enumerate(lados[i]) if j not in ks):
                     como = como or 'lado'
             if como and str(b[0]) not in vistos:
                 vistos.add(str(b[0]))
@@ -2913,6 +2923,50 @@ def ligas_terminadas(dry=True, preguntas=()):
         print('      🏆 pregunta: ¿terminó %s? (sin batallas desde el %s; 1º %s)' % (L.get('n'), ult, tops[0] if tops else '—'))
         filas.append(('Liga terminada', 'liga ' + (L.get('n') or L['id']), det,
                       ' · '.join(tops + ([L['link']] if L.get('link') else []))))
+    if filas and not dry:
+        import pendientes as PE
+        PE.anotar_varios(filas)
+    return filas
+
+
+#: 🪞 la pregunta de una batalla de liga de alguien contra sí mismo (`ligas_contra_si()`): el id de la batalla, la liga,
+#: el día y los dos nombres como los escribió la liga. ⚠️ SIN LA PERSONA: el detalle es la clave de la fila en
+#: `Pendientes`, y si el AKA cambia la pregunta sería otra para la misma batalla. La persona va en «Posible match»
+_CONTRA_SI_RE = re.compile(r'^CONTRA SÍ: batalla (\d+) · (.+?) · (\S*) · «(.+?)» vs «(.+?)»$')
+CONTRA_SI_ORIGEN = 'el ciclo · una batalla de liga contra sí mismo'
+
+
+def contra_si_filas(contra, ligas, ya=()):
+    """🪞 Las filas para `Pendientes` de las batallas de liga que `bot/ligas.contra_si()` dejó afuera en esta corrida.
+    Pura sobre `contra` (`ligas.CONTRA_SI`: `{id: (persona, a, b, instante)}`), `ligas` (`datos/ligas.json`, para el
+    nombre de la liga) y `ya` (los detalles que ya están).
+
+    🔴 EL AVISO QUEDABA SÓLO EN EL LOG (revisión del punto 19, 20/11/2026). Antes el error se veía —CrisZJ contra CrisZJ
+    en la tabla de FMS Perú—; desde que `contra_si()` saca esa batalla, si un AKA equivocado arma otra, se saca de la
+    tabla, de los duelos y de Actividad EN SILENCIO, y el ganador pierde sus 3 puntos sin que nadie pregunte. Una por
+    batalla, para siempre: `pendientes.anotar_varios()` no vuelve a escribir un detalle que ya está en la hoja."""
+    de = {str(b[0]): (x.get('n') or lid) for lid, x in (ligas or {}).items() for b in x.get('batallas') or () if b}
+    out = []
+    for _id, (quien, a, b, t) in sorted((contra or {}).items(), key=lambda kv: str(kv[1][3] or '')):
+        t = str(t or '')
+        det = 'CONTRA SÍ: batalla %s · %s · %s · «%s» vs «%s»' % (_id, de.get(str(_id), 'una liga'),
+                                                              '%s/%s' % (t[8:10], t[5:7]) if t else '', a, b)
+        if det in set(ya or ()):
+            continue
+        out.append(('Alias posible', CONTRA_SI_ORIGEN, det, 'los dos son %s' % quien))
+    return out
+
+
+def ligas_contra_si(dry=True, preguntas=()):
+    """🪞 `contra_si_filas()` con lo de esta corrida, a `Pendientes`. Va después de `ligas_terminadas()`, que arma las
+    tablas (`ligas.para_web()`) y con eso llena `ligas.CONTRA_SI`."""
+    if os.path.join(BASE, 'bot') not in sys.path:
+        sys.path.append(os.path.join(BASE, 'bot'))
+    import ligas as LG
+    filas = contra_si_filas(LG.CONTRA_SI, (LG.leer() or {}).get('ligas') or {},
+                            [p.get('detalle') for p in preguntas or () if p.get('tipo') == 'Alias posible'])
+    for _t, _o, det, m in filas:
+        print('      🪞 pregunta: %s (%s)' % (det, m))
     if filas and not dry:
         import pendientes as PE
         PE.anotar_varios(filas)
@@ -5347,7 +5401,7 @@ def _otros_de_cuenta(did, k, tope=5):
     return len(vistos), list(vistos.values())[:tope]
 
 
-def _jugaron_juntos(real, k, resultados=True):
+def _jugaron_juntos(real, k, resultados=True, por_alias=True):
     """⚔️ `[(dónde, cómo)]`: dónde «real» (su nombre en la Lista) y el nombre `k` jugaron JUNTOS o EN CONTRA. Si hay
     algo, ahí son dos personas: nadie pelea contra sí mismo ni hace pareja consigo mismo. `cómo`:
 
@@ -5379,7 +5433,8 @@ def _jugaron_juntos(real, k, resultados=True):
             out.append(('#%s' % n, como))
             ya.add(str(n))
     try:
-        lg = juntos_en_ligas(real, k, (_datos('ligas') or {}).get('ligas') or {}, _alias_norm(), _por_servidor)
+        lg = juntos_en_ligas(real, k, (_datos('ligas') or {}).get('ligas') or {}, _alias_norm(), _por_servidor,
+                             por_alias=por_alias)
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ no pude mirar las ligas de «%s» (%s)' % (real, str(e)[:60]))
         lg = []
@@ -5497,7 +5552,7 @@ def _pistas(p):
         for x in _sugerencias(p['match']):
             try:
                 # ⚠️ el lado con un nombre de más no prueba que sean dos (revisión del punto 18): no descarta
-                jx = [y for y in _jugaron_juntos(x, k, resultados=False) if y[1] != 'lado_de_mas']
+                jx = [y for y in _jugaron_juntos(x, k, resultados=False, por_alias=False) if y[1] != 'lado_de_mas']
             except Exception:                            # noqa: BLE001
                 jx = []
             if jx:
@@ -5738,6 +5793,14 @@ def _conflicto_en_palabras(det):
                 'parecen y nunca jugaron el mismo evento. Si es la misma persona, los puntos de «%s» pasan a %s y esa '
                 'cuenta abre sus cartas.\nLa de «%s»: https://discord.com/users/%s\nLa de %s: https://discord.com/users/%s'
                 % (a, b, a, b, a, da, b, db))
+    # 🪞 la batalla de liga de alguien contra sí mismo (`ligas_contra_si()`)
+    m = _CONTRA_SI_RE.match(det)
+    if m:
+        _id, liga, dia, a, b = m.groups()
+        return ('En %s%s, «%s» le peleó a «%s», y hoy los dos nombres son la misma persona: alguien contra sí mismo. Esa '
+                'batalla no suma en la tabla, ni en los duelos ni en Actividad. ¿Cuál de los dos AKAs sobra? Si uno es otra '
+                'persona, sácalo o márcalo en AKAs (o di si vale sólo en un evento), y la batalla vuelve a sumar en la '
+                'corrida siguiente. (Batalla %s.)' % (liga, ' el %s' % dia if dia else '', a, b, _id))
     m = _DOS_RE.match(det)
     if m:
         a, b, did = m.groups()
@@ -5897,6 +5960,9 @@ def _pregunta(p):
         # tiene—, pero queda escrito cuál fue.
         # 🪪 la de `se_anota_como_otra()` dice qué hace el «sí»: juntar las dos filas (`JUNTAR_FILAS`, como el conflicto
         # de /card con dos filas)
+        # 🪞 la de alguien contra sí mismo (`ligas_contra_si()`): lo arregla Dlx en AKAs, y esto sólo la cierra
+        if _CONTRA_SI_RE.match(det):
+            return (_conflicto_en_palabras(det), match or '—', ['Ya lo revisé', 'Dejar para después'])
         juntar = bool(_SE_ANOTA_RE.search(det) and _DOS_C_RE.match(det))
         try:
             cq = cuenta_que_queda(det) if juntar else None
@@ -8081,6 +8147,11 @@ def correr(dry=True):
         ligas_terminadas(dry=dry, preguntas=preguntas)
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ no pude revisar las ligas que pararon (%s)' % str(e)[:80])
+    # 🪞 Y LA BATALLA DE LIGA DE ALGUIEN CONTRA SÍ MISMO, que la tabla deja afuera: ver `ligas_contra_si()`. Sólo pregunta
+    try:
+        ligas_contra_si(dry=dry, preguntas=preguntas)
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ no pude revisar las batallas de liga contra sí mismo (%s)' % str(e)[:80])
     # 🧹 Y LO QUE TIENE RESPUESTA SEGURA SIN PREGUNTAR: ver `cierres_solos()`. Sin lo que ya contestó R2 en esta corrida
     ya_solas = {x['p']['id'] for x in _SOLAS}
     try:
@@ -9436,6 +9507,33 @@ def _self_check():
             _DATOS['res_filas'] = [[602, '10/10', 'DDS', '16+', 'CrisZJ'], [602, '10/10', 'DDS', '16+', 'PIPA']]
             ok('¿Será CrisZJ o Pipo o Pipe?' in _pistas(_p602),
                'y la misma llave de Resultados sola no la descarta: el que pasa de ronda por parecido deja dos filas')
+            # ⚔️ UN AKA DE LA LIGA NO DESCARTA UNA SUGERENCIA (revisión del punto 19, 20/11/2026): con «Pipas» → CrisZJ y una
+            # pregunta abierta por «CRIZJ», «CRIZJ vs PIPAS» (FMS Perú, 13/10) decía «No es CrisZJ», y justo cuando una batalla
+            # da alguien contra sí mismo hay un AKA equivocado. Para la pista de la cuenta, sí sirve
+            _AKAS[:] = [{'alias': {'pipas': 'CrisZJ'}}]
+            for _x in ('idx_ligas', 'al_norm'):
+                _DATOS.pop(_x, None)
+            _DATOS['res_filas'] = []
+            _pcz = {'id': 'pcz', 'tipo': 'Nombre desconocido', 'detalle': 'CRIZJ', 'origen': 'evento #408',
+                    'origenes': ['evento #408'], 'match': 'CrisZJ', 'filas': [3], 'variantes': ['CRIZJ'], 'link': '',
+                    'donde': '', '_insc': []}
+            _pi = _pistas(_pcz)
+            ok('¿Será CrisZJ?' in _pi and 'No es CrisZJ' not in _pi
+               and _jugaron_juntos('CrisZJ', 'CRIZJ') == [('FMS Perú (13/10)', 'liga')]
+               and _jugaron_juntos('CrisZJ', 'CRIZJ', por_alias=False) == [],
+               '«CRIZJ» abierta sigue sugiriendo a CrisZJ: «CRIZJ vs PIPAS» es contra CrisZJ sólo por el AKA de Pipas')
+            # 🪞 la batalla de liga contra sí mismo, a ✅ Decidir (revisión del punto 19, 20/11/2026), una vez por batalla
+            _cs = {'1559695385902059541': ('CrisZJ', 'CRIZJ', 'PIPAS', '2026-10-13T22:32:37Z')}
+            _fcs = contra_si_filas(_cs, _lg19)
+            _dcs = 'CONTRA SÍ: batalla 1559695385902059541 · FMS Perú · 13/10 · «CRIZJ» vs «PIPAS»'
+            _qcs = {'tipo': 'Alias posible', 'detalle': _dcs, 'match': 'los dos son CrisZJ', 'sug': '—'}
+            _pcs = _pregunta(_qcs)
+            ok(_fcs == [('Alias posible', CONTRA_SI_ORIGEN, _dcs, 'los dos son CrisZJ')]
+               and contra_si_filas(_cs, _lg19, ya=[_dcs]) == [] and contra_si_filas({}, _lg19) == []
+               and _pcs[2] == ['Ya lo revisé', 'Dejar para después']
+               and 'hoy los dos nombres son la misma persona' in _pcs[0] and '¿Cuál de los dos AKAs sobra?' in _pcs[0]
+               and interpretar(_qcs, 'Ya lo revisé') == ('cerrar', 'Ya lo revisé'),
+               '«CRIZJ vs PIPAS» (FMS Perú, 13/10) va a ✅ Decidir una sola vez, con la liga, el día y los dos nombres')
         finally:
             _DATOS.clear()
             _DATOS.update(_g19[0])

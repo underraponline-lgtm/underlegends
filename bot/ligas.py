@@ -1500,6 +1500,8 @@ def contra_si(_id, t, a, b, ra, rb):
     no suma, y se dice en la corrida."""
     if not clave(ra) or clave(ra) != clave(rb):
         return False
+    # ⚠️ y no queda sólo en el log: `decidir.ligas_contra_si()` lo lleva a ✅ Decidir, una vez por batalla (revisión
+    # del punto 19, 20/11/2026: si un alias equivocado arma otra, el ganador pierde sus 3 puntos sin que nadie pregunte)
     if _id not in CONTRA_SI:
         CONTRA_SI[_id] = (ra, a, b, t)
         print('   🪞 una batalla de liga de %s contra sí mismo (%s, msg %s): «%s» contra «%s» dan la misma persona. No '
@@ -4356,12 +4358,20 @@ def _self_check_contra_si(ok):
            and '«CRIZJ» contra «PIPAS»' in out.getvalue() and '13/10' in out.getvalue(),
            'se avisa una sola vez, con la fecha y los dos nombres, aunque la tabla se arme tres veces', out.getvalue())
         # los duelos: el Ranking Duelos y el Win% (`rankings.duelos_de_ligas()` le pasa el padrón)
-        with tempfile.TemporaryDirectory() as tmp:
-            ruta = os.path.join(tmp, 'ligas.json')
-            with io.open(ruta, 'w', encoding='utf-8') as f:
-                json.dump({'ligas': {'fms-peru': {'n': 'FMS Perú', 'sv': 'DDF', 'batallas': fp}}}, f, ensure_ascii=False)
-            with contextlib.redirect_stdout(io.StringIO()):
-                du, du0 = duelos(ruta=ruta, ps={}, r=hoy), duelos(ruta=ruta, ps={})
+        # ⚠️ sin los beneficios de verdad (revisión del punto 19, 20/11/2026): si DDF perdiera `duelos` en `bot/tiers.py`,
+        # esto se ponía rojo sin que nada estuviera mal
+        import tiers as _TI
+        _sin = _TI.sin
+        _TI.sin = lambda *a, **k: set()
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                ruta = os.path.join(tmp, 'ligas.json')
+                with io.open(ruta, 'w', encoding='utf-8') as f:
+                    json.dump({'ligas': {'fms-peru': {'n': 'FMS Perú', 'sv': 'DDF', 'batallas': fp}}}, f, ensure_ascii=False)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    du, du0 = duelos(ruta=ruta, ps={}, r=hoy), duelos(ruta=ruta, ps={})
+        finally:
+            _TI.sin = _sin
         ok(len(du0) == 18 and len(du) == 17 and not [x for x in du if clave(x[1]) == clave(x[2])]
            and sum(1 for x in du if 'CrisZJ' in x[1:3]) == 12 and sum(1 for x in du if x[3] == 'CrisZJ') == 4,
            'en los duelos tampoco: 17 de 18, y CrisZJ 4 ganados de 12 en vez de 5 de 14', str(len(du)))

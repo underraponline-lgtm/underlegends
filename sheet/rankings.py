@@ -3065,8 +3065,15 @@ def _self_check():
         sys.path.insert(0, _bt)
     import ligas as _LIx
     import motor as _MOx
-    _gl = (_LIx.leer, _MOx._resolvedor, dict(_LIx.CONTRA_SI))
+    import tiers as _TIx
+    from comun import temporada as _TEx
+    # ⚠️ con la temporada y los beneficios fijos (revisión del punto 19, 20/11/2026): `duelos_de_ligas()` filtra desde
+    # `temporada.INICIO` y `ligas.duelos()` saca los servidores sin `duelos` (`tiers.sin`). Con la T2 arrancada, o si DDF
+    # perdiera el beneficio, esto se ponía rojo con el código bien
+    _gl = (_LIx.leer, _MOx._resolvedor, dict(_LIx.CONTRA_SI), _TEx.INICIO, _TIx.sin)
     try:
+        _TEx.INICIO = _TEx.INICIO_PRUEBA
+        _TIx.sin = lambda *a, **k: set()
         _LIx.leer = lambda ruta=None: {'ligas': {'fms-peru': {'n': 'FMS Perú', 'sv': 'DDF', 'batallas': [
             ['1559695385902059541', '2026-10-13T22:32:37Z', 3, 'CRIZJ', 'PIPAS', 'CRIZJ', 'directa', ''],
             ['1560026077584294039', '2026-10-14T20:26:40Z', 3, 'CRIZJ', 'LSD', 'LSD', 'directa', '']]}}}
@@ -3079,6 +3086,7 @@ def _self_check():
         _LIx.leer, _MOx._resolvedor = _gl[0], _gl[1]
         _LIx.CONTRA_SI.clear()
         _LIx.CONTRA_SI.update(_gl[2])
+        _TEx.INICIO, _TIx.sin = _gl[3], _gl[4]
     ok = [x[1:] for x in _dl] == [('CrisZJ', 'LSD', 'LSD')] and _agp.get('CrisZJ', {}).get('_duelos') == '0/1'
     mal += not ok
     print('   %s «CRIZJ vs PIPAS» (FMS Perú, 13/10) con el alias de Pipas no es un duelo: CrisZJ 0/1 y no 1/3 (%s)'
