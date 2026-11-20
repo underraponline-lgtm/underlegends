@@ -2364,6 +2364,9 @@ REGLAS = {
     'R16': 'Dlx dijo que no es esa persona, y no hay otra cuenta con ese nombre',
     'R19': 'la ronda que la escala 8-15 no tenía ahora paga 625',
     'R21': 'la cuenta que se anotó así para ese evento es de alguien de la Lista que esa noche no jugó con su nombre',
+    # 🎭 apagada hasta que Dlx diga (`DISFRAZ_SOLO`): ver `disfraz_de()`
+    'disfraz': 'la cuenta de alguien de la Lista lo escribió así dos veces o más (o es su nombre en Discord), con una '
+               'bandera de broma, y nunca jugaron la misma ronda',
     'R22': 'una batalla de equipos: cualquier respuesta paga lo mismo, porque quien gana y no sigue cobra su parte',
     'R23': 'el tercer puesto que la llave escribe como otra semifinal, sin ganador: los dos quedan semifinalistas',
     'R24': 'una final sin campeón, a los 28 días: los dos finalistas cobran el promedio de 1.º y 2.º',
@@ -2948,7 +2951,7 @@ def deshacer(ids, dry=True):
         with io.open(DECISIONES, 'w', encoding='utf-8', newline='\n') as f:
             json.dump(dd, f, ensure_ascii=False, indent=1)
             f.write('\n')
-    qs = [x['escribio']['quien'] for x in hay if (x.get('escribio') or {}).get('quien')]
+    qs = claves_quien(hay)
     if qs:
         dd = _decisiones()
         for k in qs:
@@ -2987,6 +2990,18 @@ def deshacer(ids, dry=True):
                                   | {_par_escrito(x) for x in hay if _par_escrito(x)})
     _guardar_solas(d)
     return sorted(nuevas)
+
+
+def claves_quien(hay):
+    """Las claves de `quien` (decisiones.json) que escribieron unas entradas de `SOLAS`, para «Deshacer». Pura. R21 deja
+    una (texto); 🎭 la del disfraz, una por evento de ese nombre (`disfraz_en()`), en una lista."""
+    out = []
+    for x in hay or ():
+        q = (x.get('escribio') or {}).get('quien')
+        if isinstance(q, str):
+            q = [q]
+        out += [k for k in (q if isinstance(q, (list, tuple)) else ()) if isinstance(k, str) and k]
+    return out
 
 
 def _por_otro(match):
@@ -3031,19 +3046,33 @@ def _dueno_de_cuenta(did):
     return None
 
 
-def _cuentas_insc(p):
+def _cuentas_insc(p, hist=False):
     """🔎 R17: `[{id, usuario, nombre, sv, real}]` de las cuentas que se anotaron CON ESE NOMBRE para el evento de la
     pregunta: en su servidor, desde 12 h antes de la llave hasta que terminó (`_ventana()`), sola o como la de la
     pareja que lleva su usuario (`es_su_usuario()`). `real`: su nombre en la Lista, si está.
 
     🔑 «TRRR 🇦🇷» (#462) lo escribió la cuenta de BNA a las 4:14 PM ET y la llave salió a las 8:26 PM; las opciones eran
-    Hassan, nuevo o troll. ⚠️ Es una opción, no una respuesta: el staff anota a otros (Player a Steven)."""
+    Hassan, nuevo o troll. ⚠️ Es una opción, no una respuesta: el staff anota a otros (Player a Steven).
+
+    📜 `hist`: Y TAMBIÉN DEL HISTORIAL (`datos/inscritos_hist.json`; la auditoría de los lectores, punto 9, 19/11/2026).
+    `anuncios.json` guarda las últimas 4.000 y hoy arranca el 16/10: de un evento de antes no ve ninguna inscripción,
+    aunque el historial la tenga. Del historial salen sólo las de UN nombre (no guarda parejas), con la hora que trae el
+    id del mensaje (`_ms_de_mensaje()`), y sin usuario: lo que se sabe de esa cuenta lo dice `cuenta_dicha()`.
+    ⚠️ SÓLO LO PIDE EL DISFRAZ (`disfraz_en()`), no R17 ni R21: medido el 19/11/2026 sobre las 270 preguntas sin
+    contestar, con el historial R21 cerraba dos más de UNA sola inscripción —«SYEPORUTE 🏴‍☠️» (#460) como Benjixo, que
+    la 4.37 dejó sin unir a propósito, y «silence papá de nexus 🇵🇪» (#622)—. Eso es cambiarle los datos a una regla
+    prendida, y lo que se le pidió a ésta es lo contrario: ninguna de una sola inscripción."""
     k = norm(_sin_bandera(p.get('detalle')))
     if len(k) < 2 or p.get('tipo') != 'Nombre desconocido':
         return []
     ins = (_datos('anuncios') or {}).get('inscripciones') or []
     por_id = _lista_por_id()
     out, vistos = [], set()
+
+    def sumar(did, sv, usuario, nombre):
+        vistos.add(did)
+        out.append({'id': did, 'usuario': usuario, 'nombre': nombre[:40], 'sv': [sv], 'real': por_id.get(did),
+                    'dueno': _dueno_de_cuenta(did) if not por_id.get(did) else '', 'rol': _con_rol_en(did, sv)})
     for n in _nums(p):
         try:
             ev, desde, hasta = _ventana(n)
@@ -3061,10 +3090,10 @@ def _cuentas_insc(p):
             ns = _nombres_insc(x.get('texto'))
             if not ((len(ns) == 1 and ns[0] == k) or (len(ns) > 1 and k in ns and es_su_usuario(k, x.get('quien')))):
                 continue
-            vistos.add(did)
-            out.append({'id': did, 'usuario': str(x.get('quien') or ''), 'nombre': str(x.get('texto') or '')[:40],
-                        'sv': [ev[1]], 'real': por_id.get(did), 'dueno': _dueno_de_cuenta(did) if not por_id.get(did) else '',
-                        'rol': _con_rol_en(did, ev[1])})
+            sumar(did, ev[1], str(x.get('quien') or ''), str(x.get('texto') or ''))
+        for t, did, _m in (_hist_por_nombre().get((ev[1], k)) or ()) if hist else ():
+            if did not in vistos and desde - 12 * 3600000 <= t <= hasta:
+                sumar(did, ev[1], '', k)
     return out
 
 
@@ -3485,9 +3514,167 @@ def _nombres_de_llave(L):
     return out
 
 
-def r21(det, cs, L, iso_real=lambda real: '', distinto=lambda real: False):
-    """🤖 R21: `(persona, prueba)` si «¿quién es `det`?» lo contesta la cuenta que se anotó así para ESE evento, o
-    `None`. Pura.
+#: 🎭 ¿R21 une sola el DISFRAZ de una cuenta de la Lista (`disfraz_de()`)? 🔴 APAGADA HASTA QUE DLX DIGA (la auditoría
+#: de los lectores, punto 9, 19/11/2026). Es un cambio de regla: lo que la frena hoy —la bandera tiene que ser la de su
+#: país— lo puso el código en la 3.16 y no Dlx, pero lo que se abre une gente y mueve puntos (medido el 19/11: 19.333
+#: en 4 nombres, más 10.791 de «0223» y 1.250 de «El felpudo»). Mientras esté apagada, la prueba va a las pistas de la
+#: pregunta (`_pistas()`) en una línea.
+DISFRAZ_SOLO = False
+#: las inscripciones de esa cuenta con ese nombre que hacen falta para que la bandera de broma no frene. 🔑 DOS Y NO UNA:
+#: Dlx, en la 4.37 (05/11/2026), dejó sin unir a propósito las de una sola —«una inscripción suelta con otro nombre es
+#: casi siempre alguien anotando a un amigo»—: Guaicurús, chekialo, BLUE BURKA, BRAGEURITHER…
+DISFRAZ_VECES = 2
+#: el epoch de los ids de Discord (snowflakes): `(id >> 22) + esto` es la hora del mensaje en ms UTC
+_EPOCH_DISCORD = 1420070400000
+
+
+def _ms_de_mensaje(msg):
+    """🕓 La hora de un mensaje de Discord por su id (snowflake), en ms UTC, o `None`. `inscritos_hist.json` no guarda la
+    hora de cada inscripción, pero su id la trae adentro: «1567005645469917236», «Leopold sedar» desde la cuenta de
+    Verc, es del 02/11/2026 a las 9:40 PM ET, diez minutos antes de que saliera la llave del #563."""
+    s = str(msg or '').strip()
+    return (int(s) >> 22) + _EPOCH_DISCORD if s.isdigit() and len(s) >= 15 else None
+
+
+def _hist_por_nombre():
+    """📜 `{(servidor, nombre normalizado): [(ms, cuenta, mensaje)]}` de `datos/inscritos_hist.json`, armado una vez.
+    Sólo trae inscripciones de UN nombre: `bot/autoidentificar.fila_hist()` no guarda parejas ni preguntas."""
+    if 'hist_por' not in _DATOS:
+        idx = {}
+        for f in (_datos('inscritos_hist') or {}).get('filas') or []:
+            if len(f) >= 4 and str(f[2]).isdigit() and f[3]:
+                t = _ms_de_mensaje(f[0])
+                if t is not None:
+                    idx.setdefault((str(f[1]), str(f[3])), []).append((t, str(f[2]), str(f[0])))
+        _DATOS['hist_por'] = idx
+    return _DATOS['hist_por']
+
+
+def _veces_anotado(did, k):
+    """🎭 Cuántas veces la cuenta `did` se anotó SOLA con el nombre `k` (normalizado) en la temporada: el historial que
+    sobrevive a los canales vaciados (`inscritos_hist.json`) más las de `anuncios.json` que todavía no pasó, sin contar
+    dos veces el mismo mensaje. «Leopold sedar» desde la cuenta de Verc: 4, todas en FFA."""
+    # ⚠️ los dos índices se arman una vez: lo pide `_pistas()` para cada «¿quién es?» de cada corrida
+    if 'veces_idx' not in _DATOS:
+        idx = {}
+        for (_sv, n), xs in _hist_por_nombre().items():
+            for _t, d, m in xs:
+                idx.setdefault((n, d), set()).add(m)
+        for i, x in enumerate((_datos('anuncios') or {}).get('inscripciones') or []):
+            ns = _nombres_insc(x.get('texto'))
+            if len(ns) == 1 and str(x.get('discord_id') or '').isdigit():
+                idx.setdefault((ns[0], str(x['discord_id'])), set()).add(str(x.get('msg_id') or 'a%d' % i))
+        _DATOS['veces_idx'] = idx
+    return len(_DATOS['veces_idx'].get((k, str(did or ''))) or ())
+
+
+def _es_su_nombre_discord(did, k):
+    """🎭 ¿`k` es el nombre que esa cuenta usa en Discord —su nombre, su apodo en un servidor o su usuario—? Con las
+    mismas tolerancias que `es_su_usuario()`: «Leopold sedar» y «Leopold Sedar Senghor», la cuenta de Verc."""
+    _apodos()
+    return any(es_su_usuario(k, n) for n in (_DATOS.get('nombres_de') or {}).get(str(did or '')) or ())
+
+
+def _rondas_juntos(real, k, llaves):
+    """⚔️ `[números]` de las llaves donde `real` (su nombre en la Lista) y el nombre `k` están EN LA MISMA RONDA: en el
+    mismo lado, enfrentados o en otra batalla de esa ronda. Ahí son dos personas: nadie juega dos veces la misma ronda.
+
+    🔴 POR RONDA Y NO POR LLAVE (la auditoría de los lectores, puntos 9 y 10, 19/11/2026). En el TORNEO CLANDESTINO V.2
+    (#628, FFA, 12/11) el 2v2 pone «0223 🇧🇧 + Jahno» en cuartos y «Geoka + melomaniaco» en semis: el mismo equipo con
+    otro nombre. «Jugaron la misma llave» los daba por dos personas, y la llave es justo la prueba de lo contrario."""
+    kr = norm(_sin_bandera(real))
+    if not kr or not k:
+        return []
+    # ⚠️ los nombres de cada ronda se arman una vez por juego de llaves (lo pide `_pistas()` para cada «¿quién es?»):
+    # se guarda el objeto con el índice, así otro juego —el de un self-check— no lee el índice de éste
+    c = _DATOS.get('por_ronda')
+    if not c or c[0] is not llaves:
+        c = (llaves, [(str(n), {x for b in R.get('b') or ()
+                                for lado in ((b[0] if b and isinstance(b[0], list) else ()) or ())
+                                for x in _nombres_insc(lado)})
+                      for n, L in (llaves or {}).items() for R in (L or {}).get('rondas') or []])
+        _DATOS['por_ronda'] = c
+    return sorted({n for n, ns in c[1] if kr in ns and k in ns}, key=lambda x: int(x) if x.isdigit() else 0)
+
+
+def disfraz_de(c, k, llaves=None):
+    """🎭 `(prueba, [números])`: por qué el nombre `k` (normalizado) es un DISFRAZ de la cuenta `c` —de alguien de la
+    Lista—, o `('', juntos)` si no lo es. `juntos`: las llaves donde los dos jugaron la misma ronda
+    (`_rondas_juntos()`).
+
+    🔑 «Leopold sedar 🇸🇳» (#563, #565, #593, FFA): la cuenta de Verc lo escribió 4 veces y su nombre en Discord es
+    «Leopold Sedar Senghor». «Showsero» (#626, #655): la cuenta de Vilca lo anotó 10 veces, cada vez con otra bandera.
+    R21 no los une porque la bandera no es la de su país, y en FFA las banderas son de broma.
+
+    Hace falta UNA de las dos, además de la inscripción de ese evento que ya pide R21:
+      · que esa cuenta se haya anotado SOLA con ese nombre `DISFRAZ_VECES` veces o más en la temporada
+        (`_veces_anotado()`);
+      · o que ése sea su nombre en Discord (`_es_su_nombre_discord()`).
+    Y siempre: que los dos nunca jueguen la misma ronda (ver `_rondas_juntos()`)."""
+    real, did = c.get('real'), c.get('id')
+    if not real or not k:
+        return '', []
+    veces = _veces_anotado(did, k)
+    if veces >= DISFRAZ_VECES:
+        prueba = 'se anotó así %d veces en la temporada' % veces
+    elif _es_su_nombre_discord(did, k):
+        prueba = 'ése es su nombre en Discord'
+    else:
+        return '', []
+    # ⚠️ después de lo barato: esto recorre las 242 llaves, y lo pide `_pistas()` para cada «¿quién es?»
+    juntos = _rondas_juntos(real, k, _llaves_t1() if llaves is None else llaves)
+    return ('', juntos) if juntos else (prueba, [])
+
+
+def disfraz_en(p, eventos, ll=None, tapados=(), dlx=None):
+    """🎭 `(persona, prueba, {clave de quien: cómo lo escribe esa llave}, [números])` si «¿quién es X?» es el DISFRAZ
+    de una cuenta de la Lista en TODOS los eventos de la pregunta (`r21()` con `disfraz_de()`), o None.
+
+    🔑 Y EN CADA EVENTO DE ESE NOMBRE, no sólo en el de la pregunta (la auditoría de los lectores, punto 9, 19/11/2026).
+    `Pendientes` anota un nombre una vez: «Leopold sedar 🇸🇳» tiene pregunta por el #563 (833) y no por el #565 (2.625)
+    ni el #593 (1.250), donde también jugó así. Esos van con la misma pregunta —y con el mismo «Deshacer»— si en ESE
+    evento la misma prueba vale sola: la inscripción de su cuenta, sin rol, sin jugar la misma ronda. Los que ya tienen
+    su propia pregunta abierta (`tapados`: `{(nombre normalizado, número)}`) se cierran con la suya.
+
+    ⚠️ No toca lo que Dlx ya habló: `dlx` es `(nombres, pares)` de `_lo_que_dlx_contesto()` —una respuesta suya a ese
+    nombre o a «¿X es Y?», aplicada o no—, y tampoco una unión que deshizo (`pares_deshechos()`)."""
+    ll = _llaves_t1() if ll is None else ll
+    k, nums = norm(_sin_bandera(p['detalle'])), _nums(p)
+    dn, dp = dlx or (set(), set())
+    if len(k) < 2 or not nums or k in dn:
+        return None
+
+    def en(n, det_n):
+        L, ev = ll.get(str(n)), (eventos or {}).get(str(n))
+        if not L or not ev:
+            return None
+        q = dict(p, detalle=det_n, origen='evento #%s' % n, origenes=['evento #%s' % n])
+        x = r21(det_n, _cuentas_insc(q, hist=True), L, _iso_de_real, _son_distintos_de(det_n, {ev[1]} - {''}),
+                disfraz=lambda c: disfraz_de(c, k, ll)[0])
+        return x and (x, '%s · %s · %s · %s' % (L.get('nombre'), L.get('sv'), L.get('fecha'), det_n))
+    hechos = [en(n, p['detalle']) for n in nums]
+    if not all(hechos) or len({x[0] for x, _c in hechos}) != 1 or not any(x[2] == 'disfraz' for x, _c in hechos):
+        return None
+    real = hechos[0][0][0]
+    if frozenset((k, norm(_sin_bandera(real)))) in dp or (k, norm(_sin_bandera(real))) in pares_deshechos():
+        return None
+    claves = {c: p['detalle'] for _x, c in hechos}
+    otros, tapados = [], set(tapados or ())
+    for n, L in sorted(ll.items(), key=lambda x: int(x[0]) if str(x[0]).isdigit() else 0):
+        if n in nums or (k, n) in tapados:
+            continue
+        det_n = next((f[0] for f in (L or {}).get('tabla') or () if f and norm(_sin_bandera(f[0])) == k), None)
+        y = en(n, det_n) if det_n else None
+        if y and y[0][0] == real:
+            claves[y[1]] = det_n
+            otros.append(n)
+    porque = hechos[0][0][1] + (' (y lo mismo en %s)' % ', '.join('el #%s' % n for n in otros) if otros else '')
+    return real, porque, claves, list(nums) + otros
+
+
+def r21(det, cs, L, iso_real=lambda real: '', distinto=lambda real: False, disfraz=None):
+    """🤖 R21: `(persona, prueba, regla)` si «¿quién es `det`?» lo contesta la cuenta que se anotó así para ESE evento, o
+    `None`. Pura. `regla` es 'R21', o 'disfraz' si lo que lo dejó pasar es `disfraz` (ver abajo).
 
     🔑 Dlx, 15/10/2026: *«a veces el bot en decisiones me pregunta que no sabe quién es MC 1 pero sabe que la persona
     llamada CRONOX es MC 1… está bien preguntar eso, porque a veces hay personas que inscriben a sus amigos… pero creo
@@ -3505,24 +3692,36 @@ def r21(det, cs, L, iso_real=lambda real: '', distinto=lambda real: False):
 
     🔁 Y EL EVENTO SIGUIENTE CON ESE NOMBRE TIENE SU PROPIA FILA (19/11/2026): antes no volvía a la cola —«dyzzcord» en el
     #587 después del #574, «LARRIX» en el #620 después del #619— y nadie lo miraba. Ahora se abre una por evento
-    (`pendientes.nombre_que_vuelve()`) y R21 mira la inscripción de ESE evento: no copia la respuesta de otro."""
+    (`pendientes.nombre_que_vuelve()`) y R21 mira la inscripción de ESE evento: no copia la respuesta de otro.
+
+    🎭 EL DISFRAZ (`disfraz`: `f(cuenta) -> prueba o ''`, ver `disfraz_de()`; la auditoría de los lectores, punto 9,
+    19/11/2026). Dos de esas trabas frenan también al que se disfraza siempre igual: la bandera —en FFA son de broma:
+    la cuenta de Vilca anotó «Showsero» 10 veces, con 🇵🇬, 🇦🇼, 🇵🇾, 🇲🇭…— y «jugó la misma llave», que en un 2v2
+    rebautizado (#628) es la prueba a favor. Con la prueba del disfraz, las dos se reemplazan por una: que nunca jueguen
+    la misma ronda. Las demás no cambian: una sola cuenta, sola, sin rol y sin `no_confundir`."""
     if len(cs or ()) != 1 or not L:
         return None
     c = cs[0]
     real = c.get('real')
     if not real or c.get('rol') or len(_nombres_insc(c.get('nombre'))) != 1:
         return None
-    if norm(_sin_bandera(real)) in _nombres_de_llave(L):
+    if distinto(real):
         return None
     bs = {_iso(b) for b in _BANDERA.findall(str(det or ''))}
     iso = iso_real(real)
-    if bs and iso and iso not in bs:
+    ajena = bool(bs and iso and iso not in bs)
+    jugo = norm(_sin_bandera(real)) in _nombres_de_llave(L)
+    quien, como = cuenta_dicha(c.get('usuario'), c.get('id'), real), _sin_bandera(det).strip()
+    sv = (c.get('sv') or ['ese servidor'])[0]
+    if not ajena and not jugo:
+        return real, ('la cuenta %s se anotó como «%s» para ese evento, no es staff de %s y esa noche no jugó con su '
+                      'nombre' % (quien, como, sv)), 'R21'
+    prueba = disfraz(c) if disfraz else ''
+    if not prueba or (jugo and _rondas_juntos(real, norm(como), {'': L})):
         return None
-    if distinto(real):
-        return None
-    return real, ('la cuenta %s se anotó como «%s» para ese evento, no es staff de %s y esa noche no jugó con su '
-                  'nombre' % (cuenta_dicha(c.get('usuario'), c.get('id'), real), _sin_bandera(det).strip(),
-                              (c.get('sv') or ['ese servidor'])[0]))
+    return real, ('la cuenta %s se anotó como «%s» para ese evento y %s; %s, no es staff de %s y nunca jugaron la '
+                  'misma ronda' % (quien, como, prueba, 'la bandera no es la de su país' if ajena else
+                                   'esa noche también jugó con su nombre, en otra ronda', sv)), 'disfraz'
 
 
 def reglas(preguntas, eventos, dry=True, todas=None):
@@ -3610,6 +3809,12 @@ def reglas(preguntas, eventos, dry=True, todas=None):
     con_dec = []
     # R21: ídem, con su regla `quien`
     con_quien = []
+    # 🎭 el disfraz (`disfraz_en()`): los eventos que ya tienen su propia pregunta de ese nombre, y lo que Dlx ya
+    # contestó —también lo contestado sin aplicar, que `aplicar()` escribe recién después de esto—
+    tapados = {(norm(_sin_bandera(q['detalle'])), n) for q in ps if q['tipo'] == 'Nombre desconocido' for n in _nums(q)}
+    _abiertas_ids = {q['id'] for q in preguntas}
+    _ya_dijo = [q for q in todas if q['id'] not in _abiertas_ids]
+    dlx_dijo = _lo_que_dlx_contesto(_ya_dijo, {q['id']: True for q in _ya_dijo}, ()) if DISFRAZ_SOLO else None
     # R24: el campeón «sin campeón», que se escribe en la decisión del evento
     con_camp = []
     # el aviso de SUMA: las tablas de `Config` (su copia), una vez y sólo si hay uno
@@ -3811,6 +4016,13 @@ def reglas(preguntas, eventos, dry=True, todas=None):
             if x:
                 clave_q = '%s · %s · %s · %s' % (L.get('nombre'), L.get('sv'), L.get('fecha'), det)
                 con_quien.append((p, x[0], x[1], clave_q))
+                continue
+        # ── 🎭 R21 · el disfraz: la bandera de broma no frena si la cuenta lo escribió 2 veces o más (`disfraz_en()`).
+        # 🔴 APAGADA (`DISFRAZ_SOLO`): con la regla apagada la prueba va a las pistas (`_pistas()`)
+        if DISFRAZ_SOLO and t == 'Nombre desconocido' and p['id'] not in hechas:
+            dz = disfraz_en(p, eventos, ll, tapados=tapados, dlx=dlx_dijo)
+            if dz:
+                con_quien.append((p, dz[0], dz[1], dz[2], 'disfraz'))
     # 📝 R4 y R6: ANOTADO ANTES (`anotar_pendientes()`), DESPUÉS LA DECISIÓN, y el cierre al final (`flush_solas()`). Si
     # la decisión no se pudo escribir, se retira: no cierran nada
     ids_dec, dets = set(), set()
@@ -3822,12 +4034,17 @@ def reglas(preguntas, eventos, dry=True, todas=None):
     nuevas_dec = {k: v for k, v in nuevas_dec.items() if v.get('batalla') in dets}
     # 🤖 R21: la regla `quien` de ese evento, y la pregunta cerrada como «Es X (en este evento)»
     nuevas_q, ids_q = {}, set()
-    for p, real, porque, clave_q in con_quien:
-        if resolver_solo(p, 'Es %s (en este evento)' % real, 'R21', porque, escribio={'quien': clave_q}):
+    for p, real, porque, clave_q, *disf in con_quien:
+        # 🎭 el disfraz trae una clave por evento (`disfraz_en()`: {clave: cómo lo escribe esa llave}), y su propia regla
+        claves = clave_q if isinstance(clave_q, dict) else {clave_q: p['detalle']}
+        regla = disf[0] if disf else 'R21'
+        resp = 'Es %s (en %s)' % (real, 'este evento' if len(claves) == 1 else 'sus %d eventos' % len(claves))
+        if resolver_solo(p, resp, regla, porque, escribio={'quien': clave_q if not disf else sorted(claves)}):
             ids_q.add(p['id'])
             hechas.add(p['id'])
-            nuevas_q[clave_q] = {'es': real, 'antes': _sin_bandera(p['detalle']).strip(), 'cuando': _ahora_et(),
-                                 'por': 'el ciclo (R21)', 'nota': porque[:200]}
+            for kq, antes in claves.items():
+                nuevas_q[kq] = {'es': real, 'antes': _sin_bandera(antes).strip(), 'cuando': _ahora_et(),
+                                'por': 'el ciclo (%s)' % regla, 'nota': porque[:200]}
     if nuevas_q and not dry:
         anotar_pendientes(ids_q, dry=False)
         try:
@@ -4155,6 +4372,26 @@ def _pistas(p):
         if _pp:
             out.append('🔁 En la llave del #%s, «%s» (%s, de la Lista) pasa de ronda y en la siguiente aparece con este '
                        'nombre: el bot ya lo tomó por %s para decidir quién pasó' % (_pp[2], _pp[1], _pp[0], _pp[0]))
+        # 🎭 EL DISFRAZ CON BANDERA DE BROMA (19/11/2026, `disfraz_en()`): con la regla apagada, la prueba en una línea.
+        # «Leopold sedar 🇸🇳» (#563): la cuenta de Verc lo escribió 4 veces y nunca jugaron la misma ronda
+        _dz = None
+        # ⚠️ sólo si alguna cuenta de la Lista lo escribió (en este evento o en la temporada): lo demás no se mira
+        if not DISFRAZ_SOLO and (any(c.get('real') and not c.get('rol') for c in p.get('_insc') or [])
+                                 or any(_lista_por_id().get(d) for d in _historial_de_nombre(k))):
+            try:
+                _dz = disfraz_en(p, _DATOS.get('eventos') or {})
+            except Exception:                            # noqa: BLE001
+                _dz = None
+        if _dz:
+            _id0 = next((d for d in _historial_de_nombre(k) if _lista_por_id().get(d) == _dz[0]), '')
+            _c0 = (next((c for c in p.get('_insc') or [] if c.get('real') == _dz[0]), None)
+                   or {'real': _dz[0], 'id': _id0})
+            _iso0 = _iso_de_real(_dz[0])
+            _broma = _iso0 and any(_iso(b) != _iso0 for b in _BANDERA.findall(p['detalle']))
+            out.append('🎭 Parece un disfraz de %s: su cuenta %s y nunca jugaron la misma ronda%s. La regla que lo '
+                       'uniría sola en %s espera tu sí' % (_dz[0], disfraz_de(_c0, k)[0] or 'se anotó así',
+                                                           ', así que la bandera sería de broma' if _broma else '',
+                                                           _y(['el #%s' % n for n in _dz[3]])))
         try:
             _sv_ev = (_ventana(_num_evento(p))[0] or ('', ''))[1]
         except Exception:                                # noqa: BLE001
@@ -7047,6 +7284,146 @@ def _self_check():
             _SOLAS[:] = _g7[2]
             _LLAVES_T1[:] = _g7[3]
             globals()['PARECIDO_SOLO'] = _g7[4]
+        # 🎭 EL DISFRAZ CON BANDERA DE BROMA (la auditoría de los lectores, punto 9, 19/11/2026): «Leopold sedar 🇸🇳» en
+        # los #563 (02/11), #565 (03/11) y #593 (08/11) de FFA es Verc —su cuenta lo escribió 4 veces— y R21 no lo unía
+        # porque la bandera no es la de Chile. Ver `disfraz_de()` y `disfraz_en()`
+        print('\n  el disfraz con bandera de broma (Leopold sedar = Verc, #563) y la regla apagada')
+        _g9 = (dict(_DATOS), dict(_SOLAS_D), list(_SOLAS), list(_LLAVES_T1), DISFRAZ_SOLO, list(_AKAS), _con_rol_en)
+        try:
+            _VE, _NE = '913652602208649226', '520210394078248971'
+            _DATOS.clear()
+            _DATOS['padron'] = [{'raw': 'Verc', 'discord_id': _VE, 'pais': 'Chile'},
+                                {'raw': 'Neo', 'discord_id': _NE, 'pais': 'Argentina'}]
+            _DATOS['anuncios'] = {'inscripciones': []}
+            # como las guarda el historial: las cuatro de la cuenta de Verc (el id trae la hora: 02/11 9:40 PM ET,
+            # 03/11, 05/11 y 08/11) y la única de la de Neo como «Guaicurús» (29/10)
+            _DATOS['inscritos_hist'] = {'filas': [
+                [m, 'FFA', _VE, 'leopoldsedar', 'sn'] for m in ('1567005645469917236', '1567356988374126676',
+                                                                '1567932385020874914', '1569183863815807057')]
+                + [['1565515360017584320', 'FFA', _NE, 'guaicurus', 'kr']]}
+            _DATOS.update({'apodos': {}, 'nombres_de': {_VE: ['Tata Barahona', 'jovenvesta'], _NE: ['HatshepsuT']},
+                           'donde': {}, 'en': {}, 'podio': {}, 'inscritos': {}})
+            _AKAS[:] = [{}]
+            globals()['_con_rol_en'] = lambda did, sv: False
+            _SOLAS_D['d'] = {'solas': [], 'deshechas': []}
+            _SOLAS[:] = []
+            _lk9 = 'https://discord.com/channels/1468472442925092958/1487207377601040516/'
+            ev9 = {'563': ('qcyo rapeen', 'FFA', '02/11'), '565': ('qcyo rapeen 10', 'FFA', '03/11'),
+                   '593': ('QCYO RAPEEN 12', 'FFA', '08/11'), '545': ('qcyo rapeen 7', 'FFA', '29/10')}
+            # las llaves como las guarda `llaves_t1.json`, con el link de verdad (la hora de la llave) y lo justo
+            _ll9 = {n: {'nombre': ev9[n][0], 'sv': 'FFA', 'fecha': ev9[n][2], 'links': [_lk9 + m]}
+                    for n, m in (('563', '1567008051813154879'), ('565', '1567359151468712137'),
+                                 ('593', '1569188786393452595'), ('545', '1565518702235877487'))}
+            _ll9['563'].update(rondas=[{'r': 'Cuartos', 'b': [[['PRAISERIZA', 'Deuxs, Leopold sedar 🇸🇳, 0223 🇧🇧'],
+                                                               'PRAISERIZA', '']]}],
+                               tabla=[['PRAISERIZA', 'Subcampeón', 7500], ['Leopold sedar 🇸🇳', 'Cuartos', 833]])
+            _ll9['565'].update(rondas=[{'r': 'Octavos', 'b': [[['PichulaMc', 'Leopold sedar 🇸🇳', 'Geoka'], '', '']]}],
+                               tabla=[['Leopold sedar 🇸🇳', 'Semifinal', 2625]])
+            _ll9['593'].update(rondas=[{'r': 'Octavos', 'b': [[['Tam', 'Leopold sedar 🇸🇳'], 'Tam', '']]}],
+                               tabla=[['Leopold sedar 🇸🇳', 'Octavos', 1250]])
+            _ll9['545'].update(rondas=[{'r': 'Octavos', 'b': [[['Guaicurús🇰🇷', 'OKAM'], 'Guaicurús🇰🇷', '']]}],
+                               tabla=[['Guaicurús🇰🇷', 'Subcampeón', 7500]])
+            _LLAVES_T1[:] = [_ll9]
+            _t9 = datetime.datetime.fromtimestamp(_ms_de_mensaje('1567005645469917236') / 1000,
+                                                  __import__('zoneinfo').ZoneInfo('America/New_York'))
+            ok(_t9.strftime('%d/%m/%Y %H:%M') == '02/11/2026 21:40' and _ms_de_mensaje('m1') is None,
+               'la hora de una inscripción del historial sale del id del mensaje: la de Verc, 02/11 9:40 PM ET')
+            # ⚠️ `armar()` ordena por fila: la de «Guaicurús» (947) va antes que la de «Leopold sedar» (1040)
+            q9 = sorted(armar([(1040, {'Tipo': nd, 'Detalle': 'Leopold sedar 🇸🇳', 'Origen': 'evento #563'}),
+                               (947, {'Tipo': nd, 'Detalle': 'Guaicurús🇰🇷', 'Origen': 'evento #545'})], ev9),
+                        key=lambda q: q['detalle'] != 'Leopold sedar 🇸🇳')
+            _c9 = _cuentas_insc(q9[0], hist=True)
+            ok(not q9[0]['_insc'] and [(c['id'], c['real'], c['usuario']) for c in _c9] == [(_VE, 'Verc', '')],
+               'la cuenta de Verc se anotó así para el #563: `anuncios.json` ya no la tiene y el historial sí')
+            _DATOS['anuncios'] = {'inscripciones': [{'discord_id': _VE, 'texto': 'Leopold sedar 🇸🇳',
+                                                     'servidor': 'FFA', 'msg_id': '1567005645469917236',
+                                                     'quien': 'jovenvesta'}]}
+            _DATOS.pop('veces_idx', None)
+            ok(_veces_anotado(_VE, 'leopoldsedar') == 4 and _veces_anotado(_NE, 'guaicurus') == 1,
+               'cuántas veces se anotó así cada cuenta, sin contar dos veces la que está en los dos archivos')
+            _DATOS['anuncios']['inscripciones'][0]['msg_id'] = '1570000000000000000'
+            _DATOS.pop('veces_idx', None)
+            ok(_veces_anotado(_VE, 'leopoldsedar') == 5, '… y una de `anuncios.json` que el historial no tiene, sí')
+            _DATOS['anuncios'] = {'inscripciones': []}
+            _DATOS.pop('veces_idx', None)
+            _dz9 = lambda c: disfraz_de(c, 'leopoldsedar', _ll9)[0]
+            _x9 = r21('Leopold sedar 🇸🇳', _c9, _ll9['563'], _iso_de_real)
+            _y9 = r21('Leopold sedar 🇸🇳', _c9, _ll9['563'], _iso_de_real, disfraz=_dz9)
+            ok(_x9 is None and _y9 and _y9[0] == 'Verc' and _y9[2] == 'disfraz' and '4 veces' in _y9[1],
+               'R21 de siempre no lo une (🇸🇳 no es Chile); con la prueba del disfraz, sí: es Verc')
+            ok(r21('Leopold sedar 🇸🇳', [dict(_c9[0], rol=True)], _ll9['563'], _iso_de_real, disfraz=_dz9) is None
+               and r21('Leopold sedar 🇸🇳', _c9, _ll9['563'], _iso_de_real, lambda _r: True, disfraz=_dz9) is None
+               and r21('Leopold sedar 🇸🇳', _c9 * 2, _ll9['563'], _iso_de_real, disfraz=_dz9) is None,
+               'el disfraz no salta las otras trabas: ni staff, ni un «no es» de Dlx, ni dos cuentas')
+            _e9 = disfraz_en(q9[0], ev9, _ll9)
+            ok(_e9 and _e9[0] == 'Verc' and _e9[3] == ['563', '565', '593']
+               and sorted(_e9[2].values()) == ['Leopold sedar 🇸🇳'] * 3
+               and '(y lo mismo en el #565, el #593)' in _e9[1],
+               'en cada evento de ese nombre: la pregunta es del #563, y el #565 y el #593 (sin pregunta) van con ella')
+            ok(disfraz_en(q9[0], ev9, _ll9, tapados={('leopoldsedar', '565')})[3] == ['563', '593'],
+               '… menos el que ya tiene su propia pregunta abierta: ése se cierra con la suya')
+            ok(disfraz_en(q9[1], ev9, _ll9) is None,
+               '«Guaicurús» (#545) no: la cuenta de Neo lo escribió una sola vez (4.37: una suelta no alcanza)')
+            _DATOS['nombres_de'][_NE] = ['HatshepsuT', 'Guaicurús']
+            ok(disfraz_de({'id': _NE, 'real': 'Neo'}, 'guaicurus', _ll9)[0] == 'ése es su nombre en Discord',
+               '… salvo que ése sea su nombre en Discord: es la segunda prueba')
+            _DATOS['nombres_de'][_NE] = ['HatshepsuT']
+            _ll9b = dict(_ll9, **{'599': {'rondas': [{'r': 'Octavos',
+                                                      'b': [[['Verc', 'Leopold sedar 🇸🇳'], 'Verc', '']]}]}})
+            ok(disfraz_de(_c9[0], 'leopoldsedar', _ll9b) == ('', ['599']) and disfraz_en(q9[0], ev9, _ll9b) is None,
+               'si alguna vez jugaron la misma ronda, son dos personas: no se une en ningún evento')
+            # el 2v2 del TORNEO CLANDESTINO V.2 (#628, FFA, 12/11): el mismo equipo, rebautizado de cuartos a semis
+            _L628 = {'rondas': [{'r': 'Cuartos', 'b': [[['0223 🇧🇧, y Jahno 🇧🇧', 'Diz🇨🇱, Mc arepa'], '', '']]},
+                                {'r': 'Semifinales', 'b': [[['NC, Paria', 'Geoka, melomaniaco'], '', '']]}],
+                     'tabla': [['Geoka', 'Semifinal', 2625], ['0223 🇧🇧', 'Cuartos', 1250]]}
+            _cg = [{'id': '1325042155819106324', 'usuario': 'goksito_8', 'nombre': '0223', 'sv': ['FFA'],
+                    'real': 'Geoka', 'rol': False}]
+            _L628b = {'rondas': [{'r': 'Cuartos', 'b': [[['0223 🇧🇧', 'Geoka'], '', '']]}], 'tabla': _L628['tabla']}
+            _sx = lambda c: 'x'
+            ok(_rondas_juntos('Geoka', '0223', {'628': _L628}) == []
+               and _rondas_juntos('Geoka', '0223', {'1': _L628b}) == ['1']
+               and r21('0223 🇧🇧', _cg, _L628, lambda _r: 'ar') is None
+               and (r21('0223 🇧🇧', _cg, _L628, lambda _r: 'ar', disfraz=_sx) or ('', '', ''))[2] == 'disfraz'
+               and r21('0223 🇧🇧', _cg, _L628b, lambda _r: 'ar', disfraz=_sx) is None,
+               'jugar la misma llave no frena el disfraz (en el #628 es el mismo equipo de cuartos a semis); la misma '
+               'ronda, sí')
+            # la regla en `reglas()`: apagada no une y deja la prueba en las pistas; prendida, une con su regla
+            ok('🎭 Parece un disfraz de Verc: su cuenta se anotó así 4 veces' in q9[0]['pistas']
+               and 'el #563, el #565 y el #593 espera tu sí' in q9[0]['pistas'] and '🎭' not in q9[1]['pistas'],
+               'apagada, la prueba va a las pistas en una línea; a «Guaicurús», nada')
+            globals()['DISFRAZ_SOLO'] = False
+            ok(reglas(q9[:1], ev9, dry=True, todas=q9[:1]) == set() and not _SOLAS,
+               'con la regla apagada no se cierra nada')
+            globals()['DISFRAZ_SOLO'] = True
+            _h9 = reglas(q9[:1], ev9, dry=True, todas=q9[:1])
+            _s9 = next((x for x in _SOLAS if x['p']['id'] == q9[0]['id']), {})
+            ok(_h9 == {q9[0]['id']} and _s9.get('regla') == 'disfraz'
+               and _s9.get('r') == 'Es Verc (en sus 3 eventos)' and _s9.get('escribio') == {'quien': sorted(_e9[2])},
+               'prendida, la cierra como Verc en sus 3 eventos, con su regla y las 3 claves que «Deshacer» saca')
+            _SOLAS[:] = []
+            _ap9 = {'id': 'ap9', 'tipo': 'Alias posible',
+                    'detalle': 'DOS NOMBRES: «Leopold sedar» → «Verc» · cuenta ' + _VE}
+            _nd9 = {'id': 'nd9', 'tipo': nd, 'detalle': 'Leopold sedar 🇨🇱'}
+            ok(reglas(q9[:1], ev9, dry=True, todas=q9[:1] + [_ap9]) == set() and not _SOLAS
+               and reglas(q9[:1], ev9, dry=True, todas=q9[:1] + [_nd9]) == set() and not _SOLAS,
+               'si Dlx ya contestó «¿Leopold sedar es Verc?» o «¿quién es Leopold sedar?» con otra bandera (aunque '
+               'no se haya aplicado), no se toca')
+            _SOLAS_D['d'] = {'solas': [], 'deshechas': [], 'pares_deshechos': [['leopoldsedar', 'verc']]}
+            ok(reglas(q9[:1], ev9, dry=True, todas=q9[:1]) == set() and not _SOLAS,
+               '… ni si deshizo esa unión alguna vez')
+            ok(claves_quien([{'escribio': {'quien': 'a · FFA · 01/10 · x'}}, {'escribio': {'quien': ['b', 'c']}},
+                             {'escribio': {'alias': ['x', 'y']}}]) == ['a · FFA · 01/10 · x', 'b', 'c'],
+               '«Deshacer» saca la clave de R21 y las del disfraz, una por evento')
+        finally:
+            _DATOS.clear()
+            _DATOS.update(_g9[0])
+            _SOLAS_D.clear()
+            _SOLAS_D.update(_g9[1])
+            _SOLAS[:] = _g9[2]
+            _LLAVES_T1[:] = _g9[3]
+            globals()['DISFRAZ_SOLO'] = _g9[4]
+            _AKAS[:] = _g9[5]
+            globals()['_con_rol_en'] = _g9[6]
         # 🔑 09/11/2026 (Dlx: «Sí, los 20»): la única cuenta con ese nombre EN EL SERVIDOR DEL EVENTO, aunque en la Liga
         # haya otra; con dos ahí, o con un nombre de dos letras, no
         ev6 = {'568': ('LA COPA CH', 'CH', '05/11'), '461': ('FVS UNDER', 'FVS', '22/10')}
