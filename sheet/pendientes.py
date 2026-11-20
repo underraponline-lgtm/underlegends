@@ -793,7 +793,8 @@ def norm_simple(s):
 
 
 def barrer(dry=True):
-    """Marca `Resuelto` lo que ya no se puede reproducir. `(n, detalle)`."""
+    """Marca `Resuelto` lo que ya no se puede reproducir, y vuelve a `Pendiente` la batalla que el ciclo había cerrado
+    sin prueba (`reabrir_batallas()`). `[(n, tipo, detalle, por)]`; lo que se reabre trae `por` con «se reabre: »."""
     import motor
     # ⚠️ devuelve `(resolver, cuantos)` — no la función sola
     resolver, _n = motor._resolvedor()
@@ -829,16 +830,23 @@ def barrer(dry=True):
             if d['Tipo'] == 'Batalla sin ganador':
                 for v in _ABIERTAS.values():
                     v.discard(d['Detalle'])
-    if dry or not cierres:
-        return cierres
+    # ↩️ Y LO QUE EL CICLO CERRÓ SIN PRUEBA, DE VUELTA (19/11/2026): ver `reabrir_batallas()`. ⚠️ Después de los cierres
+    # de esta pasada, para no reabrir una batalla que la misma pasada cerró por su otra grafía
+    cerradas = {n for n, _t, _d, _p in cierres}
+    reab = [x for x in reabrir_batallas(con_n, no) if x[0] not in cerradas]
+    out = cierres + [(n, 'Batalla sin ganador', det, 'se reabre: ' + por) for n, det, por in reab]
+    if dry or not out:
+        return out
     # 🔴 UNA SOLA LLAMADA. La cuota de escritura son 60 por minuto y el
     # ciclo escribe en paralelo; veinte `PUT` sueltos la rozan solos.
     _pedir('POST', '/values:batchUpdate',
            json={'valueInputOption': 'RAW',
                  'data': [{'range': '%s!F%d:H%d' % (HOJA, n, n),
                            'values': [['Resuelto', por, 'el ciclo']]}
-                          for n, _t, _d, por in cierres]})
-    return cierres
+                          for n, _t, _d, por in cierres]
+                 + [{'range': '%s!F%d:H%d' % (HOJA, n, n), 'values': [['Pendiente', '', '']]}
+                    for n, _d, _p in reab]})
+    return out
 
 
 def _self_check():
@@ -1078,6 +1086,25 @@ def _self_check():
         ok(n == 0 and [x[2]['json']['data'] for x in pedidos if x[0] == 'POST']
            == [[{'range': 'Pendientes!E91348:H91348', 'values': [['no aparece nadie después · L', 'Pendiente', '', '']]}]],
            'la que vuelve a la lista sin ganador y el ciclo había cerrado se reabre, en su fila y con el link de hoy')
+        # 🧹 y `barrer()`, en UNA escritura: cierra lo que tiene prueba y reabre lo que el ciclo cerró sin ella (el #387,
+        # 49 días cerrado con su evento cargado sin ganador). Filas que no existen, como arriba
+        import motor as _MO
+        _rs = _MO._resolvedor
+        pedidos[:] = []
+        _SG['lista'] = set()
+        _CERRADOS[:] = [set()]
+        _filas_con_n = lambda h: [(90250, _fl[0][1]),                                 # noqa: E731
+                                  (90386, ['', 'Batalla sin ganador', 'llaves de Discord', _415, '', 'Pendiente', '', ''])]
+        try:
+            _MO._resolvedor = lambda: (r, 0)
+            bb = barrer(dry=False)
+        finally:
+            _MO._resolvedor = _rs
+        _dat = [x[2]['json']['data'] for x in pedidos if x[0] == 'POST']
+        ok([(x[0], x[3][:10]) for x in bb] == [(90386, LLAVE_DICE[:10]), (90250, 'se reabre:')]
+           and _dat == [[{'range': 'Pendientes!F90386:H90386', 'values': [['Resuelto', bb[0][3], 'el ciclo']]},
+                         {'range': 'Pendientes!F90250:H90250', 'values': [['Pendiente', '', '']]}]],
+           'barrer cierra la copia del #415, que el evento cargado tiene ganada, y reabre el #387 en la misma escritura')
     finally:
         _pedir, _hoja, _filas_con_n = _p, _h, _f
         _DC.decision_batalla = _db
@@ -1123,8 +1150,9 @@ def main():
         for n, tipo, det, por in c:
             print('   f%-4d %-20s %-34s  %s'
                   % (n, tipo, str(det)[:34], por))
-        print('\n   %d fila(s)%s\n'
-              % (len(c), '' if not dry else '  (simulacro: --aplicar)'))
+        _r = sum(1 for x in c if x[3].startswith('se reabre: '))
+        print('\n   %d fila(s): %d se cierran y %d se reabren%s\n'
+              % (len(c), len(c) - _r, _r, '' if not dry else '  (simulacro: --aplicar)'))
         return 0
 
     if '--probar' in sys.argv:
