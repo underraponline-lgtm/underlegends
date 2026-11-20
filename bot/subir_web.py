@@ -2612,8 +2612,12 @@ def _sueltas(items, regs, LW, ahora):
         # 📣 un nombre de `_NO_EVENTO` con formato o premio SÍ es un evento (punto 39 de la auditoría, 19/11/2026): CEU
         # anunció «NUEVA TEMPORADA» el 01/11 (1V1, «+ 5PT DEL RANKING», msg 1566555286284800123) y su llave «INICIO» salió
         # 10 minutos después, del mismo autor; el calendario lo mostraba dos veces, el anuncio «SIN LLAVE» al lado de la
-        # llave sola. Los que no son eventos («HORARIOS DE INSCRIPCION», «NUEVO DESTINO DE RED BULL CREW») no traen ni
-        # una cosa ni la otra. ⚠️ El ítem no lleva los cupos: sólo `mod` y `pre` (ver `_calendario()`)
+        # llave sola. Los que no son eventos —«NUEVO DESTINO DE RED BULL CREW!!!» (ACAD, 30/10) y «UN PLACER MOSTRAR AL
+        # EQUIPO DE TRABAJO DE ESTA NACIONAL» (ACAD, 07/11)— no traen ni una cosa ni la otra. ⚠️ «HORARIOS DE INSCRIPCION»
+        # sí puede ser un evento: los dos de DDS (05/11 y 10/11) traían premio, «HONOR Y UN RECONOCIMIENTO EN EL APARTADO
+        # VITRINA», y el de CH del 01/08, «1 vs 1» y premio. Desde el 17/11 el lector los llama «COMPE SIN NOMBRE»
+        # (`anuncios.NO_NOMBRE`), y el del 10/11 se lleva la #604 por la hora: era el anuncio de MF DOOM Y MADLIB
+        # (revisión del 20/11/2026). ⚠️ El ítem no lleva los cupos: sólo `mod` y `pre` (ver `_calendario()`)
         if i.get('llave') or str(i.get('cuando')) > ahora or (_no_evento(i.get('nombre'))
                                                                 and not (i.get('mod') or i.get('pre'))):
             continue
@@ -2647,7 +2651,7 @@ def _sueltas(items, regs, LW, ahora):
 
 #: lo que un servidor publica en su canal de eventos y NO es un evento: no se lleva una llave por la hora, salvo que el
 #: anuncio traiga formato o premio (punto 39, 19/11/2026: la «NUEVA TEMPORADA» 1V1 de CEU del 01/11 sí era un evento)
-_NO_EVENTO =re.compile(r'(?i)horarios? de inscrip|equipo de trabajo|nuevo destino|nueva temporada|est[aá] aqu[ií]|se prende')
+_NO_EVENTO = re.compile(r'(?i)horarios? de inscrip|equipo de trabajo|nuevo destino|nueva temporada|est[aá] aqu[ií]|se prende')
 
 
 def _no_evento(nombre):
@@ -5119,8 +5123,18 @@ def _self_check():
          {'460': _ll('GODZ', 'SR', '2026-10-12T22:01:00')}, [None, None]),
         ('por la hora: más de 75 minutos, no', [_a('El bosque de Artemisa', 'SR', '2026-10-12T22:00:00')],
          {'460': _ll('GODZ', 'SR', '2026-10-12T23:30:00')}, [None]),
-        ('por la hora: lo que no es un evento («HORARIOS DE INSCRIPCION»), no', [_a('HORARIOS DE INSCRIPCION: ya', 'DDS', '2026-11-10T21:01:00')],
-         {'604': _ll('MF DOOM Y MADLIB EDICION 1', 'DDS', '2026-11-10T21:30:00')}, [None]),
+        # 📣 (revisión del 20/11/2026) lo que no es un evento, con un anuncio que de verdad no trae nada: «NUEVO DESTINO DE
+        # RED BULL CREW!!!» (ACAD, 30/10, msg 1565813734583173327, sin formato ni premio); la llave es armada, 20 minutos
+        # después. El caso de antes era «HORARIOS DE INSCRIPCION» sin su premio, y el anuncio real lo traía: va abajo
+        ('por la hora: lo que no es un evento («NUEVO DESTINO DE RED BULL CREW», ACAD, sin formato ni premio), no',
+         [_a('NUEVO DESTINO DE RED BULL CREW!!!', 'ACAD', '2026-10-30T19:44:45')],
+         {'990': _ll('LA COMPE DE ACAD', 'ACAD', '2026-10-30T20:05:00')}, [None]),
+        # y el de DDS del 10/11 tal cual era hasta el 17/11 (msg 1569819295305965670): con su premio es un evento, el de
+        # MF DOOM Y MADLIB, y se lleva la #604 por la hora
+        ('por la hora: «HORARIOS DE INSCRIPCION: ya» con su premio (DDS, 10/11) sí es un evento: se lleva la #604',
+         [dict(_a('HORARIOS DE INSCRIPCION: ya', 'DDS', '2026-11-10T21:01:25'),
+               pre='HONOR Y UN RECONOCIMIENTO EN EL APARTADO VITRINA (SI QUIERES PON EL Q QUIERAS)')],
+         {'604': _ll('MF DOOM Y MADLIB EDICION 1', 'DDS', '2026-11-10T21:30:00')}, ['604']),
         # 📣 punto 39 (19/11/2026): con formato o premio, el nombre de `_NO_EVENTO` sí es un evento
         ('por la hora: «NUEVA TEMPORADA» 1V1 con premio sí es un evento (CEU, 01/11; «INICIO» 10 min después)',
          [dict(_a('NUEVA TEMPORADA', 'CEU', '2026-11-01T20:51:25', mod='1V1'), pre='+ 5PT DEL RANKING')],
