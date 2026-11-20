@@ -110,7 +110,6 @@ def anuncio_de(sv, ahora=None):
 def llave_de(sv, guild, ahora=None):
     """La llave más nueva de ese servidor, de las últimas `HORAS`: `(título, [(ronda, [lados], ganador)])` o `None`."""
     import escuchar as E
-    import llaves_a_entrada as L
     ahora = ahora or dt.datetime.now(dt.timezone.utc)
     s = E.sesion()
     can = {cid: x for cid, x in ((E.conocidos() or {}).get('canales') or {}).items()
@@ -128,8 +127,30 @@ def llave_de(sv, guild, ahora=None):
             cands.append((t, h))
     if not cands:
         return None
-    h = max(cands, key=lambda x: x[0])[1]
-    rondas = [(r, comps, gan) for r, comps, gan, _por in E.resolver(h.get('texto') or '')]
+    return llave_desde(max(cands, key=lambda x: x[0])[1])
+
+
+def llave_desde(h, ids=None):
+    """`(título, [(ronda, [lados], ganador)])` de un mensaje de llave de `escuchar.barrer()`. `ids`: los del padrón y
+    las menciones de ese mensaje (`llaves_a_entrada.ids_de()`); el self-check pasa unos propios.
+
+    🔴 SE RESOLVÍA SIN `ids`, y una llave que escribe con menciones salía sin campeón (punto 40 de la auditoría del
+    19/11/2026): `escuchar.resolver()` reconoce `CAMPEÓN: <@id>` y el `<@id>` que pasó de ronda sólo con los nombres de
+    cada ID. Medido sobre la lectura del 19/11 (242 llaves): 20 de las 29 llaves de la T1 con menciones perdían el
+    campeón —todas las SNAKE INSIGNIA de SR, la LIGA INMORTAL de FRZ, la K.O.M VOL.10—; con `ids`, ninguna. Y lo que
+    quedaba se dibujaba «<@750718442050551858>»: la mención pasa a su nombre (`llaves_a_entrada.nombre_visible()`: el
+    del padrón o, si no, el que trae Discord), el lado y el ganador por el mismo camino, así la negrita sigue cayendo.
+
+    ⚠️ SÓLO `ids`, NI `conocidos` NI `quien` (los que pasa `llaves_a_entrada.filas_de()`): esos canonizan lo escrito
+    —ZETRYKO pasaba a «Zetryko», «dios» a «Dios 🇲🇽»— y `/llave` muestra la llave como se escribió (Dlx, 17/11/2026,
+    6.16: StaffLlave y `/llave` «son para saber quién escribió qué»). Una mención no es algo escrito: es una cuenta."""
+    import escuchar as E
+    import llaves_a_entrada as L
+    ids = L.ids_de(h) if ids is None else ids
+    # sólo el lado con una mención: el escrito queda letra por letra (el dibujo ya junta los espacios, `_nombre()`)
+    vis = lambda x: L.nombre_visible(x, ids) if x and E.MENCION.search(str(x)) else x   # noqa: E731
+    rondas = [(r, [vis(c) for c in comps or []], vis(gan))
+              for r, comps, gan, _por in E.resolver(h.get('texto') or '', ids=ids)]
     return (L.titulo(h.get('texto') or '') or 'La llave').strip(' _*~'), rondas
 
 
@@ -143,6 +164,23 @@ body{background:transparent}
 """
 
 
+def _et(t):
+    """Un instante UTC (`cuando.momento()` lo da sin zona) en hora del este, con su horario de verano o de invierno.
+
+    🔴 ERA `t - 4 h` FIJO, y desde el 01/11/2026 el este es UTC−5 (punto 40 de la auditoría del 19/11/2026): los 28
+    afiches de anuncios con hora calculada desde ese día salían con una hora de más —«qcyo rapeen 17» (FFA, 15/11, «en
+    30») a las 7:25 PM ET y era a las 6:25; la FINAL NACIONAL PLAZAS RED BULL CABRANA de URBF (`<t:1794772800:s>`) a las
+    4 PM y era a las 3—, y cerca de la medianoche, el día: «la palera del kachum» (FFA, msg 1566668944343830620) decía
+    LUN 02/11 y fue el domingo 01/11 a las 11:38 PM. Como `cuotas._et()`: el −4 queda sólo si falta la base de zonas."""
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=dt.timezone.utc)
+    try:
+        from zoneinfo import ZoneInfo
+        return t.astimezone(ZoneInfo('America/New_York'))
+    except Exception:                                    # noqa: BLE001
+        return t - dt.timedelta(hours=4)
+
+
 def html_afiche(a, sv, d):
     """El afiche cuadrado (1080) de un anuncio."""
     try:
@@ -151,13 +189,12 @@ def html_afiche(a, sv, d):
         t = dt.datetime.fromisoformat(t.replace('Z', '+00:00')) if t else None
     except Exception:                                    # noqa: BLE001
         t = None
+    et_ = _et(t) if t else None
     dias = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM']
-    cuando = ('%s %s' % (dias[(t - dt.timedelta(hours=4)).weekday()], (t - dt.timedelta(hours=4)).strftime('%d/%m'))
-              if t else (a.get('fecha') or 'HOY'))
+    cuando = '%s %s' % (dias[et_.weekday()], et_.strftime('%d/%m')) if et_ else (a.get('fecha') or 'HOY')
     hora = a.get('horario') or ''
     # ⚠️ «EN 1 HORA» es la hora relativa del momento del anuncio: el afiche se pide después y ya no es cierta
-    if not re.search(r'\d{1,2}\s*(?::\d{2})?\s*(?:am|pm|hs|h\b)|\d{1,2}:\d{2}', hora, re.I) and t:
-        et_ = t - dt.timedelta(hours=4)
+    if not re.search(r'\d{1,2}\s*(?::\d{2})?\s*(?:am|pm|hs|h\b)|\d{1,2}:\d{2}', hora, re.I) and et_:
         hora = et_.strftime('%I:%M %p').lstrip('0') + ' ET'
     cupos = a.get('cupo_total') or a.get('cupos_texto') or ''
     nom = re.sub(r'[_*~`#>]+', ' ', a.get('nombre') or 'Evento').strip()
@@ -1793,6 +1830,23 @@ def _self_check():
                        'a': {'n': 'Snow', 'k': 'snow', 'ovr': 92, 'carta': 'https://pub-a.r2.dev/snow/temporada.webp'},
                        'b': {'n': 'Pepe', 'k': 'pepe', 'ovr': 0, 'carta': ''}}, dict(d, sv='URBF'))
     _CARTAS_LIGA = _antes_cl
+
+    def _celdas_afiche(x):
+        return dict(re.findall(r'<div><span class="et">([^<]+)</span><b>([^<]*)</b></div>', html_afiche(x, 'FFA', d)))
+    # 🏆 las dos llaves reales del punto 40, con las menciones que trajo Discord en cada mensaje (sin el padrón: no
+    # depende de `datos/`)
+    _kom = llave_desde({'texto': (
+        '** • 🏔️ ╎K.O.M VOL.10╎ 🏔️ • **\n\n 🏔️`[ CUARTOS DE FINAL ]`🏔️\n⌞**🇵🇪Bootrax🇵🇪**⌝   ❄️   ⌞🇻🇪Lvel🇻🇪⌝ \n'
+        '⌞**🇨🇴Bloody🇨🇴**⌝   ❄️   ⌞🇵🇪Vilca🇵🇪⌝\n⌞**🇲🇦Yinn🇲🇦**⌝   ❄️   ⌞🇻🇪Number🇻🇪⌝\n'
+        '⌞**🇻🇪Makmah🇻🇪**⌝   ❄️   ⌞🇧🇷Keider🇧🇷⌝\n\n 🏔️`[ SEMIFINALES ]`🏔️\n⌞**🇵🇪⌝Bootrax🇵🇪**   ❄️   ⌞🇨🇴Bloody🇨🇴⌝\n'
+        '⌞🇲🇦Yinn🇲🇦⌝   ❄️   ⌞**🇻🇪Makmah🇻🇪**⌝\n\n 🏔️`[ FINAL ]`🏔️\n\n## ⌞🇵🇪Bootrax🇵🇪⌝   ❄️   ⌞🇻🇪Makmah🇻🇪⌝\n\n'
+        '**__CAMPEON:__** <@897942226955563068> \n\n**__SUBCAMPEON:__**  <@1122273746099638354> \n')},
+        ids={'897942226955563068': ['Geronimo', 'makmah_g'], '1122273746099638354': ['Bootrax D Callao', 'gianfraxruizescor11']})[1]
+    _chop = llave_desde({'texto': (
+        '[SEMIFINAL]\n➡️  [ Rizas] 🆚  [ <@425356695309516810> ]\n➡️  [ makma ] 🆚  [nc  ]\n** [LA FINAL] **\n'
+        '[ <@425356695309516810>  ] 🆚  [  <@897942226955563068> ]\n'
+        ':1erLugar:\xa0CAMPEÓN👑 🥇🏆  \xa0: < <@425356695309516810> > \n')},
+        ids={'425356695309516810': ['the0g.'], '897942226955563068': ['Geronimo', 'makmah_g']})[1]
     casos = [
         ('el VS de liga: afiche pegado con el color de la liga, su escena, la carta de liga de quien la tiene y la jornada',
          'lv-papel' in vl and '#F2C200' in vl and 'snow/liga-fmh-tricolor.webp?v=abc123' in vl and 'snow/temporada.webp' not in vl
@@ -1803,7 +1857,21 @@ def _self_check():
              for p in (_paleta_liga(c) for c in LIGA_COLOR.values()))),
         ('el afiche: el nombre sin los guiones bajos de Discord, la hora y la modalidad',
          'DESGRACIAS EN TOKYO VOL 27' in h and '9PM ARG' in h and '1VS1' in h and '__' not in h.split('<div class="nom">')[1][:40]),
+        ('🕐 el afiche en hora del este con su horario (punto 40, 19/11/2026): «qcyo rapeen 17» (FFA, 15/11, «en 30») a '
+         'las 6:25 PM y no 7:25, la FINAL NACIONAL de URBF (marca de Discord) a las 3 PM, «la palera del kachum» (FFA, '
+         '01/11) el domingo 01/11 a las 11:38 PM y no el lunes, y FMS CHILE (FRZ, 01/10, todavía UTC−4) igual que antes',
+         _celdas_afiche({'horario': 'en 30', 'cuando': '2026-11-15T22:55:37'}) == {'Cuándo': 'DOM 15/11', 'Hora': '6:25 PM ET'}
+         and _celdas_afiche({'horario': '<t:1794772800:s>', 'cuando': '2026-11-14T18:01:04'}).get('Hora') == '3:00 PM ET'
+         and _celdas_afiche({'horario': 'en 15', 'cuando': '2026-11-02T04:23:03'}) == {'Cuándo': 'DOM 01/11', 'Hora': '11:38 PM ET'}
+         and _celdas_afiche({'horario': 'EN 10 MINUTOS', 'cuando': '2026-10-02T00:02:44'}) == {'Cuándo': 'JUE 01/10', 'Hora': '8:12 PM ET'}),
         ('la llave: una columna por ronda y el campeón', ll.count('class="ronda"') == 2 and 'Campeón' in ll and '>Ana<' in ll),
+        ('🏆 /llave con el campeón escrito como mención (punto 40): K.O.M VOL.10 (FFA, 08/11, msg 1569111659346264206) '
+         'dice «CAMPEON: <@897942226955563068>» y la final queda de Makmah🇻🇪, con los nombres como se escribieron',
+         _kom[-1] == ('FINAL', ['Bootrax🇵🇪', 'Makmah🇻🇪'], 'Makmah🇻🇪') and _kom[0][1] == ['Bootrax🇵🇪', 'Lvel🇻🇪']),
+        ('/llave con los lados escritos como mención: el nombre de la cuenta y no «<@id>» (COMPE CHOP NUEVO CEO, CH, 14/11, '
+         'msg 1571061445796302879: la final y su CAMPEÓN, con las menciones que trajo Discord)',
+         _chop[-1] == ('FINAL', ['the0g.', 'Geronimo'], 'the0g.') and '&lt;@' not in html_llave('X', _chop, 'CH', d)
+         and '>the0g.<' in html_llave('X', _chop, 'CH', d).split('class="camp"')[1]),
         ('el vs: la tarjeta de uno, la silueta y el nombre del otro, el VS y el título',
          'snow/temporada.webp' in vs and 'Pepe &lt;i&gt;' in vs and '>VS<' in vs and 'EL CLÁSICO' in vs
          and 'class="sil"' in vs and '<b>X</b>' not in vs),
