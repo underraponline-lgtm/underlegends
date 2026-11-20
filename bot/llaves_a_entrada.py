@@ -6048,6 +6048,24 @@ def _self_check():
         _V_po = llave_de_veredictos_para(_g_po, E.llaves_de_veredictos(_rv_po))
         _f_po = filas_de(hallazgo_de_veredicto(_V_po, _hv_po), nombre='RANKED 2', fecha='13/11')[0] if _V_po else []
         _V_po2 = llave_de_veredictos_para(_g_po, E.llaves_de_veredictos(_rv_po[5:]))
+        # 🔁 y con la réplica (RANKED 2, #632): la de tres del organizador, y en #veredictos `# REPLICA : RAIZER VS
+        # DIOS` debajo. La leída hoy la funde; la guardada antes de la regla tenía el cuarto de más, y al cargarla se
+        # funde igual (`escuchar.sin_replicas_guardadas()`, lo que hace `main()` con `ver_llaves`)
+        _org_rp = _org_po.replace('[ Raizer ] vs [ Dios ]', "[ 4'C ] vs [ Raizer ] vs [ Dios ]")
+        _hv_rp = dict(_hv0, texto=_org_rp)
+        _rv_rp = [_fv(0, '# CUARTOS'), _fv(10, '## IZAYA VS MCAREPA'), _fv(20, 'MCAREPA'),
+                  _fv(30, "## RAIZER VS DIOS VS 4'C"), _fv(38, '# REPLICA : RAIZER VS DIOS'), _fv(40, '### DIOS'),
+                  _fv(50, '# FINAL'), _fv(60, '## MCAREPA VS DIOS'), _fv(70, 'Dios')]
+        _g_rp = {'llaves': [_hv_rp], 'plantel': plantel(_org_rp, {})}
+        _V_rp = (E.llaves_de_veredictos(_rv_rp) or [{}])[0]
+        _V_rpg = dict(_V_rp, batallas=_V_rp['batallas'][:2] + [['CUARTOS', ['REPLICA : RAIZER', 'DIOS'], 'DIOS',
+                                                                 'veredicto', []]] + _V_rp['batallas'][2:])
+
+        def _filas_rp(V):
+            V = llave_de_veredictos_para(_g_rp, [V])
+            return filas_de(hallazgo_de_veredicto(V, _hv_rp), nombre='RANKED 2', fecha='13/11')[0] if V else []
+        _f_rp, _f_rpg, _f_rpc = (_filas_rp(_V_rp), _filas_rp(E.sin_replicas_guardadas(_V_rpg)),
+                                 _filas_rp(_V_rpg))
         # 🔑 un nombre de dos letras vale sólo si Dlx dijo de quién es: «za» es Provenza (`_cortos_a_mano()`)
         _PERS[0] = ({'za': {'id:5'}, 'provenzal': {'id:5'}, 'zz': {'id:6'}}, {'id:5', 'id:6'})
         _CORTOS[0] = {'za'}
@@ -6619,6 +6637,16 @@ def _self_check():
          and sorted(f['ladoB'] for f in _f_po if f['ronda'] == 'filtros') == ['Nxuz', 'Sosatr']
          and tiene_campeon(_f_po)),
         ('… y la que empieza más adelante que la segunda ronda sigue sin reemplazar a nadie', _V_po2 is None),
+        ('RANKED 2 (#632) con la réplica: «REPLICA : RAIZER» no es nadie, ni leída hoy ni guardada de antes de la '
+         'regla —sin el cuarto de más, y con las 7 personas de la llave, no 8—',
+         bool(_f_rp) and _f_rp == _f_rpg
+         and not any('REPLICA' in (f['ladoA'] + f['ladoB']).upper() for f in _f_rp)
+         and sorted((f['ladoA'], f['ladoB']) for f in _f_rp if f['ronda'] == 'cuartos')
+         == [('DIOS', "4'C"), ('DIOS', 'RAIZER'), ('MCAREPA', 'IZAYA')]
+         and {f['participantes'] for f in _f_rp} == {7}),
+        ('… y sin fundirla, la guardada traía el cuarto de más y contaba 8 (la prueba mide algo)',
+         any('REPLICA' in (f['ladoA'] + f['ladoB']).upper() for f in _f_rpc)
+         and {f['participantes'] for f in _f_rpc} == {8}),
         ('filtros con nombres y sin batallas: se descarta',
          fase_sin_batallas('# COPA\nFILTROS\nAna\nBeto\nCaro\nDani\n'
                            'SEMIFINALES\nAna vs Beto\nCaro vs Dani\n'
@@ -7765,7 +7793,9 @@ def main():
     # las batallas y las llaves de #veredictos de esta lectura, también si vino guardada (`comparar_lector.py`): ver
     # `escuchar.ganador_por_veredicto()` y `llave_de_veredictos_para()`
     E._VER_BATALLAS[0] = info.get('ver_batallas') or E._VER_BATALLAS[0] or []
-    E._VER_LLAVES[0] = info.get('ver_llaves') or E._VER_LLAVES[0] or []
+    # 🔁 con la réplica fundida en su batalla (RANKED 2, #632): `escuchar.vidas()` ya lo hace con lo guardado, y esto
+    # cubre la lectura que vino guardada de antes de la regla, que no pasa por ahí. Hacerlo dos veces no cambia nada
+    E._VER_LLAVES[0] = [E.sin_replicas_guardadas(x) for x in (info.get('ver_llaves') or E._VER_LLAVES[0] or [])]
     n_ch, n_msg = info['canales'], info['mensajes']
     # 🔑 QUIÉN YA PUBLICÓ UNA LLAVE, con la lista entera —la pre-temporada
     # también cuenta—, antes de filtrar. Ver `llave_de_broma()`.

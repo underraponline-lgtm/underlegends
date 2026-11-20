@@ -432,6 +432,42 @@ for (const c of JSON.parse(readFileSync(join(aqui, 'llaves_casos.json'), 'utf8')
   ok(c.que, js(r) === js(c.llaves), `JS:     ${js(r).slice(0, 600)}\n      Python: ${js(c.llaves).slice(0, 600)}`);
 }
 
+// 🔁 «REPLICA : X» NO ES UNA PERSONA (RANKED 2, #632, FDS, 13/11/2026): el contrato de arriba trae la llave entera; esto
+// mira lo que el contrato no ve, igual que `escuchar._check_replica()`
+console.log('\n7b · la réplica no es una persona: «# REPLICA : RAIZER VS DIOS» (RANKED 2, #632)\n');
+{
+  const T1 = 1794616086002;
+  const fv = (seg, texto, autor = 'j8') => ({ id: String((BigInt(T1 + seg * 1000) - 1420070400000n) << 22n), canal: 'v',
+    sv: 'FDS', g: '77', autor, pub: T1 + seg * 1000, ed: T1 + seg * 1000, texto });
+  const lados = (rows) => LV.llavesDeVeredictos(rows).map((L) => L.batallas.map((b) => [b[0], b[1]]));
+  const gana = (rows, lado) => {
+    const b = [].concat(...LV.llavesDeVeredictos(rows).map((L) => L.batallas)).find((x) => x[1][0] === lado);
+    return b ? [b[2], b[3]] : null;
+  };
+  const g1 = gana([fv(395, '#  CUARTOS'), fv(427, '## RAIZER VS DIOS VS 4´C'), fv(435, '# REPLICA : RAIZER VS DIOS'),
+    fv(500, '### 4´C'), fv(610, '### DIOS')], 'RAIZER');
+  ok('la réplica se funde con «RAIZER VS DIOS VS 4´C» y los votos que siguen son sólo entre los de la réplica',
+    js(g1) === js(['DIOS', 'veredicto']), js(g1));
+  const g2 = gana([fv(0, '# CUARTOS'), fv(10, '## ANA VS BEA'), fv(20, 'ANA'), fv(21, 'ANA'), fv(22, 'BEA'),
+    fv(30, '# REPLICA: ANA VS BEA'), fv(40, 'BEA')], 'ANA');
+  ok('… y los votos de antes se borran: hubo réplica porque no decidieron', js(g2) === js(['BEA', 'veredicto']), js(g2));
+  const l3 = lados([fv(0, '# CUARTOS'), fv(10, '## ANA VS BEA VS CAMI'), fv(20, 'ANA'), fv(30, '# SEMIFINALES'),
+    fv(40, 'REPLICA: ANA VS BEA'), fv(50, 'ANA'), fv(60, '## Mcnadie vs Pichu (réplica)'), fv(70, 'Pichu'),
+    fv(80, '## REPLICAS VS BEA')]);
+  ok('NO se funde si sus lados no están en la anterior de ESA ronda: queda suya, sin la marca; «REPLICAS» es un nombre',
+    js(l3) === js([[['CUARTOS', ['ANA', 'BEA', 'CAMI']], ['SEMIFINALES', ['ANA', 'BEA']],
+      ['SEMIFINALES', ['Mcnadie', 'Pichu']], ['SEMIFINALES', ['REPLICAS', 'BEA']]]]), js(l3));
+  // en un 5 vidas sigue siendo su propia batalla, como la réplica que no se marca: «réplica» en la de antes
+  for (const tit of ['# REPLICA: ANA 🆚 BEA', '# ANA 🆚 BEA (réplica)']) {
+    const v5 = LV.veredictos([fv(0, '# ANA 🆚 BEA', 'org'), fv(10, 'ANA', 'a'), fv(11, 'BEA', 'b'), fv(20, tit, 'org'),
+      fv(30, 'ANA', 'a'), fv(31, 'ANA', 'b'), fv(40, '# ANA 🆚 CAMI', 'org'), fv(50, 'ANA', 'a'),
+      fv(60, '# CAMI 🆚 BEA', 'org'), fv(70, 'CAMI', 'a'), fv(80, '# BEA 🆚 ANA', 'org'), fv(90, 'BEA', 'a')]);
+    const b5 = v5.length ? v5[0].rondas[0].b.slice(0, 2).map((x) => [x[0], x[1], x[2]]) : [];
+    ok(`5 vidas con «${tit.slice(2)}»: la pareja, sin la marca, y la de antes con «réplica»`,
+      js(b5) === js([[['ANA', 'BEA'], '', 'votos 1–1 · réplica'], [['ANA', 'BEA'], 'ANA', 'votos 2–0']]), js(b5));
+  }
+}
+
 // 🔑 ¿DE QUÉ ANUNCIO ES ESTA LLAVE? (`LlaveVivo.deEvento()`, 05/10/2026). FFA anunció «DESGRACIAS EN TOKYO VOL 23 1v1»
 // y su llave dice «VOL 22 1v1»: por nombre no se juntan —a propósito— y la HUÉRFANA sí, con las reglas de
 // `_huerfanas()` de sheet/llaves_web.py. El texto y los anuncios son los de esa tarde.

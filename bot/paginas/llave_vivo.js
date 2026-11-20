@@ -1826,10 +1826,21 @@
   function menorId(a, b) {
     return a.length !== b.length ? a.length - b.length : a < b ? -1 : a > b ? 1 : 0;
   }
+  /* 🔁 LA RÉPLICA ESCRITA COMO TÍTULO NO ES OTRA PERSONA (19/11/2026): `# REPLICA : RAIZER VS DIOS` (RANKED 2, #632,
+     FDS, 13/11) son RAIZER y DIOS, no alguien llamado «REPLICA : RAIZER»; igual `Mcnadie vs Pichu (réplica)` (DDF,
+     26/10). Sólo la palabra sola: «REPLICAS» o «SIN RÉPLICA» al final no son la marca. `escuchar.REPLICA_ANTES` */
+  var REPLICA_ANTES = /^([\s#*_~>|`]*)r[eé]plica(?![\p{L}\p{N}])\s*[:：\-–—]*\s*/iu;
+  var REPLICA_ENTRE = /\s*\(\s*r[eé]plica\s*\)/giu;
+  function sinReplica(l) {
+    var s = String(l || ''), x = s.replace(REPLICA_ANTES, '$1').replace(REPLICA_ENTRE, '');
+    return { l: x, rep: x !== s };
+  }
+  /* ⚠️ en un 5 vidas la réplica sigue siendo su propia batalla: `vidasDeTanda()` ya le pone «réplica» a la de antes
+     cuando la de después es la misma pareja (`escuchar._titulo_batalla()`) */
   function tituloBatalla(t) {
     var ls = lineas(t);
     for (var i = 0; i < ls.length; i++) {
-      var ns = nombresDeLinea(ls[i].replace(/^\s*#+\s*/, ''));
+      var ns = nombresDeLinea(sinReplica(ls[i].replace(/^\s*#+\s*/, '')).l);
       if (ns.length === 2) return ns.map(sinMarcas);
     }
     return null;
@@ -2030,7 +2041,8 @@
         if (cur && pub - ult > TANDA_MS) { cerrar(cur); cur = null; }
         ult = pub;
         lineas(unirContinuadas(traducir(plano(m.texto || '')))).forEach(function (l) {
-          var r = buscarRonda(l), ns = nombresDeLinea(l);
+          // 🔁 la réplica no es otra persona: `# REPLICA : RAIZER VS DIOS` son RAIZER y DIOS (`REPLICA_ANTES`)
+          var sr = sinReplica(l), r = buscarRonda(l), ns = nombresDeLinea(sr.l);
           // 🔑 «# PLAY - OFF» abriendo la llave es la previa (RANKED 2, FDS, 13/11/2026): `escuchar.PLAY_OFF`. Se confirma en `cerrar()`
           if (!r && !ns.length && PLAY_OFF.test(l.trim())) {
             if (cur && cur.bats.length && cur.r && cur.r !== 'FILTROS') { cerrar(cur); cur = null; }
@@ -2051,6 +2063,19 @@
           }
           if (!cur || !cur.r) return;
           if (ns.length >= 2 && SEP.test(l)) {
+            // 🔁 y la réplica es la misma batalla (RANKED 2, #632): si TODOS sus lados están en la anterior de esta
+            // ronda, se funde con ella —los votos que siguen son de ésa, sólo entre los de la réplica, y los de antes se
+            // borran—; si no, queda como su propia batalla, sin la marca (`escuchar.llaves_de_veredictos()`)
+            var ant = cur.bats.length ? cur.bats[cur.bats.length - 1] : null;
+            var ladosR = ns.map(function (x) { return norm(sinMarcas(x)); });
+            if (sr.rep && ant && ant.r === cur.r && ladosR.every(function (k) {
+              return k && ant.lados.some(function (x) { return norm(x) === k; });
+            })) {
+              ant.votos = [];
+              ant.rep = ant.lados.filter(function (x) { return ladosR.indexOf(norm(x)) >= 0; });
+              cur.ed = Math.max(cur.ed, +m.ed || pub);
+              return;
+            }
             if (trasLaFinal(cur.bats.map(function (b) { return [b.r, b.lados, ganadorVotos(b.votos)]; }), ns.map(sinMarcas))) {
               cerrar(cur); cur = null; return;
             }
@@ -2061,7 +2086,7 @@
           if (cur.bats.length) {
             var k = norm(String(l).replace(/^\s*#+\s*/, '').replace(MARCAS, ''));
             var b = cur.bats[cur.bats.length - 1];
-            var hits = b.lados.filter(function (x) { var n = norm(x); return n && (n === k || (n.length > 2 && k.indexOf(n) >= 0)); });
+            var hits = (b.rep || b.lados).filter(function (x) { var n = norm(x); return n && (n === k || (n.length > 2 && k.indexOf(n) >= 0)); });
             if (hits.length === 1) { b.votos.push(hits[0]); cur.ed = Math.max(cur.ed, +m.ed || pub); }
           }
         });

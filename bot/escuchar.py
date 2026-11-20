@@ -4759,10 +4759,42 @@ def _lineas(t):
     return str(t or '').splitlines()
 
 
+# 🔁 LA RÉPLICA ESCRITA COMO TÍTULO DE BATALLA NO ES OTRA PERSONA (19/11/2026). RANKED 2 (#632, FDS, 13/11) votó en
+# #veredictos `## RAIZER VS DIOS VS 4´C` y, ocho segundos después, `# REPLICA : RAIZER VS DIOS`: el lado se leía
+# «REPLICA : RAIZER», una persona que no existe. Esa llave abrió una pregunta de identidad que el ciclo contestó solo
+# —quedó el alias basura «replicaraizer» en `datos/akas.json`, que NO se toca: un nombre ya guardado no se toca—, se
+# cargó con un cuarto de más («Dios vs REPLICA : RAIZER») y contó un participante de más. En `datos/jurados.json`, 5 de
+# 590 batallas tienen un lado así —VILCA y Pichu del 26/10, RAIZER del 13/11, MATO y ARTEZZY del 14/11— y esos votos no
+# cruzan con la llave. Es el mismo `REPLICA: MATO VS LRS` de FDS y el `Mcnadie vs Pichu (réplica)` de DDF.
+# ⚠️ Sólo la palabra sola —«RÉPLICA:» al principio, «(réplica)» en cualquier lado—: «REPLICAS» o «JUANPA SE LA LLEVA
+# SIN RÉPLICA» no son la marca. Ver `_sin_replica()`.
+REPLICA_ANTES = re.compile(r'^([\s#*_~>|`]*)r[eé]plica(?![^\W_])\s*[:：\-–—]*\s*', re.I)
+REPLICA_ENTRE = re.compile(r'\s*\(\s*r[eé]plica\s*\)', re.I)
+
+
+def _sin_replica(l):
+    """`(renglón sin la marca de réplica, si la tenía)`: `# REPLICA : RAIZER VS DIOS` -> `('# RAIZER VS DIOS', True)`.
+    Ver `REPLICA_ANTES`. Sirve igual para un lado suelto (`REPLICA : RAIZER` -> `RAIZER`)."""
+    s = str(l or '')
+    x = REPLICA_ENTRE.sub('', REPLICA_ANTES.sub(r'\1', s, count=1))
+    return x, x != s
+
+
+def _renglon_batalla(l):
+    """El renglón de un título de #veredictos listo para `nombres_de_linea()`: sin el `#` y sin la marca de réplica."""
+    return _sin_replica(re.sub(r'^\s*#+\s*', '', l))[0]
+
+
 def _titulo_batalla(t):
-    """`[A, B]` si el mensaje es el título de una batalla, o `None`."""
+    """`[A, B]` si el mensaje es el título de una batalla, o `None`.
+
+    🔁 La réplica (`# REPLICA : RAIZER VS DIOS`, RANKED 2, #632) es la misma pareja, no alguien llamado «REPLICA :
+    RAIZER»: ver `REPLICA_ANTES`. ⚠️ Y SIGUE SIENDO SU PROPIA BATALLA: la funde `_vidas_de_tanda()`, que ya pone
+    «réplica» a la de antes cuando la de después es la misma pareja, y `subir_web._replicas()` cuenta las réplicas
+    justamente así, la misma pareja votada dos veces seguidas. En la llave como se jugó sí se funde: ver
+    `llaves_de_veredictos()`."""
     for l in _lineas(t):
-        ns = nombres_de_linea(re.sub(r'^\s*#+\s*', '', l))
+        ns = nombres_de_linea(_renglon_batalla(l))
         if len(ns) == 2:
             return [_sin_marcas(x) for x in ns]
     return None
@@ -4948,7 +4980,7 @@ def _tandas(rows):
             tanda['ult'] = pub
             tanda['ed'] = max(tanda['ed'], int(m.get('ed') or pub))
             t = traducir(plano(m.get('texto') or ''))
-            filas_b = [ns for ns in (nombres_de_linea(re.sub(r'^\s*#+\s*', '', l)) for l in _lineas(t)) if len(ns) >= 2]
+            filas_b = [ns for ns in (nombres_de_linea(_renglon_batalla(l)) for l in _lineas(t)) if len(ns) >= 2]
             # 📋 UN MENSAJE CON DOS BATALLAS O MÁS ES LA RONDA ENTERA, NO UN TÍTULO (18/11/2026). FFA y URBF ponen la ronda
             # en UN mensaje —una batalla por renglón— y cada jurado vota editando SU mensaje toda la noche. Acá se tomaba
             # el primer renglón como la batalla y la última versión de cada jurado como su voto a ésa: 16 batallas así en
@@ -5190,6 +5222,45 @@ def hasta_la_final(batallas):
     return batallas
 
 
+def replicas_fundidas(batallas):
+    """🔁 Las batallas de una llave de #veredictos ya guardada, con la réplica fundida en la batalla anterior, como la
+    arma hoy `llaves_de_veredictos()`. Para las que se guardaron antes de la regla: RANKED 2 (#632, FDS, 13/11/2026)
+    quedó en `datos/veredictos.json` con `[CUARTOS, [REPLICA : RAIZER, DIOS], DIOS]` debajo de la de tres, y ese canal
+    ya no se relee (`VER_HORAS`). Si la réplica tenía ganador, ése es el de la batalla anterior, con su razón; si sus
+    lados no están todos en la anterior de la misma ronda, se queda, sólo sin la marca. No toca la lista que recibe."""
+    def sin(x):
+        s, rep = _sin_replica(x)
+        return s.strip() if rep else x
+    out = []
+    for b in batallas or ():
+        lados = [sin(x) for x in b[1]]
+        if lados == list(b[1]):
+            out.append(b)
+            continue
+        gan = sin(b[2]) if b[2] else b[2]
+        ant, ks = (out[-1] if out else None), {norm(x) for x in lados}
+        if ant and ant[0] == b[0] and all(ks) and ks <= {norm(x) for x in ant[1]}:
+            ant = list(ant)
+            if gan:
+                ant[2] = next((x for x in ant[1] if norm(x) == norm(gan)), gan)
+                if len(b) > 3 and len(ant) > 3:
+                    ant[3] = b[3]
+            out[-1] = ant
+            continue
+        nb = [b[0], lados, gan] + list(b[3:])
+        if len(nb) > 4 and nb[4]:
+            nb[4] = [sin(x) for x in nb[4]]
+        out.append(nb)
+    return out
+
+
+def sin_replicas_guardadas(llave_v):
+    """La llave de #veredictos guardada, con `replicas_fundidas()` y su `texto` rehecho; la misma si no tenía réplica."""
+    bs = llave_v.get('batallas') or []
+    nuevas = replicas_fundidas(bs)
+    return dict(llave_v, batallas=nuevas, texto=_texto_llave_v(nuevas)) if nuevas != list(bs) else llave_v
+
+
 def _texto_llave_v(batallas):
     """El `texto` de una llave de #veredictos, de sus batallas: el mismo formato que arma `llaves_de_veredictos()`."""
     lineas, ult = [], None
@@ -5277,7 +5348,9 @@ def llaves_de_veredictos(rows):
             t = traducir(plano(m.get('texto') or ''))
             for l in unir_continuadas(t).splitlines():
                 r = RONDA.search(l)
-                ns = nombres_de_linea(l)
+                # 🔁 la réplica no es otra persona: `# REPLICA : RAIZER VS DIOS` son RAIZER y DIOS (`REPLICA_ANTES`)
+                l_sin, rep = _sin_replica(l)
+                ns = nombres_de_linea(l_sin)
                 # 🔑 «# PLAY - OFF» abriendo la llave es la previa (RANKED 2, FDS, 13/11/2026: abajo «## NXUZ VS DIOS VS
                 # SOSATR», que se tiraba por no tener título): ver `PLAY_OFF`. Se confirma en `cerrar()`. Sólo si abre
                 # una llave —después de otra que ya se jugó, vuelve para atrás y la corta, como cualquier ronda—
@@ -5311,6 +5384,22 @@ def llaves_de_veredictos(rows):
                 if not cur or not cur['r']:
                     continue
                 if len(ns) >= 2 and SEP.search(l):
+                    # 🔁 Y LA RÉPLICA ES LA MISMA BATALLA, NO UNA NUEVA (RANKED 2, #632, FDS, 13/11/2026). Debajo de
+                    # `## RAIZER VS DIOS VS 4´C` vino `# REPLICA : RAIZER VS DIOS` y el voto `### DIOS`: era un cuarto
+                    # de más, y sólo sacar la marca no alcanzaba —«Dios vs Raizer» quedaba dos veces en cuartos, y
+                    # el que aparece dos veces en una ronda es un revivido: `repetidos_en_la_primera()` le suma un
+                    # lugar a la escala por cada uno—. Si TODOS sus lados están en la batalla anterior de esta ronda,
+                    # se funde con ella: no suma un renglón y los votos que siguen son de esa batalla, sólo entre los
+                    # de la réplica. Los de antes se borran: hubo réplica porque no decidieron. Si no están todos,
+                    # queda como su propia batalla, ya sin la marca: pegarla a otra sería darle el voto a la batalla
+                    # equivocada (DDF, 26/10: «Mcnadie vs Pichu (réplica)» sin una Mcnadie–Pichu antes)
+                    ant = cur['bats'][-1] if cur['bats'] else None
+                    lados_r = {norm(_sin_marcas(x)) for x in ns}
+                    if (rep and ant and ant['r'] == cur['r'] and all(lados_r)
+                            and lados_r <= {norm(x) for x in ant['lados']}):
+                        ant['votos'], ant['rep'] = [], [x for x in ant['lados'] if norm(x) in lados_r]
+                        cur['ed'] = max(cur['ed'], int(m.get('ed') or pub))
+                        continue
                     if tras_la_final([[b['r'], b['lados'], _ganador_votos(b['votos'])] for b in cur['bats']],
                                      [_sin_marcas(x) for x in ns]):
                         cerrar(cur)
@@ -5326,7 +5415,8 @@ def llaves_de_veredictos(rows):
                 if cur['bats']:
                     k = norm(MARCAS.sub('', re.sub(r'^\s*#+\s*', '', l)))
                     b = cur['bats'][-1]
-                    hits = [x for x in b['lados'] if norm(x) and (norm(x) == k or (len(norm(x)) > 2 and norm(x) in k))]
+                    hits = [x for x in (b.get('rep') or b['lados'])
+                            if norm(x) and (norm(x) == k or (len(norm(x)) > 2 and norm(x) in k))]
                     if len(hits) == 1:
                         b['votos'].append(hits[0])
                         cur['ed'] = max(cur['ed'], int(m.get('ed') or pub))
@@ -5689,6 +5779,8 @@ def vidas(s, mem, guilds, completo):
         bs = hasta_la_final(x['batallas'])
         if len(bs) < len(x['batallas']):
             lls[k] = dict(x, batallas=bs, texto=_texto_llave_v(bs))
+    # 🔁 y con la réplica fundida en su batalla, si se guardó antes de la regla (RANKED 2, #632): `replicas_fundidas()`
+    lls = {k: sin_replicas_guardadas(x) for k, x in lls.items()}
     for x in llaves_de_veredictos(filas):
         lls[x['id']] = x
     lls = {k: x for k, x in lls.items() if ahora_ms - int(x.get('pub') or 0) <= VER_DIAS * 86400000
@@ -6169,6 +6261,7 @@ def _self_check():
     mal += _check_mencion_siguiente()
     mal += _check_corona()
     mal += _check_con_y()
+    mal += _check_replica()
     print('\n  la Parte 2 de la guía: cupo vacío, letras de fantasía')
     casos = [
         ('`X 🆚 [SUPLENTE]` no es una batalla',
@@ -7334,6 +7427,110 @@ def _check_llave_veredictos():
              fila(0, '# PLAYOFFS'), fila(10, '## ANA VS BEA'), fila(20, 'ANA'), fila(30, '## CAMI VS DORA'),
              fila(40, 'CAMI'), fila(50, '# FINAL'), fila(60, '## ANA VS CAMI'), fila(70, 'ANA')])]
          == [(['FINAL'], fila(50, '')['id'], '`[ FINAL ]`\n⌞ANA⌝ 🆚 ⌞CAMI⌝')]),
+    ]:
+        print('   %s %s' % ('✅' if ok else '❌', que))
+        mal += 0 if ok else 1
+    return mal
+
+
+def _check_replica():
+    """🔁 «REPLICA : X» no es una persona (RANKED 2, #632, FDS, 13/11/2026): ni en el título ni en la llave como se jugó.
+
+    Las filas de RANKED 2 son las de verdad —el texto y los segundos, como en `bot/llaves_casos.json`— hasta su final;
+    lo de después es RAP SIN GROSERIAS #6, que ya mira `_check_llave_veredictos()`."""
+    print('\n  la réplica no es una persona: «REPLICA : RAIZER VS DIOS» (RANKED 2, #632)')
+    t0 = 1794616086002                     # 14/11/2026 00:28 UTC: «# RANKED #2» en el #veredictos de FDS
+
+    def fila(seg, texto, autor='j8'):
+        ms = t0 + seg * 1000
+        return {'id': str((ms - _EPOCA_DISCORD) << 22), 'canal': 'v', 'sv': 'FDS', 'g': '77', 'autor': autor,
+                'pub': ms, 'ed': ms, 'texto': texto}
+    r632 = [fila(0, '# <:FDSARGENTINA:1543046627089059900> RANKED #2'), fila(6, '# PLAY - OFF'),
+            fila(26, '## NXUZ VS DIOS VS SOSATR'), fila(29, '### DIOS'), fila(395, '#  CUARTOS'),
+            fila(427, '## RAIZER VS DIOS VS 4´C'), fila(435, '# REPLICA : RAIZER VS DIOS'), fila(610, '### DIOS'),
+            fila(1329, '## MC AREPA PASA DEFRENTE'), fila(1339, '## CRAKERO VS CRISZJ'), fila(1433, '### crakero'),
+            fila(1797, '## SORAYA VS ARTEZZY'), fila(1810, 'Ganador:  ARTEZZY', 'j3'), fila(1848, '# SEMIFINALES'),
+            fila(1855, '## MC AREPA VS CRAKERO'), fila(2368, '### CRAKERO'), fila(2461, '## ARTEZZY VS DIOS'),
+            fila(2958, 'Dios', 'j4'), fila(3012, '# 3ER PUESTO'), fila(3017, '## MCAREPA VS ARTEZZY'),
+            fila(3265, 'Ganador: MC Arepa', 'j3'), fila(3685, '# FINAL'), fila(3692, '## DIOS VS CRAKERO'),
+            fila(3714, 'https://klipy.com/gifs/martesdehuevos-juevesdecocido-juanjo-dios'),
+            fila(3716, 'Se la lleva', 'j4')]
+    L = (llaves_de_veredictos(r632) or [{}])[0]
+    bs = L.get('batallas') or []
+    cuartos = [b for b in bs if b[0] == 'CUARTOS']
+    en_cuartos = [norm(x) for b in cuartos for x in b[1]]
+    # cómo quedó guardada en `datos/veredictos.json` (sin el play-off, que se leyó después), y la de DDF del 07/11
+    g632 = [['CUARTOS', ['RAIZER', 'DIOS', '4´C'], 'DIOS', 'ronda siguiente', []],
+            ['CUARTOS', ['REPLICA : RAIZER', 'DIOS'], 'DIOS', 'veredicto', []],
+            ['CUARTOS', ['CRAKERO', 'CRISZJ'], 'CRAKERO', 'veredicto', []],
+            ['CUARTOS', ['SORAYA', 'ARTEZZY'], 'ARTEZZY', 'veredicto', []],
+            ['SEMIFINALES', ['MC AREPA', 'CRAKERO'], 'CRAKERO', 'veredicto', []],
+            ['SEMIFINALES', ['ARTEZZY', 'DIOS'], 'DIOS', 'veredicto', []],
+            ['TERCER LUGAR', ['MCAREPA', 'ARTEZZY'], 'MCAREPA', 'veredicto', []],
+            ['FINAL', ['DIOS', 'CRAKERO'], 'DIOS', 'veredicto', []]]
+    gddf = [['SEMIFINALES', ['CARLOS', '19'], '19', 'ronda siguiente', []],
+            ['SEMIFINALES', ['REPLICA: CARLOS', '19'], '19', 'ronda siguiente', []],
+            ['SEMIFINALES', ['NEXUS', 'DREXX'], 'DREXX', 'ronda siguiente', []]]
+    x632 = sin_replicas_guardadas({'id': '1', 'batallas': g632, 'texto': _texto_llave_v(g632)})
+    sin_rep = {'id': '2', 'batallas': [list(b) for b in bs], 'texto': 'x'}
+
+    def gana(rows, lado):
+        b = next((b for L_ in llaves_de_veredictos(rows) for b in L_['batallas'] if b[1][0] == lado), None)
+        return (b[2], b[3]) if b else None
+    # un 5 vidas con la réplica marcada: la de antes queda sin ganador y con «réplica», como la que no se marca
+    v5 = veredictos([fila(0, '# ANA 🆚 BEA'), fila(10, 'ANA', 'a'), fila(11, 'BEA', 'b'),
+                     fila(20, '# REPLICA: ANA 🆚 BEA'), fila(30, 'ANA', 'a'), fila(31, 'ANA', 'b'),
+                     fila(40, '# ANA 🆚 CAMI'), fila(50, 'ANA', 'a'), fila(60, '# CAMI 🆚 BEA'), fila(70, 'CAMI', 'a'),
+                     fila(80, '# BEA 🆚 ANA'), fila(90, 'BEA', 'a')])
+    mal = 0
+    for que, ok in [
+        ('el título de la réplica es la pareja: «# REPLICA : RAIZER VS DIOS» (FDS, 13/11), «REPLICA: MATO VS LRS» y '
+         '«REPLICA: ARTEZZY VS TELMEX» (FDS, 14/11), «Mcnadie vs Pichu (réplica)» (DDF, 26/10)',
+         [_titulo_batalla(t) for t in ('# REPLICA : RAIZER VS DIOS', 'REPLICA: MATO VS LRS',
+                                       'REPLICA: ARTEZZY VS TELMEX', 'Mcnadie vs Pichu (réplica)')]
+         == [['RAIZER', 'DIOS'], ['MATO', 'LRS'], ['ARTEZZY', 'TELMEX'], ['Mcnadie', 'Pichu']]),
+        ('… y así cruza con la llave: el voto de la réplica es de MATO contra LRS, no de «REPLICA: MATO»',
+         [(b['a'], b['b'], b['ganador']) for b in batallas_veredicto([fila(0, 'REPLICA: MATO VS LRS'),
+                                                                      fila(10, '### LRS', 'j1')])]
+         == [('MATO', 'LRS', 'LRS')]),
+        ('NO es la marca: «REPLICAS» es un nombre, y «SIN RÉPLICA» al final del renglón no es un título',
+         _titulo_batalla('REPLICAS vs BEA') == ['REPLICAS', 'BEA']
+         and _titulo_batalla('# 🇨🇴 JUANPA SE LA LLEVA SIN RÉPLICA') is None),
+        ('en un 5 vidas la réplica sigue siendo su propia batalla: la de antes, sin ganador y con «réplica»',
+         bool(v5) and [b[:3] for b in v5[0]['batallas'][:2]]
+         == [[['ANA', 'BEA'], '', 'votos 1–1 · réplica'], [['ANA', 'BEA'], 'ANA', 'votos 2–0']]),
+        ('#632 en la llave como se jugó: la réplica se funde con «RAIZER VS DIOS VS 4´C» y su voto la decide',
+         [(b[1], b[2], b[3]) for b in cuartos] == [(['RAIZER', 'DIOS', '4´C'], 'DIOS', 'veredicto'),
+                                                  (['CRAKERO', 'CRISZJ'], 'CRAKERO', 'veredicto'),
+                                                  (['SORAYA', 'ARTEZZY'], 'ARTEZZY', 'veredicto')]),
+        ('… sin «REPLICA» en ningún lado, nadie dos veces en cuartos y 10 personas (8 + SOSATR y NXUZ del play-off)',
+         'REPLICA' not in (L.get('texto') or '').upper() and not any('REPLICA' in x.upper() for b in bs for x in b[1])
+         and len(en_cuartos) == len(set(en_cuartos)) == 7
+         and len({norm(x) for b in bs for x in b[1]}) == 10),
+        ('… y los votos que siguen son sólo entre los de la réplica: «### 4´C» después no cuenta',
+         gana([fila(395, '#  CUARTOS'), fila(427, '## RAIZER VS DIOS VS 4´C'), fila(435, '# REPLICA : RAIZER VS DIOS'),
+               fila(500, '### 4´C'), fila(610, '### DIOS')], 'RAIZER') == ('DIOS', 'veredicto')),
+        ('… y los de antes se borran: hubo réplica porque no decidieron',
+         gana([fila(0, '# CUARTOS'), fila(10, '## ANA VS BEA'), fila(20, 'ANA'), fila(21, 'ANA'), fila(22, 'BEA'),
+               fila(30, '# REPLICA: ANA VS BEA'), fila(40, 'BEA')], 'ANA') == ('BEA', 'veredicto')),
+        ('NO se funde si sus lados no están en la batalla anterior de ESA ronda: queda suya, sin la marca',
+         [[b[0], b[1]] for L_ in llaves_de_veredictos([
+             fila(0, '# CUARTOS'), fila(10, '## ANA VS BEA VS CAMI'), fila(20, 'ANA'),
+             fila(30, '# SEMIFINALES'), fila(40, 'REPLICA: ANA VS BEA'), fila(50, 'ANA'),
+             fila(60, '## Mcnadie vs Pichu (réplica)'), fila(70, 'Pichu')]) for b in L_['batallas']]
+         == [['CUARTOS', ['ANA', 'BEA', 'CAMI']], ['SEMIFINALES', ['ANA', 'BEA']],
+             ['SEMIFINALES', ['Mcnadie', 'Pichu']]]),
+        ('la guardada antes de la regla (`datos/veredictos.json`) queda como la que se lee hoy, sin la previa',
+         x632['batallas'] == [b for b in bs if b[0] != 'FILTROS'] and 'REPLICA' not in x632['texto']),
+        ('… también la de DDF del 07/11 («REPLICA: CARLOS 🆚 19» debajo de «CARLOS 🆚 19»), y dos veces da lo mismo',
+         replicas_fundidas(gddf) == [gddf[0], gddf[2]]
+         and replicas_fundidas(replicas_fundidas(g632)) == replicas_fundidas(g632)
+         and gddf[1][1] == ['REPLICA: CARLOS', '19']),
+        ('… y si la réplica dio otro ganador, manda la réplica',
+         replicas_fundidas([['FINAL', ['ANA', 'BEA'], 'ANA', 'veredicto', []],
+                            ['FINAL', ['REPLICA: ANA', 'BEA'], 'BEA', 'veredicto', []]])
+         == [['FINAL', ['ANA', 'BEA'], 'BEA', 'veredicto', []]]),
+        ('… y la que no tiene réplica no se toca', sin_replicas_guardadas(sin_rep) is sin_rep),
     ]:
         print('   %s %s' % ('✅' if ok else '❌', que))
         mal += 0 if ok else 1
