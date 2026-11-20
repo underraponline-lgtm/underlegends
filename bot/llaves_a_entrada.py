@@ -983,13 +983,118 @@ def _iso_de(ms):
     return datetime.datetime.fromtimestamp(int(ms) / 1000.0, datetime.timezone.utc).isoformat(timespec='seconds')
 
 
-def llave_de_veredictos_para(g, llaves_v=None):
+#: «REPLICA : RAIZER 🆚 DIOS» (RANKED 2, FDS, 13/11/2026): la réplica anotada como batalla en #veredictos
+_REPLICA_V = re.compile(r'(?i)^\s*r[eé]plica\b\s*[:.\-–]?\s*')
+
+
+def _cobertura(V, rs, quien=None):
+    """`(faltan, sobran)`: lo que una llave de #veredictos (`V`) y la del organizador (`rs`, `escuchar.rondas_de()`) no
+    comparten, BATALLA CON BATALLA y en todas las rondas. Pura (salvo `quien`, `personas()`).
+
+    🔴 #556 «la palera del edi» (FFA, 01/11/2026) y #564 «Rayos y Centellas» (URBF, 03/11/2026): la de #veredictos
+    estaba recortada y reemplazó a la del organizador. A la de #556 le faltaban el octavo de seis (lrs, lisen, makmah,
+    Monet, Kravitz, geoka) y dos de los cuatro cuartos; a la de #564, la triple Miniboy/Dominik/Lizeninn. El chequeo
+    miraba sólo la 1.ª ronda, con un 75 % que las dos pasaban (3 de 4), y contaba la réplica como batalla.
+
+    Cada batalla del organizador busca la de #veredictos de su misma ronda con la que comparte más gente (por nombre,
+    con el mismo nombre escrito más largo —PRAISERIZA y PRAISERIZAS— o casi igual —MR STILL BALIN y mr still ballin—,
+    o por ser la misma persona con `quien`), una con una. La réplica de #veredictos no es una batalla: su renglón dice
+    «réplica» o repite a la gente de la batalla de antes. Lo del organizador que queda sin pareja es:
+
+      · `nadie`  ninguno de sus lados aparece en #veredictos: no se jugó. Es la tolerancia que nació con la DOS
+                 GENERACIONES VOL 2 (FFA, 01/10/2026: «un octavo sin nadie»)
+      · `wo`     un 1 contra 1 en el que uno aparece y el otro no aparece en toda la noche: no se presentó. Es la ①
+                 de #632 RANKED 2 (FDS, 13/11/2026: Izaya tachado y jugando en la ACADEMIA a esa hora), que Dlx aprobó
+                 así el 16/11/2026 (5.65)
+      · `falta`  todo lo demás: la batalla se jugó —dos de sus lados estaban esa noche, o en una de tres o más pasó
+                 alguien— y #veredictos no la tiene
+
+    `faltan` son las `(ronda, lados, clase)` sin pareja, de las tres clases; `sobran`, las batallas de #veredictos sin
+    pareja en la del organizador (la DOS GENERACIONES: el octavo de Zignos, Abyssus, Korey, Eyou y Tayo).
+    """
+    import difflib
+
+    def k(x):
+        return E.norm(E.HISTORIA.sub('', _REPLICA_V.sub('', str(x or ''))))
+
+    def igual(a, b):
+        ka, kb = k(a), k(b)
+        if not ka or not kb:
+            return False
+        if ka == kb or (min(len(ka), len(kb)) >= 4 and (ka.startswith(kb) or kb.startswith(ka))):
+            return True
+        if min(len(ka), len(kb)) >= 5 and difflib.SequenceMatcher(None, ka, kb).ratio() >= 0.88:
+            return True
+        if quien is not None:
+            qa, qb = quien(a), quien(b)
+            return bool(qa and qb and qa & qb)
+        return False
+
+    ver = [(E.ALIAS.get(b[0], b[0]), list(b[1])) for b in batallas_sin_replica(V, igual)]
+    org = [(E.ALIAS.get(r[0], r[0]), list(b)) for r in rs for b in r[1] if b]
+    # 🔑 LA PAREJA DE MÁS GENTE EN COMÚN PRIMERO, en toda la ronda: en #556 «MR STILL BALIN 🆚 BLITZ 🆚 LISEN» comparte
+    # uno con el octavo de seis (lisen) y dos con el de tres (BLITZ y mr still ballin), y es del de tres
+    pares = sorted(((sum(1 for x in lados if any(igual(x, y) for y in vl)), -i, -j)
+                    for i, (r, lados) in enumerate(org) for j, (vr, vl) in enumerate(ver) if vr == r), reverse=True)
+    de_org, de_ver = set(), set()
+    for n, i, j in pares:
+        if n > 0 and -i not in de_org and -j not in de_ver:
+            de_org.add(-i)
+            de_ver.add(-j)
+    faltan = []
+    for i, (r, lados) in enumerate(org):
+        if i in de_org:
+            continue
+        hay = [x for x in lados if any(igual(x, y) for _vr, vl in ver for y in vl)]
+        faltan.append((r, lados, 'nadie' if not hay else 'wo' if len(lados) == 2 and len(hay) == 1 else 'falta'))
+    sobran = [(r, lados) for j, (r, lados) in enumerate(ver) if j not in de_ver]
+    return faltan, sobran
+
+
+def batallas_sin_replica(V, igual=None):
+    """Las batallas de una llave de #veredictos sin la réplica, que no es otra batalla: el renglón que dice «réplica»
+    («REPLICA : RAIZER 🆚 DIOS», #632 RANKED 2, FDS, 13/11/2026) o el que vuelve a nombrar sólo a gente de la batalla de
+    antes, en la misma ronda. `igual(a, b)`: si dos nombres son el mismo (por defecto, `escuchar.norm()`)."""
+    igual = igual or (lambda a, b: bool(E.norm(a)) and E.norm(_REPLICA_V.sub('', a)) == E.norm(_REPLICA_V.sub('', b)))
+    out, ant = [], None
+    for b in V.get('batallas') or ():
+        lados = list(b[1])
+        if ant is not None and ant[0] == b[0] and (any(_REPLICA_V.match(str(x)) for x in lados) or (
+                len(lados) >= 2 and all(any(igual(x, y) for y in ant[1]) for x in lados))):
+            continue
+        out.append(b)
+        ant = b
+    return out
+
+
+def _dichas(bats, n=3):
+    """«octavos: A 🆚 B · cuartos: C 🆚 D» de unas `(ronda, lados, …)`, las primeras `n` y cuántas más."""
+    t = ' · '.join('%s: %s' % (b[0].lower(), ' 🆚 '.join(b[1])) for b in bats[:n])
+    return t + (' y %d más' % (len(bats) - n) if len(bats) > n else '')
+
+
+def llave_de_veredictos_para(g, llaves_v=None, motivo=None, elegida=None):
     """La llave de #veredictos que es ESTE evento y está completa, o `None`. Ver `hallazgo_de_veredicto()`.
 
     Tiene que ser del mismo servidor, de entre 3 horas antes de la llave y 6 después de su último toque, con la mayoría
     de la gente en común (`escuchar.veredicto_de()`), con su final decidida (`escuchar.completa()`), y tiene que
-    EMPEZAR donde empieza la llave del organizador: la misma primera ronda, con al menos 3 de cada 4 de sus batallas.
-    Una de veredictos que arrancó a mitad del evento dejaría afuera las primeras rondas. Si dos sirven, ninguna.
+    EMPEZAR donde empieza la llave del organizador: la misma primera ronda, con al menos 3 de cada 4 de sus batallas
+    (sin la réplica, que no es una batalla). Una de veredictos que arrancó a mitad del evento dejaría afuera las
+    primeras rondas. Si dos sirven, ninguna.
+
+    🔴 Y TIENE QUE TENER TODAS LAS BATALLAS QUE SE JUGARON, EN TODAS LAS RONDAS (19/11/2026). #556 «la palera del edi»
+    (FFA, 01/11) y #564 «Rayos y Centellas» (URBF, 03/11) se cargaron con una de #veredictos recortada: a la de #556 le
+    faltaban el octavo de seis y dos de los cuatro cuartos —13 personas en la escala de 8–15 en vez de 17 en la de 16+,
+    Over campeón con 4.375 en vez de 10.000, Makmah y Geoka «walk-in» y Snow, Lrs, lisen, Monet y Kravitz sin fila—, y a
+    la de #564, la triple Miniboy/Dominik/Lizeninn. Batalla con batalla (`_cobertura()`):
+      · si no le falta ninguna que se haya jugado, manda la de #veredictos, como siempre;
+      · si le falta alguna y no trae nada que la del organizador no tenga, está recortada: se queda la del organizador
+        (que en los dos casos se lee bien);
+      · si le falta alguna Y trae batallas que la del organizador no tiene, las dos dicen cosas distintas y no se
+        adivina: `None`, y con `motivo` (una lista) se anota `('dos', qué)` para preguntarlo en ✅ Decidir.
+    `elegida` es lo que Dlx contestó ahí («organizador» o «veredictos», `decidir.llave_elegida()`), y manda; puede ser
+    una función, que se llama sólo si hace falta.
+    En `motivo` también va `('recortada', qué)`, para que la corrida lo diga.
     """
     lls = llaves_v if llaves_v is not None else E._VER_LLAVES[0]
     if not lls or not g.get('llaves'):
@@ -1030,10 +1135,62 @@ def llave_de_veredictos_para(g, llaves_v=None):
             previa = [[b[0], list(b[1]), b[2], b[3], list(getattr(b, 'pasan', None) or [])]
                       for h in g['llaves'] for b in E.resolver(h.get('texto') or '') if b[0] == 'FILTROS']
             rs, r0 = rs[1:], V['batallas'][0][0]
-        vr0 = [bt for bt in V['batallas'] if bt[0] == V['batallas'][0][0]]
+        # ⚠️ la réplica no completa el cupo: en #632 «REPLICA : RAIZER» era la 4.ª de los cuartos
+        vr0 = [bt for bt in batallas_sin_replica(V) if bt[0] == V['batallas'][0][0]]
         if V['batallas'][0][0] != r0 or len(vr0) < 0.75 * len(rs[0][1]):
             return None
+        faltan, sobran = _cobertura(V, rs, q)
+        jugadas = [f for f in faltan if f[2] == 'falta']
+        if jugadas and callable(elegida):
+            elegida = elegida()
+        if jugadas and elegida != 'veredictos':
+            if elegida == 'organizador':
+                return None
+            que = ('a la de #veredictos le faltan %d batallas que se jugaron (%s)' % (len(jugadas), _dichas(jugadas))
+                   if len(jugadas) > 1 else
+                   'a la de #veredictos le falta una batalla que se jugó (%s)' % _dichas(jugadas))
+            if sobran:
+                que += ' y trae %d que la del organizador no tiene (%s)' % (len(sobran), _dichas(sobran))
+            if motivo is not None:
+                motivo.append(('dos' if sobran else 'recortada', que))
+            return None
     return dict(V, batallas=previa + list(V['batallas'])) if previa else V
+
+
+def _ronda_siguiente(bats):
+    """Quién pasa de cada batalla SIN VOTO de una llave de #veredictos, con los nombres ya canonizados. Toca `bats`
+    (`[ronda, lados, ganador, razón, pasan]`) en su lugar, como `hallazgo_de_veredicto()` los arma.
+
+    🔴 #556 «la palera del edi» (FFA, 01/11/2026): `escuchar.llaves_de_veredictos()` decide «ronda siguiente» con el
+    nombre tal cual lo escribió #votaciones, antes de pasar por la inscripción, y en el octavo decía «MR STILL BALIN» y
+    en la semi «mr still ballin🇮🇲». No eran el mismo, así que del octavo pasó BLITZ solo y Over (Mr Still Ballin) salió
+    «revivido» y campeón «(R)» con 4.375. Con los nombres ya anotados es la misma regla de siempre —pasa quien aparece
+    en una ronda posterior; de dos en una de dos, el que vuelve en la misma ronda perdió—, y vale sólo para lo que suma
+    gente: nunca le saca un pase a nadie.
+    ⚠️ La batalla con VOTO no se toca: ahí manda el veredicto, aunque otro de sus lados siga (es un revivido: DOS
+    GENERACIONES VOL 2, FFA, 01/10/2026, «en una de tres manda el veredicto: pasa Six, no "pasan 2"»).
+    ⚠️ Y el TERCER LUGAR no es «después» de las semis: lo juegan los que las perdieron.
+    """
+    orden = {r: E.ORDEN.index(r) for r in {b[0] for b in bats} if r in E.ORDEN}
+    for i, b in enumerate(bats):
+        if b[3] == 'veredicto' or b[0] not in orden:
+            continue
+        despues = {E.norm(x) for bb in bats if bb[0] != 'TERCER LUGAR' and orden.get(bb[0], -1) > orden[b[0]]
+                   for x in bb[1]}
+        pasan = [x for x in b[1] if E.norm(x) in despues]
+        if len(pasan) == 2 and len(b[1]) == 2:
+            misma = {E.norm(x) for bb in bats[i + 1:] if bb[0] == b[0] for x in bb[1]}
+            rev = [x for x in pasan if E.norm(x) in misma]
+            if len(rev) == 1:
+                pasan = [x for x in pasan if x != rev[0]]
+        antes = {E.norm(x) for x in ([b[2]] if b[2] else []) + list(b[4] or [])}
+        if len(pasan) <= len(antes) or not antes <= {E.norm(x) for x in pasan}:
+            continue
+        if len(pasan) == 1:
+            b[2], b[3], b[4] = pasan[0], 'ronda siguiente', []
+        else:
+            b[2], b[3], b[4] = None, 'pasan %d, no hay un ganador' % len(pasan), pasan
+    return bats
 
 
 def hallazgo_de_veredicto(V, h0, quien=None, conocidos=None):
@@ -1054,7 +1211,9 @@ def hallazgo_de_veredicto(V, h0, quien=None, conocidos=None):
     con ella quién es cada uno: la GG SANGRERAP 1 (FDS, 14/10, #521) por este camino volvía a dar UN «Abraham»— y no
     pasan a otro nombre. Lo demás de los homónimos (el nombre de la Lista de cada bandera y la pregunta) lo hace
     `filas_de()` sobre el texto que sale de acá, que los trae con su bandera. Medido el 20/11 sobre las 69 llaves de
-    #veredictos del caché: hoy no hay ninguna así."""
+    #veredictos del caché: hoy no hay ninguna así.
+
+    🔑 Y «RONDA SIGUIENTE» SE VUELVE A MIRAR CON LOS NOMBRES YA ANOTADOS (`_ronda_siguiente()`, 19/11/2026)."""
     _c = E.canonizador(conocidos) if conocidos else None
     lineas, ult = [], None
     for r, lados, _g, _r, _p in V['batallas']:
@@ -1072,6 +1231,8 @@ def hallazgo_de_veredicto(V, h0, quien=None, conocidos=None):
         return _c(x) if (_c is not None and x and not _aparte(x)) else x
     bats = [[r, [c(x) for x in lados], c(gan), razon, [c(x) for x in (pasan or [])]]
             for r, lados, gan, razon, pasan in V['batallas']]
+    if _c is not None:
+        _ronda_siguiente(bats)
     if quien is not None:
         idx = {r: E.ORDEN.index(r) for r in {b[0] for b in bats} if r in E.ORDEN}
         for b in bats:
@@ -6575,6 +6736,74 @@ def _self_check():
             return filas_de(hallazgo_de_veredicto(V, _hv_rp), nombre='RANKED 2', fecha='13/11')[0] if V else []
         _f_rp, _f_rpg, _f_rpc = (_filas_rp(_V_rp), _filas_rp(E.sin_replicas_guardadas(_V_rpg)),
                                  _filas_rp(_V_rpg))
+
+        def _par(org, filas_v):
+            """(la de veredictos que se elige o None, el motivo, la llave de veredictos) de una llave y sus mensajes"""
+            hv = dict(h, texto=org, cuando=_iso_de(_t0 - 600000), editado=_iso_de(_t0 + 3600000), menciones={})
+            lv = E.llaves_de_veredictos([_fv(i * 10, t) for i, t in enumerate(filas_v)])
+            mot = []
+            return (llave_de_veredictos_para({'llaves': [hv], 'plantel': plantel(org, {})}, lv, motivo=mot),
+                    mot, lv[0] if lv else None, {'llaves': [hv], 'plantel': plantel(org, {})}, lv)
+        # 🔴 #556 «la palera del edi» (FFA, 01/11/2026): a la de #votaciones le faltan el octavo de seis y dos cuartos
+        _o556 = ('# la palera del edi\n`[ OCTAVOS ]`\n⌞praiseriza⌝ 🆚 ⌞Millonari-O⌝ 🆚 ⌞Calíz⌝ 🆚 ⌞snow⌝\n'
+                 '⌞lrs⌝ 🆚 ⌞lisen⌝ 🆚 ⌞makmah⌝ 🆚 ⌞Monet⌝ 🆚 ⌞Kravitz⌝ 🆚 ⌞geoka⌝\n'
+                 '⌞Lizen⌝ 🆚 ⌞BLITZ⌝ 🆚 ⌞mr still ballin⌝\n⌞okam⌝ 🆚 ⌞nc⌝ 🆚 ⌞yinn⌝ 🆚 ⌞erian⌝\n'
+                 '`[ CUARTOS ]`\n⌞BLITZ⌝ 🆚 ⌞praiseriza⌝\n⌞makmah⌝ 🆚 ⌞nc⌝\n⌞mr still ballin⌝ 🆚 ⌞snow⌝\n'
+                 '⌞geoka⌝ 🆚 ⌞erian⌝\n`[ SEMIFINALES ]`\n⌞BLITZ⌝ 🆚 ⌞makmah⌝\n⌞mr still ballin⌝ 🆚 ⌞geoka⌝\n'
+                 '`[ FINAL ]`\n⌞makmah⌝ 🆚 ⌞mr still ballin⌝\nCAMPEÓN: mr still ballin')
+        _v556 = ['# [ OCTAVOS ]', '⌞MR STILL BALIN⌝ 🆚 ⌞BLITZ⌝ 🆚 ⌞LISEN⌝',
+                 '⌞PRAISERIZAS⌝ 🆚 ⌞MILLONARIO⌝ 🆚 ⌞CALIZ⌝ 🆚 ⌞SNOW⌝', 'SNOW',
+                 '⌞okam⌝ 🆚 ⌞nc⌝ 🆚 ⌞yinn⌝ 🆚 ⌞erian⌝', 'erian', '# [ CUARTOS ]', '⌞makmah⌝ 🆚 ⌞nc⌝', 'makmah',
+                 '⌞geoka⌝ 🆚 ⌞erian⌝', 'geoka', '# [ SEMIFINALES ]', '⌞BLITZ⌝ 🆚 ⌞makmah⌝',
+                 '⌞GEOKA⌝ 🆚 ⌞mr still ballin⌝', '# [ FINAL ]', '⌞MR STILL BALLIN⌝ 🆚 ⌞MAKMAH⌝', 'MR STILL BALLIN']
+        _r556 = _par(_o556, _v556)
+        # 🔴 #564 «Rayos y Centellas» (URBF, 03/11/2026): a la de #veredictos le falta la triple de Lizeninn
+        _o564 = ('# Rayos y Centellas\n`[ CUARTOS ]`\n⌞O.E.P⌝ 🆚 ⌞Makmah⌝\n⌞Agus⌝ 🆚 ⌞Sebita⌝\n'
+                 '⌞Familiafortunayexito⌝ 🆚 ⌞Lvel⌝\n⌞Miniboy⌝ 🆚 ⌞Dominik el disonantico⌝ 🆚 ⌞Lizeninn⌝\n'
+                 '`[ SEMIFINALES ]`\n⌞Makmah⌝ 🆚 ⌞Sebita⌝\n⌞Familiafortunayexito⌝ 🆚 ⌞Lizeninn⌝\n'
+                 '`[ FINAL ]`\n⌞Makmah⌝ 🆚 ⌞Lizeninn⌝\nCAMPEÓN: Makmah')
+        _v564 = ['# [ CUARTOS ]', '⌞O.E.P⌝ 🆚 ⌞MAKMAH⌝', 'MAKMAH', '⌞AGUS⌝ 🆚 ⌞SEBITA⌝', 'SEBITA',
+                 '⌞FAMILIAFORTUNAYEXITO⌝ 🆚 ⌞LVEL⌝', 'FAMILIAFORTUNAYEXITO', '# [ CUARTOS ]', '# [ SEMIFINALES ]',
+                 '⌞MAKMAH⌝ 🆚 ⌞SEBITA⌝', 'MAKMAH', '⌞FAMILIAFORTUNAYEXITO⌝ 🆚 ⌞LIZENINN⌝', 'LIZENINN',
+                 '# [ FINAL ]', '⌞MAKMAH⌝ 🆚 ⌞LIZENINN⌝', 'MAKMAH']
+        _r564 = _par(_o564, _v564)
+        # ✅ #632 RANKED 2 (FDS, 13/11/2026), como lo aprobó Dlx el 16/11 (5.65): la ① no se jugó —Izaya no se
+        # presentó— y «REPLICA : RAIZER» es la réplica, no la cuarta batalla
+        _o632 = ('# RANKED 2\n`[ CUARTOS ]`\n⌞Izaya⌝ 🆚 ⌞MCAREPA⌝\n⌞tomyhilfiger1312⌝ 🆚 ⌞CrisZJ⌝\n'
+                 '⌞Artezzy⌝ 🆚 ⌞Araya⌝\n⌞4\'C⌝ 🆚 ⌞Raizer⌝ 🆚 ⌞Dios⌝\n`[ SEMIFINALES ]`\n'
+                 '⌞MCAREPA⌝ 🆚 ⌞tomyhilfiger1312⌝\n⌞Artezzy⌝ 🆚 ⌞Dios⌝\n`[ FINAL ]`\n⌞tomyhilfiger1312⌝ 🆚 ⌞Dios⌝\n'
+                 'CAMPEÓN: Dios')
+        _v632 = ['# [ CUARTOS ]', '⌞RAIZER⌝ 🆚 ⌞DIOS⌝ 🆚 ⌞4´C⌝', '⌞REPLICA : RAIZER⌝ 🆚 ⌞DIOS⌝', 'DIOS',
+                 '⌞CRAKERO⌝ 🆚 ⌞CRISZJ⌝', 'CRAKERO', '⌞SORAYA⌝ 🆚 ⌞ARTEZZY⌝', 'ARTEZZY', '# [ SEMIFINALES ]',
+                 '⌞MC AREPA⌝ 🆚 ⌞CRAKERO⌝', 'CRAKERO', '⌞ARTEZZY⌝ 🆚 ⌞DIOS⌝', 'DIOS', '# [ FINAL ]',
+                 '⌞DIOS⌝ 🆚 ⌞CRAKERO⌝', 'DIOS']
+        _r632 = _par(_o632, _v632)
+        # ⚖️ y la que dice OTRA cosa: le falta una de tres que se jugó y trae un tercer puesto que el organizador no
+        _odos = ('# DOS\n`[ CUARTOS ]`\n⌞Anita⌝ 🆚 ⌞Beto⌝\n⌞Caro⌝ 🆚 ⌞Dani⌝\n⌞Evaristo⌝ 🆚 ⌞Fito⌝\n'
+                 '⌞Gabo⌝ 🆚 ⌞Hugo⌝ 🆚 ⌞Ines⌝\n`[ SEMIFINALES ]`\n⌞Anita⌝ 🆚 ⌞Caro⌝\n⌞Evaristo⌝ 🆚 ⌞Gabo⌝\n'
+                 '`[ FINAL ]`\n⌞Anita⌝ 🆚 ⌞Evaristo⌝\nCAMPEÓN: Anita')
+        _vdos = ['# [ CUARTOS ]', '⌞Anita⌝ 🆚 ⌞Beto⌝', 'Anita', '⌞Caro⌝ 🆚 ⌞Dani⌝', 'Caro', '⌞Evaristo⌝ 🆚 ⌞Fito⌝',
+                 'Evaristo', '# [ SEMIFINALES ]', '⌞Anita⌝ 🆚 ⌞Caro⌝', 'Anita', '⌞Evaristo⌝ 🆚 ⌞Gabo⌝', 'Evaristo',
+                 '# [ TERCER LUGAR ]', '⌞Caro⌝ 🆚 ⌞Gabo⌝', 'Caro', '# [ FINAL ]', '⌞Anita⌝ 🆚 ⌞Evaristo⌝', 'Anita']
+        _rdos = _par(_odos, _vdos)
+        # ⚠️ y la réplica no completa el 75 % de la 1.ª ronda: dos cuartos y una réplica no son tres de cuatro
+        _orep = ('# REP\n`[ CUARTOS ]`\n⌞Anita⌝ 🆚 ⌞Beto⌝\n⌞Caro⌝ 🆚 ⌞Dani⌝\n⌞Evaristo⌝ 🆚 ⌞Fito⌝\n⌞Gabo⌝ 🆚 ⌞Hugo⌝\n'
+                 '`[ SEMIFINALES ]`\n⌞Anita⌝ 🆚 ⌞Caro⌝\n⌞Evaristo⌝ 🆚 ⌞Gabo⌝\n`[ FINAL ]`\n⌞Anita⌝ 🆚 ⌞Evaristo⌝\n'
+                 'CAMPEÓN: Anita')
+        _rrep = _par(_orep, ['# [ CUARTOS ]', '⌞Anita⌝ 🆚 ⌞Beto⌝', '⌞REPLICA : Anita⌝ 🆚 ⌞Beto⌝', 'Anita',
+                             '⌞Caro⌝ 🆚 ⌞Dani⌝', 'Caro', '# [ SEMIFINALES ]', '⌞Anita⌝ 🆚 ⌞Caro⌝', 'Anita',
+                             '⌞Evaristo⌝ 🆚 ⌞Gabo⌝', 'Evaristo', '# [ FINAL ]', '⌞Anita⌝ 🆚 ⌞Evaristo⌝', 'Anita'])
+        _eldos = (llave_de_veredictos_para(_rdos[3], _rdos[4], elegida='veredictos'),
+                  llave_de_veredictos_para(_rdos[3], _rdos[4], motivo=[], elegida='organizador'),
+                  llave_de_veredictos_para(_rdos[3], _rdos[4], elegida=lambda: 'veredictos'))
+        # 🔑 «ronda siguiente» con los nombres ya anotados (#556: «MR STILL BALIN» en el octavo y «mr still ballin» en
+        # la semi): con la inscripción pasan los dos del de tres; sin ella, BLITZ solo (la prueba mide algo). La de
+        # cuatro con voto no se toca: erian ganó y nc es revivido
+        _vrs = E.llaves_de_veredictos([_fv(i * 10, t) for i, t in enumerate(_v556)])[0]
+        _ins = ['mr still ballin 🇳🇴', 'BLITZ 🇮🇱', 'erian', 'nc', 'makmah', 'geoka']
+        _hrs = hallazgo_de_veredicto(_vrs, _hv0, conocidos=_ins)
+        _hrs0 = hallazgo_de_veredicto(_vrs, _hv0)
+        _oct = lambda hh, x: next((b for b in hh['res'] if b[0] == 'OCTAVOS' and x in b[1]), None)   # noqa: E731
         # 🔑 un nombre de dos letras vale sólo si Dlx dijo de quién es: «za» es Provenza (`_cortos_a_mano()`)
         _PERS[0] = ({'za': {'id:5'}, 'provenzal': {'id:5'}, 'zz': {'id:6'}}, {'id:5', 'id:6'})
         _CORTOS[0] = {'za'}
@@ -7156,6 +7385,26 @@ def _self_check():
         ('… y sin fundirla, la guardada traía el cuarto de más y contaba 8 (la prueba mide algo)',
          any('REPLICA' in (f['ladoA'] + f['ladoB']).upper() for f in _f_rpc)
          and {f['participantes'] for f in _f_rpc} == {8}),
+        ('#556 (FFA, 01/11): la de #votaciones sin el octavo de seis ni dos cuartos no reemplaza a la del organizador',
+         _r556[0] is None and [m[0] for m in _r556[1]] == ['recortada'] and 'le faltan 3 batallas' in _r556[1][0][1]),
+        ('#564 (URBF, 03/11): sin la triple de Miniboy, Dominik y Lizeninn, tampoco',
+         _r564[0] is None and [m[0] for m in _r564[1]] == ['recortada'] and 'Miniboy' in _r564[1][0][1]),
+        ('#632 (FDS, 13/11) queda como Dlx lo aprobó: la ① sin Izaya es un walk-over y manda la de #veredictos',
+         _r632[0] is not None and not _r632[1]),
+        ('… y su «REPLICA : RAIZER» no es una batalla más de los cuartos',
+         _r632[2] is not None and len([b for b in batallas_sin_replica(_r632[2]) if b[0] == 'CUARTOS']) == 3
+         and len([b for b in _r632[2]['batallas'] if b[0] == 'CUARTOS']) == 4),
+        ('… y no completa el 75 % de la 1.ª ronda: dos cuartos y una réplica no reemplazan a cuatro cuartos',
+         _rrep[2] is not None and E.completa(_rrep[2]) and _rrep[0] is None),
+        ('si le falta una que se jugó Y trae una que el organizador no tiene, no se adivina: a ✅ Decidir',
+         _rdos[0] is None and [m[0] for m in _rdos[1]] == ['dos'] and 'tercer lugar: Caro 🆚 Gabo' in _rdos[1][0][1]),
+        ('… y lo que Dlx elige manda: «veredictos» la carga, «organizador» no pregunta más (también como función)',
+         _eldos[0] is not None and _eldos[1] is None and _eldos[2] is not None),
+        ('«ronda siguiente» con los nombres anotados: del de tres de #556 pasan BLITZ y Mr Still Ballin, no BLITZ solo',
+         len(getattr(_oct(_hrs, 'BLITZ 🇮🇱'), 'pasan', None) or []) == 2 and _oct(_hrs, 'BLITZ 🇮🇱')[2] is None),
+        ('… sin la inscripción, como antes: BLITZ solo (la prueba mide algo)', _oct(_hrs0, 'BLITZ')[2] == 'BLITZ'),
+        ('… y la de cuatro con voto no se toca: erian ganó y nc vuelve como revivido',
+         _oct(_hrs, 'erian')[2] == 'erian' and not getattr(_oct(_hrs, 'erian'), 'pasan', None)),
         ('filtros con nombres y sin batallas: se descarta',
          fase_sin_batallas('# COPA\nFILTROS\nAna\nBeto\nCaro\nDani\n'
                            'SEMIFINALES\nAna vs Beto\nCaro vs Dani\n'
@@ -8769,6 +9018,9 @@ def main():
     esperan, vidas_cargados, vidas_b = [], [], []   # los 5 vidas de #veredictos
     de_veredictos = []                                # las llaves que se cargaron como se jugaron, de #veredictos
     de_veredicto_viejo = []                           # ⚖️ lo de #veredictos que venció, del evento cargado
+    # ⚖️ la de #veredictos que no reemplazó a la del organizador porque estaba recortada, y la que dice otra cosa y
+    # espera a Dlx en ✅ Decidir: ver `llave_de_veredictos_para()`
+    ver_recortadas, dos_llaves = [], []
     links_llaves = {}                   # 'evento|servidor|fecha' -> [links]
     podio_ev = {}                       # 'evento|servidor|fecha' -> {nombre: id}
     ident_ev = {}                       # 'evento|servidor|fecha' -> lo de identidad_de_grupo()
@@ -8915,7 +9167,17 @@ def main():
         # actualizada —ACH y DXG que no pelearon, un «pasan 2» que no fue, un octavo sin nadie— y en #votaciones estaba
         # la noche entera. Si una llave de veredictos es ESTE evento y está completa, se cargan sus batallas en lugar de
         # las del organizador: ver `llave_de_veredictos_para()`. El nombre, la fecha y el link siguen siendo del grupo
-        _v = llave_de_veredictos_para(g)
+        # 🔴 Y SÓLO SI TIENE TODAS LAS BATALLAS QUE SE JUGARON (19/11/2026, #556 y #564): la recortada deja la del
+        # organizador, y la que además trae otras se pregunta (`dos_llaves`, más abajo) con lo que Dlx haya elegido
+        _sv_g = codigo_servidor((g['llaves'] or [{}])[0].get('guild'))[0]
+        _mot_v = []
+        _v = llave_de_veredictos_para(g, motivo=_mot_v, elegida=lambda: DEC.llave_elegida(nom, _sv_g, fec))
+        _dos_v = None
+        for _cl, _que in _mot_v:
+            if _cl == 'dos':
+                _dos_v = _que
+            else:
+                ver_recortadas.append((nom, _sv_g, fec, _que))
         if _v:
             _sv_v = codigo_servidor(_v['g'])[0]
             _hv = hallazgo_de_veredicto(_v, g['llaves'][0], quien=personas(
@@ -9121,6 +9383,11 @@ def main():
             # cargado llevaba el link del cargado, y entonces `decidir.borraria_otra()` (sin batallas, por el link) no
             # frenaba su «No cuenta», que borraba los dos
             retenidos.append((nom, ligas[0], fec, motivo, _lk[-1] if _lk else ''))
+            continue
+        # ⚖️ LA DEL ORGANIZADOR Y LA DE #VEREDICTOS DICEN COSAS DISTINTAS (`llave_de_veredictos_para()`): no se carga
+        # ninguna hasta que Dlx elija en ✅ Decidir. Cargar una y que después elija la otra pediría un recálculo
+        if ligas and _dos_v:
+            dos_llaves.append((nom, ligas[0], fec, _dos_v))
             continue
         # 🔑 LA BATALLA QUE DECIDIÓ DLX EN ✅ DECIDIR entra como una batalla
         # más: el que perdió cobra su ronda y, de a dos, es un duelo. La que
@@ -9369,6 +9636,10 @@ def main():
         print('   ⚖️ %s (%s · %s): la llave como se jugó, de #veredictos (%d batallas)' % (ev, sv_i, fec_i, nb))
     for ev, sv_i, fec_i, nb, n_c in de_veredicto_viejo:
         print('   ⚖️ %s (%s · %s): %d batalla(s) de #veredictos que ya venció, del #%s cargado' % (ev, sv_i, fec_i, nb, n_c))
+    for ev, sv_i, fec_i, que in ver_recortadas:
+        print('   ⚖️ %s (%s · %s): se queda la del organizador, %s' % (ev, sv_i, fec_i, que))
+    for ev, sv_i, fec_i, que in dos_llaves:
+        print('   ⚖️ %s (%s · %s): espera en ✅ Decidir, %s' % (ev, sv_i, fec_i, que))
     for ev, nb in esperan:
         print('   ⏸️ %s: 5 vidas que espera %d batalla(s) en ✅ Decidir' % (ev, nb))
     if decididas:
@@ -9650,6 +9921,10 @@ def main():
     lote += [('Evento dudoso', 'llave: el mismo nombre con otra bandera', pregunta_homonimos(ev, sv_i, fec_i, d),
               link_de.get((ev, sv_i, fec_i)) or '')
              for ev, sv_i, fec_i, d in homonimos_q]
+    # ⚖️ y la del organizador contra la de #veredictos, cuando dicen cosas distintas: ver `llave_de_veredictos_para()`
+    lote += [('Dos llaves', 'llaves de Discord', '%s · %s · %s' % (ev, sv_i, fec_i),
+              con_link(que[0].upper() + que[1:] + '. NO se sumó nada.', (ev, sv_i, fec_i)))
+             for ev, sv_i, fec_i, que in dos_llaves]
     if lote:
         k = P.anotar_varios(lote)
         print('   ✅ %d nueva(s) en `Pendientes` (%d ya estaban)'

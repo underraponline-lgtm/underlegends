@@ -84,7 +84,7 @@ ULTIMA = chr(ord('A') + ANCHO - 1)          # 'H'
 TIPOS = ('Nombre desconocido', 'Alias posible', 'Evento dudoso',
          'Bracket incompleto', 'MW pendiente', 'Llave sin resolver',
          'Batalla sin ganador', 'Vidas cargado', 'alta', 'conflicto', 'ambiguo',
-         'Reporte', 'Evento duplicado', 'Liga terminada')
+         'Reporte', 'Evento duplicado', 'Liga terminada', 'Dos llaves')
 
 
 def _es_equipo_con_nombre(detalle):
@@ -1257,6 +1257,14 @@ def _resuelto_ya(fila, resolver):
                   if nombre and nombre != '(sin titulo)' else None)
             return ('el evento ya se cargó: es el #%s (%s)' % ya) if ya else ''
         return _escala_ya_paga(fila)
+    if tipo == 'Dos llaves':
+        # ⚖️ LA DEL ORGANIZADOR CONTRA LA DE #VEREDICTOS (19/11/2026): el evento no se carga hasta que Dlx elige
+        # (`llaves_a_entrada.llave_de_veredictos_para()`). Si igual se cargó —el organizador o los jueces completaron la
+        # suya y las dos ya coinciden—, la pregunta no hace falta: la misma señal que el «Evento dudoso»
+        nombre = detalle.split(' · ')[0].strip()
+        if nombre and nombre != '(sin titulo)' and _tiene_campeon(nombre):
+            return 'el evento ya se cargó'
+        return ''
     # 🔴 `Alias posible` NO SE CIERRA SOLO, Y LO INTENTE. La regla era
     # «si ese AKA ya está en el padrón, la duda se cerró» — y es
     # exactamente al revés: esas filas las escribe el **backfill** del
@@ -1834,6 +1842,17 @@ def _self_check():
                      'Detalle': 'SUMA: algo que no se reproduce'}, r) == '',
        'y los demás avisos del motor no se cierran solos')
     _ESC.clear()
+    # ⚖️ «Dos llaves» (19/11/2026): se cierra sola sólo si el evento igual se cargó —las dos llaves pasaron a coincidir—
+    _tc = globals()['_tiene_campeon']
+    globals()['_tiene_campeon'] = lambda n: n == 'DOS'
+    try:
+        _dl = {'Tipo': 'Dos llaves', 'Estado': '', 'Origen': 'llaves de Discord'}
+        ok(_resuelto_ya(dict(_dl, Detalle='DOS · URBF · 03/11'), r) == 'el evento ya se cargó'
+           and _resuelto_ya(dict(_dl, Detalle='OTRA · URBF · 03/11'), r) == ''
+           and _resuelto_ya(dict(_dl, Detalle='(sin titulo) · URBF · 03/11'), r) == '',
+           'dos llaves: la pregunta se cierra sola sólo si el evento ya se cargó (y nunca la de una llave sin título)')
+    finally:
+        globals()['_tiene_campeon'] = _tc
     try:
         import decidir as _DC
         ok(set(_DC.GRUPO) == set(TIPOS), 'los tipos son los mismos que pregunta ✅ Decidir')

@@ -91,6 +91,8 @@ GRUPO = {
     'Batalla sin ganador': (0, '⚔️ Batalla'),
     'Bracket incompleto': (0, '🏆 Evento'),
     'Evento dudoso': (0, '🏆 Evento'),
+    # ⚖️ la llave del organizador y la de #veredictos dicen cosas distintas (19/11/2026): ver `llave_elegida()`
+    'Dos llaves': (0, '🏆 Evento'),
     'Llave sin resolver': (0, '🏆 Evento'),
     # 📣 alguien avisó desde la página que algo de esa llave está mal (Dlx,
     # 28/09/2026: «ok»). Va con su evento. Ver `bot/reportes.py`.
@@ -111,7 +113,7 @@ GRUPO = {
 #: media: una batalla o un nombre; baja: quién es quién y el Most Wanted, que no cambian cuántos puntos hay
 IMPORTANCIA = {
     'Vidas cargado': 'alta', 'Evento duplicado': 'alta', 'Bracket incompleto': 'alta', 'Evento dudoso': 'alta',
-    'Llave sin resolver': 'alta',
+    'Llave sin resolver': 'alta', 'Dos llaves': 'alta',
     'Batalla sin ganador': 'media', 'Nombre desconocido': 'media',
     'alta': 'baja', 'ambiguo': 'baja', 'conflicto': 'baja', 'Alias posible': 'baja', 'MW pendiente': 'baja',
     'Liga terminada': 'baja',
@@ -500,7 +502,7 @@ def _seccion(p):
         if x:
             ev, sv, fecha = x[0], x[1], x[2]
     elif t in ('Bracket incompleto', 'Evento dudoso', 'Llave sin resolver',
-               'Vidas cargado') and ' · ' in det:
+               'Vidas cargado', 'Dos llaves') and ' · ' in det:
         partes = [x.strip() for x in det.split(' · ')]
         if len(partes) == 3:
             ev, sv, fecha = partes
@@ -1851,6 +1853,9 @@ _DUP_RE = re.compile(r'^DUPLICADO: #(\d+) «(.*?)» · (\S+) · (\S+) = #(\d+) �
 DUP_ORIGEN = 'el ciclo · el mismo evento, dos veces'
 SACAR_DUP = 'Sí, es el mismo: sacar el #'
 NO_DUP = 'No, son eventos distintos'
+#: ⚖️ las respuestas de «Dos llaves»: cuál de las dos se carga (`llave_elegida()`)
+LLAVE_ORG = 'Vale la del organizador'
+LLAVE_VER = 'Vale la de #veredictos'
 
 
 def dos_cuentas(lista, con_puntos, juegan, real_de, son_distintos=lambda a, b: False, preguntados=()):
@@ -4376,6 +4381,13 @@ def _pregunta(p):
                     'la carga sola: los de las semis cobran la semifinal.' % SIN_CAMPEON_DIAS if ult == 'semifinal' else ''),
                 '—', ['Ganó %s' % x for x in gan] + ([SIN_CAMPEON] if ult == 'final' else [SIN_FINAL] if ult == 'semifinal'
                                                      else []) + ['No cuenta', 'La completo en Discord'])
+    if t == 'Dos llaves':
+        # ⚖️ la del organizador y la de #veredictos no coinciden (`llaves_a_entrada.llave_de_veredictos_para()`)
+        mot = re.sub(r'\.?\s*NO se sumó nada\.?\s*$', '', match or '').strip()
+        return ('Este evento tiene dos llaves que no coinciden, la del organizador y la de #veredictos (la que '
+                'escriben los jueces mientras se juega)%s. No sumó nada hasta que elijas cuál vale. ¿Cuál vale?'
+                % (': %s' % (mot[0].lower() + mot[1:]) if mot else ''),
+                '—', [LLAVE_ORG, LLAVE_VER, 'No cuenta', 'Dejar para después'])
     if t == 'Evento dudoso' and 'llaves' in p['origen'].lower():
         mot = re.sub(r'\.?\s*NO se sumó nada\.?\s*$', '', match).strip()
         return ('No sumó nada porque %s' % mot[0].lower() + mot[1:] if mot
@@ -4443,6 +4455,9 @@ def interpretar(p, respuesta):
             return ('sacar_num', (int(dup), int(orig), nd, sv, fe))
         if r == NO_DUP:
             return ('no_duplicado', (int(dup), int(orig)))
+    # ⚖️ DOS LLAVES QUE NO COINCIDEN: la que eligió Dlx se carga en la corrida siguiente (`llave_elegida()`)
+    if p['tipo'] == 'Dos llaves' and r in (LLAVE_ORG, LLAVE_VER):
+        return ('llave', 'organizador' if r == LLAVE_ORG else 'veredictos')
     # 🏆 una liga que paró: «Terminó: la ganó X» la manda al Salón; «Todavía no terminó», que espere a parar otra vez
     if p['tipo'] == 'Liga terminada':
         m = LIGA_FIN_RE.match(p['detalle'])
@@ -4536,7 +4551,8 @@ def interpretar(p, respuesta):
             return ('batalla', hit[0])
         return ('error', '«%s» no es uno de los que pelearon: elige de la lista' % r)
     if r in ('No cuenta', 'Sí cuenta'):
-        if p['tipo'] in ('Bracket incompleto', 'Evento dudoso', 'Vidas cargado'):
+        if p['tipo'] in ('Bracket incompleto', 'Evento dudoso', 'Vidas cargado') or (
+                p['tipo'] == 'Dos llaves' and r == 'No cuenta'):
             return ('evento', 'cuenta' if r == 'Sí cuenta' else 'no cuenta')
         return ('error', '«%s» no aplica a esta pregunta' % r)
     if p['tipo'] in ('Nombre desconocido', 'alta'):
@@ -4607,6 +4623,15 @@ def decision_evento(ev, sv, fecha):
     vale cualquier día.
     """
     return (_decision_de_evento(ev, sv, fecha) or {}).get('decision')
+
+
+def llave_elegida(ev, sv, fecha, eventos=None):
+    """⚖️ 'organizador' / 'veredictos' / None: cuál de las dos llaves de `ev · sv · fecha` eligió Dlx en «Dos llaves».
+    Lo lee el lector (`llaves_a_entrada.llave_de_veredictos_para()`), con la misma búsqueda que `decision_evento()`.
+    `eventos`: `llaves_elegidas` de `decisiones.json`, si ya se tiene (para probarla)."""
+    el = eventos if eventos is not None else (_decisiones().get('llaves_elegidas') or {})
+    v = entrada_evento(el, '%s · %s · %s' % (ev, sv, fecha), (ev, sv, fecha))[1]
+    return (v or {}).get('llave') if (v or {}).get('llave') in ('organizador', 'veredictos') else None
 
 
 def _decision_de_evento(ev, sv, fecha):
@@ -5110,6 +5135,8 @@ def aplicar(preguntas, respuestas, repetidas, dry=True):
     campeones, sin_campeon = {}, []
     # 🏆 las ligas que terminaron (al Salón) y las que siguen: ver `ligas_terminadas()`
     ligas_fin, ligas_sigue = [], []
+    # ⚖️ cuál de las dos llaves vale, en «Dos llaves»: `{detalle: 'organizador' | 'veredictos'}`
+    llaves_el = {}
     fuera = no_rankear()
     canon_de = {}                         # el `_canon()` de cada servidor, para `borraria_otra()`
     for p in preguntas:
@@ -5204,6 +5231,10 @@ def aplicar(preguntas, respuestas, repetidas, dry=True):
         elif que == 'no_duplicado':
             no_dup.append(list(dato))
             cierres += [(n, 'son eventos distintos: no se vuelve a preguntar') for n in p['filas']]
+        elif que == 'llave':
+            llaves_el[p['detalle']] = dato
+            cierres += [(n, 'vale la %s: entra en la corrida siguiente'
+                         % ('del organizador' if dato == 'organizador' else 'de #veredictos')) for n in p['filas']]
         elif que == 'distintos':
             distintos.append([dato[0], dato[1], 'Dlx en ✅ Decidir (%s): es otra persona' % _ahora_et()])
             cierres += [(n, 'otra persona: quedan separados') for n in p['filas']]
@@ -5316,6 +5347,14 @@ def aplicar(preguntas, respuestas, repetidas, dry=True):
         for par in no_dup:
             if par not in d.setdefault('no_duplicados', []):
                 d['no_duplicados'].append(par)
+        with io.open(DECISIONES, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(d, f, ensure_ascii=False, indent=1)
+            f.write('\n')
+    if llaves_el:
+        d = _decisiones()
+        ahora = _ahora_et()
+        for det, cual in llaves_el.items():
+            d.setdefault('llaves_elegidas', {})[det] = {'llave': cual, 'cuando': ahora, 'por': POR}
         with io.open(DECISIONES, 'w', encoding='utf-8', newline='\n') as f:
             json.dump(d, f, ensure_ascii=False, indent=1)
             f.write('\n')
@@ -6957,6 +6996,25 @@ def _self_check():
        and interpretar(_qd, SACAR_DUP + '409') == ('sacar_num', (409, 366, '(sin titulo)', 'FFA', '27/09'))
        and interpretar(_qd, NO_DUP) == ('no_duplicado', (409, 366)),
        'el mismo evento dos veces: «sí» saca el #409 por número, «no» los deja y no se vuelve a preguntar')
+    # ⚖️ dos llaves que no coinciden (19/11/2026, `llaves_a_entrada.llave_de_veredictos_para()`): se elige una, o no
+    # cuenta; y lo elegido lo encuentra el lector por evento, servidor y fecha, como `decision_evento()`
+    _ql = {'tipo': 'Dos llaves', 'detalle': 'DOS · URBF · 03/11', 'origen': 'llaves de Discord', 'sug': '—',
+           'match': 'A la de #veredictos le falta una batalla que se jugó (cuartos: Gabo 🆚 Hugo 🆚 Ines) y trae 1 '
+                    'que la del organizador no tiene (tercer lugar: Caro 🆚 Gabo). NO se sumó nada.'}
+    _pl = _pregunta(_ql)
+    _el = {'DOS · URBF · 03/11': {'llave': 'veredictos', 'cuando': 'x', 'por': POR},
+           'OTRA · FFA · 01/11': {'llave': 'cualquiera', 'cuando': 'x', 'por': POR}}
+    ok(_pl[2][:3] == [LLAVE_ORG, LLAVE_VER, 'No cuenta'] and 'tercer lugar: Caro 🆚 Gabo' in _pl[0]
+       and 'NO se sumó' not in _pl[0] and 'Dos llaves' in GRUPO
+       and interpretar(_ql, LLAVE_ORG) == ('llave', 'organizador')
+       and interpretar(_ql, LLAVE_VER) == ('llave', 'veredictos')
+       and interpretar(_ql, 'No cuenta') == ('evento', 'no cuenta')
+       and interpretar(_ql, 'Sí cuenta')[0] == 'error'
+       and _seccion(dict(_ql, grupo=GRUPO['Dos llaves']))[0] == 'ev:dos|URBF|03/11'
+       and llave_elegida('Dos', 'URBF', '03/11', _el) == 'veredictos'
+       and llave_elegida('OTRA', 'FFA', '01/11', _el) is None and llave_elegida('DOS', 'URBF', '04/11', _el) is None,
+       'dos llaves que no coinciden: se elige la del organizador o la de #veredictos (o no cuenta), y el lector la '
+       'encuentra por evento, servidor y fecha')
     # 🔤 el tipeo obvio (`tipeo_de()`)
     _pt = [{'raw': 'Enkill', 'pais': 'Argentina'}, {'raw': 'Hassan', 'pais': 'Argentina'},
            {'raw': 'HadaH', 'pais': 'México'}, {'raw': 'Olaf', 'pais': 'México'},
