@@ -831,13 +831,18 @@ def _inscritos():
 #: 0,67 y 3 letras. ⚠️ Copiado en `llaves_a_entrada._inscripciones_solas()` y en `indiceVivo()` de bot/avisos.js
 GRAFIA_PARECIDO = 0.8
 GRAFIA_LETRAS = 2
-GRAFIA_LARGO = 5
+#: ⚠️ 6 Y NO 5 (revisión del punto 30, 20/11/2026): con 5, en la temporada 103 pares de nombres de cuentas DISTINTAS
+#: pasaban por las letras sin que uno contenga al otro, y 85 eran de 5 letras —gocho/lucho, choka/geoka, gizmo/ritmo,
+#: furro/zurdo, menor/tenor—. Con 6 quedan 18, y las 6 cuentas medidas siguen entrando: phobos/phobia y k1ngt0/kingto
+#: tienen 6, y las demás entran por el parecido. ⚠️ La copia de bot/avisos.js va igual
+GRAFIA_LARGO = 6
 
 
 def misma_grafia(a, b):
     """¿`a` y `b` (normalizados) son el mismo nombre escrito distinto? Pura. Uno dentro del otro, parecido de
     `GRAFIA_PARECIDO` o más («tenor» y «tnor»: 0,89; «mato» y «matito»: 0,80), o hasta `GRAFIA_LETRAS` letras de
-    diferencia con `GRAFIA_LARGO` letras o más («phobos» y «phobia», «k1ngt0» y «kingto»: 2)."""
+    diferencia con `GRAFIA_LARGO` letras o más («phobos» y «phobia», «k1ngt0» y «kingto»: 2; «gocho» y «lucho», con
+    5, ya no)."""
     if not a or not b:
         return False
     if a in b or b in a or difflib.SequenceMatcher(None, a, b).ratio() >= GRAFIA_PARECIDO:
@@ -1828,6 +1833,19 @@ def _pista_juntos_de(p, personas, ya=()):
     return out
 
 
+def _otra_llamada_asi(k, did, ev=None):
+    """`' (hay otra cuenta llamada así fuera de FFA)'` si en Discord hay OTRAS cuentas con el nombre `k`, o `''`: lo que
+    la que se anotó no dice sola (revisión del punto 30, 20/11/2026). «PHOBOS 🇲🇽» (#610, FFA) se contesta con
+    @fobosrap17, que se anotó así, y en Discord hay otra cuenta llamada PHOBOS que no está en FFA."""
+    otras = sorted((_apodos().get(k) or set()) - {str(did)})
+    if not otras:
+        return ''
+    sv = (tuple(ev or ()) + ('', ''))[1]
+    fuera = sv and not any(sv in _servidores_de(d, _datos('servidores_de') or {}) for d in otras)
+    return ' (hay otra%s cuenta llamada así%s)' % ('' if len(otras) == 1 else 's %d' % len(otras),
+                                                    ' fuera de %s' % sv if fuera else '')
+
+
 def por_discord(preguntas, respuestas, eventos, dry=True):
     """🔑 «¿QUIÉN ES X?» SE CONTESTA SOLO CUANDO X TIENE UNA SOLA CUENTA.
 
@@ -1975,7 +1993,7 @@ def por_discord(preguntas, respuestas, eventos, dry=True):
             ev = eventos.get(_num_evento(p)) or ()
             if len(ev) < 2 or ev[1] not in donde:
                 continue
-        porque = {'inscripción': 'se anotó así en inscripciones',
+        porque = {'inscripción': 'se anotó así en inscripciones' + _otra_llamada_asi(k, did, eventos.get(_num_evento(p))),
                   'podio': 'el podio de la llave lo menciona',
                   'llave': 'la llave lo escribe con su mención',
                   'llamada': 'estaba en la llamada del evento con ese nombre',
@@ -2046,7 +2064,9 @@ def por_discord(preguntas, respuestas, eventos, dry=True):
             resolver_solo(p, r, rg[0] if rg else 'Discord', res, por=POR_DISCORD, escribio=esc)
         for p, n, cc, did, fu in nuevos:
             resolver_solo(p, '%s: alta con su cuenta %s' % (NUEVO, did), 'Discord', 'entraría a la Lista con la cuenta '
-                          '%s (%s)' % (did, fu), por=POR_DISCORD, escribio={'alta': [n, did]})
+                          '%s (%s%s)' % (did, fu, _otra_llamada_asi(norm(_sin_bandera(p['detalle'])), did,
+                                                                   eventos.get(_num_evento(p))) if fu == 'inscripción' else ''),
+                          por=POR_DISCORD, escribio={'alta': [n, did]})
         return {p['id'] for p, *_ in hechas} | {p['id'] for p, *_ in nuevos}
     import lista_raperos as LR
     # 📝 TODO ANOTADO ANTES DE ESCRIBIR AFUERA (`anotar_pendientes()`), y lo que no se pudo escribir se retira. La fila de
@@ -2058,7 +2078,9 @@ def por_discord(preguntas, respuestas, eventos, dry=True):
     de_alta = {}
     for p, n, cc, did, fu in nuevos:
         if resolver_solo(p, '%s: alta con su cuenta %s' % (NUEVO, did), 'Discord', 'nuevo: entró a la Lista con %s (%s)' % (
-                {'inscripción': 'la cuenta con que se anotó', 'podio': 'la cuenta que menciona el podio',
+                {'inscripción': 'la cuenta con que se anotó' + _otra_llamada_asi(norm(_sin_bandera(p['detalle'])), did,
+                                                                                eventos.get(_num_evento(p))),
+                 'podio': 'la cuenta que menciona el podio',
                  'llave': 'la cuenta que la llave menciona con ese nombre',
                  'llamada': 'la cuenta que estaba en la llamada con ese nombre'}
                 .get(fu, 'su Discord'), did), por=POR_DISCORD, escribio={'alta': [n, did]}):
@@ -9010,6 +9032,8 @@ def _self_check():
             ok(not misma_grafia('campoy', 'canoiy') and not misma_grafia('player', 'steven')
                and not misma_grafia('ola', 'olx') and not misma_grafia('', 'ola'),
                'no: «campoy» y «canoiy» (3 letras, 0,67), Player y Steven, ni dos cortos a una letra (0,67)')
+            ok(not misma_grafia('gocho', 'lucho') and not misma_grafia('choka', 'geoka') and GRAFIA_LARGO == 6,
+               'ni dos de 5 letras a dos letras (revisión del punto 30): «gocho» y «lucho» son dos cuentas de la temporada')
             _mx, _ar = frozenset(['🇲🇽']), frozenset(['🇦🇷'])
             ok(grafias_de_cuenta([('phobos', _mx), ('phobos', _mx), ('phobia', _mx)]) == 'parecido'
                and grafias_de_cuenta([('prr', frozenset()), ('prrr', frozenset(['🇦🇴']))]) == 'siempre'
@@ -9091,6 +9115,29 @@ def _self_check():
             _a30 = [x for x in _SOLAS if x['p']['id'] == _q['PHOBOS 🇲🇽']['id']]
             ok(_r30 == {_q['PHOBOS 🇲🇽']['id']} and _a30 and _a30[0]['escribio'] == {'alta': ['PHOBOS', '721593404726968451']},
                'y se contesta sola, como cualquier inscripción: alta en la Lista con su cuenta  %s' % [x['r'] for x in _SOLAS])
+            _SOLAS[:] = []
+            # 🪪 y si en Discord hay OTRA cuenta llamada así, la prueba lo dice (revisión del punto 30, 20/11/2026): fuera de
+            # FFA hay otra PHOBOS
+            _DATOS.update({'apodos': {'phobos': {'721593404726968451', '999000000000000001'}},
+                           'donde': {'721593404726968451': ['FFA'], '999000000000000001': ['DRA']}})
+            por_discord(q30, {}, ev30, dry=True)
+            _a30 = [x for x in _SOLAS if x['p']['id'] == _q['PHOBOS 🇲🇽']['id']]
+            _sin_otra = _otra_llamada_asi('phobos', '721593404726968451', ev30['610'])
+            # …y lo mismo si la cuenta ya es de alguien de la Lista (el alias): «Fobos», con la cuenta de @fobosrap17
+            _SOLAS[:] = []
+            _pad30b = _DATOS['padron']
+            _DATOS['padron'] = _pad30b + [{'raw': 'Fobos', 'pais': 'México', 'discord_id': '721593404726968451'}]
+            _DATOS.pop('lista_por_id', None)
+            por_discord(q30[:1], {}, ev30, dry=True)
+            _al30 = [x.get('porque') for x in _SOLAS if x['p']['id'] == _q['PHOBOS 🇲🇽']['id']]
+            _DATOS['padron'] = _pad30b
+            _DATOS.pop('lista_por_id', None)
+            _DATOS.update({'apodos': {'phobos': {'721593404726968451'}}, 'donde': {'721593404726968451': ['FFA']}})
+            ok(_a30 and _a30[0].get('porque', '').endswith('(hay otra cuenta llamada así fuera de FFA))')
+               and _sin_otra == ' (hay otra cuenta llamada así fuera de FFA)'
+               and _otra_llamada_asi('phobos', '721593404726968451', ev30['610']) == ''
+               and _al30 == ['alias de Fobos: se anotó así en inscripciones (hay otra cuenta llamada así fuera de FFA)'],
+               'la #55 dice que fuera de FFA hay otra cuenta llamada PHOBOS; sin otra, nada  %s' % (_a30 and _a30[0].get('porque')))
             _SOLAS[:] = []
         finally:
             _DATOS.clear()

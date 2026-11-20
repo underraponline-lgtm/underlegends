@@ -922,6 +922,7 @@ def inscripciones_solas_de(ins, sv, D, resguardo=None):
     """`({nombre: {id:<cuenta>}}, {(nombre, persona): banderas})` de `_inscripciones_solas()`, de la lista cruda de
     inscripciones. `D` es `decidir`; `resguardo`, `(duenos, usados, hermanas)` (sin eso, `_resguardo()`)."""
     por, usado = collections.defaultdict(list), collections.defaultdict(set)
+    todas = collections.defaultdict(list)
     for x in ins or ():
         did = str(x.get('discord_id') or '')
         if not did.isdigit():
@@ -932,6 +933,7 @@ def inscripciones_solas_de(ins, sv, D, resguardo=None):
         if len(ns) == 1:
             # ⚠️ quién usó cada nombre, en TODOS los servidores: el resguardo es el de `decidir`, que mira todos
             usado[ns[0]].add(did)
+            todas[did].append((ns[0], frozenset(D._BANDERA.findall(t))))
             if (x.get('servidor') or '') == sv:
                 por[did].append((ns[0], frozenset(D._BANDERA.findall(t))))
     out, flags = collections.defaultdict(set), {}
@@ -940,6 +942,12 @@ def inscripciones_solas_de(ins, sv, D, resguardo=None):
         usado[n] |= set(ds)
     for did, xs in por.items():
         g = D.grafias_de_cuenta(xs)
+        # ⚠️ LA GRAFÍA NUEVA, CON TODOS LOS SERVIDORES, COMO `decidir.indice_inscritos()` (revisión del punto 30,
+        # 20/11/2026). Por servidor, el lector tomaba 3 cuentas más que decidir: la de Soulb en CH («Ojitos» y «ojos
+        # melancólicos») —que en otros servidores anota a Abel, Animus, 99, Cazafla…—, la de Calíz en FDS y la de Krish
+        # en LKR. La regla de siempre (`siempre`) sigue por servidor, como era
+        if g == 'parecido' and not D.grafias_de_cuenta(todas[did]):
+            continue
         if not g or (g == 'parecido' and D.de_otra_cuenta({n for n, _b in xs}, did, duenos, usado,
                                                            hermanas.get(did))):
             continue
@@ -7251,7 +7259,10 @@ def _self_check():
         _PERS_SV.update(_sv_antes)
     # 🔤 UN TIPEO DE SU PROPIO NOMBRE (la auditoría de los lectores, punto 30, 19/11/2026): @fobosrap17 se anotó «PHOBOS
     # 🇲🇽» el 11 y el 13/11 y «Phobia 🇲🇽» el 10/11 en FFA, y la cuenta de DARK ANGEL «Infected🇨🇴» en FFA y LKR y
-    # «Incfected🇨🇴» en DDS. Las inscripciones y las cuentas son las de verdad; el resguardo, el de `decidir`
+    # «Incfected🇨🇴» en DDS. Las inscripciones y las cuentas son las de verdad; el resguardo, el de `decidir`.
+    # ⚠️ LOS SERVIDORES ESTÁN JUNTADOS A PROPÓSITO (revisión del punto 30, 20/11/2026): acá van todas en FFA para que la
+    # grafía nueva tenga con qué jugar. En los datos de verdad, por servidor, la regla de siempre ya le daba «infected» a
+    # esa cuenta en FFA, ACAD, DDF y LKR, y `personas()` no se la da porque choca con Infecte por AKAs
     import decidir as _D30
     _i30 = [{'servidor': 'FFA', 'texto': 'PHOBOS 🇲🇽', 'discord_id': '721593404726968451'},
             {'servidor': 'FFA', 'texto': 'PHOBOS 🇲🇽', 'discord_id': '721593404726968451'},
@@ -7264,6 +7275,26 @@ def _self_check():
                            norm_=E.norm), {}, {})
     _s30, _b30 = inscripciones_solas_de(_i30, 'FFA', _D30, _r30)
     _s30b, _b30b = inscripciones_solas_de(_i30, 'FFA', _D30, ({}, {}, {}))
+    # 🔤 Y LO QUE LLEGA POR EL RESGUARDO (revisión del punto 30, 20/11/2026): la de MAT MC se anota «Mato 🇧🇴» y «Matito
+    # 🇧🇴» en FDS, y en el historial OTRA cuenta (702969188121313352) se anotó «Matito»; la otra cuenta de Shadow, que
+    # escribe su nombre, no es «otra» (`hermanas`); y la de Soulb, «Ojitos/ojos melancólicos 🇨🇱» en CH, anota en FFA a
+    # Abel y Animus: por servidor parecía una grafía, con todos los servidores —como `decidir`— no lo es
+    _i30m = [{'servidor': 'FDS', 'texto': 'Mato 🇧🇴', 'discord_id': '1555731451180482560'},
+             {'servidor': 'FDS', 'texto': 'Matito 🇧🇴', 'discord_id': '1555731451180482560'}]
+    _s30m = inscripciones_solas_de(_i30m, 'FDS', _D30, ({}, {'matito': {'702969188121313352'}}, {}))[0]
+    _s30m0 = inscripciones_solas_de(_i30m, 'FDS', _D30, ({}, {}, {}))[0]
+    _i30h = [{'servidor': 'LKR', 'texto': 'Shadoww', 'discord_id': '1548906948307451906'},
+             {'servidor': 'LKR', 'texto': 'Shadow', 'discord_id': '1548906948307451906'},
+             {'servidor': 'LKR', 'texto': 'Shadou', 'discord_id': '1548906948307451906'}]
+    _s30h = inscripciones_solas_de(_i30h, 'LKR', _D30, ({}, {'shadou': {'1461433944237936829'}},
+                                                        {'1548906948307451906': {'1461433944237936829'}}))[0]
+    _s30h0 = inscripciones_solas_de(_i30h, 'LKR', _D30, ({}, {'shadou': {'1461433944237936829'}}, {}))[0]
+    _i30s = [{'servidor': 'CH', 'texto': 'Ojitos melancólicos 🇨🇱', 'discord_id': '645308964141137952'},
+             {'servidor': 'CH', 'texto': 'ojos melancólicos 🇨🇱', 'discord_id': '645308964141137952'}]
+    _s30s0 = inscripciones_solas_de(_i30s, 'CH', _D30, ({}, {}, {}))[0]
+    _s30s = inscripciones_solas_de(_i30s + [{'servidor': 'FFA', 'texto': 'Abel 🇦🇷', 'discord_id': '645308964141137952'},
+                                            {'servidor': 'FFA', 'texto': 'Animus 🇨🇱', 'discord_id': '645308964141137952'}],
+                                   'CH', _D30, ({}, {}, {}))[0]
     _pers30 = (_PERS[0], dict(_PERS_SV), dict(_PERS_SV_B))
     _PERS[0] = ({}, set())
     _PERS_SV['FFA'], _PERS_SV_B['FFA'] = _s30, _b30
@@ -8015,6 +8046,12 @@ def _self_check():
          'infected' not in _s30 and 'incfected' not in _s30 and _s30b.get('infected') == {'id:1451400270264274944'}),
         ('… y Player y Steven siguen siendo alguien que anota a otros',
          'player' not in _s30 and 'steven' not in _s30 and 'player' not in _s30b),
+        ('el resguardo del historial frena a MAT MC: otra cuenta se anotó «Matito» (FDS); sin él, entraba',
+         'mato' not in _s30m and 'matito' not in _s30m and _s30m0.get('matito') == {'id:1555731451180482560'}),
+        ('la otra cuenta de Shadow no es «otra»: con sus hermanas, «Shadou» sigue siendo de él',
+         _s30h.get('shadou') == {'id:1548906948307451906'} and 'shadou' not in _s30h0),
+        ('la grafía nueva mira todos los servidores, como decidir: «ojos melancólicos» (CH) no es Soulb, que en FFA anota '
+         'a Abel y Animus', 'ojosmelancolicos' not in _s30s and _s30s0.get('ojosmelancolicos') == {'id:645308964141137952'}),
         ('un nombre de dos letras no es de nadie, salvo que Dlx haya dicho de quién: «za» es Provenza',
          _za == (frozenset({'id:5'}), frozenset())),
         ('la final sin campeón la decide #veredictos: hay campeón y la fila lo dice (POESÍA CRUDA)',

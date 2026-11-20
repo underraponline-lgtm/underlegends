@@ -7145,7 +7145,9 @@ export function mencionesDe(m) {
 // una: 0,67 y 3 letras.
 export const GRAFIA_PARECIDO = 0.8;
 export const GRAFIA_LETRAS = 2;
-export const GRAFIA_LARGO = 5;
+// ⚠️ 6 y no 5, como `decidir.GRAFIA_LARGO` (revisión del punto 30, 20/11/2026): con 5 pasaban por las letras 103 pares de
+// nombres de cuentas distintas, 85 de 5 letras —gocho/lucho, choka/geoka, gizmo/ritmo—; con 6, 18
+export const GRAFIA_LARGO = 6;
 
 /** `difflib.SequenceMatcher(None, a, b).ratio()`, para nombres cortos (como `parecidoEv()` de llave_vivo.js). */
 export function parecidoNombres(a, b) {

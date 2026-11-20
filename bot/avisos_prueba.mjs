@@ -1069,6 +1069,8 @@ const ok = (cond, que, det) => {
   ok(A.mismaGrafia('phobos', 'phobia') && A.mismaGrafia('tenor', 'tnor') && A.mismaGrafia('mato', 'matito') &&
     A.mismaGrafia('k1ngt0', 'kingto') && A.mismaGrafia('prr', 'prrr'),
   'una grafía: 2 letras con 5 o más, 0,8 o más, o uno dentro del otro');
+  ok(!A.mismaGrafia('gocho', 'lucho') && !A.mismaGrafia('choka', 'geoka') && A.GRAFIA_LARGO === 6,
+    'dos nombres de 5 letras a dos letras no son la misma grafía: «gocho» y «lucho» son dos cuentas (revisión del punto 30)');
   ok(!A.mismaGrafia('campoy', 'canoiy') && !A.mismaGrafia('player', 'steven') && !A.mismaGrafia('ola', 'olx') &&
     Math.abs(A.parecidoNombres('tenor', 'tnor') - 8 / 9) < 1e-9 && Math.abs(A.parecidoNombres('campoy', 'canoiy') - 2 / 3) < 1e-9 &&
     A.letrasEntre('campoy', 'canoiy') === 3 && A.letrasEntre('ab', 'ba') === 1,
