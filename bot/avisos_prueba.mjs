@@ -4622,6 +4622,13 @@ const ok = (cond, que, det) => {
         && q6.ok && q6.respuestas.q5.r === 'Es Ana' && o.decidirCiclo().respuestas.q5.r === 'Es Ana',
       'la «¿quién es?» del staff: el objeto la guarda con su marca (sólo con `true`), el Dashboard de Dlx no la muestra, el panel del staff de FFA sí, y lo que contesta le llega al ciclo',
         JSON.stringify([pq.map((p) => p.staff), dq, q5.error, q6.error]));
+      // 🏟️ y en el panel van PRIMERO (revisión del punto 29, 20/11/2026): el ciclo las manda al final y el panel corta en 40
+      o.decidirEstados({ preguntas: [
+        { id: 'q7', tipo: 'Nombre desconocido', libre: true, sec: 'FFA 1V1 · FFA · 06/10 · #414', que: '¿Quién es «Oni 🇦🇷»?', opciones: [] },
+        { id: 'q8', tipo: 'Nombre desconocido', libre: true, staff: true, sec: 'FFA 1V1 · FFA · 06/10 · #414', que: '¿Quién es «ALTER 🇨🇱»?', opciones: [] }] });
+      const q7 = await st('400000000000000001', 'quien', 'ver');
+      ok(q7.preguntas.map((p) => p.id).join() === 'q8,q7',
+      'en el panel del staff, la que sólo ve el staff va primero (si no, con más de 40 se cortaba justo ésa)', JSON.stringify(q7.preguntas.map((p) => p.id)));
       // 🌙 las horas sin bot y 🧪 probar el canal (16/11/2026)
       o._cfgT = new Map();
       const hs1 = await aj('400000000000000001', 'silencio', { desde: '01:00', hasta: '09:00' });

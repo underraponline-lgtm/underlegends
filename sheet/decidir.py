@@ -8013,8 +8013,11 @@ def _dia_de_pregunta(p, eventos):
 
 
 #: 🏟️ ¿la «¿quién es?» cuya ÚNICA cuenta no está en el servidor del evento va sólo al staff de ese servidor? (la auditoría
-#: de los lectores, punto 29, 19/11/2026). `False` se la vuelve a mostrar a Dlx, como antes. Ver `cuenta_fuera()`
-SOLO_STAFF_FUERA = True
+#: de los lectores, punto 29, 19/11/2026). `False` se la vuelve a mostrar a Dlx, como antes. Ver `cuenta_fuera()`.
+#: 🔴 APAGADA HASTA QUE DLX DIGA (revisión del punto 29, 20/11/2026): esconderle preguntas es cambiar lo que Dlx ve, y
+#: el informe se lo dejaba a él («¿Las saco de tu lista y las dejo sólo para el staff de cada servidor?»), igual que los
+#: puntos 8 y 9 dejaron apagadas sus reglas. El código y el self-check prueban las dos posiciones
+SOLO_STAFF_FUERA = False
 
 
 def cuenta_fuera(p, eventos, ids=None, fuente=None):
@@ -8033,8 +8036,15 @@ def cuenta_fuera(p, eventos, ids=None, fuente=None):
         están ahí: «LUIS» (#557) o «MANU» (#602) siguen como hasta hoy;
       · que salió SÓLO POR EL NOMBRE (`Discord`): la inscripción, el podio y la llave valen aunque la cuenta no esté (se
         anotó ahí, la mencionó el organizador), y la de la llamada se vio en ese servidor aunque el caché no lo diga;
-      · y que no está en el servidor del evento —o en ninguno de la Liga—, sabiendo cuál es: sin el servidor del evento no
-        se afirma nada, igual que la pista (`_en_discord()`).
+      · 🪪 que NO ES DE ALGUIEN DE LA LISTA (revisión del punto 29, 20/11/2026): si lo es, la pregunta ofrece «Es X» y
+        Dlx sí tiene a quién elegir —la forma de LOKILLO (#654, LKR, 17/11), que contestó—;
+      · y que no está en el servidor de NINGUNO de los eventos de la pregunta (revisión del punto 29: se miraba sólo el
+        primero, y BENJI —#512 FFA y #580 DDS— o Mato 🇧🇴 —#520 FDS y #578 DDS— se iban al staff del primero aunque la
+        cuenta estuviera en el del segundo), sabiendo cuáles son: sin el servidor del evento no se afirma nada.
+
+    ⚠️ ES LA CONDICIÓN DE `por_discord()`, NO LA DE LA PISTA: `_en_discord()` escribe «no está en el servidor de FFA» sólo
+    si la cuenta está en ALGÚN servidor de la Liga; esto devuelve el servidor también si no está en ninguno (que en el
+    caché de apodos no pasa: los nombres y los servidores se escriben juntos).
     """
     if p.get('tipo') != 'Nombre desconocido':
         return ''
@@ -8042,18 +8052,22 @@ def cuenta_fuera(p, eventos, ids=None, fuente=None):
         ids, fuente = _cuenta_de(p, eventos)
     if len(ids or ()) != 1 or fuente != 'Discord':
         return ''
-    ev = eventos.get(_num_evento(p)) or ()
-    sv = ev[1] if len(ev) > 1 else ''
-    if not sv or sv in _servidores_de(ids[0], _datos('servidores_de') or {}):
+    if str(ids[0]) in _lista_por_id():
+        return ''
+    svs_ev = [((eventos.get(n) or ()) + ('', ''))[1] for n in _nums(p)]
+    sv = svs_ev[0] if svs_ev else ''
+    donde = _servidores_de(ids[0], _datos('servidores_de') or {})
+    if not sv or any(s in donde for s in svs_ev if s):
         return ''
     return sv
 
 
 def solo_staff(preguntas, vistas, eventos):
     """🏟️ Las «¿quién es?» que `para_dlx()` no le muestra a Dlx SÓLO porque su única cuenta está fuera del servidor
-    (`cuenta_fuera()`). No se cierran ni se interpretan: van al panel «¿quién es?» del staff de ese servidor, que Dlx
-    aprobó el 16/11/2026 (5.83, *«Me gustan todas»*; `socioStaff()` de bot/avisos.js), con `staff` en `para_web()` para
-    que el Dashboard de Dlx no las cuente.
+    (`cuenta_fuera()`). No se cierran ni se interpretan: van al panel «¿quién es?» del staff de ese servidor —el dueño
+    del servidor y el equipo que él sumó (`sociosDe`), y Dlx desde el panel de cada servidor—, que Dlx aprobó el 16/11/2026
+    (5.83, *«Me gustan todas»*; `socioStaff()` de bot/avisos.js), con `staff` en `para_web()` para que el Dashboard de
+    Dlx no las cuente. Ahí van primero, antes que las demás de ese servidor: el panel muestra 40.
 
     🔑 EL STAFF ES QUIEN PUEDE SABERLO. Dlx, 12/10/2026: *«la idea es que la gran mayoría lo soluciones tú, y ahora con
     los organizadores»*. Quién era ALTER en la llave de FFA lo sabe quien la armó, no quien mira la Lista. Lo que el
@@ -8924,6 +8938,26 @@ def _self_check():
                'no si la cuenta está en FFA, ni con dos cuentas («kaiser🇵🇷», #551), ni sin saber el servidor del evento')
             ok(cuenta_fuera(_q['ALTER 🇨🇱'], ev29, ['70'], 'inscripción') == '' and cuenta_fuera(_q['ALTER 🇨🇱'], ev29, ['70'], 'llamada') == '',
                'ni si la cuenta se anotó así o estaba en la llamada: ésas valen aunque la cuenta no figure en el servidor')
+            # 🪪 ni si la cuenta es de alguien de la Lista (revisión del punto 29, 20/11/2026): la pregunta ofrece «Es X», y
+            # Dlx sí tiene a quién elegir. La forma de LOKILLO (#654, LKR, 17/11), que Dlx contestó
+            _DATOS['padron'] = [{'raw': 'Yaco', 'pais': 'Bolivia', 'discord_id': '70'}]
+            _DATOS.pop('lista_por_id', None)
+            _qy = armar([(145, {'Tipo': nd, 'Detalle': 'ALTER 🇨🇱', 'Origen': 'evento #414'})], ev29)[0]
+            _yaco = cuenta_fuera(_qy, ev29)
+            _DATOS['padron'] = []
+            _DATOS.pop('lista_por_id', None)
+            ok(_yaco == '' and 'es la cuenta de «Yaco» en la Lista' in _qy['pistas'],
+               '… ni si esa cuenta es de alguien de la Lista: «Es Yaco» se puede elegir')
+            # 🏟️ y el servidor de CUALQUIERA de los eventos (revisión del punto 29): BENJI juega el #512 (FFA) y el #580 (DDS)
+            ev29['580'] = ('GALAXIA', 'DDS', '07/10')
+            _DATOS['donde']['70'] = ['DDS']
+            _q2s = armar([(146, {'Tipo': nd, 'Detalle': 'ALTER 🇨🇱', 'Origen': 'evento #414'}),
+                          (147, {'Tipo': nd, 'Detalle': 'ALTER 🇨🇱', 'Origen': 'evento #580'})], ev29)[0]
+            _f2s = cuenta_fuera(_q2s, ev29)
+            _DATOS['donde']['70'] = ['DRA']
+            ok(_nums(_q2s) == ['414', '580'] and _f2s == '' and cuenta_fuera(_q2s, ev29) == 'FFA',
+               'con dos eventos, la cuenta en el servidor del segundo (DDS) alcanza; fuera de los dos, va al staff del primero')
+            del ev29['580']
             _v29 = para_dlx(q29, ev29, {}, hoy=_h29)
             _vi = [p['detalle'] for p in _v29]
             ok('ALTER 🇨🇱' not in _vi and 'Oni 🇦🇷' in _vi and 'kaiser🇵🇷' in _vi,

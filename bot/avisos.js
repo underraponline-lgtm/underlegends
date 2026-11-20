@@ -17998,7 +17998,8 @@ export class Avisos {
 
   /** ✅ Decidir para el Dashboard: las preguntas, cuándo las publicó el ciclo y lo ya contestado. 🏟️ Sin las que son sólo
    * del staff de su servidor (`staff`, `decidir.solo_staff()`): ALTER (#414, FFA) tiene una sola cuenta con ese nombre y
-   * no está en FFA, así que Dlx no tiene a quién elegir; el staff de FFA, que armó la llave, sí (`socioStaff()`). */
+   * no está en FFA, así que Dlx no tiene a quién elegir; el panel de FFA —su dueño y el equipo que él sumó— puede que sí
+   * (`socioStaff()`). */
   decidirDueno() {
     const x = this.leer('decidir_preguntas') || {};
     const c = this.decidirCiclo();
@@ -21315,8 +21316,9 @@ export class Avisos {
    * 🛡️ MÁS COSAS DEL STAFF DE CADA SERVIDOR (Dlx, 16/11/2026: «me gustan todas las ideas»). `que`:
    * · `quien`: las «¿Quién es X?» de ✅ Decidir de SUS eventos, y contestarlas (moderador para arriba) por el mismo
    *   camino que el Dashboard (`duenoDecidir()`), con la nota de quién fue. Lo aplica el ciclo (`sheet/decidir.py`).
-   *   🏟️ También las que Dlx ya no ve (`staff`, 19/11/2026): su única cuenta no está en ese servidor, y quién era lo sabe
-   *   el staff que armó la llave (`decidir.solo_staff()`).
+   *   🏟️ También las que Dlx ya no ve (`staff`, 19/11/2026): su única cuenta no está en ese servidor, y quién era lo puede
+   *   saber el panel de ese servidor —el dueño y su equipo (`sociosDe`)— (`decidir.solo_staff()`). Ésas van PRIMERO: el
+   *   panel muestra 40, van al final de la lista del ciclo y un servidor con más de 40 se quedaba sin ver justo éstas.
    * · `nombres`: sus inscripciones de los últimos 3 días y «este nombre es tal persona» en SU servidor (moderador para
    *   arriba): el AKA de ese servidor, lo aplica el ciclo (`bot/reportes.py`, `nombres_socios()`).
    * · `vs`: el fondo del VS de su servidor, uno de los aprobados (`vs:<sv>` o `ev:<sv>`, del repo; admin para arriba).
@@ -21345,7 +21347,9 @@ export class Avisos {
     };
     if (que === 'quien') {
       const deSv = (p) => String(p.sec || '').split(' · ').map((x) => x.trim()).includes(sv);
-      const ps = ((this.leer('decidir_preguntas') || {}).preguntas || []).filter((p) => p && p.libre && deSv(p));
+      // 🏟️ primero las que sólo ve el staff (`staff`): con 40 de tope, al final se cortaban (revisión del punto 29)
+      const ps = ((this.leer('decidir_preguntas') || {}).preguntas || []).filter((p) => p && p.libre && deSv(p))
+        .sort((a, b) => (b.staff === true) - (a.staff === true));
       const ver = () => {
         const resp = {};
         for (const p of ps) {
