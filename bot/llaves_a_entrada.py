@@ -1860,24 +1860,43 @@ def _partes(x, f):
     return ''.join(p if i % 2 else f(p) for i, p in enumerate(partes))
 
 
+#: 🔴 las notas que nombran a una persona del lado y le cambian lo que cobra: «Walk-in N: X», «Revivido: X»,
+#: «Drafteado: X» y «Pokemon: X» (`marcar_walkins()`, `marcar_revividos()`, `marcar_pokemones()`). El motor resuelve
+#: ese X contra la Lista por su cuenta, así que tiene que decir lo mismo que el lado: ver `_en_cada_nombre()`.
+#: ⚠️ «Sin integrantes: X» NO va: no nombra a una persona sino a un lado que no es nadie, y el motor lo compara con el
+#: lado TAL CUAL (`motor._clave_lado()`); en #527 (FDS) esa nota todavía dice «okam🇨🇷 -sosa🇺🇾» y el lado ya es
+#: «OKAM, .SosaATR», y renombrarla podía dejar sin pagar a la pareja campeona
+NOTA_CON_NOMBRE = re.compile(r'((?:walk-in\s+\d+|revivido|drafteado|pokemon)\s*:\s*)([^;|]+)', re.I)
+
+
 def _nombres_de_fila(fila):
-    """Los textos con nombres de una fila: los lados, el ganador, el `cobra: X` y «también pasa:» de la nota."""
+    """Los textos con nombres de una fila: los lados, el ganador, el `cobra: X`, «también pasa:» y las notas que
+    nombran a una persona (`NOTA_CON_NOMBRE`)."""
     out = [fila.get(k) for k in ('ladoA', 'ladoB', 'ganador') if fila.get(k)]
     notas = str(fila.get('notas') or '')
     out += [q.group(2) for q in re.finditer(r'(cobra\s*:\s*)([^;|]+)', notas, re.I)]
     out += [x.strip() for q in re.finditer(r'(también pasa\s*:\s*)([^;|]+)', notas) for x in q.group(2).split(' / ')]
+    out += [q.group(2) for q in NOTA_CON_NOMBRE.finditer(notas)]
     return out
 
 
 def _en_cada_nombre(filas, f):
     """Las filas con `f` aplicada a cada integrante de cada nombre (ver `_partes()`): los lados, el ganador, el
-    `cobra: X` y «también pasa:» de la nota."""
+    `cobra: X`, «también pasa:» y las notas que nombran a una persona (`NOTA_CON_NOMBRE`)."""
     def cambia(x):
         return _partes(x, f)
     for fila in filas:
         for k in ('ladoA', 'ladoB', 'ganador'):
             if fila.get(k):
                 fila[k] = cambia(fila[k])
+        # 🔴 Y LAS NOTAS QUE NOMBRAN A UNA PERSONA (auditoría del 19/11/2026): el lado se renombraba y la nota no, así
+        # que el motor le aplicaba la nota a otro. #493 (FFA, 20/10): «Drafteado: asura 🇯🇵» con el lado ya «AKARK» —
+        # AKARK cobraba 1.750 y no 3.000—; #629 (ACAD, 13/11): «Revivido: Damián 🇵🇪» iba al Damian de la Lista y no a
+        # Dominick (2.500 y no 3.750); #486 (DDF, 18/10): «Drafteado: CARLOS🇪🇨» no era Carlosss, que salía semifinal y
+        # no campeón; y #529 (FDS, 26/10): «Walk-in 1: Sosa» y «Walk-in 1: Luck» no alcanzaban a .SosaATR ni a Lucky.
+        # El mismo `cambia()` que los lados, así que dice lo mismo que ellos. Ver `NOTA_CON_NOMBRE`
+        if NOTA_CON_NOMBRE.search(str(fila.get('notas') or '')):
+            fila['notas'] = NOTA_CON_NOMBRE.sub(lambda q: q.group(1) + cambia(q.group(2)), fila['notas'])
         # y el `cobra: X` de la nota: el motor lo busca en la Lista sin saber del servidor, así que «cobra: Yo mc»
         # le pagaba al «Yo mc» de la ACADEMIA y no a Cronox (DEM UZBEKISTAN, FFA, 07/10/2026)
         if 'cobra' in str(fila.get('notas') or '').lower():
@@ -6076,6 +6095,30 @@ def _self_check():
     _fo_cob = otro_en_servidor([{'ladoA': 'Sin límites 🇵🇪', 'ladoB': 'Yo mc 🇨🇱', 'ganador': '',
                                  'notas': 'cobra: Sin límites 🇵🇪; cobra: Yo mc 🇨🇱; nadie siguió: ✅ Decidir'}],
                                'FFA', mapa={'FFA': {'yomc': 'Cronox'}})
+    # 🔴 las notas que nombran a una persona siguen al lado (auditoría del 19/11/2026), con los casos reales: ver
+    # `NOTA_CON_NOMBRE`. #629 (ACAD, 13/11) «Revivido: Damián 🇵🇪» es Dominick, #486 (DDF, 18/10) «Drafteado: CARLOS🇪🇨»
+    # es Carlosss, #529 (FDS, 26/10) «Walk-in 1: Sosa» y «Luck» son .SosaATR y Lucky, y «Sin integrantes:» queda igual
+    _nn_acad = otro_en_servidor([{'ladoA': 'Monet, Leyenda', 'ladoB': 'Damián 🇵🇪', 'ganador': 'Monet, Leyenda',
+                                  'notas': 'triple (4 bandas, pasan 2); también pasa: Leyenda.X5 🇦🇷; Revivido: Damián 🇵🇪'}],
+                                'ACAD', mapa={'ACAD': {'damian': 'Dominick'}})
+    _nn_ddf = otro_en_servidor([{'ladoA': 'Mosquitrap 🦟, Adriagner', 'ladoB': 'CARLOS🇪🇨, Keider',
+                                 'ganador': 'Mosquitrap 🦟, Adriagner', 'notas': 'Drafteado: CARLOS🇪🇨'}],
+                               'DDF', mapa={'DDF': {'carlos': 'Carlosss'}})
+    _nn_fds = otro_en_servidor([{'ladoA': 'sosa🇺🇾', 'ladoB': 'Vilca 🇵🇪', 'ganador': 'sosa🇺🇾',
+                                 'notas': 'Walk-in 1: Sosa; Walk-in 1: Vilca🇵🇪'},
+                                {'ladoA': 'okam🇨🇷', 'ladoB': 'Luck 🇵🇾', 'ganador': 'okam🇨🇷',
+                                 'notas': 'triple (3 bandas); Walk-in 1: OKAM🇨🇷; Walk-in 1: Luck 🇵🇾; Pokemon: luck'},
+                                {'ladoA': 'okam🇨🇷 -sosa🇺🇾', 'ladoB': 'Scot', 'ganador': 'okam🇨🇷 -sosa🇺🇾',
+                                 'notas': 'Sin integrantes: okam🇨🇷 -sosa🇺🇾'}],
+                               'FDS', mapa={'FDS': {'sosa': '.SosaATR', 'luck': 'Lucky'}})
+    # … y lo de un evento (#493, FFA, 20/10: «Drafteado: asura 🇯🇵» es AKARK, lo decidió el ciclo con la R21) y la bandera
+    _nn_ev = otro_en_evento([{'evento': 'PANDILLAS', 'servidor': 'FFA', 'fecha': '20/10', 'ronda': 'octavos',
+                              'ladoA': 'AKARK, Desu', 'ladoB': 'asura 🇯🇵', 'ganador': 'AKARK, Desu',
+                              'notas': 'triple (3 bandas, pasan 2); también pasa: DESUU 🇨🇱; Drafteado: asura 🇯🇵'}],
+                            decidir=lambda ev, sv, fe: {'asura': 'AKARK'} if ev == 'PANDILLAS' else {})
+    _nn_pb = por_bandera([{'ladoA': 'CARLOS🇪🇨', 'ladoB': 'X', 'ganador': 'CARLOS🇪🇨', 'notas': 'Revivido: CARLOS🇪🇨'}],
+                         padron={'carlos': ('Carlos', 'mx', '1'), 'carlosss': ('Carlosss', 'ec', '2')},
+                         firmas={('carlos', 'ec'): {'2'}, ('carlos', 'mx'): {'1'}})
     # 📣 lo corregido desde un reporte (13/10/2026): el nombre, sólo en ESE evento; el ganador, aunque la llave diga otro
     _ev464 = [{'evento': 'IDS V.2', 'servidor': 'URBF', 'fecha': '12/10', 'ronda': 'cuartos', 'ladoA': 'Agus 🇦🇷',
                'ladoB': 'Korey', 'ganador': 'Agus 🇦🇷', 'notas': ''},
@@ -6195,6 +6238,18 @@ def _self_check():
         ('y el «cobra: X» de la nota también: en FFA «Yo mc» es Cronox, y quien no cambia queda igual',
          _fo_cob[0]['ladoB'] == 'Cronox'
          and _fo_cob[0]['notas'] == 'cobra: Sin límites 🇵🇪; cobra: Cronox; nadie siguió: ✅ Decidir'),
+        ('y las notas que nombran a una persona siguen al lado: «Revivido: Damián» es Dominick en ACAD (#629), '
+         '«Drafteado: CARLOS🇪🇨» Carlosss en DDF (#486), «Walk-in 1: Sosa / Luck» .SosaATR y Lucky en FDS (#529), '
+         'y «Pokemon:» también; «Sin integrantes:» no, y lo que no está en la regla queda igual',
+         _nn_acad[0]['notas'] == 'triple (4 bandas, pasan 2); también pasa: Leyenda.X5 🇦🇷; Revivido: Dominick'
+         and _nn_ddf[0]['notas'] == 'Drafteado: Carlosss' and _nn_ddf[0]['ladoB'] == 'Carlosss, Keider'
+         and _nn_fds[0]['notas'] == 'Walk-in 1: .SosaATR; Walk-in 1: Vilca🇵🇪'
+         and _nn_fds[1]['notas'] == 'triple (3 bandas); Walk-in 1: OKAM🇨🇷; Walk-in 1: Lucky; Pokemon: Lucky'
+         and _nn_fds[2]['ladoA'] == 'okam🇨🇷 -.SosaATR' and _nn_fds[2]['notas'] == 'Sin integrantes: okam🇨🇷 -sosa🇺🇾'),
+        ('… también lo que se decidió para UN evento («Drafteado: asura 🇯🇵» es AKARK en #493) y lo que dice la bandera',
+         _nn_ev[0]['ladoB'] == 'AKARK'
+         and _nn_ev[0]['notas'] == 'triple (3 bandas, pasan 2); también pasa: DESUU 🇨🇱; Drafteado: AKARK'
+         and _nn_pb[0]['notas'] == 'Revivido: Carlosss'),
         ('ganó su octavo y no siguió: con la decisión de Dlx, su batalla dice «cobra: Geoka» y nada más cambia',
          _fc_si[0]['notas'] == 'triple (3 bandas); cobra: Geoka 🇦🇷' and _fc_si[1]['notas'] == ''
          and not any('cobra' in f['notas'] for f in _fc_no)),
