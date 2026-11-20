@@ -2119,6 +2119,15 @@ def canonizador(conocidos):
     cuenta: 108 filas en 44 eventos, casi todas la bandera de la llave que vuelve al nombre, y QUIÉN cobra (la `clave()`
     de cada nombre y de cada nota, que es lo que mira el motor) cambia sólo en el #630 y el #595. Pasar a la más nueva
     va después de que la fila guarde la bandera de la llave tal como está escrita.
+
+    🔴 Y EL #630 SIGUE COLGADO DE LA VENTANA DE `anuncios.json` (revisión del 20/11/2026). Lo arregla «sosa🇺🇾», la
+    inscripción de ACAD del 13/11 a las 21:16, y `anuncios.json` guarda sólo las 4.000 más nuevas: el 20/11 la ventana
+    iba del 17/10 al 20/11, unos 34 días, así que ésa se cae a mediados de diciembre. Desde ahí, releer la llave o
+    `herramientas/recalcular_t1.py` (que relee todo con el `anuncios.json` de ese día) le vuelve a poner «sosa» —la del
+    15/11, sin bandera— a «SOSA 🇺🇾», y Sosa 🇦🇷 vuelve a cobrar los 1.250. Ni «la más vieja» ni «la más nueva» lo
+    resuelven: cuando ninguna inscripción trae la bandera de la llave, cualquiera de las dos tira o cambia esa bandera.
+    Queda para un punto aparte, medido antes con `comparar_lector`: no dejar que la canonización saque o cambie la
+    bandera que escribe la llave cuando ninguna inscripción la trae, o leer `datos/inscritos_hist.json`, que no se cae.
     """
     if not conocidos:
         return None
@@ -5755,6 +5764,11 @@ def _self_check():
          and canonizador(['Kravitz 🇨🇷', '<@1555067257376346122>🇪🇸+KRAVITZ🇨🇷'])('Kravitz 🇨🇺') == 'Kravitz 🇨🇷'),
         ('… y la forma se mira antes de elegir: el lado-equipo toma la inscripción-equipo aunque haya una más vieja suelta',
          canonizador(['27 🇺🇸 + Piyi 🇲🇽', '27 piyi'])('27 🇺🇸 + PIYI 🇲🇽') == '27 🇺🇸 + Piyi 🇲🇽'),
+        # 🔴 revisión del 20/11/2026: el de arriba lo salva también la bandera (la suelta no la trae), así que deshaciendo
+        # la forma —elegir primero y mirarla después— seguía verde. Sin banderas, sólo la forma elige
+        ('VOL 16 2VS2 (FFA, 28/09) sin banderas: «27 + PIYI» toma «27 + Piyi» y no la suelta más vieja «27 piyi» '
+         '(eligiendo antes de mirar la forma, quedaba sin canonizar)',
+         canonizador(['27 + Piyi', '27 piyi'])('27 + PIYI') == '27 + Piyi'),
         # 👥 19/11/2026 (auditoría, punto 20): el integrante que nadie conoce, contra las inscripciones de SU evento
         ('PANDILLAS DE RAP VOL.1 (#629, ACAD, 13/11): «Park ji sunk🇰🇷 + Chuwin🇪🇸» de la semi pasa a «Park-Ji Sung🇰🇷» '
          'integrante por integrante —la inscripción de una persona, no la pareja con Sebita— y Chuwin queda como está',
