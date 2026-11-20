@@ -2291,7 +2291,7 @@ def _resolver_doble(rs, camp, camp2=None):
     return out
 
 
-def resolver(texto, conocidos=None, ids=None, quien=None):
+def resolver(texto, conocidos=None, ids=None, quien=None, separar=None):
     """[(ronda, [competidores], ganador|None, por_que)] de una llave.
 
     `quien(nombre)` —opcional— da el conjunto de personas de un nombre (ver
@@ -2311,6 +2311,10 @@ def resolver(texto, conocidos=None, ids=None, quien=None):
     de cuartos y `kminan` de semis se mapean los dos al mismo inscripto,
     la comparacion posterior es **exacta** y deja de depender de un
     umbral de parecido. Sin inscriptos se cae al comportamiento de antes.
+
+    👥 `separar` —opcional— son los nombres normalizados que en ESTA llave son dos personas que sólo distingue la
+    bandera (`llaves_a_entrada.homonimos_de_ronda()`, 19/11/2026). Esos no se canonizan —la inscripción cambiaba la
+    bandera escrita, y con ella quién es cada uno— y pasan de ronda sólo con SU bandera. Ver `_sigue_con_su_bandera()`.
     """
     texto = plano(texto)
     rs = rondas_de(texto)
@@ -2319,6 +2323,17 @@ def resolver(texto, conocidos=None, ids=None, quien=None):
     # `Resueltas` y `llaves_a_entrada.identidad_de_grupo()`.
     cambios = []
     _c = canonizador(conocidos)
+    separar = frozenset(separar or ())
+    # 👥 LA BANDERA ESCRITA, ANTES DE CANONIZAR (auditoría del 19/11/2026). MANIJA Y NUEVA ERA VOL.1 (CH, 29/09) tiene
+    # «Number 🇺🇾» y «Number 🇻🇪» en dos batallas de octavos, y la única inscripción de CH es «Number 🇻🇪»: el canonizador
+    # le ponía esa a los dos, y los cuartos del uruguayo los cobraba Number VE. En GG SANGRERAP 1 (FDS, 14/10) «Abraham 🇻🇪»
+    # y «Abraham 🇭🇳» pasaban los dos a la inscripción «Abraham», sin bandera, y salía un solo «Revivido: Abraham».
+    # El que la bandera separa se queda como lo escribió la llave
+    if _c is not None and separar:
+        _c0 = _c
+
+        def _c(n):
+            return n if norm(HISTORIA.sub('', n)) in separar else _c0(n)
     if _c is not None:
         rs = [(ronda, [[_c(n) for n in b] for b in bats])
               for ronda, bats in rs]
@@ -2413,6 +2428,10 @@ def resolver(texto, conocidos=None, ids=None, quien=None):
                          or _parecido(HISTORIA.sub('', n), sig_l)
                          or (not _equipo(n)
                              and _parecido(HISTORIA.sub('', n), miembros))]
+                # 👥 EL QUE LA BANDERA SEPARA PASA SÓLO CON SU BANDERA: en la MANIJA, «Number 🇻🇪» de octavos «pasaba» a
+                # cuartos porque ahí estaba «Number 🇺🇾». Ver `_sigue_con_su_bandera()`
+                if separar:
+                    ganan = [n for n in ganan if _sigue_con_su_bandera(n, sig, miembros, separar)]
                 # 🔑 EL PARECIDO NO LE ROBA EL NOMBRE A OTRO DE LA RONDA (19 CUP, DDF, 10/10/2026). `KEIDER` se
                 # parece a `JEIXDER` y `AGUS` a `AGUSTIN`: los dos «pasaban», cuando el que está en la ronda
                 # siguiente es, con su nombre exacto, otro de ESTA ronda. Sin esto la batalla quedaba sin ganador
@@ -2493,7 +2512,8 @@ def resolver(texto, conocidos=None, ids=None, quien=None):
                             libres.setdefault(q, set()).add(x)
                     tomados = {}
                     for n in b:
-                        if n in ganan or n in sust or _equipo(n):
+                        # 👥 y al que la bandera separa no se le busca otro nombre: ya se sabe que son dos
+                        if n in ganan or n in sust or _equipo(n) or norm(HISTORIA.sub('', n)) in separar:
                             continue
                         xs = set().union(*(libres.get(q) or set() for q in quien(HISTORIA.sub('', n))))
                         if len(xs) == 1:
@@ -2849,6 +2869,22 @@ def _crece(a, b):
 
 def _banderas(s):
     return sorted(re.findall(_BANDERA + _BANDERA, s or ''))
+
+
+def _sigue_con_su_bandera(n, sig, miembros, separar):
+    """¿`n` aparece en la ronda siguiente (`sig`, o adentro de un equipo, `miembros`) con SU bandera? Siempre sí si
+    su nombre no está en `separar`.
+
+    👥 Es la progresión de `resolver()` para los nombres que en esa llave son dos personas (ver `separar` ahí): el
+    parecido compara sin bandera, así que «Abraham 🇻🇪» de octavos (GG SANGRERAP 1, FDS, 14/10/2026) pasaba a cuartos
+    con «Abraham 🇭🇳», que era el otro. Sólo el mismo nombre y la misma bandera: un parecido no alcanza para esos dos.
+    """
+    k = norm(HISTORIA.sub('', n))
+    if k not in separar:
+        return True
+    bs = _banderas(HISTORIA.sub('', n))
+    return any(norm(HISTORIA.sub('', x)) == k and _banderas(HISTORIA.sub('', x)) == bs
+               for x in list(sig) + list(miembros))
 
 
 def _crecio(b, sig, bats, rs=()):
@@ -5567,6 +5603,8 @@ def _self_check():
                    '# FINAL\n[ENEK 🇪🇸 + NEO 🇦🇷  (EZE 🇦🇷)] 🆚 [(EZE 🇦🇷) C 🇦🇷 + D 🇦🇷]')
     crece = resolver('# OCTAVOS\n[MATI🇦🇷] 🆚 [MTZ🇲🇽]\n[SNOW🇨🇴] 🆚 [MAKMA🇻🇪]\n'
                      '# CUARTOS\n[SNOW🇨🇴] 🆚 [MATICERNA🇦🇷]')
+    _manija = ('# OCTAVOS\n[Blitz 🇵🇪] 🆚 [Number 🇺🇾]\n[Number 🇻🇪] 🆚 [Xclusivo 🇻🇪]\n'
+               '# CUARTOS\n[Number 🇺🇾] 🆚 [Makma 🇻🇪]')
     equipo = resolver('# OCTAVOS\n[ELPIBE 🇦🇷 + LOLO 🇦🇷] 🆚 [PARIA 🇦🇷 + JAWA 🇺🇾]\n'
                       '[EZE 🇦🇷 + ZIGNOS 🇩🇴] 🆚 [MARTO 🇦🇷 + GUS 🇺🇾]\n'
                       '# CUARTOS\n[EZE 🇦🇷 + ZIGNOS 🇩🇴] 🆚 [PARIA SIN REMEDIO 🇦🇷 + JAWA 🇺🇾]')
@@ -5658,6 +5696,12 @@ def _self_check():
          and canonizador(['Kravitz 🇨🇷', '<@1555067257376346122>🇪🇸+KRAVITZ🇨🇷'])('Kravitz 🇨🇺') == 'Kravitz 🇨🇷'),
         ('… y la forma se mira antes de elegir: el lado-equipo toma la inscripción-equipo aunque haya una más vieja suelta',
          canonizador(['27 🇺🇸 + Piyi 🇲🇽', '27 piyi'])('27 🇺🇸 + PIYI 🇲🇽') == '27 🇺🇸 + Piyi 🇲🇽'),
+        # 👥 19/11/2026 (auditoría, punto 15): la MANIJA recortada, con la única inscripción de CH
+        ('MANIJA Y NUEVA ERA VOL.1 (#569, CH, 29/09): con `separar`, «Number 🇺🇾» y «Number 🇻🇪» quedan como los escribió '
+         'la llave y pasa sólo el de la bandera de cuartos; sin `separar`, los dos eran «Number 🇻🇪» y pasaba el otro',
+         [(b[1], b[2]) for b in resolver(_manija, conocidos=['Number 🇻🇪'], separar={'number'}) if b[0] == 'OCTAVOS']
+         == [(['Blitz 🇵🇪', 'Number 🇺🇾'], 'Number 🇺🇾'), (['Number 🇻🇪', 'Xclusivo 🇻🇪'], None)]
+         and [b[2] for b in resolver(_manija, conocidos=['Number 🇻🇪']) if b[0] == 'OCTAVOS'] == ['Number 🇻🇪'] * 2),
         ('`[El hijo y el primo del sol (Nemi y Personality)]` es el equipo Nemi + Personality',
          nombres_de_linea('[El hijo y el primo del sol (Nemi y Personality)] 🆚 [kurl+alexiz]')
          == ['Nemi + Personality', 'kurl+alexiz']),
