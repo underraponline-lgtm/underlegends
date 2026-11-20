@@ -4031,6 +4031,11 @@ const HACE = [
   [/^Está bien así$/, 'el bot deja todo como lo leyó.'],
   [/^Hay que revisarlo$/, 'queda marcado para revisarlo a mano.'],
   [/^Es la misma persona$/, 'une los dos nombres: los puntos y la tarjeta van juntos.'],
+  // 🪪 «dos filas, una persona» (la revisión del punto 17, 20/11/2026): antes caían en «Es …», que dice otra cosa
+  [/^Es la misma persona: juntar las dos filas$/, 'junta las dos filas en una: los puntos se suman, la Lista se queda con la cuenta de la persona que la pregunta nombra segunda y la otra pasa a ser su otra cuenta.'],
+  [/^Es la misma persona: juntar, y que quede la cuenta de /, 'junta las dos filas en una y la Lista queda con ESA cuenta: la que tenía la fila va a sus notas, sin ser de nadie.'],
+  [/^Es la misma persona: cambió de cuenta$/, 'la fila pasa a la cuenta nueva; la vieja queda en sus notas.'],
+  [/^Es otra persona con el mismo nombre$/, 'quedan separados: la Lista no cambia.'],
   [/^Es otra persona$/, 'quedan separados y no se vuelve a preguntar.'],
   [/^Es alguien nuevo$/, 'lo cuenta como una persona nueva.'],
   [/^Es un troll/, 'ese nombre no suma nada.'],
