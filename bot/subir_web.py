@@ -2609,7 +2609,13 @@ def _sueltas(items, regs, LW, ahora):
             if ms is not None:
                 con_nombre.setdefault(((r.get('sv') or ''), _nombre_base(r.get('nombre'))), []).append(ms)
     for i in sorted(items, key=lambda x: str(x.get('cuando'))):
-        if i.get('llave') or str(i.get('cuando')) > ahora or _no_evento(i.get('nombre')):
+        # 📣 un nombre de `_NO_EVENTO` con formato o premio SÍ es un evento (punto 39 de la auditoría, 19/11/2026): CEU
+        # anunció «NUEVA TEMPORADA» el 01/11 (1V1, «+ 5PT DEL RANKING», msg 1566555286284800123) y su llave «INICIO» salió
+        # 10 minutos después, del mismo autor; el calendario lo mostraba dos veces, el anuncio «SIN LLAVE» al lado de la
+        # llave sola. Los que no son eventos («HORARIOS DE INSCRIPCION», «NUEVO DESTINO DE RED BULL CREW») no traen ni
+        # una cosa ni la otra. ⚠️ El ítem no lleva los cupos: sólo `mod` y `pre` (ver `_calendario()`)
+        if i.get('llave') or str(i.get('cuando')) > ahora or (_no_evento(i.get('nombre'))
+                                                                and not (i.get('mod') or i.get('pre'))):
             continue
         t0 = ms_de(i)
         if t0 is None:
@@ -2639,8 +2645,9 @@ def _sueltas(items, regs, LW, ahora):
     return hechas
 
 
-#: lo que un servidor publica en su canal de eventos y NO es un evento: no se lleva una llave por la hora
-_NO_EVENTO = re.compile(r'(?i)horarios? de inscrip|equipo de trabajo|nuevo destino|nueva temporada|est[aá] aqu[ií]|se prende')
+#: lo que un servidor publica en su canal de eventos y NO es un evento: no se lleva una llave por la hora, salvo que el
+#: anuncio traiga formato o premio (punto 39, 19/11/2026: la «NUEVA TEMPORADA» 1V1 de CEU del 01/11 sí era un evento)
+_NO_EVENTO =re.compile(r'(?i)horarios? de inscrip|equipo de trabajo|nuevo destino|nueva temporada|est[aá] aqu[ií]|se prende')
 
 
 def _no_evento(nombre):
@@ -5084,6 +5091,15 @@ def _self_check():
          {'460': _ll('GODZ', 'SR', '2026-10-12T23:30:00')}, [None]),
         ('por la hora: lo que no es un evento («HORARIOS DE INSCRIPCION»), no', [_a('HORARIOS DE INSCRIPCION: ya', 'DDS', '2026-11-10T21:01:00')],
          {'604': _ll('MF DOOM Y MADLIB EDICION 1', 'DDS', '2026-11-10T21:30:00')}, [None]),
+        # 📣 punto 39 (19/11/2026): con formato o premio, el nombre de `_NO_EVENTO` sí es un evento
+        ('por la hora: «NUEVA TEMPORADA» 1V1 con premio sí es un evento (CEU, 01/11; «INICIO» 10 min después)',
+         [dict(_a('NUEVA TEMPORADA', 'CEU', '2026-11-01T20:51:25', mod='1V1'), pre='+ 5PT DEL RANKING')],
+         {'119233924': _ll('INICIO', 'CEU', '2026-11-01T21:01:55')}, ['119233924']),
+        ('por la hora: …también con el premio solo (como la de CEU del 11/11)',
+         [dict(_a('NUEVA TEMPORADA', 'CEU', '2026-11-01T20:51:25'), pre='SMEN DE BURRO Y PT PARA EL RANKING')],
+         {'119233924': _ll('INICIO', 'CEU', '2026-11-01T21:01:55')}, ['119233924']),
+        ('por la hora: …pero sin formato ni premio, no', [_a('NUEVA TEMPORADA', 'CEU', '2026-11-01T20:51:25')],
+         {'119233924': _ll('INICIO', 'CEU', '2026-11-01T21:01:55')}, [None]),
         ('por la hora: el repetido de un evento que ya tiene su llave con ese nombre, no',
          [_a('GALACTICOS DEL FREESTYLE VOL.1', 'ACAD', '2026-11-12T22:33:00')],
          {'608': _ll('GALACTICOS DEL FREESTYLE VOL.1', 'ACAD', '2026-11-12T01:52:00'), '624': _ll('CUPO A LA MULTIVERS', 'ACAD', '2026-11-12T22:38:00')},
