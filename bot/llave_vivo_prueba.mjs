@@ -549,6 +549,30 @@ console.log('\n9 · lo de la pasada del 18/11: participantes, el tercero y el ar
   const T591 = LV.aLlave({ id: '1', texto: t591 }).rondas.find((R) => R.r === 'Tercer puesto');
   ok('las menciones de abajo de «3ER PUESTO: [ MCAREPA]» son sus etiquetas, no otro 3.º (FDS, #591)',
     !!T591 && T591.b[0][1] === 'Mcarepa', js(T591 && T591.b[0]));
+  // 👑 la corona al pie es el campeón, como `escuchar.CORONA` (auditoría de los lectores del 19/11/2026, punto 24)
+  const campeonDe = (re) => {
+    const c4 = casos.find((x) => re.test(x.que));
+    const L4 = c4 ? LV.aLlave({ id: '1', texto: c4.texto }) : null;
+    const F4 = L4 && L4.rondas.find((R) => R.r === 'Final');
+    return F4 ? [F4.b[0][1], L4.terminada] : null;
+  };
+  ok('FAT BATTLES HALOWEEN (ACAD, #617): «# 👑 MILO 🇲🇽» al pie es el campeón y la llave terminó',
+    js(campeonDe(/#617/)) === js(['MILO 🇲🇽', true]), js(campeonDe(/#617/)));
+  ok('ELITE FESTIVAL VOL. 1 (ACAD, #630): «# 👑CARLOS👑», con la corona a los dos lados: CARLOS, sin la de atrás',
+    js(campeonDe(/#630/)) === js(['CARLOS 🇪🇨', true]) && /CAMPEÓN: CARLOS$/.test(trad(/#630/)),
+    js(campeonDe(/#630/)) + ' · ' + trad(/#630/).slice(-30));
+  ok('GG SANGRERAP 4 (FDS, #525): «Vilca🇵🇪👑» lleva la corona y perdió: el campeón es Last',
+    (campeonDe(/#525/) || [])[0] === 'Last 🇺🇾', js(campeonDe(/#525/)));
+  const fin4 = '# SEMIS\n[Ana 🇦🇷] vs [Bea]\n[Cami 🇻🇪] vs [Dora]\n# FINAL\n[Ana 🇦🇷] vs [Cami 🇻🇪]\n';
+  ok('la corona que no nombra a un finalista no es el campeón: una frase de DDF, un alias, el MVP',
+    fin(fin4 + '\n👑 **¡QUE COMIENCE LA BATALLA!** 👑\n\n@everyone') === '' &&
+    fin('# FINAL\nPANCHOK 🇨🇱 vs MILO 🇲🇽\n\n# 👑 MILO MALAVIBRA') === '' && fin(fin4 + '👑 MVP | **Ana 🇦🇷**') === '',
+    js([fin(fin4 + '\n👑 **¡QUE COMIENCE LA BATALLA!** 👑'), fin('# FINAL\nPANCHOK 🇨🇱 vs MILO 🇲🇽\n\n# 👑 MILO MALAVIBRA')]));
+  // (la mención cruda se traduce igual que en Python; quién es lo dice el ciclo. En vivo llega como `@nombre`)
+  ok('… y la misma mención sí: «👑 <@2>» es «CAMPEÓN: <@2>», y «👑 @Cami» con la final del vigía es Cami',
+    LV.traducir('# FINAL\n[<@1>] 🆚 [<@2>]\n👑 <@2>').endsWith('CAMPEÓN: <@2>') &&
+    fin('# FINAL\n[@Ana] 🆚 [@Cami]\n👑 @Cami') === '@Cami',
+    js([LV.traducir('# FINAL\n[<@1>] 🆚 [<@2>]\n👑 <@2>').slice(-20), fin('# FINAL\n[@Ana] 🆚 [@Cami]\n👑 @Cami')]));
   const fuenteLV = readFileSync(join(aqui, 'paginas', 'llave_vivo.js'), 'utf8');
   ok('llave_vivo.js sin lookbehind (Safari < 16.4 no lo entiende y tumba el archivo entero)', !/\(\?<[=!]/.test(fuenteLV),
     (fuenteLV.match(/.*\(\?<[=!].*/g) || []).join('\n'));

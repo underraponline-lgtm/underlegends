@@ -272,10 +272,24 @@
 
   /* `escuchar._podio_con_medallas()`: `🏆 |X` del pie de la llave, como `CAMPEÓN: X` (y 🥈, 🥉 igual). Sólo debajo
      de la última batalla y sólo el puesto que la llave no escribe ya con palabras (ONE PIECE, FFA, 30/09/2026) */
-  var MEDALLA_PODIO = { '\u{1F3C6}': 'CAMPEÓN', '\u{1F947}': 'CAMPEÓN', '\u{1F396}': 'CAMPEÓN', '\u{1F948}': 'SUBCAMPEÓN', '\u{1F949}': '3ER PUESTO' };
+  /* 👑 y la corona, como `escuchar.CORONA` (punto 24 de la auditoría del 19/11/2026): FAT BATTLES PALOOZA EDICIÓN
+     HALOWEEN (ACAD, #617, 31/10/2026) cierra con «# 👑 MILO 🇲🇽» y ELITE FESTIVAL VOL. 1 (#630) con «# 👑CARLOS👑».
+     ⚠️ Sólo nombrando a un finalista (`coronaDeFinalista()`): en 47 de los 49 mensajes de llaves que la traen es adorno
+     («👑 ••• FINAL ••• 👑», y abajo de la final de DDF «👑 ¡QUE COMIENCE LA BATALLA! 👑»). 🔴 Y nunca «gana el lado con
+     la 👑 pegada»: «Vilca🇵🇪👑» la lleva en todas las rondas y perdió la final (FDS, #525) */
+  var CORONA = '\u{1F451}';
+  var MEDALLA_PODIO = { '\u{1F3C6}': 'CAMPEÓN', '\u{1F947}': 'CAMPEÓN', '\u{1F396}': 'CAMPEÓN', '\u{1F451}': 'CAMPEÓN', '\u{1F948}': 'SUBCAMPEÓN', '\u{1F949}': '3ER PUESTO' };
   var PUNTAS_PODIO = Array.from(' .·▪️*_`:-–—️|┋');
   /* `escuchar.CONTEO_PODIO`: «🏆 8 PARTICIPANTES» al pie cuenta, no es el campeón (Backtime, FFA, 25/11/2026) */
   var CONTEO_PODIO = /^\d{1,3}\s+(?:participantes|clasificad[oa]s|jugadores|inscrit[oa]s|cupos|competidores|raperos|batallas|mcs?)\b/i;
+  /* 👑 `escuchar._corona_de_finalista()`: el mismo nombre para `norm()` que uno de la última batalla, o la misma
+     mención. Sin parecidos: un alias distinto queda como hoy, sin campeón */
+  function coronaDeFinalista(resto, lados) {
+    var k = norm(resto), ms = mencionesDe(resto);
+    return lados.some(function (n) {
+      return (k && k === norm(n)) || mencionesDe(n).some(function (d) { return ms.indexOf(d) >= 0; });
+    });
+  }
   // con la aclaración entre paréntesis: `3ER LUGAR (3ER PUESTO):` (`escuchar.TERCERO`, 19 CUP de DDF)
   // y con guion, `TERCER-PUESTO: Ortiz🇪🇸` (18/11/2026): Python lo lee desde el 14/10 y esta copia no lo había traído
   // 🥉 y sin `\b` adelante del 3, como `escuchar.TERCERO` (allá con lookbehind; acá lo de adelante va en el match):
@@ -331,9 +345,11 @@
       var s = ls[i].trim().replace(/^[>#*_ ]+/, '');
       var c = Array.from(s)[0], et = c && MEDALLA_PODIO[c];
       if (!et || ya[et] || PODIO.test(s) || buscarRonda(s) || CONTRA.test(s)) continue;
-      var resto = sinMarcas(quitarBordes(s.slice(c.length), PUNTAS_PODIO));
+      // la misma medalla a los dos lados es el marco: «# 👑CARLOS👑» (ACAD, #630)
+      var resto = sinMarcas(quitarBordes(s.slice(c.length), PUNTAS_PODIO.concat([c])));
       MENCION.lastIndex = 0;
       if (!(norm(resto) || MENCION.test(resto)) || CONTEO_PODIO.test(resto)) continue;
+      if (c === CORONA && !coronaDeFinalista(resto, nombresDeLinea(ls[ult]))) continue;
       ls[i] = et + ': ' + resto;
       ya[et] = true;
     }

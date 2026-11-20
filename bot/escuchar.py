@@ -573,7 +573,20 @@ def _equipo_de_banderas(s):
 #: la final quedaba «sin campeón» con el campeón escrito (Dlx: «asegurate de
 #: chequear bien las llaves»). Se traduce a la forma de FFA, `CAMPEÓN: X`.
 #: 🎖️ también es la medalla del campeón (LKR, PUTA CUP del 10/11/2026: «🎖️ UNDER 🇨🇴 / 🥈 MONET 🇲🇽»; 17/11/2026)
-MEDALLA_PODIO = {'\U0001F3C6': 'CAMPEÓN', '\U0001F947': 'CAMPEÓN', '\U0001F396': 'CAMPEÓN',
+#: 👑 Y LA CORONA (auditoría de los lectores del 19/11/2026, punto 24): FAT BATTLES PALOOZA EDICIÓN HALOWEEN (ACAD, #617,
+#: 31/10/2026) termina con «PANCHOK 🇨🇱 vs MILO 🇲🇽» y abajo «# 👑 MILO 🇲🇽», sin la palabra CAMPEÓN. La final quedaba «sin
+#: campeón» y R24 les pagó el promedio a los dos: Milo cobra 1.250 de menos y Panchok 1.250 de más. ELITE FESTIVAL VOL. 1
+#: (ACAD, #630, 13/11/2026) cierra igual, «# 👑CARLOS👑», y ése ya estaba bien por #veredictos.
+#: ⚠️ LA CORONA VALE SÓLO AL PIE Y NOMBRANDO A UN FINALISTA (`_corona_de_finalista()`): en 47 de los 49 mensajes de
+#: llaves del caché que la traen es adorno —«👑 ••• FINAL ••• 👑», «👑 MVP | RAIBLES», y abajo de la final de DDF «👑 ¡QUE COMIENCE LA
+#: BATALLA! 👑» (CLASIFICATORIA DE RED BULL #1 a #3, 14 y 15/11/2026), que hoy no se lee sólo porque su podio ya dice
+#: CAMPEÓN—. Una frase como campeón no es un hueco: es «la línea CAMPEÓN no coincide con nadie», que le cierra el paso a la
+#: negrita y a R24.
+#: 🔴 Y NUNCA «GANA EL LADO CON LA 👑 PEGADA»: en GG SANGRERAP 4 (FDS, #525, 22/10/2026) «Vilca🇵🇪👑» la lleva en todas las
+#: rondas y PERDIÓ la final («CAMPEÓN: [ Last 🇺🇾 ] / SUBCAMPEÓN: [ Vilca🇵🇪👑 ]»). Acá sólo cuenta el renglón que EMPIEZA
+#: con la corona, abajo de la última batalla
+CORONA = '\U0001F451'
+MEDALLA_PODIO = {'\U0001F3C6': 'CAMPEÓN', '\U0001F947': 'CAMPEÓN', '\U0001F396': 'CAMPEÓN', CORONA: 'CAMPEÓN',
                  '\U0001F948': 'SUBCAMPEÓN', '\U0001F949': '3ER PUESTO'}
 _PUNTAS_PODIO = ' .·▪️*_`:-–—️|┋'
 #: 🔢 lo que una medalla al pie CUENTA no es un puesto (Backtime, FFA, 25/11/2026: los cuartos venían sin título y
@@ -583,13 +596,22 @@ CONTEO_PODIO = re.compile(r'^\d{1,3}\s+(?:participantes|clasificad[oa]s|jugadore
                           r'|raperos|batallas|mcs?)\b', re.I)
 
 
+def _corona_de_finalista(resto, lados):
+    """👑 ¿Lo que sigue a la corona es uno de los que pelearon la última batalla? El mismo nombre para `norm()` —sin la
+    bandera ni la otra corona: «CARLOS👑» es «CARLOS 🇪🇨»— o la misma mención. Sin parecidos: un alias distinto queda
+    como hoy, sin campeón, y lo decide R24 o Dlx. Igual en `llave_vivo.js` (`coronaDeFinalista()`)."""
+    k, ms = norm(resto), set(MENCION.findall(resto))
+    return any((k and k == norm(n)) or (ms & set(MENCION.findall(n))) for n in lados)
+
+
 def _podio_con_medallas(ls):
     """Los renglones `🏆 |X` del podio, como `CAMPEÓN: X` (y 🥈, 🥉 igual).
 
     ⚠️ SÓLO DEBAJO DE LA ÚLTIMA BATALLA, y sólo el puesto que la llave no
     escribe ya con palabras: un `🏆 PREMIO: …` de arriba no es el campeón, y
     una línea `CAMPEÓN:` de verdad manda sobre la medalla. Sin nombre, sin
-    tocar: `🏆 FINAL 🏆` es un encabezado.
+    tocar: `🏆 FINAL 🏆` es un encabezado. 👑 La corona, además, sólo si
+    nombra a un finalista (ver `CORONA`).
     """
     ult = -1
     for i, l in enumerate(ls):
@@ -608,8 +630,11 @@ def _podio_con_medallas(ls):
         et = MEDALLA_PODIO.get(s[:1])
         if not et or ya[et] or PODIO.search(s) or RONDA.search(s) or CONTRA.search(s):
             continue
-        resto = _sin_marcas(s[1:].strip(_PUNTAS_PODIO))
+        # la misma medalla a los dos lados es el marco, no parte del nombre: «# 👑CARLOS👑» (ACAD, #630)
+        resto = _sin_marcas(s[1:].strip(_PUNTAS_PODIO + s[:1]))
         if not (norm(resto) or MENCION.search(resto)) or CONTEO_PODIO.match(resto):
+            continue
+        if s[:1] == CORONA and not _corona_de_finalista(resto, nombres_de_linea(ls[ult])):
             continue
         ls[i] = '%s: %s' % (et, resto)
         ya[et] = True
@@ -5973,6 +5998,7 @@ def _self_check():
     mal += _check_tercero()
     mal += _check_lado_corto()
     mal += _check_mencion_siguiente()
+    mal += _check_corona()
     print('\n  la Parte 2 de la guía: cupo vacío, letras de fantasía')
     casos = [
         ('`X 🆚 [SUPLENTE]` no es una batalla',
@@ -6364,6 +6390,60 @@ def _check_mencion_siguiente():
         ('NO la inscripción de una pareja: «Ana + Zoe» no es «Ana Zoe»',
          gan('# SEMIFINAL\n[Ana Zoe] vs [Bea]\n[Cami] vs [Dora]\n# FINAL\n[<@1>] vs [Cami]\n',
              {'1': ['Ana + Zoe']}, 'SEMIFINALES')[0] is None),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+    return mal
+
+
+def _check_corona():
+    """👑 La corona al pie es el campeón (auditoría de los lectores del 19/11/2026, punto 24): FAT BATTLES PALOOZA EDICIÓN
+    HALOWEEN (ACAD, #617, 31/10/2026) entera, como la escribió el organizador; el cierre de ELITE FESTIVAL VOL. 1 (#630);
+    GG SANGRERAP 4 (FDS, #525), donde la corona pegada es del que PERDIÓ; y la corona de adorno. Ver `CORONA`."""
+    mal = 0
+    print('\n  la corona al pie: «# 👑 MILO 🇲🇽»')
+    t617 = ('***FAT BATTLES PALOOZA EDICIÓN HALOWEEN 🎃***\n\n***OCTAVOS ⚔️ ***\n\n1. PANCHOK 🇨🇱 vs VELATZ 🇨🇱\n\n'
+            '2. LORD 🇨🇴 vs ARIAXER 🇦🇷 vs BAUT N 🇻🇪\n\n3. LVEL 🇻🇪 vs ERIAN 🇵🇦 vs CALIZ 🇲🇽\n\n4. MCO 🇦🇷 vs TURBO 🇪🇸\n\n'
+            '5. LIZENINN 🇦🇷 vs KASTIGOZ 🇨🇴\n\n6. MAKMAH 🇻🇪 vs MILO MALAVIBRA 🇲🇽 vs UDDIZIM 🇧🇷\n\n'
+            '7. GONORREA 🇨🇴 vs TOKIO 🇦🇷\n\n8. DREXX 🇵🇪 vs DANTE 🇦🇷\n\n\n***CUARTOS***\n\n1. LORD 🇨🇴 vs PANCHOK 🇨🇱\n\n'
+            '2. ERIAN 🇵🇦 vs MCO 🇦🇷\n\n3. LIZENINN 🇦🇷 vs MILO 🇲🇽\n\n4. TOKIO 🇦🇷 vs DREXX 🇵🇪\n\n\n***SEMIS***\n\n'
+            '1. PANCHOK 🇨🇱 vs MCO 🇦🇷\n\n2. MILO 🇲🇽 vs TOKIO 🇦🇷\n\n\n***FINAL***\n\n\nPANCHOK 🇨🇱 vs MILO 🇲🇽\n\n'
+            '# 👑 MILO 🇲🇽')
+    t525 = ('╔══════════════════════╗\n                 GG SANGRERAP| #4\n╚══════════════════════╝\n\n'
+            'CUARTOS DE FINAL | 4x4 | 5 entradas\n\n① [ SHADOW 🇨🇴 ] vs [ Vilca🇵🇪👑 ] \n'
+            '② [ Sin límites 🇵🇪 ] vs [ Artezzy 🇵🇪 ] \n③ [ Tokio🇬🇩 ] vs [ Last 🇺🇾 ] \n④ [ Lrs 🇦🇷 ] vs [ Soul B 🇨🇱 ] \n\n'
+            'SEMIFINALES | 8x8 -> tematica \n\n① [ Vilca🇵🇪👑  ] vs [ Artezzy 🇵🇪 ] \n② [ Last 🇺🇾 ] vs [ Soul B 🇨🇱 ] \n\n'
+            'FINAL | 12x12 | 2 entradas - 4x4 | 4 entradas\n① [ Vilca🇵🇪👑 ] vs [ Last 🇺🇾 ] \n\n'
+            'TERCER LUGAR | 4x4\n① [ Artezzy 🇵🇪 ] vs [ Soul B 🇨🇱 ]\n\n────────── RESULTADOS ──────────\n\n'
+            'CAMPEÓN: [ Last 🇺🇾 ]\nSUBCAMPEÓN: [ Vilca🇵🇪👑 ]\n🥉 [ Soul B 🇨🇱 ]\n\n|| @everyone  ||')
+
+    def fin(t, ids=None):
+        return [(g, z) for r, _b, g, z in resolver(traducir(plano(t)), ids=ids) if r == 'FINAL']
+    final = '# SEMIS\n[Ana 🇦🇷] vs [Bea]\n[Cami 🇻🇪] vs [Dora]\n# FINAL\n[Ana 🇦🇷] vs [Cami 🇻🇪]\n'
+    sin = [(None, 'última ronda y no dice campeón')]
+    casos = [
+        ('#617: «# 👑 MILO 🇲🇽» al pie es el campeón: Milo 10.000 y Panchok 7.500, y no el promedio',
+         fin(t617) == [('MILO 🇲🇽', 'línea CAMPEÓN')] and 'CAMPEÓN: MILO 🇲🇽' in traducir(plano(t617))),
+        ('#630: «# 👑CARLOS👑», con la corona a los dos lados: CARLOS, sin la corona de atrás',
+         fin('# SEMIS\nHOTARU 🇦🇷 vs CHOP 🇭🇳\nCARLOS 🇪🇨 vs IZAYA 🇨🇱\n# FINAL\nCARLOS 🇪🇨 vs CHOP 🇭🇳\n\n# 👑CARLOS👑')
+         == [('CARLOS 🇪🇨', 'línea CAMPEÓN')]
+         and traducir('# FINAL\nCARLOS 🇪🇨 vs CHOP 🇭🇳\n\n# 👑CARLOS👑').endswith('CAMPEÓN: CARLOS')),
+        ('#525: «Vilca🇵🇪👑» lleva la corona en todas las rondas y perdió la final: el campeón es Last',
+         fin(t525) == [('Last 🇺🇾', 'línea CAMPEÓN')]),
+        ('la misma mención también: «👑 <@2>» con la final escrita en menciones',
+         [g for g, _z in fin('# FINAL\n[<@1>] 🆚 [<@2>]\n👑 <@2>')] == ['<@2>']),
+        ('una línea CAMPEÓN de verdad manda sobre la corona',
+         fin(final + 'CAMPEÓN: Ana 🇦🇷\n👑 Cami 🇻🇪') == [('Ana 🇦🇷', 'línea CAMPEÓN')]),
+        # (con el `_corona_de_finalista()` apagado esto era «la línea CAMPEÓN no coincide con nadie», que le cierra el
+        # paso a la negrita y a R24)
+        ('NO una frase: «👑 ¡QUE COMIENCE LA BATALLA! 👑» abajo de la final (DDF, sin su podio) sigue «sin campeón»',
+         fin(final + '\n👑 **¡QUE COMIENCE LA BATALLA!** 👑\n\n@everyone') == sin),
+        ('NO un alias: «👑 MILO MALAVIBRA» contra «MILO» queda como hoy, para R24 o Dlx',
+         fin('# FINAL\nPANCHOK 🇨🇱 vs MILO 🇲🇽\n\n# 👑 MILO MALAVIBRA') == sin),
+        ('NO el adorno: «👑 ••• FINAL ••• 👑», «👑 MVP | Ana» y una corona arriba de la final',
+         fin(final.replace('# FINAL', '👑 ••• FINAL ••• 👑') + '👑 MVP | **Ana 🇦🇷**') == sin
+         and fin('👑 Ana 🇦🇷\n' + final) == sin),
     ]
     for que, ok in casos:
         mal += not ok
