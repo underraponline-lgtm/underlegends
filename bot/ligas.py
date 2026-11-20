@@ -1478,10 +1478,41 @@ def puntos_df(b):
     return out
 
 
+#: 🪞 las batallas de alguien CONTRA SÍ MISMO que se dejaron afuera en esta corrida: `{id de la batalla: (persona, a, b,
+#: instante)}`. Para avisar una sola vez: `tabla()` se llama decenas de veces por corrida con las mismas batallas
+CONTRA_SI = {}
+
+
+def contra_si(_id, t, a, b, ra, rb):
+    """🪞 ¿Las dos puntas de una batalla son LA MISMA PERSONA? `a`, `b`: como las escribió la liga; `ra`, `rb`: ya
+    pasadas por el padrón. Si lo son, lo avisa (una vez por batalla) y devuelve `True`: esa batalla no suma en ningún
+    lado, ni en la tabla (`tabla()`, `_hitos_de()`) ni en los duelos (`duelos()`).
+
+    🔴 FMS PERÚ J3 (13/10/2026, msg 1559695385902059541): «CRIZJ vs PIPAS», y ganó CRIZJ. El 15/10 Dlx unió Pipas →
+    CrisZJ por el #408 (DDF, 05/10: la cuenta de CrisZJ anotó «criszj» y, 32 s después, «pipas», y en esa llave sólo
+    jugó Pipas), y desde entonces esa batalla es CrisZJ contra CrisZJ. `tabla()` le sumaba LAS DOS PUNTAS —dos jugadas,
+    dos ganadas y dos veces los 3 de la directa— y con eso CrisZJ quedó 3.º del podio guardado (14/6/18, contra los 14
+    de SOL) y se llevó la insignia de podio el 12/11. En los duelos eran dos jugados y uno ganado. Es la auditoría de
+    los lectores, punto 19 (19/11/2026).
+
+    ⚠️ NO SE ADIVINA CUÁL DE LOS DOS ES OTRA PERSONA. La batalla se jugó, pero si dos nombres dan la misma persona hay
+    un AKA de más (o un nombre que usan dos), y no hay a quién darle el resultado: eso lo contesta Dlx. Hasta entonces
+    no suma, y se dice en la corrida."""
+    if not clave(ra) or clave(ra) != clave(rb):
+        return False
+    if _id not in CONTRA_SI:
+        CONTRA_SI[_id] = (ra, a, b, t)
+        print('   🪞 una batalla de liga de %s contra sí mismo (%s, msg %s): «%s» contra «%s» dan la misma persona. No '
+              'suma en la tabla ni en los duelos: hay un AKA de más, o ese nombre es de dos personas'
+              % (ra, '%s/%s' % (str(t)[8:10], str(t)[5:7]) if t else 'sin fecha', _id, limpio(a) or a, limpio(b) or b))
+    return True
+
+
 def tabla(bats, r=None, dfs=None):
     """`[[nombre, jugadas, ganadas, puntos]]` de las batallas con resultado, sin los ExtraPlayers (son invitados).
     `r`: nombre → el de la Lista, para que «CRIZJ» y «CRISZJ» sean la misma fila (FMS PERU, 12/10/2026).
-    `dfs`: los puntos por DF de una liga que los suma (`puntos_df()`): sólo puntos, ni jugadas ni ganadas."""
+    `dfs`: los puntos por DF de una liga que los suma (`puntos_df()`): sólo puntos, ni jugadas ni ganadas.
+    🪞 Una batalla cuyas dos puntas dan la misma persona no suma, y se avisa (`contra_si()`: «CRIZJ vs PIPAS», FMS Perú)."""
     r = r or (lambda x: x)
     t = {}
     for _id, _t, _j, nom, pts in dfs or []:
@@ -1490,7 +1521,10 @@ def tabla(bats, r=None, dfs=None):
     for _id, _t, _j, a, b, gana, como, ex in bats:
         if not gana or como not in PUNTOS:
             continue
+        a0, b0 = a, b
         a, b, gana = r(a), r(b), r(gana)
+        if contra_si(_id, _t, a0, b0, a, b):
+            continue
         pg, pp = PUNTOS[como]
         for lado, nom in (('a', a), ('b', b)):
             if lado in ex:
@@ -3308,6 +3342,9 @@ def _hitos_de(bats, r, base):
     st, invictos, dias = {}, set(), []
     for b in bats:
         a, bb, g = rc(b[3]), rc(b[4]), rc(b[5])
+        # 🪞 la de alguien contra sí mismo no suma, como en `tabla()`: la punta tiene que ser la de la tabla que se ve
+        if contra_si(b[0], b[1], b[3], b[4], a, bb):
+            continue
         pg, pp = PUNTOS[b[6]]
         for lado, nom in (('a', a), ('b', bb)):
             if lado in (b[7] if len(b) > 7 else ''):
@@ -3659,9 +3696,12 @@ def para_kv(web):
     return {'lista': lista}
 
 
-def duelos(desde=None, ruta=None, ps=None):
+def duelos(desde=None, ruta=None, ps=None, r=None):
     """Para `rankings.agregar()`: `[(instante, a, b, ganador)]` de todas las ligas, con resultado y desde `desde`. Con
-    el nombre de ESE servidor (`por_servidor()`): el «FORCE» de Urban es ForceGP y cuenta en sus duelos."""
+    el nombre de ESE servidor (`por_servidor()`): el «FORCE» de Urban es ForceGP y cuenta en sus duelos.
+    `r`: nombre → el de la Lista (`rankings.duelos_de_ligas()` le pasa el del motor). Con él, la batalla cuyas dos
+    puntas dan la misma persona no es un duelo (`contra_si()`): «CRIZJ vs PIPAS» (FMS Perú, 13/10) le daba a CrisZJ
+    dos jugados y uno ganado contra sí mismo."""
     out = []
     ps = por_servidor() if ps is None else ps
     # 🤝 las ligas de un servidor que no suma no cuentan como duelos (`bot/tiers.py`: «el Tier 2 no suma»; desde el
@@ -3676,6 +3716,7 @@ def duelos(desde=None, ruta=None, ps=None):
             continue
         sv_m = ps.get(x.get('sv')) or {}
         de = lambda n: sv_m.get(clave(n)) or n           # noqa: E731
+        fin = (lambda n: r(de(n))) if r else de          # noqa: E731
         for _id, t, _j, a, b, gana, como, _ex in x.get('batallas') or []:
             if not gana or (desde and t < desde):
                 continue
@@ -3683,7 +3724,11 @@ def duelos(desde=None, ruta=None, ps=None):
                 ti = dt.datetime.fromisoformat(t.replace('Z', '+00:00'))
             except ValueError:
                 continue
-            out.append((ti, de(a), de(b), de(gana)))
+            pa, pb = fin(a), fin(b)
+            # 🪞 nadie pelea contra sí mismo: con un AKA de más, ese duelo no es de nadie (`contra_si()`)
+            if contra_si(_id, t, a, b, pa, pb):
+                continue
+            out.append((ti, pa, pb, fin(gana)))
     return out
 
 
@@ -4094,6 +4139,7 @@ def _self_check():
     # «nada confirmado» dejaba de dar vacío y el self-check se ponía rojo sin que nada estuviera mal
     ok(campeones_hitos(dfin, d={})[0]['que'] == 'campeon' and campeones_hitos({}, d={}) == [],
        'el campeón confirmado también se publica')
+    _self_check_contra_si(ok)
     _self_check_pagina(ok)
     _self_check_temporadas(ok)
     _self_check_alarma(ok)
@@ -4256,6 +4302,82 @@ def _self_check_alarma(ok):
         globals()['ALARMA_RENGLONES'] = _tope
     ok(len(envm) == 2 and list(r_par) == ['fms-world-series'],
        'con dos avisos y el segundo sin salir, queda anotada sólo la liga del primero', [envm, r_par])
+
+
+def _self_check_contra_si(ok):
+    """🪞 Una batalla de alguien contra sí mismo no suma (la auditoría de los lectores, punto 19, 19/11/2026). Con las
+    batallas reales de FMS Perú (`datos/ligas.json`, 13/11): las 13 de CRIZJ, CRISZJ y PIPAS, y las seis de SOL que
+    faltan para su fila. «CRIZJ vs PIPAS» (J3, 13/10, msg 1559695385902059541) es la que da CrisZJ contra CrisZJ."""
+    import contextlib
+    import tempfile
+    print('\n  🪞 CrisZJ contra CrisZJ (FMS Perú, J3, 13/10)')
+    fp = [['1557138200290529313', '2026-10-06T21:11:17Z', 1, 'CRIZJ', 'NEXUS', 'NEXUS', 'directa', ''],
+          ['1557141675460137072', '2026-10-06T21:25:05Z', 1, 'LSD', 'PIPAS', 'LSD', 'directa', ''],
+          ['1557151769702957208', '2026-10-06T22:05:12Z', 1, 'PIPAS', 'DREXX', 'DREXX', 'directa', ''],
+          ['1557155534686134314', '2026-10-06T22:20:10Z', 1, 'CRIZJ', 'SILENCE', 'SILENCE', 'directa', ''],
+          ['1557814887151833099', '2026-10-08T18:00:11Z', 2, 'CRISZJ', 'DOMINICK', 'CRISZJ', 'directa', ''],
+          ['1557826883758858321', '2026-10-08T18:47:52Z', 2, 'PIPAS', 'NEXUS', 'PIPAS', 'directa', ''],
+          ['1558287387149336587', '2026-10-10T01:17:44Z', 2, 'JEIXDER', 'PIPAS', 'JEIXDER', 'directa', ''],
+          ['1558599598531022859', '2026-10-10T21:58:21Z', 3, 'DREXX', 'CRISZJ', 'CRISZJ', 'directa', ''],
+          ['1558626659580649583', '2026-10-10T23:45:53Z', 3, 'DOMINICK', 'PIPAS', 'DOMINICK', 'directa', ''],
+          ['1558924510663544924', '2026-10-11T19:29:26Z', 3, 'PIPAS', 'SOL', 'SOL', 'directa', ''],
+          ['1559321821692694599', '2026-10-12T21:48:13Z', 3, 'FISICS', 'CRIZJ', 'CRIZJ', 'directa', ''],
+          ['1559695385902059541', '2026-10-13T22:32:37Z', 3, 'CRIZJ', 'PIPAS', 'CRIZJ', 'directa', ''],
+          ['1560026077584294039', '2026-10-14T20:26:40Z', 3, 'CRIZJ', 'LSD', 'LSD', 'directa', ''],
+          ['1557084774512988264', '2026-10-06T17:38:59Z', 1, 'DREXX', 'SOL', 'SOL', 'directa', ''],
+          ['1557562858374565893', '2026-10-08T01:18:43Z', 1, 'DOMINICK', 'SOL', 'SOL', 'directa', ''],
+          ['1558299378295250956', '2026-10-10T02:05:23Z', 2, 'JEIXDER', 'SOL', 'JEIXDER', 'directa', ''],
+          ['1558930621860946061', '2026-10-11T19:53:43Z', 3, 'SOL', 'LSD', 'SOL', 'replica', ''],
+          ['1560413674991001724', '2026-10-15T22:06:51Z', 3, 'SOL', 'S1LENCE', 'SOL', 'directa', ''],
+          ['1560460323192967269', '2026-10-16T01:12:13Z', 3, 'SOL', 'FISICS', '', '', '']]
+    # el padrón de hoy: CRIZJ y CRISZJ son CrisZJ, y PIPAS también desde el 15/10 (el alias del #408)
+    hoy = lambda n: {'crizj': 'CrisZJ', 'criszj': 'CrisZJ', 'pipas': 'CrisZJ'}.get(clave(n), n)  # noqa: E731
+    sep = lambda n: {'crizj': 'CrisZJ', 'criszj': 'CrisZJ'}.get(clave(n), n)                     # noqa: E731
+    antes = dict(CONTRA_SI)
+    CONTRA_SI.clear()
+    try:
+        def fila(tb, n):
+            return next((f[1:] for f in tb if f[0] == n), None)
+        crudo = tabla(fp)
+        ok(fila(crudo, 'CRIZJ') == [5, 2, 6] and fila(crudo, 'PIPAS') == [7, 1, 3] and not CONTRA_SI,
+           'con los nombres como los escribe la liga son dos filas, y nadie pelea contra sí mismo', str(crudo))
+        ok(fila(tabla(fp, sep), 'CrisZJ') == [7, 4, 12] and not CONTRA_SI,
+           'sin el alias de Pipas, CrisZJ es 7/4/12 (lo que dice el informe si se separan)')
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            tbs = [tabla(fp, hoy) for _ in range(3)]
+        tb = tbs[0]
+        ok(fila(tb, 'CrisZJ') == [12, 4, 12],
+           'con el alias, «CRIZJ vs PIPAS» no suma: CrisZJ 12/4/12, no 14/6/18 (dos jugadas, dos ganadas y 6 puntos de '
+           'una batalla contra sí mismo)', str(fila(tb, 'CrisZJ')))
+        ok([f[0] for f in tb].index('SOL') < [f[0] for f in tb].index('CrisZJ') and fila(tb, 'SOL') == [6, 5, 14],
+           'y SOL (6/5/14) queda arriba de CrisZJ: el 3.º de FMS Perú ya no sale de esa batalla')
+        ok(list(CONTRA_SI) == ['1559695385902059541'] and out.getvalue().count('🪞') == 1
+           and '«CRIZJ» contra «PIPAS»' in out.getvalue() and '13/10' in out.getvalue(),
+           'se avisa una sola vez, con la fecha y los dos nombres, aunque la tabla se arme tres veces', out.getvalue())
+        # los duelos: el Ranking Duelos y el Win% (`rankings.duelos_de_ligas()` le pasa el padrón)
+        with tempfile.TemporaryDirectory() as tmp:
+            ruta = os.path.join(tmp, 'ligas.json')
+            with io.open(ruta, 'w', encoding='utf-8') as f:
+                json.dump({'ligas': {'fms-peru': {'n': 'FMS Perú', 'sv': 'DDF', 'batallas': fp}}}, f, ensure_ascii=False)
+            with contextlib.redirect_stdout(io.StringIO()):
+                du, du0 = duelos(ruta=ruta, ps={}, r=hoy), duelos(ruta=ruta, ps={})
+        ok(len(du0) == 18 and len(du) == 17 and not [x for x in du if clave(x[1]) == clave(x[2])]
+           and sum(1 for x in du if 'CrisZJ' in x[1:3]) == 12 and sum(1 for x in du if x[3] == 'CrisZJ') == 4,
+           'en los duelos tampoco: 17 de 18, y CrisZJ 4 ganados de 12 en vez de 5 de 14', str(len(du)))
+        # 📣 y la punta y el invicto del muro (`_hitos_de()`): cuatro ganadas y la de contra sí mismo no son cinco
+        cuatro = [[str(i), '2026-10-0%dT20:00:00Z' % i, 1, 'CRISZJ', x, 'CRISZJ', 'directa', '']
+                  for i, x in enumerate(('NEXUS', 'DOMINICK', 'DREXX', 'FISICS'), 1)]
+        yo = [['5', '2026-10-05T20:00:00Z', 2, 'CRIZJ', 'PIPAS', 'CRIZJ', 'directa', '']]
+        quinta = [['6', '2026-10-06T20:00:00Z', 2, 'CRISZJ', 'SOL', 'CRISZJ', 'directa', '']]
+        with contextlib.redirect_stdout(io.StringIO()):
+            h1 = [h for h in _hitos_de(cuatro + yo, hoy, {}) if h['que'] == 'invicto']
+            h2 = [h for h in _hitos_de(cuatro + yo + quinta, hoy, {}) if h['que'] == 'invicto']
+        ok(not h1 and [h['t'][:10] for h in h2] == ['2026-10-06'],
+           'el invicto de cinco lo da la quinta ganada de verdad, no la batalla contra sí mismo', str(h1) + str(h2))
+    finally:
+        CONTRA_SI.clear()
+        CONTRA_SI.update(antes)
 
 
 def _self_check_temporadas(ok):

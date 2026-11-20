@@ -1437,6 +1437,63 @@ def juntos_dicho(como, real, mismo, ronda):
     return ''
 
 
+def juntos_en_ligas(real, k, ligas, alias=None, ps_de=None):
+    """⚔️ `[(liga, 'DD/MM', id del mensaje, 'contra' | 'lado')]`: las batallas de LIGA (`datos/ligas.json`) donde `real`
+    (su nombre en la Lista) y el nombre `k` se enfrentaron —o van en el mismo lado, si la liga es de parejas—. Pura sobre
+    `ligas`, `alias` (`_alias_norm()`) y `ps_de(sv)` (`_por_servidor()`: el nombre que EN ESE servidor es otra persona).
+
+    🔴 FMS PERÚ J3 (DDF, 13/10/2026, msg 1559695385902059541): «CRIZJ vs PIPAS», y ganó CRIZJ. El 15/10 Dlx unió Pipas
+    → CrisZJ por el #408, y `_jugaron_juntos()` sólo miraba `Resultados`, así que si se volvía a preguntar la pista decía
+    «⚔️ CrisZJ y este nombre nunca jugaron la misma llave»: una pista falsa, porque en la liga se enfrentaron (la
+    auditoría de los lectores, punto 19, 19/11/2026).
+
+    ⚠️ LOS NOMBRES DE LA LIGA SON LOS QUE ESCRIBE EL JURADO («CRIZJ», «PIPAS»), así que cada uno se lee como lo lee la
+    tabla de esa liga: primero el alias de ESE servidor, después los AKAs. El lado de `k` vale si es `k` tal cual, o si
+    da la misma persona que `k` (cuando `k` todavía no es `real`).
+    ⚠️ SI `k` YA ES ALIAS DE `real`, UNA BATALLA DE LOS DOS ES DE ALGUIEN CONTRA SÍ MISMO: eso es justamente la prueba
+    («CRIZJ vs PIPAS» con el alias puesto), y por eso un lado tiene que ser `k` escrito así."""
+    al = alias or {}
+    ps_de = ps_de or (lambda sv: {})
+
+    def per(x, ps):
+        x = norm(_sin_bandera(ps[x])) if x in ps else x
+        vistos = set()
+        while x in al and x not in vistos:
+            vistos.add(x)
+            x = al[x]
+        return x
+    kn = norm(_sin_bandera(k))
+    kr = per(norm(_sin_bandera(real)), {})
+    if not kn or not kr:
+        return []
+    # ⚠️ los lados, partidos una vez por juego de ligas: `_pistas()` lo pide para cada «¿quién es?» y cada sugerencia
+    c = _DATOS.get('idx_ligas')
+    if not c or c[0] is not ligas:
+        c = (ligas, [(lid, x, [(b, [_nombres_lado(b[3]), _nombres_lado(b[4])]) for b in x.get('batallas') or ()
+                               if len(b) >= 5])
+                     for lid, x in sorted((ligas or {}).items())])
+        _DATOS['idx_ligas'] = c
+    out, vistos = [], set()
+    for lid, x, bats in c[1]:
+        ps = ps_de(x.get('sv')) or {}
+        kk = per(kn, ps)
+        for b, lados in bats:
+            como = ''
+            for i in (0, 1):
+                ks = [j for j, n in enumerate(lados[i]) if n == kn or (kk != kr and per(n, ps) == kk)]
+                if not ks:
+                    continue
+                if any(per(n, ps) == kr for n in lados[1 - i]):
+                    como = 'contra'
+                elif any(per(n, ps) == kr for j, n in enumerate(lados[i]) if j not in ks):
+                    como = como or 'lado'
+            if como and str(b[0]) not in vistos:
+                vistos.add(str(b[0]))
+                t = str(b[1] or '')
+                out.append((str(b[1] or ''), x.get('n') or lid, '%s/%s' % (t[8:10], t[5:7]) if t else '', str(b[0]), como))
+    return [o[1:] for o in sorted(out)]
+
+
 def _pista_juntos(p):
     """⚔️ La pista de una pregunta «¿quién es X?» cuando la cuenta dice una persona y la llave dice dos (ver
     `juntos_en_llaves()`), o `''`. La cuenta es la misma que miraría `por_discord()` (`_cuenta_de()`)."""
@@ -4673,17 +4730,74 @@ def _otros_de_cuenta(did, k, tope=5):
     return len(vistos), list(vistos.values())[:tope]
 
 
-def _jugaron_juntos(real, k):
-    """⚔️ `[números]` de los eventos donde «real» (su nombre en la Lista) y el nombre `k` están en la MISMA llave. Si
-    hay alguno, son dos personas: nadie pelea contra sí mismo. Sobre `Resultados` (`resultados.filas`)."""
+def _jugaron_juntos(real, k, resultados=True):
+    """⚔️ `[(dónde, cómo)]`: dónde «real» (su nombre en la Lista) y el nombre `k` jugaron JUNTOS o EN CONTRA. Si hay
+    algo, ahí son dos personas: nadie pelea contra sí mismo ni hace pareja consigo mismo. `cómo`:
+
+      · 'lado' / 'batalla'   el mismo lado o la misma batalla de una llave guardada (`juntos_en_llaves()`, `mismo`):
+                             los equipos —«[CRIZJ Y PIPA]» en el #602—
+      · 'liga' / 'liga_lado' una batalla de liga, enfrentados o de pareja (`juntos_en_ligas()`): «CRIZJ vs PIPAS» en FMS
+                             Perú, el 13/10
+      · 'llave'              la misma llave en `Resultados` (`resultados.filas`), sin más detalle: lo de antes del
+                             19/11, para los eventos que la llave no cubre. `resultados=False` lo saltea
+
+    🔴 HASTA EL 19/11/2026 SÓLO MIRABA `Resultados`, y la pista que daba era falsa: con el alias Pipas → CrisZJ, decía
+    «⚔️ CrisZJ y este nombre nunca jugaron la misma llave», y se enfrentaron en FMS Perú y fueron pareja en el #602
+    (la auditoría de los lectores, punto 19).
+    ⚠️ 'llave' NO SE USA PARA DESCARTAR UNA SUGERENCIA (`_pistas()`): en una llave el mismo nombre puede salir dos veces
+    escrito distinto —el que pasa de ronda por parecido, el que crece— y eso deja dos filas de una persona en el mismo
+    evento. El mismo lado, la misma batalla y una batalla de liga no tienen esa salida."""
     if not real:
         return []
     kr = norm(_sin_bandera(real))
-    ev = {}
-    for f in _resultados_filas():
-        if len(f) > 4:
-            ev.setdefault(str(f[0]), set()).add(norm(_sin_bandera(f[4])))
-    return sorted((n for n, s in ev.items() if kr in s and k in s), key=lambda x: int(x) if x.isdigit() else 0)
+    k = norm(_sin_bandera(k))
+    out, ya = [], set()
+    try:
+        mismo, _ronda = juntos_en_llaves(real, k, _llaves_t1(), _alias_norm())
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ no pude mirar las llaves de «%s» (%s)' % (real, str(e)[:60]))
+        mismo = []
+    for n, _r, como in mismo:
+        if ('#%s' % n, como) not in out:
+            out.append(('#%s' % n, como))
+            ya.add(str(n))
+    try:
+        lg = juntos_en_ligas(real, k, (_datos('ligas') or {}).get('ligas') or {}, _alias_norm(), _por_servidor)
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ no pude mirar las ligas de «%s» (%s)' % (real, str(e)[:60]))
+        lg = []
+    # una liga, con sus días: «FMS Perú (13/10)»
+    dias = collections.OrderedDict()
+    for liga, dia, _id, como in lg:
+        dias.setdefault((liga, 'liga' if como == 'contra' else 'liga_lado'), []).append(dia)
+    for (liga, como), ds in dias.items():
+        ds = [d for d in dict.fromkeys(ds) if d]
+        out.append(('%s (%s)' % (liga, _y(ds)) if ds else liga, como))
+    if resultados:
+        ev = {}
+        for f in _resultados_filas():
+            if len(f) > 4:
+                ev.setdefault(str(f[0]), set()).add(norm(_sin_bandera(f[4])))
+        out += [('#%s' % n, 'llave') for n in sorted((n for n, s in ev.items() if kr in s and k in s and n not in ya),
+                                                     key=lambda x: int(x) if x.isdigit() else 0)]
+    return out
+
+
+def juntos_contra_dicho(jj):
+    """⚔️ Lo que dice `_jugaron_juntos()`, en palabras: «van en el mismo lado en el #602 y se enfrentaron en FMS Perú
+    (13/10)». Pura. `''` sin nada."""
+    por = collections.OrderedDict()
+    for donde, como in jj:
+        por.setdefault(como, []).append(donde)
+    frases = {'lado': 'van en el mismo lado en %s', 'batalla': 'se enfrentan en %s',
+              'liga': 'se enfrentaron en %s', 'liga_lado': 'fueron pareja en %s', 'llave': 'jugaron la misma llave (%s)'}
+    out = []
+    for como, ds in por.items():
+        ds = list(dict.fromkeys(ds))
+        if como in ('lado', 'batalla'):
+            ds = ['el %s' % d for d in ds]               # «en el #512 y el #536»
+        out.append(frases.get(como, '%s') % (_y(ds) if len(ds) <= 3 else '%s y %d más' % (', '.join(ds[:3]), len(ds) - 3)))
+    return _y(out)
 
 
 def _resultados_filas():
@@ -4751,12 +4865,26 @@ def _pistas(p):
             # ⚠️ el dueño de una OTRA cuenta (`dueno`, de `akas_a_mano.cuentas`) va SÓLO a las pistas: como `real`, R21 lo
             # daba por resuelto solo, y la otra cuenta de Shadow anota a sus amigos (revisión del 17/11/2026)
             quien = c.get('real') or c.get('dueno')
+            # ⚔️ y si jugaron juntos o en contra: la llave, el lado de un equipo y las ligas (punto 19, 19/11/2026). Con el
+            # alias Pipas → CrisZJ decía «nunca jugaron la misma llave», y se enfrentaron en FMS Perú el 13/10
             jj = _jugaron_juntos(quien, k)
             if jj:
-                out.append('⚔️ %s y este nombre jugaron la misma llave (#%s): son dos personas' % (quien, ', #'.join(jj[:3])))
+                out.append('⚔️ %s y este nombre %s: ahí son dos personas' % (quien, juntos_contra_dicho(jj)))
             elif quien:
-                out.append('⚔️ %s y este nombre nunca jugaron la misma llave' % quien)
-        sug = [x for x in _sugerencias(p['match'])]
+                out.append('⚔️ %s y este nombre nunca jugaron la misma llave ni se enfrentaron en una liga' % quien)
+        # ⚔️ Y LA SUGERENCIA QUE LA LLAVE O LA LIGA DESMIENTEN NO SE SUGIERE (punto 19, 19/11/2026): «PIPA» (#602, DDS,
+        # 10/10) sugería «¿Será CrisZJ?», y la llave dice «[CRIZJ Y PIPA]», el mismo lado. Sin `Resultados`: ahí una
+        # persona puede salir dos veces escrita distinto (ver `_jugaron_juntos()`)
+        sug = []
+        for x in _sugerencias(p['match']):
+            try:
+                jx = _jugaron_juntos(x, k, resultados=False)
+            except Exception:                            # noqa: BLE001
+                jx = []
+            if jx:
+                out.append('⚔️ No es %s: %s y este nombre %s' % (x, x, juntos_contra_dicho(jx)))
+            else:
+                sug.append(x)
         if sug:
             out.append('¿Será %s?' % ' o '.join(sug))
         # 🔁 LA LLAVE LO HIZO PASAR DE RONDA POR PARECIDO (19/11/2026, `_parecio_de()`): con la regla apagada, ésta es la
@@ -7937,6 +8065,101 @@ def _self_check():
             _LLAVES_T1[:] = _g18[3]
             _AKAS[:] = _g18[4]
             _AK18.cargar = _g18[5]
+        # ⚔️ JUGARON JUNTOS O EN CONTRA: LA LIGA Y EL EQUIPO (la auditoría de los lectores, punto 19, 19/11/2026). FMS
+        # Perú J3 (DDF, 13/10, msg 1559695385902059541): «CRIZJ vs PIPAS», y el 15/10 Dlx unió Pipas → CrisZJ por el
+        # #408. `_jugaron_juntos()` sólo miraba `Resultados`, así que la pista decía «nunca jugaron la misma llave»; y
+        # «PIPA» (#602, DDS, 10/10) sugería «¿Será CrisZJ?» con la llave diciendo «[CRIZJ Y PIPA]». Las 13 batallas
+        # reales de CRIZJ, CRISZJ y PIPAS (`datos/ligas.json`, 13/11) y la llave del #602 como la guarda `llaves_t1.json`
+        print('\n  jugaron juntos o en contra: la liga (CRIZJ vs PIPAS, FMS Perú, 13/10) y el equipo (PIPA, #602)')
+        _g19 = (dict(_DATOS), list(_LLAVES_T1), list(_AKAS), dict(_ALIAS_EXTRA))
+        try:
+            _fp19 = [['1557138200290529313', '2026-10-06T21:11:17Z', 1, 'CRIZJ', 'NEXUS', 'NEXUS', 'directa', ''],
+                     ['1557141675460137072', '2026-10-06T21:25:05Z', 1, 'LSD', 'PIPAS', 'LSD', 'directa', ''],
+                     ['1557151769702957208', '2026-10-06T22:05:12Z', 1, 'PIPAS', 'DREXX', 'DREXX', 'directa', ''],
+                     ['1557155534686134314', '2026-10-06T22:20:10Z', 1, 'CRIZJ', 'SILENCE', 'SILENCE', 'directa', ''],
+                     ['1557814887151833099', '2026-10-08T18:00:11Z', 2, 'CRISZJ', 'DOMINICK', 'CRISZJ', 'directa', ''],
+                     ['1557826883758858321', '2026-10-08T18:47:52Z', 2, 'PIPAS', 'NEXUS', 'PIPAS', 'directa', ''],
+                     ['1558287387149336587', '2026-10-10T01:17:44Z', 2, 'JEIXDER', 'PIPAS', 'JEIXDER', 'directa', ''],
+                     ['1558599598531022859', '2026-10-10T21:58:21Z', 3, 'DREXX', 'CRISZJ', 'CRISZJ', 'directa', ''],
+                     ['1558626659580649583', '2026-10-10T23:45:53Z', 3, 'DOMINICK', 'PIPAS', 'DOMINICK', 'directa', ''],
+                     ['1558924510663544924', '2026-10-11T19:29:26Z', 3, 'PIPAS', 'SOL', 'SOL', 'directa', ''],
+                     ['1559321821692694599', '2026-10-12T21:48:13Z', 3, 'FISICS', 'CRIZJ', 'CRIZJ', 'directa', ''],
+                     ['1559695385902059541', '2026-10-13T22:32:37Z', 3, 'CRIZJ', 'PIPAS', 'CRIZJ', 'directa', ''],
+                     ['1560026077584294039', '2026-10-14T20:26:40Z', 3, 'CRIZJ', 'LSD', 'LSD', 'directa', '']]
+            _lg19 = {'fms-peru': {'n': 'FMS Perú', 'sv': 'DDF', 'batallas': _fp19}}
+            _al19 = {'crizj': 'criszj', 'criezj': 'criszj', 'pipas': 'criszj'}
+            _yo19 = [('FMS Perú', '13/10', '1559695385902059541', 'contra')]
+            ok(juntos_en_ligas('CrisZJ', 'Pipas🇵🇪', _lg19, _al19) == _yo19,
+               'con el alias puesto, «CRIZJ vs PIPAS» es la prueba: CrisZJ contra «Pipas» en FMS Perú, el 13/10')
+            ok(juntos_en_ligas('CrisZJ', 'Pipas', _lg19, {'crizj': 'criszj'}) == _yo19,
+               '… y antes del alias (el 13/10 «Pipas» no era nadie) también')
+            ok(juntos_en_ligas('CrisZJ', 'pipas', _lg19, {}, lambda sv: {'crizj': 'CrisZJ'} if sv == 'DDF' else {}) == _yo19
+               and juntos_en_ligas('CrisZJ', 'pipas', _lg19, {}) == [],
+               'el nombre del jurado se lee como en la tabla, con el alias de ESE servidor; sin ninguno, «CRIZJ» no es nadie')
+            ok(juntos_en_ligas('JEIXDER', 'SOL', _lg19, _al19) == [] and juntos_en_ligas('', 'pipas', _lg19, _al19) == [],
+               'dos que no se cruzaron en esas batallas no dicen nada')
+            ok(juntos_en_ligas('CrisZJ', 'PIPA', {'x': {'n': 'Liga de parejas', 'sv': 'DDS', 'batallas': [
+                ['1', '2026-10-20T01:00:00Z', 1, 'CRIZJ Y PIPA', 'VILCA Y DANU', 'VILCA Y DANU', 'directa', '']]}}, _al19)
+               == [('Liga de parejas', '20/10', '1', 'lado')], 'en una liga de parejas, el mismo lado también cuenta')
+            # y `_jugaron_juntos()` de punta a punta: la liga, la llave guardada y `Resultados`
+            _DATOS.update({'ligas': {'ligas': _lg19}, 'akas_a_mano': {},
+                           'res_filas': [[602, '10/10', 'DDS', '16+', 'CrisZJ'], [602, '10/10', 'DDS', '16+', 'PIPA'],
+                                         [408, '05/10', 'DDF', '8-15', 'CrisZJ'], [613, '18/10', 'LKR', '16+', 'BTRX']]})
+            for _x in ('idx_ligas', 'idx_llaves', 'al_norm'):
+                _DATOS.pop(_x, None)
+            _AKAS[:] = [{'alias': {'crizj': 'CrisZJ', 'criezj': 'CrisZJ', 'pipas': 'CrisZJ'}}]
+            _ALIAS_EXTRA.clear()
+            _LLAVES_T1[:] = [{'602': {'n': 602, 'sv': 'DDS', 'fecha': '10/10', 'rondas': [
+                {'r': 'Octavos', 'b': [[['AbrahamH, Chop', 'CrisZJ, PIPA'], 'AbrahamH, Chop', '']]},
+                {'r': 'Cuartos', 'b': [[['Vilca, DANU', 'CrisZJ, NXUZ'], 'Vilca, DANU', '']]}]}}]
+            ok(_jugaron_juntos('CrisZJ', 'Pipas') == [('FMS Perú (13/10)', 'liga')],
+               'con el alias de Pipas, la liga dice que se enfrentaron: ya no «nunca jugaron la misma llave»')
+            ok(_jugaron_juntos('CrisZJ', 'PIPA') == [('#602', 'lado')],
+               '«PIPA» y CrisZJ van en el mismo lado en el #602: el equipo, y la misma llave de Resultados no se repite')
+            ok(_jugaron_juntos('CrisZJ', 'Dominick') == [('FMS Perú (08/10 y 10/10)', 'liga')]
+               and _jugaron_juntos('CrisZJ', 'BTRX') == [],
+               'contra Dominick, dos veces (una como CRISZJ y otra como PIPAS); quien no se cruzó con él, nada')
+            _LLAVES_T1[:] = [{}]
+            ok(_jugaron_juntos('CrisZJ', 'PIPA') == [('#602', 'llave')] and _jugaron_juntos('CrisZJ', 'PIPA', resultados=False) == [],
+               'sin la llave guardada queda lo de antes, la misma llave de Resultados, y sin Resultados nada')
+            ok(juntos_contra_dicho([('#512', 'batalla'), ('#536', 'batalla'), ('FMS Perú (13/10)', 'liga'), ('#516', 'llave')])
+               == 'se enfrentan en el #512 y el #536, se enfrentaron en FMS Perú (13/10) y jugaron la misma llave (#516)',
+               'y dicho en palabras')
+            _LLAVES_T1[:] = [{'602': {'n': 602, 'sv': 'DDS', 'fecha': '10/10', 'rondas': [
+                {'r': 'Octavos', 'b': [[['AbrahamH, Chop', 'CrisZJ, PIPA'], 'AbrahamH, Chop', '']]}]}}]
+            _DATOS.pop('idx_llaves', None)
+            _DATOS.update({'padron': [{'raw': 'CrisZJ', 'pais': 'Perú', 'discord_id': '1462237816829513971'}],
+                           'apodos': {}, 'donde': {}, 'en': {}, 'servidores_de': {}, 'inscritos': {}, 'podio': {},
+                           'identidad': {}, 'llamada': {}, 'inscritos_hist': {'filas': []},
+                           'anuncios': {'inscripciones': []}, 'gente_eventos': {}, 'eventos': {}})
+            _DATOS.pop('lista_por_id', None)
+            # la pregunta del #408 si se volviera a hacer: la cuenta de CrisZJ anotó «pipas» (DDF, 06/10 01:33 UTC)
+            _p408 = {'id': 'p408', 'tipo': 'Nombre desconocido', 'detalle': 'Pipas🇵🇪', 'origen': 'evento #408',
+                     'origenes': ['evento #408'], 'match': '', 'filas': [1], 'variantes': ['Pipas🇵🇪'], 'link': '',
+                     'donde': '', '_insc': [{'id': '1462237816829513971', 'usuario': 'criszj', 'nombre': 'pipas',
+                                             'sv': ['DDF'], 'real': 'CrisZJ', 'dueno': '', 'rol': False}]}
+            _pi = _pistas(_p408)
+            ok('⚔️ CrisZJ y este nombre se enfrentaron en FMS Perú (13/10): ahí son dos personas' in _pi
+               and 'nunca jugaron' not in _pi, 'la pista de la cuenta dice la batalla de la liga')
+            _p602 = {'id': 'p602', 'tipo': 'Nombre desconocido', 'detalle': 'PIPA', 'origen': 'evento #602',
+                     'origenes': ['evento #602'], 'match': 'CrisZJ, Pipo, Pipe', 'filas': [2], 'variantes': ['PIPA'],
+                     'link': '', 'donde': '', '_insc': []}
+            _pi = _pistas(_p602)
+            ok('⚔️ No es CrisZJ: CrisZJ y este nombre van en el mismo lado en el #602' in _pi
+               and '¿Será Pipo o Pipe?' in _pi and '¿Será CrisZJ' not in _pi,
+               '«PIPA» ya no sugiere a CrisZJ: la llave dice que son pareja, y queda dicho por qué')
+            _LLAVES_T1[:] = [{}]
+            _DATOS.pop('idx_llaves', None)
+            _DATOS['res_filas'] = [[602, '10/10', 'DDS', '16+', 'CrisZJ'], [602, '10/10', 'DDS', '16+', 'PIPA']]
+            ok('¿Será CrisZJ o Pipo o Pipe?' in _pistas(_p602),
+               'y la misma llave de Resultados sola no la descarta: el que pasa de ronda por parecido deja dos filas')
+        finally:
+            _DATOS.clear()
+            _DATOS.update(_g19[0])
+            _LLAVES_T1[:] = _g19[1]
+            _AKAS[:] = _g19[2]
+            _ALIAS_EXTRA.clear()
+            _ALIAS_EXTRA.update(_g19[3])
         # 🔑 09/11/2026 (Dlx: «Sí, los 20»): la única cuenta con ese nombre EN EL SERVIDOR DEL EVENTO, aunque en la Liga
         # haya otra; con dos ahí, o con un nombre de dos letras, no
         ev6 = {'568': ('LA COPA CH', 'CH', '05/11'), '461': ('FVS UNDER', 'FVS', '22/10')}
