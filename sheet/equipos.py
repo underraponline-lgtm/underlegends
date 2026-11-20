@@ -147,7 +147,13 @@ def limpiar(s):
 #: 👥 «SOL Y SADIK»: la «y» como separador, pero SÓLO POR LLAVE. Ver `con_y()`.
 _Y = re.compile(r'\s+[yY]\s+')
 #: 🚫 lo que la llave escribe en el lugar de un lado que no existe: no es nadie
-NADIE = re.compile(r'^\s*(?:walk\s*-?\s*over|w\s*\.?\s*o\s*\.?|bye|pase\s+libre|libre)\s*$', re.I)
+#:
+#: 🎟️ Y «REPECHAJE» (19/11/2026): es el lugar que llena quien gane el repechaje, no una persona. PORNO MASCOTAS (#640,
+#: CEU, 29/10) escribe «[GEOKA] VS [ REPECHAJE]» y «REPECHAJE» cobraba cuartos —2.000—, con su fila en la vitrina, en MW,
+#: en insignias y en debutantes, y una pregunta «¿quién es REPECHAJE?». ⚠️ ACÁ Y NO EN `escuchar.VACIO`: el cupo vacío
+#: borra la batalla, y en PORNO GAY (#638, 28/10) «REPECHAJE 🆚 KRISH» es una batalla de verdad —Krish la perdió contra
+#: el que salió del repechaje y cobra sus cuartos—. Como nadie, el lado no cobra y la batalla del rival se queda
+NADIE = re.compile(r'^\s*(?:walk\s*-?\s*over|w\s*\.?\s*o\s*\.?|bye|pase\s+libre|libre|repechaje)\s*$', re.I)
 #: qué parte de los lados de una llave tiene que traer « y » para leerla como de equipos
 Y_MINIMO = 0.75
 
@@ -371,6 +377,12 @@ def _self_check():
           and not no_es_nadie('Wolf') and not no_es_nadie('Libreta'))
     print('   %s la « y » parte una llave de equipos, no un nombre suelto; «WALKOVER» no es nadie'
           % ('✅' if ok else '🔴 %r' % _cy))
+    mal += not ok
+
+    # 🎟️ «REPECHAJE» tampoco (#640 y #638, CEU, 29 y 28/10): el lugar del que gane el repechaje
+    ok = no_es_nadie('REPECHAJE') and no_es_nadie(' Repechaje ') and not no_es_nadie('Repechaje Kid')
+    print('   %s «REPECHAJE» es el lugar del que gane el repechaje, no una persona (#640, CEU, 29/10)'
+          % ('✅' if ok else '🔴'))
     mal += not ok
 
     # el dibujo del bracket

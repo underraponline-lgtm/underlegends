@@ -1189,6 +1189,11 @@ def procesar(batallas, num, fecha, servidor, participantes=None,
             ms = equipo(x) or [x]
             pts = tab.get(puesto, 0) or _paga(b) or pago_fuera_de_escala(esc, puesto)
             for m in ms:
+                # 👥 el equipo sin integrantes no es nadie, tampoco en el `cobra:` (19/11/2026). La semi sin final de
+                # la 2v2 1 (#621, FDS, R26) llega con «cobra: last 🏳️‍⚧️ - Leyenda x5 🇦🇷:», y preguntarle al resolvedor
+                # por él lo dejaba anotado como un nombre desconocido aunque `sumar()` no le pagara
+                if nadie and _clave_lado(m) in nadie:
+                    continue
                 q = resolver(m)
                 if not q or q in res:
                     continue
@@ -1859,6 +1864,32 @@ def _self_check():
        and rtv.get('Ana', {}).get('puntos') == 2500 // 2
        and rtv.get('Caro', {}).get('puntos') == 10000 // 2,
        '%s · %s' % (sorted(rtv), etv['sin_resolver'] or '—'))
+    # 🥈 … tampoco en el `cobra:` de una semi sin final (R26): la 2v2 1 (#621, FDS, 25/09) llegaba con «cobra: <el lado>»
+    _conocidos.fallo = set()
+    _r26 = 'cobra: Ana + Beto; cobra: %s; sin final: ✅ Decidir (la llave llega sólo a las semis)' % _tv
+    e26 = procesar([{'ronda': 'semifinales', 'ladoA': 'Ana + Beto', 'ladoB': _tv, 'ganador': '',
+                     'notas': _r26 + '; Sin integrantes: ' + _tv}],
+                   num=621, fecha='25/09', servidor='FDS', participantes=16, tab=t16, mods=mods, resolver=_conocidos)
+    r26 = {r['rapero']: r for r in e26['resultados']}
+    ok('… ni en el «cobra:» de una semi sin final (R26, #621)',
+       sorted(r26) == ['Ana', 'Beto'] and not e26['sin_resolver']
+       and r26['Ana']['puntos'] == t16['16+']['semifinal'] // 2,
+       '%s · %s' % (sorted(r26), e26['sin_resolver'] or '—'))
+    # 🎟️ «REPECHAJE» es el lugar del que gane el repechaje (`equipos.NADIE`, 19/11/2026): no cobra ni se pregunta, y la
+    # batalla del rival se queda. PORNO MASCOTAS (#640, CEU, 29/10) y PORNO GAY (#638, 28/10), con lo que decidió ✅ Decidir
+    _conocidos.fallo = set()
+    erp = procesar([{'ronda': 'cuartos', 'ladoA': 'Ana', 'ladoB': 'REPECHAJE', 'ganador': 'Ana'},
+                    {'ronda': 'cuartos', 'ladoA': 'REPECHAJE', 'ladoB': 'Beto', 'ganador': 'REPECHAJE',
+                     'notas': 'ganador: ✅ Decidir'},
+                    {'ronda': 'final', 'ladoA': 'Ana', 'ladoB': 'Caro', 'ganador': 'Ana'}],
+                   num=640, fecha='29/10', servidor='CEU', participantes=16, tab=t16, mods=mods, resolver=_conocidos)
+    rrp = {r['rapero']: r for r in erp['resultados']}
+    # (el lado vacío lo pregunta sólo este resolvedor de prueba: el de verdad devuelve '' sin anotarlo)
+    ok('«REPECHAJE» no cobra ni es un nombre desconocido, y el que le perdió cobra su ronda (#640, #638)',
+       'REPECHAJE' not in rrp and not [x for x in erp['sin_resolver'] if x]
+       and rrp.get('Beto', {}).get('puntos') == t16['16+']['cuartos']
+       and not any('REPECHAJE' in (d['a'], d['b'], d['ganador']) for d in erp['duelos']),
+       '%s · %s' % (sorted(rrp), erp['sin_resolver'] or '—'))
 
     # 🔑 LA NAVE DE FUNA (Dlx, 29/09/2026): la de Revo del 2/5, 16 en la fase,
     #    13 con ❌, final tam–Guess y multi tercero por el podio. Los 13
