@@ -216,7 +216,11 @@ def para_ver(sin_sumar, aplicar=False, fuera=None, solo_temp=None):
         # en éste se perdían (lo que no suma no le pregunta nada a Dlx: «No cuenta para nada»)
         r, sin_t = vidas_sin_terminar(r)
         # 👥 LA GENTE QUE CONTÓ LA PUERTA, no el formato (punto 35): el plantel del grupo, que es lo que mide `no_suman()`.
-        # ⚠️ Un 5 vidas de #veredictos no trae texto y su plantel da 0: ahí, la gente de sus batallas (`personas_de()`)
+        # ⚠️ Un 5 vidas de #veredictos no trae texto y su plantel da 0: ahí, la gente de sus batallas (`personas_de()`).
+        # Y ésa NO es lo que contó la puerta (revisión del 20/11/2026): para `no_suman()` ese 5 vidas tiene plantel 0, así
+        # que en un servidor que suma sólo a la Temporada no suma nunca, tenga la gente que tenga (5 VIDAS 18:53, LKR
+        # 13/11: plantel 0 en la puerta y 7 en el tablero). Hoy no hace daño —tuvieron 7 y 6, y «pide 8» es cierto—;
+        # que la puerta los cuente es otro punto, porque mueve puntos
         r = con_personas(r, len(g['plantel']) or None, _pide(h0.get('guild')))
         if any(h.get('vidas') for h in g['llaves']):
             # (una vez cada uno: «pelea después de perder» sale en cada batalla de más)
@@ -240,9 +244,14 @@ def para_ver(sin_sumar, aplicar=False, fuera=None, solo_temp=None):
             print('   ❤️ %s (%s · %s): guardado con podio y sin terminar, %d en pie: el tablero, sin podio'
                   % (r.get('nombre'), r.get('sv'), r.get('fecha'), sin_t['en_pie']))
         # 👥 y su gente, si se guardó antes de que la llevara (punto 35): contada en el registro —ya no hay plantel—, con
-        # el guild de su link. La que ya la tiene se queda con la suya: es la que contó la puerta ese día
+        # el guild de su link, y SÓLO SI CUADRA CON EL FORMATO (`personas_que_cuadran()`, revisión del 20/11/2026): sin
+        # plantel se contaba de menos y quedaba así para siempre. La que ya la tiene se queda con la suya: es la gente del
+        # registro, contada con los tiers del día en que se marcó (⚠️ `pide` no se vuelve a mirar si el servidor cambia
+        # de tier)
         if 'personas' not in r:
-            r = con_personas(r, None, _pide(_guild_de(r)))
+            _pz = personas_que_cuadran(r)
+            if _pz is not None:
+                r = con_personas(r, _pz, _pide(_guild_de(r)))
         if r != regs[k]:
             regs[k] = r
             nuevas += 1
@@ -408,6 +417,42 @@ def con_personas(r, personas=None, pide=0):
     if pide and personas < pide:
         out['pide'] = int(pide)
     return out
+
+
+def personas_que_cuadran(r):
+    """👥 La gente de un registro guardado SIN plantel —lo que la corrida no vuelve a leer—, sólo si cuadra con su
+    formato: la gente distinta (`personas_de()`) más los que se repiten en la primera ronda (el que revive, el que
+    vuelve a jugar en un triple; una batalla repetida se cuenta una vez) tiene que dar `participantes`. Si no, `None`:
+    la página sigue con `participantes` y «No suma al ranking», como antes, y la corrida siguiente lo vuelve a mirar.
+
+    🔴 SIN PLANTEL SE CONTABA DE MENOS, Y QUEDABA PARA SIEMPRE (revisión del 20/11/2026). `llaves_web.armar()` deja
+    afuera las batallas sin ganador, y al segundo que pasa de un triple no lo trae ninguna fila. Medido sobre las 7
+    llaves que se releen, donde hay con qué comparar: en 2 el registro da menos que la puerta (INICIO 6 contra 7,
+    SUPREMACIA 1 4 contra 6). En lo que se ve: A NOBITA LE ESTAN PEGANDO (CEU 26/09, msg 1553344945312497667), con una
+    sola semifinal guardada, pasaba de «5 raperos» a «2 raperos · No suma: pide 8»; RED BULL REGIONAL CHILE ED.1 (CEU
+    26/09) de 8 a 7, con pipaso sin su batalla de cuartos —si fueron 8, sumaba con la regla del 26/10—; GORROCOPTERO
+    de 10 a 5, Unidos por doraemon de 5 a 4. De las 15 guardadas que se ven cuadran 9 —DISOBEY 7+3=10, YYY891 7+2=9,
+    TIRAR MORBO 7+2=9— y ésas conservan el arreglo.
+
+    ⚠️ Un 5 vidas va aparte: su `participantes` ya es la gente (`V['n']` del motor), y en su única ronda todos se
+    repiten."""
+    rs = [R for R in (r or {}).get('rondas') or [] if R.get('b')]
+    part = int((r or {}).get('participantes') or 0)
+    gente = personas_de(r)
+    if len(rs) == 1 and _VIDAS_R.match(str(rs[0].get('r') or '').strip()):
+        return part or len(gente) or None
+    if not rs or not part:
+        return None
+    vistas, veces = set(), {}
+    for b in rs[0]['b']:
+        lados = tuple(sorted({E.norm(p) for x in (b[0] if b else None) or [] for p in str(x or '').split(',')
+                              if E.norm(p)}))
+        if not lados or lados in vistas:
+            continue
+        vistas.add(lados)
+        for x in lados:
+            veces[x] = veces.get(x, 0) + 1
+    return len(gente) if len(gente) + sum(v - 1 for v in veces.values()) == part else None
 
 
 def _guild_de(r):
@@ -7779,6 +7824,45 @@ def _self_check():
          _pv0.get('personas') == 7 and _pv0.get('pide') == 8),
         ('`para_ver()`, el 18/11 guardado antes, que no se vuelve a leer: 6 raperos y «pide 8», por el guild de su link',
          _p18.get('personas') == 6 and _p18.get('pide') == 8 and _guild_de(_p18) == '1558611504046153750'),
+    ]
+    # 🔴 (revisión del 20/11/2026) lo guardado sin plantel, sólo si cuadra con el formato. A NOBITA LE ESTAN PEGANDO (CEU
+    # 26/09, msg 1553344945312497667) tal como está guardada: una sola semifinal, Marcos contra Adrianex, y participantes
+    # 5. Contada en el registro daba «2 raperos · No suma: pide 8»; queda sin `personas`, con sus 5 y «No suma». DISOBEY
+    # (7 + 3 que vuelven a jugar = 10) y TIRAR MORBO (CEU 27/09, cuartos guardados dos veces: 7 + 2 = 9), sí
+    _nob = {'n': 112497667, 'nombre': 'A NOBITA LE ESTAN PEGANDO', 'sv': 'CEU', 'fecha': '26/09', 'participantes': 5,
+            'escala': '4-7', 'ns': 1,
+            'links': ['https://discord.com/channels/1513624656538636459/1518202754294612028/1553344945312497667'],
+            'rondas': [{'b': [[['Marcos', 'Adrianex'], 'Marcos', '']], 'r': 'Semifinales'}],
+            'tabla': [['Adrianex', 'Semifinal', 0]]}
+    _q = [[['Majiztral', 'Ivan'], 'Majiztral', ''], [['Trot', 'Teito'], 'Trot', ''],
+          [['Marcos', 'Krish', 'Kaotiko🇪🇸'], 'Marcos', 'triple (3 bandas)'], [['Teito', 'Krish'], 'Teito', '']]
+    _tm = {'participantes': 9, 'rondas': [{'r': 'Cuartos', 'b': _q + _q}, {'r': 'Final', 'b': [[['Majiztral', 'Teito'], 'Majiztral', '']]}],
+           'tabla': [['Majiztral', 'Campeón', 0], ['Teito', 'Subcampeón', 0], ['Marcos', 'Semifinal', 0],
+                     ['Trot', 'Semifinal', 0], ['Ivan', 'Cuartos', 0], ['Kaotiko🇪🇸', 'Cuartos', 0], ['Krish', 'Cuartos', 0]]}
+    _ss = SIN_SUMAR
+    with _tf.TemporaryDirectory() as _tmp:
+        globals()['SIN_SUMAR'] = os.path.join(_tmp, 'llaves_sin_sumar.json')
+        with io.open(SIN_SUMAR, 'w', encoding='utf-8') as f:
+            json.dump({'112497667': _nob, '154760759': _dis}, f, ensure_ascii=False)
+        try:
+            _pvn = para_ver([], fuera=set(), solo_temp=_solo)
+            # ⚠️ y un servidor que no suma entero (`fuera`) tampoco dice «pide 8», aunque también suma sólo a la Temporada:
+            # INICIO (CEU 01/11) con CEU apagado
+            _pvf = para_ver([_hini], fuera={'1513624656538636459'}, solo_temp=_solo).get('119233924', {})
+        except Exception as _e:                          # noqa: BLE001
+            print('   🔴 para_ver() con lo guardado: %s' % str(_e)[:80])
+            _pvn, _pvf = {}, {}
+        finally:
+            globals()['SIN_SUMAR'] = _ss
+    casos += [
+        ('A NOBITA (CEU 26/09), guardada con una sola semifinal: no cuadra con sus 5 y queda sin «2 raperos · pide 8»',
+         personas_que_cuadran(_nob) is None and 'personas' not in _pvn.get('112497667', {'personas': 1})
+         and 'pide' not in _pvn.get('112497667', {'pide': 1})),
+        ('… DISOBEY (7 + 3 = 10) y TIRAR MORBO (7 + 2 = 9, con sus cuartos dos veces), sí: 7 raperos',
+         personas_que_cuadran(_dis) == 7 and personas_que_cuadran(_tm) == 7
+         and _pvn.get('154760759', {}).get('personas') == 7 and _pvn['154760759'].get('pide') == 8),
+        ('INICIO (CEU 01/11) con CEU sin sumar: 7 raperos y sin «pide» (no suma nada, no es por la gente)',
+         _pvf.get('personas') == 7 and 'pide' not in _pvf),
     ]
     for que, ok in casos:
         mal += not ok

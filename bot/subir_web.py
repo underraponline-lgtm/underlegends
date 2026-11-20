@@ -2210,6 +2210,15 @@ def _cuando_ev(ms, dia, jug_t):
             if ms else '')
 
 
+def _raperos_de(r):
+    """👥 «N raperos» de una llave, como `raperosDe()` de web/src/liga.js: en una que no suma (`ns`), su gente
+    (`personas`, de `llaves_a_entrada.para_ver()`) si la tiene; si no, `participantes`, que es el formato (la escala
+    del motor, Dlx 28/09). Punto 35 de la auditoría de los lectores, y su revisión del 20/11/2026."""
+    if (r or {}).get('ns') and r.get('personas') is not None:
+        return int(r.get('personas') or 0)
+    return int((r or {}).get('participantes') or 0)
+
+
 def _perfiles(gente, comp, regs, cal=None):
     """Lo que la página de cada rapero necesita y el lobby no trae.
 
@@ -2257,8 +2266,10 @@ def _perfiles(gente, comp, regs, cal=None):
         # 🚫 el 6.º, 1 si la llave NO SUMA (18/11/2026): `regs` trae también las de `datos/llaves_sin_sumar.json` (`ns`,
         # sumadas en `armar()`), que «no cuentan para nada», y la página del servidor las contaba en «De un vistazo», en
         # el índice y en «Sus eventos» (CEU: 26 contra los 10 de la tira). Quien lee por posición lee de [0] a [4]
-        e[n] = [r.get('nombre') or '', r.get('sv') or '', t, int(r.get('participantes') or 0),
-                r.get('fecha') or '', 1 if r.get('ns') else 0]
+        # 👥 [3], la gente y no el formato en la que no suma (punto 35, revisión del 20/11/2026): el perfil de Trot decía
+        # «DISOBEY · CEU · 10 raperos» con 7 en la llave. La misma regla que `raperosDe()` de web/src/liga.js: `personas`
+        # si es una que no suma y la tiene; si no, `participantes`
+        e[n] = [r.get('nombre') or '', r.get('sv') or '', t, _raperos_de(r), r.get('fecha') or '', 1 if r.get('ns') else 0]
         for fila in r.get('tabla') or []:
             q = de(fila[0])
             if q in por:
@@ -5081,6 +5092,21 @@ def _self_check():
        and not [c for c in _cz if _pl.search(str(c.get('ev') or ''))],
        'la plantilla tampoco en el historial de los perfiles (#470 «%s»), en el muro (%d con plantilla%s) ni en las '
        'cazas del Most Wanted' % ((_pe.get('470') or ['—'])[0], len(_malos), ': %s' % _malos[:3] if _malos else ''))
+
+    # 👥 «N RAPEROS» EN EL PERFIL, LA GENTE Y NO EL FORMATO (punto 35, revisión del 20/11/2026): DISOBEY (CEU, 25/09, msg
+    # 1553149282754760759) no suma y tiene 7 personas —LAST, Telmex y Krish juegan dos veces en cuartos— y 10 de formato;
+    # el perfil de Trot decía «CEU · 10 raperos». Una que suma, o una que no suma sin `personas`, sigue con el formato
+    _rdis = {'n': 154760759, 'nombre': 'DISOBEY', 'sv': 'CEU', 'fecha': '25/09', 'dia': '2026-09-25',
+             'participantes': 10, 'ns': 1, 'personas': 7, 'pide': 8, 'rondas': [], 'tabla': [['Trot', 'Campeón', 0]],
+             'links': ['https://discord.com/channels/1513624656538636459/1518202754294612028/1553149282754760759']}
+    try:
+        _edis = _perfiles([{'raw': 'Trot', 'n': 'Trot', 'k': 'trot'}], [], {'154760759': _rdis})['e']['154760759']
+    except Exception as e:                               # noqa: BLE001
+        _edis = ['%s' % e]
+    ok(len(_edis) > 3 and _edis[3] == 7 and _edis[5] == 1
+       and _raperos_de(dict(_rdis, ns=0)) == 10 and _raperos_de({k: v for k, v in _rdis.items() if k != 'personas'}) == 10,
+       'el perfil dice la gente de la que no suma (DISOBEY: 7 raperos, no los 10 del formato), como `raperosDe()`  %s'
+       % _edis)
 
     def _ll(nombre, sv, iso):
         ms = int(__import__('datetime').datetime.fromisoformat(iso + '+00:00').timestamp() * 1000)
