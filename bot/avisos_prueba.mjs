@@ -1955,6 +1955,20 @@ const ok = (cond, que, det) => {
       && o.decidirCiclo().deshacer.includes('s1') && bien.decidir.deshacer.includes('s1'),
     '✅ Decidir: el grupo y la importancia pasan (sólo alta, media o baja), y lo que una regla resolvió se deshace y el ciclo se entera',
     JSON.stringify([dsh.preguntas, malo, o.decidirCiclo()]));
+    // 🔑 deshacer POR ENTRADA (20/11/2026): R21 contestó «LARRIX🇦🇷» como Terry en el #619 (fila 1293) y en el #620 (fila
+    // 1600), con el mismo id de pregunta. Deshacer la del #620 no toca la del #619 (`decidir.clave_sola()`)
+    o.decidirEstados({ preguntas: PS, solas: [
+      { id: '80dfbe776a', k: '80dfbe776a:1293', tipo: 'Nombre desconocido', sec: '#619', que: 'LARRIX', r: 'Es Terry (en este evento)', regla: 'R21', porque: 'x', t: 5 },
+      { id: '80dfbe776a', k: '80dfbe776a:1600', tipo: 'Nombre desconocido', sec: '#620', que: 'LARRIX', r: 'Es Terry (en este evento)', regla: 'R21', porque: 'x', t: 6 },
+      { id: 'otra', k: '<b>:1', tipo: 'x', t: 7 }] });
+    const k620 = o.duenoDecidir({ id: '80dfbe776a', k: '80dfbe776a:1600', deshacer: true });
+    const kMala = o.duenoDecidir({ id: '80dfbe776a', k: '80dfbe776a:9', deshacer: true });
+    const des20 = o.decidirCiclo().deshacer;
+    const so20 = o.decidirDueno().solas;
+    ok(k620.ok && kMala.error && des20.includes('80dfbe776a:1600') && !des20.includes('80dfbe776a:1293') && !des20.includes('80dfbe776a')
+      && so20[0].k === '80dfbe776a:1293' && so20[2].k === '' && VR({ id: '80dfbe776a', k: '80dfbe776a:1293', deshacer: true }, PS, so20).k === '80dfbe776a:1293',
+    '✅ Decidir: deshacer va por la entrada (`k`): la del #620 no se lleva la del #619, una clave que no está no vale, y una clave rara no pasa',
+    JSON.stringify([k620, kMala, des20, so20]));
     // 🏷️ los roles de la página (13/10/2026)
     const VRol = A.validarRol;
     ok(VRol({ id: '100000031', rol: 'asistente', si: true }).rol === 'asistente' && VRol({ id: '100000031', rol: 'owner', si: true }).error

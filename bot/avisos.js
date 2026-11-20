@@ -6069,9 +6069,14 @@ export function validarRol(d) {
  */
 export function validarRespuestaDecidir(d, preguntas, solas) {
   const id = String((d && d.id) || '');
-  // 🤖 deshacer lo que una regla resolvió sola: tiene que ser una de las que el ciclo dijo que resolvió
+  // 🤖 deshacer lo que una regla resolvió sola: tiene que ser una de las que el ciclo dijo que resolvió.
+  // 🔑 POR ENTRADA (`k`, «id:fila», 20/11/2026): una pregunta puede tener varias —R21 contesta un nombre en cada evento:
+  // «LARRIX🇦🇷» es Terry en el #619 y en el #620, con el mismo id— y deshacer una deshacía las dos. Sin `k` (lo de antes),
+  // por la pregunta. Ver `decidir.clave_sola()`
   if (d && d.deshacer === true) {
-    return (solas || []).some((x) => x && x.id === id) ? { id, deshacer: true } : { error: 'eso no lo resolvió una regla' };
+    const k = String((d && d.k) || '');
+    const s = (solas || []).find((x) => x && x.id === id && (!k || x.k === k));
+    return s ? (k ? { id, k, deshacer: true } : { id, deshacer: true }) : { error: 'eso no lo resolvió una regla' };
   }
   const p = (preguntas || []).find((x) => x && x.id === id);
   if (!p) return { error: 'esa pregunta ya no está' };
@@ -9052,7 +9057,7 @@ export async function rutaAvisos(req, env, ruta) {
       return json({ error: 'no' }, 403);
     }
     return elObjeto(env).fetch('https://avisos/dueno-decidir', {
-      method: 'POST', body: JSON.stringify({ id: d.id, r: d.r, nota: d.nota, borrar: d.borrar === true, deshacer: d.deshacer === true, por: q.id }),
+      method: 'POST', body: JSON.stringify({ id: d.id, k: d.k, r: d.r, nota: d.nota, borrar: d.borrar === true, deshacer: d.deshacer === true, por: q.id }),
       headers: { 'content-type': 'application/json' },
     });
   }
@@ -17764,7 +17769,8 @@ export class Avisos {
     // ciclo entero (los últimos 14 días) cada vez: se reemplaza
     if (Array.isArray(d && d.solas)) {
       const solas = d.solas.slice(0, 300).filter((x) => x && typeof x.id === 'string' && x.id.length <= 60).map((x) => ({
-        id: x.id, tipo: String(x.tipo || '').slice(0, 40), sec: String(x.sec || '').slice(0, 120), que: String(x.que || '').slice(0, 300),
+        // 🔑 la clave de la entrada (`decidir.clave_sola()`): es lo que se deshace
+        id: x.id, k: /^[\w.-]{1,60}:\d{1,16}$/.test(String(x.k || '')) ? String(x.k) : '', tipo: String(x.tipo || '').slice(0, 40), sec: String(x.sec || '').slice(0, 120), que: String(x.que || '').slice(0, 300),
         r: String(x.r || '').slice(0, 120), regla: String(x.regla || '').slice(0, 60), porque: String(x.porque || '').slice(0, 400),
         t: Number(x.t) || 0 }));
       this.guardar('decidir_solas', { t: Date.now(), solas });
@@ -17781,8 +17787,9 @@ export class Avisos {
   decidirCiclo() {
     const respuestas = {};
     for (const r of this.sql.exec('SELECT id, r, nota, t, por FROM decidir_resp').toArray()) respuestas[r.id] = { r: r.r, nota: r.nota, t: r.t, por: r.por };
-    // 🤖 lo que Dlx deshizo de lo que una regla resolvió: la regla no se vuelve a aplicar y la pregunta vuelve
-    return { respuestas, deshacer: (this.leer('decidir_deshacer') || []).map((x) => x.id) };
+    // 🤖 lo que Dlx deshizo de lo que una regla resolvió: la regla no se vuelve a aplicar y la pregunta vuelve. Cada uno por
+    // su clave de entrada (`k`) y, lo de antes de eso, por su id (`decidir.deshacer()` entiende las dos)
+    return { respuestas, deshacer: (this.leer('decidir_deshacer') || []).map((x) => x.k || x.id) };
   }
 
   /** Dlx contesta (o se arrepiente: `borrar`). Lo aplica el ciclo en su próxima corrida. */
@@ -17793,8 +17800,8 @@ export class Avisos {
     if (v.deshacer) {
       // 🤖 queda anotado 30 días: lo lee el ciclo (`decidirCiclo()`) y no la vuelve a resolver
       const corte = Date.now() - 30 * 864e5;
-      const des = (this.leer('decidir_deshacer') || []).filter((x) => x.t > corte && x.id !== v.id);
-      des.push({ id: v.id, t: Date.now(), por: this.nombrePor(d.por) });
+      const des = (this.leer('decidir_deshacer') || []).filter((x) => x.t > corte && (x.k || x.id) !== (v.k || v.id));
+      des.push(Object.assign({ id: v.id, t: Date.now(), por: this.nombrePor(d.por) }, v.k ? { k: v.k } : {}));
       this.guardar('decidir_deshacer', des.slice(-300));
     } else if (v.borrar) this.sql.exec('DELETE FROM decidir_resp WHERE id = ?', v.id);
     else {

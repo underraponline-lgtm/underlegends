@@ -230,7 +230,16 @@ def nombre_que_vuelve(filas, n):
     como «repetida» (`decidir._abiertas_de_pendientes()`)—, y lo que conteste Dlx es del nombre, no de un evento. El
     evento siguiente se abre cuando ésa se cierre (`los_que_volvieron()` lo vuelve a mandar en cada barrida). La misma
     persona escrita de otra manera es otro detalle: la junta `decidir.armar()`, como siempre («Dm🇵🇪» del #428 entra en la
-    pregunta abierta de «DM🇵🇪», #433)."""
+    pregunta abierta de «DM🇵🇪», #433).
+
+    ⚠️ DOS CASOS CONOCIDOS DE ESA JUNTA (revisión del frente, 20/11/2026), los dos por lo mismo: la pregunta de ✅ Decidir
+    lleva el id de la PRIMERA fila de sus grafías.
+      · reabrir una fila que está MÁS ARRIBA que una abierta de otra grafía le cambiaría el id a esa pregunta, y una
+        respuesta guardada con el de antes no la encontraría: `anotar_varios()` abre entonces una fila nueva al final;
+      · una fila nueva que entra en una pregunta abierta de UN evento la deja con dos, y R21 —que contesta las de un
+        evento— ya no la contesta: la contesta Dlx, que es lo seguro (la cuenta de una inscripción vale para su noche).
+    Al 20/11 no pasa ninguna: en el `armar()` de hoy sólo cambia DM🇵🇪 (#433), que suma la fila del #428 y conserva su
+    id, y R21 no contesta nada en el #415, el #428 ni el #433."""
     fs = [(fn, [str(x).strip() for x in list(f) + [''] * ANCHO]) for fn, f in filas]
     if not fs or any(f[5].lower() in ('', 'pendiente') for _fn, f in fs):
         return None, None
@@ -243,6 +252,18 @@ def nombre_que_vuelve(filas, n):
         suyas = [(fn, c) for fn, m, c in cl if m == n and c != 'copia']
         return ('reabrir', suyas[-1][0]) if suyas and suyas[-1][1] == 'ausente' else (None, None)
     return 'nueva', None
+
+
+def _grupo_de_nombre(det):
+    """La clave con la que ✅ Decidir junta las grafías de un «Nombre desconocido» en una pregunta (`decidir.armar()`: el
+    nombre sin adornos y sus banderas), o `None` (un fragmento de equipo no se junta). Ver `anotar_varios()`."""
+    try:
+        import decidir as _D
+        if _D.es_fragmento(det):
+            return None
+        return (_D.norm(_D._sin_bandera(det)), ''.join(sorted(_D._BANDERA.findall(det))))
+    except Exception:                                    # noqa: BLE001
+        return None
 
 
 def anotar_varios(dudas, dry=False):
@@ -324,11 +345,16 @@ def anotar_varios(dudas, dry=False):
     # no, el primero nuevo. ⚠️ EN TRY, como las batallas: si esto falla, el resto se anota igual que antes
     elegida, reab_n = {}, []
     try:
-        por_det = {}
+        por_det, abierta_g = {}, {}
         for fn, f in con_n:
             f = [str(x).strip() for x in list(f) + [''] * ANCHO]
             if f[1] == 'Nombre desconocido' and f[3] in mismos:
                 por_det.setdefault(f[3], []).append((fn, f))
+            # la fila abierta más arriba de cada grafía (`_grupo_de_nombre()`), para no cambiarle el id a su pregunta
+            if f[1] == 'Nombre desconocido' and f[5].lower() in ('', 'pendiente'):
+                gk = _grupo_de_nombre(f[3])
+                if gk and (gk not in abierta_g or fn < abierta_g[gk]):
+                    abierta_g[gk] = fn
         for det, cands in mismos.items():
             if ('Nombre desconocido', det) not in ya:
                 continue
@@ -338,6 +364,14 @@ def anotar_varios(dudas, dry=False):
             if not x:
                 continue
             (que, fila), c = x
+            # 🔢 SI LA QUE SE REABRE QUEDA ARRIBA DE UNA ABIERTA DE OTRA GRAFÍA, VA UNA FILA NUEVA AL FINAL (revisión del
+            # frente, 20/11/2026): ✅ Decidir junta las grafías de una persona en una pregunta (`decidir.armar()`) y le da
+            # el id de la PRIMERA fila en el orden de la hoja. Reabrir una fila más arriba le cambiaba el id a la pregunta
+            # abierta, y una respuesta de Dlx guardada con el id de antes —en el Dashboard o en ✅ Decidir— dejaba de
+            # encontrarla. Al final, la abierta sigue siendo la primera
+            gk = _grupo_de_nombre(det)
+            if que == 'reabrir' and gk in abierta_g and abierta_g[gk] > fila:
+                que = 'nueva'
             if que == 'reabrir':
                 reab_n.append((fila, det, c[2]))
             else:
@@ -2174,6 +2208,22 @@ def _self_check():
        'y 0223 (pregunta abierta) no  (%s)' % [(x[2], x[3]) for x in (_put or [[]])[0]])
     ok(_post == [[{'range': 'Pendientes!F420:H420', 'values': [['Pendiente', '', '']]}]],
        'y la de Akutagawa (#425) se reabre en su fila, en una escritura')
+    # 🔢 (revisión del frente, 20/11/2026) pero con una abierta de otra grafía MÁS ABAJO («AKUTAGAWA🇹🇼», fila 900), reabrir
+    # la 420 le cambiaba el id a esa pregunta (✅ Decidir le da el de la primera fila): va una fila nueva al final
+    pedidos[:] = []
+    try:
+        _pedir = lambda metodo, cola, **kw: pedidos.append((metodo, cola, kw)) or {}   # noqa: E731
+        _hoja = lambda: _H()                                                           # noqa: E731
+        _filas_con_n = lambda h: [(420, _aku), (900, _fp(430, 'AKUTAGAWA🇹🇼', '', '', 'Pendiente'))]   # noqa: E731
+        n = anotar_varios([(_nd, 'evento #425', 'Akutagawa🇹🇼', '')])
+    finally:
+        _pedir, _hoja, _filas_con_n = _p, _h, _f
+    _put = [kw['json']['values'] for m, c, kw in pedidos if m == 'PUT']
+    ok(n == 1 and not [1 for m, c, kw in pedidos if m == 'POST'] and _put
+       and [(x[2], x[3]) for x in _put[0]] == [('evento #425', 'Akutagawa🇹🇼')]
+       and 'A901' in [c for m, c, kw in pedidos if m == 'PUT'][0],
+       'con «AKUTAGAWA🇹🇼» abierta abajo (fila 900), la de Akutagawa (#425) no se reabre arriba: fila nueva al final, y la '
+       'pregunta conserva su id')
 
     # 🔁 `los_que_volvieron()`: lo que `Resultados` no resuelve, como lo manda `procesar_entrada.py`
     import espejo_t1 as _EJ
@@ -2191,9 +2241,12 @@ def _self_check():
                 s.fallo.add(x)
             return x
     try:
+        # (dyzzcord en dos eventos, el #587 y el #574: el set del resolvedor acumula, y sin sacarlo antes de medir el
+        # segundo no se mandaba)
         _EJ.fuente = lambda hoja, quien='': [[587, '07/11', 'FFA', '16+', 'dyzzcord🇨🇱', '', 'Cuartos', 2500],
                                             [587, '07/11', 'FFA', '16+', 'Dyzz', 'cl', 'Campeón', 10000],
                                             [587, '07/11', 'FFA', '16+', 'dyzzcord🇨🇱', '', 'Cuartos', 0],
+                                            [574, '02/11', 'CH', '16+', 'dyzzcord🇨🇱', '', 'Octavos', 1250],
                                             [425, '07/10', 'FFA', '16+', 'Akutagawa🇹🇼', '', 'Octavos', 1250]]
         globals()['anotar_varios'] = lambda dudas, dry=False: _mandado.extend(dudas) or 0
         los_que_volvieron(dry=True, resolver=_RV())
@@ -2202,8 +2255,24 @@ def _self_check():
     finally:
         _EJ.fuente = _fu
         globals()['anotar_varios'] = _av
-    ok([(d[1], d[2]) for d in _mandado] == [('evento #587', 'dyzzcord🇨🇱'), ('evento #425', 'Akutagawa🇹🇼')],
-       'los_que_volvieron manda lo que el motor no resuelve, una vez por evento y nombre  (%s)' % _mandado)
+    ok([(d[1], d[2]) for d in _mandado] == [('evento #587', 'dyzzcord🇨🇱'), ('evento #574', 'dyzzcord🇨🇱'),
+                                            ('evento #425', 'Akutagawa🇹🇼')],
+       'los_que_volvieron manda lo que el motor no resuelve, una vez por evento y nombre, también el mismo nombre en dos '
+       'eventos  (%s)' % _mandado)
+    # 🔁 y `main --barrer` la llama (revisión del frente, 20/11/2026): sin esa llamada la regla sólo actuaba al cargar un
+    # evento, y con `k = 0` en su lugar `--auto` seguía en verde
+    _br, _lv, _argv = globals()['barrer'], globals()['los_que_volvieron'], list(sys.argv)
+    _llamadas = []
+    try:
+        globals()['barrer'] = lambda dry=True: _llamadas.append(('barrer', dry)) or []
+        globals()['los_que_volvieron'] = lambda dry=True, resolver=None: _llamadas.append(('volvieron', dry)) or 0
+        sys.argv[:] = ['pendientes.py', '--barrer']
+        main()
+    finally:
+        globals()['barrer'], globals()['los_que_volvieron'] = _br, _lv
+        sys.argv[:] = _argv
+    ok(_llamadas == [('barrer', True), ('volvieron', True)],
+       '`--barrer` barre y después manda los nombres que volvieron, en seco si es en seco  (%s)' % _llamadas)
 
     print('\n  %s\n' % ('todo ok' if not mal else '🔴 %d problema(s)' % mal))
     return 1 if mal else 0

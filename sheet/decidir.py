@@ -2701,11 +2701,28 @@ def retirar_lo_escrito(entradas, aka):
     return quedan
 
 
+def clave_sola(x):
+    """🔑 La clave de UNA entrada de `SOLAS`: `«id:fila»`, con su primera fila de `Pendientes` (o su `t` si no tiene).
+
+    🔴 «DESHACER» ERA POR PREGUNTA Y UNA PREGUNTA PUEDE TENER VARIAS ENTRADAS (revisión del frente, 20/11/2026). El id es
+    `clave(tipo, detalle)`, el mismo en todas las filas de un nombre, y desde que un nombre que vuelve se pregunta otra vez
+    en su evento (`pendientes.nombre_que_vuelve()`) R21 lo contesta una vez POR EVENTO: «LARRIX🇦🇷» es Terry en el #619
+    (fila 1293) y en el #620, con el mismo id. Un clic en «Deshacer» del #620 deshacía también la del #619, que estaba
+    bien: se borraban las dos reglas `quien`, el recálculo le devolvía a «LARRIX» los 2.500 del #619 y se reabrían las
+    dos filas. Ahora se deshace la ENTRADA (`deshacer()`), y en la web cada una tiene su `k`. ⚠️ El id sigue en
+    `deshechas()` —ninguna regla vuelve a contestar ese nombre, en ningún evento—: lo que Dlx deshizo no se lo vuelve a
+    adivinar una regla."""
+    fs = x.get('filas') or []
+    return '%s:%s' % (x.get('id'), fs[0] if fs else _t_ms(x.get('t')))
+
+
 def solas_web():
-    """`[{id, tipo, sec, que, r, regla, porque, t}]`: lo resuelto solo en los últimos `SOLAS_DIAS` días y no deshecho,
-    lo más nuevo primero. Va al Dashboard en `publicar_web()`. `t` en milisegundos (un número)."""
+    """`[{id, k, tipo, sec, que, r, regla, porque, t}]`: lo resuelto solo en los últimos `SOLAS_DIAS` días y no
+    deshecho, lo más nuevo primero. Va al Dashboard en `publicar_web()`. `t` en milisegundos (un número); `k`, la clave
+    de la entrada (`clave_sola()`), que es lo que el Dashboard manda para deshacer."""
     corte = _ahora_ms() - SOLAS_DIAS * 86400000
-    out = [dict({k: x.get(k) for k in ('id', 'tipo', 'sec', 'que', 'r', 'regla', 'porque')}, t=_t_ms(x.get('t')))
+    out = [dict({k: x.get(k) for k in ('id', 'tipo', 'sec', 'que', 'r', 'regla', 'porque')}, t=_t_ms(x.get('t')),
+                k=clave_sola(x))
            for x in _solas_d().get('solas') or []
            if not x.get('deshecha') and not x.get('pendiente') and _t_ms(x.get('t')) >= corte]
     return sorted(out, key=lambda x: x['t'], reverse=True)[:300]
@@ -2783,12 +2800,20 @@ def deshacer(ids, dry=True):
 
     Saca lo que la regla escribió —el alias de la hoja AKAs, la batalla de `decisiones.json` (sólo si la escribió el
     ciclo)— y reabre sus filas de `Pendientes`. ⚠️ UNA FILA NUEVA DE LA LISTA (un alta) NO SE BORRA SOLA: se avisa, y la
-    saca una persona —borrar a alguien de la Lista es identidad—. Devuelve los ids que deshizo."""
-    nuevas = set(ids or ()) - deshechas()
-    if not nuevas:
+    saca una persona —borrar a alguien de la Lista es identidad—. Devuelve los ids que deshizo.
+
+    🔑 `ids` trae claves de ENTRADA (`clave_sola()`, «id:fila», lo que manda el Dashboard desde el 20/11/2026) o ids de
+    pregunta (lo de antes, sin «:»: deshace todas sus entradas). Con la clave, sólo esa: su regla `quien`, su batalla y
+    sus filas. Las claves ya deshechas quedan en `deshechas_k` (el objeto las devuelve 30 días)."""
+    pedidos = {str(i) for i in ids or () if str(i)}
+    ya_k = set(_solas_d().get('deshechas_k') or [])
+    claves = {i for i in pedidos if ':' in i} - ya_k
+    nuevas = {i for i in pedidos if ':' not in i} - deshechas()
+    if not nuevas and not claves:
         return []
     d = _solas_d()
-    hay = [x for x in d.get('solas') or [] if x.get('id') in nuevas and not x.get('deshecha')]
+    hay = [x for x in d.get('solas') or [] if not x.get('deshecha')
+           and (x.get('id') in nuevas or clave_sola(x) in claves)]
     # 🔑 UNA UNIÓN ES UNA: deshacer «¿quién es Ckl?» deshace también «¿Ckl es BNA?», que R2 cerró con el mismo alias.
     # Si no, el alias se iba y la otra quedaba cerrada diciendo que eran la misma persona
     pares = {_par_escrito(x) for x in hay} - {None}
@@ -2857,6 +2882,7 @@ def deshacer(ids, dry=True):
         # ↩️ las que de verdad se reabrieron: sólo ésas las saltea `pendientes.barrer()` (las que no se tocaron, no)
         x['reabiertas'] = [n for n in x.get('filas') or [] if n in set(filas)]
     d['deshechas'] = sorted(deshechas() | nuevas)
+    d['deshechas_k'] = sorted(ya_k | claves)
     # 🔑 y el par, para siempre: R2 no lo vuelve a unir aunque no haya pregunta (`pares_deshechos()`)
     d['pares_deshechos'] = sorted({tuple(x) for x in d.get('pares_deshechos') or [] if len(x) == 2}
                                   | {_par_escrito(x) for x in hay if _par_escrito(x)})
@@ -7439,6 +7465,50 @@ def _self_check():
                          'deshechas': [], 'pares_deshechos': [['jb', 'jheyson']]}
         ok(deshacer(['s1'], dry=True) == ['s1', 's2'] and ('jb', 'jheyson') in pares_deshechos(),
            'Deshacer una pregunta de R2 deshace las otras que cerró con ese alias, y el par queda deshecho para siempre')
+        # 🔑 (revisión del frente, 20/11/2026) DESHACER POR ENTRADA: R21 contestó «LARRIX🇦🇷» como Terry en el #619 (fila
+        # 1293) y en el #620 (fila 1600, la que abre `pendientes.nombre_que_vuelve()`), con el mismo id. Deshacer la del
+        # #620 saca su regla `quien` y reabre su fila; la del #619, su regla y su fila 1293 quedan. En archivos de mentira
+        import shutil as _sh
+        import tempfile as _tf
+        import escribir as _ES
+        import pendientes as _PEd
+        _tmp = _tf.mkdtemp()
+        _gs = (globals()['SOLAS'], globals()['DECISIONES'], _ES._pedir, _PEd._filas_con_n, _PEd._hoja)
+        _sd0 = dict(_SOLAS_D)
+        _pd = []
+        _k619, _k620 = '(sin titulo) · LKR · 05/11 · LARRIX🇦🇷', 'TORNEOS · LKR · 05/11 · LARRIX🇦🇷'
+        _e = lambda fila, kq: {'id': '80dfbe776a', 'tipo': 'Nombre desconocido', 'rk': 'R21',       # noqa: E731
+                               'por': 'el ciclo', 'r': 'Es Terry (en este evento)', 'filas': [fila], 't': _ahora_ms(),
+                               'variantes': ['LARRIX🇦🇷'], 'escribio': {'quien': kq}}
+        try:
+            globals()['SOLAS'] = os.path.join(_tmp, 'solas.json')
+            globals()['DECISIONES'] = os.path.join(_tmp, 'decisiones.json')
+            with io.open(DECISIONES, 'w', encoding='utf-8') as f:
+                json.dump({'quien': {_k619: {'quien': 'Terry', 'por': 'el ciclo (R21)'},
+                                     _k620: {'quien': 'Terry', 'por': 'el ciclo (R21)'}}}, f)
+            _SOLAS_D['d'] = {'solas': [_e(1293, _k619), _e(1600, _k620)], 'deshechas': []}
+            _ES._pedir = lambda m, c, **kw: _pd.append((m, c, kw)) or {}
+            _fila = lambda n: ['', 'Nombre desconocido', 'evento', 'LARRIX🇦🇷', '', 'Resuelto', 'Es Terry', 'el ciclo (R21)']  # noqa
+            _PEd._filas_con_n = lambda h: [(1293, _fila(1293)), (1600, _fila(1600))]
+            _PEd._hoja = lambda: None
+            _sw = solas_web()
+            _dh = deshacer(['80dfbe776a:1600'], dry=False)
+            _quien = _decisiones().get('quien') or {}
+            _ent = {x['filas'][0]: x for x in _SOLAS_D['d']['solas']}
+            ok(sorted(x['k'] for x in _sw) == ['80dfbe776a:1293', '80dfbe776a:1600'],
+               'cada entrada va a la web con su clave: «80dfbe776a:1293» y «80dfbe776a:1600»')
+            ok(_dh == ['80dfbe776a'] and set(_quien) == {_k619} and not _ent[1293].get('deshecha')
+               and _ent[1600].get('reabiertas') == [1600]
+               and [x[2]['json']['data'] for x in _pd if x[0] == 'POST']
+               == [[{'range': 'Pendientes!F1600:H1600', 'values': [['Pendiente', '', '']]}]]
+               and '80dfbe776a' in deshechas() and deshacer(['80dfbe776a:1600'], dry=True) == [],
+               'deshacer la del #620 deja la regla del #619 y su fila 1293 cerrada; el id queda deshecho (ninguna regla vuelve a '
+               'contestar LARRIX) y la clave no se deshace dos veces')
+        finally:
+            globals()['SOLAS'], globals()['DECISIONES'], _ES._pedir, _PEd._filas_con_n, _PEd._hoja = _gs
+            _SOLAS_D.clear()
+            _SOLAS_D.update(_sd0)
+            _sh.rmtree(_tmp, ignore_errors=True)
         # (16) R16 con bandera y servidor: lo del Force 🇲🇽 de FVS no vale para el Force de URBF
         _ak16 = {'no_confundir': [['Force', 'ForceGP', 'Dlx, 12/10/2026: el Force 🇲🇽 de FVS no es ForceGP 🇲🇽.'],
                                   ['JAHNO', 'Juano', 'JAHNO es de Argentina y Juano de Espana']]}

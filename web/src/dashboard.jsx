@@ -4281,12 +4281,16 @@ function Solas({ x, alListo }) {
   const [abierto, setAbierto] = useState(false);
   const solas = x.solas || [];
   if (!solas.length) return null;
+  // 🔑 CADA ENTRADA CON SU CLAVE (`k`, «id:fila», 20/11/2026): R21 contesta un nombre una vez por evento, con el mismo id
+  // de pregunta, y un clic deshacía las dos (y React las marcaba juntas). Lo de antes, sin `k`, sigue por el id
+  const kDe = (s) => s.k || s.id;
   const des = new Set(x.deshacer || []);
+  const deshecha = (s) => des.has(kDe(s)) || des.has(s.id);
   const porRegla = {};
   for (const s of solas) porRegla[s.regla || 'otra'] = (porRegla[s.regla || 'otra'] || 0) + 1;
   const deshacer = async (s) => {
-    setOcup(s.id);
-    try { alListo(await contestarDecidir({ id: s.id, deshacer: true })); } catch (e) { /* queda como estaba */ }
+    setOcup(kDe(s));
+    try { alListo(await contestarDecidir(Object.assign({ id: s.id, deshacer: true }, s.k ? { k: s.k } : {}))); } catch (e) { /* queda como estaba */ }
     setOcup('');
   };
   const ver = abierto ? solas : solas.slice(0, 5);
@@ -4294,12 +4298,12 @@ function Solas({ x, alListo }) {
     <div className="db-solas">
       <h3>🤖 Lo que se resolvió solo <small>{solas.length} en 14 días · {Object.entries(porRegla).map(([r, n]) => r + ' ' + n).join(' · ')}</small></h3>
       <ul>{ver.map((s) => (
-        <li key={s.id} className={des.has(s.id) ? 'deshecha' : ''}>
+        <li key={kDe(s)} className={deshecha(s) ? 'deshecha' : ''}>
           <div className="db-l1"><span className="db-chip">{s.regla}</span><span className="db-chip">{s.tipo}</span><small>{hace(s.t)}</small></div>
           <p className="db-dec-que">{s.que}{s.sec ? <small> · {s.sec}</small> : null}</p>
           <p className="db-solas-r">→ <b>{s.r}</b>{s.porque ? <span> · {s.porque}</span> : null}</p>
-          {des.has(s.id) ? <small>Deshecha: vuelve a ✅ Decidir en la próxima corrida.</small>
-            : <button type="button" className="btn borde2 chico" disabled={ocup === s.id} onClick={() => deshacer(s)}>Deshacer</button>}
+          {deshecha(s) ? <small>Deshecha: vuelve a ✅ Decidir en la próxima corrida.</small>
+            : <button type="button" className="btn borde2 chico" disabled={ocup === kDe(s)} onClick={() => deshacer(s)}>Deshacer</button>}
         </li>
       ))}</ul>
       {solas.length > 5 ? <button type="button" className="evp-lnk" onClick={() => setAbierto(!abierto)}>{abierto ? 'Ver menos' : 'Ver las ' + solas.length}</button> : null}
