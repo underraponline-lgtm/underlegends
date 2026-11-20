@@ -873,6 +873,9 @@ def final_ya_cargada(detalle, match, cargadas=None, canon=None):
 
 #: una mención de Discord («<@425356695309516810>»): la llave la trae así y el evento cargado, con su nombre
 _MENCION = re.compile(r'<@!?\d+>')
+#: ⏱️ a cuántos días puede estar el evento cuya final sola cierra un bracket con su mismo nombre (`la_llave_cargada()`).
+#: RANKED 1 (FDS) se publicó completa dos días después; ±1 la dejaba abierta, y R24 la pagaba dos veces
+SOLA_FINAL_DIAS = 7
 
 
 def la_llave_cargada(detalle, match, cargadas=None, canon=None):
@@ -897,8 +900,9 @@ def la_llave_cargada(detalle, match, cargadas=None, canon=None):
          NUEVO CEO, #656, CH 13/11).
       2. LAS BATALLAS, para la llave reposteada en otro mensaje o renombrada: todas las de la fila están en el evento y en
          su ronda, como R12 (`decidir.pedazo_de()`). Tienen que ser dos o más, o una sola si es la final y el evento se
-         llama igual. Una batalla de la fila que es parte de una de tres o más del evento también está: en Cuentas
-         Pendientes V.1 (#435), «ALDRE vs Erian» es «Aldre, Ram, Erian».
+         llama igual y es de pocos días antes o después (`SOLA_FINAL_DIAS`). Una batalla de la fila que es parte de una
+         TRIPLE del evento también está, si cada lado de la fila es otra banda: en Cuentas Pendientes V.1 (#435), «ALDRE
+         vs Erian» es «Aldre, Ram, Erian». ⚠️ De una batalla de equipos, no: ahí dos de la fila pueden ser compañeros.
          ⚠️ SIN «±1 DÍA». RANKED 1 · FDS · 10/11 es el #627 del 12/11: la misma final, Dios vs Artezzy, publicada
          completa dos días después. Con ±1 quedaba abierta, y R24 la pagaba dos veces.
          ⚠️ LA FINAL SOLA NO ALCANZA SIN EL NOMBRE. En las 243 finales de uno contra uno cargadas al 20/11 hay 7 parejas
@@ -928,28 +932,68 @@ def la_llave_cargada(detalle, match, cargadas=None, canon=None):
         def mismo_nombre(L):
             return _D.norm(_D._limpio(L.get('nombre'))) == nombre
 
+        def cerca(f, dias=SOLA_FINAL_DIAS):
+            # ⏱️ la final sola con el mismo nombre, sólo de un evento a pocos días (revisión del frente, 20/11/2026): en
+            # las cargadas del 20/11 hay 11 nombres repetidos en el mismo servidor —PRITTY FREE seis veces en FFA, LA
+            # REDENCION cuatro, KISS OF SHINIGAMI y QCYO RAPEEN tres— y 7 finales repetidas, 5 de FFA y 4 de ésas con
+            # Oasis. Hoy ninguna final se repite con el mismo nombre; el día que pase, a semanas, es otro evento
+            import datetime as _dt
+
+            def d(x):
+                m = re.match(r'^\s*(\d{1,2})/(\d{1,2})', str(x or ''))
+                try:
+                    return _dt.date(2000, int(m.group(2)), int(m.group(1))) if m else None
+                except ValueError:
+                    return None
+            a, b = d(f), d(fe)
+            if a is None or b is None:
+                return False
+            k = abs((a - b).days)
+            return min(k, 366 - k) <= dias
+
         def gente(lados):
             return frozenset(c(p) for lado in lados or () for p in _D._personas(lado))
 
         def batallas(L):
-            # (ronda, su gente) de cada batalla del evento; una triple viene en filas con el mismo ganador
+            # (ronda, su gente, sus bandas) de cada batalla del evento. Una triple viene en filas con el mismo ganador, y
+            # sólo ella trae sus bandas —cada lado, una—: es la única donde una batalla de la fila puede ser un pedazo
             out = []
             for R in L.get('rondas') or []:
-                rc, por_g = _D.ronda_canon(R.get('r')), {}
+                rc, por_g, bandas = _D.ronda_canon(R.get('r')), {}, {}
                 for b in R.get('b') or []:
                     if not b:
                         continue
                     if len(b) > 1 and str(b[1] or '').strip() and 'triple' in str(b[2] if len(b) > 2 else '').lower():
                         por_g.setdefault(c(b[1]), set()).update(gente(b[0]))
+                        bandas.setdefault(c(b[1]), set()).update(gente([lado]) for lado in b[0] or ())
                     else:
-                        out.append((rc, gente(b[0])))
-                out += [(rc, frozenset(g)) for g in por_g.values()]
+                        out.append((rc, gente(b[0]), None))
+                out += [(rc, frozenset(g), frozenset(bandas.get(k) or ())) for k, g in por_g.items()]
             return out
 
         def esta(bs, r, lados):
+            # 🔴 LA FILA DENTRO DE UNA BATALLA MÁS GRANDE, SÓLO SI ES UNA TRIPLE Y CADA LADO ES OTRA BANDA (revisión del
+            # frente, 20/11/2026). Era «cualquier batalla de más de dos personas que la contenga», sin mirar de qué lado
+            # está cada uno: también las de equipos. DESGRACIAS CON TöKĪØ V.1 (FFA, 23/09) se cerraba en falso contra el
+            # #349 EL RAP FECHA 5 (FFA, 22/09, un 3v3): «Hassan vs PichulaMc» está adentro de «Hassan, PichulaMc, Neo vs
+            # .SosaATR, papa, BNA», y ahí son compañeros. Con la regla vieja, 18 pares de eventos distintos de FFA
+            # compartían dos o más batallas; comparando exacto, 2. `pedazo_de()` (R12), el modelo, compara exacto
             g0 = gente(lados)
-            return len(g0) >= 2 and any((r not in _D.ORDEN_RONDAS or rc == r) and (g == g0 or (len(g) > 2 and g0 <= g))
-                                        for rc, g in bs)
+            if len(g0) < 2:
+                return False
+
+            def en_bandas(bandas):
+                usadas = []
+                for lado in lados:
+                    gl = gente([lado])
+                    b = next((x for x in bandas if gl and gl <= x and x not in usadas), None)
+                    if b is None:
+                        return False
+                    usadas.append(b)
+                return True
+            return any((r not in _D.ORDEN_RONDAS or rc == r)
+                       and (g == g0 or (bandas and len(g) > 2 and g0 <= g and en_bandas(bandas)))
+                       for rc, g, bandas in bs)
         # 1. el mensaje
         m = _MSG_LINK.search(str(match or ''))
         if m:
@@ -967,7 +1011,8 @@ def la_llave_cargada(detalle, match, cargadas=None, canon=None):
             if len(distintas) < 2 and not (sola_final and con_nombre):
                 return None
             ns = sorted(n for n, L in evs.items()
-                        if (not sola_final or mismo_nombre(L)) and all(esta(batallas(L), r, lados) for r, lados, _p in segs))
+                        if (not sola_final or (mismo_nombre(L) and cerca(L.get('fecha'))))
+                        and all(esta(batallas(L), r, lados) for r, lados, _p in segs))
             if len(ns) != 1:
                 return None
             return ns[0], ('la misma final, con el mismo nombre' if sola_final
@@ -1649,6 +1694,43 @@ def _self_check():
     ok(_lc('COMPE CHOP NUEVO CEO · CH · 13/11', _b14 % ('final: SWEET P 🇪🇸 vs Rife 🇦🇷', _cch[1].rsplit(' · ', 1)[-1]))
        is None, 'pero una final con nombres que el evento no tiene lo contradice, y no se cierra: el link puede ser de otra '
                 'llave con la misma clave, como la #7 de LKR con el #601')
+    # 🔴 (revisión del frente, 20/11/2026) LO QUE NINGÚN CASO DE ARRIBA PONÍA EN ROJO, cada condición sola:
+    #   · el servidor: Cuentas Pendientes V.1 con «CEU» en el detalle no es el #435 de FFA (las de CEU contra el #454
+    #     las frenaban también el link y la fecha);
+    #   · dos eventos que calzan, ninguno; el evento sin campeón, ninguno; una sola batalla que no es la final, ninguno;
+    #   · la final sola con el mismo nombre, a semanas, ninguno (`SOLA_FINAL_DIAS`): RANKED 1 del 10/11 sí es el #627 del
+    #     12/11, pero no uno del 20/10;
+    #   · la fila adentro de una batalla de equipos, ninguno: DESGRACIAS CON TöKĪØ V.1 (FFA, 23/09) contra el #349 EL
+    #     RAP FECHA 5 (FFA, 22/09, un 3v3), donde «Hassan vs PichulaMc» son compañeros. La triple de Cuentas Pendientes
+    #     V.1 sí sigue (arriba)
+    ok(_lc(_cp[0].replace(' · FFA · ', ' · CEU · '), _cp[1]) is None,
+       'Cuentas Pendientes V.1 con «CEU» no es el #435: es de FFA (sólo cambia el servidor)')
+    ok(_lc(*_cp, ll=dict(_l14, **{'999': _l14['435']})) is None,
+       'si dos eventos tienen esas batallas, ninguno: ante la duda, la pregunta queda')
+    ok(_lc(*_cp, ll=dict(_l14, **{'435': dict(_l14['435'], tabla=[['Aldre', 'Subcampeón', 1]])})) is None,
+       'ni un evento sin campeón: lo que la pregunta pregunta es justamente eso')
+    ok(_lc('Cuentas Pendientes V.1 · FFA · 09/10', _b14 % ('cuartos: MAKMAH vs tenor', _ffa + '1/2')) is None,
+       'una sola batalla que no es la final no alcanza: dos personas que se cruzaron en cuartos no son un evento')
+    ok(_lc(_rk1[0].replace('10/11', '20/10'), _rk1[1]) is None,
+       'la final sola con el mismo nombre, pero a 23 días (20/10 contra el #627 del 12/11): otro evento')
+    _l349 = dict(_l14, **{'349': _ev('EL RAP FECHA 5', 'FFA', '22/09', [_ffa + '1487207377601040516/1553000000000000001'],
+                                     [('Semifinales', [(('Hassan, PichulaMc, Neo', '.SosaATR, papa, BNA'), 'Hassan, PichulaMc, Neo', ''),
+                                                       (('makma, tam, agus', 'yinn, Provenza, Six'), 'makma, tam, agus', '')]),
+                                      ('Final', [(('makma, tam, agus', 'Hassan, PichulaMc, Neo'), 'makma, tam, agus', '')])],
+                                     'makma')})
+    _352 = ('DESGRACIAS CON TöKĪØ V.1 · FFA · 23/09', _b14 % ('semifinales: Hassan vs PichulaMc | semifinales: makma vs tam',
+                                                             _ffa + '1/3'))
+    ok(_lc(*_352, ll=_l349) is None,
+       'DESGRACIAS CON TöKĪØ V.1 (FFA, 23/09) no es el #349 EL RAP FECHA 5 (22/09): «Hassan vs PichulaMc» está adentro de '
+       'su 3v3, pero ahí son compañeros')
+    # (y en una triple de equipos, dos de la misma banda tampoco: cada lado de la fila, otra banda)
+    _t3 = 'triple (3 bandas)'
+    _l800 = {'800': _ev('TRIPLES DE A DOS', 'FFA', '01/11', [], [('Cuartos', [
+        (('Ana, Bea', 'Cid, Dan'), 'Ana, Bea', _t3), (('Ana, Bea', 'Eva, Fer'), 'Ana, Bea', _t3),
+        (('Gus, Hal', 'Ivo, Jon'), 'Gus, Hal', _t3), (('Gus, Hal', 'Kim, Leo'), 'Gus, Hal', _t3)])], 'Ana')}
+    ok(_lc('X · FFA · 01/11', _b14 % ('cuartos: Ana vs Cid | cuartos: Gus vs Ivo', _ffa + '1/4'), _l800) == '800'
+       and _lc('X · FFA · 01/11', _b14 % ('cuartos: Ana vs Bea | cuartos: Gus vs Ivo', _ffa + '1/4'), _l800) is None,
+       'en una triple de equipos, una fila con dos de bandas distintas está; con dos de la misma banda (compañeros), no')
     _op = ('ONE PIECE - REGRESO A SABAODY RANGO C · FFA · 30/09', 'la publicó luffy_0308, que nunca había publicado una '
            'llave. NO se sumó nada. · ' + _ffa + '1487207377601040516/1554721194614333482')
     _frp = ('Fecha Rempalago Vol. 64 compe express por plata · FFA · 11/10', 'la publicó colesito. NO se sumó nada. · '
