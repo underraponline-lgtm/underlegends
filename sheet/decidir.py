@@ -1310,6 +1310,149 @@ def _iso(bandera):
     return ''.join(chr(ord(c) - 0x1F1E6 + 97) for c in bandera)
 
 
+def _nombres_lado(lado):
+    """Los nombres de un lado de una llave guardada («Vilca, DANU», «Revo🇻🇪 + xubaru🇻🇪»), normalizados y CON los
+    repetidos: «Vilca, Vilca» son dos lugares. Como `_nombres_insc()`, pero sin el piso de dos letras: «7» es alguien."""
+    t = re.sub(r'\(.*?\)|\(.*$', ' ', str(lado or ''))
+    return [x for x in (norm(_sin_bandera(q)) for p in _SEP_INSC.split(t) for q in _ENTRE_BANDERAS.split(p)) if x]
+
+
+def _indice_llaves(llaves):
+    """`{nombre normalizado: [(número, i de la ronda, ronda, i de la batalla, i del lado, i en el lado)]}` de unas
+    llaves guardadas (`datos/llaves_t1.json`). ⚠️ Se arma una vez por juego de llaves —lo pide `_pistas()` para cada
+    «¿quién es?»—, y se guarda con el objeto, como `_rondas_juntos()`: otro juego (el de un self-check) no lee éste."""
+    c = _DATOS.get('idx_llaves')
+    if c and c[0] is llaves:
+        return c[1]
+    idx = {}
+    for n, L in (llaves or {}).items():
+        for i, R in enumerate((L or {}).get('rondas') or ()):
+            for j, b in enumerate(R.get('b') or ()):
+                for s, lado in enumerate((b[0] if b and isinstance(b[0], list) else ()) or ()):
+                    for t, x in enumerate(_nombres_lado(lado)):
+                        idx.setdefault(x, []).append((str(n), i, str(R.get('r') or ''), j, s, t))
+    _DATOS['idx_llaves'] = (llaves, idx)
+    return idx
+
+
+def _alias_norm(akas=None):
+    """`{alias normalizado: persona normalizada}` de la hoja AKAs, más lo que R2 unió en esta corrida
+    (`_ALIAS_EXTRA`, como `_dos_datos()`). Sin `akas`, la que ya está cargada (`_AKAS`)."""
+    if akas is None:
+        import construir_akas as AK
+        if not _AKAS:
+            _AKAS.append(AK.cargar() or {})
+        akas = _AKAS[0]
+    c = _DATOS.get('al_norm')
+    if not c or c[0] is not akas:
+        c = (akas, {norm(_sin_bandera(a)): norm(_sin_bandera(b)) for a, b in ((akas or {}).get('alias') or {}).items()})
+        _DATOS['al_norm'] = c
+    return dict(c[1], **_ALIAS_EXTRA)
+
+
+def juntos_en_llaves(real, k, llaves, alias=None):
+    """⚔️ `(mismo, ronda)`: dónde `real` (su nombre en la Lista) y el nombre `k` aparecen JUNTOS en las llaves guardadas.
+    Pura sobre `llaves` (`datos/llaves_t1.json`) y `alias` (`_alias_norm()`).
+
+      · `mismo` = `[(número, ronda, 'lado' | 'batalla')]`: en el MISMO LADO o en la MISMA BATALLA (enfrentados, o en una
+        de varias bandas). Ahí son dos personas siempre: nadie hace pareja consigo mismo ni pelea contra sí mismo.
+      · `ronda` = `[(número, ronda)]`: en la misma ronda, pero en batallas distintas. Lo normal es que también sean dos,
+        pero un REPECHAJE pone a la misma persona dos veces en la ronda: en IDS V.3 (#549, URBF, 30/10) Makmah pierde
+        con Agus y vuelve en la batalla de cuatro con Vandu, Walker y ONDADISKO —que también se repiten—. Eso solo no
+        prueba nada: se pregunta.
+
+    🔴 DUO STYLE 2 VS 2 EDICION 4 (#602, DDS, 10/10) dice «[VILCA Y DANU]» en octavos, cuartos y semis, y el 16/11
+    `por_discord()` unió «DANU» → Vilca porque la única cuenta de la Liga que en Discord se llama «danu» es la de Vilca.
+    Desde ese día el lado es «Vilca, Vilca»: Vilca cobra 5.250 y DANU desaparece (antes, 2.625 cada uno). Nada miraba
+    que los dos nombres van en el mismo lado de esa misma llave (la auditoría de los lectores, punto 18, 19/11/2026).
+
+    ⚠️ CADA NOMBRE DE LA LLAVE SE LEE POR AKAs (`alias`), y si `k` ya es alias de `real` —los dos dan la misma persona—
+    alcanza con que esa persona ocupe DOS lugares: es el «Vilca, Vilca» de después de la unión.
+    ⚠️ POR LUGAR Y NO POR NOMBRE: la misma persona escrita dos veces en un lado son dos lugares (`_nombres_lado()`)."""
+    al = alias or {}
+
+    def per(x):
+        vistos = set()
+        while x in al and x not in vistos:
+            vistos.add(x)
+            x = al[x]
+        return x
+    kr, kk = per(norm(_sin_bandera(real))), per(norm(_sin_bandera(k)))
+    if not kr or not kk:
+        return [], []
+    idx = _indice_llaves(llaves)
+
+    def donde(pk):
+        return [o for x in {pk} | {a for a in al if per(a) == pk} for o in idx.get(x, ())]
+    mismo, ronda = {}, set()
+    de_r = donde(kr)
+    for a in donde(kk):
+        for b in de_r:
+            # el mismo lugar no cuenta (pasa cuando `k` ya es alias de `real`); otra llave u otra ronda, tampoco
+            if a == b or a[:2] != b[:2]:
+                continue
+            if a[3] == b[3]:
+                mismo[a[:3]] = 'lado' if a[4] == b[4] or mismo.get(a[:3]) == 'lado' else 'batalla'
+            else:
+                ronda.add(a[:3])
+
+    def orden(c):
+        return int(c[0]) if c[0].isdigit() else 0, c[1]
+    # ⚠️ SI `k` YA ES `real`, LA MISMA RONDA NO DICE NADA: dos batallas de una persona en una ronda son un repechaje o la
+    # llave de perdedores de una doble eliminación —«KULRW», que ya es Jult, en la «Llave de perdedores» del #426—, y no
+    # hay manera de saber cuál de los dos lugares era `k`. El mismo lado o la misma batalla sí: «Vilca, Vilca»
+    return ([(c[0], c[2], mismo[c]) for c in sorted(mismo, key=orden)],
+            [] if kk == kr else [(c[0], c[2]) for c in sorted(ronda - set(mismo), key=orden)])
+
+
+def juntos_dicho(como, real, mismo, ronda):
+    """⚔️ Lo que dice `juntos_en_llaves()`, en una línea para las pistas de la pregunta, o `''`. Pura.
+
+    «⚔️ En el #602 «DANU» y Vilca van en el mismo lado (Octavos, Cuartos y Semifinales): son dos personas, aunque la
+    cuenta diga que es Vilca. Por eso no se une solo»."""
+    def por_ev(xs):
+        out = collections.OrderedDict()
+        for x in xs:
+            out.setdefault(x[0], []).append(x)
+        return list(out.items())
+
+    def que(xs):
+        out = []
+        for tipo, txt in (('lado', 'van en el mismo lado'), ('batalla', 'pelean en la misma batalla')):
+            rs = [x[1] for x in xs if x[2] == tipo]
+            if rs:
+                out.append('%s (%s)' % (txt, _y(rs) or 'una ronda'))
+        return ' y '.join(out)
+    if mismo:
+        evs = por_ev(mismo)
+        resto = ['en el #%s %s' % (n, que(xs)) for n, xs in evs[1:3]]
+        return ('⚔️ En el #%s «%s» y %s %s%s: son dos personas, aunque la cuenta diga que es %s. Por eso no se une solo'
+                % (evs[0][0], como, real, que(evs[0][1]), ', y %s' % _y(resto) if resto else '', real))
+    if ronda:
+        evs = por_ev(ronda)
+        return ('⚔️ En el #%s «%s» y %s están en %s, en batallas distintas%s: si fue un repechaje son la misma persona; '
+                'si no, son dos. Por eso no se une solo'
+                % (evs[0][0], como, real, _y([x[1] for x in evs[0][1]]) or 'la misma ronda',
+                   ' (y lo mismo en %s)' % _y(['el #%s' % n for n, _xs in evs[1:3]]) if evs[1:] else ''))
+    return ''
+
+
+def _pista_juntos(p):
+    """⚔️ La pista de una pregunta «¿quién es X?» cuando la cuenta dice una persona y la llave dice dos (ver
+    `juntos_en_llaves()`), o `''`. La cuenta es la misma que miraría `por_discord()` (`_cuenta_de()`)."""
+    k = norm(_sin_bandera(p.get('detalle')))
+    if not k:
+        return ''
+    ids, _f = _cuenta_de(p, _DATOS.get('eventos') or {})
+    if len(ids) != 1:
+        return ''
+    real = _lista_por_id().get(str(ids[0])) or _dueno_de_cuenta(ids[0])
+    if not real:
+        return ''
+    m, r = juntos_en_llaves(real, k, _llaves_t1(), _alias_norm())
+    return juntos_dicho(_sin_bandera(p['detalle']), real, m, r)
+
+
 def por_discord(preguntas, respuestas, eventos, dry=True):
     """🔑 «¿QUIÉN ES X?» SE CONTESTA SOLO CUANDO X TIENE UNA SOLA CUENTA.
 
@@ -1338,6 +1481,12 @@ def por_discord(preguntas, respuestas, eventos, dry=True):
     cuenta (28/09/2026): ahí «Isaias» también es demasiada gente.
     ⚠️ Y NUNCA CONTRA UN PAR DECLARADO DISTINTO en AKAs, ni con un troll.
     Las tarjetas siguen pidiendo lo de siempre: Miembro de DRA y país.
+
+    ⚔️ NI CONTRA LO QUE DICE LA LLAVE (la auditoría de los lectores, punto 18, 19/11/2026). Ningún alias X → Y si X e Y
+    van en el mismo lado o en la misma batalla de alguna llave guardada: son dos personas. En el #602 (DDS, 10/10) la
+    cuenta de Vilca se llama «danu» en Discord y la llave dice «[VILCA Y DANU]»: el 16/11 se unieron y Vilca cobró los
+    puntos de los dos. Si están en la misma ronda pero en batallas distintas tampoco se une, pero sólo porque puede ser un
+    repechaje (#549): queda la pregunta, con la prueba en las pistas. Ver `juntos_en_llaves()`.
 
     Devuelve los ids de las preguntas que resolvió (o resolvería, en seco).
     """
@@ -1377,6 +1526,15 @@ def por_discord(preguntas, respuestas, eventos, dry=True):
     pares, nuevos, hechas = [], [], []
     padron_l = _datos('padron') or []
     no = deshechas()
+    # ⚔️ LO QUE LA LLAVE DICE DE LOS DOS (19/11/2026): un alias que la llave desmiente no se escribe. Ver
+    # `juntos_en_llaves()`. Lo frenado se dice en la corrida —también en seco— y va a las pistas (`_pista_juntos()`)
+    llaves, al_n, frenados = _llaves_t1(), _alias_norm(akas), []
+
+    def la_llave_dice_dos(det, real_x):
+        m_, r_ = juntos_en_llaves(real_x, norm(_sin_bandera(det)), llaves, al_n)
+        if m_ or r_:
+            frenados.append(juntos_dicho(_sin_bandera(det), real_x, m_, r_))
+        return bool(m_ or r_)
     for p in preguntas:
         if p['tipo'] != 'Nombre desconocido' or p['id'] in respuestas or p['id'] in no:
             continue
@@ -1399,6 +1557,8 @@ def por_discord(preguntas, respuestas, eventos, dry=True):
         # 🔑 EL NOMBRE QUE CRECE EN LA LLAVE (01/10/2026): la otra forma ya es alguien de la Lista. Ver `_crecio_de()`
         real_c = _crecio_de(p, eventos, padron_l, akas)
         if real_c and not AK.son_distintos(det, real_c, akas):
+            if la_llave_dice_dos(det, real_c):
+                continue
             pares.append([_sin_bandera(det), real_c, ''.join(_BANDERA.findall(det))])
             hechas.append((p, 'alias de %s: la llave lo escribe así de una ronda a otra' % real_c,
                            ('Es %s' % real_c, {'alias': [_sin_bandera(det), real_c]})))
@@ -1408,6 +1568,8 @@ def por_discord(preguntas, respuestas, eventos, dry=True):
         # 🔴 APAGADA (`PARECIDO_SOLO`): es una pregunta para Dlx
         real_p = _parecio_de(p, eventos, padron_l, akas) if PARECIDO_SOLO else None
         if real_p and not AK.son_distintos(det, real_p[0], akas):
+            if la_llave_dice_dos(det, real_p[0]):
+                continue
             pares.append([_sin_bandera(det), real_p[0], ''.join(_BANDERA.findall(det))])
             hechas.append((p, 'alias de %s: en la llave del #%s pasa de ronda como «%s» y en la siguiente aparece «%s»'
                            % (real_p[0], real_p[2], real_p[1], _sin_bandera(det)),
@@ -1450,12 +1612,13 @@ def por_discord(preguntas, respuestas, eventos, dry=True):
         # esa persona. Antes que darla de alta: eso partiría a Paria en dos. Ver `_se_anoto_como()`.
         real_i = None if real else _se_anoto_como(did, padron_l)
         if real:
-            if AK.son_distintos(det, real, akas):
+            # ⚔️ «DANU» (#602) es la cuenta de Vilca por su nombre en Discord, y la llave dice «[VILCA Y DANU]»
+            if AK.son_distintos(det, real, akas) or la_llave_dice_dos(det, real):
                 continue
             pares.append([_sin_bandera(det), real, ''.join(_BANDERA.findall(det))])
             hechas.append((p, 'alias de %s: %s' % (real, porque), ('Es %s' % real, {'alias': [_sin_bandera(det), real]})))
         elif real_i:
-            if AK.son_distintos(det, real_i, akas):
+            if AK.son_distintos(det, real_i, akas) or la_llave_dice_dos(det, real_i):
                 continue
             pares.append([_sin_bandera(det), real_i, ''.join(_BANDERA.findall(det))])
             hechas.append((p, 'alias de %s: %s, y esa cuenta se anotó como «%s»' % (real_i, porque, real_i),
@@ -1490,6 +1653,10 @@ def por_discord(preguntas, respuestas, eventos, dry=True):
             _vp.add((norm(a), norm(b)))
             _pu.append([a, b, f])
     pares = _pu
+    if frenados:
+        print('\n   ⚔️ la cuenta dice una persona y la llave dice dos: %d sin unir, quedan para Dlx' % len(frenados))
+        for x in frenados:
+            print('      %s' % x)
     if not (pares or nuevos):
         return set()
     print('\n   🔎 resueltos con Discord y las inscripciones: %d alias · %d nuevo(s) a la Lista'
@@ -4629,6 +4796,13 @@ def _pistas(p):
         except Exception:                                # noqa: BLE001
             _sv_ev = ''
         out.append(_en_discord(p['detalle'], _sv_ev)[0])
+        # ⚔️ Y SI LA LLAVE LA DESMIENTE (la auditoría de los lectores, punto 18, 19/11/2026): «En Discord es la cuenta de
+        # Vilca» y, al lado, por qué `por_discord()` no lo unió —en el #602 «DANU» y Vilca van en el mismo lado—. Ver
+        # `juntos_en_llaves()`. ⚠️ Una pista rota no frena la pregunta
+        try:
+            out.append(_pista_juntos(p))
+        except Exception as e:                           # noqa: BLE001
+            print('   ⚠️ no pude mirar la llave de «%s» (%s)' % (str(p.get('detalle'))[:40], str(e)[:60]))
         # 📜 quién se anotó con ESE nombre en toda la temporada (el historial que sobrevive a los canales vaciados), si no
         # lo dijo ya la inscripción de este evento (`_insc`)
         _ya = {str(c.get('id')) for c in p.get('_insc') or []}
@@ -7223,6 +7397,11 @@ def _self_check():
 
     # 🔑 «¿quién es X?» con una sola cuenta, en seco (28/09/2026, «2. A»)
     antes = dict(_DATOS)
+    # ⚔️ SIN LAS LLAVES DE VERDAD: desde el punto 18 (19/11/2026) `por_discord()` mira `datos/llaves_t1.json`
+    # (`juntos_en_llaves()`), y estos casos no pueden depender de lo que el ciclo guardó esta semana. Los que necesitan
+    # una llave ponen la suya
+    _ll_antes = list(_LLAVES_T1)
+    _LLAVES_T1[:] = [{}]
     try:
         _DATOS['apodos'] = {'praiseriza': {'1'}, 'kulrw': {'2'}, 'mhs': {'3'},
                             'rorro': {'4'}, 'pollo': {'5'}}
@@ -7675,6 +7854,89 @@ def _self_check():
             globals()['DISFRAZ_SOLO'] = _g9[4]
             _AKAS[:] = _g9[5]
             globals()['_con_rol_en'] = _g9[6]
+        # ⚔️ LA CUENTA DICE UNA PERSONA Y LA LLAVE DICE DOS (la auditoría de los lectores, punto 18, 19/11/2026): DUO
+        # STYLE 2 VS 2 EDICION 4 (#602, DDS, 10/10) dice «[VILCA Y DANU]» en octavos, cuartos y semis, y el 16/11
+        # `por_discord()` unió «DANU» → Vilca porque la única cuenta de la Liga que en Discord se llamaba «danu» era la de
+        # Vilca. Las llaves, como las guardaba `llaves_t1.json` ese día. Ver `juntos_en_llaves()`
+        print('\n  la cuenta dice una persona y la llave dice dos (DANU y Vilca, #602) y el repechaje (#549)')
+        import construir_akas as _AK18
+        _g18 = (dict(_DATOS), dict(_SOLAS_D), list(_SOLAS), list(_LLAVES_T1), list(_AKAS), _AK18.cargar)
+        try:
+            _VI, _MK = '846870712950194196', '897942226955563068'
+            _L602 = {'n': 602, 'sv': 'DDS', 'fecha': '10/10', 'rondas': [
+                {'r': 'Octavos', 'b': [[['AbrahamH, Chop', 'CrisZJ, PIPA'], 'AbrahamH, Chop', ''],
+                                       [['Vilca, DANU', 'Nobu, NIT NATION'], 'Vilca, DANU', '']]},
+                {'r': 'Cuartos', 'b': [[['Vilca, DANU', 'CrisZJ, NXUZ'], 'Vilca, DANU', '']]},
+                {'r': 'Semifinales', 'b': [[['AbrahamH, Chop', 'Vilca, DANU'], 'AbrahamH, Chop', '']]}]}
+            # IDS V.3 (#549, URBF, 30/10): Makmah pierde con Agus y vuelve en la batalla de cuatro, con otra grafía
+            _L549 = {'n': 549, 'sv': 'URBF', 'fecha': '30/10', 'rondas': [
+                {'r': 'Octavos', 'b': [[['Agus', 'Makmah'], 'Agus', ''],
+                                       [['Vandu', 'Walker', 'MAKMA', 'ONDADISKO'], 'Vandu, Walker',
+                                        'triple (4 bandas, pasan 2)']]}]}
+            _ll18 = {'602': _L602, '549': _L549}
+            _t3 = [('602', 'Octavos', 'lado'), ('602', 'Cuartos', 'lado'), ('602', 'Semifinales', 'lado')]
+            ok(juntos_en_llaves('Vilca', 'danu', _ll18) == (_t3, []),
+               'en el #602 «DANU» y Vilca van en el mismo lado en octavos, cuartos y semis: son dos personas')
+            _despues = {'602': dict(_L602, rondas=[
+                {'r': R['r'], 'b': [[[x.replace('DANU', 'Vilca') for x in b[0]]] + b[1:] for b in R['b']]}
+                for R in _L602['rondas']])}
+            ok(juntos_en_llaves('Vilca', 'danu', _despues, {'danu': 'vilca'}) == (_t3, []),
+               '… y después de unirlos también se ve: «Vilca, Vilca» son dos lugares de una persona')
+            ok(juntos_en_llaves('Makmah', 'makma', _ll18) == ([], [('549', 'Octavos')]),
+               '«MAKMA» y Makmah en octavos del #549, en batallas distintas: puede ser el repechaje, sólo se pregunta')
+            _rep = {'549': dict(_L549, rondas=[{'r': 'Octavos', 'b': [
+                [['Agus', 'Makmah'], 'Agus', ''], [['Vandu', 'Walker', 'Makmah', 'ONDADISKO'], 'Vandu, Walker', '']]}])}
+            ok(juntos_en_llaves('Makmah', 'makma', _rep, {'makma': 'makmah'}) == ([], []),
+               'si ya es la misma persona, la misma ronda no dice nada: el repechaje no se marca')
+            ok(juntos_en_llaves('Vilca', 'danu', {'1': {'rondas': [{'r': 'Final', 'b': [[['Vilca', 'DANU'], 'Vilca', '']]}]}})
+               == ([('1', 'Final', 'batalla')], []), 'enfrentados también son dos: nadie pelea contra sí mismo')
+            ok(juntos_en_llaves('Snake', 'snakenc', {'492': {'rondas': [{'r': 'Cuartos', 'b': [
+                [['NC, Snake, Snake NC', 'Teo, DO-C'], 'NC, Snake, Snake NC', '']]}]}}) == ([('492', 'Cuartos', 'lado')], []),
+               '«Snake NC» en el lado de Snake (#492, OKINAWA V.2, 19/10): la llamada lo unió por parecido; ahora se pregunta')
+            ok(juntos_en_llaves('Raizer', 'replicaraizer', {'632': {'rondas': [{'r': 'Cuartos', 'b': [
+                [['Dios', 'Raizer', "4'C 🇲🇽"], 'Dios', 'triple (3 bandas)'], [['Dios', 'REPLICA : RAIZER'], 'Dios', '']]}]}})
+               == ([], [('632', 'Cuartos')]),
+               'la réplica de una batalla (#632, RANKED 2, 13/11) es la misma ronda: se pregunta, aunque sea él')
+            ok(juntos_en_llaves('Paria', 'pariasinremedio', {'375': {'rondas': [
+                {'r': 'Octavos', 'b': [[['Paria, PRRR', 'X, Y'], 'Paria, PRRR', '']]},
+                {'r': 'Cuartos', 'b': [[['PARIA SIN REMEDIO, PRRR', 'Z, W'], 'PARIA SIN REMEDIO, PRRR', '']]}]}}) == ([], []),
+               'en rondas distintas no dice nada: «PARIA» crece a «PARIA SIN REMEDIO» de una ronda a otra (VOL 18 2VS2)')
+            # y `por_discord()` de punta a punta, con la cuenta de Vilca llamándose «danu» (el caché de apodos del 16/11)
+            _AK18.cargar = lambda: {}
+            _AKAS[:] = [{}]
+            _SOLAS_D['d'] = {'solas': [], 'deshechas': []}
+            _SOLAS[:] = []
+            _DATOS.update({'padron': [{'raw': 'Vilca', 'pais': 'Perú', 'discord_id': _VI},
+                                      {'raw': 'Makmah', 'pais': 'Venezuela', 'discord_id': _MK}],
+                           'apodos': {'danu': {_VI}, 'makma': {_MK}}, 'donde': {_VI: ['DDS'], _MK: ['URBF']}, 'en': {},
+                           'servidores_de': {}, 'inscritos': {}, 'podio': {}, 'identidad': {}, 'llamada': {},
+                           'inscritos_hist': {'filas': []}, 'anuncios': {'inscripciones': []}, 'gente_eventos': {}})
+            _DATOS.pop('lista_por_id', None)
+            _LLAVES_T1[:] = [_ll18]
+            ev18 = {'602': ('(sin titulo)', 'DDS', '10/10'), '549': ('IDS V.3', 'URBF', '30/10')}
+            q18 = armar([(140, {'Tipo': nd, 'Detalle': 'DANU', 'Origen': 'evento #602'}),
+                         (141, {'Tipo': nd, 'Detalle': 'MAKMA', 'Origen': 'evento #549'})], ev18)
+            ok(_cuenta_de(q18[0], ev18) == ([_VI], 'Discord') and por_discord(q18, {}, ev18, dry=True) == set(),
+               'la cuenta dice Vilca y la llave dice dos: no se une «DANU»; «MAKMA» tampoco, queda la pregunta')
+            ok('En Discord es la cuenta de «Vilca»' in q18[0]['pistas']
+               and '⚔️ En el #602 «DANU» y Vilca van en el mismo lado (Octavos, Cuartos y Semifinales): son dos '
+                   'personas' in q18[0]['pistas'],
+               'y la pregunta dice por qué, al lado de «En Discord es la cuenta de Vilca»')
+            ok('⚔️ En el #549 «MAKMA» y Makmah están en Octavos, en batallas distintas: si fue un repechaje'
+               in q18[1]['pistas'], 'el repechaje se pregunta, con la prueba a la vista')
+            _LLAVES_T1[:] = [{}]
+            ok(por_discord(q18, {}, ev18, dry=True) == {q18[0]['id'], q18[1]['id']}
+               and [x['escribio'] for x in _SOLAS] == [{'alias': ['DANU', 'Vilca']}, {'alias': ['MAKMA', 'Makmah']}],
+               'sin esas llaves se unen como antes: lo que frena es la llave')
+        finally:
+            _DATOS.clear()
+            _DATOS.update(_g18[0])
+            _SOLAS_D.clear()
+            _SOLAS_D.update(_g18[1])
+            _SOLAS[:] = _g18[2]
+            _LLAVES_T1[:] = _g18[3]
+            _AKAS[:] = _g18[4]
+            _AK18.cargar = _g18[5]
         # 🔑 09/11/2026 (Dlx: «Sí, los 20»): la única cuenta con ese nombre EN EL SERVIDOR DEL EVENTO, aunque en la Liga
         # haya otra; con dos ahí, o con un nombre de dos letras, no
         ev6 = {'568': ('LA COPA CH', 'CH', '05/11'), '461': ('FVS UNDER', 'FVS', '22/10')}
@@ -7768,6 +8030,7 @@ def _self_check():
     finally:
         _DATOS.clear()
         _DATOS.update(antes)
+        _LLAVES_T1[:] = _ll_antes
     # 👥 una cuenta, dos nombres (Velatz y Shisui, 06/10/2026, y la revisión de esa noche)
     _rd = lambda n: {'shishui': 'shisui', 'cyk': 'crackandkrank'}.get(norm(_sin_bandera(n)), norm(_sin_bandera(n)))  # noqa: E731
     _ls = [{'raw': 'Velatz', 'discord_id': '1'}, {'raw': 'Mr.Kude', 'discord_id': '2'},
