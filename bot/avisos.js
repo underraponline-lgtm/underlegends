@@ -3113,6 +3113,10 @@ export function nombreDe(texto) {
 /**
  * 🖼️ ¿Un anuncio que es sólo una imagen? Un adjunto de imagen y poco texto propio (sin menciones), la misma regla que
  * `anuncios.pide_ocr()` del ciclo (`OCR_TEXTO_MAX`). Dlx, 09/11/2026, a «el vigía no lee afiches»: *«arreglemos eso»*.
+ * 🔴 Y NO LO QUE SUBE LA LIGA (auditoría de los lectores, 19/11/2026): las capturas de la página que Dlx sube a las
+ * novedades de FFA —«LOS QUE MANDAN 95», «T1 63», «LAS LIGAS», la ficha de «FREESTYLE FOR ALL 57»— parecían afiches y
+ * entraban al calendario. Lo de su cuenta (`DUENO`) o del bot (`APP_ID`) no se lee como afiche, igual que
+ * `anuncios.de_la_liga()` del ciclo.
  */
 /**
  * ⚡ La tabla que escribe una consulta (`INSERT [OR …] INTO`, `REPLACE INTO`, `UPDATE`, `DELETE FROM`), o ''. Con esto el
@@ -3126,6 +3130,8 @@ export function tablaQueEscribe(q) {
 
 export const AFICHE_TEXTO_MAX = 160;
 export function esAfiche(m) {
+  const autor = String((m && m.author && m.author.id) || '');
+  if (autor === DUENO || autor === APP_ID) return false;
   const img = (m && Array.isArray(m.attachments) ? m.attachments : [])
     .some((a) => String((a && a.content_type) || '').startsWith('image/') && a.width);
   const txt = String((m && m.content) || '').replace(/<[@#][!&]?\d+>|@everyone|@here/g, ' ').trim();

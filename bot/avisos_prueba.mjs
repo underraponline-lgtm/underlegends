@@ -4868,6 +4868,12 @@ const ok = (cond, que, det) => {
     && !A.esAfiche({ content: 'x', attachments: [] }) && !A.esAfiche({ content: 'x'.repeat(200), attachments: img })
     && !A.esAfiche({ content: '', attachments: [{ content_type: 'video/mp4', width: 800 }] }) && A.AFICHE_TEXTO_MAX === 160,
   'un afiche es una imagen con poco texto (sin contar las menciones); un video o un texto largo, no');
+  // 🔴 LOS QUE MANDAN 95 (FFA, novedades, 15/10/2026, msg 1560102246736470056): la captura que subió Dlx no es un
+  // afiche, ni lo que sube el bot; la de un organizador, sí (auditoría de los lectores, 19/11/2026)
+  ok(!A.esAfiche({ content: '@everyone', attachments: img, author: { id: A.DUENO } })
+    && !A.esAfiche({ content: '', attachments: img, author: { id: A.APP_ID } })
+    && A.esAfiche({ content: '@everyone', attachments: img, author: { id: '1100000000000000001' } }),
+  'la imagen que sube la Liga (Dlx o su bot) no es un afiche; la de un organizador, sí');
 }
 
 {

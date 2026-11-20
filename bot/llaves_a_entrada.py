@@ -4024,7 +4024,12 @@ def formato_de(anuncio):
     a = anuncio or {}
     return ' · '.join(x for x in (str(a.get('modalidad') or '').strip(), str(a.get('nombre') or '').strip()) if x)
 #: 🔑 el título que no dice qué evento es: la llave lleva el nombre de su anuncio (ver el bucle de `main()`, 12/10/2026)
-TITULO_VACIO = re.compile(r'^\s*(?:el\s+|la\s+)?(?:bracket|brackets|llave|llaves|cuadro|fixture|torneo|compe|competencia|'
+#: ⚠️ «TORNEOS» también, y no sólo el singular (#620, LKR, 05/11/2026: el evento quedó «TORNEOS», que es el nombre del
+#: canal de voz en la captura que Caliz subió media hora después de la llave). ⚠️ Esto mira el título de la LLAVE: el
+#: nombre del #620 vino del anuncio y está guardado en `datos/nombres_llaves.json`, así que no cambia. Que un anuncio
+#: con un nombre así no nombre la llave espera la regla de las dos «(sin titulo)» del mismo día (punto 2 de la
+#: auditoría del 19/11): sin el anuncio, el #620 sería «(sin titulo)» como el #619 y los dos caerían en un evento
+TITULO_VACIO = re.compile(r'^\s*(?:el\s+|la\s+)?(?:bracket|brackets|llave|llaves|cuadro|fixture|torneos?|compe|competencia|'
                           r'nombre de la compe(?:tencia)?)(?:\s+(?:del?|de la)\s+(?:torneo|evento|compe|competencia))?\s*$',
                           re.I)
 
@@ -7867,6 +7872,12 @@ def _self_check():
     for que, ok in casos_b:
         mal += not ok
         print('   %s %s' % ('✅' if ok else '🔴', que))
+    # 🏷️ EL TÍTULO QUE NO DICE QUÉ EVENTO ES, también en plural (#620, LKR, 05/11/2026: «TORNEOS»); uno con nombre, no
+    ok = all(TITULO_VACIO.match(t) for t in ('BRACKET DEL TORNEO', 'TORNEOS', 'torneo', 'Llaves')) \
+        and not any(TITULO_VACIO.match(t) for t in ('TORNEOS DE LA ACADEMIA', 'TORNEO CLANDESTINO V.2', 'COPA X'))
+    mal += not ok
+    print('   %s un título como «TORNEOS» no dice qué evento es (#620); «TORNEO CLANDESTINO V.2» sí'
+          % ('✅' if ok else '🔴'))
     return mal
 
 
