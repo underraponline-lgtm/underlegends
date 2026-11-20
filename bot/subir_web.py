@@ -904,7 +904,7 @@ def armar():
         'records': _records(gente, regs, _comp),
         # 🔑 MOST WANTED: el tablero del período, los cazadores de la temporada
         # y qué se cazó en cada llave. Ver `_mw()` y `bot/most_wanted.py`.
-        'mw': _mw(gente),
+        'mw': _mw(gente, _vis),
         # 🔑 LOS MULTIPLICADORES DE LA SEMANA: el Inicio los muestra y cada
         # evento lleva el suyo. Ver `_mult()` y `bot/multiplicadores.py`.
         'mult': _mult(),
@@ -4474,8 +4474,11 @@ def _mw_suma(d=None):
     return _MWM.suma(_mw_leer() if d is None else d)
 
 
-def _mw(gente):
+def _mw(gente, vis=None):
     """Most Wanted para la página: el tablero, los cazadores y la caza en cada llave.
+
+    `vis`: `{número de llave: nombre que se muestra}` (`llaves_web.a_la_vista()`, punto 36). La caza guarda el nombre
+    del evento de ese día —el #530 dice «NOMBRE DE LA COMPETENCIA»—: se va por el número (`n`); «(sin titulo)», vacío.
 
     🔑 Dlx, 27/09/2026: el tablero va en el panel del Inicio —*«por eso puse
     el panel ahí»*—, la caza queda escrita en la llave del evento *«para
@@ -4504,7 +4507,9 @@ def _mw(gente):
                  v=b.get('valor') or 0, e=b.get('estado') or 'suelto', ev=b.get('ev') or 0)
         if b.get('caza'):
             c = b['caza']
-            x['c'] = {'ev': c.get('evento') or '', 'sv': c.get('sv') or '', 't': c.get('t') or '',
+            _v = (vis or {}).get(str(c.get('n')))
+            x['c'] = {'ev': ('' if _v == '(sin titulo)' else _v) if _v is not None else c.get('evento') or '',
+                      'sv': c.get('sv') or '', 't': c.get('t') or '',
                       'n': c.get('n'),
                       'por': [dict(persona(y['n']), cobra=y.get('cobra') or 0) for y in c.get('por') or []]}
         if b.get('paga'):
@@ -5047,6 +5052,31 @@ def _self_check():
        and _cal[1]['n'] == 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6' and _rg['470']['nombre'] == 'Inserte Nombre de la Compe'
        and (todas or {}).get('470', {}).get('nombre', 'FREESTYLE LEAGUE') == 'FREESTYLE LEAGUE',
        'la llave con la plantilla como nombre se muestra con el de su anuncio (#470 FREESTYLE LEAGUE), y su identidad queda')
+    # 🏷️ Y EN TODO LO DEMÁS QUE LO MUESTRA, con el payload de verdad (revisión del 20/11/2026): el historial de cada
+    # perfil (`_pf['e']`; con `_pf['e'][_n][0] = _v` → `pass` esto seguía verde) y lo que arma el muro —las
+    # publicaciones de cada perfil (`mu`) y las de Publicaciones—, que lee datos/llaves_t1.json por su lado: Xubaru
+    # «campeón de Inserte Nombre de la Compe» (#470), yinn de «DETALLES DEL EVENTO» (#531), Verc de «ORDEN DEL CHYPHER»
+    # (#596), PichulaMc (#530), el «tercero» de Sin Limites y la caza de MCNadie a Makmah en el #530
+    _pe = (perf or {}).get('e') or {}
+    _pl = re.compile(r'inserte\s+nombre|detalles del evento|orden del ch|nombre de la competencia', re.I)
+    try:
+        import muro as _MRs
+        import muro_solos as _MSs
+        _fu = _MRs._fuentes()
+        _pubs = (_MRs.campeones(_fu['llaves'], _fu['instantes'])
+                 + _MSs.de_llaves(_fu['llaves'], _fu['instantes'], None)[0] + _MRs.most_wanted(_fu['mw'], _fu['vis']))
+        _malos = [(x.get('tipo'), x.get('ev')) for x in _pubs if _pl.search(str(x.get('ev') or ''))]
+        _c470 = [x.get('ev') for x in _pubs if x.get('tipo') == 'campeon' and x.get('ll') == 470]
+    except Exception as e:                               # noqa: BLE001
+        _malos, _c470 = ['%s' % e], []
+    _cz = [b['c'] for per in [((p.get('mw') or {}).get('b') or []) + ((p.get('mw') or {}).get('ant') or [])]
+           for b in per if b.get('c')]
+    ok(('470' not in _pe or _pe['470'][0] == 'FREESTYLE LEAGUE')
+       and not [n for n, e in _pe.items() if e and _pl.search(str(e[0]))]
+       and not _malos and _c470 in ([], ['FREESTYLE LEAGUE'])
+       and not [c for c in _cz if _pl.search(str(c.get('ev') or ''))],
+       'la plantilla tampoco en el historial de los perfiles (#470 «%s»), en el muro (%d con plantilla%s) ni en las '
+       'cazas del Most Wanted' % ((_pe.get('470') or ['—'])[0], len(_malos), ': %s' % _malos[:3] if _malos else ''))
 
     def _ll(nombre, sv, iso):
         ms = int(__import__('datetime').datetime.fromisoformat(iso + '+00:00').timestamp() * 1000)
