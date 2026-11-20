@@ -3588,7 +3588,28 @@ def marcar_walkins(filas, textos=(), ids=None, quien=None, sv=None):
     `<@id>`, y `norm()` borra la mención: PROVENZA, que pasó una batalla de
     cuatro donde pasan dos, no quedaba en ninguna fila de octavos y en
     cuartos salía «Walk-in 1» —la mitad de sus puntos— por haber jugado.
+
+    👥 Y UN EQUIPO ESCRITO CON « Y » ES UN EQUIPO, si su llave escribe así
+    sus equipos (`equipos.con_y()`, `escuchar._con_su_y()`). DUO STYLE 2 VS 2
+    EDICION 4 (DDS, #602, 10/10/2026) juega octavos como «TOBALSILLO Y MARK»
+    y cuartos como «MARK Y TOBALSILLO»: para esto era UNA persona que
+    aparecía recién en cuartos —«markytobalsillo» no está en octavos, que
+    traen «tobalsilloymark», y se parecen 0,667—, así que salía «Walk-in 1»
+    y el motor les pagaba la mitad: Mark98 y TOBALSILLO 625 cada uno en vez
+    de 1.250. Leída como equipo, cae en la regla de arriba (SOLO
+    INDIVIDUALES), igual que escrita con « + ». La « y » se mira en el texto
+    de la llave y en las filas, cada uno por su lado: las filas pueden
+    traer ya nombres corregidos.
     """
+    # 👥 la « y » de esta llave: ver el docstring
+    textos = list(textos or ())
+    with E.llave_con_y([n for t in textos for _r, bats in E.rondas_de(t) for b in bats for n in b],
+                       [f.get(c) for f in filas for c in ('ladoA', 'ladoB')]):
+        return _marcar_walkins(filas, textos, ids, quien, sv)
+
+
+def _marcar_walkins(filas, textos, ids, quien, sv):
+    """El cuerpo de `marcar_walkins()`, con la « y » de su llave puesta (`escuchar.llave_con_y()`)."""
     def _k(n):
         return E.norm(E.HISTORIA.sub('', n or ''))
 
@@ -5918,6 +5939,27 @@ def _self_check():
             '① [ sosa 🇺🇾 ] vs [ okam🇨🇷 ]\n\n────────── RESULTADOS ──────────\n\nCAMPEÓN: [ giansito🇵🇪 ]\n'
             'SUBCAMPEÓN: [ Nxuz🇵🇪 ]\n🥉 [ sosa 🇺🇾 ]\n')
     fw529 = marcar_walkins(filas_de(dict(h, texto=w529))[0], [w529])
+    # 👥 DUO STYLE 2 VS 2 EDICION 4 (DDS, #602, 10/10/2026), entera: «MARK Y TOBALSILLO» en cuartos es el «TOBALSILLO Y
+    # MARK» de octavos escrito al revés (`escuchar._con_su_y()`). Leído como una persona salía «Walk-in 1» y el motor le
+    # pagaba la mitad a cada uno. Y un nombre con « y » en una llave de uno contra uno sigue siendo un nombre
+    fw602 = marcar_walkins(filas_de(dict(h, texto=E.LLAVE_602))[0], [E.LLAVE_602])
+    # … y en la segunda pasada, después de ✅ Decidir, con el nombre ya corregido en las filas y no en el texto
+    _f602 = filas_de(dict(h, texto=E.LLAVE_602))[0]
+    for f in _f602:
+        if f['ronda'] == 'cuartos':
+            for c in ('ladoA', 'ladoB', 'ganador'):
+                f[c] = (f.get(c) or '').replace('MARK Y TOBALSILLO', 'Mark98 Y TOBALSILLO')
+    fw602b = marcar_walkins(_f602, [E.LLAVE_602])
+    # … y con una fila de ✅ Decidir que escribe su equipo con coma, como `llaves_t1.json` («Dios, ICON»): con una coma a
+    # la vista `con_y()` dice que las filas no son de una llave con « y », y lo dice el texto
+    _f602 = filas_de(dict(h, texto=E.LLAVE_602))[0]
+    for f in _f602:
+        if f['ronda'] == 'octavos' and f['ganador'] == 'DIOS Y ICON':
+            f['ladoA'] = f['ganador'] = 'Dios, ICON'
+    fw602c = marcar_walkins(_f602, [E.LLAVE_602])
+    wy = ('# OCTAVOS\n⌞Ana⌝ 🆚 ⌞Beto⌝\n⌞Caro⌝ 🆚 ⌞Dani⌝\n⌞Eva⌝ 🆚 ⌞Fede⌝\n⌞Gus⌝ 🆚 ⌞Hugo⌝\n'
+          '# CUARTOS\n⌞Ana⌝ 🆚 ⌞Caro⌝\n⌞Eva⌝ 🆚 ⌞JUAN Y PEDRO⌝\n# FINAL\n⌞Ana⌝ 🆚 ⌞Eva⌝\nCAMPEÓN: Ana')
+    fwy = marcar_walkins(filas_de(dict(h, texto=wy))[0], [wy])
     # MARRUECOS EN VENTA V.1 recortada: octavos sólo con menciones, una
     # batalla de cuatro donde pasan dos (OKAM y PROVENZA)
     wm = ('# OCTAVOS\n[<@41>] 🆚 [<@42>] 🆚 [<@43>] 🆚 [<@44>]\n'
@@ -6356,6 +6398,16 @@ def _self_check():
          not any('Walk-in' in f['notas'] for f in fw529)
          and [f['ronda'] for f in fw529][:3] == ['filtros'] * 3
          and sum(1 for f in fw529 if f['ronda'] == 'cuartos') == 6),
+        ('DUO STYLE 2 VS 2 EDICION 4 (DDS, #602): «MARK Y TOBALSILLO» en cuartos es el equipo de octavos escrito al '
+         'revés, no un walk-in (Mark98 y TOBALSILLO cobran 1.250 y no 625), y ganó su octavo',
+         not any('Walk-in' in f['notas'] for f in fw602)
+         and any(f['ronda'] == 'octavos' and f['ganador'] == 'TOBALSILLO Y MARK' for f in fw602)),
+        ('… también con el nombre ya corregido en las filas («Mark98 Y TOBALSILLO», la segunda pasada de los walk-ins)',
+         any(f['ladoB'] == 'Mark98 Y TOBALSILLO' for f in fw602b) and not any('Walk-in' in f['notas'] for f in fw602b)),
+        ('… y con otra fila de octavos, de ✅ Decidir, escrita con coma («Dios, ICON»): la « y » la dice el texto',
+         any(f['ladoA'] == 'Dios, ICON' for f in fw602c) and not any('Walk-in' in f['notas'] for f in fw602c)),
+        ('… pero en una llave de uno contra uno «JUAN Y PEDRO» es un nombre: si aparece recién en cuartos, es walk-in',
+         [f['notas'] for f in fwy if 'Walk-in' in f['notas']] == ['Walk-in 1: JUAN Y PEDRO']),
         ('el que revive en la primera ronda ocupa dos lugares: la escala es del formato',
          repetidos_en_la_primera('# OCTAVOS\n⌞MAJI⌝ 🆚 ⌞MOTE⌝\n⌞TG⌝ 🆚 ⌞MAJI⌝\n'
                                  '# CUARTOS\n⌞MOTE⌝ 🆚 ⌞MAJI⌝\n') == 1

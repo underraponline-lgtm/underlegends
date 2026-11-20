@@ -573,6 +573,35 @@ console.log('\n9 · lo de la pasada del 18/11: participantes, el tercero y el ar
     LV.traducir('# FINAL\n[<@1>] 🆚 [<@2>]\n👑 <@2>').endsWith('CAMPEÓN: <@2>') &&
     fin('# FINAL\n[@Ana] 🆚 [@Cami]\n👑 @Cami') === '@Cami',
     js([LV.traducir('# FINAL\n[<@1>] 🆚 [<@2>]\n👑 <@2>').slice(-20), fin('# FINAL\n[@Ana] 🆚 [@Cami]\n👑 @Cami')]));
+  // 👥 la « y » de una llave que escribe así sus equipos, como `escuchar._con_su_y()` (auditoría de los lectores del
+  // 19/11/2026, punto 24)
+  const ganDe = (t, r, lado) => {
+    const Ly = LV.aLlave({ id: '1', texto: t });
+    const Ry = Ly && Ly.rondas.find((R) => R.r === r);
+    const by = Ry && Ry.b.find((x) => x[0].indexOf(lado) >= 0);
+    return by ? by[1] : null;
+  };
+  const c602 = casos.find((x) => /#602/.test(x.que));
+  const t602 = c602 ? c602.texto : '';
+  const mas602 = t602.replace(/ Y (?!4RTO)/g, ' + ');
+  ok('DUO STYLE 2 VS 2 EDICION 4 (DDS, #602): el octavo de «TOBALSILLO Y MARK» lo ganó el equipo, que en cuartos es «MARK Y TOBALSILLO»',
+    ganDe(t602, 'Octavos', 'TOBALSILLO Y MARK') === 'TOBALSILLO Y MARK', js(ganDe(t602, 'Octavos', 'TOBALSILLO Y MARK')));
+  // (con « + » la página muestra el equipo con comas: «TOBALSILLO, MARK»)
+  ok('… igual que escrita con « + », y el 3.º del podio («VILCA Y DANU», «VILCA + DANU») sigue siendo del equipo',
+    ganDe(mas602, 'Octavos', 'TOBALSILLO, MARK') === 'TOBALSILLO, MARK' &&
+    ganDe(t602, 'Tercer puesto', 'VILCA Y DANU') === 'VILCA Y DANU' && ganDe(mas602, 'Tercer puesto', 'VILCA, DANU') === 'VILCA, DANU',
+    js([ganDe(mas602, 'Octavos', 'TOBALSILLO, MARK'), ganDe(t602, 'Tercer puesto', 'VILCA Y DANU'), ganDe(mas602, 'Tercer puesto', 'VILCA, DANU')]));
+  ok('NO un equipo del podio que no es ninguno de los dos, ni uno a medias, ni dos personas juntas en 🥉 de un uno contra uno',
+    ganDe(t602.replace('3ER PUESTO: VILCA Y DANU', '3ER PUESTO: VILCA Y NOBU'), 'Tercer puesto', 'VILCA Y DANU') === '' &&
+    ganDe(t602.replace('3ER PUESTO: VILCA Y DANU', '3ER PUESTO: VILCA'), 'Tercer puesto', 'VILCA Y DANU') === '' &&
+    ganDe(mas602.replace('3ER PUESTO: VILCA + DANU', '3ER PUESTO: VILCA + NOBU'), 'Tercer puesto', 'VILCA, DANU') === '' &&
+    ganDe('# SEMIS\n[Ana] vs [Bea]\n[Cami] vs [Dora]\n# TERCER LUGAR\n[Bea] vs [Dora]\n# FINAL\n[Ana] vs [Cami]\n3ER PUESTO: Bea + Dora',
+      'Tercer puesto', 'Bea') === '');
+  // (la segunda, justo después de la #602: si la « y » se quedara puesta, «TOBALSILLO Y MARK» sería un equipo acá también)
+  ok('NO el nombre suelto con « y » de una llave de uno contra uno, y la « y » de la #602 no se queda puesta para la siguiente',
+    ganDe('# CUARTOS\n[Ana] vs [Bea]\n[Cami] vs [Juan y Pedro]\n# FINAL\n[Ana] vs [Pedro y Juan]\n', 'Cuartos', 'Cami') === '' &&
+    ganDe(t602, 'Octavos', 'TOBALSILLO Y MARK') === 'TOBALSILLO Y MARK' &&
+    ganDe('# CUARTOS\n[Ana] vs [Bea]\n[Cami] vs [TOBALSILLO Y MARK]\n# FINAL\n[Ana] vs [MARK Y TOBALSILLO]\n', 'Cuartos', 'Cami') === '');
   const fuenteLV = readFileSync(join(aqui, 'paginas', 'llave_vivo.js'), 'utf8');
   ok('llave_vivo.js sin lookbehind (Safari < 16.4 no lo entiende y tumba el archivo entero)', !/\(\?<[=!]/.test(fuenteLV),
     (fuenteLV.match(/.*\(\?<[=!].*/g) || []).join('\n'));

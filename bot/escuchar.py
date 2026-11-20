@@ -119,6 +119,7 @@ resulto ser **un organizador de un servidor**, asi que depender de el
 habria sido depender del banco de pruebas.
 """
 import collections
+import contextlib
 import datetime
 import difflib
 import io
@@ -2159,6 +2160,64 @@ def _parecido(x, candidatos, corte=0.72):
     return mapa[cerca[0]] if cerca else None
 
 
+#: 👥 LOS LADOS QUE SU LLAVE ESCRIBE CON « Y », de la llave que se está leyendo: las claves (`_clave_y()`) de los que
+#: `equipos.con_y()` marca. Lo pone `resolver()` —y lo devuelve como estaba al terminar— y `llave_con_y()`, para quien
+#: mira los lados de una llave afuera de `resolver()` (`llaves_a_entrada.marcar_walkins()`). Ver `_con_su_y()`.
+_CON_Y = [frozenset()]
+_EQ = [None]
+
+
+def _equipos():
+    """`sheet/equipos.py`, que es donde vive la regla de la « y » (`con_y()`): se importa, no se copia."""
+    if _EQ[0] is None:
+        hoja = os.path.join(BASE, 'sheet')
+        if hoja not in sys.path:
+            sys.path.append(hoja)
+        import equipos
+        _EQ[0] = equipos
+    return _EQ[0]
+
+
+def _clave_y(s):
+    return ' '.join(str(s or '').split()).casefold()
+
+
+def _lados_con_y(lados):
+    """Las claves de los lados de UNA llave que `equipos.con_y()` lee como equipos con « y »; `frozenset()` si no es una
+    llave así. Con la historia `A(B)` y sin ella: `resolver()` pregunta de las dos formas."""
+    ys = _equipos().con_y([x for x in lados or () if isinstance(x, str)])
+    return frozenset(k for x in ys for k in (_clave_y(x), _clave_y(HISTORIA.sub('', x))))
+
+
+def _con_su_y(s):
+    """`s` con « + » donde dice « y », si es uno de los lados que su llave escribe así (`_CON_Y`); si no, `s` tal cual.
+
+    👥 DUO STYLE 2 VS 2 EDICION 4 (DDS, #602, 10/10/2026) escribe sus equipos «[TOBALSILLO Y MARK]», y en cuartos el
+    mismo equipo al revés, «[MARK Y TOBALSILLO]». `_equipo()` no parte por « y » —a propósito, ver ahí—, así que para el
+    lector eran dos «personas» distintas: el octavo quedó sin ganador y `llaves_a_entrada.marcar_walkins()` le puso
+    «Walk-in 1» al equipo en cuartos. Mark98 y TOBALSILLO cobraron 625 cada uno en vez de 1.250. El motor ya los partía
+    (`equipos.con_y()`, Dlx 12/11/2026: «Sí, arréglalo»): el lector no.
+    ⚠️ SÓLO LOS LADOS QUE `con_y()` MARCA EN ESA LLAVE (cuatro o más, el 75 % con « y », ningún otro separador): un
+    nombre suelto con « y » sigue siendo un nombre. Lo usan `_equipo()` y `_miembros()`, las dos que dicen qué es un
+    lado-equipo: para ellas, adentro de esa llave el lado vale lo mismo que escrito con « + ». Ni el texto del lado ni
+    lo que se muestra cambian: «SOL Y SADIK» sigue diciendo «SOL Y SADIK», y lo parte el motor."""
+    if _CON_Y[0] and _clave_y(s) in _CON_Y[0]:
+        return _equipos()._Y.sub(' + ', str(s))
+    return s
+
+
+@contextlib.contextmanager
+def llave_con_y(*grupos):
+    """Mientras dura, `_equipo()` y `_miembros()` parten por « y » los lados que `equipos.con_y()` marca en cada grupo
+    de `grupos` (cada uno, los lados de UNA llave). Al salir vuelve lo de antes: una llave no le presta su « y » a otra."""
+    antes = _CON_Y[0]
+    _CON_Y[0] = frozenset().union(*(_lados_con_y(g) for g in grupos))
+    try:
+        yield
+    finally:
+        _CON_Y[0] = antes
+
+
 def _equipo(s):
     """Un equipo como CONJUNTO de sus integrantes. `frozenset()` si es uno.
 
@@ -2173,7 +2232,12 @@ def _equipo(s):
     nombre que no es un equipo. Y la comparacion es por conjuntos
     **iguales**, no parecidos: aflojar acá es volver al ganador
     inventado por otro camino.
+
+    👥 SALVO LA « Y » DE UNA LLAVE QUE ESCRIBE ASÍ SUS EQUIPOS: ver
+    `_con_su_y()` (DDS, #602). La regla de arriba sigue para el nombre
+    suelto: se parte la llave, no la palabra.
     """
+    s = _con_su_y(s)
     partes = [norm(p) for p in re.split(r'[+&]', s or '')]
     partes = [p for p in partes if p]
     return frozenset(partes) if len(partes) > 1 else frozenset()
@@ -2224,8 +2288,9 @@ def _miembros(lado):
 
     `[]` si el lado es una sola persona. La historia `A(B+C)` se saca
     antes de partir, por lo mismo que en la progresión de `resolver()`.
+    👥 Y la « y » de una llave que escribe así sus equipos: `_con_su_y()`.
     """
-    ms = [x.strip() for x in re.split(r'[+&]', HISTORIA.sub('', lado or '')) if norm(x)]
+    ms = [x.strip() for x in re.split(r'[+&]', _con_su_y(HISTORIA.sub('', lado or ''))) if norm(x)]
     return ms if len(ms) > 1 else []
 
 
@@ -2588,9 +2653,19 @@ def resolver(texto, conocidos=None, ids=None, quien=None, separar=None):
     👥 `separar` —opcional— son los nombres normalizados que en ESTA llave son dos personas que sólo distingue la
     bandera (`llaves_a_entrada.homonimos_de_ronda()`, 19/11/2026). Esos no se canonizan —la inscripción cambiaba la
     bandera escrita, y con ella quién es cada uno— y pasan de ronda sólo con SU bandera. Ver `_sigue_con_su_bandera()`.
+    👥 Y CON LA « Y » DE SU LLAVE: si la llave escribe sus equipos «SOL Y
+    SADIK» (`equipos.con_y()`), sus lados son equipos para `_equipo()` y
+    `_miembros()`, igual que con « + ». Ver `_con_su_y()` (DDS, #602).
     """
     texto = plano(texto)
     rs = rondas_de(texto)
+    # ⚠️ ANTES DE CANONIZAR: la canonización también pregunta quién es un equipo (`canonizador()`)
+    with llave_con_y([n for _r, bats in rs for b in bats for n in b]):
+        return _resolver(texto, rs, conocidos, ids, quien)
+
+
+def _resolver(texto, rs, conocidos, ids, quien):
+    """El cuerpo de `resolver()`, con la « y » de su llave puesta (`llave_con_y()`)."""
     # 🔑 LO QUE LA LLAVE DICE DE QUIÉN ES QUIÉN, para ✅ Decidir: la mención que
     # pasó con un nombre, y el nombre que creció de una ronda a otra. Ver
     # `Resueltas` y `llaves_a_entrada.identidad_de_grupo()`.
@@ -3484,8 +3559,19 @@ def _tercero_del_podio(texto, out, ids=None):
     sig = ((texto or '')[m.end():].split('\n') + ['', ''])[1]
     if _continuacion_podio(sig) and not (norm(linea) and _solo_menciones(sig)):
         return out
-    partes = [x for x in re.split(r'\s[-\u2013\u2014/]\s|,|\s+y\s+|\+|&', linea)
-              if norm(x)]
+    semis = [(b, g) for r, b, g, _z in out if r == 'SEMIFINALES']
+    perd = [n for b, g in semis if g is not None for n in b if n != g]
+    # 👥 UN EQUIPO ES UNO: el 3.º que es, ENTERO, uno de los dos equipos que perdieron las semis. DUO STYLE 2 VS 2
+    # EDICION 4 (DDS, #602, 10/10/2026) escribe `3ER PUESTO: VILCA Y DANU` y la batalla `🥉 [VILCA Y DANU] VS [CHASE Y
+    # MCO]`. Mientras la « y » no partía, «VILCA Y DANU» era «un nombre» y esto lo leía; leída como la llave de equipos
+    # que es (`_con_su_y()`), el `any(_equipo(…))` de abajo la dejaba sin 3.º. ⚠️ Con los MISMOS integrantes y sin
+    # parecidos —el criterio de `_lados_del_tercero()` para equipos—: dos personas juntas en 🥉 en una llave de uno
+    # contra uno no son el equipo de nadie, y siguen siendo el promedio
+    _eq = _equipo(linea) if len(semis) == 2 and len(perd) == 2 else frozenset()
+    _te = [n for n in perd if _eq and _equipo(n) == _eq]
+    _te = _te if len(_te) == 1 else []
+    partes = _te or [x for x in re.split(r'\s[-\u2013\u2014/]\s|,|\s+y\s+|\+|&', linea)
+                     if norm(x)]
     # 🔑 LA MENCION TAMBIEN NOMBRA A UNO, con el padrón: es la misma regla
     # que el campeón (ver `resolver()`). Snake Rap publica el podio SOLO
     # con menciones —`<:3erPuesto:…> <@…>`—, así que sin esto su tercero
@@ -3495,11 +3581,11 @@ def _tercero_del_podio(texto, out, ids=None):
         partes = [None]
     if len(partes) != 1:
         return out
-    semis = [(b, g) for r, b, g, _z in out if r == 'SEMIFINALES']
-    perd = [n for b, g in semis if g is not None for n in b if n != g]
-    if len(semis) != 2 or len(perd) != 2 or any(_equipo(n) for n in perd):
+    if len(semis) != 2 or len(perd) != 2 or (any(_equipo(n) for n in perd) and not _te):
         return out
-    if partes[0] is None:
+    if _te:
+        t = _te[0]
+    elif partes[0] is None:
         # ⚠️ UN ID REPETIDO EN EL PADRON: decide cuál de los dos peleó
         t = next((x for x in (_parecido(c, perd) for c in
                               (ids or {}).get(str(menciones[0])) or [])
@@ -5999,6 +6085,7 @@ def _self_check():
     mal += _check_lado_corto()
     mal += _check_mencion_siguiente()
     mal += _check_corona()
+    mal += _check_con_y()
     print('\n  la Parte 2 de la guía: cupo vacío, letras de fantasía')
     casos = [
         ('`X 🆚 [SUPLENTE]` no es una batalla',
@@ -6444,6 +6531,68 @@ def _check_corona():
         ('NO el adorno: «👑 ••• FINAL ••• 👑», «👑 MVP | Ana» y una corona arriba de la final',
          fin(final.replace('# FINAL', '👑 ••• FINAL ••• 👑') + '👑 MVP | **Ana 🇦🇷**') == sin
          and fin('👑 Ana 🇦🇷\n' + final) == sin),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+    return mal
+
+
+#: 👥 DUO STYLE 2 VS 2 EDICION 4 (DDS, #602, 10/10/2026), entera, como la escribió el organizador: el 2 contra 2 con
+#: « y », «[TOBALSILLO Y MARK]» en octavos y «[MARK Y TOBALSILLO]» en cuartos. Lo usa también `llaves_a_entrada.py`
+LLAVE_602 = (
+    '# ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n\n# ‼️ DUO STYLE 2 VS 2 EDICION 4 🔥🎶\n\n# ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n\n'
+    '# 🧨 •••OCTAVOS••• 🧨\n\n[ABRAHAM Y CHOP] VS [CRIZJ Y PIPA]\n[TOBALSILLO Y MARK] VS [DOMINICK Y SAMGAMING]\n'
+    '[VILCA Y DANU] VS [NOBU Y NIT NATION]\n[RAIBLES Y V1UDON] VS [CRIZJ(REMPLAZO) Y NEXUS]\n'
+    '[CHASE Y MCO] VS [MANU Y ALEJOZZ]\n[DIOS Y ICON] VS [WALKOVER]\n[SOL Y SADIK] VS [WALKOVER]\n'
+    '[KUN Y CARLOS] VS [WALKOVER]\n\n─────────────────────────────\n\n# 🪓 ••• CUARTOS ••• ⛏️\n\n'
+    '[ABRAHAM Y CHOP] VS [MARK Y TOBALSILLO]\n[VILCA Y DANU] VS [CRIZJ Y NEXUS]\n[CHASE Y MCO ] VS [DIOS Y ICON]\n'
+    '[SOL Y SADIK] VS [KUN Y CARLOS]\n\n─────────────────────────────\n\n# 🔱 ••• SEMIFINALES ••• 🔱\n\n'
+    '[ABRAHAM Y CHOP] VS [VILCA Y DANU]\n[CHASE Y MCO] VS [SOL Y SADIK]\n\n─────────────────────────────\n\n'
+    '# ••• 3ERO Y 4RTO •••\n\n🥉 [VILCA Y DANU] VS [CHASE Y MCO]\n\n─────────────────────────────\n\n'
+    '# 👑 ••• FINAL ••• 👑\n\n[ABRAHAM Y CHOP] VS [SOL Y SADIK]\n\n─────────────────────────────\n\n'
+    'CAMPEÓN: ••• PODIO ••• 🏆\n\n🥇 | SOL Y SADIK\nSUBCAMPEÓN: ABRAHAM Y CHOP\n3ER PUESTO: VILCA Y DANU\n'
+    '👑 MVP | CHASE Y MCO')
+
+
+def _check_con_y():
+    """👥 La « y » de una llave que escribe así sus equipos (auditoría de los lectores del 19/11/2026, punto 24): la #602
+    entera (`LLAVE_602`), la misma con « + », y lo que NO se parte. El walk-in que esto le sacaba a Mark98 y a
+    TOBALSILLO se prueba en `llaves_a_entrada.py --auto`. Ver `_con_su_y()`."""
+    mal = 0
+    print('\n  la « y » de una llave de equipos: «[TOBALSILLO Y MARK]» y «[MARK Y TOBALSILLO]»')
+
+    def gan(t, ronda, lado):
+        return next((g for r, b, g, _z in resolver(traducir(plano(t))) if r == ronda and lado in b), '(no está)')
+    # la misma llave escrita con « + » («3ERO Y 4RTO» es el encabezado, no un equipo)
+    mas = re.sub(r' Y (?!4RTO)', ' + ', LLAVE_602)
+    casos = [
+        ('#602: el octavo de «TOBALSILLO Y MARK» lo ganó el equipo, que en cuartos es «MARK Y TOBALSILLO»',
+         gan(LLAVE_602, 'OCTAVOS', 'TOBALSILLO Y MARK') == 'TOBALSILLO Y MARK'),
+        ('… igual que escrita con « + »: «TOBALSILLO + MARK» pasa a cuartos como «MARK + TOBALSILLO»',
+         gan(mas, 'OCTAVOS', 'TOBALSILLO + MARK') == 'TOBALSILLO + MARK'),
+        ('… y el 3.º sigue siendo el del podio, «3ER PUESTO: VILCA Y DANU», ahora que es un equipo (Vilca y Danu 3.º, '
+         'Chase y MCO 4.º)', gan(LLAVE_602, 'TERCER LUGAR', 'VILCA Y DANU') == 'VILCA Y DANU'),
+        ('… también con « + »: un equipo del podio es uno, si es ENTERO uno de los que perdieron las semis',
+         gan(mas, 'TERCER LUGAR', 'VILCA + DANU') == 'VILCA + DANU'),
+        ('… y sus integrantes también: «CAMPEÓN: TEAM SADIK» es el equipo «SOL Y SADIK» (`equipo_de_uno()`)',
+         gan(LLAVE_602.replace('CAMPEÓN: ••• PODIO ••• 🏆\n\n🥇 | SOL Y SADIK', 'CAMPEÓN: TEAM SADIK'), 'FINAL',
+             'SOL Y SADIK') == 'SOL Y SADIK'),
+        ('… y la « y » no se queda puesta: afuera de `resolver()`, «MARK Y TOBALSILLO» vuelve a ser un nombre',
+         _equipo('MARK Y TOBALSILLO') == frozenset() and not _CON_Y[0]),
+        ('NO el nombre suelto con « y » de una llave de uno contra uno: «Juan y Pedro» no es «Pedro y Juan»',
+         gan('# CUARTOS\n[Ana] vs [Bea]\n[Cami] vs [Juan y Pedro]\n# FINAL\n[Ana] vs [Pedro y Juan]\n',
+             'CUARTOS', 'Cami') is None),
+        ('NO un equipo del podio que no es ninguno de los que perdieron las semis, ni uno a medias: no hay 3.º',
+         gan(LLAVE_602.replace('3ER PUESTO: VILCA Y DANU', '3ER PUESTO: VILCA Y NOBU'), 'TERCER LUGAR', 'VILCA Y DANU')
+         is None
+         and gan(LLAVE_602.replace('3ER PUESTO: VILCA Y DANU', '3ER PUESTO: VILCA'), 'TERCER LUGAR', 'VILCA Y DANU')
+         is None
+         and gan(mas.replace('3ER PUESTO: VILCA + DANU', '3ER PUESTO: VILCA + NOBU'), 'TERCER LUGAR', 'VILCA + DANU')
+         is None),
+        ('NO dos personas juntas en 🥉 en una llave de uno contra uno: «3ER PUESTO: Bea + Dora» sigue siendo el promedio',
+         gan('# SEMIS\n[Ana] vs [Bea]\n[Cami] vs [Dora]\n# FINAL\n[Ana] vs [Cami]\nCAMPEÓN: Ana\n3ER PUESTO: Bea + Dora',
+             'TERCER LUGAR', 'Bea') == '(no está)'),
     ]
     for que, ok in casos:
         mal += not ok

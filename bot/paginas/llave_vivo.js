@@ -892,9 +892,41 @@
     });
   }
 
+  /* 👥 LA « Y » DE UNA LLAVE QUE ESCRIBE ASÍ SUS EQUIPOS: `equipos.con_y()` (sheet/equipos.py) y `escuchar._con_su_y()`.
+     DUO STYLE 2 VS 2 EDICION 4 (DDS, #602, 10/10/2026) juega octavos como «[TOBALSILLO Y MARK]» y cuartos como «[MARK Y
+     TOBALSILLO]»: sin partir la « y » eran dos «personas» distintas y el octavo no tenía ganador (en Python, además, el
+     equipo salía «Walk-in 1» y cobraba la mitad). ⚠️ Sólo los lados que `conY()` marca en ESA llave —cuatro o más, el
+     75 % con « y », ningún otro separador—: un nombre suelto con « y » sigue entero. `resolver()` la pone al empezar y la
+     saca al terminar (`CON_Y`); `equipo()` y los integrantes de un lado-equipo la ven como un « + ». Lo que se muestra
+     no cambia: «SOL Y SADIK» sigue diciendo «SOL Y SADIK» */
+  var DIBUJO = /[⌞⌟⌜⌝└┘┌┐│─├┤┬┴┼╭╮╯╰║═╔╗╚╝▏▕]/g;
+  var NADIE = /^\s*(?:walk\s*-?\s*over|w\s*\.?\s*o\s*\.?|bye|pase\s+libre|libre)\s*$/i;
+  var Y_EQ = /\s+[yY]\s+/;
+  var CON_Y = Object.create(null);
+  // `equipos.limpiar()`: sin el dibujo de la llave, el emoji propio ni la arroba de adelante
+  function limpiarLado(s) {
+    return String(s == null ? '' : s).replace(DIBUJO, '').replace(/<a?:\w+:\d+>/g, ' ').trim()
+      .replace(/^@(?=[\p{L}\p{N}])/u, '').trim();
+  }
+  function claveY(s) { return String(s == null ? '' : s).split(/\s+/).filter(Boolean).join(' ').toLowerCase(); }
+  function conY(lados) {
+    var ls = Object.create(null);
+    lados.forEach(function (x) {
+      x = String(x == null ? '' : x).trim();
+      if (limpiarLado(x) && !NADIE.test(limpiarLado(x))) ls[x] = 1;
+    });
+    var ks = Object.keys(ls), out = Object.create(null);
+    if (ks.length < 4 || ks.some(function (x) { return x.indexOf('+') >= 0 || x.indexOf(',') >= 0; })) return out;
+    var con = ks.filter(function (x) { return Y_EQ.test(limpiarLado(x)); });
+    if (con.length < 0.75 * ks.length) return out;
+    con.forEach(function (x) { out[claveY(x)] = 1; out[claveY(x.replace(HISTORIA, ''))] = 1; });
+    return out;
+  }
+  function conSuY(s) { return CON_Y[claveY(s)] ? String(s).replace(/\s+[yY]\s+/g, ' + ') : s; }
+
   /* ── de acá para abajo no hay copia de Python: es lo que la página dibuja ── */
   function equipo(s) {
-    var p = String(s || '').split(/[+&]/).map(norm).filter(Boolean);
+    var p = String(conSuY(s) || '').split(/[+&]/).map(norm).filter(Boolean);
     return p.length > 1 ? p : [];
   }
   function mismos(a, b) {
@@ -963,7 +995,7 @@
     l = String(l || '');
     return (/<@!?\d+>/.test(l) || l.indexOf('@') >= 0) && !norm(l.replace(/<@!?\d+>/g, '').replace(/@[\w.]+/g, ''));
   }
-  function terceroDelPodio(texto) {
+  function terceroDelPodio(texto, deEquipo) {
     // la primera que nombra a alguien y no es una batalla: el encabezado `TERCER LUGAR` de su cruce también matchea
     // 🥉 y tampoco el formato ni el título con adorno: `tercerosDelPodio()`
     var m = tercerosDelPodio(texto)[0];
@@ -972,6 +1004,9 @@
     // 🥉 las menciones de abajo de un 3.º con nombre son sus etiquetas, no otro 3.º (FDS, #591, 08/11/2026)
     var sig = String(texto).slice(m.index + m[0].length).split('\n').concat(['', ''])[1];
     if (continuacionPodio(sig) && !(norm(linea) && soloMenciones(sig))) return '';
+    // 👥 `deEquipo`: la línea entera si es un equipo («VILCA Y DANU» en una llave de « y », «A + B»); de cuál de los dos
+    // lados es lo dice `resolver()`, sólo con los mismos integrantes (DDS, #602)
+    if (deEquipo) return equipo(linea).length ? linea.trim() : '';
     var partes = linea.split(/\s[-–—/]\s|,|\s+y\s+|\+|&/).filter(function (x) { return norm(x); });
     return partes.length === 1 ? partes[0] : '';
   }
@@ -1134,9 +1169,16 @@
   }
 
   function resolver(rs, texto, quien, sv) {
+    // 👥 con la « y » de SU llave (`conY()`), y la de antes al salir: una llave no le presta su « y » a otra
+    var lados = [], antes = CON_Y;
+    rs.forEach(function (R) { R[1].forEach(function (b) { b.forEach(function (x) { lados.push(x); }); }); });
+    CON_Y = conY(lados);
+    try { return resolverLlave(rs, texto, quien, sv); } finally { CON_Y = antes; }
+  }
+  function resolverLlave(rs, texto, quien, sv) {
     if (rs.some(function (R) { return R[0] === DOBLE_P; })) return resolverDoble(rs, texto);
     var arbol = rs.filter(function (R) { return R[0] !== 'TERCER LUGAR'; });
-    var camp = lineaCampeon(texto), camp2 = renglonDeAbajo(texto), ter = null;
+    var camp = lineaCampeon(texto), camp2 = renglonDeAbajo(texto), ter = null, terEq = '';
     var sep = homonimosDeRonda(rs, texto, sv);
     return rs.map(function (R) {
       var k = arbol.indexOf(R), sig = k >= 0 && k + 1 < arbol.length ? arbol[k + 1] : null;
@@ -1173,10 +1215,14 @@
           if (npasan === 1) return [bp, ren[gp[0]], ''];
           if (npasan > 1) return [bp, '', 'pasan ' + npasan];
         }
-        // 🥉 el tercero, si el podio nombra a uno de los dos (18/11/2026, ver `terceroDelPodio()`); nunca entre equipos
+        // 🥉 el tercero, si el podio nombra a uno de los dos (18/11/2026, ver `terceroDelPodio()`)
+        // 👥 y entre equipos, sólo el que es ENTERO uno de los dos, con los mismos integrantes: `3ER PUESTO: VILCA Y DANU`
+        // (DDS, #602), como `escuchar._tercero_del_podio()`. Sin parecidos ni pedazos: si no, nada
         if (R[0] === 'TERCER LUGAR') {
-          if (ter === null) ter = terceroDelPodio(texto);
-          var g3 = ter && !b.some(function (s) { return equipo(s).length; }) ? campeonDe(ter, b) : [];
+          if (ter === null) { ter = terceroDelPodio(texto); terEq = terceroDelPodio(texto, true); }
+          var g3 = [];
+          if (!b.some(function (s) { return equipo(s).length; })) g3 = ter ? campeonDe(ter, b) : [];
+          else if (terEq) g3 = b.filter(function (s) { return equipo(s).length && mismos(equipo(s), equipo(terEq)); });
           return [b, g3.length === 1 ? g3[0] : '', ''];
         }
         if (!sig) {
@@ -1192,7 +1238,7 @@
             var qt = mt ? norm(mt[1].replace(HISTORIA, '')) : '';
             if (qt) {
               var lt = b.filter(function (s) {
-                var ms = String(s).replace(HISTORIA, '').split(/[+&]/).filter(function (m) { return norm(m); });
+                var ms = conSuY(String(s).replace(HISTORIA, '')).split(/[+&]/).filter(function (m) { return norm(m); });
                 return ms.length > 1 && ms.some(function (m) { return norm(m) === qt; });
               });
               if (lt.length === 1) g = lt;
@@ -1236,7 +1282,7 @@
           if (fus.length === 1) {
             var ef = equipo(fus[0]), resto = [];
             b.forEach(function (s) {
-              String(s).split(/[+&]/).forEach(function (m) {
+              String(conSuY(s)).split(/[+&]/).forEach(function (m) {
                 m = m.trim();
                 if (norm(m) && ef.indexOf(norm(m)) < 0) resto.push(m);
               });
