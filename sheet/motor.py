@@ -1779,6 +1779,61 @@ def _self_check():
        _nd.get('Mco') == con_eq.get('Mco') and _nd.get('Mak') == con_eq.get('Mak')
        and _nd.get('Math', {}).get('puntos') == _nd.get('Mini', {}).get('puntos') == con_eq.get('Mini', {}).get('puntos'),
        '%s' % _nd)
+    # 🏆 y el equipo que pasa SEGUNDO, el de «también pasa:» (20/11/2026). QCYO RAPEEN (#563, FFA, 02/11): el triple de
+    #    octavos lo pasan Vandu —el ganador de la fila— y «Six + Pichula», que va en la nota; Six sigue y sale campeón,
+    #    Pichula no sigue y no tenía fila. Del otro grupo pasan 3 y el trío de la nota llega a la semi: no cobra dos veces
+    _tp = 'triple (5 bandas, pasan 2); también pasa: Six + Pichula'
+    _t3 = 'triple (4 bandas, pasan 3); también pasa: Uno + Tnor + Tam / Fami'
+    _l563 = [{'ronda': 'octavos', 'ladoA': 'Vandu', 'ladoB': 'Mats', 'ganador': 'Vandu', 'notas': _tp},
+             {'ronda': 'octavos', 'ladoA': 'Vandu', 'ladoB': 'Lvel', 'ganador': 'Vandu', 'notas': _tp},
+             {'ronda': 'octavos', 'ladoA': 'Ceros', 'ladoB': 'Ikon', 'ganador': 'Ceros', 'notas': _t3},
+             {'ronda': 'cuartos', 'ladoA': 'Six', 'ladoB': 'Lrs + Caliz', 'ganador': 'Six'},
+             {'ronda': 'cuartos', 'ladoA': 'Prai', 'ladoB': 'Fami + Ceros', 'ganador': 'Prai'},
+             {'ronda': 'semifinales', 'ladoA': 'Six', 'ladoB': 'Uno + Tnor + Tam', 'ganador': 'Six'},
+             {'ronda': 'semifinales', 'ladoA': 'Prai', 'ladoB': 'Vandu', 'ganador': 'Prai'},
+             {'ronda': 'final', 'ladoA': 'Six', 'ladoB': 'Prai', 'ganador': 'Six'}]
+    _p563, _ = _pp(_l563)
+    ok('#563: el equipo de «también pasa:» que no sigue cobra su parte de la ronda; el que siguió, lo suyo y nada más',
+       _p563.get('Pichula', {}).get('puntos') == t16['16+']['octavos'] // 2
+       and _p563.get('Pichula', {}).get('posicion') == ETIQUETA['octavos']
+       and 'Ganó en equipo y no siguió' in _p563.get('Pichula', {}).get('notas', '')
+       and _p563.get('Six', {}).get('puntos') == t16['16+']['campeon']
+       and _p563.get('Tnor', {}).get('posicion') == ETIQUETA['semifinal']
+       and 'no siguió' not in _p563.get('Tnor', {}).get('notas', '')
+       and _p563.get('Tnor', {}).get('puntos') == _p563.get('Uno', {}).get('puntos'), '%s' % _p563.get('Pichula'))
+    # QCYO RAPEEN 12 (#593, FFA, 08/11): de la clasificatoria —paga como dieciseisavos— pasan cuatro; «okam + GHV» va en
+    # la nota con dos de a uno. okam sigue y GHV no. Y el que pasa SOLO y no sigue no cobra: es el 1 contra 1 de Geoka
+    _tc = 'triple (6 bandas, pasan 4); también pasa: Okam + GHV / Mini / Solo'
+    _l593 = [{'ronda': 'clasificatorias', 'ladoA': 'Oasis', 'ladoB': 'Romeo', 'ganador': 'Oasis', 'notas': _tc},
+             {'ronda': 'clasificatorias', 'ladoA': 'Oasis', 'ladoB': 'Monet', 'ganador': 'Oasis', 'notas': _tc},
+             {'ronda': 'octavos', 'ladoA': 'Mco', 'ladoB': 'Okam', 'ganador': 'Mco'},
+             {'ronda': 'octavos', 'ladoA': 'Lvel', 'ladoB': 'Mini', 'ganador': 'Lvel'},
+             {'ronda': 'final', 'ladoA': 'Oasis', 'ladoB': 'Mco', 'ganador': 'Oasis'}]
+    _p593, _ = _pp(_l593)
+    ok('#593: GHV, que pasó la clasificatoria con okam y no siguió, cobra la mitad de 625; el que pasa solo, nada',
+       _p593.get('GHV', {}).get('puntos') == t16['16+']['r32'] // 2
+       and _p593.get('GHV', {}).get('posicion') == ETIQUETA['r32']
+       and _p593.get('Okam', {}).get('posicion') == ETIQUETA['octavos'] and 'Solo' not in _p593,
+       '%s · %s' % (_p593.get('GHV'), _p593.get('Solo')))
+    # ⚠️ y al que pasa solo no se le pregunta al resolvedor: si no está en la Lista, no va a `Pendientes` por esto
+    _con593 = {'Oasis', 'Romeo', 'Monet', 'Mco', 'Okam', 'Lvel', 'Mini', 'GHV'}
+
+    def _rf(x):
+        x = str(x or '').strip()
+        if x and x not in _con593:
+            _rf.fallo.add(x)
+        return x
+    _rf.fallo = set()
+    _e593f = procesar([dict(b) for b in _l593], num=593, fecha='08/11', servidor='FFA', participantes=29, tab=t16,
+                      mods=mods, resolver=_rf)
+    ok('… y el que pasa solo en la nota no queda en `Pendientes` como un nombre desconocido',
+       'Solo' not in _e593f['sin_resolver'] and not _e593f['sin_resolver'], '%s' % _e593f['sin_resolver'])
+    # y con los mismos filtros que el ganador: el pokemon de ese equipo no cobra ni divide
+    _p593k, _ = _pp([dict(b, notas=b['notas'].replace('Okam + GHV', 'Okam + GHV + Poke') + '; Pokemon: Poke')
+                     if b.get('notas') else b for b in _l593])
+    ok('… y el pokemon del equipo de la nota no cobra ni divide',
+       'Poke' not in _p593k and _p593k.get('GHV', {}).get('puntos') == t16['16+']['r32'] // 2,
+       '%s · %s' % (_p593k.get('GHV'), _p593k.get('Poke')))
     # 👥 la llave que escribe sus equipos con « y » (la DDS del 10/10, #444) y 🚫 «WALKOVER», que no es nadie
     _cy, _ecy = _pp([{'ronda': 'cuartos', 'ladoA': 'Sol Y Sad', 'ladoB': 'WALKOVER', 'ganador': 'Sol Y Sad',
                       'notas': 'Revivido: WALKOVER'},
