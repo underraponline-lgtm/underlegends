@@ -5056,6 +5056,92 @@
      ]
     ]
    ]
+  },
+  {
+   "que": "CH · COMPE CHOP NUEVO CEO (#656, 13/11/2026): los lados como `<@id>` —la misma mención en la ronda siguiente es la misma persona— y «The Og» y «makma» en las rondas de en medio",
+   "texto": "✅ 💀💎¡COMPE CHOP NUEVO CEO! 🇭🇳😘\n \n[OCTAVOS DE FINAL]\n \n[ <@1>  ]💎🆚  [ <@2> ]\n[ MC NADIE ] 🆚  [ Rizaz]\n[ <@3>  ] 🆚  [ <@4> ]\n[ <@5> ] 🆚  [ <@6>  ]\n[ Oasis] 🆚  [ <@7> ]\n[ <@8> ] 🆚  [ <@9> ]\n[ <@10>  ] 🆚  [ <@11> ]\n[ <@12> ] 🆚  [ <@13> ] \n \n[CUARTOS DE FINAL]\n \n➡️  [  <@1> ] 🆚  [ <@7> ]\n➡️  [ Lover]🆚 [  Rizas]\n➡️  [ <@4>  ] 🆚  [ <@8> ]\n➡️  [ The Og] 🆚  [ <@14>  ]\n \n[SEMIFINAL]\n \n➡️  [ Rizas] 🆚  [ <@5> ]\n➡️  [ makma ] 🆚  [nc  ]\n \n** [LA FINAL] **\n \n[ <@5>  ] 🆚  [  <@7> ]\n \n:1erLugar: CAMPEÓN👑 🥇🏆   : < <@5> > \n:2dolugar:second_place: : SUBCAMPEÓN : < <@7> >\n3er puesto<:LogoCH:1226696424960426055> : <@15>",
+   "rondas": [
+    [
+     "OCTAVOS",
+     [
+      [
+       "<@1>",
+       "<@2>"
+      ],
+      [
+       "MC NADIE",
+       "Rizaz"
+      ],
+      [
+       "<@3>",
+       "<@4>"
+      ],
+      [
+       "<@5>",
+       "<@6>"
+      ],
+      [
+       "Oasis",
+       "<@7>"
+      ],
+      [
+       "<@8>",
+       "<@9>"
+      ],
+      [
+       "<@10>",
+       "<@11>"
+      ],
+      [
+       "<@12>",
+       "<@13>"
+      ]
+     ]
+    ],
+    [
+     "CUARTOS",
+     [
+      [
+       "<@1>",
+       "<@7>"
+      ],
+      [
+       "Lover",
+       "Rizas"
+      ],
+      [
+       "<@4>",
+       "<@8>"
+      ],
+      [
+       "The Og",
+       "<@14>"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Rizas",
+       "<@5>"
+      ],
+      [
+       "makma",
+       "nc"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "<@5>",
+       "<@7>"
+      ]
+     ]
+    ]
+   ]
   }
  ],
  "veredictos": [

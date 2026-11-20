@@ -232,6 +232,31 @@ ok('en un 1vs1 no hay equipos', !LV.aLlave({ id: '1', texto: '# CUARTOS\n[A] �
     pasan('Cuartos') === 'MAKMA | VANDU | RICARD | L' && pasan('Semifinales') === 'VANDU | RICARD',
     `${pasan('Cuartos')} · ${pasan('Semifinales')}`);
 }
+// 🔑 la misma mención en la ronda siguiente (auditoría de los lectores, 19/11/2026, punto 25): COMPE CHOP NUEVO CEO
+// (CH, #656, 13/11/2026), con las menciones crudas —tapadas—, como llegan cuando el vigía no las pudo cambiar por
+// `@nombre`. El nombre que es la mención de después (`makma`, `The Og`) necesita el padrón: eso es del ciclo
+{
+  const c656 = casos.find((x) => /#656/.test(x.que));
+  const L656 = c656 ? LV.aLlave({ id: '1', texto: c656.texto }) : null;
+  const pasan = (r) => ((L656 && L656.rondas.find((R) => R.r === r)) || { b: [] }).b.map((b) => b[1]).join(' | ');
+  ok('COMPE CHOP NUEVO CEO (CH, #656): la misma mención en cuartos pasa octavos (Gocho, NC, Makmah y astrid)',
+    pasan('Octavos') === '<@1> |  | <@4> |  | <@7> | <@8> |  | ', pasan('Octavos'));
+  ok('… y OG pasa la semi con la misma mención en la final', pasan('Semifinales') === '<@5> | ', pasan('Semifinales'));
+  ok('… y una mención cruda ya no «pasa» con cualquier otra: «The Og» contra <@14> no se la da a <@14>, que no siguió',
+    pasan('Cuartos') === ' | Rizas |  | ', pasan('Cuartos'));
+  ok('… ni dos menciones juntas dan «pasan 2»',
+    !!L656 && L656.rondas.every((R) => R.b.every((b) => !/pasan/.test(b[2] || ''))),
+    js(L656 && L656.rondas.map((R) => R.b.map((b) => b[2]))));
+  // lo que NO alcanza, igual que `escuchar._check_mencion_siguiente()`
+  const de = (t, r) => ((LV.aLlave({ id: '1', texto: t }) || { rondas: [] }).rondas.find((R) => R.r === r) || { b: [] })
+    .b.map((b) => b[1]).join(' | ');
+  ok('NO la mención que está dos veces en la ronda (el revivido): gana el otro, y la del revivido queda sin decir',
+    de('# OCTAVOS\n[<@1>] vs [<@2>]\n[<@3>] vs [<@1>]\n# CUARTOS\n[<@1>] vs [<@2>]\n', 'Octavos') === '<@2> | ',
+    de('# OCTAVOS\n[<@1>] vs [<@2>]\n[<@3>] vs [<@1>]\n# CUARTOS\n[<@1>] vs [<@2>]\n', 'Octavos'));
+  ok('NO la mención que está en dos lados de la ronda siguiente',
+    de('# CUARTOS\n[<@1>] vs [<@2>]\n[<@3>] vs [<@4>]\n# SEMIFINAL\n[<@1>] vs [<@3>]\n[<@1>] vs [<@4>]\n', 'Cuartos') === ' | ',
+    de('# CUARTOS\n[<@1>] vs [<@2>]\n[<@3>] vs [<@4>]\n# SEMIFINAL\n[<@1>] vs [<@3>]\n[<@1>] vs [<@4>]\n', 'Cuartos'));
+}
 
 console.log('\n3 · lo que guarda el vigía (bot/avisos.js)\n');
 const { pareceLlave, conNombres } = await import('./avisos.js');

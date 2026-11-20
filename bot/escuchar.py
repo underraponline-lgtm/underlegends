@@ -2398,6 +2398,83 @@ def _explicado(x, bats):
                for bb in bats for n in bb)
 
 
+def _por_mencion(bats, sig, ids=None):
+    """`{lado de esta ronda: (lado con el que pasa, Discord ID que eso enseña o None)}`: los que pasaron por una
+    MENCIÓN de la ronda siguiente (`sig`, sus lados EN LISTA: un lado repetido cuenta dos veces). Lo usa `resolver()`,
+    antes de mirar ningún parecido entre los lados.
+
+    🔑 COMPE CHOP NUEVO CEO (CH, #656, 13/11/2026) escribe casi todos sus lados como `<@id>`, y `norm()` borra la mención
+    entera: `<@Gocho>` juega octavos y otra vez cuartos, y el lector no veía que había pasado. ✅ Decidir preguntaba 8
+    batallas (#20 a #27) desde hacía 6 días y cobraban 8 de las 17 personas. La mención ya se seguía en la línea
+    CAMPEÓN («la misma mención que un lado») y, con el padrón, de una mención de esta ronda a un NOMBRE de la siguiente
+    (MARRUECOS EN VENTA). Faltaban las otras dos:
+
+      · LA MISMA `<@id>` EN UN SOLO LADO DE LA RONDA SIGUIENTE: pasó. Es el mismo número, así que no hace falta saber
+        de quién es. Pasa con el lado de después si es la misma mención (`[<@A>🇪🇨]` → `<@A>`), y con el suyo si allá
+        va adentro de un equipo. En #656: Gocho, NC, Makmah y astrid en octavos, y OG en la semi.
+      · UN NOMBRE DE ESTA RONDA QUE `ids` LE DA A UNA MENCIÓN DE LA SIGUIENTE (el padrón, sus alias, la inscripción y
+        lo que Discord trae con la mención): pasó, y con la mención, «como lo escribieron después», igual que el resto
+        de `resolver()`. En #656, `makma` es uno de los nombres de `<@Makmah>` en la final, y `The Og` se parece a
+        `the0g.`, el usuario de `<@OG>` en la semi: el único de los siete que sale por parecido.
+
+    ⚠️ SÓLO LO QUE NO SE PRESTA A DUDA:
+      · la mención tiene que estar en UN solo lado de esta ronda —dos veces es un revivido, y quién es cuál lo dice el
+        orden (guía §3.7), no el número— y en UN solo lado de la siguiente;
+      · el nombre se busca sólo contra las menciones sueltas de la siguiente que NO están en esta ronda (ésas ya tienen
+        dueño por su número), y sólo si no pasa por su propio nombre. Uno a uno: si un nombre toca dos menciones, o
+        una mención dos nombres, nada;
+      · los nombres de 1 y 2 letras, sólo iguales (son los cortos de `llaves_a_entrada.personas()`), y nunca contra la
+        inscripción de una pareja (`Ezze 🇦🇷 + OG 🇻🇪`).
+    Mark contra Mito, las dos menciones, sigue para Dlx: ninguna de las dos está en cuartos, donde entra Thebradty sin
+    haber jugado octavos.
+    """
+    def _m(s):
+        return set(MENCION.findall(s or ''))
+    out = {}
+    if not sig:
+        return out
+    en_ronda = collections.Counter(d for bb in bats for n in bb for d in _m(n))
+    for bb in bats:
+        for n in bb:
+            ms = _m(n)
+            if not ms or any(en_ronda[d] > 1 for d in ms):
+                continue
+            xs = [x for x in sig if ms & _m(x)]
+            if len(xs) == 1 and ms <= _m(xs[0]):
+                out[n] = (xs[0] if _m(xs[0]) == ms else n, None)
+    if not ids:
+        return out
+    sig_l = {HISTORIA.sub('', x) for x in sig}
+    miembros = {m.strip() for x in sig for m in re.split(r'[+&]', HISTORIA.sub('', x)) if norm(m)}
+    sueltas = {}
+    en_sig = collections.Counter(d for x in sig for d in _m(x))
+    for x in sig:
+        ms = _m(x)
+        if len(ms) != 1 or norm(MENCION.sub('', HISTORIA.sub('', x))) or ms & set(en_ronda) \
+                or en_sig[next(iter(ms))] > 1:
+            continue
+        did = next(iter(ms))
+        cs = [c for c in ids.get(did) or [] if norm(c) and not _equipo(c)]
+        if cs:
+            sueltas[x] = (did, cs)
+    tomados = {}
+    for bb in bats:
+        for n in bb:
+            nl = HISTORIA.sub('', n)
+            k = norm(nl)
+            if not k or _m(n) or _equipo(n) or \
+                    _parecido(n, sig) or _parecido(nl, sig_l) or _parecido(nl, miembros):
+                continue
+            xs = [x for x, (_d, cs) in sueltas.items()
+                  if (k in {norm(c) for c in cs} if len(k) < 3 else _parecido(nl, cs))]
+            if len(xs) == 1:
+                tomados.setdefault(xs[0], []).append(n)
+    for x, ns in tomados.items():
+        if len(ns) == 1:
+            out[ns[0]] = (x, sueltas[x][0])
+    return out
+
+
 def es_doble(rs):
     """¿`rondas_de()` es una llave de doble eliminación? La que tiene llave de perdedores. Ver `DOBLE_G`."""
     return any(r == DOBLE_P for r, _b in rs)
@@ -2552,7 +2629,7 @@ def resolver(texto, conocidos=None, ids=None, quien=None, separar=None):
         # de verdad no tiene ronda siguiente. Eso no es confusion, es la
         # forma del torneo, asi que lleva su motivo propio y no ensucia
         # `Pendientes`.
-        sig = set()
+        sig, sig_lados = set(), []
         for j in range(i + 1, len(rs)):
             if rs[j][0] == 'TERCER LUGAR':
                 continue
@@ -2563,7 +2640,12 @@ def resolver(texto, conocidos=None, ids=None, quien=None, separar=None):
                 # que avanzan, sin resolver — y perdía la semifinal que la
                 # guía dice que conserva ENTERA (§10.3).
                 sig.update(x for x in (_sin_pokemon(l) for l in b) if x)
+                sig_lados += [x for x in (_sin_pokemon(l) for l in b) if x]
             break
+        # 🔑 los que pasan por una mención de la ronda siguiente, sin parecidos (CH, #656, 13/11/2026): `_por_mencion()`.
+        # ⚠️ Con los lados en lista y no en `sig`, que es un conjunto: la misma mención dos veces en la ronda siguiente
+        # es un solo elemento ahí, y «en un solo lado» se tiene que poder contar
+        por_id = _por_mencion(bats, sig_lados, ids) if sig and ronda != 'TERCER LUGAR' else {}
         for _ib, b in enumerate(bats):
             # el tercer puesto no puede salir de la progresion: su motivo
             # es propio para que no se lea como una duda del sistema
@@ -2603,6 +2685,11 @@ def resolver(texto, conocidos=None, ids=None, quien=None, separar=None):
                 # cuartos porque ahí estaba «Number 🇺🇾». Ver `_sigue_con_su_bandera()`
                 if separar:
                     ganan = [n for n in ganan if _sigue_con_su_bandera(n, sig, miembros, separar)]
+                # 🔑 LA MISMA `<@id>` EN LA RONDA SIGUIENTE, Y EL NOMBRE QUE ES LA MENCIÓN DE DESPUÉS (CH, COMPE CHOP
+                # NUEVO CEO, #656, 13/11/2026): ver `_por_mencion()`. Antes del `_robado()` de abajo, que no les quita
+                # nada —ninguno de los dos es un parecido—, y antes de buscar la mención por sus nombres conocidos: el
+                # número dice más que cualquier nombre de la cuenta
+                ganan += [n for n in b if n in por_id and n not in ganan]
                 # 🔑 EL PARECIDO NO LE ROBA EL NOMBRE A OTRO DE LA RONDA (19 CUP, DDF, 10/10/2026). `KEIDER` se
                 # parece a `JEIXDER` y `AGUS` a `AGUSTIN`: los dos «pasaban», cuando el que está en la ronda
                 # siguiente es, con su nombre exacto, otro de ESTA ronda. Sin esto la batalla quedaba sin ganador
@@ -2635,6 +2722,13 @@ def resolver(texto, conocidos=None, ids=None, quien=None, separar=None):
                 # entraba con dos grafías —«$$hulio↑ ElDojo» en octavos y
                 # «SHULIOT» en cuartos— y el motor le pagaba a dos.
                 sust = {}
+                # los de `_por_mencion()`, con el lado de después; y el nombre que resultó ser una mención lo enseña
+                for n in b:
+                    if n in por_id and n in ganan:
+                        if por_id[n][0] != n:
+                            sust[n] = por_id[n][0]
+                        if por_id[n][1]:
+                            cambios.append(('mencion', str(por_id[n][1]), n))
                 if ids:
                     crudo_de = {HISTORIA.sub('', x): x for x in sig}
                     for n in b:
@@ -2651,7 +2745,8 @@ def resolver(texto, conocidos=None, ids=None, quien=None, separar=None):
                                     break
                             if n in sust:
                                 break
-                    ganan += [n for n in b if n in sust]
+                    # ⚠️ sin repetir los de `_por_mencion()`, que ya están en `ganan` y también en `sust`
+                    ganan += [n for n in b if n in sust and n not in ganan]
                 # 🔑 LA MISMA PERSONA CON OTRO NOMBRE (02/10/2026). En la DOS
                 # GENERACIONES UN DESTINO VOL 2 (FFA, 01/10) Oasis jugó octavos
                 # como «Park-Ji Sung🇰🇷» y cuartos como «Oasis🇨🇱»: no se
@@ -5877,6 +5972,7 @@ def _self_check():
     mal += _check_llave_veredictos()
     mal += _check_tercero()
     mal += _check_lado_corto()
+    mal += _check_mencion_siguiente()
     print('\n  la Parte 2 de la guía: cupo vacío, letras de fantasía')
     casos = [
         ('`X 🆚 [SUPLENTE]` no es una batalla',
@@ -6190,6 +6286,84 @@ def _check_lado_corto():
         ('NO dos cortos, ni la negrita, ni la cita: «- L VS 7», «**L** vs Ana», «> - L vs Ana»',
          nombres_de_linea('- L VS 7') == [] and nombres_de_linea('**L** vs Ana') == []
          and nombres_de_linea('> - L vs Ana') == []),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+    return mal
+
+
+def _check_mencion_siguiente():
+    """🔑 La misma mención en la ronda siguiente (auditoría de los lectores del 19/11/2026, punto 25): COMPE CHOP NUEVO
+    CEO (CH, #656, 13/11/2026) entera, con las menciones tapadas como en `bot/llaves_casos.json`, y lo que NO alcanza
+    para decir que alguien pasó. Ver `_por_mencion()`."""
+    mal = 0
+    print('\n  la misma mención en la ronda siguiente: COMPE CHOP NUEVO CEO (#656)')
+    t656 = ('✅ 💀💎¡COMPE CHOP NUEVO CEO! 🇭🇳😘\n \n[OCTAVOS DE FINAL]\n \n'
+            '[ <@1>  ]💎🆚  [ <@2> ]\n[ MC NADIE ] 🆚  [ Rizaz]\n[ <@3>  ] 🆚  [ <@4> ]\n[ <@5> ] 🆚  [ <@6>  ]\n'
+            '[ Oasis] 🆚  [ <@7> ]\n[ <@8> ] 🆚  [ <@9> ]\n[ <@10>  ] 🆚  [ <@11> ]\n[ <@12> ] 🆚  [ <@13> ] \n \n'
+            '[CUARTOS DE FINAL]\n \n➡️  [  <@1> ] 🆚  [ <@7> ]\n➡️  [ Lover]🆚 [  Rizas]\n➡️  [ <@4>  ] 🆚  [ <@8> ]\n'
+            '➡️  [ The Og] 🆚  [ <@14>  ]\n \n[SEMIFINAL]\n \n➡️  [ Rizas] 🆚  [ <@5> ]\n➡️  [ makma ] 🆚  [nc  ]\n \n'
+            '** [LA FINAL] **\n \n[ <@5>  ] 🆚  [  <@7> ]\n \n'
+            ':1erLugar: CAMPEÓN👑 🥇🏆   : < <@5> > \n:2dolugar:second_place: : SUBCAMPEÓN : < <@7> >\n'
+            '3er puesto<:LogoCH:1226696424960426055> : <@15>')
+    # lo que el padrón y Discord dicen de cada mención (`llaves_a_entrada.ids_de()`): el nombre de la Lista y, en <@5>,
+    # también su usuario de Discord, que es el que se parece a «The Og»
+    ids = {'1': ['Gocho'], '2': ['Eze'], '3': ['K1NGT0'], '4': ['NC'], '5': ['OG', 'the0g.'], '6': ['crakero'],
+           '7': ['Makmah', 'makma'], '8': ['astrid'], '9': ['Masino'], '10': ['Mark'], '11': ['Mito'],
+           '12': ['compare'], '13': ['Lover'], '14': ['Thebradty'], '15': ['PRAISERIZA', 'rizas']}
+    r = resolver(t656, ids=ids)
+    g = {(x[0], tuple(x[1])): x[2] for x in r}
+    s = {(x[0], tuple(x[1])): x[2] for x in resolver(t656)}
+
+    def gan(txt, ids_=None, ronda='CUARTOS'):
+        return [x[2] for x in resolver(txt, ids=ids_) if x[0] == ronda]
+    casos = [
+        ('#656: la misma mención en cuartos pasa octavos: Gocho, NC, Makmah y astrid',
+         g.get(('OCTAVOS', ('<@1>', '<@2>'))) == '<@1>' and g.get(('OCTAVOS', ('<@3>', '<@4>'))) == '<@4>'
+         and g.get(('OCTAVOS', ('Oasis', '<@7>'))) == '<@7>' and g.get(('OCTAVOS', ('<@8>', '<@9>'))) == '<@8>'),
+        ('#656: … y OG pasa la semi: la misma mención en la final', g.get(('SEMIFINALES', ('Rizas', '<@5>'))) == '<@5>'),
+        ('#656: «makma» es un nombre de <@Makmah>, que está en la final: pasa la semi, con la mención',
+         g.get(('SEMIFINALES', ('<@7>', 'nc'))) == '<@7>'),
+        ('#656: «The Og» se parece a «the0g.», el de <@OG> en la semi: pasa cuartos (el único por parecido)',
+         g.get(('CUARTOS', ('<@5>', '<@14>'))) == '<@5>'),
+        ('#656: Mark contra Mito sigue para Dlx: ninguno de los dos está en cuartos',
+         ('OCTAVOS', ('<@10>', '<@11>')) in g and g[('OCTAVOS', ('<@10>', '<@11>'))] is None),
+        # (en #656 eso ya lo enseñaban octavos y cuartos, la mención hacia el nombre; acá sólo lo puede decir esta regla)
+        ('y la llave enseña quién es quién: el nombre que pasó como la mención de después es esa cuenta',
+         ('mencion', '5', 'The Og') in r.cambios and ('mencion', '7', 'makma') in r.cambios
+         and ('mencion', '1', 'Ana') in resolver('# SEMIFINAL\n[Ana] vs [Bea]\n[Cami] vs [Dora]\n# FINAL\n'
+                                                 '[<@1>] vs [Cami]\n', ids={'1': ['Ana']}).cambios),
+        ('#656 sin padrón: la misma mención alcanza (5 de las 7) y el nombre no',
+         s.get(('OCTAVOS', ('<@1>', '<@2>'))) == '<@1>' and s.get(('SEMIFINALES', ('Rizas', '<@5>'))) == '<@5>'
+         and s.get(('CUARTOS', ('The Og', '<@14>'))) is None and s.get(('SEMIFINALES', ('makma', 'nc'))) is None),
+        ('NO la mención que está dos veces en la ronda (el revivido): gana el otro, y la del revivido queda sin decir',
+         gan('# OCTAVOS\n[<@1>] vs [<@2>]\n[<@3>] vs [<@1>]\n# CUARTOS\n[<@1>] vs [<@2>]\n', ronda='OCTAVOS')
+         == ['<@2>', None]),
+        ('NO la mención que está en dos lados de la ronda siguiente, ni para la misma mención ni para un nombre',
+         gan('# CUARTOS\n[<@1>] vs [<@2>]\n[<@3>] vs [<@4>]\n# SEMIFINAL\n[<@1>] vs [<@3>]\n[<@1>] vs [<@4>]\n')[0]
+         is None
+         and gan('# CUARTOS\n[Ana] vs [Bea]\n[<@3>] vs [<@4>]\n# SEMIFINAL\n[<@1>] vs [<@3>]\n[<@1>] vs [<@4>]\n',
+                 {'1': ['Ana']})[0] is None),
+        ('NO un nombre que es de dos menciones, ni una mención de dos nombres',
+         gan('# SEMIFINAL\n[Ana] vs [Bea]\n[Cami] vs [Dora]\n# FINAL\n[<@1>] vs [<@2>]\n',
+             {'1': ['Ana'], '2': ['Ana']}, 'SEMIFINALES')[0] is None
+         and gan('# SEMIFINAL\n[Ana] vs [Bea]\n[Cami] vs [Dora]\n# FINAL\n[<@1>] vs [<@2>]\n',
+                 {'1': ['Ana', 'Bea'], '2': ['Dora']}, 'SEMIFINALES') == [None, '<@2>']),
+        ('NO la mención que ya está en esta ronda: tiene dueño por su número, aunque sea un nombre de otro',
+         gan('# SEMIFINAL\n[Ana] vs [<@1>]\n[Cami] vs [Dora]\n# FINAL\n[<@1>] vs [Cami]\n',
+             {'1': ['Ana']}, 'SEMIFINALES')[0] == '<@1>'),
+        ('NO el que pasa por su propio nombre: la mención es del otro que se llama así',
+         gan('# SEMIFINAL\n[Ana] vs [Bea]\n[Cami] vs [Dora]\n# FINAL\n[Ana] vs [<@1>]\n',
+             {'1': ['Ana', 'Cami']}, 'SEMIFINALES') == ['Ana', '<@1>']),
+        ('NO el nombre corto por parecido («nc» no es «ncx»), y sí igual',
+         gan('# SEMIFINAL\n[nc] vs [Bea]\n[Cami] vs [Dora]\n# FINAL\n[<@1>] vs [Cami]\n',
+             {'1': ['ncx']}, 'SEMIFINALES')[0] is None
+         and gan('# SEMIFINAL\n[nc] vs [Bea]\n[Cami] vs [Dora]\n# FINAL\n[<@1>] vs [Cami]\n',
+                 {'1': ['NC']}, 'SEMIFINALES')[0] == '<@1>'),
+        ('NO la inscripción de una pareja: «Ana + Zoe» no es «Ana Zoe»',
+         gan('# SEMIFINAL\n[Ana Zoe] vs [Bea]\n[Cami] vs [Dora]\n# FINAL\n[<@1>] vs [Cami]\n',
+             {'1': ['Ana + Zoe']}, 'SEMIFINALES')[0] is None),
     ]
     for que, ok in casos:
         mal += not ok

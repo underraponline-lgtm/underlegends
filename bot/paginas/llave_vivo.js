@@ -996,6 +996,31 @@
     return ren;
   }
 
+  /* 🔑 LA MISMA `<@id>` EN LA RONDA SIGUIENTE ES LA MISMA PERSONA: `escuchar._por_mencion()` (CH, COMPE CHOP NUEVO CEO,
+     #656, 13/11/2026), la mitad que no necesita el padrón. El vigía cambia cada mención por `@nombre` (`conNombres()`) y
+     así ya se comparaba por nombre; pero cuando no puede, la mención llega cruda, `norm()` la borra y la clave vacía
+     «aparecía» en cualquier lado de la ronda siguiente que también fuera una mención: dos menciones juntas daban
+     «pasan 2», y `The Og` contra `<@Thebradty>` le daba la batalla a Thebradty, que no siguió. Ahora pasa la mención
+     que está en UN solo lado de esta ronda y en UN solo lado de la siguiente, como en Python. El nombre que es la
+     mención de después (`makma` contra `<@Makmah>`) necesita el padrón, y eso es del ciclo (ver arriba). */
+  function mencionesDe(s) {
+    var v = {};
+    (String(s || '').match(/<@!?\d+>/g) || []).forEach(function (t) { v[t.replace(/\D/g, '')] = 1; });
+    return Object.keys(v);
+  }
+  function porMencion(R, sig) {
+    var enRonda = {};
+    R[1].forEach(function (bb) { bb.forEach(function (s) { mencionesDe(s).forEach(function (d) { enRonda[d] = (enRonda[d] || 0) + 1; }); }); });
+    var sigM = [];
+    if (sig) sig[1].forEach(function (bb) { bb.forEach(function (x) { sigM.push(mencionesDe(sinPokemon(x))); }); });
+    return function (s) {
+      var ms = mencionesDe(s);
+      if (!ms.length || ms.some(function (d) { return enRonda[d] > 1; })) return false;
+      var xs = sigM.filter(function (m) { return ms.some(function (d) { return m.indexOf(d) >= 0; }); });
+      return xs.length === 1 && ms.every(function (d) { return xs[0].indexOf(d) >= 0; });
+    };
+  }
+
   /* `escuchar._resolver_doble()`: en la doble eliminación el que pierde TAMBIÉN sigue, así que quién ganó sale de
      dónde aparece después —en ganadores, el que sigue ahí (en la última, el que no baja a perdedores); en perdedores,
      el que sigue; la final, el campeón, y la primera de dos, el que venía de perdedores— */
@@ -1113,16 +1138,20 @@
           });
         });
       }
-      var ren = porPersona(R, sig, quien, sep);
+      var ren = porPersona(R, sig, quien, sep), pm = porMencion(R, sig);
+      // ¿aparece en la ronda siguiente? Por su nombre —nunca con la clave vacía de una mención cruda— y con su bandera
+      // si la bandera lo separa (`sigueConSuBandera()`), o por su mención
+      var aparece = function (s) {
+        var k = clave(s);
+        return (((!!k && lados.indexOf(k) >= 0) || (!equipo(s).length && miembros.indexOf(k) >= 0)) &&
+          sigueConSuBandera(s, crudos, sep)) || pm(s);
+      };
       return [R[0], R[1].map(function (b) {
         // el lado que es otra persona con otro nombre pasa con el nombre de después
         if (sig && Object.keys(ren).length && b.some(function (s) { return ren[s]; })) {
           var gp = b.filter(function (s) { return ren[s]; });
           var bp = b.map(function (s) { return ren[s] || s; });
-          var otros = b.filter(function (s) {
-            return !ren[s] && (lados.indexOf(clave(s)) >= 0 || (!equipo(s).length && miembros.indexOf(clave(s)) >= 0)) &&
-              sigueConSuBandera(s, crudos, sep);
-          });
+          var otros = b.filter(function (s) { return !ren[s] && aparece(s); });
           // y si con él pasan varios (un grupo de tres donde siguen dos), «pasan N», como abajo
           var npasan = gp.length + otros.length;
           if (npasan === 1) return [bp, ren[gp[0]], ''];
@@ -1170,11 +1199,8 @@
           }
           return [b, g.length === 1 ? g[0] : '', ''];
         }
-        var ganan = b.filter(function (s) {
-          return (lados.indexOf(clave(s)) >= 0 || (!equipo(s).length && miembros.indexOf(clave(s)) >= 0)) &&
-            // 👥 el que la bandera separa pasa sólo con su bandera: ver `homonimosDeRonda()`
-            sigueConSuBandera(s, crudos, sep);
-        });
+        // 👥 el que la bandera separa pasa sólo con su bandera: ver `homonimosDeRonda()` (adentro de `aparece`)
+        var ganan = b.filter(aparece);
         if (!ganan.length) ganan = b.filter(function (s) { return equipo(s).length && eqs.some(function (e) { return mismos(e, equipo(s)); }); });
         if (!ganan.length) {
           var sub = b.filter(function (s) { return equipo(s).length && eqs.some(function (e) { return dentro(equipo(s), e); }); });
