@@ -62,12 +62,16 @@ MODULOS = ('worker.js', 'avisos.js', 'llave_vivo.js', 'antiraid.js', 'crews.js',
            'buzon_vista.js', 'buzon_botones.js', 'buzon_img.js',
            # 🎁 `premium_regalos.js` desde el 28/11/2026 (la prueba del Premium y la temporada de los eventos de nuevos): avisos.js
            'premium_regalos.js',
+           # 🔁 `regreso.js` desde el 28/11/2026 (revancha, «tu crew te reclama» y el push de «a tu hora»): worker.js y avisos.js
+           'regreso.js',
            # 🎫 `pase_dc.js` desde el 28/11/2026 (los botones del cartel de #pase-rapero): worker.js lo importa
            'pase_dc.js', 'foros.js',
            # 🎀 `deco.js` desde el 28/11/2026 (la decoración de DRA): la importan buzon_vista.js, recibidor.js, nuevos.js y pase_dc.js
            'deco.js',
            # 🙋 `presentate.js` desde el 28/11/2026 («preséntate» en DRA): lo importan worker.js y avisos.js
-           'presentate.js')
+           'presentate.js',
+           # 🛍️ `tienda_dc.js` desde el 28/11/2026 (la Tienda en el canal de DRA): la importan avisos.js y buzon_botones.js
+           'tienda_dc.js')
 #: de dónde sale cada módulo, si no está en `bot/` con su nombre. 🔑 `llave_vivo.js` es EL lector de la página
 #: (`bot/paginas/llave_vivo.js`): el vigía lo usa para «te toca» (`turnos()` en avisos.js). Un solo archivo para
 #: los dos —si fueran dos copias, la página y el aviso leerían distinto la misma llave—

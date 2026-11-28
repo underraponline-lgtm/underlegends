@@ -20,6 +20,8 @@ import * as BV from './buzon_vista.js';
 import * as IMG from './buzon_img.js';
 // 🎀 la decoración de DRA (28/11/2026): el título, el punto blanco, la línea. Todo esto se toca en un hilo de DRA
 import * as D from './deco.js';
+// 🛍️ «Ver de cerca» de los mensajes del canal de la Tienda (`bzn:pz`, 28/11/2026): bot/tienda_dc.js arma la ficha
+import * as TDC from './tienda_dc.js';
 
 export const HUB = 'https://underlegends.pages.dev';
 export const URL_TIENDA = HUB + '/freestyle-rap/tienda';
@@ -27,7 +29,7 @@ export const URL_DROPS = HUB + '/freestyle-rap/?drops=1';
 export const URL_TARJETAS = HUB + '/freestyle-rap/tarjetas';
 //: los drops del día que reclama el botón: el de la Tienda y el del Pase (los dos son uno por día y de los Miembros)
 export const DROPS_DIA = ['tienda', 'pase'];
-export const ACCIONES = ['drop', 'vit', 'card', 'nota'];
+export const ACCIONES = ['drop', 'vit', 'card', 'nota', 'pz'];
 //: el servidor de estas respuestas (el hilo del buzón vive en DRA): los emojis de DRA se ven
 const G = D.DRA;
 export const VITRINA_N = 4;
@@ -201,6 +203,14 @@ export async function vitrina(env, quien, ahora = Date.now(), img = IMG) {
   return mensajeVitrina(await alObjeto(env, 'tienda', { quien: String(quien || ''), de }), ahora, img);
 }
 
+/** 🔍 Una pieza (o una colección, `c:<id>`) de cerca, desde el menú de un mensaje del canal de la Tienda (bot/tienda_dc.js):
+ *  el catálogo de hoy y lo de quien toca, del mismo lugar que la vitrina */
+export async function deCerca(env, quien, valor, ahora = Date.now(), img = IMG) {
+  if (!/^(c:)?[A-Z]{1,3}[0-9]{1,3}$/.test(String(valor || ''))) return aviso('Ese menú ya no anda.');
+  const de = await perfilDe(env, quien);
+  return TDC.deCerca(await alObjeto(env, 'tienda', { quien: String(quien || ''), de }), String(valor), ahora, img);
+}
+
 // ═══ 🃏 mi tarjeta ═════════════════════════════════════════════════════════════════════════════════════════════════
 /** Tu carta como la de `/card` (`H.tarjeta(id)` del Worker: sus componentes, o `null` sin carta), sólo para ti */
 export async function tarjeta(H, quien) {
@@ -247,6 +257,7 @@ export function trabajo(accion, i, env, H, ahora) {
   if (accion === 'drop') return reclamarDrop(env, quien, ahora);
   if (accion === 'vit') return vitrina(env, quien, ahora);
   if (accion === 'card') return tarjeta(H, quien);
+  if (accion === 'pz') return deCerca(env, quien, ((i.data && i.data.values) || [])[0], ahora);
   if (accion === 'nota') return calificar(env, quien, String((i.data && i.data.custom_id) || '').split(':')[2], ((i.data && i.data.values) || [])[0]);
   return Promise.resolve(aviso('Ese botón ya no anda.'));
 }

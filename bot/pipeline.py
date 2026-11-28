@@ -1473,6 +1473,13 @@ def _lo_barato(correr):
         paso('2b8g2', 'los inactivos')
         if not corre(['bot/inactivos.py', '--ciclo'], callado=True, mostrar=('🔁', '⚠️')):
             print('      ⚠️ los inactivos fallaron: el rol queda como estaba')
+    # ── 2b8g3 · 🔁 los que vuelven (`bot/regreso.py`, Dlx 28/11/2026): revancha y crew al objeto, la nostalgia del día en
+    # #conversacion, el anuncio de la T2 y el push de «a tu hora». SÓLO lo prendido en `ENCENDIDO` (todo apagado: no lee
+    # ni escribe nada). El log no lleva nombres ni IDs. Nunca frena el ciclo
+    if correr:
+        paso('2b8g3', 'los que vuelven')
+        if not corre(['bot/regreso.py', '--ciclo'], callado=True, mostrar=('🔁', '📼', '🗓️', '🔔', '⚠️', '✅')):
+            print('      ⚠️ los que vuelven fallaron: no salió nada')
     # ── 2b8h · ⭐ la nota de cada rapero en cada evento y el MVP (`bot/notas.py`, Dlx 26/10/2026: «un puntaje de cada
     # rapero así como lo hace al final el partido de fútbol»). Sale de `datos/llaves_t1.json`. Nunca frena el ciclo
     if correr:

@@ -23,6 +23,8 @@ import { Gente, Otros, Portada } from './entidad2.jsx';
 import CSS_ENT from './css/entidad2.css?inline';
 import CSS_PAGINA from './css/crew2.css?inline';
 import { usarCss } from './css.js';
+// 🔁 «Tu crew te reclama» (28/11/2026, apagado hasta el sí de Dlx: no dibuja nada sin `on`). Ver regreso.jsx
+import { CrewReclama, enPrevia as previaRegreso } from './regreso.jsx';
 import { Banda, CrewHistorias, CrewMuro, CrewNoches, CrewRecords, CrewVistazo, useBalanceCrew, useCrewDatos, useMuroCrew } from './crew_bandas.jsx';
 
 usarCss('entidad2', CSS_ENT);
@@ -157,6 +159,7 @@ export function PaginaCrew({ liga, id }) {
           ['EL MEJOR', mejor ? <a className="te-link ent-toque" href={'#/r/' + encodeURIComponent(mejor.k)}>{limpio(mejor.n)}</a> : limpio(c.mejor || '—')],
           ['JUGARON ESTA SEMANA', T ? fila[2] + '/' + nGente : '—']]} />
       <div className="pf9-pag k2-pag" ref={raiz}>
+        {miCrew || (viva && previaRegreso()) ? <CrewReclama liga={liga} crewId={viva.id} /> : null}
         <Banda color="negra">
           {/* 🧱 «Por día» adentro de «Esta semana», al pie (18/11/2026, «asegúrate que todas las páginas no tengan espacios
               innecesarios»): en la columna de la derecha la hacía más alta que la semana, que se estira hasta terminar junto

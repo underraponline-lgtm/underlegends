@@ -319,6 +319,20 @@ export function historia(o) {
     posts: o.sql.exec('SELECT sv, hilo, mensajes, huella FROM grab_foro').toArray().map((f) => Object.assign({}, f, { mensajes: jp(f.mensajes, []) })) };
 }
 
+/** 📼 Para «¿Te acuerdas?» (bot/regreso.py, 28/11/2026): las batallas de los eventos cuyo adelanto sigue vivo, con quién
+ *  rapeó y si se retiró («olvidarme»). El adelanto de 30 s es para todos (`acceso()`), así que el post lleva a la llave y la
+ *  página decide qué oye cada uno. Sin claves de R2 ni links: sólo lo que hace falta para elegir. */
+export function nostalgia(o, ahora = Date.now()) {
+  const out = [];
+  for (const e of o.sql.exec('SELECT ev, ll, sv, nombre, dia FROM grab_ev WHERE hasta_p > ?', ahora).toArray()) {
+    for (const b of o.sql.exec('SELECT k, r, nombres, ids, dur, previa, retirada FROM grab_b WHERE ev = ?', e.ev).toArray()) {
+      out.push({ ev: e.ev, ll: e.ll, sv: e.sv, nombre: e.nombre, dia: e.dia, k: b.k, r: b.r, nombres: jp(b.nombres, []),
+        ids: String(b.ids || '').split(',').filter(Boolean), dur: b.dur, previa: !!b.previa, retirada: !!b.retirada });
+    }
+  }
+  return { ok: true, batallas: out };
+}
+
 /** 🔴 Guarda el estado de un post del foro (`{sv, hilo, mensajes, huella}`). `sv` es la sigla, o `_guia` (el fijado). */
 export function foroGuardar(o, d, ahora = Date.now()) {
   const sv = String((d && d.sv) || '');
@@ -479,6 +493,7 @@ export async function rutaObjeto(o, req, ruta) {
   }
   if (ruta === '/grabados-youtube') { const r = youtube(o, d); return json(r, r.error ? 400 : 200); }
   if (ruta === '/grabados-foro-datos') return json(historia(o));
+  if (ruta === '/grabados-nostalgia-datos') return json(nostalgia(o, ahora));
   if (ruta === '/grabados-foro-guardar') { const r = foroGuardar(o, d, ahora); return json(r, r.error ? 400 : 200); }
   if (ruta === '/grabados-podar') return json({ ok: true, borrados: await podar(o, ahora) });
   return json({ error: 'ruta' }, 404);
@@ -593,7 +608,8 @@ export async function ruta(req, env, ctx, esCiclo, sesionDe) {
     return json(L.hay ? await sellarLista(L, env.DISCORD_TOKEN) : L);
   }
   const acciones = { '/grabados/registrar': 'grabados-registrar', '/grabados/config': 'grabados-config', '/grabados/podar': 'grabados-podar',
-    '/grabados/youtube': 'grabados-youtube', '/grabados/foro-datos': 'grabados-foro-datos', '/grabados/foro-guardar': 'grabados-foro-guardar' };
+    '/grabados/youtube': 'grabados-youtube', '/grabados/foro-datos': 'grabados-foro-datos', '/grabados/foro-guardar': 'grabados-foro-guardar',
+    '/grabados/nostalgia-datos': 'grabados-nostalgia-datos' };
   if (acciones[p]) {
     if (req.method !== 'POST') return json({ error: 'método' }, 405);
     if (!esCiclo) return new Response('', { status: 403 });

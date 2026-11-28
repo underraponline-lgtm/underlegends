@@ -73,6 +73,8 @@ import * as BZ from './buzon.js';
 import * as FO from './foros.js';
 // 🎫 los botones del cartel de #pase-rapero (`pse:pase|tareas|track`, 28/11/2026): tu Pase ahí mismo. Ver bot/pase_dc.js
 import * as PD from './pase_dc.js';
+// 🔁 los que vuelven (28/11/2026): «Mis revanchas», «Revancha» y «Llámalo», y sus rutas. Apagado: bot/regreso.py
+import * as RG from './regreso.js';
 // 🃏 la ranura de cada pieza: un efecto va en la de SU carta (28/11/2026)
 import { ranuraDe as ranuraPieza } from './tienda.js';
 const ayudaVD =(env, ctx) => ({ frenado, espera, aviso, pensandoYEditar, enMadrugada,
@@ -5768,12 +5770,15 @@ export default {
     if (camino === '/recibidor-entro' && req.method === 'POST') return esCiclo ? RC.rutaEntro(req, env) : new Response('', { status: 403 });
     // 🙋 «preséntate» (28/11/2026): una presentación en •「🙋」preséntate que escucha el grabador (grabador/presentate.js)
     if (camino === '/presentate' && req.method === 'POST') {
-      return esCiclo ? PRS.ruta(req, env, { carta: (id) => cartaPresentate(env, id) }) : new Response('', { status: 403 });
+      // 📬 escribiendo en el chat ya no se contesta en el canal: una reacción, y lo suyo (con su carta) a su buzón
+      return esCiclo ? PRS.ruta(req, env) : new Response('', { status: 403 });
     }
     // 🎧 «Ahora mismo» (28/11/2026): GET público (la página, por el borde) y POST del grabador con la clave. bot/ahora.js
     if (camino === '/ahora') return AH.ruta(req, env, esCiclo);
     // 🎙️💎 los eventos grabados (28/11/2026): la lista sellada (con la sesión), el audio con Range y lo del motor (clave del ciclo)
     if (camino === '/grabados' || camino.startsWith('/grabados/')) return GR.ruta(req, env, ctx, esCiclo, sesionDe);
+    // 🔁 los que vuelven (28/11/2026): lo de quien mira y el llamado (con la sesión), y lo del ciclo (con la clave). bot/regreso.js
+    if (camino === '/regreso' || camino.startsWith('/regreso/')) return RG.ruta(req, env, ctx, esCiclo, sesionDe);
     // ✅ el panel de verificación de DRA (herramientas/verificar_dc_panel.py): publicarlo y sembrar los AKA, con la clave del ciclo
     if (camino === '/verificar-dc' && req.method === 'POST') return esCiclo ? VD.ruta(req, env) : new Response('', { status: 403 });
     if (camino === '/avisos/numeral') return numeralPagina(req, env);
@@ -6147,6 +6152,12 @@ export default {
         return que === 'bvd' ? RC.dudaBoton(i) : RC.premioBoton(i, env, ctx);
       }
       // ── 🎫 el Pase en #pase-rapero (28/11/2026): «Mi Pase», «Mis Tareas» y «El track», sólo a quien toca. bot/pase_dc.js
+      // ── 🔁 los que vuelven (`rg:ver`, `rg:rev:<id>`, `rg:crw:<id>`, 28/11/2026): sólo a quien toca. bot/regreso.js
+      if (que === 'rg') {
+        const esperarR = frenado(idDe(i), 'click');
+        if (esperarR) return espera(esperarR);
+        return RG.boton(i, env, ctx, { aviso, alObjeto, pensandoYEditar, actualizarLuego, esEfimero, idDe });
+      }
       if (que === 'pse') {
         const esperarP = frenado(idDe(i), 'click');
         if (esperarP) return espera(esperarP);

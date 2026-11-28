@@ -29,6 +29,8 @@ import { usarCss } from './css.js';
 import { CORTO, MES, datosV10, eloDe, fecha, ini, nomEv, pu, sinB, sinTit } from './perfil_datos.js';
 import { delPerfil, useArchivo } from './archivo_ul.js';
 import { CartaFx } from './puesto.js';
+// 🔁 «¿Revancha?» (28/11/2026, apagado hasta el sí de Dlx: no dibuja nada sin `on`). Ver regreso.jsx
+import { Revancha } from './regreso.jsx';
 
 usarCss('perfil_v10', CSS_V10);
 
@@ -929,6 +931,7 @@ export function PerfilV10({ liga, k, f, p, P, esYo, piezas, videos, logros, tab0
           <div className="pv-pila"><ContraLiga f={f} p={p} dmp={P && P.dmp} esYo={esYo} /></div>
         </div>
         <Rivales4 liga={liga} f={f} D={D} esYo={esYo} />
+        {esYo ? <Revancha liga={liga} /> : null}
       </section>
       <section className="pv-papel">
         <div className="pv-g">
