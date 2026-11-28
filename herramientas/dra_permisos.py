@@ -48,9 +48,10 @@ CANALES = {
     'crews': CHAT,
     'buscarbatalla': CHAT_LENTO,
     'contenidorap': CHAT_LENTO,
-    # 🚪 los nuevos hablan con los Recibidores (Dlx, 28/11: «es para que la gente nueva interactúe con los recibidores,
-    # aparte de conversación»): abierto para todos; los avisos del bot también caen ahí
-    'recibidor': CHAT,
+    # 🚪 los nuevos hablan con los Recibidores (Dlx, 28/11: «es para que la gente nueva interactúe con los recibidores»
+    # y después «es sólo para el rol de invitados principalmente»): @everyone no lo ve; 🆕 Invitado y Recibidor sí, con
+    # su permiso propio en el canal (no lo toca este script)
+    'recibidor': SOLO_PASE,
     # 📋 los paneles: sólo lectura (el bot publica)
     # 🔴 los eventos completos, sólo para el Pase (Dlx, 28/11: «se llama PASE T, ese es el rol del pase rapero»):
     # @everyone no lo ve; «Pase T» y «Pase Premium» (bot/pase.py ROLES_PREMIUM) lo ven y comentan, sin abrir publicaciones
