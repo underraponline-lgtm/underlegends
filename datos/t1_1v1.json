@@ -1876,6 +1876,25 @@
   [721, "28/11", "CH", "cuartos", "Dynoco", "compare", "Dynoco", "compare"],
   [721, "28/11", "CH", "semifinales", "Yeyox", "Julda", "Yeyox", "Julda"],
   [721, "28/11", "CH", "semifinales", "Eber", "Dynoco", "Eber", "Dynoco", "Walk-in 1: Eber 🇲🇽"],
-  [721, "28/11", "CH", "final", "Eber", "Yeyox", "Eber", "Yeyox"]
+  [721, "28/11", "CH", "final", "Eber", "Yeyox", "Eber", "Yeyox"],
+  [722, "28/11", "ACAD", "octavos", "EIDP", "Mito", "EIDP", "Mito"],
+  [722, "28/11", "ACAD", "octavos", "Majiztral", "MaYeuTyK", "Majiztral", "MaYeuTyK"],
+  [722, "28/11", "ACAD", "octavos", "Bloody", "Eclipsito", "Bloody", "Eclipsito"],
+  [722, "28/11", "ACAD", "octavos", "Colesito", "Leyenda", "Colesito", "Leyenda"],
+  [722, "28/11", "ACAD", "octavos", "Panchok", "VR", "Panchok", "VR"],
+  [722, "28/11", "ACAD", "octavos", "Drexx", "Prosu", "Drexx", "Prosu"],
+  [722, "28/11", "ACAD", "cuartos", "Colesito", "EIDP", "Colesito", "EIDP"],
+  [722, "28/11", "ACAD", "cuartos", "Panchok", "Majiztral", "Panchok", "Majiztral"],
+  [722, "28/11", "ACAD", "cuartos", "Bloody", "Drexx", "Bloody", "Drexx"],
+  [722, "28/11", "ACAD", "semifinales", "Colesito", "Dominick", "Colesito", "Dominick"],
+  [722, "28/11", "ACAD", "semifinales", "Panchok", "Bloody", "Panchok", "Bloody"],
+  [722, "28/11", "ACAD", "final", "Panchok", "Colesito", "Panchok", "Colesito"],
+  [723, "28/11", "URBF", "cuartos", "Zamo", "Salmón", "Zamo", "Salmón"],
+  [723, "28/11", "URBF", "cuartos", "AGUSTÍN51K", "SART🇵🇪", "AGUSTÍN51K", "SART🇵🇪"],
+  [723, "28/11", "URBF", "cuartos", "Xervoe", "Deuxs", "Xervoe", "Deuxs"],
+  [723, "28/11", "URBF", "cuartos", "Saiko", "ALUVION🇨🇱", "Saiko", "ALUVION🇨🇱"],
+  [723, "28/11", "URBF", "semifinales", "Zamo", "AGUSTÍN51K", "Zamo", "AGUSTÍN51K"],
+  [723, "28/11", "URBF", "semifinales", "Xervoe", "Saiko", "Xervoe", "Saiko"],
+  [723, "28/11", "URBF", "final", "Xervoe", "Zamo", "Xervoe", "Zamo", "ganador según #veredictos"]
  ]
 }

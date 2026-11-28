@@ -388,6 +388,7 @@
   "tmaxturbo": "Tmax Turbo [PN]",
   "dynoko": "Dynoco",
   "yeyoy": "Yeyox",
+  "panchock": "Panchok",
   "zetryco": "Zetryko",
   "martynez": "MaYeuTyK",
   "basty": "BastyRetro",
@@ -2022,6 +2023,10 @@
   [
    "YEYOY",
    "Yeyox"
+  ],
+  [
+   "Panchock",
+   "Panchok"
   ],
   [
    "Zetryco",

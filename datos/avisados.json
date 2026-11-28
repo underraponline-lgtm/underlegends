@@ -64342,5 +64342,362 @@
    ]
   ],
   "v": 2
+ },
+ "722": {
+  "antes": {
+   "Bloody": [
+    31,
+    34,
+    false
+   ],
+   "Colesito": [
+    10,
+    10,
+    false
+   ],
+   "Dominick": [
+    41,
+    47,
+    false
+   ],
+   "Drexx": [
+    42,
+    48,
+    false
+   ],
+   "EIDP": [
+    281,
+    67,
+    true
+   ],
+   "Eclipsito": [
+    290,
+    97,
+    true
+   ],
+   "Leyenda": [
+    308,
+    148,
+    true
+   ],
+   "MaYeuTyK": [
+    34,
+    37,
+    false
+   ],
+   "Majiztral": [
+    33,
+    36,
+    false
+   ],
+   "Mito": [
+    15,
+    15,
+    false
+   ],
+   "Panchok": [
+    7,
+    7,
+    false
+   ],
+   "Prosu": [
+    101,
+    132,
+    false
+   ],
+   "VR": [
+    303,
+    133,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "EIDP",
+    "Mito",
+    "EIDP"
+   ],
+   [
+    "Majiztral",
+    "MaYeuTyK",
+    "Majiztral"
+   ],
+   [
+    "Bloody",
+    "Eclipsito",
+    "Bloody"
+   ],
+   [
+    "Colesito",
+    "Leyenda",
+    "Colesito"
+   ],
+   [
+    "Panchok",
+    "VR",
+    "Panchok"
+   ],
+   [
+    "Drexx",
+    "Prosu",
+    "Drexx"
+   ],
+   [
+    "Colesito",
+    "EIDP",
+    "Colesito"
+   ],
+   [
+    "Panchok",
+    "Majiztral",
+    "Panchok"
+   ],
+   [
+    "Bloody",
+    "Drexx",
+    "Bloody"
+   ],
+   [
+    "Colesito",
+    "Dominick",
+    "Colesito"
+   ],
+   [
+    "Panchok",
+    "Bloody",
+    "Panchok"
+   ],
+   [
+    "Panchok",
+    "Colesito",
+    "Panchok"
+   ],
+   [
+    "Bloody",
+    "Dominick",
+    "Bloody"
+   ]
+  ],
+  "ev_antes": {
+   "Bloody": 34,
+   "Colesito": 51,
+   "Dominick": 54,
+   "Drexx": 44,
+   "EIDP": 14,
+   "Eclipsito": 14,
+   "Leyenda": 14,
+   "MaYeuTyK": 34,
+   "Majiztral": 39,
+   "Mito": 58,
+   "Panchok": 34,
+   "Prosu": 9,
+   "VR": 10
+  },
+  "fecha": "28/11",
+  "noche": true,
+  "nombre": "CHOP COMPE x LA CREW",
+  "num": 722,
+  "participantes": 14,
+  "sello": {
+   "Panchok": "3f8bf9807838:0b98cb3023ec"
+  },
+  "sv": "ACAD",
+  "t": "2026-11-28T21:24:22Z",
+  "tabla": [
+   [
+    "Panchok",
+    "Campeón",
+    7500
+   ],
+   [
+    "Colesito",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Bloody",
+    "Tercero",
+    4000
+   ],
+   [
+    "Dominick",
+    "Cuarto",
+    3000
+   ],
+   [
+    "EIDP",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Majiztral",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Drexx",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mito",
+    "Octavos",
+    625
+   ],
+   [
+    "MaYeuTyK",
+    "Octavos",
+    625
+   ],
+   [
+    "Eclipsito",
+    "Octavos",
+    625
+   ],
+   [
+    "Leyenda",
+    "Octavos",
+    625
+   ],
+   [
+    "VR",
+    "Octavos",
+    625
+   ],
+   [
+    "Prosu",
+    "Octavos",
+    625
+   ]
+  ],
+  "v": 2
+ },
+ "723": {
+  "antes": {
+   "AGUSTÍN51K": [
+    321,
+    176,
+    true
+   ],
+   "Deuxs": [
+    292,
+    102,
+    true
+   ],
+   "Saiko": [
+    145,
+    218,
+    false
+   ],
+   "Salmón": [
+    549,
+    490,
+    true
+   ],
+   "Xervoe": [
+    159,
+    265,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Zamo",
+    "Salmón",
+    "Zamo"
+   ],
+   [
+    "AGUSTÍN51K",
+    "SART🇵🇪",
+    "AGUSTÍN51K"
+   ],
+   [
+    "Xervoe",
+    "Deuxs",
+    "Xervoe"
+   ],
+   [
+    "Saiko",
+    "ALUVION🇨🇱",
+    "Saiko"
+   ],
+   [
+    "Zamo",
+    "AGUSTÍN51K",
+    "Zamo"
+   ],
+   [
+    "Xervoe",
+    "Saiko",
+    "Xervoe"
+   ],
+   [
+    "Xervoe",
+    "Zamo",
+    "Xervoe"
+   ]
+  ],
+  "ev_antes": {
+   "AGUSTÍN51K": 6,
+   "Deuxs": 14,
+   "Saiko": 7,
+   "Salmón": 1,
+   "Xervoe": 4
+  },
+  "fecha": "28/11",
+  "noche": true,
+  "nombre": "RED BULL NACIONAL ANDES T.5",
+  "num": 723,
+  "participantes": 8,
+  "sello": {
+   "Xervoe": "cd15adee8f8b:0b98cb3023ec"
+  },
+  "sv": "URBF",
+  "t": "2026-11-28T21:24:24Z",
+  "tabla": [
+   [
+    "Xervoe",
+    "Campeón",
+    7500
+   ],
+   [
+    "Zamo",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "AGUSTÍN51K",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Saiko",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Salmón",
+    "Cuartos",
+    2000
+   ],
+   [
+    "SART🇵🇪",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Deuxs",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ALUVION🇨🇱",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

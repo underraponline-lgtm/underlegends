@@ -513,13 +513,13 @@
     }
    },
    "URBF": {
-    "duelos": "3/5",
-    "ev": 3,
+    "duelos": "4/7",
+    "ev": 4,
     "oro": 1,
-    "ovr": 47,
+    "ovr": 48,
     "pod": 1,
-    "pts": 31912,
-    "racha": "1/1",
+    "pts": 35412,
+    "racha": "0/1",
     "tg": {
      "fin": 1
     }
@@ -592,6 +592,20 @@
     "pod": 0,
     "pts": 4125,
     "racha": "0/0"
+   }
+  },
+  "ALUVION🇨🇱": {
+   "URBF": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "ALVA 🇲🇽": {
@@ -2177,13 +2191,13 @@
   },
   "Bloody": {
    "ACAD": {
-    "duelos": "1/2",
-    "ev": 3,
+    "duelos": "3/5",
+    "ev": 4,
     "oro": 0,
-    "ovr": 44,
-    "pod": 0,
-    "pts": 8250,
-    "racha": "0/1",
+    "ovr": 46,
+    "pod": 1,
+    "pts": 14250,
+    "racha": "1/1",
     "tg": {
      "fund": true
     }
@@ -3281,16 +3295,16 @@
   },
   "Colesito": {
    "ACAD": {
-    "duelos": "2/3",
-    "ev": 1,
+    "duelos": "5/7",
+    "ev": 2,
     "oro": 0,
-    "ovr": 44,
-    "pod": 1,
-    "pts": 5000,
-    "racha": "1/1",
+    "ovr": 46,
+    "pod": 2,
+    "pts": 12500,
+    "racha": "2/2",
     "tg": {
      "dv": true,
-     "fin": 1,
+     "fin": 2,
      "fund": true
     }
    },
@@ -4109,12 +4123,12 @@
     }
    },
    "URBF": {
-    "duelos": "1/2",
-    "ev": 2,
+    "duelos": "1/3",
+    "ev": 3,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 45,
     "pod": 0,
-    "pts": 14850,
+    "pts": 16850,
     "racha": "0/0"
    }
   },
@@ -4315,13 +4329,13 @@
   },
   "Dominick": {
    "ACAD": {
-    "duelos": "0/2",
-    "ev": 6,
+    "duelos": "0/3",
+    "ev": 7,
     "oro": 0,
-    "ovr": 45,
+    "ovr": 46,
     "pod": 0,
-    "pts": 16125,
-    "racha": "0/0"
+    "pts": 20625,
+    "racha": "1/1"
    },
    "CEU": {
     "duelos": "",
@@ -4480,13 +4494,16 @@
   },
   "Drexx": {
    "ACAD": {
-    "duelos": "5/13",
-    "ev": 10,
+    "duelos": "6/15",
+    "ev": 11,
     "oro": 0,
-    "ovr": 52,
+    "ovr": 53,
     "pod": 0,
-    "pts": 56894,
-    "racha": "0/1"
+    "pts": 59894,
+    "racha": "0/1",
+    "tg": {
+     "llave": true
+    }
    },
    "CH": {
     "duelos": "",
@@ -4734,6 +4751,18 @@
    }
   },
   "EIDP": {
+   "ACAD": {
+    "duelos": "1/2",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   },
    "DDF": {
     "duelos": "4/7",
     "ev": 5,
@@ -4839,12 +4868,12 @@
   },
   "Eclipsito": {
    "ACAD": {
-    "duelos": "3/6",
-    "ev": 6,
+    "duelos": "3/7",
+    "ev": 7,
     "oro": 0,
     "ovr": 48,
     "pod": 2,
-    "pts": 21387,
+    "pts": 22325,
     "racha": "0/2",
     "tg": {
      "fin": 2,
@@ -9457,13 +9486,13 @@
   },
   "Leyenda": {
    "ACAD": {
-    "duelos": "",
-    "ev": 5,
+    "duelos": "0/1",
+    "ev": 6,
     "oro": 0,
     "ovr": 47,
     "pod": 1,
-    "pts": 21714,
-    "racha": "1/1",
+    "pts": 22652,
+    "racha": "0/1",
     "tg": {
      "fin": 1,
      "fund": true
@@ -10505,12 +10534,12 @@
   },
   "MaYeuTyK": {
    "ACAD": {
-    "duelos": "1/2",
-    "ev": 5,
+    "duelos": "1/3",
+    "ev": 6,
     "oro": 1,
     "ovr": 48,
     "pod": 1,
-    "pts": 32512,
+    "pts": 33450,
     "racha": "0/1",
     "tg": {
      "fin": 1
@@ -10662,13 +10691,13 @@
   },
   "Majiztral": {
    "ACAD": {
-    "duelos": "",
-    "ev": 3,
+    "duelos": "1/2",
+    "ev": 4,
     "oro": 0,
     "ovr": 44,
     "pod": 0,
-    "pts": 8176,
-    "racha": "1/1"
+    "pts": 11176,
+    "racha": "0/1"
    },
    "CEU": {
     "duelos": "",
@@ -11682,12 +11711,12 @@
   },
   "Mito": {
    "ACAD": {
-    "duelos": "3/4",
-    "ev": 4,
+    "duelos": "3/5",
+    "ev": 5,
     "oro": 0,
     "ovr": 47,
     "pod": 1,
-    "pts": 23188,
+    "pts": 24126,
     "racha": "0/1",
     "tg": {
      "fin": 1
@@ -13515,7 +13544,7 @@
     }
    }
   },
-  "Panchock": {
+  "Panchock🇨🇱": {
    "WOF": {
     "duelos": "",
     "ev": 1,
@@ -13531,15 +13560,16 @@
   },
   "Panchok": {
    "ACAD": {
-    "duelos": "21/24",
-    "ev": 10,
-    "oro": 5,
-    "ovr": 63,
-    "pod": 6,
-    "pts": 120224,
-    "racha": "2/7",
+    "duelos": "25/28",
+    "ev": 11,
+    "oro": 6,
+    "ovr": 64,
+    "pod": 7,
+    "pts": 131474,
+    "racha": "3/7",
     "tg": {
-     "fin": 6
+     "fin": 7,
+     "llave": true
     }
    },
    "DDF": {
@@ -14025,6 +14055,18 @@
    }
   },
   "Prosu": {
+   "ACAD": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 938,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   },
    "DW": {
     "duelos": "",
     "ev": 2,
@@ -14949,6 +14991,20 @@
     "racha": "0/0"
    }
   },
+  "SART🇵🇪": {
+   "URBF": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "SC": {
    "SR": {
     "duelos": "0/1",
@@ -15248,12 +15304,12 @@
     }
    },
    "URBF": {
-    "duelos": "0/1",
-    "ev": 1,
+    "duelos": "1/3",
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 2062,
+    "pts": 5562,
     "racha": "0/0"
    }
   },
@@ -15324,6 +15380,18 @@
     "ovr": 43,
     "pod": 0,
     "pts": 5775,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   },
+   "URBF": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3000,
     "racha": "0/0",
     "tg": {
      "nuevo": true
@@ -17281,12 +17349,12 @@
   },
   "VR": {
    "ACAD": {
-    "duelos": "0/1",
-    "ev": 3,
+    "duelos": "0/2",
+    "ev": 4,
     "oro": 0,
     "ovr": 44,
     "pod": 0,
-    "pts": 8887,
+    "pts": 9825,
     "racha": "0/0"
    },
    "DDF": {
@@ -17987,6 +18055,19 @@
     "tg": {
      "nuevo": true
     }
+   },
+   "URBF": {
+    "duelos": "3/3",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 7500,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
    }
   },
   "Xowee": {
@@ -18317,6 +18398,21 @@
     "pod": 0,
     "pts": 1250,
     "racha": "0/0"
+   }
+  },
+  "Zamo": {
+   "URBF": {
+    "duelos": "2/3",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 5000,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
    }
   },
   "Zanet": {

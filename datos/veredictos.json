@@ -12349,6 +12349,17 @@
    "ganador": "Colesito",
    "votos": "1–0"
   },
+  "1576342340908482652": {
+   "id": "1576342340908482652",
+   "sv": "✮ 𝑼𝒓𝒃𝒂𝒏 𝑭𝒓𝒆𝒆𝒔𝒕𝒚𝒍𝒆 ✮ | A New Era",
+   "g": "1467763447117778989",
+   "canal": "1540224373309444257",
+   "pub": 1795899701097,
+   "a": "XERVOE🇨🇱",
+   "b": "SAIKO🇨🇱",
+   "ganador": "XERVOE🇨🇱",
+   "votos": "2–0"
+  },
   "1576342855667024045": {
    "id": "1576342855667024045",
    "sv": "#LaCrew ||🎤ACADEMIA DE RAP 🎤",
@@ -12359,100 +12370,20 @@
    "b": "Bloody",
    "ganador": "Panchok",
    "votos": "1–0"
+  },
+  "1576344550522355952": {
+   "id": "1576344550522355952",
+   "sv": "✮ 𝑼𝒓𝒃𝒂𝒏 𝑭𝒓𝒆𝒆𝒔𝒕𝒚𝒍𝒆 ✮ | A New Era",
+   "g": "1467763447117778989",
+   "canal": "1540224373309444257",
+   "pub": 1795900227910,
+   "a": "XERVOE🇨🇱",
+   "b": "ZAMO🇨🇱",
+   "ganador": "XERVOE🇨🇱",
+   "votos": "4–0"
   }
  },
  "llaves": {
-  "1568735822558011432": {
-   "id": "1568735822558011432",
-   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
-   "g": "1469009547971526659",
-   "canal": "1498009509036163173",
-   "pub": 1794086165800,
-   "ed": 1794088431930,
-   "texto": "`[ CUARTOS ]`\n⌞CARLOSS⌝ 🆚 ⌞RODA⌝\n⌞19⌝ 🆚 ⌞MARTINEZ⌝\n⌞DREXX⌝ 🆚 ⌞CRK⌝\n⌞XCLUSIVO⌝ 🆚 ⌞LAST⌝\n`[ SEMIFINALES ]`\n⌞CARLOS⌝ 🆚 ⌞19⌝\n⌞REPLICA: CARLOS⌝ 🆚 ⌞19⌝\n⌞NEXUS⌝ 🆚 ⌞DREXX⌝\n`[ FINAL ]`\n⌞DREXX⌝ 🆚 ⌞19⌝",
-   "batallas": [
-    [
-     "CUARTOS",
-     [
-      "CARLOSS",
-      "RODA"
-     ],
-     null,
-     "no aparece nadie después",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "19",
-      "MARTINEZ"
-     ],
-     "19",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "DREXX",
-      "CRK"
-     ],
-     "DREXX",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "XCLUSIVO",
-      "LAST"
-     ],
-     null,
-     "no aparece nadie después",
-     []
-    ],
-    [
-     "SEMIFINALES",
-     [
-      "CARLOS",
-      "19"
-     ],
-     "19",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "SEMIFINALES",
-     [
-      "REPLICA: CARLOS",
-      "19"
-     ],
-     "19",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "SEMIFINALES",
-     [
-      "NEXUS",
-      "DREXX"
-     ],
-     "DREXX",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "FINAL",
-     [
-      "DREXX",
-      "19"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ]
-   ]
-  },
   "1569053264220266738": {
    "id": "1569053264220266738",
    "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
@@ -16350,6 +16281,27 @@
       "EBER"
      ],
      "EBER",
+     "veredicto",
+     []
+    ]
+   ]
+  },
+  "1576345509172482170": {
+   "id": "1576345509172482170",
+   "sv": "#LaCrew ||🎤ACADEMIA DE RAP 🎤",
+   "g": "765045834647339038",
+   "canal": "1309238412976590908",
+   "pub": 1795900456470,
+   "ed": 1795900722878,
+   "texto": "`[ FINAL ]`\n⌞Colesito🇨🇴 +⌝ 🆚 ⌞Panchok🇨🇱⌝",
+   "batallas": [
+    [
+     "FINAL",
+     [
+      "Colesito🇨🇴 +",
+      "Panchok🇨🇱"
+     ],
+     "Panchok🇨🇱",
      "veredicto",
      []
     ]

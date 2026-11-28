@@ -68180,10 +68180,10 @@
     "b": [
      [
       [
-       "Panchock",
+       "Panchock🇨🇱",
        "Tmax Turbo [PN]"
       ],
-      "Panchock",
+      "Panchock🇨🇱",
       ""
      ]
     ],
@@ -68193,7 +68193,7 @@
   "sv": "WOF",
   "tabla": [
    [
-    "Panchock",
+    "Panchock🇨🇱",
     "Campeón",
     7500
    ],
@@ -70282,6 +70282,359 @@
   ],
   "ver": {
    "min": 57,
+   "v": 1
+  }
+ },
+ "722": {
+  "dia": "2026-11-28",
+  "escala": "8-15",
+  "fecha": "28/11",
+  "links": [
+   "https://discord.com/channels/765045834647339038/1309234583023124531/1576320662232891554"
+  ],
+  "n": 722,
+  "nombre": "CHOP COMPE x LA CREW",
+  "participantes": 14,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "EIDP",
+       "Mito"
+      ],
+      "EIDP",
+      ""
+     ],
+     [
+      [
+       "Majiztral",
+       "MaYeuTyK"
+      ],
+      "Majiztral",
+      ""
+     ],
+     [
+      [
+       "Bloody",
+       "Eclipsito"
+      ],
+      "Bloody",
+      ""
+     ],
+     [
+      [
+       "Colesito",
+       "Leyenda"
+      ],
+      "Colesito",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "VR"
+      ],
+      "Panchok",
+      ""
+     ],
+     [
+      [
+       "Drexx",
+       "Prosu"
+      ],
+      "Drexx",
+      ""
+     ],
+     [
+      [
+       "GCNEHITOR 🇻🇪",
+       "Domi🇵🇪"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Colesito",
+       "EIDP"
+      ],
+      "Colesito",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "Majiztral"
+      ],
+      "Panchok",
+      ""
+     ],
+     [
+      [
+       "Bloody",
+       "Drexx"
+      ],
+      "Bloody",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Colesito",
+       "Dominick"
+      ],
+      "Colesito",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "Bloody"
+      ],
+      "Panchok",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Bloody",
+       "Dominick"
+      ],
+      "Bloody",
+      "podio: tercer puesto sin batalla en la llave"
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "Panchok",
+       "Colesito"
+      ],
+      "Panchok",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "ACAD",
+  "tabla": [
+   [
+    "Panchok",
+    "Campeón",
+    7500
+   ],
+   [
+    "Colesito",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Bloody",
+    "Tercero",
+    4000
+   ],
+   [
+    "Dominick",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Drexx",
+    "Cuartos",
+    2000
+   ],
+   [
+    "EIDP",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Majiztral",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Eclipsito",
+    "Octavos",
+    625
+   ],
+   [
+    "Leyenda",
+    "Octavos",
+    625
+   ],
+   [
+    "MaYeuTyK",
+    "Octavos",
+    625
+   ],
+   [
+    "Mito",
+    "Octavos",
+    625
+   ],
+   [
+    "Prosu",
+    "Octavos",
+    625
+   ],
+   [
+    "VR",
+    "Octavos",
+    625
+   ]
+  ],
+  "ver": {
+   "min": 104,
+   "v": 1
+  }
+ },
+ "723": {
+  "dia": "2026-11-28",
+  "escala": "8-15",
+  "fecha": "28/11",
+  "links": [
+   "https://discord.com/channels/1467763447117778989/1511968721491722413/1576325932250046566"
+  ],
+  "n": 723,
+  "nombre": "RED BULL NACIONAL ANDES T.5",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Zamo",
+       "Salmón"
+      ],
+      "Zamo",
+      ""
+     ],
+     [
+      [
+       "AGUSTÍN51K",
+       "SART🇵🇪"
+      ],
+      "AGUSTÍN51K",
+      ""
+     ],
+     [
+      [
+       "Xervoe",
+       "Deuxs"
+      ],
+      "Xervoe",
+      ""
+     ],
+     [
+      [
+       "Saiko",
+       "ALUVION🇨🇱"
+      ],
+      "Saiko",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Zamo",
+       "AGUSTÍN51K"
+      ],
+      "Zamo",
+      ""
+     ],
+     [
+      [
+       "Xervoe",
+       "Saiko"
+      ],
+      "Xervoe",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Xervoe",
+       "Zamo"
+      ],
+      "Xervoe",
+      "ganador según #veredictos"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "URBF",
+  "tabla": [
+   [
+    "Xervoe",
+    "Campeón",
+    7500
+   ],
+   [
+    "Zamo",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "AGUSTÍN51K",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Saiko",
+    "Semifinal",
+    3500
+   ],
+   [
+    "ALUVION🇨🇱",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Deuxs",
+    "Cuartos",
+    2000
+   ],
+   [
+    "SART🇵🇪",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Salmón",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 71,
    "v": 1
   }
  }

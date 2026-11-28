@@ -2,33 +2,6 @@
  "_leeme": "Lo que ✅ Decidir cerró o contestó solo, con la regla y la prueba (sheet/decidir.py, resolver_solo()), para «Lo que se resolvió solo» del Dashboard y su «Deshacer». «deshechas»: lo que Dlx deshizo; ninguna regla lo vuelve a tocar. Dlx, 13/10/2026.",
  "solas": [
   {
-   "id": "075952d069",
-   "tipo": "Nombre desconocido",
-   "sec": "KISS OF SHINIGAMI · FFA · 13/11 · #633",
-   "que": "¿Quién es «Snow-7-ZIgnos»?",
-   "r": "Es Snow",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "alias de Snow: la llave lo escribe así de una ronda a otra",
-   "t": 1794689952022,
-   "filas": [
-    1365
-   ],
-   "variantes": [
-    "Snow-7-ZIgnos"
-   ],
-   "escribio": {
-    "alias": [
-     "Snow-7-ZIgnos",
-     "Snow"
-    ],
-    "filas": [
-     367
-    ]
-   }
-  },
-  {
    "id": "5cef1f37f2",
    "tipo": "Batalla sin ganador",
    "sec": "CHOP COMPE CEO V.2 · CH · 14/11 · #636",
@@ -3361,6 +3334,33 @@
     "marco"
    ],
    "escribio": {}
+  },
+  {
+   "id": "6ac4915c03",
+   "tipo": "Nombre desconocido",
+   "sec": "ESPECIAL HALLOWEEN · WOF · 11/11 · #709",
+   "que": "¿Quién es «Panchock🇨🇱»?",
+   "r": "Es Panchok",
+   "regla": "tipeo · el nombre de alguien de la Lista con una letra de diferencia",
+   "rk": "tipeo",
+   "por": "el ciclo (una letra de diferencia)",
+   "porque": "alias de Panchok: «Panchock» con una letra de diferencia, del mismo país, y Panchok juega en WOF",
+   "t": 1795901704360,
+   "filas": [
+    1818
+   ],
+   "variantes": [
+    "Panchock🇨🇱"
+   ],
+   "escribio": {
+    "alias": [
+     "Panchock",
+     "Panchok"
+    ],
+    "filas": [
+     396
+    ]
+   }
   }
  ],
  "deshechas": []

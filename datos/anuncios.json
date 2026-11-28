@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-28T21:06:45+00:00",
+ "cuando": "2026-11-28T21:25:42+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8784,6 +8784,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "texto": "Mito🇦🇷",
+   "quien": "lizeninn.",
+   "discord_id": "1493416945037611140",
+   "msg_id": "1576345823711731793",
+   "cuando": "2026-11-28T21:15:31"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Mito🇦🇷",
+   "quien": "lizeninn.",
+   "discord_id": "1493416945037611140",
+   "msg_id": "1576345600830734459",
+   "cuando": "2026-11-28T21:14:38"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Ojitos canábicos🇨🇱",
+   "quien": "sj.2008_",
+   "discord_id": "645308964141137952",
+   "msg_id": "1576344295474991295",
+   "cuando": "2026-11-28T21:09:27"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -44756,33 +44783,6 @@
    "discord_id": "999724029210542101",
    "msg_id": "1563732408266661990",
    "cuando": "2026-10-25T01:54:18"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Millonari-O 🇵🇾",
-   "quien": "pelotadel_10_68491",
-   "discord_id": "1373340031413911624",
-   "msg_id": "1563730647305162753",
-   "cuando": "2026-10-25T01:47:19"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "nils 🇵🇪",
-   "quien": "nilsflava",
-   "discord_id": "867079478860709898",
-   "msg_id": "1563724557423218789",
-   "cuando": "2026-10-25T01:23:07"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "motera🇪🇸 + yatusabe🇦🇷",
-   "quien": "hbrsg_",
-   "discord_id": "885365894606381068",
-   "msg_id": "1563722372136173609",
-   "cuando": "2026-10-25T01:14:26"
   }
  ]
 }

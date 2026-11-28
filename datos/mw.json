@@ -321,10 +321,22 @@
     "nivel": "D",
     "base": 6000,
     "o": 9,
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 6000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Subcampeón",
+    "valor": 6000,
+    "caza": {
+     "n": 722,
+     "evento": "CHOP COMPE x LA CREW",
+     "sv": "ACAD",
+     "t": "2026-11-28T19:35:32Z",
+     "por": [
+      {
+       "n": "Panchok",
+       "cobra": 6000
+      }
+     ]
+    }
    },
    {
     "n": "THO",
