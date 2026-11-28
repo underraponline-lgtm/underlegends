@@ -99,7 +99,34 @@ if (!DatabaseSync) {
   const aLaTarde = () => { AHORA += H; while (BZ.horaET(AHORA) !== 13) AHORA += H; };
   const marcar = (r) => BZ.hecho(o, { abiertos: r.abrir.map((x, i) => ({ rid: x.rid, hilo: '70000000000000000' + i + String(AHORA).slice(-3) })) }, AHORA);
 
-  ok(BZ.ENCENDIDO === false, 'para todos, el buzón sigue APAGADO (espera el OK de Dlx)');
+  ok(BZ.ENCENDIDO === true, 'para todos, el buzón PRENDIDO (Dlx, 28/11: «publica los hilos para todos»)');
+  ok(BZ.estado(BZ.PRUEBA.hasta + 1000).encendido && !BZ.estado(BZ.PRUEBA.hasta + 1000).solo.length && !BZ.estado(BZ.PRUEBA.hasta + 1000).prueba,
+    'prendido: para todos, sin la lista de la prueba, también después de las 11:59 PM del 28/11');
+  // 🧪 lo de abajo repasa cómo anda APAGADO (la prueba de Dlx del 28/11), que es lo que vuelve si alguna vez se apaga
+  BZ._prender(false);
+  {
+    // 🙋 «Pedir ayuda»: el aviso a chat-staff suena SÓLO el rol Organizador; «Lo atiendo yo» es sólo del staff
+    const env = { DISCORD_TOKEN: 'x' };
+    const vistos = [];
+    await BZ.avisarAyuda(env, '123456789012', '765432109876', async (u, op) => { vistos.push([u, JSON.parse(op.body)]); return { ok: true }; });
+    const am = vistos[0] && vistos[0][1].allowed_mentions;
+    ok(vistos.length === 1 && vistos[0][0].endsWith('/channels/' + BZ.CANAL_AYUDA + '/messages') && am.roles.join() === BZ.ROL_ORGANIZADOR
+      && !am.users.length && JSON.stringify(vistos[0][1]).includes('bzn:atiendo:765432109876:123456789012'),
+    '🙋 pedir ayuda: el aviso va a chat-staff, suena sólo el rol Organizador y trae «Lo atiendo yo» con el hilo');
+    const no = await BZ.atiendo({ data: { custom_id: 'bzn:atiendo:765432109876:123456789012' }, member: { roles: ['1'] } }, env, null, '9').json();
+    ok(no.type === 4 && no.data.flags === 64 && no.data.content === BZ.TXT.atiendo_no, '«Lo atiendo yo» de alguien que no es del staff: no entra al hilo');
+    const pasos = [];
+    let espera = null;
+    const si = await BZ.atiendo({ application_id: 'a', token: 't', data: { custom_id: 'bzn:atiendo:765432109876:123456789012' },
+      member: { roles: [BZ.ROL_ORGANIZADOR], user: { username: 'org' } }, message: { id: '5', channel_id: BZ.CANAL_AYUDA,
+        components: [{ type: 1, components: [{ type: 2, custom_id: 'bzn:atiendo:765432109876:123456789012', label: 'Lo atiendo yo' }] }] } },
+    env, { waitUntil: (p) => { espera = p; } }, '999999999999', async (u, op) => { pasos.push([u, op && op.method, op && op.body]); return { ok: true }; }).json();
+    await espera;
+    const urls = pasos.map((x) => x[1] + ' ' + x[0]);
+    ok(si.type === 5 && urls[0] === 'PUT https://discord.com/api/v10/channels/765432109876/thread-members/999999999999'
+      && urls.some((u) => u.startsWith('PATCH ') && u.endsWith('/messages/5')) && pasos.some((x) => Array.isArray(x) && String(x[2]).includes('Lo atiende org')),
+    '«Lo atiendo yo» de un organizador: entra al hilo, le avisa a la persona y el botón queda gastado con su nombre');
+  }
   ok(BZ.DLX === A.DUENO && BZ.PRUEBA.solo.join() === A.DUENO, 'la prueba de hoy es sólo con Dlx (el mismo `DUENO` de avisos.js)');
   const fin = BZ.PRUEBA.hasta;
   ok(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', dateStyle: 'short', timeStyle: 'medium' }).format(new Date(fin))

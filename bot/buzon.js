@@ -43,7 +43,10 @@ import * as BV from './buzon_vista.js';
 import * as BB from './buzon_botones.js';
 
 // ═══ ✏️ LO QUE SE PRENDE Y LOS NÚMEROS ═════════════════════════════════════════════════════════════════════════════
-export const ENCENDIDO = false;
+// ✅ PRENDIDO PARA TODOS el 28/11/2026 (Dlx: «publica los hilos para todos»), después de la prueba con él solo
+export let ENCENDIDO = true;
+/** 🧪 Sólo para la prueba (bot/conectar_dra_prueba.mjs): repasar cómo anda apagado, con la prueba de Dlx */
+export function _prender(v) { ENCENDIDO = !!v; }
 //: con algo adentro (y `ENCENDIDO`), el buzón sólo le escribe a esas cuentas
 export const SOLO = [];
 //: ⚠️ el ID de Dlx escrito y no importado: avisos.js importa este archivo, y al revés sería un ciclo de imports
@@ -102,11 +105,25 @@ export const TXT = {
   si: '🔔 Listo: te volvemos a avisar acá.',
   ajeno: 'Este hilo es de otra persona.',
   fallo: 'No pude anotarlo: prueba de nuevo en un minuto.',
+  // 🙋 «Pedir ayuda» (Dlx, 28/11: «que el bot te diga al organizador si es que no entiende el bot»)
+  ayuda: '🙋 Listo: ya le avisé a un organizador. Te escribe acá, en tu hilo.',
+  ya_ayuda: '🙋 Ya le avisamos a un organizador hace poco: te escribe acá, en tu hilo.',
+  ayuda_staff: (quien, hilo) => '### 🙋 Alguien necesita ayuda con el bot\n<@' + quien + '> no entiende algo de su buzón y pidió '
+    + 'un organizador. Toca **Lo atiendo yo** y entras a su hilo privado: <#' + hilo + '>',
+  atiendo_hilo: (org, quien) => '👋 <@' + quien + '>, <@' + org + '> es organizador y te va a ayudar: pregúntale lo que no se entienda.',
+  atiendo_ok: '✅ Listo: ya estás en su hilo. Ahí te espera.',
+  atiendo_no: 'Esto es para los organizadores y el staff de DRA.',
   drops: (n) => n === 1 ? '🐉 Tienes 1 Dragón Drop sin abrir' : '🐉 Tienes ' + n + ' Dragón Drops sin abrir',
   drops_cuerpo: 'Ábrelos en tu Inventario: cada uno trae Puntos de Tienda o un premio.',
 };
 
 const SNOW = /^[0-9]{5,25}$/;
+// 🙋 «Pedir ayuda»: el aviso cae en ╏🪽╏chat-staff de DRA y suena el rol 🎯 Organizador; lo atiende quien tenga alguno
+// de `ROLES_ATIENDEN` (Organizador, Staff, Admins, Crew UL, el separador de STAFF). Una vez cada 12 h por persona
+export const CANAL_AYUDA = '1170905321850540073';
+export const ROL_ORGANIZADOR = '1504250873566597303';
+export const ROLES_ATIENDEN = [ROL_ORGANIZADOR, '1222421810495098900', '1335780136099774555', '1265090643613712384', '1098666134842122351'];
+export const AYUDA_MS = 12 * 3600 * 1000;
 const DIA_MS = 24 * 3600 * 1000;
 const fila = (o, q, ...p) => o.sql.exec(q, ...p).toArray()[0] || null;
 const filas = (o, q, ...p) => o.sql.exec(q, ...p).toArray();
@@ -384,6 +401,13 @@ export function boton(o, d, ahora = Date.now()) {
     return { ok: true, accion, n: ks.length };
   }
   if (accion === 'no' || accion === 'si') return Object.assign(pagina(o, quien, accion === 'si', ahora), { accion });
+  if (accion === 'ayuda') {
+    o.sql.exec('CREATE TABLE IF NOT EXISTS buzon_ayuda (quien TEXT PRIMARY KEY, t INTEGER)');
+    const ya = fila(o, 'SELECT t FROM buzon_ayuda WHERE quien = ?', quien);
+    if (ya && ahora - Number(ya.t) < AYUDA_MS) return { error: 'ya_ayuda' };
+    o.sql.exec('INSERT OR REPLACE INTO buzon_ayuda (quien, t) VALUES (?, ?)', quien, ahora);
+    return { ok: true, accion };
+  }
   return { error: 'faltan datos' };
 }
 
@@ -513,6 +537,49 @@ const responder = (tipo, data) => new Response(JSON.stringify(data === undefined
  * mensaje nuevo (tipo 6, como «Lo recibo yo» del recibidor) y después la respuesta aparte, que ve sólo quien tocó. Con
  * «No me avises más», el botón para volver y el link a los ajustes de la página.
  */
+/** 🙋 El aviso a los organizadores en ╏🪽╏chat-staff: suena SÓLO el rol Organizador, sin nombrar a nadie más */
+export async function avisarAyuda(env, quien, hilo, pedir = fetch) {
+  const m = { flags: V.V2, allowed_mentions: { roles: [ROL_ORGANIZADOR], users: [] }, components: [
+    V.T('<@&' + ROL_ORGANIZADOR + '>'),
+    V.caja(V.COLOR.mag, [V.T(TXT.ayuda_staff(quien, hilo))]),
+    V.fila(V.boton('Lo atiendo yo', 'bzn:atiendo:' + hilo + ':' + quien, 3, { emoji: { name: '✋' } })),
+  ] };
+  return pedir('https://discord.com/api/v10/channels/' + CANAL_AYUDA + '/messages', {
+    method: 'POST', headers: { authorization: 'Bot ' + env.DISCORD_TOKEN, 'content-type': 'application/json' },
+    body: JSON.stringify(m) }).then((r) => r.ok).catch(() => false);
+}
+
+/** 🙋 «Lo atiendo yo»: sólo organizadores/staff; entra al hilo, le avisa a la persona y el botón queda gastado */
+export function atiendo(i, env, ctx, org, pedir = fetch) {
+  const partes = String((i.data && i.data.custom_id) || '').split(':');
+  const hilo = partes[2], quien = partes[3];
+  const roles = (i.member && i.member.roles) || [];
+  if (!roles.some((r) => ROLES_ATIENDEN.includes(String(r)))) return responder(4, { content: TXT.atiendo_no, flags: 64 });
+  if (!SNOW.test(String(hilo || '')) || !SNOW.test(String(quien || ''))) return responder(4, { content: TXT.fallo, flags: 64 });
+  const H = { authorization: 'Bot ' + env.DISCORD_TOKEN, 'content-type': 'application/json' };
+  const API = 'https://discord.com/api/v10';
+  const seguir = (async () => {
+    const a = await pedir(API + '/channels/' + hilo + '/thread-members/' + org, { method: 'PUT', headers: H }).catch(() => null);
+    let txt = TXT.atiendo_ok;
+    if (a && a.ok) {
+      await pedir(API + '/channels/' + hilo + '/messages', { method: 'POST', headers: H, body: JSON.stringify({
+        content: TXT.atiendo_hilo(org, quien), allowed_mentions: { users: [String(quien), String(org)] } }) }).catch(() => {});
+      // el botón del aviso queda gastado: «✋ Lo atiende <nombre>», deshabilitado (otro no entra al mismo pedido)
+      const msg = i.message || {};
+      const comps = JSON.parse(JSON.stringify(msg.components || []).split('bzn:atiendo:' + hilo + ':' + quien).join('bzn:atendido'));
+      const nombre = (i.member && i.member.user && (i.member.user.global_name || i.member.user.username)) || 'un organizador';
+      const gastar = (cs) => { for (const c of cs || []) { if (c.custom_id === 'bzn:atendido') { c.disabled = true; c.label = 'Lo atiende ' + nombre; } gastar(c.components); } };
+      gastar(comps);
+      if (msg.id && msg.channel_id) await pedir(API + '/channels/' + msg.channel_id + '/messages/' + msg.id, { method: 'PATCH', headers: H,
+        body: JSON.stringify({ components: comps, allowed_mentions: { parse: [] } }) }).catch(() => {});
+    } else txt = TXT.fallo;
+    await pedir(API + '/webhooks/' + i.application_id + '/' + i.token, { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(V.avisoMsg(txt, [])) }).catch(() => {});
+  })();
+  if (ctx && ctx.waitUntil) ctx.waitUntil(seguir); else seguir.catch(() => {});
+  return responder(5, { flags: 64 });
+}
+
 export function botonWorker(i, env, ctx, H = {}) {
   // 🎁 los que dan algo (el drop del día, la vitrina, tu tarjeta, bot/buzon_botones.js): de quien toca, sea o no su hilo
   const acc = String(((i.data && i.data.custom_id) || '').split(':')[1] || '');
@@ -520,8 +587,11 @@ export function botonWorker(i, env, ctx, H = {}) {
   const id = (i.member && i.member.user && i.member.user.id) || (i.user && i.user.id) || '';
   const accion = String(((i.data && i.data.custom_id) || '').split(':')[1] || '');
   const hilo = String(i.channel_id || '');
+  // 🙋 «Lo atiendo yo» en ╏🪽╏chat-staff (`bzn:atiendo:<hilo>:<quien>`): entra al hilo privado de esa persona
+  if (accion === 'atiendo') return atiendo(i, env, ctx, id);
   const seguir = (async () => {
     const j = await alObjeto(env, { fase: 'boton', accion, quien: id, hilo });
+    if (j && j.ok && accion === 'ayuda') await avisarAyuda(env, id, hilo);
     const txt = j && j.ok ? TXT[accion] || TXT.fallo : (j && TXT[j.error]) || TXT.fallo;
     const botones = j && j.ok && accion === 'no' ? [V.boton('Volver a avisarme', 'bzn:si', 2, { emoji: { name: '🔔' } }),
       V.enlace('Ajustes de la página', URL_AJUSTES, '⚙️')] : [];
