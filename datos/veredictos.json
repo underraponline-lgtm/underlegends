@@ -12425,6 +12425,17 @@
    "b": "VICE",
    "ganador": "VICE",
    "votos": "1–0"
+  },
+  "1576371112701337623": {
+   "id": "1576371112701337623",
+   "sv": "𝐖𝐎𝐑𝐋𝐃   𝐎𝐅  𝐅𝐑𝐄𝐄        |      𓆩    ⚡    𓆪",
+   "g": "1558593868587339868",
+   "canal": "1566961200615395328",
+   "pub": 1795906560827,
+   "a": "LIZENIN",
+   "b": "MIKA",
+   "ganador": "LIZENIN",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16347,6 +16358,27 @@
      ],
      "Panchok🇨🇱",
      "veredicto",
+     []
+    ]
+   ]
+  },
+  "1576367564156829858": {
+   "id": "1576367564156829858",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1795905714788,
+   "ed": 1795907384390,
+   "texto": "`[ OCTAVOS ]`\n`[ OCTAVOS ]`\n`[ OCTAVOS ]`\n`[ OCTAVOS ]`\n`[ SEMIFINALES ]`\n⌞Eclipse + Makma⌝ 🆚 ⌞Vortex + Hydra⌝",
+   "batallas": [
+    [
+     "SEMIFINALES",
+     [
+      "Eclipse + Makma",
+      "Vortex + Hydra"
+     ],
+     null,
+     "última ronda y no dice campeón",
      []
     ]
    ]

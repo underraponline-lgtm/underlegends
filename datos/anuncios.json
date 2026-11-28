@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-28T22:54:51+00:00",
+ "cuando": "2026-11-28T23:25:46+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8570,6 +8570,15 @@
   {
    "servidor": "URBF",
    "canal": "⋆📢│🐔⋅Anuncios⋅📢",
+   "tit": "CLASIFICADOS RED BULL CABRANA INTERNACIONAL T.5",
+   "tx": "🇦🇷 BNA 🇦🇷 🇨🇴 JUASMIO 🇨🇴 🇦🇷 EPIK 🇦🇷 🇪🇸 CARLOSMO 🇪🇸 🇪🇸 MOTERA 🇪🇸 🇲🇽 JUPITER 🇲🇽 🇺🇾 MARTYNEZ 🇺🇾 🇦🇷 CATARSIS 🇦🇷 🇦🇷 PICHULA MC 🇦🇷 🇨🇱 XERVOE 🇨🇱 🇨🇱 ZAMO 🇨🇱 🇻🇪 CAMPEON RB TRICOLOR 🇨🇴 🇻🇪 SUBCAMPEON RB TRICOLOR 🇨🇴 🇪🇸 CAMPOY 🇪🇸 CAMP",
+   "cuando": "2026-11-28T22:58:29",
+   "msg_id": "1576371736738406630",
+   "link": "https://discord.com/channels/1467763447117778989/1553080521096044584/1576371736738406630"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "⋆📢│🐔⋅Anuncios⋅📢",
    "tit": "🇨🇱 XERVOE CAMPEON RED BULL NACIONAL ANDES TEMPORADA 5 🇵🇪",
    "tx": "EL DIA DE HOY, VIVIMOS LA NACIONAL DE RED BULL ANDES, LA CUAL TUVO UN NIVEL IMPRESIONANTE, ADEMAS DE MUCHISIMO SHOW Y VARIAS SORPRESAR . 🇨🇱 XERVOE 🇨🇱 SE CONSAGRO CAMPEON DE LA NACIONAL DESPUES DE VENCER 🇨🇱DEUXS 🇨🇱 EN CUA",
    "cuando": "2026-11-28T22:20:27",
@@ -8827,18 +8836,36 @@
    "cuando": "2026-11-21T16:13:28",
    "msg_id": "1573733093951676447",
    "link": "https://discord.com/channels/1489848581203689535/1489852871188152461/1573733093951676447"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📢』Anuncios",
-   "tit": "ENCARGADOS DE QUE TODA LA COMPE SALGA BIEN",
-   "tx": "DJ🎧 : BOOTRAX | HOSTS🎙️: BENJI | + DREXX |",
-   "cuando": "2026-11-21T15:57:37",
-   "msg_id": "1573729105231347933",
-   "link": "https://discord.com/channels/1469009547971526659/1469943663332425738/1573729105231347933"
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "texto": "Calíz 🇲🇽",
+   "quien": "caliz123_",
+   "discord_id": "1546111597343146044",
+   "msg_id": "1576375520436822079",
+   "cuando": "2026-11-28T23:13:31"
+  },
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "texto": "Luz",
+   "quien": "luzz0",
+   "discord_id": "820803699928072193",
+   "msg_id": "1576372579684327437",
+   "cuando": "2026-11-28T23:01:50"
+  },
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "texto": "Ariaxer🇦🇷",
+   "quien": "ariaxer",
+   "discord_id": "659687894587277322",
+   "msg_id": "1576371432764477642",
+   "cuando": "2026-11-28T22:57:17"
+  },
   {
    "servidor": "ACAD",
    "canal": "📝┇inscripciones-1",
@@ -44811,33 +44838,6 @@
    "discord_id": "1375242152518357066",
    "msg_id": "1563765675044905051",
    "cuando": "2026-10-25T04:06:30"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Tuca 🇦🇷",
-   "quien": "tuquitta",
-   "discord_id": "458702447913861130",
-   "msg_id": "1563765668577546312",
-   "cuando": "2026-10-25T04:06:28"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Sin límites 🇵🇪",
-   "quien": "sinlimites2026",
-   "discord_id": "1508623564285149357",
-   "msg_id": "1563765645663936634",
-   "cuando": "2026-10-25T04:06:23"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Pepito el come pito🇵🇪",
-   "quien": "equisde_xd23",
-   "discord_id": "1439048698142134436",
-   "msg_id": "1563765646922092615",
-   "cuando": "2026-10-25T04:06:23"
   }
  ]
 }

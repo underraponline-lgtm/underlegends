@@ -889,6 +889,14 @@
     "b": [
      [
       [
+       "Mito",
+       "Mika🇵🇷"
+      ],
+      "Mito",
+      ""
+     ],
+     [
+      [
        "Vize",
        "LAST"
       ],
@@ -897,12 +905,40 @@
      ]
     ],
     "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Mito",
+       "Vize"
+      ],
+      "Mito",
+      ""
+     ]
+    ],
+    "r": "Final"
    }
   ],
   "sv": "WOF",
   "tabla": [
    [
+    "Mito",
+    "Campeón",
+    0
+   ],
+   [
+    "Vize",
+    "Subcampeón",
+    0
+   ],
+   [
     "LAST",
+    "Semifinal",
+    0
+   ],
+   [
+    "Mika🇵🇷",
     "Semifinal",
     0
    ],

@@ -2576,5 +2576,55 @@
   "sv": "ACAD",
   "t_pregunta": ""
  },
+ "1576343469255958791": {
+  "autor": "1395903355909570633",
+  "canal": "1558623675224293536",
+  "canal_pregunta": "",
+  "cuando": "2026-11-28T21:06:10.116000+00:00",
+  "donde": "",
+  "evento": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
+  "fecha": "28/11",
+  "llave": "1576343469255958791",
+  "pregunta": "",
+  "preguntada": "2026-11-28 6:24 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "fabris-Rflow",
+     "Vice-Marcos"
+    ],
+    "ronda": "SEMIFINALES"
+   },
+   {
+    "lados": [
+     "Krish 🇪🇸",
+     "Last🇺🇾",
+     "DarkoMC🇲🇽"
+    ],
+    "ronda": "CUARTOS"
+   },
+   {
+    "lados": [
+     "Panchock🇨🇱",
+     "bloody",
+     "Chop🇭🇳"
+    ],
+    "ronda": "CUARTOS"
+   },
+   {
+    "lados": [
+     "Dominick 🇵🇪",
+     "Zaphyro🇵🇪",
+     "R-Flow 🇪🇸"
+    ],
+    "ronda": "CUARTOS"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": true,
+  "staff_probado": true,
+  "sv": "WOF",
+  "t_pregunta": ""
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }
