@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-11-28T23:01:52Z",
+ "cuando": "2026-11-28T23:06:50Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 3177.1,
+ "dur_s": 255.9,
  "pasos": [
   {
    "n": "2f",
@@ -15,56 +15,56 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 0.9
+   "s": 1.2
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.4
+   "s": 0.6
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 11.3
+   "s": 14.3
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 16.9
+   "s": 19.7
   },
   {
    "n": "5",
-   "que": "tanda 1 de 7 · 40 persona(s)",
+   "que": "tanda 1 de 1 · 1 persona(s)",
    "ok": true,
-   "s": 2907.7
+   "s": 28.6
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 157.5
+   "s": 120.6
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 81.7
+   "s": 69.6
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "723",
-  "nombre": "RED BULL NACIONAL ANDES T.5",
-  "sv": "URBF",
+  "n": "724",
+  "nombre": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
+  "sv": "WOF",
   "dia": "2026-11-28"
  },
  "cuotas": {
   "kv": {
-   "write": 552,
-   "read": 35132
+   "write": 577,
+   "read": 35755
   },
   "objeto": {
    "leidas": 3612807,
@@ -72,16 +72,16 @@
    "pedidos": 30656
   },
   "worker": {
-   "pedidos": 29295,
+   "pedidos": 29388,
    "errores": 0,
-   "sub": 32295,
+   "sub": 32385,
    "cortados": 0,
    "p50_ms": 0.91,
-   "p99_ms": 12.12,
+   "p99_ms": 12.15,
    "cpu": {
-    "total": 61401,
-    "objeto_10": 2195,
-    "worker_10": 494
+    "total": 61593,
+    "objeto_10": 2207,
+    "worker_10": 499
    }
   },
   "r2": {
