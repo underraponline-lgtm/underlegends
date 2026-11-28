@@ -6508,7 +6508,7 @@
    "Trot": 13
   },
   "fecha": "11/10",
-  "firma": "a075087faf9e5880",
+  "firma": "02cf57fb40251f52",
   "msg": "1558907910707224587",
   "nombre": "RED BULL NACIONAL ESPAÑA T.5",
   "num": 448,
@@ -9436,7 +9436,7 @@
    "Zignos": 19
   },
   "fecha": "12/10",
-  "firma": "508d593561ef4e78",
+  "firma": "313bc5f22e0cfa9f",
   "msg": "1559587802864295988",
   "nombre": "GODZ",
   "num": 460,
@@ -24516,7 +24516,7 @@
    "Vilca": 1
   },
   "fecha": "22/10",
-  "firma": "fc1af48ee48cdeb8",
+  "firma": "51f1c6fa335b57b4",
   "msg": "1564147714000953499",
   "nombre": "GG SANGRERAP 4",
   "num": 525,
@@ -45681,7 +45681,7 @@
    "crakero": 7
   },
   "fecha": "12/11",
-  "firma": "16511f9f1237c0fc",
+  "firma": "d57b263e1508cabb",
   "msg": "1570578147399827479",
   "nombre": "CUPO A LA MULTIVERS",
   "num": 624,
@@ -47289,7 +47289,7 @@
    "jazi": 2
   },
   "fecha": "13/11",
-  "firma": "91e6154ffe50bbb2",
+  "firma": "679be1eb52c6f8e8",
   "msg": "1570957683136139355",
   "nombre": "SNAKE INSIGNIA 8 8",
   "num": 631,
@@ -56606,7 +56606,7 @@
    "Xubaru": 14
   },
   "fecha": "22/11",
-  "firma": "31e9c69af216c2ba",
+  "firma": "0ad8071e2db07ba9",
   "msg": "1574226556270936128",
   "nombre": "INICIO DEL FIN VOL.1",
   "num": 677,
@@ -64696,6 +64696,51 @@
     "ALUVION🇨🇱",
     "Cuartos",
     2000
+   ]
+  ],
+  "v": 2
+ },
+ "724": {
+  "antes": {},
+  "canal": "",
+  "duelos": [
+   [
+    "Panchok-Bloddy",
+    "last-lizenin",
+    "Panchok-Bloddy"
+   ],
+   [
+    "Panchok-bloody-Lisenin",
+    "Colesito-Fabris-marcos",
+    "Panchok-bloody-Lisenin"
+   ]
+  ],
+  "ev_antes": {},
+  "fecha": "28/11",
+  "noche": true,
+  "nombre": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
+  "num": 724,
+  "participantes": 18,
+  "sello": {
+   "Panchok-bloody-Lisenin": ""
+  },
+  "sv": "WOF",
+  "t": "2026-11-28T22:10:53Z",
+  "tabla": [
+   [
+    "Panchok-bloody-Lisenin",
+    "Campeón",
+    10000
+   ],
+   [
+    "last-lizenin",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Colesito-Fabris-marcos",
+    "Subcampeón",
+    1875
    ]
   ],
   "v": 2

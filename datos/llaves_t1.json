@@ -42345,7 +42345,7 @@
       [
        "LV",
        "IBAN🇦🇷",
-       "ZBK🇪🇸",
+       "ZBK",
        "CULT"
       ],
       "LV",
@@ -42600,7 +42600,7 @@
     1250
    ],
    [
-    "ZBK🇪🇸",
+    "ZBK",
     "Octavos",
     1250
    ]
@@ -70640,6 +70640,116 @@
   ],
   "ver": {
    "min": 71,
+   "v": 1
+  }
+ },
+ "724": {
+  "dia": "2026-11-28",
+  "escala": "16+",
+  "fecha": "28/11",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1576343469255958791"
+  ],
+  "n": 724,
+  "nombre": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
+  "participantes": 18,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Dominick 🇵🇪",
+       "Zaphyro🇵🇪",
+       "R-Flow 🇪🇸"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Krish 🇪🇸",
+       "Last🇺🇾",
+       "DarkoMC🇲🇽"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Panchock🇨🇱",
+       "bloody",
+       "Chop🇭🇳"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Vice 🇨🇷",
+       "Marcosq14",
+       "Monet 🇨🇳"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Panchok-Bloddy",
+       "last-lizenin"
+      ],
+      "Panchok-Bloddy",
+      "Walk-in 1: Panchok-Bloddy"
+     ],
+     [
+      [
+       "fabris-Rflow",
+       "Vice-Marcos"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Panchok-bloody-Lisenin",
+       "Colesito-Fabris-marcos"
+      ],
+      "Panchok-bloody-Lisenin",
+      "Walk-in 2: Colesito-Fabris-marcos"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "Panchok-bloody-Lisenin",
+    "Campeón",
+    10000
+   ],
+   [
+    "last-lizenin",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Colesito-Fabris-marcos",
+    "Subcampeón",
+    1875
+   ]
+  ],
+  "ver": {
+   "min": 62,
    "v": 1
   }
  }

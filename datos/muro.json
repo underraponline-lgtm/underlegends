@@ -8719,8 +8719,8 @@
 "tipo": "resnoche",
 "t": "2026-11-29T08:00:00Z",
 "dia": "2026-11-28",
-"eventos": 2,
-"part": 22,
+"eventos": 3,
+"part": 40,
 "campeones": [
 {
 "ev": "CHOP COMPE x LA CREW",
@@ -8743,9 +8743,26 @@
 "xervoe"
 ]
 ]
+},
+{
+"ev": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
+"sv": "WOF",
+"ll": 724,
+"quien": [
+[
+"Panchok-bloody-Lisenin",
+""
+]
+]
 }
 ],
 "suman": [
+{
+"n": "Panchok-bloody-Lisenin",
+"k": "",
+"pts": 10000,
+"ev": 1
+},
 {
 "n": "Panchok",
 "k": "panchok",
@@ -8757,12 +8774,6 @@
 "k": "xervoe",
 "pts": 7500,
 "ev": 1
-},
-{
-"n": "Colesito",
-"k": "colesito",
-"pts": 5000,
-"ev": 1
 }
 ],
 "suben": [
@@ -8770,7 +8781,7 @@
 "n": "Salmón",
 "k": "",
 "de": 549,
-"a": 449
+"a": 450
 },
 {
 "n": "Xervoe",
@@ -8792,6 +8803,12 @@
 "que": "primer",
 "ev": "RED BULL NACIONAL ANDES T.5",
 "desde": 160
+},
+{
+"n": "Panchok-bloody-Lisenin",
+"k": "",
+"que": "debut",
+"ev": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪"
 }
 ]
 }

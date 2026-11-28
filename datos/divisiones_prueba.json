@@ -3264,6 +3264,14 @@
      []
     ],
     [
+     "Colesito-Fabris-marcos",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
      "Denik",
      0,
      0,
@@ -3336,6 +3344,14 @@
      []
     ],
     [
+     "Panchok-bloody-Lisenin",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
      "Provenza",
      0,
      0,
@@ -3393,6 +3409,14 @@
     ],
     [
      "ikonoxx",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
+     "last-lizenin",
      0,
      0,
      5,
@@ -4073,7 +4097,7 @@
   "Yor": 976,
   "Yukan": 1009,
   "ZAFK": 974,
-  "ZBK🇪🇸": 988,
+  "ZBK": 988,
   "Zafka": 993,
   "Zaik": 869,
   "Zamo": 1026,
@@ -4597,6 +4621,15 @@
    0,
    0,
    7500,
+   0
+  ],
+  "Colesito-Fabris-marcos": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   2062,
    0
   ],
   "CrisZJ": [
@@ -5301,6 +5334,15 @@
    11250,
    0
   ],
+  "Panchok-bloody-Lisenin": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   11000,
+   0
+  ],
   "Paria": [
    0,
    3750,
@@ -5715,6 +5757,15 @@
    0,
    0
   ],
+  "last-lizenin": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   5775,
+   0
+  ],
   "mats": [
    0,
    0,
@@ -5800,6 +5851,7 @@
   "Cajita": 2200,
   "Chop": 8500,
   "Colesito": 7500,
+  "Colesito-Fabris-marcos": 2062,
   "CrisZJ": 17295,
   "Cronox": 15750,
   "DEATH ROW": 22500,
@@ -5878,6 +5930,7 @@
   "Over": 58500,
   "PRAISERIZA": 15750,
   "Panchok": 11250,
+  "Panchok-bloody-Lisenin": 11000,
   "Paria": 3750,
   "Player": 3750,
   "Prosu": 6062,
@@ -5924,6 +5977,7 @@
   "crakero": 7500,
   "dxg": 3300,
   "ikonoxx": 3750,
+  "last-lizenin": 5775,
   "mats": 23250,
   "replisan": 6000,
   "romeo": 7500,

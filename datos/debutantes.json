@@ -957,6 +957,18 @@
    "vence": "2026-11-01T00:48:12+00:00",
    "vencido": true
   },
+  "Colesito-Fabris-marcos": {
+   "chat": "2026-11-28",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-28T21:06:10+00:00",
+   "did": "",
+   "evento": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
+   "n": 724,
+   "sv": "WOF",
+   "vence": "2026-12-05T21:06:10+00:00",
+   "vencido": false
+  },
   "Colo": {
    "avisado": "2026-10-25",
    "chat": "2026-10-25",
@@ -3277,6 +3289,18 @@
    "vence": "2026-10-28T19:03:49+00:00",
    "vencido": true
   },
+  "Panchok-bloody-Lisenin": {
+   "chat": "2026-11-28",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-28T21:06:10+00:00",
+   "did": "",
+   "evento": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
+   "n": 724,
+   "sv": "WOF",
+   "vence": "2026-12-05T21:06:10+00:00",
+   "vencido": false
+  },
   "PeneEscrotoPene": {
    "con": null,
    "cumplido": "",
@@ -4682,6 +4706,18 @@
    "n": 609,
    "sv": "FFA",
    "vence": "2026-11-19T01:06:26+00:00",
+   "vencido": false
+  },
+  "last-lizenin": {
+   "chat": "2026-11-28",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-28T21:06:10+00:00",
+   "did": "",
+   "evento": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
+   "n": 724,
+   "sv": "WOF",
+   "vence": "2026-12-05T21:06:10+00:00",
    "vencido": false
   },
   "lil": {

@@ -2550,5 +2550,31 @@
   "sv": "CH",
   "t_pregunta": "2026-11-28T07:54:08+00:00"
  },
+ "1576320662232891554": {
+  "autor": "1364747464170668042",
+  "canal": "1309234583023124531",
+  "canal_pregunta": "",
+  "cuando": "2026-11-28T19:35:32.498000+00:00",
+  "donde": "",
+  "evento": "CHOP COMPE x LA CREW",
+  "fecha": "28/11",
+  "llave": "1576320662232891554",
+  "pregunta": "",
+  "preguntada": "2026-11-28 5:10 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "GCNEHITOR 🇻🇪",
+     "Domi🇵🇪"
+    ],
+    "ronda": "OCTAVOS"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": true,
+  "staff_probado": true,
+  "sv": "ACAD",
+  "t_pregunta": ""
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }
