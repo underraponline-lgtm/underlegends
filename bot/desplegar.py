@@ -65,7 +65,9 @@ MODULOS = ('worker.js', 'avisos.js', 'llave_vivo.js', 'antiraid.js', 'crews.js',
            # 🎫 `pase_dc.js` desde el 28/11/2026 (los botones del cartel de #pase-rapero): worker.js lo importa
            'pase_dc.js', 'foros.js',
            # 🎀 `deco.js` desde el 28/11/2026 (la decoración de DRA): la importan buzon_vista.js, recibidor.js, nuevos.js y pase_dc.js
-           'deco.js')
+           'deco.js',
+           # 🙋 `presentate.js` desde el 28/11/2026 («preséntate» en DRA): lo importan worker.js y avisos.js
+           'presentate.js')
 #: de dónde sale cada módulo, si no está en `bot/` con su nombre. 🔑 `llave_vivo.js` es EL lector de la página
 #: (`bot/paginas/llave_vivo.js`): el vigía lo usa para «te toca» (`turnos()` en avisos.js). Un solo archivo para
 #: los dos —si fueran dos copias, la página y el aviso leerían distinto la misma llave—

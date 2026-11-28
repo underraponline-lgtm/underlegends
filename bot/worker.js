@@ -56,6 +56,8 @@ import * as V from './vista.js';
 import * as NU from './nuevos.js';
 // 🚪 el recibidor de DRA (28/11/2026): la ruta del grabador y el botón «Lo recibo yo». Todo vive en bot/recibidor.js
 import * as RC from './recibidor.js';
+// 🙋 «preséntate» en DRA (28/11/2026): la ruta del grabador y «Cobrar mi drop». Todo vive en bot/presentate.js
+import * as PRS from './presentate.js';
 // 🎧 «Ahora mismo» (28/11/2026): las llamadas públicas de los socios, para la página. Todo vive en bot/ahora.js
 import * as AH from './ahora.js';
 // 🎙️💎 los eventos grabados con el Premium (28/11/2026): 30 s para todos, tu batalla entera, el evento para el Pase. bot/grabados.js
@@ -4300,6 +4302,12 @@ async function tarjetaBuzon(env, id, guild) {
   if (Array.isArray(g.cs) && !g.cs.length && !(g.bl && g.bl.length) && !ligasDe(g).length) return null;
   return carta(k, g, cartaQueAbre(g, guild), null, id, meta ? JSON.parse(meta) : {}, aquiEs(guild));
 }
+/** 🙋 La carta de la respuesta a una presentación (bot/presentate.js): la imagen de su `/card` en DRA, o `null` */
+async function cartaPresentate(env, id) {
+  const cs = await tarjetaBuzon(env, id, PRS.GUILD_DRA);
+  const gal = (cs || []).find((c) => c && c.type === COMP.GALERIA && Array.isArray(c.items) && c.items.length);
+  return gal ? gal.items[0] : null;
+}
 
 // 🃏 QUÉ CARTA ABRE `/card` (y el botón «Cartas» de `/perfil` y `/vitrina`): una sola regla para los dos lugares
 function cartaQueAbre(g, guild) {
@@ -5749,6 +5757,10 @@ export default {
     if (camino === '/recibidor' && req.method === 'POST') return esCiclo ? RC.ruta(req, env) : new Response('', { status: 403 });
     // 👋 y los que entraron a DRA (grabador/bienvenida.js): su fila para «Lo recibo yo»
     if (camino === '/recibidor-entro' && req.method === 'POST') return esCiclo ? RC.rutaEntro(req, env) : new Response('', { status: 403 });
+    // 🙋 «preséntate» (28/11/2026): una presentación en •「🙋」preséntate que escucha el grabador (grabador/presentate.js)
+    if (camino === '/presentate' && req.method === 'POST') {
+      return esCiclo ? PRS.ruta(req, env, { carta: (id) => cartaPresentate(env, id) }) : new Response('', { status: 403 });
+    }
     // 🎧 «Ahora mismo» (28/11/2026): GET público (la página, por el borde) y POST del grabador con la clave. bot/ahora.js
     if (camino === '/ahora') return AH.ruta(req, env, esCiclo);
     // 🎙️💎 los eventos grabados (28/11/2026): la lista sellada (con la sesión), el audio con Range y lo del motor (clave del ciclo)
@@ -6104,6 +6116,12 @@ export default {
         const esperarR = frenado(idDe(i), 'click');
         if (esperarR) return espera(esperarR);
         return que === 'rcb' ? RC.boton(i, env, ctx, DUENO) : RC.saludarBoton(i, env, ctx);
+      }
+      // ── 🙋 «Cobrar mi drop» de la respuesta a una presentación (`prs:cobrar:<quien>[:<verificar>]`). Ver bot/presentate.js
+      if (que === 'prs') {
+        const esperarP = frenado(idDe(i), 'click');
+        if (esperarP) return espera(esperarP);
+        return PRS.boton(i, env, ctx, DUENO);
       }
       // ── 👋 la bienvenida de DRA (grabador/bienvenida.js): el menú «¿Tienes una duda?» (`bvd:faq`, la respuesta fija, sólo
       // para quien pregunta) y «🎁 Reclamar premio» (`bvp:<canal>`: la prueba del Pase Premium de quien toca, bot/premium_regalos.js)

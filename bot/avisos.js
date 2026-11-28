@@ -55,6 +55,8 @@ import * as NU from './nuevos.js';
 // 🎁 la prueba del Pase Premium y la temporada por jugar un evento de nuevos (28/11/2026): bot/premium_regalos.js
 import * as PRG from './premium_regalos.js';
 import * as RC from './recibidor.js';
+// 🙋 «preséntate» en DRA (28/11/2026): quién se presentó (sin el texto) y su drop, una vez por cuenta. bot/presentate.js
+import * as PRS from './presentate.js';
 // 📬 el buzón en hilos privados de DRA (28/11/2026): lee la bandeja de la campana. Ver bot/buzon.js
 import * as BZ from './buzon.js';
 import * as AH from './ahora.js';
@@ -10122,6 +10124,8 @@ export class Avisos {
       NU.nuevosTablas(this.sql);
       // 🚪 EL RECIBIDOR DE DRA (28/11/2026): las preguntas (sin el texto) y quién recibió a quién, en bot/recibidor.js
       RC.recibidorTablas(this.sql);
+      // 🙋 «PRESÉNTATE» EN DRA (28/11/2026): quién se presentó y si cobró su drop, en bot/presentate.js
+      PRS.presentateTablas(this.sql);
       // 🎁 LA PRUEBA DEL PASE PREMIUM (28/11/2026): una por cuenta, en bot/premium_regalos.js
       PRG.regalosTablas(this.sql);
       // 📬 EL BUZÓN EN HILOS PRIVADOS DE DRA (28/11/2026): qué hilo se abrió, qué salió y quién no quiere. Ver bot/buzon.js
@@ -10905,6 +10909,9 @@ export class Avisos {
       if (ruta === '/recibidor-saludar') return json(RC.saludar(this, d, Date.now()));
       // 👋 los que entraron a DRA (grabador/bienvenida.js), para el «Lo recibo yo» del aviso de los recibidores
       if (ruta === '/recibidor-entro') return json(RC.entro(this, d, Date.now()));
+      // 🙋 «preséntate»: una presentación y «Cobrar mi drop» (sólo del Worker: no están en `RUTAS`). Ver bot/presentate.js
+      if (ruta === '/presentate-pedir') return json(PRS.pedir(this, d, Date.now(), DUENO));
+      if (ruta === '/presentate-cobrar') return json(PRS.cobrar(this, d, Date.now(), DUENO));
       if (ruta === '/primerizos-ciclo') {
         if (!d || !Array.isArray(d.una) || !Array.isArray(d.frio) || d.una.length > 600 || d.frio.length > 300) return json({ error: 'datos' }, 400);
         // 🧪 los del grupo sin aviso se anotan la primera vez que aparecen (desde ahí se mide si volvieron solos), y la
@@ -11632,6 +11639,8 @@ export class Avisos {
       try { await NU.vencerYEditar(this, ahora, DUENO); } catch (e) { /* el próximo intento, en una hora */ }
       // 🚪 y los recibidos que jugaron su primer evento: le cuentan a su recibidor, y a los 3, el Pase Premium
       try { await RC.revisar(this, ahora, DUENO); } catch (e) { /* el próximo intento, en una hora */ }
+      // 🙋 y los que se presentaron sin estar verificados y ya lo están: su drop, solo
+      try { PRS.revisar(this, ahora, DUENO); } catch (e) { /* el próximo intento, en una hora */ }
       // 🎁 y las pruebas del Pase Premium que terminan mañana: un aviso a la campana, una vez
       try { PRG.revisar(this, ahora); } catch (e) { /* el próximo intento, en una hora */ }
     }
@@ -15487,6 +15496,8 @@ export class Avisos {
     try { PRG.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     // 🚪 y lo del recibidor (28/11/2026): sus preguntas, sus saludos y a quién recibió (ver `olvidar()` en bot/recibidor.js)
     try { RC.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
+    // 🙋 y su presentación (28/11/2026): la fila que dice que se presentó y si cobró su drop (bot/presentate.js)
+    try { PRS.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     // 📬 y su buzón (28/11/2026): lo que salió, si lo apagó, y sus hilos vivos se borran en la ronda siguiente. bot/buzon.js
     try { BZ.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     // 🎙️ y sus batallas grabadas (28/11/2026): su ID sale del índice y esas batallas se retiran (tienen su voz). bot/grabados.js
@@ -17455,6 +17466,8 @@ export class Avisos {
     try { TI.tiendaMudar(this, viejo, nuevo); } catch (e) { fallas.push('tienda'); }
     // 🚪 y lo del recibidor: preguntas, recibidos, saludos y la marca de su premio (ver `mudar()` en bot/recibidor.js)
     try { RC.mudar(this, viejo, nuevo); } catch (e) { fallas.push('recibidor'); }
+    // 🙋 y su presentación: la cuenta nueva no cobra otro drop por presentarse (ver `mudar()` en bot/presentate.js)
+    try { PRS.mudar(this, viejo, nuevo); } catch (e) { fallas.push('presentate'); }
     // 📬 y su buzón: lo que ya salió en Discord, si lo apagó y sus hilos (ver `mudar()` en bot/buzon.js)
     try { BZ.mudar(this, viejo, nuevo); } catch (e) { fallas.push('buzon'); }
     // 🎙️ «tu batalla» grabada sigue a la cuenta (bot/grabados.js)
