@@ -225,7 +225,7 @@
   "tg_c": {
    "bestia": 2,
    "clasico": 3,
-   "dg": 63,
+   "dg": 64,
    "fg": 14,
    "fp": 2,
    "riv": 60,
@@ -20124,7 +20124,7 @@
    "clasico": 2,
    "dg": 6,
    "fp": 1,
-   "riv": 16,
+   "riv": 15,
    "venc": 6,
    "vengo": 1
   },

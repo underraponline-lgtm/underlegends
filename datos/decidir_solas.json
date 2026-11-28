@@ -3361,6 +3361,30 @@
      396
     ]
    }
+  },
+  {
+   "id": "c2fdee12f2",
+   "tipo": "Nombre desconocido",
+   "sec": "EL ONMITRIX VOL 1 · CH · 23/09 · #568",
+   "que": "¿Quién es «ZBK🇪🇸»?",
+   "r": "Es alguien nuevo: alta con su cuenta 1088155000393437375",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con su Discord (1088155000393437375)",
+   "t": 1795903380373,
+   "filas": [
+    1080
+   ],
+   "variantes": [
+    "ZBK🇪🇸"
+   ],
+   "escribio": {
+    "alta": [
+     "ZBK",
+     "1088155000393437375"
+    ]
+   }
   }
  ],
  "deshechas": []

@@ -1741,12 +1741,12 @@
    ],
    "semillero": {
     "nuevos": {
+     "URBF": 2,
      "FFA": 5,
      "DDF": 4,
      "FRZ": 5,
      "CH": 5,
-     "WOF": 1,
-     "URBF": 2
+     "WOF": 1
     },
     "gente": {
      "FFA": 68,
