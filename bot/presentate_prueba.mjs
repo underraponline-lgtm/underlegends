@@ -16,6 +16,8 @@ import * as G from '../grabador/presentate.js';
 import * as RC from './recibidor.js';
 import * as VD from './verificar_dc.js';
 import * as V from './vista.js';
+import * as BZ from './buzon.js';
+import * as BV from './buzon_vista.js';
 
 let fallas = 0, bien = 0;
 const ok = (c, t, extra) => {
@@ -100,38 +102,36 @@ function topes(m, que) {
 }
 const CARTA = { media: { url: 'https://pub.r2.dev/fulano/servidor.webp' }, description: 'Carta servidor de Fulano' };
 {
-  const m = P.respuestaMsg({ quien: QUIEN, canal: CANAL, carta: CARTA, verificado: true, pago: 'nuevo', busca: ['competir'], links: LINKS, ev: 0 });
-  topes(m, 'la respuesta (con carta y drop)');
+  // 🙋 lo suyo, sólo para él (el efímero del formulario): la carta, el drop, los pasos
+  const m = P.listoMsg({ quien: QUIEN, canal: CANAL, msg: '900000000000000777', carta: CARTA, verificado: true, pago: 'nuevo', busca: ['competir'], links: LINKS, ev: 0 });
+  topes(m, '«¡Listo!» (con carta y drop)');
   const bs = todos(m).filter((c) => c.type === 2);
+  ok((m.flags & 64) && JSON.stringify(m.allowed_mentions) === '{"parse":[]}' && !textos(m).includes('<@'),
+    '«¡Listo!» es efímero y sin menciones (no hay a quién avisar)');
   ok(todos(m).some((c) => c.type === 12 && c.items[0].media.url === CARTA.media.url), 'con carta: la imagen de su /card arriba');
-  ok(bs.some((b) => b.custom_id === 'rsal:' + QUIEN + ':' + CANAL) && bs.some((b) => b.custom_id === 'dd:drop:x:' + QUIEN)
-    && !bs.some((b) => /^prs:/.test(b.custom_id || '')) && !bs.some((b) => b.label === 'Verificarme'),
-  'verificado y cobrado: «Saludar», «Abrir mi drop» (el dd:drop de siempre) y nada de verificarse');
+  ok(bs.some((b) => b.url && b.url.endsWith('/' + CANAL + '/900000000000000777')) && bs.some((b) => b.custom_id === 'dd:drop:x:' + QUIEN)
+    && !bs.some((b) => /^prs:|^rsal:/.test(b.custom_id || '')) && !bs.some((b) => b.label === 'Verificarme'),
+  'verificado y cobrado: «Ver mi presentación», «Abrir mi drop» (el dd:drop de siempre), sin saludarse a sí mismo ni verificarse');
   ok(textos(m).includes('<#' + LINKS.eventos + '>') && textos(m).includes('<#' + LINKS.nuevos + '>')
     && bs.some((b) => b.label === 'Eventos de hoy') && bs.some((b) => b.label === 'Para los nuevos'),
   'busca competir con 0 eventos: los eventos de hoy y «Para los nuevos»');
-  const m2 = P.respuestaMsg({ quien: QUIEN, canal: CANAL, carta: null, verificado: false, pago: 'pendiente', busca: ['competir'], links: LINKS, ev: 5 });
-  topes(m2, 'la respuesta (sin carta, pendiente)');
+  const m2 = P.listoMsg({ quien: QUIEN, canal: CANAL, msg: '900000000000000777', carta: null, verificado: false, pago: 'pendiente', busca: ['competir'], links: LINKS, ev: 5 });
+  topes(m2, '«¡Listo!» (sin carta, pendiente)');
   const bs2 = todos(m2).filter((c) => c.type === 2);
   ok(!todos(m2).some((c) => c.type === 12) && textos(m2).includes('Verifícate en <#' + LINKS.verificar + '>') && textos(m2).includes('cobrar tu premio')
     && bs2.some((b) => b.custom_id === 'prs:cobrar:' + QUIEN + ':' + LINKS.verificar) && bs2.some((b) => b.label === 'Verificarme')
     && !bs2.some((b) => /^dd:/.test(b.custom_id || '')), 'sin verificar: «verifícate y te sale tu tarjeta», «verifícate para cobrar», «Cobrar mi drop»');
   ok(!bs2.some((b) => b.label === 'Para los nuevos') && !textos(m2).includes('primera vez'), 'con 5 eventos: «Para los nuevos» no va');
-  const m3 = P.respuestaMsg({ quien: QUIEN, canal: CANAL, verificado: true, pago: 'nuevo', busca: ['aprender', 'cypher'], links: LINKS, ev: 1 });
+  const m3 = P.listoMsg({ quien: QUIEN, canal: CANAL, verificado: true, pago: 'nuevo', busca: ['aprender', 'cypher'], links: LINKS, ev: 1 });
   ok(textos(m3).includes('<#' + LINKS.primeros + '>') && (textos(m3).match(/cypher de voz/g) || []).length === 1
     && todos(m3).some((c) => c.label === 'Cypher primeros pasos'), 'aprender o cypher: el cypher «primeros pasos», una sola vez aunque digan los dos');
-  const m4 = P.respuestaMsg({ quien: QUIEN, canal: CANAL, verificado: true, pago: 'nuevo', busca: ['comunidad'], links: LINKS, ev: 9 });
+  const m4 = P.listoMsg({ quien: QUIEN, canal: CANAL, verificado: true, pago: 'nuevo', busca: ['comunidad'], links: LINKS, ev: 9 });
   ok(textos(m4).includes('<#' + LINKS.conversacion + '>') && textos(m4).includes('<#' + LINKS.crews + '>') && todos(m4).some((c) => c.label === 'Las crews'),
     'comunidad: #conversacion y las crews');
-  const m5 = P.respuestaMsg({ quien: QUIEN, canal: CANAL, verificado: true, pago: 'nuevo', busca: [], links: {}, ev: 0 });
-  topes(m5, 'la respuesta sin canales encontrados');
+  const m5 = P.listoMsg({ quien: QUIEN, canal: CANAL, verificado: true, pago: 'nuevo', busca: [], links: {}, ev: 0 });
+  topes(m5, '«¡Listo!» sin canales encontrados');
   ok(textos(m5).includes('#eventos-hoy') && !todos(m5).some((c) => c.type === 2 && c.style === 5 && /channels\/\d+\/$/.test(c.url || '')),
     'sin los canales: el nombre escrito y sin links rotos');
-  const m6 = P.respuestaMsg({ quien: QUIEN, canal: CANAL, verificado: true, pago: 'ya', otra: true, busca: ['competir'], links: LINKS, ev: 0 });
-  ok(textos(m6).includes('uno por cuenta') && !todos(m6).some((c) => /^dd:|^prs:/.test(c.custom_id || '')), 'otra vez y ya cobrado: sin botón de drop');
-  const pl = P.plantillaMsg(QUIEN, LINKS);
-  topes(pl, 'la plantilla');
-  ok(textos(pl).includes(P.plantillaTexto()) && P.PLANTILLA.campos.every((c) => textos(pl).includes(c[1])), 'la plantilla, entera y para copiar');
   for (const e of ['cobrado', 'ya', 'verificate', 'sin_presentacion', 'red']) topes(P.cobrarMsg({ estado: e }, QUIEN, LINKS.verificar), 'cobrar: ' + e);
   ok((P.cobrarMsg({ estado: 'cobrado' }, QUIEN).flags & 64) && JSON.stringify(P.cobrarMsg({ estado: 'cobrado' }, QUIEN)).includes('dd:drop:x:' + QUIEN),
     'cobrado: sólo él lo ve, con «Abrir mi drop»');
@@ -140,6 +140,25 @@ const CARTA = { media: { url: 'https://pub.r2.dev/fulano/servidor.webp' }, descr
     'después de cobrar: el botón pasa a «Abrir mi drop», sin que suene nadie');
   ok(P.ROL_MIEMBRO === G.ROL_MIEMBRO && P.ROL_MIEMBRO === VD.ROL_MIEMBRO && P.MAX_TEXTO === G.MAX_TEXTO,
     'el rol de Miembro y el tope de letras: iguales en el Worker, el grabador y la verificación');
+  ok(P.REACCION.real === '👋' && P.REACCION.plantilla === '📌' && [P.REACCION.real, P.REACCION.plantilla].every((x) => G.REACCIONES.includes(x)),
+    'las reacciones del Worker son las que el grabador acepta');
+
+  // 📬 el aviso a su buzón (escribiendo en el chat): lo que dice, y cómo se ve en su hilo privado y en la campana
+  const a1 = P.avisoBuzon('nuevo', ['competir'], 0), a2 = P.avisoBuzon('pendiente', ['comunidad'], 9);
+  ok(a1.titulo.length <= 120 && a1.cuerpo.length <= 240 && a2.cuerpo.length <= 240 && /ya es tuyo/.test(a1.cuerpo) && /Evento de Nuevos/.test(a1.cuerpo)
+    && /^Verifícate para cobrar/.test(a2.cuerpo) && a2.url === V.URL_VINCULAR && /crew/.test(a2.cuerpo) && !/[—]/.test(a1.cuerpo + a2.cuerpo)
+    && !VOS.test(a1.cuerpo + a2.cuerpo), 'el aviso del buzón: cabe en la campana (120 y 240), cobrado o «verifícate para cobrar», con su paso');
+  ok(BZ.TIPOS[P.BANDEJA_TIPO] && !BZ.NO_PASA.includes(P.BANDEJA_TIPO) && BV.ICONOS[P.BANDEJA_TIPO], 'el tipo `presento` va a su hilo privado, con su ícono');
+  const it1 = { quien: QUIEN, clave: P.BANDEJA_CLAVE, tipo: P.BANDEJA_TIPO, t: AHORA, titulo: a1.titulo, cuerpo: a1.cuerpo, url: a1.url };
+  const it2 = Object.assign({}, it1, { titulo: a2.titulo, cuerpo: a2.cuerpo, url: a2.url });
+  const ctxB = { clave: 'nube', cs: ['servidor'], ahora: AHORA };
+  ok(BV.imagenDe(it1, ctxB).includes('/nube/servidor.webp') && BV.imagenDe(it1, {}).includes('/discord/buzon/tarjeta.png'),
+    'su imagen es SU carta (la de /card); sin carta, el ícono de la tarjeta');
+  ok(BV.accionDe(it1).custom_id === 'dd:drop:x:' + QUIEN && BV.accionDe(it2).url === V.URL_VINCULAR,
+    'su botón: «Abrir mi drop» (cobrado) o «Verificarme» (pendiente)');
+  const hilo = BV.mensajeHilo(QUIEN, [it1], ctxB);
+  ok(JSON.stringify(hilo).includes('/nube/servidor.webp') && JSON.stringify(hilo).includes('dd:drop:x:' + QUIEN) && textos(hilo).includes('Te presentaste'),
+    'y así llega a su hilo privado del buzón: el aviso, su carta y «Abrir mi drop»');
 }
 
 // ── 3. el grabador ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -156,7 +175,7 @@ const CARTA = { media: { url: 'https://pub.r2.dev/fulano/servidor.webp' }, descr
   const pedidos = [];
   let contesta = null;
   globalThis.fetch = async (url, op = {}) => {
-    pedidos.push({ url: String(url), cuerpo: op.body ? JSON.parse(op.body) : null, h: op.headers || {} });
+    pedidos.push({ url: String(url), metodo: op.method || 'GET', cuerpo: op.body ? JSON.parse(op.body) : null, h: op.headers || {} });
     if (String(url).endsWith('/presentate')) return new Response(JSON.stringify(contesta), { status: 200 });
     return new Response('{"id":"1"}', { status: 200 });
   };
@@ -177,16 +196,18 @@ const CARTA = { media: { url: 'https://pub.r2.dev/fulano/servidor.webp' }, descr
     channel: { id: o.canal || '222222222222222001', permissionsFor: () => ({ has: () => o.permisos !== false }) },
     mentions: { users: new Map((o.menciones || []).map((x) => [x, { id: x }])), repliedUser: o.respondeA ? { id: o.respondeA } : null } });
   const SECRETO = 'AKA: Fulanito\nPaís: Chile\nTu estilo: técnico';
-  contesta = { ok: true, estado: 'nuevo', pago: 'nuevo', responder: P.respuestaMsg({ quien: '700000000000000001', canal: '222222222222222001', verificado: true, pago: 'nuevo', links: LINKS }),
-    aviso: { nuevo: '700000000000000001', msg: '80000000000000' + '0001', canal: '222222222222222001', aka: 'Fulanito', pais: 'Chile', busca: ['competir'] } };
+  contesta = { ok: true, estado: 'nuevo', pago: 'nuevo', reaccion: P.REACCION.real,
+    aviso: { nuevo: '700000000000000001', msg: '80000000000000' + '0001', canal: '222222222222222001', aka: 'Fulanito', pais: 'Chile', busca: ['competir'],
+      saludo: '222222222222222007' } };
   await R.recibir(msj(SECRETO, { roles: [G.ROL_MIEMBRO] }));
   const alW = pedidos.find((p) => p.url === 'https://w/presentate');
-  const resp = pedidos.find((p) => p.url.endsWith('/channels/222222222222222001/messages'));
+  const reac = pedidos.find((p) => p.metodo === 'PUT' && /\/channels\/222222222222222001\/messages\/\d+\/reactions\//.test(p.url));
   ok(alW && alW.h['x-lg-ciclo'] === 'k' && alW.cuerpo.texto === SECRETO && alW.cuerpo.autor === '700000000000000001' && alW.cuerpo.g === G.GUILD_DRA
     && alW.cuerpo.miembro === true && alW.cuerpo.links.primeros === '222222222222222006' && alW.cuerpo.links.crews === '222222222222222008',
   'al Worker: con la clave del ciclo, el texto, quién, si tiene el Miembro y los canales de los links');
-  ok(resp && resp.cuerpo.message_reference.message_id === alW.cuerpo.msg && JSON.stringify(resp.cuerpo.allowed_mentions) === '{"parse":[],"replied_user":true}'
-    && resp.cuerpo.flags === 32768, 'la respuesta: contestando al mensaje, sólo le suena a quien se presentó');
+  ok(reac && reac.url.endsWith('/' + alW.cuerpo.msg + '/reactions/' + encodeURIComponent('👋') + '/@me') && reac.h.Authorization === 'Bot t'
+    && !pedidos.some((p) => p.metodo === 'POST' && p.url.endsWith('/channels/222222222222222001/messages')),
+  '📬 en el canal NO se publica nada: sólo la reacción 👋 a su presentación (lo suyo va a su buzón)');
   ok(!pedidos.some((p) => p.url.endsWith('/channels/222222222222222002/messages')) && timers.length === 1 && R.porAvisar.length === 1,
     'el aviso a los recibidores no sale enseguida: espera el minuto, como la bienvenida');
   // dos más en el mismo minuto (otras personas) y se cierra el minuto: UN aviso con los tres
@@ -198,8 +219,9 @@ const CARTA = { media: { url: 'https://pub.r2.dev/fulano/servidor.webp' }, descr
   await timers.shift()();
   const avs = pedidos.filter((p) => p.url.endsWith('/channels/222222222222222002/messages'));
   ok(avs.length === 1 && JSON.stringify(avs[0].cuerpo).includes('Se presentaron 3 personas') && JSON.stringify(avs[0].cuerpo.allowed_mentions) === '{"parse":[]}'
+    && JSON.stringify(avs[0].cuerpo).includes('rsal:700000000000000001:222222222222222007')
     && (JSON.stringify(avs[0].cuerpo).match(/"rcb:/g) || []).length === 3 && (JSON.stringify(avs[0].cuerpo).match(/"rsal:/g) || []).length === 3,
-  'el aviso de a tandas: uno con los tres, «Lo recibo yo» y «Saludar» de cada uno, sin que suene nadie');
+  'el aviso de a tandas: uno con los tres, «Lo recibo yo» y «Saludar» de cada uno (que saluda en #conversacion), sin que suene nadie');
   topes(avs[0].cuerpo, 'el aviso de los recibidores');
   ok(log.length && log.every((l) => !l.includes('Fulanito') && !l.includes('técnico') && !l.includes('700000000000000001')),
     'el log: ni el texto, ni el nombre, ni el ID', log.join(' | '));
@@ -227,7 +249,7 @@ const CARTA = { media: { url: 'https://pub.r2.dev/fulano/servidor.webp' }, descr
   contesta = Object.assign({}, contesta, { aviso: { nuevo: '7000000000000000c1', msg: '80000000000000c1', canal: '222222222222222001' } });
   const nAv = R.porAvisar.length;
   await R.recibir(msj('AKA: x\nPaís: y\nEstilo: z', { autor: '7000000000000000c1' }));
-  ok(R.porAvisar.length === nAv && pedidos.filter((p) => p.url.endsWith('/channels/222222222222222001/messages')).length >= 4, 'de madrugada: la respuesta sí, el aviso a los recibidores no');
+  ok(R.porAvisar.length === nAv && pedidos.filter((p) => p.metodo === 'PUT' && p.url.includes('/reactions/')).length >= 4, 'de madrugada: la reacción sí, el aviso a los recibidores no');
   // el tope del canal: 30 por hora
   R.horas = Array.from({ length: G.CANAL_HORA }, () => reloj - 1000);
   antes = cuantos();
@@ -238,6 +260,13 @@ const CARTA = { media: { url: 'https://pub.r2.dev/fulano/servidor.webp' }, descr
   const n0 = pedidos.length;
   await R.recibir(msj('jajaja', { autor: '7000000000000000e1' }));
   ok(pedidos.length === n0 + 1, 'si el Worker dice «nada», no se publica nada');
+  contesta = { ok: true, estado: 'plantilla', reaccion: P.REACCION.plantilla };
+  await R.recibir(msj('hola soy nuevo', { autor: '7000000000000000e2' }));
+  ok(pedidos.slice(-1)[0].metodo === 'PUT' && pedidos.slice(-1)[0].url.includes(encodeURIComponent('📌')), '«hola soy nuevo»: sólo 📌 (el panel fijado ya explica cómo)');
+  contesta = { ok: true, estado: 'nuevo', reaccion: '🔥' };
+  const n1 = pedidos.length;
+  await R.recibir(msj('AKA: x\nPaís: y', { autor: '7000000000000000e3' }));
+  ok(pedidos.length === n1 + 1, 'una reacción que no es de las dos: nada');
   // varios en un aviso: hasta 4 con botones y el resto en la lista
   const muchos = Array.from({ length: 7 }, (_, i) => ({ nuevo: '70000000000000010' + i, msg: '80000000000000010' + i, canal: '222222222222222001', aka: 'A' + i }));
   const am = G.avisoMsg(muchos);
@@ -356,30 +385,34 @@ if (!DatabaseSync) {
 
   // ── 5. la ruta del Worker y el botón, contra el objeto de verdad ───────────────────────────────────────────────
   const env = { AVISOS: { idFromName: () => 'liga', get: () => ({ fetch: (url, op) => o.fetch(new Request(url, op)) }) } };
-  const pedirR = async (d, Hh) => (await P.ruta(new Request('https://w/presentate', { method: 'POST', body: JSON.stringify(d) }), env, Hh)).json();
+  const pedirR = async (d) => (await P.ruta(new Request('https://w/presentate', { method: 'POST', body: JSON.stringify(d) }), env)).json();
+  const buzonDe = (q) => sql.exec("SELECT tipo, titulo, cuerpo, url, visto FROM bandeja WHERE quien = ? AND clave = 'presentate'", q).toArray()[0];
   const W1 = '600000000000000101';
   let w = await pedirR({ g: P.GUILD_DRA, canal: C1, autor: W1, msg: MSG(101), texto: 'AKA: Nube\nPaís: México\n¿Qué buscas acá? aprender', links: LINKS,
-    miembro: true }, { carta: async () => CARTA });
-  ok(w.ok && w.estado === 'nuevo' && w.pago === 'nuevo' && w.responder && w.aviso && w.aviso.aka === 'Nube' && w.aviso.busca.join() === 'aprender'
-    && JSON.stringify(w.responder).includes(CARTA.media.url) && JSON.stringify(w.responder).includes('dd:drop:x:' + W1),
-  'la ruta: presentación de verdad con el Miembro, la carta, el drop y el aviso', JSON.stringify(w).slice(0, 300));
+    miembro: true });
+  ok(w.ok && w.estado === 'nuevo' && w.pago === 'nuevo' && w.reaccion === '👋' && !w.responder && w.aviso && w.aviso.aka === 'Nube'
+    && w.aviso.busca.join() === 'aprender' && w.aviso.saludo === LINKS.conversacion && drops(W1).length === 1,
+  'la ruta del chat: 👋 y nada más para el canal, el drop, y el aviso a los recibidores (Saludar, en #conversacion)', JSON.stringify(w).slice(0, 300));
+  const b1 = buzonDe(W1);
+  ok(b1 && b1.tipo === 'presento' && b1.visto === 0 && /ya es tuyo/.test(b1.cuerpo) && /aprender/i.test(b1.cuerpo),
+    '📬 y lo suyo a su buzón: «tu drop ya es tuyo» y su paso (aprender), sin ver', JSON.stringify(b1));
   w = await pedirR({ g: P.GUILD_DRA, canal: C1, autor: '600000000000000102', msg: MSG(102), texto: 'hola soy nuevo', links: LINKS });
-  ok(w.ok && w.estado === 'plantilla' && JSON.stringify(w.responder).includes('AKA:') && !w.aviso, '«hola soy nuevo» por la ruta: la plantilla, sin aviso');
+  ok(w.ok && w.estado === 'plantilla' && w.reaccion === '📌' && !w.responder && !w.aviso && !buzonDe('600000000000000102'),
+    '«hola soy nuevo» por la ruta: sólo 📌, sin aviso ni buzón');
   w = await pedirR({ g: P.GUILD_DRA, canal: C1, autor: '600000000000000103', msg: MSG(103), texto: 'jajaja' });
   ok(w.ok && w.nada, 'la charla: nada (ni el objeto)');
   w = await pedirR({ g: '900000000000000001', canal: C1, autor: '600000000000000104', msg: MSG(104), texto: 'AKA: a\nPaís: b\nEstilo: c' });
   ok(w.ok === false, 'de otro servidor: no');
   w = await pedirR({ g: P.GUILD_DRA, canal: C1, autor: '600000000000000105', msg: MSG(105), texto: 'x'.repeat(P.MAX_TEXTO + 1) });
   ok(w.ok === false, 'más de 2.000 letras: no');
-  w = await pedirR({ g: P.GUILD_DRA, canal: C1, autor: '600000000000000106', msg: MSG(106), texto: 'AKA: Rayo\nPaís: Chile\nEstilo: flow' },
-    { carta: async () => { throw new Error('sin KV'); } });
-  ok(w.ok && w.responder && !JSON.stringify(w.responder).includes('"type":12') && JSON.stringify(w.responder).includes('prs:cobrar:600000000000000106'),
-    'sin carta (o si falla buscarla): «verifícate y te sale tu tarjeta» y el pendiente');
+  w = await pedirR({ g: P.GUILD_DRA, canal: C1, autor: '600000000000000106', msg: MSG(106), texto: 'AKA: Rayo\nPaís: Chile\nEstilo: flow' });
+  ok(w.ok && w.pago === 'pendiente' && /^Verifícate para cobrar/.test(buzonDe('600000000000000106').cuerpo),
+    'sin verificar: el drop pendiente, y su buzón dice «verifícate para cobrar»');
 
   // el botón
   const pedidos = [];
   globalThis.fetch = async (url, op = {}) => { pedidos.push({ url: String(url), metodo: op.method, cuerpo: op.body ? JSON.parse(op.body) : null }); return new Response('{}'); };
-  const pub = w.responder;
+  const pub = P.listoMsg({ quien: '600000000000000106', canal: C1, msg: MSG(106), verificado: false, pago: 'pendiente', links: LINKS });
   const clic = (quien, roles, cid = 'prs:cobrar:600000000000000106:' + LINKS.verificar) => ({ type: 3, application_id: 'app', token: 'tok',
     guild_id: P.GUILD_DRA, message: pub, member: { user: { id: quien }, roles }, data: { custom_id: cid } });
   const esperas = [];
@@ -396,7 +429,16 @@ if (!DatabaseSync) {
   const patch = pedidos.find((p) => p.metodo === 'PATCH' && p.url.endsWith('/messages/@original'));
   ok(resp.type === 6 && drops('600000000000000106').length === 1 && patch && !JSON.stringify(patch.cuerpo).includes('prs:cobrar')
     && JSON.stringify(patch.cuerpo).includes('dd:drop:x:600000000000000106') && pedidos.some((p) => p.metodo === 'POST' && JSON.stringify(p.cuerpo).includes('¡Listo!')),
-  'con el Miembro: cobra, el botón de la respuesta pasa a «Abrir mi drop» y le dice «¡Listo!»');
+  'con el Miembro: cobra, el botón de su efímero pasa a «Abrir mi drop» y le dice «¡Listo!»');
+  // la vuelta de cada hora: el pendiente que el ciclo trae como Miembro cobra, y su buzón se pisa (la misma fila, nueva otra vez)
+  const W9 = '600000000000000109';
+  await pedirR({ g: P.GUILD_DRA, canal: C1, autor: W9, msg: MSG(109), texto: 'AKA: Lento\nPaís: Perú' });
+  sql.exec("UPDATE bandeja SET visto = 1 WHERE quien = ? AND clave = 'presentate'", W9);
+  miembros(VER, NOV, W9);
+  P.revisar(o, AHORA, A.DUENO);
+  const b9 = buzonDe(W9);
+  ok(drops(W9).length === 1 && b9 && b9.visto === 0 && /es tuyo/.test(b9.cuerpo) && sql.exec("SELECT COUNT(*) AS n FROM bandeja WHERE quien = ? AND clave = 'presentate'", W9).toArray()[0].n === 1,
+    'se verifica: cobra solo, y su aviso del buzón pasa a «es tuyo» (la misma fila, sin ver otra vez)');
   resp = await (P.boton(clic('600000000000000106', [P.ROL_MIEMBRO]), env, ctx, A.DUENO)).json();
   await Promise.all(esperas.splice(0));
   ok(drops('600000000000000106').length === 1, 'tocarlo otra vez no da otro');
@@ -441,13 +483,16 @@ if (!DatabaseSync) {
       'sin qué busca, o con un dato de una letra, no cuenta');
     ok(P.seguro('<@123456789012345678> @everyone **hola** # titulo') === '@​everyone \\*\\*hola\\*\\* \\# titulo',
       'lo que escribió va sin menciones, sin @everyone y sin markdown que rompa el mensaje');
-    const pm = P.presentacionMsg({ quien: QUIEN, f: P.deModal(f1) });
+    const pm = P.presentacionMsg({ quien: QUIEN, f: P.deModal(f1), saludo: LINKS.conversacion });
     topes(pm, 'la presentación del formulario');
+    const caja = pm.components.find((c) => c.type === 17);
     ok(JSON.stringify(pm.allowed_mentions) === '{"parse":[]}' && textos(pm).includes('Presentación de <@' + QUIEN + '>') && textos(pm).includes('Algo más')
-      && !todos(pm).some((c) => c.type === 12), 'la presentación: «Presentación de @x» y sus datos, sin que suene nadie (la carta va en la respuesta)');
-    for (const [que, m] of [['confirmar (cobrado)', P.confirmMsg({ quien: QUIEN, canal: CANAL, msg: '900000000000000777', pago: 'nuevo' })],
-      ['confirmar (pendiente)', P.confirmMsg({ quien: QUIEN, canal: CANAL, msg: '900000000000000777', pago: 'pendiente', verificar: LINKS.verificar })],
-      ['ya te presentaste', P.yaMsg({ canal: CANAL, msg: '900000000000000777' })], ['faltan datos', P.faltanMsg({ campos: ['aka', 'pais'] })]]) {
+      && !todos(pm).some((c) => c.type === 12) && JSON.stringify(caja).includes('<@' + QUIEN + '>')
+      && !pm.components.some((c) => c.type === 10 && /<@/.test(c.content)),
+    'la presentación: sus datos, y la mención ADENTRO del recuadro (ahí no avisa: no tiene que sonarle a nadie), sin carta');
+    ok(todos(pm).some((c) => c.custom_id === 'rsal:' + QUIEN + ':' + LINKS.conversacion) && todos(pm).filter((c) => c.type === 2).length === 1,
+      'y un solo botón, «👋 Saludar», que saluda en #conversacion (el canal de presentaciones queda limpio)');
+    for (const [que, m] of [['ya te presentaste', P.yaMsg({ canal: CANAL, msg: '900000000000000777' })], ['faltan datos', P.faltanMsg({ campos: ['aka', 'pais'] })]]) {
       topes(m, que);
       ok(m.flags & 64, que + ': sólo lo ve quien lo mandó');
     }
@@ -498,24 +543,24 @@ if (!DatabaseSync) {
     rr = await (P.enviarModal(mandar(M1, VALS, [P.ROL_MIEMBRO]), envD, ctx, Hh, AHORA)).json();
     await quieto();
     const pubs = posts(PC), avs = posts('1575818748399714375');
-    ok(rr.type === 4 && (rr.data.flags & 64) && pubs.length === 2 && avs.length === 1,
-      'mandarlo: «publicando…» sólo para él, la presentación y la respuesta en el canal, y el aviso a los recibidores', JSON.stringify(dc.map((x) => x.metodo + ' ' + x.url)));
+    ok(rr.type === 4 && (rr.data.flags & 64) && pubs.length === 1 && avs.length === 1,
+      'mandarlo: «publicando…» sólo para él, la presentación (SÓLO ella) en el canal, y el aviso a los recibidores', JSON.stringify(dc.map((x) => x.metodo + ' ' + x.url)));
     ok(JSON.stringify(pubs[0].cuerpo).includes('Presentación de <@' + M1 + '>') && !JSON.stringify(pubs[0].cuerpo).includes(CARTA.media.url)
-      && JSON.stringify(pubs[0].cuerpo.allowed_mentions) === '{"parse":[]}' && pubs[0].h.Authorization === 'Bot tk',
-    'la presentación: sus datos, publicada por el bot, sin que suene nadie');
-    const rp1 = pubs[1].cuerpo;
-    ok(rp1.message_reference.message_id === '950000000000000001' && JSON.stringify(rp1.allowed_mentions) === '{"parse":[],"users":["' + M1 + '"]}'
-      && JSON.stringify(rp1).includes('dd:drop:x:' + M1) && JSON.stringify(rp1).includes('rsal:' + M1 + ':' + PC)
-      && JSON.stringify(rp1).includes(CARTA.media.url) && JSON.stringify(rp1).includes('Ésta es tu tarjeta')
-      && JSON.stringify(rp1).includes('<#1575818727922999296>'),
-    'la respuesta: contesta a la presentación, le suena sólo a él, con su carta, Saludar, Abrir mi drop y los pasos por lo que busca');
+      && JSON.stringify(pubs[0].cuerpo.allowed_mentions) === '{"parse":[]}' && pubs[0].h.Authorization === 'Bot tk'
+      && JSON.stringify(pubs[0].cuerpo).includes('rsal:' + M1 + ':882088482284122212') && !JSON.stringify(pubs[0].cuerpo).includes('dd:drop'),
+    'la presentación: sus datos y «Saludar» (en #conversacion), sin que suene nadie y sin nada suyo (ni carta ni drop)');
+    ok(!sql.exec("SELECT 1 FROM bandeja WHERE quien = ? AND clave = 'presentate'", M1).toArray().length,
+      'con el formulario no va nada a su buzón: ya lo vio todo en el efímero');
     ok(drops(M1).length === 1 && JSON.stringify(avs[0].cuerpo).includes('rcb:950000000000000001') && JSON.stringify(avs[0].cuerpo.allowed_mentions) === '{"parse":[]}',
       'el drop (una vez) y «Lo recibo yo» con la presentación');
     const rec = await al('recibidor-reclamar', { msg: '950000000000000001', quien: '500000000000000003' });
     ok(rec.estado === 'tuyo' && rec.nuevo === M1, '«Lo recibo yo» de una presentación del formulario funciona');
     const ed = editado();
-    ok(ed && JSON.stringify(ed.cuerpo).includes('¡Listo!') && JSON.stringify(ed.cuerpo).includes('/' + PC + '/950000000000000001') && (ed.cuerpo.flags & 64),
-      'y a él, sólo para él: «¡Listo! Ya te presentaste», con el link a su presentación');
+    ok(ed && JSON.stringify(ed.cuerpo).includes('¡Listo!') && JSON.stringify(ed.cuerpo).includes('/' + PC + '/950000000000000001') && (ed.cuerpo.flags & 64)
+      && JSON.stringify(ed.cuerpo).includes(CARTA.media.url) && JSON.stringify(ed.cuerpo).includes('dd:drop:x:' + M1)
+      && JSON.stringify(ed.cuerpo).includes('<#1575818727922999296>') && JSON.stringify(ed.cuerpo.allowed_mentions) === '{"parse":[]}',
+    'y a él, sólo para él, TODO lo suyo: «¡Listo!», su carta, «Abrir mi drop», sus pasos y el link a su presentación');
+    topes(ed.cuerpo, 'el efímero de «¡Listo!»');
     // otra vez: ni el formulario ni una segunda presentación
     const antes = posts(PC).length;
     rr = await (await P.botonModal(abrir(M1), envD, ctx, Hh)).json();
@@ -530,9 +575,10 @@ if (!DatabaseSync) {
     const M2 = '600000000000000202';
     rr = await (P.enviarModal(mandar(M2, { aka: 'Zurdo', pais: 'Chile', busca: ['comunidad'] }), envD, ctx, Hh, AHORA)).json();
     await quieto();
-    const r2 = posts(PC).slice(-1)[0].cuerpo;
+    const r2 = editado().cuerpo;
     ok(!drops(M2).length && JSON.stringify(r2).includes('prs:cobrar:' + M2) && JSON.stringify(r2).includes('Verifícate en <#1506094409438199988>')
-      && JSON.stringify(editado().cuerpo).includes('Cobrar mi drop'), 'sin verificar: se presenta igual, el drop queda pendiente («Cobrar mi drop»)');
+      && !JSON.stringify(posts(PC).slice(-1)[0].cuerpo).includes('prs:cobrar'),
+    'sin verificar: se presenta igual, y en su efímero el drop pendiente («Cobrar mi drop»), no en el canal');
     ok((await al('presentate-cobrar', { quien: M2, rol: true })).estado === 'cobrado' && drops(M2).length === 1, 'y lo cobra al verificarse, una vez');
     // el escrito en el canal y después el formulario: es la misma presentación
     const M3 = '600000000000000203';
@@ -565,7 +611,8 @@ if (!DatabaseSync) {
     const madrugada = Date.UTC(2026, 11, 3, 8, 0);
     await (P.enviarModal(mandar(M7, VALS), envD, ctx, Hh, madrugada)).json();
     await quieto();
-    ok(posts('1575818748399714375').length === nAv && posts(PC).slice(-1)[0].cuerpo.message_reference, 'de madrugada (ET): la presentación y la respuesta sí, el aviso no');
+    ok(posts('1575818748399714375').length === nAv && JSON.stringify(posts(PC).slice(-1)[0].cuerpo).includes('Presentación de <@' + M7 + '>'),
+      'de madrugada (ET): la presentación sí, el aviso a los recibidores no');
     // otro servidor
     rr = await (P.enviarModal(Object.assign(mandar('600000000000000208', VALS), { guild_id: '900000000000000001' }), envD, ctx, Hh, AHORA)).json();
     ok(rr.type === 4 && !esperas.length, 'desde otro servidor: no');

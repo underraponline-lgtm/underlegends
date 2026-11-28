@@ -1,8 +1,10 @@
 // 🙋 «PRESÉNTATE», LA PARTE QUE ESCUCHA (28/11/2026). En •「🙋」preséntate de DRA la gente escribe quién es: esto le
 // manda cada mensaje al Worker (`/presentate`, con la clave del ciclo, como el recibidor), que decide (bot/presentate.js:
-// si es una presentación de verdad, el drop, la respuesta) y devuelve qué publicar. Esto publica la respuesta contestando
-// al mensaje (sólo le suena a quien se presentó) y junta los avisos para •「🚪」recibidor: de día y de a tandas, un aviso
-// por minuto como mucho, igual que la bienvenida (grabador/bienvenida.js `HORAS` y `VENTANA_MS`).
+// si es una presentación de verdad, el drop, lo que va a su buzón) y devuelve qué reacción ponerle. 📬 EN EL CANAL NO SE
+// PUBLICA NADA (28/11/2026, Dlx: «que este mensaje no aparezca en preséntate. La cosa es que la gente vea las presentaciones
+// de los demás»): sólo la reacción (👋 a una presentación, 📌 a «hola soy nuevo»: el panel fijado lo explica). Lo suyo
+// (su carta, su drop, sus próximos pasos) ya lo dejó el Worker en su buzón. Y junta los avisos para •「🚪」recibidor: de
+// día y de a tandas, un aviso por minuto como mucho, igual que la bienvenida (grabador/bienvenida.js `HORAS` y `VENTANA_MS`).
 //
 // ⚠️ APAGADO POR DEFECTO: `PRESENTATE=1` en Railway lo prende. Pide Message Content (como el recibidor).
 //
@@ -10,9 +12,9 @@
 // más de `MAX_TEXTO` letras, una respuesta a otra persona o un mensaje que menciona a alguien (eso es charla: «¡bienvenido
 // @x!»), y los frenos: un mensaje por persona cada 10 min y `CANAL_HORA` por hora en el canal (el Worker además tiene los
 // suyos, que sobreviven a un reinicio). El canal ya tiene modo lento de 300 s.
-// ⚠️ ANTES DE CONTESTAR SE MIRAN LOS PERMISOS DEL CANAL: cada 403 cuenta contra la IP de Railway.
+// ⚠️ ANTES DE REACCIONAR SE MIRAN LOS PERMISOS DEL CANAL: cada 403 cuenta contra la IP de Railway.
 // ⚠️ EN EL LOG, SÓLO NÚMEROS: nunca el texto ni el nombre de nadie.
-import { norma, Freno, cuerpoRespuesta } from './recibidor.js';
+import { norma, Freno } from './recibidor.js';
 import { deDia, VENTANA_MS } from './bienvenida.js';
 // 🎀 la copia del grabador de bot/deco.js (el grabador se despliega sin bot/)
 import * as D from './deco.js';
@@ -29,8 +31,10 @@ export const COLOR_AVISO = 0x29B298;
 const API = 'https://discord.com/api/v10';
 const SNOW = /^\d{15,22}$/;
 const V2 = 1 << 15;
-// ver el canal, escribir y leer el historial (para responder a un mensaje); en el aviso alcanza con los dos primeros
-const PERMISOS = [1n << 10n, 1n << 11n, 1n << 16n];
+// ver el canal, reaccionar y leer el historial (para reaccionar a un mensaje); en el aviso, ver y escribir
+const PERMISOS = [1n << 10n, 1n << 6n, 1n << 16n];
+//: las reacciones que puede pedir el Worker (`REACCION` de bot/presentate.js): ninguna otra
+export const REACCIONES = ['👋', '📌'];
 const PERMISOS_AVISO = [1n << 10n, 1n << 11n];
 
 /**
@@ -84,7 +88,7 @@ export function avisoMsg(es, g = GUILD_DRA) {
   const filas = xs.slice(0, AVISO_FILAS).map((e, i) => ({ type: 1, components: [
     { type: 2, style: 3, label: xs.length === 1 ? 'Lo recibo yo' : 'Recibo a ' + (limpio(e.aka, 20).replace(/\\/g, '') || 'la ' + (i + 1) + '.ª'),
       custom_id: 'rcb:' + e.msg, emoji: { name: '✋' } },
-    { type: 2, style: 1, label: 'Saludar', custom_id: 'rsal:' + e.nuevo + ':' + e.canal, emoji: { name: '👋' } },
+    { type: 2, style: 1, label: 'Saludar', custom_id: 'rsal:' + e.nuevo + ':' + (SNOW.test(String(e.saludo || '')) ? e.saludo : e.canal), emoji: { name: '👋' } },
     { type: 2, style: 5, label: 'Ir al mensaje', url: canalUrl(g, e.canal) + '/' + e.msg, emoji: { name: '↗️' } },
   ] }));
   return { flags: V2, components: [{ type: 17, accent_color: COLOR_AVISO, components: dentro }, ...filas], allowed_mentions: { parse: [] } };
@@ -152,13 +156,13 @@ export class Presentate {
       });
       const d = r.ok ? await r.json().catch(() => null) : null;
       if (!d || !d.ok) { this.cuenta.fallas++; this.anotar('⚠️ preséntate: el Worker no contestó', r.status); return; }
-      if (!d.responder) return;
-      if (await this.publicar(m.channel.id, cuerpoRespuesta(d.responder, m.id), PERMISOS)) this.cuenta.respuestas++;
+      if (!REACCIONES.includes(d.reaccion)) return;
+      if (await this.reaccionar(m.channel.id, m.id, d.reaccion)) this.cuenta.respuestas++;
       if (d.aviso && this.c.aviso && deDia(t)) {
         this.porAvisar.push(d.aviso);
         if (!this.tAviso) this.tAviso = this.programar(() => { this.tAviso = null; this.avisar().catch(() => {}); }, VENTANA_MS);
       }
-      this.anotar(`🙋 preséntate: contesté una (${String(d.estado || '?').slice(0, 12)}${d.pago ? ' · drop ' + String(d.pago).slice(0, 12) : ''})`
+      this.anotar(`🙋 preséntate: reaccioné a una (${String(d.estado || '?').slice(0, 12)}${d.pago ? ' · drop ' + String(d.pago).slice(0, 12) : ''})`
         + ` · van ${this.cuenta.respuestas} desde que arranqué`);
     } catch (e) {
       this.cuenta.fallas++;
@@ -173,6 +177,21 @@ export class Presentate {
     const msg = avisoMsg(es);
     if (!msg || !this.c.aviso) return;
     if (await this.publicar(this.c.aviso, msg, PERMISOS_AVISO)) this.cuenta.avisos++;
+  }
+
+  /** Le pone la reacción `emo` a su mensaje (lo único que el bot hace en el canal) y devuelve si se pudo */
+  async reaccionar(canal, msg, emo) {
+    if (!SNOW.test(String(canal || '')) || !SNOW.test(String(msg || ''))) return false;
+    try {
+      const r = await fetch(`${API}/channels/${canal}/messages/${msg}/reactions/${encodeURIComponent(emo)}/@me`, {
+        method: 'PUT', headers: { Authorization: 'Bot ' + this.token }, signal: AbortSignal.timeout(10000) });
+      if (!r.ok) { this.cuenta.fallas++; this.anotar('⚠️ preséntate: Discord no dejó reaccionar', r.status); return false; }
+      return true;
+    } catch (e) {
+      this.cuenta.fallas++;
+      this.anotar('⚠️ preséntate:', String((e && e.message) || e).slice(0, 120));
+      return false;
+    }
   }
 
   /** Publica y devuelve si se pudo. Mira los permisos antes: cada 403 cuenta contra la IP. */

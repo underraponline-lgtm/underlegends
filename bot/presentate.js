@@ -4,13 +4,15 @@
 //   · UN PANEL FIJADO con una plantilla corta para copiar (`PLANTILLA`). 🔽 Más sencilla desde la tarde del 28/11/2026 (Dlx:
 //     «creo que debería ser algo sencillo presentarte»): AKA · País · ¿Qué buscas? (competir, aprender, cypher, comunidad),
 //     y «Algo más de ti» si quiere (su estilo, desde cuándo rapea, un referente). Lo publica herramientas/presentate_panel.py,
-//     que lee la plantilla DE ACÁ (entre `PLANTILLA:inicio` y `PLANTILLA:fin`): no hay otra copia. La misma sale en la
-//     respuesta a «hola soy nuevo» y en el formulario de «Presentarme» (la segunda manera, más abajo).
-//   · CUANDO ALGUIEN SE PRESENTA, EL BOT LE CONTESTA (respondiendo a su mensaje, sólo le suena a él): su tarjeta si tiene
-//     (la misma imagen de `/card`), si no «verifícate y te sale tu tarjeta»; «👋 Saludar» (el `rsal:` del recibidor); y los
-//     próximos pasos según lo que escribió en «¿Qué buscas?» (`busca()`): competir → los eventos de hoy y «Para los
-//     nuevos» si jugó 2 o menos; aprender o cypher → el cypher de voz «primeros pasos» y «Para los nuevos»; comunidad →
-//     #conversacion y las crews.
+//     que lee la plantilla DE ACÁ (entre `PLANTILLA:inicio` y `PLANTILLA:fin`): no hay otra copia. La misma sale en el
+//     formulario de «Presentarme» (la segunda manera, más abajo).
+//   · 📬 EL CANAL SÓLO MUESTRA PRESENTACIONES (28/11/2026, Dlx: «que este mensaje no aparezca en preséntate. La cosa es que la
+//     gente vea las presentaciones de los demás»). Lo personal —su tarjeta (la misma imagen de `/card`; sin carta,
+//     «verifícate y te sale tu tarjeta»), su drop y los próximos pasos según «¿Qué buscas?» (`pasos()`: competir → los
+//     eventos de hoy y «Para los nuevos» si jugó 2 o menos; aprender o cypher → el cypher de voz «primeros pasos» y «Para
+//     los nuevos»; comunidad → #conversacion y las crews)— va SÓLO a esa persona: escribiendo en el chat, el bot reacciona
+//     (`REACCION`) y lo suyo va a su buzón (`aSuBuzon()`: la campana de la página y su hilo privado); con el formulario, en
+//     el efímero de «¡Listo!» (`listoMsg()`). «hola soy nuevo» recibe sólo una reacción: el panel fijado ya lo explica.
 //   · A LOS RECIBIDORES, «🙋 Se presentó @x» con «Lo recibo yo» en •「🚪」recibidor (el `rcb:` del recibidor: la fila de
 //     `rcb_pregunta` la pone `pedir()` con la etiqueta `presento`, que no frena sus respuestas), con las mismas horas y de a
 //     tandas como la bienvenida. Eso lo arma y lo junta el grabador (grabador/presentate.js).
@@ -67,7 +69,7 @@ export const PLANTILLA = {
     ["mas", "Algo más de ti (opcional):"]
   ],
   "titulo": "Preséntate",
-  "intro": "Preséntate en 10 segundos: toca «Presentarme» o escribe estas 3 cosas en este canal. El bot te contesta con tu tarjeta y tus próximos pasos.",
+  "intro": "Preséntate en 10 segundos: toca «Presentarme» o escribe estas 3 cosas en este canal. Tu tarjeta y tus próximos pasos te llegan sólo a ti.",
   "premio": "Te ganas un Dragón Drop: uno por cuenta, para los verificados. Si todavía no te verificaste, lo cobras igual después de verificarte.",
   "pie": "Con 2 de las 3 primeras ya cuenta.",
   "boton": ["Presentarme", "🙋"],
@@ -278,44 +280,31 @@ export function pasos(busca, links = {}, ev = 0, g = GUILD_DRA) {
 }
 
 /**
- * La respuesta a una presentación de verdad (pública, contestando al mensaje). `o`: `{quien, canal, carta, verificado,
- * pago: 'nuevo' | 'ya' | 'pendiente', otra, busca, links, ev, g}`. `carta`: el item de galería de `/card` (`{media:
- * {url}, description}`) o null. Pura.
+ * 🙋 LO PERSONAL, SÓLO PARA QUIEN SE PRESENTÓ (28/11/2026, Dlx: «que este mensaje no aparezca en preséntate»). Desde el
+ * formulario, todo en el efímero de «¡Listo!»: su carta (la de `/card`), si tiene; si no, «verifícate y te sale tu
+ * tarjeta»; su drop (abrirlo, o «verifícate para cobrarlo»); los próximos pasos según lo que busca; y los botones. Sin
+ * menciones (es efímero: no hay a quién avisar). `o`: `{quien, canal, msg, carta, verificado, pago: 'nuevo' | 'ya' |
+ * 'pendiente', busca, links, ev, g}`. Pura.
  */
-export function respuestaMsg(o) {
+export function listoMsg(o) {
   const x = o || {};
   const g = x.g || GUILD_DRA, L = x.links || {}, quien = String(x.quien || '');
   const dentro = [];
   if (x.carta && x.carta.media && x.carta.media.url) dentro.push(V.galeria(x.carta));
-  const saludo = x.otra ? '¡Hola de nuevo, <@' + quien + '>!' : '¡Bienvenido a DRA, <@' + quien + '>!';
-  const ls = [D.saludo(saludo) + ' Gracias por presentarte, qué bueno tenerte acá.'];
+  const ls = [D.saludo('¡Listo!') + ' Ya te presentaste en ' + canal(x.canal, 'presentate') + ': ahí la ven todos.'];
   ls.push(x.carta ? '🃏 Ésta es tu tarjeta: la muestras cuando quieras con `/card`.'
     : '🃏 Verifícate en ' + canal(L.verificar, 'verificate-aqui') + ' y te sale tu tarjeta de ' + D.fuerte('Servidor') + '.');
   if (x.pago === 'nuevo') ls.push('🎁 Te ganaste un ' + D.fuerte('Dragón Drop') + ' por presentarte: ábrelo con el botón de abajo.');
   else if (x.pago === 'pendiente') ls.push('🎁 Verifícate para cobrar tu premio, un ' + D.fuerte('Dragón Drop') + ': cuando estés, toca «Cobrar mi drop».');
-  dentro.push(V.T(D.titulo('Bienvenido a DRA',{ g, emoji: D.e('hurra', g), nivel: 3 }) + '\n' + D.puntos(ls, { g })));
+  dentro.push(V.T(D.titulo('Bienvenido a DRA', { g, emoji: D.e('hurra', g), nivel: 3 }) + '\n' + D.puntos(ls, { g })));
   const ps = pasos(x.busca, L, x.ev, g);
   if (ps.length) dentro.push(V.T(D.linea(g) + '\n' + D.fuerte('Tus próximos pasos') + '\n' + D.puntos(ps.map((p) => p.linea), { g })));
-  if (x.otra && x.pago === 'ya') dentro.push(V.T('-# El drop por presentarte es uno por cuenta, y el tuyo ya lo cobraste.'));
-  const accion = [esId(x.canal) ? botonSaludo(quien, x.canal) : null,
+  const accion = [esId(x.canal) && esId(x.msg) ? V.enlace('Ver mi presentación', canalUrl(g, x.canal) + '/' + x.msg, '↗️') : null,
     x.pago === 'nuevo' ? botonAbrir(quien) : x.pago === 'pendiente' ? botonCobrar(quien, L.verificar) : null,
     !x.verificado ? botonVerificar(g, L.verificar) : null];
   const vistos = new Set();
   const enlaces = ps.flatMap((p) => p.botones).filter((b) => b && !vistos.has(b.url) && vistos.add(b.url)).slice(0, 5);
-  return V.mensaje({ color: V.COLOR.mag, efimero: false, dentro, filas: [accion, enlaces], sinVincular: true,
-    menciones: { parse: [], users: [quien] } });
-}
-
-/** «hola soy nuevo»: la plantilla, amable (pública, contestando al mensaje). Pura. */
-export function plantillaMsg(quien, links = {}, g = GUILD_DRA) {
-  const L = links || {};
-  return V.mensaje({ color: V.COLOR.verde, efimero: false, sinVincular: true, menciones: { parse: [], users: [String(quien)] },
-    dentro: [V.T(D.titulo('Preséntate', { g, emoji: D.e('usuario', g), nivel: 3 }) + '\n'
-      + D.punto(D.saludo('¡Hola, <@' + quien + '>!') + ' Qué bueno que llegaste. Para que la gente te conozca, cuéntanos un poco '
-        + 'más: copia esto, llénalo y mándalo acá, o toca «' + PLANTILLA.boton[0] + '» en el mensaje fijado y llena el formulario.', { g })),
-    V.T(plantillaTexto()),
-    V.T('-# 🎁 ' + PLANTILLA.pie + ' Te ganas un Dragón Drop, uno por cuenta (verificado).')],
-    filas: [[botonVerificar(g, L.verificar)]] });
+  return V.mensaje({ color: V.COLOR.mag, efimero: true, dentro, filas: [accion, enlaces], sinVincular: true, menciones: { parse: [] } });
 }
 
 /** Lo que contesta «🎁 Cobrar mi drop» (efímero) según el objeto. Pura. */
@@ -345,7 +334,7 @@ export function conAbrir(message, quien) {
 // ═══ 📝 LA SEGUNDA MANERA: EL FORMULARIO (28/11/2026, Dlx: «q hayan esas 2 maneras») ════════════════════════════════
 // «🙋 Presentarme» en el panel fijado (`prs:modal`) abre un formulario de Discord (tipo 9) con las preguntas de
 // `PLANTILLA.modal`; al mandarlo (`prs:m`) el Worker SOLO —sin el grabador, así anda también con `PRESENTATE=0`— publica
-// la presentación en el canal, le contesta con lo mismo que a la plantilla escrita (`respuestaMsg()`), avisa a los
+// la presentación en el canal (sus datos y «👋 Saludar»), le dice lo suyo en un efímero (`listoMsg()`), avisa a los
 // recibidores y pasa por el mismo `pedir()` del objeto: un drop por cuenta, pendiente sin verificar, mudar y olvidar igual.
 // Escribir la plantilla en el canal sigue andando exactamente igual.
 // ⚠️ LAS CINCO PREGUNTAS VAN EN EL COMPONENTE «LABEL» (tipo 18), el de Discord desde 2025: es el único que deja poner un
@@ -423,10 +412,12 @@ export function deModal(f) {
 }
 
 /**
- * 🙋 La presentación que publica el bot en el canal (desde el formulario): sus datos. No suena nadie. La tarjeta va en la
- * respuesta, como cuando la escribe (Dlx: «eso de la tarjeta está bien»). Pura.
+ * 🙋 La presentación que publica el bot en el canal (desde el formulario): sus datos y «👋 Saludar», que saluda en `saludo`
+ * (#conversacion: el canal de presentaciones sólo muestra presentaciones). No suena nadie: la mención va adentro del
+ * recuadro, y adentro de un recuadro una mención no avisa (Dlx). Lo suyo (su carta, el drop, los pasos) va en el efímero
+ * de «¡Listo!» (`listoMsg()`). Pura.
  */
-export function presentacionMsg({ quien, f, g = GUILD_DRA }) {
+export function presentacionMsg({ quien, f, saludo = '', g = GUILD_DRA }) {
   const v = (f && f.valores) || {};
   const nombre = { competir: 'competir', aprender: 'aprender', cypher: 'cypher', comunidad: 'comunidad' };
   const ls = [v.aka ? D.fuerte('AKA') + ': ' + v.aka : '', v.pais ? D.fuerte('País') + ': ' + v.pais : '',
@@ -435,19 +426,10 @@ export function presentacionMsg({ quien, f, g = GUILD_DRA }) {
   return V.mensaje({ color: V.COLOR.mag, efimero: false, menciones: { parse: [] }, dentro: [
     V.T(D.titulo('Presentación de <@' + quien + '>', { g, emoji: '🙋', nivel: 3 }) + '\n' + D.puntos(ls, { g })),
     V.T('-# Se presentó con «' + PLANTILLA.boton[0] + '» del mensaje fijado.'),
-  ] });
+  ], filas: [[esId(saludo) ? botonSaludo(quien, saludo) : null]] });
 }
 
-/** Lo que ve sólo quien mandó el formulario. Puras. */
-export function confirmMsg({ quien, canal: c, msg, pago, verificar = '', g = GUILD_DRA }) {
-  const ls = ['🙋 ' + D.fuerte('¡Listo!') + ' Ya te presentaste en ' + canal(c, 'presentate') + '. El bot te contestó ahí con tus próximos pasos.'];
-  if (pago === 'nuevo') ls.push('🎁 Tu ' + D.fuerte('Dragón Drop') + ' por presentarte ya es tuyo.');
-  else if (pago === 'pendiente') ls.push('🎁 Verifícate para cobrar tu ' + D.fuerte('Dragón Drop') + ': después toca «Cobrar mi drop».');
-  return V.mensaje({ color: V.COLOR.verde, efimero: true, dentro: [V.T(D.puntos(ls, { g }))], sinVincular: true,
-    filas: [[esId(c) && esId(msg) ? V.enlace('Ver mi presentación', canalUrl(g, c) + '/' + msg, '↗️') : null,
-      pago === 'nuevo' ? botonAbrir(quien) : pago === 'pendiente' ? botonCobrar(quien, verificar) : null,
-      pago === 'pendiente' ? botonVerificar(g, verificar) : null]] });
-}
+/** Lo que ve sólo quien mandó el formulario y no pudo (ya se presentó, le faltó algo). Puras. */
 export function yaMsg(e, g = GUILD_DRA) {
   const x = e || {};
   return V.avisoMsg('🙋 Ya te presentaste' + (esId(x.canal) ? ' en <#' + x.canal + '>' : '') + ': la presentación es una por cuenta.',
@@ -508,7 +490,7 @@ export function avisoRecibidores(es, g = GUILD_DRA) {
   const filas = xs.slice(0, 4).map((e, i) => ({ type: 1, components: [
     { type: 2, style: 3, label: xs.length === 1 ? 'Lo recibo yo' : 'Recibo a ' + (limpioAviso(e.aka, 20).replace(/\\/g, '') || 'la ' + (i + 1) + '.ª'),
       custom_id: 'rcb:' + e.msg, emoji: { name: '✋' } },
-    { type: 2, style: 1, label: 'Saludar', custom_id: 'rsal:' + e.nuevo + ':' + e.canal, emoji: { name: '👋' } },
+    { type: 2, style: 1, label: 'Saludar', custom_id: 'rsal:' + e.nuevo + ':' + (esId(e.saludo) ? e.saludo : e.canal), emoji: { name: '👋' } },
     { type: 2, style: 5, label: 'Ir al mensaje', url: canalUrl(g, e.canal) + '/' + e.msg, emoji: { name: '↗️' } },
   ] }));
   return { flags: V.V2, components: [{ type: 17, accent_color: 0x29B298, components: dentro }, ...filas], allowed_mentions: { parse: [] } };
@@ -585,6 +567,7 @@ export function pedir(o, d, ahora = Date.now(), dueno = '') {
     o.sql.exec('UPDATE presentate SET t_resp = ? WHERE quien = ?', ahora, quien);
     let pago = Number(f.pago) === 1 ? 'ya' : 'pendiente';
     if (pago === 'pendiente' && ver && pagar(o, quien, ahora)) pago = 'nuevo';
+    if (!d.modal && pago === 'nuevo') aSuBuzon(o, quien, pago, d.busca, base.ev, ahora);
     return Object.assign({ estado: 'otra', pago }, base);
   }
   // 📝 desde el formulario el lugar ya se contó en `estado()` (con `reservar`), antes de publicar la presentación
@@ -597,7 +580,41 @@ export function pedir(o, d, ahora = Date.now(), dueno = '') {
     o.sql.exec("INSERT OR REPLACE INTO rcb_pregunta (msg, nuevo, canal, etiqueta, t) VALUES (?, ?, ?, 'presento', ?)", msg, quien, c, ahora);
   } catch (e) { /* sin el recibidor */ }
   const pago = ver && pagar(o, quien, ahora) ? 'nuevo' : 'pendiente';
+  if (!d.modal) aSuBuzon(o, quien, pago, d.busca, base.ev, ahora);
   return Object.assign({ estado: 'nuevo', pago }, base);
+}
+
+// ═══ 📬 LO PERSONAL VA A SU BUZÓN, NO AL CANAL (28/11/2026, Dlx: «que este mensaje no aparezca en preséntate. La cosa es que
+// la gente vea las presentaciones de los demás»). Presentándose por el chat, el canal sólo recibe una reacción (`REACCION`)
+// y lo suyo —su carta, su drop, sus próximos pasos— va a la campana: la `bandeja` del objeto, la misma que leen la página y
+// el hilo privado de bot/buzon.js (tipo `presento`, con su carta de imagen y «Abrir mi drop»). Una fila por persona
+// (`presentate`): cobrar después la pisa, y la campana la vuelve a marcar como nueva.
+export const REACCION = { real: '👋', plantilla: '📌' };
+export const BANDEJA_TIPO = 'presento';
+export const BANDEJA_CLAVE = 'presentate';
+//: los próximos pasos en una línea (la campana muestra poco): lo primero que busca, y a dónde lleva el aviso en la página
+const PASO_CORTO = {
+  competir: ['Para competir: mira los eventos de hoy de toda la Liga.', PAGINA + '/freestyle-rap/eventos'],
+  aprender: ['Para aprender: súmate al cypher de voz «primeros pasos» de DRA.', PAGINA + '/freestyle-rap/guia'],
+  cypher: ['Para rapear en cypher: entra al cypher de voz «primeros pasos» de DRA.', PAGINA + '/freestyle-rap/guia'],
+  comunidad: ['Para conocer gente: charla en #conversacion y busca una crew.', URL_CREWS],
+};
+/** Lo que dice su aviso: `{titulo, cuerpo, url}` (pagó, o pendiente hasta verificarse). Pura. */
+export function avisoBuzon(pago, busca = [], ev = 0) {
+  const k = (busca || []).find((b) => PASO_CORTO[b]) || 'competir';
+  const [paso, url] = PASO_CORTO[k];
+  const nuevo = k === 'competir' && Number(ev) <= NUEVOS_EV ? ' ¿Primera vez? Anótate en el Evento de Nuevos.' : '';
+  if (pago === 'pendiente') {
+    return { titulo: '🙋 Te presentaste en DRA', cuerpo: 'Verifícate para cobrar tu Dragón Drop por presentarte: es uno por cuenta.\n'
+      + paso + nuevo, url: V.URL_VINCULAR };
+  }
+  return { titulo: '🙋 Te presentaste en DRA', cuerpo: '¡Gracias! Tu Dragón Drop por presentarte ya es tuyo: ábrelo con el botón.\n'
+    + paso + nuevo, url };
+}
+function aSuBuzon(o, quien, pago, busca, ev, ahora) {
+  if (pago !== 'nuevo' && pago !== 'pendiente') return;
+  const a = avisoBuzon(pago, Array.isArray(busca) ? busca.map(String).filter((b) => BUSCA[b]) : [], ev);
+  try { o.aBandeja(quien, BANDEJA_CLAVE, BANDEJA_TIPO, a.titulo, a.cuerpo, a.url, '', ahora); } catch (e) { /* sin la bandeja: la reacción ya salió */ }
 }
 
 /**
@@ -644,7 +661,8 @@ export function revisar(o, ahora = Date.now(), dueno = '') {
     if (!verificado(o, r.quien, false, dueno) || !pagar(o, r.quien, ahora)) continue;
     n++;
     try {
-      o.aBandeja(r.quien, 'presentate', 'drop', '🎁 Tu drop por presentarte', 'Ya te verificaste: tu Dragón Drop te espera en tus drops.',
+      // la misma fila que el «verifícate para cobrar» de su presentación: la pisa, y la campana la vuelve a marcar nueva
+      o.aBandeja(r.quien, BANDEJA_CLAVE, BANDEJA_TIPO, '🎁 Tu drop por presentarte', 'Ya te verificaste: tu Dragón Drop por presentarte es tuyo. Ábrelo con el botón.',
         URL_DROPS, '', ahora);
     } catch (e) { /* el drop ya es suyo */ }
   }
@@ -684,12 +702,12 @@ const json = (x, st = 200) => new Response(JSON.stringify(x), { status: st, head
 
 /**
  * 📨 `/presentate` (sólo con la clave del ciclo: la del grabador, grabador/presentate.js). `{g, canal, autor, msg, texto,
- * miembro, links}`. `{ok, responder?, aviso?}`: `responder` es la respuesta (el grabador la publica contestando al
- * mensaje) y `aviso` `{nuevo, msg, canal, aka, pais, busca}` para el de los recibidores (lo junta y lo arma el grabador).
- * Sin nada que contestar, `{ok: true, nada: true, motivo}`. `H.carta(id)`: el item de galería de su `/card`, o null.
+ * miembro, links}`. `{ok, reaccion?, aviso?}`: `reaccion` es el emoji que el grabador le pone a su mensaje (nada más va
+ * al canal: lo suyo ya quedó en su buzón, `aSuBuzon()` en el objeto) y `aviso` `{nuevo, msg, canal, aka, pais, busca,
+ * saludo}` para el de los recibidores (lo junta y lo arma el grabador). Sin nada que hacer, `{ok: true, nada: true, motivo}`.
  * ⚠️ El texto no se guarda ni se escribe en el log.
  */
-export async function ruta(req, env, H = {}) {
+export async function ruta(req, env) {
   let d = null;
   try { d = await req.json(); } catch (e) { d = null; }
   const texto = String((d && d.texto) || '');
@@ -699,16 +717,14 @@ export async function ruta(req, env, H = {}) {
   if (!c.real && !c.intento) return json({ ok: true, nada: true, motivo: 'no_es' });
   const quien = String(d.autor), links = d.links && typeof d.links === 'object' ? d.links : {};
   const r = await alObjeto(env, 'presentate-pedir', { quien, msg: String(d.msg), canal: String(d.canal), real: c.real, intento: c.intento,
-    miembro: d.miembro === true });
+    miembro: d.miembro === true, busca: c.busca });
   if (!r || r.error) return json({ ok: false, error: 'objeto' }, 502);
-  if (r.estado === 'plantilla') return json({ ok: true, estado: 'plantilla', responder: plantillaMsg(quien, links) });
+  // 📬 el canal sólo muestra presentaciones: una reacción, y lo suyo a su buzón (`aSuBuzon()`, en el objeto)
+  if (r.estado === 'plantilla') return json({ ok: true, estado: 'plantilla', reaccion: REACCION.plantilla });
   if (r.estado !== 'nuevo' && r.estado !== 'otra') return json({ ok: true, nada: true, motivo: r.estado + (r.por ? '_' + r.por : '') });
-  let carta = null;
-  try { carta = H && typeof H.carta === 'function' ? await H.carta(quien) : null; } catch (e) { carta = null; }
-  const responder = respuestaMsg({ quien, canal: String(d.canal), carta, verificado: !!r.verificado, pago: r.pago, otra: r.estado === 'otra',
-    busca: c.busca, links, ev: r.ev });
-  return json({ ok: true, estado: r.estado, pago: r.pago, responder,
-    aviso: r.estado === 'nuevo' ? { nuevo: quien, msg: String(d.msg), canal: String(d.canal), aka: c.aka, pais: c.pais, busca: c.busca } : null });
+  return json({ ok: true, estado: r.estado, pago: r.pago, reaccion: REACCION.real,
+    aviso: r.estado === 'nuevo' ? { nuevo: quien, msg: String(d.msg), canal: String(d.canal), aka: c.aka, pais: c.pais, busca: c.busca,
+      saludo: esId(links.conversacion) ? String(links.conversacion) : '' } : null });
 }
 
 const API = 'https://discord.com/api/v10';
@@ -797,9 +813,9 @@ export function enviarModal(i, env, ctx, H = {}, ahora = Date.now()) {
 }
 
 /**
- * Lo que hace el formulario, en orden: ¿ya se presentó? (y su lugar en la hora) → la presentación en el canal (con su
- * carta) → `pedir()` en el objeto con ESE mensaje (el drop, una vez por cuenta) → la respuesta, contestándole → el aviso a
- * los recibidores (de día, directo: esto no pasa por el grabador). Devuelve el mensaje efímero de quien se presentó.
+ * Lo que hace el formulario, en orden: ¿ya se presentó? (y su lugar en la hora) → la presentación en el canal (sus datos y
+ * «Saludar») → `pedir()` en el objeto con ESE mensaje (el drop, una vez por cuenta) → el aviso a los recibidores (de día,
+ * directo: esto no pasa por el grabador). Devuelve el efímero de quien se presentó, con TODO lo suyo (`listoMsg()`).
  */
 export async function publicarModal(i, env, H, f, quien, ahora = Date.now()) {
   const e = await alObjeto(env, 'presentate-estado', { quien, reservar: true });
@@ -810,20 +826,17 @@ export async function publicarModal(i, env, H, f, quien, ahora = Date.now()) {
   const c = String(i.channel_id);
   let carta = null;
   try { carta = H && typeof H.carta === 'function' ? await H.carta(quien) : null; } catch (x) { carta = null; }
-  const post = await discord(env, 'POST', '/channels/' + c + '/messages', presentacionMsg({ quien, f }));
+  const saludo = esId(C.conversacion) ? C.conversacion : c;
+  const post = await discord(env, 'POST', '/channels/' + c + '/messages', presentacionMsg({ quien, f, saludo }));
   if (!post || !esId(post.id)) return V.avisoMsg(TXT_FALLO);
   const r = await alObjeto(env, 'presentate-pedir', { quien, msg: String(post.id), canal: c, real: true, miembro: esMiembro(i), modal: true });
   if (!r || r.error) return V.avisoMsg(TXT_FALLO);
   if (r.estado !== 'nuevo' && r.estado !== 'otra') return yaMsg({ canal: c, msg: post.id });
   const links = { verificar: C.verificar, eventos: C.eventos, nuevos: C.nuevos, primeros: C.primeros, conversacion: C.conversacion, crews: C.crews };
-  const resp = respuestaMsg({ quien, canal: c, carta, verificado: !!r.verificado, pago: r.pago, otra: r.estado === 'otra',
-    busca: f.busca, links, ev: r.ev });
-  resp.allowed_mentions = { parse: [], users: [quien] };
-  resp.message_reference = { message_id: String(post.id), fail_if_not_exists: false };
-  await discord(env, 'POST', '/channels/' + c + '/messages', resp);
   if (r.estado === 'nuevo' && esId(C.aviso) && deDia(ahora)) {
     await discord(env, 'POST', '/channels/' + C.aviso + '/messages',
-      avisoRecibidores([{ nuevo: quien, msg: String(post.id), canal: c, aka: f.aka, pais: f.pais, busca: f.busca }]));
+      avisoRecibidores([{ nuevo: quien, msg: String(post.id), canal: c, aka: f.aka, pais: f.pais, busca: f.busca, saludo }]));
   }
-  return confirmMsg({ quien, canal: c, msg: String(post.id), pago: r.pago, verificar: links.verificar });
+  // 📬 en el canal queda SÓLO la presentación: lo suyo, en el efímero
+  return listoMsg({ quien, canal: c, msg: String(post.id), carta, verificado: !!r.verificado, pago: r.pago, busca: f.busca, links, ev: r.ev });
 }
