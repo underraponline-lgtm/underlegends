@@ -1,52 +1,58 @@
-// 🎭 TU ESTILO DE JUEGO, en el Inventario (16/11/2026).
+// 🎭 TU ESTILO DE JUEGO, en el Inventario. Rehecho el 28/11/2026: «la página de los espacios».
 //
-// Dlx: «mi idea era implementar los playstyles a la competitiva»; «la primera lo puedes elegir desde la página»; a si se
-// cambia: «una vez por temporada… si eliges una nueva empieza desde 0, pero tienes el playstyle desbloqueado»; y a mis
-// sugerencias (mostrar cuántos tienen cada uno, que se vea para todos), «como tú decidas».
-//   · 18 estilos en tres familias, cada una con su FORMA: ATAQUE rombo · FOCO círculo · CABEZA escudo. El catálogo sale de
-//     `02_Competitivo/v2/estilos_juego.py --web` (`estilos_juego.json`), el mismo que dibuja la carta.
-//   · La primera vez eliges libre; después, UN cambio por temporada. El que dejas queda desbloqueado (en nivel 0). Lo
-//     cuenta el objeto (`juegoElige()` en bot/avisos.js), no esta página.
-//   · El 2.º y el 3.º se ganan en los eventos de estilo de DRA (Dlx, 17/11/2026: «que el segundo y tercero se ganen por
-//     un evento específico en DRA y ya está»): jugar uno de un estilo que no es el tuyo te lo desbloquea.
-//   · Va en tu carta Competitiva (la columna izquierda) con la próxima corrida del ciclo; sin Competitiva, en tu perfil.
+// Dlx, 28/11/2026: «Hacer la página de estilos más colorida, mi hermano, y cambiar todo… Quiero que se desbloquee por
+// cantidad de eventos, o sea experiencia. Digamos la primera la desbloqueas con la tarjeta competitiva a los 10 eventos, la
+// segunda a 20 quizás y la tercera a 40». Y del mismo día: que sirva también para quien todavía no tiene 10 eventos (hoy, la
+// mayoría): nada de un muro gris de «bloqueado», los 18 estilos a todo color como algo a lo que se aspira, cuánto te falta
+// y qué hacer ahora.
 //
-// 🎮 EL REMAKE, OPCIÓN B «SELECCIÓN DE PERSONAJE» (Dlx, 17/11/2026: «esta página remakeala porque es la más rara de todas
-// en gris encima y con espacios blancos», y a la maqueta https://claude.ai/artifact/AN9LH6DVdYantMXLm39rFZ, «B pero fíjate
-// bien el estilo del diseño de la página web en general»):
-//   · arriba, el estilo en grande sobre el negro de la página, con su nombre gigante y tenue detrás (como «TAG» en
-//     Cartas) y un halo del color de tu rango; tocas uno abajo y lo ves ahí, con el botón
-//   · al costado, TUS TRES LUGARES con su nivel (los deja el ciclo en el objeto: `juegosCiclo()`, `lugares` y `niveles`)
-//   · la grilla entera: tres filas de seis, una por familia, a todo el ancho (antes, seis cuadros de 124 px y un tercio vacío)
-//   · al pie, cómo se sube y el próximo evento de estilo de DRA (`je` del calendario)
-//   · sin el panel gris que la envolvía: va directo sobre el negro, como el escenario de Cartas
+// LO QUE MANDA (las reglas viven en bot/juegos.py, `LUGAR_EVENTOS`: esta página las lee de `juegos_reglas.json`):
+//   · TRES ESPACIOS que se abren con eventos (los que cuentan para el Competitivo, `evc`, de toda tu carrera): el 1.º a los
+//     10 —el mismo día que tu carta Competitiva—, el 2.º a los 20 y el 3.º a los 40. Los tres los eliges tú; cada uno tiene
+//     su cambio por temporada (`juegoElige()` en bot/avisos.js, con `lugar`).
+//   · LOS NIVELES 0 A 3 son del ESTILO y se ganan en los eventos de estilo: jugar uno da el 1 y el podio sube uno.
+//   · 🎨 LA PÁGINA ES DE COLORES, LA CARTA NO. Cada estilo tiene su color y cada familia el suyo (`COLOR`, `FAM`): acá
+//     ayudan a reconocerlos. En la carta Competitiva van con el color de tu rango y la familia es la FORMA (CLAUDE.md: el
+//     rojo ya es el rango A). Por eso los colores viven sólo acá y no en el catálogo de la carta.
+//   · LOS ESTADOS: sin cuenta (entra con Discord), sin verificar (verifícate), con menos de 10 eventos (lo que te falta, y
+//     qué jugar hoy: con 2 o menos, los eventos para los nuevos), y con 10, 20 o 40 (los espacios abiertos). Ninguno es un
+//     callejón: siempre hay un paso siguiente.
 //
-// ✨ CON MÁS VIDA (Dlx, 17/11/2026: «mejora más esa página de estilos… muy triste se ve», y a la maqueta
-// https://claude.ai/artifact/S2uXewXQsMrJg7HQvXsizH, «me gusta todo»): los rayos del color de tu rango detrás del estilo
-// grande, que entra con un golpe cada vez que tocas otro; «Lo usan» con las caras de quienes lo eligieron (`quienes` de
-// `juegoMio()`); tus lugares como la columna de tu carta; cada cuadro con la forma de su familia de fondo y su barra de
-// cuántos lo eligieron; y los que tienes brillan con el color de tu rango
+// Lo de antes que sigue: «Lo usan» con las caras, el estilo grande con los rayos, el próximo evento de estilo y la escalera.
 import { useEffect, useRef, useState } from 'react';
 import CAT from './estilos_juego.json';
+import REG from './juegos_reglas.json';
 import { pasePost } from './pase.js';
 import { limpio, siglaDe, utc } from './liga.js';
-import { Cara } from './piezas.jsx';
+import { Cara, accion } from './piezas.jsx';
 
 const FAMILIA = {
-  ATAQUE: ['Ataque', 'lo que le hace al rival y al público'],
-  FOCO: ['Foco', 'el medio campo: cómo suena cada barra'],
-  CABEZA: ['Cabeza', 'lo que lee, piensa y contesta'],
+  ATAQUE: ['Ataque', 'Lo que le haces al rival y al público'],
+  FOCO: ['Foco', 'El medio campo: cómo suena cada barra'],
+  CABEZA: ['Cabeza', 'Lo que lees, piensas y contestas'],
 };
 const FORMA_NOMBRE = { rombo: 'Rombo', circulo: 'Círculo', escudo: 'Escudo' };
 const FORMA_DE = Object.fromEntries(CAT.familias);
 const ESTILO = Object.fromEntries(CAT.estilos.map(([k, n, f, d, ic]) => [k, { k, n, f, d, ic }]));
+// 🎨 los colores de la página (medidos: todos dan ≥5,4:1 contra el negro de la página y contra la tinta oscura del ícono)
+const FAM = { ATAQUE: '#FF4433', FOCO: '#1EC8FF', CABEZA: '#B678FF' };
+const COLOR = {
+  punchline: '#FF4433', burla: '#FF9A1F', agresividad: '#FF2E63', showman: '#FFD23F', delivery: '#FF5FB4', poeta: '#FF7E5F',
+  flow: '#1EC8FF', doble_tempo: '#4D8DFF', metrica: '#17DDB8', estructuras: '#7C83FF', tecnicas: '#4FE37E', cazafla: '#B4E33D',
+  respuesta: '#B678FF', ingenio: '#E86BFF', coherencia: '#9D8CFF', conceptos: '#CF8BFF', referencias: '#FF7AD9', frio: '#9EDCFF',
+};
+const colorDe = (k) => COLOR[k] || FAM[(ESTILO[k] || {}).f] || '#29B298';
 const OSC = 'rgba(10,10,18,.94)';
-const BLANCO = '#F4F4F6';
-// 🎨 sin letra todavía (no jugó, o es el dueño), el verde de la Liga: en blanco la pestaña entera salía sin color (17/11/2026)
-const SIN_RANGO = '#29B298';
+const TINTA = '#0b0b12';
+// 🐣 el canal de los eventos para los nuevos de DRA (bot/premium_nuevos.py, `CANAL_NUEVOS`; DRA es bot/paneles_dra.py `GUILD`)
+const NUEVOS_URL = 'https://discord.com/channels/841017460341604382/1516285712805265519';
+const UM = Array.isArray(REG.lugar_ev) && REG.lugar_ev.length === 3 ? REG.lugar_ev : [10, 20, 40];
+// 🔁 cuántos eventos de un estilo jugados dan el nivel 2 sin podio (Dlx, 28/11/2026: «jugar varias veces suma»)
+const J2 = Number(REG.jugar_2) || 3;
 
-/** Un estilo dibujado como en la carta: la forma de su familia y el nivel por luz y aros. `c` es el color */
-export function Insignia({ k, nivel = 1, tam = 52, c = BLANCO }) {
+/** Un estilo dibujado como en la carta: la forma de su familia y el nivel por luz y aros. `c` es el color. Con `vivo`, la
+ * forma llena de su color y el ícono oscuro (la grilla de la página: se reconoce de lejos) */
+export function Insignia({ k, nivel = 1, tam = 52, c = '#F4F4F6', vivo = false }) {
   const e = ESTILO[k];
   if (!e) return null;
   const forma = FORMA_DE[e.f];
@@ -54,9 +60,12 @@ export function Insignia({ k, nivel = 1, tam = 52, c = BLANCO }) {
   const m = CAT.margen;
   const j = { strokeLinejoin: 'round' };
   let cuerpo, op = 1, col = '#fff';
-  if (nivel === 0) {
-    // 🔆 como en la carta (19/11/2026, Dlx: «que no sea transparente, que se note un poco más»): el cuerpo oscuro del 1, el
-    // borde punteado y el ícono un poco apagado. Antes era casi transparente (relleno .55, borde .6, ícono .45)
+  if (vivo) {
+    cuerpo = <path d={d} fill={c} stroke={c} strokeWidth="5" {...j} />;
+    col = TINTA;
+  } else if (nivel === 0) {
+    // 🔆 como en la carta (19/11/2026, Dlx: «que no sea transparente, que se note un poco más»): el cuerpo oscuro, el borde
+    // punteado y el ícono un poco apagado
     cuerpo = <path d={d} fill="#15151F" stroke={c} strokeWidth="4.5" strokeDasharray="8 5" {...j} />;
     op = 0.8;
   } else if (nivel === 1) {
@@ -72,7 +81,7 @@ export function Insignia({ k, nivel = 1, tam = 52, c = BLANCO }) {
       <path d={d} fill="none" stroke="#fff" strokeWidth="14" {...j} /><path d={d} fill="none" stroke={OSC} strokeWidth="8" {...j} />
       <path d={d} fill={c} stroke="#fff" strokeWidth="5" {...j} />
     </>);
-    col = '#0b0b12';
+    col = TINTA;
   }
   const L = tam / (1 + (2 * m) / 100);            // el lado del viewBox de 100, dentro de la caja con margen
   const s = (CAT.ico[forma] * L) / 100;
@@ -86,218 +95,369 @@ export function Insignia({ k, nivel = 1, tam = 52, c = BLANCO }) {
   );
 }
 
-/** Un lugar vacío: la forma punteada y el signo de pregunta */
-function Vacio({ tam = 46 }) {
-  const m = CAT.margen;
+/** Los tres rombitos del nivel: llenos los que tienes */
+function Pips({ n, c }) {
   return (
-    <span className="jg-ins jg-vac" style={{ width: tam, height: tam }} aria-hidden="true">
-      <svg viewBox={`-${m} -${m} ${100 + 2 * m} ${100 + 2 * m}`}><path d={CAT.formas.circulo} fill="none" stroke="currentColor" strokeWidth="4" strokeDasharray="7 6" /></svg>
-      <b>?</b>
+    <span className="jg-pips" style={{ '--c': c }} aria-label={'Nivel ' + n + ' de 3'}>
+      {[1, 2, 3].map((i) => <i key={i} className={i <= n ? 'on' : ''} />)}
     </span>
   );
 }
 
+const CAND = <svg className="jg-cand" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5v11h-13V10H7zm2.5 0h5V7a2.5 2.5 0 0 0-5 0v3z" fill="currentColor" /></svg>;
+
 const ERROR = {
-  ya: 'Ya usaste tu cambio de esta temporada: el próximo, cuando arranque la que viene.',
+  ya: 'Ya usaste el cambio de ese espacio esta temporada: el próximo, cuando arranque la que viene.',
   sin_verificar: 'Para elegir tu estilo tienes que estar verificado (Miembro de DRA).',
+  cerrado: 'Ese espacio todavía está cerrado: se abre con más eventos.',
+  repetido: 'Ese estilo ya está en otro de tus espacios.',
 };
-const cuantosTxt = (n) => (n ? n + (n === 1 ? ' lo eligió' : ' lo eligieron') : 'Nadie lo eligió todavía');
-// en el cuadro, corto: «Nadie lo eligió todavía» ocupaba dos renglones apretados en el celular
-const cuantosCorto = (n) => (n ? n + (n === 1 ? ' lo eligió' : ' lo eligieron') : 'Sin elegir');
+const evs = (n) => n + (n === 1 ? ' evento' : ' eventos');
 // la escalera: qué es cada nivel
 const ESCALERA = [
-  ['Desbloqueado', 'Lo dejaste, o recién lo eliges'],
-  ['Jugaste uno', 'Un evento de ese estilo'],
-  ['Cuarto de arriba', 'En un evento de ese estilo'],
-  ['Otra vez arriba', 'El tope. Se queda de una temporada a la otra'],
+  ['Elegido', 'Lo pusiste en un espacio y todavía no jugaste uno de sus eventos'],
+  ['Jugaste uno', 'Un evento de estilo de ese estilo'],
+  ['Podio, o ' + J2 + ' jugados', 'Un podio (1.º, 2.º o 3.º) en un evento de ese estilo, o jugar ' + J2 + ' de sus eventos'],
+  ['El tope', 'Otro podio después del 2. Se queda de una temporada a la otra'],
 ];
+// dónde cae cada número en la pista: tres tramos parejos (0–10, 10–20, 20–40), así el 10 no queda pegado al borde
+const POS = (n) => {
+  const [a, b, c] = UM;
+  if (n <= 0) return 0;
+  if (n < a) return (n / a) * 33.33;
+  if (n < b) return 33.33 + ((n - a) / (b - a)) * 33.33;
+  if (n < c) return 66.66 + ((n - b) / (c - b)) * 33.34;
+  return 100;
+};
 
-export default function EstiloJuego({ liga, dc, k, Cuadro, Titulo }) {
-  const [d, setD] = useState(undefined);
+export default function EstiloJuego({ liga, dc, k, Titulo }) {
+  const [d, setD] = useState(dc ? undefined : null);
   const [sel, setSel] = useState('');
-  const [conf, setConf] = useState(false);
+  const [pide, setPide] = useState(null);           // {lugar, juego}: lo que espera tu «Confirmar»
   const [ocup, setOcup] = useState(false);
   const [msg, setMsg] = useState('');
-  const heroR = useRef(null);
+  const detR = useRef(null);
   useEffect(() => {
+    if (!dc) { setD(null); return; }
     pasePost('juego-mio', {}).then((r) => setD(r && r._ok ? r : null));
-  }, []);
+  }, [dc && dc.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (d === undefined) return <p className="ves-nota">Cargando tus estilos…</p>;
-  const verificado = !!(dc && dc.clave) || !!(d && d.dueno);
-  const mio = (d && d.juego) || '';
-  const viejos = new Set((d && d.viejos) || []);
-  const cuantos = (d && d.cuantos) || {};
+  const conCuenta = !!dc;
+  const dueno = !!(d && d.dueno);
+  const verificado = !!(dc && dc.clave) || dueno;
+  const fila = liga && k ? ((liga.T && liga.T[k]) || (liga.X && liga.X[k]) || null) : null;
+  // 🔓 tus eventos: los del objeto (toda tu carrera, los manda el ciclo); si el objeto todavía no los sabe, los del Competitivo
+  // de tu fila (`evc ?? ev`, la regla del Ranking)
+  const conUm = !!(d && Array.isArray(d.um) && d.um.length === 3);
+  const um = conUm ? d.um : UM;
+  const exp = conUm ? Number(d.exp) || 0 : fila ? (typeof fila.evc === 'number' ? fila.evc : Number(fila.ev) || 0) : 0;
+  // 🎟️ el objeto ya sabe quién conserva su 1.º lugar por haber elegido antes de la regla (`abre`); sin él, se cuenta acá
+  const abre = dueno ? 3 : conUm && typeof d.abre === 'number' ? d.abre : um.filter((u) => exp >= u).length;
+  const eleg = (d && Array.isArray(d.elegidos) ? d.elegidos : [(d && d.juego) || '', '', '']).map((x) => (ESTILO[x] ? x : ''));
+  const puedeL = (d && Array.isArray(d.puedeL)) ? d.puedeL : [!!(d && d.puede), true, true];
   const niveles = (d && d.niveles) || {};
-  // 🎭 tus tres lugares (el ciclo los deja en el objeto). El 1.º es SIEMPRE el elegido de hoy: si recién lo cambiaste, el
-  // ciclo todavía no lo vio y va en el nivel que tenga (0 si es nuevo)
-  const ganados = ((d && d.lugares) || []).filter((x) => x[0] !== mio && ESTILO[x[0]]).slice(0, 2);
-  const nivelDe = (x) => (x === mio ? (niveles[x] || 0) : ganados.find((g) => g[0] === x) ? ganados.find((g) => g[0] === x)[1] : (niveles[x] || 0));
-  const tiene = (x) => x === mio || ganados.some((g) => g[0] === x) || viejos.has(x) || x in niveles;
-  const f = liga && k ? liga.T[k] : null;
-  const rg = f && f.rg && liga ? liga.colorRg(f.rg) : SIN_RANGO;
-  const e = ESTILO[sel] || ESTILO[mio] || ESTILO.punchline;
-  const nv = tiene(e.k) ? nivelDe(e.k) : 1;
+  const cuantos = (d && d.cuantos) || {};
+  const nivelDe = (x) => Number(niveles[x]) || 0;
+  const lugarDe = (x) => eleg.indexOf(x);           // -1 si no está en ninguno
+  const e = ESTILO[sel] || ESTILO[eleg.find(Boolean)] || ESTILO.punchline;
+  const ce = colorDe(e.k);
+  const proxU = abre < 3 ? um[abre] : 0;
+  const faltan = proxU ? Math.max(0, proxU - exp) : 0;
 
-  // 📅 el próximo evento de estilo: primero uno del estilo que estás mirando, si no cualquiera
+  // 📅 los próximos eventos: los anunciados que todavía no empezaron; los de nuevos, del calendario (`nv`)
   const ahora = liga ? liga.ahora : Date.now();
-  const prox = ((liga && liga.d && liga.d.calendario) || []).filter((c) => c.je && utc(c.t) > ahora).sort((a, b) => utc(a.t) - utc(b.t));
-  const px = prox.find((c) => limpio(c.je).toLowerCase() === e.n.toLowerCase()) || prox[0] || null;
+  const proximos = (liga && typeof liga.proximos === 'function' ? liga.proximos() : [])
+    .filter((p) => utc(p.cuando) > ahora && !(liga.esCancelado && liga.esCancelado(p)))
+    .sort((a, b) => utc(a.cuando) - utc(b.cuando)).slice(0, 3);
+  const cal = (liga && liga.d && liga.d.calendario) || [];
+  const nuevos = cal.filter((c) => c.nv && utc(c.t) > ahora).sort((a, b) => utc(a.t) - utc(b.t)).slice(0, 2);
+  const deEstilo = cal.filter((c) => c.je && utc(c.t) > ahora).sort((a, b) => utc(a.t) - utc(b.t));
+  const px = deEstilo.find((c) => limpio(c.je).toLowerCase() === e.n.toLowerCase()) || deEstilo[0] || null;
+  const novato = conCuenta && verificado && exp <= 2 && !dueno;
 
-  const tocar = (x) => {
+  const ver = (x) => {
     setSel(x);
-    setConf(false);
+    setPide(null);
     setMsg('');
     // 📱 en el celular la grilla queda lejos del estilo grande: se sube a verlo
-    const h = heroR.current;
+    const h = detR.current;
     if (h && h.getBoundingClientRect().top < 0) {
       const quieto = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       h.scrollIntoView({ block: 'start', behavior: quieto ? 'auto' : 'smooth' });
     }
   };
-  const elegir = () => {
-    if (!sel || ocup) return;
+  const poner = (lugar, juego) => {
+    if (ocup) return;
     setOcup(true);
-    pasePost('juego-elige', { juego: sel }).then((r) => {
+    pasePost('juego-elige', { juego, lugar }).then((r) => {
       setOcup(false);
-      setConf(false);
+      setPide(null);
       if (r && r._ok) {
         setD(r);
-        setMsg('Listo: tu estilo es ' + ESTILO[sel].n + '. Tu carta Competitiva lo muestra con la próxima corrida del ciclo.');
+        setMsg('Listo: ' + ESTILO[juego].n + ' va en tu espacio ' + lugar + '. Tu carta Competitiva lo muestra con la próxima corrida del ciclo.');
       } else {
         setMsg(ERROR[r && r.error] || 'No se pudo guardar. Prueba de nuevo en un rato.');
       }
     });
   };
 
-  let accion = null;
-  if (d && verificado && e.k !== mio) {
-    if (conf) {
-      accion = (
-        <div className="jg-conf">
-          <p>{mio ? <>Cambias <b>{ESTILO[mio].n}</b> por <b>{e.n}</b>. Es tu único cambio de la temporada; <b>{ESTILO[mio].n}</b> queda desbloqueado, en nivel 0.</>
-            : <>Tu estilo va a ser <b>{e.n}</b>. Después lo puedes cambiar una vez por temporada.</>}</p>
-          <button type="button" className="ves-btn" disabled={ocup} onClick={() => setConf(false)}>Cancelar</button>
-          <button type="button" className="ves-btn blanco" disabled={ocup} onClick={elegir}>{ocup ? 'Guardando…' : 'Confirmar'}</button>
-        </div>
-      );
-    } else if (d.puede) {
-      accion = <button type="button" className="ves-btn blanco" onClick={() => { setSel(e.k); setConf(true); }}>{mio ? 'Cambiar a ' + e.n : 'Elegir ' + e.n}</button>;
-    } else {
-      accion = <p className="ves-nota">{ERROR.ya}</p>;
-    }
-  } else if (e.k === mio) {
-    accion = <span className="jg-es">Es tu estilo</span>;
+  // ── 🛤️ LA PISTA: cuántos llevas y dónde se abre cada espacio ──────────────────────────────────────────────────────────
+  let cab, sub, cta = null;
+  if (!conCuenta) {
+    cab = <>Tus estilos se abren <b>jugando</b></>;
+    sub = 'A los ' + um[0] + ' eventos eliges tu primer estilo y se desbloquea tu carta Competitiva; a los ' + um[1] + ' el segundo y a los ' + um[2] + ' el tercero. Entra con Discord para ver cuántos llevas.';
+    cta = <button type="button" className="ves-btn negro" onClick={accion.entrar}>Entrar con Discord</button>;
+  } else if (!verificado) {
+    cab = <>Primero, <b>verifícate</b></>;
+    sub = 'Los estilos van en tu carta Competitiva, y las cartas son de los Miembros de DRA. Verifícate y acá vas a ver cuántos eventos llevas y cuánto te falta.';
+    cta = <a className="ves-btn negro" href="#/cuenta/verificar">Cómo me verifico</a>;
+  } else if (dueno) {
+    cab = <>Los tres espacios, <b>abiertos</b></>;
+    sub = 'Como dueño, tienes todo desbloqueado. Elige un estilo abajo y ponlo en el espacio que quieras.';
+  } else if (abre === 0) {
+    cab = <>Llevas <b>{exp}</b> de {um[0]} eventos</>;
+    sub = 'Te faltan ' + evs(faltan) + ' para elegir tu primer estilo y desbloquear tu carta Competitiva.';
+  } else if (abre < 3) {
+    cab = <>Llevas <b>{exp}</b> eventos</>;
+    sub = 'Tu espacio ' + (abre + 1) + ' se abre a los ' + proxU + ': te ' + (faltan === 1 ? 'falta 1 evento' : 'faltan ' + evs(faltan)) + '.';
+  } else {
+    cab = <>Llevas <b>{exp}</b> eventos</>;
+    sub = 'Tienes los tres espacios abiertos. Ahora, a subirles el nivel en los eventos de estilo.';
   }
+  const fill = dueno ? 100 : POS(exp);
+  const pista = (
+    <section className="jg-ruta" aria-label="Tu camino a los tres espacios">
+      <div className="jg-ruta-t">
+        <span className="jg-ceja">Tu camino</span>
+        <h3>{cab}</h3>
+        <p>{sub}</p>
+        {cta}
+      </div>
+      <div className="jg-pista" role="img" aria-label={conCuenta && verificado ? 'Llevas ' + evs(exp) + ' de ' + um[2] : 'Los espacios se abren a los ' + um.join(', ') + ' eventos'}>
+        <div className="jg-riel"><u style={{ width: (conCuenta && verificado ? fill : 0) + '%' }} /></div>
+        <span className="jg-hito cero" style={{ left: '0%' }}><b>0</b></span>
+        {um.map((u, i) => {
+          const ok = (conCuenta && verificado && i < abre);
+          const x = eleg[i];
+          return (
+            <span key={u} className={'jg-hito' + (ok ? ' ok' : '')} style={{ left: POS(u) + '%', '--c': ok && x ? colorDe(x) : undefined }}>
+              <i className="jg-nodo">{ok ? (x ? <Insignia k={x} tam={34} vivo c={colorDe(x)} /> : <em>{i + 1}</em>) : CAND}</i>
+              <b>{u}</b>
+              <small>Espacio {i + 1}</small>
+              {i === 0 ? <small className="jg-hito-c">+ tu Competitiva</small> : null}
+            </span>
+          );
+        })}
+        {conCuenta && verificado && !dueno && exp > 0 && exp < um[2] ? <span className="jg-yo" style={{ left: fill + '%' }}>Tú</span> : null}
+      </div>
+    </section>
+  );
 
-  // 🃏 cada lugar, como va en la columna izquierda de tu carta: la insignia sobre el borde de la carta, y al lado qué es
-  const lugar = (n, de, x, nivel, pie) => (
-    <li key={n} className={x ? '' : 'vac'}>
-      <span className="jg-cel">{x ? <Insignia k={x} nivel={nivel} tam={42} c={rg} /> : <Vacio tam={42} />}</span>
-      <span className="jg-lg-t"><em>{n}.º · {de}{x ? ' · nivel ' + nivel : ' · libre'}</em><b>{x ? ESTILO[x].n : 'Sin estilo'}</b><small>{pie}</small></span>
+  // ── 🧭 QUÉ HACER AHORA, para quien todavía no abrió el 1.º (o no entró) ──────────────────────────────────────────────
+  const evLi = (n, sv, t, link) => (
+    <li key={n + t}>
+      <b>{limpio(n)}</b>
+      <span>{siglaDe(sv)} · {liga.dia(t)}</span>
+      {link ? <a href={link} target="_blank" rel="noopener noreferrer">Ver el anuncio ↗</a> : null}
     </li>
   );
-  // 👥 lo usan: las caras de los últimos que lo eligieron, cuántos y en qué puesto está
+  const ahoraEl = abre === 0 || !conCuenta || !verificado ? (
+    <section className="jg-ahora">
+      {novato || !conCuenta || !verificado ? (
+        <div className="jg-nuevos">
+          <span className="jg-ceja">Para los nuevos</span>
+          <b>{novato ? 'Arranca por un evento para los nuevos' : '¿Recién llegas? Hay eventos para los nuevos'}</b>
+          <p>Son en DRA, con gente que también está empezando. Jugar uno te regala el Pase Premium de la temporada.</p>
+          {nuevos.length ? <ol className="jg-evs">{nuevos.map((c) => evLi(c.n, c.sv, c.t, c.link))}</ol> : null}
+          <a className="ves-btn blanco" href={NUEVOS_URL} target="_blank" rel="noopener noreferrer">Ir a #evento-nuevos en DRA ↗</a>
+        </div>
+      ) : null}
+      <div className="jg-prox">
+        <span className="jg-ceja">Los próximos eventos</span>
+        <b>{proximos.length ? 'Cada evento que juegas suma' : 'Todavía no hay uno anunciado'}</b>
+        {proximos.length ? <ol className="jg-evs">{proximos.map((p) => evLi(p.nombre, p.sv, p.cuando, p.link))}</ol>
+          : <p>Los eventos se anuncian todos los días en los servidores de la Liga. Activa la campana y te avisamos.</p>}
+        <a className="ves-btn" href="#/eventos">Ver todos los eventos</a>
+      </div>
+    </section>
+  ) : null;
+
+  // ── 🃏 TUS TRES ESPACIOS ──────────────────────────────────────────────────────────────────────────────────────────────
+  const espacios = (
+    <section className="jg-esp" aria-label="Tus tres espacios">
+      {[0, 1, 2].map((i) => {
+        const abierto = conCuenta && verificado && i < abre;
+        const x = eleg[i];
+        const c = x ? colorDe(x) : '#3A3D45';
+        if (!abierto) {
+          const falta = conCuenta && verificado ? Math.max(0, um[i] - exp) : 0;
+          return (
+            <article key={i} className="jg-ec cerr">
+              <span className="jg-ec-n">Espacio {i + 1}</span>
+              <span className="jg-ec-ic">{CAND}</span>
+              <b>Se abre a los {um[i]}</b>
+              <small>{conCuenta && verificado ? (falta === 1 ? 'Te falta 1 evento' : 'Te faltan ' + evs(falta)) : i === 0 ? 'Junto con tu carta Competitiva' : 'Cuentan todos tus eventos'}</small>
+              {x ? <small className="jg-ec-g">Guardado: {ESTILO[x].n}. Vuelve cuando se abra.</small> : null}
+            </article>
+          );
+        }
+        return (
+          <article key={i} className={'jg-ec' + (x ? ' lleno' : ' vacio')} style={{ '--c': c }}>
+            <span className="jg-ec-n">Espacio {i + 1}{x ? ' · nivel ' + nivelDe(x) : ''}</span>
+            <button type="button" className="jg-ec-ic" onClick={() => (x ? ver(x) : null)} disabled={!x} aria-label={x ? 'Ver ' + ESTILO[x].n : 'Espacio vacío'}>
+              {x ? <Insignia k={x} nivel={nivelDe(x)} tam={64} c={c} /> : <em>+</em>}
+            </button>
+            <b>{x ? ESTILO[x].n : 'Libre'}</b>
+            {x ? <Pips n={nivelDe(x)} c={c} /> : null}
+            <small>{x ? (puedeL[i] ? 'Puedes cambiarlo una vez esta temporada' : 'Ya usaste su cambio de esta temporada') : 'Elige un estilo abajo y ponlo acá'}</small>
+          </article>
+        );
+      })}
+    </section>
+  );
+
+  // ── 🎮 EL ESTILO QUE ESTÁS MIRANDO, en grande ────────────────────────────────────────────────────────────────────────
+  const lg = lugarDe(e.k);
+  let acciones = null;
+  if (!conCuenta) {
+    acciones = <button type="button" className="ves-btn blanco" onClick={accion.entrar}>Entrar con Discord para elegirlo</button>;
+  } else if (!verificado) {
+    acciones = <a className="ves-btn blanco" href="#/cuenta/verificar">Verifícate para elegirlo</a>;
+  } else if (pide) {
+    const viejo = eleg[pide.lugar - 1];
+    acciones = (
+      <div className="jg-conf">
+        <p>{viejo ? <>Cambias <b>{ESTILO[viejo].n}</b> por <b>{e.n}</b> en tu espacio {pide.lugar}. Es el único cambio de ese espacio esta temporada.</>
+          : <><b>{e.n}</b> va en tu espacio {pide.lugar}. Después lo puedes cambiar una vez por temporada.</>}</p>
+        <button type="button" className="ves-btn" disabled={ocup} onClick={() => setPide(null)}>Cancelar</button>
+        <button type="button" className="ves-btn blanco" disabled={ocup} onClick={() => poner(pide.lugar, e.k)}>{ocup ? 'Guardando…' : 'Confirmar'}</button>
+      </div>
+    );
+  } else if (lg >= 0) {
+    acciones = <span className="jg-es">En tu espacio {lg + 1}</span>;
+  } else if (abre === 0) {
+    acciones = <p className="jg-falta">{CAND}<span>Lo eliges a los {um[0]} eventos: te {faltan === 1 ? 'falta 1' : 'faltan ' + faltan}.</span></p>;
+  } else {
+    acciones = (
+      <div className="jg-poner">
+        {[0, 1, 2].slice(0, abre).map((i) => {
+          const x = eleg[i];
+          const bloq = !!x && !puedeL[i];
+          return (
+            <button key={i} type="button" className={'ves-btn' + (x ? '' : ' blanco')} disabled={bloq} title={bloq ? ERROR.ya : undefined}
+              onClick={() => setPide({ lugar: i + 1, juego: e.k })}>
+              {x ? 'Cambiar por ' + ESTILO[x].n : 'Ponerlo en el espacio ' + (i + 1)}
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
   const quienes = ((d && d.quienes) || {})[e.k] || [];
   const nUsan = cuantos[e.k] || 0;
-  const orden = Object.keys(ESTILO).sort((a, b) => (cuantos[b] || 0) - (cuantos[a] || 0));
-  const puesto = nUsan ? orden.indexOf(e.k) + 1 : 0;
-  const maxUsan = Math.max(1, ...Object.values(cuantos).map((n) => Number(n) || 0));
   const nombreDe = (x) => ((liga && ((liga.T && liga.T[x]) || (liga.X && liga.X[x]))) || {}).n || x;
+  const nv = nivelDe(e.k);
+  const detalle = (
+    <section className="jg-det" ref={detR} data-fondo={e.n} style={{ '--c': ce }} aria-live="polite">
+      <span className="jg-big" key={e.k}>
+        <i className="jg-rayos" aria-hidden="true" />
+        <Insignia k={e.k} nivel={lg >= 0 || nv ? nv : 3} tam={typeof window !== 'undefined' && window.innerWidth < 760 ? 104 : 150} c={ce} />
+      </span>
+      <div className="jg-det-t">
+        <em style={{ color: FAM[e.f] }}>{FAMILIA[e.f][0]} · {FORMA_NOMBRE[FORMA_DE[e.f]]}</em>
+        <b style={{ '--n': Math.max(7, e.n.length) }}>{e.n}</b>
+        <p>{e.d}</p>
+        <div className="jg-det-niv">
+          <Pips n={nv} c={ce} />
+          <span>{nv ? 'Tu nivel en este estilo: ' + nv + ' de 3' : conCuenta && verificado ? 'Todavía no jugaste un evento de este estilo' : 'Se sube en sus eventos de estilo'}</span>
+        </div>
+        {nUsan ? (
+          <div className="jg-usan">
+            {quienes.length ? (
+              <span className="jg-caras">
+                {quienes.slice(0, 5).map((x) => <Cara key={x} liga={liga} k={x} nombre={nombreDe(x)} cls="jg-cara" />)}
+                {nUsan > 5 ? <em>+{nUsan - 5}</em> : null}
+              </span>
+            ) : null}
+            <small>{nUsan === 1 ? '1 lo lleva en su carta' : nUsan + ' lo llevan en su carta'}</small>
+          </div>
+        ) : null}
+        {acciones}
+      </div>
+    </section>
+  );
+
+  // ── 🗂️ LOS 18, POR FAMILIA, A TODO COLOR ─────────────────────────────────────────────────────────────────────────────
+  const grilla = (
+    <div className="jg-fams">
+      {CAT.familias.map(([fam, forma]) => (
+        <section key={fam} className={'jg-fam f-' + forma} style={{ '--f': FAM[fam] }}>
+          <header>
+            <b>{FAMILIA[fam][0]}</b>
+            <span>{FORMA_NOMBRE[forma]} · {FAMILIA[fam][1]}</span>
+          </header>
+          <div className="jg-6" role="radiogroup" aria-label={'Estilos de ' + FAMILIA[fam][0]}>
+            {CAT.estilos.filter((x) => x[2] === fam).map(([x, n, , desc]) => {
+              const c = colorDe(x);
+              const l = lugarDe(x);
+              const nx = nivelDe(x);
+              return (
+                <button key={x} type="button" role="radio" aria-checked={e.k === x} onClick={() => ver(x)}
+                  className={'jg-q' + (e.k === x ? ' on' : '') + (l >= 0 ? ' mio' : '')} style={{ '--c': c }}>
+                  {l >= 0 ? <i className="jg-q-l">Espacio {l + 1}</i> : nx ? <i className="jg-q-l gan">Nivel {nx}</i> : null}
+                  <Insignia k={x} tam={62} vivo c={c} />
+                  <b>{n}</b>
+                  <small>{desc}</small>
+                  {nx ? <Pips n={nx} c={c} /> : null}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+
+  // ── 🪜 CÓMO SE SUBE, y el próximo evento de estilo ───────────────────────────────────────────────────────────────────
+  const pie = (
+    <div className="jg-pie">
+      <section>
+        <Titulo extra={<small className="ves-de">se quedan de una temporada a la otra</small>}>Cómo se sube de nivel</Titulo>
+        <ol className="jg-esc" style={{ '--c': ce }}>
+          {ESCALERA.map(([t, s], n) => (
+            <li key={n} className={conCuenta && (lg >= 0 || nv) ? (n === nv ? 'on' : n < nv ? 'ya' : '') : ''}>
+              <Insignia k={e.k} nivel={n} tam={46} c={ce} />
+              <b>Nivel {n}</b><span>{t}</span><small>{s}</small>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="jg-px" style={{ '--c': px ? colorDe((CAT.estilos.find((y) => y[1].toLowerCase() === limpio(px.je).toLowerCase()) || [])[0]) : '#29B298' }}>
+        <span className="jg-ceja">Próximo evento de estilo</span>
+        {px ? (<>
+          <b>{limpio(px.n)}</b>
+          <span>{limpio(px.je)} · {siglaDe(px.sv)} · {liga.dia(px.t)}</span>
+          <a className="ves-btn" href="#/eventos">Ver en Eventos</a>
+        </>) : (<>
+          <b>Todavía no hay uno anunciado</b>
+          <span>Cuando DRA anuncie un evento de estilo, aparece acá. Jugarlo te da el nivel 1 de ese estilo, jugar {J2} te da el 2 y el podio te sube uno.</span>
+        </>)}
+      </section>
+    </div>
+  );
 
   return (
-    <div className="jg" style={{ '--rg': rg }}>
-      {d === null ? <p className="ves-nota">Todavía no se puede elegir: se habilita en unas horas.</p> : null}
-      {d && !verificado ? <p className="ves-nota">{ERROR.sin_verificar}</p> : null}
+    <div className="jg">
+      {d === null && conCuenta ? <p className="ves-nota">Todavía no puedo leer tus estilos: se habilita en unas horas.</p> : null}
       {msg ? <p className="ves-msg" role="status">{msg}</p> : null}
-
-      {/* 🎮 el estilo en grande, y al costado tus tres lugares */}
-      <section className="jg-hero" ref={heroR} data-fondo={e.n} style={{ '--rg': rg }} aria-live="polite">
-        <div className="jg-sel">
-          {/* ✨ los rayos y el golpe de entrada: la `key` lo vuelve a montar con cada estilo que tocas */}
-          <span className="jg-big" key={e.k}>
-            <i className="jg-rayos" aria-hidden="true" />
-            <Insignia k={e.k} nivel={nv} tam={typeof window !== 'undefined' && window.innerWidth < 760 ? 92 : 132} c={rg} />
-          </span>
-          <div className="jg-sel-t">
-            <em>{FAMILIA[e.f][0]}{tiene(e.k) ? ' · nivel ' + nv : ''}</em>
-            {/* 📏 el tamaño sale del largo del nombre: «Showman» se partía en «SHOWMA / N» en el celular */}
-            <b style={{ '--n': Math.max(7, e.n.length) }}>{e.n}</b>
-            <p>{e.d}</p>
-            <div className="jg-usan">
-              <span className="jg-rk">Lo usan</span>
-              {quienes.length ? (
-                <span className="jg-caras">
-                  {quienes.slice(0, 5).map((x) => <Cara key={x} liga={liga} k={x} nombre={nombreDe(x)} cls="jg-cara" />)}
-                  {nUsan > 5 ? <em>+{nUsan - 5}</em> : null}
-                </span>
-              ) : null}
-              <small>{nUsan ? cuantosTxt(nUsan) + ' · el ' + puesto + '.º más elegido' : 'Nadie todavía: puedes ser el primero'}</small>
-            </div>
-            {accion}
-          </div>
-        </div>
-        <aside className="jg-lug" aria-label="Tus tres lugares">
-          <span className="jg-rk">Así va en tu carta</span>
-          <ol>
-            {lugar(1, 'Elegido', mio, mio ? nivelDe(mio) : 0, mio ? 'Lo cambias una vez por temporada' : 'Elige uno abajo: la primera vez es libre')}
-            {lugar(2, 'DRA', ganados[0] ? ganados[0][0] : '', ganados[0] ? ganados[0][1] : 0, ganados[0] ? 'Ganado en un evento de estilo' : 'Juega un evento de estilo de DRA de otro estilo')}
-            {lugar(3, 'DRA', ganados[1] ? ganados[1][0] : '', ganados[1] ? ganados[1][1] : 0, ganados[1] ? 'Ganado en un evento de estilo' : 'Van los dos de nivel más alto')}
-          </ol>
-          {mio && d ? <span className={'jg-pill' + (d.puede ? '' : ' gris')}>{d.puede ? '✓ Tienes tu cambio de esta temporada' : 'Ya usaste tu cambio de esta temporada'}</span> : null}
-          <p className="ves-nota">Van en la columna izquierda de tu carta Competitiva. La forma es la familia; el color, el de tu rango{f && f.rg ? '' : ' (sin rango todavía, el verde de la Liga)'}.</p>
-        </aside>
-      </section>
-
-      {/* 🗂️ la grilla entera: una fila por familia, seis estilos a todo el ancho */}
-      <div className="jg-grilla">
-        {CAT.familias.map(([fam, forma]) => (
-          <div key={fam} className={'jg-fila f-' + forma}>
-            <h4><b>{FAMILIA[fam][0]}</b><small>{FORMA_NOMBRE[forma]} · {FAMILIA[fam][1]}</small></h4>
-            <div className="ves-grid jg-6" role="radiogroup" aria-label={'Estilos de ' + FAMILIA[fam][0]}>
-              {CAT.estilos.filter((x) => x[2] === fam).map(([x, n]) => {
-                const g = ganados.findIndex((y) => y[0] === x);
-                return (
-                  <Cuadro key={x} on={e.k === x && (sel === x || (!sel && x === mio))} puesto={mio === x} nombre={n}
-                    nivel={tiene(x) ? 'jg-tengo' : ''}
-                    rar={mio === x ? 'Tu estilo' : g >= 0 ? 'Lugar ' + (g + 2) : viejos.has(x) ? 'Desbloqueado' : cuantosCorto(cuantos[x] || 0)}
-                    pie={<i className="jg-pop" aria-hidden="true"><u style={{ width: (100 * (cuantos[x] || 0)) / maxUsan + '%' }} /></i>}
-                    onClick={() => tocar(x)}>
-                    {/* todos como nivel 1: el nivel es de lo que jugaste, no de esta grilla. Lo tuyo lo dice «Puesto» */}
-                    <Insignia k={x} nivel={1} tam={58} c={rg} />
-                  </Cuadro>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* 🪜 cómo se sube, con el estilo que estás mirando, y el próximo evento de estilo */}
-      <div className="jg-pie">
-        <section>
-          <Titulo extra={<small className="ves-de">se quedan de una temporada a la otra</small>}>Cómo se sube</Titulo>
-          <ol className="jg-esc">
-            {ESCALERA.map(([t, s], n) => (
-              <li key={n} className={tiene(e.k) ? (n === nv ? 'on' : n < nv ? 'ya' : '') : ''}>
-                <Insignia k={e.k} nivel={n} tam={44} c={rg} />
-                <b>Nivel {n}</b><span>{t}</span><small>{s}</small>
-              </li>
-            ))}
-          </ol>
-        </section>
-        <section className="jg-px">
-          <span className="jg-rk">Próximo evento de estilo</span>
-          {px ? (<>
-            <b>{limpio(px.n)}</b>
-            <span>{limpio(px.je)} · {siglaDe(px.sv)} · {liga.dia(px.t)}</span>
-            <a className="ves-btn" href="#/eventos">Ver en Eventos</a>
-          </>) : (<>
-            <b>Todavía no hay uno anunciado</b>
-            <span>Cuando DRA anuncie un evento de estilo, aparece acá. Jugarlo es como subes de nivel o ganas tu 2.º y 3.º lugar.</span>
-          </>)}
-        </section>
-      </div>
+      {pista}
+      {ahoraEl}
+      {espacios}
+      {detalle}
+      {grilla}
+      {pie}
+      <p className="ves-nota jg-nota">En tu carta Competitiva tus estilos van en la columna izquierda, con el color de tu rango: ahí la familia es la forma. Los colores de esta página son para reconocerlos.</p>
     </div>
   );
 }

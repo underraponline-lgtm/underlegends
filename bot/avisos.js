@@ -3198,7 +3198,7 @@ export const HACEN = [
   ['pronosticaron', ['liga_voto', 'qg_voto']],
   ['apostaron', ['apostado']],
   ['siguieron', ['sigue', 'sigue_org', 'sigue_sv']],
-  ['personalizaron', ['marco_elige', 'tag_elige', 'juego_elige', 'carta_principal', 'perfil_mio', 'looks']],
+  ['personalizaron', ['marco_elige', 'tag_elige', 'juego_elige', 'juego_lugar', 'carta_principal', 'perfil_mio', 'looks']],
   ['sorteo', ['sorteo_part']],
 ];
 /** El día en hora del este, `AAAA-MM-DD`: el de quien mira la Liga, no el de UTC */
@@ -8257,6 +8257,7 @@ export async function rutaAvisos(req, env, ruta) {
       method: 'POST', body: JSON.stringify({ quien: q.id || '', llave, si: d.si, color: d.color, marco: d.marco, estilo: d.estilo,
         carta: d.carta, tag: d.tag, vale: String(d.vale || '').slice(0, 150),
         juego: String(d.juego || '').slice(0, 20), temp: String((env && env.TEMPORADA) || 't1'),
+        lugar: [1, 2, 3].includes(d.lugar) ? d.lugar : undefined,
         n: d.n, nombre: String(d.nombre || '').slice(0, 60), look: d.look && typeof d.look === 'object' ? d.look : null }),
       headers: { 'content-type': 'application/json' },
     });
@@ -10055,6 +10056,10 @@ export class Avisos {
       // ('' si nunca), `viejos` los que dejó (JSON: quedan desbloqueados). Ver `juegoElige()`
       this.sql.exec('CREATE TABLE IF NOT EXISTS juego_elige (quien TEXT PRIMARY KEY, juego TEXT NOT NULL, cambio TEXT NOT NULL, ' +
         'viejos TEXT NOT NULL, t INTEGER NOT NULL)');
+      // 🔓 EL 2.º Y EL 3.º LUGAR, ELEGIDOS (28/11/2026, Dlx: «que se desbloquee por cantidad de eventos»): uno por fila, con
+      // las mismas columnas que `juego_elige` (que sigue siendo el 1.º). Se abren con eventos: ver `juegoAbre()`
+      this.sql.exec('CREATE TABLE IF NOT EXISTS juego_lugar (quien TEXT NOT NULL, lugar INTEGER NOT NULL, juego TEXT NOT NULL, ' +
+        'cambio TEXT NOT NULL, viejos TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (quien, lugar))');
       // 👗 LOS LOOKS GUARDADOS (17/11/2026, Dlx: «haz lo de los looks guardados también»): hasta `MAX_LOOKS` por persona,
       // cada uno con su nombre y lo que lleva (`datos`: JSON `{tags: {carta: llave}, marco, estilo}`). Ver `lookGuardar()`
       this.sql.exec('CREATE TABLE IF NOT EXISTS looks (quien TEXT NOT NULL, n INTEGER NOT NULL, nombre TEXT NOT NULL, ' +
@@ -15528,7 +15533,8 @@ export class Avisos {
     this.sql.exec('DELETE FROM pase_log WHERE quien = ?', String(d.quien));
     this.sql.exec('DELETE FROM pase_hito WHERE quien = ?', String(d.quien));
     // 💎🖼️ y lo del 25/10/2026: el premium, sus avisos, su color, sus marcos y lo del sorteo
-    for (const t of ['pase_premium', 'pase_aviso', 'pase_color', 'marcos', 'marco_elige', 'sorteo_part', 'tag_elige']) {
+    // 🎭 y sus estilos de juego (28/11/2026: no estaban, y van con su Discord ID)
+    for (const t of ['pase_premium', 'pase_aviso', 'pase_color', 'marcos', 'marco_elige', 'sorteo_part', 'tag_elige', 'juego_elige', 'juego_lugar']) {
       this.sql.exec('DELETE FROM ' + t + ' WHERE quien = ?', String(d.quien));
     }
     // 🏆 el Pase de campeón es del perfil y se queda; lo que se va es qué cuenta lo usó
@@ -22684,24 +22690,59 @@ export class Avisos {
   juegoMio(quien, temp) {
     const r = /^[0-9]{5,25}$/.test(quien)
       ? this.sql.exec('SELECT juego, cambio, viejos FROM juego_elige WHERE quien = ?', quien).toArray()[0] : null;
+    // 🔓 el 2.º y el 3.º (28/11/2026): elegidos como el 1.º, cada uno con su cambio por temporada
+    const rl = /^[0-9]{5,25}$/.test(quien)
+      ? this.sql.exec('SELECT lugar, juego, cambio, viejos FROM juego_lugar WHERE quien = ?', quien).toArray() : [];
     const cuantos = {};
-    for (const x of this.sql.exec('SELECT juego, COUNT(*) AS n FROM juego_elige GROUP BY juego').toArray()) cuantos[x.juego] = Number(x.n);
+    // 👥 cuántos lo llevan, en cualquiera de sus tres lugares
+    for (const x of this.sql.exec('SELECT juego, COUNT(DISTINCT quien) AS n FROM (SELECT quien, juego FROM juego_elige ' +
+      'UNION ALL SELECT quien, juego FROM juego_lugar) GROUP BY juego').toArray()) cuantos[x.juego] = Number(x.n);
     let viejos = [];
     try { viejos = r ? JSON.parse(r.viejos || '[]') : []; } catch (e) { viejos = []; }
+    for (const x of rl) { try { viejos.push(...JSON.parse(x.viejos || '[]')); } catch (e) { /* sin viejos */ } }
+    const elegidos = [r ? r.juego : '', '', ''], puedeL = [!r || quien === DUENO || r.cambio !== temp, true, true];
+    for (const x of rl) {
+      const i = Number(x.lugar) - 1;
+      if (i < 1 || i > 2 || !JUEGOS.includes(x.juego)) continue;
+      elegidos[i] = x.juego;
+      puedeL[i] = quien === DUENO || x.cambio !== temp;
+    }
+    viejos = [...new Set(viejos)].filter((x) => JUEGOS.includes(x) && !elegidos.includes(x));
     // 🎭 tus tres lugares con su nivel y el nivel de cada estilo que jugaste, como los dejó el ciclo (17/11/2026)
     const L = /^[0-9]{5,25}$/.test(quien) ? (this.leer('juegos_lugares') || {}) : {};
     const k = /^[0-9]{5,25}$/.test(quien) ? (this.claveDe(quien) || (quien === DUENO ? DUENO_K : '')) : '';
     // 👥 «Lo usan» (17/11/2026): de cada estilo, las claves de los últimos que lo eligieron (hasta 8), para las caras. Va en
     // la carta Competitiva de cada uno, o sea que ya es público; quien no tiene clave todavía no sale
     const quienes = {};
-    for (const x of this.sql.exec('SELECT quien, juego FROM juego_elige ORDER BY t DESC').toArray()) {
+    for (const x of this.sql.exec('SELECT quien, juego, t FROM juego_elige UNION ALL SELECT quien, juego, t FROM juego_lugar ' +
+      'ORDER BY t DESC').toArray()) {
       const kk = this.claveDe(x.quien) || (x.quien === DUENO ? DUENO_K : '');
       if (!kk) continue;
       const a = quienes[x.juego] || (quienes[x.juego] = []);
-      if (a.length < 8) a.push(kk);
+      if (a.length < 8 && !a.includes(kk)) a.push(kk);
     }
-    return { ok: true, juego: r ? r.juego : '', viejos, puede: !r || quien === DUENO || r.cambio !== temp, temp, cuantos,
+    // 🔓 cuántos eventos lleva (los del Competitivo, de toda la carrera) y a cuántos se abre cada lugar: los manda el ciclo
+    // (`bot/juegos.py`). `um` vacío = un ciclo de antes del 28/11: la página cae en sus propios umbrales
+    const um = Array.isArray(L.um) ? L.um : [];
+    return { ok: true, juego: r ? r.juego : '', viejos, puede: puedeL[0], temp, cuantos, elegidos, puedeL,
+      exp: k ? Number((L.exp || {})[k]) || 0 : 0, um, abre: this.juegoAbre(quien, k),
       dueno: quien === DUENO, lugares: (k && (L.col || {})[k]) || [], niveles: (k && (L.niv || {})[k]) || {}, quienes };
+  }
+
+  /**
+   * 🔓 CUÁNTOS LUGARES TIENE ABIERTOS (0 a 3), 28/11/2026. Dlx: *«que se desbloquee por cantidad de eventos, o sea
+   * experiencia… la primera… con la tarjeta competitiva a los 10 eventos, la segunda a 20… y la tercera a 40»*. Los eventos
+   * y los umbrales los manda el ciclo (`juegosCiclo()`, desde `LUGAR_EVENTOS` de bot/juegos.py: el único lugar donde
+   * viven). El dueño, los tres. Sin los umbrales todavía (un ciclo de antes), la regla de antes: el 1.º, libre
+   */
+  juegoAbre(quien, k) {
+    if (quien === DUENO) return 3;
+    const L = this.leer('juegos_lugares') || {};
+    if (!Array.isArray(L.um) || L.um.length !== 3) return 1;
+    const e = Number((k && (L.exp || {})[k]) || 0);
+    const n = L.um.filter((u) => e >= u).length;
+    // 🎟️ quien ya había elegido antes de la regla (Dlx, 28/11/2026) conserva su 1.º lugar: la lista la arma el ciclo una vez
+    return k && Array.isArray(L.her) && L.her.includes(k) ? Math.max(n, 1) : n;
   }
 
   /**
@@ -22711,7 +22752,30 @@ export class Avisos {
    */
   juegoElige(d) {
     const quien = String(d.quien || ''), juego = String(d.juego || ''), temp = String(d.temp || '');
-    if (!/^[0-9]{5,25}$/.test(quien) || !JUEGOS.includes(juego) || !/^[a-z0-9]{1,12}$/.test(temp)) return { error: 'faltan datos' };
+    const lugar = d.lugar === undefined || d.lugar === null ? 1 : d.lugar;
+    if (!/^[0-9]{5,25}$/.test(quien) || !JUEGOS.includes(juego) || !/^[a-z0-9]{1,12}$/.test(temp) || ![1, 2, 3].includes(lugar)) {
+      return { error: 'faltan datos' };
+    }
+    // 🔓 cada lugar se abre con eventos (28/11/2026), y un estilo va en un solo lugar
+    const k = this.claveDe(quien) || (quien === DUENO ? DUENO_K : '');
+    if (lugar > this.juegoAbre(quien, k)) return { error: 'cerrado' };
+    const yo = this.juegoMio(quien, temp);
+    if (yo.elegidos.some((x, i) => x === juego && i !== lugar - 1)) return { error: 'repetido' };
+    if (lugar > 1) {
+      const rl = this.sql.exec('SELECT juego, cambio, viejos FROM juego_lugar WHERE quien = ? AND lugar = ?', quien, lugar).toArray()[0];
+      if (rl && rl.juego === juego) return yo;
+      if (!rl) {
+        this.sql.exec('INSERT INTO juego_lugar (quien, lugar, juego, cambio, viejos, t) VALUES (?, ?, ?, ?, ?, ?)', quien, lugar, juego, '', '[]', Date.now());
+        return this.juegoMio(quien, temp);
+      }
+      if (rl.cambio === temp && quien !== DUENO) return { error: 'ya' };
+      let vl = [];
+      try { vl = JSON.parse(rl.viejos || '[]'); } catch (e) { vl = []; }
+      vl = [...new Set([...vl.filter((x) => x !== juego), rl.juego])].filter((x) => JUEGOS.includes(x));
+      this.sql.exec('UPDATE juego_lugar SET juego = ?, cambio = ?, viejos = ?, t = ? WHERE quien = ? AND lugar = ?',
+        juego, temp, JSON.stringify(vl), Date.now(), quien, lugar);
+      return this.juegoMio(quien, temp);
+    }
     const r = this.sql.exec('SELECT juego, cambio, viejos FROM juego_elige WHERE quien = ?', quien).toArray()[0];
     if (r && r.juego === juego) return this.juegoMio(quien, temp);
     if (!r) {
@@ -22786,14 +22850,37 @@ export class Avisos {
         const f = Object.fromEntries(Object.entries(xs).filter(([e, n]) => JUEGOS.includes(e) && nv(n)));
         if (Object.keys(f).length) niv[k] = f;
       }
-      this.guardar('juegos_lugares', { t: Date.now(), col, niv });
+      // 🔓 los eventos de cada uno y a cuántos se abre cada lugar (28/11/2026): `um` son tres enteros que suben
+      const E = d.exp && typeof d.exp === 'object' && !Array.isArray(d.exp) ? d.exp : {};
+      const exp = {};
+      for (const [k, n] of Object.entries(E).slice(0, 5000)) {
+        if (typeof k === 'string' && k && k.length <= 60 && Number.isInteger(n) && n > 0 && n < 100000) exp[k] = n;
+      }
+      const um = Array.isArray(d.um) && d.um.length === 3 && d.um.every((u, i) => Number.isInteger(u) && u > 0 && u < 1000
+        && (!i || u > d.um[i - 1])) ? d.um.slice() : null;
+      // 🎟️ y quienes conservan su 1.º lugar porque ya habían elegido antes de la regla (claves, hasta 5000)
+      const her = Array.isArray(d.her) ? d.her.filter((k) => typeof k === 'string' && k && k.length <= 60).slice(0, 5000) : [];
+      this.guardar('juegos_lugares', Object.assign({ t: Date.now(), col, niv }, um ? { exp, um, her } : {}));
     }
+    // 🔓 cada uno con sus tres lugares (`lugares`); `juego` es el 1.º, como antes, para un ciclo viejo
     const elegidos = {};
+    const ponerle = (quien) => {
+      const k = this.claveDe(quien) || (quien === DUENO ? DUENO_K : '');
+      if (!k) return null;
+      return elegidos[k] || (elegidos[k] = { juego: '', viejos: [], lugares: ['', '', ''] });
+    };
     for (const r of this.sql.exec('SELECT quien, juego, viejos FROM juego_elige').toArray()) {
-      const k = this.claveDe(r.quien) || (r.quien === DUENO ? DUENO_K : '');
+      const e = ponerle(r.quien);
+      if (!e) continue;
       let viejos = [];
-      try { viejos = JSON.parse(r.viejos || '[]'); } catch (e) { viejos = []; }
-      if (k) elegidos[k] = { juego: r.juego, viejos };
+      try { viejos = JSON.parse(r.viejos || '[]'); } catch (x) { viejos = []; }
+      e.juego = r.juego;
+      e.lugares[0] = r.juego;
+      e.viejos.push(...viejos);
+    }
+    for (const r of this.sql.exec('SELECT quien, lugar, juego FROM juego_lugar').toArray()) {
+      const e = Number(r.lugar) >= 2 && Number(r.lugar) <= 3 ? ponerle(r.quien) : null;
+      if (e) e.lugares[Number(r.lugar) - 1] = r.juego;
     }
     return { ok: true, elegidos };
   }

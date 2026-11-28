@@ -364,7 +364,9 @@ function EstiloCaja({ dc }) {
     <>
       <Caja t="Tu estilo de juego" d={!dc ? 'Entra con Discord para elegirlo.' : d === undefined ? 'Cargando…'
         : est ? 'Va en la columna izquierda de tu carta Competitiva. ' + (d.puede ? 'Puedes cambiarlo una vez en esta temporada.' : 'Ya lo cambiaste esta temporada.')
-        : 'Todavía no elegiste. Va en la columna izquierda de tu carta Competitiva: el primero es libre.'}>
+        : d && Array.isArray(d.um) && d.um.length === 3 && !d.dueno && (Number(d.exp) || 0) < d.um[0]
+          ? 'Tu primer estilo se elige a los ' + d.um[0] + ' eventos, con tu carta Competitiva: llevas ' + (Number(d.exp) || 0) + '.'
+          : 'Todavía no elegiste. Va en la columna izquierda de tu carta Competitiva, y jugando se abren dos espacios más.'}>
         {est ? <div className="cpc-estf"><span className="cpc-est" aria-hidden="true" style={{ WebkitMaskImage: 'url(' + est[4] + ')', maskImage: 'url(' + est[4] + ')' }} /><span><b>{est[1]}</b><small>{est[3]}</small></span></div> : null}
         {dc ? <a className="btn verde chico" href="#/inventario/temporada/juego">{est ? 'Cambiar mi estilo' : 'Elegir mi estilo'}</a> : null}
       </Caja>

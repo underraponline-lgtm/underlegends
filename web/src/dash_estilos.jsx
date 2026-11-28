@@ -5,8 +5,8 @@
 // Se guarda como un ajuste más (`eventos_estilo`, `{clave: estilo}`): la clave es el número del evento si ya se jugó, o
 // `a:<id del mensaje del anuncio>` si todavía no. El ciclo une el anuncio con su llave cuando se juega
 // (`bot/eventos_estilo.py`) y con los resultados sube los niveles (`bot/juegos.py`):
-//   · jugar un evento de un estilo da nivel 1 en ese estilo; quedar en el cuarto de arriba de la llave sube uno, hasta 3
-//   · si es el tuyo (el que elegiste), sube ese; si no, se te desbloquea en el 2.º o 3.º lugar (van los dos más altos)
+//   · jugar un evento de un estilo da nivel 1 en ese estilo; quedar en el podio (1.º, 2.º, 3.º o semifinal) sube uno, hasta 3; jugar 3 da el 2 sin podio
+//   · el nivel es del estilo; los tres espacios de la carta los elige cada uno y se abren con eventos (28/11/2026, bot/juegos.py)
 // Lo marcado sale en Eventos como «Evento de estilo».
 import { useState } from 'react';
 import CAT from './estilos_juego.json';
@@ -63,8 +63,8 @@ export function AjEventosEstilo({ liga, aj, hacer, ocup }) {
     <div className="db-aj db-aj-ancho">
       <div className="db-aj-c"><h3>Eventos de estilo</h3><span className="db-est">{Object.keys(marcados).length} marcados</span></div>
       <p className="db-tx">
-        Elige un estilo para un evento de DRA. Jugarlo da <b>nivel 1</b> en ese estilo, y quedar en el <b>cuarto de arriba</b> de
-        la llave sube uno, hasta el 3. Si es el estilo que la persona eligió, sube ese; si no, se le desbloquea en el 2.º o 3.º lugar.
+        Elige un estilo para un evento de DRA. Jugarlo da <b>nivel 1</b> en ese estilo, y quedar en el <b>podio</b> (1.º, 2.º, 3.º o
+        semifinal) sube uno, hasta el 3, y jugar <b>3</b> de ese estilo ya da el 2. El nivel es del estilo: cada uno lo lleva en el espacio de su carta donde lo ponga.
         Lo puedes marcar antes de que se juegue: sale en Eventos como «Evento de estilo».
       </p>
       <div className="db-ee-f" role="radiogroup" aria-label="Qué eventos ver">

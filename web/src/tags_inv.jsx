@@ -324,6 +324,11 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
   }, [nCambios]);
 
   if (!dc) {
+    // 🎭 los estilos de juego se miran sin cuenta (28/11/2026, Dlx: que no sea un callejón para quien no tiene 10 eventos): los
+    // 18 a todo color, cómo se abren los espacios y el «Entrar con Discord» adentro de la página
+    if (sec === 'juego') {
+      return <div className="ves"><Suspense fallback={<p className="ves-nota">Cargando…</p>}><EstiloJuego liga={liga} dc={null} k="" Titulo={Titulo} /></Suspense></div>;
+    }
     return (
       <div className="ves"><section className="ves-sin ves-entrar"><div className="ves-sin-cab"><span className="ves-sin-ic" aria-hidden="true"><Ico n="tarjetas" t={26} /></span>
         <div><b>Tu inventario</b><p>Tus TAGs, tus marcos y tus cartas, en un solo lugar. Entra con Discord para verlo.</p></div></div>
@@ -892,7 +897,7 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
 
       {/* 🎮 el estilo de juego va directo sobre el negro, sin el panel gris (el remake del 17/11/2026, `juego.jsx`) */}
       {sec === 'juego' ? (
-        <Suspense fallback={<p className="ves-nota">Cargando…</p>}><EstiloJuego liga={liga} dc={dc} k={k} Cuadro={Cuadro} Titulo={Titulo} /></Suspense>
+        <Suspense fallback={<p className="ves-nota">Cargando…</p>}><EstiloJuego liga={liga} dc={dc} k={k} Titulo={Titulo} /></Suspense>
       ) : null}
 
       {/* 🏅 LA COLECCIÓN, «LA VITRINA» (remake del 17/11/2026, `coleccion.jsx`): tu total, las categorías, la rareza y la ficha.

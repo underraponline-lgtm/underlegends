@@ -389,60 +389,110 @@
 @keyframes iv10-destello{from{filter:brightness(1.8);transform:translate(-50%,-50%) scale(1.25)}to{filter:none;transform:translate(-50%,-50%) scale(1)}}
 @keyframes iv10-entra{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 
-/* 🎭 tu estilo de juego (16/11/2026, juego.jsx): el dibujo es el de la carta (forma de la familia, luz y aros).
-   🎮 EL REMAKE, OPCIÓN B (17/11/2026): el estilo en grande sobre el negro de la página, con su nombre gigante y tenue
-   detrás —como «TAG» en el escenario de Cartas— y un halo del color de tu rango; tus tres lugares al costado; la grilla
-   de seis a todo el ancho; y al pie cómo se sube y el próximo evento. Sin panel gris alrededor */
-/* ⚠️ `:not(.tz-grid)` (18/11/2026): la grilla de Colecciones de la Tienda ERA `tz-grid jg` (tienda3.jsx) y esta regla,
-   con la misma especificidad que su `.tz-grid{gap:10px}`, le ganaba si el Inventario se bajó después: la misma pestaña
-   salía con 10 o con 18 px (14 en el celular) según el recorrido. Desde ese día es `tz-grid tz-cols`; el `:not` queda
+/* 🎭 TU ESTILO DE JUEGO (juego.jsx). Rehecho el 28/11/2026, «la página de los espacios» (Dlx: «más colorida… y cambiar
+   todo»): la pista de tus eventos en una franja BLANCA —el blanco del Inicio, con su sombra corrida— con los tres espacios
+   como hitos; qué jugar ahora si todavía no abriste el primero; tus tres espacios con su candado; el estilo que miras en
+   grande, de su color; y los 18 a todo color, por familia. 🎨 Los colores son de la PÁGINA (`COLOR` y `FAM` de juego.jsx):
+   en la carta los estilos van con el color del rango y la familia es la forma. Todos pasan 5,4:1 contra el negro y contra
+   la tinta oscura del ícono. El escenario es negro en Clara y en Noche (`.ves`), así que se lee igual en los dos temas */
+/* ⚠️ `:not(.tz-grid)` (18/11/2026): la grilla de Colecciones de la Tienda ERA `tz-grid jg` (tienda3.jsx); el `:not` queda
    de resguardo, por si una grilla de la Tienda vuelve a llevar `jg` */
 .jg:not(.tz-grid){display:grid;gap:18px}
 .jg-ins{position:relative;display:inline-block;flex:none}
 .jg-ins svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .jg-ins i{position:absolute;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
-.jg-vac{color:#5A5C63}
-.jg-vac b{position:absolute;inset:0;display:grid;place-items:center;font:900 18px/1 Archivo,sans-serif}
-.jg-rk{font:700 11.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--v-gris)}
-/* el estilo en grande */
-.jg-hero{--rg:var(--v-tinta);position:relative;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:center;overflow:hidden;
-  padding:26px 22px;border:1.5px solid var(--v-borde);
-  background:radial-gradient(55% 110% at 10% 50%,color-mix(in srgb,var(--rg) 20%,transparent),transparent 62%),var(--v-fondo)}
-.jg-hero:before{content:attr(data-fondo);position:absolute;left:38%;top:50%;transform:translate(-50%,-50%);font:900 150px/1 Archivo,sans-serif;
-  font-stretch:125%;text-transform:uppercase;color:rgba(246,246,246,.04);white-space:nowrap;pointer-events:none}
-.jg-hero > *{position:relative;z-index:1;min-width:0}
-.jg-sel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
-.jg-sel-t{display:grid;gap:8px;justify-items:start;min-width:0;container-type:inline-size}
-.jg-sel-t em{font:800 12.5px/1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--rg)}
-.jg-sel-t > b{max-width:100%;font:900 54px/.95 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance;
-  font-size:min(54px,calc(100cqi / (var(--n,7) * .95)))}
-.jg-sel-t p{margin:0;font:500 15px/1.45 Archivo,sans-serif;color:#C9C9CC;max-width:48ch}
-.jg-sel-t .ves-btn{margin-top:6px}
-.jg-es{margin-top:4px;padding:5px 8px;background:var(--v-verde);color:#030304;font:800 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.jg-ceja{font:800 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.jg-cand{width:18px;height:18px;flex:none}
+.jg .ves-btn.negro{background:#030304;border-color:#030304;color:#F6F6F6;box-shadow:4px 4px 0 var(--v-verde)}
+.jg .ves-btn:disabled{cursor:not-allowed}
+.jg-nota{text-align:center}
+/* los tres rombitos del nivel */
+.jg-pips{display:inline-flex;gap:5px}
+.jg-pips i{width:9px;height:9px;rotate:45deg;border:1.5px solid var(--c);background:transparent}
+.jg-pips i.on{background:var(--c)}
+
+/* 🛤️ la pista: la franja blanca, como «El próximo evento» del Inicio */
+.jg-ruta{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:20px 34px;align-items:center;padding:22px 24px 26px;
+  background:#F6F6F6;color:#030304;box-shadow:6px 6px 0 var(--v-verde)}
+.jg-ruta-t{display:grid;gap:8px;justify-items:start;min-width:0}
+.jg-ruta-t .jg-ceja{color:#5B5B57}
+.jg-ruta h3{margin:0;font:900 30px/1.02 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
+.jg-ruta h3 b{display:inline-block;padding:0 6px;background:#030304;color:#F6F6F6}
+.jg-ruta p{margin:0;font:600 15px/1.45 Archivo,sans-serif;color:#2A2A2E;max-width:52ch}
+.jg-ruta .ves-btn{margin-top:6px}
+.jg-pista{position:relative;height:120px;margin:0 26px 0 12px}
+.jg-riel{position:absolute;left:0;right:0;top:44px;height:12px;background:#DCDCD6;overflow:hidden}
+.jg-riel u{display:block;height:100%;background:repeating-linear-gradient(-45deg,#030304 0 8px,#2A2A2E 8px 16px)}
+.jg-hito{position:absolute;top:0;display:grid;justify-items:center;gap:4px;width:120px;margin-left:-60px;text-align:center}
+.jg-hito.cero{width:30px;margin-left:-15px;top:62px}
+.jg-hito.cero b{font:800 14px/1 Archivo,sans-serif;color:#5B5B57}
+.jg-nodo{display:grid;place-items:center;width:46px;height:46px;margin-top:27px;border:3px solid #030304;background:#F6F6F6;color:#030304;rotate:45deg}
+.jg-nodo > *{rotate:-45deg}
+.jg-nodo em{font:900 18px/1 Archivo,sans-serif;font-style:normal}
+.jg-hito.ok .jg-nodo{background:var(--c,#030304);color:#F6F6F6;border-color:#030304}
+.jg-hito.ok .jg-nodo em{color:#F6F6F6}
+.jg-hito b{margin-top:6px;font:900 20px/1 Archivo,sans-serif}
+.jg-hito small{font:700 11.5px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#4A4A46}
+.jg-hito small.jg-hito-c{margin-top:-3px;color:#0F7F6B}
+.jg-yo{position:absolute;top:-6px;transform:translateX(-50%);padding:3px 7px;background:#E41373;color:#F6F6F6;
+  font:800 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.jg-yo::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-5px;border:5px solid transparent;border-top-color:#E41373;border-bottom:0}
+
+/* 🧭 qué hacer ahora: los eventos para los nuevos (verde) y los próximos */
+.jg-ahora{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.jg-ahora > div{display:grid;gap:8px;align-content:start;justify-items:start;padding:16px;border:1.5px solid var(--v-borde2);background:var(--v-panel)}
+.jg-nuevos{border-color:var(--v-verde) !important;background:linear-gradient(135deg,rgba(41,178,152,.2),rgba(41,178,152,.04) 60%),var(--v-panel) !important}
+.jg-nuevos .jg-ceja{color:var(--v-verde)}
+.jg-prox .jg-ceja{color:#F5C542}
+.jg-ahora b{font:900 18px/1.15 Archivo,sans-serif;text-transform:uppercase}
+.jg-ahora p{margin:0;font:500 14px/1.45 Archivo,sans-serif;color:#C9C9CC}
+.jg-evs{margin:2px 0;padding:0;list-style:none;display:grid;gap:6px;justify-self:stretch}
+.jg-evs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 10px;border-left:3px solid #F5C542;background:#101116}
+.jg-nuevos .jg-evs li{border-left-color:var(--v-verde)}
+.jg-evs li b{font:800 14px/1.2 Archivo,sans-serif;text-transform:none;overflow-wrap:anywhere}
+.jg-evs li span{grid-column:1;font:600 12.5px/1.3 Archivo,sans-serif;color:var(--v-gris)}
+.jg-evs li a{grid-column:2;grid-row:1 / 3;align-self:center;font:800 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--v-tinta)}
+
+/* 🃏 tus tres espacios */
+.jg-esp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.jg-ec{position:relative;display:grid;justify-items:center;align-content:start;gap:7px;padding:14px 12px 16px;text-align:center;
+  border:2px solid var(--c,#2A2C31);background:linear-gradient(180deg,color-mix(in srgb,var(--c,#2A2C31) 22%,#0B0C0E),#0B0C0E 70%);overflow:hidden}
+.jg-ec-n{font:800 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--v-gris))}
+.jg-ec-ic{display:grid;place-items:center;width:86px;height:86px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.jg-ec-ic:disabled{cursor:default}
+.jg-ec b{font:900 18px/1.1 Archivo,sans-serif;text-transform:uppercase}
+.jg-ec small{font:500 12.5px/1.35 Archivo,sans-serif;color:#C9C9CC}
+.jg-ec.vacio{border-style:dashed}
+.jg-ec.vacio .jg-ec-ic em{display:grid;place-items:center;width:58px;height:58px;border:2px dashed var(--c);color:var(--c);font:900 30px/1 Archivo,sans-serif;font-style:normal;rotate:45deg}
+.jg-ec.cerr{border-color:#2A2C31;background:repeating-linear-gradient(-45deg,#0B0C0E 0 10px,#0E0F13 10px 20px)}
+.jg-ec.cerr .jg-ec-n{color:var(--v-gris)}
+.jg-ec.cerr .jg-ec-ic{color:#6A6C74;cursor:default}
+.jg-ec.cerr .jg-ec-ic .jg-cand{width:40px;height:40px}
+.jg-ec.cerr b{color:#D8D8DC}
+.jg-ec-g{color:var(--v-verde) !important}
+
+/* 🎮 el estilo que miras, en grande y de su color */
+.jg-det{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;overflow:hidden;padding:24px 26px;
+  border:2px solid var(--c);background:radial-gradient(60% 120% at 12% 50%,color-mix(in srgb,var(--c) 30%,transparent),transparent 65%),#060608}
+.jg-det::before{content:attr(data-fondo);position:absolute;left:58%;top:50%;transform:translate(-50%,-50%);font:900 150px/1 Archivo,sans-serif;
+  font-stretch:125%;text-transform:uppercase;color:color-mix(in srgb,var(--c) 10%,transparent);white-space:nowrap;pointer-events:none}
+.jg-det > *{position:relative;z-index:1;min-width:0}
+.jg-det-t{display:grid;gap:9px;justify-items:start;min-width:0;container-type:inline-size}
+.jg-det-t em{font:800 13px/1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase}
+.jg-det-t > b{max-width:100%;font:900 58px/.95 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;letter-spacing:-.01em;color:var(--c);
+  font-size:min(58px,calc(100cqi / (var(--n,7) * .95)))}
+.jg-det-t > p{margin:0;font:600 16px/1.45 Archivo,sans-serif;color:#E4E4E8;max-width:50ch}
+.jg-det-niv{display:flex;align-items:center;gap:10px;font:600 13px/1.3 Archivo,sans-serif;color:#C9C9CC}
+.jg-es{margin-top:4px;padding:6px 9px;background:var(--c);color:#0b0b12;font:800 12.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.jg-poner{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.jg-falta{display:flex;align-items:center;gap:8px;margin:4px 0 0;padding:8px 10px;border:1.5px dashed var(--c);font:700 14px/1.35 Archivo,sans-serif;color:#E4E4E8}
+.jg-falta .jg-cand{color:var(--c)}
 .jg-conf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
 .jg-conf p{flex:1 1 100%;margin:0 0 4px;font:500 14px/1.45 Archivo,sans-serif;color:#C9C9CC}
 .jg-conf p b{color:var(--v-tinta)}
-/* tus tres lugares */
-.jg-lug{display:grid;gap:8px;align-content:start}
-/* 🃏 como la columna izquierda de tu carta: las tres insignias sobre el borde de la carta, una debajo de la otra */
-.jg-lug ol{margin:0;padding:0;list-style:none;display:grid;border:1.5px solid var(--v-borde2);background:rgba(11,12,14,.85)}
-.jg-lug li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;align-items:center;padding-right:10px}
-.jg-lug li + li{border-top:1px solid var(--v-borde)}
-.jg-cel{display:grid;place-items:center;align-self:stretch;padding:9px 0;border-left:3px solid var(--rg);
-  background:linear-gradient(90deg,color-mix(in srgb,var(--rg) 20%,#101116),#101116)}
-.jg-lg-t{display:grid;gap:2px;min-width:0;padding:6px 0}
-.jg-lug em{font:800 11.5px/1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--rg)}
-.jg-lug li.vac em{color:var(--v-gris)}
-.jg-lug li.vac .jg-cel{border-left-style:dashed;background:#0D0E12}
-.jg-lug li b{font:900 15px/1.1 Archivo,sans-serif;text-transform:uppercase}
-.jg-lug li.vac b{color:#85858A}
-.jg-lug small{font:500 12px/1.3 Archivo,sans-serif;color:var(--v-gris)}
-.jg-pill{justify-self:start;padding:5px 8px;border:1.5px solid var(--v-verde);color:var(--v-verde);font:800 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase}
-.jg-pill.gris{border-color:var(--v-borde2);color:var(--v-gris)}
-/* ✨ los rayos detrás del estilo grande, del color de tu rango, y el golpe de entrada al tocar otro (Dlx: «muy triste se ve») */
-.jg-big{position:relative;display:grid;place-items:center;padding:14px}
-.jg-rayos{position:absolute;inset:-30px;border-radius:50%;pointer-events:none;
-  background:repeating-conic-gradient(color-mix(in srgb,var(--rg) 34%,transparent) 0 7deg,transparent 7deg 20deg);
+.jg-big{position:relative;display:grid;place-items:center;padding:16px}
+.jg-rayos{position:absolute;inset:-34px;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(color-mix(in srgb,var(--c) 42%,transparent) 0 7deg,transparent 7deg 20deg);
   -webkit-mask:radial-gradient(circle,#000 28%,transparent 70%);mask:radial-gradient(circle,#000 28%,transparent 70%)}
 .jg-big > .jg-ins{position:relative}
 @media (prefers-reduced-motion: no-preference){
@@ -451,84 +501,97 @@
 }
 @keyframes jg-gira{to{transform:rotate(360deg)}}
 @keyframes jg-entra{from{transform:scale(.7) rotate(-8deg);opacity:0}}
-/* 👥 lo usan */
-.jg-usan{display:grid;gap:5px;justify-items:start}
+/* 👥 lo llevan */
+.jg-usan{display:flex;align-items:center;gap:8px}
 .jg-usan small{font:500 12.5px/1.3 Archivo,sans-serif;color:var(--v-gris)}
 .jg-caras{display:flex;align-items:center}
-.jg-cara{display:block;width:30px;height:30px;margin-left:-8px;border-radius:50%;overflow:hidden;border:2px solid var(--v-fondo);background:#1C1C22}
+.jg-cara{display:block;width:30px;height:30px;margin-left:-8px;border-radius:50%;overflow:hidden;border:2px solid #060608;background:#1C1C22}
 .jg-cara:first-child{margin-left:0}
 .jg-cara img{width:100%;height:100%;object-fit:cover;display:block}
 .jg-caras em{margin-left:6px;font:800 12px/1 "Barlow Condensed",sans-serif;font-style:normal;color:var(--v-gris)}
-/* la grilla: una fila por familia, seis a todo el ancho */
-.jg-grilla{display:grid;gap:10px}
-.jg-fila{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:stretch}
-.jg-fila h4{display:grid;align-content:center;gap:5px;margin:0;padding:4px 0 4px 10px;border-left:3px solid var(--v-tinta)}
-.jg-fila h4 b{font:900 22px/1 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase}
-.jg-fila h4 small{font:700 12px/1.25 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--v-gris)}
-.ves-grid.jg-6{grid-template-columns:repeat(6,minmax(0,1fr))}
-.jg-6 .ves-q{padding:16px 6px 12px;gap:7px}
-.jg-6 .ves-q b{font-size:clamp(10px,9.4cqi,13px)}
-.ves-q .jg-ins{margin:2px 0 1px}
-/* ✨ cada cuadro con la forma de su familia de fondo, su barra de cuántos lo eligieron, y se levanta al pasar */
-.jg-6 .ves-q{overflow:hidden}
-.jg-6 .ves-q::before{content:"";position:absolute;right:-18px;bottom:-18px;width:66px;height:66px;border:2px solid color-mix(in srgb,var(--rg) 30%,transparent);
-  opacity:.55;pointer-events:none}
-.jg-fila.f-rombo .ves-q::before{rotate:45deg}
-.jg-fila.f-circulo .ves-q::before{border-radius:50%}
-.jg-fila.f-escudo .ves-q::before{border-radius:0 0 50% 50%}
-.jg-pop{display:block;width:70%;height:3px;margin-top:2px;background:#1E1E22}
-.jg-pop u{display:block;height:100%;background:var(--rg)}
-.jg-6 .ves-pie{display:contents}
+
+/* 🗂️ los 18, por familia: la familia con su color en la cabecera, cada estilo con el suyo */
+.jg-fams{display:grid;gap:14px}
+.jg-fam{display:grid;gap:10px}
+.jg-fam header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:9px 12px;background:var(--f);color:#0b0b12}
+.jg-fam header b{font:900 24px/1 Archivo,sans-serif;font-stretch:115%;text-transform:uppercase}
+.jg-fam header span{font:800 12.5px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.jg-6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.jg-q{position:relative;display:grid;justify-items:center;align-content:start;gap:7px;min-width:0;padding:16px 9px 14px;text-align:center;cursor:pointer;
+  border:1.5px solid color-mix(in srgb,var(--c) 45%,#1f2126);color:var(--v-tinta);overflow:hidden;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 18%,#0B0C0E),#0B0C0E 72%)}
+.jg-q::before{content:"";position:absolute;right:-30px;bottom:-30px;width:64px;height:64px;border:2px solid color-mix(in srgb,var(--c) 30%,transparent);pointer-events:none}
+.jg-fam.f-rombo .jg-q::before{rotate:45deg}
+.jg-fam.f-circulo .jg-q::before{border-radius:50%}
+.jg-fam.f-escudo .jg-q::before{border-radius:0 0 50% 50%}
+.jg-q b{font:900 14px/1.1 Archivo,sans-serif;text-transform:uppercase;color:var(--c);overflow-wrap:anywhere}
+.jg-q small{font:500 12px/1.35 Archivo,sans-serif;color:#C9C9CC}
+.jg-q.on{border-color:var(--c);box-shadow:inset 0 0 0 2px var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 34%,#0B0C0E),#0B0C0E 80%)}
+.jg-q.mio{border-color:var(--c)}
+.jg-q-l{position:absolute;left:0;top:0;padding:3px 6px;background:var(--c);color:#0b0b12;font:800 10.5px/1 "Barlow Condensed",sans-serif;font-style:normal;
+  letter-spacing:.07em;text-transform:uppercase}
+.jg-q-l.gan{background:#F6F6F6}
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference){
-  .jg-6 .ves-q{transition:transform .15s ease,border-color .15s ease}
-  .jg-6 .ves-q:hover{transform:translateY(-3px);border-color:var(--rg)}
+  .jg-q{transition:transform .15s ease,border-color .15s ease}
+  .jg-q:hover{transform:translateY(-3px);border-color:var(--c)}
 }
-/* ✨ los que tienes brillan con el color de tu rango */
-.jg-6 .ves-q.r-jg-tengo{border-color:var(--rg);box-shadow:inset 0 0 0 1px var(--rg),0 0 22px color-mix(in srgb,var(--rg) 22%,transparent)}
-/* el gris de la página y no el del borde: en el cuadro, «6 lo tienen» tiene que leerse */
-.jg .ves-q{--r:var(--v-gris)}
-.jg .ves-q.on{--r:var(--v-tinta)}
-/* cómo se sube y el próximo evento */
+.jg-q:focus-visible,.jg-ec-ic:focus-visible{outline:2px solid #F6F6F6;outline-offset:2px}
+
+/* 🪜 cómo se sube y el próximo evento de estilo */
 .jg-pie{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:end}
 .jg-pie > section{display:grid;gap:10px;min-width:0}
 .jg-esc{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.jg-esc li{display:grid;justify-items:center;align-content:start;gap:4px;padding:12px 6px;border:1.5px solid var(--v-borde);text-align:center;opacity:.6}
-.jg-esc li.ya{opacity:.85}
-.jg-esc li.on{opacity:1;border-color:var(--v-tinta);background:#121216}
-.jg-esc b{font:800 12.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.jg-esc li{display:grid;justify-items:center;align-content:start;gap:4px;padding:12px 6px;border:1.5px solid var(--v-borde);text-align:center}
+.jg-esc li.ya{border-color:color-mix(in srgb,var(--c) 45%,#1f2126)}
+.jg-esc li.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,#0B0C0E)}
+.jg-esc b{font:800 12.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--c)}
 .jg-esc span{font:800 13px/1.2 Archivo,sans-serif}
 .jg-esc small{font:500 11.5px/1.3 Archivo,sans-serif;color:var(--v-gris)}
-.jg-px{align-self:stretch;padding:14px;border:1.5px solid var(--v-borde2);
-  background:radial-gradient(80% 120% at 0% 0%,rgba(41,178,152,.16),transparent 60%),var(--v-panel)}
+.jg-px{align-self:stretch;padding:14px;border:1.5px solid var(--c);align-content:start;
+  background:radial-gradient(80% 120% at 0% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 60%),var(--v-panel)}
+.jg-px .jg-ceja{color:var(--c)}
 .jg-px > b{font:900 17px/1.15 Archivo,sans-serif;text-transform:uppercase}
-.jg-px > span:not(.jg-rk){font:500 13.5px/1.4 Archivo,sans-serif;color:#C9C9CC}
-/* 🖥️ compu chica: los lugares abajo del estilo */
+.jg-px > span:not(.jg-ceja){font:500 13.5px/1.4 Archivo,sans-serif;color:#C9C9CC}
+.jg-px .ves-btn{justify-self:start}
+
+/* 🖥️ compu chica: la pista abajo del texto, la grilla de a tres */
 @media (max-width:1060px){
-  .jg-hero{grid-template-columns:minmax(0,1fr)}
+  .jg-ruta{grid-template-columns:minmax(0,1fr)}
+  .jg-6{grid-template-columns:repeat(3,minmax(0,1fr))}
   .jg-pie{grid-template-columns:minmax(0,1fr)}
 }
-/* 📱 el celular: el estilo arriba, los lugares en una fila, la grilla de a tres */
+/* 📱 el celular */
 @media (max-width:760px){
   .jg:not(.tz-grid){gap:14px}
-  .jg-hero{padding:18px 14px;gap:16px}
-  .jg-hero:before{font-size:92px;top:28%;left:50%}
-  .jg-sel{gap:14px}
-  .jg-sel-t > b{font-size:min(36px,calc(100cqi / (var(--n,7) * .95)))}
-  .jg-sel-t p{font-size:14px}
-  .jg-lug li{grid-template-columns:60px minmax(0,1fr);gap:10px}
-  .jg-big{padding:10px}
-  .jg-rayos{inset:-20px}
-  .jg-fila{grid-template-columns:minmax(0,1fr);gap:8px}
-  .jg-fila h4{grid-auto-flow:column;justify-content:space-between;align-items:baseline;padding:6px 0 0;border-left:0;border-top:3px solid var(--v-tinta)}
-  .ves-grid.jg-6{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .jg-ruta{padding:18px 16px 20px;box-shadow:5px 5px 0 var(--v-verde)}
+  .jg-ruta h3{font-size:24px}
+  .jg-ruta p{font-size:14px}
+  .jg-pista{height:118px;margin:0 30px 0 14px}
+  .jg-hito{width:84px;margin-left:-42px}
+  .jg-hito small{font-size:10.5px}
+  .jg-esp{gap:8px}
+  .jg-ec{padding:10px 6px 12px;gap:5px}
+  .jg-ec-ic{width:68px;height:68px}
+  .jg-ec b{font-size:14px}
+  .jg-ec small{font-size:11.5px}
+  .jg-det{grid-template-columns:minmax(0,1fr);justify-items:start;gap:10px;padding:18px 16px}
+  .jg-det::before{font-size:92px;top:22%;left:50%}
+  .jg-big{justify-self:center;padding:10px}
+  .jg-rayos{inset:-22px}
+  .jg-det-t{justify-self:stretch}
+  .jg-det-t > b{font-size:min(40px,calc(100cqi / (var(--n,7) * .95)))}
+  .jg-det-t > p{font-size:15px}
+  .jg-det-t .ves-btn{white-space:normal;text-align:left;max-width:100%}
+  .jg-fam header b{font-size:20px}
+  .jg-6{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .jg-q{padding:14px 8px 12px}
   .jg-esc{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-/* 📱 los más angostos (320 px): el estilo arriba y el texto abajo; el botón largo («Cambiar a Referencias») se parte */
+/* 📱 los más angostos: los espacios, el texto más chico */
 @media (max-width:400px){
-  .jg-sel{grid-template-columns:minmax(0,1fr);justify-items:start}
-  /* ⚠️ el texto lleva `container-type`, que no tiene ancho propio: sin estirarlo, se encogía a nada */
-  .jg-sel-t{justify-self:stretch}
-  .jg-sel-t .ves-btn{white-space:normal;text-align:left;max-width:100%}
+  .jg-ec-n{font-size:10.5px;letter-spacing:.06em}
+  .jg-ec small{display:none}
+  .jg-ec.cerr small:first-of-type{display:block}
 }
 /* 🏅 LA COLECCIÓN, «LA VITRINA» (17/11/2026, coleccion.jsx). La rareza (cuánta gente de la Liga la tiene) con los tonos de los TAG:
    `--t4` Común, `--t3` Rara, `--t2` Épica, `--t1` Legendaria. Lo tuyo con su color pleno; lo que falta, apagado pero con su tono */

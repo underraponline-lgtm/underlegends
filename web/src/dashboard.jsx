@@ -5496,7 +5496,7 @@ function AjustesFilas({ liga, aj, hacer, ocup, chat, ir, abrir, pedido, sis }) {
       </ul>
       <h3 className="dz-h">Los estilos de juego</h3>
       <ul>
-        <Fila {...f('aj-estilos')} t="Eventos de estilo" que="Marca un evento de DRA con un estilo: jugarlo da nivel 1 y el cuarto de arriba de la llave sube uno."
+        <Fila {...f('aj-estilos')} t="Eventos de estilo" que="Marca un evento de DRA con un estilo: jugarlo da nivel 1, jugar 3 da el 2 y el podio sube uno."
           val={Object.keys(aj.eventos_estilo || {}).length ? Object.keys(aj.eventos_estilo).length + ' marcados' : 'Ninguno'}
           tono={Object.keys(aj.eventos_estilo || {}).length ? 'ok' : ''}>
           <AjEventosEstilo liga={liga} aj={aj} hacer={hacer} ocup={ocup} /></Fila>

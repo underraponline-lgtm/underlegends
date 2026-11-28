@@ -46,13 +46,13 @@ export default function Coleccion({ ins, mias, pct, extra, Titulos, Marcos, onEs
   const [sel, setSel] = useState('');
   const [jg, setJg] = useState(null);
   const fichaR = useRef(null);
-  // 🎭 tus estilos de juego: el elegido, los que dejaste y los ganados en DRA
+  // 🎭 tus estilos de juego: los de tus tres espacios, los que dejaste y los que tienen nivel (28/11/2026: los tres se eligen)
   useEffect(() => {
     let vivo = true;
     pasePost('juego-mio', {}).then((r) => { if (vivo && r && r._ok) setJg(r); });
     return () => { vivo = false; };
   }, []);
-  const estilos = jg ? new Set([jg.juego, ...(jg.viejos || []), ...(jg.lugares || []).map((x) => x[0])].filter(Boolean)).size : 0;
+  const estilos = jg ? new Set([jg.juego, ...(jg.elegidos || []), ...(jg.viejos || []), ...(jg.lugares || []).map((x) => x[0]), ...Object.keys(jg.niveles || {})].filter(Boolean)).size : 0;
 
   const p = (id) => (pct && pct.n ? (100 * (pct.de[id] || 0)) / pct.n : null);
   const tot = [['Insignias', mias.size, ins.length], ['Títulos', ...extra.titulos], ['Marcos', ...extra.marcos], ['TAGs', ...extra.tags],

@@ -544,8 +544,10 @@ CARTELES = [
      # 🔓 los umbrales salen de `LUGAR_EVENTOS` de bot/juegos.py, el único lugar donde viven (28/11/2026)
      ('Hay **18 estilos de juego** y tu tarjeta Competitiva lleva hasta tres. Los espacios se abren jugando: el 1.º a los '
       '**%d eventos** (junto con la carta), el 2.º a los **%d** y el 3.º a los **%d**, y en cada uno pones el estilo que quieras.\n'
-      'El nivel sube en los **eventos de estilo de DRA**: jugar uno te da el 1 y el podio te sube uno, hasta el 3.')
-     % getattr(__import__('juegos'), 'LUGAR_EVENTOS', (10, 20, 40)),
+      'El nivel sube en los **eventos de estilo de DRA**: jugar uno te da el 1, jugar **%d** te da el 2 y el podio te sube '
+      'uno, hasta el 3.')
+     % (tuple(getattr(__import__('juegos'), 'LUGAR_EVENTOS', (10, 20, 40)))
+        + (getattr(__import__('juegos'), 'JUGAR_PARA_2', 3),)),
      [('Elegir mi estilo', WEB + '/inventario/competitivo/juego'), ('Los eventos', WEB + '/eventos')], ''),
     ('publicaciones', 'publicaciones', 'Lo que pasa en la Liga', 'Publicaciones', 'Campeones · rachas · récords',
      'Campeones, debuts, rachas y crews que suben: el muro de todos los servidores de la Liga, al día en la página.',

@@ -6685,6 +6685,65 @@ const ok = (cond, que, det) => {
   }
 }
 
+// 🎭 LOS ESTILOS DE JUEGO, TRES LUGARES QUE SE ABREN CON EVENTOS (28/11/2026), en el objeto de verdad: el ciclo manda los
+// eventos y los umbrales (`juegosCiclo()`), cada lugar se llena si está abierto, un estilo va en un solo lugar y cada lugar
+// tiene su cambio por temporada
+{
+  let DatabaseSync = null;
+  try { ({ DatabaseSync } = await import('node:sqlite')); } catch (e) { DatabaseSync = null; }
+  if (DatabaseSync) {
+    const db = new DatabaseSync(':memory:');
+    const sql = { exec(q, ...ps) {
+      const t = String(q).trim();
+      if (!ps.length && /;\s*\S/.test(t)) { db.exec(t); return { toArray: () => [], rowsWritten: 0 }; }
+      const st = db.prepare(t);
+      if (/^\s*(SELECT|WITH|PRAGMA)/i.test(t)) { const rows = st.all(...ps); return { toArray: () => rows, rowsWritten: 0 }; }
+      const r = st.run(...ps);
+      return { toArray: () => [], rowsWritten: Number(r.changes) };
+    } };
+    const o = new A.Avisos({ storage: { sql, setAlarm() {}, getAlarm() { return null; } }, blockConcurrencyWhile: async (f) => f() },
+      { DISCORD_TOKEN: 'x', TEMPORADA: 't1', KV: { get: async () => null } });
+    await new Promise((r) => setTimeout(r, 5));
+    const NUE = '730000000000000001', VET = '730000000000000002', MED = '730000000000000003';
+    const claves = { [NUE]: 'nue', [VET]: 'vet', [MED]: 'med' };
+    o.claveDe = (q) => claves[q] || '';
+    // un ciclo de antes (sin umbrales): la regla de antes, el 1.º libre y nada más
+    ok(o.juegoAbre(NUE, 'nue') === 1 && o.juegoElige({ quien: NUE, juego: 'flow', temp: 't1', lugar: 2 }).error === 'cerrado',
+      'estilos: sin los umbrales del ciclo, el 1.º libre como antes y el 2.º cerrado');
+    o.juegosCiclo({ lugares: {}, niveles: { vet: { flow: 3, burla: 1 } }, exp: { nue: 4, vet: 47, med: 23, raro: 'x' }, um: [10, 20, 40] });
+    ok(o.juegoAbre(NUE, 'nue') === 0 && o.juegoAbre(MED, 'med') === 2 && o.juegoAbre(VET, 'vet') === 3 && o.juegoAbre(A.DUENO, 'dlx') === 3,
+      'estilos: con 4 eventos ningún lugar, con 23 dos, con 47 tres; el dueño los tres');
+    ok(o.juegoElige({ quien: NUE, juego: 'flow', temp: 't1' }).error === 'cerrado', 'estilos: con 4 eventos todavía no elige (el 1.º se abre a los 10, con la Competitiva)');
+    let r = o.juegoElige({ quien: MED, juego: 'flow', temp: 't1', lugar: 1 });
+    r = o.juegoElige({ quien: MED, juego: 'burla', temp: 't1', lugar: 2 });
+    ok(r.ok && r.elegidos.join() === 'flow,burla,' && r.abre === 2 && r.exp === 23 && r.um.join() === '10,20,40'
+      && o.juegoElige({ quien: MED, juego: 'frio', temp: 't1', lugar: 3 }).error === 'cerrado',
+      'estilos: con 23 llena el 1.º y el 2.º; el 3.º, cerrado hasta los 40', JSON.stringify(r).slice(0, 300));
+    ok(o.juegoElige({ quien: MED, juego: 'flow', temp: 't1', lugar: 2 }).error === 'repetido', 'estilos: un estilo va en un solo lugar');
+    r = o.juegoElige({ quien: MED, juego: 'metrica', temp: 't1', lugar: 2 });
+    ok(r.ok && r.elegidos[1] === 'metrica' && r.viejos.includes('burla') && r.puedeL.join() === 'true,false,true'
+      && o.juegoElige({ quien: MED, juego: 'poeta', temp: 't1', lugar: 2 }).error === 'ya'
+      && o.juegoElige({ quien: MED, juego: 'poeta', temp: 't1', lugar: 1 }).ok,
+      'estilos: cada lugar tiene su cambio por temporada (el 2.º lo usó; el 1.º todavía puede)', JSON.stringify(r.puedeL));
+    o.juegoElige({ quien: VET, juego: 'flow', temp: 't1', lugar: 3 });
+    const c = o.juegosCiclo({});
+    ok(c.elegidos.med.lugares.join() === 'poeta,metrica,' && c.elegidos.med.juego === 'poeta' && c.elegidos.vet.lugares.join() === ',,flow',
+      'estilos: el ciclo recibe los tres lugares de cada uno (y `juego`, el 1.º, para un ciclo viejo)', JSON.stringify(c.elegidos));
+    const cu = o.juegoMio(VET, 't1').cuantos;
+    ok(cu.flow === 1 && cu.metrica === 1 && cu.poeta === 1 && !cu.burla, 'estilos: «cuántos lo llevan» cuenta los tres lugares', JSON.stringify(cu));
+    // 🎟️ quien ya había elegido antes de la regla (Dlx, 28/11/2026) conserva su 1.º lugar con pocos eventos; sólo el 1.º
+    const HER = '730000000000000004';
+    claves[HER] = 'her';
+    o.juegosCiclo({ lugares: {}, niveles: {}, exp: { nue: 4, vet: 47, med: 23, her: 3 }, um: [10, 20, 40], her: ['her', 7] });
+    ok(o.juegoAbre(HER, 'her') === 1 && o.juegoAbre(NUE, 'nue') === 0 && o.juegoElige({ quien: HER, juego: 'frio', temp: 't1' }).ok
+      && o.juegoElige({ quien: HER, juego: 'flow', temp: 't1', lugar: 2 }).error === 'cerrado' && o.juegoMio(HER, 't1').abre === 1,
+      'estilos: quien ya había elegido (la lista del ciclo) conserva su 1.º con 3 eventos; el 2.º sigue cerrado; los demás, la regla');
+    await o.olvidar({ quien: MED });
+    ok(!sql.exec('SELECT 1 FROM juego_elige WHERE quien = ?', MED).toArray().length && !sql.exec('SELECT 1 FROM juego_lugar WHERE quien = ?', MED).toArray().length,
+      'estilos: «olvidarme» se lleva los tres lugares');
+  }
+}
+
 if (fallas) {
   console.log(`\n❌ ${fallas} prueba(s) fallaron`);
   process.exit(1);
