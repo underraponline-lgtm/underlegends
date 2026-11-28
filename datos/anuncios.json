@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-28T22:11:48+00:00",
+ "cuando": "2026-11-28T22:25:45+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -7517,6 +7517,32 @@
    "categoria_id": "1300152346537496623"
   },
   {
+   "nombre": "𓆩⚡𓆪 BOOM BAP STYLE 1",
+   "servidor": "WOF",
+   "canal": "🔔・vs・Anuncios-de-eventos",
+   "msg_id": "1576361017531826398",
+   "cuando": "2026-11-28T22:15:53",
+   "canal_id": "1558598645874430013",
+   "guild_id": "1558593868587339868",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "cc5bf399801b74a0",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "Batallas donde cada MC tendrá 4 entradas individuales 1 vs 1 para demostrar su nivel, ingenio y capacidad de respuesta.",
+   "horario": "",
+   "fecha": "",
+   "premios": "UNA COPA CON SU NOMBRE (IMAGEN)",
+   "staff": {},
+   "autor": "Benji Price",
+   "staff_cuentas": {},
+   "categoria_id": "1558603971046940712",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-11-28T22:16:06"
+  },
+  {
    "nombre": "𓆩⚡𓆪 WORLD OF FREE",
    "servidor": "WOF",
    "canal": "🔔・vs・Anuncios-de-eventos",
@@ -7540,7 +7566,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-11-28T20:42:38"
+   "inscripciones_cuando": "2026-11-28T22:16:06"
   },
   {
    "nombre": "𓆩⚡𓆪 WORLD OF FREE",
@@ -7566,7 +7592,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-11-28T20:42:38"
+   "inscripciones_cuando": "2026-11-28T22:16:06"
   },
   {
    "nombre": "𓆩⚡𓆪 WORLD OF FREE",
@@ -7592,7 +7618,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-11-28T20:42:38"
+   "inscripciones_cuando": "2026-11-28T22:16:06"
   },
   {
    "nombre": "𓆩⚡𓆪 GRISELDA VOL 1",
@@ -7618,7 +7644,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-11-28T20:42:38"
+   "inscripciones_cuando": "2026-11-28T22:16:06"
   },
   {
    "nombre": "ROBO DE IMAGEN",
@@ -7644,7 +7670,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-11-28T20:42:38"
+   "inscripciones_cuando": "2026-11-28T22:16:06"
   },
   {
    "nombre": "𓆩⚡𓆪 HUEVOVERSE YUPILAND 3",
@@ -7670,7 +7696,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-11-28T20:42:38"
+   "inscripciones_cuando": "2026-11-28T22:16:06"
   },
   {
    "nombre": "𓆩⚡𓆪 HUEVOVERSE YUPILAND 2",
@@ -7696,7 +7722,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-11-28T20:42:38"
+   "inscripciones_cuando": "2026-11-28T22:16:06"
   },
   {
    "nombre": "𓆩⚡𓆪 HUEVOVERSE YUPILAND WORLD",
@@ -7722,7 +7748,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-11-28T20:42:38"
+   "inscripciones_cuando": "2026-11-28T22:16:06"
   },
   {
    "nombre": "𓆩𓆪 EL TALON DE AQUILES",
@@ -7748,7 +7774,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-11-28T20:42:38"
+   "inscripciones_cuando": "2026-11-28T22:16:06"
   },
   {
    "nombre": "𓆩⚡𓆪 DUPLAZOS",
@@ -7774,7 +7800,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-11-28T20:42:38"
+   "inscripciones_cuando": "2026-11-28T22:16:06"
   },
   {
    "nombre": "𓆩⚡𓆪 OLIMTRICA",
@@ -7800,7 +7826,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-11-28T20:42:38"
+   "inscripciones_cuando": "2026-11-28T22:16:06"
   },
   {
    "nombre": "𓆩⚡𓆪 WORLD OF FREE",
@@ -7826,7 +7852,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-11-28T20:42:38"
+   "inscripciones_cuando": "2026-11-28T22:16:06"
   },
   {
    "nombre": "𓆩⚡𓆪 WORLD OF FREE",
@@ -7852,7 +7878,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-11-28T20:42:38"
+   "inscripciones_cuando": "2026-11-28T22:16:06"
   },
   {
    "nombre": "𓆩⚡𓆪 WORLD OF FREE",
@@ -7878,7 +7904,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-11-28T20:42:38"
+   "inscripciones_cuando": "2026-11-28T22:16:06"
   },
   {
    "nombre": "𓆩⚡𓆪 WORLD OF FREE",
@@ -7904,7 +7930,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-11-28T20:42:38"
+   "inscripciones_cuando": "2026-11-28T22:16:06"
   },
   {
    "nombre": "UFL BATTLES V3",
@@ -8542,6 +8568,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "URBF",
+   "canal": "⋆📢│🐔⋅Anuncios⋅📢",
+   "tit": "🇨🇱 XERVOE CAMPEON RED BULL NACIONAL ANDES TEMPORADA 5 🇵🇪",
+   "tx": "EL DIA DE HOY, VIVIMOS LA NACIONAL DE RED BULL ANDES, LA CUAL TUVO UN NIVEL IMPRESIONANTE, ADEMAS DE MUCHISIMO SHOW Y VARIAS SORPRESAR . 🇨🇱 XERVOE 🇨🇱 SE CONSAGRO CAMPEON DE LA NACIONAL DESPUES DE VENCER 🇨🇱DEUXS 🇨🇱 EN CUA",
+   "cuando": "2026-11-28T22:20:27",
+   "msg_id": "1576362165684928562",
+   "link": "https://discord.com/channels/1467763447117778989/1553080521096044584/1576362165684928562"
+  },
+  {
    "servidor": "LKR",
    "canal": "🐉ANUNCIOS",
    "tit": "CUARTO CLASIFICADO PAL 5 VIDAS CAMPEONES @last5724",
@@ -8801,18 +8836,63 @@
    "cuando": "2026-11-21T15:57:37",
    "msg_id": "1573729105231347933",
    "link": "https://discord.com/channels/1469009547971526659/1469943663332425738/1573729105231347933"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📢┇anuncios・",
-   "tit": "OPENING ESPECIAL PASHION",
-   "tx": "Mi gente de LA CREW Le damos el inicio de una de las competencias que revolucionara el Servidor en general y esta será la O.E.P Cup QUE ES LA O.E.P CUP ⁉️ La O.E.P Cup es una creación de su servidor en donde quiero junta",
-   "cuando": "2026-11-20T18:14:15",
-   "msg_id": "1573401105684107376",
-   "link": "https://discord.com/channels/765045834647339038/922299202904653844/1573401105684107376"
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "shaveto🇩🇴",
+   "quien": "shaveto_2408",
+   "discord_id": "702380909449576449",
+   "msg_id": "1576363001873825803",
+   "cuando": "2026-11-28T22:23:47"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Mika🇵🇷",
+   "quien": "last5724",
+   "discord_id": "483070865081237505",
+   "msg_id": "1576362950317449308",
+   "cuando": "2026-11-28T22:23:34"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Zaphyro🇵🇪",
+   "quien": "rodrix23_",
+   "discord_id": "1132409337491488779",
+   "msg_id": "1576361891721125981",
+   "cuando": "2026-11-28T22:19:22"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Last🇺🇾",
+   "quien": "last5724",
+   "discord_id": "483070865081237505",
+   "msg_id": "1576361603786346679",
+   "cuando": "2026-11-28T22:18:13"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "McK 🇨🇴",
+   "quien": "mckurai_",
+   "discord_id": "740307349809397841",
+   "msg_id": "1576361591698489506",
+   "cuando": "2026-11-28T22:18:10"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Lizeninn🇸🇪",
+   "quien": "lizeninn.",
+   "discord_id": "1493416945037611140",
+   "msg_id": "1576361476250280108",
+   "cuando": "2026-11-28T22:17:43"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -44758,60 +44838,6 @@
    "discord_id": "1559007314126704653",
    "msg_id": "1563739680472694806",
    "cuando": "2026-10-25T02:23:12"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "RDX🇨🇴",
-   "quien": "meliodas7705",
-   "discord_id": "695142126547238972",
-   "msg_id": "1563737851651301547",
-   "cuando": "2026-10-25T02:15:56"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "nc🇰🇷",
-   "quien": "nachonc_",
-   "discord_id": "1523082259870257315",
-   "msg_id": "1563735253082710133",
-   "cuando": "2026-10-25T02:05:37"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "shuakozz 🇦🇷",
-   "quien": "shuakozz2",
-   "discord_id": "1101300817098702859",
-   "msg_id": "1563734894960443566",
-   "cuando": "2026-10-25T02:04:11"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Nemi 🇦🇷",
-   "quien": "nemmii_as_26264",
-   "discord_id": "1458311513667276830",
-   "msg_id": "1563733698418053155",
-   "cuando": "2026-10-25T01:59:26"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "texto": "Lrs🇦🇷",
-   "quien": "lrs0378",
-   "discord_id": "1385452830684614697",
-   "msg_id": "1563732832113664094",
-   "cuando": "2026-10-25T01:55:59"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Akkamarru🇪🇸 y <@1385452830684614697>",
-   "quien": "boyka6969",
-   "discord_id": "1492327617393721476",
-   "msg_id": "1563732458766082110",
-   "cuando": "2026-10-25T01:54:30"
   }
  ]
 }
