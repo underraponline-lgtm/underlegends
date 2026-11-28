@@ -844,6 +844,85 @@
    ]
   ]
  },
+ "117673583": {
+  "dia": "2026-11-28",
+  "escala": "4-7",
+  "fecha": "28/11",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1576361389117673583"
+  ],
+  "n": 117673583,
+  "nombre": "VERSO STYLE everyone",
+  "ns": 1,
+  "participantes": 7,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "LAST",
+       "Panchok"
+      ],
+      "LAST",
+      ""
+     ],
+     [
+      [
+       "Mika🇵🇷",
+       "Zaphyro🇵🇪"
+      ],
+      "Mika🇵🇷",
+      ""
+     ],
+     [
+      [
+       "Vize",
+       "shaveto🇩🇴"
+      ],
+      "Vize",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Vize",
+       "LAST"
+      ],
+      "Vize",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "LAST",
+    "Semifinal",
+    0
+   ],
+   [
+    "Panchok",
+    "Cuartos",
+    0
+   ],
+   [
+    "Zaphyro🇵🇪",
+    "Cuartos",
+    0
+   ],
+   [
+    "shaveto🇩🇴",
+    "Cuartos",
+    0
+   ]
+  ]
+ },
  "117911299": {
   "dia": "2026-11-16",
   "escala": "4-7",
