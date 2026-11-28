@@ -7,15 +7,26 @@ específicos», «ahí pon el link del video de YouTube completo del evento» y 
 para filtrar mejor».
 
 LO QUE ARMA (`mensajes()`), en Components V2 —imagen y cajas, el estilo de los carteles de DRA, no un texto suelto—:
-  · un post por servidor socio con eventos grabados: «[SIGLA] Nombre — eventos grabados», con su banner
-    (`bot/paginas/banners/<sv>.jpg`, el de eventos-hoy) o, si no tiene, su logo; la caja con el color de su marca
+  · un post por servidor socio con eventos grabados: «[SIGLA] Nombre — eventos grabados», con su PORTADA (`portada_html()`):
+    1200×800 (3:2), su escena y su color de fondo, su logo, su nombre y «eventos grabados» adentro de la ZONA SEGURA
+    (x 230–970, y 92–708) que sobrevive al recorte 1:1 del teléfono y al 16:9. ⚠️ VA COMO ARCHIVO ADJUNTO del primer
+    mensaje (`files[0]` = portada.png, `attachment://portada.png` en la galería): la tarjeta de la vista de galería sale de
+    ahí, y una URL de afuera en una galería V2 no garantiza la miniatura (discord-api-docs #7531). Al editar se vuelve a
+    adjuntar con el mismo `id: 0`, así REEMPLAZA (nunca dos portadas). El PNG se guarda en R2 sólo como caché
+    (`paneles/grabados/`): se dibuja sólo si cambió su HTML. Todo eso es de bot/foros_dra.py, que hace lo mismo con los
+    otros foros de DRA: se reusa (`dibujar()`, `partes()`, `SEGURA`, `hoja_recortes()`), no se copia
+  · la caja con el color de su marca
   · adentro, los MESES como separadores (**NOVIEMBRE 2026**, el más nuevo arriba) y una línea por evento: el día y la hora
     (ET), el nombre exacto, el video entero de YouTube, la llave en la página (donde suenan las batallas) y cuántas batallas
   · si no entra en un mensaje (Discord: 4.000 caracteres de texto y 40 piezas por mensaje con V2), sigue en el siguiente del
     mismo hilo; los ids de cada uno quedan guardados (`grab_foro` del objeto)
   · un post fijado «📌 Cómo funciona» (`guia()`)
-  · ETIQUETAS para filtrar (`etiquetas()`): el Tier de cada servidor, el tipo de evento cuando el nombre lo dice
-    (Competencia, Liga, Cypher, Evento de nuevos) y «DRA». Discord deja 20 en el foro y 5 por post
+  · ETIQUETAS para filtrar, VARIAS (Dlx, 28/11: «es muy importante tener varias»), todas de los datos (`etiquetas()`):
+    el Tier del servidor · «Con video» (hay link de YouTube) · el mes de su última grabación («Noviembre 2026») · el formato
+    (1v1, 2v2, Pandillas, Triples, Todos contra todos: del nombre si lo dice, si no de la llave) · el tipo cuando el nombre
+    lo dice (Evento de nuevos, Liga, Cypher; si no, Competencia) · «DRA» · y con lo que sobre, la sigla de los servidores
+    con más eventos. Discord deja 20 en el foro y 5 por post: cada post toma las suyas en ese orden. Las de mes que ya no
+    usa nadie se sacan del foro (son nuestras); las demás que haya puesto alguien a mano no se tocan
 
 🔁 SE EDITA, NUNCA SE VUELVE A POSTEAR: cada post guarda la huella de lo publicado; si cambia (un evento nuevo, el video de
 YouTube que llegó), se editan sus mensajes —primero se desarchiva el hilo— y se suman los que falten. Un mensaje que ya no
@@ -76,8 +87,8 @@ def _version(ruta):
 
 
 def servidores():
-    """`{SV: {sigla, nombre, tier, color, banner, logo}}`: lo que el post muestra de cada servidor. Las imágenes, de la
-    página (Pages las sirve: no hay nada que subir), con `?v=` del contenido para que Discord no se quede con una vieja."""
+    """`{SV: {sigla, nombre, tier, color, tag}}`: lo que el post muestra de cada servidor (la portada lee su escena y su
+    logo de los archivos de la página: `portada_html()`)."""
     S = json.load(io.open(os.path.join(BASE, 'datos', 'servidores.json'), encoding='utf-8'))['servidores']
     try:
         C = json.load(io.open(os.path.join(BASE, 'datos', 'colores_sv_marca.json'), encoding='utf-8')).get('usar') or {}
@@ -90,14 +101,10 @@ def servidores():
         T = {}
     out = {}
     for sv, x in S.items():
-        ban = os.path.join(BASE, 'bot', 'paginas', 'banners', sv.lower() + '.jpg')
-        logo = os.path.join(BASE, 'bot', 'paginas', 'logos_sv', 'sv_' + sv.lower() + '.webp')
         col = str(C.get(sv) or '#E41373').lstrip('#')
         out[sv] = {'sigla': x.get('sigla') or sv, 'nombre': x.get('nombre') or sv,
                    'tier': int(T.get(x.get('sigla') or sv) or T.get(sv) or x.get('tier') or 1),
-                   'color': int(col, 16) if re.fullmatch(r'[0-9A-Fa-f]{6}', col) else 0xE41373,
-                   'banner': '%s/banners/%s.jpg?v=%s' % (HUB, sv.lower(), _version(ban)) if os.path.exists(ban) else '',
-                   'logo': '%s/logos_sv/sv_%s.webp?v=%s' % (HUB, sv.lower(), _version(logo)) if os.path.exists(logo) else ''}
+                   'color': int(col, 16) if re.fullmatch(r'[0-9A-Fa-f]{6}', col) else 0xE41373, 'tag': x.get('tag') or ''}
     return out
 
 
@@ -109,21 +116,108 @@ def tipo_de(nombre):
     return TIPO_BASE
 
 
-def etiquetas_post(sv, eventos, S):
-    """Las etiquetas de un post: su Tier, los tipos de sus eventos y «DRA» (Discord: 5 por post)."""
+MESES_TAG = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
+RX_MES_TAG = re.compile(r'^(%s) \d{4}$' % '|'.join(MESES_TAG))
+CON_VIDEO = 'Con video'
+GUIA_TAG = 'Cómo funciona'
+#: cuántos meses distintos como mucho (los más nuevos): con más, se comerían el lugar de las siglas
+MESES_MAX = 3
+_LLAVES = {}
+
+
+def _llaves():
+    """Las llaves (`datos/llaves_t1.json` y las de los servidores que no suman), por número: para el formato."""
+    if not _LLAVES:
+        for f in ('llaves_t1.json', 'llaves_sin_sumar.json'):
+            try:
+                _LLAVES.update(json.load(io.open(os.path.join(BASE, 'datos', f), encoding='utf-8')) or {})
+            except (OSError, ValueError):
+                pass
+    return _LLAVES
+
+
+def formato_de(e, llaves=None):
+    """El formato de un evento: lo que dice su nombre («2VS2», «1 vs 1», «PANDILLAS», «triples») y, si no dice nada, lo
+    que muestra su llave (cuántos lados tiene cada batalla, la forma más común). '' si no se sabe."""
+    n = str(e.get('nombre') or '').lower()
+    m = re.search(r'(\d)\s*v\s*s?\s*(\d)', n)
+    if m:
+        return '%sv%s' % m.groups()
+    if 'pandilla' in n:
+        return 'Pandillas'
+    if 'triple' in n:
+        return 'Triples'
+    L = (llaves if llaves is not None else _llaves()).get(str(e.get('ll') or ''))
+    if not L:
+        return ''
+    cuenta = {}
+    for R in L.get('rondas') or []:
+        for b in R.get('b') or []:
+            lados = (b[0] if b else []) or []
+            k = len(lados)
+            f = ('Triples' if k == 3 else 'Todos contra todos' if k >= 4 else
+                 '2v2' if k == 2 and all(re.search(r'\s(&|\+|y)\s', str(x)) for x in lados) else '1v1' if k == 2 else '')
+            if f:
+                cuenta[f] = cuenta.get(f, 0) + 1
+    return max(cuenta, key=lambda f: cuenta[f]) if cuenta else ''
+
+
+def mes_tag(dia):
+    d = str(dia or '')
+    return '%s %s' % (MESES_TAG[int(d[5:7]) - 1], d[:4]) if re.fullmatch(r'\d{4}-\d{2}-\d{2}', d) else ''
+
+
+def candidatas(sv, eventos, S, llaves=None):
+    """Las etiquetas que le corresponden a un post, en orden de prioridad (se quedan las 5 primeras que existan en el foro).
+
+    ⚠️ PRIMERO LO QUE SEPARA UN POST DE OTRO: con el mes y «Competencia» adelante, la vista previa de 15 servidores reales
+    dio las MISMAS cinco etiquetas en los 15 (Tier, «Noviembre 2026», «Con video», «1v1», «Competencia») y filtrar no
+    servía para nada. Ahora: el Tier, la sigla (si el foro la tiene), los formatos, los tipos que no son «Competencia»,
+    «Con video», el mes y al final «Competencia»."""
     x = S.get(sv) or {}
-    out = (['DRA'] if sv == 'DRA' else []) + ['Tier %d' % x.get('tier', 1)]
-    for t in [t for t, _ in TIPOS] + [TIPO_BASE]:
-        if any(tipo_de(e.get('nombre')) == t for e in eventos) and t not in out:
-            out.append(t)
-    return out[:TAGS_POST]
+    out = ['DRA'] if sv == 'DRA' else []
+    out += ['Tier %d' % x.get('tier', 1), x.get('sigla') or sv]
+    fs = {}
+    for e in eventos:
+        f = formato_de(e, llaves)
+        if f:
+            fs[f] = fs.get(f, 0) + 1
+    out += sorted(fs, key=lambda f: -fs[f])
+    out += [t for t, _ in TIPOS if any(tipo_de(e.get('nombre')) == t for e in eventos)]
+    if any(re.fullmatch(r'[A-Za-z0-9_-]{11}', str(e.get('yt') or '')) for e in eventos):
+        out.append(CON_VIDEO)
+    m = mes_tag(max((str(e.get('dia') or '') for e in eventos), default=''))
+    if m:
+        out.append(m)
+    if any(tipo_de(e.get('nombre')) == TIPO_BASE for e in eventos):
+        out.append(TIPO_BASE)
+    return list(dict.fromkeys(out))
 
 
-def etiquetas(por_sv, S):
-    """Todas las que el foro necesita (máx. 20), en un orden fijo: DRA, los Tiers, los tipos, «Cómo funciona»."""
-    usadas = {t for sv, evs in por_sv.items() for t in etiquetas_post(sv, evs, S)}
-    orden = ['DRA', 'Tier 1', 'Tier 2', 'Tier 3', TIPO_BASE] + [t for t, _ in TIPOS]
-    return [t for t in orden if t in usadas][:TAGS_MAX - 1] + ['Cómo funciona']
+def etiquetas_post(sv, eventos, S, disponibles=None, llaves=None):
+    """Las de un post: sus candidatas que el foro tiene, hasta 5."""
+    return [t for t in candidatas(sv, eventos, S, llaves) if disponibles is None or t in disponibles][:TAGS_POST]
+
+
+def etiquetas(por_sv, S, llaves=None):
+    """Las del foro (máx. 20), por grupos: los Tiers y «DRA», «Con video», los tipos, los formatos, los meses (los
+    `MESES_MAX` más nuevos) y, con lo que sobre, las siglas de los servidores con más eventos. Y «Cómo funciona»."""
+    cand = {sv: candidatas(sv, evs, S, llaves) for sv, evs in por_sv.items()}
+    usadas = {t for c in cand.values() for t in c}
+    siglas = {(S.get(sv) or {}).get('sigla') or sv for sv in por_sv}
+    tipos = [t for t, _ in TIPOS] + [TIPO_BASE]
+    out = [t for t in ['DRA', 'Tier 1', 'Tier 2', 'Tier 3', CON_VIDEO] + tipos if t in usadas]
+    formatos = sorted((t for t in usadas if t not in out and t not in siglas and not RX_MES_TAG.match(t) and not t.startswith('Tier')),
+                      key=lambda t: -sum(c.count(t) for c in cand.values()))
+    out += formatos
+    meses = sorted((t for t in usadas if RX_MES_TAG.match(t)), key=lambda t: (t[-4:], MESES_TAG.index(t.split()[0])), reverse=True)
+    out += meses[:MESES_MAX]
+    por_tamano = sorted(por_sv, key=lambda sv: -len(por_sv[sv]))
+    for sv in por_tamano:
+        sg = (S.get(sv) or {}).get('sigla') or sv
+        if len(out) < TAGS_MAX - 1 and sg not in out:
+            out.append(sg)
+    return out[:TAGS_MAX - 1] + [GUIA_TAG]
 
 
 # ── EL POST ──────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -186,13 +280,26 @@ def _cabecera(sv, S, eventos):
     # sin repetir el título: Discord ya lo muestra arriba del post
     intro = ('**%s** · Tier %d · %d %s grabado%s\nCada evento entero en YouTube y sus batallas en la página: con tu Pase, todas enteras.'
              % (_limpio(x.get('nombre') or sv, 80), x.get('tier', 1), n, 'evento' if n == 1 else 'eventos', '' if n == 1 else 's'))
-    if x.get('banner'):
-        return [{'type': 12, 'items': [{'media': {'url': x['banner']}, 'description': 'Banner de %s' % (x.get('nombre') or sv)}]},
-                {'type': 10, 'content': intro}]
-    if x.get('logo'):
-        return [{'type': 9, 'components': [{'type': 10, 'content': intro}],
-                 'accessory': {'type': 11, 'media': {'url': x['logo']}, 'description': 'Logo de %s' % (x.get('nombre') or sv)}}]
-    return [{'type': 10, 'content': intro}]
+    return [_galeria(alt_de(sv, S)), {'type': 10, 'content': intro}]
+
+
+#: el archivo adjunto de la portada (el mismo nombre que bot/foros_dra.py `PORTADA`)
+PORTADA = 'portada.png'
+
+
+def alt_de(sv, S):
+    x = S.get(sv) or {}
+    return 'Portada: %s, eventos grabados de la Liga Global' % (x.get('nombre') or sv)
+
+
+def _galeria(alt):
+    """La portada como ADJUNTO (`attachment://`): de ahí saca Discord la tarjeta de la galería del foro."""
+    return {'type': 12, 'items': [{'media': {'url': 'attachment://' + PORTADA}, 'description': alt[:1000]}]}
+
+
+def _con_portada(m, alt):
+    """El primer mensaje lleva el adjunto `id: 0` (= `files[0]` del pedido multipart). Al editar, reemplaza al anterior."""
+    return dict(m, attachments=[{'id': 0, 'filename': PORTADA, 'description': alt[:1000]}])
 
 
 def _piezas(c):
@@ -246,6 +353,7 @@ def mensajes(sv, eventos, S):
             poner('\n\n'.join([tit] + bloque))
     if dentro:
         cerrar()
+    out[0] = _con_portada(out[0], alt_de(sv, S))
     return out
 
 
@@ -259,7 +367,88 @@ def guia():
          'batalla suena entera, gratis: entra con Discord.\n\n'
          '🏷️ Filtra con las etiquetas: el Tier del servidor y el tipo de evento.\n'
          '💎 [Hazte Premium](%s/freestyle-rap/pase/premium) · 📅 [Los eventos de la Liga](%s/freestyle-rap/eventos)' % (HUB, HUB))
-    return [_mensaje(0xE41373, [{'type': 10, 'content': t}])]
+    alt = 'Portada: cómo funcionan los eventos grabados de la Liga Global'
+    return [_con_portada(_mensaje(0xE41373, [_galeria(alt), {'type': 10, 'content': t}]), alt)]
+
+
+# ── LA PORTADA ───────────────────────────────────────────────────────────────────────────────────────────────────────
+def _fd():
+    import foros_dra as FD
+    return FD
+
+
+CSS_PORTADA = """
+.gb .kick{margin-top:22px}
+.gb .nom{font-size:104px;margin:12px 0 10px}
+.gb .sub{color:#F6F6F6}.gb .sub b{color:#F6F6F6;font-weight:700;border-bottom:4px solid var(--c)}
+.gb.guia .nom{font-size:132px;margin:22px 0 14px}
+"""
+
+
+def _hex(c):
+    return '#%06X' % (int(c) & 0xFFFFFF)
+
+
+def portada_html(sv, S, eventos):
+    """🖼️ La portada de un servidor (1200×800): su escena (`bot/paginas/banners/bot/<sv>.jpg`, la de bot/foros_dra.py) o un
+    fondo de su color, su logo, su nombre, «Eventos grabados» y cuántos, todo centrado en la zona segura."""
+    FD = _fd()
+    x = S.get(sv) or {}
+    col = _hex(x.get('color', 0xE41373))
+    esc = FD._escena_sv({'sv': sv, 'banner': ''}, red=False)
+    logo = FD._logo_sv(sv)
+    ul = FD._b64(FD.PD.LOGO_CARTEL, 'image/png')
+    ult = max((str(e.get('dia') or '') for e in eventos), default='')
+    n = len(eventos)
+    sub = '<b>%d</b> %s%s' % (n, 'evento' if n == 1 else 'eventos', (' · último %s/%s' % (ult[8:10], ult[5:7])) if len(ult) == 10 else '')
+    fondo = ('<div class="esc" style="background-image:url(%s)"></div>' % esc) if esc else '<div class="sin"></div>'
+    cuerpo = ('%s<div class="velo"></div>%s<div class="col sv gb"><span class="pill tier">Tier %d</span>%s'
+              '<span class="pill kick">Eventos grabados</span>'
+              '<div class="nom" data-fit="740"><span class="solido">%s</span></div><div class="sub">%s</div></div><div class="franja"></div>'
+              % (fondo, ('<img class="ul" src="%s" alt="">' % ul) if ul else '', x.get('tier', 1),
+                 ('<div class="logo"><img src="%s" alt=""></div>' % logo) if logo else '', html.escape(str(x.get('nombre') or sv)), sub))
+    return ('<!doctype html><html><head><meta charset="utf-8"><style>%s%s%s</style></head><body>'
+            '<div id="c" style="--c:%s;--t:%s">%s</div></body></html>') % (FD._fuentes(), FD.CSS_SV, CSS_PORTADA, col, FD.tinta(col), cuerpo)
+
+
+def portada_guia_html():
+    """La portada del post fijado: «Cómo funciona», con el magenta de la Liga."""
+    FD = _fd()
+    ul = FD._b64(FD.PD.LOGO_CARTEL, 'image/png')
+    cuerpo = ('<div class="sin"></div><div class="velo"></div>%s<div class="col sv gb guia"><span class="pill tier">Liga Global</span>'
+              '<span class="pill kick">Eventos grabados</span><div class="nom" data-fit="740"><span class="solido">Cómo funciona</span></div>'
+              '<div class="sub">30 s para todos · <b>tu batalla</b> entera · todo con el <b>Pase T</b></div></div><div class="franja"></div>'
+              % (('<img class="ul" src="%s" alt="">' % ul) if ul else ''))
+    return ('<!doctype html><html><head><meta charset="utf-8"><style>%s%s%s</style></head><body>'
+            '<div id="c" style="--c:#E41373;--t:%s">%s</div></body></html>') % (FD._fuentes(), FD.CSS_SV, CSS_PORTADA, FD.tinta('#E41373'), cuerpo)
+
+
+R2_PORTADAS = 'paneles/grabados/'
+
+
+def portada_png(clave, htm, carpeta):
+    """Los bytes de la portada: de la caché de R2 si ya se dibujó ese HTML, si no se dibuja (y se guarda en la caché).
+    Avisa si lo importante se salió de la zona segura."""
+    import requests
+    import subir_cartas as SC
+    FD = _fd()
+    k = '%s%s-%s.png' % (R2_PORTADAS, re.sub(r'[^a-z0-9]+', '-', clave.lower()).strip('-') or 'x', hashlib.sha1(htm.encode('utf-8')).hexdigest()[:10])
+    try:
+        r = requests.get('%s/%s' % (SC.PUBLICA, k), timeout=30)
+        if r.status_code == 200 and r.content[:8] == b'\x89PNG\r\n\x1a\n':
+            return r.content
+    except Exception:
+        pass
+    ruta = FD.dibujar({clave: htm}, carpeta)[clave]
+    for kk, caja in FD.fuera_de_zona({clave: FD.CAJAS.get(clave)}):
+        print('foro: ⚠️ la portada de %s se sale de la zona segura: %r' % (kk, caja))
+    with open(ruta, 'rb') as f:
+        png = f.read()
+    try:
+        FD.subir_r2(k, png, 'image/png')
+    except Exception:
+        pass        # la caché es sólo eso
+    return png
 
 
 def huella(*xs):
@@ -273,14 +462,19 @@ def plan(eventos, S):
         sv = str(e.get('sv') or '').upper()
         if sv in S:
             por.setdefault(sv, []).append(e)
+    disponibles = etiquetas(por, S)
     posts = {}
     for sv, evs in sorted(por.items()):
         ms = mensajes(sv, evs, S)
-        tg = etiquetas_post(sv, evs, S)
-        posts[sv] = {'titulo': titulo(sv, S), 'tags': tg, 'mensajes': ms, 'huella': huella(titulo(sv, S), tg, ms)}
+        tg = etiquetas_post(sv, evs, S, disponibles)
+        ph = portada_html(sv, S, evs)
+        posts[sv] = {'titulo': titulo(sv, S), 'tags': tg, 'mensajes': ms, 'portada': ph,
+                     'huella': huella(titulo(sv, S), tg, ms, hashlib.sha1(ph.encode('utf-8')).hexdigest())}
     g = guia()
-    posts[GUIA] = {'titulo': '📌 Cómo funciona', 'tags': ['Cómo funciona'], 'mensajes': g, 'huella': huella('guia', g), 'fijado': True}
-    return posts, etiquetas(por, S)
+    gh = portada_guia_html()
+    posts[GUIA] = {'titulo': '📌 Cómo funciona', 'tags': [GUIA_TAG], 'mensajes': g, 'portada': gh,
+                   'huella': huella('guia', g, hashlib.sha1(gh.encode('utf-8')).hexdigest()), 'fijado': True}
+    return posts, disponibles
 
 
 # ── DISCORD ──────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -289,10 +483,12 @@ def _token():
     return grabados._env('DISCORD_TOKEN')
 
 
-def _dc(metodo, ruta, cuerpo=None):
+def _dc(metodo, ruta, cuerpo=None, png=None):
+    """Un pedido a Discord. Con `png`, multipart: `payload_json` + `files[0]` = portada.png (`partes()` de foros_dra)."""
     import requests
+    kw = _fd().partes(cuerpo, png) if png is not None else {'json': cuerpo}
     for _ in range(4):
-        r = requests.request(metodo, API + ruta, json=cuerpo, timeout=30,
+        r = requests.request(metodo, API + ruta, timeout=60, **kw,
                              headers={'Authorization': 'Bot ' + _token(), 'User-Agent': 'DiscordBot (https://underlegends.pages.dev, 1)'})
         if r.status_code == 429:
             time.sleep(float((r.json() or {}).get('retry_after', 2)) + 0.5)
@@ -308,14 +504,15 @@ def sincronizar_tags(necesarias):
     hay = r.json().get('available_tags') or []
     nombres = {t['name'] for t in hay}
     faltan = [n for n in necesarias if n not in nombres]
-    if faltan:
+    viejas = [t['name'] for t in hay if RX_MES_TAG.match(t['name']) and t['name'] not in necesarias]
+    if faltan or viejas:
         lista = [{'id': t['id'], 'name': t['name'], 'moderated': t.get('moderated', False),
-                  'emoji_id': t.get('emoji_id'), 'emoji_name': t.get('emoji_name')} for t in hay]
-        lista += [{'name': n[:20], 'moderated': n == 'Cómo funciona'} for n in faltan][:max(0, TAGS_MAX - len(lista))]
+                  'emoji_id': t.get('emoji_id'), 'emoji_name': t.get('emoji_name')} for t in hay if t['name'] not in viejas]
+        lista += [{'name': n[:20], 'moderated': n == GUIA_TAG} for n in faltan][:max(0, TAGS_MAX - len(lista))]
         r = _dc('PATCH', '/channels/' + FORO, {'available_tags': lista})
         r.raise_for_status()
         hay = r.json().get('available_tags') or []
-        print('foro: etiquetas nuevas: %s' % ', '.join(faltan))
+        print('foro: etiquetas nuevas: %s%s' % (', '.join(faltan) or '—', (' · fuera: ' + ', '.join(viejas)) if viejas else ''))
     return {t['name']: t['id'] for t in hay}
 
 
@@ -329,6 +526,10 @@ def madrugada(ahora=None):
     import zoneinfo
     t = ahora or dt.datetime.now(zoneinfo.ZoneInfo('America/New_York'))
     return 3 <= t.hour < 11
+
+
+def portada(sv, P, carpeta):
+    return portada_png(sv, P['portada'], carpeta)
 
 
 def aplicar(forzar=False):
@@ -347,13 +548,16 @@ def aplicar(forzar=False):
     ids = sincronizar_tags(tags)
     viejos = {p['sv']: p for p in D.get('posts') or []}
     hechos = 0
+    import tempfile
+    tmp = tempfile.mkdtemp(prefix='grab-foro-')
     for sv, P in posts.items():
         V = viejos.get(sv)
         if V and V.get('huella') == P['huella']:
             continue
         tags_id = [ids[t] for t in P['tags'] if t in ids][:TAGS_POST]
+        png = portada(sv, P, tmp)
         if not V or not V.get('hilo'):
-            r = _dc('POST', '/channels/%s/threads' % FORO, {'name': P['titulo'], 'applied_tags': tags_id, 'message': P['mensajes'][0]})
+            r = _dc('POST', '/channels/%s/threads' % FORO, {'name': P['titulo'], 'applied_tags': tags_id, 'message': P['mensajes'][0]}, png)
             if not r.ok:
                 print('foro: %s no se pudo crear (%d)' % (sv, r.status_code))
                 continue
@@ -364,7 +568,8 @@ def aplicar(forzar=False):
         else:
             hilo, msgs = V['hilo'], list(V.get('mensajes') or [V['hilo']])
             _dc('PATCH', '/channels/' + hilo, {'archived': False, 'name': P['titulo'], 'applied_tags': tags_id})
-            r = _dc('PATCH', '/channels/%s/messages/%s' % (hilo, msgs[0]), P['mensajes'][0])
+            # 🖼️ con la portada otra vez: el adjunto `id: 0` reemplaza al de antes (nunca dos)
+            r = _dc('PATCH', '/channels/%s/messages/%s' % (hilo, msgs[0]), P['mensajes'][0], png)
             if not r.ok:
                 print('foro: %s no se pudo editar (%d)' % (sv, r.status_code))
                 continue
@@ -409,16 +614,17 @@ def _md(t):
     return t.replace('\n', '<br>')
 
 
-def _html(c):
+def _html(c, png=''):
     ty = c.get('type')
     if ty == 17:
-        return '<div class="cont" style="border-left-color:#%06x">%s</div>' % (c.get('accent_color') or 0, ''.join(_html(x) for x in c['components']))
+        return '<div class="cont" style="border-left-color:#%06x">%s</div>' % (c.get('accent_color') or 0, ''.join(_html(x, png) for x in c['components']))
     if ty == 10:
         return '<div class="txt">%s</div>' % _md(c['content'])
     if ty == 14:
         return '<hr>'
     if ty == 12:
-        return ''.join('<img class="gal" src="%s">' % html.escape(i['media']['url']) for i in c['items'])
+        return ''.join('<img class="gal" src="%s">' % html.escape(png if i['media']['url'] == 'attachment://' + PORTADA else i['media']['url'])
+                       for i in c['items'])
     if ty == 9:
         return '<div class="sec"><div>%s</div><img class="th" src="%s"></div>' % (''.join(_html(x) for x in c['components']), html.escape(c['accessory']['media']['url']))
     return ''
@@ -438,12 +644,19 @@ def vista(eventos, carpeta):
     os.makedirs(carpeta, exist_ok=True)
     S = servidores()
     posts, tags = plan(eventos, S)
+    FD = _fd()
+    pngs = FD.dibujar({sv.strip('_'): P['portada'] for sv, P in posts.items()}, os.path.join(carpeta, 'portadas'))
+    FD.hoja_recortes(pngs, os.path.join(carpeta, 'recortes.png'))
+    fuera = FD.fuera_de_zona({k: FD.CAJAS.get(k) for k in pngs})
+    print('vista: %d portadas 1200×800 · fuera de la zona segura: %s · recortes en %s' % (
+        len(pngs), fuera or 'ninguna', os.path.join(carpeta, 'recortes.png')))
     hojas = []
     for sv, P in posts.items():
+        png = 'portadas/%s.png' % sv.strip('_')
         with io.open(os.path.join(carpeta, '%s.json' % sv.strip('_')), 'w', encoding='utf-8') as f:
-            json.dump({'titulo': P['titulo'], 'tags': P['tags'], 'mensajes': P['mensajes']}, f, ensure_ascii=False, indent=1)
+            json.dump({'titulo': P['titulo'], 'tags': P['tags'], 'mensajes': P['mensajes'], 'adjunto': 'files[0] = ' + PORTADA}, f, ensure_ascii=False, indent=1)
         cuerpo = ''.join('<div class="msgn">mensaje %d de %d · %d caracteres</div><div class="msg">%s</div>' % (
-            i + 1, len(P['mensajes']), sum(_texto(c) for c in m['components']), ''.join(_html(c) for c in m['components']))
+            i + 1, len(P['mensajes']), sum(_texto(c) for c in m['components']), ''.join(_html(c, png) for c in m['components']))
             for i, m in enumerate(P['mensajes']))
         hojas.append((sv, '<div class="post"><div class="titulo">%s</div><div class="tags">%s</div>%s</div>' % (
             html.escape(P['titulo']), ''.join('<span>%s</span>' % html.escape(t) for t in P['tags']), cuerpo)))
@@ -473,9 +686,9 @@ def vista(eventos, carpeta):
 # ── EL SELF-CHECK ────────────────────────────────────────────────────────────────────────────────────────────────────
 def _auto():
     fallas = []
-    S = {'FFA': {'sigla': 'FFA', 'nombre': 'Freestyle For All', 'tier': 1, 'color': 0x26045B, 'banner': HUB + '/banners/ffa.jpg', 'logo': ''},
-         'WOF': {'sigla': 'WOF', 'nombre': 'World Of Freestyle', 'tier': 3, 'color': 0xD20608, 'banner': '', 'logo': HUB + '/logos_sv/sv_wof.webp'},
-         'DRA': {'sigla': 'DRA', 'nombre': 'Discord Rap Español', 'tier': 1, 'color': 0x5964E0, 'banner': '', 'logo': ''}}
+    S = {'FFA': {'sigla': 'FFA', 'nombre': 'Freestyle For All', 'tier': 1, 'color': 0x26045B, 'tag': 'COMUNIDAD'},
+         'WOF': {'sigla': 'WOF', 'nombre': 'World Of Freestyle', 'tier': 3, 'color': 0xD20608, 'tag': ''},
+         'DRA': {'sigla': 'DRA', 'nombre': 'Discord Rap Español', 'tier': 1, 'color': 0x5964E0, 'tag': ''}}
     if [tipo_de(x) for x in ('DESGRACIAS EN TOKYO VOL 40', 'Cypher de los jueves', 'LIGA FMH JORNADA 3', 'Evento de Nuevos', 'Primer evento', 'COMPE CHOP NUEVO CEO')] != \
             ['Competencia', 'Cypher', 'Liga', 'Evento de nuevos', 'Evento de nuevos', 'Competencia']:
         fallas.append('tipo_de()')
@@ -494,11 +707,44 @@ def _auto():
     ms = mensajes('FFA', evs, S)
     txt = json.dumps(ms, ensure_ascii=False)
     if len(ms) != 1 or ms[0]['flags'] != V2 or ms[0]['components'][0]['type'] != 17 or ms[0]['components'][0]['components'][0]['type'] != 12:
-        fallas.append('mensajes(): uno, V2, en una caja con el banner arriba')
+        fallas.append('mensajes(): uno, V2, en una caja con la portada arriba')
+    gal = ms[0]['components'][0]['components'][0]
+    if gal['items'][0]['media']['url'] != 'attachment://portada.png' or ms[0].get('attachments') != [
+            {'id': 0, 'filename': 'portada.png', 'description': alt_de('FFA', S)}]:
+        fallas.append('mensajes(): la portada es un ADJUNTO (attachment://portada.png, id 0), no una URL: de ahí sale la galería')
+    g0 = guia()[0]
+    if g0['components'][0]['components'][0]['items'][0]['media']['url'] != 'attachment://portada.png' or g0['attachments'][0]['id'] != 0:
+        fallas.append('guia(): también con su portada adjunta')
     if txt.index('NOVIEMBRE 2026') > txt.index('OCTUBRE 2026') or '"type": 14' not in txt:
         fallas.append('mensajes(): los meses con separador, noviembre antes que octubre')
-    if mensajes('WOF', evs[:1], S)[0]['components'][0]['components'][0].get('accessory', {}).get('type') != 11:
-        fallas.append('mensajes(): sin banner, el logo al costado')
+    FD = _fd()
+    pt = FD.partes(ms[0], b'PNG')
+    if list(pt['files']) != ['files[0]'] or pt['files']['files[0]'][0] != PORTADA or json.loads(pt['data']['payload_json'])['attachments'][0]['id'] != 0:
+        fallas.append('el pedido multipart: payload_json + files[0] = portada.png')
+    if (FD.ANCHO, FD.ALTO) != (1200, 800) or tuple(FD.SEGURA) != (230, 92, 970, 708):
+        fallas.append('la portada es 3:2 (1200×800) con la zona segura x 230–970, y 92–708: %r' % ((FD.ANCHO, FD.ALTO), FD.SEGURA))
+    ph = portada_html('WOF', S, evs[:1])
+    if 'class="col sv gb"' not in ph or 'Eventos grabados' not in ph or 'World Of Freestyle' not in ph or '.col{position:absolute;left:230px;top:92px;width:740px;height:616px' not in ph:
+        fallas.append('portada_html(): lo importante en .col, que ES la zona segura')
+    if 'Cómo funciona' not in portada_guia_html():
+        fallas.append('portada_guia_html()')
+    # 📐 y dibujada de verdad, si hay navegador (en esta PC; en CI no se baja uno sólo para esto): 1200×800 y lo importante
+    # adentro de la zona segura, con el nombre más largo que hay
+    if not os.environ.get('CI'):
+        try:
+            import tempfile
+            from PIL import Image
+            t = tempfile.mkdtemp(prefix='grab-portada-')
+            largo = dict(S, LKR={'sigla': 'LKR', 'nombre': 'LATÍN KING RAP CHAMPIONS LEAGUE', 'tier': 3, 'color': 0x1A5FFF, 'tag': ''})
+            rs = FD.dibujar({'LKR': portada_html('LKR', largo, evs), 'guia': portada_guia_html()}, t)
+            for k, r in rs.items():
+                if Image.open(r).size != (1200, 800):
+                    fallas.append('la portada %s no mide 1200×800: %r' % (k, Image.open(r).size))
+            fz = FD.fuera_de_zona({k: FD.CAJAS.get(k) for k in rs})
+            if fz:
+                fallas.append('lo importante se sale de la zona segura: %r' % fz)
+        except ImportError:
+            print('  ⓘ sin Playwright o PIL: la portada no se dibuja')
     # 🧱 muchos eventos: se parte en varios mensajes, cada uno en los topes, y el mes partido dice «sigue»
     muchos = [{'ev': 'x%d' % i, 'll': str(800 + i), 'sv': 'FFA', 'nombre': 'DESGRACIAS EN TOKYO VOLUMEN ESPECIAL NÚMERO %d' % i,
                'dia': '2026-%02d-%02d' % (9 + i % 3, 1 + i % 28), 'ini': 1764291600000, 'n': 8, 'yt': 'abcdefghijk'} for i in range(90)]
@@ -506,16 +752,42 @@ def _auto():
     tot = sum(_texto(c) for m in mm for c in m['components'])
     if len(mm) < 3 or any(sum(_texto(c) for c in m['components']) > 4000 or sum(_piezas(c) for c in m['components']) > 40 for m in mm):
         fallas.append('mensajes(): con 90 eventos, varios mensajes y cada uno en los topes (%d mensajes)' % len(mm))
+    if any(m.get('attachments') for m in mm[1:]):
+        fallas.append('mensajes(): sólo el primero lleva la portada')
     if any(m['components'][0]['components'][0]['type'] != 10 for m in mm[1:]):
         fallas.append('mensajes(): un mensaje que sigue arranca con el mes, no con un separador')
     if 'sigue' not in json.dumps(mm, ensure_ascii=False) or sum(json.dumps(m, ensure_ascii=False).count('youtu.be') for m in mm) != 90 or tot < 1000:
         fallas.append('mensajes(): los 90 eventos están, una sola vez, y el mes partido dice «sigue»')
-    tg = etiquetas_post('DRA', [evs[1], evs[0]], S)
-    if tg != ['DRA', 'Tier 1', 'Cypher', 'Competencia'] or etiquetas_post('WOF', evs[:1], S) != ['Tier 3', 'Competencia']:
-        fallas.append('etiquetas_post(): %r' % tg)
-    todas = etiquetas({'FFA': evs, 'WOF': evs[:1], 'DRA': evs[:1]}, S)
-    if todas != ['DRA', 'Tier 1', 'Tier 3', 'Competencia', 'Cypher', 'Cómo funciona'] or len(todas) > TAGS_MAX:
+    LL = {'701': {'rondas': [{'b': [[['Ana', 'Bea']], [['Cata', 'Dani']]]}, {'b': [[['Ana', 'Cata', 'Eli']]]}]},
+          '650': {'rondas': [{'b': [[['Ana & Bea', 'Cata + Dani']]]}]},
+          '702': {'rondas': [{'b': [[['A', 'B', 'C', 'D']]]}]}}
+    if [formato_de(e, LL) for e in ({'nombre': 'VOL 16 2VS2'}, {'nombre': 'VOL 30 1 VS 1'}, {'nombre': 'qcyo rapeen Pandillas'},
+                                    {'nombre': 'x', 'll': '701'}, {'nombre': 'x', 'll': '650'}, {'nombre': 'x', 'll': '702'},
+                                    {'nombre': 'x', 'll': '999'})] != ['2v2', '1v1', 'Pandillas', '1v1', '2v2', 'Todos contra todos', '']:
+        fallas.append('formato_de(): del nombre primero, si no de la llave')
+    if mes_tag('2026-11-27') != 'Noviembre 2026' or mes_tag('') != '':
+        fallas.append('mes_tag()')
+    c = candidatas('DRA', [evs[1], evs[0]], S, LL)
+    if c != ['DRA', 'Tier 1', '2v2', '1v1', 'Cypher', 'Con video', 'Noviembre 2026', 'Competencia']:
+        fallas.append('candidatas(): Tier, el mes de la última, Con video, el formato, los tipos, la sigla: %r' % c)
+    if candidatas('WOF', [evs[1]], S, LL) != ['Tier 3', 'WOF', '2v2', 'Cypher', 'Octubre 2026']:
+        fallas.append('candidatas() sin video: %r' % candidatas('WOF', [evs[1]], S, LL))
+    por = {'FFA': evs, 'WOF': evs[:1], 'DRA': evs[:1]}
+    todas = etiquetas(por, S, LL)
+    if todas[:4] != ['DRA', 'Tier 1', 'Tier 3', 'Con video'] or todas[-1] != 'Cómo funciona' or 'Noviembre 2026' not in todas \
+            or 'FFA' not in todas or len(todas) > TAGS_MAX or len(set(todas)) != len(todas):
         fallas.append('etiquetas(): %r' % todas)
+    tg = etiquetas_post('DRA', [evs[1], evs[0]], S, todas, LL)
+    if tg != ['DRA', 'Tier 1', '2v2', '1v1', 'Cypher'] or len(tg) > TAGS_POST:
+        fallas.append('etiquetas_post(): 5, en orden, de las del foro: %r' % tg)
+    # 20 servidores con muchos meses: nunca más de 20, los meses topados y las siglas al final
+    S20 = {('S%02d' % i): {'sigla': 'S%02d' % i, 'nombre': 'x', 'tier': 1 + i % 3, 'color': 1, 'tag': ''} for i in range(20)}
+    p20 = {sv: [{'ev': sv + str(k), 'll': '', 'sv': sv, 'nombre': ['VOL 1v1', 'Liga 2v2', 'Cypher triples', 'Evento de nuevos'][k % 4],
+                 'dia': '2026-%02d-10' % (1 + (i + k) % 12), 'yt': 'abcdefghijk' if k % 2 else ''} for k in range(i + 1)] for i, sv in enumerate(S20)}
+    t20 = etiquetas(p20, S20, {})
+    if len(t20) != TAGS_MAX or sum(1 for t in t20 if RX_MES_TAG.match(t)) > MESES_MAX or t20[-1] != 'Cómo funciona' \
+            or 'Evento de nuevos' not in t20 or 'S19' not in t20:
+        fallas.append('etiquetas() con 20 servidores: %r' % t20)
     posts, _t = plan(evs + [dict(evs[0], ev='z', sv='NOEXISTE')], S)
     if set(posts) != {'FFA', GUIA} or posts['FFA']['titulo'] != '[FFA] Freestyle For All — eventos grabados' or not posts[GUIA].get('fijado'):
         fallas.append('plan(): un post por servidor conocido, más la guía fijada')
@@ -524,6 +796,14 @@ def _auto():
     if 'Pase T' not in json.dumps(guia(), ensure_ascii=False) or '30 segundos' not in json.dumps(guia(), ensure_ascii=False):
         fallas.append('guia(): qué da el Pase T y los 30 s')
     fallas += _auto_aplicar(S, evs, muchos)
+    # 🏷️ con los servidores y las llaves de verdad, los posts no pueden salir todos con las mismas etiquetas
+    try:
+        reales, _tg = plan(muestra(), servidores())
+        juegos = {tuple(P['tags']) for k, P in reales.items() if k != GUIA}
+        if len(reales) > 3 and len(juegos) < (len(reales) - 1) // 2:
+            fallas.append('con datos de verdad, %d posts y sólo %d juegos de etiquetas distintos' % (len(reales) - 1, len(juegos)))
+    except (OSError, ValueError, KeyError):
+        pass
     for f in fallas:
         print('🔴 ' + f)
     print('todo ok · grabados_foro' if not fallas else '%d fallas' % len(fallas))
@@ -533,7 +813,8 @@ def _auto():
 def _auto_aplicar(S, evs, muchos):
     """`aplicar()` contra un Discord y un Worker de mentira: crea, no repite, edita, se parte, no borra, etiquetas."""
     g = globals()
-    antes = {k: g[k] for k in ('_dc', '_al_worker', 'servidores', 'madrugada')}
+    antes = {k: g[k] for k in ('_dc', '_al_worker', 'servidores', 'madrugada', 'portada')}
+    con_png = []
     fallas, pedidos, estado = [], [], {'posts': {}, 'eventos': list(evs), 'foro': True, 'tags': [{'id': '9', 'name': 'Destacado'}]}
 
     class R:
@@ -548,8 +829,10 @@ def _auto_aplicar(S, evs, muchos):
 
     n = [1590000000000000000]
 
-    def dc(metodo, ruta, cuerpo=None):
+    def dc(metodo, ruta, cuerpo=None, png=None):
         pedidos.append((metodo, ruta, cuerpo))
+        if png is not None:
+            con_png.append((metodo, ruta))
         if ruta == '/channels/' + FORO and metodo == 'GET':
             return R({'available_tags': estado['tags']})
         if ruta == '/channels/' + FORO and metodo == 'PATCH':
@@ -567,7 +850,7 @@ def _auto_aplicar(S, evs, muchos):
             estado['posts'][cuerpo['sv']] = dict(cuerpo)
         return 200, {'ok': True}
 
-    g.update(_dc=dc, _al_worker=worker, servidores=lambda: S, madrugada=lambda ahora=None: False)
+    g.update(_dc=dc, _al_worker=worker, servidores=lambda: S, madrugada=lambda ahora=None: False, portada=lambda sv, P, c: b'PNG')
     try:
         estado['foro'] = False
         aplicar()
@@ -578,6 +861,8 @@ def _auto_aplicar(S, evs, muchos):
         hilos = [p for p in pedidos if p[0] == 'POST' and p[1].endswith('/threads')]
         if len(hilos) != 2 or not all(p[2]['message']['flags'] == V2 and p[2]['applied_tags'] for p in hilos):
             fallas.append('aplicar(): un hilo por servidor + la guía, en V2 y con etiquetas: %d' % len(hilos))
+        if sorted(r for _m, r in con_png) != sorted(p[1] for p in hilos):
+            fallas.append('aplicar(): cada hilo nuevo va con su portada como archivo: %r' % con_png)
         if not any(p[0] == 'PATCH' and p[1] == '/channels/' + FORO and any(t['name'] == 'Destacado' for t in p[2]['available_tags']) for p in pedidos):
             fallas.append('aplicar(): las etiquetas nuevas se suman sin borrar las que ya había')
         if not any(p == ('PATCH', '/channels/%s' % estado['posts'][GUIA]['hilo'], {'flags': FIJADO}) for p in pedidos):
@@ -593,6 +878,9 @@ def _auto_aplicar(S, evs, muchos):
         if any(p[1].endswith('/threads') for p in pedidos) or not any(p[0] == 'PATCH' and p[2] and p[2].get('archived') is False for p in pedidos):
             fallas.append('aplicar(): un evento nuevo EDITA el post (desarchivado), no crea otro')
         ms = estado['posts']['FFA']['mensajes']
+        if ('PATCH', '/channels/%s/messages/%s' % (estado['posts']['FFA']['hilo'], ms[0])) not in con_png \
+                or any(r.endswith('/messages') or any(r.endswith(x) for x in ms[1:]) for _m, r in con_png):
+            fallas.append('aplicar(): al editar, la portada se vuelve a adjuntar al primer mensaje (la reemplaza) y a ningún otro')
         if len(ms) < 3:
             fallas.append('aplicar(): el post partido guarda los ids de cada mensaje: %r' % ms)
         # y si vuelve a entrar en menos mensajes, lo que sobra queda con un punto (no se borra)

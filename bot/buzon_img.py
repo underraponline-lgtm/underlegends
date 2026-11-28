@@ -72,7 +72,8 @@ def _e(s):
 #: la fuente y el logo de los carteles de DRA (los mismos archivos que `bot/paneles_dra.py`). ⚠️ Copiados y no
 #: importados a propósito: paneles_dra.py lo editan otras tandas y, roto a medias, no tiene que tumbar estas imágenes
 FUENTE = os.path.join(BASE, 'bot', 'paginas', 'inicio', 'f', 'archivo-latin-wdth-normal.woff2')
-LOGO = os.path.join(BASE, 'bot', 'paginas', 'ul.png')
+#: 🐉 el UL BLANCO, sin círculo (Dlx, 28/11/2026: «recuerda usar el logo BLANCO de UL»)
+LOGO = os.path.join(BASE, 'bot', 'paginas', 'ul-blanco.png')
 
 
 def _b64(ruta):
@@ -163,7 +164,7 @@ def html_franja(arriba, grande, linea):
 .rayas{position:absolute;inset:0}
 .marca{position:absolute;left:0;right:0;top:52px;transform:translateY(-50%%);display:flex;justify-content:center;
   align-items:center;gap:16px;font-size:30px;letter-spacing:.01em;line-height:1}
-.marca img{width:70px;height:70px;clip-path:circle(45%%)}
+.marca img{height:52px;width:auto}
 .g{position:absolute;left:0;right:0;display:flex;justify-content:center;line-height:1;white-space:nowrap}
 .g .eco{display:block;position:absolute;left:50%%;transform:translateX(-50%%)}
 .g .solido{display:block;position:relative;z-index:2}
@@ -201,7 +202,7 @@ def html_cuadro(palabra, chica):
 #c{position:relative;width:512px;height:512px;overflow:hidden;background:%(n)s;color:%(b)s;
   font-family:'UL Cartel','Archivo',sans-serif;font-weight:900;font-stretch:125%%;text-transform:uppercase}
 .rayas{position:absolute;inset:0}
-.logo{position:absolute;left:50%%;top:70px;width:96px;height:96px;transform:translate(-50%%,-50%%);clip-path:circle(45%%)}
+.logo{position:absolute;left:50%%;top:70px;height:74px;width:auto;transform:translate(-50%%,-50%%)}
 .g{position:absolute;left:0;right:0;display:flex;justify-content:center;line-height:1;white-space:nowrap}
 .g .eco{display:block;position:absolute;left:50%%;transform:translateX(-50%%)}
 .g .solido{display:block;position:relative;z-index:2}

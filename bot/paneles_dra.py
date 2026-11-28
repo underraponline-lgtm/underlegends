@@ -153,7 +153,7 @@ body{background:#0a0a0d}
 .cab .tit{flex:1;min-width:0}
 .cab h1{font-weight:900;font-size:96px;line-height:.92;text-transform:uppercase;font-stretch:115%;white-space:nowrap}
 .cab .sub{font-size:30px;color:#C4C4BE;margin-bottom:12px}
-.cab .ul{width:108px;height:108px;flex:none}
+.cab .ul{height:100px;width:auto;flex:none}
 .cuerpo{flex:1;display:flex;flex-direction:column;min-height:0;padding:30px 64px 30px}
 .pie{display:flex;justify-content:space-between;align-items:center;padding:16px 64px;background:#F6F6F6;color:#030304}
 .pie b{font-weight:900;font-size:32px}
@@ -165,7 +165,7 @@ body{background:#0a0a0d}
 
 def _pagina(cuerpo, titulo, sub, extra_css='', cab_extra=''):
     """El panel de datos horizontal: cabecera (`sub` + `titulo`, y `cab_extra` antes del logo), cuerpo y pie."""
-    ul = os.path.join(BASE, 'bot', 'paginas', 'ul.png')
+    ul = LOGO_CARTEL                                     # el UL BLANCO (Dlx, 28/11/2026)
     logo = ('data:image/png;base64,' + base64.b64encode(open(ul, 'rb').read()).decode()) if os.path.exists(ul) else ''
     return ('<!doctype html><html><head><meta charset="utf-8"><style>%s%s%s</style></head><body><div id="c">'
             '<div class="cab"><div class="tit"><div class="et sub">%s</div><h1>%s</h1></div>%s%s</div>'
@@ -401,7 +401,10 @@ h2{font-family:'Barlow Condensed';font-weight:700;font-size:30px;letter-spacing:
 # ⚠️ LOS CANALES SE BUSCAN POR NOMBRE, no por id (`canal_de()`: NFKD, sólo letras y números, como las otras herramientas
 # de DRA): el orden del 27/11 borró `esta-semana` y el panel de la semana se quedó mandando a un canal muerto.
 FUENTE_CARTEL = os.path.join(BASE, 'bot', 'paginas', 'inicio', 'f', 'archivo-latin-wdth-normal.woff2')
-LOGO_CARTEL = os.path.join(BASE, 'bot', 'paginas', 'ul.png')
+#: 🐉 EL UL BLANCO, sin círculo (Dlx, 28/11/2026: «recuerda usar el logo BLANCO de UL que tenemos… muchas veces has hecho
+#: esto»): `ul.png` es el círculo oscuro con el dragón de color, el avatar del bot; en una imagen va el dragón blanco solo,
+#: al alto de las letras de «UNDER [logo] LEGENDS». El de color queda sólo en el arte de Dlx (bot/paneles_img/verificate.png)
+LOGO_CARTEL = os.path.join(BASE, 'bot', 'paginas', 'ul-blanco.png')
 NEGRO, BLANCO = '#030304', '#EFEFEF'
 #: lo que va en el mensaje puede nombrar canales: `{#verificateaqui}` → `<#id>` al mandarlo (`menciones()`)
 CANALES_TEXTO = ('verificateaqui', 'eventonuevos', 'eventoshoy', 'tutarjeta')
@@ -435,7 +438,7 @@ body{background:%(n)s}
 .rayas{position:absolute;inset:0;width:1920px;height:1080px}
 .marca{position:absolute;left:0;right:0;top:118px;transform:translateY(-50%%);display:flex;justify-content:center;
   align-items:center;gap:30px;font-size:62px;letter-spacing:.01em;line-height:1}
-.marca img{width:150px;height:150px;clip-path:circle(45%%)}
+.marca img{height:112px;width:auto}
 .g{position:absolute;left:0;right:0;display:flex;justify-content:center;line-height:1;white-space:nowrap}
 .g .eco{display:block;position:absolute;left:50%%;transform:translateX(-50%%)}
 .g .solido{display:block;position:relative}
@@ -501,7 +504,7 @@ ENCAJAR = """() => { for (const g of document.querySelectorAll('[data-fit]')) {
 #: 🪧 los carteles: `(clave, canal, arriba, grande, línea, texto del mensaje, botones, título si el canal es un foro)`.
 #: ⚠️ LO QUE DICEN TIENE QUE SER CIERTO HOY: cada uno se miró contra el código el 28/11/2026 (la vitrina rota cada día,
 #: `vitrinaDelDia()` de bot/tienda.js; las tarjetas en dos pasos, `verificados.puede()`; 18 estilos, el 1.º lo eliges y el
-#: 2.º y 3.º salen de los eventos de estilo de DRA, `estilos_juego.py`; el nivel 1 del Pase son 300 XP, `pase.umbrales()`).
+#: tres espacios que se abren a los 10/20/40 eventos y el nivel en los eventos de estilo de DRA, `bot/juegos.py`; el nivel 1 del Pase son 300 XP, `pase.umbrales()`).
 #: Si cambia la regla, se cambia acá.
 CARTELES = [
     ('guia', 'tutorialguia', '¿Recién llegas?', 'La Guía', 'Todo en una página',
@@ -538,8 +541,11 @@ CARTELES = [
      # 🛍️ «La vitrina de hoy» es el botón del buzón (`bzn:vit`, bot/buzon_botones.js): cuatro piezas de verdad, sólo a quien toca
      [('La vitrina de hoy', 'cid:bzn:vit', '🛍️'), ('Ir a la Tienda', WEB + '/tienda'), ('Mi inventario', WEB + '/inventario')], ''),
     ('estilos', 'objetivos', '¿Cómo rapeas?', 'Estilos', 'De juego · elige el tuyo',
-     'Hay **18 estilos de juego**. El primero lo eliges tú en el Inventario (después lo puedes cambiar una vez por temporada).\n'
-     'El 2.º y el 3.º se ganan en los **eventos de estilo de DRA**, y van en tu tarjeta Competitiva.',
+     # 🔓 los umbrales salen de `LUGAR_EVENTOS` de bot/juegos.py, el único lugar donde viven (28/11/2026)
+     ('Hay **18 estilos de juego** y tu tarjeta Competitiva lleva hasta tres. Los espacios se abren jugando: el 1.º a los '
+      '**%d eventos** (junto con la carta), el 2.º a los **%d** y el 3.º a los **%d**, y en cada uno pones el estilo que quieras.\n'
+      'El nivel sube en los **eventos de estilo de DRA**: jugar uno te da el 1 y el podio te sube uno, hasta el 3.')
+     % __import__('juegos').LUGAR_EVENTOS,
      [('Elegir mi estilo', WEB + '/inventario/competitivo/juego'), ('Los eventos', WEB + '/eventos')], ''),
     ('publicaciones', 'publicaciones', 'Lo que pasa en la Liga', 'Publicaciones', 'Campeones · rachas · récords',
      'Campeones, debuts, rachas y crews que suben: el muro de todos los servidores de la Liga, al día en la página.',

@@ -90,9 +90,6 @@ API = 'https://discord.com/api/v10'
 #: el nombre de cada foro, como lo compara `PD.canal_de()` (NFKD, sólo letras y números)
 FOROS = {'sv': 'servidoresrap', 'crews': 'crews', 'ligas': 'ligas'}
 TAG_TIER = {1: 'Tier 1', 2: 'Tier 2', 3: 'Tier 3'}
-#: las etiquetas que este script propone crear (`--etiquetas`) en los foros que no tienen ninguna
-ETIQUETAS_NUEVAS = {'crews': ['Bronce', 'Plata', 'Oro', 'Platino', 'Diamante', 'Maestro', 'Leyenda'],
-                    'ligas': ['En juego', 'Terminada']}
 #: el botón para agregar el bot: el mismo `BOT_LINK` de web/src/sumar2.jsx (administrador, con su propio rol)
 BOT_LINK = ('https://discord.com/oauth2/authorize?client_id=1550026808404217926&permissions=8&integration_type=0'
             '&scope=bot+applications.commands')
@@ -336,9 +333,21 @@ def paginas_socios():
 
 
 def ligas_web():
+    """Las ligas de la página (`ligas.para_web()`, las que tienen resultados) más las POR ARRANCAR: las que el lector ya
+    conoce, sin resultados, con sus canales y con una próxima fecha anunciada (`prox`). `None` si no se pudo leer."""
     try:
         import ligas as LG
-        return (LG.para_web() or {}).get('ligas') or []
+        out = (LG.para_web() or {}).get('ligas') or []
+        ya = {x.get('id') for x in out}
+        for lid, x in ((LG.leer() or {}).get('ligas') or {}).items():
+            if lid in ya or x.get('cerrada') or any(len(b) > 5 and b[5] for b in x.get('batallas') or []):
+                continue
+            if (x.get('prox') or {}).get('d') or (x.get('prox') or {}).get('t'):
+                out.append({'id': lid, 'n': x.get('n'), 'sv': x.get('sv'), 'bat': 0, 'tabla': [], 'prox': x.get('prox'),
+                            'flyer': ({'u': x['flyer']['url']} if str((x.get('flyer') or {}).get('url') or '').startswith('https://')
+                                      else None),
+                            'info': LG.info_de(lid) if hasattr(LG, 'info_de') else None})
+        return out
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ las ligas no se leyeron (%s): el foro de ligas queda como está' % str(e)[:80])
         return None
@@ -426,7 +435,7 @@ def socios(paginas=None, ligas=None, ahora=None, dc=None):
     lg = {}
     for L in ligas or []:
         if es_activa(L, ahora):
-            lg.setdefault(L.get('sv'), []).append(L.get('n'))
+            lg.setdefault(L.get('sv'), []).append((L.get('id'), L.get('n')))
     paginas = paginas or {}
     out = []
     for sv, t in niv.items():
@@ -449,33 +458,67 @@ def socios(paginas=None, ligas=None, ahora=None, dc=None):
 
 
 def es_activa(L, ahora=None):
-    """En juego: sin campeón, con sus canales y con una batalla en los últimos `LIGA_ACTIVA_DIAS`."""
+    """En juego: sin campeón, con sus canales y con una batalla en los últimos `LIGA_ACTIVA_DIAS`; o por arrancar, con su
+    próxima fecha todavía por venir."""
     if L.get('fin') or L.get('cerrada'):
         return False
+    if estado_liga(L) == 'Por arrancar':
+        pr = L.get('prox') or {}
+        t = _iso(pr.get('t')) or _iso(str(pr.get('d') or '') + 'T23:59:00Z')
+        return bool(t) and t >= (ahora or _ahora())
     t = _iso(L.get('ult_t'))
     return bool(t) and ((ahora or _ahora()) - t).days <= LIGA_ACTIVA_DIAS
 
 
+def _padron():
+    """`{clave: fila de la Lista}` (la primera de cada clave)."""
+    from comun.claves import clave
+    out = {}
+    for p in _j('datos', 'padron.json') or []:
+        if isinstance(p, dict) and p.get('raw'):
+            out.setdefault(clave(p['raw']), p)
+    return out
+
+
+def _verificados():
+    return set((_j('datos', 'verificados.json') or {}).get('ids') or [])
+
+
+ORDEN_ROL = {'lider': 0, 'colider': 1, 'veterano': 2, 'miembro': 3}
+ROL = {'lider': 'Líder', 'colider': 'Colíder', 'veterano': 'Veterano', 'miembro': 'Miembro'}
+
+
 def crews(ahora=None):
-    """Las crews de hoy con su tier y su semana: `[{id, nombre, sigla, logo, desc, entrada, n, max, lider, tier, …}]`."""
+    """Las crews de hoy con su tier, su semana, su gente y su historia: `[{id, nombre, sigla, logo, gente, hist, …}]`.
+    `gente`: `[{k, n, rol, v}]` por jerarquía (`v`: verificado, el único que lleva su cara en la portada)."""
     import crews_tiers as CT
     vivas = _j('datos', 'crews_vivas.json') or {}
     est = _j('datos', 'crews_tiers.json') or {}
     web = CT.para_web(est, vivas) if est else {'crews': {}}
-    nom = _nombres()
+    pad, ver = _padron(), _verificados()
+    ult = ((est.get('ult') or {}).get('crews') or {})
     out = []
     for c in vivas.get('crews') or []:
         cid = c.get('id')
         if not cid:
             continue
         fila = (web.get('crews') or {}).get(cid) or [0, 0, 0]
-        lider = next((g[0] for g in c.get('gente') or [] if len(g) > 1 and g[1] == 'lider'), '')
+        gente = []
+        for g in c.get('gente') or []:
+            if not g:
+                continue
+            p = pad.get(g[0]) or {}
+            gente.append({'k': g[0], 'n': _limpio(p.get('raw')) or str(g[0]).capitalize(), 'rol': g[1] if len(g) > 1 else 'miembro',
+                          'v': bool(p.get('discord_id')) and str(p.get('discord_id')) in ver})
+        gente.sort(key=lambda x: (ORDEN_ROL.get(x['rol'], 9), x['n'].lower()))
+        lider = next((x['n'] for x in gente if x['rol'] == 'lider'), '')
         out.append({'id': cid, 'nombre': _limpio(c.get('nombre') or cid), 'sigla': c.get('sigla') or '',
                     'logo': str(c.get('logo') or ''), 'desc': _limpio(c.get('desc'))[:300], 'entrada': c.get('entrada') or 'pedido',
-                    'oficial': bool(c.get('oficial')), 'n': len(c.get('gente') or []), 'max': int(vivas.get('max') or 20),
-                    'lider': nom.get(lider) or (lider.capitalize() if lider else ''), 'tier': int(fila[0] or 0),
-                    'pts': int(fila[1] or 0), 'jugaron': int(fila[2] or 0), 'req': c.get('req') or {},
-                    'pagina': WEB + '/crew/' + _url(cid)})
+                    'oficial': bool(c.get('oficial')), 'n': len(gente), 'max': int(vivas.get('max') or 20), 'lider': lider,
+                    'gente': gente, 'tier': int(fila[0] or 0), 'pts': int(fila[1] or 0), 'jugaron': int(fila[2] or 0),
+                    'req': c.get('req') or {}, 'pagina': WEB + '/crew/' + _url(cid), 'ult': ult.get(cid) or {},
+                    'sem_ult': (est.get('ult') or {}).get('sem') or '',
+                    'hist': [h for h in est.get('hist') or [] if len(h) >= 4 and h[1] == cid][:6]})
     return sorted(out, key=lambda d: (-d['tier'], -d['n'], d['nombre'].lower()))
 
 
@@ -504,88 +547,414 @@ def _escena_sv(d, red=True):
     return _b64(p, 'image/jpeg') if os.path.exists(p) else ''
 
 
-CSS_SV = """
+#: 📐 LA PORTADA DE CADA PUBLICACIÓN, PARA LA VISTA DE GALERÍA (Dlx, 28/11/2026: «el tamaño perfecto para que se vea en
+#: todos los dispositivos bien… en modo grande», «creo que es más cuadrado que un rectángulo»).
+#: ⚠️ DISCORD NO PUBLICA CÓMO RECORTA. Lo que se sabe: la tarjeta de la galería en la compu mide ~354×236 (3:2, medido por
+#: Dlx sobre servidores-rap), la imagen se RECORTA para llenarla (no se achica: es la queja de la gente en el centro de
+#: ayuda de Discord) y en el teléfono y en la vista de lista los recortes son más cuadrados. Por eso: lienzo 3:2 de
+#: 1200×800 y todo lo que importa —nombre, logo, el número— adentro de la ZONA SEGURA del centro, que sobrevive a un
+#: recorte 1:1 (x 200–1000) y a uno 16:9 (y 62–737). Lo de afuera (escena, rayas, franja, el logo de UL) es decorado:
+#: si se corta, no se pierde nada. `--vista` arma `recortes.png` con los tres recortes para mirarlo.
+ANCHO, ALTO = 1200, 800
+SEGURA = (230, 92, 970, 708)                             # x0, y0, x1, y1: 740 × 616, con aire adentro de 1:1 ∩ 16:9
+
+CSS_BASE = """
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#030304}
-#c{position:relative;width:1600px;height:900px;overflow:hidden;background:#030304;color:#F6F6F6;font-family:'Archivo',sans-serif}
+#c{position:relative;width:1200px;height:800px;overflow:hidden;background:#030304;color:#F6F6F6;font-family:'Archivo',sans-serif}
 .esc{position:absolute;inset:0;background-size:cover;background-position:center}
-.sin{position:absolute;inset:0;background:radial-gradient(120% 90% at 80% 10%,var(--c) 0%,#030304 62%)}
-.sin:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 26px)}
-.velo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,3,4,.94) 0%,rgba(3,3,4,.78) 38%,rgba(3,3,4,.18) 78%,rgba(3,3,4,.05) 100%),
-  linear-gradient(0deg,rgba(3,3,4,.94) 0%,rgba(3,3,4,.62) 42%,rgba(3,3,4,0) 72%)}
-.tier{position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:14px;background:var(--c);color:var(--t);
-  font-family:'Barlow Condensed','Archivo',sans-serif;font-weight:700;font-size:40px;letter-spacing:.1em;padding:8px 22px 6px;
-  text-transform:uppercase;box-shadow:6px 6px 0 #030304}
-.ul{position:absolute;right:60px;top:48px;width:110px;height:110px;filter:drop-shadow(4px 4px 0 #030304)}
-.pie{position:absolute;left:64px;right:64px;bottom:86px;display:flex;align-items:center;gap:48px}
-.logo{width:300px;height:300px;flex:none;border-radius:50%;background:#030304;border:10px solid var(--c);overflow:hidden;
-  box-shadow:10px 10px 0 rgba(3,3,4,.9)}
+.sin{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 30%,var(--c) 0%,#030304 70%)}
+.sin:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px)}
+.velo{position:absolute;inset:0;background:radial-gradient(70% 75% at 50% 52%,rgba(3,3,4,.82) 0%,rgba(3,3,4,.62) 60%,rgba(3,3,4,.35) 100%)}
+.col{position:absolute;left:230px;top:92px;width:740px;height:616px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center}
+.ul{position:absolute;right:34px;top:30px;height:66px;width:auto;filter:drop-shadow(3px 3px 0 #030304)}
+.franja{position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--c)}
+.pill{display:inline-block;background:var(--c);color:var(--t);font-family:'Barlow Condensed','Archivo',sans-serif;font-weight:700;
+  font-size:28px;letter-spacing:.16em;padding:5px 16px 3px;text-transform:uppercase;white-space:nowrap}
+.nom{font-family:'UL Cartel','Archivo',sans-serif;font-weight:900;font-stretch:125%;line-height:.95;text-transform:uppercase;
+  white-space:nowrap;text-shadow:5px 5px 0 #030304;max-width:740px}
+.sub{font-family:'Barlow Condensed','Archivo',sans-serif;font-weight:700;font-size:32px;letter-spacing:.18em;text-transform:uppercase}
+"""
+
+CSS_SV = CSS_BASE + """
+.logo{width:250px;height:250px;flex:none;border-radius:50%;background:#030304;border:9px solid var(--c);overflow:hidden;
+  box-shadow:8px 8px 0 rgba(3,3,4,.9)}
 .logo img{width:100%;height:100%;object-fit:cover}
-.txt{flex:1;min-width:0}
-.kick{display:inline-block;background:var(--c);color:var(--t);font-family:'Barlow Condensed','Archivo',sans-serif;font-weight:700;
-  font-size:34px;letter-spacing:.16em;padding:6px 18px 4px;text-transform:uppercase}
-.nom{font-family:'UL Cartel','Archivo',sans-serif;font-weight:900;font-stretch:125%;font-size:150px;line-height:.92;
-  text-transform:uppercase;margin:18px 0 10px;white-space:nowrap;text-shadow:6px 6px 0 #030304}
-.tag{font-family:'Barlow Condensed','Archivo',sans-serif;font-weight:700;font-size:44px;letter-spacing:.22em;color:#F6F6F6;
-  text-transform:uppercase;opacity:.92}
-.tag b{color:var(--c);font-weight:700}
-.franja{position:absolute;left:0;right:0;bottom:0;height:16px;background:var(--c)}
+.tier{margin-bottom:20px;font-size:30px;box-shadow:5px 5px 0 #030304}
+.kick{margin-top:24px}
+.sv .nom{font-size:110px;margin:14px 0 10px}
+.sv .sub{color:#F6F6F6}.sv .sub b{color:var(--c);font-weight:700}
 """
 
 
 def html_sv(d, red=True):
-    """La imagen de un socio, con SU estilo: su escena, su color, su logo y su nombre (como el banner de sus eventos)."""
+    """La portada de un socio, con SU estilo: su escena, su color, su logo y su nombre, centrados."""
     esc = _escena_sv(d, red)
     logo = _logo_sv(d['sv'])
     ul = _b64(PD.LOGO_CARTEL, 'image/png')
     fondo = ('<div class="esc" style="background-image:url(%s)"></div>' % esc) if esc else '<div class="sin"></div>'
     tag = ' · '.join(_e(x) for x in (d.get('tag'), d['sigla']) if x)
-    cuerpo = ('%s<div class="velo"></div><div class="tier">Tier %d</div>%s'
-              '<div class="pie">%s<div class="txt"><div class="kick">Servidor socio · Liga Global</div>'
-              '<div class="nom" data-fit="1080"><span class="solido">%s</span></div><div class="tag">%s</div></div></div><div class="franja"></div>'
-              % (fondo, d['tier'], ('<img class="ul" src="%s" alt="">' % ul) if ul else '',
+    cuerpo = ('%s<div class="velo"></div>%s<div class="col sv"><span class="pill tier">Tier %d</span>%s'
+              '<span class="pill kick">Servidor socio · Liga Global</span>'
+              '<div class="nom" data-fit="740"><span class="solido">%s</span></div><div class="sub">%s</div></div>'
+              '<div class="franja"></div>'
+              % (fondo, ('<img class="ul" src="%s" alt="">' % ul) if ul else '', d['tier'],
                  ('<div class="logo"><img src="%s" alt=""></div>' % logo) if logo else '', _e(d['nombre']), tag))
     return ('<!doctype html><html><head><meta charset="utf-8"><style>%s%s</style></head><body>'
             '<div id="c" style="--c:%s;--t:%s">%s</div></body></html>') % (_fuentes(), CSS_SV, d['color'], tinta(d['color']), cuerpo)
 
 
-CSS_CREW = """
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#030304}
-#c{position:relative;width:1600px;height:900px;overflow:hidden;background:#030304;color:#EFEFEF;font-family:'Archivo',sans-serif}
-.rayas{position:absolute;inset:0;width:1600px;height:900px;opacity:.9}
-.kick{position:absolute;left:0;right:0;top:64px;display:flex;justify-content:center;align-items:center;gap:22px;
-  font-family:'UL Cartel','Archivo',sans-serif;font-weight:900;font-stretch:125%;font-size:44px;text-transform:uppercase}
-.kick img{width:96px;height:96px;clip-path:circle(45%)}
-.esc{position:absolute;left:120px;top:250px;width:460px;height:460px;display:flex;align-items:center;justify-content:center;
-  filter:drop-shadow(10px 10px 0 #E41373)}
-.esc svg,.esc img{width:100%;height:100%;object-fit:contain}
-.esc img{border-radius:24px}
-.der{position:absolute;left:660px;right:80px;top:290px}
-.cw{font-family:'Barlow Condensed','Archivo',sans-serif;font-weight:700;font-size:40px;letter-spacing:.2em;color:#E41373;
+def _rayas(ancho=ANCHO, alto=ALTO):
+    """Las diagonales del banner de DRA, desde las esquinas de abajo (fuera de la zona segura: son decorado)."""
+    ls = ''
+    for col, y1, x2 in ((VERDE, 430, 250), (MAGENTA, 520, 180), (MAGENTA, 560, 420), (VERDE, 620, 300)):
+        for a, b in ((0, x2), (ancho, ancho - x2)):
+            ls += '<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="4"/>' % (a, y1, b, alto, col)
+    return '<svg class="rayas" viewBox="0 0 %d %d">%s</svg>' % (ancho, alto, ls)
+
+
+# ── 🎨 los colores de una crew: los de su escudo, o los que dominan su logo ──────────────────────────────────────────
+def _mezcla(hexa, con, t):
+    """`hexa` llevado hacia `con` en `t` (0–1)."""
+    a = [int(hexa.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4)]
+    b = [int(con.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4)]
+    return '#%02x%02x%02x' % tuple(round(x + (y - x) * t) for x, y in zip(a, b))
+
+
+def colores_de_imagen(datos):
+    """Los dos colores que mandan en un logo (bytes): los más vistos y con más color, sin el negro ni el blanco del fondo.
+    `None` si no se puede."""
+    try:
+        from PIL import Image
+        import colorsys
+        im = Image.open(io.BytesIO(datos)).convert('RGBA').resize((64, 64))
+        cuenta = {}
+        for r, g, b, a in (im.get_flattened_data() if hasattr(im, 'get_flattened_data') else im.getdata()):
+            if a < 128:
+                continue
+            lum = 0.299 * r + 0.587 * g + 0.114 * b
+            if lum < 28 or lum > 236:
+                continue
+            k = (r // 24 * 24, g // 24 * 24, b // 24 * 24)
+            cuenta[k] = cuenta.get(k, 0) + 1
+        if not cuenta:
+            return None
+        def peso(kv):
+            (r, g, b), n = kv
+            s = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)[1]
+            return n * (0.25 + s)
+        orden = [k for k, _n in sorted(cuenta.items(), key=peso, reverse=True)]
+        p = orden[0]
+        s = next((k for k in orden[1:] if sum(abs(x - y) for x, y in zip(k, p)) > 150), None)
+        f = lambda k: '#%02x%02x%02x' % k                # noqa: E731
+        return f(p), (f(s) if s else '#f6f6f6')
+    except Exception:                                    # noqa: BLE001
+        return None
+
+
+def _logo_bytes(c, red=True):
+    lg = c.get('logo') or ''
+    if lg.startswith('https://') and red:
+        u = _b64_url(lg)
+        if u:
+            return base64.b64decode(u.split(',', 1)[1])
+    p = os.path.join(BASE, 'bot', 'paginas', 'logos', 'crews', c['id'] + '.webp')
+    if not lg.startswith('esc:') and os.path.exists(p):
+        return open(p, 'rb').read()
+    return None
+
+
+def colores_crew(c, red=True):
+    """`(principal, segundo)` de una crew: su escudo armado si lo tiene; si su logo es una imagen, los que dominan ahí; y
+    si no, los del escudo de su nombre (el mismo que dibuja la página)."""
+    e = leer_escudo(c.get('logo'))
+    if e:
+        return '#' + e['a'], '#' + e['b']
+    b = _logo_bytes(c, red)
+    cs = colores_de_imagen(b) if b else None
+    if cs:
+        return cs
+    e = del_nombre(c['nombre'])
+    return '#' + e['a'], '#' + e['b']
+
+
+def _es_verificado(nombre, cache={}):                   # noqa: B006  (memoria de una corrida, a propósito)
+    """¿Ese nombre de la Lista está verificado? (la cara va sólo para ellos, como en las cartas)"""
+    if 'pad' not in cache:
+        cache['pad'], cache['ver'] = _padron(), _verificados()
+    from comun.claves import clave
+    p = cache['pad'].get(clave(nombre or '')) or {}
+    return bool(p.get('discord_id')) and str(p['discord_id']) in cache['ver']
+
+
+def _cara(nombre, v):
+    """La foto de alguien verificado (`comun/respaldo.py`, la misma de sus cartas), o `''`."""
+    if not v:
+        return ''
+    try:
+        from comun import respaldo as RE
+        return RE.avatar(nombre) or ''
+    except Exception:                                    # noqa: BLE001
+        return ''
+
+
+def _circulo(nombre, cara, tam, fondo, borde, clase=''):
+    ini = ''.join(ch for ch in _limpio(nombre) if ch.isalnum())[:2].upper() or '?'
+    if cara:
+        return '<span class="cara %s" style="width:%dpx;height:%dpx;border-color:%s"><img src="%s" alt=""></span>' % (
+            clase, tam, tam, borde, cara)
+    return ('<span class="cara ini %s" style="width:%dpx;height:%dpx;border-color:%s;background:%s;color:%s;font-size:%dpx">%s</span>'
+            % (clase, tam, tam, borde, fondo, tinta(fondo), int(tam * .4), _e(ini)))
+
+
+CSS_CREW = CSS_BASE + """
+#c{background:radial-gradient(85% 95% at 50% 38%,var(--p1) 0%,var(--p2) 62%,#030304 100%)}
+.pat{position:absolute;inset:-260px;background-size:150px 150px;opacity:.11;transform:rotate(-14deg)}
+.esq{position:absolute;width:520px;height:90px;transform:rotate(-35deg)}
+.esq.a{left:-170px;top:30px;background:var(--p)}.esq.b{right:-170px;bottom:40px;background:var(--s)}
+.cr{justify-content:center}
+.top{display:flex;align-items:center;gap:32px;width:740px}
+.escudo{width:236px;height:236px;flex:none;display:flex;align-items:center;justify-content:center;
+  filter:drop-shadow(8px 8px 0 var(--s))}
+.escudo svg,.escudo img{width:100%;height:100%;object-fit:contain}
+.escudo img{border-radius:22px}
+.info{flex:1;min-width:0;text-align:left}
+.cw{font-family:'Barlow Condensed','Archivo',sans-serif;font-weight:700;font-size:28px;letter-spacing:.2em;color:var(--sc);
   text-transform:uppercase}
-.nom{position:relative;font-family:'UL Cartel','Archivo',sans-serif;font-weight:900;font-stretch:125%;font-size:150px;line-height:.95;
-  text-transform:uppercase;color:#29B298;white-space:nowrap;margin:10px 0 22px}
-.nom .eco{position:absolute;left:0;top:.09em;color:transparent;-webkit-text-stroke:3px #E41373;z-index:0}
-.nom .solido{position:relative;z-index:1}
-.fila{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.sig{font-family:'UL Cartel','Archivo',sans-serif;font-weight:900;font-size:54px;background:#EFEFEF;color:#030304;padding:4px 20px}
-.tier{font-family:'UL Cartel','Archivo',sans-serif;font-weight:900;font-size:54px;text-transform:uppercase;padding:4px 22px;
-  background:var(--tc);color:var(--tt)}
-.dato{font-family:'Barlow Condensed','Archivo',sans-serif;font-weight:700;font-size:46px;letter-spacing:.06em;text-transform:uppercase;
-  margin-top:30px;color:#EFEFEF}
-.dato b{color:#29B298;font-weight:700}
-.liga{position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(90deg,#29B298 50%,#E41373 50%)}
+.cr .nom{font-size:96px;color:#F6F6F6;text-shadow:5px 5px 0 var(--p2);margin:6px 0 14px;max-width:472px}
+.fila{display:flex;align-items:center;gap:14px}
+.sig,.tn{font-family:'UL Cartel','Archivo',sans-serif;font-weight:900;font-size:40px;padding:2px 16px;text-transform:uppercase}
+.sig{background:var(--s);color:var(--st)}.tn{background:var(--tc);color:var(--tt)}
+.gente{display:flex;align-items:flex-end;gap:26px;margin-top:40px;width:740px}
+.lid{display:flex;flex-direction:column;align-items:center;flex:none}
+.lid b{font-family:'Barlow Condensed','Archivo',sans-serif;font-weight:700;font-size:28px;margin-top:8px;max-width:190px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.corona{font-family:'Barlow Condensed','Archivo',sans-serif;font-weight:700;font-size:22px;letter-spacing:.16em;background:var(--tc);
+  color:var(--tt);padding:2px 10px;margin-top:-16px;position:relative;z-index:2}
+.cara{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:5px solid;overflow:hidden;flex:none;
+  font-family:'UL Cartel','Archivo',sans-serif;font-weight:900;box-shadow:4px 4px 0 rgba(3,3,4,.8)}
+.cara img{width:100%;height:100%;object-fit:cover}
+.resto{display:flex;align-items:center;flex-wrap:wrap;gap:0;padding-bottom:40px}
+.resto .cara{margin-left:-14px}.resto .cara:first-child{margin-left:0}
+.mas{font-family:'UL Cartel','Archivo',sans-serif;font-weight:900;font-size:30px;margin-left:12px}
+.cuenta{margin-left:auto;text-align:right;padding-bottom:34px;font-family:'Barlow Condensed','Archivo',sans-serif;font-weight:700;
+  font-size:30px;letter-spacing:.08em;text-transform:uppercase;line-height:1.05}
+.cuenta b{display:block;font-family:'UL Cartel','Archivo',sans-serif;font-weight:900;font-size:62px;letter-spacing:0}
 """
 
 
-def _rayas_crew():
-    ls = ''
-    for col, x1, y1, x2, y2 in [(VERDE, 0, 500, 320, 900), (MAGENTA, 0, 610, 230, 900), (MAGENTA, 0, 660, 580, 900),
-                                (VERDE, 0, 735, 390, 900)]:
-        for a, b in ((x1, x2), (1600 - x1, 1600 - x2)):
-            ls += '<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="5"/>' % (a, y1, b, y2, col)
-    return '<svg class="rayas" viewBox="0 0 1600 900">%s</svg>' % ls
+def _patron_crew(c, red=True):
+    """El fondo de la crew: su escudo (o su logo) repetido, tenue y girado."""
+    e = leer_escudo(c.get('logo'))
+    b = None if e else _logo_bytes(c, red)
+    if b:
+        return 'data:image/png;base64,' + base64.b64encode(b).decode()
+    svg = svg_escudo(e or del_nombre(c['nombre']), c.get('sigla'))
+    return 'data:image/svg+xml;base64,' + base64.b64encode(svg.encode('utf-8')).decode()
+
+
+def html_crew(c, red=True):
+    """La portada de UNA crew, no de una plantilla: sus colores (los de su escudo o su logo), su escudo repetido de fondo,
+    su logo grande, su tier, y su gente —el Líder adelante, con su cara si está verificado; si no, sus iniciales—."""
+    import crews_tiers as CT
+    tn, tc = CT.TIERS[min(max(c['tier'], 0), len(CT.TIERS) - 1)]
+    p, s = colores_crew(c, red)
+    p1, p2 = _mezcla(p, '#030304', .45), _mezcla(p, '#030304', .8)
+    lid = next((g for g in c['gente'] if g['rol'] == 'lider'), None)
+    otros = [g for g in c['gente'] if g is not lid]
+    caras = ''.join(_circulo(g['n'], _cara(g['n'], g['v']), 78, s if i % 2 else p, '#030304') for i, g in enumerate(otros[:8]))
+    mas = ('<span class="mas">+%d</span>' % (len(otros) - 8)) if len(otros) > 8 else ''
+    lider = ('<div class="lid">%s<span class="corona">👑 LÍDER</span><b>%s</b></div>'
+             % (_circulo(lid['n'], _cara(lid['n'], lid['v']), 150, p, tc), _e(lid['n']))) if lid else ''
+    pat = _patron_crew(c, red)
+    cuerpo = ('%s<div class="esq a"></div><div class="esq b"></div>'
+              '<div class="col cr"><div class="top"><div class="escudo">%s</div><div class="info"><div class="cw">Crew · Liga Global</div>'
+              '<div class="nom" data-fit="472"><span class="solido">%s</span></div><div class="fila">%s<span class="tn">%s</span></div>'
+              '</div></div><div class="gente">%s<div class="resto">%s%s</div><div class="cuenta"><b>%d</b>de %d</div></div></div>'
+              % (('<div class="pat" style="background-image:url(%s)"></div>' % pat) if pat else '', _logo_crew(c, red), _e(c['nombre']),
+                 ('<span class="sig">%s</span>' % _e(c['sigla'])) if c['sigla'] else '', _e(tn), lider, caras, mas, c['n'], c['max']))
+    return ('<!doctype html><html><head><meta charset="utf-8"><style>%s%s</style></head><body>'
+            '<div id="c" style="--p:%s;--s:%s;--p1:%s;--p2:%s;--sc:%s;--st:%s;--tc:%s;--tt:%s">%s</div></body></html>') % (
+        _fuentes(), CSS_CREW, p, s, p1, p2, _mezcla(s, '#f6f6f6', .25), tinta(s), tc, tinta(tc), cuerpo)
+
+
+# ── 🏟️ las ligas: la portada es la IDENTIDAD, no la tabla ───────────────────────────────────────────────────────────
+def estado_liga(L):
+    if (L.get('fin') or {}).get('c') or L.get('cerrada'):
+        return 'Terminada'
+    if not int(L.get('bat') or 0) and not L.get('tabla'):
+        return 'Por arrancar'
+    return 'En juego'
+
+
+def _paises_nombre():
+    """`{CC: nombre}` de la Lista (la bandera del nombre y su país)."""
+    out = {}
+    for p in _j('datos', 'padron.json') or []:
+        m = re.search('[\U0001F1E6-\U0001F1FF]{2}', str((p or {}).get('full') or ''))
+        if m and p.get('pais'):
+            out.setdefault(''.join(chr(ord(ch) - 0x1F1E6 + 65) for ch in m.group(0)), _limpio(p['pais']))
+    return out
+
+
+def pais_liga(L, nombres=None):
+    """El país de una liga SÓLO si la liga lo dice (en su nombre o en su «cómo funciona»): el `cc` de `ligas.py` es el
+    país de la HORA, y la Snake League no es argentina. `(cc, nombre)` o `('', '')`."""
+    try:
+        import ligas as LG
+        cc = (LG.LIGAS.get(L.get('id')) or {}).get('cc') or ''
+    except Exception:                                    # noqa: BLE001
+        cc = ''
+    nom = (nombres if nombres is not None else _paises_nombre()).get(cc.upper(), '')
+    if not cc or not nom:
+        return '', ''
+    texto = PD._n(' '.join([str(L.get('n') or '')] + list(((L.get('info') or {}).get('fmt') or [])[:1])))
+    return (cc.lower(), nom) if PD._n(nom) in texto else ('', '')
+
+
+def formato_liga(L):
+    """«Escritas», «2v2» o «1v1», de lo que dicen la liga y sus batallas; `''` si no hay con qué."""
+    t = PD._n(' '.join([str(L.get('n') or '')] + list((L.get('info') or {}).get('fmt') or [])))
+    if 'escrit' in t:
+        return 'Escritas'
+    lados = [x for f in L.get('fechas') or [] for b in f.get('b') or [] for x in b[:2] if x]
+    if not lados:
+        return ''
+    dos = sum(1 for x in lados if re.search(r'\s(&|y|\+|/|x)\s', ' %s ' % x))
+    return '2v2' if dos * 2 >= len(lados) else '1v1'
+
+
+CSS_LIGA = CSS_BASE + """
+.velo{background:linear-gradient(135deg,var(--ca) 0%,rgba(3,3,4,.78) 45%,rgba(3,3,4,.9) 100%)}
+.bandera{position:absolute;left:-60px;top:46px;width:330px;height:62px;transform:rotate(-30deg);background-size:cover;
+  background-position:center;box-shadow:0 0 0 6px #030304}
+.lg{flex-direction:row;align-items:center;justify-content:center;gap:28px;text-align:left}
+.fly{flex:none;width:312px;height:400px;border:6px solid var(--c);box-shadow:10px 10px 0 rgba(3,3,4,.85);transform:rotate(-2deg);
+  background:#030304;overflow:hidden}
+.fly img{width:100%;height:100%;object-fit:cover}
+.der{width:380px;display:flex;flex-direction:column;align-items:flex-start}
+.der.sola{width:740px;align-items:center;text-align:center}
+.cab{display:flex;align-items:center;gap:14px}
+.cab img{width:70px;height:70px;border-radius:50%;border:5px solid var(--c);background:#030304}
+.lg .nom{font-size:72px;white-space:normal;margin:16px 0 22px;max-width:100%}
+.der.sola .nom{font-size:104px}
+.head{display:flex;align-items:center;gap:18px}
+.der.sola .head{justify-content:center}
+.head .txt b{display:block;font-family:'UL Cartel','Archivo',sans-serif;font-weight:900;font-size:44px;line-height:1;
+  text-transform:uppercase;white-space:nowrap}
+.head .txt .meta{display:block;font-family:'Barlow Condensed','Archivo',sans-serif;font-weight:700;font-size:24px;letter-spacing:.08em;white-space:nowrap;
+  margin-top:6px;text-transform:uppercase;opacity:.9}
+.etq{display:inline-block;font-family:'Barlow Condensed','Archivo',sans-serif;font-weight:700;font-size:26px;letter-spacing:.18em;
+  padding:3px 12px;margin-bottom:8px;background:var(--c);color:var(--t)}
+.etq.oro{background:#F5C542;color:#030304}
+.cara{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:6px solid;overflow:hidden;flex:none;
+  font-family:'UL Cartel','Archivo',sans-serif;font-weight:900;box-shadow:6px 6px 0 rgba(3,3,4,.85)}
+.cara img{width:100%;height:100%;object-fit:cover}
+.fecha b{font-size:64px}
+"""
+
+
+def html_liga(L, d, red=True):
+    """La portada de una liga: la escena y los colores de su servidor, su nombre grande, su afiche si tiene, y UNA cosa
+    que cambia con su estado —en juego, la cara del que va arriba («LÍDER»); terminada, la del campeón («CAMPEÓN»); por
+    arrancar, el día que arranca—. La tabla va adentro de la publicación, en texto."""
+    esc = _escena_sv(d, red) if d else ''
+    col = (d or {}).get('color') or '#29B298'
+    rgb = tuple(int(col.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4))
+    logo = _logo_sv(L.get('sv'))
+    fl = (L.get('flyer') or {}).get('u') or ''
+    fly = _b64_url(fl) if (fl and red) else ''
+    est = estado_liga(L)
+    tam = 128 if fly else 168
+    if est == 'Terminada' and (L.get('fin') or {}).get('c'):
+        n = _limpio(L['fin']['c'])
+        head = '%s<div class="txt"><span class="etq oro">🏆 CAMPEÓN</span><b data-fit="%d"><span class="solido">%s</span></b></div>' % (
+            _circulo(n, _cara(n, _es_verificado(n)), tam, col, '#F5C542'), 220 if fly else 460, _e(n))
+    elif est == 'Por arrancar':
+        t0 = _iso((L.get('prox') or {}).get('t')) or _iso((L.get('prox') or {}).get('d'))
+        dia = PD._et(t0.isoformat()).strftime('%d/%m') if t0 else 'pronto'
+        head = '<div class="txt fecha"><span class="etq">ARRANCA</span><b>%s</b></div>' % _e(dia)
+    else:
+        t = (L.get('tabla') or [[]])[0]
+        n = _limpio(t[0]) if t else ''
+        head = ('%s<div class="txt"><span class="etq">👑 LÍDER</span><b data-fit="%d"><span class="solido">%s</span></b><span class="meta">%s pts · %d batallas</span></div>' % (
+            _circulo(n, _cara(n, _es_verificado(n)), tam, col, col), 220 if fly else 460, _e(n), _mil(t[3] if len(t) > 3 else 0), int(L.get('bat') or 0))) if n else ''
+    cc, _nom = pais_liga(L)
+    bandera = ''
+    if cc:
+        try:
+            from comun import banderas as BA
+            src = BA.src(cc)
+            bandera = ('<div class="bandera" style="background-image:url(%s)"></div>' % src) if src else ''
+        except Exception:                                # noqa: BLE001
+            bandera = ''
+    der = ('<div class="der%s"><div class="cab">%s<span class="pill">Liga · %s</span></div>'
+           '<div class="nom" data-alto="%d">%s</div><div class="head">%s</div></div>'
+           % ('' if fly else ' sola', ('<img src="%s" alt="">' % logo) if logo else '', _e((d or {}).get('sigla') or L.get('sv')),
+              220 if fly else 230, _e(L.get('n')), head))
+    cuerpo = ('%s<div class="velo"></div>%s<div class="col lg">%s%s</div><div class="franja"></div>'
+              % (('<div class="esc" style="background-image:url(%s)"></div>' % esc) if esc else '<div class="sin"></div>', bandera,
+                 ('<div class="fly"><img src="%s" alt=""></div>' % fly) if fly else '', der))
+    return ('<!doctype html><html><head><meta charset="utf-8"><style>%s%s</style></head><body>'
+            '<div id="c" style="--c:%s;--t:%s;--ca:rgba(%d,%d,%d,.55)">%s</div></body></html>') % (
+        _fuentes(), CSS_LIGA, col, tinta(col), rgb[0], rgb[1], rgb[2], cuerpo)
+
+
+CSS_CARTEL = CSS_BASE + """
+#c{color:#EFEFEF}
+.rayas{position:absolute;inset:0;width:1200px;height:800px}
+.marca{display:flex;align-items:center;gap:16px;font-family:'UL Cartel','Archivo',sans-serif;font-weight:900;font-stretch:125%;
+  font-size:34px;text-transform:uppercase;margin-bottom:26px}
+.marca img{height:60px;width:auto}
+.g{position:relative;font-family:'UL Cartel','Archivo',sans-serif;font-weight:900;font-stretch:125%;line-height:1;
+  text-transform:uppercase;white-space:nowrap}
+.g .eco{position:absolute;left:0;color:transparent}
+.g .solido{position:relative;z-index:1}
+.arriba{font-size:76px;color:#E41373}.arriba .eco{-webkit-text-stroke:2px #29B298}
+.grande{font-size:200px;color:#29B298;margin:4px 0 26px}.grande .eco{-webkit-text-stroke:3px #E41373}
+.linea{display:flex;align-items:center;justify-content:center;gap:24px;font-size:46px;color:#EFEFEF}
+.chev{position:relative;width:56px;height:56px;flex:none}
+.chev i{position:absolute;left:0;width:56px;height:34px}.chev i:first-child{top:0}.chev i:last-child{top:22px}
+"""
+
+
+def html_cartel(arriba, grande, linea):
+    """El cartel de DRA (`PD.html_cartel()`: magenta, teal, ecos, chevrones y rayas) rehecho en 3:2 y centrado, para que
+    sobreviva al recorte de la galería. El de 1920×1080 dejaba «SERVIDORES SOCIOS» fuera del recorte cuadrado."""
+    def chev(a, b):
+        v = lambda c: ('<i><svg viewBox="0 0 104 62" width="56" height="34"><polyline points="8,8 52,50 96,8" fill="none" '
+                       'stroke="%s" stroke-width="20"/></svg></i>' % c)
+        return '<span class="chev">%s%s</span>' % (v(a), v(b))
+    ecos_a = ''.join('<span class="eco" style="top:%.2fem;opacity:%.2f">%s</span>' % (-0.22 * i, 1 - 0.3 * (i - 1), _e(arriba))
+                     for i in (2, 1))
+    ecos_g = ''.join('<span class="eco" style="top:%.2fem;opacity:%.2f">%s</span>' % (0.12 * i, 1 - 0.25 * (i - 1), _e(grande))
+                     for i in (3, 2, 1))
+    ul = _b64(PD.LOGO_CARTEL, 'image/png')
+    cuerpo = ('%s<div class="col"><div class="marca"><span>Under</span>%s<span>Legends</span></div>'
+              '<div class="g arriba" data-fit="740">%s<span class="solido">%s</span></div>'
+              '<div class="g grande" data-fit="740">%s<span class="solido">%s</span></div>'
+              '<div class="g linea" data-fit="740">%s<span class="solido">%s</span>%s</div></div>'
+              % (_rayas(), ('<img src="%s" alt="">' % ul) if ul else '', ecos_a, _e(arriba), ecos_g, _e(grande),
+                 chev(VERDE, MAGENTA), _e(linea), chev(MAGENTA, VERDE)))
+    return ('<!doctype html><html><head><meta charset="utf-8"><style>%s%s</style></head><body><div id="c">%s</div>'
+            '</body></html>') % (_fuentes(), CSS_CARTEL, cuerpo)
+
+
+#: después de `PD.ENCAJAR` (que angosta y achica cada `data-fit` hasta su ancho): lo que puede ir en dos renglones
+#: (`data-alto`, el nombre de una liga) se achica hasta entrar en ese alto y sin que una palabra se salga de la columna
+#: —una palabra no se parte: «GENERATIONS» pisaba la tabla—
+ENCAJAR_ALTO = """() => { for (const g of document.querySelectorAll('[data-alto]')) {
+  const max = +g.dataset.alto; let fs = parseFloat(getComputedStyle(g).fontSize);
+  for (let i = 0; i < 80 && (g.getBoundingClientRect().height > max || g.scrollWidth > g.clientWidth + 1) && fs > 30; i++) {
+  fs *= 0.95; g.style.fontSize = fs + 'px'; } } }"""
+
+#: mide que lo importante quede adentro de la zona segura: `[clave, x0, y0, x1, y1]` de la unión de `.col *` visibles
+MEDIR = """() => { const c = document.querySelector('#c').getBoundingClientRect(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const e of document.querySelectorAll('.col *')) { if (e.classList.contains('eco') || e.closest('svg')) continue;
+    const r = e.getBoundingClientRect(); if (!r.width || !r.height) continue;
+    x0 = Math.min(x0, r.left - c.left); y0 = Math.min(y0, r.top - c.top); x1 = Math.max(x1, r.right - c.left); y1 = Math.max(y1, r.bottom - c.top); }
+  return [x0, y0, x1, y1]; }"""
 
 
 def _logo_crew(c, red=True):
@@ -603,74 +972,8 @@ def _logo_crew(c, red=True):
     return svg_escudo(e, c.get('sigla'))
 
 
-def html_crew(c, red=True):
-    import crews_tiers as CT
-    tn, tc = CT.TIERS[min(max(c['tier'], 0), len(CT.TIERS) - 1)]
-    ul = _b64(PD.LOGO_CARTEL, 'image/png')
-    dato = '<b>%d</b> de %d' % (c['n'], c['max']) + (' · Líder <b>%s</b>' % _e(c['lider']) if c['lider'] else '')
-    cuerpo = ('%s<div class="kick"><span>Under</span>%s<span>Legends</span></div><div class="esc">%s</div>'
-              '<div class="der"><div class="cw">Crew · Liga Global</div>'
-              '<div class="nom" data-fit="880"><span class="eco">%s</span><span class="solido">%s</span></div>'
-              '<div class="fila">%s<span class="tier">%s</span></div><div class="dato">%s</div></div><div class="liga"></div>'
-              % (_rayas_crew(), ('<img src="%s" alt="">' % ul) if ul else '', _logo_crew(c, red), _e(c['nombre']), _e(c['nombre']),
-                 ('<span class="sig">%s</span>' % _e(c['sigla'])) if c['sigla'] else '', _e(tn), dato))
-    return ('<!doctype html><html><head><meta charset="utf-8"><style>%s%s</style></head><body>'
-            '<div id="c" style="--tc:%s;--tt:%s">%s</div></body></html>') % (_fuentes(), CSS_CREW, tc, tinta(tc), cuerpo)
-
-
-CSS_LIGA = CSS_SV + """
-.velo{background:linear-gradient(90deg,rgba(3,3,4,.95) 0%,rgba(3,3,4,.86) 52%,rgba(3,3,4,.55) 100%)}
-.izq{position:absolute;left:64px;top:150px;width:700px}
-.mini{display:flex;align-items:center;gap:20px;margin-bottom:22px}
-.mini img{width:110px;height:110px;border-radius:50%;border:6px solid var(--c);background:#030304}
-.nom{font-size:112px;white-space:normal;line-height:.95}
-.estado{font-family:'Barlow Condensed','Archivo',sans-serif;font-weight:700;font-size:40px;letter-spacing:.12em;text-transform:uppercase;
-  margin-top:26px;color:#F6F6F6}
-.tabla{position:absolute;right:64px;top:110px;width:700px;display:flex;flex-direction:column;gap:12px}
-.tabla .t{font-family:'Barlow Condensed','Archivo',sans-serif;font-weight:700;font-size:34px;letter-spacing:.16em;color:var(--c);
-  text-transform:uppercase;margin-bottom:4px}
-.f{display:grid;grid-template-columns:74px minmax(0,1fr) auto;align-items:center;gap:18px;background:#F6F6F6;color:#030304;
-  padding:10px 24px;height:104px}
-.f .p{font-family:'UL Cartel','Archivo',sans-serif;font-weight:900;font-size:54px;color:var(--cx)}
-.f b{display:block;font-weight:900;font-size:42px;line-height:1.02;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.f span{display:block;font-family:'Barlow Condensed','Archivo',sans-serif;font-weight:700;font-size:28px;color:#55555c}
-.f .pts{font-family:'UL Cartel','Archivo',sans-serif;font-weight:900;font-size:58px;text-align:right}
-.f.uno{background:var(--c);color:var(--t)}.f.uno span{color:var(--t);opacity:.8}.f.uno .p{color:var(--t)}
-.camp{background:#F5C542;color:#030304;padding:22px 28px}
-.camp span{display:block;font-family:'Barlow Condensed','Archivo',sans-serif;font-weight:700;font-size:34px;letter-spacing:.16em}
-.camp b{display:block;font-family:'UL Cartel','Archivo',sans-serif;font-weight:900;font-size:78px;line-height:1;text-transform:uppercase}
-"""
-
-
-def html_liga(L, d, red=True):
-    """La imagen de una liga: la escena de su servidor, su nombre y su tabla (el top 5), en los colores del servidor."""
-    esc = _escena_sv(d, red) if d else ''
-    col = (d or {}).get('color') or '#29B298'
-    logo = _logo_sv(L.get('sv'))
-    filas = ''
-    for i, f in enumerate((L.get('tabla') or [])[:5]):
-        n, jug, gan, pts = (list(f) + [0, 0, 0, 0])[:4]
-        filas += ('<div class="f%s"><span class="p">%d</span><div><b>%s</b><span>%d jugadas · %d ganadas</span></div>'
-                  '<div class="pts">%s</div></div>') % (' uno' if i == 0 else '', i + 1, _e(_limpio(n)), jug, gan, _mil(pts))
-    fin = L.get('fin') or {}
-    camp = ('<div class="camp"><span>🏆 CAMPEÓN</span><b>%s</b></div>' % _e(_limpio(fin['c']))) if fin.get('c') else ''
-    estado = 'Terminada' if fin.get('c') else ('Jornada %s · ' % L['j'] if L.get('j') else '') + '%d batallas' % int(L.get('bat') or 0)
-    cuerpo = ('%s<div class="velo"></div><div class="izq"><div class="mini">%s<span class="kick">Liga · %s</span></div>'
-              '<div class="nom" data-fit="700"><span class="solido">%s</span></div><div class="estado">%s</div></div>'
-              '<div class="tabla"><div class="t">La tabla</div>%s%s</div><div class="franja"></div>'
-              % (('<div class="esc" style="background-image:url(%s)"></div>' % esc) if esc else '<div class="sin"></div>',
-                 ('<img src="%s" alt="">' % logo) if logo else '', _e((d or {}).get('sigla') or L.get('sv')), _e(L.get('n')),
-                 _e(estado), camp, filas))
-    return ('<!doctype html><html><head><meta charset="utf-8"><style>%s%s</style></head><body>'
-            '<div id="c" style="--c:%s;--t:%s;--cx:%s">%s</div></body></html>') % (
-        _fuentes(), CSS_LIGA, col, tinta(col), col if tinta(col) == BLANCO else NEGRO, cuerpo)
-
-
-#: después de `PD.ENCAJAR`: el nombre de una liga puede ir en dos renglones; se achica hasta que entre en 330 px de alto
-#: y ninguna palabra se salga de su columna (una palabra larga no se parte: «GENERATIONS» pisaba la tabla)
-ENCAJAR_ALTO = """() => { for (const g of document.querySelectorAll('.izq .nom')) {
-  let fs = parseFloat(getComputedStyle(g).fontSize); for (let i = 0; i < 80 && (g.getBoundingClientRect().height > 330 || g.scrollWidth > g.clientWidth + 1) && fs > 36; i++) {
-  fs *= 0.95; g.style.fontSize = fs + 'px'; } } }"""
+#: `{clave: [x0, y0, x1, y1]}` de lo importante de cada portada que dibujó `dibujar()` (lo mira `--vista`)
+CAJAS = {}
 
 
 def dibujar(htmls, carpeta):
@@ -686,7 +989,7 @@ def dibujar(htmls, carpeta):
     with sync_playwright() as p:
         b = p.chromium.launch(args=['--no-sandbox'])
         try:
-            pg = b.new_page(viewport={'width': 1920, 'height': 1080}, device_scale_factor=1)
+            pg = b.new_page(viewport={'width': ANCHO, 'height': ALTO}, device_scale_factor=1)
             pg.set_default_timeout(60000)
             for k, htm in htmls.items():
                 ruta = os.path.join(carpeta, re.sub(r'[^\w.-]+', '_', k) + '.png')
@@ -699,6 +1002,7 @@ def dibujar(htmls, carpeta):
                                    " return [Math.ceil(r.width), Math.ceil(r.height)]; }")
                 pg.screenshot(path=ruta, clip={'x': 0, 'y': 0, 'width': int(w), 'height': int(h)}, timeout=60000)
                 out[k] = ruta
+                CAJAS[k] = pg.evaluate(MEDIR)
         finally:
             b.close()
     return out
@@ -714,7 +1018,25 @@ def _xmult(m):
     return ('×%s' % ('%g' % float(m))).replace('.', ',')
 
 
-def texto_sv(d):
+def _ts(iso):
+    t = _iso(iso)
+    return int(t.timestamp()) if t else None
+
+
+def _dm(dia):
+    """«2026-11-22» → «22/11»."""
+    s = str(dia or '')
+    return '%s/%s' % (s[8:10], s[5:7]) if len(s) >= 10 else s
+
+
+def _hilo(hilo):
+    return '<#%s>' % hilo if hilo else ''
+
+
+def texto_sv(d, ctx=None):
+    """Lo de un socio: qué es, qué le cuenta, sus ligas (con su publicación en el foro de ligas), sus próximos eventos, sus
+    eventos grabados y sus redes. `ctx`: `{grab: {sv: hilo}, ligas: {id: hilo}, prox: {sv: [[n, unix, link]]}}`."""
+    ctx = ctx or {}
     tmp = _temporada()
     L = ['## %s' % _md(d['nombre']), '-# Tier %d de la Liga Global%s · %s' % (d['tier'], (' · ' + _md(d['tag'])) if d['tag'] else '',
                                                                           _md(d['sigla']))]
@@ -731,10 +1053,24 @@ def texto_sv(d):
         L.append('🏆 Sus eventos de %d o más raperos suman a la Temporada' % d['min'])
     else:
         L.append('📅 Sus eventos salen en el calendario y la campana')
-    if d['ligas']:
-        L.append('🏟️ %s: %s' % ('Su liga' if len(d['ligas']) == 1 else 'Sus ligas', _lista([_md(x) for x in d['ligas']])))
     if d['mult'] and float(d['mult']) != 1:
         L.append('⚡ Esta semana sus eventos valen **%s**' % _xmult(d['mult']))
+    if d['ligas']:
+        L.append('')
+        L.append('**%s**' % ('Su liga' if len(d['ligas']) == 1 else 'Sus ligas'))
+        for lid, n in d['ligas']:
+            h = (ctx.get('ligas') or {}).get(lid)
+            L.append('🏟️ %s%s' % (_md(n), (' · ' + _hilo(h)) if h else ''))
+    evs = [e for e in (ctx.get('prox') or {}).get(d['sv']) or [] if e[1] >= time.time() - 1800][:5]
+    if evs:
+        L.append('')
+        L.append('**Sus próximos eventos**')
+        for n, u, link in evs:
+            L.append('📅 %s · <t:%d:F>%s' % (_md(n), u, (' · [el anuncio](%s)' % link) if link else ''))
+    g = (ctx.get('grab') or {}).get(d['sv'])
+    if g:
+        L.append('')
+        L.append('🔴 Sus eventos grabados: %s' % _hilo(g))
     redes = [(REDES.get(r.lower()) or r.capitalize(), u) for r, u in d['redes'] if str(u).startswith('https://')]
     if redes:
         L.append('🔗 ' + ' · '.join('[%s](%s)' % (n, u) for n, u in redes))
@@ -742,8 +1078,11 @@ def texto_sv(d):
 
 
 def texto_crew(c):
+    """Lo de una crew: quiénes son (por jerarquía), cómo entrar, cómo le fue la semana pasada y su historia de tiers."""
     import crews_tiers as CT
-    tn = CT.TIERS[min(max(c['tier'], 0), len(CT.TIERS) - 1)][0]
+    T = CT.TIERS
+    tn = T[min(max(c['tier'], 0), len(T) - 1)][0]
+    nom = lambda i: T[min(max(int(i or 0), 0), len(T) - 1)][0]                     # noqa: E731
     entra = {'abierta': 'Abierta: entras directo', 'pedido': 'Con pedido: su Líder o un Colíder te acepta',
              'invitacion': 'Sólo por invitación'}.get(c['entrada'], '')
     L = ['## %s%s' % (_md(c['nombre']), ('  `%s`' % c['sigla']) if c['sigla'] else ''),
@@ -751,35 +1090,111 @@ def texto_crew(c):
     if c['desc']:
         L.append(_md(c['desc']))
     L.append('')
-    L.append('👥 **%d** de %d%s' % (c['n'], c['max'], (' · Líder: **%s**' % _md(c['lider'])) if c['lider'] else ''))
-    L.append('🏆 Tier **%s** · esta semana lleva **%s** puntos' % (tn, _mil(c['pts'])))
+    L.append('🏆 Tier **%s** · esta semana lleva **%s** puntos y jugaron **%d**' % (tn, _mil(c['pts']), c['jugaron']))
+    u = c.get('ult') or {}
+    if u:
+        mov = ('subió de %s a **%s**' % (nom(u.get('de')), nom(u.get('a'))) if int(u.get('a') or 0) > int(u.get('de') or 0) else
+               'bajó de %s a **%s**' % (nom(u.get('de')), nom(u.get('a'))) if int(u.get('a') or 0) < int(u.get('de') or 0) else
+               'se mantuvo en **%s**' % nom(u.get('a')))
+        L.append('📊 La semana pasada%s %s, con %s puntos' % ((' (desde el %s)' % _dm(c.get('sem_ult'))) if c.get('sem_ult') else '',
+                                                               mov, _mil(u.get('pts'))))
     if entra:
         L.append('🚪 ' + entra)
+    L.append('')
+    L.append('**Su gente · %d de %d**' % (c['n'], c['max']))
+    for rol in ('lider', 'colider', 'veterano', 'miembro'):
+        xs = [g['n'] for g in c['gente'] if g['rol'] == rol]
+        if xs:
+            plural = {'lider': 'Líder', 'colider': 'Colíderes', 'veterano': 'Veteranos', 'miembro': 'Miembros'}[rol]
+            L.append('%s **%s:** %s' % ({'lider': '👑', 'colider': '⭐', 'veterano': '🎖️', 'miembro': '👤'}[rol],
+                                        ROL[rol] if len(xs) == 1 and rol != 'miembro' else plural, ', '.join(_md(x) for x in xs)))
+    hs = c.get('hist') or []
+    mejor = max([int(h[3]) for h in hs] + [c['tier']])
+    if hs:
+        L.append('')
+        L.append('**Su historia**')
+        L.append('🏅 Lo más alto que llegó: **%s**' % nom(mejor))
+        for h in hs[:4]:
+            L.append('%s %s: %s → %s%s' % ('📈' if h[3] > h[2] else '📉' if h[3] < h[2] else '➖', _dm(h[0]), nom(h[2]), nom(h[3]),
+                                         (' (%s pts)' % _mil(h[4])) if len(h) > 4 and h[4] else ''))
     return '\n'.join(L)
 
 
 def texto_liga(L, d):
+    """Lo de una liga, en texto: cómo se juega, la tabla entera, lo que falta jugar, los últimos resultados, sus videos y
+    la página. Lo largo sigue en otro mensaje del mismo hilo (`trozos()`)."""
     fin = L.get('fin') or {}
-    out = ['## %s' % _md(L.get('n')), '-# Liga de %s%s' % (_md((d or {}).get('nombre') or L.get('sv')),
-                                                          (' · temporada %s' % L['lt']) if L.get('lt') else '')]
-    fmt = ((L.get('info') or {}).get('fmt') or [])[:1]
-    if fmt:
-        out.append(_md(fmt[0])[:500])
+    est = estado_liga(L)
+    out = ['## %s' % _md(L.get('n')), '-# Liga de %s · %s%s' % (_md((d or {}).get('nombre') or L.get('sv')), est,
+                                                               (' · temporada %s' % L['lt']) if L.get('lt') else '')]
+    fmt = ((L.get('info') or {}).get('fmt') or [])[:2]
+    for f in fmt:
+        out.append(_md(f)[:420])
     out.append('')
     if fin.get('c'):
-        out.append('🏆 Campeón: **%s**' % _md(_limpio(fin['c'])))
-        if fin.get('p'):
-            out.append('🥇🥈🥉 ' + ' · '.join(_md(_limpio(x)) for x in fin['p'][:3]))
-    else:
-        t = L.get('tabla') or []
-        if t:
-            out.append('👑 Arriba: **%s** con %s puntos' % (_md(_limpio(t[0][0])), _mil(t[0][3])))
-        out.append('⚔️ **%d** batallas jugadas%s' % (int(L.get('bat') or 0), (' · %d por jugar' % L['pend']) if L.get('pend') else ''))
-        pr = L.get('prox') or {}
-        t0 = _iso(pr.get('t'))
-        if t0:
-            out.append('📅 Próxima fecha: <t:%d:F>' % int(t0.timestamp()))
+        out.append('🏆 Campeón: **%s**%s' % (_md(_limpio(fin['c'])), (' · podio: ' + ' · '.join(_md(_limpio(x)) for x in fin['p'][:3]))
+                                             if fin.get('p') else ''))
+    pr = L.get('prox') or {}
+    t0 = _ts(pr.get('t'))
+    if t0 and not fin.get('c'):
+        out.append('📅 Próxima fecha: <t:%d:F>%s' % (t0, (' · jornada %s' % pr['j']) if pr.get('j') else ''))
+    elif pr.get('d') and not fin.get('c'):
+        out.append('📅 Próxima fecha: %s%s' % (_dm(pr['d']), (' · jornada %s' % pr['j']) if pr.get('j') else ''))
+    t = L.get('tabla') or []
+    if t:
+        out.append('')
+        out.append('**La tabla**%s · %d batallas' % ((' · jornada %s' % L['j']) if L.get('j') else '', int(L.get('bat') or 0)))
+        for i, f in enumerate(t[:20]):
+            n, jug, gan, pts = (list(f) + [0, 0, 0, 0])[:4]
+            out.append('%s **%s** · %s pts (%d de %d)' % (MEDALLA.get(i + 1, '`%d.`' % (i + 1)), _md(_limpio(n)), _mil(pts), gan, jug))
+        if len(t) > 20:
+            out.append('-# y %d más en la página' % (len(t) - 20))
+    pend = [(f.get('d'), b) for f in L.get('fechas') or [] for b in f.get('b') or [] if len(b) > 2 and not b[2]]
+    if pend:
+        out.append('')
+        out.append('**Lo que falta jugar**')
+        for dia, b in pend[:6]:
+            out.append('⚔️ %s vs %s%s' % (_md(_limpio(b[0])), _md(_limpio(b[1])), (' · %s' % _dm(dia)) if dia else ''))
+    hechas = [(f.get('d'), b) for f in L.get('fechas') or [] for b in f.get('b') or [] if len(b) > 2 and b[2]]
+    if hechas:
+        out.append('')
+        out.append('**Los últimos resultados**')
+        for dia, b in hechas[:8]:
+            otro = b[1] if _limpio(b[2]) == _limpio(b[0]) else b[0]
+            modo = {'directa': 'directa', 'replica': 'en réplica'}.get(b[3] if len(b) > 3 else '', '')
+            out.append('✅ **%s** le ganó a %s%s%s' % (_md(_limpio(b[2])), _md(_limpio(otro)), (' · ' + modo) if modo else '',
+                                                    (' · %s' % _dm(dia)) if dia else ''))
+    vids = [v for v in L.get('vids') or [] if v and v[0]][:5]
+    if vids:
+        out.append('')
+        out.append('**Sus videos**')
+        for v in vids:
+            out.append('▶️ [%s](https://youtu.be/%s)' % (_md(_limpio(v[1] if len(v) > 1 else 'el video'))[:90], v[0]))
+    out.append('')
+    out.append('🌐 Todo, en su página: %s' % (WEB + '/ligas/' + L['id']))
     return '\n'.join(out)
+
+
+#: lo que entra en un mensaje: Discord deja 4.000 letras de texto por mensaje con Components V2; el resto sigue en otro
+TROZO = 3600
+
+
+def trozos(texto, tope=TROZO):
+    """El texto en pedazos de hasta `tope`, cortados entre bloques (una línea en blanco) y, si un bloque solo no entra,
+    entre renglones. Pura."""
+    out, cur = [], ''
+    for bloque in str(texto).split('\n\n'):
+        partes = [bloque] if len(bloque) <= tope else bloque.split('\n')
+        for pz in partes:
+            sep = '\n\n' if pz is bloque else '\n'
+            if cur and len(cur) + len(sep) + len(pz) > tope:
+                out.append(cur)
+                cur = pz[:tope]
+            else:
+                cur = (cur + sep + pz) if cur else pz[:tope]
+    if cur:
+        out.append(cur)
+    return out or ['']
 
 
 def _da(claves, minimo):
@@ -958,14 +1373,51 @@ def _boton(etiqueta, url=None, cid=None, emoji=None):
     return b
 
 
-def publicaciones(svs, cws, ligas, estado=None, red=True):
+#: 🏷️ las etiquetas que se crean en cada foro (Discord: 20 por foro, 5 por publicación). Salen de los datos: en crews los
+#: siete tiers siempre (así un cambio de tier no espera a que exista la etiqueta); en ligas el estado, la sigla de su
+#: servidor, el formato y el país (sólo si la liga lo dice); en servidores-rap el tier y «Con ligas»
+ESTADOS_LIGA = ('En juego', 'Terminada', 'Por arrancar')
+TOPE_ETIQUETAS = 20
+
+
+def etiquetas_de(posts, foro, existentes=()):
+    """Las etiquetas que necesita un foro, en orden de importancia, sin pasar las 20 (contando las que ya tiene). Si no
+    entran, se caen primero los países y después los formatos. Pura."""
+    if foro == 'crews':
+        import crews_tiers as CT
+        quiero = [t[0] for t in CT.TIERS]
+    elif foro == 'ligas':
+        quiero = list(ESTADOS_LIGA)
+    else:
+        quiero = []
+    vistos = {PD._n(x) for x in quiero}
+    capas = {}
+    for p in posts:
+        if p['foro'] != foro:
+            continue
+        for t in p['tags']:
+            if PD._n(t) not in vistos:
+                vistos.add(PD._n(t))
+                capas.setdefault(p.get('capa', {}).get(t, 0), []).append(t)
+    for c in sorted(capas):
+        quiero += capas[c]
+    ya = {PD._n(t) for t in existentes}
+    libres = TOPE_ETIQUETAS - len(ya)
+    nuevas = [t for t in quiero if PD._n(t) not in ya]
+    return [t for t in quiero if PD._n(t) in ya] + nuevas[:max(libres, 0)]
+
+
+def publicaciones(svs, cws, ligas, estado=None, red=True, ctx=None):
     """`[{foro, k, titulo, tags, fijar, html, alt, texto, color, botones, extra}]`: todo lo que tiene que haber en los
-    tres foros. Pura salvo los HTML, que leen imágenes del repo (`red=False` en el self-check)."""
+    tres foros. Pura salvo los HTML, que leen imágenes (`red=False` en el self-check). `ctx`: lo de `texto_sv()`; los
+    hilos de las ligas salen de `estado` si no vienen."""
     estado = estado or {}
+    ctx = dict(ctx or {})
+    ctx.setdefault('ligas', {k: v.get('hilo') for k, v in (estado.get('ligas') or {}).items() if v.get('hilo')})
     out = []
     por_sv = {d['sv']: d for d in svs}
     out.append({'foro': 'sv', 'k': '_fijo', 'titulo': '📌 Tiers y beneficios', 'tags': ['Información'], 'fijar': True,
-                'html': PD.html_cartel('Servidores socios', 'Tiers', 'Cómo sumarte y subir'), 'alt': 'Tiers y beneficios',
+                'html': html_cartel('Servidores socios', 'Tiers', 'Cómo sumarte y subir'), 'alt': 'Tiers y beneficios',
                 'texto': texto_tiers(svs), 'color': _hex(MAGENTA), 'extra': '',
                 'botones': [_boton('Cómo ascender de tier', cid='fo:tiers', emoji='🚀'),
                             _boton('Sumar mi servidor', cid='fo:sumar', emoji='🤝'),
@@ -974,12 +1426,13 @@ def publicaciones(svs, cws, ligas, estado=None, red=True):
         bot = [_boton('Unirme', url=d['invita'], emoji='🚪') if d['invita'] else None,
                _boton('Su página', url=d['pagina'], emoji='🌐'),
                _boton('Sus próximos eventos', cid='fo:ev:' + d['sv'], emoji='📅')]
-        out.append({'foro': 'sv', 'k': d['sv'], 'titulo': '[%s] %s' % (d['sigla'], d['nombre']), 'tags': [TAG_TIER[d['tier']]],
+        out.append({'foro': 'sv', 'k': d['sv'], 'titulo': '[%s] %s' % (d['sigla'], d['nombre']),
+                    'tags': [TAG_TIER[d['tier']]] + (['Con ligas'] if d['ligas'] else []),
                     'fijar': False, 'html': html_sv(d, red), 'alt': '%s · Tier %d de la Liga Global' % (d['nombre'], d['tier']),
-                    'texto': texto_sv(d), 'color': _hex(d['color']), 'extra': '', 'botones': [b for b in bot if b]})
+                    'texto': texto_sv(d, ctx), 'color': _hex(d['color']), 'extra': '', 'botones': [b for b in bot if b]})
     import crews_tiers as CT
     out.append({'foro': 'crews', 'k': '_fijo', 'titulo': '📌 Cómo funcionan las crews', 'tags': [], 'fijar': True,
-                'html': PD.html_cartel('Cómo funcionan las', 'Crews', 'Arma la tuya · sube de tier'), 'alt': 'Cómo funcionan las crews',
+                'html': html_cartel('Cómo funcionan las', 'Crews', 'Arma la tuya · sube de tier'), 'alt': 'Cómo funcionan las crews',
                 'texto': texto_crews_fijo(), 'color': _hex(VERDE), 'extra': '',
                 'botones': [_boton('Crear una crew', cid='fo:cr', emoji='🛡️'), _boton('Los tiers', cid='fo:ct:_', emoji='📈'),
                             _boton('Las crews', url=WEB + '/crews', emoji='🌐')]})
@@ -987,26 +1440,29 @@ def publicaciones(svs, cws, ligas, estado=None, red=True):
         tn, tc = CT.TIERS[min(max(c['tier'], 0), len(CT.TIERS) - 1)]
         out.append({'foro': 'crews', 'k': c['id'], 'titulo': ('[%s] %s' % (c['sigla'], c['nombre'])) if c['sigla'] else c['nombre'],
                     'tags': [tn], 'fijar': False, 'html': html_crew(c, red), 'alt': 'La crew %s, tier %s' % (c['nombre'], tn),
-                    'texto': texto_crew(c), 'color': _hex(tc), 'extra': '',
+                    'texto': texto_crew(c), 'color': _hex(colores_crew(c, red)[0]), 'extra': '',
                     'botones': [_boton('Ver la crew', url=c['pagina'], emoji='👥'),
                                 _boton('Cómo unirme', cid='fo:cu:' + c['id'], emoji='➕'),
                                 _boton('Cómo sube de tier', cid='fo:ct:' + c['id'], emoji='📈')]})
     ya = (estado.get('ligas') or {})
+    nombres = _paises_nombre()
     for L in ligas or []:
         if not (es_activa(L) or L.get('id') in ya):
             continue
         d = por_sv.get(L.get('sv'))
         if d is None and L.get('id') not in ya:
             continue                                     # una liga de un servidor que ya no es socio no se abre
-        terminada = bool((L.get('fin') or {}).get('c') or L.get('cerrada'))
-        bot = [_boton('Ver la tabla', cid='fo:lt:' + L['id'], emoji='📋'),
-               _boton('La liga', url=WEB + '/ligas/' + L['id'], emoji='🏟️'),
+        est = estado_liga(L)
+        sig = (d or {}).get('sigla') or L.get('sv')
+        fmt, (cc, pais) = formato_liga(L), pais_liga(L, nombres)
+        tags = [est, sig] + ([fmt] if fmt else []) + ([pais] if pais else [])
+        # (la tabla entera ya va en el texto: «Ver la tabla» —`fo:lt`, que el Worker sigue sabiendo contestar— sobraba)
+        bot = [_boton('La liga', url=WEB + '/ligas/' + L['id'], emoji='🏟️'),
                _boton('Su servidor', url=d['pagina'], emoji='🌐') if d else None]
-        fl = (L.get('flyer') or {}).get('u') or ''
-        out.append({'foro': 'ligas', 'k': L['id'], 'titulo': '[%s] %s' % ((d or {}).get('sigla') or L.get('sv'), _limpio(L.get('n'))),
-                    'tags': ['Terminada' if terminada else 'En juego'], 'fijar': False, 'html': html_liga(L, d, red),
-                    'alt': 'La tabla de %s' % _limpio(L.get('n')), 'texto': texto_liga(L, d),
-                    'color': _hex((d or {}).get('color') or VERDE), 'extra': fl if fl.startswith('https://') else '',
+        out.append({'foro': 'ligas', 'k': L['id'], 'titulo': '[%s] %s' % (sig, _limpio(L.get('n'))),
+                    'tags': tags, 'capa': {sig: 0, fmt: 1, pais: 2}, 'fijar': False, 'html': html_liga(L, d, red),
+                    'alt': '%s · %s' % (_limpio(L.get('n')), est), 'texto': texto_liga(L, d),
+                    'color': _hex((d or {}).get('color') or VERDE), 'extra': '',
                     'botones': [b for b in bot if b]})
     return out
 
@@ -1032,17 +1488,35 @@ def botones_finales(botones, worker=None):
     return [b for b in botones if worker or b.get('style') == 5][:5]
 
 
-def cuerpo(p, url_img, worker=None):
-    """El mensaje V2 de una publicación: un recuadro con su color, la imagen (y el afiche, si hay), el texto y los botones."""
-    galeria = [{'media': {'url': url_img}, 'description': p['alt'][:1000]}]
+#: el nombre del archivo de la portada: va ADJUNTO al primer mensaje y la galería lo nombra con `attachment://`
+PORTADA = 'portada.png'
+
+
+def cuerpo(p, worker=None):
+    """El mensaje V2 de una publicación: un recuadro con su color, la portada (y el afiche, si hay), el texto y los botones.
+
+    🖼️ LA PORTADA VA COMO ARCHIVO ADJUNTO, NO COMO LINK (28/11/2026, para la vista de galería). La tarjeta de un foro toma
+    su imagen del PRIMER MENSAJE, y con Components V2 lo que cuenta es un adjunto nombrado en la galería con
+    `attachment://` (discord/discord-api-docs#7531: con V2 no salía de miniatura; Discord lo arregló el 23/05/2025 para
+    los adjuntos). Una URL de afuera adentro de la galería se ve en el mensaje pero no garantiza la miniatura. El afiche
+    de una liga sí va como link: es la segunda imagen y no tiene que ser la portada. `attachments` con `id: 0` es el
+    archivo `files[0]` del pedido (`partes()`)."""
+    galeria = [{'media': {'url': 'attachment://' + PORTADA}, 'description': p['alt'][:1000]}]
     if p.get('extra'):
         galeria.append({'media': {'url': p['extra']}, 'description': 'El afiche'})
-    dentro = [{'type': 12, 'items': galeria}, {'type': 10, 'content': p['texto'][:3800]}]
+    dentro = [{'type': 12, 'items': galeria}, {'type': 10, 'content': trozos(p['texto'])[0]}]
     bs = botones_finales(p['botones'], worker)
     if bs:
         dentro += [{'type': 14, 'divider': True, 'spacing': 1}, {'type': 1, 'components': bs}]
     return {'flags': 32768, 'components': [{'type': 17, 'accent_color': p['color'], 'components': dentro}],
+            'attachments': [{'id': 0, 'filename': PORTADA, 'description': p['alt'][:1000]}],
             'allowed_mentions': {'parse': []}}
+
+
+def partes(payload, png):
+    """El pedido multipart: `payload_json` + `files[0]` (la portada). Lo mismo para crear el hilo y para editar: al
+    editar, `attachments` con sólo el `id: 0` REEMPLAZA el adjunto de antes, así nunca quedan dos portadas."""
+    return {'data': {'payload_json': json.dumps(payload, ensure_ascii=False)}, 'files': {'files[0]': (PORTADA, png, 'image/png')}}
 
 
 def img_h(p):
@@ -1187,17 +1661,6 @@ def _guardar_estado(e):
         f.write('\n')
 
 
-def armar(red=True):
-    """Todo lo que hace falta para un plan: `(posts, info, svs, cws, ligas)`."""
-    pg = paginas_socios() if red else {}
-    dc = discord_info() if red else {}
-    lg = ligas_web()
-    svs = socios(pg, lg or [], dc=dc)
-    cws = crews()
-    estado = _leer_estado()
-    return publicaciones(svs, cws, lg or [], estado), info(svs, cws, lg or []), svs, cws, lg
-
-
 def _imprimir_plan(pl, est=None):
     n = {'crear': 0, 'editar': 0, 'igual': 0}
     for acc, p in pl:
@@ -1211,7 +1674,7 @@ def _imprimir_plan(pl, est=None):
 def ver():
     """El plan contra Discord, sólo leyendo."""
     h = _cab()
-    posts, inf, svs, _c, _l = armar(True)
+    posts, inf, svs, _c, _l, _x = armar(True)
     estado = _leer_estado()
     pl = plan(posts, estado)
     print('🗂️ los foros de DRA — el plan (no se toca nada)\n')
@@ -1227,10 +1690,12 @@ def ver():
             print('\n  ⚠️ no encontré el foro «%s»' % FOROS[k])
             continue
         tienen = {PD._n(t.get('name')) for t in F['tags']}
-        faltan = sorted({t for acc, p in pl if p['foro'] == k for t in p['tags'] if PD._n(t) not in tienen})
-        fij = [t.get('name') for t in F['hilos'] if int(t.get('flags') or 0) & 2]
-        print('\n  %s (%s): %d publicaciones hoy · fijada: %s%s' % (F['canal'].get('name'), F['canal']['id'], len(F['hilos']),
-                                                                  ', '.join(fij) or 'ninguna',
+        faltan = [t for t in etiquetas_de(posts, k, [x.get('name') for x in F['tags']]) if PD._n(t) not in tienen]
+        fij =[t.get('name') for t in F['hilos'] if int(t.get('flags') or 0) & 2]
+        lay = {1: 'lista', 2: 'galería'}.get(F['canal'].get('default_forum_layout'), 'sin elegir')
+        print('\n  %s (%s): %d publicaciones hoy · vista: %s · fijada: %s%s' % (
+            F['canal'].get('name'), F['canal']['id'], len(F['hilos']),
+            lay + ('' if lay == 'galería' else ' (→ galería con --aplicar --layout)'), ', '.join(fij) or 'ninguna',
                                                                   (' · etiquetas que faltan: %s (con --etiquetas)' % ', '.join(faltan)) if faltan else ''))
     vs = viejos(D.get('sv'), me, svs)
     if vs:
@@ -1244,9 +1709,108 @@ def ver():
     return 0
 
 
+#: 🖼️ los foros que van en GALERÍA (`default_forum_layout: 2`, tarjetas grandes con la portada): estos tres y el de los
+#: eventos grabados (bot/grabados_foro.py). Los del staff (registros, reportes…) siguen en LISTA: los maneja
+#: herramientas/dra_staff_foros.py. Se cambia sólo con `--layout`: es un ajuste del canal
+GALERIA = dict(FOROS, grabados='eventosgrabados')
+
+
+def poner_galeria(h):
+    """`--layout`: pone en galería los foros de `GALERIA` que no lo están. Devuelve cuántos cambió."""
+    rc = _pedir('GET', '%s/guilds/%s/channels' % (API, GUILD), headers=h)
+    canales = rc.json() if rc.status_code == 200 else []
+    n = 0
+    for k, sfx in GALERIA.items():
+        c = PD.canal_de(canales, sfx) if canales else None
+        if not c or c.get('type') != 15:
+            print('  layout: no encontré el foro «%s»' % sfx)
+            continue
+        if c.get('default_forum_layout') == 2:
+            print('  layout: %s ya está en galería' % c.get('name'))
+            continue
+        r = _pedir('PATCH', '%s/channels/%s' % (API, c['id']), headers=dict(h, **{'Content-Type': 'application/json'}),
+                   json={'default_forum_layout': 2})
+        print('  layout: %s → galería %s' % (c.get('name'), '✓' if r.status_code == 200 else '✗ %s %s' % (r.status_code, r.text[:120])))
+        n += r.status_code == 200
+    return n
+
+
+def _bajar(url):
+    """Los bytes de una portada ya dibujada (de R2), o `None`."""
+    try:
+        import requests
+        r = requests.get(url, timeout=30)
+        return r.content if r.status_code == 200 and len(r.content) > 1024 else None
+    except Exception:                                    # noqa: BLE001
+        return None
+
+
+def hilos_grabados(h=None):
+    """`{sv: hilo}` de las publicaciones de `『🔴』eventos-grabados` («[SIGLA] Nombre — eventos grabados», las de
+    bot/grabados_foro.py), leyendo el foro. `{}` sin token o sin red."""
+    h = h or _cab()
+    if not h:
+        return {}
+    try:
+        rc = _pedir('GET', '%s/guilds/%s/channels' % (API, GUILD), headers=h)
+        c = PD.canal_de(rc.json() if rc.status_code == 200 else [], GALERIA['grabados'])
+        if not c:
+            return {}
+        act = _pedir('GET', '%s/guilds/%s/threads/active' % (API, GUILD), headers=h)
+        hs = [t for t in ((act.json() or {}).get('threads') or [] if act.status_code == 200 else []) if t.get('parent_id') == c['id']]
+        ra = _pedir('GET', '%s/channels/%s/threads/archived/public?limit=100' % (API, c['id']), headers=h)
+        hs += (ra.json() or {}).get('threads') or [] if ra.status_code == 200 else []
+    except Exception:                                    # noqa: BLE001
+        return {}
+    svs = (_j('datos', 'servidores.json') or {}).get('servidores') or {}
+    por_sigla = {PD._n(x.get('sigla') or k): k for k, x in svs.items()}
+    out = {}
+    for t in hs:
+        m = re.match(r'\s*\[([^\]]+)\]', t.get('name') or '')
+        sv = por_sigla.get(PD._n(m.group(1))) if m else None
+        if sv:
+            out.setdefault(sv, t['id'])
+    return out
+
+
+def armar(red=True):
+    """Todo lo que hace falta para un plan: `(posts, info, svs, cws, ligas, ctx)`."""
+    pg = paginas_socios() if red else {}
+    dc = discord_info() if red else {}
+    lg = ligas_web()
+    svs = socios(pg, lg or [], dc=dc)
+    cws = crews()
+    ctx = {'prox': proximos(), 'grab': hilos_grabados() if red else {}}
+    estado = _leer_estado()
+    return publicaciones(svs, cws, lg or [], estado, red, ctx), info(svs, cws, lg or []), svs, cws, lg, ctx
+
+
+def mensaje_mas(p, texto):
+    """Lo que sigue de una publicación larga: otro mensaje del mismo hilo, un recuadro con su color y el texto."""
+    return {'flags': 32768, 'components': [{'type': 17, 'accent_color': p['color'], 'components': [{'type': 10, 'content': texto}]}],
+            'allowed_mentions': {'parse': []}}
+
+
+#: lo que queda en un mensaje de más que ya no hace falta (no se borra: los borra Dlx si quiere)
+VACIO = '-# ·'
+
+
+def _en_hilo(metodo, url, hilo, h, **kw):
+    """Un pedido adentro de un hilo: si está archivado (50083), se abre y se repite."""
+    r = _pedir(metodo, url, headers=h, **kw)
+    if r.status_code == 400 and '50083' in r.text:
+        _pedir('PATCH', '%s/channels/%s' % (API, hilo), headers=dict(h, **{'Content-Type': 'application/json'}), json={'archived': False})
+        r = _pedir(metodo, url, headers=h, **kw)
+    return r
+
+
 def aplicar():
     est = _leer_estado()
     prender = '--prender' in sys.argv
+    if '--layout' in sys.argv:
+        hl = _cab()
+        if hl:
+            poner_galeria(hl)
     if not (ENCENDIDO or est.get('prendido') or prender):
         print('  🗂️ los foros de DRA están apagados hasta que Dlx apruebe la vista previa (--aplicar --prender la primera vez)')
         return 0
@@ -1268,9 +1832,7 @@ def aplicar():
         CT.usar_reglas(_M.ajustes_dueno())
     except Exception:                                    # noqa: BLE001
         pass
-    posts, inf, svs, _c, lg = armar(True)
-    if lg is None:
-        posts = [p for p in posts if p['foro'] != 'ligas']
+    posts, inf, svs, cws, lg, ctx = armar(True)
     D = leer_discord(h)
     est['prendido'] = True
     # 1 · lo que leen los botones, primero: una publicación nueva no puede tener un botón que todavía no sabe contestar
@@ -1279,84 +1841,106 @@ def aplicar():
         if subir_r2(INFO_R2, json.dumps(inf, ensure_ascii=False).encode('utf-8'), 'application/json; charset=utf-8'):
             est['info_h'] = hi
             print('  ✓ info de los botones en R2')
-    # 2 · las etiquetas que faltan (sólo con --etiquetas)
+    # 2 · las etiquetas que faltan (sólo con --etiquetas): las de `etiquetas_de()`, hasta 20 por foro
     if '--etiquetas' in sys.argv:
-        for k, nuevas in ETIQUETAS_NUEVAS.items():
+        for k in FOROS:
             F = D.get(k)
             if not F:
                 continue
             tienen = {PD._n(t.get('name')) for t in F['tags']}
-            suma = [{'name': n} for n in nuevas if PD._n(n) not in tienen]
-            if suma and len(F['tags']) + len(suma) <= 20:
+            suma = [{'name': n[:20]} for n in etiquetas_de(posts, k, [t.get('name') for t in F['tags']]) if PD._n(n) not in tienen]
+            if suma:
                 r = _pedir('PATCH', '%s/channels/%s' % (API, F['canal']['id']), headers=hj,
                            json={'available_tags': [{'id': t['id'], 'name': t['name']} for t in F['tags']] + suma})
                 if r.status_code == 200:
                     F['tags'] = r.json().get('available_tags') or F['tags']
                     print('  ✓ %s: etiquetas %s' % (k, ', '.join(x['name'] for x in suma)))
+                else:
+                    print('  ✗ %s: etiquetas %s %s' % (k, r.status_code, r.text[:120]))
     import tempfile
     carpeta = tempfile.mkdtemp()
     hechos = 0
-    for acc, p in plan(posts, est):
-        if acc == 'igual':
+    # 3 · las ligas primero: las publicaciones de los socios las nombran con su hilo (`<#…>`), así que se rearman después
+    for foro in ('ligas', 'crews', 'sv'):
+        if foro == 'crews':
+            posts = publicaciones(svs, cws, lg or [], est, True, ctx)
+        if lg is None and foro == 'ligas':
             continue
-        F = D.get(p['foro'])
-        if not F:
-            print('  %-6s %-20s sin foro: no se toca' % (p['foro'], p['k']))
-            continue
-        e = est[p['foro']].get(p['k']) or {}
-        url = e.get('img') if e.get('img_h') == img_h(p) else None
-        if not url:
-            png = dibujar({p['k']: p['html']}, carpeta)[p['k']]
-            url = subir_r2(url_img(p).split('.r2.dev/')[1], open(png, 'rb').read(), 'image/png')
-            if not url:
-                print('  %-6s %-20s ✗ la imagen no subió a R2: queda como estaba' % (p['foro'], p['k']))
+        F = D.get(foro)
+        for acc, p in plan([x for x in posts if x['foro'] == foro], est):
+            if acc == 'igual':
                 continue
-        msg = cuerpo(p, url)
-        tags = tag_ids(p['tags'], F['tags'])
-        ok, hilo, mid = False, e.get('hilo'), e.get('msg')
-        if hilo:
-            r = _pedir('PATCH', '%s/channels/%s/messages/%s' % (API, hilo, mid), headers=hj, json=msg)
-            if r.status_code == 400 and '50083' in r.text:          # hilo archivado: se abre y se vuelve a intentar
-                _pedir('PATCH', '%s/channels/%s' % (API, hilo), headers=hj, json={'archived': False})
-                r = _pedir('PATCH', '%s/channels/%s/messages/%s' % (API, hilo, mid), headers=hj, json=msg)
-            if r.status_code == 404:
-                print('  %-6s %-20s el hilo ya no está: se vuelve a crear' % (p['foro'], p['k']))
-                hilo = None
-            elif r.status_code == 200:
-                ok = True
-                if e.get('titulo') != p['titulo'] or e.get('tags') != tags:
-                    _pedir('PATCH', '%s/channels/%s' % (API, hilo), headers=hj,
-                           json={'name': p['titulo'][:100], 'applied_tags': tags, 'archived': False})
-            else:
-                print('  %-6s %-20s ✗ %s %s' % (p['foro'], p['k'], r.status_code, r.text[:160]))
+            if not F:
+                print('  %-6s %-20s sin foro: no se toca' % (p['foro'], p['k']))
                 continue
-        if not hilo:
-            r = _pedir('POST', '%s/channels/%s/threads' % (API, F['canal']['id']), headers=hj,
-                       json={'name': p['titulo'][:100], 'applied_tags': tags, 'auto_archive_duration': 10080, 'message': msg})
-            if r.status_code not in (200, 201):
-                print('  %-6s %-20s ✗ %s %s' % (p['foro'], p['k'], r.status_code, r.text[:160]))
-                continue
-            j = r.json()
-            hilo, mid, ok = j.get('id'), (j.get('message') or {}).get('id') or j.get('id'), True
-            if p['fijar']:
-                otros = [t for t in F['hilos'] if int(t.get('flags') or 0) & 2 and t.get('id') != hilo]
-                if otros and '--desfijar-viejo' not in sys.argv:
-                    print('  %-6s %-20s ⚠️ sin fijar: ya está fijada «%s» (--desfijar-viejo)' % (p['foro'], p['k'], otros[0].get('name')))
-                else:
-                    for t in otros:
-                        _pedir('PATCH', '%s/channels/%s' % (API, t['id']), headers=hj, json={'flags': int(t.get('flags') or 0) & ~2})
-                    _pedir('PATCH', '%s/channels/%s' % (API, hilo), headers=hj, json={'flags': 2})
-        if ok:
-            est[p['foro']][p['k']] = {'hilo': hilo, 'msg': mid, 'firma': firma(p), 'img': url, 'img_h': img_h(p),
-                                      'titulo': p['titulo'], 'tags': tags, 't': _ahora().strftime('%Y-%m-%dT%H:%M:%SZ')}
-            hechos += 1
-            print('  %-6s %-20s ✓ %s' % (p['foro'], p['k'], 'editada' if acc == 'editar' and e.get('hilo') == hilo else 'publicada'))
-            _guardar_estado(est)                         # de a una: un corte a mitad no deja publicaciones sin dueño
-        time.sleep(1.2)
+            hechos += _publicar(p, acc, est, F, h, hj, carpeta)
+            time.sleep(1.2)
     est['t'] = _ahora().strftime('%Y-%m-%dT%H:%M:%SZ')
     _guardar_estado(est)
     print('  🗂️ foros de DRA: %d publicaciones tocadas' % hechos)
     return 0
+
+
+def _publicar(p, acc, est, F, h, hj, carpeta):
+    """Crea o edita UNA publicación (y sus mensajes de más). 1 si quedó, 0 si no."""
+    e = est[p['foro']].get(p['k']) or {}
+    # 🖼️ la portada va ADJUNTA en cada edición (`partes()`): si no cambió, se baja la que quedó en R2 (la copia, para no
+    # abrir el navegador en un ciclo quieto); si cambió o no está, se dibuja y se guarda la copia nueva
+    url = e.get('img') if e.get('img_h') == img_h(p) else None
+    png = _bajar(url) if url else None
+    if png is None:
+        png = open(dibujar({p['k']: p['html']}, carpeta)[p['k']], 'rb').read()
+        url = subir_r2(url_img(p).split('.r2.dev/')[1], png, 'image/png') or ''
+    msg = cuerpo(p)
+    tags = tag_ids(p['tags'], F['tags'])
+    hilo, mid = e.get('hilo'), e.get('msg')
+    if hilo:
+        r = _en_hilo('PATCH', '%s/channels/%s/messages/%s' % (API, hilo, mid), hilo, h, **partes(msg, png))
+        if r.status_code == 404:
+            print('  %-6s %-20s el hilo ya no está: se vuelve a crear' % (p['foro'], p['k']))
+            hilo, e = None, {}
+        elif r.status_code != 200:
+            print('  %-6s %-20s ✗ %s %s' % (p['foro'], p['k'], r.status_code, r.text[:160]))
+            return 0
+        elif e.get('titulo') != p['titulo'] or e.get('tags') != tags:
+            _pedir('PATCH', '%s/channels/%s' % (API, hilo), headers=hj, json={'name': p['titulo'][:100], 'applied_tags': tags})
+    nuevo = not hilo
+    if nuevo:
+        r = _pedir('POST', '%s/channels/%s/threads' % (API, F['canal']['id']), headers=h,
+                   **partes({'name': p['titulo'][:100], 'applied_tags': tags, 'auto_archive_duration': 10080, 'message': msg}, png))
+        if r.status_code not in (200, 201):
+            print('  %-6s %-20s ✗ %s %s' % (p['foro'], p['k'], r.status_code, r.text[:160]))
+            return 0
+        j = r.json()
+        hilo, mid = j.get('id'), (j.get('message') or {}).get('id') or j.get('id')
+        if p['fijar']:
+            otros = [t for t in F['hilos'] if int(t.get('flags') or 0) & 2 and t.get('id') != hilo]
+            if otros and '--desfijar-viejo' not in sys.argv:
+                print('  %-6s %-20s ⚠️ sin fijar: ya está fijada «%s» (--desfijar-viejo)' % (p['foro'], p['k'], otros[0].get('name')))
+            else:
+                for t in otros:
+                    _pedir('PATCH', '%s/channels/%s' % (API, t['id']), headers=hj, json={'flags': int(t.get('flags') or 0) & ~2})
+                _pedir('PATCH', '%s/channels/%s' % (API, hilo), headers=hj, json={'flags': 2})
+    # 📄 lo que no entra en el primer mensaje sigue en otros del mismo hilo, que también se EDITAN
+    mas = list(e.get('mas') or []) if not nuevo else []
+    resto = trozos(p['texto'])[1:]
+    for i, t in enumerate(resto):
+        if i < len(mas):
+            r = _en_hilo('PATCH', '%s/channels/%s/messages/%s' % (API, hilo, mas[i]), hilo, hj, json=mensaje_mas(p, t))
+        else:
+            r = _en_hilo('POST', '%s/channels/%s/messages' % (API, hilo), hilo, hj, json=mensaje_mas(p, t))
+            if r.status_code in (200, 201):
+                mas.append(r.json().get('id'))
+        if r.status_code not in (200, 201):
+            print('  %-6s %-20s ⚠️ el mensaje %d: %s' % (p['foro'], p['k'], i + 2, r.status_code))
+        time.sleep(0.6)
+    for x in mas[len(resto):]:
+        _en_hilo('PATCH', '%s/channels/%s/messages/%s' % (API, hilo, x), hilo, hj, json=mensaje_mas(p, VACIO))
+    est[p['foro']][p['k']] = {'hilo': hilo, 'msg': mid, 'mas': mas, 'firma': firma(p), 'img': url, 'img_h': img_h(p),
+                              'titulo': p['titulo'], 'tags': tags, 't': _ahora().strftime('%Y-%m-%dT%H:%M:%SZ')}
+    print('  %-6s %-20s ✓ %s' % (p['foro'], p['k'], 'publicada' if nuevo else 'editada'))
+    _guardar_estado(est)                                 # de a una: un corte a mitad no deja publicaciones sin dueño
+    return 1
 
 
 # ── 👀 la vista previa ───────────────────────────────────────────────────────────────────────────────────────────────
@@ -1368,6 +1952,7 @@ def _md_html(t):
         x = re.sub(r'\[([^\]]+)\]\((https?://[^)]+)\)', r'<a href="\2">\1</a>', x)
         x = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', x)
         x = re.sub(r'`([^`]+)`', r'<code>\1</code>', x)
+        x = re.sub(r'&lt;#(\d+)&gt;', r'<a href="#">#hilo-\1</a>', x)
         x = re.sub(r'&lt;t:(\d+):[A-Za-z]&gt;', lambda m: dt.datetime.fromtimestamp(int(m.group(1)), PD._et().tzinfo)
                    .strftime('%d/%m %I:%M %p ET'), x)
         if x.startswith('## '):
@@ -1423,11 +2008,49 @@ def _efimeras(p, inf):
     return ''.join(out)
 
 
+def hoja_recortes(pngs, ruta):
+    """📐 Cómo se ve cada portada recortada del centro: entera (3:2, la tarjeta de la galería en la compu, a 354×236, con
+    la zona segura marcada), cuadrada (1:1, el teléfono y la lista) y 16:9."""
+    from PIL import Image, ImageDraw
+    W, H = 354, 236
+    filas = []
+    for k, r in pngs.items():
+        im = Image.open(r).convert('RGB')
+        w, h = im.size
+        ent = im.resize((W, H))
+        x0, y0, x1, y1 = SEGURA
+        ImageDraw.Draw(ent).rectangle([x0 * W / w, y0 * H / h, x1 * W / w, y1 * H / h], outline=(41, 178, 152))
+        cua = im.crop(((w - h) // 2, 0, (w + h) // 2, h)).resize((H, H))
+        h9 = w * 9 // 16
+        anc = im.crop((0, (h - h9) // 2, w, (h + h9) // 2)).resize((W, W * 9 // 16))
+        filas.append((k, ent, cua, anc))
+    pad, cols = 10, 2
+    ancho_fila, alto_fila = W + H + W + pad * 4, H + 26
+    hoja = Image.new('RGB', (cols * ancho_fila, ((len(filas) + cols - 1) // cols) * alto_fila + 30), (49, 51, 56))
+    d = ImageDraw.Draw(hoja)
+    d.text((pad, 8), 'cada fila: entera 3:2 (galeria en la compu, con la zona segura) | 1:1 (telefono y lista) | 16:9', fill=(220, 220, 220))
+    for i, (k, ent, cua, anc) in enumerate(filas):
+        x, y = (i % cols) * ancho_fila + pad, (i // cols) * alto_fila + 30
+        d.text((x, y), k, fill=(200, 200, 200))
+        hoja.paste(ent, (x, y + 14))
+        hoja.paste(cua, (x + W + pad, y + 14))
+        hoja.paste(anc, (x + W + H + 2 * pad, y + 14))
+    hoja.save(ruta)
+    return ruta
+
+
+def fuera_de_zona(cajas):
+    """`[(clave, caja)]` de las portadas cuyo contenido importante se sale de la zona segura (2 px de tolerancia)."""
+    x0, y0, x1, y1 = SEGURA
+    return [(k, [round(v) for v in c]) for k, c in cajas.items()
+            if c and (c[0] < x0 - 2 or c[1] < y0 - 2 or c[2] > x1 + 2 or c[3] > y1 + 2)]
+
+
 def vista(carpeta):
     os.makedirs(carpeta, exist_ok=True)
-    posts, inf, svs, cws, lg = armar(True)
+    posts, inf, svs, cws, lg, _ctx = armar(True)
     estado = _leer_estado()
-    pngs = dibujar({'%s__%s' % (p['foro'], p['k']): p['html'] for p in posts}, carpeta)
+    pngs =dibujar({'%s__%s' % (p['foro'], p['k']): p['html'] for p in posts}, carpeta)
     secciones = {'sv': '〢🌎〉servidores-rap', 'crews': '🛡️˚┊crews', 'ligas': '〢🏟️〉ligas'}
     partes = []
     for k, nom in secciones.items():
@@ -1441,7 +2064,8 @@ def vista(carpeta):
                          '<div class="gal"><img src="%s">%s</div>%s<div class="bs">%s</div></div>%s%s</div>' % (
                              _e(p['titulo']), ' 📌' if p['fijar'] else '', ''.join('<span>%s</span>' % _e(t) for t in p['tags']),
                              p['color'], img, ('<img class="af" src="%s">' % _e(p['extra'])) if p['extra'] else '',
-                             _md_html(p['texto']), bs, _efimeras(p, inf),
+                             '<hr class="corte"><p class="nota">↓ sigue en otro mensaje del hilo ↓</p>'.join(
+                                 _md_html(t) for t in trozos(p['texto'])), bs, _efimeras(p, inf),
                              ('<p class="nota">⚠️ %s</p>' % _e('; '.join(mal))) if mal else ''))
         partes.append('<h2 class="foro">%s · %d publicaciones</h2>%s' % (nom, len(cards), ''.join(cards)))
     doc = ('<!doctype html><html><head><meta charset="utf-8"><title>Foros de DRA</title><style>%s</style></head><body>'
@@ -1455,8 +2079,11 @@ def vista(carpeta):
         json.dump(inf, f, ensure_ascii=False, indent=1)
     with io.open(os.path.join(carpeta, 'payloads.json'), 'w', encoding='utf-8') as f:
         json.dump([{'foro': p['foro'], 'k': p['k'], 'titulo': p['titulo'], 'tags': p['tags'], 'fijar': p['fijar'],
-                    'mensaje': cuerpo(p, url_img(p), worker=True)} for p in posts], f, ensure_ascii=False, indent=1)
-    print('🗂️ vista previa: %s (%d imágenes)\n' % (ruta, len(pngs)))
+                    'mensaje': cuerpo(p, worker=True)} for p in posts], f, ensure_ascii=False, indent=1)
+    rec = hoja_recortes(pngs, os.path.join(carpeta, 'recortes.png'))
+    fz = fuera_de_zona({k: CAJAS.get(k) for k in pngs})
+    print('🗂️ vista previa: %s (%d imágenes)\n   los recortes: %s' % (ruta, len(pngs), rec))
+    print('   zona segura: %s\n' % ('todo adentro ✓' if not fz else '⚠️ se salen: %s' % fz))
     _imprimir_plan(plan(posts, estado))
     return 0
 
@@ -1544,10 +2171,57 @@ def _self_check():
     ok(all(a == 'crear' for a, _x in plan(posts, {})), 'sin hilo guardado: se crea')
     ok(not any(b.get('custom_id') for b in botones_finales(posts[1]['botones'], worker=False)),
        'sin el Worker desplegado, sólo botones de link')
-    ok('fo:ev:' + svs[0]['sv'] in json.dumps(cuerpo(posts[1], 'https://x/y.png', worker=True)), 'con el Worker, «Sus próximos eventos»')
-    m = cuerpo(posts[1], 'https://x/y.png', worker=True)
+    ok('fo:ev:' + svs[0]['sv'] in json.dumps(cuerpo(posts[1], worker=True)), 'con el Worker, «Sus próximos eventos»')
+    m = cuerpo(posts[1], worker=True)
     ok(m['flags'] == 32768 and m['components'][0]['type'] == 17 and m['allowed_mentions'] == {'parse': []},
        'el mensaje: V2, un recuadro, sin menciones')
+    gal = m['components'][0]['components'][0]
+    ok(gal['type'] == 12 and gal['items'][0]['media']['url'] == 'attachment://' + PORTADA
+       and m['attachments'] == [{'id': 0, 'filename': PORTADA, 'description': posts[1]['alt'][:1000]}],
+       'la portada es un ADJUNTO del primer mensaje, nombrado con attachment:// (de ahí sale la tarjeta de la galería)')
+    pt = partes({'name': 'x', 'message': m}, b'png')
+    ok(list(pt['files']) == ['files[0]'] and pt['files']['files[0]'][0] == PORTADA and
+       json.loads(pt['data']['payload_json'])['message']['attachments'][0]['id'] == 0, 'el pedido multipart: payload_json + files[0]')
+    ok(not any('https://' in it['media']['url'] for p2 in posts for it in cuerpo(p2)['components'][0]['components'][0]['items'][:1]),
+       'ninguna portada es una URL de afuera')
+    ok(all(('width:%dpx;height:%dpx' % (ANCHO, ALTO)) in p2['html'] for p2 in posts) and ANCHO * 2 == ALTO * 3,
+       'todas las portadas en 3:2 (%d×%d), como la tarjeta de la galería' % (ANCHO, ALTO))
+    x0, y0, x1, y1 = SEGURA
+    ok(x0 >= (ANCHO - ALTO) // 2 and x1 <= (ANCHO + ALTO) // 2 and y0 >= (ALTO - ANCHO * 9 // 16) // 2 and y1 <= (ALTO + ANCHO * 9 // 16) // 2,
+       'la zona segura sobrevive a un recorte 1:1 y a uno 16:9')
+    ok(set(GALERIA) == {'sv', 'crews', 'ligas', 'grabados'} and not ({'registros', 'reportes', 'recursos'} & set(GALERIA.values())),
+       'galería: los tres foros y eventos-grabados; los del staff no se tocan')
+    # 🏷️ las etiquetas: de los datos, ≤5 por publicación y ≤20 por foro
+    for f in FOROS:
+        et = etiquetas_de(posts, f, ['Hermandad', 'Tier 1', 'Tier 2', 'Tier 3', 'Aliado', 'Pagado', 'Información'] if f == 'sv' else [])
+        ok(len(et) <= TOPE_ETIQUETAS and all(PD._n(t) in {PD._n(x) for x in et} for p2 in posts if p2['foro'] == f for t in p2['tags']),
+           '%s: %d etiquetas en el foro y cada publicación usa las suyas' % (f, len(et)))
+    ok(all(len(p2['tags']) <= 5 for p2 in posts), 'ninguna publicación lleva más de 5 etiquetas')
+    lp = [p2 for p2 in posts if p2['foro'] == 'ligas' and p2['k'] == 'liga-a'][0]
+    ok(lp['tags'][0] == 'En juego' and svs[0]['sigla'] in lp['tags'], 'una liga: su estado y la sigla de su servidor')
+    many = [{'id': 'x%d' % i, 'n': 'Liga %d' % i, 'sv': 'SV%d' % i, 'bat': 1, 'tabla': [['A', 1, 1, 3]],
+             'ult_t': _ahora().strftime('%Y-%m-%dT%H:%M:%SZ')} for i in range(30)]
+    falsos = [dict(svs[0], sv='SV%d' % i, sigla='S%02d' % i) for i in range(30)]
+    ok(len(etiquetas_de([x for x in publicaciones(falsos, [], many, red=False) if x['foro'] == 'ligas'], 'ligas')) == TOPE_ETIQUETAS,
+       'con 30 servidores, el foro igual se queda en 20')
+    ok(estado_liga({'bat': 0, 'tabla': [], 'prox': {'d': '2099-01-01'}}) == 'Por arrancar'
+       and es_activa({'bat': 0, 'tabla': [], 'prox': {'d': '2099-01-01'}}) and not es_activa({'bat': 0, 'tabla': [], 'prox': {'d': '2001-01-01'}}),
+       'por arrancar: con su próxima fecha por venir')
+    ok(formato_liga({'n': 'Copa', 'fechas': [{'b': [['Ana & Beto', 'Caro y Dani', '', '']]}]}) == '2v2'
+       and formato_liga({'n': 'Copa', 'fechas': [{'b': [['Ana', 'Beto', '', '']]}]}) == '1v1'
+       and formato_liga({'n': 'Liga de Escritas'}) == 'Escritas', 'el formato sale de la liga y sus batallas')
+    ok(pais_liga({'id': 'snake-generations', 'n': 'Snake League Generations'}) == ('', ''),
+       'el país sólo si la liga lo dice (la Snake League no es argentina por su hora)')
+    # 📄 lo largo sigue en otro mensaje
+    tz = trozos('\n\n'.join(['x' * 1000] * 9))
+    ok(len(tz) >= 3 and all(len(t) <= TROZO for t in tz) and '\n\n'.join(tz).count('x') == 9000, 'un texto largo se parte sin perder nada')
+    ok(all(len(t) <= TROZO for p2 in posts for t in trozos(p2['texto'])), 'cada mensaje entra en el tope de V2')
+    # 🎨 cada crew con sus colores
+    cols = {colores_crew(c, False) for c in cws}
+    ok(len(cols) == len(cws), 'cada crew con sus colores (%d crews, %d juegos de color)' % (len(cws), len(cols)))
+    ok(all(g['rol'] in ROL for c in cws for g in c['gente']) and all(c['gente'][0]['rol'] == 'lider' for c in cws if c['lider']),
+       'la gente de cada crew, por jerarquía y el Líder primero')
+    ok(colores_de_imagen(b'no es una imagen') is None, 'un logo que no se lee no rompe nada')
     # el Worker sabe contestar lo mismo que se publica
     try:
         js = io.open(os.path.join(SCR, 'foros.js'), encoding='utf-8').read()

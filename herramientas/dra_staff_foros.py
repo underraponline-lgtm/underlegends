@@ -394,7 +394,7 @@ def _html_icono(path):
     return ('<html><body style="margin:0;background:transparent">'
             '<div id="i" style="width:320px;height:320px;border-radius:34px;background:%s;display:flex;'
             'align-items:center;justify-content:center">'
-            '<svg width="230" height="230" viewBox="0 0 24 24" style="overflow:visible;filter:drop-shadow(0 0 3px %s) '
+            '<svg width="272" height="272" viewBox="0 0 24 24" style="overflow:visible;filter:drop-shadow(0 0 3px %s) '
             'drop-shadow(0 0 9px %s)"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">'
             '<stop offset="0" stop-color="%s"/><stop offset=".28" stop-color="%s"/><stop offset=".52" stop-color="%s"/>'
             '<stop offset=".76" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient></defs>'
@@ -489,7 +489,7 @@ def indice(nombre, ids):
         if p.get('texto'):
             corto = re.sub(r'\*\*', '', p['texto']).split('. ')[0].rstrip('.')
             linea += ' — ' + (corto if len(corto) <= 110 else corto[:108].rsplit(' ', 1)[0] + '…')
-        if nombre in ('registros', 'reportes') and p.get('bot'):
+        if nombre in ('registros', 'reportes') and p.get('bot') and not p['bot'].startswith('—'):
             linea += '  `%s`' % p['bot'].split(' (')[0]
         cuerpo.append(linea)
     return '## %s\n%s' % (re.sub(r'^📌\s*', '', next(p for p in F['posts'] if p.get('fijo'))['titulo']),
@@ -744,7 +744,7 @@ def vista(carpeta, d=None):
                 continue
             h.append('<div class="msg">%s%s</div>' % (_md(texto_de(nombre, p, ids)),
                      ('<br><img src="iconos/%s.png" style="width:160px;border-radius:8px;margin-top:6px">' % p['icono'])
-                     if p.get('icono') and not p.get('adopta') else '<br><small>(ficha que deja el bot: el post ya existe)</small>'))
+                     if p.get('icono') and not p.get('adopta') else '<br><small>(el post ya existe: el bot deja esta ficha sólo si está vacío)</small>'))
         h.append('</div>')
         fn = os.path.join(carpeta, nombre + '.html')
         with io.open(fn, 'w', encoding='utf-8') as f:
@@ -766,9 +766,9 @@ def vista(carpeta, d=None):
                 pg.screenshot(path=fn[:-5] + '.png', full_page=True)
             # la hoja de íconos
             pg.set_content('<body style="margin:0;background:#313338;font:12px sans-serif;color:#ddd">'
-                           '<div id="h" style="display:grid;grid-template-columns:repeat(6,130px);gap:10px;padding:12px">%s'
+                           '<div id="h" style="display:grid;grid-template-columns:repeat(6,118px);gap:8px;padding:12px">%s'
                            '</div></body>' % ''.join(
-                               '<div><img src="file:///%s" style="width:120px"><br>%s%s</div>' % (
+                               '<div><img src="file:///%s" style="width:110px"><br>%s%s</div>' % (
                                    os.path.join(ic, k + '.png').replace('\\', '/'), k,
                                    ' · nuevo' if k in ICONOS_SVG else ' · Cosmic') for k in iconos_usados()))
             pg.locator('#h').screenshot(path=os.path.join(carpeta, 'iconos.png'))

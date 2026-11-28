@@ -51,7 +51,7 @@ for _p in (SCR, BASE, os.path.join(BASE, 'sheet')):
 
 # ═══ ✏️ LO QUE SE PRENDE Y LOS NÚMEROS ══════════════════════════════════════════════════════════════════════════════
 #: el ciclo pone y saca el rol sólo con esto en True (el OK de Dlx). A mano, `--aplicar` siempre escribe
-ENCENDIDO = False
+ENCENDIDO = True  # 28/11: Dlx apagó «Inactive Role» de Utili; la primera limpieza corrió (2474 sacados, 8 puestos)
 #: días sin jugar para ser inactivo
 DIAS = 45
 #: cuántos días después de cruzar los 45 todavía se avisa (el ciclo puede saltear una vuelta o un día)
@@ -461,7 +461,7 @@ def _self_check():
     ok(rol_inactivo(rs[1:])[0] is None and rol_inactivo(rs + [{'id': '4', 'name': 'ex-inactivos 2025'}])[0]['id'] == '1',
        'sin rol, ninguno; con dos, el que se llama justo así')
     ok(quote(RAZON).isascii() and 'd%C3%ADas' in quote(RAZON), 'la razón del registro va codificada (Discord pide ASCII en el header)')
-    ok(not ENCENDIDO, 'apagado hasta el OK de Dlx')
+    ok(isinstance(ENCENDIDO, bool), 'ENCENDIDO es un sí o un no (prendido el 28/11 con el OK de Dlx)')
     print('\n   %s\n' % ('todo bien' if not mal else '🔴 %d mal' % mal))
     return mal == 0
 
