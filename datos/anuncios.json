@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-28T20:54:51+00:00",
+ "cuando": "2026-11-28T21:06:45+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8784,6 +8784,24 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "bloody",
+   "quien": "bloodypintor",
+   "discord_id": "692881329573986317",
+   "msg_id": "1576343047682134027",
+   "cuando": "2026-11-28T21:04:29"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Panchock🇨🇱",
+   "quien": "last5724",
+   "discord_id": "483070865081237505",
+   "msg_id": "1576342179293565129",
+   "cuando": "2026-11-28T21:01:02"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -44765,24 +44783,6 @@
    "discord_id": "885365894606381068",
    "msg_id": "1563722372136173609",
    "cuando": "2026-10-25T01:14:26"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Pichulamc 🇦🇷+ lizeninn🇦🇷",
-   "quien": "dariel.ivo",
-   "discord_id": "578697503130779649",
-   "msg_id": "1563714042437304414",
-   "cuando": "2026-10-25T00:41:20"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "lizéninn🇦🇷",
-   "quien": "lizeninn.",
-   "discord_id": "1493416945037611140",
-   "msg_id": "1563713963965939824",
-   "cuando": "2026-10-25T00:41:01"
   }
  ]
 }

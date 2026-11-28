@@ -12335,8 +12335,30 @@
    "pub": 1795898793626,
    "a": "AGUSTIN🇨🇱",
    "b": "ZAMO🇨🇱",
-   "ganador": "AGUSTIN🇨🇱",
-   "votos": "3–0"
+   "ganador": "ZAMO🇨🇱",
+   "votos": "4–1"
+  },
+  "1576340763300597833": {
+   "id": "1576340763300597833",
+   "sv": "#LaCrew ||🎤ACADEMIA DE RAP 🎤",
+   "g": "765045834647339038",
+   "canal": "1309238412976590908",
+   "pub": 1795899324966,
+   "a": "Colesito",
+   "b": "DOMI",
+   "ganador": "Colesito",
+   "votos": "1–0"
+  },
+  "1576342855667024045": {
+   "id": "1576342855667024045",
+   "sv": "#LaCrew ||🎤ACADEMIA DE RAP 🎤",
+   "g": "765045834647339038",
+   "canal": "1309238412976590908",
+   "pub": 1795899823825,
+   "a": "Panchok",
+   "b": "Bloody",
+   "ganador": "Panchok",
+   "votos": "1–0"
   }
  },
  "llaves": {
