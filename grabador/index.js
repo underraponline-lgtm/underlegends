@@ -59,6 +59,7 @@ import { Menciones } from './mencion.js';
 import { AhoraMismo } from './ahora.js';
 import { Recibidor, GUILD_DRA as GUILD_RECIBIDOR } from './recibidor.js';
 import { Fallas, motivoDe, textoFalla } from './entrada.js';
+import { Bienvenida, cacheMiembros, filtrarPaquetes } from './bienvenida.js';
 
 const lista = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Boolean);
 const num = (s, d) => (Number.isFinite(Number(s)) && String(s).trim() !== '' ? Number(s) : d);
@@ -1137,7 +1138,14 @@ function medir() {
   const pct = ((cpu.user + cpu.system) / 1000 / dt) * 100;
   const g = [...grabando.values()].map((x) => (x.t0 === undefined ? `${x.guild.name}: entrando…`
     : `${x.guild.name}: ${x.pistas.size} pistas, ${largo(x.ms() / 1000)}`));
-  anotar(`📊 ${(process.memoryUsage().rss / 1e6).toFixed(0)} MB · CPU ${pct.toFixed(1)} %`
+  // 🧠 y la memoria por dentro (28/11/2026, por la bienvenida y el intent de miembros): el heap y cuántos miembros y usuarios
+  // guarda discord.js (con tope: bienvenida.js `cacheMiembros()`), y lo que se tiró sin procesar
+  const mem = process.memoryUsage();
+  let mi = 0;
+  for (const x of client.guilds.cache.values()) mi += x.members.cache.size;
+  anotar(`📊 ${(mem.rss / 1e6).toFixed(0)} MB (heap ${(mem.heapUsed / 1e6).toFixed(0)}) · CPU ${pct.toFixed(1)} %`
+    + ` · caché ${mi} miembros, ${client.users.cache.size} usuarios`
+    + (BIENVENIDA ? ` · 👋 ${bienvenidas ? bienvenidas.cuenta.bienvenidas + bienvenidas.cuenta.tandas : 0} bienvenidas, ${tirados.n} paquetes tirados` : '')
     + (g.length ? ' · grabando ' + g.join('; ') : ''));
 }
 
@@ -1206,12 +1214,23 @@ const MENCION = E.MENCION !== '0';
 // 🚪 el recibidor (recibidor.js): ESTE SÍ lee el texto del chat general y de «dudas» de DRA, así que pide Message Content.
 // `RECIBIDOR=0` lo apaga y el bot vuelve a no pedirlo
 const RECIBIDOR = E.RECIBIDOR !== '0';
+// 👋 la bienvenida de DRA (bienvenida.js): APAGADA salvo `BIENVENIDA=1`, que va el mismo minuto en que Dlx apaga la de
+// Sapphire. Sólo con ella se pide Server Members (privilegiado) y se tiran los paquetes de miembros que no hacen falta
+const BIENVENIDA = E.BIENVENIDA === '1';
+let bienvenidas = null;
+const tirados = { n: 0 };
+// 🧠 los miembros, usuarios y presencias en memoria, con tope (antes, los miembros sin tope): ver `cacheMiembros()`.
+// Vale también con la bienvenida apagada; `CACHE_TOPE=0` en Railway vuelve a como era (sin tope)
+const recordado = (gid, id) => { const g = grabando.get(gid); return !!(g && g.quien && g.quien.has(id)); };
 const client = new Client({
   intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates]
     .concat(MENCION || RECIBIDOR ? [GatewayIntentBits.GuildMessages] : [])
-    .concat(RECIBIDOR ? [GatewayIntentBits.MessageContent] : []),
-  makeCache: Options.cacheWithLimits({ ...Options.DefaultMakeCacheSettings, MessageManager: 0 }),
+    .concat(RECIBIDOR ? [GatewayIntentBits.MessageContent] : [])
+    .concat(BIENVENIDA ? [GatewayIntentBits.GuildMembers] : []),
+  makeCache: Options.cacheWithLimits({ ...Options.DefaultMakeCacheSettings, MessageManager: 0,
+    ...(E.CACHE_TOPE !== '0' ? cacheMiembros(() => client.user && client.user.id, recordado) : {}) }),
 });
+if (BIENVENIDA && !filtrarPaquetes(client, tirados)) anotar('⚠️ bienvenida: esta versión de discord.js no deja filtrar los paquetes de miembros');
 client.once(Events.ClientReady, async () => {
   anotar(`✅ conectado como ${client.user.tag} · graba en ${GRABAR_TODOS ? 'todos los servidores con una llave en juego (y '
     + GRABAR_EN.length + ' fijo/s)' : GRABAR_EN.length + ' servidor(es)'} · entrega en ${ENTREGA}`);
@@ -1252,6 +1271,17 @@ client.once(Events.ClientReady, async () => {
     client.on(Events.MessageCreate, (m) => { recibidor.recibir(m); });
     anotar(`🚪 recibidor: prendido en DRA (${c.escucha.size} canal(es) que escucha · aviso ${c.aviso ? 'sí' : 'NO ENCONTRADO'})`
       + ' (RECIBIDOR=0 lo apaga)');
+  }
+  if (BIENVENIDA) {
+    bienvenidas = new Bienvenida({ client, token: E.DISCORD_TOKEN, vigia: VIGIA, clave: claveCiclo(E.DISCORD_TOKEN), anotar });
+    const c = bienvenidas.canales();
+    bienvenidas.revisarBanner().catch(() => {});
+    for (const ev of [Events.ChannelCreate, Events.ChannelUpdate, Events.ChannelDelete]) {
+      client.on(ev, (a, b) => { const x = b || a; if (x && x.guildId === GUILD_RECIBIDOR) bienvenidas.canales(); });
+    }
+    client.on(Events.GuildMemberAdd, (m) => { bienvenidas.entro(m); });
+    anotar(`👋 bienvenida: prendida en DRA (canal ${c.bienvenida ? 'sí' : 'NO ENCONTRADO'} · recibidores ${c.aviso ? 'sí' : 'no'})`
+      + ' (BIENVENIDA=1 la prende)');
   }
   setInterval(medir, 300000);
   medir();
