@@ -173,6 +173,12 @@ jobs:
           # campana —24 h por persona, borrado a las 48 h, «No me avises más», «Ya lo vi» marca visto en la página, nunca
           # un DM— y verificarse en la página usa los roles de bot/verificar_dc.js
           node bot/conectar_dra_prueba.mjs
+          # 🎀 la decoración de DRA (28/11/2026): los emojis de DRA sólo en DRA, el título en cuadraditos o `## __X__`, el
+          # punto, la línea, los topes; grabador/deco.js igual a bot/deco.js y bot/deco.py con el mismo catálogo; las frases
+          # que se cortan en cuadraditos; y el ícono de cada clase del buzón en bot/paginas/discord/buzon/
+          node bot/deco_prueba.mjs
+          python herramientas/emojis_deco.py --auto
+          python herramientas/buzon_iconos.py --auto
           # 🎫 el Pase en #pase-rapero (28/11/2026): «Mi Pase», «Mis Tareas» y «El track» con el Pase de verdad del objeto y la
           # configuración de bot/pase.py —sin verificar, gratis y Premium, nivel 0, a mitad y 50, sin Tareas—, los topes de
           # Discord, cada imagen de premio en su lugar y los mismos botones que pide el cartel (bot/paneles_dra.py)

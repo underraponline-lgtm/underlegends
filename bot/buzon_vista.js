@@ -2,34 +2,57 @@
 // imágenes. ¿Esos mensajes planos tú crees que están bonitos? Usa el estilo que usamos para anunciar eventos. El buzón
 // debería tener botones que funcionen y que den algo».
 //
-// EL MENSAJE DEL HILO, de arriba a abajo (todo en UN recuadro magenta, las filas de botones debajo y afuera, la regla de
-// bot/vista.js):
-//   · la franja «TU BUZÓN · AVISOS» con el estilo de DRA (bot/buzon_img.py: negro, magenta, verde, las palabras con eco);
-//   · «📬 @persona, esto es para ti» y cuántos avisos son;
-//   · un aviso por sección: el título en negrita, una línea y la hora del este; al costado, su imagen —tu carta de
-//     verdad en los de tu tarjeta y tu rango, el Drop en los de drops, y si no, el cuadrito de su clase—;
-//   · «…y N avisos más en la campana» si no entran, y el pie (privado, se borra en 48 h);
-//   · fila 1, LO QUE DA ALGO: «🎁 Reclama tu drop diario» (el único azul), «🛍️ La vitrina de hoy» y «🃏 Mi tarjeta»
-//     (bot/buzon_botones.js); fila 2, los links de los avisos; fila 3, «✔️ Ya lo vi» y «🔕 No me avises más».
+// 🎀 Y CON LA DECORACIÓN DE DRA (el mismo 28/11, Dlx: «sólo hazlo más bonito; mira cómo este mensaje, donde estoy usando
+// emojis, las decoraciones de los mensajes, las líneas»): el título en cuadraditos o `## 📬 __Tu buzón__`, el saludo en
+// una cita con el punto blanco y la corona, cada aviso con su punto rosa, y la línea `▬▬▬ 🐉 ▬▬▬` (bot/deco.js).
 //
-// ⚠️ NADA SE DIBUJA POR MENSAJE: las imágenes son las que ya están en R2 (`bot/buzon_img.js`, lo escribe
-// `bot/buzon_img.py --publicar`) o las de siempre (las cartas, los GIF del Drop). Sin una, esa pieza no va: nunca una
+// 🔘 CADA AVISO CON SU BOTÓN Y SU IMAGEN DE VERDAD (Dlx, 28/11: «asegúrate que los botones estén respectivos a las
+// notificaciones si hay algo para actuar» y «eso de los logos de la derecha que sean dependientes de lo que sea la
+// notificación, no que sea así todo, porque es repetitivo»):
+//   · debajo de cada aviso, SU acción (`accionDe()`): «⭐ Ponle nota» (un menú del 1 al 5 que califica ahí mismo, por la
+//     misma ruta que la página: `calificar()` del objeto), «▶️ Ver video», «📣 Ver el anuncio», «🛠️ Ver la llave», «🏅 Ver
+//     mi colección», «🐉 Abrir mis drops» (`dd:mis`, el de `/drops`), «🎫 Mi Pase» (`pse:pase`, el de #pase-rapero),
+//     «🃏 Mi tarjeta» (`bzn:card`)… Ya no hay una fila de links repetidos abajo de todo.
+//   · al costado, LA IMAGEN DE ESO (`imagenDe()`): tu carta en los de tu tarjeta y tu rango, el GIF del Drop, la portada
+//     del short o la miniatura de YouTube de tu batalla, el afiche del evento o el logo de su servidor (calificar, cupo,
+//     llave), la pieza de la Tienda o la de la colección, la pegatina del premio del Pase, el logo de tu crew, la carta de
+//     quien te retó o de quien entró con tu link, tu fondo aprobado. Dlx insistió: «que sean relacionadas a lo que sea la
+//     notificación, no que sea un fondo con palabras… es muy repetitivo»: los cuadritos con una palabra («TIENDA»,
+//     «NOTA»…) YA NO VAN. Y si no hay nada de eso, el ÍCONO de su clase (Dlx: «si es que algo no tiene un ícono, que sí
+//     aparezca eso»): una corona para el rango, un ticket para el cupo, una estrella para calificar, play para el video,
+//     la llave del cuadro, la llama de la racha, el escudo de la crew… en el estilo de los íconos del staff de DRA
+//     (`herramientas/buzon_iconos.py`, en bot/paginas/discord/buzon/: los sirve Pages).
+//   · debajo y AFUERA del recuadro, lo que da algo (el drop del día, la vitrina; «Mi tarjeta» sólo si ningún aviso ya lo
+//     trae) y «✔️ Ya lo vi» / «🔕 No me avises más».
+// ⚠️ La regla de bot/vista.js es «las filas de botones van afuera del recuadro»; ACÁ NO, a propósito: el botón de cada
+// aviso va debajo de ESE aviso (lo pidió Dlx). Lo mide `V.medir(m, {filasAdentro: true})`.
+//
+// ⚠️ NADA SE DIBUJA POR MENSAJE: las imágenes son las que ya están en R2 o en Pages. Sin una, esa pieza no va: nunca una
 // imagen rota.
-// ⚠️ ENTRA EN DISCORD POR CONSTRUCCIÓN: si con todo pasa de 40 componentes o 4.000 letras, se van sacando avisos del
-// final (quedan «en la campana») hasta que entre. Lo mide `V.medir()`, el mismo de bot/probar_local.mjs.
+// ⚠️ ENTRA EN DISCORD POR CONSTRUCCIÓN: cada aviso cuesta hasta 5 componentes (sección, texto, imagen, fila y su botón); si con
+// todo pasa de 40 componentes o 4.000 letras, se van sacando avisos del final (quedan «en la campana») hasta que entre.
 // ⚠️ Puras: sin estado y sin red. Las usa el objeto (la ronda) y bot/buzon_botones.js.
 import * as V from './vista.js';
 import * as IMG from './buzon_img.js';
+import * as D from './deco.js';
+import { urlImg as urlPase } from './pase_dc.js';
 
 export const R2 = 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev';
+export const HUB = 'https://underlegends.pages.dev';
 //: los GIF del Drop (los de `/drops`: `gifDrop()` de worker.js, `herramientas/gif_drops.py`)
 export const DROP_GIF = R2 + '/drops/gif/v2/';
-export const ITEMS_MAX = 6;
-//: los botones que dan algo (bot/buzon_botones.js)
-export const ID = { drop: 'bzn:drop', vitrina: 'bzn:vit', tarjeta: 'bzn:card', visto: 'bzn:visto', no: 'bzn:no' };
+//: cuántos avisos con su botón entran en un mensaje (5 componentes cada uno, de los 40 de Discord)
+export const ITEMS_MAX = 5;
+//: los botones del buzón (bot/buzon_botones.js): los que dan algo, la nota de un evento y los del hilo
+export const ID = { drop: 'bzn:drop', vitrina: 'bzn:vit', tarjeta: 'bzn:card', visto: 'bzn:visto', no: 'bzn:no', nota: 'bzn:nota' };
+//: los logos de los servidores que sirve Pages (`bot/paginas/logos/<sv>.webp`): la prueba mira que sean los de la carpeta
+export const LOGOS = ['acad', 'ceu', 'ch', 'chz', 'ddf', 'dds', 'dra', 'dw', 'efa', 'fds', 'ffa', 'ffs', 'frz', 'ftn', 'fvs', 'lkr', 'sgr',
+  'sr', 'tfc', 'twr', 'ufluc', 'urbf', 'wof'];
 //: las rarezas (las de los Dragón Drops y la Tienda: `RAREZA_NOMBRE` de worker.js, `web/src/tienda_rz.js`) y su color
 export const RAREZAS = ['Maqueta', 'Mixtape', 'Vinilo', 'Disco de Oro', 'Micrófono de Oro', 'Disco de Diamante'];
 export const RAREZA_COLOR = [0x9AA4B2, 0x29B298, 0x9B5CFF, 0xFF4F93, 0xF5C542, 0xBFF4FF];
+//: las notas del 1 al 5 (el menú de «Ponle nota»)
+export const NOTAS = ['Flojo', 'Más o menos', 'Bien', 'Muy bueno', 'Buenísimo'];
 const SLUG = (t) => String(t || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')
   .replace(/^-|-$/g, '');
 /** La URL del GIF de un Drop (la misma regla que `gifDrop()` de worker.js: lo prueba conectar_dra_prueba.mjs) */
@@ -38,11 +61,13 @@ export function gifDrop(anim, estado, r, titulo) {
 }
 
 export const TXT = {
-  hola: (id) => '### 📬 <@' + id + '>, esto es para ti',
+  titulo: 'Tu buzón',
+  hola: (id, g = V_DRA) => D.punto(D.saludo('¡Hola!') + ' <@' + id + '>, esto es para ti', { g, emoji: D.e('corona', g) }),
   cuantos: (n) => '-# ' + (n === 1 ? '1 aviso nuevo' : n + ' avisos nuevos') + ' · lo mismo está en la campana de la página',
   mas: (n) => '…y ' + n + (n === 1 ? ' aviso más' : ' avisos más') + ' en la campana de la página.',
   pie: '-# 🔒 Este hilo es privado: sólo lo ves tú (y los moderadores). Se borra solo en 48 h.',
 };
+const V_DRA = D.DRA;
 
 // ── la hora del este ────────────────────────────────────────────────────────────────────────────────────────────────
 const PARTES_ET = (t) => Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric',
@@ -77,6 +102,35 @@ export function falta(ms) {
   return m < 60 ? 'en ' + m + ' min' : 'en ' + Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '');
 }
 
+// ── los links de cada aviso ─────────────────────────────────────────────────────────────────────────────────────────
+/** El link de un aviso, entero (los de la bandeja vienen `/freestyle-rap/…` o `#/tienda`); `''` si no es uno */
+export const absoluta = (u) => {
+  const s = String(u || '');
+  if (/^https:\/\//.test(s)) return s;
+  if (s.startsWith('/')) return HUB + s;
+  // los links viejos `#/tienda`: la página los lleva a su lugar (`limpiar()` del script del principio)
+  if (s.startsWith('#/')) return HUB + '/' + s;
+  return '';
+};
+/** El ID de un video de YouTube en un link (watch, youtu.be, shorts, embed); `''` si no es de YouTube */
+export function youtubeId(u) {
+  const m = String(u || '').match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : '';
+}
+/** La clave de la bandeja sin el `sim:` de la simulación (así un aviso simulado se ve igual que el de verdad) */
+const claveReal = (it) => String((it && it.clave) || '').replace(/^sim:/, '');
+/** El número de evento de un aviso de calificar o de la llave: del link (`/llave/512`) o de la clave (`cal:512`) */
+export function eventoDe(it) {
+  const u = String((it && it.url) || '').match(/\/llave\/(\d{1,7})(?:\b|$)/);
+  if (u) return u[1];
+  const c = claveReal(it).match(/^cal:(\d{1,7})$/);
+  if (c) return c[1];
+  const t = String((it && it.titulo) || '').match(/#(\d{1,7})\b/);
+  return t ? t[1] : '';
+}
+/** El short de «tu batalla ya tiene video» (`…/videos/<rid>`) */
+const ridDe = (it) => (String((it && it.url) || '').match(/\/(?:videos|reels)\/(ul-[a-z0-9-]{3,60})/) || [])[1] || '';
+
 // ── las imágenes de cada aviso ──────────────────────────────────────────────────────────────────────────────────────
 const CARTAS = [['temporada', /temporada/i], ['competitivo', /competitiv/i], ['servidor', /servidor/i], ['pais', /pa[ií]s/i]];
 /** Qué carta va al costado de un aviso de tu tarjeta o tu rango: la que nombra, o la que abriría `/card` (la Competitiva
@@ -89,46 +143,161 @@ export function cartaDeAviso(it, cs) {
   if (!Array.isArray(cs)) return 'servidor';
   return ['competitivo', 'servidor', 'temporada', 'pais'].find((c) => cs.includes(c)) || '';
 }
-/**
- * La imagen al costado de un aviso: tu carta de verdad (los `personal`, con tu clave), el Drop (los `drops`), y si no, el
- * cuadrito de su clase que ya está en R2. `''` = sin imagen. `ctx`: `{clave, cs, ahora}`; `img`: el mapa de bot/buzon_img.js
- */
-export function miniDe(it, ctx = {}, img = IMG) {
-  const tipo = String((it && it.tipo) || '');
-  if (tipo === 'personal' && /^[\p{L}\p{N}-]{1,60}$/u.test(String(ctx.clave || ''))) {
-    const c = cartaDeAviso(it, ctx.cs);
-    if (c) return R2 + '/' + encodeURIComponent(ctx.clave) + '/' + c + '.webp?v=' + diaSello(ctx.ahora || Date.now());
-  }
-  if (tipo === 'drops') return gifDrop('drop', 'entra', 0);
-  const C = (img && img.CUADROS) || {};
-  return C[tipo] || C.personal || '';
+/** El logo del servidor `sv` (el de Pages), o `''` si no hay */
+export const logoSv = (sv) => (LOGOS.includes(String(sv || '').toLowerCase()) ? HUB + '/logos/' + String(sv).toLowerCase() + '.webp' : '');
+/** La pieza de la Tienda dibujada (`tienda/piezas/<v>/<id>.png`, bot/buzon_img.js), o `''` si no está */
+export function piezaImg(id, img = IMG) {
+  const P = (img && img.PIEZAS) || {};
+  return id && P.base && (P.ids || []).includes(String(id)) ? P.base + encodeURIComponent(String(id)) + '.png' : '';
 }
+//: 🔣 el ícono de cada clase, cuando no hay una imagen de ESO (herramientas/buzon_iconos.py los dibuja; si se redibujan,
+//: se sube `ICONO_V`: Discord guarda las imágenes por dirección). Los drops no: siempre tienen su GIF
+export const ICONOS = { personal: 'tarjeta', pase: 'pase', tienda: 'tienda', libre: 'libre', suplente: 'cupo', calificar: 'calificar',
+  reporte: 'llave', fondo: 'fondo', pedido: 'pedido', ref: 'regalo', crew: 'crew', racha: 'racha', tuvideo: 'video' };
+export const ICONO_V = '1';
+/** El ícono de la clase de un aviso (el del rango, una corona); `''` si la clase no tiene */
+export function iconoDe(it) {
+  const tipo = String((it && it.tipo) || '');
+  const k = tipo === 'personal' && /rango/i.test(String((it && it.titulo) || '')) ? 'rango' : ICONOS[tipo];
+  return k ? HUB + '/discord/buzon/' + k + '.png?v=' + ICONO_V : '';
+}
+/** La pegatina del premio de un aviso que da Puntos o el Premium (las del Pase: bot/pase_dc.js, servidas por Pages) */
+function premioImg(it) {
+  const txt = String((it && it.titulo) || '') + ' ' + String((it && it.cuerpo) || '');
+  if (/premium/i.test(txt)) return urlPase('insignia-premium');
+  if (/puntos de tienda/i.test(txt)) return urlPase('pdt');
+  return '';
+}
+/** Tu carta (la que nombra el aviso, o la de `/card`), si tienes: `''` si no */
+export function tuCarta(it, ctx = {}) {
+  if (!/^[\p{L}\p{N}-]{1,60}$/u.test(String(ctx.clave || ''))) return '';
+  const c = cartaDeAviso(it, ctx.cs);
+  return c ? R2 + '/' + encodeURIComponent(ctx.clave) + '/' + c + '.webp?v=' + diaSello(ctx.ahora || Date.now()) : '';
+}
+/**
+ * La imagen al costado de un aviso: LA DE ESO (ver arriba), y si no hay, el ícono de su clase (`iconoDe()`). Nunca un
+ * cuadrito con una palabra. `''` sólo para una clase sin ícono (al costado va su botón). `ctx`: `{clave, cs, ahora, imgs, svs, piezas, portadas}` —`imgs` (la imagen ya resuelta
+ * en el objeto: el logo de la crew, el fondo, la carta de otra persona, el afiche), `svs` y `piezas`, por clave de la
+ * bandeja (`extrasDe()` de bot/buzon.js); `portadas`, por short—; `img`: el mapa de bot/buzon_img.js (las piezas)
+ */
+export function imagenDe(it, ctx = {}, img = IMG) {
+  return imagenPropia(it, ctx, img) || iconoDe(it);
+}
+/** Sólo la imagen de ESO (la carta, el afiche, la pieza…), sin el ícono: `''` si no hay */
+export function imagenPropia(it, ctx = {}, img = IMG) {
+  const tipo = String((it && it.tipo) || '');
+  const k = String((it && it.clave) || '');
+  const ya = ((ctx.imgs || {})[k]) || '';
+  if (/^https:\/\//.test(ya)) return ya;
+  const sv = ((ctx.svs || {})[k]) || '';
+  if (tipo === 'personal' || (tipo === 'fondo' && /tarjeta|carta/i.test(String(it.titulo || '')))) return tuCarta(it, ctx);
+  if (tipo === 'drops') return gifDrop('drop', 'entra', 0);
+  if (tipo === 'tuvideo') {
+    const yt = youtubeId(it.url);
+    return (yt ? 'https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg' : '') || ((ctx.portadas || {})[ridDe(it)]) || logoSv(sv) || tuCarta(it, ctx);
+  }
+  if (tipo === 'calificar' || tipo === 'suplente' || tipo === 'reporte') return logoSv(sv);
+  if (tipo === 'tienda') return [].concat((ctx.piezas || {})[k] || []).map((id) => piezaImg(id, img)).find(Boolean) || premioImg(it);
+  if (tipo === 'pase' || tipo === 'racha' || tipo === 'ref') return premioImg(it);
+  return '';
+}
+/** (el nombre de antes: lo usan las pruebas viejas y bot/buzon.js) */
+export const miniDe = imagenDe;
 export const franja = (k, img = IMG) => String(((img && img.FRANJAS) || {})[k] || '');
 
+// ── la acción de cada aviso ─────────────────────────────────────────────────────────────────────────────────────────
+//: lo que dice el botón de link de cada clase (el de «Ver mi colección», «Ver el regalo»… se elige por la clave)
+const LINK = {
+  personal: ['Ver en la página', '🃏'], tienda: ['La Tienda', '🛍️'], libre: ['Ver el reto', '⚔️'], suplente: ['Ver el anuncio', '📣'],
+  reporte: ['Ver la llave', '🛠️'], fondo: ['Mi perfil', '🖼️'], pedido: ['Mi perfil', '🙋'], ref: ['Invita y gana', '🎁'],
+  crew: ['Mi crew', '👥'], racha: ['Mi racha', '🔥'], tuvideo: ['Ver video', '▶️'], pase: ['Mi Pase', '🎫'],
+};
+/** El menú «⭐ Ponle nota» de un evento: 1 a 5, y califica ahí mismo (`bzn:nota:<ev>`, bot/buzon_botones.js) */
+export const menuNota = (ev) => ({ type: 3, custom_id: ID.nota + ':' + ev, placeholder: '⭐ Ponle nota a este evento (1 a 5)',
+  min_values: 1, max_values: 1, options: NOTAS.map((n, i) => ({ label: (i + 1) + ' · ' + n, value: String(i + 1),
+    emoji: { name: '⭐' }, description: '★'.repeat(i + 1) + '☆'.repeat(4 - i) })) });
+/**
+ * El botón (o el menú) de UN aviso, o `null` si no hay nada que hacer con él. Los que se contestan en Discord van por su
+ * botón de siempre (la carta, los drops, el Pase, la nota); los demás, un link a ESO (el anuncio, el video, la llave).
+ */
+export function accionDe(it) {
+  const tipo = String((it && it.tipo) || '');
+  const k = claveReal(it);
+  if (tipo === 'personal' && /tarjeta|rango|carta/i.test(String(it.titulo || '') + ' ' + String(it.cuerpo || ''))) {
+    return V.boton('Mi tarjeta', ID.tarjeta, 2, { emoji: { name: '🃏' } });
+  }
+  if (tipo === 'drops') return V.boton('Abrir mis drops', 'dd:mis', 2, { emoji: { name: '🐉' } });
+  if (tipo === 'pase') return V.boton('Mi Pase', 'pse:pase', 2, { emoji: { name: '🎫' } });
+  if (tipo === 'calificar') { const ev = eventoDe(it); return ev ? menuNota(ev) : null; }
+  const url = tipo === 'tuvideo' && youtubeId(it.url) ? 'https://www.youtube.com/watch?v=' + youtubeId(it.url) : absoluta(it.url);
+  if (tipo === 'tienda' && /^tcol:/.test(k)) return V.enlace('Ver mi colección', HUB + '/freestyle-rap/inventario', '🏅');
+  if (tipo === 'tienda' && /^tregalo:/.test(k) && url) return V.enlace('Ver el regalo', url, '🎁');
+  // un link a la portada sola (`/`, `/freestyle-rap/`) no lleva a nada en particular: sin botón. Salvo el reto de una
+  // batalla libre, que se contesta justo ahí (en el Inicio)
+  if (!url || (tipo !== 'libre' && /^https:\/\/underlegends\.pages\.dev\/(freestyle-rap\/?)?$/.test(url))) return null;
+  const [txt, emoji] = LINK[tipo] || LINK.personal;
+  return V.enlace(txt, url, emoji);
+}
+
 // ── el mensaje del hilo ─────────────────────────────────────────────────────────────────────────────────────────────
-/** La fila de lo que da algo: un solo azul, el drop */
-export const filaRegalos = () => [
+/** La fila de lo que da algo: un solo azul, el drop. Sin «Mi tarjeta» si un aviso ya lo trae (`sinTarjeta`) */
+export const filaRegalos = (sinTarjeta = false) => [
   V.boton('Reclama tu drop diario', ID.drop, 1, { emoji: { name: '🎁' } }),
   V.boton('La vitrina de hoy', ID.vitrina, 2, { emoji: { name: '🛍️' } }),
-  V.boton('Mi tarjeta', ID.tarjeta, 2, { emoji: { name: '🃏' } }),
-];
+  sinTarjeta ? null : V.boton('Mi tarjeta', ID.tarjeta, 2, { emoji: { name: '🃏' } }),
+].filter(Boolean);
+
+//: el emoji de DRA de cada clase, delante del título (en vez del unicode con que nace el aviso). Las que no están (calificar,
+//: la Tienda, las invitaciones) se quedan con el suyo: la estrella de DRA es un pentagrama negro y el billete se ve diminuto
+export const EMOJI = { personal: 'ul', drops: 'dragon', pase: 'corona', libre: 'vs', suplente: 'anuncio', reporte: 'checkb',
+  fondo: 'checkb', pedido: 'checkb', crew: 'usuario', racha: 'fuego', tuvideo: 'mic' };
+const EMO_INICIO = /^(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u200D|\p{Extended_Pictographic}|\p{Emoji_Modifier})*\s*/u;
+/** Lo que vale de un cuerpo, en **__negrita subrayada__**: los Puntos, los Drops, «Nivel N», «N de M» */
+export const resaltar = (t) => String(t || '').replace(/(\+[\d.]+ Puntos(?: de Tienda)?|un Drop\b|Pase (?:p|P)remium|\b\d+ de \d+\b)/g, (m) => D.fuerte(m));
+/**
+ * El texto de un aviso, con la decoración de DRA: su emoji de DRA y el título en **__negrita subrayada__**, el cuerpo en
+ * una cita (con lo que vale resaltado) y la hora del este chiquita
+ */
+export function textoAviso(it, g = V_DRA) {
+  const tipo = String((it && it.tipo) || '');
+  const crudo = String(it.titulo || '').slice(0, 120);
+  // con un emoji de DRA para su clase, ése en lugar del suyo; si no, el suyo (y si no trae ninguno, el punto rosa)
+  const propio = (crudo.match(EMO_INICIO) || [''])[0].trim();
+  const emo = EMOJI[tipo] ? D.e(EMOJI[tipo], g) : propio || D.e('rosa', g);
+  const sinEmo = crudo.replace(EMO_INICIO, '') || crudo;
+  const linea = String(it.cuerpo || '').split('\n')[0].slice(0, 200);
+  const cuando = fechaET(it.t);
+  return (emo ? emo + ' ' : '') + D.fuerte(sinEmo) + (linea ? '\n> ' + resaltar(linea) : '') + (cuando ? '\n-# ' + cuando : '');
+}
 
 function armar(quien, items, n, ctx, img) {
+  const g = ctx.g || V_DRA;
   const lista = items.slice(0, n);
   const ban = franja('avisos', img);
   const dentro = [ban ? V.galeria({ media: { url: ban }, description: 'Under Legends · tu buzón' }) : null,
-    V.T(TXT.hola(quien) + '\n' + TXT.cuantos(items.length)), V.sep()];
+    V.T(D.titulo(TXT.titulo, { g, emoji: '📬' }) + '\n' + TXT.hola(quien, g) + '\n' + TXT.cuantos(items.length) + '\n' + D.linea(g))];
+  const acciones = [];
   for (const it of lista) {
-    const linea = String(it.cuerpo || '').split('\n')[0].slice(0, 200);
-    const cuando = fechaET(it.t);
-    const txt = '**' + String(it.titulo || '').slice(0, 120) + '**' + (linea ? '\n' + linea : '') + (cuando ? '\n-# ' + cuando : '');
-    dentro.push(V.seccion(txt, V.mini(miniDe(it, ctx, img))));
+    const foto = imagenDe(it, ctx, img);
+    const a = accionDe(it);
+    if (a) acciones.push(a);
+    if (foto) {
+      // la imagen de ESO al costado, y su botón justo debajo
+      dentro.push(V.seccion(textoAviso(it, g), V.mini(foto)));
+      if (a) dentro.push(V.fila(a));
+    } else if (a && a.type === 2) {
+      // sin imagen: su botón al costado (el accesorio de la sección)
+      dentro.push(V.seccion(textoAviso(it, g), a));
+    } else {
+      dentro.push(V.T(textoAviso(it, g)));
+      if (a) dentro.push(V.fila(a));
+    }
   }
-  if (items.length > n) dentro.push(V.T(TXT.mas(items.length - n)));
-  dentro.push(V.sep(), V.T(TXT.pie));
+  dentro.push(V.T((items.length > n ? TXT.mas(items.length - n) + '\n' : '') + D.linea(g) + '\n' + TXT.pie));
+  const yaTarjeta = acciones.some((a) => a.custom_id === ID.tarjeta);
   return {
     flags: V.V2,
-    components: [V.caja(V.COLOR.mag, dentro), V.fila(filaRegalos()), V.fila(ctx.links || []),
+    components: [V.caja(V.COLOR.mag, dentro), V.fila(filaRegalos(yaTarjeta)),
       V.fila(V.boton('Ya lo vi', ID.visto, 3, { emoji: { name: '✔️' } }), V.boton('No me avises más', ID.no, 2, { emoji: { name: '🔕' } }))]
       .filter(Boolean),
     allowed_mentions: { users: [String(quien)] },
@@ -137,12 +306,12 @@ function armar(quien, items, n, ctx, img) {
 
 /**
  * 📬 El mensaje del hilo: los avisos de la campana juntos (lo más nuevo arriba, como los pasa la ronda), cada uno con su
- * imagen, y los tres botones que dan algo. `ctx`: `{clave, cs, ahora, links}` (`links`: los botones de link de los
- * avisos, `botonesDe()` de bot/buzon.js). Siempre entra en Discord: si no, muestra menos avisos.
+ * imagen y su acción, y los botones que dan algo. `ctx`: `{clave, cs, ahora, svs, piezas, portadas, g}`. Siempre entra
+ * en Discord: si no, muestra menos avisos.
  */
 export function mensajeHilo(quien, items, ctx = {}, img = IMG) {
   let n = Math.min(items.length, ITEMS_MAX);
   let m = armar(quien, items, n, ctx, img);
-  while (n > 1 && V.medir(m).problemas.some((p) => /componentes|letras/.test(p))) m = armar(quien, items, --n, ctx, img);
+  while (n > 1 && V.medir(m, { filasAdentro: true }).problemas.some((p) => /componentes|letras/.test(p))) m = armar(quien, items, --n, ctx, img);
   return m;
 }

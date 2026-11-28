@@ -121,14 +121,7 @@ export function semanaET(ahora = Date.now()) {
   const dow = (new Date(t).getUTCDay() + 6) % 7;
   return new Date(t - dow * DIA_MS).toISOString().slice(0, 10);
 }
-const absoluta = (u) => {
-  const s = String(u || '');
-  if (/^https:\/\//.test(s)) return s;
-  if (s.startsWith('/')) return HUB + s;
-  // los links viejos `#/tienda`: la página los lleva a su lugar (`limpiar()` del script del principio)
-  if (s.startsWith('#/')) return HUB + '/' + s;
-  return '';
-};
+const absoluta = BV.absoluta;
 
 // ═══ las tablas ════════════════════════════════════════════════════════════════════════════════════════════════════
 export function buzonTablas(sql) {
@@ -148,7 +141,9 @@ export function buzonTablas(sql) {
 }
 
 // ═══ el mensaje ════════════════════════════════════════════════════════════════════════════════════════════════════
-/** Los botones de link de los avisos, sin repetir el mismo link, más «Próximos eventos»: hasta 5 en una fila */
+/** Los botones de link de los avisos, sin repetir el mismo link, más «Próximos eventos»: hasta 5 en una fila.
+ *  ⚠️ El hilo ya NO lleva esta fila (28/11/2026, Dlx: el botón de cada aviso va debajo de ese aviso, `BV.accionDe()`):
+ *  queda para quien la quiera como resumen */
 export function botonesDe(items) {
   const out = [], vistos = new Set();
   for (const it of items) {
@@ -169,10 +164,76 @@ export function botonesDe(items) {
  * El mensaje del hilo: la franja de DRA, los avisos de la campana juntos con su imagen y su hora del este, los tres
  * botones que dan algo (el drop del día, la vitrina, tu tarjeta), los links, «Ya lo vi» y «No me avises más». Sólo suena
  * él. Cómo se ve vive en bot/buzon_vista.js (28/11/2026, Dlx: «¿esos mensajes planos tú crees que están bonitos?»).
- * `ctx`: `{clave, cs}` de esa persona, para poner su carta al lado de los avisos de su tarjeta y su rango.
+ * `ctx`: `{clave, cs}` de esa persona, para poner su carta al lado de los avisos de su tarjeta y su rango, y `{svs, piezas,
+ * portadas}` para la imagen de verdad de los demás (`extrasDe()`). Cada aviso lleva SU botón debajo (`BV.accionDe()`).
  */
 export function mensajeHilo(quien, items, ctx = {}) {
-  return BV.mensajeHilo(quien, items, Object.assign({}, ctx, { links: botonesDe(items).slice(0, 4) }));
+  return BV.mensajeHilo(quien, items, Object.assign({ g: GUILD }, ctx));
+}
+/** La carta de un perfil (la de `/card`: la Competitiva si la tiene, si no la Servidor…), de su ficha del objeto; `''` sin carta */
+export function cartaDePerfil(o, k, ahora = Date.now()) {
+  if (!/^[\p{L}\p{N}-]{1,60}$/u.test(String(k || ''))) return '';
+  let g = {};
+  try { g = JSON.parse(o.persona('p:' + k) || '{}') || {}; } catch (e) { return ''; }
+  const c = ['competitivo', 'servidor', 'temporada', 'pais'].find((x) => (g.cs || []).includes(x));
+  return c ? BV.R2 + '/' + encodeURIComponent(k) + '/' + c + '.webp?v=' + BV.diaSello(ahora) : '';
+}
+/**
+ * 🖼️ Lo que hace falta para la imagen de VERDAD de cada aviso (Dlx, 28/11/2026: «que sean dependientes de lo que sea la
+ * notificación», y «no que sea un fondo con palabras»), por clave de la bandeja:
+ *   `svs`     el servidor del evento (calificar y la llave, de `ev_gente`; el cupo, del anuncio guardado en `avisos`)
+ *   `piezas`  la pieza de la Tienda (la de `tnum:`/`tdeseo:`, y las de la colección completada, del catálogo)
+ *   `imgs`    la imagen ya resuelta: el afiche del evento del cupo (`posts`), el logo de la crew (`crews`), tu fondo
+ *             aprobado (`fondos`), la carta de quien te retó (su clave es la `cara` del aviso) o de quien entró con tu
+ *             link (`ref:<qué>:<su cuenta>`)
+ * Una lectura por aviso; sin la tabla o sin el dato, ese aviso va sin imagen (y su botón al costado).
+ */
+export function extrasDe(o, lista, ahora = Date.now()) {
+  const svs = {}, piezas = {}, imgs = {};
+  let cat = null;
+  const https = (u) => (/^https:\/\//.test(String(u || '')) ? String(u) : '');
+  for (const x of lista || []) {
+    const k = String((x && x.clave) || ''), r = k.replace(/^sim:/, '');
+    try {
+      if (x.tipo === 'calificar' || x.tipo === 'reporte') {
+        const ev = BV.eventoDe(x);
+        const f = ev ? fila(o, 'SELECT sv FROM ev_gente WHERE ev = ?', ev) : null;
+        if (f && f.sv) svs[k] = String(f.sv);
+      } else if (x.tipo === 'suplente') {
+        const id = (r.match(/^sup:(\d{5,25}):/) || [])[1];
+        const f = id ? fila(o, 'SELECT cuerpo FROM avisos WHERE id = ?', id) : null;
+        const sv = f ? String((JSON.parse(f.cuerpo || '{}') || {}).sv || '') : '';
+        if (sv) svs[k] = sv;
+        // el afiche del anuncio, si el vigía lo copió a R2 (`copiarAfiche()` de bot/avisos.js)
+        const p = id ? fila(o, 'SELECT cuerpo FROM posts WHERE id = ?', id) : null;
+        const af = p ? https(((JSON.parse(p.cuerpo || '{}') || {}).vis || {}).img) : '';
+        if (af) imgs[k] = af;
+      } else if (x.tipo === 'tienda') {
+        const m = r.match(/^(?:tnum|tdeseo):([A-Za-z0-9]{1,12})/);
+        if (m) piezas[k] = m[1];
+        else if (/^tcol:/.test(r)) {
+          if (!cat) cat = (o.leer && o.leer('tienda_cat')) || {};
+          const c = (cat.colecciones || {})[r.slice(5)];
+          if (c) piezas[k] = [c.premio].concat(c.piezas || []).filter(Boolean);
+        }
+      } else if (x.tipo === 'crew') {
+        const id = r.split(':').slice(1).join(':');
+        const f = id ? fila(o, 'SELECT logo FROM crews WHERE id = ? OR nombre = ?', id, id) : null;
+        if (f && https(f.logo)) imgs[k] = f.logo;
+      } else if (x.tipo === 'fondo' && /fondo/i.test(String(x.titulo || '')) && !/no se|quit/i.test(String(x.titulo || ''))) {
+        const f = fila(o, "SELECT url FROM fondos WHERE quien = ? AND estado = 'ok'", String(x.quien || ''));
+        if (f && https(f.url)) imgs[k] = f.url;
+      } else if (x.tipo === 'libre' && x.cara) {
+        const c = cartaDePerfil(o, String(x.cara), ahora);
+        if (c) imgs[k] = c;
+      } else if (x.tipo === 'ref') {
+        const q = (r.match(/^ref:(?:llego|cuenta|jugo):(\d{5,25})$/) || [])[1];
+        const c = q && o.claveDe ? cartaDePerfil(o, o.claveDe(q), ahora) : '';
+        if (c) imgs[k] = c;
+      }
+    } catch (e) { /* sin esa tabla: ese aviso va sin imagen */ }
+  }
+  return { svs, piezas, imgs };
 }
 /** Su clave y qué cartas tiene (el `cs` de su ficha), del objeto. Sin perfil, `{ahora}`: los avisos van sin su carta */
 function fichaDe(o, quien, ahora) {
@@ -224,6 +285,8 @@ export function recordarDrops(o, ahora, miembros, solo = SOLO) {
 export function ronda(o, ahora = Date.now(), op = {}) {
   const est = estado(ahora);
   const { simular = false, forzar = false, encendido = est.encendido, solo = est.solo, prueba = est.prueba } = op;
+  // 🎬 las portadas de los shorts (`{rid: url}`, las manda el ciclo: bot/buzon.py `portadas()`), para «tu batalla ya tiene video»
+  const portadas = op.portadas && typeof op.portadas === 'object' ? op.portadas : {};
   const base = { encendido, prueba, canal: CANAL, guild: GUILD, razon: RAZON, abrir: [], borrar: [] };
   if (!encendido) return base;
   const previa = o.leer('buzon_ronda') || {};
@@ -245,7 +308,7 @@ export function ronda(o, ahora = Date.now(), op = {}) {
   const cupo = Math.max(0, Math.min(TOPE_RONDA, VIVOS_MAX - vivos));
   // los avisos sin ver de la campana, de las últimas 48 h, de los tipos que van, que no salieron todavía
   const tipos = Object.keys(TIPOS);
-  const cand = filas(o, 'SELECT b.quien, b.clave, b.t, b.tipo, b.titulo, b.cuerpo, b.url FROM bandeja b ' +
+  const cand = filas(o, 'SELECT b.quien, b.clave, b.t, b.tipo, b.titulo, b.cuerpo, b.url, b.cara FROM bandeja b ' +
     'WHERE b.visto = 0 AND b.t > ? AND b.tipo IN (' + tipos.map(() => '?').join(',') + ') ' +
     'AND NOT EXISTS (SELECT 1 FROM buzon_enviado e WHERE e.quien = b.quien AND e.clave = b.clave AND e.t >= b.t) ORDER BY b.t',
   ahora - VENTANA_MS, ...tipos);
@@ -274,7 +337,8 @@ export function ronda(o, ahora = Date.now(), op = {}) {
         rid, q, ahora, JSON.stringify(lista.map((x) => x.clave)));
       for (const x of lista) o.sql.exec('INSERT OR REPLACE INTO buzon_enviado (quien, clave, t) VALUES (?, ?, ?)', q, x.clave, Number(x.t));
     }
-    abrir.push({ rid, quien: q, nombre: nombreHilo(ahora), msg: mensajeHilo(q, lista, fichaDe(o, q, ahora)), n: lista.length });
+    abrir.push({ rid, quien: q, nombre: nombreHilo(ahora), msg: mensajeHilo(q, lista,
+      Object.assign(fichaDe(o, q, ahora), extrasDe(o, lista.slice(0, ITEMS_MAX), ahora), { portadas })), n: lista.length });
   }
   if (!simular) o.guardar('buzon_ronda', { t: ahora, abrir: abrir.length, borrar: base.borrar.length, vivos });
   return Object.assign(base, { abrir, vivos, cupo, esperan: por.size, en24 });
@@ -349,13 +413,17 @@ export const SIMULACION = [
   ['drops', 'drops', TXT.drops(3), TXT.drops_cuerpo, URL_DROPS],
   ['pase', 'pase', '🎟️ Nivel 12 del Pase de rapero', '+150 Puntos de Tienda.', '/freestyle-rap/pase'],
   ['libre', 'libre', '⚔️ Te retaron a una batalla libre', 'Míralo en tu Inicio: cuando la jueguen, cada uno dice quién ganó.', '/freestyle-rap/'],
-  ['suplente', 'suplente', '🪑 Entraste a DESGRACIAS EN TOKYO VOL 30',
+  // 🔘🖼️ las claves y los links tienen la FORMA de los de verdad (`sup:<anuncio>:…`, `cal:<evento>`, `/llave/<n>`,
+  // `/videos/<short>`, `tcol:<colección>`): así el botón de cada aviso y su imagen salen como saldrían de verdad
+  // (bot/buzon_vista.js `accionDe()` e `imagenDe()`; `extrasDe()` busca el servidor y la pieza en el objeto)
+  ['sup:1574235120339132426:dlx', 'suplente', '🪑 Entraste a DESGRACIAS EN TOKYO VOL 30',
     'Se liberó un cupo y pasaste de suplente a titular · toca para ver el anuncio', '/freestyle-rap/eventos'],
-  ['calificar', 'calificar', '⭐ ¿Qué tal estuvo DESGRACIAS EN TOKYO VOL 29?', 'Califícalo de 1 a 5 y te llevas un Drop. Tienes 3 días.',
-    '/freestyle-rap/eventos'],
-  ['reporte', 'reporte', '✅ Corregimos la llave #512', 'Gracias por avisar: ya está como lo reportaste.', '/freestyle-rap/eventos'],
-  ['tuvideo', 'tuvideo', '🎬 Tu batalla en DESGRACIAS EN TOKYO VOL 29 ya tiene video', 'Mírala y compártela.', '/freestyle-rap/reels'],
-  ['tienda', 'tienda', '🏅 Completaste «Colección Dragón»', 'Te llevas su insignia para tu perfil y su pieza exclusiva, que no se vende.', '#/tienda'],
+  ['cal:512', 'calificar', '⭐ ¿Qué tal estuvo FREESTYLE ESTELAR?', 'Califícalo de 1 a 5 y te llevas un Drop. Tienes 3 días.',
+    '/freestyle-rap/llave/512'],
+  ['reporte:512', 'reporte', '✅ Corregimos la llave #512', 'Gracias por avisar: ya está como lo reportaste.', '/freestyle-rap/llave/512'],
+  ['tv:ul-ch20261127-1', 'tuvideo', '🎬 Tu batalla en FREESTYLE ESTELAR ya tiene video', 'Semifinal · toca para verlo y compartirlo',
+    '/freestyle-rap/videos/ul-ch20261127-1'],
+  ['tcol:dragon', 'tienda', '🏅 Completaste «Colección Dragón»', 'Te llevas su insignia para tu perfil y su pieza exclusiva, que no se vende.', '#/tienda'],
   ['racha', 'racha', '🔥 ¡7 días seguidos!', '+300 Puntos de Tienda. Sigue así.', '/'],
   ['crew', 'crew', '🎉 Nació Dragones', 'Invita a tu gente desde la página de la crew: ahí tienes sugeridos y un link para compartir.', '#/crews'],
   ['ref', 'ref', '🎁 Bienvenida por invitación', '+500 Puntos de Tienda por entrar a la Liga con un link de invitación.', '/freestyle-rap/tienda'],
@@ -403,7 +471,7 @@ export function limpiarSimulacion(o, d, ahora = Date.now()) {
 /** Lo que entra por `/buzon` del objeto: `{fase: 'ronda' | 'hecho' | 'boton' | 'simular' | 'limpiar', …}` */
 export function objeto(o, d, ahora = Date.now()) {
   const fase = String((d && d.fase) || '');
-  if (fase === 'ronda') return ronda(o, ahora, { simular: !!d.simular, forzar: !!d.forzar });
+  if (fase === 'ronda') return ronda(o, ahora, { simular: !!d.simular, forzar: !!d.forzar, portadas: d.portadas });
   if (fase === 'hecho') return hecho(o, d, ahora);
   if (fase === 'boton') return boton(o, d, ahora);
   if (fase === 'simular') return simular(o, d, ahora);

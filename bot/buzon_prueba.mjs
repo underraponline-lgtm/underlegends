@@ -14,6 +14,11 @@ import * as V from './vista.js';
 import * as BV from './buzon_vista.js';
 import * as BB from './buzon_botones.js';
 import * as BZ from './buzon.js';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const AQUI = path.dirname(fileURLToPath(import.meta.url));
 
 export async function probar(ok) {
   const Q = '739338101603696681';
@@ -30,35 +35,127 @@ export async function probar(ok) {
 
   // ── 1. el mensaje del hilo ────────────────────────────────────────────────────────────────────────────────────────
   const items = BZ.SIMULACION.map(([k, tipo, titulo, cuerpo, url], i) => ({ clave: 'sim:' + k, tipo, titulo, cuerpo, url, t: T0 - i * 60000 }));
-  const ctx = { clave: 'dlx', cs: ['servidor', 'temporada'], ahora: T0, links: BZ.botonesDe(items).slice(0, 4) };
+  const ctx = { clave: 'dlx', cs: ['servidor', 'temporada'], ahora: T0 };
+  const FA = { filasAdentro: true };
   const m = BV.mensajeHilo(Q, items, ctx, IMG);
-  const md = V.medir(m);
+  const md = V.medir(m, FA);
   ok(!md.problemas.length && md.componentes <= 40 && md.letras <= 4000, 'el hilo entra en Discord con los 15 avisos (' + md.componentes + ' componentes, ' + md.letras + ' letras)', md.problemas.join(' · '));
-  ok(filasDe(m).length <= 5 && V.piezas(m, 12).every((g) => g.items.length >= 1 && g.items.length <= 10), '≤ 5 filas y cada galería con 1 a 10');
+  ok(V.medir(m).problemas.every((p) => p === 'una fila de botones adentro del recuadro'),
+    'lo único que rompe la regla de bot/vista.js es la fila de cada aviso adentro del recuadro (a propósito: el botón va debajo de SU aviso)');
+  ok(filasDe(m).length <= 5 && V.piezas(m, 12).every((g) => g.items.length >= 1 && g.items.length <= 10), '≤ 5 filas afuera y cada galería con 1 a 10');
+  ok(V.piezas(m, 1).every((f) => (f.components || []).length <= 5), 'ninguna fila (adentro o afuera) pasa de 5');
   ok(md.azules === 1 && V.piezas(m, 2).find((b) => b.style === 1).custom_id === 'bzn:drop', 'un solo azul: «Reclama tu drop diario»');
   const ids = V.piezas(m, 2).map((b) => b.custom_id).filter(Boolean);
-  ok(['bzn:drop', 'bzn:vit', 'bzn:card', 'bzn:visto', 'bzn:no'].every((x) => ids.includes(x)), 'los tres que dan algo, «Ya lo vi» y «No me avises más»');
+  ok(['bzn:drop', 'bzn:vit', 'bzn:visto', 'bzn:no'].every((x) => ids.includes(x)), 'lo que da algo (drop y vitrina), «Ya lo vi» y «No me avises más»');
   ok(V.piezas(m, 12)[0].items[0].media.url === IMG.FRANJAS.avisos, 'arriba de todo, la franja de DRA');
+  // 🔘 el botón de CADA aviso, debajo de ese aviso (adentro del recuadro): sección, y después su fila
+  const caja = m.components[0].components;
+  const visibles = items.slice(0, BV.ITEMS_MAX);
+  const sinEmo = (t) => t.replace(/^\S+\s/, '');
+  // su botón: debajo (con imagen al costado) o al costado (sin imagen: el accesorio de la sección)
+  const debajo = (k) => { const j = caja.findIndex((c) => [9, 10].includes(c.type) && JSON.stringify(c).includes(JSON.stringify(sinEmo(visibles[k].titulo)).slice(1, -1)));
+    if (j < 0) return null;
+    if (caja[j].accessory && caja[j].accessory.type === 2) return caja[j].accessory;
+    return caja[j + 1] && caja[j + 1].type === 1 ? caja[j + 1].components[0] : null; };
+  ok(visibles.length === BV.ITEMS_MAX && visibles.every((_, k) => debajo(k)), 'los ' + BV.ITEMS_MAX + ' avisos que entran, cada uno con SU botón (debajo, o al costado si no hay imagen)');
+  ok(caja.filter((c) => c.type === 9).every((c) => c.accessory && c.accessory.type === 11),
+    'cada aviso con una imagen al costado (la de eso, o el ícono de su clase) y su botón debajo');
+  ok(BV.iconoDe({ tipo: 'libre' }) === 'https://underlegends.pages.dev/discord/buzon/libre.png?v=1' && BV.iconoDe({ tipo: 'personal', titulo: '📈 Subiste a rango A' }) === 'https://underlegends.pages.dev/discord/buzon/rango.png?v=1'
+    && Object.values(BV.ICONOS).every((k) => fs.existsSync(path.join(AQUI, 'paginas', 'discord', 'buzon', k + '.png'))) && fs.existsSync(path.join(AQUI, 'paginas', 'discord', 'buzon', 'rango.png')),
+  '🔣 el ícono de cada clase (la corona para el rango) está en bot/paginas/discord/buzon/ (lo sirve Pages)');
+  ok(debajo(0).custom_id === 'bzn:card' && debajo(1).custom_id === 'bzn:card', 'la tarjeta y el rango: «Mi tarjeta» (la de /card)');
+  ok(debajo(2).custom_id === 'dd:mis', 'los drops: «Abrir mis drops» (el de /drops)');
+  ok(debajo(3).custom_id === 'pse:pase', 'el Pase: «Mi Pase» (el de #pase-rapero)');
+  ok(debajo(4).url === 'https://underlegends.pages.dev/freestyle-rap/' && /reto/.test(debajo(4).label), 'el reto de una batalla libre: «Ver el reto», a tu Inicio');
+  ok(!ids.includes('bzn:card') || V.piezas(m.components[1], 2).every((b) => b.custom_id !== 'bzn:card'),
+    '«Mi tarjeta» no se repite abajo si un aviso ya la trae (la fila de abajo, sin lo redundante)');
+  ok(!(m.components.slice(1).some((f) => (f.components || []).some((b) => b.style === 5))), 'ya no hay una fila de links repetidos abajo de todo');
+  // las acciones de cada clase (con los avisos de la simulación, que tienen la forma de los de verdad)
+  const A = Object.fromEntries(items.map((it) => [it.tipo + '|' + it.clave, BV.accionDe(it)]));
+  const de = (k) => A[Object.keys(A).find((x) => x.endsWith('|sim:' + k))];
+  ok(de('cal:512').type === 3 && de('cal:512').custom_id === 'bzn:nota:512' && de('cal:512').options.length === 5
+    && de('cal:512').options.map((o) => o.value).join() === '1,2,3,4,5', 'calificar: un menú del 1 al 5 que califica AHÍ (`bzn:nota:<evento>`)');
+  ok(de('tv:ul-ch20261127-1').url === 'https://underlegends.pages.dev/freestyle-rap/videos/ul-ch20261127-1' && /video/i.test(de('tv:ul-ch20261127-1').label),
+    'tu batalla con video: «Ver video», a ese video');
+  ok(BV.accionDe({ tipo: 'tuvideo', url: 'https://youtu.be/iWJg14GNxKY' }).url === 'https://www.youtube.com/watch?v=iWJg14GNxKY', 'y si el video es de YouTube, a YouTube');
+  ok(/anuncio/.test(de('sup:1574235120339132426:dlx').label) && /llave/.test(de('reporte:512').label) && de('reporte:512').url.endsWith('/llave/512'),
+    'el cupo: «Ver el anuncio»; la llave corregida: «Ver la llave», a ESA llave');
+  ok(de('tcol:dragon').url.endsWith('/freestyle-rap/inventario') && /colecci/.test(de('tcol:dragon').label), 'la colección completada: «Ver mi colección»');
+  ok(de('racha') === null, 'la racha no tiene nada que hacer (su link es la portada): sin botón');
+  ok(Object.values(A).filter(Boolean).every((b) => (b.type === 3 || b.style === 5) ? (b.type === 3 || /^https:\/\//.test(b.url)) : /^(bzn|dd|pse):/.test(b.custom_id)),
+    'cada acción: un link entero, o un botón que el Worker contesta (bzn:, dd:, pse:)');
+  // 🖼️ la imagen de cada aviso: LA DE ESO, y el cuadrito sólo si no hay nada
+  const im = (it, c = {}) => BV.imagenDe(it, Object.assign({ ahora: T0 }, c), IMG);
   const minis = V.piezas(m, 11).map((x) => x.media.url);
-  ok(minis.length === Math.min(items.length, BV.ITEMS_MAX) && minis.length >= 4, 'cada aviso que se muestra lleva su imagen al costado (' + minis.length + ')');
   ok(minis[0] === 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dlx/servidor.webp?v=20261128', 'el de tu tarjeta Servidor: TU carta de Servidor, con el día ET de sello', minis[0]);
   ok(minis[2] === BV.gifDrop('drop', 'entra', 0), 'el de los drops: el Drop de verdad');
-  ok(minis[3] === IMG.CUADROS.pase, 'el del Pase: su cuadrito de DRA');
+  ok(minis[3] === 'https://underlegends.pages.dev/discord/pase/pdt.png?v=1', 'el del Pase que da Puntos: la pegatina de los Puntos (la del Pase), no el cuadrito');
+  const cal = items.find((x) => x.tipo === 'calificar'), tv = items.find((x) => x.tipo === 'tuvideo'), tc = items.find((x) => x.tipo === 'tienda');
+  ok(im(cal, { svs: { [cal.clave]: 'CH' } }) === 'https://underlegends.pages.dev/logos/ch.webp' && im(cal) === 'https://underlegends.pages.dev/discord/buzon/calificar.png?v=1',
+    'calificar: el logo del servidor del evento; sin saber cuál, el ícono de la estrella (nunca un cuadrito con una palabra)');
+  ok(V.piezas(m, 11).every((x) => !Object.values(IMG.CUADROS).includes(x.media.url)), 'ningún aviso lleva un cuadrito con una palabra («TIENDA», «NOTA»…)');
+  ok(im({ tipo: 'suplente', clave: 'sup:9:1' }, { imgs: { 'sup:9:1': 'https://x.r2.dev/afiches/9.jpg' }, svs: { 'sup:9:1': 'CH' } }) === 'https://x.r2.dev/afiches/9.jpg',
+    'el cupo: el afiche del evento antes que el logo de su servidor');
+  ok(im({ tipo: 'crew', clave: 'c' }, { imgs: { c: 'https://x.r2.dev/logos-crews/a.png' } }) === 'https://x.r2.dev/logos-crews/a.png' && im({ tipo: 'crew', clave: 'c' }) === 'https://underlegends.pages.dev/discord/buzon/crew.png?v=1',
+    'la crew: su logo; sin logo subido, el escudo');
+  ok(im({ tipo: 'fondo', clave: 'foto-carta', titulo: '📸 Tu foto de tarjeta, aprobada' }, { clave: 'dlx', cs: ['servidor'] }).includes('/dlx/servidor.webp'),
+    'la foto de tarjeta aprobada: tu carta (que se vuelve a dibujar con ella)');
+  ok(im(tv, { portadas: { 'ul-ch20261127-1': 'https://x.r2.dev/reels/ch/1.jpg' } }) === 'https://x.r2.dev/reels/ch/1.jpg'
+    && im({ tipo: 'tuvideo', url: 'https://youtu.be/iWJg14GNxKY' }) === 'https://i.ytimg.com/vi/iWJg14GNxKY/hqdefault.jpg',
+  'tu batalla con video: la portada del short, o la miniatura de YouTube');
+  ok(im(tc, { piezas: { [tc.clave]: ['NO_EXISTE', 'C13'] } }) === 'https://x.r2.dev/tienda/piezas/arte1/C13.png' && im(tc) === 'https://underlegends.pages.dev/discord/buzon/tienda.png?v=1',
+    'la colección: la primera pieza suya que está dibujada; sin ninguna, el ícono de la Tienda');
+  ok(im({ tipo: 'suplente', clave: 'sup:1:2' }, { svs: { 'sup:1:2': 'zz' } }) === 'https://underlegends.pages.dev/discord/buzon/cupo.png?v=1', 'un servidor sin logo en Pages: el ticket del cupo (nunca una rota)');
+  ok(BV.LOGOS.every((s) => fs.existsSync(path.join(AQUI, 'paginas', 'logos', s + '.webp'))), 'cada logo que se nombra está en bot/paginas/logos/');
   const tx = V.textoV2(m);
-  ok(tx.includes('<@' + Q + '>') && tx.includes('15 avisos nuevos') && tx.includes('28/11 · 3:05 PM ET') && tx.includes('avisos más'),
+  ok(tx.includes('<@' + Q + '>') && tx.includes('15 avisos nuevos') && tx.includes('28/11 · 3:05 PM ET') && tx.includes('10 avisos más'),
     'la mención, cuántos, la hora del este de cada uno y lo que no entra queda «en la campana»');
   ok(!/\d{1,2}:\d{2} (AM|PM)(?! ET)/.test(tx), 'toda hora dice ET');
+  ok(tx.includes('__***¡Hola!***__') && tx.includes('<:D_PuntoBlanco_UL:') && tx.includes('▬▬▬') && tx.includes('**__Desbloqueaste tu tarjeta Servidor__**')
+    && tx.includes('<:ul2_icon_UL:') && tx.includes('<a:dragon') === false && tx.includes('<:1E_Dragon1_UL:') && tx.includes('**__+150 Puntos de Tienda__**'),
+  '🎀 con la decoración de DRA: el saludo, el punto blanco, la línea, cada título con el emoji de DRA de su clase y en negrita subrayada, lo que vale resaltado');
+  ok(BZ.SIMULACION.every(([k, tipo, titulo, cuerpo]) => { const t = BV.textoAviso({ tipo, titulo, cuerpo, t: T0 });
+    return /^\S+ \*\*__/.test(t) && t.includes('\n> '); }),
+  'los 15 tipos: su emoji (el de DRA de su clase, o el suyo), título en **__negrita subrayada__** y el cuerpo en una cita');
+  ok(!JSON.stringify(m).includes('estrella_gif_UL'), 'nunca la «estrella» de DRA (es un pentagrama negro)');
+  ok(!/[—–]/.test(JSON.stringify(m)), 'ni una raya larga');
   // sin las imágenes en R2: ninguna pieza rota, nada vacío
-  const m0 = BV.mensajeHilo(Q, items, { ahora: T0, links: ctx.links }, VACIO);
-  ok(!V.medir(m0).problemas.length && !V.piezas(m0, 12).length && V.piezas(m0, 11).length === 1 && urls(m0).every((u) => u.length > 12),
-    'sin bot/buzon_img.js publicado: sin franja ni cuadritos (sólo el Drop, que ya existe), nada roto');
+  const m0 = BV.mensajeHilo(Q, items, { ahora: T0 }, VACIO);
+  ok(!V.medir(m0, FA).problemas.length && !V.piezas(m0, 12).length && urls(m0).every((u) => u.length > 12)
+    && V.piezas(m0, 11).every((x) => !/r2\.dev\/paneles\//.test(x.media.url)),
+  'sin bot/buzon_img.js publicado: sin franja ni cuadritos (sólo lo que ya existe: el Drop, las pegatinas del Pase), nada roto');
   // el peor caso: títulos y cuerpos larguísimos
   const largos = Array.from({ length: 6 }, (_, i) => ({ tipo: 'personal', titulo: 'W'.repeat(400), cuerpo: 'x'.repeat(5000), t: T0, url: '/x' + i }));
-  const ml = BV.mensajeHilo(Q, largos, { clave: 'k', ahora: T0, links: BZ.botonesDe(largos).slice(0, 4) }, IMG);
-  ok(!V.medir(ml).problemas.length, 'el peor caso de texto también entra', V.medir(ml).problemas.join());
+  const ml = BV.mensajeHilo(Q, largos, { clave: 'k', ahora: T0 }, IMG);
+  ok(!V.medir(ml, FA).problemas.length, 'el peor caso de texto también entra', V.medir(ml, FA).problemas.join());
+  // el peor caso de piezas: 15 avisos de calificar (cada uno con su menú)
+  const cals = Array.from({ length: 15 }, (_, i) => ({ clave: 'cal:' + (500 + i), tipo: 'calificar', titulo: '⭐ ¿Qué tal estuvo X' + i + '?', cuerpo: 'y', url: '/freestyle-rap/llave/' + (500 + i), t: T0 }));
+  const mc = BV.mensajeHilo(Q, cals, { ahora: T0 }, IMG);
+  ok(!V.medir(mc, FA).problemas.length && V.piezas(mc, 3).length === BV.ITEMS_MAX, 'quince para calificar: entran ' + BV.ITEMS_MAX + ', cada uno con su menú, y el resto queda en la campana');
   // y por buzon.js (la ronda)
   const mb = BZ.mensajeHilo(Q, items, { clave: 'dlx', cs: ['competitivo'], ahora: T0 });
-  ok(!V.medir(mb).problemas.length && V.piezas(mb, 2).some((b) => b.custom_id === 'bzn:card'), 'buzon.mensajeHilo() usa el mensaje nuevo');
+  ok(!V.medir(mb, FA).problemas.length && V.piezas(mb, 2).some((b) => b.custom_id === 'bzn:card'), 'buzon.mensajeHilo() usa el mensaje nuevo');
+  // las imágenes de verdad que busca la ronda: el servidor del evento y la pieza de la colección
+  const oFalso = { leer: (k) => (k === 'tienda_cat' ? { colecciones: { dragon: { premio: 'P9', piezas: ['D8'] } } } : null),
+    sql: { exec: (q, x) => ({ toArray: () => (/ev_gente/.test(q) && x === '512' ? [{ sv: 'CH' }] : /FROM avisos/.test(q) ? [{ cuerpo: '{"sv":"FFA"}' }] : []) }) } };
+  const ex = BZ.extrasDe(oFalso, items);
+  ok(ex.svs['sim:cal:512'] === 'CH' && ex.svs['sim:reporte:512'] === 'CH' && ex.svs['sim:sup:1574235120339132426:dlx'] === 'FFA'
+    && JSON.stringify(ex.piezas['sim:tcol:dragon']) === '["P9","D8"]', 'extrasDe(): el servidor de cada evento (ev_gente, el anuncio) y las piezas de la colección', JSON.stringify(ex));
+  ok(JSON.stringify(BZ.extrasDe({ sql: { exec: () => { throw new Error('sin tabla'); } }, leer: () => null }, items)) === '{"svs":{},"piezas":{},"imgs":{}}',
+    'sin las tablas: nada (cada aviso va sin imagen), nunca un error');
+  const oImg = { persona: (k) => (k === 'p:konan' ? '{"cs":["servidor","competitivo"]}' : k === 'p:otro' ? '{"cs":["servidor"]}' : null),
+    claveDe: (q) => (q === '222222222222222222' ? 'otro' : ''),
+    sql: { exec: (q, a) => ({ toArray: () => (/FROM posts/.test(q) ? [{ cuerpo: '{"vis":{"img":"https://x.r2.dev/afiches/1.jpg"}}' }]
+      : /FROM crews/.test(q) && a === 'c1' ? [{ logo: 'https://x.r2.dev/logos-crews/c1.png' }] : /FROM crews/.test(q) ? [{ logo: 'esc:dragon' }]
+        : /FROM fondos/.test(q) ? [{ url: 'https://x.r2.dev/fondos/q.webp' }] : []) }) } };
+  const ex2 = BZ.extrasDe(oImg, [
+    { clave: 'sup:1574235120339132426:x', tipo: 'suplente' }, { clave: 'crew-prueba:c1', tipo: 'crew' }, { clave: 'crew-nueva:Dragones', tipo: 'crew' },
+    { clave: 'fondo', tipo: 'fondo', titulo: '🖼️ Tu fondo ya se ve', quien: Q }, { clave: 'fondo', tipo: 'fondo', titulo: '🖼️ Tu fondo no se aprobó', quien: Q },
+    { clave: 'libre:9', tipo: 'libre', cara: 'konan' }, { clave: 'ref:jugo:222222222222222222', tipo: 'ref' }], T0);
+  ok(ex2.imgs['sup:1574235120339132426:x'] === 'https://x.r2.dev/afiches/1.jpg' && ex2.imgs['crew-prueba:c1'] === 'https://x.r2.dev/logos-crews/c1.png'
+    && !ex2.imgs['crew-nueva:Dragones'] && ex2.imgs.fondo === 'https://x.r2.dev/fondos/q.webp'
+    && ex2.imgs['libre:9'] === BV.R2 + '/konan/competitivo.webp?v=20261128' && ex2.imgs['ref:jugo:222222222222222222'] === BV.R2 + '/otro/servidor.webp?v=20261128',
+  'imgs: el afiche del cupo, el logo de la crew (un escudo armado no es una imagen), tu fondo aprobado, la carta de quien te retó y la de tu invitado', JSON.stringify(ex2.imgs));
   ok(BV.cartaDeAviso({ titulo: '📈 Subiste a rango A' }, ['servidor', 'competitivo']) === 'competitivo'
     && BV.cartaDeAviso({ titulo: 'Desbloqueaste tu tarjeta Temporada' }, ['temporada']) === 'temporada'
     && BV.cartaDeAviso({ titulo: 'x' }, []) === '', 'qué carta va al lado: la que nombra, la del rango, o ninguna si no tiene');
@@ -122,7 +219,7 @@ export async function probar(ok) {
   ok(gal.length === 2 && gal[0].items[0].media.url === IMG.FRANJAS.vitrina && gal[1].items.length === 4
     && gal[1].items[0].media.url === 'https://x.r2.dev/tienda/piezas/arte1/AP2.png', 'la franja y una galería con sus cuatro imágenes');
   t = V.textoV2(mv);
-  ok(t.includes('~~4.000~~ **3.200** PdT · tu oferta −20 %') && t.includes('**Borde de fuego** · Efecto de carta · Micrófono de Oro — **60.000** PdT')
+  ok(t.includes('~~4.000~~ **3.200** PdT · tu oferta −20 %') && t.includes('**Borde de fuego** · Efecto de carta · Micrófono de Oro: **60.000** PdT')
     && t.includes('4 artículos tapados') && t.includes('12:00 AM ET'), 'nombre, lugar, rareza y precio (con tu oferta), las tapadas y cuándo cambia', t);
   ok(V.piezas(mv, 2).some((b) => b.url === BB.URL_TIENDA && /Ver más/.test(b.label)) && (mv.flags & V.EFIMERO) && !V.medir(mv).problemas.length,
     '«Ver más en la Tienda», efímero, y entra');
@@ -144,6 +241,26 @@ export async function probar(ok) {
   r = await BB.tarjeta({ tarjeta: async () => null }, Q);
   ok(V.textoV2(r).includes('Todavía no tienes tarjeta') && V.piezas(r, 2).some((b) => b.url === V.URL_VINCULAR), 'sin carta: los dos pasos y el botón para vincularte');
   ok(V.textoV2(await BB.tarjeta({}, Q)).includes('prueba de nuevo'), 'sin el Worker: «prueba de nuevo»');
+
+  // ── 5b. ⭐ «Ponle nota» (el menú de cada aviso de calificar) ───────────────────────────────────────────────────────────
+  env = envCon({ calificar: (b) => ({ ok: true, nota: b.nota, drop: true }) });
+  r = await BB.calificar(env, Q, '512', '4');
+  t = V.textoV2(r);
+  ok(env.pedidos[0][0] === 'calificar' && JSON.stringify(env.pedidos[0][1]) === JSON.stringify({ quien: Q, ev: '512', nota: 4 }),
+    'califica por la MISMA ruta del objeto que la página (`/calificar`, con quién, el evento y la nota)');
+  ok(t.includes('Le pusiste 4 de 5') && t.includes('★★★★☆') && t.includes('Te llevas un Drop') && V.piezas(r, 2).some((b) => b.custom_id === 'dd:mis')
+    && (r.flags & V.EFIMERO), 'la primera vez: la nota, el Drop y «Abrir mis drops», sólo para ti');
+  t = V.textoV2(BB.mensajeNota({ ok: true, nota: 2, drop: false }, 2));
+  ok(t.includes('Le pusiste 2 de 5') && t.includes('Cambiaste tu nota'), 'si ya había puesto nota: la cambia, sin otro Drop');
+  ok(V.textoV2(BB.mensajeNota({ error: 'cerrado' })).includes('ya cerró') && V.textoV2(BB.mensajeNota({ error: 'no_jugaste' })).includes('jugaron'),
+    'el evento cerrado y quien no jugó: lo dice');
+  env = envCon({});
+  ok(V.textoV2(await BB.calificar(env, Q, '512', '9')).includes('ya no anda') && V.textoV2(await BB.calificar(env, Q, 'x', '3')).includes('ya no anda')
+    && !env.pedidos.length, 'una nota o un evento que no son: ni se le pregunta al objeto');
+  const iNota = { application_id: 'app', token: 'tok', member: { user: { id: Q } }, data: { custom_id: 'bzn:nota:512', values: ['5'], component_type: 3 } };
+  let pen = null;
+  BZ.botonWorker(iNota, envCon({ calificar: (b) => ({ ok: true, nota: b.nota, drop: true }) }), null, { pensando: (tr) => { pen = tr; return new Response('{}'); } });
+  ok(pen && V.textoV2(await pen()).includes('Le pusiste 5 de 5'), 'por el Worker: el menú `bzn:nota:<evento>` llega a calificar()');
 
   // ── 6. el Worker ──────────────────────────────────────────────────────────────────────────────────────────────────
   const i = (id) => ({ application_id: 'app', token: 'tok', channel_id: '900000000000000001', member: { user: { id: Q } }, data: { custom_id: id } });

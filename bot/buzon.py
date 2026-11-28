@@ -124,9 +124,27 @@ def _hora_et(ms):
     return dt.datetime.fromtimestamp(ms / 1000, z).strftime('%d/%m %I:%M %p ET')
 
 
+def portadas(arch=None, dias=3):
+    """🎬 `{rid: portada}` de los shorts de los últimos `dias` (el archivo público de R2, como Publicaciones: bot/muro.py):
+    el aviso «tu batalla ya tiene video» lleva al costado la portada de ESA batalla (Dlx, 28/11/2026: «que sean
+    dependientes de lo que sea la notificación»). Sin red o sin archivo, `{}`: el aviso va con otra imagen o sin ella."""
+    try:
+        import datetime as dt
+        import muro
+        desde = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=dias)
+        out = {}
+        for y in muro.shorts_muro(muro._shorts_r2() if arch is None else arch):
+            t = dt.datetime.fromisoformat(str(y.get('t') or '').replace('Z', '+00:00'))
+            if y.get('rid') and str(y.get('portada') or '').startswith('https://') and t >= desde:
+                out[y['rid']] = y['portada']
+        return dict(list(out.items())[-60:])
+    except Exception:                                     # noqa: BLE001
+        return {}
+
+
 def correr(s, w, aplicar, forzar=False):
     """`w(cuerpo) -> dict` le habla al objeto; `s` es la sesión de Discord. Devuelve el resumen."""
-    r = w({'fase': 'ronda', 'simular': not aplicar, 'forzar': bool(forzar)})
+    r = w({'fase': 'ronda', 'simular': not aplicar, 'forzar': bool(forzar), 'portadas': portadas()})
     if not r or r.get('error'):
         print('   ⚠️ el objeto no contestó la ronda: %s' % (r or {}).get('error', 'sin respuesta'))
         return None
@@ -326,6 +344,12 @@ def _self_check():
         return {'ok': True}
     ok(simular_prueba(s4, w2, tanda=2, tipos=[]) == 0 and [c['fase'] for c in al] == ['simular', 'ronda', 'hecho']
        and al[0]['tanda'] == 2 and al[1]['forzar'] is True, '--simular: los avisos, la ronda forzada y la confirmación')
+    import datetime as _dt
+    _h = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=29)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    _arch = [{'url': 'https://x/a.mp4', 'hasta': _h, 'nombres': ['A + B'], 'ev': 'LA LLAVE', 'k': 3, 'portada': 'https://x.r2.dev/reels/a/3.jpg'},
+             {'url': 'https://x/b.mp4', 'hasta': '2020-01-01T00:00:00Z', 'nombres': ['C'], 'ev': 'VIEJO', 'k': 1, 'portada': 'https://x.r2.dev/b.jpg'}]
+    ok(portadas(_arch) == {'ul-lallave-3': 'https://x.r2.dev/reels/a/3.jpg'} and portadas([{'roto': 1}]) == {},
+       'las portadas de los shorts recientes para «tu batalla ya tiene video» (las viejas no; un archivo roto, ninguna)')
     al.clear()
     ok(limpiar(s4, w2) == 0 and ('DELETE', '/channels/700000000000000009', None,
                                  {'X-Audit-Log-Reason': 'Liga Global: buzón'}) in s4.pedidos,

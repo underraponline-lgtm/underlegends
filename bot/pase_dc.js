@@ -25,6 +25,10 @@
  *    `bot/paginas/discord/pase/`, las sirve Pages). Si se redibujan, se sube `IMG_V`: Discord guarda por dirección.
  */
 import * as V from './vista.js';
+// 🎀 la decoración de DRA (28/11/2026, Dlx: «hazlo más bonito… las decoraciones de los mensajes, las líneas»): el título
+// en cuadraditos o `## __Tu Pase__`, el nivel en **__negrita subrayada__**, el punto blanco y el rosa. El cartel vive en
+// #pase-rapero de DRA, pero el servidor llega con cada clic (`g`): afuera de DRA, los emojis en unicode (bot/deco.js)
+import * as D from './deco.js';
 
 export const ACCIONES = ['pse:pase', 'pse:tareas', 'pse:track'];
 export const GUILD_DRA = '841017460341604382';
@@ -150,15 +154,16 @@ export function filaPase(cual) {
 const efimero = (dentro, cual) => V.mensaje({ familia: 'pase', color: COLOR_PASE, dentro, filas: [filaPase(cual)], efimero: true });
 
 // ── 🎫 «Mi Pase» ─────────────────────────────────────────────────────────────────────────────────────────────────────
-export function mensajePase(p, ahora = Date.now()) {
+export function mensajePase(p, ahora = Date.now(), g = GUILD_DRA) {
   const pre = antes(p);
   if (pre) return pre;
-  const g = progreso(p), prem = tienePremium(p, ahora);
+  const gd = g, prem = tienePremium(p, ahora);
+  g = progreso(p);
   const dentro = [];
   const plan = prem
     ? '💎 **Pase Premium**' + (p.boost ? ' · +' + p.boost + ' % de XP en cada Tarea' : '') + (p.premium && p.premium.prueba ? ' · de prueba' : '')
     : '🆓 **Pase gratis**' + (p.boost ? ' · con el Premium sumas un ' + p.boost + ' % más de XP y la fila 💎' : '');
-  dentro.push(V.T(`## 🎫 Nivel ${g.nivel} de ${g.niveles}\n${plan}`));
+  dentro.push(V.T(D.titulo('Tu Pase', { g: gd, emoji: D.e('corona', gd) }) + '\n' + D.punto(D.fuerte(`Nivel ${g.nivel} de ${g.niveles}`) + ' · ' + plan, { g: gd })));
   if (g.max) {
     const cada = p.cada || [];
     dentro.push(V.T(`\`${barra(1)}\` **¡Completaste el Pase!**` + (p.salon ? ` · entraste al Salón del Pase en el puesto **#${p.salon}**` : '')
@@ -170,10 +175,10 @@ export function mensajePase(p, ahora = Date.now()) {
   const prox = [];
   for (let n = g.nivel + 1; n <= g.niveles && prox.length < PROXIMOS; n++) prox.push(n);
   if (prox.length) {
-    dentro.push(V.sep(), V.T('### 🎁 Lo que viene'));
+    dentro.push(V.sep(), V.T('### ' + D.e('estrella', gd) + ' __Lo que viene__'));
     for (const n of prox) {
       const libre = deNivel(p.premios, n), pp = deNivel(p.fila_premium, n);
-      const lineas = [`**Nivel ${n}**`];
+      const lineas = [D.e('rosa', gd) + ' ' + D.fuerte(`Nivel ${n}`)];
       if (libre) lineas.push('🆓 ' + premioConPuntos(libre));
       if (pp) lineas.push('💎 ' + premioTexto(pp, true) + (prem ? '' : ' 🔒'));
       // la imagen: el premio gratis si es algo más que Puntos; si no, el de la fila Premium
@@ -201,10 +206,10 @@ export function temporadaQueFaltan(ts) {
 /** ¿Corre la XP doble ahora? (`doble`: `[[desde, hasta, ×], …]`) → el multiplicador, o 0 */
 export const dobleAhora = (p, ahora = Date.now()) => ((p.doble || []).find((d) => ahora >= d[0] && ahora < d[1]) || [0, 0, 0])[2];
 
-export function mensajeTareas(p, ahora = Date.now(), como = true) {
+export function mensajeTareas(p, ahora = Date.now(), como = true, g = GUILD_DRA) {
   const pre = antes(p);
   if (pre) return pre;
-  const dentro = [V.T('## 🎯 Tus Tareas\n-# Cada una da XP una vez; el nivel sale de la XP.'
+  const dentro = [V.T(D.titulo('Tus Tareas', { g, emoji: '🎯' }) + '\n-# Cada una da XP una vez; el nivel sale de la XP.'
     + (dobleAhora(p, ahora) ? ` ⚡ **Esta semana la XP vale ×${dobleAhora(p, ahora)}.**` : ''))];
   const bloque = (titulo, ts) => { dentro.push(V.sep(), V.T(`### ${titulo}\n` + ts.map((t) => lineaTarea(t, como)).join('\n'))); };
   const bien = (p.bienvenida || []).filter((t) => !t.hecha);
@@ -226,7 +231,7 @@ export function mensajeTareas(p, ahora = Date.now(), como = true) {
   }
   const m = efimero(dentro, 'tareas');
   // 📏 si no entra en las 4.000 letras de Discord, sin las explicaciones (las tiene la página)
-  return como && V.medir(m).letras > V.TOPES.letras - 200 ? mensajeTareas(p, ahora, false) : m;
+  return como && V.medir(m).letras > V.TOPES.letras - 200 ? mensajeTareas(p, ahora, false, g) : m;
 }
 
 // ── 🗺️ «El track» ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -252,12 +257,13 @@ export function grandes(p, desde, n = 3) {
   return (p.premios || []).filter((x) => x && x[0] > desde && x[2]).slice(0, n);
 }
 
-export function mensajeTrack(p, ahora = Date.now()) {
+export function mensajeTrack(p, ahora = Date.now(), gd = GUILD_DRA) {
   const pre = antes(p);
   if (pre) return pre;
   const g = progreso(p), prem = tienePremium(p, ahora);
   const tira = tiraTrack(g.nivel, g.niveles);
-  const dentro = [V.T(`## 🗺️ El track · nivel ${g.nivel} de ${g.niveles}\n\`${tira}\`\n-# Llevas el ${Math.round(100 * g.nivel / g.niveles)} % del Pase`
+  const dentro = [V.T(D.titulo('El track', { g: gd, emoji: '🗺️' }) + '\n' + D.fuerte(`Nivel ${g.nivel} de ${g.niveles}`)
+    + `\n\`${tira}\`\n-# Llevas el ${Math.round(100 * g.nivel / g.niveles)} % del Pase`
     + (g.max ? ' · ¡completo!' : ` · ${num(g.falta)} XP para el nivel ${g.nivel + 1}`))];
   const lineas = [];
   if (g.nivel === 0) lineas.push('📍 **Nivel 0 · estás acá** · con tu primera Tarea arrancas');
@@ -273,7 +279,7 @@ export function mensajeTrack(p, ahora = Date.now()) {
   const ult = ventana(g.nivel, g.niveles).slice(-1)[0] || g.nivel;
   const gr = grandes(p, ult);
   if (gr.length) {
-    dentro.push(V.sep(), V.T('### 🏆 Los grandes que vienen'),
+    dentro.push(V.sep(), V.T('### ' + D.e('trofeo1', gd) + ' __Los grandes que vienen__'),
       V.galeria(gr.map((x) => ({ media: { url: imagenPremio(x) }, description: `Nivel ${x[0]} · ${premioTexto(x)}`.slice(0, 1000) }))),
       V.T(gr.map((x) => `**${x[0]}** · ${premioTexto(x)}`).join('\n')));
   } else if (g.max) {
@@ -283,11 +289,11 @@ export function mensajeTrack(p, ahora = Date.now()) {
   return efimero(dentro, 'track');
 }
 
-/** La vista de una acción (`pase`, `tareas` o `track`), con el Pase de `paseDe()` */
-export function vista(accion, p, ahora = Date.now()) {
-  if (accion === 'tareas') return mensajeTareas(p, ahora);
-  if (accion === 'track') return mensajeTrack(p, ahora);
-  return mensajePase(p, ahora);
+/** La vista de una acción (`pase`, `tareas` o `track`), con el Pase de `paseDe()`. `g`: el servidor donde se tocó */
+export function vista(accion, p, ahora = Date.now(), g = GUILD_DRA) {
+  if (accion === 'tareas') return mensajeTareas(p, ahora, true, g);
+  if (accion === 'track') return mensajeTrack(p, ahora, g);
+  return mensajePase(p, ahora, g);
 }
 
 // ── 🔌 lo que llama el Worker ────────────────────────────────────────────────────────────────────────────────────────
@@ -301,6 +307,6 @@ export function boton(i, env, ctx, a) {
   if (!ACCIONES.includes('pse:' + accion)) return a.aviso(TXT.boton, [V.enlace('Abrir mi Pase', URL_PASE, '🎫')]);
   const yo = a.idDe(i);
   if (!yo) return a.aviso(TXT.quien);
-  const trabajo = async () => vista(accion, await a.alObjeto(env, 'pase', { quien: yo }));
+  const trabajo = async () => vista(accion, await a.alObjeto(env, 'pase', { quien: yo }), Date.now(), String((i && i.guild_id) || ''));
   return a.esEfimero(i) ? a.actualizarLuego(i, ctx, trabajo, 'pase') : a.pensandoYEditar(i, ctx, trabajo, 'pase');
 }

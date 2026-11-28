@@ -18,6 +18,8 @@
 import * as V from './vista.js';
 import * as BV from './buzon_vista.js';
 import * as IMG from './buzon_img.js';
+// 🎀 la decoración de DRA (28/11/2026): el título, el punto blanco, la línea. Todo esto se toca en un hilo de DRA
+import * as D from './deco.js';
 
 export const HUB = 'https://underlegends.pages.dev';
 export const URL_TIENDA = HUB + '/freestyle-rap/tienda';
@@ -25,7 +27,9 @@ export const URL_DROPS = HUB + '/freestyle-rap/?drops=1';
 export const URL_TARJETAS = HUB + '/freestyle-rap/tarjetas';
 //: los drops del día que reclama el botón: el de la Tienda y el del Pase (los dos son uno por día y de los Miembros)
 export const DROPS_DIA = ['tienda', 'pase'];
-export const ACCIONES = ['drop', 'vit', 'card'];
+export const ACCIONES = ['drop', 'vit', 'card', 'nota'];
+//: el servidor de estas respuestas (el hilo del buzón vive en DRA): los emojis de DRA se ven
+const G = D.DRA;
 export const VITRINA_N = 4;
 //: lo que dice cada pieza de dónde va (como la Tienda: `RANURA` y `LUGARES_F` de web/src/tienda3.jsx)
 export const LUGAR = { aro: 'Aro', deco: 'Decoración', nom: 'Nombre', carta: 'Efecto de carta', perfil: 'Perfil', serv: 'Nombre',
@@ -82,7 +86,7 @@ export function mensajeDrop(res, ahora = Date.now(), img = IMG) {
     const r = x.r || {};
     const nom = r.nombre || BV.RAREZAS[Number(r.rareza) || 0] || '';
     const que = r.star ? 'Star Dragon' : 'Drop';
-    return DE[x.fuente][0] + ' **' + DE[x.fuente][2] + ' · ' + que + ' ' + nom + '** — te llevas ' + premio(r) + '.'
+    return DE[x.fuente][0] + ' **' + DE[x.fuente][2] + ' · ' + que + ' ' + nom + '**: te llevas ' + premio(r) + '.'
       + (!r.titulo && r.repe ? '\n-# Te tocó «' + String(r.repe).slice(0, 40) + '», que ya es tuyo: va en Puntos.' : '')
       + (r.sin_tope ? '\n-# Esta semana ya pasaste el tope: lo de arriba de 10.000 va a la mitad.' : '');
   };
@@ -91,8 +95,8 @@ export function mensajeDrop(res, ahora = Date.now(), img = IMG) {
     const dijo = ya.filter((x) => x.r && x.r.nombre);
     return V.mensaje({ efimero: true, color: V.COLOR.mag, filas,
       dentro: [ban ? V.galeria({ media: { url: ban }, description: 'Tu drop diario' }) : null,
-        V.T('### ✅ Ya reclamaste tu drop de hoy'
-          + (dijo.length ? '\n' + dijo.map((x) => DE[x.fuente][0] + ' ' + DE[x.fuente][1] + ': ' + x.r.nombre + ' · ' + premio(x.r)).join('\n') : '')
+        V.T('### ' + D.e('check', G) + ' Ya reclamaste tu drop de hoy'
+          + (dijo.length ? '\n' + D.puntos(dijo.map((x) => DE[x.fuente][0] + ' ' + DE[x.fuente][1] + ': ' + x.r.nombre + ' · ' + premio(x.r)), { g: G }) : '')
           + '\n' + cuando)] });
   }
   const mejor = nuevos.reduce((a, x) => (Number(x.r.rareza) > Number(a.r.rareza) ? x : a), nuevos[0]);
@@ -103,9 +107,10 @@ export function mensajeDrop(res, ahora = Date.now(), img = IMG) {
     .concat(res.filter((x) => x.error === 'verificate').map((x) => '-# 🔒 ' + DE[x.fuente][1] + ' es de los Miembros de DRA.'));
   return V.mensaje({ efimero: true, color: BV.RAREZA_COLOR[rz], filas,
     dentro: [V.galeria({ media: { url: gif }, description: 'Drop abierto: ' + (BV.RAREZAS[rz] || '') }),
-      V.T('### 🎁 ' + (nuevos.length === 1 ? 'Tu drop del día' : 'Tus ' + nuevos.length + ' drops del día') + '\n'
-        + nuevos.map(linea).join('\n')),
-      V.T('✅ **Ya está en tu Inventario.**' + (nuevos.some((x) => x.r.titulo) ? ' Los títulos van en Colección → Títulos.' : '')
+      V.T(D.titulo(nuevos.length === 1 ? 'Tu drop del día' : 'Tus ' + nuevos.length + ' drops del día', { g: G, emoji: '🎁' }) + '\n'
+        + D.puntos(nuevos.map(linea), { g: G })),
+      V.T(D.linea(G) + '\n' + D.e('check', G) + ' ' + D.fuerte('Ya está en tu Inventario.')
+        + (nuevos.some((x) => x.r.titulo) ? ' Los títulos van en Colección → Títulos.' : '')
         + '\n' + notas.concat([cuando]).join('\n'))] });
 }
 
@@ -176,19 +181,19 @@ export function mensajeVitrina(S, ahora = Date.now(), img = IMG) {
   for (let k = fotos.length, f = fotos.length; f && k < VITRINA_N && k < f + v.tapadas && tapa; k++) {
     fotos.push({ media: { url: tapa }, description: 'Un artículo tapado: destápalo en la página' });
   }
-  const linea = (x) => '**' + x.n + '** · ' + (x.lugar ? x.lugar + ' · ' : '') + (BV.RAREZAS[x.rz] || '') + ' — '
+  const linea = (x) => '**' + x.n + '** · ' + (x.lugar ? x.lugar + ' · ' : '') + (BV.RAREZAS[x.rz] || '') + ': '
     + (x.oferta && x.oferta.gratis ? '✓ te salió gratis'
       : x.oferta ? '~~' + miles(x.precio) + '~~ **' + miles(x.oferta.precio) + '** PdT · tu oferta −' + x.oferta.desc + ' %'
         : x.precio ? '**' + miles(x.precio) + '** PdT' : '**Gratis**');
   const prox = BV.medianocheET(ahora);
   return V.mensaje({ efimero: true, color: V.COLOR.mag, filas,
     dentro: [ban ? V.galeria({ media: { url: ban }, description: 'La vitrina de hoy' }) : null,
-      V.T('### 🛍️ La vitrina de hoy'),
+      V.T(D.titulo('La vitrina de hoy', { g: G, emoji: '🛍️' })),
       fotos.length ? V.galeria(...fotos) : null,
-      v.piezas.length ? V.T(v.piezas.map(linea).join('\n')) : null,
+      v.piezas.length ? V.T(D.puntos(v.piezas.map(linea), { g: G })) : null,
       v.tapadas ? V.T('🎁 **' + (v.tapadas === 1 ? '1 artículo tapado' : v.tapadas + ' artículos tapados') + '**: destápalos gratis en la '
         + 'página. Puede salir la pieza con descuento, Puntos de Tienda, un Drop o la pieza gratis.') : null,
-      V.T('-# ' + v.total + ' piezas hoy · la vitrina cambia a las 12:00 AM ET (' + BV.falta(prox - ahora) + ')')] });
+      V.T(D.linea(G) + '\n-# ' + v.total + ' piezas hoy · la vitrina cambia a las 12:00 AM ET (' + BV.falta(prox - ahora) + ')')] });
 }
 
 export async function vitrina(env, quien, ahora = Date.now(), img = IMG) {
@@ -210,6 +215,31 @@ export async function tarjeta(H, quien) {
   return { flags: V.V2 | V.EFIMERO, components: comps, allowed_mentions: { parse: [] } };
 }
 
+// ═══ ⭐ la nota de un evento («Ponle nota», el menú de cada aviso de calificar: bot/buzon_vista.js `menuNota()`) ═══════
+//: lo que contesta el objeto (`calificar()` de bot/avisos.js, la MISMA ruta que la página) cuando no se puede
+export const NOTA_NO = {
+  cerrado: 'Ese evento ya cerró: se califica hasta 3 días después de jugarlo.',
+  no_jugaste: 'Sólo le ponen nota los que jugaron ese evento.',
+};
+/** Lo que se contesta después de calificar (efímero). `r`: lo del objeto; `nota`: 1 a 5. Pura. */
+export function mensajeNota(r, nota) {
+  const x = r || {};
+  if (!x.ok) return aviso(NOTA_NO[x.error] || FALLO);
+  const n = Math.max(1, Math.min(5, Number(x.nota || nota) || 1));
+  const estrellas = '★'.repeat(n) + '☆'.repeat(5 - n);
+  return V.mensaje({ efimero: true, color: V.COLOR.amar, filas: x.drop ? [[V.boton('Abrir mis drops', 'dd:mis', 2, { emoji: { name: '🐉' } })]] : [],
+    dentro: [V.T('### ' + D.e('estrella', G) + ' Le pusiste ' + n + ' de 5\n`' + estrellas + '` ' + D.suave(BV.NOTAS[n - 1]) + '\n'
+      + (x.drop ? D.punto(D.fuerte('Te llevas un Drop') + ': ya está en tu Inventario para abrir.', { g: G, emoji: '🐉' })
+        : '-# Cambiaste tu nota. El Drop se da una vez por evento, y ése ya lo tienes.'))] });
+}
+/** ⭐ Califica el evento `ev` con `nota` para `quien`: la misma ruta del objeto que usa la página (`/calificar`) */
+export async function calificar(env, quien, ev, nota) {
+  if (!QUIEN.test(String(quien || ''))) return aviso('No pude saber quién eres: prueba de nuevo.');
+  const n = Number(nota);
+  if (!/^\d{1,7}$/.test(String(ev || '')) || !Number.isInteger(n) || n < 1 || n > 5) return aviso('Ese menú ya no anda.');
+  return mensajeNota(await alObjeto(env, 'calificar', { quien: String(quien), ev: String(ev), nota: n }), n);
+}
+
 // ═══ el Worker ═════════════════════════════════════════════════════════════════════════════════════════════════════
 /** El trabajo de cada botón: una promesa del mensaje a mostrar. `H`: lo del Worker (`tarjeta`). */
 export function trabajo(accion, i, env, H, ahora) {
@@ -217,6 +247,7 @@ export function trabajo(accion, i, env, H, ahora) {
   if (accion === 'drop') return reclamarDrop(env, quien, ahora);
   if (accion === 'vit') return vitrina(env, quien, ahora);
   if (accion === 'card') return tarjeta(H, quien);
+  if (accion === 'nota') return calificar(env, quien, String((i.data && i.data.custom_id) || '').split(':')[2], ((i.data && i.data.values) || [])[0]);
   return Promise.resolve(aviso('Ese botón ya no anda.'));
 }
 

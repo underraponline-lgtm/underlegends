@@ -63,6 +63,10 @@ except Exception:
 SCR = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(SCR)
 sys.path.insert(0, SCR)
+# 🎀 la decoración de DRA (28/11/2026, Dlx: «hazlo más bonito… las decoraciones, las líneas»): el catálogo de bot/deco.js.
+# El foro vive en DRA: sus emojis se ven
+import deco as DECO  # noqa: E402
+G = DECO.DRA
 FORO = '1575848965503721523'
 HUB = 'https://underlegends.pages.dev'
 API = 'https://discord.com/api/v10'
@@ -240,7 +244,8 @@ def _limpio(s, n=90):
 
 
 def linea(e):
-    """Un evento: «**27/11** · 9:20 PM ET · **NOMBRE**» y abajo el video entero, la llave y cuántas batallas."""
+    """Un evento: «**27/11** · 9:20 PM ET · **NOMBRE**» y abajo el video entero, la llave y cuántas batallas. 🎀 En una
+    cita, con el punto blanco de DRA (como la bienvenida de DRA)."""
     d = str(e.get('dia') or '')
     fecha = '%s/%s' % (d[8:10], d[5:7]) if re.fullmatch(r'\d{4}-\d{2}-\d{2}', d) else ''
     h = _hora(e.get('ini'))
@@ -252,7 +257,7 @@ def linea(e):
     n = int(e.get('n') or 0)
     if n:
         partes.append('%d %s' % (n, 'batalla' if n == 1 else 'batallas'))
-    return cab + '\n' + ' · '.join(partes)
+    return DECO.punto(cab + '\n' + ' · '.join(partes), G)
 
 
 def meses(eventos):
@@ -271,15 +276,17 @@ def meses(eventos):
 
 def titulo(sv, S):
     x = S.get(sv) or {}
-    return ('[%s] %s — eventos grabados' % (x.get('sigla') or sv, x.get('nombre') or sv))[:100]
+    return ('[%s] %s · eventos grabados' % (x.get('sigla') or sv, x.get('nombre') or sv))[:100]
 
 
 def _cabecera(sv, S, eventos):
     x = S.get(sv) or {}
     n = len(eventos)
     # sin repetir el título: Discord ya lo muestra arriba del post
-    intro = ('**%s** · Tier %d · %d %s grabado%s\nCada evento entero en YouTube y sus batallas en la página: con tu Pase, todas enteras.'
-             % (_limpio(x.get('nombre') or sv, 80), x.get('tier', 1), n, 'evento' if n == 1 else 'eventos', '' if n == 1 else 's'))
+    intro = ('%s **__%s__** · Tier %d · %d %s grabado%s\n%s\n%s'
+             % (DECO.e('mic', G), _limpio(x.get('nombre') or sv, 80), x.get('tier', 1), n, 'evento' if n == 1 else 'eventos', '' if n == 1 else 's',
+                DECO.punto('Cada evento entero en YouTube y sus batallas en la página: con tu Pase, ' + DECO.suave('todas enteras') + '.', G),
+                DECO.linea(G)))
     return [_galeria(alt_de(sv, S)), {'type': 10, 'content': intro}]
 
 
@@ -314,6 +321,12 @@ def _mensaje(color, dentro):
     return {'flags': V2, 'allowed_mentions': {'parse': []}, 'components': [{'type': 17, 'accent_color': color, 'components': dentro}]}
 
 
+def mes_tit(nom, sigue=False):
+    """🎀 El separador de un mes: `### 📅 __NOVIEMBRE 2026__` (el calendario blanco de DRA; el animado dice «BEST»), con
+    «· sigue» si viene de otro mensaje"""
+    return '### %s __%s__%s' % (DECO.e('evento', G), nom, ' · sigue' if sigue else '')
+
+
 def mensajes(sv, eventos, S):
     """Los mensajes del post de `sv`: el primero con la imagen y la cabecera, y los meses con sus eventos; lo que no entra
     sigue en otro mensaje (con «· sigue» en el mes partido). Cada uno entra en los topes de Discord."""
@@ -337,7 +350,7 @@ def mensajes(sv, eventos, S):
         bloque, sigue = [], False
         for e in evs:
             ln = linea(e)
-            tit = '**%s**%s' % (nom, ' · sigue' if sigue else '')
+            tit = mes_tit(nom, sigue)
             prueba = '\n\n'.join([tit] + bloque + [ln])
             if not lugar(len(prueba), 2):
                 if bloque:
@@ -347,7 +360,7 @@ def mensajes(sv, eventos, S):
                 bloque = []
             bloque.append(ln)
         if bloque:
-            tit = '**%s**%s' % (nom, ' · sigue' if sigue else '')
+            tit = mes_tit(nom, sigue)
             if not lugar(len('\n\n'.join([tit] + bloque)), 2):
                 cerrar()
             poner('\n\n'.join([tit] + bloque))
@@ -359,12 +372,13 @@ def mensajes(sv, eventos, S):
 
 def guia():
     """📌 El post fijado: qué hay acá y qué da el Pase."""
-    t = ('## 📌 Cómo funciona\n'
-         'Acá está cada evento grabado de la Liga, un post por servidor y un mes debajo del otro.\n\n'
-         '**Con el Pase T** escuchas en la página todas las batallas enteras y la grabación completa de cada evento, y acá '
-         'tienes el video entero de YouTube.\n\n'
-         '**Sin el Pase**, en la página de cada evento escuchas 30 segundos de cada batalla. Si rapeaste en ese evento, tu '
-         'batalla suena entera, gratis: entra con Discord.\n\n'
+    t = (DECO.titulo('Cómo funciona', G, emoji='📌') + '\n'
+         'Acá está cada evento grabado de la Liga, un post por servidor y un mes debajo del otro.\n'
+         + DECO.linea(G) + '\n'
+         + DECO.punto('**__Con el Pase T__** escuchas en la página todas las batallas enteras y la grabación completa de cada evento, y acá '
+                      'tienes el video entero de YouTube.', G) + '\n>\n'
+         + DECO.punto('**__Sin el Pase__**, en la página de cada evento escuchas 30 segundos de cada batalla. Si rapeaste en ese evento, tu '
+                      'batalla suena entera, gratis: entra con Discord.', G) + '\n\n'
          '🏷️ Filtra con las etiquetas: el Tier del servidor y el tipo de evento.\n'
          '💎 [Hazte Premium](%s/freestyle-rap/pase/premium) · 📅 [Los eventos de la Liga](%s/freestyle-rap/eventos)' % (HUB, HUB))
     alt = 'Portada: cómo funcionan los eventos grabados de la Liga Global'
@@ -699,7 +713,8 @@ def _auto():
     if [m[1] for m in M] != ['NOVIEMBRE 2026', 'OCTUBRE 2026'] or [e['ev'] for e in M[0][2]] != ['c', 'a']:
         fallas.append('meses(): el mes más nuevo arriba y el evento más nuevo primero: %r' % [(m[1], [e['ev'] for e in m[2]]) for m in M])
     l0 = linea(evs[0])
-    if not (l0.startswith('**27/11** · ') and 'ET' in l0 and 'https://youtu.be/abcdefghijk' in l0 and '/freestyle-rap/llave/701' in l0 and '9 batallas' in l0):
+    # 🎀 en una cita, con el punto blanco de DRA delante (28/11/2026)
+    if not (l0.startswith('> %s **27/11** · ' % DECO.e('punto', G)) and '\n> ▶️ ' in l0 and 'ET' in l0 and 'https://youtu.be/abcdefghijk' in l0 and '/freestyle-rap/llave/701' in l0 and '9 batallas' in l0):
         fallas.append('linea(): %s' % l0)
     l1 = linea(evs[1])
     if 'YouTube: pronto' not in l1 or '@everyone' in l1 or '**raro**' in l1:
@@ -789,7 +804,7 @@ def _auto():
             or 'Evento de nuevos' not in t20 or 'S19' not in t20:
         fallas.append('etiquetas() con 20 servidores: %r' % t20)
     posts, _t = plan(evs + [dict(evs[0], ev='z', sv='NOEXISTE')], S)
-    if set(posts) != {'FFA', GUIA} or posts['FFA']['titulo'] != '[FFA] Freestyle For All — eventos grabados' or not posts[GUIA].get('fijado'):
+    if set(posts) != {'FFA', GUIA} or posts['FFA']['titulo'] != '[FFA] Freestyle For All · eventos grabados' or not posts[GUIA].get('fijado'):
         fallas.append('plan(): un post por servidor conocido, más la guía fijada')
     if posts['FFA']['huella'] != plan(evs, S)[0]['FFA']['huella'] or posts['FFA']['huella'] == plan(evs[:2], S)[0]['FFA']['huella']:
         fallas.append('huella(): igual con lo mismo, distinta si entra un evento')

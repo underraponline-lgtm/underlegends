@@ -67,6 +67,7 @@ except AttributeError:
     pass
 
 import paneles_dra as PD  # noqa: E402  el estilo de DRA (el cartel), las fuentes y cómo se encuentra un canal
+import deco as DECO  # noqa: E402  🎀 la decoración de DRA (el título, el punto blanco, la línea): el catálogo de bot/deco.js
 
 #: 🔒 hasta que Dlx apruebe la vista previa: con `False`, `--aplicar` no hace nada (salvo `--prender`)
 ENCENDIDO = False
@@ -1239,7 +1240,7 @@ def texto_ascenso():
         '',
         '👥 Los miembros de tu Discord no son requisito: se recomiendan %s (Tier 1), %s (Tier 2) y %s (Tier 3).'
         % (_mil(rec['1']), _mil(rec['2']), _mil(rec['3'])),
-        'El panel de tu servidor muestra cómo vas —actividad, alcance, calidad y comunidad— y el paso lo decide Dlx.',
+        'El panel de tu servidor muestra cómo vas (actividad, alcance, calidad y comunidad) y el paso lo decide Dlx.',
     ])
 
 
@@ -1407,6 +1408,46 @@ def etiquetas_de(posts, foro, existentes=()):
     return [t for t in quiero if PD._n(t) in ya] + nuevas[:max(libres, 0)]
 
 
+def _es_emoji(c):
+    """¿El renglón arranca con un emoji? (los de la lista de cada publicación: 👥, 🎤, 🏆…)"""
+    import unicodedata
+    return bool(c) and unicodedata.category(c[0]) == 'So'
+
+
+def decorar(texto, g=DECO.DRA):
+    """🎀 Una publicación de los foros con la decoración de DRA (Dlx, 28/11/2026: «hazlo más bonito; mira… las
+    decoraciones de los mensajes, las líneas»). Las PALABRAS no cambian; cambia cómo se ven:
+      · el `## Título` del principio: en cuadraditos si están subidos (bot/deco.js), si no con el dragón de UL y subrayado;
+      · debajo de la bajada (`-# …`), la línea `▬▬▬ 🐉 ▬▬▬`;
+      · cada renglón que es sólo `**Sección**`: el punto rosa y **__negrita subrayada__** (y el que arranca con una
+        sección y sigue, `**🥉 Tier 3** · …`, con el punto rosa);
+      · los renglones de una lista (los que arrancan con un emoji, `· ` o `**1.**`): en una cita, como la bienvenida de DRA,
+        y los de `· `, con el punto blanco.
+    Pura: la usa `publicaciones()`, así la firma de cada post cambia una sola vez y el ciclo edita los que ya están."""
+    out = []
+    ls = str(texto or '').split('\n')
+    for i, l in enumerate(ls):
+        if i == 0 and l.startswith('## '):
+            out.append(DECO.titulo(l[3:].strip(), g, emoji=DECO.e('ul', g)))
+            continue
+        if l.startswith('-# ') and i == 1 and ls[0].startswith('## '):
+            out += [l, DECO.linea(g)]
+            continue
+        m = re.fullmatch(r'\*\*([^*]+)\*\*', l.strip())
+        if m:
+            out.append('%s **__%s__**' % (DECO.e('rosa', g), m.group(1)))
+        elif l.startswith('· '):
+            out.append(DECO.punto(l[2:], g))
+        elif _es_emoji(l) or re.match(r'\*\*\d+\.\*\*', l):
+            out.append('> ' + l)
+        elif l.startswith('**'):
+            # una sección con su texto al lado (`**🥉 Tier 3** · se recomiendan…`): con el punto rosa
+            out.append('%s %s' % (DECO.e('rosa', g), l))
+        else:
+            out.append(l)
+    return '\n'.join(out)
+
+
 def publicaciones(svs, cws, ligas, estado=None, red=True, ctx=None):
     """`[{foro, k, titulo, tags, fijar, html, alt, texto, color, botones, extra}]`: todo lo que tiene que haber en los
     tres foros. Pura salvo los HTML, que leen imágenes (`red=False` en el self-check). `ctx`: lo de `texto_sv()`; los
@@ -1464,6 +1505,9 @@ def publicaciones(svs, cws, ligas, estado=None, red=True, ctx=None):
                     'alt': '%s · %s' % (_limpio(L.get('n')), est), 'texto': texto_liga(L, d),
                     'color': _hex((d or {}).get('color') or VERDE), 'extra': '',
                     'botones': [b for b in bot if b]})
+    # 🎀 la decoración de DRA, a todas (los foros viven en DRA)
+    for p in out:
+        p['texto'] = decorar(p['texto'])
     return out
 
 
@@ -2241,6 +2285,11 @@ def _self_check():
     except OSError:
         ok(False, 'no pude leer guardar.sh o pipeline.py')
     ok(os.path.exists(ESTADO), 'datos/foros_dra.json existe (CI pide que cada archivo de ARCHIVOS esté)')
+    _d = decorar('## Hola\n-# bajada\n\n**Sección**\n👥 gente\n· punto\n**🥉 Tier 3** · algo\ntexto')
+    _sin = re.sub(r'<a?:\w+:\d+> ?', '', _d)
+    ok(_d.split('\n')[0].startswith('## <:ul2_icon_UL:') and '▬▬▬' in _d and '**__Sección__**' in _d and '\n> 👥 gente' in _d
+       and '> <:D_PuntoBlanco_UL:' in _d and 'texto' in _sin.split('\n') and '—' not in texto_ascenso(),
+       '🎀 decorar(): el título, la línea, las secciones, las listas en una cita y el punto blanco; las palabras, iguales')
     ok(ENCENDIDO is False, 'apagado hasta el sí de Dlx')
     print('\n%s' % ('todo bien' if not mal else '%d mal' % mal))
     return mal == 0

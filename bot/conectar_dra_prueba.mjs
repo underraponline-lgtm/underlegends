@@ -52,13 +52,14 @@ const Q = '111111111111111111';
 const muchos = Array.from({ length: 9 }, (_, i) => ({ clave: 'k' + i, tipo: i % 2 ? 'personal' : 'drops', titulo: '🃏 Aviso ' + i,
   cuerpo: 'x'.repeat(240), url: i % 2 ? '/freestyle-rap/tarjetas' : '', t: i }));
 const m = BZ.mensajeHilo(Q, muchos);
-const md = V.medir(m);
+// (el botón de cada aviso va debajo de ESE aviso, adentro del recuadro: Dlx, 28/11/2026. Ver bot/buzon_vista.js)
+const md = V.medir(m, { filasAdentro: true });
 ok(!md.problemas.length, 'el mensaje entra en Discord (V2, botones, letras)', md.problemas.join(' · '));
 ok(JSON.stringify(m.allowed_mentions) === JSON.stringify({ users: [Q] }), 'sólo le suena a esa persona');
-ok(V.textoV2(m).includes('<@' + Q + '>') && V.textoV2(m).includes('3 avisos más'), 'la menciona, y lo que no entra queda «en la campana»');
+ok(V.textoV2(m).includes('<@' + Q + '>') && V.textoV2(m).includes((muchos.length - BZ.ITEMS_MAX) + ' avisos más'), 'la menciona, y lo que no entra queda «en la campana»');
 const links = V.piezas(m, 2).filter((b) => b.style === 5);
-ok(links.every((b) => /^https:\/\//.test(b.url)) && links.length <= 5 && new Set(links.map((b) => b.url)).size === links.length,
-  'los links: absolutos, sin repetir, hasta 5 (con «Próximos eventos»)');
+ok(links.every((b) => /^https:\/\//.test(b.url)) && V.piezas(m.components[0], [2, 3]).length === BZ.ITEMS_MAX,
+  'cada aviso con su botón (debajo, o al costado si no tiene imagen); los links, absolutos');
 ok(V.piezas(m, 2).some((b) => b.custom_id === 'bzn:visto') && V.piezas(m, 2).some((b) => b.custom_id === 'bzn:no'), '«Ya lo vi» y «No me avises más»');
 ok(!/[0-9]{15}/.test(BZ.nombreHilo()), 'el nombre del hilo no lleva ningún ID');
 
@@ -229,7 +230,7 @@ if (!DatabaseSync) {
   r = R();
   const dr = sql.exec("SELECT titulo, tipo FROM bandeja WHERE quien = ? AND clave LIKE 'bz-drops:%'", ID6).toArray();
   ok(dr.length === 1 && dr[0].titulo.includes('2 Dragón Drops') && dr[0].tipo === 'drops', 'los drops sin abrir entran a la campana (una vez)');
-  ok(r.abrir.length === 1 && V.piezas(r.abrir[0].msg, 2).some((b) => b.url === BZ.URL_DROPS), 'y salen en el hilo con «Abrir tus drops»');
+  ok(r.abrir.length === 1 && V.piezas(r.abrir[0].msg, 2).some((b) => b.custom_id === 'dd:mis'), 'y salen en el hilo con «Abrir mis drops» (el de /drops, ahí mismo)');
   marcar(r);
   AHORA += 2 * H;
   BZ.recordarDrops(o, AHORA, new Set([ID6]), []);
@@ -270,7 +271,7 @@ if (!DatabaseSync) {
     'la ronda de la prueba (sin horario): UN hilo para Dlx, marcado como simulado');
   ok(rs.abrir[0].n === BZ.SIMULACION.length && V.textoV2(rs.abrir[0].msg).includes((BZ.SIMULACION.length - BZ.ITEMS_MAX) + ' avisos más'),
     'todos juntos: el hilo muestra ' + BZ.ITEMS_MAX + ' y el resto queda en la campana (la regla de juntar)');
-  for (const m2 of [rs.abrir[0].msg]) ok(!V.medir(m2).problemas.length, 'y el mensaje entra en Discord', V.medir(m2).problemas.join());
+  for (const m2 of [rs.abrir[0].msg]) ok(!V.medir(m2, { filasAdentro: true }).problemas.length, 'y el mensaje entra en Discord', V.medir(m2, { filasAdentro: true }).problemas.join());
   BZ.hecho(o, { abiertos: [{ rid: rs.abrir[0].rid, hilo: '880000000000000001' }] }, tPrueba);
   // otra tanda antes de las 24 h: espera, y lo dice
   BZ.simular(o, { tanda: 2 }, tPrueba + H);

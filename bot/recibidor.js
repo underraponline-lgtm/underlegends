@@ -22,6 +22,8 @@
 // ⚠️ NADA SUENA: la respuesta menciona sólo a quien preguntó (es una respuesta a su mensaje) y el aviso, a nadie.
 // ⚠️ NUNCA POR DM.
 import * as V from './vista.js';
+// 🎀 la decoración de DRA (28/11/2026): el título de cada respuesta, el punto blanco, el saludo (bot/deco.js)
+import * as D from './deco.js';
 
 export const GUILD_DRA = '841017460341604382';
 export const ROL_RECIBIDOR = '1576263321013723377';
@@ -101,6 +103,26 @@ const BOTONES = {
   primeros: ['Cypher primeros pasos', '🌱'], ligas_canal: ['El foro de ligas', '🏟️'], postulaciones: ['Postulaciones', '💼'],
   ligas_web: ['Las ligas', '🏆', PAGINA + '/freestyle-rap/ligas'], ascenso: ['El ascenso', '📈', PAGINA + '/freestyle-rap/ranking/ascensos'],
 };
+//: 🎀 el título de cada respuesta y su emoji de DRA (bot/deco.js; afuera de DRA, el unicode): el texto sigue siendo
+//: SÓLO el de `RESPUESTAS`, esto va arriba
+export const TITULOS = {
+  inscribirse: ['mic', 'Cómo te inscribes'], cuando: ['evento', 'Cuándo hay eventos'], primer_evento: ['corona', 'Tu primer evento'],
+  verificarse: ['check', 'Cómo te verificas'], tarjeta: ['ul', 'Tu tarjeta'], como_funciona: ['info', 'Qué es la Liga'],
+  cyphers: ['mic', 'Los cyphers'], ligas: ['trofeo1', 'Las ligas'], staff: ['usuario', 'Postularte al staff'],
+};
+/**
+ * 🎀 Una respuesta de `RESPUESTAS`, decorada como la bienvenida de DRA: su título (`### <emoji> __Título__`), y cada
+ * renglón como un punto blanco en una cita, con el saludo en `__***¡Hola!***__` y lo que ya iba en negrita, subrayado.
+ * Las PALABRAS no cambian: son las de `RESPUESTAS` (recibidor_prueba.mjs saca la decoración y compara).
+ */
+export function textoDeco(etiqueta, g = GUILD_DRA) {
+  const r = RESPUESTAS[etiqueta];
+  if (!r) return '';
+  const [emo, tit] = TITULOS[etiqueta] || ['ul', 'Liga Global'];
+  const ls = String(r.texto).split('\n').map((l) => l.replace(/\*\*([^*\n]+)\*\*/g, (_, x) => D.fuerte(x))).map((l, i) => (i === 0 ? D.conSaludo(l) : l));
+  return D.titulo(tit, { g, emoji: D.e(emo, g), nivel: 3 }) + '\n' + D.puntos(ls, { g });
+}
+
 // los textos del botón «Lo recibo yo»
 export const TXT = {
   solo_recibidores: 'Esto es de los **Recibidores** de DRA: pídele el rol a Dlx si quieres recibir a la gente nueva.',
@@ -291,7 +313,7 @@ export function respuesta(etiqueta, links = {}, g = GUILD_DRA, saludo = null) {
   }
   const sal = saludo && SNOW.test(String(saludo.nuevo || '')) && SNOW.test(String(saludo.canal || ''))
     ? [botonSaludo(saludo.nuevo, saludo.canal)] : [];
-  return V.mensaje({ color: V.COLOR.verde, efimero: false, dentro: [V.T(r.texto)], filas: [botones.slice(0, 5 - sal.length).concat(sal)],
+  return V.mensaje({ color: V.COLOR.verde, efimero: false, dentro: [V.T(textoDeco(etiqueta, g))], filas: [botones.slice(0, 5 - sal.length).concat(sal)],
     sinVincular: true });
 }
 
@@ -306,7 +328,7 @@ export function extracto(texto) {
 export function avisoMsg({ g = GUILD_DRA, canal, msg, texto, etiqueta, nuevo = '' }) {
   return V.mensaje({ color: V.COLOR.verde, efimero: false, dentro: [
     V.T('### 🚪 Alguien nuevo preguntó en <#' + canal + '>'),
-    V.T('> ' + extracto(texto)),
+    V.T(D.punto(extracto(texto), { g })),
     V.T('-# Tema: ' + (NOMBRE_ETIQUETA[etiqueta] || etiqueta) + ' · el bot ya le contestó. Recíbelo tú también 🙌'),
   ], filas: [[V.boton('Lo recibo yo', 'rcb:' + msg, 3, { emoji: { name: '✋' } }),
     SNOW.test(String(nuevo)) ? botonSaludo(nuevo, canal) : null, V.enlace('Ir al mensaje', canalUrl(g, canal) + '/' + msg, '↗️')]] });
@@ -442,9 +464,10 @@ export function pedir(o, d, ahora = Date.now()) {
   const msg = String((d && d.msg) || ''), nuevo = String((d && d.nuevo) || ''), canal = String((d && d.canal) || '');
   if (!SNOW.test(msg) || !SNOW.test(nuevo) || !SNOW.test(canal)) return { error: 'faltan datos' };
   if (fila(o, 'SELECT 1 AS x FROM rcb_pregunta WHERE msg = ?', msg)) return { estado: 'espera', por: 'mensaje' };
-  // 👋 la fila de cuando ENTRÓ (`entro()`, etiqueta `entro`) no es una pregunta: no le frena la primera respuesta
-  if (fila(o, "SELECT 1 AS x FROM rcb_pregunta WHERE nuevo = ? AND t > ? AND etiqueta != 'entro'", nuevo, ahora - PERSONA_MS)) return { estado: 'espera', por: 'persona' };
-  if (fila(o, "SELECT 1 AS x FROM rcb_pregunta WHERE canal = ? AND t > ? AND etiqueta != 'entro'", canal, ahora - CANAL_MS)) return { estado: 'espera', por: 'canal' };
+  // 👋 la fila de cuando ENTRÓ (`entro()`, etiqueta `entro`) no es una pregunta: no le frena la primera respuesta. 🙋 Ni la
+  // de cuando se PRESENTÓ (bot/presentate.js `pedir()`, etiqueta `presento`), que está sólo para «Lo recibo yo»
+  if (fila(o, "SELECT 1 AS x FROM rcb_pregunta WHERE nuevo = ? AND t > ? AND etiqueta NOT IN ('entro', 'presento')", nuevo, ahora - PERSONA_MS)) return { estado: 'espera', por: 'persona' };
+  if (fila(o, "SELECT 1 AS x FROM rcb_pregunta WHERE canal = ? AND t > ? AND etiqueta NOT IN ('entro', 'presento')", canal, ahora - CANAL_MS)) return { estado: 'espera', por: 'canal' };
   const et = d.etiqueta == null ? null : validar(d.etiqueta);
   if (et === 'nada') return { estado: 'nada' };
   if (et) {

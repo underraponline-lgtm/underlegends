@@ -212,7 +212,8 @@ export function medir(m, o = {}) {
     if (c.type === 10) letras += String(c.content || '').length;
     if (c.custom_id) idMax = Math.max(idMax, String(c.custom_id).length);
     if (c.type === 1) {
-      if (adentro) problemas.push('una fila de botones adentro del recuadro');
+      // (`o.filasAdentro`: el buzón pone el botón de cada aviso debajo de ese aviso, a pedido de Dlx: bot/buzon_vista.js)
+      if (adentro && !o.filasAdentro) problemas.push('una fila de botones adentro del recuadro');
       if ((c.components || []).length > TOPES.porFila) problemas.push('más de 5 en una fila');
     }
     if ((c.type === 3) && (c.options || []).length > TOPES.opciones) problemas.push('más de 25 opciones en un menú');

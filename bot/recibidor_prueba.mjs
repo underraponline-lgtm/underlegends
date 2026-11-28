@@ -97,6 +97,15 @@ const urls = (m) => JSON.stringify(m).match(/https:\/\/[^"]+/g) || [];
   ok(Object.values(RC.RESPUESTAS).every((x) => !voseo.test(x.texto)) && !voseo.test(Object.values(RC.TXT).map((x) => (typeof x === 'function' ? x('1') : x)).join(' ')),
     'todo lo que se publica va con «tú», nunca «vos»');
   ok(Object.values(RC.RESPUESTAS).every((x) => x.texto.length < 500), 'las respuestas son cortas (menos de 500 letras)');
+  // 🎀 decoradas (28/11/2026): título, punto blanco, saludo; las palabras siguen siendo las de RESPUESTAS
+  const sinDeco = (t) => t.split('\n').slice(1).map((l) => l.replace(/^> /, '').replace(/^<a?:\w+:\d+> |^▫️ /, ''))
+    .join('\n').replace(/__\*\*\*|\*\*\*__/g, '').replace(/\*\*__|__\*\*/g, '**');
+  ok(Object.keys(RC.RESPUESTAS).every((k) => sinDeco(RC.textoDeco(k)) === RC.RESPUESTAS[k].texto.replace(/^(¡[^!\n]{1,40}!)/, '$1')
+    && RC.textoDeco(k).startsWith('### ') && RC.TITULOS[k]),
+  '🎀 cada respuesta con su título y un punto por renglón; sacando la decoración, es el texto de RESPUESTAS', Object.keys(RC.RESPUESTAS).find((k) => sinDeco(RC.textoDeco(k)) !== RC.RESPUESTAS[k].texto));
+  ok(RC.textoDeco('inscribirse').includes('__***¡Hola, bienvenido!***__') && RC.textoDeco('inscribirse').includes('<:D_PuntoBlanco_UL:')
+    && !RC.textoDeco('inscribirse', '1').includes('<:') && Object.keys(RC.RESPUESTAS).every((k) => RC.textoDeco(k).length < 700 && !/[—–]/.test(RC.textoDeco(k))),
+  'el saludo como en la bienvenida de DRA, los emojis de DRA sólo en DRA, cortas y sin rayas largas');
   const largo = 'a'.repeat(50) + ' **negrita** _x_ @everyone <@123456789012345678>\n' + 'b'.repeat(200);
   const a = RC.avisoMsg({ canal: '1111111111111111111', msg: '2222222222222222222', texto: largo, etiqueta: 'cuando' });
   const txt = JSON.stringify(a);

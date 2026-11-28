@@ -12,6 +12,7 @@ permisos de los roles (staff, tiers, Recibidor…) no se tocan.
 
     python herramientas/dra_permisos.py            qué cambiaría
     python herramientas/dra_permisos.py --aplicar  lo hace
+    python herramientas/dra_permisos.py --aplicar --solo recibidor   sólo ese canal
 """
 import os
 import sys
@@ -28,6 +29,8 @@ API = 'https://discord.com/api/v10'
 H = {'Authorization': 'Bot ' + F.env('DISCORD_TOKEN'), 'Content-Type': 'application/json',
      'X-Audit-Log-Reason': 'Permisos de cada canal (Dlx)'}
 APLICAR = '--aplicar' in sys.argv
+#: `--solo <clave>`: sólo ese canal (p. ej. `--solo recibidor`), para no tocar los demás de paso
+SOLO = sys.argv[sys.argv.index('--solo') + 1] if '--solo' in sys.argv else None
 
 V, S, R, H_, T, HIST = 1 << 10, 1 << 11, 1 << 6, 1 << 14, 1 << 38, 1 << 16  # ver · escribir · reaccionar · links · hilos · historial
 CREAR_HILOS = (1 << 35) | (1 << 36)
@@ -45,6 +48,9 @@ CANALES = {
     'crews': CHAT,
     'buscarbatalla': CHAT_LENTO,
     'contenidorap': CHAT_LENTO,
+    # 🚪 los nuevos hablan con los Recibidores (Dlx, 28/11: «es para que la gente nueva interactúe con los recibidores,
+    # aparte de conversación»): abierto para todos; los avisos del bot también caen ahí
+    'recibidor': CHAT,
     # 📋 los paneles: sólo lectura (el bot publica)
     # 🔴 los eventos completos, sólo para el Pase (Dlx, 28/11: «se llama PASE T, ese es el rol del pase rapero»):
     # @everyone no lo ve; «Pase T» y «Pase Premium» (bot/pase.py ROLES_PREMIUM) lo ven y comentan, sin abrir publicaciones
@@ -77,7 +83,7 @@ for c in cs:
     if c['type'] == 4:
         continue
     k = next((k for k in CANALES if n(c['name']).endswith(k)), None)
-    if not k:
+    if not k or (SOLO and k != SOLO):
         continue
     prender, apagar, lento = CANALES[k]
     o = next((o for o in c['permission_overwrites'] if o['id'] == G), {'allow': '0', 'deny': '0'})

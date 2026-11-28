@@ -38,6 +38,9 @@
 //   · EL DÍA QUE ALGUIEN CRUZA LOS 45, UN aviso en su campana (una vez: la clave lleva el día de su último evento), que
 //     el buzón de hilos privados de DRA lee (bot/buzon.js). Nunca por DM.
 import * as V from './vista.js';
+// 🎀 la decoración de DRA (28/11/2026): el título, el punto blanco de cada actividad, la línea (bot/deco.js). Los dos
+// paneles viven en DRA
+import * as D from './deco.js';
 
 /**
  * 🎛️ LAS ACTIVIDADES: `id` (va en el botón y en la tabla: corto y para siempre), `emoji`, `nombre` y `grupo` (cada cuántos
@@ -159,11 +162,10 @@ function panelDe(k, cuentas, intro, pie) {
     .concat([V.boton('Ya no puedo', 'evn:' + k.pre + 'no', 2)]);
   const filas = [];
   for (let j = 0; j < botones.length; j += 5) filas.push(botones.slice(j, j + 5));
+  const g = GUILD_DRA;
   return V.mensaje({ color: V.COLOR.verde, efimero: false, filas, dentro: [
-    V.T('## ' + k.emoji + ' ' + k.nombre),
-    V.T(intro),
-    V.sep(),
-    V.T(lineas.join('\n') + '\n-# ' + pie),
+    V.T(D.titulo(k.nombre, { g, emoji: k.emoji, alt: true }) + '\n' + D.punto(intro, { g, emoji: D.e('mic', g) })),
+    V.T(D.linea(g) + '\n' + D.puntos(lineas, { g }) + '\n' + D.linea(g) + '\n-# ' + pie),
   ] });
 }
 
@@ -188,7 +190,7 @@ export function staffMsg(lista, hito, act, tipo) {
   const k = tipoDe(tipo);
   const a = k.act(act) || k.act(ACT_VIEJA);
   const tope = 40;
-  const filas = lista.slice(0, tope).map((x, j) => (j + 1) + '. ' + esc(x.nombre) + ' — <@' + x.quien + '>');
+  const filas = lista.slice(0, tope).map((x, j) => (j + 1) + '. ' + esc(x.nombre) + ' · <@' + x.quien + '>');
   if (lista.length > tope) filas.push('-# y ' + (lista.length - tope) + ' más');
   return V.mensaje({ color: V.COLOR.verde, efimero: false, menciones: { parse: [] }, dentro: [
     V.T('### ' + k.emoji + ' Ya hay ' + hito + ' anotados para ' + titulo(a)),
