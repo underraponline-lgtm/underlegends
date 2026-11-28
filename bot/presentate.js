@@ -1,12 +1,14 @@
 // 🙋 «PRESÉNTATE» EN DRA (28/11/2026). Dlx: en •「🙋」preséntate la gente escribe quién es y nadie le contesta.
 //
 // Lo decidido (Dlx, 28/11/2026):
-//   · UN PANEL FIJADO con una plantilla corta para copiar (`PLANTILLA`): AKA · País · ¿Desde cuándo rapeas? · Tu estilo ·
-//     Un referente · ¿Qué buscas acá? (competir, aprender, cypher, comunidad). Lo publica herramientas/presentate_panel.py,
-//     que lee la plantilla DE ACÁ (entre `PLANTILLA:inicio` y `PLANTILLA:fin`): no hay otra copia.
+//   · UN PANEL FIJADO con una plantilla corta para copiar (`PLANTILLA`). 🔽 Más sencilla desde la tarde del 28/11/2026 (Dlx:
+//     «creo que debería ser algo sencillo presentarte»): AKA · País · ¿Qué buscas? (competir, aprender, cypher, comunidad),
+//     y «Algo más de ti» si quiere (su estilo, desde cuándo rapea, un referente). Lo publica herramientas/presentate_panel.py,
+//     que lee la plantilla DE ACÁ (entre `PLANTILLA:inicio` y `PLANTILLA:fin`): no hay otra copia. La misma sale en la
+//     respuesta a «hola soy nuevo» y en el formulario de «Presentarme» (la segunda manera, más abajo).
 //   · CUANDO ALGUIEN SE PRESENTA, EL BOT LE CONTESTA (respondiendo a su mensaje, sólo le suena a él): su tarjeta si tiene
 //     (la misma imagen de `/card`), si no «verifícate y te sale tu tarjeta»; «👋 Saludar» (el `rsal:` del recibidor); y los
-//     próximos pasos según lo que escribió en «¿Qué buscas acá?» (`busca()`): competir → los eventos de hoy y «Para los
+//     próximos pasos según lo que escribió en «¿Qué buscas?» (`busca()`): competir → los eventos de hoy y «Para los
 //     nuevos» si jugó 2 o menos; aprender o cypher → el cypher de voz «primeros pasos» y «Para los nuevos»; comunidad →
 //     #conversacion y las crews.
 //   · A LOS RECIBIDORES, «🙋 Se presentó @x» con «Lo recibo yo» en •「🚪」recibidor (el `rcb:` del recibidor: la fila de
@@ -17,8 +19,8 @@
 //     (`prs:cobrar:<id>:<verificar>`) lo vuelve a mirar, y la vuelta de cada hora del vigía (`revisar()`) lo paga solo en
 //     cuanto el ciclo lo trae como Miembro. El drop sale de `dropDar()` con el origen `presentate:<id>`, y «🎁 Abrir mi
 //     drop» es el `dd:drop:x:<id>` de siempre (el de `/drops`: lo abre efímero).
-//   · SÓLO LAS PRESENTACIONES DE VERDAD (`calidad()`): 3 campos de la plantilla o más, o 25 palabras o más. «hola soy nuevo»
-//     no cuenta: se le contesta amable con la plantilla (una vez por día como mucho).
+//   · SÓLO LAS PRESENTACIONES DE VERDAD (`calidad()`): 2 de los 3 datos de la plantilla, o 15 palabras o más (con 10
+//     distintas). «hola soy nuevo» no cuenta: se le contesta amable con la plantilla (una vez por día como mucho).
 //   · NUNCA DOS VECES: la fila de `presentate` es la marca (no el origen del drop, que lleva el ID: con `mudarCuenta()` la
 //     cuenta nueva tendría otro). `mudar()` la pasa a la cuenta nueva; «olvidarme» la borra (`olvidar()`).
 //
@@ -39,9 +41,12 @@ export const URL_CREWS = PAGINA + '/freestyle-rap/ranking/crews';
 export const ORIGEN = (id) => 'presentate:' + id;
 
 // ═══ ✏️ LOS NÚMEROS ════════════════════════════════════════════════════════════════════════════════════════════════
-export const CAMPOS_MIN = 3;            // una presentación de verdad: 3 campos de la plantilla…
-export const PALABRAS_MIN = 25;         // …o 25 palabras…
-export const DISTINTAS_MIN = 12;        // …de las que al menos 12 distintas («jaja jaja jaja…» no es una presentación)
+export const CAMPOS_MIN = 2;            // una presentación de verdad: 2 de los 3 datos de la plantilla (`CUENTAN`)…
+export const PALABRAS_MIN = 15;         // …o 15 palabras…
+export const DISTINTAS_MIN = 10;        // …de las que al menos 10 distintas («jaja jaja jaja…» no es una presentación)
+//: los datos que cuentan: los tres de la plantilla. Lo de «Algo más de ti» (el estilo, desde cuándo, un referente) se
+//: reconoce y se agradece, pero no suma: es opcional
+export const CUENTAN = ['aka', 'pais', 'busca'];
 export const MAX_TEXTO = 2000;          // lo que acepta la ruta (Discord deja 2.000 sin Nitro)
 export const PLANTILLA_MS = 24 * 3600 * 1000;   // la plantilla, una vez por día por persona
 export const OTRA_MS = 24 * 3600 * 1000;        // si se presenta otra vez: una respuesta por día
@@ -58,15 +63,27 @@ export const PLANTILLA = {
   "campos": [
     ["aka", "AKA:"],
     ["pais", "País:"],
-    ["desde", "¿Desde cuándo rapeas?"],
-    ["estilo", "Tu estilo:"],
-    ["referente", "Un referente:"],
-    ["busca", "¿Qué buscas acá? (competir, aprender, cypher, comunidad)"]
+    ["busca", "¿Qué buscas? (competir, aprender, cypher, comunidad)"],
+    ["mas", "Algo más de ti (opcional):"]
   ],
   "titulo": "Preséntate",
-  "intro": "Cuéntanos quién eres: copia la plantilla, llénala y mándala en este canal. El bot te contesta con tu tarjeta y tus próximos pasos, y los Recibidores te dan la bienvenida.",
-  "premio": "Con tu presentación te ganas un Dragón Drop: uno por cuenta, para los verificados. Si todavía no te verificaste, lo cobras igual después de verificarte.",
-  "pie": "Con al menos 3 datos de la plantilla ya cuenta."
+  "intro": "Preséntate en 10 segundos: toca «Presentarme» o escribe estas 3 cosas en este canal. El bot te contesta con tu tarjeta y tus próximos pasos.",
+  "premio": "Te ganas un Dragón Drop: uno por cuenta, para los verificados. Si todavía no te verificaste, lo cobras igual después de verificarte.",
+  "pie": "Con 2 de las 3 primeras ya cuenta.",
+  "boton": ["Presentarme", "🙋"],
+  "modal_titulo": "Preséntate en DRA 🙋",
+  "modal": [
+    ["aka", "AKA", "Tu nombre de batalla", "Por ejemplo: El Tigre", 1, 32, true],
+    ["pais", "País", "De dónde eres", "Por ejemplo: México", 1, 40, true],
+    ["busca", "¿Qué buscas?", "Elige una o varias", "Elige lo que buscas", 0, 0, true],
+    ["mas", "Algo más de ti", "Opcional: tu estilo, desde cuándo rapeas, un referente…", "Por ejemplo: rapeo hace 2 años, técnico, me inspira Aczino", 2, 300, false]
+  ],
+  "opciones": [
+    ["competir", "Competir", "Batallas y eventos de la Liga", "🎤"],
+    ["aprender", "Aprender", "Mejorar y practicar", "🌱"],
+    ["cypher", "Cypher", "Rapear en los cyphers de voz", "🎙️"],
+    ["comunidad", "Comunidad", "Conocer gente y una crew", "💬"]
+  ]
 };
 // PLANTILLA:fin
 /** La plantilla como se copia: un bloque de código (en el teléfono se copia entero con un toque) */
@@ -94,6 +111,8 @@ const CLAVES = {
   estilo: /^(?:mi\s+|tu\s+)?(?:estilo|stilo|estylo|estylo|style|estilos)\b/,
   referente: /^(?:un\s+|mi\s+|mis\s+|tu\s+)?(?:referentes?|refentes?|referencias?|idolos?|inspiracion(?:es)?|influencias?|rapero\s+favorito|freestyler\s+favorito|favoritos?)\b/,
   busca: /^(?:¿\s*)?(?:(?:que|q|k|ke)\s+(?:buscas|busco|bucas|vienes\s+a\s+buscar)|busco|buscando|objetivo|vengo\s+a|a\s+que\s+vienes)\b/,
+  // «Algo más de ti (opcional):» de la plantilla: se lee (para que su texto no se confunda con otro campo), no cuenta
+  mas: /^algo\s+mas(?:\s+de\s+ti)?\b/,
 };
 //: lo que dice cada campo sin renglón propio («me llamo Fulano», «soy de Chile», «rapeo hace 2 años»…)
 const PAISES = 'argentina|chile|colombia|mexico|peru|uruguay|paraguay|bolivia|ecuador|venezuela|espana|guatemala|honduras|'
@@ -130,7 +149,10 @@ const AKA_SUELTO = /\b(?:me\s+llamo|me\s+dicen|mi\s+(?:aka|nombre|apodo|alias)\s
 const RESTO = {
   desde: /^[\s¿?]*(?:rapeas|rapeo|improvisas|haces\s+free|tiras|rapeando)\b/,
   busca: /^[\s¿?]*(?:aca|aqui|en\s+dra)\b/,
+  mas: /^[\s(]*opcional[\s)]*/,
 };
+//: las etiquetas de la plantilla (la de hoy y la primera, por si alguien pega la vieja), sin tildes: no son palabras suyas
+const DE_LA_PLANTILLA = /\b(?:a\.?k\.?a|pais|(?:que|q)\s+buscas(?:\s+aca)?|algo\s+mas\s+de\s+ti|opcional|desde\s+cuando\s+rapeas|tu\s+estilo|un\s+referente)\b/g;
 const ENTRE_PARENTESIS = /\(\s*competir\s*,?\s*aprender\s*,?\s*cypher\s*,?\s*(?:y\s+|o\s+)?comunidad\s*\)/;
 
 /** El valor que sigue a la clave `k` de un renglón (sin separadores ni lo de la plantilla), o '' si no hay nada que valga */
@@ -146,7 +168,7 @@ function valorDe(resto, k = '') {
 /**
  * ¿Es una presentación de verdad? `{real, campos: [..], palabras, distintas, intento, busca: [..], aka, pais}`. Pura.
  *   · `campos`: los de la plantilla que tienen algo (un renglón «AKA: Fulano», o dicho suelto: «me llamo Fulano»)
- *   · `real`: `CAMPOS_MIN` campos o más, o `PALABRAS_MIN` palabras (con `DISTINTAS_MIN` distintas)
+ *   · `real`: `CAMPOS_MIN` de los de `CUENTAN` (AKA, país, qué buscas), o `PALABRAS_MIN` palabras (con `DISTINTAS_MIN` distintas)
  *   · `intento`: no llega, pero parece que quiso presentarse («hola soy nuevo»): se le manda la plantilla
  *   · `busca`: `competir` · `aprender` · `cypher` · `comunidad` (lo que dijo en «¿Qué buscas acá?»)
  *   · `aka` y `pais`: lo que puso, cortado y sin markdown, para el aviso de los recibidores (nunca se guarda)
@@ -171,10 +193,13 @@ export function calidad(texto) {
   const plano = renglones.join(' \n ');
   for (const [k, re] of Object.entries(LIBRE)) if (!campos.has(k) && re.test(plano)) campos.add(k);
   if (!campos.has('pais') && BANDERA.test(crudo)) campos.add('pais');
-  const tokens = t.match(/[a-z0-9]*[a-z][a-z0-9]*/g) || [];
+  // ⚠️ las palabras de la PLANTILLA no cuentan: pegada sin llenar son 13 palabras (16 la vieja), y con el corte en 15 una
+  // plantilla vacía casi contaba como presentación
+  const tokens = t.replace(ENTRE_PARENTESIS, ' ').replace(DE_LA_PLANTILLA, ' ').match(/[a-z0-9]*[a-z][a-z0-9]*/g) || [];
   const palabras = tokens.length;
   const distintas = new Set(tokens).size;
-  const real = campos.size >= CAMPOS_MIN || (palabras >= PALABRAS_MIN && distintas >= DISTINTAS_MIN);
+  const cuentan = CUENTAN.filter((k) => campos.has(k)).length;
+  const real = cuentan >= CAMPOS_MIN || (palabras >= PALABRAS_MIN && distintas >= DISTINTAS_MIN);
   // lo que busca: el renglón de «¿Qué buscas acá?», o lo que viene después de «busco / quiero / vengo a…»
   let sobre = valores.busca || '';
   if (!sobre) {
@@ -287,7 +312,7 @@ export function plantillaMsg(quien, links = {}, g = GUILD_DRA) {
   return V.mensaje({ color: V.COLOR.verde, efimero: false, sinVincular: true, menciones: { parse: [], users: [String(quien)] },
     dentro: [V.T(D.titulo('Preséntate', { g, emoji: D.e('usuario', g), nivel: 3 }) + '\n'
       + D.punto(D.saludo('¡Hola, <@' + quien + '>!') + ' Qué bueno que llegaste. Para que la gente te conozca, cuéntanos un poco '
-        + 'más: copia esto, llénalo y mándalo acá.', { g })),
+        + 'más: copia esto, llénalo y mándalo acá, o toca «' + PLANTILLA.boton[0] + '» en el mensaje fijado y llena el formulario.', { g })),
     V.T(plantillaTexto()),
     V.T('-# 🎁 ' + PLANTILLA.pie + ' Te ganas un Dragón Drop, uno por cuenta (verificado).')],
     filas: [[botonVerificar(g, L.verificar)]] });
@@ -315,6 +340,178 @@ export function conAbrir(message, quien) {
     return c;
   });
   return { flags: V.V2, components: cambia(comps), allowed_mentions: { parse: [] } };
+}
+
+// ═══ 📝 LA SEGUNDA MANERA: EL FORMULARIO (28/11/2026, Dlx: «q hayan esas 2 maneras») ════════════════════════════════
+// «🙋 Presentarme» en el panel fijado (`prs:modal`) abre un formulario de Discord (tipo 9) con las preguntas de
+// `PLANTILLA.modal`; al mandarlo (`prs:m`) el Worker SOLO —sin el grabador, así anda también con `PRESENTATE=0`— publica
+// la presentación en el canal, le contesta con lo mismo que a la plantilla escrita (`respuestaMsg()`), avisa a los
+// recibidores y pasa por el mismo `pedir()` del objeto: un drop por cuenta, pendiente sin verificar, mudar y olvidar igual.
+// Escribir la plantilla en el canal sigue andando exactamente igual.
+// ⚠️ LAS CINCO PREGUNTAS VAN EN EL COMPONENTE «LABEL» (tipo 18), el de Discord desde 2025: es el único que deja poner un
+// menú (lo que buscas, varias opciones) adentro de un formulario. `MODAL_LABEL = false` vuelve a las filas de texto de
+// siempre (tipo 1 + tipo 4, como bot/verificar_dc.js) y «¿Qué buscas acá?» pasa a ser texto: `leerModal()` lee las dos.
+export const MODAL_LABEL = true;
+export const ID_BOTON = 'prs:modal';
+export const ID_MODAL = 'prs:m';
+//: cuánto se espera al objeto y al padrón antes de abrir el formulario igual (Discord corta a los 3 s; el objeto puede dormir)
+export const ESPERA_MS = 1500;
+//: de qué hora a qué hora (ET) se avisa a los recibidores: la copia de `HORAS` de grabador/bienvenida.js (la prueba las compara)
+export const HORAS = [10, 24];
+export const botonPresentarme = () => V.boton(PLANTILLA.boton[0], ID_BOTON, 1, { emoji: { name: PLANTILLA.boton[1] } });
+
+/**
+ * El formulario (la respuesta tipo 9 a «Presentarme»). `pre`: `{aka, pais}` del padrón, para que no tenga que escribirlos.
+ * Topes de Discord: 5 componentes, título y etiquetas hasta 45, descripción y placeholder hasta 100. Pura.
+ */
+export function modalMsg(pre = {}, label = MODAL_LABEL) {
+  const comps = PLANTILLA.modal.map(([id, et, desc, ph, estilo, max, req]) => {
+    if (id === 'busca') {
+      if (!label) {
+        return { type: 1, components: [{ type: 4, custom_id: 'busca', style: 1, label: et, required: !!req, max_length: 80,
+          placeholder: 'competir, aprender, cypher o comunidad' }] };
+      }
+      return Object.assign({ type: 18, label: et }, desc ? { description: desc } : {}, { component: { type: 3, custom_id: 'busca',
+        placeholder: ph, min_values: req ? 1 : 0, max_values: PLANTILLA.opciones.length, required: !!req,
+        options: PLANTILLA.opciones.map(([v, l, d, e]) => ({ label: l, value: v, description: d, emoji: { name: e } })) } });
+    }
+    const ti = { type: 4, custom_id: id, style: estilo, min_length: req ? 2 : 0, max_length: max, required: !!req, placeholder: ph };
+    const v = String((pre || {})[id] || '').trim().slice(0, max);
+    if (v.length >= 2) ti.value = v;
+    if (!label) return { type: 1, components: [Object.assign({ label: et }, ti)] };
+    return Object.assign({ type: 18, label: et }, desc ? { description: desc } : {}, { component: ti });
+  });
+  return { type: 9, data: { custom_id: ID_MODAL, title: PLANTILLA.modal_titulo, components: comps } };
+}
+
+/** Lo que vino en el formulario: `{aka, pais, desde, estilo, busca}` (`busca`, la lista del menú o el texto). Lee las filas
+ *  de siempre (tipo 1) y el Label (tipo 18). Pura. */
+export function leerModal(i) {
+  const out = {};
+  const uno = (c) => {
+    if (!c || !c.custom_id) return;
+    out[c.custom_id] = Array.isArray(c.values) ? c.values.map(String) : String(c.value == null ? '' : c.value);
+  };
+  for (const f of (i && i.data && i.data.components) || []) {
+    if (f && f.component) uno(f.component);
+    for (const c of (f && f.components) || []) uno(c);
+  }
+  return out;
+}
+
+/** Lo que escribió, para mostrarlo: sin menciones ni markdown que rompa el mensaje, en un renglón, cortado. Pura. */
+export const seguro = (s, n = 60) => {
+  let x = String(s == null ? '' : s).replace(/<(@[!&]?|#)\d{15,22}>/g, '').replace(/@(everyone|here)/gi, '@​$1')
+    .replace(/\s+/g, ' ').trim();
+  if (x.length > n) x = x.slice(0, n - 1).trimEnd() + '…';
+  return x.replace(/([\\*_~|`>#])/g, '\\$1');
+};
+
+/**
+ * ¿Cuenta? Desde el formulario, siempre que tenga los tres: su AKA, su país y qué busca (lo de «Algo más de ti» es
+ * opcional). `{real, campos, busca, aka, pais, valores}`. Pura.
+ */
+export function deModal(f) {
+  const x = f || {};
+  const lleno = (v) => /[a-z0-9].*[a-z0-9]|\d/.test(sinTilde(limpiar(v)).trim());
+  const busca = [...new Set(Array.isArray(x.busca) ? x.busca.filter((b) => BUSCA[b])
+    : Object.entries(BUSCA).filter(([, re]) => re.test(sinTilde(x.busca))).map(([k]) => k))];
+  const campos = ['aka', 'pais'].filter((k) => lleno(x[k])).concat(busca.length ? ['busca'] : [], lleno(x.mas) ? ['mas'] : []);
+  const valores = { aka: seguro(x.aka, 32), pais: seguro(x.pais, 40), mas: seguro(x.mas, 300) };
+  return { real: CUENTAN.every((k) => campos.includes(k)), campos, busca, aka: String(x.aka || '').trim().slice(0, 32),
+    pais: String(x.pais || '').trim().slice(0, 24), valores };
+}
+
+/**
+ * 🙋 La presentación que publica el bot en el canal (desde el formulario): sus datos. No suena nadie. La tarjeta va en la
+ * respuesta, como cuando la escribe (Dlx: «eso de la tarjeta está bien»). Pura.
+ */
+export function presentacionMsg({ quien, f, g = GUILD_DRA }) {
+  const v = (f && f.valores) || {};
+  const nombre = { competir: 'competir', aprender: 'aprender', cypher: 'cypher', comunidad: 'comunidad' };
+  const ls = [v.aka ? D.fuerte('AKA') + ': ' + v.aka : '', v.pais ? D.fuerte('País') + ': ' + v.pais : '',
+    (f && f.busca && f.busca.length) ? D.fuerte('Busca') + ': ' + f.busca.map((b) => nombre[b]).join(', ') : '',
+    v.mas ? D.fuerte('Algo más') + ': ' + v.mas : ''];
+  return V.mensaje({ color: V.COLOR.mag, efimero: false, menciones: { parse: [] }, dentro: [
+    V.T(D.titulo('Presentación de <@' + quien + '>', { g, emoji: '🙋', nivel: 3 }) + '\n' + D.puntos(ls, { g })),
+    V.T('-# Se presentó con «' + PLANTILLA.boton[0] + '» del mensaje fijado.'),
+  ] });
+}
+
+/** Lo que ve sólo quien mandó el formulario. Puras. */
+export function confirmMsg({ quien, canal: c, msg, pago, verificar = '', g = GUILD_DRA }) {
+  const ls = ['🙋 ' + D.fuerte('¡Listo!') + ' Ya te presentaste en ' + canal(c, 'presentate') + '. El bot te contestó ahí con tus próximos pasos.'];
+  if (pago === 'nuevo') ls.push('🎁 Tu ' + D.fuerte('Dragón Drop') + ' por presentarte ya es tuyo.');
+  else if (pago === 'pendiente') ls.push('🎁 Verifícate para cobrar tu ' + D.fuerte('Dragón Drop') + ': después toca «Cobrar mi drop».');
+  return V.mensaje({ color: V.COLOR.verde, efimero: true, dentro: [V.T(D.puntos(ls, { g }))], sinVincular: true,
+    filas: [[esId(c) && esId(msg) ? V.enlace('Ver mi presentación', canalUrl(g, c) + '/' + msg, '↗️') : null,
+      pago === 'nuevo' ? botonAbrir(quien) : pago === 'pendiente' ? botonCobrar(quien, verificar) : null,
+      pago === 'pendiente' ? botonVerificar(g, verificar) : null]] });
+}
+export function yaMsg(e, g = GUILD_DRA) {
+  const x = e || {};
+  return V.avisoMsg('🙋 Ya te presentaste' + (esId(x.canal) ? ' en <#' + x.canal + '>' : '') + ': la presentación es una por cuenta.',
+    esId(x.canal) && esId(x.msg) ? [V.enlace('Ver mi presentación', canalUrl(g, x.canal) + '/' + x.msg, '↗️')] : []);
+}
+export function faltanMsg(f) {
+  const falta = { aka: 'tu AKA', pais: 'tu país', busca: 'qué buscas' };
+  const no = CUENTAN.filter((k) => !((f && f.campos) || []).includes(k)).map((k) => falta[k]);
+  return V.avisoMsg('Para que cuente, llena tu AKA, tu país y qué buscas' + (no.length ? ' (te faltó ' + no.join(' y ') + ')' : '')
+    + '. Toca de nuevo para volver a intentarlo.', [botonPresentarme()]);
+}
+export const TXT_HORA = 'Hay muchas presentaciones en esta hora: prueba de nuevo en un rato.';
+export const TXT_FALLO = 'No pude publicar tu presentación: prueba de nuevo en un minuto.';
+
+/** La hora en el este (0 a 23) y si es de día para los recibidores (`HORAS`) */
+export const horaET = (t) => Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' })
+  .format(new Date(t))) % 24;
+export const deDia = (t, h = HORAS) => { const x = horaET(t); return x >= h[0] && x < h[1]; };
+
+// ⚠️ LAS DOS COPIAS DEL GRABADOR (`resolver()` y `avisoMsg()` de grabador/presentate.js), porque el formulario no pasa
+// por él y el grabador se despliega sin bot/. bot/presentate_prueba.mjs revienta si contestan distinto.
+/** El nombre de un canal como se compara: NFKD, minúsculas, sólo letras y números (= `norma()` de grabador/recibidor.js) */
+export const norma = (s) => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+/** Los canales de DRA que importan, por nombre (la copia de `resolver()` de grabador/presentate.js). Pura. */
+export function resolverCanales(canales) {
+  const r = { escucha: '', aviso: '', verificar: '', eventos: '', nuevos: '', primeros: '', conversacion: '', crews: '' };
+  let eventos = '';
+  for (const c of canales || []) {
+    if (!c) continue;
+    const n = norma(c.name);
+    if (c.type === 2 || c.type === 13) { if (!r.primeros && n.endsWith('primerospasos')) r.primeros = String(c.id); continue; }
+    if (c.type === 15) { if (!r.crews && n.endsWith('crews')) r.crews = String(c.id); continue; }
+    if (c.type !== 0 && c.type !== 5) continue;
+    if (!r.escucha && n.endsWith('presentate')) r.escucha = String(c.id);
+    if (!r.aviso && n.includes('recibidor')) r.aviso = String(c.id);
+    if (!r.verificar && n.endsWith('verificateaqui')) r.verificar = String(c.id);
+    if (!r.nuevos && (n.endsWith('eventonuevos') || n.endsWith('eventosnuevos'))) r.nuevos = String(c.id);
+    if (!r.conversacion && n.endsWith('conversacion')) r.conversacion = String(c.id);
+    if (!r.crews && n.endsWith('crews')) r.crews = String(c.id);
+    if (!r.eventos && n.endsWith('eventoshoy')) r.eventos = String(c.id);
+    if (!eventos && n.endsWith('eventos')) eventos = String(c.id);
+  }
+  if (!r.eventos) r.eventos = eventos;
+  return r;
+}
+const limpioAviso = (s, n = 32) => String(s || '').replace(/[<>@#]/g, '').replace(/\s+/g, ' ').trim().slice(0, n)
+  .replace(/([\\*_~|`])/g, '\\$1');
+/** 🙋 El aviso de los recibidores (la copia de `avisoMsg()` de grabador/presentate.js; desde el formulario va de a uno). Pura. */
+export function avisoRecibidores(es, g = GUILD_DRA) {
+  const xs = (es || []).filter((e) => e && esId(e.nuevo) && esId(e.msg) && esId(e.canal));
+  if (!xs.length) return null;
+  const titulo = xs.length === 1 ? '### 🙋 Se presentó <@' + xs[0].nuevo + '>' : '### 🙋 Se presentaron ' + xs.length + ' personas';
+  const linea = (e) => ['<@' + e.nuevo + '>', e.aka ? 'AKA **' + limpioAviso(e.aka) + '**' : '', e.pais ? limpioAviso(e.pais, 24) : '',
+    (e.busca || []).length ? 'busca ' + e.busca.filter((b) => BUSCA[b]).join(', ') : ''].filter(Boolean).join(' · ');
+  const dentro = [V.T(titulo), V.T(D.puntos(xs.map(linea), { g })),
+    V.T('-# El bot ya ' + (xs.length === 1 ? 'le' : 'les') + ' contestó en <#' + xs[0].canal + '>. ' + (xs.length === 1 ? 'Recíbelo' : 'Recíbelos')
+      + ' tú también 🙌')];
+  const filas = xs.slice(0, 4).map((e, i) => ({ type: 1, components: [
+    { type: 2, style: 3, label: xs.length === 1 ? 'Lo recibo yo' : 'Recibo a ' + (limpioAviso(e.aka, 20).replace(/\\/g, '') || 'la ' + (i + 1) + '.ª'),
+      custom_id: 'rcb:' + e.msg, emoji: { name: '✋' } },
+    { type: 2, style: 1, label: 'Saludar', custom_id: 'rsal:' + e.nuevo + ':' + e.canal, emoji: { name: '👋' } },
+    { type: 2, style: 5, label: 'Ir al mensaje', url: canalUrl(g, e.canal) + '/' + e.msg, emoji: { name: '↗️' } },
+  ] }));
+  return { flags: V.V2, components: [{ type: 17, accent_color: 0x29B298, components: dentro }, ...filas], allowed_mentions: { parse: [] } };
 }
 
 // ═══ el objeto (`o` es el Durable Object: `o.sql`, `o.leer`, `o.guardar`, `o.dropDar`, `o.paseDatos`, `o.aBandeja`) ══
@@ -384,13 +581,14 @@ export function pedir(o, d, ahora = Date.now(), dueno = '') {
   }
   if (f && Number(f.real) === 1) {
     if (ahora - Number(f.t_resp) < OTRA_MS) return { estado: 'espera', por: 'otra' };
-    if (!hayLugar(o, ahora)) return { estado: 'nada', por: 'hora' };
+    if (!d.modal && !hayLugar(o, ahora)) return { estado: 'nada', por: 'hora' };
     o.sql.exec('UPDATE presentate SET t_resp = ? WHERE quien = ?', ahora, quien);
     let pago = Number(f.pago) === 1 ? 'ya' : 'pendiente';
     if (pago === 'pendiente' && ver && pagar(o, quien, ahora)) pago = 'nuevo';
     return Object.assign({ estado: 'otra', pago }, base);
   }
-  if (!hayLugar(o, ahora)) return { estado: 'nada', por: 'hora' };
+  // 📝 desde el formulario el lugar ya se contó en `estado()` (con `reservar`), antes de publicar la presentación
+  if (!d.modal && !hayLugar(o, ahora)) return { estado: 'nada', por: 'hora' };
   o.sql.exec('INSERT INTO presentate (quien, real, msg, canal, t, pago, t_resp) VALUES (?, 1, ?, ?, ?, 0, ?) ON CONFLICT(quien) DO UPDATE SET ' +
     'real = 1, msg = excluded.msg, canal = excluded.canal, t = excluded.t, pago = 0, t_resp = excluded.t_resp', quien, msg, c, ahora, ahora);
   // ✋ para «Lo recibo yo» del aviso de los recibidores: la fila del recibidor (`rcb:<msg>`), con la etiqueta `presento`,
@@ -414,6 +612,22 @@ export function cobrar(o, d, ahora = Date.now(), dueno = '') {
   if (Number(f.pago) === 1) return { estado: 'ya' };
   if (!verificado(o, quien, d.rol === true, dueno)) return { estado: 'verificate' };
   return pagar(o, quien, ahora) ? { estado: 'cobrado' } : { estado: 'ya' };
+}
+
+/**
+ * 📝 ¿Ya se presentó? (`/presentate-estado`, sólo del Worker: el formulario lo pregunta antes de abrirse y antes de
+ * publicar): `{real, msg, canal, pago, lugar}`. Con `reservar` y sin presentación, cuenta su lugar en el tope de la hora
+ * (`lugar: false` si no hay): así `pedir({modal: true})` ya no lo vuelve a contar, y la presentación no se publica sin respuesta.
+ */
+export function estado(o, d, ahora = Date.now()) {
+  const quien = String((d && d.quien) || '');
+  if (!esId(quien)) return { error: 'faltan datos' };
+  const f = fila(o, 'SELECT real, msg, canal, pago FROM presentate WHERE quien = ?', quien);
+  const real = !!(f && Number(f.real) === 1);
+  let lugar;
+  if (d.reservar && !real) lugar = hayLugar(o, ahora);
+  else { const c = o.leer('prs_hora') || {}; lugar = (c.h === Math.floor(ahora / HORA) ? Number(c.n) || 0 : 0) < HORA_MAX; }
+  return { real, msg: f ? String(f.msg || '') : '', canal: f ? String(f.canal || '') : '', pago: f ? Number(f.pago) : 0, lugar };
 }
 
 /**
@@ -523,4 +737,93 @@ export function boton(i, env, ctx, dueno = '') {
     await aparte(cobrarMsg(j, id, verificar, i.guild_id || GUILD_DRA));
   })());
   return responder(6);
+}
+
+// ═══ 📝 el formulario, en el Worker ═══════════════════════════════════════════════════════════════════════════════
+const idDe = (i) => String((i.member && i.member.user && i.member.user.id) || (i.user && i.user.id) || '');
+const esMiembro = (i) => !!(i.guild_id === GUILD_DRA && i.member && Array.isArray(i.member.roles) && i.member.roles.includes(ROL_MIEMBRO));
+/** Un pedido a Discord con el token del bot: el JSON de la respuesta, o null */
+async function discord(env, metodo, ruta, cuerpo) {
+  try {
+    const r = await fetch(API + ruta, { method: metodo, headers: { 'content-type': 'application/json', Authorization: 'Bot ' + env.DISCORD_TOKEN },
+      body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo) });
+    return r.ok ? await r.json().catch(() => ({})) : null;
+  } catch (e) { return null; }
+}
+//: los canales de DRA, por isolate y 10 minutos (el formulario es raro: una lectura de la lista cada tanto)
+let CANALES = { t: 0, c: null };
+async function canalesDRA(env, ahora = Date.now()) {
+  if (CANALES.c && ahora - CANALES.t < 10 * 60 * 1000) return CANALES.c;
+  const l = await discord(env, 'GET', '/guilds/' + GUILD_DRA + '/channels');
+  if (!Array.isArray(l)) return CANALES.c || resolverCanales([]);
+  CANALES = { t: ahora, c: resolverCanales(l) };
+  return CANALES.c;
+}
+export const olvidarCanales = () => { CANALES = { t: 0, c: null }; };
+
+/**
+ * 🙋 `prs:modal`, «Presentarme» del panel: el formulario (tipo 9), con el AKA y el país del padrón si llegan a tiempo
+ * (`H.persona(id)` → `{aka, pais}`). Si el objeto contesta a tiempo que ya se presentó, «ya te presentaste» en vez del
+ * formulario; si no contesta en `ESPERA_MS`, el formulario sale igual (el envío vuelve a mirar todo).
+ */
+export async function botonModal(i, env, ctx, H = {}) {
+  const id = idDe(i);
+  if (i.guild_id !== GUILD_DRA || !esId(id)) return responder(4, V.avisoMsg('Esto es de DRA: preséntate en su canal.'));
+  const pedido = Promise.all([alObjeto(env, 'presentate-estado', { quien: id }),
+    H && typeof H.persona === 'function' ? H.persona(id).catch(() => null) : null]).catch(() => null);
+  luego(ctx, pedido);
+  const r = await Promise.race([pedido, new Promise((ok) => setTimeout(() => ok(null), ESPERA_MS))]);
+  if (r && r[0] && r[0].real) return responder(4, yaMsg(r[0]));
+  return new Response(JSON.stringify(modalMsg((r && r[1]) || {})), { headers: { 'content-type': 'application/json' } });
+}
+
+/**
+ * 📝 El formulario mandado (`prs:m`, tipo 5). Sin los datos que pide, se dice ya (sin red). Si no, «publicando…» y en el
+ * fondo `publicarModal()`, que edita ese mensaje con lo que pasó (sólo lo ve quien se presentó).
+ */
+export function enviarModal(i, env, ctx, H = {}, ahora = Date.now()) {
+  const id = idDe(i);
+  if (i.guild_id !== GUILD_DRA || !esId(id) || !esId(i.channel_id)) return responder(4, V.avisoMsg('Esto es de DRA: preséntate en su canal.'));
+  const f = deModal(leerModal(i));
+  if (!f.real) return responder(4, faltanMsg(f));
+  const editar = (data) => fetch(`${API}/webhooks/${i.application_id}/${i.token}/messages/@original`, {
+    method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }).catch(() => {});
+  luego(ctx, (async () => {
+    let data;
+    try { data = await publicarModal(i, env, H, f, id, ahora); } catch (e) { data = V.avisoMsg(TXT_FALLO); }
+    await editar(data);
+  })());
+  return responder(4, V.momentoMsg(null, true, null, '⏳ Publicando tu presentación…'));
+}
+
+/**
+ * Lo que hace el formulario, en orden: ¿ya se presentó? (y su lugar en la hora) → la presentación en el canal (con su
+ * carta) → `pedir()` en el objeto con ESE mensaje (el drop, una vez por cuenta) → la respuesta, contestándole → el aviso a
+ * los recibidores (de día, directo: esto no pasa por el grabador). Devuelve el mensaje efímero de quien se presentó.
+ */
+export async function publicarModal(i, env, H, f, quien, ahora = Date.now()) {
+  const e = await alObjeto(env, 'presentate-estado', { quien, reservar: true });
+  if (!e || e.error) return V.avisoMsg(TXT_FALLO);
+  if (e.real) return yaMsg(e);
+  if (!e.lugar) return V.avisoMsg(TXT_HORA);
+  const C = await canalesDRA(env, ahora);
+  const c = String(i.channel_id);
+  let carta = null;
+  try { carta = H && typeof H.carta === 'function' ? await H.carta(quien) : null; } catch (x) { carta = null; }
+  const post = await discord(env, 'POST', '/channels/' + c + '/messages', presentacionMsg({ quien, f }));
+  if (!post || !esId(post.id)) return V.avisoMsg(TXT_FALLO);
+  const r = await alObjeto(env, 'presentate-pedir', { quien, msg: String(post.id), canal: c, real: true, miembro: esMiembro(i), modal: true });
+  if (!r || r.error) return V.avisoMsg(TXT_FALLO);
+  if (r.estado !== 'nuevo' && r.estado !== 'otra') return yaMsg({ canal: c, msg: post.id });
+  const links = { verificar: C.verificar, eventos: C.eventos, nuevos: C.nuevos, primeros: C.primeros, conversacion: C.conversacion, crews: C.crews };
+  const resp = respuestaMsg({ quien, canal: c, carta, verificado: !!r.verificado, pago: r.pago, otra: r.estado === 'otra',
+    busca: f.busca, links, ev: r.ev });
+  resp.allowed_mentions = { parse: [], users: [quien] };
+  resp.message_reference = { message_id: String(post.id), fail_if_not_exists: false };
+  await discord(env, 'POST', '/channels/' + c + '/messages', resp);
+  if (r.estado === 'nuevo' && esId(C.aviso) && deDia(ahora)) {
+    await discord(env, 'POST', '/channels/' + C.aviso + '/messages',
+      avisoRecibidores([{ nuevo: quien, msg: String(post.id), canal: c, aka: f.aka, pais: f.pais, busca: f.busca }]));
+  }
+  return confirmMsg({ quien, canal: c, msg: String(post.id), pago: r.pago, verificar: links.verificar });
 }

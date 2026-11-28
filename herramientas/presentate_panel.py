@@ -7,7 +7,8 @@
     python herramientas/presentate_panel.py --auto           el self-check, sin red ni navegador
 
 Por qué: en •「🙋」preséntate la gente escribe quién es y nadie le contesta. El panel fijado trae la plantilla corta para
-copiar (AKA · País · ¿Desde cuándo rapeas? · Tu estilo · Un referente · ¿Qué buscas acá?) y dice el premio: un Dragón Drop,
+copiar (🔽 sencilla desde la tarde del 28/11/2026: AKA · País · ¿Qué buscas? y «Algo más de ti» opcional), el botón
+«🙋 Presentarme» (la segunda manera: el formulario) y dice el premio: un Dragón Drop,
 uno por cuenta, para los verificados. Lo que pasa cuando alguien se presenta vive en bot/presentate.js (el Worker) y en
 grabador/presentate.js (el que escucha).
 
@@ -91,9 +92,21 @@ def texto(p, verificar=''):
     ])
 
 
+def id_boton(ruta=JS):
+    """El custom_id de «Presentarme» (`ID_BOTON` de bot/presentate.js: el Worker contesta ése y ningún otro)."""
+    s = io.open(ruta, encoding='utf-8').read()
+    m = re.search(r"export const ID_BOTON = '([^']+)';", s)
+    if not m:
+        raise SystemExit('no encuentro ID_BOTON en %s' % ruta)
+    return m.group(1)
+
+
 def cuerpo(p, verificar=''):
-    """El mensaje del panel, sin la imagen (va como adjunto, `files[0]`): el texto, SIN EMBED, y el botón para verificarse."""
-    bots = []
+    """El mensaje del panel, sin la imagen (va como adjunto, `files[0]`): el texto, SIN EMBED, y los botones: «🙋 Presentarme»
+    (la segunda manera, Dlx 28/11/2026: «q hayan esas 2 maneras»: abre el formulario, lo contesta el Worker), verificarse y
+    la Guía. ⚠️ «Presentarme» lo contesta el Worker: se despliega ANTES de publicar o el clic da «Esta interacción falló»."""
+    et, emo = p['boton']
+    bots = [{'type': 2, 'style': 1, 'label': et, 'custom_id': id_boton(), 'emoji': {'name': emo}}]
     if verificar:
         bots.append({'type': 2, 'style': 5, 'label': 'Verificarme', 'url': 'https://discord.com/channels/%s/%s' % (GUILD, verificar),
                      'emoji': {'name': '✅'}})
@@ -157,7 +170,7 @@ def main(publicar, vista=''):
     ya = el_panel(_fijados(requests, cab, panel['id']), bot_id)
     print('📌 %s' % ('ya hay un panel fijado (mensaje %s): se EDITA, no se publica otro' % ya['id'] if ya else 'no hay panel fijado: se publica UNO y se fija'))
     print('\n' + c['content'] + '\n')
-    print('botones: %s' % ' | '.join('%s → %s' % (b['label'], b['url']) for b in c['components'][0]['components']))
+    print('botones: %s' % ' | '.join('%s → %s' % (b['label'], b.get('url') or b.get('custom_id')) for b in c['components'][0]['components']))
     if len(c['content']) > 2000:
         print('🔴 el texto se pasa de 2.000 letras (%d)' % len(c['content']))
         return 1
@@ -199,20 +212,31 @@ def _self_check():
         print(('  ✅ ' if c else '  ❌ ') + que)
         fallas += 0 if c else 1
     p = plantilla()
-    ok([c[0] for c in p['campos']] == ['aka', 'pais', 'desde', 'estilo', 'referente', 'busca'],
-       'la plantilla de bot/presentate.js: los seis campos, en el orden de Dlx')
-    ok(p['campos'][-1][1].endswith('(competir, aprender, cypher, comunidad)'), '«¿Qué buscas acá?» con sus cuatro opciones')
+    ok([c[0] for c in p['campos']] == ['aka', 'pais', 'busca', 'mas'],
+       'la plantilla sencilla de bot/presentate.js: AKA, País, ¿Qué buscas? y «Algo más de ti» (Dlx: «algo sencillo»)')
+    ok(p['campos'][2][1].endswith('(competir, aprender, cypher, comunidad)') and 'opcional' in p['campos'][3][1],
+       '«¿Qué buscas?» con sus cuatro opciones, y lo último dice que es opcional')
+    ok('10 segundos' in p['intro'] and len(texto(p, '1506094409438199988')) < 900, 'el panel es corto: «Preséntate en 10 segundos…»')
     c = cuerpo(p, '1506094409438199988')
     t = c['content']
     ok(len(t) <= 2000 and all(x[1] in t for x in p['campos']) and '```' in t, 'el texto entra en 2.000 letras y trae la plantilla para copiar')
-    ok('<#1506094409438199988>' in t and c['components'][0]['components'][0]['url'].endswith('/1506094409438199988'),
+    ok('<#1506094409438199988>' in t and c['components'][0]['components'][1]['url'].endswith('/1506094409438199988'),
        'con el canal de verificación: la mención y el botón')
     ok('—' not in t and not re.search(r"\b(tenés|podés|querés|sabés|entrá|mirá|anotate|verificate|jugá|elegí|sumate|vos)\b(?!-)", t, re.I),
        'sin rayas largas y en «tú»')
     ok(c['embeds'] == [] and c['attachments'][0]['filename'] == ADJUNTO and c['allowed_mentions'] == {'parse': []},
        'el cartel va como adjunto (sin embed) y no suena nadie')
     c2 = cuerpo(p, '')
-    ok([b['label'] for b in c2['components'][0]['components']] == ['La Guía'], 'sin el canal de verificación: sin ese botón')
+    ok([b['label'] for b in c2['components'][0]['components']] == ['Presentarme', 'La Guía'], 'sin el canal de verificación: sin ese botón')
+    pr = c['components'][0]['components'][0]
+    ok(pr['style'] == 1 and pr['custom_id'] == 'prs:modal' and pr['label'] == p['boton'][0] and pr['emoji']['name'] == '🙋',
+       'las dos maneras: «🙋 Presentarme» primero (azul, abre el formulario, `prs:modal` de bot/presentate.js)')
+    ok('Presentarme' in t and 'escribe estas 3 cosas' in t, 'el texto dice las dos maneras: el botón y la plantilla escrita')
+    md = p['modal']
+    ok(len(md) <= 5 and len(p['modal_titulo']) <= 45 and all(len(x[1]) <= 45 and len(x[2]) <= 100 and len(x[3]) <= 100 for x in md)
+       and [x[0] for x in md] == [c[0] for c in p['campos']] and [o[0] for o in p['opciones']] == ['competir', 'aprender', 'cypher', 'comunidad']
+       and [x[0] for x in md if x[6]] == ['aka', 'pais', 'busca'],
+       'el formulario: las mismas preguntas que la plantilla (cinco como mucho), lo que entra en Discord, y obligatorias las tres que cuentan')
     cs = [{'id': '1', 'type': 4, 'name': '📦 ╣ ARCHIVO ═════'}, {'id': '2', 'type': 4, 'name': '👋 ╣ LOBBY ════════'},
           {'id': '10', 'type': 0, 'name': 'presentate', 'parent_id': '1'},
           {'id': '11', 'type': 0, 'name': '•「🙋」preséntate', 'parent_id': '2'}, {'id': '12', 'type': 2, 'name': 'presentate-voz'}]

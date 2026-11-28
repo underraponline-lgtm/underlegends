@@ -10912,6 +10912,8 @@ export class Avisos {
       // 🙋 «preséntate»: una presentación y «Cobrar mi drop» (sólo del Worker: no están en `RUTAS`). Ver bot/presentate.js
       if (ruta === '/presentate-pedir') return json(PRS.pedir(this, d, Date.now(), DUENO));
       if (ruta === '/presentate-cobrar') return json(PRS.cobrar(this, d, Date.now(), DUENO));
+      // 📝 y el formulario de «Presentarme»: ¿ya se presentó?, y con `reservar`, su lugar en el tope de la hora
+      if (ruta === '/presentate-estado') return json(PRS.estado(this, d, Date.now()));
       if (ruta === '/primerizos-ciclo') {
         if (!d || !Array.isArray(d.una) || !Array.isArray(d.frio) || d.una.length > 600 || d.frio.length > 300) return json({ error: 'datos' }, 400);
         // 🧪 los del grupo sin aviso se anotan la primera vez que aparecen (desde ahí se mide si volvieron solos), y la

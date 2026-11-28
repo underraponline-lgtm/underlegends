@@ -4308,6 +4308,15 @@ async function cartaPresentate(env, id) {
   const gal = (cs || []).find((c) => c && c.type === COMP.GALERIA && Array.isArray(c.items) && c.items.length);
   return gal ? gal.items[0] : null;
 }
+/** 🙋📝 Lo que se sabe de alguien para el formulario de «Presentarme»: su AKA y su país del padrón (`p:`), o vacío */
+async function personaPresentate(env, id) {
+  const yo = await personaDe(env, id);
+  const g = yo.g || {};
+  const pais = (VD.PAISES.find((p) => p[0] === String(g.cc || '').toLowerCase()) || [])[2] || '';
+  return { aka: String(g.n || ''), pais };
+}
+/** Lo que bot/presentate.js le pide al Worker: la carta y el padrón */
+const ayudaPRS = (env) => ({ carta: (id) => cartaPresentate(env, id), persona: (id) => personaPresentate(env, id) });
 
 // 🃏 QUÉ CARTA ABRE `/card` (y el botón «Cartas» de `/perfil` y `/vitrina`): una sola regla para los dos lugares
 function cartaQueAbre(g, guild) {
@@ -5919,6 +5928,12 @@ export default {
       const [que, qg, lado, ap] = String((i.data && i.data.custom_id) || '').split(':');
       // ✅ el formulario de la verificación (`vdc:m:<país>[:e]`): ver bot/verificar_dc.js
       if (que === 'vdc') return VD.formulario(i, env, ctx, ayudaVD(env, ctx));
+      // 🙋📝 el formulario de «Presentarme» (`prs:m`): la presentación la publica el Worker. Ver bot/presentate.js
+      if (que === 'prs') {
+        const esperarPm = frenado(idDe(i), 'click');
+        if (esperarPm) return espera(esperarPm);
+        return PRS.enviarModal(i, env, ctx, ayudaPRS(env));
+      }
       if (que !== 'vm') return aviso('Ya no pude leer eso: prueba de nuevo.');
       const esperarVm = frenado(idDe(i), 'click');
       if (esperarVm) return espera(esperarVm);
@@ -6117,11 +6132,12 @@ export default {
         if (esperarR) return espera(esperarR);
         return que === 'rcb' ? RC.boton(i, env, ctx, DUENO) : RC.saludarBoton(i, env, ctx);
       }
-      // ── 🙋 «Cobrar mi drop» de la respuesta a una presentación (`prs:cobrar:<quien>[:<verificar>]`). Ver bot/presentate.js
+      // ── 🙋 «Cobrar mi drop» de la respuesta a una presentación (`prs:cobrar:<quien>[:<verificar>]`) y «Presentarme» del
+      // panel fijado (`prs:modal`: abre el formulario). Ver bot/presentate.js
       if (que === 'prs') {
         const esperarP = frenado(idDe(i), 'click');
         if (esperarP) return espera(esperarP);
-        return PRS.boton(i, env, ctx, DUENO);
+        return quien === 'modal' ? PRS.botonModal(i, env, ctx, ayudaPRS(env)) : PRS.boton(i, env, ctx, DUENO);
       }
       // ── 👋 la bienvenida de DRA (grabador/bienvenida.js): el menú «¿Tienes una duda?» (`bvd:faq`, la respuesta fija, sólo
       // para quien pregunta) y «🎁 Reclamar premio» (`bvp:<canal>`: la prueba del Pase Premium de quien toca, bot/premium_regalos.js)
