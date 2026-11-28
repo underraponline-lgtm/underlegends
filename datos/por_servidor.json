@@ -13544,20 +13544,6 @@
     }
    }
   },
-  "Panchock🇨🇱": {
-   "WOF": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 1,
-    "ovr": 44,
-    "pod": 1,
-    "pts": 7500,
-    "racha": "1/1",
-    "tg": {
-     "fin": 1
-    }
-   }
-  },
   "Panchok": {
    "ACAD": {
     "duelos": "25/28",
@@ -13620,14 +13606,15 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 7,
-    "oro": 6,
-    "ovr": 51,
-    "pod": 6,
-    "pts": 50000,
-    "racha": "5/5",
+    "ev": 8,
+    "oro": 7,
+    "ovr": 52,
+    "pod": 7,
+    "pts": 57500,
+    "racha": "6/6",
     "tg": {
-     "fin": 6
+     "fin": 7,
+     "llave": true
     }
    }
   },
@@ -14500,6 +14487,15 @@
     "ovr": 43,
     "pod": 0,
     "pts": 5362,
+    "racha": "0/0"
+   },
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 1750,
     "racha": "0/0"
    }
   },

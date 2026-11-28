@@ -45,8 +45,8 @@
 "temporada"
 ]
 },
-"snow": {
-"rg": "B",
+"panchok": {
+"rg": "S",
 "c": [
 "competitivo",
 "pais",
@@ -54,8 +54,8 @@
 "temporada"
 ]
 },
-"panchok": {
-"rg": "S",
+"snow": {
+"rg": "B",
 "c": [
 "competitivo",
 "pais",
@@ -8843,8 +8843,8 @@
 "erian",
 "pichulamc",
 "praiseriza",
-"snow",
 "panchok",
+"snow",
 "six",
 "mco",
 "colesito"
@@ -8880,7 +8880,7 @@
 "six": 1,
 "verc": 0,
 "vandu": 0,
-"panchok": 8,
+"panchok": 9,
 "carlosss": 2,
 "liberia": 0,
 "colesito": 2,

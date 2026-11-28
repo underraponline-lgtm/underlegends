@@ -1164,6 +1164,16 @@
     "EMBAJADOR",
     "t1",
     1794267614222
+   ],
+   "INTERNACIONAL": [
+    "INTERNACIONAL",
+    "t1",
+    1795902656484
+   ],
+   "SIN FRONTERAS": [
+    "SIN FRONTERAS",
+    "t1",
+    1795902656484
    ]
   },
   "servidor": {
@@ -3427,6 +3437,11 @@
     "⚔️ DUELISTA",
     "t1",
     1792953978519
+   ],
+   "🌪️ ARRASADOR": [
+    "🌪️ ARRASADOR",
+    "t1",
+    1795902656484
    ],
    "🎯 COMPLETO": [
     "🎯 COMPLETO",
@@ -14517,25 +14532,6 @@
    ]
   }
  },
- "panchock": {
-  "temporada": {
-   "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x1",
-    "t1",
-    1795901713435
-   ],
-   "🚪 DEBUT CON CORONA": [
-    "🚪 DEBUT CON CORONA",
-    "t1",
-    1795901713435
-   ],
-   "🥉 AL PODIO": [
-    "🥉 AL PODIO",
-    "t1",
-    1795901713435
-   ]
-  }
- },
  "panchok": {
   "competitivo": {
    "⚔️ DUELISTA": [
@@ -14562,6 +14558,11 @@
     "🎯 INFALIBLE",
     "t1",
     1794260565889
+   ],
+   "🔁 VENGADOR": [
+    "🔁 VENGADOR",
+    "t1",
+    1795902656484
    ],
    "🤝 SIN MIEDO": [
     "🤝 SIN MIEDO",
@@ -14720,7 +14721,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x17",
+    "👑 CAMPEÓN x18",
     "t1",
     1793029252929
    ],
@@ -16255,6 +16256,11 @@
     "🥉 AL PODIO",
     "t1",
     1792953978519
+   ],
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1795902656484
    ]
   }
  },

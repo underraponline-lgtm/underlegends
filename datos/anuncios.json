@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-28T21:25:42+00:00",
+ "cuando": "2026-11-28T21:43:02+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -1179,6 +1179,35 @@
    "autor": "IroníaZka | Los Culeanizadores",
    "staff_cuentas": {},
    "categoria_id": "863207988251852820"
+  },
+  {
+   "nombre": "SNAKE INSIGNIA",
+   "servidor": "SR",
+   "canal": "[🏆]eventos",
+   "msg_id": "1576349498089808046",
+   "cuando": "2026-11-28T21:30:07",
+   "canal_id": "863208020900184084",
+   "guild_id": "492346406976356374",
+   "organizador": "@Jothazé",
+   "orgs": [
+    {
+     "n": "Jothazé",
+     "id": "694719521461764126"
+    }
+   ],
+   "autor_h": "8e948c1829a61df0",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "<t:1796508000:F>",
+   "fecha": "",
+   "premios": "",
+   "staff": {},
+   "autor": "ＳＮＡＫＥ 🐍 ＲＡＰ",
+   "staff_cuentas": {},
+   "categoria_id": "863207988739309600"
   },
   {
    "nombre": "SNAKE INSIGNIA",
@@ -8784,6 +8813,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "colesito🇨🇴 🙀",
+   "quien": "colesito",
+   "discord_id": "790016013680771102",
+   "msg_id": "1576350354520543496",
+   "cuando": "2026-11-28T21:33:31"
+  },
   {
    "servidor": "ACAD",
    "canal": "📝┇inscripciones-1",
@@ -44774,15 +44812,6 @@
    "discord_id": "1492327617393721476",
    "msg_id": "1563732458766082110",
    "cuando": "2026-10-25T01:54:30"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Soygay 🇦🇷",
-   "quien": "gianzlk",
-   "discord_id": "999724029210542101",
-   "msg_id": "1563732408266661990",
-   "cuando": "2026-10-25T01:54:18"
   }
  ]
 }

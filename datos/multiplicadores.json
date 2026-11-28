@@ -1745,7 +1745,8 @@
      "DDF": 4,
      "FRZ": 5,
      "CH": 5,
-     "WOF": 1
+     "WOF": 1,
+     "URBF": 2
     },
     "gente": {
      "FFA": 68,
@@ -1755,12 +1756,14 @@
      "DW": 17,
      "CH": 24,
      "DDF": 19,
-     "WOF": 11
+     "WOF": 11,
+     "ACAD": 13,
+     "URBF": 8
     },
     "gana": "DDF"
    },
    "meta_va": {
-    "ACAD": 0,
+    "ACAD": 13,
     "CEU": 0,
     "CH": 24,
     "CHZ": 0,
@@ -1774,7 +1777,7 @@
     "FVS": 0,
     "LKR": 0,
     "SR": 0,
-    "URBF": 0,
+    "URBF": 8,
     "WOF": 11
    }
   }
