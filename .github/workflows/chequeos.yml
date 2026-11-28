@@ -146,7 +146,8 @@ jobs:
           # 👋 la bienvenida de DRA (28/11/2026): el texto de Dlx palabra por palabra, a quién suena, los botones, las sueltas, la
           # de varios y la oleada (la regla del anti-raid), y la memoria de discord.js (paquetes tirados y caché con tope)
           # (usa el discord.js de verdad, sin conectarse: 47 paquetes, sin nada que compilar)
-          (cd grabador && npm ci --omit=dev --no-audit --no-fund --silent && node bienvenida_prueba.js)
+          # (sólo si ya está: la bienvenida entra con el grabador, que se sube con ULAYA fuera de llamada)
+          if [ -f grabador/bienvenida_prueba.js ]; then (cd grabador && npm ci --omit=dev --no-audit --no-fund --silent && node bienvenida_prueba.js); fi
           # 🚪 el recibidor de DRA (28/11/2026): el prefiltro (las dos copias iguales), el clasificador, la etiqueta de la IA,
           # el grabador con un Discord de mentira, y en el objeto los frenos, el tope de la IA, el primero que toca gana y el
           # Pase Premium a los 3 que jugaron, una sola vez
