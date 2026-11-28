@@ -58,7 +58,7 @@ ok(!md.problemas.length, 'el mensaje entra en Discord (V2, botones, letras)', md
 ok(JSON.stringify(m.allowed_mentions) === JSON.stringify({ users: [Q] }), 'sólo le suena a esa persona');
 ok(V.textoV2(m).includes('<@' + Q + '>') && V.textoV2(m).includes((muchos.length - BZ.ITEMS_MAX) + ' avisos más'), 'la menciona, y lo que no entra queda «en la campana»');
 const links = V.piezas(m, 2).filter((b) => b.style === 5);
-ok(links.every((b) => /^https:\/\//.test(b.url)) && V.piezas(m.components[0], [2, 3]).length === BZ.ITEMS_MAX,
+ok(links.every((b) => /^https:\/\//.test(b.url)) && V.piezas(m.components.find((c) => c.type === 17), [2, 3]).length === BZ.ITEMS_MAX,
   'cada aviso con su botón (debajo, o al costado si no tiene imagen); los links, absolutos');
 ok(V.piezas(m, 2).some((b) => b.custom_id === 'bzn:visto') && V.piezas(m, 2).some((b) => b.custom_id === 'bzn:no'), '«Ya lo vi» y «No me avises más»');
 ok(!/[0-9]{15}/.test(BZ.nombreHilo()), 'el nombre del hilo no lleva ningún ID');

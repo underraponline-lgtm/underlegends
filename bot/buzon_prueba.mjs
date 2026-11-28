@@ -49,7 +49,7 @@ export async function probar(ok) {
   ok(['bzn:drop', 'bzn:vit', 'bzn:visto', 'bzn:no'].every((x) => ids.includes(x)), 'lo que da algo (drop y vitrina), «Ya lo vi» y «No me avises más»');
   ok(V.piezas(m, 12)[0].items[0].media.url === IMG.FRANJAS.avisos, 'arriba de todo, la franja de DRA');
   // 🔘 el botón de CADA aviso, debajo de ese aviso (adentro del recuadro): sección, y después su fila
-  const caja = m.components[0].components;
+  const caja = m.components.find((c) => c.type === 17).components;   // (la línea de la mención va afuera, arriba)
   const visibles = items.slice(0, BV.ITEMS_MAX);
   const sinEmo = (t) => t.replace(/^\S+\s/, '');
   // su botón: debajo (con imagen al costado) o al costado (sin imagen: el accesorio de la sección)
@@ -67,7 +67,7 @@ export async function probar(ok) {
   ok(debajo(2).custom_id === 'dd:mis', 'los drops: «Abrir mis drops» (el de /drops)');
   ok(debajo(3).custom_id === 'pse:pase', 'el Pase: «Mi Pase» (el de #pase-rapero)');
   ok(debajo(4).url === 'https://underlegends.pages.dev/freestyle-rap/' && /reto/.test(debajo(4).label), 'el reto de una batalla libre: «Ver el reto», a tu Inicio');
-  ok(!ids.includes('bzn:card') || V.piezas(m.components[1], 2).every((b) => b.custom_id !== 'bzn:card'),
+  ok(!ids.includes('bzn:card') || V.piezas(m.components[m.components.findIndex((c) => c.type === 17) + 1], 2).every((b) => b.custom_id !== 'bzn:card'),
     '«Mi tarjeta» no se repite abajo si un aviso ya la trae (la fila de abajo, sin lo redundante)');
   ok(!(m.components.slice(1).some((f) => (f.components || []).some((b) => b.style === 5))), 'ya no hay una fila de links repetidos abajo de todo');
   // las acciones de cada clase (con los avisos de la simulación, que tienen la forma de los de verdad)
@@ -82,8 +82,8 @@ export async function probar(ok) {
     'el cupo: «Ver el anuncio»; la llave corregida: «Ver la llave», a ESA llave');
   ok(de('tcol:dragon').url.endsWith('/freestyle-rap/inventario') && /colecci/.test(de('tcol:dragon').label), 'la colección completada: «Ver mi colección»');
   ok(de('racha') === null, 'la racha no tiene nada que hacer (su link es la portada): sin botón');
-  ok(Object.values(A).filter(Boolean).every((b) => (b.type === 3 || b.style === 5) ? (b.type === 3 || /^https:\/\//.test(b.url)) : /^(bzn|dd|pse):/.test(b.custom_id)),
-    'cada acción: un link entero, o un botón que el Worker contesta (bzn:, dd:, pse:)');
+  ok(Object.values(A).filter(Boolean).flat().every((b) => (b.type === 3 || b.style === 5) ? (b.type === 3 || /^https:\/\//.test(b.url)) : /^(bzn|dd|pse|evn|rg):/.test(b.custom_id)),
+    'cada acción: un link entero, o un botón que el Worker contesta (bzn:, dd:, pse:, evn:, rg:)');
   // 🖼️ la imagen de cada aviso: LA DE ESO, y el cuadrito sólo si no hay nada
   const im = (it, c = {}) => BV.imagenDe(it, Object.assign({ ahora: T0 }, c), IMG);
   const minis = V.piezas(m, 11).map((x) => x.media.url);
@@ -108,7 +108,7 @@ export async function probar(ok) {
   ok(im({ tipo: 'suplente', clave: 'sup:1:2' }, { svs: { 'sup:1:2': 'zz' } }) === 'https://underlegends.pages.dev/discord/buzon/cupo.png?v=1', 'un servidor sin logo en Pages: el ticket del cupo (nunca una rota)');
   ok(BV.LOGOS.every((s) => fs.existsSync(path.join(AQUI, 'paginas', 'logos', s + '.webp'))), 'cada logo que se nombra está en bot/paginas/logos/');
   const tx = V.textoV2(m);
-  ok(tx.includes('<@' + Q + '>') && tx.includes('15 avisos nuevos') && tx.includes('28/11 · 3:05 PM ET') && tx.includes('10 avisos más'),
+  ok(tx.includes('<@' + Q + '>') && tx.includes(items.length + ' avisos nuevos') && tx.includes('28/11 · 3:05 PM ET') && tx.includes((items.length - BV.ITEMS_MAX) + ' avisos más'),
     'la mención, cuántos, la hora del este de cada uno y lo que no entra queda «en la campana»');
   ok(!/\d{1,2}:\d{2} (AM|PM)(?! ET)/.test(tx), 'toda hora dice ET');
   ok(tx.includes('__***¡Hola!***__') && tx.includes('<:D_PuntoBlanco_UL:') && tx.includes('▬▬▬') && tx.includes('**__Desbloqueaste tu tarjeta Servidor__**')

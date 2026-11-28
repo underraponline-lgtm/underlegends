@@ -62,7 +62,9 @@ export function gifDrop(anim, estado, r, titulo) {
 
 export const TXT = {
   titulo: 'Tu buzón',
-  hola: (id, g = V_DRA) => D.punto(D.saludo('¡Hola!') + ' <@' + id + '>, esto es para ti', { g, emoji: D.e('corona', g) }),
+  hola: (id, g = V_DRA) => D.punto(D.saludo('¡Hola!') + ' Esto es para ti', { g, emoji: D.e('corona', g) }),
+  // 🔔 la línea de afuera de la caja: la única mención del mensaje, la que suena
+  ping: (id) => '<@' + id + '> 📬 tienes avisos nuevos',
   cuantos: (n) => '-# ' + (n === 1 ? '1 aviso nuevo' : n + ' avisos nuevos') + ' · lo mismo está en la campana de la página',
   mas: (n) => '…y ' + n + (n === 1 ? ' aviso más' : ' avisos más') + ' en la campana de la página.',
   pie: '-# 🙋 ¿Algo del bot no se entiende? Toca **Pedir ayuda** y te escribe un organizador acá.\n'
@@ -154,7 +156,9 @@ export function piezaImg(id, img = IMG) {
 //: 🔣 el ícono de cada clase, cuando no hay una imagen de ESO (herramientas/buzon_iconos.py los dibuja; si se redibujan,
 //: se sube `ICONO_V`: Discord guarda las imágenes por dirección). Los drops no: siempre tienen su GIF
 export const ICONOS = { personal: 'tarjeta', pase: 'pase', tienda: 'tienda', libre: 'libre', suplente: 'cupo', calificar: 'calificar',
-  reporte: 'llave', fondo: 'fondo', pedido: 'pedido', ref: 'regalo', crew: 'crew', racha: 'racha', tuvideo: 'video' };
+  reporte: 'llave', fondo: 'fondo', pedido: 'pedido', ref: 'regalo', crew: 'crew', racha: 'racha', tuvideo: 'video',
+  // 🙋 tu presentación (bot/presentate.js): su imagen es tu carta; sin carta, el de la tarjeta
+  presento: 'tarjeta' };
 export const ICONO_V = '1';
 /** El ícono de la clase de un aviso (el del rango, una corona); `''` si la clase no tiene */
 export function iconoDe(it) {
@@ -191,6 +195,8 @@ export function imagenPropia(it, ctx = {}, img = IMG) {
   const ya = ((ctx.imgs || {})[k]) || '';
   if (/^https:\/\//.test(ya)) return ya;
   const sv = ((ctx.svs || {})[k]) || '';
+  // 🙋 te presentaste: tu carta, la de `/card` (la misma que iba en la respuesta del canal)
+  if (tipo === 'presento') return tuCarta(it, ctx);
   if (tipo === 'personal' || (tipo === 'fondo' && /tarjeta|carta/i.test(String(it.titulo || '')))) return tuCarta(it, ctx);
   if (tipo === 'drops') return gifDrop('drop', 'entra', 0);
   if (tipo === 'tuvideo') {
@@ -198,6 +204,11 @@ export function imagenPropia(it, ctx = {}, img = IMG) {
     return (yt ? 'https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg' : '') || ((ctx.portadas || {})[ridDe(it)]) || logoSv(sv) || tuCarta(it, ctx);
   }
   if (tipo === 'calificar' || tipo === 'suplente' || tipo === 'reporte') return logoSv(sv);
+  // 📼 «¿Te acuerdas?» (bot/regreso.py): la portada de la batalla en YouTube; si es de un evento grabado, su cartel fijo
+  if (tipo === 'nostalgia') {
+    const yt = youtubeId(it.url);
+    return yt ? 'https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg' : HUB + '/discord/regreso/nostalgia.png?v=1';
+  }
   if (tipo === 'tienda') return [].concat((ctx.piezas || {})[k] || []).map((id) => piezaImg(id, img)).find(Boolean) || premioImg(it);
   if (tipo === 'pase' || tipo === 'racha' || tipo === 'ref') return premioImg(it);
   return '';
@@ -224,12 +235,30 @@ export const menuNota = (ev) => ({ type: 3, custom_id: ID.nota + ':' + ev, place
 export function accionDe(it) {
   const tipo = String((it && it.tipo) || '');
   const k = claveReal(it);
+  // 🙋 tu presentación: sin verificarte, «Verificarme» (el drop te espera); verificado, «Abrir mi drop» (el `dd:` de
+  // siempre: con dueño si el aviso dice de quién es, si no tus drops)
+  if (tipo === 'presento') {
+    if (/verif[ií]cate/i.test(String(it.cuerpo || ''))) return V.enlace('Verificarme', V.URL_VINCULAR, '🔗');
+    const q = String((it && it.quien) || '');
+    return V.boton('Abrir mi drop', /^\d{15,22}$/.test(q) ? 'dd:drop:x:' + q : 'dd:mis', 3, { emoji: { name: '🎁' } });
+  }
   if (tipo === 'personal' && /tarjeta|rango|carta/i.test(String(it.titulo || '') + ' ' + String(it.cuerpo || ''))) {
     return V.boton('Mi tarjeta', ID.tarjeta, 2, { emoji: { name: '🃏' } });
   }
   if (tipo === 'drops') return V.boton('Abrir mis drops', 'dd:mis', 2, { emoji: { name: '🐉' } });
   if (tipo === 'pase') return V.boton('Mi Pase', 'pse:pase', 2, { emoji: { name: '🎫' } });
   if (tipo === 'calificar') { const ev = eventoDe(it); return ev ? menuNota(ev) : null; }
+  // 📼 «¿Te acuerdas?» (bot/regreso.py): «Ver la batalla» y, según quién la recibe (la clave `nos:<id>:<i|a|ar>`), «Anotarme»
+  // al que no juega hace 45 días (el botón del panel De regreso) o «Mis revanchas» al que juega (con la revancha prendida)
+  if (tipo === 'nostalgia') {
+    const yt = youtubeId(it.url);
+    const ver = yt ? 'https://www.youtube.com/watch?v=' + yt : absoluta(it.url);
+    const rol = (k.match(/^nos:[\w-]{1,40}:(i|a|ar)$/) || [])[1] || '';
+    const xs = [ver ? V.enlace('Ver la batalla', ver, '▶️') : null,
+      rol === 'i' ? V.boton('Anotarme', 'evn:v-comp', 2, { emoji: { name: '⚔️' } })
+        : rol === 'ar' ? V.boton('Mis revanchas', 'rg:ver', 2, { emoji: { name: '🔁' } }) : null].filter(Boolean);
+    return xs.length ? xs : null;
+  }
   const url = tipo === 'tuvideo' && youtubeId(it.url) ? 'https://www.youtube.com/watch?v=' + youtubeId(it.url) : absoluta(it.url);
   if (tipo === 'tienda' && /^tcol:/.test(k)) return V.enlace('Ver mi colección', HUB + '/freestyle-rap/inventario', '🏅');
   if (tipo === 'tienda' && /^tregalo:/.test(k) && url) return V.enlace('Ver el regalo', url, '🎁');
@@ -251,7 +280,7 @@ export const filaRegalos = (sinTarjeta = false) => [
 //: el emoji de DRA de cada clase, delante del título (en vez del unicode con que nace el aviso). Las que no están (calificar,
 //: la Tienda, las invitaciones) se quedan con el suyo: la estrella de DRA es un pentagrama negro y el billete se ve diminuto
 export const EMOJI = { personal: 'ul', drops: 'dragon', pase: 'corona', libre: 'vs', suplente: 'anuncio', reporte: 'checkb',
-  fondo: 'checkb', pedido: 'checkb', crew: 'usuario', racha: 'fuego', tuvideo: 'mic' };
+  fondo: 'checkb', pedido: 'checkb', crew: 'usuario', racha: 'fuego', tuvideo: 'mic', nostalgia: 'vs', presento: 'hurra' };
 const EMO_INICIO = /^(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u200D|\p{Extended_Pictographic}|\p{Emoji_Modifier})*\s*/u;
 /** Lo que vale de un cuerpo, en **__negrita subrayada__**: los Puntos, los Drops, «Nivel N», «N de M» */
 export const resaltar = (t) => String(t || '').replace(/(\+[\d.]+ Puntos(?: de Tienda)?|un Drop\b|Pase (?:p|P)remium|\b\d+ de \d+\b)/g, (m) => D.fuerte(m));
@@ -298,7 +327,8 @@ function armar(quien, items, n, ctx, img) {
   const yaTarjeta = acciones.some((a) => a.custom_id === ID.tarjeta);
   return {
     flags: V.V2,
-    components: [V.caja(V.COLOR.mag, dentro), V.fila(filaRegalos(yaTarjeta)),
+    // 🔔 la mención va AFUERA de la caja (Dlx, 28/11: «si la mención está dentro del embed, no menciona a la persona»)
+    components: [V.T(TXT.ping(quien)), V.caja(V.COLOR.mag, dentro), V.fila(filaRegalos(yaTarjeta)),
       V.fila(V.boton('Ya lo vi', ID.visto, 3, { emoji: { name: '✔️' } }), V.boton('No me avises más', ID.no, 2, { emoji: { name: '🔕' } }),
         V.boton('Pedir ayuda', ID.ayuda, 2, { emoji: { name: '🙋' } }))]
       .filter(Boolean),

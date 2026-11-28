@@ -91,6 +91,11 @@ export const TIPOS = {
   crew: ['Tu crew', '👥'],
   racha: ['Tu racha', '🔥'],
   tuvideo: ['Tu video', '🎬'],
+  // 🙋 te presentaste en •「🙋」preséntate escribiendo (bot/presentate.js `aSuBuzon()`): tu carta, tu drop y tus próximos
+  // pasos, que ya no se publican en el canal (Dlx, 28/11/2026: «la gente vea las presentaciones de los demás»)
+  presento: ['Tu presentación', '🙋'],
+  // 📼 «¿Te acuerdas?» (28/11/2026, bot/regreso.py): una batalla tuya de antes, con su imagen y «Ver la batalla»
+  nostalgia: ['Ver la batalla', '📼'],
 };
 export const HUB = 'https://underlegends.pages.dev';
 export const URL_EVENTOS = HUB + '/freestyle-rap/eventos';
@@ -453,6 +458,11 @@ export const SIMULACION = [
   ['ref', 'ref', '🎁 Bienvenida por invitación', '+500 Puntos de Tienda por entrar a la Liga con un link de invitación.', '/freestyle-rap/tienda'],
   ['fondo', 'fondo', '🖼️ Tu fondo ya se ve', 'Lo aprobamos: ya está en tu perfil.', '/cuenta/fondo'],
   ['pedido', 'pedido', '🙋 Arreglamos lo que pediste', 'Tu país ya está bien en tu perfil y en tus tarjetas.', '/cuenta/algo-mal'],
+  // 🙋 te presentaste escribiendo en •「🙋」preséntate (el texto de `avisoBuzon()` de bot/presentate.js, cobrado)
+  ['presentate', 'presento', '🙋 Te presentaste en DRA', '¡Gracias! Tu Dragón Drop por presentarte ya es tuyo: ábrelo con el botón.\n'
+    + 'Para competir: mira los eventos de hoy de toda la Liga.', '/freestyle-rap/eventos'],
+  // 📼 «¿Te acuerdas?» (bot/regreso.py): la clave dice quién la recibe (`:ar` = el que juega, con «Mis revanchas»)
+  ['nos:demo:ar', 'nostalgia', '📼 ¿Te acuerdas? Tu batalla en la Liga de freestyle', '30 de septiembre de 2023. Tu rival hace 50 días que no juega: ¿le pides la revancha?', 'https://www.youtube.com/watch?v=nhGPppbr1Eg'],
 ];
 
 /**
