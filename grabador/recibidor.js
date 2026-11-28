@@ -2,7 +2,7 @@
 // chat y nadie le contesta. Esto escucha el chat general y «💡 dudas» de DRA, y lo que parece la pregunta de alguien
 // nuevo se lo manda al Worker (`/recibidor`, con la clave del ciclo, como la mención). El Worker decide (bot/recibidor.js:
 // sin IA primero, y la IA sólo elige una etiqueta) y devuelve la respuesta FIJA y el aviso para •「🚪」recibidor, que
-// esto publica: la respuesta, contestando al mensaje; el aviso, en el canal privado de los Recibidores.
+// esto publica: la respuesta, contestando al mensaje; el aviso, en •「🚪」recibidor (abierto: ahí los nuevos hablan con los Recibidores).
 //
 // ⚠️ PIDE MESSAGE CONTENT (`GatewayIntentBits.MessageContent`), sólo con `RECIBIDOR` distinto de `0`: sin él Discord
 // manda los mensajes vacíos, salvo los que mencionan al bot (ver mencion.js). La app ya lo tiene prendido en el portal
@@ -40,7 +40,9 @@ export function resolver(canales) {
   for (const c of canales || []) {
     if (!c || (c.type !== 0 && c.type !== 5)) continue;
     const n = norma(c.name);
-    if (n.endsWith('chatgeneral') || n.endsWith('conversacion') || n.endsWith('dudas')) r.escucha.add(String(c.id));
+    // 🚪 y •「🚪」recibidor, que es para que los nuevos hablen con los recibidores (Dlx, 28/11: «es para que la gente nueva
+    // interactúe con los recibidores, aparte de conversación»): ahí también se contesta, pero sin aviso (ya están ahí)
+    if (n.endsWith('chatgeneral') || n.endsWith('conversacion') || n.endsWith('dudas') || n.endsWith('recibidor')) r.escucha.add(String(c.id));
     if (!r.aviso && n.includes('recibidor')) r.aviso = String(c.id);
     if (!eventosHoy && n.endsWith('eventoshoy')) eventosHoy = String(c.id);
     if (!r.eventos && n.endsWith('eventos')) r.eventos = String(c.id);
@@ -145,7 +147,7 @@ export class Recibidor {
       const ok = await this.publicar(m.channel.id, cuerpoRespuesta(d.responder, m.id));
       if (ok) this.cuenta.respuestas++;
       let avisado = false;
-      if (d.aviso && this.c.aviso) {
+      if (d.aviso && this.c.aviso && m.channel.id !== this.c.aviso) {
         const ca = m.guild.channels.cache.get(this.c.aviso);
         const pa = ca && ca.permissionsFor && me ? ca.permissionsFor(me) : null;
         if (pa && pa.has(PERMISOS_AVISO)) avisado = await this.publicar(this.c.aviso, cuerpoAviso(d.aviso));

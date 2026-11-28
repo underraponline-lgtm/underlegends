@@ -25,6 +25,9 @@
 // ⚠️ EN EL LOG, SÓLO NÚMEROS: nunca el nombre ni el ID de nadie.
 
 import { norma } from './recibidor.js';
+// 🎀 la decoración de DRA (28/11/2026, Dlx: «sólo hazlo más bonito; mira cómo este mensaje… las decoraciones, las
+// líneas»): la copia del grabador de bot/deco.js (el grabador se despliega sin bot/; bot/deco_prueba.mjs mira que sean iguales)
+import * as D from './deco.js';
 
 export const GUILD_DRA = '841017460341604382';
 export const PAGINA = 'https://underlegends.pages.dev/freestyle-rap';
@@ -108,10 +111,37 @@ export function resolver(canales) {
   return r;
 }
 
+/** Los párrafos de la bienvenida, con los canales como menciones de verdad (`<#id>`) */
+const cuerpoDe = (c = {}) => PARRAFOS.map((p) => p.replace(/\{(\w+)\}/g, (_, k) => (SNOW.test(String(c[k] || '')) ? '<#' + c[k] + '>' : SIN_CANAL[k] || k)));
 /** El texto de la bienvenida, con los canales como menciones de verdad (`<#id>`). Sin rayas largas, a propósito. */
 export function texto(c = {}) {
-  const cuerpo = PARRAFOS.map((p) => p.replace(/\{(\w+)\}/g, (_, k) => (SNOW.test(String(c[k] || '')) ? '<#' + c[k] + '>' : SIN_CANAL[k] || k)));
-  return '## ' + TITULO + '\n' + cuerpo.join('\n\n');
+  return '## ' + TITULO + '\n' + cuerpoDe(c).join('\n\n');
+}
+
+// ═══ 🎀 LA DECORACIÓN, ALREDEDOR DEL TEXTO DE DLX (28/11/2026). Las PALABRAS son las de `PARRAFOS`, una por una: acá sólo
+// se suman el título en cuadraditos (o `## 🐉`), la línea, el punto blanco de cada párrafo con su emoji, y el énfasis de la
+// bienvenida de DRA en algunas frases (las mismas palabras, en **__negrita subrayada__** o *__cursiva subrayada__*).
+// grabador/bienvenida_prueba.js saca la decoración y compara contra el texto aprobado.
+//: el emoji de DRA de cada párrafo, en orden (el micrófono, el check de verificarse, el pollito de los nuevos y las dudas)
+export const EMOJI_PARRAFO = ['mic', 'check', '', 'info'];
+const EMOJI_UNI_PARRAFO = ['', '', '🐣', ''];
+//: las frases que se resaltan: `[frase exacta, 'fuerte' | 'suave']` (si una no aparece, no pasa nada: sólo no se resalta)
+export const RESALTE = [['sin malas vibras', 'fuerte'], ['nadie se va a burlar de ti', 'suave'], ['verifícate', 'fuerte'],
+  ['tarjeta de Servidor', 'fuerte'], ['primera vez', 'fuerte'], ['cyphers de voz', 'suave'], ['Nos vemos en la llamada.', 'suave']];
+/** El título: la frase en cuadraditos si están subidos (bot/deco.js `fichas`), si no `## <corona> __Bienvenido a DRA__ 🐉` */
+export function tituloDeco(g = GUILD_DRA) {
+  const base = TITULO.replace(/\s*🐉\s*$/, '');
+  return D.titulo(base, { g, emoji: D.e('corona', g) }) + (/🐉\s*$/.test(TITULO) ? ' 🐉' : '');
+}
+/** La bienvenida decorada (lo que va en el recuadro): el título, la línea, cada párrafo como un punto, y la línea */
+export function textoDeco(c = {}, g = GUILD_DRA) {
+  const ps = cuerpoDe(c).map((p, i) => {
+    let t = p;
+    for (const [f, como] of RESALTE) if (t.includes(f)) t = t.replace(f, como === 'suave' ? D.suave(f) : D.fuerte(f));
+    return D.punto(t, { g, emoji: D.e(EMOJI_PARRAFO[i] || '', g) || EMOJI_UNI_PARRAFO[i] || '' });
+  });
+  return D.cabe(tituloDeco(g) + '\n' + D.linea(g) + '\n' + ps.join('\n>\n') + '\n' + D.linea(g)
+    + '\n-# Under Legends · Liga Global', 3900);
 }
 
 const T = (content) => ({ type: 10, content });
@@ -154,7 +184,7 @@ export function mensajeUno(e, c = {}, o = {}) {
   const img = o.banner === undefined ? BANNER : o.banner;
   return {
     flags: V2,
-    components: [T('👋 <@' + e.id + '> · Eres el **#' + e.n + '**'), caja(COLOR, [banner(img), T(texto(c))]), ...botones(c, e.id)],
+    components: [T('👋 <@' + e.id + '> · Eres el **#' + e.n + '**'), caja(COLOR, [banner(img), T(textoDeco(c))]), ...botones(c, e.id)],
     allowed_mentions: { parse: [], users: [String(e.id)] },
   };
 }
@@ -173,7 +203,7 @@ export function mensajeTanda(es, c = {}, o = {}) {
   const num = ns.length ? (desde === hasta ? ' · Eres el **#' + desde + '**' : ' · Son del **#' + desde + '** al **#' + hasta + '**') : '';
   return {
     flags: V2,
-    components: [T('👋 Bienvenidos ' + lista(quienes) + num), caja(COLOR, [banner(img), T(texto(c))]), ...botones(c, '')],
+    components: [T('👋 Bienvenidos ' + lista(quienes) + num), caja(COLOR, [banner(img), T(textoDeco(c))]), ...botones(c, '')],
     allowed_mentions: { parse: [], users: van.map((e) => String(e.id)) },
   };
 }
@@ -186,8 +216,8 @@ export function avisoRecibidores(es, c = {}, conRcb = false, g = GUILD_DRA) {
   const uno = es.length === 1;
   const dentro = uno
     ? [T('### 🚪 Entró <@' + es[0].id + '> (#' + es[0].n + ')')]
-    : [T('### 🚪 Entraron ' + es.length + ' personas'), T(es.slice(0, TANDA_MAX).map((e) => '· <@' + e.id + '> (#' + e.n + ')').join('\n')
-      + (es.length > TANDA_MAX ? '\n· y ' + (es.length - TANDA_MAX) + ' más' : ''))];
+    : [T('### 🚪 Entraron ' + es.length + ' personas'), T(D.puntos(es.slice(0, TANDA_MAX).map((e) => '<@' + e.id + '> (#' + e.n + ')')
+      .concat(es.length > TANDA_MAX ? ['y ' + (es.length - TANDA_MAX) + ' más'] : []), { g }))];
   dentro.push(T('-# Ya tiene' + (uno ? '' : 'n') + ' su bienvenida' + (SNOW.test(String(c.bienvenida || '')) ? ' en <#' + c.bienvenida + '>' : '')
     + '. Recíbelo' + (uno ? '' : 's') + ' tú también 🙌'));
   const filas = es.slice(0, AVISO_FILAS).map((e) => fila(

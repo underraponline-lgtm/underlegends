@@ -54,7 +54,22 @@ const m1 = B.mensajeUno({ id: NUEVO, n: 2942 }, C);
 const ids = botonesDe(m1).map((b) => b.custom_id || b.url);
 ok(m1.flags === 32768 && !('content' in m1) && JSON.stringify(m1.allowed_mentions) === `{"parse":[],"users":["${NUEVO}"]}`,
   'Components V2, sin `content`, y suena SÓLO quien entró (ni @everyone ni roles)');
-ok(textos(m1).startsWith(`👋 <@${NUEVO}> · Eres el **#2942**`) && textos(m1).includes('## Bienvenido a DRA 🐉'), 'la mención y «Eres el #N» arriba, y el título');
+ok(textos(m1).startsWith(`👋 <@${NUEVO}> · Eres el **#2942**`) && textos(m1).includes(B.tituloDeco()) && /Bienvenido a DRA__ 🐉|🐉$/m.test(textos(m1)),
+  'la mención y «Eres el #N» arriba, y el título');
+// 🎀 la decoración va ALREDEDOR del texto de Dlx: sacándola, quedan sus palabras una por una
+const sinDeco = (t) => t.replace(/<a?:\w+:\d+>/g, '').replace(/\*\*__|__\*\*|\*__|__\*/g, '').split('\n')
+  .filter((l) => l.startsWith('> ')).map((l) => l.slice(2).replace(/^\s*(?:[^\p{L}\p{N}¡¿«(#<\s]+\s+)?/u, '').trim()).join('\n\n');
+ok(sinDeco(B.textoDeco({})) === B.PARRAFOS.map((p) => p.replace(/\{(\w+)\}/g, (_, k) => ({ verificar: '#verificate-aqui', nuevos: '#evento-nuevos',
+  dudas: '#dudas', primeros: 'primeros pasos' })[k])).join('\n\n'), 'decorada: sacando los emojis, los puntos y el énfasis, es el texto de Dlx palabra por palabra', sinDeco(B.textoDeco({})));
+const td = B.textoDeco(C);
+ok(td.includes('<:D_PuntoBlanco_UL:991475664358219857>') && td.includes('▬▬▬') && td.includes('**__sin malas vibras__**') && td.includes('*__nadie se va a burlar de ti__*')
+  && td.split('\n').filter((l) => l.startsWith('> <:D_PuntoBlanco_UL:')).length === B.PARRAFOS.length,
+'🎀 con el estilo de la bienvenida de DRA: un punto blanco por párrafo, la línea y el énfasis (**__negrita subrayada__**, *__cursiva subrayada__*)');
+ok(td.length < 3900 && (td.match(/<a?:\w+:\d+>/g) || []).length <= 12, 'y entra con aire: menos de 3.900 letras y no más de 12 emojis propios', td.length + ' letras');
+if (fs.existsSync(path.join(AQUI, '..', 'bot', 'deco.js'))) {
+  ok(fs.readFileSync(path.join(AQUI, 'deco.js'), 'utf8').replace(/\r\n/g, '\n') === fs.readFileSync(path.join(AQUI, '..', 'bot', 'deco.js'), 'utf8').replace(/\r\n/g, '\n'),
+    'grabador/deco.js es la MISMA que bot/deco.js (el grabador se despliega sin bot/)');
+}
 ok(JSON.stringify(ids) === JSON.stringify([`https://discord.com/channels/${DRA}/1506094409438199988`, `https://discord.com/channels/${DRA}/1516285712805265519`,
   `https://discord.com/channels/${DRA}/1506094465691947038`, `rsal:${NUEVO}:1498326090169712812`, 'bvp:1506094409438199988', B.PAGINA]),
 'los seis botones en orden: Verificarme, Para los nuevos, Cómo funciona, Saludar (el `rsal:` del recibidor), Reclamar premio (`bvp:`) y La página', JSON.stringify(ids));
@@ -119,9 +134,9 @@ if (fs.existsSync(RCP)) {
     && !/[—–]/.test(textos(r)) && !voseo.test(textos(r))), 'las siete respuestas: sólo las ve quien pregunta, cortas, sin rayas largas, en «tú», sin que suene nadie');
   const urls = (k) => botonesDe(resp.find(([x]) => x === k)[1]).map((b) => b.url);
   const txt = (k) => textos(resp.find(([x]) => x === k)[1]);
-  ok(txt('competir') === RC.RESPUESTAS.inscribirse.texto && txt('liga') === RC.RESPUESTAS.como_funciona.texto
-    && txt('verificar') === RC.RESPUESTAS.verificarse.texto && txt('cuando') === RC.RESPUESTAS.cuando.texto,
-  'las cuatro que ya tenía el recibidor son las MISMAS (`RESPUESTAS`)');
+  ok(txt('competir') === RC.textoDeco('inscribirse') && txt('liga') === RC.textoDeco('como_funciona')
+    && txt('verificar') === RC.textoDeco('verificarse') && txt('cuando') === RC.textoDeco('cuando'),
+  'las cuatro que ya tenía el recibidor son las MISMAS (`RESPUESTAS`, decoradas igual)');
   ok(urls('competir').includes(`https://discord.com/channels/${DRA}/1500690475089399858`) && urls('competir').includes(`https://discord.com/channels/${DRA}/1516285712805265519`)
     && urls('staff').join() === `https://discord.com/channels/${DRA}/1501046162025611285`
     && urls('cyphers').join() === `https://discord.com/channels/${DRA}/1575818727922999296,https://discord.com/channels/${DRA}/1516285712805265519`

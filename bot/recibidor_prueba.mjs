@@ -129,8 +129,8 @@ const urls = (m) => JSON.stringify(m).match(/https:\/\/[^"]+/g) || [];
     { id: '4', name: '📢・eventos', type: 5 }, { id: '5', name: '📅・eventos-hoy', type: 0 }, { id: '6', name: '✦🐣・evento-nuevos', type: 0 },
     { id: '7', name: '✅・verifícate-aquí', type: 0 }, { id: '8', name: '𝐜𝐡𝐚𝐭 𝐠𝐞𝐧𝐞𝐫𝐚𝐥', type: 0 }, { id: '9', name: 'chat-general', type: 2 },
     { id: '10', name: 'recibidores-voz', type: 2 }, { id: '11', name: 'chat-general-ingles', type: 0 }]);
-  ok([...C.escucha].sort().join() === '1,2,8' && C.aviso === '3' && C.eventos === '5' && C.nuevos === '6' && C.verificar === '7',
-    'los canales por nombre (NFKD, también en negrita matemática): escucha chat general y dudas, avisa en recibidor, '
+  ok([...C.escucha].sort().join() === '1,2,3,8' && C.aviso === '3' && C.eventos === '5' && C.nuevos === '6' && C.verificar === '7',
+    'los canales por nombre (NFKD, también en negrita matemática): escucha chat general, dudas y recibidor, avisa en recibidor, '
     + '«eventos-hoy» gana a «eventos», y los de voz no cuentan', JSON.stringify(Object.assign({}, C, { escucha: [...C.escucha] })));
   const f = new G.Freno(1000, 2);
   f.marcar('a', 0);
