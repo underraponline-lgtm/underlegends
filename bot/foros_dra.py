@@ -73,7 +73,7 @@ import deco as DECO  # noqa: E402  🎀 la decoración de DRA (el título, el pu
 ENCENDIDO = False
 #: 🤖 el Worker con `bot/foros.js` desplegado: hasta entonces sólo salen los botones de link (uno sin handler contesta
 #: «Esta interacción falló», que es peor que no tenerlo)
-WORKER_LISTO = False
+WORKER_LISTO = True
 #: una vez por hora como mucho: casi nada de esto cambia más seguido
 CADA_MIN = 55
 #: una liga sin batallas en estos días no está «en juego» (si ya tiene publicación, se sigue editando igual)
