@@ -3365,11 +3365,12 @@
    "vencido": true
   },
   "Pulido": {
+   "avisado": "2026-11-29",
    "chat": "2026-11-29",
    "con": null,
    "cumplido": "",
    "debut": "2026-11-29T18:19:37+00:00",
-   "did": "",
+   "did": "384414196785479680",
    "evento": "DISCORD TIENE LETRA BORN AGAIN II",
    "n": 728,
    "sv": "FFA",
@@ -4923,18 +4924,6 @@
    "vence": "2026-11-26T19:39:40+00:00",
    "vencido": true
   },
-  "psyka": {
-   "chat": "2026-11-29",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-29T18:19:37+00:00",
-   "did": "",
-   "evento": "DISCORD TIENE LETRA BORN AGAIN II",
-   "n": 728,
-   "sv": "FFA",
-   "vence": "2026-12-06T18:19:37+00:00",
-   "vencido": false
-  },
   "publicenemy": {
    "avisado": "2026-10-29",
    "chat": "2026-10-30",
@@ -5198,11 +5187,12 @@
    "vencido": false
   },
   "z2z": {
+   "avisado": "2026-11-29",
    "chat": "2026-11-29",
    "con": null,
    "cumplido": "",
    "debut": "2026-11-29T18:19:37+00:00",
-   "did": "",
+   "did": "768223693415252040",
    "evento": "DISCORD TIENE LETRA BORN AGAIN II",
    "n": 728,
    "sv": "FFA",

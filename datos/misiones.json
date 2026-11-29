@@ -16483,6 +16483,13 @@
      0,
      0
     ],
+    "Pcyka": [
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
     "PichulaMc": [
      1,
      1,
@@ -16504,7 +16511,7 @@
      0,
      0
     ],
-    "Pulido🇪🇸": [
+    "Pulido": [
      1,
      0,
      1,
@@ -16861,13 +16868,6 @@
      0,
      0
     ],
-    "psyka 🇦🇷": [
-     1,
-     0,
-     1,
-     0,
-     0
-    ],
     "replisan": [
      1,
      0,
@@ -16910,7 +16910,7 @@
      0,
      0
     ],
-    "z2z🇨🇱": [
+    "z2z": [
      1,
      0,
      0,
@@ -17001,10 +17001,11 @@
     "Over": 2900,
     "PRAISERIZA": 300,
     "Paria": 300,
+    "Pcyka": 300,
     "PichulaMc": 300,
     "Player": 300,
     "Prosu": 300,
-    "Pulido🇪🇸": 300,
+    "Pulido": 300,
     "Raxo": 300,
     "Respetadorde mujeres 🇨🇽": 300,
     "Rodas": 300,
@@ -17036,14 +17037,13 @@
     "ikonoxx": 300,
     "mats": 300,
     "mito del coito 🇵🇦": 300,
-    "psyka 🇦🇷": 300,
     "replisan": 300,
     "romeo": 300,
     "tato": 300,
     "tierra sin atmosfera": 300,
     "tommyhilfiger1312🇾🇹": 300,
     "yinn": 900,
-    "z2z🇨🇱": 300
+    "z2z": 300
    }
   }
  },
@@ -17325,6 +17325,7 @@
   "Panchoc & darnbless": 1000,
   "Panchok": 10400,
   "Paria": 2100,
+  "Pcyka": 300,
   "Personality": 300,
   "PichulaMc": 10700,
   "Pipe": 300,
@@ -17335,7 +17336,7 @@
   "Prodigy": 300,
   "Prosu": 4100,
   "Provenza": 6300,
-  "Pulido🇪🇸": 300,
+  "Pulido": 300,
   "Puppy": 1000,
   "RT": 1300,
   "Ragna": 1000,
@@ -17452,7 +17453,6 @@
   "nebu": 300,
   "nemmii_as": 1200,
   "oriuz": 1200,
-  "psyka 🇦🇷": 300,
   "publicenemy🇦🇷": 300,
   "replisan": 300,
   "roda mc 🇵🇦": 1000,
@@ -17465,7 +17465,7 @@
   "viper": 600,
   "wei shenlong": 300,
   "yinn": 8600,
-  "z2z🇨🇱": 300
+  "z2z": 300
  },
  "temp": "prueba"
 }

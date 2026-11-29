@@ -2,8 +2,8 @@
  "hoja": "Ranking Mundial",
  "cabecera": ["#", "País", "Raperos", "Puntos", "Eventos", "🥇", "Mejor", "Pts del mejor"],
  "filas": [
-  [1, "Argentina", 159, 7574926, 1196, 113, "PichulaMc", 500023],
-  [2, "Chile", 94, 4186290, 678, 83, "Oasis", 730324],
+  [1, "Argentina", 159, 7582726, 1197, 113, "PichulaMc", 500023],
+  [2, "Chile", 94, 4186790, 678, 83, "Oasis", 730324],
   [3, "Venezuela", 56, 3773479, 602, 56, "Makmah", 936666],
   [4, "Colombia", 71, 3477871, 603, 43, "Vandu", 448458],
   [5, "Perú", 57, 2257354, 520, 19, "NXUZ", 339842],

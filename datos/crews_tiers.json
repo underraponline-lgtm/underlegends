@@ -1082,6 +1082,15 @@
    3750,
    0
   ],
+  "pcyka": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   7500
+  ],
   "pichulamc": [
    0,
    0,
@@ -1116,15 +1125,6 @@
    0,
    0,
    938,
-   7500
-  ],
-  "psyka": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
    7500
   ],
   "pulido": [
@@ -1981,11 +1981,11 @@
   "panchok": 11250,
   "panchokbloodylisenin": 11000,
   "paria": 7500,
+  "pcyka": 7500,
   "pichulamc": 7500,
   "player": 3750,
   "praiseriza": 15750,
   "prosu": 16062,
-  "psyka": 7500,
   "pulido": 7500,
   "raezer": 12375,
   "raxo": 3936,
