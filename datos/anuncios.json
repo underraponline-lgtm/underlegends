@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-28T23:25:46+00:00",
+ "cuando": "2026-11-28T23:55:09+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8568,6 +8568,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "LKR",
+   "canal": "anuncios",
+   "tit": "NUEVA FMS LOS QUE QUIERAN ESTAR ESCRIBANME AL PRIVADO Y SER ACTIVOS POR FAVOR GRACIAS",
+   "tx": "",
+   "cuando": "2026-11-28T23:40:00",
+   "msg_id": "1576382184879693835",
+   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1576382184879693835"
+  },
+  {
    "servidor": "URBF",
    "canal": "⋆📢│🐔⋅Anuncios⋅📢",
    "tit": "CLASIFICADOS RED BULL CABRANA INTERNACIONAL T.5",
@@ -8791,15 +8800,6 @@
    "cuando": "2026-11-23T22:49:43",
    "msg_id": "1574557591348977826",
    "link": "https://discord.com/channels/838593179187544064/850777668386291712/1574557591348977826"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "anuncios",
-   "tit": "FMS BAJO ZERO SI QUIEREN PARTICIPAR EN LA LIGA ESCRIBANME AL PRIVADO",
-   "tx": "",
-   "cuando": "2026-11-23T13:53:52",
-   "msg_id": "1574422739446530180",
-   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1574422739446530180"
   },
   {
    "servidor": "DDF",
