@@ -57,6 +57,8 @@ import * as PRG from './premium_regalos.js';
 import * as RC from './recibidor.js';
 // 🙋 «preséntate» en DRA (28/11/2026): quién se presentó (sin el texto) y su drop, una vez por cuenta. bot/presentate.js
 import * as PRS from './presentate.js';
+// 💼 las postulaciones al staff, de DRA a toda la Liga (29/11/2026). bot/postulaciones.js
+import * as POS from './postulaciones.js';
 // 📬 el buzón en hilos privados de DRA (28/11/2026): lee la bandeja de la campana. Ver bot/buzon.js
 import * as BZ from './buzon.js';
 import * as AH from './ahora.js';
@@ -496,7 +498,7 @@ export const CHAT_FRESCA = 30 * MIN;
 // 25/11/2026: «la idea es que publiques ahí esos shorts como archivo de las mejores rimas del evento, pero se activa en el
 // dashboard de ellos»). Los manda el armador de shorts (motor, `publicar_rimas.py`), que lee este `cfg:<guild>`
 export const CFG_BASE = { nick: true, mencion: true, canales: [], avisos: '', vivo: '', vivo_nivel: 'normal', ascenso: '', aviso_evento: '',
-  ligas: '', ligas_por: {}, resumen: '', leer_chat: true, ganadores: true, bienvenida: '', redes: '', rimas: '' };
+  ligas: '', ligas_por: {}, resumen: '', leer_chat: true, ganadores: true, bienvenida: '', redes: '', rimas: '', postulaciones: '' };
 
 export const NIVELES_CHAT = {
   poco: ['Lo justo', 'Cuando arranca y el campeón'],
@@ -6035,6 +6037,13 @@ export function socioAjusteValido(cual, valor, canales, ligas) {
     if (valor === '' || valor === null) return '';
     return typeof valor === 'string' && ids.has(valor) ? valor : undefined;
   }
+  // 💼 `postulaciones` (29/11/2026, bot/postulaciones.js): dónde le llegan las postulaciones de la Liga. '' = su canal de
+  // postulaciones de siempre (si está activo; Dlx: «B por defecto»), un canal suyo (el de staff), o 'no' (apagado)
+  if (cual === 'postulaciones') {
+    if (valor === '' || valor === null) return '';
+    if (valor === 'no') return 'no';
+    return typeof valor === 'string' && ids.has(valor) ? valor : undefined;
+  }
   // 🌙 las horas sin bot de ese servidor (16/11/2026): `{desde, hasta}` en «HH:MM», hora del este; vacío, siempre habla
   if (cual === 'silencio') {
     if (valor === '' || valor === null) return '';
@@ -10144,6 +10153,8 @@ export class Avisos {
       RC.recibidorTablas(this.sql);
       // 🙋 «PRESÉNTATE» EN DRA (28/11/2026): quién se presentó y si cobró su drop, en bot/presentate.js
       PRS.presentateTablas(this.sql);
+      // 💼 LAS POSTULACIONES AL STAFF (29/11/2026): cada postulación y dónde llegó su ficha. Ver bot/postulaciones.js
+      POS.tablas(this.sql);
       // 🎁 LA PRUEBA DEL PASE PREMIUM (28/11/2026): una por cuenta, en bot/premium_regalos.js
       PRG.regalosTablas(this.sql);
       // 📬 EL BUZÓN EN HILOS PRIVADOS DE DRA (28/11/2026): qué hilo se abrió, qué salió y quién no quiere. Ver bot/buzon.js
@@ -10932,6 +10943,8 @@ export class Avisos {
       if (ruta === '/recibidor-entro') return json(RC.entro(this, d, Date.now()));
       // 🙋 «preséntate»: una presentación y «Cobrar mi drop» (sólo del Worker: no están en `RUTAS`). Ver bot/presentate.js
       if (ruta === '/presentate-pedir') return json(PRS.pedir(this, d, Date.now(), DUENO));
+      // 💼 las postulaciones (sólo del Worker): la fila, dónde quedó cada ficha, aceptar/rechazar y dónde toma el rol
+      if (ruta.startsWith('/postula-')) { const rp = POS.rutaObjeto(this, ruta, d, Date.now()); if (rp) return json(rp); }
       if (ruta === '/presentate-cobrar') return json(PRS.cobrar(this, d, Date.now(), DUENO));
       // 📝 y el formulario de «Presentarme»: ¿ya se presentó?, y con `reservar`, su lugar en el tope de la hora
       if (ruta === '/presentate-estado') return json(PRS.estado(this, d, Date.now()));
@@ -11673,6 +11686,7 @@ export class Avisos {
       try { await RC.revisar(this, ahora, DUENO); } catch (e) { /* el próximo intento, en una hora */ }
       // 🙋 y los que se presentaron sin estar verificados y ya lo están: su drop, solo
       try { PRS.revisar(this, ahora, DUENO); } catch (e) { /* el próximo intento, en una hora */ }
+      try { POS.limpiar(this, ahora); } catch (e) { /* las postulaciones de más de 90 días, en la próxima */ }
       // 🎁 y las pruebas del Pase Premium que terminan mañana: un aviso a la campana, una vez
       try { PRG.revisar(this, ahora); } catch (e) { /* el próximo intento, en una hora */ }
     }
@@ -15530,6 +15544,8 @@ export class Avisos {
     try { RC.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     // 🙋 y su presentación (28/11/2026): la fila que dice que se presentó y si cobró su drop (bot/presentate.js)
     try { PRS.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    // 💼 y sus postulaciones al staff (bot/postulaciones.js)
+    try { POS.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { RG.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     // 📬 y su buzón (28/11/2026): lo que salió, si lo apagó, y sus hilos vivos se borran en la ronda siguiente. bot/buzon.js
     try { BZ.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
@@ -17501,6 +17517,7 @@ export class Avisos {
     try { RC.mudar(this, viejo, nuevo); } catch (e) { fallas.push('recibidor'); }
     // 🙋 y su presentación: la cuenta nueva no cobra otro drop por presentarse (ver `mudar()` en bot/presentate.js)
     try { PRS.mudar(this, viejo, nuevo); } catch (e) { fallas.push('presentate'); }
+    try { POS.mudar(this, viejo, nuevo); } catch (e) { fallas.push('postulaciones'); }
     // 📬 y su buzón: lo que ya salió en Discord, si lo apagó y sus hilos (ver `mudar()` en bot/buzon.js)
     try { BZ.mudar(this, viejo, nuevo); } catch (e) { fallas.push('buzon'); }
     // 🎙️ «tu batalla» grabada sigue a la cuenta (bot/grabados.js)
@@ -20234,7 +20251,7 @@ export class Avisos {
         ligas: String(cfg.ligas || ''), ligas_por: (cfg.ligas_por && typeof cfg.ligas_por === 'object') ? cfg.ligas_por : {},
         resumen: String(cfg.resumen || ''), silencio: cfg.silencio && typeof cfg.silencio === 'object' ? cfg.silencio : '',
         leer_chat: cfg.leer_chat !== false, ganadores: cfg.ganadores !== false, bienvenida: String(cfg.bienvenida || ''), redes: String(cfg.redes || ''),
-        rimas: String(cfg.rimas || ''), ahora_mismo: cfg.ahora_mismo !== false, redes_en_muro: cfg.redes_en_muro !== false },
+        rimas: String(cfg.rimas || ''), postulaciones: String(cfg.postulaciones || ''), ahora_mismo: cfg.ahora_mismo !== false, redes_en_muro: cfg.redes_en_muro !== false },
       ligas, rol: x.rol,
       eventos_discord: ((aj.eventos_discord && typeof aj.eventos_discord === 'object') ? aj.eventos_discord : {})[sv] === true,
       canales, general: gen ? String(gen.id) : '',

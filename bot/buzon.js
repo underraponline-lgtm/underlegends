@@ -96,6 +96,8 @@ export const TIPOS = {
   presento: ['Tu presentación', '🙋'],
   // 📼 «¿Te acuerdas?» (28/11/2026, bot/regreso.py): una batalla tuya de antes, con su imagen y «Ver la batalla»
   nostalgia: ['Ver la batalla', '📼'],
+  // 💼 te aceptaron en un servidor al que te postulaste (bot/postulaciones.js): «Elegir dónde tomo el rol»
+  postula: ['Elegir dónde tomo el rol', '🙋'],
 };
 export const HUB = 'https://underlegends.pages.dev';
 export const URL_EVENTOS = HUB + '/freestyle-rap/eventos';
@@ -462,6 +464,8 @@ export const SIMULACION = [
   ['presentate', 'presento', '🙋 Te presentaste en DRA', '¡Gracias! Tu Dragón Drop por presentarte ya es tuyo: ábrelo con el botón.\n'
     + 'Para competir: mira los eventos de hoy de toda la Liga.', '/freestyle-rap/eventos'],
   // 📼 «¿Te acuerdas?» (bot/regreso.py): la clave dice quién la recibe (`:ar` = el que juega, con «Mis revanchas»)
+  // 💼 te aceptaron en un servidor al que te postulaste (bot/postulaciones.js `avisoDe()`): «Elegir dónde tomo el rol»
+  ['pos:1', 'postula', '✅ Te aceptaron como Jurado', 'En DRA y FFA. Elige dónde tomas el rol.', ''],
   ['nos:demo:ar', 'nostalgia', '📼 ¿Te acuerdas? Tu batalla en la Liga de freestyle', '30 de septiembre de 2023. Tu rival hace 50 días que no juega: ¿le pides la revancha?', 'https://www.youtube.com/watch?v=nhGPppbr1Eg'],
 ];
 

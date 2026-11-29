@@ -1,0 +1,202 @@
+// 💼 La prueba de las postulaciones al staff (bot/postulaciones.js, 29/11/2026): el panel, el formulario y las fichas dentro
+// de los topes de Discord; quién puede decidir; y el camino entero con un Discord de mentira y una base de verdad
+// (node:sqlite): postularse a DRA y a todos, una abierta por puesto, aceptar y rechazar en cada servidor, el aviso a su
+// campana, elegir dónde toma el rol (en DRA, el rol lo da el bot) y «olvidarme».
+import * as P from './postulaciones.js';
+import * as V from './vista.js';
+import * as BV from './buzon_vista.js';
+
+let bien = 0, fallas = 0;
+const ok = (c, t, extra) => {
+  if (c) { bien += 1; console.log('  ✅ ' + t); }
+  else { fallas += 1; console.log('  🔴 ' + t + (extra !== undefined ? '\n     ' + String(extra).slice(0, 600) : '')); }
+};
+const entra = (m) => { const r = V.medir(m); return r.problemas.length ? r.problemas.join(', ') : ''; };
+const todos = (m) => { const out = []; const ir = (c) => { if (!c) return; out.push(c); (c.components || []).forEach(ir); if (c.accessory) ir(c.accessory); if (c.component) ir(c.component); }; (m.components || []).forEach(ir); return out; };
+const textos = (m) => todos(m).filter((c) => c.type === 10).map((c) => c.content).join('\n');
+const QUIEN = '600000000000000301', OTRO = '600000000000000302', STAFF = '600000000000000303';
+const G2 = '900000000000000002', G3 = '900000000000000003';
+
+// ── 🖼️ el panel y los efímeros
+const pn = P.panelMsg();
+ok(!entra(pn) && (pn.flags & V.V2) && !(pn.flags & V.EFIMERO), 'el panel: V2, público y dentro de los topes', entra(pn));
+const menu = todos(pn).find((c) => c.type === 3);
+ok(menu && menu.custom_id === P.MENU && menu.options.map((o) => o.value).join() === 'org,jur,host,dj,web'
+  && menu.options.every((o) => o.label.length <= 100 && (o.description || '').length <= 100),
+'el menú: Organizador, Jurado, Host, DJ y Staff de la página');
+ok(todos(pn).some((c) => c.custom_id === 'pos:como') && todos(pn).some((c) => c.custom_id === 'pos:ben') && todos(pn).filter((c) => c.type === 12).length === 2,
+  '«¿Cómo postularse?», «Beneficios», la franja y el cartel');
+ok(textos(pn).includes('Una postulación, todos los servidores') && !/—/.test(textos(pn)), 'el texto dice lo de «a todos» y sin rayas largas');
+for (const [que, m] of [['cómo', P.comoMsg(6)], ['beneficios', P.beneficiosMsg()]]) ok(!entra(m) && (m.flags & V.EFIMERO), que + ': efímero y dentro de los topes', entra(m));
+ok(textos(P.comoMsg(6)).includes('6 servidores más') && textos(P.beneficiosMsg()).includes('Promocionar la página'), 'cuántos servidores más, y las tareas del Staff de la página');
+
+// ── 📝 el formulario
+for (const k of Object.keys(P.PUESTOS)) {
+  const m = P.modalMsg(k, 6).data;
+  const cs = m.components;
+  ok(cs.length === 5 && m.title.length <= 45 && cs.every((c) => c.label.length <= 45 && (c.component.placeholder || '').length <= 100)
+    && m.custom_id === 'pos:m:' + k, 'el formulario de ' + P.PUESTOS[k].n + ': 5 preguntas dentro de los topes de Discord');
+}
+const md = P.modalMsg('dj', 6).data;
+const dest = md.components[4].component;
+ok(dest.type === 3 && dest.options.map((o) => o.value).join() === 'dra,todos' && dest.options[1].label === 'A DRA y a 6 servidores más' && dest.options[1].default,
+  'al final: «Sólo a DRA» o «A DRA y a 6 servidores más» (elegido si hay a dónde)');
+ok(P.modalMsg('dj', 0).data.components[4].component.options[0].default, 'sin servidores abiertos, «Sólo a DRA» de entrada');
+ok(md.components[3].label === P.PUESTOS.dj.q[0] && !JSON.stringify(md).toLowerCase().includes('edad'), 'la pregunta propia del puesto (DJ: qué beats), y nada de la edad');
+const envio = (vals, destino = 'todos') => ({ data: { components: Object.entries(vals).map(([k, v]) => ({ type: 18, component: { type: 4, custom_id: k, value: v } }))
+  .concat([{ type: 18, component: { type: 3, custom_id: 'destino', values: [destino] } }]) } });
+const VALS = { exp: 'DJ en TFC desde 2022 y en plazas', disp: 'Tardes y noches, GMT-3', porq: 'Quiero que la Liga suene bien', extra: 'Boom bap y trap, desde OBS' };
+const f1 = P.deModal(P.leerModal(envio(VALS)));
+ok(f1.ok && f1.destino === 'todos' && f1.r.extra === VALS.extra, 'se lee el formulario (texto y menú)');
+ok(!P.deModal(P.leerModal(envio(Object.assign({}, VALS, { porq: ' ' }), 'dra'))).ok && P.deModal({ destino: 'raro' }).destino === 'dra', 'sin una respuesta no va; un destino raro es «sólo DRA»');
+
+// ── 🗂️ la ficha
+const PO = { id: 7, quien: QUIEN, puesto: 'jur', r: Object.assign({}, VALS, { exp: '<@123456789012345678> @everyone **mucho**' }), nombre: 'Nube', aka: 'Nube', pais: 'México',
+  foto: 'https://cdn.discordapp.com/avatars/' + QUIEN + '/a.png', destino: 'todos', n: 4 };
+let fm = P.fichaMsg(PO);
+ok(!entra(fm) && JSON.stringify(fm.allowed_mentions) === '{"parse":[]}' && todos(fm).filter((c) => c.type === 2).map((c) => c.custom_id).join() === 'pos:a:7,pos:r:7',
+  'la ficha pendiente: «Aceptar» y «Rechazar», sin sonar a nadie', entra(fm));
+ok(textos(fm).includes('Postulación · Jurado') && textos(fm).includes('¿Qué miras al votar?') && textos(fm).includes('a 4 servidores')
+  && !textos(fm).includes('@everyone') && !textos(fm).includes('<@123456789012345678>') && todos(fm).some((c) => c.type === 11),
+'lo suyo: el puesto, sus respuestas sin menciones ni @everyone, a cuántos fue y su foto');
+fm = P.fichaMsg(PO, { estado: 'a', por: STAFF });
+ok(!todos(fm).some((c) => c.type === 2) && textos(fm).includes('Aceptada') && textos(fm).includes('<@' + STAFF + '>'), 'aceptada: sin botones y quién la aceptó');
+ok(textos(P.fichaMsg(PO, { estado: 't' }, true)).includes('Ya tiene su rol de Jurado') && textos(P.fichaMsg(PO, { estado: 't' }, false)).includes('Denle su rol de Jurado'),
+  'tomó el rol: en DRA ya lo tiene (lo da el bot); en otro, «denle su rol»');
+
+// ── 🔐 quién decide
+ok(P.puedeDecidir({ guild_id: G2, member: { permissions: String(0x10000000), user: { id: OTRO } } }) && P.puedeDecidir({ guild_id: G2, member: { permissions: '8', user: { id: OTRO } } })
+  && !P.puedeDecidir({ guild_id: G2, member: { permissions: '0', roles: [P.ROL_STAFF], user: { id: OTRO } } })
+  && P.puedeDecidir({ guild_id: P.GUILD_DRA, member: { permissions: '0', roles: [P.ROL_STAFF], user: { id: OTRO } } })
+  && !P.puedeDecidir({ guild_id: P.GUILD_DRA, member: { permissions: '1024', roles: [], user: { id: OTRO } } }),
+'decide quien maneja roles o administra; en DRA, también el Staff; nadie más');
+
+// ── 🙋 elegir y el aviso
+const EV = [{ g: P.GUILD_DRA, n: 'DRA', estado: 'a' }, { g: G2, n: 'FFA', estado: 'p' }, { g: G3, n: 'SNK', estado: 'r' }];
+let el = P.eleccionMsg({ id: 7, puesto: 'jur', envios: EV });
+ok(!entra(el) && (el.flags & V.EFIMERO) && todos(el).filter((c) => c.type === 2).map((c) => c.custom_id).join() === 'pos:t:7:' + P.GUILD_DRA
+  && textos(el).includes('Antes de elegir') && textos(el).includes('falta la respuesta de 1'),
+'elegir: un botón por servidor que te aceptó, la advertencia y cuántos faltan', entra(el));
+ok(P.avisoDe({ puesto: 'jur', envios: EV }).titulo === '✅ Te aceptaron como Jurado' && P.avisoDe({ puesto: 'jur', envios: [{ estado: 'p' }] }) === null
+  && P.avisoDe({ puesto: 'jur', envios: [{ estado: 'r' }, { estado: 'r' }] }).cuerpo.includes('ninguno de los 2'),
+'el aviso: «te aceptaron» con dónde; nada mientras todos piensan; «esta vez no» si todos dijeron que no');
+const accion = BV.accionDe({ tipo: 'postula', clave: 'pos:7', titulo: '✅ Te aceptaron como Jurado' });
+ok(accion && accion.custom_id === 'pos:e:7' && BV.accionDe({ tipo: 'postula', clave: 'pos:7', titulo: '📝 Tu postulación como Jurado' }) === null,
+  'en su hilo 📬: «Elegir dónde tomo el rol» sólo si alguien lo aceptó');
+
+// ── 🗄️ el camino entero
+let DatabaseSync = null;
+try { ({ DatabaseSync } = await import('node:sqlite')); } catch (e) { DatabaseSync = null; }
+if (!DatabaseSync) console.log('  ⓘ sin node:sqlite: el camino entero no se prueba');
+else {
+  const db = new DatabaseSync(':memory:');
+  const sql = { exec: (q, ...p) => { const st = db.prepare(q); if (/^\s*SELECT/i.test(q)) { const rows = st.all(...p); return { toArray: () => rows }; }
+    if (!p.length && /;\s*\S/.test(q)) { db.exec(q); return { toArray: () => [] }; } st.run(...p); return { toArray: () => [] }; } };
+  const est = new Map();
+  const bandeja = [];
+  const o = { sql, leer: (k) => (est.has(k) ? JSON.parse(JSON.stringify(est.get(k))) : null), guardar: (k, v) => est.set(k, JSON.parse(JSON.stringify(v))),
+    aBandeja: (...a) => bandeja.push(a) };
+  P.tablas(sql);
+  const AHORA = Date.UTC(2026, 10, 30, 18, 0);
+  const env = { DISCORD_TOKEN: 'tk', AVISOS: { idFromName: () => 'liga', get: () => ({ fetch: async (url, op) => {
+    const ruta = '/' + String(url).split('https://avisos/')[1];
+    return new Response(JSON.stringify(P.rutaObjeto(o, ruta, JSON.parse(op.body || '{}'), AHORA) || { error: 'ruta' }));
+  } }) }, KV: { get: async (k) => (k === P.KV_SV ? JSON.stringify([{ g: G2, n: 'FFA', canal: '700000000000000002' }, { g: G3, n: 'SNK', canal: '700000000000000003' },
+    { g: P.GUILD_DRA, n: 'DRA', canal: '700000000000000009' }]) : null) } };
+  const dc = [];
+  let nMsg = 0;
+  globalThis.fetch = async (url, op = {}) => {
+    const u = String(url).replace('https://discord.com/api/v10', ''), metodo = op.method || 'GET';
+    dc.push({ u, metodo, cuerpo: op.body ? JSON.parse(op.body) : null });
+    if (metodo === 'POST' && /\/channels\/\d+\/messages$/.test(u)) {
+      if (u.includes('700000000000000003')) return new Response('{"message":"Missing Access"}', { status: 403 });
+      return new Response(JSON.stringify({ id: '95000000000000' + String(++nMsg).padStart(4, '0') }));
+    }
+    if (metodo === 'PUT') return new Response(null, { status: 204 });
+    return new Response('{}');
+  };
+  const esperas = [];
+  const ctx = { waitUntil: (p) => esperas.push(p) };
+  const quieto = async () => { while (esperas.length) await Promise.all(esperas.splice(0)); };
+  const H = { persona: async () => ({ aka: 'Nube', pais: 'México' }) };
+  const miembro = (quien, roles = [P.ROL_MIEMBRO], extra = {}) => Object.assign({ user: { id: quien, username: 'nube', avatar: 'h1' }, roles, permissions: '0' }, extra);
+  const json = async (r) => JSON.parse(await r.text());
+
+  // elegir el puesto
+  let r = await json(await P.componente({ guild_id: P.GUILD_DRA, member: miembro(QUIEN, []), data: { custom_id: P.MENU, values: ['jur'] } }, env, ctx, H));
+  ok(r.type === 4 && JSON.stringify(r).includes('verifícate'), 'sin el rol Miembro: primero verificarse (no el formulario)');
+  r = await json(await P.componente({ guild_id: P.GUILD_DRA, member: miembro(QUIEN), data: { custom_id: P.MENU, values: ['jur'] } }, env, ctx, H));
+  ok(r.type === 9 && r.data.custom_id === 'pos:m:jur' && r.data.components[4].component.options[1].label === 'A DRA y a 2 servidores más',
+    'verificado: el formulario, con cuántos servidores más (DRA no se cuenta dos veces)', JSON.stringify(r).slice(0, 200));
+  r = await json(await P.componente({ guild_id: G2, member: miembro(QUIEN), data: { custom_id: P.MENU, values: ['jur'] } }, env, ctx, H));
+  ok(r.type === 4 && JSON.stringify(r).includes('desde DRA'), 'desde otro servidor no se postula');
+
+  // mandarlo a todos
+  const mandar = (quien, destino = 'todos', puesto = 'jur') => Object.assign(envio(VALS, destino), { type: 5, application_id: 'app', token: 'tok', guild_id: P.GUILD_DRA,
+    member: miembro(quien), data: Object.assign(envio(VALS, destino).data, { custom_id: 'pos:m:' + puesto }) });
+  r = await json(P.enviarModal(mandar(QUIEN), env, ctx, H, AHORA));
+  await quieto();
+  const fichas = dc.filter((x) => x.metodo === 'POST' && /\/channels\/\d+\/messages$/.test(x.u));
+  const ed = [...dc].reverse().find((x) => x.metodo === 'PATCH' && x.u.endsWith('/messages/@original'));
+  ok(r.type === 4 && (r.data.flags & V.EFIMERO) && fichas.length === 3 && fichas[0].u.includes(P.CANAL_DRA) && fichas[1].u.includes('700000000000000002'),
+    'mandada: una ficha en DRA y una por servidor abierto (no en DRA dos veces)', fichas.map((x) => x.u).join(' '));
+  ok(ed && JSON.stringify(ed.cuerpo).includes('Postulación enviada') && JSON.stringify(ed.cuerpo).includes('**DRA** y **FFA**') && !JSON.stringify(ed.cuerpo).includes('SNK'),
+    'y a la persona: a dónde llegó (el que no dejó escribir, no se nombra)', ed && JSON.stringify(ed.cuerpo).slice(0, 300));
+  const fila = sql.exec('SELECT * FROM postula').toArray()[0];
+  const envs = sql.exec('SELECT g, estado FROM postula_envio ORDER BY g').toArray();
+  ok(fila && fila.aka === 'Nube' && fila.pais === 'México' && envs.length === 2, 'en el objeto: su postulación (AKA y país del padrón) y dónde quedó cada ficha');
+  r = await json(P.enviarModal(mandar(QUIEN), env, ctx, H, AHORA));
+  await quieto();
+  ok(dc.filter((x) => x.metodo === 'POST' && /\/messages$/.test(x.u)).length === 3 && JSON.stringify([...dc].reverse().find((x) => x.u.endsWith('@original')).cuerpo).includes('Ya tienes una postulación'),
+    'otra vez al mismo puesto, sin respuesta todavía: «ya tienes una», sin otra ficha');
+
+  // decidir
+  const id = fila.id;
+  r = await json(await P.componente({ guild_id: G2, member: miembro(OTRO, [], { permissions: '0' }), data: { custom_id: 'pos:a:' + id } }, env, ctx, H));
+  ok(r.type === 4 && JSON.stringify(r).includes('Sólo quien maneja'), 'en FFA, alguien sin permisos no decide');
+  r = await json(await P.componente({ guild_id: G2, member: miembro(OTRO, [], { permissions: String(0x10000000) }), data: { custom_id: 'pos:r:' + id } }, env, ctx, H));
+  ok(r.type === 7 && textos(r.data).includes('Rechazada') && !bandeja.length, 'FFA la rechaza: la ficha lo dice, y todavía no hay aviso (falta DRA)');
+  r = await json(await P.componente({ guild_id: G2, member: miembro(OTRO, [], { permissions: '8' }), data: { custom_id: 'pos:a:' + id } }, env, ctx, H));
+  ok(r.type === 7 && textos(r.data).includes('Rechazada'), 'una ficha ya decidida no cambia');
+  r = await json(await P.componente({ guild_id: P.GUILD_DRA, member: miembro(STAFF, [P.ROL_STAFF]), data: { custom_id: 'pos:a:' + id } }, env, ctx, H));
+  ok(r.type === 7 && textos(r.data).includes('Aceptada') && bandeja.length === 1 && bandeja[0][0] === QUIEN && bandeja[0][1] === 'pos:' + id
+    && bandeja[0][2] === 'postula' && bandeja[0][3].includes('Te aceptaron como Jurado') && bandeja[0][4].includes('DRA'),
+  'el Staff de DRA la acepta: a su campana (y su hilo 📬) «te aceptaron como Jurado en DRA»', JSON.stringify(bandeja));
+
+  // elegir dónde toma el rol
+  r = await json(await P.componente({ guild_id: P.GUILD_DRA, member: miembro(OTRO), data: { custom_id: 'pos:e:' + id } }, env, ctx, H));
+  ok(r.type === 4 && JSON.stringify(r).includes('no es tuya'), '«Elegir dónde» de otra persona: no');
+  r = await json(await P.componente({ guild_id: P.GUILD_DRA, member: miembro(QUIEN), data: { custom_id: 'pos:e:' + id } }, env, ctx, H));
+  ok(r.type === 4 && todos(r.data).filter((c) => c.type === 2).map((c) => c.custom_id).join() === 'pos:t:' + id + ':' + P.GUILD_DRA, 'la suya: sólo DRA para elegir (FFA dijo que no)');
+  r = await json(await P.componente({ guild_id: P.GUILD_DRA, member: miembro(QUIEN), data: { custom_id: 'pos:t:' + id + ':' + G2 } }, env, ctx, H));
+  ok(JSON.stringify(r).includes('todavía no te aceptaron'), 'donde no lo aceptaron, no se toma');
+  const antes = dc.length;
+  r = await json(await P.componente({ guild_id: P.GUILD_DRA, member: miembro(QUIEN), data: { custom_id: 'pos:t:' + id + ':' + P.GUILD_DRA } }, env, ctx, H));
+  await quieto();
+  const nuevos = dc.slice(antes);
+  ok(nuevos.some((x) => x.metodo === 'PUT' && x.u === '/guilds/' + P.GUILD_DRA + '/members/' + QUIEN + '/roles/' + P.PUESTOS.jur.rol)
+    && nuevos.some((x) => x.metodo === 'PATCH' && x.u.includes('/channels/' + P.CANAL_DRA + '/messages/') && JSON.stringify(x.cuerpo).includes('Ya tiene su rol')),
+  'toma el rol en DRA: el bot le da Jurado y la ficha del staff lo dice', nuevos.map((x) => x.metodo + ' ' + x.u).join(' '));
+  ok(todos(r.data).some((c) => c.type === 2 && c.disabled), 'y en su efímero, DRA queda marcado como tomado');
+
+  // sólo a DRA, otro puesto
+  const n0 = dc.filter((x) => x.metodo === 'POST' && /\/messages$/.test(x.u)).length;
+  await json(P.enviarModal(mandar(QUIEN, 'dra', 'web'), env, ctx, H, AHORA));
+  await quieto();
+  ok(dc.filter((x) => x.metodo === 'POST' && /\/messages$/.test(x.u)).length === n0 + 1, '«Sólo a DRA» (otro puesto): una ficha, la de DRA');
+
+  // el hilo de reportes
+  P.rutaObjeto(o, '/postula-panel', { guardar: { hilo: '800000000000000001' } });
+  await json(P.enviarModal(mandar(OTRO, 'dra', 'dj'), env, ctx, H, AHORA));
+  await quieto();
+  ok([...dc].reverse().find((x) => x.metodo === 'POST' && /\/messages$/.test(x.u)).u.includes('/channels/800000000000000001/'), 'con el hilo POSTULACIONES creado, la de DRA va ahí');
+
+  // olvidar y la limpieza
+  P.olvidar(o, QUIEN);
+  ok(!sql.exec('SELECT 1 FROM postula WHERE quien = ?', QUIEN).toArray().length && !sql.exec('SELECT 1 FROM postula_envio WHERE id = ?', id).toArray().length,
+    '«olvidarme»: sus postulaciones y sus fichas se van');
+  ok(P.limpiar(o, AHORA + 91 * P.DIA) === 1 && !sql.exec('SELECT 1 FROM postula').toArray().length, 'a los 90 días se borran solas');
+}
+
+console.log(fallas ? `\n  🔴 postulaciones: ${fallas} mal, ${bien} bien\n` : `\n  ✅ postulaciones: ${bien} bien\n`);
+process.exit(fallas ? 1 : 0);

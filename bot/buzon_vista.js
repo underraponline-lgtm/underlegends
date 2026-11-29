@@ -246,6 +246,11 @@ export function accionDe(it) {
     return V.boton('Mi tarjeta', ID.tarjeta, 2, { emoji: { name: '🃏' } });
   }
   if (tipo === 'drops') return V.boton('Abrir mis drops', 'dd:mis', 2, { emoji: { name: '🐉' } });
+  // 💼 tu postulación al staff (bot/postulaciones.js): con alguien que te aceptó, elegir dónde tomas el rol (la clave es `pos:<id>`)
+  if (tipo === 'postula') {
+    const pid = (k.match(/^pos:(\d{1,12})$/) || [])[1];
+    return pid && /aceptaron/i.test(String(it.titulo || '')) ? V.boton('Elegir dónde tomo el rol', 'pos:e:' + pid, 3, { emoji: { name: '🙋' } }) : null;
+  }
   if (tipo === 'pase') return V.boton('Mi Pase', 'pse:pase', 2, { emoji: { name: '🎫' } });
   if (tipo === 'calificar') { const ev = eventoDe(it); return ev ? menuNota(ev) : null; }
   // 📼 «¿Te acuerdas?» (bot/regreso.py): «Ver la batalla» y, según quién la recibe (la clave `nos:<id>:<i|a|ar>`), «Anotarme»

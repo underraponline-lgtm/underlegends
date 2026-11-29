@@ -205,6 +205,10 @@ jobs:
           node bot/dinamicas_prueba.mjs
           # 🎮 los juegos que hostea ULAYA (29/11/2026): el quiz y «Adivina» enteros, el puntaje, el premio y la XP
           node bot/juegos_ulaya_prueba.mjs
+          # 💼 las postulaciones al staff (29/11/2026): el panel, el formulario y la ficha en los topes, quién decide, y el
+          # camino entero (DRA y «a todos», una abierta por puesto, aceptar, el aviso, tomar el rol en DRA, olvidarme)
+          node bot/postulaciones_prueba.mjs
+          python bot/postulaciones.py --auto
 
       # 🗺️ `herramientas/que_pide_cada_carta.py --auto` (04/11/2026) dibuja las cuatro cartas y da rojo si una pide un dato que
       # `datos/campos_por_carta.json` no tiene, porque ese dato no redibuja nada. No escribe: volver a medir redibuja todas las

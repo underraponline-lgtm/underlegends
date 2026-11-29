@@ -445,6 +445,14 @@ function Ajustes({ sv, tier }) {
           {/* 🎤 las mejores rimas (25/11/2026): los shorts de cada evento grabado, como archivo del canal de mejores rimas */}
           <Fila label t="Las mejores rimas de cada evento" sello={sello === 'rimas'} ayuda="Después de cada evento tuyo que grabe el bot, los videos cortos de sus mejores rimas quedan en ese canal. Sin mencionar a nadie.">
             <Canal {...sel} cual="rimas" vacio="No mandar" /><Probar cual="rimas" /></Fila>
+          {/* 💼 las postulaciones de la Liga (29/11/2026, bot/postulaciones.js): quien se postula al staff desde DRA puede
+              mandarla también a los servidores con postulaciones abiertas. Por defecto, a su canal de postulaciones */}
+          <Fila label t="Postulaciones al staff desde la Liga" sello={sello === 'postulaciones'} ayuda="Quien se postula al staff en DRA puede mandarla también a tu servidor. Tú decides si la aceptas; el rol lo das tú. Por defecto llega a tu canal de postulaciones, si lo usaste en los últimos 60 días.">
+            <select value={c.postulaciones || ''} disabled={ocup} onChange={(e) => cambiar('postulaciones', e.target.value)}>
+              <option value="">Tu canal de postulaciones</option>
+              {cs.map((k) => <option key={k.id} value={k.id}>{'#' + k.n + (k.cat ? ' · ' + k.cat : '')}</option>)}
+              <option value="no">No recibir</option>
+            </select></Fila>
         </fieldset>
         {/* 🏟️ LAS BATALLAS DE SUS LIGAS (Dlx, 11/11/2026: «uno, y cambiar por liga»): un canal para todas y, si quiere, otro
             para alguna. Sin elegir, donde habla el bot en vivo, como hasta hoy */}

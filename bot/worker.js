@@ -58,6 +58,8 @@ import * as NU from './nuevos.js';
 import * as RC from './recibidor.js';
 // 🙋 «preséntate» en DRA (28/11/2026): la ruta del grabador y «Cobrar mi drop». Todo vive en bot/presentate.js
 import * as PRS from './presentate.js';
+// 💼 las postulaciones al staff (29/11/2026): el panel de DRA, el formulario y las fichas en cada servidor
+import * as POS from './postulaciones.js';
 // 🎧 «Ahora mismo» (28/11/2026): las llamadas públicas de los socios, para la página. Todo vive en bot/ahora.js
 import * as AH from './ahora.js';
 // 🎙️💎 los eventos grabados con el Premium (28/11/2026): 30 s para todos, tu batalla entera, el evento para el Pase. bot/grabados.js
@@ -5773,6 +5775,8 @@ export default {
       // 📬 escribiendo en el chat ya no se contesta en el canal: una reacción, y lo suyo (con su carta) a su buzón
       return esCiclo ? PRS.ruta(req, env) : new Response('', { status: 403 });
     }
+    // 💼 las postulaciones (29/11/2026): el panel y el hilo de reportes, con la clave del ciclo (bot/postulaciones.py)
+    if (camino === '/postulaciones' && req.method === 'POST') return esCiclo ? POS.ruta(req, env) : new Response('', { status: 403 });
     // 🎧 «Ahora mismo» (28/11/2026): GET público (la página, por el borde) y POST del grabador con la clave. bot/ahora.js
     if (camino === '/ahora') return AH.ruta(req, env, esCiclo);
     // 🎙️💎 los eventos grabados (28/11/2026): la lista sellada (con la sesión), el audio con Range y lo del motor (clave del ciclo)
@@ -5938,6 +5942,12 @@ export default {
         const esperarPm = frenado(idDe(i), 'click');
         if (esperarPm) return espera(esperarPm);
         return PRS.enviarModal(i, env, ctx, ayudaPRS(env));
+      }
+      // 💼 el formulario de una postulación (`pos:m:<puesto>`): la fila y las fichas, en el fondo. Ver bot/postulaciones.js
+      if (que === 'pos') {
+        const esperarPo = frenado(idDe(i), 'click');
+        if (esperarPo) return espera(esperarPo);
+        return POS.enviarModal(i, env, ctx, ayudaPRS(env));
       }
       // 🎮 «Adivinar» de los juegos de ULAYA (`jul:m:<juego>:<día>:<r>`): el objeto mira si acertó. Ver bot/juegos_ulaya.js
       if (que === 'jul') {
@@ -6154,6 +6164,14 @@ export default {
         const esperarP = frenado(idDe(i), 'click');
         if (esperarP) return espera(esperarP);
         return quien === 'modal' ? PRS.botonModal(i, env, ctx, ayudaPRS(env)) : PRS.boton(i, env, ctx, DUENO);
+      }
+      // ── 💼 las postulaciones (29/11/2026): el menú del panel (`pos:p`), «¿Cómo postularse?», «Beneficios», «Aceptar» y
+      // «Rechazar» de una ficha (`pos:a|r:<id>`, sólo quien maneja roles ahí), «Elegir dónde tomo el rol» (`pos:e:<id>`) y
+      // «Tomo el rol en X» (`pos:t:<id>:<guild>`). Ver bot/postulaciones.js
+      if (que === 'pos') {
+        const esperarPo = frenado(idDe(i), 'click');
+        if (esperarPo) return espera(esperarPo);
+        return POS.componente(i, env, ctx, ayudaPRS(env));
       }
       // ── 👋 la bienvenida de DRA (grabador/bienvenida.js): el menú «¿Tienes una duda?» (`bvd:faq`, la respuesta fija, sólo
       // para quien pregunta) y «🎁 Reclamar premio» (`bvp:<canal>`: la prueba del Pase Premium de quien toca, bot/premium_regalos.js)
