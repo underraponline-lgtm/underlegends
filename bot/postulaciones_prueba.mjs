@@ -56,13 +56,31 @@ ok(!P.deModal(P.leerModal(envio(Object.assign({}, VALS, { porq: ' ' }), 'dra')))
 const PO = { id: 7, quien: QUIEN, puesto: 'jur', r: Object.assign({}, VALS, { exp: '<@123456789012345678> @everyone **mucho**' }), nombre: 'Nube', aka: 'Nube', pais: 'México',
   foto: 'https://cdn.discordapp.com/avatars/' + QUIEN + '/a.png', destino: 'todos', n: 4 };
 let fm = P.fichaMsg(PO);
-ok(!entra(fm) && JSON.stringify(fm.allowed_mentions) === '{"parse":[]}' && todos(fm).filter((c) => c.type === 2).map((c) => c.custom_id).join() === 'pos:a:7,pos:r:7',
-  'la ficha pendiente: «Aceptar» y «Rechazar», sin sonar a nadie', entra(fm));
+ok(!entra(fm) && JSON.stringify(fm.allowed_mentions) === '{"parse":[]}'
+  && todos(fm).filter((c) => c.type === 2).map((c) => c.custom_id).join() === 'pos:a:7,pos:i:7,pos:r:7,pos:v:7,pos:n:7',
+'la ficha pendiente: «Aceptar» · «Entrevista» · «Rechazar», y «Ver a la persona» · «Nota», sin sonar a nadie', entra(fm));
+ok(todos(P.fichaMsg(PO, { estado: 'e', por: STAFF })).filter((c) => c.type === 2).map((c) => c.custom_id).join() === 'pos:a:7,pos:r:7,pos:v:7,pos:n:7'
+  && textos(P.fichaMsg(PO, { estado: 'e', por: STAFF })).includes('En entrevista'), 'en entrevista: «Aceptar» o «Rechazar» (la decisión final), y lo de siempre');
 ok(textos(fm).includes('Postulación · Jurado') && textos(fm).includes('¿Qué miras al votar?') && textos(fm).includes('a 4 servidores')
   && !textos(fm).includes('@everyone') && !textos(fm).includes('<@123456789012345678>') && todos(fm).some((c) => c.type === 11),
 'lo suyo: el puesto, sus respuestas sin menciones ni @everyone, a cuántos fue y su foto');
 fm = P.fichaMsg(PO, { estado: 'a', por: STAFF });
-ok(!todos(fm).some((c) => c.type === 2) && textos(fm).includes('Aceptada') && textos(fm).includes('<@' + STAFF + '>'), 'aceptada: sin botones y quién la aceptó');
+ok(todos(fm).filter((c) => c.type === 2).map((c) => c.custom_id).join() === 'pos:v:7,pos:n:7' && textos(fm).includes('Aceptada') && textos(fm).includes('<@' + STAFF + '>'),
+  'aceptada: ya no se decide (sólo «Ver a la persona» y «Nota») y quién la aceptó');
+ok(!textos(P.fichaMsg(PO, { estado: 'r', por: STAFF, razon: 'le faltó experiencia', notas: [{ txt: 'nota secreta' }] })).includes('le faltó')
+  && !textos(P.fichaMsg(PO, { estado: 'r', notas: [{ txt: 'nota secreta' }] })).includes('nota secreta'),
+'🔒 ni la razón del rechazo ni las notas van en la ficha (en otros servidores está en un canal público)');
+const pm = P.personaMsg({ p: Object.assign({}, PO, { t: Date.UTC(2026, 10, 29), ev: 12, rg: 'B', clave: 'nube' }),
+  e: { estado: 'e', por: STAFF, notas: [{ por: STAFF, t: Date.UTC(2026, 10, 29), txt: 'Buena entrevista' }] },
+  otras: [{ id: 3, puesto: 'dj', t: Date.UTC(2026, 9, 1), estados: ['r'] }] }, { joined_at: '2026-01-01T00:00:00Z' });
+ok(!entra(pm) && (pm.flags & V.EFIMERO) && textos(pm).includes('12 eventos · rango B') && textos(pm).includes('/freestyle-rap/r/nube')
+  && textos(pm).includes('Buena entrevista') && textos(pm).includes('DJ') && textos(pm).includes('rechazada') && textos(pm).includes('En este servidor desde')
+  && !/edad|g[eé]nero/i.test(textos(pm)), '«Ver a la persona»: su cuenta, sus eventos y rango, su perfil, las postulaciones de antes y las notas; sin edad ni género', entra(pm));
+ok(P.rechazoModal(7).components[0].component.required === false && P.rechazoModal(7).custom_id === 'pos:rm:7' && P.notaModal(7).custom_id === 'pos:nm:7'
+  && P.rechazoModal(7).title.length <= 45, 'los formularios del staff: la razón es opcional');
+const bv = P.bienvenidaMsg(PO);
+ok(!entra(bv) && bv.components[0].type === 10 && bv.components[0].content.includes('<@' + QUIEN + '>') && bv.allowed_mentions.users.join() === QUIEN
+  && textos(bv).includes('entra como **Jurado**'), 'la bienvenida pública: la mención AFUERA del recuadro, y sólo le suena a él');
 ok(textos(P.fichaMsg(PO, { estado: 't' }, true)).includes('Ya tiene su rol de Jurado') && textos(P.fichaMsg(PO, { estado: 't' }, false)).includes('Denle su rol de Jurado'),
   'tomó el rol: en DRA ya lo tiene (lo da el bot); en otro, «denle su rol»');
 
@@ -168,9 +186,28 @@ else {
   r = await json(await P.componente({ guild_id: G2, member: miembro(OTRO, [], { permissions: '0' }), data: { custom_id: 'pos:a:' + id } }, env, ctx, H));
   ok(r.type === 4 && JSON.stringify(r).includes('Sólo quien maneja'), 'en FFA, alguien sin permisos no decide');
   r = await json(await P.componente({ guild_id: G2, member: miembro(OTRO, [], { permissions: String(0x10000000) }), data: { custom_id: 'pos:r:' + id } }, env, ctx, H));
-  ok(r.type === 7 && textos(r.data).includes('Rechazada') && !bandeja.length, 'FFA la rechaza: la ficha lo dice, y todavía no hay aviso (falta DRA)');
+  ok(r.type === 9 && r.data.custom_id === 'pos:rm:' + id, '«Rechazar» abre el formulario de la razón');
+  const modalStaff = (g, cid, k, v, perm = String(0x10000000)) => ({ type: 5, guild_id: g, member: miembro(OTRO, [], { permissions: perm }),
+    data: { custom_id: cid, components: [{ type: 18, component: { type: 4, custom_id: k, value: v } }] } });
+  r = await json(await P.enviarModal(modalStaff(G2, 'pos:nm:' + id, 'nota', 'Le escribí, contesta rápido'), env, ctx, H, AHORA));
+  ok(r.type === 4 && JSON.stringify(r).includes('Nota guardada (1)'), 'una nota del staff de FFA: guardada, sólo para ellos');
+  r = await json(await P.enviarModal(modalStaff(G2, 'pos:rm:' + id, 'razon', 'Buscamos a alguien con más experiencia', '0'), env, ctx, H, AHORA));
+  ok(r.type === 4 && JSON.stringify(r).includes('Sólo quien maneja'), 'el formulario de rechazar, mandado por alguien sin permisos: no');
+  r = await json(await P.enviarModal(modalStaff(G2, 'pos:rm:' + id, 'razon', 'Buscamos a alguien con más experiencia'), env, ctx, H, AHORA));
+  ok(r.type === 7 && textos(r.data).includes('Rechazada') && !textos(r.data).includes('más experiencia') && !bandeja.length,
+    'FFA la rechaza con su razón: la ficha dice «rechazada» (la razón no), y todavía no hay aviso (falta DRA)');
+  // 👤 «Ver a la persona» en FFA: la nota de FFA sí; lo de DRA, no
+  r = await json(await P.componente({ guild_id: G2, member: miembro(OTRO, [], { permissions: '8' }), data: { custom_id: 'pos:v:' + id } }, env, ctx, H));
+  ok(r.type === 4 && textos(r.data).includes('contesta rápido') && textos(r.data).includes('rechazada'), '«Ver a la persona» en FFA: con la nota de FFA');
   r = await json(await P.componente({ guild_id: G2, member: miembro(OTRO, [], { permissions: '8' }), data: { custom_id: 'pos:a:' + id } }, env, ctx, H));
   ok(r.type === 7 && textos(r.data).includes('Rechazada'), 'una ficha ya decidida no cambia');
+  // 📅 DRA primero la entrevista: le avisa a la persona
+  r = await json(await P.componente({ guild_id: P.GUILD_DRA, member: miembro(STAFF, [P.ROL_STAFF]), data: { custom_id: 'pos:i:' + id } }, env, ctx, H));
+  ok(r.type === 7 && textos(r.data).includes('En entrevista') && bandeja.length === 1 && bandeja[0][3] === '📅 Te quieren entrevistar como Jurado' && bandeja[0][4].includes('DRA'),
+    '«Entrevista» en DRA: la ficha lo dice y a su campana «te quieren entrevistar»', JSON.stringify(bandeja));
+  r = await json(await P.componente({ guild_id: P.GUILD_DRA, member: miembro(QUIEN), data: { custom_id: 'pos:e:' + id } }, env, ctx, H));
+  ok(JSON.stringify(r).includes('Te quieren entrevistar') && JSON.stringify(r).includes('más experiencia'), 'y en su «Elegir»: la entrevista, y la razón de FFA (sólo a él)');
+  bandeja.length = 0;
   r = await json(await P.componente({ guild_id: P.GUILD_DRA, member: miembro(STAFF, [P.ROL_STAFF]), data: { custom_id: 'pos:a:' + id } }, env, ctx, H));
   ok(r.type === 7 && textos(r.data).includes('Aceptada') && bandeja.length === 1 && bandeja[0][0] === QUIEN && bandeja[0][1] === 'pos:' + id
     && bandeja[0][2] === 'postula' && bandeja[0][3].includes('Te aceptaron como Jurado') && bandeja[0][4].includes('DRA'),
@@ -191,6 +228,12 @@ else {
     && nuevos.some((x) => x.metodo === 'PATCH' && x.u.includes('/channels/' + HILO + '/messages/') && JSON.stringify(x.cuerpo).includes('Ya tiene su rol')),
   'toma el rol en DRA: el bot le da Jurado y la ficha del staff lo dice', nuevos.map((x) => x.metodo + ' ' + x.u).join(' '));
   ok(todos(r.data).some((c) => c.type === 2 && c.disabled), 'y en su efímero, DRA queda marcado como tomado');
+  ok(nuevos.some((x) => x.metodo === 'POST' && x.u === '/channels/' + P.CANAL_DRA + '/messages' && JSON.stringify(x.cuerpo).includes('Bienvenido al staff')),
+    'y sale la bienvenida pública en el canal de postulaciones');
+  const nB = dc.filter((x) => x.metodo === 'POST' && x.u === '/channels/' + P.CANAL_DRA + '/messages').length;
+  await json(await P.componente({ guild_id: P.GUILD_DRA, member: miembro(QUIEN), data: { custom_id: 'pos:t:' + id + ':' + P.GUILD_DRA } }, env, ctx, H));
+  await quieto();
+  ok(dc.filter((x) => x.metodo === 'POST' && x.u === '/channels/' + P.CANAL_DRA + '/messages').length === nB, 'tocarlo otra vez: ni otra bienvenida ni otro rol');
 
   // sólo a DRA, otro puesto
   const n0 = dc.filter((x) => x.metodo === 'POST' && /\/messages$/.test(x.u)).length;

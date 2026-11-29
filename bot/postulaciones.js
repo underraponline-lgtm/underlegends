@@ -181,7 +181,8 @@ export function fichaMsg(p, e = {}, dra = false) {
     '**' + P.q[0] + '**\n' + seguro(r.extra)].join('\n\n');
   const donde = p.destino === 'todos' && (p.n || 0) > 1 ? 'Se postuló desde DRA a ' + p.n + ' servidores de la Liga a la vez: cada uno decide la suya.'
     : 'Se postuló desde DRA.';
-  const est = e.estado === 'a' ? '✅ **Aceptada**' + (esId(e.por) ? ' por <@' + e.por + '>' : '') + '. Le avisamos: falta que elija dónde toma el rol.'
+  const est = e.estado === 'e' ? '📅 **En entrevista**' + (esId(e.por) ? ' con <@' + e.por + '>' : '') + '. Le avisamos que le van a escribir.'
+    : e.estado === 'a' ? '✅ **Aceptada**' + (esId(e.por) ? ' por <@' + e.por + '>' : '') + '. Le avisamos: falta que elija dónde toma el rol.'
     : e.estado === 'r' ? '❌ **Rechazada**' + (esId(e.por) ? ' por <@' + e.por + '>' : '') + '.'
       : e.estado === 't' ? '🙋 **Eligió tomar el rol acá.** ' + (dra ? (P.rol ? 'Ya tiene su rol de ' + P.n + '.' : 'Denle su rol de ' + P.n + '.')
         : 'Denle su rol de ' + P.n + '.') : '';
@@ -189,13 +190,26 @@ export function fichaMsg(p, e = {}, dra = false) {
   return {
     flags: V.V2, allowed_mentions: { parse: [] },
     components: [
-      V.caja(e.estado === 'r' ? V.COLOR.rojo : e.estado === 'a' || e.estado === 't' ? V.COLOR.verde : V.COLOR.mag, [
+      V.caja(e.estado === 'r' ? V.COLOR.rojo : e.estado === 'a' || e.estado === 't' ? V.COLOR.verde : e.estado === 'e' ? V.COLOR.amar : V.COLOR.mag, [
         foto ? V.seccion(cab, V.mini(foto)) : V.T(cab), V.sep(), V.T(cuerpo),
         V.T('-# ' + donde + (est ? '' : ' Sólo quien maneja roles en este servidor puede decidir.')),
       ].concat(est ? [V.T(est)] : [])),
-    ].concat(!e.estado || e.estado === 'p' ? [V.fila(V.boton('Aceptar', 'pos:a:' + p.id, 3, { emoji: { name: '✅' } }),
-      V.boton('Rechazar', 'pos:r:' + p.id, 4, { emoji: { name: '❌' } }))] : []),
+    ].concat(filasFicha(p.id, e.estado || 'p')),
   };
+}
+
+/**
+ * Los botones de la ficha (Dlx, 29/11/2026, con la estructura de las postulaciones de antes: «entrevista», «decisión
+ * final», «información del usuario» y «notas»): pendiente, «Aceptar» · «Entrevista» · «Rechazar»; en entrevista, «Aceptar»
+ * · «Rechazar»; y siempre «Ver a la persona» y «Nota» (efímeros, sólo quien decide: las notas NO van en la ficha, que en
+ * otros servidores está en su canal público). Pura.
+ */
+export function filasFicha(id, estado) {
+  const b = (t, k, st, em) => V.boton(t, 'pos:' + k + ':' + id, st, { emoji: { name: em } });
+  const decide = estado === 'p' ? [b('Aceptar', 'a', 3, '✅'), b('Entrevista', 'i', 1, '📅'), b('Rechazar', 'r', 4, '❌')]
+    : estado === 'e' ? [b('Aceptar', 'a', 3, '✅'), b('Rechazar', 'r', 4, '❌')] : [];
+  const ver = [b('Ver a la persona', 'v', 2, '👤'), b('Nota', 'n', 2, '📝')];
+  return decide.length ? [V.fila(...decide), V.fila(...ver)] : [V.fila(...ver)];
 }
 
 // ═══ 🙋 ELEGIR DÓNDE TOMO EL ROL ═══════════════════════════════════════════════════════════════════════════════════
@@ -206,10 +220,14 @@ export function eleccionMsg(p) {
   const P = PUESTOS[(p && p.puesto)] || { n: 'staff', e: '📝' };
   const es = ((p && p.envios) || []);
   const acept = es.filter((x) => x.estado === 'a' || x.estado === 't');
+  // ❌ las razones del rechazo, sólo para la persona (nunca en la ficha ni en un canal)
+  const razones = es.filter((x) => x.estado === 'r' && x.razon).map((x) => '-# ❌ ' + (x.n || 'Un servidor') + ': ' + seguro(x.razon, 200)).join('\n');
   if (!acept.length) {
     const pend = es.filter((x) => x.estado === 'p').length;
-    return V.avisoMsg(pend ? '⏳ Tu postulación como ' + P.n + ' sigue en revisión en ' + pend + (pend === 1 ? ' servidor.' : ' servidores.')
-      : 'Esta vez no te aceptaron como ' + P.n + '. Puedes volver a postularte cuando quieras.');
+    const entre = es.filter((x) => x.estado === 'e').map((x) => '**' + (x.n || 'un servidor') + '**');
+    return V.avisoMsg((entre.length ? '📅 Te quieren entrevistar como ' + P.n + ' en ' + lista(entre) + ': te van a escribir por Discord.'
+      : pend ? '⏳ Tu postulación como ' + P.n + ' sigue en revisión en ' + pend + (pend === 1 ? ' servidor.' : ' servidores.')
+        : 'Esta vez no te aceptaron como ' + P.n + '. Puedes volver a postularte cuando quieras.') + (razones ? '\n' + razones : ''));
   }
   const bs = acept.slice(0, 20).map((x) => (x.estado === 't'
     ? V.boton(String(x.n || 'Servidor').slice(0, 70), 'pos:x:' + p.id + ':' + x.g, 2, { emoji: { name: '✅' }, disabled: true })
@@ -219,7 +237,8 @@ export function eleccionMsg(p) {
   const pend = es.filter((x) => x.estado === 'p').length;
   return { flags: V.V2 | V.EFIMERO, allowed_mentions: { parse: [] }, components: [V.caja(V.COLOR.verde, [V.T('### ' + P.e + ' Te aceptaron como ' + P.n
     + '\nEn ' + lista(acept.map((x) => '**' + (x.n || 'un servidor') + '**')) + '. Elige en cuáles tomas el rol: puede ser en más de uno.'
-    + (pend ? '\n-# Todavía falta la respuesta de ' + pend + (pend === 1 ? ' servidor.' : ' servidores.') : '')), V.T(AVISO_ROL)])].concat(filas) };
+    + (pend ? '\n-# Todavía falta la respuesta de ' + pend + (pend === 1 ? ' servidor.' : ' servidores.') : '') + (razones ? '\n' + razones : '')),
+  V.T(AVISO_ROL)])].concat(filas) };
 }
 /** El aviso a su campana (y a su hilo 📬): `{titulo, cuerpo}` según cómo va su postulación. Pura. */
 export function avisoDe(p) {
@@ -228,9 +247,11 @@ export function avisoDe(p) {
   const si = es.filter((x) => x.estado === 'a' || x.estado === 't').map((x) => x.n || 'un servidor');
   const no = es.filter((x) => x.estado === 'r').length;
   const pend = es.filter((x) => x.estado === 'p').length;
+  const entre = es.filter((x) => x.estado === 'e').map((x) => x.n || 'un servidor');
   if (si.length) {
-    return { titulo: '✅ Te aceptaron como ' + P.n, cuerpo: 'En ' + lista(si) + '. Elige dónde tomas el rol.' + (pend ? ' Faltan ' + pend + ' por responder.' : '') };
+    return { titulo: '✅ Te aceptaron como ' + P.n, cuerpo: 'En ' + lista(si) + '. Elige dónde tomas el rol.' + (pend + entre.length ? ' Faltan ' + (pend + entre.length) + ' por responder.' : '') };
   }
+  if (entre.length) return { titulo: '📅 Te quieren entrevistar como ' + P.n, cuerpo: 'En ' + lista(entre) + '. Te van a escribir por Discord para coordinarla.' };
   if (!pend) return { titulo: '📝 Tu postulación como ' + P.n, cuerpo: 'Esta vez no quedaste' + (no > 1 ? ' en ninguno de los ' + no + ' servidores' : '') + '. Puedes volver a postularte.' };
   return null;
 }
@@ -242,6 +263,11 @@ export function tablas(sql) {
   sql.exec('CREATE INDEX IF NOT EXISTS postula_quien ON postula (quien, puesto)');
   sql.exec('CREATE TABLE IF NOT EXISTS postula_envio (id INTEGER NOT NULL, g TEXT NOT NULL, n TEXT, canal TEXT, msg TEXT, '
     + "estado TEXT NOT NULL DEFAULT 'p', por TEXT, t INTEGER, PRIMARY KEY (id, g))");
+  // 📅📝 (29/11/2026) lo que trae la persona de la Liga, y la razón del rechazo y las notas del staff de cada servidor
+  for (const q of ['ALTER TABLE postula ADD COLUMN ev INTEGER', 'ALTER TABLE postula ADD COLUMN rg TEXT', 'ALTER TABLE postula ADD COLUMN clave TEXT',
+    'ALTER TABLE postula_envio ADD COLUMN razon TEXT', 'ALTER TABLE postula_envio ADD COLUMN notas TEXT']) {
+    try { sql.exec(q); } catch (e) { /* ya estaba */ }
+  }
 }
 const fila1 = (sql, q, ...a) => sql.exec(q, ...a).toArray()[0] || null;
 function una(o, id) {
@@ -249,7 +275,8 @@ function una(o, id) {
   if (!p) return null;
   let r = {};
   try { r = JSON.parse(p.r || '{}'); } catch (e) { r = {}; }
-  const envios = o.sql.exec('SELECT g, n, canal, msg, estado, por, t FROM postula_envio WHERE id = ? ORDER BY t', Number(id)).toArray();
+  const envios = o.sql.exec('SELECT g, n, canal, msg, estado, por, t, razon, notas FROM postula_envio WHERE id = ? ORDER BY t', Number(id)).toArray()
+    .map((x) => { let ns = []; try { ns = JSON.parse(x.notas || '[]'); } catch (e) { ns = []; } return Object.assign({}, x, { notas: ns }); });
   return Object.assign({}, p, { r, envios, n: envios.length });
 }
 /** ¿Tiene una abierta para ese puesto? (sin respuesta de nadie y de menos de 30 días) */
@@ -270,9 +297,9 @@ export function nueva(o, d, ahora = Date.now()) {
   const ya = abierta(o, quien, d.puesto, ahora);
   if (ya) return { ya };
   const s = (x, n) => String(x == null ? '' : x).slice(0, n);
-  o.sql.exec('INSERT INTO postula (quien, puesto, r, destino, nombre, aka, pais, foto, t) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)', quien, d.puesto,
-    JSON.stringify(d.r || {}).slice(0, 2400), d.destino === 'todos' ? 'todos' : 'dra', s(d.nombre, 80), s(d.aka, 40), s(d.pais, 40),
-    /^https:\/\//.test(String(d.foto || '')) ? s(d.foto, 300) : '', ahora);
+  o.sql.exec('INSERT INTO postula (quien, puesto, r, destino, nombre, aka, pais, foto, t, ev, rg, clave) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+    quien, d.puesto, JSON.stringify(d.r || {}).slice(0, 2400), d.destino === 'todos' ? 'todos' : 'dra', s(d.nombre, 80), s(d.aka, 40), s(d.pais, 40),
+    /^https:\/\//.test(String(d.foto || '')) ? s(d.foto, 300) : '', ahora, Number(d.ev) || 0, s(d.rg, 4), s(d.clave, 60));
   const id = Number((fila1(o.sql, 'SELECT last_insert_rowid() AS id') || {}).id || 0);
   return { id };
 }
@@ -291,13 +318,17 @@ function avisar(o, p, ahora) {
   if (!a || typeof o.aBandeja !== 'function') return;
   o.aBandeja(p.quien, 'pos:' + p.id, 'postula', a.titulo, a.cuerpo, '', '', ahora);
 }
-/** `/postula-decidir`: `{id, g, estado: 'a'|'r', por}` → `{ok, p, e}`; si ya estaba decidida, `{ya: estado}`. */
+/**
+ * `/postula-decidir`: `{id, g, estado: 'e'|'a'|'r', por, razon?}` → `{ok, p, e}`; si ya estaba decidida, `{ya: estado}`.
+ * Pendiente → entrevista, aceptada o rechazada; en entrevista → aceptada o rechazada. La razón (opcional) sólo al rechazar.
+ */
 export function decidir(o, d, ahora = Date.now()) {
-  if (!Number(d.id) || !esId(d.g) || !['a', 'r'].includes(d.estado)) return { error: 'faltan datos' };
+  if (!Number(d.id) || !esId(d.g) || !['e', 'a', 'r'].includes(d.estado)) return { error: 'faltan datos' };
   const e = fila1(o.sql, 'SELECT estado FROM postula_envio WHERE id = ? AND g = ?', Number(d.id), String(d.g));
   if (!e) return { error: 'no está' };
-  if (e.estado !== 'p') return { ya: e.estado, p: una(o, d.id) };
-  o.sql.exec('UPDATE postula_envio SET estado = ?, por = ?, t = ? WHERE id = ? AND g = ?', d.estado, String(d.por || ''), ahora, Number(d.id), String(d.g));
+  if (!(e.estado === 'p' || (e.estado === 'e' && d.estado !== 'e'))) return { ya: e.estado, p: una(o, d.id) };
+  o.sql.exec('UPDATE postula_envio SET estado = ?, por = ?, t = ?, razon = ? WHERE id = ? AND g = ?', d.estado, String(d.por || ''), ahora,
+    d.estado === 'r' ? String(d.razon || '').trim().slice(0, 300) : null, Number(d.id), String(d.g));
   const p = una(o, d.id);
   avisar(o, p, ahora);
   return { ok: true, p, e: p.envios.find((x) => x.g === String(d.g)) };
@@ -317,6 +348,27 @@ export function ver(o, d) {
   const p = una(o, d.id);
   if (!p || String(p.quien) !== String(d.quien || '')) return { error: 'no es tuya' };
   return { ok: true, p };
+}
+/** `/postula-nota`: `{id, g, por, txt}`: una nota del staff de ESE servidor (hasta 10; sólo la ven ellos, en «Ver a la persona») */
+export function nota(o, d, ahora = Date.now()) {
+  const e = fila1(o.sql, 'SELECT notas FROM postula_envio WHERE id = ? AND g = ?', Number(d.id), String(d.g || ''));
+  const txt = String(d.txt || '').trim().slice(0, 300);
+  if (!e || !txt) return { error: 'no está' };
+  let ns = [];
+  try { ns = JSON.parse(e.notas || '[]'); } catch (x) { ns = []; }
+  ns = ns.concat([{ por: String(d.por || ''), t: ahora, txt }]).slice(-10);
+  o.sql.exec('UPDATE postula_envio SET notas = ? WHERE id = ? AND g = ?', JSON.stringify(ns), Number(d.id), String(d.g));
+  return { ok: true, n: ns.length };
+}
+/** `/postula-staff`: `{id, g}` → la postulación, lo de ESE servidor (con sus notas) y las otras postulaciones de esa persona */
+export function staff(o, d) {
+  const p = una(o, d.id);
+  if (!p) return { error: 'no está' };
+  const e = p.envios.find((x) => x.g === String(d.g || ''));
+  if (!e) return { error: 'no está' };
+  const otras = o.sql.exec('SELECT id, puesto, t FROM postula WHERE quien = ? AND id <> ? ORDER BY t DESC LIMIT 5', p.quien, Number(d.id)).toArray()
+    .map((x) => Object.assign({}, x, { estados: o.sql.exec('SELECT estado FROM postula_envio WHERE id = ?', x.id).toArray().map((y) => y.estado) }));
+  return { ok: true, p, e, otras };
 }
 /** Una vuelta por día: lo de más de 90 días se va */
 export function limpiar(o, ahora = Date.now()) {
@@ -340,6 +392,8 @@ export function rutaObjeto(o, ruta, d, ahora = Date.now()) {
   if (ruta === '/postula-decidir') return decidir(o, d, ahora);
   if (ruta === '/postula-tomar') return tomar(o, d, ahora);
   if (ruta === '/postula-ver') return ver(o, d);
+  if (ruta === '/postula-nota') return nota(o, d, ahora);
+  if (ruta === '/postula-staff') return staff(o, d);
   // 🚚 las fichas de DRA que están en `canal` (para mudarlas al hilo de reportes)
   if (ruta === '/postula-en-canal') {
     const ids = o.sql.exec('SELECT id FROM postula_envio WHERE g = ? AND canal = ?', GUILD_DRA, String(d.canal || '')).toArray().map((x) => x.id);
@@ -350,6 +404,50 @@ export function rutaObjeto(o, ruta, d, ahora = Date.now()) {
     return { ok: true, estado: o.leer(ESTADO) || {} };
   }
   return null;
+}
+
+/**
+ * 👤 «Ver a la persona» (efímero, sólo quien decide): su cuenta, si está en este servidor, lo suyo en la Liga, sus otras
+ * postulaciones y las notas del staff de ESTE servidor. Sin género ni edad. `x`: `{p, e, otras}` del objeto; `m`: el
+ * miembro de Discord en este servidor (o null); `ahora` para los «hace». Pura.
+ */
+export function personaMsg(x, m, hub = V.PAGINAS) {
+  const p = x.p, e = x.e || {};
+  const P = PUESTOS[p.puesto] || { n: p.puesto, e: '📝' };
+  const t = (ms) => '<t:' + Math.floor(ms / 1000) + ':R>';
+  const creada = (() => { try { return Number((BigInt(p.quien) >> 22n) + 1420070400000n); } catch (z) { return 0; } })();
+  const unio = m && m.joined_at ? Date.parse(m.joined_at) : 0;
+  const nombre = { p: 'pendiente', e: 'en entrevista', a: 'aceptada', r: 'rechazada', t: 'tomó el rol' };
+  const ls = ['### 👤 ' + seguro(p.aka || p.nombre || 'Alguien', 40) + ' · <@' + p.quien + '>',
+    '🆔 `' + p.quien + '`' + (creada ? ' · cuenta creada ' + t(creada) : ''),
+    unio ? '📥 En este servidor desde ' + t(unio) : '📥 No está en este servidor',
+    (p.pais ? '🌎 ' + seguro(p.pais, 30) + ' · ' : '') + '🎤 En la Liga: ' + (p.ev ? p.ev + (p.ev === 1 ? ' evento' : ' eventos') : 'todavía sin eventos')
+      + (p.rg ? ' · rango ' + p.rg : '') + (p.clave ? ' · [su perfil](' + hub + '/freestyle-rap/r/' + encodeURIComponent(p.clave) + ')' : ''),
+    '📋 Se postuló como ' + P.n + ' ' + t(p.t) + ' a ' + (p.n || 1) + (p.n === 1 ? ' servidor' : ' servidores') + '.'];
+  if ((x.otras || []).length) {
+    ls.push('**Antes:** ' + x.otras.map((o) => ((PUESTOS[o.puesto] || {}).n || o.puesto) + ' ' + t(o.t) + ' (' + (o.estados.includes('t') || o.estados.includes('a') ? 'aceptada'
+      : o.estados.includes('e') ? 'en entrevista' : o.estados.every((z) => z === 'r') ? 'rechazada' : 'pendiente') + ')').join(' · '));
+  }
+  ls.push('**Acá:** ' + (nombre[e.estado] || 'pendiente') + (esId(e.por) ? ' · <@' + e.por + '>' : ''));
+  const ns = (e.notas || []).slice(-5);
+  ls.push(ns.length ? '**📝 Notas del staff de este servidor**\n' + ns.map((n) => '- ' + seguro(n.txt, 300) + ' · ' + (esId(n.por) ? '<@' + n.por + '> ' : '') + t(n.t)).join('\n')
+    : '-# 📝 Sin notas. Sólo las ve el staff de este servidor.');
+  return { flags: V.V2 | V.EFIMERO, allowed_mentions: { parse: [] }, components: [V.caja(V.COLOR.mag, [V.T(ls.join('\n'))]),
+    V.fila(V.boton('Nota', 'pos:n:' + p.id, 2, { emoji: { name: '📝' } }))] };
+}
+/** El formulario de rechazar (razón opcional, le llega sólo a la persona) y el de la nota. Puras. */
+export const rechazoModal = (id) => ({ custom_id: 'pos:rm:' + id, title: '❌ Rechazar la postulación', components: [{ type: 18,
+  label: 'Razón (opcional)', description: 'Le llega sólo a la persona, nunca a un canal',
+  component: { type: 4, custom_id: 'razon', style: 2, required: false, max_length: 300, placeholder: 'Qué le faltó, o qué podría mejorar para la próxima' } }] });
+export const notaModal = (id) => ({ custom_id: 'pos:nm:' + id, title: '📝 Nota del staff', components: [{ type: 18,
+  label: 'La nota', description: 'Sólo la ve el staff de este servidor',
+  component: { type: 4, custom_id: 'nota', style: 2, required: true, min_length: 2, max_length: 300, placeholder: 'Cómo le fue en la entrevista, qué se habló…' } }] });
+/** 🎉 La bienvenida pública cuando toma el rol en DRA (sólo lo bueno es público: el rechazo, nunca). La mención afuera. Pura. */
+export function bienvenidaMsg(p) {
+  const P = PUESTOS[p.puesto] || { n: 'staff', e: '📝' };
+  return { flags: V.V2, allowed_mentions: { users: [String(p.quien)] }, components: [V.T('🎉 <@' + p.quien + '>'),
+    V.caja(V.COLOR.verde, [V.T('### ' + P.e + ' ¡Bienvenido al staff de DRA!\n**' + seguro(p.aka || p.nombre || 'Alguien', 40) + '** entra como **' + P.n
+      + '**. ¿Tú también quieres? Elige tu puesto en el menú del panel de arriba.')])] };
 }
 
 // ═══ ⚡ EN EL WORKER ═══════════════════════════════════════════════════════════════════════════════════════════════
@@ -406,9 +504,19 @@ export async function componente(i, env, ctx, H = {}) {
     }
     return responder(9, modalMsg(puesto, (await destinos(env)).length).data);
   }
-  if (que === 'a' || que === 'r') {
-    if (!puedeDecidir(i)) return responder(4, V.avisoMsg('Sólo quien maneja los roles de este servidor puede decidir una postulación.'));
-    const r = await alObjeto(env, 'postula-decidir', { id: Number(id), g: String(i.guild_id), estado: que, por: yo });
+  if (['a', 'i', 'r', 'v', 'n'].includes(que) && !puedeDecidir(i)) {
+    return responder(4, V.avisoMsg('Sólo quien maneja los roles de este servidor puede decidir una postulación.'));
+  }
+  if (que === 'r') return responder(9, rechazoModal(id));
+  if (que === 'n') return responder(9, notaModal(id));
+  if (que === 'v') {
+    const x = await alObjeto(env, 'postula-staff', { id: Number(id), g: String(i.guild_id) });
+    if (!x || x.error) return responder(4, V.avisoMsg('No encontré esa postulación.'));
+    const m = await discord(env, 'GET', '/guilds/' + i.guild_id + '/members/' + x.p.quien);
+    return responder(4, personaMsg(x, m && m.joined_at ? m : null));
+  }
+  if (que === 'a' || que === 'i') {
+    const r = await alObjeto(env, 'postula-decidir', { id: Number(id), g: String(i.guild_id), estado: que === 'i' ? 'e' : 'a', por: yo });
     if (!r || r.error) return responder(4, V.avisoMsg('No encontré esa postulación.'));
     const p = r.p;
     const e = (p.envios || []).find((x) => x.g === String(i.guild_id)) || { estado: r.ya || que, por: yo };
@@ -427,6 +535,8 @@ export async function componente(i, env, ctx, H = {}) {
       const dra = e.g === GUILD_DRA;
       const P = PUESTOS[p.puesto] || {};
       if (dra && P.rol && !r.ya) await discord(env, 'PUT', '/guilds/' + GUILD_DRA + '/members/' + p.quien + '/roles/' + P.rol);
+      // 🎉 y la bienvenida pública, en el canal del panel (una vez)
+      if (dra && !r.ya) await discord(env, 'POST', '/channels/' + CANAL_DRA + '/messages', bienvenidaMsg(p));
       if (esId(e.canal) && esId(e.msg)) await discord(env, 'PATCH', '/channels/' + e.canal + '/messages/' + e.msg, fichaMsg(p, e, dra));
     })());
     return responder(4, eleccionMsg(p));
@@ -436,7 +546,10 @@ export async function componente(i, env, ctx, H = {}) {
 
 /** 📝 El formulario mandado (`pos:m:<puesto>`): «⏳ Enviando…» y en el fondo `mandar()`, que edita ese mensaje. */
 export function enviarModal(i, env, ctx, H = {}, ahora = Date.now()) {
-  const puesto = String((i.data && i.data.custom_id) || '').slice(ID_MODAL.length);
+  const cid = String((i.data && i.data.custom_id) || '');
+  // 📅📝 los formularios del staff: rechazar (con razón) y la nota
+  if (/^pos:(rm|nm):\d+$/.test(cid)) return modalStaff(i, env, cid);
+  const puesto = cid.slice(ID_MODAL.length);
   const yo = idDe(i);
   if (String(i.guild_id) !== GUILD_DRA || !esId(yo) || !esPuesto(puesto)) return responder(4, V.avisoMsg('Las postulaciones se mandan desde DRA.'));
   const f = deModal(leerModal(i));
@@ -481,6 +594,21 @@ export async function hiloDRA(env, est) {
   return String(t.id);
 }
 
+/** ❌ «Rechazar» con su razón (actualiza la ficha) y 📝 la nota (efímero). Sólo quien decide. */
+async function modalStaff(i, env, cid) {
+  if (!puedeDecidir(i)) return responder(4, V.avisoMsg('Sólo quien maneja los roles de este servidor puede decidir una postulación.'));
+  const [, k, id] = cid.split(':');
+  const f = leerModal(i);
+  if (k === 'nm') {
+    const r = await alObjeto(env, 'postula-nota', { id: Number(id), g: String(i.guild_id), por: idDe(i), txt: f.nota });
+    return responder(4, V.avisoMsg(r && r.ok ? '📝 Nota guardada (' + r.n + '). Sólo la ve el staff de este servidor, en «Ver a la persona».' : 'No pude guardar la nota.'));
+  }
+  const r = await alObjeto(env, 'postula-decidir', { id: Number(id), g: String(i.guild_id), estado: 'r', por: idDe(i), razon: f.razon || '' });
+  if (!r || r.error) return responder(4, V.avisoMsg('No encontré esa postulación.'));
+  const e = (r.p.envios || []).find((x) => x.g === String(i.guild_id)) || { estado: r.ya };
+  return responder(7, fichaMsg(r.p, e, String(i.guild_id) === GUILD_DRA));
+}
+
 /** Lo que hace el formulario: la fila en el objeto → la ficha en DRA (el hilo POSTULACIONES) y en cada servidor → el efímero. */
 export async function mandar(i, env, H, puesto, f, ahora = Date.now()) {
   const yo = idDe(i);
@@ -488,7 +616,8 @@ export async function mandar(i, env, H, puesto, f, ahora = Date.now()) {
   try { per = H && typeof H.persona === 'function' ? await H.persona(yo) : null; } catch (e) { per = null; }
   const otros = f.destino === 'todos' ? await destinos(env) : [];
   const n = await alObjeto(env, 'postula-nueva', { quien: yo, puesto, r: f.r, destino: f.destino, nombre: nombreDe(i),
-    aka: (per && per.aka) || '', pais: (per && per.pais) || '', foto: fotoDe(i) });
+    aka: (per && per.aka) || '', pais: (per && per.pais) || '', foto: fotoDe(i), ev: (per && per.ev) || 0, rg: (per && per.rg) || '',
+    clave: (per && per.clave) || '' });
   if (!n || n.error) return V.avisoMsg('No pude mandar tu postulación: prueba de nuevo en un minuto.');
   const P = PUESTOS[puesto];
   if (n.ya) return V.avisoMsg('Ya tienes una postulación como ' + P.n + ' esperando respuesta. Te avisamos a tu campana y a tu hilo 📬 cuando decidan.');

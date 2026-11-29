@@ -4317,7 +4317,8 @@ async function personaPresentate(env, id) {
   const yo = await personaDe(env, id);
   const g = yo.g || {};
   const pais = (VD.PAISES.find((p) => p[0] === String(g.cc || '').toLowerCase()) || [])[2] || '';
-  return { aka: String(g.n || ''), pais };
+  // 💼 y para las postulaciones (bot/postulaciones.js, «Ver a la persona»): sus eventos, su rango y su perfil
+  return { aka: String(g.n || ''), pais, ev: Number(g.ev) || 0, rg: String(g.rg || ''), clave: String(yo.clave || '') };
 }
 /** Lo que bot/presentate.js le pide al Worker: la carta y el padrón */
 const ayudaPRS = (env) => ({ carta: (id) => cartaPresentate(env, id), persona: (id) => personaPresentate(env, id) });
