@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-29T07:56:04+00:00",
+ "cuando": "2026-11-29T16:16:26+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -349,43 +349,31 @@
    "categoria_id": "1511754900026032139"
   },
   {
-   "nombre": "MMLO TRECEMILVECES",
+   "nombre": "estoy aburrido vol 1",
    "servidor": "FFA",
    "canal": "✦🏆—eventos",
-   "msg_id": "1576458089744572548",
-   "cuando": "2026-11-29T04:41:37",
+   "msg_id": "1576631430434525375",
+   "cuando": "2026-11-29T16:10:25",
    "canal_id": "1487206325602484295",
    "guild_id": "1468472442925092958",
-   "organizador": "",
+   "organizador": "@Colesito",
    "orgs": [
     {
-     "n": "xxxxxx.ax",
-     "id": "1397110475594010700"
-    },
-    {
-     "n": "Revo sanity",
-     "id": "1528203989152174110"
-    },
-    {
-     "n": "q",
-     "id": "1557215371050876960"
-    },
-    {
-     "n": "mussito",
-     "id": "1001769091851370597"
+     "n": "Colesito",
+     "id": "790016013680771102"
     }
    ],
-   "autor_h": "c44a52a56521ed66",
-   "cupos_texto": "",
+   "autor_h": "fa8f09cab11e2bb2",
+   "cupos_texto": "16/12/8",
    "inscriptos": null,
    "cupo_total": null,
-   "rango": "PLATA",
+   "rango": "D",
    "modalidad": "NORMAL",
    "horario": "AL MOMENTO QUÉ HAYA INSCRIPCIONES COMPLETAS",
    "fecha": "",
    "premios": "PUNTOS DE RANKING",
    "staff": {},
-   "autor": "xxxxxx.ax",
+   "autor": "Colesito",
    "staff_cuentas": {},
    "categoria_id": "1468478330826260500"
   },
@@ -1046,31 +1034,6 @@
    "autor": "Nc",
    "staff_cuentas": {},
    "categoria_id": "1468478330826260500"
-  },
-  {
-   "nombre": "underlegendsoficial",
-   "servidor": "FFA",
-   "canal": "✦⚡—novedades",
-   "msg_id": "1575473099032371260",
-   "cuando": "2026-11-26T11:27:37",
-   "canal_id": "1575472914764140554",
-   "guild_id": "1468472442925092958",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "797ecd0ceee716c6",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "B TC UNDERGROUND",
-   "modalidad": "",
-   "horario": "SÁB. 26 ABR | 18:00 HS",
-   "fecha": "",
-   "premios": "3 V.L.P",
-   "staff": {},
-   "autor": "Dlxmouche",
-   "staff_cuentas": {},
-   "de_imagen": true,
-   "categoria_id": "1468472443843776657"
   },
   {
    "nombre": "FLEIVA FREE",
@@ -8782,6 +8745,78 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Respetadorde mujeres 🇨🇽",
+   "quien": "juldaaaa",
+   "discord_id": "1194813613786026136",
+   "msg_id": "1576632613270069400",
+   "cuando": "2026-11-29T16:15:07"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Nexus🇨🇴",
+   "quien": "neczo234_46639",
+   "discord_id": "1517018194408243372",
+   "msg_id": "1576632500581699596",
+   "cuando": "2026-11-29T16:14:40"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "pROSU",
+   "quien": "prosufk",
+   "discord_id": "1177668622227886112",
+   "msg_id": "1576632393543065814",
+   "cuando": "2026-11-29T16:14:15"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "0223 🇧🇧",
+   "quien": "goksito_8",
+   "discord_id": "1325042155819106324",
+   "msg_id": "1576632225208991947",
+   "cuando": "2026-11-29T16:13:34"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "HatshepsuT 🇦🇷",
+   "quien": "hatshepsut_neo",
+   "discord_id": "1562255292358725828",
+   "msg_id": "1576632153993912351",
+   "cuando": "2026-11-29T16:13:17"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Majiztral 🇨🇴",
+   "quien": "majiztral",
+   "discord_id": "1492228152691396720",
+   "msg_id": "1576632132028203131",
+   "cuando": "2026-11-29T16:13:12"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Nickinicolebana 🇦🇷",
+   "quien": "sinergiabreak",
+   "discord_id": "1515482513106272366",
+   "msg_id": "1576632069826551849",
+   "cuando": "2026-11-29T16:12:57"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "erian",
+   "quien": "deslanofthemind",
+   "discord_id": "1055474244089286706",
+   "msg_id": "1576631997629997057",
+   "cuando": "2026-11-29T16:12:40"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -44709,78 +44744,6 @@
    "discord_id": "1357796427191029932",
    "msg_id": "1564035961665491091",
    "cuando": "2026-10-25T22:00:31"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Bna🇦🇷",
-   "quien": "benjaclink31",
-   "discord_id": "849765868819972166",
-   "msg_id": "1564035959849226281",
-   "cuando": "2026-10-25T22:00:31"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "MCO 🇦🇷",
-   "quien": "mcorap",
-   "discord_id": "1048744067313451050",
-   "msg_id": "1564035953025228931",
-   "cuando": "2026-10-25T22:00:29"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Guess 🇦🇷 + Saiko 🇨🇱",
-   "quien": "sinergiabreak",
-   "discord_id": "1515482513106272366",
-   "msg_id": "1564035923434283219",
-   "cuando": "2026-10-25T22:00:22"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Calíz 🇲🇽",
-   "quien": "caliz123_",
-   "discord_id": "1546111597343146044",
-   "msg_id": "1564003316839616684",
-   "cuando": "2026-10-25T19:50:48"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "KEIDER",
-   "quien": "mc.luisito",
-   "discord_id": "1437913232407920770",
-   "msg_id": "1564000376624119869",
-   "cuando": "2026-10-25T19:39:07"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Makmah 🇻🇪",
-   "quien": "makmah_g",
-   "discord_id": "897942226955563068",
-   "msg_id": "1563998481318809781",
-   "cuando": "2026-10-25T19:31:35"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Inko 🇨🇴",
-   "quien": "inkbluegout",
-   "discord_id": "1032753509776490566",
-   "msg_id": "1563996855946182818",
-   "cuando": "2026-10-25T19:25:08"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Walker🇨🇴",
-   "quien": "walker2706",
-   "discord_id": "1247306019839938754",
-   "msg_id": "1563996581269741629",
-   "cuando": "2026-10-25T19:24:02"
   }
  ]
 }

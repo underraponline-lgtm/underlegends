@@ -1,4 +1,24 @@
 {
+ "acceso_visto": [
+  "ACAD",
+  "CEU",
+  "CH",
+  "CHZ",
+  "DDF",
+  "DDS",
+  "DRA",
+  "DW",
+  "FDS",
+  "FFA",
+  "FFS",
+  "FRZ",
+  "LKR",
+  "SGR",
+  "SR",
+  "UFLUC",
+  "URBF",
+  "WOF"
+ ],
  "batallas_avisadas": [
   "(sin titulo) · LKR · 22/11 · octavos · Dominick 🇵🇪 🆚 Miniboy🇨🇱",
   "(sin titulo) · LKR · 22/11 · octavos · ISMEL 🇻🇪 🆚 Calíz 🇲🇽",
@@ -60,8 +80,15 @@
   "DEBUT · WOF · 19/11 · cuartos · K-OZ🇨🇱 🆚 player🇻🇪": "2026-11-27T21:35:23.238380+00:00",
   "DEBUT · WOF · 19/11 · cuartos · SHADOW 🇨🇴 🆚 MATITO": "2026-11-27T03:55:38.588714+00:00",
   "ELITE FESTIVAL VOL. 1 · ACAD · 13/11 · octavos · Calíz 🇲🇽 🆚 erian 🆚 KRAVITZ 🇦🇷": "2026-11-21T20:32:45.315446+00:00",
+  "ESPECIAL HALLOWEEN · WOF · 01/11 · cuartos · TMAX 🇪🇸 🆚 afinn": "2026-11-29T16:29:37.134160+00:00",
+  "ESPECIAL HALLOWEEN · WOF · 01/11 · cuartos · marcos 🆚 gus 🇺🇾": "2026-11-29T16:29:37.134160+00:00",
+  "ESPECIAL HALLOWEEN · WOF · 01/11 · semifinales · TROT 🆚 Taurus": "2026-11-29T16:29:37.134160+00:00",
+  "ESPECIAL HALLOWEEN · WOF · 07/11 · cuartos · Afinn 🆚 MaYeuTick": "2026-11-29T16:29:37.134160+00:00",
+  "ESPECIAL HALLOWEEN · WOF · 07/11 · cuartos · Last🇺🇾 🆚 Cacha": "2026-11-29T16:29:37.134160+00:00",
+  "ESPECIAL HALLOWEEN · WOF · 07/11 · semifinales · Scot 🇦🇷 🆚 TAURUS": "2026-11-29T16:29:37.134160+00:00",
   "FREESTYLE ESTELAR · CH · 28/11 · cuartos · jazi 🆚 Lobatn 🇦🇷": "2026-11-28T06:33:01.229549+00:00",
   "MINUTOS A SANGRE - D3ATHROW EN VIVO VOL 3 · CH · 26/10 · octavos · yo mc 🇨🇱 🆚 Pollo Sport 🇦🇷 🆚 Yio🇲🇽": "2026-11-26T21:34:51.294619+00:00",
+  "MMLO TRECEMILVECES · FFA · 29/11 · octavos · Garesentimental 🇩🇴 🆚 Drakm 🇭🇳 🆚 lord viruzz": "2026-11-29T16:29:37.134160+00:00",
   "NOCTURNA STYLE · DDS · 25/11 · semifinales · Dios 🇲🇽 🆚 MARTINEZ": "2026-11-26T05:29:00.091395+00:00",
   "OLIMTRICA · WOF · 12/11 · octavos · Homes 🆚 Teo": "2026-11-27T03:45:26.341711+00:00",
   "OLIMTRICA · WOF · 14/11 · cuartos · Dyzz🇨🇱 🆚 LSD": "2026-11-27T03:45:26.341711+00:00",
@@ -82,11 +109,16 @@
   "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 · WOF · 28/11 · cuartos · Krish 🇪🇸 🆚 Last🇺🇾 🆚 DarkoMC🇲🇽": "2026-11-28T22:19:10.809709+00:00",
   "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 · WOF · 28/11 · cuartos · Panchock🇨🇱 🆚 bloody 🆚 Chop🇭🇳": "2026-11-28T22:19:10.809709+00:00",
   "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 · WOF · 28/11 · cuartos · Vice 🇨🇷 🆚 Marcosq14 🆚 Monet 🇨🇳": "2026-11-28T22:19:10.809709+00:00",
-  "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 · WOF · 28/11 · semifinales · fabris-Rflow 🆚 Vice-Marcos": "2026-11-28T22:19:10.809709+00:00"
+  "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 · WOF · 28/11 · semifinales · fabris-Rflow 🆚 Vice-Marcos": "2026-11-28T22:19:10.809709+00:00",
+  "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · octavos · Panchok 🇨🇱 🆚 KIXXZ": "2026-11-29T16:29:37.134160+00:00"
  },
  "ciclo:cola": {
   "t": "2026-11-29T07:04:19.897748+00:00",
   "texto": "3 corridas del ciclo se cancelaron esperando su turno de dibujar (29/11 2:04 AM ET): la anterior tardó de más. Lo que no dibujaron lo dibuja la próxima.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/46226669779"
+ },
+ "ciclo:escuchar": {
+  "t": "2026-11-29T16:29:36.516425+00:00",
+  "texto": "El ciclo, en «escuchar», se cortó antes de terminar (29/11 11:29 AM ET): llegó a su tiempo máximo o alguien la canceló. Lo que alcanzó a sellar queda; el resto sigue en la próxima corrida.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/46282366877"
  },
  "grabaciones:FRZ": {
   "t": "2026-11-26T17:28:05.519425+00:00",

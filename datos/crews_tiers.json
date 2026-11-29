@@ -2,6 +2,15 @@
  "_leeme": "Los tiers de las crews: el de cada una, la semana en curso (la última foto de los puntos de cada persona) y los últimos cambios. Lo escribe bot/crews_tiers.py en el paso 1c; las reglas viven en ese archivo.",
  "avisado": "2026-11-16",
  "dia": {
+  "0223": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   3750,
+   0
+  ],
   "abrahamh": [
    0,
    0,
@@ -155,6 +164,15 @@
    0,
    0
   ],
+  "caliz": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   3750,
+   0
+  ],
   "chop": [
    0,
    2500,
@@ -227,6 +245,15 @@
    0,
    0
   ],
+  "crk": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   3750,
+   0
+  ],
   "cronox": [
    15750,
    0,
@@ -243,6 +270,15 @@
    0,
    0,
    0,
+   0
+  ],
+  "darnbless": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   3750,
    0
   ],
   "daulinov": [
@@ -296,7 +332,7 @@
    0,
    0,
    0,
-   2000,
+   17750,
    0
   ],
   "dios": [
@@ -395,7 +431,7 @@
    5775,
    0,
    0,
-   0,
+   3750,
    0
   ],
   "erian": [
@@ -468,6 +504,15 @@
    0,
    0,
    0,
+   0
+  ],
+  "guess": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   7500,
    0
   ],
   "gus": [
@@ -548,7 +593,7 @@
    0,
    7875,
    10500,
-   0,
+   3750,
    0
   ],
   "julix": [
@@ -710,7 +755,7 @@
    0,
    0,
    0,
-   0,
+   7500,
    0
   ],
   "majiztral": [
@@ -809,7 +854,7 @@
    0,
    9075,
    0,
-   0,
+   3750,
    0
   ],
   "metro": [
@@ -837,6 +882,15 @@
    5775,
    0,
    938,
+   0
+  ],
+  "mitodelcoito": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   22500,
    0
   ],
   "molt": [
@@ -908,7 +962,7 @@
    6000,
    13875,
    0,
-   0,
+   3750,
    0
   ],
   "oasis": [
@@ -926,7 +980,7 @@
    0,
    0,
    0,
-   0,
+   30000,
    0
   ],
   "okam": [
@@ -971,7 +1025,16 @@
    0,
    0,
    0,
+   3750,
+   0
+  ],
+  "pichulamc": [
    0,
+   0,
+   0,
+   0,
+   0,
+   7500,
    0
   ],
   "player": [
@@ -1190,6 +1253,15 @@
    0,
    0
   ],
+  "southsideflava": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   15750,
+   0
+  ],
   "sultan": [
    0,
    7500,
@@ -1389,7 +1461,142 @@
    0
   ]
  },
+ "duos": {
+  "Desierto de Atacama": [
+   [
+    "abyssus",
+    "yinn"
+   ]
+  ],
+  "Follombia": [
+   [
+    "nfk",
+    "vlade"
+   ],
+   [
+    "jd",
+    "partim"
+   ],
+   [
+    "sami",
+    "juasmio"
+   ],
+   [
+    "prosu",
+    "bloody"
+   ],
+   [
+    "colesito",
+    "vandu"
+   ]
+  ],
+  "KS": [
+   [
+    "sombra",
+    "zignos"
+   ]
+  ],
+  "METRICOS": [
+   [
+    "luck",
+    "sonicdoradito"
+   ],
+   [
+    "dlx",
+    "tmaxturbopn"
+   ]
+  ],
+  "Rap tico": [
+   [
+    "lalox",
+    "kravitz"
+   ]
+  ],
+  "VENECOMAFIA": [
+   [
+    "mcarepa",
+    "og"
+   ]
+  ],
+  "YOUNG PROSPECTS": [
+   [
+    "saiko",
+    "xervoe"
+   ]
+  ]
+ },
  "elo_corregido": "2026-11-17",
+ "ev": {
+  "bloody": [
+   693,
+   722
+  ],
+  "colesito": [
+   722
+  ],
+  "erian": [
+   681,
+   690
+  ],
+  "lalox": [
+   697,
+   714
+  ],
+  "makmah": [
+   681,
+   690,
+   691,
+   698,
+   700
+  ],
+  "mathhias": [
+   687,
+   694,
+   712
+  ],
+  "oasis": [
+   681,
+   690,
+   715
+  ],
+  "og": [
+   693,
+   698,
+   726
+  ],
+  "okam": [
+   688,
+   690,
+   692,
+   693
+  ],
+  "prosu": [
+   693,
+   722
+  ],
+  "saiko": [
+   723
+  ],
+  "tmaxturbopn": [
+   712
+  ],
+  "vandu": [
+   690,
+   698
+  ],
+  "xervoe": [
+   687,
+   690,
+   723
+  ],
+  "yinn": [
+   681,
+   690
+  ],
+  "zignos": [
+   690
+  ]
+ },
  "hist": [
   [
    "2026-11-16",
@@ -1547,6 +1754,7 @@
   ]
  ],
  "pts": {
+  "0223": 3750,
   "abrahamh": 9000,
   "abrahamsrrl": 3750,
   "adriagner": 3750,
@@ -1564,6 +1772,7 @@
   "blitz": 7500,
   "bloody": 8625,
   "cajita": 2200,
+  "caliz": 3750,
   "chop": 8500,
   "cj": 3333,
   "cnc": 6000,
@@ -1572,14 +1781,16 @@
   "compare": 6000,
   "crakero": 7500,
   "criszj": 17295,
+  "crk": 3750,
   "cronox": 15750,
   "dantemx": 3300,
+  "darnbless": 3750,
   "daulinov": 3300,
   "deathrow": 22500,
   "deko": 7500,
   "delirante": 3750,
   "denik": 2625,
-  "deuxs": 11000,
+  "deuxs": 27750,
   "dios": 79025,
   "dominick": 6500,
   "drakm": 1875,
@@ -1590,7 +1801,7 @@
   "eber": 11250,
   "eclipsito": 938,
   "eidp": 30250,
-  "emizor": 11550,
+  "emizor": 16300,
   "erian": 6249,
   "evangeline": 3750,
   "funk": 15000,
@@ -1599,6 +1810,7 @@
   "geremy": 3750,
   "gian": 2499,
   "gocho": 22500,
+  "guess": 7500,
   "gus": 9700,
   "hades": 688,
   "hjt": 3750,
@@ -1607,7 +1819,7 @@
   "itohimo": 12375,
   "joshu": 22500,
   "juanpa": 2500,
-  "julda": 60125,
+  "julda": 63875,
   "julix": 6000,
   "kaizz": 7500,
   "keider": 3750,
@@ -1625,7 +1837,7 @@
   "liberia": 7500,
   "lilnano": 34000,
   "lmg": 3300,
-  "lrs": 27000,
+  "lrs": 35500,
   "majiztral": 9000,
   "makmah": 19500,
   "martoar": 11250,
@@ -1636,10 +1848,11 @@
   "mato": 6000,
   "mats": 23250,
   "mayeutyk": 48675,
-  "mco": 12825,
+  "mco": 17575,
   "metro": 3750,
   "miniboy": 17625,
   "mito": 34262,
+  "mitodelcoito": 22500,
   "molt": 3300,
   "molusco": 5775,
   "monet": 30750,
@@ -1647,14 +1860,15 @@
   "mtz": 8250,
   "nc": 11625,
   "noone": 6000,
-  "nxuz": 40875,
+  "nxuz": 44625,
   "oasis": 34750,
-  "og": 10000,
+  "og": 41500,
   "okam": 18550,
   "over": 58500,
   "panchok": 11250,
   "panchokbloodylisenin": 11000,
-  "paria": 3750,
+  "paria": 7500,
+  "pichulamc": 7500,
   "player": 3750,
   "praiseriza": 15750,
   "prosu": 6062,
@@ -1679,6 +1893,7 @@
   "snow": 33750,
   "sosa": 11250,
   "soulb": 32725,
+  "southsideflava": 15750,
   "sultan": 7500,
   "tam": 3750,
   "tato": 5625,

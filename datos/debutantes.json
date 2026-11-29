@@ -36,17 +36,6 @@
    "vence": "2026-11-04T19:26:17+00:00",
    "vencido": true
   },
-  "01\\. 🎤 panchok": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-28T19:26:17+00:00",
-   "did": "",
-   "evento": "𓆩 𓆪 WORLD OF FREE",
-   "n": 720,
-   "sv": "WOF",
-   "vence": "2026-11-04T19:26:17+00:00",
-   "vencido": true
-  },
   "0223": {
    "avisado": "2026-11-04",
    "avisado_cumplido": "2026-11-06",
@@ -73,17 +62,6 @@
    "vencido": true
   },
   "02\\. 🎤 Izaya": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-28T19:26:17+00:00",
-   "did": "",
-   "evento": "𓆩 𓆪 WORLD OF FREE",
-   "n": 720,
-   "sv": "WOF",
-   "vence": "2026-11-04T19:26:17+00:00",
-   "vencido": true
-  },
-  "02\\. 🎤 PANCHOK": {
    "con": null,
    "cumplido": "",
    "debut": "2026-10-28T19:26:17+00:00",
@@ -3609,6 +3587,17 @@
    "vence": "2026-12-04T01:26:36+00:00",
    "vencido": false
   },
+  "SOUTHSIDEFLAVA": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T12:44:16+00:00",
+   "did": "",
+   "evento": "MMLO TRECEMILVECES",
+   "n": 726,
+   "sv": "FFA",
+   "vence": "2026-12-06T12:44:16+00:00",
+   "vencido": false
+  },
   "SULTAN": {
    "avisado": "2026-10-20",
    "avisado_cumplido": "2026-10-21",
@@ -4789,6 +4778,17 @@
    "sv": "WOF",
    "vence": "2026-11-18T16:38:17+00:00",
    "vencido": true
+  },
+  "mito del coito": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T12:44:16+00:00",
+   "did": "",
+   "evento": "MMLO TRECEMILVECES",
+   "n": 726,
+   "sv": "FFA",
+   "vence": "2026-12-06T12:44:16+00:00",
+   "vencido": false
   },
   "mityar": {
    "avisado": "2026-11-23",

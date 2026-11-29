@@ -56616,7 +56616,7 @@
    "Xubaru": 14
   },
   "fecha": "22/11",
-  "firma": "cd93b277d34e2fdb",
+  "firma": "64c2cb2d34bcfd96",
   "msg": "1574226556270936128",
   "nombre": "INICIO DEL FIN VOL.1",
   "num": 677,
@@ -64881,6 +64881,261 @@
     "Dominick",
     "Cuartos",
     2000
+   ]
+  ],
+  "v": 2
+ },
+ "726": {
+  "antes": {
+   "Calíz": [
+    43,
+    49,
+    false
+   ],
+   "Crk": [
+    82,
+    102,
+    false
+   ],
+   "DarnBless": [
+    86,
+    108,
+    false
+   ],
+   "Deuxs": [
+    293,
+    109,
+    true
+   ],
+   "EmiZor": [
+    290,
+    101,
+    true
+   ],
+   "Guess": [
+    39,
+    43,
+    false
+   ],
+   "Julda": [
+    72,
+    86,
+    false
+   ],
+   "LRS": [
+    41,
+    47,
+    false
+   ],
+   "MCO": [
+    9,
+    9,
+    false
+   ],
+   "NXUZ": [
+    20,
+    20,
+    false
+   ],
+   "OG": [
+    22,
+    22,
+    false
+   ],
+   "Paria": [
+    283,
+    73,
+    true
+   ],
+   "PichulaMc": [
+    4,
+    4,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "mito del coito 🇵🇦",
+    "NXUZ",
+    "mito del coito 🇵🇦"
+   ],
+   [
+    "LRS",
+    "Crk",
+    "LRS"
+   ],
+   [
+    "Deuxs",
+    "0223 🇧🇧",
+    "Deuxs"
+   ],
+   [
+    "PichulaMc",
+    "Julda",
+    "PichulaMc"
+   ],
+   [
+    "SOUTHSIDEFLAVA🇦🇪",
+    "Paria",
+    "SOUTHSIDEFLAVA🇦🇪"
+   ],
+   [
+    "Guess",
+    "DarnBless",
+    "Guess"
+   ],
+   [
+    "OG",
+    "EmiZor",
+    "OG"
+   ],
+   [
+    "OG",
+    "Calíz",
+    "OG"
+   ],
+   [
+    "mito del coito 🇵🇦",
+    "LRS",
+    "mito del coito 🇵🇦"
+   ],
+   [
+    "Deuxs",
+    "PichulaMc",
+    "Deuxs"
+   ],
+   [
+    "SOUTHSIDEFLAVA🇦🇪",
+    "Guess",
+    "SOUTHSIDEFLAVA🇦🇪"
+   ],
+   [
+    "OG",
+    "MCO",
+    "OG"
+   ],
+   [
+    "mito del coito 🇵🇦",
+    "SOUTHSIDEFLAVA🇦🇪",
+    "mito del coito 🇵🇦"
+   ],
+   [
+    "OG",
+    "Deuxs",
+    "OG"
+   ],
+   [
+    "OG",
+    "mito del coito 🇵🇦",
+    "OG"
+   ]
+  ],
+  "ev_antes": {
+   "Calíz": 40,
+   "Crk": 21,
+   "DarnBless": 23,
+   "Deuxs": 15,
+   "EmiZor": 18,
+   "Guess": 25,
+   "Julda": 12,
+   "LRS": 47,
+   "MCO": 56,
+   "NXUZ": 61,
+   "OG": 26,
+   "Paria": 24,
+   "PichulaMc": 63
+  },
+  "fecha": "29/11",
+  "noche": true,
+  "nombre": "MMLO TRECEMILVECES",
+  "num": 726,
+  "participantes": 19,
+  "sello": {
+   "OG": "4ac1fe04940c:fb276eae11d6"
+  },
+  "sv": "FFA",
+  "t": "2026-11-29T16:15:18Z",
+  "tabla": [
+   [
+    "OG",
+    "Campeón",
+    10000
+   ],
+   [
+    "mito del coito 🇵🇦",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "SOUTHSIDEFLAVA🇦🇪",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Deuxs",
+    "Semifinal",
+    5250
+   ],
+   [
+    "LRS",
+    "Cuartos",
+    2500
+   ],
+   [
+    "PichulaMc",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Guess",
+    "Cuartos",
+    2500
+   ],
+   [
+    "MCO",
+    "Cuartos",
+    1250
+   ],
+   [
+    "NXUZ",
+    "Octavos",
+    1250
+   ],
+   [
+    "Crk",
+    "Octavos",
+    1250
+   ],
+   [
+    "0223 🇧🇧",
+    "Octavos",
+    1250
+   ],
+   [
+    "Julda",
+    "Octavos",
+    1250
+   ],
+   [
+    "Paria",
+    "Octavos",
+    1250
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1250
+   ],
+   [
+    "EmiZor",
+    "Octavos",
+    1250
+   ],
+   [
+    "Calíz",
+    "Octavos",
+    1250
    ]
   ],
   "v": 2

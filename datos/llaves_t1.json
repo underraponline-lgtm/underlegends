@@ -69468,7 +69468,7 @@
        "Marto AR"
       ],
       "DarnBless, Panchok",
-      "triple (3 bandas, pasan 2); también pasa: Panchok"
+      "triple (3 bandas, pasan 2); también pasa: Panchok 🇨🇱"
      ]
     ],
     "r": "Cuartos"
@@ -69556,10 +69556,10 @@
     "b": [
      [
       [
-       "Panchock",
+       "Panchok",
        "desaparecido"
       ],
-      "Panchock",
+      "Panchok",
       ""
      ],
      [
@@ -69816,10 +69816,10 @@
      [
       [
        "Marcos",
-       "01\\. 🎤 panchok"
+       "Panchok"
       ],
       "Marcos",
-      ""
+      "Revivido: Panchok 🇨🇱"
      ],
      [
       [
@@ -69844,14 +69844,6 @@
       ],
       "1200",
       ""
-     ],
-     [
-      [
-       "02\\. 🎤 PANCHOK",
-       "KIXXZ"
-      ],
-      "",
-      "cobra: 02\\. 🎤 PANCHOK; cobra: KIXXZ; nadie siguió: ✅ Decidir"
      ],
      [
       [
@@ -69899,7 +69891,7 @@
        "Panchok"
       ],
       "",
-      "cobra: 01\\. 🎤 1200; cobra: Panchok; nadie siguió: ✅ Decidir"
+      "cobra: 01\\. 🎤 1200; cobra: Panchok 🇨🇱; nadie siguió: ✅ Decidir"
      ],
      [
       [
@@ -69916,6 +69908,14 @@
       ],
       "",
       "cobra: 04\\. 🎤 Emi; cobra: Izaya; nadie siguió: ✅ Decidir"
+     ],
+     [
+      [
+       "Panchok 🇨🇱",
+       "KIXXZ"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -70039,6 +70039,11 @@
     2500
    ],
    [
+    "Panchok",
+    "Octavos",
+    1875
+   ],
+   [
     "01\\. 🎤",
     "Octavos",
     1250
@@ -70049,22 +70054,12 @@
     1250
    ],
    [
-    "01\\. 🎤 panchok",
-    "Octavos",
-    1250
-   ],
-   [
     "02\\. 🎤 Asuka",
     "Octavos",
     1250
    ],
    [
     "02\\. 🎤 Izaya",
-    "Octavos",
-    1250
-   ],
-   [
-    "02\\. 🎤 PANCHOK",
     "Octavos",
     1250
    ],
@@ -70140,11 +70135,6 @@
    ],
    [
     "ONZASS",
-    "Octavos",
-    1250
-   ],
-   [
-    "Panchok",
     "Octavos",
     1250
    ],
@@ -70886,6 +70876,247 @@
   ],
   "ver": {
    "min": 88,
+   "v": 1
+  }
+ },
+ "726": {
+  "dia": "2026-11-29",
+  "escala": "16+",
+  "fecha": "29/11",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1576579550794481857"
+  ],
+  "n": 726,
+  "nombre": "MMLO TRECEMILVECES",
+  "participantes": 19,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "mito del coito 🇵🇦",
+       "NXUZ"
+      ],
+      "mito del coito 🇵🇦",
+      ""
+     ],
+     [
+      [
+       "LRS",
+       "Crk"
+      ],
+      "LRS",
+      ""
+     ],
+     [
+      [
+       "Deuxs",
+       "0223 🇧🇧"
+      ],
+      "Deuxs",
+      ""
+     ],
+     [
+      [
+       "PichulaMc",
+       "Julda"
+      ],
+      "PichulaMc",
+      ""
+     ],
+     [
+      [
+       "SOUTHSIDEFLAVA🇦🇪",
+       "Paria"
+      ],
+      "SOUTHSIDEFLAVA🇦🇪",
+      ""
+     ],
+     [
+      [
+       "Guess",
+       "DarnBless"
+      ],
+      "Guess",
+      ""
+     ],
+     [
+      [
+       "OG",
+       "EmiZor",
+       "Calíz"
+      ],
+      "OG",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Garesentimental 🇩🇴",
+       "Drakm 🇭🇳",
+       "lord viruzz"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "mito del coito 🇵🇦",
+       "LRS"
+      ],
+      "mito del coito 🇵🇦",
+      ""
+     ],
+     [
+      [
+       "Deuxs",
+       "PichulaMc"
+      ],
+      "Deuxs",
+      ""
+     ],
+     [
+      [
+       "SOUTHSIDEFLAVA🇦🇪",
+       "Guess"
+      ],
+      "SOUTHSIDEFLAVA🇦🇪",
+      ""
+     ],
+     [
+      [
+       "OG",
+       "MCO"
+      ],
+      "OG",
+      "Walk-in 1: MCO 🇦🇷"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "mito del coito 🇵🇦",
+       "SOUTHSIDEFLAVA🇦🇪"
+      ],
+      "mito del coito 🇵🇦",
+      ""
+     ],
+     [
+      [
+       "OG",
+       "Deuxs"
+      ],
+      "OG",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "OG",
+       "mito del coito 🇵🇦"
+      ],
+      "OG",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "OG",
+    "Campeón",
+    10000
+   ],
+   [
+    "mito del coito 🇵🇦",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Deuxs",
+    "Semifinal",
+    5250
+   ],
+   [
+    "SOUTHSIDEFLAVA🇦🇪",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Guess",
+    "Cuartos",
+    2500
+   ],
+   [
+    "LRS",
+    "Cuartos",
+    2500
+   ],
+   [
+    "PichulaMc",
+    "Cuartos",
+    2500
+   ],
+   [
+    "0223 🇧🇧",
+    "Octavos",
+    1250
+   ],
+   [
+    "Calíz",
+    "Octavos",
+    1250
+   ],
+   [
+    "Crk",
+    "Octavos",
+    1250
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1250
+   ],
+   [
+    "EmiZor",
+    "Octavos",
+    1250
+   ],
+   [
+    "Julda",
+    "Octavos",
+    1250
+   ],
+   [
+    "MCO",
+    "Cuartos",
+    1250
+   ],
+   [
+    "NXUZ",
+    "Octavos",
+    1250
+   ],
+   [
+    "Paria",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
    "v": 1
   }
  }
