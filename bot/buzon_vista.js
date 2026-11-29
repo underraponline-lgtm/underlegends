@@ -264,6 +264,8 @@ export function accionDe(it) {
     const pid = (k.match(/^pos:(\d{1,12})$/) || [])[1];
     return pid && /aceptaron/i.test(String(it.titulo || '')) ? V.boton('Elegir dónde tomo el rol', 'pos:e:' + pid, 3, { emoji: { name: '🙋' } }) : null;
   }
+  // ✍️ alguien busca una impoescrita (bot/escritas.js): entrar a la cola desde el buzón, el mismo botón de la tabla
+  if (tipo === 'escrita') return V.boton('Busco escrita', 'ecr:busco', 3, { emoji: { name: '✍️' } });
   if (tipo === 'pase') return V.boton('Mi Pase', 'pse:pase', 2, { emoji: { name: '🎫' } });
   if (tipo === 'calificar') { const ev = eventoDe(it); return ev ? menuNota(ev) : null; }
   // 📼 «¿Te acuerdas?» (bot/regreso.py): «Ver la batalla» y, según quién la recibe (la clave `nos:<id>:<i|a|ar>`), «Anotarme»

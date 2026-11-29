@@ -102,6 +102,8 @@ export const TIPOS = {
   nuevofb: ['Tu evento', '🐣'],
   // 🌐 una pregunta de ULAYA al Staff de la página (bot/staff_web.js): los dos nombres y «No sé»
   staffweb: ['La llave', '🐉'],
+  // ✍️ alguien busca una impoescrita y tú escribes seguido (bot/escritas.js `vuelta()`): «Busco escrita»
+  escrita: ['Busco escrita', '✍️'],
 };
 export const HUB = 'https://underlegends.pages.dev';
 export const URL_EVENTOS = HUB + '/freestyle-rap/eventos';
@@ -471,6 +473,7 @@ export const SIMULACION = [
   // 💼 te aceptaron en un servidor al que te postulaste (bot/postulaciones.js `avisoDe()`): «Elegir dónde tomo el rol»
   ['nuevo-fb:512', 'nuevofb', '🐣 ¿Cómo te fue en tu primer evento?', 'Cuéntanos con un toque: nos ayuda a que el próximo sea mejor.', '/freestyle-rap/llave/512'],
   ['swp:1', 'staffweb', '🐉 ULAYA te pregunta algo', 'Oye, ¿me ayudas? No me acuerdo: ¿quién ganó **Nube** vs **Zurdo** en COPA (#512)?', ''],
+  ['ecr-busca:1', 'escrita', '✍️ Alguien busca una impoescrita', 'Nube quiere batirse escribiendo. Toca «Busco escrita» y el bot los junta.', ''],
   ['pos:1', 'postula', '✅ Te aceptaron como Jurado', 'En DRA y FFA. Elige dónde tomas el rol.', ''],
   ['nos:demo:ar', 'nostalgia', '📼 ¿Te acuerdas? Tu batalla en la Liga de freestyle', '30 de septiembre de 2023. Tu rival hace 50 días que no juega: ¿le pides la revancha?', 'https://www.youtube.com/watch?v=nhGPppbr1Eg'],
 ];

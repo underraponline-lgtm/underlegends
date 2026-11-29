@@ -21,6 +21,8 @@ import * as V from './vista.js';
 import * as BV from './buzon_vista.js';
 import * as IMG from './buzon_img.js';
 import * as D from './deco.js';
+// ✍️ la tabla de la pluma (29/11/2026): la dinámica suma puntos de la temporada (bot/escritas.js)
+import * as ESC from './escritas.js';
 
 //: 🎯˚┊dinamicas-y-retos de DRA (el que era contenido-rap)
 export const CANAL = '1366968782416904202';
@@ -144,7 +146,8 @@ export function resultadoMsg(x, podio, hilo = '') {
   return V.mensaje({ color: V.COLOR.amar, sinVincular: true, arriba: ['<@' + g.autor + '> 🏆 ganaste la dinámica del día'],
     menciones: { parse: [], users: [g.autor] },
     dentro: [V.T('### 🏆 ' + x.emoji + ' ' + x.t + ' · ganó <@' + g.autor + '>\n' + lineas.join('\n')
-      + '\n🐉 Se lleva un ' + D.fuerte('Dragón Drop') + ': ya está en su Inventario.')],
+      + '\n🐉 Se lleva un ' + D.fuerte('Dragón Drop') + ': ya está en su Inventario.'
+      + '\n✍️ Tabla de la pluma: 🥇 +5 · 🥈 +3 · 🥉 +2, y +1 a cada uno que participó.')],
     filas: SNOW.test(String(hilo || '')) ? [[V.enlace('Ver las rimas', 'https://discord.com/channels/' + GUILD + '/' + hilo, '🔥')]] : [] });
 }
 /**
@@ -213,6 +216,8 @@ async function cerrar(o, st, ahora) {
     podio = contar(ms, votos);
   }
   const g = podio[0];
+  // ✍️ los puntos de la tabla de la pluma: 🥇 5 · 🥈 3 · 🥉 2 y 1 por participar, y la tabla al día
+  try { ESC.sumar(o, ESC.puntosDinamica(podio), ahora); await ESC.editarTabla(o); } catch (e) { /* el resto igual */ }
   let pago = '';
   if (g && g.n > 0) {
     try { o.dropDar(g.autor, 'dinamica:' + a.dia, 0, ahora); pago = 'drop'; } catch (e) { pago = 'fallo'; }

@@ -74,6 +74,8 @@ MODULOS = ('worker.js', 'avisos.js', 'llave_vivo.js', 'antiraid.js', 'crews.js',
            'tickets.js',
            # 🌐 `staff_web.js` desde el 29/11/2026 (el Staff de la página: acciones, pruebas de ULAYA y Premium): avisos.js y worker.js
            'staff_web.js',
+           # ✍️ `escritas.js` desde el 29/11/2026 (la tabla de la pluma y las impoescritas): avisos.js, dinamicas.js y worker.js
+           'escritas.js',
            # 🎫 `pase_dc.js` desde el 28/11/2026 (los botones del cartel de #pase-rapero): worker.js lo importa
            'pase_dc.js', 'foros.js',
            # 🎀 `deco.js` desde el 28/11/2026 (la decoración de DRA): la importan buzon_vista.js, recibidor.js, nuevos.js y pase_dc.js

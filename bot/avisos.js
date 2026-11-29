@@ -63,6 +63,8 @@ import * as POS from './postulaciones.js';
 import * as TK from './tickets.js';
 // 🌐 el Staff de la página: lo que hace, las pruebas de ULAYA y el Premium mientras esté activo (29/11/2026). bot/staff_web.js
 import * as SW from './staff_web.js';
+// ✍️ la tabla de la pluma y las impoescritas (29/11/2026). bot/escritas.js
+import * as ESC from './escritas.js';
 // 📬 el buzón en hilos privados de DRA (28/11/2026): lee la bandeja de la campana. Ver bot/buzon.js
 import * as BZ from './buzon.js';
 import * as AH from './ahora.js';
@@ -9397,6 +9399,8 @@ export async function vigilar(env, servidores, dueno, dormido) {
     dormido || new Date().getUTCMinutes() % 5 !== 2 ? null : pedir('/dinamica-dc-vuelta', {}),
     // 🎮 y los juegos de ULAYA, cada minuto (apagados, leen una fila y se van). Ver bot/juegos_ulaya.js
     dormido ? null : pedir('/juegos-vuelta', {}),
+    // ✍️ las impoescritas: armar con la cola, los turnos vencidos y las votaciones que cierran (apagadas, no hacen nada)
+    dormido ? null : pedir('/escrita-vuelta', {}),
   ]);
 }
 
@@ -10187,6 +10191,8 @@ export class Avisos {
       TK.tablas(this.sql);
       // 🌐 EL STAFF DE LA PÁGINA (29/11/2026): sus acciones, las pruebas y su Premium. Ver bot/staff_web.js
       SW.tablas(this.sql);
+      // ✍️ LA TABLA DE LA PLUMA Y LAS IMPOESCRITAS (29/11/2026). Ver bot/escritas.js
+      ESC.tablas(this.sql);
       // 🎁 LA PRUEBA DEL PASE PREMIUM (28/11/2026): una por cuenta, en bot/premium_regalos.js
       PRG.regalosTablas(this.sql);
       // 📬 EL BUZÓN EN HILOS PRIVADOS DE DRA (28/11/2026): qué hilo se abrió, qué salió y quién no quiere. Ver bot/buzon.js
@@ -11684,6 +11690,8 @@ export class Avisos {
       if (ruta.startsWith('/ticket-')) { const rt = TK.rutaObjeto(this, ruta, d, Date.now()); if (rt) return json(rt); }
       // 🌐 el Staff de la página (sólo del Worker): quiénes, las preguntas y las respuestas
       if (ruta.startsWith('/staffweb-')) { const rs = SW.rutaObjeto(this, ruta, d, Date.now()); if (rs) return json(rs); }
+      // ✍️ las impoescritas (el Worker y el ciclo) y la tabla de la pluma
+      if (ruta.startsWith('/escrita')) { const re = await ESC.rutaObjeto(this, ruta, d || {}, Date.now()); if (re) return json(re); }
       if (ruta === '/presentate-cobrar') return json(PRS.cobrar(this, d, Date.now(), DUENO));
       // 📝 y el formulario de «Presentarme»: ¿ya se presentó?, y con `reservar`, su lugar en el tope de la hora
       if (ruta === '/presentate-estado') return json(PRS.estado(this, d, Date.now()));
@@ -16310,6 +16318,7 @@ export class Avisos {
     try { POS.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { TK.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { SW.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    try { ESC.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { RG.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     // 📬 y su buzón (28/11/2026): lo que salió, si lo apagó, y sus hilos vivos se borran en la ronda siguiente. bot/buzon.js
     try { BZ.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }

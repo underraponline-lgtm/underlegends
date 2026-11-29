@@ -217,6 +217,9 @@ jobs:
           # 🌐 el Staff de la página (29/11/2026): lo que se anota, las preguntas de ULAYA, el Premium mientras esté activo
           node bot/staff_web_prueba.mjs
           python bot/staff_web.py --auto
+          # ✍️ la tabla de la pluma y las impoescritas (29/11/2026): la cola, el par, los turnos, los votos y los puntos
+          node bot/escritas_prueba.mjs
+          python bot/escritas.py --auto
           # 👑 el muro de campeones (29/11/2026): las llaves con campeón, los títulos, los equipos aparte
           python bot/muro_campeones.py --auto
 

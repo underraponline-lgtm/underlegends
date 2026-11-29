@@ -64,6 +64,8 @@ import * as POS from './postulaciones.js';
 import * as TK from './tickets.js';
 // 🌐 el Staff de la página (29/11/2026): las preguntas de ULAYA
 import * as SW from './staff_web.js';
+// ✍️ las impoescritas y la tabla de la pluma (29/11/2026)
+import * as ESC from './escritas.js';
 // 🎧 «Ahora mismo» (28/11/2026): las llamadas públicas de los socios, para la página. Todo vive en bot/ahora.js
 import * as AH from './ahora.js';
 // 🎙️💎 los eventos grabados con el Premium (28/11/2026): 30 s para todos, tu batalla entera, el evento para el Pase. bot/grabados.js
@@ -4325,6 +4327,11 @@ async function personaPresentate(env, id) {
   return { aka: String(g.n || ''), pais, ev: Number(g.ev) || 0, rg: String(g.rg || ''), clave: String(yo.clave || '') };
 }
 /** Lo que bot/presentate.js le pide al Worker: la carta y el padrón */
+/** ✍️ El nivel para juntar impoescritas parejas: el rango (SSS 8 … E 1), o null sin rango */
+const nivelEscrita = (rg) => { const i = ['E', 'D', 'C', 'B', 'A', 'S', 'SS', 'SSS'].indexOf(String(rg || '').replace(/[+-]$/, '')); return i >= 0 ? (i + 1) * 100 : null; };
+/** ✍️ Lo del ciclo para las impoescritas (`/escritas`): `{accion: 'prender' | 'apagar' | 'tabla' | 'estado'}` */
+const elObjetoEsc = (env, d) => env.AVISOS.get(env.AVISOS.idFromName('liga')).fetch('https://avisos/escritas', {
+  method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ accion: String((d && d.accion) || 'estado') }) });
 const ayudaPRS = (env) => ({ carta: (id) => cartaPresentate(env, id), persona: (id) => personaPresentate(env, id) });
 
 // 🃏 QUÉ CARTA ABRE `/card` (y el botón «Cartas» de `/perfil` y `/vitrina`): una sola regla para los dos lugares
@@ -5786,6 +5793,12 @@ export default {
     if (camino === '/tickets' && req.method === 'POST') return esCiclo ? TK.ruta(req, env) : new Response('', { status: 403 });
     // 🌐 el Staff de la página (29/11/2026): quiénes y las preguntas, con la clave del ciclo (bot/staff_web.py)
     if (camino === '/staffweb' && req.method === 'POST') return esCiclo ? SW.ruta(req, env) : new Response('', { status: 403 });
+    // ✍️ las impoescritas: prender, apagar y la tabla, con la clave del ciclo (bot/escritas.py)
+    if (camino === '/escritas' && req.method === 'POST') {
+      if (!esCiclo) return new Response('', { status: 403 });
+      const de = await req.json().catch(() => ({}));
+      return elObjetoEsc(env, de);
+    }
     // 🎧 «Ahora mismo» (28/11/2026): GET público (la página, por el borde) y POST del grabador con la clave. bot/ahora.js
     if (camino === '/ahora') return AH.ruta(req, env, esCiclo);
     // 🎙️💎 los eventos grabados (28/11/2026): la lista sellada (con la sesión), el audio con Range y lo del motor (clave del ciclo)
@@ -5957,6 +5970,12 @@ export default {
         const esperarPo = frenado(idDe(i), 'click');
         if (esperarPo) return espera(esperarPo);
         return POS.enviarModal(i, env, ctx, ayudaPRS(env));
+      }
+      // ✍️ el turno de una impoescrita (`ecr:m:<id>:<k>`): se publica en el hilo, en el fondo
+      if (que === 'ecr') {
+        const esperarEm = frenado(idDe(i), 'click');
+        if (esperarEm) return espera(esperarEm);
+        return ESC.enviarModal(i, env, ctx);
       }
       // 🎫 el formulario de un ticket (`tk:m:<tipo>`): el hilo privado y el registro, en el fondo. Ver bot/tickets.js
       if (que === 'tk') {
@@ -6203,6 +6222,12 @@ export default {
         const esperarTk = frenado(idDe(i), 'click');
         if (esperarTk) return espera(esperarTk);
         return TK.componente(i, env, ctx);
+      }
+      // ── ✍️ las impoescritas (29/11/2026): «Busco escrita» / «Salir de la cola», «Escribir mi turno» y los votos (`ecr:…`)
+      if (que === 'ecr') {
+        const esperarEc = frenado(idDe(i), 'click');
+        if (esperarEc) return espera(esperarEc);
+        return ESC.componente(i, env, ctx, { elo: async (id) => nivelEscrita((await personaPresentate(env, id)).rg) });
       }
       // ── 🌐 la respuesta a una pregunta de ULAYA al Staff de la página (`sw:<id>:<r>`, en su hilo 📬). Ver bot/staff_web.js
       if (que === 'sw') {
