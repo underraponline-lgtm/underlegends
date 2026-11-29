@@ -142,6 +142,23 @@ function Fila({ liga, n, f: f0, v, on, onSel, cara, info }) {
   );
 }
 
+// 🤠 SE BUSCA (29/11/2026, el remake de la Tienda): cada cabeza con precio es un cartel de recompensa, con la cara en
+// blanco y negro, el nombre y lo que vale. La más cara lleva su sello. Tocarlo abre lo mismo que la fila de antes
+function Cartel({ liga, n, f: f0, v, on, onSel, primero }) {
+  const f = f0 || liga.fila(n);
+  return (
+    <button type="button" className={'tn-cartel' + (on ? ' on' : '')} aria-expanded={on} onClick={onSel}
+      aria-label={'Se busca: ' + limpio(f ? f.n : n) + ', recompensa ' + num(v) + ' Puntos de Tienda'}>
+      <span className="tn-cartel-se" aria-hidden="true">Se busca</span>
+      <Cara liga={liga} k={f ? f.k : ''} nombre={f ? f.n : n} cls="tn-cartel-cara" />
+      <b className="tn-cartel-n">{limpio(f ? f.n : n)}{f && f.cc ? <Bandera cc={f.cc} cls="tn-flag" /> : null}</b>
+      <small className="tn-cartel-r">Recompensa</small>
+      <b className="tn-cartel-v"><i className="tn-pdt" aria-hidden="true">P</i>{num(v)}</b>
+      {primero ? <em className="tn-sello">La más cara</em> : null}
+    </button>
+  );
+}
+
 // ── ponerle precio: los montos, por qué alguno está apagado y cómo queda ──
 function Panel({ liga, n, f: f0, dc }) {
   const T = liga.d.tienda;
@@ -256,13 +273,16 @@ function Cabezas({ liga, dc }) {
         <li><b>2</b><span>El primero que le gana en un evento de la Liga se los lleva, <b>y lo mismo suma a su Temporada</b>.</span></li>
         <li><b>3</b><span>Si nadie lo caza en la semana, vuelven a quien los puso. Una cabeza vale como mucho <b>{num(T.tope)}</b>, y nadie ve quién puso.</span></li>
       </ol>
-      <div className={'tn-dos' + (top.length ? ' con-top' : ' sin-top')}>
-        {top.length ? (
-          <div>
-            <h3 className="tn-h">Las cabezas de esta semana<small>{top.length}</small></h3>
-            <ul className="tn-lista">{lista(top, 'top')}</ul>
-          </div>
-        ) : null}
+      {top.length ? (
+        <div className="tn-buscados-w">
+          <h3 className="tn-h">Las cabezas de esta semana<small>{top.length}</small></h3>
+          <ul className="tn-buscados">
+            {top.map((n, i) => <li key={n}><Cartel liga={liga} n={n} f={fila(n)} v={v[n] || 0} on={sel.n === n && sel.d === 'top'} onSel={() => elegir(n, 'top')} primero={i === 0 && top.length > 1} /></li>)}
+          </ul>
+          {sel.d === 'top' && sel.n && top.includes(sel.n) ? <Panel liga={liga} n={sel.n} f={fila(sel.n)} dc={dc} /> : null}
+        </div>
+      ) : null}
+      <div className={'tn-dos' + (cazas.length ? ' con-cobros' : '')}>
         <div>
           <h3 className="tn-h">Ponerle precio a alguien</h3>
           {!top.length ? <p className="tn-nota">Esta semana todavía nadie tiene precio: el primero puede ser el tuyo.</p> : null}
@@ -274,7 +294,7 @@ function Cabezas({ liga, dc }) {
         </div>
       {cazas.length ? (
         <div className="tn-cobros">
-          <h3 className="tn-h">Lo último que se cobró</h3>
+          <h3 className="tn-h">Cobrado</h3>
           <ul className="tn-libro">
             {cazas.map((x, i) => {
               const f = liga.quien(x.cabeza);
@@ -390,8 +410,9 @@ function SeGanan({ liga }) {
 // 👕 LA CAMISETA DE FFA, DE VERDAD (21/11/2026, Dlx: «usa la foto de la camiseta de FFA en la tienda»). Se vende en el chat
 // general de FFA («Compren la camisa 20$», con foto): va primera, con su foto en vez del dibujo y el link a ese mensaje, y
 // el dibujo de FFA se va de los socios. La venden ellos, no la Tienda: se compra en su Discord, no con Puntos
+// 🧼 (29/11/2026, el remake) la foto limpia: sin fondo, más negra y con su borde de sticker (la de antes, camiseta-ffa.webp, queda)
 const ROPA_REAL = {
-  FFA: { foto: '/ropa/camiseta-ffa.webp', precio: '20 $', link: 'https://discord.com/channels/1468472442925092958/1468472443843776659/1573767760700514387' },
+  FFA: { foto: '/ropa/camiseta-ffa-limpia.webp', precio: '20 $', link: 'https://discord.com/channels/1468472442925092958/1468472443843776659/1573767760700514387' },
 };
 // ── la ropa de ejemplo (la de abajo.jsx), con «EJEMPLO» una sola vez ──
 function Merch({ liga }) {
@@ -407,7 +428,8 @@ function Merch({ liga }) {
     ...reales,
     ['remera', 'Camiseta Under Legends', 'Negra, con el logo al pecho', <Prenda tipo="remera" color="#141414" logo="/ul.png" />],
     ['buzo', 'Buzo Liga Global', 'Magenta, con el logo y «LIGA GLOBAL»', <Prenda tipo="buzo" color="#E41373" logo="/ul.png" texto="LIGA GLOBAL" />],
-    ['gorra', 'Gorra UL', 'Blanca, con el logo bordado', <Prenda tipo="gorra" color="#F2F2F2" logo="/ul.png" />],
+    // 🧢 la gorra de verdad (29/11/2026, la foto de Dlx, limpia): negra, con el dragón al frente
+    ['gorra', 'Gorra UL', 'Negra, con el dragón al frente', <img src="/ropa/gorra-ul.webp" alt="La gorra de Under Legends" loading="lazy" decoding="async" width="846" height="900" />],
     ...socios.map((s) => ['sv-' + s.sv, 'Camiseta ' + (s.sigla || s.sv), s.nombre + ', socio de la Liga',
       <Prenda tipo="remera" color={s.color} logo={liga.logo(s.sv)} texto={String(s.sigla || s.sv).toUpperCase()} />]),
     ...(svs.length ? [['stickers', 'Stickers de la Liga', 'Los logos de los socios',
