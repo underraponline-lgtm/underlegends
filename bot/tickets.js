@@ -305,6 +305,69 @@ export function calificar(o, d) {
 export function limpiar(o, ahora = Date.now()) {
   o.sql.exec("DELETE FROM tickets WHERE estado IN ('c', 'x') AND tc < ?", ahora - 180 * 24 * 3600 * 1000);
 }
+// ═══ 🔁 LA VUELTA DE CADA HORA (desde el objeto) ═════════════════════════════════════════════════════════════════════
+// Dlx, 29/11/2026, a «cierre por inactividad y las calificaciones a la vista»: «haz todo».
+//   · UN TICKET SIN MENSAJES EN `INACTIVO_MS` (3 días) SE CIERRA SOLO: con su transcripción, como si lo cerrara alguien, y
+//     con «Reabrir» (si la persona vuelve, lo abre de nuevo). Se mira la hora del último mensaje del hilo (`last_message_id`).
+//   · LOS LUNES, EL RESUMEN DE LA SEMANA en el registro del staff (TICKETS): cuántos por tipo, cuántos se cerraron, los que
+//     siguen sin atender y el promedio de las calificaciones.
+export const INACTIVO_MS = 3 * 24 * 3600 * 1000;
+const EPOCA = 1420070400000n;
+const fechaId = (id) => { try { return Number((BigInt(id) >> 22n) + EPOCA); } catch (e) { return 0; } };
+const lunesET = (ms) => new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' }).format(new Date(ms)) === 'Mon';
+const horaDe = (ms) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'America/New_York', hour: '2-digit', hour12: false }).format(new Date(ms))) % 24;
+const diaDe = (ms) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(ms));
+/** El cierre por inactividad, en el hilo: por qué y «Reabrir». Pura. */
+export function cerradoSoloMsg(tk) {
+  return { flags: V.V2, allowed_mentions: { parse: [] }, components: [
+    V.caja(V.COLOR.verde, [V.T('### 🔒 Se cerró solo\nPasaron 3 días sin mensajes. La transcripción quedó guardada. '
+      + 'Si todavía necesitas ayuda, toca **Reabrir** y seguimos acá.')]),
+    V.fila(V.boton('Reabrir', 'tk:o:' + tk.hilo, 3, { emoji: { name: '🔓' } })),
+  ] };
+}
+/** El resumen de los lunes para el staff. `xs`: los tickets de la semana; `sinAtender`: los abiertos sin nadie. Pura. */
+export function semanaMsg(xs, sinAtender) {
+  const porTipo = {};
+  for (const x of xs) porTipo[x.tipo] = (porTipo[x.tipo] || 0) + 1;
+  const notas = xs.map((x) => x.nota).filter((n) => n >= 1);
+  const prom = notas.length ? (notas.reduce((a, n) => a + n, 0) / notas.length).toFixed(1).replace('.', ',') : '';
+  const ls = ['### 🎫 Los tickets de la semana',
+    xs.length ? Object.entries(porTipo).map(([k, n]) => ((TIPOS[k] || {}).e || '🎫') + ' ' + ((TIPOS[k] || {}).n || k) + ': **' + n + '**').join('\n') : 'Nadie abrió un ticket esta semana.',
+    '', '🔒 Cerrados: **' + xs.filter((x) => x.estado === 'c').length + '** · 🟡 abiertos: **' + xs.filter((x) => x.estado === 'a').length + '**',
+    '⭐ Calificación: ' + (prom ? '**' + prom + '** de 5 (' + notas.length + (notas.length === 1 ? ' voto)' : ' votos)') : 'nadie calificó todavía'),
+    sinAtender.length ? '⚠️ **Sin atender hace más de un día:** ' + sinAtender.map((x) => '<#' + x.hilo + '>').join(' ') : '✅ Ninguno sin atender hace más de un día.'];
+  return { flags: V.V2, allowed_mentions: { parse: [] }, components: [V.caja(V.COLOR.mag, [V.T(ls.join('\n'))])] };
+}
+/** Cada hora: los tickets inactivos se cierran solos; los lunes (desde las 12 PM ET), el resumen. */
+export async function vuelta(o, ahora = Date.now()) {
+  const env = o.env || {};
+  if (!env.DISCORD_TOKEN) return { cerrados: 0 };
+  let cerrados = 0;
+  const abiertos = o.sql.exec("SELECT hilo FROM tickets WHERE estado = 'a' ORDER BY t LIMIT 30").toArray();
+  for (const { hilo } of abiertos) {
+    const c = await discord(env, 'GET', '/channels/' + hilo);
+    if (!c) continue;
+    const ult = Math.max(fechaId(c.last_message_id || hilo), fechaId(hilo));
+    if (ahora - ult < INACTIVO_MS) continue;
+    const r = estado(o, { hilo, estado: 'c', por: '' }, ahora);
+    if (!r.ok) continue;
+    await guardarTranscripcion(env, r.tk, '', 'cerrado solo por inactividad');
+    await discord(env, 'POST', '/channels/' + hilo + '/messages', cerradoSoloMsg(r.tk));
+    await editarLog(env, r.tk);
+    await discord(env, 'PATCH', '/channels/' + hilo, { archived: true, locked: true });
+    cerrados++;
+  }
+  let resumen = false;
+  const est = o.leer(ESTADO) || {};
+  if (lunesET(ahora) && horaDe(ahora) >= 12 && est.lunes !== diaDe(ahora)) {
+    o.guardar(ESTADO, Object.assign({}, est, { lunes: diaDe(ahora) }));
+    const xs = o.sql.exec('SELECT hilo, tipo, estado, nota, staff, t FROM tickets WHERE t > ?', ahora - 7 * 24 * 3600 * 1000).toArray();
+    const sin = o.sql.exec("SELECT hilo, staff, t FROM tickets WHERE estado = 'a' AND t < ?", ahora - 24 * 3600 * 1000).toArray()
+      .filter((x) => { try { return !JSON.parse(x.staff || '[]').length; } catch (e) { return true; } });
+    resumen = !!(await discord(env, 'POST', '/channels/' + LOG + '/messages', semanaMsg(xs, sin)));
+  }
+  return { cerrados, resumen };
+}
 export function olvidar(o, quien) { o.sql.exec('DELETE FROM tickets WHERE quien = ?', String(quien)); }
 export function mudar(o, viejo, nuevo_) { o.sql.exec('UPDATE tickets SET quien = ? WHERE quien = ?', String(nuevo_), String(viejo)); }
 export function rutaObjeto(o, ruta, d, ahora = Date.now()) {

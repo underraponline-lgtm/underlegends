@@ -11931,6 +11931,8 @@ export class Avisos {
       try { PRS.revisar(this, ahora, DUENO); } catch (e) { /* el próximo intento, en una hora */ }
       try { POS.limpiar(this, ahora); } catch (e) { /* las postulaciones de más de 90 días, en la próxima */ }
       try { TK.limpiar(this, ahora); } catch (e) { /* los tickets cerrados de más de 180 días, en la próxima */ }
+      // 🎫 y los tickets: los de 3 días sin mensajes se cierran solos; los lunes, el resumen para el staff
+      try { await TK.vuelta(this, ahora); } catch (e) { /* el próximo intento, en una hora */ }
       // 🌐 y el Staff de la página: las preguntas de ULAYA que tocan y, los lunes, el Premium y el resumen
       try { await SW.vuelta(this, ahora); } catch (e) { /* el próximo intento, en una hora */ }
       // 🎁 y las pruebas del Pase Premium que terminan mañana: un aviso a la campana, una vez

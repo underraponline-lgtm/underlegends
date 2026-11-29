@@ -182,6 +182,30 @@ else {
   ok(iTr >= 0 && iDel > iTr && sql.exec('SELECT estado FROM tickets WHERE hilo = ?', H).toArray()[0].estado === 'x',
     'confirmado: primero la transcripción, después se borra el hilo', pasos.map((x) => x.metodo + ' ' + x.u).join(' '));
 
+  // 🔁 la vuelta de cada hora: el de 3 días sin mensajes se cierra solo; los lunes, el resumen
+  const H2 = sql.exec("SELECT hilo FROM tickets WHERE quien = ? AND tipo = 'duda'", QUIEN).toArray()[0].hilo;
+  sql.exec("UPDATE tickets SET estado = 'a' WHERE hilo = ?", H2);
+  o.env = env;
+  const viejo = String(((BigInt(reloj - 4 * 24 * 3600 * 1000) - 1420070400000n) << 22n));
+  const fetchAntes = globalThis.fetch;
+  globalThis.fetch = async (url, op = {}) => {
+    const u = String(url).replace('https://discord.com/api/v10', '');
+    if ((op.method || 'GET') === 'GET' && u === '/channels/' + H2) { dc.push({ u, metodo: 'GET' }); return new Response(JSON.stringify({ id: H2, last_message_id: viejo })); }
+    return fetchAntes(url, op);
+  };
+  const n3 = dc.length;
+  const LUNES = Date.UTC(2026, 10, 30, 18, 0);
+  const rv = await T.vuelta(o, LUNES + 5 * 24 * 3600 * 1000 > reloj ? LUNES : reloj);
+  const pasos3 = dc.slice(n3);
+  ok(rv.cerrados >= 1 && sql.exec('SELECT estado FROM tickets WHERE hilo = ?', H2).toArray()[0].estado === 'c'
+    && pasos3.some((x) => x.u === '/channels/' + T.TRANSCRIPCIONES + '/messages') && pasos3.some((x) => x.metodo === 'POST' && x.u === '/channels/' + H2 + '/messages' && JSON.stringify(x.cuerpo).includes('Se cerró solo')),
+  '3 días sin mensajes: se cierra solo, con su transcripción y «Reabrir»', JSON.stringify(rv));
+  ok(rv.resumen && pasos3.some((x) => x.u === '/channels/' + T.LOG + '/messages' && V.textoV2(x.cuerpo).includes('Los tickets de la semana') && V.textoV2(x.cuerpo).includes('Calificación')),
+    'el lunes: el resumen de la semana en el registro del staff, con la calificación');
+  const rv2 = await T.vuelta(o, LUNES + 3600000);
+  ok(!rv2.resumen, 'una sola vez por lunes');
+  globalThis.fetch = fetchAntes;
+
   T.olvidar(o, QUIEN);
   ok(!sql.exec('SELECT 1 FROM tickets WHERE quien = ?', QUIEN).toArray().length, '«olvidarme» se lleva sus tickets');
 }
