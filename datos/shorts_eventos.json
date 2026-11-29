@@ -227,7 +227,8 @@
    "run": 46237767267,
    "res": "mal",
    "listos": 0,
-   "falla": "salió mal dos veces: 0 shorts"
+   "falla": "salió mal dos veces: 0 shorts",
+   "avisado": true
   },
   "1576432265922220060": {
    "t": "2026-11-29T02:59",
@@ -235,7 +236,8 @@
    "run": 46244710577,
    "res": "mal",
    "listos": 0,
-   "falla": "salió mal dos veces: 0 shorts"
+   "falla": "salió mal dos veces: 0 shorts",
+   "avisado": true
   },
   "1576436695493251236": {
    "t": "2026-11-29T03:16",
@@ -243,7 +245,8 @@
    "run": 46249575830,
    "res": "mal",
    "listos": 0,
-   "falla": "salió mal dos veces: 0 shorts"
+   "falla": "salió mal dos veces: 0 shorts",
+   "avisado": true
   },
   "1576505921247649954": {
    "t": "2026-11-29T07:51",
@@ -251,7 +254,8 @@
    "run": 46254506124,
    "res": "mal",
    "listos": 0,
-   "falla": "salió mal dos veces: 0 shorts"
+   "falla": "salió mal dos veces: 0 shorts",
+   "avisado": true
   }
  }
 }
