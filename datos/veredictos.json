@@ -12568,100 +12568,42 @@
    "b": "CRONOX 🌶️﻿",
    "ganador": "KEIDER 🇦🇷",
    "votos": "1–0"
+  },
+  "1576680110751354982": {
+   "id": "1576680110751354982",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1795980231703,
+   "a": "psyka",
+   "b": "OG",
+   "ganador": "OG",
+   "votos": "1–0"
+  },
+  "1576682587882127553": {
+   "id": "1576682587882127553",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1795980822297,
+   "a": "Ariaxer 🇦🇷",
+   "b": "KEIDER 🇦🇷",
+   "ganador": "Ariaxer 🇦🇷",
+   "votos": "1–0"
+  },
+  "1576684870401265707": {
+   "id": "1576684870401265707",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1795981366492,
+   "a": "OG",
+   "b": "XERVOE",
+   "ganador": "OG",
+   "votos": "1–0"
   }
  },
  "llaves": {
-  "1569070619419615253": {
-   "id": "1569070619419615253",
-   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
-   "g": "1469009547971526659",
-   "canal": "1498009509036163173",
-   "pub": 1794165987592,
-   "ed": 1794168683206,
-   "texto": "`[ CUARTOS ]`\n⌞SIN LIMITES⌝ 🆚 ⌞BOOTRAX⌝\n⌞CALIZ⌝ 🆚 ⌞NXUZ⌝\n⌞MAKMAH⌝ 🆚 ⌞CARLOS⌝\n⌞CARLOS⌝ 🆚 ⌞MAKMAH⌝\n⌞EVANGELINE⌝ 🆚 ⌞PANCHOK⌝\n⌞BOOTRAX⌝ 🆚 ⌞NXUZ⌝\n⌞PANCHOK⌝ 🆚 ⌞MAKMAH⌝\n⌞PANCHOK⌝ 🆚 ⌞BOOTRAX⌝",
-   "batallas": [
-    [
-     "CUARTOS",
-     [
-      "SIN LIMITES",
-      "BOOTRAX"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "CALIZ",
-      "NXUZ"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "MAKMAH",
-      "CARLOS"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "CARLOS",
-      "MAKMAH"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "EVANGELINE",
-      "PANCHOK"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "BOOTRAX",
-      "NXUZ"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "PANCHOK",
-      "MAKMAH"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "PANCHOK",
-      "BOOTRAX"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ]
-   ]
-  },
   "1569087548020498498": {
    "id": "1569087548020498498",
    "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
