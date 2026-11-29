@@ -380,8 +380,19 @@ function AhoraYQuien({ liga }) {
         {/* 👥 tu equipo de la página, aparte (23/11/2026, Dlx: «mi equipo de la página también en otro apartado»). Sin el
             Worker nuevo no viene: la pestaña no se dibuja */}
         {a.equipo ? <button type="button" role="tab" aria-selected={lista === 'equipo'} onClick={() => setLista('equipo')}>Tu equipo de la página · {num(a.equipo_activos || 0)} de {num(a.equipo_n || 0)} activos</button> : null}
+        {/* 🎬 quién entró a Videos (29/11/2026, Dlx: «fíjate quiénes han estado ahí… añádelo a números en mi dashboard»). Sin
+            el Worker nuevo no viene: la pestaña no se dibuja */}
+        {a.videos ? <button type="button" role="tab" aria-selected={lista === 'videos'} onClick={() => setLista('videos')}>Entraron a Videos · {num(a.videos.con.length)} con cuenta</button> : null}
       </div>
-      {lista === 'entraron' ? (
+      {lista === 'videos' && a.videos ? (
+        <ul className="aq-l">{a.videos.con.map((x) => (
+          <li key={x.quien}>
+            <span className="aq-q"><b>{persona(x)}</b><small>la última vez {hace(x.t)}</small></span>
+            <span className="aq-n"><b>{x.dias}</b><small>{x.dias === 1 ? 'día' : 'días'} en Videos</small></span>
+          </li>
+        ))}{!a.videos.con.length ? <li className="cero">Nadie con su cuenta todavía.</li> : null}
+          <li className="cero">{num(a.videos.sin)} {a.videos.sin === 1 ? 'pestaña' : 'pestañas'} sin cuenta: entraron, pero no se sabe quiénes son.</li></ul>
+      ) : lista === 'entraron' ? (
         <ul className="aq-l">{(a.entraron || []).map((x) => (
           <li key={x.quien}>
             <span className="aq-q"><b>{persona(x)}</b><small>{x.visto ? 'visto ' + hace(x.visto) : 'último día ' + corto(x.ult)}</small></span>
@@ -400,7 +411,8 @@ function AhoraYQuien({ liga }) {
           </li>
         ))}{!((lista === 'equipo' ? a.equipo : a.staff) || []).length ? <li className="cero">{lista === 'equipo' ? 'Todavía no le diste un rol de la página a nadie.' : 'Nadie con un rol de staff.'}</li> : null}</ul>
       )}
-      <p className="nc-p">7 días. Las correcciones son lo que hizo con Mods o desde el panel de su servidor; «visto», la última vez que tuvo la página abierta. {lista === 'staff' ? 'El staff de cada servidor incluye a los que su dueño sumó a su panel. ' : ''}Tu cuenta y los bots no cuentan.</p>
+      <p className="nc-p">{lista === 'videos' && a.videos ? '14 días, contando desde el ' + (a.videos.desde ? corto(a.videos.desde) : 'hoy') + ': antes no se guardaba quién pasaba por cada sección. '
+        : '7 días. Las correcciones son lo que hizo con Mods o desde el panel de su servidor; «visto», la última vez que tuvo la página abierta. '}{lista === 'staff' ? 'El staff de cada servidor incluye a los que su dueño sumó a su panel. ' : ''}Tu cuenta y los bots no cuentan.</p>
     </section>
   );
 }

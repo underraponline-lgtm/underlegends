@@ -91,17 +91,22 @@ ok(ex.act[0][0] === 'fel', 'del más nuevo al más viejo');
 ok(!/bea|cami|aaaaaaaaaaaa|mc"/.test(JSON.stringify(ex.act)), 'nunca a quién ni qué');
 ok(ex.voz === 2, 'Voz del pueblo: los meses distintos en que votó en los MES AWARDS', ex.voz);
 
-// 👏 las que recibió: también las que ya se borraron
+// 👏 las que recibió: también las que ya se borraron. ⚠️ Desde el 25/11/2026 salen de un mapa de todos guardado una hora
+// (`aplPorK()`, en `estado` como `ruta:apl_k`): sin tirarlo, la prueba leía el armado antes de las felicitaciones y daba 0
+const sinApl = () => { o.guardar('ruta:apl_k', null); if (o.rutaMem) delete o.rutaMem.apl_k; };
+sinApl();
 ok(o.perfilExtra('bea').apl === 3 && o.perfilExtra('cami').apl === 2, 'las felicitaciones que recibió cada uno', o.perfilExtra('bea').apl);
 o.guardarAplausosRec();
 sql.exec('DELETE FROM aplausos');
 sql.exec('DELETE FROM aplaudidas');
 o._pex = null;
+sinApl();
 ok(o.perfilExtra('bea').apl === 3, 'y siguen ahí después de que el muro las borra (aplausos_rec)', o.perfilExtra('bea').apl);
 sql.exec("INSERT INTO aplaudidas (id, tipo, quien, ks, motivo, t, primero) VALUES ('aaaaaaaaaaaa', 'campeon', '[]', '[\"bea\"]', '', '', ?)", ahora);
 sql.exec("INSERT INTO aplausos (id, quien, t) VALUES ('aaaaaaaaaaaa', ?, ?)", BEA, ahora);
 sql.exec("INSERT INTO aplausos (id, quien, t) VALUES ('aaaaaaaaaaaa', ?, ?)", CAMI, ahora);
 o._pex = null;
+sinApl();
 ok(o.perfilExtra('bea').apl === 4, 'una publicación guardada que suma más ahora cuenta la mayor, sin repetir', o.perfilExtra('bea').apl);
 
 // 🚩 quitar la frase desde el Dashboard

@@ -1466,6 +1466,23 @@ const ok = (cond, que, det) => {
       && cuantos('aqui', A.DUENO) === 0 && cuantos('cuenta_nombre', A.DUENO) === 0,
     'ahora: Pepe con su nombre y su última sección, dos pestañas sin cuenta (la sección rara es «otra»), por hora y por día una vez cada pestaña; Dlx, en ningún lado',
     JSON.stringify({ ahora: na.ahora, horas: na.horas, por_dia: na.por_dia, entraron: na.entraron }));
+    // 🎬 QUIÉN ENTRÓ A VIDEOS (29/11/2026): cada pestaña deja una fila por sección y por día al cambiar (no en cada aviso);
+    // Pepe pasó por Videos y se fue a la Tienda: sigue contando; Dlx entra y no queda; la pestaña sin cuenta cuenta como una
+    const filasAntes = o.sql.exec('SELECT COUNT(*) AS n FROM aqui_secc').toArray()[0].n;
+    await st({ k: 'pepepestana1', s: 'tienda', ses: sP });
+    const igual = o.sql.exec('SELECT COUNT(*) AS n FROM aqui_secc').toArray()[0].n === filasAntes;
+    await st({ k: 'pepepestana1', s: 'reels', ses: sP });
+    await st({ k: 'pepepestana1', s: 'tienda', ses: sP });
+    await st({ k: 'sincuenta001', s: 'reels' });
+    await st({ k: 'dlxpestana01', s: 'reels', ses: sD });
+    o.guardar('ruta:resumen:quien', null);
+    if (o.rutaMem) delete o.rutaMem['resumen:quien'];
+    const nv = o.numerosAhora().videos;
+    ok(igual && nv && nv.con.length === 1 && nv.con[0].quien === '5555555' && nv.con[0].n === 'Pepe' && nv.con[0].dias === 1 && nv.sin === 1
+      && !!nv.desde && cuantos('aqui_secc', A.DUENO) === 0
+      && o.sql.exec("SELECT COUNT(*) AS n FROM aqui_secc WHERE k = 'pepepestana1'").toArray()[0].n === 3,
+    'Videos: el mismo aviso en la misma sección no escribe; Pepe pasó por Videos y se fue y cuenta, con su nombre; una pestaña sin cuenta; Dlx no',
+    JSON.stringify(nv));
     // ⏱️ ¿SE QUEDAN? (23/11/2026): el tiempo de cada pestaña (con tope de 3 h), el rebote, las secciones, si vuelven y quién
     // pasó más tiempo
     const AHe = Date.now(), hoyE = A.diaET(AHe);
@@ -1508,7 +1525,7 @@ const ok = (cond, que, det) => {
     JSON.stringify({ equipo: ne.equipo, staff: ne.staff }));
     // 🗑️ y pedir que lo olviden se lo lleva todo
     await o.olvidar({ quien: '5555555' });
-    ok(cuantos('aqui', '5555555') === 0 && cuantos('aqui_dia', '5555555') === 0 && cuantos('cuenta_nombre', '5555555') === 0
+    ok(cuantos('aqui', '5555555') === 0 && cuantos('aqui_dia', '5555555') === 0 && cuantos('aqui_secc', '5555555') === 0 && cuantos('cuenta_nombre', '5555555') === 0
       && cuantos('historia', '5555555') === 0 && cuantos('acciones', '5555555') === 0,
     'olvidar a alguien borra quién estuvo en la página, su nombre, la primera vez de cada cosa y sus acciones');
   }

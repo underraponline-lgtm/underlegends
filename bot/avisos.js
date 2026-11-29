@@ -9654,6 +9654,20 @@ export class Avisos {
       this.sql.exec('CREATE INDEX IF NOT EXISTS aqui_t ON aqui (t)');
       this.sql.exec("CREATE TABLE IF NOT EXISTS aqui_dia (dia TEXT NOT NULL, k TEXT NOT NULL, quien TEXT NOT NULL DEFAULT '', " +
         'PRIMARY KEY (dia, k)) WITHOUT ROWID');
+      // 🎬 Y POR QUÉ SECCIONES PASÓ CADA PESTAÑA, cada día (29/11/2026, Dlx: «fíjate quiénes han estado ahí [en Videos], no me
+      // cuentes ni al bot, y añádelo a números en mi dashboard»). `aqui` guarda sólo la ÚLTIMA sección de cada pestaña y se
+      // borra al día siguiente, así que no había cómo saber quién pasó por una. Una fila por pestaña, sección y día, que se
+      // escribe al cambiar de sección (no en cada aviso de 4 minutos); `quien` como en `aqui_dia`. `USO_DIAS`, como ésa.
+      // Dlx y los bots no llegan: `aqui()` los corta antes (`FUERA_DE_NUMEROS`)
+      this.sql.exec("CREATE TABLE IF NOT EXISTS aqui_secc (s TEXT NOT NULL, dia TEXT NOT NULL, k TEXT NOT NULL, quien TEXT NOT NULL DEFAULT '', " +
+        't INTEGER NOT NULL, PRIMARY KEY (s, dia, k)) WITHOUT ROWID');
+      this.sql.exec('CREATE INDEX IF NOT EXISTS aqui_secc_dia ON aqui_secc (dia)');
+      // la primera vez, lo que ya había: la última sección de cada pestaña de las últimas 24 horas
+      if (!this.sql.exec('SELECT 1 AS x FROM aqui_secc LIMIT 1').toArray().length) {
+        for (const f of this.sql.exec('SELECT k, quien, s, t FROM aqui').toArray()) {
+          this.sql.exec('INSERT OR IGNORE INTO aqui_secc (s, dia, k, quien, t) VALUES (?, ?, ?, ?, ?)', f.s, diaET(f.t), f.k, f.quien, f.t);
+        }
+      }
       this.sql.exec('CREATE TABLE IF NOT EXISTS horas (dia TEXT NOT NULL, h INTEGER NOT NULL, n INTEGER NOT NULL DEFAULT 0, ' +
         'nc INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (dia, h)) WITHOUT ROWID');
       // ⏱️ ¿SE QUEDAN? (23/11/2026, Dlx: «dar más estadísticas si es que los usuarios se quedan enganchados, cuánto tiempo en
@@ -11850,6 +11864,7 @@ export class Avisos {
       // 👀 y lo de quién está en la página: el último aviso de cada pestaña, un día; por día y por hora, `USO_DIAS`
       this.sql.exec('DELETE FROM aqui WHERE t < ?', ahora - DIA_MS);
       this.sql.exec('DELETE FROM aqui_dia WHERE dia < ?', diaET(ahora - USO_DIAS * DIA_MS));
+      this.sql.exec('DELETE FROM aqui_secc WHERE dia < ?', diaET(ahora - USO_DIAS * DIA_MS));
       this.sql.exec('DELETE FROM horas WHERE dia < ?', diaET(ahora - USO_DIAS * DIA_MS));
       this.sql.exec('DELETE FROM vuelven WHERE dia < ?', diaET(ahora - 90 * DIA_MS));
       this.sql.exec('DELETE FROM visitas WHERE dia < ?', diaET(ahora - 90 * DIA_MS));
@@ -15824,6 +15839,7 @@ export class Avisos {
     this.sql.exec('DELETE FROM historia WHERE quien = ?', String(d.quien));
     this.sql.exec('DELETE FROM aqui WHERE quien = ?', String(d.quien));
     this.sql.exec('DELETE FROM aqui_dia WHERE quien = ?', String(d.quien));
+    this.sql.exec('DELETE FROM aqui_secc WHERE quien = ?', String(d.quien));
     this.sql.exec('DELETE FROM cuenta_nombre WHERE quien = ?', String(d.quien));
     // 🔔 y su bandeja
     this.sql.exec('DELETE FROM bandeja WHERE quien = ?', String(d.quien));
@@ -23671,6 +23687,11 @@ export class Avisos {
     this.sql.exec('INSERT INTO aqui (k, quien, s, t, ini) VALUES (?, ?, ?, ?, ?) ON CONFLICT(k) DO UPDATE SET quien = excluded.quien, ' +
       's = excluded.s, t = excluded.t', k, quien, s, ahora, ahora);
     const dia = diaET(ahora), hora = Number(horaET(ahora).slice(0, 2));
+    // 🎬 por qué secciones pasó (`aqui_secc`): sólo cuando cambia algo, no en cada aviso
+    if (!antes || antes.s !== s || diaET(antes.t) !== dia || (quien && !antes.quien)) {
+      this.sql.exec("INSERT INTO aqui_secc (s, dia, k, quien, t) VALUES (?, ?, ?, ?, ?) ON CONFLICT(s, dia, k) DO UPDATE SET " +
+        "quien = CASE WHEN excluded.quien != '' THEN excluded.quien ELSE aqui_secc.quien END, t = excluded.t", s, dia, k, quien, ahora);
+    }
     if (!antes || diaET(antes.t) !== dia || Number(horaET(antes.t).slice(0, 2)) !== hora) {
       this.sql.exec('INSERT INTO horas (dia, h, n, nc) VALUES (?, ?, 1, ?) ON CONFLICT(dia, h) DO UPDATE SET n = n + 1, nc = nc + excluded.nc ' +
         'WHERE n < 20000', dia, hora, quien ? 1 : 0);
@@ -23819,7 +23840,18 @@ export class Avisos {
     const orden = (a, b) => b.punt - a.punt || String(a.n).localeCompare(String(b.n));
     staff.sort(orden);
     equipo.sort(orden);
-    return { horas, horas_dias: diasHoras.n || 0, horas_desde: diasHoras.desde || null, por_dia: porDia, entraron,
+    // 🎬 QUIÉN ENTRÓ A VIDEOS (29/11/2026): la sección se sigue llamando `reels` por dentro (el link `/videos` lleva ahí).
+    // Con cuenta, con nombre y cuántos días; sin cuenta, cuántas pestañas (no se sabe quién es). 14 días, y desde cuándo
+    // se mide: antes del 29/11 no se guardaba
+    const vidF = this.sql.exec("SELECT quien, COUNT(DISTINCT dia) AS d, MAX(t) AS t FROM aqui_secc WHERE s = 'reels' AND dia > ? " +
+      "AND quien != '' GROUP BY quien ORDER BY t DESC LIMIT 300", d14).toArray().filter((f) => !fuera(f.quien));
+    const vidNom = this.nombresDe(vidF.map((f) => f.quien));
+    const videos = {
+      con: vidF.map((f) => Object.assign({ quien: f.quien, dias: f.d, t: f.t }, vidNom[f.quien])),
+      sin: (this.sql.exec("SELECT COUNT(*) AS n FROM aqui_secc WHERE s = 'reels' AND dia > ? AND quien = ''", d14).toArray()[0] || {}).n || 0,
+      desde: (this.sql.exec('SELECT MIN(dia) AS d FROM aqui_secc').toArray()[0] || {}).d || null,
+    };
+    return { videos, horas, horas_dias: diasHoras.n || 0, horas_desde: diasHoras.desde || null, por_dia: porDia, entraron,
       entraron_n: web.size, staff: staff.slice(0, 400), staff_n: staff.length, staff_activos: staff.filter((x) => x.punt > 0).length,
       equipo, equipo_n: equipo.length, equipo_activos: equipo.filter((x) => x.punt > 0).length,
       enganche: this._enganche(ahora) };
