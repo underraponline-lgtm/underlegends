@@ -1473,6 +1473,12 @@ def _lo_barato(correr):
         paso('2b8g2', 'los inactivos')
         if not corre(['bot/inactivos.py', '--ciclo'], callado=True, mostrar=('🔁', '⚠️')):
             print('      ⚠️ los inactivos fallaron: el rol queda como estaba')
+    # ── 2b8g2b · 🆕 fuera el Invitado a los verificados (`herramientas/invitados_conocidos.py`, Dlx 29/11/2026: «Sí, en
+    # el ciclo»): quien ya tiene el Miembro de DRA no es nuevo. Sólo ese rol, de a `TOPE_CICLO`. Nunca frena el ciclo
+    if correr:
+        paso('2b8g2b', 'fuera el Invitado a los verificados')
+        if not corre(['herramientas/invitados_conocidos.py', '--ciclo'], callado=True, mostrar=('🆕', '⚠️')):
+            print('      ⚠️ no pude sacar el Invitado: queda para la vuelta siguiente')
     # ── 2b8g3 · 🔁 los que vuelven (`bot/regreso.py`, Dlx 28/11/2026): revancha y crew al objeto, la nostalgia del día en
     # #conversacion, el anuncio de la T2 y el push de «a tu hora». SÓLO lo prendido en `ENCENDIDO` (todo apagado: no lee
     # ni escribe nada). El log no lleva nombres ni IDs. Nunca frena el ciclo

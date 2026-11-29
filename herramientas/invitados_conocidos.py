@@ -4,7 +4,13 @@
     python herramientas/invitados_conocidos.py                  cuántos, por cada corte (sin nombres, sin tocar nada)
     python herramientas/invitados_conocidos.py --nombres        idem, con los nombres (para mirarlo con Dlx, no para logs)
     python herramientas/invitados_conocidos.py --aplicar --corte 2   les saca el Invitado a los que suman 2 maneras o más
+    python herramientas/invitados_conocidos.py --ciclo          lo del ciclo (paso 2b8g2b): fuera el Invitado a quien
+                                                                ya tiene el Miembro de DRA, de a `TOPE_CICLO`
     python herramientas/invitados_conocidos.py --auto           el self-check, sin red (CI)
+
+EN EL CICLO (Dlx, 29/11/2026, a «¿hago que el ciclo le saque el Invitado solo a quien ya tiene el Miembro?»: «Sí, en
+el ciclo»). La limpieza de ese día mostró que 674 verificados seguían con el Invitado: algún camino da el Miembro sin
+sacarlo. El ciclo mira sólo eso, el Miembro, que es lo que se le preguntó; las otras maneras siguen siendo a mano.
 
 LO QUE PIDIÓ DLX (29/11/2026)
   «quiero que le quites el rol de Invitado a aquellas personas que ya tienes información de ellos o su ID; esas
@@ -51,6 +57,8 @@ UA = 'DiscordBot (https://underlegends.pages.dev, 1)'
 RAZON = 'Liga Global: ya es de la Liga (Dlx)'
 #: segundos entre un cambio y otro
 PAUSA = 0.6
+#: cambios por vuelta del ciclo (corre cada media hora; lo que falta, en la siguiente)
+TOPE_CICLO = 40
 
 MANERAS = ('lista', 'jugo', 'verificado', 'carta', 'crew', 'inscripcion', 'pase', 'pagina')
 TEXTO = {'lista': 'tiene su ID en la Lista', 'jugo': 'jugó en la T1', 'verificado': 'se verificó alguna vez',
@@ -175,6 +183,12 @@ def por_corte(cands, cortes=(1, 2, 3, 4)):
     return {c: sum(1 for _d, ms in cands if len(ms) >= c) for c in cortes}
 
 
+def verificados_con_invitado(miembros, bots, fuera=()):
+    """Los Discord ID que tienen a la vez el Miembro y el Invitado de DRA, sin Dlx, bots ni `fuera`: lo del ciclo. Pura."""
+    return sorted((d for d, rs in miembros.items() if ROL_INVITADO in (rs or []) and ROL_MIEMBRO in (rs or [])
+                   and d not in bots and d != DUENO and d not in fuera), key=int)
+
+
 def a_sacar(cands, corte):
     """Los Discord ID que suman `corte` maneras o más. Sin corte (`None` o < 1), nadie. Pura."""
     if not corte or corte < 1:
@@ -261,6 +275,31 @@ def sacar_invitado(tok, ids, pausa=PAUSA):
 
 # ── todo junto ───────────────────────────────────────────────────────────────────────────────────────────────────────
 
+def ciclo():
+    """Paso 2b8g2b: fuera el Invitado a quien ya tiene el Miembro, de a `TOPE_CICLO`. El log, sólo números."""
+    import fotos as F
+    tok = os.environ.get('DISCORD_TOKEN') or F.env('DISCORD_TOKEN', obligatorio=False)
+    if not tok:
+        print('   🆕 sin DISCORD_TOKEN: no miro el Invitado')
+        return 0
+    try:
+        miembros, bots, _n = leer_dra(tok)
+    except RuntimeError as e:
+        print('   ⚠️ %s: el Invitado queda como estaba' % e)
+        return 1
+    fuera = set((_json('datos/olvidados.json', {}) or {}).get('gente') or {})
+    ids = verificados_con_invitado(miembros, bots, fuera)
+    if not ids:
+        print('   🆕 ningún verificado con el Invitado')
+        return 0
+    hechos, idos, fallas = sacar_invitado(tok, ids[:TOPE_CICLO])
+    resto = max(0, len(ids) - TOPE_CICLO)
+    print('   🆕 verificados con el Invitado: %d · se lo saqué a %d%s%s' % (
+        len(ids), hechos, (' · %d fallaron' % fallas) if fallas else '',
+        (' · faltan %d para la vuelta siguiente' % resto) if resto else ''))
+    return 0 if not fallas else 1
+
+
 def correr(nombres_si=False, aplicar=False, corte=None):
     import fotos as F
     tok = os.environ.get('DISCORD_TOKEN') or F.env('DISCORD_TOKEN', obligatorio=False)
@@ -334,6 +373,11 @@ def _self_check():
     ok('100000000000000004' not in a_sacar(c, 1), 'quien no aparece en ninguna manera se queda con el Invitado')
     ok(_gente_crews({'_x': ['no'], 'KS': ['Ana'], 'FLB': {'miembros': ['Beto']}}) == {'Ana', 'Beto'},
        'la lista de crews se lee sea lista o diccionario, sin las notas')
+    ok(verificados_con_invitado(miem, bots={'100000000000000007'}, fuera={'100000000000000008'}) == ['100000000000000003'],
+       'el ciclo: sólo quien tiene el Miembro Y el Invitado; nunca Dlx, bots ni olvidados')
+    ok(verificados_con_invitado({DUENO: [I, M], '100000000000000009': [M]}, set()) == [],
+       'el ciclo no toca a Dlx ni a quien ya no tiene el Invitado')
+    ok(0 < TOPE_CICLO <= 60, 'el ciclo va con tope por vuelta')
     ok(quote(RAZON).isascii(), 'la razón del registro va codificada (Discord pide ASCII en el header)')
     ok(set(TEXTO) == set(MANERAS), 'cada manera tiene su texto')
     ok(PAUSA >= 0.5, 'con pausa entre cambios')
@@ -348,6 +392,8 @@ def main():
         pass
     if '--auto' in sys.argv:
         return 0 if _self_check() else 1
+    if '--ciclo' in sys.argv:
+        return ciclo()
     corte = None
     if '--corte' in sys.argv:
         try:
