@@ -1,0 +1,254 @@
+# -*- coding: utf-8 -*-
+"""🎮 EL BANCO DE LOS JUEGOS QUE HOSTEA ULAYA (29/11/2026): las preguntas y las personas, de los datos de la Liga.
+
+    python bot/juegos_ulaya.py               cuántas hay de cada una y unas de muestra (no sube nada)
+    python bot/juegos_ulaya.py --subir       las sube al objeto (`banco` de bot/juegos_ulaya.js), con la clave del ciclo
+    python bot/juegos_ulaya.py --estado      prendidos o no, el último que se jugó y cuántas hay en el banco
+    python bot/juegos_ulaya.py --auto        el self-check, sin red
+
+Dlx, 29/11/2026: «dale, haz los juegos de ULAYA». Los tres del flyer «Actividades» (datos/actividades_dra.json):
+  · 🧠 KAHOOT DE LA LIGA: preguntas de la temporada (quién es el #1, de qué país es, dónde juega, quién tiene más podios,
+    cuántos eventos lleva) y de las reglas (los rangos).
+  · 📼 ¿RECUERDAS CUANDO…?: las finales de verdad de la T1 (`datos/llaves_t1.json`): quién la ganó y a quién le ganó.
+  · 🕵️ ADIVINA EL FREESTYLER: gente del pool con 8 eventos o más, con cuatro pistas (país, servidor, sus números, cómo
+    empieza su AKA) y los nombres con los que se la puede escribir.
+Todo sale de lo que ya es público en la página (el ranking, las llaves, los perfiles). Los nombres no se escriben acá: se
+arman cada vez. ⚠️ Se prende con DRA a los 3.000 (Dlx: «hasta que tengamos 3k miembros, que es cuando abriremos todo»).
+"""
+import io
+import json
+import os
+import random
+import re
+import sys
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(AQUI)
+sys.path.insert(0, AQUI)
+sys.path.insert(0, BASE)
+WORKER = 'https://liga-global-bot.liga-global-ul.workers.dev'
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except AttributeError:
+    pass
+
+#: igual que `AGENDA` de bot/juegos_ulaya.js y que las filas «ULAYA» de datos/actividades_dra.json (el self-check lo mira)
+AGENDA = {'kahoot': ('mar', '9 PM', 'Kahoot de la Liga'), 'adivina': ('mie', '9 PM', 'Adivina el freestyler'),
+          'recuerdas': ('sab', '8 PM', '¿Recuerdas cuando…?')}
+MIN_EV_ADIVINA = 8
+
+
+def _json(*ruta, defecto=None):
+    try:
+        with io.open(os.path.join(BASE, *ruta), encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return defecto
+
+
+def _limpio(n):
+    """El AKA sin banderas ni emojis (lo que se muestra en una pregunta). Pura."""
+    return re.sub(r'[^\w .\-\'áéíóúüñÁÉÍÓÚÜÑ]', '', str(n or ''), flags=re.U).strip()
+
+
+def _sv(sv):
+    """La sigla que se lee (UFL y no UFLUC: Dlx, 26/11/2026), de bot/siglas.py. Pura salvo el archivo de servidores."""
+    try:
+        import siglas
+        return siglas.sigla(sv) or sv
+    except Exception:                                          # noqa: BLE001
+        return sv
+
+
+def _cuatro(ok, otros, rnd):
+    """La correcta y tres distintas, mezcladas: `(ops, índice de la correcta)` o None si no alcanzan. Pura."""
+    xs = [o for o in dict.fromkeys(otros) if o and o != ok]
+    if len(xs) < 3:
+        return None
+    ops = rnd.sample(xs, 3) + [ok]
+    rnd.shuffle(ops)
+    return ops, ops.index(ok)
+
+
+def kahoot(pool, paises, rnd=None):
+    """Las preguntas de la temporada, del pool (`datos/temporada_pool.json`). `[{p, ops, ok}]`. Pura."""
+    rnd = rnd or random.Random(1)
+    out = []
+    gente = [p for p in pool if p.get('ev') and _limpio(p.get('raw'))]
+    por_pos = sorted([p for p in gente if p.get('pos')], key=lambda p: p['pos'])
+    nombres = [_limpio(p['raw']) for p in por_pos[:40]]
+
+    def q(p, ok, otros):
+        c = _cuatro(ok, otros, rnd)
+        if c:
+            out.append({'p': p, 'ops': c[0], 'ok': c[1]})
+    if por_pos:
+        q('¿Quién es el #1 del ranking de Temporada?', _limpio(por_pos[0]['raw']), nombres[1:12])
+    top_pod = sorted(gente, key=lambda p: -(p.get('pod') or 0))
+    if top_pod and (top_pod[0].get('pod') or 0) > (top_pod[1].get('pod') or 0 if len(top_pod) > 1 else 0):
+        q('¿Quién tiene más podios en la temporada?', _limpio(top_pod[0]['raw']), [_limpio(p['raw']) for p in top_pod[1:10]])
+    top_ev = sorted(gente, key=lambda p: -(p.get('ev') or 0))
+    if len(top_ev) > 1 and top_ev[0]['ev'] > top_ev[1]['ev']:
+        q('¿Quién jugó más eventos en la temporada?', _limpio(top_ev[0]['raw']), [_limpio(p['raw']) for p in top_ev[1:10]])
+    todos_paises = sorted({paises.get(p.get('cc')) for p in gente if paises.get(p.get('cc'))})
+    todos_sv = sorted({_sv(p.get('sv')) for p in gente if p.get('sv')})
+    for p in por_pos[:30]:
+        n = _limpio(p['raw'])
+        if paises.get(p.get('cc')):
+            q('¿De qué país es %s?' % n, paises[p['cc']], todos_paises)
+        if p.get('sv'):
+            q('¿En qué servidor jugó más eventos %s?' % n, _sv(p['sv']), todos_sv)
+        if p.get('ev', 0) >= 8:
+            e = int(p['ev'])
+            q('¿Cuántos eventos lleva %s en la temporada?' % n, str(e), [str(max(1, e + d)) for d in (-9, -5, -3, 4, 6, 11)])
+    # las reglas (de comun/rangos.py: la fuente de los rangos)
+    try:
+        from comun import rangos as R
+        q('¿Cuál es el rango más alto de la Liga?', R.ORDEN[0], R.ORDEN[1:])
+        q('¿Desde qué Score se es rango %s?' % R.UMBRAL[0][0], str(R.UMBRAL[0][1]), [str(t) for _, t in R.UMBRAL[1:]] + ['90', '95'])
+    except Exception:                                          # noqa: BLE001
+        pass
+    return out
+
+
+def _uno(lado):
+    """El nombre de un lado de una batalla si es UNA persona (los de equipos traen comas). Pura."""
+    s = str(lado or '')
+    return '' if ',' in s or ' y ' in s.lower() or not _limpio(s) else _limpio(s)
+
+
+def recuerdas(llaves, rnd=None):
+    """Las finales de verdad de la T1 (`datos/llaves_t1.json`): quién la ganó y a quién le ganó. `[{p, ops, ok}]`. Pura."""
+    rnd = rnd or random.Random(2)
+    out = []
+    for ll in sorted((llaves or {}).values(), key=lambda x: str(x.get('dia') or '')):
+        rondas = ll.get('rondas') or []
+        if not rondas or 'final' not in str(rondas[-1].get('r') or '').lower():
+            continue
+        fin = (rondas[-1].get('b') or [None])[0]
+        if not fin or not isinstance(fin, list) or len(fin[0] or []) != 2:
+            continue
+        a, b = (_uno(x) for x in fin[0])
+        g = _uno(fin[1])
+        if not (a and b and g) or g not in (a, b):
+            continue
+        perdio = b if g == a else a
+        otros = [_uno(x) for r in rondas[:-1] for bat in (r.get('b') or []) for x in (bat[0] or [])]
+        otros = [o for o in otros if o and o not in (a, b)]
+        ev = '%s (%s)' % (str(ll.get('nombre') or 'un evento').strip()[:60], ll.get('fecha') or ll.get('dia') or '')
+        c = _cuatro(g, [perdio] + otros, rnd)
+        if c:
+            out.append({'p': '¿Quién ganó la final de %s?' % ev, 'ops': c[0], 'ok': c[1]})
+        c = _cuatro(perdio, otros, rnd)
+        if c:
+            out.append({'p': '¿A quién le ganó %s la final de %s?' % (g, ev), 'ops': c[0], 'ok': c[1]})
+    return out
+
+
+def adivina(pool, paises, banderas=None):
+    """Gente con `MIN_EV_ADIVINA` eventos o más, con sus cuatro pistas y cómo se la puede escribir. `[{n, alias, pistas}]`. Pura."""
+    out = []
+    for p in pool:
+        n = _limpio(p.get('raw'))
+        if (p.get('ev') or 0) < MIN_EV_ADIVINA or not n or not p.get('cc') or not p.get('sv') or len(n) < 3:
+            continue
+        pais = paises.get(p['cc'], p['cc'].upper())
+        pistas = ['Es de %s.' % pais, 'Juega sobre todo en %s.' % _sv(p['sv']),
+                  'En la temporada lleva %d eventos y %d %s.' % (p['ev'], p.get('pod') or 0, 'podio' if (p.get('pod') or 0) == 1 else 'podios'),
+                  'Su AKA empieza con «%s» y tiene %d letras.' % (n[0].upper(), len(n.replace(' ', '')))]
+        alias = list(dict.fromkeys(x for x in (n, _limpio(p.get('full')), n.replace(' ', '')) if x))
+        out.append({'n': n, 'alias': alias, 'pistas': pistas})
+    return out
+
+
+def banco():
+    pool = _json('datos', 'temporada_pool.json', defecto=[]) or []
+    paises = _json('bot', 'paginas', 'og', 'pais', 'nombres.json', defecto={}) or {}
+    llaves = _json('datos', 'llaves_t1.json', defecto={}) or {}
+    return {'kahoot': kahoot(pool, paises), 'recuerdas': recuerdas(llaves), 'adivina': adivina(pool, paises)}
+
+
+def _pedir(cuerpo):
+    import requests
+    import clave_ciclo as CC
+    import fotos as F
+    tok = F.env('DISCORD_TOKEN', obligatorio=False)
+    if not tok:
+        print('sin DISCORD_TOKEN')
+        return None
+    r = requests.post(WORKER + '/avisos/juegos-ulaya', data=json.dumps(cuerpo, ensure_ascii=False).encode('utf-8'),
+                      headers={'x-lg-ciclo': CC.clave(tok), 'content-type': 'application/json'}, timeout=120)
+    try:
+        return r.status_code, r.json()
+    except ValueError:
+        return r.status_code, {'error': r.content.decode('utf-8', 'replace')[:120]}
+
+
+def _self_check():
+    mal = 0
+
+    def ok(c, que):
+        nonlocal mal
+        mal += not c
+        print('   %s %s' % ('✅' if c else '❌', que))
+    js = io.open(os.path.join(AQUI, 'juegos_ulaya.js'), encoding='utf-8').read()
+    dias = {'dom': 0, 'lun': 1, 'mar': 2, 'mie': 3, 'jue': 4, 'vie': 5, 'sab': 6}
+    for k, (d, h, t) in AGENDA.items():
+        hh = int(h.split()[0]) % 12 + (12 if 'PM' in h else 0)
+        ok(re.search(r"\{ k: '%s', semana: %d, hora: %d, t: '%s'" % (k, dias[d], hh, re.escape(t)), js) is not None,
+           '%s: el mismo día, la misma hora y el mismo nombre en bot/juegos_ulaya.js' % t)
+    act = _json('datos', 'actividades_dra.json', defecto={}) or {}
+    ul = {(d, f[0], f[1]) for d, fs in (act.get('semana') or {}).items() for f in fs if len(f) > 3 and f[3] == 'ULAYA'}
+    ok(ul == {(d, h, t) for d, h, t in AGENDA.values()}, 'y los del flyer (datos/actividades_dra.json) que hostea ULAYA son esos tres')
+    pool = [{'raw': 'Uno 🇦🇷', 'full': 'Uno', 'cc': 'ar', 'sv': 'FFA', 'ev': 30, 'pod': 9, 'pos': 1},
+            {'raw': 'Dos', 'cc': 'cl', 'sv': 'DRA', 'ev': 20, 'pod': 4, 'pos': 2},
+            {'raw': 'Tres', 'cc': 'co', 'sv': 'SR', 'ev': 12, 'pod': 2, 'pos': 3},
+            {'raw': 'Cuatro', 'cc': 'mx', 'sv': 'FRZ', 'ev': 9, 'pod': 1, 'pos': 4},
+            {'raw': 'Cinco', 'cc': 'pe', 'sv': 'WOF', 'ev': 3, 'pod': 0, 'pos': 5}]
+    paises = {'ar': 'Argentina', 'cl': 'Chile', 'co': 'Colombia', 'mx': 'México', 'pe': 'Perú'}
+    k = kahoot(pool, paises)
+    ok(k and all(len(q['ops']) == 4 and len(set(q['ops'])) == 4 and 0 <= q['ok'] < 4 for q in k), 'Kahoot: cuatro opciones distintas y una correcta')
+    q1 = next((q for q in k if q['p'].startswith('¿Quién es el #1')), None)
+    ok(q1 and q1['ops'][q1['ok']] == 'Uno', 'el #1 es el de pos 1, y sin la bandera en el nombre')
+    qp = next((q for q in k if q['p'] == '¿De qué país es Dos?'), None)
+    ok(qp and qp['ops'][qp['ok']] == 'Chile', '«¿De qué país es…?», con el país de verdad')
+    ll = {'1': {'nombre': 'COPA X', 'fecha': '01/10', 'rondas': [
+        {'r': 'Semifinales', 'b': [[['Uno', 'Tres'], 'Uno', ''], [['Dos', 'Cuatro'], 'Dos', '']]},
+        {'r': 'Cuartos', 'b': [[['Cinco', 'Seis'], 'Cinco', '']]},
+        {'r': 'Final', 'b': [[['Uno', 'Dos'], 'Uno', '']]}]},
+        '2': {'nombre': 'DUO', 'rondas': [{'r': 'Final', 'b': [[['A, B', 'C, D'], 'A, B', '']]}]}}
+    r = recuerdas(ll)
+    ok(len(r) == 2 and r[0]['ops'][r[0]['ok']] == 'Uno' and r[1]['ops'][r[1]['ok']] == 'Dos' and 'COPA X (01/10)' in r[0]['p'],
+       '¿Recuerdas cuando…?: quién ganó la final y a quién le ganó; las de equipos no')
+    a = adivina(pool, paises)
+    ok([x['n'] for x in a] == ['Uno', 'Dos', 'Tres', 'Cuatro'] and all(len(x['pistas']) == 4 for x in a)
+       and a[0]['pistas'][0] == 'Es de Argentina.' and a[0]['pistas'][3].startswith('Su AKA empieza con «U» y tiene 3'),
+       'Adivina: sólo con 8 eventos o más, con sus cuatro pistas')
+    ok(not any('—' in json.dumps(x, ensure_ascii=False) for x in k + r + a), 'sin rayas largas')
+    print('   todo bien' if not mal else '   %d mal' % mal)
+    return mal
+
+
+def main(argv):
+    if '--auto' in argv:
+        return 1 if _self_check() else 0
+    if '--estado' in argv:
+        r = _pedir({'accion': 'estado'})
+        print(json.dumps(r[1] if r else {}, ensure_ascii=False, indent=1))
+        return 0
+    b = banco()
+    print('banco: %d de Kahoot · %d de ¿Recuerdas cuando…? · %d para Adivina' % (len(b['kahoot']), len(b['recuerdas']), len(b['adivina'])))
+    rnd = random.Random()
+    for k in ('kahoot', 'recuerdas'):
+        for q in rnd.sample(b[k], min(3, len(b[k]))):
+            print('  [%s] %s  →  %s   (%s)' % (k, q['p'], q['ops'][q['ok']], ' · '.join(q['ops'])))
+    for x in rnd.sample(b['adivina'], min(2, len(b['adivina']))):
+        print('  [adivina] %s: %s' % (x['n'], ' | '.join(x['pistas'])))
+    if '--subir' in argv:
+        r = _pedir(dict(b, accion='banco'))
+        print('subido:', json.dumps(r[1].get('banco') if r else {}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

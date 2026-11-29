@@ -68,6 +68,8 @@ import * as RG from './regreso.js';
 import * as TDC from './tienda_dc.js';
 // 🎯 la dinámica del día en 🎯˚┊dinamicas-y-retos de DRA (28/11/2026). Apagada: bot/dinamicas.js
 import * as DIN from './dinamicas.js';
+// 🎮 los juegos que hostea ULAYA (29/11/2026): Kahoot de la Liga, Adivina el freestyler, ¿Recuerdas cuando…? Ver bot/juegos_ulaya.js
+import * as JU from './juegos_ulaya.js';
 // ✅ verificarse en #verificate-aqui (28/11/2026): los AKA tomados, la historia, las invitaciones y los saludos
 import * as VD from './verificar_dc.js';
 import * as LIV from './ligas_vivo.js';
@@ -4034,7 +4036,7 @@ const RUTAS = {
   '/avisos/tienda-efectos': 'POST', '/avisos/tienda-efectos-acomodar': 'POST',
   '/avisos/tienda-arte': 'POST', '/avisos/tienda-arte-subir': 'POST', '/avisos/imagen-prueba': 'POST', '/avisos/tienda-uso': 'GET',
   // 🛍️ la Tienda en el canal de DRA (28/11/2026), con la clave del ciclo: prender, apagar, mirar (`bot/tienda_discord.py`)
-  '/avisos/tienda-discord': 'POST', '/avisos/dinamica-dc': 'POST',
+  '/avisos/tienda-discord': 'POST', '/avisos/dinamica-dc': 'POST', '/avisos/juegos-ulaya': 'POST',
   // 🆕 el relanzamiento: cerrar varias y avisarle a su gente, con la clave del ciclo (`bot/crews_vivas.py --cerrar`).
   // ⚠️ Sin esta línea la ruta da 404 aunque su manejador exista: pasó el 29/10/2026
   '/avisos/crews-cerrar': 'POST',
@@ -4858,6 +4860,8 @@ export function nuevoDiaAviso(n, hoy, caja) {
 export const REF_MAX = 10;
 export const REF_PDT = 250;
 export const REF_XP = 150;
+//: 🎮 la XP del Pase por jugar una actividad de DRA (los juegos de ULAYA, bot/juegos_ulaya.js `XP`): una «Tarea» `act:<ronda>`
+export const ACT_XP = JU.XP;
 export const REF_BIEN = 500;
 //: 🥇 EL PADRINO (Dlx, 20/11/2026: «250 PdT y un Drop»): cuando alguien que llegó con tu link juega su PRIMER evento de la
 //: Liga, esto y un Drop básico, una vez por invitado (sólo los que ya cuentan, dentro del tope). Ver `refJugo()`
@@ -7672,7 +7676,7 @@ export async function rutaAvisos(req, env, ruta) {
   }
   // 🌱 las 34 de antes, una vez: lo manda el ciclo, con su clave (`bot/crews_vivas.py --sembrar`); y 🪪 quiénes de las
   // crews no están verificados, cada corrida (`bot/crews_verificar.py`)
-  if (ruta === '/avisos/crews-sembrar' || ruta === '/avisos/crews-siglas' || ruta === '/avisos/crews-verificar' || ruta === '/avisos/crews-tiers' || ruta === '/avisos/crews-cerrar' || ruta === '/avisos/tienda-catalogo' || ruta === '/avisos/tienda-sobrepago' || ruta === '/avisos/tienda-efectos' || ruta === '/avisos/tienda-efectos-acomodar' || ruta === '/avisos/tienda-discord' || ruta === '/avisos/dinamica-dc') {
+  if (ruta === '/avisos/crews-sembrar' || ruta === '/avisos/crews-siglas' || ruta === '/avisos/crews-verificar' || ruta === '/avisos/crews-tiers' || ruta === '/avisos/crews-cerrar' || ruta === '/avisos/tienda-catalogo' || ruta === '/avisos/tienda-sobrepago' || ruta === '/avisos/tienda-efectos' || ruta === '/avisos/tienda-efectos-acomodar' || ruta === '/avisos/tienda-discord' || ruta === '/avisos/dinamica-dc' || ruta === '/avisos/juegos-ulaya') {
     const k = req.headers.get('x-lg-ciclo') || '';
     if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
     const crudo = await req.text();
@@ -9378,6 +9382,8 @@ export async function vigilar(env, servidores, dueno, dormido) {
     dormido || new Date().getUTCMinutes() % 5 ? null : pedir('/tienda-dc-vuelta', {}),
     // 🎯 y la dinámica del día (apagada, lee una fila y se va). Ver bot/dinamicas.js
     dormido || new Date().getUTCMinutes() % 5 !== 2 ? null : pedir('/dinamica-dc-vuelta', {}),
+    // 🎮 y los juegos de ULAYA, cada minuto (apagados, leen una fila y se van). Ver bot/juegos_ulaya.js
+    dormido ? null : pedir('/juegos-vuelta', {}),
   ]);
 }
 
@@ -11039,6 +11045,10 @@ export class Avisos {
       if (ruta === '/tienda-dc-vuelta') return json(await TDC.vuelta(this, Date.now()));
       if (ruta === '/dinamica-dc') { const r = await DIN.ruta(this, d, Date.now()); return json(r, r.estado || 200); }
       if (ruta === '/dinamica-dc-vuelta') return json(await DIN.vuelta(this, Date.now()));
+      if (ruta === '/juegos-ulaya') { const r = await JU.ruta(this, d, Date.now()); return json(r, r.estado || 200); }
+      if (ruta === '/juegos-vuelta') return json(await JU.vuelta(this, Date.now()));
+      // 🎮 lo que contesta cada uno (un botón o el formulario de «Adivina»): sólo del Worker, que pone quién es
+      if (ruta === '/juegos-resp') return json(d && d.texto !== undefined ? JU.adivinar(this, d, Date.now()) : JU.responder(this, d, Date.now()));
       if (ruta === '/crew-dueno') {
         const r = CW.crewDueno(this, d);
         if (r.viejos) await this.borrarLogosCrew(r.viejos);
@@ -18344,6 +18354,18 @@ export class Avisos {
    * ✅ ¿Ya cuenta? Se verificó (es Miembro de DRA) y llegó al nivel 1 del Pase. Lo llama `paseRevisar()` cada vez que le
    * anota una Tarea, y `refLlegue()`. Paga una sola vez: cada pago tiene su clave
    */
+  /** 🎮 La XP de jugar una actividad (`act:<ronda>`, una vez por ronda): sólo Miembros de DRA, como las Tareas. `true` si la dio */
+  paseActividad(quien, tarea, ahora = Date.now()) {
+    const P = this.paseDatos();
+    if (!P || !P.cfg || !P.miembros.has(String(quien)) || !/^act:/.test(String(tarea))) return false;
+    const w = this.sql.exec('INSERT OR IGNORE INTO pase_hecho (quien, temp, sem, tarea, t) VALUES (?, ?, ?, ?, ?)', String(quien), P.cfg.temp, 'act', String(tarea), ahora);
+    if (!w || !w.rowsWritten) return false;
+    this.nivSucio(String(quien));
+    this.pxpOlvidar();
+    try { this.premiarPase(String(quien)); } catch (e) { /* el nivel lo arregla la vuelta */ }
+    return true;
+  }
+
   refRevisar(quien) {
     let r;
     try { r = this.sql.exec('SELECT de FROM referidos WHERE quien = ? AND cumple = 0', String(quien)).toArray()[0]; } catch (e) { return; }
@@ -21700,7 +21722,7 @@ export class Avisos {
     const pr = this.pasePremium(quien, cfg.temp);
     let xp = 0;
     for (const r of this.sql.exec('SELECT tarea, t FROM pase_hecho WHERE quien = ? AND temp = ?', quien, cfg.temp).toArray()) {
-      xp += this.paseVale(cfg, cfg.xp[r.tarea] || 0, r.t, pr);
+      xp += this.paseVale(cfg, cfg.xp[r.tarea] || (String(r.tarea).startsWith('act:') ? ACT_XP : 0), r.t, pr);
     }
     return xp;
   }
@@ -21747,7 +21769,7 @@ export class Avisos {
     prs[DUENO] = [0, null];
     const out = {};
     for (const r of this.sql.exec('SELECT quien, tarea, t FROM pase_hecho WHERE temp = ?', cfg.temp).toArray()) {
-      out[r.quien] = (out[r.quien] || 0) + this.paseVale(cfg, cfg.xp[r.tarea] || 0, r.t, prs[r.quien] || null);
+      out[r.quien] = (out[r.quien] || 0) + this.paseVale(cfg, cfg.xp[r.tarea] || (String(r.tarea).startsWith('act:') ? ACT_XP : 0), r.t, prs[r.quien] || null);
     }
     return out;
   }

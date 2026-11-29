@@ -5939,6 +5939,17 @@ export default {
         if (esperarPm) return espera(esperarPm);
         return PRS.enviarModal(i, env, ctx, ayudaPRS(env));
       }
+      // 🎮 «Adivinar» de los juegos de ULAYA (`jul:m:<juego>:<día>:<r>`): el objeto mira si acertó. Ver bot/juegos_ulaya.js
+      if (que === 'jul') {
+        const esperarJm = frenado(idDe(i), 'click');
+        if (esperarJm) return espera(esperarJm);
+        const pj = String((i.data && i.data.custom_id) || '').split(':');
+        const texto = String(((((i.data && i.data.components) || [])[0] || {}).components || [{}])[0].value || '').slice(0, 40);
+        return pensandoYEditar(i, ctx, async () => {
+          const r = await alObjeto(env, 'juegos-resp', { quien: idDe(i), ronda: pj[2] + ':' + pj[3], r: Number(pj[4]), texto });
+          return V.avisoMsg((r && r.txt) || 'No pude: prueba de nuevo.');
+        });
+      }
       if (que !== 'vm') return aviso('Ya no pude leer eso: prueba de nuevo.');
       const esperarVm = frenado(idDe(i), 'click');
       if (esperarVm) return espera(esperarVm);
@@ -6170,6 +6181,25 @@ export default {
         const esperarF = frenado(idDe(i), 'click');
         if (esperarF) return espera(esperarF);
         return FO.botonWorker(i, env, ctx, { aviso, crewUnirme: (cid) => crewComando(i, env, 'unirme', { nombre: cid }) });
+      }
+
+      // ── 🎮 los juegos de ULAYA (29/11/2026): `jul:r:<juego>:<día>:<n>:<op>` contesta una pregunta y `jul:g:<juego>:<día>:<r>`
+      // abre «Adivinar». Lo que pasó, sólo a quien toca (efímero); las reglas y el puntaje los pone el objeto. bot/juegos_ulaya.js
+      if (que === 'jul') {
+        const esperarJ = frenado(idDe(i), 'click');
+        if (esperarJ) return espera(esperarJ);
+        const pj = id.split(':');
+        const ronda = pj[2] + ':' + pj[3];
+        if (pj[1] === 'g') {
+          return new Response(JSON.stringify({ type: 9, data: { custom_id: ('jul:m:' + ronda + ':' + pj[4]).slice(0, 100), title: '🕵️ ¿Quién es?',
+            components: [{ type: 1, components: [{ type: 4, custom_id: 'aka', style: 1, label: 'Su AKA', required: true, min_length: 1, max_length: 40,
+              placeholder: 'Escribe el AKA, como sale en la Liga' }] }] } }), { headers: { 'content-type': 'application/json' } });
+        }
+        if (pj[1] !== 'r') return aviso('Ese botón ya no anda.');
+        return pensandoYEditar(i, ctx, async () => {
+          const r = await alObjeto(env, 'juegos-resp', { quien: idDe(i), ronda, n: Number(pj[4]), op: Number(pj[5]) });
+          return V.avisoMsg((r && r.txt) || 'No pude: prueba de nuevo.');
+        });
       }
 
       if (que === 'bzn') {
