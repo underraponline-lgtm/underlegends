@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-11-29T06:29:57Z",
+ "t": "2026-11-29T07:01:10Z",
  "sv": {
   "SR": {
    "filas": [
@@ -755,6 +755,13 @@
      "Provenza"
     ],
     [
+     "Erian",
+     "pa",
+     4785,
+     615,
+     "Erian"
+    ],
+    [
      "Abyssus",
      "pa",
      4725,
@@ -762,17 +769,10 @@
      "Abyssus"
     ],
     [
-     "Erian",
-     "pa",
-     4410,
-     240,
-     "Erian"
-    ],
-    [
      "OG",
      "ve",
-     4095,
-     0,
+     4595,
+     500,
      "OG"
     ],
     [
@@ -930,6 +930,13 @@
      "OKAM"
     ],
     [
+     "Ax",
+     "ve",
+     1620,
+     410,
+     "Xubaru"
+    ],
+    [
      "Gocho",
      "ve",
      1500,
@@ -949,13 +956,6 @@
      1370,
      0,
      "Benjixo"
-    ],
-    [
-     "Ax",
-     "ve",
-     1320,
-     110,
-     "Xubaru"
     ],
     [
      "AGUSTIN LA RELIQUIA",
@@ -1019,6 +1019,13 @@
      1024,
      0,
      "LEWITO"
+    ],
+    [
+     "Nacioenmilan",
+     "it",
+     1000,
+     700,
+     "Deuxs"
     ],
     [
      "Trot",
@@ -1152,13 +1159,6 @@
      700,
      300,
      "Julda"
-    ],
-    [
-     "Nacioenmilan",
-     "it",
-     700,
-     400,
-     "Deuxs"
     ],
     [
      "Chop",
@@ -2424,6 +2424,35 @@
        "Dynoco",
        "Subcampeón",
        150
+      ]
+     ],
+     "fuera": []
+    },
+    {
+     "n": null,
+     "evento": "Mmlo Trecemilveces",
+     "dia": "2026-11-29",
+     "rango": "plata iii",
+     "puntos": [
+      [
+       "OG",
+       "Campeón",
+       500
+      ],
+      [
+       "Erian",
+       "Subcampeón",
+       375
+      ],
+      [
+       "Xubaru",
+       "Tercero",
+       300
+      ],
+      [
+       "Deuxs",
+       "Tercero",
+       300
       ]
      ],
      "fuera": []
