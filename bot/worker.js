@@ -5865,12 +5865,15 @@ export default {
       // ⚔️ Y EL RANKING DE DUELOS (29/10/2026), al abrir Duelos: el lobby se pasó de su tope (`bot/subir_web.py`)
       // 📅 Y LA TEMPORADA ENTERA DEL CALENDARIO (29/10/2026), al abrir Eventos o una llave: el lobby trae sólo 4 semanas
       // ⚔️ Y LAS ÚLTIMAS BATALLAS DEL RANKING ELO (09/11/2026), al abrir Divisiones: el lobby se pasó de su tope otra vez
+      // 🧑 Y LAS CARAS DE QUIENES QUEDAN FUERA DE LA TABLA (29/11/2026, `CLAVE_CARAS` de bot/subir_web.py): eran `avs` del
+      // lobby, que se pasó de su tope por cuarta vez por ellas. La página las guarda un día (`pedirCaras()` de paginas/datos.js)
       if (ruta === '/perfiles' || ruta === '/llaves' || ruta === '/muro' || ruta === '/ligas' || ruta === '/salon' || ruta === '/tags' || ruta === '/semanas'
-        || ruta === '/competencias' || ruta === '/duelos' || ruta === '/calendario' || ruta === '/divisiones') {
+        || ruta === '/competencias' || ruta === '/duelos' || ruta === '/calendario' || ruta === '/divisiones' || ruta === '/caras') {
         const crudo = await env.KV.get(ruta === '/llaves' ? 'web:llaves' : ruta === '/muro' ? 'web:muro'
           : ruta === '/ligas' ? 'web:ligas' : ruta === '/salon' ? 'web:salon' : ruta === '/tags' ? 'web:tags' : ruta === '/semanas' ? 'web:semanas'
             : ruta === '/competencias' ? 'web:competencias' : ruta === '/duelos' ? 'web:duelos'
-              : ruta === '/calendario' ? 'web:calendario' : ruta === '/divisiones' ? 'web:divisiones' : 'web:perfiles');
+              : ruta === '/calendario' ? 'web:calendario' : ruta === '/divisiones' ? 'web:divisiones'
+                : ruta === '/caras' ? 'web:caras' : 'web:perfiles');
         return new Response(crudo || '{}', {
           status: crudo ? 200 : 404,
           headers: {

@@ -1833,6 +1833,81 @@ console.log('\nEL PROXY DE PAGES DEJA PASAR TODO LO QUE LA PÁGINA PIDE\n');
   globalThis.fetch = antes;
 }
 
+console.log('\nLAS CARAS DE FUERA DE LA TABLA, APARTE DEL LOBBY\n');
+
+// 🧑 (29/11/2026) `avs` salió del lobby a `/api/caras` (el lobby se pasó de su tope por cuarta vez por ellas): la página
+// las pide, las guarda un día y las pone en `D.avs`, donde las leían liga.js y `kAvs()`. Se corren comun.js y datos.js de
+// verdad, en un contexto aparte con un localStorage y un fetch de mentira
+{
+  const vm = await import('node:vm');
+  const { readFileSync } = await import('node:fs');
+  const arma = (guardado, contesta) => {
+    const ls = guardado ? { 'lg:caras': JSON.stringify(guardado) } : {};
+    const pedidos = [];
+    let pintadas = 0;
+    // ⚠️ con el `Date` de acá: estas pruebas corren con el reloj fijo (`RELOJ`), y lo guardado se fecha con él
+    const c = { console, Date, setTimeout, clearTimeout, setInterval: () => 0, clearInterval: () => {}, addEventListener() {}, dispatchEvent() {},
+      localStorage: { getItem: (k) => (k in ls ? ls[k] : null), setItem: (k, v) => { ls[k] = String(v); }, removeItem: (k) => { delete ls[k]; } },
+      document: { addEventListener() {}, visibilityState: 'visible', querySelector: () => null, getElementById: () => null },
+      location: { hash: '', search: '', pathname: '/', href: 'https://underlegends.pages.dev/' }, navigator: { userAgent: '' },
+      fetch: async (u) => { pedidos.push(String(u)); return contesta(String(u)); }, Response };
+    c.window = c;
+    vm.createContext(c);
+    for (const f of ['comun.js', 'datos.js']) vm.runInContext(readFileSync(new URL('paginas/' + f, import.meta.url), 'utf8'), c, { filename: f });
+    // `normK` es de nucleo.js, que no se corre acá (arranca la página entera): se trae su definición tal cual
+    vm.runInContext(/var normK = function[\s\S]*?\n\};/.exec(readFileSync(new URL('paginas/nucleo.js', import.meta.url), 'utf8'))[0], c);
+    // `pintaDatos` es de nucleo.js: acá sólo se cuenta que se llame
+    c.pintaDatos = () => { pintadas++; };
+    return { c, ls, pedidos, pintadas: () => pintadas, lobby: (d) => vm.runInContext('D = taparLobby(' + JSON.stringify(d) + '); D', c) };
+  };
+  const espera = () => new Promise((r) => setTimeout(r, 20));
+  const AVS = [['Rubik', '700000000000000001/a1b2c3']];
+  const bien = () => new Response(JSON.stringify({ v: 'v2', avs: AVS }), { status: 200 });
+  // 1) sin nada guardado: el lobby llega sin caras, se piden, se guardan y la página se vuelve a dibujar con un `D` nuevo
+  let P = arma(null, bien);
+  let d0 = P.lobby({ tabla: [], caras_v: 'v2' });
+  await espera();
+  const D1 = vm.runInContext('D', P.c);
+  const g = JSON.parse(P.ls['lg:caras'] || 'null');
+  ok('sin caras guardadas: las pide a /api/caras, las guarda con su huella y la página se vuelve a dibujar con un D nuevo',
+     P.pedidos.filter((u) => u === '/api/caras').length === 1 && g && g.v === 'v2' && g.avs[0][0] === 'Rubik'
+     && D1 !== d0 && D1.avs && D1.avs[0][0] === 'Rubik' && P.pintadas() === 1, JSON.stringify({ p: P.pedidos, g, n: P.pintadas() }));
+  // 2) guardadas hace una hora, con la misma huella: no se pide nada y el lobby ya sale con ellas
+  P = arma({ t: Date.now() - 3600000, v: 'v2', avs: AVS }, bien);
+  d0 = P.lobby({ tabla: [], caras_v: 'v2' });
+  await espera();
+  ok('guardadas con la misma huella y de hoy: el lobby ya sale con ellas y no se pide nada',
+     P.pedidos.length === 0 && d0.avs && d0.avs[0][0] === 'Rubik' && P.pintadas() === 0, JSON.stringify(P.pedidos));
+  // 3) huella distinta, o de hace más de un día: salen las guardadas mientras tanto y se piden de nuevo
+  P = arma({ t: Date.now() - 3600000, v: 'v1', avs: [['Vieja', '1/x']] }, bien);
+  d0 = P.lobby({ tabla: [], caras_v: 'v2' });
+  const conVieja = !!(d0.avs && d0.avs[0][0] === 'Vieja');
+  await espera();
+  const P2 = arma({ t: Date.now() - 25 * 3600000, v: 'v2', avs: AVS }, bien);
+  P2.lobby({ tabla: [], caras_v: 'v2' });
+  await espera();
+  ok('con otra huella salen las guardadas mientras tanto y se piden las nuevas; y pasado el día, también',
+     conVieja && P.pedidos.length === 1 && vm.runInContext('D.avs[0][0]', P.c) === 'Rubik' && P2.pedidos.length === 1,
+     JSON.stringify({ conVieja, p: P.pedidos, p2: P2.pedidos }));
+  // 4) si /api/caras falla: la página anda igual (sin caras: las iniciales), sin guardar nada ni dibujar de nuevo
+  P = arma(null, () => new Response('no', { status: 503 }));
+  d0 = P.lobby({ tabla: [{ n: 'Ana', k: 'ana' }], caras_v: 'v2' });
+  await espera();
+  ok('si /api/caras falla, la página anda igual: sin caras, sin guardar nada y sin volver a dibujar',
+     d0.tabla.length === 1 && !d0.avs && !P.ls['lg:caras'] && P.pintadas() === 0 && vm.runInContext('D', P.c) === d0);
+  // 5) un lobby viejo que todavía trae `avs` manda el suyo y no se pide nada (mientras se despliega)
+  P = arma(null, bien);
+  d0 = P.lobby({ tabla: [], avs: [['Del lobby', '2/y']] });
+  await espera();
+  ok('un lobby viejo que todavía trae `avs` manda el suyo y no se pide nada', P.pedidos.length === 0 && d0.avs[0][0] === 'Del lobby');
+  // 6) y `kAvs()` —quién es un nombre de la llave en vivo— las encuentra en `D.avs`, como cuando venían en el lobby
+  P = arma({ t: Date.now(), v: 'v2', avs: AVS }, bien);
+  P.lobby({ tabla: [], caras_v: 'v2' });
+  const kav = vm.runInContext("typeof normK === 'function' ? kAvs('Rubik') : 'sin normK'", P.c);
+  ok('y `kAvs()` (la llave en vivo) encuentra a quien está fuera de la tabla en `D.avs`, como cuando venían en el lobby',
+     kav === 'rubik', String(kav));
+}
+
 console.log('\nMIS REDES EN MI PERFIL\n');
 
 {
@@ -3343,6 +3418,14 @@ console.log('\n🗳️ ¿QUIÉN GANA LA LIGA?\n');
   delete PUESTO['web:ligas'];
   r = await worker.fetch(new Request('https://x/ligas'), env, ctx);
   ok('y sin detalle todavía, 404 (la página sigue con la tabla)', r.status === 404);
+  // 🧑 las caras de fuera de la tabla, aparte del lobby (29/11/2026, `CLAVE_CARAS` de bot/subir_web.py): igual, tal cual
+  PUESTO['web:caras'] = JSON.stringify({ v: 'ab12cd34', avs: [['Rubik', '700000000000000001/a1b2c3']] });
+  r = await worker.fetch(new Request('https://x/caras'), env, ctx);
+  const crs = r.status === 200 ? JSON.parse(await r.text()) : null;
+  ok('/caras devuelve las caras de fuera de la tabla tal cual están en KV (web:caras)', crs && crs.v === 'ab12cd34' && crs.avs[0][0] === 'Rubik');
+  delete PUESTO['web:caras'];
+  r = await worker.fetch(new Request('https://x/caras'), env, ctx);
+  ok('y sin caras todavía, 404 (la página sigue con las iniciales)', r.status === 404);
   // y el proxy de Pages las deja pasar (una lista cerrada: sin esto, la página pide y recibe 404)
   const { default: proxy } = await import('./paginas/_worker.js');
   let fue = null;

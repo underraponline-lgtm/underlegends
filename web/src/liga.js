@@ -266,7 +266,9 @@ export class Liga {
         return f ? { n: f.n, k: f.k, cc: f.cc, sv: f.sv, pts: c[1] || 0, caz: f.caz || 0, czd: f.czd || 0, sob: f.sob || 0 } : null;
       }).filter(Boolean);
     }
-    // 🧑 las caras de quienes jugaron y quedan fuera de la tabla (`avs` del payload, ver `subir_web.py`): por nombre
+    // 🧑 las caras de quienes jugaron y quedan fuera de la tabla (`avs`, ver `subir_web.py`): por nombre. ⚠️ Desde el
+    // 29/11/2026 no vienen en el lobby sino de `/api/caras`, y las pone en `D.avs` `pedirCaras()` de bot/paginas/datos.js:
+    // pueden llegar después, y entonces la Liga se rehace con un `D` nuevo
     this.A = {};
     (D.avs || []).forEach(([n, av]) => { if (n && av) this.A[limpio(n).toLowerCase()] = av; });
     // 👥 y las de quienes organizan sin estar en la tabla (`orgp`, 14/10/2026): ver `orgsDe()`

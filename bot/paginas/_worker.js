@@ -1288,6 +1288,17 @@ export default {
         { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=60, stale-while-revalidate=120' }, false);
     }
 
+    // 🧑 LAS CARAS DE QUIENES QUEDAN FUERA DE LA TABLA (29/11/2026): eran `avs` del lobby, y se fueron a su ruta porque el
+    // lobby se pasó de su tope por cuarta vez por ellas (`CLAVE_CARAS` de bot/subir_web.py). Cambian poco —cuando entra
+    // alguien nuevo o cambia su foto— y la página las guarda un día y las vuelve a pedir sólo si cambió su huella
+    // (`caras_v` del lobby, `pedirCaras()` de datos.js): 10 minutos en el borde alcanzan, y le ahorran al Worker los
+    // pedidos de todas las pestañas que abren a la vez. Datos públicos: viajaban en el lobby
+    if (url.pathname === '/api/caras') {
+      if (req.method !== 'GET') return new Response('no', { status: 405 });
+      return delBorde(ctx, url, 600, () => fetch(ORIGEN + '/caras', { method: 'GET', headers: { accept: 'application/json' } }),
+        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=600' }, false);
+    }
+
     // `/lobby` era la ruta de antes. Se conserva como redirección: es la
     // que está en los commits y en cualquier link ya pasado.
     if (url.pathname === '/lobby' || url.pathname === '/lobby/') {

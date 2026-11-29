@@ -103,8 +103,12 @@ export function ingles(sombra) {
 
   // 👤 los nombres de la Liga, del lobby: con ellos, «La Temporada de Valen» encuentra «La Temporada de {p}». Se vuelve a
   // pasar por toda la página cuando llegan
-  fetch('/api/lobby', { headers: { accept: 'application/json' } }).then((r) => (r.ok ? r.json() : null)).then((L) => {
+  // 🧑 y los de fuera de la tabla, de `/api/caras` (29/11/2026: `avs` salió del lobby, ver bot/subir_web.py). Si eso falla,
+  // con los del lobby igual; si el lobby es uno viejo que todavía las trae, ésas
+  const pide = (u) => fetch(u, { headers: { accept: 'application/json' } }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  Promise.all([pide('/api/lobby'), pide('/api/caras')]).then(([L, C]) => {
     if (!L) return;
+    if (!Array.isArray(L.avs) && C && Array.isArray(C.avs)) L.avs = C.avs;
     rx = rxHuecos(nombresDe(L));
     pasar(sombra);
   }).catch(() => {});

@@ -109,6 +109,17 @@ CLAVE_CALENDARIO = 'web:calendario'
 #: ⚔️ las últimas batallas de cada uno en el Ranking ELO (`/api/divisiones`), aparte del lobby desde el 09/11/2026: las
 #: pide Ranking → Divisiones para «Tus últimas batallas». Ver `divisiones.para_web()` y `batallas_web()`
 CLAVE_DIVISIONES = 'web:divisiones'
+#: 🧑 LAS CARAS DE QUIENES QUEDAN FUERA DE LA TABLA (`/api/caras`), aparte del lobby desde el 29/11/2026: eran `avs`, 12,6 KB
+#: comprimidos de los 52,8 del lobby —un Discord ID y un hash cada una, que no se comprimen— y crecían con cada persona
+#: nueva; el lobby se pasó de su tope por cuarta vez por eso. Cambian poco, así que la página las guarda un día
+#: (`pedirCaras()` de bot/paginas/datos.js) y las vuelve a pedir sólo si cambió `caras_v`, la huella que sí viaja en el lobby
+CLAVE_CARAS = 'web:caras'
+
+
+def _caras_v(avs):
+    """🧑 La huella de `avs` (8 letras), para que la página sepa sin bajarlas si las que guardó siguen valiendo."""
+    import hashlib
+    return hashlib.md5(json.dumps(avs or [], ensure_ascii=False, separators=(',', ':')).encode('utf-8')).hexdigest()[:8]
 
 
 def _nom(s):
@@ -814,7 +825,11 @@ def armar():
         # payload publicado traía el número, el panel del Inicio se rompía con `.filter is not a function`
         'n_oficiales': sum(1 for p in pool if p.get('raw') and not p.get('fc')),
         'tabla': tabla,
-        'avs': avs_fuera,
+        # 🧑 `avs` YA NO VIAJA ACÁ (29/11/2026): va a `CLAVE_CARAS` (ver `main()`), y en el lobby sólo su huella, para que
+        # la página sepa si las que guardó siguen valiendo. La página las vuelve a poner en `D.avs` al llegar, así que
+        # quien las leía (liga.js, datos.js) no cambia
+        'caras_v': _caras_v(avs_fuera),
+        '_caras': avs_fuera,
         'proximos': prox,
         # 🔑 cuánto sigue «en vivo» un evento que empezó sin llave a la vista:
         # la página lo lee de acá y no lo escribe (ver `VENTANA_VIVO`)
@@ -834,7 +849,7 @@ def armar():
         # (Dlx, 28/09/2026). Ver `_orgs()`.
         'orgs': _orgs_pago,
         # 👥 y el nombre y la cara de los que organizan sin estar en la tabla (staff, o fuera de las 200): `{clave:
-        # [nombre, cara]}`, la cara como en `avs` (`Liga.orgsDe()`)
+        # [nombre, cara]}`, la cara como en `avs` (`Liga.orgsDe()`; `avs` va aparte, a `CLAVE_CARAS`)
         'orgp': _orgp,
         # ✨ los que llegaron al nivel del Pase que hace brillar su carta en las llaves (`pase.NIVEL_BRILLO`, 18/10/2026)
         'brillan': _brillan(tabla, _pid_k),
@@ -4931,6 +4946,16 @@ def _self_check():
     _due = p.pop('_duelos', None)
     _calf = p.pop('_calendario', None)
     _dvb = p.pop('_divisiones', None)
+    _crs = p.pop('_caras', None)
+    # 🧑 las caras de fuera de la tabla, aparte del lobby (29/11/2026): en el lobby, sólo su huella. ⚠️ Sin red (acá) no
+    # hay ninguna —`_avatares()` las pide a Discord—: lo que se prueba es la forma, y que `avs` ya no esté en el lobby
+    ok('avs' not in p and isinstance(_crs, list) and p.get('caras_v') == _caras_v(_crs)
+       and all(isinstance(x, list) and len(x) == 2 and x[0] and '/' in str(x[1]) for x in _crs)
+       and _caras_v([['A', '1/a']]) != _caras_v([['A', '1/b']]) and len(_caras_v([])) == 8,
+       'las caras de fuera de la tabla van aparte, a `web:caras` (%d, %.1f KB comprimidas); en el lobby, su huella `%s`'
+       % (len(_crs or []), len(__import__('gzip').compress(json.dumps({'v': p.get('caras_v'), 'avs': _crs or []},
+                                                                      ensure_ascii=False, separators=(',', ':')).encode('utf-8'), 9)) / 1024.0,
+          p.get('caras_v')))
     # ⚔️ el Ranking ELO en el lobby, sin `v` ni las últimas batallas: ésas van a `CLAVE_DIVISIONES` (09/11/2026)
     _dvl = p.get('div') or {}
     ok(_dvl.get('m') != 'elo' or ('v' not in _dvl and isinstance(_dvb, dict)
@@ -5422,6 +5447,12 @@ def _self_check():
     # persona nueva), `llaves` 6,5, `mis` 5,3, `div` 4,3, `calendario` 3,3. Se sube a 56.000 para que la CI vuelva a avisar
     # de lo demás; lo que corresponde es sacar `avs` del lobby: cambian poco, así que van en su propia ruta y la página las
     # guarda un día (liga.js y datos.js las leen al armar el mapa de caras)
+    # ✅ Y SE SACÓ EL MISMO 29/11/2026 (`CLAVE_CARAS`, `/api/caras`)... ⚠️ PERO ESTE NÚMERO NO BAJA, Y NO ES QUE NO SIRVIÓ:
+    # esto arma el lobby SIN RED (`_SIN_RED`), y sin red `_avatares()` no trae ninguna cara, así que `avs` acá siempre fue
+    # `[]` —y las filas de la tabla, sin su `av`—. Los 12,6 KB eran del lobby publicado, que es el que pesa en cada visita y
+    # el que sí bajó; lo que mide la CI es lo demás. Medido acá ese día: 53.923 bytes, `tabla` 15,2 KB, `llaves` 6,4, `mis`
+    # 6,1, `div` 5,7, `calendario` 4,2. Por eso el tope se queda en 56.000 en vez de bajar a 50.000 (daría rojo hoy): si
+    # vuelve a pasarse, hay que mudar una de ésas, no las caras
     ok(comp < 56000, 'y pesa poco: %.1f KB comprimido (%.1f KB de JSON)' % (comp / 1024.0, tam / 1024.0))
     ok(_compactas({'temporada': 'a1', 'pais': 'd4'}) == 'a1...d4' and _compactas({}) == '',
        'las versiones de las cartas viajan compactas, en el orden de `CARTAS`')
@@ -5447,6 +5478,7 @@ def main():
     due_det = p.pop('_duelos', None)
     cal_det = p.pop('_calendario', None)
     div_det = p.pop('_divisiones', None)
+    caras_det = p.pop('_caras', None)
     redes_ok = _con_redes(perf) is not None
     print('\n══ LO QUE VA A LA WEB ══\n')
     print('   temporada %s · %d en el padrón del pool' % (p['temporada'],
@@ -5561,6 +5593,14 @@ def main():
         oks = subir(sem_det, solo_si_cambio='--siempre' not in sys.argv, clave=CLAVE_SEMANAS)
         print('   %s' % ('✓ las semanas de cada uno: igual' if oks is None else '✅ las semanas de cada uno, subidas'
                          if oks else '🔴 no pude subir las semanas de cada uno'))
+    # 🧑 LAS CARAS DE FUERA DE LA TABLA, aparte del lobby (29/11/2026): sólo si cambió, que es cuando entra alguien nuevo o
+    # alguien cambia su foto. `v` es la misma huella que viaja en el lobby (`caras_v`): la página la compara con la suya
+    if caras_det is not None:
+        okcr = subir({'v': p.get('caras_v') or _caras_v(caras_det), 'avs': caras_det},
+                     solo_si_cambio='--siempre' not in sys.argv, clave=CLAVE_CARAS)
+        print('   %s' % ('✓ las caras de fuera de la tabla: iguales' if okcr is None else
+                         '✅ las caras de fuera de la tabla, subidas (%d)' % len(caras_det)
+                         if okcr else '🔴 no pude subir las caras de fuera de la tabla'))
     # 📅 LA TEMPORADA ENTERA DEL CALENDARIO, aparte del lobby (que trae sólo desde `cal_desde`): sólo si cambió, que es
     # cuando entra o cambia un evento
     if cal_det is not None:

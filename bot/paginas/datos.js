@@ -44,7 +44,54 @@ function taparLobby(d) {
     (d && d.calendario || []).forEach(function (c) { c.n = evTapado(c.n, c.ll); });
     (d && d.proximos || []).forEach(function (x) { x.nombre = evTapado(x.nombre); });
   } catch (e) { /* nada */ }
+  try { conCaras(d); } catch (e) { /* sin caras: las iniciales */ }
   return d;
+}
+
+/* 🧑 LAS CARAS DE QUIENES QUEDAN FUERA DE LA TABLA, APARTE DEL LOBBY (29/11/2026). Eran `avs` del lobby: un Discord ID
+   y un hash por persona, 12,6 KB comprimidos de 52,8 que no se comprimen y crecían con cada persona nueva, y el lobby
+   se pasó de su tope por cuarta vez por eso (`CLAVE_CARAS` de bot/subir_web.py). Ahora viven en `/api/caras` y acá se
+   guardan un día; el lobby trae sólo su huella (`caras_v`), así que se vuelven a pedir cuando cambió o cuando pasó el
+   día. Al llegar se ponen en `D.avs`, donde las leían siempre (`Liga` de web/src/liga.js, `kAvs()` de acá abajo):
+   nadie más cambia.
+   ⚠️ SI LLEGAN DESPUÉS DEL LOBBY, la página se vuelve a dibujar con ellas (`pintaDatos()`, que avisa `lg:datos`), con un
+   `D` nuevo a propósito: lo que React guarda por `D` se rehace. Y SI FALLAN, la página anda igual: quien está fuera de
+   la tabla sale con su inicial, como cualquiera sin foto.
+   ⚠️ Un lobby viejo que todavía trae `avs` manda el suyo y no se pide nada. */
+var CARAS_LS = 'lg:caras', CARAS_DIA = 24 * 3600000, CARAS_PIDIENDO = false;
+var CARAS = (function () {
+  var c = leerLS(CARAS_LS, null);
+  return c && typeof c === 'object' && Array.isArray(c.avs) && typeof c.t === 'number' ? c : null;
+})();
+function carasVigentes(v) {
+  return !!(CARAS && Date.now() - CARAS.t < CARAS_DIA && (!v || CARAS.v === v));
+}
+function conCaras(d) {
+  if (!d || Array.isArray(d.avs)) return d;
+  // lo guardado, aunque sea viejo: una cara de ayer es mejor que una inicial mientras llegan las de hoy
+  if (CARAS) d.avs = CARAS.avs;
+  if (!carasVigentes(d.caras_v)) pedirCaras();
+  return d;
+}
+function pedirCaras() {
+  if (CARAS_PIDIENDO) return;
+  CARAS_PIDIENDO = true;
+  fetch('/api/caras', { headers: { accept: 'application/json' } })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (c) {
+      CARAS_PIDIENDO = false;
+      if (!c || !Array.isArray(c.avs)) return;
+      // ⚠️ con SU huella (`v`), no con la que pidió el lobby: si el borde dio una copia de hasta 10 minutos atrás, no
+      // coincide con la del lobby y el próximo lobby nuevo las vuelve a pedir, en vez de guardar lo viejo un día entero
+      CARAS = { t: Date.now(), v: String(c.v || ''), avs: c.avs };
+      guardarLS(CARAS_LS, CARAS);
+      // en el lobby si es uno nuevo (trae `caras_v`), o uno que no trajo ninguna; uno viejo que trae las suyas, manda
+      if (D && (D.caras_v || !Array.isArray(D.avs))) {
+        D = Object.assign({}, D, { avs: c.avs });
+        pintaDatos();
+      }
+    })
+    .catch(function () { CARAS_PIDIENDO = false; /* las iniciales, y la próxima vez */ });
 }
 function taparPerfiles(d) {
   try {
