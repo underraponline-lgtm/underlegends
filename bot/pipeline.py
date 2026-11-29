@@ -1480,6 +1480,12 @@ def _lo_barato(correr):
         paso('2b8g3', 'los que vuelven')
         if not corre(['bot/regreso.py', '--ciclo'], callado=True, mostrar=('🔁', '📼', '🗓️', '🔔', '⚠️', '✅')):
             print('      ⚠️ los que vuelven fallaron: no salió nada')
+    # ── 2b8g4 · 🎮 el banco de los juegos que hostea ULAYA (`bot/juegos_ulaya.py`, Dlx 29/11/2026): las preguntas y las
+    # personas, de los datos que este mismo ciclo acaba de poner al día. Un pedido al objeto; el log, sólo números. Nunca frena
+    if correr:
+        paso('2b8g4', 'el banco de los juegos de ULAYA')
+        if not corre(['bot/juegos_ulaya.py', '--ciclo'], callado=True, mostrar=('🎮', '⚠️')):
+            print('      ⚠️ el banco de los juegos no se subió: queda el de antes')
     # ── 2b8h · ⭐ la nota de cada rapero en cada evento y el MVP (`bot/notas.py`, Dlx 26/10/2026: «un puntaje de cada
     # rapero así como lo hace al final el partido de fútbol»). Sale de `datos/llaves_t1.json`. Nunca frena el ciclo
     if correr:

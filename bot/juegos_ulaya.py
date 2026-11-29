@@ -4,6 +4,7 @@
     python bot/juegos_ulaya.py               cuántas hay de cada una y unas de muestra (no sube nada)
     python bot/juegos_ulaya.py --subir       las sube al objeto (`banco` de bot/juegos_ulaya.js), con la clave del ciclo
     python bot/juegos_ulaya.py --estado      prendidos o no, el último que se jugó y cuántas hay en el banco
+    python bot/juegos_ulaya.py --ciclo       desde el ciclo (paso 2b8g4): lo sube y dice sólo cuántas (el log es público)
     python bot/juegos_ulaya.py --auto        el self-check, sin red
 
 Dlx, 29/11/2026: «dale, haz los juegos de ULAYA». Los tres del flyer «Actividades» (datos/actividades_dra.json):
@@ -237,6 +238,12 @@ def main(argv):
         print(json.dumps(r[1] if r else {}, ensure_ascii=False, indent=1))
         return 0
     b = banco()
+    if '--ciclo' in argv:
+        # 🔒 el log del ciclo es público: sólo números, ni una pregunta ni un nombre
+        r = _pedir(dict(b, accion='banco'))
+        n = (r[1].get('banco') if r and r[0] == 200 else None) or {}
+        print('      🎮 banco de los juegos de ULAYA: %s Kahoot · %s ¿Recuerdas? · %s Adivina' % (n.get('kahoot', '?'), n.get('recuerdas', '?'), n.get('adivina', '?')))
+        return 0 if n else 1
     print('banco: %d de Kahoot · %d de ¿Recuerdas cuando…? · %d para Adivina' % (len(b['kahoot']), len(b['recuerdas']), len(b['adivina'])))
     rnd = random.Random()
     for k in ('kahoot', 'recuerdas'):
