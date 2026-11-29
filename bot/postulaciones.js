@@ -398,6 +398,23 @@ export function staff(o, d) {
     .map((x) => Object.assign({}, x, { estados: o.sql.exec('SELECT estado FROM postula_envio WHERE id = ?', x.id).toArray().map((y) => y.estado) }));
   return { ok: true, p, e, otras };
 }
+/**
+ * `/postula-borrar`: `{quien, puesto?}` → borra sus postulaciones (las de prueba: Dlx, 29/11/2026, «borra su postulación
+ * de prueba»), sus fichas y el aviso de su campana. Devuelve dónde estaban las fichas: los mensajes los borra Dlx.
+ */
+export function borrar(o, d) {
+  if (!esId(d.quien)) return { error: 'faltan datos' };
+  const ids = o.sql.exec('SELECT id FROM postula WHERE quien = ?' + (esPuesto(d.puesto) ? ' AND puesto = ?' : ''), String(d.quien),
+    ...(esPuesto(d.puesto) ? [d.puesto] : [])).toArray().map((x) => x.id);
+  const fichas = [];
+  for (const id of ids) {
+    fichas.push(...o.sql.exec('SELECT g, canal, msg FROM postula_envio WHERE id = ?', id).toArray());
+    o.sql.exec('DELETE FROM postula_envio WHERE id = ?', id);
+    o.sql.exec('DELETE FROM postula WHERE id = ?', id);
+    try { o.sql.exec('DELETE FROM bandeja WHERE quien = ? AND clave = ?', String(d.quien), 'pos:' + id); } catch (e) { /* sin campana */ }
+  }
+  return { ok: true, borradas: ids.length, fichas };
+}
 /** Una vuelta por día: lo de más de 90 días se va */
 export function limpiar(o, ahora = Date.now()) {
   const viejas = o.sql.exec('SELECT id FROM postula WHERE t < ?', ahora - VIDA_MS).toArray().map((x) => x.id);
@@ -421,6 +438,7 @@ export function rutaObjeto(o, ruta, d, ahora = Date.now()) {
   if (ruta === '/postula-tomar') return tomar(o, d, ahora);
   if (ruta === '/postula-ver') return ver(o, d);
   if (ruta === '/postula-topes') return topes(o, d.quien, ahora) || { ok: true };
+  if (ruta === '/postula-borrar') return borrar(o, d);
   if (ruta === '/postula-nota') return nota(o, d, ahora);
   if (ruta === '/postula-staff') return staff(o, d);
   // 🚚 las fichas de DRA que están en `canal` (para mudarlas al hilo de reportes)
@@ -694,6 +712,8 @@ export async function ruta(req, env) {
     await alObjeto(env, 'postula-panel', { guardar: { panel: { canal: CANAL_DRA, msg: m.id } } });
     return json({ ok: true, msg: m.id, nuevo: !(est.panel && est.panel.msg === m.id) });
   }
+  // 🗑️ borrar la postulación de alguien (`{quien, puesto?}`): las filas y su aviso; los mensajes, Dlx
+  if (d.accion === 'borrar') return json(await alObjeto(env, 'postula-borrar', { quien: d.quien, puesto: d.puesto }));
   if (d.accion === 'hilo') {
     const ya = esId(est.hilo);
     const h = await hiloDRA(env, est);

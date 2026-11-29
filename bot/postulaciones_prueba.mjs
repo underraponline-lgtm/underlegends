@@ -269,6 +269,12 @@ else {
     && dc.slice(-3).some((x) => x.metodo === 'POST' && x.u.includes('/channels/' + HILO + '/') && JSON.stringify(x.cuerpo).includes('Aceptada')),
   'mudar: la ficha del canal público se copia al hilo con cómo está (aceptada), su fila apunta ahí y la vieja queda para borrar', JSON.stringify(mu));
 
+  // 🗑️ borrar una postulación de prueba: las filas, y devuelve dónde estaban sus fichas
+  const nAntes = sql.exec('SELECT COUNT(*) AS n FROM postula WHERE quien = ?', OTRO).toArray()[0].n;
+  const bo = P.borrar(o, { quien: OTRO, puesto: 'dj' });
+  ok(bo.ok && bo.borradas === 1 && bo.fichas.length >= 1 && sql.exec('SELECT COUNT(*) AS n FROM postula WHERE quien = ?', OTRO).toArray()[0].n === nAntes - 1,
+    'borrar la de prueba (por persona y puesto): sus filas se van y dice dónde estaban sus fichas', JSON.stringify(bo));
+
   // olvidar y la limpieza
   P.olvidar(o, QUIEN);
   ok(!sql.exec('SELECT 1 FROM postula WHERE quien = ?', QUIEN).toArray().length && !sql.exec('SELECT 1 FROM postula_envio WHERE id = ?', id).toArray().length,

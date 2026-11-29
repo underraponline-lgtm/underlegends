@@ -266,6 +266,16 @@ def main():
         return _ciclo_sv()
     if '--imagenes' in a:
         return imagenes()
+    if '--borrar' in a:
+        # la postulación de alguien (de prueba): `--borrar <discord id> [puesto]`; los mensajes de las fichas, Dlx
+        quien = next((x for x in a if x.isdigit()), '')
+        puesto = next((x for x in a if x in ('org', 'jur', 'host', 'dj', 'web')), '')
+        st, r = _pedir({'accion': 'borrar', 'quien': quien, 'puesto': puesto})
+        print('   %s %s borradas: %s' % ('✅' if st == 200 and r.get('ok') else '🔴', st, r.get('borradas', r.get('error'))))
+        for f in r.get('fichas') or []:
+            if f.get('canal') and f.get('msg'):
+                print('      python herramientas\\borrar_mensaje.py %s %s' % (f['canal'], f['msg']))
+        return 0 if st == 200 else 1
     for k in ('panel', 'hilo', 'estado', 'mudar'):
         if '--' + k in a:
             st, r = _pedir({'accion': k})
