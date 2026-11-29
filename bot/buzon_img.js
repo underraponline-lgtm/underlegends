@@ -10,6 +10,7 @@ export const FRANJAS = {
   "din-rima": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-franja-din-rima-da7172b6df.png",
   "din-tema": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-franja-din-tema-058e98280f.png",
   "drop": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-franja-drop-2c6f3adbc0.png",
+  "rimas": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-franja-rimas-9d2e616b82.png",
   "saludo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-franja-saludo-6b81600c24.png",
   "vitrina": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-franja-vitrina-dccecc05c1.png"
 };

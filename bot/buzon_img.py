@@ -51,6 +51,8 @@ FRANJAS = {
     'vitrina': ('La vitrina', 'De hoy', 'Cambia cada día'),
     # 👋 la de «Saludar» (bot/recibidor.js `SALUDO_GIF`, 29/11/2026: el GIF de Tenor no cargaba en Discord)
     'saludo': ('Bienvenido', 'A DRA', 'Recíbelo con todo'),
+    # 🎬 el panel fijo de 『🎬』mejores-rimas de DRA (el motor, publicar_rimas.py: «¿quieres oír el evento completo?»)
+    'rimas': ('Las mejores', 'Rimas', 'Oye el evento completo'),
     # 🎯 las siete de la dinámica del día (bot/dinamicas.js `DIAS`: la franja es `din-<k>`)
     'din-pluma': ('Lunes', 'Pluma y Versos', 'Cuatro palabras, una rima'),
     'din-rima': ('Martes', 'Rima con', 'Una palabra, tu barra'),
