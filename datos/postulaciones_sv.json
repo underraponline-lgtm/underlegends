@@ -1,0 +1,47 @@
+{
+ "_leeme": "A qué servidores llega una postulación «a todos» (bot/postulaciones.py --sv): su canal, y por qué ése. Lo lee el Worker de KV (`postula:sv`).",
+ "servidores": [
+  {
+   "g": "1469009547971526659",
+   "n": "DDF",
+   "canal": "1538715440963002529",
+   "motivo": "su canal"
+  },
+  {
+   "g": "1443770831598649528",
+   "n": "DDS",
+   "canal": "1559012527155839026",
+   "motivo": "su canal"
+  },
+  {
+   "g": "1489848581203689535",
+   "n": "FDS",
+   "canal": "1489848581992218719",
+   "motivo": "su canal"
+  },
+  {
+   "g": "1468472442925092958",
+   "n": "FFA",
+   "canal": "1553473657605591230",
+   "motivo": "su canal"
+  },
+  {
+   "g": "492346406976356374",
+   "n": "SNK",
+   "canal": "863208015916957747",
+   "motivo": "su canal"
+  },
+  {
+   "g": "1558593868587339868",
+   "n": "WOF",
+   "canal": "1575294183609073714",
+   "motivo": "su canal"
+  }
+ ],
+ "motivos": {
+  "sin canal": 10,
+  "su canal": 6,
+  "sin el bot": 3,
+  "quieto": 3
+ }
+}
