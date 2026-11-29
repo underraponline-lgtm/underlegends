@@ -936,6 +936,7 @@
    "vencido": true
   },
   "Colesito-Fabris-marcos": {
+   "avisado": "2026-11-29",
    "chat": "2026-11-28",
    "con": null,
    "cumplido": "",
@@ -1197,9 +1198,10 @@
   },
   "Drakm": {
    "avisado": "2026-11-26",
+   "avisado_cumplido": "2026-11-29",
    "chat": "2026-11-26",
-   "con": null,
-   "cumplido": "",
+   "con": 726,
+   "cumplido": "2026-11-29T12:44:16+00:00",
    "debut": "2026-11-27T01:26:36+00:00",
    "did": "1531514653593567424",
    "evento": "EL PARAISO DEL INFRAMUNDO",
@@ -3079,6 +3081,19 @@
    "vence": "2026-11-25T03:02:41+00:00",
    "vencido": true
   },
+  "Nickinicolebana": {
+   "avisado": "2026-11-29",
+   "chat": "2026-11-29",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T16:22:20+00:00",
+   "did": "",
+   "evento": "estoy aburrido vol 1",
+   "n": 727,
+   "sv": "FFA",
+   "vence": "2026-12-06T16:22:20+00:00",
+   "vencido": false
+  },
   "Nitro": {
    "avisado": "2026-11-12",
    "con": null,
@@ -3290,6 +3305,7 @@
    "vencido": true
   },
   "Panchok-bloody-Lisenin": {
+   "avisado": "2026-11-29",
    "chat": "2026-11-28",
    "con": null,
    "cumplido": "",
@@ -3445,6 +3461,19 @@
    "vence": "2026-12-03T03:39:52+00:00",
    "vencido": false
   },
+  "Respetadorde mujeres": {
+   "avisado": "2026-11-29",
+   "chat": "2026-11-29",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T16:22:20+00:00",
+   "did": "",
+   "evento": "estoy aburrido vol 1",
+   "n": 727,
+   "sv": "FFA",
+   "vence": "2026-12-06T16:22:20+00:00",
+   "vencido": false
+  },
   "Respiracion & Afinn": {
    "con": null,
    "cumplido": "",
@@ -3588,6 +3617,7 @@
    "vencido": false
   },
   "SOUTHSIDEFLAVA": {
+   "avisado": "2026-11-29",
    "chat": "2026-11-29",
    "con": null,
    "cumplido": "",
@@ -4721,6 +4751,7 @@
    "vencido": false
   },
   "last-lizenin": {
+   "avisado": "2026-11-29",
    "chat": "2026-11-28",
    "con": null,
    "cumplido": "",
@@ -4781,6 +4812,7 @@
    "vencido": true
   },
   "mito del coito": {
+   "avisado": "2026-11-29",
    "chat": "2026-11-29",
    "con": null,
    "cumplido": "",

@@ -1701,6 +1701,13 @@
    "cuando": "2026-11-29 11:40 AM ET",
    "por": "el ciclo (R25)",
    "nota": "nadie dijo quién ganó en 32 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "mmlotrecemilveces|FFA|29/11|octavos|drakm|garesentimental|lordviruzz": {
+   "ganador": "Garesentimental 🇩🇴",
+   "batalla": "MMLO TRECEMILVECES · FFA · 29/11 · octavos · Garesentimental 🇩🇴 🆚 Drakm 🇭🇳 🆚 lord viruzz",
+   "cuando": "2026-11-29 12:10 PM ET",
+   "por": "el organizador, con el botón (<@1055474244089286706>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
   }
  },
  "anuncios_fuera": {

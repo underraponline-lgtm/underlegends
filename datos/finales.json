@@ -2680,7 +2680,15 @@
     "ronda": "OCTAVOS"
    }
   ],
-  "respondidas": {},
+  "resp": {
+   "0": {
+    "por": "otro",
+    "t": 1795971661874
+   }
+  },
+  "respondidas": {
+   "0": "Garesentimental 🇩🇴"
+  },
   "sin_permiso": false,
   "staff_probado": false,
   "sv": "FFA",

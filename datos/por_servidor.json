@@ -2212,14 +2212,14 @@
    },
    "FFA": {
     "duelos": "4/7",
-    "ev": 16,
-    "oro": 0,
-    "ovr": 56,
-    "pod": 2,
-    "pts": 40998,
-    "racha": "2/2",
+    "ev": 17,
+    "oro": 1,
+    "ovr": 57,
+    "pod": 3,
+    "pts": 53748,
+    "racha": "3/3",
     "tg": {
-     "fin": 1
+     "fin": 2
     }
    },
    "SGR": {
@@ -4456,6 +4456,18 @@
     "tg": {
      "nuevo": true
     }
+   },
+   "FFA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 5625,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "Drelain": {
@@ -5348,15 +5360,15 @@
    },
    "FFA": {
     "duelos": "14/27",
-    "ev": 42,
+    "ev": 43,
     "oro": 4,
     "ovr": 68,
-    "pod": 10,
-    "pts": 274829,
-    "racha": "0/3",
+    "pod": 11,
+    "pts": 282578,
+    "racha": "1/3",
     "tg": {
      "bcasa": true,
-     "fin": 9,
+     "fin": 10,
      "fund": true
     }
    },
@@ -7176,6 +7188,19 @@
     "racha": "0/0",
     "tg": {
      "fund": true
+    }
+   },
+   "FFA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 7500,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
     }
    },
    "SR": {
@@ -9286,11 +9311,11 @@
    },
    "FFA": {
     "duelos": "0/1",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 44,
     "pod": 0,
-    "pts": 3750,
+    "pts": 9750,
     "racha": "0/0",
     "tg": {
      "nuevo": true
@@ -9702,11 +9727,11 @@
   "LitKunai": {
    "FFA": {
     "duelos": "1/4",
-    "ev": 3,
+    "ev": 4,
     "oro": 0,
     "ovr": 45,
     "pod": 0,
-    "pts": 17813,
+    "pts": 23813,
     "racha": "0/0"
    }
   },
@@ -9739,11 +9764,11 @@
    },
    "FFA": {
     "duelos": "3/6",
-    "ev": 14,
+    "ev": 15,
     "oro": 0,
-    "ovr": 53,
+    "ovr": 54,
     "pod": 0,
-    "pts": 49995,
+    "pts": 53745,
     "racha": "0/1",
     "tg": {
      "fund": true
@@ -10723,11 +10748,11 @@
    },
    "FFA": {
     "duelos": "4/9",
-    "ev": 18,
+    "ev": 19,
     "oro": 1,
     "ovr": 56,
     "pod": 1,
-    "pts": 71194,
+    "pts": 77194,
     "racha": "0/1",
     "tg": {
      "fin": 1
@@ -12467,11 +12492,11 @@
    },
    "FFA": {
     "duelos": "0/1",
-    "ev": 4,
+    "ev": 5,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 45,
     "pod": 0,
-    "pts": 9999,
+    "pts": 15999,
     "racha": "0/0"
    },
    "LKR": {
@@ -12617,6 +12642,20 @@
     "pod": 0,
     "pts": 17325,
     "racha": "1/1"
+   }
+  },
+  "Nickinicolebana 🇦🇷": {
+   "FFA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 6000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "Nito nanel": {
@@ -14067,14 +14106,14 @@
    },
    "FFA": {
     "duelos": "4/4",
-    "ev": 2,
-    "oro": 1,
-    "ovr": 45,
-    "pod": 1,
-    "pts": 11030,
-    "racha": "0/1",
+    "ev": 3,
+    "oro": 2,
+    "ovr": 47,
+    "pod": 2,
+    "pts": 18530,
+    "racha": "1/1",
     "tg": {
-     "fin": 1
+     "fin": 2
     }
    },
    "SR": {
@@ -14519,6 +14558,21 @@
     "racha": "1/1",
     "tg": {
      "fin": 1
+    }
+   }
+  },
+  "Respetadorde mujeres 🇨🇽": {
+   "FFA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 6000,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
     }
    }
   },
@@ -15491,12 +15545,15 @@
    },
    "FFA": {
     "duelos": "0/1",
-    "ev": 4,
+    "ev": 5,
     "oro": 0,
-    "ovr": 45,
-    "pod": 0,
-    "pts": 15812,
-    "racha": "0/1"
+    "ovr": 47,
+    "pod": 1,
+    "pts": 21812,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1
+    }
    }
   },
   "Scot": {
@@ -16549,11 +16606,11 @@
    },
    "FFA": {
     "duelos": "9/14",
-    "ev": 30,
+    "ev": 31,
     "oro": 5,
     "ovr": 67,
     "pod": 11,
-    "pts": 222665,
+    "pts": 228665,
     "racha": "0/9",
     "tg": {
      "fin": 11,
@@ -18994,11 +19051,11 @@
   "doble h": {
    "FFA": {
     "duelos": "0/1",
-    "ev": 4,
+    "ev": 5,
     "oro": 0,
-    "ovr": 45,
+    "ovr": 46,
     "pod": 0,
-    "pts": 19125,
+    "pts": 25125,
     "racha": "0/0"
    }
   },

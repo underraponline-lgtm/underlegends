@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-11-29T17:04:10Z",
+ "t": "2026-11-29T17:19:55Z",
  "sv": {
   "SR": {
    "filas": [
@@ -1091,6 +1091,13 @@
      ""
     ],
     [
+     "Julda",
+     "co",
+     850,
+     450,
+     "Julda"
+    ],
+    [
      "masino",
      "cl",
      835,
@@ -1152,13 +1159,6 @@
      700,
      0,
      "mats"
-    ],
-    [
-     "Julda",
-     "co",
-     700,
-     300,
-     "Julda"
     ],
     [
      "Chop",
@@ -1567,6 +1567,13 @@
      "SHULIOT"
     ],
     [
+     "saz",
+     "ar",
+     260,
+     150,
+     "Saz"
+    ],
+    [
      "Skratch",
      "cl",
      240,
@@ -1754,13 +1761,6 @@
      110,
      0,
      ""
-    ],
-    [
-     "saz",
-     "ar",
-     110,
-     0,
-     "Saz"
     ],
     [
      "DXG",
@@ -2453,6 +2453,25 @@
        "Deuxs",
        "Tercero",
        300
+      ]
+     ],
+     "fuera": []
+    },
+    {
+     "n": null,
+     "evento": "estoy aburrido Vol. 1",
+     "dia": "2026-11-29",
+     "rango": "bronce iii",
+     "puntos": [
+      [
+       "Saz",
+       "Subcampeón",
+       150
+      ],
+      [
+       "Julda",
+       "Subcampeón",
+       150
       ]
      ],
      "fuera": []

@@ -2164,6 +2164,11 @@
     "t1",
     1794267614222
    ],
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1795972905673
+   ],
    "🏛️ PILAR": [
     "🏛️ PILAR",
     "t1",
@@ -2207,7 +2212,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x3",
+    "👑 CAMPEÓN x4",
     "t1",
     1794673899934
    ],
@@ -4781,6 +4786,15 @@
    ]
   }
  },
+ "dobleh": {
+  "servidor": {
+   "📆 HABITUÉ": [
+    "📆 HABITUÉ",
+    "t1",
+    1795972905673
+   ]
+  }
+ },
  "doc": {
   "servidor": {
    "📆 HABITUÉ": [
@@ -6082,6 +6096,11 @@
     "🏁 SEMIFINALISTA SERIAL",
     "t1",
     1793029252929
+   ],
+   "🐦‍🔥 FÉNIX": [
+    "🐦‍🔥 FÉNIX",
+    "t1",
+    1795972905673
    ],
    "🐺 LOBO SOLITARIO": [
     "🐺 LOBO SOLITARIO",
@@ -7519,6 +7538,27 @@
     "🥉 AL PODIO",
     "t1",
     1795582987626
+   ]
+  }
+ },
+ "ivan": {
+  "servidor": {
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1795972905673
+   ]
+  },
+  "temporada": {
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1795972905673
+   ],
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1795972905673
    ]
   }
  },
@@ -9474,6 +9514,11 @@
    ]
   },
   "servidor": {
+   "🏛️ PILAR": [
+    "🏛️ PILAR",
+    "t1",
+    1795972905673
+   ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
     "t1",
@@ -15951,7 +15996,7 @@
     1795901713435
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x2",
+    "👑 CAMPEÓN x3",
     "t1",
     1793029252929
    ],
@@ -16425,6 +16470,20 @@
    ]
   }
  },
+ "respetadordemujeres": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1795972905673
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1795972905673
+   ]
+  }
+ },
  "revo": {
   "temporada": {
    "👑 CAMPEÓN x%d": [
@@ -16882,6 +16941,22 @@
     "📈 EN ASCENSO",
     "t1",
     1794242313248
+   ]
+  }
+ },
+ "saz": {
+  "servidor": {
+   "📆 HABITUÉ": [
+    "📆 HABITUÉ",
+    "t1",
+    1795972905673
+   ]
+  },
+  "temporada": {
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1795972905673
    ]
   }
  },

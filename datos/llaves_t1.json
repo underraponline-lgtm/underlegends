@@ -70952,11 +70952,11 @@
      [
       [
        "Garesentimental 🇩🇴",
-       "Drakm 🇭🇳",
-       "lord viruzz"
+       "Drakm",
+       "Lord Viruzz"
       ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
+      "Garesentimental 🇩🇴",
+      "triple (3 bandas); ganador: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -71091,12 +71091,22 @@
     1250
    ],
    [
+    "Drakm",
+    "Octavos",
+    1250
+   ],
+   [
     "EmiZor",
     "Octavos",
     1250
    ],
    [
     "Julda",
+    "Octavos",
+    1250
+   ],
+   [
+    "Lord Viruzz",
     "Octavos",
     1250
    ],
@@ -71117,6 +71127,167 @@
    ]
   ],
   "ver": {
+   "v": 1
+  }
+ },
+ "727": {
+  "dia": "2026-11-29",
+  "escala": "8-15",
+  "fecha": "29/11",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1576634429995089971"
+  ],
+  "n": 727,
+  "nombre": "estoy aburrido vol 1",
+  "participantes": 13,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Erian",
+       "Bloody",
+       "LitKunai"
+      ],
+      "Erian, Bloody",
+      "triple (3 bandas, pasan 2); también pasa: Bloody 🇨🇴; Revivido: erian 🇵🇦"
+     ],
+     [
+      [
+       "Nickinicolebana 🇦🇷",
+       "Tam",
+       "Majiztral"
+      ],
+      "Nickinicolebana 🇦🇷, Tam",
+      "triple (3 bandas, pasan 2); también pasa: tam🇻🇪"
+     ],
+     [
+      [
+       "Prosu",
+       "Ivan",
+       "NXUZ",
+       "Lalox"
+      ],
+      "Prosu, Ivan",
+      "triple (4 bandas, pasan 2); también pasa: Ivan🇨🇴"
+     ],
+     [
+      [
+       "Saz",
+       "Respetadorde mujeres 🇨🇽",
+       "doble h"
+      ],
+      "Saz, Respetadorde mujeres 🇨🇽",
+      "triple (3 bandas, pasan 2); también pasa: Respetadorde mujeres 🇨🇽"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Ivan, Prosu",
+       "Erian, Bloody"
+      ],
+      "Ivan, Prosu",
+      "Drafteado: bloody🇨🇴"
+     ],
+     [
+      [
+       "Saz, Respetadorde mujeres 🇨🇽",
+       "Tam, Nickinicolebana 🇦🇷"
+      ],
+      "Saz, Respetadorde mujeres 🇨🇽",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Ivan, Prosu, Bloody",
+       "Saz, Respetadorde mujeres 🇨🇽, Erian"
+      ],
+      "Ivan, Prosu, Bloody",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "Bloody",
+    "Campeón",
+    4250
+   ],
+   [
+    "Erian",
+    "Subcampeón",
+    2583
+   ],
+   [
+    "Ivan",
+    "Campeón",
+    2500
+   ],
+   [
+    "Prosu",
+    "Campeón",
+    2500
+   ],
+   [
+    "Lalox",
+    "Cuartos",
+    2000
+   ],
+   [
+    "LitKunai",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Majiztral",
+    "Cuartos",
+    2000
+   ],
+   [
+    "NXUZ",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Nickinicolebana 🇦🇷",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Respetadorde mujeres 🇨🇽",
+    "Subcampeón",
+    2000
+   ],
+   [
+    "Saz",
+    "Subcampeón",
+    2000
+   ],
+   [
+    "Tam",
+    "Semifinal",
+    2000
+   ],
+   [
+    "doble h",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 46,
    "v": 1
   }
  }

@@ -65139,5 +65139,200 @@
    ]
   ],
   "v": 2
+ },
+ "727": {
+  "antes": {
+   "Bloody": [
+    32,
+    35,
+    false
+   ],
+   "Erian": [
+    3,
+    3,
+    false
+   ],
+   "Ivan": [
+    531,
+    467,
+    true
+   ],
+   "Lalox": [
+    127,
+    178,
+    false
+   ],
+   "LitKunai": [
+    164,
+    279,
+    false
+   ],
+   "Majiztral": [
+    26,
+    29,
+    false
+   ],
+   "NXUZ": [
+    20,
+    20,
+    false
+   ],
+   "Prosu": [
+    76,
+    92,
+    false
+   ],
+   "Saz": [
+    391,
+    286,
+    true
+   ],
+   "Tam": [
+    272,
+    25,
+    true
+   ],
+   "doble h": [
+    162,
+    274,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Erian",
+    "LitKunai",
+    "Erian"
+   ],
+   [
+    "Nickinicolebana 🇦🇷",
+    "Majiztral",
+    "Nickinicolebana 🇦🇷"
+   ],
+   [
+    "Prosu",
+    "NXUZ",
+    "Prosu"
+   ],
+   [
+    "Prosu",
+    "Lalox",
+    "Prosu"
+   ],
+   [
+    "Saz",
+    "doble h",
+    "Saz"
+   ],
+   [
+    "Ivan, Prosu",
+    "Erian, Bloody",
+    "Ivan, Prosu"
+   ],
+   [
+    "Saz, Respetadorde mujeres 🇨🇽",
+    "Tam, Nickinicolebana 🇦🇷",
+    "Saz, Respetadorde mujeres 🇨🇽"
+   ],
+   [
+    "Ivan, Prosu, Bloody",
+    "Saz, Respetadorde mujeres 🇨🇽, Erian",
+    "Ivan, Prosu, Bloody"
+   ]
+  ],
+  "ev_antes": {
+   "Bloody": 35,
+   "Erian": 91,
+   "Ivan": 2,
+   "Lalox": 4,
+   "LitKunai": 3,
+   "Majiztral": 40,
+   "NXUZ": 62,
+   "Prosu": 10,
+   "Saz": 5,
+   "Tam": 34,
+   "doble h": 4
+  },
+  "fecha": "29/11",
+  "noche": true,
+  "nombre": "estoy aburrido vol 1",
+  "num": 727,
+  "participantes": 13,
+  "sello": {
+   "Bloody": "b400b4b0fdc5:fb276eae11d6",
+   "Ivan": "",
+   "Prosu": "d2c5cb3bba23:fb276eae11d6"
+  },
+  "sv": "FFA",
+  "t": "2026-11-29T17:11:37Z",
+  "tabla": [
+   [
+    "Bloody",
+    "Campeón",
+    4250
+   ],
+   [
+    "Erian",
+    "Subcampeón",
+    2583
+   ],
+   [
+    "Ivan",
+    "Campeón",
+    2500
+   ],
+   [
+    "Prosu",
+    "Campeón",
+    2500
+   ],
+   [
+    "Saz",
+    "Subcampeón",
+    2000
+   ],
+   [
+    "Respetadorde mujeres 🇨🇽",
+    "Subcampeón",
+    2000
+   ],
+   [
+    "Tam",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Nickinicolebana 🇦🇷",
+    "Semifinal",
+    2000
+   ],
+   [
+    "LitKunai",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Majiztral",
+    "Cuartos",
+    2000
+   ],
+   [
+    "NXUZ",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Lalox",
+    "Cuartos",
+    2000
+   ],
+   [
+    "doble h",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

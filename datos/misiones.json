@@ -15805,7 +15805,7 @@
      0
     ],
     "Bloody": [
-     0,
+     1,
      2,
      2,
      0,
@@ -15952,7 +15952,7 @@
      0
     ],
     "Drakm": [
-     0,
+     1,
      0,
      0,
      0,
@@ -16105,6 +16105,13 @@
      0,
      0
     ],
+    "Ivan": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "JOSHU": [
      1,
      1,
@@ -16252,6 +16259,20 @@
      0,
      0
     ],
+    "LitKunai": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "Lord Viruzz": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "MATITO 🇲🇽": [
      0,
      0,
@@ -16385,6 +16406,13 @@
      0,
      0
     ],
+    "Nickinicolebana 🇦🇷": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "Noone": [
      1,
      0,
@@ -16463,7 +16491,7 @@
      0
     ],
     "Prosu": [
-     0,
+     1,
      0,
      0,
      0,
@@ -16485,6 +16513,13 @@
     ],
     "Rbk": [
      0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "Respetadorde mujeres 🇨🇽": [
+     1,
      0,
      0,
      0,
@@ -16561,6 +16596,13 @@
      0
     ],
     "Sankabel": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "Saz": [
      1,
      0,
      0,
@@ -16763,6 +16805,13 @@
      0,
      0
     ],
+    "doble h": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "dxg": [
      0,
      0,
@@ -16851,7 +16900,7 @@
     "Aritmetico": 300,
     "Assuan": 300,
     "BLITZ": 300,
-    "Bloody": 600,
+    "Bloody": 900,
     "CNC": 300,
     "Calíz": 300,
     "Chop": 300,
@@ -16866,6 +16915,7 @@
     "Deuxs": 300,
     "Dios": 2900,
     "Dominick": 600,
+    "Drakm": 300,
     "Drexx": 900,
     "Dynoco": 300,
     "Dyzz": 300,
@@ -16883,6 +16933,7 @@
     "HJT": 300,
     "Inku": 300,
     "Itohimo": 600,
+    "Ivan": 300,
     "JOSHU": 300,
     "Julda": 1700,
     "Julix": 300,
@@ -16897,6 +16948,8 @@
     "Leonart": 300,
     "Liberia": 300,
     "Lilñaño": 900,
+    "LitKunai": 300,
+    "Lord Viruzz": 300,
     "MCO": 1100,
     "METRO": 300,
     "MaYeuTyK": 900,
@@ -16911,6 +16964,7 @@
     "Mr.Kude": 800,
     "NC": 300,
     "NXUZ": 300,
+    "Nickinicolebana 🇦🇷": 300,
     "Noone": 300,
     "OG": 300,
     "OKAM": 300,
@@ -16920,13 +16974,16 @@
     "Paria": 300,
     "PichulaMc": 300,
     "Player": 300,
+    "Prosu": 300,
     "Raxo": 300,
+    "Respetadorde mujeres 🇨🇽": 300,
     "Rodas": 300,
     "Ruvick": 300,
     "Ryuk": 300,
     "SOUTHSIDEFLAVA🇦🇪": 300,
     "SULTAN": 300,
     "Sankabel": 300,
+    "Saz": 300,
     "Sin Limites": 300,
     "Skala": 300,
     "Snow": 1500,
@@ -16945,6 +17002,7 @@
     "araya": 300,
     "compare": 300,
     "crakero": 300,
+    "doble h": 300,
     "ikonoxx": 300,
     "mats": 300,
     "mito del coito 🇵🇦": 300,
@@ -17005,7 +17063,7 @@
   "Bau": 1000,
   "Benjixo": 2200,
   "Berrun": 600,
-  "Bloody": 5800,
+  "Bloody": 6100,
   "Blue": 300,
   "Bocto": 300,
   "CJ": 2100,
@@ -17043,6 +17101,7 @@
   "Deuxs": 2500,
   "Dios": 6400,
   "Dominick": 5600,
+  "Drakm": 300,
   "Drelain": 300,
   "Drexx": 5200,
   "Drezz🇵🇪": 300,
@@ -17106,6 +17165,7 @@
   "Inko": 300,
   "Inku": 300,
   "Itohimo": 600,
+  "Ivan": 300,
   "Izaya": 300,
   "J.r": 600,
   "J19": 1000,
@@ -17160,8 +17220,8 @@
   "Liam": 300,
   "Liberia": 8300,
   "Lilñaño": 2700,
-  "LitKunai": 600,
-  "Lord Viruzz": 5000,
+  "LitKunai": 900,
+  "Lord Viruzz": 5300,
   "Lucky": 900,
   "Luzzano": 900,
   "Lvel": 3000,
@@ -17212,6 +17272,7 @@
   "Neo": 3500,
   "Nerick": 600,
   "NewCharacter🇦🇷": 300,
+  "Nickinicolebana 🇦🇷": 300,
   "Nmb": 1000,
   "Noa": 1000,
   "Noone": 1200,
@@ -17240,7 +17301,7 @@
   "Pomberito": 2900,
   "Presagio": 5100,
   "Prodigy": 300,
-  "Prosu": 3800,
+  "Prosu": 4100,
   "Provenza": 6300,
   "Puppy": 1000,
   "RT": 1300,
@@ -17251,6 +17312,7 @@
   "Rayo": 300,
   "Respawm🇭🇳": 300,
   "Respawn": 1300,
+  "Respetadorde mujeres 🇨🇽": 300,
   "Revo": 1000,
   "Reyes": 300,
   "Richard": 2500,
@@ -17273,7 +17335,7 @@
   "Sankabel": 300,
   "Santi": 1300,
   "Santo Trinidad 🇨🇴": 300,
-  "Saz": 300,
+  "Saz": 600,
   "Scot": 1200,
   "Scritura": 1200,
   "Selek": 300,
@@ -17339,7 +17401,7 @@
   "chekialo 🇧🇯": 1300,
   "compare": 300,
   "crakero": 900,
-  "doble h": 600,
+  "doble h": 900,
   "dxg": 300,
   "fleivaman": 1300,
   "francis": 1200,
