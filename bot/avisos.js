@@ -4279,6 +4279,8 @@ const RUTAS = {
   '/avisos/hinchas': 'GET',
   // 🎖️ las insignias del día 7 de la bienvenida y de los hitos de la racha (`bot/insignias.py`): con la clave del ciclo
   '/avisos/insignias-ciclo': 'GET',
+  // 🎯 la campana del lunes con TU PRESA (`bot/misiones.py`, 29/11/2026): con la clave del ciclo. Ver `presasCampana()`
+  '/avisos/presas-campana': 'POST',
   // 🐉 el Tesoro del Dragón por la app y la campana (20/11/2026), con tu sesión. Ver `appTesoro()`
   '/avisos/app-tesoro': 'POST',
   // 📣 qué hacer con un reporte de una llave (13/10/2026, Dlx: «Sí, todas»): lo decide Dlx desde el Dashboard y el
@@ -8424,6 +8426,14 @@ export async function rutaAvisos(req, env, ruta) {
     if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
     return elObjeto(env).fetch('https://avisos/insignias-ciclo');
   }
+  // 🎯 LA CAMPANA DEL LUNES CON TU PRESA, DESDE EL CICLO: con su clave (trae Discord IDs). Ver `presasCampana()`
+  if (ruta === '/avisos/presas-campana') {
+    const k = req.headers.get('x-lg-ciclo') || '';
+    if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    const crudo = await req.text();
+    if (crudo.length > 200000) return json({ error: 'demasiado grande' }, 413);
+    return elObjeto(env).fetch('https://avisos/presas-campana', { method: 'POST', body: crudo || '{}', headers: { 'content-type': 'application/json' } });
+  }
   // 🐉 EL TESORO DE LA APP Y LA CAMPANA: quién lo dice la sesión (o Discord); el dispositivo, su endpoint. Lo demás lo
   // comprueba el objeto (`appTesoro()`)
   if (ruta === '/avisos/app-tesoro') {
@@ -11676,6 +11686,11 @@ export class Avisos {
       if (ruta === '/hinchas') return json(this.hinchas(), 200, 0);
       // 🎖️ quién llegó al día 7 de la bienvenida y a los hitos de la racha (`bot/insignias.py`), con la clave del ciclo
       if (ruta === '/insignias-ciclo') return json(this.insigniasCiclo(), 200, 0);
+      // 🎯 la campana del lunes con tu presa (`bot/misiones.py`), con la clave del ciclo
+      if (ruta === '/presas-campana') {
+        const d = await req.json().catch(() => null);
+        return d ? json(this.presasCampana(d)) : json({ error: 'no es JSON' }, 400);
+      }
       if (ruta === '/pedidos-ciclo') return json(this.pedidosCiclo(), 200, 0);
       if (ruta === '/pedidos-leer') return json(this.pedidosLeer(), 200, 0);
       // 🧪 para el ciclo (`bot/primerizos.py`): a quién se avisó y quién quedó sin aviso (es un GET: va antes del cuerpo)
@@ -21152,6 +21167,31 @@ export class Avisos {
    * La bandeja de quien pide (`/avisos/bandeja`): lo de los últimos 30 días, lo más nuevo arriba, y cuántas sin ver.
    * Con `visto`, después de leerla queda vista (se abrió el panel): la respuesta todavía dice cuáles eran nuevas.
    */
+  /**
+   * 🎯 TU PRESA, A LA CAMPANA, UNA VEZ POR SEMANA (29/11/2026; era una de las «ideas sin hacer» de las Misiones 7.33 que
+   * encontró la revisión de pendientes). El ciclo (`bot/misiones.py`, los lunes) manda `{sid, items: [[did, título,
+   * cuerpo]]}`; el objeto la deja en la bandeja de cada uno (`presa:<sid>`, tipo `mision`: de ahí también al hilo 📬) sólo
+   * si esa semana todavía no la dejó. ⚠️ Una sola vez por semana aunque el ciclo la mande en cada corrida del lunes:
+   * `presas_sid` en `estado` corta en una fila, y la clave de la bandeja ataja lo que quede.
+   */
+  presasCampana(d, ahora = Date.now()) {
+    const sid = String((d && d.sid) || '');
+    if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(sid)) return { error: 'faltan datos' };
+    if (this.leer('presas_sid') === sid) return { ok: true, ya: true, puestas: 0 };
+    let puestas = 0, malos = 0;
+    for (const x of (Array.isArray(d.items) ? d.items : []).slice(0, 1500)) {
+      if (!Array.isArray(x) || !/^[0-9]{15,22}$/.test(String(x[0])) || !x[1]) { malos++; continue; }
+      const clave = 'presa:' + sid;
+      const ya = this.sql.exec('SELECT 1 AS x FROM bandeja WHERE quien = ? AND clave = ?', String(x[0]), clave).toArray()[0];
+      if (ya) continue;
+      this.aBandeja(String(x[0]), clave, 'mision', String(x[1]).replace(/[`<>@]/g, '').slice(0, 120),
+        String(x[2] || '').replace(/[`<>@]/g, '').slice(0, 240), HUB + '/freestyle-rap/misiones', '', ahora);
+      puestas++;
+    }
+    this.guardar('presas_sid', sid);
+    return { ok: true, puestas, malos };
+  }
+
   bandeja(d) {
     const quien = String(d.quien || '');
     if (!/^[0-9]{5,25}$/.test(quien)) return json({ error: 'faltan datos' }, 400);

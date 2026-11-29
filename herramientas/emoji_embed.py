@@ -107,7 +107,10 @@ UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) '
 FUENTES = ['comun/titulos.py', '01_Temporada/normal_v3.py',
            '02_Competitivo/v2/gencomp.py', '03_Servidor/normal_gen.py',
            '03_Servidor/generar.py', '04_Pais/maqueta.py',
-           '04_Pais/generar.py', '02_Competitivo/v2/comp.py']
+           '04_Pais/generar.py', '02_Competitivo/v2/comp.py',
+           # ✨ el TAG de un título del Pase en la carta (`'✨ ' + título`, 29/11/2026: lo encontró la revisión de pendientes
+           # al correr por fin `--armar`; sin esto el ✨ caía en la fuente del sistema)
+           'comun/piezas.py']
 
 # Alto aunque no sea emoji: puntuacion, cajas de los `print`, y los simbolos
 # que este repo usa para hablar (⚠️ 🔴 ✅). Esos NO van a una carta.
@@ -165,7 +168,13 @@ NO_DIBUJAN = ('bot/perfil.py', 'bot/cuotas.py', 'bot/verificar.py',
               '03_Servidor/disenos/todos_sv.py',   # regex que limpia nombres
               'comun/claves.py',                   # idem + fixtures del test
               '03_Servidor/disenos/probar_export.py',   # ✔ de consola
-              '03_Servidor/disenos/que_muestra.py')     # 🥇 de consola
+              '03_Servidor/disenos/que_muestra.py',     # 🥇 de consola
+              # (29/11/2026) los de `comun/` que sólo los tienen en el docstring, en un print o en la prueba: mirados uno
+              # por uno al correr `--armar`. Lo que dibujan sale de FUENTES (los TAG, de comun/titulos.py y comun/piezas.py)
+              'comun/armable.py', 'comun/bloqueada.py', 'comun/crews.py', 'comun/foco_carga.py', 'comun/logo_crew.py',
+              'comun/nacional.py', 'comun/respaldo.py', 'comun/servidor_elegido.py', 'comun/sin_foto.py',
+              'comun/tag_elegido.py', 'comun/temporada.py', '02_Competitivo/v2/estilos_juego.py',
+              '03_Servidor/disenos/los_nueve.py', '03_Servidor/disenos/marmol.py')
 
 
 def huerfanos():

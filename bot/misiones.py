@@ -756,7 +756,100 @@ def correr(res=None, uno=None, ahora=None, aplicar=False):
         with io.open(SALIDA, 'w', encoding='utf-8', newline='\n') as f:
             json.dump(out, f, ensure_ascii=False, indent=1, sort_keys=True)
             f.write('\n')
+        # 🎯 y los lunes, tu presa a la campana (nunca frena las misiones)
+        try:
+            enviar_presas(out, ahora)
+        except Exception as e:                           # noqa: BLE001
+            print('   ⚠️ la campana de la presa no salió (%s)' % str(e)[:80])
     return out
+
+
+_DIAS = ('los lunes', 'los martes', 'los miércoles', 'los jueves', 'los viernes', 'los sábados', 'los domingos')
+
+
+def _y(xs):
+    xs = [str(x) for x in xs if x]
+    return ' y '.join([', '.join(xs[:-1]), xs[-1]]) if len(xs) > 1 else (xs[0] if xs else '')
+
+
+def _sigla(sv):
+    """La sigla pública (CYH, UFL…), no la clave interna (CH, UFLUC…): ver bot/siglas.py"""
+    try:
+        import siglas
+        return siglas.sigla(sv)
+    except Exception:                                    # noqa: BLE001
+        return sv
+
+
+def campanas_presa(d, ids):
+    """🎯 La campana del lunes con TU PRESA (29/11/2026; una de las «ideas sin hacer» de la 7.33): `(sid, [[did, título,
+    cuerpo]])` de la semana en curso, para los cazadores con Discord ID (`ids`: `{nombre: did}`) que todavía no la cazaron.
+    El cuerpo dice por qué es esa persona (la revancha, la escena o que está cerca) y la pista (qué días y dónde juega). Pura."""
+    sid = (d or {}).get('sem')
+    s = ((d or {}).get('semanas') or {}).get(sid) or {}
+    pistas = s.get('pistas') or {}
+    out = []
+    for q, a in sorted((s.get('presas') or {}).items()):
+        did = ids.get(q)
+        if not did or not a or (len(a) > 3 and a[3]):
+            continue
+        presa, motivo, como = a[0], (a[1] or 'cerca'), (a[2] if len(a) > 2 else None)
+        if motivo == 'revancha' and como:
+            por = 'Te ganó un duelo en %s: es tu revancha.' % str(como[0])[:50]
+        elif motivo == 'escena':
+            por = 'Jugaron en los mismos eventos hace poco.'
+        else:
+            por = 'Está cerca tuyo en la Temporada.'
+        p = pistas.get(presa) or {}
+        dias = _y([_DIAS[i] for i in sorted(set(p.get('d') or [])) if 0 <= i < 7][:3])
+        svs = _y([_sigla(x) for x in (p.get('s') or [])[:3]])
+        pista = (' Suele jugar %s%s.' % (dias, (', en ' + svs) if svs else '')) if dias else (' Suele jugar en %s.' % svs if svs else '')
+        out.append([did, ('🎯 Tu presa de la semana: %s' % presa)[:120],
+                    ('%s%s Quedar por encima de %s en un evento (o ganarle un duelo): +%d.' % (por, pista, presa, PUNTOS_PRESA))[:240]])
+    return sid, out
+
+
+def enviar_presas(d, ahora=None):
+    """Los lunes (hora del este), la campana con la presa de cada uno: al objeto, con la clave del ciclo. Los otros días,
+    nada. El objeto la deja una sola vez por semana aunque esto corra en cada vuelta del lunes."""
+    import zoneinfo
+    ahora = ahora or dt.datetime.now(dt.timezone.utc)
+    if ahora.astimezone(zoneinfo.ZoneInfo('America/New_York')).weekday() != 0:
+        return None
+    # las presas van por el nombre canónico (`filas_de(canon=…)`), y el padrón por el de la Lista: los dos, por las dudas
+    try:
+        import rankings as RK
+        canon = RK.canon
+    except Exception:                                    # noqa: BLE001
+        canon = lambda n: n                              # noqa: E731
+    ids = {}
+    try:
+        with io.open(os.path.join(os.path.dirname(SALIDA), 'padron.json'), encoding='utf-8') as f:
+            for p in json.load(f) or []:
+                if isinstance(p, dict) and p.get('raw') and p.get('discord_id'):
+                    ids[p['raw']] = str(p['discord_id'])
+                    ids.setdefault(canon(p['raw']), str(p['discord_id']))
+    except (OSError, ValueError):
+        return None
+    sid, items = campanas_presa(d, ids)
+    if not sid or not items:
+        return {'puestas': 0}
+    try:
+        import requests
+        import clave_ciclo as CC
+        import fotos as F
+        tok = F.env('DISCORD_TOKEN', obligatorio=False)
+        if not tok:
+            return None
+        r = requests.post('https://liga-global-bot.liga-global-ul.workers.dev/avisos/presas-campana',
+                          data=json.dumps({'sid': sid, 'items': items}, ensure_ascii=False).encode('utf-8'),
+                          headers={'x-lg-ciclo': CC.clave(tok), 'content-type': 'application/json'}, timeout=40)
+        j = r.json() if r.ok else {'error': r.status_code}
+        print('   🎯 tu presa, a la campana: %s' % (('ya estaba (semana %s)' % sid) if j.get('ya') else '%s puesta(s)' % j.get('puestas', j.get('error'))))
+        return j
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ la campana de la presa no salió (%s)' % str(e)[:80])
+        return None
 
 
 def leer(ruta=None):
@@ -1101,9 +1194,21 @@ def _self_check():
        % (PUNTOS_WRITING, s4.get('pts')))
     ok(calcular(evs3, dus2, dt.datetime(2026, 10, 22, 12, 0, tzinfo=U), None, m3, [])['semanas'] == r3['semanas'],
        'sin fechas del Writing, todo como antes')
+    # 🎯 la campana del lunes con tu presa (29/11/2026): sólo a quien tiene Discord ID y todavía no la cazó, con el porqué y
+    # la pista en palabras
+    dp = {'sem': '2026-11-30', 'semanas': {'2026-11-30': {
+        'presas': {'Ana': ['Zurdo', 'revancha', ['COPA', 'FFA', '2026-11-20', 'final'], 0], 'Bea': ['Nube', 'cerca', None, 1],
+                   'Cid': ['Sol', 'escena', None, 0]},
+        'pistas': {'Zurdo': {'d': [1, 3], 's': ['FFA']}}}}}
+    sid_p, it_p = campanas_presa(dp, {'Ana': '111111111111111111', 'Bea': '222222222222222222'})
+    ok(sid_p == '2026-11-30' and [x[0] for x in it_p] == ['111111111111111111']
+       and 'revancha' in it_p[0][2] and 'los martes y los jueves, en FFA' in it_p[0][2] and '+%d' % PUNTOS_PRESA in it_p[0][2],
+       'la campana de la presa: a quien tiene ID y no la cazó, con el porqué y la pista')
     _self_check_nuevas(ok)
     print('\n  %s\n' % ('todo ok' if not mal else '🔴 %d problema(s)' % mal))
     return 1 if mal else 0
+
+
 
 
 def main():

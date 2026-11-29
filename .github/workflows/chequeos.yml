@@ -226,6 +226,8 @@ jobs:
           python bot/escritas.py --auto
           # 🎯 «Busco batalla» (29/11/2026): la cola de voz, el par, el hilo, los interesados, el panel y las rutas de la página
           node bot/busco_prueba.mjs
+          # 🎯 la campana del lunes con tu presa (29/11/2026): una vez por semana y por persona, sólo con la clave del ciclo
+          node bot/presa_campana_prueba.mjs
           python bot/busco.py --auto
           # 🪜 la escalera de podios (29/11/2026): los escalones, la fecha de cada uno y el anuncio desde Veterano
           python bot/escalera.py --auto
