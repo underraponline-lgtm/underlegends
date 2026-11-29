@@ -1386,12 +1386,7 @@
 },
 "agentesombra": {
 "rg": "",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
+"c": []
 },
 "dantemx": {
 "rg": "",
@@ -8781,7 +8776,7 @@
 "n": "Salmón",
 "k": "",
 "de": 549,
-"a": 450
+"a": 449
 },
 {
 "n": "Xervoe",
