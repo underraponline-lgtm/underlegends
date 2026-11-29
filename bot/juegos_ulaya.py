@@ -5,6 +5,9 @@
     python bot/juegos_ulaya.py --subir       las sube al objeto (`banco` de bot/juegos_ulaya.js), con la clave del ciclo
     python bot/juegos_ulaya.py --estado      prendidos o no, el último que se jugó y cuántas hay en el banco
     python bot/juegos_ulaya.py --ciclo       desde el ciclo (paso 2b8g4): lo sube y dice sólo cuántas (el log es público)
+    python bot/juegos_ulaya.py --prender     los prende (salen solos a su hora: mar 9 PM, mié 9 PM, sáb 8 PM ET)
+    python bot/juegos_ulaya.py --apagar      los apaga (el que esté en curso termina igual)
+    python bot/juegos_ulaya.py --probar k    arranca YA el juego `k` (kahoot · adivina · recuerdas) en el canal: es público
     python bot/juegos_ulaya.py --auto        el self-check, sin red
 
 Dlx, 29/11/2026: «dale, haz los juegos de ULAYA». Los tres del flyer «Actividades» (datos/actividades_dra.json):
@@ -233,6 +236,20 @@ def _self_check():
 def main(argv):
     if '--auto' in argv:
         return 1 if _self_check() else 0
+    for ac in ('--prender', '--apagar'):
+        if ac in argv:
+            r = _pedir({'accion': ac[2:]})
+            print(json.dumps(r[1] if r else {}, ensure_ascii=False))
+            return 0 if r and r[0] == 200 else 1
+    if '--probar' in argv:
+        i = argv.index('--probar')
+        k = argv[i + 1] if len(argv) > i + 1 else ''
+        if k not in AGENDA:
+            print('¿cuál? kahoot · adivina · recuerdas')
+            return 2
+        r = _pedir({'accion': 'probar', 'k': k})
+        print(json.dumps(r[1] if r else {}, ensure_ascii=False))
+        return 0 if r and r[0] == 200 else 1
     if '--estado' in argv:
         r = _pedir({'accion': 'estado'})
         print(json.dumps(r[1] if r else {}, ensure_ascii=False, indent=1))
