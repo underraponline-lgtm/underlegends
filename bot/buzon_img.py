@@ -470,7 +470,7 @@ def _self_check():
         r = escribir_js({'avisos': 'https://x/a.png'}, {'pase': 'https://x/p.png'}, 'abc123', ['B', 'A'], os.path.join(tmp, 'x.js'))
         with open(r, encoding='utf-8') as f:
             js = f.read()
-    ok('export const FRANJAS' in js and '"ids": ["A", "B"]' in js and '/tienda/piezas/abc123/' in js,
+    ok('export const FRANJAS' in js and '"ids": ["A", "B"]' in js and '/tienda/piezas/abc123-' + DIBUJO + '/' in js,
        'bot/buzon_img.js: las URL, las piezas en orden y su carpeta de la versión')
     print('\n  %s\n' % ('todo bien' if not mal else '🔴 %d mal' % mal))
     return mal
