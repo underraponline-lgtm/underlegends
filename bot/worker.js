@@ -6155,6 +6155,15 @@ export default {
         if (!yo) return aviso('No pude saber quién eres: prueba de nuevo.');
         // `evn:<actividad>` entra o sale de esa, `evn:no` sale de todas y `evn:si` (el primer panel) es la Competencia
         if (!NU.accionValida(quien)) return aviso('Ese botón ya no anda.');
+        // 🐣 «¿cómo te fue?» (`evn:fb-<llave>-<n>`) y 🎙️ la rueda de los que conducen (`evn:host`, `evn:conduzco-<act>`)
+        if (/^fb-/.test(quien)) {
+          const [, ll, n] = quien.split('-');
+          return pensandoYEditar(i, ctx, async () => V.avisoMsg(NU.opinionTxt(await alObjeto(env, 'nuevos-fb', { quien: yo, ll, n: Number(n) }))));
+        }
+        if (quien === 'host' || /^conduzco-/.test(quien)) {
+          return pensandoYEditar(i, ctx, async () => V.avisoMsg(NU.hostTxt(await alObjeto(env, 'nuevos-host', { quien: yo, nombre: NU.nombreDe(i),
+            roles: (i.member && i.member.roles) || [], dueno: yo === DUENO, accion: quien }))));
+        }
         return pensandoYEditar(i, ctx, async () => V.avisoMsg(NU.respuestaTxt(
           await alObjeto(env, 'nuevos-anotar', { quien: yo, nombre: NU.nombreDe(i), accion: quien }))));
       }

@@ -78,7 +78,7 @@ export const PRE_VUELVE = 'v-';
 export const CANAL_EVENTOS_HOY = '1500690475089399858';
 export const GUILD_DRA = '841017460341604382';
 /** las tablas con `quien`: se mudan con la cuenta (`mudarCuenta()`) y se borran con «olvidarme» (`olvidar()`) */
-export const TABLAS_QUIEN = ['nuevos_anot', 'regreso_anot', 'regreso_inact'];
+export const TABLAS_QUIEN = ['nuevos_anot', 'regreso_anot', 'regreso_inact', 'nuevos_fb', 'nuevos_host'];
 
 const DIA_MS = 24 * 3600 * 1000;
 const QUIEN = /^[0-9]{5,25}$/;
@@ -94,6 +94,8 @@ export const actividadVuelve = (id) => POR_ID_V.get(id) || null;
 /** ¿Lo que trae el botón (`evn:<esto>`) es algo que el objeto entiende? `no`, `si`, una actividad, o lo mismo con `v-` */
 export const accionValida = (x) => {
   const s = String(x || '');
+  // 🐣 «¿cómo te fue?» (`fb-<llave>-<1|2|3>`) y 🎙️ los que conducen (`host` entra o sale de la rueda, `conduzco-<act>`)
+  if (/^fb-[0-9]{1,6}-[123]$/.test(s) || s === 'host' || /^conduzco-[a-z-]{1,12}$/.test(s)) return true;
   if (s.startsWith(PRE_VUELVE)) { const r = s.slice(PRE_VUELVE.length); return r === 'no' || !!actividadVuelve(r); }
   return s === 'no' || !!actividad(s);
 };
@@ -140,6 +142,12 @@ export function nuevosTablas(sql) {
   sql.exec('CREATE INDEX IF NOT EXISTS regreso_anot_t ON regreso_anot (t)');
   sql.exec('CREATE INDEX IF NOT EXISTS regreso_anot_act ON regreso_anot (act, t)');
   sql.exec('CREATE TABLE IF NOT EXISTS regreso_inact (quien TEXT PRIMARY KEY, ult TEXT NOT NULL, t INTEGER NOT NULL) WITHOUT ROWID');
+  // 🐣 «¿cómo te fue?» después de jugar un evento de nuevos: una fila por persona y llave (`n`: 1 mal · 2 más o menos · 3 bien)
+  sql.exec('CREATE TABLE IF NOT EXISTS nuevos_fb (quien TEXT NOT NULL, ll TEXT NOT NULL, n INTEGER, t INTEGER NOT NULL, '
+    + 'PRIMARY KEY (quien, ll)) WITHOUT ROWID');
+  // 🎙️ la rueda de los que conducen: quién se anotó y cuándo condujo por última vez (el que hace más que no, sigue)
+  sql.exec('CREATE TABLE IF NOT EXISTS nuevos_host (quien TEXT PRIMARY KEY, nombre TEXT NOT NULL, t INTEGER NOT NULL, '
+    + 'ult INTEGER NOT NULL DEFAULT 0, n INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID');
 }
 
 /** El nombre que se ve: el apodo del servidor, el nombre global o el usuario (como lo muestra Discord), sin saltos. */
@@ -186,18 +194,24 @@ export function panelVuelveMsg(cuentas) {
 const panelMsgDe = (k, c) => (k.tipo === 'vuelve' ? panelVuelveMsg(c) : panelMsg(c));
 
 /** 📣 El aviso al staff: los anotados a esa actividad, en orden, con su mención (que no suena: `allowed_mentions` vacío). */
-export function staffMsg(lista, hito, act, tipo) {
+export function staffMsg(lista, hito, act, tipo, host = null) {
   const k = tipoDe(tipo);
   const a = k.act(act) || k.act(ACT_VIEJA);
   const tope = 40;
   const filas = lista.slice(0, tope).map((x, j) => (j + 1) + '. ' + esc(x.nombre) + ' · <@' + x.quien + '>');
   if (lista.length > tope) filas.push('-# y ' + (lista.length - tope) + ' más');
-  return V.mensaje({ color: V.COLOR.verde, efimero: false, menciones: { parse: [] }, dentro: [
-    V.T('### ' + k.emoji + ' Ya hay ' + hito + ' anotados para ' + titulo(a)),
-    V.T('-# ' + k.nombre + ' · grupos de ' + a.grupo),
-    V.T(filas.join('\n')),
-    V.T('Pónganle día y hora.'),
-  ] });
+  // 🎙️ LA RUEDA DE LOS QUE CONDUCEN (Dlx, 27/11: «host voluntario que rota»): le toca al que hace más que no conduce. Su
+  // mención va AFUERA del recuadro (así le suena, y sólo a él); los anotados, adentro (no suenan)
+  const m = V.mensaje({ color: V.COLOR.verde, efimero: false, menciones: host ? { parse: [], users: [String(host.quien)] } : { parse: [] },
+    arriba: host ? ['🎙️ <@' + host.quien + '>, te toca conducir este.'] : [], dentro: [
+      V.T('### ' + k.emoji + ' Ya hay ' + hito + ' anotados para ' + titulo(a)),
+      V.T('-# ' + k.nombre + ' · grupos de ' + a.grupo),
+      V.T(filas.join('\n')),
+      V.T(host ? 'Le toca conducir a **' + esc(host.nombre) + '** (la rueda de los que conducen). Pónganle día y hora.'
+        : 'Nadie se anotó para conducir todavía: **«🎙️ Quiero conducir»** te suma a la rueda. Pónganle día y hora.'),
+    ], filas: [[V.boton('Lo conduzco yo', 'evn:conduzco-' + a.id, 3, { emoji: { name: '✋' } }),
+      V.boton('Quiero conducir', 'evn:host', 2, { emoji: { name: '🎙️' } })]] });
+  return m;
 }
 
 /** Lo que contesta el botón, efímero, a partir de lo que dijo el objeto (`anotar()`): qué pasó y en cuáles está ahora. */
@@ -321,7 +335,7 @@ async function quizasAvisar(o, act, ahora, dueno, k = TIPOS.nuevos) {
   let url = '';
   if (p.staff && o.env && o.env.DISCORD_TOKEN) {
     try {
-      const r = await pedir(o, `/channels/${p.staff}/messages`, { method: 'POST', body: JSON.stringify(staffMsg(lista, m, a.id, k.tipo)) });
+      const r = await pedir(o, `/channels/${p.staff}/messages`, { method: 'POST', body: JSON.stringify(staffMsg(lista, m, a.id, k.tipo, siguienteHost(o, ahora))) });
       const j = r.ok ? await r.json().catch(() => ({})) : {};
       if (j.id) url = `https://discord.com/channels/${GUILD_DRA}/${p.staff}/${j.id}`;
     } catch (e) { /* la campana de Dlx igual */ }
@@ -516,6 +530,96 @@ export function regresoCiclo(o, lista, ahora = Date.now()) {
     o.guardar('regreso_cfg', { t: ahora, n: nuevo.size });
   }
   return { ok: true, n: nuevo.size, entran, salen, avisos };
+}
+
+// ═══ 🎙️ LA RUEDA DE LOS QUE CONDUCEN ═══════════════════════════════════════════════════════════════════════════════
+//: quién puede entrar a la rueda: Host, Recibidor, Staff u Organizador de DRA (el aviso cae en el canal de los recibidores,
+//: que también ven los invitados: un invitado no conduce)
+export const ROLES_HOST = ['1504250934195388526', '1576263321013723377', '1222421810495098900', '1504250873566597303'];
+/** El que sigue en la rueda (el que hace más que no conduce; empate, el que se anotó antes), y queda anotado que le tocó. */
+export function siguienteHost(o, ahora = Date.now()) {
+  const x = o.sql.exec('SELECT quien, nombre FROM nuevos_host ORDER BY ult ASC, t ASC LIMIT 1').toArray()[0];
+  if (!x) return null;
+  o.sql.exec('UPDATE nuevos_host SET ult = ?, n = n + 1 WHERE quien = ?', ahora, x.quien);
+  return x;
+}
+/** `/nuevos-host`: `{quien, nombre, roles, accion: 'host' | 'conduzco-<act>'}` → entra o sale de la rueda, o «lo conduzco yo». */
+export function host(o, d, ahora = Date.now()) {
+  const quien = String(d.quien || '');
+  if (!QUIEN.test(quien)) return { error: 'faltan datos' };
+  if (!(d.roles || []).some((r) => ROLES_HOST.includes(String(r))) && !d.dueno) return { estado: 'sin_rol' };
+  if (String(d.accion || '').startsWith('conduzco-')) {
+    const a = actividad(String(d.accion).slice('conduzco-'.length));
+    o.sql.exec('INSERT INTO nuevos_host (quien, nombre, t, ult, n) VALUES (?, ?, ?, ?, 1) ON CONFLICT(quien) DO UPDATE SET ult = excluded.ult, n = n + 1',
+      quien, String(d.nombre || '').slice(0, 60), ahora, ahora);
+    return { estado: 'conduce', act: a ? titulo(a) : '' };
+  }
+  const ya = o.sql.exec('SELECT 1 AS x FROM nuevos_host WHERE quien = ?', quien).toArray().length;
+  if (ya) { o.sql.exec('DELETE FROM nuevos_host WHERE quien = ?', quien); return { estado: 'host_fuera' }; }
+  o.sql.exec('INSERT INTO nuevos_host (quien, nombre, t, ult, n) VALUES (?, ?, ?, 0, 0)', quien, String(d.nombre || '').slice(0, 60), ahora);
+  const n = o.sql.exec('SELECT COUNT(*) AS n FROM nuevos_host').toArray()[0].n;
+  return { estado: 'host_dentro', n };
+}
+
+// ═══ 🐣 «¿CÓMO TE FUE?» ════════════════════════════════════════════════════════════════════════════════════════════
+// Dlx, 27/11: «el "¿cómo te fue?" con el próximo evento al terminar». Quien juega un evento de nuevos (la misma lista con
+// que se da el Premium: `nuevos_prem` del ciclo) recibe UNA vez por llave, en su campana y su hilo 📬, la pregunta con tres
+// botones. «Bien» y «más o menos» lo llevan a los próximos; «mal» le avisa a los recibidores para que le escriban.
+export const FB_TXT = { 3: ['😃', 'Bien'], 2: ['😐', 'Más o menos'], 1: ['😞', 'Mal'] };
+/** Del ciclo: `[{q, ll}]` → la pregunta a su campana, una vez por persona y llave. Devuelve cuántas nuevas. */
+export function pedirOpinion(o, lista, ahora = Date.now()) {
+  let n = 0;
+  for (const x of (Array.isArray(lista) ? lista : []).slice(0, 500)) {
+    const q = String((x && x.q) || ''), ll = String((x && x.ll) || '');
+    if (!QUIEN.test(q) || !/^[0-9]{1,6}$/.test(ll)) continue;
+    const ya = o.sql.exec('SELECT 1 AS x FROM nuevos_fb WHERE quien = ? AND ll = ?', q, ll).toArray().length;
+    if (ya) continue;
+    o.sql.exec('INSERT INTO nuevos_fb (quien, ll, n, t) VALUES (?, ?, NULL, ?)', q, ll, ahora);
+    if (o.aBandeja) {
+      o.aBandeja(q, 'nuevo-fb:' + ll, 'nuevofb', '🐣 ¿Cómo te fue en tu primer evento?',
+        'Cuéntanos con un toque: nos ayuda a que el próximo sea mejor. Y mira los que vienen.', '/freestyle-rap/llave/' + ll, '', ahora);
+    }
+    n++;
+  }
+  return n;
+}
+/** `/nuevos-fb`: `{quien, ll, n}` → su respuesta (sólo quien jugó esa llave). Con «mal», un aviso a los recibidores. */
+export async function opinion(o, d, ahora = Date.now()) {
+  const quien = String(d.quien || ''), ll = String(d.ll || ''), n = Number(d.n);
+  if (!QUIEN.test(quien) || !/^[0-9]{1,6}$/.test(ll) || !FB_TXT[n]) return { error: 'faltan datos' };
+  const f = o.sql.exec('SELECT n FROM nuevos_fb WHERE quien = ? AND ll = ?', quien, ll).toArray()[0];
+  if (!f) return { estado: 'no_jugo' };
+  const ya = f.n != null;
+  o.sql.exec('UPDATE nuevos_fb SET n = ?, t = ? WHERE quien = ? AND ll = ?', n, ahora, quien, ll);
+  const p = o.leer(TIPOS.nuevos.panelK) || {};
+  if (n === 1 && !ya && p.staff && o.env && o.env.DISCORD_TOKEN) {
+    try {
+      await pedir(o, `/channels/${p.staff}/messages`, { method: 'POST', body: JSON.stringify(V.mensaje({ color: V.COLOR.rojo, efimero: false,
+        menciones: { parse: [] }, dentro: [V.T('### 🐣 Le fue mal en su primer evento\n<@' + quien + '> lo dijo de la llave #' + ll
+          + '. Escríbanle: un primer evento malo es el motivo número uno para no volver.')] })) });
+    } catch (e) { /* igual queda anotado */ }
+  }
+  if (o.aBandeja) { try { o.sql.exec('UPDATE bandeja SET visto = 1 WHERE quien = ? AND clave = ?', quien, 'nuevo-fb:' + ll); } catch (e) { /* sin campana */ } }
+  return { estado: 'fb', n, canal: p.canal || '' };
+}
+/** Lo que contesta «¿cómo te fue?». Pura. */
+export function opinionTxt(j) {
+  const x = j || {};
+  if (x.estado === 'no_jugo') return 'Esa pregunta es para quien jugó ese evento.';
+  if (x.estado !== 'fb') return 'No pude guardarlo: prueba de nuevo en un rato.';
+  const panel = x.canal ? '<#' + x.canal + '>' : 'el panel «Para los nuevos»';
+  if (x.n === 1) return '😞 Gracias por decirlo. Un recibidor te va a escribir para que el próximo sea mejor. Cuando quieras, anótate a otro en ' + panel + '.';
+  if (x.n === 2) return '😐 ¡Gracias! El próximo sale mejor: anótate a otro en ' + panel + ', o mira los eventos de hoy en <#' + CANAL_EVENTOS_HOY + '>.';
+  return '😃 ¡Qué bueno! Sigue así: los eventos de hoy están en <#' + CANAL_EVENTOS_HOY + '>, y en ' + panel + ' hay más para los que empiezan.';
+}
+/** Lo que contesta la rueda. Pura. */
+export function hostTxt(j) {
+  const x = j || {};
+  if (x.estado === 'sin_rol') return 'La rueda es para Host, Recibidor, Organizador o Staff de DRA.';
+  if (x.estado === 'host_dentro') return '🎙️ Estás en la rueda de los que conducen (' + x.n + '). Cuando un grupo se llene y te toque, te menciono.';
+  if (x.estado === 'host_fuera') return 'Saliste de la rueda de los que conducen.';
+  if (x.estado === 'conduce') return '✋ Anotado: lo conduces tú' + (x.act ? ' (' + x.act + ')' : '') + '. Avísales el día y la hora.';
+  return 'No pude guardarlo: prueba de nuevo en un rato.';
 }
 
 /** «Olvidarme»: sus anotaciones a los dos paneles y su fila de inactivo. */

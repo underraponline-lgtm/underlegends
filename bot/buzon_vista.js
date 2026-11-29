@@ -246,6 +246,12 @@ export function accionDe(it) {
     return V.boton('Mi tarjeta', ID.tarjeta, 2, { emoji: { name: '🃏' } });
   }
   if (tipo === 'drops') return V.boton('Abrir mis drops', 'dd:mis', 2, { emoji: { name: '🐉' } });
+  // 🐣 «¿cómo te fue?» (bot/nuevos.js): 😃 · 😐 · 😞, con la llave en la clave (`nuevo-fb:<llave>`)
+  if (tipo === 'nuevofb') {
+    const ll = (k.match(/^nuevo-fb:([0-9]{1,6})$/) || [])[1];
+    return ll ? [3, 2, 1].map((n) => V.boton(['', 'Mal', 'Más o menos', 'Bien'][n], 'evn:fb-' + ll + '-' + n, n === 3 ? 3 : 2,
+      { emoji: { name: ['', '😞', '😐', '😃'][n] } })) : null;
+  }
   // 💼 tu postulación al staff (bot/postulaciones.js): con alguien que te aceptó, elegir dónde tomas el rol (la clave es `pos:<id>`)
   if (tipo === 'postula') {
     const pid = (k.match(/^pos:(\d{1,12})$/) || [])[1];

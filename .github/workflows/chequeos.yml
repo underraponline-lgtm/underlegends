@@ -212,6 +212,8 @@ jobs:
           # 🎫 los tickets de soporte (29/11/2026): el panel y los formularios en los topes, y abrir, atender, cerrar,
           # calificar, reabrir, la transcripción y eliminar con un Discord de mentira
           node bot/tickets_prueba.mjs
+          # 🐣 el Evento de Nuevos (29/11/2026): la rueda de los que conducen y el «¿cómo te fue?»
+          node bot/nuevos_extra_prueba.mjs
 
       # 🗺️ `herramientas/que_pide_cada_carta.py --auto` (04/11/2026) dibuja las cuatro cartas y da rojo si una pide un dato que
       # `datos/campos_por_carta.json` no tiene, porque ese dato no redibuja nada. No escribe: volver a medir redibuja todas las

@@ -11154,6 +11154,9 @@ export class Avisos {
       // 🔁 la lista de primerizos y enfriados: sólo la guarda, tal cual, para el Dashboard (nunca sale a la página)
       // 🐣 el Evento de Nuevos: un clic del panel (sólo del Worker: no está en `RUTAS`) y dónde está el panel (el ciclo)
       if (ruta === '/nuevos-anotar') return json(await NU.anotar(this, d, Date.now(), DUENO));
+      // 🐣 «¿cómo te fue?» y 🎙️ la rueda de los que conducen (sólo del Worker). Ver bot/nuevos.js
+      if (ruta === '/nuevos-fb') return json(await NU.opinion(this, d, Date.now()));
+      if (ruta === '/nuevos-host') return json(NU.host(this, d, Date.now()));
       if (ruta === '/nuevos-panel') return json(await NU.panel(this, d));
       // 🚪 el recibidor: una pregunta y «Lo recibo yo» (sólo del Worker: no están en `RUTAS`). Ver bot/recibidor.js
       if (ruta === '/recibidor-pedir') return json(RC.pedir(this, d, Date.now()));
@@ -21823,6 +21826,8 @@ export class Avisos {
     // 🐣 el Pase Premium de la temporada para los que jugaron un evento de nuevos (`premium_nuevos.vales()` del ciclo)
     let nuevosPrem = 0;
     try { nuevosPrem = PRG.nuevosCiclo(this, d.nuevos_prem, Date.now(), DUENO); } catch (e) { /* la próxima vuelta */ }
+    // 🐣 y a los mismos, una vez por llave, «¿cómo te fue?» en su campana (bot/nuevos.js `pedirOpinion()`)
+    try { NU.pedirOpinion(this, d.nuevos_prem, Date.now()); } catch (e) { /* la próxima vuelta */ }
     return { ok: true, cambio: true, niveles: nuevas, vales: valesNuevos.length, nuevos_prem: nuevosPrem };
   }
 
