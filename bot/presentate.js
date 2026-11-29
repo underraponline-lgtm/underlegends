@@ -442,6 +442,32 @@ export function fotoDe(i, g = GUILD_DRA) {
   return 'https://cdn.discordapp.com/embed/avatars/' + n + '.png';
 }
 
+//: lo que busca, dicho como lo diría la persona («Vengo a competir, aprender y conocer gente»)
+const BUSCA_DICHO = { competir: 'competir', aprender: 'aprender', cypher: 'hacer cyphers', comunidad: 'conocer gente' };
+const unir = (xs) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1]);
+/** Los botones de abajo: «👋 Saludar» (si hay a dónde) y «🙋 Preséntate tú» */
+const filaPresentacion = (quien, saludo) => V.fila(esId(saludo) ? botonSaludo(quien, saludo) : null,
+  // 🙋 «Preséntate tú»: el mismo formulario del panel fijado, para el que lee y todavía no se presentó
+  V.boton('Preséntate tú', ID_BOTON, 2, { emoji: { name: '🙋' } }));
+
+/**
+ * 🗣️ SIN RECUADRO, COMO LA ESCRIBIÓ ELLA (29/11/2026, Dlx: «dale», a «sin embed»): por el webhook sale con su nombre y su
+ * foto, así que un recuadro la hacía ver como una ficha de bot. Texto suelto en primera persona («¡Hola! Soy Nube, de
+ * México. Vengo a competir y aprender.»), la mención abajo y en chico (no suena: el nombre del webhook no se puede tocar
+ * para abrir su perfil, la mención sí) y los dos botones. Su foto no va adentro: ya está al lado de su nombre. Pura.
+ */
+export function presentacionPropia({ quien, f, saludo = '' }) {
+  const v = (f && f.valores) || {};
+  const busca = ((f && f.busca) || []).map((b) => BUSCA_DICHO[b]).filter(Boolean);
+  const ls = ['¡Hola! Soy **' + (v.aka || 'nuevo por acá') + '**' + (v.pais ? ', de ' + v.pais : '') + '.'];
+  if (busca.length) ls.push('Vengo a ' + unir(busca) + '.');
+  if (v.mas) ls.push('> ' + String(v.mas).replace(/\s*\n+\s*/g, ' '));
+  ls.push('-# <@' + quien + '> se presentó con «' + PLANTILLA.boton[0] + '» del mensaje fijado.');
+  return { flags: V.V2, components: [V.T(ls.join('\n')), filaPresentacion(quien, saludo)].filter((c) => c && (c.type !== 1 || c.components.length)),
+    allowed_mentions: { parse: [] } };
+}
+
+/** La de respaldo, si el webhook no anda: la publica ULAYA, así que va en su recuadro, con la foto adentro. Pura. */
 export function presentacionMsg({ quien, f, saludo = '', g = GUILD_DRA, foto = '' }) {
   const v = (f && f.valores) || {};
   const nombre = { competir: 'competir', aprender: 'aprender', cypher: 'cypher', comunidad: 'comunidad' };
@@ -453,9 +479,7 @@ export function presentacionMsg({ quien, f, saludo = '', g = GUILD_DRA, foto = '
     // 🖼️ su foto al costado de sus datos (una sección con miniatura); sin foto, el texto solo
     /^https:\/\//.test(String(foto || '')) ? V.seccion(cuerpo, V.mini(foto)) : V.T(cuerpo),
     V.T('-# Se presentó con «' + PLANTILLA.boton[0] + '» del mensaje fijado.'),
-  ], filas: [[esId(saludo) ? botonSaludo(quien, saludo) : null,
-    // 🙋 «Preséntate tú»: el mismo formulario del panel fijado, para el que lee y todavía no se presentó
-    V.boton('Preséntate tú', ID_BOTON, 2, { emoji: { name: '🙋' } })]] });
+  ], filas: [filaPresentacion(quien, saludo)] });
 }
 
 /** Lo que ve sólo quien mandó el formulario y no pudo (ya se presentó, le faltó algo). Puras. */
@@ -932,9 +956,8 @@ export async function publicarModal(i, env, H, f, quien, ahora = Date.now()) {
   const saludo = esId(C.conversacion) ? C.conversacion : c;
   // 🪪 con su nombre y su foto, por el webhook del canal; si no se puede, la publica ULAYA como antes
   const foto = fotoDe(i);
-  const cuerpo = presentacionMsg({ quien, f, saludo, foto });
-  const post = (await publicarComo(env, c, cuerpo, { nombre: nombreDe(i), foto }, i.application_id))
-    || await discord(env, 'POST', '/channels/' + c + '/messages', cuerpo);
+  const post = (await publicarComo(env, c, presentacionPropia({ quien, f, saludo }), { nombre: nombreDe(i), foto }, i.application_id))
+    || await discord(env, 'POST', '/channels/' + c + '/messages', presentacionMsg({ quien, f, saludo, foto }));
   if (!post || !esId(post.id)) return V.avisoMsg(TXT_FALLO);
   const r = await alObjeto(env, 'presentate-pedir', { quien, msg: String(post.id), canal: c, real: true, miembro: esMiembro(i), modal: true,
     busca: f.busca });

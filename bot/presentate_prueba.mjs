@@ -517,6 +517,16 @@ if (!DatabaseSync) {
     ok(todos(pmf).some((c) => c.type === 9 && c.accessory && c.accessory.type === 11 && c.accessory.media.url === FOTO) && textos(pmf).includes('Presentación de <@' + QUIEN + '>'),
       'con su foto: una sección con la foto al costado de sus datos');
     ok(!todos(P.presentacionMsg({ quien: QUIEN, f: P.deModal(f1), foto: 'javascript:x' })).some((c) => c.type === 9), 'una foto que no es https no entra');
+    const pp = P.presentacionPropia({ quien: QUIEN, f: P.deModal(f1), saludo: LINKS.conversacion });
+    topes(pp, 'la presentación propia (por webhook)');
+    const tp = textos(pp);
+    ok(!pp.components.some((c) => c.type === 17) && (pp.flags & 32768) && !(pp.flags & 64) && JSON.stringify(pp.allowed_mentions) === '{"parse":[]}'
+      && tp.startsWith('¡Hola! Soy **Nube**') && tp.includes('Vengo a competir y aprender.') && tp.includes('> ') && tp.includes('-# <@' + QUIEN + '> se presentó'),
+      'la propia: sin recuadro, en primera persona («¡Hola! Soy Nube… Vengo a competir y aprender»), lo suyo citado, la mención en chico y sin sonar', tp);
+    ok(todos(pp).filter((c) => c.type === 2).length === 2 && !todos(pp).some((c) => c.type === 11),
+      'y los dos botones abajo; su foto no va adentro (ya está al lado de su nombre)');
+    ok(textos(P.presentacionPropia({ quien: QUIEN, f: { valores: { aka: 'Zurdo', pais: 'Chile' }, busca: ['competir', 'cypher', 'comunidad'] } }))
+      .includes('Vengo a competir, hacer cyphers y conocer gente.'), 'lo que busca, dicho como lo diría la persona');
     const I1 = { member: { nick: 'Nube DRA', avatar: 'gg1', user: { id: QUIEN, username: 'nube', global_name: 'Nubecita', avatar: 'uu1' } } };
     ok(P.nombreDe(I1) === 'Nube DRA' && P.nombreDe({ member: { user: { id: QUIEN, username: 'nube', global_name: 'Nubecita' } } }) === 'Nubecita'
       && P.nombreDe({ user: { id: QUIEN, username: 'discordero' } }) === 'ero' && P.nombreDe({ user: { username: 'clyde' } }) === 'Rapero',
@@ -681,8 +691,8 @@ if (!DatabaseSync) {
     const h1 = porHook().slice(-1)[0];
     ok(h1 && h1.url.endsWith('?wait=true&with_components=true') && h1.cuerpo.username === 'Nube Real'
       && h1.cuerpo.avatar_url === 'https://cdn.discordapp.com/avatars/' + M9 + '/hash9.png?size=256' && !h1.h.Authorization
-      && JSON.stringify(h1.cuerpo).includes('Presentación de <@' + M9 + '>') && JSON.stringify(h1.cuerpo).includes('hash9.png') && posts(PC).length === nP,
-    'con webhook: la presentación sale con SU nombre y SU foto (no la de ULAYA), con su foto adentro y sin el token del bot', JSON.stringify(h1 && h1.cuerpo).slice(0, 300));
+      && JSON.stringify(h1.cuerpo).includes('<@' + M9 + '> se presentó') && !h1.cuerpo.components.some((c) => c.type === 17) && posts(PC).length === nP,
+    'con webhook: la presentación sale con SU nombre y SU foto (no la de ULAYA), sin recuadro y sin el token del bot', JSON.stringify(h1 && h1.cuerpo).slice(0, 300));
     ok(hooks.length === 1 && hooks[0].name === P.WEBHOOK_NOMBRE && JSON.parse(kv.get('prs:webhook:' + PC)).token === 'secreto1',
       'el webhook del canal se crea una vez y queda guardado');
     ok(JSON.stringify(editado().cuerpo).includes('/' + PC + '/96000000000000'), 'y su «¡Listo!» lleva el link al mensaje del webhook');
