@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-11-28T23:11:19Z",
+ "cuando": "2026-11-29T07:31:32Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 211.7,
+ "dur_s": 1596.5,
  "pasos": [
   {
    "n": "2f",
@@ -15,61 +15,79 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.0
+   "s": 0.8
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.5
+   "s": 0.3
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 13.3
+   "s": 13.6
+  },
+  {
+   "n": "4",
+   "que": "las caras, desde R2",
+   "ok": true,
+   "s": 38.1
+  },
+  {
+   "n": "5",
+   "que": "tanda 1 de 3 · 40 persona(s)",
+   "ok": true,
+   "s": 1417.4
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 195.4
+   "s": 69.0
+  },
+  {
+   "n": "6",
+   "que": "refrescar KV",
+   "ok": true,
+   "s": 56.1
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "724",
-  "nombre": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
-  "sv": "WOF",
-  "dia": "2026-11-28"
+  "n": "725",
+  "nombre": "UWC NACIONAL ANDES",
+  "sv": "UFLUC",
+  "dia": "2026-11-01"
  },
  "cuotas": {
   "kv": {
-   "write": 592,
-   "read": 36323
+   "write": 181,
+   "read": 14900
   },
   "objeto": {
-   "leidas": 3612807,
-   "escritas": 65686,
-   "pedidos": 30656
+   "leidas": 1378405,
+   "escritas": 24633,
+   "pedidos": 11201
   },
   "worker": {
-   "pedidos": 29547,
+   "pedidos": 31030,
    "errores": 0,
-   "sub": 32536,
+   "sub": 34101,
    "cortados": 0,
-   "p50_ms": 0.91,
-   "p99_ms": 12.21,
+   "p50_ms": 0.97,
+   "p99_ms": 13.8,
    "cpu": {
-    "total": 61904,
-    "objeto_10": 2214,
-    "worker_10": 510
+    "total": 64854,
+    "objeto_10": 2382,
+    "worker_10": 765
    }
   },
   "r2": {
-   "objetos": 15551,
-   "gb": 1.721,
-   "ts": 1795887491
+   "objetos": 16341,
+   "gb": 1.764,
+   "ts": 1795937507
   }
  }
 }
