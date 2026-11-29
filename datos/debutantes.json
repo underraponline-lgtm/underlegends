@@ -993,7 +993,7 @@
    "n": 707,
    "sv": "WOF",
    "vence": "2026-11-29T00:47:57+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Crizcejotas": {
    "avisado": "2026-11-09",
@@ -1412,7 +1412,7 @@
    "n": 674,
    "sv": "CH",
    "vence": "2026-11-29T00:47:24+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Ezze": {
    "avisado": "2026-10-29",
@@ -1599,7 +1599,7 @@
    "n": 674,
    "sv": "CH",
    "vence": "2026-11-29T00:47:24+00:00",
-   "vencido": false
+   "vencido": true
   },
   "GARZXI": {
    "avisado": "2026-11-23",
@@ -2225,7 +2225,7 @@
    "n": 674,
    "sv": "CH",
    "vence": "2026-11-29T00:47:24+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Kaotico 🏆": {
    "con": null,
@@ -3139,7 +3139,7 @@
    "n": 707,
    "sv": "WOF",
    "vence": "2026-11-29T00:47:57+00:00",
-   "vencido": false
+   "vencido": true
   },
   "ONDADISKO": {
    "avisado": "2026-10-13",
@@ -3165,7 +3165,7 @@
    "n": 707,
    "sv": "WOF",
    "vence": "2026-11-29T00:47:57+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Olga de Kiev": {
    "avisado": "2026-10-26",
@@ -4154,7 +4154,7 @@
    "n": 707,
    "sv": "WOF",
    "vence": "2026-11-29T00:47:57+00:00",
-   "vencido": false
+   "vencido": true
   },
   "WHITE": {
    "con": null,
@@ -4202,7 +4202,7 @@
    "n": 674,
    "sv": "CH",
    "vence": "2026-11-29T00:47:24+00:00",
-   "vencido": false
+   "vencido": true
   },
   "XXX": {
    "avisado": "2026-11-19",

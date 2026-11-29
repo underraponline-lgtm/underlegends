@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-29T00:26:04+00:00",
+ "cuando": "2026-11-29T00:55:19+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8568,6 +8568,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "LKR",
+   "canal": "anuncios",
+   "tit": "VAMOS APOYAR GENTE A ESTA COMUNIDAD",
+   "tx": "",
+   "cuando": "2026-11-29T00:49:58",
+   "msg_id": "1576399793469661275",
+   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1576399793469661275"
+  },
+  {
    "servidor": "SGR",
    "canal": "【📌】Anuncios",
    "tit": "_¡La final entre 🇨🇴 BLOODY & 🇩🇴 CHASE está aquí! Disfruta de la final de la última competi",
@@ -8638,15 +8647,6 @@
    "cuando": "2026-11-27T20:17:26",
    "msg_id": "1575968818461802497",
    "link": "https://discord.com/channels/1443770831598649528/1487338739033178132/1575968818461802497"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "『🔔』Anuncios",
-   "tit": "TENEMOS LA PRIMERA JORNADA ECHA",
-   "tx": "Se q no se hicieron todas las batallas pero es un inicio además gano el vida o muerte y se quedará en la liga para ganarla y tenemos al MVP de la jornada el grande de @bidi8812 no se duerman q la jornada 2 viene con emoc",
-   "cuando": "2026-11-27T18:17:23",
-   "msg_id": "1575938607162724372",
-   "link": "https://discord.com/channels/1558611504046153750/1567688556460244992/1575938607162724372"
   },
   {
    "servidor": "WOF",
