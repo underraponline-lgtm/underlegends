@@ -1729,6 +1729,11 @@
      1
     ],
     [
+     "Colesito",
+     13,
+     1
+    ],
+    [
      "Benji Price",
      11,
      1
@@ -1742,14 +1747,14 @@
    "semillero": {
     "nuevos": {
      "URBF": 2,
-     "FFA": 7,
+     "FFA": 9,
      "DDF": 4,
      "WOF": 4,
      "FRZ": 5,
      "CH": 5
     },
     "gente": {
-     "FFA": 79,
+     "FFA": 89,
      "FRZ": 28,
      "DDS": 23,
      "UFLUC": 8,
@@ -1771,7 +1776,7 @@
     "DDS": 23,
     "DRA": 0,
     "FDS": 0,
-    "FFA": 79,
+    "FFA": 89,
     "FFS": 0,
     "FRZ": 28,
     "FVS": 0,
