@@ -930,7 +930,26 @@ def para_web(d=None, ahora=None, mu=None):
     return {'sello': _iso(ahora), 'cats': [list(c) + [0] for c in CATS] + [list(c) + [2 if c[0] in MO.STAFF else 1] for c in OTRAS],
             'cats_sv': [list(c) for c in CATS_SV], 'premio': dict(PREMIO, otra=MO.PREMIO_OTRA), 'premio_sv': dict(PREMIO_SV),
             'abierto': abierto, 'vivo': viv, 'hist': hist[:24], 'semanas': figuras_semana(mu),
-            'sv_desde': SOLO_SV_DESDE, 'gala': gala(d, ahora), 'drop_sv': dict(DROP_SV)}
+            'sv_desde': SOLO_SV_DESDE, 'gala': gala(d, ahora), 'drop_sv': dict(DROP_SV), 'campeones': _campeones()}
+
+
+def _campeones():
+    """🏛️ Los campeones de cada evento para la pestaña «Campeones» del Salón (bot/muro_campeones.py: los mismos números que el
+    canal 〢🏛️〉salón-de-la-fama de DRA, Dlx 29/11/2026: «que la página también esté mezclada con eso»). None si no se puede."""
+    try:
+        import muro_campeones as MC
+        L = json.load(io.open(os.path.join(BASE, 'datos', 'llaves_t1.json'), encoding='utf-8'))
+        try:
+            R = json.load(io.open(os.path.join(BASE, 'datos', 't1_resultados.json'), encoding='utf-8'))
+        except Exception:                                # noqa: BLE001
+            R = None
+        try:
+            canal = (json.load(io.open(os.path.join(BASE, 'datos', 'muro_campeones.json'), encoding='utf-8')) or {}).get('canal') or ''
+        except Exception:                                # noqa: BLE001
+            canal = ''
+        return MC.para_web(L, R, canal)
+    except Exception:                                    # noqa: BLE001
+        return None
 
 
 def gala(d=None, ahora=None):

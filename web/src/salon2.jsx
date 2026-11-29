@@ -641,6 +641,37 @@ function Insignias({ liga, xs }) {
   );
 }
 
+/** 🏆 Los campeones de cada evento y los que más títulos llevan, con el canal de DRA donde salen apenas termina el evento */
+function CampeonesEventos({ liga, c }) {
+  const med = ['🥇', '🥈', '🥉'];
+  const kDe = (n) => (liga.fila(n) || liga.fila(limpio(n)) || {}).k;
+  const nombre = (n) => { const k = kDe(n); return k ? <a href={'#/r/' + encodeURIComponent(k)}>{limpio(n)}</a> : limpio(n); };
+  const fecha = (d) => { const x = String(d || '').split('-'); return x.length === 3 ? x[2] + '/' + x[1] : ''; };
+  return (
+    <>
+      <p className="sd-tab-baj">Cada campeón de la Liga, apenas termina su evento, y los que más títulos llevan en la temporada.
+        {c.canal ? <> También en Discord: <a href={c.canal} target="_blank" rel="noopener">el Salón de la fama de DRA</a>.</> : null}</p>
+      {(c.top || []).length ? (
+        <ol className="sl-lista">{c.top.map(([n, t], i) => (
+          <li key={n}>
+            <Persona liga={liga} k={kDe(n)} n={n} />
+            <span><small>{med[i] || (i + 1) + '.'} · la temporada</small><b>{nombre(n)}</b><em>{t} {t === 1 ? 'título' : 'títulos'}</em></span>
+          </li>
+        ))}</ol>
+      ) : null}
+      <h3 className="sd-tab-sub">Los últimos campeones</h3>
+      <ul className="sl-lista">{(c.ult || []).map((x) => (
+        <li key={x.ll}>
+          {x.eq ? <span className="sl-eq" aria-hidden="true">🏆</span> : <Persona liga={liga} k={kDe(x.camp[0])} n={x.camp[0]} />}
+          <span><small><img alt="" src={liga.logo(x.sv)} />{siglaDe(x.sv)} · {fecha(x.dia)} · <a href={'#/llave/' + x.ll}>{limpio(x.ev)}</a></small>
+            <b>{x.eq ? <>El equipo {limpio(x.camp[0])}</> : x.camp.map((n, j) => <span key={n}>{j ? ' y ' : ''}{nombre(n)}</span>)}</b>
+            {x.n ? <em>{x.n === 1 ? '¡Su primer título!' : 'Su ' + x.n + (x.n === 3 ? '.er' : x.n === 1 ? '.er' : '.º') + ' título'}</em> : null}</span>
+        </li>
+      ))}</ul>
+    </>
+  );
+}
+
 function CampeonesLigas({ liga, xs }) {
   return (
     <>
@@ -740,7 +771,10 @@ function Figuras({ liga, filas }) {
 // las pestañas de «Lo demás del Salón»: [clave, nombre, el corto del índice]. Las que no tienen nada no se dibujan
 // 🏷️ un destino, un nombre (revisión 22/11/2026, G1#20): el índice decía «Ligas» y «El Pase» y las pestañas «Campeones de las
 // ligas» y «Salón del Pase», y llevaban al mismo lugar. Quedan los cortos, como las otras tres (una palabra cada una)
-const PESTANAS = [['rec', 'Récords', 'Récords'], ['ins', 'Insignias', 'Insignias'], ['ligas', 'Ligas', 'Ligas'],
+// 🏆 «Campeones» primero (29/11/2026, Dlx: «que muro de campeones sea salón de la fama y que la página también esté mezclada
+// con eso»): los mismos números que el canal 〢🏛️〉salón-de-la-fama de DRA (bot/muro_campeones.py), que llegan en `campeones`
+// de /api/salon (bot/mes_awards.py). Cada campeón de cada evento, y los que más títulos llevan
+const PESTANAS = [['camp', 'Campeones', 'Campeones'], ['rec', 'Récords', 'Récords'], ['ins', 'Insignias', 'Insignias'], ['ligas', 'Ligas', 'Ligas'],
   ['fig', 'Figuras', 'Figuras'], ['pase', 'El Pase', 'El Pase']];
 function LoDemas({ liga, tabs, tab, setTab, carga }) {
   if (!tabs.length) return carga ? <p className="sec sl-carga" role="status">Cargando las insignias…</p> : null;
@@ -831,8 +865,10 @@ export function SalonFama({ liga, enc }) {
   const ligasX = ((liga.d.ligas || {}).salon) || [];
   const figs = filasFig(liga, S, perf);
   const temps = tempsPase(liga, pub);
+  const campX = (S && S.campeones) || null;
   const tabs = PESTANAS.map(([k, n, c]) => [k, n, c,
-    k === 'rec' ? ((liga.d.records || []).length ? <Records liga={liga} /> : null)
+    k === 'camp' ? (campX && ((campX.ult || []).length || (campX.top || []).length) ? <CampeonesEventos liga={liga} c={campX} /> : null)
+      : k === 'rec' ? ((liga.d.records || []).length ? <Records liga={liga} /> : null)
       : k === 'ins' ? (ins.length ? <Insignias liga={liga} xs={ins} /> : null)
         : k === 'ligas' ? (ligasX.length ? <CampeonesLigas liga={liga} xs={ligasX} /> : null)
           : k === 'fig' ? (figs.length ? <Figuras liga={liga} filas={figs} /> : null)

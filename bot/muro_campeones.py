@@ -1,9 +1,12 @@
 # -*- coding: utf-8 -*-
-"""🏆 EL MURO DE CAMPEONES DE DRA (29/11/2026). Dlx: «podríamos hacer un canal llamado podios o algo así, muro de
-campeones suena bien; no necesitamos roles, si tenemos texto: el bot, literalmente».
+"""🏛️ EL SALÓN DE LA FAMA DE DRA (29/11/2026). Dlx: «podríamos hacer un canal llamado podios o algo así… no necesitamos
+roles, si tenemos texto: el bot, literalmente», y el mismo día: «que muro de campeones sea salón de la fama y que la
+página también esté mezclada con eso». El canal es el Salón de la fama de la página, en Discord: los mismos títulos (la
+pestaña «Campeones» del Salón sale de acá, por `mes_awards.para_web()`) y cada mensaje lleva al Salón.
 
     python bot/muro_campeones.py --ver          lo que publicaría (no toca nada)
-    python bot/muro_campeones.py --canal        crea el canal 〢👑〉muro-de-campeones en 🏆 LIGA GLOBAL (una vez)
+    python bot/muro_campeones.py --canal        crea el canal 〢🏛️〉salón-de-la-fama en 🏆 LIGA GLOBAL (una vez)
+    python bot/muro_campeones.py --renombrar    le pone el nombre y el tema de hoy al canal que ya existe
     python bot/muro_campeones.py --ciclo        lo del ciclo: los campeones nuevos y la tabla de títulos al día
     python bot/muro_campeones.py --auto         el self-check, sin red
 
@@ -37,7 +40,8 @@ DC = 'https://discord.com/api/v10'
 GUILD_DRA = '841017460341604382'
 CATEGORIA = '1498325135277686826'         # 🏆 ╣ LIGA GLOBAL
 MOLDE = '1559629622612721765'             # 〢🏆〉rankings: el canal de sólo lectura del que se copian los permisos
-NOMBRE = '〢👑〉muro-de-campeones'
+NOMBRE = '〢🏛️〉salón-de-la-fama'
+TEMA = 'El Salón de la fama de la Liga: cada campeón apenas termina su evento y los que más títulos llevan. Reacciona para felicitar.'
 ESTADO = os.path.join(RAIZ, 'datos', 'muro_campeones.json')
 WEB = 'https://underlegends.pages.dev'
 TOPE_POR_VUELTA = 15
@@ -114,6 +118,27 @@ def tabla_titulos(ps, canon=_canon, n=15):
     return sorted(((nombre[k], t[k], ult[k]) for k in t), key=lambda x: (-x[1], x[2]))[:n]
 
 
+def para_web(llaves, resultados=None, canal='', n_ult=12, n_top=10):
+    """🏛️ Lo del Salón de la fama para la página (`campeones` de `web:salon`, ver `mes_awards.para_web()`): los últimos
+    campeones, los que más títulos llevan y el canal de Discord. Pura (con `canon` de verdad)."""
+    ps = podios(llaves, equipos=equipos_de(resultados) if resultados else frozenset())
+    return {'ult': [{'ll': p['ll'], 'ev': p['ev'][:60], 'sv': p['sv'], 'dia': p['dia'], 'camp': p['camp'][:4], 'eq': bool(p.get('equipo')),
+                     'n': (p['titulos'].get(p['camp'][0]) if len(p['camp']) == 1 else None)} for p in ps[-n_ult:][::-1]],
+            'top': [[n, t] for n, t, _ in tabla_titulos(ps, n=n_top)], 'total': len(ps),
+            'canal': ('https://discord.com/channels/%s/%s' % (GUILD_DRA, canal)) if canal else ''}
+
+
+def renombrar():
+    e = _leer_estado()
+    if not e.get('canal'):
+        print('   🏛️ todavía no hay canal')
+        return 0
+    s = _sesion()
+    r = _pedir(s, 'PATCH', '/channels/%s' % e['canal'], {'name': NOMBRE, 'topic': TEMA})
+    print('   🏛️ %s %s' % ('✅ el canal se llama' if r.ok else '🔴 no pude renombrar el canal', NOMBRE if r.ok else r.status_code))
+    return ciclo() if r.ok else 1
+
+
 def _sigla(sv):
     try:
         import siglas
@@ -143,13 +168,14 @@ def campeon_msg(p):
     return {'flags': 1 << 15, 'allowed_mentions': {'parse': []}, 'components': [
         {'type': 17, 'accent_color': MAG, 'components': [{'type': 10, 'content': '\n'.join(ls)}]},
         {'type': 1, 'components': [{'type': 2, 'style': 5, 'label': 'Ver la llave', 'url': '%s/freestyle-rap/llave/%d' % (WEB, p['ll']),
-                                    'emoji': {'name': '🏆'}}]}]}
+                                    'emoji': {'name': '🏆'}},
+                                   {'type': 2, 'style': 5, 'label': 'El Salón de la fama', 'url': WEB + '/freestyle-rap/salon', 'emoji': {'name': '🏛️'}}]}]}
 
 
 def tabla_msg(filas, total):
     """La tabla de arriba (se edita, nunca se repite). Pura."""
     med = ['🥇', '🥈', '🥉']
-    ls = ['## 👑 El muro de campeones', 'Cada campeón de la Liga queda acá apenas termina su evento. Arriba, los que más títulos llevan '
+    ls = ['## 🏛️ El Salón de la fama', 'Cada campeón de la Liga queda acá apenas termina su evento. Arriba, los que más títulos llevan '
           'en la temporada. ¿El próximo eres tú? Los eventos de hoy, en <#1500690475089399858>.', '']
     for j, (n, t, _) in enumerate(filas):
         ls.append('%s **%s** · %d %s' % (med[j] if j < 3 else '%d.' % (j + 1), _esc(n), t, 'título' if t == 1 else 'títulos'))
@@ -158,7 +184,8 @@ def tabla_msg(filas, total):
     ls.append('\n-# %d eventos con campeón en la temporada. Reacciona para felicitar.' % total)
     return {'flags': 1 << 15, 'allowed_mentions': {'parse': []}, 'components': [
         {'type': 17, 'accent_color': MAG, 'components': [{'type': 10, 'content': '\n'.join(ls)}]},
-        {'type': 1, 'components': [{'type': 2, 'style': 5, 'label': 'El ranking', 'url': WEB + '/freestyle-rap/ranking', 'emoji': {'name': '📊'}},
+        {'type': 1, 'components': [{'type': 2, 'style': 5, 'label': 'El Salón en la página', 'url': WEB + '/freestyle-rap/salon', 'emoji': {'name': '🏛️'}},
+                                   {'type': 2, 'style': 5, 'label': 'El ranking', 'url': WEB + '/freestyle-rap/ranking', 'emoji': {'name': '📊'}},
                                    {'type': 2, 'style': 5, 'label': 'Los eventos', 'url': WEB + '/freestyle-rap/eventos', 'emoji': {'name': '📅'}}]}]}
 
 
@@ -214,7 +241,7 @@ def crear_canal():
     molde = _pedir(s, 'GET', '/channels/%s' % MOLDE).json()
     r = _pedir(s, 'POST', '/guilds/%s/channels' % GUILD_DRA, {
         'name': NOMBRE, 'type': 0, 'parent_id': CATEGORIA, 'position': (molde.get('position') or 8) + 1,
-        'topic': 'Cada campeón de la Liga, apenas termina su evento, y los que más títulos llevan. Reacciona para felicitar.',
+        'topic': TEMA,
         'permission_overwrites': molde.get('permission_overwrites') or []})
     if not r.ok:
         print('   🔴 no pude crear el canal (%s)' % r.status_code)
@@ -263,7 +290,7 @@ def ciclo(ver=False):
         n += 1
         time.sleep(1)
     _guardar_estado(e)
-    print('   👑 muro de campeones: %d nuevos, la tabla al día' % n)
+    print('   🏛️ salón de la fama: %d nuevos, la tabla al día' % n)
     return 0
 
 
@@ -304,6 +331,8 @@ def main():
         return ciclo(ver=True)
     if '--canal' in a:
         return crear_canal()
+    if '--renombrar' in a:
+        return renombrar()
     if '--ciclo' in a:
         return ciclo()
     print(__doc__)

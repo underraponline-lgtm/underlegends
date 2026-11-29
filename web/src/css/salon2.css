@@ -309,6 +309,10 @@ ul.sd-premios.sd-premios-pie{margin-top:18px;padding-top:14px;border-top:1.5px s
 .sd-tabs button:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
 .sd-tab-baj{margin:0 0 14px;font:500 14px/1.45 Archivo,sans-serif;color:var(--gris)}
 .sd-tab-baj a{color:var(--tinta);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* 🏆 la pestaña «Campeones» (29/11/2026): el subtítulo de «Los últimos campeones» y el trofeo de un equipo en el lugar de la cara */
+.sd-tab-sub{margin:22px 0 10px;font:800 13px/1.2 Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+.sl-eq{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--inv);font-size:18px}
+.sl-lista small a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .sd-resto .sl-carga{margin-top:14px}
 
 @media (max-width: 639px){
