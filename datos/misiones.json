@@ -14027,7 +14027,7 @@
       "15/11",
       "octavos"
      ],
-     0
+     1
     ],
     "Keplatoo🇪🇸": [
      "Flash",
@@ -15776,6 +15776,13 @@
      0,
      0
     ],
+    "Ariaxer": [
+     1,
+     2,
+     3,
+     0,
+     0
+    ],
     "Aritmetico": [
      1,
      0,
@@ -15877,7 +15884,7 @@
     "Cronox": [
      1,
      2,
-     2,
+     3,
      0,
      0
     ],
@@ -16149,8 +16156,8 @@
     ],
     "Keider": [
      1,
-     0,
-     0,
+     2,
+     2,
      0,
      0
     ],
@@ -16359,8 +16366,8 @@
     ],
     "Mito": [
      1,
-     2,
-     2,
+     3,
+     3,
      0,
      0
     ],
@@ -16423,7 +16430,7 @@
     "OG": [
      1,
      2,
-     4,
+     8,
      0,
      0
     ],
@@ -16494,6 +16501,13 @@
      1,
      0,
      0,
+     0,
+     0
+    ],
+    "Pulido🇪🇸": [
+     1,
+     0,
+     1,
      0,
      0
     ],
@@ -16751,9 +16765,9 @@
     ],
     "Xervoe": [
      1,
-     0,
-     4,
-     0,
+     2,
+     6,
+     1,
      0
     ],
     "Yeyox": [
@@ -16847,6 +16861,13 @@
      0,
      0
     ],
+    "psyka 🇦🇷": [
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
     "replisan": [
      1,
      0,
@@ -16888,6 +16909,13 @@
      1,
      0,
      0
+    ],
+    "z2z🇨🇱": [
+     1,
+     0,
+     0,
+     0,
+     0
     ]
    },
    "pts": {
@@ -16897,6 +16925,7 @@
     "Agus": 300,
     "Akuseru": 300,
     "Andres": 300,
+    "Ariaxer": 300,
     "Aritmetico": 300,
     "Assuan": 300,
     "BLITZ": 300,
@@ -16938,7 +16967,7 @@
     "Julda": 1700,
     "Julix": 300,
     "Kaizz": 300,
-    "Keider": 300,
+    "Keider": 900,
     "Kochi": 300,
     "Konan": 300,
     "Kuni": 300,
@@ -16959,14 +16988,14 @@
     "Mathhias": 300,
     "Mato 🇧🇴": 300,
     "Miniboy": 300,
-    "Mito": 300,
+    "Mito": 900,
     "Monet": 2900,
     "Mr.Kude": 800,
     "NC": 300,
     "NXUZ": 300,
     "Nickinicolebana 🇦🇷": 300,
     "Noone": 300,
-    "OG": 300,
+    "OG": 1300,
     "OKAM": 300,
     "Oasis": 300,
     "Over": 2900,
@@ -16975,6 +17004,7 @@
     "PichulaMc": 300,
     "Player": 300,
     "Prosu": 300,
+    "Pulido🇪🇸": 300,
     "Raxo": 300,
     "Respetadorde mujeres 🇨🇽": 300,
     "Rodas": 300,
@@ -16996,7 +17026,7 @@
     "Tuca": 300,
     "TøKīØ🦠🧠": 300,
     "Vandu": 300,
-    "Xervoe": 300,
+    "Xervoe": 2100,
     "Yeyox": 300,
     "Zignos": 300,
     "araya": 300,
@@ -17006,12 +17036,14 @@
     "ikonoxx": 300,
     "mats": 300,
     "mito del coito 🇵🇦": 300,
+    "psyka 🇦🇷": 300,
     "replisan": 300,
     "romeo": 300,
     "tato": 300,
     "tierra sin atmosfera": 300,
     "tommyhilfiger1312🇾🇹": 300,
-    "yinn": 900
+    "yinn": 900,
+    "z2z🇨🇱": 300
    }
   }
  },
@@ -17045,7 +17077,7 @@
   "Anderbarra": 300,
   "Andres": 5100,
   "Andy": 300,
-  "Ariaxer": 600,
+  "Ariaxer": 900,
   "Aritmetico": 300,
   "Artezzy": 600,
   "Asika": 1600,
@@ -17187,7 +17219,7 @@
   "KIRITO": 300,
   "Kaizz": 300,
   "Karumailafmasha🇹🇼": 300,
-  "Keider": 2700,
+  "Keider": 3300,
   "Keplatoo🇪🇸": 600,
   "Khalil": 300,
   "Kminant": 300,
@@ -17257,7 +17289,7 @@
   "Mexicano🇲🇽": 300,
   "Millonari-O": 300,
   "Miniboy": 11000,
-  "Mito": 6300,
+  "Mito": 6900,
   "Mochi DG": 300,
   "Molusco": 6700,
   "Monet": 3800,
@@ -17279,7 +17311,7 @@
   "Nova": 300,
   "Number": 300,
   "Number VE": 2800,
-  "OG": 8300,
+  "OG": 9300,
   "OKAM": 4800,
   "ONDADISKO": 600,
   "ONZASS": 1200,
@@ -17303,6 +17335,7 @@
   "Prodigy": 300,
   "Prosu": 4100,
   "Provenza": 6300,
+  "Pulido🇪🇸": 300,
   "Puppy": 1000,
   "RT": 1300,
   "Ragna": 1000,
@@ -17380,7 +17413,7 @@
   "XXX 🇻🇪": 300,
   "XXXX 🇻🇪": 300,
   "Xclusivo": 6700,
-  "Xervoe": 300,
+  "Xervoe": 2100,
   "Xplicit": 300,
   "Xubaru": 4500,
   "YIN-SON 🇺🇸": 1000,
@@ -17419,6 +17452,7 @@
   "nebu": 300,
   "nemmii_as": 1200,
   "oriuz": 1200,
+  "psyka 🇦🇷": 300,
   "publicenemy🇦🇷": 300,
   "replisan": 300,
   "roda mc 🇵🇦": 1000,
@@ -17430,7 +17464,8 @@
   "tommyhilfiger1312🇾🇹": 300,
   "viper": 600,
   "wei shenlong": 300,
-  "yinn": 8600
+  "yinn": 8600,
+  "z2z🇨🇱": 300
  },
  "temp": "prueba"
 }

@@ -3303,6 +3303,83 @@
     "z2z = 768223693415252040"
    ],
    "escribio": {}
+  },
+  {
+   "id": "c1a54bc558",
+   "tipo": "Nombre desconocido",
+   "sec": "DISCORD TIENE LETRA BORN AGAIN II · FFA · 29/11 · #728",
+   "que": "¿Quién es «psyka  🇦🇷»? (también escrito «psyka 🇦🇷»)",
+   "r": "Es Pcyka",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "alias de Pcyka: estaba en la llamada del evento con un nombre parecido",
+   "t": 1795983769247,
+   "filas": [
+    1846,
+    1847
+   ],
+   "variantes": [
+    "psyka  🇦🇷",
+    "psyka 🇦🇷"
+   ],
+   "escribio": {
+    "alias": [
+     "psyka",
+     "Pcyka"
+    ],
+    "filas": [
+     397
+    ]
+   }
+  },
+  {
+   "id": "ab1a891050",
+   "tipo": "Nombre desconocido",
+   "sec": "DISCORD TIENE LETRA BORN AGAIN II · FFA · 29/11 · #728",
+   "que": "¿Quién es «Pulido🇪🇸»?",
+   "r": "Es alguien nuevo: alta con su cuenta 384414196785479680",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (384414196785479680)",
+   "t": 1795983769247,
+   "filas": [
+    1845
+   ],
+   "variantes": [
+    "Pulido🇪🇸"
+   ],
+   "escribio": {
+    "alta": [
+     "Pulido",
+     "384414196785479680"
+    ]
+   }
+  },
+  {
+   "id": "bbcc3c9db6",
+   "tipo": "Nombre desconocido",
+   "sec": "DISCORD TIENE LETRA BORN AGAIN II · FFA · 29/11 · #728",
+   "que": "¿Quién es «z2z🇨🇱»?",
+   "r": "Es alguien nuevo: alta con su cuenta 768223693415252040",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con la cuenta que estaba en la llamada con ese nombre (768223693415252040)",
+   "t": 1795983769247,
+   "filas": [
+    1848
+   ],
+   "variantes": [
+    "z2z🇨🇱"
+   ],
+   "escribio": {
+    "alta": [
+     "z2z",
+     "768223693415252040"
+    ]
+   }
   }
  ],
  "deshechas": []

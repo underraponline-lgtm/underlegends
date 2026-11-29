@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-11-29T20:02:08Z",
+ "t": "2026-11-29T20:21:10Z",
  "sv": {
   "SR": {
    "filas": [
@@ -755,6 +755,13 @@
      "Provenza"
     ],
     [
+     "OG",
+     "ve",
+     4795,
+     700,
+     "OG"
+    ],
+    [
      "Erian",
      "pa",
      4785,
@@ -767,13 +774,6 @@
      4725,
      400,
      "Abyssus"
-    ],
-    [
-     "OG",
-     "ve",
-     4595,
-     500,
-     "OG"
     ],
     [
      "PRRR",
@@ -1539,6 +1539,13 @@
      "kychi"
     ],
     [
+     "Ariaxer",
+     "ar",
+     300,
+     150,
+     "Ariaxer"
+    ],
+    [
      "crakero",
      "ar",
      300,
@@ -1677,13 +1684,6 @@
      150,
      0,
      "Alexi"
-    ],
-    [
-     "Ariaxer",
-     "ar",
-     150,
-     0,
-     "Ariaxer"
     ],
     [
      "carlos",
@@ -2470,6 +2470,25 @@
       ],
       [
        "Julda",
+       "Subcampeón",
+       150
+      ]
+     ],
+     "fuera": []
+    },
+    {
+     "n": null,
+     "evento": "Discord Tiene Letra Born Again",
+     "dia": "2026-11-29",
+     "rango": "bronce iii",
+     "puntos": [
+      [
+       "OG",
+       "Campeón",
+       200
+      ],
+      [
+       "Ariaxer",
        "Subcampeón",
        150
       ]

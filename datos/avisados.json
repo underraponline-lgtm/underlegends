@@ -6508,7 +6508,7 @@
    "Trot": 13
   },
   "fecha": "11/10",
-  "firma": "1d6ae38ce01a05bc",
+  "firma": "d177cf2df462c43c",
   "msg": "1558907910707224587",
   "nombre": "RED BULL NACIONAL ESPAÑA T.5",
   "num": 448,
@@ -24516,7 +24516,7 @@
    "Vilca": 1
   },
   "fecha": "22/10",
-  "firma": "3a940d52c74a6884",
+  "firma": "033c96a6e23df1cb",
   "msg": "1564147714000953499",
   "nombre": "GG SANGRERAP 4",
   "num": 525,
@@ -45691,7 +45691,7 @@
    "crakero": 7
   },
   "fecha": "12/11",
-  "firma": "87c671b351f0b36f",
+  "firma": "e7331ff4db66bfc6",
   "msg": "1570578147399827479",
   "nombre": "CUPO A LA MULTIVERS",
   "num": 624,
@@ -47299,7 +47299,7 @@
    "jazi": 2
   },
   "fecha": "13/11",
-  "firma": "ad0117a549a82c6b",
+  "firma": "20c8c84431af3dbb",
   "msg": "1570957683136139355",
   "nombre": "SNAKE INSIGNIA 8 8",
   "num": 631,
@@ -56616,7 +56616,7 @@
    "Xubaru": 14
   },
   "fecha": "22/11",
-  "firma": "d98f2df86134bcbc",
+  "firma": "c58ab857763a8a1a",
   "msg": "1574226556270936128",
   "nombre": "INICIO DEL FIN VOL.1",
   "num": 677,
@@ -65331,6 +65331,250 @@
     "doble h",
     "Cuartos",
     2000
+   ]
+  ],
+  "v": 2
+ },
+ "728": {
+  "antes": {
+   "Ariaxer": [
+    87,
+    110,
+    false
+   ],
+   "Cronox": [
+    40,
+    44,
+    false
+   ],
+   "DarnBless": [
+    85,
+    108,
+    false
+   ],
+   "Keider": [
+    66,
+    80,
+    false
+   ],
+   "Lalox": [
+    124,
+    174,
+    false
+   ],
+   "Leonart": [
+    72,
+    87,
+    false
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Mito": [
+    15,
+    15,
+    false
+   ],
+   "NXUZ": [
+    20,
+    20,
+    false
+   ],
+   "OG": [
+    21,
+    21,
+    false
+   ],
+   "Xervoe": [
+    128,
+    181,
+    false
+   ],
+   "compare": [
+    341,
+    215,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Mito",
+    "Leonart",
+    "Mito"
+   ],
+   [
+    "Xervoe",
+    "Makmah",
+    "Xervoe"
+   ],
+   [
+    "Keider",
+    "compare",
+    "Keider"
+   ],
+   [
+    "OG",
+    "z2z🇨🇱",
+    "OG"
+   ],
+   [
+    "Ariaxer",
+    "NXUZ",
+    "Ariaxer"
+   ],
+   [
+    "Pulido🇪🇸",
+    "Lalox",
+    "Pulido🇪🇸"
+   ],
+   [
+    "psyka 🇦🇷",
+    "DarnBless",
+    "psyka 🇦🇷"
+   ],
+   [
+    "Cronox",
+    "NXUZ",
+    "Cronox"
+   ],
+   [
+    "Ariaxer",
+    "Pulido🇪🇸",
+    "Ariaxer"
+   ],
+   [
+    "Keider",
+    "Cronox",
+    "Keider"
+   ],
+   [
+    "OG",
+    "psyka 🇦🇷",
+    "OG"
+   ],
+   [
+    "Xervoe",
+    "Mito",
+    "Xervoe"
+   ],
+   [
+    "Ariaxer",
+    "Keider",
+    "Ariaxer"
+   ],
+   [
+    "OG",
+    "Xervoe",
+    "OG"
+   ],
+   [
+    "OG",
+    "Ariaxer",
+    "OG"
+   ]
+  ],
+  "ev_antes": {
+   "Ariaxer": 19,
+   "Cronox": 38,
+   "DarnBless": 24,
+   "Keider": 23,
+   "Lalox": 5,
+   "Leonart": 19,
+   "Makmah": 132,
+   "Mito": 59,
+   "NXUZ": 63,
+   "OG": 27,
+   "Xervoe": 5,
+   "compare": 5
+  },
+  "fecha": "29/11",
+  "noche": true,
+  "nombre": "DISCORD TIENE LETRA BORN AGAIN II",
+  "num": 728,
+  "participantes": 17,
+  "sello": {
+   "OG": "429514c39835:fb276eae11d6"
+  },
+  "sv": "FFA",
+  "t": "2026-11-29T20:12:37Z",
+  "tabla": [
+   [
+    "OG",
+    "Campeón",
+    10000
+   ],
+   [
+    "Ariaxer",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Keider",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Xervoe",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Pulido🇪🇸",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Cronox",
+    "Cuartos",
+    2500
+   ],
+   [
+    "psyka 🇦🇷",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Mito",
+    "Cuartos",
+    2500
+   ],
+   [
+    "NXUZ",
+    "Octavos",
+    1875
+   ],
+   [
+    "Leonart",
+    "Octavos",
+    1250
+   ],
+   [
+    "Makmah",
+    "Octavos",
+    1250
+   ],
+   [
+    "compare",
+    "Octavos",
+    1250
+   ],
+   [
+    "z2z🇨🇱",
+    "Octavos",
+    1250
+   ],
+   [
+    "Lalox",
+    "Octavos",
+    1250
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1250
    ]
   ],
   "v": 2

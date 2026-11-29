@@ -71290,5 +71290,240 @@
    "min": 46,
    "v": 1
   }
+ },
+ "728": {
+  "dia": "2026-11-29",
+  "escala": "16+",
+  "fecha": "29/11",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1576663945320726539"
+  ],
+  "n": 728,
+  "nombre": "DISCORD TIENE LETRA BORN AGAIN II",
+  "participantes": 17,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Mito",
+       "Leonart"
+      ],
+      "Mito",
+      ""
+     ],
+     [
+      [
+       "Xervoe",
+       "Makmah"
+      ],
+      "Xervoe",
+      ""
+     ],
+     [
+      [
+       "Keider",
+       "compare"
+      ],
+      "Keider",
+      ""
+     ],
+     [
+      [
+       "OG",
+       "z2z🇨🇱"
+      ],
+      "OG",
+      ""
+     ],
+     [
+      [
+       "Ariaxer",
+       "NXUZ"
+      ],
+      "Ariaxer",
+      "Revivido: Nexus🇨🇴"
+     ],
+     [
+      [
+       "Pulido🇪🇸",
+       "Lalox"
+      ],
+      "Pulido🇪🇸",
+      ""
+     ],
+     [
+      [
+       "psyka 🇦🇷",
+       "DarnBless"
+      ],
+      "psyka 🇦🇷",
+      ""
+     ],
+     [
+      [
+       "Cronox",
+       "NXUZ"
+      ],
+      "Cronox",
+      ""
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Ariaxer",
+       "Pulido🇪🇸"
+      ],
+      "Ariaxer",
+      ""
+     ],
+     [
+      [
+       "Keider",
+       "Cronox"
+      ],
+      "Keider",
+      ""
+     ],
+     [
+      [
+       "OG",
+       "psyka 🇦🇷"
+      ],
+      "OG",
+      ""
+     ],
+     [
+      [
+       "Xervoe",
+       "Mito"
+      ],
+      "Xervoe",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Ariaxer",
+       "Keider"
+      ],
+      "Ariaxer",
+      ""
+     ],
+     [
+      [
+       "OG",
+       "Xervoe"
+      ],
+      "OG",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "OG",
+       "Ariaxer"
+      ],
+      "OG",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "OG",
+    "Campeón",
+    10000
+   ],
+   [
+    "Ariaxer",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Keider",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Xervoe",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Cronox",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Mito",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Pulido🇪🇸",
+    "Cuartos",
+    2500
+   ],
+   [
+    "psyka 🇦🇷",
+    "Cuartos",
+    2500
+   ],
+   [
+    "NXUZ",
+    "Octavos",
+    1875
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1250
+   ],
+   [
+    "Lalox",
+    "Octavos",
+    1250
+   ],
+   [
+    "Leonart",
+    "Octavos",
+    1250
+   ],
+   [
+    "Makmah",
+    "Octavos",
+    1250
+   ],
+   [
+    "compare",
+    "Octavos",
+    1250
+   ],
+   [
+    "z2z🇨🇱",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 109,
+   "v": 1
+  }
  }
 }

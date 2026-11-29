@@ -3364,6 +3364,18 @@
    "vence": "2026-10-21T23:10:06+00:00",
    "vencido": true
   },
+  "Pulido": {
+   "chat": "2026-11-29",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T18:19:37+00:00",
+   "did": "",
+   "evento": "DISCORD TIENE LETRA BORN AGAIN II",
+   "n": 728,
+   "sv": "FFA",
+   "vence": "2026-12-06T18:19:37+00:00",
+   "vencido": false
+  },
   "Puppy": {
    "avisado": "2026-11-17",
    "avisado_cumplido": "2026-11-18",
@@ -4911,6 +4923,18 @@
    "vence": "2026-11-26T19:39:40+00:00",
    "vencido": true
   },
+  "psyka": {
+   "chat": "2026-11-29",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T18:19:37+00:00",
+   "did": "",
+   "evento": "DISCORD TIENE LETRA BORN AGAIN II",
+   "n": 728,
+   "sv": "FFA",
+   "vence": "2026-12-06T18:19:37+00:00",
+   "vencido": false
+  },
   "publicenemy": {
    "avisado": "2026-10-29",
    "chat": "2026-10-30",
@@ -5171,6 +5195,18 @@
    "n": 686,
    "sv": "UFLUC",
    "vence": "2026-11-29T21:50:07+00:00",
+   "vencido": false
+  },
+  "z2z": {
+   "chat": "2026-11-29",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T18:19:37+00:00",
+   "did": "",
+   "evento": "DISCORD TIENE LETRA BORN AGAIN II",
+   "n": 728,
+   "sv": "FFA",
+   "vence": "2026-12-06T18:19:37+00:00",
    "vencido": false
   },
   "🏳️‍⚧️ VEPG 🏳️‍⚧️": {
