@@ -94,7 +94,7 @@ export const GRUPOS = [
 //: las claves de los mensajes, en el orden en que se publican (la vitrina, última: es lo que se ve al entrar)
 // (desde la noche del 28/11/2026, sólo la vitrina: ver `mensajes()`. `TODAS`, las de cuando se publicaba el catálogo entero)
 export const TODAS = ['indice'].concat(GRUPOS.map((g) => g.k), ['col', 'vitrina']);
-export const CLAVES = ['vitrina'];
+export const CLAVES = ['vitrina', 'extra'];
 
 // ── 🔢 lo chico ──────────────────────────────────────────────────────────────────────────────────────────────────────
 export const miles = (n) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -428,6 +428,45 @@ export function vitrinaMsg(cat, ahora, im, img = IMG, tapar = false) {
   return entra(armar(0, false));
 }
 
+// ── 🔄 «ADEMÁS, HOY»: LAS QUE COMPLETAN LA VITRINA (28/11/2026). Dlx: «completa con 2 del catálogo que roten». En la
+// página las primeras `TAPADAS` de la vitrina llegan tapadas, así que en el canal se veían 3. Se completa hasta
+// `EN_CANAL` con piezas del catálogo que cambian cada día (la misma medianoche del este que la vitrina), en un mensaje
+// aparte debajo: cinco piezas con su imagen y sus tres botones no entran en los 40 componentes de un mensaje.
+export const EN_CANAL = 5;
+/**
+ * Las piezas del catálogo de hoy para completar: cabezas (no versiones), que se vendan hoy, sin Premium (las compra
+ * cualquiera), con imagen, y que no estén en la vitrina. Mezcladas con el día como semilla: el mismo día, las mismas. Pura.
+ */
+export function extrasDelDia(cat, ahora, im, n) {
+  if (!(n > 0)) return [];
+  const enVit = new Set((cat.vitrina || {}).ids || []);
+  const dia = diaVitrina(ahora);
+  const cand = cabezas(cat, Object.keys(cat.piezas).filter((id) => visible(cat, id))).filter((id) => {
+    const t = cat.piezas[id].t || [];
+    return !enVit.has(id) && !TI.vendible(cat, id, ahora) && !t.includes('prem') && im.hay(id);
+  });
+  return cand.map((id) => [firma(dia + ':' + id), id]).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).slice(0, n).map((x) => x[1]);
+}
+/** El mensaje «Además, hoy» con `ids` (cada una con su imagen y sus tres botones), o `null` sin ninguna. Pura. */
+export function extrasMsg(cat, ahora, im, ids) {
+  if (!ids || !ids.length) return null;
+  const cambia = Math.floor(cambiaVitrina(ahora) / 1000);
+  const dentro = [V.T('### 🔄 Además, hoy en la Tienda\n-# ' + (ids.length === 1 ? 'Una pieza' : ids.length + ' piezas') + ' del catálogo que cambian cada día · cambian <t:' + cambia + ':R>')];
+  for (const id of ids) {
+    const p = cat.piezas[id];
+    dentro.push(V.seccion('### ' + RZ_EMOJI[p.r] + ' ' + p.n + '\n' + linea(cat, id, ahora).replace(/^\S+ \*\*[^*]*\*\* · /, '') + '\n-# ' + lugarDe(p),
+      im.hay(id) ? Object.assign(V.mini(im.url(id)), { description: desc(cat, id, ahora) }) : null));
+    const bs = botonesPieza(cat, id, ahora);
+    if (bs.length) dentro.push(V.fila(...bs));
+  }
+  return { flags: V.V2, components: [V.caja(V.COLOR.verde, dentro), V.fila(...enlaces())], allowed_mentions: { parse: [] } };
+}
+/** Cuántas piezas muestra la vitrina en el canal (las que no van tapadas). Pura. */
+export function vistasVitrina(cat, tapar) {
+  const ids = ((cat.vitrina || {}).ids || []).filter((id) => visible(cat, id));
+  return tapar ? Math.max(0, ids.length - Math.min(TAPADAS, ids.length)) : ids.length;
+}
+
 /**
  * Todos los mensajes del canal, en orden: `[{k, m}]` (sin los que no tienen nada). `cat`: el de hoy (`catalogo(o, ahora)`);
  * `arteV`: la versión del arte del objeto (las imágenes sólo si coinciden). `o.tapar`: ver `vitrinaMsg()`.
@@ -441,6 +480,8 @@ export function mensajes(cat, ahora, arteV, img = IMG, o = {}) {
   const out = o.todo ? [['indice', indiceMsg(cat, ahora)]].concat(GRUPOS.map((g) => [g.k, grupoMsg(cat, g, ahora, im)]),
     [['col', coleccionesMsg(cat, ahora, im)]]) : [];
   out.push(['vitrina', vitrinaMsg(cat, ahora, im, img, !!o.tapar)]);
+  // 🔄 y las que completan hasta `EN_CANAL`, debajo (Dlx: «completa con 2 del catálogo que roten»)
+  out.push(['extra', extrasMsg(cat, ahora, im, extrasDelDia(cat, ahora, im, EN_CANAL - vistasVitrina(cat, !!o.tapar)))]);
   return out.filter((x) => x[1]).map(([k, m]) => ({ k, m }));
 }
 

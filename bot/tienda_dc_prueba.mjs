@@ -76,8 +76,29 @@ const hoy = TI.catalogo(objeto(), AHORA);
 // ── 📚 los mensajes ─────────────────────────────────────────────────────────────────────────────────────────────────
 // 🛍️ el canal publica SÓLO la vitrina (Dlx, 28/11/2026: «te pasaste… algunos items, no todos»); el catálogo entero se
 // sigue armando con `todo` y se prueba igual
-ok(TDC.mensajes(hoy, AHORA, ARTE, IMG).map((x) => x.k).join() === 'vitrina' && TDC.CLAVES.join() === 'vitrina',
-  'el canal: sólo la vitrina de hoy, no el catálogo');
+ok(TDC.mensajes(hoy, AHORA, ARTE, IMG).map((x) => x.k).join() === 'vitrina' && TDC.CLAVES.join() === 'vitrina,extra',
+  'el canal: sólo la vitrina de hoy (y lo que la completa), no el catálogo');
+// 🔄 «completa con 2 del catálogo que roten» (Dlx, 28/11/2026): tapada, se completa hasta EN_CANAL con piezas que cambian cada día
+{
+  const im = TDC.imagenes(IMG, ARTE);
+  const lt = TDC.mensajes(hoy, AHORA, ARTE, IMG, { tapar: true });
+  const vistas = TDC.vistasVitrina(hoy, true);
+  const ex = TDC.extrasDelDia(hoy, AHORA, im, TDC.EN_CANAL - vistas);
+  ok(lt.map((x) => x.k).join() === 'vitrina,extra' && ex.length === Math.min(TDC.EN_CANAL - vistas, ex.length) && vistas + ex.length <= TDC.EN_CANAL,
+    'tapada: la vitrina y, debajo, las que completan hasta ' + TDC.EN_CANAL, ex.join());
+  ok(ex.length > 0 && ex.every((id) => !hoy.vitrina.ids.includes(id) && !TI.vendible(hoy, id, AHORA) && !hoy.piezas[id].g
+    && !(hoy.piezas[id].t || []).includes('prem') && im.hay(id)), 'las que completan: no están en la vitrina, se venden hoy, sin Premium, con imagen y no son versiones', ex.join());
+  ok(TDC.extrasDelDia(hoy, AHORA + 3600000, im, 2).join() === TDC.extrasDelDia(hoy, AHORA, im, 2).join() || TDC.diaVitrina(AHORA) !== TDC.diaVitrina(AHORA + 3600000),
+    'el mismo día, las mismas');
+  let otro = false;
+  for (let d = 1; d <= 6 && !otro; d++) otro = TDC.extrasDelDia(hoy, AHORA + d * DIA, im, 2).join() !== ex.join();
+  ok(otro, 'y otro día, otras (rotan)');
+  const me = lt.find((x) => x.k === 'extra').m;
+  ok(!entra(me) && ex.every((id) => V.piezas(me, 2).some((b) => b.custom_id === 'bzn:tm:' + id)) && V.piezas(me, 11).length === ex.length,
+    'su mensaje: cada una con su imagen al costado y sus botones, dentro de los topes', entra(me));
+  ok(!TDC.mensajes(hoy, AHORA, ARTE, IMG, { tapar: false }).some((x) => x.k === 'extra') || TDC.vistasVitrina(hoy, false) < TDC.EN_CANAL,
+    'sin tapar, la vitrina ya trae 5 o más: no hace falta completar');
+}
 const lista = TDC.mensajes(hoy, AHORA, ARTE, IMG, { todo: true });
 ok(lista.map((x) => x.k).join() === TDC.TODAS.join(), 'con `todo`, los diez de antes (la vitrina última)', lista.map((x) => x.k).join());
 for (const { k, m } of lista) {
@@ -267,7 +288,7 @@ ok(texto(m).includes('Bandera · Dos') && texto(m).includes('Sus versiones'), 'u
   r = await TDC.ruta(o, { accion: 'prender' }, AHORA, IMG);
   ok(r.ok && r.on && llamadas.length === 1 && llamadas.every((x) => x[0] === 'POST' && x[1] === '/channels/' + TDC.CANAL + '/messages'),
     'prender: publica la vitrina en el canal de la Tienda', JSON.stringify(llamadas.map((x) => x[0] + x[1])));
-  ok(TDC.CLAVES.every((k, i) => r.msgs[k] === String(1000 + i + 1)), 'en orden: el índice primero, la vitrina última', JSON.stringify(r.msgs));
+  ok(r.msgs.vitrina === '1001', 'publicada la vitrina', JSON.stringify(r.msgs));
   ok(llamadas.every((x) => x[2].flags === V.V2 && x[2].allowed_mentions.parse.length === 0), 'V2, sin menciones');
   const est = JSON.stringify(o.est.get(TDC.ESTADO));
   ok(!/Aro|Fondo|Efecto|Gorra/.test(est), 'el estado guarda claves, ids y firmas: ni un nombre de pieza', est);
