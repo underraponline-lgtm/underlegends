@@ -2,75 +2,6 @@
  "_leeme": "Lo que ✅ Decidir cerró o contestó solo, con la regla y la prueba (sheet/decidir.py, resolver_solo()), para «Lo que se resolvió solo» del Dashboard y su «Deshacer». «deshechas»: lo que Dlx deshizo; ninguna regla lo vuelve a tocar. Dlx, 13/10/2026.",
  "solas": [
   {
-   "id": "98377ae7a2",
-   "tipo": "Bracket incompleto",
-   "sec": "CEUTA · CEU · 01/10",
-   "que": "Esta llave no dice quién ganó y lleva más de 12 h sin cambios, así que no sumó nada. Si sabes quién salió campeón, elegilo: cobra campeón y el otro, subcampeón. Si no, ¿cuenta? A los 28 días sin campeón, el ciclo la carga solo: los dos finalistas cobran el promedio de 1.º y 2.º.",
-   "r": "Sin campeón: los dos finalistas cobran el promedio",
-   "regla": "R24 · una final sin campeón, a los 28 días: los dos finalistas cobran el promedio de 1.º y 2.º",
-   "rk": "R24",
-   "por": "el ciclo",
-   "porque": "la llave no dice el campeón y pasaron 45 días: los dos finalistas (Trot y marcos🇪🇸) cobran el promedio de 1.º y 2.º",
-   "t": 1794764136212,
-   "filas": [
-    1401
-   ],
-   "variantes": [
-    "CEUTA · CEU · 01/10"
-   ],
-   "escribio": {
-    "campeon": "CEUTA · CEU · 01/10"
-   }
-  },
-  {
-   "id": "737a22574d",
-   "tipo": "Nombre desconocido",
-   "sec": "PORNO MASCOTAS. · CEU · 29/10 · #640",
-   "que": "¿Quién es «PENESCROTO»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1794764136212,
-   "filas": [
-    1405
-   ],
-   "variantes": [
-    "PENESCROTO"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "b8bcc93917",
-   "tipo": "Nombre desconocido",
-   "sec": "CEUTA · CEU · 01/10 · #644",
-   "que": "¿Quién es «ANDY MC🇻🇪»? (también escrito «Andy mc 🇻🇪»)",
-   "r": "Es Sweet pain",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "alias de Sweet pain: la única cuenta con ese nombre en el servidor del evento",
-   "t": 1794765775957,
-   "filas": [
-    1410,
-    1411
-   ],
-   "variantes": [
-    "ANDY MC🇻🇪",
-    "Andy mc 🇻🇪"
-   ],
-   "escribio": {
-    "alias": [
-     "ANDY MC",
-     "Sweet pain"
-    ],
-    "filas": [
-     369
-    ]
-   }
-  },
-  {
    "id": "30c46f5019",
    "tipo": "Nombre desconocido",
    "sec": "qcyo rapeen 15 · FFA · 13/11 · #634",
@@ -3351,6 +3282,25 @@
    ],
    "variantes": [
     "Garesentimental 🇩🇴"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "0e1bc4eeba",
+   "tipo": "alta",
+   "sec": "🪪 Identidad",
+   "que": "A «z2z» lo buscó otra persona con /card en FFA (no lo usó él) y no está en la Lista de Raperos. Si ya está con otro nombre, elígelo o escribilo: le pongo su Discord.\nSu cuenta: https://discord.com/users/768223693415252040",
+   "r": "Ya está resuelto",
+   "regla": "R3 · un alta que no hace falta: el bot, o una cuenta que buscó otro y no jugó",
+   "rk": "R3",
+   "por": "el ciclo",
+   "porque": "no usó /card: lo buscó otra persona, y no jugó en la T1 (ni su nombre ni con lo que se anotó está en ningún resultado). Si se anota sola, entra como cualquiera",
+   "t": 1795980871125,
+   "filas": [
+    1844
+   ],
+   "variantes": [
+    "z2z = 768223693415252040"
    ],
    "escribio": {}
   }

@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-29T18:55:59+00:00",
+ "cuando": "2026-11-29T19:25:17+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4754,15 +4754,15 @@
    "premios": "",
    "staff": {
     "host": [
-     "$45"
+     "CHOP🐶"
     ],
     "dj": [
-     "$45"
+     "CHOP🐶"
     ]
    },
-   "autor": "$45",
+   "autor": "CHOP🐶",
    "staff_cuentas": {
-    "$45": "1364747464170668042"
+    "CHOP🐶": "1364747464170668042"
    },
    "categoria_id": "1309234419525222477",
    "inscripciones": "cerradas",
@@ -5177,7 +5177,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-11-29T18:55:34"
   },
   {
    "nombre": "RANKED",
@@ -5206,7 +5208,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-11-29T18:55:34"
   },
   {
    "nombre": "GG SANGRERAP",
@@ -5235,7 +5239,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-11-29T18:55:34"
   },
   {
    "nombre": "REGIONAL RED BUL",
@@ -5270,7 +5276,9 @@
    "staff_cuentas": {
     "Abraham": "1489469731168845894"
    },
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-11-29T18:55:34"
   },
   {
    "nombre": "RAP SIN GROSERIAS",
@@ -5305,7 +5313,9 @@
    "staff_cuentas": {
     "Abraham": "1489469731168845894"
    },
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-11-29T18:55:34"
   },
   {
    "nombre": "RANKED",
@@ -5334,7 +5344,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-11-29T18:55:34"
   },
   {
    "nombre": "RAP SIN GROSERIAS",
@@ -5369,7 +5381,9 @@
    "staff_cuentas": {
     "Abraham": "1489469731168845894"
    },
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-11-29T18:55:34"
   },
   {
    "nombre": "RAP SIN GROSERIAS",
@@ -5404,7 +5418,9 @@
    "staff_cuentas": {
     "Abraham": "1489469731168845894"
    },
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-11-29T18:55:34"
   },
   {
    "nombre": "RAP SIN GROSERIAS",
@@ -5437,7 +5453,9 @@
    },
    "autor": "Abraham",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-11-29T18:55:34"
   },
   {
    "nombre": "RAP SIN GROSERIAS",
@@ -5470,7 +5488,9 @@
    },
    "autor": "Abraham",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-11-29T18:55:34"
   },
   {
    "nombre": "RAP SIN GROSERIAS (Venezuela version)",
@@ -5503,7 +5523,9 @@
    },
    "autor": "Abraham",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-11-29T18:55:34"
   },
   {
    "nombre": "GG SANGRERAP",
@@ -5532,7 +5554,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-11-29T18:55:34"
   },
   {
    "nombre": "GG SANGRERAP",
@@ -5561,7 +5585,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-11-29T18:55:34"
   },
   {
    "nombre": "GG SANGRERAP",
@@ -5590,7 +5616,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-11-29T18:55:34"
   },
   {
    "nombre": "GG SANGRERAP",
@@ -5619,7 +5647,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-11-29T18:55:34"
   },
   {
    "nombre": "RAP SIN GROSERIAS (Venezuela version)",
@@ -5652,7 +5682,9 @@
    },
    "autor": "Abraham",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-11-29T18:55:34"
   },
   {
    "nombre": "GG SANGRERAP",
@@ -5681,7 +5713,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-11-29T18:55:34"
   },
   {
    "nombre": "COMPETENCIA 1 VS 1",
@@ -5836,12 +5870,12 @@
    "premios": "",
    "staff": {
     "jurado": [
-     "$45"
+     "CHOP🐶"
     ]
    },
-   "autor": "$45",
+   "autor": "CHOP🐶",
    "staff_cuentas": {
-    "$45": "1364747464170668042"
+    "CHOP🐶": "1364747464170668042"
    },
    "categoria_id": "1080379388320817233"
   },
@@ -5866,14 +5900,14 @@
    "premios": "",
    "staff": {
     "jurado": [
-     "$45",
+     "CHOP🐶",
      "dyzzmc",
      "Diego🦉"
     ]
    },
-   "autor": "$45",
+   "autor": "CHOP🐶",
    "staff_cuentas": {
-    "$45": "1364747464170668042",
+    "CHOP🐶": "1364747464170668042",
     "Diego🦉": "559905831932526603"
    },
    "categoria_id": "1080379388320817233"
@@ -8474,6 +8508,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "CEU",
+   "canal": "anuncios",
+   "tit": "la web de fms ceuta tras 1 dia de sudor y lagrimas llega la web con : registro de 5 vidas ",
+   "tx": "",
+   "cuando": "2026-11-29T19:09:03",
+   "msg_id": "1576676383306809406",
+   "link": "https://discord.com/channels/1513624656538636459/1517230575369584821/1576676383306809406"
+  },
+  {
    "servidor": "LKR",
    "canal": "anuncios",
    "tit": "VAMOS APOYAR GENTE A ESTA COMUNIDAD",
@@ -8733,18 +8776,36 @@
    "cuando": "2026-11-21T16:18:35",
    "msg_id": "1573734383888761084",
    "link": "https://discord.com/channels/1489848581203689535/1489852871188152461/1573734383888761084"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "📢・anuncios-generales",
-   "tit": "RED BULL REGIONAL ES HOYYYYYU",
-   "tx": "",
-   "cuando": "2026-11-21T16:13:28",
-   "msg_id": "1573733093951676447",
-   "link": "https://discord.com/channels/1489848581203689535/1489852871188152461/1573733093951676447"
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CHZ",
+   "canal": "inscripción-vc-🎙️",
+   "texto": "yo mc 🇨🇱",
+   "quien": "curtirelmambonuncafueunaopcion",
+   "discord_id": "1487658663148785734",
+   "msg_id": "1576680385859813509",
+   "cuando": "2026-11-29T19:24:57"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "inscripción-vc-🎙️",
+   "texto": "CINEXFILO 🇻🇪",
+   "quien": "cinexfilosanity",
+   "discord_id": "781971857519804417",
+   "msg_id": "1576680142770798674",
+   "cuando": "2026-11-29T19:23:59"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "gus 🇺🇾",
+   "quien": "agusdema",
+   "discord_id": "989640104765177956",
+   "msg_id": "1576679088997929353",
+   "cuando": "2026-11-29T19:19:48"
+  },
   {
    "servidor": "FDS",
    "canal": "✅╏inscripciones-express",
@@ -44717,33 +44778,6 @@
    "discord_id": "1385452830684614697",
    "msg_id": "1564078627824468030",
    "cuando": "2026-10-26T00:50:04"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "Ckl",
-   "quien": "benjaclink31",
-   "discord_id": "849765868819972166",
-   "msg_id": "1564074533126807597",
-   "cuando": "2026-10-26T00:33:47"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "MaYeuTyK 🇺🇾",
-   "quien": "martinez4080",
-   "discord_id": "756958777126682674",
-   "msg_id": "1564073896645361856",
-   "cuando": "2026-10-26T00:31:16"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "vandu",
-   "quien": "dfelipetor",
-   "discord_id": "613552853302378527",
-   "msg_id": "1564073828462764226",
-   "cuando": "2026-10-26T00:30:59"
   }
  ]
 }
