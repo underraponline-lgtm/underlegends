@@ -12469,6 +12469,17 @@
    "b": "CHOP",
    "ganador": "ABRAHAM",
    "votos": "1–0"
+  },
+  "1576465816856174613": {
+   "id": "1576465816856174613",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1795929140057,
+   "a": "Lrs 🇦🇷",
+   "b": "Crk 🇲🇽",
+   "ganador": "Lrs 🇦🇷",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16412,6 +16423,27 @@
      ],
      null,
      "última ronda y no dice campeón",
+     []
+    ]
+   ]
+  },
+  "1576464773674041498": {
+   "id": "1576464773674041498",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1795928891343,
+   "ed": 1795929197770,
+   "texto": "`[ OCTAVOS ]`\n⌞Lrs 🇦🇷⌝ 🆚 ⌞Crk 🇲🇽⌝\n`[ OCTAVOS ]`\n`[ OCTAVOS ]`\n`[ OCTAVOS ]`",
+   "batallas": [
+    [
+     "OCTAVOS",
+     [
+      "Lrs 🇦🇷",
+      "Crk 🇲🇽"
+     ],
+     "Crk 🇲🇽",
+     "veredicto",
      []
     ]
    ]

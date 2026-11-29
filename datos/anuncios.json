@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-29T04:55:32+00:00",
+ "cuando": "2026-11-29T05:25:33+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -386,47 +386,6 @@
    "premios": "PUNTOS DE RANKING",
    "staff": {},
    "autor": "xxxxxx.ax",
-   "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
-  },
-  {
-   "nombre": "CHAKAL VOL.1",
-   "servidor": "FFA",
-   "canal": "✦🏆—eventos",
-   "msg_id": "1576456993491656766",
-   "cuando": "2026-11-29T04:37:16",
-   "canal_id": "1487206325602484295",
-   "guild_id": "1468472442925092958",
-   "organizador": "",
-   "orgs": [
-    {
-     "n": "xxxxxx.ax",
-     "id": "1397110475594010700"
-    },
-    {
-     "n": "Revo sanity",
-     "id": "1528203989152174110"
-    },
-    {
-     "n": "quasimoto",
-     "id": "1557215371050876960"
-    },
-    {
-     "n": "mussito",
-     "id": "1001769091851370597"
-    }
-   ],
-   "autor_h": "3a3dd494d80f811d",
-   "cupos_texto": "16/12/8",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "D",
-   "modalidad": "NORMAL",
-   "horario": "AL MOMENTO QUÉ HAYA INSCRIPCIONES COMPLETAS",
-   "fecha": "",
-   "premios": "PUNTOS DE RANKING",
-   "staff": {},
-   "autor": "quasimoto",
    "staff_cuentas": {},
    "categoria_id": "1468478330826260500"
   },
@@ -1056,6 +1015,35 @@
    "premios": "",
    "staff": {},
    "autor": "Zaik",
+   "staff_cuentas": {},
+   "categoria_id": "1468478330826260500"
+  },
+  {
+   "nombre": "qcyo rapeen 14",
+   "servidor": "FFA",
+   "canal": "✦🏆—eventos",
+   "msg_id": "1570530157301604596",
+   "cuando": "2026-11-12T20:06:08",
+   "canal_id": "1487206325602484295",
+   "guild_id": "1468472442925092958",
+   "organizador": "@nachonc_",
+   "orgs": [
+    {
+     "n": "nachonc_",
+     "id": ""
+    }
+   ],
+   "autor_h": "d83234c3da26ac85",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "bronce",
+   "modalidad": "multiverse",
+   "horario": "en 30",
+   "fecha": "",
+   "premios": "aura",
+   "staff": {},
+   "autor": "Nc",
    "staff_cuentas": {},
    "categoria_id": "1468478330826260500"
   },
@@ -8858,6 +8846,78 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "MCO 🇦🇷",
+   "quien": "mcorap",
+   "discord_id": "1048744067313451050",
+   "msg_id": "1576467950003691623",
+   "cuando": "2026-11-29T05:20:48"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Pichulamc 🇦🇷",
+   "quien": "dariel.ivo",
+   "discord_id": "578697503130779649",
+   "msg_id": "1576467307184787638",
+   "cuando": "2026-11-29T05:18:15"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Julda 🇨🇴",
+   "quien": "juldaaaa",
+   "discord_id": "1194813613786026136",
+   "msg_id": "1576464093395554345",
+   "cuando": "2026-11-29T05:05:29"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Lrs la sustancia🇦🇷",
+   "quien": "lrs37895",
+   "discord_id": "1271260378654969947",
+   "msg_id": "1576463557820817559",
+   "cuando": "2026-11-29T05:03:21"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Calíz 🇲🇽",
+   "quien": "una_servilleta",
+   "discord_id": "1373423239711166484",
+   "msg_id": "1576463022388412437",
+   "cuando": "2026-11-29T05:01:13"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "familiafortunayexito 🇫🇷",
+   "quien": "yatusabe_eldeuxss",
+   "discord_id": "1338567692239765617",
+   "msg_id": "1576461685949202523",
+   "cuando": "2026-11-29T04:55:55"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "OG🇻🇪",
+   "quien": "the0g.",
+   "discord_id": "425356695309516810",
+   "msg_id": "1576461607943274527",
+   "cuando": "2026-11-29T04:55:36"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "SOUTHSIDEFLAVA🇦🇪",
+   "quien": "xxxxxx.fl",
+   "discord_id": "1397110475594010700",
+   "msg_id": "1576461464938749963",
+   "cuando": "2026-11-29T04:55:02"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -44785,78 +44845,6 @@
    "discord_id": "958103803616444528",
    "msg_id": "1563996370694705213",
    "cuando": "2026-10-25T19:23:12"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Mosquitrap 🦟🇦🇷",
-   "quien": "3decopas.",
-   "discord_id": "1494178897908990136",
-   "msg_id": "1563996221910155265",
-   "cuando": "2026-10-25T19:22:36"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Adriagner🇳🇮",
-   "quien": "adriagner",
-   "discord_id": "1316490165836972104",
-   "msg_id": "1563996077538156635",
-   "cuando": "2026-10-25T19:22:02"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Stan🇨🇱",
-   "quien": "algoritmokrt",
-   "discord_id": "1359316127901024357",
-   "msg_id": "1563996013528883251",
-   "cuando": "2026-10-25T19:21:47"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "marcos el masonico🇪🇸",
-   "quien": "marcosq_14",
-   "discord_id": "1294600140815990858",
-   "msg_id": "1563996003009302622",
-   "cuando": "2026-10-25T19:21:44"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Uzi",
-   "quien": "min_g16m",
-   "discord_id": "950011515434573824",
-   "msg_id": "1563982079891611689",
-   "cuando": "2026-10-25T18:26:25"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Cabecé 🇨🇱",
-   "quien": "un_random0077",
-   "discord_id": "1144100773844766811",
-   "msg_id": "1563977361819566152",
-   "cuando": "2026-10-25T18:07:40"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "🇨🇱",
-   "quien": "marcosq_14",
-   "discord_id": "1294600140815990858",
-   "msg_id": "1563977269809250476",
-   "cuando": "2026-10-25T18:07:18"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "qn de este hp server no esta funado 🇵🇸",
-   "quien": "deslanofthemind",
-   "discord_id": "1055474244089286706",
-   "msg_id": "1563977085314269285",
-   "cuando": "2026-10-25T18:06:34"
   }
  ]
 }

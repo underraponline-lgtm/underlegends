@@ -599,6 +599,10 @@
 "temporada"
 ]
 },
+"monet": {
+"rg": "C",
+"c": []
+},
 "gocho": {
 "rg": "C",
 "c": [
@@ -632,10 +636,6 @@
 "servidor",
 "temporada"
 ]
-},
-"monet": {
-"rg": "C",
-"c": []
 },
 "jupiter": {
 "rg": "D",
@@ -764,6 +764,14 @@
 "temporada"
 ]
 },
+"artezzy": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "eclipsito": {
 "rg": "D",
 "c": []
@@ -782,14 +790,6 @@
 },
 "crk": {
 "rg": "E",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"artezzy": {
-"rg": "",
 "c": [
 "competitivo",
 "servidor",
@@ -8880,7 +8880,6 @@
 ]
 },
 "top10_t": {
-"temporada:verc": "2026-11-22T05:35:55Z",
 "temporada:mco": "2026-11-26T02:48:19Z",
 "temporada:over": "2026-11-26T22:02:07Z",
 "temporada:panchok": "2026-11-27T03:44:28Z",

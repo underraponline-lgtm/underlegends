@@ -45990,11 +45990,11 @@
      ],
      [
       [
-       "Artezzy 🇵🇪",
-       "chop"
+       "Artezzy",
+       "Chop"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Artezzy 🇵🇪; cobra: chop; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -46116,6 +46116,11 @@
    [
     "Adriagner",
     "Cuartos",
+    1250
+   ],
+   [
+    "Artezzy",
+    "Octavos",
     1250
    ],
    [
@@ -65843,7 +65848,7 @@
      ],
      [
       [
-       "Drakm",
+       "Drakm 🇭🇳",
        "apolo🇦🇷"
       ],
       "",
@@ -70750,6 +70755,137 @@
   ],
   "ver": {
    "min": 62,
+   "v": 1
+  }
+ },
+ "725": {
+  "dia": "2026-11-01",
+  "escala": "8-15",
+  "fecha": "01/11",
+  "links": [
+   "https://discord.com/channels/1538596086644736041/1540440885471477832/1566575124097007674"
+  ],
+  "n": 725,
+  "nombre": "UWC NACIONAL ANDES",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Matito🇧🇴",
+       "Artezzy"
+      ],
+      "Matito🇧🇴",
+      ""
+     ],
+     [
+      [
+       "NXUZ",
+       "Monet"
+      ],
+      "NXUZ",
+      ""
+     ],
+     [
+      [
+       "Miniboy",
+       "Evangeline"
+      ],
+      "Miniboy",
+      ""
+     ],
+     [
+      [
+       "Kochi",
+       "Dominick"
+      ],
+      "Kochi",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Matito🇧🇴",
+       "NXUZ"
+      ],
+      "Matito🇧🇴",
+      ""
+     ],
+     [
+      [
+       "Miniboy",
+       "Koshi🇨🇱"
+      ],
+      "Miniboy",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Matito🇧🇴",
+       "Miniboy"
+      ],
+      "",
+      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "UFLUC",
+  "tabla": [
+   [
+    "Matito🇧🇴",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Miniboy",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Koshi🇨🇱",
+    "Semifinal",
+    3500
+   ],
+   [
+    "NXUZ",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Artezzy",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Evangeline",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Monet",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 88,
    "v": 1
   }
  }

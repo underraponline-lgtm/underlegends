@@ -64744,5 +64744,135 @@
    ]
   ],
   "v": 2
+ },
+ "725": {
+  "antes": {
+   "Artezzy": [
+    82,
+    102,
+    false
+   ],
+   "Dominick": [
+    42,
+    48,
+    false
+   ],
+   "Evangeline": [
+    92,
+    115,
+    false
+   ],
+   "Miniboy": [
+    17,
+    17,
+    false
+   ],
+   "Monet": [
+    286,
+    80,
+    true
+   ],
+   "NXUZ": [
+    20,
+    20,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Matito🇧🇴",
+    "Artezzy",
+    "Matito🇧🇴"
+   ],
+   [
+    "NXUZ",
+    "Monet",
+    "NXUZ"
+   ],
+   [
+    "Miniboy",
+    "Evangeline",
+    "Miniboy"
+   ],
+   [
+    "Kochi",
+    "Dominick",
+    "Kochi"
+   ],
+   [
+    "Matito🇧🇴",
+    "NXUZ",
+    "Matito🇧🇴"
+   ],
+   [
+    "Miniboy",
+    "Koshi🇨🇱",
+    "Miniboy"
+   ],
+   [
+    "Matito🇧🇴",
+    "Miniboy",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "Artezzy": 18,
+   "Dominick": 55,
+   "Evangeline": 10,
+   "Miniboy": 78,
+   "Monet": 14,
+   "NXUZ": 60
+  },
+  "fecha": "01/11",
+  "nombre": "UWC NACIONAL ANDES",
+  "num": 725,
+  "participantes": 9,
+  "sello": {},
+  "sv": "UFLUC",
+  "t": "2026-11-29T05:24:23Z",
+  "tabla": [
+   [
+    "Matito🇧🇴",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Miniboy",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "NXUZ",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Koshi🇨🇱",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Artezzy",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Monet",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Evangeline",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }
