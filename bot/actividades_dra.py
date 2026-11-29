@@ -101,12 +101,16 @@ def datos(lunes=None, cal=None):
         filas = []
         d = din.get(f.isoformat())
         if d:
-            filas.append(('12 PM', d['t'], 'dinámica del día · dinámicas y retos'))
-        filas += [tuple(x) for x in (act.get('semana') or {}).get(k) or []]
-        filas += [(h, n, 'evento') for h, n in ev.get(f.isoformat(), [])]
+            filas.append(('12 PM', d['t'], 'dinámica del día · dinámicas y retos', 'ULAYA'))
+        filas += [tuple((list(x) + ['', '', '', ''])[:4]) for x in (act.get('semana') or {}).get(k) or []]
+        filas += [(h, n, 'evento de DRA', '') for h, n in ev.get(f.isoformat(), [])]
         dias.append({'nombre': nombre, 'fecha': '%02d-%s' % (f.day, MESES[f.month - 1]), 'filas': filas})
+    # 📸 las fotos rotan cada semana (la de fondo y la del recuadro), de las de `fotos` (cuadros de batallas de la Liga, en R2)
+    fotos = list(act.get('fotos') or [])
+    n = lunes.isocalendar()[1]
     return {'desde': lunes, 'hasta': lunes + dt.timedelta(days=6), 'dias': dias, 'xp': act.get('xp') or 0,
-            'borrador': bool(act.get('borrador'))}
+            'premio': act.get('premio') or '', 'borrador': bool(act.get('borrador')),
+            'fotos': [fotos[n % len(fotos)], fotos[(n + 3) % len(fotos)]] if len(fotos) > 1 else fotos}
 
 
 def html(d):
@@ -116,8 +120,10 @@ def html(d):
     e = PD._e
     logo = PD._logo_cartel()
     def dia(x):
-        filas = ''.join('<li><b>%s</b><span>%s</span>%s</li>' % (e(h), e(q), ('<i>%s</i>' % e(dd)) if dd else '')
-                        for h, q, dd in x['filas']) or '<li class="nada"><span>Chat libre</span></li>'
+        # 🤖 quién la hostea: «con ULAYA» (la lleva el bot) o «staff»; las abiertas, nada
+        tag = lambda hs: ('<u class="ulaya">con ULAYA</u>' if hs == 'ULAYA' else '<u>staff</u>' if hs == 'staff' else '')
+        filas = ''.join('<li><b>%s</b><span>%s%s</span>%s</li>' % (e(h), e(q), tag(hs), ('<i>%s</i>' % e(dd)) if dd else '')
+                        for h, q, dd, hs in (tuple((list(f) + ['', ''])[:4]) for f in x['filas'])) or '<li class="nada"><span>Chat libre</span></li>'
         return ('<section class="dia"><div class="pill"><em>%s</em><strong>%s</strong></div><ul>%s</ul></section>'
                 % (e(x['nombre']), e(x['fecha']), filas))
     ecos = ''.join('<span class="eco" style="top:%.2fem;opacity:%.2f">ACTIVIDADES</span>' % (0.13 * i, 1 - 0.25 * (i - 1)) for i in (3, 2, 1))
@@ -147,21 +153,34 @@ li b{color:%(v)s;font-size:20px}
 li span{color:%(b)s}
 li i{grid-column:2;font-style:normal;font-size:14px;color:#8A8A93;letter-spacing:.04em}
 li.nada span{color:#55555E}
-.dias .dia:last-child{grid-column:1 / span 2;align-items:center}
-.dias .dia:last-child .pill{align-self:center}
+li u{display:inline-block;margin-left:10px;padding:2px 8px 1px;font-size:13px;text-decoration:none;vertical-align:3px;
+  border:2px solid #8A8A93;color:#C4C4BE;letter-spacing:.06em}
+li u.ulaya{border-color:%(v)s;color:%(v)s}
+.fondo{position:absolute;inset:0;background-size:cover;background-position:center 35%%;
+  filter:grayscale(1) contrast(1.3) brightness(1.2);opacity:.6}
+.fondo::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50%% 30%%,rgba(3,3,4,.1),rgba(3,3,4,.75) 75%%)}
+.tinte{position:absolute;inset:0;background:linear-gradient(160deg,%(m)s,%(n)s 55%%,%(v)s);mix-blend-mode:color;opacity:.6}
+.foto{position:relative;min-height:0;border:4px solid %(m)s;box-shadow:8px 8px 0 %(v)s;overflow:hidden;margin:6px 10px 10px 0}
+.foto img{width:100%%;height:100%%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(.85);display:block}
+.foto::after{content:'';position:absolute;inset:0;background:linear-gradient(140deg,%(m)s,%(v)s);mix-blend-mode:color;opacity:.75}
+.foto span{position:absolute;right:10px;top:10px;z-index:2;background:%(b)s;color:%(n)s;font-size:18px;padding:3px 8px}
 .pie{position:absolute;left:0;right:0;bottom:34px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .pie small{font-size:24px;letter-spacing:.12em;color:#C4C4BE}
 .pie strong{font-size:70px;line-height:1;font-stretch:125%%}
 .pie strong u{text-decoration:none;color:%(m)s}
-.pie em{font-style:normal;font-size:22px;color:%(v)s;letter-spacing:.05em}
+.pie em{font-style:normal;font-size:21px;color:%(v)s;letter-spacing:.04em;text-align:center;padding:0 60px;line-height:1.25}
 .borr{position:absolute;top:22px;right:22px;font-size:20px;color:#000;background:#F5C542;padding:6px 12px}
 """ % {'n': PD.NEGRO, 'b': PD.BLANCO, 'm': PD.MAGENTA, 'v': PD.VERDE, 'w': ANCHO, 'h': ALTO}
-    xp = ('Premios en XP del Pase · %d XP por actividad' % d['xp']) if d.get('xp') else 'Under Legends · Liga Global'
-    cuerpo = ('<svg class="rayas" viewBox="0 0 1920 1080" preserveAspectRatio="none">%s</svg>' % PD._rayas()[len('<svg class="rayas" viewBox="0 0 1920 1080">'):-len('</svg>')]
+    xp = ' · '.join(x for x in [('+%d XP del Pase por participar' % d['xp']) if d.get('xp') else '', d.get('premio') or ''] if x) \
+        or 'Under Legends · Liga Global'
+    fotos = d.get('fotos') or []
+    fondo = ('<div class="fondo" style="background-image:url(\'%s\')"></div><div class="tinte"></div>' % e(fotos[0])) if fotos else ''
+    recuadro = ('<figure class="foto"><img src="%s" alt=""><span>UL</span></figure>' % e(fotos[-1])) if fotos else ''
+    cuerpo = (fondo + '<svg class="rayas" viewBox="0 0 1920 1080" preserveAspectRatio="none">%s</svg>' % PD._rayas()[len('<svg class="rayas" viewBox="0 0 1920 1080">'):-len('</svg>')]
               + '<div class="marca"><span>Under</span>%s<span>Legends</span></div>' % (('<img src="%s" alt="">' % logo) if logo else '')
               + '<div class="tit">%s<span class="solido">Actividades</span></div>' % ecos
               + '<div class="sem">%s · hora del este (ET)</div>' % e(sem)
-              + '<div class="dias">%s</div>' % ''.join(dia(x) for x in d['dias'])
+              + '<div class="dias">%s%s</div>' % (''.join(dia(x) for x in d['dias']), recuadro)
               + '<div class="pie"><small>En vivo en</small><strong><u>DRA</u> · Discord</strong><em>%s</em></div>' % e(xp)
               + ('<div class="borr">BORRADOR</div>' if d.get('borrador') else ''))
     return ('<!doctype html><html><head><meta charset="utf-8"><style>%s%s</style></head><body><div id="c">%s</div></body></html>'
@@ -193,12 +212,15 @@ def _self_check():
     ev = eventos_dra(dt.date(2026, 11, 30), cal)
     ok(ev == {'2026-12-01': [('8 PM', 'COPA DRA')]}, 'los eventos: sólo DRA, sólo esa semana, en ET (el martes a las 8 PM)')
     a = actividades()
-    ok(set((a.get('semana') or {})) <= {k for k, _ in DIAS} and all(len(x) == 3 for v in a['semana'].values() for x in v),
+    ok(set((a.get('semana') or {})) <= {k for k, _ in DIAS} and all(len(x) in (3, 4) and (len(x) < 4 or x[3] in ('', 'ULAYA', 'staff'))
+                                                                   for v in a['semana'].values() for x in v),
        'datos/actividades_dra.json: días válidos y cada actividad con su hora, su nombre y dónde')
     d = datos(dt.date(2026, 11, 30), [])
     ok(len(d['dias']) == 7 and d['dias'][0]['fecha'] == '30-NOV' and d['dias'][6]['fecha'] == '06-DIC', 'los siete días con su fecha')
     h = html(d)
-    ok('ACTIVIDADES' in h.upper() and '—' not in h and 'BORRADOR' in h, 'el flyer: su título, sin rayas largas y marcado BORRADOR mientras lo sea')
+    ok('ACTIVIDADES' in h.upper() and '—' not in h and ('BORRADOR' in h) == d['borrador'], 'el flyer: su título, sin rayas largas y marcado BORRADOR sólo si lo es')
+    ok(len(d['fotos']) == 2 and d['fotos'][0] != d['fotos'][1] and all(f in h for f in d['fotos']), 'dos fotos (fondo y recuadro), distintas, que rotan por semana')
+    ok('con ULAYA' in h, 'lo que hostea el bot dice «con ULAYA»')
     print('   todo bien' if not mal else '   %d mal' % mal)
     return mal
 
@@ -213,7 +235,7 @@ if __name__ == '__main__':
         d = datos()
         print('semana del %s al %s' % (d['desde'], d['hasta']))
         for x in d['dias']:
-            print('  %-10s %s  %s' % (x['nombre'], x['fecha'], ' · '.join('%s %s' % (h, q) for h, q, _ in x['filas'])))
+            print('  %-10s %s  %s' % (x['nombre'], x['fecha'], ' · '.join('%s %s%s' % (f[0], f[1], ' (' + f[3] + ')' if len(f) > 3 and f[3] else '') for f in x['filas'])))
         print('→', foto(html(d), os.path.join(carpeta, 'actividades.png')))
         sys.exit(0)
     print(__doc__)

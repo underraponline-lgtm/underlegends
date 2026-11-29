@@ -1,14 +1,80 @@
 {
-  "_que": "Las actividades en vivo de DRA, cada semana (bot/actividades_dra.py: el flyer «Actividades»). Hora en ET. BORRADOR armado de los flyers de La Plaza el 28/11/2026: los días, las horas, los hosts y el XP los decide Dlx.",
-  "borrador": true,
-  "xp": 50,
+  "_que": "Las actividades en vivo de DRA, cada semana (bot/actividades_dra.py: el flyer «Actividades»). Hora en ET. Cada una: [hora, nombre, dónde, quién la hostea]. «ULAYA» = la lleva el bot sola (en texto, con botones); «staff» = un organizador en voz; vacío = abierta, sin host. Armado por Claude el 28/11/2026 con los flyers de La Plaza (Dlx: «ahí tú decides las cosas, e incluso es posible que tú tengas que hostear algunos de estos eventos»).",
+  "borrador": false,
+  "xp": 100,
+  "premio": "al que gana: Dragón Drop + 500 Puntos de Tienda",
   "semana": {
-    "lun": [["9 PM", "Quedada de freestyle", "cypher general"]],
-    "mar": [["9 PM", "Kahoot freestyle", "conversación"]],
-    "mie": [["9 PM", "Adivina el freestyler", "conversación"]],
-    "jue": [["8 PM", "Rey de la Pista", "Rey de la Pista"]],
-    "vie": [["9 PM", "Tertulia freestyle", "charla"]],
-    "sab": [["8 PM", "Skill quiz", "conversación"], ["10 PM", "Pueblo duerme", "charla"]],
-    "dom": [["8 PM", "Votando batallas", "charla"]]
-  }
+    "lun": [
+      [
+        "9 PM",
+        "Quedada de freestyle",
+        "cypher general",
+        ""
+      ]
+    ],
+    "mar": [
+      [
+        "9 PM",
+        "Kahoot de la Liga",
+        "dinámicas y retos",
+        "ULAYA"
+      ]
+    ],
+    "mie": [
+      [
+        "9 PM",
+        "Adivina el freestyler",
+        "dinámicas y retos",
+        "ULAYA"
+      ]
+    ],
+    "jue": [
+      [
+        "8 PM",
+        "Rey de la Pista",
+        "Rey de la Pista",
+        "staff"
+      ]
+    ],
+    "vie": [
+      [
+        "9 PM",
+        "Tertulia freestyle",
+        "charla",
+        "staff"
+      ]
+    ],
+    "sab": [
+      [
+        "8 PM",
+        "¿Recuerdas cuando…?",
+        "dinámicas y retos",
+        "ULAYA"
+      ],
+      [
+        "10 PM",
+        "Cypher abierto",
+        "cypher general",
+        ""
+      ]
+    ],
+    "dom": [
+      [
+        "8 PM",
+        "Cypher del domingo",
+        "cypher general",
+        ""
+      ]
+    ]
+  },
+  "fotos": [
+    "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/flyer/eucalipto-8943b30c.jpg",
+    "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/flyer/kainheat-a686e02d.jpg",
+    "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/flyer/kourier-31fcc8e9.jpg",
+    "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/flyer/liberia-05deb49b.jpg",
+    "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/flyer/makma-f4a1c815.jpg",
+    "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/flyer/sol-c141b695.jpg",
+    "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/flyer/sombra-9c14afa6.jpg",
+    "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/flyer/zaylax-238559a1.jpg"
+  ]
 }
