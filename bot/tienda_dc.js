@@ -86,7 +86,9 @@ export const GRUPOS = [
     es: (p) => p.c === 'carta' && (p.carta || 'temporada') !== 'temporada',
     secciones: (cat, ids) => CARTAS.map(([c, t]) => [t, ids.filter((id) => cat.piezas[id].carta === c)]) },
   { k: 'perfil', t: 'Tu perfil', emoji: '🪧', que: 'Stickers y entradas para tu perfil.', es: (p) => p.c === 'perfil' },
-  { k: 'fondos', t: 'Fondos', emoji: '🖼️', que: 'Un fondo para cada lugar donde sales.', es: (p) => FONDOS.some((x) => x[0] === p.c),
+  // 🖼️ `imagenes`: los fondos son las imágenes más pesadas y Discord tiene un tope de PESO además del de 40 (28/11/2026:
+  // 40 dieron 413, después 30 pasó y después hizo falta bajar a 17): con 16 entran siempre; el resto, en la lista y el menú
+  { k: 'fondos', t: 'Fondos', emoji: '🖼️', que: 'Un fondo para cada lugar donde sales.', imagenes: 16, es: (p) => FONDOS.some((x) => x[0] === p.c),
     secciones: (cat, ids) => FONDOS.map(([c, t]) => [t, ids.filter((id) => cat.piezas[id].c === c)]) },
 ];
 //: las claves de los mensajes, en el orden en que se publican (la vitrina, última: es lo que se ve al entrar)
@@ -256,11 +258,11 @@ export function botonesPieza(cat, id, ahora, o = {}) {
  * El mensaje público (no efímero, sin menciones): un recuadro y sus filas. 📏 Si no entra en los 40 componentes de Discord
  * (un catálogo que crece), se caen las galerías de atrás para adelante: la lista de texto queda entera (`entra()`)
  */
-const publico = (color, dentro, filas) => entra(V.mensaje({ color, dentro, filas, sinVincular: true }));
-export function entra(m) {
+const publico = (color, dentro, filas, max) => entra(V.mensaje({ color, dentro, filas, sinVincular: true }), max);
+export function entra(m, max = V.TOPES.imagenes) {
   const caja = (m.components || []).find((c) => c.type === 17);
   // (y las imágenes: Discord no deja más de 40 por mensaje, sumando galerías y miniaturas)
-  const pasa = (x) => { const r = V.medir(x, { filasAdentro: true }); return r.componentes > V.TOPES.componentes || r.imagenes > V.TOPES.imagenes; };
+  const pasa = (x) => { const r = V.medir(x, { filasAdentro: true }); return r.componentes > V.TOPES.componentes || r.imagenes > Math.min(max, V.TOPES.imagenes); };
   while (caja && pasa(m)) {
     const i = caja.components.map((c) => c.type).lastIndexOf(12);
     if (i <= 0) break;
@@ -303,7 +305,7 @@ export function grupoMsg(cat, g, ahora, im) {
     const usadas = new Set(ids.flatMap((id) => marcas(cat, id, ahora).map((m) => m[0])));
     if (corto && usadas.size) dentro.push(V.T('-# ' + Object.values(MARCA).filter((m) => usadas.has(m[0])).map((m) => m[0] + ' ' + m[1]).join(' · ')));
     const ops = cabezas(cat, ids).map((id) => opcion(cat, id, ahora));
-    return publico(V.COLOR.verde, dentro, menus(g.k, ops, '🔍 Ver de cerca: ' + g.t.toLowerCase()).concat([enlaces()]));
+    return publico(V.COLOR.verde, dentro, menus(g.k, ops, '🔍 Ver de cerca: ' + g.t.toLowerCase()).concat([enlaces()]), g.imagenes);
   };
   let m = armar(false);
   if (V.medir(m).letras > LETRAS) m = armar(true);
@@ -538,7 +540,7 @@ export function achicar(m) {
   return x;
 }
 //: cuántas veces se achica un mensaje que da 413 antes de dejarlo para la próxima vuelta
-export const ACHICAR_MAX = 4;
+export const ACHICAR_MAX = 6;
 
 export async function aplicar(o, st, lista, tope = POR_VUELTA) {
   const out = { hechos: [], pedidos: 0 };

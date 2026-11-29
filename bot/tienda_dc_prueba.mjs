@@ -161,6 +161,7 @@ const catG = TI.catalogoValido(grande);
 const mG = TDC.grupoMsg(catG, TDC.GRUPOS.find((g) => g.k === 'fondos'), AHORA, TDC.imagenes({ PIEZAS: { v: ARTE, base: 'https://x/', ids: Object.keys(catG.piezas) } }, ARTE));
 ok(!entra(mG) && texto(mG).includes('Escenario 120'), 'un grupo de 124 entra: menos galerías, la lista entera', entra(mG));
 ok(V.piezas(mG, 3).length <= 4, 'y como mucho cuatro menús');
+ok(V.medir(mG).imagenes <= 16, 'los fondos, con 16 imágenes como mucho (pesan: Discord da 413 con más)', V.medir(mG).imagenes);
 
 // ── 🔍 «Ver de cerca» ─────────────────────────────────────────────────────────────────────────────────────────────────
 const S = (yo = {}, o = {}) => Object.assign({ ok: true, abierta: true, cat: hoy, arte_v: ARTE, yo: Object.assign({ prem: false, inv: [], colecciones: {} }, yo) }, o);
