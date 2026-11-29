@@ -1,0 +1,165 @@
+// 🎫 La prueba de los tickets de soporte (bot/tickets.js, 29/11/2026): el panel y los formularios dentro de los topes de
+// Discord, y el camino entero con un Discord de mentira y una base de verdad (node:sqlite): abrir (hilo privado, la persona
+// adentro, la bienvenida con la mención afuera, el registro del staff), uno por tipo y dos en total, atender, cerrar (la
+// transcripción al canal, archivado y bloqueado), calificar, reabrir, la transcripción a quien la pide (nunca por DM) y
+// eliminar (con confirmación, sólo el staff).
+import * as T from './tickets.js';
+import * as V from './vista.js';
+
+let bien = 0, fallas = 0;
+const ok = (c, t, extra) => {
+  if (c) { bien += 1; console.log('  ✅ ' + t); }
+  else { fallas += 1; console.log('  🔴 ' + t + (extra !== undefined ? '\n     ' + String(extra).slice(0, 600) : '')); }
+};
+const entra = (m) => { const r = V.medir(m); return r.problemas.length ? r.problemas.join(', ') : ''; };
+const todos = (m) => { const out = []; const ir = (c) => { if (!c) return; out.push(c); (c.components || []).forEach(ir); if (c.accessory) ir(c.accessory); if (c.component) ir(c.component); }; (m.components || []).forEach(ir); return out; };
+const textos = (m) => todos(m).filter((c) => c.type === 10).map((c) => c.content).join('\n');
+const QUIEN = '600000000000000401', STAFF = '600000000000000402', OTRO = '600000000000000403', MALO = '600000000000000404';
+
+// ── el panel y los formularios
+const pn = T.panelMsg();
+ok(!entra(pn) && (pn.flags & V.V2) && todos(pn).find((c) => c.type === 3).options.map((o) => o.value).join() === 'rep,col,duda,ev,web,ape',
+  'el panel: los seis tipos en el menú, dentro de los topes', entra(pn));
+ok(!/—/.test(textos(pn)) && textos(pn).includes('hilo privado'), 'el texto: un hilo privado, sin rayas largas');
+for (const k of Object.keys(T.TIPOS)) {
+  const m = T.modalMsg(k).data;
+  ok(m.components.length <= 5 && m.title.length <= 45 && m.components.every((c) => c.label.length <= 45 && (c.component.placeholder || '').length <= 100
+    && (c.description || '').length <= 100), 'el formulario de «' + T.TIPOS[k].n + '» entra en Discord');
+}
+const rep = T.modalMsg('rep').data.components[0].component;
+ok(rep.type === 5 && rep.required, 'reportar: a quién se elige del servidor (un menú de personas), no se escribe');
+const envio = (tipo, vals) => ({ type: 5, guild_id: T.GUILD_DRA, application_id: 'app', token: 'tok', member: { user: { id: QUIEN, username: 'nube' }, nick: 'Nube', roles: [], permissions: '0' },
+  data: { custom_id: 'tk:m:' + tipo, components: Object.entries(vals).map(([k, v]) => ({ type: 18, component: Array.isArray(v) ? { type: 5, custom_id: k, values: v } : { type: 4, custom_id: k, value: v } })) } });
+const f1 = T.deModal('rep', T.leerModal(envio('rep', { contra: [MALO], que: 'Me insultó en el chat general', pruebas: '' })));
+ok(f1.ok && f1.contra === MALO && f1.r.que.startsWith('Me insultó'), 'se lee el formulario, con a quién reporta');
+ok(!T.deModal('rep', { que: 'algo pasó' }).ok && !T.deModal('duda', { que: ' ' }).ok, 'sin lo obligatorio no se abre');
+ok(T.nombreHilo('rep', 'Nube 🐉 <@1>').startsWith('🎫・rep · Nube') && !T.nombreHilo('rep', 'x<@1>').includes('<'), 'el nombre del hilo, limpio');
+ok(/^\d{2}\/\d{2} \d{1,2}:\d{2} (AM|PM)$/.test(T.horaET(Date.UTC(2026, 10, 29, 19, 50))) && T.horaET(Date.UTC(2026, 10, 29, 19, 50)).includes('2:50 PM'),
+  'las horas de la transcripción, en hora del este', T.horaET(Date.UTC(2026, 10, 29, 19, 50)));
+
+let DatabaseSync = null;
+try { ({ DatabaseSync } = await import('node:sqlite')); } catch (e) { DatabaseSync = null; }
+if (!DatabaseSync) console.log('  ⓘ sin node:sqlite: el camino entero no se prueba');
+else {
+  const db = new DatabaseSync(':memory:');
+  const sql = { exec: (q, ...p) => { const st = db.prepare(q); if (/^\s*SELECT/i.test(q)) { const rows = st.all(...p); return { toArray: () => rows }; } st.run(...p); return { toArray: () => [] }; } };
+  const est = new Map();
+  const o = { sql, leer: (k) => (est.has(k) ? JSON.parse(JSON.stringify(est.get(k))) : null), guardar: (k, v) => est.set(k, JSON.parse(JSON.stringify(v))) };
+  T.tablas(sql);
+  const AHORA = Date.UTC(2026, 10, 30, 18, 0);
+  const env = { DISCORD_TOKEN: 'tk', AVISOS: { idFromName: () => 'liga', get: () => ({ fetch: async (url, op) => {
+    const ruta = '/' + String(url).split('https://avisos/')[1];
+    return new Response(JSON.stringify(T.rutaObjeto(o, ruta, JSON.parse(op.body || '{}'), AHORA) || { error: 'ruta' }));
+  } }) } };
+  const dc = [];
+  let nId = 0;
+  globalThis.fetch = async (url, op = {}) => {
+    const u = String(url).replace('https://discord.com/api/v10', ''), metodo = op.method || 'GET';
+    let cuerpo = null;
+    if (op.body instanceof FormData) cuerpo = { form: JSON.parse(op.body.get('payload_json')), archivo: await op.body.get('files[0]').text() };
+    else if (op.body) cuerpo = JSON.parse(op.body);
+    dc.push({ u, metodo, cuerpo, h: op.headers || {} });
+    if (metodo === 'POST' && u === '/channels/' + T.CANAL + '/threads') return new Response(JSON.stringify({ id: '87000000000000' + String(++nId).padStart(4, '0') }));
+    if (metodo === 'POST' && /\/messages$/.test(u)) return new Response(JSON.stringify({ id: '96000000000000' + String(++nId).padStart(4, '0') }));
+    if (metodo === 'GET' && /\/messages\?limit=100/.test(u)) {
+      return new Response(JSON.stringify([{ id: '2', timestamp: '2026-11-30T18:05:00Z', author: { username: 'staff' }, content: 'Lo vemos', attachments: [] },
+        { id: '1', timestamp: '2026-11-30T18:01:00Z', author: { username: 'nube' }, content: 'Hola, adjunto captura', attachments: [{ url: 'https://cdn.x/c.png' }] }]));
+    }
+    if (metodo === 'PUT' || metodo === 'DELETE') return new Response(null, { status: 204 });
+    return new Response('{}');
+  };
+  const esperas = [];
+  const ctx = { waitUntil: (p) => esperas.push(p) };
+  const quieto = async () => { while (esperas.length) await Promise.all(esperas.splice(0)); };
+  const json = async (r) => JSON.parse(await (await r).text());
+  const boton = (quien, cid, extra = {}) => Object.assign({ guild_id: T.GUILD_DRA, application_id: 'app', token: 'tok2',
+    member: { user: { id: quien }, roles: quien === STAFF ? [T.ROL_STAFF] : [], permissions: '0' }, data: { custom_id: cid } }, extra);
+
+  // abrir
+  let r = await json(T.componente(Object.assign(boton(QUIEN, T.MENU), { data: { custom_id: T.MENU, values: ['rep'] } }), env, ctx));
+  ok(r.type === 9 && r.data.custom_id === 'tk:m:rep', 'elegir «Reportar»: el formulario');
+  r = await json(T.enviarModal(envio('rep', { contra: [MALO], que: 'Me insultó en el chat general', pruebas: 'https://x/captura' }), env, ctx, AHORA));
+  await quieto();
+  const hilo = dc.find((x) => x.u === '/channels/' + T.CANAL + '/threads');
+  const H = '870000000000000001';
+  ok(r.type === 4 && hilo && hilo.cuerpo.type === 12 && hilo.cuerpo.invitable === false && dc.some((x) => x.metodo === 'PUT' && x.u === '/channels/' + H + '/thread-members/' + QUIEN),
+    'abre un hilo PRIVADO (sin invitar) y mete a la persona', JSON.stringify(hilo && hilo.cuerpo));
+  const bien_ = dc.find((x) => x.metodo === 'POST' && x.u === '/channels/' + H + '/messages');
+  ok(bien_ && bien_.cuerpo.components[0].type === 10 && bien_.cuerpo.components[0].content === '<@' + QUIEN + '>' && bien_.cuerpo.allowed_mentions.users.join() === QUIEN
+    && JSON.stringify(bien_.cuerpo).includes('<@' + MALO + '>') && JSON.stringify(bien_.cuerpo).includes('tk:c:' + H) && !entra(bien_.cuerpo),
+  'la bienvenida: la mención AFUERA (le suena a él), lo que contó (a quién reporta, sin que le suene) y «Cerrar»');
+  const lg = dc.find((x) => x.metodo === 'POST' && x.u === '/channels/' + T.LOG + '/messages');
+  ok(lg && JSON.stringify(lg.cuerpo).includes('Sin atender') && JSON.stringify(lg.cuerpo).includes('tk:at:' + H) && JSON.stringify(lg.cuerpo.allowed_mentions) === '{"parse":[]}',
+    'el registro del staff (TICKETS): sin atender, con «Atender», sin sonarle a nadie');
+  const ed = [...dc].reverse().find((x) => x.u.endsWith('/messages/@original'));
+  ok(ed && JSON.stringify(ed.cuerpo).includes('<#' + H + '>'), 'y a la persona: el link a su ticket');
+
+  // uno por tipo, dos en total
+  r = await json(T.componente(Object.assign(boton(QUIEN, T.MENU), { data: { custom_id: T.MENU, values: ['rep'] } }), env, ctx));
+  ok(r.type === 4 && JSON.stringify(r).includes('Ya tienes un ticket abierto de eso'), 'otro del mismo tipo: lo lleva al que ya está');
+  await json(T.enviarModal(envio('duda', { que: '¿Cómo subo de rango?' }), env, ctx, AHORA));
+  await quieto();
+  r = await json(T.componente(Object.assign(boton(QUIEN, T.MENU), { data: { custom_id: T.MENU, values: ['web'] } }), env, ctx));
+  ok(JSON.stringify(r).includes('2 tickets abiertos'), 'con dos abiertos, un tercero no');
+
+  // atender
+  r = await json(T.componente(boton(OTRO, 'tk:at:' + H), env, ctx));
+  ok(JSON.stringify(r).includes('Sólo el staff'), 'atender: sólo el staff');
+  r = await json(T.componente(boton(STAFF, 'tk:at:' + H), env, ctx));
+  await quieto();
+  ok(r.type === 7 && textos(r.data).includes('lo atiende <@' + STAFF + '>') && dc.some((x) => x.metodo === 'PUT' && x.u === '/channels/' + H + '/thread-members/' + STAFF),
+    'el staff lo atiende: entra al hilo y el registro dice quién');
+
+  // cerrar
+  r = await json(T.componente(boton(OTRO, 'tk:c:' + H), env, ctx));
+  ok(JSON.stringify(r).includes('Sólo quien lo abrió'), 'cerrar: no cualquiera');
+  const n0 = dc.length;
+  r = await json(T.componente(boton(QUIEN, 'tk:c:' + H), env, ctx));
+  await quieto();
+  const tr = dc.slice(n0).find((x) => x.u === '/channels/' + T.TRANSCRIPCIONES + '/messages');
+  ok(tr && tr.cuerpo.archivo.includes('Hola, adjunto captura') && tr.cuerpo.archivo.includes('[adjunto] https://cdn.x/c.png') && tr.cuerpo.archivo.indexOf('Hola') < tr.cuerpo.archivo.indexOf('Lo vemos')
+    && tr.cuerpo.archivo.includes('1:01 PM') && tr.h.Authorization === 'Bot tk', 'al cerrar: la transcripción a TRANSCRIPCIONES (.txt, en orden, con adjuntos y hora del este)', tr && tr.cuerpo.archivo);
+  ok(dc.slice(n0).some((x) => x.metodo === 'PATCH' && x.u === '/channels/' + H && x.cuerpo.archived && x.cuerpo.locked)
+    && dc.slice(n0).some((x) => x.metodo === 'POST' && x.u === '/channels/' + H + '/messages' && JSON.stringify(x.cuerpo).includes('tk:n:' + H + ':5')),
+  'y el hilo: «¿cómo te atendimos?» (⭐ 1 a 5), archivado y bloqueado');
+
+  // calificar
+  r = await json(T.componente(boton(STAFF, 'tk:n:' + H + ':5'), env, ctx));
+  ok(JSON.stringify(r).includes('Sólo quien abrió'), 'calificar: sólo quien lo abrió');
+  r = await json(T.componente(boton(QUIEN, 'tk:n:' + H + ':4'), env, ctx));
+  await quieto();
+  ok(JSON.stringify(r).includes('⭐⭐⭐⭐') && JSON.stringify([...dc].reverse().find((x) => x.metodo === 'PATCH' && x.u.startsWith('/channels/' + T.LOG + '/messages/')).cuerpo).includes('⭐⭐⭐⭐'),
+    'la calificación queda en el registro del staff');
+
+  // reabrir
+  r = await json(T.componente(boton(QUIEN, 'tk:o:' + H), env, ctx));
+  await quieto();
+  ok(JSON.stringify(r).includes('Reabierto') && dc.some((x) => x.metodo === 'PATCH' && x.u === '/channels/' + H && x.cuerpo.archived === false), 'reabrir: el hilo vuelve a abrirse');
+
+  // la transcripción a quien la pide: un archivo efímero, nunca por DM
+  const n1 = dc.length;
+  r = await json(T.componente(boton(QUIEN, 'tk:tr:' + H), env, ctx));
+  await quieto();
+  const resp = dc.slice(n1).find((x) => x.u.startsWith('https://discord.com/api/v10/webhooks/app/tok2/messages/@original') || x.u.includes('/webhooks/app/tok2/messages/@original'));
+  ok(r.type === 5 && (r.data.flags & V.EFIMERO) && resp && resp.metodo === 'PATCH' && resp.cuerpo.archivo.includes('Lo vemos')
+    && !dc.slice(n1).some((x) => /\/users\/@me\/channels/.test(x.u)), 'la transcripción a quien la pide: un archivo, sólo para él (nunca por DM)');
+
+  // eliminar
+  r = await json(T.componente(boton(QUIEN, 'tk:d:' + H), env, ctx));
+  ok(JSON.stringify(r).includes('Sólo el staff'), 'eliminar: sólo el staff');
+  r = await json(T.componente(boton(STAFF, 'tk:d:' + H), env, ctx));
+  ok(JSON.stringify(r).includes('tk:dx:' + H) && JSON.stringify(r).includes('No se puede deshacer'), 'eliminar pide confirmación');
+  const n2 = dc.length;
+  r = await json(T.componente(boton(STAFF, 'tk:dx:' + H), env, ctx));
+  await quieto();
+  const pasos = dc.slice(n2);
+  const iTr = pasos.findIndex((x) => x.u === '/channels/' + T.TRANSCRIPCIONES + '/messages'), iDel = pasos.findIndex((x) => x.metodo === 'DELETE' && x.u === '/channels/' + H);
+  ok(iTr >= 0 && iDel > iTr && sql.exec('SELECT estado FROM tickets WHERE hilo = ?', H).toArray()[0].estado === 'x',
+    'confirmado: primero la transcripción, después se borra el hilo', pasos.map((x) => x.metodo + ' ' + x.u).join(' '));
+
+  T.olvidar(o, QUIEN);
+  ok(!sql.exec('SELECT 1 FROM tickets WHERE quien = ?', QUIEN).toArray().length, '«olvidarme» se lleva sus tickets');
+}
+
+console.log(fallas ? `\n  🔴 tickets: ${fallas} mal, ${bien} bien\n` : `\n  ✅ tickets: ${bien} bien\n`);
+process.exit(fallas ? 1 : 0);

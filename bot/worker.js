@@ -60,6 +60,8 @@ import * as RC from './recibidor.js';
 import * as PRS from './presentate.js';
 // 💼 las postulaciones al staff (29/11/2026): el panel de DRA, el formulario y las fichas en cada servidor
 import * as POS from './postulaciones.js';
+// 🎫 los tickets de soporte de DRA (29/11/2026)
+import * as TK from './tickets.js';
 // 🎧 «Ahora mismo» (28/11/2026): las llamadas públicas de los socios, para la página. Todo vive en bot/ahora.js
 import * as AH from './ahora.js';
 // 🎙️💎 los eventos grabados con el Premium (28/11/2026): 30 s para todos, tu batalla entera, el evento para el Pase. bot/grabados.js
@@ -5778,6 +5780,8 @@ export default {
     }
     // 💼 las postulaciones (29/11/2026): el panel y el hilo de reportes, con la clave del ciclo (bot/postulaciones.py)
     if (camino === '/postulaciones' && req.method === 'POST') return esCiclo ? POS.ruta(req, env) : new Response('', { status: 403 });
+    // 🎫 los tickets (29/11/2026): el panel, con la clave del ciclo (bot/tickets.py)
+    if (camino === '/tickets' && req.method === 'POST') return esCiclo ? TK.ruta(req, env) : new Response('', { status: 403 });
     // 🎧 «Ahora mismo» (28/11/2026): GET público (la página, por el borde) y POST del grabador con la clave. bot/ahora.js
     if (camino === '/ahora') return AH.ruta(req, env, esCiclo);
     // 🎙️💎 los eventos grabados (28/11/2026): la lista sellada (con la sesión), el audio con Range y lo del motor (clave del ciclo)
@@ -5949,6 +5953,12 @@ export default {
         const esperarPo = frenado(idDe(i), 'click');
         if (esperarPo) return espera(esperarPo);
         return POS.enviarModal(i, env, ctx, ayudaPRS(env));
+      }
+      // 🎫 el formulario de un ticket (`tk:m:<tipo>`): el hilo privado y el registro, en el fondo. Ver bot/tickets.js
+      if (que === 'tk') {
+        const esperarTk = frenado(idDe(i), 'click');
+        if (esperarTk) return espera(esperarTk);
+        return TK.enviarModal(i, env, ctx);
       }
       // 🎮 «Adivinar» de los juegos de ULAYA (`jul:m:<juego>:<día>:<r>`): el objeto mira si acertó. Ver bot/juegos_ulaya.js
       if (que === 'jul') {
@@ -6173,6 +6183,13 @@ export default {
         const esperarPo = frenado(idDe(i), 'click');
         if (esperarPo) return espera(esperarPo);
         return POS.componente(i, env, ctx, ayudaPRS(env));
+      }
+      // ── 🎫 los tickets (29/11/2026): el menú del panel (`tk:p`), y en el hilo y el registro «Atender», «Cerrar»,
+      // «Reabrir», «Transcripción», «Eliminar» y la calificación (`tk:<qué>:<hilo>`). Ver bot/tickets.js
+      if (que === 'tk') {
+        const esperarTk = frenado(idDe(i), 'click');
+        if (esperarTk) return espera(esperarTk);
+        return TK.componente(i, env, ctx);
       }
       // ── 👋 la bienvenida de DRA (grabador/bienvenida.js): el menú «¿Tienes una duda?» (`bvd:faq`, la respuesta fija, sólo
       // para quien pregunta) y «🎁 Reclamar premio» (`bvp:<canal>`: la prueba del Pase Premium de quien toca, bot/premium_regalos.js)
