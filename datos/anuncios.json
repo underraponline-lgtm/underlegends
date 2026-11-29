@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-28T23:55:09+00:00",
+ "cuando": "2026-11-29T00:26:04+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4843,15 +4843,15 @@
    "premios": "",
    "staff": {
     "host": [
-     "chop"
+     "$45"
     ],
     "dj": [
-     "chop"
+     "$45"
     ]
    },
-   "autor": "chop",
+   "autor": "$45",
    "staff_cuentas": {
-    "chop": "1364747464170668042"
+    "$45": "1364747464170668042"
    },
    "categoria_id": "1309234419525222477",
    "inscripciones": "cerradas",
@@ -5901,12 +5901,12 @@
    "premios": "",
    "staff": {
     "jurado": [
-     "chop"
+     "$45"
     ]
    },
-   "autor": "chop",
+   "autor": "$45",
    "staff_cuentas": {
-    "chop": "1364747464170668042"
+    "$45": "1364747464170668042"
    },
    "categoria_id": "1080379388320817233"
   },
@@ -5931,14 +5931,14 @@
    "premios": "",
    "staff": {
     "jurado": [
-     "chop",
+     "$45",
      "dyzzmc",
      "Diego🦉"
     ]
    },
-   "autor": "chop",
+   "autor": "$45",
    "staff_cuentas": {
-    "chop": "1364747464170668042",
+    "$45": "1364747464170668042",
     "Diego🦉": "559905831932526603"
    },
    "categoria_id": "1080379388320817233"
@@ -8568,6 +8568,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "SGR",
+   "canal": "【📌】Anuncios",
+   "tit": "_¡La final entre 🇨🇴 BLOODY & 🇩🇴 CHASE está aquí! Disfruta de la final de la última competi",
+   "tx": "",
+   "cuando": "2026-11-29T00:02:32",
+   "msg_id": "1576387853514973245",
+   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1576387853514973245"
+  },
+  {
    "servidor": "LKR",
    "canal": "anuncios",
    "tit": "NUEVA FMS LOS QUE QUIERAN ESTAR ESCRIBANME AL PRIVADO Y SER ACTIVOS POR FAVOR GRACIAS",
@@ -8773,15 +8782,6 @@
    "cuando": "2026-11-25T07:42:34",
    "msg_id": "1575054076603928616",
    "link": "https://discord.com/channels/1468472442925092958/1468478722884501709/1575054076603928616"
-  },
-  {
-   "servidor": "SGR",
-   "canal": "【📌】Anuncios",
-   "tit": "_Ya se subieron los Cuartos de Final de la última compe !!! Vayan a ver esos batallonesss!",
-   "tx": "",
-   "cuando": "2026-11-25T00:04:50",
-   "msg_id": "1574938884243067021",
-   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1574938884243067021"
   },
   {
    "servidor": "WOF",
