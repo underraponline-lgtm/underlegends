@@ -1,0 +1,13 @@
+{
+  "_que": "Los freestylers pro conocidos de «Adivina el freestyler» (bot/juegos_ulaya.py). Dlx, 29/11/2026: «que sean freestylers dentro del top 10 en cualquier ranking o freestylers pros, o sea conocidos». Cada uno con su AKA, cómo se lo puede escribir (alias) y tres pistas; la cuarta (con qué letra empieza y cuántas tiene) se arma sola. Sólo datos que se sabe que son ciertos: si algo está mal, se corrige acá.",
+  "pros": [
+    {"n": "Aczino", "alias": ["Aczino"], "pistas": ["Es de México.", "Ganó la final internacional de Red Bull Batalla.", "Es uno de los nombres más grandes de la historia del freestyle."]},
+    {"n": "Wos", "alias": ["Wos"], "pistas": ["Es de Argentina.", "Ganó la final internacional de Red Bull Batalla en 2018.", "Después de las batallas se volvió uno de los músicos más escuchados de su país."]},
+    {"n": "Bnet", "alias": ["Bnet", "B-net"], "pistas": ["Es de España.", "Ganó la final internacional de Red Bull Batalla en 2019.", "Le ganó esa final a un argentino que también es músico."]},
+    {"n": "Trueno", "alias": ["Trueno"], "pistas": ["Es de Argentina.", "Llegó a la final internacional de Red Bull Batalla en 2019.", "También es músico, y de los más conocidos."]},
+    {"n": "Chuty", "alias": ["Chuty"], "pistas": ["Es de España.", "Fue campeón de la FMS España.", "Muchos lo ponen entre los mejores de la historia de su país."]},
+    {"n": "Arkano", "alias": ["Arkano"], "pistas": ["Es de España.", "Ganó la final internacional de Red Bull Batalla.", "Rapeó improvisando 24 horas seguidas para un récord."]},
+    {"n": "Rapder", "alias": ["Rapder"], "pistas": ["Es de México.", "Ganó la final internacional de Red Bull Batalla.", "Representó a México en la final internacional."]},
+    {"n": "Gazir", "alias": ["Gazir"], "pistas": ["Es de España.", "Ganó la final internacional de Red Bull Batalla.", "Compitió en la FMS España."]}
+  ]
+}

@@ -149,19 +149,58 @@ def recuerdas(llaves, rnd=None):
     return out
 
 
-def adivina(pool, paises, banderas=None):
-    """Gente con `MIN_EV_ADIVINA` eventos o más, con sus cuatro pistas y cómo se la puede escribir. `[{n, alias, pistas}]`. Pura."""
-    out = []
-    for p in pool:
-        n = _limpio(p.get('raw'))
-        if (p.get('ev') or 0) < MIN_EV_ADIVINA or not n or not p.get('cc') or not p.get('sv') or len(n) < 3:
+#: los rankings de la página cuyo top 10 entra en «Adivina» (Dlx, 29/11/2026: «freestylers dentro del top 10 en cualquier
+#: ranking o freestylers pros»): las vitrinas de la temporada, y del pool las rachas y la caza del Most Wanted
+VITRINAS = [('temporada', 'Temporada'), ('competitivo', 'Competitivo'), ('duelos', 'Duelos'), ('podios', 'Podios')]
+TOP = 10
+
+
+def tops(vitrinas, pool):
+    """`{AKA limpio: (nombre del ranking, puesto)}`: el MEJOR puesto de cada uno en el top 10 de algún ranking. Pura."""
+    out = {}
+
+    def poner(n, rk, pos):
+        n = _limpio(n)
+        if n and pos <= TOP and (n not in out or pos < out[n][1]):
+            out[n] = (rk, pos)
+    for k, rk in VITRINAS:
+        v = (vitrinas or {}).get(k) or {}
+        cab = v.get('cabecera') or []
+        if 'Rapero' not in cab:
             continue
-        pais = paises.get(p['cc'], p['cc'].upper())
-        pistas = ['Es de %s.' % pais, 'Juega sobre todo en %s.' % _sv(p['sv']),
-                  'En la temporada lleva %d eventos y %d %s.' % (p['ev'], p.get('pod') or 0, 'podio' if (p.get('pod') or 0) == 1 else 'podios'),
-                  'Su AKA empieza con «%s» y tiene %d letras.' % (n[0].upper(), len(n.replace(' ', '')))]
+        ir = cab.index('Rapero')
+        for i, f in enumerate((v.get('filas') or [])[:TOP]):
+            if len(f) > ir:
+                poner(f[ir], rk, i + 1)
+    for campo, rk in (('racha', 'Rachas'), ('caz', 'Most Wanted')):
+        orden = sorted([p for p in pool if (p.get(campo) or 0) > 0], key=lambda p: -(p.get(campo) or 0))
+        for i, p in enumerate(orden[:TOP]):
+            poner(p.get('raw'), rk, i + 1)
+    return out
+
+
+def _letras(n):
+    return 'Su AKA empieza con «%s» y tiene %d letras.' % (n[0].upper(), len(n.replace(' ', '')))
+
+
+def adivina(pool, paises, vitrinas=None, pros=None):
+    """Los del top 10 de algún ranking de la Liga y los pros conocidos (`datos/freestylers_pro.json`), con cuatro pistas y
+    cómo se los puede escribir. `[{n, alias, pistas}]`. Pura."""
+    out = []
+    por = {_limpio(p.get('raw')): p for p in pool if _limpio(p.get('raw'))}
+    for n, (rk, pos) in sorted(tops(vitrinas, pool).items(), key=lambda kv: (kv[1][1], kv[0])):
+        p = por.get(n)
+        if not p or not p.get('cc') or len(n) < 3:
+            continue
+        pistas = ['Es de %s.' % paises.get(p['cc'], p['cc'].upper()),
+                  'Juega sobre todo en %s.' % _sv(p['sv']) if p.get('sv') else 'Juega en la Liga Global.',
+                  'Está #%d en el ranking de %s.' % (pos, rk), _letras(n)]
         alias = list(dict.fromkeys(x for x in (n, _limpio(p.get('full')), n.replace(' ', '')) if x))
         out.append({'n': n, 'alias': alias, 'pistas': pistas})
+    for x in (pros or []):
+        n = _limpio(x.get('n'))
+        if n and len(x.get('pistas') or []) >= 3:
+            out.append({'n': n, 'alias': list(dict.fromkeys([n] + list(x.get('alias') or []))), 'pistas': list(x['pistas'][:3]) + [_letras(n)]})
     return out
 
 
@@ -169,7 +208,9 @@ def banco():
     pool = _json('datos', 'temporada_pool.json', defecto=[]) or []
     paises = _json('bot', 'paginas', 'og', 'pais', 'nombres.json', defecto={}) or {}
     llaves = _json('datos', 'llaves_t1.json', defecto={}) or {}
-    return {'kahoot': kahoot(pool, paises), 'recuerdas': recuerdas(llaves), 'adivina': adivina(pool, paises)}
+    vitrinas = {k: _json('datos', 't1_vitrina_%s.json' % k, defecto={}) for k, _ in VITRINAS}
+    pros = (_json('datos', 'freestylers_pro.json', defecto={}) or {}).get('pros') or []
+    return {'kahoot': kahoot(pool, paises), 'recuerdas': recuerdas(llaves), 'adivina': adivina(pool, paises, vitrinas, pros)}
 
 
 def _pedir(cuerpo):
@@ -191,10 +232,10 @@ def _pedir(cuerpo):
 def _self_check():
     mal = 0
 
-    def ok(c, que):
+    def ok(c, que, extra=None):
         nonlocal mal
         mal += not c
-        print('   %s %s' % ('✅' if c else '❌', que))
+        print('   %s %s%s' % ('✅' if c else '❌', que, '' if c or extra is None else '  → %s' % (extra,)))
     js = io.open(os.path.join(AQUI, 'juegos_ulaya.js'), encoding='utf-8').read()
     dias = {'dom': 0, 'lun': 1, 'mar': 2, 'mie': 3, 'jue': 4, 'vie': 5, 'sab': 6}
     for k, (d, h, t) in AGENDA.items():
@@ -224,10 +265,15 @@ def _self_check():
     r = recuerdas(ll)
     ok(len(r) == 2 and r[0]['ops'][r[0]['ok']] == 'Uno' and r[1]['ops'][r[1]['ok']] == 'Dos' and 'COPA X (01/10)' in r[0]['p'],
        '¿Recuerdas cuando…?: quién ganó la final y a quién le ganó; las de equipos no')
-    a = adivina(pool, paises)
-    ok([x['n'] for x in a] == ['Uno', 'Dos', 'Tres', 'Cuatro'] and all(len(x['pistas']) == 4 for x in a)
-       and a[0]['pistas'][0] == 'Es de Argentina.' and a[0]['pistas'][3].startswith('Su AKA empieza con «U» y tiene 3'),
-       'Adivina: sólo con 8 eventos o más, con sus cuatro pistas')
+    vit = {'competitivo': {'cabecera': ['#', 'Rapero', 'Sv'], 'filas': [[1, 'Tres', 'SR'], [2, 'Uno 🇦🇷', 'FFA']]},
+           'temporada': {'cabecera': ['#', 'Rapero'], 'filas': [[1, 'Uno 🇦🇷']]}}
+    pool2 = pool + [{'raw': 'Lejos', 'cc': 'ar', 'sv': 'FFA', 'ev': 40, 'pos': 50}]
+    a = adivina(pool2, paises, vit, [{'n': 'Pro Uno', 'alias': ['ProUno'], 'pistas': ['Es de México.', 'b', 'c']}, {'n': 'Corto', 'pistas': ['x']}])
+    ok([x['n'] for x in a] == ['Tres', 'Uno', 'Pro Uno'], 'Adivina: sólo el top 10 de algún ranking (no el que juega mucho y no está arriba) y los pros', [x['n'] for x in a])
+    ok(a[1]['pistas'][2] == 'Está #1 en el ranking de Temporada.' and a[0]['pistas'][2] == 'Está #1 en el ranking de Competitivo.',
+       'su mejor puesto: Uno es #1 de Temporada (y #2 del Competitivo)')
+    ok(a[2]['pistas'][0] == 'Es de México.' and a[2]['pistas'][3].startswith('Su AKA empieza con «P» y tiene 6') and 'ProUno' in a[2]['alias'],
+       'los pros: sus tres pistas, la de las letras y sus alias; uno con menos de tres pistas no entra')
     ok(not any('—' in json.dumps(x, ensure_ascii=False) for x in k + r + a), 'sin rayas largas')
     print('   todo bien' if not mal else '   %d mal' % mal)
     return mal
