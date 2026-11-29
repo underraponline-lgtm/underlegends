@@ -236,6 +236,14 @@ export function errorCrew(j) {
     espera_dia: 'Ya hiciste mucho de esto hoy: prueba mañana.',
     no_existe: 'Esa crew ya no existe.',
     todavia: 'La Tienda todavía no abrió la temporada: prueba en un rato.',
+    // 🎁 las tandas 2 y 3 (bot/crews.js `crewSocial()` y `cobrarPremios()`)
+    a_ti: 'Eso es para alguien más de tu crew.',
+    no_es_tu_crew: 'Esa persona ya no está en tu crew.',
+    respeto_ya: 'Ya diste tu respeto de esta semana: el lunes tienes otro.',
+    ya_empujado: 'Ya empujaste a esa persona esta semana.',
+    empujado_hoy: 'A esa persona ya la empujaron hoy: prueba mañana.',
+    sin_cuenta: 'Todavía no entró a la página, así que no tiene campana: avísale por Discord.',
+    sin_premio: 'No tienes premios para reclamar.',
   })[e] || 'No pude. Prueba de nuevo en un rato.';
 }
 

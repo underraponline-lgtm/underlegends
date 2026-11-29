@@ -115,6 +115,19 @@ def puntos_por_dia(filas, factor, ini, fin):
     return {q: [int(round(v)) for v in xs] for q, xs in sorted(out.items())}
 
 
+def eventos_por_semana(filas, ini, fin):
+    """🎁 `{rapero: [eventos]}`: en qué eventos de la semana `[ini, fin)` jugó cada uno, sin repetir y en orden. Para la
+    misión de dúo (dos eventos cada uno) y el tren de la crew (varios de la crew en el mismo evento) de
+    `bot/crews_tiers.py`: las tandas 2 y 3 del remake de las crews (29/10/2026, Dlx: «Me gusta todo»). Sólo quien jugó."""
+    out = {}
+    for f in filas or []:
+        ev, t, quien = f[0], f[2], f[3]
+        if not t or not quien or ev in (None, '') or t < ini or t >= fin:
+            continue
+        out.setdefault(quien, set()).add(ev)
+    return {q: sorted(xs, key=lambda e: (str(type(e)), e)) for q, xs in sorted(out.items())}
+
+
 def puntos_por_semana(filas, factor=None, bonos=None, periodo=None, desde=None):
     """`{semana: {rapero: [puntos, eventos, primer instante]}}` con las filas de `rankings.agregar.filas`.
 
@@ -387,6 +400,8 @@ def correr(filas, ahora=None, aplicar=False):
     out['pts_sem'] = {q: int(round(v[0])) for q, v in sorted((semanas.get(sem) or {}).items()) if v and v[1]}
     # 📅 y por día, para «Por día» de la página de cada crew (bot/crews_tiers.py los suma por crew)
     out['pts_dia'] = puntos_por_dia(filas, fac, max(ini, desde) if desde else ini, fin)
+    # 🎁 y en qué eventos jugó cada uno, para el dúo y el tren de las crews (bot/crews_tiers.py)
+    out['ev_sem'] = eventos_por_semana(filas, max(ini, desde) if desde else ini, fin)
     if elo_al is not None:
         tr, an, pv = _escalera()
         out.update(modo='elo', tramos=list(tr), prov=pv, nombres=list(PIEDRAS), colores=list(COLOR_PIEDRA),
@@ -740,6 +755,11 @@ def _self_check():
            'la prueba nunca paga: lo que habría pagado queda en `pagaria`')
     finally:
         ET.todas_las_llaves, ET.en_prueba = viejo_l, viejo_p
+    # 🎁 los eventos de la semana de cada uno (el dúo y el tren de las crews): sin repetir, sólo los de esa semana
+    ev = eventos_por_semana([(7, 'FFA', l0 + dt.timedelta(hours=2), 'ana', 10), (7, 'FFA', l0 + dt.timedelta(hours=3), 'ana', 5),
+                             (9, 'FFA', l0 + dt.timedelta(days=2), 'ana', 1), (8, 'FFA', l0 + dt.timedelta(days=8), 'ana', 1),
+                             (9, 'DRA', l0 + dt.timedelta(days=2), 'bea', 0)], l0, l0 + dt.timedelta(days=7))
+    ok(ev == {'ana': [7, 9], 'bea': [9]}, 'los eventos de la semana: sin repetir y sin los de otra semana')
     print('\n  %s' % ('todo ok' if not fallas else '%d fallaron' % len(fallas)))
     return not fallas
 

@@ -33,6 +33,17 @@ LAS REGLAS (los números, acá abajo)
 `divisiones.json` ya está en la semana siguiente, cierra la anterior con esa foto. Lo de la madrugada del lunes (3 a 11
 AM ET, sin ciclo) se pierde para esa semana.
 ⚠️ ARRANCA EL 19/10/2026 (`ARRANQUE`): la primera semana que cuenta es la que empieza ese lunes a las 11 AM.
+
+🎁 EL COFRE, EL DÚO Y EL TREN (las tandas 2 y 3 del remake de las crews; Dlx, 29/10/2026: «Me gusta todo», y el 10/11,
+«All of them»). Se calculan acá porque acá está quién jugó; los montos y el pago viven en bot/crews.js (`COFRE_PDT`):
+- **El cofre de la semana**: con la mitad de la crew jugando (y al menos `COFRE_MIN_JUG`), se abre al cerrar la semana y
+  paga a cada uno que jugó, el doble al que más sumó. Cuentan los mismos que el tier: los verificados que están al cerrar.
+- **La misión de dúo**: cada semana, cada uno con alguien de su crew apenas por encima (por los puntos de la temporada,
+  `duos()`); si los dos juegan `DUO_EVENTOS` eventos esa semana, premio a los dos. Quien entra a mitad de semana se
+  empareja en la corrida siguiente; con un número impar, el de más arriba queda sin dúo esa semana.
+- **El tren de la crew**: `TREN_N` de la crew en el mismo evento (o todos, si son 3 o 4). ⚠️ Sólo se ve: la maqueta decía
+  «las victorias valen el doble para el cofre», pero el cofre se mide por cuántos jugaron, no por puntos, y doblar los
+  puntos de la semana movería el tier. Lo decidí yo y se lo dije a Dlx.
 """
 import datetime as dt
 import io
@@ -64,6 +75,15 @@ JUEGAN = (0, 1, 2, 3, 4, 5, 6)
 TARJETA = 4
 ARRANQUE = '2026-10-19'
 HISTORIA = 200
+#: 🎁 el cofre se abre con la mitad de la crew jugando y, como mínimo, con dos (una crew de uno no se paga a sí misma)
+COFRE_MIN_JUG = 2
+#: 🤝 los eventos de la semana que pide la misión de dúo a cada uno
+DUO_EVENTOS = 2
+#: 🚂 cuántos de la crew en el mismo evento encienden el tren (en una crew de 3 o 4, todos)
+TREN_N = 5
+#: lo que paga cada cosa, para la página. ⚠️ Una COPIA: el que paga es el objeto (`COFRE_PDT`, `COFRE_TOP_PDT` y `DUO_PDT`
+#: de bot/crews.js), y el self-check de los dos lados (bot/crews_semana_prueba.mjs) los compara
+PAGA = {'pdt': 500, 'top': 1000, 'duo': 250}
 
 
 def reglas_validas(r):
@@ -162,6 +182,66 @@ def de_la_semana(crew, pts, desde_ms, modo, n):
     return total, sum(1 for v in suyos.values() if v > 0)
 
 
+def contados(crew):
+    """Las claves de quien cuenta en una crew: los verificados (como el tier, `de_la_semana()`)."""
+    return [g[0] for g in crew.get('gente') or [] if g and not (len(g) > 3 and g[3])]
+
+
+def cofre(n, jugaron):
+    """🎁 ¿Se abre el cofre? Con la mitad de la crew jugando y al menos `COFRE_MIN_JUG`. Pura."""
+    return jugaron >= COFRE_MIN_JUG and 2 * jugaron >= n
+
+
+def umbral_tren(n):
+    """🚂 Cuántos de una crew de `n` encienden el tren: `TREN_N`, o todos en una de 3 o 4; con menos de 3, nunca."""
+    return min(TREN_N, n) if n >= 3 else None
+
+
+def _orden_ev(e):
+    return (str(type(e)), e)
+
+
+def trenes(crew, ev):
+    """🚂 Los eventos de la semana en que jugaron juntos los suficientes de la crew: `[[evento, [claves]]]`. Pura."""
+    ks = contados(crew)
+    u = umbral_tren(len(ks))
+    if not u:
+        return []
+    por = {}
+    for k in ks:
+        for e in (ev or {}).get(k) or []:
+            por.setdefault(e, []).append(k)
+    return [[e, sorted(xs)] for e, xs in sorted(por.items(), key=lambda x: _orden_ev(x[0])) if len(xs) >= u]
+
+
+def duos(estado, vivas, orden):
+    """🤝 Los dúos de la semana en curso, `{crew: [[a, b]]}`: los de antes que siguen (los dos en la crew) y los que faltan
+    armados con los libres, de abajo para arriba por los puntos de la temporada (`orden`): cada uno con el que tiene
+    apenas encima. Con un número impar, el de más arriba queda solo. Deja el resultado en `estado['duos']`."""
+    viejos = estado.get('duos') or {}
+    out = {}
+    for c in (vivas or {}).get('crews') or []:
+        cid, ks = c.get('id'), set(contados(c))
+        pares = [list(p) for p in viejos.get(cid) or [] if len(p) == 2 and p[0] in ks and p[1] in ks]
+        usados = {k for p in pares for k in p}
+        libres = sorted((k for k in ks if k not in usados), key=lambda k: (int((orden or {}).get(k, 0) or 0), k))
+        pares += [[libres[i], libres[i + 1]] for i in range(0, len(libres) - 1, 2)]
+        if pares:
+            out[cid] = pares
+    estado['duos'] = out
+    return out
+
+
+def ev_de_divisiones(div):
+    """`{clave: [eventos]}` de la semana en curso (`ev_sem` de `bot/divisiones.py`), o `{}`."""
+    out = {}
+    for q, xs in ((div or {}).get('ev_sem') or {}).items():
+        if isinstance(xs, list):
+            k = _clave(q)
+            out[k] = sorted(set(out.get(k, [])) | set(xs), key=_orden_ev)
+    return out
+
+
 def mover(tier, total, jugaron):
     """El tier de la semana que viene: sube uno, baja uno o se queda. Pura."""
     if tier < len(TIERS) - 1 and SUBE[tier] is not None and total >= SUBE[tier] and jugaron >= JUEGAN[tier + 1]:
@@ -180,22 +260,45 @@ def cerrar(estado, vivas, sem_nueva, pts_nuevos):
     tiers = estado.setdefault('tier', {})
     res, cambios = {}, []
     cuenta = bool(sem) and sem >= ARRANQUE
+    pts, ev, pares = estado.get('pts') or {}, estado.get('ev') or {}, estado.get('duos') or {}
+    premios = []
     for c in (vivas or {}).get('crews') or []:
         cid = c.get('id')
         t = int(tiers.get(cid, 0))
-        total, jug = de_la_semana(c, estado.get('pts') or {}, desde, modo, n)
+        total, jug = de_la_semana(c, pts, desde, modo, n)
         nuevo = mover(t, total, jug) if cuenta else t
         res[cid] = {'pts': total, 'jugaron': jug, 'de': t, 'a': nuevo}
         tiers[cid] = nuevo
         if nuevo != t:
             cambios.append([sem, cid, t, nuevo, total])
+        # 🎁 el cofre: con la mitad jugando, a cada uno que jugó (y al que más sumó, el doble)
+        ks = contados(c)
+        abre = cofre(len(ks), jug)
+        res[cid]['cofre'] = [len(ks), jug, 1 if abre else 0]
+        if cuenta and abre:
+            jugaron = sorted((k for k in ks if int(pts.get(k, 0) or 0) > 0), key=lambda k: (-int(pts.get(k, 0) or 0), k))
+            premios += [[cid, k, 'cofre', i == 0] for i, k in enumerate(jugaron)]
+        # 🤝 los dúos que cumplieron: los dos siguen en la crew y jugaron sus eventos
+        hechos = 0
+        for a, b in [p for p in pares.get(cid) or [] if len(p) == 2]:
+            if a in ks and b in ks and len(ev.get(a) or []) >= DUO_EVENTOS and len(ev.get(b) or []) >= DUO_EVENTOS:
+                hechos += 1
+                if cuenta:
+                    premios += [[cid, a, 'duo', b], [cid, b, 'duo', a]]
+        if hechos:
+            res[cid]['duos'] = hechos
+        tr = len(trenes(c, ev))
+        if tr:
+            res[cid]['tren'] = tr
     # las que ya no existen, afuera
     vivas_ids = {c.get('id') for c in (vivas or {}).get('crews') or []}
     for cid in [x for x in tiers if x not in vivas_ids]:
         tiers.pop(cid, None)
-    estado['ult'] = {'sem': sem, 'crews': res, 'cuenta': cuenta}
+    estado['ult'] = {'sem': sem, 'crews': res, 'cuenta': cuenta, 'premios': premios}
     estado['hist'] = (cambios + (estado.get('hist') or []))[:HISTORIA]
     estado['sem'], estado['pts'] = sem_nueva, pts_nuevos
+    # los dúos y los eventos son de la semana que cerró: la nueva arranca sin nada (`paso()` los vuelve a armar)
+    estado['duos'], estado['ev'] = {}, {}
     return cambios
 
 
@@ -217,8 +320,21 @@ def dia_de_divisiones(div):
     return out
 
 
-def paso(estado, div, vivas):
-    """Una corrida: cierra la semana si `divisiones.json` ya está en otra, o guarda la foto de la de ahora."""
+def paso(estado, div, vivas, orden=None):
+    """Una corrida: cierra la semana si `divisiones.json` ya está en otra, o guarda la foto de la de ahora. `orden`:
+    `{clave: puntos de la temporada}`, para armar los dúos (sin eso, por la clave)."""
+    cambios = _paso(estado, div, vivas)
+    sem_d = str((div or {}).get('sem') or '')
+    # 🎁 los eventos de la semana (la foto, como los puntos) y los dúos, sólo si `divisiones.json` es de la semana de ahora
+    # (sólo de quien está en una crew: el archivo va al repo en cada corrida, y la Liga entera no hace falta)
+    if sem_d and sem_d == estado.get('sem') and (vivas or {}).get('crews'):
+        en_crew = {k for c in vivas['crews'] for k in contados(c)}
+        estado['ev'] = {k: xs for k, xs in ev_de_divisiones(div).items() if k in en_crew}
+        duos(estado, vivas, orden)
+    return cambios
+
+
+def _paso(estado, div, vivas):
     sem_d, pts = pts_de_divisiones(div)
     if not sem_d:
         return []
@@ -310,6 +426,14 @@ def para_web(estado, vivas):
                                                       for i in range(7)])
                                         for c in (vivas or {}).get('crews') or []) if any(xs)},
         'ult': (estado.get('ult') or {}).get('sem') or '',
+        # 🎁 las tandas 2 y 3: cómo se abre el cofre y lo que paga, cómo le fue a cada crew la semana pasada (`[contados,
+        # jugaron, abierto]`), los dúos y el tren de esta semana y cuántos eventos lleva cada uno de los que tienen dúo
+        'cofre': dict(PAGA, min=COFRE_MIN_JUG, duo_ev=DUO_EVENTOS, tren=TREN_N),
+        'cofre_ult': {cid: x['cofre'] for cid, x in ult.items() if cid in ids and isinstance(x.get('cofre'), list)},
+        'duos': {cid: ps for cid, ps in (estado.get('duos') or {}).items() if cid in ids},
+        'tren': {cid: tr for cid, tr in ((c.get('id'), trenes(c, estado.get('ev') or {})) for c in (vivas or {}).get('crews') or []) if tr},
+        'ev_n': {k: len((estado.get('ev') or {}).get(k) or []) for ps in (estado.get('duos') or {}).values() for p in ps for k in p
+                 if (estado.get('ev') or {}).get(k)},
         'hist': [[h[0], h[1], h[2], h[3]] for h in (estado.get('hist') or []) if len(h) >= 4 and h[1] in ids][:40],
     }
 
@@ -322,7 +446,9 @@ def avisar_cierre(estado):
         return False
     cambios = [[cid, int(x.get('de', 0)), int(x.get('a', 0))] for cid, x in (ult.get('crews') or {}).items()
                if int(x.get('de', 0)) != int(x.get('a', 0))]
-    if not cambios:
+    # 🎁 los premios del cofre y del dúo van en el mismo pedido: el objeto los guarda para que cada uno los reclame
+    premios = ult.get('premios') or []
+    if not cambios and not premios:
         estado['avisado'] = ult['sem']
         return True
     try:
@@ -335,15 +461,26 @@ def avisar_cierre(estado):
             return False
         r = requests.post(WORKER + '/avisos/crews-tiers', headers={'x-lg-ciclo': CC.clave(tok), 'content-type': 'application/json'},
                           data=json.dumps({'sem': ult['sem'], 'nombres': [t[0] for t in TIERS], 'tarjeta': TARJETA,
-                                           'cambios': cambios}, ensure_ascii=False).encode('utf-8'), timeout=25)
+                                           'cambios': cambios, 'premios': premios}, ensure_ascii=False).encode('utf-8'), timeout=25)
         if r.status_code == 200:
             estado['avisado'] = ult['sem']
-            print('   🔔 %d crews avisadas de su tier (%s personas)' % (len(cambios), r.json().get('avisados', '?')))
+            j = r.json()
+            print('   🔔 %d crews avisadas de su tier (%s personas) · %s premios de la semana'
+                  % (len(cambios), j.get('avisados', '?'), j.get('premios', '?')))
             return True
         print('   ⚠️ el aviso de los tiers no llegó (%s): va en la corrida siguiente' % r.status_code)
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ el aviso de los tiers no llegó (%s): va en la corrida siguiente' % str(e)[:60])
     return False
+
+
+def orden_temporada():
+    """`{clave: puntos de la temporada}`, de datos/temporada_pool.json: para armar los dúos. Sin el archivo, `{}`."""
+    out = {}
+    for f in _json(os.path.join(BASE, 'datos', 'temporada_pool.json'), []) or []:
+        if isinstance(f, dict) and f.get('full'):
+            out[_clave(f['full'])] = int(f.get('pts') or 0)
+    return out
 
 
 def _escribir(estado):
@@ -431,6 +568,36 @@ def _auto():
     antes = dict(e['tier'])
     ok(paso(e, div('2026-11-16', {}), {}) == [] and e['tier'] == antes and e['sem'] == '2026-11-09',
        'sin las crews (el objeto no contestó) la semana no se cierra: nadie pierde su tier')
+    # 🎁 las tandas 2 y 3: el cofre, los dúos y el tren
+    ok(cofre(4, 2) and not cofre(5, 2) and not cofre(1, 1) and cofre(2, 2) and not cofre(0, 0),
+       'el cofre: con la mitad jugando y al menos dos (una crew de uno no se paga sola)')
+    ok(umbral_tren(2) is None and umbral_tren(3) == 3 and umbral_tren(4) == 4 and umbral_tren(9) == TREN_N,
+       'el tren: cinco en el mismo evento, todos en una crew de 3 o 4, nunca con menos de 3')
+    cv = {'crews': [{'id': 'X', 'gente': [['a', 'lider', 1], ['b', 'miembro', 1], ['c', 'miembro', 1], ['d', 'miembro', 1],
+                                          ['e', 'miembro', 1], ['z', 'miembro', 1, 99]]}]}
+    ed = {}
+    orden = {'a': 900, 'b': 100, 'c': 500, 'd': 300, 'e': 50}
+    dv = lambda sem, pts, ev: {'sem': sem, 'modo': 'elo', 'pts_sem': pts, 'ev_sem': ev}  # noqa: E731
+    paso(ed, dv('2026-11-23', {}, {}), cv, orden)
+    ok(ed['duos'] == {'X': [['e', 'b'], ['d', 'c']]}, 'los dúos: de abajo para arriba, cada uno con el de apenas encima; '
+       'el de más arriba (impar) queda solo y quien está sin verificarse no entra')
+    cv['crews'][0]['gente'].append(['f', 'miembro', 2])
+    paso(ed, dv('2026-11-23', {'A': 10, 'B': 30, 'E': 5}, {'A': [1, 2], 'B': [1, 2], 'E': [1, 2], 'C': [1], 'D': [2, 3]}), cv,
+         dict(orden, f=2000))
+    ok(ed['duos'] == {'X': [['e', 'b'], ['d', 'c'], ['a', 'f']]}, 'los dúos de la semana se quedan; quien entra se empareja con los libres')
+    pw = para_web(ed, cv)
+    ok(pw['tren'] == {} and pw['duos']['X'][0] == ['e', 'b'] and pw['ev_n'] == {'a': 2, 'b': 2, 'c': 1, 'd': 2, 'e': 2}
+       and pw['cofre']['pdt'] == 500, 'la página: los dúos, los eventos de cada uno y lo que paga')
+    ok(trenes(cv['crews'][0], {'a': [7], 'b': [7], 'c': [7], 'd': [7], 'e': [7, 8], 'z': [7], 'f': [8]}) == [[7, ['a', 'b', 'c', 'd', 'e']]],
+       'el tren: el evento donde jugaron cinco de la crew (sin contar a quien está sin verificarse)')
+    paso(ed, dv('2026-11-30', {}, {}), cv, orden)
+    u = ed['ult']
+    ok(u['crews']['X']['cofre'] == [6, 3, 1] and [x for x in u['premios'] if x[2] == 'cofre'] == [['X', 'b', 'cofre', True],
+       ['X', 'a', 'cofre', False], ['X', 'e', 'cofre', False]], 'al cerrar: 3 de 6 jugaron, se abre el cofre y el que más sumó va primero')
+    ok([x for x in u['premios'] if x[2] == 'duo'] == [['X', 'e', 'duo', 'b'], ['X', 'b', 'duo', 'e']] and u['crews']['X']['duos'] == 1,
+       'al cerrar: sólo el dúo donde los dos jugaron dos eventos cobra (d y c no: c jugó uno)')
+    ok(ed['sem'] == '2026-11-30' and ed['ev'] == {} and ed['duos']['X'] and all(len(p) == 2 for p in ed['duos']['X']),
+       'la semana nueva arranca sin eventos y con dúos nuevos')
     bien = {'sube': [1, 2, 3, 4, 5, 6], 'baja': [0, 1, 2, 3, 4, 5], 'juegan': [0, 1, 1, 2, 2, 3, 3]}
     ok(reglas_validas(bien) == ((1, 2, 3, 4, 5, 6, None), (None, 0, 1, 2, 3, 4, 5), (0, 1, 1, 2, 2, 3, 3))
        and reglas_validas(dict(bien, sube=[1, 1, 3, 4, 5, 6])) is None and reglas_validas(dict(bien, baja=[0, 9, 9, 9, 9, 9])) is None
@@ -461,7 +628,7 @@ def main():
     if corregir_elo(estado, vivas):
         print('   🔧 los cierres del 02/11 y el 09/11 rehechos con los puntos de Temporada: %s' % ', '.join(
             '%s %s' % (cid, TIERS[t][0]) for cid, t in sorted(CORRECCION_ELO['tier'].items())))
-    cambios = paso(estado, div, vivas)
+    cambios = paso(estado, div, vivas, orden_temporada())
     for sem, cid, de, a, total in cambios:
         print('   🏆 %s: %s %s → %s (%s puntos)' % (sem, cid, TIERS[de][0], TIERS[a][0], format(total, ',').replace(',', '.')))
     if not aplicar:

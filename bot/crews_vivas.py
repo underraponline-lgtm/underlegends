@@ -82,6 +82,16 @@ def puntos(pts, modo, n, reps):
     return sum(sorted(vals, reverse=True)[:n])
 
 
+def para_el_repo(pub):
+    """Lo público de las crews tal como va a `datos/crews_vivas.json`: sin `t` (la hora del pedido) y sin la `semana` de
+    cada crew (los respetos de esta semana, `semanaPublica()` de bot/crews.js), que cambian solos y harían un commit por
+    cada 👊 sin que cambie nada de lo que el repo usa: la gente, los rangos y los representantes."""
+    out = {k: v for k, v in (pub or {}).items() if k != 't'}
+    if isinstance(out.get('crews'), list):
+        out['crews'] = [{k: v for k, v in c.items() if k != 'semana'} if isinstance(c, dict) else c for c in out['crews']]
+    return out
+
+
 def armar(pub, viejo, nombres):
     """El `datos/crews.json` nuevo desde lo público del objeto: cada crew con su gente (por nombre), el líder primero.
     Lo que empieza con `_` (las notas, las bajas) se conserva; `_nombres` se rehace con los nombres del objeto."""
@@ -170,7 +180,7 @@ def bajar(timeout=15):
     c1 = _escribir(RUTA, armar(pub, viejo, nombres_por_clave()))
     c2 = _escribir(VIVAS, dict({'_leeme': 'Lo público de las crews (bot/crews.js `crewsPublico()`): gente [clave, rol, '
                                           'desde], representantes, cómo se entra y el ranking del Dashboard. Sin ningún '
-                                          'Discord ID. Lo escribe bot/crews_vivas.py'}, **{k: v for k, v in pub.items() if k != 't'}))
+                                          'Discord ID. Lo escribe bot/crews_vivas.py'}, **para_el_repo(pub)))
     print('   👥 %d crews, %d personas%s' % (len(pub.get('crews') or []), sum(len(c.get('gente') or []) for c in pub.get('crews') or []),
                                           ' · datos/crews.json cambió' if c1 else '') + (' · crews_vivas.json cambió' if c2 else ''))
     return pub
@@ -278,6 +288,8 @@ def _auto():
        'siglas: sólo la que sigue con la de antes; ni la ya puesta, ni la que cambió su Líder, ni una crew que no existe')
     ok(all(x.get('id') and x.get('sigla') and 'antes' in x for x in (_json(SIGLAS, {}) or {}).get('siglas') or []),
        'datos/crews_siglas.json: cada una con id, antes y sigla')
+    r = para_el_repo({'t': 1, 'max': 20, 'crews': [{'id': 'KS', 'gente': [], 'semana': {'sem': '2026-11-30', 'resp': {'zig': 1}}}]})
+    ok(r == {'max': 20, 'crews': [{'id': 'KS', 'gente': []}]}, 'al repo: sin la hora ni los respetos de la semana (un commit por 👊 no)')
     # el seguro: un objeto vacío no borra las crews del archivo
     print('   %s' % ('🔴 %d mal' % len(mal) if mal else 'todo bien'))
     return 1 if mal else 0

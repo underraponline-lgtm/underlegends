@@ -114,6 +114,8 @@ jobs:
           node bot/ligas_vivo_prueba.mjs
           # 👥 las crews: crear, invitar, los rangos, los 7 días, el tope de 20 y que no salga ningún Discord ID
           node bot/crews_prueba.mjs
+          # 🎁 las crews, tandas 2 y 3: el cofre y el dúo (una vez, a quien sigue y está verificado), reclamar, empujar y el respeto
+          node bot/crews_semana_prueba.mjs
           # 🖼️ el logo de una crew por el camino de verdad: el filtro, R2 y lo que no se crea no gasta la IA
           node bot/crews_logo_prueba.mjs
           # 🔴 las llaves en vivo: el lector de la página contra el de Python

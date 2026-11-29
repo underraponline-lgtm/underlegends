@@ -123,6 +123,54 @@ export const LINK_USOS = [1, 5, 10, 0];
 export const PEND_TOPE = 0.6;
 export const REQ_EV_MAX = 100;
 
+/**
+ * 🎁 EL REMAKE DE LAS CREWS, TANDAS 2 Y 3 (29/10/2026, Dlx a la maqueta v2: «Me gusta todo», «Dale con todo»; y el 10/11,
+ * «All of them»). Lo que dice la maqueta (artifact privado LAZACr5kf2zzAHotip4h6x, informe reports/«Crews que
+ * enganchan».md), pieza por pieza:
+ *   · EL COFRE DE LA SEMANA: «una sola meta compartida: con la mitad de la crew jugando, paga a todos los que jugaron»,
+ *     «+500 PdT para cada uno · +1.000 para el que más sumó», y se abre el lunes. Lo cierra el ciclo con los tiers
+ *     (`bot/crews_tiers.py`), que es quien sabe quién jugó, y acá queda el premio de cada uno para RECLAMARLO en la página
+ *     (`crew_premios`): muchos de la crew nunca entraron a la página y su Discord ID no se sabe, así que no hay a quién
+ *     acreditarle sin que lo pida. Por % y no por total, para no premiar el tamaño.
+ *   · LA MISIÓN DE DÚO: «cada lunes, con alguien de tu crew un poco por encima tuyo», «Tú y X: 2 eventos cada uno · +250
+ *     PdT a los dos». El dúo lo arma el ciclo y el premio llega igual que el del cofre.
+ *   · EMPUJAR: «al que falta, un empujón: le llega como aviso de la página (uno por día)», nunca por DM.
+ *   · RESPETO 👊: «uno por semana, para quien se lo ganó en tu crew», y «la bienvenida del Líder siembra el primero».
+ *   · EL TREN DE LA CREW: varios de la crew en el mismo evento (el Hype Train de Twitch). Lo cuenta el ciclo y se ve en
+ *     la página; ⚠️ NO TOCA NINGÚN NÚMERO (ver `TREN_N` en bot/crews_tiers.py).
+ * ⚠️ Los montos viven ACÁ y no en el ciclo: el objeto es quien paga, y del ciclo sólo cree QUIÉN.
+ */
+export const COFRE_PDT = 500;
+export const COFRE_TOP_PDT = 1000;
+export const DUO_PDT = 250;
+/** cuántos empujones puede dar alguien por día (a gente distinta: a la misma, uno por semana) */
+export const EMPUJAR_DIA = 3;
+/** cuánto tiempo hay para reclamar un premio de la crew */
+export const PREMIO_MS = 28 * DIA;
+export const PREMIO_TIPOS = ['cofre', 'duo'];
+
+/**
+ * 📅 La semana de las crews: el lunes (`AAAA-MM-DD`) en que arrancó, a las 11 AM ET, como las divisiones y los tiers
+ * (`multiplicadores.periodo()`). Para los topes de empujar y del respeto. Pura.
+ */
+export function semCrew(ahora = Date.now()) {
+  const p = {};
+  for (const x of new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(ahora))) p[x.type] = x.value;
+  const t = Date.parse(p.year + '-' + p.month + '-' + p.day + 'T12:00:00Z');
+  const dow = (new Date(t).getUTCDay() + 6) % 7;
+  let lunes = t - dow * DIA;
+  if (dow === 0 && Number(p.hour) < 11) lunes -= 7 * DIA;
+  return new Date(lunes).toISOString().slice(0, 10);
+}
+
+/** Lo que vale un premio de la crew: lo decide el objeto, no quien lo manda. */
+export function montoPremio(tipo, top) {
+  if (tipo === 'cofre') return top === true ? COFRE_TOP_PDT : COFRE_PDT;
+  if (tipo === 'duo') return DUO_PDT;
+  return 0;
+}
+
 // ── lo puro: se prueba solo (`bot/crews_prueba.mjs`) ─────────────────────────────────────────────────────────────
 
 /** La forma con que se comparan dos nombres: sin tildes, sin mayúsculas, sólo letras y números de cualquier alfabeto. */
@@ -190,7 +238,9 @@ const claveOk = (k) => typeof k === 'string' && k.length >= 1 && k.length <= 60 
 export const MOD_ACCIONES = ['invitar', 'desinvitar', 'decidir', 'sacar', 'rol', 'lider', 'reps', 'entrada', 'nombre', 'logo', 'desc',
   'req', 'link_crear', 'link_borrar', 'borrar'];
 export const ACCIONES = ['crear', 'responder', 'pedir', 'cancelar_pedido', 'invitar', 'desinvitar', 'decidir', 'salir', 'sacar',
-  'rol', 'lider', 'reps', 'entrada', 'nombre', 'borrar', 'logo', 'desc', 'pref_inv', 'req', 'link_crear', 'link_borrar', 'link_unirse'];
+  'rol', 'lider', 'reps', 'entrada', 'nombre', 'borrar', 'logo', 'desc', 'pref_inv', 'req', 'link_crear', 'link_borrar', 'link_unirse',
+  // 🎁 las tandas 2 y 3 (ver `COFRE_PDT`): son de cada uno, no de quien manda, y por eso no van en `MOD_ACCIONES`
+  'empujar', 'respeto', 'cobrar'];
 
 /**
  * La forma de un pedido de la página o del bot, antes de llegar al objeto: sólo los campos de cada acción y con su
@@ -349,6 +399,22 @@ export function crewTablas(sql) {
     'vence INTEGER NOT NULL, usos INTEGER NOT NULL DEFAULT 0, max INTEGER NOT NULL DEFAULT 0)');
   sql.exec('CREATE TABLE IF NOT EXISTS crew_log (id INTEGER PRIMARY KEY AUTOINCREMENT, crew TEXT NOT NULL, t INTEGER NOT NULL, ' +
     "que TEXT NOT NULL, k TEXT NOT NULL DEFAULT '', por TEXT NOT NULL DEFAULT '')");
+  // 🎁 LAS TANDAS 2 Y 3 (ver `COFRE_PDT`). Todo por semana (`semCrew()`) y con su índice: cada pedido lee las filas de UNA
+  // crew o de UNA persona, contando con que el objeto llega en frío
+  // 👊 el respeto: uno por semana de cada uno (`bien = 1` es la bienvenida del Líder al entrar, que no gasta el suyo)
+  sql.exec('CREATE TABLE IF NOT EXISTS crew_respeto (sem TEXT NOT NULL, de TEXT NOT NULL, a TEXT NOT NULL, crew TEXT NOT NULL, ' +
+    't INTEGER NOT NULL, bien INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (sem, de, a)) WITHOUT ROWID');
+  sql.exec('CREATE INDEX IF NOT EXISTS crew_respeto_crew ON crew_respeto (crew, sem)');
+  // 👉 los empujones: a la misma persona, uno por semana; y los topes del día salen de `t`
+  sql.exec('CREATE TABLE IF NOT EXISTS crew_empuje (sem TEXT NOT NULL, de TEXT NOT NULL, a TEXT NOT NULL, crew TEXT NOT NULL, ' +
+    't INTEGER NOT NULL, PRIMARY KEY (sem, de, a)) WITHOUT ROWID');
+  sql.exec('CREATE INDEX IF NOT EXISTS crew_empuje_a ON crew_empuje (a, t)');
+  sql.exec('CREATE INDEX IF NOT EXISTS crew_empuje_de ON crew_empuje (de, t)');
+  // 🎁 los premios de la semana (el cofre y el dúo), hasta que cada uno los reclame: uno por persona, semana y tipo
+  sql.exec('CREATE TABLE IF NOT EXISTS crew_premios (sem TEXT NOT NULL, k TEXT NOT NULL, tipo TEXT NOT NULL, crew TEXT NOT NULL, ' +
+    "monto INTEGER NOT NULL, con TEXT NOT NULL DEFAULT '', t INTEGER NOT NULL, cobrado INTEGER NOT NULL DEFAULT 0, " +
+    'PRIMARY KEY (sem, k, tipo)) WITHOUT ROWID');
+  sql.exec('CREATE INDEX IF NOT EXISTS crew_premios_k ON crew_premios (k, cobrado)');
 }
 
 const fila = (o, q, ...a) => o.sql.exec(q, ...a).toArray()[0] || null;
@@ -455,6 +521,13 @@ function entrar(o, c, k, quien, por, ahora, cambio = false) {
     o.sql.exec('DELETE FROM crew_ped WHERE k = ?', k);
     o.sql.exec('UPDATE crews SET t = ? WHERE id = ?', ahora, c.id);
     anotar(o, c.id, 'entro', k, por);
+    // 👊 «la bienvenida del Líder siembra el primero» (la maqueta del 29/10/2026): un respeto del Líder a quien entra, que
+    // no le gasta el suyo de la semana (`bien = 1`). El reconocimiento sembrado para quien acaba de llegar es lo mejor
+    // probado del informe (Gallus 2017: la retención de los novatos, del 35 % al 42 %)
+    const lid = fila(o, "SELECT k FROM crew_miembros WHERE crew = ? AND rol = 'lider' AND k != ?", c.id, k);
+    if (lid) {
+      o.sql.exec('INSERT OR IGNORE INTO crew_respeto (sem, de, a, crew, t, bien) VALUES (?, ?, ?, ?, ?, 1)', semCrew(ahora), lid.k, k, c.id, ahora);
+    }
   });
   for (const m of mandan(o, c.id)) if (m !== k) avisar(o, m, 'crew-entro:' + c.id + ':' + k, nombreDe(o, k) + ' entró a ' + c.nombre, 'Ya es parte de la crew.', '#/crew/' + encodeURIComponent(c.id));
   return { ok: true, crew: c.id };
@@ -547,6 +620,14 @@ export function crewMia(o, d) {
         'ORDER BY t DESC', m.crew, ahora);
     }
   }
+  // 🎁 lo de esta semana de cada uno (las tandas 2 y 3): a quién le dio su respeto, a quién empujó y los premios que
+  // tiene para reclamar —también si ya no está en esa crew: se los ganó jugando—. Como mod no: no es de esa persona
+  if (k && !(m && m.mod)) {
+    const sem = semCrew(ahora);
+    const r = fila(o, 'SELECT a FROM crew_respeto WHERE sem = ? AND de = ? AND bien = 0', sem, k);
+    out.semana = { sem, resp: r ? r.a : '', emp: filas(o, 'SELECT a FROM crew_empuje WHERE sem = ? AND de = ?', sem, k).map((x) => x.a) };
+    out.premios = premiosDe(o, k, ahora);
+  }
   out.recibe = recibe(o, k);
   out.inv = filas(o, 'SELECT i.crew, i.de, i.t, c.nombre FROM crew_inv i JOIN crews c ON c.id = i.crew WHERE i.k = ? AND i.t > ? ' +
     'ORDER BY i.t DESC', k, ahora - VENCE_MS);
@@ -554,6 +635,117 @@ export function crewMia(o, d) {
     k, ahora - VENCE_MS);
   if (d.inicial !== undefined) out.saldo = o.saldo(String(d.quien || ''), Number(d.desde) || 0, Number(d.inicial));
   return out;
+}
+
+// ═══ 🎁 LAS TANDAS 2 Y 3: el cofre, el dúo, empujar y el respeto (ver `COFRE_PDT`) ═══════════════════════════════════
+
+/** 👊 Lo de esta semana de una crew, para afuera (sin ningún Discord ID): quién recibió cuántos respetos y los últimos. */
+function semanaPublica(o, id, ahora = Date.now()) {
+  const sem = semCrew(ahora);
+  const xs = filas(o, 'SELECT de, a, t, bien FROM crew_respeto WHERE crew = ? AND sem = ? ORDER BY t DESC', id, sem);
+  const resp = {};
+  for (const x of xs) resp[x.a] = (resp[x.a] || 0) + 1;
+  return { sem, resp, ult: xs.slice(0, 8).map((x) => [x.de, x.a, x.t, x.bien ? 1 : 0]) };
+}
+
+/** 🎁 Los premios que `k` tiene para reclamar (los de hace más de `PREMIO_MS` ya no). */
+function premiosDe(o, k, ahora = Date.now()) {
+  return filas(o, 'SELECT p.sem, p.tipo, p.crew, p.monto, p.con, p.t, c.nombre FROM crew_premios p LEFT JOIN crews c ON c.id = p.crew ' +
+    'WHERE p.k = ? AND p.cobrado = 0 AND p.t > ? ORDER BY p.t', k, ahora - PREMIO_MS)
+    .map((p) => ({ sem: p.sem, tipo: p.tipo, crew: p.crew, nombre: p.nombre || p.crew, monto: p.monto, con: p.con || '' }));
+}
+
+/**
+ * 🎁 Reclamar: lo que `k` tiene esperando pasa a la billetera de quien lo pide (la tabla `tienda`, como lo que cobra
+ * crear). Una vez: el id del movimiento es el del premio, y el premio queda `cobrado`. Lo que ya venció, no.
+ */
+function cobrarPremios(o, k, quien, ahora) {
+  const ps = filas(o, 'SELECT sem, tipo, monto FROM crew_premios WHERE k = ? AND cobrado = 0 AND t > ?', k, ahora - PREMIO_MS);
+  if (!ps.length) return mal('sin_premio', 404);
+  let total = 0;
+  o.state.storage.transactionSync(() => {
+    for (const p of ps) {
+      o.sql.exec('INSERT OR IGNORE INTO tienda (id, ref, quien, monto, t) VALUES (?, 0, ?, ?, ?)',
+        'crew-premio:' + p.sem + ':' + p.tipo + ':' + k, quien, p.monto, ahora);
+      o.sql.exec('UPDATE crew_premios SET cobrado = ? WHERE sem = ? AND k = ? AND tipo = ?', ahora, p.sem, k, p.tipo);
+      total += p.monto;
+    }
+  });
+  return { ok: true, cobrado: total, n: ps.length };
+}
+
+/**
+ * 👉 EMPUJAR y 👊 RESPETO, entre gente de la misma crew. `c` es la crew de quien actúa (`k`); `a`, a quién.
+ *  · empujar: a quien todavía no jugó la semana (eso lo dice la página, que es la que sabe quién jugó: el objeto no),
+ *    a la misma persona una vez por semana, a una persona como mucho un empujón por día (de quien sea) y `EMPUJAR_DIA`
+ *    por día de cada uno. Llega a SU campana, nunca por DM; si nunca entró a la página no tiene campana, y no se gasta
+ *  · respeto: uno por semana de cada uno, a quien sea de su crew menos a sí mismo; queda en la página de la crew
+ */
+function crewSocial(o, que, c, k, a, ahora) {
+  if (!a || a === k) return mal('a_ti', 409);
+  const otro = miembroDe(o, a);
+  if (!otro || otro.crew !== c.id) return mal('no_es_tu_crew', 409);
+  if (otro.pend) return mal('no_verificado', 409);
+  const sem = semCrew(ahora);
+  const url = '#/crew/' + encodeURIComponent(c.id);
+  if (que === 'respeto') {
+    const ya = fila(o, 'SELECT a FROM crew_respeto WHERE sem = ? AND de = ? AND bien = 0', sem, k);
+    if (ya) return mal('respeto_ya', 409, { a: ya.a });
+    o.state.storage.transactionSync(() => {
+      // `OR REPLACE`: si era la bienvenida (el Líder a quien entró esta semana), ahora es el suyo de la semana
+      o.sql.exec('INSERT OR REPLACE INTO crew_respeto (sem, de, a, crew, t, bien) VALUES (?, ?, ?, ?, ?, 0)', sem, k, a, c.id, ahora);
+      anotar(o, c.id, 'respeto', a, k);
+    });
+    avisar(o, a, 'crew-respeto:' + sem + ':' + k, '👊 ' + nombreDe(o, k) + ' te dio respeto',
+      'Es de ' + c.nombre + ' y se lo dan una vez por semana. Queda en la página de la crew.', url);
+    return { ok: true, a };
+  }
+  // 👉 empujar
+  if (fila(o, 'SELECT a FROM crew_empuje WHERE sem = ? AND de = ? AND a = ?', sem, k, a)) return mal('ya_empujado', 409);
+  if (fila(o, 'SELECT COUNT(*) AS n FROM crew_empuje WHERE a = ? AND t > ?', a, ahora - DIA).n >= 1) return mal('empujado_hoy', 429);
+  if (fila(o, 'SELECT COUNT(*) AS n FROM crew_empuje WHERE de = ? AND t > ?', k, ahora - DIA).n >= EMPUJAR_DIA) return mal('espera_dia', 429);
+  if (!idDe(o, a)) return mal('sin_cuenta', 409);
+  o.state.storage.transactionSync(() => {
+    o.sql.exec('INSERT INTO crew_empuje (sem, de, a, crew, t) VALUES (?, ?, ?, ?, ?)', sem, k, a, c.id, ahora);
+    anotar(o, c.id, 'empujo', a, k);
+  });
+  avisar(o, a, 'crew-empuje:' + sem + ':' + k, '👉 ' + nombreDe(o, k) + ' te empujó',
+    'Esta semana todavía no jugaste y ' + c.nombre + ' te espera: con la mitad de la crew jugando se abre el cofre.', url);
+  return { ok: true, a };
+}
+
+/**
+ * 🎁 Los premios de la semana que cerró, del ciclo (`bot/crews_tiers.py`, junto con los tiers): `[crew, k, tipo, extra]`
+ * —`extra` es si fue el que más sumó (el cofre) o con quién hizo el dúo—. Sólo a quien sigue en esa crew y está
+ * verificado; el monto lo pone el objeto. Una vez por persona, semana y tipo, con su aviso a la campana.
+ */
+function premiosSemana(o, sem, xs, ahora = Date.now()) {
+  let n = 0;
+  for (const x of Array.isArray(xs) ? xs.slice(0, 2000) : []) {
+    const [cid, k, tipo, extra] = Array.isArray(x) ? x : [];
+    if (!PREMIO_TIPOS.includes(tipo) || !claveOk(String(k || ''))) continue;
+    const m = miembroDe(o, String(k));
+    const c = crewDe(o, String(cid || ''));
+    if (!m || !c || m.crew !== c.id || m.pend) continue;
+    if (fila(o, 'SELECT k FROM crew_premios WHERE sem = ? AND k = ? AND tipo = ?', sem, k, tipo)) continue;
+    const top = tipo === 'cofre' && extra === true;
+    const con = tipo === 'duo' && claveOk(String(extra || '')) ? String(extra) : '';
+    const monto = montoPremio(tipo, top);
+    o.sql.exec('INSERT INTO crew_premios (sem, k, tipo, crew, monto, con, t) VALUES (?, ?, ?, ?, ?, ?, ?)', sem, k, tipo, c.id, monto, con, ahora);
+    anotar(o, c.id, tipo === 'cofre' ? 'cofre' : 'duo', k, 'liga');
+    const url = '#/crew/' + encodeURIComponent(c.id);
+    if (tipo === 'cofre') {
+      avisar(o, k, 'crew-cofre:' + sem + ':' + c.id, '🎁 Se abrió el cofre de ' + c.nombre,
+        'Jugó la mitad de la crew o más. ' + (top ? 'Fuiste quien más sumó: ' : 'Por jugar, ') + 'tienes ' + monto +
+        ' Puntos de Tienda para reclamar en la página de la crew.', url);
+    } else {
+      avisar(o, k, 'crew-duo:' + sem, '🤝 Misión de dúo cumplida',
+        (con ? 'Tú y ' + nombreDe(o, con) : 'Tu dúo y tú') + ' jugaron dos eventos cada uno. Tienes ' + monto +
+        ' Puntos de Tienda para reclamar en la página de la crew.', url);
+    }
+    n += 1;
+  }
+  return n;
 }
 
 /** Una crew para afuera: sin ningún Discord ID. */
@@ -569,6 +761,9 @@ export function crewPublica(o, c) {
     reps: reps.filter((k) => gente.some((g) => g.k === k && !g.pend)),
     gente: gente.map((g) => (g.pend ? [g.k, g.rol, g.desde, g.pend] : [g.k, g.rol, g.desde])),
     vence: c.vence || 0, logo: c.logo || '', desc: c.descr || '', req: reqDe(c),
+    // 👊 los respetos de esta semana, para la página de la crew: `[de, a, t, bienvenida]`, los más nuevos primero.
+    // ⚠️ `semana` cambia sola cada lunes: bot/crews_vivas.py la saca antes de escribir datos/crews_vivas.json, que va al repo
+    semana: semanaPublica(o, c.id),
     // 👥 quién la armó (su clave, si sigue adentro), para el TAG 👥 FUNDADOR DE CREW (`sheet/hechos_tags.crews_hechos()`).
     // Las de la Liga no tienen: las armó Dlx
     fund: c.oficial ? '' : (fila(o, "SELECT k FROM crew_miembros WHERE crew = ? AND quien = ? AND quien != ''", c.id, c.por) || {}).k || '' };
@@ -692,11 +887,14 @@ export function crewAccion(o, d) {
     o.sql.exec('INSERT OR REPLACE INTO crew_prefs (k, inv) VALUES (?, ?)', k, d.si === false ? 0 : 1);
     return { ok: true, recibe: d.si !== false };
   }
+  if (a === 'cobrar') return cobrarPremios(o, k, quien, ahora);
 
   // ── lo que se hace desde adentro ──
   if (!yo || !c) return mal('sin_crew', 409);
   const rol = yo.rol;
   if (!yo.mod && yo.quien !== quien) o.sql.exec('UPDATE crew_miembros SET quien = ? WHERE k = ?', quien, k);
+
+  if (a === 'empujar' || a === 'respeto') return crewSocial(o, a, c, k, String(d.a || ''), ahora);
 
   if (a === 'invitar') {
     if (!puede(rol, 'invitar')) return mal('rol', 403);
@@ -1246,7 +1444,9 @@ export function crewTiersAvisar(o, d) {
       avisados += 1;
     }
   }
-  return { ok: true, avisados };
+  // 🎁 y los premios de esa semana (el cofre y el dúo), con el mismo pedido: los dos salen del mismo cierre
+  const premios = d.premios !== undefined ? premiosSemana(o, String(d.sem), d.premios) : 0;
+  return { ok: true, avisados, premios };
 }
 
 /**
@@ -1301,6 +1501,11 @@ export function crewLimpiar(o) {
   o.sql.exec('DELETE FROM crew_salidas WHERE t < ?', ahora - ESPERA_MS);
   o.sql.exec('DELETE FROM crew_links WHERE vence < ?', ahora);
   o.sql.exec('DELETE FROM crew_log WHERE t < ?', ahora - 120 * DIA);
+  // 🎁 lo de las semanas viejas: el respeto y los empujones viven una semana en la página; los premios, lo que dura
+  // reclamarlos y un poco más (para que el Dashboard cuente lo cobrado)
+  o.sql.exec('DELETE FROM crew_respeto WHERE t < ?', ahora - 21 * DIA);
+  o.sql.exec('DELETE FROM crew_empuje WHERE t < ?', ahora - 14 * DIA);
+  o.sql.exec('DELETE FROM crew_premios WHERE t < ?', ahora - PREMIO_MS - 30 * DIA);
 }
 
 /** Para `olvidar()` y `mudarCuenta()`: un perfil fuera de todo lo de crews (no la crew en sí). */
@@ -1324,6 +1529,9 @@ export function crewOlvidar(o, k) {
   o.sql.exec('DELETE FROM crew_ped WHERE k = ?', k);
   o.sql.exec('DELETE FROM crew_salidas WHERE k = ?', k);
   o.sql.exec('DELETE FROM crew_prefs WHERE k = ?', k);
+  o.sql.exec('DELETE FROM crew_respeto WHERE de = ? OR a = ?', k, k);
+  o.sql.exec('DELETE FROM crew_empuje WHERE de = ? OR a = ?', k, k);
+  o.sql.exec('DELETE FROM crew_premios WHERE k = ?', k);
 }
 
 /** Para `mudarCuenta()`: la cuenta nueva es otra persona en Discord, pero el perfil es el mismo: se anota el ID nuevo. */

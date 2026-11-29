@@ -25,6 +25,8 @@ import CSS_PAGINA from './css/crew2.css?inline';
 import { usarCss } from './css.js';
 // 🔁 «Tu crew te reclama» (28/11/2026, apagado hasta el sí de Dlx: no dibuja nada sin `on`). Ver regreso.jsx
 import { CrewReclama, enPrevia as previaRegreso } from './regreso.jsx';
+// 🎁 las tandas 2 y 3 del remake (29/10/2026): el cofre, el dúo, el tren, empujar y el respeto
+import { CofreGente, CofreSemana, JuntosCaja, PremiosCrew } from './crew_semana.jsx';
 import { Banda, CrewHistorias, CrewMuro, CrewNoches, CrewRecords, CrewVistazo, useBalanceCrew, useCrewDatos, useMuroCrew } from './crew_bandas.jsx';
 
 usarCss('entidad2', CSS_ENT);
@@ -160,6 +162,7 @@ export function PaginaCrew({ liga, id }) {
           ['JUGARON ESTA SEMANA', T ? fila[2] + '/' + nGente : '—']]} />
       <div className="pf9-pag k2-pag" ref={raiz}>
         {miCrew || (viva && previaRegreso()) ? <CrewReclama liga={liga} crewId={viva.id} /> : null}
+        {mia && (miCrew || (mia.premios || []).some((p) => p.crew === cid)) ? <PremiosCrew mia={mia} /> : null}
         <Banda color="negra">
           {/* 🧱 «Por día» adentro de «Esta semana», al pie (18/11/2026, «asegúrate que todas las páginas no tengan espacios
               innecesarios»): en la columna de la derecha la hacía más alta que la semana, que se estira hasta terminar junto
@@ -197,8 +200,10 @@ export function PaginaCrew({ liga, id }) {
                 {!gente.length ? <p className="pf9-pie">Todavía nadie de la crew jugó la temporada.</p>
                   : total ? <p className="pf9-pie">el aporte es su parte de los puntos de la crew</p> : null}
               </section>
+              {T && viva ? <CofreGente liga={liga} T={T} viva={viva} mia={mia} miCrew={miCrew} /> : null}
             </div>
             <div className="pf9-pila">
+              {T && viva ? <JuntosCaja liga={liga} T={T} viva={viva} yo={miCrew && mia ? mia.de : ''} /> : null}
               {viva ? <Piramide liga={liga} viva={viva} /> : null}
               {T && viva ? <Estrellas liga={liga} T={T} viva={viva} /> : null}
               {viva ? <Representantes liga={liga} viva={viva} gente={jugaron} /> : null}
@@ -314,6 +319,7 @@ function SemanaCaja({ liga, T, viva, fila, abajo }) {
         <Anillo pct={pct} tam={64} grosor={8}><b>{pct}%</b></Anillo>
         <span><b className="k2-gr">{num(pts)}</b><small>{jug} de {N} {jug === 1 ? 'jugó' : 'jugaron'}</small></span>
       </div>
+      <CofreSemana T={T} viva={viva} jug={jug} />
       <div className="k2-barra" role="img" aria-label={sube ? Math.min(100, Math.round((100 * pts) / sube)) + '% de lo que pide ' + T.nombres[sig] : 'El tier más alto'}>
         <u style={{ width: Math.min(100, Math.round((100 * pts) / tope)) + '%' }} />
         {baja ? <em style={{ left: Math.min(100, (100 * baja) / tope) + '%' }} /> : null}

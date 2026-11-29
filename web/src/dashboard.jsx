@@ -1707,7 +1707,9 @@ const nombreSecc = (k) => NOMBRE_SECC[k] || (/^sv-/i.test(k) ? 'Servidor ' + sig
 const CREW_NUM = [['creada', 'Crews armadas'], ['entro', 'Entraron a una crew'], ['link', '… con un link'],
   ['invito', 'Invitaciones mandadas'], ['se_cambio', 'Se cambiaron de crew'], ['link_nuevo', 'Links armados'],
   ['salio', 'Salieron'], ['cerrada', 'Crews cerradas o borradas'], ['quedo', 'Pasaron su primera semana'],
-  ['verifico', 'Se verificaron (estaban sin verificar)'], ['salio_sin_verificar', 'Salieron por no verificarse']];
+  ['verifico', 'Se verificaron (estaban sin verificar)'], ['salio_sin_verificar', 'Salieron por no verificarse'],
+  // 🎁 las tandas 2 y 3 (29/10/2026): lo que se usa del cofre, el dúo, empujar y el respeto
+  ['cofre', 'Ganaron el cofre de la semana'], ['duo', 'Cumplieron su misión de dúo'], ['empujo', 'Empujones'], ['respeto', 'Respetos dados 👊']];
 function CrewsNumeros({ c }) {
   const s = c.semana || {}, a = c.antes || {}, h = c.hoy || {};
   const filas = CREW_NUM.filter(([k]) => s[k] || a[k]);
