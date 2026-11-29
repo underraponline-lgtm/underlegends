@@ -98,8 +98,14 @@ ok(TDC.mensajes(hoy, AHORA, ARTE, IMG).map((x) => x.k).join() === 'vitrina' && T
   ok(!entra(me) && vis.concat(ex).every((id) => V.piezas(me, 2).some((b) => b.custom_id === 'bzn:tm:' + id)),
     'las de la vitrina y las del catálogo, cada una con sus botones, dentro de los topes', entra(me));
   const g = V.piezas(me, 12);
-  ok(g.length === 2 && g[1].items.length === vis.concat(ex).filter((id) => im.hay(id)).length && texto(me).includes('del catálogo, cambia cada día'),
-    'arriba la franja y UNA galería con las imágenes grandes de todas; las que rotan, marcadas');
+  // 🖼️ cada una con SU imagen grande y sus botones debajo (Dlx, 28/11/2026: «que cada uno muestre la previa… y cada uno
+  // tenga su botón así»): una galería de una por pieza, justo antes de su texto
+  const comps = me.components[0].components;
+  ok(vis.concat(ex).filter((id) => im.hay(id)).every((id) => {
+    const i = comps.findIndex((c) => c.type === 12 && c.items.length === 1 && c.items[0].media.url === im.url(id));
+    return i >= 0 && comps[i + 1].type === 10 && comps[i + 2].type === 1 && comps[i + 2].components.some((b) => b.custom_id === 'bzn:tm:' + id);
+  }) && texto(me).includes('del catálogo, cambia cada día'), 'cada una: su imagen grande, su texto y sus botones, en ese orden; las que rotan, marcadas');
+  ok(V.medir(me, { filasAdentro: true }).componentes <= 40, 'y las cinco entran en los 40 de Discord', V.medir(me, { filasAdentro: true }).componentes);
   const bs = V.piezas(me, 2).map((b) => b.custom_id || b.label);
   ok(['bzn:vit', 'bzn:drop', 'bzn:pts', 'bzn:card', 'bzn:perfil'].every((x) => bs.includes(x)),
     'abajo, lo tuyo: Mis ofertas, el drop, Mis Puntos de Tienda, Mis cartas y Mi perfil (Dlx, 28/11/2026)', bs.join());
@@ -159,7 +165,7 @@ ok(gv[0].items[0].media.url === IMG.FRANJAS.vitrina, 'la franja arriba');
     'Comprar, con su precio, en cada una que se vende');
   const pr = bs.filter((b) => b.label === 'Probarme');
   ok(pr.length && pr.every((b) => b.style === 5 && b.url.startsWith(TDC.URL_TIENDA + '?probar=')), 'Probarme: el probador de la página con la pieza puesta');
-  ok(V.piezas(M.vitrina, 12).some((g) => g.items.length > 1), 'las imágenes grandes, juntas en una galería arriba');
+  ok(V.piezas(M.vitrina, 12).filter((g) => g.items.length === 1).length >= 4, 'cada pieza con su imagen grande');
   const resto = hoy.vitrina.ids.filter((id) => !conBotones.includes(id));
   ok(resto.every((id) => V.piezas(M.vitrina, 3).some((s) => s.options.some((x) => x.value === id))), 'las que no entran con botones, en el menú de siempre');
   const tap = TDC.vitrinaMsg(hoy, AHORA, TDC.imagenes(IMG, ARTE), IMG, true);
