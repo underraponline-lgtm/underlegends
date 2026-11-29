@@ -50,6 +50,17 @@ export const P = {
 };
 //: un rol con alguno de éstos, dado a una cuenta que no es un bot, es lo que pasó en DDF
 export const PELIGROSOS = P.ADMIN | P.EXPULSAR | P.BANEAR | P.CANALES | P.SERVIDOR | P.ROLES | P.WEBHOOKS;
+// 🎯 LO QUE DE VERDAD DEJA DESTRUIR UN SERVIDOR (29/11/2026, Dlx con dos avisos de FFA: «¿el rol de staff realmente tiene
+// esos permisos? fíjate»). No los tenía: «⚙️ ⬌ STAFF» de FFA sólo tiene **Gestionar webhooks** de esta lista, y el aviso
+// decía «puede expulsar, banear o administrar» para cualquier rol de `PELIGROSOS`. AUTOMÁTICO le sacó los roles dos veces
+// a un staff normal y Dlx se los devolvió dos veces. Un rol dado a una persona avisa sólo con éstos; los webhooks solos, no
+// (el spam por webhook lo cuida el aviso de «webhooks en masa»). Y el aviso dice cuáles tiene
+export const GRAVES = P.ADMIN | P.EXPULSAR | P.BANEAR | P.CANALES | P.SERVIDOR | P.ROLES;
+const NOMBRES_P = [[P.ADMIN, 'administrar'], [P.EXPULSAR, 'expulsar'], [P.BANEAR, 'banear'], [P.CANALES, 'gestionar canales'],
+  [P.SERVIDOR, 'gestionar el servidor'], [P.ROLES, 'gestionar roles'], [P.WEBHOOKS, 'gestionar webhooks'], [P.MENCIONAR, 'mencionar a todos']];
+/** Los permisos de riesgo de un bitfield, en palabras: «expulsar, banear y gestionar roles». */
+export const nombresPermisos = (bits) => NOMBRES_P.filter(([p]) => tieneP(String(bits || '0'), p)).map(([, n]) => n);
+const enLista = (xs) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1]);
 //: cuántas expulsiones o baneos de UNA persona en `VENTANA_MS` son «en masa»; y borrados de canales o roles
 export const MASIVO = 5;
 export const BORRADOS = 3;
@@ -111,6 +122,8 @@ export const NUKE = ['masivo', 'borra', 'crea', 'creaRol', 'webhooks', 'aisla', 
 export const COPIA_MS = 6 * 3600e3;
 export const RESTAURA_VUELTA = 8;
 export const CONFIANZA_MAX = 25;
+//: cuánto dura una persona aceptada por el staff («Ya lo vimos» en un aviso de rol, «Devolver los roles»)
+export const ACEPTADO_MS = 90 * 24 * 3600e3;
 //: los botones «Borrar los canales / roles que creó»: hasta cuántos y de hace cuánto
 export const LIMPIA_MAX = 20;
 export const LIMPIA_MS = 60 * 60 * 1000;
@@ -368,7 +381,7 @@ export function oleada(muestras, ahora = Date.now()) {
  * Devuelve `[{tipo, quien, n, objetivo, rol}]`: `masivo` (expulsa o banea en masa), `borra` (canales o roles),
  * `rol` (un rol peligroso para una cuenta que no es un bot) y `bot` (se agregó un bot).
  */
-export function riesgos(entradas, usuarios, peligrosos, yo, ventana = VENTANA_MS, gid = '') {
+export function riesgos(entradas, usuarios, peligrosos, yo, ventana = VENTANA_MS, gid = '', permisos = {}) {
   const out = [];
   const por = {};
   // 🔴 la lista de roles peligrosos se pide cada 10 minutos, así que un rol CREADO con Administrador y dado enseguida no
@@ -427,7 +440,8 @@ export function riesgos(entradas, usuarios, peligrosos, yo, ventana = VENTANA_MS
       const u = usuarios[String(e.target_id)] || {};
       const puestos = ((e.changes || []).find((c) => c.key === '$add') || {}).new_value || [];
       const malo = puestos.find((r) => pel.has(String(r.id)));
-      if (malo && !u.bot) out.push({ tipo: 'rol', quien: q, objetivo: String(e.target_id), rol: malo.name || '' });
+      if (malo && !u.bot) out.push({ tipo: 'rol', quien: q, objetivo: String(e.target_id), rol: malo.name || '', rolId: String(malo.id),
+        que: nombresPermisos(permisos[String(malo.id)]) });
       // 🪓 sacarle un rol de staff a otro (`q` marca uno guardado entre vueltas, que ya no trae los cambios)
       const sacados = ((e.changes || []).find((c) => c.key === '$remove') || {}).new_value || [];
       if (!u.bot && String(e.target_id) !== q && (e.q || sacados.some((y) => pel.has(String(y.id))))) x.quita.push(t);
@@ -439,11 +453,13 @@ export function riesgos(entradas, usuarios, peligrosos, yo, ventana = VENTANA_MS
       const c = (e.changes || []).find((x) => x.key === 'permissions') || {};
       let antes = 0n, despues = 0n;
       try { antes = BigInt(e.action_type === 30 ? '0' : c.old_value || '0'); despues = BigInt(c.new_value || '0'); } catch (er) { /* sin cambio de permisos */ }
-      if ((despues & PELIGROSOS) !== 0n) pel.add(String(e.target_id));
-      if ((despues & PELIGROSOS & ~antes) !== 0n) {
+      // un rol común que gana webhooks no es un ataque; @everyone que gana webhooks o mencionar a todos, sí (cualquiera spamea)
+      const atodos = gid && String(e.target_id) === String(gid) && (despues & (P.WEBHOOKS | P.MENCIONAR) & ~antes) !== 0n;
+      if ((despues & GRAVES) !== 0n) pel.add(String(e.target_id));
+      if ((despues & GRAVES & ~antes) !== 0n || atodos) {
         const alta = e.action_type === 30 ? delBot(q, t) : null;
         if (alta) botPel.add(alta.b);
-        else out.push({ tipo: 'permiso', quien: q, rol: String(e.target_id), ...(e.action_type === 30 ? { nuevo: true } : {}) });
+        else out.push({ tipo: 'permiso', quien: q, rol: String(e.target_id), que: nombresPermisos(String(despues & ~antes)), ...(e.action_type === 30 ? { nuevo: true } : {}) });
       }
     }
   }
@@ -543,8 +559,9 @@ export function aviso(gid, r, usuarios = {}, auto = false, o = {}) {
     botones = [cerrar, listo];
   } else if (r.tipo === 'rol') {
     titulo = '⚠️ Un rol peligroso para una cuenta que no es un bot';
-    texto = `${nom(r.quien)} le dio el rol **${sinFormato(r.rol, 80)}** a ${nom(r.objetivo)}, que **no es un bot**: con ese rol puede expulsar, banear o ` +
-      'administrar. Si es un moderador nuevo, toquen «Ya lo vimos»; si es una cuenta que se hace pasar por un bot, así empezó el raid a DDF.';
+    texto = `${nom(r.quien)} le dio el rol **${sinFormato(r.rol, 80)}** a ${nom(r.objetivo)}, que **no es un bot**: con ese rol puede ` +
+      `**${r.que && r.que.length ? enLista(r.que) : 'expulsar, banear o administrar'}**. Si es un moderador nuevo, toquen «Ya lo vimos» (y por ` +
+      'esa persona no se vuelve a avisar); si es una cuenta que se hace pasar por un bot, así empezó el raid a DDF.';
     botones = [sacar(r.objetivo), cerrar, listo];
   } else if (r.tipo === 'masivo') {
     titulo = '🚨 Expulsiones o baneos en masa';
@@ -552,8 +569,9 @@ export function aviso(gid, r, usuarios = {}, auto = false, o = {}) {
     botones = [sacar(r.quien), cerrar, listo];
   } else if (r.tipo === 'permiso') {
     titulo = '⚠️ Un rol ganó permisos peligrosos';
-    texto = r.nuevo ? `${nom(r.quien)} creó el rol <@&${r.rol}> con permisos de administrar, expulsar o banear.`
-      : `${nom(r.quien)} le dio permisos de administrar, expulsar o banear al rol <@&${r.rol}>${r.rol === gid ? ' (**@everyone**: todo el servidor)' : ''}.`;
+    const pq = r.que && r.que.length ? enLista(r.que) : 'administrar, expulsar o banear';
+    texto = r.nuevo ? `${nom(r.quien)} creó el rol <@&${r.rol}> con permisos de **${pq}**.`
+      : `${nom(r.quien)} le dio permisos de **${pq}** al rol <@&${r.rol}>${r.rol === gid ? ' (**@everyone**: todo el servidor)' : ''}.`;
     botones = [sacar(r.quien), cerrar, listo];
   } else if (r.tipo === 'borra') {
     titulo = '🚨 Borrados en masa';
@@ -791,6 +809,12 @@ async function restaurarPedir(env, gid, quien) {
   const r = await objeto(env).fetch('https://avisos/antiraid-restaurar', {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ gid, quien }) });
   return r.ok ? await r.json().catch(() => ({})) : {};
+}
+/** 🎯 Una persona que el staff aceptó (tocó «Ya lo vimos» en un aviso de rol, o le devolvió los roles): por ella no se avisa más. */
+async function aceptar(env, gid, uid) {
+  if (!/^\d{5,25}$/.test(String(uid || ''))) return;
+  await objeto(env).fetch('https://avisos/antiraid-aceptar', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ gid, uid: String(uid) }) }).catch(() => null);
 }
 const textoRestaurar = (j) => (j.error === 'sin_copia' ? '⚠️ Todavía no hay una copia del servidor: prende la copia y espera unos minutos.'
   : j.error === 'discord' ? '⚠️ No pude leer los canales y roles de ahora: prueba en un rato.'
@@ -1071,11 +1095,15 @@ function deAviso(i, env, ctx, h, p) {
           if (!al) return noAlcanza(al, uid);
           const s = await dc(env, `/guilds/${gid}/members/${uid}`, { method: 'PATCH', body: JSON.stringify({ roles }) });
           ok = s.ok;
+          if (ok) await aceptar(env, gid, uid);
           linea = ok ? `↩️ <@${quien}> le devolvió los roles a <@${uid}>.`
             : `⚠️ No pude devolverle los roles a <@${uid}>: ${s.status === 403 ? 'alguno está más arriba que el del bot' : 'Discord no me dejó'}.`;
         }
       } else if (que === 'ok') {
         linea = `✅ <@${quien}> lo vio.`;
+        // 🎯 un rol dado que el staff ya vio: esa persona queda aceptada y no se vuelve a avisar por ella (29/11/2026)
+        const tit = String((((i.message || {}).embeds || [])[0] || {}).title || '');
+        if (/rol peligroso/.test(tit) && sujetos.length) await aceptar(env, gid, sujetos[sujetos.length - 1]);
       } else return aparte(i, 'No sé qué botón es ése.');
       const m = i.message || {};
       const emb = (m.embeds || []).map((e, k) => (k ? e : { ...e, description: String(e.description || '') + '\n\n' + linea }));

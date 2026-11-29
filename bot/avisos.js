@@ -10119,6 +10119,9 @@ export class Avisos {
       // restaurar (`rest`), aparte de `est` para que la vuelta de cada minuto no lo pise. Ver `antiraidCopia*()`
       this.sql.exec('CREATE TABLE IF NOT EXISTS antiraid_copia (gid TEXT PRIMARY KEY, t INTEGER NOT NULL DEFAULT 0, ' +
         "datos TEXT NOT NULL DEFAULT '', t_ant INTEGER NOT NULL DEFAULT 0, datos_ant TEXT NOT NULL DEFAULT '', rest TEXT)");
+      // 🎯 LAS PERSONAS QUE EL STAFF ACEPTÓ (29/11/2026): tocaron «Ya lo vimos» en un aviso de rol o le devolvieron los roles.
+      // Por ellas no se vuelve a avisar en `ACEPTADO_MS`. Aparte de `est`, para que la vuelta no lo pise
+      this.sql.exec('CREATE TABLE IF NOT EXISTS antiraid_ok (gid TEXT NOT NULL, uid TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (gid, uid))');
       // 📣 LAS PROMOS QUE ABRIÓ CADA UNO (16/10/2026): una vez por promo, para pagar `PROMO_PAGA` hasta `PROMO_TOPE_DIA`
       // por día (`dia`, en hora del este). Se borran a los `PROMO_DIAS` días (lo que pagó queda en la Tienda)
       // 🙋 LOS PEDIDOS DE LA GENTE (17/10/2026): `estado` '' espera, 'si'/'no' lo decidió `por`, 'hecho'/'no_pude' lo
@@ -10488,6 +10491,14 @@ export class Avisos {
     return { roles: x && Array.isArray(x.roles) ? x.roles : null };
   }
 
+  /** 🎯 Acepta a una persona (lo pide el Worker desde un botón de un aviso). */
+  antiraidAceptar(d) {
+    const gid = String((d && d.gid) || ''), uid = String((d && d.uid) || '');
+    if (!/^\d{5,25}$/.test(gid) || !/^\d{5,25}$/.test(uid)) return { error: 'datos' };
+    this.sql.exec('INSERT INTO antiraid_ok (gid, uid, t) VALUES (?, ?, ?) ON CONFLICT(gid, uid) DO UPDATE SET t = excluded.t', gid, uid, Date.now());
+    return { ok: true };
+  }
+
   /** 💾 La copia de un servidor: la nueva pasa a ser la de ahora y la de ahora queda como la anterior. */
   antiraidCopiaGuardar(gid, datos, t) {
     this.sql.exec('INSERT INTO antiraid_copia (gid, t, datos) VALUES (?, ?, ?) ON CONFLICT(gid) DO UPDATE SET ' +
@@ -10689,11 +10700,14 @@ export class Avisos {
     }
     // 🕵️ el staff
     if (cfg.staff && cfg.canal && !afuera()) {
-      if (!est.roles || ahora - (est.roles.t || 0) > 10 * 60 * 1000) {
+      // 🎯 (29/11/2026) `ids`: los roles con permisos GRAVES (los que avisan si se le dan a una persona); `p`: los permisos de
+      // riesgo de cada rol, para que el aviso diga cuáles tiene de verdad. Lo guardado antes de esto se vuelve a pedir
+      if (!est.roles || !est.roles.p || ahora - (est.roles.t || 0) > 10 * 60 * 1000) {
         const r = await AR.pedir(env, `/guilds/${gid}/roles`);
         if (r.ok) {
           const roles = (await r.json()) || [];
-          est.roles = { t: ahora, ids: roles.filter((x) => AR.tieneP(x.permissions, AR.PELIGROSOS)).map((x) => String(x.id)) };
+          est.roles = { t: ahora, ids: roles.filter((x) => AR.tieneP(x.permissions, AR.GRAVES)).map((x) => String(x.id)),
+            p: Object.fromEntries(roles.filter((x) => AR.tieneP(x.permissions, AR.PELIGROSOS | AR.P.MENCIONAR)).map((x) => [String(x.id), String(x.permissions)])) };
         }
       }
       // la primera vuelta marca desde dónde: lo de antes de prenderlo no se avisa. 🔴 Y la primera DESPUÉS DE VOLVER A
@@ -10720,8 +10734,9 @@ export class Avisos {
           const viejas = nuevas.filter((e) => ahora - AR.instante(e.id) > 2 * AR.VENTANA_MS);
           const frescas = nuevas.filter((e) => ahora - AR.instante(e.id) <= 2 * AR.VENTANA_MS);
           const pel = new Set((est.roles || {}).ids || []);
-          for (const r2 of AR.riesgos([...ventana, ...frescas], usuarios, pel, yo, AR.VENTANA_MS, gid)) avisos.push(r2);
-          for (const r2 of AR.riesgos(viejas, usuarios, pel, yo, AR.VENTANA_MS, gid)) {
+          const permR = (est.roles || {}).p || {};
+          for (const r2 of AR.riesgos([...ventana, ...frescas], usuarios, pel, yo, AR.VENTANA_MS, gid, permR)) avisos.push(r2);
+          for (const r2 of AR.riesgos(viejas, usuarios, pel, yo, AR.VENTANA_MS, gid, permR)) {
             if (['rol', 'permiso', 'bot', 'vanity', 'baja', 'nombre', 'permisoCanal', 'sacaBot'].includes(r2.tipo)) avisos.push({ ...r2, viejo: true });
           }
           // 🤖 EL ANTI-BOT (29/11/2026): un bot que agrega alguien que no es el dueño ni está en la lista de confianza sale al
@@ -10812,6 +10827,9 @@ export class Avisos {
     // a un bot que ya estaba antes de vigilar (puede ser otro anti-raid haciendo su trabajo): ésos, sólo aviso. Sacar un bot
     // se castiga si ese bot estaba en la lista de confianza. Una vez por persona cada `REPETIR_MS`
     const yoAR = this.yo || ((this.leer('canales') || {}).yo) || '';
+    // 🎯 a quien el staff ya aceptó no se lo vuelve a avisar por un rol dado (ni AUTOMÁTICO le saca los roles)
+    const okR = new Set(this.sql.exec('SELECT uid FROM antiraid_ok WHERE gid = ? AND t > ?', gid, ahora - AR.ACEPTADO_MS).toArray().map((f) => String(f.uid)));
+    for (let k = avisos.length - 1; k >= 0; k--) if (avisos[k].tipo === 'rol' && okR.has(String(avisos[k].objetivo))) avisos.splice(k, 1);
     est.cast = Object.fromEntries(Object.entries(est.cast || {}).filter(([, t]) => ahora - t < AR.REPETIR_MS));
     for (const a of avisos) {
       if (!AR.NUKE.includes(a.tipo) || a.viejo || !a.quien || String(a.quien) === String(yoAR)) continue;
@@ -11216,6 +11234,7 @@ export class Avisos {
       if (ruta === '/antiraid-dlx') return json(await this.antiraidDlx(d));
       if (ruta === '/antiraid-devolver') return json(this.antiraidDevolver(d));
       if (ruta === '/antiraid-copia') return json(this.antiraidCopiaVer(d));
+      if (ruta === '/antiraid-aceptar') return json(this.antiraidAceptar(d));
       if (ruta === '/antiraid-restaurar') return json(await this.antiraidRestaurar(d));
       if (ruta === '/antiraid-vuelta') return json(await this.antiraidRonda());
       if (ruta === '/ligas-vuelta') return json(await this.ligasRonda());

@@ -166,6 +166,16 @@ ok(MEDIR(pn2).problemas.length === 0 && /Banearlo/.test(TX(pn2)) && sel.options.
 'la página 2: el castigo elegido, la lista de confianza marcada, «Restaurar» con copia, y dentro de los topes de Discord', JSON.stringify(MEDIR(pn2)));
 ok(PZ(AR.panel('DDF', { canal: '555' }, '8'), 2).some((b) => b.custom_id === 'ar:pag2'), 'la página 1 lleva a la 2');
 
+// ── 🎯 los avisos de FFA del 28/11: un rol con webhooks solos no es «puede expulsar, banear o administrar» ──
+const rq = AR.riesgos([dar(T, '8', '9', '77')], U, PELIG, '1', AR.VENTANA_MS, '', { 77: String(2 | 4 | (1 << 29)) });
+ok(rq[0].que.join() === 'expulsar,banear,gestionar webhooks' && /puede \*\*expulsar, banear y gestionar webhooks\*\*/.test(AR.aviso('300', rq[0], U).embeds[0].description),
+  'el aviso de rol dice los permisos que el rol tiene de verdad');
+ok(AR.nombresPermisos(String(1n << 29n)).join() === 'gestionar webhooks' && (AR.GRAVES & (1n << 29n)) === 0n && (AR.GRAVES & 4n) === 4n,
+  'gestionar webhooks solo no es grave (no deja expulsar, banear ni administrar); banear, sí');
+ok(AR.riesgos([perm(0, 1 << 29, '200')], U, PELIG, '1', AR.VENTANA_MS, '300').length === 0
+  && tipoN(AR.riesgos([perm(0, 1 << 29, '300')], U, PELIG, '1', AR.VENTANA_MS, '300')) === 'permiso',
+'un rol común que gana webhooks: nada; @everyone que gana webhooks: aviso');
+
 const rg = AR.reglas('555', ['discord.gg/abc'], false);
 ok(rg.length === 4 && rg.map((r) => r.trigger_type).join() === '5,3,4,1'
   && rg.every((r) => r.actions.some((a) => a.type === 2 && a.metadata.channel_id === '555'))
@@ -742,6 +752,54 @@ if (!DatabaseSync) {
     data: { custom_id: 'ar:x:desbanear:' + G5 + ':' + MOD5 }, message: avB }, envG5, {}, h);
   await Promise.all(promesas.splice(0));
   ok(p5.some((x) => x.m === 'DELETE' && x.u.endsWith('/bans/' + MOD5)), '«Desbanear» desbanea');
+
+  // ── 🎯 lo de FFA sobre el objeto: «⚙️ ⬌ STAFF» (webhooks) no avisa; uno con expulsar sí, y «Ya lo vimos» acepta ──
+  const G6 = '300000000000000006', CANAL6 = '555000000000000006', STAFF6 = '900000000000000021', NUEVO6 = '900000000000000022';
+  U[STAFF6] = { bot: false, username: 'xubaru' };
+  U[NUEVO6] = { bot: false, username: 'quasimoto' };
+  let reg6 = [];
+  const p6 = [];
+  const m6 = {};
+  globalThis.fetch = async (u, op = {}) => {
+    const url = String(u);
+    const metodo = op.method || 'GET';
+    const b = op.body ? JSON.parse(op.body) : null;
+    p6.push({ u: url, m: metodo, b });
+    if (new RegExp('/guilds/' + G6 + '$').test(url)) return new Response(JSON.stringify({ owner_id: '900000000000000020' }));
+    if (url.endsWith('/guilds/' + G6 + '/roles')) {
+      return new Response(JSON.stringify([{ id: '60001', name: '⚙️ ⬌ STAFF', permissions: String((1 << 29) | (1 << 13)) },
+        { id: '60002', name: 'Mods', permissions: String(2 | (1 << 13)) }]));
+    }
+    if (url.includes('/audit-logs')) {
+      const desde = BigInt(new URL(url).searchParams.get('after') || '0');
+      return new Response(JSON.stringify({ audit_log_entries: reg6.filter((e) => BigInt(e.id) > desde), users: Object.entries(U).map(([id, x]) => ({ id, ...x })) }));
+    }
+    if (metodo === 'POST' && url.endsWith('/channels/' + CANAL6 + '/messages')) { const id = 'f' + p6.length; m6[id] = b; return new Response(JSON.stringify({ id })); }
+    return new Response(JSON.stringify({ id: 'm' }));
+  };
+  const T6 = Date.parse('2026-11-28T23:30:00-05:00');
+  o.antiraidGuardar({ gid: G6, cfg: { canal: CANAL6, staff: true, auto: true } });
+  await o.antiraidVuelta(T6);
+  const darRol = (t, rol, nombre) => ({ id: sf(t), user_id: STAFF6, target_id: NUEVO6, action_type: 25, changes: [{ key: '$add', new_value: [{ id: rol, name: nombre }] }] });
+  reg6 = [darRol(T6 + 30e3, '60001', '⚙️ ⬌ STAFF')];
+  await o.antiraidVuelta(T6 + 60e3);
+  const avs6 = () => Object.values(m6).filter((x) => x && x.embeds && /rol peligroso/.test(x.embeds[0].title));
+  ok(avs6().length === 0, 'el rol de staff de FFA (webhooks y mensajes, sin expulsar ni banear) dado a una persona: no avisa');
+  reg6 = [...reg6, darRol(T6 + 90e3, '60002', 'Mods')];
+  await o.antiraidVuelta(T6 + 2 * 60e3);
+  ok(avs6().length === 1 && /puede \*\*expulsar\*\*/.test(avs6()[0].embeds[0].description), 'un rol que deja expulsar: avisa y dice «expulsar»', avs6().map((x) => x.embeds[0].description).join(' | '));
+  // «Ya lo vimos»: esa persona queda aceptada; otro rol grave para ella más tarde no avisa ni la toca AUTOMÁTICO
+  const ok6 = avs6()[0].components[0].components.find((x) => /^ar:x:ok:/.test(x.custom_id));
+  const promesas6 = [];
+  const h6 = { ...h, luego: (ctx, pr) => promesas6.push(pr) };
+  AR.componente({ guild_id: G6, application_id: 'app', token: 'tok', member: { user: { id: '900000000000000020' }, permissions: '8' },
+    data: { custom_id: ok6.custom_id }, message: avs6()[0] }, env, {}, h6);
+  await Promise.all(promesas6.splice(0));
+  reg6 = [...reg6, darRol(T6 + 25 * 60e3, '60002', 'Mods')];
+  await o.antiraidVuelta(T6 + 26 * 60e3);
+  await o.antiraidVuelta(T6 + 29 * 60e3);
+  ok(avs6().length === 1 && !p6.some((x) => x.m === 'PATCH' && x.u.endsWith('/members/' + NUEVO6)),
+    '«Ya lo vimos» acepta a esa persona: no se vuelve a avisar por ella ni AUTOMÁTICO le saca los roles');
   globalThis.fetch = antesF;
 }
 
