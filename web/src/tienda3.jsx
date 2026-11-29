@@ -111,7 +111,17 @@ function moldeX(X, h) {
     .split('__FOTO__').join(X.foto).split('__CARTA__').join(X.carta).split('__N__').join(X.n);
 }
 // 🃏 `X.vfx`: tus datos para los efectos por carta (el color de tu rango, de tu servidor, tu bandera: `datosFx()` de puesto.js)
-const envolver = (X, h) => `<span class="ta-raiz tz-w" style="--carta:url('${X.carta}');--dragon:url('/ul-blanco.png');${X.vfx ? X.vfx.style : ''}"${X.vfx ? X.vfx.attrs : ''}>${h}</span>`;
+const envolver = (X, h) => `<span class="ta-raiz tz-w" style="--carta:url('${X.carta}');--dragon:url('/ul-blanco.png');${X.vfx ? X.vfx.style : ''}"${X.vfx ? X.vfx.attrs : ''}${X.cfx ? ` data-cfx="${X.cfx}"` : ''}>${h}</span>`;
+// 🃏 CADA EFECTO, SOBRE SU CARTA (29/11/2026, Dlx con la captura de la Tienda: «asegúrate q cada tarjeta muestre la tarjeta q
+// es»). El probador ya lo hacía (`carta()`), y el cuadro de la grilla (`vista()`) dibujaba tu Temporada en las cuatro
+// secciones. `cfx` le dice al CSS qué forma tiene esa carta: el molde trae la de la Temporada (900/1314) y la Competitiva,
+// la Servidor y la de País son más angostas o más anchas (tienda3.css, `[data-cfx]`)
+// Sin esa carta (bloqueada o sin cuenta) va la muestra, que tiene la forma de la Temporada: ahí no se cambia la forma
+const conSuCarta = (X, id) => {
+  if (!(id && X.cartas && X.fx && X.fx[id])) return X;
+  const c = X.cartas[X.fx[id]] || X.cartas.temporada || X.carta;
+  return Object.assign({}, X, { carta: c, cfx: c === X.cartaIni ? '' : X.fx[id] });
+};
 // 🙂 SIN FOTO, LA INICIAL: como en el resto de la página (Dlx: «la web con la inicial»). Quien no tiene cara en la tabla,
 // o tiene un link de Discord que ya murió (cambió la foto), se probaba los aros sobre un ícono de imagen rota. La cara
 // que falla se anota y no se vuelve a pedir en cada repintado
@@ -136,12 +146,12 @@ function nombre(X, id) {
 // 🃏 cada efecto se prueba sobre SU carta (28/11/2026): el de la Competitiva, sobre tu Competitiva (sin ella, la muestra)
 function carta(X, id) {
   const a = id && X.p[id];
-  const Y = id && X.cartas && X.fx ? Object.assign({}, X, { carta: X.cartas[X.fx[id]] || X.cartas.temporada || X.carta }) : X;
+  const Y = conSuCarta(X, id);
   return envolver(Y, a && a.carta ? moldeX(Y, a.carta) : `<div class="ta-carta"><img alt="" src="${Y.carta}" data-ini="${Y.cartaIni}"></div>`);
 }
 // 🃏 «Para tu Temporada»: de qué carta es un efecto, en su cuadro y en su ficha
 const paraCarta = (p) => (p && p.c === 'carta' ? `<span class="tz-para">${esc(paraTu(p))}</span>` : '');
-const vista = (X, id) => envolver(X, moldeX(X, (X.p[id] || {}).v));
+const vista = (X, id) => { const Y = conSuCarta(X, id); return envolver(Y, moldeX(Y, (X.p[id] || {}).v)); };
 const arteFondo = (X, id) => envolver(X, moldeX(X, (X.p[id] || {}).fondo));
 const enLugar = (X, id) => envolver(X, moldeX(X, (X.p[id] || {}).lugar));
 
