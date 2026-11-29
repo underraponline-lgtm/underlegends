@@ -19,7 +19,8 @@ export function SonidoChip({ id, estilo, cls = '' }) {
   useEffect(() => BEAT.alDueno(setQuien), []);
   useEffect(() => BEAT.alCambiar(setPista), []);
   useEffect(() => { BEAT.cargarExtras(); return BEAT.alExtras(() => setX((n) => n + 1)); }, []);
-  if (!id || !estilo) return null;
+  // ♿ con «Sonidos» apagado en Ajustes no hay nada que escuchar: la pastilla no se ofrece
+  if (!id || !estilo || BEAT.apagadoEnAjustes()) return null;
   const promoId = String(estilo).startsWith('p:') ? estilo.slice(2) : '';
   if (promoId && !BEAT.hayPista(promoId)) return null;
   const on = quien === id;

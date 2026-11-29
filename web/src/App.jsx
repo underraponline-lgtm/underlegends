@@ -244,6 +244,7 @@ const Cargando = () => <div className="cargando" role="status"><span>Cargando…
 import { VentanaVideo } from './video.jsx';
 import { claseTema, guardarTemas, leerTemas } from './temas.js';
 import { useCalma, useTapado } from './anima.js';
+import { useAccesible } from './accesible.js';
 // 🐞 los errores de la página, al Dashboard (19/10/2026): los de cada sección y los que no agarra ninguna
 import { escucharErrores, noEsGente, reportarError } from './errores.js';
 import { esDeVersion, recargarPorVersion } from './version.js';
@@ -1005,7 +1006,8 @@ const lugar = sv ? 'sv/' + sv : pagina === 'crew' || pagina === 'pais' || (pagin
   // aparece mi fondo de portada cuando no debería salir eso». Tu fondo va sólo en tu perfil (y en los lugares que se
   // elijan en «Tus fondos»)
   // 🧘 «Menos animaciones», a la raíz: el CSS de la página vive acá adentro y no ve la clase de <html> (anima.js)
-  const calma = (useCalma() ? ' calma' : '') + (useTapado() ? ' tapado' : '');
+  // ♿ y los otros ajustes de Accesibilidad (accesible.js): daltónico, alto contraste y letra más grande, también a la raíz
+  const calma = (useCalma() ? ' calma' : '') + (useTapado() ? ' tapado' : '') + useAccesible();
   // ➡️ de dónde a dónde: el orden del menú, y «más hondo» si es algo de adentro (`#/ligas/<id>`, `#/r/<clave>`)
   const iMenu = MENU.findIndex(([, h2]) => h2 === '#/' + paginaMenu);
   const hondo = paginaMenu === 'ranking' ? 0 : partes.slice(1).filter(Boolean).length;

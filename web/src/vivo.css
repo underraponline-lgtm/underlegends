@@ -665,6 +665,25 @@ span.tab-av img{width:100%;height:100%;object-fit:cover;display:block}
 @media (min-width: 1440px){.app{zoom:1.1}}
 @media (min-width: 1680px){.app{zoom:1.2}}
 @media (min-width: 2200px){.app{zoom:1.35}}
+/* ♿ «Letra más grande» (Accesibilidad, accesible.js, 29/11/2026): el mismo zoom, por encima del de la pantalla ancha.
+   Escrito multiplicado en cada corte y no con calc(): Safari no siempre resuelve calc() en zoom. `--ax-z` es el mismo
+   número: el zoom agranda también los `vh`/`vw`, y la copia del CSS de accesible.js los divide por él. ⚠️ Van juntos */
+.app.ax-l1{zoom:1.12;--ax-z:1.12}
+.app.ax-l2{zoom:1.25;--ax-z:1.25}
+@media (min-width: 1440px){.app.ax-l1{zoom:1.232;--ax-z:1.232}.app.ax-l2{zoom:1.375;--ax-z:1.375}}
+@media (min-width: 1680px){.app.ax-l1{zoom:1.344;--ax-z:1.344}.app.ax-l2{zoom:1.5;--ax-z:1.5}}
+@media (min-width: 2200px){.app.ax-l1{zoom:1.512;--ax-z:1.512}.app.ax-l2{zoom:1.6875;--ax-z:1.6875}}
+/* 🔆 «Alto contraste»: los grises y lo semitransparente los cambia accesible.js en una copia del CSS; acá, el foco del
+   teclado bien visible y los textos de ayuda de los campos sin apagar */
+.app.ax-alto :focus-visible{outline:3px solid currentColor!important;outline-offset:2px}
+.app.ax-alto ::placeholder{opacity:1}
+/* 🎨 «Modo daltónico»: lo que decía su estado SÓLO con el color lleva además una forma. Quién sube en el ranking de
+   ascenso (▲) y quién va al play-off (◆), y el buscador de la tarjeta cuando no encontró a nadie (✕) */
+.app.ax-dalt .asc-t li.sube .asc-i::before{content:"▲";font-size:.6em;margin-right:2px;vertical-align:.15em}
+.app.ax-dalt .asc-t li.po .asc-i::before{content:"◆";font-size:.6em;margin-right:2px;vertical-align:.15em}
+.app.ax-dalt .asc-c.sube::before,.app.ax-dalt .asc-c.po::before{content:"▲";width:auto;height:auto;border:0;background:none;color:#1F9E6E;font-size:11px;line-height:1}
+.app.ax-dalt .asc-c.po::before{content:"◆";color:#E5B800}
+.app.ax-dalt .tj-elegir.mal::after{content:"✕";flex:none;font:900 15px/1 Archivo,sans-serif;color:var(--magenta-tx)}
 
 /* ── el escenario y Esta semana, un solo panel, con el fondo de cada momento (Dlx, 30/09/2026) ─────────────── */
 .escena{position:relative;overflow:hidden;background:var(--escenario);color:var(--esc-tinta)}

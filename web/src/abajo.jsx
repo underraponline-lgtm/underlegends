@@ -1075,8 +1075,11 @@ export function Menu({ liga, abierto, onCerrar, tema, onTema, temaSv, pagina = '
               (`nombreSv()`, como Apariencia), no por el código: decía «Ahora: SR.» y «Ahora: ACAD.» (18/11/2026) */}
           <div className="x-fila"><span>Colores de un servidor<small>{(temaSv ? 'Ahora: ' + nombreSv(temaSv) + '. ' : '') + 'Encima de Clara o de Noche, los colores de un servidor de la Liga.'}</small></span>
             <a className="btn negro chico" href="#/cuenta/apariencia" onClick={onCerrar}>Elegir</a></div>
-          <div className="x-fila"><span>Hora, zona y más<small>El formato de la hora, tu zona y menos animaciones.</small></span>
+          <div className="x-fila"><span>Hora y zona<small>El formato de la hora y tu zona.</small></span>
             <a className="btn negro chico" href="#/cuenta/hora" onClick={onCerrar}>Abrir</a></div>
+          {/* ♿ (29/11/2026) los ajustes de Accesibilidad, con su propia fila: ya no son sólo «menos animaciones» */}
+          <div className="x-fila"><span>Accesibilidad<small>Letra más grande, modo daltónico, alto contraste, sonido y animaciones.</small></span>
+            <a className="btn negro chico" href="#/cuenta/accesibilidad" onClick={onCerrar}>Abrir</a></div>
           {cambios}
           <div className="x-fila"><span>Tu cuenta<small>Entrar con Discord, tu foto, tu crew, tus avisos y la app.</small></span>
             <button type="button" className="btn negro chico" onClick={() => { onCerrar(); accion.cuenta(); }}>Abrir</button></div>
@@ -1555,7 +1558,7 @@ export function Visor({ liga, grupos, abierto, onCerrar, onVisto, vistos = {}, r
           {/* 🔴 soltar el paso del historial ANTES de cerrar (pasada del 19/10/2026): si no, el `history.back()` del cierre
               deshacía la navegación al perfil y quedabas en el Inicio */}
           <a className="hv-quien" href={perfil} onClick={() => { soltarPaso(); onCerrar(); }} aria-label={'Ir al perfil de ' + g.nombre}>{circulo}<span><b>{g.nombre}</b><small>{s.cuando || ''}</small></span></a>
-          {beat ? <button type="button" className={'hv-comp hv-son' + (sonido ? ' on' : '')} aria-pressed={sonido}
+          {beat && !BEAT.apagadoEnAjustes() ? <button type="button" className={'hv-comp hv-son' + (sonido ? ' on' : '')} aria-pressed={sonido}
             aria-label={sonido ? 'Silenciar el beat' : 'Poner el beat'} title={sonido ? 'Silenciar el beat' : 'Poner el beat'}
             onClick={() => { const v = !sonido; BEAT.ponerMudo(!v); setSonido(v); }}><Ico n={sonido ? 'sonido' : 'mudo'} t={22} /></button> : null}
           <Compartir cls="hv-comp" url={compartir} texto={'En la Liga Global: ' + g.nombre} etiqueta="" />

@@ -48,7 +48,10 @@ const MENU_GENTE = [['crew', 'crews', 'Tu crew'], ['servidor', 'servidor', 'Tu s
 // lo que su parte más alta (medido con sesión a 1333 px: 552×736 sin nada abajo de Accesibilidad, 520×336 al lado de
 // la Introducción). Repartidas por alto: en La app, Hora y zona (con las zonas de a dos, 505), Avisos y Accesibilidad
 // contra Instalar (850): 931 contra 850; en Ayuda, Algo está mal (498) y la Guía contra las otras tres: 707 contra 587
-const COLUMNAS = { app: [['hora', 'avisos', 'accesibilidad'], ['instalar']], ayuda: [['algo-mal', 'guia'], ['introduccion', 'novedades', 'legal']] };
+// ♿ (29/11/2026) Accesibilidad creció de dos cajas a cuatro (Letra y Colores, ~+300 px): con Hora y zona a la izquierda,
+// y Avisos baja con Instalar. Estimado con los altos de arriba, SIN medir con sesión: ~1.000 contra ~1.080 (las tres juntas
+// a la izquierda habrían dado ~1.230 contra 850)
+const COLUMNAS = { app: [['hora', 'accesibilidad'], ['avisos', 'instalar']], ayuda: [['algo-mal', 'guia'], ['introduccion', 'novedades', 'legal']] };
 // en Tu gente lo que cambia el alto es a cuántos sigues: con más de tres, la lista de caras (de a dos) va sola a la derecha
 // y la crew y el servidor apilados a la izquierda; con tres o menos, las tres cajas miden parecido y van de a tres
 const columnasGente = (n) => (n > 3 ? [['crew', 'servidor'], ['siguiendo']] : [['crew'], ['servidor'], ['siguiendo']]);
@@ -64,7 +67,7 @@ export const paginaPc = (parte) => (PAGINAS.some((p) => p[0] === parte) ? parte 
 // 🔎 EL BUSCADOR (de la maqueta, «Buscar en tu cuenta»): palabras que la gente usa → la página y su caja
 const PALABRAS = [
   ['tema temas clara noche colores apariencia modo oscuro servidor', 'temas', ''], ['hora zona horario 12 24', 'app', 'hora'],
-  ['avisos notificaciones campana eventos', 'app', 'avisos'], ['animaciones accesibilidad movimiento', 'app', 'accesibilidad'],
+  ['avisos notificaciones campana eventos', 'app', 'avisos'], ['animaciones accesibilidad movimiento letra grande tamaño daltónico colores contraste sonido sonidos silencio', 'app', 'accesibilidad'],
   ['instalar app pantalla de inicio', 'app', 'instalar'], ['foto avatar imagen cara', 'perfil', ''], ['frase', 'perfil', ''],
   ['redes instagram tiktok youtube', 'perfil', ''], ['videos batallas', 'perfil', ''], ['fondo portada', 'fondos', ''],
   ['estilo de juego tag marco cartas emblemas looks', 'estilo', ''], ['crew invitaciones', 'gente', 'crew'],

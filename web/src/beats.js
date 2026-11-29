@@ -49,6 +49,7 @@
 //     React termina de abrir el visor antes de que ese click llegue a `window`, así que ya hay qué prender
 
 import LISTA from './beats_lista.json';
+import { mudo as sinSonidos } from './sonidos.js';
 
 const VOL = 0.3;
 const MUDO = 'lg:beats';
@@ -106,7 +107,11 @@ if (typeof window !== 'undefined') {
     mudoHtml: mudoHtml ? (mudoHtml.paused ? 'quieto' : 'sonando') : '' });
 }
 
-export const mudo = () => { try { return localStorage.getItem(MUDO) === '0'; } catch (e) { return false; } };
+// ♿ (29/11/2026) callado también con «Sonidos» apagado en Ajustes → Accesibilidad (`lg:ajustes`.mudo, sonidos.js): un
+// interruptor para toda la página. `apagadoEnAjustes()` dice si es por eso: entonces ni el parlante de la historia ni la
+// pastilla «♫» se muestran, porque tocarlos no podría hacer sonar nada
+export const apagadoEnAjustes = () => sinSonidos();
+export const mudo = () => { if (sinSonidos()) return true; try { return localStorage.getItem(MUDO) === '0'; } catch (e) { return false; } };
 export function ponerMudo(v) {
   try { localStorage.setItem(MUDO, v ? '0' : '1'); } catch (e) { /* sin guardar: vale para esta visita */ }
   if (v) { parar(); soltarSesion(); }
@@ -556,6 +561,7 @@ export function alDueno(fn) { oyentesD.add(fn); return () => { oyentesD.delete(f
 /** Que suene una publicación: adentro del toque de su pastilla (el iPhone lo pide así). Silenciado, lo desilencia: tocar
  * «♫» es pedir sonido */
 export function sonarPublicacion(id, estilo) {
+  if (sinSonidos()) return;
   if (mudo()) ponerMudo(false);
   // cada publicación con SU beat: en las historias el mismo estilo sigue sonando de una a otra; acá, cambiar de
   // publicación es pedir otra cosa

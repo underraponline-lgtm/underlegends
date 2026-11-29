@@ -21,6 +21,7 @@
 import CSS from './css/drops_show.css?inline';
 import { usarCss } from './css.js';
 import { quieto } from './anima.js';
+import { mudo as sinSonidos } from './sonidos.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const fmt = new Intl.NumberFormat('es-AR');
@@ -82,7 +83,7 @@ const Son = (() => {
     return { c, out, eco, ruido, master };
   }
   function init() {
-    if (mudo) return;
+    if (mudo || sinSonidos()) return;
     if (A) { if (A.c.state === 'suspended') A.c.resume().catch(() => {}); return; }
     const AC = W.AudioContext || W.webkitAudioContext;
     if (!AC) return;
@@ -155,14 +156,16 @@ const Son = (() => {
   };
   const api = {
     init,
-    mudo: () => mudo,
+    // ♿ «Sonidos» apagado en Ajustes → Accesibilidad (sonidos.js) calla también el escenario, y el parlante de arriba
+    // ni se ofrece (`pintarMudo()`): tocarlo no podría hacer sonar nada
+    mudo: () => mudo || sinSonidos(),
     ponerMudo(m) {
       mudo = !!m; guardarMudo(mudo);
       if (A) { try { A.master.gain.setTargetAtTime(mudo ? 0 : 0.85, A.c.currentTime, 0.02); } catch (e) { /* sigue */ } }
       if (!mudo) init();
     },
   };
-  Object.keys(F).forEach((k) => { api[k] = (...a) => { if (!A || mudo) return; try { F[k](...a); } catch (e) { /* sin sonido, sigue */ } }; });
+  Object.keys(F).forEach((k) => { api[k] = (...a) => { if (!A || mudo || sinSonidos()) return; try { F[k](...a); } catch (e) { /* sin sonido, sigue */ } }; });
   return api;
 })();
 
@@ -1150,6 +1153,7 @@ export function mostrarDrops(host, cola, { abrir, alCerrar, cofres } = {}) {
   $('.dsw-x').addEventListener('click', () => cerrar());
   function pintarMudo() {
     const m = Son.mudo();
+    mudoEl.hidden = sinSonidos();
     mudoEl.innerHTML = m ? ICO_MUDO : ICO_SON;
     mudoEl.setAttribute('aria-pressed', String(m));
     mudoEl.setAttribute('aria-label', m ? 'Activar el sonido' : 'Silenciar');
@@ -1157,6 +1161,7 @@ export function mostrarDrops(host, cola, { abrir, alCerrar, cofres } = {}) {
   }
   mudoEl.addEventListener('click', () => { Son.ponerMudo(!Son.mudo()); pintarMudo(); });
   pintarMudo();
+  W.addEventListener('lg:ajustes', pintarMudo);
   dlg.addEventListener('keydown', (e) => { if (!e.ctrlKey && !e.metaKey && !e.altKey) dlg.classList.add('dsw-teclado'); }, true);
   dlg.addEventListener('pointerdown', () => dlg.classList.remove('dsw-teclado'), true);
 
@@ -1172,6 +1177,7 @@ export function mostrarDrops(host, cola, { abrir, alCerrar, cofres } = {}) {
     intervalos.forEach((iv) => clearInterval(iv)); intervalos.clear();
     fx.ps = [];
     W.removeEventListener('resize', alMedir);
+    W.removeEventListener('lg:ajustes', pintarMudo);
     try { if (dlg.open) dlg.close(); } catch (e) { /* sigue */ }
     dlg.remove();
     if (typeof alCerrar === 'function') { try { alCerrar({ abiertos: abiertos.slice(), puntos: puntosTodos }); } catch (e) { /* sigue */ } }

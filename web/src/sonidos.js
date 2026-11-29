@@ -4,12 +4,15 @@
 // - `tap`: un toque corto y bajito al apretar cualquier botón o link (App.jsx lo escucha en la raíz de la página).
 // - Los momentos: `sacude` (la caja que tiembla), `pop` (se abre), `premio` (lo que salió, distinto para cada cosa),
 //   `compra`, `ok` y `error`.
-// - Se apagan en Ajustes («Sonidos», `lg:ajustes`.mudo, por navegador). El navegador no deja sonar nada antes del primer
+// - Se apagan en Ajustes («Sonidos», `lg:ajustes`.mudo, por navegador). ♿ Desde el 29/11/2026 ese interruptor es el de
+//   TODA la página (Accesibilidad): `mudo()` lo leen también los beats de las historias y las publicaciones (beats.js) y el
+//   escenario de los Drops (drops_show.js). Los videos y las batallas grabadas no: suenan sólo si tú les das play. El navegador no deja sonar nada antes del primer
 //   toque: por eso todo nace de un toque, y el contexto de audio se arma recién ahí.
 const W = typeof window !== 'undefined' ? window : {};
 let A = null;
 let ultTap = 0;
 
+/** «Sin sonidos» de Ajustes → Accesibilidad: el de toda la página */
 export function mudo() {
   try { const aj = W.AJ || JSON.parse(localStorage.getItem('lg:ajustes') || 'null') || {}; return !!aj.mudo; } catch (e) { return false; }
 }

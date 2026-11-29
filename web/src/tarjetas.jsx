@@ -692,7 +692,7 @@ function Elegir({ lista, f, onElegir, et, id }) {
   return (
     <label className={'rk-buscar tj-elegir' + (mal ? ' mal' : '')}>
       <Ico n="buscar" t={16} />
-      <input list={id} value={txt} aria-label={et} placeholder="Buscar rapero" enterKeyHint="search"
+      <input list={id} value={txt} aria-label={et} aria-invalid={mal || undefined} placeholder="Buscar rapero" enterKeyHint="search"
         onFocus={(e) => e.target.select()}
         onChange={(e) => { const v = e.target.value; setTxt(v); setMal(false); if (lista.some((g) => limpio(g.n) === v)) resolver(v); }}
         onBlur={(e) => resolver(e.target.value)}

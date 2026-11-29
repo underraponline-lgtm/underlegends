@@ -109,11 +109,41 @@ function ParteCalma() {
   );
 }
 
-// 🔊 los sonidos de la página (sonidos.js, 25/11/2026): prendidos salvo que los apagues acá, en este navegador
+// ♿ LETRA, COLORES (29/11/2026). Dlx, 20/11/2026: «más ajustes de sensibilidad… modo daltónico, quizás más cosas así».
+// Se guardan junto a «Menos animaciones» (`lg:ajustes`, en este navegador) y App.jsx los pone en la raíz de la página
+// (`.ax-l1`/`.ax-l2`, `.ax-dalt`, `.ax-alto`): el cómo de cada uno está en web/src/accesible.js
+const LETRAS = [[0, 'Normal'], [1, 'Grande'], [2, 'Muy grande']];
+function ParteLetra() {
+  const [letra, setLetra] = useState(() => ((W.AJ || leer('lg:ajustes', {}) || {}).letra) || 0);
+  const poner = (v) => { setLetra(v); guardarAjustes({ letra: v || undefined }); };
+  return (
+    <Caja t="Letra" d="Agranda la página entera, letras y botones juntos, para que nada quede cortado.">
+      <div className="x-seg cu-seg" role="group" aria-label="Tamaño de la letra">
+        {LETRAS.map(([v, n]) => <button type="button" key={v} aria-pressed={letra === v} onClick={() => poner(v)}>{n}</button>)}
+      </div>
+    </Caja>
+  );
+}
+function ParteColores() {
+  const aj0 = W.AJ || leer('lg:ajustes', {}) || {};
+  const [dalt, setDalt] = useState(() => !!aj0.dalt);
+  const [alto, setAlto] = useState(() => !!aj0.alto);
+  return (
+    <Caja t="Colores" d="El modo daltónico cambia el verde y el rojo de la página por azul y naranja, que se distinguen con cualquier tipo de daltonismo.">
+      <label className="cu-sw"><span><b>Modo daltónico</b></span>
+        <input type="checkbox" checked={dalt} onChange={(e) => { setDalt(e.target.checked); guardarAjustes({ dalt: e.target.checked || undefined }); }} /><i aria-hidden="true" /></label>
+      <label className="cu-sw"><span><b>Alto contraste</b><small>Textos grises más marcados y bordes más visibles.</small></span>
+        <input type="checkbox" checked={alto} onChange={(e) => { setAlto(e.target.checked); guardarAjustes({ alto: e.target.checked || undefined }); }} /><i aria-hidden="true" /></label>
+    </Caja>
+  );
+}
+
+// 🔊 los sonidos de la página (sonidos.js, 25/11/2026): prendidos salvo que los apagues acá, en este navegador. ♿ Desde el
+// 29/11/2026 es el interruptor de TODOS: también los beats de las historias, la pastilla «♫» y el escenario de los Drops
 function ParteSonido() {
   const [mudoV, setMudo] = useState(() => !!((W.AJ || leer('lg:ajustes', {}) || {}).mudo));
   return (
-    <Caja t="Sonido" d="Los momentos importantes: destapar un artículo de la Tienda y comprar.">
+    <Caja t="Sonido" d="Apagado, la página no suena en ningún lado: ni los toques de la Tienda, ni los beats de las historias, ni los Drops. Los videos suenan sólo si les das play.">
       <label className="cu-sw"><span><b>Sonidos</b></span>
         <input type="checkbox" checked={!mudoV} onChange={(e) => { setMudo(!e.target.checked); guardarAjustes({ mudo: e.target.checked ? undefined : true }); }} /><i aria-hidden="true" /></label>
     </Caja>
@@ -127,6 +157,13 @@ function ParteInstalar() {
       <PasosInstalar />
     </Caja>
   );
+}
+
+// lo que dice la lista debajo de «Accesibilidad»: lo que está cambiado, o cómo está todo
+function resumenAx(aj) {
+  const xs = [aj.calma ? 'menos animaciones' : '', aj.letra === 2 ? 'letra muy grande' : aj.letra === 1 ? 'letra grande' : '',
+    aj.dalt ? 'modo daltónico' : '', aj.alto ? 'alto contraste' : '', aj.mudo ? 'sin sonidos' : ''].filter(Boolean);
+  return xs.length ? xs.join(' · ') : 'animaciones, letra, colores y sonido';
 }
 
 // las partes, en grupos, como Discord. Dlx, 01/10/2026: «creo que ajustes tendría su propia sección»: Mi cuenta era
@@ -165,7 +202,7 @@ function grupos(liga, dc, tema, temaSv, camp) {
     ['LA APP', [
       ['apariencia', 'tema', 'Apariencia', nombreTema(tema, temaSv)],
       ['hora', 'reloj', 'Hora y zona', f + ' · ' + z],
-      ['accesibilidad', 'calma', 'Accesibilidad', aj.calma ? 'menos animaciones' : 'animaciones normales'],
+      ['accesibilidad', 'calma', 'Accesibilidad', resumenAx(aj)],
       ['instalar', 'instalar', 'Instalar la app', 'en tu pantalla de inicio'],
     ]],
     ['AYUDA Y TUS DATOS', [
@@ -1477,7 +1514,7 @@ export function Parte({ id, liga, dc, tema, onTema, temaSv, onTemaSv, sinServido
     );
   }
   if (id === 'hora') return <ParteHora />;
-  if (id === 'accesibilidad') return <><ParteCalma /><ParteSonido /></>;
+  if (id === 'accesibilidad') return <><ParteCalma /><ParteLetra /><ParteColores /><ParteSonido /></>;
   if (id === 'instalar') return <ParteInstalar />;
   if (id === 'verificar') return <Verificar liga={liga} dc={dc} />;
   if (id === 'novedades') {
