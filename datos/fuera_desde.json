@@ -1,6 +1,16 @@
 {
  "_leeme": "El reloj de bot/fuera.py: desde qué día le sobra cada tarjeta a cada carpeta de R2 (`verificados.puede()`). A los 7 días seguidos se borra esa tarjeta (Dlx, 27/09/2026). No se edita a mano.",
  "desde": {
+  "christopher": {
+   "servidor": "2026-11-29",
+   "sv-ch": "2026-11-29",
+   "sv-dra": "2026-11-29",
+   "sv-ffa": "2026-11-29",
+   "sv-frz": "2026-11-29",
+   "sv-fvs": "2026-11-29",
+   "sv-urbf": "2026-11-29",
+   "temporada": "2026-11-29"
+  },
   "cruz": {
    "servidor": "2026-11-28",
    "sv-dra": "2026-11-28",
@@ -39,23 +49,6 @@
    "sv-ffa": "2026-11-25",
    "temporada": "2026-11-25"
   },
-  "kip": {
-   "servidor": "2026-11-22",
-   "sv-dra": "2026-11-22",
-   "sv-ffa": "2026-11-22"
-  },
-  "magic": {
-   "bloq-competitivo": "2026-11-22",
-   "bloq-pais": "2026-11-22",
-   "competitivo": "2026-11-22",
-   "pais": "2026-11-22",
-   "servidor": "2026-11-22",
-   "sv-ch": "2026-11-22",
-   "sv-dra": "2026-11-22",
-   "sv-ffa": "2026-11-22",
-   "sv-sr": "2026-11-22",
-   "temporada": "2026-11-22"
-  },
   "maki": {
    "servidor": "2026-11-24",
    "sv-acad": "2026-11-24",
@@ -80,17 +73,9 @@
    "temporada": "2026-11-23"
   }
  },
- "pasaban": 443,
- "cuando": "2026-11-29T04:33:52Z",
+ "pasaban": 442,
+ "cuando": "2026-11-29T05:03:19Z",
  "borradas": [
-  [
-   "camila",
-   "2026-10-19"
-  ],
-  [
-   "carlos",
-   "2026-10-19"
-  ],
   [
    "char",
    "2026-10-19"
@@ -882,6 +867,14 @@
   [
    "agustin51k",
    "2026-11-28"
+  ],
+  [
+   "kip",
+   "2026-11-29"
+  ],
+  [
+   "magic",
+   "2026-11-29"
   ]
  ]
 }

@@ -2,99 +2,6 @@
  "_leeme": "Lo que ✅ Decidir cerró o contestó solo, con la regla y la prueba (sheet/decidir.py, resolver_solo()), para «Lo que se resolvió solo» del Dashboard y su «Deshacer». «deshechas»: lo que Dlx deshizo; ninguna regla lo vuelve a tocar. Dlx, 13/10/2026.",
  "solas": [
   {
-   "id": "5cef1f37f2",
-   "tipo": "Batalla sin ganador",
-   "sec": "CHOP COMPE CEO V.2 · CH · 14/11 · #636",
-   "que": "¿Quién ganó en final?\nGOCHO 🆚 CNC",
-   "r": "No se jugó",
-   "regla": "R4 · una batalla que es copia de otra ya cargada",
-   "rk": "R4",
-   "por": "el ciclo",
-   "porque": "es la misma batalla que «CNC vs Gocho» (ganó CNC), ya cargada en el #636: contestar «Ganó» la contaría dos veces",
-   "t": 1794695805461,
-   "filas": [
-    1384
-   ],
-   "variantes": [
-    "CHOP COMPE CEO V.2 · CH · 14/11 · final · GOCHO 🆚 CNC"
-   ],
-   "escribio": {
-    "batalla": "CHOP COMPE CEO V.2 · CH · 14/11 · final · GOCHO 🆚 CNC"
-   }
-  },
-  {
-   "id": "6d9d04baa2",
-   "tipo": "Nombre desconocido",
-   "sec": "CHOP COMPE CEO V.2 · CH · 14/11 · #636",
-   "que": "¿Quién es «@j.nibbana 🇪🇸»?",
-   "r": "Es alguien nuevo: alta con su cuenta 599711882823204883",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (599711882823204883)",
-   "t": 1794695805461,
-   "filas": [
-    1386
-   ],
-   "variantes": [
-    "@j.nibbana 🇪🇸"
-   ],
-   "escribio": {
-    "alta": [
-     "@j.nibbana",
-     "599711882823204883"
-    ]
-   }
-  },
-  {
-   "id": "6c1ccab580",
-   "tipo": "Nombre desconocido",
-   "sec": "CHOP COMPE CEO V.2 · CH · 14/11 · #636",
-   "que": "¿Quién es «blackstar27»?",
-   "r": "Es alguien nuevo: alta con su cuenta 697165256811610132",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con la cuenta que estaba en la llamada con ese nombre (697165256811610132)",
-   "t": 1794695805461,
-   "filas": [
-    1390
-   ],
-   "variantes": [
-    "blackstar27"
-   ],
-   "escribio": {
-    "alta": [
-     "blackstar27",
-     "697165256811610132"
-    ]
-   }
-  },
-  {
-   "id": "a8fff40016",
-   "tipo": "Nombre desconocido",
-   "sec": "CHOP COMPE CEO V.2 · CH · 14/11 · #636",
-   "que": "¿Quién es «compare🇵🇪»?",
-   "r": "Es alguien nuevo: alta con su cuenta 816486976949714955",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (816486976949714955)",
-   "t": 1794695805461,
-   "filas": [
-    1391
-   ],
-   "variantes": [
-    "compare🇵🇪"
-   ],
-   "escribio": {
-    "alta": [
-     "compare",
-     "816486976949714955"
-    ]
-   }
-  },
-  {
    "id": "a37e5c812f",
    "tipo": "Nombre desconocido",
    "sec": "TORNEOS · LKR · 05/11 · #620",
@@ -3404,6 +3311,48 @@
     "Panchok-Bloddy"
    ],
    "escribio": {}
+  },
+  {
+   "id": "1112ce8373",
+   "tipo": "Batalla sin ganador",
+   "sec": "LLAVES PARA LA DISCORD STYLE 19 · DDS · 01/11 · #584",
+   "que": "¿Quién ganó en octavos?\nArtezzy 🇵🇪 🆚 chop",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1795928592555,
+   "filas": [
+    1479
+   ],
+   "variantes": [
+    "LLAVES PARA LA DISCORD STYLE 19 · DDS · 01/11 · octavos · Artezzy 🇵🇪 🆚 chop"
+   ],
+   "escribio": {
+    "batalla": "LLAVES PARA LA DISCORD STYLE 19 · DDS · 01/11 · octavos · Artezzy 🇵🇪 🆚 chop"
+   }
+  },
+  {
+   "id": "f9a2d571a2",
+   "tipo": "Bracket incompleto",
+   "sec": "UWC NACIONAL ANDES · UFLUC · 01/11",
+   "que": "Esta llave no dice quién ganó y lleva más de 12 h sin cambios, así que no sumó nada. Si sabes quién salió campeón, elegilo: cobra campeón y el otro, subcampeón. Si no, ¿cuenta? A los 28 días sin campeón, el ciclo la carga solo: los dos finalistas cobran el promedio de 1.º y 2.º.",
+   "r": "Sin campeón: los dos finalistas cobran el promedio",
+   "regla": "R24 · una final sin campeón, a los 28 días: los dos finalistas cobran el promedio de 1.º y 2.º",
+   "rk": "R24",
+   "por": "el ciclo",
+   "porque": "la llave no dice el campeón y pasaron 28 días: los dos finalistas (Matito🇧🇴 y Miniboy🇨🇱) cobran el promedio de 1.º y 2.º",
+   "t": 1795928592555,
+   "filas": [
+    1582
+   ],
+   "variantes": [
+    "UWC NACIONAL ANDES · UFLUC · 01/11"
+   ],
+   "escribio": {
+    "campeon": "UWC NACIONAL ANDES · UFLUC · 01/11"
+   }
   }
  ],
  "deshechas": []

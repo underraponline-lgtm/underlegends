@@ -468,6 +468,23 @@
    "cuando": "2026-11-27 12:39 PM ET",
    "por": "el ciclo (R24)",
    "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
+  },
+  "UWC NACIONAL ANDES · UFLUC · 01/11": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "promedio": true,
+    "ronda": "final",
+    "batallas": [
+     [
+      "Matito🇧🇴",
+      "Miniboy🇨🇱"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-11-29 12:03 AM ET",
+   "por": "el ciclo (R24)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
   }
  },
  "no_rankear": {
@@ -1670,6 +1687,13 @@
    "cuando": "2026-11-27 5:01 PM ET",
    "por": "el ciclo (R25)",
    "nota": "nadie dijo quién ganó en 32 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "llavesparaladiscordstyle19|DDS|01/11|octavos|artezzy|chop": {
+   "ganador": "(nadie siguió)",
+   "batalla": "LLAVES PARA LA DISCORD STYLE 19 · DDS · 01/11 · octavos · Artezzy 🇵🇪 🆚 chop",
+   "cuando": "2026-11-29 12:03 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
   }
  },
  "anuncios_fuera": {
