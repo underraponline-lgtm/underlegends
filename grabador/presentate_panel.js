@@ -1,6 +1,6 @@
 // 📌 GENERADO por `python herramientas/presentate_panel.py --abajo` (no se edita a mano): el panel de preséntate que
 // el grabador vuelve a poner abajo de todo (`PanelAbajo` de presentate.js). `MODO` lo elige Dlx.
-export const MODO = "sin_imagen";
+export const MODO = "sin_texto";
 export const VERSIONES = {
  "sin_imagen": {
   "flags": 32768,

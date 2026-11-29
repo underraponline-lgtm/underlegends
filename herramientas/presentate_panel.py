@@ -124,7 +124,7 @@ def cuerpo(p, verificar=''):
 
 
 #: 📌 cuál versión baja el grabador: 'sin_imagen' (el texto y los botones) o 'sin_texto' (el cartel y los botones). Dlx elige
-MODO = 'sin_imagen'
+MODO = 'sin_texto'
 ABAJO_JS = os.path.join(BASE, 'grabador', 'presentate_panel.js')
 
 
