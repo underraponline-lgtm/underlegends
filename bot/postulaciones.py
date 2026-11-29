@@ -7,6 +7,7 @@
     python bot/postulaciones.py --hilo         el hilo POSTULACIONES en reportes del staff (una vez)
     python bot/postulaciones.py --panel        publica o edita el panel en 💼˚┊postulaciones de DRA
     python bot/postulaciones.py --estado       lo que hay
+    python bot/postulaciones.py --mudar        las fichas de DRA que quedaron en el canal público, al hilo (las viejas las borra Dlx)
     python bot/postulaciones.py --auto         el self-check, sin red
 
 🌎 A QUIÉN LE LLEGA «A TODOS» (Dlx, 29/11/2026: «A y B, B por defecto»; «algunos servidores no tienen postulaciones
@@ -265,11 +266,15 @@ def main():
         return _ciclo_sv()
     if '--imagenes' in a:
         return imagenes()
-    for k in ('panel', 'hilo', 'estado'):
+    for k in ('panel', 'hilo', 'estado', 'mudar'):
         if '--' + k in a:
             st, r = _pedir({'accion': k})
             print('   %s %s %s' % ('✅' if st == 200 and r.get('ok') else '🔴', st,
                                    json.dumps({x: r.get(x) for x in ('msg', 'hilo', 'nuevo', 'ya', 'error') if r.get(x) is not None}, ensure_ascii=False)))
+            if k == 'mudar' and r.get('viejas'):
+                # borrar lo hace Dlx (herramientas/borrar_mensaje.py): acá sólo el comando
+                for m in r['viejas']:
+                    print('      python herramientas\\borrar_mensaje.py %s %s' % (r.get('canal'), m))
             if k == 'estado':
                 print('      %d servidores en «a todos»' % len(r.get('destinos') or []))
             return 0 if st == 200 else 1
