@@ -46,7 +46,8 @@ export const PUESTOS = {
     q: ['¿Cómo mantienes el ambiente arriba?', 'Qué haces en un momento muerto, o si dos se pelean'] },
   dj: { n: 'DJ', e: '🎧', d: 'Pone los beats', rol: '1504250936368038019',
     q: ['¿Qué beats pones?', 'Cómo eliges el beat de cada batalla y desde dónde lo pasas'] },
-  web: { n: 'Staff de la página', e: '🌐', d: 'Cuida underlegends.pages.dev', rol: '',
+  // 🌐 el rol lo creó el bot el 29/11/2026 (Dlx: «sí, crea el staff web»), debajo de DJ
+  web: { n: 'Staff de la página', e: '🌐', d: 'Cuida underlegends.pages.dev', rol: '1576498304693440562',
     q: ['¿Qué harías en la página?', 'Quién es quién en las llaves, revisar videos, AKAs y banderas, errores, comentarios, difundirla'] },
 };
 //: lo que hace el Staff de la página (Dlx, 29/11: «me gustan todas, y promocionar la página web, claro»)
@@ -106,14 +107,19 @@ export function comoMsg(n = 0) {
     + 'y si te aceptan en varios, eliges dónde tomas el rol.\n'
     + '-# Una postulación abierta por puesto. Sin respuesta, puedes volver a mandarla a los 30 días.')] });
 }
-/** «Beneficios» (efímero). ⚠️ Lo que dice tiene que ser cierto hoy. Pura. */
+/** «Beneficios» (efímero). ⚠️ Lo que dice tiene que ser cierto hoy. Pura.
+ *  🌐 El Staff de la página tiene MÁS que el resto (Dlx, 29/11/2026: «que los de la página web tengan más beneficios que
+ *  los staff, así tenemos más staff en la página web… tener el premium sería una buena recompensa e incentivo para que la
+ *  gente esté activa, ayudando»): el Pase Premium mientras esté activo. */
 export function beneficiosMsg() {
   return V.mensaje({ color: V.COLOR.verde, efimero: true, dentro: [V.T('### 🌟 Beneficios\n'
     + '- Tu rol del puesto en DRA y entrar al equipo que hace los eventos de la Liga.\n'
     + '- Las herramientas de la Liga: el bot en vivo, el Dashboard de los eventos y las llaves.\n'
     + '- Que tu trabajo se vea: los eventos que organizas, juras, presentas o musicalizas quedan en la página.\n'
     + '- Con una sola postulación, que te conozcan todos los servidores de la Liga que buscan staff.\n'
-    + '### 🌐 Staff de la página\n' + TAREAS_WEB.map((t) => '- ' + t).join('\n'))] });
+    + '### 🌐 Staff de la página: todo eso y más\n'
+    + '- **El Pase Premium** mientras estés activo ayudando.\n'
+    + '- Lo que haces: ' + TAREAS_WEB.map((t) => t.charAt(0).toLowerCase() + t.slice(1)).join(', ') + '.')] });
 }
 
 // ═══ 📝 EL FORMULARIO ══════════════════════════════════════════════════════════════════════════════════════════════

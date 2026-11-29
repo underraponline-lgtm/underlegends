@@ -28,7 +28,9 @@ ok(todos(pn).some((c) => c.custom_id === 'pos:como') && todos(pn).some((c) => c.
   '«¿Cómo postularse?», «Beneficios», la franja y el cartel');
 ok(textos(pn).includes('Una postulación, todos los servidores') && !/—/.test(textos(pn)), 'el texto dice lo de «a todos» y sin rayas largas');
 for (const [que, m] of [['cómo', P.comoMsg(6)], ['beneficios', P.beneficiosMsg()]]) ok(!entra(m) && (m.flags & V.EFIMERO), que + ': efímero y dentro de los topes', entra(m));
-ok(textos(P.comoMsg(6)).includes('6 servidores más') && textos(P.beneficiosMsg()).includes('Promocionar la página'), 'cuántos servidores más, y las tareas del Staff de la página');
+ok(textos(P.comoMsg(6)).includes('6 servidores más') && textos(P.beneficiosMsg()).includes('promocionar la página') && textos(P.beneficiosMsg()).includes('Pase Premium'),
+  'cuántos servidores más, y el Staff de la página con más: el Pase Premium y sus tareas');
+ok(Object.values(P.PUESTOS).every((p) => /^\d{17,20}$/.test(p.rol)), 'los cinco puestos tienen su rol en DRA (Staff Web, desde el 29/11)');
 
 // ── 📝 el formulario
 for (const k of Object.keys(P.PUESTOS)) {
