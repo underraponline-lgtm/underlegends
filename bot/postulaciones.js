@@ -340,6 +340,11 @@ export function rutaObjeto(o, ruta, d, ahora = Date.now()) {
   if (ruta === '/postula-decidir') return decidir(o, d, ahora);
   if (ruta === '/postula-tomar') return tomar(o, d, ahora);
   if (ruta === '/postula-ver') return ver(o, d);
+  // 🚚 las fichas de DRA que están en `canal` (para mudarlas al hilo de reportes)
+  if (ruta === '/postula-en-canal') {
+    const ids = o.sql.exec('SELECT id FROM postula_envio WHERE g = ? AND canal = ?', GUILD_DRA, String(d.canal || '')).toArray().map((x) => x.id);
+    return { ok: true, fichas: ids.map((id) => { const p = una(o, id); return { p, e: p.envios.find((x) => x.g === GUILD_DRA) }; }) };
+  }
   if (ruta === '/postula-panel') {
     if (d.guardar) o.guardar(ESTADO, Object.assign({}, o.leer(ESTADO) || {}, d.guardar));
     return { ok: true, estado: o.leer(ESTADO) || {} };
@@ -446,6 +451,36 @@ export function enviarModal(i, env, ctx, H = {}, ahora = Date.now()) {
   return responder(4, V.momentoMsg(null, true, null, '⏳ Mandando tu postulación…'));
 }
 
+/**
+ * 🗂️ EL HILO POSTULACIONES DE REPORTES (Dlx, 29/11/2026: «te dije que esto aparecería en reportes → postulaciones; si no
+ * existe, créalo»). El guardado en el objeto; si no está, el que ya existe en el foro (activo o archivado: adoptarlo, no
+ * duplicarlo); si no hay, se crea. ⚠️ La ficha de DRA NUNCA va al canal público del panel: el 29/11 la primera fue ahí
+ * porque el objeto todavía corría el código viejo cuando se guardó el hilo, y quedó sin hilo. Sin hilo, no hay ficha de DRA.
+ */
+export async function hiloDRA(env, est) {
+  if (esId(est && est.hilo)) return String(est.hilo);
+  const esEse = (t) => t && String(t.parent_id) === FORO_REPORTES && /^postulaciones$/i.test(String(t.name || '').trim());
+  const act = await discord(env, 'GET', '/guilds/' + GUILD_DRA + '/threads/active');
+  let t = ((act && act.threads) || []).find(esEse);
+  if (!t) {
+    const arch = await discord(env, 'GET', '/channels/' + FORO_REPORTES + '/threads/archived/public?limit=100');
+    t = ((arch && arch.threads) || []).find(esEse);
+  }
+  if (!t) {
+    // el foro pide una etiqueta (herramientas/dra_staff_foros.py): «Registro fijo», como TICKETS y TRANSCRIPCIONES
+    const foro = await discord(env, 'GET', '/channels/' + FORO_REPORTES);
+    const tag = ((foro && foro.available_tags) || []).find((x) => /registro fijo/i.test(String(x.name || '')));
+    t = await discord(env, 'POST', '/channels/' + FORO_REPORTES + '/threads', { name: 'POSTULACIONES',
+      applied_tags: tag ? [tag.id] : [], message: {
+        content: '📌 **Postulaciones al staff de DRA.** Cada postulación del panel de <#' + CANAL_DRA + '> llega acá como una ficha con '
+          + '«Aceptar» y «Rechazar». Al aceptar, le avisamos a la persona; el rol se lo da el bot cuando elige tomarlo acá.',
+        allowed_mentions: { parse: [] } } });
+  }
+  if (!t || !esId(t.id)) return '';
+  await alObjeto(env, 'postula-panel', { guardar: { hilo: String(t.id) } });
+  return String(t.id);
+}
+
 /** Lo que hace el formulario: la fila en el objeto → la ficha en DRA (el hilo POSTULACIONES) y en cada servidor → el efímero. */
 export async function mandar(i, env, H, puesto, f, ahora = Date.now()) {
   const yo = idDe(i);
@@ -458,10 +493,10 @@ export async function mandar(i, env, H, puesto, f, ahora = Date.now()) {
   const P = PUESTOS[puesto];
   if (n.ya) return V.avisoMsg('Ya tienes una postulación como ' + P.n + ' esperando respuesta. Te avisamos a tu campana y a tu hilo 📬 cuando decidan.');
   const est = await alObjeto(env, 'postula-panel', {});
-  const hilo = String(((est && est.estado) || {}).hilo || '');
+  const hilo = await hiloDRA(env, (est && est.estado) || {});
   const p = { id: n.id, quien: yo, puesto, r: f.r, nombre: nombreDe(i), aka: (per && per.aka) || '', pais: (per && per.pais) || '', foto: fotoDe(i),
     destino: f.destino, n: 1 + otros.length };
-  const todos = [{ g: GUILD_DRA, n: 'DRA', canal: esId(hilo) ? hilo : CANAL_DRA }].concat(otros);
+  const todos = (esId(hilo) ? [{ g: GUILD_DRA, n: 'DRA', canal: hilo }] : []).concat(otros);
   const llego = [];
   for (const d of todos) {
     const m = await discord(env, 'POST', '/channels/' + d.canal + '/messages', fichaMsg(p, {}, d.g === GUILD_DRA));
@@ -498,18 +533,24 @@ export async function ruta(req, env) {
     return json({ ok: true, msg: m.id, nuevo: !(est.panel && est.panel.msg === m.id) });
   }
   if (d.accion === 'hilo') {
-    if (esId(est.hilo)) return json({ ok: true, hilo: est.hilo, ya: true });
-    // el foro pide una etiqueta (herramientas/dra_staff_foros.py): «Registro fijo», como TICKETS y TRANSCRIPCIONES
-    const foro = await discord(env, 'GET', '/channels/' + FORO_REPORTES);
-    const tag = ((foro && foro.available_tags) || []).find((x) => /registro fijo/i.test(String(x.name || '')));
-    const t = await discord(env, 'POST', '/channels/' + FORO_REPORTES + '/threads', { name: 'POSTULACIONES',
-      applied_tags: tag ? [tag.id] : [], message: {
-      content: '📌 **Postulaciones al staff de DRA.** Cada postulación del panel de <#' + CANAL_DRA + '> llega acá como una ficha con '
-        + '«Aceptar» y «Rechazar». Al aceptar, le avisamos a la persona; el rol se lo da el bot cuando elige tomarlo acá.',
-      allowed_mentions: { parse: [] } } });
-    if (!t || !esId(t.id)) return json({ error: 'no pude crear el hilo' }, 502);
-    await alObjeto(env, 'postula-panel', { guardar: { hilo: t.id } });
-    return json({ ok: true, hilo: t.id });
+    const ya = esId(est.hilo);
+    const h = await hiloDRA(env, est);
+    return h ? json({ ok: true, hilo: h, ya }) : json({ error: 'no pude crear el hilo' }, 502);
+  }
+  // 🚚 las fichas de DRA que quedaron en el canal público (el 29/11, la primera): una copia al hilo, con cómo está, y su
+  // fila apunta ahí. Las viejas NO se borran acá (borrar lo hace Dlx): se devuelven para su comando
+  if (d.accion === 'mudar') {
+    const h = await hiloDRA(env, est);
+    if (!h) return json({ error: 'no pude crear el hilo' }, 502);
+    const xs = ((await alObjeto(env, 'postula-en-canal', { canal: CANAL_DRA })) || {}).fichas || [];
+    const viejas = [];
+    for (const x of xs) {
+      const m = await discord(env, 'POST', '/channels/' + h + '/messages', fichaMsg(x.p, x.e, true));
+      if (!m || !esId(m.id)) continue;
+      await alObjeto(env, 'postula-envio', { id: x.p.id, g: GUILD_DRA, n: 'DRA', canal: h, msg: m.id });
+      viejas.push(x.e.msg);
+    }
+    return json({ ok: true, hilo: h, movidas: viejas.length, viejas, canal: CANAL_DRA });
   }
   return json({ error: 'acción desconocida' }, 400);
 }

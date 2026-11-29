@@ -107,6 +107,8 @@ else {
     { g: P.GUILD_DRA, n: 'DRA', canal: '700000000000000009' }]) : null) } };
   const dc = [];
   let nMsg = 0;
+  const HILO = '800000000000000005';
+  let hilos = [];
   globalThis.fetch = async (url, op = {}) => {
     const u = String(url).replace('https://discord.com/api/v10', ''), metodo = op.method || 'GET';
     dc.push({ u, metodo, cuerpo: op.body ? JSON.parse(op.body) : null });
@@ -115,6 +117,14 @@ else {
       return new Response(JSON.stringify({ id: '95000000000000' + String(++nMsg).padStart(4, '0') }));
     }
     if (metodo === 'PUT') return new Response(null, { status: 204 });
+    // 🗂️ el foro de reportes: sin hilo POSTULACIONES al principio (se crea, con la etiqueta «Registro fijo»)
+    if (metodo === 'GET' && /\/threads\/(active|archived)/.test(u)) return new Response(JSON.stringify({ threads: hilos }));
+    if (metodo === 'GET' && u === '/channels/' + P.FORO_REPORTES) return new Response(JSON.stringify({ available_tags: [{ id: '55', name: 'Registro fijo' }] }));
+    if (metodo === 'POST' && u === '/channels/' + P.FORO_REPORTES + '/threads') {
+      const t = { id: HILO, name: 'POSTULACIONES', parent_id: P.FORO_REPORTES };
+      hilos.push(t);
+      return new Response(JSON.stringify(t));
+    }
     return new Response('{}');
   };
   const esperas = [];
@@ -140,8 +150,9 @@ else {
   await quieto();
   const fichas = dc.filter((x) => x.metodo === 'POST' && /\/channels\/\d+\/messages$/.test(x.u));
   const ed = [...dc].reverse().find((x) => x.metodo === 'PATCH' && x.u.endsWith('/messages/@original'));
-  ok(r.type === 4 && (r.data.flags & V.EFIMERO) && fichas.length === 3 && fichas[0].u.includes(P.CANAL_DRA) && fichas[1].u.includes('700000000000000002'),
-    'mandada: una ficha en DRA y una por servidor abierto (no en DRA dos veces)', fichas.map((x) => x.u).join(' '));
+  ok(r.type === 4 && (r.data.flags & V.EFIMERO) && fichas.length === 3 && fichas[0].u.includes('/channels/' + HILO + '/') && fichas[1].u.includes('700000000000000002')
+    && !fichas.some((x) => x.u.includes(P.CANAL_DRA)) && dc.some((x) => x.metodo === 'POST' && x.u.endsWith('/threads') && x.cuerpo.applied_tags.join() === '55'),
+    'mandada: la de DRA al hilo POSTULACIONES de reportes (creado, con su etiqueta; NUNCA al canal público) y una por servidor abierto', fichas.map((x) => x.u).join(' '));
   ok(ed && JSON.stringify(ed.cuerpo).includes('Postulación enviada') && JSON.stringify(ed.cuerpo).includes('**DRA** y **FFA**') && !JSON.stringify(ed.cuerpo).includes('SNK'),
     'y a la persona: a dónde llegó (el que no dejó escribir, no se nombra)', ed && JSON.stringify(ed.cuerpo).slice(0, 300));
   const fila = sql.exec('SELECT * FROM postula').toArray()[0];
@@ -177,7 +188,7 @@ else {
   await quieto();
   const nuevos = dc.slice(antes);
   ok(nuevos.some((x) => x.metodo === 'PUT' && x.u === '/guilds/' + P.GUILD_DRA + '/members/' + QUIEN + '/roles/' + P.PUESTOS.jur.rol)
-    && nuevos.some((x) => x.metodo === 'PATCH' && x.u.includes('/channels/' + P.CANAL_DRA + '/messages/') && JSON.stringify(x.cuerpo).includes('Ya tiene su rol')),
+    && nuevos.some((x) => x.metodo === 'PATCH' && x.u.includes('/channels/' + HILO + '/messages/') && JSON.stringify(x.cuerpo).includes('Ya tiene su rol')),
   'toma el rol en DRA: el bot le da Jurado y la ficha del staff lo dice', nuevos.map((x) => x.metodo + ' ' + x.u).join(' '));
   ok(todos(r.data).some((c) => c.type === 2 && c.disabled), 'y en su efímero, DRA queda marcado como tomado');
 
@@ -193,11 +204,27 @@ else {
   await quieto();
   ok([...dc].reverse().find((x) => x.metodo === 'POST' && /\/messages$/.test(x.u)).u.includes('/channels/800000000000000001/'), 'con el hilo POSTULACIONES creado, la de DRA va ahí');
 
+  // el hilo se adopta, no se duplica: con el objeto sin hilo y uno que ya existe en el foro
+  o.guardar(P.ESTADO, {});
+  const nHilos = hilos.length;
+  ok(await P.hiloDRA(env, {}) === HILO && hilos.length === nHilos && o.leer(P.ESTADO).hilo === HILO,
+    'sin hilo guardado pero con POSTULACIONES en el foro: lo adopta (no crea otro) y lo guarda');
+  // 🚚 mudar al hilo las fichas que quedaron en el canal público
+  P.envio(o, { id: 99, g: P.GUILD_DRA, n: 'DRA', canal: P.CANAL_DRA, msg: '950000000000009999' }, AHORA);
+  sql.exec("INSERT INTO postula (id, quien, puesto, r, destino, t) VALUES (99, ?, 'web', '{}', 'dra', ?)", OTRO, AHORA);
+  P.decidir(o, { id: 99, g: P.GUILD_DRA, estado: 'a', por: STAFF }, AHORA);
+  const rq = (cuerpo) => ({ json: async () => cuerpo });
+  const mu = await json(await P.ruta(rq({ accion: 'mudar' }), env));
+  const fil = sql.exec('SELECT canal, msg, estado FROM postula_envio WHERE id = 99').toArray()[0];
+  ok(mu.ok && mu.movidas === 1 && mu.viejas.join() === '950000000000009999' && fil.canal === HILO && fil.msg !== '950000000000009999' && fil.estado === 'a'
+    && dc.slice(-3).some((x) => x.metodo === 'POST' && x.u.includes('/channels/' + HILO + '/') && JSON.stringify(x.cuerpo).includes('Aceptada')),
+  'mudar: la ficha del canal público se copia al hilo con cómo está (aceptada), su fila apunta ahí y la vieja queda para borrar', JSON.stringify(mu));
+
   // olvidar y la limpieza
   P.olvidar(o, QUIEN);
   ok(!sql.exec('SELECT 1 FROM postula WHERE quien = ?', QUIEN).toArray().length && !sql.exec('SELECT 1 FROM postula_envio WHERE id = ?', id).toArray().length,
     '«olvidarme»: sus postulaciones y sus fichas se van');
-  ok(P.limpiar(o, AHORA + 91 * P.DIA) === 1 && !sql.exec('SELECT 1 FROM postula').toArray().length, 'a los 90 días se borran solas');
+  ok(P.limpiar(o, AHORA + 91 * P.DIA) >= 1 && !sql.exec('SELECT 1 FROM postula').toArray().length, 'a los 90 días se borran solas');
 }
 
 console.log(fallas ? `\n  🔴 postulaciones: ${fallas} mal, ${bien} bien\n` : `\n  ✅ postulaciones: ${bien} bien\n`);
