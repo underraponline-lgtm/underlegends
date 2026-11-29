@@ -298,6 +298,8 @@ export function listoMsg(o) {
   else if (x.pago === 'pendiente') ls.push('🎁 Verifícate para cobrar tu premio, un ' + D.fuerte('Dragón Drop') + ': cuando estés, toca «Cobrar mi drop».');
   dentro.push(V.T(D.titulo('Bienvenido a DRA', { g, emoji: D.e('hurra', g), nivel: 3 }) + '\n' + D.puntos(ls, { g })));
   const ps = pasos(x.busca, L, x.ev, g);
+  const lp = lineaParecidos(x.parecidos, x.busca);
+  if (lp) dentro.push(V.T(lp));
   if (ps.length) dentro.push(V.T(D.linea(g) + '\n' + D.fuerte('Tus próximos pasos') + '\n' + D.puntos(ps.map((p) => p.linea), { g })));
   const accion = [esId(x.canal) && esId(x.msg) ? V.enlace('Ver mi presentación', canalUrl(g, x.canal) + '/' + x.msg, '↗️') : null,
     x.pago === 'nuevo' ? botonAbrir(quien) : x.pago === 'pendiente' ? botonCobrar(quien, L.verificar) : null,
@@ -503,6 +505,9 @@ export function presentateTablas(sql) {
   sql.exec('CREATE TABLE IF NOT EXISTS presentate (quien TEXT PRIMARY KEY, real INTEGER NOT NULL DEFAULT 0, msg TEXT NOT NULL DEFAULT \'\', ' +
     "canal TEXT NOT NULL DEFAULT '', t INTEGER, pago INTEGER NOT NULL DEFAULT 0, t_pago INTEGER, t_resp INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID");
   sql.exec('CREATE INDEX IF NOT EXISTS presentate_pend ON presentate (real, pago)');
+  // 👥 (28/11/2026) lo que busca, en categorías (`,competir,cypher,`): para «N personas buscan lo mismo que tú». Es la
+  // opción que eligió (una de cuatro palabras), no lo que escribió: el texto sigue sin guardarse
+  try { sql.exec("ALTER TABLE presentate ADD COLUMN busca TEXT NOT NULL DEFAULT ''"); } catch (e) { /* ya estaba */ }
 }
 const fila = (o, q, ...p) => o.sql.exec(q, ...p).toArray()[0] || null;
 
@@ -526,6 +531,35 @@ function hayLugar(o, ahora) {
   o.guardar('prs_hora', { h, n: n + 1 });
   return true;
 }
+// ═══ 👥 «N PERSONAS BUSCAN LO MISMO QUE TÚ» (28/11/2026) ════════════════════════════════════════════════════════════
+// Dlx: «que después de presentarte la IA te presente a personas similares con gustos similares… quizás eso sea demasiado…
+// que al final te diga un número aleatorio que X personas comparten tus gustos». El número NO es aleatorio: es cuántos de
+// los que se presentaron eligieron algo de lo mismo en «¿Qué buscas?» (inventarlo sería mentirle a quien recién llega). Con
+// menos de `PARECIDOS_MIN` no se dice nada: «1 persona» no invita a nada (como el umbral de 3 de los puestos).
+export const PARECIDOS_MIN = 3;
+/** `,competir,cypher,` (sólo las cuatro de `BUSCA`, en su orden). Pura. */
+export const buscaFila = (busca) => {
+  const xs = Object.keys(BUSCA).filter((k) => (Array.isArray(busca) ? busca.map(String) : []).includes(k));
+  return xs.length ? ',' + xs.join(',') + ',' : '';
+};
+/** Cuántos OTROS se presentaron buscando algo de lo mismo. 0 sin nada que comparar */
+export function parecidos(o, quien, busca) {
+  const xs = buscaFila(busca).split(',').filter(Boolean);
+  if (!xs.length) return 0;
+  try {
+    const f = fila(o, 'SELECT COUNT(*) AS n FROM presentate WHERE real = 1 AND quien <> ? AND (' + xs.map(() => 'busca LIKE ?').join(' OR ') + ')',
+      quien, ...xs.map((x) => '%,' + x + ',%'));
+    return f ? Number(f.n) || 0 : 0;
+  } catch (e) { return 0; }
+}
+/** La línea: «👥 12 personas de DRA buscan lo mismo que tú (competir y cypher).» o '' con pocas. Pura. */
+export function lineaParecidos(n, busca) {
+  const xs = buscaFila(busca).split(',').filter(Boolean);
+  if (!xs.length || !(Number(n) >= PARECIDOS_MIN)) return '';
+  const que = xs.length === 1 ? xs[0] : xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1];
+  return '👥 ' + D.fuerte(n + ' personas') + ' de DRA buscan lo mismo que tú (' + que + '). Salúdalas en preséntate.';
+}
+
 /** Le da el drop, una vez: la fila dice si ya cobró; `dropDar()` no repite el origen. `true` si lo dio ahora */
 function pagar(o, quien, ahora) {
   const f = fila(o, 'SELECT pago FROM presentate WHERE quien = ? AND real = 1', quien);
@@ -565,23 +599,27 @@ export function pedir(o, d, ahora = Date.now(), dueno = '') {
     if (ahora - Number(f.t_resp) < OTRA_MS) return { estado: 'espera', por: 'otra' };
     if (!d.modal && !hayLugar(o, ahora)) return { estado: 'nada', por: 'hora' };
     o.sql.exec('UPDATE presentate SET t_resp = ? WHERE quien = ?', ahora, quien);
+    if (buscaFila(d.busca)) o.sql.exec('UPDATE presentate SET busca = ? WHERE quien = ?', buscaFila(d.busca), quien);
     let pago = Number(f.pago) === 1 ? 'ya' : 'pendiente';
     if (pago === 'pendiente' && ver && pagar(o, quien, ahora)) pago = 'nuevo';
-    if (!d.modal && pago === 'nuevo') aSuBuzon(o, quien, pago, d.busca, base.ev, ahora);
-    return Object.assign({ estado: 'otra', pago }, base);
+    const par = parecidos(o, quien, d.busca);
+    if (!d.modal && pago === 'nuevo') aSuBuzon(o, quien, pago, d.busca, base.ev, ahora, par);
+    return Object.assign({ estado: 'otra', pago, parecidos: par }, base);
   }
   // 📝 desde el formulario el lugar ya se contó en `estado()` (con `reservar`), antes de publicar la presentación
   if (!d.modal && !hayLugar(o, ahora)) return { estado: 'nada', por: 'hora' };
   o.sql.exec('INSERT INTO presentate (quien, real, msg, canal, t, pago, t_resp) VALUES (?, 1, ?, ?, ?, 0, ?) ON CONFLICT(quien) DO UPDATE SET ' +
     'real = 1, msg = excluded.msg, canal = excluded.canal, t = excluded.t, pago = 0, t_resp = excluded.t_resp', quien, msg, c, ahora, ahora);
+  if (buscaFila(d.busca)) o.sql.exec('UPDATE presentate SET busca = ? WHERE quien = ?', buscaFila(d.busca), quien);
   // ✋ para «Lo recibo yo» del aviso de los recibidores: la fila del recibidor (`rcb:<msg>`), con la etiqueta `presento`,
   // que sus frenos no cuentan (como la de `entro`). Si la tabla no está, el aviso va igual y el botón dice «vieja»
   try {
     o.sql.exec("INSERT OR REPLACE INTO rcb_pregunta (msg, nuevo, canal, etiqueta, t) VALUES (?, ?, ?, 'presento', ?)", msg, quien, c, ahora);
   } catch (e) { /* sin el recibidor */ }
   const pago = ver && pagar(o, quien, ahora) ? 'nuevo' : 'pendiente';
-  if (!d.modal) aSuBuzon(o, quien, pago, d.busca, base.ev, ahora);
-  return Object.assign({ estado: 'nuevo', pago }, base);
+  const par = parecidos(o, quien, d.busca);
+  if (!d.modal) aSuBuzon(o, quien, pago, d.busca, base.ev, ahora, par);
+  return Object.assign({ estado: 'nuevo', pago, parecidos: par }, base);
 }
 
 // ═══ 📬 LO PERSONAL VA A SU BUZÓN, NO AL CANAL (28/11/2026, Dlx: «que este mensaje no aparezca en preséntate. La cosa es que
@@ -600,7 +638,13 @@ const PASO_CORTO = {
   comunidad: ['Para conocer gente: charla en #conversacion y busca una crew.', URL_CREWS],
 };
 /** Lo que dice su aviso: `{titulo, cuerpo, url}` (pagó, o pendiente hasta verificarse). Pura. */
-export function avisoBuzon(pago, busca = [], ev = 0) {
+export function avisoBuzon(pago, busca = [], ev = 0, par = 0) {
+  const a = avisoBuzonBase(pago, busca, ev);
+  // (la campana muestra texto plano: sin el subrayado de `D.fuerte`)
+  const l = lineaParecidos(par, busca).replace(/\*\*|__/g, '');
+  return l ? Object.assign(a, { cuerpo: a.cuerpo + '\n' + l }) : a;
+}
+function avisoBuzonBase(pago, busca = [], ev = 0) {
   const k = (busca || []).find((b) => PASO_CORTO[b]) || 'competir';
   const [paso, url] = PASO_CORTO[k];
   const nuevo = k === 'competir' && Number(ev) <= NUEVOS_EV ? ' ¿Primera vez? Anótate en el Evento de Nuevos.' : '';
@@ -611,9 +655,9 @@ export function avisoBuzon(pago, busca = [], ev = 0) {
   return { titulo: '🙋 Te presentaste en DRA', cuerpo: '¡Gracias! Tu Dragón Drop por presentarte ya es tuyo: ábrelo con el botón.\n'
     + paso + nuevo, url };
 }
-function aSuBuzon(o, quien, pago, busca, ev, ahora) {
+function aSuBuzon(o, quien, pago, busca, ev, ahora, par = 0) {
   if (pago !== 'nuevo' && pago !== 'pendiente') return;
-  const a = avisoBuzon(pago, Array.isArray(busca) ? busca.map(String).filter((b) => BUSCA[b]) : [], ev);
+  const a = avisoBuzon(pago, Array.isArray(busca) ? busca.map(String).filter((b) => BUSCA[b]) : [], ev, par);
   try { o.aBandeja(quien, BANDEJA_CLAVE, BANDEJA_TIPO, a.titulo, a.cuerpo, a.url, '', ahora); } catch (e) { /* sin la bandeja: la reacción ya salió */ }
 }
 
@@ -829,7 +873,8 @@ export async function publicarModal(i, env, H, f, quien, ahora = Date.now()) {
   const saludo = esId(C.conversacion) ? C.conversacion : c;
   const post = await discord(env, 'POST', '/channels/' + c + '/messages', presentacionMsg({ quien, f, saludo }));
   if (!post || !esId(post.id)) return V.avisoMsg(TXT_FALLO);
-  const r = await alObjeto(env, 'presentate-pedir', { quien, msg: String(post.id), canal: c, real: true, miembro: esMiembro(i), modal: true });
+  const r = await alObjeto(env, 'presentate-pedir', { quien, msg: String(post.id), canal: c, real: true, miembro: esMiembro(i), modal: true,
+    busca: f.busca });
   if (!r || r.error) return V.avisoMsg(TXT_FALLO);
   if (r.estado !== 'nuevo' && r.estado !== 'otra') return yaMsg({ canal: c, msg: post.id });
   const links = { verificar: C.verificar, eventos: C.eventos, nuevos: C.nuevos, primeros: C.primeros, conversacion: C.conversacion, crews: C.crews };
@@ -838,5 +883,6 @@ export async function publicarModal(i, env, H, f, quien, ahora = Date.now()) {
       avisoRecibidores([{ nuevo: quien, msg: String(post.id), canal: c, aka: f.aka, pais: f.pais, busca: f.busca, saludo }]));
   }
   // 📬 en el canal queda SÓLO la presentación: lo suyo, en el efímero
-  return listoMsg({ quien, canal: c, msg: String(post.id), carta, verificado: !!r.verificado, pago: r.pago, busca: f.busca, links, ev: r.ev });
+  return listoMsg({ quien, canal: c, msg: String(post.id), carta, verificado: !!r.verificado, pago: r.pago, busca: f.busca, links, ev: r.ev,
+    parecidos: r.parecidos });
 }

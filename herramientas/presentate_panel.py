@@ -5,6 +5,13 @@
     python herramientas/presentate_panel.py --vista CARPETA  además dibuja el cartel y deja el texto ahí, sin tocar Discord
     python herramientas/presentate_panel.py --publicar       lo publica UNA vez y lo fija (o pone al día el que ya está)
     python herramientas/presentate_panel.py --auto           el self-check, sin red ni navegador
+    python herramientas/presentate_panel.py --abajo          arma grabador/presentate_panel.js: el panel que el grabador
+                                                             vuelve a poner ABAJO de todo (sube el cartel a R2)
+
+📌 SIEMPRE ABAJO (28/11/2026, Dlx: «que sea un sticky message, y no pongas la imagen o borra el texto, estoy pensando en
+cuál»). El fijado se queda; además el grabador (`PanelAbajo` de grabador/presentate.js) pone el panel al final del canal
+después de cada presentación y borra el suyo de antes. Lleva DOS versiones, `sin_imagen` (el texto y los botones) y
+`sin_texto` (el cartel y los botones), y `MODO` dice cuál sale: se cambia acá y se vuelve a correr `--abajo`.
 
 Por qué: en •「🙋」preséntate la gente escribe quién es y nadie le contesta. El panel fijado trae la plantilla corta para
 copiar (🔽 sencilla desde la tarde del 28/11/2026: AKA · País · ¿Qué buscas? y «Algo más de ti» opcional), el botón
@@ -114,6 +121,60 @@ def cuerpo(p, verificar=''):
                  'emoji': {'name': '📖'}})
     return {'content': texto(p, verificar), 'embeds': [], 'attachments': [{'id': 0, 'filename': ADJUNTO}],
             'allowed_mentions': {'parse': []}, 'components': [{'type': 1, 'components': bots}]}
+
+
+#: 📌 cuál versión baja el grabador: 'sin_imagen' (el texto y los botones) o 'sin_texto' (el cartel y los botones). Dlx elige
+MODO = 'sin_imagen'
+ABAJO_JS = os.path.join(BASE, 'grabador', 'presentate_panel.js')
+
+
+def abajo(p, verificar='', cartel_url=''):
+    """Las dos versiones del panel de abajo, en Components V2 (la imagen va por URL: el grabador no dibuja). Pura."""
+    bots = cuerpo(p, verificar)['components']
+    v2 = 1 << 15
+    out = {'sin_imagen': {'flags': v2, 'allowed_mentions': {'parse': []},
+                          'components': [{'type': 10, 'content': texto(p, verificar)}] + bots}}
+    if cartel_url:
+        out['sin_texto'] = {'flags': v2, 'allowed_mentions': {'parse': []},
+                            'components': [{'type': 12, 'items': [{'media': {'url': cartel_url}, 'description': 'Preséntate y gana un Dragón Drop'}]}] + bots}
+    return out
+
+
+def escribir_abajo(versiones, modo=MODO, ruta=ABAJO_JS):
+    """`grabador/presentate_panel.js` (el grabador se despliega sólo con sus *.js: un .json no viaja)."""
+    if modo not in versiones:
+        raise SystemExit('🔴 no hay versión «%s» (hay: %s)' % (modo, ', '.join(versiones)))
+    txt = ('// 📌 GENERADO por `python herramientas/presentate_panel.py --abajo` (no se edita a mano): el panel de preséntate que\n'
+           '// el grabador vuelve a poner abajo de todo (`PanelAbajo` de presentate.js). `MODO` lo elige Dlx.\n'
+           'export const MODO = %s;\n'
+           'export const VERSIONES = %s;\n') % (json.dumps(modo), json.dumps(versiones, ensure_ascii=False, indent=1))
+    with io.open(ruta, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(txt)
+    return ruta
+
+
+def armar_abajo():
+    """Busca el canal de verificación, sube el cartel a R2 (con su huella en el nombre) y escribe las dos versiones."""
+    import hashlib
+    import tempfile
+    import requests
+    cab = {'Authorization': 'Bot ' + _token(), 'User-Agent': UA}
+    r = requests.get('%s/guilds/%s/channels' % (API, GUILD), headers=cab, timeout=20)
+    if r.status_code != 200:
+        print('🔴 Discord no me dio los canales de DRA (%s)' % r.status_code)
+        return 1
+    ver = canal_de(r.json(), VERIFICAR)
+    import subir_cartas as SC
+    png = open(cartel(os.path.join(tempfile.mkdtemp(), ADJUNTO)), 'rb').read()
+    clave = 'paneles/presentate-%s.png' % hashlib.sha1(png).hexdigest()[:10]
+    url = '%s/%s' % (SC.PUBLICA, clave)
+    if requests.head(url, timeout=20).status_code != 200:
+        rr = SC.sesion().put('%s/objects/%s' % (SC.API, clave), data=png, headers={'Content-Type': 'image/png'}, timeout=60)
+        if SC._ok(rr, clave) is None:
+            print('🔴 el cartel no subió a R2')
+            return 1
+    print('✅ %s (modo %s · cartel %s)' % (escribir_abajo(abajo(plantilla(), ver['id'] if ver else '', url)), MODO, clave))
+    return 0
 
 
 def el_panel(fijados, bot_id):
@@ -247,6 +308,15 @@ def _self_check():
            {'id': '3', 'author': {'id': '5'}, 'attachments': [{'filename': ADJUNTO}]}]
     ok((el_panel(fij, '5') or {}).get('id') == '3' and el_panel(fij[:2], '5') is None,
        'el panel que ya está: el fijado DEL BOT con su adjunto (no el de otro, ni otro del bot)')
+    ab = abajo(p, '1506094409438199988', 'https://x.r2.dev/paneles/presentate-1.png')
+    ok(set(ab) == {'sin_imagen', 'sin_texto'} and MODO in ab, 'el panel de abajo: las dos versiones (sin la imagen, sin el texto) y `MODO` es una')
+    ok(not any(c['type'] == 12 for c in ab['sin_imagen']['components']) and not any(c['type'] == 10 for c in ab['sin_texto']['components'])
+       and all(json.dumps(v).count('prs:modal') == 1 for v in ab.values()) and all(v['allowed_mentions'] == {'parse': []} for v in ab.values()),
+       'sin_imagen no trae el cartel, sin_texto no trae el texto; las dos con «Presentarme» y sin que suene nadie')
+    ok(set(abajo(p, '', '')) == {'sin_imagen'}, 'sin el cartel en R2, sólo la de texto (sin dato no hay pieza)')
+    if os.path.exists(ABAJO_JS):
+        s = io.open(ABAJO_JS, encoding='utf-8').read()
+        ok('export const MODO = "%s";' % MODO in s, 'grabador/presentate_panel.js está con el MODO de acá (si no: --abajo)')
     print('todo ok' if not fallas else '%d fallas' % fallas)
     return 1 if fallas else 0
 
@@ -254,6 +324,8 @@ def _self_check():
 if __name__ == '__main__':
     if '--auto' in sys.argv:
         sys.exit(_self_check())
+    if '--abajo' in sys.argv:
+        sys.exit(armar_abajo())
     v = ''
     if '--vista' in sys.argv:
         i = sys.argv.index('--vista')

@@ -65,28 +65,326 @@ export const CATALOGO = {
     "corazon": "<:CorazonLleno:1529338625215434943>"
   },
   "uni": {
-    "punto": "▫️", "rosa": "🔸", "celeste": "🔹", "espacio": " ", "ul": "🐉", "dragon": "🐉", "corona": "👑", "mic": "🎙️",
-    "check": "✅", "estrella": "⭐", "fuego": "🔥", "flecha": "➜", "aplausos": "👏", "hurra": "🎉", "reloj": "⏰",
-    "calendario": "📅", "anuncio": "📣", "evento": "🎤", "usuario": "👤", "info": "ℹ️", "reglas": "📜", "socio": "🤝",
-    "checkb": "☑️", "trofeo1": "🥇", "trofeo2": "🥈", "trofeo3": "🥉", "campana": "🔔", "dinero": "💰", "vs": "⚔️",
+    "punto": "▫️",
+    "rosa": "🔸",
+    "celeste": "🔹",
+    "espacio": " ",
+    "ul": "🐉",
+    "dragon": "🐉",
+    "corona": "👑",
+    "mic": "🎙️",
+    "check": "✅",
+    "estrella": "⭐",
+    "fuego": "🔥",
+    "flecha": "➜",
+    "aplausos": "👏",
+    "hurra": "🎉",
+    "reloj": "⏰",
+    "calendario": "📅",
+    "anuncio": "📣",
+    "evento": "🎤",
+    "usuario": "👤",
+    "info": "ℹ️",
+    "reglas": "📜",
+    "socio": "🤝",
+    "checkb": "☑️",
+    "trofeo1": "🥇",
+    "trofeo2": "🥈",
+    "trofeo3": "🥉",
+    "campana": "🔔",
+    "dinero": "💰",
+    "vs": "⚔️",
     "corazon": "❤️"
   },
   "app": {},
   "titulos": {
-    "BIENVENIDO A DRA": [[["BIENVENIDO A", "blanco"]], [["DRA", "magenta"]]],
-    "TU BUZÓN": [[["TU ", "blanco"], ["BUZÓN", "magenta"]]],
-    "TU DROP DEL DÍA": [[["TU DROP", "blanco"]], [["DEL DÍA", "magenta"]]],
-    "LA VITRINA DE HOY": [[["LA VITRINA", "blanco"]], [["DE HOY", "magenta"]]],
-    "TU PASE": [[["TU ", "blanco"], ["PASE", "magenta"]]],
-    "TUS TAREAS": [[["TUS ", "blanco"], ["TAREAS", "magenta"]]],
-    "EL TRACK": [[["EL ", "blanco"], ["TRACK", "magenta"]]],
-    "PARA LOS NUEVOS": [[["PARA LOS", "blanco"]], [["NUEVOS", "magenta"]]],
-    "DE REGRESO": [[["DE ", "blanco"], ["REGRESO", "magenta"]]],
-    "TIERS Y BENEFICIOS": [[["TIERS Y", "blanco"]], [["BENEFICIOS", "magenta"]]],
-    "CÓMO FUNCIONAN LAS CREWS": [[["CÓMO FUNCIONAN", "blanco"]], [["LAS CREWS", "magenta"]]],
-    "CÓMO FUNCIONA": [[["CÓMO", "blanco"]], [["FUNCIONA", "magenta"]]]
+    "BIENVENIDO A DRA": [
+      [
+        [
+          "BIENVENIDO A",
+          "blanco"
+        ]
+      ],
+      [
+        [
+          "DRA",
+          "magenta"
+        ]
+      ]
+    ],
+    "TU BUZÓN": [
+      [
+        [
+          "TU ",
+          "blanco"
+        ],
+        [
+          "BUZÓN",
+          "magenta"
+        ]
+      ]
+    ],
+    "TU DROP DEL DÍA": [
+      [
+        [
+          "TU DROP",
+          "blanco"
+        ]
+      ],
+      [
+        [
+          "DEL DÍA",
+          "magenta"
+        ]
+      ]
+    ],
+    "LA VITRINA DE HOY": [
+      [
+        [
+          "LA VITRINA",
+          "blanco"
+        ]
+      ],
+      [
+        [
+          "DE HOY",
+          "magenta"
+        ]
+      ]
+    ],
+    "TU PASE": [
+      [
+        [
+          "TU ",
+          "blanco"
+        ],
+        [
+          "PASE",
+          "magenta"
+        ]
+      ]
+    ],
+    "TUS TAREAS": [
+      [
+        [
+          "TUS ",
+          "blanco"
+        ],
+        [
+          "TAREAS",
+          "magenta"
+        ]
+      ]
+    ],
+    "EL TRACK": [
+      [
+        [
+          "EL ",
+          "blanco"
+        ],
+        [
+          "TRACK",
+          "magenta"
+        ]
+      ]
+    ],
+    "PARA LOS NUEVOS": [
+      [
+        [
+          "PARA LOS",
+          "blanco"
+        ]
+      ],
+      [
+        [
+          "NUEVOS",
+          "magenta"
+        ]
+      ]
+    ],
+    "DE REGRESO": [
+      [
+        [
+          "DE ",
+          "blanco"
+        ],
+        [
+          "REGRESO",
+          "magenta"
+        ]
+      ]
+    ],
+    "TIERS Y BENEFICIOS": [
+      [
+        [
+          "TIERS Y",
+          "blanco"
+        ]
+      ],
+      [
+        [
+          "BENEFICIOS",
+          "magenta"
+        ]
+      ]
+    ],
+    "CÓMO FUNCIONAN LAS CREWS": [
+      [
+        [
+          "CÓMO FUNCIONAN",
+          "blanco"
+        ]
+      ],
+      [
+        [
+          "LAS CREWS",
+          "magenta"
+        ]
+      ]
+    ],
+    "CÓMO FUNCIONA": [
+      [
+        [
+          "CÓMO",
+          "blanco"
+        ]
+      ],
+      [
+        [
+          "FUNCIONA",
+          "magenta"
+        ]
+      ]
+    ]
   },
-  "fichas": {}
+  "fichas": {
+    "BIENVENIDO A DRA": [
+      [
+        "<:t_bienvenidoadra_00_fd65f:1576425757880750094>",
+        "<:t_bienvenidoadra_01_f4237:1576425765711388753>",
+        "<:t_bienvenidoadra_02_b4dc7:1576425773047357500>",
+        "<:t_bienvenidoadra_03_c7f93:1576425780605624402>"
+      ],
+      [
+        "<:t_bienvenidoadra_10_76bfe:1576425788775858348>",
+        "<:t_bienvenidoadra_11_6789d:1576425799886708777>"
+      ]
+    ],
+    "TU BUZÓN": [
+      [
+        "<:t_tubuzon_00_70be9:1576425807780249811>",
+        "<:t_tubuzon_01_95ee6:1576425815766343690>",
+        "<:t_tubuzon_02_5cf13:1576425825161576519>"
+      ]
+    ],
+    "TU DROP DEL DÍA": [
+      [
+        "<:t_tudropdeldia_00_676ff:1576425834082734292>",
+        "<:t_tudropdeldia_01_842eb:1576425843641548891>",
+        "<:t_tudropdeldia_02_0571d:1576425851073855528>"
+      ],
+      [
+        "<:t_tudropdeldia_10_e9ef6:1576425859328254012>",
+        "<:t_tudropdeldia_11_3287b:1576425867305951372>",
+        "<:t_tudropdeldia_12_504b4:1576425875426119832>"
+      ]
+    ],
+    "LA VITRINA DE HOY": [
+      [
+        "<:t_lavitrinadehoy_00_1c9a7:1576425883768459484>",
+        "<:t_lavitrinadehoy_01_3006f:1576425891771453551>",
+        "<:t_lavitrinadehoy_02_bd4fa:1576425898713030691>",
+        "<:t_lavitrinadehoy_03_eb9f3:1576425909127356487>"
+      ],
+      [
+        "<:t_lavitrinadehoy_10_82fdd:1576425916920238101>",
+        "<:t_lavitrinadehoy_11_8985b:1576425924381904916>",
+        "<:t_lavitrinadehoy_12_63c0c:1576425932334436504>"
+      ]
+    ],
+    "TU PASE": [
+      [
+        "<:t_tupase_00_3ae69:1576425940198887626>",
+        "<:t_tupase_01_3c59e:1576425951057944716>",
+        "<:t_tupase_02_48165:1576425961178669066>"
+      ]
+    ],
+    "TUS TAREAS": [
+      [
+        "<:t_tustareas_00_ef241:1576425969710014534>",
+        "<:t_tustareas_01_7849e:1576425977725325372>",
+        "<:t_tustareas_02_09d8e:1576425986524971083>",
+        "<:t_tustareas_03_7de92:1576425995039277126>"
+      ]
+    ],
+    "EL TRACK": [
+      [
+        "<:t_eltrack_00_92eb8:1576426002664394837>",
+        "<:t_eltrack_01_9412f:1576426011078299658>",
+        "<:t_eltrack_02_7f037:1576426019043147796>"
+      ]
+    ],
+    "PARA LOS NUEVOS": [
+      [
+        "<:t_paralosnuevos_00_d67e9:1576426028522537070>",
+        "<:t_paralosnuevos_01_d65f9:1576426036046991430>",
+        "<:t_paralosnuevos_02_7d160:1576426044997767229>"
+      ],
+      [
+        "<:t_paralosnuevos_10_b3496:1576426052857896962>",
+        "<:t_paralosnuevos_11_0c74e:1576426061212684431>",
+        "<:t_paralosnuevos_12_e67ef:1576426070574637160>"
+      ]
+    ],
+    "DE REGRESO": [
+      [
+        "<:t_deregreso_00_68597:1576426080401629275>",
+        "<:t_deregreso_01_0201b:1576426089859907646>",
+        "<:t_deregreso_02_81c96:1576426098261233765>",
+        "<:t_deregreso_03_27be2:1576426106167238808>"
+      ]
+    ],
+    "TIERS Y BENEFICIOS": [
+      [
+        "<:t_tiersybenefici_00_e8fd1:1576426114300252271>",
+        "<:t_tiersybenefici_01_10cc4:1576426122143465642>",
+        "<:t_tiersybenefici_02_4703c:1576426129789554758>"
+      ],
+      [
+        "<:t_tiersybenefici_10_eecbd:1576426137595289741>",
+        "<:t_tiersybenefici_11_b5653:1576426150681378826>",
+        "<:t_tiersybenefici_12_5e208:1576426159745540136>",
+        "<:t_tiersybenefici_13_e67ef:1576426168704573510>"
+      ]
+    ],
+    "CÓMO FUNCIONAN LAS CREWS": [
+      [
+        "<:t_comofuncionanl_00_543eb:1576426176035954738>",
+        "<:t_comofuncionanl_01_1f31a:1576426183401279489>",
+        "<:t_comofuncionanl_02_d472e:1576426190280065184>",
+        "<:t_comofuncionanl_03_1161a:1576426197447872635>",
+        "<:t_comofuncionanl_04_f7cf0:1576426205920497875>",
+        "<:t_comofuncionanl_05_889c9:1576426214737055925>"
+      ],
+      [
+        "<:t_comofuncionanl_10_3a471:1576426223351894088>",
+        "<:t_comofuncionanl_11_b9d6a:1576426231254221021>",
+        "<:t_comofuncionanl_12_1aa67:1576426238136811560>",
+        "<:t_comofuncionanl_13_ceacc:1576426245401612298>"
+      ]
+    ],
+    "CÓMO FUNCIONA": [
+      [
+        "<:t_comofunciona_00_eb23f:1576426253161078894>",
+        "<:t_comofunciona_01_b82a1:1576426261083983954>"
+      ],
+      [
+        "<:t_comofunciona_10_4729d:1576426269225255023>",
+        "<:t_comofunciona_11_e1944:1576426277013823550>",
+        "<:t_comofunciona_12_1b346:1576426283502534769>"
+      ]
+    ]
+  }
 };
 // DECO:fin
 

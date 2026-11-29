@@ -65,7 +65,8 @@ const td = B.textoDeco(C);
 ok(td.includes('<:D_PuntoBlanco_UL:991475664358219857>') && td.includes('▬▬▬') && td.includes('**__sin malas vibras__**') && td.includes('*__nadie se va a burlar de ti__*')
   && td.split('\n').filter((l) => l.startsWith('> <:D_PuntoBlanco_UL:')).length === B.PARRAFOS.length,
 '🎀 con el estilo de la bienvenida de DRA: un punto blanco por párrafo, la línea y el énfasis (**__negrita subrayada__**, *__cursiva subrayada__*)');
-ok(td.length < 3900 && (td.match(/<a?:\w+:\d+>/g) || []).length <= 12, 'y entra con aire: menos de 3.900 letras y no más de 12 emojis propios', td.length + ' letras');
+// (los cuadraditos del título, `t_…` de herramientas/emojis_deco.py, son el título: no cuentan como decoración)
+ok(td.length < 3900 && (td.match(/<a?:(?!t_)\w+:\d+>/g) || []).length <= 12, 'y entra con aire: menos de 3.900 letras y no más de 12 emojis propios (sin el título)', td.length + ' letras');
 if (fs.existsSync(path.join(AQUI, '..', 'bot', 'deco.js'))) {
   ok(fs.readFileSync(path.join(AQUI, 'deco.js'), 'utf8').replace(/\r\n/g, '\n') === fs.readFileSync(path.join(AQUI, '..', 'bot', 'deco.js'), 'utf8').replace(/\r\n/g, '\n'),
     'grabador/deco.js es la MISMA que bot/deco.js (el grabador se despliega sin bot/)');

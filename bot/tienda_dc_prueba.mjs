@@ -319,5 +319,23 @@ ok(av.includes("'/avisos/tienda-discord': 'POST'") && av.includes("ruta === '/av
 const fuente = fs.readFileSync(path.join(AQUI, 'tienda_dc.js'), 'utf-8');
 ok(!/catalogo\.json|privado\//.test(fuente.replace(/\/\/.*$/gm, '')), 'el módulo no lee el catálogo privado: lo tiene el objeto');
 
+// 📦 el 413 de Discord (28/11/2026, los fondos: «Request entity too large» con 40 imágenes): se repite con menos galerías
+{
+  const m = { flags: V.V2, components: [V.caja(1, [V.galeria('https://x/f.png'), V.T('a'), V.galeria('https://x/1.png'), V.galeria('https://x/2.png'), V.galeria('https://x/3.png')])] };
+  const g = (x) => V.piezas(x, 12).length;
+  ok(g(TDC.achicar(m)) === 3 && g(m) === 4 && TDC.achicar(TDC.achicar(TDC.achicar(m))).components[0].components[0].type === 12
+    && TDC.achicar(TDC.achicar(TDC.achicar(TDC.achicar(m)))) === null, 'achicar: saca la última galería, nunca la franja de arriba, y sin más da null');
+  const vistos = [];
+  globalThis.fetch = async (u, op) => {
+    const b = JSON.parse(op.body);
+    vistos.push(g(b));
+    return g(b) > 2 ? new Response('{}', { status: 413 }) : new Response(JSON.stringify({ id: '777' }), { status: 200 });
+  };
+  const st = { canal: TDC.CANAL, msgs: {}, firmas: {} };
+  const r = await TDC.aplicar({ env: { DISCORD_TOKEN: 'x' } }, st, [{ k: 'fondos', m }]);
+  ok(vistos.join() === '4,3,2' && st.msgs.fondos === '777' && st.firmas.fondos === TDC.firma(m) && r.hechos[0][1] === 'nuevo',
+    '413: se manda otra vez con una galería menos hasta que entra, y queda la firma del mensaje entero', vistos.join());
+}
+
 console.log(`\n${fallas ? '🔴' : '✅'} tienda_dc: ${bien} bien, ${fallas} mal`);
 process.exit(fallas ? 1 : 0);

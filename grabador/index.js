@@ -60,7 +60,7 @@ import { AhoraMismo } from './ahora.js';
 import { Recibidor, GUILD_DRA as GUILD_RECIBIDOR } from './recibidor.js';
 import { Fallas, motivoDe, textoFalla } from './entrada.js';
 import { Bienvenida, cacheMiembros, filtrarPaquetes } from './bienvenida.js';
-import { Presentate } from './presentate.js';
+import { Presentate, PanelAbajo } from './presentate.js';
 
 const lista = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Boolean);
 const num = (s, d) => (Number.isFinite(Number(s)) && String(s).trim() !== '' ? Number(s) : d);
@@ -1285,6 +1285,18 @@ client.once(Events.ClientReady, async () => {
     client.on(Events.MessageCreate, (m) => { presentate.recibir(m); });
     anotar(`🙋 preséntate: prendido en DRA (canal ${c.escucha ? 'sí' : 'NO ENCONTRADO'} · recibidores ${c.aviso ? 'sí' : 'no'})`
       + ' (PRESENTATE=1 lo prende)');
+  }
+  // 📌 el panel de preséntate siempre abajo (presentate.js `PanelAbajo`, Dlx 28/11/2026: «que sea un sticky message»). No
+  // lee el texto: le alcanza con GuildMessages, que ya pide el recibidor. `PANEL_ABAJO=0` lo apaga
+  if (E.PANEL_ABAJO !== '0' && (MENCION || RECIBIDOR || PRESENTATE)) {
+    const abajo = new PanelAbajo({ client, token: E.DISCORD_TOKEN, anotar });
+    const c = abajo.canales();
+    for (const ev of [Events.ChannelCreate, Events.ChannelUpdate, Events.ChannelDelete]) {
+      client.on(ev, (a, b) => { const x = b || a; if (x && x.guildId === GUILD_RECIBIDOR) abajo.canales(); });
+    }
+    client.on(Events.MessageCreate, (m) => { abajo.recibir(m); });
+    anotar(`📌 panel de preséntate abajo: prendido (canal ${c ? 'sí' : 'NO ENCONTRADO'} · ${abajo.cuerpo ? 'con panel' : 'SIN PANEL'})`
+      + ' (PANEL_ABAJO=0 lo apaga)');
   }
   if (BIENVENIDA) {
     bienvenidas = new Bienvenida({ client, token: E.DISCORD_TOKEN, vigia: VIGIA, clave: claveCiclo(E.DISCORD_TOKEN), anotar });

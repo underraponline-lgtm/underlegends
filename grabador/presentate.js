@@ -15,6 +15,8 @@
 // ⚠️ ANTES DE REACCIONAR SE MIRAN LOS PERMISOS DEL CANAL: cada 403 cuenta contra la IP de Railway.
 // ⚠️ EN EL LOG, SÓLO NÚMEROS: nunca el texto ni el nombre de nadie.
 import { norma, Freno } from './recibidor.js';
+// 📌 el panel de abajo, con sus dos versiones (lo arma herramientas/presentate_panel.py --abajo)
+import * as PANEL from './presentate_panel.js';
 import { deDia, VENTANA_MS } from './bienvenida.js';
 // 🎀 la copia del grabador de bot/deco.js (el grabador se despliega sin bot/)
 import * as D from './deco.js';
@@ -214,5 +216,118 @@ export class Presentate {
       this.anotar('⚠️ preséntate:', String((e && e.message) || e).slice(0, 120));
       return false;
     }
+  }
+}
+
+// ═══ 📌 EL PANEL SIEMPRE ABAJO (28/11/2026) ═════════════════════════════════════════════════════════════════════════
+// Dlx: «Eso de preséntate que sea un sticky message, y no pongas la imagen o borra el texto, estoy pensando en cuál». El
+// fijado se queda (está en los fijados); además, después de cada mensaje del canal —una presentación escrita o la que publica
+// el formulario— el bot vuelve a poner el panel al final y BORRA EL SUYO DE ANTES (sólo los suyos: nunca toca uno ajeno ni
+// el fijado). Así lo primero que ve quien entra es cómo presentarse, debajo de lo que escribieron los demás.
+// · Las dos versiones y cuál sale (`MODO`) vienen de grabador/presentate_panel.js (herramientas/presentate_panel.py --abajo).
+// · Espera `ABAJO_ESPERA_MS` sin mensajes nuevos y baja uno por `ABAJO_ENTRE_MS` como mucho: una oleada no es un panel por
+//   mensaje. El canal tiene modo lento de 300 s, así que casi siempre es uno por presentación.
+// · No necesita leer el texto (no pide Message Content): sólo mira que hubo un mensaje. Prendido salvo `PANEL_ABAJO=0`.
+// · Sin memoria entre reinicios: antes de publicar mira los últimos `ABAJO_MIRA` mensajes y borra los paneles suyos que
+//   haya (los reconoce por «Presentarme», `prs:modal`), así un reinicio no deja dos.
+export const ABAJO_ESPERA_MS = 15 * 1000;
+export const ABAJO_ENTRE_MS = 60 * 1000;
+export const ABAJO_MIRA = 30;
+const PERMISOS_ABAJO = [1n << 10n, 1n << 11n, 1n << 16n];
+/** ¿Es un panel de abajo del bot? (suyo, con «Presentarme» y no fijado: el fijado es el original y se queda). Pura. */
+export function esPanelAbajo(m, yo) {
+  if (!m || !yo) return false;
+  const autor = m.author && (m.author.id || m.author);
+  if (String(autor) !== String(yo) || m.pinned) return false;
+  try { return JSON.stringify(m.components || []).includes('"prs:modal"'); } catch (e) { return false; }
+}
+/** El cuerpo que se publica: la versión de `MODO`, o la de texto si ésa no está. `null` sin panel. Pura. */
+export function cuerpoAbajo(P = PANEL) {
+  const vs = (P && P.VERSIONES) || {};
+  return vs[P && P.MODO] || vs.sin_imagen || null;
+}
+
+export class PanelAbajo {
+  constructor({ client, token, anotar, programar, ahora, panel }) {
+    Object.assign(this, { client, token, anotar: anotar || (() => {}) });
+    this.programar = programar || ((fn, ms) => { const t = setTimeout(fn, ms); if (t.unref) t.unref(); return t; });
+    this.ahora = ahora || (() => Date.now());
+    this.cuerpo = cuerpoAbajo(panel || PANEL);
+    this.canal = '';
+    this.t = null;
+    this.ultima = 0;
+    this.yendo = false;
+    this.cuenta = { bajados: 0, borrados: 0, fallas: 0 };
+  }
+
+  /** El canal que termina en `presentate` (por nombre, como `resolver()`) */
+  canales() {
+    const g = this.client.guilds && this.client.guilds.cache && this.client.guilds.cache.get(GUILD_DRA);
+    this.canal = g ? resolver([...g.channels.cache.values()].map((x) => ({ id: x.id, name: x.name, type: x.type }))).escucha : '';
+    return this.canal;
+  }
+
+  /** Un mensaje del Gateway: si es del canal y no es un panel suyo, programa bajar el panel. Nunca tira */
+  recibir(m) {
+    try {
+      if (!this.cuerpo || !m || !m.guild || m.guild.id !== GUILD_DRA || !m.channel || !this.canal || m.channel.id !== this.canal) return;
+      const yo = this.client.user && this.client.user.id;
+      if (esPanelAbajo(m, yo) || m.system) return;
+      if (this.t) clearTimeout(this.t);
+      const falta = Math.max(ABAJO_ESPERA_MS, this.ultima + ABAJO_ENTRE_MS - this.ahora());
+      this.t = this.programar(() => { this.t = null; this.bajar().catch(() => {}); }, falta);
+    } catch (e) {
+      this.cuenta.fallas++;
+    }
+  }
+
+  async pedir(ruta, op = {}) {
+    return fetch(API + ruta, Object.assign({ signal: AbortSignal.timeout(10000) }, op, {
+      headers: Object.assign({ Authorization: 'Bot ' + this.token }, op.body ? { 'content-type': 'application/json' } : {}) }));
+  }
+
+  /** Publica el panel al final y borra los suyos de antes. Si lo último del canal ya es su panel, nada */
+  async bajar() {
+    if (this.yendo || !this.cuerpo || !SNOW.test(String(this.canal || ''))) return false;
+    this.yendo = true;
+    try {
+      const g = this.client.guilds && this.client.guilds.cache && this.client.guilds.cache.get(GUILD_DRA);
+      const ch = g && g.channels.cache.get(this.canal);
+      const me = g && g.members.me;
+      const perm = ch && me && ch.permissionsFor ? ch.permissionsFor(me) : null;
+      if (!perm || !perm.has(PERMISOS_ABAJO)) { this.cuenta.fallas++; this.anotar('⚠️ panel de preséntate: sin permiso en el canal'); return false; }
+      const yo = this.client.user && this.client.user.id;
+      const r = await this.pedir(`/channels/${this.canal}/messages?limit=${ABAJO_MIRA}`);
+      if (!r.ok) { this.cuenta.fallas++; this.anotar('⚠️ panel de preséntate: no pude leer el canal', r.status); return false; }
+      const ms = await r.json().catch(() => []);
+      const viejos = (Array.isArray(ms) ? ms : []).filter((m) => esPanelAbajo(m, yo));
+      // lo último del canal ya es su panel: no se repite (y se limpian los de más arriba, si quedó alguno)
+      if (ms[0] && esPanelAbajo(ms[0], yo)) {
+        for (const v of viejos.slice(1)) await this.borrar(v.id);
+        return false;
+      }
+      const p = await this.pedir(`/channels/${this.canal}/messages`, { method: 'POST', body: JSON.stringify(this.cuerpo) });
+      if (!p.ok) { this.cuenta.fallas++; this.anotar('⚠️ panel de preséntate: Discord no dejó publicar', p.status); return false; }
+      this.ultima = this.ahora();
+      this.cuenta.bajados++;
+      for (const v of viejos) await this.borrar(v.id);
+      this.anotar(`📌 panel de preséntate: abajo otra vez · van ${this.cuenta.bajados} desde que arranqué`);
+      return true;
+    } catch (e) {
+      this.cuenta.fallas++;
+      this.anotar('⚠️ panel de preséntate:', String((e && e.message) || e).slice(0, 120));
+      return false;
+    } finally {
+      this.yendo = false;
+    }
+  }
+
+  /** Borra UN panel suyo (sólo se llama con los que `esPanelAbajo()` reconoció como del bot) */
+  async borrar(id) {
+    if (!SNOW.test(String(id || ''))) return false;
+    const r = await this.pedir(`/channels/${this.canal}/messages/${id}`, { method: 'DELETE' }).catch(() => null);
+    if (r && (r.ok || r.status === 404)) { this.cuenta.borrados++; return true; }
+    this.cuenta.fallas++;
+    return false;
   }
 }

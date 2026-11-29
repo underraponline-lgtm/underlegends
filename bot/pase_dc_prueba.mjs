@@ -167,11 +167,11 @@ const ayuda = (p) => ({
 const yo = { member: { user: { id: '739338101603696681' } } };
 let r = PD.boton(Object.assign({ data: { custom_id: 'pse:track' }, message: { flags: 0 } }, yo), {}, {}, ayuda(pase(7)));
 const hecho = await r.t();
-ok(llam.join() === 'pensando:pase,pase:739338101603696681' && texto(hecho).includes('El track'),
+ok(llam.join() === 'pensando:pase,pase:739338101603696681' && /El track|:t_eltrack_/.test(texto(hecho)),
   'desde el panel: «un momento» y un mensaje nuevo sólo para quien toca, con SU Pase', llam.join());
 llam.length = 0;
 r = PD.boton(Object.assign({ data: { custom_id: 'pse:tareas' }, message: { flags: V.V2 | V.EFIMERO } }, yo), {}, {}, ayuda(pase(7)));
-ok(llam.join() === 'actualizar:pase' && texto(await r.t()).includes('Tus Tareas'), 'desde un mensaje de estos (efímero): cambia ese mismo');
+ok(llam.join() === 'actualizar:pase' && /Tus Tareas|:t_tustareas_/.test(texto(await r.t())), 'desde un mensaje de estos (efímero): cambia ese mismo');
 llam.length = 0;
 PD.boton(Object.assign({ data: { custom_id: 'pse:otra' } }, yo), {}, {}, ayuda(pase(7)));
 PD.boton({ data: { custom_id: 'pse:pase' } }, {}, {}, ayuda(pase(7)));

@@ -524,8 +524,36 @@ const pedirDc = (o, ruta, metodo, cuerpo) => fetch('https://discord.com/api/v10'
  * Publica o edita lo que cambió, en orden, hasta `tope` pedidos a Discord. Lo que no se pudo queda para la próxima
  * (la firma vieja). `{hechos: [[clave, 'editado'|'nuevo'|'igual'|error]], pedidos}`
  */
+/**
+ * 📦 El mismo mensaje con una galería menos (la última del recuadro; la franja de arriba no se toca), o `null` si no
+ * queda ninguna que sacar. Para el 413 de Discord (28/11/2026: el de los fondos, 40 imágenes y 1,8 MB, «Request entity too
+ * large»): el tope que manda no es sólo cuántas imágenes, también cuánto pesan, y eso no se sabe desde acá. Pura.
+ */
+export function achicar(m) {
+  const x = JSON.parse(JSON.stringify(m));
+  const caja = (x.components || []).find((c) => c.type === 17);
+  const i = caja ? caja.components.map((c) => c.type).lastIndexOf(12) : -1;
+  if (i <= 0) return null;
+  caja.components.splice(i, 1);
+  return x;
+}
+//: cuántas veces se achica un mensaje que da 413 antes de dejarlo para la próxima vuelta
+export const ACHICAR_MAX = 4;
+
 export async function aplicar(o, st, lista, tope = POR_VUELTA) {
   const out = { hechos: [], pedidos: 0 };
+  // un pedido que da 413 se repite con una galería menos (`achicar()`), hasta `ACHICAR_MAX` veces. La firma es la del
+  // mensaje entero: así la próxima vuelta no lo vuelve a editar por eso
+  const enviar = async (ruta, metodo, m0) => {
+    let x = m0, r = null;
+    for (let n = 0; n <= ACHICAR_MAX && x; n++) {
+      if (n) out.pedidos += 1;
+      try { r = await pedirDc(o, ruta, metodo, x); } catch (e) { r = null; }
+      if (!r || r.status !== 413) return r;
+      x = achicar(x);
+    }
+    return r;
+  };
   for (const { k, m } of lista) {
     const f = firma(m);
     if (st.msgs[k] && st.firmas[k] === f) { out.hechos.push([k, 'igual']); continue; }
@@ -533,7 +561,7 @@ export async function aplicar(o, st, lista, tope = POR_VUELTA) {
     let r = null;
     if (st.msgs[k]) {
       out.pedidos += 1;
-      try { r = await pedirDc(o, `/channels/${st.canal}/messages/${st.msgs[k]}`, 'PATCH', m); } catch (e) { r = null; }
+      r = await enviar(`/channels/${st.canal}/messages/${st.msgs[k]}`, 'PATCH', m);
       if (r && r.ok) { st.firmas[k] = f; out.hechos.push([k, 'editado']); continue; }
       if (!r || r.status !== 404) { out.hechos.push([k, r ? r.status : 'red']); break; }
       // 404: lo borraron. Se manda otro (queda abajo de todo: el orden se pierde sólo para ése)
@@ -541,7 +569,7 @@ export async function aplicar(o, st, lista, tope = POR_VUELTA) {
       if (out.pedidos >= tope) { out.hechos.push([k, 'después']); continue; }
     }
     out.pedidos += 1;
-    try { r = await pedirDc(o, `/channels/${st.canal}/messages`, 'POST', m); } catch (e) { r = null; }
+    r = await enviar(`/channels/${st.canal}/messages`, 'POST', m);
     const j = r && r.ok ? await r.json().catch(() => ({})) : {};
     if (!j.id) { out.hechos.push([k, r ? r.status : 'red']); break; }
     st.msgs[k] = String(j.id);

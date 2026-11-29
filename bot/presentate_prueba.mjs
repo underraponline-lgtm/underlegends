@@ -309,7 +309,25 @@ if (!DatabaseSync) {
   ok(r.estado === 'nuevo' && r.pago === 'nuevo' && r.verificado && drops(VER).join() === 'presentate:' + VER,
     'verificado, primera presentación: el drop (`presentate:<id>`) y el aviso', JSON.stringify(r));
   const f = sql.exec('SELECT * FROM presentate WHERE quien = ?', VER).toArray()[0];
-  ok(f && Object.keys(f).sort().join() === 'canal,msg,pago,quien,real,t,t_pago,t_resp', 'y se guardan sólo IDs y horas (nunca el texto)', JSON.stringify(f));
+  ok(f && Object.keys(f).sort().join() === 'busca,canal,msg,pago,quien,real,t,t_pago,t_resp' && /^(,[a-z]+)*,?$/.test(f.busca),
+    'y se guardan sólo IDs, horas y la categoría de lo que busca (nunca el texto)', JSON.stringify(f));
+  {
+    // 👥 «N personas buscan lo mismo que tú» (28/11/2026): un número de verdad, no aleatorio; con menos de 3, nada
+    for (let k = 0; k < 4; k++) {
+      sql.exec("INSERT OR REPLACE INTO presentate (quien, real, msg, canal, t, pago, t_resp, busca) VALUES (?, 1, '1', '1', 1, 1, 1, ?)",
+        '7000000000000000' + String(10 + k), k < 3 ? ',competir,' : ',cypher,');
+    }
+    ok(P.parecidos(o, VER, ['competir']) === 3 && P.parecidos(o, VER, ['competir', 'cypher']) === 4 && P.parecidos(o, VER, ['aprender']) === 0
+      && P.parecidos(o, VER, []) === 0, 'parecidos: los que buscan algo de lo mismo (sin contarte a ti)');
+    ok(P.lineaParecidos(3, ['competir']).includes('3 personas') && P.lineaParecidos(2, ['competir']) === '' && P.lineaParecidos(9, []) === '',
+      'la línea sale desde 3, y sin lo que busca no sale');
+    ok(P.buscaFila(['cypher', 'x', 'competir']) === ',competir,cypher,' && P.buscaFila('competir') === '', 'la categoría: sólo las cuatro, en su orden');
+    const lm = V.textoV2(P.listoMsg({ quien: VER, canal: C1, msg: MSG(1), pago: 'nuevo', busca: ['competir'], parecidos: 5 }));
+    ok(lm.includes('5 personas') && lm.includes('(competir)'), 'el «¡Listo!» del formulario lo dice', lm);
+    ok(P.avisoBuzon('nuevo', ['competir'], 0, 5).cuerpo.includes('5 personas de DRA buscan lo mismo que tú')
+      && !P.avisoBuzon('nuevo', ['competir'], 0, 1).cuerpo.includes('personas'), 'y tu aviso del buzón también (desde 3)');
+    sql.exec("DELETE FROM presentate WHERE quien LIKE '70000000000000%'");
+  }
   const rp = sql.exec('SELECT * FROM rcb_pregunta WHERE msg = ?', MSG(1)).toArray()[0];
   ok(rp && rp.nuevo === VER && rp.etiqueta === 'presento', 'y su fila para «Lo recibo yo» del recibidor (etiqueta presento)');
   const rr = await al('recibidor-reclamar', { msg: MSG(1), quien: '500000000000000001' });
@@ -618,6 +636,51 @@ if (!DatabaseSync) {
     ok(rr.type === 4 && !esperas.length, 'desde otro servidor: no');
     globalThis.fetch = fetchReal;
   }
+}
+
+// ── 📌 el panel siempre abajo (grabador/presentate.js `PanelAbajo`, Dlx 28/11/2026: «que sea un sticky message») ──────
+{
+  const YO = '1550026808404217926', CANAL = '1574673466144202873';
+  const panel = (id, extra = {}) => Object.assign({ id, author: { id: YO }, pinned: false, components: [{ type: 1, components: [{ type: 2, custom_id: 'prs:modal' }] }] }, extra);
+  ok(G.esPanelAbajo(panel('1'), YO) && !G.esPanelAbajo(panel('1', { pinned: true }), YO) && !G.esPanelAbajo(panel('1', { author: { id: '9' } }), YO)
+    && !G.esPanelAbajo({ id: '1', author: { id: YO }, components: [] }, YO), 'el panel de abajo: suyo, con «Presentarme» y NO el fijado');
+  const cu = G.cuerpoAbajo();
+  ok(cu && JSON.stringify(cu).includes('prs:modal') && cu.allowed_mentions && !cu.allowed_mentions.parse.length, 'el cuerpo del MODO elegido, con «Presentarme» y sin que suene nadie');
+  ok(G.cuerpoAbajo({ MODO: 'sin_texto', VERSIONES: { sin_imagen: { a: 1 } } }).a === 1, 'si falta la versión elegida, la de texto');
+  const tareas = [];
+  let historial = [];
+  const pedidos = [];
+  globalThis.fetch = async (u, op = {}) => {
+    pedidos.push([op.method || 'GET', String(u).replace('https://discord.com/api/v10', '')]);
+    if ((op.method || 'GET') === 'GET') return new Response(JSON.stringify(historial));
+    if (op.method === 'POST') return new Response(JSON.stringify({ id: '80000000000000000999' }));
+    return new Response(null, { status: 204 });
+  };
+  const ch = { id: CANAL, name: '•「🙋」preséntate', type: 0, permissionsFor: () => ({ has: () => true }) };
+  const g = { id: G.GUILD_DRA, channels: { cache: new Map([[CANAL, ch]]) }, members: { me: {} } };
+  let t = 1000000;
+  const pa = new G.PanelAbajo({ client: { user: { id: YO }, guilds: { cache: new Map([[G.GUILD_DRA, g]]) } }, token: 'x',
+    programar: (fn, ms) => { tareas.push([fn, ms]); return tareas.length; }, ahora: () => t });
+  ok(pa.canales() === CANAL, 'el canal, por cómo termina el nombre');
+  const msj = (id, autor = '600000000000000001') => ({ id, guild: g, channel: ch, author: { id: autor } });
+  pa.recibir(panel('80000000000000000005', { guild: g, channel: ch }));
+  ok(!tareas.length, 'su propio panel no lo vuelve a bajar');
+  pa.recibir(msj('80000000000000000010'));
+  ok(tareas.length === 1 && tareas[0][1] === G.ABAJO_ESPERA_MS, 'un mensaje del canal: baja el panel después de un rato sin mensajes');
+  historial = [msj('80000000000000000010'), panel('80000000000000000007'), msj('80000000000000000006'), panel('80000000000000000005', { pinned: true })];
+  tareas[0][0]();
+  await new Promise((r) => setTimeout(r, 200));
+  const hechos = pedidos.map((x) => x.join(' '));
+  ok(hechos.includes('POST /channels/' + CANAL + '/messages') && hechos.includes('DELETE /channels/' + CANAL + '/messages/80000000000000000007')
+    && !hechos.some((x) => x.endsWith('/messages/80000000000000000005') || x.endsWith('/messages/80000000000000000010') || x.endsWith('/messages/80000000000000000006')),
+  'publica el panel abajo y borra SÓLO su panel de antes (ni el fijado ni lo de la gente)', hechos.join(' · '));
+  pedidos.length = 0;
+  historial = [panel('80000000000000000999'), msj('80000000000000000010')];
+  await pa.bajar();
+  ok(!pedidos.some((x) => x[0] === 'POST'), 'si lo último ya es su panel, no publica otro');
+  pa.recibir(msj('80000000000000000011'));
+  ok(tareas[tareas.length - 1][1] >= G.ABAJO_ENTRE_MS - 1, 'y como mucho uno por minuto');
+  globalThis.fetch = fetchReal;
 }
 
 Date.now = relojReal;
