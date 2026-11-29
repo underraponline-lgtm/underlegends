@@ -2659,5 +2659,32 @@
   "sv": "ACAD",
   "t_pregunta": ""
  },
+ "1576579550794481857": {
+  "autor": "1462602972197556237",
+  "canal": "1487207377601040516",
+  "canal_pregunta": "1487207377601040516",
+  "cuando": "2026-11-29T12:44:16.341000+00:00",
+  "donde": "llave",
+  "evento": "MMLO TRECEMILVECES",
+  "fecha": "29/11",
+  "llave": "1576579550794481857",
+  "pregunta": "1576642888643772608",
+  "preguntada": "2026-11-29 11:55 AM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "Garesentimental 🇩🇴",
+     "Drakm 🇭🇳",
+     "lord viruzz"
+    ],
+    "ronda": "OCTAVOS"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": false,
+  "staff_probado": false,
+  "sv": "FFA",
+  "t_pregunta": "2026-11-29T16:55:57+00:00"
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }

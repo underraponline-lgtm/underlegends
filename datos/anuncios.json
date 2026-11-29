@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-29T16:44:32+00:00",
+ "cuando": "2026-11-29T16:57:17+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8745,6 +8745,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Ariaxer🇦🇷",
+   "quien": "ariaxer",
+   "discord_id": "659687894587277322",
+   "msg_id": "1576641626384896041",
+   "cuando": "2026-11-29T16:50:56"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -44735,15 +44744,6 @@
    "discord_id": "711076230857752627",
    "msg_id": "1564037427188989994",
    "cuando": "2026-10-25T22:06:21"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Matias piruleta 🇨🇿",
-   "quien": "matias999999999",
-   "discord_id": "896877041704644618",
-   "msg_id": "1564037224629141637",
-   "cuando": "2026-10-25T22:05:32"
   }
  ]
 }
