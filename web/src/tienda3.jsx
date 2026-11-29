@@ -295,6 +295,11 @@ function hastaMedianoche() {
   const d2 = (n) => String(n).padStart(2, '0');
   return { h: d2(Math.floor(s / 3600)), m: d2(Math.floor((s % 3600) / 60)), s: d2(s % 60) };
 }
+/** Cuántas columnas dejan las filas llenas: la que menos lugares vacíos deja y, si empatan, la primera de la lista */
+function columnasSinHueco(n, opciones) {
+  if (n <= opciones[0]) return Math.max(1, n);
+  return opciones.reduce((m, c) => ((Math.ceil(n / c) * c - n) < (Math.ceil(n / m) * m - n) ? c : m), opciones[0]);
+}
 const tableroRg = (t) => [t.h, t.m, t.s].map((p) => `<i>${p[0]}</i><i>${p[1]}</i>`).join('<b>:</b>');
 /** La estrella de la etiqueta (la del sello que queda y la grande que salta al abrir) */
 const rgSello = (S, of, cls) => `<span class="rg-sello rg-${of.k}${cls ? ' ' + cls : ''}" style="--rgc:${rgColor(S, of)}"><span>${of.k === 'pdt' ? '<b>+' + num(of.n) + '</b>Puntos' : of.k === 'drop' ? 'Dragón<b>Drop</b>' : of.k === 'gratis' ? '<b>¡Gratis!</b>' : '<b>−' + of.desc + '%</b>Tu precio'}</span></span>`;
@@ -373,13 +378,28 @@ function hero(X, S, st, tengo, liga, llevan) {
   });
   // 🃏 las ocho cartas van en su grilla de 4 × 2; lo que la vitrina trae además (la edición numerada, lo de Navidad) va
   // debajo, en su propia fila con nombre: suelto en la grilla quedaba como una novena carta huérfana en una tercera fila
-  const fuRg = L.map((x, i) => (rgDe(S, st, x) ? fundas[i] : '')).join(''), fuOtras = L.map((x, i) => (rgDe(S, st, x) ? '' : fundas[i])).join('');
+  // 🧱 SIN HUECOS (29/11/2026, Dlx con la captura: «posiciona bien las cosas para que no haya espacios vacíos ni en blanco»).
+  // Todo lo de la vitrina va en UNA grilla —antes, los regalos arriba y lo demás en «También en la vitrina», y con 5 regalos
+  // quedaba una carta sola en su fila—. En la compu, siempre 4 columnas (las 4 × 2 que eligió Dlx; con más de 8, una fila
+  // más): con 5 las cartas quedaban tan chicas que el panel las pasaba de alto. En el celular, 4 o 3, la que llene las filas
+  // (`columnasSinHueco()`). Los lugares que sobran los llena una ficha que dice algo de verdad (cuándo se renuevan, qué
+  // puede salir, el catálogo): con 4 columnas sobran 3 como mucho
+  const nTot = fundas.length;
+  const colC = Math.min(4, Math.max(1, nTot)), colT = columnasSinHueco(nTot, [4, 3]);
+  const faltaC = Math.ceil(nTot / colC) * colC - nTot, faltaT = Math.ceil(nTot / colT) * colT - nTot;
+  const RELLENOS = [
+    '<p class="tzr-rel-t">Mañana,<br>otras</p><p class="tzr-rel-s">Las cartas se renuevan a medianoche (hora del este)</p>',
+    '<p class="tzr-rel-t">Qué sale</p><p class="tzr-rel-s"><b>2 %</b> gratis · <b>4 %</b> Dragón Drop · <b>6 %</b> Puntos · <b>88 %</b> descuento</p>',
+    '<p class="tzr-rel-t">Todo lo demás</p><p class="tzr-rel-s">Está en el catálogo, aquí abajo ↓</p>',
+  ];
+  const rellenos = Array.from({ length: Math.min(RELLENOS.length, Math.max(faltaC, faltaT)) }, (_, i) =>
+    `<div class="tzr-rel${i < faltaC ? ' en-c' : ''}${i < faltaT ? ' en-t' : ''}"><div class="tzr-rel-v">${RELLENOS[i]}</div></div>`).join('');
   // (18/11/2026) «a la venta el …» sólo antes de la venta; una edición de 10 no lleva descuento Premium
   const precio = s.t === 'nav' || mio ? '' : ofMia ? `<p class="tz-precio rg-precio"><s>${num(precioIt(S, s.id))}</s> <b>${num(ofMia.precio)}</b> <small>Tu oferta · −${ofMia.desc} % · sólo hoy</small></p>` : `<p class="tz-precio"><b>${num(precioIt(S, s.id))}</b> <small>Puntos de Tienda${s.t === 'num' ? (ed && Date.now() < ed.venta ? ' · a la venta el ' + diaCorto(ed.venta) : '') : S.yo.prem ? ' · con tu Premium' : tiene(it, 'num') ? '' : ' · Premium ' + num(Math.round(S.cat.precios[it.r] * S.cat.desc.prem))}</small></p>`;
   // la etiqueta redonda de la funda: la rareza y el precio, como el sticker de un disco
   const sticker = `<span class="dq-st"><span>${RZ[it.r][0]}<b>${s.t === 'nav' ? 'Gratis' : mio ? 'Tuyo' : num(ofMia ? ofMia.precio : precioIt(S, s.id))}</b></span></span>`;
   const bill = S.anon ? '' : `<button class="dq-bill" data-abre="__bill">Tienes <b>${S.modo === 'dinero' ? '∞' : num(S.yo.saldo || 0)}</b></button>`;
-  const cajon = `<div class="dq-cajon"><div class="dq-cajon-f" role="group" aria-label="Las cartas de hoy">${fuRg}</div>${fuOtras ? `<div class="tzr-otras"><p>También en la vitrina</p><div class="tzr-otras-f" role="group" aria-label="También en la vitrina">${fuOtras}</div></div>` : ''}</div>`;
+  const cajon = `<div class="dq-cajon"><div class="dq-cajon-f" role="group" aria-label="La vitrina de hoy" style="--cc:${colC};--ct:${colT}">${fundas.join('')}${rellenos}</div></div>`;
   // 🃏 arriba, «Tapado hoy» con su cuenta a la medianoche; la vitrina (que cambia los lunes) queda como la línea chica
   const cab = `<div class="dq-cab tzr-cab"><div class="tzr-tit"><h2 class="tzr-h">Tapado hoy</h2><p class="tzr-sub">Ocho cartas boca abajo, sólo para ti. Da vuelta una. <span class="tz-cambia">La vitrina · ${esc(String(S.cat.temp || '').toUpperCase())} · ${cambiaTxt(S)}</span></p></div>${relojRg()}${bill}</div>`;
   if (rg && !rg.of) {

@@ -713,16 +713,6 @@
 .tzr .tz-gfx .tz-q-v{height:auto;aspect-ratio:4/5}
 .tzr .tz-gfx .tz-cor{top:10px}
 @media (max-width:599.98px){.tzr .tz-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tzr .tz-q-v .ta-av{width:96px;height:96px}}
-/* lo que la vitrina trae además de las ocho cartas: abajo, en fichas acostadas (la miniatura y el texto al lado) */
-.tzr-otras{margin-top:22px}
-.tzr-otras > p{margin:0 0 10px;font:800 13px/1 var(--tz-e);letter-spacing:.12em;text-transform:uppercase;color:#C9C9C4}
-.tzr-otras-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tzr .tzr-otras-f .dq-fu{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-content:center;align-items:center;padding:8px;background:rgba(3,3,4,.72);border-radius:4px;box-shadow:inset 0 0 0 1px #3A3A42;text-align:left}
-.tzr .tzr-otras-f .dq-fu-v{grid-row:1 / span 2;width:64px}
-.tzr .tzr-otras-f .dq-fu-t,.tzr .tzr-otras-f .dq-fu-s{align-self:end}
-.tzr .tzr-otras-f .dq-fu-s{align-self:start}
-.tzr .tzr-otras-f .dq-fu[aria-pressed="true"]{transform:none;box-shadow:inset 0 0 0 2px #F6F6F4,5px 5px 0 #E41373}
-@media (max-width:599.98px){.tzr-otras-f{grid-template-columns:minmax(0,1fr)}}
 
 /* ── 29/11/2026, Dlx: «haz el fondo de arriba blanco y el catálogo negro». Arriba, papel blanco (se fue el video): las
    cartas negras con su logo de color y el panel negro resaltan solos. Abajo, el catálogo en negro. Los dos fijos, en
@@ -738,10 +728,6 @@
 .tzr .tzr-vit .dq-fu[aria-pressed="true"] .dq-fu-v{box-shadow:inset 0 0 0 5px #030304,6px 6px 0 #E41373}
 .tzr .tzr-vit .rg-fu[aria-pressed="true"] .dq-fu-v{box-shadow:0 0 0 3px #030304,6px 6px 0 #E41373}
 @media (hover:hover) and (pointer:fine){.tzr .tzr-vit .dq-fu:not([aria-pressed="true"]):hover .dq-fu-v{box-shadow:inset 0 0 0 5px #030304,8px 8px 0 #E41373}.tzr .tzr-vit .rg-fu:not([aria-pressed="true"]):hover .dq-fu-v{box-shadow:8px 8px 0 #E41373}}
-.tzr .tzr-vit .tzr-otras > p{color:#55554F}
-.tzr .tzr-vit .tzr-otras-f .dq-fu{background:#FFFFFF;box-shadow:inset 0 0 0 2px #030304}
-.tzr .tzr-vit .tzr-otras-f .dq-fu-v{box-shadow:none}
-.tzr .tzr-vit .tzr-otras-f .dq-fu[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #030304,5px 5px 0 #E41373}
 /* el panel negro adentro del papel blanco: sus propios tokens, o en Clara heredaba tinta negra sobre negro */
 .tzr .tzr-vit .dq-main{--fondo:#030304;--tinta:#F6F6F6;--linea:#F6F6F6;--suave:#2A2A2E;--gris:#A5A5A0;--caja:#101012;--inv:#F6F6F6;--inv-tinta:#030304;--magenta-tx:#FF5FA2;box-shadow:10px 10px 0 #E41373}
 .tzr .tzr-vit .rg-hero .dq-main{box-shadow:10px 10px 0 #030304}
@@ -776,3 +762,36 @@
 @media (min-width:900px){.tzr .tn-merch-rail{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));grid-auto-columns:auto;overflow:visible}}
 .tzr .tn-prenda-img img[src*="/ropa/"]{object-fit:contain;padding:8%;background:#030304}
 .tzr .tn-prenda-img:has(img[src*="/ropa/"]){background:#030304}
+
+
+/* 🧱 sin huecos (29/11/2026, Dlx: «que no haya espacios vacíos ni en blanco»): una grilla para toda la vitrina, con las
+   columnas que dejan las filas llenas (`--cc` en la compu, `--ct` en el celular, de `columnasSinHueco()`); si sobra un
+   lugar, una ficha negra con algo de verdad. Y en la compu el panel se estira al alto de las cartas */
+.tzr .dq-cajon-f{grid-template-columns:repeat(var(--ct,4),minmax(0,1fr))}
+.tzr-rel{display:flex;align-self:stretch;min-width:0}
+.tzr-rel-v{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:12px;background:#030304;color:#F6F6F6;border-radius:4px;box-shadow:5px 5px 0 #C9C9C4}
+.tzr-rel-t{margin:0;font:900 18px/1.02 var(--tz-f);text-transform:uppercase;color:#F6F6F6;hyphens:none}
+.tzr-rel-s{margin:0;font:600 12.5px/1.35 var(--tz-f);color:#C9C9C4}
+.tzr-rel-s b{color:#FF5FA2}
+@media (max-width:899.98px){
+  .tzr-rel:not(.en-t){display:none}
+  .tzr-rel-v{padding:8px}
+  .tzr-rel-t{font-size:14px}
+  .tzr-rel-s{font-size:10.5px}
+}
+@media (min-width:900px){
+  .tzr .dq-cajon-f{grid-template-columns:repeat(var(--cc,4),minmax(0,1fr))}
+  .tzr-rel:not(.en-c){display:none}
+  .tzr-cuerpo{align-items:stretch}
+  /* las dos columnas miden lo mismo: la que sobra estira a la otra. Las cartas crecen de alto (su forma es el mínimo) y el
+     panel agranda la zona de la carta: así no queda blanco abajo de ninguna */
+  .tzr .dq-cajon{align-self:stretch;display:flex;flex-direction:column}
+  .tzr .dq-cajon-f{flex:1;grid-auto-rows:1fr}
+  .tzr .dq-cajon-f > .dq-fu{grid-template-rows:1fr auto auto}
+  .tzr .dq-cajon-f > .dq-fu .dq-fu-v{width:100%;align-self:stretch}
+  .tzr .tzr-cuerpo > .dq-main{display:flex;flex-direction:column}
+  .tzr .tzr-cuerpo .dq-vis{flex:1 1 auto;height:auto;min-height:260px}
+  /* con tres filas de cartas el escenario del panel crece: la carta grande crece con él, sin pasarse */
+  .tzr .tzr-cuerpo .rg-vis .tzr-dorso.grande{width:auto;height:min(82%,420px)}
+  .tzr .tzr-vit .tz-hero{padding-bottom:36px}
+}@media (min-width:900px) and (max-width:1199.98px){.tzr-rel-v{padding:10px}.tzr-rel-t{font-size:15px}.tzr-rel-s{font-size:11.5px}}
