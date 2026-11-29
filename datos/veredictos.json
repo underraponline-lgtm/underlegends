@@ -12480,110 +12480,53 @@
    "b": "Crk 🇲🇽",
    "ganador": "Lrs 🇦🇷",
    "votos": "1–0"
+  },
+  "1576664782696882371": {
+   "id": "1576664782696882371",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1795976577210,
+   "a": "Nexus 🇨🇴",
+   "b": "Ariaxer 🇦🇷",
+   "ganador": "Ariaxer 🇦🇷",
+   "votos": "1–0"
+  },
+  "1576666774412206141": {
+   "id": "1576666774412206141",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1795977052072,
+   "a": "KEIDER 🇦🇷",
+   "b": "COMPARE 🇪🇨",
+   "ganador": "KEIDER 🇦🇷",
+   "votos": "1–0"
+  },
+  "1576669100472537099": {
+   "id": "1576669100472537099",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1795977606648,
+   "a": "DarnBless 🇨🇴",
+   "b": "psyka",
+   "ganador": "psyka",
+   "votos": "1–0"
+  },
+  "1576670784246784031": {
+   "id": "1576670784246784031",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1795978008091,
+   "a": "MITO  🇦🇷",
+   "b": "Leonar-T 🇲🇽",
+   "ganador": "MITO  🇦🇷",
+   "votos": "1–0"
   }
  },
  "llaves": {
-  "1569055325619757097": {
-   "id": "1569055325619757097",
-   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
-   "g": "1469009547971526659",
-   "canal": "1498009509036163173",
-   "pub": 1794162341266,
-   "ed": 1794165889441,
-   "texto": "`[ FINAL ]`\n⌞SAIDEM⌝ 🆚 ⌞TEITO⌝\n⌞KEIDER⌝ 🆚 ⌞SIN LIMITES⌝\n⌞CABECEANDOLA⌝ 🆚 ⌞DJ BUTACS💀🥵⌝\n⌞namber⌝ 🆚 ⌞Cali⌝\n⌞MIXO⌝ 🆚 ⌞NEXUZ⌝\n⌞LAVA⌝ 🆚 ⌞MITOCONDRIA⌝\n⌞NUMBER⌝ 🆚 ⌞CARLOS⌝\n⌞MINIBOY⌝ 🆚 ⌞JULIX⌝\n⌞PANCHOK⌝ 🆚 ⌞DINAMIGHT⌝",
-   "batallas": [
-    [
-     "FINAL",
-     [
-      "SAIDEM",
-      "TEITO"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "FINAL",
-     [
-      "KEIDER",
-      "SIN LIMITES"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "FINAL",
-     [
-      "CABECEANDOLA",
-      "DJ BUTACS💀🥵"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "FINAL",
-     [
-      "namber",
-      "Cali"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "FINAL",
-     [
-      "MIXO",
-      "NEXUZ"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "FINAL",
-     [
-      "LAVA",
-      "MITOCONDRIA"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "FINAL",
-     [
-      "NUMBER",
-      "CARLOS"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "FINAL",
-     [
-      "MINIBOY",
-      "JULIX"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "FINAL",
-     [
-      "PANCHOK",
-      "DINAMIGHT"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ]
-   ]
-  },
   "1569070619419615253": {
    "id": "1569070619419615253",
    "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",

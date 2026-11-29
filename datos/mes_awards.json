@@ -11892,6 +11892,20 @@
      ],
      "organizador": "",
      "cuentas": {}
+    },
+    "1576672299766259955": {
+     "sv": "FDS",
+     "nombre": "3 VIDAS",
+     "mo": "2026-11-29T18:52:49Z",
+     "staff": {},
+     "orgs": [
+      {
+       "n": "Cu?",
+       "id": "1452005860493492335"
+      }
+     ],
+     "organizador": "@Cu?",
+     "cuentas": {}
     }
    },
    "ver": {
@@ -12865,7 +12879,7 @@
     },
     "FDS|2026-11-16": {
      "781971857519804417": [
-      "#69 | Cinexfilo",
+      "#68 | Cinexfilo",
       "MR. CINEXFILO🇻🇪ᵇˡᶠ",
       "cinexfilosanity"
      ],
