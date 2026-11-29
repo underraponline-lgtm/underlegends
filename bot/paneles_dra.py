@@ -886,7 +886,7 @@ def _self_check():
     # los nombres de DRA el 28/11/2026 (GET, después del orden del 27/11): cada cartel tiene que dar con UNO solo
     hoy = ['【🎯】buscar-batalla', '【💿】pon-beats', '【🧠】entrenamientos', '【⚽】dinamicas-retos', '【🎭】objetivos',
            '✦🐣・evento-nuevos', '✦⚔️・elo-ranked-1v1', '✦⭐・competenciasᴹᴵˣ', '『🔴』eventos-grabados', '『🌟』publicaciones',
-           '『🎬』mejores-rimas', '『💚』contenido-rap', '『🚀』promocionate', '•「✅」verificate-aqui', '〢📣〉liga-global',
+           '『🎬』mejores-rimas', '🎯˚┊dinamicas-y-retos', '『🚀』promocionate', '•「✅」verificate-aqui', '〢📣〉liga-global',
            '〢🔥〉eventos-hoy', '〢🏆〉rankings', '〢💀〉most-wanted', '〢🎫〉pase-rapero', '〢🌎〉servidores-rap', '〢🏟️〉ligas',
            '💬˚┊conversacion', '🃏˚┊tu-tarjeta', '🛍️˚┊tienda', '💼˚┊postulaciones', '🎟️˚┊ticket-soporte', '💡˚┊dudas',
            '🛡️˚┊crews', '•「📮」empieza-aqui', '•「💙」quienes-somos', '•「🙋」preséntate', '•「🚪」recibidor',

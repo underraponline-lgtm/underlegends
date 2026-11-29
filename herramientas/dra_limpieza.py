@@ -49,7 +49,8 @@ CANALES = {
     'mesawards': ('🏅', None, 'Los premios del mes de cada servidor y la gala de la temporada.'),
     'videos': ('🍿', None, 'Los shorts de cada evento y las mejores rimas de la semana.'),
     'publicaciones': ('🌟', None, 'Lo que pasa en la Liga: campeones, debuts, récords y más.'),
-    'contenidorap': ('🎸', None, 'Comparte rap: temas, videos y lo que te guste de la escena.'),
+    # (28/11/2026, Dlx: «cambia el canal de contenido rap a dinámicas y retos… y muévelo a comunidad»)
+    'dinamicasyretos': ('🎯', None, 'Dinámicas y retos de la comunidad: participa, propón uno y rapea con todos.'),
     'promocionate': ('🚀', None, 'Promociona lo tuyo: tus temas, tus redes y tus eventos.'),
     'chatgeneral': ('💬', None, 'El chat de todos. Recibe bien al que llega.'),
     'crews': ('🛡️', None, 'Las crews de la Liga: busca la tuya o arma una.'),

@@ -47,7 +47,7 @@ CANALES = {
     'conversacion': CHAT,
     'crews': CHAT,
     'buscarbatalla': CHAT_LENTO,
-    'contenidorap': CHAT_LENTO,
+    'dinamicasyretos': CHAT_LENTO,   # (el que era contenido-rap: 28/11/2026)
     # 🚪 los nuevos hablan con los Recibidores (Dlx, 28/11: «es para que la gente nueva interactúe con los recibidores»
     # y después «es sólo para el rol de invitados principalmente»): @everyone no lo ve; 🆕 Invitado y Recibidor sí, con
     # su permiso propio en el canal (no lo toca este script)

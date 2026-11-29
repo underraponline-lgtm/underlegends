@@ -96,12 +96,13 @@ PLAN = [
     ('🎬 ╣ CONTENIDO ══════════', None, [
         ('mejoresrimas', '〢🎬〉videos', 'revivir', PANEL),
         ('publicaciones', '〢📰〉publicaciones', 0, PANEL),
-        ('contenidorap', None, None, None),
         ('promocionate', None, None, None),
     ]),
     ('🏙️ ╣ COMUNIDAD ══════════', 'comunidad', [
         ('chatgeneral', None, None, None),
         ('charla', None, None, None),
+        # (28/11/2026, Dlx: el que era contenido-rap, ahora dinámicas y retos, en Comunidad)
+        ('dinamicasyretos', None, None, None),
         ('crews', '〢👥〉crews', 0, CHARLA),
         ('tienda', '〢🛍️〉tienda', 'revivir', PANEL),
         ('comandos', '〢🤖〉comandos', 0, CHARLA),
