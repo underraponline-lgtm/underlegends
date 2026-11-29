@@ -14,6 +14,19 @@
    ],
    "titulo": "[DDA] Desierto de Atacama"
   },
+  "FFA CREW": {
+   "firma": "315a922e45bd9ec9",
+   "hilo": "1576735570032328895",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/ffacrew-bfe7fd949b.png",
+   "img_h": "bfe7fd949b",
+   "mas": [],
+   "msg": "1576735570032328895",
+   "t": "2026-11-29T23:04:14Z",
+   "tags": [
+    "1576364129797546091"
+   ],
+   "titulo": "[FFA] FFA CREW"
+  },
   "Follombia": {
    "firma": "0a6b48788911d845",
    "hilo": "1576364789414895828",
@@ -41,13 +54,13 @@
    "titulo": "[KWS] Knowledge Sombrío"
   },
   "Los norteños": {
-   "firma": "36f1c81305db2b7b",
+   "firma": "48d31f60be6f564f",
    "hilo": "1576720242493755402",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/losnortenos-742250fb5b.png",
-   "img_h": "742250fb5b",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/losnortenos-f7cfaf2334.png",
+   "img_h": "f7cfaf2334",
    "mas": [],
    "msg": "1576720242493755402",
-   "t": "2026-11-29T22:03:20Z",
+   "t": "2026-11-29T23:04:18Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -117,7 +130,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "6d15dc273ef543e2",
+ "info_h": "17ab7c4a6373bb25",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "02172a290adc77a5",
@@ -363,13 +376,13 @@
    "titulo": "[CHZ] Chezztyle"
   },
   "DDF": {
-   "firma": "1bdf602522098a4c",
+   "firma": "eba34db2d2c1cde3",
    "hilo": "1576365158119379016",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ddf-6e8ec1404d.png",
    "img_h": "6e8ec1404d",
    "mas": [],
    "msg": "1576365158119379016",
-   "t": "2026-11-29T21:04:00Z",
+   "t": "2026-11-29T23:04:20Z",
    "tags": [
     "1501024626937954375",
     "1576364121161732117"
@@ -563,5 +576,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-11-29T22:03:24Z"
+ "t": "2026-11-29T23:04:22Z"
 }

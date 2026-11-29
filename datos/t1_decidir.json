@@ -3,7 +3,7 @@
  "grilla": [
   ["✅  DECIDIR", "", "", "", "", "", "", ""],
   ["Lo que el sistema no pudo resolver solo. Elige una respuesta en la columna amarilla ✍️ —si es alguien que ya está en la Lista de Raperos, escribe su nombre como figura ahí— y el ciclo la aplica en menos de media hora. La fila se pone verde cuando está contestada. Para aclarar algo, 📝 NOTA: se guarda.", "", "", "", "", "", "", ""],
-  ["166 para decidir   —   🏆 42 eventos   ·   📣 1 📣 Reporte   ·   ⚔️ 23 batallas   ·   👤 55 nombres   ·   🪪 41 de identidad   ·   🏆 4 🏆 Ligas   ·   actualizado 29/11 05:35 PM ET", "", "", "", "", "", "", ""],
+  ["167 para decidir   —   🏆 42 eventos   ·   📣 1 📣 Reporte   ·   ⚔️ 23 batallas   ·   👤 55 nombres   ·   🪪 41 de identidad   ·   🏆 5 🏆 Ligas   ·   actualizado 29/11 06:04 PM ET", "", "", "", "", "", "", ""],
   ["", "", "", "", "", "", "", ""],
   ["#", "Tipo", "Qué hay que decidir", "Pistas", "✍️ RESPUESTA", "📝 NOTA", "Estado", "id"],
   ["▸  FVS UNDER · FVS · 26/09 · #461   ·   ver la llave ↗", "", "", "", "", "", "", ""],
@@ -275,6 +275,7 @@
   ["164", "🏆 Ligas", "¿Terminó FMS LATAM? Lleva 16 días sin batallas. Si terminó, ¿quién la ganó? El campeón entra al Salón de campeones, con su insignia", "1º Kusoh, 2º AFINPAPA, 3º LAST", "", "", "", "5e2b7e1199"],
   ["165", "🏆 Ligas", "¿Terminó FMH Andes? Lleva 26 días sin batallas y sin una fecha anunciada. Si terminó, ¿quién la ganó? El campeón entra al Salón de campeones, con su insignia", "1º MAXIRAP, 2º BastyRetro, 3º Zetryko", "", "", "", "fcfca46fdf"],
   ["166", "🏆 Ligas", "¿Terminó FMH Albiceleste? Lleva 24 días sin batallas y sin una fecha anunciada. Si terminó, ¿quién la ganó? El campeón entra al Salón de campeones, con su insignia", "1º Zignos, 2º Erik, 3º BNA", "", "", "", "118354c8a2"],
+  ["167", "🏆 Ligas", "¿Terminó FMH Tricolor? Lleva 25 días sin batallas y sin una fecha anunciada. Si terminó, ¿quién la ganó? El campeón entra al Salón de campeones, con su insignia", "1º Bloody, 2º Colesito, 3º Juasmio", "", "", "", "b2e9aa042b"],
   ["", "", "", "", "", "", "", ""],
   ["✔️  Lo último que se aplicó", "", "", "", "", "", "", ""],
   ["", "👤 Nombre", "LMG 🇩🇴", "evento #692", "alta con la cuenta @.godamv", "", "✔️ aplicado", ""],
