@@ -220,6 +220,11 @@ jobs:
           # ✍️ la tabla de la pluma y las impoescritas (29/11/2026): la cola, el par, los turnos, los votos y los puntos
           node bot/escritas_prueba.mjs
           python bot/escritas.py --auto
+          # 🎯 «Busco batalla» (29/11/2026): la cola de voz, el par, el hilo, los interesados, el panel y las rutas de la página
+          node bot/busco_prueba.mjs
+          python bot/busco.py --auto
+          # 🪜 la escalera de podios (29/11/2026): los escalones, la fecha de cada uno y el anuncio desde Veterano
+          python bot/escalera.py --auto
           # 👑 el muro de campeones (29/11/2026): las llaves con campeón, los títulos, los equipos aparte
           python bot/muro_campeones.py --auto
 

@@ -172,7 +172,29 @@ def campeon_msg(p):
                                    {'type': 2, 'style': 5, 'label': 'El Salón de la fama', 'url': WEB + '/freestyle-rap/salon', 'emoji': {'name': '🏛️'}}]}]}
 
 
-def tabla_msg(filas, total):
+def escalon_msg(nombre, n, j):
+    """🪜 Alguien subió a un escalón de los de arriba de la escalera (`bot/escalera.py`, desde Veterano). Pura."""
+    import escalera as ESC
+    _u, _i, emo, nom = ESC.ESCALONES[j]
+    sig = ESC.ESCALONES[j + 1] if j + 1 < len(ESC.ESCALONES) else None
+    ls = ['### %s **%s** llegó a **%s**' % (emo, _esc(nombre), nom),
+          '**%d podios** en la Liga, sumando todas sus temporadas. %s' % (n, (
+              'Le faltan %d para %s %s.' % (sig[0] - n, sig[2], sig[3]) if sig else 'Es el escalón más alto de la escalera.')),
+          '-# 🪜 La escalera: cada podio (campeón, subcampeón o semifinal) sube un escalón, y no se baja nunca.']
+    return {'flags': 1 << 15, 'allowed_mentions': {'parse': []}, 'components': [
+        {'type': 17, 'accent_color': MAG, 'components': [{'type': 10, 'content': '\n'.join(ls)}]},
+        {'type': 1, 'components': [{'type': 2, 'style': 5, 'label': 'La escalera', 'url': WEB + '/freestyle-rap/salon', 'emoji': {'name': '🪜'}}]}]}
+
+
+def linea_escalera(w):
+    """🪜 La línea de la escalera en la tabla de arriba: los cuatro escalones más altos que tienen gente. Pura."""
+    if not w or not w.get('total'):
+        return ''
+    xs = ['%s %d %s' % (e, n, nom) for _u, e, nom, n in reversed(w['pasos']) if n][:4]
+    return '🪜 **La escalera** (podios de toda la carrera): ' + ' · '.join(xs) if xs else ''
+
+
+def tabla_msg(filas, total, esc=None):
     """La tabla de arriba (se edita, nunca se repite). Pura."""
     med = ['🥇', '🥈', '🥉']
     ls = ['## 🏛️ El Salón de la fama', 'Cada campeón de la Liga queda acá apenas termina su evento. Arriba, los que más títulos llevan '
@@ -181,6 +203,9 @@ def tabla_msg(filas, total):
         ls.append('%s **%s** · %d %s' % (med[j] if j < 3 else '%d.' % (j + 1), _esc(n), t, 'título' if t == 1 else 'títulos'))
     if not filas:
         ls.append('Todavía no hay campeones esta temporada.')
+    le = linea_escalera(esc)
+    if le:
+        ls.append('\n' + le)
     ls.append('\n-# %d eventos con campeón en la temporada. Reacciona para felicitar.' % total)
     return {'flags': 1 << 15, 'allowed_mentions': {'parse': []}, 'components': [
         {'type': 17, 'accent_color': MAG, 'components': [{'type': 10, 'content': '\n'.join(ls)}]},
@@ -261,17 +286,29 @@ def ciclo(ver=False):
     ps = podios(L, equipos=_equipos())
     nuevos = [p for p in ps if p['ll'] > int(e.get('ult') or 0)][:TOPE_POR_VUELTA]
     filas = tabla_titulos(ps)
+    # 🪜 la escalera (bot/escalera.py): la primera vez se siembra callada (lo que ya había no se anuncia)
+    import escalera as ESC
+    try:
+        car = ESC.de_hoy()
+    except Exception as ex:                                # noqa: BLE001
+        print('   ⚠️ sin la escalera (%s)' % str(ex)[:80])
+        car = None
+    esc_w = ESC.para_web(car) if car else None
+    if car is not None and 'esc' not in e:
+        e['esc'] = ESC.indices(car)
+    subas = ESC.subieron(car, e.get('esc')) if car else []
     if ver:
         print('   👑 %d campeones en la temporada; %d nuevos para publicar' % (len(ps), len(nuevos)))
         for p in nuevos[:5]:
             print('      #%d %s · %s' % (p['ll'], p['ev'][:40], ', '.join(p['camp'])))
+        print('   🪜 %d suben en la escalera (desde Veterano)' % len(subas))
         return 0
     if not e.get('canal'):
         print('   👑 el muro todavía no tiene canal')
         return 0
     s = _sesion()
     c = e['canal']
-    t = tabla_msg(filas, len(ps))
+    t = tabla_msg(filas, len(ps), esc_w)
     if e.get('tabla'):
         r = _pedir(s, 'PATCH', '/channels/%s/messages/%s' % (c, e['tabla']), t)
         if r.status_code == 404:
@@ -289,8 +326,16 @@ def ciclo(ver=False):
         e['ult'] = p['ll']
         n += 1
         time.sleep(1)
+    ns = 0
+    for k, nombre, cuantos, j in subas[:TOPE_POR_VUELTA]:
+        r = _pedir(s, 'POST', '/channels/%s/messages' % c, escalon_msg(nombre, cuantos, j))
+        if not r.ok:
+            break
+        e.setdefault('esc', {})[k] = j
+        ns += 1
+        time.sleep(1)
     _guardar_estado(e)
-    print('   🏛️ salón de la fama: %d nuevos, la tabla al día' % n)
+    print('   🏛️ salón de la fama: %d nuevos, %d suben en la escalera, la tabla al día' % (n, ns))
     return 0
 
 
@@ -317,6 +362,13 @@ def _self_check():
        and 'título' not in json.dumps(campeon_msg(ps2[-1]), ensure_ascii=False).split('El equipo')[1].split('Ver la llave')[0].replace('títulos', '')
        and all(n != 'A-B-C' for n, _, _ in tabla_titulos(ps2, canon=lambda n: n)), 'un equipo: sale en el muro, pero no suma títulos')
     ok('—' not in json.dumps(tabla_msg(tabla_titulos(ps, canon=lambda n: n), 3), ensure_ascii=False), 'sin rayas largas')
+    # 🪜 la escalera en el canal: quien sube desde Veterano, y la línea en la tabla
+    em = json.dumps(escalon_msg('Nube', 10, 3), ensure_ascii=False)
+    ok('llegó a **Veterano**' in em and '10 podios' in em and 'Le faltan 5 para' in em and '"parse": []' in em, 'el escalón: cuántos y cuánto falta')
+    ok('más alto' in json.dumps(escalon_msg('Nube', 53, 7), ensure_ascii=False), 'el último escalón lo dice')
+    w = {'total': 3, 'pasos': [[1, '🌱', 'Iniciado', 2], [3, '🎙️', 'Habitual', 1], [5, '🥊', 'Contendiente', 0]]}
+    ok(linea_escalera(w).endswith('🎙️ 1 Habitual · 🌱 2 Iniciado') and linea_escalera({'total': 0}) == ''
+       and 'La escalera' in json.dumps(tabla_msg([], 0, w), ensure_ascii=False), 'la tabla trae la escalera, de arriba abajo')
     for f in fallas:
         print('  🔴 ' + f)
     print('  %s muro_campeones.py: %d fallas' % ('🔴' if fallas else '✅', len(fallas)))

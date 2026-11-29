@@ -1192,6 +1192,18 @@ export default {
       return new Response(req.method === 'HEAD' ? null : r.body, { status: r.status, headers: vuelta });
     }
 
+    // 🎯 «BUSCO BATALLA» (29/11/2026, bot/busco.js): lo que ve quien mira, y entrar o salir de la cola. Con la sesión, así que
+    // NUNCA por el borde. Apagado hasta los 3.000: contesta `on: false`
+    if (url.pathname === '/api/busco' || url.pathname === '/api/busco/entrar' || url.pathname === '/api/busco/salir') {
+      const post = url.pathname !== '/api/busco';
+      if (req.method !== (post ? 'POST' : 'GET')) return new Response('no', { status: 405 });
+      const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
+      if (sesion(req)) hs['x-lg-ses'] = sesion(req);
+      if (post) hs['content-type'] = 'application/json';
+      const r = await fetch(ORIGEN + url.pathname.slice(4), { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 500) : undefined });
+      return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
+    }
+
     // 🔁 LOS QUE VUELVEN (28/11/2026, bot/regreso.js): tus revanchas y tu crew, y el llamado. Con la sesión de quien mira
     // (cada uno ve lo suyo), así que NUNCA por el borde. Apagado hasta el sí de Dlx: contesta `on: false`
     if (url.pathname === '/api/regreso' || url.pathname === '/api/regreso/llamar') {

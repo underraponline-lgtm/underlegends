@@ -494,8 +494,13 @@ export function bienvenidaMsg(p) {
   const P = PUESTOS[p.puesto] || { n: 'staff', e: '📝' };
   return { flags: V.V2, allowed_mentions: { users: [String(p.quien)] }, components: [V.T('🎉 <@' + p.quien + '>'),
     V.caja(V.COLOR.verde, [V.T('### ' + P.e + ' ¡Bienvenido al staff de DRA!\n**' + seguro(p.aka || p.nombre || 'Alguien', 40) + '** entra como **' + P.n
-      + '**. ¿Tú también quieres? Elige tu puesto en el menú del panel de arriba.')])] };
+      + '**. ¿Tú también quieres? Elige tu puesto en el menú del panel de arriba.'
+      + (p.puesto === 'jur' ? '\n-# 📋 Para juzgar: la hoja oficial de puntuación de Under Legends (seis patrones por ronda y réplica).' : ''))])]
+    // 📋 al Jurado, la hoja de Krish (29/11/2026, Dlx: «que alguna funcionalidad nuestra lleve a eso»): no guarda nada, es su planilla
+    .concat(p.puesto === 'jur' ? [V.fila(V.enlace('Hoja de puntuación', HOJA_JURADO, '📋'))] : []) };
 }
+/** 📋 La hoja oficial de puntuación de Under Legends (la hizo Krish, 29/11/2026). La misma de bot/busco.js `HOJA` */
+export const HOJA_JURADO = 'https://krishbjaswani-svg.github.io/under-legend-votaciones/';
 
 // ═══ ⚡ EN EL WORKER ═══════════════════════════════════════════════════════════════════════════════════════════════
 const API = 'https://discord.com/api/v10';

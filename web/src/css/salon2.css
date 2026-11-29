@@ -313,6 +313,17 @@ ul.sd-premios.sd-premios-pie{margin-top:18px;padding-top:14px;border-top:1.5px s
 .sd-tab-sub{margin:22px 0 10px;font:800 13px/1.2 Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
 .sl-eq{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--inv);font-size:18px}
 .sl-lista small a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* 🪜 la pestaña «Escalera» (29/11/2026): los ocho escalones de arriba abajo, como peldaños; el vacío se apaga */
+.sl-pel{display:grid;gap:0;margin:0;padding:0;list-style:none;border:2px solid var(--linea)}
+.sl-pel li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:52px;padding:6px 14px;background:var(--caja);border-top:2px solid var(--linea)}
+.sl-pel li:first-child{border-top:0;background:var(--inv);color:var(--inv-tinta)}
+.sl-pel li:first-child small{color:inherit;opacity:.75}
+.sl-pel li.vacio{opacity:.45}
+.sl-pel-e{font-size:24px;line-height:1;text-align:center}
+.sl-pel-n{display:grid;gap:2px;min-width:0}
+.sl-pel-n b{font:800 18px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.sl-pel-n small{font:700 13px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--gris)}
+.sl-pel em{font:900 22px/1 Archivo,sans-serif;font-style:normal;font-variant-numeric:tabular-nums}
 .sd-resto .sl-carga{margin-top:14px}
 
 @media (max-width: 639px){

@@ -118,6 +118,9 @@ CATALOGO = CATALOGO + tuple(
     ('gala_' + c[0][4:], '👑' if c[0] == 'mes_rapero' else c[1], c[2].replace(' del mes', ' de la temporada'),
      'Ganó «%s» en la gala de la Liga Global' % c[2].replace(' del mes', ' de la temporada'))
     for c in CATALOGO if c[0].startswith('mes_') and not c[0].startswith('mes_sv_'))
+# 🪜 la escalera de podios (29/11/2026, bot/escalera.py): un escalón por cada tanto de podios de la carrera, desde Habitual
+import escalera as _ESCALERA
+CATALOGO = CATALOGO + _ESCALERA.catalogo()
 IDS = [c[0] for c in CATALOGO]
 #: las de piedra, de abajo arriba como `divisiones.piedra_fin()`
 PIEDRA_IDS = ('piedra_hierro', 'piedra_jade', 'piedra_zafiro', 'piedra_rubi', 'piedra_diamante', 'piedra_mitico')
@@ -131,7 +134,7 @@ def _n(x):
 
 
 def cumple(pool, mw=None, reyes=None, duelos_g=None, clasicos_g=None, figuras=None, revelaciones=None,
-           subieron=None, primera=None, plumas_oro=None, plumas=None, ligas=None):
+           subieron=None, primera=None, plumas_oro=None, plumas=None, ligas=None, escalera=None):
     """`{raw: {ids}}`: lo que cada uno cumple HOY con los datos de la temporada.
 
     `mw` es `{raw: {'caz', 'czd', 'sob'}}` (`most_wanted.suma()`), `reyes` el
@@ -145,6 +148,9 @@ def cumple(pool, mw=None, reyes=None, duelos_g=None, clasicos_g=None, figuras=No
 
     🏟️ `ligas`: `{raw: {ids}}` de las cuatro de liga (`_ligas()`). Tampoco piden el pool: hay quien juega ligas y no
     eventos (el staff, ForceGP).
+
+    🪜 `escalera`: `{raw: {id: [día, temporada]}}` de `escalera.insignias()`, de toda la carrera. Tampoco pide el
+    pool de hoy: los podios de una temporada pasada cuentan.
     """
     plumas_oro, plumas = plumas_oro or set(), plumas or {}
     subieron, primera = subieron or set(), primera or set()
@@ -182,7 +188,25 @@ def cumple(pool, mw=None, reyes=None, duelos_g=None, clasicos_g=None, figuras=No
                         | {i for i in IDS if i.startswith('piedra_')})
         if raw and ya:
             out.setdefault(raw, set()).update(ya)
+    esc_ids = {i for i in IDS if i.startswith('esc_')}
+    for raw, ya in (escalera or {}).items():
+        ya = set(ya) & esc_ids
+        if raw and ya:
+            out.setdefault(raw, set()).update(ya)
     return out
+
+
+def con_fecha_de_escalera(registro, escalera, real, cuando):
+    """🪜 Las de la escalera que se anotaron en ESTA corrida (`cuando`) llevan la fecha del podio que las dio, no la de
+    hoy: si no, la primera vuelta las mostraría a todos como «Insignias nuevas» en el próximo aviso de evento."""
+    n = 0
+    for raw, ids in (escalera or {}).items():
+        tiene = registro.get(real(raw) or raw) or {}
+        for i, f in (ids or {}).items():
+            if i in tiene and tiene[i][0] == cuando and f and f[0]:
+                tiene[i] = [str(f[0]) + 'T17:00:00Z', f[1] or tiene[i][1]]
+                n += 1
+    return n
 
 
 def anotar(registro, cumplen, ahora, temporada):
@@ -305,7 +329,14 @@ def _datos():
     lg = _ligas(raw_de)
     for q, p in DV.piedra_fin(DV.leer()).items():
         lg.setdefault(raw_de(q) or q, set()).add(PIEDRA_IDS[p])
-    return (pool, mw, reyes, duelos_g, clasicos_g, figuras, revelaciones, subieron, primera, plumas_oro, plumas, lg)
+    # 🪜 la escalera de podios, de toda la carrera (`bot/escalera.py`): por el nombre del pool si está
+    esc = {}
+    try:
+        for n, ids in _ESCALERA.insignias(_ESCALERA.de_hoy()).items():
+            esc.setdefault(raw_de(n) or n, {}).update(ids)
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ sin la escalera (%s)' % str(e)[:80])
+    return (pool, mw, reyes, duelos_g, clasicos_g, figuras, revelaciones, subieron, primera, plumas_oro, plumas, lg, esc)
 
 
 def _ligas(raw_de):
@@ -361,9 +392,11 @@ def correr(ahora=None, aplicar=False):
     for k in NO_SON_PERSONAS:
         registro.pop(k, None)
     c = {}
-    for raw, ids in cumple(*_datos()).items():
+    datos = _datos()
+    for raw, ids in cumple(*datos).items():
         c.setdefault(real(raw) or raw, set()).update(ids)
     nuevas = anotar(registro, c, ahora, MU.temporada_actual(ahora))
+    con_fecha_de_escalera(registro, datos[-1], real, ahora.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
     if aplicar:
         with io.open(SALIDA, 'w', encoding='utf-8') as f:
             json.dump({'_leeme': 'Las insignias de cada uno: {id: [cuándo, temporada]}. Las anota '
@@ -433,6 +466,14 @@ def _self_check():
     cl = cumple(pool, ligas={'Ana': {'liga', 'invicto'}, 'Staff': {'liga', 'liga_podio', 'liga_campeon', 'ev25'}})
     ok({'liga', 'invicto'} <= cl['Ana'] and cl.get('Staff') == {'liga', 'liga_podio', 'liga_campeon'},
        'las de liga: también a quien no juega eventos (el staff), y de ahí no entra otra insignia')
+    # 🪜 la escalera: sin pedir el pool, y con la fecha del podio que la dio
+    ce = cumple(pool, escalera={'Ana': {'esc_3': ['2026-10-03', 't1'], 'esc_5': ['2026-10-09', 't1']}, 'Eva': {'esc_3': ['2026-11-01', 't1']}})
+    ok({'esc_3', 'esc_5'} <= ce['Ana'] and ce.get('Eva') == {'esc_3'}, 'la escalera: a quien la ganó, esté o no en el pool de hoy')
+    rg = {}
+    anotar(rg, ce, t0, 't1')
+    con_fecha_de_escalera(rg, {'Eva': {'esc_3': ['2026-11-01', 't1']}}, lambda n: n, '2026-09-27T18:00:00Z')
+    ok(rg['Eva']['esc_3'] == ['2026-11-01T17:00:00Z', 't1'] and rg['Ana']['esc_3'][0] == '2026-09-27T18:00:00Z',
+       'la fecha de la escalera es la del podio, sólo para las que se anotaron en esta corrida')
     try:
         with io.open(WEB, encoding='utf-8') as f:
             igual = json.load(f) == para_la_web()

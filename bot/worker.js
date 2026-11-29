@@ -66,6 +66,8 @@ import * as TK from './tickets.js';
 import * as SW from './staff_web.js';
 // ✍️ las impoescritas y la tabla de la pluma (29/11/2026)
 import * as ESC from './escritas.js';
+// 🎯 «Busco batalla» (29/11/2026): el panel de buscar-batalla y la página
+import * as BB from './busco.js';
 // 🎧 «Ahora mismo» (28/11/2026): las llamadas públicas de los socios, para la página. Todo vive en bot/ahora.js
 import * as AH from './ahora.js';
 // 🎙️💎 los eventos grabados con el Premium (28/11/2026): 30 s para todos, tu batalla entera, el evento para el Pase. bot/grabados.js
@@ -4332,6 +4334,8 @@ const nivelEscrita = (rg) => { const i = ['E', 'D', 'C', 'B', 'A', 'S', 'SS', 'S
 /** ✍️ Lo del ciclo para las impoescritas (`/escritas`): `{accion: 'prender' | 'apagar' | 'tabla' | 'estado'}` */
 const elObjetoEsc = (env, d) => env.AVISOS.get(env.AVISOS.idFromName('liga')).fetch('https://avisos/escritas', {
   method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ accion: String((d && d.accion) || 'estado') }) });
+/** 🎯 Lo que bot/busco.js le pide al Worker: quién es (su AKA y su rango) y el nivel para juntar parejos */
+const ayudaBB = (env) => ({ persona: (id) => personaPresentate(env, id), nivel: nivelEscrita });
 const ayudaPRS = (env) => ({ carta: (id) => cartaPresentate(env, id), persona: (id) => personaPresentate(env, id) });
 
 // 🃏 QUÉ CARTA ABRE `/card` (y el botón «Cartas» de `/perfil` y `/vitrina`): una sola regla para los dos lugares
@@ -5794,6 +5798,8 @@ export default {
     // 🌐 el Staff de la página (29/11/2026): quiénes y las preguntas, con la clave del ciclo (bot/staff_web.py)
     if (camino === '/staffweb' && req.method === 'POST') return esCiclo ? SW.ruta(req, env) : new Response('', { status: 403 });
     // ✍️ las impoescritas: prender, apagar y la tabla, con la clave del ciclo (bot/escritas.py)
+    // 🎯 «Busco batalla»: lo de quien mira y entrar/salir (con la sesión), y lo del ciclo (con la clave). bot/busco.js
+    if (camino === '/busco' || camino.startsWith('/busco/')) return BB.ruta(req, env, esCiclo, sesionDe, ayudaBB(env));
     if (camino === '/escritas' && req.method === 'POST') {
       if (!esCiclo) return new Response('', { status: 403 });
       const de = await req.json().catch(() => ({}));
@@ -6224,6 +6230,12 @@ export default {
         return TK.componente(i, env, ctx);
       }
       // ── ✍️ las impoescritas (29/11/2026): «Busco escrita» / «Salir de la cola», «Escribir mi turno» y los votos (`ecr:…`)
+      // ── 🎯 «Busco batalla» (29/11/2026): el panel de buscar-batalla (`bb:voz`, `bb:esc`, `bb:salir`). bot/busco.js
+      if (que === 'bb') {
+        const esperarBb = frenado(idDe(i), 'click');
+        if (esperarBb) return espera(esperarBb);
+        return BB.componente(i, env, ctx, ayudaBB(env));
+      }
       if (que === 'ecr') {
         const esperarEc = frenado(idDe(i), 'click');
         if (esperarEc) return espera(esperarEc);

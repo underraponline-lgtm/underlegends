@@ -220,7 +220,7 @@ export const franja = (k, img = IMG) => String(((img && img.FRANJAS) || {})[k] |
 // ── la acción de cada aviso ─────────────────────────────────────────────────────────────────────────────────────────
 //: lo que dice el botón de link de cada clase (el de «Ver mi colección», «Ver el regalo»… se elige por la clave)
 const LINK = {
-  personal: ['Ver en la página', '🃏'], tienda: ['La Tienda', '🛍️'], libre: ['Ver el reto', '⚔️'], suplente: ['Ver el anuncio', '📣'],
+  personal: ['Ver en la página', '🃏'], busco: ['Ir a la batalla', '🎙️'], tienda: ['La Tienda', '🛍️'], libre: ['Ver el reto', '⚔️'], suplente: ['Ver el anuncio', '📣'],
   reporte: ['Ver la llave', '🛠️'], fondo: ['Mi perfil', '🖼️'], pedido: ['Mi perfil', '🙋'], ref: ['Invita y gana', '🎁'],
   crew: ['Mi crew', '👥'], racha: ['Mi racha', '🔥'], tuvideo: ['Ver video', '▶️'], pase: ['Mi Pase', '🎫'],
 };

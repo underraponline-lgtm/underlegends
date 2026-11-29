@@ -672,6 +672,37 @@ function CampeonesEventos({ liga, c }) {
   );
 }
 
+/** 🪜 La escalera de podios (29/11/2026, bot/escalera.py): cada podio de la carrera sube un escalón y no se baja nunca. Los
+ * escalones de arriba abajo con cuántos hay en cada uno, y los que más arriba van. Llega en `escalera` de /api/salon */
+function Escalera({ liga, e }) {
+  const kDe = (n) => (liga.fila(n) || liga.fila(limpio(n)) || {}).k;
+  const pasos = (e.pasos || []).slice().reverse();
+  return (
+    <>
+      <p className="sd-tab-baj">Cada podio (campeón, subcampeón o semifinal) te sube un escalón, sumando todas tus temporadas. No se baja nunca:
+        desde Habitual, cada escalón es una insignia de tu perfil.</p>
+      <ol className="sl-pel">{pasos.map(([u, emo, nom, n]) => (
+        <li key={nom} className={n ? '' : 'vacio'}>
+          <span className="sl-pel-e" aria-hidden="true">{emo}</span>
+          <span className="sl-pel-n"><b>{nom}</b><small>{u === 1 ? '1 podio' : u + ' podios'}</small></span>
+          <em>{n}</em>
+        </li>
+      ))}</ol>
+      {(e.top || []).length ? <h3 className="sd-tab-sub">Los que más arriba van</h3> : null}
+      <ol className="sl-lista">{(e.top || []).map(([n, p, j]) => {
+        const k = kDe(n);
+        const x = (e.pasos || [])[j] || [];
+        return (
+          <li key={n}>
+            <Persona liga={liga} k={k} n={n} />
+            <span><small>{x[1]} {x[2]}</small><b>{k ? <a href={'#/r/' + encodeURIComponent(k)}>{limpio(n)}</a> : limpio(n)}</b><em>{p} podios</em></span>
+          </li>
+        );
+      })}</ol>
+    </>
+  );
+}
+
 function CampeonesLigas({ liga, xs }) {
   return (
     <>
@@ -774,7 +805,7 @@ function Figuras({ liga, filas }) {
 // 🏆 «Campeones» primero (29/11/2026, Dlx: «que muro de campeones sea salón de la fama y que la página también esté mezclada
 // con eso»): los mismos números que el canal 〢🏛️〉salón-de-la-fama de DRA (bot/muro_campeones.py), que llegan en `campeones`
 // de /api/salon (bot/mes_awards.py). Cada campeón de cada evento, y los que más títulos llevan
-const PESTANAS = [['camp', 'Campeones', 'Campeones'], ['rec', 'Récords', 'Récords'], ['ins', 'Insignias', 'Insignias'], ['ligas', 'Ligas', 'Ligas'],
+const PESTANAS = [['camp', 'Campeones', 'Campeones'], ['esc', 'Escalera', 'Escalera'], ['rec', 'Récords', 'Récords'], ['ins', 'Insignias', 'Insignias'], ['ligas', 'Ligas', 'Ligas'],
   ['fig', 'Figuras', 'Figuras'], ['pase', 'El Pase', 'El Pase']];
 function LoDemas({ liga, tabs, tab, setTab, carga }) {
   if (!tabs.length) return carga ? <p className="sec sl-carga" role="status">Cargando las insignias…</p> : null;
@@ -866,8 +897,10 @@ export function SalonFama({ liga, enc }) {
   const figs = filasFig(liga, S, perf);
   const temps = tempsPase(liga, pub);
   const campX = (S && S.campeones) || null;
+  const escX = (S && S.escalera) || null;
   const tabs = PESTANAS.map(([k, n, c]) => [k, n, c,
     k === 'camp' ? (campX && ((campX.ult || []).length || (campX.top || []).length) ? <CampeonesEventos liga={liga} c={campX} /> : null)
+      : k === 'esc' ? (escX && escX.total ? <Escalera liga={liga} e={escX} /> : null)
       : k === 'rec' ? ((liga.d.records || []).length ? <Records liga={liga} /> : null)
       : k === 'ins' ? (ins.length ? <Insignias liga={liga} xs={ins} /> : null)
         : k === 'ligas' ? (ligasX.length ? <CampeonesLigas liga={liga} xs={ligasX} /> : null)

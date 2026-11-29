@@ -104,6 +104,8 @@ export const TIPOS = {
   staffweb: ['La llave', '🐉'],
   // ✍️ alguien busca una impoescrita y tú escribes seguido (bot/escritas.js `vuelta()`): «Busco escrita»
   escrita: ['Busco escrita', '✍️'],
+  // 🎯 te encontramos rival, o alguien busca batalla de voz (bot/busco.js): «Ir a la batalla» (el hilo o el canal)
+  busco: ['Ir a la batalla', '🎙️'],
 };
 export const HUB = 'https://underlegends.pages.dev';
 export const URL_EVENTOS = HUB + '/freestyle-rap/eventos';
@@ -473,6 +475,7 @@ export const SIMULACION = [
   // 💼 te aceptaron en un servidor al que te postulaste (bot/postulaciones.js `avisoDe()`): «Elegir dónde tomo el rol»
   ['nuevo-fb:512', 'nuevofb', '🐣 ¿Cómo te fue en tu primer evento?', 'Cuéntanos con un toque: nos ayuda a que el próximo sea mejor.', '/freestyle-rap/llave/512'],
   ['swp:1', 'staffweb', '🐉 ULAYA te pregunta algo', 'Oye, ¿me ayudas? No me acuerdo: ¿quién ganó **Nube** vs **Zurdo** en COPA (#512)?', ''],
+  ['busco:1', 'busco', '🎙️ Te encontramos rival', 'Contra **Zurdo**, de nivel parecido. Vayan al cypher y batallen.', 'https://discord.com/channels/841017460341604382/1516367700648136814'],
   ['ecr-busca:1', 'escrita', '✍️ Alguien busca una impoescrita', 'Nube quiere batirse escribiendo. Toca «Busco escrita» y el bot los junta.', ''],
   ['pos:1', 'postula', '✅ Te aceptaron como Jurado', 'En DRA y FFA. Elige dónde tomas el rol.', ''],
   ['nos:demo:ar', 'nostalgia', '📼 ¿Te acuerdas? Tu batalla en la Liga de freestyle', '30 de septiembre de 2023. Tu rival hace 50 días que no juega: ¿le pides la revancha?', 'https://www.youtube.com/watch?v=nhGPppbr1Eg'],

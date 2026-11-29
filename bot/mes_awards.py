@@ -930,7 +930,7 @@ def para_web(d=None, ahora=None, mu=None):
     return {'sello': _iso(ahora), 'cats': [list(c) + [0] for c in CATS] + [list(c) + [2 if c[0] in MO.STAFF else 1] for c in OTRAS],
             'cats_sv': [list(c) for c in CATS_SV], 'premio': dict(PREMIO, otra=MO.PREMIO_OTRA), 'premio_sv': dict(PREMIO_SV),
             'abierto': abierto, 'vivo': viv, 'hist': hist[:24], 'semanas': figuras_semana(mu),
-            'sv_desde': SOLO_SV_DESDE, 'gala': gala(d, ahora), 'drop_sv': dict(DROP_SV), 'campeones': _campeones()}
+            'sv_desde': SOLO_SV_DESDE, 'gala': gala(d, ahora), 'drop_sv': dict(DROP_SV), 'campeones': _campeones(), 'escalera': _escalera()}
 
 
 def _campeones():
@@ -948,6 +948,15 @@ def _campeones():
         except Exception:                                # noqa: BLE001
             canal = ''
         return MC.para_web(L, R, canal)
+    except Exception:                                    # noqa: BLE001
+        return None
+
+
+def _escalera():
+    """🪜 La escalera de podios para el Salón (bot/escalera.py): los escalones con cuántos hay y los de arriba. None si no se puede."""
+    try:
+        import escalera as ESC
+        return ESC.para_web(ESC.de_hoy())
     except Exception:                                    # noqa: BLE001
         return None
 

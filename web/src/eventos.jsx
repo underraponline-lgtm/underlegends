@@ -18,6 +18,8 @@ import { usarCss } from './css.js';
 import { useAplausos } from './aplausos.js';
 import { EstiloMods } from './mods_estilo.jsx';
 import { NombreT } from './puesto.js';
+// 🎯 «Busco batalla» (29/11/2026): la misma cola que el panel de buscar-batalla en DRA (bot/busco.js). Apagado hasta los 3.000
+import { BuscoBatalla } from './busco.jsx';
 
 // 🎨 su CSS, con su pedazo (web/src/css/eventos.css)
 usarCss('eventos', CSS_PAGINA);
@@ -1510,6 +1512,7 @@ export function Eventos({ liga, vivoL, dia: diaRuta, avisos }) {
           {momento}
         </section>
       </div>
+      <BuscoBatalla />
       <nav data-tuto="ev-dias" className="evp-dias" aria-label="Días">
         <div className="evp-dias-in" ref={tira}>
           {tiraDias.map((k) => {
