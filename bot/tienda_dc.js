@@ -23,7 +23,7 @@
 // no, una vez por hora (un catálogo nuevo). Lo de siempre casi nunca cambia, así que casi nunca se edita.
 //
 // ⚠️ APAGADO HASTA QUE DLX DIGA: `on` del estado. Se prende con `python bot/tienda_discord.py --prender` (la clave del
-// ciclo), que publica los diez mensajes en orden. Apagado, el vigía no hace nada (lee una fila y se va).
+// ciclo), que publica la vitrina (desde la noche del 28/11/2026, sólo ella: ver `mensajes()`). Apagado, el vigía no hace nada (lee una fila y se va).
 //
 // ⚠️ Puras salvo `vuelta()` y `ruta()` (que leen y escriben el estado y hablan con Discord).
 import * as V from './vista.js';
@@ -92,7 +92,9 @@ export const GRUPOS = [
     secciones: (cat, ids) => FONDOS.map(([c, t]) => [t, ids.filter((id) => cat.piezas[id].c === c)]) },
 ];
 //: las claves de los mensajes, en el orden en que se publican (la vitrina, última: es lo que se ve al entrar)
-export const CLAVES = ['indice'].concat(GRUPOS.map((g) => g.k), ['col', 'vitrina']);
+// (desde la noche del 28/11/2026, sólo la vitrina: ver `mensajes()`. `TODAS`, las de cuando se publicaba el catálogo entero)
+export const TODAS = ['indice'].concat(GRUPOS.map((g) => g.k), ['col', 'vitrina']);
+export const CLAVES = ['vitrina'];
 
 // ── 🔢 lo chico ──────────────────────────────────────────────────────────────────────────────────────────────────────
 export const miles = (n) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -373,7 +375,6 @@ export function vitrinaMsg(cat, ahora, im, img = IMG, tapar = false) {
   const ids = ((cat.vitrina || {}).ids || []).filter((id) => visible(cat, id));
   if (!ids.length) return null;
   const n = Math.min(TAPADAS, ids.length);
-  const caja = ((img && img.CUADROS) || {}).tapado || '';
   const cambia = Math.floor(cambiaVitrina(ahora) / 1000);
   const tapadas = tapar ? ids.slice(0, n) : [];
   const vistas = ids.filter((id) => !tapadas.includes(id));
@@ -385,19 +386,18 @@ export function vitrinaMsg(cat, ahora, im, img = IMG, tapar = false) {
   const abajo = [V.boton('Mis ofertas', 'bzn:vit', 1, { emoji: { name: '🎁' } }), V.boton('Reclama tu drop', 'bzn:drop', 2, { emoji: { name: '🐉' } }), ...enlaces()];
   /**
    * 🛒 Cada pieza que se ve, con su imagen al costado y sus tres botones debajo (`botonesPieza()`). 📏 Son ~7 componentes
-   * por pieza y Discord deja 40: se arma con `k` piezas con botones (el resto, en la lista y el menú de siempre), con o sin
-   * las cajas de las tapadas y con o sin la imagen al costado, y gana el primero que entra (`armar()` de abajo)
+   * por pieza y Discord deja 40: se arma con `k` piezas con botones (el resto, en la lista y el menú de siempre),
+   * con o sin la imagen al costado, y gana el primero que entra (`armar()` de abajo)
    */
-  const armar = (k, cajas, minis) => {
+  const armar = (k, minis) => {
     const con = vistas.slice(0, k), resto = vistas.slice(k);
     const dentro = [
       ban ? V.galeria({ media: { url: ban }, description: 'La vitrina de hoy' }) : null,
-      V.T(D.titulo('La vitrina de hoy', { g: G, emoji: '🛍️' }) + '\n-# ' + fecha(ahora) + ' · ' + ids.length + ' piezas · cambia <t:' + cambia + ':R> (12:00 AM ET)'),
+      V.T(D.titulo('La vitrina de hoy', { g: G, emoji: '🛍️' }) + '\n-# ' + fecha(ahora) + ' · ' + vistas.length + (vistas.length === 1 ? ' pieza' : ' piezas')
+        + (tapadas.length ? ' a la vista y ' + tapadas.length + ' tapadas en la página' : '') + ' · cambia <t:' + cambia + ':R> (12:00 AM ET)'),
     ];
-    if (tapadas.length) {
-      if (cajas && caja) dentro.push(V.galeria(...tapadas.map((id, i) => ({ media: { url: caja }, description: 'Artículo ' + (i + 1) + ' tapado: destápalo en la página' }))));
-      dentro.push(V.T(tapadas.map((id, i) => '> 🎁 **Artículo ' + (i + 1) + '** · tapado: destápalo gratis en la página').join('\n')));
-    }
+    // 🎁 las tapadas NO se muestran acá (Dlx, 28/11/2026: «los 5 que no se envuelven en regalo deberían aparecer en tienda»):
+    // sólo se dice cuántas hay, en el título y en el pie
     for (const id of con) {
       const p = cat.piezas[id];
       dentro.push(V.seccion('### ' + RZ_EMOJI[p.r] + ' ' + p.n + '\n' + linea(cat, id, ahora).replace(/^\S+ \*\*[^*]*\*\* · /, '') + '\n-# ' + lugarDe(p),
@@ -419,13 +419,13 @@ export function vitrinaMsg(cat, ahora, im, img = IMG, tapar = false) {
   // primero con la imagen al costado (de todas para abajo, hasta 4), y recién después sin ella: una pieza con su imagen y sus
   // botones se vende mejor que dos sin imagen
   const pruebas = [];
-  for (let k = vistas.length; k >= Math.min(4, vistas.length); k--) pruebas.push([k, true, true], [k, false, true]);
-  for (let k = vistas.length; k >= 0; k--) pruebas.push([k, false, false]);
-  for (const [k, cajas, minis] of pruebas) {
-    const m = armar(k, cajas, minis);
+  for (let k = vistas.length; k >= Math.min(4, vistas.length); k--) pruebas.push([k, true]);
+  for (let k = vistas.length; k >= 0; k--) pruebas.push([k, false]);
+  for (const [k, minis] of pruebas) {
+    const m = armar(k, minis);
     if (cabe(m)) return m;
   }
-  return entra(armar(0, false, false));
+  return entra(armar(0, false));
 }
 
 /**
@@ -435,9 +435,12 @@ export function vitrinaMsg(cat, ahora, im, img = IMG, tapar = false) {
 export function mensajes(cat, ahora, arteV, img = IMG, o = {}) {
   if (!cat || !cat.piezas) return [];
   const im = imagenes(img, arteV);
-  const out = [['indice', indiceMsg(cat, ahora)]];
-  for (const g of GRUPOS) out.push([g.k, grupoMsg(cat, g, ahora, im)]);
-  out.push(['col', coleccionesMsg(cat, ahora, im)], ['vitrina', vitrinaMsg(cat, ahora, im, img, !!o.tapar)]);
+  // 🛍️ SÓLO LA VITRINA (28/11/2026, Dlx: «te pasaste en tienda… la idea es que ahí pongas algunos items, no todos… como la
+  // vitrina que cambia cada día»). El catálogo entero (`indiceMsg`, `grupoMsg`, `coleccionesMsg`) se publicó una vez y se
+  // sacó: con `o.todo` se arma igual (las pruebas lo miran), pero el canal no lo publica
+  const out = o.todo ? [['indice', indiceMsg(cat, ahora)]].concat(GRUPOS.map((g) => [g.k, grupoMsg(cat, g, ahora, im)]),
+    [['col', coleccionesMsg(cat, ahora, im)]]) : [];
+  out.push(['vitrina', vitrinaMsg(cat, ahora, im, img, !!o.tapar)]);
   return out.filter((x) => x[1]).map(([k, m]) => ({ k, m }));
 }
 
@@ -635,6 +638,8 @@ export async function ruta(o, d, ahora = Date.now(), img = IMG) {
       if (d.canal !== undefined) { if (!SNOW.test(String(d.canal))) return { ok: false, error: 'canal', estado: 400 }; st.canal = String(d.canal); }
       if (d.tapar !== undefined) st.tapar = !!d.tapar;
       st.on = true;
+      // lo que se publicaba antes (el catálogo entero) sale del estado: el canal ya no lo edita (borrar esos mensajes es de Dlx)
+      for (const k of Object.keys(st.msgs)) if (!CLAVES.includes(k)) { delete st.msgs[k]; delete st.firmas[k]; }
       o.guardar(ESTADO, st);
     }
     if (!st.on) return { ok: false, error: 'apagada: primero --prender', estado: 409 };

@@ -74,8 +74,12 @@ const objeto = (cat = CAT0, extra = {}) => {
 const hoy = TI.catalogo(objeto(), AHORA);
 
 // ── 📚 los mensajes ─────────────────────────────────────────────────────────────────────────────────────────────────
-const lista = TDC.mensajes(hoy, AHORA, ARTE, IMG);
-ok(lista.map((x) => x.k).join() === TDC.CLAVES.join(), 'los diez, en el orden del canal (la vitrina última)', lista.map((x) => x.k).join());
+// 🛍️ el canal publica SÓLO la vitrina (Dlx, 28/11/2026: «te pasaste… algunos items, no todos»); el catálogo entero se
+// sigue armando con `todo` y se prueba igual
+ok(TDC.mensajes(hoy, AHORA, ARTE, IMG).map((x) => x.k).join() === 'vitrina' && TDC.CLAVES.join() === 'vitrina',
+  'el canal: sólo la vitrina de hoy, no el catálogo');
+const lista = TDC.mensajes(hoy, AHORA, ARTE, IMG, { todo: true });
+ok(lista.map((x) => x.k).join() === TDC.TODAS.join(), 'con `todo`, los diez de antes (la vitrina última)', lista.map((x) => x.k).join());
 for (const { k, m } of lista) {
   ok(!entra(m), k + ': entra en los topes de Discord', entra(m));
   ok(!(m.flags & V.EFIMERO) && (m.flags & V.V2) && m.allowed_mentions && m.allowed_mentions.parse.length === 0, k + ': público, V2 y sin sonarle a nadie');
@@ -136,8 +140,8 @@ ok(gv[0].items[0].media.url === IMG.FRANJAS.vitrina, 'la franja arriba');
 }
 const tapada = TDC.vitrinaMsg(hoy, AHORA, TDC.imagenes(IMG, ARTE), IMG, true);
 const n = Math.min(TDC.TAPADAS, hoy.vitrina.ids.length);
-ok(hoy.vitrina.ids.slice(0, n).every((id) => !texto(tapada).includes(hoy.piezas[id].n)) && texto(tapada).includes('Artículo 1'),
-  'tapada: las primeras no se dicen (como la página), van sus cajas');
+ok(hoy.vitrina.ids.slice(0, n).every((id) => !texto(tapada).includes(hoy.piezas[id].n)) && !texto(tapada).includes('Artículo 1')
+  && texto(tapada).includes(n + ' tapadas en la página'), 'tapada: las primeras no se muestran (sólo cuántas son), como pidió Dlx');
 // otro día, otra vitrina
 const manana = TI.catalogo(objeto(), AHORA + DIA);
 ok(manana.vitrina.ids.join() !== hoy.vitrina.ids.join() && TDC.firma(TDC.vitrinaMsg(manana, AHORA + DIA, TDC.imagenes(IMG, ARTE), IMG)) !== TDC.firma(M.vitrina),
@@ -145,7 +149,7 @@ ok(manana.vitrina.ids.join() !== hoy.vitrina.ids.join() && TDC.firma(TDC.vitrina
 ok(TDC.firma(TDC.grupoMsg(manana, TDC.GRUPOS[0], AHORA + DIA, TDC.imagenes(IMG, ARTE))) === TDC.firma(M.aro), 'y lo de siempre no cambia: no se edita');
 
 // ── 🖼️ las imágenes ──────────────────────────────────────────────────────────────────────────────────────────────────
-const sinArte = TDC.mensajes(hoy, AHORA, 'otra', IMG);
+const sinArte = TDC.mensajes(hoy, AHORA, 'otra', IMG, { todo: true });
 ok(sinArte.every(({ m }) => V.piezas(m, 12).every((g) => g.items.every((x) => !x.media.url.includes('/tienda/piezas/')))),
   'con otra versión del arte, ninguna imagen de pieza (nunca una rota)');
 ok(sinArte.find((x) => x.k === 'aro') && texto(sinArte.find((x) => x.k === 'aro').m).includes('Aro Uno'), 'pero la lista sale igual');
@@ -259,10 +263,10 @@ ok(texto(m).includes('Bandera · Dos') && texto(m).includes('Sus versiones'), 'u
   let r = await TDC.vuelta(o, AHORA, IMG);
   ok(r.apagada && !llamadas.length, 'apagada: la vuelta no hace nada (ni un pedido)');
   r = await TDC.ruta(o, { accion: 'vista' }, AHORA, IMG);
-  ok(r.ok && r.mensajes.length === 10 && !llamadas.length && r.mensajes.every((x) => x.medida && !x.medida.problemas.length), 'vista: los diez, sin publicar nada');
+  ok(r.ok && r.mensajes.length === 1 && !llamadas.length && r.mensajes.every((x) => x.medida && !x.medida.problemas.length), 'vista: la vitrina, sin publicar nada');
   r = await TDC.ruta(o, { accion: 'prender' }, AHORA, IMG);
-  ok(r.ok && r.on && llamadas.length === 10 && llamadas.every((x) => x[0] === 'POST' && x[1] === '/channels/' + TDC.CANAL + '/messages'),
-    'prender: publica los diez en el canal de la Tienda', JSON.stringify(llamadas.map((x) => x[0] + x[1])));
+  ok(r.ok && r.on && llamadas.length === 1 && llamadas.every((x) => x[0] === 'POST' && x[1] === '/channels/' + TDC.CANAL + '/messages'),
+    'prender: publica la vitrina en el canal de la Tienda', JSON.stringify(llamadas.map((x) => x[0] + x[1])));
   ok(TDC.CLAVES.every((k, i) => r.msgs[k] === String(1000 + i + 1)), 'en orden: el índice primero, la vitrina última', JSON.stringify(r.msgs));
   ok(llamadas.every((x) => x[2].flags === V.V2 && x[2].allowed_mentions.parse.length === 0), 'V2, sin menciones');
   const est = JSON.stringify(o.est.get(TDC.ESTADO));
@@ -297,7 +301,7 @@ ok(texto(m).includes('Bandera · Dos') && texto(m).includes('Sus versiones'), 'u
   o.est.set('tienda_cat', TI.catalogoValido(c2));
   r = await TDC.vuelta(o, manana0 + 2 * DIA + 2 * 3600000, IMG);
   const ed = r.hechos.filter((h) => h[1] === 'editado').map((h) => h[0]);
-  ok(ed.includes('aro') && ed.includes('indice') && !ed.includes('deco') && llamadas.every((x) => x[0] === 'PATCH'), 'un catálogo nuevo: se editan los que cambiaron', ed.join());
+  ok(ed.every((k) => k === 'vitrina') && llamadas.every((x) => x[0] === 'PATCH'), 'un catálogo nuevo: a lo sumo se edita la vitrina (el canal ya no muestra el catálogo)', ed.join());
   // cerrada: no publica
   llamadas.length = 0;
   const o2 = objeto(TI.catalogoValido(muestra({ abierta: false })));

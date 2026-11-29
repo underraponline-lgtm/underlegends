@@ -4,7 +4,7 @@
 
     python bot/tienda_discord.py                       el estado: prendida o no, el canal y qué mensajes hay (sólo ids)
     python bot/tienda_discord.py --vista <carpeta>     los mensajes que saldrían HOY, sin publicar, a <carpeta>/tienda_dc.json
-    python bot/tienda_discord.py --prender             la prende y publica ya los diez mensajes, en orden
+    python bot/tienda_discord.py --prender             la prende y publica ya la vitrina de hoy (sólo las que no vienen tapadas, con --tapar)
     python bot/tienda_discord.py --prender --tapar     igual, con las primeras piezas de la vitrina tapadas como en la página
     python bot/tienda_discord.py --ahora               una vuelta ya (edita lo que cambió), aunque no haya cambiado el día
     python bot/tienda_discord.py --apagar              la apaga: los mensajes quedan como están (borrarlos es a mano)

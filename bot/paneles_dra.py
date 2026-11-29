@@ -537,8 +537,8 @@ CARTELES = [
     ('tienda', 'tienda', 'Gasta tus Puntos', 'Tienda', 'La vitrina cambia cada día',
      'Marcos, fondos, TAGs y más para tu carta y tu perfil, con tus **Puntos de Tienda**.\n'
      'La vitrina cambia cada día y sus primeras piezas llegan tapadas: destápalas gratis, puede salir algo sólo para ti.\n'
-     # 🛒 (28/11/2026) la Tienda entera ya está en este canal, con Comprar, Más opciones y Probarme en cada pieza
-     'Abajo está **todo lo de la Tienda**, y al final **la vitrina de hoy**: cada pieza con **Comprar**, **Más opciones** y '
+     # 🛒 (28/11/2026) abajo, la vitrina de hoy: las piezas que no vienen tapadas, con Comprar, Más opciones y Probarme
+     'Abajo está **la vitrina de hoy**: las piezas que no vienen tapadas, cada una con **Comprar**, **Más opciones** y '
      '**Probarme**. Toca **Mis ofertas** para ver lo tuyo.',
      # 🛍️ «La vitrina de hoy» es el botón del buzón (`bzn:vit`, bot/buzon_botones.js): cuatro piezas de verdad, sólo a quien toca
      [('Mis ofertas', 'cid:bzn:vit', '🎁'), ('Ir a la Tienda', WEB + '/tienda'), ('Mi inventario', WEB + '/inventario')], ''),
