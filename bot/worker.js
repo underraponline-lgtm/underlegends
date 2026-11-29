@@ -6397,7 +6397,11 @@ export default {
 
       // ── 🛡️ el anti-raid: el panel (sólo el dueño) y los botones de cada aviso (dueño o admin) ─────────────────────
       if (que === 'ar') {
-        const esperarAR = frenado(idDe(i), 'ajuste');
+        // 🔴 (auditoría del 29/11/2026) los botones de cada aviso (`ar:x:*`, que piden Administrador) y la navegación del panel
+        // no son ajustes: en medio de un raid el staff toca más de 5 por minuto, y un toque frenado AUTOMÁTICO lo cuenta como
+        // «nadie respondió». Van al balde de los clics; `ajuste` queda para lo que guarda algo del panel
+        const parteAR = String((i.data && i.data.custom_id) || '').split(':')[1] || '';
+        const esperarAR = frenado(idDe(i), ['x', 'pag1', 'pag2'].includes(parteAR) ? 'click' : 'ajuste');
         if (esperarAR) return espera(esperarAR);
         return AR.componente(i, env, ctx, ayudaAR(i));
       }

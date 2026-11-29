@@ -176,6 +176,123 @@ ok(AR.riesgos([perm(0, 1 << 29, '200')], U, PELIG, '1', AR.VENTANA_MS, '300').le
   && tipoN(AR.riesgos([perm(0, 1 << 29, '300')], U, PELIG, '1', AR.VENTANA_MS, '300')) === 'permiso',
 'un rol común que gana webhooks: nada; @everyone que gana webhooks: aviso');
 
+// ── 🔎 LA AUDITORÍA DEL 29/11/2026: lo puro. Cada prueba es un hallazgo confirmado, con el caso que lo rompía ──
+{
+  const viejaId = (dias) => AR.snowflakeDe(T - dias * 86400e3);
+  ok(AR.riesgos(echa(5, '9', 135e3, 22).reverse(), U, PELIG, '1').length === 0,
+    '🔎 5 baneos en 9 minutos, en cualquier orden, no son «en masa» (se indexaba la lista sin ordenar)');
+  const sacaA = (k, a = '700') => ({ id: sf(T + k * 30e3), user_id: '9', target_id: a, action_type: 25, changes: [{ key: '$remove', new_value: [{ id: '77', name: 'Mod' }] }] });
+  ok(AR.riesgos([sacaA(0), sacaA(1), sacaA(2)], U, PELIG, '1').length === 0 && tipoN(AR.riesgos([sacaA(0, '701'), sacaA(1, '702'), sacaA(2, '703')], U, PELIG, '1')) === 'quita3',
+    '🔎 sacarle tres roles a UNA persona no es «a 3 personas»: se cuentan personas, no entradas');
+  ok(AR.riesgos(aisla(5, '9').map((e) => ({ ...e, target_id: '555' })), U, PELIG, '1').length === 0,
+    '🔎 cinco cambios del aislamiento de la misma persona no son «aislamientos en masa»');
+  const banNuevas = echa(5, '9', 6e3, 22).map((e, k) => ({ ...e, target_id: AR.snowflakeDe(T - 86400e3 + k) }));
+  ok(AR.riesgos(banNuevas, U, PELIG, '1', AR.VENTANA_MS, '', {}, { ahora: T }).length === 0
+    && tipoN(AR.riesgos(echa(5, '9', 6e3, 22).map((e, k) => ({ ...e, target_id: viejaId(40 + k) })), U, PELIG, '1', AR.VENTANA_MS, '', {}, { ahora: T })) === 'masivo5',
+  '🔎 banear cinco cuentas de un día es limpiar un raid; cinco de hace un mes, sí es en masa');
+  const crea3 = [0, 1, 2].map((k) => ({ id: sf(T + k * 1000), user_id: '9', target_id: String(8800 + k), action_type: 10 }));
+  const borra3 = [0, 1, 2].map((k) => ({ id: sf(T + 20e3 + k * 1000), user_id: '8', target_id: String(8800 + k), action_type: 12 }));
+  ok(!AR.riesgos([...crea3, ...borra3], U, PELIG, '1').some((r) => r.tipo === 'borra'),
+    '🔎 borrar los canales que creó OTRO (la basura del atacante) no es un nuke');
+  ok(!AR.riesgos([perm(0, 16)], U, PELIG, '1', AR.VENTANA_MS, '300')[0].grave && AR.riesgos([perm(0, 8)], U, PELIG, '1', AR.VENTANA_MS, '300')[0].grave
+    && AR.riesgos([perm(0, 1 << 29, '300')], U, PELIG, '1', AR.VENTANA_MS, '300')[0].grave,
+  '🔎 darle Gestionar canales a un rol no se castiga al instante (avisa); Administrador o algo para @everyone, sí');
+  const nace = { id: sf(T), user_id: '8', target_id: '401', action_type: 30, changes: [{ key: 'permissions', new_value: String(8) }] };
+  const pierde = { id: sf(T + 500), user_id: '8', target_id: '77', action_type: 31, changes: [{ key: 'permissions', old_value: '6', new_value: '0' }] };
+  const rN = AR.riesgos([nace, dar(T + 1000, '8', '9', '401')], U, PELIG, '1').find((r) => r.tipo === 'rol');
+  ok(rN && rN.que.join() === 'administrar' && !AR.riesgos([pierde, dar(T + 1000, '8', '9', '77')], U, PELIG, '1').some((r) => r.tipo === 'rol')
+    && /\*\*moderar\*\* \(no pude leer/.test(AR.aviso('300', { tipo: 'rol', quien: '8', objetivo: '9', rol: 'X', que: [] }, U).embeds[0].description),
+  '🔎 el aviso de rol dice los permisos de AHORA: el recién creado con Administrador lo dice, uno que los perdió no avisa, y sin datos no inventa');
+  // los bots: cada rol con su alta, y el rol que no se confirma como del bot va como sospecha
+  const alta2 = (t, q, b) => ({ id: sf(t), user_id: q, target_id: b, action_type: 28 });
+  const rolDe = (t, q, id, bits) => ({ id: sf(t), user_id: q, target_id: id, action_type: 30, changes: [{ key: 'permissions', new_value: String(bits) }] });
+  const dosBots = AR.riesgos([alta2(T, '8', '51'), rolDe(T + 500, '8', '451', 0), alta2(T + 20e3, '8', '52'), rolDe(T + 20.5e3, '8', '452', 8)],
+    { ...U, 51: { bot: true }, 52: { bot: true } }, PELIG, '1');
+  ok(!dosBots.find((r) => r.objetivo === '51').peligroso && dosBots.find((r) => r.objetivo === '52').peligroso && dosBots.length === 2,
+    '🔎 dos bots seguidos: cada rol se junta con su alta más cercana (el de Administrador marcaba al bot anterior)');
+  const cinco = [];
+  for (let k = 0; k < 5; k++) cinco.push(alta2(T + k * 20e3, '8', '6' + k), rolDe(T + k * 20e3 + 300, '8', '46' + k, 0));
+  ok(!AR.riesgos(cinco, U, PELIG, '1').some((r) => r.tipo === 'creaRol'), '🔎 agregar cinco bots no es «roles creados en masa»');
+  const sosp = AR.riesgos([alta2(T, '8', '53'), rolDe(T + 9e3, '8', '453', 8)], { ...U, 53: { bot: true } }, PELIG, '1');
+  ok(sosp.length === 1 && sosp[0].sospecha && sosp[0].sospecha.rol === '453' && sosp[0].sospecha.grave,
+    '🔎 el rol al lado de un bot va como sospecha (el objeto confirma que sea el del bot; si no, avisa el «permiso»)');
+  ok(AR.riesgos([{ id: sf(T), user_id: '8', target_id: '999', action_type: 31, changes: [{ key: 'permissions', old_value: '0', new_value: '8' }] }],
+    U, PELIG, '1', AR.VENTANA_MS, '300', {}, { mios: ['999'] }).length === 0, '🔎 que le den permisos al rol de este bot (reautorizarlo) no es un ataque');
+  ok(AR.riesgos(echa(5, '9'), U, PELIG, '1', AR.VENTANA_MS, '', {}, { desde: { 9: T + 60e3 } }).length === 0
+    && tipoN(AR.riesgos(echa(5, '9'), U, PELIG, '1', AR.VENTANA_MS, '', {}, { desde: { 9: T - 1 } })) === 'masivo5',
+  '🔎 lo de alguien de antes de su corte (ya se lo frenó por eso) no se vuelve a contar');
+  const e142 = { id: sf(T), user_id: '9', target_id: '7777', action_type: 142 };
+  const e141 = (k, v) => ({ id: sf(T + 1), user_id: '9', target_id: '7777', action_type: 141, changes: [{ key: k, old_value: true, new_value: v }] });
+  ok(tipoN(AR.riesgos([e142], U, PELIG, '1', AR.VENTANA_MS, '', {}, { escudo: ['7777'] })) === 'escudo1'
+    && tipoN(AR.riesgos([e141('enabled', false)], U, PELIG, '1', AR.VENTANA_MS, '', {}, { escudo: ['7777'] })) === 'escudo1'
+    && AR.riesgos([e141('name', 'x')], U, PELIG, '1', AR.VENTANA_MS, '', {}, { escudo: ['7777'] }).length === 0
+    && AR.riesgos([e142], U, PELIG, '1').length === 0,
+  '🔎 borrar o apagar una regla del escudo avisa (renombrarla, o una regla ajena, no)');
+  ok(AR.riesgos([gu([{ key: 'verification_level', old_value: 4, new_value: 1 }])], U, PELIG, '1')[0].vl === 1
+    && AR.riesgos([gu([{ key: 'verification_level', old_value: 4, new_value: 1 }, { key: 'mfa_level', old_value: 1, new_value: 0 }])], U, PELIG, '1')[0].vl === undefined,
+  '🔎 bajar sólo la verificación dice a cuánto (para no avisar cuando se deshace el cierre de pánico)');
+  // AUTOMÁTICO
+  ok(['confianza', 'esDueno', 'yaCastigado', 'limpieza'].every((k) => AR.accionAuto({ tipo: 'borra', quien: '9', n: 4, [k]: true }, U) === null)
+    && AR.accionAuto({ tipo: 'sacaBot', quien: '9', objetivo: '5' }, U) === null && AR.accionAuto({ tipo: 'sacaBot', quien: '9', objetivo: '5', deConfianza: true }, U).uid === '9'
+    && AR.accionAuto({ tipo: 'emojis', quien: '9', n: 6 }, U) === null && AR.accionAuto({ tipo: 'rol', quien: '8', objetivo: '9' }, U).sj.join() === '8,9'
+    && AR.accionAuto({ tipo: 'permiso', quien: '9', rol: '300', gano: '8', grave: true }, U).rev.gano === '8',
+  '🔎 AUTOMÁTICO no actúa sobre la lista de confianza, el dueño, lo ya castigado, la limpieza de un raid, sacar un bot cualquiera ni emojis; y deshace lo de @everyone');
+  ok(!/actúa AUTOMÁTICO/.test(AR.aviso('300', { tipo: 'borra', quien: '9', n: 4, confianza: true }, U, true).embeds[0].footer.text),
+    '🔎 con alguien de la lista de confianza el pie no promete que AUTOMÁTICO va a actuar');
+  // los avisos y sus botones, con IDs de 19 cifras
+  const L = '3000000000000000071', A = '9100000000000000021', B = '9100000000000000051';
+  const avBot = AR.aviso(L, { tipo: 'bot', quien: A, objetivo: B, peligroso: true, que: ['gestionar canales'] }, U, false, { castigo: true });
+  const bsBot = avBot.components[0].components.map((b) => b.custom_id.split(':')[2]);
+  ok(bsBot.join() === 'echar,confia,cerrar,ok' && /gestionar canales/.test(avBot.embeds[0].description) && !/vaciar/.test(avBot.embeds[0].description)
+    && /7 días el anti-nuke/.test(avBot.embeds[0].description),
+  '🔎 el aviso de un bot: «Sacar el bot» (sacarle los roles no lo desarma), «Es de confianza», sus permisos de verdad y los 7 días del anti-nuke', bsBot.join());
+  const avPerm = AR.aviso(L, { tipo: 'permiso', quien: A, rol: '7000000000000000001', gano: String(8n | (1n << 40n)), que: ['administrar'], grave: true }, U);
+  const todos = [avBot, avPerm, AR.aviso(L, { tipo: 'permisoCanal', quien: A, canal: '7000000000000000002', gano: '131072' }, U),
+    AR.aviso(L, { tipo: 'escudo', quien: A, n: 2, reglas: ['1', '2'] }, U), AR.aviso(L, { tipo: 'copia', canales: 4, roles: 1, rol: 'copia@1' }, U)];
+  ok(avPerm.components[0].components[0].custom_id.startsWith('ar:x:revertir:' + L + ':7000000000000000001~')
+    && todos.every((x) => x.components[0].components.every((b) => b.custom_id.length <= 100) && x.components[0].components.length <= 5),
+  '🔎 los avisos nuevos («Quitarle el permiso», el escudo, la copia) entran en los 100 caracteres y los 5 botones', todos.map((x) => x.components[0].components.map((b) => b.custom_id.length).join('/')).join(' '));
+  ok(/\*\*1\*\* persona en/.test(AR.aviso('300', { tipo: 'quita', quien: '9', n: 1 }, U).embeds[0].description), '🔎 «a 1 persona», no «a 1 personas»');
+  const hecho2 = AR.conHecho(AR.aviso('300', { tipo: 'borra', quien: '9', n: 4 }, U, true), { ok: true, linea: 'x', botones: [] });
+  ok(/ya actuó el anti-nuke/.test(hecho2.embeds[0].footer.text), '🔎 con el castigo hecho, el pie ya no dice «actúa AUTOMÁTICO»');
+  // la copia y la restauración
+  const copiaR = { roles: [{ id: 'r1', position: 5 }, { id: 'r2', position: 4 }, { id: 'r3', position: 2 }], canales: [] };
+  ok(AR.faltantes(copiaR, [], []).roles.map((x) => x.id).join() === 'r1,r2,r3', '🔎 los roles se restauran de arriba a abajo');
+  const vivos = [{ id: 'g', position: 0 }, { id: 'bot', position: 6 }, { id: 'r2', position: 4 }, { id: 'n1', position: 1 }, { id: 'n3', position: 1 }];
+  const ord = AR.ordenRoles(vivos, ['r1', 'r2', 'r3'], { r1: 'n1', r3: 'n3' }, 6);
+  const posDe = Object.fromEntries(ord.map((c) => [c.id, c.position]));
+  const P7 = (id) => posDe[id] ?? vivos.find((v) => v.id === id).position;
+  ok(P7('n1') > P7('r2') && P7('r2') > P7('n3') && !ord.some((c) => c.id === 'bot'),
+    '🔎 cada rol restaurado vuelve debajo del que tenía arriba en la copia (el Admin ya no queda abajo de todo), sin tocar lo de arriba del bot', JSON.stringify(ord));
+  const rem = AR.remapear({ roles: [{ id: 'r1' }], canales: [{ id: 'c1', parent_id: 'k1', permission_overwrites: [{ id: 'r1', type: 0 }, { id: '555', type: 1 }] }] }, { r1: 'n1', c1: 'm1', k1: 'q1' });
+  ok(rem.roles[0].id === 'n1' && rem.canales[0].id === 'm1' && rem.canales[0].parent_id === 'q1' && rem.canales[0].permission_overwrites.map((w) => w.id).join() === 'n1,555',
+    '🔎 la copia aprende los IDs nuevos (si no, «Restaurar» otra vez duplicaba todo)');
+  const cpA = { roles: [{ id: 'r9', position: 1 }], canales: [{ id: 'c1', parent_id: 'k1', permission_overwrites: [{ id: 'r9', type: 0, allow: '1024', deny: '0' }] },
+    { id: 'k1', type: 4, permission_overwrites: [] }] };
+  const arr = AR.arreglosDe(cpA, [{ id: 'c1' }], AR.faltantes(cpA, [{ id: 'c1' }], []));
+  ok(arr.padres.map((x) => x.id + x.padre).join() === 'c1k1' && arr.permisos.map((x) => x.canal + x.rol).join() === 'c1r9',
+    '🔎 lo que sobrevivió: el canal vuelve a su categoría restaurada y el rol restaurado a su permiso en ese canal');
+  const ccP = AR.cuerpoCanal({ name: 'x', type: 0, permission_overwrites: [{ id: '555', type: 1, allow: '1024', deny: '0' }, { id: '556', type: 1, allow: '0', deny: '2048' }] }, {}, [], '300');
+  ok(ccP.permission_overwrites.length === 1 && ccP.permission_overwrites[0].id === '556' && ccP.permission_overwrites[0].allow === '0',
+    '🔎 de una persona vuelve sólo lo que le niega (quien estaba bloqueado no recupera el acceso)');
+  const v10 = { canales: Array.from({ length: 10 }, (_, k) => ({ id: 'c' + k })), roles: [{ id: 'r1' }] };
+  ok(AR.perdidaCopia(v10, { canales: v10.canales.slice(3), roles: v10.roles }).mucho && !AR.perdidaCopia(v10, { canales: v10.canales.slice(2), roles: v10.roles }).mucho,
+    '🔎 una copia que perdió 3 de 10 canales no pisa a la buena; 2 de 10, sí (es una limpieza)');
+  // el panel
+  const pnV = AR.panel('DDF', { canal: '555', cerrado: { hasta: new Date(Date.now() - 60e3).toISOString(), nivel: 1 }, canalMal: { t: Date.now() } }, '8');
+  ok(PZ(pnV, 2).some((b) => b.custom_id === 'ar:abrir') && /no lo pude abrir/.test(TX(pnV)) && /No puedo escribir ahí/.test(TX(pnV)) && MEDIR(pnV).problemas.length === 0,
+    '🔎 el panel: un cierre vencido que no se pudo abrir sigue «cerrado» con su botón, y un canal de avisos roto se dice');
+  const pnC = AR.panel2('DDF', { canal: '555', staff: false, castigo: 'banear', antibot: true }, '8', null,
+    { t: T, canales: 4, roles: 2, restaurando: true, faltan: 3, sospecha: { t: T, canales: 4, roles: 1 } });
+  ok(/no actúa/.test(TX(pnC)) && /vigilancia del staff/.test(TX(pnC)) && PZ(pnC, 2).some((b) => b.custom_id === 'ar:copiaok')
+    && PZ(pnC, 2).find((b) => b.custom_id === 'ar:restaurar').disabled && MEDIR(pnC).problemas.length === 0,
+  '🔎 la página 2: el castigo y el anti-bot «no actúan» sin la vigilancia, la copia sospechosa con «Está bien así» y «Restaurando…»', JSON.stringify(MEDIR(pnC)));
+  ok(/la verificación no la toqué/.test(AR.textoAbierto({ ok: true }, null)) && /como estaban/.test(AR.textoAbierto({ ok: true }, 1))
+    && /no la pude bajar/.test(AR.textoAbierto({ ok: false, invitaciones: true }, 1)),
+  '🔎 «abrí» dice lo que hizo: sin el nivel de antes no toca la verificación, y si quedó a medias lo dice');
+  ok(AR.pasajero(429) && AR.pasajero(503) && AR.pasajero(599) && !AR.pasajero(403) && !AR.pasajero(404), '🔎 lo pasajero: 429, 5xx y la red');
+}
+
 const rg = AR.reglas('555', ['discord.gg/abc'], false);
 ok(rg.length === 4 && rg.map((r) => r.trigger_type).join() === '5,3,4,1'
   && rg.every((r) => r.actions.some((a) => a.type === 2 && a.metadata.channel_id === '555'))
@@ -348,10 +465,11 @@ if (!DatabaseSync) {
   const avDespues = msgs[avAuto[0]];
   const bsDespues = avDespues.components[0].components.map((b) => b.custom_id);
   ok(!!sacada && sacada.b.roles.length === 0 && /AUTOMÁTICO/.test(avDespues.embeds[0].description)
-    && bsDespues[0] === 'ar:x:devolver:' + G + ':9' && !bsDespues.some((x) => x.startsWith('ar:x:roles:')),
+    && bsDespues[0] === 'ar:x:devolver:' + G + ':9:8.9' && !bsDespues.some((x) => x.startsWith('ar:x:roles:')),
   'a los dos minutos sin respuesta le saca los roles a la cuenta falsa, lo dice en el aviso y deja «Devolver los roles»', bsDespues.join());
   // (el ID de prueba es corto: `antiraidDevolver()` sólo acepta IDs de verdad, así que se mira lo guardado)
-  ok(JSON.stringify(JSON.parse(sql.exec('SELECT est FROM antiraid WHERE gid = ?', G).toArray()[0].est).dev['9'].roles) === '["77","55"]'
+  // 🔎 (auditoría del 29/11/2026) en su propia tabla, y el botón lleva de quién habla el aviso (esa persona no lo toca)
+  ok((sql.exec('SELECT roles FROM antiraid_dev WHERE gid = ? AND uid = ?', G, '9').toArray()[0] || {}).roles === '["77","55"]'
     && o.antiraidDevolver({ gid: G, uid: '9' }).error === 'datos', 'y guarda los roles que tenía (y no se los da a un ID que no es de Discord)');
   // si alguien respondió (el aviso ya no tiene todos sus botones), no hace nada
   registro.push(dar(T2 + 3 * 60e3, '8', '9', '77'), { ...dar(T2 + 3 * 60e3 + 1, '8', '6', '77'), id: sf(T2 + 3 * 60e3 + 500) });
@@ -405,7 +523,7 @@ if (!DatabaseSync) {
   await Promise.all(promesas.splice(0));
   const reglasPuestas = pedidos.slice(n5).filter((p) => p.m === 'POST' && p.u.endsWith('/auto-moderation/rules'));
   ok((await r.json()).type === 6 && reglasPuestas.length === 4 && o.antiraidCfg(G).escudo.length === 4
-    && reglasPuestas[3].b.trigger_metadata.allow_list.join() === 'discord.gg/liga,discord.gg/propia',
+    && reglasPuestas[3].b.trigger_metadata.allow_list.join() === 'discord.gg/liga,discord.com/invite/liga,discord.gg/propia,discord.com/invite/propia',
   'prender el escudo crea las cuatro reglas, deja pasar las invitaciones de la Liga y las del servidor, y lo guarda');
   r = AR.componente(inter(OTRO, { data: { custom_id: 'ar:escudo' } }), env, {}, h);
   await Promise.all(promesas.splice(0));
@@ -527,9 +645,13 @@ if (!DatabaseSync) {
   miembro3.status = 500;
   q = p3.length;
   await o.antiraidVuelta(T3 + 20.5 * 60e3);
+  const sigue42 = Object.values(est2().pend || {}).some((p) => p.a && p.a.uid === '42');
+  miembro3.status = 403;
+  await o.antiraidVuelta(T3 + 21.5 * 60e3);
   miembro3.status = 200;
-  ok(!patchMiembro('42', q) && /no pudo leer los roles/.test(m3[id42].embeds[0].description) && !(est2().dev || {})['42'],
-    'si no puede leer los roles de alguien, no se los saca (no habría qué devolver)');
+  ok(!patchMiembro('42', q) && sigue42 && /no pudo leer los roles/.test(m3[id42].embeds[0].description)
+    && !sql.exec('SELECT roles FROM antiraid_dev WHERE gid = ? AND uid = ?', G2, '42').toArray().length,
+  'si no puede leer los roles de alguien, no se los saca (no habría qué devolver): con un 500 lo vuelve a probar, con un 403 lo dice');
   // el rol que dio el dueño no se deshace
   audit3.entradas.push(dar(T3 + 21 * 60e3, '1', '44', '77'));
   k = Object.keys(m3).length;
@@ -582,7 +704,10 @@ if (!DatabaseSync) {
   U[OTRA8] = { bot: false, username: 'otra' };
   let inc4 = {};
   let reg4 = [];
-  let hooks4 = [{ id: '61', user: { id: RAID9 } }, { id: '62', user: { id: RAID9 } }, { id: '63', user: { id: OTRA8 } }];
+  const T4h = Date.parse('2026-11-29T21:03:00-05:00');
+  const H61 = AR.snowflakeDe(T4h), H62 = AR.snowflakeDe(T4h + 5e3), H63 = AR.snowflakeDe(T4h + 9e3), H60 = AR.snowflakeDe(T4h - 40 * 86400e3);
+  // (el 60 es de hace 40 días, de una integración: «Borrar sus webhooks» no lo toca)
+  let hooks4 = [{ id: H61, user: { id: RAID9 } }, { id: H62, user: { id: RAID9 } }, { id: H63, user: { id: OTRA8 } }, { id: H60, user: { id: RAID9 } }];
   const p4 = [];
   const m4 = {};
   globalThis.fetch = async (u, op = {}) => {
@@ -634,13 +759,13 @@ if (!DatabaseSync) {
   // «Borrar sus webhooks»: sólo los de esa persona
   const bH = avW[1].components[0].components.find((x) => /^ar:x:hooks:/.test(x.custom_id));
   const i4 = { guild_id: G4, application_id: 'app', token: 'tok', app_permissions: '8', member: { user: { id: DUENO_G }, permissions: '8' },
-    data: { custom_id: bH.custom_id }, message: { id: avW[0], ...avW[1] } };
+    data: { custom_id: bH.custom_id }, message: { ...avW[1], id: AR.snowflakeDe(T4 + 4 * 60e3) } };
   AR.componente(i4, env, {}, h);
   await Promise.all(promesas.splice(0));
   const edH = p4.filter((p) => p.u.includes('/messages/@original')).pop();
-  ok(hooks4.map((w) => w.id).join() === '63' && edH && /borró 2 webhooks/.test(edH.b.embeds[0].description)
+  ok(hooks4.map((w) => w.id).join() === H63 + ',' + H60 && edH && /borró 2 webhooks/.test(edH.b.embeds[0].description)
     && !edH.b.components[0].components.some((x) => /^ar:x:hooks:/.test(x.custom_id)),
-  '«Borrar sus webhooks» borra los dos de esa cuenta y no el de otro, lo dice en el aviso y el botón se va', JSON.stringify([hooks4, edH && edH.b.embeds[0].description]));
+  '«Borrar sus webhooks» borra los dos nuevos de esa cuenta (no el de otro ni uno viejo de una integración), lo dice en el aviso y el botón se va', JSON.stringify([hooks4, edH && edH.b.embeds[0].description]));
 
   // ── 🧨 el anti-nuke, el anti-bot, la copia y la restauración, sobre el objeto (29/11/2026) ──
   const G5 = '300000000000000005', CANAL5 = '555000000000000005', DUENO5 = '900000000000000001';
@@ -713,7 +838,7 @@ if (!DatabaseSync) {
     'el anti-bot saca al bot que agregó alguien de afuera de la lista (y no el que agregó el dueño), y del que sacó no repite «se agregó un bot» (del que agregó el dueño, sí)', tit5().join(' | '));
   // un bot que ya estaba (otro anti-raid) banea en masa: sólo aviso; uno agregado mientras se vigila: afuera
   reg5 = [...reg5, ...echa(5, BOTVIEJO, 5e3, 22).map((e, k) => ({ ...e, id: sf(T5 + 250e3 + k * 5e3) })),
-    ...echa(5, '900000000000000007', 5e3, 22).map((e, k) => ({ ...e, id: sf(T5 + 260e3 + k * 5e3) }))];
+    ...echa(5, '900000000000000007', 5e3, 22).map((e, k) => ({ ...e, id: sf(T5 + 260e3 + k * 5e3 + 1) }))];
   U['900000000000000007'] = { bot: true, username: 'otro' };
   await o.antiraidVuelta(T5 + 5 * 60e3);
   ok(nSaca(BOTVIEJO) === 0 && nSaca('900000000000000007') === 1 && nBans() === 1,
@@ -800,6 +925,546 @@ if (!DatabaseSync) {
   await o.antiraidVuelta(T6 + 29 * 60e3);
   ok(avs6().length === 1 && !p6.some((x) => x.m === 'PATCH' && x.u.endsWith('/members/' + NUEVO6)),
     '«Ya lo vimos» acepta a esa persona: no se vuelve a avisar por ella ni AUTOMÁTICO le saca los roles');
+  {
+  // ── 🔎 LA AUDITORÍA DEL 29/11/2026, sobre el objeto: cada hallazgo arreglado, con el caso que lo rompía ──
+  sql.exec('DELETE FROM antiraid');   // de acá en adelante, un servidor solo (los de arriba ya se probaron)
+  sql.exec('DELETE FROM antiraid_copia');
+  o.yo = '919999999999999999';
+  const G7 = '300000000000000007', C7 = '555000000000000007', C7b = '555000000000000077';
+  const id7 = (k) => '91000000000000' + String(1000 + k);
+  const DUE7 = id7(1), ATK7 = id7(2), MOD7 = id7(3), CONF7 = id7(4), BOT7 = id7(5), BOTX = id7(6), ADM7 = id7(7);
+  Object.assign(U, { [DUE7]: { bot: false, username: 'dueno7' }, [ATK7]: { bot: false, username: 'atacante' }, [MOD7]: { bot: false, username: 'mod7' },
+    [CONF7]: { bot: false, username: 'confiable' }, [BOT7]: { bot: true, username: 'tickets' }, [BOTX]: { bot: true, username: 'nuker' }, [ADM7]: { bot: false, username: 'admin7' } });
+  const T7 = Date.parse('2026-11-30T20:00:00-05:00');
+  const en = (min) => T7 + min * 60e3;
+  let k7 = 0;
+  const ent = (min, quien, tipo, extra = {}) => ({ id: AR.snowflakeDe(en(min) + (k7++ % 997)), user_id: quien, action_type: tipo, ...extra });
+  const viejaCuenta = (k) => AR.snowflakeDe(T7 - (40 + k) * 86400e3);
+  const J = (x, st = 200) => new Response(JSON.stringify(x), { status: st });
+  const s7 = { reg: [], p: [], msgs: {}, falla: [], owner: DUE7, vl: 1, n: 100, inc: {}, hooks: [],
+    miembro: { [o.yo]: ['71000000000007102'], [ATK7]: ['71000000000007101'], [MOD7]: ['71000000000007101'], [CONF7]: ['71000000000007101'], [ADM7]: ['71000000000007101'] },
+    roles: [{ id: G7, name: '@everyone', permissions: '0', position: 0 }, { id: '71000000000007101', name: 'Mods', permissions: '6', position: 3 },
+      { id: '71000000000007102', name: 'Liga', permissions: '8', position: 5, managed: true, tags: { bot_id: o.yo } }, { id: '71000000000007105', name: 'VIP', permissions: '0', position: 9 }],
+    canales: [{ id: '7201', name: 'general', type: 0, parent_id: '7202', position: 1, permission_overwrites: [{ id: '71000000000007101', type: 0, allow: '1024', deny: '0' }] },
+      { id: '7202', name: 'Charla', type: 4, position: 0, permission_overwrites: [] },
+      { id: '7203', name: 'reglas', type: 0, parent_id: '7202', position: 2, permission_overwrites: [{ id: '71000000000007101', type: 0, allow: '2048', deny: '0' }] },
+      { id: '7204', name: 'anuncios', type: 0, position: 3, permission_overwrites: [] }, { id: '7205', name: 'memes', type: 0, position: 4, permission_overwrites: [] }] };
+  const posR = (id) => ((s7.roles.find((r) => r.id === String(id)) || {}).position || 0);
+  globalThis.fetch = async (u, op = {}) => {
+    const url = String(u);
+    if (url.startsWith('https://avisos/')) return antesF(u, op);
+    const m = op.method || 'GET';
+    const b = op.body ? JSON.parse(op.body) : null;
+    s7.p.push({ u: url, m, b });
+    // un fallo programado: [patrón, estado, veces] (-1 = siempre)
+    for (const f of s7.falla) if (f[2] !== 0 && new RegExp(f[0]).test(m + ' ' + url)) { if (f[2] > 0) f[2]--; return J({}, f[1]); }
+    if (new RegExp('/guilds/' + G7 + '(\\?with_counts=true)?$').test(url) && m === 'GET') {
+      return J({ owner_id: s7.owner, approximate_member_count: s7.n, verification_level: s7.vl, incidents_data: s7.inc, roles: s7.roles });
+    }
+    if (url.endsWith('/guilds/' + G7 + '/roles') && m === 'GET') return J(s7.roles);
+    if (url.endsWith('/guilds/' + G7 + '/channels') && m === 'GET') return J(s7.canales);
+    if (url.includes('/guilds/' + G7 + '/audit-logs')) {
+      const desde = BigInt(new URL(url).searchParams.get('after') || '0');
+      return J({ audit_log_entries: s7.reg.filter((e) => BigInt(e.id) > desde).slice(0, 100), users: Object.entries(U).map(([id, x]) => ({ id, ...x })) });
+    }
+    if (url.includes('/audit-logs')) return J({ audit_log_entries: [], users: [] });
+    const mb = new RegExp('/guilds/' + G7 + '/members/(\\d+)$').exec(url);
+    if (mb && m === 'GET') return s7.miembro[mb[1]] === 404 ? J({}, 404) : J({ roles: s7.miembro[mb[1]] || [], user: { id: mb[1], bot: !!(U[mb[1]] || {}).bot } });
+    if (mb && m === 'PATCH' && b && b.roles) {
+      const altos = (s7.miembro[mb[1]] || []).filter((r) => posR(r) >= 5 || (s7.roles.find((x) => x.id === r) || {}).managed);
+      if (altos.some((r) => !b.roles.includes(r))) return J({ code: 50013 }, 403);
+      s7.miembro[mb[1]] = b.roles;
+      return new Response(null, { status: 204 });
+    }
+    if (m === 'POST' && /\/channels\/555\d+\/messages$/.test(url)) { const id = AR.snowflakeDe(T7 + s7.p.length); s7.msgs[id] = { ...b, canal: url.split('/')[5] }; return J({ id }); }
+    const mm = /\/channels\/\d+\/messages\/(\d+)$/.exec(url);
+    if (mm) { if (m === 'PATCH') s7.msgs[mm[1]] = { ...s7.msgs[mm[1]], ...b }; return s7.msgs[mm[1]] ? J(s7.msgs[mm[1]]) : J({}, 404); }
+    if (url.endsWith('/guilds/' + G7 + '/roles') && m === 'POST') { const id = String(7400 + s7.p.length); s7.roles.push({ id, name: b.name, position: 1, permissions: b.permissions }); return J({ id }); }
+    if (url.endsWith('/guilds/' + G7 + '/channels') && m === 'POST') { const id = String(7500 + s7.p.length); s7.canales.push({ id, ...b }); return J({ id }); }
+    if (url.endsWith('/guilds/' + G7 + '/webhooks')) return J(s7.hooks);
+    if (url.endsWith('/guilds/' + G7 + '/invites')) return J([{ code: 'nueva7', created_at: new Date(T7).toISOString() }]);
+    if (/\/auto-moderation\/rules$/.test(url) && m === 'GET') return J([{ id: '7601', trigger_type: 1, name: 'Liga Global · invitaciones ajenas', trigger_metadata: { allow_list: ['discord.gg/liga'] } }]);
+    if (m === 'DELETE' || m === 'PUT' || m === 'PATCH') return new Response(null, { status: 204 });
+    return J({ id: 'x' });
+  };
+  const est7 = () => JSON.parse((sql.exec('SELECT est FROM antiraid WHERE gid = ?', G7).toArray()[0] || {}).est || '{}');
+  const pend7 = (uid) => Object.values(est7().pend || {}).filter((p) => p.a && p.a.uid === uid);
+  const avisos7 = (re) => Object.entries(s7.msgs).filter(([, x]) => x && x.embeds && re.test(x.embeds[0].title));
+  const hizo = (m, re, desde = 0) => s7.p.slice(desde).some((x) => x.m === m && re.test(x.u));
+  const V7 = (min) => o.antiraidVuelta(en(min));
+  const cfg7 = (c) => o.antiraidGuardar({ gid: G7, cfg: { canal: C7, staff: true, ...c } });
+  const borra = (min, quien, n = 3, ids = []) => Array.from({ length: n }, (_, k) => ent(min + k * 0.1, quien, 12, { target_id: ids[k] || String(7800 + k7) }));
+  const pr7 = [];
+  const h7 = { ...h, luego: (ctx, pr) => pr7.push(pr), nombre: 'DDF', pasan: ['discord.gg/liga'] };
+  const tocar = async (quien, custom_id, message, extra = {}) => {
+    AR.componente({ guild_id: G7, application_id: o.yo, token: 'tok7', app_permissions: '8', member: { user: { id: quien }, permissions: '8', roles: extra.roles || [] },
+      data: { custom_id, ...(extra.data || {}) }, message, type: 3 }, env, {}, h7);
+    await Promise.all(pr7.splice(0));
+  };
+  const editado = () => (s7.p.filter((x) => x.u.includes('/webhooks/' + o.yo + '/tok7/messages/@original')).pop() || {}).b;
+  const aparte7 = () => (s7.p.filter((x) => x.m === 'POST' && x.u.endsWith('/webhooks/' + o.yo + '/tok7')).pop() || {}).b;
+
+  // 1 · la lista de confianza: AUTOMÁTICO tampoco la toca (decía «sólo avisa» y a los dos minutos le sacaba los roles)
+  cfg7({ auto: true, confianza: ['u' + CONF7] });
+  await V7(0);
+  s7.reg.push(...borra(0.2, CONF7));
+  await V7(1);
+  const avConf7 = avisos7(/Borrados en masa/).pop();
+  ok(avConf7 && /lista de confianza/.test(avConf7[1].embeds[0].description) && /decide el staff$/.test(avConf7[1].embeds[0].footer.text) && !pend7(CONF7).length,
+    '🔎 alguien de la lista de confianza borra en masa: el aviso lo dice, el pie no promete AUTOMÁTICO y no queda nada esperando');
+  await V7(3.5);
+  ok(!hizo('PATCH', new RegExp('/members/' + CONF7 + '$')), '🔎 y a los dos minutos AUTOMÁTICO no le saca los roles');
+
+  // 2 · sacar un bot cualquiera es rutina: AUTOMÁTICO no actúa; los emojis tampoco
+  s7.reg.push(ent(4, MOD7, 20, { target_id: BOT7 }), ...Array.from({ length: 5 }, (_, k) => ent(4.1 + k * 0.05, MOD7, 62, { target_id: String(7900 + k) })));
+  await V7(5);
+  ok(avisos7(/Sacaron un bot/).length === 1 && avisos7(/Emojis/).length === 1 && !pend7(MOD7).length,
+    '🔎 sacar un bot que no era de confianza y borrar cinco emojis avisan, pero AUTOMÁTICO no espera para sacarle los roles a nadie');
+
+  // 3 · cerrar desde un aviso deja «Abrir el servidor» ahí mismo, y bajar a mano lo que subió el pánico no avisa
+  await tocar(MOD7, 'ar:x:cerrar:' + G7, { embeds: [{ title: 'x', description: 'aviso' }], components: [{ type: 1, components: [{ custom_id: 'ar:x:cerrar:' + G7 }, { custom_id: 'ar:x:ok:' + G7 }] }] });
+  const trasCerrar = editado();
+  ok(trasCerrar && trasCerrar.components[0].components[0].custom_id === 'ar:x:abrir:' + G7 && o.antiraidCfg(G7).cerrado && o.antiraidCfg(G7).cerrado.nivel === 1
+    && /se abre con el botón/.test(trasCerrar.embeds[0].description),
+  '🔎 «Cerrar el servidor» desde un aviso deja «Abrir el servidor» al lado (antes mandaba a /antiraid, que es sólo del dueño)');
+  // (el cierre vence con la hora de verdad; la prueba corre «en el futuro»: se lo pone en la suya)
+  o.antiraidGuardar({ gid: G7, cfg: { cerrado: { hasta: new Date(en(60)).toISOString(), nivel: 1 } }, solo: ['cerrado'] });
+  s7.reg.push(ent(6, MOD7, 1, { target_id: G7, changes: [{ key: 'verification_level', old_value: 4, new_value: 1 }] }));
+  await V7(7);
+  ok(!avisos7(/Bajaron la seguridad/).length, '🔎 bajar a mano la verificación que subió el pánico no es «bajar la seguridad»');
+  o.antiraidGuardar({ gid: G7, cfg: { cerrado: null }, solo: ['cerrado'] });
+  // 18 · sin poder leer el servidor no se sube la verificación (y al abrir no se baja a 1)
+  s7.falla.push(['^GET .*/guilds/' + G7 + '$', 503, 1]);
+  await tocar(MOD7, 'ar:x:cerrar:' + G7, { embeds: [{ title: 'x', description: 'aviso' }], components: [{ type: 1, components: [{ custom_id: 'ar:x:cerrar:' + G7 }] }] });
+  const c18 = o.antiraidCfg(G7).cerrado;
+  const n18 = s7.p.length;
+  await tocar(MOD7, 'ar:x:abrir:' + G7, { embeds: [{ title: 'x', description: 'aviso' }], components: [{ type: 1, components: [{ custom_id: 'ar:x:abrir:' + G7 }] }] });
+  ok(c18 && c18.nivel === null && !s7.p.slice(n18).some((x) => x.m === 'PATCH' && new RegExp('/guilds/' + G7 + '$').test(x.u)) && !o.antiraidCfg(G7).cerrado
+    && /no la toqué/.test(editado().embeds[0].description),
+  '🔎 sin leer cómo estaba la verificación no se sube, y al abrir no se toca (antes quedaba en «baja» diciendo «como estaba»)');
+
+  // 4 · el staff que limpia un raid: banear cuentas nuevas y borrar los canales del atacante no se castiga
+  cfg7({ auto: false, castigo: 'banear', oleada: true, confianza: [] });
+  s7.inc = { raid_detected_at: new Date(en(8)).toISOString() };
+  const creados = [0, 1, 2, 3, 4].map((k) => String(7700 + k));
+  s7.reg.push(...creados.map((id, k) => ent(8 + k * 0.05, ATK7, 10, { target_id: id })));
+  await V7(9);
+  const banATK = hizo('PUT', new RegExp('/bans/' + ATK7 + '$'));
+  s7.reg.push(...borra(9.1, MOD7, 5, creados), ...Array.from({ length: 5 }, (_, k) => ent(9.3 + k * 0.05, MOD7, 22, { target_id: AR.snowflakeDe(T7 - 86400e3 + k) })),
+    ...Array.from({ length: 5 }, (_, k) => ent(9.6 + k * 0.05, ADM7, 22, { target_id: viejaCuenta(k) })));
+  await V7(10);
+  const limp = avisos7(/Expulsiones o baneos en masa/).find(([, x]) => x.embeds[0].description.includes(ADM7));
+  ok(banATK && !hizo('PUT', new RegExp('/bans/' + MOD7 + '$')) && !avisos7(/Borrados en masa/).some(([, x]) => x.embeds[0].description.includes(MOD7))
+    && limp && /el staff limpiando/.test(limp[1].embeds[0].description) && !hizo('PUT', new RegExp('/bans/' + ADM7 + '$')),
+  '🔎 durante un raid: el atacante que llena el servidor de canales sale baneado, y el staff que borra esa basura, banea cuentas nuevas o banea en masa no');
+
+  // 5 · el castigo no va para atrás, y uno sobre algo ya avisado sale en un aviso nuevo (antes baneaba sin decir nada)
+  cfg7({ castigo: '', oleada: false });
+  s7.inc = {};
+  sql.exec('UPDATE antiraid SET est = ? WHERE gid = ?', JSON.stringify({ ...est7(), raidT: 0 }), G7);
+  s7.reg.push(...borra(30, MOD7));
+  await V7(31);
+  cfg7({ castigo: 'banear' });
+  const c5 = o.antiraidCfg(G7);
+  sql.exec('UPDATE antiraid SET cfg = ? WHERE gid = ?', JSON.stringify({ ...c5, castigoT: en(31) }), G7);
+  await V7(32);
+  const sinBan = !hizo('PUT', new RegExp('/bans/' + MOD7 + '$'));
+  s7.reg.push(...borra(32.2, MOD7));
+  await V7(33);
+  const avsMod = avisos7(/Borrados en masa/).filter(([, x]) => x.embeds[0].description.includes(MOD7));
+  ok(sinBan && hizo('PUT', new RegExp('/bans/' + MOD7 + '$')) && avsMod.length === 2 && /baneé/.test(avsMod[1][1].embeds[0].description),
+    '🔎 elegir «Banearlo» después de un aviso no castiga lo de antes; lo que hace después sí, y sale en un aviso nuevo con «Desbanear»', avsMod.length);
+
+  // 23 · un castigo que falla por un error pasajero se reintenta; 24 · banear a quien ya se fue
+  s7.miembro[ATK7] = 404;
+  s7.falla.push(['^PUT .*/bans/' + ATK7 + '$', 503, 1]);
+  const nB = s7.p.filter((x) => x.m === 'PUT' && x.u.endsWith('/bans/' + ATK7)).length;
+  s7.reg.push(...borra(40, ATK7));
+  await V7(41);
+  await V7(42);
+  const bansATK = s7.p.filter((x) => x.m === 'PUT' && x.u.endsWith('/bans/' + ATK7)).length - nB;
+  const avATK = avisos7(/Borrados en masa/).filter(([, x]) => x.embeds[0].description.includes(ATK7)).pop();
+  ok(bansATK === 2 && avATK && /ya se había ido del servidor/.test(avATK[1].embeds[0].description),
+    '🔎 el baneo que Discord no contestó se reintenta en la vuelta siguiente, y a quien ya se fue se lo banea igual (para que no vuelva)', bansATK);
+  s7.miembro[ATK7] = ['71000000000007101'];
+
+  // 30 · sacar los roles de a los que alcanza; 12 · si le devuelven los roles y sigue, se lo frena otra vez; 13 · «Devolver» lleva de quién habla
+  cfg7({ castigo: 'roles' });
+  s7.miembro[ATK7] = ['71000000000007101', '71000000000007105'];
+  s7.reg.push(...borra(50, ATK7));
+  await V7(51);
+  const avR1 = avisos7(/Borrados en masa/).filter(([, x]) => x.embeds[0].description.includes(ATK7)).pop();
+  const devB1 = avR1 && avR1[1].components[0].components.find((x) => /^ar:x:devolver:/.test(x.custom_id));
+  ok(JSON.stringify(s7.miembro[ATK7]) === '["71000000000007105"]' && /1 quedó/.test(avR1[1].embeds[0].description) && devB1 && devB1.custom_id === 'ar:x:devolver:' + G7 + ':' + ATK7 + ':' + ATK7,
+    '🔎 un rol más alto que el del bot ya no salva a los demás: le saca los que alcanza, dice cuál quedó, y «Devolver» sabe de quién habla el aviso', JSON.stringify([s7.miembro[ATK7], devB1 && devB1.custom_id]));
+  await tocar(ATK7, devB1.custom_id, avR1[1]);
+  ok(/habla de ti/.test(JSON.stringify(aparte7() || {})), '🔎 la persona castigada no se toca a sí misma «Devolver los roles» (y no se acepta 90 días)');
+  s7.miembro[ATK7] = ['71000000000007101'];
+  s7.reg.push(...borra(52, ATK7));
+  await V7(53);
+  const avR2 = avisos7(/Borrados en masa/).filter(([, x]) => x.embeds[0].description.includes(ATK7));
+  ok(avR2.length >= 2 && JSON.stringify(s7.miembro[ATK7]) === '[]' && /le saqué los roles/.test(avR2.pop()[1].embeds[0].description),
+    '🔎 le devolvieron los roles y siguió borrando: otro aviso y otro castigo (la marca de «ya avisado» lo tapaba 20 minutos)');
+  // 21 · «Devolver los roles» suma a los que tiene ahora y vale una vez
+  s7.miembro[ATK7] = ['71000000000007106'];
+  await tocar(DUE7, 'ar:x:devolver:' + G7 + ':' + ATK7 + ':' + ATK7, avR1[1]);
+  const dev1 = JSON.stringify(s7.miembro[ATK7]);
+  await tocar(DUE7, 'ar:x:devolver:' + G7 + ':' + ATK7 + ':' + ATK7, avR1[1]);
+  ok(dev1 === '["71000000000007106","71000000000007101"]' && /ya le devolvieron/.test(editado().embeds[0].description),
+    '🔎 «Devolver los roles» no borra lo que le dieron después, y un segundo toque no vuelve a dar lo que el staff le sacó', dev1);
+
+  // 34 · @everyone con Administrador: el castigo también le saca el permiso
+  cfg7({ castigo: 'banear' });
+  s7.roles[0].permissions = '8';
+  s7.reg.push(ent(60, ADM7, 31, { target_id: G7, changes: [{ key: 'permissions', old_value: '0', new_value: '8' }] }));
+  await V7(61);
+  const revert = s7.p.find((x) => x.m === 'PATCH' && x.u.endsWith('/guilds/' + G7 + '/roles/' + G7));
+  const avEv = avisos7(/ganó permisos peligrosos/).pop();
+  ok(revert && revert.b.permissions === '0' && avEv && /@everyone/.test(avEv[1].embeds[0].description) && /Le saqué a \*\*@everyone\*\*/.test(avEv[1].embeds[0].description),
+    '🔎 a quien le da Administrador a @everyone se lo castiga y @everyone pierde el permiso (antes cualquiera que entrara era administrador)');
+  s7.roles[0].permissions = '0';
+
+  // 17 · un rol creado A MANO con Administrador al lado de un bot no pasa por el del bot
+  cfg7({ castigo: '' });
+  s7.roles.push({ id: '71000000000007110', name: 'Manual', permissions: '8', position: 2 });
+  s7.reg.push(ent(70, MOD7, 28, { target_id: BOTX }), ent(70.1, MOD7, 30, { target_id: '71000000000007110', changes: [{ key: 'permissions', new_value: '8' }] }));
+  await V7(71);
+  ok(avisos7(/Un rol ganó permisos/).some(([, x]) => x.embeds[0].description.includes('71000000000007110')) && avisos7(/Se agregó un bot/).some(([, x]) => x.embeds[0].description.includes(BOTX)),
+    '🔎 un bot y un rol con Administrador creado a mano al lado: avisan los dos (antes el rol se escondía en el aviso del bot)');
+  s7.roles.push({ id: '71000000000007111', name: 'tickets', permissions: '16', position: 2, managed: true, tags: { bot_id: BOT7 } });
+  const nBot = avisos7(/Un rol ganó permisos/).length;
+  s7.reg.push(ent(72, DUE7, 28, { target_id: BOT7 }), ent(72.05, DUE7, 30, { target_id: '71000000000007111', changes: [{ key: 'permissions', new_value: '16' }] }));
+  await V7(73);
+  const avBot7 = avisos7(/Se agregó un bot/).find(([, x]) => x.embeds[0].description.includes(BOT7));
+  ok(avisos7(/Un rol ganó permisos/).length === nBot && avBot7 && /gestionar canales/.test(avBot7[1].embeds[0].description),
+    '🔎 el rol que de verdad es del bot va adentro de su aviso, con sus permisos de verdad');
+  // 8 · «Es de confianza» desde el aviso del bot (sólo el dueño); F2 · un bot de confianza que vuelve a entrar no se saca
+  const bConf = avBot7[1].components[0].components.find((x) => /^ar:x:confia:/.test(x.custom_id));
+  await tocar(ADM7, bConf.custom_id, avBot7[1]);
+  const sinPermiso = !o.antiraidCfg(G7).confianza.includes('u' + BOT7);
+  await tocar(DUE7, bConf.custom_id, avBot7[1]);
+  ok(sinPermiso && o.antiraidCfg(G7).confianza.includes('u' + BOT7), '🔎 «Es de confianza» pone al bot en la lista (un admin que no es el dueño, no)');
+  cfg7({ antibot: true, confianza: ['u' + BOT7] });
+  s7.reg.push(ent(74, MOD7, 28, { target_id: BOT7 }));
+  await V7(75);
+  ok(!hizo('DELETE', new RegExp('/members/' + BOT7 + '$')), '🔎 el anti-bot no saca a un bot de la lista de confianza aunque lo vuelva a agregar otro');
+  // 26 · «Sacar el bot» saca a un bot, y nunca a una persona
+  const bEchar = avBot7[1].components[0].components.find((x) => /^ar:x:echar:/.test(x.custom_id));
+  await tocar(DUE7, bEchar.custom_id.replace(BOT7 + ':', ADM7 + ':'), avBot7[1]);
+  const noPersona = !hizo('DELETE', new RegExp('/members/' + ADM7 + '$')) && /no es un bot/.test(editado().embeds[0].description);
+  await tocar(DUE7, bEchar.custom_id, avBot7[1]);
+  ok(noPersona && hizo('DELETE', new RegExp('/members/' + BOT7 + '$')), '🔎 «Sacar el bot» lo saca (sacarle los roles no lo desarmaba) y nunca saca a una persona');
+
+  // 10 · sin poder leer los roles de alguien, no es «sin roles»: con la lista por rol, no se lo castiga
+  cfg7({ antibot: false, castigo: 'banear', confianza: ['r71000000000007101'] });
+  s7.falla.push(['^GET .*/members/' + MOD7 + '$', 500, -1]);
+  const nBM = s7.p.filter((x) => x.m === 'PUT' && x.u.endsWith('/bans/' + MOD7)).length;
+  s7.reg.push(...borra(80, MOD7));
+  await V7(81);
+  ok(s7.p.filter((x) => x.m === 'PUT' && x.u.endsWith('/bans/' + MOD7)).length === nBM, '🔎 si Discord no contesta los roles de alguien de confianza por rol, no se lo banea');
+  s7.falla = s7.falla.filter((x) => !x[0].includes('/members/' + MOD7));
+
+  // 11 · apagar la vigilancia apaga el castigo y el anti-bot (y lo dice)
+  cfg7({ castigo: 'banear', antibot: true, confianza: [] });
+  await tocar(DUE7, 'ar:staff', { flags: 32768 });
+  ok(!o.antiraidCfg(G7).staff && !o.antiraidCfg(G7).castigo && !o.antiraidCfg(G7).antibot && /También apagué el castigo/.test(TX(editado())),
+    '🔎 apagar la vigilancia apaga el castigo y el anti-bot, que leen el mismo registro (antes seguían «prendidos» sin hacer nada)');
+
+  // 15 · el canal de los avisos borrado: se anota, el panel lo dice y un error pasajero se reintenta
+  cfg7({ castigo: '' });
+  await V7(90);
+  s7.falla.push(['^POST .*/channels/' + C7 + '/messages$', 404, 1]);
+  s7.reg.push(...borra(90.2, CONF7));
+  await V7(91);
+  const mal = o.antiraidLeer({ gid: G7 }).canalMal;
+  await tocar(DUE7, 'ar:pag1', { flags: 32768 });
+  ok(mal && mal.estado === 404 && /No puedo escribir ahí/.test(TX(editado())), '🔎 un canal de avisos borrado se anota y el panel lo dice (antes el anti-raid quedaba ciego en silencio)');
+  s7.falla.push(['^POST .*/channels/' + C7 + '/messages$', 429, 1]);
+  s7.reg.push(...borra(92, ADM7));
+  await V7(93);
+  const enCola = (est7().cola || []).some((a) => a.quien === ADM7);
+  await V7(94);
+  ok(enCola && avisos7(/Borrados en masa/).some(([, x]) => x.embeds[0].description.includes(ADM7)) && !o.antiraidLeer({ gid: G7 }).canalMal,
+    '🔎 un aviso que Discord no aceptó por un 429 se manda en la vuelta siguiente (antes se daba por mandado)');
+
+  // F1 · contestar el SEGUNDO aviso de alguien también frena a AUTOMÁTICO; 31 · el pendiente sabe en qué canal está su aviso
+  cfg7({ auto: true });
+  s7.miembro[ATK7] = ['71000000000007101'];
+  s7.reg.push(...Array.from({ length: 5 }, (_, k) => ent(100 + k * 0.05, ATK7, 22, { target_id: viejaCuenta(10 + k) })), ...borra(100.4, ATK7));
+  await V7(101);
+  const p31 = pend7(ATK7);
+  const avs2 = [...avisos7(/Expulsiones o baneos en masa/), ...avisos7(/Borrados en masa/)].filter(([, x]) => x.embeds[0].description.includes(ATK7));
+  const segundo = avs2.find(([id]) => !Object.keys(est7().pend || {}).includes(id));
+  ok(p31.length === 1 && p31[0].c === C7 && !!segundo, '🔎 dos avisos de la misma persona: un solo pendiente, que guarda en qué canal está su aviso');
+  await tocar(DUE7, 'ar:x:ok:' + G7 + '::' + ATK7, segundo[1]);
+  // (la marca la pone el Worker con la hora de verdad y la prueba corre en noviembre de 2026 «del futuro»: se la pone en la suya)
+  sql.exec('UPDATE antiraid_ok SET t = ? WHERE gid = ? AND uid = ?', en(102), G7, 'v' + ATK7);
+  const nF1 = s7.p.length;
+  await V7(103.5);
+  ok(!hizo('PATCH', new RegExp('/members/' + ATK7 + '$'), nF1) && !pend7(ATK7).length,
+    '🔎 «Ya lo vimos» en el segundo aviso frena lo que AUTOMÁTICO esperaba del primero');
+
+  // F0 · apagar la vigilancia tira la cola: lo guardado no se manda días después
+  sql.exec('UPDATE antiraid SET est = ? WHERE gid = ?', JSON.stringify({ ...est7(), cola: [{ tipo: 'borra', quien: MOD7, n: 9, t: en(104) }] }), G7);
+  cfg7({ staff: false, auto: true, oleada: true });
+  const nF0 = Object.keys(s7.msgs).length;
+  await V7(110);
+  ok(Object.keys(s7.msgs).length === nF0 && !(est7().cola || []).length, '🔎 con la vigilancia apagada, los avisos que esperaban en la cola se tiran (y AUTOMÁTICO no actúa sobre ellos)');
+
+  // 9 · la copia que perdió mucho no pisa a la buena; «Está bien así» la acepta
+  cfg7({ copia: true, auto: false, oleada: false });
+  sql.exec('UPDATE antiraid SET est = ? WHERE gid = ?', JSON.stringify({ ...est7(), copiaT: 0, nukeT: 0 }), G7);
+  await V7(120);
+  const copia0 = o.antiraidCopiaVer({ gid: G7 });
+  const canalesSanos = s7.canales.slice();
+  s7.canales = s7.canales.filter((c) => c.id === '7201' || c.id === '7202');
+  sql.exec('UPDATE antiraid SET est = ? WHERE gid = ?', JSON.stringify({ ...est7(), copiaT: 1, nukeT: 0 }), G7);
+  await V7(121);
+  const copia1 = o.antiraidCopiaVer({ gid: G7 });
+  ok(copia0.canales === 5 && copia1.canales === 5 && copia1.sospecha && avisos7(/La copia nueva perdió/).length === 1,
+    '🔎 la copia que perdió 3 de 5 canales no se guarda encima de la buena, y se avisa una vez', JSON.stringify([copia0, copia1]));
+
+  // 7 · 16 · 32 · 44 · restaurar: una a la vez, lo pasajero se reintenta, los roles en su lugar y lo que sobrevivió arreglado
+  s7.roles = s7.roles.filter((r) => r.id !== '71000000000007101');
+  s7.canales = s7.canales.filter((c) => c.id !== '7202').map((c) => (c.parent_id === '7202' ? { ...c, parent_id: null } : c))
+    .map((c) => ({ ...c, permission_overwrites: (c.permission_overwrites || []).filter((w) => w.id !== '71000000000007101') }));
+  const rs1 = await o.antiraidRestaurar({ gid: G7, quien: DUE7 });
+  const rs2 = await o.antiraidRestaurar({ gid: G7, quien: DUE7 });
+  ok(rs1.roles === 1 && rs1.canales === 4 && rs2.ya && rs2.faltan === 7, '🔎 «Restaurar» dos veces no encola todo dos veces: el segundo toque dice que ya está restaurando', JSON.stringify([rs1, rs2]));
+  s7.falla.push(['^POST .*/guilds/' + G7 + '/roles$', 503, 1]);
+  const nR = s7.p.length;
+  for (let v = 0; v < 4; v++) await V7(130 + v);
+  const creadosR = s7.p.slice(nR).filter((x) => x.m === 'POST' && new RegExp('/guilds/' + G7 + '/roles$').test(x.u));
+  const orden = s7.p.slice(nR).find((x) => x.m === 'PATCH' && new RegExp('/guilds/' + G7 + '/roles$').test(x.u));
+  const padre = s7.p.slice(nR).find((x) => x.m === 'PATCH' && x.u.endsWith('/channels/7201'));
+  const permisoV = s7.p.slice(nR).find((x) => x.m === 'PUT' && /\/channels\/7201\/permissions\/\d+$/.test(x.u));
+  const rs3 = await o.antiraidRestaurar({ gid: G7, quien: DUE7 });
+  ok(creadosR.length === 2 && orden && Array.isArray(orden.b) && padre && padre.b.parent_id && permisoV && permisoV.b.allow === '1024'
+    && !rs3.ya && !rs3.roles && !rs3.canales && Object.values(s7.msgs).some((x) => /Restauración lista/.test(x.content || '')),
+  '🔎 restaurar: el rol que dio 503 se reintenta, los roles vuelven a su lugar, «general» (que sobrevivió) vuelve a su categoría y a su permiso de Mods, y después «no falta nada»',
+  JSON.stringify([creadosR.length, !!orden, padre && padre.b, permisoV && permisoV.b, rs3]));
+  s7.canales = canalesSanos;
+
+  // 1 · una excepción a mitad de la vuelta no pierde lo hecho: el castigo no se repite y su aviso sale en la vuelta siguiente
+  cfg7({ castigo: 'banear', copia: false });
+  const medir0 = o.medir;
+  o.medir = function (a, b, c) { if (b === 'castigo') throw new Error('se cayó a mitad de camino'); return medir0.call(this, a, b, c); };
+  const nE = s7.p.filter((x) => x.m === 'PUT' && x.u.endsWith('/bans/' + ADM7)).length;
+  s7.reg.push(...borra(140, ADM7));
+  await V7(141);
+  o.medir = medir0;
+  await V7(142);
+  const bansE = s7.p.filter((x) => x.m === 'PUT' && x.u.endsWith('/bans/' + ADM7)).length - nE;
+  ok(bansE === 1 && avisos7(/Borrados en masa/).some(([, x]) => x.embeds[0].description.includes(ADM7) && /baneé/.test(x.embeds[0].description)),
+    '🔎 una excepción después de banear no pierde lo hecho: no lo banea otra vez y el aviso con «Desbanear» sale igual', bansE);
+
+  // 39 · sacar un aislamiento pide un rol más alto; 40 · en un mensaje sin embed la línea va en el texto
+  await tocar(ADM7, 'ar:x:desaislar:' + G7 + ':' + MOD7, { content: 'x', components: [] });
+  const noAl = /rol más alto/.test(JSON.stringify(aparte7() || {}));
+  await tocar(DUE7, 'ar:x:desaislar:' + G7 + ':' + MOD7, { content: '🤖 AUTOMÁTICO hizo algo', components: [{ type: 1, components: [{ custom_id: 'ar:x:desaislar:' + G7 + ':' + MOD7 }] }] });
+  ok(noAl && /le sacó el aislamiento/.test(editado().content || ''), '🔎 sacar un aislamiento pide un rol más alto, y en un mensaje sin embed queda quién lo hizo');
+
+  // 0 · la rotación entre servidores sobrevive a que el objeto se duerma: con muchos servidores, todos se miran
+  const extra = Array.from({ length: 20 }, (_, k) => '3000000000000099' + String(10 + k));
+  for (const g of extra) o.antiraidGuardar({ gid: g, cfg: { canal: C7b, oleada: true, staff: true } });
+  await V7(150);
+  const sigue = o.leer('ar_sigue');
+  const o2 = new A.Avisos({ storage: { sql, setAlarm() {}, getAlarm() { return null; } }, blockConcurrencyWhile: async (fn) => fn() },
+    { DISCORD_TOKEN: 'x', KV: { get: async () => null } });
+  await new Promise((r) => setTimeout(r, 5));
+  const nRot = s7.p.length;
+  await o2.antiraidVuelta(en(151));
+  const primero = (s7.p.slice(nRot).find((x) => /\/guilds\/\d+/.test(x.u)) || {}).u || '';
+  ok(sigue && primero.includes('/guilds/' + sigue), '🔎 la vuelta que corta sigue, en el objeto recién despierto, por el servidor donde cortó (antes volvía siempre al primero)', sigue + ' ' + primero);
+  for (const g of extra) sql.exec('DELETE FROM antiraid WHERE gid = ?', g);
+
+  // ── 🔎 LA SEGUNDA REVISIÓN DEL 29/11/2026: lo que los arreglos de arriba rompieron o dejaron a medias ──
+  {
+    // lo puro
+    const owC = (canal) => ({ id: AR.snowflakeDe(en(160) + (k7++ % 997)), user_id: ATK7, target_id: canal, action_type: 14, options: { id: G7, type: '0' },
+      changes: [{ key: 'allow', old_value: '0', new_value: String(1 << 17) }] });
+    const dosC = AR.riesgos([owC('7201'), owC('7203')], U, new Set(), o.yo, AR.VENTANA_MS, G7);
+    ok(dosC.length === 2 && AR.claveAviso(dosC[0]) !== AR.claveAviso(dosC[1]), '🔎² dos canales abiertos a @everyone son dos avisos (la clave no tenía el canal)');
+    const apaga = { id: AR.snowflakeDe(en(160)), user_id: ATK7, target_id: '7601', action_type: 141, changes: [{ key: 'enabled', old_value: true, new_value: false }] };
+    const borra7601 = { id: AR.snowflakeDe(en(160) + 5), user_id: ATK7, target_id: '7601', action_type: 142 };
+    const esc = AR.riesgos([apaga], U, new Set(), o.yo, AR.VENTANA_MS, G7, {}, { escudo: ['7601'] })[0];
+    const esc2 = AR.riesgos([apaga, borra7601], U, new Set(), o.yo, AR.VENTANA_MS, G7, {}, { escudo: ['7601'] })[0];
+    ok(esc.n === 1 && !esc.borradas.length && esc2.n === 1 && esc2.borradas.join() === '7601',
+      '🔎² una regla del escudo apagada no se olvida (sólo la borrada), y apagar y borrar la misma es UNA regla');
+    const delBot1 = [0, 1, 2].map((k) => ({ id: AR.snowflakeDe(en(160) + k * 1000), user_id: o.yo, target_id: String(8900 + k), action_type: 10 }));
+    const borraBot = [0, 1, 2].map((k) => ({ id: AR.snowflakeDe(en(160) + 20e3 + k * 1000), user_id: ATK7, target_id: String(8900 + k), action_type: 12 }));
+    ok(AR.riesgos([...delBot1, ...borraBot], U, new Set(), o.yo, AR.VENTANA_MS, G7).some((r) => r.tipo === 'borra'),
+      '🔎² borrar lo que el bot restauró sí es borrar el servidor (no es «la basura de otro»)');
+    ok(AR.listaPasan(['discord.gg/dra'], ['discord.gg/x']).join() === 'discord.gg/dra,discord.com/invite/dra,discord.gg/x',
+      '🔎² las invitaciones de la Liga pasan también como discord.com/invite');
+    const avEv = AR.aviso(G7, { tipo: 'permiso', quien: ATK7, rol: G7, gano: '8', grave: true, que: ['administrar'] }, U);
+    ok(avEv.components[0].components[0].custom_id === `ar:x:revertir:${G7}:${G7}~8:${ATK7}`, '🔎² «Quitarle el permiso» de @everyone lleva lo que ganó (si no, sacaba lo que ya tenía)');
+    ok(/no había un cierre/.test(AR.textoAbierto({ ok: true }, null, true)) && AR.faltanRest({ roles: [1], canales: [], arreglos: { padres: [1, 2], permisos: [3] } }) === 4,
+      '🔎² abrir sin un cierre guardado no dice «no pude leer la verificación»; y lo que falta restaurar cuenta lo que sobrevivió roto');
+
+    // el objeto
+    s7.falla = [];
+    s7.canales = canalesSanos;
+    // V0 · el candado por servidor frena de verdad
+    o.arGid = { [G7]: Date.now() };
+    const nC = s7.p.length;
+    await V7(160);
+    ok(!s7.p.slice(nC).some((x) => x.u.includes('/guilds/' + G7)), '🔎² con otra vuelta todavía sobre el servidor, ésta no lo toca (el candado vencía al mismo tiempo que dejaba pasar)');
+    o.arGid = {};
+    // V1 · los roles de bots agregados no vuelven a contar como «roles creados» en la vuelta siguiente
+    cfg7({ castigo: 'banear', auto: false, confianza: [] });
+    await V7(161);
+    const bots5 = Array.from({ length: 5 }, (_, k) => '92000000000000' + String(1000 + k));
+    for (const b of bots5) U[b] = { bot: true, username: 'b' + b.slice(-2) };
+    s7.reg.push(...bots5.flatMap((b, k) => [ent(162 + k * 0.3, MOD7, 28, { target_id: b }),
+      ent(162 + k * 0.3 + 0.002, MOD7, 30, { target_id: String(7300 + k), changes: [{ key: 'permissions', new_value: '0' }] })]));
+    await V7(164);
+    await V7(165);
+    ok(!avisos7(/Roles creados en masa/).length && !hizo('PUT', new RegExp('/bans/' + MOD7 + '$'), nC),
+      '🔎² agregar cinco bots no castiga a quien los agrega ni en esta vuelta ni en la siguiente (antes la ventana los volvía a contar)');
+    // V13 · el rol con Administrador hecho a mano al lado de un bot también se castiga al instante
+    s7.roles.push({ id: '71000000000007120', name: 'Mano', permissions: '8', position: 2 });
+    U['920000000000002001'] = { bot: true, username: 'otro2' };
+    s7.reg.push(ent(170, ADM7, 28, { target_id: '920000000000002001' }), ent(170.05, ADM7, 30, { target_id: '71000000000007120', changes: [{ key: 'permissions', new_value: '8' }] }));
+    const nB13 = s7.p.filter((x) => x.m === 'PUT' && x.u.endsWith('/bans/' + ADM7)).length;
+    await V7(171);
+    ok(s7.p.filter((x) => x.m === 'PUT' && x.u.endsWith('/bans/' + ADM7)).length === nB13 + 1,
+      '🔎² un rol con Administrador hecho a mano al lado de un bot se castiga igual que sin el bot (agregar un bot no esquiva el anti-nuke)');
+    // V3 · un castigo por un 'permiso' que falló por un 503 se reintenta, aunque el aviso no vuelva a salir del registro
+    s7.roles[0].permissions = '0';
+    s7.falla.push(['^PUT .*/bans/' + ATK7 + '$', 503, 1]);
+    const nB3 = s7.p.filter((x) => x.m === 'PUT' && x.u.endsWith('/bans/' + ATK7)).length;
+    s7.reg.push(ent(180, ATK7, 31, { target_id: '71000000000007105', changes: [{ key: 'permissions', old_value: '0', new_value: '8' }] }));
+    await V7(181);
+    await V7(182);
+    ok(s7.p.filter((x) => x.m === 'PUT' && x.u.endsWith('/bans/' + ATK7)).length === nB3 + 2
+      && avisos7(/ganó permisos peligrosos/).some(([, x]) => x.embeds[0].description.includes('71000000000007105') && /baneé/.test(x.embeds[0].description)),
+    '🔎² el castigo por darle Administrador a un rol, si Discord no contestó, se reintenta en la vuelta siguiente y sale su aviso');
+    // P2 · AUTOMÁTICO le saca a @everyone el Administrador aunque quien se lo dio ya se haya ido
+    cfg7({ castigo: '', auto: true });
+    s7.roles[0].permissions = String(8 | (1 << 17));
+    s7.miembro[ATK7] = 404;
+    s7.reg.push(ent(190, ATK7, 31, { target_id: G7, changes: [{ key: 'permissions', old_value: String(1 << 17), new_value: String(8 | (1 << 17)) }] }));
+    await V7(191);
+    await V7(193.5);
+    const rev = s7.p.filter((x) => x.m === 'PATCH' && x.u.endsWith('/guilds/' + G7 + '/roles/' + G7)).pop();
+    ok(rev && rev.b.permissions === String(1 << 17), '🔎² AUTOMÁTICO le saca a @everyone sólo el Administrador que ganó (no la mención que ya tenía), aunque quien lo dio ya no esté',
+      JSON.stringify(rev && rev.b));
+    s7.miembro[ATK7] = ['71000000000007101'];
+    s7.roles[0].permissions = '0';
+    // V2 · si al avisar no se pudo saber si es de confianza, AUTOMÁTICO lo vuelve a mirar antes de actuar
+    cfg7({ auto: true, confianza: ['r71000000000007101'] });
+    await V7(200);
+    s7.miembro[MOD7] = ['71000000000007101'];
+    s7.falla.push(['^GET .*/members/' + MOD7 + '$', 500, 1]);
+    s7.reg.push(...borra(200.2, MOD7));
+    await V7(201);
+    const p2v = pend7(MOD7).length;
+    const nV2 = s7.p.length;
+    await V7(203.5);
+    ok(p2v === 1 && !hizo('PATCH', new RegExp('/members/' + MOD7 + '$'), nV2) && !pend7(MOD7).length,
+      '🔎² sin poder leer sus roles al avisar, AUTOMÁTICO vuelve a mirar la lista de confianza antes de actuar (y alguien de confianza por su rol no pierde los roles)');
+    // V12 · apagar la vigilancia frena lo que AUTOMÁTICO esperaba
+    cfg7({ auto: true, confianza: [] });
+    s7.reg.push(...borra(204, ADM7));
+    await V7(205);
+    const esperaba = pend7(ADM7).length;
+    cfg7({ staff: false, auto: true, oleada: true });
+    const nV12 = s7.p.length;
+    await V7(207.5);
+    ok(esperaba === 1 && !hizo('PATCH', new RegExp('/members/' + ADM7 + '$'), nV12), '🔎² apagar la vigilancia que dio el aviso frena a AUTOMÁTICO');
+    // V11 · un castigo hecho que esperaba en la cola se manda aunque la vigilancia esté apagada
+    sql.exec('UPDATE antiraid SET est = ? WHERE gid = ?', JSON.stringify({ ...est7(), cola: [{ tipo: 'borra', quien: MOD7, n: 3, t: en(208),
+      hecho: { ok: true, linea: '🛡️ **Anti-nuke**: baneé a alguien.', botones: [{ type: 2, style: 2, label: 'Desbanear', custom_id: 'ar:x:desbanear:' + G7 + ':' + MOD7 }] } }] }), G7);
+    const nV11 = Object.keys(s7.msgs).length;
+    await V7(209);
+    ok(Object.values(s7.msgs).slice(nV11).some((x) => x.embeds && x.embeds[0].description.includes('baneé a alguien')),
+      '🔎² un castigo ya hecho que esperaba en la cola sale igual con la vigilancia apagada (es lo que el bot hizo, con su «Desbanear»)');
+    // V9 · el «no pude abrir» es de ese cierre
+    sql.exec('UPDATE antiraid SET est = ? WHERE gid = ?', JSON.stringify({ ...est7(), reab: en(100) }), G7);
+    await V7(210);
+    ok(!est7().reab, '🔎² sin cierre, la marca de «ya avisé que no pude abrir» se borra (si no, el próximo cierre trabado no avisaba)');
+    // W3 · V10 · el canal roto es de un canal
+    sql.exec('UPDATE antiraid SET est = ? WHERE gid = ?', JSON.stringify({ ...est7(), canalMal: { t: en(210), estado: 404, c: C7b } }), G7);
+    ok(!o.antiraidLeer({ gid: G7 }).canalMal, '🔎² «No puedo escribir ahí» de un canal de antes no se muestra sobre el canal de ahora');
+    // W1 · un segundo cierre conserva el nivel de antes del primero
+    o.antiraidGuardar({ gid: G7, cfg: { cerrado: { hasta: new Date(en(300)).toISOString(), nivel: 1 } }, solo: ['cerrado'] });
+    o.antiraidGuardar({ gid: G7, cfg: { cerrado: { hasta: new Date(en(310)).toISOString(), nivel: 4 } }, solo: ['cerrado'] });
+    ok(o.antiraidCfg(G7).cerrado.nivel === 1, '🔎² cerrar otra vez lo ya cerrado no guarda el 4 como «la verificación de antes»');
+    o.antiraidGuardar({ gid: G7, cfg: { cerrado: null }, solo: ['cerrado'] });
+    // W6 · abrir sin cierre guardado
+    await tocar(DUE7, 'ar:x:abrir:' + G7, { embeds: [{ title: 'x', description: 'aviso' }], components: [{ type: 1, components: [{ custom_id: 'ar:x:abrir:' + G7 }] }] });
+    ok(/no había un cierre/.test(editado().embeds[0].description), '🔎² «Abrir» de un aviso viejo, ya abierto, no dice que no pudo leer la verificación');
+    // W11 · sacarle el aislamiento a alguien que se fue no se da por hecho
+    s7.falla.push(['^PATCH .*/members/' + MOD7 + '$', 404, 1]);
+    await tocar(DUE7, 'ar:x:desaislar:' + G7 + ':' + MOD7, { embeds: [{ title: 'x', description: 'aviso' }], components: [{ type: 1, components: [{ custom_id: 'ar:x:desaislar:' + G7 + ':' + MOD7 }] }] });
+    const edW11 = editado();
+    ok(/no está en el servidor/.test(edW11.embeds[0].description) && edW11.components[0].components.some((b) => /^ar:x:desaislar:/.test(b.custom_id)),
+      '🔎² «Sacarle el aislamiento» a alguien que se fue no dice que lo hizo, y el botón se queda para cuando vuelva');
+    // W2 · «Devolver» del dueño sin poder leer los roles de ahora no pisa nada
+    o.antiraidDevGuardar(G7, MOD7, ['71000000000007101'], Date.now());
+    s7.miembro[MOD7] = ['71000000000007199'];
+    s7.falla.push(['^GET .*/members/' + MOD7 + '$', 503, 1]);
+    const nW2 = s7.p.length;
+    await tocar(DUE7, 'ar:x:devolver:' + G7 + ':' + MOD7 + ':' + MOD7, { embeds: [{ title: 'x', description: 'aviso' }], components: [] });
+    ok(!s7.p.slice(nW2).some((x) => x.m === 'PATCH' && x.u.endsWith('/members/' + MOD7)) && /No pude leer los roles/.test(JSON.stringify(aparte7() || {})),
+      '🔎² «Devolver los roles» sin poder leer los de ahora no los reemplaza (borraba los que le dieron después)');
+    // P4 · W5 · «Quitarle el permiso» de @everyone saca sólo lo que ganó, y lo dice
+    s7.roles[0].permissions = String(8 | (1 << 17));
+    await tocar(DUE7, `ar:x:revertir:${G7}:${G7}~8:${ATK7}`, { embeds: [{ title: 'x', description: 'aviso' }], components: [] });
+    const rvW5 = s7.p.filter((x) => x.m === 'PATCH' && x.u.endsWith('/guilds/' + G7 + '/roles/' + G7)).pop();
+    ok(rvW5 && rvW5.b.permissions === String(1 << 17) && /\(administrar\)/.test(editado().embeds[0].description),
+      '🔎² «Quitarle el permiso» le saca a @everyone sólo el Administrador que ganó y dice eso (no los ocho permisos)');
+    s7.roles[0].permissions = '0';
+  }
+
+  // ── 🔎 LA TERCERA REVISIÓN DEL 29/11/2026 ──
+  {
+    // un rol hecho a mano junto a un alta ya guardada (cuyo aviso salió) avisa como «permiso»
+    const altaG = { id: AR.snowflakeDe(en(220)), user_id: MOD7, target_id: '920000000000003001', action_type: 28, g: 1 };
+    const rolMano = { id: AR.snowflakeDe(en(220) + 15e3), user_id: MOD7, target_id: '71000000000007130', action_type: 30, changes: [{ key: 'permissions', new_value: '8' }] };
+    const r3 = AR.riesgos([altaG, rolMano], U, new Set(), o.yo, AR.VENTANA_MS, G7);
+    ok(r3.length === 1 && r3[0].tipo === 'permiso' && r3[0].grave, '🔎³ un rol con Administrador hecho a mano junto a un bot de la vuelta anterior avisa (se escondía como sospecha de un aviso que ya había salido)', JSON.stringify(r3));
+    // AUTOMÁTICO: si sacarle el permiso a @everyone falló por un 429, lo vuelve a probar
+    s7.falla = [['^GET .*/guilds/' + G7 + '/roles$', 429, 1], ['^GET .*/members/' + ATK7 + '$', 429, 1]];
+    const xa = await AR.actuar({ DISCORD_TOKEN: 'x' }, G7, { que: 'roles', uid: ATK7, rev: { tipo: 'permiso', rol: G7, gano: '8' } }, { yo: o.yo });
+    ok(xa.reintentar === true, '🔎³ AUTOMÁTICO con dos 429 (el permiso de @everyone y los roles) lo vuelve a probar al minuto (antes lo dejaba)', JSON.stringify(xa));
+    s7.falla = [];
+    // un clic rechazado («no llegas») no apaga a AUTOMÁTICO
+    sql.exec('DELETE FROM antiraid_ok WHERE gid = ? AND uid = ?', G7, 'v' + MOD7);
+    await tocar(ADM7, 'ar:x:roles:' + G7 + ':' + MOD7 + ':' + MOD7, { embeds: [{ title: 'x', description: 'aviso' }], components: [] });
+    ok(/rol más alto/.test(JSON.stringify(aparte7() || {})) && !sql.exec('SELECT t FROM antiraid_ok WHERE gid = ? AND uid = ?', G7, 'v' + MOD7).toArray().length,
+      '🔎³ un admin que no llega toca «Sacarle los roles»: no pasa nada, y AUTOMÁTICO sigue esperando (antes la marca de «lo vieron» lo apagaba)');
+    // un castigo que falló y se guardó no se repite si la persona ya se castigó por otro aviso; lo de @everyone se le saca igual
+    cfg7({ castigo: 'banear', auto: false, oleada: false, confianza: [] });
+    await V7(230);
+    s7.roles[0].permissions = '8';
+    s7.miembro[ATK7] = ['71000000000007101'];
+    s7.falla = [['^PUT .*/bans/' + ATK7 + '$', 429, 1]];
+    const nb0 = s7.p.filter((x) => x.m === 'PUT' && x.u.endsWith('/bans/' + ATK7)).length;
+    const nr0 = s7.p.filter((x) => x.m === 'PATCH' && x.u.endsWith('/roles/' + G7)).length;
+    s7.reg.push(ent(230.2, ATK7, 31, { target_id: G7, changes: [{ key: 'permissions', old_value: '0', new_value: '8' }] }));
+    await V7(231);
+    s7.roles[0].permissions = '8';   // (Discord lo dejaría como está si el PATCH no se hizo; acá se pone a mano)
+    s7.reg.push(...borra(231.2, ATK7));
+    await V7(232);
+    await V7(233);
+    const bans3 = s7.p.filter((x) => x.m === 'PUT' && x.u.endsWith('/bans/' + ATK7)).length - nb0;
+    const revs3 = s7.p.filter((x) => x.m === 'PATCH' && x.u.endsWith('/roles/' + G7)).length - nr0;
+    ok(bans3 === 2 && revs3 >= 1 && !Object.keys(est7().castRe || {}).length,
+      '🔎³ el baneo que dio 429 y la persona sigue: la castiga el aviso nuevo, el guardado no la banea otra vez, y a @everyone se le saca el permiso', JSON.stringify({ bans3, revs3, re: est7().castRe }));
+    s7.roles[0].permissions = '0';
+    // sin poder leer los roles, el rol de un bot nuevo no se castiga al instante (puede ser el suyo de verdad)
+    s7.falla = [['^GET .*/guilds/' + G7 + '/roles$', 503, 3]];
+    U['920000000000003002'] = { bot: true, username: 'legit' };
+    const nbM = s7.p.filter((x) => x.m === 'PUT' && x.u.endsWith('/bans/' + MOD7)).length;
+    s7.reg.push(ent(240, MOD7, 28, { target_id: '920000000000003002' }), ent(240.05, MOD7, 30, { target_id: '71000000000007131', changes: [{ key: 'permissions', new_value: '8' }] }));
+    await V7(241);
+    s7.falla = [];
+    ok(s7.p.filter((x) => x.m === 'PUT' && x.u.endsWith('/bans/' + MOD7)).length === nbM && avisos7(/Un rol ganó permisos/).some(([, x]) => x.embeds[0].description.includes('71000000000007131')),
+      '🔎³ si no pude leer los roles para confirmar que es el del bot, se avisa el rol pero no se castiga a quien agregó el bot');
+  }
+  }
   globalThis.fetch = antesF;
 }
 

@@ -10140,6 +10140,9 @@ export class Avisos {
       // 🎯 LAS PERSONAS QUE EL STAFF ACEPTÓ (29/11/2026): tocaron «Ya lo vimos» en un aviso de rol o le devolvieron los roles.
       // Por ellas no se vuelve a avisar en `ACEPTADO_MS`. Aparte de `est`, para que la vuelta no lo pise
       this.sql.exec('CREATE TABLE IF NOT EXISTS antiraid_ok (gid TEXT NOT NULL, uid TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (gid, uid))');
+      // 🤖 LOS ROLES QUE SE LE SACARON A ALGUIEN (auditoría del 29/11/2026), para «Devolver los roles». Vivían en `est`, que
+      // sólo escribe la vuelta: a mano no se guardaban y al devolverlos no se borraban. Ver `antiraidDevGuardar()`
+      this.sql.exec('CREATE TABLE IF NOT EXISTS antiraid_dev (gid TEXT NOT NULL, uid TEXT NOT NULL, roles TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (gid, uid))');
       // 📣 LAS PROMOS QUE ABRIÓ CADA UNO (16/10/2026): una vez por promo, para pagar `PROMO_PAGA` hasta `PROMO_TOPE_DIA`
       // por día (`dia`, en hora del este). Se borran a los `PROMO_DIAS` días (lo que pagó queda en la Tienda)
       // 🙋 LOS PEDIDOS DE LA GENTE (17/10/2026): `estado` '' espera, 'si'/'no' lo decidió `por`, 'hecho'/'no_pude' lo
@@ -10444,6 +10447,17 @@ export class Avisos {
     try { return { ...AR.AR_BASE, ...JSON.parse((f && f.cfg) || '{}') }; } catch (e) { return { ...AR.AR_BASE }; }
   }
 
+  /** Lo que lee el panel: lo elegido y si el canal de los avisos anda (`canalMal`, de la vuelta). */
+  antiraidLeer(d) {
+    const gid = String((d && d.gid) || '');
+    const cfg = this.antiraidCfg(gid);
+    let est = {};
+    try { est = JSON.parse(((this.sql.exec('SELECT est FROM antiraid WHERE gid = ?', gid).toArray()[0]) || {}).est || '{}') || {}; } catch (e) { est = {}; }
+    const cm = est.canalMal;
+    const vale = cm && (!cm.c || cm.c === cfg.canal) && !((this.leer('arcanal:' + gid) || 0) > cm.t);
+    return { cfg, canalMal: vale ? cm : null };
+  }
+
   /** 🤝 Lo que Dlx prende desde acá, con la clave del ciclo (20/10/2026, DDF amenazado de raid): `{gid, ver}` sólo lo lee;
    *  `{gid, canal?}` prende la alarma de oleada, la vigilancia del staff y AUTOMÁTICO con `por: 'dlx'`. Sin un canal de
    *  avisos (el que tiene, o `canal`) no prende nada: AUTOMÁTICO actúa sobre avisos. */
@@ -10469,8 +10483,12 @@ export class Avisos {
     if (!/^\d{5,25}$/.test(gid) || !d.cfg || typeof d.cfg !== 'object') return { error: 'datos' };
     const c = d.cfg;
     const id = (x) => (/^\d{5,25}$/.test(String(x || '')) ? String(x) : '');
+    // 🔴 el nivel de antes, o `null` si no se supo (auditoría del 29/11/2026): `Number(null) || 0` lo volvía 0, y al abrir la
+    // verificación quedaba en «ninguna»
+    const nv = c.cerrado && c.cerrado.nivel !== null && c.cerrado.nivel !== undefined && Number.isInteger(Number(c.cerrado.nivel))
+      ? Math.max(0, Math.min(4, Number(c.cerrado.nivel))) : null;
     const cerrado = c.cerrado && !Number.isNaN(Date.parse(c.cerrado.hasta || ''))
-      ? { hasta: new Date(Date.parse(c.cerrado.hasta)).toISOString(), nivel: Math.max(0, Math.min(4, Number(c.cerrado.nivel) || 0)) } : null;
+      ? { hasta: new Date(Date.parse(c.cerrado.hasta)).toISOString(), nivel: nv } : null;
     const nuevo = {
       canal: id(c.canal), escudo: (Array.isArray(c.escudo) ? c.escudo : []).map(id).filter(Boolean).slice(0, 6),
       oleada: c.oleada === true, staff: c.staff === true, cerrado, auto: c.auto === true,
@@ -10479,38 +10497,71 @@ export class Avisos {
       // 🧨 el anti-nuke, el anti-bot, la copia y la lista de confianza (29/11/2026)
       castigo: AR.CASTIGOS.includes(c.castigo) ? c.castigo : '', antibot: c.antibot === true, copia: c.copia === true,
       confianza: [...new Set((Array.isArray(c.confianza) ? c.confianza : []).map(String).filter((x) => /^[ur]\d{5,25}$/.test(x)))].slice(0, AR.CONFIANZA_MAX),
+      // 🛡️ las invitaciones de la Liga, para tener al día la regla del escudo (auditoría del 29/11/2026)
+      pasan: [...new Set((Array.isArray(c.pasan) ? c.pasan : []).map(String).filter((x) => /^discord\.gg\/[A-Za-z0-9-]{2,40}$/.test(x)))].slice(0, 60),
     };
     // 🔴 CAMPO POR CAMPO (pasada del 19/10/2026): con `solo` se cambian ésos y el resto queda como está en la base (el panel
     // leía, cambiaba una cosa y guardaba todo: pisaba el cierre que AUTOMÁTICO hizo mientras tanto)
     const antes = this.antiraidCfg(gid);
     const solo = Array.isArray(d.solo) ? d.solo.filter((k) => ['canal', 'escudo', 'oleada', 'staff', 'cerrado', 'auto', 'por',
-      'castigo', 'antibot', 'copia', 'confianza'].includes(k)) : null;
+      'castigo', 'antibot', 'copia', 'confianza', 'pasan'].includes(k)) : null;
     const cfg = solo ? { ...antes, ...Object.fromEntries(solo.map((k) => [k, nuevo[k]])) } : nuevo;
     // 🕵️ la vigilancia que se vuelve a prender arranca de cero: `desde` le dice a la vuelta que el cursor del registro es de
     // antes (si no, leía lo que pasó mientras estaba apagada y avisaba —o actuaba— sobre eso)
     cfg.desde = cfg.staff && !antes.staff ? Date.now() : (Number(antes.desde) || 0);
+    // 🔒 (segunda revisión del 29/11/2026) si AUTOMÁTICO cerró y alguien toca «Cerrar» otra vez antes de que la vuelta lo
+    // escriba, el segundo leía la verificación ya en 4 y la guardaba como «la de antes»: al abrir quedaba en 4 para siempre
+    if (cfg.cerrado && antes.cerrado && Number.isInteger(antes.cerrado.nivel) && (!solo || solo.includes('cerrado'))) {
+      cfg.cerrado = { ...cfg.cerrado, nivel: antes.cerrado.nivel };
+    }
+    // 🔴 EL CASTIGO NO VA PARA ATRÁS (auditoría del 29/11/2026): elegir «Banearlo» después de ver un aviso baneaba por lo de
+    // ese aviso, y en silencio. Desde el cambio, sólo lo que pase después
+    cfg.castigoT = (cfg.castigo || '') !== (antes.castigo || '') ? Date.now() : (Number(antes.castigoT) || 0);
     this.sql.exec("INSERT INTO antiraid (gid, cfg, est, t) VALUES (?, ?, '{}', ?) " +
       'ON CONFLICT(gid) DO UPDATE SET cfg = excluded.cfg, t = excluded.t', gid, JSON.stringify(cfg), Date.now());
     return { ok: true, cfg };
   }
 
   /**
-   * La vuelta de cada minuto, servidor por servidor (uno roto no frena a los demás):
-   *  · el cierre de pánico vencido se abre solo (Discord vuelve a abrir las invitaciones, pero la verificación no);
-   *  · la OLEADA: cuántos miembros hay (`with_counts`) contra los de hace 2 a 4 minutos;
-   *  · el STAFF: lo nuevo del registro de auditoría desde la última vuelta, más las expulsiones y borrados de los
-   *    últimos minutos para contar «en masa» entre vueltas.
-   * Cada aviso se manda una vez cada `REPETIR_MS` (por tipo, quién y a quién).
+   * 🤖 Los roles que se le sacaron a alguien (AUTOMÁTICO, el anti-nuke o «Sacarle los roles»), para «Devolver los roles».
+   * 🔴 EN SU PROPIA TABLA (auditoría del 29/11/2026): vivían en `est`, que sólo escribe la vuelta, así que «Sacarle los roles» a
+   * mano no los podía guardar y devolverlos no los podía borrar —un segundo «Devolver» volvía a dar roles que el staff ya le
+   * había sacado—. Dentro del mismo incidente se suman (una segunda acción la encuentra ya sin roles); otro día, reemplazan
    */
-  /** 🤖 Los roles que AUTOMÁTICO le sacó a alguien, para «Devolver los roles» (lo pide el Worker desde el botón). */
+  antiraidDevGuardar(gid, uid, roles, ahora = Date.now()) {
+    const rs = (roles || []).map(String).filter((x) => /^\d{1,25}$/.test(x) && x !== String(gid));
+    if (!/^\d{5,25}$/.test(String(gid)) || !/^\d{1,25}$/.test(String(uid)) || !rs.length) return { error: 'datos' };
+    const f = this.sql.exec('SELECT roles, t FROM antiraid_dev WHERE gid = ? AND uid = ?', String(gid), String(uid)).toArray()[0];
+    let viejos = [];
+    if (f && ahora - Number(f.t) < AR.REPETIR_MS) { try { viejos = JSON.parse(f.roles) || []; } catch (e) { viejos = []; } }
+    this.sql.exec('INSERT INTO antiraid_dev (gid, uid, roles, t) VALUES (?, ?, ?, ?) ON CONFLICT(gid, uid) DO UPDATE SET roles = excluded.roles, t = excluded.t',
+      String(gid), String(uid), JSON.stringify([...new Set([...viejos, ...rs])]), ahora);
+    return { ok: true };
+  }
+
   antiraidDevolver(d) {
     const gid = String((d && d.gid) || ''), uid = String((d && d.uid) || '');
     if (!/^\d{5,25}$/.test(gid) || !/^\d{5,25}$/.test(uid)) return { error: 'datos' };
-    const f = this.sql.exec('SELECT est FROM antiraid WHERE gid = ?', gid).toArray()[0];
+    const f = this.sql.exec('SELECT roles, t FROM antiraid_dev WHERE gid = ? AND uid = ? AND t > ?', gid, uid, Date.now() - AR.DEVOLVER_MS).toArray()[0];
+    if (f) { try { return { roles: JSON.parse(f.roles) || null }; } catch (e) { return { roles: null }; } }
+    // lo de antes de la tabla, de `est` (hasta que venza): salvo que ya se los hayan devuelto después
+    const g = this.sql.exec('SELECT est FROM antiraid WHERE gid = ?', gid).toArray()[0];
     let est = {};
-    try { est = JSON.parse((f && f.est) || '{}') || {}; } catch (e) { est = {}; }
+    try { est = JSON.parse((g && g.est) || '{}') || {}; } catch (e) { est = {}; }
     const x = (est.dev || {})[uid];
-    return { roles: x && Array.isArray(x.roles) ? x.roles : null };
+    const marca = this.sql.exec('SELECT t FROM antiraid_ok WHERE gid = ? AND uid = ?', gid, 'd' + uid).toArray()[0];
+    const devuelto = marca && Date.now() - Number(marca.t) < AR.DEVOLVER_MS;
+    if (x && Array.isArray(x.roles) && Date.now() - (x.t || 0) < AR.DEVOLVER_MS && !(devuelto && Number(marca.t) >= Number(x.t || 0))) return { roles: x.roles };
+    return devuelto ? { roles: null, ya: true } : { roles: null };
+  }
+
+  /** ↩️ Ya se los devolvieron: lo guardado se borra (y queda la marca, para lo de antes de la tabla). */
+  antiraidDevuelto(d) {
+    const gid = String((d && d.gid) || ''), uid = String((d && d.uid) || '');
+    if (!/^\d{5,25}$/.test(gid) || !/^\d{5,25}$/.test(uid)) return { error: 'datos' };
+    this.sql.exec('DELETE FROM antiraid_dev WHERE gid = ? AND uid = ?', gid, uid);
+    this.sql.exec('INSERT INTO antiraid_ok (gid, uid, t) VALUES (?, ?, ?) ON CONFLICT(gid, uid) DO UPDATE SET t = excluded.t', gid, 'd' + uid, Date.now());
+    return { ok: true };
   }
 
   /** 🎯 Acepta a una persona (lo pide el Worker desde un botón de un aviso). */
@@ -10521,21 +10572,50 @@ export class Avisos {
     return { ok: true };
   }
 
+  /** 👀 El staff tocó un botón de un aviso de estas personas (`'cerrar'`: uno sin personas, de oleada o raid). AUTOMÁTICO no
+   *  actúa por otro aviso de lo mismo que esperaba de antes. En `antiraid_ok` con `v` adelante: la vuelta no lo pisa */
+  antiraidVisto(d) {
+    const gid = String((d && d.gid) || '');
+    const uids = (Array.isArray(d && d.uids) ? d.uids : []).map(String).filter((x) => x === 'cerrar' || /^\d{5,25}$/.test(x)).slice(0, 4);
+    if (!/^\d{5,25}$/.test(gid) || !uids.length) return { error: 'datos' };
+    for (const u of uids) this.sql.exec('INSERT INTO antiraid_ok (gid, uid, t) VALUES (?, ?, ?) ON CONFLICT(gid, uid) DO UPDATE SET t = excluded.t', gid, 'v' + u, Date.now());
+    return { ok: true };
+  }
+
   /** 💾 La copia de un servidor: la nueva pasa a ser la de ahora y la de ahora queda como la anterior. */
   antiraidCopiaGuardar(gid, datos, t) {
     this.sql.exec('INSERT INTO antiraid_copia (gid, t, datos) VALUES (?, ?, ?) ON CONFLICT(gid) DO UPDATE SET ' +
       'datos_ant = antiraid_copia.datos, t_ant = antiraid_copia.t, datos = excluded.datos, t = excluded.t', gid, t, JSON.stringify(datos));
   }
 
-  /** Lo que el panel muestra de la copia: cuándo y cuántos canales y roles. */
+  /** La copia guardada (la de ahora), o `null`. */
+  antiraidCopiaDatos(gid) {
+    const f = this.sql.exec('SELECT datos FROM antiraid_copia WHERE gid = ?', gid).toArray()[0];
+    if (!f || !f.datos) return null;
+    try { return JSON.parse(f.datos); } catch (e) { return null; }
+  }
+
+  /** Lo que el panel muestra de la copia: cuándo, cuántos canales y roles, si está restaurando y si la última perdió mucho. */
   antiraidCopiaVer(d) {
     const gid = String((d && d.gid) || '');
     if (!/^\d{5,25}$/.test(gid)) return { error: 'datos' };
     const f = this.sql.exec('SELECT t, datos, rest FROM antiraid_copia WHERE gid = ?', gid).toArray()[0];
     if (!f || !f.datos) return { t: 0 };
-    let x = {};
+    let x = {}, r = null, est = {};
     try { x = JSON.parse(f.datos) || {}; } catch (e) { x = {}; }
-    return { t: Number(f.t) || 0, canales: (x.canales || []).length, roles: (x.roles || []).length, restaurando: !!f.rest };
+    try { r = f.rest ? JSON.parse(f.rest) : null; } catch (e) { r = null; }
+    try { est = JSON.parse(((this.sql.exec('SELECT est FROM antiraid WHERE gid = ?', gid).toArray()[0]) || {}).est || '{}') || {}; } catch (e) { est = {}; }
+    const sos = est.copiaSos && !((this.leer('arcok:' + gid) || 0) > est.copiaSos.t) ? est.copiaSos : null;
+    return { t: Number(f.t) || 0, canales: (x.canales || []).length, roles: (x.roles || []).length, restaurando: !!r,
+      faltan: r ? AR.faltanRest(r) : 0, sospecha: sos };
+  }
+
+  /** 💾 «Está bien así»: la copia que perdió mucho se acepta en la vuelta siguiente (aparte de `est`, que la vuelta pisa). */
+  antiraidCopiaOk(d) {
+    const gid = String((d && d.gid) || '');
+    if (!/^\d{5,25}$/.test(gid)) return { error: 'datos' };
+    this.guardar('arcok:' + gid, Date.now());
+    return { ok: true };
   }
 
   /**
@@ -10546,57 +10626,169 @@ export class Avisos {
   async antiraidRestaurar(d) {
     const gid = String((d && d.gid) || '');
     if (!/^\d{5,25}$/.test(gid)) return { error: 'datos' };
-    const f = this.sql.exec('SELECT t, datos FROM antiraid_copia WHERE gid = ?', gid).toArray()[0];
+    const leerRest = () => {
+      const f = this.sql.exec('SELECT rest FROM antiraid_copia WHERE gid = ?', gid).toArray()[0];
+      if (!f || !f.rest) return null;
+      try { return JSON.parse(f.rest); } catch (e) { return null; }
+    };
+    // 🔴 UNA A LA VEZ (auditoría del 29/11/2026): un segundo toque —del panel, de otro aviso, de otro admin— pisaba la cola con
+    // la lista entera y un mapa vacío, y todo se creaba dos veces
+    const ya = (x) => ({ ya: true, faltan: AR.faltanRest(x), t: x.copiaT || 0 });
+    const r0 = leerRest();
+    if (r0) return ya(r0);
+    const f = this.sql.exec('SELECT t, datos, t_ant, datos_ant FROM antiraid_copia WHERE gid = ?', gid).toArray()[0];
     if (!f || !f.datos) return { error: 'sin_copia' };
-    let copia;
+    let copia, ant = null;
     try { copia = JSON.parse(f.datos); } catch (e) { return { error: 'sin_copia' }; }
+    try { ant = f.datos_ant ? JSON.parse(f.datos_ant) : null; } catch (e) { ant = null; }
+    // 💾 la copia que vale: si la de ahora se hizo con el ataque ya empezado (`nukeT` entre las dos), la anterior
+    let est = {};
+    try { est = JSON.parse(((this.sql.exec('SELECT est FROM antiraid WHERE gid = ?', gid).toArray()[0]) || {}).est || '{}') || {}; } catch (e) { est = {}; }
+    const nukeT = Number(est.nukeT) || 0;
+    // (salvo que el dueño haya dicho «Está bien así» después: lo que borró a propósito no vuelve)
+    const okT = Number(this.leer('arcok:' + gid)) || 0;
+    const usarAnt = !!(ant && nukeT && Number(f.t_ant) && Number(f.t_ant) < nukeT && nukeT <= Number(f.t) && okT < nukeT);
+    const usar = usarAnt ? ant : copia;
+    const tUsar = usarAnt ? Number(f.t_ant) : Number(f.t) || 0;
     const rc = await AR.pedir(this.env, `/guilds/${gid}/channels`);
-    const rr = await AR.pedir(this.env, `/guilds/${gid}/roles`);
-    if (!rc.ok || !rr.ok) return { error: 'discord' };
+    const rr = rc.ok ? await AR.pedir(this.env, `/guilds/${gid}/roles`) : null;
+    if (!rc.ok || !rr || !rr.ok) return { error: 'discord' };
     const ahoraC = (await rc.json().catch(() => [])) || [], ahoraR = (await rr.json().catch(() => [])) || [];
-    const fal = AR.faltantes(copia, ahoraC, ahoraR);
+    // mientras esperaba a Discord pudo arrancar otra (otro toque): ésa sigue
+    const r1 = leerRest();
+    if (r1) return ya(r1);
+    const fal = AR.faltantes(usar, ahoraC, ahoraR);
     if (fal.roles.length || fal.canales.length) {
-      const rest = { roles: fal.roles, canales: fal.canales, mapa: {}, hechos: { r: 0, c: 0, mal: 0 }, t: Date.now(), copiaT: Number(f.t) || 0,
+      const rest = { roles: fal.roles, canales: fal.canales, mapa: {}, hechos: { r: 0, c: 0, mal: 0, sinPersona: 0 }, t: Date.now(), copiaT: tUsar,
+        cual: usarAnt ? 'datos_ant' : 'datos', arreglos: AR.arreglosDe(usar, ahoraC, fal), fallas: [], intentos: {},
+        orden: (usar.roles || []).slice().sort((a, b) => b.position - a.position).map((x) => x.id),
         existen: [...ahoraC, ...ahoraR].map((x) => String(x.id)), quien: /^\d{5,25}$/.test(String(d.quien || '')) ? String(d.quien) : '' };
-      this.sql.exec('UPDATE antiraid_copia SET rest = ? WHERE gid = ?', JSON.stringify(rest), gid);
+      this.sql.exec('UPDATE antiraid_copia SET rest = ? WHERE gid = ? AND rest IS NULL', JSON.stringify(rest), gid);
     }
-    return { roles: fal.roles.length, canales: fal.canales.length, t: Number(f.t) || 0 };
+    return { roles: fal.roles.length, canales: fal.canales.length, t: tUsar };
   }
 
-  /** Un paso de la restauración: hasta `RESTAURA_VUELTA` roles y canales (primero los roles y las categorías). */
-  async antiraidRestaurarPaso(gid, cfg) {
+  /**
+   * Un paso de la restauración: hasta `RESTAURA_VUELTA` pedidos (primero los roles de arriba a abajo, su orden, las
+   * categorías, los canales y lo que sobrevivió roto). 🔴 LO QUE FALLA POR UN ERROR PASAJERO SE REINTENTA (auditoría del
+   * 29/11/2026): se sacaba de la cola antes de pedirlo y un 429 lo perdía para siempre. Y el avance se guarda pase lo que pase.
+   * Devuelve el canal de avisos nuevo si el de antes era uno de los restaurados
+   */
+  async antiraidRestaurarPaso(gid, cfg, techo) {
     const f = this.sql.exec('SELECT rest FROM antiraid_copia WHERE gid = ?', gid).toArray()[0];
-    if (!f || !f.rest) return;
+    if (!f || !f.rest) return '';
     let x;
-    try { x = JSON.parse(f.rest); } catch (e) { this.sql.exec('UPDATE antiraid_copia SET rest = NULL WHERE gid = ?', gid); return; }
-    let n = 0;
-    while (n < AR.RESTAURA_VUELTA && x.roles.length) {
-      const r0 = x.roles.shift();
-      n++;
-      const r = await AR.pedir(this.env, `/guilds/${gid}/roles`, { method: 'POST', body: JSON.stringify({ name: r0.name, color: r0.color,
-        hoist: r0.hoist, mentionable: r0.mentionable, permissions: r0.permissions }) });
-      const j = r.ok ? await r.json().catch(() => ({})) : {};
-      if (j && j.id) { x.mapa[r0.id] = String(j.id); x.hechos.r++; } else x.hechos.mal++;
+    try { x = JSON.parse(f.rest); } catch (e) { this.sql.exec('UPDATE antiraid_copia SET rest = NULL WHERE gid = ?', gid); return ''; }
+    x.mapa = x.mapa || {};
+    x.hechos = { r: 0, c: 0, mal: 0, sinPersona: 0, ...(x.hechos || {}) };
+    x.fallas = x.fallas || [];
+    x.intentos = x.intentos || {};
+    x.arreglos = { padres: [], permisos: [], ...(x.arreglos || {}) };
+    x.sinP = x.sinP || {};
+    const yo = this.yo || ((this.leer('canales') || {}).yo) || '';
+    const mapa0 = Object.keys(x.mapa).length;
+    let n = 0, corte = false;
+    const tope = () => !corte && n < AR.RESTAURA_VUELTA && AR.gasto.n < techo;
+    const motivo = (st) => (st === 403 ? 'al bot le falta un permiso' : st === 400 ? 'Discord no lo aceptó (un tope del servidor o algo que ya no existe)' : 'Discord no contestó');
+    // lo que no salió: con un error pasajero se reintenta (hasta `REINTENTOS`); si no, va a las fallas
+    const fallo = (clave, nombre, tipo, st) => {
+      x.intentos[clave] = (x.intentos[clave] || 0) + 1;
+      if (AR.pasajero(st) && x.intentos[clave] < AR.REINTENTOS) { corte = true; return false; }
+      x.hechos.mal++;
+      if (x.fallas.length < 20) x.fallas.push({ n: String(nombre || '').slice(0, 60), t: tipo, m: motivo(st) });
+      return true;
+    };
+    let fin = false;
+    try {
+      while (tope() && x.roles.length) {
+        const r0 = x.roles[0];
+        n++;
+        const r = await AR.pedir(this.env, `/guilds/${gid}/roles`, { method: 'POST', body: JSON.stringify({ name: r0.name, color: r0.color,
+          hoist: r0.hoist, mentionable: r0.mentionable, permissions: r0.permissions }) });
+        const j = r.ok ? await r.json().catch(() => ({})) : {};
+        if (j && j.id) { x.mapa[r0.id] = String(j.id); x.hechos.r++; x.roles.shift(); } else if (fallo('r' + r0.id, r0.name, 'rol', r.status)) x.roles.shift();
+      }
+      // 🔴 los roles restaurados, cada uno debajo del que tenía arriba (auditoría del 29/11/2026): Discord los crea abajo de todo
+      // 🔴 (segunda revisión del 29/11/2026) se daba por hecho ANTES de pedirlo: un 429 lo perdía sin decir nada. Ahora se marca
+      // cuando salió; si falla, `fallo()` lo reintenta (pasajero) o lo pone entre lo que no se pudo
+      if (!corte && !x.roles.length && !x.ordenado && x.hechos.r && yo && AR.gasto.n + 3 <= techo) {
+        const rr = await AR.pedir(this.env, `/guilds/${gid}/roles`);
+        const rb = rr.ok ? await AR.pedir(this.env, `/guilds/${gid}/members/${yo}`) : null;
+        if (!rr.ok || !rb || !rb.ok) {
+          if (fallo('orden', 'el orden de los roles', 'orden', rr.ok ? (rb ? rb.status : 599) : rr.status)) x.ordenado = true;
+        } else {
+          const vivos = ((await rr.json().catch(() => [])) || []).filter((r) => String(r.id) !== String(gid));
+          const pos = new Map(vivos.map((r) => [String(r.id), Number(r.position) || 0]));
+          const topeBot = Math.max(0, ...((((await rb.json().catch(() => ({}))) || {}).roles) || []).map((r) => pos.get(String(r)) || 0));
+          const cambios = AR.ordenRoles(vivos, x.orden || [], x.mapa, topeBot);
+          if (!cambios.length) x.ordenado = true;
+          else {
+            const pp = await AR.pedir(this.env, `/guilds/${gid}/roles`, { method: 'PATCH', body: JSON.stringify(cambios) });
+            if (pp.ok || fallo('orden', 'el orden de los roles', 'orden', pp.status)) x.ordenado = true;
+          }
+        }
+      }
+      while (tope() && !x.roles.length && x.canales.length) {
+        const c0 = x.canales[0];
+        n++;
+        const cuerpo = AR.cuerpoCanal(c0, x.mapa, x.existen, gid, { sinPersona: !!x.sinP[c0.id] });
+        const r = await AR.pedir(this.env, `/guilds/${gid}/channels`, { method: 'POST', body: JSON.stringify(cuerpo) });
+        const j = r.ok ? await r.json().catch(() => ({})) : {};
+        if (j && j.id) { x.mapa[c0.id] = String(j.id); x.hechos.c++; x.canales.shift(); continue; }
+        // un bloqueo por persona de alguien que ya no está lo rechaza Discord: se vuelve a probar sin ésos
+        if (r.status === 400 && !x.sinP[c0.id] && (cuerpo.permission_overwrites || []).some((w) => w.type === 1)) {
+          x.sinP[c0.id] = 1;
+          x.hechos.sinPersona++;
+          continue;
+        }
+        if (fallo('c' + c0.id, c0.name, 'canal', r.status)) x.canales.shift();
+      }
+      // lo que sobrevivió: los canales vuelven a su categoría y los roles a sus permisos en los canales vivos
+      while (tope() && !x.roles.length && !x.canales.length && x.arreglos.padres.length) {
+        const p0 = x.arreglos.padres[0];
+        if (!x.mapa[p0.padre]) { x.arreglos.padres.shift(); continue; }
+        n++;
+        const r = await AR.pedir(this.env, `/channels/${p0.id}`, { method: 'PATCH', body: JSON.stringify({ parent_id: x.mapa[p0.padre] }) });
+        if (r.ok || r.status === 404 || fallo('p' + p0.id, p0.id, 'categoría', r.status)) x.arreglos.padres.shift();
+      }
+      while (tope() && !x.roles.length && !x.canales.length && !x.arreglos.padres.length && x.arreglos.permisos.length) {
+        const w = x.arreglos.permisos[0];
+        if (!x.mapa[w.rol]) { x.arreglos.permisos.shift(); continue; }
+        n++;
+        const r = await AR.pedir(this.env, `/channels/${w.canal}/permissions/${x.mapa[w.rol]}`, { method: 'PUT',
+          body: JSON.stringify({ type: 0, allow: w.allow, deny: w.deny }) });
+        if (r.ok || r.status === 404 || fallo('w' + w.canal + w.rol, w.canal, 'permiso', r.status)) x.arreglos.permisos.shift();
+      }
+      fin = !x.roles.length && !x.canales.length && !x.arreglos.padres.length && !x.arreglos.permisos.length && (x.ordenado || !x.hechos.r || !yo);
+    } finally {
+      // ♻️ la copia aprende los IDs nuevos: restaurar otra vez ya no los da por faltantes
+      if (Object.keys(x.mapa).length > mapa0) {
+        const col = x.cual === 'datos_ant' ? 'datos_ant' : 'datos';
+        const g = this.sql.exec(`SELECT ${col} AS d FROM antiraid_copia WHERE gid = ?`, gid).toArray()[0];
+        let c = null;
+        try { c = g && g.d ? JSON.parse(g.d) : null; } catch (e) { c = null; }
+        if (c) this.sql.exec(`UPDATE antiraid_copia SET ${col} = ? WHERE gid = ?`, JSON.stringify(AR.remapear(c, x.mapa)), gid);
+      }
+      this.sql.exec('UPDATE antiraid_copia SET rest = ? WHERE gid = ?', fin ? null : JSON.stringify(x), gid);
     }
-    while (n < AR.RESTAURA_VUELTA && x.canales.length) {
-      const c0 = x.canales.shift();
-      n++;
-      const r = await AR.pedir(this.env, `/guilds/${gid}/channels`, { method: 'POST', body: JSON.stringify(AR.cuerpoCanal(c0, x.mapa, x.existen, gid)) });
-      const j = r.ok ? await r.json().catch(() => ({})) : {};
-      if (j && j.id) { x.mapa[c0.id] = String(j.id); x.hechos.c++; } else x.hechos.mal++;
-    }
-    if (x.roles.length || x.canales.length) {
-      this.sql.exec('UPDATE antiraid_copia SET rest = ? WHERE gid = ?', JSON.stringify(x), gid);
-      return;
-    }
-    this.sql.exec('UPDATE antiraid_copia SET rest = NULL WHERE gid = ?', gid);
+    if (!fin) return '';
     this.medir('antiraid', 'restaurado', 1);
-    if (cfg.canal) {
-      await AR.mandar(this.env, cfg.canal, { content: `♻️ **Restauración lista**${x.quien ? ` (la pidió <@${x.quien}>)` : ''}: ${x.hechos.r} ` +
-        `${x.hechos.r === 1 ? 'rol' : 'roles'} y ${x.hechos.c} ${x.hechos.c === 1 ? 'canal' : 'canales'} de la copia de ` +
-        `<t:${Math.floor((x.copiaT || Date.now()) / 1000)}:R>` + (x.hechos.mal ? ` (${x.hechos.mal} no se pudieron)` : '') +
-        '. Los roles vuelven **vacíos**: hay que dárselos de nuevo a cada uno.' });
+    // 📭 el canal de los avisos era uno de los borrados: vuelve con otro ID, y los avisos van ahí (auditoría del 29/11/2026)
+    let canal = cfg.canal;
+    if (canal && x.mapa[canal] && this.antiraidCfg(gid).canal === canal) {
+      canal = x.mapa[canal];
+      this.antiraidGuardar({ gid, cfg: { canal }, solo: ['canal'] });
     }
+    if (canal) {
+      const mal = x.fallas.slice(0, 5).map((y) => `${y.t} «${y.n}» (${y.m})`).join(', ');
+      await AR.mandar(this.env, canal, { content: `♻️ **Restauración lista**${x.quien ? ` (la pidió <@${x.quien}>)` : ''}: ${x.hechos.r} ` +
+        `${x.hechos.r === 1 ? 'rol' : 'roles'} y ${x.hechos.c} ${x.hechos.c === 1 ? 'canal' : 'canales'} de la copia de ` +
+        `<t:${Math.floor((x.copiaT || Date.now()) / 1000)}:R>` + (x.hechos.mal ? `. **No pude ${x.hechos.mal}**: ${mal}${x.fallas.length > 5 ? '…' : ''}` : '') +
+        (x.hechos.sinPersona ? `. En ${x.hechos.sinPersona} ${x.hechos.sinPersona === 1 ? 'canal' : 'canales'} no pude devolver los bloqueos por persona` : '') +
+        '. Los roles vuelven **vacíos**: hay que dárselos de nuevo a cada uno.' +
+        (canal !== cfg.canal ? ' Este canal también se borró: los avisos vienen acá ahora (si el escudo estaba prendido, apágalo y préndelo para que avise acá).' : '') });
+    }
+    return canal !== cfg.canal ? canal : '';
   }
 
   /** 🛡️ La vuelta de cada minuto, en su propio pedido (ver `vigilar()` de afuera), con su candado como el del vigía. */
@@ -10617,26 +10809,52 @@ export class Avisos {
       this.medir('antiraid', 'error', 1);
       return { ok: false };
     } finally {
-      this.arEn = 0;
+      // 🔴 el candado lo suelta sólo la vuelta que lo puso (auditoría del 29/11/2026): una vuelta de más de 3 minutos dejaba
+      // entrar a otra, y al terminar soltaba el candado de ésa, así que podía entrar una tercera
+      if (this.arEn === ahora) this.arEn = 0;
     }
   }
 
   async antiraidVuelta(ahora) {
-    // 📏 hasta `TOPE_PEDIDOS` pedidos a Discord por vuelta: si corta, la próxima arranca por el servidor que quedó, así
-    // ninguno se queda siempre atrás. Cada fila se lee recién antes de mirarla (la de arriba puede tardar)
+    // 📏 hasta `TOPE_PEDIDOS` pedidos a Discord por vuelta para empezar un servidor, y `TECHO_VUELTA` en total: si corta, la
+    // próxima arranca por el servidor que quedó. 🔴 GUARDADO EN `estado` (auditoría del 29/11/2026): vivía en la memoria del
+    // objeto, que se duerme a los 10 segundos, así que cada vuelta arrancaba del primero y, con más de ~15 servidores, los de
+    // gid más alto no se miraban nunca. Cada fila se lee recién antes de mirarla (la de arriba puede tardar)
     const gids = this.sql.exec('SELECT gid FROM antiraid ORDER BY gid').toArray().map((f) => String(f.gid));
-    const i0 = Math.max(0, gids.indexOf(this.arSigue || ''));
+    const sig = String(this.leer('ar_sigue') || '');
+    const i0 = Math.max(0, gids.indexOf(sig));
     const n0 = AR.gasto.n;
-    this.arSigue = '';
+    let corte = '';
+    this.arGid = this.arGid || {};
     for (const gid of [...gids.slice(i0), ...gids.slice(0, i0)]) {
-      if (AR.gasto.n - n0 >= AR.TOPE_PEDIDOS) { this.arSigue = gid; this.medir('antiraid', 'tope', 1); break; }
+      if (AR.gasto.n - n0 >= AR.TOPE_PEDIDOS) { corte = gid; this.medir('antiraid', 'tope', 1); break; }
+      // 🔴 un servidor a la vez (auditoría del 29/11/2026): dos vueltas sobre el mismo leían `est`, esperaban a Discord y lo
+      // escribían entero, y la segunda pisaba a la primera
+      // (segunda revisión del 29/11/2026) con el `ahora` de la vuelta y los mismos 3 minutos de `arEn`, no frenaba nunca
+      const tk = Date.now();
+      if (this.arGid[gid] && tk - this.arGid[gid] < 15 * MIN) continue;
       const f = this.sql.exec('SELECT gid, cfg, est FROM antiraid WHERE gid = ?', gid).toArray()[0];
       if (!f) continue;
-      try { await this.antiraidUno(f, ahora); } catch (e) { this.medir('antiraid', 'error', 1); }
+      this.arGid[gid] = tk;
+      try { await this.antiraidUno(f, ahora, n0 + AR.TECHO_VUELTA); } catch (e) { this.medir('antiraid', 'error', 1); } finally {
+        if (this.arGid[gid] === tk) delete this.arGid[gid];
+      }
     }
+    if (corte !== sig) this.guardar('ar_sigue', corte);
   }
 
-  async antiraidUno(f, ahora) {
+  /**
+   * La vuelta de cada minuto, servidor por servidor (uno roto no frena a los demás):
+   *  · el cierre de pánico vencido se abre solo (Discord vuelve a abrir las invitaciones, pero la verificación no);
+   *  · la OLEADA: cuántos miembros hay (`with_counts`) contra los de hace 2 a 4 minutos;
+   *  · el STAFF: lo nuevo del registro de auditoría desde la última vuelta, más las expulsiones y borrados de los
+   *    últimos minutos para contar «en masa» entre vueltas.
+   * Cada aviso se manda una vez cada `REPETIR_MS` (por tipo, quién y a quién). `techo`: hasta qué `gasto.n` se puede llegar.
+   * 🔴 `est` SE GUARDA PASE LO QUE PASE (auditoría del 29/11/2026): se escribía una sola vez, al final, y una excepción a mitad
+   * de camino —el pedido 51 del plan gratis, la red— perdía los roles guardados para «Devolver», los castigos hechos y los
+   * avisos ya mandados (que se repetían, con un castigo más, en la vuelta siguiente)
+   */
+  async antiraidUno(f, ahora, techo = AR.gasto.n + AR.TECHO_VUELTA) {
     const env = this.env;
     const gid = String(f.gid);
     let cfg, est;
@@ -10648,276 +10866,558 @@ export class Avisos {
     // por día (pasada del 19/10/2026)
     if (est.fuera && ahora < est.fuera) return;
     const afuera = () => est.fuera && ahora < est.fuera;
+    const queda = (k = 1) => AR.gasto.n + k <= techo;
+    const yo = this.yo || ((this.leer('canales') || {}).yo) || '';
     const avisos = [];
-    let usuarios = {};
-    let cambioCfg = false;
-    // ♻️ lo que falta restaurar, de a poco (29/11/2026)
-    if (!afuera()) await this.antiraidRestaurarPaso(gid, cfg);
-    // 👑 quién es el dueño (una hora en `est`) y quién está en la lista de confianza: el anti-nuke y el anti-bot no los tocan.
-    // Sin saber quién es el dueño no se actúa (`'?'`)
-    const rolesDe = {};
-    const dueno = async () => {
-      if (est.dueno && ahora - (est.duenoT || 0) < 60 * MIN) return est.dueno;
-      const r = await AR.pedir(env, `/guilds/${gid}`);
-      const g = r.ok ? await r.json().catch(() => ({})) : {};
-      if (g && g.owner_id) { est.dueno = String(g.owner_id); est.duenoT = ahora; }
-      return est.dueno || '';
-    };
-    const confiable = async (uid) => {
-      const d = await dueno();
-      if (!d) return '?';
-      if (String(uid) === d) return 'dueno';
-      const lista = cfg.confianza || [];
-      if (lista.includes('u' + uid)) return 'lista';
-      if (!lista.some((x) => x[0] === 'r')) return '';
-      if (!rolesDe[uid]) {
-        const r = await AR.pedir(env, `/guilds/${gid}/members/${uid}`);
-        rolesDe[uid] = r.ok ? ((((await r.json().catch(() => ({}))) || {}).roles) || []).map(String) : [];
-      }
-      return AR.deConfianza(lista, uid, rolesDe[uid]) ? 'lista' : '';
-    };
-    // ⏲️ el pánico vencido
-    if (cfg.cerrado && Date.parse(cfg.cerrado.hasta || '') <= ahora && (!est.reab || ahora - est.reab >= 10 * MIN)) {
-      const a = await AR.abrir(env, gid, cfg.cerrado.nivel);
-      if (a.ok) {
-        cfg.cerrado = null;
-        cambioCfg = true;
-        delete est.reab;
-        if (cfg.canal) {
-          await AR.mandar(env, cfg.canal, { content: '🛡️ Pasó el tiempo del cierre: el servidor volvió a abrirse (invitaciones, ' +
-            'mensajes directos y verificación como estaban).' });
-        }
-      } else {
-        // 🔴 SÓLO SI ABRIÓ (pasada del 19/10/2026): sin permiso, la verificación quedaba al máximo para siempre y la
-        // configuración se olvidaba del nivel de antes. Se reintenta cada 10 minutos y se avisa una vez
-        if (!est.reab && cfg.canal) {
-          await AR.mandar(env, cfg.canal, { content: '⚠️ Pasó el tiempo del cierre y **no pude abrir el servidor**: el bot ' +
-            'necesita **Gestionar servidor**. Lo sigo intentando cada 10 minutos (o ábranlo con `/antiraid`).' });
-        }
-        est.reab = ahora;
-      }
-    }
-    // 🌊 la oleada
-    if (cfg.oleada && cfg.canal) {
-      const r = await AR.pedir(env, `/guilds/${gid}?with_counts=true`);
-      if (r.status === 404) est.fuera = ahora + 60 * MIN;
-      else if (r.ok) {
-        const g = await r.json();
-        if (g && g.owner_id) { est.dueno = String(g.owner_id); est.duenoT = ahora; }
-        const n = Number(g.approximate_member_count) || 0;
-        if (n) est.m = [...(est.m || []).filter(([t]) => ahora - t <= 6 * 60 * 1000), [ahora, n]];
-        const o = AR.oleada(est.m, ahora);
-        if (o) avisos.push({ tipo: 'oleada', ...o });
-        // 🚨 EL RAID QUE DETECTA DISCORD (29/11/2026): viene en el mismo pedido (`incidents_data`). Cada detección se avisa
-        // una vez (`est.inc`) y sólo si es reciente (`RAID_MS`); la marca va en `rol`, que es parte de la clave del aviso
-        const inc = (g && g.incidents_data) || {};
-        est.inc = est.inc || {};
-        for (const [k, dm] of [['raid_detected_at', false], ['dm_spam_detected_at', true]]) {
-          const t = Date.parse(inc[k] || '');
-          if (!t || est.inc[k] === t) continue;
-          est.inc[k] = t;
-          if (ahora - t <= AR.RAID_MS) avisos.push({ tipo: 'raid', dm, rol: (dm ? 'dm@' : 'raid@') + t });
-        }
-      }
-    }
-    // 🕵️ el staff
-    if (cfg.staff && cfg.canal && !afuera()) {
-      // 🎯 (29/11/2026) `ids`: los roles con permisos GRAVES (los que avisan si se le dan a una persona); `p`: los permisos de
-      // riesgo de cada rol, para que el aviso diga cuáles tiene de verdad. Lo guardado antes de esto se vuelve a pedir
-      if (!est.roles || !est.roles.p || ahora - (est.roles.t || 0) > 10 * 60 * 1000) {
-        const r = await AR.pedir(env, `/guilds/${gid}/roles`);
-        if (r.ok) {
-          const roles = (await r.json()) || [];
-          est.roles = { t: ahora, ids: roles.filter((x) => AR.tieneP(x.permissions, AR.GRAVES)).map((x) => String(x.id)),
-            p: Object.fromEntries(roles.filter((x) => AR.tieneP(x.permissions, AR.PELIGROSOS | AR.P.MENCIONAR)).map((x) => [String(x.id), String(x.permissions)])) };
-        }
-      }
-      // la primera vuelta marca desde dónde: lo de antes de prenderlo no se avisa. 🔴 Y la primera DESPUÉS DE VOLVER A
-      // PRENDERLA también (pasada del 19/10/2026): el cursor viejo traía lo que pasó mientras estaba apagada
-      if (!est.ult || (Number(cfg.desde) || 0) !== (Number(est.desde) || 0)) {
-        est.ult = AR.snowflakeDe(ahora);
-        est.w = [];
-        est.desde = Number(cfg.desde) || 0;
-        delete est.aud;
-      } else if (!est.aud || ahora >= (est.aud.hasta || 0)) {
-        const r = await AR.pedir(env, `/guilds/${gid}/audit-logs?limit=100&after=${est.ult}`);
-        if (r.ok) {
-          delete est.aud;
-          const j = await r.json();
-          const nuevas = (j.audit_log_entries || []).filter((e) => e && e.id)
-            .sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1));
-          for (const u of j.users || []) usuarios[String(u.id)] = { bot: !!u.bot, username: u.username || '', global_name: u.global_name || '' };
-          // 🧨 diez minutos y no tres (29/11/2026): el anti-nuke cuenta también a quien va despacio (`LENTO`)
-          const ventana = (est.w || []).filter((e) => ahora - AR.instante(e.id) <= AR.VENTANA_LARGA_MS);
-          const yo = this.yo || ((this.leer('canales') || {}).yo) || '';
-          // 🔴 LO VIEJO (pasada del 19/10/2026): lo de hace más de dos ventanas llegó tarde —el registro estuvo cerrado un
-          // rato—. Lo que sigue en pie (un rol, un permiso, un bot) se avisa igual pero sin AUTOMÁTICO; lo que se cuenta en
-          // la ventana (expulsiones, borrados) ya no es «en masa»
-          const viejas = nuevas.filter((e) => ahora - AR.instante(e.id) > 2 * AR.VENTANA_MS);
-          const frescas = nuevas.filter((e) => ahora - AR.instante(e.id) <= 2 * AR.VENTANA_MS);
-          const pel = new Set((est.roles || {}).ids || []);
-          const permR = (est.roles || {}).p || {};
-          for (const r2 of AR.riesgos([...ventana, ...frescas], usuarios, pel, yo, AR.VENTANA_MS, gid, permR)) avisos.push(r2);
-          for (const r2 of AR.riesgos(viejas, usuarios, pel, yo, AR.VENTANA_MS, gid, permR)) {
-            if (['rol', 'permiso', 'bot', 'vanity', 'baja', 'nombre', 'permisoCanal', 'sacaBot'].includes(r2.tipo)) avisos.push({ ...r2, viejo: true });
-          }
-          // 🤖 EL ANTI-BOT (29/11/2026): un bot que agrega alguien que no es el dueño ni está en la lista de confianza sale al
-          // instante. Los bots agregados mientras se vigila quedan anotados (`bn`): si después hacen daño, el anti-nuke los saca
-          const fuera = new Set();
-          est.bn = Object.fromEntries(Object.entries(est.bn || {}).filter(([, t]) => ahora - t < 7 * DIA_MS));
-          for (const e of frescas.filter((x) => x.action_type === 28 && x.target_id)) {
-            const bot = String(e.target_id), q = String(e.user_id || '');
-            est.bn[bot] = ahora;
-            if (!cfg.antibot || q === String(yo)) continue;
-            const c = await confiable(q);
-            if (c) continue;
-            const dl = await AR.pedir(env, `/guilds/${gid}/members/${bot}`, { method: 'DELETE' });
-            fuera.add(bot);
-            avisos.push({ tipo: 'antibot', quien: q, objetivo: bot, ok: dl.ok || dl.status === 404 });
-            this.medir('antiraid', dl.ok ? 'antibot' : 'antibot-no', 1);
-          }
-          if (fuera.size) for (let k = avisos.length - 1; k >= 0; k--) if (avisos[k].tipo === 'bot' && fuera.has(String(avisos[k].objetivo))) avisos.splice(k, 1);
-          // un rol creado o cambiado: la lista de los peligrosos se vuelve a pedir en la vuelta siguiente
-          if (est.roles && nuevas.some((e) => e.action_type === 30 || e.action_type === 31)) est.roles.t = 0;
-          // lo que se cuenta entre vueltas (29/11/2026: también los canales creados, los webhooks y los aislamientos; de los
-          // MEMBER_UPDATE sólo los que aíslan, marcados con `to` porque acá no se guardan los cambios)
-          const aisla = (e) => e.action_type === 24 && (e.changes || []).some((c) => c.key === 'communication_disabled_until' && c.new_value);
-          // 🪓 y los roles de staff que alguien le saca a otro (29/11/2026): se guardan marcados (`q`), sin los cambios
-          const quita = (e) => e.action_type === 25 && String(e.target_id) !== String(e.user_id) && !((usuarios[String(e.target_id)] || {}).bot)
-            && (((e.changes || []).find((c) => c.key === '$remove') || {}).new_value || []).some((y) => pel.has(String(y.id)));
-          est.w = [...ventana, ...frescas.filter((e) => [20, 22, 12, 32, 10, 30, 50, 62, 92].includes(e.action_type) || aisla(e) || quita(e))
-            .map((e) => ({ id: e.id, user_id: e.user_id, action_type: e.action_type, ...(aisla(e) ? { to: 1 } : {}),
-              ...(quita(e) ? { q: 1, target_id: e.target_id } : {}), ...([20, 22].includes(e.action_type) ? { target_id: e.target_id } : {}) }))].slice(-300);
-          if (nuevas.length) est.ult = nuevas[nuevas.length - 1].id;
-          // los nombres de quien se nombra, para el próximo aviso que lo cuente entre vueltas
-          est.u = { ...(est.u || {}), ...usuarios };
-          const vivos = new Set(est.w.map((e) => String(e.user_id)));
-          for (const k of Object.keys(est.u)) if (!vivos.has(k) && !usuarios[k]) delete est.u[k];
-          usuarios = est.u;
-        } else if (r.status === 404) est.fuera = ahora + 60 * MIN;
-        else if (r.status === 403) {
-          // 🔴 SIN EL REGISTRO, LA VIGILANCIA ESTÁ CIEGA (pasada del 19/10/2026): antes se anotaba en silencio y se volvía
-          // a pedir cada minuto. Se avisa una vez por día y se reintenta cada 10 minutos
-          const avisado = (est.aud && est.aud.avisado) || 0;
-          if (ahora - avisado >= DIA_MS) {
-            await AR.mandar(env, cfg.canal, { content: '⚠️ **La vigilancia del staff está ciega**: el bot perdió el permiso **Ver el ' +
-              'registro de auditoría**. Hasta que se lo devuelvan no ve expulsiones, baneos ni roles peligrosos.' });
-          }
-          est.aud = { hasta: ahora + 10 * MIN, avisado: ahora - avisado >= DIA_MS ? ahora : avisado };
-        }
-      }
-    }
-    // 🤖 AUTOMÁTICO: los avisos que nadie respondió en `ESPERA_AUTO_MS`. «Respondió» = el aviso ya no tiene todos sus
-    // botones (cada botón usado se va, y «Ya lo vimos» los saca todos).
-    // 🔴 BORRADO NO ES RESPONDIDO (pasada del 19/10/2026): antes un 404 lo daba por contestado, así que borrar el aviso
-    // —cualquiera con permiso de borrar mensajes, también quien está haciendo el raid— apagaba AUTOMÁTICO. Lo mismo un
-    // aviso que no se pudo mandar (`sin:`): nadie lo pudo responder. Lo que hace va entonces en un mensaje nuevo
-    est.dev = Object.fromEntries(Object.entries(est.dev || {}).filter(([, x]) => x && ahora - (x.t || 0) < AR.DEVOLVER_MS));
-    let hechas = 0;
-    for (const [mid, p] of Object.entries(est.pend || {})) {
-      if (!cfg.auto || !cfg.canal || ahora - p.t > AR.AUTO_TOPE_MS) { delete est.pend[mid]; continue; }
-      if (ahora - p.t < AR.ESPERA_AUTO_MS || hechas >= 3) continue;
-      let m = null;
-      if (!mid.startsWith('sin:')) {
-        const rm = await AR.pedir(env, `/channels/${cfg.canal}/messages/${mid}`);
-        if (rm.ok) m = await rm.json().catch(() => null);
-        else if (rm.status !== 404) continue;
-      }
-      if (m && AR.botonesDe(m) < p.nb) { delete est.pend[mid]; continue; }
-      delete est.pend[mid];
-      hechas++;
-      const x = await AR.actuar(env, gid, p.a);
-      if (x.reintentar) { est.pend[mid] = p; continue; }
-      // 🤝 si lo prendió Dlx, lo que hizo lo dice (sólo cuando actúa: Dlx, 20/10/2026)
-      if (cfg.por === 'dlx' && x.linea) x.linea += '\n' + AR.NOTA_DLX;
-      if (x.cerrado) {
-        cfg.cerrado = { hasta: x.cerrado.hasta, nivel: (cfg.cerrado && cfg.cerrado.nivel) ?? x.cerrado.nivel };
-        cambioCfg = true;
-      }
-      // 🔴 LOS ROLES GUARDADOS SE SUMAN (pasada del 19/10/2026): una segunda acción sobre la misma persona la encontraba
-      // ya sin roles y guardaba «ninguno» encima de los que tenía
-      if (x.dev) {
-        const roles = [...new Set([...((est.dev[x.dev.uid] || {}).roles || []), ...x.dev.roles])];
-        if (roles.length) est.dev[x.dev.uid] = { roles, t: ahora };
-      }
-      if (m) await AR.pedir(env, `/channels/${cfg.canal}/messages/${mid}`, { method: 'PATCH', body: JSON.stringify(AR.tras(m, p.a, x)) });
-      else await AR.mandar(env, cfg.canal, AR.sinAviso(x));
-      this.medir('antiraid', x.ok ? 'auto' : 'auto-no', 1);
-    }
-    // 🧨 EL ANTI-NUKE (29/11/2026): con un castigo elegido, a quien se pasó del límite se lo castiga YA, sin esperar los dos
-    // minutos de AUTOMÁTICO (un nuke dura segundos). No se castiga al dueño, a la lista de confianza, a lo que llegó tarde, ni
-    // a un bot que ya estaba antes de vigilar (puede ser otro anti-raid haciendo su trabajo): ésos, sólo aviso. Sacar un bot
-    // se castiga si ese bot estaba en la lista de confianza. Una vez por persona cada `REPETIR_MS`
-    const yoAR = this.yo || ((this.leer('canales') || {}).yo) || '';
-    // 🎯 a quien el staff ya aceptó no se lo vuelve a avisar por un rol dado (ni AUTOMÁTICO le saca los roles)
-    const okR = new Set(this.sql.exec('SELECT uid FROM antiraid_ok WHERE gid = ? AND t > ?', gid, ahora - AR.ACEPTADO_MS).toArray().map((f) => String(f.uid)));
-    for (let k = avisos.length - 1; k >= 0; k--) if (avisos[k].tipo === 'rol' && okR.has(String(avisos[k].objetivo))) avisos.splice(k, 1);
-    est.cast = Object.fromEntries(Object.entries(est.cast || {}).filter(([, t]) => ahora - t < AR.REPETIR_MS));
-    for (const a of avisos) {
-      if (!AR.NUKE.includes(a.tipo) || a.viejo || !a.quien || String(a.quien) === String(yoAR)) continue;
-      // 💾 hubo un ataque: la copia no se pisa por un rato (si no, se guardaría el servidor ya destruido)
-      est.nukeT = ahora;
-      if (!cfg.castigo) continue;
-      if (a.tipo === 'sacaBot' && !AR.deConfianza(cfg.confianza, a.objetivo, [])) continue;
-      const esBot = !!(usuarios[String(a.quien)] || {}).bot;
-      if (esBot && !(est.bn || {})[String(a.quien)]) continue;
-      const c = await confiable(String(a.quien));
-      if (c === 'lista') { a.confianza = true; continue; }
-      if (c) continue;
-      if (est.cast[a.quien]) continue;
-      est.cast[a.quien] = ahora;
-      const x = await AR.castigar(env, gid, String(a.quien), cfg.castigo, { esBot });
-      a.hecho = x;
-      if (x.dev) {
-        const roles = [...new Set([...((est.dev[x.dev.uid] || {}).roles || []), ...x.dev.roles])];
-        if (roles.length) est.dev[x.dev.uid] = { roles, t: ahora };
-      }
-      this.medir('antiraid', x.ok ? 'castigo' : 'castigo-no', 1);
-    }
-    // 💾 LA COPIA (29/11/2026): cada `COPIA_MS`, los canales y los roles. Nunca durante una restauración ni hasta `COPIA_MS`
-    // después de un ataque, así la copia es la del servidor sano
-    if (cfg.copia && !afuera() && ahora - (est.copiaT || 0) >= AR.COPIA_MS && !(est.nukeT && ahora - est.nukeT < AR.COPIA_MS) && !restPend()) {
-      const rc = await AR.pedir(env, `/guilds/${gid}/channels`);
-      const rr = rc.ok ? await AR.pedir(env, `/guilds/${gid}/roles`) : null;
-      if (rc.ok && rr && rr.ok) {
-        this.antiraidCopiaGuardar(gid, AR.copiaDe(gid, await rc.json().catch(() => []), await rr.json().catch(() => [])), ahora);
-        est.copiaT = ahora;
-        this.medir('antiraid', 'copia', 1);
-      } else est.copiaT = ahora - AR.COPIA_MS + 10 * MIN;
-    }
-    // 📣 los avisos, una vez cada uno y hasta 6 por vuelta (cada uno es un pedido): lo que sobra espera al minuto siguiente
-    est.av = Object.fromEntries(Object.entries(est.av || {}).filter(([, t]) => ahora - t < AR.REPETIR_MS));
-    const cola = [...(est.cola || []), ...avisos];
-    est.cola = [];
-    let mandados = 0;
-    for (const a of cola) {
-      const k = AR.claveAviso(a);
-      if (est.av[k]) continue;
-      if (mandados >= 6) { if (est.cola.length < 30) est.cola.push(a); continue; }
-      mandados++;
-      let cuerpo = AR.aviso(gid, a, usuarios, cfg.auto, { copia: !!(cfg.copia && est.copiaT) });
-      if (a.hecho) cuerpo = AR.conHecho(cuerpo, a.hecho);
-      const r = await AR.mandar(env, cfg.canal, cuerpo);
-      est.av[k] = ahora;
-      this.medir('antiraid', a.tipo, 1);
-      if (!r.ok) est.error = 'canal';
-      // 🤖 con AUTOMÁTICO, queda esperando a ver si alguien lo responde. Una vez por persona y acción: dos avisos de la
-      // misma cuenta no le sacan los roles dos veces
-      const acc = cfg.auto && !(a.hecho && a.hecho.ok) ? AR.accionAuto(a, usuarios) : null;
-      if (acc && !Object.values(est.pend || {}).some((q) => q.a && q.a.que === acc.que && (q.a.uid || '') === (acc.uid || ''))) {
-        const j = r.ok ? await r.json().catch(() => ({})) : {};
-        const mid = j && j.id ? String(j.id) : 'sin:' + ahora + ':' + k;
-        est.pend = { ...(est.pend || {}), [mid]: { t: ahora, a: acc, nb: j && j.id ? AR.botonesDe(cuerpo) : 0 } };
-      }
-    }
-    if (!est.cola.length) delete est.cola;
-    // 🔴 LA CONFIGURACIÓN, RECIÉN LEÍDA (pasada del 19/10/2026): mientras esta vuelta esperaba a Discord el dueño pudo
-    // cambiar algo en el panel, y escribir la `cfg` leída al principio lo deshacía. Sólo se toca el cierre
-    if (cambioCfg) {
+    // los nombres de quien se nombra, de lo guardado (segunda revisión del 29/11/2026: un aviso de la cola, en una vuelta que no
+    // leyó el registro, salía con «alguien» y AUTOMÁTICO no veía que quien banea en masa era un bot de moderación)
+    let usuarios = { ...(est.u || {}) };
+    let cola = null, enviado = false;
+    // lo que la vuelta cambia de la configuración se escribe al final sobre lo recién leído, y sólo si nadie lo tocó mientras
+    let cerrado0 = JSON.stringify(cfg.cerrado || null);
+    const canal0 = cfg.canal;
+    const quitarEscudo = new Set();
+    // 🔴 (auditoría del 29/11/2026) los avisos que esperaban en la cola se mandaban aunque la vigilancia ya estuviera apagada, y
+    // AUTOMÁTICO actuaba sobre ellos días después. Lo de lo apagado se tira, y lo de antes de volver a prenderla también
+    // (y lo que ya se hizo —un castigo con «Desbanear»—, el anti-bot y la copia se mandan igual: son lo que el bot hizo o vio)
+    est.cola = (est.cola || []).filter((a) => a && cfg.canal && (a.hecho || a.tipo === 'antibot' || a.tipo === 'copia'
+      || ((a.tipo === 'oleada' || a.tipo === 'raid') ? cfg.oleada : cfg.staff)));
+    // ⏲️ el aviso de «no pude abrir» es de ESE cierre: si ya no hay cierre, el próximo que falle avisa de nuevo
+    if (!cfg.cerrado) delete est.reab;
+    // 📭 el canal roto es de un canal: si ahora es otro, o el dueño lo volvió a probar y anduvo, ya no vale
+    if (est.canalMal && ((est.canalMal.c && est.canalMal.c !== cfg.canal) || (this.leer('arcanal:' + gid) || 0) > est.canalMal.t)) delete est.canalMal;
+    est.corte = Object.fromEntries(Object.entries(est.corte || {}).filter(([, t]) => ahora - t < AR.REPETIR_MS));
+    const corte0 = { ...est.corte };
+    delete est.error;
+    // 🔒 el cierre se escribe apenas se hace (segunda revisión del 29/11/2026), y sólo si nadie lo cambió mientras tanto: si no,
+    // un «Cerrar» del staff en el medio leía la verificación que ya había subido AUTOMÁTICO como la de antes
+    const fijarCerrado = (nuevo) => {
       const ya = this.antiraidCfg(gid);
-      ya.cerrado = cfg.cerrado;
-      this.sql.exec('UPDATE antiraid SET est = ?, cfg = ? WHERE gid = ?', JSON.stringify(est), JSON.stringify(ya), gid);
-    } else this.sql.exec('UPDATE antiraid SET est = ? WHERE gid = ?', JSON.stringify(est), gid);
+      if (JSON.stringify(ya.cerrado || null) !== cerrado0) { cfg.cerrado = ya.cerrado; cerrado0 = JSON.stringify(ya.cerrado || null); return false; }
+      ya.cerrado = nuevo;
+      this.sql.exec('UPDATE antiraid SET cfg = ? WHERE gid = ?', JSON.stringify(ya), gid);
+      cfg.cerrado = nuevo;
+      cerrado0 = JSON.stringify(nuevo || null);
+      return true;
+    };
+    try {
+      // ♻️ lo que falta restaurar, de a poco (29/11/2026); sin comerse la vuelta: deja lugar para vigilar
+      if (!afuera() && queda(3)) {
+        const nuevo = await this.antiraidRestaurarPaso(gid, cfg, Math.min(techo, AR.gasto.n + AR.RESTAURA_VUELTA + 3));
+        if (nuevo) cfg.canal = nuevo;
+      }
+      // 👑 quién es el dueño (diez minutos en `est`; dos antes de castigar a alguien: una transferencia no puede dejar al dueño
+      // de antes como dueño una hora) y quién está en la lista de confianza: el anti-nuke y el anti-bot no los tocan. Sin
+      // saber quién es el dueño no se actúa (`'?'`)
+      const rolesDe = {};
+      const dueno = async (fresco = false) => {
+        if (est.dueno && ahora - (est.duenoT || 0) < (fresco ? 2 : 10) * MIN) return est.dueno;
+        if (!queda()) return fresco ? '' : (est.dueno || '');
+        const r = await AR.pedir(env, `/guilds/${gid}`);
+        const g = r.ok ? await r.json().catch(() => ({})) : {};
+        if (g && g.owner_id) { est.dueno = String(g.owner_id); est.duenoT = ahora; return est.dueno; }
+        return fresco ? '' : (est.dueno || '');
+      };
+      const confiable = async (uid, fresco = false) => {
+        const d = await dueno(fresco);
+        if (!d) return '?';
+        if (String(uid) === d) return 'dueno';
+        const lista = cfg.confianza || [];
+        if (lista.includes('u' + uid) || (est.botConf || {})[uid]) return 'lista';
+        if (!lista.some((x) => x[0] === 'r')) return '';
+        if (!rolesDe[uid]) {
+          if (!queda()) return '?';
+          const r = await AR.pedir(env, `/guilds/${gid}/members/${uid}`);
+          // 🔴 sin poder leer sus roles NO es «sin roles» (auditoría del 29/11/2026): castigaba a alguien de confianza por rol
+          if (!r.ok && r.status !== 404) return '?';
+          rolesDe[uid] = r.ok ? ((((await r.json().catch(() => ({}))) || {}).roles) || []).map(String) : [];
+        }
+        return AR.deConfianza(lista, uid, rolesDe[uid]) ? 'lista' : '';
+      };
+      // ⏲️ el pánico vencido
+      if (cfg.cerrado && Date.parse(cfg.cerrado.hasta || '') <= ahora && (!est.reab || ahora - est.reab >= 10 * MIN) && queda(2)) {
+        // 🔴 el dueño pudo cambiarlo mientras esta vuelta esperaba a Discord (auditoría del 29/11/2026): se relee antes de abrir
+        const c0 = this.antiraidCfg(gid).cerrado;
+        if (JSON.stringify(c0 || null) !== cerrado0) {
+          cfg.cerrado = c0;
+          cerrado0 = JSON.stringify(c0 || null);
+        } else {
+          const nivel = cfg.cerrado.nivel;
+          const a = await AR.abrir(env, gid, nivel);
+          if (a.ok) {
+            fijarCerrado(null);
+            delete est.reab;
+            if (cfg.canal) await AR.mandar(env, cfg.canal, { content: `🛡️ Pasó el tiempo del cierre: el servidor volvió a abrirse (${AR.textoAbierto(a, nivel)}).` });
+          } else {
+            // 🔴 SÓLO SI ABRIÓ (pasada del 19/10/2026): sin permiso, la verificación quedaba al máximo para siempre y la
+            // configuración se olvidaba del nivel de antes. Se reintenta cada 10 minutos y se avisa una vez, con el botón
+            if (!est.reab && cfg.canal) {
+              await AR.mandar(env, cfg.canal, { content: '⚠️ Pasó el tiempo del cierre y **no pude abrir el servidor** del todo' +
+                (a.invitaciones ? ' (las invitaciones sí: la verificación sigue arriba)' : '') + ': el bot necesita **Gestionar servidor**. ' +
+                'Lo sigo intentando cada 10 minutos, o ábranlo con el botón.',
+              components: [{ type: 1, components: [{ type: 2, style: 3, label: 'Abrir el servidor', custom_id: `ar:x:abrir:${gid}` }] }] });
+            }
+            est.reab = ahora;
+          }
+        }
+      }
+      // 🌊 la oleada
+      if (cfg.oleada && cfg.canal && queda()) {
+        const r = await AR.pedir(env, `/guilds/${gid}?with_counts=true`);
+        if (r.status === 404) est.fuera = ahora + 60 * MIN;
+        else if (r.ok) {
+          const g = await r.json();
+          if (g && g.owner_id) { est.dueno = String(g.owner_id); est.duenoT = ahora; }
+          const n = Number(g.approximate_member_count) || 0;
+          if (n) est.m = [...(est.m || []).filter(([t]) => ahora - t <= 6 * 60 * 1000), [ahora, n]];
+          const o = AR.oleada(est.m, ahora);
+          // 🧹 `raidT`: hubo un raid; por un rato, banear o aislar en masa es el staff limpiando (no se castiga)
+          if (o) { avisos.push({ tipo: 'oleada', ...o, t: ahora }); est.raidT = ahora; }
+          // 🚨 EL RAID QUE DETECTA DISCORD (29/11/2026): viene en el mismo pedido (`incidents_data`). Cada detección se avisa
+          // una vez (`est.inc`) y sólo si es reciente (`RAID_MS`); la marca va en `rol`, que es parte de la clave del aviso
+          const inc = (g && g.incidents_data) || {};
+          est.inc = est.inc || {};
+          for (const [k, dm] of [['raid_detected_at', false], ['dm_spam_detected_at', true]]) {
+            const t = Date.parse(inc[k] || '');
+            if (!t || est.inc[k] === t) continue;
+            est.inc[k] = t;
+            if (ahora - t <= AR.RAID_MS) { avisos.push({ tipo: 'raid', dm, rol: (dm ? 'dm@' : 'raid@') + t, t: ahora }); if (!dm) est.raidT = ahora; }
+          }
+        }
+      }
+      // 🕵️ el staff
+      let castigables = null;
+      if (cfg.staff && cfg.canal && !afuera()) {
+        // 🎯 (29/11/2026) `ids`: los roles con permisos GRAVES (los que avisan si se le dan a una persona); `p`: los permisos de
+        // riesgo de cada rol, para que el aviso diga cuáles tiene de verdad. `mios`: los de este bot (que se los cambien al
+        // reautorizarlo no es un ataque). Y los bots de confianza por su rol (`botConf`): sacarlos se castiga aunque el rol ya
+        // no exista —Discord lo borra al sacar el bot—
+        if ((!est.roles || !est.roles.p || ahora - (est.roles.t || 0) > 10 * 60 * 1000) && queda(4)) {
+          const r = await AR.pedir(env, `/guilds/${gid}/roles`);
+          if (r.ok) {
+            const roles = (await r.json()) || [];
+            est.roles = { t: ahora, ids: roles.filter((x) => AR.tieneP(x.permissions, AR.GRAVES)).map((x) => String(x.id)),
+              p: Object.fromEntries(roles.filter((x) => AR.tieneP(x.permissions, AR.PELIGROSOS | AR.P.MENCIONAR)).map((x) => [String(x.id), String(x.permissions)])),
+              mios: roles.filter((x) => x.tags && yo && String(x.tags.bot_id || '') === String(yo)).map((x) => String(x.id)) };
+            est.botConf = Object.fromEntries(Object.entries(est.botConf || {}).filter(([, t]) => ahora - t < 30 * DIA_MS));
+            for (const x of roles) {
+              if (!x.tags || !x.tags.bot_id) continue;
+              // (segunda revisión del 29/11/2026) sacar el rol de la lista no sacaba al bot durante 30 días
+              if ((cfg.confianza || []).includes('r' + x.id)) est.botConf[String(x.tags.bot_id)] = ahora;
+              else delete est.botConf[String(x.tags.bot_id)];
+            }
+          }
+        }
+        // la primera vuelta marca desde dónde: lo de antes de prenderlo no se avisa. 🔴 Y la primera DESPUÉS DE VOLVER A
+        // PRENDERLA también (pasada del 19/10/2026): el cursor viejo traía lo que pasó mientras estaba apagada
+        if (!est.ult || (Number(cfg.desde) || 0) !== (Number(est.desde) || 0)) {
+          est.ult = AR.snowflakeDe(ahora);
+          est.w = [];
+          // y lo de la vigilancia de antes que esperaba (en la cola, o a AUTOMÁTICO) se tira: es de cuando estaba apagada o de antes
+          est.cola = (est.cola || []).filter((a) => a.hecho || ['oleada', 'raid', 'antibot', 'copia'].includes(a.tipo));
+          for (const [mid, p] of Object.entries(est.pend || {})) if (p && p.a && p.a.que !== 'cerrar') delete est.pend[mid];
+          est.desde = Number(cfg.desde) || 0;
+          delete est.aud;
+        } else if ((!est.aud || ahora >= (est.aud.hasta || 0)) && queda(4)) {
+          // 📚 VARIAS PÁGINAS (auditoría del 29/11/2026): un nuke deja cientos de entradas por minuto y se leían 100, así que el
+          // registro se atrasaba y lo de otro atacante que venía detrás se leía tarde (o nunca)
+          let nuevas = [], fallo = 0, paginas = 0, cursor = est.ult;
+          // los que llegaron en ESTA lectura: con eso se poda `est.u` (si no, crecía para siempre: tercera revisión del 29/11/2026)
+          const deEsta = {};
+          while (paginas < AR.PAGINAS_REGISTRO && queda(4)) {
+            const r = await AR.pedir(env, `/guilds/${gid}/audit-logs?limit=100&after=${cursor}`);
+            if (!r.ok) { fallo = r.status; break; }
+            paginas++;
+            const j = await r.json().catch(() => ({}));
+            const es = (j.audit_log_entries || []).filter((e) => e && e.id);
+            for (const u of j.users || []) {
+              usuarios[String(u.id)] = { bot: !!u.bot, username: u.username || '', global_name: u.global_name || '' };
+              deEsta[String(u.id)] = 1;
+            }
+            nuevas.push(...es);
+            if (es.length < 100) break;
+            cursor = es.reduce((m, e) => (BigInt(e.id) > BigInt(m) ? String(e.id) : m), cursor);
+          }
+          if (paginas) {
+            delete est.aud;
+            const ids = new Set();
+            nuevas = nuevas.filter((e) => !ids.has(e.id) && ids.add(e.id)).sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1));
+            // 🧨 diez minutos y no tres (29/11/2026): el anti-nuke cuenta también a quien va despacio (`LENTO`)
+            const ventana = (est.w || []).filter((e) => ahora - AR.instante(e.id) <= AR.VENTANA_LARGA_MS);
+            // 🔴 LO VIEJO (pasada del 19/10/2026): lo de hace más de dos ventanas llegó tarde —el registro estuvo cerrado un
+            // rato—. Se avisa igual pero sin castigo ni AUTOMÁTICO. 🔴 Y TODO (auditoría del 29/11/2026): los borrados y las
+            // expulsiones en masa que llegaban tarde se tiraban sin decir nada
+            const viejas = nuevas.filter((e) => ahora - AR.instante(e.id) > 2 * AR.VENTANA_MS);
+            const frescas = nuevas.filter((e) => ahora - AR.instante(e.id) <= 2 * AR.VENTANA_MS);
+            const pel = new Set((est.roles || {}).ids || []);
+            const permR = (est.roles || {}).p || {};
+            const opR = { desde: est.corte, mios: (est.roles || {}).mios || [], escudo: cfg.escudo || [], ahora };
+            for (const r2 of AR.riesgos([...ventana, ...frescas], usuarios, pel, yo, AR.VENTANA_MS, gid, permR, opR)) avisos.push({ ...r2, t: ahora });
+            for (const r2 of AR.riesgos(viejas, usuarios, pel, yo, AR.VENTANA_MS, gid, permR, opR)) avisos.push({ ...r2, viejo: true, t: ahora });
+            // 🧨 lo que se castiga es sólo lo que pasó después de elegir el castigo (`castigoT`)
+            if (cfg.castigo) {
+              castigables = new Set(AR.riesgos([...ventana, ...frescas], usuarios, pel, yo, AR.VENTANA_MS, gid, permR,
+                { ...opR, minT: Number(cfg.castigoT) || 0 }).map((r2) => r2.tipo + ':' + r2.quien));
+            }
+            // 🤖 EL ROL DE UN BOT NUEVO, CONFIRMADO (auditoría del 29/11/2026): un rol creado a mano con Administrador al lado de
+            // un bot pasaba por el suyo y no avisaba. Si no es el rol manejado de ese bot, vuelve a ser un «rol con permisos»
+            const sosp = avisos.filter((a) => a.tipo === 'bot' && a.sospecha);
+            if (sosp.length) {
+              let vivos = null;
+              if (queda(3)) { const r = await AR.pedir(env, `/guilds/${gid}/roles`); if (r.ok) vivos = await r.json().catch(() => null); }
+              for (const a of sosp) {
+                const rol = (vivos || []).find((x) => String(x.id) === String(a.sospecha.rol));
+                const suyo = !!vivos && (!rol || (rol.managed && rol.tags && String(rol.tags.bot_id || '') === String(a.objetivo)));
+                if (!suyo) {
+                  avisos.push({ ...a.sospecha, ...(a.viejo ? { viejo: true } : {}), t: ahora });
+                  a.peligroso = false;
+                  delete a.que;
+                  delete a.vacia;
+                  // (segunda revisión del 29/11/2026) `castigables` se armó antes de saber que era a mano: agregar un bot al lado
+                  // alcanzaba para esquivar el castigo. Con la misma regla: después de elegir el castigo y del corte de esa persona
+                  const tE = Number(a.sospecha.tE) || 0;
+                  // (y sólo si se pudieron leer los roles: sin eso puede ser el rol del bot de verdad, y alcanza con avisar)
+                  if (castigables && vivos && !a.viejo && tE >= (Number(cfg.castigoT) || 0) && tE > (Number((est.corte || {})[a.sospecha.quien]) || 0)) {
+                    castigables.add('permiso:' + a.sospecha.quien);
+                  }
+                }
+                delete a.sospecha;
+              }
+            }
+            // 🤖 EL ANTI-BOT (29/11/2026): un bot que agrega alguien que no es el dueño ni está en la lista de confianza sale al
+            // instante. Los bots agregados mientras se vigila quedan anotados (`bn`): si después hacen daño, el anti-nuke los saca.
+            // 🔴 (auditoría del 29/11/2026) un bot de la lista de confianza que vuelve a entrar no se saca, aunque lo sume otro; y
+            // lo que falla por un error pasajero (o sin saber quién es el dueño) se reintenta en la vuelta siguiente (`abRe`)
+            const fuera = new Set();
+            est.bn = Object.fromEntries(Object.entries(est.bn || {}).filter(([, t]) => ahora - t < 7 * DIA_MS));
+            est.abRe = Object.fromEntries(Object.entries(est.abRe || {}).filter(([, x]) => x && ahora - x.t < 15 * MIN));
+            const altas = [...frescas.filter((x) => x.action_type === 28 && x.target_id).map((e) => [String(e.target_id), String(e.user_id || ''), 0]),
+              ...Object.entries(est.abRe).map(([b, x]) => [b, x.q, x.n])];
+            for (const [bot, q, nRe] of altas) {
+              if (!nRe) est.bn[bot] = ahora;
+              if (!cfg.antibot || q === String(yo)) { delete est.abRe[bot]; continue; }
+              if (AR.deConfianza(cfg.confianza, bot, []) || (est.botConf || {})[bot]) { delete est.abRe[bot]; continue; }
+              const c = await confiable(q, true);
+              if (c === '?' || !queda()) {
+                if (nRe + 1 < AR.REINTENTOS) est.abRe[bot] = { q, n: nRe + 1, t: (est.abRe[bot] || {}).t || ahora };
+                else { delete est.abRe[bot]; avisos.push({ tipo: 'antibot', quien: q, objetivo: bot, ok: false, estado: '?', t: ahora }); }
+                continue;
+              }
+              if (c) { delete est.abRe[bot]; continue; }
+              const dl = await AR.pedir(env, `/guilds/${gid}/members/${bot}`, { method: 'DELETE' });
+              if (!dl.ok && AR.pasajero(dl.status) && nRe + 1 < AR.REINTENTOS) { est.abRe[bot] = { q, n: nRe + 1, t: (est.abRe[bot] || {}).t || ahora }; continue; }
+              delete est.abRe[bot];
+              fuera.add(bot);
+              avisos.push({ tipo: 'antibot', quien: q, objetivo: bot, ok: dl.ok || dl.status === 404, estado: dl.status, t: ahora });
+              this.medir('antiraid', dl.ok ? 'antibot' : 'antibot-no', 1);
+            }
+            if (fuera.size) for (let k = avisos.length - 1; k >= 0; k--) if (avisos[k].tipo === 'bot' && fuera.has(String(avisos[k].objetivo))) avisos.splice(k, 1);
+            // un rol creado o cambiado: la lista de los peligrosos se vuelve a pedir en la vuelta siguiente
+            if (est.roles && nuevas.some((e) => e.action_type === 30 || e.action_type === 31)) est.roles.t = 0;
+            // lo que se cuenta entre vueltas (29/11/2026: también los canales creados, los webhooks y los aislamientos; de los
+            // MEMBER_UPDATE sólo los que aíslan, marcados con `to` porque acá no se guardan los cambios). 🔴 Con su objetivo
+            // (auditoría del 29/11/2026): para contar personas distintas y saber si lo borrado lo había creado otro
+            const aisla = (e) => e.action_type === 24 && (e.changes || []).some((c) => c.key === 'communication_disabled_until' && c.new_value);
+            // 🪓 y los roles de staff que alguien le saca a otro (29/11/2026): se guardan marcados (`q`), sin los cambios
+            const quita = (e) => e.action_type === 25 && String(e.target_id) !== String(e.user_id) && !((usuarios[String(e.target_id)] || {}).bot)
+              && (((e.changes || []).find((c) => c.key === '$remove') || {}).new_value || []).some((y) => pel.has(String(y.id)));
+            // 🤖 y las altas de bots, marcadas (`g`): sin ellas, en la vuelta siguiente el rol de cada bot volvía a contar como «rol
+            // creado» y castigaba a quien los agregó (segunda revisión del 29/11/2026)
+            est.w = [...ventana, ...frescas.filter((e) => [20, 22, 12, 32, 10, 30, 50, 62, 92, 28].includes(e.action_type) || aisla(e) || quita(e))
+              .map((e) => ({ id: e.id, user_id: e.user_id, action_type: e.action_type, ...(aisla(e) ? { to: 1 } : {}), ...(quita(e) ? { q: 1 } : {}),
+                ...(e.action_type === 28 ? { g: 1 } : {}),
+                ...(e.target_id ? { target_id: String(e.target_id) } : {}) }))].slice(-300);
+            if (nuevas.length) est.ult = nuevas[nuevas.length - 1].id;
+            // los nombres de quien se nombra, para el próximo aviso que lo cuente entre vueltas
+            est.u = { ...(est.u || {}), ...usuarios };
+            const vivos = new Set(est.w.map((e) => String(e.user_id)));
+            for (const k of Object.keys(est.u)) if (!vivos.has(k) && !deEsta[k]) delete est.u[k];
+            usuarios = est.u;
+          } else if (fallo === 404) est.fuera = ahora + 60 * MIN;
+          else if (fallo === 403) {
+            // 🔴 SIN EL REGISTRO, LA VIGILANCIA ESTÁ CIEGA (pasada del 19/10/2026): antes se anotaba en silencio y se volvía
+            // a pedir cada minuto. Se avisa una vez por día y se reintenta cada 10 minutos
+            const avisado = (est.aud && est.aud.avisado) || 0;
+            if (ahora - avisado >= DIA_MS) {
+              await AR.mandar(env, cfg.canal, { content: '⚠️ **La vigilancia del staff está ciega**: el bot perdió el permiso **Ver el ' +
+                'registro de auditoría**. Hasta que se lo devuelvan no ve expulsiones, baneos ni roles peligrosos.' });
+            }
+            est.aud = { hasta: ahora + 10 * MIN, avisado: ahora - avisado >= DIA_MS ? ahora : avisado };
+          }
+        }
+      }
+      // 🛡️ las reglas del escudo que alguien borró o apagó dejan de contarse como prendidas
+      for (const a of avisos) if (a.tipo === 'escudo') for (const id of a.borradas || []) quitarEscudo.add(String(id));
+      // 🔓 bajar a mano la verificación que subió el pánico no es «bajar la seguridad»: es deshacer el cierre
+      if (cfg.cerrado && Number.isInteger(cfg.cerrado.nivel)) {
+        for (let k = avisos.length - 1; k >= 0; k--) if (avisos[k].tipo === 'baja' && Number.isInteger(avisos[k].vl) && avisos[k].vl >= cfg.cerrado.nivel) avisos.splice(k, 1);
+      }
+      // 🎯 lo que el staff ya decidió: a quien aceptó no se lo vuelve a avisar por un rol dado (ni AUTOMÁTICO le saca los roles);
+      // `v…` es «tocaron un botón de un aviso suyo» y `d…` «le devolvieron los roles» (ver `antiraidVisto()`)
+      if (ahora - (est.okPurga || 0) > DIA_MS) {
+        this.sql.exec('DELETE FROM antiraid_ok WHERE gid = ? AND t < ?', gid, ahora - AR.ACEPTADO_MS);
+        est.okPurga = ahora;
+      }
+      const marcas = new Map(this.sql.exec('SELECT uid, t FROM antiraid_ok WHERE gid = ? AND t > ?', gid, ahora - AR.ACEPTADO_MS).toArray()
+        .map((x) => [String(x.uid), Number(x.t)]));
+      for (let k = avisos.length - 1; k >= 0; k--) if (avisos[k].tipo === 'rol' && marcas.has(String(avisos[k].objetivo))) avisos.splice(k, 1);
+      // 🤖 AUTOMÁTICO: los avisos que nadie respondió en `ESPERA_AUTO_MS`. «Respondió» = el aviso ya no tiene todos sus
+      // botones (cada botón usado se va, y «Ya lo vimos» los saca todos), o tocaron otro aviso de lo mismo (`v…`).
+      // 🔴 BORRADO NO ES RESPONDIDO (pasada del 19/10/2026): antes un 404 lo daba por contestado, así que borrar el aviso
+      // —cualquiera con permiso de borrar mensajes, también quien está haciendo el raid— apagaba AUTOMÁTICO. Lo mismo un
+      // aviso que no se pudo mandar (`sin:`) o uno que el bot ya no puede leer (403): nadie lo pudo responder, o no se sabe.
+      // Lo que hace va entonces en un mensaje nuevo
+      est.pend = est.pend || {};
+      let hechas = 0;
+      for (const [mid, p] of Object.entries(est.pend)) {
+        // (segunda revisión del 29/11/2026) apagar la vigilancia —o la alarma— que dio el aviso también frena a AUTOMÁTICO
+        if (!cfg.auto || !cfg.canal || ahora - p.t > AR.AUTO_TOPE_MS || (p.a.que === 'cerrar' ? !cfg.oleada : !cfg.staff)) { delete est.pend[mid]; continue; }
+        if (ahora - p.t < AR.ESPERA_AUTO_MS || hechas >= 3) continue;
+        const k = p.a.que === 'cerrar' ? 'cerrar' : String(p.a.uid || '');
+        // 🔴 (auditoría del 29/11/2026) el staff ya contestó otro aviso de lo mismo, aceptó a esa persona o le devolvió los roles,
+        // o el anti-nuke ya actuó sobre ella después de este aviso: no se actúa otra vez
+        if ((marcas.get('v' + k) || 0) > p.t || (p.a.que === 'roles' && ((marcas.get(k) || 0) > p.t || (marcas.get('d' + k) || 0) > p.t
+          || (corte0[k] || 0) > p.t))) { delete est.pend[mid]; continue; }
+        if (!queda(6)) continue;
+        // 🤝 la lista de confianza, otra vez (segunda revisión del 29/11/2026): si al avisar no se pudo saber (`?`), el aviso salió
+        // sin la marca y AUTOMÁTICO actuaba igual sobre alguien de confianza. Con `?` ahora, se espera a la vuelta siguiente
+        if (p.a.que === 'roles') {
+          const c = await confiable(p.a.de || p.a.uid);
+          if (c === '?') continue;
+          if (c === 'lista' || c === 'dueno' || (p.a.de && (cfg.confianza || []).includes('u' + p.a.uid))) { delete est.pend[mid]; continue; }
+        }
+        let m = null;
+        // 📭 en el canal donde se MANDÓ el aviso, no en el de ahora (auditoría del 29/11/2026: con el canal cambiado, un aviso
+        // ya contestado daba 404 y AUTOMÁTICO actuaba igual)
+        const canalAv = p.c || cfg.canal;
+        if (!mid.startsWith('sin:')) {
+          const rm = await AR.pedir(env, `/channels/${canalAv}/messages/${mid}`);
+          if (rm.ok) m = await rm.json().catch(() => null);
+          else if (rm.status === 403) { if (canalAv === cfg.canal) est.canalMal = { t: (est.canalMal && est.canalMal.t) || ahora, estado: 403, c: cfg.canal }; }
+          else if (rm.status !== 404) continue;
+        }
+        if (m && AR.botonesDe(m) < p.nb) { delete est.pend[mid]; continue; }
+        // 👀 la marca de «lo vieron», recién leída: el clic pudo llegar mientras esta vuelta esperaba a Discord
+        const recien = this.sql.exec('SELECT uid, t FROM antiraid_ok WHERE gid = ? AND uid IN (?, ?, ?)', gid, 'v' + k, k, 'd' + k).toArray();
+        if (recien.some((y) => Number(y.t) > p.t && (String(y.uid) === 'v' + k || p.a.que === 'roles'))) { delete est.pend[mid]; continue; }
+        delete est.pend[mid];
+        hechas++;
+        const x = await AR.actuar(env, gid, p.a, { yo });
+        if (x.reintentar) { est.pend[mid] = p; continue; }
+        // 🤝 si lo prendió Dlx, lo que hizo lo dice (sólo cuando actúa: Dlx, 20/10/2026)
+        if (cfg.por === 'dlx' && x.linea) x.linea += '\n' + AR.NOTA_DLX;
+        if (x.cerrado) fijarCerrado({ hasta: x.cerrado.hasta, nivel: cfg.cerrado && Number.isInteger(cfg.cerrado.nivel) ? cfg.cerrado.nivel : x.cerrado.nivel });
+        if (x.dev) this.antiraidDevGuardar(gid, x.dev.uid, x.dev.roles, ahora);
+        // ✂️ lo de esa persona hasta acá ya se atendió: si le devuelven los roles y sigue, cuenta de nuevo (y avisa de nuevo)
+        if (x.ok && p.a.que === 'roles') est.corte[p.a.uid] = ahora;
+        if (m) {
+          await AR.pedir(env, `/channels/${canalAv}/messages/${mid}`, { method: 'PATCH', body: JSON.stringify(AR.tras(m, p.a, x)) });
+          if (canalAv !== cfg.canal) await AR.mandar(env, cfg.canal, AR.sinAviso(x, ' _(El aviso está en el canal de antes.)_'));
+        } else await AR.mandar(env, cfg.canal, AR.sinAviso(x));
+        this.medir('antiraid', x.ok ? 'auto' : 'auto-no', 1);
+      }
+      // 🧨 EL ANTI-NUKE (29/11/2026): con un castigo elegido, a quien se pasó del límite se lo castiga YA, sin esperar los dos
+      // minutos de AUTOMÁTICO (un nuke dura segundos). No se castiga al dueño, a la lista de confianza, a lo que llegó tarde, ni
+      // a un bot que ya estaba antes de vigilar (puede ser otro anti-raid haciendo su trabajo): ésos, sólo aviso. Sacar un bot
+      // se castiga si ese bot estaba en la lista de confianza.
+      // 🔴 (auditoría del 29/11/2026) la lista de confianza y el dueño se miran para TODO lo que el anti-nuke o AUTOMÁTICO harían,
+      // también con «Sólo avisar»: AUTOMÁTICO no los miraba y le sacaba los roles a un admin de confianza. Después de un raid,
+      // banear o aislar en masa es limpiar (`limpieza`). Y un castigo que falló por un error pasajero se reintenta
+      est.cast = Object.fromEntries(Object.entries(est.cast || {}).filter(([, t]) => ahora - t < AR.REPETIR_MS));
+      est.castN = Object.fromEntries(Object.entries(est.castN || {}).filter(([, x]) => Array.isArray(x) && ahora - x[1] < AR.REPETIR_MS));
+      const limpieza = !!(est.raidT && ahora - est.raidT < AR.LIMPIEZA_MS);
+      const castigados = new Set(), castigadosOk = new Set();
+      // 🔁 (segunda revisión del 29/11/2026) un castigo que falló por un error pasajero se reintentaba sólo si el aviso volvía a
+      // salir del registro guardado, y 'permiso', 'permisoCanal', 'vanity', 'baja' y 'sacaBot' no vuelven: se guardan acá
+      est.castRe = Object.fromEntries(Object.entries(est.castRe || {}).filter(([, a]) => a && ahora - (a.t0 || 0) < AR.REPETIR_MS));
+      const yaVan = new Set(avisos.map((a) => AR.claveAviso(a)));
+      for (const [k2, a] of Object.entries(est.castRe)) if (!yaVan.has(k2)) avisos.push({ ...a, re: true, t: ahora });
+      for (const a of avisos) {
+        if (a.viejo || !a.quien || String(a.quien) === String(yo)) continue;
+        if (a.tipo === 'sacaBot') a.deConfianza = AR.deConfianza(cfg.confianza, a.objetivo, []) || !!(est.botConf || {})[String(a.objetivo)];
+        if (limpieza && (a.tipo === 'masivo' || a.tipo === 'aisla')) a.limpieza = true;
+        const esNuke = AR.NUKE.includes(a.tipo);
+        if (!esNuke && !(cfg.auto && AR.accionAuto(a, usuarios))) continue;
+        const esBot = !!(usuarios[String(a.quien)] || {}).bot;
+        const botViejo = esBot && !(est.bn || {})[String(a.quien)];
+        // 💾 hubo un ataque: la copia no se pisa por un rato. 🔴 No lo marca un bot que ya estaba (auditoría del 29/11/2026: uno
+        // de salas temporales borra canales a cada rato y la copia de cada 6 horas no se hacía nunca)
+        if (esNuke && !botViejo && !a.limpieza) est.nukeT = ahora;
+        if (a.tipo === 'rol') {
+          // un rol dado: de confianza es quien lo DIO (si no, dar un rol de confianza volvería «de confianza» a cualquiera), o quien
+          // lo recibe si está en la lista por su nombre
+          const c = await confiable(a.quien);
+          if (c === 'dueno') a.esDueno = true;
+          else if (c === 'lista' || (cfg.confianza || []).includes('u' + a.objetivo)) a.confianza = true;
+          continue;
+        }
+        const c = await confiable(a.quien);
+        if (c === 'lista') { a.confianza = true; continue; }
+        if (c === 'dueno') { a.esDueno = true; continue; }
+        if (c === '?') continue;
+        if (!esNuke || !cfg.castigo || a.limpieza || (esBot && botViejo)) continue;
+        if (a.tipo === 'sacaBot' && !a.deConfianza) continue;
+        if (a.tipo === 'permiso' && !a.grave) continue;
+        if (castigables && !a.re && !castigables.has(a.tipo + ':' + a.quien)) continue;
+        // 🚪 lo de @everyone pide lugar para sacarle el permiso también (si no, salía el castigo y el permiso quedaba)
+        const peligro = (a.tipo === 'permisoCanal' || (a.tipo === 'permiso' && a.grave)) && !!a.gano;
+        // 🔁 un reintento de alguien que ya se castigó por otro aviso (en esta vuelta o después de guardarlo) no se castiga dos veces
+        // (tercera revisión del 29/11/2026); lo que ganó @everyone sí se le saca, que el otro castigo no lo hizo
+        const yaAntes = a.re && ((Number(est.corte[a.quien]) || 0) >= (Number(a.t0) || 0) || !!est.cast[a.quien]);
+        if (a.re && (yaAntes || castigadosOk.has(String(a.quien)))) {
+          delete est.castRe[AR.claveAviso(a)];
+          if (peligro && queda(3)) {
+            const rv = await AR.quitarPeligro(env, gid, a);
+            if (rv.linea) a.hecho = { ok: !!rv.ok, botones: [], linea: rv.linea };
+          }
+          continue;
+        }
+        if (castigados.has(String(a.quien))) continue;
+        if (est.cast[a.quien] || !queda(peligro ? 8 : 5)) continue;
+        // el dueño, recién preguntado: el anti-nuke no puede castigar al dueño nuevo por una transferencia de hace un rato
+        const cf = await confiable(String(a.quien), true);
+        if (cf) { if (cf === 'dueno') a.esDueno = true; else if (cf === 'lista') a.confianza = true; continue; }
+        castigados.add(String(a.quien));
+        const x = await AR.castigar(env, gid, String(a.quien), cfg.castigo, { esBot, sj: AR.sujetosDe(a), yo });
+        const k2 = AR.claveAviso(a);
+        // 🚪 y lo peligroso que ganó @everyone (o el rol que ganó Administrador) se le saca, haya salido o no el castigo: si quien
+        // lo hizo se fue o está más arriba, el permiso igual deja entrar a todo el raid (segunda revisión del 29/11/2026)
+        const rv = peligro ? (queda(3) ? await AR.quitarPeligro(env, gid, a) : { ok: false, linea: '⚠️ El permiso sigue ahí: toquen «Quitarle el permiso».' }) : null;
+        const conRv = (y) => (rv && rv.linea ? { ...y, linea: y.linea + '\n' + rv.linea } : y);
+        if (x.ok) {
+          a.hecho = conRv(x);
+          castigadosOk.add(String(a.quien));
+          est.corte[a.quien] = ahora;
+          delete est.castN[a.quien];
+          // (los reintentos guardados de esa persona ya no hacen falta: los de @everyone se atienden arriba, al pasar por acá)
+          for (const [kk, aa] of Object.entries(est.castRe)) if (kk !== k2 && aa && String(aa.quien) === String(a.quien) && !(aa.tipo === 'permisoCanal' || (aa.tipo === 'permiso' && aa.grave))) delete est.castRe[kk];
+          delete est.castRe[k2];
+          if (x.dev) this.antiraidDevGuardar(gid, x.dev.uid, x.dev.roles, ahora);
+        } else {
+          const nRe = ((est.castN[a.quien] || [0])[0] || 0) + 1;
+          if (AR.pasajero(x.estado) && nRe < AR.REINTENTOS) {
+            est.castN[a.quien] = [nRe, ahora];
+            const { hecho, re, ...resto } = a;
+            est.castRe[k2] = { ...resto, t0: (est.castRe[k2] || {}).t0 || ahora };
+            if (rv && rv.ok && rv.linea && !a.re) a.hecho = { ok: false, botones: [], linea: rv.linea };
+          } else { a.hecho = conRv(x); est.cast[a.quien] = ahora; delete est.castRe[k2]; }
+        }
+        this.medir('antiraid', x.ok ? 'castigo' : 'castigo-no', 1);
+      }
+      // el resto de los avisos de quien ya castigó el anti-nuke: AUTOMÁTICO no vuelve a actuar por ellos
+      for (const a of avisos) if (!a.hecho && castigadosOk.has(String(a.quien))) a.yaCastigado = true;
+      // 💾 LA COPIA (29/11/2026): cada `COPIA_MS`, los canales y los roles. Nunca durante una restauración ni hasta `COPIA_MS`
+      // después de un ataque, así la copia es la del servidor sano. 🔴 Y NO SE PISA CON UNA QUE PERDIÓ MUCHO (auditoría del
+      // 29/11/2026): sin un ataque visto, la copia del servidor destruido pisaba la buena. Se avisa una vez y espera a que el
+      // dueño diga «Está bien así», o 24 horas
+      const forzar = !!(est.copiaSos && (this.leer('arcok:' + gid) || 0) > est.copiaSos.t);
+      if (cfg.copia && !afuera() && !restPend() && queda(3) && (forzar || (ahora - (est.copiaT || 0) >= AR.COPIA_MS && !(est.nukeT && ahora - est.nukeT < AR.COPIA_MS)))) {
+        const rc = await AR.pedir(env, `/guilds/${gid}/channels`);
+        const rr = rc.ok ? await AR.pedir(env, `/guilds/${gid}/roles`) : null;
+        if (rc.ok && rr && rr.ok) {
+          const nueva = AR.copiaDe(gid, await rc.json().catch(() => []), await rr.json().catch(() => []));
+          const per = AR.perdidaCopia(this.antiraidCopiaDatos(gid), nueva);
+          const vence = est.copiaSos && ahora - est.copiaSos.t >= DIA_MS;
+          if (per.mucho && !forzar && !vence) {
+            if (!est.copiaSos) {
+              est.copiaSos = { t: ahora, canales: per.canales, roles: per.roles };
+              avisos.push({ tipo: 'copia', canales: per.canales, roles: per.roles, rol: 'copia@' + ahora, t: ahora });
+            }
+            est.nukeT = ahora;
+            est.copiaT = ahora;
+          } else {
+            this.antiraidCopiaGuardar(gid, nueva, ahora);
+            est.copiaT = ahora;
+            // («Está bien así»: el «ataque» era la limpieza del dueño; restaurar no tiene que volver a la copia de antes)
+            if (forzar && !(Number(est.nukeT) > (Number(this.leer('arcok:' + gid)) || 0))) delete est.nukeT;
+            delete est.copiaSos;
+            this.medir('antiraid', 'copia', 1);
+          }
+        } else est.copiaT = ahora - AR.COPIA_MS + 10 * MIN;
+      }
+      // 🛡️ LA REGLA DE INVITACIONES, AL DÍA (auditoría del 29/11/2026): se armaba una vez, así que una invitación al PROPIO
+      // servidor creada después se bloqueaba y aislaba 10 minutos a quien la compartía. Cada hora se vuelven a pedir, y la
+      // regla se cambia sólo si la lista cambió. Sin las de la Liga guardadas (`pasan`, de un escudo de antes) no se toca
+      if (cfg.escudo && cfg.escudo.length && (cfg.pasan || []).length && !afuera() && ahora - (est.invT || 0) >= 60 * MIN && queda(6)) {
+        est.invT = ahora;
+        const propias = await AR.invitacionesPropias(env, gid);
+        const lista = propias ? AR.listaPasan(cfg.pasan, propias) : null;
+        const h = lista ? lista.join(',') : '';
+        if (lista && h !== est.invH) {
+          const rr = await AR.pedir(env, `/guilds/${gid}/auto-moderation/rules`);
+          const regla = rr.ok ? ((await rr.json().catch(() => [])) || []).find((x) => cfg.escudo.includes(String(x.id)) && x.trigger_type === 1) : null;
+          if (regla) {
+            const pp = await AR.pedir(env, `/guilds/${gid}/auto-moderation/rules/${regla.id}`, { method: 'PATCH',
+              body: JSON.stringify({ trigger_metadata: { ...(regla.trigger_metadata || {}), allow_list: lista } }) });
+            if (pp.ok) est.invH = h;
+          } else if (rr.ok) est.invH = h;
+        }
+      }
+      // 📣 los avisos, una vez cada uno y hasta 6 por vuelta (cada uno es un pedido): lo que sobra espera al minuto siguiente.
+      // 🔴 (auditoría del 29/11/2026) un castigo hecho sobre algo ya avisado se perdía —banea sin mensaje ni botón para
+      // deshacer—: ahora sale en un aviso nuevo. Los que traen un castigo van primero y nunca se tiran; lo repetido de una misma
+      // vuelta no ocupa dos lugares; lo que no entra se dice. Y si el envío falla por un error pasajero, se reintenta
+      est.av = Object.fromEntries(Object.entries(est.av || {}).filter(([, t]) => ahora - t < AR.REPETIR_MS));
+      cola = [...(est.cola || []), ...avisos];
+      est.cola = [];
+      cola.sort((x, y) => (y.hecho ? 1 : 0) - (x.hecho ? 1 : 0));
+      const vistos = new Set();
+      let mandados = 0, perdidos = 0;
+      for (const a of cola) {
+        const k = AR.claveAviso(a);
+        // ✂️ lo avisado ANTES del corte de esa persona no tapa lo nuevo: si sigue después de que la frenaron, se vuelve a avisar
+        const cortado = Math.max(corte0[String(a.quien || '')] || 0, corte0[String(a.objetivo || '')] || 0);
+        if (vistos.has(k) || (est.av[k] && est.av[k] > cortado && !a.hecho)) continue;
+        vistos.add(k);
+        // lo que esperó en la cola más de dos ventanas ya es viejo: se avisa, pero AUTOMÁTICO no actúa
+        if (a.t && ahora - a.t > 2 * AR.VENTANA_MS) a.viejo = true;
+        if (mandados >= 6 || !queda(2)) { if (est.cola.length < 30 || a.hecho) est.cola.push(a); else perdidos++; continue; }
+        mandados++;
+        const conAuto = cfg.auto && !(a.hecho && a.hecho.ok);
+        let cuerpo = AR.aviso(gid, a, usuarios, conAuto, { copia: !!(cfg.copia && est.copiaT), castigo: !!cfg.castigo });
+        if (a.hecho) cuerpo = AR.conHecho(cuerpo, a.hecho);
+        const r = await AR.mandar(env, cfg.canal, cuerpo);
+        this.medir('antiraid', a.tipo, 1);
+        // 📭 el canal: un error pasajero se reintenta en la vuelta siguiente; uno de verdad (lo borraron, sin permiso) se anota
+        // para el panel (`canalMal`) y no se insiste cada minuto
+        if (!r.ok && AR.pasajero(r.status)) { est.cola.push(a); continue; }
+        est.av[k] = ahora;
+        if (r.ok) delete est.canalMal; else est.canalMal = { t: (est.canalMal && est.canalMal.t) || ahora, estado: r.status, c: cfg.canal };
+        // 🤖 con AUTOMÁTICO, queda esperando a ver si alguien lo responde. Una vez por persona y acción: dos avisos de la
+        // misma cuenta no le sacan los roles dos veces
+        const acc = conAuto ? AR.accionAuto(a, usuarios) : null;
+        if (acc && !Object.values(est.pend).some((q) => q.a && q.a.que === acc.que && (q.a.uid || '') === (acc.uid || ''))) {
+          const j = r.ok ? await r.json().catch(() => ({})) : {};
+          const mid = j && j.id ? String(j.id) : 'sin:' + ahora + ':' + k;
+          est.pend[mid] = { t: ahora, a: acc, c: cfg.canal, nb: j && j.id ? AR.botonesDe(cuerpo) : 0 };
+        }
+      }
+      if (perdidos && queda()) {
+        await AR.mandar(env, cfg.canal, { content: `⚠️ Hubo más avisos de los que entran por minuto: **${perdidos}** no los mandé. ` +
+          'Revisen el registro de auditoría del servidor (Ajustes del servidor → Registro de auditoría).' });
+      }
+      enviado = true;
+    } finally {
+      // lo que no se llegó a mandar (una excepción a mitad de camino) queda en la cola, con los castigos primero
+      if (!enviado) {
+        const yaVa = (a) => { const t = (est.av || {})[AR.claveAviso(a)]; return !a.hecho && t && ahora - t < AR.REPETIR_MS; };
+        const resto = (cola || [...(est.cola || []), ...avisos]).filter((a) => a && !yaVa(a));
+        resto.sort((x, y) => (y.hecho ? 1 : 0) - (x.hecho ? 1 : 0));
+        est.cola = resto.filter((a, k) => k < 30 || a.hecho);
+      }
+      if (!est.cola || !est.cola.length) delete est.cola;
+      if (est.pend && !Object.keys(est.pend).length) delete est.pend;
+      // 🔴 LA CONFIGURACIÓN, RECIÉN LEÍDA (pasada del 19/10/2026): mientras esta vuelta esperaba a Discord el dueño pudo
+      // cambiar algo en el panel, y escribir la `cfg` leída al principio lo deshacía. Sólo se toca lo que cambió la vuelta, y
+      // el cierre sólo si nadie lo cambió mientras tanto
+      const cambioCerrado = JSON.stringify(cfg.cerrado || null) !== cerrado0;
+      if (cambioCerrado || quitarEscudo.size || cfg.canal !== canal0) {
+        const ya = this.antiraidCfg(gid);
+        if (cambioCerrado && JSON.stringify(ya.cerrado || null) === cerrado0) ya.cerrado = cfg.cerrado;
+        if (quitarEscudo.size) ya.escudo = (ya.escudo || []).filter((x) => !quitarEscudo.has(String(x)));
+        this.sql.exec('UPDATE antiraid SET est = ?, cfg = ? WHERE gid = ?', JSON.stringify(est), JSON.stringify(ya), gid);
+      } else this.sql.exec('UPDATE antiraid SET est = ? WHERE gid = ?', JSON.stringify(est), gid);
+    }
   }
 
 
@@ -11262,12 +11762,26 @@ export class Avisos {
       if (ruta === '/mudar-cuenta') return json(await this.mudarCuenta(d));
       if (ruta === '/pedidos-prueba') return json(this.pedidosPrueba(d));
       // 🛡️ el anti-raid: lo lee y lo guarda el Worker (`/antiraid` y sus botones). No están en `RUTAS`: no se llega de afuera
-      if (ruta === '/antiraid-leer') return json({ cfg: this.antiraidCfg(d && d.gid) });
+      if (ruta === '/antiraid-leer') return json(this.antiraidLeer(d));
       if (ruta === '/antiraid-guardar') return json(this.antiraidGuardar(d));
       if (ruta === '/antiraid-dlx') return json(await this.antiraidDlx(d));
       if (ruta === '/antiraid-devolver') return json(this.antiraidDevolver(d));
       if (ruta === '/antiraid-copia') return json(this.antiraidCopiaVer(d));
       if (ruta === '/antiraid-aceptar') return json(this.antiraidAceptar(d));
+      // 🔎 (auditoría del 29/11/2026) los roles sacados a mano, devolverlos una sola vez, «el staff lo vio» y la copia aceptada
+      if (ruta === '/antiraid-dev') {
+        return json(d && /^\d{5,25}$/.test(String(d.uid || '')) && Array.isArray(d.roles)
+          ? this.antiraidDevGuardar(String(d.gid || ''), String(d.uid), d.roles.filter((x) => /^\d{5,25}$/.test(String(x)))) : { error: 'datos' });
+      }
+      if (ruta === '/antiraid-devuelto') return json(this.antiraidDevuelto(d));
+      if (ruta === '/antiraid-visto') return json(this.antiraidVisto(d));
+      if (ruta === '/antiraid-copia-ok') return json(this.antiraidCopiaOk(d));
+      if (ruta === '/antiraid-canal-ok') {
+        const g = String((d && d.gid) || '');
+        if (!/^\d{5,25}$/.test(g)) return json({ error: 'datos' });
+        this.guardar('arcanal:' + g, Date.now());
+        return json({ ok: true });
+      }
       if (ruta === '/antiraid-restaurar') return json(await this.antiraidRestaurar(d));
       if (ruta === '/antiraid-vuelta') return json(await this.antiraidRonda());
       if (ruta === '/ligas-vuelta') return json(await this.ligasRonda());
