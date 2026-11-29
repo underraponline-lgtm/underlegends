@@ -12615,100 +12615,6 @@
   }
  },
  "llaves": {
-  "1569087548020498498": {
-   "id": "1569087548020498498",
-   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
-   "g": "1489848581203689535",
-   "canal": "1500675902042931280",
-   "pub": 1794170023685,
-   "ed": 1794186885159,
-   "texto": "`[ OCTAVOS ]`\n⌞LEYENDA⌝ 🆚 ⌞MCAREPA⌝\n⌞cinexfilo⌝ 🆚 ⌞nexux⌝\n⌞SIN LIMITES⌝ 🆚 ⌞mito⌝\n⌞Luck⌝ 🆚 ⌞dios⌝\n`[ CUARTOS ]`\n⌞santiki⌝ 🆚 ⌞mito⌝\n⌞Valki⌝ 🆚 ⌞dios⌝\n⌞Sin límites⌝ 🆚 ⌞DARKO⌝\n`[ SEMIFINALES ]`\n⌞Scot⌝ 🆚 ⌞dios⌝",
-   "batallas": [
-    [
-     "OCTAVOS",
-     [
-      "LEYENDA",
-      "MCAREPA"
-     ],
-     null,
-     "no aparece nadie después",
-     []
-    ],
-    [
-     "OCTAVOS",
-     [
-      "cinexfilo",
-      "nexux"
-     ],
-     null,
-     "no aparece nadie después",
-     []
-    ],
-    [
-     "OCTAVOS",
-     [
-      "SIN LIMITES",
-      "mito"
-     ],
-     null,
-     "pasan 2, no hay un ganador",
-     [
-      "SIN LIMITES",
-      "mito"
-     ]
-    ],
-    [
-     "OCTAVOS",
-     [
-      "Luck",
-      "dios"
-     ],
-     "dios",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "santiki",
-      "mito"
-     ],
-     null,
-     "no aparece nadie después",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Valki",
-      "dios"
-     ],
-     "dios",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Sin límites",
-      "DARKO"
-     ],
-     null,
-     "no aparece nadie después",
-     []
-    ],
-    [
-     "SEMIFINALES",
-     [
-      "Scot",
-      "dios"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ]
-   ]
-  },
   "1569101384907755643": {
    "id": "1569101384907755643",
    "sv": "✮ 𝑼𝒓𝒃𝒂𝒏 𝑭𝒓𝒆𝒆𝒔𝒕𝒚𝒍𝒆 ✮ | A New Era",
@@ -16273,14 +16179,74 @@
    "g": "1469009547971526659",
    "canal": "1498009509036163173",
    "pub": 1795983827472,
-   "ed": 1795983844313,
-   "texto": "`[ CUARTOS ]`\n⌞CABECÉ⌝ 🆚 ⌞R-FLOW⌝",
+   "ed": 1795985115910,
+   "texto": "`[ CUARTOS ]`\n⌞CABECÉ⌝ 🆚 ⌞R-FLOW⌝\n⌞DOMINICK⌝ 🆚 ⌞CRK⌝\n⌞ADRIAGNER⌝ 🆚 ⌞XERVOE⌝\n⌞19⌝ 🆚 ⌞NUMBER⌝\n`[ SEMIFINALES ]`\n⌞DOMINICK⌝ 🆚 ⌞R-FLOW⌝\n⌞19⌝ 🆚 ⌞ADRIAGNER⌝\n`[ FINAL ]`\n⌞19⌝ 🆚 ⌞DOMINICK⌝",
    "batallas": [
     [
      "CUARTOS",
      [
       "CABECÉ",
       "R-FLOW"
+     ],
+     "R-FLOW",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "DOMINICK",
+      "CRK"
+     ],
+     "DOMINICK",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "ADRIAGNER",
+      "XERVOE"
+     ],
+     "ADRIAGNER",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "19",
+      "NUMBER"
+     ],
+     "19",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "DOMINICK",
+      "R-FLOW"
+     ],
+     "DOMINICK",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "19",
+      "ADRIAGNER"
+     ],
+     "19",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "19",
+      "DOMINICK"
      ],
      null,
      "última ronda y no dice campeón",

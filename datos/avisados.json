@@ -65578,5 +65578,150 @@
    ]
   ],
   "v": 2
+ },
+ "729": {
+  "antes": {
+   "19 FLEIVA WACK": [
+    280,
+    69,
+    true
+   ],
+   "Adriagner": [
+    45,
+    52,
+    false
+   ],
+   "Cabece": [
+    573,
+    521,
+    true
+   ],
+   "Crk": [
+    82,
+    103,
+    false
+   ],
+   "Dominick": [
+    42,
+    48,
+    false
+   ],
+   "Number VE": [
+    60,
+    72,
+    false
+   ],
+   "R-Flow": [
+    415,
+    323,
+    true
+   ],
+   "Xervoe": [
+    115,
+    157,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "R-Flow",
+    "Cabece",
+    "R-Flow"
+   ],
+   [
+    "Dominick",
+    "Crk",
+    "Dominick"
+   ],
+   [
+    "Adriagner",
+    "Xervoe",
+    "Adriagner"
+   ],
+   [
+    "19 FLEIVA WACK",
+    "Number VE",
+    "19 FLEIVA WACK"
+   ],
+   [
+    "Dominick",
+    "R-Flow",
+    "Dominick"
+   ],
+   [
+    "19 FLEIVA WACK",
+    "Adriagner",
+    "19 FLEIVA WACK"
+   ],
+   [
+    "19 FLEIVA WACK",
+    "Dominick",
+    "19 FLEIVA WACK"
+   ]
+  ],
+  "ev_antes": {
+   "19 FLEIVA WACK": 10,
+   "Adriagner": 26,
+   "Cabece": 3,
+   "Crk": 22,
+   "Dominick": 56,
+   "Number VE": 41,
+   "R-Flow": 2,
+   "Xervoe": 6
+  },
+  "fecha": "29/11",
+  "noche": true,
+  "nombre": "ZONA MORTAL",
+  "num": 729,
+  "participantes": 8,
+  "sello": {
+   "19 FLEIVA WACK": ""
+  },
+  "sv": "DDF",
+  "t": "2026-11-29T20:54:28Z",
+  "tabla": [
+   [
+    "19 FLEIVA WACK",
+    "Campeón",
+    7500
+   ],
+   [
+    "Dominick",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "R-Flow",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Adriagner",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Cabece",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Crk",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Xervoe",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Number VE",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

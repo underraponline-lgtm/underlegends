@@ -343,6 +343,15 @@
 "temporada"
 ]
 },
+"dominick": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "cronox": {
 "rg": "D",
 "c": [
@@ -387,15 +396,6 @@
 "rg": "A",
 "c": []
 },
-"dominick": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "drexx": {
 "rg": "C",
 "c": [
@@ -409,19 +409,19 @@
 "rg": "C",
 "c": []
 },
+"adriagner": {
+"rg": "C",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "tenor": {
 "rg": "C",
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"adriagner": {
-"rg": "C",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -504,6 +504,10 @@
 "temporada"
 ]
 },
+"19fleivawack": {
+"rg": "A",
+"c": []
+},
 "marcos": {
 "rg": "D",
 "c": [
@@ -551,10 +555,6 @@
 "servidor",
 "temporada"
 ]
-},
-"19fleivawack": {
-"rg": "B",
-"c": []
 },
 "masino": {
 "rg": "B",
@@ -777,6 +777,14 @@
 "temporada"
 ]
 },
+"artezzy": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "eclipsito": {
 "rg": "D",
 "c": []
@@ -795,14 +803,6 @@
 },
 "crk": {
 "rg": "E",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"artezzy": {
-"rg": "",
 "c": [
 "competitivo",
 "servidor",
@@ -1142,10 +1142,6 @@
 "temporada"
 ]
 },
-"ezze": {
-"rg": "",
-"c": []
-},
 "xervoe": {
 "rg": "",
 "c": [
@@ -1153,6 +1149,10 @@
 "servidor",
 "temporada"
 ]
+},
+"ezze": {
+"rg": "",
+"c": []
 },
 "deko": {
 "rg": "",
@@ -2953,15 +2953,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-10-21T03:33:07Z",
-"quien": [
-"Dynoco"
-],
-"rg": "C",
-"primero": false
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-21T18:29:34Z",
@@ -6406,6 +6397,15 @@
 ],
 "rg": "E",
 "primero": true
+},
+{
+"tipo": "rango",
+"t": "2026-11-29T21:03:22Z",
+"quien": [
+"19 FLEIVA WACK"
+],
+"rg": "A",
+"primero": false
 }
 ],
 "noche_antes": {
@@ -8666,8 +8666,8 @@
 "tipo": "resnoche",
 "t": "2026-11-30T08:00:00Z",
 "dia": "2026-11-29",
-"eventos": 1,
-"part": 17,
+"eventos": 2,
+"part": 25,
 "campeones": [
 {
 "ev": "DISCORD TIENE LETRA BORN AGAIN II",
@@ -8677,6 +8677,17 @@
 [
 "OG",
 "og"
+]
+]
+},
+{
+"ev": "ZONA MORTAL",
+"sv": "DDF",
+"ll": 729,
+"quien": [
+[
+"19 FLEIVA WACK",
+"19fleivawack"
 ]
 ]
 }
@@ -8689,15 +8700,15 @@
 "ev": 1
 },
 {
-"n": "Ariaxer",
-"k": "ariaxer",
+"n": "19 FLEIVA WACK",
+"k": "19fleivawack",
 "pts": 7500,
 "ev": 1
 },
 {
-"n": "Keider",
-"k": "keider",
-"pts": 5250,
+"n": "Ariaxer",
+"k": "ariaxer",
+"pts": 7500,
 "ev": 1
 }
 ],
@@ -8706,19 +8717,19 @@
 "n": "Pcyka",
 "k": "",
 "de": 863,
-"a": 499
+"a": 452
 },
 {
-"n": "Ariaxer",
-"k": "ariaxer",
-"de": 87,
-"a": 69
+"n": "Cabece",
+"k": "",
+"de": 569,
+"a": 455
 },
 {
-"n": "Xervoe",
-"k": "xervoe",
-"de": 129,
-"a": 115
+"n": "R-Flow",
+"k": "",
+"de": 415,
+"a": 376
 }
 ],
 "sorpresas": []
@@ -8850,7 +8861,7 @@
 "xubaru": 0,
 "lordviruzz": 0,
 "caliz": 0,
-"dominick": 1,
+"dominick": 2,
 "mathhias": 0,
 "tøkiø": 0,
 "mayeutyk": 0,
@@ -8898,7 +8909,7 @@
 "1200": 1,
 "nemmiias": 0,
 "kyss": 0,
-"19fleivawack": 0,
+"19fleivawack": 1,
 "artezzy": 0,
 "vallest": 0,
 "darnbless": 0,
@@ -9024,7 +9035,7 @@
 "joshu": 2,
 "volk": 1,
 "kuni": 2,
-"xervoe": 2,
+"xervoe": 0,
 "saiko": 0
 },
 "sem": {

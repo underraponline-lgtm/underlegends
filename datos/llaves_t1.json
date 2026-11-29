@@ -35212,7 +35212,7 @@
        "Vilca"
       ],
       ".SosaATR",
-      "Walk-in 1: sosa🇺🇾; Walk-in 1: Vilca"
+      "Walk-in 1: sosa; Walk-in 1: Vilca🇧🇲"
      ],
      [
       [
@@ -35220,7 +35220,7 @@
        "Artezzy"
       ],
       "NXUZ",
-      "Walk-in 1: Nxuz 🇵🇪; Walk-in 1: Artezzy 🇵🇪"
+      "Walk-in 1: Nxuz 🇵🇪"
      ],
      [
       [
@@ -35296,6 +35296,11 @@
     2500
    ],
    [
+    "Artezzy",
+    "Cuartos",
+    2000
+   ],
+   [
     "Lucky",
     "Cuartos",
     2000
@@ -35309,11 +35314,6 @@
     "OKAM",
     "Semifinal",
     1750
-   ],
-   [
-    "Artezzy",
-    "Cuartos",
-    1000
    ],
    [
     "CrisZJ",
@@ -38817,7 +38817,7 @@
        "Vilca"
       ],
       "",
-      "cobra: Artezzy 🇵🇪; cobra: Vilca; nadie siguió: ✅ Decidir"
+      "cobra: Artezzy 🇵🇪 + :; cobra: Vilca🇧🇲; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -50806,7 +50806,7 @@
        "Vilca"
       ],
       "",
-      "cobra: MCO 🇦🇷; cobra: Vilca; nadie siguió: ✅ Decidir"
+      "cobra: MCO 🇦🇷; cobra: Vilca🇧🇲; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -71523,6 +71523,137 @@
   ],
   "ver": {
    "min": 109,
+   "v": 1
+  }
+ },
+ "729": {
+  "dia": "2026-11-29",
+  "escala": "8-15",
+  "fecha": "29/11",
+  "links": [
+   "https://discord.com/channels/1469009547971526659/1470097588635176960/1576694712440725605"
+  ],
+  "n": 729,
+  "nombre": "ZONA MORTAL",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "R-Flow",
+       "Cabece"
+      ],
+      "R-Flow",
+      ""
+     ],
+     [
+      [
+       "Dominick",
+       "Crk"
+      ],
+      "Dominick",
+      ""
+     ],
+     [
+      [
+       "Adriagner",
+       "Xervoe"
+      ],
+      "Adriagner",
+      ""
+     ],
+     [
+      [
+       "19 FLEIVA WACK",
+       "Number VE"
+      ],
+      "19 FLEIVA WACK",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dominick",
+       "R-Flow"
+      ],
+      "Dominick",
+      ""
+     ],
+     [
+      [
+       "19 FLEIVA WACK",
+       "Adriagner"
+      ],
+      "19 FLEIVA WACK",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "19 FLEIVA WACK",
+       "Dominick"
+      ],
+      "19 FLEIVA WACK",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "DDF",
+  "tabla": [
+   [
+    "19 FLEIVA WACK",
+    "Campeón",
+    7500
+   ],
+   [
+    "Dominick",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Adriagner",
+    "Semifinal",
+    3500
+   ],
+   [
+    "R-Flow",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Cabece",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Crk",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Number VE",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Xervoe",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 30,
    "v": 1
   }
  }

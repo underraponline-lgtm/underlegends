@@ -54,39 +54,39 @@
    "titulo": "[MTR] METRICOS"
   },
   "Rap tico": {
-   "firma": "e30d4b9909c64aa5",
+   "firma": "ec0fde75fcb9ec74",
    "hilo": "1576364950174044361",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/raptico-09817a6cb9.png",
    "img_h": "09817a6cb9",
    "mas": [],
    "msg": "1576364950174044361",
-   "t": "2026-11-29T20:04:58Z",
+   "t": "2026-11-29T21:03:52Z",
    "tags": [
     "1576364129797546091"
    ],
    "titulo": "[CRP] Rap tico"
   },
   "VENECOMAFIA": {
-   "firma": "9e181231f21ccb39",
+   "firma": "78f5baa8b565f7b5",
    "hilo": "1576364982151413966",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/venecomafia-5377b508ae.png",
    "img_h": "5377b508ae",
    "mas": [],
    "msg": "1576364982151413966",
-   "t": "2026-11-29T20:05:02Z",
+   "t": "2026-11-29T21:03:54Z",
    "tags": [
     "1576364129797546091"
    ],
    "titulo": "[VEN] VENECOMAFIA"
   },
   "YOUNG PROSPECTS": {
-   "firma": "91edb77691b53c34",
+   "firma": "6adbf5b53df96e38",
    "hilo": "1576365021091340408",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/youngprospects-2b5b3a61ed.png",
    "img_h": "2b5b3a61ed",
    "mas": [],
    "msg": "1576365021091340408",
-   "t": "2026-11-29T20:05:05Z",
+   "t": "2026-11-29T21:03:56Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -104,7 +104,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "627530a48d8d3b8e",
+ "info_h": "9c679e8128e588ad",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "02172a290adc77a5",
@@ -350,13 +350,13 @@
    "titulo": "[CHZ] Chezztyle"
   },
   "DDF": {
-   "firma": "0bb4995b89abc904",
+   "firma": "1bdf602522098a4c",
    "hilo": "1576365158119379016",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ddf-6e8ec1404d.png",
    "img_h": "6e8ec1404d",
    "mas": [],
    "msg": "1576365158119379016",
-   "t": "2026-11-29T20:05:16Z",
+   "t": "2026-11-29T21:04:00Z",
    "tags": [
     "1501024626937954375",
     "1576364121161732117"
@@ -404,13 +404,13 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "569ffd98e021a287",
+   "firma": "66ae74ed32ce6c04",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-3a17d9ac93.png",
    "img_h": "3a17d9ac93",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-11-29T20:05:12Z",
+   "t": "2026-11-29T21:03:58Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -550,5 +550,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-11-29T20:06:14Z"
+ "t": "2026-11-29T21:04:01Z"
 }

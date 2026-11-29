@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-11-29T20:33:37Z",
+ "t": "2026-11-29T21:02:16Z",
  "sv": {
   "SR": {
    "filas": [
@@ -1889,6 +1889,20 @@
      "19 FLEIVA WACK"
     ],
     [
+     "Keider",
+     "ve",
+     110,
+     110,
+     "Keider"
+    ],
+    [
+     "Xervoe",
+     "cl",
+     110,
+     110,
+     "Xervoe"
+    ],
+    [
      "Jahno Melomaníaco",
      "ar",
      90,
@@ -2491,6 +2505,16 @@
        "Ariaxer",
        "Subcampeón",
        150
+      ],
+      [
+       "Keider",
+       "Tercero",
+       110
+      ],
+      [
+       "Xervoe",
+       "Tercero",
+       110
       ]
      ],
      "fuera": []
