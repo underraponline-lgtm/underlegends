@@ -259,7 +259,9 @@ export function botonesPieza(cat, id, ahora, o = {}) {
 const publico = (color, dentro, filas) => entra(V.mensaje({ color, dentro, filas, sinVincular: true }));
 export function entra(m) {
   const caja = (m.components || []).find((c) => c.type === 17);
-  while (caja && V.medir(m).componentes > V.TOPES.componentes) {
+  // (y las imágenes: Discord no deja más de 40 por mensaje, sumando galerías y miniaturas)
+  const pasa = (x) => { const r = V.medir(x, { filasAdentro: true }); return r.componentes > V.TOPES.componentes || r.imagenes > V.TOPES.imagenes; };
+  while (caja && pasa(m)) {
     const i = caja.components.map((c) => c.type).lastIndexOf(12);
     if (i <= 0) break;
     caja.components.splice(i, 1);
@@ -411,7 +413,7 @@ export function vitrinaMsg(cat, ahora, im, img = IMG, tapar = false) {
     return { flags: V.V2, components: [V.caja(V.COLOR.mag, dentro)].concat(menus('v', ops, '🔍 Ver una pieza de la vitrina de cerca'), [V.fila(...abajo)]),
       allowed_mentions: { parse: [] } };
   };
-  const cabe = (m) => V.medir(m, { filasAdentro: true }).componentes <= V.TOPES.componentes;
+  const cabe = (m) => { const r = V.medir(m, { filasAdentro: true }); return r.componentes <= V.TOPES.componentes && r.imagenes <= V.TOPES.imagenes; };
   // primero con la imagen al costado (de todas para abajo, hasta 4), y recién después sin ella: una pieza con su imagen y sus
   // botones se vende mejor que dos sin imagen
   const pruebas = [];

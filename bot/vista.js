@@ -26,7 +26,9 @@
 export const V2 = 1 << 15;          // 32768 IS_COMPONENTS_V2
 export const EFIMERO = 1 << 6;      // 64    sólo lo ve quien lo pidió
 //: los topes de Discord para un mensaje con componentes V2
-export const TOPES = { componentes: 40, letras: 4000, id: 100, porFila: 5, opciones: 25, galeria: 10 };
+// `imagenes`: las de las galerías y las miniaturas, sumadas (28/11/2026: Discord da 400 COMPONENT_MAX_UNFURLED_MEDIA_ITEMS_EXCEEDED
+// con más de 40; el mensaje de los aros de la Tienda traía 59)
+export const TOPES = { componentes: 40, letras: 4000, id: 100, porFila: 5, opciones: 25, galeria: 10, imagenes: 40 };
 //: la marca (los de las portadas) y el rojo de lo que no se deshace
 export const COLOR = { mag: 0xE41373, verde: 0x29B298, amar: 0xF5C542, rojo: 0xDA373C };
 
@@ -205,11 +207,13 @@ export function piezas(m, tipos) {
  */
 export function medir(m, o = {}) {
   const problemas = [];
-  let componentes = 0, letras = 0, idMax = 0;
+  let componentes = 0, letras = 0, idMax = 0, imagenes = 0;
   const ver = (c, adentro) => {
     if (!c || typeof c !== 'object') return;
     componentes += 1;
     if (c.type === 10) letras += String(c.content || '').length;
+    if (c.type === 12) imagenes += (c.items || []).length;
+    if (c.type === 11) imagenes += 1;
     if (c.custom_id) idMax = Math.max(idMax, String(c.custom_id).length);
     if (c.type === 1) {
       // (`o.filasAdentro`: el buzón pone el botón de cada aviso debajo de ese aviso, a pedido de Dlx: bot/buzon_vista.js)
@@ -227,9 +231,10 @@ export function medir(m, o = {}) {
   const v2 = !!(m && (Number(m.flags) & V2));
   if (v2 && (m.content || (m.embeds && m.embeds.length))) problemas.push('content o embeds con el flag V2');
   if (componentes > TOPES.componentes) problemas.push(componentes + ' componentes (el tope es 40)');
+  if (imagenes > TOPES.imagenes) problemas.push(imagenes + ' imágenes (el tope es 40)');
   if (letras > TOPES.letras) problemas.push(letras + ' letras (el tope es 4.000)');
   if (idMax > TOPES.id) problemas.push('un custom_id de ' + idMax + ' (el tope es 100)');
   const azules = piezas(m, 2).filter((b) => b.style === 1 && !b.disabled).length;
   if (azules > (o.azules === undefined ? 1 : o.azules)) problemas.push(azules + ' botones azules');
-  return { componentes, letras, idMax, azules, problemas };
+  return { componentes, letras, idMax, azules, imagenes, problemas };
 }
