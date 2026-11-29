@@ -3184,11 +3184,18 @@ function variantesPrueba(liga) {
 
 // ── instalar la página como app (Dlx, 01/10/2026: «ok…», la C). En Android, cuando Chrome dice que se puede
 // (`beforeinstallprompt`, que se guarda en index.html antes de que monte esto); en el iPhone no hay botón posible y va
-// cómo se hace a mano —y ahí instalarla es lo que habilita los avisos—. Sólo en pantallas táctiles, una vez: con la ✕
-// no vuelve (`lg:instalar`)
+// cómo se hace a mano —y ahí instalarla es lo que habilita los avisos—. Una vez: con la ✕ no vuelve (`lg:instalar`)
+// 💻 Y TAMBIÉN EN LA COMPU (29/11/2026, con el Tesoro): hasta acá era sólo en pantallas táctiles. Ahora sale donde el
+// navegador dice que se puede instalar (`beforeinstallprompt`: Chrome y Edge en la compu también lo avisan); sin ese
+// aviso, sólo en el iPhone, como antes. La ✕ vale igual en los dos, así que no insiste
+// 🐉 Y PROMOCIONA EL TESORO DEL DRAGÓN (Dlx, 20/11/2026: «promocionar eso de la app… ganarán algo grande, un cofre
+// legendario», y «Tesoro del Dragón por las dos»): la app instalada y la campana prendida, uno por cuenta. Lo da el
+// objeto (`appTesoro()` en bot/avisos.js) cuando lo pide la campana desde la app (`premioApp()` en campana.js)
 export function Instalar() {
   const [ev, setEv] = useState(() => window.__instalar || null);
   const [no, setNo] = useState(() => { try { return localStorage.getItem('lg:instalar') === 'no'; } catch (e) { return false; } });
+  const [noC, setNoC] = useState(() => { try { return localStorage.getItem('lg:instalar-campana') === 'no'; } catch (e) { return false; } });
+  const camp = useCampana();
   useEffect(() => {
     const f = () => setEv(window.__instalar || null);
     window.addEventListener('lg:instalar', f);
@@ -3197,7 +3204,23 @@ export function Instalar() {
   const mm = (q) => !!(window.matchMedia && window.matchMedia(q).matches);
   const app = mm('(display-mode: standalone)') || navigator.standalone === true;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (no || app || !mm('(pointer: coarse)') || (!ev && !ios)) return null;
+  // 🔔 YA INSTALADA, FALTA LA OTRA MITAD: la campana. Con su propia ✕ (`lg:instalar-campana`), y nunca a quien ya la
+  // tiene prendida o ya cobró
+  if (app) {
+    if (noC || !camp || camp.activa || camp.tesoro || !(camp.soporta || camp.ios)) return null;
+    const cerrarC = () => { setNoC(true); try { localStorage.setItem('lg:instalar-campana', 'no'); } catch (e) { /* igual */ } };
+    return (
+      <aside className="instalar" aria-label="Prender la campana de avisos">
+        <img alt="" src="/ul-192.png" />
+        <span className="inst-tx"><b>Te falta la campana</b>
+          <small>Prende los avisos en la app y te llevas un Tesoro del Dragón.</small></span>
+        <a className="btn verde chico" href="#/avisos">Prender</a>
+        <button type="button" className="btn-ico inst-x" aria-label="No mostrar más" onClick={cerrarC}><Ico n="cerrar" t={18} /></button>
+      </aside>
+    );
+  }
+  if (no || (!ev && !ios)) return null;
+  const tactil = mm('(pointer: coarse)');
   const cerrar = () => { setNo(true); try { localStorage.setItem('lg:instalar', 'no'); } catch (e) { /* igual */ } };
   const instalar = async () => {
     const e = ev;
@@ -3209,8 +3232,9 @@ export function Instalar() {
     <aside className="instalar" aria-label="Instalar la página como app">
       <img alt="" src="/ul-192.png" />
       {/* «Instálala», con tú (18/11/2026: decía «Instalala», el imperativo del vos; NOVEDADES 3.81) */}
-      <span className="inst-tx"><b>La Liga en tu celular</b>
-        <small>{ev ? 'Instálala como app: queda en tu pantalla y se abre de un toque.' : 'En el iPhone se instala desde Safari, y así también te llegan los avisos.'}</small></span>
+      <span className="inst-tx"><b>{tactil || ios ? 'La Liga en tu celular' : 'La Liga como app'}</b>
+        <small>{ev ? 'Instálala como app y prende la campana de avisos: te llevas un Tesoro del Dragón.'
+          : 'En el iPhone se instala desde Safari. Instálala y prende la campana de avisos: te llevas un Tesoro del Dragón.'}</small></span>
       {ev ? <button type="button" className="btn verde chico" onClick={instalar}>Instalar</button>
         // los pasos, con un dibujo por paso, viven en Ajustes (Dlx, 01/10/2026: «sé más específico»)
         : <a className="btn verde chico" href="#/cuenta/instalar">Ver cómo</a>}

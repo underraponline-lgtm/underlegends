@@ -51,6 +51,12 @@ CATALOGO = (
     ('tricampeon', '👑', 'Tricampeón', 'Ganó 3 eventos en una temporada'),
     ('trotamundos', '🌍', 'Trotamundos', 'Jugó en 3 servidores distintos'),
     ('racha', '🔥', 'En llamas', 'Llegó arriba de la llave en 3 eventos seguidos'),
+    # 🌅 las de la página (aprobadas el 13/10/2026, NOVEDADES 3.05–3.07: «las insignias de los hitos y del día 7»): el día 7
+    # de «Tus primeros 7 días» y los hitos de la racha diaria (`RACHA_HITOS` de bot/avisos.js). Las cuenta el objeto
+    # (`insigniasCiclo()`); ver `de_la_pagina()`
+    ('semana1', '🌅', 'Primera semana', 'Completó «Tus primeros 7 días» en la página de la Liga'),
+    ('racha14', '☄️', 'Encendido', 'Entró a la Liga 14 días seguidos'),
+    ('racha30', '🌋', 'Llama eterna', 'Entró a la Liga 30 días seguidos'),
     ('duelista', '⚔️', 'Duelista', 'Ganó 10 duelos en una temporada'),
     ('clasico', '🤜', 'Clásico', 'Ganó un Clásico: su tercer cruce, o más, con el mismo rival'),
     ('figura', '🌟', 'Figura', 'Fue la figura de una semana: el que más puntos hizo'),
@@ -122,6 +128,11 @@ CATALOGO = CATALOGO + tuple(
 import escalera as _ESCALERA
 CATALOGO = CATALOGO + _ESCALERA.catalogo()
 IDS = [c[0] for c in CATALOGO]
+#: 🌅 las de la página: la del día 7 de la bienvenida y una por hito de la racha (`RACHA_HITOS` de bot/avisos.js; el
+#: self-check revienta si allá aparece un hito sin su insignia acá)
+DE_LA_PAGINA_BIEN = 'semana1'
+DE_LA_PAGINA_HITOS = {14: 'racha14', 30: 'racha30'}
+DE_LA_PAGINA = frozenset({DE_LA_PAGINA_BIEN} | set(DE_LA_PAGINA_HITOS.values()))
 #: las de piedra, de abajo arriba como `divisiones.piedra_fin()`
 PIEDRA_IDS = ('piedra_hierro', 'piedra_jade', 'piedra_zafiro', 'piedra_rubi', 'piedra_diamante', 'piedra_mitico')
 
@@ -134,7 +145,7 @@ def _n(x):
 
 
 def cumple(pool, mw=None, reyes=None, duelos_g=None, clasicos_g=None, figuras=None, revelaciones=None,
-           subieron=None, primera=None, plumas_oro=None, plumas=None, ligas=None, escalera=None):
+           subieron=None, primera=None, plumas_oro=None, plumas=None, ligas=None, escalera=None, pagina=None):
     """`{raw: {ids}}`: lo que cada uno cumple HOY con los datos de la temporada.
 
     `mw` es `{raw: {'caz', 'czd', 'sob'}}` (`most_wanted.suma()`), `reyes` el
@@ -151,6 +162,9 @@ def cumple(pool, mw=None, reyes=None, duelos_g=None, clasicos_g=None, figuras=No
 
     🪜 `escalera`: `{raw: {id: [día, temporada]}}` de `escalera.insignias()`, de toda la carrera. Tampoco pide el
     pool de hoy: los podios de una temporada pasada cuentan.
+
+    🌅 `pagina`: `{raw: {id: [cuándo, temporada]}}` de `de_la_pagina()` (el día 7 de la bienvenida y los hitos de la
+    racha). Tampoco pide el pool: la racha es de entrar a la página, no de jugar.
     """
     plumas_oro, plumas = plumas_oro or set(), plumas or {}
     subieron, primera = subieron or set(), primera or set()
@@ -193,20 +207,101 @@ def cumple(pool, mw=None, reyes=None, duelos_g=None, clasicos_g=None, figuras=No
         ya = set(ya) & esc_ids
         if raw and ya:
             out.setdefault(raw, set()).update(ya)
+    for raw, ya in (pagina or {}).items():
+        ya = set(ya) & DE_LA_PAGINA
+        if raw and ya:
+            out.setdefault(raw, set()).update(ya)
     return out
 
 
 def con_fecha_de_escalera(registro, escalera, real, cuando):
     """🪜 Las de la escalera que se anotaron en ESTA corrida (`cuando`) llevan la fecha del podio que las dio, no la de
-    hoy: si no, la primera vuelta las mostraría a todos como «Insignias nuevas» en el próximo aviso de evento."""
+    hoy: si no, la primera vuelta las mostraría a todos como «Insignias nuevas» en el próximo aviso de evento.
+
+    🌅 Lo mismo las de la página (`de_la_pagina()`), con la hora en que se llegó: ésas ya traen la hora entera (`…Z`), y
+    una fecha sola (la del podio) va a las 17:00 UTC como siempre."""
     n = 0
     for raw, ids in (escalera or {}).items():
         tiene = registro.get(real(raw) or raw) or {}
         for i, f in (ids or {}).items():
             if i in tiene and tiene[i][0] == cuando and f and f[0]:
-                tiene[i] = [str(f[0]) + 'T17:00:00Z', f[1] or tiene[i][1]]
+                d = str(f[0])
+                tiene[i] = [d if len(d) > 10 else d + 'T17:00:00Z', f[1] or tiene[i][1]]
                 n += 1
     return n
+
+
+def de_la_pagina(objeto, raw_de_did, temporada_de):
+    """🌅 `{raw: {id: [cuándo, temporada]}}` de lo que contó el objeto (`insigniasCiclo()` en bot/avisos.js:
+    `{bien: [[discord_id, t]], hitos: [[discord_id, n, t]]}`, `t` en ms).
+
+    ⚠️ VAN POR NOMBRE, como todas: el Discord ID se lleva al nombre con la Lista (`raw_de_did`). Quien no está en la Lista
+    no tiene perfil donde mostrarla, así que todavía no se anota; el objeto lo sigue guardando (`tienda` no se borra), y
+    se le anota sola la primera vuelta después de que entre. `temporada_de(datetime)` dice de qué temporada es (las de la
+    prueba no se muestran después, como todas)."""
+    out = {}
+
+    def poner(did, i, t):
+        raw = raw_de_did.get(str(did or ''))
+        try:
+            cuando = dt.datetime.fromtimestamp(float(t) / 1000, dt.timezone.utc)
+        except (TypeError, ValueError, OverflowError, OSError):
+            return
+        if not raw or not i or float(t) <= 0:
+            return
+        ya = out.setdefault(raw, {})
+        f = cuando.strftime('%Y-%m-%dT%H:%M:%SZ')
+        if i not in ya or f < ya[i][0]:
+            ya[i] = [f, temporada_de(cuando)]
+    for x in (objeto or {}).get('bien') or []:
+        if isinstance(x, (list, tuple)) and len(x) >= 2:
+            poner(x[0], DE_LA_PAGINA_BIEN, x[1])
+    for x in (objeto or {}).get('hitos') or []:
+        if isinstance(x, (list, tuple)) and len(x) >= 3:
+            try:
+                n = int(x[1])
+            except (TypeError, ValueError):
+                continue
+            poner(x[0], DE_LA_PAGINA_HITOS.get(n), x[2])
+    return out
+
+
+WORKER = 'https://liga-global-bot.liga-global-ul.workers.dev'
+
+
+def _del_objeto():
+    """Lo que contó el objeto (`/avisos/insignias-ciclo`, con la clave del ciclo), o `None` sin token o sin red: esa
+    vuelta no anota las de la página, y la próxima sí (nada se pierde)."""
+    try:
+        import requests
+        import clave_ciclo as CC
+        import fotos as F
+        tok = F.env('DISCORD_TOKEN', obligatorio=False)
+        if not tok:
+            return None
+        r = requests.get(WORKER + '/avisos/insignias-ciclo', headers={'x-lg-ciclo': CC.clave(tok)}, timeout=25)
+        return r.json() if r.ok else None
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ sin las insignias de la página (%s)' % str(e)[:80])
+        return None
+
+
+def _pagina(temporada_de):
+    """🌅 Las de la página (`de_la_pagina()`), con la Lista para llevar cada Discord ID a su nombre."""
+    obj = _del_objeto()
+    if not obj:
+        return {}
+    did_raw = {}
+    try:
+        with io.open(os.path.join(BASE, 'datos', 'padron.json'), encoding='utf-8') as f:
+            for p in json.load(f) or []:
+                did = str(p.get('discord_id') or '')
+                if p.get('raw') and did.isdigit():
+                    did_raw.setdefault(did, p['raw'])
+    except (OSError, ValueError) as e:
+        print('   ⚠️ sin la Lista para las insignias de la página (%s)' % str(e)[:80])
+        return {}
+    return de_la_pagina(obj, did_raw, temporada_de)
 
 
 def anotar(registro, cumplen, ahora, temporada):
@@ -336,7 +431,9 @@ def _datos():
             esc.setdefault(raw_de(n) or n, {}).update(ids)
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ sin la escalera (%s)' % str(e)[:80])
-    return (pool, mw, reyes, duelos_g, clasicos_g, figuras, revelaciones, subieron, primera, plumas_oro, plumas, lg, esc)
+    # 🌅 y las de la página: el día 7 de la bienvenida y los hitos de la racha, del objeto
+    pag = _pagina(MU.temporada_actual)
+    return (pool, mw, reyes, duelos_g, clasicos_g, figuras, revelaciones, subieron, primera, plumas_oro, plumas, lg, esc, pag)
 
 
 def _ligas(raw_de):
@@ -396,7 +493,10 @@ def correr(ahora=None, aplicar=False):
     for raw, ids in cumple(*datos).items():
         c.setdefault(real(raw) or raw, set()).update(ids)
     nuevas = anotar(registro, c, ahora, MU.temporada_actual(ahora))
-    con_fecha_de_escalera(registro, datos[-1], real, ahora.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+    cuando = ahora.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    # 🪜 la escalera y 🌅 las de la página, con la fecha en que se ganaron
+    con_fecha_de_escalera(registro, datos[12], real, cuando)
+    con_fecha_de_escalera(registro, datos[13], real, cuando)
     if aplicar:
         with io.open(SALIDA, 'w', encoding='utf-8') as f:
             json.dump({'_leeme': 'Las insignias de cada uno: {id: [cuándo, temporada]}. Las anota '
@@ -474,6 +574,39 @@ def _self_check():
     con_fecha_de_escalera(rg, {'Eva': {'esc_3': ['2026-11-01', 't1']}}, lambda n: n, '2026-09-27T18:00:00Z')
     ok(rg['Eva']['esc_3'] == ['2026-11-01T17:00:00Z', 't1'] and rg['Ana']['esc_3'][0] == '2026-09-27T18:00:00Z',
        'la fecha de la escalera es la del podio, sólo para las que se anotaron en esta corrida')
+    # 🌅 las de la página: del Discord ID al nombre, la primera vez de cada una, y quien no está en la Lista todavía no
+    T1 = dt.datetime(2026, 10, 20, 15, tzinfo=dt.timezone.utc)
+    ms = lambda d: int(d.timestamp() * 1000)
+    obj = {'bien': [['111', ms(T1)], ['999', ms(T1)]],
+           'hitos': [['111', 14, ms(T1 + dt.timedelta(days=9))], ['111', 14, ms(T1 + dt.timedelta(days=3))],
+                     ['222', 30, ms(T1)], ['222', 7, ms(T1)], ['x', 'nada', 0]]}
+    pg = de_la_pagina(obj, {'111': 'Ana', '222': 'Bea'}, lambda d: 't1')
+    ok(pg.get('Ana') == {'semana1': ['2026-10-20T15:00:00Z', 't1'], 'racha14': ['2026-10-23T15:00:00Z', 't1']}
+       and pg.get('Bea') == {'racha30': ['2026-10-20T15:00:00Z', 't1']} and len(pg) == 2,
+       'las de la página: por el nombre de la Lista, la primera vez que llegó; un hito que no existe y quien no está en la '
+       'Lista, nada')
+    cp = cumple(pool, pagina=dict(pg, Cid={'racha30': ['x', 't1'], 'ev25': ['x', 't1']}))
+    ok({'semana1', 'racha14'} <= cp['Ana'] and cp.get('Cid') == {'racha30'},
+       'las de la página no piden el pool, y por ahí no entra otra insignia')
+    rp = {}
+    anotar(rp, cp, t0, 't1')
+    con_fecha_de_escalera(rp, pg, lambda n: n, '2026-09-27T18:00:00Z')
+    ok(rp['Ana']['racha14'] == ['2026-10-23T15:00:00Z', 't1'] and anotar(rp, cp, t0, 't1') == 0,
+       'y quedan con la hora en que se llegó (no la de la corrida), una sola vez')
+    ok(all(i in IDS for i in DE_LA_PAGINA) and len({c[1] for c in CATALOGO if c[0] in DE_LA_PAGINA}) == 3
+       and not ({c[1] for c in CATALOGO if c[0] in DE_LA_PAGINA} & {c[1] for c in CATALOGO if c[0] not in DE_LA_PAGINA}),
+       'las tres de la página están en el catálogo, con emojis que no usa ninguna otra')
+    # 🔗 los hitos y los días de la bienvenida viven en bot/avisos.js: si allá cambian, acá tiene que haber su insignia
+    try:
+        import re
+        with io.open(os.path.join(SCR, 'avisos.js'), encoding='utf-8') as f:
+            js = f.read()
+        hitos = [int(x) for x in re.findall(r'\[(\d+),\s*\d+\]', re.search(r'RACHA_HITOS = \[(.*?)\];', js).group(1))]
+        dias = len(re.findall(r"\[\d+, '\w+', '", re.search(r'BIENVENIDA = \[(.*?)\];', js, re.S).group(1)))
+        ok(sorted(hitos) == sorted(DE_LA_PAGINA_HITOS) and dias == 7,
+           'cada hito de `RACHA_HITOS` (%s) tiene su insignia, y la bienvenida sigue en 7 días (%d)' % (hitos, dias))
+    except (OSError, AttributeError) as e:
+        ok(False, 'no pude leer `RACHA_HITOS` y `BIENVENIDA` de bot/avisos.js (%s)' % e)
     try:
         with io.open(WEB, encoding='utf-8') as f:
             igual = json.load(f) == para_la_web()

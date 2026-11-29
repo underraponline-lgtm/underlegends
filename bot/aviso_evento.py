@@ -179,7 +179,8 @@ def _cambios(reg, pool, insignias, muro):
     out['debut'] = [q for q in gente if not ev0.get(q) and (pool.get(q) or {}).get('ev') == 1]
     try:
         import insignias as INS
-        cat = {c[0]: (c[1], c[2]) for c in INS.CATALOGO}
+        # 🌅 sin las de la página (el día 7 de la bienvenida, los hitos de la racha): no son de este evento
+        cat = {c[0]: (c[1], c[2]) for c in INS.CATALOGO if c[0] not in INS.DE_LA_PAGINA}
     except Exception:                                    # noqa: BLE001
         cat = {}
     t0 = reg.get('t') or ''

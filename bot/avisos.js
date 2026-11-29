@@ -3308,6 +3308,18 @@ export const BIENVENIDA = [[200, 'entrar', 'Entra a la Liga'], [200, 'seguir', '
   [300, 'campana', 'Activa la campana de avisos'], [300, 'llave', 'Mira una llave en vivo'], [400, 'verificar', 'Verifícate'],
   [400, 'anotarse', 'Anótate a un evento'], [500, 'listo', 'Completa tu primera semana']];
 export const BIENVENIDA_DIAS = 14;
+// 🎖️ Y LAS INSIGNIAS DEL DÍA 7 Y DE LOS HITOS (aprobadas el 13/10/2026, NOVEDADES 3.05–3.07: «⏳ las insignias de los
+// hitos y del día 7, todavía no»). El objeto NO las da: sólo cuenta quién llegó, con lo que ya guarda en `tienda`
+// (`bien:<quien>:7` y `rhito:<quien>:<inicio>:<n>`), y el ciclo las anota como todas (`bot/insignias.py`, que lee
+// `insigniasCiclo()` con su clave). Así siguen siendo para siempre y por nombre, como las demás
+// 🐉 EL TESORO DEL DRAGÓN POR LA APP Y LA CAMPANA (Dlx, 20/11/2026: «promocionar eso de la app… ganarán algo grande, un
+// cofre legendario», y a las opciones, «Tesoro del Dragón por las dos»): UNO por cuenta y para siempre, cuando tiene LAS
+// DOS cosas —la página instalada como app y la campana prendida en ese dispositivo—. El cofre de arriba de `COFRES`
+// (`cofre5:4:`), sin el tope de lo por ganar (no es mérito: se abre sin ser Miembro de DRA, aunque pedirlo lo pide). Ver
+// `appTesoro()`
+export const APP_TESORO = 'cofre5:4:app';
+//: cómo dice la página que está instalada: abierta como app (`display-mode`) o recién instalada en este navegador
+export const APP_COMO = new Set(['app', 'instalo']);
 // ⭐ LO QUE SUBE EL NIVEL, ADEMÁS DE JUGAR Y ENTRAR (Dlx, 14/10/2026: «haz que otras y muchas cosas más te hagan subir de
 // nivel acá… ojo, no me refiero a nivel de pase, eso es otra cosa»). El nivel es el de `nivelDeXp()`: el de tu perfil, el
 // que desbloquea los temas (`web/src/temas.js`). `[XP por vez, hasta cuántas veces, para qué]`. Cada cosa cuenta UNA vez
@@ -4265,6 +4277,10 @@ const RUTAS = {
   '/avisos/agenda-ciclo': 'GET',
   // 🏆 el Hincha del mes (`bot/mes_otros.py`): quién más participó en la página, para el ciclo y con su clave
   '/avisos/hinchas': 'GET',
+  // 🎖️ las insignias del día 7 de la bienvenida y de los hitos de la racha (`bot/insignias.py`): con la clave del ciclo
+  '/avisos/insignias-ciclo': 'GET',
+  // 🐉 el Tesoro del Dragón por la app y la campana (20/11/2026), con tu sesión. Ver `appTesoro()`
+  '/avisos/app-tesoro': 'POST',
   // 📣 qué hacer con un reporte de una llave (13/10/2026, Dlx: «Sí, todas»): lo decide Dlx desde el Dashboard y el
   // ciclo, con su clave, avisa lo que aplicó. Ver `validarDecisionReporte()`, `duenoReporte()` y `reportesEstados()`
   '/avisos/dueno/reporte': 'POST', '/avisos/reportes-estados': 'POST',
@@ -8402,6 +8418,28 @@ export async function rutaAvisos(req, env, ruta) {
     if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
     return elObjeto(env).fetch('https://avisos/hinchas');
   }
+  // 🎖️ QUIÉN LLEGÓ AL DÍA 7 Y A LOS HITOS DE LA RACHA, PARA LAS INSIGNIAS DEL CICLO: con su clave (trae Discord IDs)
+  if (ruta === '/avisos/insignias-ciclo') {
+    const k = req.headers.get('x-lg-ciclo') || '';
+    if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    return elObjeto(env).fetch('https://avisos/insignias-ciclo');
+  }
+  // 🐉 EL TESORO DE LA APP Y LA CAMPANA: quién lo dice la sesión (o Discord); el dispositivo, su endpoint. Lo demás lo
+  // comprueba el objeto (`appTesoro()`)
+  if (ruta === '/avisos/app-tesoro') {
+    const crudo = await req.text();
+    if (crudo.length > 2048) return json({ error: 'demasiado grande' }, 413);
+    let d = null;
+    try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
+    if (!d || typeof d !== 'object' || typeof d.endpoint !== 'string' || !/^https:\/\//.test(d.endpoint) || d.endpoint.length > 1000 ||
+        (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token)))) return json({ error: 'faltan datos' }, 400);
+    const q = await quienPide(req, env, d);
+    if (!q.id) return json({ error: q.error }, q.estado);
+    return elObjeto(env).fetch('https://avisos/app-tesoro', {
+      method: 'POST', body: JSON.stringify({ quien: q.id, endpoint: d.endpoint, como: APP_COMO.has(d.como) ? d.como : '' }),
+      headers: { 'content-type': 'application/json' },
+    });
+  }
   // 📅 LO AGENDADO CON /agendar, PARA EL CICLO: con su clave (trae quién lo agendó)
   if (ruta === '/avisos/agenda-ciclo') {
     const k = req.headers.get('x-lg-ciclo') || '';
@@ -10004,6 +10042,10 @@ export class Avisos {
       this.sql.exec('CREATE INDEX IF NOT EXISTS drops_quien ON drops (quien, abierto)');
       // 🐉 el último día que el bot le recordó a cada uno sus drops cerrados (`dropsAviso()`): uno por día
       this.sql.exec('CREATE TABLE IF NOT EXISTS drops_aviso (quien TEXT PRIMARY KEY, dia TEXT NOT NULL) WITHOUT ROWID');
+      // 🐉 el Tesoro de la app y la campana (`appTesoro()`): uno por cuenta (`quien`) y uno por dispositivo (`sub`, la fila
+      // de `subs` que lo pidió), con cómo dijo la página que estaba instalada. Discord IDs: va al olvidar
+      this.sql.exec('CREATE TABLE IF NOT EXISTS app_tesoro (quien TEXT PRIMARY KEY, sub INTEGER NOT NULL UNIQUE, como TEXT NOT NULL, ' +
+        't INTEGER NOT NULL)');
       // 👀 EL PÚBLICO DE CADA EVENTO (21/11/2026, ver `publico()`): los minutos de cada uno en cada llave, si ya se le dio
       // lo suyo, y las tandas que ya llegaron (una tanda repetida no suma dos veces). IDs de Discord: van al olvidar
       this.sql.exec('CREATE TABLE IF NOT EXISTS publico (llave TEXT NOT NULL, quien TEXT NOT NULL, min INTEGER NOT NULL, ' +
@@ -11632,6 +11674,8 @@ export class Avisos {
       // 📅 lo agendado con /agendar, para el ciclo (`bot/agenda.py`), con su clave
       if (ruta === '/agenda-ciclo') return json(this.agendaCiclo(), 200, 0);
       if (ruta === '/hinchas') return json(this.hinchas(), 200, 0);
+      // 🎖️ quién llegó al día 7 de la bienvenida y a los hitos de la racha (`bot/insignias.py`), con la clave del ciclo
+      if (ruta === '/insignias-ciclo') return json(this.insigniasCiclo(), 200, 0);
       if (ruta === '/pedidos-ciclo') return json(this.pedidosCiclo(), 200, 0);
       if (ruta === '/pedidos-leer') return json(this.pedidosLeer(), 200, 0);
       // 🧪 para el ciclo (`bot/primerizos.py`): a quién se avisó y quién quedó sin aviso (es un GET: va antes del cuerpo)
@@ -11765,6 +11809,8 @@ export class Avisos {
       if (ruta === '/probar') return this.probar(d);
       if (ruta === '/simular') return this.simular();
       if (ruta === '/vincular') return this.vincular(d);
+      // 🐉 el Tesoro de la app y la campana: sólo lo llama `rutaAvisos`, con el Discord ID de la sesión
+      if (ruta === '/app-tesoro') return json(await this.appTesoro(d));
       if (ruta === '/desvincular') return this.desvincular(d);
       if (ruta === '/olvidar') return await this.olvidar(d);
       if (ruta === '/reportar') return await this.reportar(d);
@@ -16386,8 +16432,9 @@ export class Avisos {
     const ap = this.sql.exec('DELETE FROM aplausos WHERE quien = ?', String(d.quien));
     // 💬 y lo que comentó: va con su Discord ID
     this.sql.exec('DELETE FROM comentario WHERE quien = ?', String(d.quien));
-    // 🐉 y sus drops y su barra del día
+    // 🐉 y sus drops y su barra del día (y el Tesoro de la app: con él se va el cofre, así que volver a pedirlo no suma nada)
     this.sql.exec('DELETE FROM drops WHERE quien = ?', String(d.quien));
+    this.sql.exec('DELETE FROM app_tesoro WHERE quien = ?', String(d.quien));
     // 🎁 y su link de invitación, por quién llegó y a quiénes trajo
     this.sql.exec('DELETE FROM ref_link WHERE quien = ?', String(d.quien));
     this.sql.exec('DELETE FROM referidos WHERE quien = ? OR de = ?', String(d.quien), String(d.quien));
@@ -22032,6 +22079,63 @@ export class Avisos {
         this.aBandeja(quien, id, 'racha', '🔥 ¡' + n + ' días seguidos!', '+' + monto + ' Puntos de Tienda. Sigue así.', HUB + '/', '', ahora);
       }
     }
+  }
+
+  /**
+   * 🎖️ Quién llegó al día 7 de «Tus primeros 7 días» y a cada hito de la racha, para las insignias (`bot/insignias.py`,
+   * con la clave del ciclo): `{bien: [[quien, t]], hitos: [[quien, n, t]]}`, con `t` la PRIMERA vez (el hito de una
+   * racha nueva no cambia la fecha). Sale de lo que `tienda` ya guarda: lo de antes de las insignias también cuenta.
+   * ⚡ Barato en frío: dos rangos sobre la clave primaria (`bien:` y `rhito:`), sin `LIKE`, que no usa el índice
+   */
+  insigniasCiclo() {
+    const rango = (pre) => this.sql.exec('SELECT id, quien, t FROM tienda WHERE id >= ? AND id < ?', pre + ':', pre + ';').toArray();
+    const ult = ':' + BIENVENIDA.length;
+    const bien = rango('bien').filter((f) => String(f.id).endsWith(ult)).map((f) => [String(f.quien), Number(f.t) || 0]);
+    const vale = new Set(RACHA_HITOS.map(([n]) => n));
+    const primero = new Map();
+    for (const f of rango('rhito')) {
+      const n = Number(String(f.id).split(':').pop());
+      if (!vale.has(n)) continue;
+      const k = f.quien + '|' + n, t = Number(f.t) || 0;
+      if (!primero.has(k) || t < primero.get(k)[2]) primero.set(k, [String(f.quien), n, t]);
+    }
+    return { ok: true, bien, hitos: [...primero.values()], dias: BIENVENIDA.length, de: RACHA_HITOS.map(([n]) => n) };
+  }
+
+  /**
+   * 🐉 EL TESORO DEL DRAGÓN POR LA APP Y LA CAMPANA (`APP_TESORO`), una vez por cuenta y una por dispositivo. Lo pide la
+   * página (`/avisos/app-tesoro`, con tu sesión) desde la app instalada. `{quien, endpoint, como}` → `{ok, dio}`,
+   * `{ok, ya}` o `{error}`, que dice qué falta.
+   * 🛡️ QUE ESTÁ INSTALADA SÓLO LO PUEDE DECIR LA PÁGINA (no hay forma de comprobarlo desde acá), así que lo demás se
+   * comprueba todo: la cuenta la dice la sesión (nunca la página), tiene que estar verificada (`d:` en KV, el Miembro de
+   * DRA), el dispositivo tiene que estar anotado A SU NOMBRE (`subs.quien`, que también pasa por la sesión) y la campana
+   * tiene que andar de verdad: el servicio de push ya aceptó un aviso para ese dispositivo (`prueba` o `enviados`), así un
+   * endpoint inventado no cobra. Un dispositivo da un solo Tesoro (`sub` es único): para cobrar dos veces hacen falta dos
+   * cuentas verificadas en DRA y dos campanas que reciban. La lectura de KV va al final: sólo la paga quien ya cumple lo demás
+   */
+  async appTesoro(d, t = Date.now()) {
+    const quien = String((d && d.quien) || ''), ep = d && typeof d.endpoint === 'string' ? d.endpoint : '';
+    if (!/^[0-9]{5,25}$/.test(quien) || !ep || ep.length > 1000) return { error: 'faltan datos' };
+    if (this.sql.exec('SELECT 1 AS x FROM app_tesoro WHERE quien = ?', quien).toArray()[0]) return { ok: true, ya: true };
+    if (!APP_COMO.has(d.como)) return { error: 'instala' };
+    const s = this.sql.exec('SELECT id, quien, prueba, enviados, fallos FROM subs WHERE endpoint = ?', ep).toArray()[0];
+    if (!s) return { error: 'campana' };
+    if (String(s.quien || '') !== quien) return { error: 'vincula' };
+    if (!((Number(s.prueba) || 0) > 0 || (Number(s.enviados) || 0) > 0) || (Number(s.fallos) || 0) >= 5) return { error: 'prueba' };
+    if (this.sql.exec('SELECT 1 AS x FROM app_tesoro WHERE sub = ?', s.id).toArray()[0]) return { error: 'dispositivo' };
+    let v = quien === DUENO;
+    if (!v) { try { v = !!(await this.env.KV.get('d:' + quien)); } catch (e) { v = false; } }
+    if (!v) return { error: 'verificate' };
+    // ⚠️ después del `await` puede haber entrado otro pedido de la misma cuenta: manda la clave primaria
+    if (!this.sql.exec('INSERT OR IGNORE INTO app_tesoro (quien, sub, como, t) VALUES (?, ?, ?, ?)', quien, s.id, d.como, t).rowsWritten) {
+      return this.sql.exec('SELECT 1 AS x FROM app_tesoro WHERE quien = ?', quien).toArray()[0] ? { ok: true, ya: true } : { error: 'dispositivo' };
+    }
+    this.dropDar(quien, APP_TESORO, 0, t);
+    try {
+      this.aBandeja(quien, 'app-tesoro', 'drops', '🐉 ¡Ganaste un Tesoro del Dragón!',
+        'Por tener la app instalada y la campana prendida. Ábrelo en tus Dragón Drops, en la Tienda.', HUB + '/freestyle-rap/tienda', '', t);
+    } catch (e) { /* la campana no frena el premio */ }
+    return { ok: true, dio: true };
   }
 
   // eslint-disable-next-line no-unused-vars

@@ -53,6 +53,8 @@ const AVISOS = {
   // 🔑 los avisos de cada uno (25/09/2026): ver `vincular()` en bot/avisos.js
   '/api/avisos/vincular': 'POST',
   '/api/avisos/desvincular': 'POST',
+  // 🐉 el Tesoro del Dragón por la app instalada y la campana (20/11/2026): ver `appTesoro()` en bot/avisos.js
+  '/api/avisos/app-tesoro': 'POST',
   // 🔑 las llaves que se están jugando (27/09/2026): ver `llaves()` en bot/avisos.js
   '/api/avisos/vivo': 'GET',
   // 🔑 las encuestas (27/09/2026): cuántos votos lleva cada una, y votar. Ver

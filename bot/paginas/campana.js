@@ -208,6 +208,8 @@
     // a quien había entrado con Discord (24/11/2026, ver `vincularSola()`)
     await vincularSola();
     await probar(true);
+    // 🐉 la prueba que llegó es lo que el objeto pide para el Tesoro: recién ahora se puede pedir
+    await premioApp(true);
   }
 
   // 🔑 EL SERVICE WORKER AVISA CUANDO UN PUSH LLEGA (ver sw.js). Con eso
@@ -331,9 +333,49 @@
     VINC_VA = vincularConSesion(token);
     var ok = false;
     try { ok = await VINC_VA; } finally { VINC_VA = null; }
-    if (ok) pinta();
+    if (ok) { pinta(); premioApp(true); }
     return ok;
   }
+  // 🐉 EL TESORO DEL DRAGÓN POR LA APP Y LA CAMPANA (Dlx, 20/11/2026: «ganarán algo grande, un cofre legendario», y a
+  // las opciones, «Tesoro del Dragón por las dos»): uno por cuenta, cuando este dispositivo tiene LAS DOS, la página
+  // instalada y la campana prendida y vinculada a tu cuenta. Lo comprueba el objeto (`appTesoro()` en bot/avisos.js);
+  // que está instalada sólo lo puede decir la página: abierta como app (`display-mode`) o instalada desde este navegador
+  // (`appinstalled`: en Chrome, la app y el navegador comparten este almacenamiento y esta campana)
+  window.addEventListener('appinstalled', function () { guardar('campana:instalo', Date.now()); premioApp(true); });
+  function comoInstalada() {
+    if (INSTALADA) return 'app';
+    return leer('campana:instalo', 0) ? 'instalo' : '';
+  }
+  var TESORO_INTENTO = 0;
+  var TESORO_VA = null;
+  async function premioApp(ahora) {
+    var como = comoInstalada();
+    if (!como || !SUB || !window.DC || !window.DC.id) return false;
+    var hecho = leer('campana:tesoro', null);
+    if (hecho && String(hecho) === String(window.DC.id)) return false;
+    // sin algo nuevo (activar, vincular, instalar), una vez cada 10 minutos como mucho: volver a la pestaña no es un pedido
+    if (TESORO_VA || (!ahora && Date.now() - TESORO_INTENTO < 10 * 60000)) return false;
+    // y a quien le falta verificarse, cada 6 horas: eso no cambia de un minuto al otro, y al objeto le cuesta una lectura
+    if (!ahora && Date.now() - Number(leer('campana:tesoro-espera', 0)) < 6 * 3600000) return false;
+    TESORO_INTENTO = Date.now();
+    TESORO_VA = (async function () {
+      var r = await fetch('/api/avisos/app-tesoro', { method: 'POST', credentials: 'same-origin',
+        headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: SUB.endpoint, como: como }) });
+      var d = {};
+      try { d = await r.json(); } catch (e) { d = {}; }
+      if (d.error === 'verificate') guardar('campana:tesoro-espera', Date.now());
+      if (!r.ok || !d.ok) return false;
+      guardar('campana:tesoro', String(window.DC.id));
+      if (d.dio) {
+        MSG = '🐉 ¡Ganaste un Tesoro del Dragón por tener la app y la campana! Ábrelo en tus Dragón Drops, en la Tienda.';
+        pinta();
+        try { window.dispatchEvent(new Event('lg:tesoro-app')); } catch (e) { /* navegador viejo */ }
+      }
+      return true;
+    })();
+    try { return await TESORO_VA; } catch (e) { return false; } finally { TESORO_VA = null; }
+  }
+
   async function vincular() {
     if (await vincularConSesion()) { window.dispatchEvent(new Event('lg:vinculado')); return; }
     if (typeof window.urlLogin !== 'function') throw errorPropio('recarga la página');
@@ -569,6 +611,7 @@
     // «Desvincular» queda `{ no: 1 }` y no se vuelve a vincular sola, ver `desvincular()`)
     // (y también al entrar, al activar y al volver a la pestaña: ver `vincularSola()`)
     await vincularSola();
+    premioApp();
     try {
       // 🔴 SI LA CLAVE DEL WORKER CAMBIO, LA SUSCRIPCION VIEJA NO SIRVE: se
       // rehace sola acá, sin preguntar de nuevo —el permiso ya está—. Es
@@ -627,6 +670,8 @@
         ultimo: EST && EST.ultimo && EST.ultimo.titulo ? { titulo: EST.ultimo.titulo, sv: EST.ultimo.sv, t: EST.ultimo.t } : null,
         // 🔔 en pausa desde el Dashboard de Dlx (04/10/2026)
         pausada: !!(EST && EST.pausada),
+        // 🐉 si esta cuenta ya cobró el Tesoro de la app y la campana (ver `premioApp()`)
+        tesoro: !!(window.DC && window.DC.id && String(leer('campana:tesoro', '')) === String(window.DC.id)),
       };
     },
     activar: function () { return correr(activar); },
@@ -640,6 +685,7 @@
   };
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) vincularSola().catch(function () { /* queda el botón */ });
+    if (!document.hidden) premioApp();
   });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrancar);
