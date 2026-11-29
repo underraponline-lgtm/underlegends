@@ -142,18 +142,19 @@ function Fila({ liga, n, f: f0, v, on, onSel, cara, info }) {
   );
 }
 
-// 🤠 SE BUSCA (29/11/2026, el remake de la Tienda): cada cabeza con precio es un cartel de recompensa, con la cara en
-// blanco y negro, el nombre y lo que vale. La más cara lleva su sello. Tocarlo abre lo mismo que la fila de antes
+// 🤠 SE BUSCA (29/11/2026, el remake de la Tienda; el estilo de la maqueta aprobada, Dlx: «es simplemente el estilo»): cada
+// cabeza con precio es un cartel grande y un poco torcido, con la cara en blanco y negro, el nombre, lo que vale y «Puntos al
+// que le gane». La más cara lleva su sello. Tocarlo abre lo mismo que la fila de antes
 function Cartel({ liga, n, f: f0, v, on, onSel, primero }) {
   const f = f0 || liga.fila(n);
   return (
     <button type="button" className={'tn-cartel' + (on ? ' on' : '')} aria-expanded={on} onClick={onSel}
-      aria-label={'Se busca: ' + limpio(f ? f.n : n) + ', recompensa ' + num(v) + ' Puntos de Tienda'}>
+      aria-label={'Se busca: ' + limpio(f ? f.n : n) + ', ' + num(v) + ' Puntos de Tienda al que le gane'}>
       <span className="tn-cartel-se" aria-hidden="true">Se busca</span>
-      <Cara liga={liga} k={f ? f.k : ''} nombre={f ? f.n : n} cls="tn-cartel-cara" />
+      <Cara liga={liga} k={f ? f.k : ''} nombre={f ? f.n : n} cls="tn-cartel-cara" grande />
       <b className="tn-cartel-n">{limpio(f ? f.n : n)}{f && f.cc ? <Bandera cc={f.cc} cls="tn-flag" /> : null}</b>
-      <small className="tn-cartel-r">Recompensa</small>
-      <b className="tn-cartel-v"><i className="tn-pdt" aria-hidden="true">P</i>{num(v)}</b>
+      <b className="tn-cartel-v">{num(v)}</b>
+      <small className="tn-cartel-r">Puntos al que le gane</small>
       {primero ? <em className="tn-sello">La más cara</em> : null}
     </button>
   );

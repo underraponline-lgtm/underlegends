@@ -332,7 +332,7 @@ function rgBoton(S, st, rg) {
   return `<button class="tz-b" data-rg-no>Cancelar</button><button class="tz-b prim" data-rg-si="${rg.i}"${st.va ? ' disabled' : ''}>${st.va ? 'Comprando…' : 'Sí, por ' + num(of.precio)}</button>`;
 }
 
-function hero(X, S, st, tengo, liga, llevan) {
+function hero(X, S, st, tengo, liga, llevan, dropSvg) {
   const L = slides(S);
   if (!L.length) return '';
   const s = L[Math.min(st.slide, L.length - 1)], it = S.cat.piezas[s.id];
@@ -384,8 +384,12 @@ function hero(X, S, st, tengo, liga, llevan) {
   // más): con 5 las cartas quedaban tan chicas que el panel las pasaba de alto. En el celular, 4 o 3, la que llene las filas
   // (`columnasSinHueco()`). Los lugares que sobran los llena una ficha que dice algo de verdad (cuándo se renuevan, qué
   // puede salir, el catálogo): con 4 columnas sobran 3 como mucho
+  // 🖥️ UNA PANTALLA (29/11/2026, Dlx: «la idea es que en este espacio quepa todo, sin tener que scrollear hacia abajo para ver
+  // más de lo tapado hoy»): en la compu, siempre DOS filas (con 8, 4 × 2; con 9 o 10, 5 × 2, con una ficha si sobra un lugar),
+  // y el alto de las cartas sale del alto de la pantalla (`--tzr-h` en tienda3.css), no del ancho
   const nTot = fundas.length;
-  const colC = Math.min(4, Math.max(1, nTot)), colT = columnasSinHueco(nTot, [4, 3]);
+  const colC = nTot <= 4 ? Math.max(1, nTot) : Math.min(6, Math.ceil(nTot / 2)), colT = columnasSinHueco(nTot, [4, 3]);
+  const filC = Math.ceil(nTot / colC);
   const faltaC = Math.ceil(nTot / colC) * colC - nTot, faltaT = Math.ceil(nTot / colT) * colT - nTot;
   const RELLENOS = [
     '<p class="tzr-rel-t">Mañana,<br>otras</p><p class="tzr-rel-s">Las cartas se renuevan a medianoche (hora del este)</p>',
@@ -399,9 +403,14 @@ function hero(X, S, st, tengo, liga, llevan) {
   // la etiqueta redonda de la funda: la rareza y el precio, como el sticker de un disco
   const sticker = `<span class="dq-st"><span>${RZ[it.r][0]}<b>${s.t === 'nav' ? 'Gratis' : mio ? 'Tuyo' : num(ofMia ? ofMia.precio : precioIt(S, s.id))}</b></span></span>`;
   const bill = S.anon ? '' : `<button class="dq-bill" data-abre="__bill">Tienes <b>${S.modo === 'dinero' ? '∞' : num(S.yo.saldo || 0)}</b></button>`;
-  const cajon = `<div class="dq-cajon"><div class="dq-cajon-f" role="group" aria-label="La vitrina de hoy" style="--cc:${colC};--ct:${colT}">${fundas.join('')}${rellenos}</div></div>`;
+  const cajon = `<div class="dq-cajon"><div class="dq-cajon-f" role="group" aria-label="La vitrina de hoy" style="--cc:${colC};--fc:${filC};--ct:${colT}">${fundas.join('')}${rellenos}</div></div>`;
+  // ⏱️ (29/11/2026, Dlx con la captura del hueco arriba del reloj: «este reloj podría ir ahí arriba más grande para cubrir
+  // todo y un botón para ir hasta abajo para reclamar el drop diario gratis») el reloj, grande, llena la columna de la
+  // derecha del título; abajo, la billetera y el botón que baja al Drop del día (que sigue abajo de todo, `#tz-drop`)
   // 🃏 arriba, «Tapado hoy» con su cuenta a la medianoche; la vitrina (que cambia los lunes) queda como la línea chica
-  const cab = `<div class="dq-cab tzr-cab"><div class="tzr-tit"><h2 class="tzr-h">Tapado hoy</h2><p class="tzr-sub">Ocho cartas boca abajo, sólo para ti. Da vuelta una. <span class="tz-cambia">La vitrina · ${esc(String(S.cat.temp || '').toUpperCase())} · ${cambiaTxt(S)}</span></p></div>${relojRg()}${bill}</div>`;
+  // 🐉 a la derecha, la señal del Drop del día gratis y el botón que baja hasta él (con su animación al llegar, `data-ir`)
+  const senal = `<div class="tzr-ds${st.drop ? ' ya' : ''}"><span class="tzr-ds-ico" aria-hidden="true">${dropSvg || ''}</span><span class="tzr-ds-t"><b>${st.drop ? 'Ya abriste tu drop' : 'Tu drop del día'}</b><small>${st.drop ? 'El próximo, a medianoche' : 'Gratis · te espera abajo'}</small></span><button class="tz-b tzr-a-drop" data-ir="tz-drop">${st.drop ? 'Verlo' : 'Ir a abrirlo'} ↓</button></div>`;
+  const cab = `<div class="dq-cab tzr-cab"><div class="tzr-tit"><h2 class="tzr-h">Tapado hoy</h2><p class="tzr-sub">Ocho cartas boca abajo, sólo para ti. Da vuelta una. <span class="tz-cambia">La vitrina · ${esc(String(S.cat.temp || '').toUpperCase())} · ${cambiaTxt(S)}</span></p></div><div class="tzr-relcol">${relojRg()}${bill}</div><div class="tzr-der">${senal}</div></div>`;
   if (rg && !rg.of) {
     const abre = st.rgAbriendo && st.rgAbriendo.i === rg.i;
     return `<section class="tz-hero dq rg-hero" id="tz-vitrina" aria-label="La vitrina" style="--r:${rgCinta(rg.i)}">${cab}
@@ -1010,7 +1019,7 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
   const tabDe = (p) => (esFondo(p.c) ? 'fondo' : p.c === 'serv' ? 'nom' : p.c);
 
   function clic(e) {
-    const t = e.target.closest('[data-rg-abrir],[data-rg-comprar],[data-rg-si],[data-rg-no],[data-filtro],[data-orden],[data-abre],[data-acc],[data-tab],[data-lugar],[data-prueba],[data-saca],[data-elige],[data-msg],[data-deseo],[data-publico],[data-slide],[data-comprar],[data-reclamar],[data-probar-ir],[data-cmp],[data-drop],[data-regalo],[data-mas]');
+    const t = e.target.closest('[data-rg-abrir],[data-rg-comprar],[data-rg-si],[data-rg-no],[data-filtro],[data-orden],[data-abre],[data-acc],[data-tab],[data-lugar],[data-prueba],[data-saca],[data-elige],[data-msg],[data-deseo],[data-publico],[data-slide],[data-comprar],[data-reclamar],[data-probar-ir],[data-cmp],[data-drop],[data-regalo],[data-mas],[data-ir]');
     if (!t || t.disabled) return;
     const d = t.dataset;
     // sin cuenta se mira y se prueba todo; lo que mueve Puntos o guarda algo tuyo pasa por Discord (y vuelve a la Tienda)
@@ -1022,6 +1031,18 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
     if (d.publico !== undefined) { accion({ accion: 'deseo-publico', si: !S.yo.deseo_publico }); return; }
     if (d.regalo) { accion({ accion: 'regalo', id: d.regalo, si: d.si === '1' }); return; }
     if (d.drop !== undefined) { abrirDropDia(); return; }
+    if (d.ir) {
+      // baja deslizándose y, al llegar, el Drop se marca un momento (`tzr-llega`, tienda3.css; quieto con «menos animaciones»)
+      const h = document.getElementById('inicio-nuevo'); const el = h && h.shadowRoot && h.shadowRoot.getElementById(d.ir);
+      if (el) {
+        const quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'center' });
+        const caja = el.querySelector('.tz-drop') || el;
+        caja.classList.remove('tzr-llega');
+        setTimeout(() => { caja.classList.add('tzr-llega'); setTimeout(() => caja.classList.remove('tzr-llega'), 1600); }, quieto ? 0 : 650);
+      }
+      return;
+    }
     if (d.filtro) { E.filtro = d.filtro; pinta(); return; }
     if (d.orden) { E.orden = d.orden; pinta(); return; }
     if (d.rgAbrir !== undefined) { if (d.slide !== undefined) E.slide = +d.slide; abrirRegalo(+d.rgAbrir); return; }
@@ -1187,7 +1208,7 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
   const arriba = `${S.modo ? '<p class="tz-ensayo">' + (S.modo === 'prueba' ? 'Modo prueba (Mods): tienes todo de mentira. Te lo puedes poner para verlo; no se compra ni se guarda nada.' : S.modo === 'dinero' ? 'Dinero de prueba (Mods): Puntos que no se terminan. Lo que compras es de mentira: lo ves puesto mientras esté prendido, y no se guarda nada.' : 'Viendo la Tienda como un usuario (Mods): sin tu Premium y sin el ensayo. En esta vista no se compra nada.') + '</p>' : ''}${S.ensayo ? '<p class="tz-ensayo">Ensayo: la Tienda está cerrada y sólo la ves tú. Lo que compres es de verdad.</p>' : ''}${regalosRecibidos(X, S, liga)}`;
   // 🎬 la vitrina va aparte: el video de la Liga vive detrás, como componente (el HTML de la vitrina se rehace entero en
   // cada cambio, y un <video> adentro volvería a empezar con cada toque)
-  const vitrina = hero(X, S, E, tengo, liga, llevan);
+  const vitrina = hero(X, S, E, tengo, liga, llevan, dropSvg);
   // 🛍️ EL CATÁLOGO (el remake, Dlx: «como un catálogo, como Roblox»): a la izquierda las categorías, en el medio la grilla
   // con el nombre de la categoría en grande, y a la derecha tu afiche quieto (lo que te pruebas y el recibo)
   const nomCat = (TABS.find(([t]) => t === E.tab) || [0, EXTRA[E.tab] || ''])[1];
@@ -1225,11 +1246,12 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
       {partes ? (
         <div className="tz-mas" data-tuto="tz-mas">
           <div id="tz-x-cabezas">{partes.cabezas}</div>
-          {/* 🎨 la promo y la crew, dos campos de color lado a lado (29/11/2026, el remake): magenta y verde agua, cada uno con su precio */}
+          {/* 🎨 la promo y la crew, dos campos lado a lado con el estilo de la maqueta aprobada (29/11/2026, Dlx: «es simplemente
+              el estilo»): la promo en negro y la crew en blanco con su botón magenta, cada una con su precio grande */}
           <div className="tzr-campos">
-            <div id="tz-x-promo" className="tzr-campo tzr-c-promo"><span className="tzr-campo-p"><i className="tzr-pdt" aria-hidden="true">P</i>2.500<small>por semana</small></span>{partes.promo}</div>
-            <div className="tzr-campo tzr-c-crew"><span className="tzr-campo-p"><i className="tzr-pdt" aria-hidden="true">P</i>2.500<small>una vez</small></span>
-              <section className="sec tn-sec tz-crew" id="tz-x-crew" aria-labelledby="tz-crew-t">
+            <div id="tz-x-promo" className="tzr-campo tzr-c-promo"><span className="tzr-campo-p">2.500<small>Puntos · una semana más</small></span>{partes.promo}</div>
+            <div className="tzr-campo tzr-c-crew" id="tz-x-crew"><span className="tzr-campo-p">2.500<small>Puntos · una vez</small></span>
+              <section className="sec tn-sec tz-crew" aria-labelledby="tz-crew-t">
                 <div className="sec-t"><h2 id="tz-crew-t">Tu crew</h2></div>
                 <p className="tz-crew-p">Arma la tuya: su nombre, su sigla, su logo y hasta 20 personas. Sube de tier con lo que juegan sus miembros.</p>
                 <a className="tz-b tz-crew-b" href="#/crews">Ir a Crews</a>
@@ -1241,7 +1263,7 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
       ) : null}
       {/* 🐉 el Dragón Drop del día, ABAJO DE TODO (26/11/2026, Dlx: «asegúrate de poner el drop diario de la tienda abajo de
           todo»): iba entre el probador y Precio por cabeza */}
-      <div onClick={clic} dangerouslySetInnerHTML={{ __html: drop }} />
+      <div className="tzr-verde" onClick={clic} dangerouslySetInnerHTML={{ __html: drop }} />
       <div onClick={clic} dangerouslySetInnerHTML={{ __html: barra }} />
       {hoja ? <div className="tz-capa" onClick={clic} onInput={cambio} onChange={cambio} dangerouslySetInnerHTML={{ __html: `<div class="tz-velo" data-acc="cerrar"></div><div class="tz-hoja">${hoja}</div>` }} /> : null}
     </div>

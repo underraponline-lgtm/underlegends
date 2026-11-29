@@ -740,24 +740,6 @@
 /* ── 29/11/2026: «Más con tus Puntos», al ritmo de arriba. Blanco (Se busca), los dos campos de color y la ropa en negro ── */
 .tzr .tz-mas{display:grid}
 .tzr #tz-x-cabezas{background:#F6F6F4;color:#030304;--fondo:#F6F6F4;--tinta:#030304;--linea:#030304;--suave:#D3D3CE;--gris:#55554F;--caja:#E9E9E5;--inv:#030304;--inv-tinta:#F6F6F6;--magenta-tx:#B80F5D}
-.tzr-campos{display:grid;gap:0}
-.tzr-campo{position:relative;padding:0 0 26px}
-.tzr-campo > .sec,.tzr-campo.sec{margin:0}
-.tzr-c-promo{background:#E41373;color:#FFFFFF;--fondo:#E41373;--tinta:#FFFFFF;--linea:#FFFFFF;--suave:#F07AAE;--gris:#FFE3EF;--caja:#C20F62;--inv:#FFFFFF;--inv-tinta:#030304;--magenta-tx:#FFFFFF}
-.tzr-c-crew{background:#29B298;color:#030304;--fondo:#29B298;--tinta:#030304;--linea:#030304;--suave:#7FD3C2;--gris:#0F3D34;--caja:#5CC7B2;--inv:#030304;--inv-tinta:#F6F6F6;--magenta-tx:#030304}
-.tzr-c-promo .tn-nota,.tzr-c-promo .tn-nota b{color:#FFFFFF}
-.tzr-c-promo .tn-nota.fuerte{background:#C20F62;border-color:#FFFFFF;color:#FFFFFF}
-.tzr-campo-p{position:absolute;top:22px;right:16px;z-index:1;display:inline-flex;align-items:center;gap:0;padding:8px 12px;background:#030304;color:#F6F6F6;border-radius:3px;font:900 22px/1 var(--tz-f);font-variant-numeric:tabular-nums}
-.tzr-campo-p small{margin-left:8px;font:700 12px/1 var(--tz-e);letter-spacing:.08em;text-transform:uppercase;color:#C9C9C4}
-.tzr-campo .sec-t{padding-right:230px}
-@media (max-width:599.98px){.tzr-campo .sec-t{padding-right:0;padding-top:58px}}
-.tzr-campo .sec-t h2{font-size:clamp(26px,3.4vw,40px)}
-.tzr-c-crew .tz-crew-b{background:#030304;color:#F6F6F6;box-shadow:5px 5px 0 #F6F6F4}
-@media (min-width:900px){
-  .tzr-campos{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tzr-campo{padding-bottom:36px}
-  .tzr-campo-p{top:34px;right:var(--gut,16px)}
-}
 /* la ropa: en la compu, una grilla (nada de costado); las fotos de verdad sobre negro, los dibujos sobre su papel */
 @media (min-width:900px){.tzr .tn-merch-rail{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));grid-auto-columns:auto;overflow:visible}}
 .tzr .tn-prenda-img img[src*="/ropa/"]{object-fit:contain;padding:8%;background:#030304}
@@ -795,3 +777,149 @@
   .tzr .tzr-cuerpo .rg-vis .tzr-dorso.grande{width:auto;height:min(82%,420px)}
   .tzr .tzr-vit .tz-hero{padding-bottom:36px}
 }@media (min-width:900px) and (max-width:1199.98px){.tzr-rel-v{padding:10px}.tzr-rel-t{font-size:15px}.tzr-rel-s{font-size:11.5px}}
+
+
+/* ═══ 29/11/2026: lo de abajo con el estilo de la maqueta aprobada (Dlx: «es simplemente el estilo… la parte de abajo, lo de
+   cabeza y los cuadros de abajo, lo de carteles»). Lo que dice cada parte no cambia: sólo cómo se ve ═══ */
+/* precio por cabeza: el título enorme sobre el papel, los carteles, y abajo «Ponerle precio» y «Cobrado» lado a lado */
+.tzr #tz-x-cabezas .tn-sec{padding-top:48px;padding-bottom:40px}
+.tzr #tz-x-cabezas .sec-t{display:grid;justify-items:start;gap:14px;padding-top:0;border-top:0}
+.tzr #tz-x-cabezas .sec-t h2{margin:0;max-width:9ch;font:900 clamp(56px,9vw,128px)/.84 var(--tz-f);font-stretch:125%;letter-spacing:-.02em;text-transform:uppercase;color:#030304}
+.tzr #tz-x-cabezas .tn-cierra{min-height:34px;padding:0 12px;font-size:14px}
+.tzr #tz-x-cabezas .tn-pasos li{font:600 17px/1.45 var(--tz-f)}
+.tzr #tz-x-cabezas .tn-h{font:900 22px/1 var(--tz-f);font-stretch:118%}
+.tzr #tz-x-cabezas .tn-busca{border:3px solid #030304;background:#FFFFFF;border-radius:3px}
+.tzr #tz-x-cabezas .tn-lista{gap:8px}
+.tzr #tz-x-cabezas .tn-c{grid-template-columns:44px minmax(0,1fr) auto;min-height:60px;padding:8px 10px;background:#E9E9E5;border:0;border-radius:3px}
+.tzr #tz-x-cabezas .tn-c .tn-cara{width:44px;height:44px}
+.tzr #tz-x-cabezas .tn-n b{font:800 17px/1.1 var(--tz-f)}
+.tzr #tz-x-cabezas .tn-n small{font:700 13px/1.2 var(--tz-e);letter-spacing:.04em;text-transform:uppercase;color:#55555C}
+.tzr #tz-x-cabezas .tn-v.sin{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;background:#030304;color:#F6F6F4;border-radius:3px;box-shadow:4px 4px 0 #29B298;font:800 14px/1 var(--tz-f);letter-spacing:.04em;opacity:1}
+.tzr #tz-x-cabezas .tn-c.on{background:#030304;color:#F6F6F4}
+/* «Cobrado»: cada cobro es un sticker negro un poco torcido, con lo cobrado en verde */
+.tzr #tz-x-cabezas .tn-libro{display:flex;flex-wrap:wrap;gap:10px;border-top:0}
+.tzr #tz-x-cabezas .tn-libro li{display:inline-grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;max-width:100%;padding:8px 12px 8px 8px;background:#030304;color:#F6F6F6;border:0;transform:rotate(var(--rot,0deg))}
+.tzr #tz-x-cabezas .tn-libro li:nth-child(5n+1){--rot:-2deg}.tzr #tz-x-cabezas .tn-libro li:nth-child(5n+2){--rot:1.5deg}.tzr #tz-x-cabezas .tn-libro li:nth-child(5n+3){--rot:-1deg}.tzr #tz-x-cabezas .tn-libro li:nth-child(5n+4){--rot:2deg}.tzr #tz-x-cabezas .tn-libro li:nth-child(5n){--rot:-1.5deg}
+.tzr #tz-x-cabezas .tn-libro-c .tn-lc{box-shadow:0 0 0 2px #030304}
+.tzr #tz-x-cabezas .tn-libro-t{font:800 15px/1.15 var(--tz-f);color:#F6F6F6}
+.tzr #tz-x-cabezas .tn-libro-t a,.tzr #tz-x-cabezas .tn-libro-t b{color:#F6F6F6}
+.tzr #tz-x-cabezas .tn-libro-t small{font:700 12px/1.1 var(--tz-e);letter-spacing:.05em;text-transform:uppercase;color:#A5A5A0}
+.tzr #tz-x-cabezas .tn-mas{padding:5px 7px;background:#29B298;color:#030304;font:800 17px/1 var(--tz-e)}
+@media (min-width:900px){.tzr #tz-x-cabezas .tn-sec{padding-top:64px}}
+
+/* tu promo y tu crew: dos cuadros, negro y blanco, con el título enorme, el precio grande abajo y su botón */
+.tzr-campos{display:grid;gap:0}
+.tzr-campo{display:flex;flex-direction:column;gap:14px;padding:36px 16px 40px}
+.tzr-campo .sec{display:contents}
+.tzr-campo .sec-t{order:1;padding:0;border:0}
+.tzr-campo .sec-t h2{margin:0;font:900 clamp(36px,4vw,56px)/.88 var(--tz-f);font-stretch:125%;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+.tzr-campo-p{order:2;display:grid;gap:2px;font:800 clamp(52px,5vw,72px)/.9 var(--tz-e);font-variant-numeric:tabular-nums}
+.tzr-campo-p small{font:700 13px/1.2 var(--tz-e);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.tzr-campo .sec > :not(.sec-t){order:3}
+.tzr-c-promo{background:#030304;color:#F6F6F6;--fondo:#030304;--tinta:#F6F6F6;--linea:#F6F6F6;--suave:#2A2A2E;--gris:#A5A5A0;--caja:#101012;--inv:#F6F6F6;--inv-tinta:#030304;--magenta-tx:#FF5FA2}
+.tzr-c-promo .tn-nota{color:#D9D9D4;margin:0}
+.tzr-c-promo .tn-nota b{color:#F6F6F6}
+.tzr-c-promo .tn-nota.fuerte{padding:12px 14px;background:#101012;border:2px solid #3A3A42;color:#D9D9D4}
+.tzr-c-crew{background:#F6F6F4;color:#030304;--fondo:#F6F6F4;--tinta:#030304;--linea:#030304;--suave:#D3D3CE;--gris:#55554F;--caja:#E9E9E5;--inv:#030304;--inv-tinta:#F6F6F6;--magenta-tx:#B80F5D;border-top:2px solid #030304}
+.tzr-c-crew .tz-crew-p{margin:0;font:600 16px/1.45 var(--tz-f)}
+.tzr-c-crew .tz-crew-b{background:#E41373;color:#FFFFFF;box-shadow:5px 5px 0 #030304}
+@media (min-width:900px){
+  .tzr-campos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tzr-campo{padding:56px var(--gut,32px) 56px}
+  .tzr-c-crew{border-top:0}
+}
+
+/* el Drop del día, abajo de todo, como el campo verde «Gratis hoy» */
+.tzr .tzr-verde{background:#29B298;color:#030304}
+.tzr .tzr-verde .tz-sec-drop{padding-top:40px;padding-bottom:44px}
+.tzr .tzr-verde .tz-drop{background:transparent;border:0;box-shadow:none;color:#030304}
+.tzr .tzr-verde .tz-drop-t b{font:900 clamp(34px,4.4vw,60px)/.9 var(--tz-f);font-stretch:125%;text-transform:uppercase;color:#030304}
+.tzr .tzr-verde .tz-drop-t span,.tzr .tzr-verde .tz-drop-t .tz-cambia{color:#0F3D34}
+.tzr .tzr-verde .tz-drop .tz-b{background:#030304;color:#F6F6F6;box-shadow:5px 5px 0 #E41373}
+
+/* 🖥️ «Tapado hoy» EN UNA PANTALLA (29/11/2026, Dlx: «que en este espacio quepa todo, sin tener que scrollear… y a la
+   derecha una señal que tienes tu drop diario gratis y un botón para desplazarte hacia ella con animación»).
+   Arriba, una sola franja: el título en una línea, el reloj y, a la derecha, la señal del Drop con su botón y la billetera.
+   Abajo, las cartas en dos filas y el panel: el alto de las cartas sale del alto de la pantalla (`--tzr-h`), el ancho de la
+   forma de la carta, y si no entra a lo ancho se achica (`cqw`) */
+.tzr-der{display:grid;gap:10px;justify-items:stretch}
+.tzr-ds{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 12px;padding:10px 12px;background:#030304;color:#F6F6F6;border-radius:4px;box-shadow:5px 5px 0 #29B298}
+.tzr-ds-ico{display:grid;place-items:center;width:58px;height:40px;animation:tzr-flota 2.4s ease-in-out infinite}
+.tzr-ds-ico svg{width:100%;height:100%}
+.tzr-ds.ya .tzr-ds-ico{animation:none;filter:grayscale(1);opacity:.6}
+.tzr-ds-t{display:grid;gap:2px;min-width:0}
+.tzr-ds-t b{font:900 17px/1 var(--tz-f);text-transform:uppercase;color:#F6F6F6}
+.tzr-ds-t small{font:700 12px/1.2 var(--tz-e);letter-spacing:.06em;text-transform:uppercase;color:#29B298}
+.tzr-ds.ya .tzr-ds-t small{color:#A5A5A0}
+.tzr-a-drop{grid-column:1 / -1;background:#29B298;color:#030304;white-space:nowrap}
+.tzr-ds.ya .tzr-a-drop{background:#F6F6F4}
+@keyframes tzr-flota{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+/* al llegar al Drop: un marco que late dos veces */
+.tzr .tz-drop.tzr-llega{animation:tzr-llega .8s cubic-bezier(.23,1,.32,1) 2}
+@keyframes tzr-llega{0%{box-shadow:0 0 0 0 rgba(3,3,4,.9)}100%{box-shadow:0 0 0 18px rgba(3,3,4,0)}}
+@media (prefers-reduced-motion:reduce){.tzr-ds-ico{animation:none}.tzr .tz-drop.tzr-llega{animation:none;outline:4px solid #030304}}
+.tzr-der .tzr-reloj{gap:6px}
+@media (min-width:900px){
+  .tzr .tzr-vit .tz-hero{padding:22px var(--gut) 26px;gap:18px}
+  .tzr .tzr-cab{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(240px,300px);align-items:end;gap:16px 24px}
+  .tzr-h{font-size:clamp(40px,3.6vw,58px);white-space:nowrap}
+  .tzr-sub{margin-top:8px;font-size:15px}
+  .tzr .tzr-cab .tzr-flap i{min-width:38px;height:52px;font-size:40px}
+  .tzr .tzr-cab .tzr-flap b{font-size:28px}
+  .tzr .tzr-cab .dq-bill{justify-self:end}
+  /* el cuerpo: alto fijo por la pantalla; las cartas en dos filas, el panel al lado del mismo alto */
+  /* ⚠️ la página va con zoom en las pantallas anchas (vivo.css: 1.1 / 1.2 / 1.35), y el alto de la pantalla no: se divide */
+  .tzr .tzr-vit{--tzr-z:1;--tzr-h:clamp(300px,calc(100svh / var(--tzr-z) - 290px),600px)}
+  .tzr-cuerpo{container-type:inline-size;height:var(--tzr-h);grid-template-columns:auto minmax(300px,1fr);gap:28px;align-items:stretch}
+  .tzr .dq-cajon{align-self:stretch;height:var(--tzr-h);display:block}
+  .tzr .dq-cajon-f{--hv:calc((var(--tzr-h) - (var(--fc,2) - 1) * 14px) / var(--fc,2));--fw:min(calc(var(--hv) * 150 / 219),calc((100cqw - 330px - 28px - (var(--cc,4) - 1) * 12px) / var(--cc,4)));
+    height:100%;flex:none;grid-template-columns:repeat(var(--cc,4),var(--fw));grid-auto-rows:auto;align-content:space-between;gap:14px 12px}
+  .tzr .dq-cajon-f > .dq-fu{grid-template-rows:auto auto auto;height:auto}
+  .tzr .dq-cajon-f > .dq-fu .dq-fu-v{width:var(--fw);height:calc(var(--fw) * 219 / 150);align-self:start}
+  .tzr .dq-fu-t{font-size:13px}.tzr .dq-fu-s{font-size:11.5px}
+  .tzr .dq-fu-v .ta-av{width:calc(var(--fw) * .62);height:calc(var(--fw) * .62)}.tzr .dq-fu-v .ta-carta{width:calc(var(--fw) * .5)}
+  .tzr-rel{align-self:start}
+  .tzr-rel-v{width:var(--fw);height:calc(var(--fw) * 219 / 150);box-sizing:border-box;padding:10px}
+  .tzr-rel-t{font-size:15px}.tzr-rel-s{font-size:11px}
+  /* el panel, compacto: la carta grande arriba y lo que dice abajo, sin pasarse del alto */
+  .tzr .tzr-cuerpo > .dq-main{height:var(--tzr-h);overflow:hidden}
+  .tzr .tzr-cuerpo .dq-vis{flex:1 1 auto;min-height:0;height:auto}
+  .tzr .tzr-cuerpo .rg-vis .tzr-dorso.grande{width:auto;height:min(80%,260px)}
+  .tzr .tzr-cuerpo .dq-vis{position:relative;overflow:hidden;padding:10px 0}
+  .tzr .tzr-cuerpo .dq-funda{height:100%;max-height:240px;width:auto;max-width:80%;aspect-ratio:1}
+  .tzr .tzr-cuerpo .dq-info h2{font-size:clamp(22px,2.2vw,30px)}
+  .tzr .tzr-cuerpo .dq-vis .dq-st,.tzr .tzr-cuerpo .dq-vis .rg-sello{zoom:.62}
+  .tzr .tzr-cuerpo .dq-info{flex:none;padding:14px 18px 16px;gap:8px}
+  .tzr .tzr-cuerpo .tz-hero-p{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tzr .tzr-cuerpo .rg-chances span{padding:4px 6px}
+  .tzr .tzr-cuerpo .dq-llevan{display:none}
+}
+@media (min-width:900px) and (max-width:1199.98px){
+  .tzr .tzr-vit{--tzr-h:clamp(300px,calc(100svh - 355px),600px)}
+  .tzr .tzr-cab{grid-template-columns:minmax(0,1fr) auto}
+  .tzr .tzr-cab .tzr-der{grid-column:1 / -1;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .tzr .tzr-cab .tzr-ds{grid-template-columns:auto minmax(0,1fr) auto}.tzr .tzr-cab .tzr-ds .tzr-a-drop{grid-column:auto}
+}
+@media (max-width:899.98px){
+  .tzr-der{margin-top:4px}
+  .tzr .tzr-cab .tzr-flap i{min-width:36px;height:50px;font-size:36px}
+  .tzr .tzr-cab .tzr-flap b{font-size:24px}
+}
+@media (min-width:1440px){.tzr .tzr-vit{--tzr-z:1.1}}
+@media (min-width:1680px){.tzr .tzr-vit{--tzr-z:1.2}}
+@media (min-width:2200px){.tzr .tzr-vit{--tzr-z:1.35}}
+/* (29/11) para que entre en una pantalla: el nombre y el precio de cada carta van en una franja negra ADENTRO de la carta, abajo
+   (las boca abajo ya dicen su Nº), los Puntos bajo el reloj y la señal del Drop compacta */
+.tzr-relcol{display:grid;gap:8px;justify-items:start}
+@media (min-width:900px){
+  .tzr .dq-cajon-f > .dq-fu{position:relative;gap:0}
+  .tzr .dq-cajon-f > .dq-fu:not(.rg-fu) .dq-fu-t,.tzr .dq-cajon-f > .dq-fu:not(.rg-fu) .dq-fu-s{position:absolute;left:5px;right:5px;z-index:2;margin:0;padding:0 7px;background:#030304;color:#F6F6F6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tzr .dq-cajon-f > .dq-fu:not(.rg-fu) .dq-fu-t{bottom:23px;padding-top:5px;font-size:12.5px;line-height:1.1}
+  .tzr .dq-cajon-f > .dq-fu:not(.rg-fu) .dq-fu-s{bottom:5px;padding-bottom:5px;font-size:11px;line-height:1.2;color:#C9C9C4}
+  .tzr .dq-cajon-f > .rg-fu .dq-fu-t,.tzr .dq-cajon-f > .rg-fu .dq-fu-s{display:none}
+  .tzr-relcol .dq-bill{justify-self:start}
+  .tzr-ds{padding:8px 10px;gap:6px 10px}
+  .tzr-ds-ico{width:46px;height:32px}
+  .tzr-ds-t b{font-size:15px}.tzr-ds-t small{font-size:11px}
+  .tzr-ds .tzr-a-drop{min-height:36px;padding-top:0;padding-bottom:0}
+}

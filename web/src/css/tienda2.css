@@ -177,33 +177,34 @@
 .app .tn-espera{margin-top:28px}
 .app .tn-espera .pronto-p{margin:14px 0 0}
 
-/* 🤠 SE BUSCA (29/11/2026, el remake): cada cabeza con precio es un cartel de recompensa. Papel crudo con tinta negra en
-   los dos temas (es un afiche: no cambia con la página), la cara en blanco y negro, y la más cara con su sello magenta */
-.tn-buscados-w{display:grid;gap:12px;margin-bottom:22px}
-.tn-buscados{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:18px 16px}
-.tn-cartel{position:relative;display:grid;justify-items:center;gap:6px;width:100%;padding:14px 12px 16px;background:#EFE8DA;color:#030304;border:3px solid #030304;border-radius:2px;box-shadow:5px 5px 0 #030304;font:inherit;cursor:pointer;text-align:center;transition:transform .14s cubic-bezier(.23,1,.32,1),box-shadow .14s cubic-bezier(.23,1,.32,1)}
-.tn-cartel-se{font:800 30px/.9 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding-bottom:6px;border-bottom:3px double #030304;width:100%}
-.tn-cartel-cara{display:grid;place-items:center;width:112px;height:112px;margin-top:4px;overflow:hidden;background:#030304;color:#EFE8DA;border:3px solid #030304;font:900 44px/1 Archivo,sans-serif}
-.tn-cartel-cara img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15)}
+/* 🤠 SE BUSCA (29/11/2026): el estilo de la maqueta aprobada («Carteles»). Carteles grandes y un poco torcidos, sin caja:
+   «SE BUSCA» enorme, la foto cuadrada en blanco y negro, el nombre, el número grande y «Puntos al que le gane». La más cara
+   lleva el sello magenta. Con los colores de la página (`--fondo`, `--tinta`): en la Tienda nueva el papel es blanco */
+.tn-buscados-w{display:grid;gap:14px;margin-bottom:26px}
+.tn-buscados{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.tn-buscados > li:nth-child(3n+1){--rot:-2.5deg}.tn-buscados > li:nth-child(3n+2){--rot:1.8deg}.tn-buscados > li:nth-child(3n){--rot:-1.2deg}
+.tn-cartel{position:relative;display:grid;justify-items:center;width:100%;padding:16px 16px 18px;background:var(--fondo);color:var(--tinta);border:0;font:inherit;cursor:pointer;text-align:center;transform:rotate(var(--rot,0deg));transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.tn-cartel-se{font:900 40px/.9 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.01em;text-transform:uppercase}
+.tn-cartel-cara{display:grid;place-items:center;width:100%;aspect-ratio:1;margin:12px 0;overflow:hidden;background:#2A2A30;color:#F6F6F4;font:900 72px/1 Archivo,sans-serif}
+.tn-cartel-cara img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2)}
 .tn-cartel-cara .ct-in{position:relative;display:block;width:100%;height:100%}
-.tn-cartel-n{display:inline-flex;align-items:center;gap:6px;max-width:100%;font:900 19px/1.1 Archivo,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+.tn-cartel-n{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;max-width:100%;font:900 30px/1 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase}
 .tn-cartel-n .tn-flag{flex:none}
-.tn-cartel-r{font:800 12px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4A4A46}
-.tn-cartel-v{display:inline-flex;align-items:center;font:900 30px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
-.tn-pdt{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;margin-right:6px;border-radius:50%;background:#F5C542;box-shadow:inset 0 0 0 2px #B88A12;color:#030304;font:900 11px/1 Archivo,sans-serif;font-style:normal}
-.tn-sello{position:absolute;top:44px;right:-8px;padding:5px 8px;border:3px solid #E41373;color:#E41373;background:#EFE8DA;font:800 14px/1 "Barlow Condensed","Arial Narrow",sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;transform:rotate(8deg)}
-.tn-cartel.on{box-shadow:6px 6px 0 #E41373;transform:translateY(-4px)}
-.tn-cartel:focus-visible{outline:3px solid #E41373;outline-offset:3px}
-@media (hover:hover) and (pointer:fine){.tn-cartel:not(.on):hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 #030304}}
-.tn-cartel:active{transform:scale(.98)}
+.tn-cartel-v{display:block;margin-top:8px;font:800 52px/.9 "Barlow Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+.tn-cartel-r{display:block;margin-top:4px;font:700 13px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+.tn-sello{position:absolute;right:-10px;top:84px;padding:8px 10px;border:4px solid #E41373;color:#E41373;background:var(--fondo);font:900 18px/1 Archivo,sans-serif;font-style:normal;text-transform:uppercase;transform:rotate(14deg)}
+.tn-cartel.on{transform:rotate(0deg) translateY(-6px);box-shadow:0 0 0 3px var(--tinta),8px 8px 0 #E41373}
+.tn-cartel:focus-visible{outline:3px solid #E41373;outline-offset:4px}
+@media (hover:hover) and (pointer:fine){.tn-cartel:not(.on):hover{transform:rotate(0deg) translateY(-4px)}}
+.tn-cartel:active{transform:rotate(var(--rot,0deg)) scale(.98)}
 .tn-buscados-w .tn-panel{border-top:2px solid var(--linea)}
 @media (max-width:599.98px){
-  .tn-buscados{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
-  .tn-cartel{padding:10px 8px 12px}
-  .tn-cartel-se{font-size:24px}
-  .tn-cartel-cara{width:84px;height:84px}
-  .tn-cartel-n{font-size:15px}
-  .tn-cartel-v{font-size:24px}
-  .tn-sello{top:36px;right:-6px;font-size:12px}
+  .tn-buscados{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .tn-buscados > li:nth-child(3):last-child{grid-column:1/-1;width:62%;justify-self:center}
+  .tn-cartel{padding:10px}
+  .tn-cartel-se{font-size:19px;white-space:nowrap}
+  .tn-cartel-n{font-size:15px;font-stretch:100%}
+  .tn-cartel-v{font-size:34px}
+  .tn-sello{font-size:12px;top:56px;padding:5px 6px;border-width:3px}
 }
-@media (prefers-reduced-motion:reduce){.tn-cartel,.tn-cartel.on{transition:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.tn-cartel,.tn-cartel.on{transition:none}}
