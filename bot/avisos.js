@@ -66,6 +66,8 @@ import * as GR from './grabados.js';
 import * as RG from './regreso.js';
 // 🛍️ la Tienda en el canal de DRA (28/11/2026): la vitrina de hoy y todo lo de la Tienda, editados. Apagado: bot/tienda_dc.js
 import * as TDC from './tienda_dc.js';
+// 🎯 la dinámica del día en 🎯˚┊dinamicas-y-retos de DRA (28/11/2026). Apagada: bot/dinamicas.js
+import * as DIN from './dinamicas.js';
 // ✅ verificarse en #verificate-aqui (28/11/2026): los AKA tomados, la historia, las invitaciones y los saludos
 import * as VD from './verificar_dc.js';
 import * as LIV from './ligas_vivo.js';
@@ -4032,7 +4034,7 @@ const RUTAS = {
   '/avisos/tienda-efectos': 'POST', '/avisos/tienda-efectos-acomodar': 'POST',
   '/avisos/tienda-arte': 'POST', '/avisos/tienda-arte-subir': 'POST', '/avisos/imagen-prueba': 'POST', '/avisos/tienda-uso': 'GET',
   // 🛍️ la Tienda en el canal de DRA (28/11/2026), con la clave del ciclo: prender, apagar, mirar (`bot/tienda_discord.py`)
-  '/avisos/tienda-discord': 'POST',
+  '/avisos/tienda-discord': 'POST', '/avisos/dinamica-dc': 'POST',
   // 🆕 el relanzamiento: cerrar varias y avisarle a su gente, con la clave del ciclo (`bot/crews_vivas.py --cerrar`).
   // ⚠️ Sin esta línea la ruta da 404 aunque su manejador exista: pasó el 29/10/2026
   '/avisos/crews-cerrar': 'POST',
@@ -7670,7 +7672,7 @@ export async function rutaAvisos(req, env, ruta) {
   }
   // 🌱 las 34 de antes, una vez: lo manda el ciclo, con su clave (`bot/crews_vivas.py --sembrar`); y 🪪 quiénes de las
   // crews no están verificados, cada corrida (`bot/crews_verificar.py`)
-  if (ruta === '/avisos/crews-sembrar' || ruta === '/avisos/crews-siglas' || ruta === '/avisos/crews-verificar' || ruta === '/avisos/crews-tiers' || ruta === '/avisos/crews-cerrar' || ruta === '/avisos/tienda-catalogo' || ruta === '/avisos/tienda-sobrepago' || ruta === '/avisos/tienda-efectos' || ruta === '/avisos/tienda-efectos-acomodar' || ruta === '/avisos/tienda-discord') {
+  if (ruta === '/avisos/crews-sembrar' || ruta === '/avisos/crews-siglas' || ruta === '/avisos/crews-verificar' || ruta === '/avisos/crews-tiers' || ruta === '/avisos/crews-cerrar' || ruta === '/avisos/tienda-catalogo' || ruta === '/avisos/tienda-sobrepago' || ruta === '/avisos/tienda-efectos' || ruta === '/avisos/tienda-efectos-acomodar' || ruta === '/avisos/tienda-discord' || ruta === '/avisos/dinamica-dc') {
     const k = req.headers.get('x-lg-ciclo') || '';
     if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
     const crudo = await req.text();
@@ -9374,6 +9376,8 @@ export async function vigilar(env, servidores, dueno, dormido) {
     dormido ? null : pedir('/ligas-vuelta', {}),
     // 🛍️ y la Tienda en el canal de DRA, cada 5 minutos (apagada, lee una fila y se va). Ver bot/tienda_dc.js
     dormido || new Date().getUTCMinutes() % 5 ? null : pedir('/tienda-dc-vuelta', {}),
+    // 🎯 y la dinámica del día (apagada, lee una fila y se va). Ver bot/dinamicas.js
+    dormido || new Date().getUTCMinutes() % 5 !== 2 ? null : pedir('/dinamica-dc-vuelta', {}),
   ]);
 }
 
@@ -11033,6 +11037,8 @@ export class Avisos {
       // 🛍️ la Tienda en el canal de DRA: la ruta del ciclo y la vuelta del vigía (sólo de adentro: no está en `RUTAS`)
       if (ruta === '/tienda-discord') { const r = await TDC.ruta(this, d, Date.now()); return json(r, r.estado || 200); }
       if (ruta === '/tienda-dc-vuelta') return json(await TDC.vuelta(this, Date.now()));
+      if (ruta === '/dinamica-dc') { const r = await DIN.ruta(this, d, Date.now()); return json(r, r.estado || 200); }
+      if (ruta === '/dinamica-dc-vuelta') return json(await DIN.vuelta(this, Date.now()));
       if (ruta === '/crew-dueno') {
         const r = CW.crewDueno(this, d);
         if (r.viejos) await this.borrarLogosCrew(r.viejos);

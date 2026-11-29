@@ -64,6 +64,8 @@ MODULOS = ('worker.js', 'avisos.js', 'llave_vivo.js', 'antiraid.js', 'crews.js',
            'premium_regalos.js',
            # 🔁 `regreso.js` desde el 28/11/2026 (revancha, «tu crew te reclama» y el push de «a tu hora»): worker.js y avisos.js
            'regreso.js',
+           # 🎯 `dinamicas.js` desde el 28/11/2026 (la dinámica del día en DRA): avisos.js
+           'dinamicas.js',
            # 🎫 `pase_dc.js` desde el 28/11/2026 (los botones del cartel de #pase-rapero): worker.js lo importa
            'pase_dc.js', 'foros.js',
            # 🎀 `deco.js` desde el 28/11/2026 (la decoración de DRA): la importan buzon_vista.js, recibidor.js, nuevos.js y pase_dc.js

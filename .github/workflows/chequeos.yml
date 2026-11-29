@@ -201,6 +201,8 @@ jobs:
           # topes de Discord, lo «pronto» nunca, las marcas y los precios, las galerías sin una enorme arriba, «Ver de cerca»— y
           # en el objeto con un Discord de mentira: apagada nada, prendida los diez en orden, después sólo edita lo que cambió
           node bot/tienda_dc_prueba.mjs
+          # 🎯 la dinámica del día en DRA (28/11/2026): la rotación, los 🔥 sin los propios, la mención afuera y la vuelta entera
+          node bot/dinamicas_prueba.mjs
 
       # 🗺️ `herramientas/que_pide_cada_carta.py --auto` (04/11/2026) dibuja las cuatro cartas y da rojo si una pide un dato que
       # `datos/campos_por_carta.json` no tiene, porque ese dato no redibuja nada. No escribe: volver a medir redibuja todas las

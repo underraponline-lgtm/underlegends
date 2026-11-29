@@ -49,6 +49,14 @@ FRANJAS = {
     'avisos': ('Tu buzón', 'Avisos', 'Sólo para ti'),
     'drop': ('Reclama tu', 'Drop', 'Uno gratis cada día'),
     'vitrina': ('La vitrina', 'De hoy', 'Cambia cada día'),
+    # 🎯 las siete de la dinámica del día (bot/dinamicas.js `DIAS`: la franja es `din-<k>`)
+    'din-pluma': ('Lunes', 'Pluma y Versos', 'Cuatro palabras, una rima'),
+    'din-rima': ('Martes', 'Rima con', 'Una palabra, tu barra'),
+    'din-completa': ('Miércoles', 'Completa', 'La barra a medias es tuya'),
+    'din-tema': ('Jueves', 'Tema del día', 'Cuatro barras'),
+    'din-punch': ('Viernes', 'Punchline', 'Remata con la palabra'),
+    'din-contesta': ('Sábado', 'Contéstale', 'Como en una batalla'),
+    'din-doble': ('Domingo', 'Doble sentido', 'Una palabra, dos lecturas'),
 }
 #: 🔲 los cuadritos (512×512) de los avisos que no traen una imagen de verdad: `clave: (palabra, chiquita)`. Una palabra
 #: corta: en Discord la miniatura se ve de ~80 px
@@ -381,7 +389,16 @@ def escribir_js(franjas, cuadros, piezas_v, piezas_ids, ruta=JS):
     return ruta
 
 
-def publicar():
+def piezas_de_hoy(ruta=JS):
+    """`(v, ids)` de las piezas que ya están en bot/buzon_img.js (para publicar sólo las franjas sin redibujarlas)."""
+    import re as _re
+    with open(ruta, encoding='utf-8') as f:
+        m = _re.search(r'export const PIEZAS = (\{.*?\});', f.read())
+    p = json.loads(m.group(1)) if m else {}
+    return str(p.get('v') or ''), list(p.get('ids') or [])
+
+
+def publicar(solo_franjas=False):
     import requests
     import tempfile
     import subir_cartas as SC
@@ -405,6 +422,11 @@ def publicar():
         nuevos += nuevo
         (franjas if k.startswith('franja-') else cuadros)[k.split('-', 1)[1]] = url
     print('   🪧 %d franjas y %d cuadritos en R2 (%d nuevos)' % (len(franjas), len(cuadros), nuevos))
+    if solo_franjas:
+        # (las piezas tardan ~40 min: 185 × 5 momentos de su animación; con `--franjas` quedan las que ya están)
+        v, ids = piezas_de_hoy()
+        print('   ✍️ %s (las %d piezas de antes, arte %s)' % (escribir_js(franjas, cuadros, v, ids), len(ids), v))
+        return 0
     arte, cat, v = _pedir_tienda()
     ids = sorted(i for i in cat.get('piezas', {}) if i in (arte.get('p') or {}))
     with tempfile.TemporaryDirectory() as tmp:
@@ -480,7 +502,7 @@ def main():
     if '--auto' in sys.argv:
         return 1 if _self_check() else 0
     if '--publicar' in sys.argv:
-        return publicar()
+        return publicar('--franjas' in sys.argv)
     if '--vista' in sys.argv:
         i = sys.argv.index('--vista')
         return vista(sys.argv[i + 1] if i + 1 < len(sys.argv) else CARPETA)

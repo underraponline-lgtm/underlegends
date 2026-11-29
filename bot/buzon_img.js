@@ -2,6 +2,13 @@
 // R2. Sin una, el mensaje sale sin esa pieza (nunca una imagen rota). Ver bot/buzon_img.py.
 export const FRANJAS = {
   "avisos": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-franja-avisos-8d6b9e5547.png",
+  "din-completa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-franja-din-completa-6885512f42.png",
+  "din-contesta": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-franja-din-contesta-3c9fc7d2ce.png",
+  "din-doble": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-franja-din-doble-fd007e45dd.png",
+  "din-pluma": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-franja-din-pluma-fc463f1414.png",
+  "din-punch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-franja-din-punch-68007ffa2e.png",
+  "din-rima": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-franja-din-rima-da7172b6df.png",
+  "din-tema": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-franja-din-tema-058e98280f.png",
   "drop": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-franja-drop-2c6f3adbc0.png",
   "vitrina": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-franja-vitrina-dccecc05c1.png"
 };
