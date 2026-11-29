@@ -15,13 +15,13 @@
    "titulo": "[DDA] Desierto de Atacama"
   },
   "Follombia": {
-   "firma": "b568a41a16da62d8",
+   "firma": "fa824c6479ffc7eb",
    "hilo": "1576364789414895828",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-6e8b57d214.png",
    "img_h": "6e8b57d214",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2026-11-28T23:34:29Z",
+   "t": "2026-11-29T18:04:08Z",
    "tags": [
     "1576364129806192691"
    ],
@@ -54,13 +54,13 @@
    "titulo": "[MTR] METRICOS"
   },
   "Rap tico": {
-   "firma": "499e59a5649ab6cc",
+   "firma": "18e40bdabdd992f6",
    "hilo": "1576364950174044361",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/raptico-b73c027855.png",
    "img_h": "b73c027855",
    "mas": [],
    "msg": "1576364950174044361",
-   "t": "2026-11-28T23:34:44Z",
+   "t": "2026-11-29T18:04:10Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -104,16 +104,16 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "380c4034b1baaf21",
+ "info_h": "627530a48d8d3b8e",
  "ligas": {
   "ceu-fms-ceuta": {
-   "firma": "34abeb327af28b08",
+   "firma": "077fa372b850c159",
    "hilo": "1576364286765301810",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/ceufmsceuta-50977dca38.png",
    "img_h": "50977dca38",
    "mas": [],
    "msg": "1576364286765301810",
-   "t": "2026-11-29T16:40:06Z",
+   "t": "2026-11-29T18:04:06Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721725",
@@ -404,13 +404,13 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "a3a7e850f518a593",
+   "firma": "e167fd8af6f1c858",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-51089b69d7.png",
    "img_h": "51089b69d7",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-11-29T16:40:11Z",
+   "t": "2026-11-29T18:04:12Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -510,13 +510,13 @@
    "titulo": "[UFL] Under Freestyle Legion"
   },
   "URBF": {
-   "firma": "3170d0b68a56f569",
+   "firma": "ee5a9b80948ed4e2",
    "hilo": "1576365251329401042",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/urbf-5179b147fb.png",
    "img_h": "5179b147fb",
    "mas": [],
    "msg": "1576365251329401042",
-   "t": "2026-11-28T22:32:45Z",
+   "t": "2026-11-29T18:04:15Z",
    "tags": [
     "1501024626937954375",
     "1576364121161732117"
@@ -524,13 +524,13 @@
    "titulo": "[URB] Urban Freestyle"
   },
   "WOF": {
-   "firma": "e7c6a82ece4c25cb",
+   "firma": "7af12f6e1db1b879",
    "hilo": "1576365633921359965",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/wof-6ccadab8fe.png",
    "img_h": "6ccadab8fe",
    "mas": [],
    "msg": "1576365633921359965",
-   "t": "2026-11-29T16:40:13Z",
+   "t": "2026-11-29T18:04:17Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -550,5 +550,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-11-29T16:40:14Z"
+ "t": "2026-11-29T18:04:18Z"
 }
