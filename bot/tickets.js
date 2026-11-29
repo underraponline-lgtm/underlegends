@@ -24,7 +24,18 @@ export const TRANSCRIPCIONES = '1516391764523483206';    // reportes → TRANSCR
 export const ROL_STAFF = '1222421810495098900';          // ⚙️ Staff de DRA
 export const DLX = '739338101603696681';
 export const ESTADO = 'tickets_dc';                      // `{panel: {canal, msg}}`
+//: 💬 los canales que nombran los textos (Dlx, 29/11/2026: «asegúrate de que otros textos mencionen los canales también»)
+export const CANAL_QUEJAS = '1501082427605516338';       // 〘🚨〙quejas, en 🏛️ SALÓN
+export const CANAL_DUDAS = '1575818681055846420';        // 💡˚┊dudas
+export const CANAL_GUIA = '1506094465691947038';         // •「🧭」tutorial-guia
 export const MAX_ABIERTOS = 2;
+//: 🛡️ CONTRA EL ABUSO (Dlx, 29/11/2026: «mete cooldown o algo para evitar abuso en general»): entre un ticket y otro de la
+//: misma persona, cuántos por día, cuántos por hora entre todos (un raid llenaría el canal de hilos) y cada cuánto se
+//: puede pedir la transcripción de un mismo ticket (lee el hilo entero y sube un archivo)
+export const ENTRE_MS = 10 * 60 * 1000;
+export const DIA_MAX = 4;
+export const HORA_MAX_TODOS = 20;
+export const TR_ENTRE_MS = 10 * 60 * 1000;
 export const R2 = 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev';
 //: la franja del panel (la dibuja `bot/tickets.py --imagenes`, con el estilo de los carteles de DRA)
 export const IMG = { franja: 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/ticket-franja-44e9586d91.png' };
@@ -41,7 +52,9 @@ export const TIPOS = {
     ['quien', '¿De dónde vienes? (opcional)', 'Tu servidor, marca o comunidad, con su link', 1, 200, false]] },
   duda: { n: 'Dudas e inquietudes', e: '❓', d: 'Preguntas sobre el servidor o la Liga', q: [
     ['que', '¿Cuál es tu duda?', 'Pregunta lo que quieras: lo vemos con calma', 2, 1000, true]] },
-  ev: { n: 'Quejas de eventos', e: '📢', d: 'Un problema en un evento o una competencia', q: [
+  // 📢 las quejas de eventos tienen su propio canal (〘🚨〙quejas, en 🏛️ SALÓN: «es más complejo»): el menú la deja y manda
+  // ahí (`canal`); el formulario queda por si alguna vez vuelve
+  ev: { n: 'Quejas de eventos', e: '📢', d: 'Un problema en un evento o una competencia', canal: CANAL_QUEJAS, q: [
     ['evento', '¿Qué evento?', 'Su nombre, el servidor y el día', 1, 150, true],
     ['que', '¿Qué pasó?', 'Qué salió mal: un resultado, un jurado, una llave…', 2, 1000, true],
     ['pruebas', 'Pruebas (opcional)', 'Links a capturas, al video o a los mensajes', 2, 400, false]] },
@@ -80,8 +93,9 @@ export const MENU = 'tk:p';
 export const TXT_PANEL = '## 🎫 Centro de soporte de DRA\n'
   + '¿Necesitas ayuda del staff? Elige abajo de qué se trata y cuéntanos en un formulario corto. Se abre un **hilo privado** '
   + 'sólo para ti y el staff.\n\n'
-  + Object.values(TIPOS).map((t) => '- ' + t.e + ' **' + t.n + '**: ' + t.d.charAt(0).toLowerCase() + t.d.slice(1)).join('\n')
-  + '\n\n-# Para una duda rápida también está la Guía de la página.';
+  + Object.values(TIPOS).map((t) => '- ' + t.e + ' **' + t.n + '**: ' + (t.canal ? 'van en <#' + t.canal + '>, en la categoría del Salón'
+    : t.d.charAt(0).toLowerCase() + t.d.slice(1))).join('\n')
+  + '\n\n-# ¿Una duda rápida? Pregunta en <#' + CANAL_DUDAS + '> o mira <#' + CANAL_GUIA + '>. Un ticket cada 10 minutos, hasta ' + DIA_MAX + ' por día.';
 /** El panel: la franja, el texto, el menú de los tipos y el link a la Guía. Pura. */
 export function panelMsg(img = IMG) {
   return { flags: V.V2, allowed_mentions: { parse: [] }, components: [
@@ -201,6 +215,8 @@ export function tablas(sql) {
   sql.exec('CREATE TABLE IF NOT EXISTS tickets (hilo TEXT PRIMARY KEY, quien TEXT NOT NULL, tipo TEXT NOT NULL, r TEXT, contra TEXT, '
     + "nombre TEXT, t INTEGER NOT NULL, estado TEXT NOT NULL DEFAULT 'a', staff TEXT, log TEXT, por TEXT, nota INTEGER, tc INTEGER)");
   sql.exec('CREATE INDEX IF NOT EXISTS tickets_quien ON tickets (quien, estado)');
+  // 🛡️ cuándo se pidió la última transcripción de cada ticket
+  try { sql.exec('ALTER TABLE tickets ADD COLUMN trt INTEGER'); } catch (e) { /* ya estaba */ }
 }
 const fila1 = (sql, q, ...a) => sql.exec(q, ...a).toArray()[0] || null;
 function uno(o, hilo) {
@@ -211,13 +227,42 @@ function uno(o, hilo) {
   try { staff = JSON.parse(x.staff || '[]'); } catch (e) { staff = []; }
   return Object.assign({}, x, { r, staff });
 }
-/** `/ticket-puede`: `{quien, tipo}` → `{ok}`, o `{ya: hilo}` (uno abierto de ese tipo) o `{muchos: n}` */
-export function puede(o, d) {
-  const xs = o.sql.exec("SELECT hilo, tipo FROM tickets WHERE quien = ? AND estado = 'a'", String(d.quien || '')).toArray();
+/**
+ * `/ticket-puede`: `{quien, tipo, reabrir?}` → `{ok}`, o por qué no: `{ya: hilo}` (uno abierto de ese tipo), `{muchos: n}`,
+ * y con 🛡️ los topes (no al reabrir uno suyo): `{espera: ms}` (10 min entre uno y otro), `{dia: n}` y `{lleno: true}`
+ * (20 por hora entre todos).
+ */
+export function puede(o, d, ahora = Date.now()) {
+  const quien = String(d.quien || '');
+  const xs = o.sql.exec("SELECT hilo, tipo FROM tickets WHERE quien = ? AND estado = 'a'", quien).toArray();
   const ya = xs.find((x) => x.tipo === d.tipo);
   if (ya) return { ya: ya.hilo };
   if (xs.length >= MAX_ABIERTOS) return { muchos: xs.length, hilos: xs.map((x) => x.hilo) };
+  if (d.reabrir) return { ok: true };
+  const ult = fila1(o.sql, 'SELECT MAX(t) AS t FROM tickets WHERE quien = ?', quien);
+  if (ult && ult.t && ahora - ult.t < ENTRE_MS) return { espera: ENTRE_MS - (ahora - ult.t) };
+  const dia = fila1(o.sql, 'SELECT COUNT(*) AS n FROM tickets WHERE quien = ? AND t > ?', quien, ahora - 24 * 3600 * 1000);
+  if (dia && dia.n >= DIA_MAX) return { dia: dia.n };
+  const hora = fila1(o.sql, 'SELECT COUNT(*) AS n FROM tickets WHERE t > ?', ahora - 3600 * 1000);
+  if (hora && hora.n >= HORA_MAX_TODOS) return { lleno: true };
   return { ok: true };
+}
+/** `/ticket-tr`: `{hilo}` → `{ok}` y anota la hora, o `{espera: ms}` si se pidió hace menos de 10 minutos */
+export function pedirTr(o, d, ahora = Date.now()) {
+  const x = fila1(o.sql, 'SELECT trt FROM tickets WHERE hilo = ?', String(d.hilo || ''));
+  if (!x) return { error: 'no está' };
+  if (x.trt && ahora - x.trt < TR_ENTRE_MS) return { espera: TR_ENTRE_MS - (ahora - x.trt) };
+  o.sql.exec('UPDATE tickets SET trt = ? WHERE hilo = ?', ahora, String(d.hilo));
+  return { ok: true };
+}
+/** El «no» de `puede()` en palabras, o '' si puede. Pura. */
+export function porQueNo(p) {
+  if (!p || p.ok) return '';
+  if (p.muchos) return 'Ya tienes ' + p.muchos + ' tickets abiertos: cierra uno para abrir otro.';
+  if (p.espera) return '⏳ Acabas de abrir un ticket: espera ' + Math.ceil(p.espera / 60000) + ' min para abrir otro.';
+  if (p.dia) return 'Ya abriste ' + p.dia + ' tickets hoy: vuelve mañana, o escribe en los que tienes.';
+  if (p.lleno) return 'Hay muchos tickets en esta hora: prueba en un rato. Si es urgente, escribe en <#' + CANAL_DUDAS + '>.';
+  return 'No pude revisarlo: prueba de nuevo en un minuto.';
 }
 /** `/ticket-nuevo`: `{hilo, quien, tipo, r, contra, nombre}` */
 export function nuevo(o, d, ahora = Date.now()) {
@@ -263,7 +308,8 @@ export function limpiar(o, ahora = Date.now()) {
 export function olvidar(o, quien) { o.sql.exec('DELETE FROM tickets WHERE quien = ?', String(quien)); }
 export function mudar(o, viejo, nuevo_) { o.sql.exec('UPDATE tickets SET quien = ? WHERE quien = ?', String(nuevo_), String(viejo)); }
 export function rutaObjeto(o, ruta, d, ahora = Date.now()) {
-  if (ruta === '/ticket-puede') return puede(o, d);
+  if (ruta === '/ticket-puede') return puede(o, d, ahora);
+  if (ruta === '/ticket-tr') return pedirTr(o, d, ahora);
   if (ruta === '/ticket-nuevo') return nuevo(o, d, ahora);
   if (ruta === '/ticket-log') return log(o, d);
   if (ruta === '/ticket-atender') return atender(o, d);
@@ -342,9 +388,15 @@ export async function componente(i, env, ctx) {
   if (cid === MENU) {
     const tipo = String(((i.data && i.data.values) || [])[0] || '');
     if (!esTipo(tipo)) return responder(4, V.avisoMsg('Elige un tipo del menú.'));
+    // 📢 las quejas de eventos: a su canal, sin ticket
+    if (TIPOS[tipo].canal) {
+      return responder(4, V.avisoMsg(TIPOS[tipo].e + ' Las **' + TIPOS[tipo].n.toLowerCase() + '** tienen su propio canal: <#' + TIPOS[tipo].canal
+        + '>, en la categoría del Salón. Ahí las ve el staff de los eventos, con lo que hace falta para revisarlas.',
+      [V.enlace('Ir al canal de quejas', 'https://discord.com/channels/' + GUILD_DRA + '/' + TIPOS[tipo].canal, '🚨')]));
+    }
     const p = await alObjeto(env, 'ticket-puede', { quien: yo, tipo });
     if (p && p.ya) return responder(4, V.avisoMsg('Ya tienes un ticket abierto de eso: escribe ahí.', [V.enlace('Ir a mi ticket', 'https://discord.com/channels/' + GUILD_DRA + '/' + p.ya, '🔗')]));
-    if (p && p.muchos) return responder(4, V.avisoMsg('Ya tienes ' + p.muchos + ' tickets abiertos: cierra uno para abrir otro.'));
+    if (p && !p.ok) return responder(4, V.avisoMsg(porQueNo(p)));
     return responder(9, modalMsg(tipo).data);
   }
   if (!esId(hilo)) return responder(4, V.avisoMsg('Ese botón ya no está.'));
@@ -377,7 +429,7 @@ export async function componente(i, env, ctx) {
   if (que === 'o') {
     if (!dueno && !staff) return responder(4, V.avisoMsg('Sólo quien lo abrió o el staff lo reabre.'));
     if (tk.estado !== 'c') return responder(4, V.avisoMsg(tk.estado === 'a' ? 'Ya está abierto.' : 'Ese ticket ya no está.'));
-    const p = dueno ? await alObjeto(env, 'ticket-puede', { quien: yo, tipo: '-' }) : { ok: true };
+    const p = dueno ? await alObjeto(env, 'ticket-puede', { quien: yo, tipo: '-', reabrir: true }) : { ok: true };
     if (p && p.muchos) return responder(4, V.avisoMsg('Ya tienes ' + p.muchos + ' tickets abiertos: cierra uno para reabrir éste.'));
     await discord(env, 'PATCH', '/channels/' + hilo, { archived: false, locked: false });
     const r = await alObjeto(env, 'ticket-estado', { hilo, estado: 'a', por: yo });
@@ -397,6 +449,8 @@ export async function componente(i, env, ctx) {
   }
   if (que === 'tr') {
     if (!dueno && !staff) return responder(4, V.avisoMsg('Sólo quien lo abrió o el staff piden la transcripción.'));
+    const pt = await alObjeto(env, 'ticket-tr', { hilo });
+    if (pt && pt.espera) return responder(4, V.avisoMsg('⏳ La transcripción de este ticket se pidió hace poco: prueba en ' + Math.ceil(pt.espera / 60000) + ' min.'));
     // tarda: «pensando…» sólo para él, y el archivo llega como respuesta (efímera, NUNCA por DM)
     luego(ctx, (async () => {
       const txt = await guardarTranscripcion(env, tk, yo, 'pedida');
@@ -444,7 +498,7 @@ export function enviarModal(i, env, ctx, ahora = Date.now()) {
 export async function abrir(env, yo, nombre, tipo, f, ahora = Date.now()) {
   const p = await alObjeto(env, 'ticket-puede', { quien: yo, tipo });
   if (p && p.ya) return V.avisoMsg('Ya tienes un ticket abierto de eso: escribe ahí.', [V.enlace('Ir a mi ticket', 'https://discord.com/channels/' + GUILD_DRA + '/' + p.ya, '🔗')]);
-  if (p && p.muchos) return V.avisoMsg('Ya tienes ' + p.muchos + ' tickets abiertos: cierra uno para abrir otro.');
+  if (p && !p.ok) return V.avisoMsg(porQueNo(p));
   const h = await discord(env, 'POST', '/channels/' + CANAL + '/threads', { name: nombreHilo(tipo, nombre), type: 12, invitable: false, auto_archive_duration: 10080 });
   if (!h || !esId(h.id)) return null;
   await discord(env, 'PUT', '/channels/' + h.id + '/thread-members/' + yo);

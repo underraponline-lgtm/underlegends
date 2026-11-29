@@ -21,6 +21,8 @@ const pn = T.panelMsg();
 ok(!entra(pn) && (pn.flags & V.V2) && todos(pn).find((c) => c.type === 3).options.map((o) => o.value).join() === 'rep,col,duda,ev,web,ape',
   'el panel: los seis tipos en el menú, dentro de los topes', entra(pn));
 ok(!/—/.test(textos(pn)) && textos(pn).includes('hilo privado'), 'el texto: un hilo privado, sin rayas largas');
+ok(textos(pn).includes('<#' + T.CANAL_QUEJAS + '>') && textos(pn).includes('<#' + T.CANAL_DUDAS + '>') && textos(pn).includes('<#' + T.CANAL_GUIA + '>'),
+  'el panel nombra los canales: quejas (Salón), dudas y la guía');
 for (const k of Object.keys(T.TIPOS)) {
   const m = T.modalMsg(k).data;
   ok(m.components.length <= 5 && m.title.length <= 45 && m.components.every((c) => c.label.length <= 45 && (c.component.placeholder || '').length <= 100
@@ -47,9 +49,10 @@ else {
   const o = { sql, leer: (k) => (est.has(k) ? JSON.parse(JSON.stringify(est.get(k))) : null), guardar: (k, v) => est.set(k, JSON.parse(JSON.stringify(v))) };
   T.tablas(sql);
   const AHORA = Date.UTC(2026, 10, 30, 18, 0);
+  let reloj = AHORA;
   const env = { DISCORD_TOKEN: 'tk', AVISOS: { idFromName: () => 'liga', get: () => ({ fetch: async (url, op) => {
     const ruta = '/' + String(url).split('https://avisos/')[1];
-    return new Response(JSON.stringify(T.rutaObjeto(o, ruta, JSON.parse(op.body || '{}'), AHORA) || { error: 'ruta' }));
+    return new Response(JSON.stringify(T.rutaObjeto(o, ruta, JSON.parse(op.body || '{}'), reloj) || { error: 'ruta' }));
   } }) } };
   const dc = [];
   let nId = 0;
@@ -94,13 +97,33 @@ else {
   const ed = [...dc].reverse().find((x) => x.u.endsWith('/messages/@original'));
   ok(ed && JSON.stringify(ed.cuerpo).includes('<#' + H + '>'), 'y a la persona: el link a su ticket');
 
+  // 📢 quejas de eventos: a su canal, sin formulario ni ticket
+  r = await json(T.componente(Object.assign(boton(QUIEN, T.MENU), { data: { custom_id: T.MENU, values: ['ev'] } }), env, ctx));
+  ok(r.type === 4 && (r.data.flags & V.EFIMERO) && JSON.stringify(r).includes('<#' + T.CANAL_QUEJAS + '>') && JSON.stringify(r).includes('/' + T.CANAL_QUEJAS),
+    '«Quejas de eventos»: un efímero que manda a 〘🚨〙quejas (mencionado y con botón), sin ticket');
+
+  // 🛡️ 10 minutos entre uno y otro
+  r = await json(T.componente(Object.assign(boton(QUIEN, T.MENU), { data: { custom_id: T.MENU, values: ['duda'] } }), env, ctx));
+  ok(r.type === 4 && JSON.stringify(r).includes('espera 10 min'), '🛡️ otro ticket enseguida: «espera 10 min»', JSON.stringify(r).slice(0, 200));
+  reloj += 11 * 60 * 1000;
+
   // uno por tipo, dos en total
   r = await json(T.componente(Object.assign(boton(QUIEN, T.MENU), { data: { custom_id: T.MENU, values: ['rep'] } }), env, ctx));
   ok(r.type === 4 && JSON.stringify(r).includes('Ya tienes un ticket abierto de eso'), 'otro del mismo tipo: lo lleva al que ya está');
   await json(T.enviarModal(envio('duda', { que: '¿Cómo subo de rango?' }), env, ctx, AHORA));
   await quieto();
+  reloj += 11 * 60 * 1000;
   r = await json(T.componente(Object.assign(boton(QUIEN, T.MENU), { data: { custom_id: T.MENU, values: ['web'] } }), env, ctx));
   ok(JSON.stringify(r).includes('2 tickets abiertos'), 'con dos abiertos, un tercero no');
+  // 🛡️ los topes, en el objeto
+  ok(T.puede(o, { quien: OTRO, tipo: 'duda' }, reloj).ok, 'alguien sin tickets: puede');
+  for (let k = 0; k < T.DIA_MAX; k++) T.nuevo(o, { hilo: '88000000000000' + String(k).padStart(4, '0'), quien: OTRO, tipo: 'col', r: {} }, reloj - (k + 1) * 3 * 3600 * 1000);
+  sql.exec("UPDATE tickets SET estado = 'c' WHERE quien = ?", OTRO);
+  ok(T.puede(o, { quien: OTRO, tipo: 'duda' }, reloj).dia === T.DIA_MAX && T.porQueNo({ dia: 4 }).includes('vuelve mañana'), '🛡️ ' + T.DIA_MAX + ' en el día: hasta mañana');
+  for (let k = 0; k < T.HORA_MAX_TODOS; k++) T.nuevo(o, { hilo: '89000000000000' + String(k).padStart(4, '0'), quien: '7000000000000000' + String(k).padStart(2, '0'), tipo: 'duda', r: {} }, reloj - 60000);
+  ok(T.puede(o, { quien: MALO, tipo: 'duda' }, reloj).lleno && T.porQueNo({ lleno: true }).includes('<#' + T.CANAL_DUDAS + '>'),
+    '🛡️ ' + T.HORA_MAX_TODOS + ' en la hora entre todos (un raid): nadie más, y se manda a dudas');
+  ok(T.puede(o, { quien: QUIEN, tipo: '-', reabrir: true }, reloj).muchos === 2, 'reabrir uno suyo no cuenta como abrir otro (sólo el tope de abiertos)');
 
   // atender
   r = await json(T.componente(boton(OTRO, 'tk:at:' + H), env, ctx));
@@ -143,6 +166,8 @@ else {
   const resp = dc.slice(n1).find((x) => x.u.startsWith('https://discord.com/api/v10/webhooks/app/tok2/messages/@original') || x.u.includes('/webhooks/app/tok2/messages/@original'));
   ok(r.type === 5 && (r.data.flags & V.EFIMERO) && resp && resp.metodo === 'PATCH' && resp.cuerpo.archivo.includes('Lo vemos')
     && !dc.slice(n1).some((x) => /\/users\/@me\/channels/.test(x.u)), 'la transcripción a quien la pide: un archivo, sólo para él (nunca por DM)');
+  r = await json(T.componente(boton(QUIEN, 'tk:tr:' + H), env, ctx));
+  ok(r.type === 4 && JSON.stringify(r).includes('se pidió hace poco'), '🛡️ otra transcripción enseguida: espera');
 
   // eliminar
   r = await json(T.componente(boton(QUIEN, 'tk:d:' + H), env, ctx));

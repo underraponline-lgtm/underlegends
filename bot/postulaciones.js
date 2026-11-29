@@ -32,6 +32,14 @@ export const KV_SV = 'postula:sv';                       // la lista que arma el
 export const DIA = 24 * 3600 * 1000;
 export const VIDA_MS = 90 * DIA;                         // las respuestas, 90 días
 export const DE_NUEVO_MS = 30 * DIA;                     // una abierta por puesto; sin respuesta, se puede otra a los 30 días
+//: 🛡️ contra el abuso (Dlx, 29/11/2026: «mete cooldown o algo para evitar abuso en general»): 10 min entre una y otra de
+//: la misma persona, 3 por día, y 30 por hora entre todos (cada una puede llegar a varios servidores a la vez)
+export const ENTRE_MS = 10 * 60 * 1000;
+export const DIA_MAX = 3;
+export const HORA_MAX_TODOS = 30;
+//: 💬 los canales que nombran los textos
+export const CANAL_VERIFICAR = '1506094409438199988';    // •「✅」verificate-aqui
+export const CANAL_TICKETS = '1498326838576156904';      // 🎟️˚┊ticket-soporte
 export const R2 = 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev';
 //: las imágenes del panel (las dibuja `bot/postulaciones.py --imagenes`, con el estilo de los carteles de DRA)
 export const IMG = { franja: 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/postula-franja-d707c4b72b.png', cartel: 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/postula-cartel-de971d69ba.png' };
@@ -81,7 +89,8 @@ export const TXT_PANEL = '## 📋 Centro de postulaciones de DRA\n'
   + '¿Quieres ser parte del equipo que hace la Liga? Elige abajo a qué te postulas: es un formulario corto.\n\n'
   + Object.values(PUESTOS).map((p) => '- ' + p.e + ' **' + p.n + '**: ' + p.d.toLowerCase()).join('\n') + '\n\n'
   + '🌎 **Una postulación, todos los servidores.** Al final eliges si la mandas sólo a DRA o también a los servidores de la '
-  + 'Liga que tienen las postulaciones abiertas. Cada uno decide la suya.';
+  + 'Liga que tienen las postulaciones abiertas. Cada uno decide la suya.\n'
+  + '-# Primero verifícate en <#' + CANAL_VERIFICAR + '>. ¿Dudas? <#' + CANAL_TICKETS + '>.';
 /** El mensaje del panel: la franja, el texto, el cartel, el menú de los puestos y los dos botones. Pura. */
 export function panelMsg(img = IMG) {
   return {
@@ -98,14 +107,14 @@ export function panelMsg(img = IMG) {
 /** «¿Cómo postularse?» (efímero). `n`: a cuántos servidores más llega hoy. Pura. */
 export function comoMsg(n = 0) {
   return V.mensaje({ color: V.COLOR.mag, efimero: true, dentro: [V.T('### 📝 ¿Cómo postularse?\n'
-    + '1. Verifícate en DRA (el rol Miembro): la postulación va con tu AKA y tu país del padrón.\n'
+    + '1. Verifícate en <#' + CANAL_VERIFICAR + '> (el rol Miembro): la postulación va con tu AKA y tu país del padrón.\n'
     + '2. Elige el puesto en el menú y responde el formulario: tu experiencia, tu disponibilidad, por qué quieres entrar y '
     + 'una pregunta del puesto.\n'
     + '3. Al final eliges **sólo DRA** o **DRA y ' + (n > 0 ? n + ' servidores más' : 'los demás servidores') + '** de la Liga '
     + 'con postulaciones abiertas.\n'
     + '4. El staff de cada servidor la revisa y decide. Las respuestas te llegan a tu campana y a tu hilo 📬 de avisos, '
     + 'y si te aceptan en varios, eliges dónde tomas el rol.\n'
-    + '-# Una postulación abierta por puesto. Sin respuesta, puedes volver a mandarla a los 30 días.')] });
+    + '-# Una postulación abierta por puesto, hasta ' + DIA_MAX + ' por día. ¿Dudas? Abre un ticket en <#' + CANAL_TICKETS + '>.')] });
 }
 /** «Beneficios» (efímero). ⚠️ Lo que dice tiene que ser cierto hoy. Pura.
  *  🌐 El Staff de la página tiene MÁS que el resto (Dlx, 29/11/2026: «que los de la página web tengan más beneficios que
@@ -290,12 +299,31 @@ function abierta(o, quien, puesto, ahora) {
   }
   return 0;
 }
+/** 🛡️ Los topes contra el abuso: `{espera: ms}`, `{dia: n}` o `{lleno: true}`; null si puede. */
+export function topes(o, quien, ahora = Date.now()) {
+  const ult = fila1(o.sql, 'SELECT MAX(t) AS t FROM postula WHERE quien = ?', String(quien));
+  if (ult && ult.t && ahora - ult.t < ENTRE_MS) return { espera: ENTRE_MS - (ahora - ult.t) };
+  const dia = fila1(o.sql, 'SELECT COUNT(*) AS n FROM postula WHERE quien = ? AND t > ?', String(quien), ahora - DIA);
+  if (dia && dia.n >= DIA_MAX) return { dia: dia.n };
+  const hora = fila1(o.sql, 'SELECT COUNT(*) AS n FROM postula WHERE t > ?', ahora - 3600 * 1000);
+  if (hora && hora.n >= HORA_MAX_TODOS) return { lleno: true };
+  return null;
+}
+/** El «no» de los topes en palabras. Pura. */
+export function porQueNo(t) {
+  if (!t) return '';
+  if (t.espera) return '⏳ Acabas de postularte: espera ' + Math.ceil(t.espera / 60000) + ' min para mandar otra.';
+  if (t.dia) return 'Ya mandaste ' + t.dia + ' postulaciones hoy: vuelve mañana.';
+  return 'Hay muchas postulaciones en esta hora: prueba en un rato.';
+}
 /** `/postula-nueva`: `{quien, puesto, r, destino, nombre, aka, pais, foto}` → `{id}` o `{ya: <id>}`. */
 export function nueva(o, d, ahora = Date.now()) {
   const quien = String(d.quien || '');
   if (!esId(quien) || !esPuesto(d.puesto)) return { error: 'faltan datos' };
   const ya = abierta(o, quien, d.puesto, ahora);
   if (ya) return { ya };
+  const tope = topes(o, quien, ahora);
+  if (tope) return tope;
   const s = (x, n) => String(x == null ? '' : x).slice(0, n);
   o.sql.exec('INSERT INTO postula (quien, puesto, r, destino, nombre, aka, pais, foto, t, ev, rg, clave) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
     quien, d.puesto, JSON.stringify(d.r || {}).slice(0, 2400), d.destino === 'todos' ? 'todos' : 'dra', s(d.nombre, 80), s(d.aka, 40), s(d.pais, 40),
@@ -392,6 +420,7 @@ export function rutaObjeto(o, ruta, d, ahora = Date.now()) {
   if (ruta === '/postula-decidir') return decidir(o, d, ahora);
   if (ruta === '/postula-tomar') return tomar(o, d, ahora);
   if (ruta === '/postula-ver') return ver(o, d);
+  if (ruta === '/postula-topes') return topes(o, d.quien, ahora) || { ok: true };
   if (ruta === '/postula-nota') return nota(o, d, ahora);
   if (ruta === '/postula-staff') return staff(o, d);
   // 🚚 las fichas de DRA que están en `canal` (para mudarlas al hilo de reportes)
@@ -499,9 +528,12 @@ export async function componente(i, env, ctx, H = {}) {
     if (String(i.guild_id) !== GUILD_DRA) return responder(4, V.avisoMsg('Las postulaciones se mandan desde DRA.'));
     const roles = ((i.member && i.member.roles) || []).map(String);
     if (!roles.includes(ROL_MIEMBRO)) {
-      return responder(4, V.avisoMsg('Para postularte primero verifícate en DRA: tu postulación va con tu AKA y tu país del padrón.',
+      return responder(4, V.avisoMsg('Para postularte primero verifícate en <#' + CANAL_VERIFICAR + '>: tu postulación va con tu AKA y tu país del padrón.',
         [V.enlace('Verificarme', V.URL_VINCULAR, '🔗')]));
     }
+    // 🛡️ los topes, antes de que llene el formulario para nada
+    const tp = await alObjeto(env, 'postula-topes', { quien: yo });
+    if (tp && !tp.ok && !tp.error) return responder(4, V.avisoMsg(porQueNo(tp)));
     return responder(9, modalMsg(puesto, (await destinos(env)).length).data);
   }
   if (['a', 'i', 'r', 'v', 'n'].includes(que) && !puedeDecidir(i)) {
@@ -621,6 +653,7 @@ export async function mandar(i, env, H, puesto, f, ahora = Date.now()) {
   if (!n || n.error) return V.avisoMsg('No pude mandar tu postulación: prueba de nuevo en un minuto.');
   const P = PUESTOS[puesto];
   if (n.ya) return V.avisoMsg('Ya tienes una postulación como ' + P.n + ' esperando respuesta. Te avisamos a tu campana y a tu hilo 📬 cuando decidan.');
+  if (n.espera || n.dia || n.lleno) return V.avisoMsg(porQueNo(n));
   const est = await alObjeto(env, 'postula-panel', {});
   const hilo = await hiloDRA(env, (est && est.estado) || {});
   const p = { id: n.id, quien: yo, puesto, r: f.r, nombre: nombreDe(i), aka: (per && per.aka) || '', pais: (per && per.pais) || '', foto: fotoDe(i),

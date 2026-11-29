@@ -28,7 +28,7 @@ ok(todos(pn).some((c) => c.custom_id === 'pos:como') && todos(pn).some((c) => c.
   '«¿Cómo postularse?», «Beneficios», la franja y el cartel');
 ok(textos(pn).includes('Una postulación, todos los servidores') && !/—/.test(textos(pn)), 'el texto dice lo de «a todos» y sin rayas largas');
 for (const [que, m] of [['cómo', P.comoMsg(6)], ['beneficios', P.beneficiosMsg()]]) ok(!entra(m) && (m.flags & V.EFIMERO), que + ': efímero y dentro de los topes', entra(m));
-ok(textos(P.comoMsg(6)).includes('6 servidores más') && textos(P.beneficiosMsg()).includes('promocionar la página') && textos(P.beneficiosMsg()).includes('Pase Premium'),
+ok(textos(P.comoMsg(6)).includes('<#' + P.CANAL_VERIFICAR + '>') && textos(P.panelMsg()).includes('<#' + P.CANAL_TICKETS + '>') && textos(P.comoMsg(6)).includes('6 servidores más') && textos(P.beneficiosMsg()).includes('promocionar la página') && textos(P.beneficiosMsg()).includes('Pase Premium'),
   'cuántos servidores más, y el Staff de la página con más: el Pase Premium y sus tareas');
 ok(Object.values(P.PUESTOS).every((p) => /^\d{17,20}$/.test(p.rol)), 'los cinco puestos tienen su rol en DRA (Staff Web, desde el 29/11)');
 
@@ -118,9 +118,10 @@ else {
     aBandeja: (...a) => bandeja.push(a) };
   P.tablas(sql);
   const AHORA = Date.UTC(2026, 10, 30, 18, 0);
+  let reloj = AHORA;
   const env = { DISCORD_TOKEN: 'tk', AVISOS: { idFromName: () => 'liga', get: () => ({ fetch: async (url, op) => {
     const ruta = '/' + String(url).split('https://avisos/')[1];
-    return new Response(JSON.stringify(P.rutaObjeto(o, ruta, JSON.parse(op.body || '{}'), AHORA) || { error: 'ruta' }));
+    return new Response(JSON.stringify(P.rutaObjeto(o, ruta, JSON.parse(op.body || '{}'), reloj) || { error: 'ruta' }));
   } }) }, KV: { get: async (k) => (k === P.KV_SV ? JSON.stringify([{ g: G2, n: 'FFA', canal: '700000000000000002' }, { g: G3, n: 'SNK', canal: '700000000000000003' },
     { g: P.GUILD_DRA, n: 'DRA', canal: '700000000000000009' }]) : null) } };
   const dc = [];
@@ -235,6 +236,11 @@ else {
   await quieto();
   ok(dc.filter((x) => x.metodo === 'POST' && x.u === '/channels/' + P.CANAL_DRA + '/messages').length === nB, 'tocarlo otra vez: ni otra bienvenida ni otro rol');
 
+  // 🛡️ otra postulación enseguida (otro puesto): espera
+  r = await json(await P.componente({ guild_id: P.GUILD_DRA, member: miembro(QUIEN), data: { custom_id: P.MENU, values: ['web'] } }, env, ctx, H));
+  ok(r.type === 4 && JSON.stringify(r).includes('espera 10 min'), '🛡️ otra postulación enseguida: «espera 10 min» antes del formulario');
+  ok(P.topes(o, '600000000000000999', reloj) === null && P.porQueNo({ dia: 3 }).includes('vuelve mañana'), '🛡️ quien no mandó nada: sin topes');
+  reloj += 11 * 60 * 1000;
   // sólo a DRA, otro puesto
   const n0 = dc.filter((x) => x.metodo === 'POST' && /\/messages$/.test(x.u)).length;
   await json(P.enviarModal(mandar(QUIEN, 'dra', 'web'), env, ctx, H, AHORA));
