@@ -275,6 +275,33 @@ def _pedir_tienda():
     return a, t['cat'], str(t.get('arte_v') or a.get('v') or '')
 
 
+#: en qué fracciones de su duración se congela cada animación de una pieza para elegir la foto (ver `dibujar_piezas()`)
+MOMENTOS = (0.06, 0.2, 0.35, 0.5, 0.75)
+#: la versión del DIBUJO de las piezas: va en la carpeta de R2, así un dibujo nuevo no se saltea porque el archivo ya está
+#: (`f2`, 28/11/2026: el mejor momento de la animación)
+DIBUJO = 'f2'
+_CONGELAR = """([id, f]) => {
+  const r = document.querySelector('.pz[data-id="' + id + '"]');
+  if (!r) return 0;
+  let n = 0;
+  for (const a of r.getAnimations({ subtree: true })) {
+    const t = a.effect && a.effect.getComputedTiming();
+    const d = t && Number(t.duration);
+    if (!d || !isFinite(d)) continue;
+    a.pause(); a.currentTime = (Number(t.delay) || 0) + d * f; n++;
+  }
+  return n;
+}"""
+
+
+def _cuanto_dibujo(png):
+    """Cuánto «dibujo» tiene una foto: la desviación del brillo (un cuadro vacío da poco). Pura."""
+    import io as _io
+    from PIL import Image, ImageStat
+    im = Image.open(_io.BytesIO(png)).convert('L')
+    return float(ImageStat.Stat(im).stddev[0])
+
+
 def dibujar_piezas(arte, cat, ids, carpeta):
     """Un PNG por pieza en `carpeta`, con UN navegador para todas. `{id: ruta}` de las que salieron."""
     import navegador
@@ -295,7 +322,18 @@ def dibujar_piezas(arte, cat, ids, carpeta):
                 if not el:
                     continue
                 ruta = os.path.join(carpeta, '%s.png' % pid)
-                el.screenshot(path=ruta, timeout=30000)
+                # 🎞️ EL MEJOR MOMENTO DE LA ANIMACIÓN (28/11/2026, Dlx: «algunos efectos no se ven, el de Barras por ejemplo»).
+                # El globo de «Barras» aparece y se va en 9 s y la foto caía cuando no estaba. Se congelan las animaciones de
+                # la pieza en `MOMENTOS` de su duración y se queda la foto con más dibujo (la mayor variación de brillo)
+                mejor, png = -1.0, None
+                for f in MOMENTOS:
+                    pg.evaluate(_CONGELAR, [pid, f])
+                    x = el.screenshot(timeout=30000)
+                    p = _cuanto_dibujo(x)
+                    if p > mejor:
+                        mejor, png = p, x
+                with open(ruta, 'wb') as fh:
+                    fh.write(png)
                 out[pid] = ruta
         finally:
             b.close()
@@ -336,7 +374,7 @@ def escribir_js(franjas, cuadros, piezas_v, piezas_ids, ruta=JS):
            'export const PIEZAS = %s;\n') % (
         json.dumps(franjas, ensure_ascii=False, sort_keys=True, indent=2),
         json.dumps(cuadros, ensure_ascii=False, sort_keys=True, indent=2),
-        json.dumps({'v': piezas_v, 'base': R2 + '/tienda/piezas/' + piezas_v + '/' if piezas_v else '',
+        json.dumps({'v': piezas_v, 'base': R2 + '/tienda/piezas/' + piezas_v + '-' + DIBUJO + '/' if piezas_v else '',
                     'ids': sorted(piezas_ids)}, ensure_ascii=False, sort_keys=True))
     with open(ruta, 'w', encoding='utf-8', newline='\n') as f:
         f.write(txt)
@@ -375,7 +413,7 @@ def publicar():
         for pid, ruta in sorted(rutas.items()):
             with open(ruta, 'rb') as f:
                 png = f.read()
-            _, nuevo = subir('tienda/piezas/%s/%s.png' % (v, pid), png)
+            _, nuevo = subir('tienda/piezas/%s-%s/%s.png' % (v, DIBUJO, pid), png)
             np += nuevo
             subidas.append(pid)
     print('   🛍️ %d piezas de la Tienda (arte %s) en R2 (%d nuevas)' % (len(subidas), v, np))
