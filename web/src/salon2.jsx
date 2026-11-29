@@ -680,7 +680,7 @@ function Escalera({ liga, e }) {
   return (
     <>
       <p className="sd-tab-baj">Cada podio (campeón, subcampeón o semifinal) te sube un escalón, sumando todas tus temporadas. No se baja nunca:
-        desde Habitual, cada escalón es una insignia de tu perfil.</p>
+        desde Fogueado, cada escalón es una insignia de tu perfil.</p>
       <ol className="sl-pel">{pasos.map(([u, emo, nom, n]) => (
         <li key={nom} className={n ? '' : 'vacio'}>
           <span className="sl-pel-e" aria-hidden="true">{emo}</span>

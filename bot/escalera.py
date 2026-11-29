@@ -10,9 +10,9 @@ Es para los que vuelven: el 80 % juega una sola vez, y esto premia el podio núm
 · QUÉ CUENTA: cada vez que quedaste campeón, subcampeón o en semifinal de una llave de la Liga (las mismas tablas del
   Salón de la fama, `muro_campeones.podios()`), en TODAS las temporadas (`datos/llaves_t*.json`). Los equipos no
   cuentan: el podio es de una persona.
-· DÓNDE SE VE: las insignias del perfil (desde Habitual, `insignias.py`: «Iniciado» ya es «Al podio»), el Salón de la
+· DÓNDE SE VE: las insignias del perfil (desde Fogueado, `insignias.py`: «Iniciado» ya es «Al podio»), el Salón de la
   fama de la página (`para_web()`, dentro de `campeones` de `web:salon`) y el canal 〢🏛️〉salón-de-la-fama, que anuncia
-  a quien llega a Veterano o más arriba (`muro_campeones.py`).
+  a quien llega a Gladiador o más arriba (`muro_campeones.py`).
 · LA FECHA de cada escalón es la del podio que te subió, no la de la corrida: así la primera vuelta no los muestra a
   todos como «Insignias nuevas» en el próximo aviso de evento.
 
@@ -38,16 +38,20 @@ if AQUI not in sys.path:
 #: (podios, id de la insignia, emoji, nombre). El primero no tiene insignia propia: es «Al podio».
 ESCALONES = (
     (1, '', '🌱', 'Iniciado'),
-    (3, 'esc_3', '🎙️', 'Habitual'),
+    (3, 'esc_3', '🎙️', 'Fogueado'),
     (5, 'esc_5', '🥊', 'Contendiente'),
-    (10, 'esc_10', '🗡️', 'Veterano'),
-    (15, 'esc_15', '🌠', 'Élite'),
-    (25, 'esc_25', '🔱', 'Maestro'),
-    (35, 'esc_35', '🏛️', 'Leyenda'),
+    (10, 'esc_10', '🗡️', 'Gladiador'),
+    (15, 'esc_15', '🗿', 'Coloso'),
+    (25, 'esc_25', '🔱', 'Titán'),
+    (35, 'esc_35', '🏛️', 'Monumento'),
     (50, 'esc_50', '🐉', 'Inmortal'),
 )
-#: desde acá el canal del Salón lo anuncia (los de abajo son muchos: 135 llegan a Habitual en la T1)
-ANUNCIA_DESDE = 3   # índice en ESCALONES: Veterano
+# ⚠️ NOMBRES QUE NO ESTÉN EN OTRO LADO: la carta de Servidor ya tiene su propia «escalera» de títulos por OVR (MITO,
+# LEYENDA, ÉLITE, MAESTRO, VETERANO, HABITUAL…, `ESCALERA` de 03_Servidor/disenos/todos_sv.py), y por eso los TAG de la
+# Temporada se llaman BICENTENARIO y CURTIDO. La primera versión de esta (29/11) usaba Habitual, Veterano, Élite, Maestro
+# y Leyenda: se renombró antes de que el ciclo diera una sola insignia
+#: desde acá el canal del Salón lo anuncia (los de abajo son muchos: 135 llegan a Fogueado en la T1)
+ANUNCIA_DESDE = 3   # índice en ESCALONES: Gladiador
 
 
 def catalogo():
@@ -177,11 +181,11 @@ def _self_check():
     ok(c['nube']['f'] == {0: ['2026-10-01', 't1'], 1: ['2026-10-03', 't1']} and c['nube']['nombre'] == 'Nube',
        'la fecha es la del podio que lo subió, y el nombre el de hoy (sin bandera)')
     ins = insignias(c)
-    ok(ins.get('Nube') == {'esc_3': ['2026-10-03', 't1']} and 'esc_3' in ins.get('Zurdo', {}), 'Iniciado no es insignia (es «Al podio»); Habitual sí')
+    ok(ins.get('Nube') == {'esc_3': ['2026-10-03', 't1']} and 'esc_3' in ins.get('Zurdo', {}), 'Iniciado no es insignia (es «Al podio»); Fogueado sí')
     w = para_web(c)
     ok(w['pasos'][1][3] == 3 and w['pasos'][0][3] == 1 and w['top'][0][:2] == ['Nube', 4] and w['total'] == 4, 'la página: cuántos en cada uno y los de arriba')
     big = {'x': {'n': 10, 'nombre': 'X', 'f': {}}, 'y': {'n': 9, 'nombre': 'Y', 'f': {}}}
-    ok(subieron(big, {}) == [('x', 'X', 10, 3)] and subieron(big, {'x': 3}) == [], 'se anuncia desde Veterano, una vez por escalón')
+    ok(subieron(big, {}) == [('x', 'X', 10, 3)] and subieron(big, {'x': 3}) == [], 'se anuncia desde Gladiador, una vez por escalón')
     ok(all(len(x) == 4 for x in catalogo()) and len(catalogo()) == 7, 'el catálogo: siete insignias')
     for f in fallas:
         print('  🔴 ' + f)

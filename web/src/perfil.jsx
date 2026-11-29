@@ -1532,7 +1532,7 @@ function useEmblemas(f, k, p, e, ex) {
   return emblemasDe({
     dias, vd: p && p.vd, pase: pa ? pa.nivel : null, racha: nvs && nvs[k] ? nvs[k][1] : null, seg,
     crewRol: cv && cv.rol, cartas, promos, roles: rls.map((x) => x[0]),
-    aplausos: ex ? ex.apl : null, voz: ex ? ex.voz : null, elegidos: (ex && ex.em) || [],
+    aplausos: ex ? ex.apl : null, voz: ex ? ex.voz : null, ref: ex ? ex.ref : null, elegidos: (ex && ex.em) || [],
   });
 }
 

@@ -173,7 +173,7 @@ def campeon_msg(p):
 
 
 def escalon_msg(nombre, n, j):
-    """🪜 Alguien subió a un escalón de los de arriba de la escalera (`bot/escalera.py`, desde Veterano). Pura."""
+    """🪜 Alguien subió a un escalón de los de arriba de la escalera (`bot/escalera.py`, desde Gladiador). Pura."""
     import escalera as ESC
     _u, _i, emo, nom = ESC.ESCALONES[j]
     sig = ESC.ESCALONES[j + 1] if j + 1 < len(ESC.ESCALONES) else None
@@ -301,7 +301,7 @@ def ciclo(ver=False):
         print('   👑 %d campeones en la temporada; %d nuevos para publicar' % (len(ps), len(nuevos)))
         for p in nuevos[:5]:
             print('      #%d %s · %s' % (p['ll'], p['ev'][:40], ', '.join(p['camp'])))
-        print('   🪜 %d suben en la escalera (desde Veterano)' % len(subas))
+        print('   🪜 %d suben en la escalera (desde Gladiador)' % len(subas))
         return 0
     if not e.get('canal'):
         print('   👑 el muro todavía no tiene canal')
@@ -362,12 +362,12 @@ def _self_check():
        and 'título' not in json.dumps(campeon_msg(ps2[-1]), ensure_ascii=False).split('El equipo')[1].split('Ver la llave')[0].replace('títulos', '')
        and all(n != 'A-B-C' for n, _, _ in tabla_titulos(ps2, canon=lambda n: n)), 'un equipo: sale en el muro, pero no suma títulos')
     ok('—' not in json.dumps(tabla_msg(tabla_titulos(ps, canon=lambda n: n), 3), ensure_ascii=False), 'sin rayas largas')
-    # 🪜 la escalera en el canal: quien sube desde Veterano, y la línea en la tabla
+    # 🪜 la escalera en el canal: quien sube desde Gladiador, y la línea en la tabla
     em = json.dumps(escalon_msg('Nube', 10, 3), ensure_ascii=False)
-    ok('llegó a **Veterano**' in em and '10 podios' in em and 'Le faltan 5 para' in em and '"parse": []' in em, 'el escalón: cuántos y cuánto falta')
+    ok('llegó a **Gladiador**' in em and '10 podios' in em and 'Le faltan 5 para' in em and '"parse": []' in em, 'el escalón: cuántos y cuánto falta')
     ok('más alto' in json.dumps(escalon_msg('Nube', 53, 7), ensure_ascii=False), 'el último escalón lo dice')
-    w = {'total': 3, 'pasos': [[1, '🌱', 'Iniciado', 2], [3, '🎙️', 'Habitual', 1], [5, '🥊', 'Contendiente', 0]]}
-    ok(linea_escalera(w).endswith('🎙️ 1 Habitual · 🌱 2 Iniciado') and linea_escalera({'total': 0}) == ''
+    w = {'total': 3, 'pasos': [[1, '🌱', 'Iniciado', 2], [3, '🎙️', 'Fogueado', 1], [5, '🥊', 'Contendiente', 0]]}
+    ok(linea_escalera(w).endswith('🎙️ 1 Fogueado · 🌱 2 Iniciado') and linea_escalera({'total': 0}) == ''
        and 'La escalera' in json.dumps(tabla_msg([], 0, w), ensure_ascii=False), 'la tabla trae la escalera, de arriba abajo')
     for f in fallas:
         print('  🔴 ' + f)

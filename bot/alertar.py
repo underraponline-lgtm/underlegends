@@ -202,6 +202,36 @@ def resuelto(clave, texto):
     return False
 
 
+def acceso(ok, mal, nombres=None):
+    """🔒 EL BOT PERDIÓ EL ACCESO A UN SERVIDOR QUE SÍ VEÍA (29/11/2026, la revisión de pendientes: el 02/11 FVS dejó de
+    verse —sus canales contestaban 403— y nada avisó; se notó porque faltaban sus eventos). Lo llama `anuncios.py` en cada
+    corrida con los servidores que leyó (`ok`) y los que no pudo (`mal`).
+
+    · Sólo avisa de los que alguna vez se leyeron (`acceso_visto`): un servidor que nunca dejó entrar al bot no es una
+      novedad, y avisar de los 6 que hoy no lo tienen sería una pared de mensajes.
+    · UN DM cuando se pierde y UNO cuando vuelve (`resuelto`). A diferencia de `alertar()`, no repite cada 6 h: un canal
+      cerrado no se arregla solo y repetirlo no ayuda. Devuelve `(perdidos, vueltos)`."""
+    d = _leer()
+    visto = set(d.get('acceso_visto') or [])
+    perdidos = sorted(c for c in set(mal) - set(ok) if c in visto and ('acceso:' + c) not in d)
+    vueltos = sorted(c for c in ok if ('acceso:' + c) in d)
+    nuevo_visto = sorted(visto | set(ok))
+    if nuevo_visto != sorted(visto):
+        d['acceso_visto'] = nuevo_visto
+        _guardar(d)
+    for c in perdidos:
+        n = (nombres or {}).get(c) or c
+        if dm('🔴 **El bot dejó de ver los canales de %s**: Discord contesta que no tiene permiso. Sus eventos e '
+              'inscripciones no entran hasta que le devuelvan el acceso (el rol del bot, o los permisos de esos canales).' % n):
+            d = _leer()
+            d['acceso:' + c] = {'t': _ahora().isoformat(), 'texto': 'sin acceso a ' + c}
+            _guardar(d)
+            print('   📨 DM a Dlx: sin acceso a %s' % c)
+    for c in vueltos:
+        resuelto('acceso:' + c, 'El bot **volvió a ver los canales de %s**.' % ((nombres or {}).get(c) or c))
+    return perdidos, vueltos
+
+
 def recordar(clave, texto):
     """Un recordatorio que pidió Dlx: se manda UNA vez y queda anotado.
 
@@ -329,23 +359,8 @@ def salud():
                 resuelto('filas', 'Las filas del objeto volvieron a tener margen (%.1f millones hoy).' % (leidas / 1e6))
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ no pude mirar el disparador ni KV (%s)' % str(e)[:80])
-    # 4 · 🔔 A7, EL SCORE A 40–99. Dlx, 25/09/2026: «aplicalo en otro
-    # momento… hazme recordar, ahora no». El momento importa: mientras
-    # nadie tenga 10 eventos no hay letras, y cambiar la escala no le mueve
-    # nada a nadie; después se la mueve a mitad de temporada. Por eso avisa
-    # cuando el primero llega a 8, y una sola vez.
-    try:
-        with io.open(os.path.join(BASE, 'datos', 'temporada_pool.json'), encoding='utf-8') as f:
-            pool = json.load(f)
-        top = max(pool, key=lambda p: p.get('ev') or 0) if pool else None
-        if top and (top.get('ev') or 0) >= 8:
-            recordar('a7', 'Lo que me pediste recordarte: **A7**, llevar el Score del '
-                     'Competitivo a 40–99. **%s ya tiene %d eventos**: cuando alguien llega a '
-                     '10 tiene letra, y cambiar la escala después se la mueve a mitad de '
-                     'temporada. Si va, decime y lo aplico junto con los umbrales de los '
-                     '8 rangos.' % (top.get('raw'), top.get('ev')))
-    except Exception as e:                               # noqa: BLE001
-        print('   ⚠️ no pude mirar el recordatorio de A7 (%s)' % str(e)[:80])
+    # 4 · 🗑️ (era el recordatorio de A7, el Score a 40–99: A7 se deshizo el 05/10/2026 y la memoria dice «no reproponer».
+    #     Se sacó el 29/11, en la revisión de pendientes: un DM pidiendo aplicar algo ya descartado hace daño)
     # 5 · 🔔 LAS BATALLAS QUE ESPERAN EN ✅ DECIDIR
     try:
         esperando()
@@ -617,6 +632,24 @@ def _self_check():
     rok = r1 is not None and r1.hour == 21 and r2 is None and r3 is None
     print('  %s el aviso por ritmo de las filas del objeto (2,6 M a las 11 UTC se acaban a las %s UTC)'
           % ('✅' if rok else '❌', r1.strftime('%H:%M') if r1 else '—'))
+    # 🔒 el acceso a los canales (29/11/2026): avisa una vez al perderlo, una al volver, y nunca de los que nunca vio
+    global ESTADO, dm
+    viejo_e, viejo_dm = ESTADO, dm
+    import tempfile
+    ESTADO = os.path.join(tempfile.mkdtemp(), 'alertas.json')
+    dms = []
+    dm = lambda t: dms.append(t) or True                 # noqa: E731
+    try:
+        a1 = acceso({'FFA', 'FVS'}, set())
+        a2 = acceso({'FFA'}, {'FVS', 'NUNCA'})
+        a3 = acceso({'FFA'}, {'FVS'})
+        a4 = acceso({'FFA', 'FVS'}, set())
+        aok = a1 == ([], []) and a2 == (['FVS'], []) and a3 == ([], []) and a4 == ([], ['FVS']) and len(dms) == 2
+    finally:
+        ESTADO, dm = viejo_e, viejo_dm
+    print('  %s el acceso a los canales: un DM al perderlo, uno al volver, nada de los que nunca se vieron'
+          % ('✅' if aok else '❌'))
+    rok = rok and aok
     d = dueno()
     ok = rok and d.isdigit() and 15 <= len(d) <= 22
     print('  %s el Discord ID de Dlx sale del Worker (%s)' % ('✅' if ok else '❌', d or 'vacío'))

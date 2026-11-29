@@ -3450,6 +3450,11 @@ inglés, y `/borrar-mis-datos`.
 
 ## 🔧 Pendiente mío
 
+> 🗂️ **29/11/2026: esta lista quedó vieja** (mezclaba controles de septiembre con pendientes reales). La revisión entera
+> del chat, del 20/09 al 29/11, con cada punto comparado contra el código, está en el artifact privado **«Lo que se nos
+> pasó»** (https://claude.ai/artifact/VWfVFxxrEKhynnJBGvUUdi): 100 puntos numerados, por urgencia. Lo de abajo queda
+> como historia. El 🔔 A7 de abajo ya no existe: se sacó de `bot/alertar.py` (A7 se deshizo el 05/10).
+
 - **El payload del lobby está al borde de su techo** (28/09, 6 PM): 116 KB
   compacto contra 117 (`subir_web --auto` lo marca en rojo; CI no lo corre
   porque pide el token). No es un error: crece con cada persona nueva —la

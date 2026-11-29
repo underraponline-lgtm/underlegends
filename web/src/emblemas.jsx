@@ -11,7 +11,8 @@
 // ⚠️ SALEN DE LO QUE LA PÁGINA YA TIENE: sus eventos, su verificación, su Pase, su racha, sus seguidores, su crew, sus
 // tarjetas, sus promos y sus roles. Desde la tanda 2 del perfil (27/10/2026) también Aplausos (las felicitaciones que
 // recibió, guardadas para siempre) y Voz del pueblo (los meses que votó en los MES AWARDS), de `perfilExtra()` del objeto.
-// Embajador sigue sin dato —la Liga no anota quién invitó a quién— y queda en «Para desbloquear» hasta que lo tenga.
+// 📨 Embajador: los que llegaron con tu link de «Invita y gana» y ya cuentan (`ref` de `perfilExtra()`, desde el 29/11/2026;
+// hasta ahí quedaba en «Para desbloquear» porque nadie le pasaba el dato).
 // 👁️ Y CADA UNO ELIGE CUÁLES SE VEN al lado de su nombre (hasta `VISIBLES`): sin elegir, los cinco de más nivel.
 import { useEffect, useState } from 'react';
 import { Ico } from './piezas.jsx';
@@ -112,7 +113,7 @@ export function emblemasDe(d) {
   if (d.vd === 'pre') uno('fundador');
   if (d.crewRol === 'lider') uno('lider');
   const val = { antig: d.dias, pase: d.pase, racha: d.racha, seguidores: d.seg, coleccion: d.cartas, promotor: d.promos,
-    aplausos: d.aplausos, voz: d.voz };
+    aplausos: d.aplausos, voz: d.voz, embajador: d.ref };
   for (const [id, v] of Object.entries(val)) {
     const e = POR_ID[id];
     if (v == null || !e) continue;

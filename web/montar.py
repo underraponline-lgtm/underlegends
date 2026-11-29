@@ -678,6 +678,20 @@ def script():
     var el = id && ((r.getElementById && r.getElementById(id)) || document.getElementById(id));
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+  // 🔑 LOS LINKS DE DISCORD, EN LA APP DE ANDROID (Dlx, 27/09/2026: «hago clic en la llave pero me lleva a Discord en el
+  // website cuando tengo la app»). Se había hecho en app.js (1.18) y se perdió al borrarlo el 27/10 (la tanda 4): lo
+  // encontró la revisión de pendientes del 29/11. En Android el navegador abre discord.com como página; un `intent://`
+  // le pide al sistema la app, y si no está vuelve al mismo link (`browser_fallback_url`). En el iPhone el link de
+  // siempre ya abre la app. ⚠️ La app vive en un shadow root: el link se busca en `composedPath()`, no en `e.target`
+  if (/Android/i.test(navigator.userAgent)) document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var camino = e.composedPath ? e.composedPath() : [e.target], a = null;
+    for (var i = 0; i < camino.length; i++) { if (camino[i] && camino[i].tagName === 'A') { a = camino[i]; break; } }
+    var m = a && /^https:\\/\\/((?:(?:ptb|canary)\\.)?discord(?:app)?\\.com\\/(?:channels|invite)\\/[^\\s#]+|discord\\.gg\\/[^\\s#?]+)/i.exec(a.href || '');
+    if (!m) return;
+    e.preventDefault();
+    location.href = 'intent://' + m[1] + '#Intent;scheme=https;package=com.discord;S.browser_fallback_url=' + encodeURIComponent(a.href) + ';end';
+  });
   // 🔑 la página es siempre la nueva (desde la tanda 4, 27/10/2026): la clase la usan la pantalla de carga y la app
   var c = document.documentElement.classList;''' % (PREFIJO, raiz)) + '''
   c.add('ini-nuevo');

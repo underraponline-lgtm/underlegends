@@ -118,7 +118,7 @@ CATALOGO = CATALOGO + tuple(
     ('gala_' + c[0][4:], '👑' if c[0] == 'mes_rapero' else c[1], c[2].replace(' del mes', ' de la temporada'),
      'Ganó «%s» en la gala de la Liga Global' % c[2].replace(' del mes', ' de la temporada'))
     for c in CATALOGO if c[0].startswith('mes_') and not c[0].startswith('mes_sv_'))
-# 🪜 la escalera de podios (29/11/2026, bot/escalera.py): un escalón por cada tanto de podios de la carrera, desde Habitual
+# 🪜 la escalera de podios (29/11/2026, bot/escalera.py): un escalón por cada tanto de podios de la carrera, desde Fogueado
 import escalera as _ESCALERA
 CATALOGO = CATALOGO + _ESCALERA.catalogo()
 IDS = [c[0] for c in CATALOGO]

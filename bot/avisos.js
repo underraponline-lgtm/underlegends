@@ -23460,7 +23460,7 @@ export class Avisos {
     if (!this._pex || Date.now() - this._pex.t > 60000) this._pex = { t: Date.now(), m: new Map() };
     if (this._pex.m.has(k)) return this._pex.m.get(k);
     const ids = this.cuentasDeClave(k);
-    const out = { k, fr: '', em: [], dra: '', apl: 0, voz: 0, act: [] };
+    const out = { k, fr: '', em: [], dra: '', apl: 0, voz: 0, ref: 0, act: [] };
     const p = ((this.leer('roles_dir') || {}).dir || []).find((x) => x.k === k && x.dra);
     if (p) out.dra = p.dra;
     if (ids.length) {
@@ -23477,6 +23477,9 @@ export class Avisos {
         if (/^\d{4}-\d{2}$/.test(m)) meses.add(m);
       }
       out.voz = meses.size;
+      // 📨 Embajador (29/11/2026, la revisión de pendientes: el emblema existía desde el 21/10 y nunca tuvo dato): cuántos
+      // de los que llegaron con su link ya cuentan (`cumple`, ver REF_TRACK). Sólo el número, nunca quiénes
+      out.ref = Number((this.sql.exec('SELECT COUNT(*) AS n FROM referidos WHERE de IN (' + q + ') AND cumple = 1', ...ids).toArray()[0] || {}).n) || 0;
       const desde = Date.now() - ULTIMO_DIAS * DIA_MS;
       const una = (que, sql, ...args) => {
         const r = this.sql.exec(sql, ...ids, ...args).toArray()[0];

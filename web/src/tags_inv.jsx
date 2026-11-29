@@ -212,7 +212,9 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
   const pruebaInv = esDueno && !!Mm.prueba;
   const comoUsuario = esDueno && Mm.vista === 'usuario';
   const [yo0, setYo] = useState(undefined);
-  const yo = yo0 && comoUsuario ? Object.assign({}, yo0, { dueno: false }) : yo0;
+  // 👑 «QUE YO NO TENGA TODO» (Dlx, 17/11/2026; quedó «para otra session» y lo encontró la revisión de pendientes del
+  // 29/11): el dueño ve lo que GANÓ, como cualquiera. Tenerlo todo es ahora sólo con «Tener todo (prueba)» prendido en MODS
+  const yo = yo0 && (comoUsuario || (esDueno && !pruebaInv)) ? Object.assign({}, yo0, { dueno: false }) : yo0;
   const [mk, setMk] = useState(null);
   const [sec, setSec] = useState(['principal', 'fondo', 'frase', 'emblemas'].includes(ranura0) ? 'perfil' : ranura0 === 'coleccion' ? 'col'
     : ranura0 === 'juego' ? 'juego' : 'cartas');

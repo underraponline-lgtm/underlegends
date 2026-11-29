@@ -1041,8 +1041,11 @@ def carta(i, sufijo):
     # estilo asignado. Pero ahora es **el invento de esa persona** y no el de
     # su posicion, asi que la carta se puede volver a generar y sale igual.
     # El md5 en vez de `hash()`: el de Python cambia en cada proceso.
-    _e = int(hashlib.md5(str(nom).encode('utf-8')).hexdigest(), 16)
-    piezas.append(('est', ESTILO_MUESTRA[_e % len(ESTILO_MUESTRA)], 0, 0, False))
+    #
+    # 🗑️ Y DESDE EL 29/11/2026 NO VA (lo propuse el 16/11 y Dlx: «como tú decidas»; lo encontró la revisión de
+    # pendientes): un dato inventado en la carta es peor que no tenerlo, la regla de siempre: **sin dato no hay pieza**.
+    # Los estilos de verdad son los de juego (02_Competitivo/v2/estilos_juego.py) y van en la Competitiva. La
+    # Competitiva ya había sacado su círculo así (gencomp.py). `ESTILO_MUESTRA` queda para las hojas de diseño
     if crew:
         piezas.append(('aro', crew_img(crew), pos_crew, tot_crew, True))
     # ⚠️ LA GEMA ENTRA AL GRUPO, no queda suelta al costado. Dlx: "que este

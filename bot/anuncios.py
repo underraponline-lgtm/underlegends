@@ -1129,6 +1129,8 @@ def canales(s):
     except (OSError, ValueError, KeyError):
         return out
     sin_acceso = 0
+    #: 🔒 cuáles: ver `alertar.acceso()` (29/11/2026)
+    canales.sin_acceso_sv = set()
     # 🎛️ sin los que tienen apagado `calendario` en el Dashboard (`bot/tiers.py`, 20/10/2026): sus eventos no se promocionan
     try:
         import tiers as _TI
@@ -1147,6 +1149,7 @@ def canales(s):
                   timeout=25)
         if r.status_code != 200:
             sin_acceso += 1
+            canales.sin_acceso_sv.add(cod)
             continue
         cs = r.json()
         # 🔴 NI LOS DE UNA CATEGORÍA DE STAFF: FFS LEAGUE (28/09/2026) tiene
@@ -1208,6 +1211,7 @@ def del_setup(cs, d, cod, g, fuera, ya):
 
 
 canales.sin_acceso = 0
+canales.sin_acceso_sv = set()
 
 
 def marca_inscripcion(txt):
@@ -1293,6 +1297,9 @@ def leer(s, por_canal=None):
     estados = {}
     #: los servidores cuyo canal de eventos no se pudo leer: ver `main()`
     leer.fallaron = set()
+    #: 🔒 (29/11/2026) los servidores con algún canal que SÍ se leyó, y los que contestaron 401/403/404 en alguno: el
+    #: 02/11 FVS dejó de verse y nada avisó, porque un 403 cortaba la lectura del canal sin decir nada. Ver `alertar.acceso()`
+    leer.ok_sv, leer.mal_sv = set(), set()
     # 🖼️ los afiches ya leídos, y cuántos se piden en esta corrida (ver `texto_de_imagen()`)
     leer.ocr = _ocr_memoria()
     cuenta_ocr = [0]
@@ -1343,7 +1350,10 @@ def leer(s, por_canal=None):
                     leer.fallaron.add(cod)
                 break
             if r.status_code != 200:
+                if r.status_code in (401, 403, 404):
+                    leer.mal_sv.add(cod)
                 break
+            leer.ok_sv.add(cod)
             lote = r.json()
             if not lote:
                 break
@@ -1990,6 +2000,13 @@ def main():
     if canales.sin_acceso:
         print('   ⓘ %d servidor(es) sin acceso: el bot no está invitado\n'
               % canales.sin_acceso)
+    # 🔒 si el bot dejó de ver un servidor que SÍ veía, UN DM a Dlx (y otro cuando vuelve). Nunca frena la lectura
+    try:
+        import alertar as _AL
+        _AL.acceso(set(getattr(leer, 'ok_sv', set())),
+                   set(getattr(canales, 'sin_acceso_sv', set())) | (set(getattr(leer, 'mal_sv', set())) - set(getattr(leer, 'ok_sv', set()))))
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ no pude mirar el acceso a los canales (%s)' % str(e)[:80])
     for a in anuncios[:12]:
         print('   [%s] %-34s %s' % (a['cuando'][:16], a['nombre'][:34],
                                     a['servidor']))

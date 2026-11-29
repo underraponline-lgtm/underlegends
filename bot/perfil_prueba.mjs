@@ -65,6 +65,10 @@ let ex = o.perfilExtra('ana');
 ok(ex.fr === 'Nunca me rindo' && JSON.stringify(ex.em) === '["racha","pase"]', 'la frase y los emblemas, por la clave', JSON.stringify(ex));
 ok(!JSON.stringify(ex).includes(ANA), 'lo público nunca lleva el Discord ID');
 ok(o.perfilExtra('NO VALE!').error, 'una clave que no vale no se contesta');
+// 📨 Embajador (29/11/2026): cuántos llegaron con su link y ya cuentan; el número, nunca quiénes
+o.sql.exec("INSERT INTO referidos (quien, de, temp, t, cumple, n) VALUES ('900000000000000001', ?, 't1', 1, 1, 1), ('900000000000000002', ?, 't1', 1, 0, 0)", ANA, ANA);
+o._pex = null;
+ok(o.perfilExtra('ana').ref === 1 && !JSON.stringify(o.perfilExtra('ana')).includes('900000000000000001'), 'Embajador: cuenta sólo los que ya cuentan, y no dice quiénes', o.perfilExtra('ana').ref);
 
 // 🏷️ el rol de DRA, del directorio del ciclo (sólo los de ROLES_DRA)
 o.rolesEstados({ dir: [{ k: 'ana', n: 'Ana', id: ANA, a: { competidor: [] }, dra: 'Freestyler' },

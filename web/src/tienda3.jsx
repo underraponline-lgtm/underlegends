@@ -211,7 +211,18 @@ function slides(S) {
   return out;
 }
 // 🕐 la hora del cambio en la zona de Ajustes (18/11/2026): «11 AM» escrito a mano es la del este, sin decirlo
-function cambiaTxt(S) { const h = S.cat.vitrina.hasta; return h ? 'Cambia el lunes ' + diaCorto(h) + ' · ' + hora(h) : 'Cambia los lunes · 11 AM (hora del este)'; }
+// 🔁 la vitrina cambia TODOS LOS DÍAS desde el 28/11/2026 (`rota: 'dia'`, `vitrinaDelDia()` de bot/tienda.js): decía
+// «Cambia el lunes 21/12», porque con la rotación diaria `hasta` sigue siendo el fin del catálogo y no el próximo cambio
+// (lo encontró la revisión de pendientes del 29/11). El cambio es a la medianoche del este (las 05:00 UTC, como
+// `diaVitrina()`), mostrada en la zona de Ajustes
+function cambiaTxt(S) {
+  const v = S.cat.vitrina;
+  if (v.rota === 'dia') {
+    const prox = Math.floor((Date.now() - 5 * 3600000) / 864e5) * 864e5 + 864e5 + 5 * 3600000;
+    return 'Cambia todos los días · la próxima, ' + hora(prox);
+  }
+  return v.hasta ? 'Cambia el ' + diaCorto(v.hasta) + ' · ' + hora(v.hasta) : 'Cambia todos los días';
+}
 
 // 💿 LA VITRINA, «LA DISQUERA» (21/11/2026). Dlx eligió la A de la maqueta privada, «con algo de B»: la pelea, sin voto.
 // Las rarezas de la Tienda ya se llaman como discos (Maqueta, Mixtape, Vinilo, Disco de Oro…): cada pieza es un disco en
@@ -407,7 +418,7 @@ function hero(X, S, st, tengo, liga, llevan, dropSvg) {
   // ⏱️ (29/11/2026, Dlx con la captura del hueco arriba del reloj: «este reloj podría ir ahí arriba más grande para cubrir
   // todo y un botón para ir hasta abajo para reclamar el drop diario gratis») el reloj, grande, llena la columna de la
   // derecha del título; abajo, la billetera y el botón que baja al Drop del día (que sigue abajo de todo, `#tz-drop`)
-  // 🃏 arriba, «Tapado hoy» con su cuenta a la medianoche; la vitrina (que cambia los lunes) queda como la línea chica
+  // 🃏 arriba, «Tapado hoy» con su cuenta a la medianoche; la vitrina (que cambia todos los días) queda como la línea chica
   // 🐉 a la derecha, la señal del Drop del día gratis y el botón que baja hasta él (con su animación al llegar, `data-ir`)
   const senal = `<div class="tzr-ds${st.drop ? ' ya' : ''}"><span class="tzr-ds-ico" aria-hidden="true">${dropSvg || ''}</span><span class="tzr-ds-t"><b>${st.drop ? 'Ya abriste tu drop' : 'Tu drop del día'}</b><small>${st.drop ? 'El próximo, a medianoche' : 'Gratis · te espera abajo'}</small></span><button class="tz-b tzr-a-drop" data-ir="tz-drop">${st.drop ? 'Verlo' : 'Ir a abrirlo'} ↓</button></div>`;
   const cab = `<div class="dq-cab tzr-cab"><div class="tzr-tit"><h2 class="tzr-h">Tapado hoy</h2><p class="tzr-sub">Ocho cartas boca abajo, sólo para ti. Da vuelta una. <span class="tz-cambia">La vitrina · ${esc(String(S.cat.temp || '').toUpperCase())} · ${cambiaTxt(S)}</span></p></div><div class="tzr-relcol">${relojRg()}${bill}</div><div class="tzr-der">${senal}</div></div>`;
@@ -798,7 +809,7 @@ const REGLAS = [
   ['Deshacer.', '24 horas, si no te la pusiste, una vez por pieza. Una colección comprada junta se deshace entera.'],
   ['Regalos.', 'Unos pocos por semana, a verificados y si jugaste un evento esta temporada. Quien lo recibe lo acepta o lo rechaza; si no contesta en 14 días, te vuelven los Puntos. No se regalan las ediciones numeradas, las piezas Premium ni el cambio de nombre.'],
   // «(hora del este)» (18/11/2026): sin instante a mano, la hora fija se dice de qué zona es
-  ['La vitrina', 'cambia los lunes a las 11 AM (hora del este). Lo que sólo pasa por ella vuelve al menos cada 2 meses.'],
+  ['La vitrina', 'cambia todos los días a la medianoche (hora del este), igual para todos. Lo que sólo pasa por ella vuelve al menos cada 2 meses.'],
   ['Ediciones numeradas.', 'De cualquier rareza, con su número de serie y cuántas hay. Una por persona, para quien jugó esa temporada. La #1 es del campeón. Si no se venden todas, la edición se cierra con las vendidas. No se reeditan nunca.'],
   ['Premium.', 'Un descuento en las piezas y otro en las colecciones (no se suman). Lo sólo-Premium que compraste sigue siendo tuyo si se te vence.'],
 ];
