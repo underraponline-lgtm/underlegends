@@ -10562,6 +10562,16 @@ export class Avisos {
         if (n) est.m = [...(est.m || []).filter(([t]) => ahora - t <= 6 * 60 * 1000), [ahora, n]];
         const o = AR.oleada(est.m, ahora);
         if (o) avisos.push({ tipo: 'oleada', ...o });
+        // 🚨 EL RAID QUE DETECTA DISCORD (29/11/2026): viene en el mismo pedido (`incidents_data`). Cada detección se avisa
+        // una vez (`est.inc`) y sólo si es reciente (`RAID_MS`); la marca va en `rol`, que es parte de la clave del aviso
+        const inc = (g && g.incidents_data) || {};
+        est.inc = est.inc || {};
+        for (const [k, dm] of [['raid_detected_at', false], ['dm_spam_detected_at', true]]) {
+          const t = Date.parse(inc[k] || '');
+          if (!t || est.inc[k] === t) continue;
+          est.inc[k] = t;
+          if (ahora - t <= AR.RAID_MS) avisos.push({ tipo: 'raid', dm, rol: (dm ? 'dm@' : 'raid@') + t });
+        }
       }
     }
     // 🕵️ el staff
@@ -10600,8 +10610,11 @@ export class Avisos {
           for (const r2 of AR.riesgos(viejas, usuarios, pel, yo)) if (['rol', 'permiso', 'bot'].includes(r2.tipo)) avisos.push({ ...r2, viejo: true });
           // un rol creado o cambiado: la lista de los peligrosos se vuelve a pedir en la vuelta siguiente
           if (est.roles && nuevas.some((e) => e.action_type === 30 || e.action_type === 31)) est.roles.t = 0;
-          est.w = [...ventana, ...frescas.filter((e) => [20, 22, 12, 32].includes(e.action_type))
-            .map((e) => ({ id: e.id, user_id: e.user_id, action_type: e.action_type }))].slice(-300);
+          // lo que se cuenta entre vueltas (29/11/2026: también los canales creados, los webhooks y los aislamientos; de los
+          // MEMBER_UPDATE sólo los que aíslan, marcados con `to` porque acá no se guardan los cambios)
+          const aisla = (e) => e.action_type === 24 && (e.changes || []).some((c) => c.key === 'communication_disabled_until' && c.new_value);
+          est.w = [...ventana, ...frescas.filter((e) => [20, 22, 12, 32, 10, 50].includes(e.action_type) || aisla(e))
+            .map((e) => ({ id: e.id, user_id: e.user_id, action_type: e.action_type, ...(aisla(e) ? { to: 1 } : {}) }))].slice(-300);
           if (nuevas.length) est.ult = nuevas[nuevas.length - 1].id;
           // los nombres de quien se nombra, para el próximo aviso que lo cuente entre vueltas
           est.u = { ...(est.u || {}), ...usuarios };

@@ -10,6 +10,7 @@
     "HORA: `cuando` es el instante en que se publicó (ISO, con la zona); la página lo muestra en la hora de quien mira. Sin `cuando`, sólo el día."
   ],
   "cambios": [
+    {"version": "8.56", "dia": "2026-11-29", "cuando": "2026-11-29T02:11:39-05:00", "titulo": "El anti-raid ve más", "items": ["El anti-raid avisa también si alguien crea **webhooks**, **canales** o **aísla** gente en masa, y cuando **Discord mismo detecta un raid**.", "Un aviso de webhooks trae **Borrar sus webhooks**.", "Agregar un bot con permisos ya no se confunde con un ataque de quien lo agregó."]},
     {"version": "8.55", "dia": "2026-11-29", "cuando": "2026-11-29T02:04:00-05:00", "titulo": "Cada efecto, sobre su carta", "items": ["En la **Tienda**, los efectos de la **Competitiva**, la **Servidor** y la de **País** se muestran sobre **esa** carta, con su forma. Antes todos salían sobre tu Temporada.", "Las cartas de esas secciones se ven **más grandes**."]},
     {"version": "8.54", "dia": "2026-11-26", "cuando": "2026-11-26T01:19:00-05:00", "titulo": "El Drop del día, al final de la Tienda", "items": ["Tu **Dragón Drop del día** ahora está **abajo de todo** en la Tienda (y último en el índice de arriba).", "En el celular el Drop ya no sale cortado a la derecha, y la fila de la ropa se desliza de costado."]},
     {"version": "8.53", "dia": "2026-11-25", "cuando": "2026-11-25T20:56:00-05:00", "titulo": "Los socios, bien contados", "items": ["**Socios** cuenta **18** servidores: **4 en Tier 1, 4 en Tier 2 y 10 en Tier 3**. Decía 19 porque contaba a uno que ya no es socio."]},

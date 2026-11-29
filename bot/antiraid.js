@@ -11,9 +11,10 @@
 // LAS CUATRO PARTES (todas opcionales; las prende el DUEÑO del servidor con `/antiraid`):
 //   1. ESCUDO: reglas de AutoMod que corre DISCORD, al instante y sin costo nuestro: menciones masivas, spam, odio y
 //      links de invitación ajenos (las de los servidores de la Liga pasan). Bloquea, aísla y avisa.
-//   2. OLEADA: el objeto mira cada minuto cuánta gente tiene el servidor; si entran muchos de golpe, avisa.
-//   3. STAFF: el objeto lee cada minuto el registro de auditoría: expulsiones, baneos o borrados en masa, y un rol
-//      peligroso para una cuenta que no es un bot. Avisa.
+//   2. OLEADA: el objeto mira cada minuto cuánta gente tiene el servidor; si entran muchos de golpe, avisa. Y desde el
+//      29/11/2026, también cuando el propio Discord detecta un raid o spam por mensaje directo (`incidents_data`).
+//   3. STAFF: el objeto lee cada minuto el registro de auditoría: expulsiones, baneos, aislamientos, canales creados o
+//      borrados y webhooks en masa, y un rol peligroso para una cuenta que no es un bot. Avisa.
 //   4. PÁNICO: pausa las invitaciones y los mensajes directos del servidor (lo trae Discord, hasta 24 h) y pone la
 //      verificación al máximo; «abrir» lo deja como estaba.
 // ⚠️ NUNCA ACTÚA SOLO: los avisos traen botones («Cerrar el servidor», «Sacarle los roles») y decide el staff.
@@ -50,6 +51,19 @@ export const PELIGROSOS = P.ADMIN | P.EXPULSAR | P.BANEAR | P.CANALES | P.SERVID
 //: cuántas expulsiones o baneos de UNA persona en `VENTANA_MS` son «en masa»; y borrados de canales o roles
 export const MASIVO = 5;
 export const BORRADOS = 3;
+// 🧨 LA PASADA DEL 29/11/2026 (Dlx: «quiero que pruebes el sistema anti raid… y mejóralo»). Tres caminos de un raid que la
+// vigilancia no miraba, y uno que mira Discord y nadie leía:
+//   · WEBHOOKS en masa: el spam de @everyone por webhook es el clásico, y el escudo no lo frena (AutoMod no mira los
+//     mensajes de un webhook). `WEBHOOKS` creados por la misma persona en la ventana
+//   · CANALES CREADOS en masa: el «nuke» que llena el servidor de canales basura (sólo se contaban los borrados)
+//   · AISLAMIENTOS en masa: un moderador comprometido puede silenciar a todos; sólo se contaban expulsiones y baneos
+//   · el RAID QUE DETECTA DISCORD (`incidents_data` del servidor, que ya llegaba en el pedido de la oleada)
+export const WEBHOOKS = 3;
+export const CREADOS = 5;
+//: un bot agregado y el rol que trae (el suyo, «manejado») van juntos en el registro: hasta tantos ms de distancia
+export const BOT_ROL_MS = 30 * 1000;
+//: el raid que detectó Discord se avisa si es de hace menos de esto (si no, ya pasó)
+export const RAID_MS = 15 * 60 * 1000;
 export const VENTANA_MS = 3 * 60 * 1000;
 //: una oleada: tantas cuentas más en ~3 minutos (o el 2 % del servidor, lo que sea mayor)
 export const OLEADA_MIN = 10;
@@ -68,6 +82,8 @@ export const DEVOLVER_MS = 7 * 24 * 3600e3;
 //: corta en `TOPE_PEDIDOS` y sigue al minuto siguiente desde el servidor donde cortó (ver `antiraidVuelta()`)
 export const gasto = { n: 0 };
 export const TOPE_PEDIDOS = 30;
+//: cuántos webhooks borra de una vez el botón «Borrar sus webhooks» (cada uno es un pedido; quedan para otro toque)
+export const HOOKS_MAX = 20;
 
 const dc = (env, ruta, op = {}) => {
   gasto.n++;
@@ -174,12 +190,12 @@ export function panel(nombre, cfg, appPerms, notas, link) {
     linea(`**1 · Escudo de Discord** · ${ON(prendido.escudo)}`, 'Reglas de AutoMod que corre Discord, **al instante**: menciones ' +
       'masivas (5 o más), spam, insultos de odio y links de invitación a otros servidores (los de la Liga pasan). A quien ' +
       'menciona en masa o pega links lo aísla 10 minutos.', btn('escudo', prendido.escudo ? 'Apagar el escudo' : 'Prender el escudo', { disabled: apagado.escudo })),
-    linea(`**2 · Alarma de oleada** · ${ON(prendido.oleada)}`, 'Si entran muchas cuentas de golpe, avisa con un botón para ' +
-      'cerrar el servidor. Mira cada minuto, de día y de noche.',
+    linea(`**2 · Alarma de oleada** · ${ON(prendido.oleada)}`, 'Si entran muchas cuentas de golpe —o el propio Discord detecta ' +
+      'un raid o spam por mensaje directo—, avisa con un botón para cerrar el servidor. Mira cada minuto, de día y de noche.',
     btn('oleada', c.oleada ? 'Apagar la alarma' : 'Prender la alarma', { disabled: apagado.oleada })),
-    linea(`**3 · Vigilancia del staff** · ${ON(prendido.staff)}`, 'Si alguien expulsa, banea o borra canales en masa —o le da un ' +
-      'rol con permisos de banear a una cuenta que **no es un bot**, como pasó en DDF—, avisa con un botón para sacarle los ' +
-      'roles. Lee el registro de auditoría cada minuto.', btn('staff', c.staff ? 'Apagar la vigilancia' : 'Prender la vigilancia', { disabled: apagado.staff })),
+    linea(`**3 · Vigilancia del staff** · ${ON(prendido.staff)}`, 'Si alguien expulsa, banea, aísla, crea o borra canales, o crea ' +
+      'webhooks en masa —o le da un rol con permisos de banear a una cuenta que **no es un bot**, como pasó en DDF—, avisa con ' +
+      'un botón para sacarle los roles. Lee el registro de auditoría cada minuto.', btn('staff', c.staff ? 'Apagar la vigilancia' : 'Prender la vigilancia', { disabled: apagado.staff })),
     linea(`**4 · Botón de pánico** · ${cerrado ? `🚨 **cerrado** hasta <t:${Math.floor(Date.parse(c.cerrado.hasta) / 1000)}:t>` : 'abierto'}`,
       `Pausa las invitaciones y los mensajes directos del servidor (hasta ${PANICO_H} h) y pone la verificación al máximo. ` +
       '**Abrir** lo deja como estaba.', cerrado
@@ -283,12 +299,23 @@ export function riesgos(entradas, usuarios, peligrosos, yo, ventana = VENTANA_MS
   // 🔴 la lista de roles peligrosos se pide cada 10 minutos, así que un rol CREADO con Administrador y dado enseguida no
   // estaba (pasada del 19/10/2026): lo que el registro trae, en orden, la agranda
   const pel = new Set(peligrosos);
+  // 🤖 los bots agregados en esta tanda: el rol con permisos que crea Discord al agregarlos (el «manejado») no es un ataque
+  // de quien lo agregó. Antes salía como «creó un rol con permisos de administrar» y, con AUTOMÁTICO, a los 2 minutos le
+  // sacaba los roles al admin que agregó un bot de verdad. Ahora va adentro del aviso del bot («con permisos peligrosos»)
+  const altas = (entradas || []).filter((e) => e && e.action_type === 28 && String(e.user_id) !== String(yo))
+    .map((e) => ({ t: instante(e.id), q: String(e.user_id || ''), b: String(e.target_id || '') }));
+  const delBot = (q, t) => altas.find((x) => (x.q === q || x.b === q) && Math.abs(x.t - t) <= BOT_ROL_MS);
+  const botPel = new Set();
   for (const e of entradas || []) {
     if (!e || String(e.user_id) === String(yo)) continue;
     const t = instante(e.id);
     const q = String(e.user_id || '');
-    const x = por[q] = por[q] || { echa: [], borra: [] };
+    const x = por[q] = por[q] || { echa: [], borra: [], crea: [], hooks: [], aisla: [] };
     if (e.action_type === 20 || e.action_type === 22) x.echa.push(t);
+    if (e.action_type === 10) x.crea.push(t);
+    if (e.action_type === 50) x.hooks.push(t);
+    // un aislamiento es un MEMBER_UPDATE (24) que pone `communication_disabled_until` (o uno ya marcado entre vueltas, `to`)
+    if (e.action_type === 24 && (e.to || (e.changes || []).some((c) => c.key === 'communication_disabled_until' && c.new_value))) x.aisla.push(t);
     // la purga es UNA entrada con cuántos sacó
     if (e.action_type === 21 && Number((e.options || {}).members_removed || 0) >= MASIVO) {
       out.push({ tipo: 'masivo', quien: q, n: Number(e.options.members_removed) });
@@ -309,7 +336,9 @@ export function riesgos(entradas, usuarios, peligrosos, yo, ventana = VENTANA_MS
       try { antes = BigInt(e.action_type === 30 ? '0' : c.old_value || '0'); despues = BigInt(c.new_value || '0'); } catch (er) { /* sin cambio de permisos */ }
       if ((despues & PELIGROSOS) !== 0n) pel.add(String(e.target_id));
       if ((despues & PELIGROSOS & ~antes) !== 0n) {
-        out.push({ tipo: 'permiso', quien: q, rol: String(e.target_id), ...(e.action_type === 30 ? { nuevo: true } : {}) });
+        const alta = e.action_type === 30 ? delBot(q, t) : null;
+        if (alta) botPel.add(alta.b);
+        else out.push({ tipo: 'permiso', quien: q, rol: String(e.target_id), ...(e.action_type === 30 ? { nuevo: true } : {}) });
       }
     }
   }
@@ -317,7 +346,11 @@ export function riesgos(entradas, usuarios, peligrosos, yo, ventana = VENTANA_MS
   for (const [q, x] of Object.entries(por)) {
     if (x.echa.length >= MASIVO && enVentana(x.echa, MASIVO)) out.push({ tipo: 'masivo', quien: q, n: x.echa.length });
     if (x.borra.length >= BORRADOS && enVentana(x.borra, BORRADOS)) out.push({ tipo: 'borra', quien: q, n: x.borra.length });
+    if (x.crea.length >= CREADOS && enVentana(x.crea, CREADOS)) out.push({ tipo: 'crea', quien: q, n: x.crea.length });
+    if (x.hooks.length >= WEBHOOKS && enVentana(x.hooks, WEBHOOKS)) out.push({ tipo: 'webhooks', quien: q, n: x.hooks.length });
+    if (x.aisla.length >= MASIVO && enVentana(x.aisla, MASIVO)) out.push({ tipo: 'aisla', quien: q, n: x.aisla.length });
   }
+  for (const r of out) if (r.tipo === 'bot' && botPel.has(String(r.objetivo))) r.peligroso = true;
   return out;
 }
 
@@ -333,8 +366,27 @@ export function aviso(gid, r, usuarios = {}, auto = false) {
   const cerrar = { type: 2, style: 4, label: '🚨 Cerrar el servidor', custom_id: `ar:x:cerrar:${gid}${fin('')}` };
   const listo = { type: 2, style: 2, label: 'Ya lo vimos', custom_id: `ar:x:ok:${gid}${fin('')}` };
   const sacar = (uid) => ({ type: 2, style: 4, label: 'Sacarle los roles', custom_id: `ar:x:roles:${gid}${fin(uid)}` });
+  const hooks = (uid) => ({ type: 2, style: 4, label: 'Borrar sus webhooks', custom_id: `ar:x:hooks:${gid}${fin(uid)}` });
   let titulo, texto, botones;
-  if (r.tipo === 'oleada') {
+  if (r.tipo === 'raid') {
+    titulo = r.dm ? '📨 Discord detectó spam por mensaje directo' : '🚨 Discord detectó un raid';
+    texto = (r.dm ? 'El propio Discord vio cuentas de este servidor mandando spam por mensaje directo.'
+      : 'El propio Discord vio actividad de raid en este servidor (muchas cuentas nuevas o sospechosas de golpe).') +
+      ' Cerrar pausa las invitaciones y los mensajes directos y sube la verificación.';
+    botones = [cerrar, listo];
+  } else if (r.tipo === 'webhooks') {
+    titulo = '🪝 Webhooks creados en masa';
+    texto = `${nom(r.quien)} creó **${r.n}** webhooks en pocos minutos. Por un webhook se puede mandar spam con @everyone y el escudo no lo frena.`;
+    botones = [hooks(r.quien), sacar(r.quien), cerrar, listo];
+  } else if (r.tipo === 'crea') {
+    titulo = '🚨 Canales creados en masa';
+    texto = `${nom(r.quien)} creó **${r.n}** canales en pocos minutos.`;
+    botones = [sacar(r.quien), cerrar, listo];
+  } else if (r.tipo === 'aisla') {
+    titulo = '🔇 Aislamientos en masa';
+    texto = `${nom(r.quien)} aisló a **${r.n}** personas en pocos minutos.`;
+    botones = [sacar(r.quien), cerrar, listo];
+  } else if (r.tipo === 'oleada') {
     titulo = '🌊 Están entrando muchas cuentas';
     texto = `Entraron **${r.entraron}** en los últimos minutos. Si no esperaban gente, puede ser un raid: cerrar pausa las invitaciones y los mensajes directos y sube la verificación.`;
     botones = [cerrar, listo];
@@ -357,14 +409,16 @@ export function aviso(gid, r, usuarios = {}, auto = false) {
     texto = `${nom(r.quien)} borró **${r.n}** canales o roles en pocos minutos.`;
     botones = [sacar(r.quien), cerrar, listo];
   } else {
-    titulo = '🤖 Se agregó un bot';
-    texto = `${nom(r.quien)} agregó a ${nom(r.objetivo)}. Si nadie lo esperaba, revisen qué permisos tiene.`;
+    titulo = r.peligroso ? '🤖 Se agregó un bot con permisos peligrosos' : '🤖 Se agregó un bot';
+    texto = `${nom(r.quien)} agregó a ${nom(r.objetivo)}` + (r.peligroso
+      ? ', **con permisos de administrar, expulsar o banear**. Si nadie lo esperaba, sáquenlo: un bot así puede vaciar el servidor.'
+      : '. Si nadie lo esperaba, revisen qué permisos tiene.');
     botones = [sacar(r.objetivo), listo];
   }
   // lo que el bot vio tarde (el registro de auditoría estuvo cerrado un rato): se avisa igual, pero AUTOMÁTICO no actúa
   if (r.viejo) texto += '\n_Pasó hace más de seis minutos: el bot no lo vio a tiempo._';
   return {
-    embeds: [{ title: titulo, description: texto, color: r.tipo === 'bot' ? 0xE5B800 : 0xE41373,
+    embeds: [{ title: titulo, description: texto, color: r.tipo === 'bot' && !r.peligroso ? 0xE5B800 : 0xE41373,
       footer: { text: 'Anti-raid de la Liga Global · ' + (auto && accionAuto(r, usuarios)
         ? `decide el staff; si nadie responde en ${ESPERA_AUTO_MS / 60000} minutos, actúa AUTOMÁTICO` : 'decide el staff') } }],
     components: [{ type: 1, components: botones }],
@@ -376,10 +430,11 @@ export function aviso(gid, r, usuarios = {}, auto = false) {
 /** Qué hace AUTOMÁTICO con un aviso que nadie respondió: lo más seguro y reversible, o `null` (un bot agregado, nada). */
 export function accionAuto(r, usuarios = {}) {
   if (!r || r.viejo) return null;
-  if (r.tipo === 'oleada') return { que: 'cerrar' };
+  // el raid que detectó Discord se trata como una oleada: cerrar es lo más seguro y se abre con un botón
+  if (r.tipo === 'oleada' || r.tipo === 'raid') return { que: 'cerrar' };
   // `de`: quién dio el rol, para no deshacer lo que hizo el dueño (lo mira `actuar()`, que sabe quién es)
   if (r.tipo === 'rol' && r.objetivo) return { que: 'roles', uid: String(r.objetivo), de: String(r.quien || '') };
-  if (['masivo', 'borra', 'permiso'].includes(r.tipo) && r.quien) {
+  if (['masivo', 'borra', 'permiso', 'crea', 'webhooks', 'aisla'].includes(r.tipo) && r.quien) {
     // 🔴 un BOT que expulsa en masa es casi siempre otro anti-raid o uno de moderación haciendo su trabajo en medio de un
     // raid (pasada del 19/10/2026): sacarle los roles lo apagaba justo ahí. Se avisa y decide el staff
     if ((usuarios[String(r.quien)] || {}).bot) return null;
@@ -657,6 +712,20 @@ function deAviso(i, env, ctx, h, p) {
         linea = ok ? `🧹 <@${quien}> le sacó los roles a <@${uid}>.`
           : `⚠️ No pude sacarle los roles a <@${uid}>: ${s.estado === 403
             ? 'su rol está más arriba que el del bot, o el bot no tiene **Gestionar roles**' : 'Discord no me dejó'}.`;
+      } else if (que === 'hooks' && /^\d{5,25}$/.test(uid || '')) {
+        // 🪝 los webhooks que creó esa persona (29/11/2026): se buscan entre los del servidor por su creador y se borran
+        const r = await dc(env, `/guilds/${gid}/webhooks`);
+        if (!r.ok) {
+          ok = false;
+          linea = '⚠️ No pude ver los webhooks: el bot necesita **Gestionar webhooks**.';
+        } else {
+          const suyos = ((await r.json().catch(() => [])) || []).filter((w) => w && w.user && String(w.user.id) === String(uid)).slice(0, HOOKS_MAX);
+          let n = 0;
+          for (const w of suyos) if ((await dc(env, `/webhooks/${w.id}`, { method: 'DELETE' })).ok) n++;
+          ok = n === suyos.length;
+          linea = suyos.length ? `🪝 <@${quien}> borró ${n} ${n === 1 ? 'webhook' : 'webhooks'} de <@${uid}>` + (ok ? '.' : ` (${suyos.length - n} no se pudieron).`)
+            : `🪝 <@${uid}> ya no tiene webhooks en el servidor.`;
+        }
       } else if (que === 'abrir') {
         const cfg = await leerCfg(env, gid);
         const a = await abrir(env, gid, cfg.cerrado && cfg.cerrado.nivel);

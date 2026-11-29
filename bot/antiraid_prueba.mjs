@@ -75,6 +75,41 @@ ok(!/actúa AUTOMÁTICO/.test(AR.aviso('300', { tipo: 'masivo', quien: '5', n: 9
   && /actúa AUTOMÁTICO/.test(AR.aviso('300', { tipo: 'masivo', quien: '9', n: 9 }, U, true).embeds[0].footer.text),
 'el pie del aviso dice la verdad: «actúa AUTOMÁTICO» sólo cuando va a actuar');
 
+// ── la pasada del 29/11/2026: webhooks, canales y aislamientos en masa, el raid de Discord y el rol de un bot nuevo ──
+const tipoN = (rs) => rs.map((r) => r.tipo + (r.n || '')).sort().join();
+ok(tipoN(AR.riesgos(echa(3, '9', 10e3, 50), U, PELIG, '1')) === 'webhooks3' && AR.riesgos(echa(2, '9', 10e3, 50), U, PELIG, '1').length === 0,
+  'tres webhooks creados seguidos: aviso; dos, no (un bot de música o de anuncios crea uno o dos)');
+ok(tipoN(AR.riesgos(echa(5, '9', 10e3, 10), U, PELIG, '1')) === 'crea5' && AR.riesgos(echa(4, '9', 10e3, 10), U, PELIG, '1').length === 0,
+  'cinco canales creados seguidos: aviso (el «nuke» que llena el servidor de canales); cuatro, no');
+const aisla = (n, quien) => echa(n, quien, 6e3, 24).map((e) => ({ ...e, changes: [{ key: 'communication_disabled_until', new_value: '2026-10-18T03:00:00Z' }] }));
+const apodo = echa(6, '9', 6e3, 24).map((e) => ({ ...e, changes: [{ key: 'nick', new_value: 'x' }] }));
+ok(tipoN(AR.riesgos(aisla(5, '9'), U, PELIG, '1')) === 'aisla5' && AR.riesgos(apodo, U, PELIG, '1').length === 0
+  && tipoN(AR.riesgos(echa(5, '9', 6e3, 24).map((e) => ({ ...e, to: 1 })), U, PELIG, '1')) === 'aisla5',
+'cinco aislamientos seguidos: aviso; seis cambios de apodo, no; y los aislamientos guardados entre vueltas (`to`) cuentan');
+// el rol «manejado» de un bot agregado: va adentro del aviso del bot, no como «creó un rol peligroso»
+const rolBot = (quien, t = T) => ({ id: sf(t), user_id: quien, target_id: '450', action_type: 30, changes: [{ key: 'permissions', new_value: '8' }] });
+const alta = { id: sf(T + 2000), user_id: '8', target_id: '5', action_type: 28 };
+const rb = AR.riesgos([rolBot('8'), alta], U, PELIG, '1');
+const rb2 = AR.riesgos([alta, rolBot('5', T + 2500)], U, PELIG, '1');
+const rb3 = AR.riesgos([rolBot('8', T - 5 * 60e3), alta], U, PELIG, '1');
+ok(rb.length === 1 && rb[0].tipo === 'bot' && rb[0].peligroso && rb2.length === 1 && rb2[0].peligroso
+  && tipoN(rb3) === 'bot,permiso' && !rb3.find((r) => r.tipo === 'bot').peligroso,
+'agregar un bot con Administrador: UN aviso, el del bot «con permisos peligrosos» (lo cree quien lo agregó o el bot); un rol de hace 5 minutos no se junta', JSON.stringify([rb, rb3]));
+ok(/permisos peligrosos/.test(AR.aviso('300', rb[0], U).embeds[0].title) && AR.accionAuto(rb[0], U) === null,
+  'el aviso del bot lo dice en el título, y AUTOMÁTICO no le saca los roles a quien lo agregó');
+const avH = AR.aviso('300', { tipo: 'webhooks', quien: '9', n: 4 }, U);
+ok(avH.components[0].components.map((b) => b.custom_id.split(':')[2]).join() === 'hooks,roles,cerrar,ok'
+  && avH.components[0].components.every((b) => b.custom_id.length <= 100) && /@everyone/.test(avH.embeds[0].description),
+'el aviso de webhooks trae «Borrar sus webhooks», «Sacarle los roles», «Cerrar» y «Ya lo vimos»');
+const avR = AR.aviso('300', { tipo: 'raid', dm: false, rol: 'raid@1' }, U);
+const avD = AR.aviso('300', { tipo: 'raid', dm: true, rol: 'dm@1' }, U);
+ok(/detectó un raid/.test(avR.embeds[0].title) && /mensaje directo/.test(avD.embeds[0].title)
+  && avR.components[0].components.map((b) => b.custom_id.split(':')[2]).join() === 'cerrar,ok'
+  && AR.accionAuto({ tipo: 'raid' }).que === 'cerrar' && AR.claveAviso({ tipo: 'raid', rol: 'raid@1' }) !== AR.claveAviso({ tipo: 'raid', rol: 'raid@2' }),
+'el raid que detecta Discord: su aviso con «Cerrar», AUTOMÁTICO cierra, y cada detección es un aviso distinto');
+ok(['crea', 'webhooks', 'aisla'].every((t) => AR.accionAuto({ tipo: t, quien: '9', n: 9 }, U).uid === '9' && AR.accionAuto({ tipo: t, quien: '5', n: 9 }, U) === null),
+  'con canales, webhooks o aislamientos en masa AUTOMÁTICO le saca los roles a quien lo hace, salvo que sea un bot');
+
 const rg = AR.reglas('555', ['discord.gg/abc'], false);
 ok(rg.length === 4 && rg.map((r) => r.trigger_type).join() === '5,3,4,1'
   && rg.every((r) => r.actions.some((a) => a.type === 2 && a.metadata.channel_id === '555'))
@@ -472,6 +507,74 @@ if (!DatabaseSync) {
   q = p3.length;
   await o.antiraidVuelta(T3 + 43 * 60e3);
   ok(!p3.slice(q).length, 'si Discord dice que el servidor no existe (sacaron al bot), deja de preguntar una hora');
+
+  // ── 29/11/2026: el raid que detecta Discord, los webhooks en masa y «Borrar sus webhooks», sobre el objeto ──
+  const G4 = '300000000000000004', CANAL4 = '555000000000000004';
+  // los botones piden IDs de Discord de verdad (5 a 25 cifras): la cuenta que crea webhooks y la otra
+  const RAID9 = '900000000000000009', OTRA8 = '900000000000000008';
+  U[RAID9] = { bot: false, username: 'raider', global_name: 'Raider' };
+  U[OTRA8] = { bot: false, username: 'otra' };
+  let inc4 = {};
+  let reg4 = [];
+  let hooks4 = [{ id: '61', user: { id: RAID9 } }, { id: '62', user: { id: RAID9 } }, { id: '63', user: { id: OTRA8 } }];
+  const p4 = [];
+  const m4 = {};
+  globalThis.fetch = async (u, op = {}) => {
+    const url = String(u);
+    if (url.startsWith('https://avisos/')) return antesF(u, op);
+    const b = op.body ? JSON.parse(op.body) : null;
+    p4.push({ u: url, m: op.method || 'GET', b });
+    if (url.includes('with_counts')) return new Response(JSON.stringify({ approximate_member_count: 900, incidents_data: inc4 }));
+    if (url.endsWith('/roles')) return new Response(JSON.stringify([]));
+    if (url.includes('/audit-logs')) {
+      const desde = BigInt(new URL(url).searchParams.get('after') || '0');
+      return new Response(JSON.stringify({ audit_log_entries: reg4.filter((e) => BigInt(e.id) > desde), users: Object.entries(U).map(([id, x]) => ({ id, ...x })) }));
+    }
+    if (url.endsWith('/webhooks') && (op.method || 'GET') === 'GET') return new Response(JSON.stringify(hooks4));
+    if (/\/webhooks\/\d+$/.test(url) && op.method === 'DELETE') { hooks4 = hooks4.filter((w) => !url.endsWith('/' + w.id)); return new Response(null, { status: 204 }); }
+    if ((op.method || 'GET') === 'POST' && url.endsWith('/channels/' + CANAL4 + '/messages')) {
+      const id = 'a' + p4.length;
+      m4[id] = b;
+      return new Response(JSON.stringify({ id }));
+    }
+    return new Response(JSON.stringify({ id: 'm' }));
+  };
+  const T4 = Date.parse('2026-11-29T21:00:00-05:00');
+  o.antiraidGuardar({ gid: G4, cfg: { canal: CANAL4, oleada: true, staff: true } });
+  // una detección vieja (de ayer): no se avisa, pero queda anotada
+  inc4 = { raid_detected_at: new Date(T4 - 26 * 3600e3).toISOString() };
+  await o.antiraidVuelta(T4);
+  const tit4 = () => Object.values(m4).map((x) => (x && x.embeds && x.embeds[0] && x.embeds[0].title) || '');
+  ok(!tit4().some((x) => /detectó/.test(x)), 'una detección de Discord de ayer no se avisa');
+  inc4 = { ...inc4, raid_detected_at: new Date(T4 + 30e3).toISOString() };
+  await o.antiraidVuelta(T4 + 60e3);
+  await o.antiraidVuelta(T4 + 2 * 60e3);
+  ok(tit4().filter((x) => /detectó un raid/.test(x)).length === 1, 'Discord detecta un raid: aviso, una sola vez aunque siga marcado', tit4().join(' | '));
+  inc4 = { ...inc4, dm_spam_detected_at: new Date(T4 + 2.5 * 60e3).toISOString() };
+  await o.antiraidVuelta(T4 + 3 * 60e3);
+  ok(tit4().filter((x) => /mensaje directo/.test(x)).length === 1, 'y el spam por mensaje directo, aparte');
+  // webhooks en masa por una cuenta que no es un bot
+  reg4 = echa(3, RAID9, 10e3, 50).map((e, k) => ({ ...e, id: sf(T4 + 3.2 * 60e3 + k * 10e3) }));
+  await o.antiraidVuelta(T4 + 4 * 60e3);
+  const avW = Object.entries(m4).find(([, x]) => x && x.embeds && /Webhooks creados/.test(x.embeds[0].title));
+  ok(!!avW, 'tres webhooks en medio minuto: aviso', tit4().join(' | '));
+  // entre vueltas también: dos en una y uno en la siguiente
+  reg4 = [...reg4, ...echa(2, OTRA8, 10e3, 50).map((e, k) => ({ ...e, id: sf(T4 + 4.2 * 60e3 + k * 10e3) }))];
+  await o.antiraidVuelta(T4 + 5 * 60e3);
+  reg4 = [...reg4, ...echa(1, OTRA8, 10e3, 50).map((e) => ({ ...e, id: sf(T4 + 5.3 * 60e3) }))];
+  await o.antiraidVuelta(T4 + 6 * 60e3);
+  ok(Object.values(m4).filter((x) => x && x.embeds && /Webhooks creados/.test(x.embeds[0].title)).length === 2,
+    'los webhooks se cuentan entre vueltas (dos en una, uno en la siguiente)');
+  // «Borrar sus webhooks»: sólo los de esa persona
+  const bH = avW[1].components[0].components.find((x) => /^ar:x:hooks:/.test(x.custom_id));
+  const i4 = { guild_id: G4, application_id: 'app', token: 'tok', app_permissions: '8', member: { user: { id: DUENO_G }, permissions: '8' },
+    data: { custom_id: bH.custom_id }, message: { id: avW[0], ...avW[1] } };
+  AR.componente(i4, env, {}, h);
+  await Promise.all(promesas.splice(0));
+  const edH = p4.filter((p) => p.u.includes('/messages/@original')).pop();
+  ok(hooks4.map((w) => w.id).join() === '63' && edH && /borró 2 webhooks/.test(edH.b.embeds[0].description)
+    && !edH.b.components[0].components.some((x) => /^ar:x:hooks:/.test(x.custom_id)),
+  '«Borrar sus webhooks» borra los dos de esa cuenta y no el de otro, lo dice en el aviso y el botón se va', JSON.stringify([hooks4, edH && edH.b.embeds[0].description]));
   globalThis.fetch = antesF;
 }
 
