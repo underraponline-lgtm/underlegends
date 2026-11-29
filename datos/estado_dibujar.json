@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-11-29T20:14:19Z",
+ "cuando": "2026-11-29T21:26:10Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 196.6,
+ "dur_s": 3656.2,
  "pasos": [
   {
    "n": "2f",
@@ -15,55 +15,73 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.1
+   "s": 0.8
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.7
+   "s": 0.3
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 15.4
+   "s": 13.6
+  },
+  {
+   "n": "4",
+   "que": "las caras, desde R2",
+   "ok": true,
+   "s": 29.2
+  },
+  {
+   "n": "5",
+   "que": "tanda 1 de 6 · 40 persona(s)",
+   "ok": true,
+   "s": 3395.1
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 178.1
+   "s": 146.7
+  },
+  {
+   "n": "6",
+   "que": "refrescar KV",
+   "ok": true,
+   "s": 69.9
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "727",
-  "nombre": "estoy aburrido vol 1",
+  "n": "728",
+  "nombre": "DISCORD TIENE LETRA BORN AGAIN II",
   "sv": "FFA",
   "dia": "2026-11-29"
  },
  "cuotas": {
   "kv": {
-   "write": 425,
-   "read": 26999
+   "write": 506,
+   "read": 29461
   },
   "objeto": {
-   "leidas": 3126872,
-   "escritas": 52551,
-   "pedidos": 26364
+   "leidas": 3501037,
+   "escritas": 58569,
+   "pedidos": 29110
   },
   "worker": {
-   "pedidos": 32057,
+   "pedidos": 30521,
    "errores": 0,
-   "sub": 35614,
+   "sub": 34978,
    "cortados": 0,
-   "p50_ms": 1.0,
-   "p99_ms": 14.2,
+   "p50_ms": 1.01,
+   "p99_ms": 14.28,
    "cpu": {
-    "total": 67413,
+    "total": 65131,
     "objeto_10": 2653,
-    "worker_10": 925
+    "worker_10": 901
    }
   },
   "r2": {
