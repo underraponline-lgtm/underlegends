@@ -459,10 +459,11 @@ const filaPresentacion = (quien, saludo) => V.fila(esId(saludo) ? botonSaludo(qu
 export function presentacionPropia({ quien, f, saludo = '' }) {
   const v = (f && f.valores) || {};
   const busca = ((f && f.busca) || []).map((b) => BUSCA_DICHO[b]).filter(Boolean);
-  const ls = ['¡Hola! Soy **' + (v.aka || 'nuevo por acá') + '**' + (v.pais ? ', de ' + v.pais : '') + '.'];
+  // «Soy @Nube (Nube)»: la mención (abre su perfil, no suena) y entre paréntesis su AKA (Dlx, 29/11/2026)
+  const ls = ['¡Hola! Soy <@' + quien + '>' + (v.aka ? ' (**' + v.aka + '**)' : '') + (v.pais ? ', de ' + v.pais : '') + '.'];
   if (busca.length) ls.push('Vengo a ' + unir(busca) + '.');
   if (v.mas) ls.push('> ' + String(v.mas).replace(/\s*\n+\s*/g, ' '));
-  ls.push('-# <@' + quien + '> se presentó con «' + PLANTILLA.boton[0] + '» del mensaje fijado.');
+  ls.push('-# Se presentó con «' + PLANTILLA.boton[0] + '» del mensaje fijado.');
   return { flags: V.V2, components: [V.T(ls.join('\n')), filaPresentacion(quien, saludo)].filter((c) => c && (c.type !== 1 || c.components.length)),
     allowed_mentions: { parse: [] } };
 }

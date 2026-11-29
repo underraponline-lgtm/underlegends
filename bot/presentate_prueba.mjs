@@ -521,8 +521,8 @@ if (!DatabaseSync) {
     topes(pp, 'la presentación propia (por webhook)');
     const tp = textos(pp);
     ok(!pp.components.some((c) => c.type === 17) && (pp.flags & 32768) && !(pp.flags & 64) && JSON.stringify(pp.allowed_mentions) === '{"parse":[]}'
-      && tp.startsWith('¡Hola! Soy **Nube**') && tp.includes('Vengo a competir y aprender.') && tp.includes('> ') && tp.includes('-# <@' + QUIEN + '> se presentó'),
-      'la propia: sin recuadro, en primera persona («¡Hola! Soy Nube… Vengo a competir y aprender»), lo suyo citado, la mención en chico y sin sonar', tp);
+      && tp.startsWith('¡Hola! Soy <@' + QUIEN + '> (**Nube**), de ') && tp.includes('Vengo a competir y aprender.') && tp.includes('> ') && tp.includes('-# Se presentó con'),
+      'la propia: sin recuadro, en primera persona («¡Hola! Soy @Nube (Nube)… Vengo a competir y aprender»), lo suyo citado, sin sonar', tp);
     ok(todos(pp).filter((c) => c.type === 2).length === 2 && !todos(pp).some((c) => c.type === 11),
       'y los dos botones abajo; su foto no va adentro (ya está al lado de su nombre)');
     ok(textos(P.presentacionPropia({ quien: QUIEN, f: { valores: { aka: 'Zurdo', pais: 'Chile' }, busca: ['competir', 'cypher', 'comunidad'] } }))
@@ -691,7 +691,7 @@ if (!DatabaseSync) {
     const h1 = porHook().slice(-1)[0];
     ok(h1 && h1.url.endsWith('?wait=true&with_components=true') && h1.cuerpo.username === 'Nube Real'
       && h1.cuerpo.avatar_url === 'https://cdn.discordapp.com/avatars/' + M9 + '/hash9.png?size=256' && !h1.h.Authorization
-      && JSON.stringify(h1.cuerpo).includes('<@' + M9 + '> se presentó') && !h1.cuerpo.components.some((c) => c.type === 17) && posts(PC).length === nP,
+      && JSON.stringify(h1.cuerpo).includes('Soy <@' + M9 + '>') && !h1.cuerpo.components.some((c) => c.type === 17) && posts(PC).length === nP,
     'con webhook: la presentación sale con SU nombre y SU foto (no la de ULAYA), sin recuadro y sin el token del bot', JSON.stringify(h1 && h1.cuerpo).slice(0, 300));
     ok(hooks.length === 1 && hooks[0].name === P.WEBHOOK_NOMBRE && JSON.parse(kv.get('prs:webhook:' + PC)).token === 'secreto1',
       'el webhook del canal se crea una vez y queda guardado');
