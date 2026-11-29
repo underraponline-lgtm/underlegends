@@ -20,6 +20,8 @@ import { PopPase } from './pase_pop.jsx';
 import { Fechas, PistaGira } from './pase_gira.jsx';
 import { DropDia } from './pase_dia.jsx';
 import { Objeto } from './pase_objetos.jsx';
+// ☁️ el CIELO, después del último nivel (29/11/2026)
+import { Cielo, cieloDePrueba } from './pase_cielo.jsx';
 // 🎁 la prueba de 14 días del Premium (28/11/2026)
 import { PruebaPremium } from './premium_prueba.jsx';
 import CSS_PAGINA from './css/pase.css?inline';
@@ -616,7 +618,8 @@ function Proximo({ miembro, nivel, N, libres, prem, tiene, a, onPista, sinPrimer
       <article className="pa-prox">
         <span className="pa-k">Completaste el Pase</span>
         <h2>Los {N} niveles</h2>
-        <p>Estás en el Salón del Pase para siempre. Lo que sigue sumando XP cobra Puntos de Tienda.</p>
+        <p>Estás en el Salón del Pase para siempre. Y sigues en el CIELO: cada nivel de más da un Dragón Drop, y cada diez un cofre.</p>
+        <p><button type="button" className="pa-lnk" onClick={() => irA('ps-cielo')}>Ir al CIELO</button></p>
       </article>
     );
   }
@@ -642,19 +645,28 @@ function Proximo({ miembro, nivel, N, libres, prem, tiene, a, onPista, sinPrimer
 
 // 🛠️ «EL PASE EN OTRO NIVEL» DE MODS (20/11/2026, la página Mods): tu Pase dibujado en el nivel `n` (y con o sin Premium),
 // para ver los premios, la pista y el CIELO de cada nivel. Es una vista: cobrar sigue preguntándole al objeto, que sabe
-// tu nivel de verdad
+// tu nivel de verdad. ☁️ Pasado el último nivel (29/11/2026), `n` sigue en el CIELO: el nivel queda en el último y el CIELO
+// se dibuja con `n − niveles` niveles, ninguno cobrado
+export const NIVEL_PRUEBA_MAX = 80;
 function conNivelDePrueba(P, n, prem, cfg) {
   const u = (cfg && cfg.umbrales) || [];
+  const N = (cfg && cfg.niveles) || u.length || 50;
+  const premium = prem ? Object.assign({}, P.premium || {}, { hasta: null }) : null;
+  if (n >= N && cfg && cfg.cielo) {
+    const z = cieloDePrueba(cfg, n - N);
+    return Object.assign({}, P, { nivel: N, miembro: true, desde: Number(u[N - 1]) || 0, hasta: null,
+      xp: (Number(u[N - 1]) || 0) + z.n * z.de + z.lleva, cielo: z, premium });
+  }
   const desde = Number(u[n]) || 0, hasta = Number(u[n + 1]) || 0;
   return Object.assign({}, P, { nivel: n, miembro: true, desde, hasta: hasta > desde ? hasta : null, xp: hasta > desde ? Math.round((desde + hasta) / 2) : desde,
-    premium: prem ? Object.assign({}, P.premium || {}, { hasta: null }) : null });
+    cielo: cfg && cfg.cielo ? cieloDePrueba(cfg, 0) : P.cielo, premium });
 }
 
 export function Pase({ liga, dc }) {
   const P0 = usePase(!!dc, true);
   const pub = usePases();
   const M = useModsEstado();
-  const nivelPrueba = dc && String(dc.id) === DUENO && M.pase ? Math.max(1, Math.min(50, Number(M.paseN) || 1)) : 0;
+  const nivelPrueba = dc && String(dc.id) === DUENO && M.pase ? Math.max(1, Math.min(NIVEL_PRUEBA_MAX, Number(M.paseN) || 1)) : 0;
   const compu = useCompu();
   const ahora = useAhora(30000);
   const [q, setQ] = useState('');
@@ -777,6 +789,8 @@ export function Pase({ liga, dc }) {
           <div className="pa-gira">
             <PistaGira libres={libres} prem={prem} nivel={nivel} tiene={tiene} falta={a ? a.falta : 0} frac={a ? a.lleva / a.de : 0} q={q} miembro={miembro} fecha={fecha} setFecha={setFecha} />
           </div>
+          {/* ☁️ y después de la pista, el CIELO: un drop por nivel y un cofre cada diez (Dlx, 20/11/2026) */}
+          <Cielo P={P} cfg={cfg} miembro={miembro} N={N} temp={temp} prueba={!!nivelPrueba} />
           <Franja items={franja} />
           <div className="rka-dos pa-dos">
             <div className="rka-izq">

@@ -3392,6 +3392,31 @@ export function paseCola(cfg, xp) {
   return Math.min(1000, Math.floor((xp - u[u.length - 1]) / cfg.cola[0]));
 }
 /**
+ * ☁️ EL CIELO DEL PASE (Dlx, 20/11/2026: una zona después del 50, «un drop por nivel y un cofre cada 10»). `cfg.cielo` es
+ * `[XP por nivel, cada cuántos un cofre, qué cofre (0–4), tope]` (`CIELO_*` de bot/pase.py). `{n, lleva, de}`: cuántos
+ * niveles del CIELO lleva una XP, cuánto del que sigue y cuánto pide. Sin CIELO o antes del último nivel, `n` es 0.
+ * ⚠️ LA MISMA CUENTA QUE `cielo()` DE `bot/pase.py`. Pura
+ */
+export function paseCielo(cfg, xp) {
+  const c = cfg && cfg.cielo, u = (cfg && cfg.umbrales) || [];
+  if (!c || !(c[0] > 0) || !u.length) return { n: 0, lleva: 0, de: c && c[0] > 0 ? c[0] : 0 };
+  const tope = u[u.length - 1];
+  if (!(xp >= tope)) return { n: 0, lleva: 0, de: c[0] };
+  const n = Math.min(c[3], Math.floor((xp - tope) / c[0]));
+  return { n, lleva: n >= c[3] ? 0 : xp - tope - n * c[0], de: c[0] };
+}
+/**
+ * ☁️ Lo que da el nivel `j` del CIELO, con su llave (el origen del drop: `dropDar()` no repite). `[[origen, min], …]`: el
+ * drop (`pase:<temp>:cielo<j>`) y, cada `cfg.cielo[1]`, el cofre (`cofre5:<t>:pase:<temp>:cielo<j>`, que `tipoDrop()` lee
+ * como cofre). ⚠️ LO MISMO QUE `premios_cielo()` DE `bot/pase.py`. Pura
+ */
+export function cieloPremios(cfg, j) {
+  const c = cfg && cfg.cielo;
+  if (!c || !Number.isInteger(j) || j < 1 || j > c[3]) return [];
+  const base = 'pase:' + cfg.temp + ':cielo' + j;
+  return [[base, 0]].concat(c[1] > 0 && j % c[1] === 0 ? [['cofre5:' + c[2] + ':' + base, 0]] : []);
+}
+/**
  * `{actual, maxima, total, inicio, hoy}` de los días `AAAA-MM-DD` de alguien, en orden y sin repetir.
  * La racha sigue viva todo el día de hoy si ayer contó; `inicio` es el primer día de la de ahora.
  * 🛟 Y AGUANTA UN DÍA SIN ENTRAR, UNA VEZ POR SEMANA (Dlx, 13/10/2026, «8. B» del research de los lobbies: «que aguante
@@ -4166,6 +4191,8 @@ const RUTAS = {
   '/avisos/drops': 'POST', '/avisos/drop-abrir': 'POST',
   // 🐉 el drop del día del Pase (15/11/2026): abrirlo, con tu sesión. Ver `paseDiaAbrir()`
   '/avisos/pase-dia': 'POST',
+  // ☁️ cobrar el CIELO del Pase (29/11/2026): los niveles después del último, con tu sesión. Ver `paseCieloCobrar()`
+  '/avisos/pase-cielo': 'POST',
   // 🐣 las misiones para nuevos y las redes que seguiste (13/11/2026). Ver `nuevoDe()`
   '/avisos/nuevo': 'POST',
   // 🎁 los referidos (17/11/2026): lo tuyo y llegar por un link (con tu sesión); si un link está abierto (público, para la
@@ -8265,7 +8292,7 @@ export async function rutaAvisos(req, env, ruta) {
   if (ruta === '/avisos/pase' || ruta === '/avisos/pase-vivo' || ruta === '/avisos/pase-avisos' || ruta === '/avisos/pase-color' ||
     ruta === '/avisos/sorteo' || ruta === '/avisos/sorteo-entrar' || ruta === '/avisos/marcos' || ruta === '/avisos/marco-elige'
     || ruta === '/avisos/carta-principal' || ruta === '/avisos/tags-mios' || ruta === '/avisos/tag-elige'
-    || ruta === '/avisos/vales' || ruta === '/avisos/vale-usar' || ruta === '/avisos/pase-dia' || ruta === '/avisos/premium-prueba'
+    || ruta === '/avisos/vales' || ruta === '/avisos/vale-usar' || ruta === '/avisos/pase-dia' || ruta === '/avisos/premium-prueba' || ruta === '/avisos/pase-cielo'
     || ruta === '/avisos/juego-mio' || ruta === '/avisos/juego-elige'
     || ruta === '/avisos/looks' || ruta === '/avisos/look-guardar' || ruta === '/avisos/look-borrar') {
     const crudo = await req.text();
@@ -11891,6 +11918,7 @@ export class Avisos {
       }
       if (ruta === '/pase-vivo') return json(this.paseVivo(d));
       if (ruta === '/pase-dia') { const v = this.paseDiaAbrir(String(d.quien || '')); return json(v, v.error ? 400 : 200); }
+      if (ruta === '/pase-cielo') { const v = this.paseCieloCobrar(d); return json(v, v.error ? 400 : 200); }
       if (ruta === '/pase-avisos') { const v = this.paseAvisoPoner(d); return json(v, v.error ? 400 : 200); }
       if (ruta === '/pase-color') { const v = this.paseColorPoner(d); return json(v, v.error ? 400 : 200); }
       if (ruta === '/sorteo') {
@@ -22253,6 +22281,9 @@ export class Avisos {
       cola: Array.isArray(c.cola) && Number.isInteger(c.cola[0]) && c.cola[0] > 0 ? [c.cola[0], entero(c.cola[1], 0, 100000, 0)] : null,
       // 🐉 un Dragón Drop cada tantos XP después del último nivel (`bot/pase.py` DROP_COLA)
       drop_cola: entero(c.drop_cola, 0, 1000000, 0),
+      // ☁️ el CIELO (`bot/pase.py` CIELO_*): [XP por nivel, cada cuántos un cofre, qué cofre, tope]. Sin él, no hay CIELO
+      cielo: Array.isArray(c.cielo) && Number.isInteger(c.cielo[0]) && c.cielo[0] >= 100 && c.cielo[0] <= 100000
+        ? [c.cielo[0], entero(c.cielo[1], 0, 100, 0), entero(c.cielo[2], 0, COFRES.length - 1, 0), entero(c.cielo[3], 1, 500, 200)] : null,
       diarias: tareas(c.diarias), por_dia: entero(c.por_dia, 1, 10, 2), semanales: tareas(c.semanales),
       temporada: tareas(c.temporada), legado,
       premios: (Array.isArray(c.premios) ? c.premios : []).filter((p) => Array.isArray(p) && Number.isInteger(p[0]))
@@ -22689,7 +22720,7 @@ export class Avisos {
     // 🐉 cumplió una Tarea del Pase: un paso de la barra del día
     this.pasoDia(quien, 'tarea');
     this.pxpParche(quien, cfg);
-    const { nivel, cola } = this.premiarPase(quien);
+    const { nivel, cola, xp: xpAhora } = this.premiarPase(quien);
     // 🎁 si llegó por un link de invitación, con el nivel 1 ya cuenta para quien lo invitó (ver `refRevisar()`)
     if (nivel >= 1) { try { this.refRevisar(quien); } catch (e) { /* no frena el Pase */ } }
     // 🏛️ los niveles que se publican (y el último es el Salón del Pase): cuándo llegó a cada uno, una vez
@@ -22713,8 +22744,11 @@ export class Avisos {
       this.aBandeja(quien, 'pase:' + cfg.temp, 'pase', '🎟️ Nivel ' + nivel + ' del Pase de rapero',
         (tienda ? '+' + tienda + ' Puntos de Tienda.' : '') + extra + salon, url, '', ahora);
     } else if (cola > colaAntes && cfg.cola) {
-      this.aBandeja(quien, 'pase:' + cfg.temp, 'pase', '🎟️ Pase completo · +' + cola,
-        '+' + (cola - colaAntes) * cfg.cola[1] + ' Puntos de Tienda por seguir sumando XP.', url, '', ahora);
+      // ☁️ con el CIELO, el paso de la cola es también un nivel del CIELO: lo dice y manda a cobrarlo
+      const z = cfg.cielo ? paseCielo(cfg, xpAhora) : null;
+      this.aBandeja(quien, 'pase:' + cfg.temp, 'pase', z && z.n ? '☁️ Nivel ' + (cfg.niveles + z.n) + ' del Pase · el CIELO' : '🎟️ Pase completo · +' + cola,
+        '+' + (cola - colaAntes) * cfg.cola[1] + ' Puntos de Tienda por seguir sumando XP.'
+        + (z && z.n ? ' Tu Dragón Drop del CIELO te espera en el Pase: cóbralo con un toque.' : ''), url, '', ahora);
     }
     return nuevas;
   }
@@ -22766,6 +22800,47 @@ export class Avisos {
       }
     }
     return { nivel, xp, cola };
+  }
+
+  /**
+   * ☁️ EL CIELO de alguien, para su página: `{n, lleva, de, cada, cofre, nombre, max, desde, cobrados, pendientes}`. `n`:
+   * los niveles del CIELO que alcanzó; `cobrados`: cuáles ya cobró (sus drops existen); `pendientes`: cuántos le faltan
+   * cobrar. Lee sólo los drops de esa persona con ese origen (frío y barato). `null` sin CIELO configurado
+   */
+  paseCieloEstado(quien, cfg, xp) {
+    if (!cfg || !cfg.cielo) return null;
+    const c = cfg.cielo, z = paseCielo(cfg, xp);
+    const ya = new Set(this.sql.exec('SELECT origen FROM drops WHERE quien = ? AND (origen LIKE ? OR origen LIKE ?)', String(quien),
+      'pase:' + cfg.temp + ':cielo%', 'cofre5:%:pase:' + cfg.temp + ':cielo%').toArray().map((r) => String(r.origen)));
+    const cobrados = [];
+    for (let j = 1; j <= z.n; j++) if (cieloPremios(cfg, j).every(([o]) => ya.has(o))) cobrados.push(j);
+    return { n: z.n, lleva: z.lleva, de: z.de, cada: c[1], cofre: c[2], nombre: (COFRES[c[2]] || COFRES[0]).n, max: c[3],
+      desde: cfg.niveles, cobrados, pendientes: z.n - cobrados.length };
+  }
+
+  /**
+   * ☁️ Cobrar el CIELO (`/avisos/pase-cielo`, con tu sesión): el nivel `n` del CIELO, o sin `n` todos los que alcanzaste y
+   * no cobraste. Cada nivel paga una vez: su drop y, cada diez, su cofre, con el origen como llave (`cieloPremios()`;
+   * `dropDar()` no repite), así tocar dos veces o desde dos pestañas no da de más. Sólo miembros de DRA, como el Pase
+   */
+  paseCieloCobrar(d) {
+    const quien = String((d && d.quien) || '');
+    if (!/^[0-9]{5,25}$/.test(quien)) return { error: 'faltan datos' };
+    const P = this.paseDatos();
+    if (!P.cfg || !P.cfg.cielo) return { error: 'sin_cielo' };
+    if (!P.miembros.has(quien) && quien !== DUENO) return { error: 'no_miembro' };
+    const cfg = P.cfg, xp = this.paseXP(quien, cfg), z = paseCielo(cfg, xp);
+    const pide = d.n === undefined || d.n === null || d.n === '' ? 0 : Number(d.n);
+    if (!Number.isInteger(pide) || pide < 0 || pide > cfg.cielo[3]) return { error: 'nivel' };
+    if (pide > z.n || !z.n) return { error: 'nivel', cielo: this.paseCieloEstado(quien, cfg, xp) };
+    const ahora = Date.now();
+    let drops = 0, cofres = 0;
+    for (let j = pide || 1; j <= (pide || z.n); j++) {
+      for (const [o, min] of cieloPremios(cfg, j)) {
+        if (this.dropDar(quien, o, min, ahora)) { if (o.startsWith('cofre5:')) cofres++; else drops++; }
+      }
+    }
+    return { ok: true, drops, cofres, cielo: this.paseCieloEstado(quien, cfg, xp) };
   }
 
   /** Lo que ganó alguien hasta su nivel: el último título, el color y las insignias (`[[nivel, valor], …]`) */
@@ -22829,7 +22904,10 @@ export class Avisos {
     const salon = mio ? this.sql.exec('SELECT COUNT(*) AS n FROM pase_hito WHERE temp = ? AND nivel = ? AND t <= ?', cfg.temp,
       cfg.niveles, mio.t).toArray()[0].n : 0;
     const u = cfg.umbrales;
-    return Object.assign({ listo: true, miembro, temp: cfg.temp, niveles: cfg.niveles, nivel, xp,
+    // ☁️ el CIELO, después del último nivel: dónde va y qué cobró (sólo las filas de sus drops del CIELO)
+    let cielo = null;
+    try { cielo = miembro ? this.paseCieloEstado(quien, cfg, xp) : null; } catch (e) { cielo = null; }
+    return Object.assign({ listo: true, miembro, temp: cfg.temp, niveles: cfg.niveles, nivel, xp, cielo,
       desde: nivel ? u[nivel - 1] : 0, hasta: nivel < cfg.niveles ? u[nivel] : null, cola: paseCola(cfg, xp),
       cada: cfg.cola ? cfg.cola : null, cobrado, completos, salon, hoy, semana, temporada, premios: cfg.premios || [] },
     this.pasePremios(cfg, nivel, quien), this.paseExtras(quien, cfg, P, miembro, nivel, ya));
@@ -23235,7 +23313,9 @@ export class Avisos {
     const c = P.cfg;
     const cfg = { temp: c.temp, niveles: c.niveles, umbrales: c.umbrales, cola: c.cola, diarias: c.diarias,
       por_dia: c.por_dia, semanales: c.semanales, temporada: c.temporada, premios: c.premios || [], publicar: c.publicar || [],
-      bienvenida: c.bienvenida || [], especiales: c.especiales || [], doble: c.doble || [], boost: c.boost || 0, premium: c.premium || [] };
+      bienvenida: c.bienvenida || [], especiales: c.especiales || [], doble: c.doble || [], boost: c.boost || 0, premium: c.premium || [],
+      // ☁️ el CIELO, para mostrar qué hay después del último nivel también a quien no entró
+      cielo: c.cielo || null, cielo_cofre: c.cielo ? (COFRES[c.cielo[2]] || COFRES[0]).n : '' };
     for (const [quien, xp] of Object.entries(this.paseXPs(c))) {
       const nivel = nivelDeXP(c, xp);
       const k = nivel ? this.claveDe(quien) : '';

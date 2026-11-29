@@ -222,7 +222,7 @@ export function PanelMods({ dc, k, abajo = false, onCerrar }) {
             </button>
             {x.nivel && M.pase ? (
               <label className="modt-nivel"><span>Nivel</span>
-                <input type="range" min="1" max="50" value={Number(M.paseN) || 1} onChange={(e) => ponerMod('paseN', Number(e.target.value))} aria-label="Nivel del Pase" />
+                <input type="range" min="1" max="80" value={Number(M.paseN) || 1} onChange={(e) => ponerMod('paseN', Number(e.target.value))} aria-label="Nivel del Pase" />
                 <b>{Number(M.paseN) || 1}</b></label>
             ) : null}
           </li>

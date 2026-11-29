@@ -894,3 +894,59 @@ svg.po{display:block;flex:none;overflow:visible}
   /* «Lo que ganarías»: los premios repartidos a lo ancho de la pieza blanca (dejaban ~240 px vacíos a la derecha) */
   .pa-objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 }
+
+/* ═══ ☁️ EL CIELO (29/11/2026; Dlx, 20/11: «un drop por nivel y un cofre cada 10»): debajo de la pista, en la escena. El
+   celeste es el del cielo; nada de degradés ni desenfoque, como el resto del remake. Clases `pcl-`: no las usa nadie más ═══ */
+.pcl{--c:#5CC8FF;display:grid;gap:12px;padding:14px 16px 16px;background:#06121A;border:1px solid #1E3442;border-top:3px solid var(--c);color:#F6F6F6;scroll-margin-top:70px}
+.pcl-cab{display:grid;gap:12px;align-items:end}
+.pcl-tx{display:grid;gap:6px;min-width:0}
+.pcl-k{font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.pcl h2{margin:0;font:400 clamp(30px,4vw,44px)/.95 Anton,Archivo,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.pcl h2 span{color:var(--c)}
+.pcl-tx p{margin:0;max-width:72ch;font:500 14px/1.45 Archivo,sans-serif;color:#C9D6DE}
+.pcl-tx p b{color:#F6F6F6}
+.pcl-acc{display:grid;justify-items:start;gap:6px}
+.pcl-acc small{font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8FB0C2}
+.pcl-todo{justify-self:start;padding:6px 10px;background:var(--c);color:#030304;font:800 12.5px/1 Archivo,sans-serif;text-transform:uppercase}
+.pcl-xp{display:flex;align-items:center;gap:12px;max-width:640px}
+.pcl-xpb{flex:1;height:10px;background:#10222D;border:1px solid #1E3442}
+.pcl-xpb u,.pcl-bar u{display:block;height:100%;background:var(--c);text-decoration:none}
+.pcl-xp b{font:400 16px/1 Anton,Archivo,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcl-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pcl-c{position:relative;display:grid;justify-items:center;align-content:start;gap:6px;min-width:0;padding:10px 6px 12px;background:#0B1A23;border:1.5px solid #1E3442;text-align:center}
+.pcl-n{font:400 20px/1 Anton,Archivo,sans-serif;letter-spacing:.02em;color:#8FB0C2;font-variant-numeric:tabular-nums}
+.pcl-o{display:flex;align-items:center;justify-content:center;gap:2px;min-height:42px}
+.pcl-c small{font:700 11.5px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8FB0C2;text-wrap:balance}
+.pcl-c.cofre{border-color:#F5C542}
+.pcl-c.cofre small{color:#F5C542}
+.pcl-c.cob{background:#0F2A36;border-color:var(--c)}
+.pcl-c.cob .pcl-n{color:var(--c)}
+.pcl-c.listo{background:var(--c);border-color:var(--c);color:#030304}
+.pcl-c.listo .pcl-n,.pcl-c.listo small{color:#030304}
+.pcl-c.sgt{border-color:var(--c);border-style:dashed}
+.pcl-c.sgt .pcl-n{color:#F6F6F6}
+.pcl-c.lejos{opacity:.72}
+.pcl-st{font:800 10.5px/1 Archivo,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--c)}
+.pcl-cobrar{min-height:32px;padding:0 12px;border:0;background:#030304;color:#F6F6F6;font:800 12.5px/1 Archivo,sans-serif;text-transform:uppercase;cursor:pointer}
+.pcl-cobrar:disabled{opacity:.55;cursor:default}
+.pcl-cobrar:focus-visible{outline:2px solid #F6F6F6;outline-offset:2px}
+.pcl-bar{display:block;width:100%;height:5px;background:#10222D}
+.pcl-msg{margin:0;font:600 14px/1.45 Archivo,sans-serif;color:#C9D6DE}
+.pcl-msg.ok{color:#F6F6F6}
+.pcl-msg.mal{color:#FF8FC2}
+.pcl-msg .pa-lnk{color:var(--c)}
+@media (hover: hover) and (pointer: fine){.pcl-cobrar:not(:disabled):hover{background:#1A1A1E}}
+@media (min-width: 900px){
+  .pcl{padding:16px 20px 18px}
+  .pcl-cab{grid-template-columns:minmax(0,1fr) auto}
+  .pcl-acc{justify-items:end}
+  .pcl-l{grid-template-columns:repeat(10,minmax(0,1fr))}
+}
+@media (max-width: 899px){
+  /* 👆 en el celular el botón de cada casilla llega a 44 px de alto (Fitts) */
+  .pcl-cobrar{min-height:44px;width:100%;padding:0 4px}
+  .pcl-n{font-size:18px}
+  /* cinco por fila: en la casilla del cofre van el drop y el cofre, más chicos para entrar en ~60 px */
+  .pcl-c{padding:8px 3px 10px}
+  .pcl-c.cofre .pcl-o svg{width:26px;height:26px}
+}

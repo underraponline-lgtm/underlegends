@@ -275,7 +275,7 @@ export function ModsPagina({ liga, dc }) {
                 </Prueba>
                 <Prueba t="El Pase en otro nivel" k="pase" M={M} d="Tu Pase dibujado en el nivel que elijas: los premios, la pista y el CIELO de cada nivel.">
                   <label className="md-nivel"><span className="lab">Nivel</span>
-                    <input type="range" min="1" max="50" value={Number(M.paseN) || 1} onChange={(e) => ponerMod('paseN', Number(e.target.value))} aria-label="Nivel del Pase" />
+                    <input type="range" min="1" max="80" value={Number(M.paseN) || 1} onChange={(e) => ponerMod('paseN', Number(e.target.value))} aria-label="Nivel del Pase" />
                     <b>{Number(M.paseN) || 1}</b></label>
                   <label className="md-check"><input type="checkbox" checked={!!M.paseP} onChange={(e) => ponerMod('paseP', e.target.checked)} /> Con Premium</label>
                   <a className="btn borde2 chico" href="#/pase">Ir al Pase</a>

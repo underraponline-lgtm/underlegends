@@ -33,6 +33,8 @@ LAS REGLAS (los números, acá arriba: van con el rebalanceo del final)
   **El último deja la insignia de la temporada, que queda para siempre, y te pone en el Salón del Pase.**
 - **Después del último nivel sigue la cola** (`COLA`): cada tanto de XP, más Puntos de Tienda (Dlx, 06/10: *«2. B»*,
   poco en cada nivel y el resto después del 30).
+- ☁️ **Y el CIELO** (`CIELO_XP`, desde el 29/11/2026; Dlx, 20/11: *«un drop por nivel y un cofre cada 10»*): cada
+  nivel después del último da un Dragón Drop y cada diez un cofre, que se cobran con un toque en la página.
 - **Llegar a `PUBLICAR` sale en Publicaciones**, para que te feliciten (Dlx, 06/10: *«5. c»*).
 - **Con la temporada nueva se arranca de cero.** Lo de esta semana de prueba también: se reinicia el lunes 12/10 con la
   T1.
@@ -286,8 +288,27 @@ ESPECIALES = {
     48: ('insignia', 'Pase Diamante'),
     50: ('caja', '50'),
 }
-#: 🐉 después del último nivel, un Dragón Drop cada tantos XP (además de la cola de Puntos): lo cuenta el objeto
-DROP_COLA = 3000
+#: 🐉 después del último nivel, un Dragón Drop cada tantos XP (además de la cola de Puntos): lo cuenta el objeto.
+#: ☁️ EN 0 DESDE EL CIELO (29/11/2026): el CIELO da un drop por nivel, o sea uno cada 1.000 XP; con éste encima serían
+#: 1,33 por nivel. Los `dc<j>` que ya se dieron se quedan (a la fecha, sólo el dueño pasó el 50). El objeto todavía
+#: sabe pagarlo (`premiarPase()`): volver a ponerlo es cambiar este número
+DROP_COLA = 0
+#: ☁️ EL CIELO DEL PASE (Dlx, 20/11/2026: una zona después del 50, y «un drop por nivel y un cofre cada 10»). La XP sigue
+#: contando pasado el último nivel y cada `CIELO_XP` es un nivel del CIELO (51, 52, …): da un Dragón Drop, y cada
+#: `CIELO_COFRE_CADA` niveles del CIELO (el 60, el 70…) también el cofre `CIELO_COFRE` (`COFRES` de bot/avisos.js: 1 es
+#: el Flight case, un Vinilo seguro, tres drops más y 1.000 Puntos). Hasta `CIELO_MAX` niveles.
+#:   · EL PASO ES `XP_NIVEL` (1.000), el de los últimos niveles y el de la cola de Puntos (`COLA[0]`): así el nivel 51
+#:     cuesta lo mismo que el 50 y cada nivel del CIELO es también un paso de la cola (sus 300 Puntos siguen pagándose
+#:     solos, como hasta ahora). Un paso propio separaría las dos cuentas sin ganar nada.
+#:   · SE COBRA CON UN TOQUE, como en Brawl Stars (`/avisos/pase-cielo`, `paseCieloCobrar()`): cada nivel una vez, con
+#:     su origen como llave (`pase:<temp>:cielo<j>` el drop y `cofre5:<t>:pase:<temp>:cielo<j>` el cofre: `dropDar()` no
+#:     repite). Lo de la pista de antes se sigue pagando solo.
+#:   · ES IGUAL CON Y SIN PREMIUM: la fila premium es de cómo te ves y los drops no lo son. El premium igual llega antes,
+#:     con su +`BOOST` % de XP
+CIELO_XP = XP_NIVEL
+CIELO_COFRE_CADA = 10
+CIELO_COFRE = 1
+CIELO_MAX = 200
 #: ✨ LA EDICIÓN LIMITADA TAMBIÉN VA POR CARTA (Dlx, 26/10/2026: «recuerda cada carta tiene sus tags, eso de edición
 #: limitada… en cada tarjeta no»). Cada título del Pase se pone en UNA carta, la que dice: `{título: carta}`. Lo leen el
 #: objeto (`tagElige()`, viaja en `cfg.titulo_carta`), el Inventario y `tags_inventario.revisar()`. Un título que no está
@@ -367,6 +388,24 @@ def premios_premium():
     return [[n, TIENDA_NIVEL] + list(PREMIUM.get(n, ('', ''))) for n in range(1, NIVELES + 1)]
 
 
+def cielo(xp, curva=True):
+    """☁️ `(n, lleva, de)`: cuántos niveles del CIELO lleva una XP, cuánto del que sigue y cuánto pide (`CIELO_XP`).
+    Antes del último nivel, `(0, 0, CIELO_XP)`. ⚠️ LA MISMA CUENTA QUE `paseCielo()` DE `bot/avisos.js`."""
+    tope = umbrales(curva)[-1]
+    if xp < tope:
+        return 0, 0, CIELO_XP
+    n = min(CIELO_MAX, (xp - tope) // CIELO_XP)
+    return n, (0 if n >= CIELO_MAX else (xp - tope) - n * CIELO_XP), CIELO_XP
+
+
+def premios_cielo(j):
+    """☁️ Lo que da el nivel `j` del CIELO (el `NIVELES + j` de la pista): `['drop']`, y cada `CIELO_COFRE_CADA` también
+    `['cofre', CIELO_COFRE]`. ⚠️ LO MISMO QUE `cieloPremios()` DE `bot/avisos.js`."""
+    if not 1 <= j <= CIELO_MAX:
+        return []
+    return [['drop']] + ([['cofre', CIELO_COFRE]] if j % CIELO_COFRE_CADA == 0 else [])
+
+
 def diarias_de(dia, lista=None):
     """Las diarias de un día `AAAA-MM-DD` (hora del este): la primera siempre, y las demás se turnan. `lista`, las
     diarias de donde salen; sin ella, las de ese día (`DIARIAS_NUEVAS` desde `TAREAS_DESDE`).
@@ -398,6 +437,8 @@ def config(temp, dra=True, nuevas=True, curva=True, cm=True):
     eso, el objeto tiene que saber desde qué semana vale cada una: es un cambio del Worker, y se despliega aparte."""
     lista = lambda xs: [list(SIN_DRA[t[0]]) if not dra and t[0] in SIN_DRA else list(t) for t in xs]
     out = {'temp': temp or 'prueba', 'niveles': NIVELES, 'umbrales': umbrales(curva), 'cola': list(COLA), 'drop_cola': DROP_COLA,
+           # ☁️ el CIELO: [XP por nivel, cada cuántos un cofre, qué cofre, cuántos niveles como mucho]
+           'cielo': [CIELO_XP, CIELO_COFRE_CADA, CIELO_COFRE, CIELO_MAX],
            'diarias': lista(DIARIAS_CM if nuevas and curva and cm else DIARIAS_SIEMPRE if nuevas and curva
                             else DIARIAS_NUEVAS if nuevas else DIARIAS), 'por_dia': POR_DIA,
            'semanales': lista(SEMANALES),
@@ -849,6 +890,20 @@ def _self_check():
     ok(c['temp'] == 't1' and c['umbrales'] == u and c['cola'] == [1000, 300] and c['publicar'] == [10, 30, 50]
        and all(len(t) == 6 for t in c['diarias'] + c['semanales'] + c['temporada']),
        'lo que va al objeto: umbrales, cola, las tres listas de Tareas y qué se publica')
+    # ☁️ el CIELO (Dlx, 20/11/2026: «un drop por nivel y un cofre cada 10»)
+    ok(c['cielo'] == [CIELO_XP, CIELO_COFRE_CADA, CIELO_COFRE, CIELO_MAX] and c['drop_cola'] == 0
+       and CIELO_XP == XP_NIVEL == COLA[0] and 0 <= CIELO_COFRE <= 4,
+       'el CIELO va al objeto, cuesta lo mismo que los últimos niveles y que un paso de la cola, y reemplaza al drop '
+       'cada 3.000 XP (que queda en 0)')
+    ok(cielo(u[-1] - 1) == (0, 0, CIELO_XP) and cielo(u[-1]) == (0, 0, CIELO_XP)
+       and cielo(u[-1] + CIELO_XP - 1) == (0, CIELO_XP - 1, CIELO_XP) and cielo(u[-1] + 3 * CIELO_XP + 250) == (3, 250, CIELO_XP)
+       and cielo(u[-1] + 10 ** 9)[0] == CIELO_MAX and cielo(u[-1] + 10 ** 9)[1] == 0,
+       'el CIELO arranca en el %d: un nivel cada %d XP, con tope en %d' % (u[-1], CIELO_XP, CIELO_MAX))
+    ok(premios_cielo(1) == [['drop']] and premios_cielo(9) == [['drop']]
+       and premios_cielo(10) == [['drop'], ['cofre', CIELO_COFRE]] and premios_cielo(20)[1:] == [['cofre', CIELO_COFRE]]
+       and premios_cielo(0) == [] and premios_cielo(CIELO_MAX + 1) == []
+       and sum(len(premios_cielo(j)) - 1 for j in range(1, 31)) == 3,
+       'cada nivel del CIELO da un drop, y cada diez un cofre (tres en los primeros treinta)')
     # 🆕 las Tareas nuevas (14/10/2026), desde la semana del 19/10
     viejo = config('t1', nuevas=False)
     ok(viejo['diarias'] == [list(t) for t in DIARIAS] and viejo['temporada'] == [list(t) for t in TEMPORADA]

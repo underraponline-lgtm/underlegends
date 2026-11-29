@@ -122,6 +122,8 @@ const AVISOS = {
   '/api/avisos/drop-abrir': 'POST',
   // 🐉 el drop del día del Pase (15/11/2026). Ver `paseDiaAbrir()` en bot/avisos.js
   '/api/avisos/pase-dia': 'POST',
+  // ☁️ cobrar el CIELO del Pase (29/11/2026). Ver `paseCieloCobrar()` en bot/avisos.js
+  '/api/avisos/pase-cielo': 'POST',
   // 🐣 las misiones para nuevos y las redes que seguiste (13/11/2026). Ver `nuevoDe()` en bot/avisos.js
   '/api/avisos/nuevo': 'POST',
   // 🎁 los referidos (17/11/2026): tu link, a quién trajiste y llegar por uno. Ver `refMio()` en bot/avisos.js
