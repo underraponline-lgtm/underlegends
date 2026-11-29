@@ -32,7 +32,9 @@
 import * as V from './vista.js';
 
 export const API = 'https://discord.com/api/v10';
-export const AR_BASE = { canal: '', escudo: [], oleada: false, staff: false, cerrado: null, auto: false, por: '' };
+export const AR_BASE = { canal: '', escudo: [], oleada: false, staff: false, cerrado: null, auto: false, por: '',
+  // 🧨 el anti-nuke, el anti-bot, la copia y la lista de confianza (29/11/2026): ver `CASTIGOS` y `panel2()`
+  castigo: '', antibot: false, confianza: [], copia: false };
 
 // 🤝 DLX TAMBIÉN (Dlx, 20/10/2026, con DDF amenazado de raid: «ponle modo automático. Y pon esto ha sido prendido por el
 // socio DLX. El propietario o DLX pueden cambiar esto únicamente. O sea, ÚNICAMENTE SI ES QUE EL BOT TOMA ACCIONES»). El
@@ -44,7 +46,7 @@ export const NOTA_DLX = '-# 🤖 AUTOMÁTICO lo prendió el socio **Dlx**. Sólo
 // 🔐 los permisos, en BigInt (el bitfield pasa de 2^53)
 export const P = {
   ADMIN: 8n, EXPULSAR: 2n, BANEAR: 4n, CANALES: 16n, SERVIDOR: 32n, AUDITORIA: 128n, ROLES: 1n << 28n,
-  WEBHOOKS: 1n << 29n, AISLAR: 1n << 40n,
+  WEBHOOKS: 1n << 29n, AISLAR: 1n << 40n, MENCIONAR: 1n << 17n,
 };
 //: un rol con alguno de éstos, dado a una cuenta que no es un bot, es lo que pasó en DDF
 export const PELIGROSOS = P.ADMIN | P.EXPULSAR | P.BANEAR | P.CANALES | P.SERVIDOR | P.ROLES | P.WEBHOOKS;
@@ -84,6 +86,34 @@ export const gasto = { n: 0 };
 export const TOPE_PEDIDOS = 30;
 //: cuántos webhooks borra de una vez el botón «Borrar sus webhooks» (cada uno es un pedido; quedan para otro toque)
 export const HOOKS_MAX = 20;
+
+// ═══ 🧨 EL ANTI-NUKE (29/11/2026). Dlx: «asegúrate que cubra muchas cosas… hay otros servidores que no tienen seguridad o
+// conocimiento del tema y que confían en nosotros… activa la opción de anti-bot… la cabra podía quitar roles o banear a los
+// administradores que cometan acciones muy peligrosas… cualquiera puede eliminar un canal por accidente, o quizás dos, pero
+// ya más es un tema… hacer un backup de canales… quiero que cubramos todo». Lo que hacen Wick y Security Bot, a nuestra
+// manera: un LÍMITE por acción en 3 minutos y otro, un poco más alto, en 10 (quien va despacio para no pasar el de 3), un
+// CASTIGO al instante que elige el dueño, una LISTA DE CONFIANZA a la que nunca se castiga (sólo se avisa: a ellos también
+// les roban la cuenta), el ANTI-BOT y una COPIA de canales y roles para restaurar lo borrado ═══
+export const VENTANA_LARGA_MS = 10 * 60 * 1000;
+//: los mismos límites, en 10 minutos
+export const LENTO = { echa: 8, borra: 4, crea: 8, creaRol: 8, hooks: 4, aisla: 8 };
+//: roles de staff que alguien le saca a otros (desarmar al staff antes del ataque) y emojis o stickers borrados, en 10 min
+export const QUITA = 3;
+export const EMOJIS = 5;
+//: el castigo del anti-nuke, de menos a más. '' = sólo avisar (y AUTOMÁTICO como siempre, si está prendido)
+export const CASTIGOS = ['', 'roles', 'aislar', 'expulsar', 'banear'];
+export const NOMBRE_CASTIGO = { '': 'Sólo avisar', roles: 'Quitarle los roles', aislar: 'Quitarle los roles y aislarlo 7 días',
+  expulsar: 'Expulsarlo del servidor', banear: 'Banearlo' };
+export const AISLAR_MS = 7 * 24 * 3600e3;
+//: lo que el anti-nuke castiga al instante; lo demás (un bot agregado, el nombre del servidor, emojis) avisa
+export const NUKE = ['masivo', 'borra', 'crea', 'creaRol', 'webhooks', 'aisla', 'quita', 'sacaBot', 'vanity', 'baja', 'permiso', 'permisoCanal'];
+//: cada cuánto se copian los canales y los roles, y cuántos se crean por vuelta al restaurar (cada uno es un pedido)
+export const COPIA_MS = 6 * 3600e3;
+export const RESTAURA_VUELTA = 8;
+export const CONFIANZA_MAX = 25;
+//: los botones «Borrar los canales / roles que creó»: hasta cuántos y de hace cuánto
+export const LIMPIA_MAX = 20;
+export const LIMPIA_MS = 60 * 60 * 1000;
 
 const dc = (env, ruta, op = {}) => {
   gasto.n++;
@@ -215,6 +245,51 @@ export function panel(nombre, cfg, appPerms, notas, link) {
       min_values: 0, max_values: 1, channel_types: [0],
     }] },
     falta.length && link ? [V.enlace('Darle los permisos', link)] : [],
+    [V.boton('Anti-nuke, anti-bot y copia ▸', 'ar:pag2')],
+  ] });
+}
+
+// ── la página 2: el anti-nuke, el anti-bot, la copia y la lista de confianza (29/11/2026) ──
+export function panel2(nombre, cfg, appPerms, notas, copia) {
+  const c = { ...AR_BASE, ...(cfg || {}) };
+  const tiene = (p) => tieneP(appPerms, P.ADMIN) || tieneP(appPerms, p);
+  const falta = [[P.BANEAR, 'Banear'], [P.EXPULSAR, 'Expulsar miembros'], [P.AISLAR, 'Aislar temporalmente'], [P.ROLES, 'Gestionar roles'],
+    [P.CANALES, 'Gestionar canales'], [P.AUDITORIA, 'Ver el registro de auditoría']].filter(([p]) => !tiene(p)).map(([, n]) => '**' + n + '**');
+  const sinCanal = !c.canal;
+  // un solo azul, como en la página 1: lo primero apagado que se puede prender
+  const azul = !sinCanal && !c.antibot ? 'antibot' : !c.copia ? 'copia' : '';
+  const btn = (k, label, on, extra = {}) => ({ type: 2, style: k === azul ? 1 : 2, label, custom_id: 'ar:' + k, ...extra });
+  const linea = (t, sub, b) => V.seccion(t + '\n-# ' + sub, b);
+  const conf = (c.confianza || []).map((x) => (x[0] === 'r' ? `<@&${x.slice(1)}>` : `<@${x.slice(1)}>`));
+  const dentro = [
+    V.T(`### Anti-nuke de ${nombre}\n-# Lo que el bot hace **solo y al instante** cuando alguien hace algo muy peligroso. Nunca toca al **dueño** ` +
+      'ni a la **lista de confianza**: con ellos sólo avisa (a ellos también les pueden robar la cuenta). Siempre deja un botón para deshacer.' +
+      (sinCanal ? '\n⚠️ Primero elige el **canal de los avisos** en la página anterior.' : '') +
+      (falta.length ? '\n⚠️ **Al bot le falta:** ' + falta.join(' · ') + '.' : '')),
+    V.SEP,
+    V.T(`**6 · Castigo del anti-nuke** · ${NOMBRE_CASTIGO[c.castigo || '']}\n-# Para quien borra o crea canales y roles en masa, expulsa, ` +
+      'banea o aísla en masa, crea webhooks en masa, le saca los roles al staff, saca un bot de confianza, cambia la URL del servidor, ' +
+      'le baja la seguridad o le da permisos peligrosos a un rol o a @everyone. **Uno o dos** canales borrados son un accidente: avisa ' +
+      `desde **${BORRADOS}** en 3 minutos o **${LENTO.borra}** en 10; expulsiones y baneos desde **${MASIVO}** (o ${LENTO.echa} en 10).`),
+    linea(`**7 · Anti-bot** · ${ON(c.antibot)}`, 'Si alguien que no es el dueño ni está en la lista de confianza agrega un bot, lo saco ' +
+      'al instante. Así entra el bot de un atacante, o uno con Administrador.', btn('antibot', c.antibot ? 'Apagar el anti-bot' : 'Prender el anti-bot', c.antibot, { disabled: sinCanal && !c.antibot })),
+    linea(`**8 · Copia del servidor** · ${ON(c.copia)}`, 'Cada 6 horas guardo los canales y los roles (nombres, categorías y permisos; no ' +
+      'los mensajes). Si borran algo, «Restaurar lo borrado» lo vuelve a crear.' +
+      (copia && copia.t ? ` Última: <t:${Math.floor(copia.t / 1000)}:R>, ${copia.canales} canales y ${copia.roles} roles.` : ''),
+    btn('copia', c.copia ? 'Apagar la copia' : 'Prender la copia', c.copia)),
+    copia && copia.t ? linea('**Restaurar lo borrado**', 'Crea de nuevo los canales y roles de la copia que ya no están, con sus ' +
+      `permisos. De a ${RESTAURA_VUELTA} por minuto.`, { type: 2, style: 2, label: '♻️ Restaurar', custom_id: 'ar:restaurar' }) : null,
+    V.SEP,
+    V.T(`**9 · Lista de confianza** · ${conf.length ? conf.join(' ') : 'nadie todavía'}\n-# Elige abajo a los admins de verdad y a **los ` +
+      'otros bots de seguridad** (o sus roles). Con ellos el anti-nuke y el anti-bot sólo avisan.'),
+    notas && notas.length ? V.T(notas.map((x) => '> ' + x).join('\n')) : null,
+  ];
+  return V.mensaje({ familia: 'antiraid', efimero: true, dentro, filas: [
+    { type: 1, components: [{ type: 3, custom_id: 'ar:castigo', placeholder: 'El castigo del anti-nuke', disabled: sinCanal,
+      options: CASTIGOS.map((k) => ({ label: NOMBRE_CASTIGO[k], value: k || 'nada', default: (c.castigo || '') === k })) }] },
+    { type: 1, components: [{ type: 7, custom_id: 'ar:confianza', placeholder: 'La lista de confianza (personas, bots o roles)', min_values: 0,
+      max_values: CONFIANZA_MAX, default_values: (c.confianza || []).map((x) => ({ id: x.slice(1), type: x[0] === 'r' ? 'role' : 'user' })) }] },
+    [V.boton('◂ Volver', 'ar:pag1')],
   ] });
 }
 
@@ -293,7 +368,7 @@ export function oleada(muestras, ahora = Date.now()) {
  * Devuelve `[{tipo, quien, n, objetivo, rol}]`: `masivo` (expulsa o banea en masa), `borra` (canales o roles),
  * `rol` (un rol peligroso para una cuenta que no es un bot) y `bot` (se agregó un bot).
  */
-export function riesgos(entradas, usuarios, peligrosos, yo, ventana = VENTANA_MS) {
+export function riesgos(entradas, usuarios, peligrosos, yo, ventana = VENTANA_MS, gid = '') {
   const out = [];
   const por = {};
   // 🔴 la lista de roles peligrosos se pide cada 10 minutos, así que un rol CREADO con Administrador y dado enseguida no
@@ -310,10 +385,37 @@ export function riesgos(entradas, usuarios, peligrosos, yo, ventana = VENTANA_MS
     if (!e || String(e.user_id) === String(yo)) continue;
     const t = instante(e.id);
     const q = String(e.user_id || '');
-    const x = por[q] = por[q] || { echa: [], borra: [], crea: [], hooks: [], aisla: [] };
-    if (e.action_type === 20 || e.action_type === 22) x.echa.push(t);
+    const x = por[q] = por[q] || { echa: [], borra: [], crea: [], creaRol: [], hooks: [], aisla: [], quita: [], emojis: [] };
+    if (e.action_type === 20 || e.action_type === 22) {
+      x.echa.push(t);
+      // 🤖 sacar un BOT: lo primero que hace un atacante es sacar a los bots de seguridad (el anti-nuke lo castiga si el bot
+      // estaba en la lista de confianza: lo decide el objeto, que la conoce)
+      if ((usuarios[String(e.target_id)] || {}).bot) out.push({ tipo: 'sacaBot', quien: q, objetivo: String(e.target_id), ban: e.action_type === 22 });
+    }
     if (e.action_type === 10) x.crea.push(t);
+    if (e.action_type === 30) x.creaRol.push(t);
     if (e.action_type === 50) x.hooks.push(t);
+    if (e.action_type === 62 || e.action_type === 92) x.emojis.push(t);
+    // 🔧 el servidor: robarse la URL personalizada, bajar la seguridad, cambiarle el nombre o el ícono
+    if (e.action_type === 1) {
+      const ch = (k) => (e.changes || []).find((c) => c.key === k);
+      const v = ch('vanity_url_code');
+      if (v && String(v.old_value || '') !== String(v.new_value || '')) {
+        out.push({ tipo: 'vanity', quien: q, antes: String(v.old_value || ''), despues: String(v.new_value || '') });
+      }
+      const baja = [['verification_level', 'la verificación'], ['mfa_level', 'la verificación en dos pasos del staff'],
+        ['explicit_content_filter', 'el filtro de contenido']]
+        .filter(([k]) => { const c = ch(k); return c && Number(c.new_value || 0) < Number(c.old_value || 0); }).map(([, n]) => n);
+      if (baja.length) out.push({ tipo: 'baja', quien: q, que: baja.join(', ') });
+      if (ch('name') || ch('icon_hash')) out.push({ tipo: 'nombre', quien: q });
+    }
+    // 🚪 un canal donde @everyone gana permisos peligrosos (mencionar a todos, webhooks, administrar): el atajo para un spam
+    if ((e.action_type === 13 || e.action_type === 14) && gid && e.options && String(e.options.id) === String(gid)) {
+      const c = (e.changes || []).find((y) => y.key === 'allow') || {};
+      let antes = 0n, despues = 0n;
+      try { antes = BigInt(c.old_value || '0'); despues = BigInt(c.new_value || '0'); } catch (er) { /* sin permisos */ }
+      if ((despues & (PELIGROSOS | P.MENCIONAR) & ~antes) !== 0n) out.push({ tipo: 'permisoCanal', quien: q, canal: String(e.target_id) });
+    }
     // un aislamiento es un MEMBER_UPDATE (24) que pone `communication_disabled_until` (o uno ya marcado entre vueltas, `to`)
     if (e.action_type === 24 && (e.to || (e.changes || []).some((c) => c.key === 'communication_disabled_until' && c.new_value))) x.aisla.push(t);
     // la purga es UNA entrada con cuántos sacó
@@ -326,6 +428,9 @@ export function riesgos(entradas, usuarios, peligrosos, yo, ventana = VENTANA_MS
       const puestos = ((e.changes || []).find((c) => c.key === '$add') || {}).new_value || [];
       const malo = puestos.find((r) => pel.has(String(r.id)));
       if (malo && !u.bot) out.push({ tipo: 'rol', quien: q, objetivo: String(e.target_id), rol: malo.name || '' });
+      // 🪓 sacarle un rol de staff a otro (`q` marca uno guardado entre vueltas, que ya no trae los cambios)
+      const sacados = ((e.changes || []).find((c) => c.key === '$remove') || {}).new_value || [];
+      if (!u.bot && String(e.target_id) !== q && (e.q || sacados.some((y) => pel.has(String(y.id))))) x.quita.push(t);
     }
     if (e.action_type === 28) out.push({ tipo: 'bot', quien: q, objetivo: String(e.target_id) });
     // un rol que GANA permisos peligrosos (el otro camino: darle «Administrador» a @everyone o a un rol que ya tienen), o
@@ -342,20 +447,25 @@ export function riesgos(entradas, usuarios, peligrosos, yo, ventana = VENTANA_MS
       }
     }
   }
-  const enVentana = (ts, k) => ts.sort((a, b) => a - b).some((t, i) => i + k - 1 < ts.length && ts[i + k - 1] - t <= ventana);
+  const enVentana = (ts, k, v = ventana) => ts.slice().sort((a, b) => a - b).some((t, i) => i + k - 1 < ts.length && ts[i + k - 1] - t <= v);
+  // en masa: `rapido` en la ventana de 3 minutos, o `lento` en la de 10 (quien va despacio para no pasar el primero)
+  const pasa = (ts, rapido, lento) => (ts.length >= rapido && enVentana(ts, rapido)) || (ts.length >= lento && enVentana(ts, lento, VENTANA_LARGA_MS));
   for (const [q, x] of Object.entries(por)) {
-    if (x.echa.length >= MASIVO && enVentana(x.echa, MASIVO)) out.push({ tipo: 'masivo', quien: q, n: x.echa.length });
-    if (x.borra.length >= BORRADOS && enVentana(x.borra, BORRADOS)) out.push({ tipo: 'borra', quien: q, n: x.borra.length });
-    if (x.crea.length >= CREADOS && enVentana(x.crea, CREADOS)) out.push({ tipo: 'crea', quien: q, n: x.crea.length });
-    if (x.hooks.length >= WEBHOOKS && enVentana(x.hooks, WEBHOOKS)) out.push({ tipo: 'webhooks', quien: q, n: x.hooks.length });
-    if (x.aisla.length >= MASIVO && enVentana(x.aisla, MASIVO)) out.push({ tipo: 'aisla', quien: q, n: x.aisla.length });
+    if (pasa(x.echa, MASIVO, LENTO.echa)) out.push({ tipo: 'masivo', quien: q, n: x.echa.length });
+    if (pasa(x.borra, BORRADOS, LENTO.borra)) out.push({ tipo: 'borra', quien: q, n: x.borra.length });
+    if (pasa(x.crea, CREADOS, LENTO.crea)) out.push({ tipo: 'crea', quien: q, n: x.crea.length });
+    if (pasa(x.creaRol, CREADOS, LENTO.creaRol)) out.push({ tipo: 'creaRol', quien: q, n: x.creaRol.length });
+    if (pasa(x.hooks, WEBHOOKS, LENTO.hooks)) out.push({ tipo: 'webhooks', quien: q, n: x.hooks.length });
+    if (pasa(x.aisla, MASIVO, LENTO.aisla)) out.push({ tipo: 'aisla', quien: q, n: x.aisla.length });
+    if (x.quita.length >= QUITA && enVentana(x.quita, QUITA, VENTANA_LARGA_MS)) out.push({ tipo: 'quita', quien: q, n: x.quita.length });
+    if (x.emojis.length >= EMOJIS && enVentana(x.emojis, EMOJIS, VENTANA_LARGA_MS)) out.push({ tipo: 'emojis', quien: q, n: x.emojis.length });
   }
   for (const r of out) if (r.tipo === 'bot' && botPel.has(String(r.objetivo))) r.peligroso = true;
   return out;
 }
 
 /** El aviso, con sus botones. `gid` va en el botón: el aviso se contesta sólo desde su custom_id. */
-export function aviso(gid, r, usuarios = {}, auto = false) {
+export function aviso(gid, r, usuarios = {}, auto = false, o = {}) {
   const nom = (id) => {
     const u = usuarios[id] || {};
     return sinFormato(u.global_name || u.username || 'alguien') + (u.username ? ` (@${sinFormato(u.username, 40)})` : '') + ` · <@${id}>`;
@@ -367,6 +477,9 @@ export function aviso(gid, r, usuarios = {}, auto = false) {
   const listo = { type: 2, style: 2, label: 'Ya lo vimos', custom_id: `ar:x:ok:${gid}${fin('')}` };
   const sacar = (uid) => ({ type: 2, style: 4, label: 'Sacarle los roles', custom_id: `ar:x:roles:${gid}${fin(uid)}` });
   const hooks = (uid) => ({ type: 2, style: 4, label: 'Borrar sus webhooks', custom_id: `ar:x:hooks:${gid}${fin(uid)}` });
+  const limpia = (que, uid) => ({ type: 2, style: 2, label: que === 'C' ? 'Borrar los canales que creó' : 'Borrar los roles que creó',
+    custom_id: `ar:x:limpia${que}:${gid}${fin(uid)}` });
+  const restaurar = { type: 2, style: 1, label: '♻️ Restaurar lo borrado', custom_id: `ar:x:restaurar:${gid}${fin('')}` };
   let titulo, texto, botones;
   if (r.tipo === 'raid') {
     titulo = r.dm ? '📨 Discord detectó spam por mensaje directo' : '🚨 Discord detectó un raid';
@@ -381,7 +494,45 @@ export function aviso(gid, r, usuarios = {}, auto = false) {
   } else if (r.tipo === 'crea') {
     titulo = '🚨 Canales creados en masa';
     texto = `${nom(r.quien)} creó **${r.n}** canales en pocos minutos.`;
+    botones = [limpia('C', r.quien), sacar(r.quien), cerrar, listo];
+  } else if (r.tipo === 'creaRol') {
+    titulo = '🚨 Roles creados en masa';
+    texto = `${nom(r.quien)} creó **${r.n}** roles en pocos minutos.`;
+    botones = [limpia('R', r.quien), sacar(r.quien), cerrar, listo];
+  } else if (r.tipo === 'quita') {
+    titulo = '🪓 Le están sacando los roles al staff';
+    texto = `${nom(r.quien)} le sacó roles con permisos de moderar a **${r.n}** personas en pocos minutos. Así empieza un ataque: primero se desarma al staff.`;
     botones = [sacar(r.quien), cerrar, listo];
+  } else if (r.tipo === 'emojis') {
+    titulo = '🧽 Emojis o stickers borrados en masa';
+    texto = `${nom(r.quien)} borró **${r.n}** emojis o stickers en pocos minutos.`;
+    botones = [sacar(r.quien), listo];
+  } else if (r.tipo === 'sacaBot') {
+    titulo = '🤖 Sacaron un bot';
+    texto = `${nom(r.quien)} ${r.ban ? 'baneó' : 'expulsó'} al bot ${nom(r.objetivo)}. Lo primero que hace un atacante es sacar a los bots de seguridad.`;
+    botones = [sacar(r.quien), cerrar, listo];
+  } else if (r.tipo === 'vanity') {
+    titulo = '🔗 Cambiaron la URL personalizada del servidor';
+    texto = `${nom(r.quien)} la cambió de **${sinFormato(r.antes || 'ninguna', 40)}** a **${sinFormato(r.despues || 'ninguna', 40)}**. Una URL que se suelta la puede tomar otro servidor (y la gente cae ahí).`;
+    botones = [sacar(r.quien), cerrar, listo];
+  } else if (r.tipo === 'baja') {
+    titulo = '🔓 Bajaron la seguridad del servidor';
+    texto = `${nom(r.quien)} bajó ${sinFormato(r.que, 120)}.`;
+    botones = [sacar(r.quien), cerrar, listo];
+  } else if (r.tipo === 'nombre') {
+    titulo = '✏️ Cambiaron el nombre o el ícono del servidor';
+    texto = `${nom(r.quien)} cambió el nombre o el ícono del servidor. Si no lo esperaban, revisen quién tiene **Gestionar servidor**.`;
+    botones = [listo];
+  } else if (r.tipo === 'permisoCanal') {
+    titulo = '🚪 @everyone ganó permisos peligrosos en un canal';
+    texto = `${nom(r.quien)} le dio a **@everyone** permisos de mencionar a todos, webhooks o administrar en <#${r.canal}>. Con eso cualquiera puede hacer spam.`;
+    botones = [sacar(r.quien), cerrar, listo];
+  } else if (r.tipo === 'antibot') {
+    titulo = r.ok ? '🤖 Saqué un bot que agregó alguien sin permiso' : '⚠️ Un bot nuevo y no lo pude sacar';
+    texto = `${nom(r.quien)} agregó a ${nom(r.objetivo)} y no es el dueño ni está en la lista de confianza.` + (r.ok
+      ? ' El **anti-bot** lo sacó al instante. Si era un bot que querían, agreguen a quien lo suma a la lista de confianza (`/antiraid`) y vuelvan a sumarlo.'
+      : ' El anti-bot quiso sacarlo y Discord no lo dejó: el bot necesita **Expulsar miembros** y un rol más alto que el del bot nuevo.');
+    botones = [listo];
   } else if (r.tipo === 'aisla') {
     titulo = '🔇 Aislamientos en masa';
     texto = `${nom(r.quien)} aisló a **${r.n}** personas en pocos minutos.`;
@@ -406,8 +557,8 @@ export function aviso(gid, r, usuarios = {}, auto = false) {
     botones = [sacar(r.quien), cerrar, listo];
   } else if (r.tipo === 'borra') {
     titulo = '🚨 Borrados en masa';
-    texto = `${nom(r.quien)} borró **${r.n}** canales o roles en pocos minutos.`;
-    botones = [sacar(r.quien), cerrar, listo];
+    texto = `${nom(r.quien)} borró **${r.n}** canales o roles en pocos minutos.` + (o.copia ? ' Hay una copia del servidor: «Restaurar lo borrado» los vuelve a crear.' : '');
+    botones = o.copia ? [sacar(r.quien), restaurar, cerrar, listo] : [sacar(r.quien), cerrar, listo];
   } else {
     titulo = r.peligroso ? '🤖 Se agregó un bot con permisos peligrosos' : '🤖 Se agregó un bot';
     texto = `${nom(r.quien)} agregó a ${nom(r.objetivo)}` + (r.peligroso
@@ -417,6 +568,7 @@ export function aviso(gid, r, usuarios = {}, auto = false) {
   }
   // lo que el bot vio tarde (el registro de auditoría estuvo cerrado un rato): se avisa igual, pero AUTOMÁTICO no actúa
   if (r.viejo) texto += '\n_Pasó hace más de seis minutos: el bot no lo vio a tiempo._';
+  if (r.confianza) texto += '\n_Está en la **lista de confianza**: el anti-nuke sólo avisa (si le robaron la cuenta, sáquenlo de la lista con `/antiraid`)._';
   return {
     embeds: [{ title: titulo, description: texto, color: r.tipo === 'bot' && !r.peligroso ? 0xE5B800 : 0xE41373,
       footer: { text: 'Anti-raid de la Liga Global · ' + (auto && accionAuto(r, usuarios)
@@ -434,7 +586,7 @@ export function accionAuto(r, usuarios = {}) {
   if (r.tipo === 'oleada' || r.tipo === 'raid') return { que: 'cerrar' };
   // `de`: quién dio el rol, para no deshacer lo que hizo el dueño (lo mira `actuar()`, que sabe quién es)
   if (r.tipo === 'rol' && r.objetivo) return { que: 'roles', uid: String(r.objetivo), de: String(r.quien || '') };
-  if (['masivo', 'borra', 'permiso', 'crea', 'webhooks', 'aisla'].includes(r.tipo) && r.quien) {
+  if (['masivo', 'borra', 'permiso', 'crea', 'webhooks', 'aisla', 'creaRol', 'quita', 'emojis', 'vanity', 'baja', 'permisoCanal', 'sacaBot'].includes(r.tipo) && r.quien) {
     // 🔴 un BOT que expulsa en masa es casi siempre otro anti-raid o uno de moderación haciendo su trabajo en medio de un
     // raid (pasada del 19/10/2026): sacarle los roles lo apagaba justo ahí. Se avisa y decide el staff
     if ((usuarios[String(r.quien)] || {}).bot) return null;
@@ -485,6 +637,101 @@ export async function actuar(env, gid, acc) {
     botones: roles.length ? [{ type: 2, style: 2, label: 'Devolver los roles', custom_id: `ar:x:devolver:${gid}:${acc.uid}` }] : [] };
 }
 
+/**
+ * 🧨 EL CASTIGO DEL ANTI-NUKE, al instante (29/11/2026): lo que eligió el dueño (`CASTIGOS`). El dueño y la lista de confianza
+ * ni llegan acá (lo filtra el objeto). Un BOT se saca del servidor, sea cual sea el castigo: a un bot no se lo aísla ni se le
+ * puede sacar el rol que trae. Devuelve `{ok, linea, botones, dev?}` (lo de deshacer, como AUTOMÁTICO)
+ */
+export async function castigar(env, gid, uid, nivel, o = {}) {
+  const quien = `<@${uid}>`;
+  const motivo = (st) => (st === 403 ? 'su rol está más arriba que el del bot, o al bot le falta el permiso' : 'Discord no lo dejó');
+  if (o.esBot) {
+    const r = await dc(env, `/guilds/${gid}/members/${uid}`, { method: 'DELETE' });
+    return r.ok ? { ok: true, botones: [], linea: `🛡️ **Anti-nuke**: saqué al bot ${quien} del servidor (lo agregaron mientras vigilaba y no está en la lista de confianza).` }
+      : { ok: false, botones: [], linea: `🛡️ El anti-nuke quiso sacar al bot ${quien} y no pudo: ${motivo(r.status)}.` };
+  }
+  const m = await dc(env, `/guilds/${gid}/members/${uid}`);
+  if (!m.ok) {
+    return { ok: false, botones: [], linea: m.status === 404 ? `🛡️ Anti-nuke: ${quien} ya no está en el servidor.`
+      : `🛡️ El anti-nuke no pudo leer los roles de ${quien} y no lo tocó.` };
+  }
+  const roles = ((((await m.json().catch(() => ({}))) || {}).roles) || []).map(String);
+  const dev = roles.length ? { uid: String(uid), roles } : null;
+  const devB = roles.length ? [{ type: 2, style: 2, label: 'Devolver los roles', custom_id: `ar:x:devolver:${gid}:${uid}` }] : [];
+  if (nivel === 'banear') {
+    const r = await dc(env, `/guilds/${gid}/bans/${uid}`, { method: 'PUT', body: JSON.stringify({ delete_message_seconds: 0 }) });
+    return r.ok ? { ok: true, dev, linea: `🛡️ **Anti-nuke**: baneé a ${quien}.`,
+      botones: [{ type: 2, style: 2, label: 'Desbanear', custom_id: `ar:x:desbanear:${gid}:${uid}` }] }
+      : { ok: false, botones: [], linea: `🛡️ El anti-nuke quiso banear a ${quien} y no pudo: ${motivo(r.status)}.` };
+  }
+  if (nivel === 'expulsar') {
+    const r = await dc(env, `/guilds/${gid}/members/${uid}`, { method: 'DELETE' });
+    return r.ok ? { ok: true, dev, botones: devB, linea: `🛡️ **Anti-nuke**: expulsé a ${quien}.` + (roles.length ? ' Si vuelve, «Devolver los roles» le devuelve los que tenía.' : '') }
+      : { ok: false, botones: [], linea: `🛡️ El anti-nuke quiso expulsar a ${quien} y no pudo: ${motivo(r.status)}.` };
+  }
+  // los roles primero: sin ellos se le puede aislar (Discord no aísla a un administrador)
+  const s = await sacarRoles(env, gid, uid);
+  if (!s.ok) return { ok: false, botones: [], linea: `🛡️ El anti-nuke quiso sacarle los roles a ${quien} y no pudo: ${motivo(s.estado)}.` };
+  let linea = `🛡️ **Anti-nuke**: le saqué los roles a ${quien}` + (roles.length ? ` (${roles.length})` : '');
+  const botones = [...devB];
+  if (nivel === 'aislar') {
+    const hasta = Date.now() + AISLAR_MS;
+    const a = await dc(env, `/guilds/${gid}/members/${uid}`, { method: 'PATCH', body: JSON.stringify({ communication_disabled_until: new Date(hasta).toISOString() }) });
+    if (a.ok) {
+      linea += ` y lo aislé hasta <t:${Math.floor(hasta / 1000)}:d>`;
+      botones.push({ type: 2, style: 2, label: 'Sacarle el aislamiento', custom_id: `ar:x:desaislar:${gid}:${uid}` });
+    } else linea += ' (no lo pude aislar: al bot le falta **Aislar temporalmente a miembros**)';
+  }
+  return { ok: true, dev, linea: linea + '.', botones };
+}
+
+/** El aviso con lo que ya hizo el anti-nuke: su línea abajo, primero los botones de deshacer y sin «Sacarle los roles». */
+export function conHecho(cuerpo, x) {
+  const emb = ((cuerpo && cuerpo.embeds) || []).map((e, k) => (k ? e : { ...e, description: String(e.description || '') + '\n\n' + x.linea }));
+  const viejos = ((((cuerpo && cuerpo.components) || [])[0] || {}).components || []).filter((b) => !x.ok || !/^ar:x:roles:/.test(String(b.custom_id || '')));
+  const bs = [...x.botones, ...viejos].slice(0, 5);
+  return { ...cuerpo, embeds: emb, components: bs.length ? [{ type: 1, components: bs }] : [] };
+}
+
+/** ¿Está en la lista de confianza? `lista` son 'u<id>' y 'r<id>'; `roles`, los de esa persona. */
+export const deConfianza = (lista, uid, roles = []) => (lista || []).some((x) => x === 'u' + uid || (x[0] === 'r' && (roles || []).map(String).includes(x.slice(1))));
+
+/** 💾 La copia: lo que se guarda de cada canal y de cada rol (no los mensajes ni quién tiene cada rol, como Wick). */
+export function copiaDe(gid, canales, roles) {
+  return {
+    roles: (roles || []).filter((x) => x && String(x.id) !== String(gid) && !x.managed)
+      .map((x) => ({ id: String(x.id), name: x.name, color: x.color || 0, hoist: !!x.hoist, mentionable: !!x.mentionable, permissions: String(x.permissions || '0'), position: x.position || 0 })),
+    canales: (canales || []).filter((x) => x && [0, 2, 4, 5, 13, 15, 16].includes(x.type))
+      .map((x) => ({ id: String(x.id), name: x.name, type: x.type, parent_id: x.parent_id ? String(x.parent_id) : null, position: x.position || 0,
+        topic: x.topic || null, nsfw: !!x.nsfw, rate_limit_per_user: x.rate_limit_per_user || 0, bitrate: x.bitrate || undefined, user_limit: x.user_limit || undefined,
+        permission_overwrites: (x.permission_overwrites || []).map((w) => ({ id: String(w.id), type: w.type, allow: String(w.allow || '0'), deny: String(w.deny || '0') })) })),
+  };
+}
+
+/** ♻️ Lo que falta: los roles y canales de la copia que ya no están. Roles por posición, categorías antes que canales. */
+export function faltantes(copia, canalesAhora, rolesAhora) {
+  const hayC = new Set((canalesAhora || []).map((x) => String(x.id)));
+  const hayR = new Set((rolesAhora || []).map((x) => String(x.id)));
+  return {
+    roles: (copia.roles || []).filter((x) => !hayR.has(x.id)).sort((a, b) => a.position - b.position),
+    canales: (copia.canales || []).filter((x) => !hayC.has(x.id)).sort((a, b) => (a.type === 4 ? 0 : 1) - (b.type === 4 ? 0 : 1) || a.position - b.position),
+  };
+}
+
+/** Lo que se le manda a Discord para crear de nuevo un canal: el padre y los permisos con los IDs de ahora. */
+export function cuerpoCanal(c, mapa, existen, gid) {
+  const id = (x) => mapa[x] || x;
+  const ok = new Set([...existen, ...Object.values(mapa), String(gid)]);
+  const padre = c.parent_id ? id(c.parent_id) : null;
+  const b = { name: c.name, type: c.type, position: c.position, nsfw: c.nsfw, permission_overwrites: (c.permission_overwrites || [])
+    .filter((w) => w.type === 0 && ok.has(id(w.id))).map((w) => ({ ...w, id: id(w.id) })) };
+  if (padre && ok.has(padre)) b.parent_id = padre;
+  if (c.topic) b.topic = c.topic;
+  if (c.rate_limit_per_user) b.rate_limit_per_user = c.rate_limit_per_user;
+  if (c.type === 2 || c.type === 13) { if (c.bitrate) b.bitrate = c.bitrate; if (c.user_limit) b.user_limit = c.user_limit; }
+  return b;
+}
+
 /** El aviso después de que AUTOMÁTICO actuó: su línea abajo, sin el botón de lo que ya hizo y con el de deshacer. */
 export function tras(m, acc, x) {
   const hecho = acc.que === 'cerrar' ? 'ar:x:cerrar:' : 'ar:x:roles:';
@@ -530,7 +777,26 @@ async function guardarCfg(env, gid, cfg, solo) {
 }
 //: qué toca cada botón del panel
 const CAMPOS = { escudo: ['escudo'], oleada: ['oleada'], staff: ['staff'], auto: ['auto', 'por'],
-  canal: ['canal', 'escudo', 'oleada', 'staff', 'auto', 'por'], cerrar: ['cerrado'], abrir: ['cerrado'] };
+  canal: ['canal', 'escudo', 'oleada', 'staff', 'auto', 'por'], cerrar: ['cerrado'], abrir: ['cerrado'],
+  // el anti-nuke y el anti-bot leen el registro de auditoría: prenderlos prende la vigilancia del staff
+  castigo: ['castigo', 'staff'], antibot: ['antibot', 'staff'], copia: ['copia'], confianza: ['confianza'] };
+//: lo que se dibuja en la página 2
+const PAG2 = new Set(['pag2', 'castigo', 'antibot', 'copia', 'confianza', 'restaurar']);
+async function copiaVer(env, gid) {
+  const r = await objeto(env).fetch('https://avisos/antiraid-copia', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ gid }) });
+  return r.ok ? await r.json().catch(() => null) : null;
+}
+async function restaurarPedir(env, gid, quien) {
+  const r = await objeto(env).fetch('https://avisos/antiraid-restaurar', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ gid, quien }) });
+  return r.ok ? await r.json().catch(() => ({})) : {};
+}
+const textoRestaurar = (j) => (j.error === 'sin_copia' ? '⚠️ Todavía no hay una copia del servidor: prende la copia y espera unos minutos.'
+  : j.error === 'discord' ? '⚠️ No pude leer los canales y roles de ahora: prueba en un rato.'
+    : j.error ? '⚠️ No pude restaurar: prueba en un rato.'
+      : !(j.roles || j.canales) ? '♻️ No falta nada: todo lo de la copia sigue en el servidor.'
+        : `♻️ Restaurando **${j.roles}** roles y **${j.canales}** canales de la copia de <t:${Math.floor((j.t || Date.now()) / 1000)}:R>: de a ${RESTAURA_VUELTA} por minuto, y aviso al terminar.`);
 // ⚠️ una edición no cambia lo efímero: el bit va fuera del PATCH (el de V2 se queda)
 // 🧱 un panel abierto ANTES del despliegue del 20/11/2026 es texto, y un mensaje sin el bit de V2 no se puede editar a V2:
 // el PATCH fallaba en silencio y el dueño no veía el cambio (revisión). En ese caso va el panel nuevo aparte, efímero
@@ -655,6 +921,32 @@ function delPanel(i, env, ctx, h, que) {
           cfg.auto = false;
           cfg.por = '';
         }
+      } else if (que === 'castigo') {
+        const v = String(vals[0] || 'nada');
+        const k = v === 'nada' ? '' : v;
+        if (!CASTIGOS.includes(k)) nota.push('No sé qué castigo es ése.');
+        else if (k && !cfg.canal) nota.push('⚠️ Primero elige el canal de los avisos (página anterior).');
+        else {
+          cfg.castigo = k;
+          if (k && !cfg.staff) cfg.staff = true;
+          nota.push(k ? `🧨 Anti-nuke: **${NOMBRE_CASTIGO[k]}** a quien se pase del límite (nunca al dueño ni a la lista de confianza).` : 'Anti-nuke en «sólo avisar».');
+        }
+      } else if (que === 'antibot') {
+        if (!cfg.antibot && !cfg.canal) nota.push('⚠️ Primero elige el canal de los avisos (página anterior).');
+        else {
+          cfg.antibot = !cfg.antibot;
+          if (cfg.antibot && !cfg.staff) cfg.staff = true;
+          nota.push(cfg.antibot ? '🤖 Anti-bot prendido: un bot que agregue alguien de afuera de la lista de confianza sale al instante.' : 'Anti-bot apagado.');
+        }
+      } else if (que === 'copia') {
+        cfg.copia = !cfg.copia;
+        nota.push(cfg.copia ? '💾 Copia prendida: la primera sale en el próximo minuto, y después cada 6 horas.' : 'Copia apagada (la última que hice se queda).');
+      } else if (que === 'confianza') {
+        const rs = (i.data && i.data.resolved && i.data.resolved.roles) || {};
+        cfg.confianza = vals.map((x) => String(x)).filter((x) => /^\d{5,25}$/.test(x)).map((x) => (rs[x] ? 'r' : 'u') + x).slice(0, CONFIANZA_MAX);
+        nota.push(cfg.confianza.length ? `Lista de confianza: ${cfg.confianza.length}.` : 'Lista de confianza vacía.');
+      } else if (que === 'restaurar') {
+        nota.push(textoRestaurar(await restaurarPedir(env, gid, h.idDe(i))));
       } else if (que === 'cerrar') {
         const c = await cerrar(env, gid);
         if (c.ok) {
@@ -673,7 +965,8 @@ function delPanel(i, env, ctx, h, que) {
           nota.push('Servidor abierto otra vez, como estaba.');
         } else nota.push('⚠️ No pude abrir: el bot necesita **Gestionar servidor**.');
       }
-      const guardado = await guardarCfg(env, gid, cfg, CAMPOS[que] || []);
+      const guardado = (que === 'pag1' || que === 'pag2' || que === 'restaurar') ? cfg : await guardarCfg(env, gid, cfg, CAMPOS[que] || []);
+      if (PAG2.has(que)) return editar(i, panel2(h.nombre, guardado || cfg, ap, nota, await copiaVer(env, gid)));
       return editar(i, panel(h.nombre, guardado || cfg, ap, nota, linkPermisos(i.application_id, gid)));
     } catch (e) { return aparte(i, 'Algo falló: prueba de nuevo.'); }
   })());
@@ -712,6 +1005,36 @@ function deAviso(i, env, ctx, h, p) {
         linea = ok ? `🧹 <@${quien}> le sacó los roles a <@${uid}>.`
           : `⚠️ No pude sacarle los roles a <@${uid}>: ${s.estado === 403
             ? 'su rol está más arriba que el del bot, o el bot no tiene **Gestionar roles**' : 'Discord no me dejó'}.`;
+      } else if ((que === 'desbanear' || que === 'desaislar') && /^\d{5,25}$/.test(uid || '')) {
+        const s = que === 'desbanear' ? await dc(env, `/guilds/${gid}/bans/${uid}`, { method: 'DELETE' })
+          : await dc(env, `/guilds/${gid}/members/${uid}`, { method: 'PATCH', body: JSON.stringify({ communication_disabled_until: null }) });
+        ok = s.ok;
+        linea = ok ? (que === 'desbanear' ? `↩️ <@${quien}> desbaneó a <@${uid}>.` : `↩️ <@${quien}> le sacó el aislamiento a <@${uid}>.`)
+          : `⚠️ No pude ${que === 'desbanear' ? 'desbanear' : 'sacarle el aislamiento'} a <@${uid}>: Discord no me dejó.`;
+      } else if ((que === 'limpiaC' || que === 'limpiaR') && /^\d{5,25}$/.test(uid || '')) {
+        // 🧹 lo que creó esa persona en la última hora, del registro de auditoría (sólo lo que todavía existe)
+        const canal = que === 'limpiaC';
+        const r = await dc(env, `/guilds/${gid}/audit-logs?user_id=${uid}&action_type=${canal ? 10 : 30}&limit=100`);
+        if (!r.ok) {
+          ok = false;
+          linea = '⚠️ No pude leer el registro de auditoría.';
+        } else {
+          const desde = Date.now() - LIMPIA_MS;
+          const ids = [...new Set(((await r.json().catch(() => ({}))).audit_log_entries || [])
+            .filter((e) => e && e.target_id && instante(e.id) >= desde).map((e) => String(e.target_id)))].slice(0, LIMPIA_MAX);
+          let n = 0;
+          for (const x of ids) {
+            const d = await dc(env, canal ? `/channels/${x}` : `/guilds/${gid}/roles/${x}`, { method: 'DELETE' });
+            if (d.ok || d.status === 404) n++;
+          }
+          ok = n === ids.length;
+          linea = ids.length ? `🧹 <@${quien}> borró ${n} ${canal ? (n === 1 ? 'canal' : 'canales') : (n === 1 ? 'rol' : 'roles')} que creó <@${uid}>` + (ok ? '.' : ` (${ids.length - n} no se pudieron).`)
+            : `🧹 No queda nada de lo que creó <@${uid}> en la última hora.`;
+        }
+      } else if (que === 'restaurar') {
+        const j = await restaurarPedir(env, gid, quien);
+        ok = !j.error;
+        linea = textoRestaurar(j);
       } else if (que === 'hooks' && /^\d{5,25}$/.test(uid || '')) {
         // 🪝 los webhooks que creó esa persona (29/11/2026): se buscan entre los del servidor por su creador y se borran
         const r = await dc(env, `/guilds/${gid}/webhooks`);
