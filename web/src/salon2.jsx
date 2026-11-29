@@ -664,7 +664,7 @@ function CampeonesEventos({ liga, c }) {
         <li key={x.ll}>
           {x.eq ? <span className="sl-eq" aria-hidden="true">🏆</span> : <Persona liga={liga} k={kDe(x.camp[0])} n={x.camp[0]} />}
           <span><small><img alt="" src={liga.logo(x.sv)} />{siglaDe(x.sv)} · {fecha(x.dia)} · <a href={'#/llave/' + x.ll}>{limpio(x.ev)}</a></small>
-            <b>{x.eq ? <>El equipo {limpio(x.camp[0])}</> : x.camp.map((n, j) => <span key={n}>{j ? ' y ' : ''}{nombre(n)}</span>)}</b>
+            <b>{x.eq ? <>El equipo {String(x.camp[0] || '')}</> : x.camp.map((n, j) => <span key={n}>{j ? ' y ' : ''}{nombre(n)}</span>)}</b>
             {x.n ? <em>{x.n === 1 ? '¡Su primer título!' : 'Su ' + x.n + (x.n === 3 ? '.er' : x.n === 1 ? '.er' : '.º') + ' título'}</em> : null}</span>
         </li>
       ))}</ul>
