@@ -322,6 +322,30 @@
     "ev": 0
    },
    "fund": "dominick"
+  },
+  {
+   "id": "FFA CREW",
+   "nombre": "FFA CREW",
+   "sigla": "FFA",
+   "entrada": "abierta",
+   "oficial": false,
+   "creada": 1795989931424,
+   "reps": [],
+   "gente": [
+    [
+     "lildrako",
+     "lider",
+     1795989931424
+    ]
+   ],
+   "vence": 0,
+   "logo": "",
+   "desc": "Crew oficial de freestyle for all",
+   "req": {
+    "rg": "",
+    "ev": 0
+   },
+   "fund": "lildrako"
   }
  ]
 }
