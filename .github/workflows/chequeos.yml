@@ -214,6 +214,9 @@ jobs:
           node bot/tickets_prueba.mjs
           # 🐣 el Evento de Nuevos (29/11/2026): la rueda de los que conducen y el «¿cómo te fue?»
           node bot/nuevos_extra_prueba.mjs
+          # 🌐 el Staff de la página (29/11/2026): lo que se anota, las preguntas de ULAYA, el Premium mientras esté activo
+          node bot/staff_web_prueba.mjs
+          python bot/staff_web.py --auto
 
       # 🗺️ `herramientas/que_pide_cada_carta.py --auto` (04/11/2026) dibuja las cuatro cartas y da rojo si una pide un dato que
       # `datos/campos_por_carta.json` no tiene, porque ese dato no redibuja nada. No escribe: volver a medir redibuja todas las

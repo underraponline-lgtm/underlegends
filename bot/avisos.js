@@ -61,6 +61,8 @@ import * as PRS from './presentate.js';
 import * as POS from './postulaciones.js';
 // 🎫 los tickets de soporte de DRA (29/11/2026). bot/tickets.js
 import * as TK from './tickets.js';
+// 🌐 el Staff de la página: lo que hace, las pruebas de ULAYA y el Premium mientras esté activo (29/11/2026). bot/staff_web.js
+import * as SW from './staff_web.js';
 // 📬 el buzón en hilos privados de DRA (28/11/2026): lee la bandeja de la campana. Ver bot/buzon.js
 import * as BZ from './buzon.js';
 import * as AH from './ahora.js';
@@ -10180,6 +10182,8 @@ export class Avisos {
       POS.tablas(this.sql);
       // 🎫 LOS TICKETS DE SOPORTE (29/11/2026): uno por hilo privado. Ver bot/tickets.js
       TK.tablas(this.sql);
+      // 🌐 EL STAFF DE LA PÁGINA (29/11/2026): sus acciones, las pruebas y su Premium. Ver bot/staff_web.js
+      SW.tablas(this.sql);
       // 🎁 LA PRUEBA DEL PASE PREMIUM (28/11/2026): una por cuenta, en bot/premium_regalos.js
       PRG.regalosTablas(this.sql);
       // 📬 EL BUZÓN EN HILOS PRIVADOS DE DRA (28/11/2026): qué hilo se abrió, qué salió y quién no quiere. Ver bot/buzon.js
@@ -10964,6 +10968,10 @@ export class Avisos {
   async atender(req) {
     const ruta = new URL(req.url).pathname;
     this.medir('pedidos', ruta, 1);
+    // 🌐 lo que hace el staff de la página: cada acción del Dashboard que el Worker firmó con `por` (bot/staff_web.js)
+    if (SW.RUTAS.has(ruta) && req.method === 'POST') {
+      try { const dd = await req.clone().json(); if (dd && dd.por) SW.anotar(this, ruta, dd.por, DUENO); } catch (e) { /* sigue igual */ }
+    }
     try {
       if (ruta === '/vigilar') return json(await this.vigilar(await req.json()));
       if (ruta === '/estado') return json(this.delMinuto('/estado', 20, () => this.estado()), 200, 20);
@@ -11174,6 +11182,8 @@ export class Avisos {
       if (ruta.startsWith('/postula-')) { const rp = POS.rutaObjeto(this, ruta, d, Date.now()); if (rp) return json(rp); }
       // 🎫 los tickets (sólo del Worker): abrir, atender, cerrar, reabrir, calificar
       if (ruta.startsWith('/ticket-')) { const rt = TK.rutaObjeto(this, ruta, d, Date.now()); if (rt) return json(rt); }
+      // 🌐 el Staff de la página (sólo del Worker): quiénes, las preguntas y las respuestas
+      if (ruta.startsWith('/staffweb-')) { const rs = SW.rutaObjeto(this, ruta, d, Date.now()); if (rs) return json(rs); }
       if (ruta === '/presentate-cobrar') return json(PRS.cobrar(this, d, Date.now(), DUENO));
       // 📝 y el formulario de «Presentarme»: ¿ya se presentó?, y con `reservar`, su lugar en el tope de la hora
       if (ruta === '/presentate-estado') return json(PRS.estado(this, d, Date.now()));
@@ -11921,6 +11931,8 @@ export class Avisos {
       try { PRS.revisar(this, ahora, DUENO); } catch (e) { /* el próximo intento, en una hora */ }
       try { POS.limpiar(this, ahora); } catch (e) { /* las postulaciones de más de 90 días, en la próxima */ }
       try { TK.limpiar(this, ahora); } catch (e) { /* los tickets cerrados de más de 180 días, en la próxima */ }
+      // 🌐 y el Staff de la página: las preguntas de ULAYA que tocan y, los lunes, el Premium y el resumen
+      try { await SW.vuelta(this, ahora); } catch (e) { /* el próximo intento, en una hora */ }
       // 🎁 y las pruebas del Pase Premium que terminan mañana: un aviso a la campana, una vez
       try { PRG.revisar(this, ahora); } catch (e) { /* el próximo intento, en una hora */ }
     }
@@ -15781,6 +15793,7 @@ export class Avisos {
     // 💼 y sus postulaciones al staff (bot/postulaciones.js)
     try { POS.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { TK.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    try { SW.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { RG.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     // 📬 y su buzón (28/11/2026): lo que salió, si lo apagó, y sus hilos vivos se borran en la ronda siguiente. bot/buzon.js
     try { BZ.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }

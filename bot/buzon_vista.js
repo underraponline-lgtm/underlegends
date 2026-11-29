@@ -246,6 +246,13 @@ export function accionDe(it) {
     return V.boton('Mi tarjeta', ID.tarjeta, 2, { emoji: { name: '🃏' } });
   }
   if (tipo === 'drops') return V.boton('Abrir mis drops', 'dd:mis', 2, { emoji: { name: '🐉' } });
+  // 🌐 una pregunta de ULAYA al Staff de la página (bot/staff_web.js): los dos nombres salen del texto, y «No sé»
+  if (tipo === 'staffweb') {
+    const id = (k.match(/^swp:([0-9]{1,9})$/) || [])[1];
+    const m = String(it.cuerpo || '').match(/\*\*(.+?)\*\* vs \*\*(.+?)\*\*/);
+    return id && m ? [V.boton(m[1].slice(0, 70), 'sw:' + id + ':0', 2), V.boton(m[2].slice(0, 70), 'sw:' + id + ':1', 2),
+      V.boton('No sé', 'sw:' + id + ':9', 2, { emoji: { name: '🤷' } })] : null;
+  }
   // 🐣 «¿cómo te fue?» (bot/nuevos.js): 😃 · 😐 · 😞, con la llave en la clave (`nuevo-fb:<llave>`)
   if (tipo === 'nuevofb') {
     const ll = (k.match(/^nuevo-fb:([0-9]{1,6})$/) || [])[1];

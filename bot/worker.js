@@ -62,6 +62,8 @@ import * as PRS from './presentate.js';
 import * as POS from './postulaciones.js';
 // 🎫 los tickets de soporte de DRA (29/11/2026)
 import * as TK from './tickets.js';
+// 🌐 el Staff de la página (29/11/2026): las preguntas de ULAYA
+import * as SW from './staff_web.js';
 // 🎧 «Ahora mismo» (28/11/2026): las llamadas públicas de los socios, para la página. Todo vive en bot/ahora.js
 import * as AH from './ahora.js';
 // 🎙️💎 los eventos grabados con el Premium (28/11/2026): 30 s para todos, tu batalla entera, el evento para el Pase. bot/grabados.js
@@ -5782,6 +5784,8 @@ export default {
     if (camino === '/postulaciones' && req.method === 'POST') return esCiclo ? POS.ruta(req, env) : new Response('', { status: 403 });
     // 🎫 los tickets (29/11/2026): el panel, con la clave del ciclo (bot/tickets.py)
     if (camino === '/tickets' && req.method === 'POST') return esCiclo ? TK.ruta(req, env) : new Response('', { status: 403 });
+    // 🌐 el Staff de la página (29/11/2026): quiénes y las preguntas, con la clave del ciclo (bot/staff_web.py)
+    if (camino === '/staffweb' && req.method === 'POST') return esCiclo ? SW.ruta(req, env) : new Response('', { status: 403 });
     // 🎧 «Ahora mismo» (28/11/2026): GET público (la página, por el borde) y POST del grabador con la clave. bot/ahora.js
     if (camino === '/ahora') return AH.ruta(req, env, esCiclo);
     // 🎙️💎 los eventos grabados (28/11/2026): la lista sellada (con la sesión), el audio con Range y lo del motor (clave del ciclo)
@@ -6199,6 +6203,12 @@ export default {
         const esperarTk = frenado(idDe(i), 'click');
         if (esperarTk) return espera(esperarTk);
         return TK.componente(i, env, ctx);
+      }
+      // ── 🌐 la respuesta a una pregunta de ULAYA al Staff de la página (`sw:<id>:<r>`, en su hilo 📬). Ver bot/staff_web.js
+      if (que === 'sw') {
+        const esperarSw = frenado(idDe(i), 'click');
+        if (esperarSw) return espera(esperarSw);
+        return SW.boton(i, env);
       }
       // ── 👋 la bienvenida de DRA (grabador/bienvenida.js): el menú «¿Tienes una duda?» (`bvd:faq`, la respuesta fija, sólo
       // para quien pregunta) y «🎁 Reclamar premio» (`bvp:<canal>`: la prueba del Pase Premium de quien toca, bot/premium_regalos.js)

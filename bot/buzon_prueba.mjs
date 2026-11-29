@@ -82,8 +82,8 @@ export async function probar(ok) {
     'el cupo: «Ver el anuncio»; la llave corregida: «Ver la llave», a ESA llave');
   ok(de('tcol:dragon').url.endsWith('/freestyle-rap/inventario') && /colecci/.test(de('tcol:dragon').label), 'la colección completada: «Ver mi colección»');
   ok(de('racha') === null, 'la racha no tiene nada que hacer (su link es la portada): sin botón');
-  ok(Object.values(A).filter(Boolean).flat().every((b) => (b.type === 3 || b.style === 5) ? (b.type === 3 || /^https:\/\//.test(b.url)) : /^(bzn|dd|pse|evn|rg|pos):/.test(b.custom_id)),
-    'cada acción: un link entero, o un botón que el Worker contesta (bzn:, dd:, pse:, evn:, rg:, pos:)');
+  ok(Object.values(A).filter(Boolean).flat().every((b) => (b.type === 3 || b.style === 5) ? (b.type === 3 || /^https:\/\//.test(b.url)) : /^(bzn|dd|pse|evn|rg|pos|sw):/.test(b.custom_id)),
+    'cada acción: un link entero, o un botón que el Worker contesta (bzn:, dd:, pse:, evn:, rg:, pos:, sw:)');
   // 🖼️ la imagen de cada aviso: LA DE ESO, y el cuadrito sólo si no hay nada
   const im = (it, c = {}) => BV.imagenDe(it, Object.assign({ ahora: T0 }, c), IMG);
   const minis = V.piezas(m, 11).map((x) => x.media.url);
