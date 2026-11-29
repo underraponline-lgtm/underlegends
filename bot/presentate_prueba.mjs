@@ -508,8 +508,23 @@ if (!DatabaseSync) {
       && !todos(pm).some((c) => c.type === 12) && JSON.stringify(caja).includes('<@' + QUIEN + '>')
       && !pm.components.some((c) => c.type === 10 && /<@/.test(c.content)),
     'la presentación: sus datos, y la mención ADENTRO del recuadro (ahí no avisa: no tiene que sonarle a nadie), sin carta');
-    ok(todos(pm).some((c) => c.custom_id === 'rsal:' + QUIEN + ':' + LINKS.conversacion) && todos(pm).filter((c) => c.type === 2).length === 1,
-      'y un solo botón, «👋 Saludar», que saluda en #conversacion (el canal de presentaciones queda limpio)');
+    ok(todos(pm).some((c) => c.custom_id === 'rsal:' + QUIEN + ':' + LINKS.conversacion) && todos(pm).filter((c) => c.type === 2).length === 2
+      && todos(pm).some((c) => c.type === 2 && c.custom_id === P.ID_BOTON && c.label === 'Preséntate tú'),
+      'dos botones: «👋 Saludar» (en #conversacion) y al costado «🙋 Preséntate tú», el mismo formulario del panel');
+    const FOTO = 'https://cdn.discordapp.com/avatars/' + QUIEN + '/abc.png?size=256';
+    const pmf = P.presentacionMsg({ quien: QUIEN, f: P.deModal(f1), saludo: LINKS.conversacion, foto: FOTO });
+    topes(pmf, 'la presentación con foto');
+    ok(todos(pmf).some((c) => c.type === 9 && c.accessory && c.accessory.type === 11 && c.accessory.media.url === FOTO) && textos(pmf).includes('Presentación de <@' + QUIEN + '>'),
+      'con su foto: una sección con la foto al costado de sus datos');
+    ok(!todos(P.presentacionMsg({ quien: QUIEN, f: P.deModal(f1), foto: 'javascript:x' })).some((c) => c.type === 9), 'una foto que no es https no entra');
+    const I1 = { member: { nick: 'Nube DRA', avatar: 'gg1', user: { id: QUIEN, username: 'nube', global_name: 'Nubecita', avatar: 'uu1' } } };
+    ok(P.nombreDe(I1) === 'Nube DRA' && P.nombreDe({ member: { user: { id: QUIEN, username: 'nube', global_name: 'Nubecita' } } }) === 'Nubecita'
+      && P.nombreDe({ user: { id: QUIEN, username: 'discordero' } }) === 'ero' && P.nombreDe({ user: { username: 'clyde' } }) === 'Rapero',
+      'el nombre: su apodo en DRA, su nombre de Discord o su usuario (sin «discord» ni «clyde», que Discord no deja)');
+    ok(P.fotoDe(I1).includes('/guilds/' + P.GUILD_DRA + '/users/' + QUIEN + '/avatars/gg1.png')
+      && P.fotoDe({ member: { user: { id: QUIEN, avatar: 'uu1' } } }) === 'https://cdn.discordapp.com/avatars/' + QUIEN + '/uu1.png?size=256'
+      && /^https:\/\/cdn\.discordapp\.com\/embed\/avatars\/[0-5]\.png$/.test(P.fotoDe({ member: { user: { id: QUIEN } } })),
+      'la foto: la suya de DRA, la de su cuenta, o la de Discord por defecto');
     for (const [que, m] of [['ya te presentaste', P.yaMsg({ canal: CANAL, msg: '900000000000000777' })], ['faltan datos', P.faltanMsg({ campos: ['aka', 'pais'] })]]) {
       topes(m, que);
       ok(m.flags & 64, que + ': sólo lo ve quien lo mandó');
@@ -634,6 +649,64 @@ if (!DatabaseSync) {
     // otro servidor
     rr = await (P.enviarModal(Object.assign(mandar('600000000000000208', VALS), { guild_id: '900000000000000001' }), envD, ctx, Hh, AHORA)).json();
     ok(rr.type === 4 && !esperas.length, 'desde otro servidor: no');
+    // 🪪 con webhook: sale con su nombre y su foto; el webhook se crea una vez y se guarda en KV
+    const kv = new Map();
+    const envW = Object.assign({}, envD, { KV: { get: async (k) => (kv.has(k) ? kv.get(k) : null), put: async (k, v) => { kv.set(k, v); }, delete: async (k) => { kv.delete(k); } } });
+    let hooks = [];
+    const muertos = new Set();
+    let nHook = 0;
+    const fetchSin = globalThis.fetch;
+    globalThis.fetch = async (url, op = {}) => {
+      const u = String(url), metodo = op.method || 'GET';
+      if (/\/channels\/\d+\/webhooks$/.test(u)) {
+        dc.push({ url: u, metodo, cuerpo: op.body ? JSON.parse(op.body) : null, h: op.headers || {} });
+        if (metodo === 'GET') return new Response(JSON.stringify(hooks));
+        nHook += 1;
+        const w = { id: '880000000000000' + nHook, token: 'secreto' + nHook, name: JSON.parse(op.body).name, application_id: 'app' };
+        hooks.push(w); return new Response(JSON.stringify(w));
+      }
+      if (/\/webhooks\/\d+\/[^/?]+\?/.test(u)) {
+        dc.push({ url: u, metodo, cuerpo: JSON.parse(op.body), h: op.headers || {} });
+        if (muertos.has(u.split('/webhooks/')[1].split('/')[0])) return new Response('{"message":"Unknown Webhook"}', { status: 404 });
+        return new Response(JSON.stringify({ id: '96000000000000' + String(++nMsg).padStart(4, '0') }));
+      }
+      return fetchSin(url, op);
+    };
+    const porHook = () => dc.filter((x) => /\/webhooks\/\d+\//.test(x.url));
+    const M9 = '600000000000000209';
+    const nP = posts(PC).length;
+    const mW = Object.assign(mandar(M9, VALS, [P.ROL_MIEMBRO]), { member: { nick: 'Nube Real', avatar: null, user: { id: M9, username: 'nube', avatar: 'hash9' } } });
+    await (P.enviarModal(mW, envW, ctx, Hh, AHORA)).json();
+    await quieto();
+    const h1 = porHook().slice(-1)[0];
+    ok(h1 && h1.url.endsWith('?wait=true&with_components=true') && h1.cuerpo.username === 'Nube Real'
+      && h1.cuerpo.avatar_url === 'https://cdn.discordapp.com/avatars/' + M9 + '/hash9.png?size=256' && !h1.h.Authorization
+      && JSON.stringify(h1.cuerpo).includes('Presentación de <@' + M9 + '>') && JSON.stringify(h1.cuerpo).includes('hash9.png') && posts(PC).length === nP,
+    'con webhook: la presentación sale con SU nombre y SU foto (no la de ULAYA), con su foto adentro y sin el token del bot', JSON.stringify(h1 && h1.cuerpo).slice(0, 300));
+    ok(hooks.length === 1 && hooks[0].name === P.WEBHOOK_NOMBRE && JSON.parse(kv.get('prs:webhook:' + PC)).token === 'secreto1',
+      'el webhook del canal se crea una vez y queda guardado');
+    ok(JSON.stringify(editado().cuerpo).includes('/' + PC + '/96000000000000'), 'y su «¡Listo!» lleva el link al mensaje del webhook');
+    const M10 = '600000000000000210';
+    const nGet = dc.filter((x) => /\/webhooks$/.test(x.url) && x.metodo === 'GET').length;
+    await (P.enviarModal(Object.assign(mandar(M10, VALS), { member: { user: { id: M10, username: 'otro' } } }), envW, ctx, Hh, AHORA)).json();
+    await quieto();
+    ok(hooks.length === 1 && porHook().slice(-1)[0].cuerpo.username === 'otro' && dc.filter((x) => /\/webhooks$/.test(x.url) && x.metodo === 'GET').length === nGet,
+      'el siguiente usa el guardado: ni lo busca ni crea otro');
+    // lo borraron en Discord: se olvida y se crea otro
+    muertos.add(hooks[0].id); hooks = [];
+    const M11 = '600000000000000211';
+    await (P.enviarModal(Object.assign(mandar(M11, VALS), { member: { user: { id: M11, username: 'tercero' } } }), envW, ctx, Hh, AHORA)).json();
+    await quieto();
+    ok(hooks.length === 1 && JSON.parse(kv.get('prs:webhook:' + PC)).id === hooks[0].id && porHook().slice(-1)[0].cuerpo.username === 'tercero'
+      && porHook().slice(-1)[0].url.includes('/' + hooks[0].id + '/'), 'si borraron el webhook: se olvida y sale por uno nuevo');
+    // y si no se puede ninguno: la publica ULAYA como antes
+    muertos.add(hooks[0].id);
+    const nP2 = posts(PC).length;
+    const M12 = '600000000000000212';
+    await (P.enviarModal(Object.assign(mandar(M12, VALS), { member: { user: { id: M12, username: 'cuarto' } } }), envW, ctx, Hh, AHORA)).json();
+    await quieto();
+    ok(posts(PC).length === nP2 + 1 && JSON.stringify(posts(PC).slice(-1)[0].cuerpo).includes('Presentación de <@' + M12 + '>') && posts(PC).slice(-1)[0].h.Authorization === 'Bot tk',
+      'si el webhook no anda: la presentación sale igual, la publica ULAYA');
     globalThis.fetch = fetchReal;
   }
 }

@@ -419,16 +419,43 @@ export function deModal(f) {
  * recuadro, y adentro de un recuadro una mención no avisa (Dlx). Lo suyo (su carta, el drop, los pasos) va en el efímero
  * de «¡Listo!» (`listoMsg()`). Pura.
  */
-export function presentacionMsg({ quien, f, saludo = '', g = GUILD_DRA }) {
+// 🪪 COMO SI LA PUBLICARA ELLA (29/11/2026, Dlx: «que la gente aparezca como su perfil, como su webhook, en vez de que
+// ULAYA publique eso; y al costado de Saludar pon "Preséntate tú", y tu foto en el embed»). La presentación sale por un
+// webhook del canal con su nombre y su foto (`publicarComo()`); adentro, su foto al costado de sus datos; y abajo
+// «Saludar» y «Preséntate tú» (el mismo formulario del panel). Si el webhook falla, sale como antes (la publica ULAYA).
+//: el nombre del webhook del canal (uno solo: el bot lo crea la primera vez y lo guarda en KV, `prs:webhook:<canal>`)
+export const WEBHOOK_NOMBRE = 'Preséntate · DRA';
+/** El nombre con que sale: su apodo en DRA, su nombre de Discord o su usuario (sin «discord»/«clyde», que Discord no deja). Pura. */
+export function nombreDe(i) {
+  const m = (i && i.member) || {}, u = m.user || (i && i.user) || {};
+  const n = String(m.nick || u.global_name || u.username || 'Rapero').replace(/discord|clyde/gi, '').replace(/\s+/g, ' ').trim();
+  return (n || 'Rapero').slice(0, 80);
+}
+/** Su foto: la de DRA si tiene una propia en el servidor, la de su cuenta, o la de Discord por defecto. Pura. */
+export function fotoDe(i, g = GUILD_DRA) {
+  const m = (i && i.member) || {}, u = m.user || (i && i.user) || {};
+  const id = String(u.id || '');
+  if (m.avatar && esId(id)) return 'https://cdn.discordapp.com/guilds/' + g + '/users/' + id + '/avatars/' + m.avatar + '.png?size=256';
+  if (u.avatar && esId(id)) return 'https://cdn.discordapp.com/avatars/' + id + '/' + u.avatar + '.png?size=256';
+  let n = 0;
+  try { n = esId(id) ? Number((BigInt(id) >> 22n) % 6n) : 0; } catch (e) { n = 0; }
+  return 'https://cdn.discordapp.com/embed/avatars/' + n + '.png';
+}
+
+export function presentacionMsg({ quien, f, saludo = '', g = GUILD_DRA, foto = '' }) {
   const v = (f && f.valores) || {};
   const nombre = { competir: 'competir', aprender: 'aprender', cypher: 'cypher', comunidad: 'comunidad' };
   const ls = [v.aka ? D.fuerte('AKA') + ': ' + v.aka : '', v.pais ? D.fuerte('País') + ': ' + v.pais : '',
     (f && f.busca && f.busca.length) ? D.fuerte('Busca') + ': ' + f.busca.map((b) => nombre[b]).join(', ') : '',
     v.mas ? D.fuerte('Algo más') + ': ' + v.mas : ''];
+  const cuerpo = D.titulo('Presentación de <@' + quien + '>', { g, emoji: '🙋', nivel: 3 }) + '\n' + D.puntos(ls, { g });
   return V.mensaje({ color: V.COLOR.mag, efimero: false, menciones: { parse: [] }, dentro: [
-    V.T(D.titulo('Presentación de <@' + quien + '>', { g, emoji: '🙋', nivel: 3 }) + '\n' + D.puntos(ls, { g })),
+    // 🖼️ su foto al costado de sus datos (una sección con miniatura); sin foto, el texto solo
+    /^https:\/\//.test(String(foto || '')) ? V.seccion(cuerpo, V.mini(foto)) : V.T(cuerpo),
     V.T('-# Se presentó con «' + PLANTILLA.boton[0] + '» del mensaje fijado.'),
-  ], filas: [[esId(saludo) ? botonSaludo(quien, saludo) : null]] });
+  ], filas: [[esId(saludo) ? botonSaludo(quien, saludo) : null,
+    // 🙋 «Preséntate tú»: el mismo formulario del panel fijado, para el que lee y todavía no se presentó
+    V.boton('Preséntate tú', ID_BOTON, 2, { emoji: { name: '🙋' } })]] });
 }
 
 /** Lo que ve sólo quien mandó el formulario y no pudo (ya se presentó, le faltó algo). Puras. */
@@ -803,6 +830,38 @@ export function boton(i, env, ctx, dueno = '') {
 const idDe = (i) => String((i.member && i.member.user && i.member.user.id) || (i.user && i.user.id) || '');
 const esMiembro = (i) => !!(i.guild_id === GUILD_DRA && i.member && Array.isArray(i.member.roles) && i.member.roles.includes(ROL_MIEMBRO));
 /** Un pedido a Discord con el token del bot: el JSON de la respuesta, o null */
+/** El webhook del canal (`{id, token}`): el guardado en KV, uno nuestro que ya esté, o uno nuevo. null si no se puede */
+async function webhookDe(env, canal, appId) {
+  const k = 'prs:webhook:' + canal;
+  try { const w = JSON.parse((env.KV && (await env.KV.get(k))) || 'null'); if (w && w.id && w.token) return w; } catch (e) { /* se busca */ }
+  const hs = await discord(env, 'GET', '/channels/' + canal + '/webhooks');
+  let w = Array.isArray(hs) ? hs.find((h) => h && h.token && h.name === WEBHOOK_NOMBRE && (!appId || String(h.application_id || '') === String(appId))) : null;
+  if (!w) w = await discord(env, 'POST', '/channels/' + canal + '/webhooks', { name: WEBHOOK_NOMBRE });
+  if (!w || !w.id || !w.token) return null;
+  const x = { id: String(w.id), token: String(w.token) };
+  try { if (env.KV) await env.KV.put(k, JSON.stringify(x)); } catch (e) { /* la próxima lo busca de nuevo */ }
+  return x;
+}
+/**
+ * 🪪 Publica `cuerpo` en `canal` con el nombre y la foto de quien se presenta (`como`: `{nombre, foto}`), por el webhook
+ * del canal. Un webhook creado por el bot es «de la aplicación», así que puede llevar botones (`with_components`). Si lo
+ * borraron (404) se olvida y se crea otro una vez. null si no se pudo (y entonces sale como antes).
+ */
+export async function publicarComo(env, canal, cuerpo, como, appId = '') {
+  for (let vez = 0; vez < 2; vez++) {
+    const w = await webhookDe(env, canal, appId);
+    if (!w) return null;
+    try {
+      const r = await fetch(API + '/webhooks/' + w.id + '/' + w.token + '?wait=true&with_components=true', { method: 'POST',
+        headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({}, cuerpo, { username: como.nombre, avatar_url: como.foto })) });
+      if (r.ok) return await r.json().catch(() => null);
+      if (r.status === 404 || r.status === 401) { try { if (env.KV) await env.KV.delete('prs:webhook:' + canal); } catch (e) { /* igual */ } continue; }
+      return null;
+    } catch (e) { return null; }
+  }
+  return null;
+}
+
 async function discord(env, metodo, ruta, cuerpo) {
   try {
     const r = await fetch(API + ruta, { method: metodo, headers: { 'content-type': 'application/json', Authorization: 'Bot ' + env.DISCORD_TOKEN },
@@ -871,7 +930,11 @@ export async function publicarModal(i, env, H, f, quien, ahora = Date.now()) {
   let carta = null;
   try { carta = H && typeof H.carta === 'function' ? await H.carta(quien) : null; } catch (x) { carta = null; }
   const saludo = esId(C.conversacion) ? C.conversacion : c;
-  const post = await discord(env, 'POST', '/channels/' + c + '/messages', presentacionMsg({ quien, f, saludo }));
+  // 🪪 con su nombre y su foto, por el webhook del canal; si no se puede, la publica ULAYA como antes
+  const foto = fotoDe(i);
+  const cuerpo = presentacionMsg({ quien, f, saludo, foto });
+  const post = (await publicarComo(env, c, cuerpo, { nombre: nombreDe(i), foto }, i.application_id))
+    || await discord(env, 'POST', '/channels/' + c + '/messages', cuerpo);
   if (!post || !esId(post.id)) return V.avisoMsg(TXT_FALLO);
   const r = await alObjeto(env, 'presentate-pedir', { quien, msg: String(post.id), canal: c, real: true, miembro: esMiembro(i), modal: true,
     busca: f.busca });
