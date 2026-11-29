@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-29T20:55:26+00:00",
+ "cuando": "2026-11-29T21:25:49+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8749,6 +8749,15 @@
  ],
  "inscripciones": [
   {
+   "servidor": "CHZ",
+   "canal": "inscripciones-rap-impo-📝",
+   "texto": "RED BULL CHILE 🇨🇱🐂",
+   "quien": "juldaaaa",
+   "discord_id": "1194813613786026136",
+   "msg_id": "1576704904704167997",
+   "cuando": "2026-11-29T21:02:23"
+  },
+  {
    "servidor": "FDS",
    "canal": "✅╏inscripciones-express",
    "texto": "Telmex 🇲🇽",
@@ -16672,7 +16681,7 @@
    "servidor": "FDS",
    "canal": "│🔵📋┆inscripciones",
    "texto": "awgust 🇻🇪",
-   "quien": "cesarawgust",
+   "quien": "simonsinunbolivar",
    "discord_id": "484746344892727299",
    "msg_id": "1574140928392822796",
    "cuando": "2026-11-22T19:14:03"
@@ -44738,15 +44747,6 @@
    "discord_id": "1462237816829513971",
    "msg_id": "1564383525044490251",
    "cuando": "2026-10-26T21:01:37"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "texto": "Luck 🇵🇾",
-   "quien": "luck.vc",
-   "discord_id": "1367919102382964878",
-   "msg_id": "1564383515120771085",
-   "cuando": "2026-10-26T21:01:34"
   }
  ]
 }

@@ -495,6 +495,10 @@
 "temporada"
 ]
 },
+"19fleivawack": {
+"rg": "A",
+"c": []
+},
 "polosport": {
 "rg": "C",
 "c": [
@@ -503,10 +507,6 @@
 "servidor",
 "temporada"
 ]
-},
-"19fleivawack": {
-"rg": "A",
-"c": []
 },
 "marcos": {
 "rg": "D",
@@ -650,19 +650,19 @@
 "temporada"
 ]
 },
-"kyss": {
-"rg": "D",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "ariaxer": {
 "rg": "E",
 "c": [
 "competitivo",
 "pais",
+"servidor",
+"temporada"
+]
+},
+"kyss": {
+"rg": "D",
+"c": [
+"competitivo",
 "servidor",
 "temporada"
 ]

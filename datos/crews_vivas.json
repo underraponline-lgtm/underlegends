@@ -298,6 +298,30 @@
     "ev": 0
    },
    "fund": "kravitz"
+  },
+  {
+   "id": "Los norteños",
+   "nombre": "Los norteños",
+   "sigla": "LN",
+   "entrada": "abierta",
+   "oficial": false,
+   "creada": 1795986035994,
+   "reps": [],
+   "gente": [
+    [
+     "dominick",
+     "lider",
+     1795986035994
+    ]
+   ],
+   "vence": 0,
+   "logo": "",
+   "desc": "Pura sangre hasta que el cuerpo se reviente",
+   "req": {
+    "rg": "",
+    "ev": 0
+   },
+   "fund": "dominick"
   }
  ]
 }
