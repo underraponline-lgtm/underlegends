@@ -67,7 +67,7 @@
   "Agente sombra": {
    "competitivo": "ee2ea31d9c7d:5541cc78287c",
    "pais": "bc5284268790:38ded46f67e7",
-   "servidor": "f067cc473bfc:f68cdd4d061d:9397f6",
+   "servidor": "f067cc473bfc:f68cdd4d061d:7ebcae",
    "temporada": "450fc5724fda:fb276eae11d6"
   },
   "Agre": {},
@@ -1682,7 +1682,7 @@
   "SONIC_DORADITO": {
    "competitivo": "c1543dd84b40:5541cc78287c",
    "pais": "1f160cf69a77:38ded46f67e7",
-   "servidor": "079d89898614:f68cdd4d061d:980594",
+   "servidor": "079d89898614:f68cdd4d061d:24d71d",
    "temporada": "d2b75cae8cfd:fb276eae11d6"
   },
   "SPD": {
@@ -2247,5 +2247,5 @@
    "servidor": "7f8885a35a6d:f68cdd4d061d:71cf5a"
   }
  },
- "cuando": "2026-11-29T07:29:26+00:00"
+ "cuando": "2026-11-29T07:35:44+00:00"
 }
