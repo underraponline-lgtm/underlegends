@@ -30,7 +30,7 @@ export const URL_DROPS = HUB + '/freestyle-rap/?drops=1';
 export const URL_TARJETAS = HUB + '/freestyle-rap/tarjetas';
 //: los drops del día que reclama el botón: el de la Tienda y el del Pase (los dos son uno por día y de los Miembros)
 export const DROPS_DIA = ['tienda', 'pase'];
-export const ACCIONES = ['drop', 'vit', 'card', 'nota', 'pz', 'tc', 'tcs', 'tm', 'tl', 'tpn'];
+export const ACCIONES = ['drop', 'vit', 'card', 'nota', 'pz', 'tc', 'tcs', 'tm', 'tl', 'tpn', 'pts', 'perfil'];
 //: el servidor de estas respuestas (el hilo del buzón vive en DRA): los emojis de DRA se ven
 const G = D.DRA;
 export const VITRINA_N = 4;
@@ -313,6 +313,38 @@ export async function ponerme(env, quien, id) {
     [V.enlace('Ver mi perfil', HUB + '/freestyle-rap/inventario', '👤')]);
 }
 
+// ═══ 💰 mis Puntos de Tienda y 👤 mi perfil (28/11/2026, Dlx: «agrega un botón de mis puntos de tienda, mis cartas, mi
+// perfil», en la vitrina del canal de la Tienda). Sólo a quien toca. «Mis cartas» es `bzn:card` (la de `/card`)
+/** Tu saldo, del mismo lugar que la Tienda (con la billetera de la temporada). Pura sobre lo del objeto. */
+export function mensajePuntos(S) {
+  if (!S || !S.ok) return aviso(FALLO);
+  const yo = S.yo || {};
+  if (yo.saldo === null || yo.saldo === undefined) return aviso('No pude ver tu saldo: prueba de nuevo en un minuto.', linkTienda());
+  const lista = (yo.deseos || []).length;
+  return V.mensaje({ efimero: true, color: V.COLOR.amar, sinVincular: true, dentro: [V.T('### 💰 Tus Puntos de Tienda\nTienes **' + miles(yo.saldo) + '** Puntos de Tienda.'
+    + (yo.prem ? '\n👑 Con tu Premium, todo te sale más barato.' : '')
+    + (lista ? '\n💖 Tienes ' + lista + (lista === 1 ? ' pieza' : ' piezas') + ' en tu lista.' : '')
+    + '\n-# Se ganan jugando eventos, con las Tareas del Pase, los Drops y los regalos de la vitrina.')],
+  filas: [linkTienda()] });
+}
+export async function puntos(env, quien) {
+  if (!QUIEN.test(String(quien || ''))) return aviso('No pude saber quién eres: prueba de nuevo.');
+  return mensajePuntos(await alObjeto(env, 'tienda', await deTienda(env, quien)));
+}
+/** Tu perfil de la Liga: el link a tu página (tu clave de `d:`); sin perfil, cómo tenerlo. Pura. */
+export function mensajePerfil(clave) {
+  if (!clave) {
+    return V.mensaje({ efimero: true, dentro: [V.T('👤 Todavía no tienes perfil en la Liga: verifícate y juega tu primer evento.')],
+      filas: [[V.BOTON_VINCULAR]] });
+  }
+  return V.mensaje({ efimero: true, color: V.COLOR.verde, sinVincular: true, dentro: [V.T('### 👤 Tu perfil\nTus cartas, tus números, tus insignias y lo que te pusiste.')],
+    filas: [[V.enlace('Ver mi perfil', V.urlPerfilWeb(clave), '👤'), V.enlace('Mi inventario', TDC.URL_INVENTARIO, '🎒')]] });
+}
+export async function perfil(env, quien) {
+  if (!QUIEN.test(String(quien || ''))) return aviso('No pude saber quién eres: prueba de nuevo.');
+  return mensajePerfil(await perfilDe(env, quien));
+}
+
 // ═══ 🃏 mi tarjeta ═════════════════════════════════════════════════════════════════════════════════════════════════
 /** Tu carta como la de `/card` (`H.tarjeta(id)` del Worker: sus componentes, o `null` sin carta), sólo para ti */
 export async function tarjeta(H, quien) {
@@ -367,6 +399,8 @@ export function trabajo(accion, i, env, H, ahora) {
   if (accion === 'tm') return deCerca(env, quien, cid[2], ahora);
   if (accion === 'tl') return lista(env, quien, cid[2], cid[3] === '1');
   if (accion === 'tpn') return ponerme(env, quien, cid[2]);
+  if (accion === 'pts') return puntos(env, quien);
+  if (accion === 'perfil') return perfil(env, quien);
   if (accion === 'nota') return calificar(env, quien, String((i.data && i.data.custom_id) || '').split(':')[2], ((i.data && i.data.values) || [])[0]);
   return Promise.resolve(aviso('Ese botón ya no anda.'));
 }

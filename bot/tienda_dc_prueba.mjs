@@ -76,7 +76,7 @@ const hoy = TI.catalogo(objeto(), AHORA);
 // ── 📚 los mensajes ─────────────────────────────────────────────────────────────────────────────────────────────────
 // 🛍️ el canal publica SÓLO la vitrina (Dlx, 28/11/2026: «te pasaste… algunos items, no todos»); el catálogo entero se
 // sigue armando con `todo` y se prueba igual
-ok(TDC.mensajes(hoy, AHORA, ARTE, IMG).map((x) => x.k).join() === 'vitrina' && TDC.CLAVES.join() === 'vitrina,extra',
+ok(TDC.mensajes(hoy, AHORA, ARTE, IMG).map((x) => x.k).join() === 'vitrina' && TDC.CLAVES.join() === 'vitrina',
   'el canal: sólo la vitrina de hoy (y lo que la completa), no el catálogo');
 // 🔄 «completa con 2 del catálogo que roten» (Dlx, 28/11/2026): tapada, se completa hasta EN_CANAL con piezas que cambian cada día
 {
@@ -84,8 +84,8 @@ ok(TDC.mensajes(hoy, AHORA, ARTE, IMG).map((x) => x.k).join() === 'vitrina' && T
   const lt = TDC.mensajes(hoy, AHORA, ARTE, IMG, { tapar: true });
   const vistas = TDC.vistasVitrina(hoy, true);
   const ex = TDC.extrasDelDia(hoy, AHORA, im, TDC.EN_CANAL - vistas);
-  ok(lt.map((x) => x.k).join() === 'vitrina,extra' && ex.length === Math.min(TDC.EN_CANAL - vistas, ex.length) && vistas + ex.length <= TDC.EN_CANAL,
-    'tapada: la vitrina y, debajo, las que completan hasta ' + TDC.EN_CANAL, ex.join());
+  ok(lt.map((x) => x.k).join() === 'vitrina' && vistas + ex.length <= TDC.EN_CANAL,
+    'tapada: UN mensaje, con las que completan hasta ' + TDC.EN_CANAL + ' adentro (Dlx: «¿no puedes juntar todos los embeds?»)', ex.join());
   ok(ex.length > 0 && ex.every((id) => !hoy.vitrina.ids.includes(id) && !TI.vendible(hoy, id, AHORA) && !hoy.piezas[id].g
     && !(hoy.piezas[id].t || []).includes('prem') && im.hay(id)), 'las que completan: no están en la vitrina, se venden hoy, sin Premium, con imagen y no son versiones', ex.join());
   ok(TDC.extrasDelDia(hoy, AHORA + 3600000, im, 2).join() === TDC.extrasDelDia(hoy, AHORA, im, 2).join() || TDC.diaVitrina(AHORA) !== TDC.diaVitrina(AHORA + 3600000),
@@ -93,9 +93,16 @@ ok(TDC.mensajes(hoy, AHORA, ARTE, IMG).map((x) => x.k).join() === 'vitrina' && T
   let otro = false;
   for (let d = 1; d <= 6 && !otro; d++) otro = TDC.extrasDelDia(hoy, AHORA + d * DIA, im, 2).join() !== ex.join();
   ok(otro, 'y otro día, otras (rotan)');
-  const me = lt.find((x) => x.k === 'extra').m;
-  ok(!entra(me) && ex.every((id) => V.piezas(me, 2).some((b) => b.custom_id === 'bzn:tm:' + id)) && V.piezas(me, 11).length === ex.length,
-    'su mensaje: cada una con su imagen al costado y sus botones, dentro de los topes', entra(me));
+  const me = lt.find((x) => x.k === 'vitrina').m;
+  const vis = hoy.vitrina.ids.slice(Math.min(TDC.TAPADAS, hoy.vitrina.ids.length));
+  ok(!entra(me) && vis.concat(ex).every((id) => V.piezas(me, 2).some((b) => b.custom_id === 'bzn:tm:' + id)),
+    'las de la vitrina y las del catálogo, cada una con sus botones, dentro de los topes', entra(me));
+  const g = V.piezas(me, 12);
+  ok(g.length === 2 && g[1].items.length === vis.concat(ex).filter((id) => im.hay(id)).length && texto(me).includes('del catálogo, cambia cada día'),
+    'arriba la franja y UNA galería con las imágenes grandes de todas; las que rotan, marcadas');
+  const bs = V.piezas(me, 2).map((b) => b.custom_id || b.label);
+  ok(['bzn:vit', 'bzn:drop', 'bzn:pts', 'bzn:card', 'bzn:perfil'].every((x) => bs.includes(x)),
+    'abajo, lo tuyo: Mis ofertas, el drop, Mis Puntos de Tienda, Mis cartas y Mi perfil (Dlx, 28/11/2026)', bs.join());
   ok(!TDC.mensajes(hoy, AHORA, ARTE, IMG, { tapar: false }).some((x) => x.k === 'extra') || TDC.vistasVitrina(hoy, false) < TDC.EN_CANAL,
     'sin tapar, la vitrina ya trae 5 o más: no hace falta completar');
 }
@@ -152,7 +159,7 @@ ok(gv[0].items[0].media.url === IMG.FRANJAS.vitrina, 'la franja arriba');
     'Comprar, con su precio, en cada una que se vende');
   const pr = bs.filter((b) => b.label === 'Probarme');
   ok(pr.length && pr.every((b) => b.style === 5 && b.url.startsWith(TDC.URL_TIENDA + '?probar=')), 'Probarme: el probador de la página con la pieza puesta');
-  ok(V.piezas(M.vitrina, 11).length >= 1, 'cada una con su imagen al costado');
+  ok(V.piezas(M.vitrina, 12).some((g) => g.items.length > 1), 'las imágenes grandes, juntas en una galería arriba');
   const resto = hoy.vitrina.ids.filter((id) => !conBotones.includes(id));
   ok(resto.every((id) => V.piezas(M.vitrina, 3).some((s) => s.options.some((x) => x.value === id))), 'las que no entran con botones, en el menú de siempre');
   const tap = TDC.vitrinaMsg(hoy, AHORA, TDC.imagenes(IMG, ARTE), IMG, true);
@@ -267,6 +274,14 @@ ok(texto(m).includes('Bandera · Dos') && texto(m).includes('Sus versiones'), 'u
   const bs = V.piezas(r, 2);
   ok(texto(r).includes('Aro Dos') && bs.some((b) => b.custom_id === 'bzn:tc:A2') && bs.some((b) => b.label === 'Probarme') && bs.some((b) => b.custom_id === 'bzn:tl:A2:1')
     && bs.some((b) => b.label === 'Regalar' && b.url === TDC.urlVer('A2')) && !entra(r), 'Más opciones: la ficha con comprar, probarme, tu lista y regalar', bs.map((b) => b.label).join());
+  // 💰 Mis Puntos de Tienda y 👤 Mi perfil (Dlx, 28/11/2026)
+  r = await BB.trabajo('pts', Object.assign({ data: { custom_id: 'bzn:pts' } }, quien), env, {}, AHORA);
+  ok((r.flags & V.EFIMERO) && texto(r).includes('10.000') && pedidos[pedidos.length - 1][1].inicial === 5000, 'Mis Puntos de Tienda: tu saldo, sólo a ti', texto(r));
+  ok(texto(BB.mensajePuntos(S())).includes('No pude ver tu saldo'), 'sin billetera no se inventa un saldo');
+  r = await BB.trabajo('perfil', Object.assign({ data: { custom_id: 'bzn:perfil' } }, quien), env, {}, AHORA);
+  ok((r.flags & V.EFIMERO) && V.piezas(r, 2).some((b) => b.url === V.urlPerfilWeb('clave')), 'Mi perfil: el link a tu página', JSON.stringify(V.piezas(r, 2)));
+  ok(V.piezas(BB.mensajePerfil(''), 2).some((b) => b.url === V.URL_VINCULAR), 'sin perfil: verifícate');
+  ok(['pts', 'perfil', 'card'].every((x) => BB.ACCIONES.includes(x)), 'los tres botones de lo tuyo los contesta el buzón');
   const mia = TDC.deCerca(S({ inv: [{ p: 'A2' }] }), 'A2', AHORA, IMG);
   ok(V.piezas(mia, 2).some((b) => b.custom_id === 'bzn:tpn:A2') && !V.piezas(mia, 2).some((b) => b.custom_id === 'bzn:tc:A2'), 'la tuya: Ponérmela y no Comprar');
 }

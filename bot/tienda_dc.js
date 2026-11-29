@@ -94,7 +94,7 @@ export const GRUPOS = [
 //: las claves de los mensajes, en el orden en que se publican (la vitrina, última: es lo que se ve al entrar)
 // (desde la noche del 28/11/2026, sólo la vitrina: ver `mensajes()`. `TODAS`, las de cuando se publicaba el catálogo entero)
 export const TODAS = ['indice'].concat(GRUPOS.map((g) => g.k), ['col', 'vitrina']);
-export const CLAVES = ['vitrina', 'extra'];
+export const CLAVES = ['vitrina'];
 
 // ── 🔢 lo chico ──────────────────────────────────────────────────────────────────────────────────────────────────────
 export const miles = (n) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -368,70 +368,71 @@ export function indiceMsg(cat, ahora) {
 
 // ── 🛍️ la vitrina de hoy ─────────────────────────────────────────────────────────────────────────────────────────────
 /**
- * La vitrina de hoy, para el canal. `cat`: el de `catalogo(o, ahora)` (con las piezas de hoy). `tapar`: las primeras
- * `TAPADAS` van tapadas como en la página (su caja, sin decir cuál es); sin `tapar`, se ven todas y se avisa del regalo.
+ * La vitrina de hoy, para el canal: UN mensaje (Dlx, 28/11/2026: «¿no puedes juntar todos los embeds?»). `cat`: el de
+ * `catalogo(o, ahora)`. `tapar`: las primeras `TAPADAS` van tapadas como en la página y NO se muestran (sólo cuántas son);
+ * `extras`: las del catálogo que completan hasta `EN_CANAL` (`extrasDelDia()`), al final y marcadas «🔄».
+ *
+ * 📐 Arriba, UNA galería con las imágenes grandes de todas (una galería es un solo componente, tenga las que tenga: así
+ * entran cinco con sus tres botones en los 40 de Discord); debajo, cada pieza con su número, su precio y sus botones; abajo
+ * de todo, lo tuyo: tus ofertas, el drop, tus Puntos de Tienda, tus cartas y tu perfil.
  */
-export function vitrinaMsg(cat, ahora, im, img = IMG, tapar = false) {
+export function vitrinaMsg(cat, ahora, im, img = IMG, tapar = false, extras = []) {
   const ids = ((cat.vitrina || {}).ids || []).filter((id) => visible(cat, id));
   if (!ids.length) return null;
   const n = Math.min(TAPADAS, ids.length);
   const cambia = Math.floor(cambiaVitrina(ahora) / 1000);
   const tapadas = tapar ? ids.slice(0, n) : [];
   const vistas = ids.filter((id) => !tapadas.includes(id));
+  const ex = (extras || []).filter((id) => visible(cat, id) && !ids.includes(id));
+  const todas = vistas.concat(ex);
   const ban = BV.franja('vitrina', img);
   const pie = V.T('🎁 ' + D.fuerte(tapar ? 'Las primeras ' + n + ' llegan tapadas' : 'En la página, las primeras ' + n + ' llegan tapadas por un regalo')
     + ': destápalo gratis y puede salir la pieza con descuento, Puntos de Tienda, un Drop o la pieza gratis. Lo que sale es sólo para ti y sólo por hoy.\n'
     + D.linea(G) + '\n👑 Con Pase Premium, ' + Math.round((1 - (Number((cat.desc || {}).prem) || 1)) * 100) + ' % menos en cada una.'
     + ' Toca **Mis ofertas** para ver tus precios y lo que ya destapaste.');
-  const abajo = [V.boton('Mis ofertas', 'bzn:vit', 1, { emoji: { name: '🎁' } }), V.boton('Reclama tu drop', 'bzn:drop', 2, { emoji: { name: '🐉' } }), ...enlaces()];
-  /**
-   * 🛒 Cada pieza que se ve, con su imagen al costado y sus tres botones debajo (`botonesPieza()`). 📏 Son ~7 componentes
-   * por pieza y Discord deja 40: se arma con `k` piezas con botones (el resto, en la lista y el menú de siempre),
-   * con o sin la imagen al costado, y gana el primero que entra (`armar()` de abajo)
-   */
-  const armar = (k, minis) => {
-    const con = vistas.slice(0, k), resto = vistas.slice(k);
+  // 🙋 lo tuyo (28/11/2026, Dlx: «agrega un botón de mis puntos de tienda, mis cartas, mi perfil»): contesta sólo a quien toca
+  const tuyo = [V.boton('Mis ofertas', 'bzn:vit', 1, { emoji: { name: '🎁' } }), V.boton('Reclama tu drop', 'bzn:drop', 2, { emoji: { name: '🐉' } }),
+    V.boton('Mis Puntos de Tienda', 'bzn:pts', 2, { emoji: { name: '💰' } }), V.boton('Mis cartas', 'bzn:card', 2, { emoji: { name: '🃏' } }),
+    V.boton('Mi perfil', 'bzn:perfil', 2, { emoji: { name: '👤' } })];
+  const num = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'];
+  /** `k`: cuántas llevan sus botones (el resto, en la lista y el menú de siempre) */
+  const armar = (k) => {
+    const con = todas.slice(0, k), resto = todas.slice(k);
+    const fotos = todas.filter((id) => im.hay(id)).slice(0, V.TOPES.galeria)
+      .map((id) => ({ media: { url: im.url(id) }, description: (num[todas.indexOf(id)] || '') + ' ' + desc(cat, id, ahora) }));
     const dentro = [
       ban ? V.galeria({ media: { url: ban }, description: 'La vitrina de hoy' }) : null,
-      V.T(D.titulo('La vitrina de hoy', { g: G, emoji: '🛍️' }) + '\n-# ' + fecha(ahora) + ' · ' + vistas.length + (vistas.length === 1 ? ' pieza' : ' piezas')
-        + (tapadas.length ? ' a la vista y ' + tapadas.length + ' tapadas en la página' : '') + ' · cambia <t:' + cambia + ':R> (12:00 AM ET)'),
+      V.T(D.titulo('La vitrina de hoy', { g: G, emoji: '🛍️' }) + '\n-# ' + fecha(ahora) + ' · ' + todas.length + (todas.length === 1 ? ' pieza' : ' piezas')
+        + (ex.length ? ' (' + ex.length + ' del catálogo que rotan)' : '') + (tapadas.length ? ' y ' + tapadas.length + ' tapadas en la página' : '')
+        + ' · cambia <t:' + cambia + ':R> (12:00 AM ET)'),
+      fotos.length ? V.galeria(...fotos) : null,
     ];
-    // 🎁 las tapadas NO se muestran acá (Dlx, 28/11/2026: «los 5 que no se envuelven en regalo deberían aparecer en tienda»):
-    // sólo se dice cuántas hay, en el título y en el pie
+    // 🎁 las tapadas NO se muestran acá (Dlx, 28/11/2026: «los 5 que no se envuelven en regalo deberían aparecer en tienda»)
     for (const id of con) {
-      const p = cat.piezas[id];
-      dentro.push(V.seccion('### ' + RZ_EMOJI[p.r] + ' ' + p.n + '\n' + linea(cat, id, ahora).replace(/^\S+ \*\*[^*]*\*\* · /, '') + '\n-# ' + lugarDe(p),
-        minis && im.hay(id) ? Object.assign(V.mini(im.url(id)), { description: desc(cat, id, ahora) }) : null));
+      const p = cat.piezas[id], i = todas.indexOf(id);
+      dentro.push(V.T((num[i] || '') + ' **' + p.n + '** · ' + linea(cat, id, ahora).replace(/^\S+ \*\*[^*]*\*\* · /, '')
+        + '\n-# ' + lugarDe(p) + (ex.includes(id) ? ' · 🔄 del catálogo, cambia cada día' : '')));
       const bs = botonesPieza(cat, id, ahora);
       if (bs.length) dentro.push(V.fila(...bs));
     }
-    if (resto.length) {
-      const fotos = resto.filter((id) => im.hay(id)).map((id) => ({ media: { url: im.url(id) }, description: desc(cat, id, ahora) }));
-      if (fotos.length) dentro.push(V.galeria(...fotos));
-      dentro.push(V.T(resto.map((id) => '> ' + linea(cat, id, ahora) + ' · ' + lugarDe(cat.piezas[id])).join('\n')));
-    }
+    if (resto.length) dentro.push(V.T(resto.map((id) => '> ' + (num[todas.indexOf(id)] || '') + ' ' + linea(cat, id, ahora) + ' · ' + lugarDe(cat.piezas[id])).join('\n')));
     dentro.push(pie);
     const ops = resto.map((id) => opcion(cat, id, ahora));
-    return { flags: V.V2, components: [V.caja(V.COLOR.mag, dentro)].concat(menus('v', ops, '🔍 Ver una pieza de la vitrina de cerca'), [V.fila(...abajo)]),
+    return { flags: V.V2, components: [V.caja(V.COLOR.mag, dentro)].concat(menus('v', ops, '🔍 Ver una pieza de cerca'), [V.fila(...tuyo), V.fila(...enlaces())]),
       allowed_mentions: { parse: [] } };
   };
   const cabe = (m) => { const r = V.medir(m, { filasAdentro: true }); return r.componentes <= V.TOPES.componentes && r.imagenes <= V.TOPES.imagenes; };
-  // primero con la imagen al costado (de todas para abajo, hasta 4), y recién después sin ella: una pieza con su imagen y sus
-  // botones se vende mejor que dos sin imagen
-  const pruebas = [];
-  for (let k = vistas.length; k >= Math.min(4, vistas.length); k--) pruebas.push([k, true]);
-  for (let k = vistas.length; k >= 0; k--) pruebas.push([k, false]);
-  for (const [k, minis] of pruebas) {
-    const m = armar(k, minis);
+  for (let k = todas.length; k >= 0; k--) {
+    const m = armar(k);
     if (cabe(m)) return m;
   }
-  return entra(armar(0, false));
+  return entra(armar(0));
 }
 
 // ── 🔄 «ADEMÁS, HOY»: LAS QUE COMPLETAN LA VITRINA (28/11/2026). Dlx: «completa con 2 del catálogo que roten». En la
 // página las primeras `TAPADAS` de la vitrina llegan tapadas, así que en el canal se veían 3. Se completa hasta
 // `EN_CANAL` con piezas del catálogo que cambian cada día (la misma medianoche del este que la vitrina), en un mensaje
-// aparte debajo: cinco piezas con su imagen y sus tres botones no entran en los 40 componentes de un mensaje.
+// en el mismo mensaje que la vitrina (ver `vitrinaMsg()`).
 export const EN_CANAL = 5;
 /**
  * Las piezas del catálogo de hoy para completar: cabezas (no versiones), que se vendan hoy, sin Premium (las compra
@@ -446,20 +447,6 @@ export function extrasDelDia(cat, ahora, im, n) {
     return !enVit.has(id) && !TI.vendible(cat, id, ahora) && !t.includes('prem') && im.hay(id);
   });
   return cand.map((id) => [firma(dia + ':' + id), id]).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).slice(0, n).map((x) => x[1]);
-}
-/** El mensaje «Además, hoy» con `ids` (cada una con su imagen y sus tres botones), o `null` sin ninguna. Pura. */
-export function extrasMsg(cat, ahora, im, ids) {
-  if (!ids || !ids.length) return null;
-  const cambia = Math.floor(cambiaVitrina(ahora) / 1000);
-  const dentro = [V.T('### 🔄 Además, hoy en la Tienda\n-# ' + (ids.length === 1 ? 'Una pieza' : ids.length + ' piezas') + ' del catálogo que cambian cada día · cambian <t:' + cambia + ':R>')];
-  for (const id of ids) {
-    const p = cat.piezas[id];
-    dentro.push(V.seccion('### ' + RZ_EMOJI[p.r] + ' ' + p.n + '\n' + linea(cat, id, ahora).replace(/^\S+ \*\*[^*]*\*\* · /, '') + '\n-# ' + lugarDe(p),
-      im.hay(id) ? Object.assign(V.mini(im.url(id)), { description: desc(cat, id, ahora) }) : null));
-    const bs = botonesPieza(cat, id, ahora);
-    if (bs.length) dentro.push(V.fila(...bs));
-  }
-  return { flags: V.V2, components: [V.caja(V.COLOR.verde, dentro), V.fila(...enlaces())], allowed_mentions: { parse: [] } };
 }
 /** Cuántas piezas muestra la vitrina en el canal (las que no van tapadas). Pura. */
 export function vistasVitrina(cat, tapar) {
@@ -479,9 +466,9 @@ export function mensajes(cat, ahora, arteV, img = IMG, o = {}) {
   // sacó: con `o.todo` se arma igual (las pruebas lo miran), pero el canal no lo publica
   const out = o.todo ? [['indice', indiceMsg(cat, ahora)]].concat(GRUPOS.map((g) => [g.k, grupoMsg(cat, g, ahora, im)]),
     [['col', coleccionesMsg(cat, ahora, im)]]) : [];
-  out.push(['vitrina', vitrinaMsg(cat, ahora, im, img, !!o.tapar)]);
-  // 🔄 y las que completan hasta `EN_CANAL`, debajo (Dlx: «completa con 2 del catálogo que roten»)
-  out.push(['extra', extrasMsg(cat, ahora, im, extrasDelDia(cat, ahora, im, EN_CANAL - vistasVitrina(cat, !!o.tapar)))]);
+  // 🔄 con las que la completan hasta `EN_CANAL` (Dlx: «completa con 2 del catálogo que roten»), en el MISMO mensaje
+  // (Dlx: «¿no puedes juntar todos los embeds?»)
+  out.push(['vitrina', vitrinaMsg(cat, ahora, im, img, !!o.tapar, extrasDelDia(cat, ahora, im, EN_CANAL - vistasVitrina(cat, !!o.tapar)))]);
   return out.filter((x) => x[1]).map(([k, m]) => ({ k, m }));
 }
 
