@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-11-29T21:26:10Z",
+ "cuando": "2026-11-29T21:50:20Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 3656.2,
+ "dur_s": 1398.3,
  "pasos": [
   {
    "n": "2f",
@@ -15,73 +15,73 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 0.8
+   "s": 1.1
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.3
+   "s": 0.5
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 13.6
+   "s": 14.3
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 29.2
+   "s": 36.4
   },
   {
    "n": "5",
-   "que": "tanda 1 de 6 · 40 persona(s)",
+   "que": "tanda 1 de 4 · 40 persona(s)",
    "ok": true,
-   "s": 3395.1
+   "s": 1162.4
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 146.7
+   "s": 113.4
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 69.9
+   "s": 68.9
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "728",
-  "nombre": "DISCORD TIENE LETRA BORN AGAIN II",
-  "sv": "FFA",
+  "n": "729",
+  "nombre": "ZONA MORTAL",
+  "sv": "DDF",
   "dia": "2026-11-29"
  },
  "cuotas": {
   "kv": {
-   "write": 506,
-   "read": 29461
+   "write": 548,
+   "read": 30682
   },
   "objeto": {
-   "leidas": 3501037,
-   "escritas": 58569,
-   "pedidos": 29110
+   "leidas": 3597684,
+   "escritas": 60307,
+   "pedidos": 30096
   },
   "worker": {
-   "pedidos": 30521,
+   "pedidos": 30453,
    "errores": 0,
-   "sub": 34978,
+   "sub": 35155,
    "cortados": 0,
-   "p50_ms": 1.01,
-   "p99_ms": 14.28,
+   "p50_ms": 1.02,
+   "p99_ms": 14.34,
    "cpu": {
-    "total": 65131,
-    "objeto_10": 2653,
-    "worker_10": 901
+    "total": 65176,
+    "objeto_10": 2656,
+    "worker_10": 914
    }
   },
   "r2": {
