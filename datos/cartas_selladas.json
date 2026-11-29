@@ -50,8 +50,8 @@
    "servidor": "534143464a86:1c2630476696:9397f6"
   },
   "Adriagner": {
-   "competitivo": "6105408c3b0d:c17e72b5a3e0",
-   "pais": "3d980bfb9999:041084b8779f",
+   "competitivo": "9ff32591774b:c17e72b5a3e0",
+   "pais": "73087d286cbe:041084b8779f",
    "servidor": "ec01de1be8c4:1c2630476696:cde293",
    "temporada": "e9e8232545f9:775cafa61376"
   },
@@ -134,10 +134,10 @@
    "servidor": "006c58a5fe1a:f68cdd4d061d:1742f5"
   },
   "Ariaxer": {
-   "competitivo": "8a24757d6beb:c17e72b5a3e0",
+   "competitivo": "2af9b179818e:c17e72b5a3e0",
    "pais": "f2f8dfb16573:041084b8779f",
    "servidor": "3e2d1358564d:1c2630476696:fce3e6",
-   "temporada": "c9c1b3c70b1c:775cafa61376"
+   "temporada": "52631dcec7db:775cafa61376"
   },
   "Artezzy": {
    "competitivo": "d4369ec90c1c:c17e72b5a3e0",
@@ -304,8 +304,8 @@
   },
   "CrisZJ": {},
   "Crk": {
-   "competitivo": "d81927da3afd:c17e72b5a3e0",
-   "pais": "fef47d814008:041084b8779f",
+   "competitivo": "97ca7d7e483c:c17e72b5a3e0",
+   "pais": "53020e90fa89:041084b8779f",
    "servidor": "60ddf2e21b46:1c2630476696:18ae17",
    "temporada": "3619ccc919e3:775cafa61376"
   },
@@ -432,10 +432,10 @@
   },
   "Dobell": {},
   "Dominick": {
-   "competitivo": "248e80bd7119:c17e72b5a3e0",
-   "pais": "d567f1b3016f:041084b8779f",
-   "servidor": "1dd67f94d7a5:1c2630476696:62e67f",
-   "temporada": "eda24eb25417:775cafa61376"
+   "competitivo": "dc6914fc0c81:c17e72b5a3e0",
+   "pais": "a962b03e5814:041084b8779f",
+   "servidor": "922b78baba9d:1c2630476696:62e67f",
+   "temporada": "5afe3070ba39:775cafa61376"
   },
   "Dr.Machine": {
    "servidor": "20f068cd9aac:f68cdd4d061d:8f9835"
@@ -987,10 +987,10 @@
   },
   "Kyron": {},
   "Kyss": {
-   "competitivo": "abc71249de4e:c17e72b5a3e0",
+   "competitivo": "2eaa3d888317:c17e72b5a3e0",
    "pais": "f89c8a417028:041084b8779f",
    "servidor": "fce7ac839183:1c2630476696:96eec3",
-   "temporada": "8cef98e32bf0:fb276eae11d6"
+   "temporada": "987df07b8617:775cafa61376"
   },
   "L": {},
   "LAST": {
@@ -1407,7 +1407,7 @@
   },
   "Number VE": {
    "competitivo": "ecc36aff5079:c17e72b5a3e0",
-   "pais": "36967dd9f619:041084b8779f",
+   "pais": "eac97b6c580e:041084b8779f",
    "servidor": "d220ab8361df:1c2630476696:62e67f",
    "temporada": "f4f0686d4a6b:775cafa61376"
   },
@@ -1668,8 +1668,8 @@
   },
   "SONIC_DORADITO": {
    "competitivo": "0c54fa36da47:c17e72b5a3e0",
-   "pais": "fbd5ea6d1081:041084b8779f",
-   "servidor": "2dd0a82f6489:1c2630476696:24d71d",
+   "pais": "391d1cd189fe:041084b8779f",
+   "servidor": "36d2e8d1d091:1c2630476696:24d71d",
    "temporada": "9e31c2d354ea:775cafa61376"
   },
   "SPD": {
@@ -1973,8 +1973,8 @@
   },
   "Xclusivo": {},
   "Xervoe": {
-   "competitivo": "68834a28a648:c17e72b5a3e0",
-   "pais": "b3ae4446f249:041084b8779f",
+   "competitivo": "a971f8cb0ca4:c17e72b5a3e0",
+   "pais": "70559b414c15:041084b8779f",
    "servidor": "668fa39d8455:1c2630476696:35630e",
    "temporada": "f8f695f4333c:775cafa61376"
   },
@@ -2234,5 +2234,5 @@
    "servidor": "7f8885a35a6d:f68cdd4d061d:71cf5a"
   }
  },
- "cuando": "2026-11-29T21:47:18+00:00"
+ "cuando": "2026-11-29T21:52:30+00:00"
 }
