@@ -217,6 +217,8 @@ jobs:
           # 🌐 el Staff de la página (29/11/2026): lo que se anota, las preguntas de ULAYA, el Premium mientras esté activo
           node bot/staff_web_prueba.mjs
           python bot/staff_web.py --auto
+          # 👑 el muro de campeones (29/11/2026): las llaves con campeón, los títulos, los equipos aparte
+          python bot/muro_campeones.py --auto
 
       # 🗺️ `herramientas/que_pide_cada_carta.py --auto` (04/11/2026) dibuja las cuatro cartas y da rojo si una pide un dato que
       # `datos/campos_por_carta.json` no tiene, porque ese dato no redibuja nada. No escribe: volver a medir redibuja todas las
