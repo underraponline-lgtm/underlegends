@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-11-29T09:20:37Z",
+ "cuando": "2026-11-29T17:35:54Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 4551.0,
+ "dur_s": 3243.5,
  "pasos": [
   {
    "n": "2f",
@@ -15,7 +15,7 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.2
+   "s": 0.8
   },
   {
    "n": "2f3",
@@ -27,61 +27,61 @@
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 14.9
+   "s": 13.0
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 20.3
+   "s": 35.5
   },
   {
    "n": "5",
    "que": "tanda 1 de 7 · 40 persona(s)",
    "ok": true,
-   "s": 4300.2
+   "s": 2962.5
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 145.4
+   "s": 159.9
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 67.4
+   "s": 69.9
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "725",
-  "nombre": "UWC NACIONAL ANDES",
-  "sv": "UFLUC",
-  "dia": "2026-11-01"
+  "n": "726",
+  "nombre": "MMLO TRECEMILVECES",
+  "sv": "FFA",
+  "dia": "2026-11-29"
  },
  "cuotas": {
   "kv": {
-   "write": 213,
-   "read": 16984
+   "write": 292,
+   "read": 21437
   },
   "objeto": {
-   "leidas": 1741852,
-   "escritas": 28092,
-   "pedidos": 13956
+   "leidas": 2532742,
+   "escritas": 41923,
+   "pedidos": 21787
   },
   "worker": {
-   "pedidos": 32070,
+   "pedidos": 32986,
    "errores": 0,
-   "sub": 35301,
+   "sub": 36221,
    "cortados": 0,
-   "p50_ms": 0.97,
-   "p99_ms": 13.87,
+   "p50_ms": 0.98,
+   "p99_ms": 13.89,
    "cpu": {
-    "total": 67153,
-    "objeto_10": 2459,
-    "worker_10": 826
+    "total": 68960,
+    "objeto_10": 2624,
+    "worker_10": 889
    }
   },
   "r2": {

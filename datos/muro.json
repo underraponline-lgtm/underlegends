@@ -234,15 +234,6 @@
 "rg": "B",
 "c": []
 },
-"bloody": {
-"rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "majiztral": {
 "rg": "C",
 "c": [
@@ -288,6 +279,15 @@
 },
 "walker": {
 "rg": "A",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"bloody": {
+"rg": "B",
 "c": [
 "competitivo",
 "pais",
@@ -667,15 +667,6 @@
 "temporada"
 ]
 },
-"prosu": {
-"rg": "",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "sosaatr": {
 "rg": "D",
 "c": [
@@ -726,6 +717,15 @@
 "rg": "B",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"prosu": {
+"rg": "",
+"c": [
+"competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -1247,13 +1247,6 @@
 "temporada"
 ]
 },
-"lalox": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "ikonoxx": {
 "rg": "E",
 "c": []
@@ -1274,6 +1267,13 @@
 "rg": "",
 "c": [
 "pais",
+"servidor",
+"temporada"
+]
+},
+"lalox": {
+"rg": "",
+"c": [
 "servidor",
 "temporada"
 ]
@@ -8891,7 +8891,7 @@
 "makmah": 0,
 "oasis": 1,
 "pichulamc": 0,
-"erian": 1,
+"erian": 0,
 "praiseriza": 3,
 "snow": 1,
 "six": 1,
@@ -8924,7 +8924,7 @@
 "sinlimites": 0,
 "majiztral": 0,
 "criszj": 0,
-"bloody": 2,
+"bloody": 1,
 "tuca": 0,
 "drexx": 0,
 "cronox": 1,
@@ -9026,7 +9026,7 @@
 "leyenda": 0,
 "blitz": 1,
 "assuan": 0,
-"prosu": 1,
+"prosu": 0,
 "rt": 0,
 "juasmio": 1,
 "mosquitrap": 1,
