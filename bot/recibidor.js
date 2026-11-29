@@ -150,7 +150,9 @@ export const PREMIUM_N = 3;
 export const CUENTA_DIAS = 14;
 export const SALUDOS_MAX = 4;                    // saludos por persona nueva…
 export const SALUDO_DIAS = 7;                    // …en 7 días
-export const SALUDO_GIF = 'https://media1.tenor.com/m/_bUHqFfLUhIAAAAd/freestyle-music.gif';
+// 👋 la imagen de «Saludar»: NUESTRA, en R2 (la franja `saludo` de bot/buzon_img.py). Era un GIF de Tenor y el 29/11/2026 Discord
+// lo mostró roto («NO CARGA», Dlx): Tenor no deja usar sus GIFs fuera de su sitio. Nada de imágenes de afuera en un mensaje del bot
+export const SALUDO_GIF = 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-franja-saludo-6b81600c24.png';
 export const PREGUNTA_DIAS = 30;                // cuánto se guarda una pregunta (sus IDs) para poder recibirla
 const DIA_MS = 24 * 3600 * 1000;
 const SNOW = /^\d{15,22}$/;

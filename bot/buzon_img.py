@@ -49,6 +49,8 @@ FRANJAS = {
     'avisos': ('Tu buzón', 'Avisos', 'Sólo para ti'),
     'drop': ('Reclama tu', 'Drop', 'Uno gratis cada día'),
     'vitrina': ('La vitrina', 'De hoy', 'Cambia cada día'),
+    # 👋 la de «Saludar» (bot/recibidor.js `SALUDO_GIF`, 29/11/2026: el GIF de Tenor no cargaba en Discord)
+    'saludo': ('Bienvenido', 'A DRA', 'Recíbelo con todo'),
     # 🎯 las siete de la dinámica del día (bot/dinamicas.js `DIAS`: la franja es `din-<k>`)
     'din-pluma': ('Lunes', 'Pluma y Versos', 'Cuatro palabras, una rima'),
     'din-rima': ('Martes', 'Rima con', 'Una palabra, tu barra'),
