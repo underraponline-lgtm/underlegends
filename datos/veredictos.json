@@ -12479,7 +12479,7 @@
    "a": "Lrs 🇦🇷",
    "b": "Crk 🇲🇽",
    "ganador": "Lrs 🇦🇷",
-   "votos": "2–0"
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16433,7 +16433,7 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1795928891343,
-   "ed": 1795931508543,
+   "ed": 1795929197770,
    "texto": "`[ OCTAVOS ]`\n⌞Lrs 🇦🇷⌝ 🆚 ⌞Crk 🇲🇽⌝\n`[ OCTAVOS ]`\n`[ OCTAVOS ]`\n`[ OCTAVOS ]`\n`[ OCTAVOS ]`\n`[ OCTAVOS ]`\n`[ OCTAVOS ]`\n`[ OCTAVOS ]`\n`[ OCTAVOS ]`\n`[ OCTAVOS ]`",
    "batallas": [
     [
@@ -16442,8 +16442,8 @@
       "Lrs 🇦🇷",
       "Crk 🇲🇽"
      ],
-     null,
-     "última ronda y no dice campeón",
+     "Crk 🇲🇽",
+     "veredicto",
      []
     ]
    ]
