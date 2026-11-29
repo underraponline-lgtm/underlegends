@@ -66,7 +66,7 @@ for _p in (SCR, BASE, os.path.join(BASE, 'sheet')):
 # ═══ ✏️ LOS INTERRUPTORES Y LOS NÚMEROS ════════════════════════════════════════════════════════════════════════════════
 #: cada idea se prende sola, con el sí de Dlx a su vista previa. Las tres del objeto (revancha, crew, push) viajan con
 #: los datos (`--ciclo` → `/regreso/ciclo`): el objeto no hace nada que no diga esto
-ENCENDIDO = {'evento': False, 'revancha': False, 'crew': False, 'nostalgia': False, 'nostalgia_publica': False, 't2': False,
+ENCENDIDO = {'evento': False, 'revancha': True, 'crew': False, 'nostalgia': True, 'nostalgia_publica': False, 't2': False,
              'push': False}
 
 GUILD = '841017460341604382'                 # DRA
@@ -1223,8 +1223,10 @@ def _self_check():
         mal += not c
         print('   %s %s' % ('✅' if c else '❌', que))
 
-    ok(set(ENCENDIDO) == {'evento', 'revancha', 'crew', 'nostalgia', 'nostalgia_publica', 't2', 'push'} and not any(ENCENDIDO.values()),
-       'las seis (y el post público de la nostalgia, aparte) existen y están APAGADAS hasta el sí de Dlx')
+    # (28/11/2026, Dlx: «1. sí» a prender «¿Te acuerdas?» y la revancha: las dos, y nada más)
+    ok(set(ENCENDIDO) == {'evento', 'revancha', 'crew', 'nostalgia', 'nostalgia_publica', 't2', 'push'}
+       and {k for k, v in ENCENDIDO.items() if v} == {'revancha', 'nostalgia'},
+       'las seis (y el post público de la nostalgia, aparte) existen; prendidas sólo la nostalgia (a tus avisos) y la revancha, con el sí de Dlx')
     U = dt.timezone.utc
     et = _et()
     # 1 · el horario

@@ -537,9 +537,11 @@ CARTELES = [
     ('tienda', 'tienda', 'Gasta tus Puntos', 'Tienda', 'La vitrina cambia cada día',
      'Marcos, fondos, TAGs y más para tu carta y tu perfil, con tus **Puntos de Tienda**.\n'
      'La vitrina cambia cada día y sus primeras piezas llegan tapadas: destápalas gratis, puede salir algo sólo para ti.\n'
-     'Toca **La vitrina de hoy** para ver acá algunas piezas con su precio.',
+     # 🛒 (28/11/2026) la Tienda entera ya está en este canal, con Comprar, Más opciones y Probarme en cada pieza
+     'Abajo está **todo lo de la Tienda**, y al final **la vitrina de hoy**: cada pieza con **Comprar**, **Más opciones** y '
+     '**Probarme**. Toca **Mis ofertas** para ver lo tuyo.',
      # 🛍️ «La vitrina de hoy» es el botón del buzón (`bzn:vit`, bot/buzon_botones.js): cuatro piezas de verdad, sólo a quien toca
-     [('La vitrina de hoy', 'cid:bzn:vit', '🛍️'), ('Ir a la Tienda', WEB + '/tienda'), ('Mi inventario', WEB + '/inventario')], ''),
+     [('Mis ofertas', 'cid:bzn:vit', '🎁'), ('Ir a la Tienda', WEB + '/tienda'), ('Mi inventario', WEB + '/inventario')], ''),
     ('estilos', 'objetivos', '¿Cómo rapeas?', 'Estilos', 'De juego · elige el tuyo',
      # 🔓 los umbrales salen de `LUGAR_EVENTOS` de bot/juegos.py, el único lugar donde viven (28/11/2026)
      ('Hay **18 estilos de juego** y tu tarjeta Competitiva lleva hasta tres. Los espacios se abren jugando: el 1.º a los '

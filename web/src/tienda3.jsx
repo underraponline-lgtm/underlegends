@@ -1045,6 +1045,26 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
       setTimeout(() => { const h = document.getElementById('inicio-nuevo'); const i = h && h.shadowRoot && h.shadowRoot.querySelector('[data-busca]'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 0);
     }
   }
+  // 🔗 DESDE EL CANAL DE LA TIENDA EN DISCORD (28/11/2026, bot/tienda_dc.js): «Probarme» llega con `?probar=<pieza>` (el
+  // probador con la pieza puesta) y «Regalar» con `?ver=<pieza>` (su ficha). Una vez, y se saca de la dirección
+  useEffect(() => {
+    let id = '', pr = false;
+    try {
+      const q = new URLSearchParams(window.location.search);
+      pr = !!q.get('probar');
+      id = q.get('probar') || q.get('ver') || '';
+    } catch (e) { return; }
+    if (!/^[A-Z]{1,3}[0-9]{1,3}$/.test(id)) return;
+    try { window.history.replaceState(window.history.state, '', window.location.pathname + window.location.hash); } catch (e) { /* igual */ }
+    const p = S.cat && S.cat.piezas && S.cat.piezas[id];
+    if (!p) return;
+    if (pr && seProbar(p)) {
+      probar(id, true); E.tab = tabDe(p); E.comparar = false; E.abierta = window.innerWidth < 900 ? '__prob' : null; E.paso = null;
+      // (la página arranca arriba y el arte de la Tienda llega después: se baja dos veces, la segunda cuando ya está todo)
+      setTimeout(irAlProbador, 500); setTimeout(irAlProbador, 1800);
+    } else Object.assign(E, { abierta: id, paso: null, msg: 0, error: '', busca: '', para: '', res: null, ponerAl: false });
+    pinta();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const f = (e) => { if (e.key === 'Escape' && E.abierta) { Object.assign(E, { abierta: null, paso: null, ponerAl: false }); pinta(); } };
     window.addEventListener('keydown', f);

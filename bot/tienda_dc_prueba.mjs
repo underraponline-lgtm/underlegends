@@ -27,7 +27,8 @@ const ok = (c, t, extra) => {
 };
 const texto = (m) => V.textoV2(m) + ' ' + V.piezas(m, 3).flatMap((s) => s.options.map((x) => x.label + ' ' + (x.description || ''))).join(' ')
   + ' ' + V.piezas(m, 12).flatMap((g) => g.items.map((x) => x.description || '')).join(' ');
-const entra = (m) => { const r = V.medir(m); return r.problemas.length ? r.problemas.join(', ') : ''; };
+// (las filas de cada pieza de la vitrina van adentro de su recuadro, debajo de ella: `botonesPieza()`)
+const entra = (m) => { const r = V.medir(m, { filasAdentro: true }); return r.problemas.length ? r.problemas.join(', ') : ''; };
 
 // ── el catálogo de muestra (nombres inventados) ─────────────────────────────────────────────────────────────────────
 const AHORA = Date.UTC(2026, 10, 28, 19, 0);   // sábado 28/11/2026, 2 PM ET
@@ -116,7 +117,23 @@ ok(V.piezas(M.vitrina, 2).some((b) => b.custom_id === 'bzn:vit') && V.piezas(M.v
 const fila = M.vitrina.components[M.vitrina.components.length - 1].components;
 ok(fila[fila.length - 1].style === 5, 'el link va último');
 const gv = V.piezas(M.vitrina, 12);
-ok(gv[0].items[0].media.url === IMG.FRANJAS.vitrina && gv[1].items.length === hoy.vitrina.ids.length, 'la franja y una galería con las piezas de hoy');
+ok(gv[0].items[0].media.url === IMG.FRANJAS.vitrina, 'la franja arriba');
+// 🛒 cada pieza con sus botones (Dlx, 28/11/2026: «cada item debería tener su botón como comprar, más opciones, probarme»)
+{
+  const bs = V.piezas(M.vitrina, 2);
+  const conBotones = hoy.vitrina.ids.filter((id) => bs.some((b) => b.custom_id === 'bzn:tm:' + id));
+  ok(conBotones.length >= 4, 'la vitrina: al menos cuatro piezas con sus botones (las que entran en los 40 de Discord)', conBotones.join());
+  ok(conBotones.every((id) => TI.vendible(hoy, id, AHORA) || bs.some((b) => b.custom_id === 'bzn:tc:' + id && b.label.includes(TDC.precioDe(hoy, id, AHORA).txt))),
+    'Comprar, con su precio, en cada una que se vende');
+  const pr = bs.filter((b) => b.label === 'Probarme');
+  ok(pr.length && pr.every((b) => b.style === 5 && b.url.startsWith(TDC.URL_TIENDA + '?probar=')), 'Probarme: el probador de la página con la pieza puesta');
+  ok(V.piezas(M.vitrina, 11).length >= 1, 'cada una con su imagen al costado');
+  const resto = hoy.vitrina.ids.filter((id) => !conBotones.includes(id));
+  ok(resto.every((id) => V.piezas(M.vitrina, 3).some((s) => s.options.some((x) => x.value === id))), 'las que no entran con botones, en el menú de siempre');
+  const tap = TDC.vitrinaMsg(hoy, AHORA, TDC.imagenes(IMG, ARTE), IMG, true);
+  const vistas = hoy.vitrina.ids.slice(Math.min(TDC.TAPADAS, hoy.vitrina.ids.length));
+  ok(vistas.every((id) => V.piezas(tap, 2).some((b) => b.custom_id === 'bzn:tm:' + id)) && !entra(tap), 'tapada: todas las que se ven, con sus botones', entra(tap));
+}
 const tapada = TDC.vitrinaMsg(hoy, AHORA, TDC.imagenes(IMG, ARTE), IMG, true);
 const n = Math.min(TDC.TAPADAS, hoy.vitrina.ids.length);
 ok(hoy.vitrina.ids.slice(0, n).every((id) => !texto(tapada).includes(hoy.piezas[id].n)) && texto(tapada).includes('Artículo 1'),
@@ -178,6 +195,54 @@ ok(texto(m).includes('Bandera · Dos') && texto(m).includes('Sus versiones'), 'u
     && texto(r).includes('Aro Dos'), 'el menú pide lo de quien toca al objeto (como la vitrina) y contesta su pieza', JSON.stringify(pedidos));
   const r2 = await BB.trabajo('pz', { member: { user: { id: '400000000000000001' } }, data: { custom_id: 'bzn:pz:aro', values: ['<script>'] } }, env, {}, AHORA);
   ok(texto(r2).includes('ya no anda') && pedidos.length === 1, 'un valor raro no llega al objeto');
+}
+
+// 🛒 los botones de cada pieza: comprar en dos toques, la lista y ponérsela, por el objeto (la misma compra que la página)
+{
+  ok(['tc', 'tcs', 'tm', 'tl', 'tpn'].every((x) => BB.ACCIONES.includes(x)), 'comprar, confirmar, más opciones, la lista y ponérmela: botones del buzón');
+  const pedidos = [];
+  let accion = () => ({ ok: true, piezas: ['A2'], total: 4000, saldo: 6000, colecciones: [] });
+  const env = { KV: { get: async (k) => (k === 'precios' ? JSON.stringify({ inicial: 5000, desde: '2026-09-22' }) : 'clave') },
+    AVISOS: { idFromName: () => 1, get: () => ({ fetch: async (u, op) => {
+      const d = JSON.parse(op.body);
+      pedidos.push([u.replace('https://avisos/', ''), d]);
+      return new Response(JSON.stringify(u.endsWith('/tienda-accion') ? accion(d) : S({ saldo: 10000 })));
+    } }) } };
+  const quien = { member: { user: { id: '400000000000000001' } } };
+  let r = await BB.trabajo('tc', Object.assign({ data: { custom_id: 'bzn:tc:A2' } }, quien), env, {}, AHORA);
+  ok(pedidos.length === 1 && pedidos[0][0] === 'tienda' && pedidos[0][1].inicial === 5000 && (r.flags & V.EFIMERO)
+    && texto(r).includes('4.000') && texto(r).includes('10.000') && texto(r).includes('6.000') && V.piezas(r, 2).some((b) => b.custom_id === 'bzn:tcs:A2'),
+  'Comprar (1.er toque): sólo a ti, tu precio, tu saldo antes y después y «Sí, comprar»; con la billetera de la temporada', texto(r));
+  ok(!pedidos.some((x) => x[0] === 'tienda-accion'), 'el primer toque NO compra');
+  r = await BB.trabajo('tcs', Object.assign({ data: { custom_id: 'bzn:tcs:A2' } }, quien), env, {}, AHORA);
+  const c = pedidos.find((x) => x[0] === 'tienda-accion');
+  ok(c && c[1].accion === 'comprar' && c[1].pieza === 'A2' && c[1].quien === '400000000000000001' && c[1].de === 'clave' && c[1].inicial === 5000
+    && !('precio' in c[1]), 'Sí, comprar: la compra de la página (el objeto pone el precio)', JSON.stringify(c));
+  ok(texto(r).includes('Ya es tuya') && texto(r).includes('6.000') && V.piezas(r, 2).some((b) => b.custom_id === 'bzn:tpn:A2'), 'comprada: lo dice, lo que te queda y «Ponérmela»', texto(r));
+  accion = () => ({ error: 'saldo' });
+  ok(texto(await BB.trabajo('tcs', Object.assign({ data: { custom_id: 'bzn:tcs:A2' } }, quien), env, {}, AHORA)).includes('No te alcanzan'), 'sin saldo: lo dice');
+  ok(texto(BB.mensajeComprar(S({ saldo: 100 }), 'A2', AHORA, IMG)).includes('Te faltan **3.900**')
+    && !V.piezas(BB.mensajeComprar(S({ saldo: 100 }), 'A2', AHORA, IMG), 2).some((b) => String(b.custom_id).startsWith('bzn:tcs')), 'no te alcanza: cuánto falta y sin «Sí, comprar»');
+  ok(texto(BB.mensajeComprar(S({ inv: [{ p: 'A2' }] }), 'A2', AHORA, IMG)).includes('Ya es tuya'), 'la que ya tienes no se vuelve a comprar');
+  ok(texto(BB.mensajeComprar(S(), 'A3', AHORA, IMG)).includes('Pase Premium'), 'lo sólo-Premium, sin Premium: no');
+  ok(texto(BB.mensajeComprar(S(), 'A2', AHORA, IMG)).includes('Te sale') && !texto(BB.mensajeComprar(S(), 'A2', AHORA, IMG)).includes('Tu saldo: **0'),
+    'sin billetera no se inventa un saldo de 0');
+  ok(texto(BB.mensajeComprar(S(), 'P2', AHORA, IMG)).includes('ya no está'), 'lo «pronto» no se compra');
+  const antes = pedidos.length;
+  ok(texto(await BB.trabajo('tcs', Object.assign({ data: { custom_id: 'bzn:tcs:<x>' } }, quien), env, {}, AHORA)).includes('ya no anda') && pedidos.length === antes,
+    'una pieza rara no llega al objeto');
+  accion = () => ({ ok: true });
+  r = await BB.trabajo('tl', Object.assign({ data: { custom_id: 'bzn:tl:A2:1' } }, quien), env, {}, AHORA);
+  ok(pedidos[pedidos.length - 1][1].accion === 'deseo' && pedidos[pedidos.length - 1][1].si === true && texto(r).includes('En tu lista'), 'A mi lista: la guarda');
+  r = await BB.trabajo('tpn', Object.assign({ data: { custom_id: 'bzn:tpn:A2' } }, quien), env, {}, AHORA);
+  const pn = pedidos[pedidos.length - 1][1];
+  ok(pn.accion === 'poner' && pn.ranura === TI.ranuraDe(hoy.piezas.A2) && pn.pieza === 'A2' && texto(r).includes('Te pusiste'), 'Ponérmela: en su lugar', JSON.stringify(pn));
+  r = await BB.trabajo('tm', Object.assign({ data: { custom_id: 'bzn:tm:A2' } }, quien), env, {}, AHORA);
+  const bs = V.piezas(r, 2);
+  ok(texto(r).includes('Aro Dos') && bs.some((b) => b.custom_id === 'bzn:tc:A2') && bs.some((b) => b.label === 'Probarme') && bs.some((b) => b.custom_id === 'bzn:tl:A2:1')
+    && bs.some((b) => b.label === 'Regalar' && b.url === TDC.urlVer('A2')) && !entra(r), 'Más opciones: la ficha con comprar, probarme, tu lista y regalar', bs.map((b) => b.label).join());
+  const mia = TDC.deCerca(S({ inv: [{ p: 'A2' }] }), 'A2', AHORA, IMG);
+  ok(V.piezas(mia, 2).some((b) => b.custom_id === 'bzn:tpn:A2') && !V.piezas(mia, 2).some((b) => b.custom_id === 'bzn:tc:A2'), 'la tuya: Ponérmela y no Comprar');
 }
 
 // ── 🔁 el objeto, con un Discord de mentira ──────────────────────────────────────────────────────────────────────────

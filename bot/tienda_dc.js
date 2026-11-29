@@ -224,6 +224,33 @@ const opcion = (cat, id, ahora) => {
   return [id, p.n, BV.RAREZAS[p.r] + ' · ' + (pr.gratis ? 'Gratis' : pr.txt + ' PdT') + (marcas(cat, id, ahora)[0] ? ' · ' + marcas(cat, id, ahora)[0][1] : ''), RZ_EMOJI[p.r]];
 };
 const enlaces = () => [V.enlace('Abrir la Tienda', URL_TIENDA, '🛍️'), V.enlace('Mi inventario', URL_INVENTARIO, '🎒')];
+
+// ── 🛒 LOS TRES BOTONES DE CADA PIEZA (28/11/2026). Dlx: «cada item debería tener su botón como comprar, más opciones,
+// probarme». Comprar y Más opciones los contesta bot/buzon_botones.js (`bzn:tc` → confirmar `bzn:tcs`; `bzn:tm`, la ficha
+// de cerca con la lista y regalar), con la MISMA compra que la página (`tiendaAccion` de bot/tienda.js): el precio, el saldo
+// y las reglas las pone el objeto, nunca el mensaje. Probarme es un link: el probador de la página con la pieza puesta
+// (`?probar=<id>`, web/src/tienda3.jsx), porque un Worker no puede dibujarte con la pieza
+/** El probador de la página con la pieza puesta; `?ver=` abre su ficha (regalar, la lista) */
+export const urlProbar = (id) => URL_TIENDA + '?probar=' + encodeURIComponent(id);
+export const urlVer = (id) => URL_TIENDA + '?ver=' + encodeURIComponent(id);
+//: lo que se prueba en el escenario de la página (`seProbar` de web/src/tienda3.jsx): lo de tu perfil no
+export const SE_PRUEBA = (p) => !!p && (['aro', 'deco', 'nom', 'carta'].includes(p.c) || FONDOS.some((x) => x[0] === p.c));
+/**
+ * Comprar · Más opciones · Probarme, de una pieza. Lo que no se vende hoy (un premio, una incluida, fuera de fecha) no
+ * ofrece Comprar: el objeto lo diría igual, pero un botón que siempre contesta «no» es peor que no tenerlo.
+ * `o.mas`: false sin «Más opciones» (adentro de la ficha, que ya es eso).
+ */
+export function botonesPieza(cat, id, ahora, o = {}) {
+  const p = cat.piezas[id];
+  if (!p) return [];
+  const pr = precioDe(cat, id, ahora);
+  const no = TI.vendible(cat, id, ahora);
+  return [
+    no ? null : V.boton(pr.gratis ? 'Reclamar gratis' : 'Comprar · ' + pr.txt, 'bzn:tc:' + id, 3, { emoji: { name: '🛒' } }),
+    o.mas === false ? null : V.boton('Más opciones', 'bzn:tm:' + id, 2, { emoji: { name: '➕' } }),
+    SE_PRUEBA(p) ? V.enlace('Probarme', urlProbar(id), '👕') : null,
+  ].filter(Boolean);
+}
 /** El mensaje público (no efímero, sin menciones): un recuadro y sus filas */
 /**
  * El mensaje público (no efímero, sin menciones): un recuadro y sus filas. 📏 Si no entra en los 40 componentes de Discord
@@ -344,32 +371,57 @@ export function vitrinaMsg(cat, ahora, im, img = IMG, tapar = false) {
   const n = Math.min(TAPADAS, ids.length);
   const caja = ((img && img.CUADROS) || {}).tapado || '';
   const cambia = Math.floor(cambiaVitrina(ahora) / 1000);
-  const fotos = [], lineas = [];
-  ids.forEach((id, i) => {
-    if (tapar && i < n) {
-      if (caja) fotos.push({ media: { url: caja }, description: 'Artículo ' + (i + 1) + ' tapado: destápalo en la página' });
-      lineas.push('🎁 **Artículo ' + (i + 1) + '** · tapado: destápalo gratis en la página');
-      return;
-    }
-    if (im.hay(id)) fotos.push({ media: { url: im.url(id) }, description: desc(cat, id, ahora) });
-    lineas.push(linea(cat, id, ahora) + ' · ' + lugarDe(cat.piezas[id]));
-  });
+  const tapadas = tapar ? ids.slice(0, n) : [];
+  const vistas = ids.filter((id) => !tapadas.includes(id));
   const ban = BV.franja('vitrina', img);
-  const dentro = [
-    ban ? V.galeria({ media: { url: ban }, description: 'La vitrina de hoy' }) : null,
-    V.T(D.titulo('La vitrina de hoy', { g: G, emoji: '🛍️' }) + '\n-# ' + fecha(ahora) + ' · ' + ids.length + ' piezas · cambia <t:' + cambia + ':R> (12:00 AM ET)'),
-    fotos.length ? V.galeria(...fotos) : null,
-    V.T(lineas.map((l) => '> ' + l).join('\n')),
-    V.T('🎁 ' + D.fuerte(tapar ? 'Las primeras ' + n + ' llegan tapadas' : 'En la página, las primeras ' + n + ' llegan tapadas por un regalo')
-      + ': destápalo gratis y puede salir la pieza con descuento, Puntos de Tienda, un Drop o la pieza gratis. Lo que sale es sólo para ti y sólo por hoy.'),
-    V.T(D.linea(G) + '\n👑 Con Pase Premium, ' + Math.round((1 - (Number((cat.desc || {}).prem) || 1)) * 100) + ' % menos en cada una.'
-      + ' Toca **Mis ofertas** para ver tus precios y lo que ya destapaste.'),
-  ];
-  const ops = ids.map((id, i) => (tapar && i < n ? null : opcion(cat, id, ahora))).filter(Boolean);
-  return publico(V.COLOR.mag, dentro, menus('v', ops, '🔍 Ver una pieza de la vitrina de cerca').concat([[
-    V.boton('Mis ofertas', 'bzn:vit', 1, { emoji: { name: '🎁' } }),
-    V.boton('Reclama tu drop', 'bzn:drop', 2, { emoji: { name: '🐉' } }),
-    ...enlaces()]]));
+  const pie = V.T('🎁 ' + D.fuerte(tapar ? 'Las primeras ' + n + ' llegan tapadas' : 'En la página, las primeras ' + n + ' llegan tapadas por un regalo')
+    + ': destápalo gratis y puede salir la pieza con descuento, Puntos de Tienda, un Drop o la pieza gratis. Lo que sale es sólo para ti y sólo por hoy.\n'
+    + D.linea(G) + '\n👑 Con Pase Premium, ' + Math.round((1 - (Number((cat.desc || {}).prem) || 1)) * 100) + ' % menos en cada una.'
+    + ' Toca **Mis ofertas** para ver tus precios y lo que ya destapaste.');
+  const abajo = [V.boton('Mis ofertas', 'bzn:vit', 1, { emoji: { name: '🎁' } }), V.boton('Reclama tu drop', 'bzn:drop', 2, { emoji: { name: '🐉' } }), ...enlaces()];
+  /**
+   * 🛒 Cada pieza que se ve, con su imagen al costado y sus tres botones debajo (`botonesPieza()`). 📏 Son ~7 componentes
+   * por pieza y Discord deja 40: se arma con `k` piezas con botones (el resto, en la lista y el menú de siempre), con o sin
+   * las cajas de las tapadas y con o sin la imagen al costado, y gana el primero que entra (`armar()` de abajo)
+   */
+  const armar = (k, cajas, minis) => {
+    const con = vistas.slice(0, k), resto = vistas.slice(k);
+    const dentro = [
+      ban ? V.galeria({ media: { url: ban }, description: 'La vitrina de hoy' }) : null,
+      V.T(D.titulo('La vitrina de hoy', { g: G, emoji: '🛍️' }) + '\n-# ' + fecha(ahora) + ' · ' + ids.length + ' piezas · cambia <t:' + cambia + ':R> (12:00 AM ET)'),
+    ];
+    if (tapadas.length) {
+      if (cajas && caja) dentro.push(V.galeria(...tapadas.map((id, i) => ({ media: { url: caja }, description: 'Artículo ' + (i + 1) + ' tapado: destápalo en la página' }))));
+      dentro.push(V.T(tapadas.map((id, i) => '> 🎁 **Artículo ' + (i + 1) + '** · tapado: destápalo gratis en la página').join('\n')));
+    }
+    for (const id of con) {
+      const p = cat.piezas[id];
+      dentro.push(V.seccion('### ' + RZ_EMOJI[p.r] + ' ' + p.n + '\n' + linea(cat, id, ahora).replace(/^\S+ \*\*[^*]*\*\* · /, '') + '\n-# ' + lugarDe(p),
+        minis && im.hay(id) ? Object.assign(V.mini(im.url(id)), { description: desc(cat, id, ahora) }) : null));
+      const bs = botonesPieza(cat, id, ahora);
+      if (bs.length) dentro.push(V.fila(...bs));
+    }
+    if (resto.length) {
+      const fotos = resto.filter((id) => im.hay(id)).map((id) => ({ media: { url: im.url(id) }, description: desc(cat, id, ahora) }));
+      if (fotos.length) dentro.push(V.galeria(...fotos));
+      dentro.push(V.T(resto.map((id) => '> ' + linea(cat, id, ahora) + ' · ' + lugarDe(cat.piezas[id])).join('\n')));
+    }
+    dentro.push(pie);
+    const ops = resto.map((id) => opcion(cat, id, ahora));
+    return { flags: V.V2, components: [V.caja(V.COLOR.mag, dentro)].concat(menus('v', ops, '🔍 Ver una pieza de la vitrina de cerca'), [V.fila(...abajo)]),
+      allowed_mentions: { parse: [] } };
+  };
+  const cabe = (m) => V.medir(m, { filasAdentro: true }).componentes <= V.TOPES.componentes;
+  // primero con la imagen al costado (de todas para abajo, hasta 4), y recién después sin ella: una pieza con su imagen y sus
+  // botones se vende mejor que dos sin imagen
+  const pruebas = [];
+  for (let k = vistas.length; k >= Math.min(4, vistas.length); k--) pruebas.push([k, true, true], [k, false, true]);
+  for (let k = vistas.length; k >= 0; k--) pruebas.push([k, false, false]);
+  for (const [k, cajas, minis] of pruebas) {
+    const m = armar(k, cajas, minis);
+    if (cabe(m)) return m;
+  }
+  return entra(armar(0, false, false));
 }
 
 /**
@@ -443,7 +495,18 @@ export function deCerca(S, valor, ahora = Date.now(), img = IMG) {
     otras.length ? V.T('**' + (vs.every((x) => cat.piezas[x].t.includes('inc')) ? '✨ Incluidas gratis con la pieza' : 'Sus versiones') + '** · ' + otras.length) : null,
     ...(otras.length ? galerias(cat, otras.slice(0, 27), im, ahora) : []),
   ];
-  return V.mensaje({ efimero: true, color: BV.RAREZA_COLOR[p.r], dentro, filas: [enlaces()], sinVincular: true });
+  // 🛒 lo que se puede hacer con ella (28/11/2026): comprar (si no es tuya y se vende), ponértela (si es tuya), probarla,
+  // tu lista (te avisa la campana cuando entra en la vitrina o baja) y regalarla (en la página: ahí se elige a quién)
+  const mia = tiene.has(v);
+  const enLista = (yo.deseos || []).includes(v);
+  const t = p.t || [];
+  const seRegala = !(p.c === 'serv' || t.some((x) => ['num', 'prem', 'col', 'gratis', 'inc'].includes(x)) || (cat.gratis || {})[v]);
+  const acciones = (mia ? [] : botonesPieza(cat, v, ahora, { mas: false }).filter((b) => !b.url))
+    .concat(mia && (SE_PRUEBA(p) || p.c === 'perfil') ? [V.boton('Ponérmela', 'bzn:tpn:' + v, 3, { emoji: { name: '✅' } })] : [])
+    .concat(SE_PRUEBA(p) ? [V.enlace('Probarme', urlProbar(v), '👕')] : [])
+    .concat(mia ? [] : [V.boton(enLista ? 'En tu lista' : 'A mi lista', 'bzn:tl:' + v + ':' + (enLista ? 0 : 1), 2, { emoji: { name: enLista ? '💖' : '🤍' } })])
+    .concat(seRegala && !no ? [V.enlace('Regalar', urlVer(v), '🎁')] : []);
+  return V.mensaje({ efimero: true, color: BV.RAREZA_COLOR[p.r], dentro, filas: [acciones, enlaces()], sinVincular: true });
 }
 
 // ── 🔁 el objeto: el estado, la vuelta y la ruta del ciclo ──────────────────────────────────────────────────────────
@@ -532,7 +595,7 @@ export async function ruta(o, d, ahora = Date.now(), img = IMG) {
   if (a === 'vista') {
     const lista = armarDe(o, ahora, img, Object.assign({}, st, d.tapar !== undefined ? { tapar: !!d.tapar } : {}));
     if (!lista) return { ok: false, error: 'la Tienda no está abierta o no hay catálogo', estado: 409 };
-    return { ok: true, mensajes: lista.map(({ k, m }) => ({ k, m, medida: V.medir(m), firma: firma(m) })) };
+    return { ok: true, mensajes: lista.map(({ k, m }) => ({ k, m, medida: V.medir(m, { filasAdentro: true }), firma: firma(m) })) };
   }
   if (a === 'apagar') { st.on = false; o.guardar(ESTADO, st); return resumen(); }
   if (a === 'prender' || a === 'ahora') {

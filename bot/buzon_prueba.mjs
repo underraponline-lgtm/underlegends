@@ -232,7 +232,7 @@ export async function probar(ok) {
   ok(V.textoV2(BB.mensajeVitrina({ ok: true, abierta: false }, T0, IMG)).includes('todavía no abrió'), 'la Tienda cerrada: lo dice');
   env = envCon({ tienda: S });
   mv = await BB.vitrina(env, Q, T0, IMG);
-  ok(env.pedidos[0][0] === 'tienda' && env.pedidos[0][1].quien === Q && V.textoV2(mv).includes('La vitrina de hoy'), 'por el objeto: la Tienda de quien tocó');
+  ok(env.pedidos[0][0] === 'tienda' && env.pedidos[0][1].quien === Q && /La vitrina de hoy|:t_lavitrinadehoy_/.test(V.textoV2(mv)), 'por el objeto: la Tienda de quien tocó (el título, en letras o en sus cuadraditos)');
 
   // ── 5. «Mi tarjeta» ───────────────────────────────────────────────────────────────────────────────────────────────
   const comps = [{ type: 12, items: [{ media: { url: 'https://x/dlx/servidor.webp' } }] }];

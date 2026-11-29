@@ -22,6 +22,7 @@ import * as IMG from './buzon_img.js';
 import * as D from './deco.js';
 // 🛍️ «Ver de cerca» de los mensajes del canal de la Tienda (`bzn:pz`, 28/11/2026): bot/tienda_dc.js arma la ficha
 import * as TDC from './tienda_dc.js';
+import * as TI from './tienda.js';
 
 export const HUB = 'https://underlegends.pages.dev';
 export const URL_TIENDA = HUB + '/freestyle-rap/tienda';
@@ -29,7 +30,7 @@ export const URL_DROPS = HUB + '/freestyle-rap/?drops=1';
 export const URL_TARJETAS = HUB + '/freestyle-rap/tarjetas';
 //: los drops del día que reclama el botón: el de la Tienda y el del Pase (los dos son uno por día y de los Miembros)
 export const DROPS_DIA = ['tienda', 'pase'];
-export const ACCIONES = ['drop', 'vit', 'card', 'nota', 'pz'];
+export const ACCIONES = ['drop', 'vit', 'card', 'nota', 'pz', 'tc', 'tcs', 'tm', 'tl', 'tpn'];
 //: el servidor de estas respuestas (el hilo del buzón vive en DRA): los emojis de DRA se ven
 const G = D.DRA;
 export const VITRINA_N = 4;
@@ -211,6 +212,107 @@ export async function deCerca(env, quien, valor, ahora = Date.now(), img = IMG) 
   return TDC.deCerca(await alObjeto(env, 'tienda', { quien: String(quien || ''), de }), String(valor), ahora, img);
 }
 
+// ═══ 🛒 comprar, la lista y ponérsela, desde el canal de la Tienda (28/11/2026) ═══════════════════════════════════════
+// Dlx: «cada item debería tener su botón como comprar, más opciones, probarme» (los botones: `botonesPieza()` de
+// bot/tienda_dc.js). La compra es la MISMA de la página —`tiendaAccion` 'comprar' de bot/tienda.js, por el objeto, que
+// pone el precio, mira el saldo y las reglas— y en DOS toques como allá: el primero muestra el precio y tu saldo
+// (`bzn:tc:<pieza>`), el segundo compra (`bzn:tcs:<pieza>`). Ningún número del mensaje se usa para cobrar.
+//: lo que contesta el objeto cuando no se puede, en palabras (los códigos de `mal()` de bot/tienda.js)
+export const COMPRA_NO = {
+  saldo: 'No te alcanzan los Puntos de Tienda.', ya_la_tienes: 'Ya es tuya: póntela en tu Inventario.', premium: '👑 Es sólo para el Pase Premium.',
+  verificate: 'Para comprar, verifícate en DRA.', cerrada: 'La Tienda todavía no abrió.', no_esta: '🔄 Hoy no está en la vitrina.',
+  fuera_de_fecha: '⏳ Hoy no se vende: tiene su fecha.', todavia_no: '🔢 Todavía no sale a la venta.', cerrada_ed: '🔢 Esa edición ya cerró.',
+  agotada: '🔢 Se agotaron.', premio: '🏅 No se vende: es el premio de una colección.', incluida: '✨ Viene gratis con su pieza.',
+  todavia: 'No pude ver tu saldo: prueba de nuevo en un minuto.', no_la_tienes: 'Todavía no es tuya.', numerada: '🔢 Las ediciones se compran de a una, en la página.',
+};
+const PIEZA = /^[A-Z]{1,3}[0-9]{1,3}$/;
+/** Con cuánto arrancó la temporada la billetera (KV `precios`, del ciclo), como `/avisos/tienda` del Worker */
+async function billetera(env) {
+  try {
+    const cfg = JSON.parse((env.KV && (await env.KV.get('precios', { cacheTtl: 60 }))) || 'null');
+    if (cfg && Number.isInteger(cfg.inicial)) return { inicial: cfg.inicial, desde: Date.parse(cfg.desde || '') || 0 };
+  } catch (e) { /* sin billetera: el objeto dice «todavia» */ }
+  return {};
+}
+const deTienda = async (env, quien, extra = {}) => Object.assign({ quien: String(quien || ''), de: await perfilDe(env, quien) }, await billetera(env), extra);
+const linkTienda = () => [V.enlace('Abrir la Tienda', URL_TIENDA, '🛍️'), V.enlace('Mi inventario', TDC.URL_INVENTARIO, '🎒')];
+
+/** El primer toque de Comprar: cuánto sale PARA TI (con tu Premium), tu saldo antes y después, y «Sí, comprar». Pura. */
+export function mensajeComprar(S, id, ahora = Date.now(), img = IMG) {
+  if (!S || !S.ok) return aviso(FALLO);
+  if (!S.abierta && !S.ensayo) return aviso(COMPRA_NO.cerrada);
+  const cat = S.cat || {}, yo = S.yo || {};
+  if (!TDC.visible(cat, id)) return aviso('Esa pieza ya no está en la Tienda.');
+  const p = cat.piezas[id];
+  const no = (yo.inv || []).some((x) => x.p === id) ? 'ya_la_tienes' : (p.t || []).includes('prem') && !yo.prem ? 'premium'
+    : TI.vendible(cat, id, ahora) || ((p.t || []).includes('num') ? 'numerada' : '');
+  if (no) return aviso(COMPRA_NO[no] || 'Hoy no se vende.', no === 'numerada' ? [V.enlace('Comprarla en la página', TDC.urlVer(id), '🔢')] : linkTienda());
+  const base = (cat.precios || [])[p.r] || 0;
+  const pr = TDC.precioDe(cat, id, ahora);
+  const precio = pr.gratis ? 0 : yo.prem ? Math.round(base * ((cat.desc || {}).prem || 1)) : base;
+  // (sin la billetera el objeto manda `saldo: null`: no se inventa un 0)
+  const saldo = yo.saldo === null || yo.saldo === undefined ? NaN : Number(yo.saldo);
+  const im = TDC.imagenes(img, S.arte_v);
+  const foto = im.hay(id) ? V.mini(im.url(id)) : null;
+  const sabe = Number.isFinite(saldo);
+  const alcanza = !sabe || saldo >= precio;
+  const dentro = [V.seccion('### 🛒 ' + p.n + '\n' + (precio ? 'Te sale **' + miles(precio) + '** Puntos de Tienda' + (yo.prem && precio < base ? ' con tu Premium' : '') : '🎁 **Gratis** por ahora')
+    + (sabe ? '\nTu saldo: **' + miles(saldo) + '**' + (alcanza ? ' → **' + miles(saldo - precio) + '**' : '') : ''), foto),
+  V.T(alcanza ? '-# Lo que compras es tuyo para siempre. Si te arrepientes, la puedes deshacer en la página antes de ponértela.'
+    : '❌ Te faltan **' + miles(precio - saldo) + '** Puntos de Tienda. Se ganan jugando, con las Tareas y los Drops.')];
+  return V.mensaje({ efimero: true, color: BV.RAREZA_COLOR[p.r], dentro, sinVincular: true,
+    filas: [alcanza ? [V.boton(precio ? 'Sí, comprar por ' + miles(precio) : 'Sí, la quiero', 'bzn:tcs:' + id, 3, { emoji: { name: '✅' } })] : [], linkTienda()] });
+}
+/** Lo que contesta la compra (efímero). `r`: lo del objeto. Pura. */
+export function mensajeCompra(r, cat, id, img = IMG, arteV = '') {
+  const x = r || {};
+  if (!x.ok) return aviso(COMPRA_NO[x.error] || FALLO, linkTienda());
+  const p = (cat && cat.piezas && cat.piezas[id]) || { n: 'Tu pieza', r: 0 };
+  const im = TDC.imagenes(img, arteV);
+  const se = TDC.SE_PRUEBA(p) || p.c === 'perfil';
+  return V.mensaje({ efimero: true, color: BV.RAREZA_COLOR[p.r] || V.COLOR.verde, sinVincular: true,
+    dentro: [V.seccion('### ' + D.e('check', G) + ' ¡Ya es tuya!\n**' + p.n + '**' + (x.total ? ' · pagaste ' + miles(x.total) : '')
+      + (Number.isFinite(Number(x.saldo)) ? '\n-# Te quedan **' + miles(x.saldo) + '** Puntos de Tienda.' : '')
+      + ((x.colecciones || []).length ? '\n🧩 ¡Completaste una colección! Su premio ya está en tu Inventario.' : ''), im.hay(id) ? V.mini(im.url(id)) : null)],
+    filas: [se ? [V.boton('Ponérmela', 'bzn:tpn:' + id, 3, { emoji: { name: '✅' } })] : [], linkTienda()] });
+}
+/** 🛒 Primer toque: lo de quien toca (saldo, Premium, lo que tiene) del objeto, y el precio para él */
+export async function comprar(env, quien, id, ahora = Date.now(), img = IMG) {
+  if (!PIEZA.test(String(id || ''))) return aviso('Ese botón ya no anda.');
+  if (!QUIEN.test(String(quien || ''))) return aviso('No pude saber quién eres: prueba de nuevo.');
+  return mensajeComprar(await alObjeto(env, 'tienda', await deTienda(env, quien)), String(id), ahora, img);
+}
+/** ✅ Segundo toque: compra de verdad, por el objeto (la misma acción que la página) */
+export async function comprarSi(env, quien, id, ahora = Date.now(), img = IMG) {
+  if (!PIEZA.test(String(id || ''))) return aviso('Ese botón ya no anda.');
+  if (!QUIEN.test(String(quien || ''))) return aviso('No pude saber quién eres: prueba de nuevo.');
+  const r = await alObjeto(env, 'tienda-accion', await deTienda(env, quien, { accion: 'comprar', pieza: String(id) }));
+  // el nombre y la imagen, del catálogo de quien toca (sólo si salió bien)
+  const S = r && r.ok ? await alObjeto(env, 'tienda', await deTienda(env, quien)) : null;
+  return mensajeCompra(r, S && S.cat, String(id), img, S && S.arte_v);
+}
+/** 🤍 La lista: te avisa la campana cuando entra en la vitrina o baja de precio (`deseo` de bot/tienda.js) */
+export async function lista(env, quien, id, si) {
+  if (!PIEZA.test(String(id || ''))) return aviso('Ese botón ya no anda.');
+  if (!QUIEN.test(String(quien || ''))) return aviso('No pude saber quién eres: prueba de nuevo.');
+  const r = await alObjeto(env, 'tienda-accion', await deTienda(env, quien, { accion: 'deseo', pieza: String(id), si: !!si }));
+  if (!r || !r.ok) return aviso(r && r.error === 'lista_llena' ? 'Tu lista está llena: saca alguna en la página.' : COMPRA_NO[r && r.error] || FALLO, linkTienda());
+  return aviso(si ? '💖 **En tu lista.** Te avisa la campana de la página cuando entre en la vitrina o baje de precio.' : '🤍 La sacaste de tu lista.',
+    [V.enlace('Mi lista', URL_TIENDA, '💖')]);
+}
+/** ✅ Ponérmela: en su lugar (`poner` de bot/tienda.js, con la ranura de la pieza) */
+export async function ponerme(env, quien, id) {
+  if (!PIEZA.test(String(id || ''))) return aviso('Ese botón ya no anda.');
+  if (!QUIEN.test(String(quien || ''))) return aviso('No pude saber quién eres: prueba de nuevo.');
+  const S = await alObjeto(env, 'tienda', await deTienda(env, quien));
+  const p = S && S.cat && S.cat.piezas && S.cat.piezas[id];
+  if (!p) return aviso('Esa pieza ya no está en la Tienda.');
+  const r = await alObjeto(env, 'tienda-accion', await deTienda(env, quien, { accion: 'poner', ranura: TI.ranuraDe(p), pieza: String(id) }));
+  if (!r || !r.ok) return aviso(COMPRA_NO[r && r.error] || FALLO, linkTienda());
+  return aviso(D.e('check', G) + ' **Te pusiste ' + p.n + '.** Se ve en la página al instante' + (p.c === 'carta' ? ', y en `/card` unos minutos después.' : '.'),
+    [V.enlace('Ver mi perfil', HUB + '/freestyle-rap/inventario', '👤')]);
+}
+
 // ═══ 🃏 mi tarjeta ═════════════════════════════════════════════════════════════════════════════════════════════════
 /** Tu carta como la de `/card` (`H.tarjeta(id)` del Worker: sus componentes, o `null` sin carta), sólo para ti */
 export async function tarjeta(H, quien) {
@@ -258,6 +360,13 @@ export function trabajo(accion, i, env, H, ahora) {
   if (accion === 'vit') return vitrina(env, quien, ahora);
   if (accion === 'card') return tarjeta(H, quien);
   if (accion === 'pz') return deCerca(env, quien, ((i.data && i.data.values) || [])[0], ahora);
+  // 🛒 los botones de cada pieza del canal de la Tienda (`botonesPieza()` de bot/tienda_dc.js): `bzn:<acción>:<pieza>[:<sí>]`
+  const cid = String((i.data && i.data.custom_id) || '').split(':');
+  if (accion === 'tc') return comprar(env, quien, cid[2], ahora);
+  if (accion === 'tcs') return comprarSi(env, quien, cid[2], ahora);
+  if (accion === 'tm') return deCerca(env, quien, cid[2], ahora);
+  if (accion === 'tl') return lista(env, quien, cid[2], cid[3] === '1');
+  if (accion === 'tpn') return ponerme(env, quien, cid[2]);
   if (accion === 'nota') return calificar(env, quien, String((i.data && i.data.custom_id) || '').split(':')[2], ((i.data && i.data.values) || [])[0]);
   return Promise.resolve(aviso('Ese botón ya no anda.'));
 }
