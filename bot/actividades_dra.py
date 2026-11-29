@@ -163,7 +163,7 @@ li u.ulaya{border-color:%(v)s;color:%(v)s}
 .foto{position:relative;min-height:0;border:4px solid %(m)s;box-shadow:8px 8px 0 %(v)s;overflow:hidden;margin:6px 10px 10px 0}
 .foto img{width:100%%;height:100%%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(.85);display:block}
 .foto::after{content:'';position:absolute;inset:0;background:linear-gradient(140deg,%(m)s,%(v)s);mix-blend-mode:color;opacity:.75}
-.foto span{position:absolute;right:10px;top:10px;z-index:2;background:%(b)s;color:%(n)s;font-size:18px;padding:3px 8px}
+.foto .ul{position:absolute;right:14px;top:12px;z-index:2;height:54px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
 .pie{position:absolute;left:0;right:0;bottom:34px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .pie small{font-size:24px;letter-spacing:.12em;color:#C4C4BE}
 .pie strong{font-size:70px;line-height:1;font-stretch:125%%}
@@ -175,7 +175,8 @@ li u.ulaya{border-color:%(v)s;color:%(v)s}
         or 'Under Legends · Liga Global'
     fotos = d.get('fotos') or []
     fondo = ('<div class="fondo" style="background-image:url(\'%s\')"></div><div class="tinte"></div>' % e(fotos[0])) if fotos else ''
-    recuadro = ('<figure class="foto"><img src="%s" alt=""><span>UL</span></figure>' % e(fotos[-1])) if fotos else ''
+    # (Dlx, 29/11/2026: «ese UL cuadrado… pon el logo de UL BLANCO simplemente»)
+    recuadro = ('<figure class="foto"><img src="%s" alt="">%s</figure>' % (e(fotos[-1]), ('<img class="ul" src="%s" alt="">' % logo) if logo else '')) if fotos else ''
     cuerpo = (fondo + '<svg class="rayas" viewBox="0 0 1920 1080" preserveAspectRatio="none">%s</svg>' % PD._rayas()[len('<svg class="rayas" viewBox="0 0 1920 1080">'):-len('</svg>')]
               + '<div class="marca"><span>Under</span>%s<span>Legends</span></div>' % (('<img src="%s" alt="">' % logo) if logo else '')
               + '<div class="tit">%s<span class="solido">Actividades</span></div>' % ecos
