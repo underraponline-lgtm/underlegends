@@ -2,84 +2,6 @@
  "_leeme": "Lo que ✅ Decidir cerró o contestó solo, con la regla y la prueba (sheet/decidir.py, resolver_solo()), para «Lo que se resolvió solo» del Dashboard y su «Deshacer». «deshechas»: lo que Dlx deshizo; ninguna regla lo vuelve a tocar. Dlx, 13/10/2026.",
  "solas": [
   {
-   "id": "a37e5c812f",
-   "tipo": "Nombre desconocido",
-   "sec": "TORNEOS · LKR · 05/11 · #620",
-   "que": "¿Quién es «Sweet pain🇻🇪»?",
-   "r": "Es alguien nuevo: alta con su cuenta 1550194237549838531",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (1550194237549838531)",
-   "t": 1794726369968,
-   "filas": [
-    1304
-   ],
-   "variantes": [
-    "Sweet pain🇻🇪"
-   ],
-   "escribio": {
-    "alta": [
-     "Sweet pain",
-     "1550194237549838531"
-    ]
-   }
-  },
-  {
-   "id": "6aaf4fbe7b",
-   "tipo": "Nombre desconocido",
-   "sec": "COMPE DEMASIADO MAÑANERA · URBF · 14/11 · #635",
-   "que": "¿Quién es «TMAX 🇪🇸»?",
-   "r": "Es Tmax Turbo [PN]",
-   "regla": "R2 · una cuenta de la Lista que se anota con otro nombre donde su dueño no jugó",
-   "rk": "R2",
-   "por": "el ciclo",
-   "porque": "«TMAX» se anotó 2 vez/veces sola desde la cuenta de Tmax Turbo [PN] («TMAX», «Tmax», en ACAD, CEU) y Tmax Turbo [PN] no jugó esos eventos con su nombre; nadie más usa ese nombre y Tmax Turbo [PN] no es organizador, staff, host ni socio ahí",
-   "t": 1794760529896,
-   "filas": [
-    1376
-   ],
-   "variantes": [
-    "TMAX 🇪🇸"
-   ],
-   "escribio": {
-    "alias": [
-     "TMAX",
-     "Tmax Turbo [PN]"
-    ],
-    "filas": [
-     368
-    ]
-   }
-  },
-  {
-   "id": "26a7c88a33",
-   "tipo": "Alias posible",
-   "sec": "🪪 Identidad",
-   "que": "¿«TMAX» es Tmax Turbo [PN]? La cuenta de Tmax Turbo [PN] en la Lista se anotó como «TMAX», y en el ranking suman aparte. Si es la misma persona, los puntos de «TMAX» pasan a Tmax Turbo [PN].\nLa cuenta: https://discord.com/users/1345623878474403901",
-   "r": "Es la misma persona",
-   "regla": "R2 · una cuenta de la Lista que se anota con otro nombre donde su dueño no jugó",
-   "rk": "R2",
-   "por": "el ciclo",
-   "porque": "«TMAX» se anotó 2 vez/veces sola desde la cuenta de Tmax Turbo [PN] («TMAX», «Tmax», en ACAD, CEU) y Tmax Turbo [PN] no jugó esos eventos con su nombre; nadie más usa ese nombre y Tmax Turbo [PN] no es organizador, staff, host ni socio ahí",
-   "t": 1794760529896,
-   "filas": [
-    1377
-   ],
-   "variantes": [
-    "DOS NOMBRES: «TMAX» → «Tmax Turbo [PN]» · cuenta 1345623878474403901"
-   ],
-   "escribio": {
-    "alias": [
-     "TMAX",
-     "Tmax Turbo [PN]"
-    ],
-    "filas": [
-     368
-    ]
-   }
-  },
-  {
    "id": "98377ae7a2",
    "tipo": "Bracket incompleto",
    "sec": "CEUTA · CEU · 01/10",
@@ -3353,6 +3275,65 @@
    "escribio": {
     "campeon": "UWC NACIONAL ANDES · UFLUC · 01/11"
    }
+  },
+  {
+   "id": "50b4490e4e",
+   "tipo": "Batalla sin ganador",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién ganó en octavos?\nPanchok 🇨🇱 🆚 KIXXZ",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 32 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1795970432889,
+   "filas": [
+    1834
+   ],
+   "variantes": [
+    "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · octavos · Panchok 🇨🇱 🆚 KIXXZ"
+   ],
+   "escribio": {
+    "batalla": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · octavos · Panchok 🇨🇱 🆚 KIXXZ"
+   }
+  },
+  {
+   "id": "0e2f9dcde5",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién es «01\\. 🎤 panchok»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1795970432889,
+   "filas": [
+    1781
+   ],
+   "variantes": [
+    "01\\. 🎤 panchok"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "01222aff01",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién es «02\\. 🎤 PANCHOK»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1795970432889,
+   "filas": [
+    1791
+   ],
+   "variantes": [
+    "02\\. 🎤 PANCHOK"
+   ],
+   "escribio": {}
   }
  ],
  "deshechas": []

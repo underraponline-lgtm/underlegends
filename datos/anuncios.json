@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-29T16:16:26+00:00",
+ "cuando": "2026-11-29T16:32:15+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8745,6 +8745,42 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Makmah 🇻🇪",
+   "quien": "makmah_g",
+   "discord_id": "897942226955563068",
+   "msg_id": "1576636454753272074",
+   "cuando": "2026-11-29T16:30:23"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "kyss 🇦🇱",
+   "quien": "ominouspoetry",
+   "discord_id": "1190746928774922311",
+   "msg_id": "1576636345563090976",
+   "cuando": "2026-11-29T16:29:57"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Krish 🇪🇸",
+   "quien": "krishsss11111",
+   "discord_id": "1513620494199558295",
+   "msg_id": "1576634886737895486",
+   "cuando": "2026-11-29T16:24:09"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Val 🇪🇸",
+   "quien": "eldeseodelpecado",
+   "discord_id": "1499821857732427987",
+   "msg_id": "1576634665953927364",
+   "cuando": "2026-11-29T16:23:16"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -44708,42 +44744,6 @@
    "discord_id": "1458603256292053037",
    "msg_id": "1564036154603610194",
    "cuando": "2026-10-25T22:01:17"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Drexx🇲🇳 + uzi🇦🇱 + lizennin🇬🇵 // La Orden del Grial 👼",
-   "quien": "manuxxx0789_78781",
-   "discord_id": "1150099153238630410",
-   "msg_id": "1564036087976960001",
-   "cuando": "2026-10-25T22:01:01"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Dominick 🇵🇪\nNombre de equipo (yo solo)\nEl Furro777",
-   "quien": "equisde_xd23",
-   "discord_id": "1439048698142134436",
-   "msg_id": "1564036029529464973",
-   "cuando": "2026-10-25T22:00:47"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "gus 🇺🇾",
-   "quien": "agusdema",
-   "discord_id": "989640104765177956",
-   "msg_id": "1564035960180842657",
-   "cuando": "2026-10-25T22:00:31"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "EddyLaSombra 🇱🇷",
-   "quien": "malasiafighter",
-   "discord_id": "1357796427191029932",
-   "msg_id": "1564035961665491091",
-   "cuando": "2026-10-25T22:00:31"
   }
  ]
 }

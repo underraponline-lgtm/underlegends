@@ -1742,14 +1742,14 @@
    "semillero": {
     "nuevos": {
      "URBF": 2,
-     "FFA": 5,
+     "FFA": 7,
      "DDF": 4,
      "WOF": 4,
      "FRZ": 5,
      "CH": 5
     },
     "gente": {
-     "FFA": 68,
+     "FFA": 79,
      "FRZ": 28,
      "DDS": 23,
      "UFLUC": 8,
@@ -1771,7 +1771,7 @@
     "DDS": 23,
     "DRA": 0,
     "FDS": 0,
-    "FFA": 68,
+    "FFA": 79,
     "FFS": 0,
     "FRZ": 28,
     "FVS": 0,
