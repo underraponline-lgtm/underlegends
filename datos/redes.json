@@ -2,11 +2,15 @@
  "_leeme": "🗞️ Las imágenes de la semana para las redes de cada socio (`bot/redes.py`): qué semana se dibujó (`s`, el lunes), qué piezas (`p`), el mensaje en su canal (`m`) y el último día que se miró si eligió canal (`mira`). Las imágenes viven en R2, `redes/<sv>/<pieza>.jpg`",
  "sv": {
   "ACAD": {
-   "s": "2026-11-16",
-   "p": []
+   "s": "2026-11-23",
+   "p": [
+    "campeon",
+    "top"
+   ],
+   "mira": "2026-11-30"
   },
   "CH": {
-   "s": "2026-11-16",
+   "s": "2026-11-23",
    "p": [
     "campeon",
     "top",
@@ -14,33 +18,15 @@
     "evento",
     "viene"
    ],
-   "mira": "2026-11-29"
+   "mira": "2026-11-30",
+   "m": "sin_permiso_403"
   },
   "CYH": {
    "s": "2026-11-16",
    "p": []
   },
   "DDF": {
-   "s": "2026-11-16",
-   "p": [
-    "viene"
-   ],
-   "mira": "2026-11-29"
-  },
-  "DDS": {
-   "s": "2026-11-16",
-   "p": [
-    "campeon",
-    "top"
-   ],
-   "mira": "2026-11-29"
-  },
-  "DRA": {
-   "s": "2026-11-16",
-   "p": []
-  },
-  "FFA": {
-   "s": "2026-11-16",
+   "s": "2026-11-23",
    "p": [
     "campeon",
     "top",
@@ -48,26 +34,56 @@
     "evento",
     "viene"
    ],
-   "mira": "2026-11-29"
+   "mira": "2026-11-30"
   },
-  "FRZ": {
-   "s": "2026-11-16",
+  "DDS": {
+   "s": "2026-11-23",
+   "p": [
+    "campeon",
+    "top"
+   ],
+   "mira": "2026-11-30"
+  },
+  "DRA": {
+   "s": "2026-11-23",
    "p": []
   },
+  "FFA": {
+   "s": "2026-11-23",
+   "p": [
+    "campeon",
+    "top",
+    "historia",
+    "evento",
+    "viene"
+   ],
+   "mira": "2026-11-30"
+  },
+  "FRZ": {
+   "s": "2026-11-23",
+   "p": [
+    "campeon",
+    "top"
+   ],
+   "mira": "2026-11-30"
+  },
   "FVS": {
-   "s": "2026-11-16",
+   "s": "2026-11-23",
    "p": []
   },
   "SR": {
-   "s": "2026-11-16",
+   "s": "2026-11-23",
    "p": []
   },
   "URBF": {
-   "s": "2026-11-16",
+   "s": "2026-11-23",
    "p": [
-    "viene"
+    "campeon",
+    "top",
+    "historia",
+    "evento"
    ],
-   "mira": "2026-11-29"
+   "mira": "2026-11-30"
   }
  }
 }
