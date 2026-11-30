@@ -1967,10 +1967,10 @@
    ],
    "semillero": {
     "nuevos": {
-     "FFA": 2
+     "FFA": 1
     },
     "gente": {
-     "FFA": 16
+     "FFA": 15
     },
     "gana": null
    },
@@ -1984,7 +1984,7 @@
     "DRA": 0,
     "DW": 0,
     "FDS": 0,
-    "FFA": 16,
+    "FFA": 15,
     "FFS": 0,
     "FRZ": 0,
     "FVS": 0,

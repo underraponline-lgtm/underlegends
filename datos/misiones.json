@@ -11458,6 +11458,13 @@
      0,
      0
     ],
+    "PAPA DE TOALLIN": [
+     0,
+     0,
+     16,
+     0,
+     0
+    ],
     "PRAISERIZA": [
      3,
      0,
@@ -11903,13 +11910,6 @@
      1,
      0,
      8,
-     0,
-     0
-    ],
-    "shikamaru": [
-     0,
-     0,
-     16,
      0,
      0
     ],
@@ -14714,6 +14714,12 @@
      null,
      0
     ],
+    "PAPA DE TOALLIN": [
+     "Afinnpapa",
+     "escena",
+     null,
+     0
+    ],
     "PHOBOS 🇲🇽": [
      "Trelok",
      "escena",
@@ -15657,12 +15663,6 @@
     ],
     "romeo": [
      "Yor",
-     "escena",
-     null,
-     0
-    ],
-    "shikamaru": [
-     "Afinnpapa",
      "escena",
      null,
      0
@@ -19832,6 +19832,12 @@
      null,
      0
     ],
+    "PAPA DE TOALLIN": [
+     "ONZASS",
+     "escena",
+     null,
+     0
+    ],
     "PRAISERIZA": [
      "Over",
      "revancha",
@@ -20747,12 +20753,6 @@
      ],
      0
     ],
-    "shikamaru": [
-     "ONZASS",
-     "escena",
-     null,
-     0
-    ],
     "tato": [
      "Skala",
      "escena",
@@ -20940,13 +20940,6 @@
      0,
      0,
      0
-    ],
-    "shikamaru 🇨🇱": [
-     1,
-     1,
-     0,
-     0,
-     0
     ]
    },
    "pts": {
@@ -20964,8 +20957,7 @@
     "Provenza": 300,
     "Snow": 300,
     "Valen": 300,
-    "Vandu": 300,
-    "shikamaru 🇨🇱": 300
+    "Vandu": 300
    }
   }
  },
@@ -21401,7 +21393,6 @@
   "rodrilp": 1500,
   "romeo": 1500,
   "setesfifi": 300,
-  "shikamaru 🇨🇱": 300,
   "tato": 300,
   "tierra sin atmosfera": 300,
   "tommyhilfiger1312🇾🇹": 300,

@@ -13543,11 +13543,20 @@
     "oro": 0,
     "ovr": 42,
     "pod": 0,
-    "pts": 2812,
+    "pts": 1406,
     "racha": "0/0",
     "tg": {
      "nuevo": true
     }
+   },
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 1250,
+    "racha": "0/0"
    }
   },
   "PARADOJA": {
@@ -16057,17 +16066,6 @@
     "tg": {
      "nuevo": true
     }
-   }
-  },
-  "Shikamaru": {
-   "WOF": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 1250,
-    "racha": "0/0"
    }
   },
   "Shikamarus": {
@@ -20345,20 +20343,6 @@
     "pod": 0,
     "pts": 16087,
     "racha": "0/0"
-   }
-  },
-  "shikamaru 🇨🇱": {
-   "FFA": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 1406,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
    }
   },
   "sh🇧🇿": {

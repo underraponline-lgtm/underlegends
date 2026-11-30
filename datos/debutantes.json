@@ -3352,13 +3352,13 @@
    "chat": "2026-11-30",
    "con": null,
    "cumplido": "",
-   "debut": "2026-11-30T16:19:06+00:00",
+   "debut": "2026-11-18T18:39:54+00:00",
    "did": "458419965993680896",
-   "evento": "DISCORD TIENE LETRA BORN AGAIN III",
-   "n": 736,
-   "sv": "FFA",
-   "vence": "2026-12-07T16:19:06+00:00",
-   "vencido": false
+   "evento": "TORNEO",
+   "n": 713,
+   "sv": "WOF",
+   "vence": "2026-11-25T18:39:54+00:00",
+   "vencido": true
   },
   "PETER": {
    "avisado": "2026-10-16",
@@ -5227,19 +5227,6 @@
    "sv": "FFA",
    "vence": "2026-11-16T03:16:00+00:00",
    "vencido": true
-  },
-  "shikamaru": {
-   "avisado": "2026-11-30",
-   "chat": "2026-11-30",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-30T16:19:06+00:00",
-   "did": "",
-   "evento": "DISCORD TIENE LETRA BORN AGAIN III",
-   "n": 736,
-   "sv": "FFA",
-   "vence": "2026-12-07T16:19:06+00:00",
-   "vencido": false
   },
   "tato": {
    "avisado": "2026-11-18",
