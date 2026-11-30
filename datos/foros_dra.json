@@ -67,13 +67,13 @@
    "titulo": "[LN] Los norteños"
   },
   "METRICOS": {
-   "firma": "f0c95c8be3baefcc",
+   "firma": "b9d0bf5159464d62",
    "hilo": "1576364907388211304",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-550e95e05d.png",
-   "img_h": "550e95e05d",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-a69cef4fbc.png",
+   "img_h": "a69cef4fbc",
    "mas": [],
    "msg": "1576364907388211304",
-   "t": "2026-11-30T00:05:22Z",
+   "t": "2026-11-30T01:06:07Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -130,7 +130,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "b4868845ef87e03e",
+ "info_h": "f0e9f044da84f1c4",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "02172a290adc77a5",
@@ -305,13 +305,13 @@
    "titulo": "[SNK] Snake League Generations"
   },
   "snake-new-chapter": {
-   "firma": "400e668aff7f2353",
+   "firma": "a06a08f04273e990",
    "hilo": "1576364334014009395",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-a02a70942a.png",
-   "img_h": "a02a70942a",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-c46b227a88.png",
+   "img_h": "c46b227a88",
    "mas": [],
    "msg": "1576364334014009395",
-   "t": "2026-11-30T00:05:18Z",
+   "t": "2026-11-30T01:06:03Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193831",
@@ -576,5 +576,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-11-30T00:05:26Z"
+ "t": "2026-11-30T01:06:08Z"
 }
