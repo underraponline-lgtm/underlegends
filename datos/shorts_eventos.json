@@ -304,7 +304,8 @@
    "run": 46394771881,
    "res": "mal",
    "listos": 0,
-   "falla": "salió mal dos veces: 0 shorts"
+   "falla": "salió mal dos veces: 0 shorts",
+   "avisado": true
   },
   "1576866842549428289": {
    "t": "2026-11-30T07:45",
@@ -312,7 +313,8 @@
    "run": 46404149621,
    "res": "mal",
    "listos": 0,
-   "falla": "salió mal dos veces: 0 shorts"
+   "falla": "salió mal dos veces: 0 shorts",
+   "avisado": true
   }
  }
 }
