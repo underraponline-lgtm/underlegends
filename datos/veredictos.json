@@ -12656,6 +12656,28 @@
    "b": "COLESITO",
    "ganador": "COLESITO",
    "votos": "2–0"
+  },
+  "1576831781670494290": {
+   "id": "1576831781670494290",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796016392868,
+   "a": "EVAN BOURNE",
+   "b": "LRS",
+   "ganador": "LRS",
+   "votos": "1–0"
+  },
+  "1576837167500763137": {
+   "id": "1576837167500763137",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796017676950,
+   "a": "LRS PELOTA",
+   "b": "GIAN SNOW",
+   "ganador": "GIAN SNOW",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16071,8 +16093,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1796013804097,
-   "ed": 1796015982937,
-   "texto": "`[ FILTROS ]`\n⌞GIAN⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞LAST⌝ 🆚 ⌞GUESS⌝\n⌞LAST⌝ 🆚 ⌞SIN LIMITES⌝ 🆚 ⌞MCO⌝ 🆚 ⌞PELOTA⌝ 🆚 ⌞VILCA⌝ 🆚 ⌞MINI⌝ 🆚 ⌞SNOW⌝\n⌞LRS⌝ 🆚 ⌞BLITZ⌝ 🆚 ⌞FFE⌝ 🆚 ⌞MD⌝ 🆚 ⌞SIN LIMITES⌝\n`[ CUARTOS ]`\n⌞TRELOK⌝ 🆚 ⌞GIAN⌝ 🆚 ⌞SNOW⌝",
+   "ed": 1796018013970,
+   "texto": "`[ FILTROS ]`\n⌞GIAN⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞LAST⌝ 🆚 ⌞GUESS⌝\n⌞LAST⌝ 🆚 ⌞SIN LIMITES⌝ 🆚 ⌞MCO⌝ 🆚 ⌞PELOTA⌝ 🆚 ⌞VILCA⌝ 🆚 ⌞MINI⌝ 🆚 ⌞SNOW⌝\n⌞LRS⌝ 🆚 ⌞BLITZ⌝ 🆚 ⌞FFE⌝ 🆚 ⌞MD⌝ 🆚 ⌞SIN LIMITES⌝\n`[ CUARTOS ]`\n⌞TRELOK⌝ 🆚 ⌞GIAN⌝ 🆚 ⌞SNOW⌝\n⌞EVAN BOURNE⌝ 🆚 ⌞LRS⌝\n⌞BLITZ⌝ 🆚 ⌞FOCOX⌝ 🆚 ⌞PARK JI SUNG⌝\n⌞DEUX⌝ 🆚 ⌞GUESS⌝ 🆚 ⌞MCO⌝\n`[ SEMIFINALES ]`\n⌞LRS PELOTA⌝ 🆚 ⌞GIAN SNOW⌝\n`[ FINAL ]`\n⌞GIAN SNOW PELOTA 🇦🇷⌝ 🆚 ⌞FOKOX PARK JI SUNG DEUXS 🇨🇱⌝",
    "batallas": [
     [
      "FILTROS",
@@ -16082,9 +16104,13 @@
       "LAST",
       "GUESS"
      ],
-     "GIAN",
-     "ronda siguiente",
-     []
+     null,
+     "pasan 3, no hay un ganador",
+     [
+      "GIAN",
+      "PARK JI SUNG",
+      "GUESS"
+     ]
     ],
     [
      "FILTROS",
@@ -16097,9 +16123,12 @@
       "MINI",
       "SNOW"
      ],
-     "SNOW",
-     "ronda siguiente",
-     []
+     null,
+     "pasan 2, no hay un ganador",
+     [
+      "MCO",
+      "SNOW"
+     ]
     ],
     [
      "FILTROS",
@@ -16111,8 +16140,11 @@
       "SIN LIMITES"
      ],
      null,
-     "no aparece nadie después",
-     []
+     "pasan 2, no hay un ganador",
+     [
+      "LRS",
+      "BLITZ"
+     ]
     ],
     [
      "CUARTOS",
@@ -16123,6 +16155,58 @@
      ],
      "SNOW",
      "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "EVAN BOURNE",
+      "LRS"
+     ],
+     "LRS",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "BLITZ",
+      "FOCOX",
+      "PARK JI SUNG"
+     ],
+     "PARK JI SUNG",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "DEUX",
+      "GUESS",
+      "MCO"
+     ],
+     "DEUX",
+     "veredicto",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "LRS PELOTA",
+      "GIAN SNOW"
+     ],
+     "GIAN SNOW",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "GIAN SNOW PELOTA 🇦🇷",
+      "FOKOX PARK JI SUNG DEUXS 🇨🇱"
+     ],
+     null,
+     "última ronda y no dice campeón",
      []
     ]
    ]
