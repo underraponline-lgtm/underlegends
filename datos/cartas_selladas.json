@@ -533,10 +533,10 @@
    "servidor": "12e0459e2b2f:f68cdd4d061d:055f77"
   },
   "Evangeline": {
-   "competitivo": "b9f76cdc73fa:5541cc78287c",
+   "competitivo": "9e39ee05f830:c17e72b5a3e0",
    "pais": "0acb08464bc4:38ded46f67e7",
    "servidor": "829617f8da1c:828426a65d7f:80c07f",
-   "temporada": "65e43e0274fd:fb276eae11d6"
+   "temporada": "21d20ef41ab0:775cafa61376"
   },
   "Eze": {
    "competitivo": "7a5b873f5725:c17e72b5a3e0",
@@ -683,10 +683,10 @@
    "temporada": "44f2678690f0:775cafa61376"
   },
   "Gus": {
-   "competitivo": "cde10b3a6cae:c17e72b5a3e0",
-   "pais": "a15b2f0c6235:041084b8779f",
-   "servidor": "5df1d7b1cf32:1c2630476696:ed8290",
-   "temporada": "482e77206960:775cafa61376"
+   "competitivo": "61889d65c9fa:c17e72b5a3e0",
+   "pais": "2654ff43a005:041084b8779f",
+   "servidor": "d92176a94c78:1c2630476696:ed8290",
+   "temporada": "4a5b427a87d9:775cafa61376"
   },
   "Guty": {
    "competitivo": "76b83ed402de:c17e72b5a3e0",
@@ -869,10 +869,10 @@
    "temporada": "42fae87abd13:775cafa61376"
   },
   "Jult": {
-   "competitivo": "c29a4f171b81:c17e72b5a3e0",
+   "competitivo": "1157f226ed7b:c17e72b5a3e0",
    "pais": "1a22dd784328:041084b8779f",
    "servidor": "8a37ce84f28f:1c2630476696:57cf8d",
-   "temporada": "3589471e25ba:fb276eae11d6"
+   "temporada": "12644a97ed86:775cafa61376"
   },
   "Jun": {
    "servidor": "50464851ca5b:f68cdd4d061d:055f77"
@@ -1984,7 +1984,8 @@
   "Xplicit": {
    "competitivo": "336493b521de:c17e72b5a3e0",
    "pais": "2f4aa1af157f:38ded46f67e7",
-   "servidor": "5704f63535dd:828426a65d7f:cb7362"
+   "servidor": "5704f63535dd:828426a65d7f:cb7362",
+   "temporada": "c7afe34ca0d8:775cafa61376"
   },
   "Xubaru": {
    "competitivo": "99380cbe7464:c17e72b5a3e0",
@@ -1996,10 +1997,10 @@
    "servidor": "8dc17afd358c:f68cdd4d061d:980594"
   },
   "Yeyox": {
-   "competitivo": "a14296efe1f1:5541cc78287c",
+   "competitivo": "9221c8d0dc93:c17e72b5a3e0",
    "pais": "5b34580bbc49:38ded46f67e7",
    "servidor": "f6c75cf50c5f:f68cdd4d061d:ab8bbc",
-   "temporada": "b4ea1e1b327a:fb276eae11d6"
+   "temporada": "25a97c0aadf6:775cafa61376"
   },
   "Yio": {},
   "Yor": {
@@ -2160,10 +2161,10 @@
   },
   "melztube": {},
   "nemmii_as": {
-   "competitivo": "cda376bc32af:c17e72b5a3e0",
+   "competitivo": "6d0c3e5a4caa:c17e72b5a3e0",
    "pais": "a6bd425ead40:041084b8779f",
    "servidor": "bb3b57752fa3:1c2630476696:c589ca",
-   "temporada": "251674bd3540:fb276eae11d6"
+   "temporada": "dd22fc589c98:775cafa61376"
   },
   "npk": {
    "competitivo": "cd5fcab46cdc:c17e72b5a3e0",
@@ -2234,5 +2235,5 @@
    "servidor": "7f8885a35a6d:f68cdd4d061d:71cf5a"
   }
  },
- "cuando": "2026-11-29T21:52:30+00:00"
+ "cuando": "2026-11-30T00:33:59+00:00"
 }
