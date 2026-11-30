@@ -2093,6 +2093,13 @@
   }
  },
  "blitz": {
+  "pais": {
+   "DA LA CARA": [
+    "DA LA CARA",
+    "t1",
+    1796019952429
+   ]
+  },
   "servidor": {
    "🏅 PODIOS": [
     "🏅 PODIOS",
@@ -4611,6 +4618,11 @@
  },
  "deuxs": {
   "competitivo": {
+   "🎯 COMPLETO": [
+    "🎯 COMPLETO",
+    "t1",
+    1796019952429
+   ],
    "🗡️ MATAGIGANTES": [
     "🗡️ MATAGIGANTES",
     "t1",
@@ -7154,6 +7166,11 @@
     "t1",
     1793153943625
    ],
+   "💯 BICENTENARIO": [
+    "💯 BICENTENARIO",
+    "t1",
+    1796019952429
+   ],
    "💯 CENTENARIO": [
     "💯 CENTENARIO",
     "t1",
@@ -8982,6 +8999,11 @@
     "🥉 AL PODIO",
     "t1",
     1793029252929
+   ],
+   "🧟 RESUCITADO": [
+    "🧟 RESUCITADO",
+    "t1",
+    1796019952429
    ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
@@ -14014,7 +14036,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x31",
+    "👑 CAMPEÓN x32",
     "t1",
     1793029252929
    ],
@@ -19183,6 +19205,13 @@
   }
  },
  "trelok": {
+  "competitivo": {
+   "🎯 COMPLETO": [
+    "🎯 COMPLETO",
+    "t1",
+    1796019952429
+   ]
+  },
   "pais": {
    "EMBAJADOR": [
     "EMBAJADOR",
@@ -19232,6 +19261,11 @@
     "📋 SEMANA PERFECTA",
     "t1",
     1794263880554
+   ],
+   "🔟 DOBLE DÍGITO": [
+    "🔟 DOBLE DÍGITO",
+    "t1",
+    1796019952429
    ],
    "🗺️ CONQUISTADOR": [
     "🗺️ CONQUISTADOR",

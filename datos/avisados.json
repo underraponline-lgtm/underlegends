@@ -66723,5 +66723,308 @@
    ]
   ],
   "v": 2
+ },
+ "735": {
+  "antes": {
+   "BLITZ": [
+    301,
+    131,
+    true
+   ],
+   "Deuxs": [
+    284,
+    77,
+    true
+   ],
+   "Focox": [
+    192,
+    389,
+    false
+   ],
+   "Gian": [
+    441,
+    355,
+    true
+   ],
+   "Guess": [
+    40,
+    44,
+    false
+   ],
+   "LAST": [
+    57,
+    68,
+    false
+   ],
+   "LRS": [
+    34,
+    37,
+    false
+   ],
+   "MCO": [
+    8,
+    8,
+    false
+   ],
+   "MD": [
+    934,
+    932,
+    true
+   ],
+   "Minis": [
+    217,
+    523,
+    false
+   ],
+   "Oasis": [
+    2,
+    2,
+    false
+   ],
+   "Sin Limites": [
+    33,
+    36,
+    false
+   ],
+   "Snow": [
+    7,
+    7,
+    false
+   ],
+   "Tier": [
+    202,
+    446,
+    false
+   ],
+   "Trelok": [
+    89,
+    114,
+    false
+   ],
+   "Vilca": [
+    53,
+    62,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Gian",
+    "LAST",
+    "Gian"
+   ],
+   [
+    "MCO",
+    "LAST",
+    "MCO"
+   ],
+   [
+    "MCO",
+    "Sin Limites",
+    "MCO"
+   ],
+   [
+    "MCO",
+    "Minis",
+    "MCO"
+   ],
+   [
+    "MCO",
+    "Vilca",
+    "MCO"
+   ],
+   [
+    "Focox",
+    "edilp🇺🇾",
+    "Focox"
+   ],
+   [
+    "LRS",
+    "MD",
+    "LRS"
+   ],
+   [
+    "LRS",
+    "Sin Limites",
+    "LRS"
+   ],
+   [
+    "Snow",
+    "Gian",
+    "Snow"
+   ],
+   [
+    "Snow",
+    "Trelok",
+    "Snow"
+   ],
+   [
+    "LRS",
+    "Tier",
+    "LRS"
+   ],
+   [
+    "LRS",
+    "evan bourne 🇵🇾",
+    "LRS"
+   ],
+   [
+    "Oasis",
+    "BLITZ",
+    "Oasis"
+   ],
+   [
+    "Oasis",
+    "Focox",
+    "Oasis"
+   ],
+   [
+    "Deuxs",
+    "Guess",
+    "Deuxs"
+   ],
+   [
+    "Deuxs",
+    "MCO",
+    "Deuxs"
+   ],
+   [
+    "Snow",
+    "LRS",
+    "Snow"
+   ],
+   [
+    "Oasis",
+    "Deuxs",
+    "Oasis"
+   ],
+   [
+    "Oasis",
+    "Snow",
+    "Oasis"
+   ]
+  ],
+  "ev_antes": {
+   "BLITZ": 13,
+   "Deuxs": 17,
+   "Focox": 5,
+   "Gian": 3,
+   "Guess": 26,
+   "LAST": 27,
+   "LRS": 50,
+   "MCO": 58,
+   "MD": 1,
+   "Minis": 2,
+   "Oasis": 51,
+   "Sin Limites": 57,
+   "Snow": 49,
+   "Tier": 1,
+   "Trelok": 9,
+   "Vilca": 29
+  },
+  "fecha": "29/11",
+  "noche": true,
+  "nombre": "__ qcyo rapeen __",
+  "num": 735,
+  "participantes": 20,
+  "sello": {
+   "Oasis": "bf8572da43b6:fb276eae11d6"
+  },
+  "sv": "FFA",
+  "t": "2026-11-30T06:12:35Z",
+  "tabla": [
+   [
+    "Oasis",
+    "Campeón",
+    10000
+   ],
+   [
+    "Snow",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "LRS",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Deuxs",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Gian",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Trelok",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Tier",
+    "Cuartos",
+    2500
+   ],
+   [
+    "evan bourne 🇵🇾",
+    "Cuartos",
+    2500
+   ],
+   [
+    "BLITZ",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Focox",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Guess",
+    "Cuartos",
+    2500
+   ],
+   [
+    "MCO",
+    "Cuartos",
+    2500
+   ],
+   [
+    "LAST",
+    "R32",
+    937
+   ],
+   [
+    "Sin Limites",
+    "R32",
+    937
+   ],
+   [
+    "Minis",
+    "R32",
+    625
+   ],
+   [
+    "Vilca",
+    "R32",
+    625
+   ],
+   [
+    "edilp🇺🇾",
+    "R32",
+    625
+   ],
+   [
+    "MD",
+    "R32",
+    625
+   ]
+  ],
+  "v": 2
  }
 }

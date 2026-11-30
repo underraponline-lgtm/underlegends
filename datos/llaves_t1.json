@@ -72644,5 +72644,239 @@
    "min": 28,
    "v": 1
   }
+ },
+ "735": {
+  "dia": "2026-11-29",
+  "escala": "16+",
+  "fecha": "29/11",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1576818184097366052"
+  ],
+  "n": 735,
+  "nombre": "qcyo rapeen",
+  "participantes": 20,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Gian",
+       "Oasis",
+       "Guess",
+       "LAST"
+      ],
+      "Gian, Oasis, Guess",
+      "triple (4 bandas, pasan 3); también pasa: Park-Ji Sung🇰🇷 / Guess 🇦🇷; Revivido: Last🇺🇾🇪🇸"
+     ],
+     [
+      [
+       "MCO",
+       "evan bourne 🇵🇾",
+       "Snow",
+       "LAST",
+       "Sin Limites",
+       "Minis",
+       "Vilca"
+      ],
+      "MCO, evan bourne 🇵🇾, Snow",
+      "triple (7 bandas, pasan 3); también pasa: evan bourne 🇵🇾 / snow🇨🇴"
+     ],
+     [
+      [
+       "Focox",
+       "Tier",
+       "Trelok",
+       "edilp🇺🇾"
+      ],
+      "Focox, Tier, Trelok",
+      "triple (4 bandas, pasan 3); también pasa: TIER 🇲🇽 / trelok"
+     ],
+     [
+      [
+       "LRS",
+       "BLITZ",
+       "Deuxs",
+       "MD",
+       "Sin Limites"
+      ],
+      "LRS, BLITZ, Deuxs",
+      "triple (5 bandas, pasan 3); también pasa: BLITZ 🇮🇱 / familiafortunayexito 🇫🇷"
+     ]
+    ],
+    "r": "Filtros"
+   },
+   {
+    "b": [
+     [
+      [
+       "Snow",
+       "Gian",
+       "Trelok"
+      ],
+      "Snow",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "LRS",
+       "Tier",
+       "evan bourne 🇵🇾"
+      ],
+      "LRS",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Oasis",
+       "BLITZ",
+       "Focox"
+      ],
+      "Oasis",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Deuxs",
+       "Guess",
+       "MCO"
+      ],
+      "Deuxs",
+      "triple (3 bandas)"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Snow",
+       "LRS"
+      ],
+      "Snow",
+      ""
+     ],
+     [
+      [
+       "Oasis",
+       "Deuxs"
+      ],
+      "Oasis",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Oasis",
+       "Snow"
+      ],
+      "Oasis",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "Oasis",
+    "Campeón",
+    10000
+   ],
+   [
+    "Snow",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Deuxs",
+    "Semifinal",
+    5250
+   ],
+   [
+    "LRS",
+    "Semifinal",
+    5250
+   ],
+   [
+    "BLITZ",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Focox",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Gian",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Guess",
+    "Cuartos",
+    2500
+   ],
+   [
+    "MCO",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Tier",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Trelok",
+    "Cuartos",
+    2500
+   ],
+   [
+    "evan bourne 🇵🇾",
+    "Cuartos",
+    2500
+   ],
+   [
+    "LAST",
+    "R32",
+    937
+   ],
+   [
+    "Sin Limites",
+    "R32",
+    937
+   ],
+   [
+    "MD",
+    "R32",
+    625
+   ],
+   [
+    "Minis",
+    "R32",
+    625
+   ],
+   [
+    "Vilca",
+    "R32",
+    625
+   ],
+   [
+    "edilp🇺🇾",
+    "R32",
+    625
+   ]
+  ],
+  "ver": {
+   "min": 96,
+   "v": 1
+  }
  }
 }

@@ -3696,6 +3696,27 @@
     "ADEYEMI"
    ],
    "escribio": {}
+  },
+  {
+   "id": "9d36dab139",
+   "tipo": "Nombre desconocido",
+   "sec": "qcyo rapeen · FFA · 29/11 · #735",
+   "que": "¿Quién es «evan bourne 🇵🇾»?",
+   "r": "Es Millonari-O (en este evento)",
+   "regla": "R21 · la cuenta que se anotó así para ese evento es de alguien de la Lista que esa noche no jugó con su nombre",
+   "rk": "R21",
+   "por": "el ciclo",
+   "porque": "la cuenta @pelotadel_10_68491 · en la Lista: Millonari-O se anotó como «evan bourne» para ese evento, no es staff de FFA y esa noche no jugó con su nombre",
+   "t": 1796019943350,
+   "filas": [
+    1886
+   ],
+   "variantes": [
+    "evan bourne 🇵🇾"
+   ],
+   "escribio": {
+    "quien": "qcyo rapeen · FFA · 29/11 · evan bourne 🇵🇾"
+   }
   }
  ],
  "deshechas": []

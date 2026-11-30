@@ -4164,6 +4164,19 @@
    "vence": "2026-10-27T22:07:15+00:00",
    "vencido": true
   },
+  "Tier": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-30T04:32:30+00:00",
+   "did": "569648769495203841",
+   "evento": "qcyo rapeen",
+   "n": 735,
+   "sv": "FFA",
+   "vence": "2026-12-07T04:32:30+00:00",
+   "vencido": false
+  },
   "Tizi": {
    "avisado": "2026-10-31",
    "chat": "2026-10-31",
@@ -4776,6 +4789,19 @@
    "vence": "2026-11-15T03:22:22+00:00",
    "vencido": true
   },
+  "edilp": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-30T04:32:30+00:00",
+   "did": "",
+   "evento": "qcyo rapeen",
+   "n": 735,
+   "sv": "FFA",
+   "vence": "2026-12-07T04:32:30+00:00",
+   "vencido": false
+  },
   "erpi": {
    "avisado": "2026-10-31",
    "chat": "2026-11-01",
@@ -4788,6 +4814,19 @@
    "sv": "FFA",
    "vence": "2026-11-07T06:06:01+00:00",
    "vencido": true
+  },
+  "evan bourne": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-30T04:32:30+00:00",
+   "did": "",
+   "evento": "qcyo rapeen",
+   "n": 735,
+   "sv": "FFA",
+   "vence": "2026-12-07T04:32:30+00:00",
+   "vencido": false
   },
   "fenix": {
    "avisado": "2026-10-29",
