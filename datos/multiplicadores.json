@@ -1659,6 +1659,31 @@
       "FFA",
       "DDF"
      ]
+    ],
+    "ppp": {
+     "CHZ": 0,
+     "CEU": 0,
+     "FDS": 0,
+     "FFS": 0,
+     "DDS": 3978.3,
+     "SR": 0,
+     "DRA": 0,
+     "ACAD": 2250.0,
+     "FVS": 0,
+     "LKR": 0,
+     "CH": 2700.0,
+     "URBF": 3437.5,
+     "FRZ": 4000.0,
+     "WOF": 3562.5,
+     "FFA": 3964.9,
+     "DDF": 3000.0
+    },
+    "gana": [
+     "DDS",
+     "ACAD",
+     "URBF",
+     "FRZ",
+     "FFA"
     ]
    },
    "metas": {
@@ -1774,13 +1799,14 @@
      "DDS": 23,
      "UFLUC": 8,
      "DW": 17,
-     "CH": 50,
+     "CH": 49,
      "DDF": 26,
      "WOF": 24,
      "ACAD": 13,
      "URBF": 8
     },
-    "gana": "CH"
+    "gana": "CH",
+    "final": true
    },
    "meta_va": {
     "ACAD": 13,
@@ -1799,6 +1825,165 @@
     "SR": 0,
     "URBF": 8,
     "WOF": 24
+   },
+   "organizadores_final": true,
+   "premios_semana": {
+    "figura": [
+     "Dios",
+     90800
+    ],
+    "revelacion": [
+     "DEATH ROW",
+     24750
+    ],
+    "servidor": [
+     "FFA",
+     104
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30",
+   "inicio": "2026-11-30T16:00:00Z",
+   "fin": "2026-12-07T16:00:00Z",
+   "temporada": "prueba",
+   "sorteado": "2026-11-30T16:23:36Z",
+   "sv": {
+    "CHZ": 2,
+    "DW": 0.5,
+    "FFA": 2.25,
+    "CH": 2.25,
+    "DDS": 2.25,
+    "CEU": 1,
+    "WOF": 1.5,
+    "URBF": 1.5,
+    "SR": 1,
+    "FDS": 1.5,
+    "UFLUC": 1.5,
+    "DDF": 2,
+    "DRA": 1,
+    "FFS": 1.5,
+    "SGR": 1,
+    "ACAD": 2.25,
+    "LKR": 1,
+    "FRZ": 1.5,
+    "FVS": 1.5
+   },
+   "dorado": {
+    "sv": "FRZ",
+    "desde": "2026-12-04T05:00:00Z"
+   },
+   "guerra": {
+    "pares": [
+     [
+      "DW",
+      "CHZ"
+     ],
+     [
+      "UFLUC",
+      "URBF"
+     ],
+     [
+      "DDS",
+      "FFS"
+     ],
+     [
+      "SR",
+      "FVS"
+     ],
+     [
+      "ACAD",
+      "WOF"
+     ],
+     [
+      "LKR",
+      "CH"
+     ],
+     [
+      "FDS",
+      "FRZ"
+     ],
+     [
+      "DDF",
+      "DRA"
+     ],
+     [
+      "CEU",
+      "SGR"
+     ]
+    ]
+   },
+   "metas": {
+    "ACAD": 34,
+    "CEU": 20,
+    "CH": 50,
+    "CHZ": 8,
+    "DDF": 31,
+    "DDS": 23,
+    "DRA": 8,
+    "DW": 14,
+    "FDS": 16,
+    "FFA": 99,
+    "FFS": 8,
+    "FRZ": 20,
+    "FVS": 8,
+    "LKR": 30,
+    "SGR": 19,
+    "SR": 18,
+    "UFLUC": 12,
+    "URBF": 23,
+    "WOF": 34
+   },
+   "copa": {
+    "org": "ajoel08",
+    "clave": "ajoel08"
+   },
+   "premios": {
+    "DDS": [
+     "guerra"
+    ],
+    "ACAD": [
+     "guerra"
+    ],
+    "URBF": [
+     "guerra"
+    ],
+    "FRZ": [
+     "guerra"
+    ],
+    "FFA": [
+     "guerra"
+    ],
+    "CH": [
+     "semillero"
+    ]
+   },
+   "organizadores": [],
+   "semillero": {
+    "nuevos": {},
+    "gente": {},
+    "gana": null
+   },
+   "meta_va": {
+    "ACAD": 0,
+    "CEU": 0,
+    "CH": 0,
+    "CHZ": 0,
+    "DDF": 0,
+    "DDS": 0,
+    "DRA": 0,
+    "DW": 0,
+    "FDS": 0,
+    "FFA": 0,
+    "FFS": 0,
+    "FRZ": 0,
+    "FVS": 0,
+    "LKR": 0,
+    "SGR": 0,
+    "SR": 0,
+    "UFLUC": 0,
+    "URBF": 0,
+    "WOF": 0
    }
   }
  ]

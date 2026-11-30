@@ -96,6 +96,27 @@
      ]
     ],
     [
+     "OG",
+     1201,
+     36,
+     0,
+     2,
+     [
+      [
+       8,
+       "Ariaxer"
+      ],
+      [
+       12,
+       "Xervoe"
+      ],
+      [
+       9,
+       "Pcyka"
+      ]
+     ]
+    ],
+    [
      "mats",
      1191,
      30,
@@ -180,6 +201,27 @@
      ]
     ],
     [
+     "Dios",
+     1162,
+     44,
+     0,
+     0,
+     [
+      [
+       -20,
+       "MTZ"
+      ],
+      [
+       13,
+       "1200"
+      ],
+      [
+       8,
+       "ONZASS"
+      ]
+     ]
+    ],
+    [
      "Abyssus",
      1162,
      27,
@@ -241,6 +283,31 @@
        "Galaby"
       ]
      ]
+    ]
+   ]
+  ],
+  [
+   [
+    [
+     "Hassan",
+     1148,
+     22,
+     1,
+     2,
+     [
+      [
+       -22,
+       "PichulaMc"
+      ],
+      [
+       12,
+       "Erian"
+      ],
+      [
+       11,
+       "Gocho"
+      ]
+     ]
     ],
     [
      "Liberia",
@@ -283,73 +350,6 @@
        "finn"
       ]
      ]
-    ]
-   ]
-  ],
-  [
-   [
-    [
-     "OG",
-     1201,
-     36,
-     0,
-     2,
-     [
-      [
-       8,
-       "Ariaxer"
-      ],
-      [
-       12,
-       "Xervoe"
-      ],
-      [
-       9,
-       "Pcyka"
-      ]
-     ]
-    ],
-    [
-     "Dios",
-     1162,
-     44,
-     0,
-     0,
-     [
-      [
-       -20,
-       "MTZ"
-      ],
-      [
-       13,
-       "1200"
-      ],
-      [
-       8,
-       "ONZASS"
-      ]
-     ]
-    ],
-    [
-     "Hassan",
-     1148,
-     22,
-     1,
-     2,
-     [
-      [
-       -22,
-       "PichulaMc"
-      ],
-      [
-       12,
-       "Erian"
-      ],
-      [
-       11,
-       "Gocho"
-      ]
-     ]
     ],
     [
      "Chase",
@@ -390,6 +390,27 @@
       [
        12,
        "NITO NANEL 🇵🇪"
+      ]
+     ]
+    ],
+    [
+     "19 FLEIVA WACK",
+     1125,
+     18,
+     1,
+     1,
+     [
+      [
+       7,
+       "Dominick"
+      ],
+      [
+       12,
+       "Adriagner"
+      ],
+      [
+       7,
+       "Number VE"
       ]
      ]
     ],
@@ -499,6 +520,27 @@
      ]
     ],
     [
+     "Colesito",
+     1107,
+     48,
+     1,
+     0,
+     [
+      [
+       -7,
+       "Panchok"
+      ],
+      [
+       6,
+       "Dominick"
+      ],
+      [
+       14,
+       "EIDP"
+      ]
+     ]
+    ],
+    [
      "BTRX",
      1107,
      31,
@@ -560,74 +602,11 @@
        "Crk"
       ]
      ]
-    ],
-    [
-     "Makmah",
-     1049,
-     145,
-     3,
-     2,
-     [
-      [
-       -17,
-       "Xervoe"
-      ],
-      [
-       -17,
-       "Masino"
-      ],
-      [
-       12,
-       "Dynoco"
-      ]
-     ]
     ]
    ]
   ],
   [
    [
-    [
-     "19 FLEIVA WACK",
-     1125,
-     18,
-     1,
-     1,
-     [
-      [
-       7,
-       "Dominick"
-      ],
-      [
-       12,
-       "Adriagner"
-      ],
-      [
-       7,
-       "Number VE"
-      ]
-     ]
-    ],
-    [
-     "Colesito",
-     1107,
-     48,
-     1,
-     0,
-     [
-      [
-       -7,
-       "Panchok"
-      ],
-      [
-       6,
-       "Dominick"
-      ],
-      [
-       14,
-       "EIDP"
-      ]
-     ]
-    ],
     [
      "MTZ",
      1098,
@@ -709,6 +688,27 @@
       [
        11,
        "Evangeline"
+      ]
+     ]
+    ],
+    [
+     "Snow",
+     1090,
+     33,
+     2,
+     2,
+     [
+      [
+       -7,
+       "Oasis"
+      ],
+      [
+       10,
+       "LRS"
+      ],
+      [
+       17,
+       "JOSHU"
       ]
      ]
     ],
@@ -839,6 +839,48 @@
      ]
     ],
     [
+     "Geoka",
+     1081,
+     31,
+     2,
+     1,
+     [
+      [
+       21,
+       "MCO"
+      ],
+      [
+       15,
+       "Salmón"
+      ],
+      [
+       15,
+       "Dynoco"
+      ]
+     ]
+    ],
+    [
+     "Marto AR",
+     1080,
+     7,
+     2,
+     1,
+     [
+      [
+       19,
+       "MTZ"
+      ],
+      [
+       13,
+       "ONZASS"
+      ],
+      [
+       15,
+       "Kuni"
+      ]
+     ]
+    ],
+    [
      "Deluxe",
      1079,
      17,
@@ -965,6 +1007,27 @@
      ]
     ],
     [
+     "JOSHU",
+     1065,
+     6,
+     2,
+     0,
+     [
+      [
+       -17,
+       "Snow"
+      ],
+      [
+       23,
+       "Over"
+      ],
+      [
+       14,
+       "tommyhilfiger1312🇾🇹"
+      ]
+     ]
+    ],
+    [
      "Tam",
      1061,
      20,
@@ -1049,6 +1112,27 @@
      ]
     ],
     [
+     "Masino",
+     1054,
+     21,
+     2,
+     0,
+     [
+      [
+       -19,
+       "Sosa"
+      ],
+      [
+       17,
+       "Makmah"
+      ],
+      [
+       14,
+       "SNK🇻🇪"
+      ]
+     ]
+    ],
+    [
      "Prosu",
      1054,
      15,
@@ -1066,6 +1150,27 @@
       [
        -21,
        "Road"
+      ]
+     ]
+    ],
+    [
+     "Xervoe",
+     1054,
+     13,
+     2,
+     0,
+     [
+      [
+       -19,
+       "Adriagner"
+      ],
+      [
+       -12,
+       "OG"
+      ],
+      [
+       13,
+       "Mito"
       ]
      ]
     ],
@@ -1133,6 +1238,27 @@
      ]
     ],
     [
+     "Molusco",
+     1051,
+     32,
+     2,
+     0,
+     [
+      [
+       16,
+       "Kochi"
+      ],
+      [
+       -18,
+       "Itohimo"
+      ],
+      [
+       12,
+       "OKAM"
+      ]
+     ]
+    ],
+    [
      "Ezze",
      1051,
      8,
@@ -1173,197 +1299,29 @@
        "Bloody"
       ]
      ]
-    ],
-    [
-     "AbrahamH",
-     1046,
-     16,
-     3,
-     2,
-     [
-      [
-       -19,
-       "Kuni"
-      ],
-      [
-       13,
-       "Tayo"
-      ],
-      [
-       18,
-       "NXUZ"
-      ]
-     ]
-    ],
-    [
-     "Assuan",
-     1046,
-     11,
-     3,
-     2,
-     [
-      [
-       -19,
-       "MAKMAH - LEITER - ZAFE"
-      ],
-      [
-       -11,
-       "Over"
-      ],
-      [
-       15,
-       "Magic"
-      ]
-     ]
-    ],
-    [
-     "Deko",
-     1038,
-     8,
-     3,
-     2,
-     [
-      [
-       -17,
-       "Snow"
-      ],
-      [
-       -18,
-       "Valen"
-      ],
-      [
-       16,
-       "Geoka"
-      ]
-     ]
-    ],
-    [
-     "Kochi",
-     1028,
-     16,
-     3,
-     1,
-     [
-      [
-       -16,
-       "Molusco"
-      ],
-      [
-       -22,
-       "Drexx"
-      ],
-      [
-       9,
-       "Dominick"
-      ]
-     ]
-    ],
-    [
-     "NXUZ",
-     990,
-     92,
-     4,
-     2,
-     [
-      [
-       -19,
-       "Cronox"
-      ],
-      [
-       -19,
-       "Ariaxer"
-      ],
-      [
-       -18,
-       "mito del coito 🇵🇦"
-      ]
-     ]
     ]
    ]
   ],
   [
    [
     [
-     "Snow",
-     1090,
-     33,
-     2,
+     "Makmah",
+     1049,
+     145,
+     3,
      2,
      [
       [
-       -7,
-       "Oasis"
+       -17,
+       "Xervoe"
       ],
       [
-       10,
-       "LRS"
-      ],
-      [
-       17,
-       "JOSHU"
-      ]
-     ]
-    ],
-    [
-     "Geoka",
-     1081,
-     31,
-     2,
-     1,
-     [
-      [
-       21,
-       "MCO"
-      ],
-      [
-       15,
-       "Salmón"
-      ],
-      [
-       15,
-       "Dynoco"
-      ]
-     ]
-    ],
-    [
-     "Masino",
-     1054,
-     21,
-     2,
-     0,
-     [
-      [
-       -19,
-       "Sosa"
-      ],
-      [
-       17,
-       "Makmah"
-      ],
-      [
-       14,
-       "SNK🇻🇪"
-      ]
-     ]
-    ],
-    [
-     "Molusco",
-     1051,
-     32,
-     2,
-     0,
-     [
-      [
-       16,
-       "Kochi"
-      ],
-      [
-       -18,
-       "Itohimo"
+       -17,
+       "Masino"
       ],
       [
        12,
-       "OKAM"
+       "Dynoco"
       ]
      ]
     ],
@@ -1410,6 +1368,27 @@
      ]
     ],
     [
+     "TøKīØ🦠🧠",
+     1047,
+     30,
+     3,
+     2,
+     [
+      [
+       23,
+       "Dios"
+      ],
+      [
+       15,
+       "MaYeuTyK"
+      ],
+      [
+       11,
+       "Dominick"
+      ]
+     ]
+    ],
+    [
      "Provenza",
      1047,
      24,
@@ -1427,6 +1406,48 @@
       [
        14,
        "JEIXDER"
+      ]
+     ]
+    ],
+    [
+     "AbrahamH",
+     1046,
+     16,
+     3,
+     2,
+     [
+      [
+       -19,
+       "Kuni"
+      ],
+      [
+       13,
+       "Tayo"
+      ],
+      [
+       18,
+       "NXUZ"
+      ]
+     ]
+    ],
+    [
+     "Assuan",
+     1046,
+     11,
+     3,
+     2,
+     [
+      [
+       -19,
+       "MAKMAH - LEITER - ZAFE"
+      ],
+      [
+       -11,
+       "Over"
+      ],
+      [
+       15,
+       "Magic"
       ]
      ]
     ],
@@ -1469,6 +1490,48 @@
       [
        17,
        "Konan"
+      ]
+     ]
+    ],
+    [
+     "Deko",
+     1038,
+     8,
+     3,
+     2,
+     [
+      [
+       -17,
+       "Snow"
+      ],
+      [
+       -18,
+       "Valen"
+      ],
+      [
+       16,
+       "Geoka"
+      ]
+     ]
+    ],
+    [
+     "Senticide",
+     1038,
+     8,
+     3,
+     2,
+     [
+      [
+       14,
+       "Monet"
+      ],
+      [
+       13,
+       "EmiZor"
+      ],
+      [
+       15,
+       "MaYeuTyK"
       ]
      ]
     ],
@@ -1616,6 +1679,27 @@
       [
        15,
        "TEGO"
+      ]
+     ]
+    ],
+    [
+     "Kochi",
+     1028,
+     16,
+     3,
+     1,
+     [
+      [
+       -16,
+       "Molusco"
+      ],
+      [
+       -22,
+       "Drexx"
+      ],
+      [
+       9,
+       "Dominick"
       ]
      ]
     ],
@@ -1809,6 +1893,27 @@
      ]
     ],
     [
+     "Monet",
+     1014,
+     18,
+     3,
+     0,
+     [
+      [
+       -10,
+       "Dios"
+      ],
+      [
+       14,
+       "Drexx"
+      ],
+      [
+       17,
+       "Lilñaño"
+      ]
+     ]
+    ],
+    [
      "Xubaru",
      1012,
      16,
@@ -1935,6 +2040,27 @@
      ]
     ],
     [
+     "Lilñaño",
+     1007,
+     16,
+     3,
+     0,
+     [
+      [
+       -17,
+       "Monet"
+      ],
+      [
+       15,
+       "AbrahamSRRL"
+      ],
+      [
+       24,
+       "mats"
+      ]
+     ]
+    ],
+    [
      "Aldre",
      1006,
      9,
@@ -2040,6 +2166,27 @@
      ]
     ],
     [
+     "Sosa",
+     1002,
+     6,
+     3,
+     0,
+     [
+      [
+       -15,
+       "Sakro"
+      ],
+      [
+       19,
+       "Masino"
+      ],
+      [
+       18,
+       "Adriagner"
+      ]
+     ]
+    ],
+    [
      "Mc arepa",
      1000,
      15,
@@ -2101,90 +2248,6 @@
        "mats"
       ]
      ]
-    ],
-    [
-     "Mito",
-     997,
-     66,
-     4,
-     2,
-     [
-      [
-       -13,
-       "Xervoe"
-      ],
-      [
-       16,
-       "Leonart"
-      ],
-      [
-       -14,
-       "EIDP"
-      ]
-     ]
-    ],
-    [
-     "Dynoco",
-     994,
-     21,
-     4,
-     2,
-     [
-      [
-       16,
-       "compare"
-      ],
-      [
-       -12,
-       "Makmah"
-      ],
-      [
-       -15,
-       "Geoka"
-      ]
-     ]
-    ],
-    [
-     "Soulb",
-     985,
-     48,
-     4,
-     2,
-     [
-      [
-       -19,
-       "MaYeuTyK"
-      ],
-      [
-       -17,
-       "Mito"
-      ],
-      [
-       -22,
-       "EmiZor"
-      ]
-     ]
-    ],
-    [
-     "Leonart",
-     981,
-     17,
-     4,
-     1,
-     [
-      [
-       -16,
-       "Mito"
-      ],
-      [
-       -11,
-       "Dios"
-      ],
-      [
-       -19,
-       "Monet"
-      ]
-     ]
     ]
    ]
   ],
@@ -2229,48 +2292,6 @@
       [
        16,
        "Mc Glock"
-      ]
-     ]
-    ],
-    [
-     "TøKīØ🦠🧠",
-     1047,
-     30,
-     3,
-     2,
-     [
-      [
-       23,
-       "Dios"
-      ],
-      [
-       15,
-       "MaYeuTyK"
-      ],
-      [
-       11,
-       "Dominick"
-      ]
-     ]
-    ],
-    [
-     "Senticide",
-     1038,
-     8,
-     3,
-     2,
-     [
-      [
-       14,
-       "Monet"
-      ],
-      [
-       13,
-       "EmiZor"
-      ],
-      [
-       15,
-       "MaYeuTyK"
       ]
      ]
     ],
@@ -2516,27 +2537,6 @@
      ]
     ],
     [
-     "Monet",
-     1014,
-     18,
-     3,
-     0,
-     [
-      [
-       -10,
-       "Dios"
-      ],
-      [
-       14,
-       "Drexx"
-      ],
-      [
-       17,
-       "Lilñaño"
-      ]
-     ]
-    ],
-    [
      "MALBORO",
      1013,
      3,
@@ -2554,27 +2554,6 @@
       [
        14,
        "Joshema"
-      ]
-     ]
-    ],
-    [
-     "Lilñaño",
-     1007,
-     16,
-     3,
-     0,
-     [
-      [
-       -17,
-       "Monet"
-      ],
-      [
-       15,
-       "AbrahamSRRL"
-      ],
-      [
-       24,
-       "mats"
       ]
      ]
     ],
@@ -2765,7 +2744,7 @@
      ]
     ],
     [
-     "martines",
+     "MARTINES",
      998,
      2,
      4,
@@ -2778,6 +2757,27 @@
       [
        16,
        "Shikamarus"
+      ]
+     ]
+    ],
+    [
+     "Mito",
+     997,
+     66,
+     4,
+     2,
+     [
+      [
+       -13,
+       "Xervoe"
+      ],
+      [
+       16,
+       "Leonart"
+      ],
+      [
+       -14,
+       "EIDP"
       ]
      ]
     ],
@@ -2887,6 +2887,27 @@
      ]
     ],
     [
+     "Dynoco",
+     994,
+     21,
+     4,
+     2,
+     [
+      [
+       16,
+       "compare"
+      ],
+      [
+       -12,
+       "Makmah"
+      ],
+      [
+       -15,
+       "Geoka"
+      ]
+     ]
+    ],
+    [
      "Kuni",
      994,
      11,
@@ -2980,6 +3001,27 @@
       [
        -7,
        "Oasis"
+      ]
+     ]
+    ],
+    [
+     "Julda",
+     992,
+     13,
+     4,
+     2,
+     [
+      [
+       -11,
+       "PichulaMc"
+      ],
+      [
+       -15,
+       "Yeyox"
+      ],
+      [
+       17,
+       "CNC"
       ]
      ]
     ],
@@ -3089,6 +3131,27 @@
      ]
     ],
     [
+     "NXUZ",
+     990,
+     92,
+     4,
+     2,
+     [
+      [
+       -19,
+       "Cronox"
+      ],
+      [
+       -19,
+       "Ariaxer"
+      ],
+      [
+       -18,
+       "mito del coito 🇵🇦"
+      ]
+     ]
+    ],
+    [
      "BENJI 🇵🇪",
      990,
      13,
@@ -3106,6 +3169,27 @@
       [
        18,
        "CrisZJ"
+      ]
+     ]
+    ],
+    [
+     "R-Flow",
+     990,
+     5,
+     4,
+     2,
+     [
+      [
+       -22,
+       "Dominick"
+      ],
+      [
+       15,
+       "Cabece"
+      ],
+      [
+       -13,
+       "MTZ"
       ]
      ]
     ],
@@ -3236,6 +3320,27 @@
      ]
     ],
     [
+     "Soulb",
+     985,
+     48,
+     4,
+     2,
+     [
+      [
+       -19,
+       "MaYeuTyK"
+      ],
+      [
+       -17,
+       "Mito"
+      ],
+      [
+       -22,
+       "EmiZor"
+      ]
+     ]
+    ],
+    [
      "nemmii_as",
      985,
      6,
@@ -3279,6 +3384,27 @@
       [
        -18,
        "Gus"
+      ]
+     ]
+    ],
+    [
+     "Leonart",
+     981,
+     17,
+     4,
+     1,
+     [
+      [
+       -16,
+       "Mito"
+      ],
+      [
+       -11,
+       "Dios"
+      ],
+      [
+       -19,
+       "Monet"
       ]
      ]
     ],
@@ -3548,6 +3674,48 @@
       [
        16,
        "Zaik"
+      ]
+     ]
+    ],
+    [
+     "Lalox",
+     971,
+     6,
+     4,
+     1,
+     [
+      [
+       -15,
+       "Pulido"
+      ],
+      [
+       -18,
+       "Gus"
+      ],
+      [
+       -13,
+       "Flash"
+      ]
+     ]
+    ],
+    [
+     "Drexx",
+     967,
+     41,
+     4,
+     1,
+     [
+      [
+       -10,
+       "Bloody"
+      ],
+      [
+       21,
+       "Prosu"
+      ],
+      [
+       -14,
+       "Monet"
       ]
      ]
     ],
@@ -3972,48 +4140,6 @@
      ]
     ],
     [
-     "Mathhias",
-     948,
-     28,
-     5,
-     2,
-     [
-      [
-       -15,
-       "CrisZJ"
-      ],
-      [
-       -16,
-       "Monet"
-      ],
-      [
-       16,
-       "Dantemx"
-      ]
-     ]
-    ],
-    [
-     "SULTAN",
-     948,
-     6,
-     5,
-     2,
-     [
-      [
-       -8,
-       "OG"
-      ],
-      [
-       -9,
-       "Makmah"
-      ],
-      [
-       -16,
-       "MCNadie"
-      ]
-     ]
-    ],
-    [
      "Dantemx",
      948,
      3,
@@ -4056,27 +4182,6 @@
      ]
     ],
     [
-     "Evangeline",
-     942,
-     10,
-     5,
-     2,
-     [
-      [
-       -14,
-       "Xclusivo"
-      ],
-      [
-       -6,
-       "Panchok"
-      ],
-      [
-       18,
-       "Miniboy"
-      ]
-     ]
-    ],
-    [
      "Akuseru",
      941,
      4,
@@ -4096,95 +4201,11 @@
        "Ezze"
       ]
      ]
-    ],
-    [
-     "Dyzz",
-     940,
-     20,
-     5,
-     2,
-     [
-      [
-       -13,
-       "Julda"
-      ],
-      [
-       -15,
-       "Agente sombra"
-      ],
-      [
-       18,
-       "Verranca"
-      ]
-     ]
-    ],
-    [
-     "OKAM",
-     930,
-     35,
-     5,
-     1,
-     [
-      [
-       -12,
-       "Molusco"
-      ],
-      [
-       -7,
-       "yinn"
-      ],
-      [
-       -17,
-       "LRS"
-      ]
-     ]
     ]
    ]
   ],
   [
    [
-    [
-     "Marto AR",
-     1080,
-     7,
-     2,
-     1,
-     [
-      [
-       19,
-       "MTZ"
-      ],
-      [
-       13,
-       "ONZASS"
-      ],
-      [
-       15,
-       "Kuni"
-      ]
-     ]
-    ],
-    [
-     "JOSHU",
-     1065,
-     6,
-     2,
-     0,
-     [
-      [
-       -17,
-       "Snow"
-      ],
-      [
-       23,
-       "Over"
-      ],
-      [
-       14,
-       "tommyhilfiger1312🇾🇹"
-      ]
-     ]
-    ],
     [
      "Revo",
      1055,
@@ -4203,27 +4224,6 @@
       [
        23,
        "Dios"
-      ]
-     ]
-    ],
-    [
-     "Xervoe",
-     1054,
-     13,
-     2,
-     0,
-     [
-      [
-       -19,
-       "Adriagner"
-      ],
-      [
-       -12,
-       "OG"
-      ],
-      [
-       13,
-       "Mito"
       ]
      ]
     ],
@@ -5323,27 +5323,6 @@
      ]
     ],
     [
-     "Sosa",
-     1002,
-     6,
-     3,
-     0,
-     [
-      [
-       -15,
-       "Sakro"
-      ],
-      [
-       19,
-       "Masino"
-      ],
-      [
-       18,
-       "Adriagner"
-      ]
-     ]
-    ],
-    [
      "Eze",
      1002,
      4,
@@ -6299,27 +6278,6 @@
      ]
     ],
     [
-     "Julda",
-     992,
-     13,
-     4,
-     2,
-     [
-      [
-       -11,
-       "PichulaMc"
-      ],
-      [
-       -15,
-       "Yeyox"
-      ],
-      [
-       17,
-       "CNC"
-      ]
-     ]
-    ],
-    [
      "romeo",
      992,
      2,
@@ -6445,27 +6403,6 @@
       [
        -9,
        "OG"
-      ]
-     ]
-    ],
-    [
-     "R-Flow",
-     990,
-     5,
-     4,
-     2,
-     [
-      [
-       -22,
-       "Dominick"
-      ],
-      [
-       15,
-       "Cabece"
-      ],
-      [
-       -13,
-       "MTZ"
       ]
      ]
     ],
@@ -8144,7 +8081,7 @@
      [
       [
        -16,
-       "martines"
+       "MARTINES"
       ]
      ]
     ],
@@ -9348,27 +9285,6 @@
      ]
     ],
     [
-     "Lalox",
-     971,
-     6,
-     4,
-     1,
-     [
-      [
-       -15,
-       "Pulido"
-      ],
-      [
-       -18,
-       "Gus"
-      ],
-      [
-       -13,
-       "Flash"
-      ]
-     ]
-    ],
-    [
      "Bishop",
      971,
      4,
@@ -9721,27 +9637,6 @@
       [
        -17,
        "ARDEAN"
-      ]
-     ]
-    ],
-    [
-     "Drexx",
-     967,
-     41,
-     4,
-     1,
-     [
-      [
-       -10,
-       "Bloody"
-      ],
-      [
-       21,
-       "Prosu"
-      ],
-      [
-       -14,
-       "Monet"
       ]
      ]
     ],
@@ -10134,6 +10029,48 @@
      ]
     ],
     [
+     "Mathhias",
+     948,
+     28,
+     5,
+     2,
+     [
+      [
+       -15,
+       "CrisZJ"
+      ],
+      [
+       -16,
+       "Monet"
+      ],
+      [
+       16,
+       "Dantemx"
+      ]
+     ]
+    ],
+    [
+     "SULTAN",
+     948,
+     6,
+     5,
+     2,
+     [
+      [
+       -8,
+       "OG"
+      ],
+      [
+       -9,
+       "Makmah"
+      ],
+      [
+       -16,
+       "MCNadie"
+      ]
+     ]
+    ],
+    [
      "crakero",
      946,
      17,
@@ -10260,6 +10197,27 @@
      ]
     ],
     [
+     "Evangeline",
+     942,
+     10,
+     5,
+     2,
+     [
+      [
+       -14,
+       "Xclusivo"
+      ],
+      [
+       -6,
+       "Panchok"
+      ],
+      [
+       18,
+       "Miniboy"
+      ]
+     ]
+    ],
+    [
      "MHS",
      942,
      4,
@@ -10298,6 +10256,27 @@
       [
        17,
        "Gus"
+      ]
+     ]
+    ],
+    [
+     "Dyzz",
+     940,
+     20,
+     5,
+     2,
+     [
+      [
+       -13,
+       "Julda"
+      ],
+      [
+       -15,
+       "Agente sombra"
+      ],
+      [
+       18,
+       "Verranca"
       ]
      ]
     ],
@@ -10487,6 +10466,27 @@
       [
        -15,
        "Molusco"
+      ]
+     ]
+    ],
+    [
+     "OKAM",
+     930,
+     35,
+     5,
+     1,
+     [
+      [
+       -12,
+       "Molusco"
+      ],
+      [
+       -7,
+       "yinn"
+      ],
+      [
+       -17,
+       "LRS"
       ]
      ]
     ],
@@ -10913,792 +10913,8 @@
    ]
   ]
  ],
- "ev_sem": {
-  "0223 🇧🇧": [
-   726
-  ],
-  "1200": [
-   734
-  ],
-  "19 FLEIVA WACK": [
-   729
-  ],
-  "AGUSTÍN51K": [
-   723
-  ],
-  "ALUVION🇨🇱": [
-   723
-  ],
-  "AbrahamH": [
-   714
-  ],
-  "AbrahamSRRL": [
-   697
-  ],
-  "Adriagner": [
-   700,
-   729
-  ],
-  "Agente sombra": [
-   693
-  ],
-  "Agus": [
-   681,
-   689
-  ],
-  "Akuseru": [
-   698
-  ],
-  "Aldre": [
-   693
-  ],
-  "Andres": [
-   681
-  ],
-  "Ariaxer": [
-   728
-  ],
-  "Aritmetico": [
-   681
-  ],
-  "Arven": [
-   700
-  ],
-  "Assuan": [
-   698,
-   731
-  ],
-  "BLITZ": [
-   681,
-   735
-  ],
-  "Bloody": [
-   693,
-   722,
-   727
-  ],
-  "CHAVETO 🇩🇴": [
-   731
-  ],
-  "CJ": [
-   693
-  ],
-  "CNC": [
-   721
-  ],
-  "Cabece": [
-   729
-  ],
-  "Cajita": [
-   712
-  ],
-  "Calíz": [
-   726
-  ],
-  "Chop": [
-   693,
-   696
-  ],
-  "Colesito": [
-   722,
-   731
-  ],
-  "Colesito-Fabris-marcos": [
-   724
-  ],
-  "CrisZJ": [
-   687,
-   700,
-   712,
-   734
-  ],
-  "Crk": [
-   726,
-   729
-  ],
-  "Cronox": [
-   688,
-   728
-  ],
-  "DEATH ROW": [
-   698
-  ],
-  "DELIRANTE": [
-   698
-  ],
-  "DIANA 🇦🇷": [
-   731
-  ],
-  "Dantemx": [
-   694
-  ],
-  "DarnBless": [
-   726,
-   728,
-   731
-  ],
-  "Daulinov": [
-   685
-  ],
-  "Deko": [
-   690
-  ],
-  "Denik": [
-   693
-  ],
-  "Deuxs": [
-   690,
-   698,
-   723,
-   726,
-   735
-  ],
-  "Dios": [
-   685,
-   687,
-   691,
-   696,
-   697,
-   734
-  ],
-  "Dominick": [
-   691,
-   722,
-   729
-  ],
-  "Drakm": [
-   700,
-   726
-  ],
-  "Drexx": [
-   697,
-   722
-  ],
-  "Dynoco": [
-   699,
-   700,
-   721
-  ],
-  "Dyzz": [
-   688
-  ],
-  "EIDP": [
-   688,
-   689,
-   722
-  ],
-  "Eber": [
-   721,
-   731
-  ],
-  "Eclipsito": [
-   722
-  ],
-  "Efimero": [
-   734
-  ],
-  "EmiZor": [
-   692,
-   694,
-   726
-  ],
-  "Erian": [
-   681,
-   690,
-   727
-  ],
-  "Evangeline": [
-   700
-  ],
-  "Flash": [
-   731
-  ],
-  "Flow real": [
-   731
-  ],
-  "Focox": [
-   735
-  ],
-  "Funk🇦🇷": [
-   681
-  ],
-  "Galaby": [
-   699
-  ],
-  "Geoka": [
-   681,
-   685,
-   699,
-   731
-  ],
-  "Geremy": [
-   697
-  ],
-  "Gian": [
-   681,
-   735
-  ],
-  "Gocho": [
-   688
-  ],
-  "Guess": [
-   726,
-   735
-  ],
-  "Gus": [
-   697,
-   712
-  ],
-  "HAT 🇦🇷": [
-   731
-  ],
-  "HJT": [
-   697
-  ],
-  "Hades": [
-   712
-  ],
-  "Inku": [
-   688,
-   689,
-   690
-  ],
-  "Itohimo": [
-   692
-  ],
-  "Ivan": [
-   727
-  ],
-  "JOSHU": [
-   690
-  ],
-  "JULIX": [
-   696
-  ],
-  "Juanpa": [
-   693
-  ],
-  "Julda": [
-   681,
-   688,
-   689,
-   690,
-   693,
-   698,
-   715,
-   721,
-   726
-  ],
-  "Kaizz": [
-   698
-  ],
-  "Keider": [
-   690,
-   728
-  ],
-  "Kochi": [
-   697,
-   734
-  ],
-  "Konan": [
-   689
-  ],
-  "Kourier": [
-   693
-  ],
-  "Kronos 🇲🇽": [
-   731
-  ],
-  "Kuni": [
-   696,
-   714,
-   715,
-   734
-  ],
-  "Kyss": [
-   681
-  ],
-  "LAST": [
-   693,
-   735
-  ],
-  "LMG": [
-   692
-  ],
-  "LRS": [
-   681,
-   688,
-   698,
-   726,
-   735
-  ],
-  "Lalox": [
-   697,
-   714,
-   727,
-   728
-  ],
-  "Launok": [
-   700
-  ],
-  "Leiter": [
-   731
-  ],
-  "Leonart": [
-   694,
-   697,
-   728
-  ],
-  "Leyenda": [
-   722
-  ],
-  "Liberia": [
-   697
-  ],
-  "Lilñaño": [
-   693,
-   696,
-   697
-  ],
-  "LitKunai": [
-   727
-  ],
-  "Lobatn": [
-   721
-  ],
-  "Lord Viruzz": [
-   726
-  ],
-  "Luzzano": [
-   731
-  ],
-  "MAKMAH - LEITER - ZAFE": [
-   731
-  ],
-  "MATITO 🇲🇽": [
-   700
-  ],
-  "MCO": [
-   690,
-   699,
-   726,
-   735
-  ],
-  "MD": [
-   735
-  ],
-  "METRO": [
-   690
-  ],
-  "MTZ": [
-   692,
-   734
-  ],
-  "MaYeuTyK": [
-   691,
-   694,
-   696,
-   700,
-   712,
-   714,
-   722,
-   734
-  ],
-  "Majiztral": [
-   689,
-   722,
-   727
-  ],
-  "Makmah": [
-   681,
-   690,
-   691,
-   698,
-   700,
-   728,
-   731
-  ],
-  "Marto AR": [
-   681,
-   698,
-   734
-  ],
-  "Masino": [
-   700,
-   712
-  ],
-  "Mathhias": [
-   687,
-   694,
-   712
-  ],
-  "Mato 🇧🇴": [
-   714
-  ],
-  "Millonari-O": [
-   735
-  ],
-  "Miniboy": [
-   687,
-   690,
-   691,
-   700
-  ],
-  "Minis": [
-   735
-  ],
-  "Mito": [
-   685,
-   691,
-   693,
-   696,
-   698,
-   699,
-   722,
-   728
-  ],
-  "Molt": [
-   685
-  ],
-  "Molusco": [
-   692
-  ],
-  "Monet": [
-   694,
-   697
-  ],
-  "Mr.Kude": [
-   685,
-   692
-  ],
-  "NC": [
-   688,
-   715,
-   731
-  ],
-  "NXUZ": [
-   687,
-   691,
-   696,
-   700,
-   714,
-   726,
-   727,
-   728
-  ],
-  "Nickinicolebana 🇦🇷": [
-   727
-  ],
-  "Noone": [
-   687
-  ],
-  "Number VE": [
-   729
-  ],
-  "OG": [
-   693,
-   698,
-   726,
-   728
-  ],
-  "OKAM": [
-   688,
-   690,
-   692,
-   693
-  ],
-  "ONZASS": [
-   734
-  ],
-  "Oasis": [
-   681,
-   690,
-   715,
-   735
-  ],
-  "Over": [
-   681,
-   690,
-   698
-  ],
-  "PRAISERIZA": [
-   698
-  ],
-  "Panchok": [
-   722
-  ],
-  "Panchok-bloody-Lisenin": [
-   724
-  ],
-  "Paria": [
-   690,
-   726,
-   731
-  ],
-  "Pcyka": [
-   728
-  ],
-  "PichulaMc": [
-   726
-  ],
-  "Player": [
-   681
-  ],
-  "Prosu": [
-   693,
-   722,
-   727
-  ],
-  "Pulido": [
-   728
-  ],
-  "R-Flow": [
-   729,
-   734
-  ],
-  "Raezer": [
-   685
-  ],
-  "Raxo": [
-   697
-  ],
-  "Rbk": [
-   685
-  ],
-  "Respetadorde mujeres 🇨🇽": [
-   727
-  ],
-  "Rodas": [
-   688
-  ],
-  "Ruvick": [
-   690
-  ],
-  "Ryuk": [
-   714
-  ],
-  "SART🇵🇪": [
-   723
-  ],
-  "SNK🇻🇪": [
-   700
-  ],
-  "SOUTHSIDEFLAVA🇦🇪": [
-   726
-  ],
-  "SULTAN": [
-   690,
-   698
-  ],
-  "Saiko": [
-   723
-  ],
-  "Sakro": [
-   700
-  ],
-  "Salmón": [
-   699,
-   723
-  ],
-  "Sanito": [
-   731
-  ],
-  "Sankabel": [
-   690
-  ],
-  "Saz": [
-   727
-  ],
-  "Selek": [
-   731
-  ],
-  "Senticide": [
-   694
-  ],
-  "Shadow": [
-   712
-  ],
-  "Sin Limites": [
-   685,
-   687,
-   688,
-   689,
-   731,
-   735
-  ],
-  "Skala": [
-   698,
-   712,
-   715
-  ],
-  "Snow": [
-   681,
-   690,
-   735
-  ],
-  "Sosa": [
-   700
-  ],
-  "Soulb": [
-   681,
-   692,
-   699,
-   700,
-   714,
-   731
-  ],
-  "TEGO": [
-   721
-  ],
-  "THO": [
-   731
-  ],
-  "TONY - DARNBLESS": [
-   731
-  ],
-  "TONY - DARNBLESS - THO": [
-   731
-  ],
-  "Tam": [
-   681,
-   727
-  ],
-  "Tayo": [
-   714
-  ],
-  "Teito": [
-   700
-  ],
-  "Thaniel": [
-   689
-  ],
-  "TheOg": [
-   731
-  ],
-  "Tier": [
-   735
-  ],
-  "Tmax Turbo [PN]": [
-   712,
-   734
-  ],
-  "Tony": [
-   731
-  ],
-  "Trelok": [
-   735
-  ],
-  "Tuca": [
-   681
-  ],
-  "TøKīØ🦠🧠": [
-   691,
-   696
-  ],
-  "VR": [
-   722
-  ],
-  "Vandu": [
-   690,
-   698
-  ],
-  "Venus": [
-   699
-  ],
-  "Vilca": [
-   735
-  ],
-  "Volk": [
-   693
-  ],
-  "WAYO": [
-   731
-  ],
-  "Xclusivo": [
-   700
-  ],
-  "Xervoe": [
-   687,
-   690,
-   723,
-   728,
-   729
-  ],
-  "Yeyox": [
-   721
-  ],
-  "Zamo": [
-   723
-  ],
-  "Zignos": [
-   690
-  ],
-  "_Mateo": [
-   693
-  ],
-  "araya": [
-   688,
-   689
-  ],
-  "black live": [
-   734
-  ],
-  "compare": [
-   721,
-   728
-  ],
-  "crakero": [
-   688
-  ],
-  "doble h": [
-   727
-  ],
-  "dxg": [
-   694
-  ],
-  "edilp🇺🇾": [
-   735
-  ],
-  "ikonoxx": [
-   681
-  ],
-  "jazi": [
-   721
-  ],
-  "last-lizenin": [
-   724
-  ],
-  "mats": [
-   696,
-   712
-  ],
-  "mito del coito 🇵🇦": [
-   726
-  ],
-  "replisan": [
-   696
-  ],
-  "romeo": [
-   688
-  ],
-  "tato": [
-   698
-  ],
-  "tierra sin atmosfera": [
-   688
-  ],
-  "tommyhilfiger1312🇾🇹": [
-   690
-  ],
-  "yinn": [
-   681,
-   690
-  ],
-  "z2z": [
-   728
-  ]
- },
- "fin": "2026-11-30T16:00:00Z",
+ "ev_sem": {},
+ "fin": "2026-12-07T16:00:00Z",
  "mejor": {
   ".SosaATR": 3,
   "01\\. 🎤": 0,
@@ -11715,7 +10931,7 @@
   "1200": 11,
   "1200 & Blurryface": 0,
   "19": 5,
-  "19 FLEIVA WACK": 12,
+  "19 FLEIVA WACK": 13,
   "23": 0,
   "27 🇺🇸": 0,
   "7": 0,
@@ -11759,7 +10975,7 @@
   "Andy": 6,
   "Andy MC": 3,
   "Apolo": 0,
-  "Ariaxer": 3,
+  "Ariaxer": 5,
   "Artezzy": 4,
   "Asika": 0,
   "Assuan": 10,
@@ -11787,7 +11003,7 @@
   "Berrun": 8,
   "Bishop": 3,
   "Blaxx": 0,
-  "Bloody": 12,
+  "Bloody": 13,
   "Bludi🇨🇴": 0,
   "Blue": 0,
   "Blurryface": 0,
@@ -11849,7 +11065,7 @@
   "Denik": 3,
   "Desio": 5,
   "Desu": 0,
-  "Deuxs": 4,
+  "Deuxs": 5,
   "Dev": 0,
   "Dinamight": 0,
   "Dios": 17,
@@ -11857,13 +11073,13 @@
   "Dominick": 6,
   "Drelain": 0,
   "Drexc": 0,
-  "Drexx": 3,
+  "Drexx": 4,
   "Drezz🇵🇪": 0,
   "Drope": 0,
   "Dynoco": 7,
   "Dyzz": 4,
   "EGI": 0,
-  "EIDP": 7,
+  "EIDP": 8,
   "EL MOTOR V8 & 🇨🇴": 0,
   "ELPIBEOSIRIS": 0,
   "EMMY": 0,
@@ -11926,13 +11142,13 @@
   "GS🇦🇷": 0,
   "Galileo": 0,
   "Garxzii": 3,
-  "Geoka": 9,
+  "Geoka": 10,
   "Gero": 0,
   "Gerox": 0,
   "Ghost": 0,
   "Gian": 3,
   "Global Hustler": 0,
-  "Gocho": 6,
+  "Gocho": 8,
   "Gonorrea": 0,
   "Goohan MVP": 0,
   "Gosu Z": 0,
@@ -11978,7 +11194,7 @@
   "JJ": 8,
   "JL": 0,
   "JOACO 🇨🇱": 0,
-  "JOSHU": 0,
+  "JOSHU": 9,
   "JUANAN🇦🇷": 0,
   "JULIX": 3,
   "Jayden": 0,
@@ -11993,6 +11209,7 @@
   "Jotap": 0,
   "Juanpa": 10,
   "Juasmio": 11,
+  "Julda": 5,
   "Julix🇧🇴": 6,
   "Jult": 4,
   "Jupiter": 5,
@@ -12048,7 +11265,7 @@
   "LUIS": 3,
   "LUIS 🇦🇷": 0,
   "LV": 3,
-  "Lalox": 0,
+  "Lalox": 4,
   "Lamborguini 🇦🇷": 0,
   "Lambroggini": 7,
   "Launok": 0,
@@ -12059,7 +11276,7 @@
   "Lhyon": 3,
   "Liam": 0,
   "Liberia": 15,
-  "Lilñaño": 4,
+  "Lilñaño": 6,
   "LitKunai": 0,
   "Lord Viruzz": 4,
   "Luay": 0,
@@ -12073,6 +11290,7 @@
   "MAGMAHK": 0,
   "MALBORO": 3,
   "MANU": 0,
+  "MARTINES": 3,
   "MAT MC": 0,
   "MATICERNA": 5,
   "MATUK 🇦🇷": 3,
@@ -12088,7 +11306,7 @@
   "MHS": 0,
   "MOTOR V8 & 🇨🇴": 0,
   "MR.LABURO🇨🇴": 0,
-  "MTZ": 10,
+  "MTZ": 11,
   "MZK": 0,
   "MaYeuTyK": 6,
   "Mad dog": 0,
@@ -12102,8 +11320,8 @@
   "Marcos": 8,
   "Mark98": 8,
   "Marley🇦🇷": 3,
-  "Marto AR": 0,
-  "Masino": 8,
+  "Marto AR": 10,
+  "Masino": 9,
   "Mathhias": 7,
   "Matias": 0,
   "Matito🇧🇴": 3,
@@ -12124,12 +11342,12 @@
   "Mito": 8,
   "Mochi DG": 0,
   "Molt": 0,
-  "Molusco": 8,
+  "Molusco": 9,
   "Monamay": 0,
-  "Monet": 5,
+  "Monet": 6,
   "Mosquitrap 🦟": 12,
   "Motera": 17,
-  "Mr.Kude": 4,
+  "Mr.Kude": 5,
   "Musicdum": 0,
   "MvA": 0,
   "N1k": 0,
@@ -12158,7 +11376,7 @@
   "Number Laden 🇸🇦": 0,
   "Number VE": 3,
   "OEP": 0,
-  "OG": 16,
+  "OG": 17,
   "OKAM": 8,
   "OMEGAX": 0,
   "ONDADISKO": 0,
@@ -12194,7 +11412,7 @@
   "PichulaMc": 13,
   "Pipe": 0,
   "Pipelindo🇨🇴": 3,
-  "Player": 4,
+  "Player": 5,
   "Polosport": 6,
   "Pomberito": 9,
   "Poxe 🇵🇪": 0,
@@ -12203,6 +11421,7 @@
   "Prosu": 11,
   "Provenza": 8,
   "QUEEN": 0,
+  "R-Flow": 5,
   "RAGE BAIT": 0,
   "RAIBLES": 0,
   "RC🇲🇽": 0,
@@ -12263,7 +11482,7 @@
   "Scot": 2,
   "Scritura": 2,
   "Selek": 0,
-  "Senticide": 5,
+  "Senticide": 8,
   "Sexo": 0,
   "Shadow": 3,
   "Shitka": 0,
@@ -12275,12 +11494,12 @@
   "Skratch": 0,
   "Slasher": 0,
   "Snake": 3,
-  "Snow": 8,
+  "Snow": 11,
   "Soft": 0,
   "Sol 2da 🇵🇪": 0,
   "Sombra": 0,
   "Soneto": 3,
-  "Sosa": 0,
+  "Sosa": 6,
   "Soulb": 7,
   "Spartan": 0,
   "Steven🇨🇴": 0,
@@ -12310,7 +11529,7 @@
   "Trot & Martines": 0,
   "Tuca": 14,
   "Tusicario": 0,
-  "TøKīØ🦠🧠": 7,
+  "TøKīØ🦠🧠": 8,
   "UDDIZIM": 0,
   "Under": 4,
   "Urbana JJ 🇻🇪": 0,
@@ -12337,7 +11556,7 @@
   "Warap": 0,
   "Warriorvid": 0,
   "Xclusivo": 8,
-  "Xervoe": 0,
+  "Xervoe": 9,
   "Xowee": 0,
   "Xplicit": 3,
   "Xubaru": 8,
@@ -12373,6 +11592,7 @@
   "botrax": 0,
   "cardozo": 0,
   "chekialo 🇧🇯": 0,
+  "compare": 2,
   "crakero": 5,
   "criz": 0,
   "desaparecido": 0,
@@ -12401,8 +11621,7 @@
   "lykan": 0,
   "maRIHUANATICO": 0,
   "maldita enfermedad": 0,
-  "martines": 3,
-  "mats": 16,
+  "mats": 17,
   "melomaniaco": 0,
   "melztube": 0,
   "nebu": 0,
@@ -12452,7 +11671,7 @@
   "1200": 2,
   "1200 & Blurryface": 5,
   "19": 4,
-  "19 FLEIVA WACK": 2,
+  "19 FLEIVA WACK": 1,
   "23": 5,
   "27 🇺🇸": 5,
   "7": 5,
@@ -12473,7 +11692,7 @@
   "AREZ": 5,
   "ASUKA": 5,
   "Abraham": 4,
-  "AbrahamH": 2,
+  "AbrahamH": 3,
   "Aby": 5,
   "Abyssus": 0,
   "Acry": 5,
@@ -12499,7 +11718,7 @@
   "Ariaxer": 4,
   "Artezzy": 4,
   "Asika": 5,
-  "Assuan": 2,
+  "Assuan": 3,
   "Astral": 5,
   "Axinu": 5,
   "BELIKKO": 5,
@@ -12558,7 +11777,7 @@
   "Ciro": 5,
   "Clitax": 5,
   "Cody🇺🇸": 5,
-  "Colesito": 2,
+  "Colesito": 1,
   "Colo": 5,
   "Corvo": 4,
   "CrisZJ": 4,
@@ -12580,7 +11799,7 @@
   "David": 5,
   "David CM": 5,
   "Dcet": 5,
-  "Deko": 2,
+  "Deko": 3,
   "Delux": 2,
   "Deluxe": 2,
   "Denik": 5,
@@ -12589,16 +11808,16 @@
   "Deuxs": 4,
   "Dev": 5,
   "Dinamight": 5,
-  "Dios": 1,
+  "Dios": 0,
   "Dm🇵🇪": 5,
   "Dominick": 5,
   "Drelain": 5,
   "Drexc": 5,
-  "Drexx": 5,
+  "Drexx": 4,
   "Drezz🇵🇪": 5,
   "Drope": 5,
-  "Dynoco": 3,
-  "Dyzz": 4,
+  "Dynoco": 4,
+  "Dyzz": 5,
   "EGI": 5,
   "EIDP": 3,
   "EL MOTOR V8 & 🇨🇴": 5,
@@ -12624,7 +11843,7 @@
   "Erik": 5,
   "Erizo": 5,
   "Eseeka": 5,
-  "Evangeline": 4,
+  "Evangeline": 5,
   "Eze": 5,
   "Ezias🥈✒️🧢🐍": 5,
   "Ezze": 2,
@@ -12663,7 +11882,7 @@
   "GS🇦🇷": 5,
   "Galileo": 5,
   "Garxzii": 4,
-  "Geoka": 3,
+  "Geoka": 2,
   "Gero": 5,
   "Gerox": 5,
   "Ghost": 5,
@@ -12715,7 +11934,7 @@
   "JJ": 3,
   "JL": 5,
   "JOACO 🇨🇱": 5,
-  "JOSHU": 5,
+  "JOSHU": 2,
   "JUANAN🇦🇷": 5,
   "JULIX": 4,
   "Jayden": 5,
@@ -12730,6 +11949,7 @@
   "Jotap": 5,
   "Juanpa": 2,
   "Juasmio": 2,
+  "Julda": 4,
   "Julix🇧🇴": 3,
   "Jult": 4,
   "Jupiter": 4,
@@ -12751,7 +11971,7 @@
   "Khalil": 5,
   "King": 5,
   "Kminant": 5,
-  "Kochi": 2,
+  "Kochi": 3,
   "Kochi2011": 4,
   "Koffi": 5,
   "Konan": 5,
@@ -12785,18 +12005,18 @@
   "LUIS": 4,
   "LUIS 🇦🇷": 5,
   "LV": 5,
-  "Lalox": 5,
+  "Lalox": 4,
   "Lamborguini 🇦🇷": 5,
   "Lambroggini": 3,
   "Launok": 5,
   "Lautaro la sinceridad 🇨🇨": 4,
   "Left🇺🇾": 5,
-  "Leonart": 3,
+  "Leonart": 4,
   "Leyenda": 5,
   "Lhyon": 4,
   "Liam": 5,
-  "Liberia": 0,
-  "Lilñaño": 4,
+  "Liberia": 1,
+  "Lilñaño": 3,
   "LitKunai": 5,
   "Lord Viruzz": 4,
   "Luay": 5,
@@ -12810,6 +12030,7 @@
   "MAGMAHK": 5,
   "MALBORO": 4,
   "MANU": 5,
+  "MARTINES": 4,
   "MAT MC": 5,
   "MATICERNA": 4,
   "MATUK 🇦🇷": 4,
@@ -12832,16 +12053,16 @@
   "Magic": 5,
   "Mail O": 5,
   "Majiztral": 2,
-  "Makmah": 1,
+  "Makmah": 3,
   "Malva": 5,
   "Manolito🇨🇴": 5,
   "Manteca mantecosa 🇨🇾": 5,
   "Marcos": 3,
   "Mark98": 3,
   "Marley🇦🇷": 4,
-  "Marto AR": 5,
-  "Masino": 3,
-  "Mathhias": 4,
+  "Marto AR": 2,
+  "Masino": 2,
+  "Mathhias": 5,
   "Matias": 5,
   "Matito🇧🇴": 4,
   "Mato 🇧🇴": 5,
@@ -12858,12 +12079,12 @@
   "Miniboy": 5,
   "Minis": 5,
   "Misterioso": 5,
-  "Mito": 3,
+  "Mito": 4,
   "Mochi DG": 5,
   "Molt": 5,
-  "Molusco": 3,
+  "Molusco": 2,
   "Monamay": 5,
-  "Monet": 4,
+  "Monet": 3,
   "Mosquitrap 🦟": 1,
   "Motera": 0,
   "Mr.Kude": 4,
@@ -12876,7 +12097,7 @@
   "NILS": 5,
   "NIT NATION": 5,
   "NOON🇵🇪": 5,
-  "NXUZ": 2,
+  "NXUZ": 4,
   "NYCO": 5,
   "Nain sdp": 5,
   "Nairda": 5,
@@ -12895,8 +12116,8 @@
   "Number Laden 🇸🇦": 5,
   "Number VE": 5,
   "OEP": 5,
-  "OG": 1,
-  "OKAM": 4,
+  "OG": 0,
+  "OKAM": 5,
   "OMEGAX": 5,
   "ONDADISKO": 5,
   "ONZASS": 4,
@@ -12940,6 +12161,7 @@
   "Prosu": 2,
   "Provenza": 3,
   "QUEEN": 5,
+  "R-Flow": 4,
   "RAGE BAIT": 5,
   "RAIBLES": 5,
   "RC🇲🇽": 5,
@@ -12987,7 +12209,7 @@
   "SOL": 3,
   "SONIC_DORADITO": 5,
   "SUDAKA🇦🇷": 5,
-  "SULTAN": 4,
+  "SULTAN": 5,
   "SYEPORUTE 🏴‍☠️": 5,
   "Sadik": 2,
   "Saiko": 3,
@@ -13000,7 +12222,7 @@
   "Scot": 5,
   "Scritura": 5,
   "Selek": 5,
-  "Senticide": 4,
+  "Senticide": 3,
   "Sexo": 5,
   "Shadow": 5,
   "Shitka": 5,
@@ -13012,13 +12234,13 @@
   "Skratch": 5,
   "Slasher": 5,
   "Snake": 4,
-  "Snow": 3,
+  "Snow": 2,
   "Soft": 5,
   "Sol 2da 🇵🇪": 5,
   "Sombra": 5,
   "Soneto": 4,
-  "Sosa": 5,
-  "Soulb": 3,
+  "Sosa": 3,
+  "Soulb": 4,
   "Spartan": 5,
   "Steven🇨🇴": 5,
   "Stt🇮🇨": 5,
@@ -13047,7 +12269,7 @@
   "Trot & Martines": 5,
   "Tuca": 1,
   "Tusicario": 5,
-  "TøKīØ🦠🧠": 4,
+  "TøKīØ🦠🧠": 3,
   "UDDIZIM": 5,
   "Under": 4,
   "Urbana JJ 🇻🇪": 5,
@@ -13074,7 +12296,7 @@
   "Warap": 5,
   "Warriorvid": 5,
   "Xclusivo": 3,
-  "Xervoe": 5,
+  "Xervoe": 2,
   "Xowee": 5,
   "Xplicit": 5,
   "Xubaru": 3,
@@ -13110,6 +12332,7 @@
   "botrax": 5,
   "cardozo": 5,
   "chekialo 🇧🇯": 5,
+  "compare": 5,
   "crakero": 5,
   "criz": 5,
   "desaparecido": 5,
@@ -13138,7 +12361,6 @@
   "lykan": 5,
   "maRIHUANATICO": 5,
   "maldita enfermedad": 5,
-  "martines": 4,
   "mats": 0,
   "melomaniaco": 5,
   "melztube": 5,
@@ -13169,7 +12391,7 @@
   "xd": 5,
   "xeus": 5,
   "xz": 5,
-  "yinn": 0,
+  "yinn": 1,
   "🏳️‍⚧️ VEPG 🏳️‍⚧️": 5
  },
  "nombres": [
@@ -13183,2091 +12405,9 @@
  "premio": 500,
  "premio_sub": 150,
  "prov": 5,
- "pts_dia": {
-  "0223 🇧🇧": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   3750,
-   0
-  ],
-  "1200": [
-   0,
-   0,
-   2750,
-   0,
-   0,
-   0,
-   0
-  ],
-  "19 FLEIVA WACK": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   12375
-  ],
-  "AGUSTÍN51K": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   3500,
-   0
-  ],
-  "ALUVION🇨🇱": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   2000,
-   0
-  ],
-  "AbrahamH": [
-   0,
-   0,
-   0,
-   9000,
-   0,
-   0,
-   0
-  ],
-  "AbrahamSRRL": [
-   0,
-   0,
-   3750,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Adriagner": [
-   0,
-   0,
-   0,
-   3750,
-   0,
-   0,
-   5250
-  ],
-  "Agente sombra": [
-   0,
-   2500,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Agus": [
-   2499,
-   10500,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Akuseru": [
-   0,
-   4125,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Aldre": [
-   0,
-   2500,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Andres": [
-   3750,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Ariaxer": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   22500
-  ],
-  "Aritmetico": [
-   3750,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Arven": [
-   0,
-   0,
-   0,
-   1875,
-   0,
-   0,
-   0
-  ],
-  "Assuan": [
-   0,
-   4125,
-   0,
-   0,
-   0,
-   0,
-   17325
-  ],
-  "BLITZ": [
-   7500,
-   0,
-   0,
-   0,
-   0,
-   0,
-   7500
-  ],
-  "Bloody": [
-   0,
-   2625,
-   0,
-   0,
-   0,
-   6000,
-   12750
-  ],
-  "CHAVETO 🇩🇴": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   4125
-  ],
-  "CJ": [
-   0,
-   3333,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "CNC": [
-   0,
-   0,
-   0,
-   0,
-   6600,
-   0,
-   0
-  ],
-  "Cabece": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   3000
-  ],
-  "Cajita": [
-   0,
-   0,
-   2200,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Calíz": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   3750,
-   0
-  ],
-  "Chop": [
-   0,
-   2500,
-   6000,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Colesito": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   7500,
-   25163
-  ],
-  "Colesito-Fabris-marcos": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   2062,
-   0
-  ],
-  "CrisZJ": [
-   10500,
-   0,
-   3795,
-   1875,
-   0,
-   0,
-   0
-  ],
-  "Crk": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   3750,
-   3000
-  ],
-  "Cronox": [
-   15750,
-   0,
-   0,
-   0,
-   0,
-   0,
-   7500
-  ],
-  "DEATH ROW": [
-   0,
-   24750,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "DELIRANTE": [
-   0,
-   4125,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "DIANA 🇦🇷": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   6188
-  ],
-  "Dantemx": [
-   0,
-   0,
-   3300,
-   0,
-   0,
-   0,
-   0
-  ],
-  "DarnBless": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   3750,
-   7875
-  ],
-  "Daulinov": [
-   3300,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Deko": [
-   0,
-   7500,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Denik": [
-   0,
-   2625,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Deuxs": [
-   0,
-   7875,
-   0,
-   0,
-   0,
-   17750,
-   15750
-  ],
-  "Dios": [
-   30525,
-   5500,
-   46275,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Dominick": [
-   0,
-   2000,
-   0,
-   0,
-   0,
-   4500,
-   7500
-  ],
-  "Drakm": [
-   0,
-   0,
-   0,
-   1875,
-   0,
-   5625,
-   0
-  ],
-  "Drexx": [
-   0,
-   0,
-   15750,
-   0,
-   0,
-   3000,
-   0
-  ],
-  "Dynoco": [
-   0,
-   0,
-   0,
-   5175,
-   11550,
-   0,
-   0
-  ],
-  "Dyzz": [
-   3750,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "EIDP": [
-   3750,
-   22500,
-   0,
-   0,
-   0,
-   3000,
-   0
-  ],
-  "Eber": [
-   0,
-   0,
-   0,
-   0,
-   12375,
-   0,
-   6188
-  ],
-  "Eclipsito": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   938,
-   0
-  ],
-  "Efimero": [
-   0,
-   0,
-   1375,
-   0,
-   0,
-   0,
-   0
-  ],
-  "EmiZor": [
-   0,
-   5775,
-   5775,
-   0,
-   0,
-   3750,
-   0
-  ],
-  "Erian": [
-   2499,
-   3750,
-   0,
-   0,
-   0,
-   0,
-   7749
-  ],
-  "Evangeline": [
-   0,
-   0,
-   0,
-   3750,
-   0,
-   0,
-   0
-  ],
-  "Flash": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   12788
-  ],
-  "Flow real": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   4125
-  ],
-  "Focox": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   7500
-  ],
-  "Funk🇦🇷": [
-   15000,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Galaby": [
-   0,
-   0,
-   0,
-   3300,
-   0,
-   0,
-   0
-  ],
-  "Geoka": [
-   8274,
-   0,
-   0,
-   12375,
-   0,
-   0,
-   8250
-  ],
-  "Geremy": [
-   0,
-   0,
-   3750,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Gian": [
-   2499,
-   0,
-   0,
-   0,
-   0,
-   0,
-   7500
-  ],
-  "Gocho": [
-   22500,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Guess": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   7500,
-   7500
-  ],
-  "Gus": [
-   0,
-   0,
-   9700,
-   0,
-   0,
-   0,
-   0
-  ],
-  "HAT 🇦🇷": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   12375
-  ],
-  "HJT": [
-   0,
-   0,
-   3750,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Hades": [
-   0,
-   0,
-   688,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Inku": [
-   30000,
-   12750,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Itohimo": [
-   0,
-   12375,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Ivan": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   7500
-  ],
-  "JOSHU": [
-   0,
-   22500,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "JULIX": [
-   0,
-   0,
-   6000,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Juanpa": [
-   0,
-   2500,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Julda": [
-   11250,
-   29575,
-   0,
-   7875,
-   11550,
-   3750,
-   0
-  ],
-  "Kaizz": [
-   0,
-   8250,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Keider": [
-   0,
-   3750,
-   0,
-   0,
-   0,
-   0,
-   15750
-  ],
-  "Kochi": [
-   0,
-   0,
-   5125,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Konan": [
-   0,
-   15000,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Kourier": [
-   0,
-   3333,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Kronos 🇲🇽": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   4125
-  ],
-  "Kuni": [
-   0,
-   0,
-   8750,
-   26250,
-   0,
-   0,
-   0
-  ],
-  "Kyss": [
-   3750,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "LAST": [
-   0,
-   2500,
-   0,
-   0,
-   0,
-   0,
-   2811
-  ],
-  "LMG": [
-   0,
-   3300,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "LRS": [
-   23250,
-   4125,
-   0,
-   0,
-   0,
-   7500,
-   15750
-  ],
-  "Lalox": [
-   0,
-   0,
-   3750,
-   6000,
-   0,
-   0,
-   9750
-  ],
-  "Launok": [
-   0,
-   0,
-   0,
-   1875,
-   0,
-   0,
-   0
-  ],
-  "Leiter": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   4125
-  ],
-  "Leonart": [
-   0,
-   0,
-   7050,
-   0,
-   0,
-   0,
-   3750
-  ],
-  "Leyenda": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   938,
-   0
-  ],
-  "Liberia": [
-   0,
-   0,
-   7500,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Lilñaño": [
-   0,
-   2500,
-   30000,
-   0,
-   0,
-   0,
-   0
-  ],
-  "LitKunai": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   6000
-  ],
-  "Lobatn": [
-   0,
-   0,
-   0,
-   0,
-   6600,
-   0,
-   0
-  ],
-  "Lord Viruzz": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   3750,
-   0
-  ],
-  "Luzzano": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   4125
-  ],
-  "MAKMAH - LEITER - ZAFE": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   12375
-  ],
-  "MATITO 🇲🇽": [
-   0,
-   0,
-   0,
-   1875,
-   0,
-   0,
-   0
-  ],
-  "MCO": [
-   0,
-   3750,
-   0,
-   9075,
-   0,
-   3750,
-   7500
-  ],
-  "MD": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   1875
-  ],
-  "METRO": [
-   0,
-   3750,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "MTZ": [
-   0,
-   8250,
-   8250,
-   0,
-   0,
-   0,
-   0
-  ],
-  "MaYeuTyK": [
-   0,
-   3850,
-   17512,
-   26625,
-   0,
-   938,
-   0
-  ],
-  "Majiztral": [
-   0,
-   6000,
-   0,
-   0,
-   0,
-   3000,
-   6000
-  ],
-  "Makmah": [
-   3750,
-   9875,
-   0,
-   3750,
-   0,
-   0,
-   7875
-  ],
-  "Marto AR": [
-   3750,
-   8250,
-   11000,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Masino": [
-   0,
-   0,
-   5500,
-   8662,
-   0,
-   0,
-   0
-  ],
-  "Mathhias": [
-   6000,
-   0,
-   6463,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Mato 🇧🇴": [
-   0,
-   0,
-   0,
-   6000,
-   0,
-   0,
-   0
-  ],
-  "Millonari-O": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   7500
-  ],
-  "Miniboy": [
-   6000,
-   7250,
-   0,
-   1875,
-   0,
-   0,
-   0
-  ],
-  "Minis": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   1875
-  ],
-  "Mito": [
-   3300,
-   13575,
-   9000,
-   5775,
-   0,
-   938,
-   7500
-  ],
-  "Molt": [
-   3300,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Molusco": [
-   0,
-   5775,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Monet": [
-   0,
-   0,
-   30750,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Mr.Kude": [
-   8250,
-   3300,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "NC": [
-   3750,
-   0,
-   0,
-   7875,
-   0,
-   0,
-   4125
-  ],
-  "NXUZ": [
-   16500,
-   2000,
-   6000,
-   13875,
-   0,
-   3750,
-   11625
-  ],
-  "Nickinicolebana 🇦🇷": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   6000
-  ],
-  "Noone": [
-   6000,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Number VE": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   3000
-  ],
-  "OG": [
-   0,
-   10750,
-   0,
-   0,
-   0,
-   30000,
-   30000
-  ],
-  "OKAM": [
-   3750,
-   13300,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "ONZASS": [
-   0,
-   0,
-   5775,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Oasis": [
-   15000,
-   3750,
-   0,
-   15000,
-   0,
-   0,
-   33000
-  ],
-  "Over": [
-   15000,
-   46500,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "PRAISERIZA": [
-   0,
-   17325,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Panchok": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   11250,
-   0
-  ],
-  "Panchok-bloody-Lisenin": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   11000,
-   0
-  ],
-  "Paria": [
-   0,
-   3750,
-   0,
-   0,
-   0,
-   3750,
-   4125
-  ],
-  "Pcyka": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   7500
-  ],
-  "PichulaMc": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   7500,
-   0
-  ],
-  "Player": [
-   3750,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Prosu": [
-   0,
-   5125,
-   0,
-   0,
-   0,
-   938,
-   7500
-  ],
-  "Pulido": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   7500
-  ],
-  "R-Flow": [
-   0,
-   0,
-   1375,
-   0,
-   0,
-   0,
-   5250
-  ],
-  "Raezer": [
-   12375,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Raxo": [
-   0,
-   0,
-   3936,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Rbk": [
-   3300,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Respetadorde mujeres 🇨🇽": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   6000
-  ],
-  "Rodas": [
-   3750,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Ruvick": [
-   0,
-   3750,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Ryuk": [
-   0,
-   0,
-   0,
-   6000,
-   0,
-   0,
-   0
-  ],
-  "SART🇵🇪": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   2000,
-   0
-  ],
-  "SNK🇻🇪": [
-   0,
-   0,
-   0,
-   1875,
-   0,
-   0,
-   0
-  ],
-  "SOUTHSIDEFLAVA🇦🇪": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   15750,
-   0
-  ],
-  "SULTAN": [
-   0,
-   7875,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Saiko": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   3500,
-   0
-  ],
-  "Sakro": [
-   0,
-   0,
-   0,
-   15000,
-   0,
-   0,
-   0
-  ],
-  "Salmón": [
-   0,
-   0,
-   0,
-   5775,
-   0,
-   3000,
-   0
-  ],
-  "Sanito": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   4125
-  ],
-  "Sankabel": [
-   0,
-   3750,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Saz": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   6000
-  ],
-  "Selek": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   4125
-  ],
-  "Senticide": [
-   0,
-   0,
-   12375,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Shadow": [
-   0,
-   0,
-   688,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Sin Limites": [
-   13050,
-   10500,
-   0,
-   0,
-   0,
-   0,
-   6936
-  ],
-  "Skala": [
-   0,
-   4125,
-   1031,
-   7875,
-   0,
-   0,
-   0
-  ],
-  "Snow": [
-   3750,
-   30000,
-   0,
-   0,
-   0,
-   0,
-   22500
-  ],
-  "Sosa": [
-   0,
-   0,
-   0,
-   11250,
-   0,
-   0,
-   0
-  ],
-  "Soulb": [
-   15750,
-   3300,
-   0,
-   11175,
-   0,
-   0,
-   4125
-  ],
-  "TEGO": [
-   0,
-   0,
-   0,
-   0,
-   6600,
-   0,
-   0
-  ],
-  "THO": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   4125
-  ],
-  "TONY - DARNBLESS": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   8662
-  ],
-  "TONY - DARNBLESS - THO": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   16500
-  ],
-  "Tam": [
-   3750,
-   0,
-   0,
-   0,
-   0,
-   0,
-   6000
-  ],
-  "Tayo": [
-   0,
-   0,
-   0,
-   6000,
-   0,
-   0,
-   0
-  ],
-  "Teito": [
-   0,
-   0,
-   0,
-   1875,
-   0,
-   0,
-   0
-  ],
-  "Thaniel": [
-   0,
-   6000,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "TheOg": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   4125
-  ],
-  "Tier": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   7500
-  ],
-  "Tmax Turbo [PN]": [
-   0,
-   0,
-   5225,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Tony": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   4125
-  ],
-  "Trelok": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   7500
-  ],
-  "Tuca": [
-   7500,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "TøKīØ🦠🧠": [
-   0,
-   7500,
-   6000,
-   0,
-   0,
-   0,
-   0
-  ],
-  "VR": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   938,
-   0
-  ],
-  "Vandu": [
-   0,
-   7875,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Venus": [
-   0,
-   0,
-   0,
-   3300,
-   0,
-   0,
-   0
-  ],
-  "Vilca": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   1875
-  ],
-  "Volk": [
-   0,
-   5958,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "WAYO": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   4125
-  ],
-  "Xclusivo": [
-   0,
-   0,
-   0,
-   7875,
-   0,
-   0,
-   0
-  ],
-  "Xervoe": [
-   10500,
-   7500,
-   0,
-   0,
-   0,
-   7500,
-   18750
-  ],
-  "Yeyox": [
-   0,
-   0,
-   0,
-   0,
-   16500,
-   0,
-   0
-  ],
-  "Zamo": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   5000,
-   0
-  ],
-  "Zignos": [
-   0,
-   3750,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "_Mateo": [
-   0,
-   3750,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "araya": [
-   3750,
-   6000,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "black live": [
-   0,
-   0,
-   1375,
-   0,
-   0,
-   0,
-   0
-  ],
-  "compare": [
-   0,
-   0,
-   0,
-   0,
-   6600,
-   0,
-   3750
-  ],
-  "crakero": [
-   7500,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "doble h": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   6000
-  ],
-  "dxg": [
-   0,
-   0,
-   3300,
-   0,
-   0,
-   0,
-   0
-  ],
-  "edilp🇺🇾": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   1875
-  ],
-  "ikonoxx": [
-   3750,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "jazi": [
-   0,
-   0,
-   0,
-   0,
-   6600,
-   0,
-   0
-  ],
-  "last-lizenin": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   5775,
-   0
-  ],
-  "mats": [
-   0,
-   0,
-   23250,
-   0,
-   0,
-   0,
-   0
-  ],
-  "mito del coito 🇵🇦": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   22500,
-   0
-  ],
-  "replisan": [
-   0,
-   0,
-   6000,
-   0,
-   0,
-   0,
-   0
-  ],
-  "romeo": [
-   7500,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "tato": [
-   0,
-   6188,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "tierra sin atmosfera": [
-   3750,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "tommyhilfiger1312🇾🇹": [
-   0,
-   11250,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "yinn": [
-   3750,
-   18000,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "z2z": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   3750
-  ]
- },
- "pts_sem": {
-  "0223 🇧🇧": 3750,
-  "1200": 2750,
-  "19 FLEIVA WACK": 12375,
-  "AGUSTÍN51K": 3500,
-  "ALUVION🇨🇱": 2000,
-  "AbrahamH": 9000,
-  "AbrahamSRRL": 3750,
-  "Adriagner": 9000,
-  "Agente sombra": 2500,
-  "Agus": 12999,
-  "Akuseru": 4125,
-  "Aldre": 2500,
-  "Andres": 3750,
-  "Ariaxer": 22500,
-  "Aritmetico": 3750,
-  "Arven": 1875,
-  "Assuan": 21450,
-  "BLITZ": 15000,
-  "Bloody": 23875,
-  "CHAVETO 🇩🇴": 4125,
-  "CJ": 3333,
-  "CNC": 6600,
-  "Cabece": 3000,
-  "Cajita": 2200,
-  "Calíz": 3750,
-  "Chop": 8500,
-  "Colesito": 32663,
-  "Colesito-Fabris-marcos": 2062,
-  "CrisZJ": 18670,
-  "Crk": 6750,
-  "Cronox": 23250,
-  "DEATH ROW": 24750,
-  "DELIRANTE": 4125,
-  "DIANA 🇦🇷": 6188,
-  "Dantemx": 3300,
-  "DarnBless": 11625,
-  "Daulinov": 3300,
-  "Deko": 7500,
-  "Denik": 2625,
-  "Deuxs": 43875,
-  "Dios": 84800,
-  "Dominick": 16500,
-  "Drakm": 7500,
-  "Drexx": 18750,
-  "Dynoco": 18225,
-  "Dyzz": 3750,
-  "EIDP": 30250,
-  "Eber": 18562,
-  "Eclipsito": 938,
-  "Efimero": 1375,
-  "EmiZor": 16300,
-  "Erian": 14998,
-  "Evangeline": 3750,
-  "Flash": 12788,
-  "Flow real": 4125,
-  "Focox": 7500,
-  "Funk🇦🇷": 15000,
-  "Galaby": 3300,
-  "Geoka": 31399,
-  "Geremy": 3750,
-  "Gian": 9999,
-  "Gocho": 22500,
-  "Guess": 15000,
-  "Gus": 9700,
-  "HAT 🇦🇷": 12375,
-  "HJT": 3750,
-  "Hades": 688,
-  "Inku": 42750,
-  "Itohimo": 12375,
-  "Ivan": 7500,
-  "JOSHU": 22500,
-  "JULIX": 6000,
-  "Juanpa": 2500,
-  "Julda": 66500,
-  "Kaizz": 8250,
-  "Keider": 19500,
-  "Kochi": 5125,
-  "Konan": 15000,
-  "Kourier": 3333,
-  "Kronos 🇲🇽": 4125,
-  "Kuni": 37500,
-  "Kyss": 3750,
-  "LAST": 5311,
-  "LMG": 3300,
-  "LRS": 51625,
-  "Lalox": 20500,
-  "Launok": 1875,
-  "Leiter": 4125,
-  "Leonart": 10800,
-  "Leyenda": 938,
-  "Liberia": 7500,
-  "Lilñaño": 34000,
-  "LitKunai": 6000,
-  "Lobatn": 6600,
-  "Lord Viruzz": 3750,
-  "Luzzano": 4125,
-  "MAKMAH - LEITER - ZAFE": 12375,
-  "MATITO 🇲🇽": 1875,
-  "MCO": 25075,
-  "MD": 1875,
-  "METRO": 3750,
-  "MTZ": 16500,
-  "MaYeuTyK": 51425,
-  "Majiztral": 16000,
-  "Makmah": 27750,
-  "Marto AR": 25500,
-  "Masino": 14162,
-  "Mathhias": 13962,
-  "Mato 🇧🇴": 6000,
-  "Millonari-O": 7500,
-  "Miniboy": 17625,
-  "Minis": 1875,
-  "Mito": 42588,
-  "Molt": 3300,
-  "Molusco": 5775,
-  "Monet": 30750,
-  "Mr.Kude": 11550,
-  "NC": 16750,
-  "NXUZ": 56250,
-  "Nickinicolebana 🇦🇷": 6000,
-  "Noone": 6000,
-  "Number VE": 3000,
-  "OG": 72250,
-  "OKAM": 18550,
-  "ONZASS": 5775,
-  "Oasis": 67750,
-  "Over": 61500,
-  "PRAISERIZA": 17325,
-  "Panchok": 11250,
-  "Panchok-bloody-Lisenin": 11000,
-  "Paria": 11625,
-  "Pcyka": 7500,
-  "PichulaMc": 7500,
-  "Player": 3750,
-  "Prosu": 16062,
-  "Pulido": 7500,
-  "R-Flow": 6625,
-  "Raezer": 12375,
-  "Raxo": 3936,
-  "Rbk": 3300,
-  "Respetadorde mujeres 🇨🇽": 6000,
-  "Rodas": 3750,
-  "Ruvick": 3750,
-  "Ryuk": 6000,
-  "SART🇵🇪": 2000,
-  "SNK🇻🇪": 1875,
-  "SOUTHSIDEFLAVA🇦🇪": 15750,
-  "SULTAN": 7875,
-  "Saiko": 3500,
-  "Sakro": 15000,
-  "Salmón": 8775,
-  "Sanito": 4125,
-  "Sankabel": 3750,
-  "Saz": 6000,
-  "Selek": 4125,
-  "Senticide": 12375,
-  "Shadow": 688,
-  "Sin Limites": 32986,
-  "Skala": 15531,
-  "Snow": 57250,
-  "Sosa": 11250,
-  "Soulb": 36850,
-  "TEGO": 6600,
-  "THO": 4125,
-  "TONY - DARNBLESS": 8662,
-  "TONY - DARNBLESS - THO": 16500,
-  "Tam": 9750,
-  "Tayo": 6000,
-  "Teito": 1875,
-  "Thaniel": 6000,
-  "TheOg": 4125,
-  "Tier": 7500,
-  "Tmax Turbo [PN]": 5225,
-  "Tony": 4125,
-  "Trelok": 7500,
-  "Tuca": 7500,
-  "TøKīØ🦠🧠": 13500,
-  "VR": 938,
-  "Vandu": 7875,
-  "Venus": 3300,
-  "Vilca": 1875,
-  "Volk": 5958,
-  "WAYO": 4125,
-  "Xclusivo": 7875,
-  "Xervoe": 46750,
-  "Yeyox": 16500,
-  "Zamo": 5000,
-  "Zignos": 3750,
-  "_Mateo": 3750,
-  "araya": 9750,
-  "black live": 1375,
-  "compare": 10350,
-  "crakero": 7500,
-  "doble h": 6000,
-  "dxg": 3300,
-  "edilp🇺🇾": 1875,
-  "ikonoxx": 3750,
-  "jazi": 6600,
-  "last-lizenin": 5775,
-  "mats": 23250,
-  "mito del coito 🇵🇦": 22500,
-  "replisan": 6000,
-  "romeo": 7500,
-  "tato": 6188,
-  "tierra sin atmosfera": 3750,
-  "tommyhilfiger1312🇾🇹": 11250,
-  "yinn": 21750,
-  "z2z": 3750
- },
- "sem": "2026-11-23",
+ "pts_dia": {},
+ "pts_sem": {},
+ "sem": "2026-11-30",
  "subidas": [
   [
    "2026-09-21",
@@ -16251,7 +13391,7 @@
   ],
   [
    "2026-10-19",
-   "martines",
+   "MARTINES",
    4
   ],
   [
@@ -16928,6 +14068,96 @@
    "2026-11-16",
    "Yeyox",
    3
+  ],
+  [
+   "2026-11-23",
+   "JOSHU",
+   4
+  ],
+  [
+   "2026-11-23",
+   "JOSHU",
+   3
+  ],
+  [
+   "2026-11-23",
+   "JOSHU",
+   2
+  ],
+  [
+   "2026-11-23",
+   "Lalox",
+   4
+  ],
+  [
+   "2026-11-23",
+   "Lilñaño",
+   3
+  ],
+  [
+   "2026-11-23",
+   "Marto AR",
+   4
+  ],
+  [
+   "2026-11-23",
+   "Marto AR",
+   3
+  ],
+  [
+   "2026-11-23",
+   "Marto AR",
+   2
+  ],
+  [
+   "2026-11-23",
+   "Masino",
+   2
+  ],
+  [
+   "2026-11-23",
+   "Molusco",
+   2
+  ],
+  [
+   "2026-11-23",
+   "Monet",
+   3
+  ],
+  [
+   "2026-11-23",
+   "Senticide",
+   3
+  ],
+  [
+   "2026-11-23",
+   "Snow",
+   2
+  ],
+  [
+   "2026-11-23",
+   "Sosa",
+   4
+  ],
+  [
+   "2026-11-23",
+   "Sosa",
+   3
+  ],
+  [
+   "2026-11-23",
+   "Xervoe",
+   4
+  ],
+  [
+   "2026-11-23",
+   "Xervoe",
+   3
+  ],
+  [
+   "2026-11-23",
+   "Xervoe",
+   2
   ]
  ],
  "subs": [
@@ -17866,6 +15096,288 @@
    "Yeyox",
    3,
    1
+  ],
+  [
+   "2026-11-23",
+   "19 FLEIVA WACK",
+   1,
+   1
+  ],
+  [
+   "2026-11-23",
+   "Ariaxer",
+   4,
+   1
+  ],
+  [
+   "2026-11-23",
+   "Ariaxer",
+   4,
+   2
+  ],
+  [
+   "2026-11-23",
+   "Bloody",
+   1,
+   1
+  ],
+  [
+   "2026-11-23",
+   "Deuxs",
+   4,
+   2
+  ],
+  [
+   "2026-11-23",
+   "Drexx",
+   4,
+   1
+  ],
+  [
+   "2026-11-23",
+   "EIDP",
+   3,
+   2
+  ],
+  [
+   "2026-11-23",
+   "Geoka",
+   2,
+   1
+  ],
+  [
+   "2026-11-23",
+   "Gocho",
+   3,
+   1
+  ],
+  [
+   "2026-11-23",
+   "Gocho",
+   3,
+   2
+  ],
+  [
+   "2026-11-23",
+   "JOSHU",
+   5,
+   1
+  ],
+  [
+   "2026-11-23",
+   "JOSHU",
+   5,
+   2
+  ],
+  [
+   "2026-11-23",
+   "JOSHU",
+   4,
+   1
+  ],
+  [
+   "2026-11-23",
+   "JOSHU",
+   4,
+   2
+  ],
+  [
+   "2026-11-23",
+   "JOSHU",
+   3,
+   1
+  ],
+  [
+   "2026-11-23",
+   "JOSHU",
+   3,
+   2
+  ],
+  [
+   "2026-11-23",
+   "Lalox",
+   5,
+   1
+  ],
+  [
+   "2026-11-23",
+   "Lalox",
+   5,
+   2
+  ],
+  [
+   "2026-11-23",
+   "Lalox",
+   4,
+   1
+  ],
+  [
+   "2026-11-23",
+   "Lilñaño",
+   4,
+   2
+  ],
+  [
+   "2026-11-23",
+   "Marto AR",
+   5,
+   1
+  ],
+  [
+   "2026-11-23",
+   "Marto AR",
+   5,
+   2
+  ],
+  [
+   "2026-11-23",
+   "Marto AR",
+   4,
+   1
+  ],
+  [
+   "2026-11-23",
+   "Marto AR",
+   4,
+   2
+  ],
+  [
+   "2026-11-23",
+   "Marto AR",
+   3,
+   1
+  ],
+  [
+   "2026-11-23",
+   "Marto AR",
+   3,
+   2
+  ],
+  [
+   "2026-11-23",
+   "Marto AR",
+   2,
+   1
+  ],
+  [
+   "2026-11-23",
+   "mats",
+   0,
+   2
+  ],
+  [
+   "2026-11-23",
+   "Mr.Kude",
+   4,
+   2
+  ],
+  [
+   "2026-11-23",
+   "MTZ",
+   2,
+   2
+  ],
+  [
+   "2026-11-23",
+   "OG",
+   0,
+   2
+  ],
+  [
+   "2026-11-23",
+   "Player",
+   4,
+   2
+  ],
+  [
+   "2026-11-23",
+   "Senticide",
+   3,
+   1
+  ],
+  [
+   "2026-11-23",
+   "Senticide",
+   3,
+   2
+  ],
+  [
+   "2026-11-23",
+   "Snow",
+   2,
+   1
+  ],
+  [
+   "2026-11-23",
+   "Snow",
+   2,
+   2
+  ],
+  [
+   "2026-11-23",
+   "Sosa",
+   5,
+   1
+  ],
+  [
+   "2026-11-23",
+   "Sosa",
+   5,
+   2
+  ],
+  [
+   "2026-11-23",
+   "Sosa",
+   4,
+   1
+  ],
+  [
+   "2026-11-23",
+   "Sosa",
+   4,
+   2
+  ],
+  [
+   "2026-11-23",
+   "TøKīØ🦠🧠",
+   3,
+   2
+  ],
+  [
+   "2026-11-23",
+   "Xervoe",
+   5,
+   1
+  ],
+  [
+   "2026-11-23",
+   "Xervoe",
+   5,
+   2
+  ],
+  [
+   "2026-11-23",
+   "Xervoe",
+   4,
+   1
+  ],
+  [
+   "2026-11-23",
+   "Xervoe",
+   4,
+   2
+  ],
+  [
+   "2026-11-23",
+   "Xervoe",
+   3,
+   1
+  ],
+  [
+   "2026-11-23",
+   "Xervoe",
+   3,
+   2
   ]
  ],
  "tramos": [
@@ -17877,37 +15389,46 @@
  ],
  "ult": {
   "baja": [
-   "Andy",
+   "AbrahamH",
+   "Assuan",
+   "Deko",
+   "Dynoco",
+   "Dyzz",
+   "Evangeline",
+   "Kochi",
+   "Leonart",
+   "Liberia",
+   "Makmah",
+   "Mathhias",
+   "Mito",
+   "NXUZ",
+   "OKAM",
+   "SULTAN",
+   "Soulb",
+   "yinn"
+  ],
+  "sem": "2026-11-23",
+  "sube": [
+   "19 FLEIVA WACK",
    "Colesito",
    "Dios",
-   "Efimero",
-   "Fisics",
+   "Drexx",
    "Geoka",
-   "LRS",
-   "OG",
-   "OKAM",
-   "Vilca",
-   "oriuz"
-  ],
-  "sem": "2026-11-16",
-  "sube": [
-   "AbrahamH",
-   "Abyssus",
-   "Assuan",
-   "BNA",
-   "BTRX",
-   "Flash",
-   "Hedorah",
-   "Kourier",
-   "MCO",
-   "Majiztral",
-   "Mc arepa",
+   "JOSHU",
+   "Julda",
+   "Lalox",
+   "Lilñaño",
+   "Marto AR",
+   "Masino",
    "Molusco",
-   "Mosquitrap 🦟",
-   "THO",
-   "Valen",
-   "Yeyox",
-   "mats"
+   "Monet",
+   "OG",
+   "R-Flow",
+   "Senticide",
+   "Snow",
+   "Sosa",
+   "TøKīØ🦠🧠",
+   "Xervoe"
   ]
  },
  "zona": 5

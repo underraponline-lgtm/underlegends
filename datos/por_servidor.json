@@ -3879,10 +3879,10 @@
     "duelos": "0/2",
     "ev": 6,
     "oro": 0,
-    "ovr": 45,
+    "ovr": 46,
     "pod": 0,
-    "pts": 19000,
-    "racha": "0/0"
+    "pts": 23537,
+    "racha": "1/1"
    },
    "FDS": {
     "duelos": "",
@@ -8721,7 +8721,7 @@
     "racha": "0/0"
    }
   },
-  "Kronos 🇲🇽": {
+  "Kronos": {
    "CH": {
     "duelos": "",
     "ev": 1,
@@ -10236,6 +10236,26 @@
     "ovr": 42,
     "pod": 0,
     "pts": 625,
+    "racha": "0/0"
+   }
+  },
+  "MARTINES": {
+   "DDS": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 5250,
+    "racha": "1/1"
+   },
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3500,
     "racha": "0/0"
    }
   },
@@ -16763,20 +16783,6 @@
     "racha": "0/0"
    }
   },
-  "TONY - DARNBLESS": {
-   "CH": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 43,
-    "pod": 0,
-    "pts": 8662,
-    "racha": "1/1",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
   "TONY - DARNBLESS - THO": {
    "CH": {
     "duelos": "",
@@ -19859,26 +19865,6 @@
     "ovr": 42,
     "pod": 0,
     "pts": 625,
-    "racha": "0/0"
-   }
-  },
-  "martines": {
-   "DDS": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 43,
-    "pod": 0,
-    "pts": 5250,
-    "racha": "1/1"
-   },
-   "WOF": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 3500,
     "racha": "0/0"
    }
   },

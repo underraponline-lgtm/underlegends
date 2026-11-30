@@ -12678,174 +12678,20 @@
    "b": "GIAN SNOW",
    "ganador": "GIAN SNOW",
    "votos": "1–0"
+  },
+  "1576996673039638569": {
+   "id": "1576996673039638569",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796055706034,
+   "a": "Jaber 🇪🇸",
+   "b": "soul 🇲🇽",
+   "ganador": "soul 🇲🇽",
+   "votos": "1–0"
   }
  },
  "llaves": {
-  "1569361374767882301": {
-   "id": "1569361374767882301",
-   "sv": "✮ 𝑼𝒓𝒃𝒂𝒏 𝑭𝒓𝒆𝒆𝒔𝒕𝒚𝒍𝒆 ✮ | A New Era",
-   "g": "1467763447117778989",
-   "canal": "1540223675146707045",
-   "pub": 1794235309069,
-   "ed": 1794237949816,
-   "texto": "`[ OCTAVOS ]`\n⌞Sancez🇪🇸⌝ 🆚 ⌞Majiztral 🇨🇴⌝\n⌞SHADOW 🇨🇴⌝ 🆚 ⌞Mathias 🇻🇪⌝ 🆚 ⌞Yeyox🇲🇽⌝\n⌞black live🇨🇴⌝ 🆚 ⌞Calíz🇲🇽⌝\n⌞Dyzz🇨🇱⌝ 🆚 ⌞Verc🇨🇱⌝ 🆚 ⌞Fin 🏳️‍🌈⌝\n⌞Verc🇨🇱⌝ 🆚 ⌞Fin 🏳️‍🌈⌝\n⌞Verc🇨🇱⌝ 🆚 ⌞Fin 🏳️‍🌈⌝\n`[ CUARTOS ]`\n⌞Majiztral🇨🇴⌝ 🆚 ⌞Mathias🇻🇪⌝\n⌞Calíz🇲🇽⌝ 🆚 ⌞Verc🇨🇱⌝\n`[ FINAL ]`\n⌞Majiztral🇨🇴⌝ 🆚 ⌞Verc🇨🇱⌝",
-   "batallas": [
-    [
-     "OCTAVOS",
-     [
-      "Sancez🇪🇸",
-      "Majiztral 🇨🇴"
-     ],
-     "Majiztral 🇨🇴",
-     "veredicto",
-     []
-    ],
-    [
-     "OCTAVOS",
-     [
-      "SHADOW 🇨🇴",
-      "Mathias 🇻🇪",
-      "Yeyox🇲🇽"
-     ],
-     "Mathias 🇻🇪",
-     "veredicto",
-     []
-    ],
-    [
-     "OCTAVOS",
-     [
-      "black live🇨🇴",
-      "Calíz🇲🇽"
-     ],
-     "Calíz🇲🇽",
-     "veredicto",
-     []
-    ],
-    [
-     "OCTAVOS",
-     [
-      "Dyzz🇨🇱",
-      "Verc🇨🇱",
-      "Fin 🏳️‍🌈"
-     ],
-     "Verc🇨🇱",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "OCTAVOS",
-     [
-      "Verc🇨🇱",
-      "Fin 🏳️‍🌈"
-     ],
-     "Verc🇨🇱",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "OCTAVOS",
-     [
-      "Verc🇨🇱",
-      "Fin 🏳️‍🌈"
-     ],
-     "Verc🇨🇱",
-     "veredicto",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Majiztral🇨🇴",
-      "Mathias🇻🇪"
-     ],
-     "Majiztral🇨🇴",
-     "veredicto",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Calíz🇲🇽",
-      "Verc🇨🇱"
-     ],
-     "Verc🇨🇱",
-     "veredicto",
-     []
-    ],
-    [
-     "FINAL",
-     [
-      "Majiztral🇨🇴",
-      "Verc🇨🇱"
-     ],
-     "Majiztral🇨🇴",
-     "veredicto",
-     []
-    ]
-   ]
-  },
-  "1569366600685977621": {
-   "id": "1569366600685977621",
-   "sv": "✮ 𝑼𝒓𝒃𝒂𝒏 𝑭𝒓𝒆𝒆𝒔𝒕𝒚𝒍𝒆 ✮ | A New Era",
-   "g": "1467763447117778989",
-   "canal": "1540223675146707045",
-   "pub": 1794236555025,
-   "ed": 1794237949816,
-   "texto": "`[ CUARTOS ]`\n⌞Majiztral🇨🇴⌝ 🆚 ⌞Mathias🇻🇪⌝\n⌞Calíz🇲🇽⌝ 🆚 ⌞Verc🇨🇱⌝\n`[ FINAL ]`\n⌞Majiztral🇨🇴⌝ 🆚 ⌞Verc🇨🇱⌝",
-   "batallas": [
-    [
-     "CUARTOS",
-     [
-      "Majiztral🇨🇴",
-      "Mathias🇻🇪"
-     ],
-     "Majiztral🇨🇴",
-     "veredicto",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Calíz🇲🇽",
-      "Verc🇨🇱"
-     ],
-     "Verc🇨🇱",
-     "veredicto",
-     []
-    ],
-    [
-     "FINAL",
-     [
-      "Majiztral🇨🇴",
-      "Verc🇨🇱"
-     ],
-     "Majiztral🇨🇴",
-     "veredicto",
-     []
-    ]
-   ]
-  },
-  "1569372376422945020": {
-   "id": "1569372376422945020",
-   "sv": "✮ 𝑼𝒓𝒃𝒂𝒏 𝑭𝒓𝒆𝒆𝒔𝒕𝒚𝒍𝒆 ✮ | A New Era",
-   "g": "1467763447117778989",
-   "canal": "1540223675146707045",
-   "pub": 1794237932068,
-   "ed": 1794237949816,
-   "texto": "`[ FINAL ]`\n⌞Majiztral🇨🇴⌝ 🆚 ⌞Verc🇨🇱⌝",
-   "batallas": [
-    [
-     "FINAL",
-     [
-      "Majiztral🇨🇴",
-      "Verc🇨🇱"
-     ],
-     "Majiztral🇨🇴",
-     "veredicto",
-     []
-    ]
-   ]
-  },
   "1569497419052486679": {
    "id": "1569497419052486679",
    "sv": "✮ 𝑼𝒓𝒃𝒂𝒏 𝑭𝒓𝒆𝒆𝒔𝒕𝒚𝒍𝒆 ✮ | A New Era",
