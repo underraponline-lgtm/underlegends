@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-30T18:26:03+00:00",
+ "cuando": "2026-11-30T18:42:10+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8459,6 +8459,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "SGR",
+   "canal": "【📌】Anuncios",
+   "tit": "𝐇𝐄𝐀𝐓: 𝐋𝐀 𝐑𝐄𝐕𝐎𝐋𝐔𝐂𝐈𝐎́𝐍 𝐃𝐄𝐋 𝐑𝐀𝐏 𝐄𝐍 𝐄𝐒𝐏𝐀𝐍̃𝐎𝐋 🇵🇷",
+   "tx": "_HEAT se retira de la TEMPORADA III de Salgado Records. Participó en 3 Jornadas, enfrentándose a 3 Freestylers igual de talentosos que él: 🇩🇴 ZIGNOS, 🇦🇷 PCYKA & 🇲🇽 ELIOT SANITY. Con ello, nos dejó grandes momentos para e",
+   "cuando": "2026-11-30T18:38:08",
+   "msg_id": "1577030990872715429",
+   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1577030990872715429"
+  },
+  {
    "servidor": "WOF",
    "canal": "🔔・vs・Anuncios-de-eventos",
    "tit": "Estoy pensando en organizar un torneo inspirado en el formato de Red Bull 20 años y quería",
@@ -8565,15 +8574,6 @@
    "cuando": "2026-11-28T16:47:05",
    "msg_id": "1576278270951948328",
    "link": "https://discord.com/channels/1558611504046153750/1564463277348487219/1576278270951948328"
-  },
-  {
-   "servidor": "SGR",
-   "canal": "【📌】Anuncios",
-   "tit": "_¡La batalla entre 🇵🇷 LIL GOSU & 🇵🇷 RÖDAS por el tercer y cuarto puesto ya está disponible",
-   "tx": "",
-   "cuando": "2026-11-28T00:05:24",
-   "msg_id": "1576026187770241207",
-   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1576026187770241207"
   },
   {
    "servidor": "DDS",

@@ -2,73 +2,6 @@
  "_leeme": "Lo que ✅ Decidir cerró o contestó solo, con la regla y la prueba (sheet/decidir.py, resolver_solo()), para «Lo que se resolvió solo» del Dashboard y su «Deshacer». «deshechas»: lo que Dlx deshizo; ninguna regla lo vuelve a tocar. Dlx, 13/10/2026.",
  "solas": [
   {
-   "id": "aad624c178",
-   "tipo": "alta",
-   "sec": "🪪 Identidad",
-   "que": "A «AFinllPapá» lo buscó otra persona con /card (no lo usó él) y no está en la Lista de Raperos. Si ya está con otro nombre, elígelo o escribilo: le pongo su Discord.\nSu cuenta: https://discord.com/users/1533933094673973260",
-   "r": "Ya está resuelto",
-   "regla": "R3 · un alta que no hace falta: el bot, o una cuenta que buscó otro y no jugó",
-   "rk": "R3",
-   "por": "el ciclo",
-   "porque": "no usó /card: lo buscó otra persona, y no jugó en la T1 (ni su nombre ni con lo que se anotó está en ningún resultado). Si se anota sola, entra como cualquiera",
-   "t": 1794848569161,
-   "filas": [
-    1434
-   ],
-   "variantes": [
-    "AFinllPapá = 1533933094673973260"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "a0c227064a",
-   "tipo": "Batalla sin ganador",
-   "sec": "ALL VALLEY · LKR · 15/11 · #650",
-   "que": "¿Quién ganó en final?\nErian 🇨🇳 🆚 Simon Henriksson 🇺🇸",
-   "r": "No se jugó",
-   "regla": "R4 · una batalla que es copia de otra ya cargada",
-   "rk": "R4",
-   "por": "el ciclo",
-   "porque": "es la misma batalla que «Erian vs Simon Henriksson 🇺🇸» (ganó Erian), ya cargada en el #650: contestar «Ganó» la contaría dos veces",
-   "t": 1794848569161,
-   "filas": [
-    1428
-   ],
-   "variantes": [
-    "__ ALL VALLEY __ · LKR · 15/11 · final · Erian 🇨🇳 🆚 Simon Henriksson 🇺🇸"
-   ],
-   "escribio": {
-    "batalla": "__ ALL VALLEY __ · LKR · 15/11 · final · Erian 🇨🇳 🆚 Simon Henriksson 🇺🇸"
-   }
-  },
-  {
-   "id": "bb67eb98c5",
-   "tipo": "Nombre desconocido",
-   "sec": "ALL VALLEY · LKR · 15/11 · #650",
-   "que": "¿Quién es «Simon Henriksson 🇺🇸»?",
-   "r": "Es Mito",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "alias de Mito: la misma cuenta de Discord",
-   "t": 1794848569161,
-   "filas": [
-    1433
-   ],
-   "variantes": [
-    "Simon Henriksson 🇺🇸"
-   ],
-   "escribio": {
-    "alias": [
-     "Simon Henriksson",
-     "Mito"
-    ],
-    "filas": [
-     371
-    ]
-   }
-  },
-  {
    "id": "a2de12cd92",
    "tipo": "Batalla sin ganador",
    "sec": "SIX SEVEN STYLE 3 · DDS · 16/11 · #652",
@@ -3739,6 +3672,81 @@
     "alta": [
      "Lobatn",
      "720049586558861475"
+    ]
+   }
+  },
+  {
+   "id": "766c2bfb70",
+   "tipo": "Nombre desconocido",
+   "sec": "DISCORD TIENE LETRA BORN AGAIN III · FFA · 30/11 · #736",
+   "que": "¿Quién es «NAHUEL»?",
+   "r": "Es BLITZ",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "alias de BLITZ: la única cuenta con ese nombre en el servidor del evento",
+   "t": 1796064640895,
+   "filas": [
+    1891
+   ],
+   "variantes": [
+    "NAHUEL"
+   ],
+   "escribio": {
+    "alias": [
+     "NAHUEL",
+     "BLITZ"
+    ],
+    "filas": [
+     405
+    ]
+   }
+  },
+  {
+   "id": "e3879bc6a7",
+   "tipo": "Nombre desconocido",
+   "sec": "DISCORD TIENE LETRA BORN AGAIN III · FFA · 30/11 · #736",
+   "que": "¿Quién es «Jaber🇪🇸»?",
+   "r": "Es alguien nuevo: alta con su cuenta 1233850822459392023",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (1233850822459392023)",
+   "t": 1796064640895,
+   "filas": [
+    1890
+   ],
+   "variantes": [
+    "Jaber🇪🇸"
+   ],
+   "escribio": {
+    "alta": [
+     "Jaber",
+     "1233850822459392023"
+    ]
+   }
+  },
+  {
+   "id": "2e578957f7",
+   "tipo": "Nombre desconocido",
+   "sec": "DISCORD TIENE LETRA BORN AGAIN III · FFA · 30/11 · #736",
+   "que": "¿Quién es «PAPA DE TOALLIN 🇨🇱»?",
+   "r": "Es alguien nuevo: alta con su cuenta 458419965993680896",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (458419965993680896)",
+   "t": 1796064640895,
+   "filas": [
+    1892
+   ],
+   "variantes": [
+    "PAPA DE TOALLIN 🇨🇱"
+   ],
+   "escribio": {
+    "alta": [
+     "PAPA DE TOALLIN",
+     "458419965993680896"
     ]
    }
   }

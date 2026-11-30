@@ -188,10 +188,22 @@
     "nivel": "D",
     "base": 4750,
     "o": 18,
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 5000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Subcampeón",
+    "valor": 5000,
+    "caza": {
+     "n": 736,
+     "evento": "DISCORD TIENE LETRA BORN AGAIN III",
+     "sv": "FFA",
+     "t": "2026-11-30T16:19:06Z",
+     "por": [
+      {
+       "n": "Keozz",
+       "cobra": 10000
+      }
+     ]
+    }
    },
    {
     "n": "Drexx",

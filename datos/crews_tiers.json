@@ -1,7 +1,152 @@
 {
  "_leeme": "Los tiers de las crews: el de cada una, la semana en curso (la última foto de los puntos de cada persona) y los últimos cambios. Lo escribe bot/crews_tiers.py en el paso 1c; las reglas viven en ese archivo.",
  "avisado": "2026-11-23",
- "dia": {},
+ "dia": {
+  "chente": [
+   2812,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "dominick": [
+   2812,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "jaber": [
+   5625,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "keozz": [
+   11250,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "konan": [
+   2812,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "magic": [
+   1406,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "nahuel": [
+   5906,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "og": [
+   16875,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "over": [
+   11812,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "papadetoallin": [
+   2812,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "paria": [
+   5625,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "provenza": [
+   2812,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "shikamaru": [
+   1406,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "snow": [
+   2812,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "valen": [
+   5625,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "vandu": [
+   2812,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
  "duos": {
   "Desierto de Atacama": [
    [
@@ -67,7 +212,17 @@
   ]
  },
  "elo_corregido": "2026-11-17",
- "ev": {},
+ "ev": {
+  "dominick": [
+   736
+  ],
+  "og": [
+   736
+  ],
+  "vandu": [
+   736
+  ]
+ },
  "hist": [
   [
    "2026-11-23",
@@ -266,7 +421,24 @@
    23625
   ]
  ],
- "pts": {},
+ "pts": {
+  "chente": 2812,
+  "dominick": 2812,
+  "jaber": 5625,
+  "keozz": 11250,
+  "konan": 2812,
+  "magic": 1406,
+  "nahuel": 5906,
+  "og": 16875,
+  "over": 11812,
+  "papadetoallin": 2812,
+  "paria": 5625,
+  "provenza": 2812,
+  "shikamaru": 1406,
+  "snow": 2812,
+  "valen": 5625,
+  "vandu": 2812
+ },
  "sem": "2026-11-30",
  "tier": {
   "Desierto de Atacama": 2,

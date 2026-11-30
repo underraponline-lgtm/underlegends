@@ -72883,5 +72883,230 @@
    "min": 96,
    "v": 1
   }
+ },
+ "736": {
+  "dia": "2026-11-30",
+  "escala": "16+",
+  "fecha": "30/11",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1576996003628851375"
+  ],
+  "n": 736,
+  "nombre": "DISCORD TIENE LETRA BORN AGAIN III",
+  "participantes": 20,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Jaber🇪🇸",
+       "Magic, shikamaru 🇨🇱",
+       "Snow"
+      ],
+      "Jaber🇪🇸",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "OG",
+       "Chente"
+      ],
+      "OG",
+      ""
+     ],
+     [
+      [
+       "Gus",
+       "PAPA DE TOALLIN 🇨🇱"
+      ],
+      "Gus",
+      "ganador según #veredictos"
+     ],
+     [
+      [
+       "Valen",
+       "Konan"
+      ],
+      "Valen",
+      ""
+     ],
+     [
+      [
+       "Over",
+       "Vandu"
+      ],
+      "Over",
+      ""
+     ],
+     [
+      [
+       "Paria",
+       "Dominick"
+      ],
+      "Paria",
+      ""
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "OG",
+       "Jaber🇪🇸"
+      ],
+      "OG",
+      ""
+     ],
+     [
+      [
+       "Keozz",
+       "Valen"
+      ],
+      "Keozz",
+      "Walk-in 1: Keozz"
+     ],
+     [
+      [
+       "Over",
+       "Paria"
+      ],
+      "Over",
+      ""
+     ],
+     [
+      [
+       "NAHUEL",
+       "Provenza"
+      ],
+      "NAHUEL",
+      "Walk-in 1: NAHUEL; Walk-in 1: PROVENZA"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Keozz",
+       "NAHUEL"
+      ],
+      "Keozz",
+      ""
+     ],
+     [
+      [
+       "OG",
+       "Over"
+      ],
+      "OG",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Keozz",
+       "OG"
+      ],
+      "Keozz",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "OG",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Over",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Keozz",
+    "Campeón",
+    5000
+   ],
+   [
+    "NAHUEL",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Jaber🇪🇸",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Paria",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Valen",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Chente",
+    "Octavos",
+    1250
+   ],
+   [
+    "Dominick",
+    "Octavos",
+    1250
+   ],
+   [
+    "Konan",
+    "Octavos",
+    1250
+   ],
+   [
+    "PAPA DE TOALLIN 🇨🇱",
+    "Octavos",
+    1250
+   ],
+   [
+    "Provenza",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Snow",
+    "Octavos",
+    1250
+   ],
+   [
+    "Vandu",
+    "Octavos",
+    1250
+   ],
+   [
+    "Magic",
+    "Octavos",
+    625
+   ],
+   [
+    "shikamaru 🇨🇱",
+    "Octavos",
+    625
+   ]
+  ],
+  "ver": {
+   "min": 138,
+   "v": 1
+  }
  }
 }

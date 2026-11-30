@@ -133,6 +133,15 @@
 "temporada"
 ]
 },
+"og": {
+"rg": "A",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "miniboy": {
 "rg": "C",
 "c": [
@@ -144,15 +153,6 @@
 },
 "liberia": {
 "rg": "S",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"og": {
-"rg": "A",
 "c": [
 "competitivo",
 "pais",
@@ -535,6 +535,10 @@
 "temporada"
 ]
 },
+"paria": {
+"rg": "D",
+"c": []
+},
 "eidp": {
 "rg": "C",
 "c": []
@@ -585,10 +589,6 @@
 "servidor",
 "temporada"
 ]
-},
-"paria": {
-"rg": "D",
-"c": []
 },
 "teito": {
 "rg": "E",
@@ -1191,6 +1191,10 @@
 "rg": "",
 "c": []
 },
+"magic": {
+"rg": "E",
+"c": []
+},
 "chase": {
 "rg": "",
 "c": [
@@ -1202,10 +1206,6 @@
 "c": []
 },
 "benji": {
-"rg": "",
-"c": []
-},
-"magic": {
 "rg": "",
 "c": []
 },
@@ -2950,14 +2950,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-22T00:03:35Z",
-"quien": [
-"Kravitz"
-],
-"carta": "competitivo"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-22T00:45:12Z",
@@ -6432,6 +6424,15 @@
 "Trelok"
 ],
 "carta": "competitivo"
+},
+{
+"tipo": "rango",
+"t": "2026-11-30T18:50:13Z",
+"quien": [
+"Magic"
+],
+"rg": "E",
+"primero": true
 }
 ],
 "noche_antes": {
@@ -8884,7 +8885,7 @@
 "pichulamc": 0,
 "erian": 1,
 "praiseriza": 4,
-"snow": 2,
+"snow": 0,
 "six": 1,
 "verc": 0,
 "vandu": 0,
@@ -8899,7 +8900,7 @@
 "yinn": 1,
 "miniboy": 0,
 "tam": 0,
-"og": 3,
+"og": 4,
 "abyssus": 1,
 "nc": 0,
 "nxuz": 0,
@@ -8931,7 +8932,7 @@
 "xubaru": 0,
 "lordviruzz": 0,
 "caliz": 0,
-"dominick": 2,
+"dominick": 0,
 "mathhias": 0,
 "tøkiø": 0,
 "mayeutyk": 0,
@@ -8991,7 +8992,7 @@
 "fazer": 1,
 "vr": 0,
 "deuxs": 2,
-"valen": 3,
+"valen": 0,
 "ardean": 0,
 "noone": 0,
 "soneto": 0,
@@ -9084,7 +9085,7 @@
 "bootraxx": 1,
 "araya": 0,
 "senticide": 2,
-"over": 8,
+"over": 9,
 "deko": 0,
 "sintext": 0,
 "rodrilp": 3,
@@ -9093,7 +9094,7 @@
 "lalox": 0,
 "beneroo": 0,
 "yeyox": 3,
-"magic": 1,
+"magic": 0,
 "tho": 0,
 "mark98": 1,
 "kourier": 3,

@@ -1943,6 +1943,18 @@
   [731, "29/11", "CH", "semifinales", "MAKMAH - LEITER - ZAFE", "Assuan", "MAKMAH - LEITER - ZAFE", "Assuan"],
   [735, "29/11", "FFA", "semifinales", "Snow", "LRS", "Snow", "LRS"],
   [735, "29/11", "FFA", "semifinales", "Oasis", "Deuxs", "Oasis", "Deuxs"],
-  [735, "29/11", "FFA", "final", "Oasis", "Snow", "Oasis", "Snow"]
+  [735, "29/11", "FFA", "final", "Oasis", "Snow", "Oasis", "Snow"],
+  [736, "30/11", "FFA", "octavos", "OG", "Chente", "OG", "Chente"],
+  [736, "30/11", "FFA", "octavos", "Gus", "PAPA DE TOALLIN 🇨🇱", "Gus", "PAPA DE TOALLIN 🇨🇱", "ganador según #veredictos"],
+  [736, "30/11", "FFA", "octavos", "Valen", "Konan", "Valen", "Konan"],
+  [736, "30/11", "FFA", "octavos", "Over", "Vandu", "Over", "Vandu"],
+  [736, "30/11", "FFA", "octavos", "Paria", "Dominick", "Paria", "Dominick"],
+  [736, "30/11", "FFA", "cuartos", "OG", "Jaber🇪🇸", "OG", "Jaber🇪🇸"],
+  [736, "30/11", "FFA", "cuartos", "Keozz", "Valen", "Keozz", "Valen", "Walk-in 1: Keozz"],
+  [736, "30/11", "FFA", "cuartos", "Over", "Paria", "Over", "Paria"],
+  [736, "30/11", "FFA", "cuartos", "NAHUEL", "Provenza", "NAHUEL", "Provenza", "Walk-in 1: NAHUEL; Walk-in 1: PROVENZA"],
+  [736, "30/11", "FFA", "semifinales", "Keozz", "NAHUEL", "Keozz", "NAHUEL"],
+  [736, "30/11", "FFA", "semifinales", "OG", "Over", "OG", "Over"],
+  [736, "30/11", "FFA", "final", "Keozz", "OG", "Keozz", "OG"]
  ]
 }

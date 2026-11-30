@@ -19795,7 +19795,7 @@
       "24/11",
       "cuartos"
      ],
-     0
+     1
     ],
     "OKAM": [
      "Molusco",
@@ -20828,8 +20828,145 @@
      0
     ]
    },
-   "prog": {},
-   "pts": {}
+   "prog": {
+    "Chente": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Dominick": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Gus": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "Jaber🇪🇸": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Keozz": [
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "Konan": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Magic": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "NAHUEL": [
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "OG": [
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "Over": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "PAPA DE TOALLIN 🇨🇱": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Paria": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Provenza": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Snow": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Valen": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Vandu": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "shikamaru 🇨🇱": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "pts": {
+    "Chente": 300,
+    "Dominick": 300,
+    "Jaber🇪🇸": 300,
+    "Keozz": 1300,
+    "Konan": 300,
+    "Magic": 300,
+    "NAHUEL": 1300,
+    "OG": 1900,
+    "Over": 300,
+    "PAPA DE TOALLIN 🇨🇱": 300,
+    "Paria": 300,
+    "Provenza": 300,
+    "Snow": 300,
+    "Valen": 300,
+    "Vandu": 300,
+    "shikamaru 🇨🇱": 300
+   }
   }
  },
  "suma": {
@@ -20894,7 +21031,7 @@
   "Cazafla anti cazanova🇭🇹": 300,
   "Chase": 2200,
   "Chaz🇵🇪": 600,
-  "Chente": 600,
+  "Chente": 900,
   "Chop": 5300,
   "Cinexfilo": 1200,
   "Ciro": 300,
@@ -20919,7 +21056,7 @@
   "Desio": 600,
   "Deuxs": 2500,
   "Dios": 6400,
-  "Dominick": 5600,
+  "Dominick": 5900,
   "Drakm": 300,
   "Drelain": 300,
   "Drexx": 5200,
@@ -20996,6 +21133,7 @@
   "JHEYSON": 300,
   "JJ": 4500,
   "JOSHU": 3200,
+  "Jaber🇪🇸": 300,
   "Jobaking": 1200,
   "Joshema": 300,
   "Joven shenlong": 300,
@@ -21010,12 +21148,13 @@
   "Kaizz": 300,
   "Karumailafmasha🇹🇼": 300,
   "Keider": 3300,
+  "Keozz": 1300,
   "Keplatoo🇪🇸": 600,
   "Khalil": 300,
   "Kminant": 300,
   "Kochi": 600,
   "Kochi2011": 2900,
-  "Konan": 300,
+  "Konan": 600,
   "Korey": 300,
   "Kravitz": 1200,
   "Krinkross🇪🇸": 300,
@@ -21064,7 +21203,7 @@
   "MTZ": 3100,
   "MaYeuTyK": 4700,
   "Mad dog": 600,
-  "Magic": 600,
+  "Magic": 900,
   "Majiztral": 6600,
   "Makmah": 12600,
   "Malva": 300,
@@ -21094,6 +21233,7 @@
   "Mr.Kude": 1400,
   "Musicdum": 300,
   "N1k": 300,
+  "NAHUEL": 1300,
   "NC": 8300,
   "NXUZ": 5900,
   "NYCO": 300,
@@ -21107,20 +21247,21 @@
   "Nova": 300,
   "Number": 300,
   "Number VE": 2800,
-  "OG": 9300,
+  "OG": 11200,
   "OKAM": 4800,
   "ONDADISKO": 600,
   "ONZASS": 1200,
   "Oasis": 12400,
   "Ortiz": 600,
-  "Over": 10600,
+  "Over": 10900,
+  "PAPA DE TOALLIN 🇨🇱": 300,
   "PIERR🇵🇪": 300,
   "PRAISERIZA": 6700,
   "PROMETHEUS BIB 🇨🇴": 300,
   "PUNISHER": 600,
   "Panchoc & darnbless": 1000,
   "Panchok": 10700,
-  "Paria": 2100,
+  "Paria": 2400,
   "Pcyka": 300,
   "Personality": 300,
   "PichulaMc": 10700,
@@ -21131,7 +21272,7 @@
   "Presagio": 5100,
   "Prodigy": 300,
   "Prosu": 4100,
-  "Provenza": 6300,
+  "Provenza": 6600,
   "Pulido": 300,
   "Puppy": 1000,
   "RT": 1300,
@@ -21175,7 +21316,7 @@
   "Sin Limites": 4300,
   "Six": 8900,
   "Skala": 300,
-  "Snow": 8600,
+  "Snow": 8900,
   "Soneto": 300,
   "Sosa": 600,
   "Soulb": 5600,
@@ -21203,8 +21344,8 @@
   "VR": 300,
   "Vacile🇪🇸": 600,
   "Valdoza": 600,
-  "Valen": 2600,
-  "Vandu": 14700,
+  "Valen": 2900,
+  "Vandu": 15000,
   "Velatz": 5800,
   "Verc": 8000,
   "Vilca": 3700,
@@ -21261,6 +21402,7 @@
   "rodrilp": 1500,
   "romeo": 1500,
   "setesfifi": 300,
+  "shikamaru 🇨🇱": 300,
   "tato": 300,
   "tierra sin atmosfera": 300,
   "tommyhilfiger1312🇾🇹": 300,

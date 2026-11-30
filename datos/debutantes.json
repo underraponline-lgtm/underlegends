@@ -2045,6 +2045,19 @@
    "vence": "2026-11-08T20:39:59+00:00",
    "vencido": true
   },
+  "Jaber": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-30T16:19:06+00:00",
+   "did": "",
+   "evento": "DISCORD TIENE LETRA BORN AGAIN III",
+   "n": 736,
+   "sv": "FFA",
+   "vence": "2026-12-07T16:19:06+00:00",
+   "vencido": false
+  },
   "Jank": {
    "con": null,
    "cumplido": "",
@@ -2318,6 +2331,19 @@
    "n": 553,
    "sv": "SR",
    "vence": "2026-11-07T21:34:25+00:00",
+   "vencido": false
+  },
+  "Keozz": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-30T16:19:06+00:00",
+   "did": "845522836408107009",
+   "evento": "DISCORD TIENE LETRA BORN AGAIN III",
+   "n": 736,
+   "sv": "FFA",
+   "vence": "2026-12-07T16:19:06+00:00",
    "vencido": false
   },
   "Keplatoo": {
@@ -3095,6 +3121,19 @@
    "vence": "2026-11-06T23:28:52+00:00",
    "vencido": true
   },
+  "NAHUEL": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-30T16:19:06+00:00",
+   "did": "",
+   "evento": "DISCORD TIENE LETRA BORN AGAIN III",
+   "n": 736,
+   "sv": "FFA",
+   "vence": "2026-12-07T16:19:06+00:00",
+   "vencido": false
+  },
   "NAVAS": {
    "avisado": "2026-11-12",
    "con": null,
@@ -3320,6 +3359,19 @@
    "sv": "CH",
    "vence": "2026-10-27T22:07:15+00:00",
    "vencido": true
+  },
+  "PAPA DE TOALLIN": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-30T16:19:06+00:00",
+   "did": "",
+   "evento": "DISCORD TIENE LETRA BORN AGAIN III",
+   "n": 736,
+   "sv": "FFA",
+   "vence": "2026-12-07T16:19:06+00:00",
+   "vencido": false
   },
   "PETER": {
    "avisado": "2026-10-16",
@@ -3883,17 +3935,6 @@
    "n": 600,
    "sv": "FFA",
    "vence": "2026-11-17T01:48:30+00:00",
-   "vencido": true
-  },
-  "Shikamaru": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-18T18:39:54+00:00",
-   "did": "",
-   "evento": "TORNEO",
-   "n": 713,
-   "sv": "WOF",
-   "vence": "2026-11-25T18:39:54+00:00",
    "vencido": true
   },
   "Shikamarus": {
@@ -5199,6 +5240,19 @@
    "sv": "FFA",
    "vence": "2026-11-16T03:16:00+00:00",
    "vencido": true
+  },
+  "shikamaru": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-30T16:19:06+00:00",
+   "did": "",
+   "evento": "DISCORD TIENE LETRA BORN AGAIN III",
+   "n": 736,
+   "sv": "FFA",
+   "vence": "2026-12-07T16:19:06+00:00",
+   "vencido": false
   },
   "tato": {
    "avisado": "2026-11-18",

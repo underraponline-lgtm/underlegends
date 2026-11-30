@@ -38587,7 +38587,7 @@
    "oriuz": 7
   },
   "fecha": "03/11",
-  "firma": "0ec356d146be6817",
+  "firma": "f1fd0beeda3e789a",
   "msg": "1569508038820237324",
   "nombre": "SIX SEVEN STYLE",
   "num": 585,
@@ -38748,7 +38748,7 @@
    "NXUZ": 36
   },
   "fecha": "07/11",
-  "firma": "c3f2e53a6b6f654b",
+  "firma": "001ee866d8fe3d89",
   "msg": "1569508050510028801",
   "nombre": "MF DOOM Y MADLIB EDICION 1",
   "num": 586,
@@ -51292,7 +51292,7 @@
    "crakero": 11
   },
   "fecha": "13/11",
-  "firma": "3c40bb8ca71b1b80",
+  "firma": "cb0f5903fc81f0d5",
   "msg": "1572055186955046984",
   "nombre": "RAP SIN GROSERIAS 6",
   "num": 653,
@@ -54730,7 +54730,7 @@
    "Vilca": 26
   },
   "fecha": "21/11",
-  "firma": "ea7bec17df422bf5",
+  "firma": "f1fc2409fb816579",
   "msg": "1573818856223539201",
   "nombre": "RED BULL REGIONAL",
   "num": 668,
@@ -67022,6 +67022,244 @@
    [
     "MD",
     "R32",
+    625
+   ]
+  ],
+  "v": 2
+ },
+ "736": {
+  "antes": {
+   "Chente": [
+    360,
+    239,
+    true
+   ],
+   "Dominick": [
+    40,
+    44,
+    false
+   ],
+   "Konan": [
+    154,
+    254,
+    false
+   ],
+   "Magic": [
+    318,
+    168,
+    true
+   ],
+   "OG": [
+    18,
+    18,
+    false
+   ],
+   "Over": [
+    11,
+    11,
+    false
+   ],
+   "Paria": [
+    282,
+    74,
+    true
+   ],
+   "Provenza": [
+    21,
+    21,
+    false
+   ],
+   "Snow": [
+    6,
+    6,
+    false
+   ],
+   "Valen": [
+    83,
+    103,
+    false
+   ],
+   "Vandu": [
+    13,
+    13,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Jaber🇪🇸",
+    "Magic, shikamaru 🇨🇱",
+    "Jaber🇪🇸"
+   ],
+   [
+    "Jaber🇪🇸",
+    "Snow",
+    "Jaber🇪🇸"
+   ],
+   [
+    "OG",
+    "Chente",
+    "OG"
+   ],
+   [
+    "Gus",
+    "PAPA DE TOALLIN 🇨🇱",
+    "Gus"
+   ],
+   [
+    "Valen",
+    "Konan",
+    "Valen"
+   ],
+   [
+    "Over",
+    "Vandu",
+    "Over"
+   ],
+   [
+    "Paria",
+    "Dominick",
+    "Paria"
+   ],
+   [
+    "OG",
+    "Jaber🇪🇸",
+    "OG"
+   ],
+   [
+    "Keozz",
+    "Valen",
+    "Keozz"
+   ],
+   [
+    "Over",
+    "Paria",
+    "Over"
+   ],
+   [
+    "NAHUEL",
+    "Provenza",
+    "NAHUEL"
+   ],
+   [
+    "Keozz",
+    "NAHUEL",
+    "Keozz"
+   ],
+   [
+    "OG",
+    "Over",
+    "OG"
+   ],
+   [
+    "Keozz",
+    "OG",
+    "Keozz"
+   ]
+  ],
+  "ev_antes": {
+   "Chente": 7,
+   "Dominick": 58,
+   "Konan": 2,
+   "Magic": 11,
+   "OG": 28,
+   "Over": 15,
+   "Paria": 27,
+   "Provenza": 46,
+   "Snow": 50,
+   "Valen": 5,
+   "Vandu": 60
+  },
+  "fecha": "30/11",
+  "noche": true,
+  "nombre": "DISCORD TIENE LETRA BORN AGAIN III",
+  "num": 736,
+  "participantes": 20,
+  "sello": {
+   "Keozz": ""
+  },
+  "sv": "FFA",
+  "t": "2026-11-30T18:41:09Z",
+  "tabla": [
+   [
+    "OG",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Over",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Keozz",
+    "Campeón",
+    5000
+   ],
+   [
+    "NAHUEL",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Jaber🇪🇸",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Valen",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Paria",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Provenza",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Snow",
+    "Octavos",
+    1250
+   ],
+   [
+    "Chente",
+    "Octavos",
+    1250
+   ],
+   [
+    "PAPA DE TOALLIN 🇨🇱",
+    "Octavos",
+    1250
+   ],
+   [
+    "Konan",
+    "Octavos",
+    1250
+   ],
+   [
+    "Vandu",
+    "Octavos",
+    1250
+   ],
+   [
+    "Dominick",
+    "Octavos",
+    1250
+   ],
+   [
+    "Magic",
+    "Octavos",
+    625
+   ],
+   [
+    "shikamaru 🇨🇱",
+    "Octavos",
     625
    ]
   ],
