@@ -2680,10 +2680,11 @@
    "vencido": false
   },
   "Lobatn": {
+   "avisado": "2026-11-30",
    "con": null,
    "cumplido": "",
    "debut": "2026-11-28T05:08:31+00:00",
-   "did": "",
+   "did": "720049586558861475",
    "evento": "FREESTYLE ESTELAR",
    "n": 721,
    "sv": "CH",

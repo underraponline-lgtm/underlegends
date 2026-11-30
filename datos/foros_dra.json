@@ -2,13 +2,13 @@
  "_leeme": "Las publicaciones del bot en los foros de DRA (servidores-rap, crews y ligas): de cada una, su hilo, su mensaje, su firma y su imagen en R2. Las escribe bot/foros_dra.py --aplicar (paso 2c2f del ciclo) y con esto EDITA en vez de publicar otra. `info_h`: la huella de paneles/foros/info.json (lo que leen los botones). Vacío hasta que Dlx apruebe la vista previa.",
  "crews": {
   "Desierto de Atacama": {
-   "firma": "499cdf3ae7e837a4",
+   "firma": "b5521dc9ec3a8713",
    "hilo": "1576364869786279948",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/desiertodeatacama-b17289777d.png",
    "img_h": "b17289777d",
    "mas": [],
    "msg": "1576364869786279948",
-   "t": "2026-11-30T06:25:19Z",
+   "t": "2026-11-30T07:34:18Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -130,7 +130,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "a55050d927649ad1",
+ "info_h": "9e8542a0cd2694e0",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "02172a290adc77a5",
@@ -576,5 +576,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-11-30T06:25:31Z"
+ "t": "2026-11-30T07:34:19Z"
 }
