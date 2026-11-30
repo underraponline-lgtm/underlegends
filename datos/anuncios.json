@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-30T01:56:56+00:00",
+ "cuando": "2026-11-30T02:13:05+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4417,9 +4417,7 @@
    "staff": {},
    "autor": "KEIDER",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T20:18:33"
+   "categoria_id": "1469944166137073857"
   },
   {
    "nombre": "EL PARAISO DEL INFRAMUNDO",
@@ -4448,9 +4446,7 @@
    "staff": {},
    "autor": "Drexx",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T20:18:33"
+   "categoria_id": "1469944166137073857"
   },
   {
    "nombre": "COMPE PANDILLAS",
@@ -4495,9 +4491,7 @@
     "Drexx": "1150099153238630410",
     "Lízeninn": "1474585358292222015"
    },
-   "categoria_id": "1469944166137073857",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T20:18:33"
+   "categoria_id": "1469944166137073857"
   },
   {
    "nombre": "RED BULL INTERNACIONAL",
@@ -4521,9 +4515,7 @@
    "staff": {},
    "autor": "Evan†geline",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T20:18:33"
+   "categoria_id": "1469944166137073857"
   },
   {
    "nombre": "EL ULTIMO DIA DE DDF",
@@ -4564,9 +4556,7 @@
    "staff_cuentas": {
     "adriagner": "1316490165836972104"
    },
-   "categoria_id": "1469944166137073857",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T20:18:33"
+   "categoria_id": "1469944166137073857"
   },
   {
    "nombre": "ZONA MORTAL",
@@ -4590,9 +4580,7 @@
    "staff": {},
    "autor": "KEIDER",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T20:18:33"
+   "categoria_id": "1469944166137073857"
   },
   {
    "nombre": "GALACTICOS DEL FREESTYLE VOL.17",
@@ -4633,9 +4621,7 @@
    "staff_cuentas": {
     "adriagner": "1316490165836972104"
    },
-   "categoria_id": "1469944166137073857",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T20:18:33"
+   "categoria_id": "1469944166137073857"
   },
   {
    "nombre": "GALACTICOS DEL FREESTYLE VOL.16",
@@ -4676,9 +4662,7 @@
    "staff_cuentas": {
     "adriagner": "1316490165836972104"
    },
-   "categoria_id": "1558257515525836950",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T20:18:33"
+   "categoria_id": "1558257515525836950"
   },
   {
    "nombre": "RBCW LATAM 2026",
@@ -7545,7 +7529,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AfînPapá☁️",
+   "autor": "Fin",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
@@ -7805,7 +7789,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AfînPapá☁️",
+   "autor": "Fin",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
@@ -8799,6 +8783,15 @@
   {
    "servidor": "CH",
    "canal": "📜—inscripciones",
+   "texto": "Mathias 🇻🇪",
+   "quien": "elthiasmathias",
+   "discord_id": "1177916322122833933",
+   "msg_id": "1576779786788020326",
+   "cuando": "2026-11-30T01:59:56"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
    "texto": "Yo darnbless 🇨🇴",
    "quien": "juanclaudio0959",
    "discord_id": "1508771760709963930",
@@ -9384,19 +9377,19 @@
   {
    "servidor": "DDF",
    "canal": "『📑』Inscripciones",
-   "texto": "Crk🇲🇽",
-   "quien": "user_mic",
-   "discord_id": "559068959845122048",
-   "msg_id": "1576693742143021339",
+   "texto": "Cabecé 🇨🇱",
+   "quien": "un_random0077",
+   "discord_id": "1144100773844766811",
+   "msg_id": "1576693740679069829",
    "cuando": "2026-11-29T20:18:01"
   },
   {
    "servidor": "DDF",
    "canal": "『📑』Inscripciones",
-   "texto": "Cabecé 🇨🇱",
-   "quien": "un_random0077",
-   "discord_id": "1144100773844766811",
-   "msg_id": "1576693740679069829",
+   "texto": "Crk🇲🇽",
+   "quien": "user_mic",
+   "discord_id": "559068959845122048",
+   "msg_id": "1576693742143021339",
    "cuando": "2026-11-29T20:18:01"
   },
   {
@@ -44786,15 +44779,6 @@
    "discord_id": "1347663033949880360",
    "msg_id": "1564408487042097274",
    "cuando": "2026-10-26T22:40:48"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones-2",
-   "texto": "AkkaMarru 🇪🇸",
-   "quien": "boyka6969",
-   "discord_id": "1492327617393721476",
-   "msg_id": "1564407996119908383",
-   "cuando": "2026-10-26T22:38:51"
   }
  ]
 }
