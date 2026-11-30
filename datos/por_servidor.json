@@ -9841,6 +9841,20 @@
     "racha": "0/0"
    }
   },
+  "Lobatn 🇦🇷": {
+   "CH": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 6600,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "Lord Viruzz": {
    "ACAD": {
     "duelos": "3/10",
@@ -19588,12 +19602,12 @@
   "jazi": {
    "CH": {
     "duelos": "1/2",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 43,
+    "ovr": 44,
     "pod": 0,
-    "pts": 5250,
-    "racha": "1/1"
+    "pts": 11850,
+    "racha": "0/1"
    },
    "FDS": {
     "duelos": "",

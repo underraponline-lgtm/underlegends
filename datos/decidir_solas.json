@@ -3717,6 +3717,30 @@
    "escribio": {
     "quien": "qcyo rapeen · FFA · 29/11 · evan bourne 🇵🇾"
    }
+  },
+  {
+   "id": "cf90b8eb61",
+   "tipo": "Nombre desconocido",
+   "sec": "FREESTYLE ESTELAR · CH · 28/11 · #721",
+   "que": "¿Quién es «Lobatn 🇦🇷»?",
+   "r": "Es alguien nuevo: alta con su cuenta 720049586558861475",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (720049586558861475)",
+   "t": 1796022173726,
+   "filas": [
+    1887
+   ],
+   "variantes": [
+    "Lobatn 🇦🇷"
+   ],
+   "escribio": {
+    "alta": [
+     "Lobatn",
+     "720049586558861475"
+    ]
+   }
   }
  ],
  "deshechas": []

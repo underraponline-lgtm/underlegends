@@ -2551,7 +2551,15 @@
     "ronda": "CUARTOS"
    }
   ],
-  "respondidas": {},
+  "resp": {
+   "0": {
+    "por": "otro",
+    "t": 1796021583209
+   }
+  },
+  "respondidas": {
+   "0": "(nadie siguió)"
+  },
   "sin_permiso": false,
   "staff_probado": true,
   "sv": "CH",

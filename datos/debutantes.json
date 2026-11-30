@@ -2679,6 +2679,17 @@
    "vence": "2026-11-10T02:50:33+00:00",
    "vencido": false
   },
+  "Lobatn": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-28T05:08:31+00:00",
+   "did": "",
+   "evento": "FREESTYLE ESTELAR",
+   "n": 721,
+   "sv": "CH",
+   "vence": "2026-12-05T05:08:31+00:00",
+   "vencido": false
+  },
   "Lover": {
    "avisado": "2026-11-17",
    "chat": "2026-11-18",

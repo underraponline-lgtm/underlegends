@@ -1791,6 +1791,13 @@
    "cuando": "2026-11-30 12:24 AM ET",
    "por": "el ciclo (R4)",
    "nota": "es la misma batalla que «Chop vs CrisZJ» (ganó Chop), ya cargada en el #733: contestar «Ganó» la contaría dos veces"
+  },
+  "freestyleestelar|CH|28/11|cuartos|jazi|lobatn": {
+   "ganador": "(nadie siguió)",
+   "batalla": "FREESTYLE ESTELAR · CH · 28/11 · cuartos · jazi 🆚 Lobatn 🇦🇷",
+   "cuando": "2026-11-30 1:53 AM ET",
+   "por": "el organizador, con el menú (<@597257327464284163>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
   }
  },
  "anuncios_fuera": {
