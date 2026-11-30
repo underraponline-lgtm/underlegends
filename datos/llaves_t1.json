@@ -71810,8 +71810,8 @@
      [
       [
        "Geoka",
-       "ZAFEYN 🇨🇱",
-       "Jakrium 🇺🇾"
+       "Sanito",
+       "Selek"
       ],
       "Geoka",
       "triple (3 bandas)"
@@ -72007,11 +72007,6 @@
     1250
    ],
    [
-    "Jakrium 🇺🇾",
-    "Octavos",
-    1250
-   ],
-   [
     "Kronos 🇲🇽",
     "Octavos",
     1250
@@ -72042,6 +72037,16 @@
     1250
    ],
    [
+    "Sanito",
+    "Octavos",
+    1250
+   ],
+   [
+    "Selek",
+    "Octavos",
+    1250
+   ],
+   [
     "Sin Limites",
     "Octavos",
     1250
@@ -72068,11 +72073,6 @@
    ],
    [
     "WAYO",
-    "Octavos",
-    1250
-   ],
-   [
-    "ZAFEYN 🇨🇱",
     "Octavos",
     1250
    ]
@@ -72277,35 +72277,19 @@
      ],
      [
       [
-       "Dios 🇲🇽",
-       "Benji 🇵🇪"
+       "Noone",
+       "Player"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Limitz🇵🇪; cobra: player 🇻🇪; nadie siguió: ✅ Decidir"
      ],
      [
       [
-       "Dominick 🇵🇪",
-       "player 🇻🇪"
+       "Dominick",
+       "Player"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
-     ],
-     [
-      [
-       "Limitz🇵🇪",
-       "player 🇻🇪"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
-     ],
-     [
-      [
-       "RICARD",
-       "player 🇻🇪"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Dominick 🇵🇪; cobra: player 🇻🇪; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -72331,26 +72315,18 @@
      [
       [
        "ADEYEMI",
-       "nxus"
+       "NXUZ"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: ADEYEMI; cobra: nxus; nadie siguió: ✅ Decidir"
      ],
      [
       [
-       "Dios 🇲🇽",
+       "Dios",
        "BOTRAXX"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
-     ],
-     [
-      [
-       "chop",
-       "CrisZJ"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Dios 🇲🇽; cobra: BOTRAXX; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -72382,7 +72358,22 @@
     2625
    ],
    [
+    "ADEYEMI",
+    "Cuartos",
+    2500
+   ],
+   [
     "CrisZJ",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2500
+   ],
+   [
+    "NXUZ",
     "Cuartos",
     2500
    ],
@@ -72402,12 +72393,22 @@
     1250
    ],
    [
+    "Dominick",
+    "Octavos",
+    1250
+   ],
+   [
     "Miniboy",
     "Octavos",
     1250
    ],
    [
     "Mito",
+    "Octavos",
+    1250
+   ],
+   [
+    "Noone",
     "Octavos",
     1250
    ],
@@ -72424,6 +72425,223 @@
   ],
   "ver": {
    "min": 76,
+   "v": 1
+  }
+ },
+ "734": {
+  "dia": "2026-11-25",
+  "escala": "16+",
+  "fecha": "25/11",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1575277187521712159"
+  ],
+  "n": 734,
+  "nombre": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
+  "participantes": 17,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "MaYeuTyK",
+       "black live"
+      ],
+      "MaYeuTyK",
+      ""
+     ],
+     [
+      [
+       "MTZ",
+       "R-Flow"
+      ],
+      "MTZ",
+      ""
+     ],
+     [
+      [
+       "Marto AR",
+       "CrisZJ"
+      ],
+      "Marto AR",
+      ""
+     ],
+     [
+      [
+       "1200",
+       "Tmax Turbo [PN]"
+      ],
+      "1200",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "ONZASS"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "Molusco",
+       "Kochi"
+      ],
+      "Molusco",
+      ""
+     ],
+     [
+      [
+       "Kuni",
+       "Efimero"
+      ],
+      "Kuni",
+      ""
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "MTZ",
+       "MaYeuTyK"
+      ],
+      "MTZ",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "1200"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "Marto AR",
+       "Kuni"
+      ],
+      "Marto AR",
+      ""
+     ],
+     [
+      [
+       "Molusco 🇦🇷",
+       "gus 🇺🇾"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "MTZ",
+       "Dios"
+      ],
+      "MTZ",
+      ""
+     ],
+     [
+      [
+       "Marto AR",
+       "ONZASS"
+      ],
+      "Marto AR",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Marto AR",
+       "MTZ"
+      ],
+      "Marto AR",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "Marto AR",
+    "Campeón",
+    10000
+   ],
+   [
+    "MTZ",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Dios",
+    "Semifinal",
+    5250
+   ],
+   [
+    "ONZASS",
+    "Semifinal",
+    5250
+   ],
+   [
+    "1200",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Kuni",
+    "Cuartos",
+    2500
+   ],
+   [
+    "MaYeuTyK",
+    "Cuartos",
+    2500
+   ],
+   [
+    "CrisZJ",
+    "Octavos",
+    1250
+   ],
+   [
+    "Efimero",
+    "Octavos",
+    1250
+   ],
+   [
+    "Kochi",
+    "Octavos",
+    1250
+   ],
+   [
+    "R-Flow",
+    "Octavos",
+    1250
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Octavos",
+    1250
+   ],
+   [
+    "black live",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 28,
    "v": 1
   }
  }

@@ -38748,7 +38748,7 @@
    "NXUZ": 36
   },
   "fecha": "07/11",
-  "firma": "94a6f32226cf13e5",
+  "firma": "584a5a5cc058ce46",
   "msg": "1569508050510028801",
   "nombre": "MF DOOM Y MADLIB EDICION 1",
   "num": 586,
@@ -40527,7 +40527,7 @@
    "black live": 1
   },
   "fecha": "09/11",
-  "firma": "09278c7821a93be7",
+  "firma": "7aa10450f399635e",
   "msg": "1569508072605618221",
   "nombre": "COMPE MAÑANERA",
   "num": 594,
@@ -45832,7 +45832,7 @@
    "crakero": 8
   },
   "fecha": "12/11",
-  "firma": "bc6fc0412b0e36cf",
+  "firma": "4da97bcccd745f83",
   "msg": "1570581400896278600",
   "nombre": "- LIGA INMORTAL -",
   "num": 625,
@@ -45972,7 +45972,7 @@
    "TøKīØ🦠🧠": 13
   },
   "fecha": "12/11",
-  "firma": "4df500b04f0cdb65",
+  "firma": "f3aebda495b1f9d5",
   "msg": "1570602754639007937",
   "nombre": "RAP SIN GROSERIAS 5",
   "num": 626,
@@ -46201,7 +46201,7 @@
    "Vilca": 22
   },
   "fecha": "12/11",
-  "firma": "7d8a4d78c5c2d73a",
+  "firma": "4afbcf52779cb26f",
   "msg": "1570602758506151978",
   "nombre": "RANKED 1",
   "num": 627,
@@ -47012,7 +47012,7 @@
    "Vandu": 50
   },
   "fecha": "13/11",
-  "firma": "1f78808ee6bc2551",
+  "firma": "83462b1066ad59eb",
   "msg": "1570942520354017351",
   "nombre": "ELITE FESTIVAL VOL. 1",
   "num": 630,
@@ -49686,7 +49686,7 @@
    "Vandu": 52
   },
   "fecha": "15/11",
-  "firma": "964231bb06617acf",
+  "firma": "b5ea1fc392857d2d",
   "msg": "1571637257578873034",
   "nombre": "RED BULL NACIONAL PLAZAS T.5",
   "num": 645,
@@ -49877,7 +49877,7 @@
    "compare": 1
   },
   "fecha": "15/11",
-  "firma": "27abcac35905a4cc",
+  "firma": "51c9065bfdff6b1c",
   "msg": "1571635394460516385",
   "nombre": "FU BATTLE NIGHT",
   "num": 646,
@@ -50319,6 +50319,11 @@
   "canal": "1215539465427222528",
   "duelos": [
    [
+    "Soulb",
+    "Lvel 🇻🇪",
+    "Soulb"
+   ],
+   [
     "Lambroggini",
     "Simon",
     "Lambroggini"
@@ -50405,7 +50410,7 @@
    "Yor": 5
   },
   "fecha": "15/11",
-  "firma": "b34c5a81ceec2809",
+  "firma": "c9852bc3fa62580a",
   "msg": "1571735800801136702",
   "nombre": "CHOP COMPE CEO V.3",
   "num": 648,
@@ -50437,6 +50442,11 @@
     4500
    ],
    [
+    "Soulb",
+    "Cuartos",
+    2500
+   ],
+   [
     "Elinge_TIMP",
     "Cuartos",
     2500
@@ -50452,8 +50462,8 @@
     2500
    ],
    [
-    "Soulb",
-    "Cuartos",
+    "Lvel 🇻🇪",
+    "Octavos",
     1250
    ],
    [
@@ -66479,6 +66489,235 @@
    ],
    [
     "BOTRAXX",
+    "Octavos",
+    1250
+   ]
+  ],
+  "v": 2
+ },
+ "734": {
+  "antes": {
+   "1200": [
+    287,
+    96,
+    true
+   ],
+   "CrisZJ": [
+    273,
+    29,
+    true
+   ],
+   "Dios": [
+    31,
+    34,
+    false
+   ],
+   "Efimero": [
+    298,
+    124,
+    true
+   ],
+   "Kochi": [
+    118,
+    161,
+    false
+   ],
+   "Kuni": [
+    100,
+    131,
+    false
+   ],
+   "MTZ": [
+    77,
+    93,
+    false
+   ],
+   "MaYeuTyK": [
+    35,
+    38,
+    false
+   ],
+   "Marto AR": [
+    295,
+    119,
+    true
+   ],
+   "ONZASS": [
+    286,
+    91,
+    true
+   ],
+   "R-Flow": [
+    376,
+    261,
+    true
+   ],
+   "Tmax Turbo [PN]": [
+    110,
+    148,
+    false
+   ],
+   "black live": [
+    209,
+    489,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "MaYeuTyK",
+    "black live",
+    "MaYeuTyK"
+   ],
+   [
+    "MTZ",
+    "R-Flow",
+    "MTZ"
+   ],
+   [
+    "Marto AR",
+    "CrisZJ",
+    "Marto AR"
+   ],
+   [
+    "1200",
+    "Tmax Turbo [PN]",
+    "1200"
+   ],
+   [
+    "Dios",
+    "ONZASS",
+    "Dios"
+   ],
+   [
+    "Molusco",
+    "Kochi",
+    "Molusco"
+   ],
+   [
+    "Kuni",
+    "Efimero",
+    "Kuni"
+   ],
+   [
+    "MTZ",
+    "MaYeuTyK",
+    "MTZ"
+   ],
+   [
+    "Dios",
+    "1200",
+    "Dios"
+   ],
+   [
+    "Marto AR",
+    "Kuni",
+    "Marto AR"
+   ],
+   [
+    "MTZ",
+    "Dios",
+    "MTZ"
+   ],
+   [
+    "Marto AR",
+    "ONZASS",
+    "Marto AR"
+   ],
+   [
+    "Marto AR",
+    "MTZ",
+    "Marto AR"
+   ]
+  ],
+  "ev_antes": {
+   "1200": 22,
+   "CrisZJ": 45,
+   "Dios": 22,
+   "Efimero": 13,
+   "Kochi": 8,
+   "Kuni": 7,
+   "MTZ": 11,
+   "MaYeuTyK": 35,
+   "Marto AR": 11,
+   "ONZASS": 18,
+   "R-Flow": 3,
+   "Tmax Turbo [PN]": 16,
+   "black live": 1
+  },
+  "fecha": "25/11",
+  "nombre": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
+  "num": 734,
+  "participantes": 17,
+  "sello": {
+   "Marto AR": ""
+  },
+  "sv": "WOF",
+  "t": "2026-11-30T05:27:39Z",
+  "tabla": [
+   [
+    "Marto AR",
+    "Campeón",
+    10000
+   ],
+   [
+    "MTZ",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Dios",
+    "Semifinal",
+    5250
+   ],
+   [
+    "ONZASS",
+    "Semifinal",
+    5250
+   ],
+   [
+    "MaYeuTyK",
+    "Cuartos",
+    2500
+   ],
+   [
+    "1200",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Kuni",
+    "Cuartos",
+    2500
+   ],
+   [
+    "black live",
+    "Octavos",
+    1250
+   ],
+   [
+    "R-Flow",
+    "Octavos",
+    1250
+   ],
+   [
+    "CrisZJ",
+    "Octavos",
+    1250
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Octavos",
+    1250
+   ],
+   [
+    "Kochi",
+    "Octavos",
+    1250
+   ],
+   [
+    "Efimero",
     "Octavos",
     1250
    ]

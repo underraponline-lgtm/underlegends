@@ -3238,6 +3238,11 @@
     "🥈 A UN PASO",
     "t1",
     1794260565889
+   ],
+   "🦁 TEMERARIO": [
+    "🦁 TEMERARIO",
+    "t1",
+    1796017040497
    ]
   },
   "servidor": {
@@ -4784,6 +4789,11 @@
     "🎖️ CURTIDO",
     "t1",
     1795561480429
+   ],
+   "🏁 SEMIFINALISTA SERIAL": [
+    "🏁 SEMIFINALISTA SERIAL",
+    "t1",
+    1796017040497
    ],
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x8",
@@ -9720,6 +9730,11 @@
     "🤝 SIN MIEDO",
     "t1",
     1793029252929
+   ],
+   "🦁 TEMERARIO": [
+    "🦁 TEMERARIO",
+    "t1",
+    1796017040497
    ]
   },
   "pais": {
@@ -10845,6 +10860,11 @@
  },
  "martoar": {
   "pais": {
+   "DA LA CARA": [
+    "DA LA CARA",
+    "t1",
+    1796017040497
+   ],
    "PIONERO": [
     "PIONERO",
     "t1",
@@ -10864,6 +10884,11 @@
    ]
   },
   "temporada": {
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1796017040497
+   ],
    "🔟 DOBLE DÍGITO": [
     "🔟 DOBLE DÍGITO",
     "t1",
@@ -14863,6 +14888,11 @@
     "t1",
     1795902656484
    ],
+   "🤜 CLÁSICO": [
+    "🤜 CLÁSICO",
+    "t1",
+    1796017040497
+   ],
    "🤝 SIN MIEDO": [
     "🤝 SIN MIEDO",
     "t1",
@@ -15642,6 +15672,11 @@
     "🗡️ MATAGIGANTES",
     "t1",
     1793511279019
+   ],
+   "🤝 SIN MIEDO": [
+    "🤝 SIN MIEDO",
+    "t1",
+    1796017040497
    ]
   },
   "pais": {
@@ -19089,6 +19124,13 @@
   }
  },
  "tony": {
+  "servidor": {
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1796017040497
+   ]
+  },
   "temporada": {
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x1",

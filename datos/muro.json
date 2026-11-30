@@ -142,6 +142,15 @@
 "temporada"
 ]
 },
+"nxuz": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "liberia": {
 "rg": "S",
 "c": [
@@ -162,15 +171,6 @@
 },
 "agus": {
 "rg": "A",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"nxuz": {
-"rg": "B",
 "c": [
 "competitivo",
 "pais",
@@ -676,6 +676,14 @@
 "temporada"
 ]
 },
+"mtz": {
+"rg": "B",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "prosu": {
 "rg": "",
 "c": [
@@ -711,6 +719,10 @@
 "temporada"
 ]
 },
+"onzass": {
+"rg": "E",
+"c": []
+},
 "lilnano": {
 "rg": "C",
 "c": [
@@ -719,20 +731,8 @@
 "temporada"
 ]
 },
-"onzass": {
-"rg": "E",
-"c": []
-},
 "richard": {
 "rg": "D",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"mtz": {
-"rg": "B",
 "c": [
 "competitivo",
 "servidor",
@@ -748,6 +748,10 @@
 "temporada"
 ]
 },
+"1200": {
+"rg": "E",
+"c": []
+},
 "player": {
 "rg": "D",
 "c": [
@@ -756,10 +760,6 @@
 "servidor",
 "temporada"
 ]
-},
-"1200": {
-"rg": "E",
-"c": []
 },
 "cinexfilo": {
 "rg": "D",
@@ -821,6 +821,10 @@
 "servidor",
 "temporada"
 ]
+},
+"martoar": {
+"rg": "E",
+"c": []
 },
 "shadow": {
 "rg": "E",
@@ -912,10 +916,6 @@
 "temporada"
 ]
 },
-"martoar": {
-"rg": "E",
-"c": []
-},
 "yeyox": {
 "rg": "",
 "c": [
@@ -975,10 +975,6 @@
 "temporada"
 ]
 },
-"blitz": {
-"rg": "E",
-"c": []
-},
 "kuni": {
 "rg": "",
 "c": [
@@ -987,16 +983,16 @@
 "temporada"
 ]
 },
+"blitz": {
+"rg": "E",
+"c": []
+},
 "fazer": {
 "rg": "",
 "c": []
 },
 "vr": {
 "rg": "D",
-"c": []
-},
-"cj": {
-"rg": "",
 "c": []
 },
 "noone": {
@@ -1007,6 +1003,10 @@
 "servidor",
 "temporada"
 ]
+},
+"cj": {
+"rg": "",
+"c": []
 },
 "mosquitrap": {
 "rg": "",
@@ -1169,16 +1169,16 @@
 "temporada"
 ]
 },
-"agustin51k": {
-"rg": "",
-"c": []
-},
 "kochi": {
 "rg": "",
 "c": [
 "servidor",
 "temporada"
 ]
+},
+"agustin51k": {
+"rg": "",
+"c": []
 },
 "rt": {
 "rg": "",
@@ -8759,19 +8759,19 @@
 "n": "Pcyka",
 "k": "",
 "de": 863,
-"a": 455
+"a": 456
+},
+{
+"n": "Sanito",
+"k": "",
+"de": 637,
+"a": 516
 },
 {
 "n": "Cabece",
 "k": "",
 "de": 569,
-"a": 458
-},
-{
-"n": "R-Flow",
-"k": "",
-"de": 415,
-"a": 376
+"a": 459
 }
 ],
 "sorpresas": [
@@ -8934,7 +8934,7 @@
 "eidp": 0,
 "gocho": 3,
 "neo": 1,
-"onzass": 0,
+"onzass": 1,
 "eclipsito": 0,
 "sosaatr": 0,
 "badterne": 0,
@@ -8956,7 +8956,7 @@
 "mcnadie": 0,
 "mcarepa": 1,
 "richard": 0,
-"1200": 1,
+"1200": 0,
 "nemmiias": 0,
 "kyss": 0,
 "19fleivawack": 1,
@@ -8981,7 +8981,7 @@
 "lucky": 0,
 "gus": 0,
 "zetryko": 2,
-"mtz": 3,
+"mtz": 4,
 "julix-x": 0,
 "alexi": 0,
 "erik": 2,
@@ -9078,7 +9078,7 @@
 "mark98": 1,
 "kourier": 3,
 "agentesombra": 0,
-"martoar": 0,
+"martoar": 1,
 "liam": 0,
 "mrkude": 0,
 "inku": 0,

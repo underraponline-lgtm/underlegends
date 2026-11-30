@@ -16071,8 +16071,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1796013804097,
-   "ed": 1796015547482,
-   "texto": "`[ FILTROS ]`\n⌞GIAN⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞LAST⌝ 🆚 ⌞GUESS⌝\n⌞LAST⌝ 🆚 ⌞SIN LIMITES⌝ 🆚 ⌞MCO⌝ 🆚 ⌞PELOTA⌝ 🆚 ⌞VILCA⌝ 🆚 ⌞MINI⌝ 🆚 ⌞SNOW⌝\n⌞LRS⌝ 🆚 ⌞BLITZ⌝ 🆚 ⌞FFE⌝ 🆚 ⌞MD⌝ 🆚 ⌞SIN LIMITES⌝",
+   "ed": 1796015982937,
+   "texto": "`[ FILTROS ]`\n⌞GIAN⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞LAST⌝ 🆚 ⌞GUESS⌝\n⌞LAST⌝ 🆚 ⌞SIN LIMITES⌝ 🆚 ⌞MCO⌝ 🆚 ⌞PELOTA⌝ 🆚 ⌞VILCA⌝ 🆚 ⌞MINI⌝ 🆚 ⌞SNOW⌝\n⌞LRS⌝ 🆚 ⌞BLITZ⌝ 🆚 ⌞FFE⌝ 🆚 ⌞MD⌝ 🆚 ⌞SIN LIMITES⌝\n`[ CUARTOS ]`\n⌞TRELOK⌝ 🆚 ⌞GIAN⌝ 🆚 ⌞SNOW⌝",
    "batallas": [
     [
      "FILTROS",
@@ -16082,8 +16082,8 @@
       "LAST",
       "GUESS"
      ],
-     null,
-     "última ronda y no dice campeón",
+     "GIAN",
+     "ronda siguiente",
      []
     ],
     [
@@ -16097,8 +16097,8 @@
       "MINI",
       "SNOW"
      ],
-     null,
-     "última ronda y no dice campeón",
+     "SNOW",
+     "ronda siguiente",
      []
     ],
     [
@@ -16111,7 +16111,18 @@
       "SIN LIMITES"
      ],
      null,
-     "última ronda y no dice campeón",
+     "no aparece nadie después",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "TRELOK",
+      "GIAN",
+      "SNOW"
+     ],
+     "SNOW",
+     "veredicto",
      []
     ]
    ]

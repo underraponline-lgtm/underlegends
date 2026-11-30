@@ -236,6 +236,17 @@
    "vence": "2026-11-16T19:09:03+00:00",
    "vencido": true
   },
+  "ADEYEMI": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-02T21:17:37+00:00",
+   "did": "",
+   "evento": "LLAVES PARA LA SHOWSERA STYLE 4",
+   "n": 733,
+   "sv": "DDS",
+   "vence": "2026-11-09T21:17:37+00:00",
+   "vencido": true
+  },
   "AFIN": {
    "con": null,
    "cumplido": "",
@@ -2034,17 +2045,6 @@
    "vence": "2026-11-08T20:39:59+00:00",
    "vencido": true
   },
-  "Jakrium": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-29T23:23:44+00:00",
-   "did": "",
-   "evento": "CELEBRITY DEATH MATCH Vol. V",
-   "n": 731,
-   "sv": "CH",
-   "vence": "2026-12-06T23:23:44+00:00",
-   "vencido": false
-  },
   "Jank": {
    "con": null,
    "cumplido": "",
@@ -2813,17 +2813,6 @@
    "n": 487,
    "sv": "FFA",
    "vence": "2026-10-26T04:19:55+00:00",
-   "vencido": true
-  },
-  "MARTINES": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-24T00:02:15+00:00",
-   "did": "",
-   "evento": "LLAVES PARA LA DISCORD STYLE 17",
-   "n": 580,
-   "sv": "DDS",
-   "vence": "2026-10-31T00:02:15+00:00",
    "vencido": true
   },
   "MAT MC": {
@@ -4501,17 +4490,6 @@
    "vence": "2026-11-23T02:04:55+00:00",
    "vencido": true
   },
-  "ZAFEYN": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-29T23:23:44+00:00",
-   "did": "",
-   "evento": "CELEBRITY DEATH MATCH Vol. V",
-   "n": 731,
-   "sv": "CH",
-   "vence": "2026-12-06T23:23:44+00:00",
-   "vencido": false
-  },
   "ZAFK": {
    "avisado": "2026-10-26",
    "con": null,
@@ -4973,6 +4951,17 @@
    "n": 716,
    "sv": "WOF",
    "vence": "2026-10-25T14:47:38+00:00",
+   "vencido": true
+  },
+  "martines": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-10-24T00:02:15+00:00",
+   "did": "",
+   "evento": "LLAVES PARA LA DISCORD STYLE 17",
+   "n": 580,
+   "sv": "DDS",
+   "vence": "2026-10-31T00:02:15+00:00",
    "vencido": true
   },
   "masterx": {
