@@ -782,6 +782,14 @@
 "rg": "D",
 "c": []
 },
+"darnbless": {
+"rg": "E",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "badterne": {
 "rg": "",
 "c": []
@@ -836,14 +844,6 @@
 "c": []
 },
 "shadow": {
-"rg": "E",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"darnbless": {
 "rg": "E",
 "c": [
 "competitivo",
@@ -998,12 +998,7 @@
 },
 "noone": {
 "rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
+"c": []
 },
 "cj": {
 "rg": "",
@@ -8776,13 +8771,13 @@
 "n": "MD",
 "k": "",
 "de": 917,
-"a": 608
+"a": 607
 },
 {
 "n": "Sanito",
 "k": "",
 "de": 637,
-"a": 509
+"a": 508
 }
 ],
 "sorpresas": [
@@ -8829,12 +8824,8 @@
 "CYH": 1
 },
 "meta": [
-"2026-11-23",
-[
-"CH",
-"FRZ",
-"WOF"
-]
+"2026-11-30",
+[]
 ],
 "top10": {
 "temporada": [
@@ -8973,7 +8964,7 @@
 "19fleivawack": 1,
 "artezzy": 0,
 "vallest": 0,
-"darnbless": 0,
+"darnbless": 1,
 "sultan": 0,
 "trelok": 2,
 "emizor": 0,

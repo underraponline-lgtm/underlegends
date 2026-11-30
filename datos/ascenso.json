@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-11-30T08:03:35Z",
+ "t": "2026-11-30T16:53:11Z",
  "sv": {
   "SR": {
    "filas": [
@@ -673,9 +673,16 @@
     [
      "Park Ji Sung",
      "cl",
-     16770,
-     2150,
+     17270,
+     2650,
      "Oasis"
+    ],
+    [
+     "Snow",
+     "co",
+     8045,
+     375,
+     "Snow"
     ],
     [
      "Pichulamc",
@@ -690,13 +697,6 @@
      7965,
      1600,
      "PRAISERIZA"
-    ],
-    [
-     "Snow",
-     "co",
-     7670,
-     0,
-     "Snow"
     ],
     [
      "Makma",
@@ -839,6 +839,13 @@
      "Polosport"
     ],
     [
+     "gianla",
+     "ca",
+     3015,
+     375,
+     "Badterne"
+    ],
+    [
      "geekto",
      "ar",
      2910,
@@ -858,13 +865,6 @@
      2670,
      0,
      "Andres"
-    ],
-    [
-     "gianla",
-     "ca",
-     2640,
-     0,
-     "Badterne"
     ],
     [
      "Bloody Kramer",
@@ -1299,6 +1299,13 @@
      500,
      0,
      "Kochi"
+    ],
+    [
+     "Focox",
+     "mx",
+     500,
+     500,
+     "Focox"
     ],
     [
      "NC",
@@ -2529,6 +2536,26 @@
        "Deuxs",
        "Campeón",
        500
+      ],
+      [
+       "Oasis",
+       "Campeón",
+       500
+      ],
+      [
+       "Focox",
+       "Campeón",
+       500
+      ],
+      [
+       "Badterne",
+       "Subcampeón",
+       375
+      ],
+      [
+       "Snow",
+       "Subcampeón",
+       375
       ]
      ],
      "fuera": []

@@ -8550,7 +8550,10 @@
     "ovr": 44,
     "pod": 0,
     "pts": 6526,
-    "racha": "0/0"
+    "racha": "0/0",
+    "tg": {
+     "bcasa": true
+    }
    },
    "CEU": {
     "duelos": "",
@@ -12648,6 +12651,7 @@
     "pts": 115819,
     "racha": "0/2",
     "tg": {
+     "bcasa": true,
      "fin": 5,
      "llave": true
     }
@@ -17146,6 +17150,7 @@
     "pts": 22850,
     "racha": "1/2",
     "tg": {
+     "bcasa": true,
      "fin": 1
     }
    }

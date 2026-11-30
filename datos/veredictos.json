@@ -12689,6 +12689,28 @@
    "b": "soul 🇲🇽",
    "ganador": "soul 🇲🇽",
    "votos": "1–0"
+  },
+  "1576999378944659597": {
+   "id": "1576999378944659597",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796056351172,
+   "a": "gus 🇺🇾",
+   "b": "PAPA DE TOALLIN 🇨🇱",
+   "ganador": "gus 🇺🇾",
+   "votos": "1–0"
+  },
+  "1577000591811551435": {
+   "id": "1577000591811551435",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796056640342,
+   "a": "OG 🇻🇪",
+   "b": "chente  🇻🇪",
+   "ganador": "OG 🇻🇪",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -15993,6 +16015,100 @@
       "BLITZ"
      ]
     ],
+    [
+     "CUARTOS",
+     [
+      "TRELOK",
+      "GIAN",
+      "SNOW"
+     ],
+     "SNOW",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "EVAN BOURNE",
+      "LRS"
+     ],
+     "LRS",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "BLITZ",
+      "FOCOX",
+      "PARK JI SUNG"
+     ],
+     "PARK JI SUNG",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "DEUX",
+      "GUESS",
+      "MCO"
+     ],
+     "DEUX",
+     "veredicto",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "LRS PELOTA",
+      "GIAN SNOW"
+     ],
+     "GIAN SNOW",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "GIAN SNOW PELOTA 🇦🇷",
+      "FOKOX PARK JI SUNG DEUXS 🇨🇱"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "PARK JI SUNG DEUXS",
+      "GIAN SNOW"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "PELOTA",
+      "FOKOX"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ]
+   ]
+  },
+  "1576829441277952133": {
+   "id": "1576829441277952133",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796015834875,
+   "ed": 1796018710812,
+   "texto": "`[ CUARTOS ]`\n⌞TRELOK⌝ 🆚 ⌞GIAN⌝ 🆚 ⌞SNOW⌝\n⌞EVAN BOURNE⌝ 🆚 ⌞LRS⌝\n⌞BLITZ⌝ 🆚 ⌞FOCOX⌝ 🆚 ⌞PARK JI SUNG⌝\n⌞DEUX⌝ 🆚 ⌞GUESS⌝ 🆚 ⌞MCO⌝\n`[ SEMIFINALES ]`\n⌞LRS PELOTA⌝ 🆚 ⌞GIAN SNOW⌝\n`[ FINAL ]`\n⌞GIAN SNOW PELOTA 🇦🇷⌝ 🆚 ⌞FOKOX PARK JI SUNG DEUXS 🇨🇱⌝\n⌞PARK JI SUNG DEUXS⌝ 🆚 ⌞GIAN SNOW⌝\n⌞PELOTA⌝ 🆚 ⌞FOKOX⌝",
+   "batallas": [
     [
      "CUARTOS",
      [
