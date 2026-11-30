@@ -67,13 +67,13 @@
    "titulo": "[LN] Los norteños"
   },
   "METRICOS": {
-   "firma": "b9d0bf5159464d62",
+   "firma": "f0c95c8be3baefcc",
    "hilo": "1576364907388211304",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-a69cef4fbc.png",
-   "img_h": "a69cef4fbc",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-550e95e05d.png",
+   "img_h": "550e95e05d",
    "mas": [],
    "msg": "1576364907388211304",
-   "t": "2026-11-29T20:04:54Z",
+   "t": "2026-11-30T00:05:22Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -130,7 +130,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "17ab7c4a6373bb25",
+ "info_h": "b4868845ef87e03e",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "02172a290adc77a5",
@@ -305,13 +305,13 @@
    "titulo": "[SNK] Snake League Generations"
   },
   "snake-new-chapter": {
-   "firma": "94a4430ffee33e39",
+   "firma": "400e668aff7f2353",
    "hilo": "1576364334014009395",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-be7bbe483c.png",
-   "img_h": "be7bbe483c",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-a02a70942a.png",
+   "img_h": "a02a70942a",
    "mas": [],
    "msg": "1576364334014009395",
-   "t": "2026-11-29T20:04:09Z",
+   "t": "2026-11-30T00:05:18Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193831",
@@ -509,13 +509,13 @@
    "titulo": "[SGR] Salgado Records"
   },
   "SR": {
-   "firma": "538edcfd7fc8e692",
+   "firma": "0fd7085cf630879e",
    "hilo": "1576365397785968668",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/sr-65867621b7.png",
    "img_h": "65867621b7",
    "mas": [],
    "msg": "1576365397785968668",
-   "t": "2026-11-29T20:05:34Z",
+   "t": "2026-11-30T00:05:24Z",
    "tags": [
     "1501024637276917831",
     "1576364121161732117"
@@ -576,5 +576,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-11-29T23:04:22Z"
+ "t": "2026-11-30T00:05:26Z"
 }

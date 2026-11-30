@@ -1235,52 +1235,57 @@
   },
   "snake-new-chapter": {
    "deluxe": [
-    "6620ddc3e7",
+    "7b1280796e",
     77,
     2
    ],
    "dloscoria": [
-    "f766171e82",
+    "7026115d48",
     56,
-    10
+    11
    ],
    "dlx": [
-    "89c6d9d662",
+    "af5195e796",
     0,
     0
    ],
-   "gus": [
-    "a9c73ca827",
+   "gp": [
+    "0189cd754b",
     60,
+    10
+   ],
+   "gus": [
+    "1cce72cac3",
+    64,
     9
    ],
    "humildad": [
-    "df60a0e492",
+    "90feaf4f54",
     78,
     3
    ],
    "jothaze": [
-    "36d843267f",
+    "2a51b5b70e",
     78,
     4
    ],
    "juanpa": [
-    "cc67694e67",
+    "d2be6edc7d",
     91,
     1
    ],
    "lhyon": [
-    "dd4cb86a27",
+    "6ec0ab3d7b",
     65,
     8
    ],
    "number": [
-    "f558428c0d",
+    "623f38b6c8",
     69,
     7
    ],
    "zignos": [
-    "a9cce95044",
+    "da20a0b7de",
     74,
     5
    ]
