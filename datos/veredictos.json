@@ -16071,8 +16071,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1796013804097,
-   "ed": 1796014385598,
-   "texto": "`[ FILTROS ]`\n⌞GIAN⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞LAST⌝ 🆚 ⌞GUESS⌝\n⌞LAST⌝ 🆚 ⌞SIN LIMITES⌝ 🆚 ⌞MCO⌝ 🆚 ⌞PELOTA⌝ 🆚 ⌞VILCA⌝ 🆚 ⌞MINI⌝ 🆚 ⌞SNOW⌝",
+   "ed": 1796015547482,
+   "texto": "`[ FILTROS ]`\n⌞GIAN⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞LAST⌝ 🆚 ⌞GUESS⌝\n⌞LAST⌝ 🆚 ⌞SIN LIMITES⌝ 🆚 ⌞MCO⌝ 🆚 ⌞PELOTA⌝ 🆚 ⌞VILCA⌝ 🆚 ⌞MINI⌝ 🆚 ⌞SNOW⌝\n⌞LRS⌝ 🆚 ⌞BLITZ⌝ 🆚 ⌞FFE⌝ 🆚 ⌞MD⌝ 🆚 ⌞SIN LIMITES⌝",
    "batallas": [
     [
      "FILTROS",
@@ -16096,6 +16096,19 @@
       "VILCA",
       "MINI",
       "SNOW"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "FILTROS",
+     [
+      "LRS",
+      "BLITZ",
+      "FFE",
+      "MD",
+      "SIN LIMITES"
      ],
      null,
      "última ronda y no dice campeón",

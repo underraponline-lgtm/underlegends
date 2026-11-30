@@ -1742,6 +1742,55 @@
    "cuando": "2026-11-29 12:10 PM ET",
    "por": "el organizador, con el botón (<@1055474244089286706>)",
    "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "llavesparalashowserastyle4|DDS|02/11|octavos|limitz|player": {
+   "ganador": "(nadie siguió)",
+   "batalla": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · octavos · Limitz🇵🇪 🆚 player 🇻🇪",
+   "cuando": "2026-11-30 12:24 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "llavesparalashowserastyle4|DDS|02/11|octavos|dominick|player": {
+   "ganador": "(nadie siguió)",
+   "batalla": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · octavos · Dominick 🇵🇪 🆚 player 🇻🇪",
+   "cuando": "2026-11-30 12:24 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "llavesparalashowserastyle4|DDS|02/11|cuartos|adeyemi|nxus": {
+   "ganador": "(nadie siguió)",
+   "batalla": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · cuartos · ADEYEMI 🆚 nxus",
+   "cuando": "2026-11-30 12:24 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "llavesparalashowserastyle4|DDS|02/11|cuartos|botraxx|dios": {
+   "ganador": "(nadie siguió)",
+   "batalla": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · cuartos · Dios 🇲🇽 🆚 BOTRAXX",
+   "cuando": "2026-11-30 12:24 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "llavesparalashowserastyle4|DDS|02/11|octavos|benji|dios": {
+   "ganador": "",
+   "batalla": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · octavos · Dios 🇲🇽 🆚 Benji 🇵🇪",
+   "cuando": "2026-11-30 12:24 AM ET",
+   "por": "el ciclo (R4)",
+   "nota": "es la misma batalla que «Dios vs Benji 🇵🇪» (ganó Dios), ya cargada en el #733: contestar «Ganó» la contaría dos veces"
+  },
+  "llavesparalashowserastyle4|DDS|02/11|octavos|player|ricard": {
+   "ganador": "",
+   "batalla": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · octavos · RICARD 🆚 player 🇻🇪",
+   "cuando": "2026-11-30 12:24 AM ET",
+   "por": "el ciclo (R4)",
+   "nota": "es la misma batalla que «Richard vs Player» (ganó Richard), ya cargada en el #733: contestar «Ganó» la contaría dos veces"
+  },
+  "llavesparalashowserastyle4|DDS|02/11|cuartos|chop|criszj": {
+   "ganador": "",
+   "batalla": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · cuartos · chop 🆚 CrisZJ",
+   "cuando": "2026-11-30 12:24 AM ET",
+   "por": "el ciclo (R4)",
+   "nota": "es la misma batalla que «Chop vs CrisZJ» (ganó Chop), ya cargada en el #733: contestar «Ganó» la contaría dos veces"
   }
  },
  "anuncios_fuera": {

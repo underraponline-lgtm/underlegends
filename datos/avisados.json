@@ -25223,7 +25223,7 @@
    "giansito": 2
   },
   "fecha": "26/10",
-  "firma": "be0019d77d936198",
+  "firma": "6afcccf1034f63ed",
   "msg": "1564411815159402638",
   "nombre": "GG SANGRERAP 6",
   "num": 529,
@@ -25250,11 +25250,6 @@
     2500
    ],
    [
-    "Artezzy",
-    "Cuartos",
-    2000
-   ],
-   [
     "Lucky",
     "Cuartos",
     2000
@@ -25271,6 +25266,11 @@
    ],
    [
     "Vilca",
+    "Cuartos",
+    1000
+   ],
+   [
+    "Artezzy",
     "Cuartos",
     1000
    ],
@@ -66188,6 +66188,298 @@
    [
     "Leiter",
     "Cuartos",
+    1250
+   ]
+  ],
+  "v": 2
+ },
+ "732": {
+  "antes": {
+   "DarnBless": [
+    86,
+    109,
+    false
+   ],
+   "LRS": [
+    38,
+    42,
+    false
+   ],
+   "Marcos": [
+    54,
+    64,
+    false
+   ],
+   "Panchok": [
+    6,
+    6,
+    false
+   ],
+   "Teito": [
+    62,
+    75,
+    false
+   ],
+   "Tmax Turbo [PN]": [
+    111,
+    149,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Marcos",
+    "Teito",
+    "Marcos"
+   ],
+   [
+    "Panchok",
+    "DarnBless",
+    "Panchok"
+   ],
+   [
+    "martines",
+    "Shikamarus",
+    "martines"
+   ],
+   [
+    "LRS",
+    "Tmax Turbo [PN]",
+    "LRS"
+   ],
+   [
+    "Panchok",
+    "Marcos",
+    "Panchok"
+   ],
+   [
+    "LRS",
+    "martines",
+    "LRS"
+   ],
+   [
+    "Panchok",
+    "LRS",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "DarnBless": 25,
+   "LRS": 49,
+   "Marcos": 24,
+   "Panchok": 36,
+   "Teito": 46,
+   "Tmax Turbo [PN]": 15
+  },
+  "fecha": "02/11",
+  "nombre": "𓆩⚡𓆪 WORLD OF FREE",
+  "num": 732,
+  "participantes": 8,
+  "sello": {},
+  "sv": "WOF",
+  "t": "2026-11-30T05:13:54Z",
+  "tabla": [
+   [
+    "Panchok",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "LRS",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Marcos",
+    "Semifinal",
+    3500
+   ],
+   [
+    "martines",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Teito",
+    "Cuartos",
+    2000
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Shikamarus",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "733": {
+  "antes": {
+   "Chop": [
+    275,
+    45,
+    true
+   ],
+   "CrisZJ": [
+    273,
+    29,
+    true
+   ],
+   "Miniboy": [
+    16,
+    16,
+    false
+   ],
+   "Mito": [
+    14,
+    14,
+    false
+   ],
+   "Player": [
+    79,
+    96,
+    false
+   ],
+   "Richard": [
+    76,
+    92,
+    false
+   ],
+   "S1lence": [
+    164,
+    287,
+    false
+   ],
+   "Tayo": [
+    534,
+    469,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Chop",
+    "Miniboy",
+    "Chop"
+   ],
+   [
+    "ADEYEMI",
+    "Tayo",
+    "ADEYEMI"
+   ],
+   [
+    "NXUZ",
+    "Mito",
+    "NXUZ"
+   ],
+   [
+    "Dios",
+    "Benji 🇵🇪",
+    "Dios"
+   ],
+   [
+    "Richard",
+    "Player",
+    "Richard"
+   ],
+   [
+    "Chop",
+    "CrisZJ",
+    "Chop"
+   ],
+   [
+    "S1lence",
+    "Richard",
+    "S1lence"
+   ],
+   [
+    "CrisZJ",
+    "BOTRAXX",
+    "CrisZJ"
+   ],
+   [
+    "Chop",
+    "S1lence",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "Chop": 31,
+   "CrisZJ": 44,
+   "Miniboy": 79,
+   "Mito": 60,
+   "Player": 19,
+   "Richard": 24,
+   "S1lence": 3,
+   "Tayo": 2
+  },
+  "fecha": "02/11",
+  "nombre": "LLAVES PARA LA SHOWSERA STYLE 4",
+  "num": 733,
+  "participantes": 18,
+  "sello": {},
+  "sv": "DDS",
+  "t": "2026-11-30T05:13:55Z",
+  "tabla": [
+   [
+    "Chop",
+    "Semifinal",
+    5250
+   ],
+   [
+    "S1lence",
+    "Semifinal",
+    2625
+   ],
+   [
+    "CrisZJ",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Richard",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Miniboy",
+    "Octavos",
+    1250
+   ],
+   [
+    "Tayo",
+    "Octavos",
+    1250
+   ],
+   [
+    "Mito",
+    "Octavos",
+    1250
+   ],
+   [
+    "Benji 🇵🇪",
+    "Octavos",
+    1250
+   ],
+   [
+    "Player",
+    "Octavos",
+    1250
+   ],
+   [
+    "BOTRAXX",
+    "Octavos",
     1250
    ]
   ],

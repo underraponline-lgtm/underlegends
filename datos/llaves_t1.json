@@ -35220,7 +35220,7 @@
        "Artezzy"
       ],
       "NXUZ",
-      "Walk-in 1: Nxuz; Walk-in 1: Artezzy 🇵🇪"
+      "Walk-in 1: Nxuz 🇵🇪; Walk-in 1: Artezzy 🇵🇪"
      ],
      [
       [
@@ -43012,10 +43012,10 @@
      ],
      [
       [
-       "Tony 🇦🇷",
+       "Tony",
        "NC"
       ],
-      "Tony 🇦🇷",
+      "Tony",
       ""
      ],
      [
@@ -43084,7 +43084,7 @@
      [
       [
        "Number VE",
-       "Tony 🇦🇷"
+       "Tony"
       ],
       "Number VE",
       ""
@@ -43160,7 +43160,7 @@
     2500
    ],
    [
-    "Tony 🇦🇷",
+    "Tony",
     "Cuartos",
     2500
    ],
@@ -52613,7 +52613,7 @@
        "Xplicit"
       ],
       "",
-      "cobra: Nxuz; cobra: Xplicit🇨🇱; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+      "cobra: Nxuz 🇵🇪; cobra: Xplicit🇨🇱; sin final: ✅ Decidir (la llave llega sólo a las semis)"
      ]
     ],
     "r": "Semifinales"
@@ -57126,6 +57126,14 @@
     "b": [
      [
       [
+       "Soulb",
+       "Lvel 🇻🇪"
+      ],
+      "Soulb",
+      ""
+     ],
+     [
+      [
        "Lambroggini",
        "Simon"
       ],
@@ -57179,14 +57187,6 @@
       ],
       "Tam",
       ""
-     ],
-     [
-      [
-       "OJITOS",
-       "Lvel 🇻🇪"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -57199,7 +57199,7 @@
        "Soulb"
       ],
       "Colesito",
-      "Walk-in 1: SOUL B"
+      ""
      ],
      [
       [
@@ -57304,6 +57304,11 @@
     2500
    ],
    [
+    "Soulb",
+    "Cuartos",
+    2500
+   ],
+   [
     "Tam",
     "Cuartos",
     2500
@@ -57339,6 +57344,11 @@
     1250
    ],
    [
+    "Lvel 🇻🇪",
+    "Octavos",
+    1250
+   ],
+   [
     "NC",
     "Octavos",
     1250
@@ -57346,11 +57356,6 @@
    [
     "Simon",
     "Octavos",
-    1250
-   ],
-   [
-    "Soulb",
-    "Cuartos",
     1250
    ]
   ],
@@ -71797,9 +71802,18 @@
       [
        "Assuan",
        "NC",
-       "OJITOS 🇨🇱"
+       "Soulb"
       ],
       "Assuan",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Geoka",
+       "ZAFEYN 🇨🇱",
+       "Jakrium 🇺🇾"
+      ],
+      "Geoka",
       "triple (3 bandas)"
      ],
      [
@@ -71815,7 +71829,7 @@
       [
        "HAT 🇦🇷",
        "DarnBless",
-       "TONY 🇦🇷"
+       "Tony"
       ],
       "HAT 🇦🇷, DarnBless",
       "triple (3 bandas, pasan 2); también pasa: DarnBless 🇨🇴"
@@ -71833,7 +71847,7 @@
       [
        "Makmah",
        "Leiter",
-       "Flow real 🇦🇷",
+       "Flow real",
        "DIANA 🇦🇷"
       ],
       "Makmah, Leiter",
@@ -71845,19 +71859,10 @@
        "Flash",
        "CHAVETO 🇩🇴",
        "DIANA 🇦🇷",
-       "WAYO 🇵🇾"
+       "WAYO"
       ],
       "Paria, Flash",
       "triple (5 bandas, pasan 2); también pasa: Flash 🇺🇸"
-     ],
-     [
-      [
-       "GEOKA 🇦🇷",
-       "ZAFEYN 🇨🇱",
-       "Jakrium 🇺🇾"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -71866,16 +71871,16 @@
     "b": [
      [
       [
-       "TONY - DARNBLESS",
+       "Tony, DarnBless",
        "THO, Luzzano"
       ],
-      "TONY - DARNBLESS",
+      "Tony, DarnBless",
       ""
      ],
      [
       [
        "Makmah, Leiter",
-       "ZAFE - GEOKA"
+       "Geoka"
       ],
       "Makmah, Leiter",
       ""
@@ -71886,7 +71891,7 @@
        "Paria, Flash"
       ],
       "Colesito",
-      "Revivido: - FLASH"
+      "Drafteado: - FLASH"
      ],
      [
       [
@@ -71904,7 +71909,7 @@
      [
       [
        "TONY - DARNBLESS, THO",
-       "COLESITO - OG, Flash"
+       "Colesito, Flash"
       ],
       "TONY - DARNBLESS, THO",
       ""
@@ -71912,7 +71917,7 @@
      [
       [
        "MAKMAH - LEITER - ZAFE",
-       "HAT - XPIICIT - ASSUAN"
+       "Assuan"
       ],
       "MAKMAH - LEITER - ZAFE",
       ""
@@ -71937,19 +71942,24 @@
   "sv": "CH",
   "tabla": [
    [
-    "HAT - XPIICIT - ASSUAN",
+    "Colesito",
     "Semifinal",
-    5250
+    7625
    ],
    [
-    "Colesito",
-    "Campeón",
-    5000
+    "Assuan",
+    "Semifinal",
+    5250
    ],
    [
     "TONY - DARNBLESS - THO",
     "Campeón",
     5000
+   ],
+   [
+    "Flash",
+    "Semifinal",
+    3875
    ],
    [
     "HAT 🇦🇷",
@@ -71962,22 +71972,12 @@
     3750
    ],
    [
-    "COLESITO - OG",
-    "Semifinal",
-    2625
-   ],
-   [
     "TONY - DARNBLESS",
     "Semifinal",
     2625
    ],
    [
-    "Flash",
-    "Semifinal",
-    2562
-   ],
-   [
-    "ZAFE - GEOKA",
+    "Geoka",
     "Cuartos",
     2500
    ],
@@ -71992,12 +71992,22 @@
     1250
    ],
    [
+    "DarnBless",
+    "Cuartos",
+    1250
+   ],
+   [
     "Eber",
     "Octavos",
     1250
    ],
    [
-    "Flow real 🇦🇷",
+    "Flow real",
+    "Octavos",
+    1250
+   ],
+   [
+    "Jakrium 🇺🇾",
     "Octavos",
     1250
    ],
@@ -72027,11 +72037,6 @@
     1250
    ],
    [
-    "OJITOS 🇨🇱",
-    "Octavos",
-    1250
-   ],
-   [
     "Paria",
     "Cuartos",
     1250
@@ -72042,13 +72047,13 @@
     1250
    ],
    [
-    "THO",
-    "Cuartos",
+    "Soulb",
+    "Octavos",
     1250
    ],
    [
-    "TONY 🇦🇷",
-    "Octavos",
+    "THO",
+    "Cuartos",
     1250
    ],
    [
@@ -72057,13 +72062,368 @@
     1250
    ],
    [
-    "WAYO 🇵🇾",
+    "Tony",
+    "Octavos",
+    1250
+   ],
+   [
+    "WAYO",
+    "Octavos",
+    1250
+   ],
+   [
+    "ZAFEYN 🇨🇱",
     "Octavos",
     1250
    ]
   ],
   "ver": {
    "min": 323,
+   "v": 1
+  }
+ },
+ "732": {
+  "dia": "2026-11-02",
+  "escala": "8-15",
+  "fecha": "02/11",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1566885347906818099"
+  ],
+  "n": 732,
+  "nombre": "𓆩⚡𓆪 WORLD OF FREE",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Marcos",
+       "Teito"
+      ],
+      "Marcos",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "DarnBless"
+      ],
+      "Panchok",
+      ""
+     ],
+     [
+      [
+       "martines",
+       "Shikamarus"
+      ],
+      "martines",
+      ""
+     ],
+     [
+      [
+       "LRS",
+       "Tmax Turbo [PN]"
+      ],
+      "LRS",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Panchok",
+       "Marcos"
+      ],
+      "Panchok",
+      ""
+     ],
+     [
+      [
+       "LRS",
+       "martines"
+      ],
+      "LRS",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Panchok",
+       "LRS"
+      ],
+      "",
+      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "LRS",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Panchok",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Marcos",
+    "Semifinal",
+    3500
+   ],
+   [
+    "martines",
+    "Semifinal",
+    3500
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Shikamarus",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Teito",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 334,
+   "v": 1
+  }
+ },
+ "733": {
+  "dia": "2026-11-02",
+  "escala": "16+",
+  "fecha": "02/11",
+  "links": [
+   "https://discord.com/channels/1443770831598649528/1488270140775731301/1566924267831042158",
+   "https://discord.com/channels/1443770831598649528/1488270140775731301/1566930092821713059"
+  ],
+  "n": 733,
+  "nombre": "LLAVES PARA LA SHOWSERA STYLE 4",
+  "participantes": 18,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Chop",
+       "Miniboy"
+      ],
+      "Chop",
+      ""
+     ],
+     [
+      [
+       "ADEYEMI",
+       "Tayo"
+      ],
+      "ADEYEMI",
+      ""
+     ],
+     [
+      [
+       "NXUZ",
+       "Mito"
+      ],
+      "NXUZ",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "Benji 🇵🇪"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "Richard",
+       "Player"
+      ],
+      "Richard",
+      ""
+     ],
+     [
+      [
+       "CrisZJ",
+       "BOTRAXX"
+      ],
+      "CrisZJ",
+      ""
+     ],
+     [
+      [
+       "Dios 🇲🇽",
+       "Benji 🇵🇪"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Dominick 🇵🇪",
+       "player 🇻🇪"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Limitz🇵🇪",
+       "player 🇻🇪"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "RICARD",
+       "player 🇻🇪"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Chop",
+       "CrisZJ"
+      ],
+      "Chop",
+      ""
+     ],
+     [
+      [
+       "S1lence",
+       "Richard"
+      ],
+      "S1lence",
+      "Walk-in 1: S1LENCE"
+     ],
+     [
+      [
+       "ADEYEMI",
+       "nxus"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Dios 🇲🇽",
+       "BOTRAXX"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "chop",
+       "CrisZJ"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Chop",
+       "S1lence"
+      ],
+      "",
+      "cobra: chop; cobra: S1LENCE; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+     ]
+    ],
+    "r": "Semifinales"
+   }
+  ],
+  "sv": "DDS",
+  "tabla": [
+   [
+    "Chop",
+    "Semifinal",
+    5250
+   ],
+   [
+    "S1lence",
+    "Semifinal",
+    2625
+   ],
+   [
+    "CrisZJ",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Richard",
+    "Cuartos",
+    2500
+   ],
+   [
+    "BOTRAXX",
+    "Octavos",
+    1250
+   ],
+   [
+    "Benji 🇵🇪",
+    "Octavos",
+    1250
+   ],
+   [
+    "Miniboy",
+    "Octavos",
+    1250
+   ],
+   [
+    "Mito",
+    "Octavos",
+    1250
+   ],
+   [
+    "Player",
+    "Octavos",
+    1250
+   ],
+   [
+    "Tayo",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 76,
    "v": 1
   }
  }

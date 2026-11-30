@@ -3476,6 +3476,226 @@
      "439995420563996692"
     ]
    }
+  },
+  {
+   "id": "143629c1c0",
+   "tipo": "Batalla sin ganador",
+   "sec": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · #733",
+   "que": "¿Quién ganó en octavos?\nLimitz🇵🇪 🆚 player 🇻🇪",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796016252435,
+   "filas": [
+    1871
+   ],
+   "variantes": [
+    "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · octavos · Limitz🇵🇪 🆚 player 🇻🇪"
+   ],
+   "escribio": {
+    "batalla": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · octavos · Limitz🇵🇪 🆚 player 🇻🇪"
+   }
+  },
+  {
+   "id": "be13e487df",
+   "tipo": "Batalla sin ganador",
+   "sec": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · #733",
+   "que": "¿Quién ganó en octavos?\nDominick 🇵🇪 🆚 player 🇻🇪",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796016252435,
+   "filas": [
+    1872
+   ],
+   "variantes": [
+    "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · octavos · Dominick 🇵🇪 🆚 player 🇻🇪"
+   ],
+   "escribio": {
+    "batalla": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · octavos · Dominick 🇵🇪 🆚 player 🇻🇪"
+   }
+  },
+  {
+   "id": "a257990d61",
+   "tipo": "Batalla sin ganador",
+   "sec": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · #733",
+   "que": "¿Quién ganó en cuartos?\nADEYEMI 🆚 nxus",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796016252435,
+   "filas": [
+    1873
+   ],
+   "variantes": [
+    "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · cuartos · ADEYEMI 🆚 nxus"
+   ],
+   "escribio": {
+    "batalla": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · cuartos · ADEYEMI 🆚 nxus"
+   }
+  },
+  {
+   "id": "4d5350e6e5",
+   "tipo": "Batalla sin ganador",
+   "sec": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · #733",
+   "que": "¿Quién ganó en cuartos?\nDios 🇲🇽 🆚 BOTRAXX",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796016252435,
+   "filas": [
+    1874
+   ],
+   "variantes": [
+    "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · cuartos · Dios 🇲🇽 🆚 BOTRAXX"
+   ],
+   "escribio": {
+    "batalla": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · cuartos · Dios 🇲🇽 🆚 BOTRAXX"
+   }
+  },
+  {
+   "id": "d7fb6749ec",
+   "tipo": "Batalla sin ganador",
+   "sec": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · #733",
+   "que": "¿Quién ganó en octavos?\nDios 🇲🇽 🆚 Benji 🇵🇪",
+   "r": "No se jugó",
+   "regla": "R4 · una batalla que es copia de otra ya cargada",
+   "rk": "R4",
+   "por": "el ciclo",
+   "porque": "es la misma batalla que «Dios vs Benji 🇵🇪» (ganó Dios), ya cargada en el #733: contestar «Ganó» la contaría dos veces",
+   "t": 1796016252435,
+   "filas": [
+    1875
+   ],
+   "variantes": [
+    "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · octavos · Dios 🇲🇽 🆚 Benji 🇵🇪"
+   ],
+   "escribio": {
+    "batalla": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · octavos · Dios 🇲🇽 🆚 Benji 🇵🇪"
+   }
+  },
+  {
+   "id": "b4bc227e55",
+   "tipo": "Batalla sin ganador",
+   "sec": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · #733",
+   "que": "¿Quién ganó en octavos?\nRICARD 🆚 player 🇻🇪",
+   "r": "No se jugó",
+   "regla": "R4 · una batalla que es copia de otra ya cargada",
+   "rk": "R4",
+   "por": "el ciclo",
+   "porque": "es la misma batalla que «Richard vs Player» (ganó Richard), ya cargada en el #733: contestar «Ganó» la contaría dos veces",
+   "t": 1796016252435,
+   "filas": [
+    1876
+   ],
+   "variantes": [
+    "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · octavos · RICARD 🆚 player 🇻🇪"
+   ],
+   "escribio": {
+    "batalla": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · octavos · RICARD 🆚 player 🇻🇪"
+   }
+  },
+  {
+   "id": "7f13ee9c49",
+   "tipo": "Batalla sin ganador",
+   "sec": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · #733",
+   "que": "¿Quién ganó en cuartos?\nchop 🆚 CrisZJ",
+   "r": "No se jugó",
+   "regla": "R4 · una batalla que es copia de otra ya cargada",
+   "rk": "R4",
+   "por": "el ciclo",
+   "porque": "es la misma batalla que «Chop vs CrisZJ» (ganó Chop), ya cargada en el #733: contestar «Ganó» la contaría dos veces",
+   "t": 1796016252435,
+   "filas": [
+    1877
+   ],
+   "variantes": [
+    "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · cuartos · chop 🆚 CrisZJ"
+   ],
+   "escribio": {
+    "batalla": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · cuartos · chop 🆚 CrisZJ"
+   }
+  },
+  {
+   "id": "77e5f65149",
+   "tipo": "Nombre desconocido",
+   "sec": "CELEBRITY DEATH MATCH Vol. V · CH · 29/11 · #731",
+   "que": "¿Quién es «Jakrium 🇺🇾»?",
+   "r": "Es Selek",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "alias de Selek: estaba en la llamada del evento con ese nombre",
+   "t": 1796016252435,
+   "filas": [
+    1882
+   ],
+   "variantes": [
+    "Jakrium 🇺🇾"
+   ],
+   "escribio": {
+    "alias": [
+     "Jakrium",
+     "Selek"
+    ],
+    "filas": [
+     402
+    ]
+   }
+  },
+  {
+   "id": "8fa89e336b",
+   "tipo": "Nombre desconocido",
+   "sec": "CELEBRITY DEATH MATCH Vol. V · CH · 29/11 · #731",
+   "que": "¿Quién es «ZAFEYN 🇨🇱»?",
+   "r": "Es Sanito",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "alias de Sanito: estaba en la llamada del evento con ese nombre",
+   "t": 1796016252435,
+   "filas": [
+    1883
+   ],
+   "variantes": [
+    "ZAFEYN 🇨🇱"
+   ],
+   "escribio": {
+    "alias": [
+     "ZAFEYN",
+     "Sanito"
+    ],
+    "filas": [
+     403
+    ]
+   }
+  },
+  {
+   "id": "ed2b39dca8",
+   "tipo": "Nombre desconocido",
+   "sec": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11 · #733",
+   "que": "¿Quién es «ADEYEMI»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796016252435,
+   "filas": [
+    1881
+   ],
+   "variantes": [
+    "ADEYEMI"
+   ],
+   "escribio": {}
   }
  ],
  "deshechas": []

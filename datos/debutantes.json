@@ -663,6 +663,17 @@
    "vence": "2026-10-29T00:30:05+00:00",
    "vencido": true
   },
+  "BOTRAXX": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-02T21:17:37+00:00",
+   "did": "",
+   "evento": "LLAVES PARA LA SHOWSERA STYLE 4",
+   "n": 733,
+   "sv": "DDS",
+   "vence": "2026-11-09T21:17:37+00:00",
+   "vencido": true
+  },
   "BROTAXX": {
    "con": null,
    "cumplido": "",
@@ -774,19 +785,6 @@
    "vencido": true
   },
   "CHAVETO": {
-   "avisado": "2026-11-30",
-   "chat": "2026-11-30",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-29T23:23:44+00:00",
-   "did": "",
-   "evento": "CELEBRITY DEATH MATCH Vol. V",
-   "n": 731,
-   "sv": "CH",
-   "vence": "2026-12-06T23:23:44+00:00",
-   "vencido": false
-  },
-  "COLESITO - OG": {
    "avisado": "2026-11-30",
    "chat": "2026-11-30",
    "con": null,
@@ -1542,7 +1540,7 @@
    "con": null,
    "cumplido": "",
    "debut": "2026-11-29T23:23:44+00:00",
-   "did": "",
+   "did": "1574946104854847490",
    "evento": "CELEBRITY DEATH MATCH Vol. V",
    "n": 731,
    "sv": "CH",
@@ -1756,19 +1754,6 @@
    "vencido": true
   },
   "HAT": {
-   "avisado": "2026-11-30",
-   "chat": "2026-11-30",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-29T23:23:44+00:00",
-   "did": "",
-   "evento": "CELEBRITY DEATH MATCH Vol. V",
-   "n": 731,
-   "sv": "CH",
-   "vence": "2026-12-06T23:23:44+00:00",
-   "vencido": false
-  },
-  "HAT - XPIICIT - ASSUAN": {
    "avisado": "2026-11-30",
    "chat": "2026-11-30",
    "con": null,
@@ -2048,6 +2033,17 @@
    "sv": "LKR",
    "vence": "2026-11-08T20:39:59+00:00",
    "vencido": true
+  },
+  "Jakrium": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T23:23:44+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. V",
+   "n": 731,
+   "sv": "CH",
+   "vence": "2026-12-06T23:23:44+00:00",
+   "vencido": false
   },
   "Jank": {
    "con": null,
@@ -3274,19 +3270,6 @@
    "vence": "2026-11-29T00:47:57+00:00",
    "vencido": true
   },
-  "OJITOS": {
-   "avisado": "2026-11-30",
-   "chat": "2026-11-30",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-29T23:23:44+00:00",
-   "did": "",
-   "evento": "CELEBRITY DEATH MATCH Vol. V",
-   "n": 731,
-   "sv": "CH",
-   "vence": "2026-12-06T23:23:44+00:00",
-   "vencido": false
-  },
   "ONDADISKO": {
    "avisado": "2026-10-13",
    "chat": "2026-10-14",
@@ -3912,6 +3895,17 @@
    "vence": "2026-11-25T18:39:54+00:00",
    "vencido": true
   },
+  "Shikamarus": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-02T18:42:58+00:00",
+   "did": "",
+   "evento": "𓆩⚡𓆪 WORLD OF FREE",
+   "n": 732,
+   "sv": "WOF",
+   "vence": "2026-11-09T18:42:58+00:00",
+   "vencido": true
+  },
   "Shitka": {
    "avisado": "2026-10-30",
    "chat": "2026-10-30",
@@ -4374,7 +4368,7 @@
    "con": null,
    "cumplido": "",
    "debut": "2026-11-29T23:23:44+00:00",
-   "did": "",
+   "did": "439995420563996692",
    "evento": "CELEBRITY DEATH MATCH Vol. V",
    "n": 731,
    "sv": "CH",
@@ -4507,9 +4501,7 @@
    "vence": "2026-11-23T02:04:55+00:00",
    "vencido": true
   },
-  "ZAFE - GEOKA": {
-   "avisado": "2026-11-30",
-   "chat": "2026-11-30",
+  "ZAFEYN": {
    "con": null,
    "cumplido": "",
    "debut": "2026-11-29T23:23:44+00:00",

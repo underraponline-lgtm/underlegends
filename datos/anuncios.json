@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-30T04:57:28+00:00",
+ "cuando": "2026-11-30T05:15:02+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -5810,9 +5810,7 @@
    "staff": {},
    "autor": "⚡ Maurolocrazy ⚡",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T23:52:08"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "win:💫 FREESTYLE ESTELAR💫:win",
@@ -5848,9 +5846,7 @@
    },
    "autor": "Lrs la sustancia💫",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T23:52:08"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "REY DEL INGENIO",
@@ -5874,9 +5870,7 @@
    "staff": {},
    "autor": "Designo",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T23:52:08"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "COMPE 1 VS 1",
@@ -5900,9 +5894,7 @@
    "staff": {},
    "autor": "⚡ Maurolocrazy ⚡",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T23:52:08"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "CHOP COMPE NOCTURNA V1",
@@ -5932,9 +5924,7 @@
    "staff_cuentas": {
     "CHOP⁴": "1364747464170668042"
    },
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T23:52:08"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "COMPE CHOP CEO V4",
@@ -5967,9 +5957,7 @@
     "CHOP⁴": "1364747464170668042",
     "Diego🦉": "559905831932526603"
    },
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T23:52:08"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "COMPE SABADEÑA",
@@ -5993,9 +5981,7 @@
    "staff": {},
    "autor": "CNC ®",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T23:52:08"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "COMPE ATERRADORA",
@@ -6019,9 +6005,7 @@
    "staff": {},
    "autor": "Designo",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T23:52:08"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "MINUTOS A SANGRE - D3ATHROWCHAMPS VOL 3",
@@ -6045,9 +6029,7 @@
    "staff": {},
    "autor": ".",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T23:52:08"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "EL ONMITRIX VOL 1.",
@@ -6071,9 +6053,7 @@
    "staff": {},
    "autor": "†JEIXDER",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T23:52:08"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "FARK PREMIUM VOL 3",
@@ -6102,9 +6082,7 @@
    "staff": {},
    "autor": "Bohemio.rap",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T23:52:08"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "EL PODERIO DE LOS DIOSES VOL 3",
@@ -6128,9 +6106,7 @@
    "staff": {},
    "autor": "†JEIXDER",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-11-29T23:52:08"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "Horarios de la competencia",
@@ -8826,6 +8802,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Eldiablo777MC 🇲🇽",
+   "quien": "esometilin",
+   "discord_id": "881358841319682079",
+   "msg_id": "1576825210466730087",
+   "cuando": "2026-11-30T05:00:26"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -44816,15 +44801,6 @@
    "discord_id": "1468995046161256706",
    "msg_id": "1564476974758363220",
    "cuando": "2026-10-27T03:12:57"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "texto": "Lrs🇦🇷",
-   "quien": "lrs0378",
-   "discord_id": "1385452830684614697",
-   "msg_id": "1564470306381500490",
-   "cuando": "2026-10-27T02:46:27"
   }
  ]
 }

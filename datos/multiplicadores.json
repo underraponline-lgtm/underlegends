@@ -1761,7 +1761,7 @@
      "DDF": 4,
      "WOF": 4,
      "FRZ": 5,
-     "CH": 5
+     "CH": 14
     },
     "gente": {
      "FFA": 95,
@@ -1769,18 +1769,18 @@
      "DDS": 23,
      "UFLUC": 8,
      "DW": 17,
-     "CH": 24,
+     "CH": 45,
      "DDF": 26,
      "WOF": 14,
      "ACAD": 13,
      "URBF": 8
     },
-    "gana": "WOF"
+    "gana": "CH"
    },
    "meta_va": {
     "ACAD": 13,
     "CEU": 0,
-    "CH": 24,
+    "CH": 45,
     "CHZ": 0,
     "DDF": 26,
     "DDS": 23,
