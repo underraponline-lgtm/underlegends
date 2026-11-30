@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-30T21:25:18+00:00",
+ "cuando": "2026-11-30T21:55:06+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8425,6 +8425,24 @@
  ],
  "oficiales": [
   {
+   "servidor": "LKR",
+   "canal": "anuncios",
+   "tit": "PARTICIPANTE",
+   "tx": "SNX 🇻🇪 KING 🇨🇴 MATTHIAS 🇻🇪 NOBU 🇻🇪 HEDORAH 🇨🇱",
+   "cuando": "2026-11-30T21:30:54",
+   "msg_id": "1577074469204263007",
+   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1577074469204263007"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "anuncios",
+   "tit": "5 VIDAS PA MAÑANA A LAS 5pm Colombia 🇨🇴 ESCRIBANME AL PRIVADO PA PARTICIPAR",
+   "tx": "",
+   "cuando": "2026-11-30T21:30:33",
+   "msg_id": "1577074383632080897",
+   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1577074383632080897"
+  },
+  {
    "servidor": "SGR",
    "canal": "【🗓️】Anuncios",
    "tit": "𝐇𝐄𝐀𝐓: 𝐋𝐀 𝐑𝐄𝐕𝐎𝐋𝐔𝐂𝐈𝐎́𝐍 𝐃𝐄𝐋 𝐑𝐀𝐏 𝐄𝐍 𝐄𝐒𝐏𝐀𝐍̃𝐎𝐋 🇵🇷",
@@ -8506,15 +8524,6 @@
    "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1576399793469661275"
   },
   {
-   "servidor": "LKR",
-   "canal": "anuncios",
-   "tit": "NUEVA FMS LOS QUE QUIERAN ESTAR ESCRIBANME AL PRIVADO Y SER ACTIVOS POR FAVOR GRACIAS",
-   "tx": "",
-   "cuando": "2026-11-28T23:40:00",
-   "msg_id": "1576382184879693835",
-   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1576382184879693835"
-  },
-  {
    "servidor": "URBF",
    "canal": "⋆📢│🐔⋅Anuncios⋅📢",
    "tit": "CLASIFICADOS RED BULL CABRANA INTERNACIONAL T.5",
@@ -8531,15 +8540,6 @@
    "cuando": "2026-11-28T22:20:27",
    "msg_id": "1576362165684928562",
    "link": "https://discord.com/channels/1467763447117778989/1553080521096044584/1576362165684928562"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "🐉ANUNCIOS",
-   "tit": "CUARTO CLASIFICADO PAL 5 VIDAS CAMPEONES @last5724",
-   "tx": "",
-   "cuando": "2026-11-28T16:47:05",
-   "msg_id": "1576278270951948328",
-   "link": "https://discord.com/channels/1558611504046153750/1564463277348487219/1576278270951948328"
   },
   {
    "servidor": "DDS",
@@ -8696,6 +8696,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "MCO 🇦🇷",
+   "quien": "mcorap",
+   "discord_id": "1048744067313451050",
+   "msg_id": "1577073883767509104",
+   "cuando": "2026-11-30T21:28:34"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -44686,15 +44695,6 @@
    "discord_id": "1095893775383023708",
    "msg_id": "1564729239620812954",
    "cuando": "2026-10-27T19:55:21"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "texto": "Joba 🇨🇱",
-   "quien": "jobains",
-   "discord_id": "1095893775383023708",
-   "msg_id": "1564729176110403826",
-   "cuando": "2026-10-27T19:55:06"
   }
  ]
 }
