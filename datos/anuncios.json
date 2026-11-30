@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-30T00:35:59+00:00",
+ "cuando": "2026-11-30T00:46:46+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8796,6 +8796,42 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Dios 🇲🇽",
+   "quien": "dan666._",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1576761038664106096",
+   "cuando": "2026-11-30T00:45:26"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "nc🇰🇷",
+   "quien": "nc02467",
+   "discord_id": "1574183742329852005",
+   "msg_id": "1576760778390900737",
+   "cuando": "2026-11-30T00:44:24"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Ojitos canábicos🇨🇱",
+   "quien": "sj.2008_",
+   "discord_id": "645308964141137952",
+   "msg_id": "1576760764826390611",
+   "cuando": "2026-11-30T00:44:21"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Ojitos canábicos🇨🇱",
+   "quien": "sj.2008_",
+   "discord_id": "645308964141137952",
+   "msg_id": "1576759142251765823",
+   "cuando": "2026-11-30T00:37:54"
+  },
   {
    "servidor": "CH",
    "canal": "📜—inscripciones",
@@ -44759,42 +44795,6 @@
    "discord_id": "1089661639508377630",
    "msg_id": "1564407136186794095",
    "cuando": "2026-10-26T22:35:26"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Glowa11 🇦🇷",
-   "quien": "32daani",
-   "discord_id": "1436501993546977382",
-   "msg_id": "1564406825065914419",
-   "cuando": "2026-10-26T22:34:12"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones-2",
-   "texto": "Paria🇦🇷",
-   "quien": "elconocimientoeslibertad",
-   "discord_id": "1286348537499488299",
-   "msg_id": "1564406221463756932",
-   "cuando": "2026-10-26T22:31:48"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones-2",
-   "texto": "MCO 🇦🇷",
-   "quien": "mcorap",
-   "discord_id": "1048744067313451050",
-   "msg_id": "1564405149747912705",
-   "cuando": "2026-10-26T22:27:32"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones-2",
-   "texto": "okam 🇨🇷",
-   "quien": "okam77_25976",
-   "discord_id": "1512148565890306153",
-   "msg_id": "1564405111097262151",
-   "cuando": "2026-10-26T22:27:23"
   }
  ]
 }
