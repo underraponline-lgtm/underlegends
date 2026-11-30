@@ -1124,7 +1124,7 @@
    "n": 685,
    "sv": "FRZ",
    "vence": "2026-11-30T22:52:10+00:00",
-   "vencido": false
+   "vencido": true
   },
   "David": {
    "avisado": "2026-10-21",
@@ -3602,7 +3602,7 @@
    "n": 685,
    "sv": "FRZ",
    "vence": "2026-11-30T22:52:10+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Rafael JR": {
    "con": null,
