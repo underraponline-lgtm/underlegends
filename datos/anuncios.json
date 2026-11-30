@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-30T00:23:40+00:00",
+ "cuando": "2026-11-30T00:35:59+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8796,6 +8796,24 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Julda 🇨🇴",
+   "quien": "juldaaaa",
+   "discord_id": "1194813613786026136",
+   "msg_id": "1576756678827970612",
+   "cuando": "2026-11-30T00:28:06"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Luki 🇵🇪",
+   "quien": "luki3824",
+   "discord_id": "431243797301690369",
+   "msg_id": "1576755673423683734",
+   "cuando": "2026-11-30T00:24:07"
+  },
   {
    "servidor": "CH",
    "canal": "📜—inscripciones",
@@ -44777,24 +44795,6 @@
    "discord_id": "1512148565890306153",
    "msg_id": "1564405111097262151",
    "cuando": "2026-10-26T22:27:23"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones-2",
-   "texto": "Glowa11 🇦🇷",
-   "quien": "32daani",
-   "discord_id": "1436501993546977382",
-   "msg_id": "1564405063986843749",
-   "cuando": "2026-10-26T22:27:12"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones-2",
-   "texto": "Gary🇨🇺",
-   "quien": "garouhlg",
-   "discord_id": "928059886762356767",
-   "msg_id": "1564405039215419476",
-   "cuando": "2026-10-26T22:27:06"
   }
  ]
 }
