@@ -1729,6 +1729,11 @@
      1
     ],
     [
+     "nachonc",
+     18,
+     1
+    ],
+    [
      "Mark",
      15,
      1
@@ -1757,14 +1762,14 @@
    "semillero": {
     "nuevos": {
      "URBF": 2,
-     "FFA": 11,
+     "FFA": 13,
      "DDF": 4,
      "CH": 15,
      "WOF": 4,
      "FRZ": 5
     },
     "gente": {
-     "FFA": 95,
+     "FFA": 104,
      "FRZ": 28,
      "DDS": 23,
      "UFLUC": 8,
@@ -1786,7 +1791,7 @@
     "DDS": 23,
     "DRA": 0,
     "FDS": 0,
-    "FFA": 95,
+    "FFA": 104,
     "FFS": 0,
     "FRZ": 28,
     "FVS": 0,

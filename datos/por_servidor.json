@@ -11695,12 +11695,12 @@
   "Millonari-O": {
    "FFA": {
     "duelos": "",
-    "ev": 7,
+    "ev": 8,
     "oro": 0,
-    "ovr": 46,
+    "ovr": 47,
     "pod": 0,
-    "pts": 23125,
-    "racha": "0/0"
+    "pts": 30625,
+    "racha": "1/1"
    },
    "URBF": {
     "duelos": "0/1",
@@ -13368,7 +13368,7 @@
     "oro": 32,
     "ovr": 83,
     "pod": 41,
-    "pts": 691490,
+    "pts": 694490,
     "racha": "2/13",
     "tg": {
      "fin": 40
@@ -19440,20 +19440,6 @@
     "pod": 0,
     "pts": 7500,
     "racha": "0/0"
-   }
-  },
-  "evan bourne 🇵🇾": {
-   "FFA": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 43,
-    "pod": 0,
-    "pts": 7500,
-    "racha": "1/1",
-    "tg": {
-     "nuevo": true
-    }
    }
   },
   "fenix": {

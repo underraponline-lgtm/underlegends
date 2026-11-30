@@ -3,7 +3,7 @@
  "cabecera": ["#", "País", "Raperos", "Puntos", "Eventos", "🥇", "Mejor", "Pts del mejor"],
  "filas": [
   [1, "Argentina", 162, 7734710, 1220, 117, "PichulaMc", 500023],
-  [2, "Chile", 95, 4295453, 692, 86, "Oasis", 760324],
+  [2, "Chile", 95, 4298453, 692, 86, "Oasis", 763324],
   [3, "Venezuela", 56, 3813437, 611, 57, "Makmah", 944664],
   [4, "Colombia", 71, 3554034, 612, 43, "Vandu", 448833],
   [5, "Perú", 57, 2293865, 532, 19, "NXUZ", 342342],
@@ -15,7 +15,7 @@
   [11, "Costa Rica", 7, 402257, 68, 4, "OKAM", 243507],
   [12, "Estados Unidos", 8, 379893, 50, 7, "TøKīØ🦠🧠", 135034],
   [13, "República Dominicana", 6, 276270, 45, 7, "Zignos", 226832],
-  [14, "Paraguay", 8, 204425, 40, 1, "Lucky", 61925],
+  [14, "Paraguay", 8, 212225, 41, 1, "Lucky", 61925],
   [15, "Honduras", 3, 186974, 35, 1, "Chop", 178549],
   [16, "Nicaragua", 3, 152111, 31, 4, "Adriagner", 148048],
   [17, "Puerto Rico", 7, 132500, 28, 2, "Rodas", 80775],
