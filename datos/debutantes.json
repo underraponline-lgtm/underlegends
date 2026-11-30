@@ -773,6 +773,32 @@
    "vence": "2026-11-23T02:04:55+00:00",
    "vencido": true
   },
+  "CHAVETO": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T23:23:44+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. V",
+   "n": 731,
+   "sv": "CH",
+   "vence": "2026-12-06T23:23:44+00:00",
+   "vencido": false
+  },
+  "COLESITO - OG": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T23:23:44+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. V",
+   "n": 731,
+   "sv": "CH",
+   "vence": "2026-12-06T23:23:44+00:00",
+   "vencido": false
+  },
   "Campoi": {
    "con": null,
    "cumplido": "",
@@ -1026,6 +1052,19 @@
    "vence": "2026-12-01T18:43:42+00:00",
    "vencido": false
   },
+  "DIANA": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T23:23:44+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. V",
+   "n": 731,
+   "sv": "CH",
+   "vence": "2026-12-06T23:23:44+00:00",
+   "vencido": false
+  },
   "DOOM": {
    "con": null,
    "cumplido": "",
@@ -1258,9 +1297,10 @@
   },
   "Eber": {
    "avisado": "2026-11-28",
+   "avisado_cumplido": "2026-11-30",
    "chat": "2026-11-28",
-   "con": null,
-   "cumplido": "",
+   "con": 731,
+   "cumplido": "2026-11-29T23:23:44+00:00",
    "debut": "2026-11-28T05:08:31+00:00",
    "did": "1303908637219225702",
    "evento": "FREESTYLE ESTELAR",
@@ -1496,6 +1536,19 @@
    "vence": "2026-11-25T03:02:41+00:00",
    "vencido": false
   },
+  "Flow real": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T23:23:44+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. V",
+   "n": 731,
+   "sv": "CH",
+   "vence": "2026-12-06T23:23:44+00:00",
+   "vencido": false
+  },
   "Force": {
    "avisado": "2026-11-12",
    "con": null,
@@ -1592,7 +1645,7 @@
    "n": 678,
    "sv": "FFA",
    "vence": "2026-11-30T04:50:16+00:00",
-   "vencido": false
+   "vencido": true
   },
   "GGWAN": {
    "avisado": "2026-10-25",
@@ -1701,6 +1754,32 @@
    "sv": "FFA",
    "vence": "2026-11-07T06:06:01+00:00",
    "vencido": true
+  },
+  "HAT": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T23:23:44+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. V",
+   "n": 731,
+   "sv": "CH",
+   "vence": "2026-12-06T23:23:44+00:00",
+   "vencido": false
+  },
+  "HAT - XPIICIT - ASSUAN": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T23:23:44+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. V",
+   "n": 731,
+   "sv": "CH",
+   "vence": "2026-12-06T23:23:44+00:00",
+   "vencido": false
   },
   "HJT": {
    "avisado": "2026-11-27",
@@ -2340,6 +2419,19 @@
    "vence": "2026-10-28T19:03:49+00:00",
    "vencido": true
   },
+  "Kronos": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T23:23:44+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. V",
+   "n": 731,
+   "sv": "CH",
+   "vence": "2026-12-06T23:23:44+00:00",
+   "vencido": false
+  },
   "Kusoh": {
    "avisado": "2026-10-13",
    "chat": "2026-10-15",
@@ -2565,6 +2657,19 @@
    "vence": "2026-11-16T03:16:00+00:00",
    "vencido": false
   },
+  "Leiter": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T23:23:44+00:00",
+   "did": "943968207960694865",
+   "evento": "CELEBRITY DEATH MATCH Vol. V",
+   "n": 731,
+   "sv": "CH",
+   "vence": "2026-12-06T23:23:44+00:00",
+   "vencido": false
+  },
   "Leopold sedar": {
    "avisado_cumplido": "2026-11-04",
    "chat": "2026-11-03",
@@ -2687,6 +2792,19 @@
    "sv": "SR",
    "vence": "2026-10-28T21:05:52+00:00",
    "vencido": true
+  },
+  "MAKMAH - LEITER - ZAFE": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T23:23:44+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. V",
+   "n": 731,
+   "sv": "CH",
+   "vence": "2026-12-06T23:23:44+00:00",
+   "vencido": false
   },
   "MALBORO": {
    "avisado": "2026-10-19",
@@ -3155,6 +3273,19 @@
    "sv": "WOF",
    "vence": "2026-11-29T00:47:57+00:00",
    "vencido": true
+  },
+  "OJITOS": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T23:23:44+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. V",
+   "n": 731,
+   "sv": "CH",
+   "vence": "2026-12-06T23:23:44+00:00",
+   "vencido": false
   },
   "ONDADISKO": {
    "avisado": "2026-10-13",
@@ -3963,6 +4094,32 @@
    "n": 678,
    "sv": "FFA",
    "vence": "2026-11-30T04:50:16+00:00",
+   "vencido": true
+  },
+  "TONY - DARNBLESS": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T23:23:44+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. V",
+   "n": 731,
+   "sv": "CH",
+   "vence": "2026-12-06T23:23:44+00:00",
+   "vencido": false
+  },
+  "TONY - DARNBLESS - THO": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T23:23:44+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. V",
+   "n": 731,
+   "sv": "CH",
+   "vence": "2026-12-06T23:23:44+00:00",
    "vencido": false
   },
   "Tayo": {
@@ -4211,6 +4368,19 @@
    "vence": "2026-11-29T00:47:57+00:00",
    "vencido": true
   },
+  "WAYO": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T23:23:44+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. V",
+   "n": 731,
+   "sv": "CH",
+   "vence": "2026-12-06T23:23:44+00:00",
+   "vencido": false
+  },
   "WHITE": {
    "con": null,
    "cumplido": "",
@@ -4336,6 +4506,19 @@
    "sv": "CH",
    "vence": "2026-11-23T02:04:55+00:00",
    "vencido": true
+  },
+  "ZAFE - GEOKA": {
+   "avisado": "2026-11-30",
+   "chat": "2026-11-30",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-29T23:23:44+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. V",
+   "n": 731,
+   "sv": "CH",
+   "vence": "2026-12-06T23:23:44+00:00",
+   "vencido": false
   },
   "ZAFK": {
    "avisado": "2026-10-26",
@@ -4848,7 +5031,7 @@
    "n": 678,
    "sv": "FFA",
    "vence": "2026-11-30T04:50:16+00:00",
-   "vencido": false
+   "vencido": true
   },
   "nasir catriel": {
    "con": null,

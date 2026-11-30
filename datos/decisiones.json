@@ -485,6 +485,40 @@
    "cuando": "2026-11-29 12:03 AM ET",
    "por": "el ciclo (R24)",
    "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
+  },
+  "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "sin_final": true,
+    "ronda": "semifinal",
+    "batallas": [
+     [
+      "Chop🇭🇳",
+      "S1LENCE"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-11-30 12:10 AM ET",
+   "por": "el ciclo (R26)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin final. La llave llegaba sólo a las semis: los de las semis cobran la semifinal (`llaves_a_entrada.con_campeon()`)"
+  },
+  "𓆩⚡𓆪 WORLD OF FREE · WOF · 02/11": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "promedio": true,
+    "ronda": "final",
+    "batallas": [
+     [
+      "Panchok",
+      "lrs"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-11-30 12:10 AM ET",
+   "por": "el ciclo (R24)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
   }
  },
  "no_rankear": {

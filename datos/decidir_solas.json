@@ -2,138 +2,6 @@
  "_leeme": "Lo que ✅ Decidir cerró o contestó solo, con la regla y la prueba (sheet/decidir.py, resolver_solo()), para «Lo que se resolvió solo» del Dashboard y su «Deshacer». «deshechas»: lo que Dlx deshizo; ninguna regla lo vuelve a tocar. Dlx, 13/10/2026.",
  "solas": [
   {
-   "id": "30c46f5019",
-   "tipo": "Nombre desconocido",
-   "sec": "qcyo rapeen 15 · FFA · 13/11 · #634",
-   "que": "¿Quién es «}»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1794796644790,
-   "filas": [
-    1416
-   ],
-   "variantes": [
-    "}"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "e1412fdf0f",
-   "tipo": "Nombre desconocido",
-   "sec": "CHOP COMPE CEO V.3 · CH · 15/11 · #648",
-   "que": "¿Quién es «LETRAS»?",
-   "r": "Es leteletras",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "alias de leteletras: estaba en la llamada del evento con un nombre parecido",
-   "t": 1794803802753,
-   "filas": [
-    1423
-   ],
-   "variantes": [
-    "LETRAS"
-   ],
-   "escribio": {
-    "alias": [
-     "LETRAS",
-     "leteletras"
-    ],
-    "filas": [
-     370
-    ]
-   }
-  },
-  {
-   "id": "b645d1bad2",
-   "tipo": "Nombre desconocido",
-   "sec": "CHOP COMPE CEO V.3 · CH · 15/11 · #648",
-   "que": "¿Quién es «Gal_Mc 🇦🇷»?",
-   "r": "Es alguien nuevo: alta con su cuenta 1418621904713027636",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (1418621904713027636)",
-   "t": 1794803802753,
-   "filas": [
-    1419
-   ],
-   "variantes": [
-    "Gal_Mc 🇦🇷"
-   ],
-   "escribio": {
-    "alta": [
-     "Gal_Mc",
-     "1418621904713027636"
-    ]
-   }
-  },
-  {
-   "id": "3afbb3050c",
-   "tipo": "Nombre desconocido",
-   "sec": "CHOP COMPE CEO V.3 · CH · 15/11 · #648",
-   "que": "¿Quién es «Yukan🇨🇴»?",
-   "r": "Es alguien nuevo: alta con su cuenta 859900348751151154",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (859900348751151154)",
-   "t": 1794803802753,
-   "filas": [
-    1426
-   ],
-   "variantes": [
-    "Yukan🇨🇴"
-   ],
-   "escribio": {
-    "alta": [
-     "Yukan",
-     "859900348751151154"
-    ]
-   }
-  },
-  {
-   "id": "1eed3bdb4e",
-   "tipo": "Nombre desconocido",
-   "sec": "CHOP COMPE CEO V.3 · CH · 15/11 · #648",
-   "que": "¿Quién es «INGE»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1794803802753,
-   "filas": [
-    1420
-   ],
-   "variantes": [
-    "INGE"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "34d7e3c000",
-   "tipo": "Nombre desconocido",
-   "sec": "CHOP COMPE CEO V.3 · CH · 15/11 · #648",
-   "que": "¿Quién es «JUKAN»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1794803802753,
-   "filas": [
-    1421
-   ],
-   "variantes": [
-    "JUKAN"
-   ],
-   "escribio": {}
-  },
-  {
    "id": "aad624c178",
    "tipo": "alta",
    "sec": "🪪 Identidad",
@@ -3378,6 +3246,234 @@
     "alta": [
      "z2z",
      "768223693415252040"
+    ]
+   }
+  },
+  {
+   "id": "55178372d1",
+   "tipo": "Bracket incompleto",
+   "sec": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11",
+   "que": "Esta llave no dice quién ganó y lleva más de 12 h sin cambios, así que no sumó nada. Si sabes quién salió campeón, elegilo: cobra campeón; el que ganó la otra semifinal, si la llave lo dice, cobra subcampeón, y los demás de las semifinales cobran esa ronda. Si la llave no dice quién llegó a la final del otro lado, ese lugar no lo cobra nadie. Si no, ¿cuenta? A los 28 días sin final, el ciclo la ca",
+   "r": "Sin final: los de las semis cobran la semifinal",
+   "regla": "R26 · una llave que llega sólo a las semis, a los 28 días: los de las semis cobran la semifinal",
+   "rk": "R26",
+   "por": "el ciclo",
+   "porque": "la llave llega sólo a las semis y pasaron 28 días: los de las semis cobran la semifinal",
+   "t": 1796015440475,
+   "filas": [
+    1216
+   ],
+   "variantes": [
+    "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11"
+   ],
+   "escribio": {
+    "campeon": "LLAVES PARA LA SHOWSERA STYLE 4 · DDS · 02/11"
+   }
+  },
+  {
+   "id": "0220abb8a5",
+   "tipo": "Bracket incompleto",
+   "sec": "𓆩⚡𓆪 WORLD OF FREE · WOF · 02/11",
+   "que": "Esta llave no dice quién ganó y lleva más de 12 h sin cambios, así que no sumó nada. Si sabes quién salió campeón, elegilo: cobra campeón y el otro, subcampeón. Si no, ¿cuenta? A los 28 días sin campeón, el ciclo la carga solo: los dos finalistas cobran el promedio de 1.º y 2.º.",
+   "r": "Sin campeón: los dos finalistas cobran el promedio",
+   "regla": "R24 · una final sin campeón, a los 28 días: los dos finalistas cobran el promedio de 1.º y 2.º",
+   "rk": "R24",
+   "por": "el ciclo",
+   "porque": "la llave no dice el campeón y pasaron 28 días: los dos finalistas (Panchok y lrs) cobran el promedio de 1.º y 2.º",
+   "t": 1796015440475,
+   "filas": [
+    1745
+   ],
+   "variantes": [
+    "𓆩⚡𓆪 WORLD OF FREE · WOF · 02/11"
+   ],
+   "escribio": {
+    "campeon": "𓆩⚡𓆪 WORLD OF FREE · WOF · 02/11"
+   }
+  },
+  {
+   "id": "37f903a48c",
+   "tipo": "Nombre desconocido",
+   "sec": "CELEBRITY DEATH MATCH Vol. V · CH · 29/11 · #731",
+   "que": "¿Quién es «COLESITO - OG»?",
+   "r": "Es Colesito",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "alias de Colesito: estaba en la llamada del evento con un nombre parecido",
+   "t": 1796015440475,
+   "filas": [
+    1857
+   ],
+   "variantes": [
+    "COLESITO - OG"
+   ],
+   "escribio": {
+    "alias": [
+     "COLESITO - OG",
+     "Colesito"
+    ],
+    "filas": [
+     398
+    ]
+   }
+  },
+  {
+   "id": "893cb5bade",
+   "tipo": "Nombre desconocido",
+   "sec": "CELEBRITY DEATH MATCH Vol. V · CH · 29/11 · #731",
+   "que": "¿Quién es «HAT - XPIICIT - ASSUAN»?",
+   "r": "Es Assuan",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "alias de Assuan: estaba en la llamada del evento con un nombre parecido",
+   "t": 1796015440475,
+   "filas": [
+    1860
+   ],
+   "variantes": [
+    "HAT - XPIICIT - ASSUAN"
+   ],
+   "escribio": {
+    "alias": [
+     "HAT - XPIICIT - ASSUAN",
+     "Assuan"
+    ],
+    "filas": [
+     399
+    ]
+   }
+  },
+  {
+   "id": "741a012f97",
+   "tipo": "Nombre desconocido",
+   "sec": "CELEBRITY DEATH MATCH Vol. V · CH · 29/11 · #731",
+   "que": "¿Quién es «OJITOS 🇨🇱»?",
+   "r": "Es Soulb",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "alias de Soulb: estaba en la llamada del evento con un nombre parecido",
+   "t": 1796015440475,
+   "filas": [
+    1864
+   ],
+   "variantes": [
+    "OJITOS 🇨🇱"
+   ],
+   "escribio": {
+    "alias": [
+     "OJITOS",
+     "Soulb"
+    ],
+    "filas": [
+     400
+    ]
+   }
+  },
+  {
+   "id": "663b0976e6",
+   "tipo": "Nombre desconocido",
+   "sec": "CELEBRITY DEATH MATCH Vol. V · CH · 29/11 · #731",
+   "que": "¿Quién es «ZAFE - GEOKA»?",
+   "r": "Es Geoka",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "alias de Geoka: estaba en la llamada del evento con un nombre parecido",
+   "t": 1796015440475,
+   "filas": [
+    1869
+   ],
+   "variantes": [
+    "ZAFE - GEOKA"
+   ],
+   "escribio": {
+    "alias": [
+     "ZAFE - GEOKA",
+     "Geoka"
+    ],
+    "filas": [
+     401
+    ]
+   }
+  },
+  {
+   "id": "e8c0d1d247",
+   "tipo": "Nombre desconocido",
+   "sec": "MINUTOS A SANGRE - DEATHROW EN VIVO VOL 1 · CH · 11/10 · #570",
+   "que": "¿Quién es «Tony 🇦🇷»? (también escrito «TONY  🇦🇷», «tony 🇦🇷», «TONY 🇦🇷»)",
+   "r": "Es alguien nuevo: alta con su cuenta 1425284915666223124",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con la cuenta que estaba en la llamada con ese nombre (1425284915666223124)",
+   "t": 1796015440475,
+   "filas": [
+    1089,
+    1099,
+    1103,
+    1867
+   ],
+   "variantes": [
+    "Tony 🇦🇷",
+    "TONY  🇦🇷",
+    "tony 🇦🇷",
+    "TONY 🇦🇷"
+   ],
+   "escribio": {
+    "alta": [
+     "Tony",
+     "1425284915666223124"
+    ]
+   }
+  },
+  {
+   "id": "9c8eccf5e3",
+   "tipo": "Nombre desconocido",
+   "sec": "CELEBRITY DEATH MATCH Vol. V · CH · 29/11 · #731",
+   "que": "¿Quién es «Flow real 🇦🇷»?",
+   "r": "Es alguien nuevo: alta con su cuenta 1574946104854847490",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (1574946104854847490)",
+   "t": 1796015440475,
+   "filas": [
+    1859
+   ],
+   "variantes": [
+    "Flow real 🇦🇷"
+   ],
+   "escribio": {
+    "alta": [
+     "Flow real",
+     "1574946104854847490"
+    ]
+   }
+  },
+  {
+   "id": "2add5c123e",
+   "tipo": "Nombre desconocido",
+   "sec": "CELEBRITY DEATH MATCH Vol. V · CH · 29/11 · #731",
+   "que": "¿Quién es «WAYO 🇵🇾»?",
+   "r": "Es alguien nuevo: alta con su cuenta 439995420563996692",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con la cuenta que estaba en la llamada con ese nombre (439995420563996692)",
+   "t": 1796015440475,
+   "filas": [
+    1868
+   ],
+   "variantes": [
+    "WAYO 🇵🇾"
+   ],
+   "escribio": {
+    "alta": [
+     "WAYO",
+     "439995420563996692"
     ]
    }
   }

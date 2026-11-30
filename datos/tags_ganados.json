@@ -3645,7 +3645,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x5",
+    "👑 CAMPEÓN x6",
     "t1",
     1793029252929
    ],
@@ -4157,6 +4157,11 @@
     "t1",
     1792953978519
    ],
+   "KILÓMETROS": [
+    "KILÓMETROS",
+    "t1",
+    1796015450315
+   ],
    "SIN FRONTERAS": [
     "SIN FRONTERAS",
     "t1",
@@ -4184,6 +4189,11 @@
     "t1",
     1795325780440
    ],
+   "🏰 FORTALEZA": [
+    "🏰 FORTALEZA",
+    "t1",
+    1796015450315
+   ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
     "t1",
@@ -4196,6 +4206,11 @@
     "t1",
     1793029252929
    ],
+   "⚡ RELÁMPAGO": [
+    "⚡ RELÁMPAGO",
+    "t1",
+    1796015450315
+   ],
    "🌍 TROTAMUNDOS": [
     "🌍 TROTAMUNDOS",
     "t1",
@@ -4207,7 +4222,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x3",
+    "👑 CAMPEÓN x4",
     "t1",
     1793029252929
    ],
@@ -4595,6 +4610,11 @@
    ]
   },
   "servidor": {
+   "🏅 PODIOS": [
+    "🏅 PODIOS",
+    "t1",
+    1796015450315
+   ],
    "🏆 CAMPEÓN": [
     "🏆 CAMPEÓN",
     "t1",
@@ -4607,6 +4627,11 @@
    ]
   },
   "temporada": {
+   "⚡ RELÁMPAGO": [
+    "⚡ RELÁMPAGO",
+    "t1",
+    1796015450315
+   ],
    "🐺 LOBO SOLITARIO": [
     "🐺 LOBO SOLITARIO",
     "t1",
@@ -6573,6 +6598,11 @@
     "🥉 AL PODIO",
     "t1",
     1794981844562
+   ],
+   "🧟 RESUCITADO": [
+    "🧟 RESUCITADO",
+    "t1",
+    1796015450315
    ]
   }
  },
@@ -7379,6 +7409,20 @@
    ]
   }
  },
+ "hat": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1796015450315
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796015450315
+   ]
+  }
+ },
  "hedorah": {
   "temporada": {
    "📈 EN ASCENSO": [
@@ -7511,6 +7555,13 @@
   }
  },
  "inhuman": {
+  "servidor": {
+   "🏅 PODIOS": [
+    "🏅 PODIOS",
+    "t1",
+    1796015450315
+   ]
+  },
   "temporada": {
    "🌱 PROMESA": [
     "🌱 PROMESA",
@@ -9689,6 +9740,11 @@
    ]
   },
   "servidor": {
+   "🏅 PODIOS": [
+    "🏅 PODIOS",
+    "t1",
+    1796015450315
+   ],
    "🏛️ PILAR": [
     "🏛️ PILAR",
     "t1",
@@ -9893,6 +9949,15 @@
     "🧳 VIAJERO",
     "t1",
     1793927666370
+   ]
+  }
+ },
+ "luzzano": {
+  "temporada": {
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1796015450315
    ]
   }
  },
@@ -10512,6 +10577,20 @@
     "🧳 VIAJERO",
     "t1",
     1793029252929
+   ]
+  }
+ },
+ "makmahleiterzafe": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1796015450315
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796015450315
    ]
   }
  },
@@ -11560,6 +11639,11 @@
     "t1",
     1795325780440
    ],
+   "🏰 FORTALEZA": [
+    "🏰 FORTALEZA",
+    "t1",
+    1796015450315
+   ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
     "t1",
@@ -11576,6 +11660,11 @@
     "⚡ RELÁMPAGO",
     "t1",
     1795323779536
+   ],
+   "⭐ DECACAMPEÓN": [
+    "⭐ DECACAMPEÓN",
+    "t1",
+    1796015450315
    ],
    "⭐ PENTACAMPEÓN": [
     "⭐ PENTACAMPEÓN",
@@ -11608,7 +11697,7 @@
     1794260565889
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x9",
+    "👑 CAMPEÓN x10",
     "t1",
     1793029252929
    ],
@@ -15114,6 +15203,11 @@
     "t1",
     1795138404483
    ],
+   "🏁 SEMIFINALISTA SERIAL": [
+    "🏁 SEMIFINALISTA SERIAL",
+    "t1",
+    1796015450315
+   ],
    "💯 CENTENARIO": [
     "💯 CENTENARIO",
     "t1",
@@ -15887,7 +15981,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x14",
+    "👑 CAMPEÓN x15",
     "t1",
     1793029252929
    ],
@@ -18892,6 +18986,13 @@
   }
  },
  "tho": {
+  "servidor": {
+   "📆 HABITUÉ": [
+    "📆 HABITUÉ",
+    "t1",
+    1796015450315
+   ]
+  },
   "temporada": {
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
@@ -18983,6 +19084,32 @@
     "🥉 AL PODIO",
     "t1",
     1793930915855
+   ]
+  }
+ },
+ "tonydarnblesstho": {
+  "servidor": {
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1796015450315
+   ]
+  },
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1796015450315
+   ],
+   "🚪 DEBUT CON CORONA": [
+    "🚪 DEBUT CON CORONA",
+    "t1",
+    1796015450315
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796015450315
    ]
   }
  },

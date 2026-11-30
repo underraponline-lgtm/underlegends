@@ -63,8 +63,8 @@
 "temporada"
 ]
 },
-"six": {
-"rg": "B",
+"mco": {
+"rg": "A",
 "c": [
 "competitivo",
 "pais",
@@ -72,8 +72,8 @@
 "temporada"
 ]
 },
-"mco": {
-"rg": "A",
+"six": {
+"rg": "B",
 "c": [
 "competitivo",
 "pais",
@@ -133,6 +133,15 @@
 "temporada"
 ]
 },
+"miniboy": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "liberia": {
 "rg": "S",
 "c": [
@@ -151,15 +160,6 @@
 "temporada"
 ]
 },
-"miniboy": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "agus": {
 "rg": "A",
 "c": [
@@ -169,8 +169,8 @@
 "temporada"
 ]
 },
-"provenza": {
-"rg": "C",
+"nxuz": {
+"rg": "B",
 "c": [
 "competitivo",
 "pais",
@@ -178,8 +178,8 @@
 "temporada"
 ]
 },
-"nxuz": {
-"rg": "B",
+"provenza": {
+"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -230,6 +230,14 @@
 "temporada"
 ]
 },
+"zignos": {
+"rg": "B",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "criszj": {
 "rg": "B",
 "c": []
@@ -257,14 +265,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"zignos": {
-"rg": "B",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -316,6 +316,15 @@
 "rg": "C",
 "c": []
 },
+"cronox": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "mats": {
 "rg": "A",
 "c": [
@@ -352,26 +361,8 @@
 "temporada"
 ]
 },
-"cronox": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "guess": {
 "rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"caliz": {
-"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -398,6 +389,15 @@
 },
 "drexx": {
 "rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"caliz": {
+"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -608,7 +608,7 @@
 "temporada"
 ]
 },
-"monet": {
+"deuxs": {
 "rg": "C",
 "c": []
 },
@@ -637,8 +637,8 @@
 "temporada"
 ]
 },
-"deuxs": {
-"rg": "D",
+"monet": {
+"rg": "C",
 "c": []
 },
 "jupiter": {
@@ -748,14 +748,6 @@
 "temporada"
 ]
 },
-"badterne": {
-"rg": "",
-"c": []
-},
-"benjixo": {
-"rg": "C",
-"c": []
-},
 "1200": {
 "rg": "E",
 "c": []
@@ -777,16 +769,16 @@
 "temporada"
 ]
 },
-"artezzy": {
-"rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "eclipsito": {
 "rg": "D",
+"c": []
+},
+"badterne": {
+"rg": "",
+"c": []
+},
+"benjixo": {
+"rg": "C",
 "c": []
 },
 "valen": {
@@ -803,6 +795,14 @@
 },
 "crk": {
 "rg": "E",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
+"artezzy": {
+"rg": "",
 "c": [
 "competitivo",
 "servidor",
@@ -971,10 +971,6 @@
 "rg": "",
 "c": []
 },
-"julix-x": {
-"rg": "",
-"c": []
-},
 "blitz": {
 "rg": "E",
 "c": []
@@ -1028,15 +1024,6 @@
 "temporada"
 ]
 },
-"dxg": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "flash": {
 "rg": "",
 "c": []
@@ -1058,6 +1045,10 @@
 ]
 },
 "joshu": {
+"rg": "",
+"c": []
+},
+"julix-x": {
 "rg": "",
 "c": []
 },
@@ -1121,6 +1112,15 @@
 "erik": {
 "rg": "",
 "c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
+"dxg": {
+"rg": "E",
+"c": [
+"competitivo",
 "pais",
 "servidor",
 "temporada"
@@ -1221,12 +1221,6 @@
 "rg": "",
 "c": []
 },
-"sol": {
-"rg": "",
-"c": [
-"servidor"
-]
-},
 "volk": {
 "rg": "",
 "c": [
@@ -1281,6 +1275,14 @@
 "temporada"
 ]
 },
+"tho": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
 "mark98": {
 "rg": "",
 "c": []
@@ -1300,13 +1302,6 @@
 "pomberito": {
 "rg": "",
 "c": []
-},
-"tho": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
 },
 "liam": {
 "rg": "",
@@ -1331,6 +1326,12 @@
 "c": [
 "servidor",
 "temporada"
+]
+},
+"sol": {
+"rg": "",
+"c": [
+"servidor"
 ]
 },
 "zeta": {
@@ -2953,62 +2954,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-21T18:29:34Z",
-"quien": [
-"Zaik"
-],
-"carta": "competitivo"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-21T18:29:34Z",
-"quien": [
-"Zaik"
-],
-"carta": "servidor"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-21T18:41:36Z",
-"quien": [
-"Zaik"
-],
-"carta": "temporada"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-21T21:41:44Z",
-"quien": [
-"Mr Still Ballin"
-],
-"carta": "servidor"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-21T21:41:44Z",
-"quien": [
-"Mr Still Ballin"
-],
-"carta": "temporada"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-21T22:02:04Z",
-"quien": [
-"Sosa"
-],
-"carta": "pais"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-21T22:02:04Z",
-"quien": [
-"MaYeuTyK"
-],
-"carta": "servidor"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-21T22:40:27Z",
@@ -6406,6 +6351,88 @@
 ],
 "rg": "A",
 "primero": false
+},
+{
+"tipo": "rango",
+"t": "2026-11-30T05:09:40Z",
+"quien": [
+"Deuxs"
+],
+"rg": "C",
+"primero": false
+},
+{
+"tipo": "tarjeta",
+"t": "2026-11-30T05:09:40Z",
+"quien": [
+"THO"
+],
+"carta": "pais"
+},
+{
+"tipo": "subio",
+"t": "2026-11-30T05:09:40Z",
+"quien": [
+"Kourier"
+],
+"ks": [
+"kourier"
+],
+"de": 125,
+"a": 65,
+"sem": "2026-11-23"
+},
+{
+"tipo": "subio",
+"t": "2026-11-30T05:09:40Z",
+"quien": [
+"Julda"
+],
+"ks": [
+"julda"
+],
+"de": 130,
+"a": 74,
+"sem": "2026-11-23"
+},
+{
+"tipo": "subio",
+"t": "2026-11-30T05:09:40Z",
+"quien": [
+"Dios"
+],
+"ks": [
+"dios"
+],
+"de": 67,
+"a": 30,
+"sem": "2026-11-23"
+},
+{
+"tipo": "subio",
+"t": "2026-11-30T05:09:40Z",
+"quien": [
+"Prosu"
+],
+"ks": [
+"prosu"
+],
+"de": 106,
+"a": 71,
+"sem": "2026-11-23"
+},
+{
+"tipo": "subio",
+"t": "2026-11-30T05:09:40Z",
+"quien": [
+"Lilñaño"
+],
+"ks": [
+"lilnano"
+],
+"de": 110,
+"a": 75,
+"sem": "2026-11-23"
 }
 ],
 "noche_antes": {
@@ -8666,8 +8693,8 @@
 "tipo": "resnoche",
 "t": "2026-11-30T08:00:00Z",
 "dia": "2026-11-29",
-"eventos": 2,
-"part": 25,
+"eventos": 3,
+"part": 57,
 "campeones": [
 {
 "ev": "DISCORD TIENE LETRA BORN AGAIN II",
@@ -8688,6 +8715,21 @@
 [
 "19 FLEIVA WACK",
 "19fleivawack"
+]
+]
+},
+{
+"ev": "CELEBRITY DEATH MATCH Vol. V",
+"sv": "CH",
+"ll": 731,
+"quien": [
+[
+"Colesito",
+"colesito"
+],
+[
+"TONY - DARNBLESS - THO",
+""
 ]
 ]
 }
@@ -8717,13 +8759,13 @@
 "n": "Pcyka",
 "k": "",
 "de": 863,
-"a": 452
+"a": 457
 },
 {
 "n": "Cabece",
 "k": "",
 "de": 569,
-"a": 455
+"a": 459
 },
 {
 "n": "R-Flow",
@@ -8732,7 +8774,14 @@
 "a": 376
 }
 ],
-"sorpresas": []
+"sorpresas": [
+{
+"n": "TONY - DARNBLESS - THO",
+"k": "",
+"que": "debut",
+"ev": "CELEBRITY DEATH MATCH Vol. V"
+}
+]
 }
 },
 "extra": {
@@ -8784,8 +8833,8 @@
 "praiseriza",
 "panchok",
 "snow",
-"six",
 "mco",
+"six",
 "colesito"
 ],
 "competitivo": [
@@ -8813,7 +8862,7 @@
 "oasis": 1,
 "pichulamc": 0,
 "erian": 1,
-"praiseriza": 3,
+"praiseriza": 4,
 "snow": 1,
 "six": 1,
 "verc": 0,
@@ -8821,7 +8870,7 @@
 "panchok": 9,
 "carlosss": 2,
 "liberia": 0,
-"colesito": 2,
+"colesito": 4,
 "agus": 0,
 "mrstillballin": 5,
 "mco": 0,
@@ -9018,13 +9067,13 @@
 "deko": 0,
 "sintext": 0,
 "rodrilp": 3,
-"flash": 2,
+"flash": 3,
 "julda": 0,
 "lalox": 0,
 "beneroo": 0,
 "yeyox": 3,
 "magic": 1,
-"tho": 1,
+"tho": 0,
 "mark98": 1,
 "kourier": 3,
 "agentesombra": 0,
@@ -9039,142 +9088,147 @@
 "saiko": 0
 },
 "sem": {
-"id": "2026-11-23",
+"id": "2026-11-30",
 "pos": {
 "makmah": 1,
 "oasis": 2,
 "erian": 3,
 "pichulamc": 4,
 "praiseriza": 5,
-"snow": 6,
-"six": 7,
-"colesito": 8,
-"verc": 9,
-"vandu": 10,
-"mco": 11,
-"carlosss": 12,
-"panchok": 13,
-"liberia": 14,
-"mito": 15,
-"agus": 16,
-"over": 17,
-"provenza": 18,
-"yinn": 19,
-"miniboy": 20,
-"og": 21,
-"abyssus": 22,
-"nc": 23,
-"nxuz": 24,
+"panchok": 6,
+"snow": 7,
+"mco": 8,
+"six": 9,
+"colesito": 10,
+"over": 11,
+"verc": 12,
+"vandu": 13,
+"mito": 14,
+"carlosss": 15,
+"miniboy": 16,
+"liberia": 17,
+"og": 18,
+"agus": 19,
+"nxuz": 20,
+"provenza": 21,
+"yinn": 22,
+"abyssus": 23,
+"geoka": 24,
 "okam": 25,
 "zignos": 26,
-"walker": 27,
+"bloody": 27,
 "majiztral": 28,
-"geoka": 29,
-"sinlimites": 30,
-"molusco": 31,
-"guess": 32,
-"bloody": 33,
-"delux": 34,
-"btrx": 35,
-"caliz": 36,
-"cronox": 37,
-"soulb": 38,
-"tenor": 39,
-"adriagner": 40,
-"trot": 41,
-"lrs": 42,
-"drexx": 43,
-"mayeutyk": 44,
-"xubaru": 45,
-"dominick": 46,
-"lordviruzz": 47,
+"molusco": 29,
+"dios": 30,
+"soulb": 31,
+"walker": 32,
+"sinlimites": 33,
+"mayeutyk": 34,
+"cronox": 35,
+"mats": 36,
+"btrx": 37,
+"lrs": 38,
+"dominick": 39,
+"guess": 40,
+"delux": 41,
+"drexx": 42,
+"caliz": 43,
+"adriagner": 44,
+"tenor": 45,
+"trot": 46,
+"tøkiø": 47,
 "mathhias": 48,
-"polosport": 49,
-"marcos": 50,
-"tøkiø": 51,
-"mcarepa": 52,
-"numberve": 53,
-"dyzz": 54,
-"last": 55,
-"masino": 56,
-"keider": 57,
-"teito": 58,
-"andres": 59,
-"dynoco": 60,
-"mcnadie": 61,
-"lvel": 62,
-"leonart": 63,
-"jupiter": 64,
-"kyss": 65,
-"gocho": 66,
-"dios": 67,
-"vilca": 68,
-"richard": 69,
-"mtz": 70,
-"crakero": 71,
-"cinexfilo": 72,
-"player": 73,
-"artezzy": 74,
-"kravitz": 75,
-"motera": 76,
-"sosaatr": 77,
-"valen": 78,
-"crk": 79,
-"ariaxer": 80,
-"deuxs": 81,
-"jeixder": 82,
-"jobaking": 83,
-"shadow": 84,
-"presagio": 85,
-"jult": 86,
-"nemmiias": 87,
-"trelok": 88,
-"rodas": 89,
-"krish": 90,
-"ardean": 91,
-"noone": 92,
-"gus": 93,
-"soneto": 94,
-"dxg": 95,
-"yeyox": 96,
-"juanpa": 97,
-"carlosmo": 98,
-"catarsis": 99,
-"aldre": 100,
-"zetryko": 101,
-"bastyretro": 102,
-"zekha": 103,
-"akuseru": 104,
-"evangeline": 105,
-"prosu": 106,
-"juasmio": 107,
-"abrahamh": 108,
-"erik": 109,
-"lilnano": 110,
-"raizer": 111,
-"rt": 112,
-"deko": 113,
-"kochi": 114,
-"lewito": 115,
-"sol": 116,
-"ezias": 117,
-"rodrilp": 118,
-"deluxe": 119,
-"melomaniaco": 120,
-"zaik": 121,
-"tho": 122,
-"andy": 123,
-"zeta": 124,
-"kourier": 125,
-"romeo": 126,
-"yor": 127,
-"riolu": 128,
-"dantemx": 129,
-"julda": 130,
-"agentesombra": 131,
-"lalox": 132,
-"number": 133,
-"chase": 134
+"motera": 49,
+"lordviruzz": 50,
+"andres": 51,
+"vilca": 52,
+"polosport": 53,
+"marcos": 54,
+"xubaru": 55,
+"dyzz": 56,
+"last": 57,
+"mcarepa": 58,
+"masino": 59,
+"numberve": 60,
+"keider": 61,
+"teito": 62,
+"dynoco": 63,
+"gocho": 64,
+"kourier": 65,
+"lvel": 66,
+"jupiter": 67,
+"ariaxer": 68,
+"kyss": 69,
+"mcnadie": 70,
+"prosu": 71,
+"sosaatr": 72,
+"leonart": 73,
+"julda": 74,
+"lilnano": 75,
+"richard": 76,
+"mtz": 77,
+"crakero": 78,
+"player": 79,
+"cinexfilo": 80,
+"valen": 81,
+"crk": 82,
+"artezzy": 83,
+"kravitz": 84,
+"shadow": 85,
+"darnbless": 86,
+"presagio": 87,
+"jobaking": 88,
+"trelok": 89,
+"rodas": 90,
+"gus": 91,
+"evangeline": 92,
+"jult": 93,
+"nemmiias": 94,
+"yeyox": 95,
+"krish": 96,
+"carlosmo": 97,
+"juanpa": 98,
+"abrahamh": 99,
+"kuni": 100,
+"noone": 101,
+"ardean": 102,
+"soneto": 103,
+"romeo": 104,
+"aldre": 105,
+"zetryko": 106,
+"akuseru": 107,
+"bastyretro": 108,
+"zekha": 109,
+"juasmio": 110,
+"tmaxturbopn": 111,
+"erik": 112,
+"dxg": 113,
+"catarsis": 114,
+"xervoe": 115,
+"deko": 116,
+"lalox": 117,
+"kochi": 118,
+"rt": 119,
+"chase": 120,
+"volk": 121,
+"raizer": 122,
+"ezias": 123,
+"rodrilp": 124,
+"inku": 125,
+"deluxe": 126,
+"tho": 127,
+"zaik": 128,
+"liam": 129,
+"andy": 130,
+"lewito": 131,
+"sol": 132,
+"zeta": 133,
+"saiko": 134,
+"melomaniaco": 135,
+"araya": 136,
+"dantemx": 137,
+"yor": 138,
+"riolu": 139
 }
 }
 }

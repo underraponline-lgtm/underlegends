@@ -35220,7 +35220,7 @@
        "Artezzy"
       ],
       "NXUZ",
-      "Walk-in 1: Nxuz"
+      "Walk-in 1: Nxuz; Walk-in 1: Artezzy 🇵🇪"
      ],
      [
       [
@@ -35296,11 +35296,6 @@
     2500
    ],
    [
-    "Artezzy",
-    "Cuartos",
-    2000
-   ],
-   [
     "Lucky",
     "Cuartos",
     2000
@@ -35314,6 +35309,11 @@
     "OKAM",
     "Semifinal",
     1750
+   ],
+   [
+    "Artezzy",
+    "Cuartos",
+    1000
    ],
    [
     "CrisZJ",
@@ -38817,7 +38817,7 @@
        "Vilca"
       ],
       "",
-      "cobra: Artezzy 🇵🇪 + :; cobra: Vilca🇧🇲; nadie siguió: ✅ Decidir"
+      "cobra: Artezzy 🇵🇪; cobra: Vilca🇧🇲; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -71654,6 +71654,416 @@
   ],
   "ver": {
    "min": 30,
+   "v": 1
+  }
+ },
+ "730": {
+  "dia": "2026-11-21",
+  "escala": "8-15",
+  "fecha": "21/11",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1573913253535285281"
+  ],
+  "n": 730,
+  "nombre": "DESGRACIAS EN TOKYO VOL 33 PANDILLAS",
+  "participantes": 12,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Deuxs, Cronox, PRAISERIZA",
+       "MCO, Erian, Makmah"
+      ],
+      "Deuxs, Cronox, PRAISERIZA",
+      "Drafteado: MCO 🇦🇷"
+     ],
+     [
+      [
+       "Colesito, LRS, Inhuman",
+       "Paria, Status, Zignos"
+      ],
+      "Colesito, LRS, Inhuman",
+      "Drafteado: ZIGNOS 🇩🇴"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Deuxs, Cronox, PRAISERIZA, MCO",
+       "Colesito, Inhuman, LRS, Zignos"
+      ],
+      "Deuxs, Cronox, PRAISERIZA, MCO",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "MCO",
+    "Campeón",
+    3041
+   ],
+   [
+    "Zignos",
+    "Subcampeón",
+    2416
+   ],
+   [
+    "Cronox",
+    "Campeón",
+    1875
+   ],
+   [
+    "Deuxs",
+    "Campeón",
+    1875
+   ],
+   [
+    "PRAISERIZA",
+    "Campeón",
+    1875
+   ],
+   [
+    "Colesito",
+    "Subcampeón",
+    1250
+   ],
+   [
+    "Inhuman",
+    "Subcampeón",
+    1250
+   ],
+   [
+    "LRS",
+    "Subcampeón",
+    1250
+   ],
+   [
+    "Erian",
+    "Semifinal",
+    1166
+   ],
+   [
+    "Makmah",
+    "Semifinal",
+    1166
+   ],
+   [
+    "Paria",
+    "Semifinal",
+    1166
+   ],
+   [
+    "Status",
+    "Semifinal",
+    1166
+   ]
+  ],
+  "ver": {
+   "min": 46,
+   "v": 1
+  }
+ },
+ "731": {
+  "dia": "2026-11-29",
+  "escala": "16+",
+  "fecha": "29/11",
+  "links": [
+   "https://discord.com/channels/1074328197400887388/1222379620494741604/1576740480316743774"
+  ],
+  "n": 731,
+  "nombre": "CELEBRITY DEATH MATCH Vol. V",
+  "participantes": 32,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "THO",
+       "Luzzano",
+       "Sin Limites"
+      ],
+      "THO, Luzzano",
+      "triple (3 bandas, pasan 2); también pasa: lzz 🇦🇷; Drafteado: THO🇦🇷"
+     ],
+     [
+      [
+       "Assuan",
+       "NC",
+       "OJITOS 🇨🇱"
+      ],
+      "Assuan",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Colesito",
+       "Kronos 🇲🇽",
+       "TheOg"
+      ],
+      "Colesito",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "HAT 🇦🇷",
+       "DarnBless",
+       "TONY 🇦🇷"
+      ],
+      "HAT 🇦🇷, DarnBless",
+      "triple (3 bandas, pasan 2); también pasa: DarnBless 🇨🇴"
+     ],
+     [
+      [
+       "Xplicit",
+       "HAT 🇦🇷",
+       "Eber"
+      ],
+      "Xplicit, HAT 🇦🇷",
+      "triple (3 bandas, pasan 2); también pasa: HAT 🇦🇷"
+     ],
+     [
+      [
+       "Makmah",
+       "Leiter",
+       "Flow real 🇦🇷",
+       "DIANA 🇦🇷"
+      ],
+      "Makmah, Leiter",
+      "triple (4 bandas, pasan 2); también pasa: Leiter 🇧🇴"
+     ],
+     [
+      [
+       "Paria",
+       "Flash",
+       "CHAVETO 🇩🇴",
+       "DIANA 🇦🇷",
+       "WAYO 🇵🇾"
+      ],
+      "Paria, Flash",
+      "triple (5 bandas, pasan 2); también pasa: Flash 🇺🇸"
+     ],
+     [
+      [
+       "GEOKA 🇦🇷",
+       "ZAFEYN 🇨🇱",
+       "Jakrium 🇺🇾"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "TONY - DARNBLESS",
+       "THO, Luzzano"
+      ],
+      "TONY - DARNBLESS",
+      ""
+     ],
+     [
+      [
+       "Makmah, Leiter",
+       "ZAFE - GEOKA"
+      ],
+      "Makmah, Leiter",
+      ""
+     ],
+     [
+      [
+       "Colesito",
+       "Paria, Flash"
+      ],
+      "Colesito",
+      "Revivido: - FLASH"
+     ],
+     [
+      [
+       "NC - ASUAN",
+       "HAT + - XPLICIT"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "TONY - DARNBLESS, THO",
+       "COLESITO - OG, Flash"
+      ],
+      "TONY - DARNBLESS, THO",
+      ""
+     ],
+     [
+      [
+       "MAKMAH - LEITER - ZAFE",
+       "HAT - XPIICIT - ASSUAN"
+      ],
+      "MAKMAH - LEITER - ZAFE",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "TONY - DARNBLESS - THO, Colesito",
+       "MAKMAH - LEITER - ZAFE, HAT 🇦🇷"
+      ],
+      "TONY - DARNBLESS - THO, Colesito",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "CH",
+  "tabla": [
+   [
+    "HAT - XPIICIT - ASSUAN",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Colesito",
+    "Campeón",
+    5000
+   ],
+   [
+    "TONY - DARNBLESS - THO",
+    "Campeón",
+    5000
+   ],
+   [
+    "HAT 🇦🇷",
+    "Subcampeón",
+    3750
+   ],
+   [
+    "MAKMAH - LEITER - ZAFE",
+    "Subcampeón",
+    3750
+   ],
+   [
+    "COLESITO - OG",
+    "Semifinal",
+    2625
+   ],
+   [
+    "TONY - DARNBLESS",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Flash",
+    "Semifinal",
+    2562
+   ],
+   [
+    "ZAFE - GEOKA",
+    "Cuartos",
+    2500
+   ],
+   [
+    "DIANA 🇦🇷",
+    "Octavos",
+    1875
+   ],
+   [
+    "CHAVETO 🇩🇴",
+    "Octavos",
+    1250
+   ],
+   [
+    "Eber",
+    "Octavos",
+    1250
+   ],
+   [
+    "Flow real 🇦🇷",
+    "Octavos",
+    1250
+   ],
+   [
+    "Kronos 🇲🇽",
+    "Octavos",
+    1250
+   ],
+   [
+    "Leiter",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Luzzano",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Makmah",
+    "Cuartos",
+    1250
+   ],
+   [
+    "NC",
+    "Octavos",
+    1250
+   ],
+   [
+    "OJITOS 🇨🇱",
+    "Octavos",
+    1250
+   ],
+   [
+    "Paria",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Sin Limites",
+    "Octavos",
+    1250
+   ],
+   [
+    "THO",
+    "Cuartos",
+    1250
+   ],
+   [
+    "TONY 🇦🇷",
+    "Octavos",
+    1250
+   ],
+   [
+    "TheOg",
+    "Octavos",
+    1250
+   ],
+   [
+    "WAYO 🇵🇾",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 323,
    "v": 1
   }
  }

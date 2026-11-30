@@ -10735,7 +10735,7 @@
      0
     ],
     "Colesito": [
-     2,
+     3,
      1,
      2,
      0,
@@ -10756,7 +10756,7 @@
      0
     ],
     "Cronox": [
-     2,
+     3,
      0,
      1,
      0,
@@ -10784,7 +10784,7 @@
      0
     ],
     "Deuxs": [
-     1,
+     2,
      0,
      1,
      0,
@@ -10875,7 +10875,7 @@
      0
     ],
     "Erian": [
-     1,
+     2,
      0,
      4,
      0,
@@ -10966,7 +10966,7 @@
      0
     ],
     "Inhuman": [
-     1,
+     2,
      0,
      2,
      0,
@@ -11120,7 +11120,7 @@
      0
     ],
     "LRS": [
-     2,
+     3,
      0,
      2,
      0,
@@ -11190,7 +11190,7 @@
      0
     ],
     "MCO": [
-     1,
+     2,
      0,
      1,
      0,
@@ -11225,7 +11225,7 @@
      0
     ],
     "Makmah": [
-     1,
+     2,
      0,
      2,
      0,
@@ -11400,7 +11400,7 @@
      0
     ],
     "PRAISERIZA": [
-     2,
+     3,
      0,
      1,
      0,
@@ -11414,7 +11414,7 @@
      0
     ],
     "Paria": [
-     2,
+     3,
      0,
      4,
      0,
@@ -11554,7 +11554,7 @@
      0
     ],
     "Status": [
-     1,
+     2,
      0,
      4,
      0,
@@ -11715,7 +11715,7 @@
      0
     ],
     "Zignos": [
-     1,
+     2,
      0,
      2,
      0,
@@ -12198,7 +12198,8 @@
     },
     "Cronox": {
      "d": [
-      2
+      2,
+      5
      ],
      "s": [
       "FFA",
@@ -12222,6 +12223,16 @@
      "s": [
       "FFA",
       "CH"
+     ]
+    },
+    "Deuxs": {
+     "d": [
+      1,
+      5
+     ],
+     "s": [
+      "FFA",
+      "URBF"
      ]
     },
     "Dios": {
@@ -12262,15 +12273,6 @@
      "s": [
       "FFA",
       "ACAD"
-     ]
-    },
-    "Efimero": {
-     "d": [
-      5
-     ],
-     "s": [
-      "CH",
-      "WOF"
      ]
     },
     "Erian": {
@@ -12323,8 +12325,8 @@
       5
      ],
      "s": [
-      "CH",
-      "FFA"
+      "FFA",
+      "CH"
      ]
     },
     "Izaya": {
@@ -12626,7 +12628,7 @@
     "Paria": {
      "d": [
       3,
-      6
+      5
      ],
      "s": [
       "FFA",
@@ -12842,7 +12844,7 @@
     "Zignos": {
      "d": [
       4,
-      6
+      5
      ],
      "s": [
       "FFA",
@@ -12985,7 +12987,7 @@
      0
     ],
     "Abyssus": [
-     "Zignos",
+     "yinn",
      "escena",
      null,
      0
@@ -13101,7 +13103,7 @@
      0
     ],
     "Assuan": [
-     "Efimero",
+     "Gus",
      "escena",
      null,
      0
@@ -13868,7 +13870,7 @@
      0
     ],
     "Inhuman": [
-     "Status",
+     "23",
      "escena",
      null,
      0
@@ -13880,7 +13882,7 @@
      0
     ],
     "JEIXDER": [
-     "Efimero",
+     "Deuxs",
      "escena",
      null,
      0
@@ -14134,14 +14136,9 @@
      1
     ],
     "LSO": [
-     "NXUZ",
-     "revancha",
-     [
-      589,
-      "DDF",
-      "08/11",
-      "octavos"
-     ],
+     "Status",
+     "escena",
+     null,
      0
     ],
     "LVS": [
@@ -14252,7 +14249,7 @@
      0
     ],
     "Lucho": [
-     "Magic",
+     "Status",
      "escena",
      null,
      0
@@ -15825,6 +15822,13 @@
      0,
      0
     ],
+    "CHAVETO 🇩🇴": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "CJ": [
      0,
      0,
@@ -15833,6 +15837,13 @@
      0
     ],
     "CNC": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "COLESITO - OG": [
      1,
      0,
      0,
@@ -15868,7 +15879,7 @@
      0
     ],
     "Colesito": [
-     0,
+     1,
      3,
      3,
      0,
@@ -15910,6 +15921,13 @@
      0
     ],
     "DELIRANTE": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "DIANA 🇦🇷": [
      1,
      0,
      0,
@@ -16042,6 +16060,20 @@
      0,
      0
     ],
+    "Flash": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "Flow real 🇦🇷": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "Funk🇦🇷": [
      1,
      0,
@@ -16095,6 +16127,20 @@
      1,
      1,
      1,
+     0,
+     0
+    ],
+    "HAT - XPIICIT - ASSUAN": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "HAT 🇦🇷": [
+     1,
+     0,
+     0,
      0,
      0
     ],
@@ -16196,6 +16242,13 @@
      0,
      0
     ],
+    "Kronos 🇲🇽": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "Kuni": [
      1,
      1,
@@ -16252,6 +16305,13 @@
      0,
      0
     ],
+    "Leiter": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "Leonart": [
      1,
      0,
@@ -16291,6 +16351,20 @@
      1,
      0,
      0,
+     0,
+     0
+    ],
+    "Luzzano": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "MAKMAH - LEITER - ZAFE": [
+     1,
+     0,
+     1,
      0,
      0
     ],
@@ -16452,6 +16526,13 @@
      1,
      2,
      8,
+     0,
+     0
+    ],
+    "OJITOS 🇨🇱": [
+     1,
+     0,
+     0,
      0,
      0
     ],
@@ -16714,6 +16795,34 @@
      0,
      0
     ],
+    "THO": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "TONY  🇦🇷": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "TONY - DARNBLESS": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "TONY - DARNBLESS - THO": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "Tam": [
      1,
      0,
@@ -16736,6 +16845,13 @@
      0
     ],
     "Thaniel": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "TheOg": [
      1,
      0,
      0,
@@ -16791,6 +16907,13 @@
      0,
      0
     ],
+    "WAYO 🇵🇾": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "Xclusivo": [
      0,
      1,
@@ -16809,6 +16932,13 @@
      1,
      2,
      2,
+     0,
+     0
+    ],
+    "ZAFE - GEOKA": [
+     1,
+     0,
+     0,
      0,
      0
     ],
@@ -16959,15 +17089,18 @@
     "Assuan": 300,
     "BLITZ": 300,
     "Bloody": 900,
+    "CHAVETO 🇩🇴": 300,
     "CNC": 300,
+    "COLESITO - OG": 300,
     "Calíz": 300,
     "Chop": 300,
-    "Colesito": 600,
+    "Colesito": 900,
     "CrisZJ": 300,
     "Crk": 300,
     "Cronox": 300,
     "DEATH ROW": 900,
     "DELIRANTE": 300,
+    "DIANA 🇦🇷": 300,
     "DarnBless": 300,
     "Deko": 300,
     "Deuxs": 300,
@@ -16981,6 +17114,8 @@
     "Eber": 300,
     "EmiZor": 300,
     "Erian": 300,
+    "Flash": 300,
+    "Flow real 🇦🇷": 300,
     "Funk🇦🇷": 300,
     "Geoka": 300,
     "Geremy": 300,
@@ -16988,6 +17123,8 @@
     "Gocho": 900,
     "Guess": 300,
     "Gus": 300,
+    "HAT - XPIICIT - ASSUAN": 300,
+    "HAT 🇦🇷": 300,
     "HJT": 300,
     "Inku": 300,
     "Itohimo": 600,
@@ -16999,15 +17136,19 @@
     "Keider": 900,
     "Kochi": 300,
     "Konan": 300,
+    "Kronos 🇲🇽": 300,
     "Kuni": 300,
     "Kyss": 300,
     "LRS": 1500,
     "Lalox": 300,
+    "Leiter": 300,
     "Leonart": 300,
     "Liberia": 300,
     "Lilñaño": 900,
     "LitKunai": 300,
     "Lord Viruzz": 300,
+    "Luzzano": 300,
+    "MAKMAH - LEITER - ZAFE": 300,
     "MCO": 1100,
     "METRO": 300,
     "MaYeuTyK": 900,
@@ -17025,6 +17166,7 @@
     "Nickinicolebana 🇦🇷": 300,
     "Noone": 300,
     "OG": 1300,
+    "OJITOS 🇨🇱": 300,
     "OKAM": 300,
     "Oasis": 300,
     "Over": 2900,
@@ -17050,14 +17192,21 @@
     "Sosa": 600,
     "Soulb": 300,
     "TEGO": 300,
+    "THO": 300,
+    "TONY  🇦🇷": 300,
+    "TONY - DARNBLESS": 300,
+    "TONY - DARNBLESS - THO": 300,
     "Tam": 300,
     "Tayo": 300,
     "Thaniel": 300,
+    "TheOg": 300,
     "Tuca": 300,
     "TøKīØ🦠🧠": 300,
     "Vandu": 300,
+    "WAYO 🇵🇾": 300,
     "Xervoe": 2100,
     "Yeyox": 300,
+    "ZAFE - GEOKA": 300,
     "Zignos": 300,
     "araya": 300,
     "compare": 300,
@@ -17127,8 +17276,10 @@
   "Bloody": 6100,
   "Blue": 300,
   "Bocto": 300,
+  "CHAVETO 🇩🇴": 300,
   "CJ": 2100,
   "CNC": 300,
+  "COLESITO - OG": 300,
   "Cajita": 300,
   "Calíz": 5000,
   "Carlosmo": 2200,
@@ -17141,7 +17292,7 @@
   "Chop": 4700,
   "Cinexfilo": 1200,
   "Ciro": 300,
-  "Colesito": 8500,
+  "Colesito": 8800,
   "Corvo": 1000,
   "CrisZJ": 5400,
   "Crk": 2800,
@@ -17149,6 +17300,7 @@
   "DAVIJUAN": 300,
   "DEATH ROW": 900,
   "DELIRANTE": 300,
+  "DIANA 🇦🇷": 300,
   "DLX": 300,
   "DNK": 300,
   "DO-C": 600,
@@ -17196,7 +17348,8 @@
   "Fazer": 1200,
   "Fin": 300,
   "Fisics": 1000,
-  "Flash": 1000,
+  "Flash": 1300,
+  "Flow real 🇦🇷": 300,
   "Forza": 600,
   "Fritz": 600,
   "Funk🇦🇷": 300,
@@ -17209,6 +17362,8 @@
   "Gocho": 3900,
   "Guess": 4800,
   "Gus": 1200,
+  "HAT - XPIICIT - ASSUAN": 300,
+  "HAT 🇦🇷": 300,
   "HH": 300,
   "HJT": 300,
   "HOTU": 1000,
@@ -17259,6 +17414,7 @@
   "Kravitz": 1200,
   "Krinkross🇪🇸": 300,
   "Krish": 600,
+  "Kronos 🇲🇽": 300,
   "Kun Z": 300,
   "Kuni": 300,
   "Kusoh": 600,
@@ -17275,6 +17431,7 @@
   "Lautaro la sinceridad 🇨🇨": 600,
   "Leandro Katana": 300,
   "Left🇺🇾": 300,
+  "Leiter": 300,
   "Leonart": 3400,
   "Leopold sedar 🇸🇳": 300,
   "Leyenda": 1200,
@@ -17284,8 +17441,9 @@
   "LitKunai": 900,
   "Lord Viruzz": 5300,
   "Lucky": 900,
-  "Luzzano": 900,
+  "Luzzano": 1200,
   "Lvel": 3000,
+  "MAKMAH - LEITER - ZAFE": 300,
   "MALBORO": 600,
   "MATICERNA": 300,
   "MATUK 🇦🇷": 1300,
@@ -17341,6 +17499,7 @@
   "Number": 300,
   "Number VE": 2800,
   "OG": 9300,
+  "OJITOS 🇨🇱": 300,
   "OKAM": 4800,
   "ONDADISKO": 600,
   "ONZASS": 1200,
@@ -17413,15 +17572,18 @@
   "Soulb": 4800,
   "Status": 300,
   "TEGO": 300,
-  "THO": 1600,
+  "THO": 1900,
   "TOKYO": 300,
-  "TONY  🇦🇷": 1000,
+  "TONY  🇦🇷": 1300,
+  "TONY - DARNBLESS": 300,
+  "TONY - DARNBLESS - THO": 300,
   "Tam": 9100,
   "Tayo": 300,
   "Teito": 2100,
   "Telmex": 600,
   "Tenor": 8200,
   "Thaniel": 600,
+  "TheOg": 300,
   "Tier": 300,
   "Trelok": 5100,
   "Trot": 2100,
@@ -17438,6 +17600,7 @@
   "Verc": 8000,
   "Vilca": 3400,
   "Volk": 1000,
+  "WAYO 🇵🇾": 300,
   "Walker": 9000,
   "Warap": 900,
   "XXX 🇻🇪": 300,
@@ -17450,6 +17613,7 @@
   "YOUNG VLAD": 1300,
   "Yeyox": 900,
   "Yor": 600,
+  "ZAFE - GEOKA": 300,
   "Zaik": 600,
   "Zaza": 300,
   "Zekha": 1000,

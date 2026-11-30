@@ -28,13 +28,13 @@
    "titulo": "[FFA] FFA CREW"
   },
   "Follombia": {
-   "firma": "0a6b48788911d845",
+   "firma": "d084f1269666dc85",
    "hilo": "1576364789414895828",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-e884d0536a.png",
    "img_h": "e884d0536a",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2026-11-29T20:04:44Z",
+   "t": "2026-11-30T05:10:15Z",
    "tags": [
     "1576364129806192691"
    ],
@@ -93,13 +93,13 @@
    "titulo": "[CRP] Rap tico"
   },
   "VENECOMAFIA": {
-   "firma": "78f5baa8b565f7b5",
+   "firma": "d736de7263e46935",
    "hilo": "1576364982151413966",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/venecomafia-5377b508ae.png",
    "img_h": "5377b508ae",
    "mas": [],
    "msg": "1576364982151413966",
-   "t": "2026-11-29T21:03:54Z",
+   "t": "2026-11-30T05:10:17Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -130,7 +130,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "f0e9f044da84f1c4",
+ "info_h": "05734596e3e7a3b6",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "02172a290adc77a5",
@@ -350,13 +350,13 @@
    "titulo": "[CEU] FMS Ceuta"
   },
   "CH": {
-   "firma": "40a9963645af3bd2",
+   "firma": "80234ed7b1aca184",
    "hilo": "1576365198757859348",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ch-1c4c60e7d5.png",
    "img_h": "1c4c60e7d5",
    "mas": [],
    "msg": "1576365198757859348",
-   "t": "2026-11-29T20:05:19Z",
+   "t": "2026-11-30T05:10:22Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -430,13 +430,13 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "66ae74ed32ce6c04",
+   "firma": "d90a4357de8f2539",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-3a17d9ac93.png",
    "img_h": "3a17d9ac93",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-11-29T21:03:58Z",
+   "t": "2026-11-30T05:10:20Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -576,5 +576,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-11-30T04:04:12Z"
+ "t": "2026-11-30T05:10:23Z"
 }

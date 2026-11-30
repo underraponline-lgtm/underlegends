@@ -16064,6 +16064,44 @@
      []
     ]
    ]
+  },
+  "1576820923577929772": {
+   "id": "1576820923577929772",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796013804097,
+   "ed": 1796014385598,
+   "texto": "`[ FILTROS ]`\n⌞GIAN⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞LAST⌝ 🆚 ⌞GUESS⌝\n⌞LAST⌝ 🆚 ⌞SIN LIMITES⌝ 🆚 ⌞MCO⌝ 🆚 ⌞PELOTA⌝ 🆚 ⌞VILCA⌝ 🆚 ⌞MINI⌝ 🆚 ⌞SNOW⌝",
+   "batallas": [
+    [
+     "FILTROS",
+     [
+      "GIAN",
+      "PARK JI SUNG",
+      "LAST",
+      "GUESS"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "FILTROS",
+     [
+      "LAST",
+      "SIN LIMITES",
+      "MCO",
+      "PELOTA",
+      "VILCA",
+      "MINI",
+      "SNOW"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ]
+   ]
   }
  }
 }
