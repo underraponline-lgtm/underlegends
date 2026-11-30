@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-30T16:59:48+00:00",
+ "cuando": "2026-11-30T17:26:39+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -5740,7 +5740,9 @@
    "staff": {},
    "autor": "Mosquitrap 🦟🇦🇷",
    "staff_cuentas": {},
-   "categoria_id": "1558611505040064605"
+   "categoria_id": "1558611505040064605",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-11-30T17:15:31"
   },
   {
    "nombre": "COMPE SORPRESA",
@@ -8731,6 +8733,69 @@
  ],
  "inscripciones": [
   {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "MaYeuTyK 🇺🇾",
+   "quien": "martinez4080",
+   "discord_id": "756958777126682674",
+   "msg_id": "1577010916405411872",
+   "cuando": "2026-11-30T17:18:21"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Dominick 🇵🇪",
+   "quien": "dominick_fnf777",
+   "discord_id": "1439048698142134436",
+   "msg_id": "1577010446010028154",
+   "cuando": "2026-11-30T17:16:29"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Panchok 🇨🇱",
+   "quien": "panchok0103",
+   "discord_id": "1400508144920170577",
+   "msg_id": "1577010389630324868",
+   "cuando": "2026-11-30T17:16:16"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Ojo🇵🇾",
+   "quien": "frutswm",
+   "discord_id": "1455134630171639931",
+   "msg_id": "1577010107730890905",
+   "cuando": "2026-11-30T17:15:09"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Panchok 🇨🇱",
+   "quien": "panchok0103",
+   "discord_id": "1400508144920170577",
+   "msg_id": "1577010004513394830",
+   "cuando": "2026-11-30T17:14:44"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Seko Boy🇨🇴",
+   "quien": "akasnowwgz",
+   "discord_id": "1428530147526578277",
+   "msg_id": "1577008092787245199",
+   "cuando": "2026-11-30T17:07:08"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Krish 🇪🇸",
+   "quien": "krishsss11111",
+   "discord_id": "1513620494199558295",
+   "msg_id": "1577007463041867808",
+   "cuando": "2026-11-30T17:04:38"
+  },
+  {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
    "texto": "Dios 🇲🇽 (Experimentado)",
@@ -8742,7 +8807,7 @@
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
-   "texto": "Assuan 🇨🇱 (promesas)",
+   "texto": "Assuan 🇨🇱 (experimentados)",
    "quien": ".assuan._08335",
    "discord_id": "1266557884058046507",
    "msg_id": "1577004530757931049",
@@ -44666,69 +44731,6 @@
    "discord_id": "1559007314126704653",
    "msg_id": "1564722103314292818",
    "cuando": "2026-10-27T19:27:00"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📝」inscripciones",
-   "texto": "dynoco 🇦🇷",
-   "quien": "cekohh",
-   "discord_id": "1162896927017414788",
-   "msg_id": "1564721338449526987",
-   "cuando": "2026-10-27T19:23:58"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📝」inscripciones",
-   "texto": "mtz 🇲🇽",
-   "quien": "cekohh",
-   "discord_id": "1162896927017414788",
-   "msg_id": "1564721315544309771",
-   "cuando": "2026-10-27T19:23:52"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📝」inscripciones",
-   "texto": "Dyzz, 🇨🇱",
-   "quien": "dyzzmc",
-   "discord_id": "1525996330042921081",
-   "msg_id": "1564721218077200425",
-   "cuando": "2026-10-27T19:23:29"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Pichulamc 🇦🇷",
-   "quien": "dariel.ivo",
-   "discord_id": "578697503130779649",
-   "msg_id": "1564715876668936195",
-   "cuando": "2026-10-27T19:02:16"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📝」inscripciones",
-   "texto": "Luck 🇵🇾",
-   "quien": "luck.vc",
-   "discord_id": "1367919102382964878",
-   "msg_id": "1564712949904310315",
-   "cuando": "2026-10-27T18:50:38"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📝」inscripciones",
-   "texto": "Cinexfilo 🇻🇪",
-   "quien": "cinexfilosanity",
-   "discord_id": "781971857519804417",
-   "msg_id": "1564712553593045154",
-   "cuando": "2026-10-27T18:49:03"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📝」inscripciones",
-   "texto": "j.R",
-   "quien": "j.r_ga",
-   "discord_id": "855918964655783967",
-   "msg_id": "1564711011284418601",
-   "cuando": "2026-10-27T18:42:56"
   }
  ]
 }

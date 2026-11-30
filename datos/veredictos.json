@@ -12733,6 +12733,28 @@
    "b": "DOMINICK 🇨🇦",
    "ganador": "Paria 🇦🇷",
    "votos": "1–0"
+  },
+  "1577008824991223869": {
+   "id": "1577008824991223869",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796058603285,
+   "a": "shikamaru 🇨🇱",
+   "b": "snow 🇨🇴",
+   "ganador": "snow 🇨🇴",
+   "votos": "1–0"
+  },
+  "1577011446443937823": {
+   "id": "1577011446443937823",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796059228288,
+   "a": "MR STILL",
+   "b": "gus 🇺🇾",
+   "ganador": "MR STILL",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16174,6 +16196,57 @@
      "veredicto",
      []
     ],
+    [
+     "SEMIFINALES",
+     [
+      "LRS PELOTA",
+      "GIAN SNOW"
+     ],
+     "GIAN SNOW",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "GIAN SNOW PELOTA 🇦🇷",
+      "FOKOX PARK JI SUNG DEUXS 🇨🇱"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "PARK JI SUNG DEUXS",
+      "GIAN SNOW"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "PELOTA",
+      "FOKOX"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ]
+   ]
+  },
+  "1576835828498309331": {
+   "id": "1576835828498309331",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796017357707,
+   "ed": 1796018710812,
+   "texto": "`[ SEMIFINALES ]`\n⌞LRS PELOTA⌝ 🆚 ⌞GIAN SNOW⌝\n`[ FINAL ]`\n⌞GIAN SNOW PELOTA 🇦🇷⌝ 🆚 ⌞FOKOX PARK JI SUNG DEUXS 🇨🇱⌝\n⌞PARK JI SUNG DEUXS⌝ 🆚 ⌞GIAN SNOW⌝\n⌞PELOTA⌝ 🆚 ⌞FOKOX⌝",
+   "batallas": [
     [
      "SEMIFINALES",
      [

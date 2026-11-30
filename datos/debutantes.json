@@ -2827,17 +2827,6 @@
    "vence": "2026-10-26T04:19:55+00:00",
    "vencido": true
   },
-  "MARTINES": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-24T00:02:15+00:00",
-   "did": "",
-   "evento": "LLAVES PARA LA DISCORD STYLE 17",
-   "n": 580,
-   "sv": "DDS",
-   "vence": "2026-10-31T00:02:15+00:00",
-   "vencido": true
-  },
   "MAT MC": {
    "con": null,
    "cumplido": "",
@@ -4987,6 +4976,17 @@
    "n": 716,
    "sv": "WOF",
    "vence": "2026-10-25T14:47:38+00:00",
+   "vencido": true
+  },
+  "martines": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-10-24T00:02:15+00:00",
+   "did": "",
+   "evento": "LLAVES PARA LA DISCORD STYLE 17",
+   "n": 580,
+   "sv": "DDS",
+   "vence": "2026-10-31T00:02:15+00:00",
    "vencido": true
   },
   "masterx": {

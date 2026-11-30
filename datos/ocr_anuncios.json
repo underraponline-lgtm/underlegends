@@ -1,26 +1,6 @@
 {
  "_leeme": "El texto de los anuncios que son una imagen, leído por la IA de Cloudflare (/avisos/ocr del Worker), por id del mensaje: así cada afiche se lee una sola vez. Lo escribe bot/anuncios.py. Dlx, 05/10/2026. Se borra a los 30 días.",
  "msgs": {
-  "1565436129262702672": {
-   "texto": "",
-   "t": "2026-10-29T18:55:39"
-  },
-  "1565521568593875047": {
-   "texto": "Red Bull\nBATALLA\n5 VIDAS\n\nY O I K E R \t\t\t\t\tJ O T A\n8 : 0 0 \t\t\t\t\t\t8 : 0 0\n\nM E C H A \t\t\t\t\tR A P D E R\n8 : 0 0 \t\t\t\t\t\t8 : 0 0\n\nC H U T Y\n\n7 DE FEBRERO\n\n16 HRS MEX | 17 HRS COL | 19 HRS ARG | 23 HRS ESP\n\nredbull.com/batalla",
-   "t": "2026-10-30T00:25:24"
-  },
-  "1565532390171082773": {
-   "texto": "Red Bull\nBATALLA\n5 VIDAS\n\nY O I K E R \t\t\t\t\tJ O T A\n8 : 0 0 \t\t\t\t\t\t8 : 0 0\n\nM E C H A \t\t\t\t\tR A P D E R\n8 : 0 0 \t\t\t\t\t\t8 : 0 0\n\nC H U T Y\n\n7 DE FEBRERO\n\n16 HRS MEX | 17 HRS COL | 19 HRS ARG | 23 HRS ESP\n\nredbull.com/batalla",
-   "t": "2026-10-30T01:26:07"
-  },
-  "1565812411036868800": {
-   "texto": "RED BULL CREW\nNACIONAL DE VENEC\nSÁBADO 7 DE NOVIEMBRE\n¿QUIÉN SERÁ EL CAMPEÓN?",
-   "t": "2026-10-30T19:56:07"
-  },
-  "1565921951174893580": {
-   "texto": "Tu perfil ha sido determinado como un usuario peligroso para el servidor\n→ Estás sancionado directamente en RB3 Guard así que ningún administrador del servidor podrá quitarte este tipo de sanción\n\nHas sido Globalmente Baneado de: \n♠️MMF♠️\nID Usuario:\n1316490165836972104\nSanción:\nNo podrás volver a entrar a servidores con RB3 Guard\nDuración:\nIndefinida\nMotivo:\nAñadir Bot de Raid al servidor \"HIP HOP NATIONS\" ( ID Acción: 8i81g8wc5o )\nPruebas:\nNo serán mostradas porque fuiste sancionado automáticamente por RB3 Guard\n¿Se podrá apelar la sanción?\nSí pero eso no significa que se quite la sanción, deberás de venir a nuestro servidor de soporte para más información\nServidor de Soporte:",
-   "t": "2026-10-31T02:55:26"
-  },
   "1566525068635545680": {
    "texto": "",
    "t": "2026-11-01T18:55:29"
@@ -424,6 +404,10 @@
   "1576290809240756304": {
    "texto": "HASTA EL LUNES 30/11 - 11 AM ET\n\nESTA SEMANA EN LA LIGA\n\nMULTIPLICADORES - CADA SERVIDOR SUMA ASÍ ESTA SEMANA\n\nCK x3 CH\n\nFRESSTYLE FORUM x3 FFA\n\nDS x3 DDS\n\nLKR x2,25 LKR\n\nSR x2 SR\n\nFDS x1,5 FDS\n\nFZ x1,5 FRZ\n\nDDF x1,5 DDF\n\nVS x1,5 FVS\n\nACAD x1,5 ACAD\n\nCHZ x1,5 CHZ\n\nFFS x1,5 FFS\n\nURBF x1 URBF\n\nDRA x1 DRA\n\nCEU x1 CEU\n\nWOF x1 WOF\n\nEVENTO DORADO - VALE x3\n\nEl primer evento de CEU desde el miércoles 25/11 - 12 AM ET cuenta triple\n\nLAS MISIONES - SUMAN A TU TEMPORADA\n\nFÁCIL\n\nJuega un evento del servidor con el multiplicador más alto +300\n\nMEDIA\n\nGánale a raperos de 3 países distintos al tuyo +600\n\nDIFÍCIL\n\nGana 5 duelos +1.000\n\nCAZA\n\nGánale un duelo a Mito +800\n\nDORADO\n\nJuega el evento dorado de FMS Ceuta +600\n\nLAS DE LA SEMANA JUNTAS: +1.000 DE BONO\n\nGUERRA DE SERVIDORES - GANA EL QUE MÁS SUMA POR PERSONA\n\nCHZ VS CEU FMS\n\nFDS VS FFS \n\nDDS VS SR \n\nDRA VS ACAD \n\nFVS VS LKR \n\nFZ FRZ VS WOF \n\nFFA VS DDF \n\nCH VS URBF \n\nunderlegends.pages.dev\n\nACTUALIZADO SÁBADO 28/11 - 12:38 PM ET",
    "t": "2026-11-28T17:55:22"
+  },
+  "1577009768143265852": {
+   "texto": "COMUNICADO OFICIAL\n\nESTIMADOS SEGUIDORES Y COMPETIDORES\n\nQueremos transmitir a través de este comunicado que el competidor HEAT dejará de formar parte del Line Up Oficial de la Temporada III de Salgado Records.\n\nEl competidor decidió darse de baja voluntariamente.\n\nQueremos agradecer a HEAT por formar parte de la FASE I de la Temporada III y regalarnos batallas que siempre serán recordadas.\n\nGracias por confiar en este proyecto y ayudarlo a crecer. Salgado Records siempre será tu casa.",
+   "t": "2026-11-30T17:26:36"
   }
  }
 }
