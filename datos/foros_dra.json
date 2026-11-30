@@ -28,13 +28,13 @@
    "titulo": "[FFA] FFA CREW"
   },
   "Follombia": {
-   "firma": "95fb5a38ea71d262",
+   "firma": "a94a289866205232",
    "hilo": "1576364789414895828",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-e884d0536a.png",
    "img_h": "e884d0536a",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2026-11-30T16:54:50Z",
+   "t": "2026-11-30T19:04:57Z",
    "tags": [
     "1576364129806192691"
    ],
@@ -54,13 +54,13 @@
    "titulo": "[KWS] Knowledge Sombrío"
   },
   "Los norteños": {
-   "firma": "1d02bc2e8dcbda6a",
+   "firma": "cf19d69f989a89a9",
    "hilo": "1576720242493755402",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/losnortenos-f51f2279fe.png",
    "img_h": "f51f2279fe",
    "mas": [],
    "msg": "1576720242493755402",
-   "t": "2026-11-30T16:55:30Z",
+   "t": "2026-11-30T19:05:02Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -93,13 +93,13 @@
    "titulo": "[CRP] Rap tico"
   },
   "VENECOMAFIA": {
-   "firma": "bbc05e394a52f46b",
+   "firma": "6391b5041ca107ed",
    "hilo": "1576364982151413966",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/venecomafia-3ef05dbbbb.png",
    "img_h": "3ef05dbbbb",
    "mas": [],
    "msg": "1576364982151413966",
-   "t": "2026-11-30T16:55:18Z",
+   "t": "2026-11-30T19:04:59Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -130,16 +130,16 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "1961c9f340b312a2",
+ "info_h": "d1b0ad649f424553",
  "ligas": {
   "ceu-fms-ceuta": {
-   "firma": "02172a290adc77a5",
+   "firma": "1016cab20af5d490",
    "hilo": "1576364286765301810",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/ceufmsceuta-ced1b6bfb7.png",
    "img_h": "ced1b6bfb7",
    "mas": [],
    "msg": "1576364286765301810",
-   "t": "2026-11-29T20:04:06Z",
+   "t": "2026-11-30T19:04:55Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721725",
@@ -430,13 +430,13 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "e6d267981d2607fa",
+   "firma": "b4985d41d7008b74",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-3a17d9ac93.png",
    "img_h": "3a17d9ac93",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-11-30T16:55:39Z",
+   "t": "2026-11-30T19:05:04Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -456,13 +456,13 @@
    "titulo": "[FFS] FFS League"
   },
   "FRZ": {
-   "firma": "a3bb8150b61cdf7b",
+   "firma": "2e02ba4e0ff5ae9a",
    "hilo": "1576365430279503936",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/frz-2e25df5cad.png",
-   "img_h": "2e25df5cad",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/frz-e65bc3b737.png",
+   "img_h": "e65bc3b737",
    "mas": [],
    "msg": "1576365430279503936",
-   "t": "2026-11-29T20:05:37Z",
+   "t": "2026-11-30T19:05:09Z",
    "tags": [
     "1501024637276917831"
    ],
@@ -523,13 +523,13 @@
    "titulo": "[SNK] Snake Rap"
   },
   "UFLUC": {
-   "firma": "b6842f003c2ccaac",
+   "firma": "cbd08222c85ce138",
    "hilo": "1576365712090472458",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ufluc-7da89e2cee.png",
    "img_h": "7da89e2cee",
    "mas": [],
    "msg": "1576365712090472458",
-   "t": "2026-11-30T16:56:00Z",
+   "t": "2026-11-30T19:05:11Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -576,5 +576,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-11-30T18:04:51Z"
+ "t": "2026-11-30T19:05:13Z"
 }

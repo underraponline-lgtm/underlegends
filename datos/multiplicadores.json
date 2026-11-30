@@ -1958,10 +1958,20 @@
      "semillero"
     ]
    },
-   "organizadores": [],
+   "organizadores": [
+    [
+     "Mark",
+     16,
+     1
+    ]
+   ],
    "semillero": {
-    "nuevos": {},
-    "gente": {},
+    "nuevos": {
+     "FFA": 2
+    },
+    "gente": {
+     "FFA": 16
+    },
     "gana": null
    },
    "meta_va": {
@@ -1974,7 +1984,7 @@
     "DRA": 0,
     "DW": 0,
     "FDS": 0,
-    "FFA": 0,
+    "FFA": 16,
     "FFS": 0,
     "FRZ": 0,
     "FVS": 0,

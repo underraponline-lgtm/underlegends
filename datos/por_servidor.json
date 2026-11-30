@@ -1751,13 +1751,13 @@
     "racha": "0/0"
    },
    "FFA": {
-    "duelos": "0/6",
-    "ev": 13,
+    "duelos": "1/8",
+    "ev": 14,
     "oro": 0,
-    "ovr": 51,
+    "ovr": 53,
     "pod": 2,
-    "pts": 57496,
-    "racha": "2/2",
+    "pts": 63402,
+    "racha": "3/3",
     "tg": {
      "fin": 2
     }
@@ -7547,7 +7547,7 @@
     "racha": "0/1"
    }
   },
-  "Jaber🇪🇸": {
+  "Jaber": {
    "FFA": {
     "duelos": "0/1",
     "ev": 1,
@@ -12443,20 +12443,6 @@
     "racha": "0/0"
    }
   },
-  "NAHUEL": {
-   "FFA": {
-    "duelos": "1/2",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 43,
-    "pod": 0,
-    "pts": 5906,
-    "racha": "1/1",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
   "NAVAS 🇪🇸": {
    "LKR": {
     "duelos": "",
@@ -13233,7 +13219,7 @@
     "oro": 6,
     "ovr": 68,
     "pod": 11,
-    "pts": 258375,
+    "pts": 260062,
     "racha": "3/4",
     "tg": {
      "fin": 10
@@ -13550,7 +13536,7 @@
     "racha": "0/0"
    }
   },
-  "PAPA DE TOALLIN 🇨🇱": {
+  "PAPA DE TOALLIN": {
    "FFA": {
     "duelos": "0/1",
     "ev": 1,

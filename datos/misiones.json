@@ -11570,13 +11570,6 @@
      0,
      0
     ],
-    "Shikamaru": [
-     0,
-     0,
-     16,
-     0,
-     0
-    ],
     "Simon": [
      0,
      0,
@@ -11910,6 +11903,13 @@
      1,
      0,
      8,
+     0,
+     0
+    ],
+    "shikamaru": [
+     0,
+     0,
+     16,
      0,
      0
     ],
@@ -14975,12 +14975,6 @@
      null,
      0
     ],
-    "Shikamaru": [
-     "Afinnpapa",
-     "escena",
-     null,
-     0
-    ],
     "Showsero🇧🇮": [
      "Raizer",
      "escena",
@@ -15663,6 +15657,12 @@
     ],
     "romeo": [
      "Yor",
+     "escena",
+     null,
+     0
+    ],
+    "shikamaru": [
+     "Afinnpapa",
      "escena",
      null,
      0
@@ -20124,12 +20124,6 @@
      null,
      0
     ],
-    "Shikamaru": [
-     "ONZASS",
-     "escena",
-     null,
-     0
-    ],
     "Simon": [
      "tato",
      "escena",
@@ -20753,6 +20747,12 @@
      ],
      0
     ],
+    "shikamaru": [
+     "ONZASS",
+     "escena",
+     null,
+     0
+    ],
     "tato": [
      "Skala",
      "escena",
@@ -20829,6 +20829,13 @@
     ]
    },
    "prog": {
+    "BLITZ": [
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
     "Chente": [
      1,
      1,
@@ -20850,7 +20857,7 @@
      0,
      0
     ],
-    "Jaber🇪🇸": [
+    "Jaber": [
      1,
      1,
      0,
@@ -20878,13 +20885,6 @@
      0,
      0
     ],
-    "NAHUEL": [
-     1,
-     1,
-     1,
-     0,
-     0
-    ],
     "OG": [
      1,
      1,
@@ -20899,7 +20899,7 @@
      0,
      0
     ],
-    "PAPA DE TOALLIN 🇨🇱": [
+    "PAPA DE TOALLIN": [
      1,
      1,
      0,
@@ -20950,16 +20950,16 @@
     ]
    },
    "pts": {
+    "BLITZ": 1300,
     "Chente": 300,
     "Dominick": 300,
-    "Jaber🇪🇸": 300,
+    "Jaber": 300,
     "Keozz": 1300,
     "Konan": 300,
     "Magic": 300,
-    "NAHUEL": 1300,
     "OG": 1900,
     "Over": 300,
-    "PAPA DE TOALLIN 🇨🇱": 300,
+    "PAPA DE TOALLIN": 300,
     "Paria": 300,
     "Provenza": 300,
     "Snow": 300,
@@ -21009,7 +21009,7 @@
   "B.DEMON🇪🇨": 300,
   "BELIKKO": 300,
   "BENJI 🇵🇪": 2900,
-  "BLITZ": 1200,
+  "BLITZ": 2500,
   "BNA": 6100,
   "BTRX": 3700,
   "Badterne": 4200,
@@ -21133,7 +21133,7 @@
   "JHEYSON": 300,
   "JJ": 4500,
   "JOSHU": 3200,
-  "Jaber🇪🇸": 300,
+  "Jaber": 300,
   "Jobaking": 1200,
   "Joshema": 300,
   "Joven shenlong": 300,
@@ -21233,7 +21233,6 @@
   "Mr.Kude": 1400,
   "Musicdum": 300,
   "N1k": 300,
-  "NAHUEL": 1300,
   "NC": 8300,
   "NXUZ": 5900,
   "NYCO": 300,
@@ -21254,7 +21253,7 @@
   "Oasis": 12400,
   "Ortiz": 600,
   "Over": 10900,
-  "PAPA DE TOALLIN 🇨🇱": 300,
+  "PAPA DE TOALLIN": 300,
   "PIERR🇵🇪": 300,
   "PRAISERIZA": 6700,
   "PROMETHEUS BIB 🇨🇴": 300,

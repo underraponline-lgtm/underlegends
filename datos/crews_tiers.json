@@ -2,6 +2,15 @@
  "_leeme": "Los tiers de las crews: el de cada una, la semana en curso (la última foto de los puntos de cada persona) y los últimos cambios. Lo escribe bot/crews_tiers.py en el paso 1c; las reglas viven en ese archivo.",
  "avisado": "2026-11-23",
  "dia": {
+  "blitz": [
+   5906,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
   "chente": [
    2812,
    0,
@@ -56,17 +65,8 @@
    0,
    0
   ],
-  "nahuel": [
-   5906,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
   "og": [
-   16875,
+   18562,
    0,
    0,
    0,
@@ -422,14 +422,14 @@
   ]
  ],
  "pts": {
+  "blitz": 5906,
   "chente": 2812,
   "dominick": 2812,
   "jaber": 5625,
   "keozz": 11250,
   "konan": 2812,
   "magic": 1406,
-  "nahuel": 5906,
-  "og": 16875,
+  "og": 18562,
   "over": 11812,
   "papadetoallin": 2812,
   "paria": 5625,

@@ -891,6 +891,10 @@
 "temporada"
 ]
 },
+"blitz": {
+"rg": "E",
+"c": []
+},
 "evangeline": {
 "rg": "E",
 "c": [
@@ -967,10 +971,6 @@
 },
 "under": {
 "rg": "",
-"c": []
-},
-"blitz": {
-"rg": "E",
 "c": []
 },
 "abrahamh": {
@@ -9016,7 +9016,7 @@
 "zekha": 1,
 "evangeline": 0,
 "leyenda": 0,
-"blitz": 2,
+"blitz": 3,
 "assuan": 1,
 "prosu": 1,
 "rt": 0,

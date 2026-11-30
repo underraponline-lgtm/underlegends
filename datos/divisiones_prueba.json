@@ -25,13 +25,13 @@
    [
     [
      "OG",
-     162,
+     161,
      17,
      3,
      1,
      [
       [
-       23,
+       22,
        "Over"
       ],
       [
@@ -52,7 +52,7 @@
      2,
      [
       [
-       -23,
+       -22,
        "OG"
       ],
       [
@@ -676,14 +676,14 @@
     ],
     [
      "Keozz",
-     54,
+     53,
      2,
      5,
      2,
      [
       [
-       22,
-       "NAHUEL"
+       21,
+       "BLITZ"
       ]
      ]
     ],
@@ -852,7 +852,7 @@
      [
       [
        17,
-       "PAPA DE TOALLIN 🇨🇱"
+       "PAPA DE TOALLIN"
       ],
       [
        -16,
@@ -1917,6 +1917,27 @@
      ]
     ],
     [
+     "BLITZ",
+     0,
+     3,
+     5,
+     0,
+     [
+      [
+       -21,
+       "Keozz"
+      ],
+      [
+       -8,
+       "Oasis"
+      ],
+      [
+       -9,
+       "Status"
+      ]
+     ]
+    ],
+    [
      "Deko",
      0,
      3,
@@ -2334,23 +2355,6 @@
       [
        -9,
        "BNA"
-      ]
-     ]
-    ],
-    [
-     "BLITZ",
-     0,
-     2,
-     5,
-     0,
-     [
-      [
-       -8,
-       "Oasis"
-      ],
-      [
-       -9,
-       "Status"
       ]
      ]
     ],
@@ -3003,7 +3007,7 @@
      ]
     ],
     [
-     "Jaber🇪🇸",
+     "Jaber",
      0,
      1,
      5,
@@ -3232,19 +3236,6 @@
      ]
     ],
     [
-     "NAHUEL",
-     0,
-     1,
-     5,
-     0,
-     [
-      [
-       -22,
-       "Keozz"
-      ]
-     ]
-    ],
-    [
      "Noone",
      0,
      1,
@@ -3297,7 +3288,7 @@
      ]
     ],
     [
-     "PAPA DE TOALLIN 🇨🇱",
+     "PAPA DE TOALLIN",
      0,
      1,
      5,
@@ -4062,13 +4053,16 @@
  ],
  "escalera": "temporada",
  "ev_sem": {
+  "BLITZ": [
+   736
+  ],
   "Chente": [
    736
   ],
   "Dominick": [
    736
   ],
-  "Jaber🇪🇸": [
+  "Jaber": [
    736
   ],
   "Keozz": [
@@ -4080,16 +4074,13 @@
   "Magic": [
    736
   ],
-  "NAHUEL": [
-   736
-  ],
   "OG": [
    736
   ],
   "Over": [
    736
   ],
-  "PAPA DE TOALLIN 🇨🇱": [
+  "PAPA DE TOALLIN": [
    736
   ],
   "Paria": [
@@ -4182,7 +4173,7 @@
   "BENJIXSO 🇺🇾": 975,
   "BLACKMEME": 1027,
   "BLANKO 🇺🇸": 1001,
-  "BLITZ": 909,
+  "BLITZ": 900,
   "BLUE BURKA🇦🇪": 992,
   "BM": 976,
   "BNA": 1070,
@@ -4398,7 +4389,7 @@
   "JOACO 🇨🇱": 976,
   "JOSHU": 1122,
   "JUANAN🇦🇷": 978,
-  "Jaber🇪🇸": 989,
+  "Jaber": 989,
   "Jayden": 982,
   "Jesus": 992,
   "Joaco Zeo": 1000,
@@ -4434,7 +4425,7 @@
   "Kastigoz": 964,
   "Keider": 923,
   "Kenny": 965,
-  "Keozz": 1061,
+  "Keozz": 1055,
   "Keplatoo🇪🇸": 979,
   "Kminant": 1022,
   "Kochi": 1075,
@@ -4552,7 +4543,6 @@
   "Musicdum": 963,
   "MvA": 982,
   "N1k": 974,
-  "NAHUEL": 976,
   "NAVAS 🇪🇸": 999,
   "NAW": 976,
   "NC": 938,
@@ -4580,7 +4570,7 @@
   "Number VE": 919,
   "Nxvz 🇵🇪": 974,
   "OEP": 949,
-  "OG": 1212,
+  "OG": 1211,
   "OKAM": 964,
   "OMEGAX": 1024,
   "ONDADISKO": 972,
@@ -4592,7 +4582,7 @@
   "Ortiz": 1010,
   "Over": 1269,
   "Ozu": 972,
-  "PAPA DE TOALLIN 🇨🇱": 973,
+  "PAPA DE TOALLIN": 973,
   "PARADOJA": 988,
   "PETER🇵🇪": 984,
   "PIERR🇵🇪": 979,
@@ -5579,6 +5569,15 @@
  "prov": 0,
  "prueba": "2026-11-20",
  "pts_dia": {
+  "BLITZ": [
+   5906,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
   "Chente": [
    2812,
    0,
@@ -5597,7 +5596,7 @@
    0,
    0
   ],
-  "Jaber🇪🇸": [
+  "Jaber": [
    5625,
    0,
    0,
@@ -5633,17 +5632,8 @@
    0,
    0
   ],
-  "NAHUEL": [
-   5906,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
   "OG": [
-   16875,
+   18562,
    0,
    0,
    0,
@@ -5660,7 +5650,7 @@
    0,
    0
   ],
-  "PAPA DE TOALLIN 🇨🇱": [
+  "PAPA DE TOALLIN": [
    2812,
    0,
    0,
@@ -5725,16 +5715,16 @@
   ]
  },
  "pts_sem": {
+  "BLITZ": 5906,
   "Chente": 2812,
   "Dominick": 2812,
-  "Jaber🇪🇸": 5625,
+  "Jaber": 5625,
   "Keozz": 11250,
   "Konan": 2812,
   "Magic": 1406,
-  "NAHUEL": 5906,
-  "OG": 16875,
+  "OG": 18562,
   "Over": 11812,
-  "PAPA DE TOALLIN 🇨🇱": 2812,
+  "PAPA DE TOALLIN": 2812,
   "Paria": 5625,
   "Provenza": 2812,
   "Snow": 2812,
