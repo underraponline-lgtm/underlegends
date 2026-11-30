@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-30T17:26:39+00:00",
+ "cuando": "2026-11-30T17:56:03+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8732,6 +8732,51 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "MaYeuTyK 🇺🇾",
+   "quien": "martinez4080",
+   "discord_id": "756958777126682674",
+   "msg_id": "1577018758851993631",
+   "cuando": "2026-11-30T17:49:31"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Monet 🇨🇳",
+   "quien": "monet_x.",
+   "discord_id": "1501320596485701642",
+   "msg_id": "1577016979347341483",
+   "cuando": "2026-11-30T17:42:27"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Snx 🇻🇪",
+   "quien": "ismel_0555",
+   "discord_id": "1458603256292053037",
+   "msg_id": "1577016729417031921",
+   "cuando": "2026-11-30T17:41:27"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Richard 🇪🇨",
+   "quien": "ricardflex",
+   "discord_id": "750718442050551858",
+   "msg_id": "1577015919501377726",
+   "cuando": "2026-11-30T17:38:14"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Adriagner🇳🇮",
+   "quien": "adriagner",
+   "discord_id": "1316490165836972104",
+   "msg_id": "1577013021300236349",
+   "cuando": "2026-11-30T17:26:43"
+  },
   {
    "servidor": "LKR",
    "canal": "⟡・INSCRIPCIONES",
@@ -44686,51 +44731,6 @@
    "discord_id": "794200141023412244",
    "msg_id": "1564728273500373158",
    "cuando": "2026-10-27T19:51:31"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Pichulamc 🇦🇷",
-   "quien": "dariel.ivo",
-   "discord_id": "578697503130779649",
-   "msg_id": "1564728261630623898",
-   "cuando": "2026-10-27T19:51:28"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Sultán 🇧🇴",
-   "quien": "svlt4n.",
-   "discord_id": "1560477107598008355",
-   "msg_id": "1564728199345082620",
-   "cuando": "2026-10-27T19:51:13"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📝」inscripciones",
-   "texto": "ceko 🇦🇷",
-   "quien": "cekohh",
-   "discord_id": "1162896927017414788",
-   "msg_id": "1564726069238566974",
-   "cuando": "2026-10-27T19:42:46"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📝」inscripciones",
-   "texto": "Vilca🇺🇸",
-   "quien": "vilca_16",
-   "discord_id": "846870712950194196",
-   "msg_id": "1564722627468075131",
-   "cuando": "2026-10-27T19:29:05"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📝」inscripciones",
-   "texto": "Scritura 🇻🇪",
-   "quien": "scritura",
-   "discord_id": "1559007314126704653",
-   "msg_id": "1564722103314292818",
-   "cuando": "2026-10-27T19:27:00"
   }
  ]
 }
