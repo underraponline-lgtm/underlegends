@@ -878,6 +878,14 @@
 "temporada"
 ]
 },
+"gus": {
+"rg": "E",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "evangeline": {
 "rg": "E",
 "c": [
@@ -911,14 +919,6 @@
 "yeyox": {
 "rg": "",
 "c": [
-"servidor",
-"temporada"
-]
-},
-"gus": {
-"rg": "E",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
