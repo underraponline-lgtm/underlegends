@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-11-30T06:55:54Z",
+ "cuando": "2026-11-30T08:00:40Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 6240.0,
+ "dur_s": 3837.8,
  "pasos": [
   {
    "n": "2f",
@@ -15,73 +15,73 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.0
+   "s": 0.8
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.7
+   "s": 0.3
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 15.3
+   "s": 13.6
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 19.8
+   "s": 31.7
   },
   {
    "n": "5",
-   "que": "tanda 1 de 11 · 40 persona(s)",
+   "que": "tanda 1 de 7 · 40 persona(s)",
    "ok": true,
-   "s": 5932.5
+   "s": 3577.7
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 175.7
+   "s": 153.9
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 93.4
+   "s": 58.8
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "731",
-  "nombre": "CELEBRITY DEATH MATCH Vol. V",
-  "sv": "CH",
+  "n": "735",
+  "nombre": "qcyo rapeen",
+  "sv": "FFA",
   "dia": "2026-11-29"
  },
  "cuotas": {
   "kv": {
-   "write": 279,
-   "read": 14759
+   "write": 348,
+   "read": 16642
   },
   "objeto": {
-   "leidas": 1345940,
-   "escritas": 32189,
-   "pedidos": 14301
+   "leidas": 1620918,
+   "escritas": 35245,
+   "pedidos": 16398
   },
   "worker": {
-   "pedidos": 31960,
+   "pedidos": 31338,
    "errores": 0,
-   "sub": 38792,
+   "sub": 38325,
    "cortados": 0,
-   "p50_ms": 1.01,
-   "p99_ms": 13.34,
+   "p50_ms": 1.0,
+   "p99_ms": 13.35,
    "cpu": {
-    "total": 70416,
-    "objeto_10": 2681,
-    "worker_10": 766
+    "total": 69249,
+    "objeto_10": 2707,
+    "worker_10": 725
    }
   },
   "r2": {

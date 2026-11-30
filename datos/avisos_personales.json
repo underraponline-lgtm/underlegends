@@ -2120,7 +2120,8 @@
 },
 "569648769495203841": {
 "cs": [
-"servidor"
+"servidor",
+"temporada"
 ],
 "pos": 182,
 "rg": ""
@@ -2190,6 +2191,7 @@
 },
 "597257327464284163": {
 "cs": [
+"competitivo",
 "pais",
 "servidor",
 "temporada"
@@ -3073,6 +3075,7 @@
 },
 "881358841319682079": {
 "cs": [
+"pais",
 "servidor",
 "temporada"
 ],
