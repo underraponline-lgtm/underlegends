@@ -1,5 +1,5 @@
 {
- "cuando": "2026-11-30T02:26:18+00:00",
+ "cuando": "2026-11-30T02:56:07+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8780,6 +8780,24 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Lrs la sustancia 🇦🇷",
+   "quien": "lrs37895",
+   "discord_id": "1271260378654969947",
+   "msg_id": "1576792505758781511",
+   "cuando": "2026-11-30T02:50:28"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "RIZÓFORA 🇨🇴",
+   "quien": "markcastillo_0",
+   "discord_id": "1471344428064178248",
+   "msg_id": "1576786644634435736",
+   "cuando": "2026-11-30T02:27:11"
+  },
   {
    "servidor": "CH",
    "canal": "📜—inscripciones",
@@ -44761,24 +44779,6 @@
    "discord_id": "1086485696572817418",
    "msg_id": "1564409192087814255",
    "cuando": "2026-10-26T22:43:36"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones-2",
-   "texto": "tam🇻🇪",
-   "quien": "tuabuelamuerta12",
-   "discord_id": "505444041719021569",
-   "msg_id": "1564408519954927747",
-   "cuando": "2026-10-26T22:40:56"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones-2",
-   "texto": "Trot🇪🇸",
-   "quien": "eresmatrot",
-   "discord_id": "1347663033949880360",
-   "msg_id": "1564408487042097274",
-   "cuando": "2026-10-26T22:40:48"
   }
  ]
 }
