@@ -307,6 +307,29 @@ const ok = (cond, que, det) => {
     ok(gm[0].id === '700000101' && gm[1].id === '' && A.textoV1(A.nombresChat(gm)) === '<@700000101> 🇨🇴 y Number 🇺🇾'
       && A.genteChat('SNOW', bus, tb, idsT)[0].id === '700000101',
     'la mención sólo a quien está en ese servidor; a los demás, su nombre (si no, Discord pone «@unknown-user»)');
+    // 🪪 LOS DOS LADOS CON LA MISMA REGLA (01/12/2026, Dlx: «el bot menciona a un usuario pero no al otro»). `enSv` es la
+    // cuenta en ese servidor, medida por el ciclo: el que juega su primer evento (sin perfil, `k` vacío) también
+    const idsV = { snow: '700000101', number: '700000102', keozz: '700000103', provenza: '700000104', pichulamc: '700000105' };
+    const enFFA = new Set(['700000101', '700000102', '700000103', '700000104', '700000105']);
+    const enV = (k, id) => enFFA.has(id);
+    const vs = (txt, en) => A.textoV1(A.nombresChat(A.genteChat(txt, bus, tb, idsV, en)));
+    ok(vs('SNOW 🇨🇴, NUMBER 🇺🇾', enV) === '<@700000101> 🇨🇴 y <@700000102> 🇺🇾', 'los dos en el servidor: los dos mencionados',
+      vs('SNOW 🇨🇴, NUMBER 🇺🇾', enV));
+    ok(vs('SNOW 🇨🇴, NUMBER 🇺🇾', (k, id) => id === '700000101') === '<@700000101> 🇨🇴 y Number 🇺🇾',
+      'uno fuera del servidor: ése va con su nombre y su bandera, nunca como mención (que sería «@unknown-user»)');
+    ok(vs('SNOW 🇨🇴, NUMBER 🇺🇾', () => false) === 'Snow 🇨🇴 y Number 🇺🇾' && vs('ANTROPOMORFO 🇧🇮, PEPE', enV) === 'ANTROPOMORFO 🇧🇮 y PEPE',
+      'ninguno en el servidor, o ninguno con cuenta en la Lista: los dos con su nombre');
+    ok(vs('KEOZZ', enV) === '<@700000103>' && vs('🇨🇴 SNOW 🇨🇴 + KEOZZ', enV) === '<@700000101> 🇨🇴 y <@700000103>',
+      'el que juega su primer evento (sin perfil todavía) se menciona igual si su cuenta está en el servidor: Keozz en FFA, 30/11',
+      vs('🇨🇴 SNOW 🇨🇴 + KEOZZ', enV));
+    ok(vs('SNOW 🇨🇴 + NUMBER 🇺🇾', (k, id) => id === '700000102') === 'Snow 🇨🇴 y <@700000102> 🇺🇾',
+      'equipos: cada uno del equipo con su propia regla');
+    // la #737 de FFA (30/11): la llave decía «Provenza» y el vigía la reconoció como PichulaMc: dos cuentas, ninguna mención
+    const tbP = { pichulamc: { n: 'PichulaMc', k: 'pichulamc', cc: 'ar' } };
+    const gP = A.genteChat('Provenza 🇦🇷', (n) => (A.claveTurno(n) === 'provenza' ? 'pichulamc' : ''), tbP, idsV, enV);
+    ok(gP[0].n === 'PichulaMc' && gP[0].id === '', 'el nombre de la llave y la persona reconocida son dos cuentas: ninguna mención', gP);
+    const gP2 = A.genteChat('PICHU 🇦🇷', (n) => (A.claveTurno(n) === 'pichu' ? 'pichulamc' : ''), tbP, idsV, enV);
+    ok(gP2[0].id === '700000105', 'y si la llave lo escribe de otra forma, la cuenta sale de quien reconoció la Liga', gP2);
     // el equipo que crece: «pasa» una vez, y quien llega después «se suma»
     const G1 = '# COMPE\n`[ OCTAVOS ]`\n⌞Teo 🇨🇴⌝ 🆚 ⌞Rodri 🇦🇷⌝\n⌞Zaik 🇪🇸⌝ 🆚 ⌞Verc 🇨🇱 + Rizas 🇻🇪⌝\n'
       + '`[ CUARTOS ]`\n⌞Rodri 🇦🇷⌝ 🆚 ⌞Verc 🇨🇱 + Rizas 🇻🇪⌝\n';
@@ -2293,6 +2316,22 @@ const ok = (cond, que, det) => {
     await new Promise((r) => setTimeout(r, 5));
     // 🙈 Ana está en FFA (sus servidores, en `persona`): por eso se la menciona (ver `genteChat()`)
     sql.exec('INSERT OR REPLACE INTO persona (k, v, t) VALUES (?, ?, 0)', 'p:ana', JSON.stringify({ n: 'Ana', svs: ['FFA'] }));
+    // 🪪 `estaEn()` (01/12/2026): decide lo que el ciclo midió en Discord para LA CUENTA que se menciona (`s` del índice),
+    // también sin perfil; la ficha, sólo en un servidor que el ciclo no mide. Nunca una mención a quien no está ahí
+    {
+      const it = [o.indiceTurnos, o.indiceTurnosT];
+      sql.exec('INSERT OR REPLACE INTO persona (k, v, t) VALUES (?, ?, 0)', 'p:zoe', JSON.stringify({ n: 'Zoe', svs: ['FFA', 'WOF'] }));
+      o.indiceTurnos = { n: { ana: ANA }, s: { [ANA]: ['FFA'], 700000998: ['DRA'], 700000997: ['DRA', 'FFA'] } };
+      ok(o.estaEn('ana', ANA, 'FFA') && o.estaEn('', '700000997', 'FFA'),
+        'la cuenta en el servidor se menciona, con perfil o sin él (el que juega su primer evento)');
+      ok(!o.estaEn('zoe', '700000998', 'FFA') && !o.estaEn('', '700000998', 'FFA') && !o.estaEn('ana', '', 'FFA')
+        && !o.estaEn('ana', '700000996', 'FFA'),
+      'medido que esa cuenta no está (o no se sabe de ella): no se menciona, aunque la ficha de la persona diga que sí');
+      ok(o.estaEn('zoe', '700000998', 'WOF') && !o.estaEn('', '700000998', 'WOF'),
+        'un servidor que el ciclo no mide: la ficha de la persona, y sin saber quién es, nadie');
+      [o.indiceTurnos, o.indiceTurnosT] = it;
+      sql.exec("DELETE FROM persona WHERE k = 'p:zoe'");
+    }
     const antesF = globalThis.fetch;
     const pedidos = [];
     globalThis.fetch = async (u, op = {}) => {

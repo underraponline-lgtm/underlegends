@@ -668,11 +668,16 @@ export function genteChat(lado, buscar, tabla, ids, enSv) {
     const f = k && tabla ? tabla[k] : null;
     // 🔔 su cuenta, si la Liga la conoce (`turnos:nombres`, el índice de «te toca»): por cómo lo escribe la llave o por
     // su nombre de la Liga
-    let id = ids ? String(ids[claveTurno(n)] || (f && f.n ? ids[claveTurno(f.n)] : '') || '') : '';
+    const idN = ids ? String(ids[claveTurno(n)] || '') : '';
+    const idK = ids && f && f.n ? String(ids[claveTurno(f.n)] || '') : '';
+    // 🪪 LA MENCIÓN ES DE QUIEN SE ESCRIBE (01/12/2026). La cuenta salía primero del nombre de la llave y el nombre, de
+    // quién reconoció la Liga (`buscar`): si eran dos personas distintas, el chat decía una y mencionaba a otra. La #737
+    // de FFA (30/11) traía «Provenza»; el vigía la reconoció como PichulaMc y escribió «<@Provenza> (PichulaMc)». Si las
+    // dos cuentas no coinciden, ninguna: ante la duda, su nombre
+    let id = idN && idK && idN !== idK ? '' : (idK || idN);
     // 🙈 SÓLO A QUIEN ESTÁ EN ESE SERVIDOR (19/10/2026, Dlx con una captura de FFA: «¿por qué dice unknown user?»). La
-    // mención de alguien que no está en el servidor del chat Discord la dibuja «@unknown-user»: con `enSv` (sus servidores,
-    // de `persona` o, desde el 18/11/2026, del índice: ver `estaEn()`) se escribe su nombre en vez de mencionarlo. Sin
-    // saber quién es (`k`), tampoco se menciona
+    // mención de alguien que no está en el servidor del chat Discord la dibuja «@unknown-user»: con `enSv` (lo que el
+    // ciclo midió en Discord para esa cuenta: ver `estaEn()`) se escribe su nombre en vez de mencionarlo
     if (id && enSv && !enSv(k, id)) id = '';
     if (f && f.n) {
       n = sinBandera(f.n);
@@ -14351,13 +14356,6 @@ export class Avisos {
   }
 
   /**
-   * 🙈 ¿Está la persona `k` (con la cuenta `id`) en el servidor `sv`? Para mencionarla en el chat de ese servidor. Primero
-   * su ficha (`persona`, sólo de los verificados) y si no, lo que el ciclo midió en Discord para todas las cuentas del
-   * índice (`s` de `turnos:nombres`, ver `donde_estan()` en bot/avisos_personales.py). 18/11/2026, Dlx con una captura
-   * del bot en vivo de FFA: «tú sabes quién es Valen, ¿por qué no lo etiquetas?»: está en FFA y en SR, no en DRA, así
-   * que no tenía ficha. Sin saber quién es (`k`), no: ante la duda, su nombre.
-   */
-  /**
    * 🔁 LA LLAVE BORRADA Y PUBLICADA OTRA VEZ (ver `mismaLlave()`): la nueva se queda con lo que el chat ya dijo de la vieja
    * —los mensajes, que se siguen editando—, con su voto y con sus apuestas, en vez de repetir la noche desde «Arrancó».
    * Una vieja del mismo servidor, borrada hasta `REPUBLICADA_MIN` antes o después de que salió ésta, y con casi la misma
@@ -14385,11 +14383,32 @@ export class Avisos {
     return v.id;
   }
 
+  /**
+   * 🙈 ¿Está la cuenta `id` (de la persona `k`, si se sabe) en el servidor `sv`? Para mencionarla en el chat de ese
+   * servidor: la mención de alguien que no está ahí Discord la dibuja «@unknown-user».
+   *
+   * 🔴 LO QUE MANDA ES LA CUENTA QUE SE VA A MENCIONAR, NO LA FICHA DE `k` (01/12/2026, Dlx: «el bot menciona a un
+   * usuario pero no al otro»). Hasta hoy, sin `k` no se mencionaba a nadie, y quien juega su primer evento todavía no
+   * tiene perfil: se callaba a gente con cuenta en la Lista y en ese servidor. Medido sobre 162 VS de los chats del 21/11
+   * al 01/12: 22 nombres así, siempre con el otro lado mencionado al lado (Keozz, PAPA DE TOALLIN, Jaber, Pulido, z2z y
+   * psyka en FFA, el 29 y 30/11); el cierre del ciclo los mencionó minutos después por esa misma cuenta. Y la ficha es de
+   * la PERSONA mientras la cuenta sale del NOMBRE (`genteChat()`): si las dos no son la misma, la ficha no dice nada de
+   * la cuenta que se menciona.
+   * Ahora decide lo que el ciclo midió en Discord para esa misma cuenta (`s` de `turnos:nombres`, `donde_estan()` en
+   * bot/avisos_personales.py). La ficha queda sólo para un servidor que el ciclo no mide (`s` no tiene a nadie ahí) o si
+   * `s` no llegó, y sólo con `k`: ante la duda, su nombre.
+   */
   estaEn(k, id, sv) {
-    if (!k || !sv) return false;
-    try { if (((JSON.parse(this.persona('p:' + k) || '{}') || {}).svs || []).includes(sv)) return true; } catch (e) { /* sin ficha */ }
+    if (!sv || !/^\d{5,25}$/.test(String(id || ''))) return false;
     const s = (this.indiceTurnos && this.indiceTurnos.s) || {};
-    return !!id && Array.isArray(s[id]) && s[id].includes(sv);
+    if (this.svsMedidos !== s) {
+      this.svsMedidos = s;
+      this.svsMedidosSet = new Set();
+      for (const v of Object.values(s)) if (Array.isArray(v)) for (const x of v) this.svsMedidosSet.add(x);
+    }
+    if (this.svsMedidosSet.has(sv)) return Array.isArray(s[id]) && s[id].includes(sv);
+    if (!k) return false;
+    try { return ((JSON.parse(this.persona('p:' + k) || '{}') || {}).svs || []).includes(sv); } catch (e) { return false; }
   }
 
   /**
