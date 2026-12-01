@@ -811,7 +811,7 @@
   "raw": "OG",
   "cc": "ve",
   "sv": "FFA",
-  "crew": "VENECOMAFIA",
+  "crew": "Lighting Force",
   "discord_id": "425356695309516810",
   "verificado": true,
   "ev": 29,
@@ -844,7 +844,6 @@
   "arc_pais": 96,
   "pos_sv": "11/177",
   "arc_sv": 94,
-  "pos_crew": "1/3",
   "tg_c": {
    "bestia": 1,
    "clasico": 3,
@@ -1589,7 +1588,7 @@
   "arc_pais": 91,
   "pos_sv": "17/177",
   "arc_sv": 91,
-  "pos_crew": "2/3",
+  "pos_crew": "",
   "tg_c": {
    "bestia": 3,
    "clasico": 8,
@@ -30770,7 +30769,7 @@
   "arc_pais": 26,
   "pos_sv": "6/6",
   "arc_sv": 17,
-  "pos_crew": "3/3",
+  "pos_crew": "",
   "tg_c": {
    "bestia": 2,
    "clasico": 2,
