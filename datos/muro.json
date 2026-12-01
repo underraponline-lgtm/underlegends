@@ -72,7 +72,7 @@
 "temporada"
 ]
 },
-"colesito": {
+"six": {
 "rg": "B",
 "c": [
 "competitivo",
@@ -81,7 +81,7 @@
 "temporada"
 ]
 },
-"six": {
+"colesito": {
 "rg": "B",
 "c": [
 "competitivo",
@@ -230,26 +230,9 @@
 "temporada"
 ]
 },
-"zignos": {
-"rg": "B",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "criszj": {
 "rg": "B",
 "c": []
-},
-"soulb": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "bloody": {
 "rg": "B",
@@ -282,6 +265,23 @@
 "rg": "B",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"zignos": {
+"rg": "B",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
+"soulb": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -374,15 +374,6 @@
 "rg": "C",
 "c": []
 },
-"delux": {
-"rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "hassan": {
 "rg": "A",
 "c": []
@@ -419,6 +410,15 @@
 },
 "tenor": {
 "rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"delux": {
+"rg": "B",
 "c": [
 "competitivo",
 "pais",
@@ -650,15 +650,6 @@
 "temporada"
 ]
 },
-"jupiter": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "ariaxer": {
 "rg": "E",
 "c": [
@@ -702,14 +693,6 @@
 "temporada"
 ]
 },
-"sosaatr": {
-"rg": "D",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "leonart": {
 "rg": "D",
 "c": [
@@ -741,6 +724,23 @@
 ]
 },
 "richard": {
+"rg": "D",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
+"jupiter": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"sosaatr": {
 "rg": "D",
 "c": [
 "competitivo",
@@ -1155,17 +1155,17 @@
 "rg": "",
 "c": []
 },
-"deko": {
+"lalox": {
 "rg": "",
 "c": [
-"pais",
 "servidor",
 "temporada"
 ]
 },
-"lalox": {
+"deko": {
 "rg": "",
 "c": [
+"pais",
 "servidor",
 "temporada"
 ]
@@ -1211,10 +1211,6 @@
 "c": []
 },
 "benji": {
-"rg": "",
-"c": []
-},
-"senticide": {
 "rg": "",
 "c": []
 },
@@ -1296,7 +1292,7 @@
 "rg": "",
 "c": []
 },
-"pomberito": {
+"senticide": {
 "rg": "",
 "c": []
 },
@@ -1378,6 +1374,10 @@
 ]
 },
 "19": {
+"rg": "",
+"c": []
+},
+"pomberito": {
 "rg": "",
 "c": []
 },
@@ -7391,75 +7391,6 @@
 }
 },
 "noches": {
-"2026-11-14": {
-"tipo": "resnoche",
-"t": "2026-11-15T08:00:00Z",
-"dia": "2026-11-14",
-"eventos": 1,
-"part": 19,
-"campeones": [
-{
-"ev": "CHOP COMPE CEO V.2",
-"sv": "CH",
-"ll": 636,
-"quien": [
-[
-"CNC",
-""
-]
-]
-}
-],
-"suman": [
-{
-"n": "Gocho",
-"k": "gocho",
-"pts": 7500,
-"ev": 1
-},
-{
-"n": "Dyz 🇨🇱",
-"k": "",
-"pts": 6000,
-"ev": 1
-},
-{
-"n": "CNC",
-"k": "",
-"pts": 5000,
-"ev": 1
-}
-],
-"suben": [
-{
-"n": "CNC",
-"k": "",
-"de": 644,
-"a": 372
-},
-{
-"n": "Gocho",
-"k": "gocho",
-"de": 80,
-"a": 62
-},
-{
-"n": "Number VE",
-"k": "numberve",
-"de": 60,
-"a": 50
-}
-],
-"sorpresas": [
-{
-"n": "CNC",
-"k": "",
-"que": "primer",
-"ev": "CHOP COMPE CEO V.2",
-"desde": 644
-}
-]
-},
 "2026-11-15": {
 "tipo": "resnoche",
 "t": "2026-11-16T08:00:00Z",
@@ -8811,6 +8742,48 @@
 "ev": "CELEBRITY DEATH MATCH Vol. V"
 }
 ]
+},
+"2026-11-30": {
+"tipo": "resnoche",
+"t": "2026-12-01T08:00:00Z",
+"dia": "2026-11-30",
+"eventos": 1,
+"part": 11,
+"campeones": [
+{
+"ev": "SERVER MUERTO RAIDEENLO",
+"sv": "FFA",
+"ll": 737,
+"quien": [
+[
+"Oasis",
+"oasis"
+]
+]
+}
+],
+"suman": [
+{
+"n": "Oasis",
+"k": "oasis",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "Provenza",
+"k": "provenza",
+"pts": 3500,
+"ev": 1
+},
+{
+"n": "Six",
+"k": "six",
+"pts": 2500,
+"ev": 1
+}
+],
+"suben": [],
+"sorpresas": []
 }
 },
 "extra": {
@@ -8860,8 +8833,8 @@
 "snow",
 "panchok",
 "mco",
-"colesito",
-"six"
+"six",
+"colesito"
 ],
 "competitivo": [
 "oasis",
@@ -8885,12 +8858,12 @@
 },
 "racha": {
 "makmah": 0,
-"oasis": 2,
+"oasis": 3,
 "pichulamc": 0,
 "erian": 1,
 "praiseriza": 4,
 "snow": 0,
-"six": 1,
+"six": 2,
 "verc": 0,
 "vandu": 0,
 "panchok": 10,

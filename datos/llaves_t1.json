@@ -72694,7 +72694,7 @@
        "edilp🇺🇾"
       ],
       "Focox, Tier, Trelok",
-      "triple (4 bandas, pasan 3); también pasa: TIER 🇲🇽 / Trelok 🇨🇴"
+      "triple (4 bandas, pasan 3); también pasa: TIER 🇲🇽 / trelok 🇨🇴"
      ],
      [
       [
@@ -73101,6 +73101,127 @@
   ],
   "ver": {
    "min": 138,
+   "v": 1
+  }
+ },
+ "737": {
+  "dia": "2026-11-30",
+  "escala": "8-15",
+  "fecha": "30/11",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1577107185769513093"
+  ],
+  "n": 737,
+  "nombre": "SERVER MUERTO RAIDEENLO",
+  "participantes": 11,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Provenza",
+       "Lalox"
+      ],
+      "Provenza",
+      ""
+     ],
+     [
+      [
+       "Oasis",
+       "EIDP"
+      ],
+      "Oasis",
+      ""
+     ],
+     [
+      [
+       "Keozz",
+       "Snx 🇻🇪"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Nadie se va inscribir 🇦🇷",
+       "0223 🇧🇧"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Six",
+       "Gus"
+      ],
+      "Six",
+      "Walk-in 1: six; Walk-in 1: gus 🇺🇾"
+     ],
+     [
+      [
+       "Oasis",
+       "Provenza"
+      ],
+      "Oasis",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Oasis",
+       "Six"
+      ],
+      "Oasis",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "Oasis",
+    "Campeón",
+    7500
+   ],
+   [
+    "Provenza",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Six",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "EIDP",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Lalox",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Gus",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "ver": {
+   "min": 58,
    "v": 1
   }
  }

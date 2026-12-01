@@ -24516,7 +24516,7 @@
    "Vilca": 1
   },
   "fecha": "22/10",
-  "firma": "35fa9d8c8f798c20",
+  "firma": "cc786e4a1c4d2ae8",
   "msg": "1564147714000953499",
   "nombre": "GG SANGRERAP 4",
   "num": 525,
@@ -67261,6 +67261,119 @@
     "shikamaru 🇨🇱",
     "Octavos",
     625
+   ]
+  ],
+  "v": 2
+ },
+ "737": {
+  "antes": {
+   "EIDP": [
+    283,
+    68,
+    true
+   ],
+   "Gus": [
+    92,
+    116,
+    false
+   ],
+   "Lalox": [
+    117,
+    159,
+    false
+   ],
+   "Oasis": [
+    2,
+    2,
+    false
+   ],
+   "Provenza": [
+    21,
+    21,
+    false
+   ],
+   "Six": [
+    10,
+    10,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Provenza",
+    "Lalox",
+    "Provenza"
+   ],
+   [
+    "Oasis",
+    "EIDP",
+    "Oasis"
+   ],
+   [
+    "Six",
+    "Gus",
+    "Six"
+   ],
+   [
+    "Oasis",
+    "Provenza",
+    "Oasis"
+   ],
+   [
+    "Oasis",
+    "Six",
+    "Oasis"
+   ]
+  ],
+  "ev_antes": {
+   "EIDP": 15,
+   "Gus": 17,
+   "Lalox": 6,
+   "Oasis": 52,
+   "Provenza": 47,
+   "Six": 41
+  },
+  "fecha": "30/11",
+  "noche": true,
+  "nombre": "SERVER MUERTO RAIDEENLO",
+  "num": 737,
+  "participantes": 11,
+  "sello": {
+   "Oasis": "db42051e4ad8:775cafa61376"
+  },
+  "sv": "FFA",
+  "t": "2026-12-01T00:48:02Z",
+  "tabla": [
+   [
+    "Oasis",
+    "Campeón",
+    7500
+   ],
+   [
+    "Provenza",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Six",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "Lalox",
+    "Cuartos",
+    2000
+   ],
+   [
+    "EIDP",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Gus",
+    "Semifinal",
+    1750
    ]
   ],
   "v": 2
