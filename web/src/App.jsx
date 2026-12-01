@@ -21,6 +21,8 @@ import { irSinHistoria, pasosEnInicio, quiereBienvenida, quiereTutorial } from '
 import { ComoFunciona } from './comofunciona.jsx';
 import { AvisoVersion } from './novedad.jsx';
 import { PopTuVideo } from './tu_video.jsx';
+// 🎁 la prueba de 14 días del Premium, flotando abajo para quien puede reclamarla (01/12/2026, premium_flot.jsx)
+import { PruebaFlotante } from './premium_flot.jsx';
 import { FranjaMods } from './mods.jsx';
 import { BotonModsFlot } from './mods_herramientas.jsx';
 import { vistaMods } from './mods.js';
@@ -1157,6 +1159,7 @@ const lugar = sv ? 'sv/' + sv : pagina === 'crew' || pagina === 'pais' || (pagin
       {propias && historia === null ? <Aislada reinicio={reinicio} n="VisorPerfil"><Visor liga={liga} grupos={[propias]} abierto={0} onCerrar={() => { setDesde(''); setPropias(null); }} onVisto={visto} vistos={vistos || {}} raiz={raiz} desde={desde} /></Aislada> : null}
       <Aislada reinicio={reinicio} n="Video"><VentanaVideo /></Aislada>
       <Aislada reinicio={reinicio} n="AvisoPromo"><AvisoPromo /></Aislada>
+      <Aislada reinicio={reinicio} n="PruebaFlotante"><PruebaFlotante dc={yo.dc} pagina={pagina} sub={partes[1] || ''} /></Aislada>
       <Aislada reinicio={reinicio} n="FichaHover"><FichaHover liga={liga} /></Aislada>
       {carta ? <Aislada reinicio={reinicio} key={'c' + carta} n="VisorCarta"><Suspense fallback={null}><VisorCarta liga={liga} dc={yo.dc} k={String(carta).split('|')[0]} inicial={String(carta).split('|')[1] || ''} onCerrar={cerrarCarta} /></Suspense></Aislada> : null}
     </div>

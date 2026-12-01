@@ -7783,3 +7783,42 @@ a.qn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
   .amv-mas{display:none}
 }
 @media (min-width:601px){.amv-c.amv-oculta{display:none}}
+/* 🎁 LA PRUEBA DEL PREMIUM, FLOTANDO (premium_flot.jsx, 01/12/2026, Dlx: «un pop-up flotante que esté ahí como volando»). Un
+   aviso, no una ventana: abajo a la izquierda en la compu (a la derecha están la flecha de subir y el aviso de versión) y en el
+   celular arriba de la barra, a lo ancho (la flecha de subir se corre arriba de ella: `data-pie-fijo`). El escenario negro con la sombra corrida verde de las
+   piezas importantes del Inicio, y el regalo sobre una trama. Flota con `transform` (sólo compone); quieto con «Menos
+   animaciones», el movimiento reducido o la pantalla de carga (`.app.tapado` ya lo pausa). Con otra cosa encima (el tutorial,
+   una historia, una carta, el ☰, una barra pegada abajo) se va al instante: la regla de `:has()` del final */
+.pfl{position:fixed;z-index:24;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 82px);width:min(420px,calc(100vw - 24px));box-sizing:border-box;
+  display:grid;grid-template-columns:44px minmax(0,1fr) 32px;gap:10px;align-items:start;padding:12px 6px 12px 12px;
+  background:var(--escenario);color:var(--esc-tinta);border:1.5px solid var(--esc-linea);border-radius:4px;box-shadow:5px 5px 0 var(--verde);
+  animation:pfl-entra .5s var(--ease-out) both,pfl-flota 3.6s ease-in-out .5s infinite}
+.pfl-ic{position:relative;display:grid;place-items:center;width:44px;height:44px;background:var(--verde);color:var(--escenario);overflow:hidden}
+.pfl-ic::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,var(--escenario) 0 2px,transparent 2px 7px);opacity:.16}
+.pfl-ic svg{position:relative}
+.pfl-tx{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0}
+.pfl-tag{font:800 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;color:var(--verde)}
+.pfl-tx b{font:800 15px/1.2 Archivo,sans-serif;overflow-wrap:anywhere}
+.pfl-tx small{font-size:13px;line-height:1.3;color:var(--esc-gris)}
+.pfl-acc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:6px}
+.pfl-acc .btn{min-height:40px;padding:6px 14px;white-space:normal;text-align:center;line-height:1.1}
+.pfl-l{font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--esc-tinta);text-decoration:underline;text-underline-offset:3px;padding:10px 0}
+.pfl .pfl-mal{color:var(--esc-tinta)}
+.pfl-x{display:grid;place-items:center;width:32px;height:32px;margin:-6px 0 0;padding:0;border:0;background:none;color:var(--esc-gris);font:700 22px/1 Archivo,sans-serif;cursor:pointer}
+.pfl-x:focus-visible,.pfl-l:focus-visible,.pfl .btn:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.pfl.hecha{align-items:center}
+.pfl.hecha .pfl-tx{gap:2px}
+@media (hover: hover) and (pointer: fine){.pfl-x:hover,.pfl-l:hover{color:var(--verde)}}
+/* en el celular, más chica: el regalo y la letra bajan un punto y la tarjeta no pasa de un cuarto de la pantalla */
+@media (max-width: 899px){.pfl{grid-template-columns:36px minmax(0,1fr);gap:8px;padding:10px}
+  /* la × va en la esquina, sobre la fila de «GRATIS», que es corta: así el botón y «Qué trae» entran en una línea */
+  .pfl-x{position:absolute;top:6px;right:4px;margin:0}
+  .pfl-ic{width:36px;height:36px}.pfl-ic svg{width:24px;height:24px}.pfl-tx b{font-size:14px}.pfl-tx small{font-size:12.5px}
+  .pfl-acc{margin-top:4px;gap:6px 10px}.pfl-acc .btn{min-height:38px;font-size:13px}.pfl-x{width:32px;height:32px}
+  .app:has(.aviso-version) .pfl{display:none}}
+@media (min-width: 900px){.pfl{left:24px;bottom:24px;width:380px}}
+@keyframes pfl-entra{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes pfl-flota{0%,100%{transform:none}50%{transform:translateY(-6px)}}
+.app.calma .pfl{animation:none}
+@media (prefers-reduced-motion: reduce){.pfl{animation:none}}
+.app:has(.rc,.rc-velo,[aria-modal="true"],dialog[open],.hv-ov,.vk,.x-menu,.tv-velo,.ps-velo,.nvp-velo,.vid-fondo,.tb-globo,.tb-hoja,.tb-ev,.nvt,.promo-pago,.modt-esconder,.rk-lugar,.lk-barra,.ves-guardar,.iv9-guardar) .pfl{display:none}

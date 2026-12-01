@@ -9,6 +9,8 @@ import { accion } from './piezas.jsx';
 import { pasePost, pedirPase } from './pase.js';
 
 const DIA = 24 * 3600 * 1000;
+//: los días de la prueba cuando todavía no llegó tu Pase (sin entrar): el número de verdad es `PRUEBA_DIAS` de bot/premium_regalos.js
+export const PRUEBA_DIAS = 14;
 const fecha = (t) => new Intl.DateTimeFormat('es', { timeZone: 'America/New_York', day: 'numeric', month: 'long' }).format(new Date(t));
 const MAL = {
   verificar: 'Primero verifícate con tu cuenta de Discord.', usada: 'Ya usaste tu prueba.', ya_premium: 'Ya tienes el Premium.',
@@ -16,13 +18,47 @@ const MAL = {
   cuenta: 'Entra con Discord para reclamarla.',
 };
 
-export function PruebaPremium({ dc, P, ahora = Date.now() }) {
+/**
+ * 🎁 En qué está la prueba para quien mira, con lo que ya llegó de su Pase (`P`, de `usePase()`). La usan la sección del
+ * Premium (abajo) y el aviso flotante de toda la página (premium_flot.jsx), así los dos dicen lo mismo:
+ * 'entrar' (sin cuenta) · 'activa' · 'usada' · 'verificar' · 'puede' · `null` (nada que ofrecer: ya Premium, ya lo tuvo,
+ * sin temporada, o el Pase todavía no llegó)
+ */
+export function estadoPrueba(dc, P) {
+  if (!dc) return 'entrar';
+  if (P && P.premium && P.premium.prueba) return 'activa';
+  const e = P && P.prueba;
+  if (!e || e.por === 'ya_premium' || e.por === 'ya_tuviste' || e.por === 'sin_temporada') return null;
+  if (e.por === 'usada') return 'usada';
+  if (e.por === 'verificar') return 'verificar';
+  return e.puede ? 'puede' : null;
+}
+
+/**
+ * 🎁 Reclamar la prueba: la única llamada (`/api/avisos/premium-prueba` con `si`). `reclamar()` devuelve `true` si quedó
+ * activa; si no, `msg` dice por qué. En los dos casos vuelve a pedir tu Pase, que es lo que cambia la página
+ */
+export function useReclamarPrueba() {
   const [ocup, setOcup] = useState(false);
   const [msg, setMsg] = useState('');
+  const reclamar = async () => {
+    setOcup(true); setMsg('');
+    const r = await pasePost('premium-prueba', { si: true });
+    setOcup(false);
+    if (r && r._ok && r.ok) { pedirPase(); return true; }
+    setMsg((r && MAL[r.error]) || 'No se pudo: prueba de nuevo.');
+    if (r && r.error) pedirPase();
+    return false;
+  };
+  return { ocup, msg, reclamar };
+}
+
+export function PruebaPremium({ dc, P, ahora = Date.now() }) {
+  const { ocup, msg, reclamar } = useReclamarPrueba();
   const e = P && P.prueba;
-  const dias = (e && e.dias) || 14;
-  const activa = P && P.premium && P.premium.prueba;
-  if (!dc) {
+  const dias = (e && e.dias) || PRUEBA_DIAS;
+  const que = estadoPrueba(dc, P);
+  if (que === 'entrar') {
     return (
       <section className="ps-tuyo ps-prueba" data-prueba="entrar">
         <span className="ps-tag2">🎁 GRATIS</span>
@@ -32,7 +68,8 @@ export function PruebaPremium({ dc, P, ahora = Date.now() }) {
       </section>
     );
   }
-  if (activa) {
+  if (que === 'activa') {
+    const activa = P.premium.prueba;
     const quedan = Math.max(0, Math.ceil((activa - ahora) / DIA));
     return (
       <section className="ps-tuyo ps-prueba" data-prueba="activa">
@@ -42,9 +79,8 @@ export function PruebaPremium({ dc, P, ahora = Date.now() }) {
       </section>
     );
   }
-  if (!e || e.por === 'ya_premium' || e.por === 'ya_tuviste' || e.por === 'sin_temporada') return null;
-  if (e.por === 'usada') return <p className="ps-sub" data-prueba="usada">🎁 Ya usaste tu prueba de {dias} días del Premium.</p>;
-  if (e.por === 'verificar') {
+  if (que === 'usada') return <p className="ps-sub" data-prueba="usada">🎁 Ya usaste tu prueba de {dias} días del Premium.</p>;
+  if (que === 'verificar') {
     return (
       <section className="ps-tuyo ps-prueba" data-prueba="verificar">
         <span className="ps-tag2">🎁 GRATIS</span>
@@ -54,15 +90,7 @@ export function PruebaPremium({ dc, P, ahora = Date.now() }) {
       </section>
     );
   }
-  if (!e.puede) return null;
-  const reclamar = async () => {
-    setOcup(true); setMsg('');
-    const r = await pasePost('premium-prueba', { si: true });
-    setOcup(false);
-    if (r && r._ok && r.ok) { pedirPase(); return; }
-    setMsg((r && MAL[r.error]) || 'No se pudo: prueba de nuevo.');
-    if (r && r.error) pedirPase();
-  };
+  if (que !== 'puede') return null;
   return (
     <section className="ps-tuyo ps-prueba" data-prueba="puede">
       <span className="ps-tag2">🎁 GRATIS</span>
