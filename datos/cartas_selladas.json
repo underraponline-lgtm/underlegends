@@ -1185,9 +1185,9 @@
    "temporada": "6f07b05c7a35:775cafa61376"
   },
   "Makmah": {
-   "competitivo": "a0408e0419fe:c17e72b5a3e0",
+   "competitivo": "734d253da864:c17e72b5a3e0",
    "pais": "22842b79511d:041084b8779f",
-   "servidor": "9369bee82aea:1c2630476696:35630e",
+   "servidor": "5b1f3b5676ff:1c2630476696:35630e",
    "temporada": "279f7f06f86b:775cafa61376"
   },
   "Malova": {
@@ -1227,9 +1227,9 @@
    "servidor": "0765fd319b27:1c2630476696:9e75da"
   },
   "Mc arepa": {
-   "competitivo": "6ee3eeca824a:c17e72b5a3e0",
+   "competitivo": "f017b3fa5905:c17e72b5a3e0",
    "pais": "041009500a31:041084b8779f",
-   "servidor": "cd517df8106b:1c2630476696:abdb4a",
+   "servidor": "93519be57a13:1c2630476696:abdb4a",
    "temporada": "4490e89f4883:775cafa61376"
   },
   "Mcarita": {
@@ -1423,9 +1423,9 @@
    "temporada": "00ae9e8be9d2:775cafa61376"
   },
   "OG": {
-   "competitivo": "debba3760129:c17e72b5a3e0",
-   "pais": "d5ce5b485007:041084b8779f",
-   "servidor": "e9657506c349:1c2630476696:35630e",
+   "competitivo": "3e2166ad1c5c:c17e72b5a3e0",
+   "pais": "2574c424a990:041084b8779f",
+   "servidor": "29ca39ca189b:1c2630476696:35630e",
    "temporada": "f5a621e79fec:775cafa61376"
   },
   "OKAM": {
@@ -2275,5 +2275,5 @@
    "servidor": "7f8885a35a6d:1c2630476696:71cf5a"
   }
  },
- "cuando": "2026-12-01T19:54:39+00:00"
+ "cuando": "2026-12-01T20:19:45+00:00"
 }
