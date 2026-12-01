@@ -2971,7 +2971,9 @@
     "filas": [
      398
     ]
-   }
+   },
+   "deshecha": 1796139409512,
+   "reabiertas": []
   },
   {
    "id": "893cb5bade",
@@ -2998,7 +3000,9 @@
     "filas": [
      399
     ]
-   }
+   },
+   "deshecha": 1796139409512,
+   "reabiertas": []
   },
   {
    "id": "741a012f97",
@@ -3052,7 +3056,9 @@
     "filas": [
      401
     ]
-   }
+   },
+   "deshecha": 1796139409512,
+   "reabiertas": []
   },
   {
    "id": "e8c0d1d247",
@@ -3688,5 +3694,27 @@
    "escribio": {}
   }
  ],
- "deshechas": []
+ "deshechas": [
+  "37f903a48c",
+  "663b0976e6",
+  "893cb5bade"
+ ],
+ "pares_deshechos": [
+  [
+   "colesitoog",
+   "colesito"
+  ],
+  [
+   "hatxpiicitassuan",
+   "assuan"
+  ],
+  [
+   "tonydarnbless",
+   "darnbless"
+  ],
+  [
+   "zafegeoka",
+   "geoka"
+  ]
+ ]
 }

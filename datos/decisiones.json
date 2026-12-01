@@ -519,6 +519,24 @@
    "cuando": "2026-11-30 12:10 AM ET",
    "por": "el ciclo (R24)",
    "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
+  },
+  "__ qcyo rapeen __ · FFA · 02/11": {
+   "campeon": {
+    "ganador": "ojos de tailandia🇹🇭",
+    "ronda": "semifinal",
+    "batallas": [
+     [
+      "ojos de tailandia🇹🇭",
+      "71🇺🇸 + Tnor🇻🇪+tam🇻🇪"
+     ]
+    ],
+    "pasaron": [
+     "praiserizas🇻🇪"
+    ]
+   },
+   "cuando": "01/12/2026 11:30 AM ET",
+   "por": "Dlx (chat, 01/12/2026)",
+   "nota": "Dlx, 01/12/2026: «carga los puntos de las personas que necesitan». La llave del #563 en Discord llega sólo a las semis (la final venía de #votaciones, que ya no está): es la respuesta «Ganó ojos de tailandia» a «Bracket incompleto», con lo que ya estaba cargado —Six (ojos de tailandia) campeón contra PRAISERIZA—, para que el recálculo le pague a PichulaMc los octavos que pasó con su equipo (625)."
   }
  },
  "no_rankear": {
@@ -1997,6 +2015,24 @@
    "cuando": "2026-11-11 8:10 PM ET",
    "por": "Dlx (chat)",
    "nota": "Dlx, 11/11/2026, a «¿Saco los 3 duplicados (#534, #555, #538) del ranking?»: «Sí, sácalos». Medido con la verificación de llaves: es la #484 otra vez (la misma final y el mismo podio, el mismo día), leída de nuevo con menos gente (8 contra 24). Se queda la #484, la más completa."
+  },
+  "730": {
+   "es": 675,
+   "nombre": "DESGRACIAS EN TOKYO VOL 33 PANDILLAS",
+   "sv": "FFA",
+   "fecha": "21/11",
+   "cuando": "01/12/2026 11:30 AM ET",
+   "por": "Dlx (chat, 01/12/2026)",
+   "nota": "Dlx, 01/12/2026, a «¿Saco el #730?»: «obviamente sí». Es un pedazo repostado de la llave del #675 (las dos semis y la final, el mismo día y la misma gente): 12 personas cobraban dos veces esas rondas (19.496). ya_cargada() ya no lo carga otra vez."
+  },
+  "680": {
+   "es": 593,
+   "nombre": "qcyo rapeen 12",
+   "sv": "FFA",
+   "fecha": "08/11",
+   "cuando": "01/12/2026 11:30 AM ET",
+   "por": "Dlx (chat, 01/12/2026)",
+   "nota": "Dlx, 01/12/2026, a «¿Saco el #680?»: «obviamente sí». Es el «__ QCYO RAPEEN 12 __» (#593) otra vez, 7 de 7 batallas: 11 personas cobraban dos veces (27.498). El nombre cambiaba sólo en los «__» y las mayúsculas; ya_cargada() ya no lo carga otra vez."
   }
  },
  "quien": {
@@ -3322,6 +3358,27 @@
    "cuando": "2026-11-30 1:25 AM ET",
    "por": "el ciclo (R21)",
    "nota": "la cuenta @pelotadel_10_68491 · en la Lista: Millonari-O se anotó como «evan bourne» para ese evento, no es staff de FFA y esa noche no jugó con su nombre"
+  },
+  "qcyo rapeen 17 · FFA · 23/11 · Funk🇦🇷": {
+   "es": "Provenza",
+   "antes": "Funk🇦🇷",
+   "cuando": "01/12/2026 11:30 AM ET",
+   "por": "Claude, con la prueba (Dlx, 01/12/2026: «si tú estás 100 % seguro… con evidencia»)",
+   "nota": "#681: el equipo «Funk🇦🇷+Funk🇻🇪+blitz🇦🇷» (subcampeón) lo anotó la cuenta de Provenza con ese mismo texto, y el podio menciona, en ese orden, las cuentas de Provenza, BLITZ y Tenor. Provenza es 🇦🇷. Va con bandera: el otro Funk es Tenor (decidir.quien_en_evento())."
+  },
+  "qcyo rapeen 17 · FFA · 23/11 · Funk🇻🇪": {
+   "es": "Tenor",
+   "antes": "Funk🇻🇪",
+   "cuando": "01/12/2026 11:30 AM ET",
+   "por": "Claude, con la prueba (Dlx, 01/12/2026: «si tú estás 100 % seguro… con evidencia»)",
+   "nota": "#681: el tercero que menciona el podio del equipo «Funk🇦🇷+Funk🇻🇪+blitz🇦🇷» es la cuenta de Tenor, y Tenor es 🇻🇪. Hasta acá «Funk🇦🇷» cobraba las dos partes (5.000) y Tenor nada."
+  },
+  "PRITTY FREE · FFA · 06/10 · cronox el estilp pupilo 🇧🇦": {
+   "es": "Cronox",
+   "antes": "cronox el estilp pupilo 🇧🇦",
+   "cuando": "01/12/2026 11:30 AM ET",
+   "por": "Dlx (chat, 01/12/2026)",
+   "nota": "Dlx, 01/12/2026, a «¿«cronox el estilp pupilo 🇧🇦» es Cronox?»: sí. #416, octavos, en pareja con «El violaginas»: no cobraba (625)."
   }
  },
  "sacados_quien": {
@@ -3460,6 +3517,20 @@
    "ult": "2026-10-18",
    "cuando": "2026-11-12 3:44 AM ET",
    "por": "Dlx (✅ Decidir)"
+  }
+ },
+ "pokemon": {
+  "_leeme": "Los refuerzos —«pokémon»— de una ronda: «evento · servidor · fecha · ronda» -> {\"nombres\": [...]}. No cobran, no dividen y esa batalla no va a 1v1. Lo lee llaves_a_entrada.pokemon_decidido() (ver decidir.pokemones_decididos()).",
+  "KISS OF SHINIGAMI · FFA · 13/11 · final": {
+   "nombres": [
+    "Nacho",
+    "Rizas",
+    "7",
+    "ZIgnos"
+   ],
+   "cuando": "01/12/2026 11:30 AM ET",
+   "por": "Dlx (chat, 01/12/2026)",
+   "nota": "Dlx, 01/12/2026: «son Pokémon: eliges a tu Pokémon, a cualquier usuario, para batallar contigo». La final «Oasis-Nacho-Rizas VS Snow-7-ZIgnos» (CAMPEON: Oasis, SUBCAMPEON SNOW) de una llave de 1v1: los puntos no cambian; la final deja de contar como duelo Oasis-Snow."
   }
  }
 }

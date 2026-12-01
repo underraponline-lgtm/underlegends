@@ -365,7 +365,6 @@
   "letras": "leteletras",
   "simonhenriksson": "Mito",
   "chocoperro": "Choco",
-  "danu": "Vilca",
   "soul": "Magic",
   "respiracion": "Efimero",
   "nachosrk": "Mito",
@@ -390,13 +389,9 @@
   "yeyoy": "Yeyox",
   "panchock": "Panchok",
   "psyka": "Pcyka",
-  "colesitoog": "Colesito",
-  "hatxpiicitassuan": "Assuan",
   "ojitos": "Soulb",
-  "zafegeoka": "Geoka",
   "jakrium": "Selek",
   "zafeyn": "Sanito",
-  "tonydarnbless": "DarnBless",
   "nahuel": "BLITZ",
   "shikamaru": "PAPA DE TOALLIN",
   "xpiicit": "Xplicit",
@@ -1945,10 +1940,6 @@
    "Choco"
   ],
   [
-   "DANU",
-   "Vilca"
-  ],
-  [
    "Soul",
    "Magic"
   ],
@@ -2045,20 +2036,8 @@
    "Pcyka"
   ],
   [
-   "COLESITO - OG",
-   "Colesito"
-  ],
-  [
-   "HAT - XPIICIT - ASSUAN",
-   "Assuan"
-  ],
-  [
    "OJITOS",
    "Soulb"
-  ],
-  [
-   "ZAFE - GEOKA",
-   "Geoka"
   ],
   [
    "Jakrium",
@@ -2067,10 +2046,6 @@
   [
    "ZAFEYN",
    "Sanito"
-  ],
-  [
-   "TONY - DARNBLESS",
-   "DarnBless"
   ],
   [
    "NAHUEL",
@@ -2644,6 +2619,11 @@
    "Marto 🇨🇱",
    "Marto AR",
    "Dlx, 12/11/2026: «Theres 2 lucks... Then 2 martos I think but Kourier is the same person»: dos personas, dos cuentas"
+  ],
+  [
+   "DANU",
+   "Vilca",
+   "Dlx, 01/12/2026 («si tú estás 100 % seguro… con evidencia»): en la #602 (DDS, 10/10) la llave pone «VILCA Y DANU» como pareja en octavos, cuartos y el 3.º puesto: son dos. En LKR sí es Vilca (por_servidor): su cuenta se anotó «DANU» 4 veces ahí."
   ]
  ]
 }

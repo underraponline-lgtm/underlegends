@@ -4568,12 +4568,47 @@ def quien_en_evento(ev, sv, fecha):
     Agus 🇦🇷 —la #464 de URBF era AGUSTÍN51K 🇨🇱, y la #423 y la #429 de FFA, un Agustin 🇺🇾 que no está en la Lista—.
     `akas_a_mano.json` (`por_servidor`) lo resuelve para un servidor entero; esto, para un evento. Se decide desde el
     Dashboard («Corregir» en el reporte) y lo aplica `bot/reportes.py --corregir`.
+
+    🚩 CON BANDERA SI HACE FALTA (01/12/2026, la qcyo rapeen 17, #681): el equipo «Funk🇦🇷+Funk🇻🇪+blitz🇦🇷» son
+    Provenza, Tenor y BLITZ, y sin la bandera las dos decisiones eran la misma clave: «Funk🇦🇷» cobraba las dos partes.
+    Si en un evento hay dos decisiones con el mismo nombre y banderas distintas, la clave lleva la bandera
+    (`'funk|🇦🇷'`) y `otro_en_evento()` la busca primero. Con una sola, la clave es la de siempre, sin bandera: las
+    decisiones de antes siguen valiendo aunque la llave escriba el nombre sin bandera o con otra.
     """
-    out = {}
+    por_nombre = {}
     for nombre, v in _del_evento('quien', ev, sv, fecha):
         es = v.get('es') if isinstance(v, dict) else v
         if es and norm(_sin_bandera(nombre)):
-            out[norm(_sin_bandera(nombre))] = str(es).strip()
+            por_nombre.setdefault(norm(_sin_bandera(nombre)), {})[banderas_de(nombre)] = str(es).strip()
+    out = {}
+    for k, d in por_nombre.items():
+        if len(d) == 1:
+            out[k] = next(iter(d.values()))
+            continue
+        for b, es in d.items():
+            out[('%s|%s' % (k, b)) if b else k] = es
+    return out
+
+
+def pokemones_decididos(ev, sv, fecha):
+    """🎮 `{ronda: [nombres]}`: los que en una ronda de ESE evento eran refuerzos —«pokémon»—, si Dlx lo dijo.
+
+    `datos/decisiones.json`, `pokemon`: «evento · sv · fecha · ronda» -> `{"nombres": [...], ...}`. Lo lee
+    `llaves_a_entrada.pokemon_decidido()`, que deja `Pokemon: X` en las filas de esa ronda: no cobran, no dividen y la
+    batalla no es un duelo (`equipos.es_duelo()`), como el `(P)` de la llave (§10.2).
+
+    🔑 Dlx, 01/12/2026, por KISS OF SHINIGAMI (#633, FFA, 13/11): la final es «Oasis-Nacho-Rizas VS Snow-7-ZIgnos» en una
+    llave de 1v1, y *«son Pokémon: eliges a tu Pokémon, a cualquier usuario, para batallar contigo»*. ⚠️ POR DECISIÓN Y NO
+    COMO REGLA: medido sobre las 371 llaves de la T1, «la final en grupos con un nombre del podio por lado» la cumplen
+    dos, y la otra es la FINAL REVIVIDOS de la DEM UZBEKISTAN FECHA 1 (#411), donde los cuatro jugaron la llave; y
+    la de Dlx («los de más nunca aparecieron antes») no la cumple ni la #633: Zignos perdió su semifinal.
+    """
+    out = {}
+    for ronda, v in _del_evento('pokemon', ev, sv, fecha):
+        ns = v.get('nombres') if isinstance(v, dict) else v
+        ns = [str(x).strip() for x in (ns if isinstance(ns, list) else [ns]) if str(x or '').strip()]
+        if ns:
+            out.setdefault(ronda_canon(ronda), []).extend(ns)
     return out
 
 
@@ -5993,6 +6028,23 @@ def _self_check():
     ok(_historial_de_nombre('parkjisung') == {'555': (2, {'FFA', 'SR'})} and _historial_de_nombre('nadie') == {},
        'el historial de un nombre: qué cuenta lo escribió, cuántas veces y en qué servidores')
     _DATOS.pop('inscritos_hist', None)
+    # 🚩🎮 lo decidido por evento (01/12/2026): `quien` con bandera sólo si hace falta, y los pokémon de una ronda
+    global _decisiones
+    _dec_antes = _decisiones
+    try:
+        _decisiones = lambda: {'quien': {'qcyo rapeen 17 · FFA · 23/11 · Funk🇦🇷': {'es': 'Provenza'},  # noqa: E731
+                                         'qcyo rapeen 17 · FFA · 23/11 · Funk🇻🇪': {'es': 'Tenor'},
+                                         'IDS V.2 · URBF · 12/10 · Agus 🇦🇷': {'es': 'AGUSTÍN51K'}},
+                               'pokemon': {'KISS OF SHINIGAMI · FFA · 13/11 · final': {'nombres': ['Nacho', '7']}}}
+        ok(quien_en_evento('qcyo rapeen 17', 'FFA', '23/11') == {'funk|🇦🇷': 'Provenza', 'funk|🇻🇪': 'Tenor'}
+           and quien_en_evento('IDS V.2', 'URBF', '12/10') == {'agus': 'AGUSTÍN51K'},
+           '«quien»: dos decisiones con el mismo nombre y otra bandera llevan la bandera en la clave; una sola, la de '
+           'siempre (vale aunque la llave lo escriba sin bandera)')
+        ok(pokemones_decididos('KISS OF SHINIGAMI', 'FFA', '13/11') == {'final': ['Nacho', '7']}
+           and pokemones_decididos('KISS OF SHINIGAMI', 'FFA', '14/11') == {},
+           '«pokemon»: los refuerzos de una ronda de ESE evento, y de ningún otro')
+    finally:
+        _decisiones = _dec_antes
     _DATOS.pop('hist_idx', None)
     _DATOS.pop('gente_eventos', None)
 

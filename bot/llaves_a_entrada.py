@@ -1809,6 +1809,9 @@ def otro_en_evento(filas, decidir=None):
     decisión vive en `datos/decisiones.json` (`quien`, ver `decidir.quien_en_evento()`) y la toma Dlx desde el
     Dashboard. Mismo reemplazo que `otro_en_servidor()`: por nombre sin bandera, también adentro de un equipo y en la
     nota `cobra: X`.
+
+    🚩 Y CON BANDERA, si la decisión la trae (`'funk|🇦🇷'`, ver `decidir.quien_en_evento()`): «Funk🇦🇷+Funk🇻🇪» de la
+    qcyo rapeen 17 (#681) son Provenza y Tenor. Primero la clave con bandera, después la de siempre.
     """
     if not filas:
         return filas
@@ -1824,8 +1827,16 @@ def otro_en_evento(filas, decidir=None):
         return filas
     if not m:
         return filas
-    sv = _del_evento(filas)[1]
-    return otro_en_servidor(filas, sv, {sv: m})
+
+    def quien(p):
+        b = ''.join(sorted(_BANDERA_PAR.findall(p or '')))
+        k = E.norm(p)
+        return m.get('%s|%s' % (k, b)) or m.get(k) or p
+    return _en_cada_nombre(filas, quien)
+
+
+#: una bandera: dos letras regionales (como `decidir._BANDERA`)
+_BANDERA_PAR = re.compile('[\U0001F1E6-\U0001F1FF]{2}')
 
 
 def ganador_forzado(filas, decidir=None):
@@ -2284,6 +2295,35 @@ def marcar_cobra(filas, decidir=None):
             g = f.get('ganador') or ''
             if k and E.norm(E.HISTORIA.sub('', g)) == k:
                 _con_nota(f, 'cobra: %s' % g.strip())
+    return filas
+
+
+def pokemon_decidido(filas, decidir=None):
+    """🎮 Los refuerzos —«pokémon»— de una ronda, si Dlx los dijo: `Pokemon: X` en cada fila de esa ronda.
+
+    🔑 Dlx, 01/12/2026, por la final de KISS OF SHINIGAMI (#633): *«son Pokémon: eliges a tu Pokémon, a cualquier
+    usuario, para batallar contigo»*. No cobran ni dividen (`motor`), y la batalla no va a `1v1` (`equipos.es_duelo()`).
+    La decisión vive en `datos/decisiones.json` (`pokemon`, ver `decidir.pokemones_decididos()`), que dice por qué es
+    una decisión y no una regla.
+    """
+    if not filas:
+        return filas
+    if decidir is None:
+        try:
+            import decidir as DEC
+            decidir = DEC.pokemones_decididos
+        except Exception:                                # noqa: BLE001
+            return filas
+    try:
+        plan = decidir(*_del_evento(filas)) or {}
+    except Exception:                                    # noqa: BLE001
+        plan = {}
+    if not plan:
+        return filas
+    import decidir as DEC
+    for f in filas:
+        for x in plan.get(DEC.ronda_canon(f.get('ronda'))) or ():
+            _con_nota(f, 'Pokemon: %s' % x)
     return filas
 
 
@@ -4596,6 +4636,19 @@ def _self_check():
     _qe = lambda ev, sv, fe: {'agus': 'AGUSTÍN51K'} if (ev, sv, fe) == ('IDS V.2', 'URBF', '12/10') else {}  # noqa: E731
     _oe = otro_en_evento([dict(f) for f in _ev464], decidir=_qe)
     _oe_otro = otro_en_evento([dict(f, fecha='13/10') for f in _ev464], decidir=_qe)
+    # 🚩 dos Funk de dos países en el mismo equipo (qcyo rapeen 17, #681, 01/12/2026): la decisión lleva la bandera
+    _ev681 = [{'evento': 'qcyo rapeen 17', 'servidor': 'FFA', 'fecha': '23/11', 'ronda': 'final',
+               'ladoA': 'Oasis🇨🇱+Over🇦🇷', 'ladoB': 'Funk🇦🇷+Funk🇻🇪+blitz🇦🇷', 'ganador': 'Oasis🇨🇱+Over🇦🇷', 'notas': ''}]
+    _oe_b = otro_en_evento([dict(f) for f in _ev681],
+                           decidir=lambda *a: {'funk|🇦🇷': 'Provenza', 'funk|🇻🇪': 'Tenor'})
+    _oe_b1 = otro_en_evento([dict(f) for f in _ev681], decidir=lambda *a: {'funk': 'Provenza'})
+    # 🎮 los refuerzos de una final, por decisión (KISS OF SHINIGAMI, #633, 01/12/2026)
+    _pk = [{'evento': 'KISS OF SHINIGAMI', 'servidor': 'FFA', 'fecha': '13/11', 'ronda': 'semifinales',
+            'ladoA': 'Oasis', 'ladoB': 'Zignos', 'ganador': 'Oasis', 'notas': ''},
+           {'evento': 'KISS OF SHINIGAMI', 'servidor': 'FFA', 'fecha': '13/11', 'ronda': 'final',
+            'ladoA': 'Oasis', 'ladoB': 'Snow', 'ganador': 'Oasis', 'notas': ''}]
+    _pk_si = pokemon_decidido([dict(f) for f in _pk], decidir=lambda *a: {'final': ['Nacho', '7']})
+    _pk_no = pokemon_decidido([dict(f) for f in _pk], decidir=lambda *a: {})
     _gf_t = [{'ronda': 'octavos', 'ladoA': 'MATICERNA', 'ladoB': 'Agus', 'ganador': 'MATICERNA', 'notas': 'triple (3 bandas)'},
              {'ronda': 'octavos', 'ladoA': 'MATICERNA', 'ladoB': 'Henry', 'ganador': 'MATICERNA', 'notas': 'triple (3 bandas)'},
              {'ronda': 'final', 'ladoA': 'PRAISERIZA', 'ladoB': 'Liberia', 'ganador': 'PRAISERIZA', 'notas': ''}]
@@ -4644,6 +4697,13 @@ def _self_check():
          'no (Agus en la IDS V.2 era AGUSTÍN51K, 13/10/2026)',
          _oe[0]['ladoA'] == 'AGUSTÍN51K' and _oe[0]['ganador'] == 'AGUSTÍN51K' and _oe[0]['ladoB'] == 'Korey'
          and _oe[1]['ladoA'] == 'Presagio, NC, AGUSTÍN51K' and _oe_otro[0]['ladoA'] == 'Agus 🇦🇷'),
+        ('con bandera, dos nombres iguales de dos países son dos personas («Funk🇦🇷+Funk🇻🇪» del #681: Provenza y Tenor); '
+         'sin bandera, como siempre',
+         _oe_b[0]['ladoB'] == 'Provenza+Tenor+blitz🇦🇷' and _oe_b[0]['ladoA'] == 'Oasis🇨🇱+Over🇦🇷'
+         and _oe_b1[0]['ladoB'] == 'Provenza+Provenza+blitz🇦🇷'),
+        ('los refuerzos que Dlx dijo quedan como pokémon en las filas de ESA ronda y de ninguna otra (#633)',
+         _pk_si[1]['notas'] == 'Pokemon: Nacho; Pokemon: 7' and _pk_si[0]['notas'] == ''
+         and all(f['notas'] == '' for f in _pk_no)),
         ('el ganador corregido desde un reporte rehace esa batalla en su lugar —una triple, contra cada otro lado— y la '
          'que ya estaba bien no se toca',
          [(f['ladoA'], f['ladoB'], f['ganador']) for f in _gf] == [('Henry', 'MATICERNA', 'Henry'), ('Henry', 'Agus', 'Henry'),
@@ -5836,6 +5896,9 @@ def main():
         # 🔑 y el ganador que Dlx corrigió desde un reporte, aunque la llave diga otro (13/10/2026): `ganador_forzado()`.
         # Al final, con todas las filas —también las de ✅ Decidir— y los nombres ya corregidos
         limpias = ganador_forzado(limpias)
+        # 🎮 y los refuerzos de una ronda, si Dlx los dijo (KISS OF SHINIGAMI, 01/12/2026): `pokemon_decidido()`. Al final
+        # por lo mismo: la final de la #633 la arma ✅ Decidir, recién arriba
+        limpias = pokemon_decidido(limpias)
         # 🔑 Y LOS WALK-INS, OTRA VEZ, CON LAS FILAS DE ✅ DECIDIR (07/10/2026). Se marcaban antes de sumarlas, así que
         # quien jugó una batalla decidida no constaba en esa ronda: en la DEM UZBEKISTAN (FFA, 06/10) Provenza ganó sus
         # cuartos como «za» —«pasó Za», Dlx— y salía «Walk-in 2» en semis; y Saz, que entró de reemplazo a esos
