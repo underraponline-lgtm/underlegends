@@ -1633,6 +1633,67 @@ def salen_por_no_cuenta(salen, sacados=None):
     return bool(salen) and all(clave(x) in sacados for x in salen)
 
 
+def salen_sin_motivo(salen, nuevos, filas_res, filas_ev, sacados=None, canon_=None):
+    """🧩 De los que se van de la vitrina, los que se van SIN que los datos lo expliquen: `{nombre: por qué frena}`.
+    Vacío = se puede escribir. Pura si se le pasan `sacados` y `canon_`; `filas_res` y `filas_ev` son las filas de
+    `Resultados` y `Eventos Procesados` (la primera columna es el número del evento; la quinta de `Resultados`, el
+    rapero), y `nuevos`, los nombres de la tabla que se va a escribir.
+
+    🔴 LAS PANDILLAS DEL 01/12/2026. Se volvieron a leer los eventos por equipos para que cada integrante tuviera su
+    fila (#492, #468, #681, #701, #703, #717…) y se sacaron dos duplicados (#680 y #730): «Cardan & Deikka», «Afinn &
+    Lvl» y compañía se fueron de la tabla, entraron sus integrantes, y quedó en 961 contra 968. El guardián (que está
+    para un `Resultados` leído a medias) frenó la Temporada desde la corrida de las 11:42 AM ET, y como el Competitivo
+    sale directo de `Resultados` y la Temporada de esta vitrina, los dos pools se separaron: Liberia con 27 eventos en
+    una y 28 en la otra, y `subir_web.py --auto` en rojo. Los resultados estaban bien; lo que estaba mal era la pregunta: contaba
+    PERSONAS, y un recálculo cambia quiénes son sin perder nada.
+
+    ⚠️ AHORA SE PREGUNTA POR CADA UNO QUE SE VA, y se va bien si:
+      · su evento no cuenta (`salen_por_no_cuenta()`, la #567), o
+      · sigue en la tabla con otra grafía u otro AKA («MAU KC 🇨🇴» → «Mau KC», «Lvl» → «lvl»), o
+      · ya no tiene NINGUNA fila en `Resultados` Y `Resultados` está entero: los mismos eventos que `Eventos
+        Procesados`, ni uno de más ni uno de menos. Es la firma de un recálculo o de un duplicado sacado (que se va de
+        las dos hojas): los nombres cambian y los eventos quedan. Lo que el guardián caza, un `Resultados` a medias o un
+        reproceso cortado que borró un evento sin volver a escribirlo, deja un evento procesado sin filas, y ahí frena
+        como siempre. ⚠️ Un evento con MENOS filas que antes no se ve desde acá (no hay foto de antes): desde que
+        `Resultados` es un archivo que escribe sólo GitHub de una vez (`espejo_t1.al_escribir()`), eso no pasa a medias.
+      · Y quien todavía tiene filas y no está en la tabla nueva frena siempre: eso no es un recálculo, es la tabla.
+    Sirve igual para la próxima pandilla, el próximo duplicado y el próximo «Funk🇻🇪 = Tenor»: no hay lista de eventos."""
+    from comun.claves import clave
+    if canon_ is None:
+        canon_ = canon
+    if sacados is None:
+        try:
+            sys.path.insert(0, SCR)
+            import decidir as DEC
+            sacados = DEC._decisiones().get('sacados_quien') or {}
+        except Exception:                                # noqa: BLE001
+            sacados = {}
+    ck = lambda n: clave(canon_(str(n or '').strip()))  # noqa: E731
+    quedan = {ck(n) for n in nuevos or ()}
+
+    def _ev(f):
+        return str((list(f) or [''])[0]).strip()
+    en_res = {_ev(f) for f in filas_res or ()} - {''}
+    en_ev = {_ev(f) for f in filas_ev or ()} - {''}
+    sin_filas = sorted(en_ev - en_res, key=lambda s: (len(s), s))
+    de_mas = sorted(en_res - en_ev, key=lambda s: (len(s), s))
+    entero = bool(en_ev) and not sin_filas and not de_mas
+    con_filas = {ck((list(f) + [''] * 5)[4]) for f in filas_res or ()}
+    mal = {}
+    for n in salen or ():
+        if clave(n) in sacados or ck(n) in quedan:
+            continue
+        if ck(n) in con_filas:
+            mal[n] = 'tiene filas en `Resultados` y no está en la tabla nueva'
+        elif not entero:
+            mal[n] = ('`Resultados` no está entero: %s' % ('; '.join(x for x in (
+                ('%d evento(s) procesado(s) sin filas (%s)' % (len(sin_filas), ', '.join('#' + s for s in sin_filas[:5])))
+                if sin_filas else '',
+                ('%d con filas y sin procesar (%s)' % (len(de_mas), ', '.join('#' + s for s in de_mas[:5])))
+                if de_mas else '') if x) or 'no hay `Eventos Procesados`'))
+    return mal
+
+
 def aviso_encoge(hubo, ahora, ev_antes, ev_ahora):
     """El aviso de una tabla con menos personas, o `None`. Pura: la prueba el self-check.
 
@@ -3459,6 +3520,23 @@ def _self_check():
         ('quien sale porque su evento no cuenta no frena', salen_por_no_cuenta(['Inko'], {'inko': 567}), True),
         ('pero con uno de afuera, frena', salen_por_no_cuenta(['Inko', 'Oasis'], {'inko': 567}), False),
         ('y sin nadie que salga, tampoco pasa', salen_por_no_cuenta([], {'inko': 567}), False),
+        # 🧩 las pandillas del 01/12/2026: el equipo se va, entran sus integrantes, y los eventos son los mismos
+        ('una pandilla que se vuelve a leer en sus integrantes no frena',
+         salen_sin_motivo(['Ana & Beto', 'Cora'], ['Ana', 'Beto', 'cora'],
+                          [['701', '', '', '', 'Ana'], ['701', '', '', '', 'Beto'], ['702', '', '', '', 'Cora']],
+                          [['701'], ['702']], sacados={}, canon_=lambda n: n), {}),
+        ('un duplicado sacado de las dos hojas tampoco',
+         salen_sin_motivo(['Dani'], ['Ana'], [['701', '', '', '', 'Ana']], [['701']], sacados={},
+                          canon_=lambda n: n), {}),
+        ('pero un evento procesado sin filas frena (un Resultados a medias)',
+         sorted(salen_sin_motivo(['Ana & Beto'], ['Cora'], [['702', '', '', '', 'Cora']], [['701'], ['702']],
+                                 sacados={}, canon_=lambda n: n)), ['Ana & Beto']),
+        ('y quien todavía tiene filas y no está en la tabla, también',
+         sorted(salen_sin_motivo(['Ana'], ['Beto'], [['701', '', '', '', 'Ana'], ['701', '', '', '', 'Beto']],
+                                 [['701']], sacados={}, canon_=lambda n: n)), ['Ana']),
+        ('y sin Eventos Procesados no hay con qué saber: frena',
+         sorted(salen_sin_motivo(['Dani'], ['Ana'], [['701', '', '', '', 'Ana']], [], sacados={},
+                                 canon_=lambda n: n)), ['Dani']),
     ]:
         ok = dio == esp
         mal += not ok
@@ -3584,18 +3662,29 @@ def main():
         #     tabla más chica y perfectamente válida. Es el guardián que
         #     `pipeline.py` ya tiene para los pools, por el mismo motivo.
         if any('menos)' in a for a in avisos) and '--achicar' not in sys.argv:
-            print('\n   🔴 La tabla encogería. Si es a propósito —un reset,')
-            print('      gente que se fue— repetí con `--achicar`.')
             # 📣 Y QUIÉNES (Dlx, 12/10/2026, «1. Dale»): el aviso del ciclo cita este renglón, y con los nombres se ve
             # de una mirada si es un `Resultados` leído a medias o una limpieza —ese día, siete «personas» que eran
             # varios nombres juntos («TNR JJ»), de dos eventos sacados a propósito—
             salen = sorted(_nombres_vitrina(tabla_nueva.leidas) - _nombres_vitrina(filas))
-            if salen:
-                print('   🔴 saldrían %d: %s%s' % (len(salen), ', '.join(salen[:8]), '…' if len(salen) > 8 else ''))
-            print()
-            if not salen_por_no_cuenta(salen):
+            # 🧩 cada uno con su motivo (01/12/2026, las pandillas): ver `salen_sin_motivo()`. Se decide ANTES de
+            # imprimir, así una tabla que encoge con motivo no deja renglones 🔴 que el ciclo citaría en el aviso
+            import espejo_t1 as _EJ0
+            mal = salen_sin_motivo(salen, _nombres_vitrina(filas), _EJ0.fuente('Resultados', 'rankings'),
+                                   _EJ0.fuente('Eventos Procesados', 'rankings')) if salen else {'': 'nadie sale'}
+            if mal:
+                print('\n   🔴 La tabla encogería. Si es a propósito —un reset,')
+                print('      gente que se fue— repetí con `--achicar`.')
+                if salen:
+                    print('   🔴 saldrían %d: %s%s' % (len(salen), ', '.join(salen[:8]), '…' if len(salen) > 8 else ''))
+                    for n, por in list(mal.items())[:2]:   # con «saldrían», los tres 🔴 que cita el aviso
+                        print('   🔴 %s: %s' % (n, por))
+                print()
                 return 1
-            print('   🚫 y se puede: estaban en un evento que no cuenta (`salen_por_no_cuenta()`)\n')
+            print('\n   ✅ la tabla encoge y se explica: salen %d y ninguno se lleva un resultado\n'
+                  '      (%s%s)\n'
+                  '      Su evento no cuenta, sigue con otro nombre, o se volvió a leer: `Resultados` tiene\n'
+                  '      los mismos eventos que `Eventos Procesados`. Ver `salen_sin_motivo()`\n'
+                  % (len(salen), ', '.join(salen[:6]), '…' if len(salen) > 6 else ''))
 
         # 3b · que el arrastre haya enganchado. Media tabla sin fila
         #      anterior no es «entró media Liga nueva», es que los
