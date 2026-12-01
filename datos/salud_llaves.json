@@ -2,7 +2,7 @@
  "_leeme": "El número semanal de cómo entran las llaves, para el Dashboard (Llaves y fondos). Lo escribe bot/salud_lector.py --tablero en cada vuelta del ciclo, sólo si cambió. Las categorías son las de la revisión de salud de las llaves del 01/12/2026 (§1): solo · reglas · org (el organizador con los botones) · persona · abierta (una pregunta en ✅ Decidir hoy), por lo más pesado que necesitó cada evento.",
  "ahora": {
   "decidir": {
-   "batalla": 27,
+   "batalla": 26,
    "evento": 41,
    "nombre": 45
   },
@@ -10,7 +10,7 @@
   "esperan": 34,
   "esperan_campeon": 23
  },
- "cuando": "2026-12-01T17:56:59Z",
+ "cuando": "2026-12-01T18:26:39Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -562,9 +562,9 @@
    }
   },
   {
-   "abierta": 11,
+   "abierta": 10,
    "decidir": {
-    "batalla": 6,
+    "batalla": 5,
     "evento": 14,
     "nombre": 6
    },
@@ -585,7 +585,7 @@
    "recalculados": 1,
    "reglas": 5,
    "sin_campeon": 0,
-   "solo": 18,
+   "solo": 19,
    "sv": {
     "ACAD": {
      "abierta": 0,
@@ -696,13 +696,13 @@
      "solo": 2
     },
     "WOF": {
-     "abierta": 3,
+     "abierta": 2,
      "eventos": 5,
      "nopub": 0,
      "org": 0,
      "persona": 1,
      "reglas": 0,
-     "solo": 1
+     "solo": 2
     }
    }
   },
