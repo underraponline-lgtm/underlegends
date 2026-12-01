@@ -2795,19 +2795,6 @@
    "vence": "2026-10-21T23:10:06+00:00",
    "vencido": true
   },
-  "MATITO": {
-   "avisado": "2026-11-26",
-   "chat": "2026-11-26",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-27T01:26:36+00:00",
-   "did": "",
-   "evento": "EL PARAISO DEL INFRAMUNDO",
-   "n": 700,
-   "sv": "DDF",
-   "vence": "2026-12-04T01:26:36+00:00",
-   "vencido": false
-  },
   "MATUK": {
    "avisado": "2026-10-25",
    "avisado_cumplido": "2026-10-26",
@@ -2924,17 +2911,6 @@
    "sv": "FFA",
    "vence": "2026-11-06T00:12:24+00:00",
    "vencido": false
-  },
-  "Matito": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-01T22:10:15+00:00",
-   "did": "",
-   "evento": "UWC NACIONAL ANDES",
-   "n": 725,
-   "sv": "UFLUC",
-   "vence": "2026-11-08T22:10:15+00:00",
-   "vencido": true
   },
   "Mc arepa": {
    "avisado_cumplido": "2026-10-26",
