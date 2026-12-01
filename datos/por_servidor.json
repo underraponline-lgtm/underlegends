@@ -583,17 +583,6 @@
     }
    }
   },
-  "ALVA 🇲🇽": {
-   "ACAD": {
-    "duelos": "1/1",
-    "ev": 0,
-    "oro": 0,
-    "ovr": 40,
-    "pod": 0,
-    "pts": 0,
-    "racha": "0/0"
-   }
-  },
   "ANG": {
    "FFA": {
     "duelos": "",
@@ -769,15 +758,6 @@
    }
   },
   "Aby": {
-   "DDF": {
-    "duelos": "1/1",
-    "ev": 0,
-    "oro": 0,
-    "ovr": 40,
-    "pod": 0,
-    "pts": 0,
-    "racha": "0/0"
-   },
    "URBF": {
     "duelos": "0/2",
     "ev": 2,
@@ -1952,15 +1932,6 @@
      "fin": 1
     }
    },
-   "DDS": {
-    "duelos": "1/1",
-    "ev": 0,
-    "oro": 0,
-    "ovr": 40,
-    "pod": 0,
-    "pts": 0,
-    "racha": "0/0"
-   },
    "FFA": {
     "duelos": "2/3",
     "ev": 3,
@@ -2419,17 +2390,6 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1500,
-    "racha": "0/0"
-   }
-  },
-  "CHSE": {
-   "DDS": {
-    "duelos": "1/1",
-    "ev": 0,
-    "oro": 0,
-    "ovr": 40,
-    "pod": 0,
-    "pts": 0,
     "racha": "0/0"
    }
   },
@@ -5172,20 +5132,6 @@
     }
    }
   },
-  "Eldinoco🇨🇩": {
-   "DDF": {
-    "duelos": "1/1",
-    "ev": 0,
-    "oro": 0,
-    "ovr": 40,
-    "pod": 0,
-    "pts": 0,
-    "racha": "0/0",
-    "tg": {
-     "fin": 1
-    }
-   }
-  },
   "Elinge_TIMP": {
    "CH": {
     "duelos": "0/2",
@@ -5632,15 +5578,6 @@
    }
   },
   "Ezze": {
-   "CH": {
-    "duelos": "1/2",
-    "ev": 0,
-    "oro": 0,
-    "ovr": 40,
-    "pod": 0,
-    "pts": 0,
-    "racha": "0/0"
-   },
    "FFA": {
     "duelos": "5/6",
     "ev": 6,
@@ -5770,17 +5707,6 @@
     "tg": {
      "fin": 1
     }
-   }
-  },
-  "FanDeAbel": {
-   "DDF": {
-    "duelos": "1/1",
-    "ev": 0,
-    "oro": 0,
-    "ovr": 40,
-    "pod": 0,
-    "pts": 0,
-    "racha": "0/0"
    }
   },
   "Faso": {
@@ -7040,17 +6966,6 @@
     "racha": "0/0"
    }
   },
-  "INGE": {
-   "CH": {
-    "duelos": "1/1",
-    "ev": 0,
-    "oro": 0,
-    "ovr": 40,
-    "pod": 0,
-    "pts": 0,
-    "racha": "0/0"
-   }
-  },
   "ISAIAS": {
    "FFA": {
     "duelos": "0/1",
@@ -7531,17 +7446,6 @@
     }
    }
   },
-  "JUKAN": {
-   "CH": {
-    "duelos": "1/1",
-    "ev": 0,
-    "oro": 0,
-    "ovr": 40,
-    "pod": 0,
-    "pts": 0,
-    "racha": "0/0"
-   }
-  },
   "JULIX": {
    "DDF": {
     "duelos": "4/9",
@@ -7964,15 +7868,6 @@
     "ovr": 43,
     "pod": 0,
     "pts": 7438,
-    "racha": "0/0"
-   },
-   "DDF": {
-    "duelos": "1/1",
-    "ev": 0,
-    "oro": 0,
-    "ovr": 40,
-    "pod": 0,
-    "pts": 0,
     "racha": "0/0"
    },
    "FFA": {
@@ -9099,17 +8994,6 @@
     }
    }
   },
-  "LENIX": {
-   "DDF": {
-    "duelos": "1/1",
-    "ev": 0,
-    "oro": 0,
-    "ovr": 40,
-    "pod": 0,
-    "pts": 0,
-    "racha": "0/0"
-   }
-  },
   "LEWITO": {
    "CH": {
     "duelos": "0/1",
@@ -10219,17 +10103,6 @@
     "racha": "0/0"
    }
   },
-  "MAGMA": {
-   "SR": {
-    "duelos": "1/1",
-    "ev": 0,
-    "oro": 0,
-    "ovr": 40,
-    "pod": 0,
-    "pts": 0,
-    "racha": "0/0"
-   }
-  },
   "MAGMAHK": {
    "SR": {
     "duelos": "",
@@ -11326,15 +11199,6 @@
      "bcasa": true,
      "fin": 1
     }
-   },
-   "CH": {
-    "duelos": "1/1",
-    "ev": 0,
-    "oro": 0,
-    "ovr": 40,
-    "pod": 0,
-    "pts": 0,
-    "racha": "0/0"
    },
    "DDF": {
     "duelos": "0/3",
@@ -14957,17 +14821,6 @@
     "racha": "0/0"
    }
   },
-  "Rizaz": {
-   "CH": {
-    "duelos": "1/1",
-    "ev": 0,
-    "oro": 0,
-    "ovr": 40,
-    "pod": 0,
-    "pts": 0,
-    "racha": "0/0"
-   }
-  },
   "Road": {
    "SR": {
     "duelos": "2/5",
@@ -16388,17 +16241,6 @@
     "racha": "0/0"
    }
   },
-  "Solar": {
-   "DDF": {
-    "duelos": "1/1",
-    "ev": 0,
-    "oro": 0,
-    "ovr": 40,
-    "pod": 0,
-    "pts": 0,
-    "racha": "0/0"
-   }
-  },
   "Sombra": {
    "ACAD": {
     "duelos": "",
@@ -16953,15 +16795,6 @@
     "ovr": 43,
     "pod": 0,
     "pts": 4950,
-    "racha": "0/0"
-   },
-   "FFA": {
-    "duelos": "1/1",
-    "ev": 0,
-    "oro": 0,
-    "ovr": 40,
-    "pod": 0,
-    "pts": 0,
     "racha": "0/0"
    },
    "UFLUC": {
@@ -17568,17 +17401,6 @@
     "ovr": 42,
     "pod": 0,
     "pts": 2500,
-    "racha": "0/0"
-   }
-  },
-  "VIXOVERSO": {
-   "FFA": {
-    "duelos": "1/1",
-    "ev": 0,
-    "oro": 0,
-    "ovr": 40,
-    "pod": 0,
-    "pts": 0,
     "racha": "0/0"
    }
   },
@@ -19429,17 +19251,6 @@
     "racha": "0/0"
    }
   },
-  "el sheke": {
-   "DDF": {
-    "duelos": "1/1",
-    "ev": 0,
-    "oro": 0,
-    "ovr": 40,
-    "pod": 0,
-    "pts": 0,
-    "racha": "0/0"
-   }
-  },
   "erpi": {
    "FFA": {
     "duelos": "1/2",
@@ -19621,17 +19432,6 @@
     "pod": 0,
     "pts": 13500,
     "racha": "1/1"
-   }
-  },
-  "julia 🇧🇴": {
-   "DDF": {
-    "duelos": "1/1",
-    "ev": 0,
-    "oro": 0,
-    "ovr": 40,
-    "pod": 0,
-    "pts": 0,
-    "racha": "0/0"
    }
   },
   "kaiser🇵🇷": {
