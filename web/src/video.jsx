@@ -147,6 +147,9 @@ function Escenario({ v, D, t, cur, subs, setSubs, escRef, encima = null }) {
 // 🥊 LAS RONDAS: una ronda es una vuelta entera (el que abrió y la respuesta del otro), así que empieza cada vez que vuelve a
 // hablar quien abrió la batalla. Antes eran los turnos de cada uno, uno por uno (Dlx: «los timestamps de cada ronda en vez de
 // cada turno del rival»)
+// ⚠️ SÓLO EN LA VENTANA DE UNA BATALLA (01/12/2026, Dlx, del evento entero: «No me presentes ronda 1, ronda 2, ronda 3. No,
+// quita eso… simplemente las batallas»). El evento entero de la llave pasa `rondas={false}`: ahí los capítulos son las
+// batallas de la lista de abajo, no las vueltas de cada una
 function rondasDe(turnos) {
   const xs = turnos || [];
   if (!xs.length) return [];
@@ -162,7 +165,8 @@ function rondasDe(turnos) {
  *  navegador no tiene un toque de quien mira, así que el navegador puede no dejarlo sonar solo: entonces un ▶ grande sobre
  *  el escenario, «Escuchar desde 1:23», en vez de un reproductor quieto que no dice nada. `auRef` deja leer el segundo que
  *  suena (para el link) y `encima` es lo que se dibuja sobre el escenario (el resultado al terminar, el #6) */
-export function AudioBatalla({ v, alTerminar = null, auto = true, alEmpezar = null, desde = null, auRef = null, encima = null }) {
+export function AudioBatalla({ v, alTerminar = null, auto = true, alEmpezar = null, desde = null, auRef = null, encima = null,
+  rondas: conRondas = true }) {
   const au = useRef(null);
   const [bloq, setBloq] = useState(false);
   useEffect(() => { if (auRef) auRef.current = au.current; });
@@ -189,7 +193,7 @@ export function AudioBatalla({ v, alTerminar = null, auto = true, alEmpezar = nu
   let cur = -1;
   for (let i = 0; i < letra.length && letra[i][0] <= t + 0.2; i++) cur = i;
   const calor = (D && D.calor) || [];
-  const rondas = rondasDe(D && D.turnos);
+  const rondas = conRondas ? rondasDe(D && D.turnos) : [];
   const rondaAhora = rondas.filter((s) => s <= t + 0.2).length - 1;
   const play = bloq ? (
     <button type="button" className="vau-play" onClick={() => { const a = au.current; if (a) a.play().catch(() => {}); }}>

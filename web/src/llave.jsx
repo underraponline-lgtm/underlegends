@@ -765,7 +765,7 @@ function EventoCompleto({ ctx, xs, mejor = null, acc = null }) {
         <>
           <div className="lk-ev-ahora" ref={escR}><b>{ronda(x)}</b> · {vs(x)}<small>{i + 1} de {xs.length}</small></div>
           <AudioBatalla key={clave(x) + '-' + salto} v={{ audio: x.url, det: x.det || '', lados, sv: (ctx.L && ctx.L.sv) || x.sv, tit: vs(x) + ' · ' + ronda(x) }} auto={va}
-            desde={desde} auRef={auR} encima={cartel} alEmpezar={() => setVa(true)} alTerminar={terminar} />
+            desde={desde} auRef={auR} encima={cartel} alEmpezar={() => setVa(true)} alTerminar={terminar} rondas={false} />
           <div className="lk-ev-bar">
             {hayRes ? <button type="button" className={'btn borde2 chico lk-ev-sp' + (ver ? ' on' : '')} aria-pressed={ver} onClick={() => setVer(!ver)}>
               {ver ? 'Ocultar resultados' : 'Mostrar resultados'}</button> : null}
