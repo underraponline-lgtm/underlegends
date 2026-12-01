@@ -10325,17 +10325,6 @@
     }
    }
   },
-  "MAU KC 🇨🇴": {
-   "FFA": {
-    "duelos": "1/2",
-    "ev": 3,
-    "oro": 0,
-    "ovr": 45,
-    "pod": 0,
-    "pts": 15787,
-    "racha": "1/1"
-   }
-  },
   "MAWS🇻🇪": {
    "ACAD": {
     "duelos": "1/2",
@@ -11544,6 +11533,15 @@
      "fin": 1,
      "fund": true
     }
+   },
+   "FFA": {
+    "duelos": "1/2",
+    "ev": 3,
+    "oro": 0,
+    "ovr": 45,
+    "pod": 0,
+    "pts": 15787,
+    "racha": "1/1"
    }
   },
   "MauzzitoEmeces": {

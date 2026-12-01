@@ -2673,6 +2673,27 @@
      ]
     ],
     [
+     "Mau KC",
+     1000,
+     4,
+     4,
+     2,
+     [
+      [
+       16,
+       "CrisZJ"
+      ],
+      [
+       -16,
+       "Volk"
+      ],
+      [
+       -16,
+       "Masino"
+      ]
+     ]
+    ],
+    [
      "Mc arepa",
      999,
      15,
@@ -4912,7 +4933,7 @@
       ],
       [
        16,
-       "MAU KC 🇨🇴"
+       "Mau KC"
       ]
      ]
     ],
@@ -5543,27 +5564,6 @@
       [
        15,
        "Dyzz"
-      ]
-     ]
-    ],
-    [
-     "MAU KC 🇨🇴",
-     1000,
-     4,
-     5,
-     2,
-     [
-      [
-       16,
-       "CrisZJ"
-      ],
-      [
-       -16,
-       "Volk"
-      ],
-      [
-       -16,
-       "Masino"
       ]
      ]
     ],
@@ -11044,14 +11044,14 @@
   "Cinexfilo": 3,
   "Ciro": 0,
   "Clitax": 0,
-  "Cody🇺🇸": 3,
+  "Cody🇺🇸": 0,
   "Colesito": 14,
   "Colo": 0,
   "Corvo": 3,
   "CrisZJ": 6,
   "Crk": 3,
   "Cronox": 3,
-  "DANCOLL": 0,
+  "DANCOLL": 3,
   "DANU": 0,
   "DARK ANGEL": 0,
   "DAVIJUAN": 0,
@@ -11300,7 +11300,6 @@
   "MAT MC": 0,
   "MATICERNA": 5,
   "MATUK 🇦🇷": 3,
-  "MAU KC 🇨🇴": 0,
   "MAWS🇻🇪": 0,
   "MAXIMILIANO CALVO": 0,
   "MCNadie": 8,
@@ -11333,7 +11332,7 @@
   "Matito🇧🇴": 3,
   "Mato 🇧🇴": 0,
   "Mato 🇵🇪": 0,
-  "Mau KC": 0,
+  "Mau KC": 3,
   "MauzzitoEmeces": 0,
   "Mc Glock": 0,
   "Mc arepa": 5,
@@ -11480,7 +11479,7 @@
   "Sadik": 9,
   "Saiko": 6,
   "Sainos": 0,
-  "Saito": 3,
+  "Saito": 0,
   "Sami": 3,
   "Santi": 3,
   "Santo Trinidad 🇨🇴": 0,
@@ -11779,14 +11778,14 @@
   "Cinexfilo": 5,
   "Ciro": 5,
   "Clitax": 5,
-  "Cody🇺🇸": 4,
+  "Cody🇺🇸": 5,
   "Colesito": 1,
   "Colo": 5,
   "Corvo": 4,
   "CrisZJ": 4,
   "Crk": 5,
   "Cronox": 5,
-  "DANCOLL": 5,
+  "DANCOLL": 4,
   "DANU": 5,
   "DARK ANGEL": 5,
   "DAVIJUAN": 5,
@@ -12035,7 +12034,6 @@
   "MAT MC": 5,
   "MATICERNA": 4,
   "MATUK 🇦🇷": 4,
-  "MAU KC 🇨🇴": 5,
   "MAWS🇻🇪": 5,
   "MAXIMILIANO CALVO": 5,
   "MCNadie": 3,
@@ -12068,7 +12066,7 @@
   "Matito🇧🇴": 4,
   "Mato 🇧🇴": 5,
   "Mato 🇵🇪": 5,
-  "Mau KC": 5,
+  "Mau KC": 4,
   "MauzzitoEmeces": 5,
   "Mc Glock": 5,
   "Mc arepa": 4,
@@ -12677,12 +12675,12 @@
   ],
   [
    "2026-09-21",
-   "Richard",
+   "Mau KC",
    4
   ],
   [
    "2026-09-21",
-   "Saito",
+   "Richard",
    4
   ],
   [
@@ -13602,7 +13600,7 @@
   ],
   [
    "2026-10-19",
-   "Cody🇺🇸",
+   "DANCOLL",
    4
   ],
   [
@@ -13752,12 +13750,12 @@
   ],
   [
    "2026-10-26",
-   "Polosport",
+   "Zignos",
    4
   ],
   [
    "2026-10-26",
-   "Jult",
+   "Polosport",
    4
   ],
   [
