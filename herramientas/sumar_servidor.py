@@ -10,8 +10,9 @@ Dlx, 12/10/2026 («4. dale»): sumar FVS fueron unos quince pasos a mano. Esto h
     datos/bot_en.json            el bot está ahí
     datos/estrellas.json         0 estrellas del Interserver
     datos/colores_sv_marca.json  un gris de espera, marcado «a mano: falta» (el color sale del logo, a ojo)
-    las listas del código        multiplicadores, que_cambio, rehacer, tanda_servidores, rankings, cruzar_miembros,
-                                 servidores_de, el mapa y el Worker
+    las listas del código        que_cambio, rehacer, tanda_servidores, rankings, cruzar_miembros, el mapa y el Worker
+                                 (`servidores_de` y `multiplicadores` salen solas de servidores.json desde el
+                                 01/12/2026: `herramientas/socios.py`, que además da rojo en CI si a un socio le falta una)
 
 y al final corre `herramientas/servidor_completo.py`, que dice si quedó algo afuera.
 
@@ -42,7 +43,6 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAMISETAS = ('bot/que_cambio.py', 'bot/rehacer.py')
 #: (archivo, cómo encontrar la lista, cómo agregar). `{sv}`, `{g}` y `{n}` son la sigla, el guild y el nombre.
 LISTAS = (
-    ('bot/multiplicadores.py', r"^SERVIDORES = \((.*)\)$", 'final'),
     ('bot/que_cambio.py', r"^SERVIDORES = \((.*)\)$", 'orden'),
     ('bot/rehacer.py', r"^SERVIDORES = \((.*)\)$", 'orden'),
     ('bot/tanda_servidores.py', r"^ORDEN = \[(.*)\]$", 'final'),
@@ -110,8 +110,7 @@ def plan(sv, g, nombre, tier=None):
         elif n != s:
             cambios.append((rel, n))
     # las de dos columnas (sigla, guild): después de la última
-    for rel, ancla in (('herramientas/cruzar_miembros.py', r"(\n\s*\('[A-Z]+', '\d+'\))\]"),
-                       ('herramientas/servidores_de.py', r"(\('[A-Z]+', '\d+'\))\)\n")):
+    for rel, ancla in (('herramientas/cruzar_miembros.py', r"(\n\s*\('[A-Z]+', '\d+'\))\]"),):
         s = _leer(rel)
         if "('%s', '%s')" % (sv, g) in s:
             continue
@@ -122,9 +121,6 @@ def plan(sv, g, nombre, tier=None):
         m = ms[-1]
         sep = ',\n         ' if rel.endswith('cruzar_miembros.py') else ', '
         s = s[:m.end(1)] + "%s('%s', '%s')" % (sep, sv, g) + s[m.end(1):]
-        if rel.endswith('servidores_de.py'):
-            s = re.sub(r"^(SOLO_PADRON = \{)(.*)(\})$", lambda q: q.group(1) + q.group(2) + ", '%s'" % sv + q.group(3),
-                       s, count=1, flags=re.M)
         cambios.append((rel, s))
     s = _leer('bot/worker.js')
     if "sv: '%s'" % sv not in s:

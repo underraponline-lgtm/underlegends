@@ -12020,7 +12020,14 @@ export class Avisos {
           .filter((x) => x && /^[0-9]{15,22}$/.test(String(x.g || '')))
           .map((x) => Object.assign({ g: String(x.g), n: String(x.n || '').slice(0, 60), m: Number(x.m) || 0 },
             /^[A-Z]{2,6}$/.test(String(x.antes || '')) ? { antes: String(x.antes) } : {}));
-        this.guardar('tiers', { t: String(d.t || ''), semanas: Number(d.semanas) || 4, servidores: d.servidores, sin_liga: sinLiga });
+        // 📋 y TODOS los servidores donde está el bot (01/12/2026, «La lista de servidores» del Dashboard): `sv` el socio,
+        // `ids` la clave de `solo_identidad`; sin ninguno, un random. Sólo nombre, ID y miembros (`lista_guilds()` de bot/tiers.py)
+        const guilds = (Array.isArray(d.guilds) ? d.guilds : []).slice(0, 60)
+          .filter((x) => x && /^[0-9]{15,22}$/.test(String(x.g || '')))
+          .map((x) => Object.assign({ g: String(x.g), n: String(x.n || '').slice(0, 60), m: Number(x.m) || 0 },
+            /^[A-Z]{2,6}$/.test(String(x.sv || '')) ? { sv: String(x.sv) } : {},
+            /^[A-Z0-9_]{2,20}$/.test(String(x.ids || '')) ? { ids: String(x.ids) } : {}));
+        this.guardar('tiers', { t: String(d.t || ''), semanas: Number(d.semanas) || 4, servidores: d.servidores, sin_liga: sinLiga, guilds });
         return json({ ok: true });
       }
       if (ruta === '/bandeja') return this.bandeja(d);

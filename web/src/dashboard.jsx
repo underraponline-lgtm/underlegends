@@ -4603,7 +4603,7 @@ const BUSCABLES = [
   ['El multiplicador de la semana', 'servidores', 'sv-cada'], ['Bot en vivo, apuestas y aviso de cada servidor', 'servidores', 'sv-cada'],
   // ⚓ `sv-tiers` ya no existe (18/11/2026: se fue con la tabla del 25/10): el tier y el dueño viven en la Ficha de cada
   // fila (`sv-cada`) y sumar uno en `sv-sumar`. Con el ancla muerta, el buscador dejaba al principio del área
-  ['Los tiers de los servidores', 'servidores', 'sv-cada'], ['Sumar un servidor', 'servidores', 'sv-sumar'], ['El dueño de un servidor socio', 'servidores', 'sv-cada'],
+  ['Los tiers de los servidores', 'servidores', 'sv-cada'], ['Sumar un servidor', 'servidores', 'sv-sumar'], ['La lista de servidores: dónde está el bot, los tiers y los randoms', 'servidores', 'sv-lista'], ['El dueño de un servidor socio', 'servidores', 'sv-cada'],
   ['Los que corrieron /setup (sus puntos de Temporada)', 'servidores', 'sv-setup'],
   ['Reportes de la gente (errores en las llaves)', 'pendientes', '', 'llaves'], ['¿Quién es quién? (✅ Decidir)', 'pendientes', '', 'quien'],
   ['Fondos, fotos de carta, logos y videos', 'pendientes', '', 'imagenes'], ['Pedidos de la gente', 'pendientes', '', 'pedidos'],
@@ -5538,6 +5538,68 @@ function LlavesCambiadas({ C }) {
           <div className="db-tx">Compararla con la llave entera, sin escribir: <code>gh workflow run recalcular.yml -f leer={n}</code>{e.link ? <> · <a href={e.link} target="_blank" rel="noopener noreferrer">la llave ↗</a></> : null}</div>
         </li>
       ))}</ol>
+    </div>
+  );
+}
+
+// ── 📋 LA LISTA DE SERVIDORES (01/12/2026). Dlx: «una lista donde estén todos los servidores que el bot está. Luego otra
+// lista donde están los servidores Tier 1, Tier 2 y Tier 3. Luego los que no están, que son randoms». Sale del objeto de los
+// tiers (`T`, bot/tiers.py): `guilds` son TODOS los servidores donde está el bot (`sv` el socio, `ids` sólo para sacar Discord
+// ID) y cada fila de `servidores` trae su guild, si el bot está y en qué listas del código falta (`herramientas/socios.py`).
+// El grabador entra a todo socio con una llave en juego o un evento anunciado; a FFA, siempre (grabador/index.js). El VS en
+// vivo, con la misma regla que «Bot en vivo» de la tabla de abajo. Lo mismo, en docs/servidores.md. Sólo el owner
+function ListaServidores({ T, aj, chat }) {
+  const [q, setQ] = useState('');
+  const filas = (T && T.servidores) || [];
+  const guilds = (T && T.guilds) || [];
+  if (!filas.length && !guilds.length) return <p className="db-tx">El ciclo todavía no mandó la lista: llega en su próxima vuelta.</p>;
+  const dash = aj.en_vivo || {}, admin = (chat || {}).admin || {};
+  const vivo = (sv) => dash[sv] !== false && (!!admin[sv] || dash[sv] === true);
+  const fila = (x) => filas.find((y) => y.sv === x.sv) || {};
+  const sinBot = filas.filter((x) => x.bot === false);
+  const randoms = guilds.length ? guilds.filter((x) => !x.sv) : ((T && T.sin_liga) || []);
+  const ve = (campos) => contiene(campos, q);
+  const tiers = [1, 2, 3].map((t) => [t, filas.filter((x) => x.tier === t && ve([x.sv, siglaDe(x.sv), x.nombre, x.g]))]);
+  const nGuilds = guilds.filter((x) => ve([x.n, x.g, x.sv, x.sv ? siglaDe(x.sv) : '', x.ids]));
+  return (
+    <div className="dz-lsv">
+      <p className="db-tx">
+        El bot está en <b>{guilds.length || '¿?'}</b> servidores: <b>{guilds.length ? guilds.length - randoms.length : filas.length}</b> socios
+        y <b>{randoms.length}</b> que no son socios.{sinBot.length ? <> <span className="db-est ojo">Sin el bot: {sinBot.map((x) => siglaDe(x.sv)).join(', ')}</span></> : null}
+      </p>
+      <label className="db-buscar"><Ico n="buscar" t={16} />
+        <input type="search" value={q} placeholder="Buscar un servidor, una sigla o un ID" aria-label="Buscar en la lista de servidores" onChange={(e) => setQ(e.target.value)} /></label>
+      <h4 className="db-sub">Los socios, por tier</h4>
+      <div className="dz-tabla"><table>
+        <thead><tr><th scope="col">Sigla</th><th scope="col">Servidor</th><th scope="col">Bot</th><th scope="col">Graba</th><th scope="col">VS en vivo</th><th scope="col">Le falta</th></tr></thead>
+        {tiers.map(([t, xs]) => (
+          <tbody key={t}>
+            <tr><th scope="rowgroup" colSpan={6}>Tier {t} · {xs.length}</th></tr>
+            {xs.map((x) => (
+              <tr key={x.sv}>
+                <td><b>{siglaDe(x.sv)}</b></td>
+                <td title={x.g ? 'ID ' + x.g : undefined}>{x.nombre || x.sv}</td>
+                <td>{x.bot === false ? <span className="db-est ojo">No</span> : x.bot ? 'Sí' : '¿?'}</td>
+                <td>{x.bot === false ? 'No' : x.sv === 'FFA' ? 'Siempre' : 'Con llave'}</td>
+                <td>{x.bot === false ? 'No' : vivo(x.sv) ? 'Prendido' : 'Apagado'}</td>
+                <td style={{ whiteSpace: 'normal' }}>{(x.faltan || []).length ? x.faltan.join(' · ') : '—'}</td>
+              </tr>))}
+          </tbody>))}
+      </table></div>
+      <h4 className="db-sub">Todos donde está el bot · {nGuilds.length}</h4>
+      {guilds.length ? (
+        <div className="dz-tabla"><table>
+          <thead><tr><th scope="col">Servidor</th><th scope="col">ID</th><th scope="col">Socio</th><th scope="col">Miembros</th></tr></thead>
+          <tbody>{nGuilds.map((x) => (
+            <tr key={x.g}>
+              <td>{x.n}</td><td><code>{x.g}</code></td>
+              <td>{x.sv ? <b>{siglaDe(x.sv)} · Tier {fila(x).tier || '¿?'}</b> : x.ids ? 'No: sólo para sacar IDs' : <span className="db-est ojo">No es socio</span>}</td>
+              <td>{num(x.m)}</td>
+            </tr>))}</tbody>
+        </table></div>) : <p className="db-tx">Llega en la próxima vuelta del ciclo, con el objeto nuevo.</p>}
+      <h4 className="db-sub">Los que no son socios (randoms) · {randoms.length}</h4>
+      <ul className="dz-lsv-r">{randoms.filter((x) => ve([x.n, x.g, x.ids, x.antes])).map((x) => (
+        <li key={x.g}><b>{x.n}</b> <small>{x.g}{x.ids ? ' · sólo para sacar IDs (' + x.ids + ')' : x.antes ? ' · era ' + x.antes : ' · nadie lo anotó'}</small></li>))}</ul>
     </div>
   );
 }
@@ -6640,6 +6702,9 @@ export function Dashboard({ dc, liga }) {
         {msg ? <p className="db-msg dz-msg" role="status">{msg}</p> : null}
         {sec('sv-cada', 'LOS SERVIDORES', 'una fila cada uno: se cambia ahí mismo',
           <ServidoresTabla liga={liga} aj={aj} hacer={hacer} ocup={ocup} chat={d.chat} T={d.tiers} origen={(d.primerizos || {}).por_sv} />)}
+        {/* 📋 la lista de servidores (01/12/2026): sólo el owner (`a_mano` lo manda sólo a él) */}
+        {d.a_mano ? sec('sv-lista', 'LA LISTA DE SERVIDORES', 'dónde está el bot, los socios por tier y los que no son socios',
+          <ListaServidores T={d.tiers} aj={aj} chat={d.chat} />) : null}
         {sec('sv-consejo', 'EL CONSEJO DE SOCIOS', 'propones, votan los Tier 1 y 2, y tienes 48 h para vetar', <Consejo />)}
         {sec('sv-nuevo', 'LO NUEVO PRIMERO', 'lo que los Tier 1 prueban antes que el resto', <LoNuevoT1 aj={aj} hacer={hacer} ocup={ocup} />)}
         {(d.setup || []).length ? sec('sv-setup', 'LOS QUE CORRIERON /setup', 'sus puntos de Temporada esperan tu respuesta',

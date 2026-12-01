@@ -1,0 +1,117 @@
+{
+ "_leeme": "Los servidores de Discord donde está el bot (ULAYA), con su nombre. Lo escribe bot/tiers.py en cada vuelta del ciclo, sólo cuando cambia un ID o un nombre; lo leen herramientas/socios.py (docs/servidores.md y el self-check). Los IDs de servidor son públicos.",
+ "guilds": [
+  {
+   "g": "492346406976356374",
+   "n": "ＳＮＡＫＥ 🐍 ＲＡＰ"
+  },
+  {
+   "g": "765045834647339038",
+   "n": "#LaCrew ||🎤ACADEMIA DE RAP 🎤"
+  },
+  {
+   "g": "838593179187544064",
+   "n": "Freestyle Zone"
+  },
+  {
+   "g": "841017460341604382",
+   "n": "[DRA] Discord Rap En Español | Freestyle • Batallas Online • Cypher 24/7 • Ligas"
+  },
+  {
+   "g": "1045234440009420810",
+   "n": "hh"
+  },
+  {
+   "g": "1074328197400887388",
+   "n": "CYPHERHOOD™ | Hip-Hop, Freestyle & Producción Musical"
+  },
+  {
+   "g": "1095469193144586350",
+   "n": "𝐓𝐄𝐊𝐊𝐄𝐑𝐒 🀄"
+  },
+  {
+   "g": "1283205153624952975",
+   "n": "╔═══ஜ𝕍.𝕊ஜ═══╗"
+  },
+  {
+   "g": "1300152346189496330",
+   "n": "𝗗𝗔𝗡𝗚𝗘𝗥 𝗪𝗢𝗥𝗟𝗗"
+  },
+  {
+   "g": "1340833594033311786",
+   "n": "🛰 ❘❙❚ 𝘛𝘏𝘌 𝘊𝘖𝘚𝘔𝘐𝘊 𝘙𝘈𝘗 ❚❙❘ 🚀"
+  },
+  {
+   "g": "1343820906358771798",
+   "n": "𝐒𝐀𝐋𝐆𝐀𝐃𝐎 𝐑𝐄𝐂𝐎𝐑𝐃𝐒"
+  },
+  {
+   "g": "1367688812892913774",
+   "n": "𝐅𝐅𝐒 𝐋𝐄𝐀𝐆𝐔𝐄"
+  },
+  {
+   "g": "1408218254803075203",
+   "n": "Chezztyle 💤"
+  },
+  {
+   "g": "1443770831598649528",
+   "n": "🔥 𝐃𝐈𝐒𝐂𝐎𝐑𝐃 𝐒𝐓𝐘𝐋𝐄 🎤"
+  },
+  {
+   "g": "1467763447117778989",
+   "n": "✮ 𝑼𝒓𝒃𝒂𝒏 𝑭𝒓𝒆𝒆𝒔𝒕𝒚𝒍𝒆 ✮"
+  },
+  {
+   "g": "1468472442925092958",
+   "n": "[FFA] Freestyle For All 👾"
+  },
+  {
+   "g": "1469009547971526659",
+   "n": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌"
+  },
+  {
+   "g": "1481116983582785620",
+   "n": "⟡ 𝙋𝙞𝙭𝙚𝙡𝙑𝙚𝙧𝙨𝙚 ┊ 𝙎𝙤𝙘𝙞𝙖𝙡 ┊ 𝙂𝙖𝙢𝙞𝙣𝙜 ┊ 𝙎𝙛𝙬 ⟡"
+  },
+  {
+   "g": "1489848581203689535",
+   "n": "#FDS ╏FREESTYLE DISCORD SERIES"
+  },
+  {
+   "g": "1513624656538636459",
+   "n": "Fms ceuta"
+  },
+  {
+   "g": "1537330461536161833",
+   "n": "🔱 La Confederación 🔱"
+  },
+  {
+   "g": "1538596086644736041",
+   "n": "🎙🪯 || Under Freestyle Legion (UFL) || Ciclo 1"
+  },
+  {
+   "g": "1546191503255146578",
+   "n": "FFA| FOOTBALL FOR ALL"
+  },
+  {
+   "g": "1556371751817183292",
+   "n": "Plaza Underground"
+  },
+  {
+   "g": "1558593868587339868",
+   "n": "𝐖𝐎𝐑𝐋𝐃   𝐎𝐅  𝐅𝐑𝐄𝐄        |      𓆩    ⚡    𓆪"
+  },
+  {
+   "g": "1558611504046153750",
+   "n": "🔥LKR (Champios Legue)🐉"
+  },
+  {
+   "g": "1562848623719612426",
+   "n": "SERVIDOR DE ROBLOX Y MINECRAFT"
+  },
+  {
+   "g": "1568326936810356806",
+   "n": "DIMENSION DEL FREESTYLE"
+  }
+ ]
+}

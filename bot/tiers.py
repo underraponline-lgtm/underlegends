@@ -1296,19 +1296,51 @@ def sin_lo_nuevo(x):
     return y
 
 
-def bot_fuera_de_la_liga(svs, tok):
-    """🔎 LOS SERVIDORES DONDE YA ESTÁ EL BOT Y TODAVÍA NO SUMAN (26/11/2026, para el Dashboard): `[{g, n, m, antes?}]`.
-    El alta pedía el ID a mano y el de Cypherhood resultó ser el de ULAYA: ahora el Dashboard los muestra y se suman con
-    un botón. `antes`: la sigla de un ex socio (`confirmado` falso) para que se vea que vuelve. Sin red o sin token, `[]`.
-    ⚠️ Sólo el nombre, el ID y los miembros: nada de quién lo agregó."""
+def guilds_del_bot(tok):
+    """`[{id, name, approximate_member_count}]`: todos los servidores donde está el bot (`GET /users/@me/guilds`, sólo
+    lectura), o `None` sin token o sin red."""
     import requests
     if not tok:
-        return []
+        return None
     try:
         r = requests.get('https://discord.com/api/v10/users/@me/guilds?with_counts=true', timeout=20,
                          headers={'Authorization': 'Bot ' + tok, 'User-Agent': 'DiscordBot (underlegends, 1.0)'})
-        gs = r.json() if r.status_code == 200 else []
+        gs = r.json() if r.status_code == 200 else None
     except (OSError, ValueError):
+        return None
+    return gs if isinstance(gs, list) else None
+
+
+def lista_guilds(svs, gs):
+    """📋 LA LISTA DE SERVIDORES DEL DASHBOARD (01/12/2026, Dlx: «una lista donde estén todos los servidores que el bot
+    está… luego los Tier 1, 2 y 3… luego los que no están, que son randoms»): `[{g, n, m, sv?, ids?}]`, todos los
+    servidores donde está el bot. `sv`: el socio (con `confirmado`); `ids`: la clave de `solo_identidad` (sólo para
+    sacar Discord ID). Sin ninguno de los dos, un random. Lo lee «La lista de servidores» (web/src/dashboard.jsx)."""
+    socio = {str(x.get('guild_id')): sv for sv, x in svs.items()
+             if isinstance(x, dict) and x.get('confirmado') and x.get('en_la_liga') is not False and x.get('guild_id')}
+    sid = {str(x.get('guild_id')): k for k, x in (((_j('datos', 'servidores.json') or {}).get('solo_identidad')) or {}).items()
+           if isinstance(x, dict) and x.get('guild_id')}
+    out = []
+    for g in gs or []:
+        gid = str(g.get('id') or '')
+        if not re.match(r'^\d{15,22}$', gid):
+            continue
+        f = {'g': gid, 'n': str(g.get('name') or '')[:60], 'm': int(g.get('approximate_member_count') or 0)}
+        if gid in socio:
+            f['sv'] = socio[gid]
+        elif gid in sid:
+            f['ids'] = sid[gid]
+        out.append(f)
+    return sorted(out, key=lambda f: -f['m'])[:60]
+
+
+def bot_fuera_de_la_liga(svs, tok, gs=None):
+    """🔎 LOS SERVIDORES DONDE YA ESTÁ EL BOT Y TODAVÍA NO SUMAN (26/11/2026, para el Dashboard): `[{g, n, m, antes?}]`.
+    El alta pedía el ID a mano y el de Cypherhood resultó ser el de ULAYA: ahora el Dashboard los muestra y se suman con
+    un botón. `antes`: la sigla de un ex socio (`confirmado` falso) para que se vea que vuelve. Sin red o sin token, `[]`.
+    ⚠️ Sólo el nombre, el ID y los miembros: nada de quién lo agregó. `gs`: lo de `guilds_del_bot()`, si ya se pidió."""
+    gs = guilds_del_bot(tok) if gs is None else gs
+    if not gs:
         return []
     por_g = {str(x.get('guild_id')): (sv, x) for sv, x in svs.items() if isinstance(x, dict) and x.get('guild_id')}
     out = []
@@ -1526,14 +1558,36 @@ def correr(aplicar=False, ahora=None):
             bs = [b for b in nuevo.get('alianza_bonus') or [] if b.get('t1') == f['sv'] and str(b.get('dia') or '')[:7] == mes]
             if bs:
                 f['alianza_bonus'] = bs
+        gs = None
         try:
             import fotos as F
-            sin_liga = bot_fuera_de_la_liga(svs, F.env('DISCORD_TOKEN', obligatorio=False))
+            gs = guilds_del_bot(F.env('DISCORD_TOKEN', obligatorio=False))
+            sin_liga = bot_fuera_de_la_liga(svs, None, gs or [])
         except Exception:                                # noqa: BLE001
             sin_liga = []
+        # 📋 la lista de servidores (01/12/2026): dónde está el bot, a `datos/bot_guilds.json` sólo si cambió un ID o un
+        # nombre, y a cada fila su guild, si el bot está y las listas del código donde falta (`herramientas/socios.py`)
+        guilds = lista_guilds(svs, gs) if gs else []
+        try:
+            sys.path.insert(0, os.path.join(BASE, 'herramientas'))
+            import socios as _SO
+            if gs and _SO.guardar_guilds(gs):
+                print('   🤝 dónde está el bot cambió: datos/bot_guilds.json (%d servidores)' % len(gs))
+            _m = _SO.medir()
+            en = {f['g'] for f in guilds}
+            for f in filas:
+                g = str((svs.get(f['sv']) or {}).get('guild_id') or '')
+                f['g'] = g
+                if gs:
+                    f['bot'] = g in en
+                falta = _SO.faltan_de(f['sv'], _m)
+                if falta:
+                    f['faltan'] = falta
+        except Exception as e:                           # noqa: BLE001
+            print('   ⚠️ la lista de servidores no se armó (%s)' % str(e)[:80])
         try:
             _mandar({'t': (ahora or dt.datetime.now(dt.timezone.utc)).strftime('%Y-%m-%dT%H:%M:%SZ'), 'semanas': SEMANAS,
-                     'servidores': filas, 'sin_liga': sin_liga})
+                     'servidores': filas, 'sin_liga': sin_liga, 'guilds': guilds})
         except Exception as e:                           # noqa: BLE001
             print('   ⚠️ el puntaje no llegó al Dashboard (%s)' % str(e)[:60])
     return filas
@@ -1671,6 +1725,13 @@ def _self_check():
        and sigla_libre('', 'Freestyle Zona Ártica', {'FZA'}) == 'FRE' and sigla_libre('x', '', {'AAA'}) == 'SAA'
        and sigla_libre('', 'Danger World', set()) == 'DAN' and sigla_libre('UFLUC', 'Under Freestyle League', set()) == 'UFL',
        'la sigla: la propuesta si está libre; si no, las iniciales (sin tildes), y si no, otra')
+    # 📋 la lista de servidores del Dashboard: el socio, el que no es socio (aunque esté en la tabla) y el random
+    lg = lista_guilds({'AAA': {'confirmado': True, 'guild_id': '111111111111111111'},
+                       'VJO': {'en_la_liga': False, 'guild_id': '222222222222222222'}},
+                      [{'id': '111111111111111111', 'name': 'A', 'approximate_member_count': 3},
+                       {'id': '222222222222222222', 'name': 'V', 'approximate_member_count': 9}, {'id': 'x', 'name': 'mal'}])
+    ok([(f['g'][:1], f.get('sv')) for f in lg] == [('2', None), ('1', 'AAA')] and bot_fuera_de_la_liga({}, None, []) == [],
+       'la lista de servidores: el socio con su sigla, el viejo sin ella, un ID roto afuera; por miembros')
     S = {'DW': {'sigla': 'DW'}, 'FFA': {}, 'UFLUC': {'sigla': 'UFLUC'}, 'SR': {'sigla': 'SNK'}}
     cam = aplicar_siglas({'siglas': {'DW': 'dwo', 'UFLUC': 'SNK', 'NOHAY': 'ABC', 'FFA': 'FFAA'}}, S)
     ok(cam == ['DW'] and S['DW']['sigla'] == 'DWO' and S['UFLUC']['sigla'] == 'UFLUC' and 'NOHAY' not in S and 'sigla' not in S['FFA'],

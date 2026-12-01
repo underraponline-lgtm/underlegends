@@ -269,6 +269,15 @@ export const SERVIDORES = [
   { sv: 'CEU', nombre: 'FMS Ceuta', guild: '1513624656538636459', invita: 'https://discord.gg/mmXHVpUajm', sigla: 'CEU', sinCarta: true },
   // ♟️ CHEZZTYLE (19/11/2026): socio Tier 3 (Dlx: «mete este servidor, tag es versatilidad como tier 3»), SIN carta de Servidor
   { sv: 'CHZ', nombre: 'Chezztyle', guild: '1408218254803075203', invita: 'https://discord.gg/35kjKdthJf', sigla: 'CHZ', sinCarta: true },
+  // 🧭 LOS QUE ENTRARON SOLOS (01/12/2026, Dlx: «asegúrate de que todos los servidores socios estén ahí»): DANGER WORLD y
+  // Under Freestyle Legion por /setup, World Of Freestyle y Salgado Records por el Dashboard. Hasta hoy llegaban sólo por
+  // `meta.nuevos`, y lo que lee esta tabla sin pasar por `conNuevos()` no los conocía: el antiraid no tomaba sus
+  // invitaciones como de la Liga, el vigía de los eventos de Discord no los miraba y `aquiEs()` no sabía dónde estabas.
+  // Tier 3, SIN carta de Servidor (`sinCarta`). `herramientas/socios.py --auto` da rojo si un socio falta acá
+  { sv: 'DW', nombre: 'DANGER WORLD', guild: '1300152346189496330', invita: 'https://discord.gg/nAZ8VvZvyJ', sigla: 'DNW', sinCarta: true },
+  { sv: 'WOF', nombre: 'World Of Freestyle', guild: '1558593868587339868', invita: 'https://discord.gg/qV7MKZM6sQ', sigla: 'WOF', sinCarta: true },
+  { sv: 'UFLUC', nombre: 'Under Freestyle Legion', guild: '1538596086644736041', invita: 'https://discord.gg/WXbMDp64u6', sigla: 'UFL', sinCarta: true },
+  { sv: 'SGR', nombre: 'Salgado Records', guild: '1343820906358771798', invita: 'https://discord.gg/7ECfEuYumQ', sigla: 'SGR', sinCarta: true },
 ];
 
 const SV_DE = (sv) => SERVIDORES.find(s => s.sv === String(sv || '').toUpperCase());

@@ -121,8 +121,15 @@ FUERTE = ((2, 45), (3, 30), (5, 25))
 DEBUFF, DEBUFF_X = 0.6, 0.5
 #: los demás
 RESTO = ((1, 50), (1.5, 35), (2, 15))
-#: si el bot no dice en qué servidores está, estos
+#: si el bot no dice en qué servidores está, estos: los socios de `datos/servidores.json` (`herramientas/socios.py`).
+#: 🔑 Desde el 01/12/2026 no se escribe: la lista a mano paró en Chezztyle y DW, WOF, UFL y SGR no estaban
 SERVIDORES = ('DRA', 'FFA', 'SR', 'URBF', 'FFS', 'DDF', 'ACAD', 'FVS', 'FRZ', 'FDS', 'LKR', 'CH', 'DDS', 'CEU', 'CHZ')
+try:
+    sys.path.insert(0, os.path.join(BASE, 'herramientas'))
+    import socios as _SOCIOS                             # noqa: E402
+    SERVIDORES = tuple(_SOCIOS.socios()) or SERVIDORES
+except Exception:                                         # noqa: BLE001
+    pass
 #: una semana que empieza a menos de esto después del arranque se junta con la anterior
 JUNTAR = dt.timedelta(days=3)
 #: el evento dorado, encima del multiplicador de su servidor

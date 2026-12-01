@@ -568,6 +568,11 @@
 .dz-tabla th,.dz-tabla td{padding:7px 6px;border-bottom:1px solid var(--suave);text-align:left;vertical-align:middle;white-space:nowrap}
 .dz-tabla thead th{white-space:normal;font:800 12px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);background:var(--fondo);position:sticky;top:0}
 .dz-tabla tbody tr.on>*{background:var(--fondo)}
+/* 📋 la lista de servidores (01/12/2026): el tier como fila de grupo, y los randoms en una lista corta */
+.dz-lsv .dz-tabla{margin:8px 0 14px}
+.dz-lsv .dz-tabla th[scope=rowgroup]{background:var(--fondo);font:800 12px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.dz-lsv-r{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.dz-lsv-r small{color:var(--gris)}
 .dz-tabla tbody th,.dz-tabla thead th:first-child{position:sticky;left:0;z-index:2;background:var(--caja)}
 .dz-tabla thead th:first-child{background:var(--fondo);z-index:3}
 .dz-tabla select{min-height:36px;padding:0 2px;border:1.5px solid var(--suave);border-radius:3px;background:var(--caja);color:var(--tinta);font:600 12.5px/1 Archivo,sans-serif}

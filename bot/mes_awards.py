@@ -303,6 +303,10 @@ def nominar_sv(mes, datos, sacar=(), niv=None):
     out = {}
     for sv in sorted({e[1] for e in datos[0] or [] if e[2] and ini <= e[2] < fin and e[1]}):
         # 🥈 Tier 1 y 2 (Dlx, 19/11/2026, a «¿los MES AWARDS van también para el Tier 2?»: «A»); el 3 no
+        # 🚪 y sólo los socios (01/12/2026): `niveles.json` tiene a todos y a nadie más, así que uno que no está ahí (TWR,
+        # TFC, FTN, EFA, que ya no son de la Liga) no se toma por Tier 1. Sin niveles, como antes
+        if niv and sv not in niv:
+            continue
         if int(niv.get(sv, 1) or 1) > 2:
             continue
         ns = numeros_sv(mes, sv, *datos)

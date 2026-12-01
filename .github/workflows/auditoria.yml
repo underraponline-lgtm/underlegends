@@ -235,6 +235,12 @@ jobs:
         # el rango deja de coincidir con las cartas.
         run: python herramientas/roles_de_rango.py
 
+      - name: el bot, en todos los socios y en nada sin anotar
+        if: always()
+        # 📋 Dlx, 01/12/2026: «asegúrate de que todos los servidores socios estén ahí». Sólo GET y sólo avisa (no frena):
+        # un socio donde el bot no está, o un servidor donde está y nadie anotó (ni socio ni `solo_identidad`). Las listas
+        # del código las mira `herramientas/socios.py --auto` en chequeos.yml, que sí da rojo
+        run: python herramientas/socios.py --red
       - name: nadie más da Miembro solo
         if: always()
         # 🔒 Dlx, 28/11/2026: «apaga lo de los 21 días, que verifiquen con el panel». Sapphire y Carl-bot daban

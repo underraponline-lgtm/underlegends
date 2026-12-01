@@ -55,11 +55,14 @@ API = 'https://discord.com/api/v10'
 # /card**. Agregar uno de identidad pondria «LIVONIA · 🔒 BLOQUEADA» en la
 # carta de 472 personas y pediria dibujar 472 cartas de un servidor que no
 # compite en la Liga.
-GUILDS = (('DRA', '841017460341604382'), ('FFA', '1468472442925092958'),
-          ('SR', '492346406976356374'), ('URBF', '1467763447117778989'),
-          ('FFS', '1367688812892913774'), ('DDF', '1469009547971526659'),
-          ('ACAD', '765045834647339038'), ('FVS', '1283205153624952975'),
-          ('FRZ', '838593179187544064'), ('FDS', '1489848581203689535'), ('LKR', '1558611504046153750'), ('CH', '1074328197400887388'), ('DDS', '1443770831598649528'), ('CEU', '1513624656538636459'), ('CHZ', '1408218254803075203'))
+# 🔑 DESDE EL 01/12/2026 SALE DE `datos/servidores.json` (`herramientas/socios.py guilds()`), YA NO SE ESCRIBE. Se
+# escribía a mano y paró en Chezztyle (19/11): DANGER WORLD, World Of Freestyle, Under Freestyle Legion y Salgado
+# Records —socios confirmados, sumados por /setup o el Dashboard— no estaban, así que el VS en vivo no mencionaba a
+# nadie ahí y `datos/bot_en.json` los sacaba en cada vuelta de este paso (y `bot/tiers.py` los volvía a poner). El
+# orden de prioridad de los DM vive en `socios.PRIORIDAD` y es el mismo que tenía la lista.
+sys.path.insert(0, SCR)
+import socios as _SOCIOS  # noqa: E402
+GUILDS = _SOCIOS.guilds()
 # 🔴 SNAKE RAP ENTRÓ EL 24/09/2026 Y ES DE CARTA, NO DE IDENTIDAD. Es un
 # servidor de la Liga —está en `datos/servidores.json`, sus eventos cuentan
 # y su camiseta es una de las nueve—, así que va acá y no en
@@ -73,7 +76,8 @@ GUILDS = (('DRA', '841017460341604382'), ('FFA', '1468472442925092958'),
 # 🟠 URBAN FREESTYLE, DESDE EL 25/09/2026: de carta como Snake Rap, y por
 # el mismo motivo sólo se guardan los del padrón. Último en la lista: es el
 # más nuevo, y el orden es la prioridad de los mensajes directos.
-SOLO_PADRON = {'SR', 'URBF', 'FFS', 'DDF', 'ACAD', 'FVS', 'FRZ', 'FDS', 'LKR', 'CH', 'DDS', 'CEU', 'CHZ'}
+#: todos menos DRA y FFA (de ésos se guarda a todos): ver arriba
+SOLO_PADRON = {sv for sv, _ in GUILDS} - {'DRA', 'FFA'}
 SALIDA = os.path.join(BASE, 'datos', 'servidores_de.json')
 #: 🔑 LOS NOMBRES DE CADA CUENTA —apodo del servidor, nombre visible y
 #: usuario—, para las Pistas de ✅ Decidir: «¿Quién es KULRW?» se contesta
