@@ -47695,14 +47695,14 @@
     "NC"
    ],
    [
-    "Number VE",
+    "Number",
     "Hades",
-    "Number VE"
+    "Number"
    ],
    [
-    "Number VE",
+    "Number",
     "BTRX",
-    "Number VE"
+    "Number"
    ],
    [
     "Oasis",
@@ -47721,7 +47721,7 @@
    "francis": 4
   },
   "fecha": "13/11",
-  "firma": "032a8152c729f441",
+  "firma": "d0bc841aa70a10fa",
   "msg": "1571002908307099750",
   "nombre": "KISS OF SHINIGAMI",
   "num": 633,

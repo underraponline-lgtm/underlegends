@@ -183,7 +183,6 @@
   [600, "TORNEO CLANDESTINO V.1", "FFA", "09/11", 19, "16+", "✅"],
   [609, "__ ALL VALLEY __", "FFA", "11/11", 31, "16+", "✅"],
   [610, "__qcyo rapeen Pandillas__", "FFA", "11/11", 16, "16+", "✅"],
-  [633, "KISS OF SHINIGAMI", "FFA", "13/11", 17, "16+", "✅"],
   [634, "__ qcyo rapeen 15 __", "FFA", "13/11", 23, "16+", "✅"],
   [647, "__ qcyo rapeen 17 __", "FFA", "15/11", 26, "16+", "✅"],
   [660, "__ NEW GENESIS __", "FFA", "17/11", 34, "16+", "✅"],
@@ -369,6 +368,7 @@
   [731, "CELEBRITY DEATH MATCH Vol. V", "CH", "29/11", 32, "16+", "✅"],
   [735, "__ qcyo rapeen __", "FFA", "29/11", 20, "16+", "✅"],
   [736, "DISCORD TIENE LETRA BORN AGAIN III", "FFA", "30/11", 20, "16+", "✅"],
-  [737, "SERVER MUERTO RAIDEENLO", "FFA", "30/11", 11, "8-15", "✅"]
+  [737, "SERVER MUERTO RAIDEENLO", "FFA", "30/11", 11, "8-15", "✅"],
+  [633, "KISS OF SHINIGAMI", "FFA", "13/11", 17, "16+", "✅"]
  ]
 }
