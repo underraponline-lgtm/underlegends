@@ -35,6 +35,12 @@ Cada tema sale de su etiqueta (`tag` de `datos/servidores.json`) y de su paleta 
 | FDS | OPORTUNIDADES | un pasillo oscuro de backstage que se abre a un escenario enorme y encendido | negro y violeta #662EAC | ✅ 12/11 |
 | LKR | EXPERIMENTAL | un cenote en la selva: agua que brilla, micrófono sobre un altar de piedra en un haz de luz azul eléctrica, lianas | negro, piedra y azul #1A5FFF | ✅ 13/11 (gpt-image-2.5-flare) |
 | CH | CULTURA | una esquina de barrio de noche: barbería y disquería cerradas, micrófono bajo un farol dorado, cajones de vinilos, un boombox | negro, carbón y oro #F2A900 | ✅ 13/11 (gpt-image-2.5-flare) |
+| CEU | (sin etiqueta) | el puerto amurallado de noche: murallas de piedra con arcos sobre el foso, barcas, faro, micrófono al final del muelle bajo un foco azul | negro, azul marino y azul acero #206694 | ✅ 30/11 (gpt-image-2.5-flare) |
+| CHZ | VERSATILIDAD | un salón de ajedrez gigante (el peón de su logo): piezas enormes sobre un piso a cuadros, micrófono en una casilla bajo un foco verde | negro, carbón y verde hoja #95B44A | ✅ 30/11 |
+| DW (DNW) | (sin etiqueta) | una zona industrial peligrosa: pasarela oxidada, alambre de púas, franjas de peligro sin palabras, barriles con brillo verde | negro, carbón y verde tóxico #076819 | ✅ 30/11 |
+| SGR | EXITOS | la sala de los éxitos de una disquera: muro de discos de oro y platino con placas en blanco, prensa de vinilos, consola | negro, carbón y lima #C4FF65 | ✅ 30/11 |
+| UFLUC (UFL) | (sin etiqueta) | el salón de guerra de una legión: escudos y lanzas en estantes, estandartes sin símbolos, braseros, micrófono en un estrado de piedra | negro, gris piedra y magenta #A7167F | ✅ 30/11 |
+| WOF | DIVERSO | un salón del mundo: un globo enorme que brilla detrás del micrófono, mapa del mundo en el piso, baúles de viaje, catalejos | negro, carbón y rojo carmesí #D20608 | ✅ 30/11 |
 
 **DRA.** Wide cinematic key art, full-bleed background for an event banner. A packed underground rehearsal studio at night seen wide: a vintage chrome microphone on a stand under a hard royal blue spotlight in the upper-right third of the frame, and the whole room filled with detail around it: acoustic foam panels, stacked amplifiers and speakers, a mixing desk with glowing blue meters, coiled cables, a worn rug, posters-free brick walls, blue haze and dust in the light. The scene fills the entire frame edge to edge; the lower-left area is a little darker but still full of detail, because white text goes there. Palette only near-black, deep navy and electric royal blue (#3D5BFF). Highly detailed, gritty, dramatic, not minimalist. Absolutely no text, no letters, no numbers, no logos, no people, no faces, no watermark.
 
@@ -64,3 +70,12 @@ Cada tema sale de su etiqueta (`tag` de `datos/servidores.json`) y de su paleta 
 
 **CH.** Wide cinematic key art, full-bleed background for an event banner. A neighborhood street corner at night seen wide: a microphone on a stand under a warm golden street lamp in the upper-right third of the frame, and the whole corner filled with detail around it: a closed barbershop and a closed record store with dark shutters, crates of vinyl records on the sidewalk, a vintage boombox, wet pavement reflecting the gold, wires overhead. The scene fills the entire frame edge to edge; the lower-left area is a little darker but still full of detail, because white text goes there. Palette only black, charcoal and deep metallic gold (#F2A900). Highly detailed, soulful, dramatic, not minimalist. Absolutely no text, no letters, no numbers, no logos, no people, no faces, no watermark.
 
+
+## Los del 30/11/2026 (CEU, CHZ, DW, SGR, UFLUC y WOF)
+
+Dlx, 30/11: *«el orden de figma está bien»* (los banners primero, con los créditos que volvieron ese día). Mismo molde; los
+seis no tienen escena de VS, así que el tema salió del servidor: el puerto amurallado de Ceuta, el peón de Chezztyle, el
+«danger» de Danger World, los éxitos de Salgado Records, la legión de Under Freestyle Legion y el mundo de World Of
+Freestyle. Las paletas, de `usar` en `datos/colores_sv_marca.json`. Los textos enteros quedaron en la sesión; cada uno
+termina igual que los de arriba (*no text, no letters, no numbers, no logos, no people, no faces, no watermark*, y DW
+agrega *no warning signs with words*, WOF *no flags*, UFLUC *no emblems*).
