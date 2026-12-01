@@ -1,0 +1,60 @@
+{
+ "_leeme": "El video de la bienvenida (12/11/2026): Dlx, «armalo con ulaya y menciona a todos los usuarios que participan en el video actualmente» y «que no sea tan largo». Menciona a los 18 del montaje que tienen Discord ID en el padrón; Kain, Heat, Zaylax y Eucalipto van por nombre (no lo tienen). Se publica con herramientas/anunciar.py <este> --here --usuarios.",
+ "flags": 32768,
+ "components": [
+  {
+   "type": 17,
+   "accent_color": 2732696,
+   "components": [
+    {
+     "type": 9,
+     "components": [
+      {
+       "type": 10,
+       "content": "# 🎬 El video de la Liga\nLa bienvenida de la página tiene de fondo un montaje en blanco y negro con raperos de la Liga batallando. **¿Quieres salir en él?**"
+      }
+     ],
+     "accessory": {
+      "type": 11,
+      "media": {
+       "url": "https://underlegends.pages.dev/ul.png"
+      }
+     }
+    },
+    {
+     "type": 14,
+     "divider": true,
+     "spacing": 1
+    },
+    {
+     "type": 10,
+     "content": "📩 Escríbele por MD a <@739338101603696681> con:\n1️⃣ **Una foto tuya**, para saber quién eres.\n2️⃣ **El link de una batalla tuya en video**, grabada con cámara (las de Discord no sirven)."
+    },
+    {
+     "type": 14,
+     "divider": true,
+     "spacing": 1
+    },
+    {
+     "type": 10,
+     "content": "**Ya salen:** <@778332138930962432> <@753104364347850772> <@1400508144920170577> <@897942226955563068> <@1426686911908675628> <@979878316846768139> <@983935442913206303> <@877285342158397500> <@1237192883535216715> <@1357796427191029932> <@879849220352393266> <@1122273746099638354> <@975881475528491058> <@473006535690158131> <@698969209698254879> <@651152619196121126> <@724627764455407667> <@1173707334216859860> <@1468995046161256706>, Kain, Heat, Zaylax y Eucalipto 🔥"
+    },
+    {
+     "type": 10,
+     "content": "-# Liga Global de Freestyle en Español · Under Legends · v4.64"
+    },
+    {
+     "type": 1,
+     "components": [
+      {
+       "type": 2,
+       "style": 5,
+       "label": "Ver la bienvenida",
+       "url": "https://underlegends.pages.dev/freestyle-rap/bienvenida"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

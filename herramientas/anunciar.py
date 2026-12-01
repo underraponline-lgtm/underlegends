@@ -11,6 +11,7 @@
     --everyone       menciona a todos. SÓLO si Dlx lo pide para ese anuncio
     --here           menciona a los que están conectados: el de siempre (Dlx, 29/09/2026: «QUE SUELTES ESE HERE!!»)
     --fijar          además lo fija en el canal (pide el permiso de fijar)
+    --usuarios       que suenen las <@ID> que escribe el mensaje (si no, se ven azules y no avisan)
 
 🔑 Dlx, 25/09/2026: *«quiero que anuncies en DRA con el bot un mensaje así
 decorado… en ranking global de DRA, sólo en ese servidor»*. El canal es
@@ -32,6 +33,7 @@ Y editar no notifica nunca: un @everyone agregado en una edición no suena.
 import io
 import json
 import os
+import re
 import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -76,6 +78,12 @@ def main():
     mencion = '@everyone' if '--everyone' in sys.argv else '@here' if '--here' in sys.argv else ''
     everyone = bool(mencion)
     msg['allowed_mentions'] = {'parse': ['everyone'] if everyone else []}
+    # 🎬 `--usuarios`: que suenen las <@ID> que el mensaje escribe (12/11/2026, el del video de la bienvenida: Dlx,
+    # «menciona a todos los usuarios que participan en el video»). Sin el flag se ven azules y no avisan a nadie
+    if '--usuarios' in sys.argv:
+        ids = sorted(set(re.findall(r'<@!?(\d{15,21})>', json.dumps(msg))))[:100]
+        msg['allowed_mentions']['users'] = ids
+        print('menciona a %d personas' % len(ids))
     if everyone:
         # en un mensaje V2 no hay `content`: la mención va arriba del primer texto
         if int(msg.get('flags') or 0) & 32768:

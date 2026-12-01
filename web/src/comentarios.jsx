@@ -98,7 +98,7 @@ export const PJ = { eh: ['EH', '#E41373'], ul: ['UL', '#29B298'], ej: ['EJ', '#F
 // profiles that see their followers»). El 4.º lugar es la imagen y el 5.º cómo va: ULAYA con su foto de Discord (guardada
 // en la página, `/pj/ulaya.webp`: la dirección de Discord cambia si se le cambia la foto), cada barra con el logo de su
 // servidor llenando el círculo (Dlx, 23/11: «que ocupe todo el espacio»). El Jurado y El Hype, con sus letras hasta que tengan su dibujo
-const PJ_IMG = { ul: '/pj/ulaya.webp' };
+const PJ_IMG = { ul: '/pj/ulaya.webp', ej: '/pj/jurado.webp', eh: '/pj/hype.webp' };
 export function pjDe(k, liga) {
   if (PJ[k]) return [PJ[k][0], PJ[k][1], '#030304', PJ_IMG[k] || '', 'cubre'];
   if (String(k || '').startsWith('b:')) {
