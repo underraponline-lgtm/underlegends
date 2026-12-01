@@ -535,7 +535,8 @@
    "servidor": "439ddb5429bc:1c2630476696:27d4a9"
   },
   "Euca": {
-   "servidor": "12e0459e2b2f:1c2630476696:055f77"
+   "servidor": "12e0459e2b2f:1c2630476696:055f77",
+   "temporada": "b3bdcc025931:775cafa61376"
   },
   "Evangeline": {
    "competitivo": "a8bb4136e5d7:c17e72b5a3e0",
@@ -2260,5 +2261,5 @@
    "servidor": "7f8885a35a6d:1c2630476696:71cf5a"
   }
  },
- "cuando": "2026-12-01T02:53:52+00:00"
+ "cuando": "2026-12-01T04:18:03+00:00"
 }
