@@ -6707,7 +6707,14 @@ def _self_check():
                   '⌞🉐⌝P O D I O⌞🉐⌝\nCAMPEÓN [🥇 MAYEUTYK + MINIBOY + ZANTI  \n'
                   'SEGUNDO LUGAR   leyenda + Chuwin + park ji sung \n')
     _ins629 = ['Park-Ji Sung🇰🇷', 'Park-Ji Sung🇰🇷 + Sebita🇱🇷', 'Chuwin 🇪🇸', 'Monet 🇨🇳', 'Leyenda.X5 🇦🇷']
-    _c629 = canonizador(_ins629)
+    # 🪪 sin el AKA del 21/11 («Park ji sunk» -> Oasis, Dlx): con él, el integrante ya es alguien y `integrantes()` lo deja
+    # como lo escribió la llave —el motor se lo da a Oasis igual—. La prueba es de la regla, con la Lista del 13/11
+    _ep629 = _PERSONAS[0]
+    _PERSONAS[0] = set(_personas()) - {'parkjisunk'}
+    try:
+        _c629 = canonizador(_ins629)
+    finally:
+        _PERSONAS[0] = _ep629
     equipo = resolver('# OCTAVOS\n[ELPIBE 🇦🇷 + LOLO 🇦🇷] 🆚 [PARIA 🇦🇷 + JAWA 🇺🇾]\n'
                       '[EZE 🇦🇷 + ZIGNOS 🇩🇴] 🆚 [MARTO 🇦🇷 + GUS 🇺🇾]\n'
                       '# CUARTOS\n[EZE 🇦🇷 + ZIGNOS 🇩🇴] 🆚 [PARIA SIN REMEDIO 🇦🇷 + JAWA 🇺🇾]')

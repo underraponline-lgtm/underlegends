@@ -6951,7 +6951,8 @@ def _self_check():
         ('#562 como se leyó —una «Final» de 8, y Calíz ganó la suya por #veredictos—: sin mirar la forma había campeón '
          '(y se cargó); mirándola, no',
          tiene_campeon(f562) and not tiene_campeon(f562, d562) and _n(f562, d562) == 8
-         and [f['ganador'] for f in f562 if f['ronda'] == 'final'] == ['Caliz🇲🇽']),
+         # (el nombre, sin mirar cómo se escribe: con la Lista de hoy sale «Calíz 🇲🇽», el 20/11 salía «Caliz🇲🇽»)
+         and [E.norm(f['ganador']) for f in f562 if f['ronda'] == 'final'] == ['caliz']),
         ('… y con «8VOS DE FINAL» son octavos: Calíz pasa, y sin final no hay campeón (`escuchar.RONDA_NUMERO`)',
          [f['ronda'] for f in f8v] == ['octavos'] and {str(d[1]) for d in d8v} == {'OCTAVOS'}
          and not tiene_campeon(f8v, d8v)),
@@ -7243,7 +7244,14 @@ def _self_check():
         # cuatro con voto no se toca: erian ganó y nc es revivido
         _vrs = E.llaves_de_veredictos([_fv(i * 10, t) for i, t in enumerate(_v556)])[0]
         _ins = ['mr still ballin 🇳🇴', 'BLITZ 🇮🇱', 'erian', 'nc', 'makmah', 'geoka']
-        _hrs = hallazgo_de_veredicto(_vrs, _hv0, conocidos=_ins)
+        # 🪪 sin el AKA que llegó el 26/11 («MR STILL BALIN» -> Over, del ciclo): con él, el nombre del octavo ya es alguien,
+        # la canonización no lo toca (regla 2) y la prueba no mide la regla. Los dos son Over para el motor igual
+        _ep556 = E._PERSONAS[0]
+        E._PERSONAS[0] = set(E._personas()) - {'mrstillbalin'}
+        try:
+            _hrs = hallazgo_de_veredicto(_vrs, _hv0, conocidos=_ins)
+        finally:
+            E._PERSONAS[0] = _ep556
         _hrs0 = hallazgo_de_veredicto(_vrs, _hv0)
         _oct = lambda hh, x: next((b for b in hh['res'] if b[0] == 'OCTAVOS' and x in b[1]), None)   # noqa: E731
         # 🔑 un nombre de dos letras vale sólo si Dlx dijo de quién es: «za» es Provenza (`_cortos_a_mano()`)
@@ -9385,6 +9393,15 @@ def _self_check():
     # (`_inscripciones_solas()`) va de mentira y fijo, para que la prueba no cambie cuando algo se cae de la ventana;
     # las inscripciones de cada evento son filas reales de `inscritos_hist.json`, y los dueños de las cuentas, los de
     # verdad de la Lista (Terry, Filozico, Hedorah, Player, Mc Glock, Prodigy, Soulb, Over)
+    # 🪪 Y SIN LOS AKAs QUE LLEGARON DESPUÉS (01/12/2026, al juntar las seis ramas sobre el main de hoy): «ojitos» ya es
+    # Soulb en `datos/akas.json` y «Park ji sunk» es Oasis (Dlx, 21/11). Con el alias, los dos ya son alguien y la regla
+    # de la grafía no se mira —el resultado es el mismo: cobran Soulb y Oasis—. Estos casos prueban la regla, así que
+    # los dos nombres van como el día del evento: sin dueño
+    _sin_aka = {'ojitos', 'parkjisunk'}
+    _pers_antes, _epers_antes = _PERS[0], E._PERSONAS[0]
+    _ib, _lb = _personas_base()
+    _PERS[0] = ({k: v for k, v in _ib.items() if k not in _sin_aka}, _lb)
+    E._PERSONAS[0] = set(E._personas()) - _sin_aka
     _sv_antes, _nt_antes = dict(_PERS_SV), _NO_TOCAR[0]
     try:
         _PERS_SV.update({'LKR': {}, 'URBF': {}, 'FFA': {}, 'CH': {}})
@@ -9507,7 +9524,10 @@ def _self_check():
          _g479[0]['ladoB'] == 'Over'),
         ('… y por `filas_de()`, en la misma corrida y siempre: el nombre que la grafía ya une para la progresión se cambia '
          'igual en la fila (si no, lo cambiaba `main()` sólo si antes había habido una batalla decidida)',
-         [(f['ladoA'], f['ladoB']) for f in filas_de(dict(_h479))[0]][:1] == [('Panchok 🇨🇱', 'Over')]),
+         # ⚠️ 01/12/2026: con las inscripciones de hoy, la llave toma «mr still ballin 🇳🇴» —la que su cuenta anotó, que ya
+         # es Over en los AKAs— y no «Over»: lo que se prueba es que «Mr Still Billin 🇧🇻» no quede como alguien que no existe
+         [f['ladoA'] for f in filas_de(dict(_h479))[0]][:1] == ['Panchok 🇨🇱']
+         and personas('ACAD')(filas_de(dict(_h479))[0][0]['ladoB']) == personas('ACAD')('Over') != frozenset()),
         ('el corto es el de la llave: «Prosu velatz player erian 7» (DENME MODERADOR LPM, URBF, 28/09) no es Prosu; y 3 o '
          '4 letras a una de otra no es un tipeo: 123/223 (Six), PRV/prr, KUN/kur, tkl/ckl, VECA/vela, MANU/danu',
          grafia_cerca('ojitos', 'ojitosmelancolicos') == 'prefijo' and grafia_cerca('lancerl', 'lancer') == 'una letra'
@@ -9534,6 +9554,8 @@ def _self_check():
     for que, ok in casos:
         mal += not ok
         print('   %s %s' % ('✅' if ok else '🔴', que))
+    # 🪪 los AKAs de hoy vuelven (los casos de arriba se evalúan recién en la lista)
+    _PERS[0], E._PERSONAS[0] = _pers_antes, _epers_antes
 
     # 📬 EL BUZÓN EN VEZ DE LA HOJA `Entrada` (etapa 3a, 11/11/2026): lo que deja el lector es lo que lee el procesador,
     # sin duplicar en dos corridas seguidas, y el 5 vidas no pierde sus revanchas. Sin credenciales: anda en CI
