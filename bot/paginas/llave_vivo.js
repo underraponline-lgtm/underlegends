@@ -610,6 +610,47 @@
     return g && g.length >= 2 ? g.join(' + ') : lado;
   }
 
+  /* 👥 `escuchar._piezas_guion()` y `_equipos_con_guiones()`: `PANCHOK-DLX-MAURO` y `TONY - DARNBLESS - THO` son
+     equipos (#724 y #731, 28-29/11/2026) si la ronda es de equipos (GUION_MINIMO de sus lados, y GUION_LADOS en la
+     llave) o si cada pieza ya peleó sola antes; nunca si el nombre entero ya apareció solo (`YIN-SON`) */
+  var GUION_EQUIPO = /\s*[-–—]\s*/, GUION_MINIMO = 0.75, GUION_LADOS = 4;
+  function piezasGuion(lado) {
+    if (!lado || /[+,&()（）]/.test(lado)) return [];
+    var ps = String(lado).split(GUION_EQUIPO).map(function (p) { return p.trim(); });
+    if (ps.length < 2) return [];
+    for (var i = 0; i < ps.length; i++) {
+      var n = norm(ps[i]);
+      if (n.length < 2 || /^\d+$/.test(n)) return [];
+    }
+    return ps;
+  }
+
+  function equiposConGuiones(rs) {
+    var deEquipo = function (x) { return /[+,&]/.test(x || '') || piezasGuion(x).length > 0; };
+    var total = 0;
+    rs.forEach(function (R) { R[1].forEach(function (b) { b.forEach(function (x) { if (deEquipo(x)) total++; }); }); });
+    var vistos = new Set(), out = [];
+    rs.forEach(function (R) {
+      var lados = [];
+      R[1].forEach(function (b) { b.forEach(function (x) { if (norm(String(x || '').replace(HISTORIA, ''))) lados.push(x); }); });
+      var eq = lados.filter(deEquipo).length;
+      var formato = total >= GUION_LADOS && lados.length >= 2 && eq >= GUION_MINIMO * lados.length;
+      var partir = function (x) {
+        var ps = piezasGuion(x);
+        if (!ps.length || vistos.has(norm(x))) return x;
+        if (formato || ps.every(function (p) { return vistos.has(norm(p)); })) return ps.join(' + ');
+        return x;
+      };
+      out.push([R[0], R[1].map(function (b) { return b.map(partir); })]);
+      // lo que quedó después de partir, no lo que vino (ver Python)
+      out[out.length - 1][1].forEach(function (b) {
+        b.forEach(function (x) { if (!/[+,&]/.test(x || '')) vistos.add(norm(String(x || '').replace(HISTORIA, ''))); });
+      });
+      vistos.delete('');
+    });
+    return out;
+  }
+
   function equiposConEspacios(rs) {
     var vistos = new Set(), out = [];
     rs.forEach(function (R) {
@@ -703,7 +744,7 @@
     if (actual && bats.length) out.push([actual, bats]);
     if (!out.length) {
       var pf = rondasPorForma(bloques.filter(function (b) { return b.length; }));
-      return sinNumeracion(equiposConEspacios(pf.length ? pf : rondasPorMitades(previas)));
+      return sinNumeracion(equiposConEspacios(equiposConGuiones(pf.length ? pf : rondasPorMitades(previas))));
     }
     // la primera ronda sin título (FVS UNDER, 26/09/2026): `escuchar._rondas_crudas()`
     if (previas.length >= 2 && out.length && RONDA_ANTERIOR[out[0][0]]) {
@@ -716,7 +757,7 @@
       antes.forEach(function (k) { if (primera.has(k)) comunes++; });
       if (comunes >= 2) out.unshift([RONDA_ANTERIOR[out[0][0]], previas]);
     }
-    return sinNumeracion(equiposConEspacios(out));
+    return sinNumeracion(equiposConEspacios(equiposConGuiones(out)));
   }
 
   /* `escuchar._sin_numeracion()`: el número de cada batalla («1. 🇨🇱 PANCHOK», «2 ALVA») fuera del primer lado,

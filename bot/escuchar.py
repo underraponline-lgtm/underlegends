@@ -1221,8 +1221,8 @@ def unir_continuadas(texto):
 
 def rondas_de(texto):
     """[(ronda, [[competidor,...],...])] en el orden en que aparecen."""
-    return _sin_numeracion(_equipos_con_espacios([(r, [n for n, _l in bats])
-                                                  for r, bats in _rondas_crudas(texto)]))
+    return _sin_numeracion(_equipos_con_espacios(_equipos_con_guiones([(r, [n for n, _l in bats])
+                                                                       for r, bats in _rondas_crudas(texto)])))
 
 
 #: el número de la batalla adelante del primer lado: «1. 🇨🇱 PANCHOK», «7) ATR», «2 ALVA»
@@ -1659,6 +1659,77 @@ def medallas_de(texto):
         t = _sin_marcas(s[1:].strip(' .·▪️*_`:-–—️'))
         if norm(t) or MENCION.search(t):
             out[n] = t
+    return out
+
+
+#: 👥 el guion que une a los integrantes de un equipo: `PANCHOK-DLX-MAURO`, `TONY - DARNBLESS - THO`
+GUION_EQUIPO = re.compile(r'\s*[-–—]\s*')
+#: qué parte de los lados de una ronda tiene que ser de equipo (con `+`, `,`, `&` o guiones) para leer sus guiones
+#: como «+», y cuántos lados de equipo tiene que tener la llave entera (ver `_equipos_con_guiones()`)
+GUION_MINIMO = 0.75
+GUION_LADOS = 4
+
+
+def _piezas_guion(lado):
+    """Los integrantes de un lado escrito con guiones (`PANCHOK-DLX-MAURO` -> 3), o `[]` si no tiene esa forma.
+
+    ⚠️ CADA PIEZA ES UN NOMBRE: dos letras o más y no sólo números. Así no tienen esa forma `R-Flow`, `Millonari-O`,
+    `VALLES-T`, `DO-C`, `K-OZ` ni `Agustín-51`, la viñeta (`- L`) ni el número de la batalla (`1 - Panchok`). Un lado
+    que ya trae `+`, `,`, `&` o un paréntesis tampoco: ya es un equipo, o la historia de alguien (`Park-Ji Sung(Fokox)`)."""
+    if not lado or re.search(r'[+,&()（）]', lado):
+        return []
+    ps = [p.strip() for p in GUION_EQUIPO.split(lado)]
+    if len(ps) < 2:
+        return []
+    for p in ps:
+        n = norm(p)
+        if len(n) < 2 or n.isdigit():
+            return []
+    return ps
+
+
+def _equipos_con_guiones(rs):
+    """Las rondas, con los equipos escritos con guiones partidos en `+`.
+
+    🔴 WORLD OF FREE TOURNAMENT (#724, WOF, 28/11/2026) y CELEBRITY DEATH MATCH Vol. V (#731, CH, 29/11/2026) escriben
+    sus pandillas así: `[Panchok-bloody-Lisenin] 🆚 [Colesito-Fabris-marcos]`, `[TONY - DARNBLESS - THO - COLESITO]`.
+    El guion no separaba, así que cada equipo era UNA persona: «Panchok-bloody-Lisenin» campeón con 10.000 y Panchok,
+    Bloody y Lisenin en cero; en el #731, «TONY - DARNBLESS - THO» campeón y «MAKMAH - LEITER - ZAFE» subcampeón.
+    Trelok (staff), vía Dlx, 30/11/2026: *«cuando en una llave coloquen PANCHOK-DLX-MAURO significa que es un team»*.
+
+    ⚠️ PERO UN GUION TAMBIÉN ES PARTE DE NOMBRES REALES —`YIN-SON`, `Park-Ji Sung`—, así que no se parte por el guion
+    solo. Se parte en dos casos, los dos con lo que dice LA LLAVE (la página lee igual, sin la Lista):
+      · la RONDA es de equipos: al menos `GUION_MINIMO` de sus lados son equipos (con `+`, `,`, `&` o guiones) y la
+        llave tiene `GUION_LADOS` o más lados de equipo. Es la regla de `equipos.con_y()` para «SOL Y SADIK»: el
+        formato lo dice la llave, no un nombre suelto;
+      · o cada pieza ya peleó SOLA en una ronda anterior —la regla exacta de `_equipos_con_espacios()`—: el equipo de
+        una pandilla se arma con los que ganaron antes.
+    Y nunca si el nombre entero ya apareció solo antes: ése es una persona (`YIN-SON` en cuartos sigue siéndolo en la
+    semi). Ver `_piezas_guion()` para lo que no es un lado con guiones."""
+    def de_equipo(x):
+        return bool(re.search(r'[+,&]', x or '')) or bool(_piezas_guion(x))
+    total = sum(1 for _r, bats in rs for b in bats for x in b if de_equipo(x))
+    vistos, out = set(), []
+    for ronda, bats in rs:
+        lados = [x for b in bats for x in b if norm(HISTORIA.sub('', x or ''))]
+        eq = [x for x in lados if de_equipo(x)]
+        formato = total >= GUION_LADOS and len(lados) >= 2 and len(eq) >= GUION_MINIMO * len(lados)
+
+        def partir(x):
+            ps = _piezas_guion(x)
+            if not ps or norm(x) in vistos:
+                return x
+            if formato or all(norm(p) in vistos for p in ps):
+                return ' + '.join(ps)
+            return x
+        out.append((ronda, [[partir(x) for x in b] for b in bats]))
+        # ⚠️ LO QUE QUEDÓ DESPUÉS DE PARTIR, no lo que vino: un equipo ya partido no es «alguien que peleó solo», y si
+        # se anotara tal cual, el mismo `PANCHOK-DLX-MAURO` de la final parecería una persona ya vista
+        for b in out[-1][1]:
+            for x in b:
+                if not re.search(r'[+,&]', x or ''):
+                    vistos.add(norm(HISTORIA.sub('', x or '')))
+        vistos.discard('')
     return out
 
 
@@ -5751,6 +5822,20 @@ def _check_dialectos():
          ru[-1] == ('FINAL', [['HASSAN + SEBITAS', 'POLLO SPORT']])),
         ('… y la primera ronda no se parte',
          ru[0][1][2] == ['POLLO SPORT', 'NC']),
+        # 👥 el guion de las pandillas (#724 WOF, #731 CH; Trelok: «PANCHOK-DLX-MAURO significa que es un team»)
+        ('👥 `[Panchok-bloody-Lisenin]` y `[TONY - DARNBLESS - THO]`: la ronda es de equipos, se parten por el guion',
+         rondas_de('# CUARTOS\n[A] vs [B] vs [C]\n# SEMIFINALES\n[last-lizenin] vs [Panchok-Bloddy]\n'
+                   '[fabris-Rflow] vs [Vice - Marcos]\n# FINAL\n[Panchok-bloody-Lisenin] vs [Colesito-Fabris-marcos]\n'
+                   'CAMPEÓN: Panchok-bloody-lisenin')[-1]
+         == ('FINAL', [['Panchok + bloody + Lisenin', 'Colesito + Fabris + marcos']])),
+        ('👥 … `PANCHOK-DLX-MAURO` también suelto, si los tres pelearon solos antes; `YIN-SON`, `Park-Ji Sung`, '
+         '`R-Flow`, `Agustín-51` y la viñeta no',
+         rondas_de('# CUARTOS\n[YIN-SON] vs [Park-Ji Sung]\n[PANCHOK] vs [DLX]\n[MAURO] vs [R-Flow]\n'
+                   '[Agustín-51] vs [1 - ANA]\n# FINAL\n[YIN-SON] vs [PANCHOK-DLX-MAURO]\n')
+         == [('CUARTOS', [['YIN-SON', 'Park-Ji Sung'], ['PANCHOK', 'DLX'], ['MAURO', 'R-Flow'], ['Agustín-51', '1 - ANA']]),
+             ('FINAL', [['YIN-SON', 'PANCHOK + DLX + MAURO']])]
+         and _piezas_guion('- L') == [] and _piezas_guion('Millonari-O') == []
+         and _piezas_guion('A-B + C') == [] and _piezas_guion('Park-Ji Sung🇰🇷(Fokox🇲🇽)') == []),
         ('el campeón escrito con espacios engancha con su equipo',
          [x[2] for x in resolver(urbf.replace('POLLO SPORT 🆚 NC\nPOLLO 🆚 MIA\n', 'POLLO 🆚 MIA\n')
                                  + 'CAMPEÓN 🏆 : SEBITAS HASSAN\n') if x[0] == 'FINAL']
