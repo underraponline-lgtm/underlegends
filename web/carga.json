@@ -1,9 +1,9 @@
 {
-  "_leeme": "La pantalla de carga (Dlx, 12/11/2026): cinco fondos por temporada, cada uno con la misma chance (20 %), y en «La batalla» cada VIDEO con su parte (la página elige el video y después uno de sus momentos). Lo leen web/montar.py (qué fondos sortea la página) y herramientas/fondos_carga.py (cómo se arman). El 5 entra cuando esté su imagen: se agrega a `fondos`. En cada batalla: `seg` es el cuadro exacto (elegido midiendo la nitidez en la cara del MC, 17/11/2026), `cara` la caja de su cara en el cuadro y `baja` cuánto se baja el cuadro en cada formato para que la cara no quede debajo del título; con eso la página la encuadra en cualquier pantalla (comun/foco_carga.py).",
+  "_leeme": "La pantalla de carga (Dlx, 12/11/2026): cinco fondos por temporada, cada uno con la misma chance (20 %), y en «La batalla» cada VIDEO con su parte (la página elige el video y después uno de sus momentos). Lo leen web/montar.py (qué fondos sortea la página) y herramientas/fondos_carga.py (cómo se arman). El 5, el VS de la Liga (dos micrófonos, uno magenta y uno verde agua, hecho con Figma AI y agrandado ×4 con Real-ESRGAN), entró el 30/11/2026. En cada batalla: `seg` es el cuadro exacto (elegido midiendo la nitidez en la cara del MC, 17/11/2026), `cara` la caja de su cara en el cuadro y `baja` cuánto se baja el cuadro en cada formato para que la cara no quede debajo del título; con eso la página la encuadra en cualquier pantalla (comun/foco_carga.py).",
   "temporada": "t1",
   "_v": "La versión de los fondos: va en la dirección (?d=<día>-<v>). Se sube al rehacerlos a mano, así nadie ve los de antes aunque ya los haya visto hoy. 2 = en HD (13/11/2026). 3 = las batallas otra vez en HD (la 5.08 las había subido en 1920) y el 3D en HD. 4 = las batallas con otro cuadro, nítido y agrandado ×4, y la cara a la vista (17/11/2026). 5 = el 3, la pared de tarjetas en vez del 3D (17/11/2026). 6 = el 4, Oasis con otro cuadro de su video: pidió uno sin la boca abierta (18/11/2026).",
   "v": 6,
-  "fondos": [1, 2, 3, 4],
+  "fondos": [1, 2, 3, 4, 5],
   "batallas": [
     {"id": "kainheat", "video": "B2OyIluaMF8", "seg": 104.767, "cara": [0.27, 0.32, 0.37, 0.58], "marca": "bvs"},
     {"id": "kainheat2", "video": "B2OyIluaMF8", "seg": 99.283, "cara": [0.52, 0.3, 0.62, 0.52], "marca": "bvs"},

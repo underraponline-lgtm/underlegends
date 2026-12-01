@@ -9,7 +9,8 @@ Qué fondos hay y cómo se arma cada uno vive en `web/carga.json`.
     3  La pared      las tarjetas de verdad del top, pegadas con cinta en una pared con grafitis (desde el 17/11/2026;
                      antes, en 3D con Blender: queda en `--3d`)
     4  Competitivo   los mejores del Competitivo que tienen una foto suya de avatar, con la cara a la vista
-    5  VS de la Liga espera su imagen de IA
+    5  VS de la Liga dos micrófonos frente a frente, luz magenta y verde agua (Figma AI, 30/11/2026; se sube a mano:
+                     `--subir 5-`, no se rehace solo)
 
     python herramientas/fondos_carga.py              arma 1, 3 y 4 en .cache/carga/out/ (Playwright)
     python herramientas/fondos_carga.py 1 4          sólo esos
