@@ -1973,6 +1973,16 @@ const ok = (cond, que, det) => {
       && rr.dlx[0][0] === 'owner' && rd.roles.hist.length === 3 && rd.roles.hist[0].n === 'Catarsis 🇦🇷'
       && JSON.stringify(o.roles().r.catarsis) === JSON.stringify([['socio', ['URBF']], ['staff', ['URBF']], ['competidor']]),
     'los roles: los que salen solos, lo que pone o saca Dlx encima, Owner sólo Dlx, y el historial', JSON.stringify(rr));
+    // 🏛️ el dueño puesto a mano (`socios_duenos`) también lleva el emblema de Socio: Drako de FFA (01/12/2026)
+    const ajAntes = o.leer('ajustes_dueno');
+    o.guardar('ajustes_dueno', Object.assign({}, ajAntes || {}, { socios_duenos: { FFA: ['100000031'] } }));
+    o._roles = null;
+    const rs = o.roles().r;
+    o.guardar('ajustes_dueno', ajAntes || {});
+    o._roles = null;
+    ok(JSON.stringify(rs.konan) === JSON.stringify([['asistente'], ['socio', ['FFA']], ['competidor']])
+      && JSON.stringify(rs.catarsis) === JSON.stringify([['socio', ['URBF']], ['staff', ['URBF']], ['competidor']]),
+    'el dueño puesto a mano en el Dashboard lleva el emblema de Socio de ese servidor', JSON.stringify([rs.konan, rs.catarsis]));
     // 🖼️ tu fondo (13/10/2026): con el nivel del Pase, se ve recién aprobado, y elegís dónde
     const enR2 = {};
     o.env.CARTAS = { put: async (k, b) => { enR2[k] = b.length; }, delete: async (k) => { delete enR2[k]; } };

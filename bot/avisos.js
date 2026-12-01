@@ -17519,8 +17519,20 @@ export class Avisos {
     const x = this.leer('roles_dir') || {};
     const man = this.rolesManual();
     const r = {};
+    // 🏛️ el emblema de Socio también para el dueño que Dlx puso a mano en el Dashboard (`socios_duenos`, el mismo que abre
+    // el panel): en Discord el dueño de FFA figura Dlx y el que lo lleva es Drako (Dlx, 01/12/2026: «Drako es dueño de
+    // FFA, necesita ese emblema»). Se suma al servidor que ya tuviera; lo que Dlx sacó a mano (`roles_manual`) manda
+    let mano = {};
+    try { mano = (this.ajustes() || {}).socios_duenos || {}; } catch (e) { mano = {}; }
+    const svDe = {};
+    for (const [sv, ids] of Object.entries(mano && typeof mano === 'object' ? mano : {})) {
+      for (const id of Array.isArray(ids) ? ids : []) (svDe[String(id)] = svDe[String(id)] || []).push(String(sv).slice(0, 8));
+    }
     for (const p of x.dir || []) {
-      const l = this.rolesDe(p, man);
+      const extra = svDe[p.id];
+      const q = extra && !((man[p.id] || {}).socio === 0)
+        ? Object.assign({}, p, { a: Object.assign({}, p.a, { socio: [...new Set([...((p.a || {}).socio || []), ...extra])] }) }) : p;
+      const l = this.rolesDe(q, man);
       if (l.length) r[p.k] = l;
     }
     return { t: x.t || null, r };
