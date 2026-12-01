@@ -341,7 +341,11 @@ function sorteoGuardado(id) {
     return x && x.id === id && Date.now() - x.t < SORTEO_MS ? x.d : undefined;
   } catch (e) { return undefined; }
 }
-function useSorteo(dc) {
+// 💎 y a quien ya tiene el Premium el objeto no se lo manda (01/12/2026: el sorteo es para quien todavía no lo tiene), así
+// que acá llega `null` y el cuadro no sale. El dueño sí lo recibe, con `premium` (no puede entrar). Lo usa también el aviso
+// de arriba de la página (`AvisoWeb` de App.jsx), con el mismo guardado: no es otro pedido
+const sorteoDeAca = (d) => (d && d.sorteo ? { sorteo: d.sorteo, mio: d.mio || 0, resultado: d.resultado || null, premium: !!d.premium } : null);
+export function useSorteo(dc) {
   const id = dc && dc.id ? String(dc.id) : '';
   const [S, setS] = useState(() => sorteoGuardado(id));
   const guardar = (v) => {
@@ -354,11 +358,11 @@ function useSorteo(dc) {
     let vivo = true;
     pasePost('sorteo', {}).then((d) => {
       if (!vivo) return;
-      guardar(d && d.sorteo ? { sorteo: d.sorteo, mio: d.mio || 0, resultado: d.resultado || null } : null);
+      guardar(sorteoDeAca(d));
     });
     return () => { vivo = false; };
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
-  return [S || null, (d) => guardar(d && d.sorteo ? { sorteo: d.sorteo, mio: d.mio || 0, resultado: d.resultado || null } : S)];
+  return [S || null, (d) => guardar(sorteoDeAca(d) || S)];
 }
 function SorteoCorto({ liga, dc, S, entro }) {
   const [ocup, setOcup] = useState(false);
@@ -375,11 +379,13 @@ function SorteoCorto({ liga, dc, S, entro }) {
     setOcup(true); setMsg('');
     const d = await pasePost('sorteo-entrar', {});
     if (d && d._ok) entro(d);
-    else setMsg(d && d.error === 'miembro' ? 'Es de los miembros de DRA: verifícate' : d && d.error === 'cerrado' ? 'Ya cerró' : 'No se pudo: prueba de nuevo');
+    else setMsg(d && d.error === 'premium' ? 'Es para quien todavía no tiene el Premium' : d && d.error === 'miembro' ? 'Es de los miembros de DRA: verifícate' : d && d.error === 'cerrado' ? 'Ya cerró' : 'No se pudo: prueba de nuevo');
     setOcup(false);
   };
-  const puedeEntrar = abierto && !S.mio;
+  // 💎 con el Premium no se entra (sólo le llega al dueño: a los demás el objeto no se lo manda)
+  const puedeEntrar = abierto && !S.mio && !S.premium;
   const tit = res ? 'Ganó ' + nombre(res.k) : S.mio ? 'Estás adentro con ' + S.mio + (S.mio === 1 ? ' boleto' : ' boletos')
+    : abierto && S.premium ? 'Sorteo del Pase premium abierto'
     : abierto ? 'Entra gratis al sorteo'
       // pasada la hora, mientras llega el ganador: «ahora», no «Se sortea en cerrado» (13/11/2026)
       : ahora >= s.cuando ? 'Se sortea ahora' : 'Se sortea en ' + faltaTxt(iso(s.cuando));

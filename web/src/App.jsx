@@ -12,6 +12,7 @@ import { Cabecera, EscenarioPrueba, Hero, Historias, Instalar, IrA, MENU, Tira, 
 import { LosQueMandan, Noticias } from './medio.jsx';
 import { Menu, Merch, Pie, Subir, Tabbar, Visor } from './abajo.jsx';
 import { Lobby } from './lobby.jsx';
+import { useSorteo } from './panel.jsx';
 import { PistaNuevos } from './nuevos.jsx';
 // (SemanaComp, de semana_comp.jsx, ya no va en el Inicio: la reemplaza PnSemana del panel)
 import { MarcoSolo } from './marco_solo.jsx';
@@ -214,7 +215,7 @@ function avisoDe() {
   const a = window.VIVO && window.VIVO.aviso;
   return a && a.texto && Date.parse(a.hasta) > Date.now() ? a : null;
 }
-function AvisoWeb({ aviso }) {
+function AvisoWeb({ aviso, dc }) {
   const id = aviso ? aviso.texto + '|' + aviso.hasta : '';
   const [cerrado, setCerrado] = useState(() => { try { return localStorage.getItem('lg:aviso-cerrado') || ''; } catch (e) { return ''; } });
   // 📱 cerrado en otro dispositivo (web/src/sync_cuenta.js, 23/11/2026)
@@ -225,12 +226,20 @@ function AvisoWeb({ aviso }) {
   }, []);
   if (!aviso || cerrado === id) return null;
   const cerrar = () => { setCerrado(id); try { localStorage.setItem('lg:aviso-cerrado', id); } catch (e) { /* igual se cierra */ } };
-  return (
+  const caja = (
     <div className="aviso-web" role="status">
       <p>{aviso.texto}</p>
       <button type="button" aria-label="Cerrar el aviso" onClick={cerrar}>✕</button>
     </div>
   );
+  // 🎟️ el «está abierto» del sorteo (`sorteo: true`, del Dashboard) no va a quien ya tiene el Premium (Dlx, 01/12/2026: el
+  // sorteo es para quien todavía no lo tiene). Sin cuenta se ve; con cuenta, si el objeto le manda el sorteo
+  return aviso.sorteo && dc && dc.id ? <AvisoSorteo dc={dc}>{caja}</AvisoSorteo> : caja;
+}
+/** 💎 el aviso del sorteo, sólo si a esa cuenta le toca verlo: `useSorteo()` (panel.jsx) le trae `null` a quien tiene el Premium */
+function AvisoSorteo({ dc, children }) {
+  const [S] = useSorteo(dc);
+  return S && S.sorteo ? children : null;
 }
 // ✅ verificarse, en su página (el remake del 02/11/2026: verificar.jsx, con el trámite de cuenta.jsx adentro)
 const PaginaVerificar = lazy(() => import('./verificar.jsx').then((m) => ({ default: m.PaginaVerificar })));
@@ -1055,7 +1064,7 @@ const lugar = sv ? 'sv/' + sv : pagina === 'crew' || pagina === 'pais' || (pagin
         {pruebaE && !pruebaE.desde ? ' · todavía no llegó del ciclo: abajo ves el ELO de siempre' : ''}
         {pruebaE && pruebaE.desde && !pruebaE.d ? ' · todavía nadie compitió: abajo ves el ELO de siempre' : ''}
         {' · '}<a href="?noprev=elo">quitar</a></p> : null}
-      <Aislada reinicio={reinicio + (aviso ? '|' + aviso.texto + '|' + aviso.hasta : '')} n="AvisoWeb"><AvisoWeb aviso={aviso} /></Aislada>
+      <Aislada reinicio={reinicio + (aviso ? '|' + aviso.texto + '|' + aviso.hasta : '')} n="AvisoWeb"><AvisoWeb aviso={aviso} dc={yo.dc} /></Aislada>
       {/* 🆕 «hay una actualización» (13/10/2026): ver web/src/novedad.jsx */}
       <Aislada reinicio={reinicio} n="AvisoVersion"><AvisoVersion pagina={pagina} /></Aislada>
       {/* 🎬 «tu batalla ya tiene video» (25/11/2026): ver web/src/tu_video.jsx. Con la bienvenida, no; el tutorial abierto lo

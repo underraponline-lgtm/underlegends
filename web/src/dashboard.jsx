@@ -1883,7 +1883,10 @@ export function AjSorteo({ liga, aj, hacer, ocup }) {
       .then((r) => (r.ok ? r.json() : null)).then((j) => setDu(j && j.ok ? j : null)).catch(() => setDu(null));
   };
   useEffect(() => { if (S) pedir(); else setEst(null); }, [S && S.id, S && S.cierra, S && S.sorteo, ocup]); // eslint-disable-line react-hooks/exhaustive-deps
-  const s = est && est.sorteo, res = est && est.resultado;
+  // 💎 lo público como lo ve alguien sin cuenta, de respaldo (01/12/2026): a quien tiene el Premium `/avisos/sorteo` no le
+  // manda el sorteo, y el staff con Premium se quedaba sin el estado ni el ganador. Al dueño sí se lo manda
+  const ver = est && est.sorteo ? est : (du && du.pub) || est;
+  const s = ver && ver.sorteo, res = ver && ver.resultado;
   // 👤 el nombre aunque no esté en la tabla (18/11/2026): `liga.T` trae 200 filas, y quien ganaba o entraba fuera de
   // ellas salía con la clave cruda («lautarolasinceridad»). Y el plural de «boletos» con su singular, como «persona»
   // 👤 y quien no tiene perfil, con su nombre en DRA (21/11/2026: salía «(sin perfil)» y no había cómo saber quién era)
@@ -1905,8 +1908,9 @@ export function AjSorteo({ liga, aj, hacer, ocup }) {
     setF(null);
   };
   // sin la hora en el texto: la verían igual en todas las zonas. El aviso se va solo cuando cierra (`hasta`)
-  const avisar = () => hacer('aviso_web', { texto: '🎟️ El sorteo del Pase premium está abierto: entra gratis desde la pestaña Premium del Pase.',
-    hasta: new Date(S.cierra).toISOString() }, 'Aviso puesto arriba de la página hasta que cierre.');
+  // 💎 `sorteo: true`: la página no se lo muestra a quien ya tiene el Premium (01/12/2026, el sorteo es para quien no lo tiene)
+  const avisar = () => hacer('aviso_web', { texto: '🎟️ El sorteo del Pase premium está abierto: si todavía no tienes el Premium, entra gratis desde la pestaña Premium del Pase.',
+    hasta: new Date(S.cierra).toISOString(), sorteo: true }, 'Aviso puesto arriba de la página hasta que cierre (no lo ve quien ya tiene el Premium).');
   // 🛠️ LO QUE DLX ARREGLA A MANO (21/11/2026: «agrega funciones para que lo arregle yo»): volver a sortear, darle el premio
   // a otro de los que entraron, sacarle el rol a quien no corresponde y volver a ponérselo. Ver `sorteoDueno()` (avisos.js)
   const accion = async (cuerpo, bien) => {
@@ -1930,7 +1934,7 @@ export function AjSorteo({ liga, aj, hacer, ocup }) {
   return (
     <div className="db-aj">
       <div className="db-aj-c"><h3>El sorteo del premium</h3><span className={'db-est' + (S && !res && !nadie ? ' ok' : '')}>{estado}</span></div>
-      <p className="db-tx">La gente entra gratis desde la pestaña Premium del Pase: 1 boleto, y uno más por cada semana con las cinco semanales (hasta 3). A la hora se sortea solo, se ve en vivo en la página y sale en Publicaciones. El bot le pone el rol «Pase Premium» al ganador.</p>
+      <p className="db-tx">Es para quien todavía no tiene el Premium: entra gratis desde la pestaña Premium del Pase, y quien ya lo tiene no lo ve ni puede entrar. 1 boleto, y uno más por cada semana con las cinco semanales (hasta 3). A la hora se sortea solo, se ve en vivo en la página y sale en Publicaciones. El bot le pone el rol «Pase Premium» al ganador.</p>
 
       {S && res && !f ? (
         <div className="db-sr-res">
@@ -1987,9 +1991,9 @@ export function AjSorteo({ liga, aj, hacer, ocup }) {
       {du && du.partes.length ? (
         <details className="db-sr-lista">
           <summary>Quién entró ({num(du.partes.length)}){res ? ' · darle el premio a otro' : ''}</summary>
-          <ul>{du.partes.map((p, i) => <li key={p.ref || i}><span>{nom(p.k, p.dn)}{p.gana ? <b className="db-sr-ya"> · ganó</b> : null}</span>
+          <ul>{du.partes.map((p, i) => <li key={p.ref || i}><span>{nom(p.k, p.dn)}{p.gana ? <b className="db-sr-ya"> · ganó</b> : null}{p.prem && !p.gana ? ' · ya tiene el Premium: no entra al sorteo' : null}</span>
             <span className="db-sr-der"><b>{p.b} {p.b === 1 ? 'boleto' : 'boletos'}</b>
-              {S && !p.gana && p.ref ? <DosToques className="btn borde2 chico" disabled={ocup || busy} confirmar="Toca de nuevo: gana este" onClick={() => elegir(p)}>Darle el premio</DosToques> : null}</span></li>)}</ul>
+              {S && !p.gana && !p.prem && p.ref ? <DosToques className="btn borde2 chico" disabled={ocup || busy} confirmar="Toca de nuevo: gana este" onClick={() => elegir(p)}>Darle el premio</DosToques> : null}</span></li>)}</ul>
         </details>
       ) : null}
       {du && (du.hist.length || du.rehechos.length) ? (

@@ -171,6 +171,9 @@ try {
     'la crew llegó: Bea cobra sus 300 XP al aparecer (en la semana doble, 600)');
   ok(o.paseCrew(ANA, s2, o.paseDatos()).hechas === c.hechas, 'la Tarea de la crew no cuenta para la meta de la crew');
 
+  // 💎 el sorteo es para quien todavía no tiene el Premium (01/12/2026): a Ana se le va el rol antes de entrar (lo ganado
+  // se queda, pero ya no lo tiene: `hasta` cerrado, como lo lee la página del Pase)
+  ciclo({ premium: [] });
   // Ana completa la semana pasada (las dos semanales), para el sorteo
   sql.exec("INSERT OR IGNORE INTO pase_hecho (quien, temp, sem, tarea, t) VALUES (?, 'prueba', ?, 'dias', ?)", ANA, W1, i1 + DIA);
   // ── el sorteo: Dlx lo programa; entrar da 1 + las semanas completas (máx 3); a la hora, uno solo y repetible ──
@@ -214,7 +217,8 @@ try {
   try {
     ok(await o.sorteoRol(AHORA) === 0 && !pedidos.length, 'sin `rol_regalo` en la configuración, no toca Discord');
     CFG.rol_regalo = '1563941336531607575';
-    ciclo({ premium: [ANA] });
+    // el rol lo tiene el ganador (es su premio); el otro sigue free, así «Volver a sortear» tiene a quién
+    ciclo({ premium: [g] });
     await o.sorteoRol(AHORA);
     const rol0 = o.sorteoDe('').resultado.rol;
     estado = 204;
@@ -245,6 +249,84 @@ try {
     && (await o.sorteoDueno({})).hist[0].k === (g2 === ANA ? 'ana' : 'bea'),
   'si el ganador ya no está en DRA: su resultado va al historial, su boleto sale y el vigía sortea entre los demás',
   JSON.stringify({ rh, g2 }));
+  ciclo({ premium: [ANA] });
+
+  // ── 💎 EL SORTEO ES PARA QUIEN TODAVÍA NO TIENE EL PREMIUM (Dlx, 01/12/2026: «que no puedan participar ni ver los sorteos
+  // las personas que ya tienen premium… las que sí pueden serían las de free tier»): ni entrar, ni verlo, ni ganarlo ──
+  {
+    const T2c = AHORA + 2 * DIA, T2s = T2c + H;
+    const aj2 = { pase_sorteo: A.ajusteValido('pase_sorteo', { id: 'premium-t2', cierra: new Date(T2c).toISOString(), sorteo: new Date(T2s).toISOString() }) };
+    o.guardar('ajustes_dueno', aj2);
+    sql.exec("INSERT OR REPLACE INTO idk (id, k, t) VALUES (?, 'cami', ?)", CAMI, AHORA);
+    // 🎁 la prueba de 14 días, como la deja `reclamar()` de bot/premium_regalos.js
+    const darPrueba = (q, hasta) => {
+      sql.exec("INSERT OR REPLACE INTO premium_prueba (quien, temp, desde, hasta, aviso) VALUES (?, 'prueba', ?, ?, 0)", q, AHORA, hasta);
+      sql.exec("INSERT OR REPLACE INTO pase_premium (quien, temp, desde, hasta) VALUES (?, 'prueba', ?, ?)", q, AHORA, hasta);
+    };
+    const sacarPrueba = (q) => {
+      sql.exec('DELETE FROM premium_prueba WHERE quien = ?', q);
+      sql.exec("DELETE FROM pase_premium WHERE quien = ? AND temp = 'prueba'", q);
+    };
+    const enT2 = (q) => sql.exec("SELECT 1 AS x FROM sorteo_part WHERE sorteo = 'premium-t2' AND quien = ?", q).toArray().length;
+    // con el rol: 403 y el porqué, por la ruta del objeto (la que llama el Worker)
+    const rA = await o.fetch(new Request('https://avisos/sorteo-entrar', { method: 'POST', body: JSON.stringify({ quien: ANA }) }));
+    const jA = await rA.json();
+    ok(rA.status === 403 && jA.error === 'premium' && jA.mensaje === A.SORTEO_SOLO_FREE && /todavía no tiene el Premium/.test(jA.mensaje)
+      && !enT2(ANA), 'con el Premium (el rol) no se entra: 403 con el porqué, y no queda anotada', JSON.stringify([rA.status, jA]));
+    // la prueba de 14 días también es tener el Premium; vencida, vuelve a free
+    darPrueba(CAMI, AHORA + 14 * DIA);
+    const eCp = await o.sorteoEntrar({ quien: CAMI });
+    const pC = o.paseDe(CAMI).premium;
+    ok(pC && pC.prueba && eCp.error === 'premium' && !enT2(CAMI), 'la prueba de 14 días cuenta como Premium: tampoco entra',
+      JSON.stringify({ pC, eCp }));
+    darPrueba(CAMI, AHORA - 1000);
+    const eC2 = await o.sorteoEntrar({ quien: CAMI }), eB2 = await o.sorteoEntrar({ quien: BEA });
+    ok(eC2.ok && eB2.ok && eB2.sorteo.id === 'premium-t2' && eB2.sorteo.personas === 2 && enT2(CAMI) && enT2(BEA),
+      'free entra: Bea, y Cami con la prueba ya vencida', JSON.stringify({ eC2, eB2 }));
+    sacarPrueba(CAMI);
+    // lo público: a quien tiene el Premium no se le muestra (la tarjeta, el cuadro del Inicio, el aviso de arriba salen
+    // de acá); sin cuenta y free, sí; el dueño, igual (lo maneja desde el Dashboard)
+    const pubA = await (await o.fetch(new Request('https://avisos/sorteo', { method: 'POST', body: JSON.stringify({ quien: ANA }) }))).json();
+    const vB = o.sorteoDe(BEA), v0 = o.sorteoDe(''), vD = o.sorteoDe(A.DUENO);
+    ok(pubA.sorteo === null && pubA.premium === true && vB.sorteo && vB.sorteo.id === 'premium-t2' && !vB.premium && v0.sorteo
+      && v0.sorteo.personas === 2 && vD.sorteo && vD.premium === true,
+    'lo público: quien tiene el Premium no ve el sorteo; sin cuenta y free sí; el dueño lo ve con su marca', JSON.stringify({ pubA, vB, vD }));
+    // el aviso «está abierto» del Dashboard lleva su marca: la página no se lo muestra a quien tiene el Premium
+    const av = A.ajusteValido('aviso_web', { texto: 'El sorteo está abierto', hasta: new Date(AHORA + H).toISOString(), sorteo: true });
+    const av2 = A.ajusteValido('aviso_web', { texto: 'Otro aviso', hasta: new Date(AHORA + H).toISOString() });
+    o.guardar('ajustes_dueno', Object.assign({}, aj2, { aviso_web: av }));
+    ok(av.sorteo === true && !('sorteo' in av2) && o.avisoWeb().sorteo === true, 'el aviso del sorteo lleva `sorteo: true`; los demás, no',
+      JSON.stringify([av, av2, o.avisoWeb()]));
+    // a la hora: quien entró siendo free y ahora tiene el Premium no gana. Se hace que el sorteo lo saque a él primero
+    // (la misma cuenta que repite cualquiera) y se lo saltea: queda en el historial con su motivo y su fila no se borra
+    const filas2 = sql.exec("SELECT quien, boletos FROM sorteo_part WHERE sorteo = 'premium-t2' ORDER BY quien").toArray();
+    const hex2 = createHash('sha256').update('premium-t2:' + filas2.map((p) => p.quien + 'x' + p.boletos).join(',')).digest('hex');
+    let i2 = Number(BigInt('0x' + hex2) % BigInt(filas2.reduce((acc, p) => acc + p.boletos, 0)));
+    const primero = filas2.find((p) => (i2 < p.boletos ? true : ((i2 -= p.boletos), false))).quien;
+    const otro = filas2.find((p) => p.quien !== primero).quien;
+    darPrueba(primero, AHORA + 14 * DIA);
+    const dvp = await o.sorteoDueno({});
+    AHORA = T2s + 30000;
+    const g3 = await o.sortear(AHORA);
+    const h3 = sql.exec("SELECT ganador, motivo FROM sorteo_hist WHERE sorteo = 'premium-t2'").toArray();
+    const sd3 = o.sorteoDe(otro);
+    ok(g3 === otro && h3.length === 1 && h3[0].ganador === primero && h3[0].motivo === A.SORTEO_MOTIVO_PREMIUM
+      && sql.exec("SELECT COUNT(*) AS n FROM sorteo_part WHERE sorteo = 'premium-t2'").toArray()[0].n === 2
+      && dvp.partes.filter((p) => p.prem).length === 1 && sd3.resultado && sd3.resultado.yo && o.sorteoDe(primero).sorteo === null
+      && await o.sortear(AHORA + 60000) === null && sql.exec("SELECT COUNT(*) AS n FROM sorteo_hist WHERE sorteo = 'premium-t2'").toArray()[0].n === 1,
+    'el sorteo saltea a quien se volvió Premium: gana el otro, el saltado queda en el historial con su motivo y su fila no se borra',
+    JSON.stringify({ primero, otro, g3, h3, dvp: dvp.partes }));
+    // y si TODOS los que entraron ya tienen el Premium, no se sortea ni se llena el historial minuto a minuto
+    const aj3 = { pase_sorteo: A.ajusteValido('pase_sorteo', { id: 'premium-t3', cierra: new Date(AHORA + H).toISOString(), sorteo: new Date(AHORA + 2 * H).toISOString() }) };
+    o.guardar('ajustes_dueno', aj3);
+    sql.exec("INSERT INTO sorteo_part (sorteo, quien, boletos, t) VALUES ('premium-t3', ?, 1, ?)", primero, AHORA);
+    ok(await o.sortear(AHORA + 3 * H) === null && await o.sortear(AHORA + 3 * H + 60000) === null
+      && !sql.exec("SELECT 1 AS x FROM sorteo_hist WHERE sorteo = 'premium-t3'").toArray().length
+      && !sql.exec("SELECT 1 AS x FROM sorteo_res WHERE sorteo = 'premium-t3'").toArray().length,
+    'si todos los que entraron ya tienen el Premium, no se sortea y el historial no se llena');
+    sacarPrueba(primero);
+    o.guardar('ajustes_dueno', {});
+  }
 
   // ── el fondo: el nivel 5 del perfil, el premium desde su 5, o quien ya lo tenía ──
   sql.exec("INSERT INTO fondos (quien, estado, t) VALUES (?, 'ok', 1)", CAMI);

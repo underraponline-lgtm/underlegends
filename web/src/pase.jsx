@@ -211,6 +211,9 @@ function Sorteo({ liga, dc, miembro }) {
     vuelta();
   };
   if (S === undefined) return null;
+  // 💎 a quien ya tiene el Premium el objeto no le manda el sorteo (Dlx, 01/12/2026: «que no puedan participar ni ver los
+  // sorteos las personas que ya tienen premium»): la sección no sale
+  if (!s && S && S.premium) return null;
   if (!s) {
     return (
       <section className="ps-srt">
@@ -227,7 +230,8 @@ function Sorteo({ liga, dc, miembro }) {
     setOcup(true); setMsg('');
     const d = await pasePost('sorteo-entrar', {});
     if (d && d._ok) setS(d);
-    else setMsg(d && d.error === 'miembro' ? 'Es de los miembros de DRA con el Pase: verifícate primero.' : d && d.error === 'cerrado' ? 'Ya cerró.' : 'No se pudo: prueba de nuevo.');
+    else setMsg(d && d.error === 'premium' ? (d.mensaje || 'El sorteo es para quien todavía no tiene el Premium.')
+      : d && d.error === 'miembro' ? 'Es de los miembros de DRA con el Pase: verifícate primero.' : d && d.error === 'cerrado' ? 'Ya cerró.' : 'No se pudo: prueba de nuevo.');
     setOcup(false);
   };
   return (
@@ -257,8 +261,10 @@ function Sorteo({ liga, dc, miembro }) {
             : ahora < s.cuando ? <>Ya cerró. Se sortea en <b className="ps-cd">{reloj(s.cuando - ahora)}</b>, en vivo acá.</>
               : !s.personas ? <>Nadie entró: este sorteo no se hizo.</> : <>Sorteando…</>}</p>
           {/* 🔢 «1 entró · 1 boletos» (18/11/2026): el primero puede entrar con un solo boleto */}
-          <p className="ps-sub">{num(s.personas)} {s.personas === 1 ? 'entró' : 'entraron'} · {num(s.boletos)} {s.boletos === 1 ? 'boleto' : 'boletos'}. Entrar es gratis: <b>1 boleto</b>, y uno más por cada semana con las cinco semanales completas (hasta 3).</p>
+          <p className="ps-sub">{num(s.personas)} {s.personas === 1 ? 'entró' : 'entraron'} · {num(s.boletos)} {s.boletos === 1 ? 'boleto' : 'boletos'}. Es para quien todavía no tiene el Premium, y entrar es gratis: <b>1 boleto</b>, y uno más por cada semana con las cinco semanales completas (hasta 3).</p>
           {S.mio ? <p className="ps-srt-ok">✓ Estás adentro con <b>{S.mio} {S.mio === 1 ? 'boleto' : 'boletos'}</b>.</p>
+            // 💎 con el Premium no se entra (sólo le llega al dueño: a los demás el objeto no les manda el sorteo)
+            : abierto && S.premium ? <p className="ps-sub">Ya tienes el Premium: el sorteo es para quien todavía no lo tiene.</p>
             : abierto ? (dc ? <button type="button" className="btn verde" disabled={ocup || !miembro} onClick={entrar}>{ocup ? '…' : miembro ? 'Entrar gratis' : 'Es de los miembros de DRA'}</button>
               : <button type="button" className="btn verde" onClick={accion.entrar}>Entrar con Discord</button>) : null}
           {msg ? <p className="ps-mal" role="status">{msg}</p> : null}
@@ -350,7 +356,7 @@ function Premium({ liga, dc, P, prem, nivel, miembro }) {
         <div className="ps-blk"><h3>Cómo se desbloquea<small>T1</small></h3></div>
         <ol className="ps-pasos">
           <li><b>1</b><div><strong>El rol «Pase Premium» de DRA</strong><span>Es lo que lo desbloquea en la T1. Lo tienes o no lo tienes: el Pase se entera solo, en la próxima vuelta del ciclo.</span></div></li>
-          <li><b>2</b><div><strong>Se sortea acá</strong><span>Entrar es gratis y se sortea en vivo en esta página. Más abajo.</span></div></li>
+          <li><b>2</b><div><strong>Se sortea acá</strong><span>El sorteo es para quien todavía no tiene el Premium: entrar es gratis y se sortea en vivo en esta página. Más abajo.</span></div></li>
           <li><b>3</b><div><strong>Se gana en eventos</strong><span>Algunos eventos de la Liga lo dan como premio.</span></div></li>
         </ol>
       </section>

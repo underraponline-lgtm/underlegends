@@ -6122,6 +6122,10 @@ export const APP_ID = '1550026808404217926';
 export const DUENO = '739338101603696681';
 // 👑 y su perfil (/r/dlx, sus cartas en R2 bajo `dlx/`): no juega, así que `claveDe()` no siempre lo encuentra
 export const DUENO_K = 'dlx';
+/** 💎 el sorteo del Pase premium es para quien todavía no lo tiene (Dlx, 01/12/2026): lo que contesta `sorteoEntrar()` */
+export const SORTEO_SOLO_FREE = 'El sorteo es para quien todavía no tiene el Premium, y tú ya lo tienes.';
+/** 💎 y el motivo en el historial cuando el sorteo saca a alguien que ya lo tiene (`sortear()`) */
+export const SORTEO_MOTIVO_PREMIUM = 'ya tenía el Premium';
 // 🙈 QUIÉN NO CUENTA EN LOS NÚMEROS (23/11/2026, Dlx: «I don't want my account to be counted in this or the bots»): su
 // cuenta y las de los bots de la Liga —ULAYA (el de /card, `APP_ID`) y LEGENDS (el de MEE6)—. No entran a `uso`,
 // `acciones`, `historia` ni a lo de «ahora» (`aqui`); su racha sigue igual (`diaActivo()`). Lo que ya había se borra una
@@ -6582,7 +6586,10 @@ export function ajusteValido(cual, valor) {
     const texto = String((valor && valor.texto) || '').trim().slice(0, 240);
     const hasta = Date.parse((valor && valor.hasta) || '');
     if (!texto || !hasta || hasta < Date.now()) return undefined;
-    return { texto, hasta: new Date(Math.min(hasta, Date.now() + 30 * DIA_MS)).toISOString() };
+    // 🎟️ `sorteo: true`: es el «Avisar que está abierto» del sorteo, y la página no se lo muestra a quien ya tiene el
+    // Premium (01/12/2026). El aviso viaja igual para todos (`/vivo` se guarda en el borde): lo decide la página
+    return Object.assign({ texto, hasta: new Date(Math.min(hasta, Date.now() + 30 * DIA_MS)).toISOString() },
+      valor.sorteo === true ? { sorteo: true } : {});
   }
   if (cual === 'en_vivo') {
     if (valor === null) return null;
@@ -12128,7 +12135,8 @@ export class Avisos {
         }
         return json(this.sorteoDe(/^[0-9]{5,25}$/.test(String(d.quien || '')) ? String(d.quien) : ''));
       }
-      if (ruta === '/sorteo-entrar') { const v = await this.sorteoEntrar(d); return json(v, v.error ? 400 : 200); }
+      // 💎 403 a quien ya tiene el Premium (01/12/2026), con `mensaje` para mostrar tal cual
+      if (ruta === '/sorteo-entrar') { const v = await this.sorteoEntrar(d); return json(v, v.error === 'premium' ? 403 : v.error ? 400 : 200); }
       if (ruta === '/marcos') return json(this.marcosDe(String(d.quien || '')));
       if (ruta === '/marco-elige') { const v = this.marcoElige(d); await this.redibujoYa(v); return json(v, v.error ? 400 : 200); }
       if (ruta === '/carta-principal') { const v = this.cartaPrincipal(d); return json(v, v.error ? 400 : 200); }
@@ -23418,11 +23426,19 @@ export class Avisos {
   sorteoDe(quien) {
     const S = this.ajustes().pase_sorteo;
     if (!S) return { sorteo: null };
+    // 💎 QUIEN YA TIENE EL PREMIUM NO LO VE (Dlx, 01/12/2026: «que no puedan participar ni ver los sorteos las personas que
+    // ya tienen premium… las que sí pueden serían las de free tier»). Salvo el ganador de este sorteo (el premio ES el
+    // Premium: si no, se le iba su «¡eres tú!») y el dueño, que lo maneja desde el Dashboard (lo ve con `premium: true`)
+    const prem = !!quien && this.sorteoPremium(quien);
+    if (prem && quien !== DUENO && !this.sql.exec('SELECT 1 AS x FROM sorteo_res WHERE sorteo = ? AND ganador = ?', S.id, quien).toArray()[0]) {
+      return { sorteo: null, premium: true };
+    }
     const parts = this.sql.exec('SELECT COUNT(*) AS n, COALESCE(SUM(boletos), 0) AS b FROM sorteo_part WHERE sorteo = ?', S.id).toArray()[0];
     const r = this.sql.exec('SELECT ganador, semilla, n, boletos, rol, t FROM sorteo_res WHERE sorteo = ?', S.id).toArray()[0];
     const mio = quien ? this.sql.exec('SELECT boletos FROM sorteo_part WHERE sorteo = ? AND quien = ?', S.id, quien).toArray()[0] : null;
     const out = { sorteo: { id: S.id, cierra: Date.parse(S.cierra), cuando: Date.parse(S.sorteo), personas: parts.n, boletos: parts.b },
       mio: mio ? mio.boletos : 0 };
+    if (prem) out.premium = true;
     if (r) {
       out.resultado = { k: this.kSorteo(r.ganador), semilla: r.semilla, personas: r.n, boletos: r.boletos, t: r.t,
         yo: quien === r.ganador, rol: r.rol };
@@ -23457,7 +23473,9 @@ export class Avisos {
       // es otro botón: puede tenerlo por otra cosa)
       const r = res();
       if (!r) return { error: 'todavía no se sorteó' };
-      const quedan = this.sql.exec('SELECT COUNT(*) AS n FROM sorteo_part WHERE sorteo = ? AND quien != ?', S.id, r.ganador).toArray()[0].n;
+      // 💎 y quien tiene el Premium no cuenta: el vigía lo saltea (`sortear()`)
+      const quedan = this.sql.exec('SELECT quien FROM sorteo_part WHERE sorteo = ? AND quien != ?', S.id, r.ganador).toArray()
+        .filter((p) => !this.sorteoPremium(p.quien, ahora)).length;
       if (!quedan) return { error: 'no queda nadie más para sortear' };
       aHist(r, motivo || (r.rol === -1 ? 'ya no estaba en DRA' : 'se volvió a sortear'));
       this.sql.exec('DELETE FROM sorteo_part WHERE sorteo = ? AND quien = ?', S.id, r.ganador);
@@ -23517,11 +23535,31 @@ export class Avisos {
     }
     // `dn`: el nombre en DRA de quien no tiene perfil
     const quienEs = (id) => ({ k: this.kSorteo(id) || '', dn: nom[id] || '' });
-    return { ok: true, rehecho: hecho === 'rehecho', hecho,
+    // `pub`: lo público como lo ve alguien sin cuenta (el Dashboard lo usa si `/avisos/sorteo` no le manda nada a quien tiene
+    // el Premium, 01/12/2026)
+    return { ok: true, rehecho: hecho === 'rehecho', hecho, pub: this.sorteoDe(''),
       ganador: r ? Object.assign(quienEs(r.ganador), { mano: r.semilla === 'a-mano' }) : null,
-      partes: partes.map((p) => Object.assign(quienEs(p.quien), { ref: p.r, b: p.boletos, t: p.t, gana: !!r && r.ganador === p.quien })),
+      // 💎 `prem`: ya tiene el Premium, así que el vigía no lo sortea (01/12/2026). Su fila queda: entró siendo free
+      partes: partes.map((p) => Object.assign(quienEs(p.quien), { ref: p.r, b: p.boletos, t: p.t, gana: !!r && r.ganador === p.quien },
+        this.sorteoPremium(p.quien, ahora) ? { prem: true } : {})),
       hist: hist.map((h) => Object.assign(quienEs(h.ganador), { id: h.sorteo, n: h.n, b: h.boletos, rol: h.rol, t: h.t, mano: h.semilla === 'a-mano' })),
       rehechos: reh.map((h) => Object.assign(quienEs(h.ganador), { ref: h.r, id: h.sorteo, motivo: h.motivo, t: h.rehecho, rol: h.rol })) };
+  }
+
+  /**
+   * 💎 ¿Tiene el Premium AHORA, para el sorteo? (Dlx, 01/12/2026: el sorteo es para quien todavía no lo tiene.) El de
+   * pago (el rol), el regalado o la prueba de 14 días (bot/premium_regalos.js): cualquier rango de `pasePremium()` que
+   * cubra este momento. Un rol que se fue o una prueba vencida vuelven a free, igual que en la página del Pase (`tiene`
+   * es `hasta == null` en `paraPagina()`). El dueño, siempre (`pasePremium()` le da `[0, null]`)
+   */
+  sorteoPremium(quien, ahora = Date.now()) {
+    const q = String(quien || '');
+    if (!/^[0-9]{5,25}$/.test(q)) return false;
+    let temp = '';
+    try { const P = this.paseDatos(); temp = P && P.cfg && P.cfg.temp ? String(P.cfg.temp) : ''; } catch (e) { temp = ''; }
+    if (!temp) return q === DUENO;
+    const pr = this.pasePremium(q, temp);
+    return !!pr && (pr[1] == null || pr[1] > ahora);
   }
 
   /** 🎟️ La clave del perfil de quien entró o ganó el sorteo, con el respaldo del dueño (como `pases()`) */
@@ -23570,6 +23608,8 @@ export class Avisos {
     if (!/^[0-9]{5,25}$/.test(quien)) return { error: 'faltan datos' };
     const S = this.ajustes().pase_sorteo, ahora = Date.now();
     if (!S || ahora >= Date.parse(S.cierra)) return { error: 'cerrado' };
+    // 💎 el sorteo es para quien todavía no tiene el Premium (Dlx, 01/12/2026): ni el de pago, ni el regalado, ni la prueba
+    if (this.sorteoPremium(quien, ahora)) return { error: 'premium', mensaje: SORTEO_SOLO_FREE };
     const P = this.paseDatos();
     if (!P.cfg || !P.miembros.has(quien)) return { error: 'miembro' };
     let llenas = 0;
@@ -23597,18 +23637,34 @@ export class Avisos {
     const S = this.ajustes().pase_sorteo;
     if (!S || ahora < Date.parse(S.sorteo)) return null;
     if (this.sql.exec('SELECT 1 FROM sorteo_res WHERE sorteo = ?', S.id).toArray()[0]) return null;
-    const ps = this.sql.exec('SELECT quien, boletos FROM sorteo_part WHERE sorteo = ? ORDER BY quien', S.id).toArray();
-    if (!ps.length) return null;
-    const lista = ps.map((p) => p.quien + 'x' + p.boletos).join(',');
-    const dig = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(S.id + ':' + lista));
-    const hex = [...new Uint8Array(dig)].map((b) => b.toString(16).padStart(2, '0')).join('');
-    const total = ps.reduce((a, p) => a + p.boletos, 0);
-    let i = Number(BigInt('0x' + hex) % BigInt(total)), ganador = ps[0].quien;
-    for (const p of ps) { if (i < p.boletos) { ganador = p.quien; break; } i -= p.boletos; }
-    this.sql.exec('INSERT OR IGNORE INTO sorteo_res (sorteo, ganador, semilla, n, boletos, t) VALUES (?, ?, ?, ?, ?, ?)',
-      S.id, ganador, hex, ps.length, total, ahora);
-    try { await this.perfilDe(ganador, ahora); } catch (e) { /* se busca al mostrarlo */ }
-    return ganador;
+    let ps = this.sql.exec('SELECT quien, boletos FROM sorteo_part WHERE sorteo = ? ORDER BY quien', S.id).toArray();
+    // 💎 SIN NADIE FREE NO SE SORTEA (01/12/2026): quien entró siendo free y ya tiene el Premium no puede ganarlo. Sin esta
+    // vuelta, la de abajo anotaría a todos en el historial cada minuto
+    if (!ps.some((p) => !this.sorteoPremium(p.quien, ahora))) return null;
+    for (;;) {
+      const lista = ps.map((p) => p.quien + 'x' + p.boletos).join(',');
+      const dig = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(S.id + ':' + lista));
+      const hex = [...new Uint8Array(dig)].map((x) => x.toString(16).padStart(2, '0')).join('');
+      const total = ps.reduce((acc, p) => acc + p.boletos, 0);
+      let i = Number(BigInt('0x' + hex) % BigInt(total)), ganador = ps[0].quien;
+      for (const p of ps) { if (i < p.boletos) { ganador = p.quien; break; } i -= p.boletos; }
+      if (this.sorteoPremium(ganador, ahora)) {
+        // 💎 salió alguien que ya tiene el Premium (entró siendo free): como «ya no está en DRA» en «Volver a sortear»
+        // (`sorteoDueno()`), queda en el historial con su motivo y se vuelve a sortear entre los demás, con la misma
+        // cuenta sobre la lista sin él. Su fila de `sorteo_part` no se borra
+        if (!this.sql.exec('SELECT 1 AS x FROM sorteo_hist WHERE sorteo = ? AND ganador = ? AND motivo = ?', S.id, ganador,
+          SORTEO_MOTIVO_PREMIUM).toArray()[0]) {
+          this.sql.exec('INSERT INTO sorteo_hist (sorteo, ganador, semilla, n, boletos, t, motivo, rehecho, rol) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0)',
+            S.id, ganador, hex, ps.length, total, ahora, SORTEO_MOTIVO_PREMIUM, ahora);
+        }
+        ps = ps.filter((p) => p.quien !== ganador);
+        continue;
+      }
+      this.sql.exec('INSERT OR IGNORE INTO sorteo_res (sorteo, ganador, semilla, n, boletos, t) VALUES (?, ?, ?, ?, ?, ?)',
+        S.id, ganador, hex, ps.length, total, ahora);
+      try { await this.perfilDe(ganador, ahora); } catch (e) { /* se busca al mostrarlo */ }
+      return ganador;
+    }
   }
 
   /**
@@ -25594,7 +25650,7 @@ export class Avisos {
   /** 📣 El aviso de la página, si sigue vigente: `{texto, hasta}` o `null` */
   avisoWeb() {
     const a = this.ajustes().aviso_web;
-    return a && Date.parse(a.hasta) > Date.now() ? { texto: a.texto, hasta: a.hasta } : null;
+    return a && Date.parse(a.hasta) > Date.now() ? Object.assign({ texto: a.texto, hasta: a.hasta }, a.sorteo ? { sorteo: true } : {}) : null;
   }
 
   /** 🔔 ¿La campana está pausada? (el ajuste del Dashboard) */

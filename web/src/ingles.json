@@ -5267,5 +5267,12 @@
 "Listo: tienes el Premium {n} días": "Done: you have Premium for {n} days",
 "Cerrar: no mostrar por {n} días": "Close: don't show for {n} days",
 "No mostrar por {n} días": "Don't show for {n} days",
-"Vista de prueba: no se activó nada.": "Preview: nothing was activated."
+"Vista de prueba: no se activó nada.": "Preview: nothing was activated.",
+"🎟️ El sorteo del Pase premium está abierto: si todavía no tienes el Premium, entra gratis desde la pestaña Premium del Pase.": "🎟️ The Premium Pass raffle is open: if you don't have Premium yet, enter for free from the Premium tab of the Pass.",
+"El sorteo es para quien todavía no tiene el Premium, y tú ya lo tienes.": "The raffle is for people who don't have Premium yet, and you already have it.",
+"El sorteo es para quien todavía no tiene el Premium.": "The raffle is for people who don't have Premium yet.",
+"Es para quien todavía no tiene el Premium": "It's for people who don't have Premium yet",
+"Sorteo del Pase premium abierto": "Premium Pass raffle open",
+"Ya tienes el Premium: el sorteo es para quien todavía no lo tiene.": "You already have Premium: the raffle is for people who don't have it yet.",
+"El sorteo es para quien todavía no tiene el Premium: entrar es gratis y se sortea en vivo en esta página. Más abajo.": "The raffle is for people who don't have Premium yet: entering is free and it's drawn live on this page. Further down."
 }
