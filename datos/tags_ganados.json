@@ -2158,11 +2158,6 @@
     "🥈 A UN PASO",
     "t1",
     1795751107837
-   ],
-   "🦁 TEMERARIO": [
-    "🦁 TEMERARIO",
-    "t1",
-    1796148209984
    ]
   },
   "pais": {
@@ -7120,13 +7115,6 @@
   }
  },
  "gosuz": {
-  "servidor": {
-   "🧱 FUNDADOR": [
-    "🧱 FUNDADOR",
-    "t1",
-    1796146409954
-   ]
-  },
   "temporada": {
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
@@ -9792,15 +9780,25 @@
  },
  "lisenin": {
   "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1796145121487
+   ],
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x1",
     "t1",
-    1796148209984
+    1796145121487
+   ],
+   "🚪 DEBUT CON CORONA": [
+    "🚪 DEBUT CON CORONA",
+    "t1",
+    1796145121487
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
     "t1",
-    1796148209984
+    1796145121487
    ]
   }
  },
@@ -15149,11 +15147,6 @@
     "🔁 VENGADOR",
     "t1",
     1795902656484
-   ],
-   "😈 BESTIA NEGRA": [
-    "😈 BESTIA NEGRA",
-    "t1",
-    1796148209984
    ],
    "🤜 CLÁSICO": [
     "🤜 CLÁSICO",
