@@ -3933,6 +3933,10 @@
   "sv-ffs": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/rubik/sv-ffs.webp",
   "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/rubik/sv-sr.webp"
  },
+ "rusho": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/rusho/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/rusho/sv-dra.webp"
+ },
  "rz": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/rz/servidor.webp",
   "sv-acad": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/rz/sv-acad.webp",
