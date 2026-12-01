@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-01T16:29:17+00:00",
+ "cuando": "2026-12-01T16:55:47+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8725,6 +8725,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "mc DarnBless 🇨🇴",
+   "quien": "juanclaudio0959",
+   "discord_id": "1508771760709963930",
+   "msg_id": "1577365312700022977",
+   "cuando": "2026-12-01T16:46:36"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -44715,15 +44724,6 @@
    "discord_id": "1471153954254622774",
    "msg_id": "1564746841667403837",
    "cuando": "2026-10-27T21:05:18"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Trot🇪🇸",
-   "quien": "eresmatrot",
-   "discord_id": "1347663033949880360",
-   "msg_id": "1564745478837375058",
-   "cuando": "2026-10-27T20:59:53"
   }
  ]
 }

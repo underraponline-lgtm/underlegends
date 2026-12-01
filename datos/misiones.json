@@ -2109,7 +2109,7 @@
      0
     ],
     "Erik": [
-     1,
+     2,
      4,
      4,
      0
@@ -2546,6 +2546,12 @@
      2,
      0
     ],
+    "Nemi": [
+     1,
+     2,
+     2,
+     0
+    ],
     "Neo": [
      3,
      2,
@@ -2817,7 +2823,7 @@
      0
     ],
     "Tam": [
-     2,
+     3,
      1,
      1,
      0
@@ -3108,7 +3114,7 @@
     "EmiZor": 900,
     "Emilio Alva": 600,
     "Erian": 2900,
-    "Erik": 600,
+    "Erik": 900,
     "Evangeline": 900,
     "Geoka": 900,
     "Gocho": 300,
@@ -3152,6 +3158,7 @@
     "Motera": 1600,
     "NC": 2900,
     "NXUZ": 900,
+    "Nemi": 600,
     "Neo": 900,
     "OG": 2900,
     "ONDADISKO": 600,
@@ -4218,13 +4225,6 @@
      0,
      0
     ],
-    "MARTINES": [
-     0,
-     0,
-     4,
-     0,
-     0
-    ],
     "MATUK 🇦🇷": [
      0,
      0,
@@ -4299,6 +4299,13 @@
      0,
      0,
      8,
+     0,
+     0
+    ],
+    "Martines": [
+     0,
+     0,
+     4,
      0,
      0
     ],
@@ -6171,13 +6178,6 @@
      0,
      0
     ],
-    "MARTINES": [
-     0,
-     1,
-     0,
-     0,
-     0
-    ],
     "MAT MC": [
      0,
      0,
@@ -6263,6 +6263,13 @@
      0
     ],
     "Mark98": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Martines": [
      0,
      1,
      0,
@@ -7868,13 +7875,6 @@
      0,
      1
     ],
-    "MARTINES": [
-     1,
-     0,
-     4,
-     0,
-     0
-    ],
     "MCO": [
      5,
      0,
@@ -7905,6 +7905,13 @@
     ],
     "Marcos": [
      3,
+     0,
+     4,
+     0,
+     0
+    ],
+    "Martines": [
+     1,
      0,
      4,
      0,
@@ -8086,7 +8093,7 @@
      0
     ],
     "PichulaMc": [
-     1,
+     2,
      0,
      8,
      0,
@@ -8524,6 +8531,7 @@
     "PRAISERIZA": 300,
     "Panchok": 1300,
     "Paria": 300,
+    "PichulaMc": 300,
     "Player": 300,
     "Provenza": 300,
     "Richard": 300,
@@ -15574,7 +15582,7 @@
      0
     ],
     "mats": [
-     "Walker",
+     "LAST",
      "escena",
      null,
      0
@@ -15964,6 +15972,13 @@
     ],
     "DIANA 🇦🇷": [
      1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "DOOM": [
+     0,
      0,
      0,
      0,
@@ -16641,6 +16656,13 @@
      0,
      0
     ],
+    "Ojitos canábicos 🇨🇱": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
     "Over": [
      1,
      4,
@@ -16825,6 +16847,13 @@
     ],
     "Saz": [
      1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "Scot": [
+     0,
      0,
      0,
      0,
@@ -17406,11 +17435,11 @@
     ],
     [
      "caza",
-     "Gánale un duelo a NXUZ",
+     "Gánale un duelo a Makmah",
      "caza",
      1,
      800,
-     "NXUZ"
+     "Makmah"
     ],
     [
      "dorado",
@@ -17458,16 +17487,6 @@
      "s": [
       "DDF",
       "LKR"
-     ]
-    },
-    "Agente sombra": {
-     "d": [
-      1,
-      5
-     ],
-     "s": [
-      "DW",
-      "CH"
      ]
     },
     "Agus": {
@@ -17576,6 +17595,12 @@
      "s": [
       "FFA",
       "DDF"
+     ]
+    },
+    "DOOM": {
+     "d": [],
+     "s": [
+      "WOF"
      ]
     },
     "Deko": {
@@ -17741,8 +17766,8 @@
       6
      ],
      "s": [
-      "DW",
-      "WOF"
+      "WOF",
+      "DW"
      ]
     },
     "Kuni": {
@@ -17862,6 +17887,16 @@
      "s": [
       "FFA",
       "CH"
+     ]
+    },
+    "Marcos": {
+     "d": [
+      0,
+      2
+     ],
+     "s": [
+      "CEU",
+      "WOF"
      ]
     },
     "Marto AR": {
@@ -17999,6 +18034,12 @@
      "s": [
       "FFA",
       "ACAD"
+     ]
+    },
+    "Ojitos canábicos 🇨🇱": {
+     "d": [],
+     "s": [
+      "WOF"
      ]
     },
     "Over": {
@@ -18143,6 +18184,15 @@
      "s": [
       "FFA",
       "CH"
+     ]
+    },
+    "Tenor": {
+     "d": [
+      0,
+      2
+     ],
+     "s": [
+      "FFA"
      ]
     },
     "Thaniel": {
@@ -18599,7 +18649,7 @@
      0
     ],
     "Chop": [
-     "MaYeuTyK",
+     "Marcos",
      "escena",
      null,
      0
@@ -18622,7 +18672,7 @@
      0
     ],
     "Cris": [
-     "Agente sombra",
+     "Ojitos canábicos 🇨🇱",
      "escena",
      null,
      0
@@ -18684,7 +18734,7 @@
      0
     ],
     "DOOM": [
-     "ONZASS",
+     "Ojitos canábicos 🇨🇱",
      "escena",
      null,
      0
@@ -19083,7 +19133,7 @@
      0
     ],
     "Inhuman": [
-     "Minis",
+     "TheOg",
      "escena",
      null,
      0
@@ -19146,7 +19196,7 @@
      0
     ],
     "Juanpa": [
-     "Julda",
+     "Kourier",
      "escena",
      null,
      0
@@ -19180,7 +19230,7 @@
      0
     ],
     "K-Oz": [
-     "ONZASS",
+     "DOOM",
      "escena",
      null,
      0
@@ -19215,7 +19265,7 @@
      0
     ],
     "Kaotico 🏆": [
-     "ONZASS",
+     "DOOM",
      "escena",
      null,
      0
@@ -19352,7 +19402,7 @@
      0
     ],
     "LRS": [
-     "OKAM",
+     "Geoka",
      "escena",
      null,
      0
@@ -19375,7 +19425,7 @@
      0
     ],
     "Launok": [
-     "Drakm",
+     "Masino",
      "escena",
      null,
      0
@@ -19818,7 +19868,7 @@
      0
     ],
     "Nxvz 🇵🇪": [
-     "Agente sombra",
+     "Ojitos canábicos 🇨🇱",
      "escena",
      null,
      0
@@ -19858,7 +19908,7 @@
      0
     ],
     "Ojitos canábicos 🇨🇱": [
-     "Agente sombra",
+     "DOOM",
      "escena",
      null,
      0
@@ -19870,7 +19920,7 @@
      0
     ],
     "PAPA DE TOALLIN": [
-     "ONZASS",
+     "DOOM",
      "escena",
      null,
      0
@@ -20139,6 +20189,12 @@
     ],
     "Saz": [
      "doble h",
+     "escena",
+     null,
+     0
+    ],
+    "Scot": [
+     "Kourier",
      "escena",
      null,
      0
@@ -20432,15 +20488,20 @@
      0
     ],
     "Vlad": [
-     "Agente sombra",
+     "Ojitos canábicos 🇨🇱",
      "escena",
      null,
      0
     ],
     "Volk": [
-     "Kourier",
-     "escena",
-     null,
+     "Tenor",
+     "revancha",
+     [
+      501,
+      "FFA",
+      "23/10",
+      "octavos"
+     ],
      0
     ],
     "WAYO": [
@@ -21146,7 +21207,7 @@
   "Emily Family": 300,
   "Enkil": 300,
   "Erian": 12200,
-  "Erik": 1900,
+  "Erik": 2200,
   "Erizo": 300,
   "Evangeline": 2700,
   "Eze": 300,
@@ -21301,6 +21362,7 @@
   "NC": 8300,
   "NXUZ": 5900,
   "NYCO": 300,
+  "Nemi": 600,
   "Neo": 3500,
   "Nerick": 600,
   "NewCharacter🇦🇷": 300,
@@ -21327,7 +21389,7 @@
   "Paria": 2400,
   "Pcyka": 300,
   "Personality": 300,
-  "PichulaMc": 10700,
+  "PichulaMc": 11000,
   "Pipe": 300,
   "Player": 3800,
   "Polosport": 3100,

@@ -80,13 +80,13 @@
    "titulo": "[MTR] METRICOS"
   },
   "Rap tico": {
-   "firma": "d222c66f76b9239e",
+   "firma": "3e3247d4d0cc5b63",
    "hilo": "1576364950174044361",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/raptico-3ab4ca0bc2.png",
-   "img_h": "3ab4ca0bc2",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/raptico-6d80ce8eff.png",
+   "img_h": "6d80ce8eff",
    "mas": [],
    "msg": "1576364950174044361",
-   "t": "2026-12-01T01:33:05Z",
+   "t": "2026-12-01T17:10:18Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -430,13 +430,13 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "86040d2154a4649d",
+   "firma": "e6d267981d2607fa",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-3a17d9ac93.png",
    "img_h": "3a17d9ac93",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-12-01T01:33:07Z",
+   "t": "2026-12-01T17:10:23Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -550,31 +550,31 @@
    "titulo": "[URB] Urban Freestyle"
   },
   "WOF": {
-   "firma": "60eeefa470bd298e",
+   "firma": "93213d3cd6d1a91b",
    "hilo": "1576365633921359965",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/wof-f5509c7bbc.png",
    "img_h": "f5509c7bbc",
    "mas": [],
    "msg": "1576365633921359965",
-   "t": "2026-12-01T06:32:26Z",
+   "t": "2026-12-01T17:10:25Z",
    "tags": [
     "1501024646202523679"
    ],
    "titulo": "[WOF] World Of Freestyle"
   },
   "_fijo": {
-   "firma": "b419363c42d9072c",
+   "firma": "2a1d208c4a338a90",
    "hilo": "1576365050703118548",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fijo-10672a8aa2.png",
    "img_h": "10672a8aa2",
    "mas": [],
    "msg": "1576365050703118548",
-   "t": "2026-11-30T06:25:23Z",
+   "t": "2026-12-01T17:10:20Z",
    "tags": [
     "1501625168030863500"
    ],
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-01T07:30:36Z"
+ "t": "2026-12-01T17:10:27Z"
 }

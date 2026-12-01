@@ -24906,6 +24906,11 @@
     "OKAM, .SosaATR",
     "Mc arepa, roda mc 🇵🇦",
     "OKAM, .SosaATR"
+   ],
+   [
+    "Sin Limites, Vilca",
+    "OKAM, .SosaATR",
+    ""
    ]
   ],
   "ev_antes": {
@@ -24918,7 +24923,7 @@
    "Tayo": 1
   },
   "fecha": "23/10",
-  "firma": "99318a7c06ae6ba7",
+  "firma": "9bcda17e91061024",
   "msg": "1564147718501433356",
   "nombre": "2v2 2",
   "num": 527,
@@ -24972,6 +24977,16 @@
    ],
    [
     "Tayo",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Vilca",
     "Cuartos",
     1250
    ]
@@ -41719,9 +41734,9 @@
     "AbrahamH, Chop"
    ],
    [
-    "Vilca, Vilca",
+    "Vilca, DANU",
     "Nobu, NIT NATION",
-    "Vilca, Vilca"
+    "Vilca, DANU"
    ],
    [
     "CrisZJ, NXUZ",
@@ -41739,9 +41754,9 @@
     "AbrahamH, Chop"
    ],
    [
-    "Vilca, Vilca",
+    "Vilca, DANU",
     "CrisZJ, NXUZ",
-    "Vilca, Vilca"
+    "Vilca, DANU"
    ],
    [
     "Chase, MCO",
@@ -41755,7 +41770,7 @@
    ],
    [
     "AbrahamH, Chop",
-    "Vilca, Vilca",
+    "Vilca, DANU",
     "AbrahamH, Chop"
    ],
    [
@@ -41776,7 +41791,7 @@
   ],
   "ev_antes": {},
   "fecha": "10/10",
-  "firma": "6b86d5c7f39d013c",
+  "firma": "25bbefdaf2f5aa20",
   "msg": "1569847767734554677",
   "nombre": "(sin titulo)",
   "num": 602,
@@ -41787,11 +41802,6 @@
   "sv": "DDS",
   "t": "2026-11-10T22:54:32Z",
   "tabla": [
-   [
-    "Vilca",
-    "Semifinal",
-    5250
-   ],
    [
     "SOL",
     "Campeón",
@@ -41811,6 +41821,16 @@
     "Chop",
     "Subcampeón",
     3750
+   ],
+   [
+    "Vilca",
+    "Semifinal",
+    2625
+   ],
+   [
+    "DANU",
+    "Semifinal",
+    2625
    ],
    [
     "Chase",
@@ -46736,7 +46756,7 @@
    "yinn": 35
   },
   "fecha": "13/11",
-  "firma": "b85fba232fe6119c",
+  "firma": "2e3d55cade826a56",
   "msg": "1570870557455417427",
   "nombre": "PANDILLAS DE RAP VOL.1",
   "num": 629,
@@ -47062,7 +47082,7 @@
    "Vandu": 50
   },
   "fecha": "13/11",
-  "firma": "bbf3aba8712ad3b8",
+  "firma": "e2e35e419134a958",
   "msg": "1570942520354017351",
   "nombre": "ELITE FESTIVAL VOL. 1",
   "num": 630,
@@ -49736,7 +49756,7 @@
    "Vandu": 52
   },
   "fecha": "15/11",
-  "firma": "b5ea1fc392857d2d",
+  "firma": "ed651ae4071dce3a",
   "msg": "1571637257578873034",
   "nombre": "RED BULL NACIONAL PLAZAS T.5",
   "num": 645,
@@ -67422,6 +67442,111 @@
    ],
    [
     "Gus",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "v": 2
+ },
+ "738": {
+  "antes": {
+   "Kourier": [
+    65,
+    80,
+    false
+   ],
+   "MCO": [
+    8,
+    8,
+    false
+   ],
+   "MaYeuTyK": [
+    35,
+    38,
+    false
+   ],
+   "Scot": [
+    317,
+    168,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "MCO",
+    "Ojitos canábicos 🇨🇱",
+    "MCO"
+   ],
+   [
+    "Scot",
+    "MaYeuTyK",
+    "Scot"
+   ],
+   [
+    "Kourier",
+    "MaYeuTyK",
+    "Kourier"
+   ],
+   [
+    "Scot",
+    "MCO",
+    "Scot"
+   ],
+   [
+    "Kourier",
+    "Doom🚩",
+    "Kourier"
+   ],
+   [
+    "Kourier",
+    "Scot",
+    "Kourier"
+   ]
+  ],
+  "ev_antes": {
+   "Kourier": 11,
+   "MCO": 59,
+   "MaYeuTyK": 36,
+   "Scot": 13
+  },
+  "fecha": "23/11",
+  "nombre": "FMS CONCEPCION",
+  "num": 738,
+  "participantes": 11,
+  "sello": {
+   "Kourier": "f368da50b955:775cafa61376"
+  },
+  "sv": "WOF",
+  "t": "2026-12-01T16:54:41Z",
+  "tabla": [
+   [
+    "Kourier",
+    "Campeón",
+    7500
+   ],
+   [
+    "Scot",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "MCO",
+    "Semifinal",
+    3500
+   ],
+   [
+    "MaYeuTyK",
+    "Cuartos",
+    3000
+   ],
+   [
+    "Ojitos canábicos 🇨🇱",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Doom🚩",
     "Semifinal",
     1750
    ]

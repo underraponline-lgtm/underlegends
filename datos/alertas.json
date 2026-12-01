@@ -26,7 +26,6 @@
   "2v2 2 · FDS · 23/10 · cuartos · Millonari-O 🇵🇾 + Last 🇺🇾 🆚 Lrs🇦🇷 + Artezzy 🇵🇪",
   "2v2 2 · FDS · 23/10 · cuartos · Revo🇻🇪 + xubaru🇻🇪 🆚 Scot 🇵🇪 - Sosa 🇺🇾 + mientras",
   "Backtime · FFA · 25/11 · cuartos · Drakm 🇭🇳 🆚 apolo🇦🇷",
-  "Backtime · FFA · 25/11 · octavos · McK 🇨🇴 🆚 Deko 🇦🇷",
   "Backtime · FFA · 25/11 · octavos · Miniboy🇨🇱 🆚 1001 el porno en persona 🇨🇴",
   "CHOP COMPE x LA CREW · ACAD · 28/11 · octavos · GCNEHITOR 🇻🇪 🆚 Domi🇵🇪",
   "COMPE CHOP NUEVO CEO · CH · 13/11 · cuartos · The Og 🆚 Thebradty",
@@ -65,7 +64,7 @@
   "2v2 2 · FDS · 23/10 · cuartos · Millonari-O 🇵🇾 + Last 🇺🇾 🆚 Lrs🇦🇷 + Artezzy 🇵🇪": "2026-10-26T05:32:19.335316+00:00",
   "2v2 2 · FDS · 23/10 · cuartos · Revo🇻🇪 + xubaru🇻🇪 🆚 Scot 🇵🇪 - Sosa 🇺🇾 + mientras": "2026-10-26T05:32:19.335316+00:00",
   "Backtime · FFA · 25/11 · cuartos · Drakm 🇭🇳 🆚 apolo🇦🇷": "2026-11-29T07:33:40.735041+00:00",
-  "Backtime · FFA · 25/11 · octavos · McK 🇨🇴 🆚 Deko 🇦🇷": "2026-11-27T06:01:41.693519+00:00",
+  "Backtime · FFA · 25/11 · octavos · McK 🇨🇴 🆚 deko": "2026-12-01T17:11:20.673006+00:00",
   "Backtime · FFA · 25/11 · octavos · Miniboy🇨🇱 🆚 1001 el porno en persona 🇨🇴": "2026-11-27T06:01:41.693519+00:00",
   "CHOP COMPE x LA CREW · ACAD · 28/11 · octavos · GCNEHITOR 🇻🇪 🆚 Domi🇵🇪": "2026-11-28T22:19:10.809709+00:00",
   "COMPE CHOP NUEVO CEO · CH · 13/11 · cuartos · The Og 🆚 Thebradty": "2026-11-26T21:34:51.294619+00:00",
@@ -84,6 +83,7 @@
   "ESPECIAL HALLOWEEN · WOF · 07/11 · cuartos · Afinn 🆚 MaYeuTick": "2026-12-01T16:42:49.182601+00:00",
   "ESPECIAL HALLOWEEN · WOF · 07/11 · cuartos · Last🇺🇾 🆚 Cacha": "2026-12-01T16:42:49.182601+00:00",
   "ESPECIAL HALLOWEEN · WOF · 07/11 · semifinales · Scot 🇦🇷 🆚 TAURUS": "2026-12-01T16:42:49.182601+00:00",
+  "FMS CONCEPCION · WOF · 23/11 · cuartos · Last🇺🇾 🆚 guanche🇮🇨 (🇪🇦 + )": "2026-12-01T17:11:20.673006+00:00",
   "MINUTOS A SANGRE - D3ATHROW EN VIVO VOL 3 · CH · 26/10 · octavos · yo mc 🇨🇱 🆚 Pollo Sport 🇦🇷 🆚 Yio🇲🇽": "2026-11-26T21:34:51.294619+00:00",
   "NOCTURNA STYLE · DDS · 25/11 · semifinales · Dios 🇲🇽 🆚 MARTINEZ": "2026-11-26T05:29:00.091395+00:00",
   "OLIMTRICA · WOF · 12/11 · octavos · Homes 🆚 Teo": "2026-11-27T03:45:26.341711+00:00",
@@ -109,10 +109,6 @@
  "ciclo:cola": {
   "t": "2026-12-01T00:29:51.126909+00:00",
   "texto": "2 corridas del ciclo se cancelaron esperando su turno de dibujar (30/11 7:29 PM ET): la anterior tardó de más. Lo que no dibujaron lo dibuja la próxima.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/46531307752"
- },
- "ciclo:escuchar": {
-  "t": "2026-12-01T16:42:48.260639+00:00",
-  "texto": "El ciclo, en «escuchar», se cortó antes de terminar (01/12 11:42 AM ET): llegó a su tiempo máximo o alguien la canceló. Lo que alcanzó a sellar queda; el resto sigue en la próxima corrida.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/46690342484"
  },
  "grabaciones:FRZ": {
   "t": "2026-11-26T17:28:05.519425+00:00",

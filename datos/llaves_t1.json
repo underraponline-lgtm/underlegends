@@ -65717,7 +65717,7 @@
      [
       [
        "McK 🇨🇴",
-       "Deko 🇦🇷"
+       "deko"
       ],
       "",
       "sin ganador: espera en ✅ Decidir"
@@ -73077,6 +73077,127 @@
   ],
   "ver": {
    "min": 58,
+   "v": 1
+  }
+ },
+ "738": {
+  "dia": "2026-11-23",
+  "escala": "8-15",
+  "fecha": "23/11",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1574528533953388605"
+  ],
+  "n": 738,
+  "nombre": "FMS CONCEPCION",
+  "participantes": 11,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "MCO",
+       "Ojitos canábicos 🇨🇱"
+      ],
+      "MCO",
+      ""
+     ],
+     [
+      [
+       "Scot",
+       "MaYeuTyK"
+      ],
+      "Scot",
+      "Revivido: MaYeuTyK 🇺🇾"
+     ],
+     [
+      [
+       "Kourier",
+       "MaYeuTyK"
+      ],
+      "Kourier",
+      ""
+     ],
+     [
+      [
+       "Last🇺🇾",
+       "guanche🇮🇨 (🇪🇦 + )"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Scot",
+       "MCO"
+      ],
+      "Scot",
+      ""
+     ],
+     [
+      [
+       "Kourier",
+       "Doom🚩"
+      ],
+      "Kourier",
+      "Walk-in 1: Doom🚩"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Kourier",
+       "Scot"
+      ],
+      "Kourier",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "Kourier",
+    "Campeón",
+    7500
+   ],
+   [
+    "Scot",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "MCO",
+    "Semifinal",
+    3500
+   ],
+   [
+    "MaYeuTyK",
+    "Cuartos",
+    3000
+   ],
+   [
+    "Ojitos canábicos 🇨🇱",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Doom🚩",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "ver": {
+   "min": 48,
    "v": 1
   }
  }

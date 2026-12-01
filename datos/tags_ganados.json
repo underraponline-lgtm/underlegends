@@ -4400,6 +4400,11 @@
     "t1",
     1793410677837
    ],
+   "🗺️ CONQUISTADOR": [
+    "🗺️ CONQUISTADOR",
+    "t1",
+    1796145057477
+   ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
     "t1",
@@ -6351,6 +6356,11 @@
    ]
   },
   "temporada": {
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1796145057477
+   ],
    "🚪 DEBUT CON CORONA": [
     "🚪 DEBUT CON CORONA",
     "t1",
@@ -6704,6 +6714,11 @@
  },
  "focox": {
   "servidor": {
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1796145057477
+   ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
     "t1",
@@ -8657,6 +8672,11 @@
  },
  "kourier": {
   "temporada": {
+   "⚡ RELÁMPAGO": [
+    "⚡ RELÁMPAGO",
+    "t1",
+    1796145057477
+   ],
    "🌍 TROTAMUNDOS": [
     "🌍 TROTAMUNDOS",
     "t1",
@@ -8753,6 +8773,13 @@
   }
  },
  "krish": {
+  "competitivo": {
+   "🤝 SIN MIEDO": [
+    "🤝 SIN MIEDO",
+    "t1",
+    1796145057477
+   ]
+  },
   "pais": {
    "DA LA CARA": [
     "DA LA CARA",
@@ -8773,6 +8800,11 @@
    ]
   },
   "temporada": {
+   "⚡ MARATONISTA": [
+    "⚡ MARATONISTA",
+    "t1",
+    1796145057477
+   ],
    "🌍 TROTAMUNDOS": [
     "🌍 TROTAMUNDOS",
     "t1",
@@ -9751,22 +9783,22 @@
    "🌱 PROMESA": [
     "🌱 PROMESA",
     "t1",
-    1796112310968
+    1796145057477
    ],
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x1",
     "t1",
-    1796112310968
+    1796145057477
    ],
    "🚪 DEBUT CON CORONA": [
     "🚪 DEBUT CON CORONA",
     "t1",
-    1796112310968
+    1796145057477
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
     "t1",
-    1796112310968
+    1796145057477
    ]
   }
  },
@@ -11612,6 +11644,11 @@
     "t1",
     1793029252929
    ],
+   "🧟 RESUCITADO": [
+    "🧟 RESUCITADO",
+    "t1",
+    1796145057477
+   ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
     "t1",
@@ -12431,6 +12468,11 @@
     "🗺️ CONQUISTADOR",
     "t1",
     1793999316686
+   ],
+   "🚪 DEBUT CON CORONA": [
+    "🚪 DEBUT CON CORONA",
+    "t1",
+    1796112310968
    ],
    "🛫 NÓMADA": [
     "🛫 NÓMADA",

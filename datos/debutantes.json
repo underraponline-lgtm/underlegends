@@ -1018,15 +1018,15 @@
    "vencido": false
   },
   "DOOM": {
-   "con": null,
-   "cumplido": "",
+   "con": 738,
+   "cumplido": "2026-11-23T20:54:15+00:00",
    "debut": "2026-11-18T18:39:54+00:00",
    "did": "",
    "evento": "TORNEO",
    "n": 713,
    "sv": "WOF",
    "vence": "2026-11-25T18:39:54+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Dantemx": {
    "avisado": "2026-10-29",
@@ -3221,15 +3221,15 @@
   "Ojitos canábicos": {
    "avisado": "2026-11-26",
    "chat": "2026-11-26",
-   "con": null,
-   "cumplido": "",
+   "con": 738,
+   "cumplido": "2026-11-23T20:54:15+00:00",
    "debut": "2026-11-22T00:47:57+00:00",
    "did": "",
    "evento": "STREET BARS V1",
    "n": 707,
    "sv": "WOF",
    "vence": "2026-11-29T00:47:57+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Olga de Kiev": {
    "avisado": "2026-10-26",

@@ -3692,6 +3692,744 @@
     "TONY - DARNBLESS - THO"
    ],
    "escribio": {}
+  },
+  {
+   "id": "057d35315e",
+   "tipo": "Evento duplicado",
+   "sec": "🏆 Evento",
+   "que": "El #680 «qcyo rapeen 12» (FFA · 08/11) tiene las mismas batallas que el #593 «QCYO RAPEEN 12»: 7 de 7. Los dos suman puntos y duelos. ¿Es el mismo evento contado dos veces?",
+   "r": "Sí, es el mismo: sacar el #680",
+   "regla": "R1 · lo que ya no existe: un evento sacado, un 5 vidas ya decidido, un duplicado ya sacado",
+   "rk": "R1",
+   "por": "el ciclo",
+   "porque": "el #680 ya se sacó (Dlx (chat, 01/12/2026))",
+   "t": 1796145046942,
+   "filas": [
+    1570
+   ],
+   "variantes": [
+    "DUPLICADO: #680 «qcyo rapeen 12» · FFA · 08/11 = #593 «QCYO RAPEEN 12» · 7 de 7 batallas"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "fab21f2229",
+   "tipo": "Evento duplicado",
+   "sec": "🏆 Evento",
+   "que": "El #730 «DESGRACIAS EN TOKYO VOL 33 PANDILLAS» (FFA · 21/11) tiene las mismas batallas que el #675 «DESGRACIAS EN TOKYO VOL 33 PANDILLAS»: 3 de 3. Los dos suman puntos y duelos. ¿Es el mismo evento contado dos veces?",
+   "r": "Sí, es el mismo: sacar el #730",
+   "regla": "R1 · lo que ya no existe: un evento sacado, un 5 vidas ya decidido, un duplicado ya sacado",
+   "rk": "R1",
+   "por": "el ciclo",
+   "porque": "el #730 ya se sacó (Dlx (chat, 01/12/2026))",
+   "t": 1796145046942,
+   "filas": [
+    1870
+   ],
+   "variantes": [
+    "DUPLICADO: #730 «DESGRACIAS EN TOKYO VOL 33 PANDILLAS» · FFA · 21/11 = #675 «DESGRACIAS EN TOKYO VOL 33 PANDILLAS» · 3 de 3 batallas"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "02444f668d",
+   "tipo": "Nombre desconocido",
+   "sec": "ZONA DE GUERRA · UFLUC · 26/09 · #682",
+   "que": "¿Quién es «Micronico🇦🇷»?",
+   "r": "Es Leyenda",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "alias de Leyenda: la misma cuenta de Discord",
+   "t": 1796145046942,
+   "filas": [
+    1585
+   ],
+   "variantes": [
+    "Micronico🇦🇷"
+   ],
+   "escribio": {
+    "alias": [
+     "Micronico",
+     "Leyenda"
+    ],
+    "filas": [
+     408
+    ]
+   }
+  },
+  {
+   "id": "c38dd6ad9b",
+   "tipo": "Nombre desconocido",
+   "sec": "ROBO DE IMAGEN · WOF · 19/11 · #706",
+   "que": "¿Quién es «FABIUKI 🇪🇸»? (también escrito «Fabiuki🇪🇸»)",
+   "r": "Es Tmax Turbo [PN]",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "alias de Tmax Turbo [PN]: la misma cuenta de Discord",
+   "t": 1796145046942,
+   "filas": [
+    1681,
+    1682
+   ],
+   "variantes": [
+    "FABIUKI 🇪🇸",
+    "Fabiuki🇪🇸"
+   ],
+   "escribio": {
+    "alias": [
+     "FABIUKI",
+     "Tmax Turbo [PN]"
+    ],
+    "filas": [
+     409
+    ]
+   }
+  },
+  {
+   "id": "4f74bf5d84",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 · WOF · 28/11 · #724",
+   "que": "¿Quién es «Lisenin»?",
+   "r": "Es Mito",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "alias de Mito: estaba en la llamada del evento con un nombre parecido",
+   "t": 1796145046942,
+   "filas": [
+    1904
+   ],
+   "variantes": [
+    "Lisenin"
+   ],
+   "escribio": {
+    "alias": [
+     "Lisenin",
+     "Mito"
+    ],
+    "filas": [
+     410
+    ]
+   }
+  },
+  {
+   "id": "a79a4b0b2c",
+   "tipo": "Nombre desconocido",
+   "sec": "(sin titulo) · SGR · 20/10 · #701",
+   "que": "¿Quién es «LIL GOSU»?",
+   "r": "Es Gosu Z",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "alias de Gosu Z: la misma cuenta de Discord",
+   "t": 1796145046942,
+   "filas": [
+    1910
+   ],
+   "variantes": [
+    "LIL GOSU"
+   ],
+   "escribio": {
+    "alias": [
+     "LIL GOSU",
+     "Gosu Z"
+    ],
+    "filas": [
+     411
+    ]
+   }
+  },
+  {
+   "id": "2716909560",
+   "tipo": "Nombre desconocido",
+   "sec": "ME QUISIERA MORIR PERO NO MULTIVERSE VOL.1 · FFA · 12/10 · #454",
+   "que": "¿Quién es «Mau KC 🇨🇴»? (también escrito «Mau Kc 🇨🇴💀»)",
+   "r": "Es alguien nuevo: alta con su cuenta 810282040490590298",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con su Discord (810282040490590298)",
+   "t": 1796145046942,
+   "filas": [
+    560,
+    1542
+   ],
+   "variantes": [
+    "Mau KC 🇨🇴",
+    "Mau Kc 🇨🇴💀"
+   ],
+   "escribio": {
+    "alta": [
+     "Mau KC",
+     "810282040490590298"
+    ]
+   }
+  },
+  {
+   "id": "d2d92b879d",
+   "tipo": "Nombre desconocido",
+   "sec": "VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS · DW · 27/09 · #670",
+   "que": "¿Quién es «Gutan 🇲🇽»? (también escrito «Gutan 🇲🇽 💀»)",
+   "r": "Es alguien nuevo: alta con su cuenta 496456470011969536",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con su Discord (496456470011969536)",
+   "t": 1796145046942,
+   "filas": [
+    1540,
+    1541
+   ],
+   "variantes": [
+    "Gutan 🇲🇽",
+    "Gutan 🇲🇽 💀"
+   ],
+   "escribio": {
+    "alta": [
+     "Gutan",
+     "496456470011969536"
+    ]
+   }
+  },
+  {
+   "id": "80d9ab917c",
+   "tipo": "Nombre desconocido",
+   "sec": "UFL BATTLES V2 · UFLUC · 03/10 · #684",
+   "que": "¿Quién es «Pipelindo🇨🇴»?",
+   "r": "Es alguien nuevo: alta con su cuenta 1538347541807104020",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con su Discord (1538347541807104020)",
+   "t": 1796145046942,
+   "filas": [
+    1589
+   ],
+   "variantes": [
+    "Pipelindo🇨🇴"
+   ],
+   "escribio": {
+    "alta": [
+     "Pipelindo",
+     "1538347541807104020"
+    ]
+   }
+  },
+  {
+   "id": "f715fbfbfa",
+   "tipo": "Nombre desconocido",
+   "sec": "OLIMTRICA · WOF · 12/11 · #702",
+   "que": "¿Quién es «Wil»?",
+   "r": "Es alguien nuevo: alta con su cuenta 524743091165462557",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con su Discord (524743091165462557)",
+   "t": 1796145046942,
+   "filas": [
+    1661
+   ],
+   "variantes": [
+    "Wil"
+   ],
+   "escribio": {
+    "alta": [
+     "Wil",
+     "524743091165462557"
+    ]
+   }
+  },
+  {
+   "id": "1b949507b0",
+   "tipo": "Nombre desconocido",
+   "sec": "(sin titulo) · SGR · 14/11 · #705",
+   "que": "¿Quién es «KILLO 🇦🇷»?",
+   "r": "Es alguien nuevo: alta con su cuenta 528945269782478849",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con su Discord (528945269782478849)",
+   "t": 1796145046942,
+   "filas": [
+    1676
+   ],
+   "variantes": [
+    "KILLO 🇦🇷"
+   ],
+   "escribio": {
+    "alta": [
+     "KILLO",
+     "528945269782478849"
+    ]
+   }
+  },
+  {
+   "id": "9a569d8ce4",
+   "tipo": "Nombre desconocido",
+   "sec": "ESPECIAL HALLOWEEN · WOF · 11/11 · #709",
+   "que": "¿Quién es «Afinnpapa»? (también escrito «AfinnPapa», «AfinnPapa 🏆»)",
+   "r": "Es alguien nuevo: alta con su cuenta 1533933094673973260",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con su Discord (1533933094673973260)",
+   "t": 1796145046942,
+   "filas": [
+    1701,
+    1725,
+    1726
+   ],
+   "variantes": [
+    "Afinnpapa",
+    "AfinnPapa",
+    "AfinnPapa 🏆"
+   ],
+   "escribio": {
+    "alta": [
+     "Afinnpapa",
+     "1533933094673973260"
+    ]
+   }
+  },
+  {
+   "id": "76c101ae27",
+   "tipo": "Nombre desconocido",
+   "sec": "ESPECIAL HALLOWEEN · WOF · 11/11 · #709",
+   "que": "¿Quién es «Bohemico»?",
+   "r": "Es alguien nuevo: alta con su cuenta 612743266257076274",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con su Discord (612743266257076274)",
+   "t": 1796145046942,
+   "filas": [
+    1702
+   ],
+   "variantes": [
+    "Bohemico"
+   ],
+   "escribio": {
+    "alta": [
+     "Bohemico",
+     "612743266257076274"
+    ]
+   }
+  },
+  {
+   "id": "3c403006ce",
+   "tipo": "Nombre desconocido",
+   "sec": "ME QUISIERA MORIR PERO NO MULTIVERSE VOL.1 · WOF · 18/10 · #716",
+   "que": "¿Quién es «rudra»?",
+   "r": "Es alguien nuevo: alta con su cuenta 624994696565096488",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con su Discord (624994696565096488)",
+   "t": 1796145046942,
+   "filas": [
+    1758
+   ],
+   "variantes": [
+    "rudra"
+   ],
+   "escribio": {
+    "alta": [
+     "rudra",
+     "624994696565096488"
+    ]
+   }
+  },
+  {
+   "id": "1af2f12a4e",
+   "tipo": "Nombre desconocido",
+   "sec": "World Of Free EVENT · WOF · 21/10 · #717",
+   "que": "¿Quién es «Blurryface»?",
+   "r": "Es alguien nuevo: alta con su cuenta 409590399779471360",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con su Discord (409590399779471360)",
+   "t": 1796145046942,
+   "filas": [
+    1761
+   ],
+   "variantes": [
+    "Blurryface"
+   ],
+   "escribio": {
+    "alta": [
+     "Blurryface",
+     "409590399779471360"
+    ]
+   }
+  },
+  {
+   "id": "ef0317534c",
+   "tipo": "Nombre desconocido",
+   "sec": "DUPLAZO · WOF · 13/11 · #703",
+   "que": "¿Quién es «Cardan»?",
+   "r": "Es alguien nuevo: alta con su cuenta 750181400958730408",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con su Discord (750181400958730408)",
+   "t": 1796145046942,
+   "filas": [
+    1916
+   ],
+   "variantes": [
+    "Cardan"
+   ],
+   "escribio": {
+    "alta": [
+     "Cardan",
+     "750181400958730408"
+    ]
+   }
+  },
+  {
+   "id": "f48ef844a6",
+   "tipo": "Nombre desconocido",
+   "sec": "qcyo rapeen 17 · FFA · 23/11 · #681",
+   "que": "¿Quién es «Funk🇦🇷»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796145046942,
+   "filas": [
+    1574
+   ],
+   "variantes": [
+    "Funk🇦🇷"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "a5d28bf9f8",
+   "tipo": "Nombre desconocido",
+   "sec": "qcyo rapeen 17 · FFA · 23/11 · #681",
+   "que": "¿Quién es «Funk🇻🇪»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796145046942,
+   "filas": [
+    1575
+   ],
+   "variantes": [
+    "Funk🇻🇪"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "7bd61884a5",
+   "tipo": "Nombre desconocido",
+   "sec": "(sin titulo) · SGR · 20/10 · #701",
+   "que": "¿Quién es «MOTOR V8 & 🇨🇴»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796145046942,
+   "filas": [
+    1653
+   ],
+   "variantes": [
+    "MOTOR V8 & 🇨🇴"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "959d28b245",
+   "tipo": "Nombre desconocido",
+   "sec": "DUPLAZO · WOF · 13/11 · #703",
+   "que": "¿Quién es «Aritmetrico & 1200»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796145046942,
+   "filas": [
+    1663
+   ],
+   "variantes": [
+    "Aritmetrico & 1200"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "619e176574",
+   "tipo": "Nombre desconocido",
+   "sec": "DUPLAZO · WOF · 13/11 · #703",
+   "que": "¿Quién es «Cardan & Deikka»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796145046942,
+   "filas": [
+    1666
+   ],
+   "variantes": [
+    "Cardan & Deikka"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "233e4220ab",
+   "tipo": "Nombre desconocido",
+   "sec": "DUPLAZO · WOF · 13/11 · #703",
+   "que": "¿Quién es «Respiracion & Afinn»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796145046942,
+   "filas": [
+    1670
+   ],
+   "variantes": [
+    "Respiracion & Afinn"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "a4f2a73a1e",
+   "tipo": "Nombre desconocido",
+   "sec": "DUPLAZO · WOF · 13/11 · #703",
+   "que": "¿Quién es «Nebu & Kixxy»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796145046942,
+   "filas": [
+    1708
+   ],
+   "variantes": [
+    "Nebu & Kixxy"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "011946b7d0",
+   "tipo": "Nombre desconocido",
+   "sec": "World Of Free EVENT · WOF · 21/10 · #717",
+   "que": "¿Quién es «1200 & Blurryface»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796145046942,
+   "filas": [
+    1760
+   ],
+   "variantes": [
+    "1200 & Blurryface"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "7d6427a35e",
+   "tipo": "Nombre desconocido",
+   "sec": "World Of Free EVENT · WOF · 21/10 · #717",
+   "que": "¿Quién es «Kris’s»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796145046942,
+   "filas": [
+    1762
+   ],
+   "variantes": [
+    "Kris’s"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "bea94bf2f9",
+   "tipo": "Nombre desconocido",
+   "sec": "World Of Free EVENT · WOF · 21/10 · #717",
+   "que": "¿Quién es «Panchoc & darnbless»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796145046942,
+   "filas": [
+    1763
+   ],
+   "variantes": [
+    "Panchoc & darnbless"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "24dd5f157f",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién es «Afinn & Lvl»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796145046942,
+   "filas": [
+    1785
+   ],
+   "variantes": [
+    "Afinn & Lvl"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "c1c7c88185",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién es «Trot & Martines»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796145046942,
+   "filas": [
+    1787
+   ],
+   "variantes": [
+    "Trot & Martines"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "5a57006ee1",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién es «penescrotopene & lvl & Afinnpapa»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796145046942,
+   "filas": [
+    1788
+   ],
+   "variantes": [
+    "penescrotopene & lvl & Afinnpapa"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "98b963f7db",
+   "tipo": "Nombre desconocido",
+   "sec": "(sin titulo) · SGR · 20/10 · #701",
+   "que": "¿Quién es «MOTOR V8»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796145046942,
+   "filas": [
+    1911
+   ],
+   "variantes": [
+    "MOTOR V8"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "0b8b03ee75",
+   "tipo": "Nombre desconocido",
+   "sec": "DUPLAZO · WOF · 13/11 · #703",
+   "que": "¿Quién es «Calis»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796145046942,
+   "filas": [
+    1914
+   ],
+   "variantes": [
+    "Calis"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "22cddca88c",
+   "tipo": "Nombre desconocido",
+   "sec": "DUPLAZO · WOF · 13/11 · #703",
+   "que": "¿Quién es «Carda»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796145046942,
+   "filas": [
+    1915
+   ],
+   "variantes": [
+    "Carda"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "97d7c134a2",
+   "tipo": "Nombre desconocido",
+   "sec": "DUPLAZO · WOF · 13/11 · #703",
+   "que": "¿Quién es «Daikka»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796145046942,
+   "filas": [
+    1917
+   ],
+   "variantes": [
+    "Daikka"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "bd43c61eed",
+   "tipo": "Nombre desconocido",
+   "sec": "DUPLAZO · WOF · 13/11 · #703",
+   "que": "¿Quién es «Deika»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796145046942,
+   "filas": [
+    1918
+   ],
+   "variantes": [
+    "Deika"
+   ],
+   "escribio": {}
   }
  ],
  "deshechas": [

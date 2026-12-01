@@ -1161,6 +1161,9 @@
   [467, "13/10", "FFA", "final", "Colesito", "OG", "Colesito", "OG"],
   [489, "19/10", "FFA", "cuartos", "Colesito", "Izaya", "Colesito", "Izaya"],
   [489, "19/10", "FFA", "cuartos", "Vandu", "Trot", "Vandu", "Trot"],
+  [563, "02/11", "FFA", "semifinales", "PRAISERIZA", "Makmah", "PRAISERIZA", "Makmah", "ganador según #veredictos"],
+  [563, "02/11", "FFA", "cuartos", "Vandu", "crakero", "Vandu", "crakero", "ganador: ✅ Decidir"],
+  [563, "02/11", "FFA", "final", "Six", "PRAISERIZA", "Six", "PRAISERIZA", "final: ✅ Decidir (Dlx eligió a ojos de tailandia🇹🇭; el otro finalista lo dice la llave)"],
   [363, "22/09", "SR", "cuartos", "Six", "MCO", "Six", "MCO"],
   [363, "22/09", "SR", "cuartos", "Polosport", "Juanpa", "Polosport", "Juanpa"],
   [363, "22/09", "SR", "cuartos", "Luzzano", "MAXIMILIANO CALVO", "Luzzano", "MAXIMILIANO CALVO"],
@@ -1948,9 +1951,6 @@
   [737, "30/11", "FFA", "cuartos", "Oasis", "EIDP", "Oasis", "EIDP"],
   [737, "30/11", "FFA", "semifinales", "Six", "Gus", "Six", "Gus", "Walk-in 1: six; Walk-in 1: gus 🇺🇾"],
   [737, "30/11", "FFA", "semifinales", "Oasis", "Provenza", "Oasis", "Provenza"],
-  [737, "30/11", "FFA", "final", "Oasis", "Six", "Oasis", "Six"],
-  [563, "02/11", "FFA", "semifinales", "PRAISERIZA", "Makmah", "PRAISERIZA", "Makmah", "ganador según #veredictos"],
-  [563, "02/11", "FFA", "cuartos", "Vandu", "crakero", "Vandu", "crakero", "ganador: ✅ Decidir"],
-  [563, "02/11", "FFA", "final", "Six", "PRAISERIZA", "Six", "PRAISERIZA", "final: ✅ Decidir (Dlx eligió a ojos de tailandia🇹🇭; el otro finalista lo dice la llave)"]
+  [737, "30/11", "FFA", "final", "Oasis", "Six", "Oasis", "Six"]
  ]
 }
