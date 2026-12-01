@@ -1,6 +1,244 @@
 {
  "_leeme": "Las redes de los socios para Publicaciones (bot/redes_socios.py): lo último leído de Instagram de cada uno y quién lo apagó en su panel. Lo de YouTube sale de datos/videos.json.",
  "apagados": [],
- "ig": {},
- "sin_permiso": "2026-12-01T02:32:21Z"
+ "ig": {
+  "ACAD": {
+   "estado": "personal",
+   "h": "lacrew.renovacion.02",
+   "posts": [],
+   "visto": "2026-12-01T06:01:57Z"
+  },
+  "CH": {
+   "estado": "ok",
+   "h": "cypherhood.rap",
+   "posts": [
+    {
+     "corto": false,
+     "img": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/774513568_18195029035384482_6784402422150486020_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=qh4TfQFKCA0Q7kNvwFI3RGR&_nc_oc=AdqHP5JZbYFrGqYTcEoS99Sps3GQNNH2WN61QsfXpxd7pbTfVq4LBzBqxKLDWOTm2mU&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=LIiFseSmXP-a-C1g5MQK5g&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQVghYdRbbzKb7-7hrJLb5A3dftb9V-uZIkYaen7mDoKkQ&oe=6B1444DB",
+     "pid": "17942731656299084",
+     "red": "ig",
+     "sv": "CH",
+     "t": "2026-08-14T00:45:39Z",
+     "tipo": "svred",
+     "tit": "🔥 **CAMPEÓN DE ON FIRE BARS** 🔥",
+     "url": "https://www.instagram.com/p/DcADgy3M3n9/"
+    },
+    {
+     "corto": true,
+     "img": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/759373247_18193332727384482_8534701430147462399_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=ZS9e1wK7gP0Q7kNvwFgeOsv&_nc_oc=AdqwSkmLmTIlqdDqMyvrx5LgP8qOqZxBIkC9kcThGjLaVpXPjEzdBWdOXmz1Upqv7iM&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=LIiFseSmXP-a-C1g5MQK5g&_nc_tpa=Q5bMBQIRbKc2I5zTHXnaMcP-ChvV_WhbsXD-AL0EeX-0FRe5OOugOmmLR026_Gv2W7c17bmXw_JBHY65vA&_nc_ct=RQosPBUKFQQAAAA&oh=00_AQWRvfRiQRUkUoC7F9492iDYc9DSvsEIhr8IW_CxT8I4uQ&oe=6B141DD9",
+     "pid": "17949841383225143",
+     "red": "ig",
+     "sv": "CH",
+     "t": "2026-07-29T18:06:40Z",
+     "tipo": "svred",
+     "tit": "🇨🇱 METANOIA TRAE EL FUEGO DESDE CHILE 🎧🔥",
+     "url": "https://www.instagram.com/reel/DbYt3agJb9s/"
+    },
+    {
+     "corto": true,
+     "img": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/758427477_18193241713384482_6430049744354015541_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=spsbz4M-pT8Q7kNvwHA0HjI&_nc_oc=AdrZ5RJzLCFigCSZ8bCYVehveQsSnMOkdUHP8wY6Bf8kNLmuHSgPVyoG8-w_LwgObb0&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=LIiFseSmXP-a-C1g5MQK5g&_nc_tpa=Q5bMBQL0Z2N1vQaokT17eA5cs-EsC04wSK9UNpskrArR6ffWynRrhITc4UwAgrzQlQhLX18ZGfQ3mjpJ8g&_nc_ct=RQosPBUKFQQAAAA&oh=00_AQVNPf1JPR5WjfYOtTPVpeeF5JOpuVHtXs8Qa97AUFpv5A&oe=6B142682",
+     "pid": "17901452496533359",
+     "red": "ig",
+     "sv": "CH",
+     "t": "2026-07-28T22:12:43Z",
+     "tipo": "svred",
+     "tit": "🇦🇷 PASKAR TRAE EL FUEGO DESDE ARGENTINA 🎧🔥",
+     "url": "https://www.instagram.com/reel/DbWlPgmJG-F/"
+    },
+    {
+     "corto": true,
+     "img": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/753503244_18192648940384482_4713277345555513956_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=BNkKEls6wpYQ7kNvwFudEiV&_nc_oc=AdqQbHlFdwR7p9jrdKcqbyACBpBZEfavy_p0s5T6cULTMDjCDjiZXfmA59h3D-KNOS0&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=LIiFseSmXP-a-C1g5MQK5g&_nc_tpa=Q5bMBQLS7U6k8P8ki1iYO8up3gztfajaHXw9U04Nd7myUMStvgxFVhbCU6Jk41lRWvcH465JhthKmJFfDA&_nc_ct=RQosPBUKFQQAAAA&oh=00_AQVCEpJD-e4uvM1XeXmQTCfhd4wlmCGlnOs0iohwGFZjXg&oe=6B1420EC",
+     "pid": "18115470961908849",
+     "red": "ig",
+     "sv": "CH",
+     "t": "2026-07-23T14:28:44Z",
+     "tipo": "svred",
+     "tit": "🇨🇱 MASINO TRAE EL FUEGO DESDE CHILE 🎧🔥",
+     "url": "https://www.instagram.com/reel/DbI4MtJOO9C/"
+    },
+    {
+     "corto": true,
+     "img": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/728762149_18192574867384482_6352949795573597012_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=IYIY5pONjGcQ7kNvwF0Vfln&_nc_oc=AdoV-Ufbh1jCcs14hDxf0lGX_GC0nJNW_pRnMTScvPJSU5t3I37jEJPfSjmcD56iEUQ&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=LIiFseSmXP-a-C1g5MQK5g&_nc_tpa=Q5bMBQJMT--Xs6RFGEUsiLQYEGSD1xGnbag8-AB54mMrMi8ycuA8z1C0s2s2i5b1dQCr4VAxBADZ2tMHQQ&_nc_ct=RQosPBUKFQQAAAA&oh=00_AQVE4oURfzBSCLZ57Q-bt0r-zN4dIqOXzkGjn-QNSBqH5g&oe=6B1446F3",
+     "pid": "18103340960173814",
+     "red": "ig",
+     "sv": "CH",
+     "t": "2026-07-22T22:41:54Z",
+     "tipo": "svred",
+     "tit": "🇨🇱 IRENKO CON PURA CALIDAD ✍️🌪️",
+     "url": "https://www.instagram.com/reel/DbHL3vApHan/"
+    },
+    {
+     "corto": true,
+     "img": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/753225300_18192464998384482_5563458145830600920_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=GWQ-alTv6yQQ7kNvwEQHdgI&_nc_oc=Adq5HeDnQY-CABjKjjyQOC-8DsHegLNI90q_F7BP70POZNZj8OqQZpOUpgERGMJcSUE&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=LIiFseSmXP-a-C1g5MQK5g&_nc_tpa=Q5bMBQKcZ6CtQlaIZTzAsM8piLUayfRFTg4GivBteJkjlqI5dEc5GcmveNCpqSfaCenqeLYN-Ra0M8KzmQ&_nc_ct=RQosPBUKFQQAAAA&oh=00_AQWVicLDyai7MFjILT4ZOxyVVWqHWCo9rIfiHKaUwd2HiQ&oe=6B14325F",
+     "pid": "18089213210119783",
+     "red": "ig",
+     "sv": "CH",
+     "t": "2026-07-21T22:28:30Z",
+     "tipo": "svred",
+     "tit": "🇪🇸 MADD DOGG TRAE EL PESO DEL ESTILO DESDE ESPAÑA 🎧🔥",
+     "url": "https://www.instagram.com/reel/DbElknEO3ka/"
+    }
+   ],
+   "visto": "2026-12-01T06:01:57Z"
+  },
+  "FFA": {
+   "estado": "personal",
+   "h": "freestyleforall_",
+   "posts": [],
+   "visto": "2026-12-01T06:01:57Z"
+  },
+  "FFS": {
+   "estado": "personal",
+   "h": "freestylefutureseries",
+   "posts": [],
+   "visto": "2026-12-01T06:01:57Z"
+  },
+  "FRZ": {
+   "estado": "ok",
+   "h": "fzdiscord",
+   "posts": [
+    {
+     "corto": true,
+     "img": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/932619687_18080832263738724_4086923208525177706_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=0E5Iux3S_9UQ7kNvwGWu7hv&_nc_oc=AdrCYvKEMhXndV4SXAAmmPS4E8tId9YjFKKext3FdSHG842H-P0B_79VPml-gZGxY2E&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=ezLaEoaIMxVbu65S1VQqLQ&_nc_tpa=Q5bMBQIGXOUgRLlg8aHXyRCGBHtNJOsd_EcT1EdwMvML_2_nXILGoALxwVvCyldTCC5hMTJfbz_f4UQq7A&_nc_ct=RQosPBUKFQ4AAAA&oh=00_AQWAqcvaWnRnAaKwief8qQPuJi0OgvHgLb0xKdH6S_wzBw&oe=6B143926",
+     "pid": "18100736480557543",
+     "red": "ig",
+     "sv": "FRZ",
+     "t": "2026-11-30T07:44:16Z",
+     "tipo": "svred",
+     "tit": "📚 RAGNA Y JUASMIO CALIENTAN MOTORES EN LA PRIMERA JORNADA",
+     "url": "https://www.instagram.com/reel/DgW5NRSsRLV/"
+    },
+    {
+     "corto": true,
+     "img": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/934105317_18080523134738724_2873231623238660884_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=p9L4DYW01hIQ7kNvwFAoymi&_nc_oc=Adoc27dG1prBK_ZiOc4dyJZzX6jBbc2KovWsmddSr0DtzTI9bNkLkjpjYMooA3a3P3A&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=ezLaEoaIMxVbu65S1VQqLQ&_nc_tpa=Q5bMBQKyrD2yl7reGINeqgz-egNarFAoLq4l3KD31Qp99plu25gPomNDZJb-J4Tedq-cSEg93B-0uiRHOw&_nc_ct=RQosPBUKFQ4AAAA&oh=00_AQU78-PszYE3Phg6VjZjnuKCWkA4TzMfQuX1aVv4eguowQ&oe=6B1421DF",
+     "pid": "18504835726106052",
+     "red": "ig",
+     "sv": "FRZ",
+     "t": "2026-11-27T14:16:18Z",
+     "tipo": "svred",
+     "tit": "🤯¿LA MEJOR RESPUESTA DE LA JORNADA?",
+     "url": "https://www.instagram.com/reel/DgP3vYjRTUT/"
+    },
+    {
+     "corto": true,
+     "img": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/932285848_18080516075738724_6982381545227543866_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=cN-7pnPoEVwQ7kNvwGf-rKJ&_nc_oc=AdqF_tDG7MaLAueSAuyZGKU4rBj7q-RG3gEQsl3FhhO9iO-XlIkSZOyvZz4sNtN6xvc&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=ezLaEoaIMxVbu65S1VQqLQ&_nc_tpa=Q5bMBQLoJlbXVWn5yOi2qx9o8kXib260KD_-cZcR5-ZYcH5l6eDxrYe7KmMquj2XJxXA5qseecHh2cU2wg&_nc_ct=RQosPBUKFQ4AAAA&oh=00_AQV8pE5CtVAK2S2usftR11C-nMJSfXLO-It4tUDlH1HnRQ&oe=6B142377",
+     "pid": "17919232653540458",
+     "red": "ig",
+     "sv": "FRZ",
+     "t": "2026-11-27T13:07:57Z",
+     "tipo": "svred",
+     "tit": "💪 PEGANDO CON DUREZA",
+     "url": "https://www.instagram.com/reel/DgPv-Hhx4dN/"
+    },
+    {
+     "corto": true,
+     "img": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/931824114_18080514581738724_7029965930017037764_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=iTzFk6XywWMQ7kNvwF6jrgx&_nc_oc=AdoTQw-oNotteCpJ-goROoBAhj06FGLFszubAy1HFuD1pW35MWROBLQQubkKSQxLgRc&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=ezLaEoaIMxVbu65S1VQqLQ&_nc_tpa=Q5bMBQLdqyj-128oGvsWsZZ6kglqBkCBiYG7ryfNAMUb9l6TL6Tr446gWhK5_wu-30nhqva_hpUykMEo9w&_nc_ct=RQosPBUKFQ4AAAA&oh=00_AQX22cwhSICs9ZyIgaR6WZq1-HyYTQpNiSVolG_LwZhLkA&oe=6B142A2C",
+     "pid": "18172991479467941",
+     "red": "ig",
+     "sv": "FRZ",
+     "t": "2026-11-27T12:51:13Z",
+     "tipo": "svred",
+     "tit": "💥 ASÍ RESPONDE UNA LEYENDA",
+     "url": "https://www.instagram.com/reel/DgPuEU3x25k/"
+    },
+    {
+     "corto": false,
+     "img": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/927316559_18079902560738724_9046052107171770389_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=qVFNVw6cwa8Q7kNvwF8cMjp&_nc_oc=AdprpgbeH70Si0jqmniP73rkR98B6I4wUfdTgUsc6JS5X6oucNRC8XJkrIYKyQ8fa7Q&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=ezLaEoaIMxVbu65S1VQqLQ&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQXUdSKHh_uavU2SLaeOnADusE2H0vC95HKQ0KScXS8Xdw&oe=6B141FEC",
+     "pid": "18356886802264007",
+     "red": "ig",
+     "sv": "FRZ",
+     "t": "2026-11-22T05:58:58Z",
+     "tipo": "svred",
+     "tit": "Ceko 🆚 Dynoco: ¡Batallón en el estreno de la temporada! 🔥",
+     "url": "https://www.instagram.com/p/DgCG8U5xV4D/"
+    },
+    {
+     "corto": false,
+     "img": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/918897482_18079818797738724_1863845527342825184_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=SNnUToYdiq8Q7kNvwFzsgAq&_nc_oc=AdotFoM1PCtYAl3doW-kxNj21JqOUpcMK2tYAM6PstC-ksnOITpQ6-NUAnV9jhl41TA&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=ezLaEoaIMxVbu65S1VQqLQ&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQVmvGdEERmVQM0vN595hq4l0dZInc_ckoBNXxeUHkZphw&oe=6B1439FB",
+     "pid": "18102779717425336",
+     "red": "ig",
+     "sv": "FRZ",
+     "t": "2026-11-21T13:34:01Z",
+     "tipo": "svred",
+     "tit": "🚨 UNA REVANCHA CON MUCHO DE POR MEDIO",
+     "url": "https://www.instagram.com/p/DgAWRbPugY1/"
+    }
+   ],
+   "visto": "2026-12-01T06:01:57Z"
+  },
+  "SR": {
+   "estado": "ok",
+   "h": "snakerap_freestyle",
+   "posts": [
+    {
+     "corto": false,
+     "img": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/786828024_18106348472582327_1759298528966882828_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=QHA5GEgjXYgQ7kNvwH9oM4C&_nc_oc=AdrRklkVMr_Yt6vDU4d___MAH8aYb0vfVrSqwJXNIzy9qdKN5lb86LhX9y9lDzPa_jI&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=40GMbli0co4ul0SDG3vXyQ&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQUlce2Bh4uPiMnNSCnuoSq66fuTyAY0onXh4iFB-PLIzA&oe=6B142365",
+     "pid": "17926698723409128",
+     "red": "ig",
+     "sv": "SR",
+     "t": "2026-08-24T16:44:02Z",
+     "tipo": "svred",
+     "tit": "☁️ EL HOMBRE QUE FUE MÁS GRANDE QUE LOS DIOSES ☁️",
+     "url": "https://www.instagram.com/p/Dcbg7DCx7Ol/"
+    },
+    {
+     "corto": false,
+     "img": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/779084726_18105833801582327_3828002782011863229_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=cVMCED3ddjkQ7kNvwENzYQ1&_nc_oc=AdodBcoCRO3FQYLRPyq5UgJ1ioVgapBXtXKf-ZoSqJwYGmOy9fBriq-O3pRrAbjN_nY&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=40GMbli0co4ul0SDG3vXyQ&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQV40rDJ8L47-_vm7ZxmjzleV6WQm-mvIQ6tQYLROdK3cQ&oe=6B143E70",
+     "pid": "18092321966642036",
+     "red": "ig",
+     "sv": "SR",
+     "t": "2026-08-20T20:22:24Z",
+     "tipo": "svred",
+     "tit": "🇨🇴 EL HOMBRE QUE ROMPIÓ UNIVERSOS Y ESTADISTICAS 🇨🇴",
+     "url": "https://www.instagram.com/p/DcRms1KyYrw/"
+    },
+    {
+     "corto": false,
+     "img": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/780127047_18105670634582327_7579835339587984720_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=Uu-IgqD3x30Q7kNvwEhW8S8&_nc_oc=AdqnBZq6inb-m0e3ELt8SZ7kZ8U4OzIgZoOhW0vvmuoVQmtDIJ4hV4BuoYiF2MBzdWQ&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=40GMbli0co4ul0SDG3vXyQ&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQVu8j3VUakUJTSSKD7RlU-n15xBfasy3nywtQf85zCF9w&oe=6B1440A5",
+     "pid": "18618950488008805",
+     "red": "ig",
+     "sv": "SR",
+     "t": "2026-08-19T15:58:31Z",
+     "tipo": "svred",
+     "tit": "👁️ EL HOMBRE QUE VOLVIÓ POR LA QUE LE FALTABA 👁️",
+     "url": "https://www.instagram.com/p/DcOj11NN9t8/"
+    },
+    {
+     "corto": false,
+     "img": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/673781019_18089452670582327_5066941487163157314_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=SI8GNDmon68Q7kNvwG2j5YA&_nc_oc=AdqQ6kWSV9u-5keVDGcjyEncqDtsSgL6jj6nweBo7FgKaEf8XwmjZMptowrmrFjtzHQ&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=40GMbli0co4ul0SDG3vXyQ&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQWV49G5JQnnHiupFoYJZBYyaxMtOXa9eqzp71CF_hjVow&oe=6B144793",
+     "pid": "18078261707550181",
+     "red": "ig",
+     "sv": "SR",
+     "t": "2026-04-22T15:13:41Z",
+     "tipo": "svred",
+     "tit": "🐍 SNAKE INSIGNIA RENOVADA 🐍",
+     "url": "https://www.instagram.com/p/DXcD4cWkRxr/"
+    },
+    {
+     "corto": false,
+     "img": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/653122269_18085001159582327_7285368153239998973_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=z1LBkRN2Y2sQ7kNvwH5FtQ2&_nc_oc=AdrdcPFxXitNeuvtPlxUZ9sUO2PUhUubGlGe8uxoMRq15wU92eiW8JESqFWvutwpMvY&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=40GMbli0co4ul0SDG3vXyQ&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQUYNr-XmbJb3FNvNkgc3_0bX0BKX--lh4hj8F53BK3Ltg&oe=6B1442F3",
+     "pid": "18572767681004509",
+     "red": "ig",
+     "sv": "SR",
+     "t": "2026-03-17T18:32:27Z",
+     "tipo": "svred",
+     "tit": "EL BICAMPEÓN DE LOS DIOSES 🐉👑🔥",
+     "url": "https://www.instagram.com/p/DV_uHw7kfbl/"
+    },
+    {
+     "corto": false,
+     "img": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/652774969_18084857861582327_2411855333333207235_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=sl_jUCsiARwQ7kNvwHsws08&_nc_oc=AdrwUWqO_XwGa2crY4ugFqVsTh7NrDraWSxVIVl_E54fIluDGDmEG1p8FMkw1rnUOoA&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=40GMbli0co4ul0SDG3vXyQ&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQVLmGwr_WyGkqG8co4nnlSpIEmjGpje6uoXpgOzXlzvfw&oe=6B142A91",
+     "pid": "18118686052719353",
+     "red": "ig",
+     "sv": "SR",
+     "t": "2026-03-16T14:31:25Z",
+     "tipo": "svred",
+     "tit": "ROAD 🇪🇸 CAMPEÓN DE LA COPA FEDERACIÓN 🏆 ASCENSO PERFECTO 🐍🔥",
+     "url": "https://www.instagram.com/p/DV8uASXkbty/"
+    }
+   ],
+   "visto": "2026-12-01T06:01:57Z"
+  }
+ },
+ "sin_permiso": null
 }
