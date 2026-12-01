@@ -8101,7 +8101,7 @@
   "raw": "Marcos",
   "cc": "es",
   "sv": "CEU",
-  "crew": "",
+  "crew": "METRICOS",
   "discord_id": "1294600140815990858",
   "verificado": true,
   "ev": 11,
@@ -8134,6 +8134,7 @@
   "arc_pais": 69,
   "pos_sv": "",
   "arc_sv": 0,
+  "pos_crew": "1/5",
   "tg_c": {
    "bestia": 2,
    "clasico": 4,
@@ -19037,7 +19038,7 @@
   "arc_pais": 38,
   "pos_sv": "111/177",
   "arc_sv": 38,
-  "pos_crew": "1/4",
+  "pos_crew": "2/5",
   "tg_c": {
    "bestia": 1,
    "clasico": 2,
@@ -20930,7 +20931,7 @@
   "arc_pais": 31,
   "pos_sv": "",
   "arc_sv": 0,
-  "pos_crew": "2/4",
+  "pos_crew": "3/5",
   "tg_c": {
    "bestia": 1,
    "clasico": 3,
@@ -23147,7 +23148,7 @@
   "arc_pais": 29,
   "pos_sv": "133/177",
   "arc_sv": 25,
-  "pos_crew": "3/4",
+  "pos_crew": "4/5",
   "tg_c": {
    "clasico": 1,
    "riv": 2
@@ -41057,7 +41058,7 @@
   "arc_pais": 20,
   "pos_sv": "176/177",
   "arc_sv": 1,
-  "pos_crew": "4/4",
+  "pos_crew": "5/5",
   "nac": {
    "evn": 0,
    "evi": 1,
