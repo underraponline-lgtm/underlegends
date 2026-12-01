@@ -32,8 +32,8 @@ const DIA = 86400000;
 const enlaceCrew = (id) => '#/crew/' + encodeURIComponent(id);
 const ENTRA = { abierta: ['Abierta', 'Entra quien quiera'], pedido: ['Con pedido', 'El Líder acepta'], invitacion: ['Por invitación', 'Sólo si te invitan'] };
 // qué tan viva está: por cuántos de la crew jugaron esta semana y cuándo jugó el último
-const ACT = [['Dormida', 'Nadie jugó en las últimas 3 semanas'], ['Tranquila', 'Jugaron en las últimas 3 semanas'],
-  ['Activa', 'Alguien jugó esta semana'], ['Muy activa', 'Jugaron 3 o más esta semana']];
+const ACT = [['Dormida', 'Nadie compitió en las últimas 3 semanas'], ['Tranquila', 'Compitieron en las últimas 3 semanas'],
+  ['Activa', 'Alguien compitió esta semana'], ['Muy activa', 'Compitieron 3 o más esta semana']];
 
 const FILTROS = [['', 'Todas'], ['lugar', 'Te aceptan'], ['abiertas', 'Abiertas'], ['activas', 'Activas'], ['conozco', 'Con gente que sigues'],
   ['servidor', 'De tu servidor'], ['pais', 'De tu país'], ['nuevas', 'Nuevas']];
@@ -104,7 +104,7 @@ export function CrewsPagina({ liga, dc, qs }) {
           <div className="crw-cab-tx" data-tuto="crw-cab">
             <span className="tag">CREWS · {liga.temp}</span>
             <h1 className="hero-ev largo">Crews</h1>
-            <p className="hero-p">{num(xs.length)} crews · {num(enCrews)} raperos · los tiers suben y bajan cada lunes{jugaronSem ? ' · ' + (jugaronSem === 1 ? '1 ya jugó' : jugaronSem + ' ya jugaron') + ' esta semana' : ''}</p>
+            <p className="hero-p">{num(xs.length)} crews · {num(enCrews)} raperos · los tiers suben y bajan cada lunes{jugaronSem ? ' · ' + (jugaronSem === 1 ? '1 ya compitió' : jugaronSem + ' ya compitieron') + ' esta semana' : ''}</p>
             {/* ⬆️ «Fundar una crew» arriba de todo (Dlx, 16/11/2026: «que aparezca más arriba») */}
             <div className="crw-cta">
               {!dc || (!mia && miaNo) ? <button type="button" className="btn verde" onClick={accion.entrar}>{dc ? 'Entrar de nuevo con Discord' : 'Entrar con Discord'}</button>
@@ -165,14 +165,14 @@ export function CrewsPagina({ liga, dc, qs }) {
             <SemanaPasada xs={xs} T={T} />
             {solas.length ? (
               <section className="crw-caja" aria-labelledby="crw-solas-h">
-                <div className="crw-tit"><h2 id="crw-solas-h">Buscan su 2.º</h2><small>fundaron su crew y juegan solos</small></div>
+                <div className="crw-tit"><h2 id="crw-solas-h">Buscan su 2.º</h2><small>fundaron su crew y compiten solos</small></div>
                 <ul className="crw-solas">{solas.map((x) => {
                   const f = x.filas[0];
                   return (
                     <li key={x.c.id} className="crw-sola">
                       <a href={enlaceCrew(x.c.id)} className="crw-sola-a"><CrewCirculo c={{ logo: x.logo, crew: x.c.nombre }} cls="crw-logo chico" />
                         <b>{limpio(x.c.nombre)}</b></a>
-                      <small>{f ? limpio(f.n) + (x.jugaron ? ' jugó esta semana' : ' jugó hace poco') + (f.pos ? ' · #' + f.pos + ' de la Liga' : '') : 'Su fundador juega'}</small>
+                      <small>{f ? limpio(f.n) + (x.jugaron ? ' compitió esta semana' : ' compitió hace poco') + (f.pos ? ' · #' + f.pos + ' de la Liga' : '') : 'Su fundador compite'}</small>
                       <Unirme x={x} dc={dc} mia={mia} texto="Ser el 2.º" />
                     </li>
                   );
@@ -219,7 +219,7 @@ function CartaCrew({ liga, x, T, dc, mia }) {
         </div>
         <div className="crw-semana-c">
           <Anillo pct={pct} tam={58} grosor={7}><b>{pct}%</b></Anillo>
-          <span><b>{x.jugaron} de {x.ks.length}</b> {x.jugaron === 1 ? 'jugó' : 'jugaron'} esta semana.
+          <span><b>{x.jugaron} de {x.ks.length}</b> {x.jugaron === 1 ? 'compitió' : 'compitieron'} esta semana.
             {x.deMiPais ? <><br />🤝 {x.deMiPais === 1 ? '1 de tu país' : x.deMiPais + ' de tu país'} adentro</> : null}</span>
         </div>
         <div className="crw-pie">
@@ -243,7 +243,7 @@ function FilaCrew({ liga, x, T, dc, mia, onVer }) {
       </button>
       <TierChip n={x.tier} T={T} chico />
       <span className="crw-fila-d"><b>{x.ks.length}</b>/{x.max}<small>gente</small></span>
-      <span className="crw-fila-d"><b>{x.jugaron}</b><small>{x.jugaron === 1 ? 'jugó' : 'jugaron'}</small></span>
+      <span className="crw-fila-d"><b>{x.jugaron}</b><small>{x.jugaron === 1 ? 'compitió' : 'compitieron'}</small></span>
       <span className="crw-fila-b"><Unirme x={x} dc={dc} mia={mia} /></span>
     </div>
   );
@@ -269,7 +269,7 @@ function TablaSemana({ liga, xs, T, onComo, como }) {
         return (
           // (el tutorial señala el primer tier, no la tabla entera: 19/11/2026)
           <div key={i} className="crw-tz" data-tuto={nt === 0 ? 'crw-semana' : undefined}>
-            <div className="crw-tz-h"><TierChip n={i} T={T} chico /><small>{T.sube[i] ? 'suben con ' + num(T.sube[i]) + (T.juegan[i + 1] > 1 ? ' y ' + T.juegan[i + 1] + ' que jueguen' : '') : 'el tier más alto'}{baja ? ' · bajan con menos de ' + num(baja) : ''}</small></div>
+            <div className="crw-tz-h"><TierChip n={i} T={T} chico /><small>{T.sube[i] ? 'suben con ' + num(T.sube[i]) + (T.juegan[i + 1] > 1 ? ' y ' + T.juegan[i + 1] + ' que compitan' : '') : 'el tier más alto'}{baja ? ' · bajan con menos de ' + num(baja) : ''}</small></div>
             <ol>{ys.map((x, k) => {
               const sube = T.sube[i] && x.semPts >= T.sube[i] && x.jugaron >= (T.juegan[i + 1] || 0);
               const cae = baja && x.semPts < baja;
@@ -278,7 +278,7 @@ function TablaSemana({ liga, xs, T, onComo, como }) {
                   <span className="crw-pos">{k + 1}</span>
                   <CrewCirculo c={{ logo: x.logo, crew: x.c.nombre }} cls="crw-logo chico" />
                   <a className="crw-t" href={enlaceCrew(x.c.id)}><b>{limpio(x.c.nombre)}{x.mia ? ' · tu crew' : ''}</b>
-                    <small>{x.jugaron} de {x.ks.length} jugaron{cae ? <> · <span className="crw-cae">baja si cierra así</span></> : sube ? <> · <span className="crw-sube">sube</span></> : null}</small>
+                    <small>{x.jugaron} de {x.ks.length} compitieron{cae ? <> · <span className="crw-cae">baja si cierra así</span></> : sube ? <> · <span className="crw-sube">sube</span></> : null}</small>
                     <i className="crw-barra" aria-hidden="true"><u style={{ width: Math.min(100, Math.round((100 * x.semPts) / tope)) + '%' }} />
                       {baja ? <em style={{ left: Math.min(100, (100 * baja) / tope) + '%' }} /> : null}</i></a>
                   <b className="crw-pts">{num(x.semPts)}</b>
@@ -329,9 +329,9 @@ function TuCrew({ liga, dc, mia, miaNo, x, xs, T, armar, setArmar }) {
     // miraba sólo los puntos. A una crew de uno le decía «si cierra así, sube a Oro» y el lunes no subía.
     // «falta 1 que juegue», no «faltan 1 que jueguen» (18/11/2026): es justo el caso de la crew de uno, como en crew2.jsx
     const jj = T && T.sube[x.tier] ? ((T.juegan || [])[x.tier + 1] || 0) : 0;
-    const subeTxt = falta ? ' sube a ' + sig + ' con ' + num(falta) + ' puntos más' + (jj > 1 ? ' y que jueguen ' + jj : '')
+    const subeTxt = falta ? ' sube a ' + sig + ' con ' + num(falta) + ' puntos más' + (jj > 1 ? ' y que compitan ' + jj : '')
       : x.jugaron >= jj ? ': si cierra así, sube a ' + sig
-        : ': ya tiene los puntos, ' + (jj - x.jugaron === 1 ? 'falta 1 que juegue' : 'faltan ' + (jj - x.jugaron) + ' que jueguen') + ' para subir a ' + sig;
+        : ': ya tiene los puntos, ' + (jj - x.jugaron === 1 ? 'falta 1 que compita' : 'faltan ' + (jj - x.jugaron) + ' que compitan') + ' para subir a ' + sig;
     const tp = manda ? consejosCrew(liga, x.c, mia, T, null)[0] : null;
     return (
       <section className="crw-tu crw-franja" id="crw-tu" aria-label="Tu crew">
@@ -339,7 +339,7 @@ function TuCrew({ liga, dc, mia, miaNo, x, xs, T, armar, setArmar }) {
         <div className="crw-franja-t">
           <small>TU CREW{T ? ' · #' + (enTier.indexOf(x) + 1) + ' de la semana en ' + T.nombres[x.tier] : ''}</small>
           <b>{limpio(x.c.nombre)}{sig ? subeTxt : ''}</b>
-          <span>{x.jugaron} de {x.ks.length} {x.jugaron === 1 ? 'jugó' : 'jugaron'} esta semana{tp ? ' · ' + tp.ico + ' ' + tp.t : ''}
+          <span>{x.jugaron} de {x.ks.length} {x.jugaron === 1 ? 'compitió' : 'compitieron'} esta semana{tp ? ' · ' + tp.ico + ' ' + tp.t : ''}
             {inv.length ? ' · 📨 te invitaron a ' + inv.map((i) => limpio(i.nombre)).join(', ') : ''}</span>
         </div>
         <span className="crw-franja-b">
@@ -394,9 +394,9 @@ function Ficha({ liga, x, T, dc, mia }) {
           {x.ks.length > caras.length ? <i className="crw-mas" title={x.ks.length + ' en la crew'}>+{x.ks.length - caras.length}</i> : null}</span>
         {x.ccs.length ? <span className="crw-flags">{x.ccs.slice(0, 4).map((cc) => <Bandera key={cc} cc={cc} cls="crw-flag" />)}</span> : null}
       </div>
-      <p className="crw-semana">{x.jugaron ? <><b>{x.jugaron} de {x.ks.length}</b> {x.jugaron === 1 ? 'jugó' : 'jugaron'} esta semana · {num(x.semPts)} pts</>
-        : x.dias !== null ? (x.dias === 0 ? 'Jugaron hoy' : 'Nadie jugó esta semana · el último, hace ' + x.dias + (x.dias === 1 ? ' día' : ' días'))
-          : 'Nadie de la crew jugó todavía en la temporada'}</p>
+      <p className="crw-semana">{x.jugaron ? <><b>{x.jugaron} de {x.ks.length}</b> {x.jugaron === 1 ? 'compitió' : 'compitieron'} esta semana · {num(x.semPts)} pts</>
+        : x.dias !== null ? (x.dias === 0 ? 'Compitieron hoy' : 'Nadie compitió esta semana · el último, hace ' + x.dias + (x.dias === 1 ? ' día' : ' días'))
+          : 'Nadie de la crew compitió todavía en la temporada'}</p>
       {conocidos.length || x.deMiSv || x.deMiPais ? (
         <p className="crw-conoce">{x.conozco.slice(0, 3).map((k) => <Cara key={k} liga={liga} k={k} nombre={liga.nombreDe(k)} cls="cara crw-cara chica" lazy />)}
           {[conocidos.length ? 'Sigues a ' + conocidos.slice(0, 2).join(' y ') + (conocidos.length > 2 ? ' y ' + (conocidos.length - 2) + ' más' : '') : '',
@@ -463,7 +463,7 @@ function Tiers({ T, xs }) {
       <ol className="crw-escalera">{T.nombres.map((n, i) => i).reverse().map((i) => (
         <li key={i}>
           <TierChip n={i} T={T} chico />
-          <span>{T.sube[i] ? 'Sube con ' + num(T.sube[i]) + (T.juegan[i + 1] > 1 ? ' · ' + T.juegan[i + 1] + ' que jueguen' : '') : 'El más alto'}</span>
+          <span>{T.sube[i] ? 'Sube con ' + num(T.sube[i]) + (T.juegan[i + 1] > 1 ? ' · ' + T.juegan[i + 1] + ' que compitan' : '') : 'El más alto'}</span>
           <b>{cuenta[i]}</b>
         </li>
       ))}</ol>
@@ -482,7 +482,7 @@ function ComoFunciona({ todas, T }) {
         <li><b>Cómo se entra</b>: abierta (entra quien quiera), con pedido (acepta el Líder o un Colíder) o sólo por invitación. Algunas piden una letra o eventos mínimos.</li>
         <li><b>Los rangos</b>: Líder, Colíder, Veterano y Miembro. El Colíder casi todo, el Veterano invita.</li>
         <li><b>Cambiarse</b>: si te invitan estando en otra, puedes cambiarte; después esperas 7 días para moverte de nuevo.</li>
-        {T ? <li><b>Los tiers</b>: de {T.nombres[0]} a {T.nombres[T.nombres.length - 1]}, cada lunes por lo que jugó la crew.</li> : null}
+        {T ? <li><b>Los tiers</b>: de {T.nombres[0]} a {T.nombres[T.nombres.length - 1]}, cada lunes por lo que compitió la crew.</li> : null}
       </ul>
     </section>
   );

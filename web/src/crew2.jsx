@@ -159,7 +159,7 @@ export function PaginaCrew({ liga, id }) {
           <Compartir cls="btn borde" url={enlace(enlaceCrew(clave(c)))} texto={nombre + ' en la Liga Global'} /></>}
         numeros={[['PUNTOS', num(c.pts || 0), 'dest'], ['POR RAPERO', nGente ? num(Math.round((c.pts || 0) / nGente)) : '—'],
           ['EL MEJOR', mejor ? <a className="te-link ent-toque" href={'#/r/' + encodeURIComponent(mejor.k)}>{limpio(mejor.n)}</a> : limpio(c.mejor || '—')],
-          ['JUGARON ESTA SEMANA', T ? fila[2] + '/' + nGente : '—']]} />
+          ['COMPITIERON ESTA SEMANA', T ? fila[2] + '/' + nGente : '—']]} />
       <div className="pf9-pag k2-pag" ref={raiz}>
         {miCrew || (viva && previaRegreso()) ? <CrewReclama liga={liga} crewId={viva.id} /> : null}
         {mia && (miCrew || (mia.premios || []).some((p) => p.crew === cid)) ? <PremiosCrew mia={mia} /> : null}
@@ -190,14 +190,14 @@ export function PaginaCrew({ liga, id }) {
                 ) : null}
                 {sinJugar.length ? (
                   <div className="ent-sin">
-                    <span className="ent-sin-t">Todavía no jugaron la temporada · {sinJugar.length}</span>
+                    <span className="ent-sin-t">Todavía no compitieron en la temporada · {sinJugar.length}</span>
                     <ul>{sinJugar.map((f) => (
                       <li key={f.k}><a href={'#/r/' + encodeURIComponent(f.k)} title={limpio(f.n)}>
                         <Cara liga={liga} k={f.k} nombre={f.n} cls="ent-sin-c" lazy /><small>{limpio(f.n)}</small></a></li>
                     ))}</ul>
                   </div>
                 ) : null}
-                {!gente.length ? <p className="pf9-pie">Todavía nadie de la crew jugó la temporada.</p>
+                {!gente.length ? <p className="pf9-pie">Todavía nadie de la crew compitió en la temporada.</p>
                   : total ? <p className="pf9-pie">el aporte es su parte de los puntos de la crew</p> : null}
               </section>
               {T && viva ? <CofreGente liga={liga} T={T} viva={viva} mia={mia} miCrew={miCrew} /> : null}
@@ -317,7 +317,7 @@ function SemanaCaja({ liga, T, viva, fila, abajo }) {
       {cierre ? <span className="k2-cuenta">{faltaCierre(cierre, liga.ahora)}</span> : null}
       <div className="k2-fila">
         <Anillo pct={pct} tam={64} grosor={8}><b>{pct}%</b></Anillo>
-        <span><b className="k2-gr">{num(pts)}</b><small>{jug} de {N} {jug === 1 ? 'jugó' : 'jugaron'}</small></span>
+        <span><b className="k2-gr">{num(pts)}</b><small>{jug} de {N} {jug === 1 ? 'compitió' : 'compitieron'}</small></span>
       </div>
       <CofreSemana T={T} viva={viva} jug={jug} />
       <div className="k2-barra" role="img" aria-label={sube ? Math.min(100, Math.round((100 * pts) / sube)) + '% de lo que pide ' + T.nombres[sig] : 'El tier más alto'}>
@@ -329,13 +329,13 @@ function SemanaCaja({ liga, T, viva, fila, abajo }) {
         <span>{sube ? <>{num(sube)} <TierChip n={sig} T={T} chico /></> : 'el más alto'}</span>
       </div>
       {/* «falta 1 que juegue», no «faltan 1 que jueguen» (18/11/2026): con los puntos y uno menos de los que piden, decía el plural */}
-      <p className="k2-zona">{sube ? (falta ? <>Le faltan <b>{num(falta)}</b> para {T.nombres[sig]}{juegan > 1 ? ' y que jueguen ' + juegan : ''}.</>
-        : jug >= juegan ? <>Si cierra así, <b>sube a {T.nombres[sig]}</b>.</> : <>Ya tiene los puntos: {juegan - jug === 1 ? 'falta 1 que juegue' : 'faltan ' + (juegan - jug) + ' que jueguen'} para subir.</>)
+      <p className="k2-zona">{sube ? (falta ? <>Le faltan <b>{num(falta)}</b> para {T.nombres[sig]}{juegan > 1 ? ' y que compitan ' + juegan : ''}.</>
+        : jug >= juegan ? <>Si cierra así, <b>sube a {T.nombres[sig]}</b>.</> : <>Ya tiene los puntos: {juegan - jug === 1 ? 'falta 1 que compita' : 'faltan ' + (juegan - jug) + ' que compitan'} para subir.</>)
         : <>Es el tier más alto.</>}
         {baja ? (cae ? ' Hoy está debajo de la raya.' : ' A ' + T.nombres[n] + ' ya no la baja nada esta semana.') : ''}</p>
       {cae && tarde ? <p className="k2-aviso">Si cierra así, el lunes baja a {T.nombres[n - 1]}: faltan {num(baja - pts)} para quedarse.</p> : null}
       {kj.length ? (
-        <div className="k2-jug"><span>Jugaron</span><span className="k2-caras">{kj.slice(0, 12).map((k) => <a key={k} href={'#/r/' + encodeURIComponent(k)} title={nombreDe(liga, k)}>
+        <div className="k2-jug"><span>Compitieron</span><span className="k2-caras">{kj.slice(0, 12).map((k) => <a key={k} href={'#/r/' + encodeURIComponent(k)} title={nombreDe(liga, k)}>
           <Cara liga={liga} k={k} nombre={nombreDe(liga, k)} cls="cara k2-c" lazy /></a>)}</span></div>
       ) : null}
       <p className="k2-nota">{n >= T.tarjeta ? 'La crew ya se ganó su tarjeta: la estamos diseñando y llega pronto.' : 'En ' + T.nombres[T.tarjeta] + ' se desbloquea la tarjeta de la crew.'}</p>

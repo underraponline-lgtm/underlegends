@@ -59,7 +59,7 @@ function Como({ m }) {
   if (m[3] === 'real') return <span className="cm9-tag real">REAL{m[5] ? ' · #' + m[5] : ''}</span>;
   if (m[3] === 'sim') return <span className="cm9-tags"><span className="cm9-tag sim">SIMULADO</span>{m[6] ? <span className="cm9-tag rep">RÉPLICA</span> : null}</span>;
   if (m[3] === 'pase') return <span className="cm9-tag pend">PASE LIBRE</span>;
-  return <span className="cm9-tag pend">POR JUGAR</span>;
+  return <span className="cm9-tag pend">POR DISPUTAR</span>;
 }
 
 /** 🎭 Cómo llega alguien hoy (`C.est`, de `bot/competencias.py`): cada número va de 0 a 100 */
@@ -164,7 +164,7 @@ function DetalleFila({ liga, C, g, f, yo }) {
               return (
                 <li key={n}>
                   <small>J{n}</small>
-                  <i className={m[2] ? (gano ? 'g' : 'p') : 'n'} aria-label={m[2] ? (gano ? 'ganó' : 'perdió') : 'por jugar'}>{m[2] ? (gano ? 'G' : 'P') : '·'}</i>
+                  <i className={m[2] ? (gano ? 'g' : 'p') : 'n'} aria-label={m[2] ? (gano ? 'ganó' : 'perdió') : 'por disputar'}>{m[2] ? (gano ? 'G' : 'P') : '·'}</i>
                   <span className="cm9-det-r">{rival ? <Cara liga={liga} k={rival} nombre={nombreDe(liga, C, rival)} cls="cara cm9-cara-ch" lazy /> : null}<Nombre liga={liga} C={C} k={rival} yo={yo} como={m[3]} /></span>
                   <em>{m[3] === 'pase' ? 'PASE LIBRE' : m[3] === 'real' ? 'REAL' + (m[5] && !Array.isArray(m[5]) ? ' · #' + m[5] : '') : m[3] === 'sim' ? ('SIM ' + marcador(m)).trim() + (m[6] ? ' · RÉPLICA' : '') : pct(mia)}</em>
                 </li>
@@ -271,7 +271,7 @@ function Llave({ liga, C, r, yo }) {
     <div className={'cm9-br' + (larga ? ' larga' : '')} ref={caja} style={{ '--n': r.r.length + 1 }}>
       {r.r.map((rd, ri) => (
         <div key={rd.r} className={'cm9-br-c' + (ri === ia ? ' hoy' : ri < ia ? ' ya' : '')}>
-          <small className="cm9-br-t">{rd.r === 'Semifinal' ? 'Semis' : rd.r}<i>{ri < ia ? 'jugada' : faltaTxt(rd.hasta)}</i></small>
+          <small className="cm9-br-t">{rd.r === 'Semifinal' ? 'Semis' : rd.r}<i>{ri < ia ? 'disputada' : faltaTxt(rd.hasta)}</i></small>
           <div className="cm9-br-ms">
             {(camino ? [rd.p[mio >> ri]] : rd.p).map((m, i) => (
               <div key={i} className={'cm9-br-m ' + m[3] + (yo && (m[0] === yo || m[1] === yo) ? ' tuyo' : '')}
@@ -328,18 +328,18 @@ function SinLlave({ C, yo, conCuenta }) {
       <div className={'cm9-blq' + (ya ? ' ok' : '')}>
         <span className="cm9-blq-i">{ya ? <Listo /> : <Candado />}</span>
         {ya ? (
-          <div className="cm9-blq-t"><h3>EL LUNES ENTRAS</h3><p>Ya jugaste en las últimas 2 semanas: el lunes a las {aLas(C.fin)} te toca tu llave de la Copa y tu Rapid. {enFrase(C.fin, 'Faltan ', 'Ya casi')}.</p></div>
+          <div className="cm9-blq-t"><h3>EL LUNES ENTRAS</h3><p>Ya competiste en las últimas 2 semanas: el lunes a las {aLas(C.fin)} te toca tu llave de la Copa y tu Rapid. {enFrase(C.fin, 'Faltan ', 'Ya casi')}.</p></div>
         ) : conCuenta ? (
-          <div className="cm9-blq-t"><h3>TODAVÍA NO JUEGAS LA COPA NI LA RAPID</h3><p>Para desbloquearlas, <b>juega 1 evento</b> de cualquier servidor antes del lunes y ese mismo día te toca tu llave. {enFrase(C.fin, 'Te quedan ', 'Se está cerrando')}.</p></div>
+          <div className="cm9-blq-t"><h3>TODAVÍA NO COMPITES EN LA COPA NI LA RAPID</h3><p>Para desbloquearlas, <b>compite en 1 evento</b> de cualquier servidor antes del lunes y ese mismo día te toca tu llave. {enFrase(C.fin, 'Te quedan ', 'Se está cerrando')}.</p></div>
         ) : (
-          <div className="cm9-blq-t"><h3>CADA UNO VE SU LLAVE</h3><p>Entra con Discord y te decimos en cuál estás o qué te falta. Para jugarlas hace falta <b>1 evento</b> en las 2 semanas antes del lunes.</p></div>
+          <div className="cm9-blq-t"><h3>CADA UNO VE SU LLAVE</h3><p>Entra con Discord y te decimos en cuál estás o qué te falta. Para competir en ellas hace falta <b>1 evento</b> en las 2 semanas antes del lunes.</p></div>
         )}
         {ya ? null : conCuenta ? <a className="btn negro" href="#/eventos">Ver los eventos</a> : <button type="button" className="btn verde" onClick={accion.entrar}>Entrar con Discord</button>}
       </div>
       <div className="cm9-blq-dos">
         <article className="cm9-card">
           <header className="mag"><h3>🏆 COPA</h3><small>Cada lunes</small></header>
-          <p>Una llave a eliminación con gente de tu división, que se juega durante la semana.</p>
+          <p>Una llave a eliminación con gente de tu división, que se disputa durante la semana.</p>
           {m ? <p className="cm9-premio">💰 Campeón <b>{pdt(m.copa[0])}</b> · finalista <b>{pdt(m.copa[1])}</b> Puntos de Tienda</p> : null}
         </article>
         <article className="cm9-card">
@@ -370,20 +370,20 @@ function ElegirLlave({ xs, v, set, nombre }) {
 const EXPLICA = {
   derbi: ['Dos servidores sorteados entre los que tienen 5 o más activos. Sus 5 mejores se cruzan uno contra uno.', 'Estar entre los 5 mejores de uno de los dos servidores sorteados.', 'Gana el servidor que se lleve más cruces. Cuenta lo real si se cruzan en un evento; si no, se simula al cierre.'],
   paises: ['Dos países sorteados entre los que tienen 5 o más activos. Sus 5 mejores se cruzan uno contra uno.', 'Estar entre los 5 mejores de uno de los dos países sorteados.', 'Gana el país que se lleve más cruces. Real si se cruzan, simulado si no.'],
-  meta: ['Una meta para toda la Liga: llegar a una cantidad de batallas en la semana entre todos.', 'Jugar 1 evento esta semana.', 'Si se llega, cobran todos los que jugaron. La meta sale de la semana anterior, un 10 % más.'],
+  meta: ['Una meta para toda la Liga: llegar a una cantidad de batallas en la semana entre todos.', 'Competir en 1 evento esta semana.', 'Si se llega, cobran todos los que compitieron. La meta sale de la semana anterior, un 10 % más.'],
   supercopa: ['Una sola batalla al cierre: el que lidera la Élite contra el que lidera el Oro.', 'Ir primero en la Élite o en la Liga Oro.', 'Real si se cruzan durante la semana; si no, se simula.'],
-  duos: ['Parejas sorteadas entre los que juegan: suman los puntos de Temporada de los dos en la semana.', 'Jugar 1 evento en las 2 semanas antes del lunes: ahí se sortean las parejas.', 'Gana la pareja que más puntos sume.'],
-  pandillas: ['Grupos de 5 sorteados (no son las crews): suman los puntos de Temporada de todos en la semana.', 'Jugar 1 evento en las 2 semanas antes del lunes: ahí se sortean los grupos.', 'Gana la pandilla que más puntos sume.'],
-  rey: ['Hay un rey: el de más nivel al arrancar. Quien le gane en un cruce real se queda con la corona.', 'Jugar 1 evento y cruzarte con el rey.', 'Es rey quien tenga la corona al cierre. Cada batalla que el rey gana es una defensa.'],
+  duos: ['Parejas sorteadas entre los que compiten: suman los puntos de Temporada de los dos en la semana.', 'Competir en 1 evento en las 2 semanas antes del lunes: ahí se sortean las parejas.', 'Gana la pareja que más puntos sume.'],
+  pandillas: ['Grupos de 5 sorteados (no son las crews): suman los puntos de Temporada de todos en la semana.', 'Competir en 1 evento en las 2 semanas antes del lunes: ahí se sortean los grupos.', 'Gana la pandilla que más puntos sume.'],
+  rey: ['Hay un rey: el de más nivel al arrancar. Quien le gane en un cruce real se queda con la corona.', 'Competir en 1 evento y cruzarte con el rey.', 'Es rey quien tenga la corona al cierre. Cada batalla que el rey gana es una defensa.'],
   revancha: ['Te vuelve a tocar quien te ganó la última vez.', 'Haber perdido un 1v1 en los últimos 60 días.', 'Si esta semana le ganas a quien te ganó, revancha cumplida: vale doble.'],
-  racha: ['Victorias seguidas en la semana, en cualquier evento.', 'Jugar 1v1 esta semana.', 'Gana la racha más larga de la semana.'],
-  novatos: ['Una llave de 8 sólo para quienes tienen menos de 5 eventos.', 'Tener menos de 5 eventos y haber jugado en las 2 semanas antes del lunes. Entran 8, sorteados.', 'Como la Rapid: cuartos, semis y final, real si se cruzan y simulado si no.'],
-  maraton: ['Quien juega más eventos en la semana, en cualquier servidor.', 'Jugar 1 evento esta semana.', 'Gana quien juegue más eventos. A igual cantidad, quien sumó más puntos.'],
-  trotamundos: ['Quien juega en más servidores distintos en la semana.', 'Jugar 1 evento esta semana.', 'Gana quien juegue en más servidores. A igual cantidad, quien sumó más puntos.'],
-  podios: ['Quien sube más veces al podio en la semana: campeón, subcampeón o tercero.', 'Jugar 1 evento esta semana.', 'Gana quien tenga más podios. A igual cantidad, más títulos y después más puntos.'],
-  batacazo: ['La mayor sorpresa de la semana: ganarle a alguien con mucho más nivel. El % es la chance que tenía de ganar.', 'Jugar 1v1 esta semana.', 'Gana el batacazo más grande.'],
-  jurado: ['Quien se lleva más votos de los jurados en la semana, de lo que el bot ve en las votaciones.', 'Jugar 1 evento esta semana, en un servidor donde se vote a la vista.', 'Gana quien tenga más votos a favor. A igual cantidad, quien sumó más puntos.'],
-  escalera: ['10 escalones: tu carta contra otra de tu nivel. Ganas subes, pierdes bajas, y de los escalones dorados no se baja.', 'Todos, con 3 intentos por día.', 'Se prepara: pide que juegues desde la página.'],
+  racha: ['Victorias seguidas en la semana, en cualquier evento.', 'Competir en un 1v1 esta semana.', 'Gana la racha más larga de la semana.'],
+  novatos: ['Una llave de 8 sólo para quienes tienen menos de 5 eventos.', 'Tener menos de 5 eventos y haber competido en las 2 semanas antes del lunes. Entran 8, sorteados.', 'Como la Rapid: cuartos, semis y final, real si se cruzan y simulado si no.'],
+  maraton: ['Quien compite en más eventos en la semana, en cualquier servidor.', 'Competir en 1 evento esta semana.', 'Gana quien compita en más eventos. A igual cantidad, quien sumó más puntos.'],
+  trotamundos: ['Quien compite en más servidores distintos en la semana.', 'Competir en 1 evento esta semana.', 'Gana quien compita en más servidores. A igual cantidad, quien sumó más puntos.'],
+  podios: ['Quien sube más veces al podio en la semana: campeón, subcampeón o tercero.', 'Competir en 1 evento esta semana.', 'Gana quien tenga más podios. A igual cantidad, más títulos y después más puntos.'],
+  batacazo: ['La mayor sorpresa de la semana: ganarle a alguien con mucho más nivel. El % es la chance que tenía de ganar.', 'Competir en un 1v1 esta semana.', 'Gana el batacazo más grande.'],
+  jurado: ['Quien se lleva más votos de los jurados en la semana, de lo que el bot ve en las votaciones.', 'Competir en 1 evento esta semana, en un servidor donde se vote a la vista.', 'Gana quien tenga más votos a favor. A igual cantidad, quien sumó más puntos.'],
+  escalera: ['10 escalones: tu carta contra otra de tu nivel. Ganas subes, pierdes bajas, y de los escalones dorados no se baja.', 'Todos, con 3 intentos por día.', 'Se prepara: pide que compitas desde la página.'],
   fantasy: ['Eliges 3 raperos y sumas las notas que saquen en la semana.', 'Todos los que armen su equipo.', 'Se prepara: pide elegir desde la página.'],
   crews: ['Crew contra crew el fin de semana. Suma el que sube, el que se mantiene y hasta el que baja.', 'Las crews de la Liga.', 'Se prepara.'],
 };
@@ -463,14 +463,14 @@ function Mini({ liga, C, x, yo, completo }) {
         <b>{x.n}<small> / {x.objetivo}</small></b>
         <div className="cm9-meta"><i style={{ width: pc + '%' }} /></div>
         {/* (con 1, en singular: decía «Faltan 1 batallas», 18/11/2026) */}
-        <small>{x.n >= x.objetivo ? '¡Cumplida! Cobran todos los que jugaron.' : (x.objetivo - x.n === 1 ? 'Falta 1 batalla' : 'Faltan ' + (x.objetivo - x.n) + ' batallas') + ' · ' + pc + ' %'}</small>
+        <small>{x.n >= x.objetivo ? '¡Cumplida! Cobran todos los que compitieron.' : (x.objetivo - x.n === 1 ? 'Falta 1 batalla' : 'Faltan ' + (x.objetivo - x.n) + ' batallas') + ' · ' + pc + ' %'}</small>
       </div>
     );
   } else if (x.id === 'supercopa' && x.p) {
     cuerpo = (
       <div className="cm9-guerra">
         <div className="cm9-guerra-n"><span>{N(x.p[0])}</span><b>vs</b><span>{N(x.p[1])}</span></div>
-        <small>{x.p[2] ? 'Ganó ' + N(x.p[2]) + (x.p[3] === 'real' ? ' · real' : ' · simulado') : 'Por jugar · ' + Math.round(x.p[4] * 100) + ' % – ' + Math.round((1 - x.p[4]) * 100) + ' %'}</small>
+        <small>{x.p[2] ? 'Ganó ' + N(x.p[2]) + (x.p[3] === 'real' ? ' · real' : ' · simulado') : 'Por disputar · ' + Math.round(x.p[4] * 100) + ' % – ' + Math.round((1 - x.p[4]) * 100) + ' %'}</small>
       </div>
     );
   } else if (x.id === 'duos' || x.id === 'pandillas') {
@@ -520,7 +520,7 @@ function Mini({ liga, C, x, yo, completo }) {
       {tuyo ? <p className="cm9-ev-tuyo">⭐ {tuyo}</p> : null}
       {completo && (x.id === 'derbi' || x.id === 'paises') ? <ul className="cm9-crus">{x.p.map((m) => <Cruce key={m[0] + m[1]} liga={liga} C={C} m={m} yo={yo} jurado />)}</ul> : null}
       {completo && x.id === 'novatos' ? <Llave liga={liga} C={C} r={x} yo={yo} /> : null}
-      {completo ? <dl className="cm9-ex"><div><dt>Quién juega</dt><dd>{ex[1]}</dd></div><div><dt>Cómo se gana</dt><dd>{ex[2]}{minimoTxt(C, x.id)}</dd></div></dl>
+      {completo ? <dl className="cm9-ex"><div><dt>Quién compite</dt><dd>{ex[1]}</dd></div><div><dt>Cómo se gana</dt><dd>{ex[2]}{minimoTxt(C, x.id)}</dd></div></dl>
         : <p className="cm9-ev-gana"><b>Cómo se gana:</b> {ex[2]}{minimoTxt(C, x.id)}{montos(C) && x.id !== 'meta' ? ' Premio: ' + pdt(montos(C).mini) + ' Puntos de Tienda.' : ''}</p>}
     </article>
   );
@@ -579,7 +579,7 @@ function LigasInfo({ liga, C, yo }) {
         <div className="cm9-cab"><div><h2>LAS REGLAS</h2></div></div>
         <ol className="cm9-reglas">
           <li><b>Los niveles</b><p>De arriba abajo: <b>Oro</b> (1 liga), <b>Plata</b> (2), <b>Bronce</b> (4) y <b>Ascenso</b> (las que hagan falta). Cada liga tiene unos 10 raperos.</p></li>
-          <li><b>Quién juega</b><p>Todos los que jugaron al menos un evento en las 2 semanas antes de que arranque la temporada. Quien entra después empieza en Ascenso la temporada siguiente.</p></li>
+          <li><b>Quién compite</b><p>Todos los que compitieron en al menos un evento en las 2 semanas antes de que arranque la temporada. Quien entra después empieza en Ascenso la temporada siguiente.</p></li>
           <li><b>Las jornadas</b><p>Todos contra todos: en cada jornada te toca un rival. Las jornadas cierran los <b>lunes, miércoles y viernes a las 11 AM</b> (hora del este).</p></li>
           <li><b>Cómo sale cada cruce</b><p>Si te enfrentas a tu rival en un 1v1 de <b>cualquier evento de cualquier servidor</b> antes del cierre, cuenta esa batalla. Si no se cruzan, se simula: quién gana sale del nivel de cada uno y de cómo llega, y por cuánto lo vota un jurado sorteado.</p></li>
           <li><b>Cómo llega cada uno</b><p>Desde la temporada 2 pesan en toda simulada: el <b>cansancio</b> (cuántas rondas viene de pelear y hace cuánto), la <b>motivación</b> (si viene rindiendo sobre lo esperado), el <b>estrés</b> (la presión de venir ganando seguido), la <b>consistencia</b> (cuánto le varían las notas), su experiencia y cómo le fue contra ese rival. El nivel sigue mandando.</p></li>
@@ -587,8 +587,8 @@ function LigasInfo({ liga, C, yo }) {
           <li><b>Los puntos</b><p>Ganar directo da <b>3 puntos</b>, y en réplica, 2 y 1. La tabla se ordena por puntos; a igual de puntos, por <b>PTB</b> (desde la temporada 2), después por victorias reales y después por nivel.</p></li>
           <li><b>El PTB</b><p>Desde la temporada 2, la tabla muestra tu <b>PTB</b>, y <b>desempata</b>: los votos de jurado a tu favor, con 3 en juego por batalla. En una simulada votan 3 jueces de verdad, sorteados, y cada uno vota como suele votar: lo aprendemos de sus votos. En una real, cuentan los votos que dejó el jurado llevados a 3, y sin votos anotados, los 3 al que ganó. Una jornada cerrada ya no cambia.</p></li>
           <li><b>Subir y bajar</b><p>Al terminar las 9 jornadas, los <b>2 primeros suben</b> de nivel y los <b>2 últimos bajan</b>. En Oro no se sube más; en Ascenso no se baja.</p></li>
-          <li><b>⭐ La Élite</b><p>Se juega <b>además</b> de tu liga, con el mismo calendario. Es de los 10 mejores del Competitivo que estén activos y <b>tengan su carta Competitiva</b>: sin la carta no se entra.</p></li>
-          <li><b>Los premios</b><p>Subir de liga, y Puntos de Tienda para los 3 primeros de cada liga al terminar la temporada{montos(C) ? ': ' + ['elite', 'oro', 'plata', 'bronce', 'ascenso'].map((n) => (n === 'elite' ? 'Élite' : NIVEL[n] ? NIVEL[n].n : n) + ' ' + montos(C).liga[n].map(pdt).join(' / ')).join(' · ') : ''}. <b>Para cobrar hay que haber jugado al menos 1 evento</b> en esa temporada.</p></li>
+          <li><b>⭐ La Élite</b><p>Se disputa <b>además</b> de tu liga, con el mismo calendario. Es de los 10 mejores del Competitivo que estén activos y <b>tengan su carta Competitiva</b>: sin la carta no se entra.</p></li>
+          <li><b>Los premios</b><p>Subir de liga, y Puntos de Tienda para los 3 primeros de cada liga al terminar la temporada{montos(C) ? ': ' + ['elite', 'oro', 'plata', 'bronce', 'ascenso'].map((n) => (n === 'elite' ? 'Élite' : NIVEL[n] ? NIVEL[n].n : n) + ' ' + montos(C).liga[n].map(pdt).join(' / ')).join(' · ') : ''}. <b>Para cobrar hay que haber competido en al menos 1 evento</b> en esa temporada.</p></li>
         </ol>
       </section>
 
@@ -630,7 +630,7 @@ function MiniPagina({ liga, C, yo, juega }) {
           <a className="cm9-volver" href="#/competencias">← Competencias</a>
           <span className="cm9-chip">MINI EVENTOS · T1</span>
           <h1>CADA SEMANA, OTROS</h1>
-          <p>Cada lunes a las {aLas(C.fin)} se abren <b>{(C.mini || []).length || 4} mini eventos</b>, sorteados de un catálogo de {Object.keys(EXPLICA).length}. Duran la semana y se juegan solos con tus batallas, como todo en Competencias.</p>
+          <p>Cada lunes a las {aLas(C.fin)} se abren <b>{(C.mini || []).length || 4} mini eventos</b>, sorteados de un catálogo de {Object.keys(EXPLICA).length}. Duran la semana y se disputan solos con tus batallas, como todo en Competencias.</p>
           <dl className="cm9-stats">
             <div><dt>Abiertos</dt><dd>{(C.mini || []).length}</dd></div>
             <div><dt>Los próximos abren en</dt><dd className="v">{faltaTxt(C.fin)}</dd></div>
@@ -670,12 +670,12 @@ function Simulada({ liga, C }) {
 }
 
 const PREGUNTAS = [
-  ['¿Por qué no aparezco?', 'Entra quien jugó al menos un evento en las 2 semanas antes del lunes. En las ligas entras al arrancar la temporada que viene, en Ascenso.'],
-  ['¿Por qué no veo la Copa ni la Rapid?', 'Las ligas las ve todo el mundo. De lo demás, cada uno ve lo suyo: tu llave y los mini eventos en los que estás. De lo que no juegas, ahí mismo te decimos qué te falta.'],
-  ['¿Es sólo para los del Competitivo?', 'No: las ligas, la Copa, la Rapid y los mini eventos son para todos los que jugaron en las últimas 2 semanas. Sólo la Élite pide la carta Competitiva: es de los 10 mejores del Competitivo, y ellos juegan además su liga.'],
+  ['¿Por qué no aparezco?', 'Entra quien compitió en al menos un evento en las 2 semanas antes del lunes. En las ligas entras al arrancar la temporada que viene, en Ascenso.'],
+  ['¿Por qué no veo la Copa ni la Rapid?', 'Las ligas las ve todo el mundo. De lo demás, cada uno ve lo suyo: tu llave y los mini eventos en los que estás. De lo que no compites, ahí mismo te decimos qué te falta.'],
+  ['¿Es sólo para los del Competitivo?', 'No: las ligas, la Copa, la Rapid y los mini eventos son para todos los que compitieron en las últimas 2 semanas. Sólo la Élite pide la carta Competitiva: es de los 10 mejores del Competitivo, y ellos compiten además en su liga.'],
   ['¿Tengo que hacer algo?', 'No. No hay inscripción ni botón: tus batallas de siempre cuentan solas. Sólo mira quién te toca y búscalo en los eventos.'],
   ['¿Se puede arreglar una simulación?', 'No. Lo mismo da siempre el mismo resultado, y una jornada cerrada ya no cambia. Un resultado real nunca se inventa.'],
-  ['¿Qué gano?', 'Subir de liga y Puntos de Tienda según tu puesto, si jugaste al menos 1 evento en ese tiempo. Y la Élite: los 10 mejores del Competitivo, con su carta Competitiva, la juegan además de su liga.'],
+  ['¿Qué gano?', 'Subir de liga y Puntos de Tienda según tu puesto, si competiste en al menos 1 evento en ese tiempo. Y la Élite: los 10 mejores del Competitivo, con su carta Competitiva, la disputan además de su liga.'],
 ];
 
 // ── 🧩 LA PÁGINA, OPCIÓN C (15/11/2026) ─────────────────────────────────────────────────────────────────────────────
@@ -699,10 +699,10 @@ const fechaCorta = (iso) => new Date(iso).toLocaleDateString('es', { timeZone: '
  *  que jugaron en las 2 semanas de antes (`ACTIVO_DIAS` de bot/competencias.py). Sin la fecha, al lado de la Copa que dice
  *  «el lunes entras» se leía como si entrara ya (Walker, 16/11/2026) */
 const entrarLiga = (L) => {
-  if (!L.hasta) return 'Juega 1 evento y entras en Ascenso';
+  if (!L.hasta) return 'Compite en 1 evento y entras en Ascenso';
   const desde = new Date(new Date(L.hasta).getTime() - 14 * 864e5);
-  return Date.now() < desde.getTime() ? 'Entras el ' + fechaCorta(L.hasta) + ' si juegas desde el ' + fechaCorta(desde)
-    : 'Juega 1 evento antes del ' + fechaCorta(L.hasta) + ' y entras';
+  return Date.now() < desde.getTime() ? 'Entras el ' + fechaCorta(L.hasta) + ' si compites desde el ' + fechaCorta(desde)
+    : 'Compite en 1 evento antes del ' + fechaCorta(L.hasta) + ' y entras';
 };
 const abrir = (r) => { if (r.current && r.current.showModal) r.current.showModal(); };
 /** El próximo cierre de lo que sea: una jornada de las ligas o la semana (la Copa y la Rapid) */
@@ -767,7 +767,7 @@ function TuCruce({ liga, C, cru, botones }) {
           <div className="cm9-barra cmx-barra" aria-hidden="true"><i style={{ width: ancho(cru.p) }} /></div>
           <div className="cmx-vs-n"><span>{nombreDe(liga, C, cru.a)} {pct(cru.p)}</span><span>{pct(1 - cru.p)} {nombreDe(liga, C, cru.b)}</span></div>
         </>
-      ) : <p className="cmx-sin">No hay cruces por jugar en esta jornada. Mira tu liga, la Copa y la Rapid abajo.</p>}
+      ) : <p className="cmx-sin">No hay cruces por disputar en esta jornada. Mira tu liga, la Copa y la Rapid abajo.</p>}
       <div className="cmx-acc">
         {botones.map(([ico, t, s, fn]) => (
           <button key={t} type="button" className="cmx-ac" onClick={fn}><span className="cmx-ai"><Ico n={ico} t={18} /></span><span><b>{t}</b><small>{s}</small></span></button>
@@ -833,7 +833,7 @@ function TuLigaCaja({ C, yo, dl, conCuenta }) {
     return (
       <article className="cmx-t cmx-violeta">
         <header><h4>Tu liga</h4></header>
-        <p className="cmx-nota">{conCuenta ? <>Todavía no estás en ninguna. Juega <b>1 evento</b> en las 2 semanas antes del {fechaCorta(L.hasta)} y entras en <b>Ascenso</b> con la temporada que viene.</> : <>¿Juegas? <b>Entra con Discord</b> y te marcamos tu liga, tu llave y tus cruces.</>}</p>
+        <p className="cmx-nota">{conCuenta ? <>Todavía no estás en ninguna. Compite <b>1 evento</b> en las 2 semanas antes del {fechaCorta(L.hasta)} y entras en <b>Ascenso</b> con la temporada que viene.</> : <>¿Compites? <b>Entra con Discord</b> y te marcamos tu liga, tu llave y tus cruces.</>}</p>
         <span className="cmx-et">Los niveles, de arriba abajo</span>
         <ol className="cmx-niv">
           {NIVELES.map(([nv, nn, c]) => { const k = (L.g || []).filter((x) => x.nv === nv).length; return k ? <li key={nv} style={{ '--c': c }}><b>{nn}</b><small>{k} {k === 1 ? 'liga' : 'ligas'}</small></li> : null; })}
@@ -907,7 +907,7 @@ function TablaCaja({ liga, C, yo, g, dl, setSel, conCuenta, tref }) {
       <TablaLiga key={g.id} liga={liga} C={C} g={g} yo={yo} />
       {/* sin cuenta no se repite: «¿Juegas? Entra con Discord…» ya lo dice «Tu liga», con su botón (22/11/2026) */}
       {!mia && conCuenta ? (
-        <p className="cm9-fuera">Todavía no estás en ninguna liga. Juega <b>1 evento</b> en las 2 semanas antes del {fechaCorta(L.hasta)} y entras en <b>Ascenso</b> con la temporada que viene.</p>
+        <p className="cm9-fuera">Todavía no estás en ninguna liga. Compite <b>1 evento</b> en las 2 semanas antes del {fechaCorta(L.hasta)} y entras en <b>Ascenso</b> con la temporada que viene.</p>
       ) : null}
     </article>
   );
@@ -986,8 +986,8 @@ function Minis({ liga, C, yo, juega, conCuenta }) {
   return (
     <section className="cmx-minis" aria-label="Mini eventos">
       <header className="cmx-regla">
-        <div><h2>Mini eventos</h2><small>Rotan cada semana · cuentan solos con lo que juegas{conCuenta ? '' : ' · entra con Discord para ver en cuáles estás'}</small></div>
-        <a className="cm9-ver" href="#/competencias/mini">Todos y cómo se juegan →</a>
+        <div><h2>Mini eventos</h2><small>Rotan cada semana · cuentan solos con lo que compites{conCuenta ? '' : ' · entra con Discord para ver en cuáles estás'}</small></div>
+        <a className="cm9-ver" href="#/competencias/mini">Todos y cómo se disputan →</a>
       </header>
       {blancos.length ? <div className="cmx-blanca" style={{ '--n': blancos.length }}>{blancos.map(pinta)}</div> : null}
       {negros.length ? <div className="cmx-negros" style={{ '--n': negros.length }}>{negros.map(pinta)}</div> : null}
@@ -1063,13 +1063,13 @@ export function Competencias({ liga, dc, sub = '' }) {
     if (e) { const [est, tt, ss] = lineaLlave(liga, C, e, yoL); et = nombre + ' ' + e.r.id + ' · ' + est; t = tt; s = ss; }
     else if (verTodo) { et = nombre; t = 'Ver las ' + (C[cual] || []).length + ' llaves'; s = 'Sólo tú las ves todas'; }
     else if (yoL && (C.entran || []).includes(yoL)) { et = nombre + ' · el lunes entras'; t = 'Te toca tu llave el lunes'; s = enFrase(C.fin, 'Faltan ', 'Ya casi'); }
-    else if (conCuenta) { et = nombre + ' · bloqueada'; t = 'Juega 1 evento'; s = 'y el lunes te toca tu llave'; }
+    else if (conCuenta) { et = nombre + ' · bloqueada'; t = 'Compite en 1 evento'; s = 'y el lunes te toca tu llave'; }
     // sin cuenta, cada acceso dice lo suyo (22/11/2026, la 2.ª revisión · Hick y Von Restorff): los tres decían «Entra con
     // Discord», y tres tarjetas iguales no ayudan a elegir. El llamado a entrar queda uno solo, en «Tu liga»
     else {
       const n = (C[cual] || []).length;
       et = nombre; t = cual === 'copa' ? 'Cada lunes' : 'Una llave de 8';
-      s = n ? n + (n === 1 ? ' llave' : ' llaves') + ' esta semana' : 'Toca para ver cómo se juega';
+      s = n ? n + (n === 1 ? ' llave' : ' llaves') + ' esta semana' : 'Toca para ver cómo se compite';
     }
     return <Cuadro c={c} ico={ico} et={et} t={t} s={s} onClick={() => abrir(ref)} />;
   };
@@ -1078,7 +1078,7 @@ export function Competencias({ liga, dc, sub = '' }) {
     ['ligas', 'Tu liga', dl ? nombreLiga(C, dl.g) + ' · la tabla entera' : 'Todas las ligas', irTabla],
     ['copa', ec ? 'Tu Copa' : 'La Copa', ec ? 'Copa ' + ec.r.id + ' · tu llave' : 'Cada lunes', () => abrir(vCopa)],
     ['xp', er ? 'Tu Rapid' : 'La Rapid', er ? er.r.id + ' · tu llave' : 'Una llave de 8', () => abrir(vRapid)],
-    ['guia', 'Cómo se juega', 'En 4 pasos, sin anotarte', () => abrir(vComo)],
+    ['guia', 'Cómo se compite', 'En 4 pasos, sin anotarte', () => abrir(vComo)],
   ];
   const hayIzq = (C.equipo || []).length || Object.values(C.jur || {}).some((f) => f && f.nota != null && f.v);
   return (
@@ -1087,9 +1087,9 @@ export function Competencias({ liga, dc, sub = '' }) {
         <div>
           <span className="cm9-chip">COMPETENCIAS · T1</span>
           <h1>La semana</h1>
-          <p>Ligas, Copa y Rapid que se juegan <b>solas con tus batallas</b>. Si te cruzas con tu rival en cualquier evento, cuenta esa batalla; si no, se simula al cierre con tu nivel.</p>
+          <p>Ligas, Copa y Rapid que se disputan <b>solas con tus batallas</b>. Si te cruzas con tu rival en cualquier evento, cuenta esa batalla; si no, se simula al cierre con tu nivel.</p>
         </div>
-        <button type="button" className="cmx-como" onClick={() => abrir(vComo)}>¿Cómo se juega?</button>
+        <button type="button" className="cmx-como" onClick={() => abrir(vComo)}>¿Cómo se compite?</button>
       </header>
 
       <div className="cmx-fila4" data-tuto="cm-cab">
@@ -1100,7 +1100,7 @@ export function Competencias({ liga, dc, sub = '' }) {
         {cuadroLlave('copa', '#E41373', 'copa', 'Copa', vCopa)}
         {cuadroLlave('rapid', '#29B298', 'xp', 'Rapid', vRapid)}
         <Cuadro c="#3b82f6" anillo={[Math.round((C.dia || 0) / 7 * 100), (C.dia || 0) + '/7']} et={'La semana · día ' + C.dia + ' de 7'}
-          t={pc ? 'Cierra en ' + faltaTxt(pc) : 'Cerrando'} s={'Jornada ' + L.jornada + ' de 9 · ' + C.activos + ' juegan'} onClick={() => abrir(vComo)} data-tuto="cm-dias" />
+          t={pc ? 'Cierra en ' + faltaTxt(pc) : 'Cerrando'} s={'Jornada ' + L.jornada + ' de 9 · ' + C.activos + ' compiten'} onClick={() => abrir(vComo)} data-tuto="cm-dias" />
       </div>
 
       <div className={'cmx-heroe' + (hayIzq ? '' : ' sin-izq')}>
@@ -1121,9 +1121,9 @@ export function Competencias({ liga, dc, sub = '' }) {
 
       <Minis liga={liga} C={C} yo={yoL} juega={juega} conCuenta={conCuenta} />
 
-      <Ventana dref={vComo} ico="guia" t="Cómo se juega" sub="No hay que anotarse: juegas tus eventos y esto se arma solo" cls="cmx-pop-como">
+      <Ventana dref={vComo} ico="guia" t="Cómo se compite" sub="No hay que anotarse: compites en tus eventos y esto se arma solo" cls="cmx-pop-como">
         <ol className="cm9-pasos">
-          <li><b>1</b><h3>JUEGA</h3><p>Cualquier evento de un servidor de la Liga. Con <b>1 evento en las últimas 2 semanas</b> ya entras el lunes.</p></li>
+          <li><b>1</b><h3>COMPITE</h3><p>Cualquier evento de un servidor de la Liga. Con <b>1 evento en las últimas 2 semanas</b> ya entras el lunes.</p></li>
           <li><b>2</b><h3>TE TOCAN RIVALES</h3><p>Tu liga (y la Élite, si estás entre los 10 mejores), tu llave de la Copa y tu Rapid. Los ves arriba, en «Tu cruce».</p></li>
           <li><b>3</b><h3>CRÚZATE</h3><p>Si te enfrentas a tu rival en un 1v1 de <b>cualquier evento</b> antes del cierre, cuenta esa batalla. Si no, se simula con tu nivel.</p></li>
           <li><b>4</b><h3>SUMA Y SUBE</h3><p>Ganar da <b>3 puntos</b>, o 2 y 1 si va a réplica. Al final de las 9 jornadas, los 2 primeros de cada liga suben y los 2 últimos bajan. Las jornadas cierran lunes, miércoles y viernes a las {aLas(pc || C.fin)}.</p></li>
@@ -1150,7 +1150,7 @@ export function Competencias({ liga, dc, sub = '' }) {
         </Ventana>
       ) : null}
       {((C.premios && C.premios.u) || []).length ? (
-        <Ventana dref={vCobro} ico="premio" t="Cobraron" sub="En el último cierre, para quien ganó y jugó al menos 1 evento en ese tiempo">
+        <Ventana dref={vCobro} ico="premio" t="Cobraron" sub="En el último cierre, para quien ganó y compitió en al menos 1 evento en ese tiempo">
           <ul className="cm9-cobro">
             {C.premios.u.map(([k, m, por]) => (
               <li key={k + por} className={k === yo ? 'yo' : ''}><Cara liga={liga} k={k} nombre={nombreDe(liga, C, k)} cls="cara cm9-cara-ch" lazy /><Nombre liga={liga} C={C} k={k} yo={yo} /><small>{por}</small><b>+{pdt(m)}</b></li>

@@ -52,7 +52,7 @@ const RK_SUBS = [['Temporada', 'temporada', 'Los puntos y el OVR de la temporada
   ['Podios', 'podios', 'Campeones y finalistas', 'copa'], ['Rachas', 'rachas', 'Eventos seguidos llegando lejos', 'fuego'],
   // ⚡📈 Actividad (lo que era Eventos) y Ascensos (Dlx, 13/11/2026: «puedes hacer que aparezca el de ascensos y eventos
   // pero eventos renombrados actividad»): estaban en las pestañas del Ranking y no en esta lista
-  ['Actividad', 'eventos', 'Quién juega más: en general y en eventos', 'pulso'],
+  ['Actividad', 'eventos', 'Quién compite más: en general y en eventos', 'pulso'],
   ['Países', 'paises', 'Por los puntos de su gente', 'mundo'], ['Crews', 'crews', 'Por los puntos de sus miembros', 'crews'],
   ['Ascensos', 'ascensos', 'El ascenso de cada servidor, al día', 'subir'],
   ['Most Wanted', 'mw', 'Los buscados de la semana', 'mira'], ['Misiones', 'misiones', 'Las de la semana, para todos', 'ok']];
@@ -180,7 +180,7 @@ function MenuArriba({ pagina, nuevas }) {
 // puntos que chocan»). Los nombres se quedan —«Pase rapero» y «Socios» son de la Liga— y llevan al lado lo que son: en
 // el menú ☰ debajo del nombre, y arriba en la compu al pasar el mouse
 export const QUE_ES = {
-  '#/': 'Lo que pasa ahora en la Liga', '#/eventos': 'Cuándo se juega, y la campana para enterarte',
+  '#/': 'Lo que pasa ahora en la Liga', '#/eventos': 'Cuándo se compite, y la campana para enterarte',
   '#/ranking': 'Las tablas de la temporada', '#/videos': 'Los momentos de las batallas, cortos y largos', '#/competencias': 'La Copa, la Liga de 10 y la Rapid de la semana', '#/publicaciones': 'Campeones, rangos nuevos y anuncios',
   '#/tarjetas': 'Las tarjetas de cada rapero', '#/ligas': 'Las ligas de los servidores, con su tabla',
   '#/crews': 'Arma tu crew o súmate a una, con su tier',
@@ -560,7 +560,7 @@ function Sugerencias({ liga, rec, icono, ir, borrar, pub }) {
             return (
               <a key={'ev' + i} className={'nt-vivo' + (v ? '' : ' luego')} href="#/eventos" onClick={() => ir()}>
                 <span className="nt-pt" aria-hidden="true" />
-                <b>{limpio(x.nombre)}<small>{siglaDe(x.sv)}{v ? ' · se está jugando' : ''}</small></b>
+                <b>{limpio(x.nombre)}<small>{siglaDe(x.sv)}{v ? ' · se está disputando' : ''}</small></b>
                 {/* 🔑 sin hora que se pueda leer (`sin_hora`, 18/11/2026): su «cuando» es el de publicación, no una hora de inicio */}
                 <em>{v ? 'EN VIVO' : x.sin_hora ? ('anunciado ' + liga.cuando(x.cuando)).toUpperCase() : liga.dia(x.cuando).replace(/^hoy /, '').toUpperCase()}</em>
               </a>
@@ -990,7 +990,7 @@ function PanelAvisos({ liga, B, sale, onCerrar }) {
         return (
           <button key={'ev' + i} type="button" className={'nt-vivo' + (v ? '' : ' luego')} onClick={() => ir('#/eventos')}>
             <span className="nt-pt" aria-hidden="true" />
-            <b>{limpio(x.nombre)}<small>{siglaDe(x.sv)}{v ? ' · se está jugando' : ''}</small></b>
+            <b>{limpio(x.nombre)}<small>{siglaDe(x.sv)}{v ? ' · se está disputando' : ''}</small></b>
             {/* 🔑 sin hora que se pueda leer (`sin_hora`, 18/11/2026): su «cuando» es el de publicación */}
             <em>{v ? 'EN VIVO' : x.sin_hora ? ('anunciado ' + liga.cuando(x.cuando)).toUpperCase() : liga.dia(x.cuando).replace(/^hoy /, '').toUpperCase()}</em>
           </button>
@@ -1009,7 +1009,7 @@ function PanelAvisos({ liga, B, sale, onCerrar }) {
                   <span className="nt-t">
                     <b>{ya ? '¿Quién ganó tu batalla libre con ' + nombre(otro) + '?' : nombre(otro) + (x.a === yoK ? ': tu batalla libre' : ' te retó a una batalla libre')}</b>
                     <small>{ya ? (x.suyo ? nombre(otro) + ' ya lo dijo: falta que lo digas tú' : 'Si los dos dicen lo mismo, queda en su cara a cara')
-                      : 'Es ' + liga.dia(x.t).replace(/^hoy /, 'hoy a las ') + '. Cuando la jueguen, dicen quién ganó'}</small>
+                      : 'Es ' + liga.dia(x.t).replace(/^hoy /, 'hoy a las ') + '. Cuando la disputen, dicen quién ganó'}</small>
                     {ya ? (
                       <span className="nt-vs">
                         <button type="button" className="nt-btn" disabled={!!ocup} onClick={() => decir(x.id, true)}>Yo</button>
@@ -1372,13 +1372,13 @@ function historiasTuyas(liga, mm) {
   const ultimo = mios.length ? mios[mios.length - 1][3] : String(mm.ini || '');
   // «PTS EN TUS ÚLTIMOS» sólo con eventos a la vista (18/11/2026): sin ninguno decía «0 PTS EN TUS ÚLTIMOS» debajo de
   // «Esta semana todavía no jugaste»
-  out.push(Slide('TU SEMANA', <><h3 className="st-h">{mios.length ? (cubre ? 'Jugaste ' + mios.length + (mios.length === 1 ? ' evento' : ' eventos') : 'Tus últimos eventos')
-    : jugo ? 'Esta semana ya jugaste' : 'Esta semana todavía no jugaste'}</h3>
+  out.push(Slide('TU SEMANA', <><h3 className="st-h">{mios.length ? (cubre ? 'Competiste en ' + mios.length + (mios.length === 1 ? ' evento' : ' eventos') : 'Tus últimos eventos')
+    : jugo ? 'Esta semana ya competiste' : 'Esta semana todavía no competiste'}</h3>
     <div className="hx-tusem"><CartaO liga={liga} k={yo.k} nombre={yo.n} />
       <div className="hx-tusem-d">{mios.length || !jugo ? <span className="hx-total">{mios.length ? <>+<Numero v={pts} f={num} /></> : '0'}<small>{cubre || !mios.length ? 'PTS ESTA SEMANA' : 'PTS EN TUS ÚLTIMOS'}</small></span> : null}
         {mueve ? <span className={'hx-mv ' + (mv > 0 ? 'sube' : 'baja')}>{mueve}{yo.pos ? ' · #' + yo.pos : ''}</span> : yo.pos ? <span className="hx-mv">#{yo.pos} en el Ranking</span> : null}</div></div>
     {mios.length ? <ul className="hx-evs">{mios.slice(-4).map(([ll, p, n], i) => <li key={i}><span>{limpio(ll.nombre)}</span><b>{limpio(String(p || '')).toUpperCase()} · {num(Number(n) || 0)}</b></li>)}</ul>
-      : jugo ? null : <small className="st-s">Juega uno y sumas para tu Temporada</small>}</>,
+      : jugo ? null : <small className="st-s">Compite en uno y sumas para tu Temporada</small>}</>,
   'esta semana', 'Ver tu perfil', { perfil: yo.k }, 'yo:sem:' + (mm.ini || '') + ':' + mios.length, ultimo, { esc: yo.sv, tono: 'oro' }));
   // tu próximo evento: el primero de un servidor donde jugaste; si no, el primero que viene
   const svs = new Set(liga.semanaDe(yo.k).map(([ll]) => ll.sv));
@@ -1409,7 +1409,7 @@ function historiasLiga(liga, mm) {
     const n = hoyEv.length + hoyLg.length;
     const cuantos = n === 1 ? (hoyEv.length ? 'Un evento hoy' : 'Una liga hoy')
       : n + (!hoyLg.length ? ' eventos hoy' : !hoyEv.length ? ' ligas hoy' : ' fechas hoy');
-    out.push(Slide('HOY SE JUEGA', <><h3 className="st-h">{cuantos}</h3>
+    out.push(Slide('HOY SE COMPITE', <><h3 className="st-h">{cuantos}</h3>
       <ul className="st-l">{hoyEv.slice(0, 5).map((e, i) => <li key={i}><b>{e.sin_hora ? 'anunciado ' + liga.cuando(e.cuando) : liga.dia(e.cuando).replace(/^hoy /, '')} · {siglaDe(e.sv)}</b>{limpio(e.nombre)}</li>)}
         {hoyLg.slice(0, Math.max(0, 6 - Math.min(hoyEv.length, 5))).map((x) => <li key={x.L.id}><b>{x.t ? liga.dia(x.t).replace(/^hoy /, '') + ' · ' : ''}{siglaDe(x.L.sv)} · LIGA</b>
           {x.L.n}{x.j ? ', jornada ' + x.j : ''}</li>)}</ul></>,
@@ -1446,7 +1446,7 @@ function historiasLiga(liga, mm) {
   if (nuevos.length) {
     out.push(Slide('ESTA SEMANA · DEBUTARON', <><h3 className="st-h">{nuevos.length === 1 ? 'Un debut' : nuevos.length + ' debutaron'}</h3>
       <Gente liga={liga} fs={nuevos.slice(0, 8)} txt={(f) => limpio(f.n)} />
-      <small className="st-s">jugaron su primer evento en la Liga{nuevos.length > 8 ? ' · y ' + (nuevos.length - 8) + ' más' : ''}</small></>,
+      <small className="st-s">compitieron en su primer evento en la Liga{nuevos.length > 8 ? ' · y ' + (nuevos.length - 8) + ' más' : ''}</small></>,
     'esta semana', 'Ver el Ranking', { ruta: '#/ranking' }, 'debut:' + semana + ':' + nuevos.length, '', { esc: nuevos[0].sv || 'DRA', tono: 'verde' }));
   }
   // 🔥 la racha más larga de las que siguen vivas
@@ -1532,7 +1532,7 @@ export function gruposHistorias(liga) {
       const fav = pa != null ? <span className="hx-fav" title="Por el OVR de la Temporada de cada uno"><span style={{ width: Math.max(18, Math.min(82, pa)) + '%' }}>{liga.aka(na)} {pa}%</span><span>{100 - pa}%</span></span> : null;
       enVivo = (
         <div className="hx-vivo">
-          <span className="hx-vs-r">{String(mo.ahora.r).toUpperCase()} · SE JUEGA AHORA</span>
+          <span className="hx-vs-r">{String(mo.ahora.r).toUpperCase()} · SE DISPUTA AHORA</span>
           <div className="hx-vs">{lado(na, mo.ahora.lados[0], fa)}<span className="hx-vs-x">VS</span>{lado(nb, mo.ahora.lados[1], fb)}</div>
           <VotoVivo liga={liga} sv={e.sv} a={na} b={nb} otro={fav} />
           <small className="st-s">{mo.sigue ? 'Sigue: ' + mo.sigue.lados.map((x) => liga.akaVivo(x)).join(' vs ') + ' · ' : ''}{mo.jugados} de {mo.total} batallas</small>
@@ -1615,7 +1615,7 @@ export function gruposHistorias(liga) {
     const m = (mm.sv || {})[sv];
     const lineas = [];
     const g = liga.doradoVigente();
-    if (g && g.sv === sv) lineas.push(<li key="d"><b>DORADO ×3</b>{limpio(g.n)}, {utc(g.t) <= liga.ahora ? 'se juega ahora' : liga.dia(g.t)}</li>);
+    if (g && g.sv === sv) lineas.push(<li key="d"><b>DORADO ×3</b>{limpio(g.n)}, {utc(g.t) <= liga.ahora ? 'se disputa ahora' : liga.dia(g.t)}</li>);
     const par = ((mm.guerra || {}).pares || []).find((p) => p.includes(sv));
     if (par) lineas.push(<li key="g"><b>GUERRA</b>contra {siglaDe(par[0] === sv ? par[1] : par[0])}: gana el que más puntos hace por persona</li>);
     const meta = (mm.metas || {})[sv];
@@ -2194,7 +2194,7 @@ export function CuadroMini({ liga, ll, lugar, onResto }) {
       const est = pend[0] === ci + ':' + j ? 'ahora' : (pend[1] === ci + ':' + j ? 'sigue'
         : (cerrada && !jugado(todas, desde + ci, b) && ls.length >= 2 ? 'singan' : ''));
       const filas = ls.length >= 2 ? ls : [ls[0] || null, null];
-      const falta = !ls.length ? (cerrada ? '—' : 'por jugarse') : (g ? 'pasa directo' : 'por definir');
+      const falta = !ls.length ? (cerrada ? '—' : 'por disputarse') : (g ? 'pasa directo' : 'por definir');
       cajas.push(
         <div key={ci + '-' + j} className={'cm-m ' + est + (ls.length ? '' : ' vacio')}
           style={{ left: x, top: y - F * filas.length / 2, width: W, height: F * filas.length, gridTemplateRows: 'repeat(' + filas.length + ',1fr)' }}>
@@ -2402,7 +2402,7 @@ function VsVivo({ liga, m }) {
   const p = probGana(fa, fb);
   return (
     <div className="es-vs">
-      <span className="es-vs-r"><i className="es-pt" aria-hidden="true" />{m.ahora.r} · se juega ahora</span>
+      <span className="es-vs-r"><i className="es-pt" aria-hidden="true" />{m.ahora.r} · se disputa ahora</span>
       <span className="es-vs-c">{lado(na, a, fa)}<span className="es-vs-x">VS</span>{lado(nb, b, fb)}</span>
       {p != null ? (
         <span className="es-vs-p" title="Por el OVR de la Temporada de cada uno">
@@ -2429,7 +2429,7 @@ function titularCampeon(liga, ll, misma, f, g0) {
     const semana = liga.llaves().filter((x) => utc(liga.fechaLlave(x)) >= desde && utc(liga.fechaLlave(x)) <= utc(liga.fechaLlave(ll))
       && liga.campeon(x).length === 1 && limpio(liga.campeon(x)[0]).toLowerCase() === yo0).length;
     if (semana >= 3) {
-      op.push([90, { peso: 80, tit: nombre + ': ' + semana + ' títulos en una semana', sub: 'Ganó ' + limpio(ll.nombre) + ' y suma ' + semana + ' campeonatos en siete días. Nadie juega así esta semana.',
+      op.push([90, { peso: 80, tit: nombre + ': ' + semana + ' títulos en una semana', sub: 'Ganó ' + limpio(ll.nombre) + ' y suma ' + semana + ' campeonatos en siete días. Nadie compite así esta semana.',
         sello: semana + ' en 7 días', hora: semana + ' títulos' }]);
     }
     if (Number(f.oro) === 1 && n === 1) {
@@ -2646,7 +2646,7 @@ function momentos(liga, vivoL, ctx = {}) {
         {det || e.premios ? <p className="hero-p">{det}{e.premios ? (det ? '. ' : '') + 'Premio: ' + recorte(e.premios, 70, 60) : ''}</p> : null}
         {/* 📱 en el celular, con la llave a la vista, esta línea y «Quiero aviso» no van: el en vivo era el momento más alto (630 px)
             y todos los demás quedaban con su hueco. La campana sigue arriba, en la cabecera */}
-        <p className={'hero-p' + (L ? ' es-pc' : '')}>{L ? 'La llave, cruce por cruce, mientras se juega.' : 'La llave aparece acá apenas la carguen, cruce por cruce. Mientras, se mira en Discord.'}</p>
+        <p className={'hero-p' + (L ? ' es-pc' : '')}>{L ? 'La llave, cruce por cruce, mientras se disputa.' : 'La llave aparece acá apenas la carguen, cruce por cruce. Mientras, se mira en Discord.'}</p>
         {L ? null : <Anotados liga={liga} e={e} />}
         <div className="hero-acc">
           {L ? <button type="button" className="btn verde" onClick={() => accion.llave('v:' + L.id)}>{corta || tope ? 'Ver la llave completa' : 'Ver la llave'}</button> : null}
@@ -2716,7 +2716,7 @@ function momentos(liga, vivoL, ctx = {}) {
       + (x.j ? ' en la jornada ' + x.j + '. ' : '. ') : 'La liga anunció su fecha para hoy. ';
     out.push({
       tipo: 'ligahoy', clave: 'ligahoy-' + L.id, et: 'Liga · ' + siglaDe(L.sv), sv: L.sv, hora: futuro ? liga.dia(x.t) : 'Hoy', peso: 55,
-      txt: <><div className="hero-t"><img className="hv-logo" alt="" src={liga.logo(L.sv)} /><span className="tag tg-prox">{futuro ? 'HOY · ' + liga.dia(x.t).replace(/^hoy /, '').toUpperCase() : 'HOY SE JUEGA'}</span>
+      txt: <><div className="hero-t"><img className="hv-logo" alt="" src={liga.logo(L.sv)} /><span className="tag tg-prox">{futuro ? 'HOY · ' + liga.dia(x.t).replace(/^hoy /, '').toUpperCase() : 'HOY SE COMPITE'}</span>
         <span className="hero-meta">LIGA · {siglaDe(L.sv)}{x.j ? ' · JORNADA ' + x.j : ''}</span></div>
         <Tit c={'hero-ev' + (n.length > 16 ? ' largo' : '')}>{n}</Tit>
         <p className="hero-p">{ya}Sus batallas suman a tus duelos.</p>
@@ -3154,7 +3154,7 @@ function variantesPrueba(liga) {
   out.push(['Dos en vivo a la vez (forma C)', v({ vivo: () => [e1, e2] }), ['vivo']]);
   const yo = medio;
   const tuya = llave(99007, 'Prueba · tu evento', sv(yo), otro, yo, 20);
-  out.push(['Tu evento (si jugaste)', v({ yo, lls: [tuya], semanaDe: () => [[tuya, 'Subcampeón', 7500]] }), ['tuevento']]);
+  out.push(['Tu evento (si competiste)', v({ yo, lls: [tuya], semanaDe: () => [[tuya, 'Subcampeón', 7500]] }), ['tuevento']]);
   const prox = (h, nombre) => ({ nombre, sv: 'SR', cuando: new Date(liga.ahora.getTime() + h * H).toISOString(), modalidad: '1v1', cupos: '16' });
   // ⚠️ la misma lista siempre: el escenario saca el del botón grande comparando el objeto (`eventoDelBoton()`)
   const proxs = [prox(1, 'Prueba · el del botón'), prox(2.5, 'Prueba · el dorado')];
@@ -3273,7 +3273,7 @@ export function Tira({ liga }) {
           }))}
         </ul>
       </div>
-      {g ? <p className="ts-dor"><b>DORADO ×3</b><span>{limpio(g.n)} · {siglaDe(g.sv)} · {utc(g.t) <= liga.ahora ? 'se juega ahora' : liga.dia(g.t)}</span></p> : null}
+      {g ? <p className="ts-dor"><b>DORADO ×3</b><span>{limpio(g.n)} · {siglaDe(g.sv)} · {utc(g.t) <= liga.ahora ? 'se disputa ahora' : liga.dia(g.t)}</span></p> : null}
     </section>
   );
 }

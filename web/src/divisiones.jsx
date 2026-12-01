@@ -102,9 +102,9 @@ function SemanaNueva({ liga, D, esYo }) {
   const ultYo = ult && yo ? (ult.sube.some(esYo) ? 'subiste' : ult.baja.some(esYo) ? 'bajaste' : '') : '';
   return (
     <div className="dvp">
-      <p className="dvp-cab"><b>Semana nueva</b> · todavía nadie jugó · cierra {liga.dia(D.fin)}</p>
-      <p className="dvp-yo">{mio != null ? 'Estás en ' + nombres[D.v[mio]] + ' División: juega un evento y entras en la tabla de esta semana.'
-        : 'Juegas un evento y entras en Sexta; los primeros de cada grupo suben.'}</p>
+      <p className="dvp-cab"><b>Semana nueva</b> · todavía nadie compitió · cierra {liga.dia(D.fin)}</p>
+      <p className="dvp-yo">{mio != null ? 'Estás en ' + nombres[D.v[mio]] + ' División: compite en un evento y entras en la tabla de esta semana.'
+        : 'Compites en un evento y entras en Sexta; los primeros de cada grupo suben.'}</p>
       {ult ? <p className="dvp-yo">{ultYo ? (ultYo === 'subiste' ? '⬆️ La semana pasada subiste de división. ' : '⬇️ La semana pasada bajaste de división. ') : ''}
         La semana del {fechaCorta(ult.sem)} subieron {ult.sube.length} y bajaron {ult.baja.length}.</p> : null}
       {/* los que subieron la semana pasada, con su cara: la previa no queda en tres renglones (sin huecos grandes) */}
@@ -150,14 +150,14 @@ export function DivisionPrevia({ liga }) {
   const pos = mia ? g.findIndex((f) => esYo(f[0])) : -1;
   const filas = g.slice(0, Math.max(z, 3)).map((f, i) => [f, i]);
   if (pos >= filas.length) filas.push([g[pos], pos]);
-  const estado = !mia ? (yo ? 'Esta semana todavía no jugaste: con un evento entras en tu división.'
-    : 'Juegas un evento y entras en Sexta.')
+  const estado = !mia ? (yo ? 'Esta semana todavía no competiste: con un evento entras en tu división.'
+    : 'Compites en un evento y entras en Sexta.')
     : pos < z && di > 0 ? '⬆️ Vas ' + (pos + 1) + 'º: estás en zona de subida.'
       : pos >= g.length - z && di < ultima ? '⬇️ Vas ' + (pos + 1) + 'º: estás en zona de descenso.'
         : 'Vas ' + (pos + 1) + 'º de ' + g.length + '.';
   return (
     <div className="dvp">
-      <p className="dvp-cab"><b>{nombres[di]} División</b>{(divs[di] || []).length > 1 ? ' · grupo ' + (gi + 1) : ''} · {g.length} jugando · cierra {liga.dia(D.fin)}</p>
+      <p className="dvp-cab"><b>{nombres[di]} División</b>{(divs[di] || []).length > 1 ? ' · grupo ' + (gi + 1) : ''} · {g.length} compitiendo · cierra {liga.dia(D.fin)}</p>
       <p className="dvp-yo">{estado} Los {z} primeros de cada grupo suben y ganan <b>{num(D.p)} Puntos de Tienda</b>.</p>
       <ol className="dv-tabla dvp-tabla">
         {filas.map(([f, i]) => {
@@ -283,8 +283,8 @@ function TuSemanaElo({ liga, D, nombres, divs, esYo }) {
     return (
       <section className="dv-tu" aria-label="Tu ELO">
         <div className="dv-tu-c"><b>{rango(D, nombres.length - 1, 0)}</b><small>todavía no tienes ELO</small></div>
-        <p>{D.et ? 'Tu ELO de temporada sale de tus batallas contra gente de tu área: juega una y entras en el ranking.'
-          : 'Tu ELO sale de tus batallas 1v1: juega una y entras en el ranking. Con ' + pvDe(D) + ' ya cuenta para subir de división.'}</p>
+        <p>{D.et ? 'Tu ELO de temporada sale de tus batallas contra gente de tu área: compite en una y entras en el ranking.'
+          : 'Tu ELO sale de tus batallas 1v1: compite en una y entras en el ranking. Con ' + pvDe(D) + ' ya cuenta para subir de división.'}</p>
         <div className="dv-tu-chips">{reloj}</div>
       </section>
     );
@@ -359,7 +359,7 @@ function PreviaElo({ liga, D, esYo }) {
   return (
     <div className="dvp">
       <p className="dvp-cab"><b>{yo ? rango(D, di, yo.f[3] === di ? yo.f[4] : subEn(D, di, yo.f[1])) : nombres[di]}</b> · {g.length} {g.length === 1 ? 'rapero' : 'raperos'} en {nombres[di]} · cierra {liga.dia(D.fin)}</p>
-      <p className="dvp-yo">{e ? e.msg : D.et ? 'Tu piedra sale de tu ELO de temporada: juega batallas contra gente de tu área y entras en el ranking.' : 'Tu división sale de tu ELO: juega batallas 1v1 y entras en el ranking.'}</p>
+      <p className="dvp-yo">{e ? e.msg : D.et ? 'Tu piedra sale de tu ELO de temporada: compite en batallas contra gente de tu área y entras en el ranking.' : 'Tu división sale de tu ELO: compite en batallas 1v1 y entras en el ranking.'}</p>
       <ol className="dv-tabla dvp-tabla">
         {filas.map(([[raw, elo], i]) => {
           const p = liga.quien(raw);
@@ -394,7 +394,7 @@ function Escalera({ liga, nombres, divs, sel, setSel, mia, elo, colores }) {
         const top = [].concat(...(divs[i] || []).map((g) => g.slice(0, 3))).sort((a, b) => b[1] - a[1]).slice(0, 3);
         return (
           <button type="button" key={i} aria-pressed={i === sel} onClick={() => setSel(i)}
-            aria-label={nombres[i] + ' División: ' + (n ? n + (elo ? ' en ella' : ' jugando') : 'nadie') + (i === mia ? ', la tuya' : '')}
+            aria-label={nombres[i] + ' División: ' + (n ? n + (elo ? ' en ella' : ' compitiendo') : 'nadie') + (i === mia ? ', la tuya' : '')}
             className={'dv-esc-p' + (i === sel ? ' on' : '') + (i === mia ? ' mia' : '') + (n ? '' : ' vacia')}
             style={{ '--alto': (112 + k * 12) + 'px' }} title={nombres[i] + ' División'}>
             {i === mia ? <i className="dv-esc-vos" aria-hidden="true">TÚ</i> : null}
@@ -407,7 +407,7 @@ function Escalera({ liga, nombres, divs, sel, setSel, mia, elo, colores }) {
                   : <span key={raw} className="cara dv-esc-cara ini">{limpio(raw).slice(0, 1).toUpperCase()}</span>;
               })}</i>
             ) : null}
-            <small>{n ? <>{n}<em>{elo ? (n === 1 ? ' rapero' : ' raperos') : ' jugando'}</em></> : i === 0 ? 'la cima' : 'nadie'}</small>
+            <small>{n ? <>{n}<em>{elo ? (n === 1 ? ' rapero' : ' raperos') : ' compitiendo'}</em></> : i === 0 ? 'la cima' : 'nadie'}</small>
           </button>
         );
       })}
@@ -431,8 +431,8 @@ function TuSemana({ liga, D, nombres, divs, esYo }) {
     const yaEsta = liga.yo ? Object.keys(D.v || {}).find(esYo) : null;
     return (
       <section className="dv-tu" aria-label="Tu semana">
-        <div className="dv-tu-c"><b>{yaEsta != null ? nombres[D.v[yaEsta]] + ' División' : 'Sexta División'}</b><small>todavía no jugaste esta semana</small></div>
-        <p>Juegas un evento y entras en la tabla de esta semana. Los primeros de cada grupo suben y cobran <b>{num(D.p)} Puntos de Tienda</b>.</p>
+        <div className="dv-tu-c"><b>{yaEsta != null ? nombres[D.v[yaEsta]] + ' División' : 'Sexta División'}</b><small>todavía no competiste esta semana</small></div>
+        <p>Compites en un evento y entras en la tabla de esta semana. Los primeros de cada grupo suben y cobran <b>{num(D.p)} Puntos de Tienda</b>.</p>
         <div className="dv-tu-chips">{reloj}</div>
       </section>
     );
@@ -506,7 +506,7 @@ function Grupo({ liga, g, gi, gs, sel, nombres, D, esYo }) {
   });
   return (
     <section className="dv-g" aria-label={nombres[sel] + ' División' + (gs.length > 1 ? ', grupo ' + (gi + 1) : '')}>
-      <h3 className="dv-gt">{nombres[sel]} División{gs.length > 1 ? ' · grupo ' + (gi + 1) : ''}<small>{g.length} jugando</small></h3>
+      <h3 className="dv-gt">{nombres[sel]} División{gs.length > 1 ? ' · grupo ' + (gi + 1) : ''}<small>{g.length} compitiendo</small></h3>
       <ol className="dv-tabla dv-tabla2">{filas}</ol>
     </section>
   );
@@ -618,10 +618,10 @@ export function Divisiones({ liga, parte, sel: selP, setSel: setSelP, dc }) {
           {gs.length ? <GrupoElo liga={liga} g={gs[0]} sel={sel} nombres={nombres} D={D} esYo={esYo} /> : null}
         </div>
       ) : <div className="dv2-tab">
-        {nadie ? <p className="dv-cab"><b>Semana nueva:</b> todavía nadie jugó. Las tablas arrancan con el primer evento de la semana.</p> : null}
+        {nadie ? <p className="dv-cab"><b>Semana nueva:</b> todavía nadie compitió. Las tablas arrancan con el primer evento de la semana.</p> : null}
         {!gs.length && !nadie ? (
-          <p className="dv-vacia">{sel === 0 ? 'Nadie llegó todavía a Primera División: es la cima. ' : 'Esta semana nadie juega en ' + nombres[sel] + ' División. '}
-            {sel < ultima ? 'Se llega subiendo desde ' + nombres[sel + 1] + ': los ' + D.z + ' primeros de cada grupo suben.' : 'Se entra jugando un evento.'}</p>
+          <p className="dv-vacia">{sel === 0 ? 'Nadie llegó todavía a Primera División: es la cima. ' : 'Esta semana nadie compite en ' + nombres[sel] + ' División. '}
+            {sel < ultima ? 'Se llega subiendo desde ' + nombres[sel + 1] + ': los ' + D.z + ' primeros de cada grupo suben.' : 'Se entra compitiendo en un evento.'}</p>
         ) : null}
         {gs.map((g, gi) => <Grupo key={gi} liga={liga} g={g} gi={gi} gs={gs} sel={sel} nombres={nombres} D={D} esYo={esYo} />)}
       </div>}
@@ -632,7 +632,7 @@ export function Divisiones({ liga, parte, sel: selP, setSel: setSelP, dc }) {
               Sin su punto final: con 12 h en Ajustes sale «11:00 a. m.» y, con el de la frase, «a. m..» */}
           {elo ? <p>Como el Ranked de Brawl Stars: {D.et ? <>tu piedra sale de tu <b>ELO de temporada</b>, que arranca en 0 cada temporada y sube o baja sólo con las batallas contra gente de tu área.</> : <>tu rango sale de tu <b>ELO</b>, tu nivel según a quién le ganas y con quién pierdes en las batallas 1v1, y subes o bajas con él.</>} Se mira cada lunes a las {(D.fin && hora(D.fin).replace(/\.$/, '')) || '11 AM (hora del este)'}.
             {' '}{nombres.slice(0, D.t.length).map((x, i) => x + ' desde ' + num(D.t[i])).join(', ')}, y {nombres[nombres.length - 1]} abajo; cada uno con tres subniveles, I, II y III.
-            {' '}La primera vez que llegas a una piedra cobras <b>{num(D.p)} Puntos de Tienda</b>, y a un subnivel {num(D.ps || 150)}. Al final de la temporada hay premio según el rango más alto que alcanzaste.{pvDe(D) ? ' Con menos de ' + pvDe(D) + ' batallas tu ELO es provisional y no te mueve.' : ''}</p> : <p>Semana del {fechaCorta(D.sem)} al {liga.dia(D.fin)}. Juegas un evento y entras en Sexta; los grupos son de 30.
+            {' '}La primera vez que llegas a una piedra cobras <b>{num(D.p)} Puntos de Tienda</b>, y a un subnivel {num(D.ps || 150)}. Al final de la temporada hay premio según el rango más alto que alcanzaste.{pvDe(D) ? ' Con menos de ' + pvDe(D) + ' batallas tu ELO es provisional y no te mueve.' : ''}</p> : <p>Semana del {fechaCorta(D.sem)} al {liga.dia(D.fin)}. Compites en un evento y entras en Sexta; los grupos son de 30.
             {' '}Al cierre, los {D.z} primeros de cada grupo suben y cobran <b>{num(D.p)} Puntos de Tienda</b>, y los {D.z} últimos bajan. En un grupo chico, un tercio.</p>}
         </section>
         {ult ? (

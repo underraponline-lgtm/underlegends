@@ -277,7 +277,7 @@ export function SvComo({ sv, P }) {
   const mod = c.mod || [];
   const ins = c.ins || {};
   const xs = [
-    mod.length ? ['Qué se juega', (mod[1] ? 'también ' + mod[1][0] + ' · ' : '') + mod[0][1] + ' de sus ' + c.n + ' anuncios', mod[0][0]] : null,
+    mod.length ? ['Qué se disputa', (mod[1] ? 'también ' + mod[1][0] + ' · ' : '') + mod[0][1] + ' de sus ' + c.n + ' anuncios', mod[0][0]] : null,
     c.cup ? ['Cupos', 'lo que suele dar cada evento', String(c.cup)] : null,
     c.ant != null ? ['Avisa', c.ant < 1.5 ? 'con la campana te enteras al minuto' : 'anuncia con tiempo', antTxt(c.ant)] : null,
     ins.canal ? ['Para anotarte', '#' + String(ins.canal).replace(/^#/, ''), 'En su canal'] : null,
@@ -285,7 +285,7 @@ export function SvComo({ sv, P }) {
   if (!xs.length) return null;
   return (
     <section className="pf9-pz pf9-rec sv9-como tinte-g">
-      <header className="pf9-h"><h3>Cómo se juega acá</h3><span>de sus anuncios</span></header>
+      <header className="pf9-h"><h3>Cómo se compite acá</h3><span>de sus anuncios</span></header>
       <ul>{xs.map((x) => <li key={x[0]}><span>{x[0]}<small>{x[1]}</small></span><b>{x[2]}</b></li>)}</ul>
       {ins.link || (c.ant != null && c.ant < 1.5) ? (
         <div className="sv9-acc">
@@ -314,7 +314,7 @@ export function SvVistazo({ D, sv }) {
   const pa = masComun(D.paises)[0];
   const xs = [
     ['Eventos', num(ev.length), (esta ? esta + ' esta semana · ' : '') + num(tot) + ' participaciones'],
-    ['Jugaron acá', num(D.gente.size), 'raperos distintos, de acá y de afuera'],
+    ['Compitieron acá', num(D.gente.size), 'raperos distintos, de acá y de afuera'],
     ['Por evento', coma(tot / ev.length), 'el más lleno: ' + mayor],
     ['Campeones', String(D.titulos.size), top ? top[1] + (top[1] === 1 ? ' título de ' : ' títulos de ') + D.nombre(top[0]) : ''],
     pct != null && D.deb.length >= 3 ? ['Vuelven', pct + ' %', 'de los ' + D.deb.length + ' que debutaron acá · la Liga ' + pctL + ' %'] : null,
@@ -524,7 +524,7 @@ export function SvCuando({ D }) {
     : tops.slice(0, 3).map(([d, f]) => 'los ' + DIAS_PL[d] + ' ' + EN_FRANJA[f]).join(' · ');
   return (
     <section className="pf9-pz sv9-hm">
-      <header className="pf9-h"><h3>Cuándo juega</h3><span>en tu hora</span></header>
+      <header className="pf9-h"><h3>Cuándo compite</h3><span>en tu hora</span></header>
       <div className="sv9-hm-g" role="table" aria-label="Cuántos eventos hizo cada día y franja">
         <span />{DIAS.map((d) => <span key={d} className="sv9-hm-d">{d}</span>)}
         {FRANJAS.map(([fn], f) => [<span key={'f' + f} className="sv9-hm-f">{fn}</span>, ...DIAS.map((d, i) => {
@@ -549,7 +549,7 @@ export function SvRecords({ D }) {
     ['Su evento más grande', mayor.gente + ' raperos', mayor.nom + ' · ' + fecha(mayor.iso)],
     sem && sem[1][0] > 1 ? ['Su semana más fuerte', sem[1][0] + ' eventos', num(sem[1][1]) + ' participaciones · desde el lunes ' + fecha(sem[0] + 'T12:00:00Z')] : null,
     D.mejorRacha > 1 ? ['Días seguidos con evento', String(D.mejorRacha), 'su mejor racha en la temporada'] : null,
-    fiel && fiel[1] > 1 ? ['El más fiel', fiel[1] + ' eventos', D.nombre(fiel[0]) + ' jugó más que nadie acá'] : null,
+    fiel && fiel[1] > 1 ? ['El más fiel', fiel[1] + ' eventos', D.nombre(fiel[0]) + ' compitió más que nadie acá'] : null,
     top && top[1] > 1 ? ['El que más ganó', top[1] + ' títulos', D.nombre(top[0]) + ' · ' + (D.finales.get(top[0]) || top[1]) + ' finales'] : null,
   ].filter(Boolean);
   return (
@@ -573,7 +573,7 @@ export function SvVuelven({ D, sv }) {
       {hay ? (
         <>
           <div className="sv9-vu-big"><b className={pct >= pctL ? '' : 'baja'}>{pct} %</b>
-            <p>de los <b>{D.deb.length}</b> que debutaron en {siglaDe(sv)} volvieron a jugar<small>en toda la Liga es el {pctL} %</small></p></div>
+            <p>de los <b>{D.deb.length}</b> que debutaron en {siglaDe(sv)} volvieron a competir<small>en toda la Liga es el {pctL} %</small></p></div>
           <div className="sv9-vu-bar"><i><u style={{ width: pct + '%' }} /><s style={{ left: pctL + '%' }} /></i><small>{siglaDe(sv)} · la raya es la Liga</small></div>
         </>
       ) : null}
@@ -594,7 +594,7 @@ export function SvFieles({ liga, D, n = 8 }) {
   if (xs.length < 2) return null;
   return (
     <section className="pf9-pz sv9-fie">
-      <header className="pf9-h"><h3>Los de la casa</h3><span>los que más jugaron acá</span></header>
+      <header className="pf9-h"><h3>Los de la casa</h3><span>los que más compitieron acá</span></header>
       <ol>{xs.map(([k, c], i) => (
         <li key={k}><span className="sv9-n">{i + 1}</span><Av liga={liga} D={D} k={k} /><p><b><Alguien liga={liga} nombre={D.nombre(k)} cara={false} /></b><small>{ovrTxt(D.fila(k))}</small></p><em>{c}</em></li>
       ))}</ol>

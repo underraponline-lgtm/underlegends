@@ -54,7 +54,7 @@ function AvisarLiga({ L }) {
   const conNombre = que === 'nombre' || que === 'gente';
   const PIDE = {
     nombre: '¿Quién es «' + limpio(nombre) + '»? Su nombre en la Liga o su Discord (o «soy yo»)',
-    gente: '¿Por qué? Por ejemplo: «jugó de invitado», «es de otra liga»',
+    gente: '¿Por qué? Por ejemplo: «compitió de invitado», «es de otra liga»',
     ganador: '¿Qué batalla y qué pasó? Por ejemplo: «ORTIZ vs ERIAN era una exhibición», «la ganó Trot en réplica»',
     otro: '¿Qué está mal?',
   };
@@ -344,8 +344,8 @@ function estadoLiga(liga, L) {
     const faltan = Math.round((Date.parse(dia) - Date.parse(hoy)) / 86400000);
     if (faltan >= 0) {
       return {
-        c: 'prox', t: (faltan === 0 ? 'SE JUEGA HOY' : 'PRÓXIMA · ' + (faltan === 1 ? 'MAÑANA' : diaCorto(dia))) + (P.j ? ' · J' + P.j : ''),
-        largo: (faltan === 0 ? 'Se juega hoy' : faltan === 1 ? 'Se juega mañana' : 'Se juega el ' + diaDe(dia)) + (P.j ? ', jornada ' + P.j : ''),
+        c: 'prox', t: (faltan === 0 ? 'SE DISPUTA HOY' : 'PRÓXIMA · ' + (faltan === 1 ? 'MAÑANA' : diaCorto(dia))) + (P.j ? ' · J' + P.j : ''),
+        largo: (faltan === 0 ? 'Se disputa hoy' : faltan === 1 ? 'Se disputa mañana' : 'Se disputa el ' + diaDe(dia)) + (P.j ? ', jornada ' + P.j : ''),
       };
     }
   }
@@ -466,7 +466,7 @@ function Torneo({ liga, L, h, sinLado = false, corta = 0 }) {
           </div>
         ) : null}
         {/* 🗣️ qué es cada número (lo que no se entiende no se usa): «5/6» solo no dice que son ganadas de jugadas */}
-        <p className="lgt-ley"><span><b>G/J</b> ganadas de jugadas</span><span><b>PTS</b> puntos</span>{L.vota ? <span><b>%</b> quién gana, según los votos</span> : null}</p>
+        <p className="lgt-ley"><span><b>G/J</b> ganadas de disputadas</span><span><b>PTS</b> puntos</span>{L.vota ? <span><b>%</b> quién gana, según los votos</span> : null}</p>
         <ol className={'dv-tabla lg-tabla lgt-tabla' + (L.vota ? ' con-voto' : '')}>
           {(corta && !todos ? (L.tabla || []).slice(0, corta) : (L.tabla || [])).map(([raw, pj, pg, pts], i) => {
             const n = Number(cuenta[raw]) || 0;
@@ -477,7 +477,7 @@ function Torneo({ liga, L, h, sinLado = false, corta = 0 }) {
                 <span className="dv-i">{i + 1}</span>
                 {h.cara(raw)}
                 {h.nombre(raw, 'dv-n')}
-                <span className="lg-pj" title="ganadas de jugadas">{pg}/{pj}</span>
+                <span className="lg-pj" title="ganadas de disputadas">{pg}/{pj}</span>
                 <b className="dv-p">{pts}</b>
                 {L.vota ? (abierta ? (
                   <button type="button" className={'lgt-v' + (esMio ? ' mio' : '') + (va === raw ? ' va' : '')} aria-pressed={esMio}
@@ -493,7 +493,7 @@ function Torneo({ liga, L, h, sinLado = false, corta = 0 }) {
         {corta && (L.tabla || []).length > corta ? <button type="button" className="btn borde2 chico lp3-mas" onClick={() => setTodos(!todos)}>{todos ? 'Ver menos' : 'Ver los ' + L.tabla.length}</button> : null}
         <p className="lg-nota">La tabla sale de los veredictos que se pudieron leer: directa 3 puntos, réplica 2 y 1, sin los invitados.
           {/* 🏳️ una liga que suma los DF (`df_cuenta` en bot/ligas.py, FMS Ceuta, 16/11/2026): suman puntos, no batallas */}
-          {L.dfc ? ' En esta liga los DF también suman, como en su tabla: 3 al que se presentó, y el punto que dé la liga cuando no vino ninguno. No cuentan como batallas jugadas.' : null}
+          {L.dfc ? ' En esta liga los DF también suman, como en su tabla: 3 al que se presentó, y el punto que dé la liga cuando no vino ninguno. No cuentan como batallas disputadas.' : null}
           {L.link ? <> La oficial, con sanciones{L.dfc ? '' : ' y defaults'}, está en <a className="te-link" href={L.link} target="_blank" rel="noopener noreferrer">su Discord</a>.</> : null}</p>
         <AvisarLiga key={L.id} L={L} />
       </div>
@@ -1176,7 +1176,7 @@ function LigasPortada({ liga, falta = '' }) {
         ) : null}
         <div className="lq3-in">
           {top || prox || camp ? <Bento3 liga={liga} top={top} chicas={chicas} prox={prox} camp={camp} hs={hs} est={est} />
-            : <p className="lq3-vacia">Ahora no se está jugando ninguna liga: abajo están todas, con su última tabla.</p>}
+            : <p className="lq3-vacia">Ahora no se está disputando ninguna liga: abajo están todas, con su última tabla.</p>}
           {ld.length ? <><div className="lq3-sub"><h2>Los números</h2><small>todas las ligas juntas</small></div>
             <Numeros3 liga={liga} ls={ld} hs={hs} det={det} est={est} top={top} /></> : null}
         </div>
@@ -1237,7 +1237,7 @@ function Minis3({ liga, L, h }) {
   return (
     <div className="lp3-minis">
       <div className="lp3-mini" style={{ '--c': 'var(--oro3)' }}><span className="ic">{d === null ? '—' : d || 'HOY'}</span><span><small>La próxima fecha</small>
-        <b>{d === null ? (fin ? 'Terminó' : 'Sin anunciar') : d === 0 ? 'Se juega hoy' : 'En ' + d + (d === 1 ? ' día' : ' días')}</b>
+        <b>{d === null ? (fin ? 'Terminó' : 'Sin anunciar') : d === 0 ? 'Se disputa hoy' : 'En ' + d + (d === 1 ? ' día' : ' días')}</b>
         <span>{d !== null ? cap(L.prox.t ? liga.dia(L.prox.t) : diaDe(L.prox.d)) : fin ? 'La próxima temporada, cuando la anuncien' : 'La anuncia ' + siglaDe(L.sv) + ' en su Discord'}</span></span></div>
       <div className="lp3-mini" style={{ '--c': 'var(--verde)' }}><span className="ic">{u ? h.cara(u[2], 'cara lp3-mini-c') : '—'}</span><span><small>La última batalla{L.ult_t ? ' · ' + desde3(liga, L.ult_t) : ''}</small>
         <b>{u ? h.ak(u[2]) + ' le ganó a ' + h.ak(u[2] === u[0] ? u[1] : u[0]) : 'Todavía ninguna'}</b>
@@ -1247,7 +1247,7 @@ function Minis3({ liga, L, h }) {
       {/* 🪪 sin saber quién mira (ni `liga.yo` ni una cuenta de Discord) no se afirma «No juegas esta liga»: se invita a
           entrar (18/11/2026). El botón, como link: un `.btn` no entra en el cuadro a 360 px */}
       <div className="lp3-mini" style={{ '--c': '#F6F6F6' }}><span className="ic">{f ? i + 1 + 'º' : '?'}</span><span><small>Tu lugar</small>
-        <b>{f ? i + 1 + 'º de ' + L.tabla.length : sabe ? 'No juegas esta liga' : 'Entra para ver tu lugar'}</b><span>{f ? (i ? 'A ' + (L.tabla[0][3] - f[3]) + ' del 1.º' : 'Vas primero')
+        <b>{f ? i + 1 + 'º de ' + L.tabla.length : sabe ? 'No compites en esta liga' : 'Entra para ver tu lugar'}</b><span>{f ? (i ? 'A ' + (L.tabla[0][3] - f[3]) + ' del 1.º' : 'Vas primero')
           : sabe ? 'Se entra por el Discord de ' + siglaDe(L.sv) : <button type="button" className="lp3-entra" onClick={() => accion.entrar()}>Entrar con Discord</button>}</span></span></div>
     </div>
   );
@@ -1395,7 +1395,7 @@ function LigaPerfil({ liga, id }) {
               </li>
             ))}</ul>
             <p className="pronto-p">{vieja ? 'Las cartas de esa temporada, como quedaron al terminar: ya no cambian.'
-              : 'Cada uno que juega la liga tiene su carta, y se pone al día con cada jornada.'}</p>
+              : 'Cada uno que compite en la liga tiene su carta, y se pone al día con cada jornada.'}</p>
           </Sec>
         ) : null}
         {tv === 'ascenso' ? (
@@ -1443,7 +1443,7 @@ export function Ascenso({ A, h, desde = '', liga = null }) {
       {desde && A.dest && desde !== A.dest ? (
         <p className="asc-p asc-camino">En {siglaDe(A.sv)}, a la <b>{A.n}</b> se sube con este ranking. <a className="te-link" href={'#/ligas/' + encodeURIComponent(A.dest)}>Ver la {A.n} →</a></p>
       ) : null}
-      <p className="asc-p">La tabla oficial de {siglaDe(A.sv)}{A.of ? ' (la del ' + dm(A.of) + ')' : ''} más lo que se jugó después,
+      <p className="asc-p">La tabla oficial de {siglaDe(A.sv)}{A.of ? ' (la del ' + dm(A.of) + ')' : ''} más lo que se disputó después,
         con sus mismas reglas. <b>Lo oficial lo decide su staff.</b></p>
       <ol className="asc-t">
         {/* 🪪 sin nombre, el mismo texto que los podios de bot/ascenso.py (18/11/2026): 7 de las 168 de FFA llegaban con el
@@ -1559,11 +1559,11 @@ function TuLugar({ liga, top, cual }) {
   let txt;
   if (i >= 0) {
     txt = cual === 'competitivo' ? (i < 4 ? <>Si la temporada terminara hoy, <b>entras directo a la Superliga</b>.</> : <>Si la temporada terminara hoy, <b>vas al duelo a muerte</b> por un lugar en la Superliga.</>)
-      : <>Si la temporada terminara hoy, <b>juegas la Clausura</b> como {i + 1}º.</>;
+      : <>Si la temporada terminara hoy, <b>compites en la Clausura</b> como {i + 1}º.</>;
   } else if (yo.fc) {
     // 🪪 fuera de concurso (18/11/2026): `topCierre()` lo saca, y acá leía «Estás pegado al 16º» o «Te faltan 3 de OVR»
     // aunque no puede entrar. Lo que le falta es verificarse, como dice el Ranking
-    txt = <>Hoy juegas <b>fuera de concurso</b>: para entrar a {que} tienes que verificarte en Discord Rap Español.</>;
+    txt = <>Hoy compites <b>fuera de concurso</b>: para entrar a {que} tienes que verificarte en Discord Rap Español.</>;
   } else if (cual === 'competitivo' && !yo.rg) {
     // 🎯 los eventos que cuentan son los de Tier 1 (`evc`, como el Ranking): con `ev`, Vilca leía «hacen falta 10…: llevás
     // 26» (18/11/2026). Y cuántos pide, de `requisitos` del payload, como `req()` de ranking.jsx
@@ -1596,7 +1596,7 @@ const PREMIOS_SUPER = [
 const PREMIOS_CLAUSURA = [
   ['Campeón, 2º y 3º', 'El Pase de rapero premium de la Temporada 2, sus emblemas y más premios.'],
   ['El #1 de la Temporada', 'El que cierra primero el ranking gana el Pase de rapero premium de la Temporada 2.'],
-  ['Los 16', 'Todo queda guardado: quién jugó, hasta dónde llegó y su emblema. Esta no tiene tarjeta especial.'],
+  ['Los 16', 'Todo queda guardado: quién compitió, hasta dónde llegó y su emblema. Esta no tiene tarjeta especial.'],
 ];
 
 // la cabecera de las dos: la misma del perfil de cada liga, con el logo de la Liga en vez del de un servidor
@@ -1628,9 +1628,9 @@ function Superliga({ liga }) {
   return (
     <>
       <CabFinal liga={liga} id="superliga" tag={'LIGA GLOBAL · AL CIERRE DE LA ' + (liga.temp || 'T1')} titulo="Superliga"
-        bajada={<>Los 16 primeros del <a href="#/ranking/competitivo">Competitivo</a>{fin ? <> al cierre de la temporada, el {diaSin(fin)}</> : null}. Se juega después de la Clausura, ya en la Temporada 2, que arranca después de la gala del 1/1.</>}
+        bajada={<>Los 16 primeros del <a href="#/ranking/competitivo">Competitivo</a>{fin ? <> al cierre de la temporada, el {diaSin(fin)}</> : null}. Se disputa después de la Clausura, ya en la Temporada 2, que arranca después de la gala del 1/1.</>}
         nums={[[dias === 0 ? 'CIERRA' : 'DÍAS AL CIERRE', dias > 0 ? dias : dias === 0 ? 'HOY' : '—'], ['CLASIFICAN', CIERRE], ['DIRECTOS', 4], ['FECHAS', 9]]} />
-      <Sec id="lgf-como" titulo="Cómo se juega">
+      <Sec id="lgf-como" titulo="Cómo se compite">
         <ol className="lgf-pasos">
           <li><span className="lgf-pn">1</span><b>Del 1º al 4º</b><span>Entran directo a la Superliga.</span></li>
           <li><span className="lgf-pn">2</span><b>Del 5º al 16º: duelo a muerte</b><span>Se sortean 6 duelos —puede tocar el 5º contra el 16º— y pasan los 6 que ganan.</span></li>
@@ -1650,8 +1650,8 @@ function Superliga({ liga }) {
       ) : null}
       <Sec id="lgf-premios" titulo="Los premios"><Premios items={PREMIOS_SUPER} /></Sec>
       <Sec id="lgf-otra" titulo="Antes, la Clausura">
-        <p className="lgf-p0">El orden: cierra la temporada, primero se juega la <b>Clausura</b> —los 16 primeros de la Temporada, en una llave— y
-          después, ya en la Temporada 2, la Superliga. Quien está en las dos, juega las dos.</p>
+        <p className="lgf-p0">El orden: cierra la temporada, primero se disputa la <b>Clausura</b> —los 16 primeros de la Temporada, en una llave— y
+          después, ya en la Temporada 2, la Superliga. Quien está en las dos, compite las dos.</p>
         <a className="btn borde2 chico" href="#/ligas/clausura">Ver la Clausura</a>
       </Sec>
     </>
@@ -1665,11 +1665,11 @@ function Clausura({ liga }) {
   return (
     <>
       <CabFinal liga={liga} id="clausura" tag={'LIGA GLOBAL · AL CIERRE DE LA ' + (liga.temp || 'T1')} titulo="Clausura"
-        bajada={<>Los 16 primeros de la <a href="#/ranking/temporada">Temporada</a>{fin ? <> al {diaSin(fin)}</> : null} juegan una llave desde octavos para cerrarla. Es lo primero después del cierre: después viene la Superliga.</>}
+        bajada={<>Los 16 primeros de la <a href="#/ranking/temporada">Temporada</a>{fin ? <> al {diaSin(fin)}</> : null} compiten en una llave desde octavos para cerrarla. Es lo primero después del cierre: después viene la Superliga.</>}
         nums={[[dias === 0 ? 'CIERRA' : 'DÍAS AL CIERRE', dias > 0 ? dias : dias === 0 ? 'HOY' : '—'], ['CLASIFICAN', CIERRE], ['RONDAS', 4], ['PODIO', 3]]} />
-      <Sec id="lgf-como" titulo="Cómo se juega">
+      <Sec id="lgf-como" titulo="Cómo se compite">
         <ol className="lgf-pasos">
-          <li><span className="lgf-pn">1</span><b>Los 16 primeros</b><span>Los de la Temporada al cierre, por su puesto: el que juega fuera de concurso no cuenta.</span></li>
+          <li><span className="lgf-pn">1</span><b>Los 16 primeros</b><span>Los de la Temporada al cierre, por su puesto: el que compite fuera de concurso no cuenta.</span></li>
           <li><span className="lgf-pn">2</span><b>Una llave desde octavos</b><span>Octavos, cuartos, semifinal y final.</span></li>
           <li><span className="lgf-pn">3</span><b>El podio</b><span>Campeón, 2º y 3º se llevan sus premios. Todo queda guardado.</span></li>
         </ol>
@@ -1682,8 +1682,8 @@ function Clausura({ liga }) {
       ) : null}
       <Sec id="lgf-premios" titulo="Los premios"><Premios items={PREMIOS_CLAUSURA} /></Sec>
       <Sec id="lgf-otra" titulo="Después, la Superliga">
-        <p className="lgf-p0">Cuando termina la Clausura, los 16 primeros del <b>Competitivo</b> juegan la Superliga: los 4 primeros directo y los otros
-          12, un duelo a muerte por 6 lugares. Se juega durante la Temporada 2, que arranca después de la gala del 1/1.</p>
+        <p className="lgf-p0">Cuando termina la Clausura, los 16 primeros del <b>Competitivo</b> compiten en la Superliga: los 4 primeros directo y los otros
+          12, un duelo a muerte por 6 lugares. Se disputa durante la Temporada 2, que arranca después de la gala del 1/1.</p>
         <a className="btn borde2 chico" href="#/ligas/superliga">Ver la Superliga</a>
       </Sec>
     </>

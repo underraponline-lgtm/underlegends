@@ -57,7 +57,7 @@ const EN_DISCORD = { carta: 'En /card se ve unos minutos después de ponértela.
 const MENSAJES = ['Sin mensaje', '¡Felicitaciones!', 'Para tu próxima batalla', 'Te lo ganaste'];
 const ERRORES = { incluida: 'Esta versión viene gratis con su pieza: no se compra sola.', no_la_tienes: 'Todavía no la tienes.', regalo: 'Ese artículo ya no está: recarga la Tienda.', vencido: 'Esa oferta era de ayer: hoy tienes artículos nuevos.', modo: 'En esta vista de Mods no se compra ni se guarda nada: apágala en la franja de arriba o en la página Mods.', pronto: 'Todavía no se vende: sale pronto.', saldo: 'No te alcanzan los Puntos.', ya_la_tienes: 'Ya la tienes.', premium: 'Es sólo para Premium.', no_esta: 'Ya no está en la vitrina.',
   fuera_de_fecha: 'Ya no se vende.', todavia_no: 'Todavía no está a la venta.', cerrada: 'La venta ya cerró.', agotada: 'Se agotaron.',
-  no_jugaste: 'Es para quien jugó en la temporada.', usada: 'Ya te la pusiste: no se puede deshacer.', tarde: 'Pasaron las 24 horas.',
+  no_jugaste: 'Es para quien compitió en la temporada.', usada: 'Ya te la pusiste: no se puede deshacer.', tarde: 'Pasaron las 24 horas.',
   ya_deshecha: 'Ya la deshiciste una vez.', no_se_puede: 'No se puede deshacer.', tope: 'Ya mandaste tus regalos de esta semana.',
   ya_lo_tiene: 'Ya lo tiene.', no_verificado: 'Esa persona no está verificada.', no_se_regala: 'No se regala.', verificate: 'Primero verifícate.',
   no_miembro: 'El drop del día es de los Miembros de DRA.', ya: 'Ya abriste el de hoy.', todavia: 'La billetera todavía no está lista: prueba en un rato.',
@@ -350,7 +350,7 @@ function hero(X, S, st, tengo, liga, llevan, dropSvg) {
   const ed = S.cat.ediciones[s.id];
   const eti = s.t === 'solo' ? 'Sólo en la vitrina' : s.t === 'cat' ? 'En la vitrina' : s.t === 'nav' ? 'Navidad · gratis para todos' : edTxt(S, s.id);
   const baja = s.t === 'solo' ? 'No está en el catálogo. Vuelve al menos cada 2 meses.' : s.t === 'cat' ? 'También está siempre en el catálogo.'
-    : s.t === 'nav' ? 'Para todos los que entren hasta el 1/1.' : 'Una por persona, para quien jugó en la temporada. La #1 es del campeón.';
+    : s.t === 'nav' ? 'Para todos los que entren hasta el 1/1.' : 'Una por persona, para quien compitió en la temporada. La #1 es del campeón.';
   const mio = tengo.has(s.id), enLista = S.yo.deseos.includes(s.id);
   const rg = rgDe(S, st, s);
   const ofMia = rg && rg.of && rg.of.k === 'pieza' && rg.of.p === s.id && !rg.of.usado && !mio ? rg.of : null;
@@ -621,7 +621,7 @@ function piezas(X, S, st, tengo) {
     for (const id of ids) { const e = c.ediciones[id], k = (e.nombre || '') + '|' + (e.venta || 0); if (!tandas.has(k)) tandas.set(k, []); tandas.get(k).push(id); }
     const boletos = [...tandas.values()].sort((a, b) => (c.ediciones[a[0]].venta || 0) - (c.ediciones[b[0]].venta || 0)).map((g) => {
       const e = c.ediciones[g[0]], cs = [...new Set(g.map((id) => c.ediciones[id].copias))];
-      return `<div class="tz-boleto"><div><b>${cs.length === 1 ? 'Ediciones de ' + cs[0] : 'Ediciones numeradas'}${e.nombre ? ' · ' + esc(e.nombre) : ''}</b><span>${e.venta ? 'A la venta el ' + diaCorto(e.venta) + '. ' : ''}Una por persona, para quien jugó en la temporada. No se reeditan nunca.</span></div><span class="tz-talon">#1<small>del campeón</small></span></div>${grilla(g)}`;
+      return `<div class="tz-boleto"><div><b>${cs.length === 1 ? 'Ediciones de ' + cs[0] : 'Ediciones numeradas'}${e.nombre ? ' · ' + esc(e.nombre) : ''}</b><span>${e.venta ? 'A la venta el ' + diaCorto(e.venta) + '. ' : ''}Una por persona, para quien compitió en la temporada. No se reeditan nunca.</span></div><span class="tz-talon">#1<small>del campeón</small></span></div>${grilla(g)}`;
     });
     return boletos.join('') || grilla([]);
   }
@@ -730,7 +730,7 @@ function fichaPieza(X, S, st, tengo, liga, id) {
       const abre = ed && Date.now() >= ed.venta, hay = quedan(S, id);
       acc += abre && !hay ? '<p class="tz-fecha tz-ancho">Se agotaron</p><button class="tz-b" data-acc="probar">Probar</button>' : abre ? `<button class="tz-b prim" data-acc="comprar">Comprar por ${num(pr)}</button><button class="tz-b" data-acc="probar">Probar</button>`
         : `<p class="tz-fecha tz-ancho">A la venta el ${ed ? diaCorto(ed.venta) : ''}</p><button class="tz-b prim" data-acc="deseo">${enLista ? '♥ Te avisamos ese día' : '♡ Avísame'}</button><button class="tz-b" data-acc="probar">Probar</button>`;
-      acc += `<p class="tz-nota tz-ancho">Una por persona, para quien jugó en la temporada.${ed && hay ? ' Quedan ' + hay + ' de ' + (ed.copias - 1) + ' (la #1 es del campeón).' : ''}</p>`;
+      acc += `<p class="tz-nota tz-ancho">Una por persona, para quien compitió en la temporada.${ed && hay ? ' Quedan ' + hay + ' de ' + (ed.copias - 1) + ' (la #1 es del campeón).' : ''}</p>`;
     } else if (fn) {
       // 🎄 fuera de su ventana no se ofrece comprar ni reclamar (18/11/2026): el objeto contestaba «Ya no se vende.»
       acc += `<p class="tz-fecha tz-ancho">${Date.now() < fn.desde ? (S.cat.gratis[id] ? 'Se reclama' : 'A la venta') + ' desde el ' + diaCorto(fn.desde) : 'Ya no se vende'}</p>${seProbar(p) ? '<button class="tz-b" data-acc="probar">Probar</button>' : ''}${cor}`;
@@ -740,7 +740,7 @@ function fichaPieza(X, S, st, tengo, liga, id) {
   } else if (paso === 'comprar') {
     acc += S.yo.saldo >= pr ? `<div class="tz-conf caja">${lineas(S, id)}${seProbar(p) && !tiene(p, 'num') ? `<label class="tz-check"><input type="checkbox" data-poneral ${st.ponerAl ? 'checked' : ''}> Ponérmela al comprar</label>` : ''}<p class="tz-nota">${tiene(p, 'num') ? 'Las ediciones numeradas no se deshacen.' : 'Si te la pones, ya no se puede deshacer.'}</p></div>
       <div class="tz-dos"><button class="tz-b" data-acc="ver">Cancelar</button><button class="tz-b prim" data-acc="confirmar"${st.va ? ' disabled' : ''}>${st.va ? 'Comprando…' : 'Comprar por ' + num(pr)}</button></div>`
-      : `<p class="tz-conf falta">Te faltan <b>${num(pr - S.yo.saldo)}</b> Puntos (tienes ${num(S.yo.saldo)}). Se ganan jugando, entrando cada día y con tus Tareas.</p><button class="tz-b" data-acc="ver">Volver</button>`;
+      : `<p class="tz-conf falta">Te faltan <b>${num(pr - S.yo.saldo)}</b> Puntos (tienes ${num(S.yo.saldo)}). Se ganan compitiendo, entrando cada día y con tus Tareas.</p><button class="tz-b" data-acc="ver">Volver</button>`;
   } else if (paso === 'regalar') acc += regaloHTML(X, S, st, liga, id);
   else if (paso === 'hecho') {
     const r = st.res || {};
@@ -807,10 +807,10 @@ const REGLAS = [
   ['Los precios nunca suben.', 'Si uno baja, quien lo compró hace poco recibe la diferencia.'],
   ['Nada de lo que compras es al azar.', 'Ves exactamente lo que compras. El drop del día es aparte y gratis.'],
   ['Deshacer.', '24 horas, si no te la pusiste, una vez por pieza. Una colección comprada junta se deshace entera.'],
-  ['Regalos.', 'Unos pocos por semana, a verificados y si jugaste un evento esta temporada. Quien lo recibe lo acepta o lo rechaza; si no contesta en 14 días, te vuelven los Puntos. No se regalan las ediciones numeradas, las piezas Premium ni el cambio de nombre.'],
+  ['Regalos.', 'Unos pocos por semana, a verificados y si competiste en un evento esta temporada. Quien lo recibe lo acepta o lo rechaza; si no contesta en 14 días, te vuelven los Puntos. No se regalan las ediciones numeradas, las piezas Premium ni el cambio de nombre.'],
   // «(hora del este)» (18/11/2026): sin instante a mano, la hora fija se dice de qué zona es
   ['La vitrina', 'cambia todos los días a la medianoche (hora del este), igual para todos. Lo que sólo pasa por ella vuelve al menos cada 2 meses.'],
-  ['Ediciones numeradas.', 'De cualquier rareza, con su número de serie y cuántas hay. Una por persona, para quien jugó esa temporada. La #1 es del campeón. Si no se venden todas, la edición se cierra con las vendidas. No se reeditan nunca.'],
+  ['Ediciones numeradas.', 'De cualquier rareza, con su número de serie y cuántas hay. Una por persona, para quien compitió esa temporada. La #1 es del campeón. Si no se venden todas, la edición se cierra con las vendidas. No se reeditan nunca.'],
   ['Premium.', 'Un descuento en las piezas y otro en las colecciones (no se suman). Lo sólo-Premium que compraste sigue siendo tuyo si se te vence.'],
 ];
 const reglasPop = () => `<div class="tz-ficha" role="dialog" aria-label="Cómo funciona la Tienda">${popCab('Cómo funciona la Tienda', 'Ocho reglas, cortas')}<div class="tz-f-inf tz-reglas"><ol>${REGLAS.map(([t, d]) => `<li><details><summary>${t}</summary><p>${d}</p></details></li>`).join('')}</ol></div></div>`;
@@ -821,7 +821,7 @@ const modoPop = (S) => `<div class="tz-ficha" role="dialog" aria-label="Vista de
 // hoy.», «El drop del día es de los Miembros de DRA.» y «Primero verifícate.» no salían nunca)
 const ERR_DE = { 'regalo-abrir': 'Tu artículo de la vitrina', 'regalo-comprar': 'Tu artículo de la vitrina', drop: 'Tu Dragón Drop del día', deseo: 'Tu lista', 'deseo-publico': 'Tu lista', regalo: 'Un regalo' };
 const errorPop = (st) => `<div class="tz-ficha" role="dialog" aria-label="No se pudo">${popCab('No se pudo', ERR_DE[st.errDe] || '', '#E8B923')}<div class="tz-f-inf"><p>${esc(ERRORES[st.error] || 'No se pudo: ' + st.error)}</p><button class="tz-b" data-acc="cerrar">Entendido</button></div></div>`;
-const billPop = (S) => `<div class="tz-ficha" role="dialog" aria-label="Tu billetera">${popCab('Tu billetera', 'Puntos de Tienda', '#29B298')}<div class="tz-f-inf"><p class="tz-bill-g"><b>${num(S.yo.saldo || 0)}</b> Puntos de Tienda${S.yo.prem ? ' · con Premium' : ''}</p><p class="tz-nota">Se ganan jugando, entrando cada día, con tus Tareas del Pase, cazando y con los Dragón Drops.</p></div></div>`;
+const billPop = (S) => `<div class="tz-ficha" role="dialog" aria-label="Tu billetera">${popCab('Tu billetera', 'Puntos de Tienda', '#29B298')}<div class="tz-f-inf"><p class="tz-bill-g"><b>${num(S.yo.saldo || 0)}</b> Puntos de Tienda${S.yo.prem ? ' · con Premium' : ''}</p><p class="tz-nota">Se ganan compitiendo, entrando cada día, con tus Tareas del Pase, cazando y con los Dragón Drops.</p></div></div>`;
 const dropPop = (st) => { const r = st.drop || {}; const c = RZ[r.rareza || 0] || RZ[0]; return `<div class="tz-ficha" role="dialog" aria-label="Tu Dragón Drop">${popCab('Tu Dragón Drop del día', 'Salió ' + (r.nombre || c[0]), c[1])}<div class="tz-f-inf"><div class="tz-drop-sale" style="--r:${c[1]}"><span class="tz-drop-v" aria-hidden="true"></span><b>${r.titulo ? 'Título «' + esc(r.titulo) + '»' : ''}${r.titulo && r.puntos ? ' + ' : ''}${r.puntos ? num(r.puntos) + ' Puntos' : ''}</b></div><p class="tz-nota">El próximo, mañana desde la medianoche (hora del este).</p><button class="tz-b prim" data-acc="cerrar">Listo</button></div></div>`; };
 
 // ── el arte: se pide una vez por versión y queda en el navegador ──
@@ -1201,7 +1201,7 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
     : <p className="pronto-p">Cargando la Tienda…</p>}</section>;
   const fila = (liga.T && liga.T[k]) || (liga.X && liga.X[k]) || {};
   const crudo = String(fila.n || (dc && (dc.rapero || dc.n)) || 'Tú');
-  // la cara: la de la tabla, la de tu cuenta de Discord, la de quien jugó y no está en la tabla; si no hay, la inicial
+  // la cara: la de la tabla, la de tu cuenta de Discord, la de quien compitió y no está en la tabla; si no hay, la inicial
   const cara = liga.avUrl(k, 1024) || (dc && dc.av ? 'https://cdn.discordapp.com/avatars/' + dc.av + '.webp?size=1024' : null) || (liga.avNombre ? liga.avNombre(crudo, 1024) : null);
   const ini = inicialSvg(crudo);
   const X = { p: A.p, foto: esc(cara && !FOTO_MUERTA.has(cara) ? cara : ini), ini: esc(ini), carta: esc((k && liga.cartaUrl(k, 'temporada')) || CARTA_MUESTRA), cartaIni: esc(CARTA_MUESTRA), n: esc(crudo), crudo,
@@ -1264,7 +1264,7 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
             <div className="tzr-campo tzr-c-crew" id="tz-x-crew"><span className="tzr-campo-p">2.500<small>Puntos · una vez</small></span>
               <section className="sec tn-sec tz-crew" aria-labelledby="tz-crew-t">
                 <div className="sec-t"><h2 id="tz-crew-t">Tu crew</h2></div>
-                <p className="tz-crew-p">Arma la tuya: su nombre, su sigla, su logo y hasta 20 personas. Sube de tier con lo que juegan sus miembros.</p>
+                <p className="tz-crew-p">Arma la tuya: su nombre, su sigla, su logo y hasta 20 personas. Sube de tier con lo que compiten sus miembros.</p>
                 <a className="tz-b tz-crew-b" href="#/crews">Ir a Crews</a>
               </section>
             </div>

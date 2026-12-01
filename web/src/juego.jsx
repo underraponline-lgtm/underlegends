@@ -115,9 +115,9 @@ const ERROR = {
 const evs = (n) => n + (n === 1 ? ' evento' : ' eventos');
 // la escalera: qué es cada nivel
 const ESCALERA = [
-  ['Elegido', 'Lo pusiste en un espacio y todavía no jugaste uno de sus eventos'],
-  ['Jugaste uno', 'Un evento de estilo de ese estilo'],
-  ['Podio, o ' + J2 + ' jugados', 'Un podio (1.º, 2.º o 3.º) en un evento de ese estilo, o jugar ' + J2 + ' de sus eventos'],
+  ['Elegido', 'Lo pusiste en un espacio y todavía no competiste en uno de sus eventos'],
+  ['Competiste en uno', 'Un evento de estilo de ese estilo'],
+  ['Podio, o ' + J2 + ' disputados', 'Un podio (1.º, 2.º o 3.º) en un evento de ese estilo, o competir en ' + J2 + ' de sus eventos'],
   ['El tope', 'Otro podio después del 2. Se queda de una temporada a la otra'],
 ];
 // dónde cae cada número en la pista: tres tramos parejos (0–10, 10–20, 20–40), así el 10 no queda pegado al borde
@@ -205,7 +205,7 @@ export default function EstiloJuego({ liga, dc, k, Titulo }) {
   // ── 🛤️ LA PISTA: cuántos llevas y dónde se abre cada espacio ──────────────────────────────────────────────────────────
   let cab, sub, cta = null;
   if (!conCuenta) {
-    cab = <>Tus estilos se abren <b>jugando</b></>;
+    cab = <>Tus estilos se abren <b>compitiendo</b></>;
     sub = 'A los ' + um[0] + ' eventos eliges tu primer estilo y se desbloquea tu carta Competitiva; a los ' + um[1] + ' el segundo y a los ' + um[2] + ' el tercero. Entra con Discord para ver cuántos llevas.';
     cta = <button type="button" className="ves-btn negro" onClick={accion.entrar}>Entrar con Discord</button>;
   } else if (!verificado) {
@@ -268,14 +268,14 @@ export default function EstiloJuego({ liga, dc, k, Titulo }) {
         <div className="jg-nuevos">
           <span className="jg-ceja">Para los nuevos</span>
           <b>{novato ? 'Arranca por un evento para los nuevos' : '¿Recién llegas? Hay eventos para los nuevos'}</b>
-          <p>Son en DRA, con gente que también está empezando. Jugar uno te regala el Pase Premium de la temporada.</p>
+          <p>Son en DRA, con gente que también está empezando. Competir en uno te regala el Pase Premium de la temporada.</p>
           {nuevos.length ? <ol className="jg-evs">{nuevos.map((c) => evLi(c.n, c.sv, c.t, c.link))}</ol> : null}
           <a className="ves-btn blanco" href={NUEVOS_URL} target="_blank" rel="noopener noreferrer">Ir a #evento-nuevos en DRA ↗</a>
         </div>
       ) : null}
       <div className="jg-prox">
         <span className="jg-ceja">Los próximos eventos</span>
-        <b>{proximos.length ? 'Cada evento que juegas suma' : 'Todavía no hay uno anunciado'}</b>
+        <b>{proximos.length ? 'Cada evento que compites suma' : 'Todavía no hay uno anunciado'}</b>
         {proximos.length ? <ol className="jg-evs">{proximos.map((p) => evLi(p.nombre, p.sv, p.cuando, p.link))}</ol>
           : <p>Los eventos se anuncian todos los días en los servidores de la Liga. Activa la campana y te avisamos.</p>}
         <a className="ves-btn" href="#/eventos">Ver todos los eventos</a>
@@ -370,7 +370,7 @@ export default function EstiloJuego({ liga, dc, k, Titulo }) {
         <p>{e.d}</p>
         <div className="jg-det-niv">
           <Pips n={nv} c={ce} />
-          <span>{nv ? 'Tu nivel en este estilo: ' + nv + ' de 3' : conCuenta && verificado ? 'Todavía no jugaste un evento de este estilo' : 'Se sube en sus eventos de estilo'}</span>
+          <span>{nv ? 'Tu nivel en este estilo: ' + nv + ' de 3' : conCuenta && verificado ? 'Todavía no competiste en un evento de este estilo' : 'Se sube en sus eventos de estilo'}</span>
         </div>
         {nUsan ? (
           <div className="jg-usan">
@@ -441,7 +441,7 @@ export default function EstiloJuego({ liga, dc, k, Titulo }) {
           <a className="ves-btn" href="#/eventos">Ver en Eventos</a>
         </>) : (<>
           <b>Todavía no hay uno anunciado</b>
-          <span>Cuando DRA anuncie un evento de estilo, aparece acá. Jugarlo te da el nivel 1 de ese estilo, jugar {J2} te da el 2 y el podio te sube uno.</span>
+          <span>Cuando DRA anuncie un evento de estilo, aparece acá. Competir en él te da el nivel 1 de ese estilo, competir {J2} te da el 2 y el podio te sube uno.</span>
         </>)}
       </section>
     </div>

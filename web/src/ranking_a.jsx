@@ -41,7 +41,7 @@ export function franjaDe({ sub, liga, cfg, base, clas, sem, numero, pide, nombre
   if (sub === 'temporada') {
     if (clas && clas.length === cfg.final) {
       const c = clas[clas.length - 1];
-      out.push({ l: 'El corte de la Clausura', v: (c.ovr || 0) + ' de OVR', em: '#' + numero(cfg, c), c: <>hoy es <b>{limpio(c.n)}</b>; los {cfg.final} primeros juegan la Clausura</> });
+      out.push({ l: 'El corte de la Clausura', v: (c.ovr || 0) + ' de OVR', em: '#' + numero(cfg, c), c: <>hoy es <b>{limpio(c.n)}</b>; los {cfg.final} primeros compiten en la Clausura</> });
     }
     const xs = sem && sem.g ? base.filter((f) => semDe(sem, f.k) > 0).sort((a, b) => semDe(sem, b.k) - semDe(sem, a.k)) : null;
     if (!xs) out.push({ l: 'Lo más sumado esta semana', v: '—', c: 'llega en un momento' });
@@ -114,7 +114,7 @@ export function franjaDe({ sub, liga, cfg, base, clas, sem, numero, pide, nombre
         const mejor = max(con10, pct);
         const mas = max(base, (f) => du(f)[1]);
         return [mejor ? { l: 'El mejor %, con 10 o más', cara: cara(mejor), v: nom(mejor), em: Math.round(100 * pct(mejor)) + '%', c: 'ganó ' + du(mejor)[0] + ' de ' + du(mejor)[1] } : null,
-          mas ? { l: 'El que más duelos jugó', cara: cara(mas), v: nom(mas), em: du(mas)[1], c: 'uno contra uno, en las llaves de la temporada' } : null];
+          mas ? { l: 'El que más duelos disputó', cara: cara(mas), v: nom(mas), em: du(mas)[1], c: 'uno contra uno, en las llaves de la temporada' } : null];
       },
       podios: () => {
         const oros = max(base, (f) => f.oro || 0);
@@ -134,7 +134,7 @@ export function franjaDe({ sub, liga, cfg, base, clas, sem, numero, pide, nombre
       eventos: () => {
         const lg = max(base, (f) => f.lg || 0);
         const ev = max(base, (f) => f.ev || 0);
-        return [ev ? { l: 'Más eventos', cara: cara(ev), v: nom(ev), em: ev.ev, c: 'jugados en la temporada, en todos los servidores' } : null,
+        return [ev ? { l: 'Más eventos', cara: cara(ev), v: nom(ev), em: ev.ev, c: 'disputados en la temporada, en todos los servidores' } : null,
           lg && lg.lg ? { l: 'Más batallas de liga', cara: cara(lg), v: nom(lg), em: lg.lg, c: 'en las ligas de los servidores' } : null];
       },
       mw: () => {
@@ -147,7 +147,7 @@ export function franjaDe({ sub, liga, cfg, base, clas, sem, numero, pide, nombre
         const mas = max(base, (f) => f.n || 0);
         const con5 = base.filter((f) => (f.n || 0) >= 5);
         const prom = max(con5, (f) => (f.pts || 0) / f.n);
-        return [mas ? { l: 'Más raperos', v: nom(mas), em: mas.n, c: 'jugaron en la temporada' } : null,
+        return [mas ? { l: 'Más raperos', v: nom(mas), em: mas.n, c: 'compitieron en la temporada' } : null,
           prom ? { l: 'Mejor promedio, con 5 o más', v: nom(prom), em: num(Math.round(prom.pts / prom.n)), c: 'puntos por rapero' } : null];
       },
       crews: () => {

@@ -576,9 +576,9 @@ export function Anotados({ liga, e }) {
 export const QUE_ES_NUM = {
   ovr: 'OVR: el número de la temporada, de 40 a 99. Ordena el ranking y es el que lleva la tarjeta de Temporada.',
   rango: 'Rango: la letra, de E a SSS. Sale del Score del Competitivo y aparece con 10 eventos en la temporada.',
-  puntos: 'Puntos: los de la temporada. Cada evento suma según el puesto y cuánta gente jugó.',
-  eventos: 'Eventos: los de la Liga que jugó en la temporada, ganara o perdiera.',
-  win: 'Win%: duelos ganados sobre duelos jugados. Aparece con 10 eventos.',
+  puntos: 'Puntos: los de la temporada. Cada evento suma según el puesto y cuánta gente compitió.',
+  eventos: 'Eventos: los de la Liga que compitió en la temporada, ganara o perdiera.',
+  win: 'Win%: duelos ganados sobre duelos disputados. Aparece con 10 eventos.',
 };
 /** El «?» de un número. `abierto` y `onToggle` los maneja quien muestra el texto (`QueEsTexto`), una vez por bloque. */
 export function QueEsBoton({ k, abierto, onToggle }) {
@@ -662,7 +662,7 @@ export function Poster({ liga, b }) {
     const por = ((b.c || {}).por || []).map((p) => liga.aka(p.n, p.k)).join(' y ');
     sello = <span className="p-sello">CAZADO</span>; cls = 'hecho'; pie = 'por ' + por + ' · cobró ' + num(b.v);
   } else if (b.e === 'escondio') {
-    sello = <span className="p-sello gris">SE ESCONDIÓ</span>; cls = 'hecho'; pie = 'no jugó: nadie cobró';
+    sello = <span className="p-sello gris">SE ESCONDIÓ</span>; cls = 'hecho'; pie = 'no compitió: nadie cobró';
   }
   // 18/11/2026: sin clave (el nombre no está en `gente`: 4 de 30 afiches hoy), sin link, como `Alguien`. Antes iba a
   // «#/r/», que cae al Inicio a media página y con el título de la pestaña anterior

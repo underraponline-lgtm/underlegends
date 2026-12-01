@@ -31,7 +31,7 @@ const ACLARA = {
   arriba2: 'Vale el rango que cada uno tenía el lunes. Sin letra, cuentas como E.',
   paises: 'El país de cada uno es el de la Lista: un rival sin país no cuenta.',
   cuartos: 'Llegar más lejos también cuenta.',
-  chico: 'Uno de los servidores que menos juegan: cualquier evento suyo de esta semana.',
+  chico: 'Uno de los servidores que menos compiten: cualquier evento suyo de esta semana.',
   // ✍️ el Writing Challenge de FFA (Dlx, 14/10/2026): sólo las semanas con fecha
   writing: 'Sumar puntos en la fecha de esta semana del Writing Challenge de FFA. Va aparte del bono.',
 };
@@ -70,17 +70,17 @@ function falta(liga, x, v) {
     case 'paises': return x.m > 1 ? 'Te ' + de(f, 'falta un país más', 'faltan ' + f + ' países más') : 'Te falta ganarle a alguien de otro país';
     case 'cuartos': return 'Te falta llegar a cuartos ' + de(f, 'una vez más', f + ' veces');
     case 'podios': return 'Te ' + de(f, 'falta 1 podio', 'faltan ' + f + ' podios');
-    case 'formato': return 'Te falta jugar un evento que no sea 1 vs 1';
+    case 'formato': return 'Te falta competir en un evento que no sea 1 vs 1';
     case 'arriba1': return 'Te falta ganarle a alguien de rango más alto';
     case 'arriba2': return 'Te falta ganarle a alguien dos rangos arriba';
     case 'llego': return 'Te falta ' + (LLEGAR[x.id] || 'llegar más lejos');
     case 'multi': {
       const t = topMult(liga);
-      return 'Te falta jugar un evento ' + (t.length ? 'de ' + t.map((s) => nombreSv(liga, s)).join(' o ') : 'del servidor con el multiplicador más alto');
+      return 'Te falta competir en un evento ' + (t.length ? 'de ' + t.map((s) => nombreSv(liga, s)).join(' o ') : 'del servidor con el multiplicador más alto');
     }
-    case 'nuevo': return 'Te falta jugar en un servidor donde todavía no jugaste';
-    case 'chico': return 'Te falta jugar un evento de ' + nombreSv(liga, x.sv || x.x);
-    case 'dorado': return 'Te falta jugar el evento dorado';
+    case 'nuevo': return 'Te falta competir en un servidor donde todavía no competiste';
+    case 'chico': return 'Te falta competir en un evento de ' + nombreSv(liga, x.sv || x.x);
+    case 'dorado': return 'Te falta competir en el evento dorado';
     default: return x.m > 1 ? 'Llevas ' + (v || 0) + ' de ' + x.m : 'Todavía no';
   }
 }
@@ -173,19 +173,19 @@ function Presa({ liga, M, mio, esYo, dc }) {
     </div>
   );
   if (antes) {
-    return vacio(<>Desde el <b>lunes {fechaCorta(desde)}</b>, cada uno tiene su presa: alguien a quien cazar, elegido para ti (el último que te ganó, alguien de tu escena o el de al lado en la tabla), con una pista de qué días juega y dónde. Se caza quedando por encima en un evento donde estén los dos, o ganándole un duelo.</>);
+    return vacio(<>Desde el <b>lunes {fechaCorta(desde)}</b>, cada uno tiene su presa: alguien a quien cazar, elegido para ti (el último que te ganó, alguien de tu escena o el de al lado en la tabla), con una pista de qué días compite y dónde. Se caza quedando por encima en un evento donde estén los dos, o ganándole un duelo.</>);
   }
-  if (!dc) return vacio(<>Cada semana te toca alguien a quien cazar, con una pista de qué días juega y dónde. Entra y te decimos quién es.</>, <button type="button" className="btn mt-inv" onClick={accion.entrar}>Entrar con Discord</button>);
+  if (!dc) return vacio(<>Cada semana te toca alguien a quien cazar, con una pista de qué días compite y dónde. Entra y te decimos quién es.</>, <button type="button" className="btn mt-inv" onClick={accion.entrar}>Entrar con Discord</button>);
   const k = pre ? Object.keys(pre).find(esYo) : null;
   const a = k ? pre[k] : null;
-  if (!a) return vacio(<>Juega un evento esta semana y el lunes te toca tu presa, con una pista de qué días juega y dónde.</>);
+  if (!a) return vacio(<>Compite en un evento esta semana y el lunes te toca tu presa, con una pista de qué días compite y dónde.</>);
   const [x, hecha, motivo, nEv, sv, ronda] = a;
   const f = liga.fila(x);
   const pista = (M.pis || {})[x] || [[], []];
   const dias = (pista[0] || []).map((d) => DIAS[(d + 1) % 7]);
   const svs = (pista[1] || []).map((s) => nombreSv(liga, s));
   const porque = motivo === 'r' ? <>Te ganó {RONDA[ronda] || 'un duelo'} del evento #{nEv}{sv ? ' de ' + nombreSv(liga, sv) : ''}. Es la revancha.</>
-    : motivo === 'e' ? <>Juega donde juegas tú y está cerca tuyo en la tabla.</> : <>Está cerca tuyo en la Temporada.</>;
+    : motivo === 'e' ? <>Compite donde compites tú y está cerca tuyo en la tabla.</> : <>Está cerca tuyo en la Temporada.</>;
   return (
     <div className={'mt-cartel' + (hecha ? ' cazada' : '')}>
       <span className="mt-lab">Tu presa{motivo === 'r' ? ' · la revancha' : ''}<span className="mt-nueva">Nueva</span></span>
@@ -193,7 +193,7 @@ function Presa({ liga, M, mio, esYo, dc }) {
       {f ? <Carta liga={liga} k={f.k} cual="temporada" cls="ci mt-ci" /> : <Quien liga={liga} raw={x} cls="cara mt-ci" />}
       <h3>{f ? <a href={'#/r/' + encodeURIComponent(f.k)}>{limpio(f.n)}</a> : limpio(x)}</h3>
       <p>{porque}</p>
-      {dias.length || svs.length ? <p className="mt-pista"><b>La pista:</b> suele jugar{dias.length ? ' los ' + yJunto(dias.map((d) => d + (d.endsWith('s') ? '' : 's'))) : ''}{svs.length ? ', en ' + yJunto(svs) : ''}.</p> : null}
+      {dias.length || svs.length ? <p className="mt-pista"><b>La pista:</b> suele competir{dias.length ? ' los ' + yJunto(dias.map((d) => d + (d.endsWith('s') ? '' : 's'))) : ''}{svs.length ? ', en ' + yJunto(svs) : ''}.</p> : null}
       <p>{hecha ? <b>¡La cazaste! Sumaste +{num(paga)}.</b> : <>Queda <b>por encima en un evento donde estén los dos</b>, o gánale un duelo.</>}</p>
       <span className="mt-paga">+{num(paga)} <small>a tu Temporada</small></span>
     </div>

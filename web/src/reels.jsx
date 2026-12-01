@@ -225,6 +225,7 @@ const I = {
   batalla: <><rect x="2" y="5" width="20" height="14" rx="2" /><path d="m10 9 5 3-5 3z" /></>,
   mas: <><circle cx="5" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="19" cy="12" r="1.6" /></>,
   play: <path d="M8 5v14l11-7z" />,
+  pausa: <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />,
   arriba: <path d="m18 15-6-6-6 6" />,
   abajo: <path d="m6 9 6 6 6-6" />,
   izq: <path d="m15 6-6 6 6 6" />,
@@ -241,9 +242,9 @@ const I = {
   buscar: <><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></>,
 };
 function Ico({ n, lleno = false, t = 24 }) {
-  const relleno = lleno || n === 'mas' || n === 'play';
+  const relleno = lleno || n === 'mas' || n === 'play' || n === 'pausa';
   return (
-    <svg width={t} height={t} viewBox="0 0 24 24" fill={relleno ? 'currentColor' : 'none'} stroke={n === 'mas' || n === 'play' ? 'none' : 'currentColor'}
+    <svg width={t} height={t} viewBox="0 0 24 24" fill={relleno ? 'currentColor' : 'none'} stroke={n === 'mas' || n === 'play' || n === 'pausa' ? 'none' : 'currentColor'}
       strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{I[n]}</svg>
   );
 }
@@ -298,6 +299,13 @@ function useReproductor({ alTerminar, alPausar, alCorrer }) {
   const [vid, setVid] = useState('');
   const [mudo, setMudo] = useState(false);
   const [nacioMudo, setNacioMudo] = useState(false);
+  // ⏯️ LOS CONTROLES PROPIOS (01/12/2026, Trelok: «reproducción estilo reproductor de YouTube: bajar volumen de ahí mismo,
+  // parar el video»). Lo que muestran sale de lo que el reproductor avisa (`infoDelivery` de YouTube, los eventos del
+  // <video> nuestro): el estado (1 corre, 2 en pausa, 0 terminó, 3 cargando), el segundo, la duración y el volumen
+  const [est, setEst] = useState(-1);
+  const [t, setT] = useState(0);
+  const [dur, setDur] = useState(0);
+  const [vol, setVol] = useState(100);
   const cb = useRef({ alTerminar, alPausar, alCorrer });
   cb.current = { alTerminar, alPausar, alCorrer };
   // 📊 el reel que está puesto, desde cuándo corre y cuánto lleva
@@ -348,6 +356,11 @@ function useReproductor({ alTerminar, alPausar, alCorrer }) {
       else if (st === 2) cb.current.alPausar();
       else if (st === 1) cb.current.alCorrer();
       if (d.info && typeof d.info.muted === 'boolean') setMudo(d.info.muted);
+      if (st != null) setEst(st);
+      // al cuarto de segundo: más fino no se ve en la barra y sería un dibujo por cada aviso
+      if (d.info && typeof d.info.currentTime === 'number') setT(Math.floor(d.info.currentTime * 4) / 4);
+      if (d.info && typeof d.info.duration === 'number' && d.info.duration > 0) setDur(d.info.duration);
+      if (d.info && typeof d.info.volume === 'number') setVol(Math.round(d.info.volume));
       if (d.info && typeof d.info.currentTime === 'number' && m.vid) {
         pos.current = { vid: m.vid, t: d.info.currentTime, dur: typeof d.info.duration === 'number' && d.info.duration ? d.info.duration : pos.current.dur };
       }
@@ -366,24 +379,28 @@ function useReproductor({ alTerminar, alPausar, alCorrer }) {
   const src = vid && !propio ? ORIGEN_YT + '/embed/' + encodeURIComponent(vid) + '?enablejsapi=1&autoplay=1&playsinline=1&rel=0&modestbranding=1' +
     (inicioSeg.current && pos.current.vid === vid ? '&start=' + inicioSeg.current : '') +
     (nacioMudo ? '&mute=1' : '') + '&origin=' + encodeURIComponent(location.origin) : '';
-  const corre = () => { const m = mira.current; if (!m.desde) { m.desde = Date.now(); visto3(); } cb.current.alCorrer(); };
+  const corre = () => { setEst(1); const m = mira.current; if (!m.desde) { m.desde = Date.now(); visto3(); } cb.current.alCorrer(); };
   const para = (fin) => {
+    setEst(fin ? 0 : 2);
     const m = mira.current;
     if (m.desde) { m.seg += (Date.now() - m.desde) / 1000; m.desde = 0; }
     if (fin) { m.fin = true; marcarVisto(m.vid); cb.current.alTerminar(); } else { clearTimeout(reloj3.current); cb.current.alPausar(); }
   };
   return {
-    activo: !!vid, mudo,
+    activo: !!vid, mudo, est, t, dur, vol,
     marco: !vid ? null : propio
       ? <video ref={vidRef} key={vid} className="rls-yt rls-propio" src={HOY.get(vid).mp4} poster={HOY.get(vid).portada || undefined}
           autoPlay playsInline muted={mudo} onPlay={corre} onPause={(e) => { if (!e.currentTarget.ended) para(false); }}
-          onEnded={() => para(true)} />
+          onEnded={() => para(true)} onTimeUpdate={(e) => setT(Math.floor(e.currentTarget.currentTime * 4) / 4)}
+          onDurationChange={(e) => { const d = e.currentTarget.duration; if (d > 0 && Number.isFinite(d)) setDur(d); }}
+          onVolumeChange={(e) => { setVol(Math.round(e.currentTarget.volume * 100)); setMudo(e.currentTarget.muted); }} />
       : <iframe ref={marco} className="rls-yt" src={src} title="Reproductor de YouTube" onLoad={alCargar}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />,
     // la primera vez crea el reproductor (`solo`: sin que nadie tocara nada, así que mudo); después se le cambia el video
     poner: (v, solo = false) => {
       cerrarMira();
       mira.current = { vid: v, desde: 0, seg: 0, fin: false };
+      setT(0); setDur(0); setEst(-1);
       if (!vid && solo) { setNacioMudo(true); setMudo(true); }
       if (HOY.has(v)) { setVid(v); return; }
       // ⏯️ un largo que dejaste a la mitad sigue desde ahí
@@ -398,7 +415,79 @@ function useReproductor({ alTerminar, alPausar, alCorrer }) {
     play: () => (propio ? vidRef.current && vidRef.current.play().catch(() => {}) : manda('playVideo')),
     pausa: () => (propio ? vidRef.current && vidRef.current.pause() : manda('pauseVideo')),
     sonido: (on) => { if (propio) { if (vidRef.current) vidRef.current.muted = !on; } else manda(on ? 'unMute' : 'mute'); setMudo(!on); },
+    // ⏯️ lo de los controles: alternar, ir a un segundo y el volumen (0–100; subirlo desde 0 también saca el mudo)
+    alternar: () => {
+      if (propio) { const v = vidRef.current; if (v) { if (v.paused || v.ended) v.play().catch(() => {}); else v.pause(); } return; }
+      manda(est === 1 || est === 3 ? 'pauseVideo' : 'playVideo');
+    },
+    buscar: (seg) => {
+      const x = Math.max(0, dur ? Math.min(dur - 0.25, seg) : seg);
+      setT(x);
+      if (propio) { if (vidRef.current) vidRef.current.currentTime = x; } else manda('seekTo', [x, true]);
+    },
+    volumen: (n) => {
+      const x = Math.max(0, Math.min(100, Math.round(n)));
+      setVol(x);
+      if (propio) { const v = vidRef.current; if (v) { v.volume = x / 100; v.muted = x === 0; } } else { manda('setVolume', [x]); manda(x === 0 ? 'mute' : 'unMute'); }
+      setMudo(x === 0);
+    },
   };
+}
+
+/** «1:05», también con 0 (la barra de los controles sí dice «0:00») */
+const enReloj = (x) => { const v = Math.max(0, Math.floor(x || 0)); return Math.floor(v / 60) + ':' + String(v % 60).padStart(2, '0'); };
+
+/**
+ * ⏯️ LA BARRA DE CONTROLES, COMO LA DE YOUTUBE (01/12/2026, Trelok: «bajar volumen de ahí mismo, parar el video, etc. No lo
+ * tiene»). Pausa y sigue, la línea del tiempo para ir a cualquier segundo, y el sonido con su volumen.
+ * 🔑 VA DEBAJO DEL VIDEO, NUNCA ENCIMA: la regla de arriba (nada nuestro delante del reproductor de YouTube). El video se
+ * achica lo que mide la barra (`PC_CTL`, `CEL.ctl`), así que no tapa nada y siempre está a la vista; tocar el video sigue
+ * pausándolo, lo hace YouTube. Habla con el reproductor igual que el resto (`seekTo`, `setVolume`, `playVideo` por postMessage),
+ * sin el script de la API.
+ * ⌨️ Con `teclas`: barra espaciadora o K (pausa y sigue), ← → (5 segundos), M (sonido). No mientras escribes, y la barra
+ * espaciadora no sobre un botón (ya lo aprieta el navegador).
+ */
+function Controles({ yt, alPlay, clase = '', style, teclas = false }) {
+  const [arrastra, setArrastra] = useState(null);
+  const corre = yt.est === 1 || yt.est === 3;
+  const alternar = () => { if (!corre && alPlay) alPlay(); else yt.alternar(); };
+  const ref = useRef({ yt, alternar });
+  ref.current = { yt, alternar };
+  useEffect(() => {
+    if (!teclas) return undefined;
+    const k = (e) => {
+      const el = e.composedPath ? e.composedPath()[0] : e.target;
+      const tag = (el && el.tagName) || '';
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (el && el.isContentEditable) || e.ctrlKey || e.metaKey || e.altKey) return;
+      const { yt: Y, alternar: alt } = ref.current;
+      if (!Y.activo) return;
+      if (e.key === 'k' || e.key === 'K' || (e.key === ' ' && tag !== 'BUTTON' && tag !== 'A')) { e.preventDefault(); alt(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); Y.buscar(Y.t - 5); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); Y.buscar(Y.t + 5); }
+      else if (e.key === 'm' || e.key === 'M') Y.sonido(Y.mudo);
+    };
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [teclas]);
+  if (!yt.activo) return null;
+  const dur = yt.dur || 0;
+  const t = Math.min(arrastra != null ? arrastra : yt.t, dur || Infinity);
+  const soltar = () => { if (arrastra != null) { yt.buscar(arrastra); setArrastra(null); } };
+  const vol = yt.mudo ? 0 : yt.vol;
+  return (
+    <div className={'rls-ctl ' + clase} style={style} role="group" aria-label="Controles del video">
+      <button type="button" className="rls-ctl-b" aria-label={corre ? 'Pausar (barra espaciadora)' : 'Reproducir (barra espaciadora)'} onClick={alternar}>
+        <Ico n={corre ? 'pausa' : 'play'} t={18} /></button>
+      <input type="range" className="rls-ctl-t" min="0" max={dur || 1} step="0.25" value={dur ? t : 0} disabled={!dur}
+        aria-label="Ir a un momento del video" aria-valuetext={enReloj(t) + ' de ' + enReloj(dur)}
+        onChange={(e) => setArrastra(Number(e.target.value))} onPointerUp={soltar} onKeyUp={soltar} onBlur={soltar} onTouchEnd={soltar} />
+      <span className="rls-ctl-h" aria-hidden="true">{enReloj(t)}<i> / {enReloj(dur)}</i></span>
+      <button type="button" className="rls-ctl-b" aria-label={yt.mudo ? 'Activar el sonido (tecla M)' : 'Silenciar (tecla M)'} onClick={() => yt.sonido(yt.mudo)}>
+        <Ico n={yt.mudo ? 'mudo' : 'sonido'} t={18} /></button>
+      <input type="range" className="rls-ctl-v" min="0" max="100" step="5" value={vol} aria-label="Volumen" aria-valuetext={vol + ' %'}
+        onChange={(e) => yt.volumen(Number(e.target.value))} />
+    </div>
+  );
 }
 
 // ── el estado del feed, para los dos ──
@@ -765,6 +854,8 @@ async function compartir(r, setCopiado) {
 const PC_AIRE = 16;
 const PC_LADO = 24;
 const PC_MIN = 400;
+/** ⏯️ el alto de la barra de controles debajo del video (ver `Controles`) */
+const PC_CTL = 40;
 /** las columnas de la grilla de la compu: las angostas (progreso y flechas), el hueco entre columnas y los anchos de afuera */
 // ⚠️ `minLado` 300 y no 240: con 240 el panel no tenía lugar para las dos caras y los dos nombres (tablet acostada, 1024 px:
 // «GAZIR» salía «G…» y el «Seguir» se montaba encima)
@@ -780,7 +871,7 @@ const PC_COL = { fina: 44, hueco: 16, minLado: 300, maxLado: 560, minPanel: 300,
  */
 export function columnas(ancho, alto) {
   const C = PC_COL;
-  const vw = (a) => Math.round((a * 9) / 16) + 4;
+  const vw = (a) => Math.round(((a - PC_CTL - 4) * 9) / 16) + 4;
   const lado = Math.floor((ancho - (2 * C.fina + vw(alto) + 4 * C.hueco)) / 2);
   if (lado >= C.minLado) {
     const l = Math.min(lado, C.maxLado);
@@ -803,7 +894,7 @@ const PC_FICHA_H = 190;
  */
 export function columnasH(ancho, alto) {
   const C = PC_COL;
-  const max16 = Math.max(320, Math.floor(((alto - PC_FICHA_H) * 16) / 9));
+  const max16 = Math.max(320, Math.floor(((alto - PC_FICHA_H - PC_CTL) * 16) / 9));
   let centro = Math.min(ancho - 2 * C.minPanel - 2 * C.fina - 4 * C.hueco, max16);
   if (centro >= 480) {
     const lado = Math.min(C.maxLado, Math.floor((ancho - centro - 2 * C.fina - 4 * C.hueco) / 2));
@@ -814,7 +905,7 @@ export function columnasH(ancho, alto) {
 }
 
 /** las medidas fijas del celular: la barra de arriba, el progreso, la ficha, la fila o la columna de acciones */
-const CEL = { arriba: 48, prog: 14, ficha: 66, fila: 62, col: 58, gap: 8, borde: 8 };
+const CEL = { arriba: 48, prog: 14, ficha: 66, fila: 62, col: 58, gap: 8, borde: 8, ctl: 38 };
 
 /**
  * 📐 Dónde va el video en el celular: dos maneras de acomodar las cinco acciones y se queda la que deja el video MÁS GRANDE.
@@ -824,7 +915,7 @@ const CEL = { arriba: 48, prog: 14, ficha: 66, fila: 62, col: 58, gap: 8, borde:
  */
 export function geometria(W, H) {
   const top = CEL.arriba + CEL.prog;
-  const alto = H - top - CEL.gap - CEL.ficha - CEL.borde;
+  const alto = H - top - CEL.ctl - CEL.gap - CEL.ficha - CEL.borde;
   const ancho = (hMax, wMax) => Math.max(150, Math.min(wMax, (hMax * 9) / 16));
   const lado = ancho(alto, W - 2 * CEL.borde - CEL.col - CEL.gap);
   const abajo = ancho(alto - CEL.fila, W - 2 * CEL.borde);
@@ -834,7 +925,7 @@ export function geometria(W, H) {
   const lateral = CEL.col + CEL.gap;
   let vx = Math.round((W - vw) / 2);
   if (modo === 'lado' && vx < lateral + CEL.borde) vx = Math.max(CEL.borde, Math.round((W - lateral - vw) / 2));
-  const fichaY = top + vh + CEL.gap;
+  const fichaY = top + vh + CEL.ctl + CEL.gap;
   return { modo, vx, vy: top, vw, vh, fichaY, filaY: fichaY + CEL.ficha, colX: vx + vw + CEL.gap };
 }
 
@@ -1068,8 +1159,9 @@ function ReelsCel({ F }) {
               </button>
             )}
           </div>
+          {F.fin && !c ? null : <Controles yt={yt} alPlay={reproducir} clase="cel" teclas style={{ left: rect.left, top: rect.top + rect.height, width: rect.width, height: CEL.ctl }} />}
           {c ? (
-            <div className="rls-cel-v" style={{ top: CEL.arriba + v16 + CEL.gap }}>
+            <div className="rls-cel-v" style={{ top: CEL.arriba + v16 + CEL.ctl + CEL.gap }}>
               <div className="rls-cel-vf">
                 <b>{kc.t || c.gente.map(nombre).join(' vs ')}</b>
                 <small>{[kc.r, c.canal, mmss(c.seg)].filter(Boolean).join(' · ')}</small>
@@ -1413,12 +1505,12 @@ function ReelsPc({ F }) {
     if (!yt.activo) { ultimo.current = F.ahora.vid; yt.poner(F.ahora.vid); } else yt.play();
     setModo('teatro');
   };
-  // ↑ ↓ para pasar, M para el sonido, F para el fuego (no mientras escribes)
+  // ↑ ↓ para pasar y F para el fuego (no mientras escribes); M, la barra espaciadora y ← → los atiende la barra (`Controles`)
   const teclas = useRef(null);
   teclas.current = (e) => {
     const t = e.composedPath ? e.composedPath()[0] : e.target;
     if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || '')) return;
-    if (e.key === 'ArrowDown') { e.preventDefault(); F.siguiente(); } else if (e.key === 'ArrowUp') { e.preventDefault(); F.anterior(); } else if (e.key === 'm' || e.key === 'M') yt.sonido(yt.mudo);
+    if (e.key === 'ArrowDown') { e.preventDefault(); F.siguiente(); } else if (e.key === 'ArrowUp') { e.preventDefault(); F.anterior(); }
     else if (e.key === 'f' || e.key === 'F') F.darFuego();
   };
   useEffect(() => {
@@ -1545,8 +1637,9 @@ function ReelsPc({ F }) {
             )}
             {/* ⚠️ el reproductor es SIEMPRE el primer hijo de `.rls-pc-video`: con un horizontal sólo cambia de forma (16:9) y su
                 ficha va como hermano debajo. Si cambiara de padre, React lo volvería a crear y se perdería lo que estaba corriendo */}
-            <div className={'rls-pc-video' + (esClip ? ' hz' : '')} ref={cajaVideo} style={esClip ? { width: M.centro } : undefined}>
+            <div className={'rls-pc-video con-ctl' + (esClip ? ' hz' : '')} ref={cajaVideo} style={esClip ? { width: M.centro } : undefined}>
               <div className={'rls-ytcaja' + ((modo === 'teatro' || yt.activo) && (!F.fin || esClip) ? '' : ' oculto')}>{yt.marco}</div>
+              {F.fin && !esClip ? null : <Controles yt={yt} alPlay={reproducir} clase="pc" teclas />}
               {esClip ? (
                 <div className="rls-pc-hf">
                   <b>{k.t || nombres}</b>
@@ -1642,7 +1735,7 @@ function ReelsPc({ F }) {
                     ))}
                   </div>
                 </div>
-                <p className="rls-atajos" aria-hidden="true"><kbd><Ico n="arriba" t={14} /></kbd><kbd><Ico n="abajo" t={14} /></kbd> pasar <kbd>M</kbd> sonido <kbd>F</kbd> fuego</p>
+                <p className="rls-atajos" aria-hidden="true"><kbd><Ico n="arriba" t={14} /></kbd><kbd><Ico n="abajo" t={14} /></kbd> pasar <kbd>Espacio</kbd> pausa <kbd><Ico n="izq" t={14} /></kbd><kbd><Ico n="der" t={14} /></kbd> 5 s <kbd>M</kbd> sonido <kbd>F</kbd> fuego</p>
               </div>
             </aside>}
           </div>

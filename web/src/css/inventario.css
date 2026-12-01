@@ -695,7 +695,7 @@
 }
 /* 👤 LA PESTAÑA PERFIL, «EL PROBADOR» (17/11/2026, perfil_inv.jsx): como el escenario de Cartas —el costado con lo que
    cambias (`.ves-rn`) y al medio cómo te ven—, sin panel gris. Las clases llevan `pv-` */
-.pv{display:grid;grid-template-columns:230px minmax(0,1fr);border:1.5px solid var(--v-borde);background:var(--v-fondo)}
+.pvi{display:grid;grid-template-columns:230px minmax(0,1fr);border:1.5px solid var(--v-borde);background:var(--v-fondo)}
 .pv-rail{display:flex;flex-direction:column;padding:6px 0 14px;border-right:1.5px solid var(--v-borde);min-width:0}
 .pv-rail .ves-rn small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pv-mid{display:grid;gap:14px;align-content:start;padding:18px;min-width:0}
@@ -708,7 +708,7 @@
 .pv-cab-f::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,3,4,.9) 0%,rgba(3,3,4,.5) 45%,rgba(3,3,4,.12) 100%),linear-gradient(0deg,rgba(3,3,4,.78),transparent 60%)}
 .pv-cab-in{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:end;padding:22px}
 .pv-cab-c{display:block;width:128px}
-.pv-cab-c .pv-ci,.pv-cab-c img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6))}
+.pv-cab-c .pvi-ci,.pv-cab-c img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6))}
 .pv-cab-t{display:grid;gap:7px;justify-items:start;min-width:0}
 .pv-cab-o{display:inline-flex;align-items:center;gap:7px;font:800 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#D4D4D6}
 .pv-cab-o img{width:24px;height:16px;object-fit:cover}
@@ -726,7 +726,7 @@
 .pv-grande > *{width:min(100%,620px)}
 .pv-vs{position:relative;display:grid;grid-template-columns:1fr 1fr;aspect-ratio:16/9;overflow:hidden;border:1.5px solid var(--v-borde2)}
 .pv-vs-a{position:relative;display:grid;place-items:center;background:center/cover no-repeat}
-.pv-vs-a.liso,.pv-esc.liso,.pv-fi-f.liso{background:#15161A}
+.pv-vs-a.liso,.pvi-esc.liso,.pv-fi-f.liso{background:#15161A}
 .pv-vs-a::after{content:"";position:absolute;inset:0;background:rgba(3,3,4,.3)}
 .pv-vs-a .pv-mc{position:relative;z-index:1;width:34%;max-width:34%;height:auto;justify-self:center}
 .pv-vs-b{display:grid;place-items:center;background:#15161A}
@@ -734,9 +734,9 @@
 .pv-vs > em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:900 18px/1 Archivo,sans-serif;font-style:normal;text-shadow:2px 2px 0 var(--v-rosa)}
 .pv-vs.vivo .pv-vs-b{background:linear-gradient(135deg,#4a1d6b,#1b0d2a)}
 .pv-vs.vivo > em{padding:2px 6px;background:var(--v-rosa);text-shadow:none;transform:translate(-50%,-50%) skewX(-8deg)}
-.pv-esc{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:center/cover no-repeat;border:1.5px solid var(--v-borde2)}
-.pv-esc::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 30%,rgba(3,3,4,.7))}
-.pv-esc .pv-mc{position:relative;width:26%;max-width:26%;height:auto;justify-self:center}
+.pvi-esc{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:center/cover no-repeat;border:1.5px solid var(--v-borde2)}
+.pvi-esc::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 30%,rgba(3,3,4,.7))}
+.pvi-esc .pv-mc{position:relative;width:26%;max-width:26%;height:auto;justify-self:center}
 .pv-fi{display:grid;grid-template-rows:58% 1fr;aspect-ratio:16/9;border:1.5px solid var(--v-borde2);overflow:hidden;background:#101116}
 .pv-fi-f{background:center/cover no-repeat}
 .pv-fi-t{margin:8px;border-radius:2px;background:linear-gradient(90deg,#2A2C31 0 40%,transparent 40% 45%,#1E1F24 45%);opacity:.8}
@@ -773,7 +773,7 @@
 @media (hover: hover) and (pointer: fine){.pv-otro:hover > span:first-child{color:var(--v-tinta)}.pv-op:not(.on):not(:disabled):hover,.pv-cp:not(.on):hover{border-color:#6A6A72}}
 /* 📱 el celular: lo que cambias en una fila que se desliza, arriba */
 @media (max-width:760px){
-  .pv{grid-template-columns:minmax(0,1fr)}
+  .pvi{grid-template-columns:minmax(0,1fr)}
   .pv-rail{flex-direction:row;overflow-x:auto;scrollbar-width:none;border-right:0;border-bottom:1.5px solid var(--v-borde);padding:0}
   .pv-rail::-webkit-scrollbar{display:none}
   .pv-rail .ves-rk,.pv-rail .ves-rn small{display:none}

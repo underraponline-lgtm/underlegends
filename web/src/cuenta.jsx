@@ -225,7 +225,7 @@ function grupos(liga, dc, tema, temaSv, camp) {
 function ComoSubir({ R }) {
   const de = R.xp_de || {};
   const fuentes = R.xp_fuentes || {};
-  const filas = [['ev', 'Jugar un evento', R.xp_ev, 0], ['dia', 'Cada día que entras o juegas', R.xp_dia, 0]]
+  const filas = [['ev', 'Competir en un evento', R.xp_ev, 0], ['dia', 'Cada día que entras o compites', R.xp_dia, 0]]
     .concat(Object.entries(fuentes).map(([k, [vale, tope, txt]]) => [k, txt, vale, tope]));
   return (
     <details className="cu-xp">
@@ -241,7 +241,7 @@ function ComoSubir({ R }) {
           </li>
         );
       })}</ul>
-      <p>Cada cosa cuenta una vez (seguir a la misma persona dos veces es una) y las que tienen tope dejan de sumar al llegar. Jugar es lo que más da.</p>
+      <p>Cada cosa cuenta una vez (seguir a la misma persona dos veces es una) y las que tienen tope dejan de sumar al llegar. Competir es lo que más da.</p>
     </details>
   );
 }
@@ -261,13 +261,13 @@ function CalendarioRacha({ R, liga }) {
   }
   const conto = new Set(R.dias || []);
   const semanas = semanasEntre(masDias(hoy, -28), hoy);
-  const marca = (iso) => (jugo.has(iso) ? { cls: 'jugo', t: 'Jugaste' } : conto.has(iso) ? { cls: 'conto', t: 'Entraste' } : null);
+  const marca = (iso) => (jugo.has(iso) ? { cls: 'jugo', t: 'Competiste' } : conto.has(iso) ? { cls: 'conto', t: 'Entraste' } : null);
   return (
     <div className="cu-cal">
       <GrillaDias semanas={semanas} marca={marca} hoy={hoy} etiqueta="Tus últimas cinco semanas" />
       <ul className="gd-ley">
         <li><b>{semanas.flat().filter((d) => d <= hoy && (conto.has(d) || jugo.has(d))).length} de {semanas.flat().filter((d) => d <= hoy).length} días</b></li>
-        <li><i className="gd-c conto" />entraste</li><li><i className="gd-c jugo" />jugaste</li><li><i className="gd-c hoy" />hoy</li>
+        <li><i className="gd-c conto" />entraste</li><li><i className="gd-c jugo" />competiste</li><li><i className="gd-c hoy" />hoy</li>
       </ul>
     </div>
   );
@@ -284,14 +284,14 @@ export function RachaNivel({ dc, liga }) {
     <div className="cu-rn">
       <div className="cu-rn-c">
         <b className="cu-con"><Ico n="fuego" t={18} />{r.actual ? dias(r.actual) + ' seguidos' : 'Sin racha todavía'}</b>
-        <small>{r.actual ? (r.hoy ? 'Hoy ya contó. ' : 'Entra o juega hoy para no cortarla. ') : 'Cuenta cada día que usas el bot, entras con tu cuenta o juegas un evento. '}
+        <small>{r.actual ? (r.hoy ? 'Hoy ya contó. ' : 'Entra o compite hoy para no cortarla. ') : 'Cuenta cada día que usas el bot, entras con tu cuenta o compites en un evento. '}
           {R.hito ? <>A los {dias(R.hito[0])} seguidos: <b>+{num(R.hito[1])} Puntos de Tienda</b>. </> : null}El premio de cada día se cobra en el Inicio.{r.maxima > r.actual ? ' Tu mejor racha: ' + dias(r.maxima) + '.' : ''}</small>
         <CalendarioRacha R={R} liga={liga} />
       </div>
       <div className="cu-rn-c">
         <b>Nivel {n.n}</b>
         <span className="cu-rn-barra" role="progressbar" aria-label={'Nivel ' + n.n} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}><i style={{ width: pct + '%' }} /></span>
-        <small>{n.xp - n.base} de {tramo} para el nivel {n.n + 1}. Sube jugando, entrando cada día y con lo que haces en la Liga.</small>
+        <small>{n.xp - n.base} de {tramo} para el nivel {n.n + 1}. Sube compitiendo, entrando cada día y con lo que haces en la Liga.</small>
         <ComoSubir R={R} />
       </div>
     </div>
@@ -358,7 +358,7 @@ function Quien({ liga, dc }) {
         ].filter(Boolean).map((t, i) => <Fragment key={i}>{i ? ' ' : ''}<span>{i ? '· ' : ''}{t}</span></Fragment>)}</small>
         {yo ? <span className="cu-datos">{yo.pos ? '#' + yo.pos + ' de la ' + liga.temp : 'Sin puesto todavía'} · OVR {yo.ovr || '—'} · {yo.ev || 0} {yo.ev === 1 ? 'evento' : 'eventos'}</span>
           // 🔴 UN RAPERO QUE TODAVÍA NO JUGÓ LA TEMPORADA NO ES «SIN TARJETA»: el día del arranque es el caso de todos
-          : <span className="cu-datos">{dc && dc.rapero ? 'Todavía no jugaste esta temporada.' : 'Todavía sin tarjeta.'}</span>}
+          : <span className="cu-datos">{dc && dc.rapero ? 'Todavía no competiste esta temporada.' : 'Todavía sin tarjeta.'}</span>}
       </div>
       <div className="cu-ver cu-acciones">
         {yo ? <a className="btn verde chico" href={'#/r/' + encodeURIComponent(yo.k)}>Ver mi perfil público</a>
@@ -403,7 +403,7 @@ function EstiloCaja({ dc }) {
         : est ? 'Va en la columna izquierda de tu carta Competitiva. ' + (d.puede ? 'Puedes cambiarlo una vez en esta temporada.' : 'Ya lo cambiaste esta temporada.')
         : d && Array.isArray(d.um) && d.um.length === 3 && !d.dueno && (Number(d.exp) || 0) < d.um[0]
           ? 'Tu primer estilo se elige a los ' + d.um[0] + ' eventos, con tu carta Competitiva: llevas ' + (Number(d.exp) || 0) + '.'
-          : 'Todavía no elegiste. Va en la columna izquierda de tu carta Competitiva, y jugando se abren dos espacios más.'}>
+          : 'Todavía no elegiste. Va en la columna izquierda de tu carta Competitiva, y compitiendo se abren dos espacios más.'}>
         {est ? <div className="cpc-estf"><span className="cpc-est" aria-hidden="true" style={{ WebkitMaskImage: 'url(' + est[4] + ')', maskImage: 'url(' + est[4] + ')' }} /><span><b>{est[1]}</b><small>{est[3]}</small></span></div> : null}
         {dc ? <a className="btn verde chico" href="#/inventario/temporada/juego">{est ? 'Cambiar mi estilo' : 'Elegir mi estilo'}</a> : null}
       </Caja>
@@ -906,7 +906,7 @@ function OrgsCaja({ dc }) {
   if (!dc) return null;
   return (
     <Caja t="Organizadores que sigues" d={orgs && orgs.length ? 'Te llega a la campana cuando anuncian un evento.'
-      : 'En Eventos, «Cuándo suele jugar» dice quiénes organizan en cada servidor: toca uno y te avisamos cuando anuncie.'}>
+      : 'En Eventos, «Cuándo suele competir» dice quiénes organizan en cada servidor: toca uno y te avisamos cuando anuncie.'}>
       {orgs && orgs.length ? (
         <ul className="cu-lista">{orgs.map((o) => (
           <li key={o.org}><b>{limpio(o.nombre)}</b>
@@ -1031,7 +1031,7 @@ export function ServidorCaja({ liga, dc, paso }) {
   return (
     <Caja t={(paso ? 'Último paso: tu servidor' : 'Tu servidor') + (M.sv ? ' · ' + nombre(M.sv) : M.elegido ? ' · ninguno' : '')}
       d={paso ? '¿De qué servidor vienes, o a cuál quieres representar en la Liga? Sale en tu perfil. Si no es ninguno de éstos, elige «Ninguno».'
-        : 'El que representas en la Liga: sale en tu perfil. Tu tarjeta de Servidor sigue siendo la de donde juegas.'}>
+        : 'El que representas en la Liga: sale en tu perfil. Tu tarjeta de Servidor sigue siendo la de donde compites.'}>
       <div className="cu-svs">{svs.map((o) => {
         const on = M.sv === o.sv;
         const off = (est.MISV && !M.error && !M.puede && !on) || !!e.va;
@@ -1257,7 +1257,7 @@ const PEDIDOS = [
   // 🆘 más opciones (23/11/2026, Dlx: «agrega más opciones a soporte en ese panel de ayuda»)
   ['hackeo', 'Me hackearon la cuenta', 'Alguien entró a tu Discord: pídelo desde tu cuenta nueva y pasamos tu perfil, tus Puntos y tu Pase.'],
   ['premio', 'No me llegó un premio', 'Puntos de Tienda, un Drop, el Pase, un título o una recompensa que ganaste y no aparece.'],
-  ['puntos', 'Mis puntos o mi puesto están mal', 'Tus puntos, tu rango o tu lugar en un ranking no cuadran con lo que jugaste.'],
+  ['puntos', 'Mis puntos o mi puesto están mal', 'Tus puntos, tu rango o tu lugar en un ranking no cuadran con lo que competiste.'],
   ['carta', 'Mi carta está mal', 'Tu carta no aparece, tiene un dato mal o la foto no es la tuya.'],
   ['falla', 'Algo no funciona', 'Un botón, una página o un comando del bot que falla.'],
   ['otro', 'Otra cosa', 'Lo que no entra en las de arriba.'],
@@ -1390,7 +1390,7 @@ export function Parte({ id, liga, dc, tema, onTema, temaSv, onTemaSv, sinServido
         <Caja t="Discord" d={dc ? 'Entraste con tu cuenta de Discord. No guardamos ningún permiso: cada vez que haces algo, Discord confirma que eres tú.' : 'Entra con Discord para ver tu puesto, tus tarjetas y tus avisos.'}>
           {dc ? (
             <div className="cu-fila"><CaraDc dc={dc} cls="cu-av chica" /><span><b>{limpio(dc.n)}</b>
-              <small>{yo ? 'Tu tarjeta: ' + limpio(yo.n) : dc.rapero ? 'Eres ' + limpio(dc.rapero) + ' · todavía no jugaste esta temporada' : 'Sin tarjeta todavía'}</small></span></div>
+              <small>{yo ? 'Tu tarjeta: ' + limpio(yo.n) : dc.rapero ? 'Eres ' + limpio(dc.rapero) + ' · todavía no competiste esta temporada' : 'Sin tarjeta todavía'}</small></span></div>
           ) : <BotonEntrar chico={false} />}
           {/* la sesión de antes del 25/09 no trae la clave: es un toque, `prompt=none` no vuelve a pedir nada */}
           {dc && dc.rapero && !dc.clave ? (
@@ -1488,8 +1488,8 @@ export function Parte({ id, liga, dc, tema, onTema, temaSv, onTemaSv, sinServido
         <p className="cu-temas-t">Con los colores de un servidor de la Liga:</p>
         {(() => {
           const n = Rn && Rn.nivel ? Rn.nivel.n || 1 : 0;
-          return <p className="cu-d">{dc ? (n ? 'Vas en el nivel ' + n + '. ' : '') + 'Se abren con tu nivel: 3 en el nivel 2, 3 más en el 3 y los últimos en el 5. Subes jugando, entrando cada día y con lo que haces en la Liga (mira «Cómo subir de nivel», arriba).'
-            : 'Se abren con tu nivel: entra con Discord y subes jugando, entrando cada día y con lo que haces en la Liga.'}</p>;
+          return <p className="cu-d">{dc ? (n ? 'Vas en el nivel ' + n + '. ' : '') + 'Se abren con tu nivel: 3 en el nivel 2, 3 más en el 3 y los últimos en el 5. Subes compitiendo, entrando cada día y con lo que haces en la Liga (mira «Cómo subir de nivel», arriba).'
+            : 'Se abren con tu nivel: entra con Discord y subes compitiendo, entrando cada día y con lo que haces en la Liga.'}</p>;
         })()}
         <div className="cu-temas sv">
           <button type="button" className={'cu-tema tsv tsv-base ' + tema + (!temaSv ? ' on' : '')} aria-pressed={!temaSv} onClick={() => onTemaSv('')}>

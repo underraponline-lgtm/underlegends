@@ -127,7 +127,7 @@ export function UnirseTier1({ liga }) {
                 <button type="button" className="btn verde un-ir" disabled={!n} onClick={() => window.unirmeTier1([...elegidos])}>
                   {n ? 'Unirme a ' + (n === 1 ? '1 servidor' : n + ' servidores') : 'Elige al menos uno'}
                 </button>
-                <p className="un-p un-chico">Si ya estás en alguno, no pasa nada. No hay premio por unirse: es para que juegues donde cuenta el Competitivo. Si prefieres entrar tú, cada uno tiene su «Entrar» en esta página.</p>
+                <p className="un-p un-chico">Si ya estás en alguno, no pasa nada. No hay premio por unirse: es para que compitas donde cuenta el Competitivo. Si prefieres entrar tú, cada uno tiene su «Entrar» en esta página.</p>
               </>
             )}
         </div>

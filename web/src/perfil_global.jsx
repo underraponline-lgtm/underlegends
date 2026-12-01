@@ -245,7 +245,7 @@ function RecordGl({ g, h }) {
           <p className="pv-sub">{Math.round((100 * v) / tot)} % ganadas{carrera && h.j ? ' · ' + plural(h.j, 'jornada', 'jornadas') : ''}</p>
           <div className="pv-rec-bar" role="img" aria-label={v + ' ganadas y ' + p + ' perdidas'}><i style={{ width: ((100 * v) / tot).toFixed(1) + '%' }} /></div>
         </>
-      ) : <div className="pv-vac"><b>Su primera batalla</b><span>Cuando juegue una batalla que leamos, acá se ven las ganadas y las perdidas.</span></div>}
+      ) : <div className="pv-vac"><b>Su primera batalla</b><span>Cuando compita en una batalla que leamos, acá se ven las ganadas y las perdidas.</span></div>}
       <div className="pv-cint">
         <div><b><span className="pv-med o" />{h ? h.m[0] : 0}</b><small>títulos</small></div>
         <div><b><span className="pv-med p" />{h ? h.m[1] : 0}</b><small>finales perdidas</small></div>
@@ -279,7 +279,7 @@ function GrandeGl({ g, h, X }) {
   const e = evs[0];
   if (!e) return <div className="pv-mn vac"><p className="pv-et"><b>Su primera noche</b></p><p className="pv-sub">Con su primer evento que leamos, acá va la mejor noche, con a quién le ganó.</p></div>;
   const ev = X.ev[e.e] || [];
-  const r = pu(e.tit ? PU_MED[e.tit[1]] || 'Campeón' : 'Jugó');
+  const r = pu(e.tit ? PU_MED[e.tit[1]] || 'Campeón' : 'Compitió');
   return (
     <div className="pv-mn">
       <p className="pv-et"><b>Su mejor noche</b> · la T1</p>
@@ -289,7 +289,7 @@ function GrandeGl({ g, h, X }) {
       <div className="pv-mn-num">
         <div><b>+{n1(e.pts)}</b><small>puntos</small></div>
         <div><b>{e.bat.length}</b><small>{e.bat.length === 1 ? 'batalla ganada' : 'batallas ganadas'}</small></div>
-        <div><b>{g.jb}</b><small>{g.jb === 1 ? 'batalla jugada' : 'batallas jugadas'}</small></div>
+        <div><b>{g.jb}</b><small>{g.jb === 1 ? 'batalla disputada' : 'batallas disputadas'}</small></div>
         <div><b>{evs.length}</b><small>{evs.length === 1 ? 'evento' : 'eventos'}</small></div>
       </div>
     </div>
@@ -374,7 +374,7 @@ function PodiosGl({ h, H, comps, fil, setFil }) {
 }
 function T1Gl({ g, X }) {
   const [todos, setTodos] = useState(false);
-  if (!g.jb) return <p className="pv-nada">Todavía no jugó una batalla de la T1 que leamos. Cuando juegue una jornada de FMS, una final de Red Bull o un evento que leamos, sus batallas aparecen acá.</p>;
+  if (!g.jb) return <p className="pv-nada">Todavía no compitió en una batalla de la T1 que leamos. Cuando compita en una jornada de FMS, una final de Red Bull o un evento que leamos, sus batallas aparecen acá.</p>;
   const evs = porEvento(g);
   const falta = g.nb - g.b.length;
   return (

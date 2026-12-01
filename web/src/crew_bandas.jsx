@@ -221,13 +221,13 @@ export function CrewRecords({ D, T, cid }) {
     const tt = masComun(D.titK)[0];
     if (tt) xs.push(['El que más ganó', tt[1] + (tt[1] === 1 ? ' título' : ' títulos'), D.nombre(tt[0]) + ' · ' + coma((100 * tt[1]) / D.titulos.length) + ' % de los de la crew']);
     const ac = masComun(D.porK)[0];
-    if (ac && ac[1] > 1) xs.push(['El más activo', ac[1] + ' eventos', D.nombre(ac[0]) + ' jugó más que nadie de la crew']);
+    if (ac && ac[1] > 1) xs.push(['El más activo', ac[1] + ' eventos', D.nombre(ac[0]) + ' compitió más que nadie de la crew']);
     const juntos = masComun(D.porN)[0];
     if (juntos && juntos[1] > 1) { const e = D.xs.find((x) => x.n === juntos[0]); xs.push(['Su noche con más gente', juntos[1] + ' de la crew', e.nom + ' · ' + fecha(e.iso)]); }
     const mx = D.xs.reduce((a, b) => (b.pts > a.pts ? b : a), D.xs[0]);
     if (mx.pts > 0) xs.push(['Más puntos en una noche', '+' + num(mx.pts), D.nombre(mx.k) + ' en ' + mx.nom]);
     const sv = masComun(D.svs)[0];
-    if (sv && D.svs.size > 1) xs.push(['Donde más juega', siglaDe(sv[0]), sv[1] + ' de sus ' + D.xs.length + ' eventos']);
+    if (sv && D.svs.size > 1) xs.push(['Donde más compite', siglaDe(sv[0]), sv[1] + ' de sus ' + D.xs.length + ' eventos']);
   }
   if (T) {
     const dia = (T.dia || {})[cid];

@@ -30,17 +30,17 @@ export function CofreSemana({ T, viva, jug }) {
   const meta = paraAbrir(C, n);
   const falta = Math.max(0, meta - jug);
   const ult = (T.cofre_ult || {})[viva.id];
-  const paga = num(C.pdt) + ' Puntos de Tienda a cada uno que jugó y ' + num(C.top) + ' al que más sumó';
+  const paga = num(C.pdt) + ' Puntos de Tienda a cada uno que compitió y ' + num(C.top) + ' al que más sumó';
   const chica = n < (C.min || 2);
   return (
     <div className={'kc-cofre' + (!chica && !falta ? ' on' : '')}>
       <span className="kc-cofre-ico" aria-hidden="true">🎁</span>
       <span className="kc-cofre-t">
         <b>El cofre de la semana</b>
-        <span>{chica ? 'Se abre con al menos ' + (C.min || 2) + ' de la crew jugando: invita a tu gente.'
+        <span>{chica ? 'Se abre con al menos ' + (C.min || 2) + ' de la crew compitiendo: invita a tu gente.'
           : !falta ? <>¡Ya se abre! El lunes paga {paga}.</>
-            : <>{falta === 1 ? 'Falta 1 que juegue' : 'Faltan ' + falta + ' que jueguen'} para abrirlo. Con {meta} de {n}, paga {paga}.</>}</span>
-        {ult ? <small>La semana pasada {ult[2] ? 'se abrió' : 'no se abrió'}: {ult[1] === 1 ? 'jugó 1' : 'jugaron ' + ult[1]} de {ult[0]}.</small> : null}
+            : <>{falta === 1 ? 'Falta 1 que compita' : 'Faltan ' + falta + ' que compitan'} para abrirlo. Con {meta} de {n}, paga {paga}.</>}</span>
+        {ult ? <small>La semana pasada {ult[2] ? 'se abrió' : 'no se abrió'}: {ult[1] === 1 ? 'compitió 1' : 'compitieron ' + ult[1]} de {ult[0]}.</small> : null}
       </span>
     </div>
   );
@@ -171,7 +171,7 @@ export function CofreGente({ liga, T, viva, mia, miCrew }) {
           <li key={k} className={k === yo ? 'yo' : ''}>
             <a href={'#/r/' + encodeURIComponent(k)}><Cara liga={liga} k={k} nombre={nombreDe(liga, k)} cls="cara k2-c" lazy /></a>
             <span className="kc-q"><b>{nombreDe(liga, k)}{k === yo ? ' · tú' : ''}</b>
-              <small>{sumo ? num(pts[k]) + ' pts esta semana' : 'todavía no jugó'}{resp[k] ? ' · ' + resp[k] + ' 👊' : ''}</small></span>
+              <small>{sumo ? num(pts[k]) + ' pts esta semana' : 'todavía no compitió'}{resp[k] ? ' · ' + resp[k] + ' 👊' : ''}</small></span>
             <span className="kc-b">
               {sumo ? <span className="kc-chip ok">✓ sumó</span>
                 : yo && k !== yo ? (emp.has(k) ? <span className="kc-chip">empujado</span>

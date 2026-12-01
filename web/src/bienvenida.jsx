@@ -346,7 +346,7 @@ function Paso1({ liga, unirme, cerrar, tit, cofre }) {
     ) : null,
     eventos: evs.length ? (
       <div {...e(1, 'bv-v-lista')}>
-        <p className="bv-v-t">{vienen.length ? 'Lo que viene' : 'Lo último que se jugó'}{enVivo ? <em>● {enVivo} en vivo ahora</em> : null}</p>
+        <p className="bv-v-t">{vienen.length ? 'Lo que viene' : 'Lo último que se disputó'}{enVivo ? <em>● {enVivo} en vivo ahora</em> : null}</p>
         <ul>{evs.map((ev, k) => (
           <li key={ev.t + ev.n} {...e(3 + k)}><img alt="" src={liga.logo(ev.sv)} /><span><b>{limpio(ev.n)}</b><small>{nombreSv(ev.sv)}</small></span>
             <time>{vienen.length ? liga.dia(ev.t) : liga.cuando(ev.t)}</time></li>
@@ -404,7 +404,7 @@ function Paso1({ liga, unirme, cerrar, tit, cofre }) {
         <span className="bv-t1"><span className="bv-t-bl">{letras('LIGA GLOBAL', 100)}</span>
           {[1, 2, 3].map((q) => <span key={q} className={'bv-t-rel r' + q} style={{ '--q': 'url(' + base + 'quieto' + q + '.jpg' + VV + ')' }}>LIGA GLOBAL</span>)}</span>
         <span className="bv-t2">{letras('DE FREESTYLE', 620)}</span></>,
-      texto: 'El ranking de los servidores de freestyle de Discord. Juega en el tuyo, sube en la tabla y gana tu carta.',
+      texto: 'El ranking de los servidores de freestyle de Discord. Compite en el tuyo, sube en la tabla y gana tu carta.',
       extra: svs.length ? (
         <div className="bv-cifras-p">
           {miembros ? <p className="bv-miembros"><b>{num(nMiembros)}</b><small>miembros en<br />los {svs.length} servidores</small></p> : null}
@@ -416,10 +416,10 @@ function Paso1({ liga, unirme, cerrar, tit, cofre }) {
         </div>
       ) : null },
     { id: 'cartas', sello: 'TU CARTA', titulo: 'Cuatro cartas, una por lo que haces',
-      texto: 'Se dibujan con tu foto y tu bandera, y se ponen al día solas cada vez que juegas.',
-      puntos: [['tarjetas', 'La de Servidor sale apenas te verificas'], ['pase', 'La de Temporada, con el nivel 1 del Pase'], ['ranking', 'La Competitiva y la de País, jugando']] },
+      texto: 'Se dibujan con tu foto y tu bandera, y se ponen al día solas cada vez que compites.',
+      puntos: [['tarjetas', 'La de Servidor sale apenas te verificas'], ['pase', 'La de Temporada, con el nivel 1 del Pase'], ['ranking', 'La Competitiva y la de País, compitiendo']] },
     { id: 'eventos', sello: 'EVENTOS', titulo: 'Todos los eventos, en un solo calendario',
-      texto: 'Los de todos los servidores de la Liga, con su hora en la tuya. Y mientras se juegan, la llave en vivo.',
+      texto: 'Los de todos los servidores de la Liga, con su hora en la tuya. Y mientras se disputan, la llave en vivo.',
       puntos: [['campana', 'La campana te avisa cuando anuncian uno'], ['micro', 'El bot cuenta cada batalla en el chat de su servidor'], ['moneda', 'Votas y apuestas quién gana cada cruce']] },
     { id: 'ranking', sello: 'RANKING', titulo: 'Cada batalla suma',
       texto: 'Tus puntos de todos los servidores, en una sola tabla. Ocho rangos, de SSS a E.',

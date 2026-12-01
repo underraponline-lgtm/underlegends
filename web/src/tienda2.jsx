@@ -587,7 +587,7 @@ function TiendaVieja({ liga, dc }) {
           <div className="tn-cab-tx">
             <span className="tag">LA TIENDA · {liga.temp}</span>
             <h1 className="hero-ev">Tienda</h1>
-            <p className="hero-p">Los Puntos de Tienda van aparte del ranking: se ganan jugando y entrando, y se usan acá —para ponerle precio a una cabeza,
+            <p className="hero-p">Los Puntos de Tienda van aparte del ranking: se ganan compitiendo y entrando, y se usan acá —para ponerle precio a una cabeza,
               alargar tu promo o fundar tu crew—. La tienda de verdad abre pronto.</p>
           </div>
           <Billetera liga={liga} dc={dc} />

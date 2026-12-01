@@ -137,11 +137,11 @@ export function TierCrew({ T, id }) {
         <TierChip n={n} T={T} />
         {vino ? <small className="tier-vino">{vino}</small> : null}
       </div>
-      <p className="tier-sem">Esta semana: <b>{num(pts)} puntos</b> · {jug === 1 ? 'jugó 1' : 'jugaron ' + jug} de la crew</p>
+      <p className="tier-sem">Esta semana: <b>{num(pts)} puntos</b> · {jug === 1 ? 'compitió 1' : 'compitieron ' + jug} de la crew</p>
       {sube ? (
         <>
           <div className="tier-barra" role="img" aria-label={pct + '% de lo que pide ' + T.nombres[sig]}><i style={{ width: pct + '%' }} /></div>
-          <p className="cw-nota">Para subir a <b>{T.nombres[sig]}</b>: {num(sube)} puntos en la semana{juegan > 1 ? ' y que jueguen ' + juegan + ' de la crew' : ''}.
+          <p className="cw-nota">Para subir a <b>{T.nombres[sig]}</b>: {num(sube)} puntos en la semana{juegan > 1 ? ' y que compitan ' + juegan + ' de la crew' : ''}.
             {baja ? <> Con menos de {num(baja)}, baja a {T.nombres[n - 1]}.</> : null}</p>
         </>
       ) : <p className="cw-nota">El tier más alto.{baja ? <> Con menos de {num(baja)} puntos en la semana, baja a {T.nombres[n - 1]}.</> : null}</p>}
@@ -324,7 +324,7 @@ export function consejosCrew(liga, c, mia, T, todas) {
   const mitad = Math.ceil(n / 2);
   if (manda && ped) out.push({ p: 100, ico: '📨', t: ped === 1 ? 'Alguien quiere entrar' : ped + ' quieren entrar', d: 'Respóndeles: el pedido vence a la semana y se van a otra crew.', b: ['Ver los pedidos', 'pedidos'] });
   if (n === 1) out.push({ p: 95, ico: '🫂', t: 'Estás solo en la crew', d: 'Las crews que crecen arrancan invitando a gente de su servidor. Abajo tienes sugeridos y tu link para compartir.', b: ['Invitar', 'invitar'] });
-  else if (n < 5 && n < max) out.push({ p: 70, ico: '➕', t: 'Son ' + n + ': inviten a más', d: 'Con 5 o más que jueguen, la crew sube de tier más rápido y no depende de uno solo.', b: ['Invitar', 'invitar'] });
+  else if (n < 5 && n < max) out.push({ p: 70, ico: '➕', t: 'Son ' + n + ': inviten a más', d: 'Con 5 o más que compitan, la crew sube de tier más rápido y no depende de uno solo.', b: ['Invitar', 'invitar'] });
   // 🔓 sólo el Líder (18/11/2026): cambiar cómo se entra es suyo (`puede()` de bot/crews.js), y con `manda` el Colíder
   // veía «Abrirla» y le salía «Tu rango en la crew no te deja hacer eso.»
   if (rol === 'lider' && c.entrada === 'invitacion' && n < 8) out.push({ p: 80, ico: '🔓', t: 'Sólo entran invitados', d: 'Abierta, cualquiera entra en un toque desde la página de Crews. La puedes volver a cerrar cuando quieras.', b: ['Abrirla', 'abrir'] });
@@ -333,10 +333,10 @@ export function consejosCrew(liga, c, mia, T, todas) {
     out.push({ p: 60, ico: '🎯', t: 'Tus requisitos dejan afuera a mucha gente', d: 'Pides ' + [req.rg ? 'letra ' + req.rg + ' o más' : '', req.ev ? req.ev + ' eventos' : ''].filter(Boolean).join(' y ')
       + '. Bajarlos es gratis, y a quien invitas entra igual.', b: ['Cambiarlos', 'req'] });
   }
-  if (n > 1 && dias === null) out.push({ p: 85, ico: '🎤', t: 'Nadie de la crew jugó todavía', d: 'Elijan un evento y entren juntos: lo que suma la crew es lo que juega su gente.', b: ['Ver los eventos', 'eventos'] });
-  else if (dias !== null && dias > 7) out.push({ p: 90, ico: '💤', t: 'Nadie jugó en ' + dias + ' días', d: 'Una crew quieta baja de tier. Armen una fecha juntos y avísenles por Discord.', b: ['Ver los eventos', 'eventos'] });
+  if (n > 1 && dias === null) out.push({ p: 85, ico: '🎤', t: 'Nadie de la crew compitió todavía', d: 'Elijan un evento y entren juntos: lo que suma la crew es lo que compite su gente.', b: ['Ver los eventos', 'eventos'] });
+  else if (dias !== null && dias > 7) out.push({ p: 90, ico: '💤', t: 'Nadie compitió en ' + dias + ' días', d: 'Una crew quieta baja de tier. Armen una fecha juntos y avísenles por Discord.', b: ['Ver los eventos', 'eventos'] });
   // «Falta 1», no «Faltan 1» (18/11/2026): con 3 o 4 en la crew y uno que jugó, falta uno solo
-  else if (n >= 3 && T && jug < mitad) out.push({ p: 50, ico: '📣', t: 'Esta semana ' + (jug === 1 ? 'jugó 1' : 'jugaron ' + jug) + ' de ' + n, d: (mitad - jug === 1 ? 'Falta 1' : 'Faltan ' + (mitad - jug)) + ' para que juegue la mitad. La semana cierra el lunes a las 11 AM (hora del este).', b: ['Ver los eventos', 'eventos'] });
+  else if (n >= 3 && T && jug < mitad) out.push({ p: 50, ico: '📣', t: 'Esta semana ' + (jug === 1 ? 'compitió 1' : 'compitieron ' + jug) + ' de ' + n, d: (mitad - jug === 1 ? 'Falta 1' : 'Faltan ' + (mitad - jug)) + ' para que compita la mitad. La semana cierra el lunes a las 11 AM (hora del este).', b: ['Ver los eventos', 'eventos'] });
   if (T && T.nombres && antes !== null && antes !== undefined && antes > tier && T.sube[tier]) out.push({ p: 75, ico: '📉', t: 'Bajaron a ' + T.nombres[tier], d: 'Con ' + num(T.sube[tier]) + ' puntos en una semana vuelven a subir.', b: null });
   if (pend.length) out.push({ p: 65, ico: '🪪', t: pend.length === 1 ? 'Uno sin verificar' : pend.length + ' sin verificar', d: 'Si no se verifican en Discord Rap Español antes de su fecha, salen de la crew, y mientras tanto no suman. Pásales cómo verificarse.', b: ['Copiar cómo se verifican', 'verificar'] });
   // 🔗 «Ir a tu link» y no «Copiar el link» (18/11/2026): el botón lleva a «Invitar», donde está el que copia de verdad
@@ -349,7 +349,7 @@ export function consejosCrew(liga, c, mia, T, todas) {
 
 function ConsejosCrew({ xs, ir }) {
   const [todos, setTodos] = useState(false);
-  if (!xs.length) return <p className="cw-tips-ok">✓ La crew está al día: nadie espera respuesta y la gente juega.</p>;
+  if (!xs.length) return <p className="cw-tips-ok">✓ La crew está al día: nadie espera respuesta y la gente compite.</p>;
   const ver = todos ? xs : xs.slice(0, 3);
   return (
     <div className="cw-tips" role="region" aria-label="Consejos para tu crew">
@@ -385,7 +385,7 @@ export function sugeridosCrew(liga, c, mia, n = 6) {
       if (yo.sv && f.sv === yo.sv) { p += 30; porque.push('de tu servidor'); }
       if (yo.cc && f.cc === yo.cc) { p += 20; porque.push('de tu país'); }
       if (sigo.has(f.k)) { p += 25; porque.push('lo sigues'); }
-      if (dias <= 7) { p += 20; porque.push(dias === 0 ? 'jugó hoy' : dias === 1 ? 'jugó ayer' : 'jugó hace ' + dias + ' días'); } else if (dias <= 21) p += 8;
+      if (dias <= 7) { p += 20; porque.push(dias === 0 ? 'compitió hoy' : dias === 1 ? 'compitió ayer' : 'compitió hace ' + dias + ' días'); } else if (dias <= 21) p += 8;
       p += Math.min(f.ev || 0, 20) / 2;
       return { f, p, porque };
     }).filter((x) => x.p >= 20).sort((a, b) => b.p - a.p).slice(0, n);
@@ -948,11 +948,11 @@ export function CasaCrew({ liga, c, T }) {
     <div className="casa">
       {c.desc ? <p className="casa-lema">«{c.desc}»</p> : null}
       <div className="casa-sem">
-        <Anillo pct={pct}><b>{pct}%</b><small>jugó</small></Anillo>
-        <p className="casa-t"><b>{jug} de {ks.length}</b> ya {jug === 1 ? 'jugó' : 'jugaron'} esta semana.{' '}
+        <Anillo pct={pct}><b>{pct}%</b><small>compitió</small></Anillo>
+        <p className="casa-t"><b>{jug} de {ks.length}</b> ya {jug === 1 ? 'compitió' : 'compitieron'} esta semana.{' '}
           {/* «Falta 1», no «Faltan 1» (18/11/2026): cada lunes, en una crew de 1 o 2 */}
-          {jug >= mitad ? <span className="casa-ok">Ya jugó la mitad de la crew.</span>
-            : <>{mitad - jug === 1 ? 'Falta' : 'Faltan'} <b className="casa-n">{mitad - jug}</b> para que juegue la mitad.</>}
+          {jug >= mitad ? <span className="casa-ok">Ya compitió la mitad de la crew.</span>
+            : <>{mitad - jug === 1 ? 'Falta' : 'Faltan'} <b className="casa-n">{mitad - jug}</b> para que compita la mitad.</>}
           <small>La semana cierra el lunes a las 11 AM (hora del este).</small></p>
       </div>
       {pts.size ? (

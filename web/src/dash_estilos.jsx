@@ -63,9 +63,9 @@ export function AjEventosEstilo({ liga, aj, hacer, ocup }) {
     <div className="db-aj db-aj-ancho">
       <div className="db-aj-c"><h3>Eventos de estilo</h3><span className="db-est">{Object.keys(marcados).length} marcados</span></div>
       <p className="db-tx">
-        Elige un estilo para un evento de DRA. Jugarlo da <b>nivel 1</b> en ese estilo, y quedar en el <b>podio</b> (1.º, 2.º, 3.º o
-        semifinal) sube uno, hasta el 3, y jugar <b>3</b> de ese estilo ya da el 2. El nivel es del estilo: cada uno lo lleva en el espacio de su carta donde lo ponga.
-        Lo puedes marcar antes de que se juegue: sale en Eventos como «Evento de estilo».
+        Elige un estilo para un evento de DRA. Competir en él da <b>nivel 1</b> en ese estilo, y quedar en el <b>podio</b> (1.º, 2.º, 3.º o
+        semifinal) sube uno, hasta el 3, y competir <b>3</b> de ese estilo ya da el 2. El nivel es del estilo: cada uno lo lleva en el espacio de su carta donde lo ponga.
+        Lo puedes marcar antes de que se dispute: sale en Eventos como «Evento de estilo».
       </p>
       <div className="db-ee-f" role="radiogroup" aria-label="Qué eventos ver">
         <button type="button" role="radio" aria-checked={!todos} className={'btn chico ' + (!todos ? 'verde' : 'borde2')} onClick={() => setTodos(false)}>Sólo DRA</button>
@@ -81,7 +81,7 @@ export function AjEventosEstilo({ liga, aj, hacer, ocup }) {
                 <span className="db-ee-d">{liga.dia ? liga.dia(e.t) : String(e.t).slice(0, 10)}</span>
                 {/* 🏷️ la sigla, no el código (ACAD → LCW, SR → SNK: `siglaDe()`), y un `ll` de 9 cifras es una llave de
                     `llaves_sin_sumar.json` (Tier 2 y 3), no una en vivo: decía «en vivo» de eventos de hace semanas (18/11/2026) */}
-                <span className="db-ee-n"><b>{e.n}</b><small>{todos ? siglaDe(e.sv) + ' · ' : ''}{e.fut ? 'por jugar' : /^[0-9]{1,6}$/.test(String(e.ll || '')) ? '#' + e.ll : e.ll ? 'no suma' : 'sin llave'}</small></span>
+                <span className="db-ee-n"><b>{e.n}</b><small>{todos ? siglaDe(e.sv) + ' · ' : ''}{e.fut ? 'por disputar' : /^[0-9]{1,6}$/.test(String(e.ll || '')) ? '#' + e.ll : e.ll ? 'no suma' : 'sin llave'}</small></span>
                 <select className="db-sel" disabled={ocup || !clavesDe(e).length} value={v} aria-label={'El estilo de «' + e.n + '»'}
                   onChange={(ev) => poner(e, ev.target.value)}>{opciones}</select>
               </li>

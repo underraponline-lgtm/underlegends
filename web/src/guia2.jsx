@@ -32,7 +32,7 @@ const Capitulos = lazy(() => import('./tutorial.jsx').then((m) => ({ default: m.
 const CIFRA = {
   'Multiplicador': ['×0,5 a ×5', 'Lunes 11 AM'], 'Evento dorado': ['×3', 'Cada semana'], 'Guerra de servidores': ['×1,5', 'Cada semana'],
   'Copa de la Liga': ['×2', 'Cada semana'], 'Semillero': ['×1,5', 'Cada semana'], 'Meta de comunidad': ['+10 %', 'Lunes'],
-  'Bonos': ['+1.500', 'Al jugar'], 'Clásico': ['+10 %', 'Al cruzarse'], 'Misiones': ['3 misiones', 'Lunes 11 AM'],
+  'Bonos': ['+1.500', 'Al competir'], 'Clásico': ['+10 %', 'Al cruzarse'], 'Misiones': ['3 misiones', 'Lunes 11 AM'],
   'Ranking ELO': ['6 piedras', 'Cada lunes'], 'Pase de rapero': ['30 niveles', 'La temporada'], 'Premios de la semana': ['4 premios', 'Al cerrar la semana'],
 };
 // 📅 en qué carril de la semana va cada cosa: lo que dice su propio texto. Lo que no está acá va a «Toda la temporada»
@@ -42,7 +42,7 @@ const CARRIL = {
 };
 const CARRILES = [
   [['lun', 'El lunes, 11 AM', 'arranca']], [['sem', 'Toda la semana', 'en cada servidor']],
-  [['jug', 'Cada vez que juegas', 'en el momento'], ['cie', 'Al cerrar la semana', 'el lunes siguiente']],
+  [['jug', 'Cada vez que compites', 'en el momento'], ['cie', 'Al cerrar la semana', 'el lunes siguiente']],
 ];
 const CARTAS_TAG = [['temporada', 'Temporada'], ['competitivo', 'Competitiva'], ['servidor', 'Servidor'], ['pais', 'País']];
 const NIVELES = ['t1', 't2', 't3', 't4'];
@@ -125,11 +125,11 @@ function Puntos({ P }) {
         ))}
       </div>
       <ul className="gx-notas">
-        <li><b>Depende de cuánta gente juega</b>: ganar una llave de 16 vale más que ganar una de 6.</li>
+        <li><b>Depende de cuánta gente compite</b>: ganar una llave de 16 vale más que ganar una de 6.</li>
         <li><b>Por equipos</b>: los puntos del puesto se reparten entre los integrantes.</li>
         {(P.walkin || []).length ? <li><b>Walk-in</b>: quien entra saltándose rondas cobra {P.walkin.map((w, i) => w[1] + ' % con ' + w[0] + (i === P.walkin.length - 1 ? ' o más' : '') + (w[0] === 1 ? ' ronda' : ' rondas')).join(', ')}.</li> : null}
         {P.revivido != null ? <li><b>Revivido</b>: su primer puesto entero y el {P.revivido} % del puesto final.</li> : null}
-        {vale(esc, 'Semifinal') != null ? <li><b>* Semifinal</b>: cuando no se juega el tercer puesto.</li> : null}
+        {vale(esc, 'Semifinal') != null ? <li><b>* Semifinal</b>: cuando no se disputa el tercer puesto.</li> : null}
       </ul>
     </div>
   );
@@ -385,7 +385,7 @@ export function Guia({ liga, dc }) {
         r.min ? 'Desde ' + r.min + ' de Score.' : 'Menos de ' + ((rgs[i + 1] || {}).min || '') + ' de Score.', { id: 'gx-rg-' + r.r }]),
       ...(G.ovr || []).map((x) => ['rangos', 'OVR · ' + x[0], x[1] + ' % del OVR. Cada parte se compara con la mejor de la temporada.', { id: 'gx-ovr' }]),
       ...(G.score || []).map((x) => ['rangos', 'Score · ' + x[1], x[3] + ' % del Score. ' + (x[2] || ''), { id: 'gx-score' }]),
-      ...(confTxt ? [['rangos', 'Confianza', 'Multiplica el Score y premia jugar más: ' + confTxt + '.', { id: 'gx-conf' }]] : []),
+      ...(confTxt ? [['rangos', 'Confianza', 'Multiplica el Score y premia competir más: ' + confTxt + '.', { id: 'gx-conf' }]] : []),
       ...CARTAS_TAG.flatMap(([c, n]) => ((TAGS.cat || {})[c] || []).map((x, i) => ['tags', nombreTag(x[0]) + ' · ' + n, x[2], { id: 'gx-tag-' + c + '-' + i, tag: [c, i] }])),
     ];
   }, [reqs, rgs, G, P, confTxt]);
@@ -452,7 +452,7 @@ export function Guia({ liga, dc }) {
           <Franja items={franja} />
           <div className="gx-dos">
             <div className="rka-caja gx-emp">
-              <h2 className="rka-h">Cómo empezar<small>ninguno pide jugar</small></h2>
+              <h2 className="rka-h">Cómo empezar<small>ninguno pide competir</small></h2>
               <Suspense fallback={null}><PrimerosPasos liga={liga} dc={dc} enGuia /></Suspense>
             </div>
             {reqs.length ? (
@@ -499,7 +499,7 @@ export function Guia({ liga, dc }) {
                   {(G.score || []).length ? (
                     <div className="gx-pesos" id="gx-score"><h4>El Score<small>de 0 a 100 · da el rango</small></h4>
                       <Barra partes={G.score.map((x) => [(x[0] ? x[0] + ' ' : '') + x[1], x[3], x[2]])} />
-                      {confTxt ? <p className="gx-nota" id="gx-conf">Y se multiplica por la <b>confianza</b>, que premia jugar más: {confTxt}.</p> : null}
+                      {confTxt ? <p className="gx-nota" id="gx-conf">Y se multiplica por la <b>confianza</b>, que premia competir más: {confTxt}.</p> : null}
                     </div>
                   ) : null}
                 </div>

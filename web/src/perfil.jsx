@@ -520,7 +520,7 @@ function Cabeza({ liga, f, k, p, e, dc, esYo, onEmblemas, ems, numeros, ex }) {
             {dra ? <span title="Su rol en DRA">{dra} en DRA</span> : null}
             {f.cc ? <a href={'#/pais/' + f.cc}><Bandera cc={f.cc} cls="pf-flag" />{nombrePais(f.cc)}</a> : null}
             {svE ? <a href={'#/sv/' + siglaDe(svE)} title="Eligió este servidor"><img alt="" src={liga.logo(svE)} />{siglaDe(svE)}</a> : null}
-            {nv ? <span title="Sube jugando, entrando cada día y con lo que hace en la Liga">Nivel {nv[0]}</span> : null}
+            {nv ? <span title="Sube compitiendo, entrando cada día y con lo que hace en la Liga">Nivel {nv[0]}</span> : null}
             {pa ? <a href="#/pase" title={'Su nivel en el Pase de rapero de la temporada' + (pa.premium ? ', con el premium' : '')}>Pase{pa.nivel ? ' ' + pa.nivel : ''}</a> : null}
             {pa && pa.premium ? <span className="sp-prem-chip-w"><a className="sp-prem-chip" href="#/pase" title="Tiene el Pase de rapero premium de la T1">PREMIUM · T1{marcoPremium(pub, k) ? ' · marco ' + marcoPremium(pub, k) : ''}</a></span> : null}
             {/* 🤖 la Liga lo sigue, a la vista y aparte del número de seguidores (sugeridos.jsx, 21/11/2026) */}
@@ -578,8 +578,8 @@ function DeUnVistazo({ f, p, D, esYo }) {
     ['Podios', <span key="m" className="pf-med"><span title="Campeón"><Medalla p={1} />{f.oro || 0}</span><span title="Subcampeón"><Medalla p={2} />{f.seg || 0}</span><span title="Tercero"><Medalla p={3} />{f.ter || 0}</span></span>, 'oro, plata y bronce'],
     // con una sola final, en singular (18/11/2026): decía «ganó 1 de las 1 que jugó»
     fin ? ['Finales', tit + ' de ' + fin, fin === 1
-      ? (tit ? (esYo ? 'ganaste la única que jugaste' : 'ganó la única que jugó') : (esYo ? 'perdiste la única que jugaste' : 'perdió la única que jugó'))
-      : (esYo ? 'ganaste ' : 'ganó ') + tit + ' de las ' + fin + (esYo ? ' que jugaste' : ' que jugó')] : null,
+      ? (tit ? (esYo ? 'ganaste la única que disputaste' : 'ganó la única que disputó') : (esYo ? 'perdiste la única que disputaste' : 'perdió la única que disputó'))
+      : (esYo ? 'ganaste ' : 'ganó ') + tit + ' de las ' + fin + (esYo ? ' que disputaste' : ' que disputó')] : null,
     du.length ? ['Duelos', <span key="d">{g}<small>/{du.length}</small></span>, Math.round((100 * g) / du.length) + ' % ganados' + (rk.du ? ' · #' + rk.du[0] + ' de ' + rk.du[1] : '')] : null,
     ['Semis o más', String(semisMas), 'en ' + ev.length + (ev.length === 1 ? ' evento' : ' eventos')],
     ev.length ? ['Por evento', '+' + num(Math.round(tot / ev.length)), mas ? (esYo ? 'el que más te dio: +' : 'el que más le dio: +') + num(mas.pts) : ''] : null,
@@ -702,11 +702,11 @@ function Datos({ liga, p, e, f }) {
     const [franja, nf] = Object.entries(fr).sort((a, b) => b[1] - a[1])[0] || [];
     const aHora = franja && nf * 2 > conFecha.length ? franja : '';
     if (dias.length) {
-      filas.push(['eventos', 'Suele jugar', 'los ' + dias.map(([, i]) => DIAS[i]).join(' y los ') + (aHora ? ', ' + aHora : ''),
+      filas.push(['eventos', 'Suele competir', 'los ' + dias.map(([, i]) => DIAS[i]).join(' y los ') + (aHora ? ', ' + aHora : ''),
         dias.map(([v, i]) => v + ' ' + (v === 1 ? 'evento' : 'eventos') + ' un ' + DIA1[i]).join(' · ')
         + (aHora ? ' · ' + nf + ' de ' + conFecha.length + ' ' + aHora + ' (tu hora)' : '')]);
     } else if (aHora && conFecha.length >= 3) {
-      filas.push(['reloj', 'Suele jugar', aHora, nf + ' de ' + conFecha.length + ' eventos, en tu hora']);
+      filas.push(['reloj', 'Suele competir', aHora, nf + ' de ' + conFecha.length + ' eventos, en tu hora']);
     }
   }
   // 🏟️ dónde juega más
@@ -716,7 +716,7 @@ function Datos({ liga, p, e, f }) {
     const [s, k] = Object.entries(sv).sort((a, b) => b[1] - a[1])[0] || [];
     const otros = Object.keys(sv).length - 1;
     if (s) {
-      filas.push(['socios', 'Juega más en', liga.svs[s] ? (liga.svs[s].nombre || siglaDe(s)) : siglaDe(s),
+      filas.push(['socios', 'Compite más en', liga.svs[s] ? (liga.svs[s].nombre || siglaDe(s)) : siglaDe(s),
         k + ' de ' + ev.length + ' eventos' + (otros > 0 ? ' · también en ' + otros + (otros === 1 ? ' servidor más' : ' servidores más') : '')]);
     }
   }
@@ -967,7 +967,7 @@ function ProximaMeta({ liga, f, esYo }) {
     + ' y subir al #' + arriba.pos;
   else t = (esYo ? 'Estás pegado a ' : 'Está pegado a ') + n(arriba) + ', el #' + arriba.pos + ': el próximo evento los separa';
   const sub = corte ? (ovr(corte) > ovr(f) ? 'Y ' + D_OVR(ovr(corte) - ovr(f)) + ' para entrar a los 16 de la Clausura' : '')
-    : (esYo ? 'Si la temporada terminara hoy, juegas la Clausura' : 'Si la temporada terminara hoy, juega la Clausura');
+    : (esYo ? 'Si la temporada terminara hoy, compites en la Clausura' : 'Si la temporada terminara hoy, compite en la Clausura');
   // la barra: de quien tiene abajo a quien tiene arriba, dónde está él (la v2 de la maqueta)
   const base = abajo ? ovr(abajo) : 0;
   const pct = arriba && ovr(arriba) > base ? Math.max(4, Math.min(100, Math.round((100 * (ovr(f) - base)) / (ovr(arriba) - base)))) : 100;
@@ -1116,7 +1116,7 @@ function Eventos({ liga, p, e, n = 5 }) {
   const [q, setQ] = useState('');
   const [fil, setFil] = useState('');
   const [todos, setTodos] = useState(false);
-  if (!ev.length) return <section className="sec pf-sec"><p className="rk-vacio">Todavía no jugó ningún evento en la {liga.temp}.</p></section>;
+  if (!ev.length) return <section className="sec pf-sec"><p className="rk-vacio">Todavía no compitió en ningún evento en la {liga.temp}.</p></section>;
   const de = (x) => (e || {})[x] || (e || {})[String(x)] || [];
   const tot = ev.reduce((s, r) => s + (Number(r[2]) || 0), 0);
   const mx = Math.max(1, ...ev.map((r) => Number(r[2]) || 0));
@@ -1570,7 +1570,7 @@ function HaciaGlobal({ k }) {
   if (!G || g) return <div className="cargando">Cargando…</div>;
   return (
     <section className="sec pf-sec">
-      <div className="sec-t"><h2>Todavía no jugó esta temporada</h2></div>
+      <div className="sec-t"><h2>Todavía no compitió esta temporada</h2></div>
       <p className="pronto-p">Búscalo en el <a className="te-link" href="#/ranking">Ranking</a> o en el <a className="te-link" href="#/ranking/global">Ranking global</a>.</p>
     </section>
   );
@@ -1717,7 +1717,7 @@ export function Perfil({ liga, dc, k: k0, tab }) {
     return (
       <>
         <Cabeza liga={liga} f={f} k={k} p={p} dc={dc} esYo={esYo} ems={ems} ex={ex} onEmblemas={(x) => setEmb(x || '')} numeros={false} />
-        <section className="sec pf-sec"><p className="pronto-p">{esYo ? 'No jugaste eventos esta temporada: estás en la Liga por tu rol.' : 'No jugó eventos esta temporada: está en la Liga por su rol.'}</p></section>
+        <section className="sec pf-sec"><p className="pronto-p">{esYo ? 'No competiste en eventos esta temporada: estás en la Liga por tu rol.' : 'No compitió en eventos esta temporada: está en la Liga por su rol.'}</p></section>
         <SusLigas liga={liga} k={k} esYo={esYo} p={p} />
         {/* (18/11/2026) con `liga`: sin ella, «A quién más votó» sacaba sólo la bandera, sin el AKA oficial ni el link */}
         <FichaJurado liga={liga} k={k} />

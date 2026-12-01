@@ -497,7 +497,7 @@ export function enJuego(liga) {
   const fh = liga.fechasHoy ? liga.fechasHoy() : [];
   if (fh.length && fh[0].L) {
     const L = fh[0].L;
-    return { tipo: 'hoy', l1: 'HOY', l2: 'Liga · ' + siglaDe(L.sv), nombre: limpio(L.n), logo: liga.logo(L.sv), href: '#/ligas/' + encodeURIComponent(L.id), aria: 'Hoy juega ' + limpio(L.n) };
+    return { tipo: 'hoy', l1: 'HOY', l2: 'Liga · ' + siglaDe(L.sv), nombre: limpio(L.n), logo: liga.logo(L.sv), href: '#/ligas/' + encodeURIComponent(L.id), aria: 'Hoy se disputa ' + limpio(L.n) };
   }
   return { tipo: 'nada', l1: 'EVENTOS', l2: '', aria: 'Eventos' };
 }
@@ -666,7 +666,7 @@ function HojaEventos({ liga, j, cara, pagina, sale, onCerrar, x, boton }) {
   const items = EV_GRUPO.map(([n, h, d, k]) => (
     <a key={h} href={h} className={pagina && h === '#/' + pagina ? 'on' : ''} aria-current={pagina && h === '#/' + pagina ? 'page' : undefined} onClick={(e) => { subirSiEsta(h)(e); onCerrar(); }}>
       <span className="tb-ev-ico"><Ico n={k} t={18} /></span><span className="tb-ev-ya-t"><b>{n}</b><small>{d}</small></span>
-      {k === 'ligas' && hoyLiga ? <em>Hoy se juega</em> : null}
+      {k === 'ligas' && hoyLiga ? <em>Hoy se compite</em> : null}
     </a>
   ));
   return <Hoja id="tb-hoja-ev" titulo="Eventos" cuantas={EV_GRUPO.length + ' secciones'} ahora={ahora} items={items} sale={sale} x={x} boton={boton} onCerrar={onCerrar} />;
@@ -1038,7 +1038,7 @@ export function Menu({ liga, abierto, onCerrar, tema, onTema, temaSv, pagina = '
   const tag = (r) => {
     if (r === '#/publicaciones' && nv) return <em className="x-teja-tag mg">{nv === 1 ? '1 NUEVA' : nv + ' NUEVAS'}</em>;
     if (r === '#/eventos' && vivos) return <em className="x-teja-tag mg">EN VIVO</em>;
-    if (r === '#/ligas' && hoyLiga) return <em className="x-teja-tag">HOY SE JUEGA</em>;
+    if (r === '#/ligas' && hoyLiga) return <em className="x-teja-tag">HOY SE COMPITE</em>;
     return null;
   };
   return (

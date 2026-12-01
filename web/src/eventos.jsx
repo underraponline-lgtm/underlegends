@@ -409,7 +409,7 @@ function etiquetaDe(liga, e, est, ll, L) {
   // 🔑 por jugarse sin una hora que se pueda leer (`sh`, 18/11/2026): «HORA SIN CONFIRMAR», no «POR JUGARSE» a una hora
   // que es la de publicación
   const txt = st && st.tipo === 'pausado' ? '⏸ EN PAUSA' : st && st.tipo === 'atrasado' && est !== 'hecho' ? '⏰ SE ATRASÓ'
-    : est === 'vivo' ? '● EN VIVO' : est === 'prox' ? (e.sh ? 'HORA SIN CONFIRMAR' : 'POR JUGARSE') : est === 'cancelado' ? 'CANCELADO' : ll || e.ll || (L && L.terminada) ? 'TERMINÓ' : 'SIN LLAVE';
+    : est === 'vivo' ? '● EN VIVO' : est === 'prox' ? (e.sh ? 'HORA SIN CONFIRMAR' : 'POR DISPUTARSE') : est === 'cancelado' ? 'CANCELADO' : ll || e.ll || (L && L.terminada) ? 'TERMINÓ' : 'SIN LLAVE';
   return { st, txt };
 }
 function detalleDe(liga, e, ll, sinSigla) {
@@ -982,7 +982,7 @@ function ComoSeJuega({ liga, cal, color, parte }) {
           {fs.map(([k, n]) => <div key={k} className="evp-bar"><span>{k}</span><i><u style={{ width: Math.round((100 * n) / max) + '%' }} /></i><b>{n}</b></div>)}
         </div>
       ) : null}
-      {hay ? <CuandoJuega liga={liga} cal={cal} color={color} et="CUÁNDO SUELE JUGAR CADA SERVIDOR" /> : null}
+      {hay ? <CuandoJuega liga={liga} cal={cal} color={color} et="CUÁNDO SUELE COMPETIR CADA SERVIDOR" /> : null}
       {/* 🔢 con uno solo (el arranque de una temporada, 18/11/2026) decía «Sobre los 1 eventos» */}
       <p className="evp-nota">{totF ? (totF === 1 ? 'Sobre el único evento anunciado en la temporada.' : 'Sobre los ' + totF + ' eventos anunciados en la temporada.') : 'Sobre ' + llavesNuevas(ls.length) + '.'}</p>
     </div>
@@ -1015,7 +1015,7 @@ function ComoTiles({ liga, cal, color }) {
     <div className="evp-tiles">
       {D.fs.length || hay ? (
         <button type="button" style={{ '--c': '#29B298' }} aria-haspopup="dialog" onClick={() => abrir(fmt)}>
-          <i>Cómo se juega</i><b>{D.fs.length ? nombres(D.fs.map(([k]) => k)) : 'Cuándo suele jugar cada servidor'}</b><small>Los formatos de la temporada, en una ventana</small>
+          <i>Cómo se compite</i><b>{D.fs.length ? nombres(D.fs.map(([k]) => k)) : 'Cuándo suele competir cada servidor'}</b><small>Los formatos de la temporada, en una ventana</small>
         </button>
       ) : null}
       {D.os.length ? (
@@ -1023,7 +1023,7 @@ function ComoTiles({ liga, cal, color }) {
           <i>Quién organiza</i><b>{nombres(osN)}</b><small>Con su perfil, en una ventana</small>
         </button>
       ) : null}
-      <Ventana dref={fmt} ico="competencias" t="Cómo se juega" sub="Los formatos de la temporada"><ComoSeJuega liga={liga} cal={cal} color={color} parte="formatos" /></Ventana>
+      <Ventana dref={fmt} ico="competencias" t="Cómo se compite" sub="Los formatos de la temporada"><ComoSeJuega liga={liga} cal={cal} color={color} parte="formatos" /></Ventana>
       <Ventana dref={org} ico="micro" t="Quién organiza" sub={'En ' + llavesNuevas(D.ls.length)}><ComoSeJuega liga={liga} cal={cal} color={color} parte="orgs" /></Ventana>
     </div>
   );
@@ -1424,7 +1424,7 @@ export function Eventos({ liga, vivoL, dia: diaRuta, avisos }) {
   // en la semana, lo que dice cada evento sin campeón. 🔑 El anunciado sin una hora que se pueda leer (`sinHora`,
   // 18/11/2026) también decía «sin llave» a los minutos de anunciado
   const estadoCorto = (c) => (esVivo(c) && !c.ll ? { cls: 'vivo', txt: '● en vivo' } : liga.canceladoCal(c) ? { cls: 'canc', txt: 'cancelado' }
-    : utc(c.t).getTime() > ahora || sinHora(c) ? { cls: 'prox', txt: c.sh ? 'hora sin confirmar' : 'por jugarse' } : { cls: 'sin', txt: c.ll ? 'terminó' : 'sin llave' });
+    : utc(c.t).getTime() > ahora || sinHora(c) ? { cls: 'prox', txt: c.sh ? 'hora sin confirmar' : 'por disputarse' } : { cls: 'sin', txt: c.ll ? 'terminó' : 'sin llave' });
   const tituloDe = (k) => (k === hoyK ? 'Hoy' : k === diaMas(hoyK, -1) ? 'Ayer' : k === diaMas(hoyK, 1) ? 'Mañana' : liga.fechaLarga(k + 'T16:00:00Z'));
   const tituloDia = tituloDe(dia);
   const nada = !vivos.length && !prox.length && !hechos.length && !cancelados.length;
@@ -1497,7 +1497,7 @@ export function Eventos({ liga, vivoL, dia: diaRuta, avisos }) {
             <h1 className="hero-ev largo">Eventos</h1>
             {/* lo de los 15 minutos vivía en la tarjeta del último campeón, y la hacía más alta que el título: en la compu
                 quedaba un hueco grande al lado (Dlx, 02/10/2026). Acá vale siempre, haya o no algo anunciado */}
-            <p className="hero-p">Lo que se juega en la Liga, día por día, con el color de cada servidor. Cada evento se anuncia unos 15 minutos antes: con la campana te llega al minuto.</p>
+            <p className="hero-p">Lo que se disputa en la Liga, día por día, con el color de cada servidor. Cada evento se anuncia unos 15 minutos antes: con la campana te llega al minuto.</p>
             {/* el día del arranque, sin un evento todavía, una fila de ceros dice «no pasa nada»: no se dibuja (la regla de
                 «La Liga en números» del Inicio) */}
             {liga.d.eventos || A.ev ? <dl className="evp-num">
@@ -1525,7 +1525,7 @@ export function Eventos({ liga, vivoL, dia: diaRuta, avisos }) {
                 <span>{nombreDia(k, hoyK)}</span><b>{d}</b>
                 {/* 🔵 un punto por evento, del color de su servidor (la maqueta A, 21/10/2026), en vez de «5 eventos» */}
                 <i className="evp-pts" aria-hidden="true">{n ? <>{xs.slice(0, 8).map((c, j) => <u key={j} style={{ background: color(c.sv) }} />)}{n > 8 ? <em>+{n - 8}</em> : null}</> : '—'}</i>
-                {misDias.has(k) ? <em className="evp-dyo" title="Jugaste" aria-label="jugaste" /> : null}
+                {misDias.has(k) ? <em className="evp-dyo" title="Competiste" aria-label="competiste" /> : null}
               </button>
             );
           })}
@@ -1602,7 +1602,7 @@ export function Eventos({ liga, vivoL, dia: diaRuta, avisos }) {
             {itemsDia.length && forma === 'hora' ? <Guia liga={liga} items={itemsDia} sel={selVis} onSel={ver} esHoy={dia === hoyK} /> : null}
             {itemsDia.length && forma === 'lista' ? (
               <div className="evp-grupos">
-                {[['vivo', '● En vivo'], ['pausa', '⏸ En pausa'], ['prox', dia === hoyK ? 'Más tarde' : 'Por jugarse'], ['hecho', 'Terminados'], ['cancelado', 'Cancelados']].map(([est, t]) => (de(est).length ? (
+                {[['vivo', '● En vivo'], ['pausa', '⏸ En pausa'], ['prox', dia === hoyK ? 'Más tarde' : 'Por disputarse'], ['hecho', 'Terminados'], ['cancelado', 'Cancelados']].map(([est, t]) => (de(est).length ? (
                   <section key={est} className="grupo"><h3 className={'g-t' + (est === 'vivo' ? ' vivo' : '')}>{t}</h3>
                     <ol className="evl">{de(est).map((it) => <Fila key={it.id} liga={liga} it={it} sel={selVis === it.id} onSel={() => ver(it.id)} />)}</ol></section>
                 ) : null))}
@@ -1612,7 +1612,7 @@ export function Eventos({ liga, vivoL, dia: diaRuta, avisos }) {
               <div className="evp-nada">
                 <p>{dia === hoyK ? 'Hoy todavía no se anunció ningún evento. Los servidores los anuncian unos 15 minutos antes: con la campana te llega al minuto.'
                   : dia > hoyK ? 'Para ese día todavía no hay nada anunciado.' : 'Ese día no hubo eventos.'}</p>
-                <CuandoJuega liga={liga} cal={filtrado} dia={dia} color={color} et="CUÁNDO SUELE JUGAR CADA SERVIDOR" />
+                <CuandoJuega liga={liga} cal={filtrado} dia={dia} color={color} et="CUÁNDO SUELE COMPETIR CADA SERVIDOR" />
                 {ultimoDia ? <button type="button" className="btn borde2 chico" onClick={() => elegirDia(ultimoDia, true)}>Ver el último día con eventos</button> : null}
               </div>
             ) : null}
@@ -1648,7 +1648,7 @@ export function Eventos({ liga, vivoL, dia: diaRuta, avisos }) {
               lo más nuevo. Arranca con 3 o 4 y, si la página va en dos columnas, suma eventos hasta llegar al largo de la de
               al lado (Dlx, 21/10/2026, con una captura del iPad). Ver el efecto de `nMas` */}
           {pasPool.length ? (
-            <section className="grupo evp-mas evp-ultdia"><h3 className="g-t">Lo último que se jugó</h3>
+            <section className="grupo evp-mas evp-ultdia"><h3 className="g-t">Lo último que se disputó</h3>
               <ol className="evl">{pasPool.slice(0, nMas).map((c) => filaOtra(c, 'hecho'))}</ol>
             </section>
           ) : null}
@@ -1665,7 +1665,7 @@ export function Eventos({ liga, vivoL, dia: diaRuta, avisos }) {
               «Cómo se juega») */}
           {/* 🧱 sólo si algún servidor tiene 3 eventos (18/11/2026): `CuandoJuega` no dibuja nada con menos, y el título quedaba
               solo en la compu */}
-          {Pc.svs.length ? <section className="evp-bloque evp-cuando-pc"><h2 className="evp-h2">Cuándo suele jugar</h2><CuandoJuega liga={liga} cal={cal} color={color} /></section> : null}
+          {Pc.svs.length ? <section className="evp-bloque evp-cuando-pc"><h2 className="evp-h2">Cuándo suele competir</h2><CuandoJuega liga={liga} cal={cal} color={color} /></section> : null}
         </aside>
       </div>
       {/* 🏆 con algún campeón y no con alguna llave (18/11/2026): `Campeones` sólo dibuja las que tienen, y con llaves sin
@@ -1685,7 +1685,7 @@ export function Eventos({ liga, vivoL, dia: diaRuta, avisos }) {
       {(() => {
         const Dc = comoDatos(liga);
         return Pc.todos.length >= 5 || Dc.fs.length || Dc.os.length || Pc.svs.length ? (
-          <section className="sec evp-como-sec"><div className="sec-t"><h2>Cuándo se juega</h2><a href="#/guia">La guía <Ico n="flecha" t={16} /></a></div>
+          <section className="sec evp-como-sec"><div className="sec-t"><h2>Cuándo se compite</h2><a href="#/guia">La guía <Ico n="flecha" t={16} /></a></div>
             <div className="evp-cuando2"><Calor liga={liga} cal={cal} /><ComoTiles liga={liga} cal={cal} color={color} /></div>
           </section>
         ) : null;

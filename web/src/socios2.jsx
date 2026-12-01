@@ -319,7 +319,7 @@ export function Socios({ liga }) {
     { l: 'Servidores', v: svs.length, c: porTier.length ? lista(porTier.map(([t, n]) => n + ' en Tier ' + t)) : 'cada uno con sus eventos' },
     // «sumados»: la misma persona en dos servidores cuenta dos veces (la Liga en números, abajo, cuenta personas)
     { l: 'En sus Discord', v: num(enDiscord), em: 'miembros', c: 'sumados: la misma persona cuenta en cada uno' },
-    { l: 'Jugaron la ' + liga.temp, v: num(raperos), em: 'raperos', c: 'de todos los servidores' },
+    { l: 'Compitieron en la ' + liga.temp, v: num(raperos), em: 'raperos', c: 'de todos los servidores' },
     maxM > 1 ? { l: 'El multiplicador más alto', v: mult(maxM), em: conMax.length > 2 ? conMax.length + ' servidores' : lista(conMax), c: 'esta semana, sobre los puntos de sus eventos' } : null,
   ].filter(Boolean);
   const guerra = <Guerra liga={liga} mm={M} ant={ant} ir={ir} />;
@@ -378,7 +378,7 @@ export function Socios({ liga }) {
         <a className="sk-sumar-tira" href="#/socios/sumar">
           <span className="sk-sumar-tx">
             <b>¿Tienes un servidor de freestyle?</b>
-            <span>Debuta en el Tier 3 y asciende jugando: tus eventos suman a la misma tabla que los de estos servidores.</span>
+            <span>Debuta en el Tier 3 y asciende compitiendo: tus eventos suman a la misma tabla que los de estos servidores.</span>
             <span className="sk-sumar-l" aria-hidden="true">{svs.map((s) => <img key={s.sv} alt="" src={liga.logo(s.sv)} />)}</span>
           </span>
           <span className="btn verde">Suma tu servidor →</span>
@@ -404,10 +404,10 @@ export function QueHaceElBot() {
       <div className="sk-bot-c si">
         <h3><Ico n="ok" t={18} /> Lo que hace el bot</h3>
         <ul>
-          <li><b>Lee los anuncios y las llaves</b>, para cargar cada evento solo; y mientras se juega uno, mira quién está en la llamada.</li>
+          <li><b>Lee los anuncios y las llaves</b>, para cargar cada evento solo; y mientras se disputa uno, mira quién está en la llamada.</li>
           <li><b>Crea la invitación de la Liga</b>, para que la gente llegue a tu servidor y a tus inscripciones.</li>
           <li><b>Pone las marcas de la Liga en el apodo</b> de tu gente: su #N y la sigla de su crew. Lo apaga un admin para todo el servidor con /settings, y cada uno elige su estilo con /apodo.</li>
-          <li><b>Si lo prendes con /settings</b>, cuenta tu evento en tu chat mientras se juega (la llave, cada ronda, la final y el campeón) y avisa los cambios de rango en el canal que elijas. Nombra a los raperos sin hacer sonar a nadie.</li>
+          <li><b>Si lo prendes con /settings</b>, cuenta tu evento en tu chat mientras se disputa (la llave, cada ronda, la final y el campeón) y avisa los cambios de rango en el canal que elijas. Nombra a los raperos sin hacer sonar a nadie.</li>
           <li><b>Si lo prendes con /antiraid</b> (sólo el dueño): un escudo de AutoMod contra el spam, las menciones masivas y los links de otros servidores, una alarma si entra mucha gente de golpe, la vigilancia del staff y un botón de pánico. Avisa con botones y decide tu staff.</li>
         </ul>
       </div>

@@ -420,3 +420,25 @@
 .rls-bv-sh .rls-cl-th{background:#0E0E11}
 .rls-bv-sh .rls-bv-po{width:100%;height:100%;object-fit:cover;display:block}
 .rls-bv.cel{display:grid;gap:12px;max-height:min(78dvh,640px);overflow:auto;--rls-cl-th:130px}
+
+/* ⏯️ LA BARRA DE CONTROLES (01/12/2026, Trelok: «reproducción estilo reproductor de YouTube»). DEBAJO del video, nunca encima
+   (la regla de arriba: nada nuestro delante del reproductor): el video se achica lo que mide la barra. Ver `Controles` */
+.rls-ctl{display:flex;align-items:center;gap:6px;padding:0 6px;box-sizing:border-box;background:#0B0C0E;color:#F6F6F6;z-index:3}
+.rls-ctl.cel{position:absolute;border:2px solid #2A2A2E;border-top:0;border-radius:0 0 4px 4px}
+.rls-ctl.pc{position:absolute;left:0;right:0;bottom:0;height:40px;border-top:2px solid #2A2A2E}
+.rls-pc-video.con-ctl:not(.hz){aspect-ratio:auto;width:calc((var(--rls-alto) - 44px) * 9 / 16 + 4px)}
+.rls-pc-video.con-ctl:not(.hz) .rls-ytcaja{bottom:40px}
+.rls-pc-video.hz .rls-ctl.pc{position:relative;flex:none;margin-top:-14px;border:2px solid #2A2A2E;border-top:0}
+.rls-ctl-b{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:4px;background:none;color:inherit;cursor:pointer}
+.rls-ctl-b:hover{background:#1C1D21}
+.rls-ctl-b:focus-visible,.rls-ctl input:focus-visible{outline:2px solid #29B298;outline-offset:1px}
+.rls-ctl input[type=range]{margin:0;height:24px;accent-color:#F6F6F6;background:transparent;cursor:pointer}
+.rls-ctl input[type=range]:disabled{opacity:.4;cursor:default}
+.rls-ctl-t{flex:1 1 auto;min-width:40px;width:0}
+.rls-ctl-v{flex:none;width:0;opacity:0;transition:width .15s ease-out,opacity .15s ease-out}
+/* el volumen se abre al pasar por la barra o al llegar con el teclado, como en YouTube: cerrado deja la línea del tiempo ancha */
+.rls-ctl:hover .rls-ctl-v,.rls-ctl-v:focus-visible{width:64px;opacity:1}
+@media (prefers-reduced-motion:reduce){.rls-ctl-v{transition:none}}
+.rls-ctl-h{flex:none;font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#C9C9C4;white-space:nowrap}
+.rls-ctl-h i{font-style:normal;color:#8C8C92}
+@media (max-width:599.98px){.rls-ctl-v{display:none}}

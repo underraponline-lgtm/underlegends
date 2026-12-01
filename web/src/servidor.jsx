@@ -59,7 +59,7 @@ export function MesSv({ liga, sv, enc }) {
     <Sec id="sv-mes" titulo="MES AWARDS" enlace="El Salón de la fama" href="#/salon" extra="negra sf-mes">
       {ab ? <Franja liga={liga} enc={enc} S={S} sv={sv} modo={ab.votando ? 'vota' : 'nominados'} />
         : espera ? <Franja liga={liga} enc={enc} S={S} sv={sv} modo="espera" propio /> : null}
-      <p className="ma-como">Los nominados salen de lo que se jugó en {sigla} cada mes. {QUIEN_VOTA(sigla, ab ? ab.nombre : '')} Una vez por
+      <p className="ma-como">Los nominados salen de lo que se disputó en {sigla} cada mes. {QUIEN_VOTA(sigla, ab ? ab.nombre : '')} Una vez por
         categoría, y se puede cambiar hasta que cierra. El ganador se lleva su insignia{premio} y su lugar en esta página.</p>
       {ab ? <CatsSv liga={liga} enc={enc} S={S} sv={sv} m={ab} votando={ab.votando} /> : null}
       {hist.length ? (

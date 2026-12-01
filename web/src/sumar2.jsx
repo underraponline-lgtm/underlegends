@@ -121,8 +121,8 @@ function Marcador({ liga, svs }) {
   const filas = [
     ['Servidores socios', svs.length],
     com.personas ? ['Personas en sus Discords', com.personas] : null,
-    liga.d.gente ? ['Raperos que jugaron', liga.d.gente] : null,
-    ['Eventos jugados', svs.reduce((t, s) => t + (s.ev || 0), 0)],
+    liga.d.gente ? ['Raperos que compitieron', liga.d.gente] : null,
+    ['Eventos disputados', svs.reduce((t, s) => t + (s.ev || 0), 0)],
   ].filter(Boolean);
   return (
     <div className="stv-marc" aria-label="La Liga hoy" style={{ gridTemplateRows: 'auto repeat(' + filas.length + ',1fr)' }}>
@@ -245,7 +245,7 @@ function Tabla({ liga, svs, reglas, alMide }) {
           );
         })}
       </div>
-      <p className="stv-ley"><span><b>Ev.</b> eventos en la {liga.tempLarga.toLowerCase().replace(/^t/, 'T')}</span><span className="no-cel"><b>Raperos</b> los que jugaron ahí</span>
+      <p className="stv-ley"><span><b>Ev.</b> eventos en la {liga.tempLarga.toLowerCase().replace(/^t/, 'T')}</span><span className="no-cel"><b>Raperos</b> los que compitieron ahí</span>
         <span><b>Puntos</b> lo que hizo su gente</span><span className="no-cel"><b>Semana</b> su multiplicador de esta semana</span></p>
     </section>
   );
@@ -286,7 +286,7 @@ function Debut({ liga }) {
         ) : null}
         {ll ? (
           <a className="stv-tile negra alta" href={'#/llave/' + ll.L.n}>
-            <h3>La llave, en vivo</h3><p>El cuadro se arma solo mientras se juega, y a quien tiene la campana le avisa cuando le toca.</p>
+            <h3>La llave, en vivo</h3><p>El cuadro se arma solo mientras se disputa, y a quien tiene la campana le avisa cuando le toca.</p>
             <div className="stv-llave">
               {ll.cuartos.length ? <><span className="rt">Cuartos</span><div className="r">{ll.cuartos.slice(0, 4).map((b, i) => <Cruce b={b} key={i} />)}</div></> : null}
               <span className="rt">Semifinales</span><div className="r">{ll.semis.slice(0, 2).map((b, i) => <Cruce b={b} key={i} />)}</div>
@@ -428,7 +428,7 @@ export function SumaTuServidor({ liga }) {
               <a className="stv-miga" href="#/socios">‹ Socios</a>
               <span className="tag" style={{ width: 'fit-content' }}>Suma tu servidor</span>
               <h1 className="stv-h1">Tu servidor, en la <em>tabla</em> de la Liga</h1>
-              <p className="stv-baj">Debuta en el Tier 3 y asciende jugando: tus eventos suman a la misma tabla que los de los {svs.length} socios.</p>
+              <p className="stv-baj">Debuta en el Tier 3 y asciende compitiendo: tus eventos suman a la misma tabla que los de los {svs.length} socios.</p>
               <div className="stv-acc">
                 <BotonBot />
                 <a className="btn stv-bor" href={DLX} target="_blank" rel="noopener noreferrer">Escribirle a <span className="stv-at">@itsdlx</span> ↗</a>

@@ -77,9 +77,9 @@ function guardarVisto(n) { try { W.localStorage.setItem(VISTO, String(n)); } cat
 const ERR_LLEGO = {
   propio: ['Ése es tu propio link', 'Pásaselo a alguien que todavía no esté en la Liga.', 'Ir al Inicio', '#/'],
   no_nuevo: ['Ya estabas en la Liga', 'Las invitaciones son para quien llega por primera vez. Lo tuyo sigue igual.', 'Ir al Inicio', '#/'],
-  cuenta_nueva: ['Tu cuenta de Discord es muy nueva', 'Para una invitación tiene que tener 30 días o más. Igual puedes entrar y jugar.', 'Ver los eventos', '#/eventos'],
-  link_vencido: ['Ese link ya no está abierto', 'Pídele uno nuevo a quien te invitó. Igual puedes entrar y jugar.', 'Ver los eventos', '#/eventos'],
-  lleno: ['Llegó al tope de invitados', 'Su talonario ya está completo. Igual puedes entrar y jugar.', 'Ver los eventos', '#/eventos'],
+  cuenta_nueva: ['Tu cuenta de Discord es muy nueva', 'Para una invitación tiene que tener 30 días o más. Igual puedes entrar y competir.', 'Ver los eventos', '#/eventos'],
+  link_vencido: ['Ese link ya no está abierto', 'Pídele uno nuevo a quien te invitó. Igual puedes entrar y competir.', 'Ver los eventos', '#/eventos'],
+  lleno: ['Llegó al tope de invitados', 'Su talonario ya está completo. Igual puedes entrar y competir.', 'Ver los eventos', '#/eventos'],
   // 🔑 la sesión vencida tiene arreglo (18/11/2026): caía en el genérico «No pude anotar la invitación» con «Ver los
   // eventos», y la salida es volver a entrar. Sin dirección (`''`): el botón es «Entrar con Discord» (`accion.entrar`)
   sin_sesion: ['Entra de nuevo con Discord', 'Tu sesión se cerró: entra otra vez y la invitación se anota sola.', 'Entrar con Discord', ''],
@@ -172,9 +172,9 @@ function Llegaste({ liga, dc, rp }) {
           </div>
           <div className="rl-caja">
             <b>Empiezas en {piso}</b>
-            <small>{et ? 'Juegas un evento y entras en ' + piso + ', la piedra de quien recién empieza: tu ELO de temporada sube ganando batallas contra gente de tu área y la piedra se mira cada lunes.'
-              : elo ? 'Juegas un evento y entras en ' + piso + ', la piedra de quien recién empieza: tu ELO sube ganando batallas 1v1 y la piedra se mira cada lunes.'
-              : 'Juegas un evento y entras en Sexta, la división de quien recién empieza: compites con gente de tu nivel y los primeros de cada grupo suben cada lunes.'}</small>
+            <small>{et ? 'Compites en un evento y entras en ' + piso + ', la piedra de quien recién empieza: tu ELO de temporada sube ganando batallas contra gente de tu área y la piedra se mira cada lunes.'
+              : elo ? 'Compites en un evento y entras en ' + piso + ', la piedra de quien recién empieza: tu ELO sube ganando batallas 1v1 y la piedra se mira cada lunes.'
+              : 'Compites en un evento y entras en Sexta, la división de quien recién empieza: compites con gente de tu nivel y los primeros de cada grupo suben cada lunes.'}</small>
             <span className="rl-divs" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <i key={i} className={i === 5 ? 'on' : ''} />)}</span>
           </div>
           {prox.length ? (
@@ -356,7 +356,7 @@ function Talonario({ liga, R }) {
       </ol>
       {R ? <p className="rf-nota">Y por cada uno que cuenta: <b>{num(R.pdt)} Puntos de Tienda</b> y <b>{num(R.xp)} XP del Pase</b>. A quien llega, {num(R.bien)} de bienvenida.
         {/* 🥇 el padrino (20/11/2026, Dlx: «250 PdT y un Drop»): cuando tu invitado juega su primer evento (`refJugo()`) */}
-        {R.jugo ? <> Y cuando juega su primer evento: <b>{num(R.jugo)} Puntos de Tienda más y un Drop</b>.</> : null}</p> : null}
+        {R.jugo ? <> Y cuando compite en su primer evento: <b>{num(R.jugo)} Puntos de Tienda más y un Drop</b>.</> : null}</p> : null}
     </section>
   );
 }

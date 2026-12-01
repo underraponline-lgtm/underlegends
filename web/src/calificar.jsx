@@ -39,7 +39,7 @@ export default function Calificar({ ev, nombre }) {
   };
   return (
     <section className="cal" aria-label={'Califica ' + (nombre || 'este evento')}>
-      <div className="cal-t"><b>¿Qué tal estuvo?</b><small>Jugaste este evento: califícalo de 1 a 5{d.nota ? '' : ' y te llevas un Drop'}. Tu nota no la ve nadie: al servidor le llega el promedio.</small></div>
+      <div className="cal-t"><b>¿Qué tal estuvo?</b><small>Competiste en este evento: califícalo de 1 a 5{d.nota ? '' : ' y te llevas un Drop'}. Tu nota no la ve nadie: al servidor le llega el promedio.</small></div>
       <div className="cal-e" role="radiogroup" aria-label="Tu nota">
         {[1, 2, 3, 4, 5].map((n) => (
           <button key={n} type="button" role="radio" aria-checked={d.nota === n} disabled={ocup} className={n <= (d.nota || 0) ? 'on' : ''}

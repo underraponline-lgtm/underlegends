@@ -212,7 +212,7 @@ export function PerfilSv({ liga, sv, enc }) {
   const meta = (mm.metas || {})[sv];
   const va = (mm.meta_va || {})[sv] || 0;
   const semana = [];
-  if (g && g.sv === sv) semana.push(['DORADO ×3', limpio(g.n) + ' · ' + (utc(g.t) <= liga.ahora ? 'se juega ahora' : liga.dia(g.t))]);
+  if (g && g.sv === sv) semana.push(['DORADO ×3', limpio(g.n) + ' · ' + (utc(g.t) <= liga.ahora ? 'se disputa ahora' : liga.dia(g.t))]);
   if (par) semana.push(['GUERRA', 'contra ' + siglaDe(par[0] === sv ? par[1] : par[0]) + ': gana el que más puntos hace por persona']);
   if (meta) semana.push(['META', va + ' de ' + meta + ' personas' + (va >= meta ? ' · cumplida' : ''), Math.min(100, Math.round((100 * va) / meta))]);
   const otros = Object.values(liga.svs).filter((o) => o.sv !== sv).sort((a, b) => (b.pts || 0) - (a.pts || 0));
@@ -366,7 +366,7 @@ function Escalera({ T, id }) {
         {sube ? <span className="ent-sig" aria-label={pct + '% de lo que pide ' + T.nombres[sig]}><b>{T.nombres[sig]}</b><small>{num(pts)} de {num(sube)}</small></span>
           : <span className="ent-sig"><small>El tier más alto</small></span>}
       </div>
-      {sube ? <p className="ent-nota">Para subir: {num(sube)} puntos en la semana{juegan > 1 ? ' y que jueguen ' + juegan + ' de la crew' : ''}.
+      {sube ? <p className="ent-nota">Para subir: {num(sube)} puntos en la semana{juegan > 1 ? ' y que compitan ' + juegan + ' de la crew' : ''}.
         {baja ? <> Con menos de {num(baja)}, baja a {T.nombres[n - 1]}.</> : null}</p>
         : baja ? <p className="ent-nota">Con menos de {num(baja)} puntos en la semana, baja a {T.nombres[n - 1]}.</p> : null}
       <p className="ent-nota">{n >= T.tarjeta ? 'La crew tiene desbloqueada su tarjeta personalizable.' : 'En ' + T.nombres[T.tarjeta] + ' se desbloquea la tarjeta de la crew.'}</p>
@@ -439,7 +439,7 @@ export function PaginaCrew({ liga, id }) {
           <div className="ent-col">
             <h3 className="ent-h">Su gente<small>{gente.length}</small></h3>
             {jugaron.length ? <Gente liga={liga} gente={jugaron} roles={roles} pend={pend} conFlag /> : null}
-            {[['Todavía no jugaron la temporada', sinJugar]].map(([t, xs]) => (xs.length ? (
+            {[['Todavía no compitieron en la temporada', sinJugar]].map(([t, xs]) => (xs.length ? (
               <div className="ent-sin" key={t}>
                 <span className="ent-sin-t">{t} · {xs.length}</span>
                 <ul>{xs.map((f) => (
@@ -449,7 +449,7 @@ export function PaginaCrew({ liga, id }) {
                 ))}</ul>
               </div>
             ) : null))}
-            {!gente.length ? <p className="pronto-p">Todavía nadie de la crew jugó la temporada.</p> : null}
+            {!gente.length ? <p className="pronto-p">Todavía nadie de la crew compitió en la temporada.</p> : null}
           </div>
         </div>
       </section>
@@ -531,8 +531,8 @@ export function PaginaPais({ liga, cc: cc0 }) {
       ) : null}
       {/* la tabla trae a los primeros de la Liga: el número de gente del país puede ser más grande que su lista */}
       <Sec id="ent-gente" extra="ent-papel" titulo={'Todo ' + nom} bajada={!gente.length ? null
-        : gente.length >= n ? (n === 1 ? 'El único rapero de ' + nom + ' que jugó la temporada.' : 'El puesto dentro de ' + nom + ', de los ' + raperos(n) + ' que jugaron la temporada.')
-          : (gente.length === 1 ? 'Quien' : 'Los ' + num(gente.length) + ' que') + ' entra' + (gente.length === 1 ? '' : 'n') + ' entre los ' + num(tope) + ' primeros de la Liga, de ' + raperos(n) + ' de ' + nom + ' que jugaron la temporada.'}>
+        : gente.length >= n ? (n === 1 ? 'El único rapero de ' + nom + ' que compitió en la temporada.' : 'El puesto dentro de ' + nom + ', de los ' + raperos(n) + ' que compitieron en la temporada.')
+          : (gente.length === 1 ? 'Quien' : 'Los ' + num(gente.length) + ' que') + ' entra' + (gente.length === 1 ? '' : 'n') + ' entre los ' + num(tope) + ' primeros de la Liga, de ' + raperos(n) + ' de ' + nom + ' que compitieron en la temporada.'}>
         {gente.length > 3 ? (
           <div className="rka-pes" role="tablist" aria-label={'Qué ver de ' + nom}>
             {[['tabla', 'La tabla', gente.length], ['sv', 'Por servidor', 0]].map(([id, t, c]) => (
@@ -542,7 +542,7 @@ export function PaginaPais({ liga, cc: cc0 }) {
         ) : null}
         {gente.length && pt === 'sv' ? <PorServidor liga={liga} base={gente} numero={numP} cfg={{}} yoK={liga.yo ? liga.yo.k : ''} />
           : gente.length ? <Gente liga={liga} gente={gente} tarjetas={gente.length <= 4} colOvr={'OVR ' + String(liga.temp || 'T1').toUpperCase()} />
-          : <p className="pronto-p">{n === 1 ? 'De ' + nom + ' jugó 1 rapero' : 'De ' + nom + ' jugaron ' + raperos(n)} esta temporada, y todavía nadie entra entre los {num(tope)} primeros de la Liga.</p>}
+          : <p className="pronto-p">{n === 1 ? 'De ' + nom + ' compitió 1 rapero' : 'De ' + nom + ' compitieron ' + raperos(n)} esta temporada, y todavía nadie entra entre los {num(tope)} primeros de la Liga.</p>}
       </Sec>
       {crews.length ? (
         <Sec id="ent-crews" titulo={'Sus crews'}>

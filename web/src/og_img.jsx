@@ -314,7 +314,7 @@ function DibujoPerfil({ m, temp }) {
         <div className="oi-panel">
           <span className="oi-ic">Su forma · {m.forma.length === 1 ? 'la última' : 'las últimas ' + m.forma.length}</span>
           {m.forma.length ? <div className="oi-forma">{m.forma.map(([t, c], i) => <span key={i} className={c}>{t}</span>)}</div>
-            : <div className="oi-vacio oi-sub"><b>Sin eventos</b>Todavía no jugó esta temporada.</div>}
+            : <div className="oi-vacio oi-sub"><b>Sin eventos</b>Todavía no compitió esta temporada.</div>}
           <span className="oi-sub">{m.oro} {m.oro === 1 ? 'título' : 'títulos'} · {m.seg} {m.seg === 1 ? 'final' : 'finales'}</span>
         </div>
         {m.noche ? (

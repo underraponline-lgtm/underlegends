@@ -49,9 +49,9 @@ const IR = { 'sp-vuelven': 'Ver quién vuelve', 'sp-cuando': 'Ver cuándo', 'sp-
 // lo que trae el panel, para quien todavía no entró
 const TRAE = [['copa', 'Su puntaje', 'De 0 a 100 con las últimas 4 semanas: lo que mira la Liga para el nivel de cada socio.'],
   ['brote', 'Lo que conviene', 'Qué días juntan más gente, qué días la Liga está llena y cómo vienes.'],
-  ['fuego', '¿Vuelve tu gente?', 'Cuántos de los que debutan contigo vuelven a jugar, y a quién invitar.'],
+  ['fuego', '¿Vuelve tu gente?', 'Cuántos de los que debutan contigo vuelven a competir, y a quién invitar.'],
   ['reloj', 'Cuándo hay actividad', 'Tu gente por evento, día por día y por franja del día.'],
-  ['seguir', 'Su gente', 'Los raperos y las crews que más juegan en tu servidor.'],
+  ['seguir', 'Su gente', 'Los raperos y las crews que más compiten en tu servidor.'],
   ['perfil', 'Las visitas', 'Cuánta gente abre la página de tu servidor, día por día.'],
   ['engranaje', 'Los ajustes del bot', 'Los de /settings y dos más: el bot en vivo, los avisos y dónde se usa /card.']];
 
@@ -122,7 +122,7 @@ function Vuelven({ v }) {
       <div className="sp-vu-col">
         {hay ? (
           <>
-            <p className="sp-vu-num"><b>{mio}<small> %</small></b><span>{num(v.v)} de los {num(v.n)} que debutaron en tu servidor {v.v === 1 ? 'jugó' : 'jugaron'} otro evento en los 14 días siguientes.</span></p>
+            <p className="sp-vu-num"><b>{mio}<small> %</small></b><span>{num(v.v)} de los {num(v.n)} que debutaron en tu servidor {v.v === 1 ? 'compitió en' : 'compitieron en'} otro evento en los 14 días siguientes.</span></p>
             <Barras xs={[['Tu servidor', mio, true], ['Toda la Liga', pc(L.v, L.n)]]} />
           </>
         ) : <p className="sp-vacio">{v.n === 0 ? 'Todavía nadie' : v.n === 1 ? 'Todavía una sola persona' : 'Todavía ' + num(v.n) + ' personas'} con sus 14 días cumplidos: con {MIN_VUELVEN} ya sale tu porcentaje.</p>}
@@ -133,7 +133,7 @@ function Vuelven({ v }) {
               ['No hay otro', pc(s2[0], s2[1]), false, num(s2[0]) + ' de ' + num(s2[1])]]} />
           </>
         ) : null}
-        {v.v ? <p className="sp-nota">De los que volvieron: {num(v.aca)} acá y {num(v.otro)} en otro servidor de la Liga. Es una comparación, no una prueba: en los servidores que juegan más seguido también hay gente más metida.</p> : null}
+        {v.v ? <p className="sp-nota">De los que volvieron: {num(v.aca)} acá y {num(v.otro)} en otro servidor de la Liga. Es una comparación, no una prueba: en los servidores que compiten más seguido también hay gente más metida.</p> : null}
       </div>
       {hay ? (
         <div className="sp-vu-col">
@@ -143,7 +143,7 @@ function Vuelven({ v }) {
       ) : null}
       {lista.length ? (
         <div className="sp-vu-col sp-vu-inv">
-          <h3 className="sp-h">Para invitar <small>jugaron una vez acá y no volvieron{v.sin_n > lista.length ? ': ' + num(v.sin_n) + ' en 30 días, los más recientes' : ''}</small></h3>
+          <h3 className="sp-h">Para invitar <small>compitieron una vez acá y no volvieron{v.sin_n > lista.length ? ': ' + num(v.sin_n) + ' en 30 días, los más recientes' : ''}</small></h3>
           <ol className={'sp-lista sp-inv' + (lista.length > 3 ? ' dos' : '')} style={{ '--filas': Math.ceil(lista.length / 2) }}>{lista.map(([n, k, d]) => (
             <li key={k}><a href={'#/r/' + encodeURIComponent(k)}>{limpio(n)}</a><span className="sp-dat">{d === 1 ? 'ayer' : 'hace ' + d + ' días'}</span></li>
           ))}</ol>
@@ -247,7 +247,7 @@ function SuGente({ p }) {
     <div className="sp-gente">
       {cs.length ? (
         <div>
-          <h3 className="sp-h">Sus crews <small>las que más juegan acá</small></h3>
+          <h3 className="sp-h">Sus crews <small>las que más compiten acá</small></h3>
           <ol className="sp-crews">{cs.map(([id, n, cuantos, pts], i) => (
             <li key={id}><a href={'#/crew/' + encodeURIComponent(id)}>
               <span className="sp-pos">{i + 1}</span><b>{limpio(n)}</b>
@@ -256,7 +256,7 @@ function SuGente({ p }) {
         </div>
       ) : null}
       <div>
-        <h3 className="sp-h">Sus raperos <small>{num(p.gente_total || rs.length)} jugaron en tu servidor: los que más puntos hicieron acá</small></h3>
+        <h3 className="sp-h">Sus raperos <small>{num(p.gente_total || rs.length)} compitieron en tu servidor: los que más puntos hicieron acá</small></h3>
         <ol className={'sp-lista' + (rs.length > 5 ? ' dos' : '')} style={{ '--filas': Math.ceil(rs.length / 2) }}>{rs.map(([n, k, ev, pts, oro], i) => (
           <li key={k}>
             <span className="sp-pos">{i + 1}</span>
@@ -459,7 +459,7 @@ function Ajustes({ sv, tier }) {
         {(j.ligas || []).length ? (
           <fieldset>
             <legend>Las batallas de tus ligas</legend>
-            <Fila label t={(j.ligas || []).length > 1 ? 'Todas tus ligas' : j.ligas[0].n} sello={sello === 'ligas'} ayuda="Cada batalla de tus ligas mientras se juega, con su VS.">
+            <Fila label t={(j.ligas || []).length > 1 ? 'Todas tus ligas' : j.ligas[0].n} sello={sello === 'ligas'} ayuda="Cada batalla de tus ligas mientras se disputa, con su VS.">
               <select value={c.ligas || ''} disabled={ocup} onChange={(e) => cambiar('ligas', e.target.value)}>
                 <option value="">{c.vivo ? 'Donde cuenta cómo va el evento (' + nombre(c.vivo) + ')' : 'Donde cuenta cómo va el evento'}</option>
                 {cs.map((k) => <option key={k.id} value={k.id}>{'#' + k.n + (k.cat ? ' · ' + k.cat : '')}</option>)}
@@ -728,7 +728,7 @@ function mapaDe(cal, sv) {
 function MapaHoras({ mp }) {
   return (
     <section className="cz-caja cz-mapa-caja">
-      <h3 className="cz-h">Cuándo juega tu gente <small>del {fechaCorta(mp.ini)} al {fechaCorta(mp.fin)} · hora del este</small></h3>
+      <h3 className="cz-h">Cuándo compite tu gente <small>del {fechaCorta(mp.ini)} al {fechaCorta(mp.fin)} · hora del este</small></h3>
       <div className="cz-mapa" role="img" aria-label={'Tus ' + mp.tot + ' eventos por día y hora. ' + mp.fuerte + mp.resto}>
         {mp.m.map((r, d) => (
           <Fragment key={d}>
@@ -1000,7 +1000,7 @@ function Servidor({ liga, x, svs, onSel, t, permisos }) {
             {tab === 'setlist' ? <>
               <Sec id="sp-agenda" titulo="Tus eventos" bajada="Anuncia un evento acá y sale en Eventos y en la campana, aunque el bot no lea el anuncio de tu canal.">
                 <AgendaStaff sv={x.sv} rol={x.rol} permisos={permisos} liga={liga} /></Sec>
-              {x.tier === 1 || x.tier === 2 ? <Sec id="sp-estilo" titulo="Tus eventos de estilo" bajada={x.tier === 2 ? 'Tu tier pide 1 por mes: marca uno de tus próximos eventos con un estilo de juego y quien lo juegue lo desbloquea o lo sube.' : 'Si quieres, marca uno de tus próximos eventos con un estilo de juego: quien lo juegue lo desbloquea o lo sube.'}>
+              {x.tier === 1 || x.tier === 2 ? <Sec id="sp-estilo" titulo="Tus eventos de estilo" bajada={x.tier === 2 ? 'Tu tier pide 1 por mes: marca uno de tus próximos eventos con un estilo de juego y quien compita en él lo desbloquea o lo sube.' : 'Si quieres, marca uno de tus próximos eventos con un estilo de juego: quien compita en él lo desbloquea o lo sube.'}>
                 <EstiloStaff sv={x.sv} rol={x.rol} permisos={permisos} liga={liga} /></Sec> : null}
               {pasados.length ? <Sec id="cz-pasados" titulo="Lo que ya tocaste" bajada="Tus últimos eventos y si el bot ya leyó su llave.">
                 <ol className="cz-bols">{pasados.map((c) => (
@@ -1019,14 +1019,14 @@ function Servidor({ liga, x, svs, onSel, t, permisos }) {
                   <li key={s1}><span>{String(i + 1).padStart(2, '0')}</span><p>{resaltar(s1)}</p>
                     {IR[irs[i]] && hay.has(irs[i]) && irs.indexOf(irs[i]) === i ? <button type="button" className="sp-ir" onClick={(e) => irA(e, irs[i])}>{IR[irs[i]]}</button> : null}</li>
                 ))}</ol></Sec> : null}
-              {sinCarta.length ? <Sec id="sp-sincarta" titulo={'Sin carta todavía · ' + sinCarta.length} bajada="Juegan en tu servidor y no se verificaron: salen «—» en el Ranking, no tienen tarjeta y no entran a los MES AWARDS. Es un paso: avísales.">
+              {sinCarta.length ? <Sec id="sp-sincarta" titulo={'Sin carta todavía · ' + sinCarta.length} bajada="Compiten en tu servidor y no se verificaron: salen «—» en el Ranking, no tienen tarjeta y no entran a los MES AWARDS. Es un paso: avísales.">
                 <SinCartaSv liga={liga} xs={sinCarta} /></Sec> : null}
-              {v.n != null ? <Sec id="sp-vuelven" titulo="¿Vuelve tu gente?" bajada={'De quienes jugaron su primer evento de la temporada en tu servidor' + (v.desde ? ', desde el ' + fechaCorta(v.desde) : '') + '. No cuenta a quien debutó hace menos de 14 días. Volver es otro evento, otro día, en cualquier servidor de la Liga.'}>
+              {v.n != null ? <Sec id="sp-vuelven" titulo="¿Vuelve tu gente?" bajada={'De quienes compitieron en su primer evento de la temporada en tu servidor' + (v.desde ? ', desde el ' + fechaCorta(v.desde) : '') + '. No cuenta a quien debutó hace menos de 14 días. Volver es otro evento, otro día, en cualquier servidor de la Liga.'}>
                 <Vuelven v={v} /></Sec> : null}
-              {p.retencion ? <Sec id="sp-ret" titulo="Tus nuevos, a 7, 30 y 90 días" bajada="De quienes debutaron en tu servidor, cuántos jugaron otro evento, otro día, en cualquier servidor de la Liga. Al lado, el promedio de los socios. Quien debutó hace menos días todavía no cuenta."><RetencionSocio r={p.retencion} /></Sec> : null}
+              {p.retencion ? <Sec id="sp-ret" titulo="Tus nuevos, a 7, 30 y 90 días" bajada="De quienes debutaron en tu servidor, cuántos compitieron en otro evento, otro día, en cualquier servidor de la Liga. Al lado, el promedio de los socios. Quien debutó hace menos días todavía no cuenta."><RetencionSocio r={p.retencion} /></Sec> : null}
               {(p.dias || []).length ? <Sec id="sp-cuando" titulo="Cuándo hay actividad" bajada="Cuánta gente juntan tus eventos cada día, y cuántos eventos tiene el resto de la Liga ese día: un día lleno compite por la misma gente.">
                 <Cuando p={p} /></Sec> : null}
-              {(p.semanas || []).some((w) => w[2]) ? <Sec id="sp-semanas" titulo="Semana a semana" bajada="Las participaciones de cada semana de la temporada, de lunes a domingo: cada rapero cuenta una vez por evento que juega. En verde agua, los que debutaban en la Liga en tu servidor.">
+              {(p.semanas || []).some((w) => w[2]) ? <Sec id="sp-semanas" titulo="Semana a semana" bajada="Las participaciones de cada semana de la temporada, de lunes a domingo: cada rapero cuenta una vez por evento que compite. En verde agua, los que debutaban en la Liga en tu servidor.">
                 <Semanas p={p} /></Sec> : null}
               {(p.raperos || []).length ? <Sec id="sp-gente" titulo="Su gente" bajada="Lo de cada uno en tu servidor, esta temporada."><SuGente p={p} /></Sec> : null}
               <Sec id="sp-visitas" titulo="Visitas a su página" bajada="Personas por día que abrieron la página de tu servidor, las últimas 4 semanas."><Visitas x={x} /></Sec>
@@ -1422,13 +1422,13 @@ function LlavesStaff({ sv, rol, permisos }) {
 // los DF suman, un nombre de tu liga y el campeón. La tabla no se edita: sale de las batallas. Lo aplica el ciclo
 // 🚫 por qué no cuenta una batalla y 🧮 por qué se suman puntos sueltos (`POR_NO_CUENTA` y `POR_PUNTOS` de bot/avisos.js,
 // 18/11/2026): los mismos que el Dashboard, cada uno de un caso que ya pasó
-const POR_NC_STAFF = [['exhibicion', 'una exhibición'], ['repetida', 'repetida'], ['otra_liga', 'de otra liga'], ['anulada', 'anulada'], ['no_se_jugo', 'no se jugó']];
+const POR_NC_STAFF = [['exhibicion', 'una exhibición'], ['repetida', 'repetida'], ['otra_liga', 'de otra liga'], ['anulada', 'anulada'], ['no_se_jugo', 'no se disputó']];
 const POR_PTS_STAFF = [['bono', 'Un bono'], ['penalizacion', 'Una penalización'], ['df', 'Un DF'], ['falta', 'Su tabla lo tiene y no sale de ninguna batalla'], ['otro', 'Otro']];
 const CAMBIO_TXT = (c) => {
   const d = c.dato || {};
   const par = d.a && d.b ? limpio(d.a) + ' vs ' + limpio(d.b) : 'esa batalla';
   return c.tipo === 'ganador' ? limpio(d.gana) + ' ganó ' + par + (d.como === 'replica' ? ', en réplica' : ', directo')
-    : c.tipo === 'invitado' ? limpio(d.quien) + ' jugó de invitado' + (d.bat ? ' en ' + par : ' en todas las suyas')
+    : c.tipo === 'invitado' ? limpio(d.quien) + ' compitió de invitado' + (d.bat ? ' en ' + par : ' en todas las suyas')
     : c.tipo === 'lado' ? 'En ' + par + ', «' + limpio(d.de) + '» era ' + limpio(d.es)
     : c.tipo === 'puntos' ? limpio(d.nombre) + ': ' + (d.pts > 0 ? '+' : '') + d.pts + ' · ' + ((POR_PTS_STAFF.find((x) => x[0] === d.por) || [])[1] || 'ajuste') + ' · ' + d.dia
     : c.tipo === 'no_cuenta' ? (d.a && d.b ? limpio(d.a) + ' vs ' + limpio(d.b) : 'Esa batalla') + ' no cuenta' + (d.por ? ': ' + ((POR_NC_STAFF.find((x) => x[0] === d.por) || [])[1] || '') : '')
@@ -1520,7 +1520,7 @@ export function LigasStaff({ sv, rol, permisos, lid0 = '' }) {
             <label><span>Y es</span>{campo('es', 'Por ejemplo: IVAN')}</label>
           </> : form.tipo === 'invitado' ? <>
             <label><span>Quién</span>{campo('quien', 'Como se llama en tu liga')}</label>
-            <p className="sp-ll-t">Jugó de invitado en tu liga (el 🎮 que no se puso): sus batallas siguen valiendo para su rival y él no entra a la tabla.
+            <p className="sp-ll-t">Compitió de invitado en tu liga (el 🎮 que no se puso): sus batallas siguen valiendo para su rival y él no entra a la tabla.
               Si fue invitado en una sola, usa «Corregir» en esa batalla.</p>
           </> : form.tipo === 'puntos' ? <>
             <label><span>Quién</span>{campo('nombre', 'Como se llama en tu liga')}</label>
@@ -1529,11 +1529,11 @@ export function LigasStaff({ sv, rol, permisos, lid0 = '' }) {
             <label><span>Por qué</span><select value={form.por} onChange={(e) => setForm(Object.assign({}, form, { por: e.target.value }))}>
               {POR_PTS_STAFF.map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label>
             <label><span>Día</span><input type="date" value={form.dia} onChange={(e) => setForm(Object.assign({}, form, { dia: e.target.value }))} /></label>
-            <p className="sp-ll-t">Sólo puntos, sin batalla: no suma jugadas ni ganadas.</p>
+            <p className="sp-ll-t">Sólo puntos, sin batalla: no suma disputadas ni ganadas.</p>
           </> : <>
             <label><span>Campeón</span><select value={form.c || ''} onChange={(e) => setForm(Object.assign({}, form, { c: e.target.value }))}>
               <option value="">Elige</option>{(L.tabla || []).map((f) => <option key={f[0]} value={f[0]}>{limpio(f[0])}</option>)}</select></label>
-            <p className="sp-ll-t">Cierra la temporada que se juega, como si lo anunciara tu servidor: sale en el Salón y la próxima batalla abre la siguiente.</p>
+            <p className="sp-ll-t">Cierra la temporada que se disputa, como si lo anunciara tu servidor: sale en el Salón y la próxima batalla abre la siguiente.</p>
           </>}
           <button type="button" className="btn verde" disabled={ocup} onClick={() => mandar(form, LISTO)}>Guardar</button>
         </div>
@@ -1723,7 +1723,7 @@ function AgendaStaff({ sv, rol, permisos, liga }) {
           <ul>{choques.slice(0, 3).map(({ p, t }) => (
             <li key={p.sv + t}><span>{nombreEv(p.nombre)}</span><small>{siglaDe(p.sv)} · {W.fmtHora ? W.fmtHora(new Date(t)) : ''} · empieza {cuantoAntes(t - ini)}</small></li>
           ))}</ul>
-          <small>Puedes anunciarlo igual. Si lo mueves, la gente puede jugar los dos.</small>
+          <small>Puedes anunciarlo igual. Si lo mueves, la gente puede competir los dos.</small>
         </div>
       ) : null}
       {xs.length ? <ol className="sp-lg-l">{xs.map((x) => (
@@ -1760,7 +1760,7 @@ function EstiloStaff({ sv, rol, permisos, liga }) {
     setOcup(true); setMsg('');
     pedirStaff(sv, 'estilo', accion, { id: clave, es }).then((x) => {
       setOcup(false);
-      if (x && x.ok) { setJ(x); setMsg(accion === 'marcar' ? 'Marcado: quien lo juegue gana ese estilo.' : 'Desmarcado.'); } else setMsg(errStaff(x));
+      if (x && x.ok) { setJ(x); setMsg(accion === 'marcar' ? 'Marcado: quien compita en él gana ese estilo.' : 'Desmarcado.'); } else setMsg(errStaff(x));
     });
   };
   return (

@@ -22,7 +22,7 @@ const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct
 const diaCorto = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || '')); return m ? +m[3] + ' ' + MES[+m[2] - 1] : ''; };
 const RESP = {
   semana: 'A esa persona ya la llamaron esta semana.', dia: 'Ya llamaste a 2 hoy. Mañana puedes de nuevo.',
-  no_es: 'Ya no está en tu lista.', activo: '¡Ya volvió a jugar!', discord: 'Discord no dejó publicarlo. Prueba en un rato.',
+  no_es: 'Ya no está en tu lista.', activo: '¡Ya volvió a competir!', discord: 'Discord no dejó publicarlo. Prueba en un rato.',
   apagado: 'Esto todavía no está prendido.', entrar: 'Entra con Discord para llamarlo.',
 };
 
@@ -91,8 +91,8 @@ function Fila({ liga, x, tipo, sin, yendo, llamar }) {
       <span className="rg-t">
         {tipo === 'rev'
           ? <><b>{limpio(x.nombre)}</b> te ganó en <b>{limpio(x.evento) || 'una llave'}</b>{ronda ? ' · ' + ronda : ''}{x.dia ? ' · ' + diaCorto(x.dia) : ''}</>
-          : <><b>{limpio(x.nombre)}</b> · {x.dias} días sin jugar</>}
-        <small>{tipo === 'rev' ? 'Hace ' + x.dias + ' días que no juega' : 'Tu crew lo espera'}</small>
+          : <><b>{limpio(x.nombre)}</b> · {x.dias} días sin competir</>}
+        <small>{tipo === 'rev' ? 'Hace ' + x.dias + ' días que no compite' : 'Tu crew lo espera'}</small>
       </span>
       <button type="button" className={'rg-b' + (x.ya ? ' ya' : '')} disabled={x.ya || sin || !!yendo} onClick={() => llamar(x.a, tipo)}>
         {x.ya ? 'Ya lo llamaron' : yendo === x.a ? 'Avisando…' : tipo === 'rev' ? '⚔️ ¿Revancha?' : '📣 Llámalo'}
@@ -116,7 +116,7 @@ export function Revancha({ liga }) {
   return (
     <section className="rg-caja" aria-label="Revanchas">
       {R.previa ? <span className="rg-prev">VISTA PREVIA</span> : null}
-      <h3>¿Revancha?<small>Te ganaron y hace 45 días o más que no juegan</small></h3>
+      <h3>¿Revancha?<small>Te ganaron y hace 45 días o más que no compiten</small></h3>
       <ul>{R.rev.map((x) => <Fila key={x.a} liga={liga} x={x} tipo="rev" sin={sin} yendo={L.yendo} llamar={L.llamar} />)}</ul>
       <p className="rg-pie">{pie(R, L.nota)}</p>
     </section>
@@ -134,7 +134,7 @@ export function CrewReclama({ liga, crewId }) {
   return (
     <section className="rg-caja rg-crew" aria-label="Tu crew te reclama">
       {R.previa ? <span className="rg-prev">VISTA PREVIA</span> : null}
-      <h3>Tu crew te reclama<small>{n === 1 ? '1 de tu crew no juega' : n + ' de tu crew no juegan'} hace 45 días</small></h3>
+      <h3>Tu crew te reclama<small>{n === 1 ? '1 de tu crew no compite' : n + ' de tu crew no compiten'} hace 45 días</small></h3>
       <ul>{R.crew.gente.map((x) => <Fila key={x.a} liga={liga} x={x} tipo="crew" sin={sin} yendo={L.yendo} llamar={L.llamar} />)}</ul>
       <p className="rg-pie">{pie(R, L.nota)}</p>
     </section>

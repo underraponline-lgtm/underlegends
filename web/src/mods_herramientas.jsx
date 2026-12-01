@@ -85,7 +85,7 @@ export function herramientasDe(partes, Q, deLiga) {
   }
   if (p === 'eventos') {
     if (owner) xs.push({ t: 'Marcar un evento de estilo', d: 'Abre un evento: sale «De estilo» arriba de sus datos', lapiz: '' });
-    if (corrige) xs.push({ t: 'Corregir una llave', d: 'Abre la llave de un evento jugado: un lápiz en cada batalla', lapiz: '' });
+    if (corrige) xs.push({ t: 'Corregir una llave', d: 'Abre la llave de un evento disputado: un lápiz en cada batalla', lapiz: '' });
   }
   if (p === 'publicaciones' && corrige) {
     xs.push({ t: 'Ocultar o fijar una publicación', d: 'En cada publicación: ocultarla del muro o ponerla de titular por 3 días', lapiz: '.om' });
@@ -98,7 +98,7 @@ export function herramientasDe(partes, Q, deLiga) {
     xs.push({ t: 'Entrar como su Líder', d: 'Los Ajustes, los rangos y los pedidos de cualquier crew', lapiz: '' });
   }
   if (p === 'competencias' && admin) {
-    xs.push({ t: 'Ver todas las llaves', d: 'La Copa y la Rapid enteras, también donde no juegas', lapiz: '' });
+    xs.push({ t: 'Ver todas las llaves', d: 'La Copa y la Rapid enteras, también donde no compites', lapiz: '' });
   }
   if ((p === 'tienda' || p === 'inventario') && owner) {
     xs.push({ t: 'Tener todo', d: 'Todas las piezas y efectos como tuyos, para probártelos', mod: ['prueba', true] });

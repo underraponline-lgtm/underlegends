@@ -29,5 +29,5 @@ export function useLibres(dc) {
   }, [!!dc]); // eslint-disable-line react-hooks/exhaustive-deps
   return dc ? LB.d : null;
 }
-export const ERR_LIBRE = { ya: 'Ya tienes una batalla libre pendiente con esa persona.', muchas: 'Tienes 3 batallas libres pendientes: juega o cancela una.',
-  hora: 'Esa hora ya no se puede: elige otra.', sin_perfil: 'Necesitas haber jugado para retar.', todavia: 'Todavía no es la hora de la batalla.' };
+export const ERR_LIBRE = { ya: 'Ya tienes una batalla libre pendiente con esa persona.', muchas: 'Tienes 3 batallas libres pendientes: compite o cancela una.',
+  hora: 'Esa hora ya no se puede: elige otra.', sin_perfil: 'Necesitas haber competido para retar.', todavia: 'Todavía no es la hora de la batalla.' };

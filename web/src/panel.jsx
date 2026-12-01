@@ -319,7 +319,7 @@ export function FilaRacha({ dc, R, liga, enc }) {
             </section>
           ) : primero === 'invita' ? (
             <section className="pn-racha invita">
-              <span className="pn-tx"><b>¿Juegas en la Liga?</b><small>Entra con Discord: tu racha, tus tarjetas y tu Pase</small></span>
+              <span className="pn-tx"><b>¿Compites en la Liga?</b><small>Entra con Discord: tu racha, tus tarjetas y tu Pase</small></span>
               <button type="button" className="btn verde chico" onClick={accion.entrar}>Entrar</button>
             </section>
           ) : pinta(primero)}
@@ -708,7 +708,7 @@ export function Batallas({ liga, dc }) {
           <div className="pn-horas">{horasLibres().map((h) => <button key={h} type="button" onClick={() => elegir(h)}>{cuando(h)}</button>)}</div>
           <div className="pn-elige-pie"><button type="button" className="pn-x" onClick={buscar}>Otro rival</button>
             <button type="button" className="pn-x" onClick={() => setFase('nada')}>Cancelar</button></div>
-          {msg ? <small className="pn-lb-msg" role="alert">{msg}</small> : <small className="pn-lb-nota">Le llega a su Inicio. Cuando la jueguen, cada uno dice quién ganó.</small>}</div>
+          {msg ? <small className="pn-lb-msg" role="alert">{msg}</small> : <small className="pn-lb-nota">Le llega a su Inicio. Cuando la disputen, cada uno dice quién ganó.</small>}</div>
       </section>
     );
   }
@@ -781,7 +781,7 @@ export function Batallas({ liga, dc }) {
       <Logros f={yoF} cls="izq" />
       <Logros f={p0.f} cls="der" />
       <dialog className="pn-pop pop-bat" ref={dlg} aria-label="Tus próximas batallas" onClick={(e) => { if (e.target === dlg.current) dlg.current.close(); }}>
-        <PopCab ico="cruce" t="Tus próximas batallas" sub={todas.length === 1 ? '1 por jugar' : todas.length + ' por jugar'} cerrar={() => dlg.current.close()} />
+        <PopCab ico="cruce" t="Tus próximas batallas" sub={todas.length === 1 ? '1 por disputar' : todas.length + ' por disputar'} cerrar={() => dlg.current.close()} />
         <ul className="pn-pop-l">{todas.map(fila)}</ul>
       </dialog>
     </section>
@@ -934,12 +934,12 @@ export function Vestuario({ liga, dc }) {
       <div className="pn-sin-in">
         <div className="pn-abre">{top.map((f, j) => <CartaFx key={f.k} k={f.k} data={{ 'data-o': j === 0 ? 0 : j === 1 ? 2 : 1 }} src={liga.cartaUrl(f.k, 'temporada')} />)}</div>
         <div className="pn-sin-tx"><b>Tus tarjetas</b>
-          <small>{dc ? 'Juega tu primer evento y entras al ranking: tu carta sale con el nivel 1 del Pase.' : 'Entra con Discord: acá van tus tarjetas, tus rankings y lo que te dicen.'}</small>
+          <small>{dc ? 'Compite en tu primer evento y entras al ranking: tu carta sale con el nivel 1 del Pase.' : 'Entra con Discord: acá van tus tarjetas, tus rankings y lo que te dicen.'}</small>
           {dc ? <a className="btn verde chico" href="#/eventos">Ver los próximos eventos</a> : <button type="button" className="btn verde chico" onClick={accion.entrar}>Entrar con Discord</button>}</div>
       </div>
         {/* 🔒 los cuatro de siempre, también acá (Dlx, 12/11/2026: «hay botones que desaparecen»): con candado y qué los abre.
             Sin cuenta llevan a entrar; con cuenta y sin jugar, a los eventos (el Inventario ya se puede mirar) */}
-        <nav className="pn-acc bloq" aria-label="Lo tuyo, cuando juegues">
+        <nav className="pn-acc bloq" aria-label="Lo tuyo, cuando compitas">
           <button type="button" onClick={dc ? () => { location.hash = '#/eventos'; } : accion.entrar}><Ico n="ranking" t={22} /><b>Estadísticas</b>
             <small>{dc ? 'Con tu primer evento' : 'Entra con Discord'}</small><Ico n="candado" t={14} /></button>
           {dc ? <a href="#/inventario"><Ico n="tarjetas" t={22} /><b>Inventario</b><small>Tus TAGs</small></a>
@@ -1010,7 +1010,7 @@ export function Vestuario({ liga, dc }) {
           ) : (
             <span className="pn-dice"><span className="pn-bot-av" aria-hidden="true">{bot[1]}</span>
               <b>{bot[0]}<span className="pn-tag-bot">bot</span><small>{fechaUlt ? '· ' + hace(fechaUlt) : ''}</small></b>
-              <p>{ll ? textoBot(ronda, limpio(ll.nombre)) : 'Todavía no jugaste en la ' + (liga.temp || 'T1') + '. ¿Te anotas al próximo?'}</p></span>
+              <p>{ll ? textoBot(ronda, limpio(ll.nombre)) : 'Todavía no competiste en la ' + (liga.temp || 'T1') + '. ¿Te anotas al próximo?'}</p></span>
           )}
           <a className="pn-resp" href={comTuyo ? '#/publicaciones/' + comTuyo.id : ll ? '#/publicaciones' : '#/eventos'}>{comTuyo || ll ? 'Responder' : 'Ver eventos'}</a>
           {ll && !ultArriba ? (
@@ -1070,7 +1070,7 @@ export function recomendarLiga(liga, ls, yoK) {
     if (yo.ovr && o) { d += Math.abs(yo.ovr - o) / 5; if (Math.abs(yo.ovr - o) < 8) por.push('nivel parecido (OVR ' + Math.round(o) + ')'); }
     if (yo.sc && s) d += Math.abs(yo.sc - s) / 5;
     d += dias * 0.4;
-    if (dias < 3) por.push(dias < 1 ? 'se jugó hoy' : 'activa esta semana');
+    if (dias < 3) por.push(dias < 1 ? 'se disputó hoy' : 'activa esta semana');
     const sv = (liga.T[yoK] || liga.yo || {}).sv;
     if (sv && L.sv === sv) { d -= 3; por.push('de tu servidor'); }
     if (!mejor || d < mejor.d) mejor = { L, d, por, n: gente.length };
@@ -1085,7 +1085,7 @@ function masJugada(liga, ls) {
     .sort((a, b) => (b.L.pend || 0) - (a.L.pend || 0) || a.dias - b.dias);
   const x = act[0];
   if (!x) return null;
-  return { L: x.L, n: x.n, por: [x.dias < 1 ? 'se jugó hoy' : x.dias < 3 ? 'activa esta semana' : 'activa', siglaDe(x.L.sv)] };
+  return { L: x.L, n: x.n, por: [x.dias < 1 ? 'se disputó hoy' : x.dias < 3 ? 'activa esta semana' : 'activa', siglaDe(x.L.sv)] };
 }
 export function PnMiLiga({ liga }) {
   const yo = liga.yo;
@@ -1119,10 +1119,10 @@ export function PnMiLiga({ liga }) {
         <span className="pn-ml-pos"><strong>#{m.i + 1}</strong><small>de {(m.L.tabla || []).length}</small></span>
         {/* «1 batalla» en singular y «se jugó HACE 3 h» (18/11/2026): `hace()` da sólo el lapso, y «se jugó 3 h» se leía
             como una duración */}
-        <small className="pn-ml-dato">{m.L.pend ? num(m.L.pend) + (Number(m.L.pend) === 1 ? ' batalla por jugar · ' : ' batallas por jugar · ') : ''}{m.L.ult_t ? <span className="pn-ml-hace">{'se jugó hace ' + hace(utc(m.L.ult_t).getTime())}</span> : ''}</small>
+        <small className="pn-ml-dato">{m.L.pend ? num(m.L.pend) + (Number(m.L.pend) === 1 ? ' batalla por disputar · ' : ' batallas por disputar · ') : ''}{m.L.ult_t ? <span className="pn-ml-hace">{'se disputó hace ' + hace(utc(m.L.ult_t).getTime())}</span> : ''}</small>
         <span className="pn-ml-m">
           <span><i>Puntos</i><b>{num(m.r[3] || 0)}</b></span>
-          <span><i>Jugadas</i><b>{num(m.r[1] || 0)}</b></span>
+          <span><i>Disputadas</i><b>{num(m.r[1] || 0)}</b></span>
           {ovrL ? <span><i>OVR</i><b>{ovrL[2]}</b></span> : <span><i>Ganadas</i><b>{num(m.r[2] || 0)}</b></span>}
         </span>
         <small className="pn-ml-ir">Ver la liga ›</small>
@@ -1135,7 +1135,7 @@ export function PnMiLiga({ liga }) {
   if (!rec) {
     return (
       <a className="pn-cu pn-ml" href="#/ligas">{cab('Ligas')}
-        <span className="pn-ml-n"><b>Todavía no juegas en ninguna</b><small>Las ligas de los servidores, con su tabla y sus fechas</small></span>
+        <span className="pn-ml-n"><b>Todavía no compites en ninguna</b><small>Las ligas de los servidores, con su tabla y sus fechas</small></span>
         <small className="pn-ml-ir">Ver las ligas ›</small></a>
     );
   }
@@ -1144,10 +1144,10 @@ export function PnMiLiga({ liga }) {
       {rec.L.fl ? <img className="pn-ml-fl" alt="" src={rec.L.fl} /> : null}
       {afiche(rec.L)}
       <div className="pn-ml-cab"><h4>Ligas</h4><em>{yo ? 'Para ti' : 'En juego'}</em></div>
-      <span className="pn-ml-n"><small>{yo ? 'Todavía no juegas en una liga. Te recomendamos:' : 'La que más se está jugando:'}</small><b>{limpio(rec.L.n)}</b>
+      <span className="pn-ml-n"><small>{yo ? 'Todavía no compites en una liga. Te recomendamos:' : 'La que más se está disputando:'}</small><b>{limpio(rec.L.n)}</b>
         <small>{siglaDe(rec.L.sv)} · {rec.n} raperos</small></span>
       {rec.por.length ? <span className="pn-ml-por">{rec.por.slice(0, 3).map((p) => <i key={p}>{p}</i>)}</span> : null}
-      <small className="pn-ml-dato">{rec.L.pend ? num(rec.L.pend) + (Number(rec.L.pend) === 1 ? ' batalla por jugar · ' : ' batallas por jugar · ') : ''}{rec.L.ult_t ? <span className="pn-ml-hace">{'se jugó hace ' + hace(utc(rec.L.ult_t).getTime())}</span> : ''}</small>
+      <small className="pn-ml-dato">{rec.L.pend ? num(rec.L.pend) + (Number(rec.L.pend) === 1 ? ' batalla por disputar · ' : ' batallas por disputar · ') : ''}{rec.L.ult_t ? <span className="pn-ml-hace">{'se disputó hace ' + hace(utc(rec.L.ult_t).getTime())}</span> : ''}</small>
       {/* quién va arriba en esa liga: las caras de su tabla, para saber contra quién te tocaría */}
       {(rec.L.tabla || []).length ? <span className="pn-ml-top">{rec.L.tabla.slice(0, 3).map((r, i) => {
         const k = (rec.L.ks || {})[r[0]] || '';
@@ -1242,7 +1242,7 @@ export function PnEventos({ liga, ancho = false }) {
     <a className={'pn-cu pn-ev' + (ancho ? ' ancho' : '')} href="#/eventos">
       <h4>Eventos{vivos.length ? <span className="pn-vivo">EN VIVO</span> : null}</h4>
       <div className="pn-ev-n"><span className="pn-n">{total}</span><small>esta semana</small></div>
-      {cubre ? <small className="pn-tuyos">jugaste <b>{jugaste}</b>{cubreP ? ' · la pasada ' + pasada : ''}</small> : null}
+      {cubre ? <small className="pn-tuyos">competiste en <b>{jugaste}</b>{cubreP ? ' · la pasada ' + pasada : ''}</small> : null}
       <div className="pn-barras" aria-label={'Eventos por día: ' + todos.join(', ')}>{todos.map((n, i) => (
         <i key={i} className={i < hoyI ? 'si' : i === hoyI ? 'hoy' : ''} style={{ height: (i <= hoyI ? Math.max(8, Math.round((100 * n) / max)) : 8) + '%' }}>
           {cubre && mios[i] ? <u style={{ height: Math.round((100 * Math.min(mios[i], n || 1)) / Math.max(1, n)) + '%' }} /> : null}</i>))}</div>

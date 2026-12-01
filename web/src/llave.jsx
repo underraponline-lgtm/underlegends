@@ -301,7 +301,7 @@ function AhoraVs({ ctx }) {
   const bs = sig && ctx.prin[sig[0]] ? ctx.prin[sig[0]].b[sig[1]] : null;
   const nom = (s) => partes(s).map((m) => { const f = ctx.fila(m); return f ? limpio(f.n) : sinBanderas(m).txt; }).join(' y ');
   return (
-    <section className="lk-ahora" aria-label={'Se juega ahora: ' + b[0].map(nom).join(' contra ')}>
+    <section className="lk-ahora" aria-label={'Se disputa ahora: ' + b[0].map(nom).join(' contra ')}>
       <span className="lk-ahora-t"><b>● AHORA</b> · {R.r}</span>
       <div className="lk-ahora-vs">
         {b[0].map((s, x) => [x ? <span key={'v' + x} className="lk-ahora-x" aria-hidden="true">VS</span> : null, <Grande key={x} ctx={ctx} b={b} s={s} />])}
@@ -828,7 +828,7 @@ function Batalla({ ctx, b, est, copa, style, altos, pasan, pos, ronda }) {
         <Resto ctx={ctx} b={b} xs={cp.x} ronda={ronda} alto={altos ? altos[altos.length - 1] : 0} /></>
         : ls.map((s, i) => <Lado key={i} ctx={ctx} b={b} s={s} copa={copa} alto={altos ? altos[i] : 0} pasa={!!pasan && pasan(s)} li={i} ronda={ronda} />)}
       {ls.length === 1 ? <div className="lk-l vac" style={altos ? { height: altos[1] } : undefined}><em>{b[1] ? 'pasa directo' : 'por definir'}</em></div> : null}
-      {!ls.length ? <><div className="lk-l vac" style={altos ? { height: altos[0] } : undefined}><em>{ctx.cerrada ? '—' : 'por jugarse'}</em></div>
+      {!ls.length ? <><div className="lk-l vac" style={altos ? { height: altos[0] } : undefined}><em>{ctx.cerrada ? '—' : 'por disputarse'}</em></div>
         <div className="lk-l vac" style={altos ? { height: altos[1] } : undefined}><em /></div></> : null}
     </div>
   );
@@ -1211,7 +1211,7 @@ function Funa({ ctx, L }) {
   }
   return (
     <div className="lk-funa">
-      <h3 className="lk-h">Fase de eliminación<small>{fs.length} raperos · {quedan === fs.length ? 'se juega' : 'quedan ' + quedan}</small></h3>
+      <h3 className="lk-h">Fase de eliminación<small>{fs.length} raperos · {quedan === fs.length ? 'se disputa' : 'quedan ' + quedan}</small></h3>
       <ul>
         {fs.map((x, i) => (
           <li key={i} className={x[1] ? 'cae' : ''}><Persona ctx={ctx} x={x[0]} perdio={!!x[1]} />{x[1] ? <i className="lk-cae" title="Cayó en la fase"><Ico n="falta" t={14} /></i> : null}</li>
@@ -1230,7 +1230,7 @@ function Barra({ ctx, tb }) {
   const p = ctx.pts[ctx.sigo];
   // 🏁 una en vivo con la final decidida no «se juega ahora» (18/11/2026): la cabecera ya decía «TERMINÓ» y la barra no
   const res = p ? <><Medalla p={MEDALLA[p[0]]} />{(MEDALLA[p[0]] ? p[0] : 'Quedó en ' + p[0]) + ' · ' + num(p[1]) + ' pts'}</>
-    : ctx.L.vivo ? (ctx.L.terminada ? 'Terminó: los puntos llegan cuando se procese' : 'Se juega ahora') : 'Sin puntos en esta llave';
+    : ctx.L.vivo ? (ctx.L.terminada ? 'Terminó: los puntos llegan cuando se procese' : 'Se disputa ahora') : 'Sin puntos en esta llave';
   return (
     <aside className="lk-barra" style={{ '--lk-tb': tb + 'px' }} aria-live="polite">
       <Cara liga={ctx.liga} k={k} nombre={nombre} cls="lk-bcara" />
@@ -1484,7 +1484,7 @@ function StaffLlave({ n, L }) {
         </div>
         <textarea aria-label="Quién es" maxLength={60} rows={1} value={es} onChange={(e) => setEs(e.target.value)}
           placeholder={nom ? '¿Quién es «' + limpio(nom) + '»? Su nombre en la Liga' : 'Elige el nombre de arriba'} />
-      </> : <p className="lk-rep-t">La llave entera deja de sumar para el ranking: para una llave de prueba, repetida o que no se jugó.</p>}
+      </> : <p className="lk-rep-t">La llave entera deja de sumar para el ranking: para una llave de prueba, repetida o que no se disputó.</p>}
       <div className="lk-rep-pie">
         <button type="button" className="btn verde chico" disabled={!listo || va} onClick={mandar}>{va ? 'Guardando…' : directo ? (modo === 'ganador' && gana ? 'Poner a ' + limpio(gana) : 'Corregir') : 'Sugerir'}</button>
         <span aria-live="polite">{est}</span>
@@ -1798,7 +1798,7 @@ function CaminoA({ ctx, L }) {
           <li key={i} className={p.gano ? 'g' : p.cayo && !p.sumo ? 'x' : ''}>
             {/* 🤝 «se sumó a» y no «cayó» cuando pasó al lado de quien le ganó (las Pandillas, 22/11/2026: «cayó» y dos pasos
                 después «campeón» se contradecían). Ver `sumo` en `pasosDe` */}
-            <span className="lk-ca-r">{p.r} · {p.gano ? (p.rivales.length ? 'le ganó' : 'pasó') : p.cayo ? (p.sumo ? 'se sumó a' : 'cayó') : (ctx.cerrada ? 'sin ganador' : 'por jugarse')}</span>
+            <span className="lk-ca-r">{p.r} · {p.gano ? (p.rivales.length ? 'le ganó' : 'pasó') : p.cayo ? (p.sumo ? 'se sumó a' : 'cayó') : (ctx.cerrada ? 'sin ganador' : 'por disputarse')}</span>
             <span className="lk-ca-x">
               {p.rivales.length > 2 ? (
                 <><span className="lk-caras">{p.rivales.slice(0, 5).map((s, j) => <CaraCtx key={j} ctx={ctx} m={partes(s)[0]} />)}</span><span>{'a ' + p.rivales.length}</span></>
@@ -1827,7 +1827,7 @@ function CazasA({ ctx }) {
       {ctx.cazas.map((c, i) => (
         <p key={i}><CaraCtx ctx={ctx} m={c[0]} /><span>Acá cazaron a <b><Alguien liga={liga} nombre={c[0]} /></b> ({c[1]}): {c[2].length ? <>cobró <b><Algunos liga={liga} nombres={c[2]} /></b></> : 'no cobró nadie'}.</span></p>
       ))}
-      {ctx.aca.length ? <p><Ico n="mira" t={15} /><span>{ctx.aca.length === 1 ? 'Juega un buscado' : 'Juegan ' + ctx.aca.length + ' buscados'}: {ctx.aca.map((y, i) => <span key={i}>{i ? ', ' : ''}<b><Alguien liga={liga} nombre={y.n} k={y.k} /></b> ({y.cn}, {num(y.v)} pts)</span>)}. Quien le gane, cobra.</span></p> : null}
+      {ctx.aca.length ? <p><Ico n="mira" t={15} /><span>{ctx.aca.length === 1 ? 'Compite un buscado' : 'Compiten ' + ctx.aca.length + ' buscados'}: {ctx.aca.map((y, i) => <span key={i}>{i ? ', ' : ''}<b><Alguien liga={liga} nombre={y.n} k={y.k} /></b> ({y.cn}, {num(y.v)} pts)</span>)}. Quien le gane, cobra.</span></p> : null}
     </section>
   );
 }
@@ -1938,7 +1938,7 @@ function InscritosA({ ctx, G }) {
   const jugaron = new Set(si.flatMap((x) => partes(x[1]).map((m) => { const f = liga.quien(m); return f ? f.k : norm(limpio(m)); }))).size;
   return (
     <div className="lk-ia">
-      <p className="lk-ia-t"><b>{jugaron + ' jugaron'}</b>{' de los ' + ins.length + ' que se anotaron. «Se anotó» es el nombre que escribió: su cuenta de Discord dice quién es.'}</p>
+      <p className="lk-ia-t"><b>{jugaron + ' compitieron'}</b>{' de los ' + ins.length + ' que se anotaron. «Se anotó» es el nombre que escribió: su cuenta de Discord dice quién es.'}</p>
       {si.length ? (
         <ul className="lk-ia-g">
           {si.map(([t, es, por], i) => {
@@ -1958,7 +1958,7 @@ function InscritosA({ ctx, G }) {
       ) : null}
       {no.length ? (
         <>
-          <h4 className="lk-ja-h">{no.length + (no.length === 1 ? ' se anotó y no jugó' : ' se anotaron y no jugaron')}</h4>
+          <h4 className="lk-ja-h">{no.length + (no.length === 1 ? ' se anotó y no compitió' : ' se anotaron y no compitieron')}</h4>
           <ul className="lk-ia-no">{no.map(([t], i) => <li key={i}>{sinMenciones(t)}</li>)}</ul>
         </>
       ) : null}
@@ -2303,7 +2303,7 @@ export function Llave({ liga, vivoL, n: n0, raiz, dc }) {
     }
     return (
       <section className="sec lk-sec">
-        <div className="sec-t"><h2>{enVivo ? 'Esa llave ya no se está jugando' : 'Esa llave no está'}</h2></div>
+        <div className="sec-t"><h2>{enVivo ? 'Esa llave ya no se está disputando' : 'Esa llave no está'}</h2></div>
         <p className="pronto-p">{enVivo ? 'Terminó o se borró: cuando el ciclo la procese, va a estar en Eventos con sus puntos.'
           : 'Puede ser de otra temporada, o el link está mal copiado.'} <a className="te-link" href="#/eventos">Ver los eventos</a></p>
       </section>
@@ -2437,7 +2437,7 @@ export function Llave({ liga, vivoL, n: n0, raiz, dc }) {
                 <ul className="lk-ver" aria-label="Lo que se comprobó de esta llave">
                   <li className={inf.anuncio ? 'si' : ''}>{inf.anuncio ? '✓ Anunciada antes' : '· Sin anuncio leído'}</li>
                   {L.ver.min != null ? <li>· Completa en {L.ver.min < 60 ? L.ver.min + ' min' : Math.floor(L.ver.min / 60) + ' h ' + (L.ver.min % 60) + ' min'}</li> : null}
-                  <li className={L.ver.org ? (L.ver.org === 'gana' ? 'ojo' : '') : 'si'}>{L.ver.org === 'gana' ? '⚠ La ganó quien la organizó' : L.ver.org === 'juega' ? '· Quien la organizó también jugó' : '✓ Quien la organizó no jugó'}</li>
+                  <li className={L.ver.org ? (L.ver.org === 'gana' ? 'ojo' : '') : 'si'}>{L.ver.org === 'gana' ? '⚠ La ganó quien la organizó' : L.ver.org === 'juega' ? '· Quien la organizó también compitió' : '✓ Quien la organizó no compitió'}</li>
                   <li className={L.ver.copia ? 'ojo' : 'si'}>{L.ver.copia ? '⚠ Se parece a la llave #' + L.ver.copia : '✓ No es copia de otra llave'}</li>
                   {L.ver.rev ? <li className="si">✓ Revisada por la Liga</li> : null}
                 </ul>
@@ -2447,7 +2447,7 @@ export function Llave({ liga, vivoL, n: n0, raiz, dc }) {
                   {' · se actualiza sola cada minuto · último cambio ' + hace(L.ed || L.pub || Date.now())}</p>
               ) : null}
               {contoPase ? <p className="lk-pase si" role="status">✓ Contó para tu Pase: miraste esta llave en vivo</p> : null}
-              {tareaVivo ? <p className="lk-pase">Tu Tarea «{tareaVivo.t}» cuenta con una llave que se esté jugando, y ésta ya terminó. Las que se juegan están en <a href="#/">En vivo, en el Inicio</a>.</p> : null}
+              {tareaVivo ? <p className="lk-pase">Tu Tarea «{tareaVivo.t}» cuenta con una llave que se esté disputando, y ésta ya terminó. Las que se disputan están en <a href="#/">En vivo, en el Inicio</a>.</p> : null}
             </div>
             {/* 🔝 ARRIBA DE TODO (Dlx, 03/10/2026: «estas cosas dentro de la llave deberían estar arriba de todo, no
                 debajo»): compartir —la acción principal, en blanco—, ir a Discord y avisar si algo está mal */}

@@ -223,8 +223,8 @@ function HastaHoy({ h, S }) {
       p: 'con el rol Miembro de DRA' + (ver && verHoy != null ? ' · ' + num(ver.length) + ' lo tuvieron alguna vez' + (v.pre ? ' desde el ' + corto(v.pre) : '') : '') },
     { t: 'Entraron con su cuenta', v: h && h.web.n, n: h && h.web.nuevos, p: h && h.web.desde ? 'a la página, alguna vez · se cuenta desde el ' + corto(h.web.desde) : 'a la página, alguna vez' },
     { t: 'Usaron el bot', v: h && h.bot.n, n: h && h.bot.nuevos, p: h && h.bot.desde ? 'alguna vez · desde el ' + corto(h.bot.desde) : 'alguna vez' },
-    { t: 'Jugaron en la T1', v: ss.length ? jugaron : null, n: ultima ? (ultima.debut || []).length : null, nTxt: ' esta semana',
-      p: 'personas distintas que jugaron al menos un evento' },
+    { t: 'Compitieron en la T1', v: ss.length ? jugaron : null, n: ultima ? (ultima.debut || []).length : null, nTxt: ' esta semana',
+      p: 'personas distintas que compitieron en al menos un evento' },
     { t: 'Interactuaron', v: h && h.hace.n, n: h && h.hace.nuevos, p: h && h.hace.desde ? 'alguna vez · desde el ' + corto(h.hace.desde) : 'alguna vez' },
     { t: 'Abrieron un Drop', v: h && h.drops.personas, n: h && h.drops.nuevos,
       p: h ? num(h.drops.abiertos) + ' drops abiertos de ' + num(h.drops.dados) + ' dados' : '' },
@@ -449,7 +449,7 @@ function CincoCuadros({ uso, S, h }) {
     { t: 'Interactuaron', v: w.hacen, d: dif(w.hacen, ant && ant.hacen), s: serie((x) => x.hacen),
       p: w.hacen == null ? 'ya no está guardado' : 'hicieron algo en la página: abajo, qué' },
     { t: 'Usaron el bot', v: w.bot, d: dif(w.bot, ant && ant.bot), s: serie((x) => x.bot) },
-    { t: 'Jugaron un evento', v: jug ? jug.raperos : null, d: dif(jug && jug.raperos, jugB && jugB.raperos),
+    { t: 'Compitieron en un evento', v: jug ? jug.raperos : null, d: dif(jug && jug.raperos, jugB && jugB.raperos),
       s: serie((x) => { const j = jIdx(x.lunes); return j >= 0 ? ss[j].raperos : null; }),
       p: jug && jug.debut ? num(jug.debut) + ' por primera vez' : null },
   ];
@@ -460,7 +460,7 @@ function CincoCuadros({ uso, S, h }) {
     : 'En el bot y la página, ' + num(Math.abs(dP)) + (Math.abs(dP) === 1 ? ' persona ' : ' personas ') + (dP > 0 ? 'más' : 'menos') + ' que ' + contra);
   if (jug && jugB) {
     const dj = jug.raperos - jugB.raperos;
-    frase.push((frase.length ? 'jugaron ' : 'Jugaron ') + (dj === 0 ? 'los mismos' : num(Math.abs(dj)) + (dj > 0 ? ' más' : ' menos'))
+    frase.push((frase.length ? 'compitieron ' : 'Compitieron ') + (dj === 0 ? 'los mismos' : num(Math.abs(dj)) + (dj > 0 ? ' más' : ' menos'))
       + ', con ' + num(jug.eventos) + (jug.eventos === 1 ? ' evento' : ' eventos') + ' contra ' + num(jugB.eventos));
   }
   return (
@@ -736,7 +736,7 @@ function VueltaSegundo({ r, marcas }) {
         <div className="dz-vuelta-c">
           <b>{pc(k / n)} %</b>
           <div>
-            <p><b>{num(k)} de {num(n)}</b> que debutaron {ult.length === 1 ? 'en la última semana cerrada' : 'en las últimas ' + ult.length + ' semanas cerradas'} volvieron a jugar en 14 días.</p>
+            <p><b>{num(k)} de {num(n)}</b> que debutaron {ult.length === 1 ? 'en la última semana cerrada' : 'en las últimas ' + ult.length + ' semanas cerradas'} volvieron a competir en 14 días.</p>
             {/* 🔢 cuántas «de antes» de verdad (18/11/2026): hasta tener 8 cerradas son menos de 4, y decía «Las 4 de antes» por una sola */}
             <small>De verdad puede estar entre {pc(lo)} % y {pc(hi)} %{na ? '. ' + (ant.length === 1 ? 'La semana de antes' : 'Las ' + ant.length + ' de antes') + ': ' + pc(ka / na) + ' % (' + num(na) + ' personas)' + (claro ? (k / n > ka / na ? ': subió.' : ': bajó.') : ': sin cambio claro.') : '.'}</small>
           </div>
@@ -754,7 +754,7 @@ function VueltaSegundo({ r, marcas }) {
           </li>
         );
       })}</ol>
-      <p className="db-tx">La barra gris es el rango; la raya, lo medido. «Abierta»: todavía no pasaron los 14 días, así que va a subir. «Pocos»: menos de 30 personas, el rango es ancho. La semana del arranque no cuenta: ahí «debutaron» también los que ya jugaban antes. 📌 Lo que salió esa semana (versiones de la página y ajustes a mano): sirve para leer un salto con su causa, no prueba que la causa sea ésa.</p>
+      <p className="db-tx">La barra gris es el rango; la raya, lo medido. «Abierta»: todavía no pasaron los 14 días, así que va a subir. «Pocos»: menos de 30 personas, el rango es ancho. La semana del arranque no cuenta: ahí «debutaron» también los que ya competían antes. 📌 Lo que salió esa semana (versiones de la página y ajustes a mano): sirve para leer un salto con su causa, no prueba que la causa sea ésa.</p>
     </div>
   );
 }
@@ -797,8 +797,8 @@ function Embudo({ e }) {
         <div className="dz-num"><span>cayó en la primera con uno de los fuertes</span><b>{pctN(e.cayo_fuerte)}</b><RangoTxt par={e.cayo_fuerte} /></div>
         <div className="dz-num"><span>cayó en la primera con otro</span><b>{pctN(e.cayo_otro)}</b><RangoTxt par={e.cayo_otro} /></div>
       </div>
-      <p className="db-tx">Cada número es «volvió a jugar en 14 días». {veredicto(e.si_gano, e.no_gano).replace('La diferencia', 'Entre ganar alguna y no ganar ninguna, la diferencia')}
-        {' '}Los fuertes son el cuarto que más eventos jugó ({num(e.corte_fuerte || 0)} o más). {e.sin_duelos && e.sin_duelos[0] ? num(e.sin_duelos[0]) + ' debutaron en eventos sin duelos leídos (por equipos o sin batallas) y no entran en esas cuentas.' : ''}</p>
+      <p className="db-tx">Cada número es «volvió a competir en 14 días». {veredicto(e.si_gano, e.no_gano).replace('La diferencia', 'Entre ganar alguna y no ganar ninguna, la diferencia')}
+        {' '}Los fuertes son el cuarto que más eventos compitió ({num(e.corte_fuerte || 0)} o más). {e.sin_duelos && e.sin_duelos[0] ? num(e.sin_duelos[0]) + ' debutaron en eventos sin duelos leídos (por equipos o sin batallas) y no entran en esas cuentas.' : ''}</p>
     </div>
   );
 }
@@ -834,11 +834,11 @@ function PrimerizosLista({ P, vuelve, liga, alVuelve }) {
   return (
     <div className="dz-prim">
       {Object.keys(h).length ? (
-        <div className="dz-hist" role="img" aria-label={'Cuántos eventos jugó cada uno: ' + Object.entries(h).map(([k, v]) => v + ' jugaron ' + (k === '10' ? '10 o más' : k)).join(', ')}>
+        <div className="dz-hist" role="img" aria-label={'Cuántos eventos compitió cada uno: ' + Object.entries(h).map(([k, v]) => v + ' compitieron ' + (k === '10' ? '10 o más' : k)).join(', ')}>
           {Object.entries(h).map(([k, v]) => (
             <div key={k} className={k === '1' ? 'uno' : ''}><b>{num(v)}</b><i><u style={{ height: (100 * v / hmax).toFixed(1) + '%' }} /></i><span>{k === '10' ? '10+' : k}</span></div>
           ))}
-          <small>eventos jugados · {num(P.jugadores || 0)} personas en la temporada</small>
+          <small>eventos disputados · {num(P.jugadores || 0)} personas en la temporada</small>
         </div>
       ) : null}
       {P.prueba_aviso ? (
@@ -852,11 +852,11 @@ function PrimerizosLista({ P, vuelve, liga, alVuelve }) {
         </div>
       ) : null}
       <div className="dz-subs" role="tablist" aria-label="Qué lista">
-        <button type="button" role="tab" aria-selected={pest === 'una'} className={'dz-sub' + (pest === 'una' ? ' on' : '')} onClick={() => { setPest('una'); setSv(''); }}>Jugaron una sola vez<i>{num(P.n_una || 0)}</i></button>
+        <button type="button" role="tab" aria-selected={pest === 'una'} className={'dz-sub' + (pest === 'una' ? ' on' : '')} onClick={() => { setPest('una'); setSv(''); }}>Compitieron una sola vez<i>{num(P.n_una || 0)}</i></button>
         <button type="button" role="tab" aria-selected={pest === 'frio'} className={'dz-sub' + (pest === 'frio' ? ' on' : '')} onClick={() => { setPest('frio'); setSv(''); }}>Se enfriaron<i>{num(P.n_frio || 0)}</i></button>
       </div>
-      <p className="db-tx">{pest === 'una' ? 'Jugaron un evento y no volvieron: los más nuevos arriba, porque a quien debutó hace poco todavía se lo puede traer.'
-        : 'Jugaron dos o más y hace ' + (P.enfria_dias || 21) + ' días o más que no vuelven: los que más jugaron arriba.'} Lo midió el ciclo {hace(P.cuando)}.</p>
+      <p className="db-tx">{pest === 'una' ? 'Compitieron en un evento y no volvieron: los más nuevos arriba, porque a quien debutó hace poco todavía se lo puede traer.'
+        : 'Compitieron dos o más y hace ' + (P.enfria_dias || 21) + ' días o más que no vuelven: los que más compitieron arriba.'} Lo midió el ciclo {hace(P.cuando)}.</p>
       <div className="dz-prim-f">
         <label className="db-buscar"><Ico n="buscar" t={16} /><input type="search" value={q} placeholder="Buscar un nombre" aria-label="Buscar en la lista" onChange={(e) => setQ(e.target.value)} /></label>
         {svs.length > 1 ? <select value={sv} aria-label="Servidor" onChange={(e) => setSv(e.target.value)}><option value="">Todos los servidores</option>{svs.map((x) => <option key={x} value={x}>{siglaDe(x)}</option>)}</select> : null}
@@ -867,7 +867,7 @@ function PrimerizosLista({ P, vuelve, liga, alVuelve }) {
         return (
           <li key={pest + k}>
             <div><b><Quien liga={liga} n={f[0]} /> <BotonFicha k={k} n={f[0]} /></b>
-              <small>{siglaDe(f[1] || '—')} · {pest === 'una' ? 'jugó el ' + corto(f[2]) + ', ' + haceDias(f[2])
+              <small>{siglaDe(f[1] || '—')} · {pest === 'una' ? 'compitió el ' + corto(f[2]) + ', ' + haceDias(f[2])
                 : num(f[4]) + ' eventos · el último el ' + corto(f[3]) + ', ' + haceDias(f[3])}</small></div>
             {av ? <span className="dz-prim-ya">✓ Se le avisó {hace(av[0])}{av[2] ? ' (' + av[2] + ')' : ''}</span>
               : ctl ? <span className="dz-prim-ctl" title="Uno de cada ~7, por sorteo fijo: sin aviso, para comparar cuántos vuelven solos">grupo sin aviso</span>
@@ -964,8 +964,8 @@ function MetaLobby({ r }) {
   const fin = new Date(Date.parse(META_LOBBY.despues[META_LOBBY.despues.length - 1] + 'T12:00:00Z') + 21 * 864e5);
   return (
     <div className="db-aj">
-      <p className="db-tx"><b>La meta, escrita el {corto(META_LOBBY.escrita)} antes de mirar:</b> «Vuelven a jugar» sube <b>{META_LOBBY.puntos} puntos</b> con el
-        lobby. Es la parte de los que debutan en una semana que juega otro evento, otro día, dentro de 14 días.</p>
+      <p className="db-tx"><b>La meta, escrita el {corto(META_LOBBY.escrita)} antes de mirar:</b> «Vuelven a competir» sube <b>{META_LOBBY.puntos} puntos</b> con el
+        lobby. Es la parte de los que debutan en una semana que compite en otro evento, otro día, dentro de 14 días.</p>
       <div className="db-tabla"><table>
         <thead><tr><th>Debut</th><th></th><th>Nuevos</th><th>Volvieron</th><th></th></tr></thead>
         <tbody>{META_LOBBY.antes.map((k) => fila(k, 'antes'))}{META_LOBBY.despues.map((k) => fila(k, 'con el lobby'))}</tbody>
@@ -1134,9 +1134,9 @@ function CompararSemanas({ S, uso, liga }) {
   const u = (x) => (x ? (k ? x.k || x : x) : null);
   const UA = u(ua), UB = u(ub);
   const comp = [
-    ['EVENTOS JUGADOS', ma.eventos, mb.eventos], ['RAPEROS DISTINTOS', ma.raperos, mb.raperos],
+    ['EVENTOS DISPUTADOS', ma.eventos, mb.eventos], ['RAPEROS DISTINTOS', ma.raperos, mb.raperos],
     ['PARTICIPACIONES', ma.part, mb.part], ['DEBUTARON', ma.debut, mb.debut],
-    ['YA HABÍAN JUGADO', ma.volvieron, mb.volvieron], ['BATALLAS', ma.batallas, mb.batallas],
+    ['YA HABÍAN COMPETIDO', ma.volvieron, mb.volvieron], ['BATALLAS', ma.batallas, mb.batallas],
     ['SE FUERON', ma.fuera, mb.fuera, true],
   ];
   const pag = UA ? [
@@ -1165,8 +1165,8 @@ function CompararSemanas({ S, uso, liga }) {
       <h3 className="cs-t">La gente</h3>
       <div className="cs-grilla">
         <Gente liga={liga} t="Debutaron" xs={wa.debut} vs={wb.debut.length} />
-        <Gente liga={liga} t="Volvieron después de faltar" xs={wa.regreso} vs={wb.regreso.length} d="Habían jugado antes, pero no la semana anterior." />
-        {wa.completa ? <Gente liga={liga} t="Se fueron" xs={wa.fuera} vs={wb.completa ? wb.fuera.length : null} d="Jugaron la semana anterior y ésta no." /> : null}
+        <Gente liga={liga} t="Volvieron después de faltar" xs={wa.regreso} vs={wb.regreso.length} d="Habían competido antes, pero no la semana anterior." />
+        {wa.completa ? <Gente liga={liga} t="Se fueron" xs={wa.fuera} vs={wb.completa ? wb.fuera.length : null} d="Compitieron la semana anterior y ésta no." /> : null}
       </div>
       {mv ? <>
         <h3 className="cs-t">Mejoraron y empeoraron</h3>
@@ -1800,7 +1800,7 @@ function PaseNumeros({ p, liga }) {
   const tope = Math.max(1, ...dist.map((x) => x[1]));
   const hechas = (p.tareas || []).reduce((s, x) => s + x[1], 0);
   const cajas = [
-    ['MIEMBROS DE DRA', p.miembros, 'los que pueden jugarlo'],
+    ['MIEMBROS DE DRA', p.miembros, 'los que pueden competir en él'],
     ['CON NIVEL', p.con_nivel, 'llegaron al nivel 1 o más'],
     ['TAREAS ESTA SEMANA', hechas, p.hasta ? 'hasta ' + liga.dia(p.hasta) : 'entre todos'],
     ['EL NIVEL MÁS ALTO', dist.length ? dist[dist.length - 1][0] : 0, 'de ' + p.niveles + (p.salon ? ' · ' + p.salon + ' en el Salón' : '')],
@@ -2102,7 +2102,7 @@ function AjVivo({ liga, aj, hacer, ocup, chat, general }) {
 // Dlx, 07/10/2026: «para la liga global, pero añade nivel de intensidad». Los mismos tres que `NIVELES_AVISO` de
 // bot/avisos.js y `NIVELES` de aviso_evento.py: si se cambia uno, se cambian los tres
 const NIVELES_AVISO = {
-  poco: ['Lo justo', 'el evento, el campeón y cuántos jugaron'],
+  poco: ['Lo justo', 'el evento, el campeón y cuántos compitieron'],
   normal: ['Normal', 'además el podio con sus puntos y la tarjeta del campeón'],
   todo: ['Todo', 'además quién subió en el ranking, quién debutó, las insignias, los rangos y la sorpresa'],
 };
@@ -2119,7 +2119,7 @@ function AjAvisos({ liga, aj, hacer, ocup, chat, general }) {
   return (
     <div className="db-aj">
       <div className="db-aj-c"><h3>El aviso de cada evento</h3><span className="db-est ok">{NIVELES_AVISO[v][0]}</span></div>
-      <p className="db-tx">Cuando el ciclo carga un evento, el bot lo cuenta en el chat del servidor donde se jugó: el mismo donde habla el bot en vivo. Después, sin volver a sonar, le suma lo que cambió y la tarjeta nueva del campeón. Cuánto dice: <b>{NIVELES_AVISO[v][0].toLowerCase()}</b>, {NIVELES_AVISO[v][1]}.</p>
+      <p className="db-tx">Cuando el ciclo carga un evento, el bot lo cuenta en el chat del servidor donde se disputó: el mismo donde habla el bot en vivo. Después, sin volver a sonar, le suma lo que cambió y la tarjeta nueva del campeón. Cuánto dice: <b>{NIVELES_AVISO[v][0].toLowerCase()}</b>, {NIVELES_AVISO[v][1]}.</p>
       <label className="db-campo"><span>Cuánto dice</span>
         <select value={v} disabled={ocup} aria-label="Cuánto dice el aviso de cada evento"
           onChange={(e) => hacer('avisos_nivel', e.target.value, 'Guardado: vale desde el próximo evento.')}>
@@ -2272,7 +2272,7 @@ function TiersCrew({ liga, aj, hacer, ocup }) {
     }}>
       <h4 className="db-sub">Los tiers · puntos de la semana</h4>
       <div className="db-tabla-x"><table className="db-tiers">
-        <thead><tr><th>Tier</th><th>Para subir</th><th>Baja con menos de</th><th>Para entrar juegan</th></tr></thead>
+        <thead><tr><th>Tier</th><th>Para subir</th><th>Baja con menos de</th><th>Para entrar compiten</th></tr></thead>
         <tbody>{nombres.map((n, i) => (
           <tr key={n}>
             <th>{n}</th>
@@ -2280,7 +2280,7 @@ function TiersCrew({ liga, aj, hacer, ocup }) {
               onChange={(e) => pon('sube', i, e.target.value)} /> : '—'}</td>
             <td>{i > 0 ? <input type="number" min="0" max="10000000" step="1000" value={t.baja[i - 1]} aria-label={'Baja de ' + n + ' con menos de'}
               onChange={(e) => pon('baja', i - 1, e.target.value)} /> : '—'}</td>
-            <td><input type="number" min="0" max="20" value={t.juegan[i]} aria-label={'Para entrar a ' + n + ', cuántos juegan'}
+            <td><input type="number" min="0" max="20" value={t.juegan[i]} aria-label={'Para entrar a ' + n + ', cuántos compiten'}
               onChange={(e) => pon('juegan', i, e.target.value)} /></td>
           </tr>
         ))}</tbody>
@@ -3353,7 +3353,7 @@ const pedirLigasDet = () => {
 };
 // por qué no cuenta una batalla (`POR_NO_CUENTA` de bot/avisos.js), cada uno con el caso que lo trajo
 const POR_NC = [['exhibicion', 'Fue una exhibición'], ['repetida', 'Está repetida'], ['otra_liga', 'Es de otra liga'],
-  ['anulada', 'La anuló su liga'], ['no_se_jugo', 'No se jugó']];
+  ['anulada', 'La anuló su liga'], ['no_se_jugo', 'No se disputó']];
 // y por qué se suman o restan puntos sueltos (`POR_PUNTOS`): sin batalla detrás, como el punto de Under en Ceuta
 const POR_PTS = [['bono', 'Un bono'], ['penalizacion', 'Una penalización'], ['df', 'Un DF'], ['falta', 'Su tabla lo tiene'], ['otro', 'Otro']];
 // la causa del cierre (`CAUSAS_REPORTE`), para el contador del Dashboard: lo que el bot leyó mal o lo que hizo el host
@@ -3514,7 +3514,7 @@ function CorregirLiga({ r, liga, alListo }) {
         </> : null}
       </> : modo === 'falta' ? <>
         <span className="db-rep-p">La batalla que el bot no leyó, o la de alguien que falta en la tabla</span>
-        <p className="db-rep-nota">Así se agrega a un competidor que no aparece (por ejemplo, «Teito no aparece»): pon su nombre como lo escriben en la liga, o su ID de Discord, en «Uno», y su rival en «El otro». La tabla lo suma con esa batalla; si jugó varias, carga cada una.</p>
+        <p className="db-rep-nota">Así se agrega a un competidor que no aparece (por ejemplo, «Teito no aparece»): pon su nombre como lo escriben en la liga, o su ID de Discord, en «Uno», y su rival en «El otro». La tabla lo suma con esa batalla; si compitió varias, carga cada una.</p>
         <div className="db-rep-q">
           <label>Uno: {campo('a', 'como lo escriben en la liga, o su ID', refA)}</label>
           <label>El otro: {campo('b', 'como lo escriben en la liga, o su ID')}</label>
@@ -3545,12 +3545,12 @@ function CorregirLiga({ r, liga, alListo }) {
         <div className="db-opc" role="group" aria-label="Por qué">
           {POR_PTS.map(([k, t]) => <button key={k} type="button" className={f.por === k ? 'on' : ''} onClick={() => setF(Object.assign({}, f, { por: k }))}>{t}</button>)}
         </div>
-        <p className="db-rep-nota">Sólo puntos: no suma jugadas ni ganadas.</p>
+        <p className="db-rep-nota">Sólo puntos: no suma disputadas ni ganadas.</p>
       </> : <>
         <span className="db-rep-p">¿Quién ganó la temporada?</span>
         <select className="db-sel" value={f.c} onChange={(e) => setF(Object.assign({}, f, { c: e.target.value }))}>
           <option value="">Elige</option>{((L && L.tabla) || []).map((x) => <option key={x[0]} value={x[0]}>{x[0]}</option>)}</select>
-        <p className="db-rep-nota">Cierra la temporada que se juega, como si lo anunciara su servidor.</p>
+        <p className="db-rep-nota">Cierra la temporada que se disputa, como si lo anunciara su servidor.</p>
       </>}
       <p className="db-rep-nota">{c && !c.accion ? 'Queda en los cambios de ' + (L ? L.n : 'la liga') + ', que el staff de ' + (sv || 'su servidor') + ' ve en su panel y puede deshacer. ' : ''}Lo aplica el ciclo en su próxima corrida y a quien lo mandó le llega a la campana.</p>
       {yaDice ? <p className="db-rep-ya">{yaDice}</p> : null}
@@ -3997,7 +3997,7 @@ export const sinContestar = (dec) => ((dec && dec.preguntas) || []).filter((p) =
 // ❔ QUÉ SE PREGUNTA Y QUÉ HACE CADA RESPUESTA (Dlx, 13/10/2026: «¿cómo lo resuelvo yo? ¿qué pongo?… que se pueda
 // resolver bien y que se entienda bien»). Una línea por tipo, en palabras, y debajo de los botones lo que hace cada uno
 const QUE_ES = {
-  'Bracket incompleto': 'La llave no dice quién ganó y nadie la terminó. Si sabes quién salió campeón, toca «Ganó…». Si era de prueba o no se jugó, «No cuenta».',
+  'Bracket incompleto': 'La llave no dice quién ganó y nadie la terminó. Si sabes quién salió campeón, toca «Ganó…». Si era de prueba o no se disputó, «No cuenta».',
   'Batalla sin ganador': 'La llave no dice quién ganó esta batalla. Elige al que pasó; si nadie siguió (no se presentó o lo reemplazaron), «Nadie siguió».',
   'Evento dudoso': 'Algo de este evento no le cierra al bot. Mira la llave al costado: si está bien así, confírmalo; si no, márcalo para revisar.',
   'Nombre desconocido': 'Este nombre está en una llave y el bot no sabe de quién es. Elige la cuenta, escribe quién es, o márcalo como nuevo.',
@@ -4027,7 +4027,7 @@ const HACE = [
   [/^Es un troll/, 'ese nombre no suma nada.'],
   [/^Es la cuenta /, 'ese nombre es de esa cuenta de Discord: suma a su persona.'],
   [/^Terminó: la ganó /, 'ése es el campeón de la liga: entra al Salón, con el 2º y el 3º de la tabla, y se publica.'],
-  [/^Todavía no terminó$/, 'no se vuelve a preguntar hasta que juegue y pare otra vez.'],
+  [/^Todavía no terminó$/, 'no se vuelve a preguntar hasta que compita y pare otra vez.'],
   [/^Es /, 'ese nombre es de esa persona de la Lista.'],
   [/^(Ya está resuelto|Ya lo revisé)$/, 'sólo cierra la pregunta.'],
   [/^Sí, es el mismo/, 'se saca el repetido y queda uno solo.'],
@@ -4038,7 +4038,7 @@ const haceQue = (o) => (HACE.find(([re]) => re.test(o)) || [0, ''])[1];
 // 🧮 LO QUE PAGA CADA RESPUESTA (Dlx, 11/11/2026, la maqueta de ✅ Decidir: «Dale, arma A»). Lo calcula el ciclo
 // (`decidir.efectos()`): qué cobra DE ESA RONDA cada uno de los que no siguen. Acá se muestra sólo a quien le cambia algo
 // según la respuesta: el resto cobra lo mismo pase lo que pase
-const NO_JUGO = 'No se jugó';
+const NO_JUGO = 'No se disputó';
 function varian(p) {
   const por = {};
   for (const [k, xs] of Object.entries((p && p.efectos) || {})) {
@@ -5448,7 +5448,7 @@ function ServidoresTabla({ liga, aj, hacer, ocup, chat, T, origen }) {
         <table>
           <thead><tr>
             <th scope="col">Servidor</th><th scope="col">Sigla</th><th scope="col">Tier</th>{m.id ? <th scope="col">Multiplicador</th> : null}<th scope="col">Bot en vivo</th>
-            <th scope="col">Cuánto habla</th><th scope="col">Aviso de evento</th><th scope="col">Eventos Discord</th><th scope="col" title="De los que debutaron ahí, cuántos volvieron a jugar en 14 días">Vuelven</th><th scope="col"><span className="rk-sr">Ficha</span></th>
+            <th scope="col">Cuánto habla</th><th scope="col">Aviso de evento</th><th scope="col">Eventos Discord</th><th scope="col" title="De los que debutaron ahí, cuántos volvieron a competir en 14 días">Vuelven</th><th scope="col"><span className="rk-sr">Ficha</span></th>
           </tr></thead>
           <tbody>{svs.map((sv) => {
             const vm = ref[sv] == null ? 1 : ref[sv];
@@ -5514,7 +5514,7 @@ function ServidoresTabla({ liga, aj, hacer, ocup, chat, T, origen }) {
             <div className="dz-svt-c"><b>La ficha de {siglaDe(ficha)}</b><button type="button" className="btn borde2 chico" onClick={() => setFicha('')}>Cerrar · Esc</button></div>
             {(origen || {})[ficha] ? (
               <p className="dz-origen">De la gente que <b>debutó en {siglaDe(ficha)}</b> esta temporada, <b>{num(origen[ficha][1])} de {num(origen[ficha][0])}</b>
-                {' '}({Math.round((100 * origen[ficha][1]) / Math.max(1, origen[ficha][0]))} %) volvió a jugar en 14 días{origen[ficha][0] < 30 ? ' · pocos: el número se mueve mucho' : ''}.</p>
+                {' '}({Math.round((100 * origen[ficha][1]) / Math.max(1, origen[ficha][0]))} %) volvió a competir en 14 días{origen[ficha][0] < 30 ? ' · pocos: el número se mueve mucho' : ''}.</p>
             ) : null}
             <TierCaja x={xFicha} liga={liga} tier={tierDe(ficha) || 1} cambiar={cambiarTier} ocup={ocup} i={0} aj={aj} hacer={hacer} />
           </aside>
@@ -5678,14 +5678,14 @@ function AjustesFilas({ liga, aj, hacer, ocup, chat, ir, abrir, pedido, sis }) {
       </ul>
       <h3 className="dz-h">Los estilos de juego</h3>
       <ul>
-        <Fila {...f('aj-estilos')} t="Eventos de estilo" que="Marca un evento de DRA con un estilo: jugarlo da nivel 1, jugar 3 da el 2 y el podio sube uno."
+        <Fila {...f('aj-estilos')} t="Eventos de estilo" que="Marca un evento de DRA con un estilo: competir en él da nivel 1, competir 3 da el 2 y el podio sube uno."
           val={Object.keys(aj.eventos_estilo || {}).length ? Object.keys(aj.eventos_estilo).length + ' marcados' : 'Ninguno'}
           tono={Object.keys(aj.eventos_estilo || {}).length ? 'ok' : ''}>
           <AjEventosEstilo liga={liga} aj={aj} hacer={hacer} ocup={ocup} /></Fila>
       </ul>
       <h3 className="dz-h">Para los nuevos</h3>
       <ul>
-        <Fila {...f('aj-nuevos')} t="Eventos de nuevos" que="Quien juega uno recibe el Pase Premium de la temporada, una vez. Los de «evento-nuevos» se marcan solos."
+        <Fila {...f('aj-nuevos')} t="Eventos de nuevos" que="Quien compite en uno recibe el Pase Premium de la temporada, una vez. Los de «evento-nuevos» se marcan solos."
           val={Object.values(aj.eventos_nuevos || {}).filter((x) => x === 1).length ? Object.values(aj.eventos_nuevos).filter((x) => x === 1).length + ' marcados' : 'Los que se detectan solos'}
           tono={Object.values(aj.eventos_nuevos || {}).some((x) => x === 1) ? 'ok' : ''}>
           <AjEventosNuevos liga={liga} aj={aj} hacer={hacer} ocup={ocup} /></Fila>
@@ -5803,7 +5803,7 @@ function SemanaCorta({ d, retencion, ir, clase }) {
   const lineas = [
     ult ? ['La vuelta al segundo evento', Math.round((100 * ult.volvieron) / ult.nuevos) + ' % (' + num(ult.volvieron) + ' de ' + num(ult.nuevos) + ', los que debutaron la semana del ' + corto(ult.semana) + ')', 'numeros', 'nu-vuelta'] : null,
     ['Lo que más falló del bot', top ? num(top.n7) + ' ' + (CAUSAS.find((x) => x[0] === top.causa) || [0, 0, top.causa, top.causa])[top.n7 === 1 ? 3 : 2] : 'nada reportado', 'pendientes', ''],
-    ['Jugaron una sola vez', num(nuevosSolos) + ' de los que debutaron la semana pasada', 'numeros', 'nu-primerizos'],
+    ['Compitieron una sola vez', num(nuevosSolos) + ' de los que debutaron la semana pasada', 'numeros', 'nu-primerizos'],
     ['Se les avisó que vuelvan', num(avisados) + ' en 7 días', 'numeros', 'nu-primerizos'],
   ].filter(Boolean);
   return (
@@ -6153,7 +6153,7 @@ function FichaPersona({ k, n, liga, cerrar, puedeNotas }) {
     <div className="dz-lado-velo" onClick={(e) => { if (e.target === e.currentTarget) cerrar(); }}>
       <aside className="dz-lado dz-ficha" aria-label={'La ficha de ' + nombre}>
         <div className="dz-svt-c"><b className="dz-ficha-n">{nombre}</b><button type="button" className="btn borde2 chico" onClick={cerrar}>Cerrar · Esc</button></div>
-        <p className="dz-dt-tx"><a href={'#/r/' + encodeURIComponent(k)}>Su perfil ↗</a>{f && f.sv ? ' · juega más en ' + siglaDe(f.sv) : ''}{f && f.cc ? ' · ' + String(f.cc).toUpperCase() : ''}</p>
+        <p className="dz-dt-tx"><a href={'#/r/' + encodeURIComponent(k)}>Su perfil ↗</a>{f && f.sv ? ' · compite más en ' + siglaDe(f.sv) : ''}{f && f.cc ? ' · ' + String(f.cc).toUpperCase() : ''}</p>
         {f ? (
           <div className="dz-nums">
             <div className="dz-num"><span>temporada</span><b>{f.o || f.pos ? '#' + (f.pos || f.o) : '—'}</b><small>{num(f.pts || 0)} pts</small></div>
@@ -6415,9 +6415,9 @@ export function Dashboard({ dc, liga }) {
             </section>
           ) : null}
           {/* 📊 los eventos jugados, día por día (los del calendario con llave leída) */}
-          <section className="dzt-t dzt-jug" aria-label="Eventos jugados">
-            <h3 className="dzt-h">Jugados<small>7 días</small></h3>
-            <div className="dzt-barras" role="img" aria-label={num(J.total) + ' eventos jugados en 7 días'}>
+          <section className="dzt-t dzt-jug" aria-label="Eventos disputados">
+            <h3 className="dzt-h">Disputados<small>7 días</small></h3>
+            <div className="dzt-barras" role="img" aria-label={num(J.total) + ' eventos disputados en 7 días'}>
               {J.xs.map(([dia, c]) => (
                 <div key={dia} className={dia === J.hoy ? 'hoy' : ''} title={corto(dia) + ' · ' + c + (c === 1 ? ' evento' : ' eventos')}>
                   <b>{c || ''}</b><i><u style={{ height: (J.tope ? (100 * c) / J.tope : 0).toFixed(1) + '%' }} /></i><span>{Number(dia.slice(8, 10))}</span>

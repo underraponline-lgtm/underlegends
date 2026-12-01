@@ -74,7 +74,7 @@ export function BuscoBatalla() {
       {R.previa ? <span className="bb-prev">VISTA PREVIA</span> : null}
       <div className="bb-tx">
         <h2>Busco batalla<small>{cuantos ? cuantos + (cuantos === 1 ? ' persona busca' : ' personas buscan') + ' ahora' : 'Nadie en la cola: sé el primero'}</small></h2>
-        <p>El bot te junta con alguien de tu nivel. La de voz abre un hilo en buscar-batalla de DRA y les dice a qué cypher ir; la escrita se juega por turnos. Te avisamos por la campana y en Discord. Es amistosa: no suma en la Liga.</p>
+        <p>El bot te junta con alguien de tu nivel. La de voz abre un hilo en buscar-batalla de DRA y les dice a qué cypher ir; la escrita se disputa por turnos. Te avisamos por la campana y en Discord. Es amistosa: no suma en la Liga.</p>
       </div>
       {R.ult && R.ult.hilo && !R.yo ? (
         <div className="bb-ya">

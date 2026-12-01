@@ -69,7 +69,7 @@ const PASOS = (k) => [
   ['Sube su rol', <>En <b>Ajustes del servidor → Roles</b>, arrastra el rol del bot por encima de los roles de tu gente. Discord no deja que el bot le cambie el apodo a quien tiene un rol más alto que el suyo (el #N del ranking va en el apodo).{k.bot && k.bot.en && k.bot.arriba ? <> Hoy tiene <b>{k.bot.arriba} rol{k.bot.arriba === 1 ? '' : 'es'}</b> por encima.</> : null}</>],
   ['Elige sus canales con /settings', <>Escribe <code>/settings</code> en tu servidor (sólo los admins): dónde cuenta tus eventos en vivo, dónde avisa los cambios de rango, tu ranking de ascenso, dónde se usa <code>/card</code> y el #N en los apodos. Los canales vienen apagados.</>],
   ['Publica tus llaves en texto', <>El bot lee tus anuncios y tus llaves para cargar cada evento solo. Una llave en <b>texto</b> entra sola; una que es sólo una imagen hay que cargarla a mano. Cada batalla en su renglón, y el ganador marcado.</>],
-  ['Entra a tu dashboard', <>Con la cuenta de Discord del dueño, en <a href={k.dashboard}>tu dashboard</a>: tu puntaje, cuántos vuelven a jugar, a quién invitar, los ajustes del bot y tu equipo de admins.</>],
+  ['Entra a tu dashboard', <>Con la cuenta de Discord del dueño, en <a href={k.dashboard}>tu dashboard</a>: tu puntaje, cuántos vuelven a competir, a quién invitar, los ajustes del bot y tu equipo de admins.</>],
 ];
 
 const TIERS = [

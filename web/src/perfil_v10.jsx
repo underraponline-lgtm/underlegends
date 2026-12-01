@@ -188,7 +188,7 @@ function Momentos({ liga, k, f, p, D, esYo, ligas, ir }) {
     const titSv = enSv.filter((x) => x.pu === 'Campeón').length;
     const ss = [{ id: 'mom:' + k + ':sv', tag: tuSu + ' SERVIDOR', esc: f.sv, beat: 'trap', cta: 'Ver ' + sg, ir: { ruta: '#/sv/' + encodeURIComponent(sg) },
       cuerpo: <><img className="st-logo grande" alt="" src={liga.logo(f.sv)} /><h3 className="st-h">{limpio(sv.nombre || sg)}</h3>
-        <small className="st-s">{enSv.length ? enSv.length + (enSv.length === 1 ? ' noche jugada ahí' : ' noches jugadas ahí') + ' esta temporada'
+        <small className="st-s">{enSv.length ? enSv.length + (enSv.length === 1 ? ' noche compitiendo ahí' : ' noches compitiendo ahí') + ' esta temporada'
           + (titSv ? ' · ' + titSv + (titSv === 1 ? ' título' : ' títulos') : '') : esYo ? 'Tu casa en la Liga' : 'Su casa en la Liga'}</small></> }];
     if ((f.c || []).includes('servidor')) {
       ss.push({ id: 'mom:' + k + ':sv-carta', tag: tuSu + ' CARTA DE ' + sg, esc: f.sv, beat: 'trap', cta: 'Ver la carta', ir: { carta: k, cual: 'servidor' },
@@ -357,7 +357,7 @@ function MejorNoche({ liga, D, esYo }) {
         <div><b>+{num(mn.pts)}</b><small>puntos</small></div>
         <div><b>{mn.gente || '—'}</b><small>raperos</small></div>
         <div><b>{x.gano.length}</b><small>{x.gano.length === 1 ? 'duelo ganado' : 'duelos ganados'}</small></div>
-        <div><b>{D.enT.length}</b><small>{D.enT.length === 1 ? 'noche jugada' : 'noches jugadas'}</small></div>
+        <div><b>{D.enT.length}</b><small>{D.enT.length === 1 ? 'noche compitiendo' : 'noches compitiendo'}</small></div>
       </div>
     </div>
   );
@@ -563,7 +563,7 @@ function Publicaciones({ liga, k, f, p, D, esYo, extra, fil, setFil }) {
       <div className="pv-ej">
         <p><b>Tu muro se llena solo.</b> Todavía no hay nada: esto es lo que va a salir acá.</p>
         {[[SVG.corona, '#E5B800', 'Campeón', 'Ganas una llave', 'sale «Gané…» con las caras de a quién le ganaste'],
-          [<b key="r" className="pv-ej-rg">D</b>, '#29B298', 'Rango', 'Subes de letra', 'jugando el Competitivo: la letra nueva, con su color'],
+          [<b key="r" className="pv-ej-rg">D</b>, '#29B298', 'Rango', 'Subes de letra', 'compitiendo el Competitivo: la letra nueva, con su color'],
           [SVG.mira, '#E41373', 'Most Wanted', 'Cazas a alguien', 'el cartel de Se busca y lo que cobraste']].map(([ic, c, cat, t, d]) => (
           <div key={cat} className="pv-ej-i" style={{ '--tc': c }}><span className="pv-ej-ic">{ic}</span><span><span className="pv-cat">{cat}</span><b>{t}</b><small>{d}</small></span></div>
         ))}
@@ -748,13 +748,13 @@ function SobreEl({ liga, k, f, p, D, esYo }) {
         <div className="pv-sem7l">{orden.map((i) => <span key={i}>{DIA_C[i]}</span>)}</div>
       </>
     );
-    if (dias.length) xs.push(['Suele jugar', 'los ' + dias.map((d) => DIAS_N[d[1]]).join(' y los ') + (nf * 2 > ev.length ? ', ' + fra : ''), dias.map((d) => d[0] + ' un ' + DIA1[d[1]]).join(' · ') + ' · hora del este']);
+    if (dias.length) xs.push(['Suele competir', 'los ' + dias.map((d) => DIAS_N[d[1]]).join(' y los ') + (nf * 2 > ev.length ? ', ' + fra : ''), dias.map((d) => d[0] + ' un ' + DIA1[d[1]]).join(' · ') + ' · hora del este']);
   }
   if (ev.length >= 2) {
     const sv = {};
     ev.forEach((x) => { sv[x.sv] = (sv[x.sv] || 0) + 1; });
     const [s, n] = Object.entries(sv).sort((a, b) => b[1] - a[1])[0];
-    xs.push(['Juega más en', <a key="s" href={'#/sv/' + siglaDe(s)}><img alt="" src={liga.logo(s)} />{(liga.svs[s] || {}).nombre || siglaDe(s)}</a>, n + ' de ' + ev.length + ' noches' + (Object.keys(sv).length > 1 ? ' · en ' + Object.keys(sv).length + ' servidores' : '')]);
+    xs.push(['Compite más en', <a key="s" href={'#/sv/' + siglaDe(s)}><img alt="" src={liga.logo(s)} />{(liga.svs[s] || {}).nombre || siglaDe(s)}</a>, n + ' de ' + ev.length + ' noches' + (Object.keys(sv).length > 1 ? ' · en ' + Object.keys(sv).length + ' servidores' : '')]);
   }
   if (ev[0]) xs.push([esYo ? 'Debutaste' : 'Debutó', fecha(ev[0].t), sinTit(ev[0]) ? siglaDe(ev[0].sv) : ev[0].nom]);
   if (ev.length > 1) { const u = ev[ev.length - 1]; const d = Math.round((Date.now() - u.t) / 864e5); xs.push([esYo ? 'Tu último evento' : 'Su último evento', d <= 0 ? 'hoy' : d === 1 ? 'ayer' : 'hace ' + d + ' días', sinTit(u) ? siglaDe(u.sv) : u.nom]); }

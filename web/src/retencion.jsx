@@ -38,7 +38,7 @@ function Celda({ par, total }) {
 // ── el Dashboard ──────────────────────────────────────────────────────────────────────────────────────────────────────
 export function RetencionDash({ r, liga }) {
   css();
-  if (!r || !r.jugadores) return <p className="pronto-p">Todavía no jugó nadie esta temporada.</p>;
+  if (!r || !r.jugadores) return <p className="pronto-p">Todavía no compitió nadie esta temporada.</p>;
   const t = r.tot || {};
   const una = r.jugadores ? Math.round((100 * r.una) / r.jugadores) : 0;
   const u30 = pct(r.una30);
@@ -51,7 +51,7 @@ export function RetencionDash({ r, liga }) {
       <div className="rt-4">
         <div className="rt-k rt-mal">
           <span>UNA SOLA VEZ</span><b>{una} %</b>
-          <small>{num(r.una)} de los {num(r.jugadores)} que jugaron esta temporada{u30 != null ? '. Entre quienes debutaron hace 30 días o más: ' + u30 + ' % (' + num(r.una30[1]) + ' de ' + num(r.una30[0]) + ')' : ''}</small>
+          <small>{num(r.una)} de los {num(r.jugadores)} que compitieron esta temporada{u30 != null ? '. Entre quienes debutaron hace 30 días o más: ' + u30 + ' % (' + num(r.una30[1]) + ' de ' + num(r.una30[0]) + ')' : ''}</small>
         </div>
         {VENT.map((w) => {
           const par = t[String(w)] || [0, 0];
@@ -64,7 +64,7 @@ export function RetencionDash({ r, liga }) {
         })}
       </div>
       <ul className="rt-lin">
-        {r.multi && r.multi[0] ? <li><b>{pct(r.multi)} %</b> de los debutantes jugó en más de un servidor ({num(r.multi[1])} de {num(r.multi[0])})</li> : null}
+        {r.multi && r.multi[0] ? <li><b>{pct(r.multi)} %</b> de los debutantes compitió en más de un servidor ({num(r.multi[1])} de {num(r.multi[0])})</li> : null}
         <li><b>{num(r.semana || 0)}</b> debutaron en los últimos 7 días</li>
         {ta[0] ? (
           <li className={tend.dir < 0 ? 'rt-baja' : tend.dir > 0 ? 'rt-sube' : ''}>
@@ -79,7 +79,7 @@ export function RetencionDash({ r, liga }) {
         {(r.cohortes || []).map((c) => (
           <div key={c.s} className={'rt-f' + (c.a ? ' rt-arr' : '')} role="row">
             <span>{fecha(c.s)}{c.a ? <small>arranque</small> : null}</span><span>{num(c.n)}</span>
-            {VENT.map((w) => (c.a ? <span key={w} className="rt-c rt-nada" title="La semana del arranque no cuenta: debutaron también los que ya jugaban">·</span>
+            {VENT.map((w) => (c.a ? <span key={w} className="rt-c rt-nada" title="La semana del arranque no cuenta: debutaron también los que ya competían">·</span>
               : <Celda key={w} par={c[String(w)]} total={c.n} />))}
           </div>
         ))}
@@ -99,7 +99,7 @@ export function RetencionDash({ r, liga }) {
           </div>
         </>
       ) : null}
-      <p className="db-tx rt-nota">Debutar es jugar tu primer evento de la temporada; volver, jugar otro evento otro día dentro de esos días. Quien debutó hace menos días todavía no cuenta (ni como que volvió ni como que no). «Va»: la semana todavía tiene gente sin sus días cumplidos. «Pocos»: menos de {MIN}. La semana del arranque no cuenta: ahí debutaron también los que ya jugaban antes. «+1 sv»: jugaron en más de un servidor.</p>
+      <p className="db-tx rt-nota">Debutar es competir en tu primer evento de la temporada; volver, competir en otro evento otro día dentro de esos días. Quien debutó hace menos días todavía no cuenta (ni como que volvió ni como que no). «Va»: la semana todavía tiene gente sin sus días cumplidos. «Pocos»: menos de {MIN}. La semana del arranque no cuenta: ahí debutaron también los que ya competían antes. «+1 sv»: compitieron en más de un servidor.</p>
     </div>
   );
 }
@@ -133,7 +133,7 @@ export function RetencionSocio({ r }) {
       })}</ul>
       {faltan.length ? <p className="rt-vb-n">A {faltan.join(' y ')} días: todavía nadie de la Liga lleva tanto tiempo desde su debut.</p> : null}
       {r.consejo ? <p className="rt-consejo"><b>Una idea</b>{r.consejo}</p> : null}
-      {r.multi ? <p className="sp-nota">De tus {num(r.n)} nuevos, {num(r.multi)} {r.multi === 1 ? 'jugó' : 'jugaron'} también en otro servidor de la Liga: eso suma a todos.</p> : null}
+      {r.multi ? <p className="sp-nota">De tus {num(r.n)} nuevos, {num(r.multi)} {r.multi === 1 ? 'compitió' : 'compitieron'} también en otro servidor de la Liga: eso suma a todos.</p> : null}
     </div>
   );
 }
@@ -145,8 +145,8 @@ export function RetencionPublica({ liga }) {
   css();
   return (
     <div className="rt-pub">
-      {r.sem ? <p><b>{num(r.sem)}</b><span>personas jugaron su primer evento de la temporada en los últimos 7 días</span></p> : null}
-      {r.diez ? <p><b>{r.diez} de cada 10</b><span>nuevos volvieron a jugar en su primer mes{r.vol ? ': ya son ' + num(r.vol) : ''}</span></p> : null}
+      {r.sem ? <p><b>{num(r.sem)}</b><span>personas compitieron en su primer evento de la temporada en los últimos 7 días</span></p> : null}
+      {r.diez ? <p><b>{r.diez} de cada 10</b><span>nuevos volvieron a competir en su primer mes{r.vol ? ': ya son ' + num(r.vol) : ''}</span></p> : null}
     </div>
   );
 }

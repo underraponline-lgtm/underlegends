@@ -117,7 +117,7 @@ export default function Coleccion({ ins, mias, pct, extra, Titulos, Marcos, onEs
             <span className="cl-rk">Tu última</span>
             <button type="button" className={'cl-ult-i' + (RAREZA(p(ultima[0]))[0] ? ' r-' + RAREZA(p(ultima[0]))[0] : '')} onClick={() => tocar(ultima[0])}>
               <span aria-hidden="true">{ultima[1]}</span><b>{ultima[2]}</b></button>
-          </>) : <><span className="cl-rk">Tu primera</span><p className="ves-nota">Juega tu primer evento y te llevas Debut.</p></>}
+          </>) : <><span className="cl-rk">Tu primera</span><p className="ves-nota">Compite en tu primer evento y te llevas Debut.</p></>}
           {cerca.length ? (<>
             <span className="cl-rk">Las que tiene más gente y tú no</span>
             <ul className="cl-cerca">

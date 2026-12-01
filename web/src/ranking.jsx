@@ -253,26 +253,26 @@ const COL = {
   rg: { t: 'Rango', tit: 'La letra, de E a SSS: sale del Score y aparece con 10 eventos', s: (f) => (f.rg ? f.sc || 0 : ''),
     v: (f, x) => (f.rg ? <span className="rg rk-rg" style={{ background: x.liga.colorRg(f.rg) }}>{f.rg}</span> : NADA) },
   sc: { t: 'Score', tit: 'El número del Competitivo, de 0 a 100', s: (f) => f.sc || 0, v: (f) => (f.sc ? coma(f.sc) : NADA) },
-  pts: { t: 'Puntos', tc: 'Pts', tit: 'Cada evento suma según el puesto y cuánta gente jugó', s: (f) => f.pts || 0, v: (f) => num(f.pts) },
+  pts: { t: 'Puntos', tc: 'Pts', tit: 'Cada evento suma según el puesto y cuánta gente compitió', s: (f) => f.pts || 0, v: (f) => num(f.pts) },
   // 📈 la tendencia: se ordena por lo que sumó esta semana (la última barra)
   ten: { t: 'Esta semana', tc: 'Sem.', tit: 'Lo que sumó esta semana; las barritas, cada semana de la temporada',
     s: (f) => (((SEM && SEM.g[f.k]) || []).slice(-1)[0] || 0), v: (f, x) => <Tendencia g={x.sem && x.sem.g[f.k]} lunes={x.sem && x.sem.lunes} /> },
-  ev: { t: 'Eventos', tc: 'Ev', tit: 'Eventos jugados en la temporada', s: (f) => f.ev || 0, v: (f) => f.ev || 0 },
+  ev: { t: 'Eventos', tc: 'Ev', tit: 'Eventos disputados en la temporada', s: (f) => f.ev || 0, v: (f) => f.ev || 0 },
   // ⚡ ACTIVIDAD · EN GENERAL (Dlx, 13/11/2026: «se calcula los más activos en general en la liga global» → «todo lo que
   // juegas»): eventos + batallas de liga + duelos de la temporada. `lg` lo manda el ciclo (`_lgj_de()`), sólo si jugó
-  act: { t: 'Actividad', tc: 'Act.', tit: 'Todo lo que jugó en la temporada: eventos, batallas de liga y duelos', s: (f) => actDe(f), v: (f) => num(actDe(f)) },
-  lgj: { t: 'Liga', tit: 'Batallas de liga jugadas en la temporada', s: (f) => f.lg || 0, v: (f) => f.lg || 0 },
-  duj: { t: 'Duelos', tit: 'Duelos uno contra uno jugados en las llaves', s: (f) => duDe(f)[1] || 0, v: (f) => duDe(f)[1] || 0 },
+  act: { t: 'Actividad', tc: 'Act.', tit: 'Todo lo que disputó en la temporada: eventos, batallas de liga y duelos', s: (f) => actDe(f), v: (f) => num(actDe(f)) },
+  lgj: { t: 'Liga', tit: 'Batallas de liga disputadas en la temporada', s: (f) => f.lg || 0, v: (f) => f.lg || 0 },
+  duj: { t: 'Duelos', tit: 'Duelos uno contra uno disputados en las llaves', s: (f) => duDe(f)[1] || 0, v: (f) => duDe(f)[1] || 0 },
   // 🎯 los del Competitivo: sólo los de servidores Tier 1 (`evc`, 13/11/2026; sin él son los mismos que `ev`)
   evc: { t: 'Eventos', tc: 'Ev', tit: 'Eventos en servidores Tier 1 y 2: los que cuentan para el Competitivo', s: (f) => evcDe(f), v: (f) => evcDe(f) },
-  wr: { t: 'Win%', tit: 'Duelos ganados sobre duelos jugados', s: (f) => (f.wr ? pct(f.wr) : ''), v: (f) => (f.wr ? Math.round(pct(f.wr)) + '%' : NADA) },
+  wr: { t: 'Win%', tit: 'Duelos ganados sobre duelos disputados', s: (f) => (f.wr ? pct(f.wr) : ''), v: (f) => (f.wr ? Math.round(pct(f.wr)) + '%' : NADA) },
   racha: { t: 'Racha', tit: 'La que lleva ahora / la más larga de la temporada',
     s: (f) => { const r = f.rch || [0, 0]; return r[0] * 1000 + r[1]; },
     v: (f) => { const r = f.rch || [0, 0]; return r[1] ? <span className={'rk-rch' + (r[0] ? ' viva' : '')}>{r[0]}<span>/{r[1]}</span></span> : NADA; } },
   ract: { t: 'Ahora', tit: 'Eventos seguidos que lleva ahora', s: (f) => (f.rch || [0])[0],
     v: (f) => { const r = (f.rch || [0])[0]; return r ? <span className="rk-rch viva">{r}</span> : 0; } },
   rmax: { t: 'La más larga', tc: 'Máx.', tit: 'La racha más larga de la temporada', s: (f) => (f.rch || [0, 0])[1], v: (f) => (f.rch || [0, 0])[1] },
-  ult: { t: 'Último evento', tit: 'Cómo le fue la última vez que jugó, y cuándo', s: (f) => (f.ult || [])[0] || '',
+  ult: { t: 'Último evento', tit: 'Cómo le fue la última vez que compitió, y cuándo', s: (f) => (f.ult || [])[0] || '',
     v: (f) => { const u = f.ult || []; return u[0] ? <span className="rk-ult"><b>{resultado(u[1], true)}</b><small>{fechaCorta(u[0])}</small></span> : NADA; } },
   caz: { t: 'Cazó', tit: 'Most Wanted: a cuántos cazó', s: (f) => f.caz || 0, v: (f, x) => (x.mw ? f.caz || 0 : NADA) },
   czd: { t: 'Cazado', tit: 'Most Wanted: cuántas veces lo cazaron', s: (f) => f.czd || 0, v: (f, x) => (x.mw ? f.czd || 0 : NADA) },
@@ -285,13 +285,13 @@ const COL = {
   mwz: { t: 'Cazado', tit: 'Cuántas veces lo cazaron', s: (f) => f.czd || 0, v: (f) => f.czd || NADA },
   mws: { t: 'Sobrevivió', tc: 'Sobr.', tit: 'Cuántas veces sobrevivió siendo buscado', s: (f) => f.sob || 0, v: (f) => f.sob || NADA },
   g: { t: 'Ganados', tc: 'Gan.', s: (f) => f.g || 0, v: (f) => f.g || 0 },
-  t: { t: 'Jugados', tc: 'Jug.', s: (f) => f.t || 0, v: (f) => f.t || 0 },
+  t: { t: 'Disputados', tc: 'Disp.', s: (f) => f.t || 0, v: (f) => f.t || 0 },
   // `tl`: su nombre en el renglón de la lista del celular (22/11/2026: «Jug. 138 · % 54%» repetía el signo)
-  wrd: { t: '%', tl: 'Ganó', tit: 'Ganados sobre jugados', s: (f) => (f.t ? f.g / f.t : 0), v: (f) => (f.t ? Math.round((100 * f.g) / f.t) + '%' : NADA) },
+  wrd: { t: '%', tl: 'Ganó', tit: 'Ganados sobre disputados', s: (f) => (f.t ? f.g / f.t : 0), v: (f) => (f.t ? Math.round((100 * f.g) / f.t) + '%' : NADA) },
   oro: { t: '1.º', tit: 'Primeros puestos', s: (f) => f.oro || 0, v: (f) => f.oro || PUNTO },
   seg: { t: '2.º', tit: 'Segundos puestos', s: (f) => f.seg || 0, v: (f) => f.seg || PUNTO },
   ter: { t: '3.º', tit: 'Terceros puestos', s: (f) => f.ter || 0, v: (f) => f.ter || PUNTO },
-  sem: { t: 'Semis', tit: 'Semifinales jugadas', s: (f) => f.sem || 0, v: (f) => f.sem || PUNTO },
+  sem: { t: 'Semis', tit: 'Semifinales disputadas', s: (f) => f.sem || 0, v: (f) => f.sem || PUNTO },
   pais: { t: 'País', cls: 'c-n', txt: 1, s: (f) => norm(nombrePais(f.cc)), v: (f, x) => <Pais x={x} f={f} /> },
   np: { t: 'Raperos', tc: 'Rap.', s: (f) => f.n || 0, v: (f) => f.n || 0 },
   prom: { t: 'Por rapero', tit: 'Puntos por cada rapero de ese país', s: (f) => (f.n ? f.pts / f.n : 0), v: (f) => (f.n ? num(Math.round(f.pts / f.n)) : NADA) },
@@ -429,9 +429,9 @@ const NUMEROS = {
     det: (t, c) => {
       const [g, j] = c.fila.t != null ? [c.fila.g || 0, c.fila.t || 0] : duDe(t);
       const rd = rdDe(c, t);
-      return [['Ganados', g], ['Jugados', j], j ? ['Ganó el', pctDe(g, j) + '%'] : null, rd[1] ? ['Racha', rd[0]] : null, rd[1] ? ['Mejor racha', rd[1]] : null];
+      return [['Ganados', g], ['Disputados', j], j ? ['Ganó el', pctDe(g, j) + '%'] : null, rd[1] ? ['Racha', rd[0]] : null, rd[1] ? ['Mejor racha', rd[1]] : null];
     },
-    vs: (a, b, c) => [['Ganados', gjDe(a)[0], gjDe(b)[0], String], ['Jugados', gjDe(a)[1], gjDe(b)[1], String],
+    vs: (a, b, c) => [['Ganados', gjDe(a)[0], gjDe(b)[0], String], ['Disputados', gjDe(a)[1], gjDe(b)[1], String],
       ['% ganados', pctDe(...gjDe(a)), pctDe(...gjDe(b)), (v) => v + '%'], ['Racha', rdDe(c, a)[0], rdDe(c, b)[0], String],
       ['Mejor racha', rdDe(c, a)[1], rdDe(c, b)[1], String]],
   },
@@ -539,14 +539,14 @@ const SUBS = {
         filas: (L) => (L.d.tabla || []).filter((f) => actDe(f) > 0),
         orden: (a, b) => (actDe(b) - actDe(a)) || ((b.ev || 0) - (a.ev || 0)) || ((b.pts || 0) - (a.pts || 0)),
         cols: ['i', 'n', 'act', 'ev', 'lgj', 'duj', 'ult'], movil: ['i', 'n', 'act', 'ev'],
-        baj: <>Quién <b>juega más</b> en toda la Liga: cada evento, cada batalla de liga y cada duelo de la temporada suman uno. A igual cantidad, el que jugó más eventos.</>,
-        valor: [actDe, ['jugada', 'jugadas']], dato: (f) => num(actDe(f)) + ' JUGADAS', porQue: 'por jugadas',
+        baj: <>Quién <b>compite más</b> en toda la Liga: cada evento, cada batalla de liga y cada duelo de la temporada suman uno. A igual cantidad, el que compitió en más eventos.</>,
+        valor: [actDe, ['competida', 'competidas']], dato: (f) => num(actDe(f)) + ' COMPETIDAS', porQue: 'por competidas',
       }],
       ['En eventos', {
         filas: (L) => (L.d.tabla || []).filter((f) => (f.ev || 0) > 0),
         orden: (a, b) => ((b.ev || 0) - (a.ev || 0)) || ((b.pts || 0) - (a.pts || 0)),
         cols: ['i', 'n', 'ev', 'ult', 'pts'], movil: ['i', 'n', 'ev', 'ult'],
-        baj: <>Quién <b>participó más</b> en eventos: los jugados en la temporada, en todos los servidores. A igual cantidad, el que tiene más puntos.</>,
+        baj: <>Quién <b>participó más</b> en eventos: los disputados en la temporada, en todos los servidores. A igual cantidad, el que tiene más puntos.</>,
         valor: [(f) => f.ev || 0, ['evento', 'eventos']], dato: (f) => f.ev + (f.ev === 1 ? ' EVENTO' : ' EVENTOS'), porQue: 'por eventos',
       }],
     ],
@@ -595,8 +595,8 @@ const SUBS = {
   // 🎯 las misiones de la semana (05/10/2026): su propia vista (`Misiones`), como las divisiones
   misiones: {
     et: 'Misiones', propia: Misiones, filas: () => [], orden: () => 0, hay: (L) => !!L.d.mis,
-    siNo: <><b>Misiones</b>: tres por semana, las mismas para todos, que se cumplen jugando y suman a tu Temporada. Las primeras arrancan el lunes a las 11 AM.</>,
-    baj: <>Tres por semana, las mismas para todos: se cumplen <b>jugando</b> y cada una suma a tu <b>Temporada</b>. Las tres juntas dan un bono, y cada uno tiene además <b>su presa</b>.</>,
+    siNo: <><b>Misiones</b>: tres por semana, las mismas para todos, que se cumplen compitiendo y suman a tu Temporada. Las primeras arrancan el lunes a las 11 AM.</>,
+    baj: <>Tres por semana, las mismas para todos: se cumplen <b>compitiendo</b> y cada una suma a tu <b>Temporada</b>. Las tres juntas dan un bono, y cada uno tiene además <b>su presa</b>.</>,
   },
   // 📈 LOS ASCENSOS (Dlx, 17/10/2026: «quizás crear uno que diga RANKING ASCENSOS en la página de rankings»): el
   // ranking de ascenso de cada servidor, al día (`bot/ascenso.py`). Su propia vista (`Ascensos`): un servidor por vez
@@ -617,8 +617,8 @@ const SUBS = {
   divisiones: {
     // ⚠️ `orden` tiene que estar aunque no haya tabla: `armar()` busca su columna en `COL` y sin él revienta
     et: 'Divisiones', propia: Divisiones, filas: () => [], orden: () => 0, hay: (L) => !!L.d.div,
-    siNo: <><b>Divisiones</b>: una tabla por semana, de a 30. Juegas un evento y entras en Sexta; los cinco primeros de cada grupo suben y ganan Puntos de Tienda, y los cinco últimos bajan.</>,
-    baj: <>Una tabla por semana, de a 30: juegas un evento y entras. Los <b>primeros</b> de cada grupo suben de división y ganan <b>Puntos de Tienda</b>; los últimos bajan.</>,
+    siNo: <><b>Divisiones</b>: una tabla por semana, de a 30. Compites en un evento y entras en Sexta; los cinco primeros de cada grupo suben y ganan Puntos de Tienda, y los cinco últimos bajan.</>,
+    baj: <>Una tabla por semana, de a 30: compites en un evento y entras. Los <b>primeros</b> de cada grupo suben de división y ganan <b>Puntos de Tienda</b>; los últimos bajan.</>,
   },
 };
 for (const id of Object.keys(NUMEROS)) SUBS[id].nums = NUMEROS[id];
@@ -815,7 +815,7 @@ function TuTira({ x, cfg, sub, base, iYo, lugar, yo, dc, encontrarme, tira, mira
     // verificado, pero sin fila en la temporada: todavía no jugó
     return (
       <div className="rk-tu invita" ref={tira}>
-        <span className="rk-tu-l"><Ico n="yo" t={22} /><b>Todavía no estás en este ranking: juega un evento y apareces.</b></span>
+        <span className="rk-tu-l"><Ico n="yo" t={22} /><b>Todavía no estás en este ranking: compite en un evento y apareces.</b></span>
       </div>
     );
   }
@@ -823,7 +823,7 @@ function TuTira({ x, cfg, sub, base, iYo, lugar, yo, dc, encontrarme, tira, mira
     // entraste, pero tu Discord no está atado a ningún rapero de la Liga: verificarte lo ata
     return (
       <div className="rk-tu invita" ref={tira}>
-        <span className="rk-tu-l"><Ico n="yo" t={22} /><b>No encontramos tu perfil de rapero: si ya jugaste, verifícate y te marcamos en cada ranking.</b></span>
+        <span className="rk-tu-l"><Ico n="yo" t={22} /><b>No encontramos tu perfil de rapero: si ya competiste, verifícate y te marcamos en cada ranking.</b></span>
         <a className="btn verde chico rk-tu-btn" href="#/cuenta/verificar">Verificarme</a>
       </div>
     );
@@ -831,7 +831,7 @@ function TuTira({ x, cfg, sub, base, iYo, lugar, yo, dc, encontrarme, tira, mira
   if (!lugar) {
     return (
       <div className="rk-tu invita" ref={tira}>
-        <span className="rk-tu-l"><Ico n="yo" t={22} /><b>Todavía no estás en este ranking: juega un evento y apareces.</b></span>
+        <span className="rk-tu-l"><Ico n="yo" t={22} /><b>Todavía no estás en este ranking: compite en un evento y apareces.</b></span>
         <Porque sub={sub} c={ctx(null, 0, null)} n={0} titulo={cfg.et} linea="Tu lugar · todavía no estás en este ranking" />
       </div>
     );
@@ -1032,7 +1032,7 @@ function Dims({ D, val, color, tuyas, conf, mias }) {
             </ul>
             <div className="fz-notas">
               <p><b>Tier 1 y 2</b>Sólo cuentan los eventos de servidores Tier 1 y 2.</p>
-              {conf ? <p><b>Confianza</b>Hasta los {conf} eventos el Score se multiplica por menos de 1: jugar más también lo sube.</p> : null}
+              {conf ? <p><b>Confianza</b>Hasta los {conf} eventos el Score se multiplica por menos de 1: competir más también lo sube.</p> : null}
             </div>
           </div>
         </dialog>
@@ -1141,7 +1141,7 @@ function Detalle({ x, cfg, f, perf }) {
         ) : vs ? <Versus x={x} a={yo} b={t} cats={nums.vs(yo, t, c)} /> : null}
         {!nums.sinSemanas && x.sem && x.sem.g[f.k] ? <Semanas g={x.sem.g[f.k]} lunes={x.sem.lunes} /> : null}
         <span className="rk-det-t">SUS EVENTOS{evs && evs.length ? ' · ' + evs.length : ''}</span>
-        {evs === null ? <p className="rk-det-c">Cargando…</p> : !evs.length ? <p className="rk-det-c">Todavía no jugó en la temporada.</p> : (
+        {evs === null ? <p className="rk-det-c">Cargando…</p> : !evs.length ? <p className="rk-det-c">Todavía no compitió en la temporada.</p> : (
           <ol className="rk-det-e">
             {evs.slice(0, 5).map((ev) => (
               <li key={ev.n}>
@@ -1465,7 +1465,7 @@ export function Ranking({ liga, sub: subRuta, ver: abre = '', dc, raiz }) {
     } else if (sub === 'duelos') {
       // ⚔️ (18/11/2026) /api/duelos trae los primeros 300, y quien jugó y quedó más abajo leía «Todavía no jugaste un
       // duelo»: con duelos en su fila (`du`), está más abajo. Y mientras la lista no llegó, nada: no se sabe todavía
-      if (base.length) lugar = { cara, quien, n: 0, txt: duDe(yo)[1] ? 'Estás más abajo de los que muestra la tabla' : 'Todavía no jugaste un duelo uno contra uno' };
+      if (base.length) lugar = { cara, quien, n: 0, txt: duDe(yo)[1] ? 'Estás más abajo de los que muestra la tabla' : 'Todavía no competiste en un duelo uno contra uno' };
     } else if (cfg.grupo === 'crew' && !miCrewF) {
       // 👥 (18/11/2026) sin crew, lo que falta es una crew, no jugar: decía «juega un evento y apareces»
       lugar = { cara, quien, n: 0, txt: 'Todavía no estás en una crew: súmate a una o arma la tuya' };
@@ -1706,7 +1706,7 @@ export function Ranking({ liga, sub: subRuta, ver: abre = '', dc, raiz }) {
                   <button type="button" className={!sv && !cc && !soloSigo && !soloNuevos ? 'on' : ''} aria-pressed={!sv && !cc && !soloSigo && !soloNuevos}
                     onClick={() => { setSv(''); setCc(''); setSoloSigo(false); setSoloNuevos(false); }}>Todos</button>
                   {nuevos ? <button type="button" className={'rk-chip-nuevo' + (soloNuevos ? ' on' : '')} aria-pressed={soloNuevos}
-                    onClick={() => setSoloNuevos(!soloNuevos)} title="Los que jugaron su primer evento esta semana">Nuevos · {nuevos}</button> : null}
+                    onClick={() => setSoloNuevos(!soloNuevos)} title="Los que compitieron en su primer evento esta semana">Nuevos · {nuevos}</button> : null}
                   {x.sigo.size ? <button type="button" className={soloSigo ? 'on' : ''} aria-pressed={soloSigo} onClick={() => setSoloSigo(!soloSigo)}>A quién sigues</button> : null}
                   {svs.length > 1 ? svs.map((s) => (
                     <button type="button" key={s} className={sv === s ? 'on' : ''} aria-pressed={sv === s} onClick={() => setSv(sv === s ? '' : s)}>

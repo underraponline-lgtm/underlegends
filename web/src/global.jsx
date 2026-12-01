@@ -73,9 +73,9 @@ function limpioEv(s) {
 }
 /** el «por qué es pro», dicho en palabras */
 function porTx(s) {
-  if (/^FMS .+ 20\d\d\/\d\d$/.test(s)) return 'Juega la ' + s;
-  if (/^FMS Internacional/.test(s)) return 'Jugó la FMS Internacional 2026';
-  if (/^Red Bull Batalla Final Internacional/.test(s)) return 'Jugó la Final Internacional de Red Bull 2026';
+  if (/^FMS .+ 20\d\d\/\d\d$/.test(s)) return 'Compite en la ' + s;
+  if (/^FMS Internacional/.test(s)) return 'Compitió en la FMS Internacional 2026';
+  if (/^Red Bull Batalla Final Internacional/.test(s)) return 'Compitió en la Final Internacional de Red Bull 2026';
   if (/^Campeón nacional de Red Bull/.test(s)) return 'Campeón nacional de Red Bull 2026/27';
   if (/^Decidido por/.test(s)) return 'Pro por decisión de la Liga';
   if (/^FMS /.test(s)) return 'Está en la ' + s + ' 2026/27';
@@ -231,7 +231,7 @@ function Etiq({ g }) {
 /** «Pro y Under»: los grupos en una frase */
 const gruposTx = (g) => { const xs = gruposDe(g).map((x) => GRUPO[x]); return xs.length > 1 ? xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1] : xs[0] || ''; };
 function Marca({ g }) {
-  if (!g.jb) return <span className="gl-nojugo">Todavía no jugó en la T1</span>;
+  if (!g.jb) return <span className="gl-nojugo">Todavía no compitió en la T1</span>;
   if (g.nb < 3) return <span className="gl-prov" title="Menos de 3 batallas contadas: su puesto todavía se mueve mucho">Provisional</span>;
   return null;
 }
@@ -272,12 +272,12 @@ function verbo(r, tu, min = false) {
 }
 /** por qué está en ese puesto: su mejor batalla (y el título de ese evento si lo ganó) */
 function PorQue({ X, g, tu = false, min = false }) {
-  if (!g.jb) return ANTES[g.k] || 'Todavía no jugó una batalla de la T1 que leamos.';
+  if (!g.jb) return ANTES[g.k] || 'Todavía no compitió en una batalla de la T1 que leamos.';
   const b = g.b[0];
   if (!b) {
     const t = g.t[0];
     if (t) return (tu ? 'Fuiste ' : 'Fue ') + PUESTO[t[1]].toLowerCase() + ' en ' + limpioEv((X.ev[t[0]] || [])[1]);
-    return (tu ? 'Jugaste ' : 'Jugó ') + plural(g.jb, 'batalla', 'batallas') + ' y todavía no ' + (tu ? 'ganaste' : 'ganó') + ' ninguna';
+    return (tu ? 'Competiste en ' : 'Compitió en ') + plural(g.jb, 'batalla', 'batallas') + ' y todavía no ' + (tu ? 'ganaste' : 'ganó') + ' ninguna';
   }
   const camp = g.t.find((t) => t[0] === b[0] && t[1] === 1);
   return <>{verbo(b[3], tu, min)} <b>{rivalDe(X, b)}</b> {dondeTx(X, b)}{camp ? (tu ? ' y te llevaste el título' : ' y se llevó el título') : ''}</>;
@@ -664,7 +664,7 @@ function Rail({ X, liga, yo, abrir, setFiltro }) {
         </section>
       ) : null}
       {X.noJugo.length ? (
-        <section><div className="gl-sec-t"><h3>Pros que todavía no jugaron</h3><small>En la T1</small></div>
+        <section><div className="gl-sec-t"><h3>Pros que todavía no compitieron</h3><small>En la T1</small></div>
           {X.noJugo.map((g) => <Mini key={g.k} liga={liga} g={g} sub={ANTES[g.k] ? 'Ganó Red Bull Perú el 12/09, antes de la T1' : porTx((g.por || [])[0] || '')} der={<Etiq g={g} />} abrir={abrir} />)}
         </section>
       ) : null}
@@ -805,9 +805,9 @@ function Como({ X, D, yo, movil, verGrupo }) {
     [P.resto, 'El resto, y los eventos de la Liga de menos de 8']].filter((y) => y[0] != null);
   const lunes = proximoLunes(D.t);
   const REGLA = {
-    pro: <>Juega una liga <b>FMS</b> 2026/27, jugó las finales internacionales de <b>FMS o Red Bull 2026</b>, o es <b>campeón nacional de Red Bull</b> 2026/27.</>,
-    plaza: <>Todo lo de <b>afuera de la Liga</b> que no es Pro: plazas, torneos independientes, regionales y nacionales de Red Bull sin título. Un Pro o alguien de la Liga que <b>también juega plazas</b> lleva los dos.</>,
-    liga: <>Juega en los <b>eventos de Discord de la Liga</b> y sus socios, verificado con su perfil.</>,
+    pro: <>Compite en una liga <b>FMS</b> 2026/27, compitió en las finales internacionales de <b>FMS o Red Bull 2026</b>, o es <b>campeón nacional de Red Bull</b> 2026/27.</>,
+    plaza: <>Todo lo de <b>afuera de la Liga</b> que no es Pro: plazas, torneos independientes, regionales y nacionales de Red Bull sin título. Un Pro o alguien de la Liga que <b>también compite en plazas</b> lleva los dos.</>,
+    liga: <>Compite en los <b>eventos de Discord de la Liga</b> y sus socios, verificado con su perfil.</>,
   };
   return (
     <section className="gl-esc gl-in gl-como" id="gl-como">
@@ -867,8 +867,8 @@ function Record({ g }) {
 function Camino({ X, g, tu }) {
   if (!g.jb) {
     return (
-      <div className="gl-nojuega-f"><span className="gl-nojugo">Todavía no jugó en la T1</span><p>{ANTES[g.k] || 'Todavía no jugó una batalla de la T1 que leamos.'}</p>
-        <p className="gl-fi-pie">Cuando juegue una jornada de FMS, una final de Red Bull o un evento que leamos, sus batallas aparecen acá y entra a la tabla con su puesto.</p></div>
+      <div className="gl-nojuega-f"><span className="gl-nojugo">Todavía no compitió en la T1</span><p>{ANTES[g.k] || 'Todavía no compitió en una batalla de la T1 que leamos.'}</p>
+        <p className="gl-fi-pie">Cuando compita en una jornada de FMS, una final de Red Bull o un evento que leamos, sus batallas aparecen acá y entra a la tabla con su puesto.</p></div>
     );
   }
   const evs = porEvento(g);
@@ -909,7 +909,7 @@ function Ficha({ X, liga, g, yo, cerrar }) {
         <button type="button" className="gl-cerrar" onClick={cerrar} aria-label="Cerrar la ficha"><Ico n="cerrar" t={16} /></button>
       </div>
       {tu ? null : <BotonSeguirG liga={liga} g={g} si={loSigo(g)} seguir={seguir} />}
-      <div className="gl-datos"><div><small>Puesto</small><b>{g.pos ? '#' + g.pos : '—'}</b></div><div><small>Puntos</small><b>{g.jb ? n1(g.p) : '—'}</b></div><div><small>Jugadas</small><b>{g.jb || 0}</b></div></div>
+      <div className="gl-datos"><div><small>Puesto</small><b>{g.pos ? '#' + g.pos : '—'}</b></div><div><small>Puntos</small><b>{g.jb ? n1(g.p) : '—'}</b></div><div><small>Disputadas</small><b>{g.jb || 0}</b></div></div>
       {g.jb && g.nb ? <Record g={g} /> : null}
       {b ? <p className="gl-mejor"><span>{tu ? 'Tu mejor victoria' : 'Su mejor victoria'}</span><PorQue X={X} g={g} tu={tu} min />. <b>+{n1(b[4])}</b></p> : null}
       {tiene(g, 'pro') && g.por && g.por.length ? (
@@ -968,13 +968,13 @@ function PorQueEstas({ X, yo, sesion }) {
   if (!yo) {
     return (
       <div className="rk-pq-in">
-        <section><span className="rk-pq-t">PARA ENTRAR</span><p>{sesion ? 'Juega una batalla de la T1 en un evento que leemos. Con una alcanza para aparecer.' : 'Entra con Discord: si ya jugaste en la T1, tu lugar aparece al toque.'}</p></section>
+        <section><span className="rk-pq-t">PARA ENTRAR</span><p>{sesion ? 'Compite en una batalla de la T1 en un evento que leemos. Con una alcanza para aparecer.' : 'Entra con Discord: si ya competiste en la T1, tu lugar aparece al toque.'}</p></section>
         <section><span className="rk-pq-t">CÓMO SUBIR</span>
           <ol className="rk-pq-pasos">
-            <li>Juega en eventos que leemos: <b>la Liga</b> (peso {n2(P.liga)}), <b>una plaza</b> ({n2(P.plaza)}) o una <b>plaza grande</b> ({n2(P.rb_regional)}).</li>
+            <li>Compite en eventos que leemos: <b>la Liga</b> (peso {n2(P.liga)}), <b>una plaza</b> ({n2(P.plaza)}) o una <b>plaza grande</b> ({n2(P.rb_regional)}).</li>
             <li>Ganarle a alguien fuerte vale más: la fuerza del rival multiplica.</li>
             <li>Llega lejos: la final vale ×{n2(X.ronda.final || 2)} y la semi ×{n2(X.ronda.semifinal || 1.5)}. Si sales campeón, el título suma aparte.</li>
-            <li>Cuentan tus {X.mejores} mejores: juega seguido para llenarlas.</li>
+            <li>Cuentan tus {X.mejores} mejores: compite seguido para llenarlas.</li>
           </ol></section>
       </div>
     );
@@ -995,7 +995,7 @@ function PorQueEstas({ X, yo, sesion }) {
     libres > 0 ? <>Llena tus {X.mejores}: te {libres === 1 ? 'queda 1 lugar' : 'quedan ' + libres + ' lugares'} y cada victoria suma entera.</>
       : peor < 0.05 ? <>Tus {X.mejores} están llenos, pero hay batallas perdidas adentro: la próxima victoria reemplaza una y suma entera.</>
         : <>Tus {X.mejores} están llenos: una victoria nueva suma lo que le gane a tu peor batalla ({n1(peor)}).</>,
-    <>Juega en una plaza: unos cuartos ganados contra alguien de fuerza 3 valen <b>{n1(vPlaza)}</b> en una plaza y <b>{n1(vLiga)}</b> en la Liga.</>,
+    <>Compite en una plaza: unos cuartos ganados contra alguien de fuerza 3 valen <b>{n1(vPlaza)}</b> en una plaza y <b>{n1(vLiga)}</b> en la Liga.</>,
     <>Ganarle a alguien más fuerte multiplica: la fuerza del rival va de 1 a 10.</>,
     arriba ? <>Para pasar a {nombre(arriba)} (#{arriba.pos}) te {falta < 0.05 ? 'alcanza con cualquier victoria' : <>faltan <b>{n1(falta)} pts</b></>}{falta >= 0.05 && falta < vLiga ? ': una victoria en cuartos de la Liga ya alcanza.' : falta >= 0.05 && falta < vPlaza ? ': una victoria en cuartos de una plaza alcanza.' : '.'}</> : <>Eres el #1: cuida tus {X.mejores} mejores.</>,
   ];
@@ -1095,7 +1095,7 @@ export function RankingGlobal({ liga, dc, movil }) {
   const irComo = (e) => { e.preventDefault(); const r = e.currentTarget.getRootNode(); ir(r.getElementById ? r.getElementById('gl-como') : null); };
   const verPq = () => setPq(true);
   const lunes = proximoLunes(D.t);
-  const cuenta = [miles(X.conPts) + ' con puntos'].concat(X.sinPts ? [miles(X.sinPts) + ' sin ganar todavía'] : [], X.noJugo.length ? [X.noJugo.length + ' sin jugar'] : []);
+  const cuenta = [miles(X.conPts) + ' con puntos'].concat(X.sinPts ? [miles(X.sinPts) + ' sin ganar todavía'] : [], X.noJugo.length ? [X.noJugo.length + ' sin competir'] : []);
   return (
     <div className="gl">
       <Afiche X={X} D={D} liga={liga} abrir={setFicha} irComo={irComo} />

@@ -1183,7 +1183,7 @@ export function Publicaciones({ liga, enc, foco = '' }) {
               : !liga.muroListo ? <MuroCargando />
                 : qn || fil || sv ? <Vacio titulo="Nada con eso" texto="Prueba con otro nombre, otro servidor u otro filtro."
                   acciones={[['Ver todo', () => { setQ(''); setFil0(''); setSv0(''); }]]} />
-                  : <Vacio titulo="Todavía no pasó nada" texto="Cuando se juegue el primer evento, aparece acá solo." acciones={[['Ver los eventos', '#/eventos']]} />
+                  : <Vacio titulo="Todavía no pasó nada" texto="Cuando se dispute el primer evento, aparece acá solo." acciones={[['Ver los eventos', '#/eventos']]} />
           )}
           {porDia.length > dias ? <button type="button" className="btn borde2 chico pw-mas" onClick={() => setDias(dias + 4)}>Ver los días de antes</button> : null}
           <div className="pw-solo-cel pw-pila"><Sigo liga={liga} sigo={sigo} onVer={() => setSv('sigo')} /><Avisame /></div>

@@ -242,8 +242,8 @@ function LigaCelda({ liga, k, x }) {
   if (!mias.length) {
     return (
       <li className="ta-m tj-liga bloq">
-        <a className="ta-m-c" href="#/ligas" aria-label="Las ligas: tu carta de liga sale al jugar una">
-          <span className="tj-c ta-hueco"><span>Sale al jugar una liga de un servidor</span></span>
+        <a className="ta-m-c" href="#/ligas" aria-label="Las ligas: tu carta de liga sale al competir en una">
+          <span className="tj-c ta-hueco"><span>Sale al competir en una liga de un servidor</span></span>
           <span className="ta-cand"><Ico n="candado" t={22} /></span>
         </a>
         <b>{NOMBRE.liga}</b><small>todavía no</small>
@@ -397,7 +397,7 @@ function Nuevas({ liga, us, onAbrir }) {
 // tarjetas»). De la B, que cada tipo se ve con su #1: cada pestaña lleva la carta del #1 de ese tipo, así los cinco
 // tipos se ven de una sin tocar nada. Adentro, el podio (el #1 en la pieza blanca, como la final de la llave) y los seis
 // siguientes. La Servidor, la de País y la de Liga muestran el #1 de cada grupo; tocar un grupo muestra los de ese ──
-const MIDE_LIGA = 'Tu carta en cada liga de servidor que juegas: el OVR de liga y tu puesto en la tabla.';
+const MIDE_LIGA = 'Tu carta en cada liga de servidor en la que compites: el OVR de liga y tu puesto en la tabla.';
 function Vitrina({ liga, x, porTipo, nuevas, onAbrir, yoK }) {
   const [t, setT] = useState('temporada');
   const [g, setG] = useState('');

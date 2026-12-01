@@ -710,7 +710,7 @@ export function Pase({ liga, dc }) {
   // lo de arriba: tu nivel o qué hacer para tenerlo
   let tuyo;
   if (!dc) {
-    tuyo = (<><p className="hero-p">Sube de nivel con Tareas cortas, sin necesidad de jugar. El nivel 1 abre tu carta de Temporada.</p>
+    tuyo = (<><p className="hero-p">Sube de nivel con Tareas cortas, sin necesidad de competir. El nivel 1 abre tu carta de Temporada.</p>
       <span className="pc-acc"><button type="button" className="btn verde" onClick={accion.entrar}>Entrar con Discord</button></span></>);
   } else if (P0 === undefined) tuyo = <p className="hero-p">Buscando tu Pase…</p>;
   else if (P0 && P0.sinSesion) {

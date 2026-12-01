@@ -525,8 +525,8 @@ function Recorrido({ liga, dc, inicio, onCerrar }) {
 const NOTAS = {
   socios: '¿Tu servidor no está? Escríbele a @itsdlx en Discord.',
   r: 'Con «Seguir» te avisa cuando gana algo, y con el botón de compartir mandas su perfil.',
-  llave: 'Si se está jugando, se actualiza sola: déjala abierta y mira quién pasa.',
-  sv: 'En Eventos, en «Cuándo suele jugar», puedes seguir a sus organizadores: te avisa cuando anuncian.',
+  llave: 'Si se está disputando, se actualiza sola: déjala abierta y mira quién pasa.',
+  sv: 'En Eventos, en «Cuándo suele competir», puedes seguir a sus organizadores: te avisa cuando anuncian.',
   pais: 'Los raperos de un país en la temporada, y cómo le va al país en el ranking mundial.',
 };
 
@@ -673,7 +673,7 @@ export function PrimerosPasos({ liga, dc, enGuia }) {
       dc ? null : <button key="b" type="button" className="btn verde chico" onClick={accion.entrar}>Entrar</button>],
     ['verif', verificado, 'Verifícate', 'En Discord Rap Español, con tu país. Se abre tu tarjeta de Servidor.',
       <a key="b" className="btn verde chico" href="#/cuenta/verificar">Verificarme</a>],
-    ['pase', nivel >= 1, 'Llega al nivel 1 del Pase', 'Dos Tareas del día o una de la semana, sin necesidad de jugar. Se abre tu tarjeta de Temporada.',
+    ['pase', nivel >= 1, 'Llega al nivel 1 del Pase', 'Dos Tareas del día o una de la semana, sin necesidad de competir. Se abre tu tarjeta de Temporada.',
       <a key="b" className="btn verde chico" href="#/pase">Ver mis Tareas</a>],
     ['campana', !!leerLS('campana:activada'), 'Prende la campana', 'Te avisa al minuto cuando un servidor anuncia un evento.',
       <a key="b" className="btn verde chico" href="#/avisos">Activar</a>],
@@ -718,7 +718,7 @@ export function PrimerosPasos({ liga, dc, enGuia }) {
           </li>
         ))}
       </ol>
-      <p className="pp-pie">¿Y jugar? Cuando quieras: con una participación ya estás en el ranking. <a href="#/eventos">Ver los eventos</a>
+      <p className="pp-pie">¿Y competir? Cuando quieras: con una participación ya estás en el ranking. <a href="#/eventos">Ver los eventos</a>
         {enGuia ? <> · <button type="button" className="pp-rec" onClick={() => pedirRecorrido('corto')}>Ver el tutorial corto</button></> : null}</p>
     </Raiz>
   );

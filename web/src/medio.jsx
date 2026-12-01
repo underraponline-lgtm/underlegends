@@ -69,7 +69,7 @@ export function Fechas({ liga }) {
       sv: e.sv, ev: limpio(e.nombre), det, badge: dor ? 'DORADO ×3' : '', link: (aDiscord(liga, e, false) || {}).url });
   });
   // 🗓️ lo que suele haber hoy y todavía no se anunció (ver `sueleHoy()`)
-  sueleHoy(liga).forEach((x) => t.push({ c: 'suele', dia: 'HOY', hora: 'SUELE JUGAR · ' + hora(x.t), sv: x.sv,
+  sueleHoy(liga).forEach((x) => t.push({ c: 'suele', dia: 'HOY', hora: 'SUELE COMPETIR · ' + hora(x.t), sv: x.sv,
     ev: (liga.svs[x.sv] || {}).nombre || siglaDe(x.sv), det: 'probable · todavía sin anuncio' }));
   // 🔴 lo que se canceló (el vigía vio que el anuncio se borró, ver `liga.cancelados()`): dice «CANCELADO» hasta seis
   // horas después de la hora en que era, en vez de desaparecer como si nada (Dlx, 01/10/2026: «B»). Uno borrado y vuelto
@@ -760,7 +760,7 @@ export function LosQueMandan({ liga, dc }) {
     .sort((a, b) => b.g - a.g || b.t - a.t || ((a.n || '') < (b.n || '') ? -1 : (a.n || '') > (b.n || '') ? 1 : 0)))
     .filter((d) => !d.fc && liga.T[d.k]);
   cats.push(['duelos', 'Duelos', duT.slice(0, 5).map((d) => per(liga.T[d.k], liga.cartaDe(d.k, { comp: 1 }) || 'temporada', d.g || 0, d.g || 0, 'GANADOS',
-    'de ' + (d.t || 0) + ' duelos jugados', '', [[d.g || 0, 'GANADOS'], [d.t || 0, 'JUGADOS'], [d.t ? Math.round((100 * (d.g || 0)) / d.t) + '%' : '—', 'EFECTIVIDAD']])),
+    'de ' + (d.t || 0) + ' duelos disputados', '', [[d.g || 0, 'GANADOS'], [d.t || 0, 'DISPUTADOS'], [d.t ? Math.round((100 * (d.g || 0)) / d.t) + '%' : '—', 'EFECTIVIDAD']])),
     yo ? fila(puestoDe(liga, duT, (d) => d.k === yo.k, (d) => d.g || 0, 'duelos ganados'), '#/ranking/duelos') : null]);
   // 🏟️ LIGAS (Dlx, 12/11/2026): los cinco mejores OVR de liga, sumando todas las ligas, con su carta de liga. Quién tiene
   // carta y con qué OVR viene en `/api/ligas` (`cartas`), el mismo pedido que la página ya hace una vez por lobby
@@ -970,7 +970,7 @@ function FueraDe200({ dc, cls, tit }) {
   return (
     <section className={cls}>
       {cls === 'te' ? <div className="mis-cab"><span>{tit}</span></div> : <div className="tu-t">{tit}</div>}
-      <p className="pronto-p">Jugaste {dc.ev} {dc.ev === 1 ? 'evento' : 'eventos'} en la temporada: estás más abajo de los 200 que muestra la tabla de la página. En tu perfil están tus tarjetas; tus eventos y tus duelos aparecen cuando entras entre los 200.</p>
+      <p className="pronto-p">Competiste en {dc.ev} {dc.ev === 1 ? 'evento' : 'eventos'} en la temporada: estás más abajo de los 200 que muestra la tabla de la página. En tu perfil están tus tarjetas; tus eventos y tus duelos aparecen cuando entras entre los 200.</p>
       <div className="te-acc"><a className="btn negro" href={'#/r/' + encodeURIComponent(dc.clave)}>Ver mi perfil</a></div>
     </section>
   );
@@ -983,7 +983,7 @@ export function TusEventos({ liga, dc }) {
     return (
       <section className="te">
         <div className="mis-cab"><span>CÓMO TE FUE</span></div>
-        <p className="pronto-p">Tu cuenta de Discord todavía no tiene eventos en la {liga.temp}. Con el primero que juegues, acá aparecen tu puesto y los puntos que sumaste.</p>
+        <p className="pronto-p">Tu cuenta de Discord todavía no tiene eventos en la {liga.temp}. Con el primero que compitas, acá aparecen tu puesto y los puntos que sumaste.</p>
         <div className="te-acc"><a className="btn negro" href="#/eventos">Ver los próximos eventos</a></div>
       </section>
     );
@@ -992,7 +992,7 @@ export function TusEventos({ liga, dc }) {
     return (
       <section className="te">
         <div className="mis-cab"><span>CÓMO TE FUE</span></div>
-        <p className="pronto-p">Entra con Discord y acá aparecen los eventos que jugaste esta temporada, con tu puesto y los puntos que sumaste.</p>
+        <p className="pronto-p">Entra con Discord y acá aparecen los eventos que competiste esta temporada, con tu puesto y los puntos que sumaste.</p>
         <div className="te-acc"><button type="button" className="btn negro" onClick={accion.entrar}>Entrar con Discord</button></div>
       </section>
     );
@@ -1012,7 +1012,7 @@ export function TusEventos({ liga, dc }) {
           ))}
         </ol>
       ) : (
-        <p className="pronto-p">Todavía no jugaste en esta temporada. Los próximos eventos están en el <a className="te-link" href="#/eventos">calendario</a>.</p>
+        <p className="pronto-p">Todavía no competiste en esta temporada. Los próximos eventos están en el <a className="te-link" href="#/eventos">calendario</a>.</p>
       )}
     </section>
   );
@@ -1024,7 +1024,7 @@ export function TuTemporada({ liga, dc }) {
     return (
       <section className="tu">
         <div className="tu-t">TU TEMPORADA</div>
-        <p className="pronto-p">Todavía no jugaste en la {liga.temp}. Con tu primer evento aparecen tu puesto y tu OVR; tu carta de Temporada sale con tu primera Tarea del Pase.</p>
+        <p className="pronto-p">Todavía no competiste en la {liga.temp}. Con tu primer evento aparecen tu puesto y tu OVR; tu carta de Temporada sale con tu primera Tarea del Pase.</p>
         <button type="button" className="btn negro" onClick={accion.cuenta}>Mi cuenta</button>
       </section>
     );
@@ -1089,7 +1089,7 @@ function Numeros({ liga }) {
         <RetencionPublica liga={liga} />
         {dias.length ? (
           <section className="act">
-            <div className="mis-cab"><span>LO QUE SE JUGÓ · DOS SEMANAS</span><em>{a.ev || 0} EVENTOS ESTA SEMANA</em></div>
+            <div className="mis-cab"><span>LO QUE SE DISPUTÓ · DOS SEMANAS</span><em>{a.ev || 0} EVENTOS ESTA SEMANA</em></div>
             <div className="act-g">
               {dias.map(([d, x]) => {
                 const dd = utc(d + 'T12:00:00Z');
@@ -1108,7 +1108,7 @@ function Numeros({ liga }) {
                 <div><span>ESTA SEMANA</span><b>{num(a.gente || 0)}</b><small>raperos · {num(a.part || 0)} participaciones</small></div>
                 <div><span>DOS SEMANAS</span><b>{num(a.gente14 || 0)}</b><small>raperos distintos</small></div>
                 <div><span>NUEVOS</span><b>{num(a.nuevos || 0)}</b><small>{a.nuevos_ant ? 'su primer evento · ' + num(a.nuevos_ant) + ' la anterior' : 'su primer evento, esta semana'}</small></div>
-                <div><span>VOLVIERON</span><b>{num(a.vuelven || 0)}</b><small>{a.gente_ant ? 'de los ' + num(a.gente_ant) + ' de la semana anterior' : 'jugaron las dos semanas'}</small></div>
+                <div><span>VOLVIERON</span><b>{num(a.vuelven || 0)}</b><small>{a.gente_ant ? 'de los ' + num(a.gente_ant) + ' de la semana anterior' : 'compitieron las dos semanas'}</small></div>
               </div>
             ) : <p className="act-n"><b>{num(a.part || 0)}</b> participaciones · <b>{num(a.gente || 0)}</b> raperos distintos en 7 días</p>}
           </section>

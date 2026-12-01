@@ -30,7 +30,7 @@ function Cabecera({ liga, k, yo, bg, cual, frase, chica, pos }) {
     <div className={'pv-cab' + (chica ? ' chica' : '')}>
       <span className={'pv-cab-f' + (bg ? '' : ' liso')} style={bg ? { backgroundImage: bg, ...(pos ? { backgroundPosition: pos } : {}) } : undefined} aria-hidden="true" />
       <div className="pv-cab-in">
-        {cual ? <span className="pv-cab-c"><Carta liga={liga} k={k} cual={cual} cls="pv-ci" abre={false} /></span> : null}
+        {cual ? <span className="pv-cab-c"><Carta liga={liga} k={k} cual={cual} cls="pvi-ci" abre={false} /></span> : null}
         <div className="pv-cab-t">
           <span className="pv-cab-o">
             {yo.cc ? <img alt="" src={'/banderas/g/' + String(yo.cc).toLowerCase() + '.webp'} /> : null}
@@ -56,7 +56,7 @@ function Mini({ liga, k, l, bg, cual, yo = {}, pos }) {
     );
   }
   if (l === 'esc') {
-    return <span className={'pv-esc' + (bg ? '' : ' liso')} style={bg ? { backgroundImage: bg } : undefined}>{cual ? <Carta liga={liga} k={k} cual={cual} cls="pv-mc" abre={false} /> : null}</span>;
+    return <span className={'pvi-esc' + (bg ? '' : ' liso')} style={bg ? { backgroundImage: bg } : undefined}>{cual ? <Carta liga={liga} k={k} cual={cual} cls="pv-mc" abre={false} /> : null}</span>;
   }
   if (l === 'ficha') {
     return <span className="pv-fi"><span className={'pv-fi-f' + (bg ? '' : ' liso')} style={bg ? { backgroundImage: bg } : undefined} /><span className="pv-fi-t" /></span>;
@@ -208,7 +208,7 @@ export default function PerfilProbador({ liga, dc, k, cartas, principalAhora, pr
       : sel === 'imagen' ? 'Tu imagen' : sel === 'frase' ? 'Tu frase · debajo de tu nombre' : 'Tus emblemas';
 
   return (
-    <section className="pv">
+    <section className="pvi">
       <nav className="pv-rail" aria-label="Qué cambias">
         {rail.map((r) => (r[1] == null ? <span key={r[0]} className="ves-rk">{r[0]}</span> : (
           <button key={r[0]} type="button" aria-pressed={sel === r[0]} className={'ves-rn' + (sel === r[0] ? ' on' : '')} onClick={() => { setSel(r[0]); setMsg(''); }}>

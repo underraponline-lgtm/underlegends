@@ -155,8 +155,8 @@ export function explicar(sub, c) {
       const [c16, c8] = puntosCampeon(liga);
       const tip = {
         Puntos: <>Suma <b>puntos</b>, que es lo que más pesa{c16 ? <>: un 1.º en un evento de 16 o más da {num(c16)}{c8 ? <>; en uno de 8 a 15, {num(c8)}</> : null}</> : null}.</>,
-        Eventos: <>Juega más <b>eventos</b>: cada uno cuenta, aunque no ganes.</>,
-        'Win%': <>Gana más <b>duelos</b>: el Win% son los ganados sobre los jugados.</>,
+        Eventos: <>Compite más <b>eventos</b>: cada uno cuenta, aunque no ganes.</>,
+        'Win%': <>Gana más <b>duelos</b>: el Win% son los ganados sobre los disputados.</>,
         Podios: <>Llega a más <b>podios</b>: la final o el tercer puesto.</>,
       };
       if (top) out.pasos.push(tip[top[0]]);
@@ -199,16 +199,16 @@ export function explicar(sub, c) {
       // 🔒 todavía sin letra: la barra, y no la misma frase de la tira
       out.prog = { va: Math.min(evc(t), pide), de: pide, et: 'eventos en servidores Tier 1 o 2' };
       const resto = Math.max(0, pide - evc(t));
-      if (resto) out.pasos.push(<>Juega <b>{pl(resto, 'evento', 'eventos')}</b> más en un servidor Tier 1 o 2: tu letra sale sola con el {pide}.º.</>);
+      if (resto) out.pasos.push(<>Compite <b>{pl(resto, 'evento', 'eventos')}</b> más en un servidor Tier 1 o 2: tu letra sale sola con el {pide}.º.</>);
       if (typeof t.evc === 'number' && t.evc !== t.ev) out.notas.push(<>De tus {t.ev} eventos, {t.evc} son de servidores Tier 1 o 2: los otros suman a tu Temporada, no al Competitivo.</>);
     }
   } else if (sub === 'duelos') {
     const g = f ? f.g || 0 : 0;
     const j = f ? f.t || 0 : 0;
     const rd = f && P(f.k) ? P(f.k).rd : null;
-    if (f) out.datos = [['Ganados', num(g)], ['Jugados', num(j)], ['Ganó el', PCT(j ? Math.round((100 * g) / j) : 0)]].concat(rd ? [['Mejor racha', rd[1] || 0]] : []);
+    if (f) out.datos = [['Ganados', num(g)], ['Disputados', num(j)], ['Ganó el', PCT(j ? Math.round((100 * g) / j) : 0)]].concat(rd ? [['Mejor racha', rd[1] || 0]] : []);
     if (f && arriba) {
-      contra([['Ganados', g, arriba.g || 0, num], ['Jugados', j, arriba.t || 0, num]]);
+      contra([['Ganados', g, arriba.g || 0, num], ['Disputados', j, arriba.t || 0, num]]);
       out.pasos.push(<>Gana <b>{pl((arriba.g || 0) - g + 1, 'duelo', 'duelos')}</b> más y pasas a {A}.</>);
     }
     out.notas.push(<>Se ordena por <b>ganados</b>: un 1 de 1 da 100&nbsp;% y no dice nada.</>);
@@ -241,21 +241,21 @@ export function explicar(sub, c) {
     // 🏃 Actividad «En general» (5.16): cada evento, batalla de liga y duelo suma uno; a igual, el de más eventos
     const act = (x) => (x.ev || 0) + (x.lg || 0) + ((Array.isArray(x.du) ? x.du[1] : 0) || 0);
     if (f) out.datos = [['Actividad', num(act(f))], ['Eventos', num(f.ev || 0)], ['Liga', num(f.lg || 0)], ['Duelos', num((Array.isArray(f.du) ? f.du[1] : 0) || 0)]];
-    out.notas.push(<>Cada <b>evento</b>, cada <b>batalla de liga</b> y cada <b>duelo</b> de la temporada suman uno. A igual cantidad, va primero el que jugó más eventos.</>);
+    out.notas.push(<>Cada <b>evento</b>, cada <b>batalla de liga</b> y cada <b>duelo</b> de la temporada suman uno. A igual cantidad, va primero el que compitió en más eventos.</>);
     if (f && arriba) {
       contra([['Actividad', act(f), act(arriba), num], ['Eventos', f.ev || 0, arriba.ev || 0, num]]);
       const falta = act(arriba) - act(f) + ((f.ev || 0) > (arriba.ev || 0) ? 0 : 1);
-      out.pasos.push(<>Suma <b>{pl(Math.max(1, falta), 'jugada', 'jugadas')}</b> más —un evento, una batalla de liga o un duelo— y pasas a {A}.</>);
+      out.pasos.push(<>Suma <b>{pl(Math.max(1, falta), 'competida', 'competidas')}</b> más —un evento, una batalla de liga o un duelo— y pasas a {A}.</>);
     }
-    out.pasos.push(<>En <a className="te-link" href="#/eventos">Eventos</a> ves lo que se juega hoy.</>);
+    out.pasos.push(<>En <a className="te-link" href="#/eventos">Eventos</a> ves lo que se disputa hoy.</>);
   } else if (sub === 'eventos') {
     if (f) out.datos = [['Eventos', num(f.ev || 0)], ['Puntos', num(f.pts || 0)], ['Por evento', num(f.ev ? Math.round((f.pts || 0) / f.ev) : 0)], ['Podios', num(f.pod || 0)]];
     out.notas.push(<>Cuentan los eventos de <b>todos los servidores</b>. A igual cantidad, va primero el de más puntos.</>);
     if (f && arriba) {
       contra([['Eventos', f.ev || 0, arriba.ev || 0, num], ['Puntos', f.pts || 0, arriba.pts || 0, num]]);
-      out.pasos.push(<>Juega <b>{pl((arriba.ev || 0) - (f.ev || 0) + ((f.pts || 0) > (arriba.pts || 0) ? 0 : 1), 'evento', 'eventos')}</b> más y pasas a {A}.</>);
+      out.pasos.push(<>Compite <b>{pl((arriba.ev || 0) - (f.ev || 0) + ((f.pts || 0) > (arriba.pts || 0) ? 0 : 1), 'evento', 'eventos')}</b> más y pasas a {A}.</>);
     }
-    out.pasos.push(<>En <a className="te-link" href="#/eventos">Eventos</a> ves lo que se juega hoy.</>);
+    out.pasos.push(<>En <a className="te-link" href="#/eventos">Eventos</a> ves lo que se disputa hoy.</>);
   } else if (sub === 'mw') {
     if (f) out.datos = [['Cobró', num(f.pts || 0)], ['Cazó', f.caz || 0], ['Cazado', f.czd || 0], ['Sobrevivió', f.sob || 0]];
     if (f && arriba) {

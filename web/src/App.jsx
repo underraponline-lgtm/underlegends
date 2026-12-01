@@ -1050,7 +1050,7 @@ const lugar = sv ? 'sv/' + sv : pagina === 'crew' || pagina === 'pais' || (pagin
         {' · todos en 0 · sólo lo ves tú, no paga nada'}
         {/* ⚠️ «no llegó» y «nadie jugó» son cosas distintas: si el ciclo no la arma, no puede parecer una noche sin eventos */}
         {pruebaE && !pruebaE.desde ? ' · todavía no llegó del ciclo: abajo ves el ELO de siempre' : ''}
-        {pruebaE && pruebaE.desde && !pruebaE.d ? ' · todavía nadie jugó: abajo ves el ELO de siempre' : ''}
+        {pruebaE && pruebaE.desde && !pruebaE.d ? ' · todavía nadie compitió: abajo ves el ELO de siempre' : ''}
         {' · '}<a href="?noprev=elo">quitar</a></p> : null}
       <Aislada reinicio={reinicio + (aviso ? '|' + aviso.texto + '|' + aviso.hasta : '')} n="AvisoWeb"><AvisoWeb aviso={aviso} /></Aislada>
       {/* 🆕 «hay una actualización» (13/10/2026): ver web/src/novedad.jsx */}

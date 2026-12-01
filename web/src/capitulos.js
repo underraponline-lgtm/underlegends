@@ -19,9 +19,9 @@ export const CORTO = [
     p: 'Lo que pasó en cada servidor, en tu país, en tu crew y con la gente que sigues. El aro magenta: tienes algo sin ver.' },
   // (19/11/2026: el escenario del Inicio ya no es «el evento de hoy» sino una tira de momentos; se señala la tira)
   { sel: ['hoy-tira', 'hoy'], k: 'LO DE AHORA', h: 'Lo que pasa ahora',
-    p: 'Lo que se juega en vivo, lo próximo, el Most Wanted y lo nuevo de la Liga, uno por uno. Toca uno de la tira para verlo.' },
+    p: 'Lo que se disputa en vivo, lo próximo, el Most Wanted y lo nuevo de la Liga, uno por uno. Toca uno de la tira para verlo.' },
   { sel: 'menu-ranking', k: 'EL RANKING', h: 'Un solo ranking',
-    p: 'Juega un evento en cualquier servidor de la Liga y ya entras. Acá están todas las tablas: Temporada, Competitivo, Duelos y más.' },
+    p: 'Compite en un evento en cualquier servidor de la Liga y ya entras. Acá están todas las tablas: Temporada, Competitivo, Duelos y más.' },
   { sel: 'campana', k: 'LA CAMPANA', h: 'Que no se te pase',
     p: 'Te avisa al minuto cuando un servidor anuncia un evento, y cuando alguien te sigue, te felicita o te reta.' },
   { sel: 'cuenta', k: 'TU CUENTA', h: 'Todo lo tuyo, en tu cara',
@@ -31,18 +31,18 @@ export const CORTO = [
 
 //: 📖 el completo: nueve capítulos de un minuto, cada uno en su página (`pag`: las páginas donde su «¿Cómo funciona?» lo abre)
 export const CAPITULOS = [
-  { id: 'ranking', ruta: '#/ranking', pag: ['ranking'], t: 'La Liga y el ranking', d: 'Qué es, quién juega y cómo se suma: las tablas y tu puesto.',
-    linea: 'Juega un evento en cualquier servidor de la Liga y ya entras: cada puesto suma a tu Temporada.',
+  { id: 'ranking', ruta: '#/ranking', pag: ['ranking'], t: 'La Liga y el ranking', d: 'Qué es, quién compite y cómo se suma: las tablas y tu puesto.',
+    linea: 'Compite en un evento en cualquier servidor de la Liga y ya entras: cada puesto suma a tu Temporada.',
     pasos: [
-      { sel: 'rk-cab', k: 'EL RANKING', h: 'Las tablas de la temporada', p: 'Juega un evento en cualquier servidor de la Liga y ya entras. Cada puesto suma puntos a tu Temporada.' },
-      { sel: 'rk-tablas', k: 'LAS TABLAS', h: 'Cada una mide algo', p: 'Temporada es lo que sumaste; Competitivo, qué tan bien juegas (desde 10 eventos); y también Duelos, Podios, Rachas, Países y Crews.' },
+      { sel: 'rk-cab', k: 'EL RANKING', h: 'Las tablas de la temporada', p: 'Compite en un evento en cualquier servidor de la Liga y ya entras. Cada puesto suma puntos a tu Temporada.' },
+      { sel: 'rk-tablas', k: 'LAS TABLAS', h: 'Cada una mide algo', p: 'Temporada es lo que sumaste; Competitivo, qué tan bien compites (desde 10 eventos); y también Duelos, Podios, Rachas, Países y Crews.' },
       { sel: ['rk-buscar', 'rk-tabla'], k: 'TU PUESTO', h: 'Búscate', p: 'Escribe tu nombre y te encuentra. En la tabla, toca una columna para ordenar y un nombre para abrir su perfil y sus tarjetas.' },
     ] },
   { id: 'eventos', ruta: '#/eventos', pag: ['eventos'], t: 'Eventos y la campana', d: 'El calendario de todos los servidores y el aviso al minuto.',
     linea: 'Cada servidor anuncia sus eventos unos 15 minutos antes: con la campana te llega al minuto.',
     pasos: [
-      { sel: 'ev-cab', k: 'EVENTOS', h: 'El calendario de todos', p: 'Lo que se juega en la Liga, con el color de cada servidor. Juegas en el Discord de ese servidor.' },
-      { sel: 'ev-dias', k: 'DÍA POR DÍA', h: 'Un punto por evento', p: 'Toca un día para ver qué se juega, a qué hora en la tuya y de qué servidor.' },
+      { sel: 'ev-cab', k: 'EVENTOS', h: 'El calendario de todos', p: 'Lo que se disputa en la Liga, con el color de cada servidor. Compites en el Discord de ese servidor.' },
+      { sel: 'ev-dias', k: 'DÍA POR DÍA', h: 'Un punto por evento', p: 'Toca un día para ver qué se disputa, a qué hora en la tuya y de qué servidor.' },
       { sel: 'ev-campana', k: 'LA CAMPANA', h: 'Que te llegue al minuto', p: 'Los eventos se anuncian con poco tiempo. Actívala y te avisa, también en el teléfono.' },
     ] },
   { id: 'tarjetas', ruta: '#/tarjetas', pag: ['tarjetas'], t: 'Tus tarjetas', d: 'Las cuatro cartas, qué mide cada una y cómo se consiguen.',
@@ -52,8 +52,8 @@ export const CAPITULOS = [
       { sel: 'tj-gal', k: 'LAS DE TODOS', h: 'Busca a cualquiera', p: 'Las tarjetas de toda la Liga, por tipo. Toca una para verla grande y compartirla.' },
       { sel: 'tj-cmp', k: 'COMPARAR', h: 'Una al lado de la otra', p: 'Elige dos raperos y compara sus tarjetas número por número.' },
     ] },
-  { id: 'pase', ruta: '#/pase', pag: ['pase'], t: 'El Pase de rapero', d: 'Premios, Tareas y Premium: subir de nivel sin jugar.',
-    linea: 'Subes de nivel con Tareas, sin necesidad de jugar. Cada nivel trae un premio, y el 1 abre tu carta de Temporada.',
+  { id: 'pase', ruta: '#/pase', pag: ['pase'], t: 'El Pase de rapero', d: 'Premios, Tareas y Premium: subir de nivel sin competir.',
+    linea: 'Subes de nivel con Tareas, sin necesidad de competir. Cada nivel trae un premio, y el 1 abre tu carta de Temporada.',
     pasos: [
       { sel: 'ps-cab', k: 'EL PASE', h: 'Tu nivel', p: 'Con tu cuenta ves tu nivel y tu XP. Es de los Miembros de Discord Rap Español: verifícate y empieza a subir.' },
       { sel: 'ps-pista', k: 'LA GIRA', h: 'Un premio por nivel', p: 'Cinco fechas de diez niveles: la plaza, el bar, el club, el teatro y el estadio. Gratis arriba; los de Premium llevan candado hasta que lo tengas.' },
@@ -72,7 +72,7 @@ export const CAPITULOS = [
       { sel: 'crw-cab', k: 'CREWS', h: 'Tu gente', p: 'Un grupo de raperos que suma sus puntos. Tiene Líder, Colíder, Veteranos y Miembros.' },
       { sel: 'crw-todas', k: 'SÚMATE', h: 'O arma la tuya', p: 'Busca una y pide entrar. Para armar una hace falta estar verificado y 2.500 Puntos de Tienda.' },
       // (los tiers en escalera sólo se ven con «Cómo funciona» abierto: si no, la tabla de la semana, que los muestra por crew)
-      { sel: ['crw-tiers', 'crw-semana'], k: 'LOS TIERS', h: 'De Bronce a Leyenda', p: 'La tabla de la semana, por tier. Cada lunes la crew sube o baja según lo que jugó su gente esa semana.' },
+      { sel: ['crw-tiers', 'crw-semana'], k: 'LOS TIERS', h: 'De Bronce a Leyenda', p: 'La tabla de la semana, por tier. Cada lunes la crew sube o baja según lo que compitió su gente esa semana.' },
     ] },
   { id: 'competencias', ruta: '#/competencias', pag: ['competencias', 'ligas'], t: 'Competencias y ligas', d: 'La Copa, la Liga de 10, la Rapid y las ligas de cada servidor.',
     linea: 'Cada semana hay Copa, Rapid y mini eventos, y las ligas de 10 corren toda la temporada.',

@@ -29,7 +29,7 @@ export function AjEventosNuevos({ liga, aj, hacer, ocup }) {
     // si coincide con lo detectado solo, no hace falta guardar nada; si no, 1 o 0 por su primera clave
     if (si !== !!e.nv) nuevo[ks[0]] = si ? 1 : 0;
     hacer('eventos_nuevos', Object.keys(nuevo).length ? nuevo : null,
-      si ? '«' + e.n + '» es un evento de nuevos: quien lo juegue recibe el Pase Premium de la temporada.' : '«' + e.n + '» ya no es un evento de nuevos.');
+      si ? '«' + e.n + '» es un evento de nuevos: quien compita en él recibe el Pase Premium de la temporada.' : '«' + e.n + '» ya no es un evento de nuevos.');
   };
   const sacar = (k) => {
     const nuevo = Object.assign({}, marcados);
@@ -40,7 +40,7 @@ export function AjEventosNuevos({ liga, aj, hacer, ocup }) {
     <div className="db-aj db-aj-ancho">
       <div className="db-aj-c"><h3>Eventos de nuevos</h3><span className="db-est">{cal.filter(es).length} en el calendario</span></div>
       <p className="db-tx">
-        Quien <b>juega</b> un evento marcado recibe el <b>Pase Premium de la temporada</b>, una sola vez. Si ya lo tenía, se le
+        Quien <b>compite en</b> un evento marcado recibe el <b>Pase Premium de la temporada</b>, una sola vez. Si ya lo tenía, se le
         guarda uno en su Inventario. Los de DRA anunciados en «evento-nuevos» o con «para los nuevos», «novatos» o «principiantes»
         en el nombre se marcan solos: puedes sacarles la marca.
       </p>
@@ -55,7 +55,7 @@ export function AjEventosNuevos({ liga, aj, hacer, ocup }) {
             return (
               <li key={e.link || e.ll || e.t} className={v ? 'on' : ''}>
                 <span className="db-ee-d">{liga.dia ? liga.dia(e.t) : String(e.t).slice(0, 10)}</span>
-                <span className="db-ee-n"><b>{e.n}</b><small>{todos ? siglaDe(e.sv) + ' · ' : ''}{e.fut ? 'por jugar' : /^[0-9]{1,6}$/.test(String(e.ll || '')) ? '#' + e.ll : e.ll ? 'no suma' : 'sin llave'}{e.nv && dice(e) === null ? ' · detectado solo' : ''}</small></span>
+                <span className="db-ee-n"><b>{e.n}</b><small>{todos ? siglaDe(e.sv) + ' · ' : ''}{e.fut ? 'por disputar' : /^[0-9]{1,6}$/.test(String(e.ll || '')) ? '#' + e.ll : e.ll ? 'no suma' : 'sin llave'}{e.nv && dice(e) === null ? ' · detectado solo' : ''}</small></span>
                 <button type="button" className={'btn chico ' + (v ? 'verde' : 'borde2')} disabled={ocup || !clavesDe(e).length} aria-pressed={v}
                   onClick={() => poner(e, !v)}>{v ? '🐣 De nuevos' : 'Marcar'}</button>
               </li>

@@ -143,7 +143,7 @@ export function ligaSigue(f, p, liga) {
   const xs = LIGA_SIGUE.filter((x) => x[2](f)).map((x) => [x[0], x[1], x[3]]);
   if ((f.ev || 0) > 0 && liga && liga.svs) {
     for (const sv of [...new Set([f.sv, ...((p && p.svc) || []).map((x) => String(x).toUpperCase())])]) {
-      if (sv && liga.svs[sv]) xs.push(['b:' + sv, barraDe(liga, sv), 'porque jugaste en ' + String(liga.svs[sv].sigla || sv)]);
+      if (sv && liga.svs[sv]) xs.push(['b:' + sv, barraDe(liga, sv), 'porque competiste en ' + String(liga.svs[sv].sigla || sv)]);
     }
   }
   return xs;
@@ -154,7 +154,7 @@ export function LigaTeSigue({ f, p, liga, yo = false }) {
   const nombres = xs.map((x) => x[1]);
   const txt = nombres.length > 3 ? nombres.slice(0, 2).join(', ') + ' y ' + (nombres.length - 2) + ' más'
     : nombres.length > 1 ? nombres.slice(0, -1).join(', ') + ' y ' + nombres[nombres.length - 1] : nombres[0];
-  const de = (x) => (yo ? x[2] : x[2].replace('hiciste', 'hizo').replace('ganaste', 'ganó').replace('empiezas', 'empieza').replace('jugaste', 'jugó'));
+  const de = (x) => (yo ? x[2] : x[2].replace('hiciste', 'hizo').replace('ganaste', 'ganó').replace('empiezas', 'empieza').replace('competiste', 'compitió'));
   return (
     <span className="sg-liga" title={xs.map((x) => x[1] + ' ' + de(x)).join(' · ')}>
       <span className="sg-liga-c" aria-hidden="true">{xs.slice(0, 4).map((x) => { const c = pjDe(x[0], liga); return <i key={x[0]} className={c[3] ? 'img' : undefined} style={{ background: pjFondo(c), color: c[2] }}><PjDentro pj={c} /></i>; })}</span>

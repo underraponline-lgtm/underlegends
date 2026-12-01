@@ -90,7 +90,7 @@ function TuBarra({ liga, dc, P, R, saldo }) {
   if (!dc) {
     return (
       <div className="lb-yo invita">
-        <p><b>¿Juegas en la Liga?</b> Entra con Discord y ves acá tu racha, tu letra, tu Pase y tus Puntos.</p>
+        <p><b>¿Compites en la Liga?</b> Entra con Discord y ves acá tu racha, tu letra, tu Pase y tus Puntos.</p>
         <button type="button" className="btn verde chico" onClick={accion.entrar}>Entrar</button>
       </div>
     );
@@ -106,7 +106,7 @@ function TuBarra({ liga, dc, P, R, saldo }) {
           {actual >= 1 ? <span className="lb-fuego" title={actual + (actual === 1 ? ' día seguido' : ' días seguidos')}><Ico n="fuego" t={13} />{actual}</span> : null}
         </span>
         <span className="lb-quien"><b>{limpio(yo ? yo.n : dc.n || 'Tú')}</b>
-          <small>{letra ? 'RANGO ' + letra : yo ? Math.min(ev, 10) + '/10 PARA TU RANGO' : 'JUEGA UN EVENTO Y APARECES'}
+          <small>{letra ? 'RANGO ' + letra : yo ? Math.min(ev, 10) + '/10 PARA TU RANGO' : 'COMPITE EN UN EVENTO Y APARECES'}
             {a ? ' · PASE ' + P.nivel : yo && yo.pos ? ' · #' + yo.pos + ' DE LA TEMPORADA' : ''}</small>
           {a ? <i className="lb-mini"><u style={{ width: Math.round((100 * a.lleva) / a.de) + '%' }} /></i> : null}</span>
         {saldo != null ? <span className="lb-saldo"><Ico n="moneda" t={18} /><b>{num(saldo)}</b></span> : null}
@@ -134,7 +134,7 @@ function cuentaT1(liga) {
   let top = '';
   if (yo && yo.pos) {
     const clas = (liga.d.tabla || []).filter((f) => f.pos).sort((a, b) => a.pos - b.pos).slice(0, 16);
-    if (clas.some((f) => f.k === yo.k)) top = 'Estás en el top 16: juegas la Clausura';
+    if (clas.some((f) => f.k === yo.k)) top = 'Estás en el top 16: compites en la Clausura';
     else if (clas.length === 16) {
       const d = (clas[15].ovr || 0) - (yo.ovr || 0);
       top = d > 0 ? 'A ' + d + ' de OVR del top 16' : 'Pegado al top 16';
@@ -154,7 +154,7 @@ function Temporada({ liga }) {
   let top = '';
   if (yo && yo.pos) {
     const clas = (liga.d.tabla || []).filter((f) => f.pos).sort((a, b) => a.pos - b.pos).slice(0, 16);
-    if (clas.some((f) => f.k === yo.k)) top = 'ESTÁS EN EL TOP 16: JUEGAS LA CLAUSURA';
+    if (clas.some((f) => f.k === yo.k)) top = 'ESTÁS EN EL TOP 16: COMPITES EN LA CLAUSURA';
     else if (clas.length === 16) {
       const d = (clas[15].ovr || 0) - (yo.ovr || 0);
       top = d > 0 ? 'A ' + d + ' DE OVR DEL TOP 16' : 'PEGADO AL TOP 16';
@@ -312,7 +312,7 @@ function Seguidos({ liga }) {
     for (const x of liga.anotados(e)) {
       const k = x.f && x.f.k;
       if (k && sig.has(k) && !out.has(k)) {
-        out.set(k, { k, n: x.f.n, que: (vivos.includes(e) ? 'juega ahora' : 'juega ' + liga.dia(liga.cuandoDe(e))) + ' · ' + limpio(e.nombre) });
+        out.set(k, { k, n: x.f.n, que: (vivos.includes(e) ? 'compite ahora' : 'compite ' + liga.dia(liga.cuandoDe(e))) + ' · ' + limpio(e.nombre) });
       }
     }
   }
@@ -349,7 +349,7 @@ function Rival({ liga, dc }) {
   if (!yo || !yo.pos) {
     return (
       <a className="lb-rival vacio" href="#/eventos">
-        <span className="lb-rival-tx"><b>TU RIVAL</b><small>Juega un evento: entras al ranking y te ponemos a alguien para pasar.</small></span>
+        <span className="lb-rival-tx"><b>TU RIVAL</b><small>Compite en un evento: entras al ranking y te ponemos a alguien para pasar.</small></span>
         <Ico n="flecha" t={18} />
       </a>
     );
@@ -367,7 +367,7 @@ function Rival({ liga, dc }) {
   const hasta = liga.ahora + 24 * 3600000;
   for (const e of vivos.concat(liga.luego().filter((x) => utc(liga.cuandoDe(x)) <= hasta))) {
     if (liga.anotados(e).some((x) => x.f && x.f.k === otro.k)) {
-      prox = (vivos.includes(e) ? 'juega ahora ' : 'juega ' + liga.dia(liga.cuandoDe(e)) + ' ') + '· ' + limpio(e.nombre);
+      prox = (vivos.includes(e) ? 'compite ahora ' : 'compite ' + liga.dia(liga.cuandoDe(e)) + ' ') + '· ' + limpio(e.nombre);
       break;
     }
   }
@@ -508,7 +508,7 @@ function ElBoton({ liga }) {
       {reto || m > 1 || debut || juegan.length ? (
         <span className="lb-b-pr">
           {juegan.length ? (
-            <em className="mw">{juegan.length === 1 ? 'Juega ' : 'Juegan '}<Algunos liga={liga} nombres={juegan.slice(0, 3).map((b) => b.n)} ks={juegan.slice(0, 3).map((b) => b.k)} y=", " />
+            <em className="mw">{juegan.length === 1 ? 'Compite ' : 'Compiten '}<Algunos liga={liga} nombres={juegan.slice(0, 3).map((b) => b.n)} ks={juegan.slice(0, 3).map((b) => b.k)} y=", " />
               , de Se busca{cobras ? ': ' + (juegan.length === 1 ? 'gánale y cobras ' : 'cobras hasta ') + num(cobras) + ' pts' : ''}</em>
           ) : null}
           {reto ? <em>Juégalo antes del {liga.dia(new Date(vence))} y ganas 1.000 Puntos de Tienda</em> : null}
