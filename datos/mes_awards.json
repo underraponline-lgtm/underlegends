@@ -3711,7 +3711,7 @@
       "Masino",
       "masterx🇻🇪",
       "mats",
-      "Mau Kc",
+      "Mau KC",
       "MCNadie",
       "MCO",
       "Miniboy",
@@ -3947,18 +3947,18 @@
          "ev": 5
         },
         {
-         "op": "Mito",
-         "n": "Mito",
-         "pts": 39975,
-         "oro": 0,
-         "ev": 6
-        },
-        {
          "op": "MaYeuTyK",
          "n": "MaYeuTyK",
          "pts": 33000,
          "oro": 1,
          "ev": 2
+        },
+        {
+         "op": "AbrahamH",
+         "n": "AbrahamH",
+         "pts": 30038,
+         "oro": 0,
+         "ev": 3
         }
        ]
       },
@@ -4449,9 +4449,9 @@
          "ev": 1
         },
         {
-         "op": "Mito",
-         "n": "Mito",
-         "pts": 9075,
+         "op": "Dios",
+         "n": "Dios",
+         "pts": 8775,
          "oro": 0,
          "ev": 2
         }
@@ -4704,16 +4704,16 @@
          "ev": 3
         },
         {
-         "op": "Mito",
-         "n": "Mito",
-         "pts": 28875,
-         "oro": 0,
-         "ev": 3
-        },
-        {
          "op": "Forza",
          "n": "Forza",
          "pts": 17325,
+         "oro": 0,
+         "ev": 1
+        },
+        {
+         "op": "Verc",
+         "n": "Verc",
+         "pts": 16500,
          "oro": 0,
          "ev": 1
         }

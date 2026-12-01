@@ -5665,17 +5665,6 @@
     "racha": "0/0"
    }
   },
-  "FABIUKI 🇪🇸": {
-   "WOF": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 3500,
-    "racha": "0/0"
-   }
-  },
   "FABRI 🇵🇪": {
    "FDS": {
     "duelos": "",
@@ -6508,12 +6497,15 @@
    },
    "SGR": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 2625,
-    "racha": "1/1"
+    "pts": 7875,
+    "racha": "1/1",
+    "tg": {
+     "fund": true
+    }
    }
   },
   "Guess": {
@@ -6644,7 +6636,7 @@
     "racha": "0/0"
    }
   },
-  "Gutan 🇲🇽": {
+  "Gutan": {
    "DW": {
     "duelos": "",
     "ev": 1,
@@ -8106,7 +8098,7 @@
     }
    }
   },
-  "KILLO 🇦🇷": {
+  "KILLO": {
    "SGR": {
     "duelos": "",
     "ev": 1,
@@ -9179,20 +9171,6 @@
     }
    }
   },
-  "LIL GOSU": {
-   "SGR": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 2625,
-    "racha": "0/0",
-    "tg": {
-     "fund": true
-    }
-   }
-  },
   "LIZE🇦🇷": {
    "LKR": {
     "duelos": "",
@@ -9693,6 +9671,18 @@
      "fund": true
     }
    },
+   "UFLUC": {
+    "duelos": "",
+    "ev": 2,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 4000,
+    "racha": "0/0",
+    "tg": {
+     "fund": true
+    }
+   },
    "URBF": {
     "duelos": "0/1",
     "ev": 1,
@@ -9891,21 +9881,6 @@
     "pod": 0,
     "pts": 1250,
     "racha": "0/0"
-   }
-  },
-  "Lisenin": {
-   "WOF": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 1,
-    "ovr": 44,
-    "pod": 1,
-    "pts": 3666,
-    "racha": "1/1",
-    "tg": {
-     "fin": 1,
-     "nuevo": true
-    }
    }
   },
   "LitKunai": {
@@ -10351,19 +10326,6 @@
    }
   },
   "MAU KC 🇨🇴": {
-   "DW": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 44,
-    "pod": 1,
-    "pts": 3500,
-    "racha": "1/1",
-    "tg": {
-     "fin": 1,
-     "fund": true
-    }
-   },
    "FFA": {
     "duelos": "1/2",
     "ev": 3,
@@ -11560,7 +11522,7 @@
     }
    }
   },
-  "Mau Kc": {
+  "Mau KC": {
    "CH": {
     "duelos": "1/2",
     "ev": 1,
@@ -11569,6 +11531,19 @@
     "pod": 0,
     "pts": 8250,
     "racha": "0/0"
+   },
+   "DW": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 3500,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "fund": true
+    }
    }
   },
   "MauzzitoEmeces": {
@@ -11747,20 +11722,6 @@
     "pod": 0,
     "pts": 7500,
     "racha": "0/0"
-   }
-  },
-  "Micronico🇦🇷": {
-   "UFLUC": {
-    "duelos": "",
-    "ev": 2,
-    "oro": 0,
-    "ovr": 43,
-    "pod": 0,
-    "pts": 4000,
-    "racha": "0/0",
-    "tg": {
-     "fund": true
-    }
    }
   },
   "Millonari-O": {
@@ -12084,7 +12045,7 @@
     "oro": 0,
     "ovr": 45,
     "pod": 1,
-    "pts": 8888,
+    "pts": 12554,
     "racha": "0/1"
    }
   },
@@ -13869,7 +13830,7 @@
     "oro": 9,
     "ovr": 54,
     "pod": 10,
-    "pts": 74666,
+    "pts": 75416,
     "racha": "8/8",
     "tg": {
      "fin": 10,
@@ -14108,7 +14069,7 @@
     }
    }
   },
-  "Pipelindo🇨🇴": {
+  "Pipelindo": {
    "UFLUC": {
     "duelos": "",
     "ev": 1,
@@ -17143,15 +17104,16 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 9,
+    "ev": 10,
     "oro": 0,
     "ovr": 48,
     "pod": 1,
-    "pts": 23100,
+    "pts": 26600,
     "racha": "1/2",
     "tg": {
      "bcasa": true,
-     "fin": 1
+     "fin": 1,
+     "llave": true
     }
    }
   },
@@ -19784,15 +19746,6 @@
     "pod": 0,
     "pts": 1500,
     "racha": "0/0"
-   },
-   "SGR": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 2625,
-    "racha": "1/1"
    }
   },
   "luisito 🏆": {

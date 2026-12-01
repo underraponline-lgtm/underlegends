@@ -7115,6 +7115,13 @@
   }
  },
  "gosuz": {
+  "servidor": {
+   "🧱 FUNDADOR": [
+    "🧱 FUNDADOR",
+    "t1",
+    1796146409954
+   ]
+  },
   "temporada": {
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
@@ -9780,25 +9787,15 @@
  },
  "lisenin": {
   "temporada": {
-   "🌱 PROMESA": [
-    "🌱 PROMESA",
-    "t1",
-    1796145057477
-   ],
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x1",
     "t1",
-    1796145057477
-   ],
-   "🚪 DEBUT CON CORONA": [
-    "🚪 DEBUT CON CORONA",
-    "t1",
-    1796145057477
+    1796146409954
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
     "t1",
-    1796145057477
+    1796146409954
    ]
   }
  },

@@ -2678,6 +2678,13 @@
   "autor": "1462602972197556237",
   "canal": "1487207377601040516",
   "canal_pregunta": "1487207377601040516",
+  "cerrada": {
+   "como": "nadie siguió",
+   "n": 0,
+   "sin": 0,
+   "t": "2026-12-01 12:23 PM ET",
+   "tot": 15
+  },
   "cuando": "2026-11-29T12:44:16.341000+00:00",
   "donde": "llave",
   "evento": "MMLO TRECEMILVECES",

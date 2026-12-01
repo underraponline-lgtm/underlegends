@@ -59988,10 +59988,10 @@
      ],
      [
       [
-       "Mau Kc",
+       "Mau KC",
        "CrisZJ"
       ],
-      "Mau Kc",
+      "Mau KC",
       ""
      ],
      [
@@ -60042,7 +60042,7 @@
      [
       [
        "Soulb",
-       "Mau Kc"
+       "Mau KC"
       ],
       "Soulb",
       "Walk-in 1: Soul B"
@@ -60132,7 +60132,7 @@
     3000
    ],
    [
-    "Mau Kc",
+    "Mau KC",
     "Cuartos",
     2500
    ],
@@ -61237,11 +61237,11 @@
     "b": [
      [
       [
-       "Mau Kc 🇨🇴",
-       "Gutan 🇲🇽",
+       "Mau KC",
+       "Gutan",
        "AREZ"
       ],
-      "Mau Kc 🇨🇴, Gutan 🇲🇽",
+      "Mau KC, Gutan",
       "triple (3 bandas, pasan 2); también pasa: Gutan 🇲🇽"
      ],
      [
@@ -61287,7 +61287,7 @@
      [
       [
        "Volk",
-       "Mau Kc 🇨🇴"
+       "Mau KC"
       ],
       "Volk",
       ""
@@ -61303,7 +61303,7 @@
      [
       [
        "CJ",
-       "Gutan 🇲🇽"
+       "Gutan"
       ],
       "CJ",
       ""
@@ -61336,7 +61336,7 @@
     "b": [
      [
       [
-       "Mau Kc 🇨🇴, Gutan 🇲🇽",
+       "Mau KC, Gutan",
        "Bloody, Volk"
       ],
       "",
@@ -61359,12 +61359,12 @@
     3500
    ],
    [
-    "Gutan 🇲🇽",
+    "Gutan",
     "Subcampeón",
     3500
    ],
    [
-    "Mau Kc 🇨🇴",
+    "Mau KC",
     "Subcampeón",
     3500
    ],
@@ -63362,7 +63362,7 @@
      [
       [
        "Miniboy",
-       "Micronico🇦🇷"
+       "Leyenda"
       ],
       "Miniboy",
       ""
@@ -63475,12 +63475,12 @@
     2000
    ],
    [
-    "Liam",
+    "Leyenda",
     "Cuartos",
     2000
    ],
    [
-    "Micronico🇦🇷",
+    "Liam",
     "Cuartos",
     2000
    ]
@@ -63637,7 +63637,7 @@
      [
       [
        "MaYeuTyK",
-       "Micronico🇦🇷"
+       "Leyenda"
       ],
       "MaYeuTyK",
       ""
@@ -63673,10 +63673,10 @@
      ],
      [
       [
-       "Pipelindo🇨🇴",
+       "Pipelindo",
        "Miniboy"
       ],
-      "Pipelindo🇨🇴",
+      "Pipelindo",
       ""
      ]
     ],
@@ -63687,7 +63687,7 @@
      [
       [
        "Monet",
-       "Pipelindo🇨🇴"
+       "Pipelindo"
       ],
       "",
       "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
@@ -63704,7 +63704,7 @@
     6250
    ],
    [
-    "Pipelindo🇨🇴",
+    "Pipelindo",
     "Subcampeón",
     6250
    ],
@@ -63729,7 +63729,7 @@
     2000
    ],
    [
-    "Micronico🇦🇷",
+    "Leyenda",
     "Cuartos",
     2000
    ],
@@ -66550,10 +66550,10 @@
      ],
      [
       [
-       "LIL GOSU, Erian",
+       "Gosu Z, Erian",
        "Bishop, MCO"
       ],
-      "LIL GOSU, Erian",
+      "Gosu Z, Erian",
       ""
      ],
      [
@@ -66580,7 +66580,7 @@
      [
       [
        "EL MOTOR V8, Bloody",
-       "LIL GOSU, Erian"
+       "Gosu Z, Erian"
       ],
       "EL MOTOR V8, Bloody",
       ""
@@ -66630,7 +66630,7 @@
     2625
    ],
    [
-    "LIL GOSU",
+    "Gosu Z",
     "Semifinal",
     2625
    ],
@@ -67336,10 +67336,10 @@
      ],
      [
       [
-       "lil, Gosu Z",
-       "KILLO 🇦🇷"
+       "Gosu Z",
+       "KILLO"
       ],
-      "lil, Gosu Z",
+      "Gosu Z",
       ""
      ],
      [
@@ -67397,10 +67397,10 @@
      ],
      [
       [
-       "lil, Gosu Z",
+       "Gosu Z",
        "Makmah"
       ],
-      "lil, Gosu Z",
+      "Gosu Z",
       ""
      ],
      [
@@ -67427,7 +67427,7 @@
      [
       [
        "Bloody",
-       "lil, Gosu Z"
+       "Gosu Z"
       ],
       "Bloody",
       ""
@@ -67470,19 +67470,14 @@
     7500
    ],
    [
-    "Rodas",
+    "Gosu Z",
     "Semifinal",
     5250
    ],
    [
-    "Gosu Z",
+    "Rodas",
     "Semifinal",
-    2625
-   ],
-   [
-    "lil",
-    "Semifinal",
-    2625
+    5250
    ],
    [
     "MCO",
@@ -67530,7 +67525,7 @@
     1250
    ],
    [
-    "KILLO 🇦🇷",
+    "KILLO",
     "Octavos",
     1250
    ],
@@ -67581,12 +67576,12 @@
      ],
      [
       [
-       "FABIUKI 🇪🇸",
+       "Tmax Turbo [PN]",
        "Panchok",
        "nasir catriel🇦🇷",
        "Navas🇪🇸"
       ],
-      "FABIUKI 🇪🇸, Panchok",
+      "Tmax Turbo [PN], Panchok",
       "triple (4 bandas, pasan 2); también pasa: Fusok🇨🇱"
      ],
      [
@@ -67614,7 +67609,7 @@
      [
       [
        "Panchok",
-       "FABIUKI 🇪🇸"
+       "Tmax Turbo [PN]"
       ],
       "Panchok",
       ""
@@ -67649,12 +67644,12 @@
     5000
    ],
    [
-    "FABIUKI 🇪🇸",
+    "Hardcore",
     "Semifinal",
     3500
    ],
    [
-    "Hardcore",
+    "Tmax Turbo [PN]",
     "Semifinal",
     3500
    ],
@@ -68704,10 +68699,10 @@
     "b": [
      [
       [
-       "AfinnPapa 🏆",
+       "Afinnpapa",
        "1200"
       ],
-      "AfinnPapa 🏆",
+      "Afinnpapa",
       "Walk-in 1: AfinnPapa 🏆"
      ],
      [
@@ -68741,10 +68736,10 @@
     "b": [
      [
       [
-       "AfinnPapa 🏆",
+       "Afinnpapa",
        "Kaotico 🏆"
       ],
-      "AfinnPapa 🏆",
+      "Afinnpapa",
       ""
      ],
      [
@@ -68763,7 +68758,7 @@
      [
       [
        "Panchok",
-       "AfinnPapa 🏆"
+       "Afinnpapa"
       ],
       "Panchok",
       ""
@@ -68785,7 +68780,7 @@
     3875
    ],
    [
-    "AfinnPapa 🏆",
+    "Afinnpapa",
     "Subcampeón",
     3750
    ],
@@ -70648,10 +70643,10 @@
     "b": [
      [
       [
-       "Panchok, Bloody, Lisenin",
+       "Panchok, Bloody, Mito",
        "Colesito, Fabris, Marcos"
       ],
-      "Panchok, Bloody, Lisenin",
+      "Panchok, Bloody, Mito",
       ""
      ]
     ],
@@ -70661,12 +70656,12 @@
   "sv": "WOF",
   "tabla": [
    [
-    "Bloody",
-    "Campeón",
-    3333
+    "Mito",
+    "Semifinal",
+    5958
    ],
    [
-    "Lisenin",
+    "Bloody",
     "Campeón",
     3333
    ],
@@ -70677,11 +70672,6 @@
    ],
    [
     "LAST",
-    "Semifinal",
-    2625
-   ],
-   [
-    "Mito",
     "Semifinal",
     2625
    ],

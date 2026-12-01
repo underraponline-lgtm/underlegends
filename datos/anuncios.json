@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-01T16:55:47+00:00",
+ "cuando": "2026-12-01T17:25:27+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8454,6 +8454,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "FRZ",
+   "canal": "➣「📩」anuncios",
+   "tit": "Micro D'Or 2026 🔱",
+   "tx": "ASÍ SE ENCUENTRA EL TOP 10 DEL MICRO D'OR HASTA NOVIEMBRE. 📊 ℹ️ | El premio de El Mejor MC del Año (Micro D'Or) se entrega al que más puntos haga durante la temporada anual. ℹ️ | Se toman en cuenta torneos desde el 1 de ",
+   "cuando": "2026-12-01T17:03:46",
+   "msg_id": "1577369633965481996",
+   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1577369633965481996"
+  },
+  {
    "servidor": "FFA",
    "canal": "✦⚡—novedades",
    "tit": "TEMPORADA 1 - ASCENSO",
@@ -8679,33 +8688,6 @@
    "link": "https://discord.com/channels/1513624656538636459/1517230575369584821/1575235634258382879"
   },
   {
-   "servidor": "CHZ",
-   "canal": "Anuncios-📢",
-   "tit": "Yo no sé mucho de eso así q el encargado será",
-   "tx": "",
-   "cuando": "2026-11-25T17:52:57",
-   "msg_id": "1575207684553052201",
-   "link": "https://discord.com/channels/1408218254803075203/1408218255537209390/1575207684553052201"
-  },
-  {
-   "servidor": "CHZ",
-   "canal": "Anuncios-📢",
-   "tit": "Hasta ahora los añadidos ( cosas como el hype, fama y nivel serán evaluados más a fondo y ",
-   "tx": "",
-   "cuando": "2026-11-25T17:52:39",
-   "msg_id": "1575207605805252618",
-   "link": "https://discord.com/channels/1408218254803075203/1408218255537209390/1575207605805252618"
-  },
-  {
-   "servidor": "CHZ",
-   "canal": "Anuncios-📢",
-   "tit": "mañana voy a comenzar con la mejor fms ceo de todas así que los que no estén y quieran est",
-   "tx": "La fms ceo que estoy haciendo cuenta con +105 rorappers ( raperos de roblox / rorap ) La primera fms que será hecha será la fms argentina🇦🇷",
-   "cuando": "2026-11-25T17:52:27",
-   "msg_id": "1575207558870999041",
-   "link": "https://discord.com/channels/1408218254803075203/1408218255537209390/1575207558870999041"
-  },
-  {
    "servidor": "DDF",
    "canal": "『📢』Anuncios",
    "tit": ":chekverde: 📢 : nauzet se está mandando un mega evento este 8 de diciembre, será en este s",
@@ -8722,9 +8704,45 @@
    "cuando": "2026-11-23T22:49:43",
    "msg_id": "1574557591348977826",
    "link": "https://discord.com/channels/838593179187544064/850777668386291712/1574557591348977826"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📢』Anuncios",
+   "tit": "4:30 COMENZAMOS CON LA PRIMERA BATALLA QUE ES @numbyng",
+   "tx": "",
+   "cuando": "2026-11-21T21:07:56",
+   "msg_id": "1573807199174533182",
+   "link": "https://discord.com/channels/1469009547971526659/1469943663332425738/1573807199174533182"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「🔔」ANUNCIOS",
+   "tit": "TABLA DE LA JORNADA 1",
+   "tx": "¡NO OLVIDEN SEGUIRNOS EN INSTAGRAM!",
+   "cuando": "2026-11-21T16:58:06",
+   "msg_id": "1573744329254633504",
+   "link": "https://discord.com/channels/1300152346189496330/1394902437990629437/1573744329254633504"
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Panchok 🇨🇱",
+   "quien": "panchok0103",
+   "discord_id": "1400508144920170577",
+   "msg_id": "1577372967590035478",
+   "cuando": "2026-12-01T17:17:01"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "onzas.s 🇻🇪",
+   "quien": "onzas.s",
+   "discord_id": "345317656288559125",
+   "msg_id": "1577372433231384687",
+   "cuando": "2026-12-01T17:14:54"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -44706,24 +44724,6 @@
    "discord_id": "1546111597343146044",
    "msg_id": "1564748468428341299",
    "cuando": "2026-10-27T21:11:46"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "sosa🇺🇾",
-   "quien": "sosaatrz",
-   "discord_id": "1471153954254622774",
-   "msg_id": "1564747418388529173",
-   "cuando": "2026-10-27T21:07:36"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "sosa",
-   "quien": "sosaatrz",
-   "discord_id": "1471153954254622774",
-   "msg_id": "1564746841667403837",
-   "cuando": "2026-10-27T21:05:18"
   }
  ]
 }
