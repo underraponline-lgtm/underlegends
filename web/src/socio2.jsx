@@ -96,6 +96,107 @@ function Elegir({ liga, svs, sel, onSel }) {
   );
 }
 
+// 🔎 EL ELEGIDOR NUEVO (01/12/2026, `?prev=panel2`; Dlx: «eso de que aparezcan los servidores, al menos para mí, en
+// bloque, es muy agobiante. Ponlo en una lista de búsqueda… o divídelo por tiers»). Cerrado es una sola fila con el
+// servidor que estás mirando; abierto, un buscador (nombre o sigla) y la lista por tier, cada tier plegable, con los
+// últimos que abriste arriba. Cada fila: el logo, la sigla, el nombre y lo que ya trae el panel (puntaje, eventos de esta
+// semana y lo que espera respuesta). Con el teclado: las flechas recorren, Enter abre, Esc borra la búsqueda y después
+// cierra. Con 4 servidores o menos no hay tiers: una lista corta no se parte.
+const RECIENTES_K = 'lg:panel-recientes';
+const leerRecientes = () => {
+  try { const a = JSON.parse(localStorage.getItem(RECIENTES_K) || '[]'); return Array.isArray(a) ? a.filter((s) => typeof s === 'string').slice(0, 4) : []; } catch (e) { return []; }
+};
+const guardarReciente = (sv) => {
+  try { localStorage.setItem(RECIENTES_K, JSON.stringify([sv, ...leerRecientes().filter((s) => s !== sv)].slice(0, 4))); } catch (e) { /* sin almacenamiento, sin recientes */ }
+};
+// lo que se busca: sin tildes y en minúsculas, la clave interna, la sigla y el nombre («acad» y «lcw» encuentran lo mismo)
+const sinTilde = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+// los eventos de la semana en curso, de las semanas del panel (lunes a domingo, la misma cuenta de `Semanas`)
+const evSemana = (s) => {
+  const w = ((s.panel || {}).semanas || []).slice(-1)[0];
+  return w && Date.parse(w[0] + 'T12:00:00Z') + 7 * 86400000 > Date.now() ? w[1] || 0 : 0;
+};
+const alertasDe = (s) => (s.preguntas || []).length + (s.grabador ? 1 : 0);
+function FilaSv({ liga, s, on, elegir }) {
+  const c = ((liga.svs || {})[s.sv] || {}).color || '#29B298';
+  const logo = liga.logo ? liga.logo(s.sv, true) : '';
+  const ev = evSemana(s), al = alertasDe(s);
+  return (
+    <li>
+      <button type="button" data-nav="" className={'sx-op' + (on ? ' on' : '')} aria-current={on ? 'true' : undefined} style={{ '--c': c }} onClick={() => elegir(s.sv)}>
+        <span className="sx-logo">{logo ? <img alt="" src={logo} loading="lazy" /> : <b>{siglaDe(s.sv).slice(0, 3)}</b>}</span>
+        <span className="sx-tx"><span className="sx-l1"><b>{siglaDe(s.sv)}</b>
+          <em title="Su puntaje de las últimas 4 semanas y sus eventos de esta semana">{s.puntos || 0} pts{ev ? ' · ' + ev + ' ev. sem.' : ''}</em></span>
+          <small>{limpio(s.nombre || siglaDe(s.sv))}</small></span>
+        {al ? <i title={al === 1 ? '1 cosa espera respuesta' : al + ' cosas esperan respuesta'}>{al}</i> : null}
+      </button>
+    </li>
+  );
+}
+function Elegir2({ liga, svs, sel, onSel }) {
+  const actual = svs.find((s) => s.sv === sel) || svs[0];
+  const [abierto, setAbierto] = useState(false);
+  const [q, setQ] = useState('');
+  const [rec] = useState(leerRecientes);
+  const [plegado, setPlegado] = useState(() => new Set([1, 2, 3].filter((t) => t !== actual.tier)));
+  const caja = useRef(null), boton = useRef(null), inp = useRef(null);
+  const porTier = svs.length > 4;
+  const busca = sinTilde(q.trim());
+  const xs = busca ? svs.filter((s) => sinTilde(s.sv + ' ' + siglaDe(s.sv) + ' ' + (s.nombre || '')).includes(busca)) : svs;
+  const recientes = busca ? [] : rec.filter((k) => k !== actual.sv).map((k) => svs.find((s) => s.sv === k)).filter(Boolean).slice(0, 3);
+  const tiers = [1, 2, 3, 0].map((t) => [t, xs.filter((s) => (t ? s.tier === t : ![1, 2, 3].includes(s.tier)))]).filter(([, ys]) => ys.length);
+  const elegir = (sv) => { setAbierto(false); setQ(''); if (sv === actual.sv) return; guardarReciente(sv); onSel(sv); W.scrollTo(0, 0); };
+  const plegar = (t) => setPlegado((a) => { const b = new Set(a); if (b.has(t)) b.delete(t); else b.add(t); return b; });
+  useEffect(() => { if (abierto && inp.current) inp.current.focus(); }, [abierto]);
+  const teclas = (e) => {
+    const els = caja.current ? [...caja.current.querySelectorAll('input,[data-nav]')] : [];
+    const i = els.indexOf(e.target.getRootNode().activeElement);
+    const a = (j) => { const el = els[Math.max(0, Math.min(els.length - 1, j))]; if (el) { e.preventDefault(); el.focus(); } };
+    if (e.key === 'ArrowDown') a(i + 1);
+    else if (e.key === 'ArrowUp') a(i - 1);
+    else if (e.key === 'Home' && e.target.tagName !== 'INPUT') a(0);
+    else if (e.key === 'End' && e.target.tagName !== 'INPUT') a(els.length - 1);
+    else if (e.key === 'Escape') {
+      e.preventDefault();
+      if (q) { setQ(''); if (inp.current) inp.current.focus(); } else { setAbierto(false); if (boton.current) boton.current.focus(); }
+    } else if (e.key === 'Enter' && e.target.tagName === 'INPUT' && busca && xs.length) { e.preventDefault(); elegir(xs[0].sv); }
+  };
+  const lista = (ys) => <ul className="sx-l">{ys.map((s) => <FilaSv key={s.sv} liga={liga} s={s} on={s.sv === actual.sv} elegir={elegir} />)}</ul>;
+  const logo = liga.logo ? liga.logo(actual.sv, true) : '';
+  const todas = svs.reduce((n, s) => n + alertasDe(s), 0);
+  return (
+    <div className={'sx-elegir' + (abierto ? ' abierto' : '')}>
+      <button ref={boton} type="button" className="sx-actual" aria-expanded={abierto} aria-controls="sx-elegir-l" onClick={() => setAbierto(!abierto)}
+        style={{ '--c': ((liga.svs || {})[actual.sv] || {}).color || '#29B298' }}>
+        <span className="sx-logo">{logo ? <img alt="" src={logo} /> : <b>{siglaDe(actual.sv).slice(0, 3)}</b>}</span>
+        <span className="sx-tx"><small>Tier {actual.tier}</small><b>{siglaDe(actual.sv)}</b></span>
+        {todas && !abierto ? <i className="sx-al" title="Lo que espera respuesta, en todos tus servidores">{todas}</i> : null}
+        <span className="sx-cambiar">{abierto ? 'Cerrar' : 'Cambiar'}</span>
+      </button>
+      {abierto ? (
+        <div className="sx-caja" id="sx-elegir-l" ref={caja} onKeyDown={teclas}>
+          <label className="sx-busca"><span className="sx-sr">Buscar un servidor</span>
+            <input ref={inp} type="search" value={q} placeholder={'Nombre o sigla (' + svs.length + ')'} autoComplete="off" spellCheck="false" onChange={(e) => setQ(e.target.value)} /></label>
+          <div className="sx-scroll">
+            {recientes.length ? <div className="sx-g"><p className="sx-gt">Recientes</p>{lista(recientes)}</div> : null}
+            {!xs.length ? <p className="sx-nada" role="status">Ningún servidor se llama así.</p> : null}
+            {porTier ? tiers.map(([t, ys]) => {
+              const ab = !!busca || !plegado.has(t);
+              return (
+                <div key={t} className="sx-g">
+                  <button type="button" data-nav="" className="sx-gt sx-tier" aria-expanded={ab} onClick={() => plegar(t)}>
+                    <span>{t ? 'Tier ' + t : 'Sin tier'}</span><small>{ys.length}</small><i aria-hidden="true" /></button>
+                  {ab ? lista(ys) : null}
+                </div>
+              );
+            }) : (xs.length ? lista(xs) : null)}
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 // ── ¿vuelve tu gente? Lo que el dueño más puede cambiar: cuánto vuelve, contra la Liga, si ayuda tener otro evento cerca,
 // hasta dónde llegan y a quién invitar. Con pocos debuts no hay porcentajes: tres personas no son un 33 % ──
 const pc = (a, b) => (b ? Math.round((100 * a) / b) : 0);
@@ -562,6 +663,7 @@ const ICO_CZ = {
   setlist: SVG_CZ(<><rect x="2.5" y="3.5" width="13" height="12" /><path d="M2.5 7.5h13M6 1.5v3M12 1.5v3" /></>),
   gente: SVG_CZ(<><circle cx="7" cy="6" r="2.8" /><path d="M2 15.5c.6-2.7 2.5-4 5-4s4.4 1.3 5 4M12.5 3.6a2.6 2.6 0 0 1 0 4.8M14 11.6c1.1.6 1.8 1.8 2.1 3.9" /></>),
   servidor: SVG_CZ(<><rect x="2.5" y="2.5" width="13" height="13" /><path d="M2.5 6.5h13M5.5 10h7M5.5 12.8h4.5" /></>),
+  premios: SVG_CZ(<path d="M5 2.5h8v4a4 4 0 0 1-8 0zM5 4H2.5v1.5A2.5 2.5 0 0 0 5 8M13 4h2.5v1.5A2.5 2.5 0 0 1 13 8M9 10.5v3M6 15.5h6" />),
   ajustes: SVG_CZ(<><circle cx="9" cy="9" r="2.4" /><path d="M9 1.5v2.5M9 14v2.5M1.5 9H4M14 9h2.5M3.7 3.7l1.8 1.8M12.5 12.5l1.8 1.8M3.7 14.3l1.8-1.8M12.5 5.5l1.8-1.8" /></>),
 };
 const LO_ALTO = '«Unirme a los Tier 1», el escalón de arriba de la Liga';
@@ -670,6 +772,29 @@ function Consola({ x, logo, s }) {
 // el que se queda sin nada (Ajustes, para quien no los puede tocar) no se dibuja
 const GRUPOS_CZ = [['Hoy', ['hoy', 'cola']], ['Tus eventos', ['setlist']], ['Tu gente', ['gente', 'servidor']], ['Tu bot', ['ajustes']]];
 const agrupar = (areas) => GRUPOS_CZ.map(([g, ks]) => [g, ks.map((k) => areas.find((a) => a[0] === k)).filter(Boolean)]).filter(([, xs]) => xs.length);
+
+// 🗂️ EL PANEL NUEVO, MÁS PÁGINAS Y MÁS CHICAS (01/12/2026, `?prev=panel2`; Dlx: «debería haber más columnas en la lista a
+// la izquierda… mucha información en cada una, cuando podemos organizarlo bien»). Eran 5 pestañas y «Tu gente» llevaba 8
+// secciones; ahora cada página hace UNA cosa y lleva una o dos. No se sacó nada: las mismas secciones (`seccion` en
+// `Servidor`), repartidas. `[grupo, ícono, [[clave, nombre, [secciones]], …]]`; la página sin ninguna sección con
+// contenido no se dibuja, y el grupo que se queda sin páginas tampoco (Premios, para un Tier 3)
+const PAGS2 = [
+  ['Hoy', 'hoy', [['hoy', 'Tu cabina', []]]],
+  ['Para contestar', 'cola', [['cola', 'Quién ganó', ['preg']], ['quien', 'Quién es quién', ['quien']], ['llaves', 'Llaves reportadas', ['llaves']]]],
+  ['Tus eventos', 'setlist', [['agenda', 'Agenda', ['agenda', 'estilo']], ['pasados', 'Ya jugados', ['pasados']], ['ligas', 'Ligas', ['ligas']]]],
+  ['Tu gente', 'gente', [['conviene', 'Lo que conviene', ['sug', 'sincarta']], ['vuelven', 'Si vuelven', ['vuelven', 'ret']],
+    ['actividad', 'Actividad', ['cuando', 'semanas']], ['raperos', 'Raperos', ['gente']]]],
+  ['Página y redes', 'servidor', [['pagina', 'Tu página', ['pagina', 'visitas']], ['muro', 'Publicaciones', ['muro']], ['redes', 'Imágenes', ['redes']], ['vs', 'Fondo del VS', ['vs']]]],
+  ['Premios', 'premios', [['pases', 'Pases', ['pases']], ['consejo', 'Consejo de socios', ['consejo']]]],
+  ['Tu bot', 'ajustes', [['ajustes', 'Ajustes', ['ajustes']], ['perfil', 'Perfil del bot', ['bot']], ['equipo', 'Tu equipo', ['equipo']]]],
+];
+// las pestañas de hoy, con las mismas secciones (así las dos vistas no se separan)
+const TABS1 = { cola: ['preg', 'quien', 'llaves'], setlist: ['agenda', 'estilo', 'pasados', 'ligas'],
+  gente: ['sug', 'sincarta', 'vuelven', 'ret', 'cuando', 'semanas', 'gente', 'visitas'], servidor: ['redes', 'pases', 'consejo', 'pagina', 'muro', 'vs'], ajustes: ['ajustes', 'bot', 'equipo'] };
+// lo de hoy que lleva a una pestaña, en el panel nuevo lleva a su página
+const A_PAG2 = { setlist: 'agenda', gente: 'raperos', servidor: 'pagina' };
+// a qué página lleva cada sugerencia (`sug_ir`): en el nuevo cada sección vive en otra página, no más abajo
+const SUG_PAG2 = { 'sp-vuelven': 'vuelven', 'sp-cuando': 'actividad', 'sp-semanas': 'actividad', 'sp-gente': 'raperos', 'sp-puntaje': 'hoy', 'sp-ajustes': 'ajustes' };
 
 // 🕖 CUÁNDO JUEGA TU GENTE (21/11/2026): los eventos del servidor en el calendario del lobby, día × hora, en hora del este
 // (Intl con la zona, nunca un −5 fijo: el horario de verano corre la hora). Sólo los ya jugados, y sin los que traen la
@@ -836,7 +961,7 @@ function AvisoUlaya({ a }) {
   );
 }
 
-function Servidor({ liga, x, svs, onSel, t, permisos }) {
+function Servidor({ liga, x, svs, onSel, t, permisos, v2 }) {
   const p = x.panel || {};
   const m = x.m || {};
   const cv = visibleCz(((liga.svs || {})[x.sv] || {}).color);
@@ -844,7 +969,9 @@ function Servidor({ liga, x, svs, onSel, t, permisos }) {
   const p_ = (que) => puede(x.rol, que, permisos);
   const dueno = x.rol === 'dueno' || x.rol === 'dlx';
   const [preg, setPreg] = useState(x.preguntas || []);
-  const [tab, setTab] = useState(() => ((x.preguntas || []).length && puede(x.rol, 'final', permisos) ? 'cola' : 'setlist'));
+  const [tab, setTab] = useState(() => ((x.preguntas || []).length && puede(x.rol, 'final', permisos) ? 'cola' : v2 ? 'agenda' : 'setlist'));
+  // 📱 el menú del panel nuevo en el celular (y debajo de 1200 px, donde no hay barra): cerrado, una fila con dónde estás
+  const [menu, setMenu] = useState(false);
   const [nav, setNav] = useState('hoy');
   const [quieto, setQuieto] = useState(false);
   useEffect(() => { const k = setTimeout(() => setQuieto(true), 1600); return () => clearTimeout(k); }, []);
@@ -891,23 +1018,105 @@ function Servidor({ liga, x, svs, onSel, t, permisos }) {
   // ⭐ la nota de cada evento: `[evento, cuántos, promedio]` (`notasSv()` de bot/avisos.js)
   const notaDe = (ll) => (ll ? (x.notas || []).find((y) => String(y[0]) === String(ll)) : null);
   const ROL_TXT = { admin: 'admin', moderador: 'moderador', asistente: 'asistente' };
-  const ir = (k) => {
+  const ir = (k0) => {
+    const k = v2 ? A_PAG2[k0] || k0 : k0;
+    setMenu(false);
     if (k === 'hoy') { setNav('hoy'); if (raiz.current) raiz.current.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
     setTab(k); setNav('papel');
     requestAnimationFrame(() => { const el = raiz.current && raiz.current.querySelector('#cz-papel'); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
   };
   const AREAS = AREAS_CZ.filter(([k]) => k !== 'ajustes' || p_('ajustes') || dueno);
-  const actual = nav === 'hoy' ? 'hoy' : tab;
+  // 💡 el botón de cada sugerencia: en el panel de hoy baja a la sección; en el nuevo, abre su página
+  const irSug = (i) => {
+    const id = irs[i];
+    if (irs.indexOf(id) !== i) return null;
+    if (!v2) return IR[id] && hay.has(id) ? <button type="button" className="sp-ir" onClick={(e) => irA(e, id)}>{IR[id]}</button> : null;
+    const k = SUG_PAG2[id];
+    return IR[id] && k && (k === 'hoy' || hay.has(id) || (id === 'sp-ajustes' && p_('ajustes'))) ? <button type="button" className="sp-ir" onClick={() => ir(k)}>{IR[id]}</button> : null;
+  };
+  // 🧩 CADA SECCIÓN, UNA VEZ (01/12/2026): las pestañas de hoy (`TABS1`) y las páginas del panel nuevo (`PAGS2`) se arman
+  // con estas mismas, así lo que se arregle en una vista llega a la otra. `null` es «no hay nada que mostrar»
+  const SECC = {
+    preg: () => (p_('final') && (preg.length || v2) ? <Sec id="sp-preg" titulo="Quién ganó" bajada="Batallas de tus llaves donde el bot no encontró quién ganó. Las puede marcar el dueño acá o el staff con los botones de Discord: vale la primera.">
+      {preg.length ? <Preguntas sv={x.sv} xs={preg} onCambio={setPreg} /> : <p className="pronto-p">El bot leyó todas tus llaves: no hay nada que contestar.</p>}</Sec> : null),
+    quien: () => <Sec id="sp-quien" titulo="Quién es quién" bajada="Los nombres de tus eventos que el bot no reconoce, y tus inscripciones. Contesta quién es cada uno y el ranking lo cuenta bien.">
+      <QuienStaff sv={x.sv} rol={x.rol} permisos={permisos} /></Sec>,
+    llaves: () => <Sec id="sp-llaves" titulo="Tus llaves" bajada="Lo que reportó la gente de tus llaves y lo que sugirió tu equipo. Los moderadores, los admins y tú lo corrigen; los asistentes lo sugieren.">
+      <LlavesStaff sv={x.sv} rol={x.rol} permisos={permisos} /></Sec>,
+    agenda: () => <Sec id="sp-agenda" titulo="Tus eventos" bajada="Anuncia un evento acá y sale en Eventos y en la campana, aunque el bot no lea el anuncio de tu canal.">
+      <AgendaStaff sv={x.sv} rol={x.rol} permisos={permisos} liga={liga} /></Sec>,
+    estilo: () => (x.tier === 1 || x.tier === 2 ? <Sec id="sp-estilo" titulo="Tus eventos de estilo" bajada={x.tier === 2 ? 'Tu tier pide 1 por mes: marca uno de tus próximos eventos con un estilo de juego y quien compita en él lo desbloquea o lo sube.' : 'Si quieres, marca uno de tus próximos eventos con un estilo de juego: quien compita en él lo desbloquea o lo sube.'}>
+      <EstiloStaff sv={x.sv} rol={x.rol} permisos={permisos} liga={liga} /></Sec> : null),
+    pasados: () => (pasados.length ? <Sec id="cz-pasados" titulo="Lo que ya tocaste" bajada="Tus últimos eventos y si el bot ya leyó su llave.">
+      <ol className="cz-bols">{pasados.map((c) => (
+        <li key={c.t + c.n} className="cz-bol"><span className="cz-f"><b>{W.fmtFecha ? W.fmtFecha(c.t, { day: 'numeric' }) : String(c.t).slice(8, 10)}</b><span>{W.fmtFecha ? W.fmtFecha(c.t, { weekday: 'short' }).replace('.', '') : ''}</span></span>
+          <span className="cz-n"><b>{nombreEv ? nombreEv(c.n) : c.n}</b><span>{W.fmtHora ? W.fmtHora(new Date(c.t)) : ''}</span></span>
+          <span className="cz-d">{c.ll || c.jugado ? <span className="cz-chip si">Llave leída</span> : <span className="cz-chip no">Sin llave todavía</span>}
+            {/* ⭐ cómo lo calificaron los que jugaron (20/11/2026): el promedio, nunca quién */}
+            {notaDe(c.ll) ? <span className="cz-nota" title={notaDe(c.ll)[1] + (notaDe(c.ll)[1] === 1 ? ' calificó' : ' calificaron')}>★ {String(notaDe(c.ll)[2]).replace('.', ',')} · {notaDe(c.ll)[1]}</span> : null}</span></li>
+      ))}</ol></Sec> : null),
+    ligas: () => <Sec id="sp-ligas" titulo="Tus ligas" bajada="Corrige lo que el bot leyó de tus ligas —quién ganó, un invitado, una batalla que no cuenta—, carga lo que no leyó, suma o resta puntos sueltos y cierra la temporada con su campeón.">
+      <LigasStaff sv={x.sv} rol={x.rol} permisos={permisos} /></Sec>,
+    sug: () => (sugs.length ? <Sec id="sp-sug" titulo="Lo que conviene" bajada="Sale de tus números de las últimas semanas." extra="negra">
+      <ol className="sp-sug">{sugs.map((s1, i) => (
+        <li key={s1}><span>{String(i + 1).padStart(2, '0')}</span><p>{resaltar(s1)}</p>{irSug(i)}</li>
+      ))}</ol></Sec> : null),
+    sincarta: () => (sinCarta.length ? <Sec id="sp-sincarta" titulo={'Sin carta todavía · ' + sinCarta.length} bajada="Compiten en tu servidor y no se verificaron: salen «—» en el Ranking, no tienen tarjeta y no entran a los MES AWARDS. Es un paso: avísales.">
+      <SinCartaSv liga={liga} xs={sinCarta} /></Sec> : null),
+    vuelven: () => (v.n != null ? <Sec id="sp-vuelven" titulo="¿Vuelve tu gente?" bajada={'De quienes compitieron en su primer evento de la temporada en tu servidor' + (v.desde ? ', desde el ' + fechaCorta(v.desde) : '') + '. No cuenta a quien debutó hace menos de 14 días. Volver es otro evento, otro día, en cualquier servidor de la Liga.'}>
+      <Vuelven v={v} /></Sec> : null),
+    ret: () => (p.retencion ? <Sec id="sp-ret" titulo="Tus nuevos, a 7, 30 y 90 días" bajada="De quienes debutaron en tu servidor, cuántos compitieron en otro evento, otro día, en cualquier servidor de la Liga. Al lado, el promedio de los socios. Quien debutó hace menos días todavía no cuenta."><RetencionSocio r={p.retencion} /></Sec> : null),
+    cuando: () => ((p.dias || []).length ? <Sec id="sp-cuando" titulo="Cuándo hay actividad" bajada="Cuánta gente juntan tus eventos cada día, y cuántos eventos tiene el resto de la Liga ese día: un día lleno compite por la misma gente.">
+      <Cuando p={p} /></Sec> : null),
+    semanas: () => ((p.semanas || []).some((w) => w[2]) ? <Sec id="sp-semanas" titulo="Semana a semana" bajada="Las participaciones de cada semana de la temporada, de lunes a domingo: cada rapero cuenta una vez por evento que compite. En verde agua, los que debutaban en la Liga en tu servidor.">
+      <Semanas p={p} /></Sec> : null),
+    gente: () => ((p.raperos || []).length ? <Sec id="sp-gente" titulo="Su gente" bajada="Lo de cada uno en tu servidor, esta temporada."><SuGente p={p} /></Sec> : null),
+    visitas: () => <Sec id="sp-visitas" titulo="Visitas a su página" bajada="Personas por día que abrieron la página de tu servidor, las últimas 4 semanas."><Visitas x={x} /></Sec>,
+    redes: () => (x.tier === 1 || x.tier === 2 ? <Sec id="sp-redes" titulo="Tus imágenes de la semana" bajada="Cada lunes, con lo de la semana que terminó: listas para Instagram y TikTok. Bájalas y súbelas a tus redes.">
+      <RedesPanel sv={x.sv} tier={x.tier} liga={liga} /></Sec> : null),
+    pases: () => (x.tier === 1 ? <Sec id="sp-pases" titulo="Tus Pases para regalar" bajada="Cada mes la Liga te da Pases premium para regalar: se los lleva el campeón de los eventos que se eligieron.">
+      <PasesPanel x={x} liga={liga} /></Sec> : null),
+    consejo: () => (x.tier === 1 || x.tier === 2 ? <Sec id="sp-consejo" titulo="El consejo de socios" bajada="Lo que la Liga propone y el voto de tu servidor: uno por servidor Tier 1 o 2, durante 7 días.">
+      <ConsejoStaff sv={x.sv} rol={x.rol} permisos={permisos} /></Sec> : null),
+    pagina: () => (p_('pagina') ? <Sec id="sp-pagina" titulo="Tu página" bajada="Lo que se ve arriba en la página de tu servidor: un texto, tus redes y un banner. Sale en la próxima media hora."><TuPagina sv={x.sv} /></Sec> : null),
+    muro: () => <Sec id="sp-muro" titulo="Tus publicaciones" bajada="Lo que sale de tu servidor en Publicaciones. Lo que ocultes sale del muro en la próxima media hora.">
+      <MuroStaff sv={x.sv} rol={x.rol} permisos={permisos} /></Sec>,
+    vs: () => (p_('ajustes') ? <Sec id="sp-vs" titulo="El fondo del VS" bajada="Detrás de cada VS de tu servidor en el chat. Elige uno de las escenas de la Liga.">
+      <FondoVs sv={x.sv} rol={x.rol} permisos={permisos} /></Sec> : null),
+    // ⚠️ «el aviso de cada evento» y «Eventos de Discord» NO están en /settings (bot/worker.js): son sólo de acá y del Dashboard
+    ajustes: () => (p_('ajustes') ? <Sec id="sp-ajustes" titulo="Los ajustes del bot" bajada="Los de /settings en tu Discord —lo último que cambies, acá o allá, es lo que vale— y los que sólo están acá: el aviso de cada evento, las batallas de tus ligas y los eventos de Discord.">
+      <Ajustes sv={x.sv} tier={x.tier} /></Sec> : null),
+    // 🤖 el bot con el perfil de tu servidor (23/11/2026): se dibuja sólo si el servidor lo tiene
+    bot: () => <PerfilBot sv={x.sv} puedeCambiar={p_('ajustes')} />,
+    // 👥 TU EQUIPO (Dlx, 11/11/2026): sólo el dueño lo ve y lo maneja; cada uno entra con su propia cuenta y con su rol
+    equipo: () => (dueno ? <Sec id="sp-equipo" titulo="Tu equipo" bajada="Los de tu servidor que pueden usar este panel, cada uno con su rol. Entran con su propia cuenta de Discord."><Equipo sv={x.sv} /></Sec> : null),
+  };
+  const armar = (ks) => ks.map((k) => <Fragment key={k}>{SECC[k]()}</Fragment>);
+  // 🗂️ las páginas del panel nuevo que tienen algo, en sus grupos
+  const PAGS = v2 ? PAGS2.map(([g, ico, ps]) => [g, ico, ps.filter(([k, , ss]) => k === 'hoy' || ss.some((y) => SECC[y]() != null))]).filter(([, , ps]) => ps.length) : [];
+  const tabV = v2 && !PAGS.some(([, , ps]) => ps.some(([k]) => k === tab)) ? 'agenda' : tab;
+  const actual = nav === 'hoy' ? 'hoy' : tabV;
+  const grupoDe = PAGS.find(([, , ps]) => ps.some(([k]) => k === tabV)) || null;
+  const cuentaDe = (k) => (k === 'cola' && preg.length && p_('final') ? <span className="cz-cuenta">{preg.length}</span> : null);
   const hechos = (filas || []).length - faltan.length;
   const emb = <div className="cz-emb"><span className="cz-logo">{logo ? <img alt="" src={logo} /> : <b>{siglaDe(x.sv)}</b>}</span><span><b>{limpio(x.nombre || siglaDe(x.sv))}</b><small>{m.miembros ? num(m.miembros) + ' miembros' : siglaDe(x.sv)}</small></span></div>;
   return (
-    <div ref={raiz} className={'cz' + (quieto ? ' quieto' : '')} style={{ '--cv': cv }}>
+    <div ref={raiz} className={'cz' + (quieto ? ' quieto' : '') + (v2 ? ' sx' : '')} style={{ '--cv': cv }}>
       <div className="cz-top-cel">{emb}</div>
       <div className="cz-cuerpo">
         <div className="cz-lado-col"><aside className="cz-lado">
           {emb}
-          {svs.length > 1 ? <Elegir liga={liga} svs={svs} sel={x.sv} onSel={onSel} /> : null}
-          <nav aria-label="Tu panel">{agrupar([['hoy', 'Tu cabina'], ...AREAS]).map(([g, xs]) => (
+          {svs.length > 1 ? (v2 ? <Elegir2 liga={liga} svs={svs} sel={x.sv} onSel={onSel} /> : <Elegir liga={liga} svs={svs} sel={x.sv} onSel={onSel} />) : null}
+          {v2 ? (
+            <nav aria-label="Tu panel" className="sx-nav">{PAGS.map(([g, ico, ps]) => (
+              <div key={g} className="sx-nav-g">
+                <p className="sx-nav-t">{ICO_CZ[ico]}{g}</p>
+                <ul>{ps.map(([k, tt]) => (
+                  <li key={k}><button type="button" aria-current={actual === k ? 'page' : undefined} onClick={() => ir(k)}>{tt}{cuentaDe(k)}</button></li>
+                ))}</ul>
+              </div>
+            ))}</nav>
+          ) : <nav aria-label="Tu panel">{agrupar([['hoy', 'Tu cabina'], ...AREAS]).map(([g, xs]) => (
             <Fragment key={g}>
               <p className="cz-grupo">{g}</p>
               {xs.map(([k, tt]) => (
@@ -915,13 +1124,15 @@ function Servidor({ liga, x, svs, onSel, t, permisos }) {
                   {k === 'cola' && preg.length && p_('final') ? <span className="cz-cuenta">{preg.length}</span> : null}</button>
               ))}
             </Fragment>
-          ))}</nav>
-          {actual === 'hoy'
+          ))}</nav>}
+          {actual === 'hoy' || v2
             ? <div className="cz-tier corta"><span className="t"><b>Tier {x.tier}</b><span>{corto}</span></span>{filas ? <Bloques n={hechos} de={filas.length} falta={!tramo} /> : null}</div>
             : <button type="button" className="cz-tier" onClick={() => ir('hoy')}><span className="t"><b>Tier {x.tier}</b><span>{corto}</span></span>{filas ? <Bloques n={hechos} de={filas.length} falta={!tramo} /> : null}<p>{frase.charAt(0).toUpperCase() + frase.slice(1)}</p><u>Ver en la cabina</u></button>}
         </aside></div>
         <div className="cz-principal">
-          {svs.length > 1 ? <div className="cz-elegir-cel"><Elegir liga={liga} svs={svs} sel={x.sv} onSel={onSel} /></div> : null}
+          {/* 🧪 el panel nuevo es una vista de prueba (`?prev=panel2`): que se note, y cómo volver al de hoy */}
+          {v2 ? <p className="sx-prueba">Vista de prueba: el panel nuevo · <a href="?noprev=panel2">ver el de hoy</a></p> : null}
+          {svs.length > 1 ? <div className="cz-elegir-cel">{v2 ? <Elegir2 liga={liga} svs={svs} sel={x.sv} onSel={onSel} /> : <Elegir liga={liga} svs={svs} sel={x.sv} onSel={onSel} />}</div> : null}
           <section className="cz-esc">
             <i className="cz-deco d1" /><i className="cz-deco d2" />
             <div className="cz-cab">
@@ -978,81 +1189,45 @@ function Servidor({ liga, x, svs, onSel, t, permisos }) {
             ) : null}
           </section>
           <section className="cz-papel" id="cz-papel">
-            {/* 🗂️ las pestañas, en los mismos grupos que la barra: en el celular no hay barra, y esto es el menú */}
-            <nav className="cz-pes" role="tablist" aria-label="Las partes de tu panel">{agrupar(AREAS).map(([g, xs]) => (
-              <div key={g} className="cz-pes-g" role="presentation">
-                <span className="cz-pes-t" aria-hidden="true">{g}</span>
-                <div className="cz-pes-b" role="presentation">{xs.map(([k, tt]) => (
-                  <button type="button" role="tab" key={k} aria-selected={tab === k} onClick={() => { setTab(k); setNav('papel'); }}>{tt}
-                    {k === 'cola' && preg.length && p_('final') ? <span className="cz-cuenta">{preg.length}</span> : null}
-                    {k === 'gente' && p.gente_total ? <small>{num(p.gente_total)}</small> : null}</button>
-                ))}</div>
+            {v2 ? (
+              <div className="sx-cab">
+                {/* 📱 sin barra (debajo de 1200 px) esto es el menú: cerrado dice dónde estás; abierto, todos los grupos */}
+                <button type="button" className="sx-menu" aria-expanded={menu} aria-controls="sx-menu-l" onClick={() => setMenu(!menu)}>
+                  <span><small>{grupoDe ? grupoDe[0] : 'Tu panel'}</small><b>{((grupoDe ? grupoDe[2] : []).find(([k]) => k === tabV) || ['', 'Tu panel'])[1]}</b></span>
+                  <span className="sx-menu-x">{menu ? 'Cerrar' : 'Menú'}</span>
+                </button>
+                {menu ? <nav id="sx-menu-l" className="sx-menu-l" aria-label="Todas las partes de tu panel">{PAGS.map(([g, ico, ps]) => (
+                  <div key={g} className="sx-nav-g">
+                    <p className="sx-nav-t">{ICO_CZ[ico]}{g}</p>
+                    <ul>{ps.map(([k, tt]) => (
+                      <li key={k}><button type="button" aria-current={tabV === k ? 'page' : undefined} onClick={() => ir(k)}>{tt}{cuentaDe(k)}</button></li>
+                    ))}</ul>
+                  </div>
+                ))}</nav> : null}
+                {/* las páginas del mismo grupo, como pestañas que bajan de línea (en la compu no hay filas de costado) */}
+                {grupoDe && grupoDe[2].length > 1 ? (
+                  <div className="sx-pes" role="tablist" aria-label={grupoDe[0]}>
+                    <span className="sx-pes-t" aria-hidden="true">{grupoDe[0]}</span>
+                    {grupoDe[2].map(([k, tt]) => (
+                      <button type="button" role="tab" key={k} aria-selected={tabV === k} onClick={() => { setTab(k); setNav('papel'); }}>{tt}{cuentaDe(k)}</button>
+                    ))}
+                  </div>
+                ) : grupoDe ? <p className="sx-pes-t sola">{grupoDe[0]}</p> : null}
               </div>
-            ))}</nav>
-            {tab === 'cola' ? <>
-              {preg.length && p_('final') ? <Sec id="sp-preg" titulo="Quién ganó" bajada="Batallas de tus llaves donde el bot no encontró quién ganó. Las puede marcar el dueño acá o el staff con los botones de Discord: vale la primera.">
-                <Preguntas sv={x.sv} xs={preg} onCambio={setPreg} /></Sec> : null}
-              <Sec id="sp-quien" titulo="Quién es quién" bajada="Los nombres de tus eventos que el bot no reconoce, y tus inscripciones. Contesta quién es cada uno y el ranking lo cuenta bien.">
-                <QuienStaff sv={x.sv} rol={x.rol} permisos={permisos} /></Sec>
-              <Sec id="sp-llaves" titulo="Tus llaves" bajada="Lo que reportó la gente de tus llaves y lo que sugirió tu equipo. Los moderadores, los admins y tú lo corrigen; los asistentes lo sugieren.">
-                <LlavesStaff sv={x.sv} rol={x.rol} permisos={permisos} /></Sec>
-            </> : null}
-            {tab === 'setlist' ? <>
-              <Sec id="sp-agenda" titulo="Tus eventos" bajada="Anuncia un evento acá y sale en Eventos y en la campana, aunque el bot no lea el anuncio de tu canal.">
-                <AgendaStaff sv={x.sv} rol={x.rol} permisos={permisos} liga={liga} /></Sec>
-              {x.tier === 1 || x.tier === 2 ? <Sec id="sp-estilo" titulo="Tus eventos de estilo" bajada={x.tier === 2 ? 'Tu tier pide 1 por mes: marca uno de tus próximos eventos con un estilo de juego y quien compita en él lo desbloquea o lo sube.' : 'Si quieres, marca uno de tus próximos eventos con un estilo de juego: quien compita en él lo desbloquea o lo sube.'}>
-                <EstiloStaff sv={x.sv} rol={x.rol} permisos={permisos} liga={liga} /></Sec> : null}
-              {pasados.length ? <Sec id="cz-pasados" titulo="Lo que ya tocaste" bajada="Tus últimos eventos y si el bot ya leyó su llave.">
-                <ol className="cz-bols">{pasados.map((c) => (
-                  <li key={c.t + c.n} className="cz-bol"><span className="cz-f"><b>{W.fmtFecha ? W.fmtFecha(c.t, { day: 'numeric' }) : String(c.t).slice(8, 10)}</b><span>{W.fmtFecha ? W.fmtFecha(c.t, { weekday: 'short' }).replace('.', '') : ''}</span></span>
-                    <span className="cz-n"><b>{nombreEv ? nombreEv(c.n) : c.n}</b><span>{W.fmtHora ? W.fmtHora(new Date(c.t)) : ''}</span></span>
-                    <span className="cz-d">{c.ll || c.jugado ? <span className="cz-chip si">Llave leída</span> : <span className="cz-chip no">Sin llave todavía</span>}
-                      {/* ⭐ cómo lo calificaron los que jugaron (20/11/2026): el promedio, nunca quién */}
-                      {notaDe(c.ll) ? <span className="cz-nota" title={notaDe(c.ll)[1] + (notaDe(c.ll)[1] === 1 ? ' calificó' : ' calificaron')}>★ {String(notaDe(c.ll)[2]).replace('.', ',')} · {notaDe(c.ll)[1]}</span> : null}</span></li>
-                ))}</ol></Sec> : null}
-              <Sec id="sp-ligas" titulo="Tus ligas" bajada="Corrige lo que el bot leyó de tus ligas —quién ganó, un invitado, una batalla que no cuenta—, carga lo que no leyó, suma o resta puntos sueltos y cierra la temporada con su campeón.">
-                <LigasStaff sv={x.sv} rol={x.rol} permisos={permisos} /></Sec>
-            </> : null}
-            {tab === 'gente' ? <>
-              {sugs.length ? <Sec id="sp-sug" titulo="Lo que conviene" bajada="Sale de tus números de las últimas semanas." extra="negra">
-                <ol className="sp-sug">{sugs.map((s1, i) => (
-                  <li key={s1}><span>{String(i + 1).padStart(2, '0')}</span><p>{resaltar(s1)}</p>
-                    {IR[irs[i]] && hay.has(irs[i]) && irs.indexOf(irs[i]) === i ? <button type="button" className="sp-ir" onClick={(e) => irA(e, irs[i])}>{IR[irs[i]]}</button> : null}</li>
-                ))}</ol></Sec> : null}
-              {sinCarta.length ? <Sec id="sp-sincarta" titulo={'Sin carta todavía · ' + sinCarta.length} bajada="Compiten en tu servidor y no se verificaron: salen «—» en el Ranking, no tienen tarjeta y no entran a los MES AWARDS. Es un paso: avísales.">
-                <SinCartaSv liga={liga} xs={sinCarta} /></Sec> : null}
-              {v.n != null ? <Sec id="sp-vuelven" titulo="¿Vuelve tu gente?" bajada={'De quienes compitieron en su primer evento de la temporada en tu servidor' + (v.desde ? ', desde el ' + fechaCorta(v.desde) : '') + '. No cuenta a quien debutó hace menos de 14 días. Volver es otro evento, otro día, en cualquier servidor de la Liga.'}>
-                <Vuelven v={v} /></Sec> : null}
-              {p.retencion ? <Sec id="sp-ret" titulo="Tus nuevos, a 7, 30 y 90 días" bajada="De quienes debutaron en tu servidor, cuántos compitieron en otro evento, otro día, en cualquier servidor de la Liga. Al lado, el promedio de los socios. Quien debutó hace menos días todavía no cuenta."><RetencionSocio r={p.retencion} /></Sec> : null}
-              {(p.dias || []).length ? <Sec id="sp-cuando" titulo="Cuándo hay actividad" bajada="Cuánta gente juntan tus eventos cada día, y cuántos eventos tiene el resto de la Liga ese día: un día lleno compite por la misma gente.">
-                <Cuando p={p} /></Sec> : null}
-              {(p.semanas || []).some((w) => w[2]) ? <Sec id="sp-semanas" titulo="Semana a semana" bajada="Las participaciones de cada semana de la temporada, de lunes a domingo: cada rapero cuenta una vez por evento que compite. En verde agua, los que debutaban en la Liga en tu servidor.">
-                <Semanas p={p} /></Sec> : null}
-              {(p.raperos || []).length ? <Sec id="sp-gente" titulo="Su gente" bajada="Lo de cada uno en tu servidor, esta temporada."><SuGente p={p} /></Sec> : null}
-              <Sec id="sp-visitas" titulo="Visitas a su página" bajada="Personas por día que abrieron la página de tu servidor, las últimas 4 semanas."><Visitas x={x} /></Sec>
-            </> : null}
-            {tab === 'servidor' ? <>
-              {x.tier === 1 || x.tier === 2 ? <Sec id="sp-redes" titulo="Tus imágenes de la semana" bajada="Cada lunes, con lo de la semana que terminó: listas para Instagram y TikTok. Bájalas y súbelas a tus redes.">
-                <RedesPanel sv={x.sv} tier={x.tier} liga={liga} /></Sec> : null}
-              {x.tier === 1 ? <Sec id="sp-pases" titulo="Tus Pases para regalar" bajada="Cada mes la Liga te da Pases premium para regalar: se los lleva el campeón de los eventos que se eligieron.">
-                <PasesPanel x={x} liga={liga} /></Sec> : null}
-              {x.tier === 1 || x.tier === 2 ? <Sec id="sp-consejo" titulo="El consejo de socios" bajada="Lo que la Liga propone y el voto de tu servidor: uno por servidor Tier 1 o 2, durante 7 días.">
-                <ConsejoStaff sv={x.sv} rol={x.rol} permisos={permisos} /></Sec> : null}
-              {p_('pagina') ? <Sec id="sp-pagina" titulo="Tu página" bajada="Lo que se ve arriba en la página de tu servidor: un texto, tus redes y un banner. Sale en la próxima media hora."><TuPagina sv={x.sv} /></Sec> : null}
-              <Sec id="sp-muro" titulo="Tus publicaciones" bajada="Lo que sale de tu servidor en Publicaciones. Lo que ocultes sale del muro en la próxima media hora.">
-                <MuroStaff sv={x.sv} rol={x.rol} permisos={permisos} /></Sec>
-              {p_('ajustes') ? <Sec id="sp-vs" titulo="El fondo del VS" bajada="Detrás de cada VS de tu servidor en el chat. Elige uno de las escenas de la Liga.">
-                <FondoVs sv={x.sv} rol={x.rol} permisos={permisos} /></Sec> : null}
-            </> : null}
-            {tab === 'ajustes' ? <>
-              {/* ⚠️ «el aviso de cada evento» y «Eventos de Discord» NO están en /settings (bot/worker.js): son sólo de acá y del Dashboard */}
-              {p_('ajustes') ? <Sec id="sp-ajustes" titulo="Los ajustes del bot" bajada="Los de /settings en tu Discord —lo último que cambies, acá o allá, es lo que vale— y los que sólo están acá: el aviso de cada evento, las batallas de tus ligas y los eventos de Discord.">
-                <Ajustes sv={x.sv} tier={x.tier} /></Sec> : null}
-              {/* 🤖 el bot con el perfil de tu servidor (23/11/2026): se dibuja sólo si el servidor lo tiene */}
-              <PerfilBot sv={x.sv} puedeCambiar={p_('ajustes')} />
-              {/* 👥 TU EQUIPO (Dlx, 11/11/2026): sólo el dueño lo ve y lo maneja; cada uno entra con su propia cuenta y con su rol */}
-              {dueno ? <Sec id="sp-equipo" titulo="Tu equipo" bajada="Los de tu servidor que pueden usar este panel, cada uno con su rol. Entran con su propia cuenta de Discord."><Equipo sv={x.sv} /></Sec> : null}
-            </> : null}
+            ) : (
+              /* 🗂️ las pestañas, en los mismos grupos que la barra: en el celular no hay barra, y esto es el menú */
+              <nav className="cz-pes" role="tablist" aria-label="Las partes de tu panel">{agrupar(AREAS).map(([g, xs]) => (
+                <div key={g} className="cz-pes-g" role="presentation">
+                  <span className="cz-pes-t" aria-hidden="true">{g}</span>
+                  <div className="cz-pes-b" role="presentation">{xs.map(([k, tt]) => (
+                    <button type="button" role="tab" key={k} aria-selected={tab === k} onClick={() => { setTab(k); setNav('papel'); }}>{tt}
+                      {k === 'cola' && preg.length && p_('final') ? <span className="cz-cuenta">{preg.length}</span> : null}
+                      {k === 'gente' && p.gente_total ? <small>{num(p.gente_total)}</small> : null}</button>
+                  ))}</div>
+                </div>
+              ))}</nav>
+            )}
+            {v2 ? armar(((grupoDe ? grupoDe[2] : []).find(([k]) => k === tabV) || ['', '', []])[2]) : armar(TABS1[tab] || [])}
           </section>
         </div>
       </div>
@@ -2017,6 +2192,11 @@ function Puerta({ texto, entrar, reintentar }) {
   );
 }
 
+// 🔀 EL PANEL NUEVO (01/12/2026): más páginas y más chicas, y el elegidor de servidores con buscador y por tier. Hasta que
+// Dlx diga, sólo en el navegador que abrió `?prev=panel2` (`?noprev=panel2` lo apaga); los dueños siguen con el de hoy.
+// ⚠️ PARA PASARLO A TODOS, UNA LÍNEA: `const PANEL2 = () => true;`
+const PANEL2 = () => { try { return !!localStorage.getItem('lg:prev-panel2'); } catch (e) { return false; } };
+
 export function PanelSocio({ liga, q }) {
   const [j, setJ] = useState(null);
   const [sel, setSel] = useState(() => (/(?:^|&)sv=([A-Z]{2,6})/.exec(q || '') || [])[1] || '');
@@ -2048,5 +2228,5 @@ export function PanelSocio({ liga, q }) {
   // 🔑 `key` (18/11/2026): sin ella, al tocar otro servidor React reusaba las mismas piezas, y la respuesta de un cambio en
   // FFA que llegaba tarde pisaba el panel de DDF (con «Guardado»); los borradores de «Tus eventos» y «Quién es quién» se
   // guardaban en el otro servidor. Con la key cada servidor arranca de cero
-  return <Servidor key={x.sv} liga={liga} x={x} svs={svs} onSel={setSel} t={j.t} permisos={perm} />;
+  return <Servidor key={x.sv} liga={liga} x={x} svs={svs} onSel={setSel} t={j.t} permisos={perm} v2={PANEL2()} />;
 }

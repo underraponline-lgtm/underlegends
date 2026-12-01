@@ -746,3 +746,90 @@
 .clara .sp-bot-err{color:#8A5A00}
 .clara .sp-bot .sp-preg-msg{color:#0B6B58}
 @media (prefers-reduced-motion:reduce){.sp-bot-op{transition:none}.sp-bot-op:active{transform:none}}
+
+/* ── 🗂️ EL PANEL NUEVO (01/12/2026, `?prev=panel2`, ver `PAGS2` en socio2.jsx): más páginas y más chicas, cada grupo con su
+   título, y el elegidor de servidores con buscador y por tier. Prefijo `sx-` (buscado en estilo.css, vivo.css y css/:
+   `pz-`, `cx-`, `ps-` y `p2-` ya eran de otros). Estructura y textura, no color: lo único de color es el del servidor
+   (`--c`, del lobby) y el verde de lo que tienes seleccionado ── */
+.sx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.sx .cz-lado{gap:16px}
+/* la barra: un título por grupo y sus páginas colgadas de una línea, como un índice */
+.cz-lado .sx-nav{display:flex;flex-direction:column;gap:14px}
+.sx-nav-g{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sx-nav-t{display:flex;align-items:center;gap:7px;margin:0;padding:0 2px;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--esc-gris)}
+.sx-nav-t svg{width:14px;height:14px;flex:none}
+.sx-nav ul,.sx-menu-l ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.sx-nav ul{margin-left:8px;padding-left:8px;border-left:1px solid var(--esc-linea)}
+.cz-lado .sx-nav button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:8px;min-height:32px;padding:4px 10px;font:700 14px/1.15 Archivo,sans-serif;color:var(--esc-gris);white-space:nowrap}
+.cz-lado .sx-nav button:hover{color:var(--esc-tinta);background:#141416}
+.cz-lado .sx-nav button[aria-current="page"]{background:#F6F6F6;color:#030304;box-shadow:3px 3px 0 var(--verde);font-weight:800}
+.cz-lado .sx-nav button:focus-visible,.sx-menu:focus-visible,.sx-menu-l button:focus-visible,.sx-pes button:focus-visible,.sx-actual:focus-visible,.sx-tier:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+/* la vista de prueba se avisa arriba, en una línea */
+.sx-prueba{margin:0;padding:8px max(var(--cz-pad),calc((100% - 1180px) / 2));background:var(--escenario);color:var(--esc-gris);border-bottom:1px dashed var(--esc-linea);font:600 13px/1.4 Archivo,sans-serif}
+.sx-prueba a{color:var(--esc-tinta);font-weight:800;text-underline-offset:3px}
+/* ── 🔎 el elegidor: cerrado, una fila; abierto, buscador + la lista por tier ── */
+.sx-elegir{display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--esc-tinta)}
+.sx-actual{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;background:#030304;border:1.5px solid var(--esc-linea);border-left:5px solid var(--c);color:var(--esc-tinta)}
+.sx-actual:hover{border-color:#4A4A4E;border-left-color:var(--c)}
+.sx-logo{width:28px;height:28px;flex:none;display:grid;place-items:center;overflow:hidden;background:#030304;border:1.5px solid #3A3A3E;color:#F6F6F6;font:900 10px/1 Archivo,sans-serif}
+.sx-logo img{width:100%;height:100%;object-fit:cover}
+.sx-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.sx-tx b{font:900 14px/1.05 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;letter-spacing:.02em}
+.sx-tx small{font:700 13px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.03em;color:var(--esc-gris);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sx-actual .sx-tx{flex-direction:column-reverse}
+.sx-cambiar{flex:none;font:800 12px/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.03em;text-decoration:underline;text-underline-offset:3px}
+.sx-al,.sx-op > i{flex:none;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;background:var(--magenta);color:#FFF;font:900 12px/1 Archivo,sans-serif;font-style:normal}
+.sx-caja{display:flex;flex-direction:column;background:#09090B;border:1.5px solid var(--esc-linea)}
+.sx-busca{display:block}
+.sx-busca input{width:100%;box-sizing:border-box;min-height:42px;margin:0;padding:0 12px;border:0;border-bottom:1.5px solid var(--esc-linea);border-radius:0;background:#030304;color:var(--esc-tinta);font:600 16px/1 Archivo,sans-serif;text-transform:none;letter-spacing:0}
+.sx-busca input::placeholder{color:#7A7A76}
+.sx-busca input:focus-visible{outline:2px solid var(--verde);outline-offset:-2px}
+.sx-scroll{max-height:min(52vh,440px);overflow:auto;padding:4px 0 6px;scrollbar-width:thin;scrollbar-color:#3A3A3E transparent}
+.sx-g + .sx-g{border-top:1px solid var(--esc-linea)}
+.sx-gt{margin:8px 10px 2px;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--esc-gris)}
+button.sx-tier{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;min-height:36px;margin:0;padding:0 10px;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--esc-tinta)}
+button.sx-tier:hover{background:#141416}
+.sx-tier small{font:700 13px/1 "Barlow Condensed",sans-serif;color:var(--esc-gris);letter-spacing:.04em}
+.sx-tier i{margin-left:auto;width:7px;height:7px;border-right:2px solid var(--esc-gris);border-bottom:2px solid var(--esc-gris);transform:translateY(-2px) rotate(45deg)}
+.sx-tier[aria-expanded="false"] i{transform:rotate(-45deg)}
+.sx-l{list-style:none;margin:0;padding:0}
+.sx-op{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:9px;min-height:44px;padding:4px 10px 4px 7px;border-left:3px solid transparent;color:var(--esc-tinta)}
+.sx-op:hover{background:#141416}
+.sx-op:focus-visible{outline:2px solid var(--verde);outline-offset:-2px;background:#141416}
+.sx-op.on{border-left-color:var(--c);background:#17171A}
+/* la primera línea: la sigla y lo que trae el panel; la segunda, el nombre entero */
+.sx-l1{display:flex;align-items:baseline;gap:8px;min-width:0}
+.sx-l1 em{font:700 12.5px/1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.02em;color:var(--esc-gris);white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+.sx-op.on .sx-l1 em{color:var(--esc-tinta)}
+.sx-nada{margin:10px 12px;font:600 14px/1.4 Archivo,sans-serif;color:var(--esc-gris)}
+/* ── el papel: las páginas del grupo como pestañas que bajan de línea; sin barra, un botón que abre el menú ── */
+.sx-cab{display:flex;flex-direction:column;gap:12px;margin:0 0 8px}
+.sx-menu{display:none}
+.sx-pes{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px 24px;border-bottom:1px solid var(--suave)}
+.sx-pes-t{flex-basis:100%;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.sx-pes-t.sola{margin:0;padding-bottom:10px;border-bottom:1px solid var(--suave)}
+.sx-pes button{all:unset;cursor:pointer;position:relative;display:inline-flex;align-items:center;gap:6px;padding:8px 0 12px;color:var(--gris);font:800 15px/1 Archivo,sans-serif}
+.sx-pes button .cz-cuenta{margin:-4px 0}
+.sx-pes button[aria-selected="true"]{color:var(--tinta)}
+.sx-pes button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--tinta)}
+.sx-menu-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px 18px;padding:14px;background:var(--caja);border:1.5px solid var(--linea)}
+.sx-menu-l .sx-nav-t{color:var(--gris)}
+.sx-menu-l ul{margin-top:4px}
+.sx-menu-l button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 10px;font:700 15px/1.15 Archivo,sans-serif;color:var(--tinta)}
+.sx-menu-l button[aria-current="page"]{background:var(--inv);color:var(--inv-tinta);box-shadow:3px 3px 0 var(--verde)}
+@media (max-width:1199px){
+  .sx-menu{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 14px;background:var(--inv);color:var(--inv-tinta);box-shadow:4px 4px 0 var(--verde)}
+  .sx-menu > span:first-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .sx-menu small{font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+  .sx-menu b{font:900 18px/1.1 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;overflow-wrap:anywhere}
+  .sx-menu-x{flex:none;font:800 13px/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.04em;text-decoration:underline;text-underline-offset:3px}
+  .sx-pes-t{display:none}
+  .sx-pes button{min-height:44px;box-sizing:border-box;padding:6px 0 10px}
+}
+@media (max-width:899px){
+  .sx-prueba{padding:8px 16px}
+  /* el menú en dos columnas: en una, las 20 páginas eran tres pantallas de largo */
+  .sx-menu-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;padding:12px 10px}
+  .sx-menu-l button{font-size:14px;padding:4px 8px}
+  .cz-elegir-cel .sx-elegir{padding-bottom:10px}
+}
