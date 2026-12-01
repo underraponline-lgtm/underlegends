@@ -2778,10 +2778,10 @@ def resolver(texto, conocidos=None, ids=None, quien=None, separar=None):
     rs = rondas_de(texto)
     # ⚠️ ANTES DE CANONIZAR: la canonización también pregunta quién es un equipo (`canonizador()`)
     with llave_con_y([n for _r, bats in rs for b in bats for n in b]):
-        return _resolver(texto, rs, conocidos, ids, quien)
+        return _resolver(texto, rs, conocidos, ids, quien, separar)
 
 
-def _resolver(texto, rs, conocidos, ids, quien):
+def _resolver(texto, rs, conocidos, ids, quien, separar=None):
     """El cuerpo de `resolver()`, con la « y » de su llave puesta (`llave_con_y()`)."""
     # 🔑 LO QUE LA LLAVE DICE DE QUIÉN ES QUIÉN, para ✅ Decidir: la mención que
     # pasó con un nombre, y el nombre que creció de una ronda a otra. Ver
