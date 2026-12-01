@@ -20,12 +20,36 @@
   [],
   [],
   [],
-  [],
+  [
+   [
+    [
+     "Over",
+     123,
+     12,
+     4,
+     2,
+     [
+      [
+       -23,
+       "OG"
+      ],
+      [
+       20,
+       "DEATH ROW"
+      ],
+      [
+       18,
+       "PRAISERIZA"
+      ]
+     ]
+    ]
+   ]
+  ],
   [
    [
     [
      "OG",
-     162,
+     161,
      17,
      3,
      1,
@@ -62,27 +86,6 @@
       [
        18,
        "Deuxs"
-      ]
-     ]
-    ],
-    [
-     "Over",
-     123,
-     12,
-     4,
-     2,
-     [
-      [
-       -23,
-       "OG"
-      ],
-      [
-       20,
-       "DEATH ROW"
-      ],
-      [
-       18,
-       "PRAISERIZA"
       ]
      ]
     ],
@@ -136,7 +139,7 @@
      1,
      [
       [
-       22,
+       21,
        "MTZ"
       ],
       [
@@ -151,7 +154,7 @@
     ],
     [
      "Dios",
-     99,
+     98,
      24,
      4,
      1,
@@ -228,7 +231,7 @@
        "Xubaru"
       ],
       [
-       19,
+       18,
        "Dios"
       ]
      ]
@@ -256,7 +259,7 @@
     ],
     [
      "Xervoe",
-     83,
+     82,
      12,
      4,
      0,
@@ -434,7 +437,7 @@
        "Majiztral"
       ],
       [
-       18,
+       17,
        "Kuni"
       ],
       [
@@ -689,7 +692,7 @@
     ],
     [
      "Mosquitrap 🦟",
-     49,
+     48,
      3,
      5,
      2,
@@ -1061,7 +1064,7 @@
      1,
      [
       [
-       -22,
+       -21,
        "Marto AR"
       ],
       [
@@ -4162,7 +4165,7 @@
   "Adriagner": 1028,
   "Afinn & Lvl": 976,
   "Afinnpapa": 1029,
-  "Agente sombra": 968,
+  "Agente sombra": 967,
   "Agre": 975,
   "Agus": 1208,
   "Agustin UY": 990,
@@ -4183,7 +4186,7 @@
   "Apolo": 988,
   "Ariaxer": 941,
   "Aritmetrico & 1200": 976,
-  "Artezzy": 943,
+  "Artezzy": 942,
   "Arven": 988,
   "Asika": 1029,
   "Assuan": 1059,
@@ -4282,7 +4285,7 @@
   "Dobell": 990,
   "Doble J": 1014,
   "Dominick": 866,
-  "Dorado": 991,
+  "Dorado": 990,
   "Drakm": 977,
   "Drelain": 988,
   "Drexx": 1017,
@@ -4363,7 +4366,7 @@
   "Gonorrea": 980,
   "Goohan MVP": 976,
   "Gosu Z": 977,
-  "Guess": 1062,
+  "Guess": 1061,
   "Gus": 974,
   "Gustabine": 975,
   "Gustavo Urrutia Perez 🇲🇽": 991,
@@ -4385,7 +4388,7 @@
   "Hirex": 972,
   "Hotaru Adeyemi 🏳️‍⚧️": 1062,
   "Humildad": 937,
-  "IAN": 986,
+  "IAN": 987,
   "IBAN🇦🇷": 988,
   "ISAIAS": 976,
   "Iguana": 974,
@@ -4456,7 +4459,7 @@
   "Konan": 1013,
   "Korey": 944,
   "Koshi🇨🇱": 976,
-  "Kourier": 1036,
+  "Kourier": 1035,
   "Kravitz": 958,
   "Krish": 834,
   "Kris’s": 973,
@@ -4470,7 +4473,7 @@
   "LARRIX🇦🇷": 998,
   "LAST": 988,
   "LEWITO": 950,
-  "LGBD": 992,
+  "LGBD": 993,
   "LICENCIADO 🇲🇽": 1026,
   "LIZE🇦🇷": 1019,
   "LMG": 976,
@@ -4482,7 +4485,7 @@
   "LV": 1022,
   "LVS": 999,
   "Lalox": 931,
-  "Lambroggini": 1047,
+  "Lambroggini": 1048,
   "Launok": 976,
   "Lautaro la sinceridad 🇨🇨": 1013,
   "Left🇺🇾": 990,
@@ -4525,7 +4528,7 @@
   "MZK": 994,
   "MaYeuTyK": 992,
   "Mad dog": 1000,
-  "Magic": 999,
+  "Magic": 1004,
   "Mail O": 969,
   "Majiztral": 1027,
   "Mak Dok": 983,
@@ -4589,10 +4592,10 @@
   "Noxvell": 1008,
   "Number": 1051,
   "Number Laden 🇸🇦": 990,
-  "Number VE": 919,
-  "Nxvz 🇵🇪": 974,
+  "Number VE": 920,
+  "Nxvz 🇵🇪": 973,
   "OEP": 949,
-  "OG": 1211,
+  "OG": 1215,
   "OKAM": 964,
   "OMEGAX": 1024,
   "ONDADISKO": 972,
@@ -4610,7 +4613,7 @@
   "PIERR🇵🇪": 979,
   "PITER": 980,
   "PLA PLA": 988,
-  "PRAISERIZA": 1227,
+  "PRAISERIZA": 1228,
   "PROMETHEUS BIB 🇨🇴": 975,
   "PRV": 995,
   "PUNISHER": 971,
@@ -4654,7 +4657,7 @@
   "Redstonita": 993,
   "Refran": 984,
   "Respawm🇭🇳": 1014,
-  "Revo": 1085,
+  "Revo": 1084,
   "ReyexXMC": 1005,
   "Richard": 943,
   "Riolu": 1000,
@@ -4704,14 +4707,14 @@
   "Showsero🇬🇵": 996,
   "SikoV": 978,
   "Simon": 976,
-  "Sin Limites": 894,
+  "Sin Limites": 893,
   "Six": 1145,
   "Skala": 943,
   "Skiller": 946,
   "Skratch": 997,
   "Slasher": 993,
   "Snake": 992,
-  "Snow": 1152,
+  "Snow": 1153,
   "Sol 2da 🇵🇪": 972,
   "Sombra": 1002,
   "Soneto": 996,
@@ -4766,7 +4769,7 @@
   "Vargas": 989,
   "Velatz": 997,
   "Venus": 976,
-  "Verc": 1139,
+  "Verc": 1138,
   "Verranca": 971,
   "Vilca": 954,
   "Vlad": 969,
@@ -4782,7 +4785,7 @@
   "Xervoe": 1075,
   "Xowee": 980,
   "Xplicit": 982,
-  "Xubaru": 1067,
+  "Xubaru": 1050,
   "Xxxx": 986,
   "Yeyox": 1080,
   "Yio": 1000,
@@ -4879,7 +4882,7 @@
   "xeus": 976,
   "xz": 976,
   "yinn": 1151,
-  "z2z": 987,
+  "z2z": 988,
   "🏳️‍⚧️ VEPG 🏳️‍⚧️": 987
  },
  "mejor": {
@@ -5042,7 +5045,7 @@
   "ONZASS": 0,
   "Oasis": 4,
   "Ojitos canábicos 🇨🇱": 0,
-  "Over": 5,
+  "Over": 6,
   "PRAISERIZA": 1,
   "Panchok": 3,
   "Panchok-bloody-Lisenin": 0,
@@ -5300,7 +5303,7 @@
   "ONZASS": 5,
   "Oasis": 4,
   "Ojitos canábicos 🇨🇱": 5,
-  "Over": 4,
+  "Over": 3,
   "PRAISERIZA": 5,
   "Panchok": 4,
   "Panchok-bloody-Lisenin": 5,

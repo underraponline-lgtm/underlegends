@@ -1160,6 +1160,15 @@
   [479, "16/10", "ACAD", "semifinales", "Panchok", "Chop", "Panchok", "Chop"],
   [479, "16/10", "ACAD", "semifinales", "Hotaru Adeyemi 🏳️‍⚧️", "MCO", "Hotaru Adeyemi 🏳️‍⚧️", "MCO"],
   [479, "16/10", "ACAD", "final", "Panchok", "Hotaru Adeyemi 🏳️‍⚧️", "Panchok", "Hotaru Adeyemi 🏳️‍⚧️"],
+  [467, "13/10", "FFA", "cuartos", "OG", "Snow", "OG", "Snow"],
+  [467, "13/10", "FFA", "cuartos", "Polosport", "Drexx", "Polosport", "Drexx"],
+  [467, "13/10", "FFA", "cuartos", "Vandu", "Cinexfilo", "Vandu", "Cinexfilo"],
+  [467, "13/10", "FFA", "cuartos", "Colesito", "Verc", "Colesito", "Verc"],
+  [467, "13/10", "FFA", "semifinales", "OG", "Vandu", "OG", "Vandu"],
+  [467, "13/10", "FFA", "semifinales", "Colesito", "Polosport", "Colesito", "Polosport"],
+  [467, "13/10", "FFA", "final", "Colesito", "OG", "Colesito", "OG"],
+  [489, "19/10", "FFA", "cuartos", "Colesito", "Izaya", "Colesito", "Izaya"],
+  [489, "19/10", "FFA", "cuartos", "Vandu", "Trot", "Vandu", "Trot"],
   [363, "22/09", "SR", "cuartos", "Six", "MCO", "Six", "MCO"],
   [363, "22/09", "SR", "cuartos", "Polosport", "Juanpa", "Polosport", "Juanpa"],
   [363, "22/09", "SR", "cuartos", "Luzzano", "MAXIMILIANO CALVO", "Luzzano", "MAXIMILIANO CALVO"],
@@ -1951,15 +1960,6 @@
   [737, "30/11", "FFA", "cuartos", "Oasis", "EIDP", "Oasis", "EIDP"],
   [737, "30/11", "FFA", "semifinales", "Six", "Gus", "Six", "Gus", "Walk-in 1: six; Walk-in 1: gus 🇺🇾"],
   [737, "30/11", "FFA", "semifinales", "Oasis", "Provenza", "Oasis", "Provenza"],
-  [737, "30/11", "FFA", "final", "Oasis", "Six", "Oasis", "Six"],
-  [467, "13/10", "FFA", "cuartos", "OG", "Snow", "OG", "Snow"],
-  [467, "13/10", "FFA", "cuartos", "Polosport", "Drexx", "Polosport", "Drexx"],
-  [467, "13/10", "FFA", "cuartos", "Vandu", "Cinexfilo", "Vandu", "Cinexfilo"],
-  [467, "13/10", "FFA", "cuartos", "Colesito", "Verc", "Colesito", "Verc"],
-  [467, "13/10", "FFA", "semifinales", "OG", "Vandu", "OG", "Vandu"],
-  [467, "13/10", "FFA", "semifinales", "Colesito", "Polosport", "Colesito", "Polosport"],
-  [467, "13/10", "FFA", "final", "Colesito", "OG", "Colesito", "OG"],
-  [489, "19/10", "FFA", "cuartos", "Colesito", "Izaya", "Colesito", "Izaya"],
-  [489, "19/10", "FFA", "cuartos", "Vandu", "Trot", "Vandu", "Trot"]
+  [737, "30/11", "FFA", "final", "Oasis", "Six", "Oasis", "Six"]
  ]
 }
