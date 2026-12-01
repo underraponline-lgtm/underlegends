@@ -236,6 +236,8 @@ const AVISOS = {
   '/api/avisos/dueno/ficha': 'POST', '/api/avisos/dueno/nota': 'POST',
   // ✅ contestar ✅ Decidir desde el Dashboard (13/10/2026, sólo Dlx). ⚠️ `decidir-ciclo` y `decidir-estados` NO van acá
   '/api/avisos/dueno/decidir': 'POST',
+  // ✋ «A mano» desde el Dashboard (01/12/2026, sólo el owner). ⚠️ `a-mano-ciclo` y `a-mano-estados` NO van acá: son del ciclo
+  '/api/avisos/dueno/a-mano': 'POST',
   // 🏷️ los roles de cada perfil (cualquiera) y ponerlos (sólo Dlx), 13/10/2026. ⚠️ `roles-estados` NO va acá
   '/api/avisos/roles': 'GET',
   '/api/avisos/dueno/rol': 'POST', '/api/avisos/dueno/permisos': 'POST', '/api/avisos/dueno/llave-cuenta': 'POST', '/api/avisos/dueno/vs-fondo': 'POST',

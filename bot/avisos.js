@@ -4295,6 +4295,10 @@ const RUTAS = {
   // ✅ Decidir en el Dashboard (13/10/2026, Dlx: «Sí, con Reportes»): el ciclo publica las preguntas y lee lo
   // contestado, con su clave; Dlx contesta. Ver `validarRespuestaDecidir()`, `decidirEstados()` y `duenoDecidir()`
   '/avisos/decidir-ciclo': 'GET', '/avisos/decidir-estados': 'POST', '/avisos/dueno/decidir': 'POST',
+  // ✋ «A MANO» (01/12/2026, Dlx: «algo que añadamos manualmente cosas nuevas sin la necesidad de activar todo ese
+  // sistema»): sólo el owner pide; lo del objeto se aplica al toque y lo de datos/ lo toma el ciclo, con su clave, y
+  // avisa cómo le fue. El mismo camino que ✅ Decidir. Ver `validarAMano()`, `duenoAMano()` y bot/a_mano.py
+  '/avisos/dueno/a-mano': 'POST', '/avisos/a-mano-ciclo': 'GET', '/avisos/a-mano-estados': 'POST',
   // 🏷️ los roles de cada uno en la página (13/10/2026): los ve cualquiera; el ciclo manda los que salen solos, con su
   // clave, y Dlx pone o saca. Ver `roles()`, `rolesEstados()` y `duenoRol()`
   '/avisos/roles': 'GET', '/avisos/roles-estados': 'POST', '/avisos/dueno/rol': 'POST', '/avisos/dueno/permisos': 'POST',
@@ -5610,6 +5614,78 @@ export function validarPermisos(v) {
 //: ¿esos roles pueden hacer eso? Owner, todo. `tabla`, la vigente (sin ella, la de siempre)
 export const puedeRol = (roles, que, tabla) => (roles || []).includes('owner')
   || (roles || []).some((r) => ((tabla || PERMISOS)[que] || []).includes(r));
+
+// ✋ «A MANO» (01/12/2026). Dlx: «no quiero commitear… hacer todo eso de action github que es cada 30 m, para agregar
+// un par de cosas… algo que añadamos manualmente cosas nuevas sin la necesidad de activar todo ese sistema»; de las
+// opciones, la A: un panel del Dashboard, SÓLO DEL OWNER (no entra a la tabla de permisos: no se le da a nadie). Lo que
+// vive en el objeto (los Puntos de Tienda) se aplica al toque; lo que vive en datos/ (una insignia, el país o el nombre
+// en la Lista, un ganador más de los MES AWARDS) queda en cola y lo aplica el ciclo en su próxima vuelta
+// (`bot/a_mano.py`, paso 2d de `escuchar`), que avisa cómo le fue. El mismo camino que ✅ Decidir
+export const A_MANO_TIPOS = ['pdt', 'insignia', 'pais', 'renombrar', 'mes'];
+//: los que se aplican en el objeto, sin esperar al ciclo
+export const A_MANO_AL_TOQUE = ['pdt'];
+export const A_MANO_PDT_MAX = 100000;
+//: los topes: cuántos esperan al ciclo a la vez, cuántos se piden en 24 h y cuántos días se guardan los ya resueltos
+export const A_MANO_EN_COLA = 30;
+export const A_MANO_DIA = 60;
+export const A_MANO_DIAS = 90;
+//: las categorías de servidor a las que se les puede sumar un ganador (la batalla es de dos y lleva su video: no)
+export const A_MANO_CATS_MES = ['rapero', 'revelacion', 'staff'];
+/** Un texto que escribió Dlx, sin caracteres de control ni espacios de más, hasta `max`. */
+const textoAMano = (x, max) => String(x == null ? '' : x).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+/**
+ * ¿Vale este pedido de «A mano»? `{tipo, datos}` o `{error}` en palabras. `dir` es el directorio del ciclo (`roles_dir`:
+ * cada persona de la Lista con Discord); `opc`, lo que el ciclo dice que existe (`a_mano_opc`: las insignias, los países
+ * y los premios cerrados). Sin `opc` todavía (el ciclo no pasó), se valida la forma y el ciclo dice si existe. Pura.
+ */
+export function validarAMano(d, dir, opc) {
+  if (!d || typeof d !== 'object') return { error: 'faltan datos' };
+  const tipo = String(d.tipo || '');
+  if (!A_MANO_TIPOS.includes(tipo)) return { error: 'no sé hacer eso' };
+  const did = String(d.id || '');
+  if (!/^\d{5,25}$/.test(did)) return { error: 'elige a alguien de la Lista' };
+  if (!Array.isArray(dir) || !dir.length) return { error: 'el ciclo todavía no mandó la lista de la gente' };
+  const p = dir.find((x) => x && String(x.id) === did);
+  if (!p) return { error: 'esa persona no está en la Lista (o no tiene Discord)' };
+  const motivo = textoAMano(d.motivo, 200);
+  if (motivo.length < 3) return { error: 'escribe el motivo: queda anotado' };
+  const datos = { id: did, k: String(p.k || '').slice(0, 60), n: String(p.n || '').slice(0, 60), motivo };
+  const o = opc || {};
+  if (tipo === 'pdt') {
+    const c = Number(d.cantidad);
+    if (!Number.isInteger(c) || c < 1 || c > A_MANO_PDT_MAX) return { error: 'la cantidad va de 1 a ' + A_MANO_PDT_MAX.toLocaleString('es') };
+    datos.cantidad = c;
+  } else if (tipo === 'insignia') {
+    const i = String(d.insignia || '');
+    if (!/^[a-z0-9_]{2,40}$/.test(i) || (Array.isArray(o.insignias) && o.insignias.length && !o.insignias.includes(i))) {
+      return { error: 'esa insignia no está en el catálogo' };
+    }
+    datos.insignia = i;
+  } else if (tipo === 'pais') {
+    const cc = String(d.cc || '').toLowerCase();
+    if (!/^[a-z]{2}$/.test(cc) || (Array.isArray(o.paises) && o.paises.length && !o.paises.some((x) => x[0] === cc))) {
+      return { error: 'ese país no está en la Lista' };
+    }
+    datos.cc = cc;
+  } else if (tipo === 'renombrar') {
+    // 🏳️ sin la bandera: la pone el ciclo, la del país de esa persona (`lista_raperos.renombrar()`)
+    const nuevo = textoAMano(d.nuevo, 40).replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').trim();
+    if (nuevo.length < 2) return { error: 'escribe el nombre nuevo (2 letras o más)' };
+    if (/[<>@|`#\\]/.test(nuevo)) return { error: 'el nombre no puede llevar < > @ | # ni barras' };
+    if (nuevo === datos.n.replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').trim()) return { error: 'ya se llama así' };
+    datos.nuevo = nuevo;
+  } else if (tipo === 'mes') {
+    const mes = String(d.mes || ''), sv = String(d.sv || ''), cat = String(d.cat || '');
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(mes) || !/^[A-Z0-9]{2,10}$/.test(sv) || !A_MANO_CATS_MES.includes(cat)) {
+      return { error: 'elige el mes, el servidor y la categoría' };
+    }
+    if (Array.isArray(o.mes) && o.mes.length && !o.mes.some((x) => x[0] === mes && x[1] === sv && (x[2] || []).includes(cat))) {
+      return { error: 'ese premio no existe o el mes todavía no cerró' };
+    }
+    Object.assign(datos, { mes, sv, cat });
+  }
+  return { tipo, datos };
+}
 
 // 🖼️ TU FONDO (13/10/2026). Dlx, a «una imagen propia para tu cuenta para el fondo»: «Sí, y mientras tanto con el Pase
 // gratis», y dónde se ve, «ambos pero que sea personalizable… que él decida, pero por default en ambos». Se desbloquea con
@@ -8945,6 +9021,39 @@ export async function rutaAvisos(req, env, ruta) {
       headers: { 'content-type': 'application/json' },
     });
   }
+  // ✋ «A MANO» (01/12/2026): SÓLO EL OWNER, por su sesión o un permiso de Discord recién traído. Ni Admin: no está en la
+  // tabla de permisos y no se le da a nadie. Lo que vale lo dice el objeto (`validarAMano()`)
+  if (ruta === '/avisos/dueno/a-mano') {
+    const crudo = await req.text();
+    if (crudo.length > 4096) return json({ error: 'demasiado grande' }, 413);
+    let d = null;
+    try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
+    const op = d && typeof d === 'object' ? String(d.op || 'lista') : '';
+    if (!d || typeof d !== 'object' || !['lista', 'crear', 'cancelar'].includes(op)
+        || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token)))) return json({ error: 'faltan datos' }, 400);
+    const q = await quienPide(req, env, d);
+    if (!q.id) return json({ error: q.error }, q.estado);
+    if (q.id !== DUENO) {
+      console.warn('[seguridad] «A mano» lo pidió alguien que no es el owner');
+      return json({ error: 'no' }, 403);
+    }
+    const c = { op, por: q.id };
+    for (const k of ['tipo', 'id', 'motivo', 'cantidad', 'insignia', 'cc', 'nuevo', 'mes', 'sv', 'cat', 'clave', 'cual']) {
+      if (d[k] !== undefined && d[k] !== null && (typeof d[k] === 'string' || typeof d[k] === 'number')) c[k] = d[k];
+    }
+    return elObjeto(env).fetch('https://avisos/dueno-a-mano', { method: 'POST', body: JSON.stringify(c),
+      headers: { 'content-type': 'application/json' } });
+  }
+  // ✋ y lo que espera al ciclo, y cómo le fue: con su clave
+  if (ruta === '/avisos/a-mano-ciclo' || ruta === '/avisos/a-mano-estados') {
+    const k = req.headers.get('x-lg-ciclo') || '';
+    if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    if (ruta === '/avisos/a-mano-ciclo') return elObjeto(env).fetch('https://avisos/a-mano-ciclo');
+    const crudo = await req.text();
+    if (crudo.length > 60000) return json({ error: 'demasiado grande' }, 413);
+    return elObjeto(env).fetch('https://avisos/a-mano-estados', { method: 'POST', body: crudo,
+      headers: { 'content-type': 'application/json' } });
+  }
   // 📣 Y LO QUE EL CICLO APLICÓ DE CADA UNO: con su clave (el objeto le avisa a quien reportó)
   if (ruta === '/avisos/reportes-estados') {
     const k = req.headers.get('x-lg-ciclo') || '';
@@ -9931,6 +10040,11 @@ export class Avisos {
         't INTEGER NOT NULL)');
       // 🔐 y quién la contestó (13/10/2026: los permisos)
       try { this.sql.exec("ALTER TABLE decidir_resp ADD COLUMN por TEXT NOT NULL DEFAULT ''"); } catch (e) { /* ya estaba */ }
+      // ✋ lo pedido en «A mano» (01/12/2026): `estado` pendiente → aplicado o error (lo dice el ciclo), o cancelado.
+      // `datos` es el JSON que validó `validarAMano()`; `quien`, quién lo pidió. Ver `duenoAMano()`
+      this.sql.exec("CREATE TABLE IF NOT EXISTS a_mano (id TEXT PRIMARY KEY, tipo TEXT NOT NULL, datos TEXT NOT NULL DEFAULT '{}', " +
+        "estado TEXT NOT NULL DEFAULT 'pendiente', creado INTEGER NOT NULL, aplicado INTEGER NOT NULL DEFAULT 0, " +
+        "error TEXT NOT NULL DEFAULT '', quien TEXT NOT NULL DEFAULT '')");
       // 🔎 por qué se cerró cada reporte (25/10/2026): aparte de `reportes`, que se borra a los días, para que el conteo de
       // «qué falla más» dure 120. Ver `causasDueno()`
       this.sql.exec('CREATE TABLE IF NOT EXISTS reportes_causas (id INTEGER PRIMARY KEY, causa TEXT NOT NULL, t INTEGER NOT NULL)');
@@ -11681,6 +11795,8 @@ export class Avisos {
       // 🎬 los pedidos de videos, para el ciclo (`bot/videos_propios.py`), con su clave
       if (ruta === '/videos-ciclo') return json(this.videosCiclo(), 200, 0);
       if (ruta === '/decidir-ciclo') return json(this.decidirCiclo(), 200, 0);
+      // ✋ lo de «A mano» que espera al ciclo (`bot/a_mano.py`), con su clave
+      if (ruta === '/a-mano-ciclo') return json(this.aManoCiclo(), 200, 0);
       // 📅 lo agendado con /agendar, para el ciclo (`bot/agenda.py`), con su clave
       if (ruta === '/agenda-ciclo') return json(this.agendaCiclo(), 200, 0);
       if (ruta === '/hinchas') return json(this.hinchas(), 200, 0);
@@ -11818,6 +11934,8 @@ export class Avisos {
       if (ruta === '/llaves-ciclo') return json(this.llavesCiclo(d));
       if (ruta === '/dueno-vs-fondo') return json(await this.duenoVsFondo(d));
       if (ruta === '/dueno-decidir') return json(this.duenoDecidir(d));
+      if (ruta === '/dueno-a-mano') return json(this.duenoAMano(d));
+      if (ruta === '/a-mano-estados') return json(this.aManoEstados(d));
       if (ruta === '/reportes-estados') return json(await this.reportesEstados(d));
       if (ruta === '/alta') return await this.alta(d);
       if (ruta === '/baja') return this.baja(d);
@@ -17596,6 +17714,104 @@ export class Avisos {
     return { t: x.t || null, preguntas: x.preguntas || [], respuestas: c.respuestas,
       solas: (this.leer('decidir_solas') || {}).solas || [], deshacer: c.deshacer,
       lista: (this.leer('decidir_lista') || {}).lista || [] };
+  }
+
+  // ── ✋ «A mano» (01/12/2026) ─────────────────────────────────────────
+  /** Lo que Dlx pide desde el Dashboard: `op` crear, cancelar o lista. Sólo llega acá con el owner comprobado. */
+  duenoAMano(d) {
+    const op = String((d && d.op) || 'lista');
+    const ahora = Date.now();
+    if (op === 'lista') return { ok: true, a_mano: this.aManoDueno() };
+    if (op === 'cancelar') {
+      // sólo lo que todavía espera al ciclo: los Puntos ya se dieron, y lo aplicado no se deshace desde acá
+      const n = this.sql.exec("UPDATE a_mano SET estado = 'cancelado', aplicado = ? WHERE id = ? AND estado = 'pendiente'",
+        ahora, String(d.cual || '')).rowsWritten || 0;
+      return n ? { ok: true, a_mano: this.aManoDueno() } : { error: 'ya no se puede cancelar: no está esperando al ciclo' };
+    }
+    if (op !== 'crear') return { error: 'no sé hacer eso' };
+    const v = validarAMano(d, (this.leer('roles_dir') || {}).dir || [], this.leer('a_mano_opc') || {});
+    if (v.error) return v;
+    // 🔁 la página manda una clave por cada «Guardar»: tocar dos veces, o reintentar, no pide dos veces
+    const clave = /^[a-z0-9]{8,32}$/.test(String(d.clave || '')) ? String(d.clave)
+      : ahora.toString(36) + Math.random().toString(36).slice(2, 10);
+    const id = 'am-' + clave;
+    if (this.sql.exec('SELECT 1 AS x FROM a_mano WHERE id = ?', id).toArray()[0]) return { ok: true, ya: true, a_mano: this.aManoDueno() };
+    const dia = this.sql.exec('SELECT COUNT(*) AS n FROM a_mano WHERE creado > ?', ahora - 864e5).toArray()[0].n;
+    if (dia >= A_MANO_DIA) return { error: 'ya van ' + dia + ' pedidos en 24 horas: es el tope' };
+    const alToque = A_MANO_AL_TOQUE.includes(v.tipo);
+    if (!alToque) {
+      const cola = this.sql.exec("SELECT COUNT(*) AS n FROM a_mano WHERE estado = 'pendiente'").toArray()[0].n;
+      if (cola >= A_MANO_EN_COLA) return { error: 'ya hay ' + cola + ' esperando al ciclo: espera a que pase' };
+    }
+    this.sql.exec('INSERT INTO a_mano (id, tipo, datos, estado, creado, quien) VALUES (?, ?, ?, ?, ?, ?)', id, v.tipo,
+      JSON.stringify(v.datos), 'pendiente', ahora, this.nombrePor(d.por));
+    if (v.tipo === 'pdt') {
+      // 💰 los Puntos, al toque: una fila de la billetera con el id del pedido (no se cobra dos veces) y su aviso en la campana
+      const tid = 'mano:' + id;
+      this.sql.exec('INSERT OR IGNORE INTO tienda (id, ref, quien, monto, t) VALUES (?, 0, ?, ?, ?)', tid, v.datos.id, v.datos.cantidad, ahora);
+      this.aBandeja(v.datos.id, tid, 'tienda', '🎁 Te dieron ' + v.datos.cantidad.toLocaleString('es') + ' Puntos de Tienda',
+        v.datos.motivo, '#/tienda', '', ahora);
+      this.sql.exec("UPDATE a_mano SET estado = 'aplicado', aplicado = ? WHERE id = ?", ahora, id);
+    }
+    return { ok: true, id, a_mano: this.aManoDueno() };
+  }
+
+  /** Lo que espera al ciclo, lo más viejo primero. Los Puntos no: ya se aplicaron acá. */
+  aManoCiclo() {
+    const pedidos = this.sql.exec("SELECT id, tipo, datos, creado FROM a_mano WHERE estado = 'pendiente' ORDER BY creado LIMIT 100")
+      .toArray().filter((r) => !A_MANO_AL_TOQUE.includes(r.tipo)).map((r) => {
+        let datos = {};
+        try { datos = JSON.parse(r.datos) || {}; } catch (e) { datos = {}; }
+        return { id: r.id, tipo: r.tipo, datos, creado: r.creado };
+      });
+    return { ok: true, pedidos };
+  }
+
+  /**
+   * Cómo le fue al ciclo con cada uno (`estados`: `{id: {estado: 'aplicado'|'error', error, t}}`) y lo que existe para
+   * elegir (`opciones`: las insignias, los países y los premios cerrados), que `validarAMano()` usa desde ahí.
+   * ⚠️ Lo cancelado que el ciclo ya había tomado y aplicó queda aplicado, y lo dice: no se deshace en silencio.
+   */
+  aManoEstados(d) {
+    const ahora = Date.now();
+    let n = 0;
+    const es = d && d.estados && typeof d.estados === 'object' ? Object.entries(d.estados).slice(0, 200) : [];
+    for (const [id, x] of es) {
+      if (!x || !['aplicado', 'error'].includes(x.estado)) continue;
+      const r = this.sql.exec('SELECT estado FROM a_mano WHERE id = ?', String(id)).toArray()[0];
+      if (!r || !['pendiente', 'cancelado'].includes(r.estado) || (r.estado === 'cancelado' && x.estado !== 'aplicado')) continue;
+      const t = Number(x.t) > 0 && Number(x.t) <= ahora + 6e5 ? Number(x.t) : ahora;
+      const err = r.estado === 'cancelado' ? 'lo cancelaste cuando el ciclo ya lo estaba aplicando' : String(x.error || '').slice(0, 240);
+      n += this.sql.exec('UPDATE a_mano SET estado = ?, aplicado = ?, error = ? WHERE id = ?', x.estado, t,
+        x.estado === 'error' || r.estado === 'cancelado' ? err : '', String(id)).rowsWritten || 0;
+    }
+    const o = d && d.opciones && typeof d.opciones === 'object' ? d.opciones : null;
+    if (o) {
+      const ins = (Array.isArray(o.insignias) ? o.insignias : []).slice(0, 500).map(String).filter((x) => /^[a-z0-9_]{2,40}$/.test(x));
+      const pai = (Array.isArray(o.paises) ? o.paises : []).slice(0, 300).filter((x) => Array.isArray(x) && /^[a-z]{2}$/.test(String(x[0])))
+        .map((x) => [String(x[0]), String(x[1] || '').slice(0, 40)]);
+      const mes = (Array.isArray(o.mes) ? o.mes : []).slice(0, 300).filter((x) => Array.isArray(x) && /^\d{4}-\d{2}$/.test(String(x[0]))
+        && /^[A-Z0-9]{2,10}$/.test(String(x[1])) && Array.isArray(x[2]))
+        .map((x) => [String(x[0]), String(x[1]), x[2].map(String).filter((c) => A_MANO_CATS_MES.includes(c))]);
+      this.guardar('a_mano_opc', { t: ahora, insignias: ins, paises: pai, mes });
+    } else {
+      this.guardar('a_mano_opc', Object.assign({}, this.leer('a_mano_opc') || {}, { t: ahora }));
+    }
+    this.sql.exec("DELETE FROM a_mano WHERE estado != 'pendiente' AND creado < ?", ahora - A_MANO_DIAS * 864e5);
+    return { ok: true, n };
+  }
+
+  /** «A mano» para el Dashboard: los últimos pedidos, lo que se puede elegir, los topes y cuándo pasó el ciclo. */
+  aManoDueno() {
+    const xs = this.sql.exec('SELECT id, tipo, datos, estado, creado, aplicado, error, quien FROM a_mano ORDER BY creado DESC LIMIT 40')
+      .toArray().map((r) => {
+        let datos = {};
+        try { datos = JSON.parse(r.datos) || {}; } catch (e) { datos = {}; }
+        return { id: r.id, tipo: r.tipo, datos, estado: r.estado, creado: r.creado, aplicado: r.aplicado, error: r.error, por: r.quien };
+      });
+    const o = this.leer('a_mano_opc') || {};
+    return { pedidos: xs, ciclo: o.t || null, paises: o.paises || [], mes: o.mes || [], insignias: o.insignias || [],
+      topes: { pdt: A_MANO_PDT_MAX, cola: A_MANO_EN_COLA, dia: A_MANO_DIA } };
   }
 
   /** Los reportes para el Dashboard: los abiertos y los que esperan al ciclo, y lo decidido en los últimos 3 días. */
@@ -25442,6 +25658,8 @@ export class Avisos {
       vuelve: this.vuelveDueno(),
       // ✅ las preguntas de ✅ Decidir y lo contestado desde el Dashboard (13/10/2026)
       decidir: veT('decidir') ? this.decidirDueno() : {},
+      // ✋ «A mano» (01/12/2026): sólo el owner
+      a_mano: roles.includes('owner') ? this.aManoDueno() : null,
       // 🔐 qué puede quien lo pide (Admin: todo menos Roles)
       permisos, mis_roles: roles, yo: this.nombrePor(d && d.quien),
       // 🏷️ los roles: el directorio, lo puesto a mano y el historial (13/10/2026)

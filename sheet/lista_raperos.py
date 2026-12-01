@@ -370,7 +370,13 @@ def renombrar(viejo, nuevo, motivo='', aplicar=False):
 
     ⚠️ EL NOMBRE VIEJO QUEDA EN LAS NOTAS, no se pierde: si una llave lo
     escribe así, alguien tiene que poder saber quién era.
+
+    🏳️ EL NOMBRE NUEVO VA SIN BANDERA (01/12/2026): la bandera la pone el
+    país de la fila. Con `--renombrar "Makmah 🇦🇷" "Makmah 🇦🇷"` salía
+    «Makmah 🇦🇷 🇻🇪» y el `Nombre` con la bandera adentro; ahora el nuevo se
+    limpia, así que renombrar al mismo nombre sólo le arregla la bandera.
     """
+    nuevo = PAD.limpio(nuevo)
     v = leer()
     i, col = mapa(v)
     fs = filas_de(v, viejo)

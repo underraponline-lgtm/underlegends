@@ -1,0 +1,633 @@
+# -*- coding: utf-8 -*-
+"""✋ «A MANO»: lo que Dlx pide desde el Dashboard y vive en datos/, aplicado por el ciclo.
+
+    python bot/a_mano.py              qué haría con lo que espera, sin escribir nada
+    python bot/a_mano.py --aplicar    lo aplica y le dice al objeto cómo le fue (paso 2d, trabajo `escuchar`)
+    python bot/a_mano.py --auto       el self-check, sin red ni archivos de verdad
+
+Dlx, 01/12/2026: *«no quiero commitear… hacer todo eso de action github que es cada 30 m, para agregar un par de
+cosas… algo que añadamos manualmente cosas nuevas sin la necesidad de activar todo ese sistema»*. Eligió la A: un
+panel «A mano» en el Dashboard, sólo suyo. Lo del objeto (los Puntos de Tienda) se aplica al toque, allá
+(`duenoAMano()` en bot/avisos.js). Lo de acá espera en el objeto (`/avisos/a-mano-ciclo`) y lo toma esta vuelta:
+
+    insignia    una del catálogo (`insignias.CATALOGO`)  -> datos/insignias_a_mano.json, que lee bot/insignias.py
+    pais        el país y la bandera en la Lista          -> `lista_raperos.poner_pais()`
+    renombrar   el nombre visible en la Lista             -> `lista_raperos.renombrar()` + el alias viejo -> nuevo
+    mes         un ganador más de un premio cerrado       -> `tambien`, `nom` y `premio` de datos/mes_awards.json
+
+Y avisa cómo le fue (`/avisos/a-mano-estados`): aplicado, o error con el motivo en palabras. De paso manda lo que existe
+para elegir —las insignias, los países y los premios cerrados—, que el objeto usa para validar.
+
+⚠️ CADA UNO SE APLICA UNA VEZ. Lo hecho queda en datos/a_mano.json (lo commitea `guardar.sh`): si el aviso al objeto
+falla, la vuelta siguiente lo recibe otra vez, no lo vuelve a aplicar y repite el aviso. Y cada acción además se fija si
+ya está —el país que ya tiene, el nombre que ya cambió, el ganador que ya está—: un runner que murió entre escribir la
+Lista y commitear esto no aplica dos veces.
+
+⚠️ CORRE EN `escuchar` Y SÓLO AHÍ: escribe la Lista, que es de ese trabajo (CLAUDE.md, «escribirlas es del ciclo»), y
+va después de ✅ Decidir y antes de `construir_akas.py`, así un alias de un renombre entra en esta misma vuelta. Las
+insignias y los MES AWARDS se ven en la página una vuelta después (sus pasos corren antes en el ciclo).
+
+⚠️ RENOMBRAR CAMBIA LA CLAVE de esa persona (la de su perfil, `#/r/<clave>`). Lo suyo la sigue solo por `canon()`
+—Most Wanted, rango, insignias, TAGs, ELO—, y por eso se escribe el alias: con él commiteado antes de la próxima vuelta,
+la vitrina no ve «encogería». Los premios de los MES AWARDS y `inscritos_hist.json` NO se tocan (su id es el nombre).
+"""
+import contextlib
+import datetime as dt
+import io
+import json
+import os
+import re
+import sys
+
+SCR = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(SCR)
+for _p in (SCR, BASE, os.path.join(BASE, 'sheet')):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except AttributeError:
+    pass
+
+WORKER = 'https://liga-global-bot.liga-global-ul.workers.dev'
+DATOS = os.path.join(BASE, 'datos')
+HECHOS = 'a_mano.json'
+INSIGNIAS = 'insignias_a_mano.json'
+AKAS = 'akas_a_mano.json'
+MES = 'mes_awards.json'
+PADRON = 'padron.json'
+#: cuántos hechos se guardan (los más nuevos): alcanza y sobra para que un aviso perdido se repita
+GUARDA = 400
+#: los premios de servidor a los que se les suma un ganador (los mismos que `A_MANO_CATS_MES` de bot/avisos.js)
+CATS_MES = ('rapero', 'revelacion', 'staff')
+#: cuántos meses cerrados se ofrecen en el Dashboard
+MESES_OFRECE = 6
+_BANDERA = re.compile('[\U0001F1E6-\U0001F1FF]')
+
+
+def _et(t=None):
+    import zoneinfo
+    return (t or dt.datetime.now(dt.timezone.utc)).astimezone(zoneinfo.ZoneInfo('America/New_York'))
+
+
+def _fecha_et(t=None):
+    """`01/12/2026 3:12 PM ET`."""
+    x = _et(t)
+    return x.strftime('%d/%m/%Y ') + x.strftime('%I:%M %p').lstrip('0') + ' ET'
+
+
+def _iso(t):
+    return t.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def limpio(s):
+    """El nombre sin bandera ni `❓` (como `construir_padron.limpio()`)."""
+    return _BANDERA.sub('', str(s or '')).replace('❓', '').strip()
+
+
+def bandera(cc):
+    """`'ve'` -> 🇻🇪 (como `lista_raperos._bandera()`)."""
+    cc = str(cc or '').lower()
+    return chr(0x1F1E6 + ord(cc[0]) - 97) + chr(0x1F1E6 + ord(cc[1]) - 97) if re.match(r'^[a-z]{2}$', cc) else ''
+
+
+def _norm(s):
+    import unicodedata
+    s = unicodedata.normalize('NFKD', limpio(s)).lower()
+    return ''.join(c for c in s if c.isalnum())
+
+
+def _leer(datos, nombre, defecto):
+    try:
+        with io.open(os.path.join(datos, nombre), encoding='utf-8') as f:
+            x = json.load(f)
+        return x if x is not None else defecto
+    except (OSError, ValueError):
+        return defecto
+
+
+def _escribir(datos, nombre, x, indent=1):
+    p = os.path.join(datos, nombre)
+    tmp = p + '.tmp'
+    with io.open(tmp, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(x, f, ensure_ascii=False, indent=indent)
+        f.write('\n')
+    os.replace(tmp, p)
+
+
+# ── la Lista ──────────────────────────────────────────────────────────────────────────────────────────────────────
+def _motivo_de(r):
+    """Lo que `lista_raperos` imprimió al negarse, en palabras: su última línea con ⚠️."""
+    for linea in reversed((r or '').splitlines()):
+        if '⚠️' in linea:
+            return linea.replace('⚠️', '').strip()[:200]
+    return ''
+
+
+class ListaReal:
+    """La Lista de verdad, por `sheet/lista_raperos.py` (que en GitHub escribe datos/t1_lista.json: `espejo_t1`).
+    Con `aplicar` falso sólo dice qué haría."""
+
+    def __init__(self, aplicar):
+        self.aplicar = aplicar
+
+    def _filas(self, nombre):
+        import lista_raperos as LR
+        v = LR.leer()
+        _i, col = LR.mapa(v)
+        return LR.filas_de(v, nombre), col
+
+    def pais_de(self, nombre):
+        """`(código del país, la bandera pegada al nombre)` de esa fila; `None` si no está una sola vez. Las dos cosas:
+        el 01/12/2026 Makmah tenía `ve` en País y «Makmah 🇦🇷» de nombre, y mirar sólo el código lo daba por bueno."""
+        import lista_raperos as LR
+        fs, col = self._filas(nombre)
+        if len(fs) != 1:
+            return None
+        return (LR._celda(fs[0][1], col.get('País')).lower(), ''.join(_BANDERA.findall(LR._celda(fs[0][1], col.get('Rapero')))))
+
+    def existe(self, nombre):
+        return len(self._filas(nombre)[0]) == 1
+
+    def _llamar(self, f, *a):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            ok = f(*a, aplicar=self.aplicar)
+        print(out.getvalue().rstrip())
+        return bool(ok), _motivo_de(out.getvalue())
+
+    def pais(self, nombre, cc, motivo):
+        import lista_raperos as LR
+        return self._llamar(LR.poner_pais, nombre, cc, motivo)
+
+    def renombrar(self, viejo, nuevo, motivo):
+        import lista_raperos as LR
+        return self._llamar(LR.renombrar, viejo, nuevo, motivo)
+
+    def paises(self):
+        """`{cc: nombre}` de lo que la Lista ya escribe (País y Bandera de cada fila)."""
+        import lista_raperos as LR
+        v = LR.leer()
+        i, col = LR.mapa(v)
+        out = {}
+        for f in v[i + 1:]:
+            cc, n = LR._celda(f, col.get('País')).lower(), LR._celda(f, col.get('Bandera'))
+            if re.match(r'^[a-z]{2}$', cc) and n and n != '❓':
+                out.setdefault(cc, n)
+        return out
+
+
+class Ctx:
+    """Con qué se aplica: la carpeta de datos/, la Lista, cómo se arma la fila de un nominado y la hora. El
+    self-check pone las suyas."""
+
+    def __init__(self, aplicar, datos=DATOS, lista=None, fila_mes=None, clave=None, ahora=None, insignias=None, paga=None):
+        self.aplicar, self.datos = aplicar, datos
+        self.lista = lista or ListaReal(aplicar)
+        self.fila_mes = fila_mes or _fila_mes_real
+        self.clave = clave or _norm
+        self.ahora = ahora or dt.datetime.now(dt.timezone.utc)
+        self._insignias = insignias
+        self.paga = paga or _paga_real
+        self._padron = None
+
+    def insignias(self):
+        if self._insignias is None:
+            import insignias as INS
+            self._insignias = list(INS.IDS)
+        return self._insignias
+
+    def nombre(self, did, n=''):
+        """El nombre de la Lista de esa cuenta (el padrón, por su Discord ID); si no está, el que mandó el objeto."""
+        if self._padron is None:
+            self._padron = _leer(self.datos, PADRON, []) or []
+        for p in self._padron:
+            if str(p.get('discord_id') or '') == str(did) and p.get('raw'):
+                return p['raw']
+        return limpio(n)
+
+
+def _fila_mes_real(mes, sv, cat, quien):
+    """La fila de nominado de alguien que no estaba nominado: sus números del mes en ese servidor, como los arma
+    `mes_awards.numeros_sv()` (de la Revelación, si no debutó ahí, los del Rapero). Sin números, en cero."""
+    if cat == 'staff':
+        return {'op': quien, 'n': quien, 'q': quien, 'quien': [quien], 'd': 'agregado a mano'}
+    try:
+        import mes_awards as MA
+        datos = MA._datos()
+        clave = datos[6]
+        ns = MA.numeros_sv(mes, sv, *datos[:7])
+        k = clave(quien)
+        for c in (cat, 'rapero'):
+            f = next((y for y in ns.get(c) or [] if clave(y.get('op')) == k), None)
+            if f:
+                return {'op': f['op'], 'n': f.get('n') or f['op'], 'pts': f.get('pts', 0), 'oro': f.get('oro', 0), 'ev': f.get('ev', 0)}
+    except Exception as e:                               # noqa: BLE001
+        print('      ⚠️ sin los números del mes de %s (%s): va en cero' % (quien, str(e)[:80]))
+    return {'op': quien, 'n': quien, 'pts': 0, 'oro': 0, 'ev': 0}
+
+
+def _paga_real(cat, mes):
+    import mes_awards as MA
+    return MA._paga(cat, True, mes)
+
+
+# ── cada acción: ('aplicado' | 'error', motivo) ─────────────────────────────────────────────────────────────────────
+def insignia(p, ctx):
+    d = p['datos']
+    iid = d.get('insignia')
+    if iid not in ctx.insignias():
+        return 'error', 'esa insignia no está en el catálogo'
+    quien = ctx.nombre(d.get('id'), d.get('n'))
+    if not quien:
+        return 'error', 'no encontré a esa persona en la Lista'
+    reg = _leer(ctx.datos, INSIGNIAS, {}) or {}
+    dadas = reg.setdefault('dadas', [])
+    if any(x.get('id') == p['id'] for x in dadas):
+        return 'aplicado', ''
+    print('      🎖️ %s → %s (%s)' % (iid, quien, d.get('motivo')))
+    if ctx.aplicar:
+        reg.setdefault('_leeme', 'Las insignias que Dlx dio a mano desde el Dashboard («A mano», bot/a_mano.py). Las suma '
+                                 'bot/insignias.py a datos/insignias.json con la fecha de `t`, y quedan para siempre.')
+        dadas.append({'id': p['id'], 'quien': quien, 'insignia': iid, 'motivo': d.get('motivo', ''), 't': _iso(ctx.ahora)})
+        _escribir(ctx.datos, INSIGNIAS, {'_leeme': reg['_leeme'], 'dadas': dadas})
+    return 'aplicado', ''
+
+
+def pais(p, ctx):
+    d = p['datos']
+    cc = str(d.get('cc') or '').lower()
+    quien = ctx.nombre(d.get('id'), d.get('n'))
+    hoy = ctx.lista.pais_de(quien)
+    if hoy is None:
+        return 'error', 'no encontré a «%s» una sola vez en la Lista' % quien
+    # ya está si el código Y la bandera del nombre son ése; si sólo el código, se reescribe y el nombre toma la suya
+    if hoy == (cc, bandera(cc)):
+        return 'aplicado', ''
+    ok, motivo = ctx.lista.pais(quien, cc, 'A mano, %s: %s' % (_fecha_et(ctx.ahora), d.get('motivo', '')))
+    return ('aplicado', '') if ok else ('error', motivo or 'no se pudo cambiar el país en la Lista')
+
+
+def renombrar(p, ctx):
+    d = p['datos']
+    nuevo = limpio(d.get('nuevo'))
+    viejo = ctx.nombre(d.get('id'), d.get('n'))
+    if len(nuevo) < 2:
+        return 'error', 'el nombre nuevo está vacío'
+    ya = ctx.lista.existe(nuevo) and not ctx.lista.existe(viejo)
+    if not ya:
+        ok, motivo = ctx.lista.renombrar(viejo, nuevo, 'A mano, %s: %s' % (_fecha_et(ctx.ahora), d.get('motivo', '')))
+        if not ok:
+            return 'error', motivo or 'no se pudo renombrar en la Lista'
+    # 🪪 el nombre viejo, alias del nuevo: las llaves que lo escriban caen en la persona, y la vitrina no «encoge»
+    if ctx.clave(viejo) != ctx.clave(nuevo):
+        ak = _leer(ctx.datos, AKAS, {}) or {}
+        pares = ak.setdefault('pares', [])
+        nc = {frozenset((ctx.clave(a), ctx.clave(b))) for a, b, *_r in ak.get('no_confundir') or []}
+        par = frozenset((ctx.clave(viejo), ctx.clave(nuevo)))
+        if par in nc:
+            print('      ⚠️ «%s» y «%s» están en NO CONFUNDIR: no escribo el alias' % (viejo, nuevo))
+        elif not any(ctx.clave(a) == ctx.clave(viejo) and ctx.clave(b) == ctx.clave(nuevo) for a, b in pares):
+            print('      🪪 alias: %s → %s' % (viejo, nuevo))
+            if ctx.aplicar:
+                pares.append([viejo, nuevo])
+                _escribir(ctx.datos, AKAS, ak)
+    return 'aplicado', ''
+
+
+def mes(p, ctx):
+    d = p['datos']
+    m_, sv, cat = d.get('mes'), d.get('sv'), d.get('cat')
+    if cat not in CATS_MES:
+        return 'error', 'a esa categoría no se le suma un ganador a mano'
+    reg = _leer(ctx.datos, MES, {}) or {}
+    m = (reg.get('meses') or {}).get(m_) or {}
+    if not m.get('cerrado'):
+        return 'error', 'el mes %s todavía no cerró' % m_
+    x = ((((m.get('sv') or {}).get(sv) or {}).get('cats')) or {}).get(cat)
+    if not x:
+        return 'error', 'ese premio no existe: %s de %s en %s' % (cat, sv, m_)
+    quien = ctx.nombre(d.get('id'), d.get('n'))
+    k = ctx.clave(quien)
+    nom = x.setdefault('nom', [])
+    fila = next((y for y in nom if ctx.clave(y.get('op')) == k or ctx.clave(y.get('n')) == k), None)
+    if fila and (fila['op'] == x.get('gana') or fila['op'] in (x.get('tambien') or [])):
+        return 'aplicado', ''
+    if not fila:
+        fila = ctx.fila_mes(m_, sv, cat, quien)
+        nom.append(fila)
+    x.setdefault('tambien', []).append(fila['op'])
+    # 🔒 el premio congelado, como al cierre (`mes_awards.cerrar()`): quién, su Discord y cuánto. Lo cobra por ahí
+    # (`tienda()` los Puntos, `drops_merito.de_mes_awards()` los drops desde noviembre)
+    premio = x.setdefault('premio', [])
+    personas = ([q for q in fila.get('quien') or [fila['op']] if q] if cat == 'staff' else [fila['op']])
+    for q in personas:
+        if not any(pp and pp[0] == q for pp in premio):
+            premio.append([q, str(d.get('id') or ''), ctx.paga(cat, m_)])
+    nota = '%s, agregado a mano el %s: %s' % (fila['op'], _fecha_et(ctx.ahora), d.get('motivo', ''))
+    x['nota'] = (x.get('nota') + ' · ' if x.get('nota') else '') + nota
+    print('      🏆 %s %s %s: también %s' % (m_, sv, cat, fila['op']))
+    if ctx.aplicar:
+        _escribir(ctx.datos, MES, reg)
+    return 'aplicado', ''
+
+
+ACCIONES = {'insignia': insignia, 'pais': pais, 'renombrar': renombrar, 'mes': mes}
+
+
+def aplicar_uno(p, ctx):
+    f = ACCIONES.get(p.get('tipo'))
+    if not f or not isinstance(p.get('datos'), dict):
+        return 'error', 'no sé hacer eso'
+    try:
+        return f(p, ctx)
+    except Exception as e:                               # noqa: BLE001
+        return 'error', 'algo falló al aplicarlo: %s' % str(e)[:160]
+
+
+def correr(pedidos, ctx):
+    """Aplica cada pedido una vez. Devuelve `{id: {estado, error, t}}` para el objeto (también los ya hechos, por si el
+    aviso anterior no llegó)."""
+    reg = _leer(ctx.datos, HECHOS, {}) or {}
+    hechos = reg.get('hechos') or {}
+    estados = {}
+    for p in pedidos or []:
+        pid = str(p.get('id') or '')
+        if not re.match(r'^am-[a-z0-9]{8,32}$', pid):
+            continue
+        if pid in hechos:
+            h = hechos[pid]
+            estados[pid] = {'estado': h[0], 'error': h[2], 't': h[3]}
+            print('   ✋ %s ya estaba: %s' % (pid, h[0]))
+            continue
+        print('   ✋ %s · %s · %s' % (pid, p.get('tipo'), (p.get('datos') or {}).get('n', '')))
+        est, err = aplicar_uno(p, ctx)
+        print('      %s%s' % ('✅ aplicado' if est == 'aplicado' else '⚠️ no: ', err))
+        t = int(ctx.ahora.timestamp() * 1000)
+        if ctx.aplicar:
+            hechos[pid] = [est, _iso(ctx.ahora), err, t]
+        estados[pid] = {'estado': est, 'error': err, 't': t}
+    if ctx.aplicar and estados:
+        nuevos = dict(sorted(hechos.items(), key=lambda kv: kv[1][1])[-GUARDA:])
+        _escribir(ctx.datos, HECHOS, {'_leeme': 'Lo de «A mano» (Dashboard) que ya aplicó el ciclo: {id: [estado, cuándo, '
+                                                'error, ms]}. Lo escribe bot/a_mano.py; si está acá no se vuelve a aplicar.',
+                                      'hechos': nuevos}, indent=0)
+    return estados
+
+
+def opciones(ctx):
+    """Lo que se puede elegir en el Dashboard: las insignias, los países que la Lista conoce y los premios cerrados."""
+    out = {'insignias': list(ctx.insignias())}
+    paises = {}
+    try:
+        from padron_t1 import PAIS_ISO
+        paises.update({c: n for n, c in PAIS_ISO.items()})
+    except Exception:                                    # noqa: BLE001
+        pass
+    try:
+        paises.update(ctx.lista.paises())
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ sin los países de la Lista (%s)' % str(e)[:80])
+    out['paises'] = sorted([[c, n] for c, n in paises.items()], key=lambda x: x[1].lower())
+    reg = _leer(ctx.datos, MES, {}) or {}
+    mes_ = []
+    for m_, m in sorted((reg.get('meses') or {}).items(), reverse=True):
+        if not m.get('cerrado'):
+            continue
+        for sv, s in sorted((m.get('sv') or {}).items()):
+            cats = [c for c in CATS_MES if ((s.get('cats') or {}).get(c) or {}).get('nom')]
+            if cats:
+                mes_.append([m_, sv, cats])
+        if len({x[0] for x in mes_}) >= MESES_OFRECE:
+            break
+    out['mes'] = mes_
+    return out
+
+
+# ── el objeto ──────────────────────────────────────────────────────────────────────────────────────────────────────
+def _objeto(metodo, ruta, cuerpo=None):
+    """El objeto, con la clave del ciclo. `None` sin token o sin respuesta: lo pendiente espera a la vuelta siguiente."""
+    try:
+        import requests
+        import fotos as F
+        import clave_ciclo as CC
+        tok = F.env('DISCORD_TOKEN', obligatorio=False)
+        if not tok:
+            return None
+        h = {'x-lg-ciclo': CC.clave(tok), 'content-type': 'application/json'}
+        r = (requests.get(WORKER + ruta, headers=h, timeout=30) if metodo == 'GET' else
+             requests.post(WORKER + ruta, data=json.dumps(cuerpo, ensure_ascii=False).encode('utf-8'), headers=h, timeout=30))
+        return r.json() if r.ok else None
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ el objeto no contestó (%s)' % str(e)[:80])
+        return None
+
+
+def main_ciclo(aplicar):
+    print('\n══ ✋ A MANO ══')
+    x = _objeto('GET', '/avisos/a-mano-ciclo')
+    if x is None:
+        print('   sin el objeto (o sin la clave del ciclo): lo pendiente espera a la próxima vuelta')
+        return 0
+    pedidos = x.get('pedidos') or []
+    ctx = Ctx(aplicar)
+    print('   %d esperando' % len(pedidos))
+    estados = correr(pedidos, ctx)
+    if not aplicar:
+        print('   (simulacro: no escribí nada ni le avisé al objeto — `--aplicar`)')
+        return 0
+    r = _objeto('POST', '/avisos/a-mano-estados', {'estados': estados, 'opciones': opciones(ctx)})
+    print('   %s' % ('✅ el objeto ya sabe cómo le fue a %d' % len(estados) if r and r.get('ok')
+                     else '⚠️ no le pude avisar al objeto: se repite en la próxima vuelta'))
+    return 0
+
+
+# ── self-check ─────────────────────────────────────────────────────────────────────────────────────────────────────
+class _ListaFalsa:
+    def __init__(self, filas, banderas=None):
+        self.f = dict(filas)          # nombre -> cc
+        self.ban = dict(banderas or {})   # nombre -> la bandera del nombre, cuando no es la de su país
+        self.llamadas = []
+
+    def _k(self, n):
+        return next((x for x in self.f if _norm(x) == _norm(n)), None)
+
+    def pais_de(self, n):
+        k = self._k(n)
+        return (self.f[k], self.ban.get(k, bandera(self.f[k]))) if k else None
+
+    def existe(self, n):
+        return self._k(n) is not None
+
+    def pais(self, n, cc, motivo):
+        self.llamadas.append(('pais', n, cc, motivo))
+        if cc == 'zz':
+            return False, '«zz» no es un código de país que la Lista conozca'
+        self.f[self._k(n)] = cc
+        self.ban.pop(self._k(n), None)
+        return True, ''
+
+    def renombrar(self, v, nuevo, motivo):
+        self.llamadas.append(('renombrar', v, nuevo))
+        k = self._k(v)
+        if not k:
+            return False, '«%s» está 0 veces en la Lista: no sé a cuál renombrar' % v
+        if self._k(nuevo):
+            return False, '«%s» ya está en la Lista (fila 9): no se renombra' % nuevo
+        self.f[nuevo] = self.f.pop(k)
+        return True, ''
+
+    def paises(self):
+        return {'ve': 'Venezuela', 'ar': 'Argentina'}
+
+
+def _self_check():
+    import shutil
+    import tempfile
+    print('\n══ ✋ A MANO ══\n')
+    mal = 0
+
+    def ok(c, que, extra=''):
+        nonlocal mal
+        mal += not c
+        print('   %s %s%s' % ('✅' if c else '🔴', que, ('\n      ' + str(extra)[:300]) if (extra and not c) else ''))
+
+    tmp = tempfile.mkdtemp(prefix='a_mano_')
+    try:
+        padron = [{'raw': 'Makmah', 'discord_id': '111111111111111111'}, {'raw': 'Dynoco', 'discord_id': '222222222222222222'},
+                  {'raw': 'Ceko', 'discord_id': '333333333333333333'}]
+        mes_aw = {'meses': {'2026-10': {'cerrado': '2026-11-04T23:27:36Z', 'sv': {'FRZ': {'cats': {
+            'rapero': {'nom': [{'op': 'Scritura', 'n': 'Scritura', 'pts': 9375, 'oro': 0, 'ev': 2}], 'gana': 'Scritura',
+                       'premio': [['Scritura', '1559007314126704653', 1000]]},
+            'staff': {'nom': [{'op': 'Ceko', 'n': 'Ceko', 'q': 'Ceko', 'quien': ['Ceko'], 'd': '2 fechas de staff'}], 'gana': 'Ceko',
+                      'premio': [['Ceko', '333333333333333333', 1000]]}}}}},
+            '2026-11': {'sv': {'FRZ': {'cats': {'rapero': {'nom': [{'op': 'A'}]}}}}}}}
+        for n, x in ((PADRON, padron), (MES, mes_aw), (AKAS, {'pares': [['Makma', 'Makmah']], 'no_confundir': [['Ragna', 'Ragnar', 'x']]})):
+            _escribir(tmp, n, x)
+        lista = _ListaFalsa({'Makmah': 'ar', 'Dynoco': 'cl', 'Ceko': 'cl', 'Ragna': 'cl'})
+        T = dt.datetime(2026, 12, 1, 20, 12, tzinfo=dt.timezone.utc)
+
+        def ctx(aplicar=True):
+            return Ctx(aplicar, datos=tmp, lista=lista, ahora=T, insignias=['debut', 'mes_sv_rapero'],
+                       fila_mes=lambda m, s, c, q: {'op': q, 'n': q, 'pts': 17000, 'oro': 2, 'ev': 3}, paga=lambda c, m: 1000)
+        P = [{'id': 'am-0000000001', 'tipo': 'pais', 'datos': {'id': '111111111111111111', 'n': 'Makmah 🇦🇷', 'cc': 've', 'motivo': 'es de Venezuela'}},
+             {'id': 'am-0000000002', 'tipo': 'insignia', 'datos': {'id': '222222222222222222', 'n': 'Dynoco', 'insignia': 'debut', 'motivo': 'su primer evento'}},
+             {'id': 'am-0000000003', 'tipo': 'mes', 'datos': {'id': '222222222222222222', 'n': 'Dynoco', 'mes': '2026-10', 'sv': 'FRZ', 'cat': 'rapero',
+                                                              'motivo': 'dáselo también a Dynoco'}},
+             {'id': 'am-0000000004', 'tipo': 'renombrar', 'datos': {'id': '333333333333333333', 'n': 'Ceko', 'nuevo': 'Cekito 🇨🇱', 'motivo': 'su aka nueva'}},
+             {'id': 'am-0000000005', 'tipo': 'insignia', 'datos': {'id': '999', 'n': '', 'insignia': 'debut', 'motivo': 'x'}},
+             {'id': 'am-0000000006', 'tipo': 'insignia', 'datos': {'id': '222222222222222222', 'n': 'Dynoco', 'insignia': 'inventada', 'motivo': 'x'}},
+             {'id': 'am-0000000007', 'tipo': 'pais', 'datos': {'id': '222222222222222222', 'n': 'Dynoco', 'cc': 'zz', 'motivo': 'x'}},
+             {'id': 'am-0000000008', 'tipo': 'mes', 'datos': {'id': '222222222222222222', 'n': 'Dynoco', 'mes': '2026-11', 'sv': 'FRZ', 'cat': 'rapero', 'motivo': 'x'}},
+             {'id': 'am-0000000009', 'tipo': 'renombrar', 'datos': {'id': '111111111111111111', 'n': 'Makmah', 'nuevo': 'Ragna', 'motivo': 'x'}},
+             {'id': 'am-0000000010', 'tipo': 'borrar', 'datos': {}}, {'id': 'mal id', 'tipo': 'pais', 'datos': {}}]
+        # 👀 el simulacro no escribe nada
+        antes = {n: open(os.path.join(tmp, n), 'rb').read() for n in (PADRON, MES, AKAS)}
+        lista0 = dict(lista.f)
+        lista.f = dict(lista0)
+        e0 = correr(P[:4], Ctx(False, datos=tmp, lista=_ListaFalsa(lista0), ahora=T, insignias=['debut'], fila_mes=ctx().fila_mes, paga=ctx().paga))
+        ok(all(open(os.path.join(tmp, n), 'rb').read() == antes[n] for n in antes) and not os.path.exists(os.path.join(tmp, HECHOS))
+           and not os.path.exists(os.path.join(tmp, INSIGNIAS)) and len(e0) == 4,
+           'sin --aplicar dice qué haría y no escribe ningún archivo')
+        with contextlib.redirect_stdout(io.StringIO()):
+            e = correr(P, ctx())
+        ok(set(e) == {'am-%010d' % i for i in range(1, 11)}, 'cada pedido con id válido tiene su estado; uno sin id válido, ninguno', sorted(e))
+        ok(e['am-0000000001']['estado'] == 'aplicado' and lista.f['Makmah'] == 've'
+           and lista.llamadas[0][:3] == ('pais', 'Makmah', 've') and 'A mano, 01/12/2026 3:12 PM ET: es de Venezuela' == lista.llamadas[0][3],
+           'el país: por el nombre de la Lista (el padrón, por su Discord), con el motivo y la hora en ET', lista.llamadas[:1])
+        ins = _leer(tmp, INSIGNIAS, {})
+        ok(e['am-0000000002']['estado'] == 'aplicado' and ins['dadas'] == [{'id': 'am-0000000002', 'quien': 'Dynoco', 'insignia': 'debut',
+                                                                             'motivo': 'su primer evento', 't': '2026-12-01T20:12:00Z'}],
+           'la insignia: a datos/insignias_a_mano.json, con quién, cuál, el motivo y cuándo', ins)
+        x = _leer(tmp, MES, {})['meses']['2026-10']['sv']['FRZ']['cats']['rapero']
+        ok(e['am-0000000003']['estado'] == 'aplicado' and x['tambien'] == ['Dynoco'] and x['gana'] == 'Scritura'
+           and x['nom'][-1] == {'op': 'Dynoco', 'n': 'Dynoco', 'pts': 17000, 'oro': 2, 'ev': 3}
+           and x['premio'] == [['Scritura', '1559007314126704653', 1000], ['Dynoco', '222222222222222222', 1000]]
+           and x['nota'].startswith('Dynoco, agregado a mano el 01/12/2026'),
+           'los MES AWARDS: como Dynoco el 01/12 —su fila, «tambien», el premio con su Discord, la nota— y Scritura conserva el suyo', x)
+        ak = _leer(tmp, AKAS, {})
+        ok(e['am-0000000004']['estado'] == 'aplicado' and 'Cekito' in lista.f and 'Ceko' not in lista.f
+           and ['Ceko', 'Cekito'] in ak['pares'] and ('renombrar', 'Ceko', 'Cekito') in lista.llamadas,
+           'renombrar: sin la bandera (la pone la Lista, la de su país) y con el alias viejo → nuevo', ak.get('pares'))
+        ok(e['am-0000000005']['estado'] == 'error' and e['am-0000000005']['error'] == 'no encontré a esa persona en la Lista',
+           'quien no está en la Lista: error, y lo dice', e['am-0000000005'])
+        ok(e['am-0000000006']['error'] == 'esa insignia no está en el catálogo'
+           and e['am-0000000007']['error'] == '«zz» no es un código de país que la Lista conozca'
+           and e['am-0000000008']['error'] == 'el mes 2026-11 todavía no cerró'
+           and e['am-0000000009']['error'].startswith('«Ragna» ya está en la Lista')
+           and e['am-0000000010']['error'] == 'no sé hacer eso',
+           'los errores, en palabras: insignia que no existe, país raro, mes abierto, nombre ocupado, tipo raro',
+           {k: v['error'] for k, v in e.items() if v['estado'] == 'error'})
+        # 🔁 otra vuelta con los mismos: nada se aplica dos veces, y se repite el aviso
+        n_llamadas = len(lista.llamadas)
+        mes_antes = open(os.path.join(tmp, MES), 'rb').read()
+        with contextlib.redirect_stdout(io.StringIO()):
+            e2 = correr(P, ctx())
+        ok(e2 == e and len(lista.llamadas) == n_llamadas and open(os.path.join(tmp, MES), 'rb').read() == mes_antes
+           and len(_leer(tmp, INSIGNIAS, {})['dadas']) == 1, 'la segunda vuelta no aplica nada dos veces y repite los mismos estados')
+        # 💥 y si el runner murió después de escribir y antes de commitear los hechos: cada acción ve que ya está
+        os.remove(os.path.join(tmp, HECHOS))
+        with contextlib.redirect_stdout(io.StringIO()):
+            e3 = correr(P[:4], ctx())
+        x3 = _leer(tmp, MES, {})['meses']['2026-10']['sv']['FRZ']['cats']['rapero']
+        ok(all(v['estado'] == 'aplicado' for v in e3.values()) and len(lista.llamadas) == n_llamadas and x3['tambien'] == ['Dynoco']
+           and len(x3['premio']) == 2 and len(_leer(tmp, INSIGNIAS, {})['dadas']) == 1 and _leer(tmp, AKAS, {})['pares'].count(['Ceko', 'Cekito']) == 1,
+           'sin los hechos, tampoco: el país que ya tiene, el nombre ya cambiado, el ganador que ya está')
+        # 🏳️ el caso de Makmah (01/12/2026): `ve` en País y la bandera de Argentina en el nombre. No es «ya está»
+        lista3 = _ListaFalsa({'Makmah': 've'}, {'Makmah': bandera('ar')})
+        pm = {'id': 'am-0000000013', 'tipo': 'pais', 'datos': {'id': '111111111111111111', 'n': 'Makmah', 'cc': 've', 'motivo': 'la bandera'}}
+        with contextlib.redirect_stdout(io.StringIO()):
+            e5 = correr([pm], Ctx(True, datos=tmp, lista=lista3, ahora=T, insignias=['debut']))
+            e6 = correr([dict(pm, id='am-0000000014')], Ctx(True, datos=tmp, lista=lista3, ahora=T, insignias=['debut']))
+        ok(e5['am-0000000013']['estado'] == 'aplicado' and lista3.llamadas == [('pais', 'Makmah', 've', 'A mano, 01/12/2026 3:12 PM ET: la bandera')]
+           and lista3.pais_de('Makmah') == ('ve', bandera('ve')) and e6['am-0000000014']['estado'] == 'aplicado' and len(lista3.llamadas) == 1,
+           'el país con la bandera equivocada en el nombre se reescribe; con las dos bien, no se toca', lista3.llamadas)
+        # 🧱 staff: la fila con `quien`; NO CONFUNDIR frena el alias
+        with contextlib.redirect_stdout(io.StringIO()):
+            e4 = correr([{'id': 'am-0000000011', 'tipo': 'mes', 'datos': {'id': '111111111111111111', 'n': 'Makmah', 'mes': '2026-10', 'sv': 'FRZ',
+                                                                            'cat': 'staff', 'motivo': 'fue host'}}], Ctx(True, datos=tmp, lista=lista, ahora=T, insignias=['debut'], paga=lambda c, m: 1000))
+        xs = _leer(tmp, MES, {})['meses']['2026-10']['sv']['FRZ']['cats']['staff']
+        ok(e4['am-0000000011']['estado'] == 'aplicado' and xs['nom'][-1]['quien'] == ['Makmah'] and xs['premio'][-1][:2] == ['Makmah', '111111111111111111'],
+           'el staff del mes: su fila trae `quien` y cobra por `premio`', xs)
+        lista2 = _ListaFalsa({'Ragnar': 'cl'})
+        pad2 = [{'raw': 'Ragnar', 'discord_id': '444444444444444444'}]
+        _escribir(tmp, PADRON, pad2)
+        with contextlib.redirect_stdout(io.StringIO()):
+            correr([{'id': 'am-0000000012', 'tipo': 'renombrar', 'datos': {'id': '444444444444444444', 'n': 'Ragnar', 'nuevo': 'Ragna', 'motivo': 'x'}}],
+                   Ctx(True, datos=tmp, lista=lista2, ahora=T, insignias=['debut']))
+        ok(not any(_norm(a) == 'ragnar' for a, _b in _leer(tmp, AKAS, {})['pares']), 'dos personas de NO CONFUNDIR: el alias no se escribe')
+        # 📋 lo que se ofrece en el Dashboard
+        o = opciones(ctx())
+        ok(o['insignias'] == ['debut', 'mes_sv_rapero'] and ['ve', 'Venezuela'] in o['paises'] and o['mes'] == [['2026-10', 'FRZ', ['rapero', 'staff']]],
+           'las opciones: el catálogo, los países que la Lista conoce y sólo los premios cerrados', o['mes'])
+        ok(_motivo_de('   fila 3 ...\n   ⚠️ «X» está 2 veces en la Lista: no sé a cuál\n') == '«X» está 2 veces en la Lista: no sé a cuál',
+           'el motivo de una negativa de la Lista, de su línea con ⚠️')
+        # 🔗 la lista de lo que se puede pedir es la misma en el objeto y acá
+        try:
+            with io.open(os.path.join(SCR, 'avisos.js'), encoding='utf-8') as f:
+                js = f.read()
+            tipos = re.findall(r"'(\w+)'", re.search(r'A_MANO_TIPOS = \[(.*?)\]', js).group(1))
+            toque = re.findall(r"'(\w+)'", re.search(r'A_MANO_AL_TOQUE = \[(.*?)\]', js).group(1))
+            cats = re.findall(r"'(\w+)'", re.search(r'A_MANO_CATS_MES = \[(.*?)\]', js).group(1))
+            ok(sorted(set(tipos) - set(toque)) == sorted(ACCIONES) and tuple(cats) == CATS_MES,
+               'lo que el objeto manda al ciclo (%s) es lo que este paso sabe hacer, y las categorías coinciden' % ', '.join(sorted(set(tipos) - set(toque))))
+        except (OSError, AttributeError) as ex:
+            ok(False, 'no pude leer `A_MANO_TIPOS` de bot/avisos.js (%s)' % ex)
+        # 🗂️ el archivo que lee insignias.py existe en el repo (guardar.sh lo pide)
+        ok(os.path.exists(os.path.join(DATOS, INSIGNIAS)) and os.path.exists(os.path.join(DATOS, HECHOS)),
+           'datos/%s y datos/%s están en el repo' % (INSIGNIAS, HECHOS))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    print('\n   %s\n' % ('todo bien' if not mal else '🔴 %d mal' % mal))
+    return mal
+
+
+def main():
+    a = sys.argv[1:]
+    if '--auto' in a:
+        return 1 if _self_check() else 0
+    return main_ciclo('--aplicar' in a)
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

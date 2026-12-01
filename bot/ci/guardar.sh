@@ -85,7 +85,7 @@ ARCHIVOS="datos/muro_campeones.json datos/staff_web_dia.json datos/postulaciones
           datos/padron.json datos/verificados.json datos/verificados_desde.json datos/akas_a_mano.json \
           datos/servidores_de.json datos/fotos_etag.json \
           datos/anuncios.json datos/avisados.json datos/inactivos.json datos/regreso.json \
-          datos/akas.json datos/decisiones.json \
+          datos/akas.json datos/decisiones.json datos/a_mano.json datos/insignias_a_mano.json \
           datos/bloqueadas_selladas.json datos/web_sello.json \
           datos/bot_en.json datos/alertas.json datos/servidores.json datos/llaves_sin_sumar.json \
           datos/llaves_t1.json datos/llaves_links.json datos/verificacion_llaves.json datos/notas_eventos.json datos/gente_eventos.json datos/competencias.json \

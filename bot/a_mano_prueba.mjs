@@ -1,0 +1,193 @@
+// ✋ La prueba de «A mano» (01/12/2026, Dlx: «algo que añadamos manualmente cosas nuevas sin la necesidad de activar
+// todo ese sistema»): lo que vale (`validarAMano()`), el objeto de verdad sobre SQLite de Node —crear, la lista,
+// cancelar, lo que lee el ciclo y lo que avisa, los Puntos al toque y una sola vez, los topes— y las puertas del Worker:
+// sólo el owner pide, y lo del ciclo sólo con su clave. node bot/a_mano_prueba.mjs
+import * as A from './avisos.js';
+
+let fallas = 0, bien = 0;
+const ok = (c, t, extra) => {
+  if (c) { bien += 1; console.log('  ✅ ' + t); }
+  else { fallas += 1; console.log('  🔴 ' + t + (extra !== undefined ? '\n     ' + String(extra).slice(0, 500) : '')); }
+};
+
+const ANA = '111111111111111111', BEA = '222222222222222222', OTRO = '999999999999999999';
+const DIR = [{ id: ANA, k: 'ana', n: 'Ana 🇦🇷' }, { id: BEA, k: 'bea', n: 'Bea' }];
+
+// ── lo puro ──
+const v = (x, opc) => A.validarAMano(Object.assign({ id: ANA, motivo: 'por la gala' }, x), DIR, opc);
+ok(v({ tipo: 'robar' }).error && A.validarAMano({ tipo: 'pdt', id: ANA, motivo: 'xxx', cantidad: 5 }, [], {}).error === 'el ciclo todavía no mandó la lista de la gente',
+  'un tipo que no existe no vale; sin el directorio del ciclo, nada');
+ok(v({ tipo: 'pdt', cantidad: 5, id: OTRO }).error && v({ tipo: 'pdt', cantidad: 5, id: 'abc' }).error,
+  'sólo alguien de la Lista con Discord');
+ok(v({ tipo: 'pdt', cantidad: 5, motivo: '  a ' }).error === 'escribe el motivo: queda anotado', 'el motivo es obligatorio');
+ok(v({ tipo: 'pdt', cantidad: 0 }).error && v({ tipo: 'pdt', cantidad: 100001 }).error && v({ tipo: 'pdt', cantidad: 2.5 }).error
+  && v({ tipo: 'pdt', cantidad: -50 }).error && v({ tipo: 'pdt', cantidad: 'mil' }).error,
+  'los Puntos: de 1 a 100.000, enteros y nunca negativos');
+const p1 = v({ tipo: 'pdt', cantidad: '100000', motivo: 'línea\u0007 uno\n\n dos' });
+ok(p1.tipo === 'pdt' && p1.datos.cantidad === 100000 && p1.datos.k === 'ana' && p1.datos.n === 'Ana 🇦🇷' && p1.datos.motivo === 'línea uno dos',
+  'un pedido que vale: la clave y el nombre salen del directorio, el motivo sin caracteres raros', JSON.stringify(p1));
+ok(v({ tipo: 'insignia', insignia: 'Campeón!' }).error && v({ tipo: 'insignia', insignia: 'campeon' }).datos.insignia === 'campeon'
+  && v({ tipo: 'insignia', insignia: 'inventada' }, { insignias: ['campeon'] }).error === 'esa insignia no está en el catálogo',
+  'la insignia: con forma de id, y del catálogo cuando el ciclo ya lo mandó');
+ok(v({ tipo: 'pais', cc: 'VE' }).datos.cc === 've' && v({ tipo: 'pais', cc: 'xyz' }).error
+  && v({ tipo: 'pais', cc: 'zz' }, { paises: [['ve', 'Venezuela']] }).error,
+  'el país: dos letras, y uno que la Lista conozca');
+ok(v({ tipo: 'renombrar', nuevo: 'Ana 🇦🇷' }).error === 'ya se llama así' && v({ tipo: 'renombrar', nuevo: 'Anita 🇻🇪' }).datos.nuevo === 'Anita'
+  && v({ tipo: 'renombrar', nuevo: '<@123>' }).error && v({ tipo: 'renombrar', nuevo: 'x' }).error,
+  'renombrar: sin la bandera (la pone el ciclo, la de su país), sin menciones, y no al mismo nombre');
+const opcM = { mes: [['2026-10', 'FRZ', ['rapero', 'staff']]] };
+ok(v({ tipo: 'mes', mes: '2026-10', sv: 'FRZ', cat: 'rapero' }, opcM).datos.sv === 'FRZ'
+  && v({ tipo: 'mes', mes: '2026-10', sv: 'FRZ', cat: 'revelacion' }, opcM).error === 'ese premio no existe o el mes todavía no cerró'
+  && v({ tipo: 'mes', mes: '2026-13', sv: 'FRZ', cat: 'rapero' }).error && v({ tipo: 'mes', mes: '2026-10', sv: 'FRZ', cat: 'batalla' }).error,
+  'los MES AWARDS: un premio de servidor que existe y cerró; la batalla no');
+ok(!('roles' in A.PERMISOS && A.PERMISOS_EDITABLES.includes('a_mano')) && !A.PERMISOS.a_mano,
+  '«A mano» no es un permiso de la tabla: no se le puede dar a nadie');
+
+let DatabaseSync = null;
+try { ({ DatabaseSync } = await import('node:sqlite')); } catch (e) { DatabaseSync = null; }
+if (!DatabaseSync) {
+  console.log('  ⓘ sin node:sqlite (Node ' + process.version + '): el objeto no se prueba');
+} else {
+  const db = new DatabaseSync(':memory:');
+  const sql = {
+    exec(q, ...ps) {
+      const t = String(q).trim();
+      if (!ps.length && /;\s*\S/.test(t)) { db.exec(t); return { toArray: () => [], rowsWritten: 0 }; }
+      const st = db.prepare(t);
+      if (/^\s*(SELECT|WITH|PRAGMA)/i.test(t)) { const rows = st.all(...ps); return { toArray: () => rows, rowsWritten: 0 }; }
+      const r = st.run(...ps);
+      return { toArray: () => [], rowsWritten: Number(r.changes) };
+    },
+  };
+  const o = new A.Avisos({ storage: { sql, setAlarm() {}, getAlarm() { return null; } }, blockConcurrencyWhile: async (f) => f() },
+    { KV: { get: async () => null } });
+  await new Promise((r) => setTimeout(r, 5));
+  const pedir = (x) => o.duenoAMano(Object.assign({ op: 'crear', por: A.DUENO, motivo: 'lo pidió Dlx' }, x));
+  const tienda = (q) => sql.exec('SELECT id, monto FROM tienda WHERE quien = ?', q).toArray();
+  const fila = (id) => sql.exec('SELECT * FROM a_mano WHERE id = ?', id).toArray()[0];
+
+  ok(pedir({ tipo: 'pdt', id: ANA, cantidad: 500 }).error === 'el ciclo todavía no mandó la lista de la gente', 'sin el directorio, no se pide nada');
+  o.rolesEstados({ dir: DIR });
+
+  // 💰 los Puntos, al toque y una sola vez
+  const antes = o.saldo(ANA, 0, 0);
+  let r = pedir({ tipo: 'pdt', id: ANA, cantidad: 500, clave: 'clave0001' });
+  const f1 = fila('am-clave0001');
+  const camp = sql.exec("SELECT tipo, titulo, cuerpo, url FROM bandeja WHERE quien = ? AND clave = 'mano:am-clave0001'", ANA).toArray()[0];
+  ok(r.ok && f1 && f1.estado === 'aplicado' && f1.aplicado > 0 && f1.quien === 'Dlx' && o.saldo(ANA, 0, 0) === antes + 500
+    && tienda(ANA).length === 1 && tienda(ANA)[0].id === 'mano:am-clave0001',
+  'los Puntos se suman al toque, con el id del pedido, y queda aplicado con quién lo pidió', JSON.stringify([r, f1]));
+  ok(camp && camp.tipo === 'tienda' && /500 Puntos de Tienda/.test(camp.titulo) && camp.cuerpo === 'lo pidió Dlx' && camp.url === '#/tienda',
+    'y le llega a la campana con el motivo', JSON.stringify(camp));
+  r = pedir({ tipo: 'pdt', id: ANA, cantidad: 500, clave: 'clave0001' });
+  ok(r.ok && r.ya && o.saldo(ANA, 0, 0) === antes + 500 && tienda(ANA).length === 1,
+    'tocar «Guardar» dos veces (la misma clave) no da dos veces', JSON.stringify(r));
+  ok(o.aManoCiclo().pedidos.length === 0, 'los Puntos no van al ciclo: ya se aplicaron');
+  ok(o.duenoAMano({ op: 'cancelar', cual: 'am-clave0001' }).error, 'lo ya aplicado no se cancela');
+
+  // 🕓 lo del ciclo: en cola, con lo que hace falta para aplicarlo
+  r = pedir({ tipo: 'insignia', id: BEA, insignia: 'campeon', clave: 'clave0002' });
+  pedir({ tipo: 'renombrar', id: ANA, nuevo: 'Anita 🇦🇷', clave: 'clave0003' });
+  pedir({ tipo: 'pais', id: BEA, cc: 've', clave: 'clave0004' });
+  const c = o.aManoCiclo().pedidos;
+  ok(r.ok && c.length === 3 && c[0].id === 'am-clave0002' && c[0].tipo === 'insignia' && c[0].datos.insignia === 'campeon'
+    && c[0].datos.n === 'Bea' && c[1].datos.nuevo === 'Anita' && fila('am-clave0002').estado === 'pendiente',
+  'insignia, renombrar y país quedan pendientes y el ciclo los lee en orden, con sus datos', JSON.stringify(c));
+  ok(o.duenoAMano({ op: 'cancelar', cual: 'am-clave0004' }).ok && fila('am-clave0004').estado === 'cancelado'
+    && o.aManoCiclo().pedidos.length === 2, 'lo pendiente se cancela, y el ciclo ya no lo ve');
+
+  // 📬 cómo le fue al ciclo
+  r = o.aManoEstados({ estados: { 'am-clave0002': { estado: 'aplicado', t: 1 }, 'am-clave0003': { estado: 'error', error: 'no encontré a esa persona en la Lista' },
+    'am-nada': { estado: 'aplicado' }, 'am-clave0001': { estado: 'error', error: 'x' } },
+  opciones: { insignias: ['campeon', 'debut', 'MAL ID'], paises: [['ve', 'Venezuela'], ['zzz', 'x']], mes: [['2026-10', 'FRZ', ['rapero', 'batalla']]] } });
+  ok(r.n === 2 && fila('am-clave0002').estado === 'aplicado' && fila('am-clave0002').aplicado === 1
+    && fila('am-clave0003').estado === 'error' && fila('am-clave0003').error === 'no encontré a esa persona en la Lista'
+    && fila('am-clave0001').estado === 'aplicado' && fila('am-clave0001').error === '',
+  'el ciclo dice aplicado o error con el motivo; lo que no existe o ya estaba resuelto no se toca', JSON.stringify(r));
+  ok(o.aManoEstados({ estados: { 'am-clave0002': { estado: 'error', error: 'otra vez' } } }).n === 0 && fila('am-clave0002').estado === 'aplicado',
+    'reportar de nuevo no cambia lo ya resuelto');
+  ok(o.aManoEstados({ estados: { 'am-clave0004': { estado: 'aplicado' } } }).n === 1 && fila('am-clave0004').estado === 'aplicado'
+    && /cancelaste/.test(fila('am-clave0004').error), 'lo cancelado que el ciclo ya aplicó queda aplicado, y lo dice');
+  const opc = o.aManoDueno();
+  ok(opc.insignias.join() === 'campeon,debut' && opc.paises.length === 1 && opc.mes[0][2].join() === 'rapero' && opc.ciclo > 0,
+    'lo que existe para elegir, limpio: ids que no son ids, países raros y la batalla, fuera', JSON.stringify(opc));
+  ok(pedir({ tipo: 'insignia', id: BEA, insignia: 'tricampeon', clave: 'clave0005' }).error === 'esa insignia no está en el catálogo'
+    && pedir({ tipo: 'pais', id: BEA, cc: 'ar', clave: 'clave0006' }).error === 'ese país no está en la Lista',
+  'y desde ahí se valida contra lo que mandó el ciclo');
+  ok(opc.pedidos[0].id === 'am-clave0004' && opc.pedidos.every((x) => x.datos && x.estado) && opc.topes.pdt === 100000,
+    'la lista del Dashboard: lo más nuevo arriba, con su estado', JSON.stringify(opc.pedidos.map((x) => x.id)));
+
+  // 🧱 los topes
+  for (let i = 0; i < 40; i++) pedir({ tipo: 'insignia', id: BEA, insignia: 'debut', clave: 'cola' + String(i).padStart(5, '0') });
+  const enCola = sql.exec("SELECT COUNT(*) AS n FROM a_mano WHERE estado = 'pendiente'").toArray()[0].n;
+  ok(enCola === A.A_MANO_EN_COLA && /esperando al ciclo/.test(pedir({ tipo: 'insignia', id: BEA, insignia: 'debut', clave: 'colaxx001' }).error),
+    'no más de ' + A.A_MANO_EN_COLA + ' esperando al ciclo', enCola);
+  for (let i = 0; i < 40; i++) pedir({ tipo: 'pdt', id: BEA, cantidad: 1, clave: 'dia' + String(i).padStart(6, '0') });
+  const hoy = sql.exec('SELECT COUNT(*) AS n FROM a_mano').toArray()[0].n;
+  ok(hoy === A.A_MANO_DIA && /tope/.test(pedir({ tipo: 'pdt', id: BEA, cantidad: 1, clave: 'diaxx0001' }).error),
+    'no más de ' + A.A_MANO_DIA + ' pedidos en 24 horas', hoy);
+  // los viejos resueltos se van; lo pendiente se queda
+  sql.exec('UPDATE a_mano SET creado = 1');
+  o.aManoEstados({ estados: {} });
+  ok(sql.exec("SELECT COUNT(*) AS n FROM a_mano WHERE estado != 'pendiente'").toArray()[0].n === 0
+    && sql.exec("SELECT COUNT(*) AS n FROM a_mano WHERE estado = 'pendiente'").toArray()[0].n === A.A_MANO_EN_COLA,
+  'a los ' + A.A_MANO_DIAS + ' días se borra lo resuelto, nunca lo pendiente');
+  ok(o.duenoAMano({ op: 'otra' }).error && o.duenoAMano({ op: 'lista' }).a_mano.pedidos.length > 0, 'la lista, y nada que no sea crear, cancelar o lista');
+}
+
+// ── las puertas del Worker ──
+{
+  const llego = [];
+  let quien = A.DUENO;
+  const tok = 'x'.repeat(30);
+  const env = { DISCORD_TOKEN: tok, AVISOS: { idFromName: () => 'x', get: () => ({ fetch: async (u, op) => {
+    const s = String(u);
+    if (s.endsWith('/sesion/quien')) return new Response(JSON.stringify({ quien }));
+    if (s.endsWith('/uso')) return new Response('{"ok":true}');
+    llego.push([s, op && op.body]);
+    return new Response('{"ok":true}');
+  } }) } };
+  const puerta = (ruta, metodo, cuerpo, h) => A.rutaAvisos(new Request('https://x' + ruta, { method: metodo, body: cuerpo, headers: h || {} }), env, ruta);
+  const ses = { 'x-lg-ses': 'b'.repeat(40) };
+  const R = '/avisos/dueno/a-mano';
+  const sin = await puerta(R, 'POST', '{"op":"lista"}');
+  quien = BEA;
+  const otro = await puerta(R, 'POST', '{"op":"lista"}', ses);
+  quien = A.DUENO;
+  const malOp = await puerta(R, 'POST', '{"op":"borrar_todo"}', ses);
+  const grande = await puerta(R, 'POST', JSON.stringify({ op: 'crear', motivo: 'x'.repeat(5000) }), ses);
+  ok(sin.status === 401 && otro.status === 403 && malOp.status === 400 && grande.status === 413 && llego.length === 0,
+    'sin sesión 401; otra cuenta (aunque sea Admin) 403; lo raro y lo grande, ni llegan al objeto', [sin.status, otro.status, malOp.status, grande.status].join());
+  const bien1 = await puerta(R, 'POST', JSON.stringify({ op: 'crear', tipo: 'pdt', id: ANA, cantidad: 50, motivo: 'm', por: BEA, quien: BEA,
+    clave: 'abcdefgh1', raro: { a: 1 }, nuevo: ['x'] }), ses);
+  const cuerpo = llego[0] ? JSON.parse(llego[0][1]) : {};
+  ok(bien1.status === 200 && llego.length === 1 && llego[0][0] === 'https://avisos/dueno-a-mano' && cuerpo.por === A.DUENO && !('quien' in cuerpo)
+    && !('raro' in cuerpo) && !('nuevo' in cuerpo) && cuerpo.cantidad === 50 && cuerpo.clave === 'abcdefgh1',
+  'el owner pasa: quién pide lo dice la sesión (no el cuerpo), y sólo los campos que existen', llego[0] && llego[0][1]);
+  llego.length = 0;
+  const k = await A.claveCiclo(tok);
+  const c1 = await puerta('/avisos/a-mano-ciclo', 'GET');
+  const c2 = await puerta('/avisos/a-mano-estados', 'POST', '{}', { 'x-lg-ciclo': 'mal' });
+  const c3 = await puerta('/avisos/a-mano-ciclo', 'GET', undefined, { 'x-lg-ciclo': k });
+  const c4 = await puerta('/avisos/a-mano-estados', 'POST', '{"estados":{}}', { 'x-lg-ciclo': k });
+  ok(c1.status === 404 && c2.status === 404 && c3.status === 200 && c4.status === 200 && llego.length === 2
+    && llego[0][0] === 'https://avisos/a-mano-ciclo' && llego[1][0] === 'https://avisos/a-mano-estados',
+  'lo del ciclo sólo con su clave: sin ella, «no existe»', JSON.stringify(llego));
+
+  // 🌐 y el proxy de Pages deja pasar la del Dashboard, y no las del ciclo
+  const { default: proxy } = await import('./paginas/_worker.js');
+  const antes = globalThis.fetch;
+  let fue = null;
+  globalThis.fetch = async (u) => { fue = String(u); return new Response('{}', { status: 200 }); };
+  const envP = { ASSETS: { fetch: async () => new Response('<html>', { status: 200 }) } };
+  await proxy.fetch(new Request('https://underlegends.pages.dev/api/avisos/dueno/a-mano', { method: 'POST', body: '{}' }), envP);
+  const pasa = fue && fue.startsWith('https://liga-global-bot');
+  fue = null;
+  await proxy.fetch(new Request('https://underlegends.pages.dev/api/avisos/a-mano-ciclo', { method: 'GET' }), envP);
+  const ciclo = fue && fue.startsWith('https://liga-global-bot');
+  globalThis.fetch = antes;
+  ok(pasa && !ciclo, 'el proxy de Pages deja pasar «A mano» del Dashboard y no lo del ciclo');
+}
+
+console.log('\n  ' + (fallas ? '🔴 ' + fallas + ' mal' : 'todo bien') + ' (' + bien + ' bien)');
+process.exit(fallas ? 1 : 0);

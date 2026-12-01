@@ -145,7 +145,7 @@ def _n(x):
 
 
 def cumple(pool, mw=None, reyes=None, duelos_g=None, clasicos_g=None, figuras=None, revelaciones=None,
-           subieron=None, primera=None, plumas_oro=None, plumas=None, ligas=None, escalera=None, pagina=None):
+           subieron=None, primera=None, plumas_oro=None, plumas=None, ligas=None, escalera=None, pagina=None, a_mano=None):
     """`{raw: {ids}}`: lo que cada uno cumple HOY con los datos de la temporada.
 
     `mw` es `{raw: {'caz', 'czd', 'sob'}}` (`most_wanted.suma()`), `reyes` el
@@ -165,6 +165,9 @@ def cumple(pool, mw=None, reyes=None, duelos_g=None, clasicos_g=None, figuras=No
 
     🌅 `pagina`: `{raw: {id: [cuándo, temporada]}}` de `de_la_pagina()` (el día 7 de la bienvenida y los hitos de la
     racha). Tampoco pide el pool: la racha es de entrar a la página, no de jugar.
+
+    ✋ `a_mano`: `{raw: {id: [cuándo, temporada]}}` de `de_a_mano()`, las que Dlx dio desde el Dashboard. Cualquiera del
+    catálogo, sin pedir el pool.
     """
     plumas_oro, plumas = plumas_oro or set(), plumas or {}
     subieron, primera = subieron or set(), primera or set()
@@ -209,6 +212,10 @@ def cumple(pool, mw=None, reyes=None, duelos_g=None, clasicos_g=None, figuras=No
             out.setdefault(raw, set()).update(ya)
     for raw, ya in (pagina or {}).items():
         ya = set(ya) & DE_LA_PAGINA
+        if raw and ya:
+            out.setdefault(raw, set()).update(ya)
+    for raw, ya in (a_mano or {}).items():
+        ya = set(ya) & set(IDS)
         if raw and ya:
             out.setdefault(raw, set()).update(ya)
     return out
@@ -302,6 +309,39 @@ def _pagina(temporada_de):
         print('   ⚠️ sin la Lista para las insignias de la página (%s)' % str(e)[:80])
         return {}
     return de_la_pagina(obj, did_raw, temporada_de)
+
+
+#: ✋ las que Dlx dio desde el Dashboard («A mano», 01/12/2026): las escribe bot/a_mano.py
+A_MANO = os.path.join(BASE, 'datos', 'insignias_a_mano.json')
+
+
+def de_a_mano(dadas, temporada_de):
+    """✋ `{raw: {id: [cuándo, temporada]}}` de lo dado a mano (`dadas` de datos/insignias_a_mano.json: `{quien,
+    insignia, t}`), con la hora en que se dio. Sólo ids del catálogo; entre dos de la misma, la primera."""
+    out = {}
+    for x in dadas or []:
+        if not isinstance(x, dict):
+            continue
+        i, q, t = x.get('insignia'), x.get('quien'), str(x.get('t') or '')
+        try:
+            cuando = dt.datetime.strptime(t, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=dt.timezone.utc)
+        except ValueError:
+            continue
+        if i not in IDS or not q:
+            continue
+        ya = out.setdefault(q, {})
+        if i not in ya or t < ya[i][0]:
+            ya[i] = [t, temporada_de(cuando)]
+    return out
+
+
+def _a_mano(temporada_de, ruta=None):
+    try:
+        with io.open(ruta or A_MANO, encoding='utf-8') as f:
+            return de_a_mano((json.load(f) or {}).get('dadas'), temporada_de)
+    except (OSError, ValueError) as e:
+        print('   ⚠️ sin las insignias dadas a mano (%s)' % str(e)[:80])
+        return {}
 
 
 def anotar(registro, cumplen, ahora, temporada):
@@ -433,7 +473,11 @@ def _datos():
         print('   ⚠️ sin la escalera (%s)' % str(e)[:80])
     # 🌅 y las de la página: el día 7 de la bienvenida y los hitos de la racha, del objeto
     pag = _pagina(MU.temporada_actual)
-    return (pool, mw, reyes, duelos_g, clasicos_g, figuras, revelaciones, subieron, primera, plumas_oro, plumas, lg, esc, pag)
+    # ✋ y las que Dlx dio a mano desde el Dashboard (bot/a_mano.py): por el nombre del pool si está, como las demás
+    mano = {}
+    for n, ids in _a_mano(MU.temporada_actual).items():
+        mano.setdefault(raw_de(n) or n, {}).update(ids)
+    return (pool, mw, reyes, duelos_g, clasicos_g, figuras, revelaciones, subieron, primera, plumas_oro, plumas, lg, esc, pag, mano)
 
 
 def _ligas(raw_de):
@@ -494,9 +538,10 @@ def correr(ahora=None, aplicar=False):
         c.setdefault(real(raw) or raw, set()).update(ids)
     nuevas = anotar(registro, c, ahora, MU.temporada_actual(ahora))
     cuando = ahora.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-    # 🪜 la escalera y 🌅 las de la página, con la fecha en que se ganaron
+    # 🪜 la escalera, 🌅 las de la página y ✋ las dadas a mano, con la fecha en que se ganaron
     con_fecha_de_escalera(registro, datos[12], real, cuando)
     con_fecha_de_escalera(registro, datos[13], real, cuando)
+    con_fecha_de_escalera(registro, datos[14], real, cuando)
     if aplicar:
         with io.open(SALIDA, 'w', encoding='utf-8') as f:
             json.dump({'_leeme': 'Las insignias de cada uno: {id: [cuándo, temporada]}. Las anota '
@@ -593,6 +638,19 @@ def _self_check():
     con_fecha_de_escalera(rp, pg, lambda n: n, '2026-09-27T18:00:00Z')
     ok(rp['Ana']['racha14'] == ['2026-10-23T15:00:00Z', 't1'] and anotar(rp, cp, t0, 't1') == 0,
        'y quedan con la hora en que se llegó (no la de la corrida), una sola vez')
+    # ✋ las dadas a mano desde el Dashboard (bot/a_mano.py): cualquiera del catálogo, sin pedir el pool, con su hora
+    dm = de_a_mano([{'quien': 'Eva', 'insignia': 'campeon', 't': '2026-12-01T20:12:00Z'},
+                    {'quien': 'Eva', 'insignia': 'campeon', 't': '2026-12-01T21:00:00Z'},
+                    {'quien': 'Eva', 'insignia': 'inventada', 't': '2026-12-01T20:12:00Z'},
+                    {'quien': '', 'insignia': 'debut', 't': '2026-12-01T20:12:00Z'}, {'quien': 'Fer', 'insignia': 'debut', 't': 'ayer'}, 'basura'],
+                   lambda d: 't1')
+    cm = cumple(pool, a_mano=dict(dm, Cid={'mes_sv_rapero': ['2026-12-01T20:12:00Z', 't1']}))
+    rm = {}
+    anotar(rm, cm, t0, 't1')
+    con_fecha_de_escalera(rm, dm, lambda n: n, '2026-09-27T18:00:00Z')
+    ok(dm == {'Eva': {'campeon': ['2026-12-01T20:12:00Z', 't1']}} and cm.get('Eva') == {'campeon'} and cm.get('Cid') == {'mes_sv_rapero'}
+       and rm['Eva']['campeon'] == ['2026-12-01T20:12:00Z', 't1'] and anotar(rm, cm, t0, 't1') == 0,
+       'las dadas a mano: del catálogo, a quien no está en el pool también, con la hora en que se dio, una sola vez')
     ok(all(i in IDS for i in DE_LA_PAGINA) and len({c[1] for c in CATALOGO if c[0] in DE_LA_PAGINA}) == 3
        and not ({c[1] for c in CATALOGO if c[0] in DE_LA_PAGINA} & {c[1] for c in CATALOGO if c[0] not in DE_LA_PAGINA}),
        'las tres de la página están en el catálogo, con emojis que no usa ninguna otra')

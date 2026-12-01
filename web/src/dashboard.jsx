@@ -890,7 +890,7 @@ const ORIGEN_PDT = { ap: 'apuestas', precio: 'precios por cabeza', semana: 'prem
   mis: 'misiones', caza: 'cazas', mes: 'MES AWARDS', comp: 'Competencias', promo: 'promos', salon: 'Salón',
   // los que salían con su código (12/11/2026, mirándolo con Dlx): «deb», «promox», «pase»
   pase: 'Pase de rapero', 'pase-premium': 'Pase premium', deb: 'reto del debut', wr: 'Writing Challenge',
-  promox: 'una semana más de promo' };
+  promox: 'una semana más de promo', mano: 'a mano (Dashboard)' };
 function Economia({ e, liga }) {
   // 👤 los perfiles, para nombrar a quien no está en la tabla (18/11/2026: salía la clave cruda)
   usePerfiles();
@@ -4359,6 +4359,171 @@ function Decisiones({ dec, alCambiar, liga }) {
   );
 }
 
+// ── ✋ «A MANO» (01/12/2026). Dlx: «no quiero commitear… hacer todo eso de action github que es cada 30 m, para agregar
+// un par de cosas… algo que añadamos manualmente cosas nuevas sin la necesidad de activar todo ese sistema»; eligió la
+// A, un panel acá, SÓLO SUYO (el objeto lo manda sólo al owner: `a_mano` de `panelDueno()`). Se elige qué hacer, a
+// quién, el motivo, y «Guardar» con dos toques. Los Puntos de Tienda se dan al toque (viven en el objeto); lo demás vive
+// en datos/ y lo aplica el ciclo en su próxima vuelta, solo, sin que nadie commitee (`bot/a_mano.py`, paso 2d). Abajo,
+// cada pedido con su estado: espera al ciclo → aplicado (con la hora en ET) o no se pudo (con el motivo)
+const AM_TIPOS = [['pdt', 'Dar Puntos de Tienda', 'Se suman al toque y le llega a su campana.'],
+  ['insignia', 'Dar una insignia', 'Lo anota el ciclo en su próxima vuelta; se ve en su perfil una vuelta después.'],
+  ['pais', 'Cambiar el país', 'El ciclo lo cambia en la Lista en su próxima vuelta: el país y la bandera de su nombre.'],
+  ['renombrar', 'Cambiar el nombre', 'El ciclo lo cambia en la Lista en su próxima vuelta, con la bandera de su país.'],
+  ['mes', 'Sumar un ganador a los MES AWARDS', 'A un premio de servidor ya cerrado. El que ganó lo conserva; el nuevo cobra su premio.']];
+const AM_CAT = { rapero: 'Rapero del mes', revelacion: 'Revelación del mes', staff: 'Staff del mes' };
+const AM_EST = { pendiente: ['ESPERA AL CICLO', 'ojo'], aplicado: ['APLICADO', 'ok'], error: ['NO SE PUDO', 'mal'], cancelado: ['CANCELADO', ''] };
+const AM_MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const mesLargo = (m) => { const [a, b] = String(m || '').split('-'); return (AM_MES[Number(b) - 1] || m) + ' ' + (a || ''); };
+const _amET = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', day: 'numeric', month: 'numeric', hour: 'numeric', minute: '2-digit' });
+//: `1/12 3:12 PM ET`: el día y la hora en el este, siempre (la regla de NOVEDADES)
+function horaAM(t) {
+  if (!t) return '';
+  const p = Object.fromEntries(_amET.formatToParts(new Date(t)).map((x) => [x.type, x.value]));
+  return p.day + '/' + p.month + ' ' + p.hour + ':' + p.minute + ' ' + (p.dayPeriod || '') + ' ET';
+}
+//: una clave por «Guardar»: si se toca dos veces o se reintenta, el objeto no lo pide dos veces
+const claveAM = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+async function pedirAMano(cuerpo) {
+  const r = await fetch('/api/avisos/dueno/a-mano', { method: 'POST', credentials: 'same-origin',
+    headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error(r.status === 401 ? 'la sesión venció: entra de nuevo' : j.error || String(r.status));
+  return j;
+}
+function resumenAM(x, ins, paises) {
+  const d = x.datos || {};
+  const n = d.n || 'alguien';
+  if (x.tipo === 'pdt') return num(d.cantidad || 0) + ' Puntos de Tienda a ' + n;
+  if (x.tipo === 'insignia') { const i = ins.find((c) => c[0] === d.insignia); return 'La insignia ' + (i ? i[1] + ' ' + i[2] : d.insignia) + ' a ' + n; }
+  if (x.tipo === 'pais') { const p = paises.find((c) => c[0] === d.cc); return n + ' pasa a ' + (p ? p[1] : String(d.cc || '').toUpperCase()); }
+  if (x.tipo === 'renombrar') return n + ' pasa a llamarse ' + d.nuevo;
+  if (x.tipo === 'mes') return n + ' también gana ' + (AM_CAT[d.cat] || d.cat) + ' de ' + d.sv + ' (' + mesLargo(d.mes) + ')';
+  return x.tipo;
+}
+function AMano({ A, dir, liga, alCambiar }) {
+  const x = A || {};
+  const [tipo, setTipo] = useState('pdt');
+  const [busca, setBusca] = useState('');
+  const [sel, setSel] = useState(null);
+  const [f, setF0] = useState({ cantidad: '', motivo: '', insignia: '', cc: '', nuevo: '', premio: '' });
+  const setF = (k, v) => setF0((y) => Object.assign({}, y, { [k]: v }));
+  const [clave, setClave] = useState(claveAM);
+  const [ocup, setOcup] = useState(false);
+  const [msg, setMsg] = useState('');
+  const cat = ((liga && liga.d) || {}).insignias || [];
+  const ins = (x.insignias || []).length ? cat.filter((c) => x.insignias.includes(c[0])) : cat;
+  const paises = x.paises || [];
+  const premios = (x.mes || []).flatMap(([m, sv, cs]) => (cs || []).map((c) => [m + '|' + sv + '|' + c, mesLargo(m) + ' · ' + siglaDe(sv) + ' · ' + (AM_CAT[c] || c)]));
+  const q = normN(busca);
+  const hallados = q.length >= 2 ? dir.filter((p) => normN(p[1]).includes(q)).slice(0, 8) : [];
+  const p = sel && dir.find((y) => y[2] === sel);
+  const cant = Number(f.cantidad);
+  const nuevo = f.nuevo.replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').trim();
+  const falta = !p ? 'Elige a alguien de la Lista.'
+    : tipo === 'pdt' && !(Number.isInteger(cant) && cant >= 1 && cant <= ((x.topes || {}).pdt || 100000)) ? 'La cantidad va de 1 a ' + num((x.topes || {}).pdt || 100000) + '.'
+      : tipo === 'insignia' && !f.insignia ? 'Elige la insignia.'
+        : tipo === 'pais' && !f.cc ? 'Elige el país.'
+          : tipo === 'renombrar' && nuevo.length < 2 ? 'Escribe el nombre nuevo.'
+            : tipo === 'mes' && !f.premio ? 'Elige el premio.'
+              : f.motivo.trim().length < 3 ? 'Escribe el motivo: queda anotado.' : '';
+  const previa = p && !falta ? resumenAM({ tipo, datos: { n: p[1], cantidad: cant, insignia: f.insignia, cc: f.cc, nuevo,
+    mes: f.premio.split('|')[0], sv: f.premio.split('|')[1], cat: f.premio.split('|')[2] } }, ins, paises) : '';
+  const guardar = async () => {
+    setOcup(true); setMsg('');
+    const [mes, sv, ct] = f.premio.split('|');
+    try {
+      const j = await pedirAMano({ op: 'crear', tipo, id: p[2], motivo: f.motivo, clave, cantidad: cant, insignia: f.insignia, cc: f.cc, nuevo, mes, sv, cat: ct });
+      if (j.a_mano && alCambiar) alCambiar(j.a_mano);
+      setMsg(tipo === 'pdt' ? '✅ Listo: ya los tiene.' : '✅ Guardado: lo aplica el ciclo en su próxima vuelta.');
+      setF0((y) => Object.assign({}, y, { cantidad: '', motivo: '', nuevo: '' }));
+      setClave(claveAM());
+    } catch (e) { setMsg('No se pudo: ' + e.message); }
+    setOcup(false);
+  };
+  const cancelar = async (cual) => {
+    setOcup(true); setMsg('');
+    try { const j = await pedirAMano({ op: 'cancelar', cual }); if (j.a_mano && alCambiar) alCambiar(j.a_mano); setMsg('Cancelado.'); } catch (e) { setMsg('No se pudo: ' + e.message); }
+    setOcup(false);
+  };
+  const T = AM_TIPOS.find((t) => t[0] === tipo) || AM_TIPOS[0];
+  return (
+    <div className="db-am">
+      <div className="db-opc db-am-tipos" role="group" aria-label="Qué hacer">{AM_TIPOS.map(([k, t]) => (
+        <button key={k} type="button" className={tipo === k ? 'on' : ''} aria-pressed={tipo === k} onClick={() => { setTipo(k); setMsg(''); }}>{t}</button>))}</div>
+      <p className="db-tx">{T[2]}</p>
+      <div className="db-rep-form">
+        <label className="db-campo"><span>A quién</span>
+          <input type="search" className="db-sel" value={busca} placeholder="busca su nombre en la Lista" onChange={(e) => setBusca(e.target.value)} /></label>
+        {hallados.length ? <div className="db-opc">{hallados.map((y) => (
+          <button key={y[2]} type="button" className={sel === y[2] ? 'on' : ''} onClick={() => setSel(y[2])}>{y[1]}</button>))}</div>
+          : q.length >= 2 ? <small>No hay nadie así en la Lista con Discord.</small> : null}
+        {!dir.length ? <small>El ciclo todavía no mandó la lista de la gente: aparece en su próxima vuelta.</small> : null}
+        {p ? <span className="db-rep-p">{p[1]}{p[0] ? <> · <a href={'#/r/' + p[0]}>su perfil</a></> : null}</span> : null}
+        {tipo === 'pdt' ? (
+          <label className="db-campo"><span>Cuántos<small>de 1 a {num((x.topes || {}).pdt || 100000)}</small></span>
+            <input type="number" inputMode="numeric" min="1" max={(x.topes || {}).pdt || 100000} step="1" className="db-sel" value={f.cantidad}
+              onChange={(e) => setF('cantidad', e.target.value)} /></label>
+        ) : tipo === 'insignia' ? (
+          <label className="db-campo"><span>La insignia</span>
+            <select className="db-sel" value={f.insignia} onChange={(e) => setF('insignia', e.target.value)}>
+              <option value="">Elige una…</option>
+              {ins.map((c) => <option key={c[0]} value={c[0]}>{c[1] + ' ' + c[2]}</option>)}
+            </select></label>
+        ) : tipo === 'pais' ? (
+          paises.length ? (
+            <label className="db-campo"><span>El país</span>
+              <select className="db-sel" value={f.cc} onChange={(e) => setF('cc', e.target.value)}>
+                <option value="">Elige uno…</option>
+                {paises.map(([c, n]) => <option key={c} value={c}>{n}</option>)}
+              </select></label>
+          ) : <small>Los países llegan con la próxima vuelta del ciclo.</small>
+        ) : tipo === 'renombrar' ? (
+          <>
+            <label className="db-campo"><span>El nombre nuevo<small>sin bandera: lleva la de su país</small></span>
+              <input type="text" className="db-sel" maxLength={40} value={f.nuevo} onChange={(e) => setF('nuevo', e.target.value)} /></label>
+            <p className="db-am-ojo"><b>Ojo:</b> cambia su clave, o sea el link de su perfil. Lo suyo lo sigue solo (Most Wanted, rango,
+              insignias, TAGs y ELO) y el nombre viejo queda como alias, así las llaves que lo escriban caen en la misma persona. Los premios
+              ya cobrados de los MES AWARDS no se tocan.</p>
+          </>
+        ) : (
+          premios.length ? (
+            <label className="db-campo"><span>El premio</span>
+              <select className="db-sel" value={f.premio} onChange={(e) => setF('premio', e.target.value)}>
+                <option value="">Elige uno…</option>
+                {premios.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+              </select></label>
+          ) : <small>Los premios cerrados llegan con la próxima vuelta del ciclo.</small>
+        )}
+        <label className="db-campo"><span>Motivo<small>queda anotado{tipo === 'pdt' ? ' y le llega con el aviso' : ''}</small></span>
+          <input type="text" className="db-sel" maxLength={200} value={f.motivo} placeholder="por qué" onChange={(e) => setF('motivo', e.target.value)} /></label>
+        <p className="db-am-previa" aria-live="polite">{previa ? previa + '.' : falta}</p>
+        <div className="db-am-btns">
+          <DosToques className="btn verde chico" disabled={ocup || !!falta} confirmar="Toca de nuevo para guardarlo" onClick={guardar}>Guardar</DosToques>
+        </div>
+        {msg ? <small role="status">{msg}</small> : null}
+      </div>
+      <p className="db-tx">{x.ciclo ? 'El ciclo pasó por acá ' + hace(x.ciclo) + ' (' + horaAM(x.ciclo) + ').' : 'El ciclo todavía no pasó por acá.'}</p>
+      {(x.pedidos || []).length ? (
+        <ul className="db-am-l" aria-label="Lo pedido">{x.pedidos.map((y) => {
+          const [et, cl] = AM_EST[y.estado] || [y.estado, ''];
+          return (
+            <li key={y.id}>
+              <div className="db-am-q"><b>{resumenAM(y, cat, paises)}</b>
+                <small>{(y.datos || {}).motivo ? '«' + y.datos.motivo + '» · ' : ''}pedido {horaAM(y.creado)}
+                  {y.estado === 'aplicado' && y.aplicado ? ' · aplicado ' + horaAM(y.aplicado) : ''}</small>
+                {y.error ? <small className="db-am-err">{y.error}</small> : null}</div>
+              <span className="db-am-e">
+                <span className={'db-chip ' + cl}>{et}</span>
+                {y.estado === 'pendiente' ? <DosToques className="dz-lnk" disabled={ocup} confirmar="Toca de nuevo para cancelarlo" onClick={() => cancelar(y.id)}>Cancelar</DosToques> : null}
+              </span>
+            </li>
+          );
+        })}</ul>
+      ) : <p className="db-tx">Todavía no pediste nada a mano.</p>}
+    </div>
+  );
+}
+
 // ── 🧭 EL DASHBOARD, POR ÁREAS (25/10/2026). Dlx: «quisiera que lo remakees completamente… siento que está todo tirado
 // pero no necesariamente organizado», y a la maqueta (artifact 9W34gdd8BspxH3A5QyDLxj), «una mezcla… de A el lado
 // izquierdo, de B que aparece lo prioritario primero, en cuadrados». Siete áreas en la barra de la izquierda (arriba en el
@@ -4379,6 +4544,8 @@ const AREAS = [
   // 🎛️ ROLES, SU PROPIA COLUMNA (Dlx, 11/11/2026: «agrega una nueva columna que diga roles de dashboard, así para navegar
   // de mejor forma el dashboard y dar roles, quitar»): quién tiene uno, qué puede cada uno, y darlos o sacarlos
   ['roles', 'Roles', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M3 21v-1a6 6 0 0 1 12 0v1M17 11l2 2 4-4'],
+  // ✋ «A MANO» (01/12/2026): dar Puntos, una insignia, cambiar país o nombre, sumar un ganador. Sólo el owner
+  ['amano', 'A mano', 'M4 4h16v16H4zM12 8v8M8 12h8'],
 ];
 // 🗂️ LAS NUEVE ÁREAS EN TRES GRUPOS CON NOMBRE (21/11/2026, la maqueta «Mods y paneles», Dlx: «para los dashboard me
 // gustan los tableros»). En la compu, la barra de la izquierda con el nombre de cada grupo; en el teléfono, un solo botón
@@ -4386,7 +4553,7 @@ const AREAS = [
 // lo siguen usando Ctrl+K y `lg:db-area`
 const GRUPOS_AREA = [
   ['Hoy', ['resumen', 'pendientes', 'salud']],
-  ['La Liga', ['servidores', 'control', 'roles']],
+  ['La Liga', ['servidores', 'control', 'roles', 'amano']],
   ['La página', ['web', 'numeros', 'historial']],
 ];
 // 🎨 la tinta que se lee sobre el color de un servidor (sale del payload): negra sobre los claros, blanca sobre el resto
@@ -4427,6 +4594,7 @@ const msDe = (t) => (typeof t === 'number' ? t : Date.parse(t || '') || 0);
 
 // 🔎 LO QUE ENCUENTRA «BUSCAR» (Ctrl+K): cada ajuste y cada lugar, con el área donde vive y el ancla a la que baja
 const BUSCABLES = [
+  ['A mano: dar Puntos, una insignia, cambiar país o nombre', 'amano', 'am-nuevo'],
   ['La campana (pausar los avisos)', 'web', 'aj-campana'], ['El sorteo del premium', 'web', 'aj-sorteo'], ['Eventos de estilo (marcar un evento de DRA)', 'web', 'aj-estilos'],
   ['Aviso arriba de la página', 'web', 'aj-aviso'], ['El bot en vivo', 'web', 'aj-vivo'], ['Cada cuánto habla el bot en vivo', 'web', 'aj-ritmo'],
   ['Horario de silencio', 'web', 'aj-silencio'], ['Las apuestas', 'web', 'aj-apuestas'], ['El aviso de cada evento', 'web', 'aj-avisos'],
@@ -6150,7 +6318,9 @@ export function Dashboard({ dc, liga }) {
   const verSub = { quien: ve('decidir'), llaves: ve('reportes') || ve('reportes_cerrar'), imagenes: ve('fondos'), videos: ve('videos') || ve('fondos'), pedidos: ve('reportes_cerrar') };
   const visibles = { resumen: true, pendientes: Object.values(verSub).some(Boolean), servidores: ve('ajustes'), web: ve('ajustes'),
     numeros: ve('ajustes'), salud: ve('ajustes'), historial: ve('ajustes'), roles: ve('roles'),
-    control: ve('reportes') || ve('ajustes') || ve('fondos') };
+    control: ve('reportes') || ve('ajustes') || ve('fondos'),
+    // ✋ sólo si el objeto lo mandó: lo manda sólo al owner (un Worker de antes no lo trae, y el área no aparece)
+    amano: !!d.a_mano };
   const areaV = visibles[area] ? area : 'resumen';
   const subV = verSub[sub] ? sub : (SUBP.find(([k]) => verSub[k] && nSub0(k)) || SUBP.find(([k]) => verSub[k]) || ['quien'])[0];
   // lo que espera algo de ti, por cola
@@ -6407,6 +6577,9 @@ export function Dashboard({ dc, liga }) {
           <FondosVistos fs={d.fondos_vistos || []} liga={liga} />) : null}
       </>
     );
+  } else if (areaV === 'amano') {
+    vista = sec('am-nuevo', 'HACER ALGO A MANO', 'sin commitear: los Puntos al toque, lo demás en la próxima vuelta del ciclo',
+      <AMano A={d.a_mano} dir={(d.roles || {}).dir || []} liga={liga} alCambiar={(y) => cambiarD({ a_mano: y })} />);
   } else if (areaV === 'roles') {
     vista = (
       <>
