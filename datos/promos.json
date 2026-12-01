@@ -468,24 +468,7 @@
 }
 ],
 "extra": {},
-"mano": [
-{
-"id": "m-5f2a6b0166a5",
-"o": "mano",
-"por": "Dlx",
-"t": "2026-11-24T08:45:56Z",
-"hasta": "2026-12-01T08:45:56Z",
-"sv": "",
-"quien": [
-"Dj Bootrax"
-],
-"url": "https://www.youtube.com/playlist?list=PLJuSY6CKY1sI",
-"plat": "yt",
-"tit": "ACHIMEGA 21 - DJ BOOTRAX",
-"de": "DJ Bootrax",
-"img": "https://i.ytimg.com/vi/qd0qqOEr9ic/hqdefault.jpg"
-}
-],
+"mano": [],
 "quitar": [],
 "oembed": {
 "https://youtu.be/5pS5zNptljY?si=Vnh9yyK62Agw9mby": {

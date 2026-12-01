@@ -23,7 +23,7 @@
   },
   "FFS": {
    "codigo": "whrjpJUfuz",
-   "usos": 10
+   "usos": 11
   },
   "DDF": {
    "codigo": "9jxbKT9Hfv",
@@ -65,6 +65,23 @@
   "CHZ": {
    "codigo": "35kjKdthJf",
    "usos": 2
+  },
+  "DW": {
+   "codigo": "nAZ8VvZvyJ",
+   "usos": 1
+  },
+  "WOF": {
+   "codigo": "qV7MKZM6sQ",
+   "usos": null,
+   "por_que": "el bot no puede ver sus invitaciones"
+  },
+  "UFLUC": {
+   "codigo": "WXbMDp64u6",
+   "usos": 3
+  },
+  "SGR": {
+   "codigo": "7ECfEuYumQ",
+   "usos": 3
   }
  }
 }

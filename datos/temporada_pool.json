@@ -22,7 +22,7 @@
   "srv": 9,
   "racha": 6,
   "racha_act": 1,
-  "score": 40.8,
+  "score": 40.6,
   "av": "",
   "ovr": 92,
   "o": 1,
@@ -67,7 +67,7 @@
   "srv": 2,
   "racha": 13,
   "racha_act": 3,
-  "score": 79.1,
+  "score": 78.3,
   "av": "",
   "ovr": 92,
   "o": 2,
@@ -78,7 +78,7 @@
    "busc": 6,
    "cab": 3,
    "dcor": true,
-   "dobles": 13,
+   "dobles": 12,
    "fcrew": true,
    "infalt": true,
    "perf": 2,
@@ -114,7 +114,7 @@
   "srv": 9,
   "racha": 5,
   "racha_act": 1,
-  "score": 40.3,
+  "score": 40.1,
   "av": "",
   "ovr": 81,
   "o": 3,
@@ -124,7 +124,7 @@
   "tg_t": {
    "busc": 5,
    "cab": 8,
-   "dobles": 25,
+   "dobles": 24,
    "elite": true,
    "fenix": 1,
    "infalt": true,
@@ -204,7 +204,7 @@
   "srv": 2,
   "racha": 9,
   "racha_act": 4,
-  "score": 76.2,
+  "score": 76.8,
   "av": "",
   "ovr": 81,
   "o": 5,
@@ -216,7 +216,7 @@
    "cab": 2,
    "cobro": 1,
    "dcor": true,
-   "dobles": 7,
+   "dobles": 5,
    "perf": 1,
    "relampago": true,
    "rey": true,
@@ -249,7 +249,7 @@
   "srv": 2,
   "racha": 6,
   "racha_act": 0,
-  "score": 45.2,
+  "score": 45.0,
   "av": "",
   "ovr": 78,
   "o": 6,
@@ -303,7 +303,7 @@
    "busc": 3,
    "cab": 1,
    "dcor": true,
-   "dobles": 6,
+   "dobles": 7,
    "infalt": true,
    "perf": 2,
    "podsem": true,
@@ -339,7 +339,7 @@
   "srv": 12,
   "racha": 3,
   "racha_act": 1,
-  "score": 51.9,
+  "score": 52.0,
   "av": "",
   "ovr": 75,
   "o": 8,
@@ -349,7 +349,7 @@
   "tg_t": {
    "busc": 3,
    "cab": 1,
-   "dobles": 18,
+   "dobles": 17,
    "infalt": true,
    "perf": 2,
    "relampago": true,
@@ -380,7 +380,7 @@
   "srv": 2,
   "racha": 5,
   "racha_act": 2,
-  "score": 45.8,
+  "score": 45.2,
   "av": "",
   "ovr": 75,
   "o": 9,
@@ -390,7 +390,7 @@
   "tg_t": {
    "busc": 2,
    "cab": 1,
-   "dobles": 10,
+   "dobles": 9,
    "fenix": 1,
    "perf": 2,
    "relampago": true,
@@ -423,7 +423,7 @@
   "srv": 7,
   "racha": 5,
   "racha_act": 5,
-  "score": 40.8,
+  "score": 40.5,
   "av": "",
   "ovr": 75,
   "o": 10,
@@ -867,7 +867,7 @@
   "caz": 1,
   "czd": 0,
   "sob": 0,
-  "mis": 11,
+  "mis": 12,
   "srv": 2,
   "racha": 3,
   "racha_act": 0,
@@ -879,7 +879,8 @@
   "total": 270,
   "rango": "A",
   "tg_t": {
-   "dobles": 11,
+   "dobles": 10,
+   "infalt": true,
    "perf": 1,
    "rey": true,
    "svc": 1,
@@ -990,7 +991,7 @@
   "srv": 3,
   "racha": 10,
   "racha_act": 0,
-  "score": 44.9,
+  "score": 45.1,
   "av": "",
   "ovr": 68,
   "o": 24,
@@ -999,7 +1000,7 @@
   "total": 270,
   "rango": "A",
   "tg_t": {
-   "dobles": 6,
+   "dobles": 5,
    "infalt": true,
    "perf": 2,
    "svc": 1,
@@ -1071,7 +1072,7 @@
   "srv": 7,
   "racha": 2,
   "racha_act": 0,
-  "score": 25.6,
+  "score": 25.3,
   "av": "",
   "ovr": 67,
   "o": 26,
@@ -1353,7 +1354,7 @@
   "srv": 6,
   "racha": 3,
   "racha_act": 0,
-  "score": 38.6,
+  "score": 38.2,
   "av": "",
   "ovr": 66,
   "o": 33,
@@ -1362,7 +1363,7 @@
   "rango": "B",
   "tg_t": {
    "dcor": true,
-   "dobles": 8,
+   "dobles": 7,
    "perf": 2,
    "relampago": true,
    "svc": 1,
@@ -1510,7 +1511,7 @@
   "srv": 7,
   "racha": 2,
   "racha_act": 1,
-  "score": 20.7,
+  "score": 20.0,
   "av": "",
   "ovr": 65,
   "o": 37,
@@ -1519,7 +1520,7 @@
   "rango": "B",
   "tg_t": {
    "cobro": 1,
-   "dobles": 13,
+   "dobles": 12,
    "infalt": true,
    "trios": 1
   }
@@ -1623,7 +1624,7 @@
   "srv": 6,
   "racha": 2,
   "racha_act": 0,
-  "score": 25.9,
+  "score": 24.4,
   "av": "",
   "ovr": 65,
   "o": 40,
@@ -1631,9 +1632,8 @@
   "total": 270,
   "rango": "B",
   "tg_t": {
-   "dobles": 9,
+   "dobles": 8,
    "infalt": true,
-   "relampago": true,
    "rev": 1,
    "svc": 2
   }
@@ -2044,11 +2044,11 @@
   "caz": 1,
   "czd": 1,
   "sob": 0,
-  "mis": 10,
+  "mis": 11,
   "srv": 1,
   "racha": 5,
   "racha_act": 0,
-  "score": 30.8,
+  "score": 31.3,
   "av": "",
   "ovr": 63,
   "o": 51,
@@ -2469,7 +2469,7 @@
   "srv": 7,
   "racha": 2,
   "racha_act": 0,
-  "score": 30.9,
+  "score": 30.4,
   "av": "",
   "ovr": 61,
   "o": 62,
@@ -2477,7 +2477,7 @@
   "total": 270,
   "rango": "B",
   "tg_t": {
-   "dobles": 6,
+   "dobles": 7,
    "infalt": true,
    "rev": 1,
    "svc": 1,
@@ -2669,7 +2669,7 @@
   "total": 270,
   "rango": "C",
   "tg_t": {
-   "dobles": 3,
+   "dobles": 2,
    "infalt": true,
    "rev": 1,
    "trios": 4
@@ -2991,7 +2991,7 @@
   "srv": 3,
   "racha": 2,
   "racha_act": 2,
-  "score": 29.0,
+  "score": 27.4,
   "av": "",
   "ovr": 59,
   "o": 76,
@@ -3002,7 +3002,6 @@
   "tg_t": {
    "busc": 1,
    "dobles": 3,
-   "relampago": true,
    "solo": 1,
    "svc": 1,
    "svtag": "campeon",
@@ -3183,7 +3182,7 @@
   "srv": 8,
   "racha": 1,
   "racha_act": 0,
-  "score": 13.1,
+  "score": 13.2,
   "av": "",
   "ovr": 58,
   "o": 81,
@@ -3699,7 +3698,7 @@
   "srv": 6,
   "racha": 1,
   "racha_act": 0,
-  "score": 15.8,
+  "score": 16.1,
   "av": "",
   "ovr": 56,
   "o": 95,
@@ -3707,7 +3706,7 @@
   "total": 270,
   "rango": "C",
   "tg_t": {
-   "dobles": 4
+   "dobles": 3
   }
  },
  {
@@ -3729,7 +3728,7 @@
   "caz": 0,
   "czd": 0,
   "sob": 0,
-  "mis": 4,
+  "mis": 5,
   "srv": 5,
   "racha": 1,
   "racha_act": 1,
@@ -3743,7 +3742,7 @@
   "tg_t": {
    "dobles": 7,
    "rev": 2,
-   "svc": 1
+   "svc": 2
   }
  },
  {
@@ -3765,7 +3764,7 @@
   "caz": 0,
   "czd": 0,
   "sob": 0,
-  "mis": 5,
+  "mis": 7,
   "srv": 4,
   "racha": 2,
   "racha_act": 0,
@@ -3778,7 +3777,7 @@
   "total": 270,
   "rango": "C",
   "tg_t": {
-   "dobles": 2,
+   "dobles": 3,
    "rev": 2,
    "svc": 1,
    "trios": 3
@@ -4679,7 +4678,7 @@
   "rango": "D",
   "tg_t": {
    "busc": 1,
-   "dobles": 4,
+   "dobles": 5,
    "fcrew": true,
    "rev": 1
   }
@@ -9196,7 +9195,8 @@
   "tg_t": {
    "dcor": true,
    "reciente": true,
-   "svc": 1
+   "svc": 1,
+   "svtag": "campeon"
   }
  },
  {
@@ -10857,7 +10857,7 @@
   "caz": 0,
   "czd": 0,
   "sob": 0,
-  "mis": 1,
+  "mis": 0,
   "srv": 1,
   "racha": 1,
   "racha_act": 1,
@@ -10868,10 +10868,7 @@
   "pos": 403,
   "fc": true,
   "total": 270,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "MauzzitoEmeces",
@@ -10939,7 +10936,9 @@
   "total": 270,
   "rango": "E",
   "tg_t": {
-   "cohete": true
+   "cohete": true,
+   "svc": 1,
+   "svtag": "campeon"
   }
  },
  {
@@ -12328,7 +12327,7 @@
   "caz": 0,
   "czd": 0,
   "sob": 0,
-  "mis": 1,
+  "mis": 0,
   "srv": 1,
   "racha": 1,
   "racha_act": 0,
@@ -12339,10 +12338,7 @@
   "pos": 431,
   "fc": true,
   "total": 270,
-  "rango": "E",
-  "tg_t": {
-   "dobles": 1
-  }
+  "rango": "E"
  },
  {
   "full": "Leandro Katana",
@@ -12363,7 +12359,7 @@
   "caz": 0,
   "czd": 0,
   "sob": 0,
-  "mis": 1,
+  "mis": 0,
   "srv": 1,
   "racha": 1,
   "racha_act": 0,
@@ -12374,10 +12370,7 @@
   "pos": 432,
   "fc": true,
   "total": 270,
-  "rango": "E",
-  "tg_t": {
-   "dobles": 1
-  }
+  "rango": "E"
  },
  {
   "full": "TheOg",
@@ -12823,7 +12816,7 @@
   "caz": 0,
   "czd": 0,
   "sob": 0,
-  "mis": 1,
+  "mis": 2,
   "srv": 3,
   "racha": 0,
   "racha_act": 0,
@@ -13573,7 +13566,7 @@
   "caz": 0,
   "czd": 0,
   "sob": 0,
-  "mis": 1,
+  "mis": 0,
   "srv": 1,
   "racha": 1,
   "racha_act": 1,
@@ -13584,11 +13577,7 @@
   "pos": 458,
   "fc": true,
   "total": 270,
-  "rango": "E",
-  "tg_t": {
-   "dcor": true,
-   "svc": 1
-  }
+  "rango": "E"
  },
  {
   "full": "Cabece",
@@ -14415,7 +14404,7 @@
   "caz": 0,
   "czd": 0,
   "sob": 0,
-  "mis": 1,
+  "mis": 0,
   "srv": 1,
   "racha": 1,
   "racha_act": 1,
@@ -17908,7 +17897,7 @@
   "caz": 0,
   "czd": 0,
   "sob": 0,
-  "mis": 1,
+  "mis": 0,
   "srv": 1,
   "racha": 1,
   "racha_act": 1,
@@ -17919,10 +17908,7 @@
   "pos": 569,
   "fc": true,
   "total": 270,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "_Mateo",
@@ -23410,7 +23396,7 @@
   "cc": "pe",
   "sv": "WOF",
   "crew": "",
-  "discord_id": "",
+  "discord_id": "1132409337491488779",
   "verificado": false,
   "pts": 2750,
   "ev": 1,
@@ -31170,7 +31156,7 @@
   "caz": 0,
   "czd": 0,
   "sob": 0,
-  "mis": 0,
+  "mis": 1,
   "srv": 1,
   "racha": 0,
   "racha_act": 0,

@@ -10,9 +10,39 @@
   "esperan": 35,
   "esperan_campeon": 23
  },
- "cuando": "2026-12-01T14:59:21Z",
- "permisos": {},
- "permisos_cuando": "",
+ "cuando": "2026-12-01T16:34:33Z",
+ "permisos": {
+  "ACAD": [
+   "Gestionar apodos (el puesto en el apodo)",
+   "Gestionar servidor (contar quién entra por la invitación)"
+  ],
+  "CEU": [
+   "Gestionar apodos (el puesto en el apodo)",
+   "Gestionar servidor (contar quién entra por la invitación)"
+  ],
+  "CH": [
+   "Gestionar apodos (el puesto en el apodo)",
+   "Gestionar servidor (contar quién entra por la invitación)"
+  ],
+  "FRZ": [
+   "Gestionar servidor (contar quién entra por la invitación)"
+  ],
+  "FVS": [
+   "Gestionar apodos (el puesto en el apodo)",
+   "Gestionar servidor (contar quién entra por la invitación)",
+   "Enviar mensajes (las preguntas al organizador, el bot en vivo)",
+   "Leer el historial (las llaves y los veredictos)"
+  ],
+  "LKR": [
+   "Gestionar apodos (el puesto en el apodo)",
+   "Gestionar servidor (contar quién entra por la invitación)"
+  ],
+  "WOF": [
+   "Gestionar apodos (el puesto en el apodo)",
+   "Gestionar servidor (contar quién entra por la invitación)"
+  ]
+ },
+ "permisos_cuando": "2026-12-01T16:34:33Z",
  "semanas": [
   {
    "abierta": 3,
@@ -433,7 +463,7 @@
    "en_curso": false,
    "esperan": 4,
    "esperan_campeon": 4,
-   "eventos": 30,
+   "eventos": 29,
    "finales": {
     "cont": 4,
     "nopub": 5,
@@ -446,7 +476,7 @@
    "recalculados": 1,
    "reglas": 5,
    "sin_campeon": 3,
-   "solo": 10,
+   "solo": 9,
    "sv": {
     "ACAD": {
      "abierta": 1,
@@ -495,12 +525,12 @@
     },
     "FFA": {
      "abierta": 0,
-     "eventos": 10,
+     "eventos": 9,
      "nopub": 0,
      "org": 0,
      "persona": 1,
      "reglas": 4,
-     "solo": 5
+     "solo": 4
     },
     "LKR": {
      "abierta": 0,
@@ -551,9 +581,9 @@
    "hasta": "2026-11-16",
    "no_cuenta": 2,
    "org": 1,
-   "persona": 5,
+   "persona": 6,
    "recalculados": 0,
-   "reglas": 6,
+   "reglas": 5,
    "sin_campeon": 0,
    "solo": 17,
    "sv": {
@@ -670,8 +700,8 @@
      "eventos": 5,
      "nopub": 0,
      "org": 0,
-     "persona": 0,
-     "reglas": 1,
+     "persona": 1,
+     "reglas": 0,
      "solo": 0
     }
    }
@@ -687,7 +717,7 @@
    "en_curso": false,
    "esperan": 6,
    "esperan_campeon": 4,
-   "eventos": 24,
+   "eventos": 23,
    "finales": {
     "cont": 3,
     "nopub": 5,
@@ -700,7 +730,7 @@
    "recalculados": 1,
    "reglas": 2,
    "sin_campeon": 0,
-   "solo": 11,
+   "solo": 10,
    "sv": {
     "CH": {
      "abierta": 0,
@@ -740,12 +770,12 @@
     },
     "FFA": {
      "abierta": 1,
-     "eventos": 6,
+     "eventos": 5,
      "nopub": 0,
      "org": 0,
      "persona": 0,
      "reglas": 1,
-     "solo": 4
+     "solo": 3
     },
     "LKR": {
      "abierta": 1,

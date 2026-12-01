@@ -34926,6 +34926,14 @@
      ],
      [
       [
+       "Sin Limites, Vilca",
+       "OKAM, .SosaATR"
+      ],
+      "",
+      "cobra: Sin límites 🇵🇪 + Vilca🇵🇪; cobra: okam🇨🇷 + .SosaATR; nadie siguió: ✅ Decidir"
+     ],
+     [
+      [
        "Millonari-O 🇵🇾 + Last 🇺🇾",
        "Lrs🇦🇷 + Artezzy 🇵🇪"
       ],
@@ -34936,14 +34944,6 @@
       [
        "Revo🇻🇪 + xubaru🇻🇪",
        "Scot 🇵🇪 - Sosa 🇺🇾 + mientras"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
-     ],
-     [
-      [
-       "Sin límites 🇵🇪 + Vilca🇵🇪",
-       "okam🇨🇷 + sosa🇺🇾"
       ],
       "",
       "sin ganador: espera en ✅ Decidir"
@@ -35029,7 +35029,17 @@
     1250
    ],
    [
+    "Sin Limites",
+    "Cuartos",
+    1250
+   ],
+   [
     "Tayo",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Vilca",
     "Cuartos",
     1250
    ]
@@ -49440,10 +49450,10 @@
      ],
      [
       [
-       "Vilca, Vilca",
+       "Vilca, DANU",
        "Nobu, NIT NATION"
       ],
-      "Vilca, Vilca",
+      "Vilca, DANU",
       ""
      ],
      [
@@ -49506,10 +49516,10 @@
      ],
      [
       [
-       "Vilca, Vilca",
+       "Vilca, DANU",
        "CrisZJ, NXUZ"
       ],
-      "Vilca, Vilca",
+      "Vilca, DANU",
       ""
      ],
      [
@@ -49536,7 +49546,7 @@
      [
       [
        "AbrahamH, Chop",
-       "Vilca, Vilca"
+       "Vilca, DANU"
       ],
       "AbrahamH, Chop",
       ""
@@ -49569,11 +49579,6 @@
   "sv": "DDS",
   "tabla": [
    [
-    "Vilca",
-    "Semifinal",
-    5250
-   ],
-   [
     "SOL",
     "Campeón",
     5000
@@ -49599,7 +49604,17 @@
     2625
    ],
    [
+    "DANU",
+    "Semifinal",
+    2625
+   ],
+   [
     "MCO",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Vilca",
     "Semifinal",
     2625
    ],
@@ -63050,152 +63065,6 @@
    "v": 1
   }
  },
- "680": {
-  "dia": "2026-11-08",
-  "escala": "8-15",
-  "fecha": "08/11",
-  "links": [
-   "https://discord.com/channels/1468472442925092958/1487207377601040516/1569207613508419615"
-  ],
-  "n": 680,
-  "nombre": "qcyo rapeen 12",
-  "participantes": 11,
-  "rondas": [
-   {
-    "b": [
-     [
-      [
-       "PRAISERIZA",
-       "MCO"
-      ],
-      "PRAISERIZA",
-      ""
-     ],
-     [
-      [
-       "Tam, Provenza",
-       "Lvel 🇻🇪"
-      ],
-      "Tam, Provenza",
-      ""
-     ],
-     [
-      [
-       "Oasis",
-       "crakero"
-      ],
-      "Oasis",
-      ""
-     ],
-     [
-      [
-       "Leandro Katana, akasha🇦🇷",
-       "Six, Paria"
-      ],
-      "Leandro Katana, akasha🇦🇷",
-      "Drafteado: six🇦🇷"
-     ]
-    ],
-    "r": "Cuartos"
-   },
-   {
-    "b": [
-     [
-      [
-       "PRAISERIZA",
-       "Tam, Provenza"
-      ],
-      "PRAISERIZA",
-      ""
-     ],
-     [
-      [
-       "Oasis",
-       "Leandro Katana, akasha🇦🇷, Six"
-      ],
-      "Oasis",
-      ""
-     ]
-    ],
-    "r": "Semifinales"
-   },
-   {
-    "b": [
-     [
-      [
-       "Oasis",
-       "PRAISERIZA"
-      ],
-      "Oasis",
-      ""
-     ]
-    ],
-    "r": "Final"
-   }
-  ],
-  "sv": "FFA",
-  "tabla": [
-   [
-    "Oasis",
-    "Campeón",
-    7500
-   ],
-   [
-    "PRAISERIZA",
-    "Subcampeón",
-    5000
-   ],
-   [
-    "Six",
-    "Semifinal",
-    2166
-   ],
-   [
-    "Lvel 🇻🇪",
-    "Cuartos",
-    2000
-   ],
-   [
-    "MCO",
-    "Cuartos",
-    2000
-   ],
-   [
-    "crakero",
-    "Cuartos",
-    2000
-   ],
-   [
-    "Provenza",
-    "Semifinal",
-    1750
-   ],
-   [
-    "Tam",
-    "Semifinal",
-    1750
-   ],
-   [
-    "Leandro Katana",
-    "Semifinal",
-    1166
-   ],
-   [
-    "akasha🇦🇷",
-    "Semifinal",
-    1166
-   ],
-   [
-    "Paria",
-    "Cuartos",
-    1000
-   ]
-  ],
-  "ver": {
-   "min": 108,
-   "v": 1
-  }
- },
  "681": {
   "dia": "2026-11-23",
   "escala": "16+",
@@ -63232,11 +63101,11 @@
      [
       [
        "Erian, Geoka, Agus",
-       "Funk🇦🇷",
+       "Provenza",
        "Player"
       ],
-      "Erian, Geoka, Agus, Funk🇦🇷",
-      "triple (3 bandas, pasan 2); también pasa: Funk🇦🇷"
+      "Erian, Geoka, Agus, Provenza",
+      "triple (3 bandas, pasan 2); también pasa: Provenza"
      ],
      [
       [
@@ -63265,10 +63134,10 @@
      ],
      [
       [
-       "Funk🇦🇷, Funk🇦🇷, Gian",
+       "Provenza, Tenor, Gian",
        "Andres, Snow"
       ],
-      "Funk🇦🇷, Funk🇦🇷, Gian",
+      "Provenza, Tenor, Gian",
       ""
      ],
      [
@@ -63294,10 +63163,10 @@
     "b": [
      [
       [
-       "Funk🇦🇷, Funk🇦🇷, BLITZ",
+       "Provenza, Tenor, BLITZ",
        "Soulb"
       ],
-      "Funk🇦🇷, Funk🇦🇷, BLITZ",
+      "Provenza, Tenor, BLITZ",
       ""
      ]
     ],
@@ -63308,7 +63177,7 @@
      [
       [
        "Oasis, Over",
-       "Funk🇦🇷, Funk🇦🇷, BLITZ"
+       "Provenza, Tenor, BLITZ"
       ],
       "Oasis, Over",
       ""
@@ -63323,11 +63192,6 @@
     "Soulb",
     "Semifinal",
     5250
-   ],
-   [
-    "Funk🇦🇷",
-    "Subcampeón",
-    5000
    ],
    [
     "Oasis",
@@ -63347,6 +63211,16 @@
    [
     "LRS",
     "Cuartos",
+    2500
+   ],
+   [
+    "Provenza",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "Tenor",
+    "Subcampeón",
     2500
    ],
    [
@@ -66639,18 +66513,18 @@
      ],
      [
       [
-       "LIL GOSU & 🇪🇬, Erian",
+       "LIL GOSU, Erian",
        "Bishop, MCO"
       ],
-      "LIL GOSU & 🇪🇬, Erian",
+      "LIL GOSU, Erian",
       ""
      ],
      [
       [
-       "MOTOR V8 & 🇨🇴, Bloody",
+       "MOTOR V8, Bloody",
        "Makmah, Mathhias"
       ],
-      "MOTOR V8 & 🇨🇴, Bloody",
+      "MOTOR V8, Bloody",
       ""
      ]
     ],
@@ -66668,10 +66542,10 @@
      ],
      [
       [
-       "EL MOTOR V8 & 🇨🇴, Bloody",
-       "LIL GOSU & 🇪🇬, Erian"
+       "EL MOTOR V8, Bloody",
+       "LIL GOSU, Erian"
       ],
-      "EL MOTOR V8 & 🇨🇴, Bloody",
+      "EL MOTOR V8, Bloody",
       ""
      ]
     ],
@@ -66681,10 +66555,10 @@
     "b": [
      [
       [
-       "EL MOTOR V8 & 🇨🇴, Bloody",
+       "EL MOTOR V8, Bloody",
        "CJ, Volk"
       ],
-      "EL MOTOR V8 & 🇨🇴, Bloody",
+      "EL MOTOR V8, Bloody",
       ""
      ]
     ],
@@ -66699,7 +66573,7 @@
     5000
    ],
    [
-    "EL MOTOR V8 & 🇨🇴",
+    "EL MOTOR V8",
     "Campeón",
     5000
    ],
@@ -66719,7 +66593,7 @@
     2625
    ],
    [
-    "LIL GOSU & 🇪🇬",
+    "LIL GOSU",
     "Semifinal",
     2625
    ],
@@ -66750,11 +66624,6 @@
    ],
    [
     "MCO",
-    "Cuartos",
-    1250
-   ],
-   [
-    "MOTOR V8 & 🇨🇴",
     "Cuartos",
     1250
    ],
@@ -67011,45 +66880,45 @@
  },
  "703": {
   "dia": "2026-11-13",
-  "escala": "8-15",
+  "escala": "16+",
   "fecha": "13/11",
   "links": [
    "https://discord.com/channels/1558593868587339868/1558623675224293536/1570854160071393293"
   ],
   "n": 703,
   "nombre": "DUPLAZO",
-  "participantes": 14,
+  "participantes": 22,
   "rondas": [
    {
     "b": [
      [
       [
-       "Afinn & respiracion",
-       "Aritmetrico & 1200"
+       "Afinn, Efimero",
+       "Aritmetrico, 1200"
       ],
-      "Afinn & respiracion",
+      "Afinn, Efimero",
       ""
      ],
      [
       [
-       "Player & Calis",
+       "Player, Calis",
        "Tmax Turbo [PN], Krish"
       ],
-      "Player & Calis",
+      "Player, Calis",
       ""
      ],
      [
       [
-       "Carda & Daikka",
+       "Carda, Daikka",
        "ONZASS, Malva"
       ],
-      "Carda & Daikka",
+      "Carda, Daikka",
       ""
      ],
      [
       [
        "R-Flow, Panchok",
-       "Nebu & Kixxy"
+       "nebu, Kixxy"
       ],
       "",
       "cobra: R-flow & Panchok; cobra: Nebu & Kixxy; nadie siguió: ✅ Decidir"
@@ -67061,18 +66930,18 @@
     "b": [
      [
       [
-       "Panchok, Refran",
-       "Respiracion & Afinn"
+       "Panchok, R-Flow",
+       "Efimero, Afinn"
       ],
-      "Panchok, Refran",
+      "Panchok, R-Flow",
       ""
      ],
      [
       [
-       "Cardan & Deika",
+       "Cardan, Deika",
        "Player, Calíz"
       ],
-      "Cardan & Deika",
+      "Cardan, Deika",
       ""
      ]
     ],
@@ -67083,7 +66952,7 @@
      [
       [
        "Panchok, R-Flow",
-       "Cardan & Deikka"
+       "Cardan, Deikka"
       ],
       "Panchok, R-Flow",
       ""
@@ -67095,74 +66964,84 @@
   "sv": "WOF",
   "tabla": [
    [
-    "Cardan & Deikka",
-    "Subcampeón",
-    5000
-   ],
-   [
     "Panchok",
     "Campeón",
-    3750
+    5000
    ],
    [
     "R-Flow",
     "Campeón",
+    5000
+   ],
+   [
+    "Cardan",
+    "Subcampeón",
     3750
    ],
    [
-    "Respiracion & Afinn",
+    "Deikka",
+    "Subcampeón",
+    3750
+   ],
+   [
+    "Afinn",
     "Semifinal",
-    3500
-   ],
-   [
-    "Aritmetrico & 1200",
-    "Cuartos",
-    2000
-   ],
-   [
-    "Nebu & Kixxy",
-    "Cuartos",
-    2000
-   ],
-   [
-    "R-flow & Panchok",
-    "Cuartos",
-    2000
+    2625
    ],
    [
     "Calíz",
     "Semifinal",
-    1750
+    2625
+   ],
+   [
+    "Efimero",
+    "Semifinal",
+    2625
    ],
    [
     "Player",
     "Semifinal",
-    1750
+    2625
    ],
    [
-    "Refran",
-    "Semifinal",
-    1750
+    "1200",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Aritmetrico",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Kixxy",
+    "Cuartos",
+    1250
    ],
    [
     "Krish",
     "Cuartos",
-    1000
+    1250
    ],
    [
     "Malva",
     "Cuartos",
-    1000
+    1250
    ],
    [
     "ONZASS",
     "Cuartos",
-    1000
+    1250
    ],
    [
     "Tmax Turbo [PN]",
     "Cuartos",
-    1000
+    1250
+   ],
+   [
+    "nebu",
+    "Cuartos",
+    1250
    ]
   ],
   "ver": {
@@ -68372,11 +68251,6 @@
     2625
    ],
    [
-    "Dominick",
-    "Semifinal",
-    2625
-   ],
-   [
     "fosa",
     "Semifinal",
     2625
@@ -69406,7 +69280,7 @@
   ],
   "n": 717,
   "nombre": "World Of Free EVENT",
-  "participantes": 14,
+  "participantes": 13,
   "rondas": [
    {
     "b": [
@@ -69458,7 +69332,7 @@
      [
       [
        "1200",
-       "Kris’s"
+       "Krish"
       ],
       "1200",
       ""
@@ -69479,10 +69353,10 @@
     "b": [
      [
       [
-       "Panchoc & darnbless",
-       "1200 & Blurryface"
+       "Panchok, DarnBless",
+       "1200, Blurryface"
       ],
-      "Panchoc & darnbless",
+      "Panchok, DarnBless",
       ""
      ]
     ],
@@ -69492,17 +69366,27 @@
   "sv": "WOF",
   "tabla": [
    [
-    "Panchoc & darnbless",
+    "DarnBless",
     "Campeón",
-    7500
+    3750
    ],
    [
-    "1200 & Blurryface",
+    "Panchok",
+    "Campeón",
+    3750
+   ],
+   [
+    "Blurryface",
     "Subcampeón",
-    5000
+    3125
    ],
    [
-    "Kris’s",
+    "1200",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "Krish",
     "Cuartos",
     2000
    ],
@@ -69510,11 +69394,6 @@
     "Marto AR",
     "Cuartos",
     2000
-   ],
-   [
-    "Blurryface",
-    "Octavos",
-    625
    ],
    [
     "Fin",
@@ -69787,7 +69666,7 @@
   ],
   "n": 720,
   "nombre": "𓆩 𓆪 WORLD OF FREE",
-  "participantes": 45,
+  "participantes": 43,
   "rondas": [
    {
     "b": [
@@ -69968,7 +69847,7 @@
      [
       [
        "1200",
-       "Afinn & Lvl"
+       "AFINN, lvl"
       ],
       "1200",
       ""
@@ -69976,7 +69855,7 @@
      [
       [
        "Motera",
-       "Trot & Martines"
+       "Trot, Martines"
       ],
       "Motera",
       ""
@@ -69988,7 +69867,7 @@
     "b": [
      [
       [
-       "penescrotopene & lvl & Afinnpapa",
+       "1200, lvl, Afinnpapa",
        "Motera, MaYeuTyK, Trot"
       ],
       "",
@@ -70001,33 +69880,28 @@
   "sv": "WOF",
   "tabla": [
    [
-    "penescrotopene & lvl & Afinnpapa",
-    "Subcampeón",
-    8750
-   ],
-   [
-    "Afinn & Lvl",
-    "Semifinal",
-    5250
-   ],
-   [
     "Trot",
-    "Subcampeón",
-    5250
-   ],
-   [
-    "Trot & Martines",
     "Semifinal",
-    5250
+    5541
    ],
    [
-    "MaYeuTyK",
-    "Subcampeón",
-    2625
+    "lvl",
+    "Semifinal",
+    5541
    ],
    [
-    "Motera",
+    "Afinnpapa",
     "Subcampeón",
+    2916
+   ],
+   [
+    "1200",
+    "Subcampeón",
+    2708
+   ],
+   [
+    "Martines",
+    "Semifinal",
     2625
    ],
    [
@@ -70044,6 +69918,21 @@
     "Panchok",
     "Octavos",
     1875
+   ],
+   [
+    "MaYeuTyK",
+    "Subcampeón",
+    1458
+   ],
+   [
+    "Motera",
+    "Subcampeón",
+    1458
+   ],
+   [
+    "AFINN",
+    "Semifinal",
+    1312
    ],
    [
     "01\\. 🎤",
@@ -70149,11 +70038,6 @@
     "Shogun",
     "Cuartos",
     1250
-   ],
-   [
-    "1200",
-    "Octavos",
-    625
    ]
   ],
   "ver": {
@@ -70685,7 +70569,7 @@
       [
        "R-Flow",
        "Dominick",
-       "Zaphyro🇵🇪"
+       "Zaphyro"
       ],
       "R-Flow",
       "triple (3 bandas)"
@@ -70805,7 +70689,7 @@
     2500
    ],
    [
-    "Zaphyro🇵🇪",
+    "Zaphyro",
     "Cuartos",
     2500
    ]
@@ -71724,120 +71608,6 @@
    "v": 1
   }
  },
- "730": {
-  "dia": "2026-11-21",
-  "escala": "8-15",
-  "fecha": "21/11",
-  "links": [
-   "https://discord.com/channels/1468472442925092958/1487207377601040516/1573913253535285281"
-  ],
-  "n": 730,
-  "nombre": "DESGRACIAS EN TOKYO VOL 33 PANDILLAS",
-  "participantes": 12,
-  "rondas": [
-   {
-    "b": [
-     [
-      [
-       "Deuxs, Cronox, PRAISERIZA",
-       "MCO, Erian, Makmah"
-      ],
-      "Deuxs, Cronox, PRAISERIZA",
-      "Drafteado: MCO 🇦🇷"
-     ],
-     [
-      [
-       "Colesito, LRS, Inhuman",
-       "Paria, Status, Zignos"
-      ],
-      "Colesito, LRS, Inhuman",
-      "Drafteado: ZIGNOS 🇩🇴"
-     ]
-    ],
-    "r": "Semifinales"
-   },
-   {
-    "b": [
-     [
-      [
-       "Deuxs, Cronox, PRAISERIZA, MCO",
-       "Colesito, Inhuman, LRS, Zignos"
-      ],
-      "Deuxs, Cronox, PRAISERIZA, MCO",
-      ""
-     ]
-    ],
-    "r": "Final"
-   }
-  ],
-  "sv": "FFA",
-  "tabla": [
-   [
-    "MCO",
-    "Campeón",
-    3041
-   ],
-   [
-    "Zignos",
-    "Subcampeón",
-    2416
-   ],
-   [
-    "Cronox",
-    "Campeón",
-    1875
-   ],
-   [
-    "Deuxs",
-    "Campeón",
-    1875
-   ],
-   [
-    "PRAISERIZA",
-    "Campeón",
-    1875
-   ],
-   [
-    "Colesito",
-    "Subcampeón",
-    1250
-   ],
-   [
-    "Inhuman",
-    "Subcampeón",
-    1250
-   ],
-   [
-    "LRS",
-    "Subcampeón",
-    1250
-   ],
-   [
-    "Erian",
-    "Semifinal",
-    1166
-   ],
-   [
-    "Makmah",
-    "Semifinal",
-    1166
-   ],
-   [
-    "Paria",
-    "Semifinal",
-    1166
-   ],
-   [
-    "Status",
-    "Semifinal",
-    1166
-   ]
-  ],
-  "ver": {
-   "min": 46,
-   "v": 1
-  }
- },
  "731": {
   "dia": "2026-11-29",
   "escala": "16+",
@@ -71948,11 +71718,11 @@
      ],
      [
       [
-       "NC + ASUAN",
-       "HAT + XPLICIT"
+       "NC, Assuan",
+       "HAT, Xplicit"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: NC + ASUAN; cobra: HAT + XPLICIT; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -71970,7 +71740,7 @@
      [
       [
        "Makmah, Leiter, ZAFE",
-       "HAT, XPIICIT, Assuan"
+       "HAT, Xplicit, Assuan"
       ],
       "Makmah, Leiter, ZAFE",
       "Drafteado: HAT"
@@ -72055,7 +71825,7 @@
     1750
    ],
    [
-    "XPIICIT",
+    "Xplicit",
     "Semifinal",
     1750
    ],
@@ -72086,6 +71856,11 @@
    ],
    [
     "Luzzano",
+    "Cuartos",
+    1250
+   ],
+   [
+    "NC",
     "Cuartos",
     1250
    ],
@@ -72709,7 +72484,7 @@
        "LAST"
       ],
       "Gian, Oasis, Guess",
-      "triple (4 bandas, pasan 3); también pasa: Park-Ji Sung🇰🇷 / Guess 🇦🇷; Revivido: Last🇺🇾🇪🇸"
+      "triple (4 bandas, pasan 3); también pasa: Park-Ji Sung🇰🇷 / Guess 🇦🇷; Drafteado: gian🇨🇦; Revivido: Last🇺🇾🇪🇸"
      ],
      [
       [
@@ -72722,7 +72497,7 @@
        "Vilca"
       ],
       "MCO, Millonari-O, Snow",
-      "triple (7 bandas, pasan 3); también pasa: Millonari-O / snow🇨🇴"
+      "triple (7 bandas, pasan 3); también pasa: Millonari-O / snow🇨🇴; Drafteado: MCO 🇦🇷"
      ],
      [
       [
@@ -72732,7 +72507,7 @@
        "edilp🇺🇾"
       ],
       "Focox, Tier, Trelok",
-      "triple (4 bandas, pasan 3); también pasa: TIER 🇲🇽 / trelok 🇨🇴"
+      "triple (4 bandas, pasan 3); también pasa: TIER 🇲🇽 / trelok 🇨🇴; Drafteado: Fokox🇲🇽"
      ],
      [
       [
@@ -72753,8 +72528,8 @@
      [
       [
        "Snow",
-       "Gian",
-       "Trelok"
+       "Trelok",
+       "Gian"
       ],
       "Snow",
       "triple (3 bandas)"
@@ -72784,7 +72559,7 @@
        "MCO"
       ],
       "Deuxs",
-      "triple (3 bandas)"
+      "triple (3 bandas); Drafteado: familiafortunayexito 🇫🇷"
      ]
     ],
     "r": "Cuartos"
@@ -72793,18 +72568,18 @@
     "b": [
      [
       [
-       "Snow",
-       "LRS"
+       "Snow, Gian",
+       "LRS, Millonari-O"
       ],
-      "Snow",
+      "Snow, Gian",
       ""
      ],
      [
       [
-       "Oasis",
-       "Deuxs"
+       "Oasis, Focox",
+       "Deuxs, MCO"
       ],
-      "Oasis",
+      "Oasis, Focox",
       ""
      ]
     ],
@@ -72814,10 +72589,10 @@
     "b": [
      [
       [
-       "Oasis",
-       "Snow"
+       "Oasis, Focox, Deuxs",
+       "Snow, Gian, pelota🇵🇾"
       ],
-      "Oasis",
+      "Oasis, Focox, Deuxs",
       ""
      ]
     ],
@@ -72827,37 +72602,42 @@
   "sv": "FFA",
   "tabla": [
    [
+    "Deuxs",
+    "Campeón",
+    5958
+   ],
+   [
+    "Focox",
+    "Campeón",
+    5833
+   ],
+   [
+    "MCO",
+    "Semifinal",
+    5125
+   ],
+   [
+    "Gian",
+    "Subcampeón",
+    5000
+   ],
+   [
     "Oasis",
     "Campeón",
-    10000
-   ],
-   [
-    "Snow",
-    "Subcampeón",
-    7500
-   ],
-   [
-    "Deuxs",
-    "Semifinal",
-    5250
+    3333
    ],
    [
     "LRS",
     "Semifinal",
-    5250
+    2625
+   ],
+   [
+    "Millonari-O",
+    "Semifinal",
+    2625
    ],
    [
     "BLITZ",
-    "Cuartos",
-    2500
-   ],
-   [
-    "Focox",
-    "Cuartos",
-    2500
-   ],
-   [
-    "Gian",
     "Cuartos",
     2500
    ],
@@ -72867,13 +72647,8 @@
     2500
    ],
    [
-    "MCO",
-    "Cuartos",
-    2500
-   ],
-   [
-    "Millonari-O",
-    "Cuartos",
+    "Snow",
+    "Subcampeón",
     2500
    ],
    [
@@ -72884,6 +72659,11 @@
    [
     "Trelok",
     "Cuartos",
+    2500
+   ],
+   [
+    "pelota🇵🇾",
+    "Subcampeón",
     2500
    ],
    [
