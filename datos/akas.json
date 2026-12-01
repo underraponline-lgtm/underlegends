@@ -475,7 +475,8 @@
   "bootraxx": "BTRX",
   "volg": "Rodas",
   "betelguese": "Benjixo",
-  "parkjisunk": "Oasis"
+  "parkjisunk": "Oasis",
+  "magicog": "Magic"
  },
  "pares": [
   [
@@ -2397,6 +2398,10 @@
   [
    "Park ji sunk",
    "Oasis"
+  ],
+  [
+   "Magic OG",
+   "Magic"
   ]
  ],
  "no_confundir": [
