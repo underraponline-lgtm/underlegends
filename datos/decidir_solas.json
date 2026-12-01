@@ -4397,6 +4397,33 @@
      "1436501993546977382"
     ]
    }
+  },
+  {
+   "id": "3c484095d0",
+   "tipo": "Nombre desconocido",
+   "sec": "EL PARAISO DEL INFRAMUNDO · DDF · 26/11 · #700",
+   "que": "¿Quién es «MATITO 🇲🇽»?",
+   "r": "Es MAT MC",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "alias de MAT MC: la única cuenta con ese nombre en el servidor del evento",
+   "t": 1796166278499,
+   "filas": [
+    1629
+   ],
+   "variantes": [
+    "MATITO 🇲🇽"
+   ],
+   "escribio": {
+    "alias": [
+     "MATITO",
+     "MAT MC"
+    ],
+    "filas": [
+     412
+    ]
+   }
   }
  ],
  "deshechas": [
