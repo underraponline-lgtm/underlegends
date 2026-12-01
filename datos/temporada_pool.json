@@ -14131,7 +14131,6 @@
   "rango": "E",
   "tg_t": {
    "dcor": true,
-   "reciente": true,
    "svc": 1
   }
  },
@@ -18573,10 +18572,7 @@
   "pos": 586,
   "fc": true,
   "total": 270,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "Nene",
