@@ -238,6 +238,9 @@ def crudo(filas_res, filas_uno=(), servidores=None):
     Toma las filas de `Resultados` tal cual, igual que `rankings.agregar()`.
     """
     from rankings import SERVIDORES, POS, _norm
+    # ✋ los ajustes a mano de la Temporada no son eventos jugados: el Competitivo no los ve (`sheet/ajustes_mano.py`)
+    from ajustes_mano import sin_ajustes
+    filas_res = sin_ajustes(filas_res)
     servidores = servidores or SERVIDORES
 
     pts = defaultdict(int)

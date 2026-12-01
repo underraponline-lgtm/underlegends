@@ -217,7 +217,9 @@ def _hijo(salida):
                          'avisos': ev['avisos'], 'sin_resolver': ev['sin_resolver']}
     # lo de hoy: `Resultados` = [n, fecha, sv, escala, rapero, cc, posición, puntos, mw, total]
     hoy = {}
-    for f in _EJ.hoja('Resultados').filas():
+    import ajustes_mano as _AJ
+    # ✋ sin los ajustes a mano (`sheet/ajustes_mano.py`): no salen de la llave, y la relectura los conserva aparte
+    for f in _AJ.sin_ajustes(_EJ.hoja('Resultados').filas()):
         f = list(f) + [''] * 10
         n = str(f[0]).strip()
         if not n.isdigit():

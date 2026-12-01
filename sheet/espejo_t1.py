@@ -272,9 +272,21 @@ CONTROL = True
 _VISTO = {}
 
 
-def fuente(hoja, lector='', base=BASE):
+def fuente(hoja, lector='', base=BASE, ajustes=False):
     """🗄️ Las filas de `hoja` como las da `Hoja(hoja).filas()`, pero desde datos/: lo que usan los lectores en vez de
-    leer el Sheet (etapa 2). Sin archivo, el Sheet. Con `CONTROL`, ver arriba. 🛑 Las de `SIN_SHEET`, sólo del archivo."""
+    leer el Sheet (etapa 2). Sin archivo, el Sheet. Con `CONTROL`, ver arriba. 🛑 Las de `SIN_SHEET`, sólo del archivo.
+
+    ✋ `Resultados` SIN LOS AJUSTES A MANO (`sheet/ajustes_mano.py`, 01/12/2026): una fila que suma puntos y no es haber
+    jugado. Cada lector de acá pregunta por eventos —quién jugó, podios, el debut, las misiones—; el único que los pide
+    (`ajustes=True`) es la Temporada de `rankings.py`, que los suma como puntos y nada más."""
+    filas_ = _fuente(hoja, lector, base)
+    if hoja == 'Resultados' and not ajustes and filas_:
+        import ajustes_mano as _AJ
+        return _AJ.sin_ajustes(filas_)
+    return filas_
+
+
+def _fuente(hoja, lector, base):
     if hoja in SIN_SHEET:
         if leer(hoja, base=base) is None:
             sin_archivo(hoja)

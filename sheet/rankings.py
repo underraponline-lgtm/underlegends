@@ -75,6 +75,7 @@ from planillas import OFICIAL  # noqa: E402
 # ⚠️ el estilo de las cinco vitrinas vive en un solo lugar: `sheet/estilo.py`
 import estilo  # noqa: E402
 import ovr as _OVR  # noqa: E402
+import ajustes_mano as _AJ  # noqa: E402
 # 🔤 LAS SIGLAS QUE SE LEEN, EN LAS VITRINAS (Dlx, 03/10/2026: «sí cámbialas para evitar confusiones»): la columna
 # de Snake Rap dice SNK y la de Urban Freestyle URB, y `Sv` también. Adentro —`Resultados`, las cuentas, los
 # pools— todo sigue con el código (SR, URBF). Se traduce en el borde y en ningún otro lado: al ESCRIBIR, `ver()`;
@@ -804,6 +805,13 @@ def agregar(filas_res, filas_uno, instantes=None, factor=None, duelos_extra=None
             pts = int(float(str(f[7]).replace(',', '') or 0))
         except ValueError:
             pts = 0
+        # ✋ UN AJUSTE A MANO SON PUNTOS Y NADA MÁS (`sheet/ajustes_mano.py`, Dlx 01/12/2026): ni un evento jugado (`Ev`),
+        # ni puesto, ni escala, ni servidor, ni racha, ni «Volvé» (`agregar.filas`). Y sin el multiplicador de la semana:
+        # lo que Dlx escribió es lo que se suma
+        if _AJ.es_ajuste(f):
+            d[quien]['Puntos'] += pts
+            d[quien]['Ev'] += 0
+            continue
         try:
             _num = int(float(num or 0))
         except ValueError:
@@ -1569,6 +1577,9 @@ def por_servidor(filas_res, filas_uno, ag=None, instantes=None):
         ovrs = _OVR.con_topes([_comp_ovr(a[q]) for q in quienes], tope)
         for q, o in zip(quienes, ovrs):
             v = a[q]
+            # ✋ un ajuste a mano en un servidor donde no jugó no le da carta de ese servidor (`sheet/ajustes_mano.py`)
+            if not v.get('Ev'):
+                continue
             out[q][sv] = {'ovr': o, 'ev': v.get('Ev', 0), 'oro': v.get('🥇', 0),
                           'pod': v.get('🥇', 0) + v.get('🥈', 0) + v.get('🥉', 0),
                           'racha': v.get('🔥', '0/0'), 'duelos': v.get('_duelos', ''),
@@ -1731,11 +1742,13 @@ def tabla_nueva():
     pone el pipeline del Competitivo.
     """
     import espejo_t1 as EJ
-    res, uno = EJ.fuente('Resultados', 'rankings'), EJ.fuente('1v1', 'rankings')
+    # ✋ con los ajustes a mano para los Puntos (`sheet/ajustes_mano.py`); todo lo demás, sólo los eventos jugados
+    res_aj, uno = EJ.fuente('Resultados', 'rankings', ajustes=True), EJ.fuente('1v1', 'rankings')
+    res = _AJ.sin_ajustes(res_aj)
     avisos = []
     if not res:
         return None, ['`Resultados` está vacía: no hay de dónde calcular']
-    ag = agregar_temporada(res, uno)
+    ag = agregar_temporada(res_aj, uno)
     rg = rangos_de(res)
 
     cab = cabecera_oficial()
@@ -2776,14 +2789,16 @@ def escribir_todas(dry=True):
     calculan enteras, así que no hay nada que arrastrar.
     """
     import espejo_t1 as EJ
-    res, uno = EJ.fuente('Resultados', 'rankings'), EJ.fuente('1v1', 'rankings')
+    # ✋ con los ajustes a mano para los Puntos (`sheet/ajustes_mano.py`); todo lo demás, sólo los eventos jugados
+    res_aj, uno = EJ.fuente('Resultados', 'rankings', ajustes=True), EJ.fuente('1v1', 'rankings')
+    res = _AJ.sin_ajustes(res_aj)
     # los mismos Puntos que la Temporada: con multiplicadores y MW
-    ag = agregar_temporada(res, uno)
+    ag = agregar_temporada(res_aj, uno)
     # 🔑 Y LO DE CADA UNO EN CADA SERVIDOR, para su carta de Servidor (Dlx, 03/10/2026). Ver `por_servidor()`. No frena
     # las vitrinas: si falla, la carta sigue con lo que había
     if not dry:
         try:
-            ps = por_servidor(res, uno, ag=ag)
+            ps = por_servidor(res_aj, uno, ag=ag)
             # 🏷️ Y LOS HECHOS DEL TAG DE CADA SERVIDOR, en el mismo archivo (14/10/2026): finales ahí, si jugó el
             # primer evento, si le ganó al dueño… (`sheet/hechos_tags.servidor()`). En el mismo archivo y no en otro
             # porque el sello de la Servidor ya hashea entero lo de cada servidor (`que_cambio.huellas()`, `psv=`).
@@ -3834,7 +3849,7 @@ def main():
         from escribir import Hoja
         print('\n══ EL REGISTRO CRUDO CONTRA LA VITRINA ══\n')
         import espejo_t1 as _EJ
-        res, uno = _EJ.fuente('Resultados', 'rankings --comparar'), _EJ.fuente('1v1', 'rankings --comparar')
+        res, uno = _EJ.fuente('Resultados', 'rankings --comparar', ajustes=True), _EJ.fuente('1v1', 'rankings --comparar')
         print('   `Resultados` %d filas · `1v1` %d filas' % (len(res), len(uno)))
         if not res:
             print('\n   🔴 El registro crudo está VACÍO, así que la vitrina')

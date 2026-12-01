@@ -5633,10 +5633,14 @@ export const puedeRol = (roles, que, tabla) => (roles || []).includes('owner')
 // vive en el objeto (los Puntos de Tienda) se aplica al toque; lo que vive en datos/ (una insignia, el país o el nombre
 // en la Lista, un ganador más de los MES AWARDS) queda en cola y lo aplica el ciclo en su próxima vuelta
 // (`bot/a_mano.py`, paso 2d de `escuchar`), que avisa cómo le fue. El mismo camino que ✅ Decidir
-export const A_MANO_TIPOS = ['pdt', 'insignia', 'pais', 'renombrar', 'mes'];
+export const A_MANO_TIPOS = ['pdt', 'insignia', 'pais', 'renombrar', 'mes', 'puntos'];
 //: los que se aplican en el objeto, sin esperar al ciclo
 export const A_MANO_AL_TOQUE = ['pdt'];
 export const A_MANO_PDT_MAX = 100000;
+//: ✋ los Puntos de Temporada a mano (Dlx, 01/12/2026, «haz todos»): de -20.000 a 20.000 y nunca 0. Una fila «Ajuste» de
+//: ese evento en los resultados (`sheet/ajustes_mano.py`), que suma puntos y no cuenta como evento jugado. El mismo
+//: `PUNTOS_MAX` de bot/a_mano.py (su self-check revisa que coincidan)
+export const A_MANO_PUNTOS_MAX = 20000;
 //: los topes: cuántos esperan al ciclo a la vez, cuántos se piden en 24 h y cuántos días se guardan los ya resueltos
 export const A_MANO_EN_COLA = 30;
 export const A_MANO_DIA = 60;
@@ -5695,6 +5699,16 @@ export function validarAMano(d, dir, opc) {
       return { error: 'ese premio no existe o el mes todavía no cerró' };
     }
     Object.assign(datos, { mes, sv, cat });
+  } else if (tipo === 'puntos') {
+    const ev = Number(d.ev), pts = Number(d.puntos);
+    if (!Number.isInteger(ev) || ev < 1 || ev > 999999) return { error: 'elige el evento (su número)' };
+    if (Array.isArray(o.eventos) && o.eventos.length && !o.eventos.some((x) => Number(x[0]) === ev)) {
+      return { error: 'ese evento no está en la temporada' };
+    }
+    if (d.puntos === '' || d.puntos == null || !Number.isInteger(pts) || pts === 0 || Math.abs(pts) > A_MANO_PUNTOS_MAX) {
+      return { error: 'los puntos van de -' + A_MANO_PUNTOS_MAX.toLocaleString('es') + ' a ' + A_MANO_PUNTOS_MAX.toLocaleString('es') + ', y no 0' };
+    }
+    Object.assign(datos, { ev, puntos: pts });
   }
   return { tipo, datos };
 }
@@ -9057,7 +9071,7 @@ export async function rutaAvisos(req, env, ruta) {
       return json({ error: 'no' }, 403);
     }
     const c = { op, por: q.id };
-    for (const k of ['tipo', 'id', 'motivo', 'cantidad', 'insignia', 'cc', 'nuevo', 'mes', 'sv', 'cat', 'clave', 'cual']) {
+    for (const k of ['tipo', 'id', 'motivo', 'cantidad', 'insignia', 'cc', 'nuevo', 'mes', 'sv', 'cat', 'ev', 'puntos', 'clave', 'cual']) {
       if (d[k] !== undefined && d[k] !== null && (typeof d[k] === 'string' || typeof d[k] === 'number')) c[k] = d[k];
     }
     return elObjeto(env).fetch('https://avisos/dueno-a-mano', { method: 'POST', body: JSON.stringify(c),
@@ -17846,7 +17860,10 @@ export class Avisos {
       const mes = (Array.isArray(o.mes) ? o.mes : []).slice(0, 300).filter((x) => Array.isArray(x) && /^\d{4}-\d{2}$/.test(String(x[0]))
         && /^[A-Z0-9]{2,10}$/.test(String(x[1])) && Array.isArray(x[2]))
         .map((x) => [String(x[0]), String(x[1]), x[2].map(String).filter((c) => A_MANO_CATS_MES.includes(c))]);
-      this.guardar('a_mano_opc', { t: ahora, insignias: ins, paises: pai, mes });
+      // 🗓️ los eventos de la temporada, para los Puntos de Temporada: `[número, nombre, servidor, fecha]`
+      const evs = (Array.isArray(o.eventos) ? o.eventos : []).slice(0, 400).filter((x) => Array.isArray(x) && Number.isInteger(Number(x[0])) && Number(x[0]) > 0)
+        .map((x) => [Number(x[0]), String(x[1] || '').slice(0, 40), String(x[2] || '').slice(0, 10), String(x[3] || '').slice(0, 5)]);
+      this.guardar('a_mano_opc', { t: ahora, insignias: ins, paises: pai, mes, eventos: evs });
     } else {
       this.guardar('a_mano_opc', Object.assign({}, this.leer('a_mano_opc') || {}, { t: ahora }));
     }
@@ -17864,7 +17881,7 @@ export class Avisos {
       });
     const o = this.leer('a_mano_opc') || {};
     return { pedidos: xs, ciclo: o.t || null, paises: o.paises || [], mes: o.mes || [], insignias: o.insignias || [],
-      topes: { pdt: A_MANO_PDT_MAX, cola: A_MANO_EN_COLA, dia: A_MANO_DIA } };
+      eventos: o.eventos || [], topes: { pdt: A_MANO_PDT_MAX, puntos: A_MANO_PUNTOS_MAX, cola: A_MANO_EN_COLA, dia: A_MANO_DIA } };
   }
 
   /** Los reportes para el Dashboard: los abiertos y los que esperan al ciclo, y lo decidido en los últimos 3 días. */

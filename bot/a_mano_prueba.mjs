@@ -40,6 +40,20 @@ ok(v({ tipo: 'mes', mes: '2026-10', sv: 'FRZ', cat: 'rapero' }, opcM).datos.sv =
   && v({ tipo: 'mes', mes: '2026-10', sv: 'FRZ', cat: 'revelacion' }, opcM).error === 'ese premio no existe o el mes todavía no cerró'
   && v({ tipo: 'mes', mes: '2026-13', sv: 'FRZ', cat: 'rapero' }).error && v({ tipo: 'mes', mes: '2026-10', sv: 'FRZ', cat: 'batalla' }).error,
   'los MES AWARDS: un premio de servidor que existe y cerró; la batalla no');
+// ✋ los Puntos de Temporada (01/12/2026): un evento de la temporada y de -20.000 a 20.000, nunca 0
+const opcE = { eventos: [[593, 'PANDILLAS', 'FFA', '08/11']] };
+const pt = v({ tipo: 'puntos', ev: '593', puntos: '312', motivo: 'pasó con su equipo y no siguió (auditoría de pandillas)' }, opcE);
+ok(pt.tipo === 'puntos' && pt.datos.ev === 593 && pt.datos.puntos === 312 && pt.datos.n === 'Ana 🇦🇷'
+  && v({ tipo: 'puntos', ev: 593, puntos: -20000 }, opcE).datos.puntos === -20000 && v({ tipo: 'puntos', ev: 600, puntos: 5 }).datos.ev === 600,
+'los Puntos de Temporada: el evento y los puntos como números, también para restar; sin la lista del ciclo, sólo la forma', JSON.stringify(pt));
+ok(v({ tipo: 'puntos', ev: 593, puntos: 0 }, opcE).error && v({ tipo: 'puntos', ev: 593, puntos: 20001 }, opcE).error
+  && v({ tipo: 'puntos', ev: 593, puntos: -20001 }, opcE).error && v({ tipo: 'puntos', ev: 593, puntos: 2.5 }, opcE).error
+  && v({ tipo: 'puntos', ev: 593, puntos: '' }, opcE).error && v({ tipo: 'puntos', ev: 593 }, opcE).error
+  && /^los puntos van de -20/.test(v({ tipo: 'puntos', ev: 593, puntos: 0 }, opcE).error),
+'los puntos: enteros, nunca 0 y no más de ' + A.A_MANO_PUNTOS_MAX + ' para ningún lado');
+ok(v({ tipo: 'puntos', ev: 594, puntos: 5 }, opcE).error === 'ese evento no está en la temporada' && v({ tipo: 'puntos', ev: 'x', puntos: 5 }).error
+  && v({ tipo: 'puntos', ev: 0, puntos: 5 }).error && v({ tipo: 'puntos', ev: 593, puntos: 5, motivo: '' }, opcE).error === 'escribe el motivo: queda anotado',
+'el evento tiene que existir (cuando el ciclo ya mandó la lista), y el motivo es obligatorio');
 ok(!('roles' in A.PERMISOS && A.PERMISOS_EDITABLES.includes('a_mano')) && !A.PERMISOS.a_mano,
   '«A mano» no es un permiso de la tabla: no se le puede dar a nadie');
 
@@ -117,6 +131,18 @@ if (!DatabaseSync) {
   ok(opc.pedidos[0].id === 'am-clave0004' && opc.pedidos.every((x) => x.datos && x.estado) && opc.topes.pdt === 100000,
     'la lista del Dashboard: lo más nuevo arriba, con su estado', JSON.stringify(opc.pedidos.map((x) => x.id)));
 
+  // ✋ los Puntos de Temporada: los eventos que manda el ciclo, limpios; el pedido queda en cola y el ciclo lo lee
+  o.aManoEstados({ estados: {}, opciones: { insignias: ['campeon', 'debut'], paises: [['ve', 'Venezuela']], mes: [],
+    eventos: [[593, 'PANDILLAS VOL 3'.repeat(5), 'FFA', '08/11/2026'], ['x', 'malo'], [-4, 'neg'], 'nada'] } });
+  const ev = o.aManoDueno().eventos;
+  ok(ev.length === 1 && ev[0][0] === 593 && ev[0][1].length === 40 && ev[0][3] === '08/11' && o.aManoDueno().topes.puntos === A.A_MANO_PUNTOS_MAX,
+    'los eventos del ciclo, limpios y cortos; y el tope de los puntos viaja al Dashboard', JSON.stringify(ev));
+  const rp = pedir({ tipo: 'puntos', id: ANA, ev: 593, puntos: 312, motivo: 'pasó con su equipo y no siguió', clave: 'puntos001' });
+  const cp = o.aManoCiclo().pedidos.find((x) => x.id === 'am-puntos001');
+  ok(rp.ok && cp && cp.tipo === 'puntos' && cp.datos.ev === 593 && cp.datos.puntos === 312 && fila('am-puntos001').estado === 'pendiente'
+    && pedir({ tipo: 'puntos', id: ANA, ev: 594, puntos: 312, clave: 'puntos002' }).error === 'ese evento no está en la temporada',
+  'los Puntos de Temporada esperan al ciclo (no se aplican en el objeto), con el evento y los puntos', JSON.stringify([rp.error, cp]));
+
   // 🧱 los topes
   for (let i = 0; i < 40; i++) pedir({ tipo: 'insignia', id: BEA, insignia: 'debut', clave: 'cola' + String(i).padStart(5, '0') });
   const enCola = sql.exec("SELECT COUNT(*) AS n FROM a_mano WHERE estado = 'pendiente'").toArray()[0].n;
@@ -159,10 +185,10 @@ if (!DatabaseSync) {
   ok(sin.status === 401 && otro.status === 403 && malOp.status === 400 && grande.status === 413 && llego.length === 0,
     'sin sesión 401; otra cuenta (aunque sea Admin) 403; lo raro y lo grande, ni llegan al objeto', [sin.status, otro.status, malOp.status, grande.status].join());
   const bien1 = await puerta(R, 'POST', JSON.stringify({ op: 'crear', tipo: 'pdt', id: ANA, cantidad: 50, motivo: 'm', por: BEA, quien: BEA,
-    clave: 'abcdefgh1', raro: { a: 1 }, nuevo: ['x'] }), ses);
+    clave: 'abcdefgh1', raro: { a: 1 }, nuevo: ['x'], ev: 593, puntos: -5 }), ses);
   const cuerpo = llego[0] ? JSON.parse(llego[0][1]) : {};
   ok(bien1.status === 200 && llego.length === 1 && llego[0][0] === 'https://avisos/dueno-a-mano' && cuerpo.por === A.DUENO && !('quien' in cuerpo)
-    && !('raro' in cuerpo) && !('nuevo' in cuerpo) && cuerpo.cantidad === 50 && cuerpo.clave === 'abcdefgh1',
+    && !('raro' in cuerpo) && !('nuevo' in cuerpo) && cuerpo.cantidad === 50 && cuerpo.clave === 'abcdefgh1' && cuerpo.ev === 593 && cuerpo.puntos === -5,
   'el owner pasa: quién pide lo dice la sesión (no el cuerpo), y sólo los campos que existen', llego[0] && llego[0][1]);
   llego.length = 0;
   const k = await A.claveCiclo(tok);

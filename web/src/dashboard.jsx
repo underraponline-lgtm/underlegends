@@ -4373,7 +4373,10 @@ const AM_TIPOS = [['pdt', 'Dar Puntos de Tienda', 'Se suman al toque y le llega 
   ['insignia', 'Dar una insignia', 'Lo anota el ciclo en su próxima vuelta; se ve en su perfil una vuelta después.'],
   ['pais', 'Cambiar el país', 'El ciclo lo cambia en la Lista en su próxima vuelta: el país y la bandera de su nombre.'],
   ['renombrar', 'Cambiar el nombre', 'El ciclo lo cambia en la Lista en su próxima vuelta, con la bandera de su país.'],
-  ['mes', 'Sumar un ganador a los MES AWARDS', 'A un premio de servidor ya cerrado. El que ganó lo conserva; el nuevo cobra su premio.']];
+  ['mes', 'Sumar un ganador a los MES AWARDS', 'A un premio de servidor ya cerrado. El que ganó lo conserva; el nuevo cobra su premio.'],
+  // ✋ Dlx, 01/12/2026 («haz todos»): lo que una relectura no arregla (una llave vieja sin la final). Una fila «Ajuste» de ese
+  // evento (`sheet/ajustes_mano.py`): suma puntos y no cuenta como evento jugado, ni podio, ni duelo, ni Competitivo
+  ['puntos', 'Sumar o restar Puntos de Temporada', 'En un evento que ya está en la temporada. Suma puntos y no cuenta como un evento jugado (ni podio, ni duelos, ni Competitivo). Lo aplica el ciclo en su próxima vuelta y se ve en el ranking una vuelta después.']];
 const AM_CAT = { rapero: 'Rapero del mes', revelacion: 'Revelación del mes', staff: 'Staff del mes' };
 const AM_EST = { pendiente: ['ESPERA AL CICLO', 'ojo'], aplicado: ['APLICADO', 'ok'], error: ['NO SE PUDO', 'mal'], cancelado: ['CANCELADO', ''] };
 const AM_MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -4402,6 +4405,10 @@ function resumenAM(x, ins, paises) {
   if (x.tipo === 'pais') { const p = paises.find((c) => c[0] === d.cc); return n + ' pasa a ' + (p ? p[1] : String(d.cc || '').toUpperCase()); }
   if (x.tipo === 'renombrar') return n + ' pasa a llamarse ' + d.nuevo;
   if (x.tipo === 'mes') return n + ' también gana ' + (AM_CAT[d.cat] || d.cat) + ' de ' + d.sv + ' (' + mesLargo(d.mes) + ')';
+  if (x.tipo === 'puntos') {
+    const p = Number(d.puntos) || 0;
+    return (p > 0 ? '+' : '−') + num(Math.abs(p)) + ' Puntos de Temporada a ' + n + ' en el #' + d.ev;
+  }
   return x.tipo;
 }
 function AMano({ A, dir, liga, alCambiar }) {
@@ -4409,7 +4416,7 @@ function AMano({ A, dir, liga, alCambiar }) {
   const [tipo, setTipo] = useState('pdt');
   const [busca, setBusca] = useState('');
   const [sel, setSel] = useState(null);
-  const [f, setF0] = useState({ cantidad: '', motivo: '', insignia: '', cc: '', nuevo: '', premio: '' });
+  const [f, setF0] = useState({ cantidad: '', motivo: '', insignia: '', cc: '', nuevo: '', premio: '', ev: '', puntos: '' });
   const setF = (k, v) => setF0((y) => Object.assign({}, y, { [k]: v }));
   const [clave, setClave] = useState(claveAM);
   const [ocup, setOcup] = useState(false);
@@ -4423,23 +4430,32 @@ function AMano({ A, dir, liga, alCambiar }) {
   const p = sel && dir.find((y) => y[2] === sel);
   const cant = Number(f.cantidad);
   const nuevo = f.nuevo.replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').trim();
+  // ✋ los Puntos de Temporada: el evento por su número (el ciclo manda cuáles hay) y los puntos, para sumar o restar
+  const eventos = x.eventos || [];
+  const evN = Number(f.ev);
+  const evSel = eventos.find((e) => e[0] === evN);
+  const pts = Number(f.puntos);
+  const topePts = (x.topes || {}).puntos || 20000;
   const falta = !p ? 'Elige a alguien de la Lista.'
     : tipo === 'pdt' && !(Number.isInteger(cant) && cant >= 1 && cant <= ((x.topes || {}).pdt || 100000)) ? 'La cantidad va de 1 a ' + num((x.topes || {}).pdt || 100000) + '.'
       : tipo === 'insignia' && !f.insignia ? 'Elige la insignia.'
         : tipo === 'pais' && !f.cc ? 'Elige el país.'
           : tipo === 'renombrar' && nuevo.length < 2 ? 'Escribe el nombre nuevo.'
             : tipo === 'mes' && !f.premio ? 'Elige el premio.'
-              : f.motivo.trim().length < 3 ? 'Escribe el motivo: queda anotado.' : '';
+              : tipo === 'puntos' && !(Number.isInteger(evN) && evN > 0 && (!eventos.length || evSel)) ? 'Escribe el número de un evento de la temporada.'
+                : tipo === 'puntos' && !(f.puntos !== '' && Number.isInteger(pts) && pts !== 0 && Math.abs(pts) <= topePts) ? 'Los puntos van de −' + num(topePts) + ' a ' + num(topePts) + ', y no 0.'
+                  : f.motivo.trim().length < 3 ? 'Escribe el motivo: queda anotado.' : '';
   const previa = p && !falta ? resumenAM({ tipo, datos: { n: p[1], cantidad: cant, insignia: f.insignia, cc: f.cc, nuevo,
-    mes: f.premio.split('|')[0], sv: f.premio.split('|')[1], cat: f.premio.split('|')[2] } }, ins, paises) : '';
+    mes: f.premio.split('|')[0], sv: f.premio.split('|')[1], cat: f.premio.split('|')[2], ev: evN, puntos: pts } }, ins, paises) : '';
   const guardar = async () => {
     setOcup(true); setMsg('');
     const [mes, sv, ct] = f.premio.split('|');
     try {
-      const j = await pedirAMano({ op: 'crear', tipo, id: p[2], motivo: f.motivo, clave, cantidad: cant, insignia: f.insignia, cc: f.cc, nuevo, mes, sv, cat: ct });
+      const j = await pedirAMano({ op: 'crear', tipo, id: p[2], motivo: f.motivo, clave, cantidad: cant, insignia: f.insignia, cc: f.cc, nuevo, mes, sv, cat: ct,
+        ev: tipo === 'puntos' ? evN : undefined, puntos: tipo === 'puntos' ? pts : undefined });
       if (j.a_mano && alCambiar) alCambiar(j.a_mano);
       setMsg(tipo === 'pdt' ? '✅ Listo: ya los tiene.' : '✅ Guardado: lo aplica el ciclo en su próxima vuelta.');
-      setF0((y) => Object.assign({}, y, { cantidad: '', motivo: '', nuevo: '' }));
+      setF0((y) => Object.assign({}, y, { cantidad: '', motivo: '', nuevo: '', puntos: '' }));
       setClave(claveAM());
     } catch (e) { setMsg('No se pudo: ' + e.message); }
     setOcup(false);
@@ -4488,6 +4504,17 @@ function AMano({ A, dir, liga, alCambiar }) {
             <p className="db-am-ojo"><b>Ojo:</b> cambia su clave, o sea el link de su perfil. Lo suyo lo sigue solo (Most Wanted, rango,
               insignias, TAGs y ELO) y el nombre viejo queda como alias, así las llaves que lo escriban caen en la misma persona. Los premios
               ya cobrados de los MES AWARDS no se tocan.</p>
+          </>
+        ) : tipo === 'puntos' ? (
+          <>
+            <label className="db-campo"><span>El evento<small>su número, como en la llave: #593</small></span>
+              <input type="number" inputMode="numeric" min="1" step="1" className="db-sel" value={f.ev} placeholder="593"
+                onChange={(e) => setF('ev', e.target.value.replace(/[^0-9]/g, ''))} /></label>
+            {f.ev ? <small>{evSel ? '#' + evSel[0] + ' · ' + (evSel[1] || 'sin nombre') + ' · ' + siglaDe(evSel[2]) + (evSel[3] ? ' · ' + evSel[3] : '')
+              : eventos.length ? 'Ese número no está en la temporada.' : 'Los eventos llegan con la próxima vuelta del ciclo: lo revisa él.'}</small> : null}
+            <label className="db-campo"><span>Puntos<small>de −{num(topePts)} a {num(topePts)}; con «−» se restan</small></span>
+              <input type="number" inputMode="numeric" min={-topePts} max={topePts} step="1" className="db-sel" value={f.puntos} placeholder="312"
+                onChange={(e) => setF('puntos', e.target.value)} /></label>
           </>
         ) : (
           premios.length ? (
@@ -4598,7 +4625,7 @@ const msDe = (t) => (typeof t === 'number' ? t : Date.parse(t || '') || 0);
 
 // 🔎 LO QUE ENCUENTRA «BUSCAR» (Ctrl+K): cada ajuste y cada lugar, con el área donde vive y el ancla a la que baja
 const BUSCABLES = [
-  ['A mano: dar Puntos, una insignia, cambiar país o nombre', 'amano', 'am-nuevo'],
+  ['A mano: dar Puntos, una insignia, cambiar país o nombre, Puntos de Temporada', 'amano', 'am-nuevo'],
   ['La campana (pausar los avisos)', 'web', 'aj-campana'], ['El sorteo del premium', 'web', 'aj-sorteo'], ['Eventos de estilo (marcar un evento de DRA)', 'web', 'aj-estilos'],
   ['Aviso arriba de la página', 'web', 'aj-aviso'], ['El bot en vivo', 'web', 'aj-vivo'], ['Cada cuánto habla el bot en vivo', 'web', 'aj-ritmo'],
   ['Horario de silencio', 'web', 'aj-silencio'], ['Las apuestas', 'web', 'aj-apuestas'], ['El aviso de cada evento', 'web', 'aj-avisos'],

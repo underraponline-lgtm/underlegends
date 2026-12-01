@@ -252,7 +252,8 @@ def sacar_descartados(hproc, ya, aplicar):
     if not fuera or not aplicar:
         return fuera
     nums = [n for n, *_r in fuera]
-    RES.reescribir(__import__('espejo_t1').hoja('Resultados'), nums, [])
+    # ✋ con sus ajustes a mano (`sheet/ajustes_mano.py`): puntos debidos de un evento que no cuenta no se deben
+    RES.reescribir(__import__('espejo_t1').hoja('Resultados'), nums, [], sacar_ajustes=True)
     RES.reescribir(__import__('espejo_t1').hoja('1v1'), nums, [])
     RES.reescribir(hproc, nums, [])
     try:

@@ -14,9 +14,16 @@ panel «A mano» en el Dashboard, sólo suyo. Lo del objeto (los Puntos de Tiend
     pais        el país y la bandera en la Lista          -> `lista_raperos.poner_pais()`
     renombrar   el nombre visible en la Lista             -> `lista_raperos.renombrar()` + el alias viejo -> nuevo
     mes         un ganador más de un premio cerrado       -> `tambien`, `nom` y `premio` de datos/mes_awards.json
+    puntos      sumar o restar Puntos de Temporada        -> una fila «Ajuste» de ese evento en datos/t1_resultados.json
 
 Y avisa cómo le fue (`/avisos/a-mano-estados`): aplicado, o error con el motivo en palabras. De paso manda lo que existe
-para elegir —las insignias, los países y los premios cerrados—, que el objeto usa para validar.
+para elegir —las insignias, los países, los premios cerrados y los eventos—, que el objeto usa para validar.
+
+✋ LOS PUNTOS DE TEMPORADA (Dlx, 01/12/2026, «haz todos»): la auditoría de las pandillas encontró gente a la que le deben
+puntos que una relectura no arregla —llaves viejas sin la final—, como GHV +312 en la #593. Van como una fila más de ese
+evento con la `Posición` «Ajuste» (`sheet/ajustes_mano.py`): la Temporada la suma como puntos y nada más —ni un evento
+jugado, ni podio, ni duelo, ni el Competitivo—, y sobrevive a que el evento se vuelva a leer o a recalcular
+(`resultados.reescribir()`). Se ve en las vitrinas en la vuelta siguiente (`rankings.py` corre antes que este paso).
 
 ⚠️ CADA UNO SE APLICA UNA VEZ. Lo hecho queda en datos/a_mano.json (lo commitea `guardar.sh`): si el aviso al objeto
 falla, la vuelta siguiente lo recibe otra vez, no lo vuelve a aplicar y repite el aviso. Y cada acción además se fija si
@@ -62,6 +69,10 @@ GUARDA = 400
 CATS_MES = ('rapero', 'revelacion', 'staff')
 #: cuántos meses cerrados se ofrecen en el Dashboard
 MESES_OFRECE = 6
+#: el tope de los Puntos de Temporada a mano, para arriba y para abajo (el mismo `A_MANO_PUNTOS_MAX` de bot/avisos.js)
+PUNTOS_MAX = 20000
+#: cuántos eventos se ofrecen en el Dashboard (los más nuevos)
+EVENTOS_OFRECE = 400
 _BANDERA = re.compile('[\U0001F1E6-\U0001F1FF]')
 
 
@@ -181,8 +192,11 @@ class Ctx:
     """Con qué se aplica: la carpeta de datos/, la Lista, cómo se arma la fila de un nominado y la hora. El
     self-check pone las suyas."""
 
-    def __init__(self, aplicar, datos=DATOS, lista=None, fila_mes=None, clave=None, ahora=None, insignias=None, paga=None):
+    def __init__(self, aplicar, datos=DATOS, lista=None, fila_mes=None, clave=None, ahora=None, insignias=None, paga=None,
+                 base=BASE):
         self.aplicar, self.datos = aplicar, datos
+        #: la raíz de donde `espejo_t1` lee y escribe `datos/t1_resultados.json` (el self-check pone la suya)
+        self.base = base
         self.lista = lista or ListaReal(aplicar)
         self.fila_mes = fila_mes or _fila_mes_real
         self.clave = clave or _norm
@@ -332,7 +346,53 @@ def mes(p, ctx):
     return 'aplicado', ''
 
 
-ACCIONES = {'insignia': insignia, 'pais': pais, 'renombrar': renombrar, 'mes': mes}
+def puntos(p, ctx):
+    """✋ Puntos de Temporada a mano: una fila «Ajuste» del evento `ev` (`sheet/ajustes_mano.py`), una vez por pedido (su
+    id va en la nota). Con el nombre y el país con que esa persona ya está en los resultados, si está; si no, los de la
+    Lista."""
+    import espejo_t1 as EJ
+    import ajustes_mano as AJ
+    from comun.claves import clave
+    d = p['datos']
+    try:
+        ev, pts = int(d.get('ev')), int(d.get('puntos'))
+    except (TypeError, ValueError):
+        return 'error', 'el evento y los puntos tienen que ser números'
+    if not pts or abs(pts) > PUNTOS_MAX:
+        return 'error', 'los puntos van de -%d a %d, y no 0' % (PUNTOS_MAX, PUNTOS_MAX)
+    quien = ctx.nombre(d.get('id'), d.get('n'))
+    if not quien:
+        return 'error', 'no encontré a esa persona en la Lista'
+    doc = EJ.leer('Resultados', base=ctx.base)
+    if doc is None:
+        return 'error', 'no encontré los resultados de la temporada'
+    filas = [list(f) for f in doc.get('filas') or []]
+    del_ev = [i for i, f in enumerate(filas) if str(f[0]).strip() == str(ev)]
+    jugadas = AJ.sin_ajustes([filas[i] for i in del_ev])
+    if not jugadas:
+        return 'error', 'el evento #%d no tiene resultados en esta temporada' % ev
+    # 🔁 una vez: el id del pedido ya está en una fila (el runner murió antes de commitear los hechos)
+    if any(AJ.id_de(filas[i]) == p['id'] for i in del_ev):
+        return 'aplicado', ''
+    k = clave(quien)
+    suyas = [f for f in filas if not AJ.es_ajuste(f) and clave(f[4]) == k]
+    if suyas:
+        nombre, cc = str(suyas[-1][4]), str((suyas[-1] + [''] * 6)[5] or '')
+    else:
+        hoy = ctx.lista.pais_de(quien)
+        nombre, cc = quien, (hoy[0] if hoy else '')
+    motivo = str(d.get('motivo') or '').strip()
+    nota = 'A mano: %s (Dlx, %s) · %s' % (motivo, _et(ctx.ahora).strftime('%d/%m/%Y'), p['id'])
+    fila = AJ.fila(jugadas, nombre, cc, pts, nota)
+    # detrás de la última fila de su evento: el evento sigue junto (como lo deja `resultados.reescribir()`)
+    filas.insert(del_ev[-1] + 1, fila)
+    print('      ✋ #%d %s %s%d puntos de Temporada (%s)' % (ev, nombre, '+' if pts > 0 else '', pts, motivo))
+    if ctx.aplicar and EJ.al_escribir('Resultados', doc.get('cabecera') or [], filas, base=ctx.base) is None:
+        return 'error', 'no pude escribir los resultados de la temporada'
+    return 'aplicado', ''
+
+
+ACCIONES = {'insignia': insignia, 'pais': pais, 'renombrar': renombrar, 'mes': mes, 'puntos': puntos}
 
 
 def aplicar_uno(p, ctx):
@@ -376,7 +436,8 @@ def correr(pedidos, ctx):
 
 
 def opciones(ctx):
-    """Lo que se puede elegir en el Dashboard: las insignias, los países que la Lista conoce y los premios cerrados."""
+    """Lo que se puede elegir en el Dashboard: las insignias, los países que la Lista conoce, los premios cerrados y los
+    eventos de la temporada (para los Puntos de Temporada)."""
     out = {'insignias': list(ctx.insignias())}
     paises = {}
     try:
@@ -401,6 +462,18 @@ def opciones(ctx):
         if len({x[0] for x in mes_}) >= MESES_OFRECE:
             break
     out['mes'] = mes_
+    # 🗓️ los eventos de la temporada, los más nuevos primero: `[número, nombre, servidor, fecha]`
+    try:
+        import espejo_t1 as EJ
+        evs = []
+        for f in EJ.crudas('Eventos Procesados', base=ctx.base):
+            f = list(f) + [''] * 4
+            if str(f[0]).strip().isdigit():
+                evs.append([int(str(f[0]).strip()), str(f[1] or '').strip()[:40], str(f[2] or '').strip()[:10],
+                            str(f[3] or '').strip()[:5]])
+        out['eventos'] = sorted(evs, key=lambda x: -x[0])[:EVENTOS_OFRECE]
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ sin los eventos (%s)' % str(e)[:80])
     return out
 
 
@@ -596,6 +669,9 @@ def _self_check():
             correr([{'id': 'am-0000000012', 'tipo': 'renombrar', 'datos': {'id': '444444444444444444', 'n': 'Ragnar', 'nuevo': 'Ragna', 'motivo': 'x'}}],
                    Ctx(True, datos=tmp, lista=lista2, ahora=T, insignias=['debut']))
         ok(not any(_norm(a) == 'ragnar' for a, _b in _leer(tmp, AKAS, {})['pares']), 'dos personas de NO CONFUNDIR: el alias no se escribe')
+        # ✋ LOS PUNTOS DE TEMPORADA: una fila «Ajuste» en t1_resultados.json, en una carpeta aparte (la que lee
+        # `espejo_t1` con `base`: la de verdad no se toca)
+        _check_puntos(ok, T)
         # 📋 lo que se ofrece en el Dashboard
         o = opciones(ctx())
         ok(o['insignias'] == ['debut', 'mes_sv_rapero'] and ['ve', 'Venezuela'] in o['paises'] and o['mes'] == [['2026-10', 'FRZ', ['rapero', 'staff']]],
@@ -611,6 +687,8 @@ def _self_check():
             cats = re.findall(r"'(\w+)'", re.search(r'A_MANO_CATS_MES = \[(.*?)\]', js).group(1))
             ok(sorted(set(tipos) - set(toque)) == sorted(ACCIONES) and tuple(cats) == CATS_MES,
                'lo que el objeto manda al ciclo (%s) es lo que este paso sabe hacer, y las categorías coinciden' % ', '.join(sorted(set(tipos) - set(toque))))
+            tope = re.search(r'A_MANO_PUNTOS_MAX = (\d+)', js)
+            ok(bool(tope) and int(tope.group(1)) == PUNTOS_MAX, 'el tope de los Puntos de Temporada es el mismo en el objeto y acá (%d)' % PUNTOS_MAX)
         except (OSError, AttributeError) as ex:
             ok(False, 'no pude leer `A_MANO_TIPOS` de bot/avisos.js (%s)' % ex)
         # 🗂️ el archivo que lee insignias.py existe en el repo (guardar.sh lo pide)
@@ -620,6 +698,108 @@ def _self_check():
         shutil.rmtree(tmp, ignore_errors=True)
     print('\n   %s\n' % ('todo bien' if not mal else '🔴 %d mal' % mal))
     return mal
+
+
+def _check_puntos(ok, T):
+    """✋ Los Puntos de Temporada a mano, de punta a punta sobre una carpeta de mentira: la fila se escribe una vez,
+    sobrevive a que el evento se vuelva a leer (`resultados.reescribir()` de verdad) y suma puntos sin contar como
+    evento."""
+    import shutil
+    import tempfile
+    import espejo_t1 as EJ
+    import ajustes_mano as AJ
+    tmpb = tempfile.mkdtemp(prefix='a_mano_pts_')
+    orig = (EJ.base_para_escribir, EJ.al_escribir)
+    try:
+        dat = os.path.join(tmpb, 'datos')
+        os.makedirs(dat)
+        cab = ['Evento #', 'Fecha', 'Servidor', 'Escala', 'Rapero', 'País', 'Posición', 'Puntos', 'MW pts', 'Puntos sin MW', 'Notas']
+        e593 = [[593, '08/11', 'FFA', '16+', 'Oasis', 'cl', 'Campeón', 10000, '', 10000],
+                [593, '08/11', 'FFA', '16+', 'Tam', 've', 'Semifinal', 2625, '', 2625]]
+        res = ([[495, '21/10', 'DDF', '8-15', 'GHV🇨🇷', 'cr', 'Cuartos', 2000, '', 2000],
+                [495, '21/10', 'DDF', '8-15', 'Tam', 've', 'Campeón', 5000, '', 5000]] + e593
+               + [[600, '10/11', 'DRA', '4-7', 'Ceko', 'cl', 'Campeón', 3000, '', 3000]])
+        with io.open(EJ.ruta('Resultados', base=tmpb), 'w', encoding='utf-8') as f:
+            f.write(EJ.volcar('Resultados', cab, res))
+        with io.open(EJ.ruta('Eventos Procesados', base=tmpb), 'w', encoding='utf-8') as f:
+            f.write(EJ.volcar('Eventos Procesados', ['#', 'Evento', 'Servidor', 'Fecha'],
+                              [[495, 'DUPLAS', 'DDF', '21/10'], [593, 'PANDILLAS VOL 3', 'FFA', '08/11'], [600, 'X', 'DRA', '10/11']]))
+        _escribir(dat, PADRON, [{'raw': 'GHV', 'discord_id': '555555555555555555'}, {'raw': 'Nuevo', 'discord_id': '666666666666666666'}])
+        lista = _ListaFalsa({'GHV': 'cr', 'Nuevo': 'mx'})
+
+        def c(aplicar=True):
+            return Ctx(aplicar, datos=dat, lista=lista, ahora=T, insignias=['debut'], base=tmpb)
+        motivo = 'pasó con su equipo y no siguió (auditoría de pandillas)'
+        P = [{'id': 'am-pts0000001', 'tipo': 'puntos', 'datos': {'id': '555555555555555555', 'n': 'GHV', 'ev': 593, 'puntos': 312, 'motivo': motivo}},
+             {'id': 'am-pts0000002', 'tipo': 'puntos', 'datos': {'id': '666666666666666666', 'n': 'Nuevo', 'ev': '600', 'puntos': -100, 'motivo': 'x'}},
+             {'id': 'am-pts0000003', 'tipo': 'puntos', 'datos': {'id': '555555555555555555', 'n': 'GHV', 'ev': 999, 'puntos': 5, 'motivo': 'x'}},
+             {'id': 'am-pts0000004', 'tipo': 'puntos', 'datos': {'id': '555555555555555555', 'n': 'GHV', 'ev': 593, 'puntos': 0, 'motivo': 'x'}},
+             {'id': 'am-pts0000005', 'tipo': 'puntos', 'datos': {'id': '555555555555555555', 'n': 'GHV', 'ev': 593, 'puntos': 20001, 'motivo': 'x'}},
+             {'id': 'am-pts0000006', 'tipo': 'puntos', 'datos': {'id': '555555555555555555', 'n': 'GHV', 'ev': 'mil', 'puntos': 5, 'motivo': 'x'}}]
+        antes = EJ.crudas('Resultados', base=tmpb)
+        with contextlib.redirect_stdout(io.StringIO()):
+            e0 = correr(P[:1], c(False))
+        ok(e0['am-pts0000001']['estado'] == 'aplicado' and EJ.crudas('Resultados', base=tmpb) == antes,
+           'puntos de Temporada sin --aplicar: dice qué haría y no escribe')
+        with contextlib.redirect_stdout(io.StringIO()):
+            e = correr(P, c())
+        fs = EJ.crudas('Resultados', base=tmpb)
+        aj = [f for f in fs if AJ.es_ajuste(f)]
+        ok(e['am-pts0000001']['estado'] == 'aplicado' and fs[4] == [593, '08/11', 'FFA', '16+', 'GHV🇨🇷', 'cr', 'Ajuste', 312, '', 312,
+                                                                    'A mano: %s (Dlx, 01/12/2026) · am-pts0000001' % motivo]
+           and fs[:4] == res[:4] and fs[5][0] == 600,
+           'GHV +312 en la #593: una fila «Ajuste» detrás de su evento, con su nombre y país de los resultados, sin MW, el motivo y el id en la nota', fs[4])
+        ok(e['am-pts0000002']['estado'] == 'aplicado' and aj[-1][4:8] == ['Nuevo', 'mx', 'Ajuste', -100] and fs[-1] == aj[-1],
+           'restar también, y quien no tiene resultados toma el nombre y el país de la Lista', aj[-1])
+        ok(e['am-pts0000003']['error'] == 'el evento #999 no tiene resultados en esta temporada'
+           and e['am-pts0000004']['error'] == e['am-pts0000005']['error'] == 'los puntos van de -20000 a 20000, y no 0'
+           and e['am-pts0000006']['error'] == 'el evento y los puntos tienen que ser números' and len(aj) == 2,
+           'los errores, en palabras: evento sin resultados, 0 o de más, y lo que no es un número', {k: v['error'] for k, v in e.items()})
+        # 🔁 una vez: otra vuelta, y otra sin los hechos (el runner murió antes de commitearlos)
+        with contextlib.redirect_stdout(io.StringIO()):
+            correr(P[:2], c())
+            os.remove(os.path.join(dat, HECHOS))
+            e2 = correr(P[:2], c())
+        ok(EJ.crudas('Resultados', base=tmpb) == fs and all(v['estado'] == 'aplicado' for v in e2.values()),
+           'el ajuste se escribe UNA vez: ni en la vuelta siguiente ni sin los hechos (el id está en la fila)')
+        # ♻️ la #593 se vuelve a leer por el camino de verdad (`resultados.reescribir()`, el de procesar_entrada y el recálculo)
+        import resultados as RES
+        EJ.base_para_escribir = lambda hoja, del_sheet, base=tmpb: orig[0](hoja, del_sheet, base=tmpb)
+        EJ.al_escribir = lambda hoja, cabecera, filas, base=tmpb: orig[1](hoja, cabecera, filas, base=tmpb)
+        h = EJ.HojaLocal('Resultados', base=tmpb)
+        nuevas = [list(f) for f in e593] + [[593, '08/11', 'FFA', '16+', 'Six', 'ar', 'Cuartos', 1250, '', 1250]]
+        with contextlib.redirect_stdout(io.StringIO()):
+            RES.reescribir(h, [593], nuevas)
+            RES.reescribir(h, [593], nuevas)
+        fr = EJ.crudas('Resultados', base=tmpb)
+        ev593 = [f for f in fr if f[0] == 593]
+        ok(ev593[:3] == nuevas and len(ev593) == 4 and ev593[3] == fs[4] and len([f for f in fr if AJ.es_ajuste(f)]) == 2,
+           'volver a leer la #593 (dos veces) deja sus filas nuevas y el ajuste detrás, una sola vez', ev593)
+        with contextlib.redirect_stdout(io.StringIO()):
+            RES.reescribir(h, [593], [], sacar_ajustes=True)
+        ok(not [f for f in EJ.crudas('Resultados', base=tmpb) if f[0] == 593], 'el evento que «no cuenta» se lleva su ajuste')
+        EJ.base_para_escribir, EJ.al_escribir = orig
+        # 📊 cuenta como puntos y no como evento
+        import rankings as RK
+        ag = RK.agregar(fr, [], instantes={})
+        g = ag.get(RK.canon('GHV🇨🇷')) or {}
+        nu = ag.get(RK.canon('Nuevo')) or {}
+        ok(g.get('Puntos') == 2312 and g.get('Ev') == 1 and not g.get('🥇')
+           and not any(x[0] == 593 and x[3] == RK.canon('GHV🇨🇷') for x in RK.agregar.filas)
+           and nu.get('Puntos') == -100 and nu.get('Ev') == 0,
+           'en la Temporada suma los puntos (2.000 + 312) y NO es un evento más: Ev 1, sin podio, fuera de «Volvé»', [g, nu])
+        cur = EJ.crudas('Resultados', base=tmpb)
+        ok(len([f for f in cur if AJ.es_ajuste(f)]) == 1 and len(EJ.fuente('Resultados', base=tmpb)) == len(cur) - 1
+           and len(EJ.fuente('Resultados', base=tmpb, ajustes=True)) == len(cur),
+           'los lectores de eventos (`espejo_t1.fuente()`) no lo ven; la Temporada lo pide con `ajustes=True`')
+        import competitivo as CO
+        ok(CO.crudo(fr) == CO.crudo(AJ.sin_ajustes(fr)), 'el Competitivo no lo ve')
+        o = opciones(c())
+        ok(o.get('eventos') == [[600, 'X', 'DRA', '10/11'], [593, 'PANDILLAS VOL 3', 'FFA', '08/11'], [495, 'DUPLAS', 'DDF', '21/10']],
+           'las opciones traen los eventos, los más nuevos primero', o.get('eventos'))
+    finally:
+        EJ.base_para_escribir, EJ.al_escribir = orig
+        shutil.rmtree(tmpb, ignore_errors=True)
 
 
 def main():

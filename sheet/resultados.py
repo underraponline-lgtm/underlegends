@@ -174,8 +174,12 @@ def _grilla(h):
     return None, 0
 
 
-def reescribir(h, nums, nuevas):
+def reescribir(h, nums, nuevas, sacar_ajustes=False):
     """La tabla sin las filas de `nums` y con `nuevas` al final. Cuántas saca.
+
+    ✋ EN `Resultados`, LOS AJUSTES DE ESOS EVENTOS SE QUEDAN (`sheet/ajustes_mano.py`, 01/12/2026): los puntos que Dlx sumó a
+    mano desde «A mano» no salen de la llave, así que una relectura no los trae y se iban con ella. Quedan detrás de las
+    filas nuevas de su evento. `sacar_ajustes`: se van también (el evento entero sale: «no cuenta»).
 
     🔴 UNA LECTURA Y UNA ESCRITURA POR HOJA, SEA CUAL SEA LA CANTIDAD DE
     EVENTOS. Esto era, por evento: leer la hoja para borrar, reescribirla,
@@ -205,6 +209,10 @@ def reescribir(h, nums, nuevas):
     quedan = [list(f) + [''] * (h.ancho - len(f)) for f in viejas
               if str(f[0]).strip() not in nums]
     total = quedan + [list(f) for f in nuevas]
+    if h.nombre == 'Resultados':
+        import ajustes_mano as _AJ
+        total = [list(f) + [''] * (h.ancho - len(f)) for f in
+                 _AJ.reescribir_evento(viejas, nums, nuevas, sacar_ajustes=sacar_ajustes)]
     malas = [f for f in total if len(f) != h.ancho]
     if malas:
         raise RuntimeError(
@@ -281,6 +289,7 @@ def renombrar_varios(cambios, dry=True):
     pisa al releer la llave, y esto la vuelve a poner (13/10/2026, la #423, la #429 y la #464 a las 7:52 PM). Un cambio
     que choca —el evento ya tiene a los dos— se saltea y se dice, sin frenar los otros."""
     import requests
+    import ajustes_mano as _AJ
     from comun.claves import clave
     cs = []
     for num, viejo, nuevo, cc in cambios:
@@ -296,7 +305,9 @@ def renombrar_varios(cambios, dry=True):
         n = 0
         for num, kv, kn, nuevo, cc in cs:
             del_ev = [f for f in filas if str(f[0]).strip() == num]
-            if hoja == 'Resultados' and any(clave(f[4]) == kn for f in del_ev) and any(clave(f[4]) == kv for f in del_ev):
+            # ✋ un ajuste a mano (`sheet/ajustes_mano.py`) no es una persona más en el evento: no choca, se renombra con ella
+            _jug = [f for f in del_ev if not _AJ.es_ajuste(f)]
+            if hoja == 'Resultados' and any(clave(f[4]) == kn for f in _jug) and any(clave(f[4]) == kv for f in _jug):
                 choques.append('el #%s ya tiene a «%s» y a «%s»: no los junto' % (num, nuevo, kv))
                 continue
             for f in del_ev:
@@ -379,8 +390,10 @@ def sin_adornos(llaves, dry=True):
         # veces la misma llave: queda la fila que más paga y la otra se va. Era la única de la temporada
         if hoja == 'Resultados':
             mejor = {}
+            import ajustes_mano as _AJ
             for i, f in enumerate(filas):
-                if i in fuera or not str(f[4]).strip():
+                # ✋ un ajuste a mano no cobra el evento otra vez: suma lo que se le debía (`sheet/ajustes_mano.py`)
+                if i in fuera or not str(f[4]).strip() or _AJ.es_ajuste(f):
                     continue
                 k = (str(f[0]).strip(), clave(f[4]))
                 if not k[1]:

@@ -350,6 +350,7 @@ def clasificar(llaves, recalc=None, decisiones=None, grilla=None, resultados=Non
     decisiones = _leer('datos/decisiones.json', {}) or {} if decisiones is None else decisiones
     grilla = (_leer('datos/t1_decidir.json', {}) or {}).get('grilla') or [] if grilla is None else grilla
     resultados = (_leer('datos/t1_resultados.json', {}) or {}).get('filas') or [] if resultados is None else resultados
+    resultados = [r for r in resultados if not (len(r) > 6 and str(r[6]).strip() == 'Ajuste')]   # ✋ sheet/ajustes_mano.py
     duelos = (_leer('datos/t1_1v1.json', {}) or {}).get('filas') or [] if duelos is None else duelos
     evs, clave = {}, {}
     for v in (llaves or {}).values():
@@ -423,6 +424,7 @@ def tablero(ahora=None, llaves=None, cat=None, recalc=None, decisiones=None, gri
     decisiones = _leer('datos/decisiones.json', {}) or {} if decisiones is None else decisiones
     grilla = (_leer('datos/t1_decidir.json', {}) or {}).get('grilla') or [] if grilla is None else grilla
     resultados = (_leer('datos/t1_resultados.json', {}) or {}).get('filas') or [] if resultados is None else resultados
+    resultados = [r for r in resultados if not (len(r) > 6 and str(r[6]).strip() == 'Ajuste')]   # ✋ sheet/ajustes_mano.py
     finales = _leer('datos/finales.json', {}) if finales is None else finales
     cat = clasificar(llaves, recalc, decisiones, grilla, resultados) if cat is None else cat
     # la semana que corre (abierta) y las anteriores, de la más vieja a la más nueva
