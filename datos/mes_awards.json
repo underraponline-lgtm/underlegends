@@ -7787,7 +7787,7 @@
       "abrahammh"
      ],
      "1471153954254622774": [
-      "#68 | .SosaATR",
+      "#69 | .SosaATR",
       "SosaATR",
       "sosaatrz"
      ],
@@ -7930,7 +7930,7 @@
       "sj.2008_"
      ],
      "1508623564285149357": [
-      "#60 | Sin Limites",
+      "#61 | Sin Limites",
       "SIN LIMITES",
       "sinlimites2026"
      ],
@@ -7952,12 +7952,12 @@
       "abraham_e29_03496"
      ],
      "1471153954254622774": [
-      "#68 | .SosaATR",
+      "#69 | .SosaATR",
       "SosaATR",
       "sosaatrz"
      ],
      "1508623564285149357": [
-      "#60 | Sin Limites",
+      "#61 | Sin Limites",
       "SIN LIMITES",
       "sinlimites2026"
      ],
@@ -8219,7 +8219,7 @@
       "abraham_e29_03496"
      ],
      "1508623564285149357": [
-      "#60 | Sin Limites",
+      "#61 | Sin Limites",
       "SIN LIMITES",
       "sinlimites2026"
      ],
@@ -8243,7 +8243,7 @@
       "abraham_e29_03496"
      ],
      "1508623564285149357": [
-      "#60 | Sin Limites",
+      "#61 | Sin Limites",
       "SIN LIMITES",
       "sinlimites2026"
      ]
@@ -11330,7 +11330,7 @@
      "staff": {},
      "orgs": [
       {
-       "n": "Fuentes🎸 𓆩🪽𓆪",
+       "n": "Fuentes🎸💤 𓆩🪽𓆪",
        "id": "1217564137383526470"
       }
      ],
@@ -12033,6 +12033,20 @@
       }
      ],
      "organizador": "",
+     "cuentas": {}
+    },
+    "1577103394911551619": {
+     "sv": "FFA",
+     "nombre": "server muerto, raideenlo",
+     "mo": "2026-11-30T23:45:50Z",
+     "staff": {},
+     "orgs": [
+      {
+       "n": "csgo47",
+       "id": ""
+      }
+     ],
+     "organizador": "@csgo47.",
      "cuentas": {}
     }
    },
@@ -12862,7 +12876,7 @@
       "alessan_39150"
      ],
      "1508623564285149357": [
-      "#60 | Sin Limites",
+      "#61 | Sin Limites",
       "SIN LIMITES",
       "sinlimites2026"
      ]
@@ -13007,7 +13021,7 @@
     },
     "FDS|2026-11-16": {
      "781971857519804417": [
-      "#70 | Cinexfilo",
+      "#71 | Cinexfilo",
       "MR. CINEXFILO💤ᵇˡᶠ",
       "cinexfilosanity"
      ],
@@ -13672,6 +13686,11 @@
       "Mark",
       "Mark",
       "markcastillo_0"
+     ],
+     "1493317254581063680": [
+      "#43 | BETELGEUSE",
+      "BETELGEUSE",
+      "csgo47."
      ]
     }
    }
