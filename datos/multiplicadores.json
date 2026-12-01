@@ -1963,14 +1963,19 @@
      "Mark",
      15,
      1
+    ],
+    [
+     "Benjixo",
+     10,
+     1
     ]
    ],
    "semillero": {
     "nuevos": {
-     "FFA": 1
+     "FFA": 2
     },
     "gente": {
-     "FFA": 20
+     "FFA": 23
     },
     "gana": null
    },
@@ -1984,7 +1989,7 @@
     "DRA": 0,
     "DW": 0,
     "FDS": 0,
-    "FFA": 20,
+    "FFA": 23,
     "FFS": 0,
     "FRZ": 0,
     "FVS": 0,
