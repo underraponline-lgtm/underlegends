@@ -1692,7 +1692,7 @@
   "Sami": {
    "competitivo": "f13d547c1edd:c17e72b5a3e0",
    "pais": "b5b67a9675ae:041084b8779f",
-   "servidor": "5ec3f3ef98f4:1c2630476696:fce3e6",
+   "servidor": "5ec3f3ef98f4:1c2630476696:0deb3e",
    "temporada": "fcadee91b8e1:775cafa61376"
   },
   "Sando": {
@@ -2261,5 +2261,5 @@
    "servidor": "7f8885a35a6d:1c2630476696:71cf5a"
   }
  },
- "cuando": "2026-12-01T04:18:03+00:00"
+ "cuando": "2026-12-01T05:03:45+00:00"
 }
