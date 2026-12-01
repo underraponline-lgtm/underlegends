@@ -1259,6 +1259,44 @@ def ligas_de(g):
     return [codigo_servidor(h.get('guild'))[0] for h in g.get('llaves') or () if codigo_servidor(h.get('guild'))[1] == 'liga']
 
 
+#: ⏸️ LO QUE ESPERA LA RESPUESTA DE DLX: `{(evento, servidor, fecha): pregunta}` de eventos YA CARGADOS que la lectura de
+#: la rama de los lectores cambiaría por una regla nueva, cuando el cambio depende de una pregunta que Dlx todavía no
+#: contestó. Dlx, 01/12/2026, al juntar `claude/lectores-hoy` con main («haz todos»): las preguntas abiertas del informe
+#: NO se contestan solas, van a ✅ Decidir. Mientras espera, el evento queda como está cargado (lo mismo que hace
+#: `traba_de_veredictos()` con #556 y #564) y la pregunta va a `Pendientes`. Se suelta con «Sí cuenta» (la lectura
+#: nueva) o sacando la entrada de acá cuando Dlx contesta otra cosa; «No cuenta» lo saca, como siempre.
+ESPERAN_A_DLX = {
+    ('RED BULL COLOMBIA', 'LKR', '09/11'): (
+        'la llave dice «- L VS LIZENINN», «- L VS MINIBOY» y «- RICARD VS L». ¿«L 🇨🇴» es una persona que jugó? Si lo es, '
+        'el evento pasa de 14 a 16 participantes (escala 16+, de 26.375 a 48.000 pts), L cobra la semifinal (5.250) y '
+        'Miniboy gana su octavo contra Number VE, porque juega cuartos contra L: el organizador había contestado «ganó '
+        'NUMBER» con la llave leída a medias. «Sí cuenta» = así; si no, di quién es L'),
+    ('__ RAP EXHIBITION 2 8 __', 'SR', '29/09'): (
+        '¿«CEEGE» es IFX 🇦🇷? Su AKA es «Ceegee» (una letra menos) y la regla nueva de la grafía los uniría: IFX +1.250 '
+        'y CEEGE -1.250. «Sí cuenta» = son la misma persona; la pregunta «¿quién es CEEGE?» sigue abierta también'),
+    ('ELITE FESTIVAL VOL. 1', 'ACAD', '13/11'): (
+        '¿el «sosa🇺🇾» de la llave es .SosaATR y no Sosa 🇦🇷? La regla nueva lo une por la inscripción con su bandera '
+        '(«sosa🇺🇾»): .SosaATR +1.250 y Sosa -1.250. Además «3. CHOP» pasa a ser CHOP (28 a 24 participantes, misma '
+        'escala). «Sí cuenta» = así'),
+    ('LLAVES PARA LA DISCORD STYLE 17', 'DDS', '23/10'): (
+        'la batalla «CARLOS vs MARTINES» a la que contestaste «Nadie siguió» el 14/11 (como una semifinal) está debajo de '
+        '«••• TERCER LUGAR •••»: la lectura nueva la lee como el tercer puesto, y MARTINES —que en esa llave sólo juega '
+        'ahí; MARTINEZ (MaYeuTyK) jugó las semis— deja de cobrar 5.250. ¿MARTINES es MARTINEZ? «Sí cuenta» = así'),
+}
+#: el origen de esa pregunta en `Pendientes`. ⚠️ Sin «llaves»: con «llaves», ✅ Decidir la lee como una llave retenida
+ORIGEN_ESPERA = 'lector: espera a Dlx'
+
+
+def espera_a_dlx(nom, sv, fec, cargado, decision):
+    """⏸️ La pregunta de `ESPERAN_A_DLX` que frena este evento, o `None`. Pura: `cargado` es el evento ya cargado (o
+    `None`) y `decision` la de ✅ Decidir para el evento («cuenta» la suelta). Sólo frena lo YA CARGADO: lo nuevo no
+    está en la lista."""
+    q = ESPERAN_A_DLX.get((nom, sv, fec))
+    if not q or not cargado or decision == 'cuenta':
+        return None
+    return q
+
+
 def cargado_como(nom, sv, fec, cargadas=None):
     """El evento YA CARGADO (`datos/llaves_t1.json`) con esta identidad —nombre, servidor y fecha—, o `None`."""
     return next((ll for ll in (_cargadas() if cargadas is None else cargadas)
@@ -3591,6 +3629,41 @@ _GANADO = re.compile(r'(?:ganad[oa]|ganador(?:a)?|gan[oó])\s*[#:]\s*(.+?)\s*(?:
 #: 🏆 el otro finalista que nadie dijo (un «Bracket incompleto» al que Dlx le eligió el campeón): no cobra ni es duelo, y
 #: tampoco es un nombre desconocido. Va como «Sin integrantes», el mismo trato que un equipo que nadie sabe quiénes son
 OTRO_FINALISTA = 'el otro finalista'
+
+
+def sin_campeon_contestado(limpias, cd):
+    """🏆 `(filas, campeón de la llave o None)`: si Dlx contestó «sin campeón» (R24) y la llave AHORA dice un campeón, manda
+    lo contestado. La final queda sin ganador y con la nota de R24 —los dos finalistas cobran el promedio de 1.º y 2.º,
+    como hoy— y se devuelve el campeón que dice la llave, para avisarlo.
+
+    🔴 FAT BATTLES PALOOZA EDICIÓN HALOWEEN (#617, ACAD, 31/10/2026), al juntar la rama de los lectores con main (01/12):
+    la rama lee la corona al pie («# 👑 MILO 🇲🇽») como CAMPEÓN, y la llave pasaba a tener campeón. Como `con_campeon()`
+    sólo corre si la llave no lo tiene, el «sin campeón» que Dlx contestó en ✅ Decidir (12/11) dejaba de aplicarse y
+    Milo salía campeón solo: +1.250 a Milo y −1.250 a Panchok. Un cambio de campeón no entra sin que Dlx lo diga: con
+    «Ganó MILO 🇲🇽» la decisión cambia y esto ya no corre.
+
+    ⚠️ Sólo si la final de la llave es la MISMA que Dlx vio (los mismos dos lados, `decidir.clave_lado()`) y es una
+    sola: si la llave cambió, es otra pregunta y sigue el camino de siempre (`con_campeon()`)."""
+    import decidir as DEC
+    if not cd or not cd.get('promedio') or cd.get('ganador') != DEC.CAMPEON_PROMEDIO:
+        return limpias, None
+    k = DEC.clave_lado
+    quiero = [{k(x) for x in lados} for lados in cd.get('batallas') or []]
+    fin = [i for i, f in enumerate(limpias)
+           if str(f.get('ronda') or '').strip().lower() == 'final' and str(f.get('ganador') or '').strip()]
+    if len(fin) != 1:
+        return limpias, None
+    f = limpias[fin[0]]
+    if {k(f.get('ladoA')), k(f.get('ladoB'))} not in quiero:
+        return limpias, None
+    g = str(f.get('ganador')).strip()
+    n0 = str(f.get('notas') or '').strip()
+    out = list(limpias)
+    # ⚠️ la MISMA nota que pone `con_campeon()` para R24, letra por letra: es lo que ya está cargado, y una nota
+    # distinta haría ver la llave como cambiada después de pagarla
+    out[fin[0]] = dict(f, ganador='', notas=(n0 + '; ' if n0 else '') + (
+        '%s: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)' % SIN_CAMPEON_NOTA))
+    return out, g
 
 
 def con_campeon(limpias, d_grupo, cd, base):
@@ -7883,6 +7956,34 @@ def _self_check():
                         [{'nombre': 'DENME MODERADOR LPM', 'servidor': 'URBF',
                           'cuando': '2026-09-29T20:00:00'}], 'DENME MODERADOR LPM', 'URBF',
                         '29/09') is None),
+        # ⏸️ lo que espera a Dlx (01/12/2026): frena el evento ya cargado, lo suelta «Sí cuenta», y lo nuevo no se frena
+        ('⏸️ #597, #372, #630 y #580 esperan a Dlx: cargados, quedan como están; con «Sí cuenta», o sin cargar, siguen; y '
+         'ninguna pregunta dice «llaves» en el origen (sería una llave retenida)',
+         bool(espera_a_dlx('RED BULL COLOMBIA', 'LKR', '09/11', {'n': 597}, None))
+         and bool(espera_a_dlx('__ RAP EXHIBITION 2 8 __', 'SR', '29/09', {'n': 372}, None))
+         and bool(espera_a_dlx('ELITE FESTIVAL VOL. 1', 'ACAD', '13/11', {'n': 630}, None))
+         and bool(espera_a_dlx('LLAVES PARA LA DISCORD STYLE 17', 'DDS', '23/10', {'n': 580}, None))
+         and espera_a_dlx('RED BULL COLOMBIA', 'LKR', '09/11', {'n': 597}, 'cuenta') is None
+         and espera_a_dlx('RED BULL COLOMBIA', 'LKR', '09/11', None, None) is None
+         and espera_a_dlx('RED BULL COLOMBIA', 'LKR', '10/11', {'n': 1}, None) is None
+         and 'llaves' not in ORIGEN_ESPERA.lower()),
+        # 🏆 #617 (ACAD, 31/10): Dlx contestó «sin campeón» y después la llave se lee con la corona al pie: manda lo
+        # contestado, la final queda sin ganador con la nota de R24, y se dice quién dice la llave
+        ('#617: el «sin campeón» de Dlx manda sobre la corona que la llave trae después; con otra final, o con «Ganó X», '
+         'no se toca',
+         (lambda cd617, f617: sin_campeon_contestado(f617, cd617)[1] == 'MILO 🇲🇽'
+          and sin_campeon_contestado(f617, cd617)[0][1]['ganador'] == ''
+          and SIN_CAMPEON_NOTA in sin_campeon_contestado(f617, cd617)[0][1]['notas']
+          and sin_campeon_contestado(f617, cd617)[0][0] == f617[0]
+          and tiene_campeon(sin_campeon_contestado(f617, cd617)[0])
+          and sin_campeon_contestado([f617[0], dict(f617[1], ladoB='MCO 🇦🇷')], cd617) == (
+              [f617[0], dict(f617[1], ladoB='MCO 🇦🇷')], None)
+          and sin_campeon_contestado(f617, dict(cd617, ganador='MILO 🇲🇽', promedio=False)) == (f617, None)
+          and sin_campeon_contestado(f617, None) == (f617, None))(
+             {'ganador': '(sin campeón)', 'promedio': True, 'ronda': 'final', 'batallas': [['Panchok 🇨🇱', 'MILO 🇲🇽']],
+              'pasaron': []},
+             [{'ronda': 'semifinales', 'ladoA': 'MILO 🇲🇽', 'ladoB': 'Tokio🇦🇷', 'ganador': 'MILO 🇲🇽', 'notas': ''},
+              {'ronda': 'final', 'ladoA': 'MILO 🇲🇽', 'ladoB': 'Panchok 🇨🇱', 'ganador': 'MILO 🇲🇽', 'notas': ''}])),
         # 🏆 el campeón que Dlx eligió en un «Bracket incompleto» (13/10/2026): `con_campeon()` y `ultima_ronda_de()`
         ('Bracket incompleto, «Ganó nacho» en una semifinal de tres sin final: nacho le gana a los otros dos (cobran '
          'semifinal) y es campeón contra «el otro finalista», que no cobra ni es duelo',
@@ -9863,6 +9964,7 @@ def main():
     ver_recortadas, dos_llaves = [], []
     # 🔒 y la que ya está cargada con la de #veredictos y esta corrida cambiaría: ver `traba_de_veredictos()`
     ver_trabadas = []
+    esperan_dlx = []
     links_llaves = {}                   # 'evento|servidor|fecha' -> [links]
     podio_ev = {}                       # 'evento|servidor|fecha' -> {nombre: id}
     ident_ev = {}                       # 'evento|servidor|fecha' -> lo de identidad_de_grupo()
@@ -10246,6 +10348,11 @@ def main():
             else:
                 dos_llaves.append((nom, ligas[0], fec, _dos_v))
             continue
+        # ⏸️ Y LO QUE ESPERA UNA RESPUESTA DE DLX NO CAMBIA SOLO (01/12/2026): ver `ESPERAN_A_DLX`
+        _esp = espera_a_dlx(nom, ligas[0], fec, cargado_como(nom, ligas[0], fec), dec) if ligas else None
+        if _esp:
+            esperan_dlx.append((nom, ligas[0], fec, _esp))
+            continue
         # 🔒 Y LA QUE YA ESTÁ CARGADA CON LA DE #VEREDICTOS NO CAMBIA SOLA (20/11/2026, #556 y #564): cargar es reemplazar,
         # así que la recortada —o la memoria de #veredictos vencida— la volvía a pagar con la del organizador sin que Dlx
         # lo eligiera. Se retiene y se pregunta, con los puntos de antes y de después: ver `traba_de_veredictos()`
@@ -10379,6 +10486,14 @@ def main():
                                         vidas=_vidas_g)
         # 🏆 Y EL CAMPEÓN QUE DLX ELIGIÓ EN UN «BRACKET INCOMPLETO» (13/10/2026): ver `con_campeon()`
         cd = DEC.campeon_decidido(nom, ligas[0], fec) if ligas else None
+        # 🏆 y el «sin campeón» que Dlx contestó manda sobre la llave que DESPUÉS se lee con campeón (#617, la corona al
+        # pie): ver `sin_campeon_contestado()`
+        limpias, _gan_llave = sin_campeon_contestado(limpias, cd)
+        if _gan_llave:
+            print('   🏆 %s · %s · %s: la llave dice campeón %s y en ✅ Decidir se contestó «sin campeón»: queda lo '
+                  'contestado (los dos finalistas, el promedio). «Ganó %s» lo cambia'
+                  % (nom[:30], ligas[0], fec, _gan_llave, _gan_llave))
+            _por_dlx = True
         if cd and not tiene_campeon(limpias):
             limpias, d_grupo, _calza = con_campeon(limpias, d_grupo, cd, {
                 'evento': base.get('evento') or nom, 'servidor': base.get('servidor') or ligas[0],
@@ -10524,6 +10639,8 @@ def main():
     for ev, sv_i, fec_i, que in ver_trabadas:
         print('   🔒 %s (%s · %s): queda como está cargado, %s'
               % (ev, sv_i, fec_i, que or 'porque Dlx eligió la de #veredictos'))
+    for ev, sv_i, fec_i, _q in esperan_dlx:
+        print('   ⏸️ %s (%s · %s): queda como está cargado hasta que Dlx conteste en ✅ Decidir' % (ev, sv_i, fec_i))
     for ev, nb in esperan:
         print('   ⏸️ %s: 5 vidas que espera %d batalla(s) en ✅ Decidir' % (ev, nb))
     if decididas:
@@ -10817,6 +10934,10 @@ def main():
     lote += [('Dos llaves', ORIGEN_TRABADA, '%s · %s · %s' % (ev, sv_i, fec_i),
               con_link(que[0].upper() + que[1:] + '. Queda como está hasta que elijas.', (ev, sv_i, fec_i)))
              for ev, sv_i, fec_i, que in ver_trabadas if que]
+    # ⏸️ y lo que espera una respuesta de Dlx (`ESPERAN_A_DLX`): una vez por evento, como «Evento dudoso»
+    lote += [('Evento dudoso', ORIGEN_ESPERA, '%s · %s · %s' % (ev, sv_i, fec_i),
+              con_link(que[0].upper() + que[1:] + '. Queda como está cargado hasta que contestes.', (ev, sv_i, fec_i)))
+             for ev, sv_i, fec_i, que in esperan_dlx]
     if lote:
         k = P.anotar_varios(lote)
         print('   ✅ %d nueva(s) en `Pendientes` (%d ya estaban)'
