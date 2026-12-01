@@ -100,13 +100,16 @@ export function ver(o, quien, ahora = Date.now()) {
 }
 
 // ═══ 🎙️ LA BATALLA DE VOZ ═══════════════════════════════════════════════════════════════════════════════════════════
+/** 📋 La hoja de Krish con los dos nombres ya puestos (30/11/2026, Dlx: «dale» a las 10 líneas que lee su página: `?a=` y
+ *  `&b=`). Mientras Krish no las pegue, su hoja ignora lo que viene después del `?` y abre como siempre. Pura. */
+export const hojaDe = (a, b) => HOJA + '?a=' + encodeURIComponent(String(a || 'MC 1').slice(0, 24)) + '&b=' + encodeURIComponent(String(b || 'MC 2').slice(0, 24));
 export function hiloMsg(x, y, voz) {
   return { flags: V.V2, allowed_mentions: { users: [x.quien, y.quien] }, components: [
     V.T('<@' + x.quien + '> vs <@' + y.quien + '>'),
     V.caja(V.COLOR.mag, [V.T('### 🎙️ ¡Batalla encontrada!\n**' + esc(x.nombre || 'Alguien') + '** vs **' + esc(y.nombre || 'Alguien') + '**, de nivel parecido. '
       + 'Vayan a <#' + voz + '> y batallen. Pónganse de acuerdo acá: beat, rondas y quién arranca.\n'
       + '-# Es amistosa: no suma en la Liga. Si alguien juzga, que use la hoja oficial de puntuación de Under Legends.')]),
-    V.fila(V.enlace('Ir al cypher', 'https://discord.com/channels/' + GUILD + '/' + voz, '🎙️'), V.enlace('Hoja de puntuación', HOJA, '📋'))] };
+    V.fila(V.enlace('Ir al cypher', 'https://discord.com/channels/' + GUILD + '/' + voz, '🎙️'), V.enlace('Hoja de puntuación', hojaDe(x.nombre, y.nombre), '📋'))] };
 }
 async function armar(o, par, ahora) {
   const [x, y] = par;

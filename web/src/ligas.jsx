@@ -1618,6 +1618,9 @@ function CabFinal({ liga, tag, titulo, bajada, nums, id }) {
   );
 }
 
+// 🗓️ (30/11/2026, Dlx: «después de la gala. La superliga será durante la temporada 2, pero eso de PRE-T2 me gusta también
+// para intentar otras cosas»): la T2 arranca después de la gala del 1/1 y la Superliga se juega en ella. Hasta ese día
+// decía «es parte de la T1 y la T2 arranca cuando termina» (16/10)
 function Superliga({ liga }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   const top = topCierre(liga, 'competitivo');
@@ -1625,7 +1628,7 @@ function Superliga({ liga }) {
   return (
     <>
       <CabFinal liga={liga} id="superliga" tag={'LIGA GLOBAL · AL CIERRE DE LA ' + (liga.temp || 'T1')} titulo="Superliga"
-        bajada={<>Los 16 primeros del <a href="#/ranking/competitivo">Competitivo</a>{fin ? <> al cierre de la temporada, el {diaSin(fin)}</> : null}. Se juega después de la Clausura y es parte de la T1: la Temporada 2 arranca cuando termina.</>}
+        bajada={<>Los 16 primeros del <a href="#/ranking/competitivo">Competitivo</a>{fin ? <> al cierre de la temporada, el {diaSin(fin)}</> : null}. Se juega después de la Clausura, ya en la Temporada 2, que arranca después de la gala del 1/1.</>}
         nums={[[dias === 0 ? 'CIERRA' : 'DÍAS AL CIERRE', dias > 0 ? dias : dias === 0 ? 'HOY' : '—'], ['CLASIFICAN', CIERRE], ['DIRECTOS', 4], ['FECHAS', 9]]} />
       <Sec id="lgf-como" titulo="Cómo se juega">
         <ol className="lgf-pasos">
@@ -1648,7 +1651,7 @@ function Superliga({ liga }) {
       <Sec id="lgf-premios" titulo="Los premios"><Premios items={PREMIOS_SUPER} /></Sec>
       <Sec id="lgf-otra" titulo="Antes, la Clausura">
         <p className="lgf-p0">El orden: cierra la temporada, primero se juega la <b>Clausura</b> —los 16 primeros de la Temporada, en una llave— y
-          después la Superliga. Quien está en las dos, juega las dos. Lo que se juegue en los servidores mientras tanto ya cuenta para la pre-temporada 2.</p>
+          después, ya en la Temporada 2, la Superliga. Quien está en las dos, juega las dos.</p>
         <a className="btn borde2 chico" href="#/ligas/clausura">Ver la Clausura</a>
       </Sec>
     </>
@@ -1680,7 +1683,7 @@ function Clausura({ liga }) {
       <Sec id="lgf-premios" titulo="Los premios"><Premios items={PREMIOS_CLAUSURA} /></Sec>
       <Sec id="lgf-otra" titulo="Después, la Superliga">
         <p className="lgf-p0">Cuando termina la Clausura, los 16 primeros del <b>Competitivo</b> juegan la Superliga: los 4 primeros directo y los otros
-          12, un duelo a muerte por 6 lugares. Es parte de la T1, y la Temporada 2 arranca cuando termina.</p>
+          12, un duelo a muerte por 6 lugares. Se juega durante la Temporada 2, que arranca después de la gala del 1/1.</p>
         <a className="btn borde2 chico" href="#/ligas/superliga">Ver la Superliga</a>
       </Sec>
     </>

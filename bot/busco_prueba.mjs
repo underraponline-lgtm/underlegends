@@ -22,7 +22,7 @@ ok(!entra(pm) && JSON.stringify(pm.allowed_mentions) === '{"parse":[]}' && /bb:v
 ok(!/bb:esc/.test(JSON.stringify(BB.panelMsg(0, 0, false))) && V.textoV2(BB.panelMsg(0, 0, false)).includes('Nadie'), 'sin las impoescritas prendidas, sólo voz');
 const hm = BB.hiloMsg({ quien: A, nombre: 'Nube' }, { quien: B, nombre: 'Zurdo' }, BB.VOZ.intermedio);
 ok(hm.components[0].content === '<@' + A + '> vs <@' + B + '>' && hm.allowed_mentions.users.join() === A + ',' + B
-  && JSON.stringify(hm).includes(BB.HOJA) && JSON.stringify(hm).includes('<#' + BB.VOZ.intermedio + '>') && !entra(hm),
+  && JSON.stringify(hm).includes(BB.HOJA + '?a=Nube&b=Zurdo') && JSON.stringify(hm).includes('<#' + BB.VOZ.intermedio + '>') && !entra(hm),
 'el hilo: las menciones afuera, el cypher y la hoja de puntuación de Under Legends');
 ok(BB.txt({ estado: 'tope' }).includes(String(BB.DIA_MAX)) && BB.txt({ modo: 'escrita', estado: 'apagado' }).includes('impoescritas'), 'los textos: el tope, y la escrita habla como las impoescritas');
 
