@@ -34912,7 +34912,7 @@
   ],
   "n": 527,
   "nombre": "2v2 2",
-  "participantes": 17,
+  "participantes": 16,
   "rondas": [
    {
     "b": [
@@ -34943,7 +34943,7 @@
      [
       [
        "Sin límites 🇵🇪 + Vilca🇵🇪",
-       "okam🇨🇷 -sosa🇺🇾"
+       "okam🇨🇷 + sosa🇺🇾"
       ],
       "",
       "sin ganador: espera en ✅ Decidir"
@@ -34959,7 +34959,7 @@
        "LRS, Artezzy"
       ],
       "OKAM, .SosaATR",
-      "Revivido: Artezzy 🇵🇪; Sin integrantes: okam🇨🇷 -sosa🇺🇾"
+      "Revivido: Artezzy 🇵🇪"
      ],
      [
       [
@@ -34980,14 +34980,11 @@
        "Mc arepa, roda mc 🇵🇦"
       ],
       "OKAM, .SosaATR",
-      "Sin integrantes: okam🇨🇷 -sosa🇺🇾"
+      ""
      ]
     ],
     "r": "Final"
    }
-  ],
-  "sin": [
-   "okam🇨🇷 -sosa🇺🇾"
   ],
   "sv": "FDS",
   "tabla": [
@@ -70662,45 +70659,45 @@
   ],
   "n": 724,
   "nombre": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
-  "participantes": 18,
+  "participantes": 19,
   "rondas": [
    {
     "b": [
      [
       [
-       "Dominick 🇵🇪",
-       "Zaphyro🇵🇪",
-       "R-Flow 🇪🇸"
+       "LAST",
+       "Krish",
+       "DarkoMC"
       ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
+      "LAST",
+      "triple (3 bandas)"
      ],
      [
       [
-       "Krish 🇪🇸",
-       "Last🇺🇾",
-       "DarkoMC🇲🇽"
+       "Panchok",
+       "Bloody",
+       "Chop"
       ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
+      "Panchok, Bloody",
+      "triple (3 bandas, pasan 2); también pasa: bloody"
      ],
      [
       [
-       "Panchock🇨🇱",
-       "bloody",
-       "Chop🇭🇳"
+       "R-Flow",
+       "Dominick",
+       "Zaphyro🇵🇪"
       ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
+      "R-Flow",
+      "triple (3 bandas)"
      ],
      [
       [
-       "Vice 🇨🇷",
+       "Vize",
        "Marcosq14",
-       "Monet 🇨🇳"
+       "Monet"
       ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
+      "Vize, Marcosq14",
+      "triple (3 bandas, pasan 2); también pasa: Marcosq14"
      ]
     ],
     "r": "Cuartos"
@@ -70709,16 +70706,16 @@
     "b": [
      [
       [
-       "Panchok-Bloddy",
-       "last-lizenin"
+       "Panchok, Bloody",
+       "LAST, Mito"
       ],
-      "Panchok-Bloddy",
-      "Walk-in 1: Panchok-Bloddy"
+      "Panchok, Bloody",
+      ""
      ],
      [
       [
-       "fabris-Rflow",
-       "Vice-Marcos"
+       "fabris + Rflow",
+       "Vice + Marcos"
       ],
       "",
       "sin ganador: espera en ✅ Decidir"
@@ -70730,11 +70727,11 @@
     "b": [
      [
       [
-       "Panchok-bloody-Lisenin",
-       "Colesito-Fabris-marcos"
+       "Panchok, Bloody, Lisenin",
+       "Colesito, Fabris, Marcos"
       ],
-      "Panchok-bloody-Lisenin",
-      "Walk-in 2: Colesito-Fabris-marcos"
+      "Panchok, Bloody, Lisenin",
+      ""
      ]
     ],
     "r": "Final"
@@ -70743,19 +70740,74 @@
   "sv": "WOF",
   "tabla": [
    [
-    "Panchok-bloody-Lisenin",
+    "Bloody",
     "Campeón",
-    10000
+    3333
    ],
    [
-    "last-lizenin",
+    "Lisenin",
+    "Campeón",
+    3333
+   ],
+   [
+    "Panchok",
+    "Campeón",
+    3333
+   ],
+   [
+    "LAST",
     "Semifinal",
-    5250
+    2625
    ],
    [
-    "Colesito-Fabris-marcos",
+    "Mito",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Chop",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Colesito",
     "Subcampeón",
-    1875
+    2500
+   ],
+   [
+    "DarkoMC",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Fabris",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Marcos",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "Monet",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Zaphyro🇵🇪",
+    "Cuartos",
+    2500
    ]
   ],
   "ver": {
@@ -71810,12 +71862,12 @@
      ],
      [
       [
-       "Assuan",
        "NC",
+       "Assuan",
        "Soulb"
       ],
-      "Assuan",
-      "triple (3 bandas)"
+      "NC, Assuan",
+      "triple (3 bandas, pasan 2); también pasa: Assuan 🇨🇱"
      ],
      [
       [
@@ -71823,8 +71875,8 @@
        "Sanito",
        "Selek"
       ],
-      "Geoka",
-      "triple (3 bandas)"
+      "Geoka, Sanito",
+      "triple (3 bandas, pasan 2); también pasa: ZAFEYN 🇨🇱"
      ],
      [
       [
@@ -71833,16 +71885,7 @@
        "TheOg"
       ],
       "Colesito",
-      "triple (3 bandas)"
-     ],
-     [
-      [
-       "HAT 🇦🇷",
-       "DarnBless",
-       "Tony"
-      ],
-      "HAT 🇦🇷, DarnBless",
-      "triple (3 bandas, pasan 2); también pasa: DarnBless 🇨🇴"
+      "triple (3 bandas); Drafteado: colesito🇨🇴"
      ],
      [
       [
@@ -71881,32 +71924,32 @@
     "b": [
      [
       [
-       "DarnBless",
+       "Tony, DarnBless",
        "THO, Luzzano"
       ],
-      "DarnBless",
+      "Tony, DarnBless",
       ""
      ],
      [
       [
        "Makmah, Leiter",
-       "Geoka"
+       "ZAFE, Geoka"
       ],
       "Makmah, Leiter",
-      ""
+      "Drafteado: ZAFE"
      ],
      [
       [
-       "Colesito",
+       "Colesito, OG",
        "Paria, Flash"
       ],
-      "Colesito",
-      "Drafteado: - FLASH"
+      "Colesito, OG",
+      "Drafteado: FLASH"
      ],
      [
       [
-       "NC - ASUAN",
-       "HAT + - XPLICIT"
+       "NC + ASUAN",
+       "HAT + XPLICIT"
       ],
       "",
       "sin ganador: espera en ✅ Decidir"
@@ -71918,19 +71961,19 @@
     "b": [
      [
       [
-       "DarnBless, THO",
-       "Colesito, Flash"
+       "Tony, DarnBless, THO",
+       "Colesito, OG, Flash"
       ],
-      "DarnBless, THO",
+      "Tony, DarnBless, THO",
       ""
      ],
      [
       [
-       "MAKMAH - LEITER - ZAFE",
-       "Assuan"
+       "Makmah, Leiter, ZAFE",
+       "HAT, XPIICIT, Assuan"
       ],
-      "MAKMAH - LEITER - ZAFE",
-      ""
+      "Makmah, Leiter, ZAFE",
+      "Drafteado: HAT"
      ]
     ],
     "r": "Semifinales"
@@ -71939,10 +71982,10 @@
     "b": [
      [
       [
-       "TONY - DARNBLESS - THO, Colesito",
-       "MAKMAH - LEITER - ZAFE, HAT 🇦🇷"
+       "Tony, DarnBless, THO, Colesito",
+       "Makmah, Leiter, ZAFE, HAT"
       ],
-      "TONY - DARNBLESS - THO, Colesito",
+      "Tony, DarnBless, THO, Colesito",
       ""
      ]
     ],
@@ -71953,48 +71996,68 @@
   "tabla": [
    [
     "Colesito",
-    "Semifinal",
-    7625
-   ],
-   [
-    "Assuan",
-    "Semifinal",
-    5250
-   ],
-   [
-    "TONY - DARNBLESS - THO",
     "Campeón",
-    5000
+    4250
+   ],
+   [
+    "THO",
+    "Campeón",
+    3750
+   ],
+   [
+    "HAT",
+    "Subcampeón",
+    3625
+   ],
+   [
+    "ZAFE",
+    "Subcampeón",
+    3125
    ],
    [
     "Flash",
     "Semifinal",
-    3875
-   ],
-   [
-    "HAT 🇦🇷",
-    "Subcampeón",
-    3750
-   ],
-   [
-    "MAKMAH - LEITER - ZAFE",
-    "Subcampeón",
-    3750
+    3000
    ],
    [
     "DarnBless",
-    "Semifinal",
-    2625
+    "Campeón",
+    2500
    ],
    [
-    "Geoka",
-    "Cuartos",
+    "Tony",
+    "Campeón",
     2500
    ],
    [
     "DIANA 🇦🇷",
     "Octavos",
     1875
+   ],
+   [
+    "Leiter",
+    "Subcampeón",
+    1875
+   ],
+   [
+    "Makmah",
+    "Subcampeón",
+    1875
+   ],
+   [
+    "Assuan",
+    "Semifinal",
+    1750
+   ],
+   [
+    "OG",
+    "Semifinal",
+    1750
+   ],
+   [
+    "XPIICIT",
+    "Semifinal",
+    1750
    ],
    [
     "CHAVETO 🇩🇴",
@@ -72012,13 +72075,13 @@
     1250
    ],
    [
-    "Kronos",
-    "Octavos",
+    "Geoka",
+    "Cuartos",
     1250
    ],
    [
-    "Leiter",
-    "Cuartos",
+    "Kronos",
+    "Octavos",
     1250
    ],
    [
@@ -72027,23 +72090,8 @@
     1250
    ],
    [
-    "Makmah",
-    "Cuartos",
-    1250
-   ],
-   [
-    "NC",
-    "Octavos",
-    1250
-   ],
-   [
     "Paria",
     "Cuartos",
-    1250
-   ],
-   [
-    "Sanito",
-    "Octavos",
     1250
    ],
    [
@@ -72062,17 +72110,7 @@
     1250
    ],
    [
-    "THO",
-    "Cuartos",
-    1250
-   ],
-   [
     "TheOg",
-    "Octavos",
-    1250
-   ],
-   [
-    "Tony",
     "Octavos",
     1250
    ],

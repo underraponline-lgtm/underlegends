@@ -2225,6 +2225,11 @@
     "t1",
     1795751718747
    ],
+   "⭐ PENTACAMPEÓN": [
+    "⭐ PENTACAMPEÓN",
+    "t1",
+    1796112310968
+   ],
    "🌍 TROTAMUNDOS": [
     "🌍 TROTAMUNDOS",
     "t1",
@@ -2246,7 +2251,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x4",
+    "👑 CAMPEÓN x5",
     "t1",
     1794673899934
    ],
@@ -3669,7 +3674,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x5",
+    "👑 CAMPEÓN x6",
     "t1",
     1793029252929
    ],
@@ -4325,6 +4330,15 @@
    ]
   }
  },
+ "darkomc": {
+  "temporada": {
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1796112310968
+   ]
+  }
+ },
  "darnbless": {
   "competitivo": {
    "🗡️ MATAGIGANTES": [
@@ -4366,6 +4380,11 @@
     "t1",
     1796057783163
    ],
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1796112310968
+   ],
    "💯 CENTENARIO": [
     "💯 CENTENARIO",
     "t1",
@@ -4380,6 +4399,11 @@
     "🔟 DOBLE DÍGITO",
     "t1",
     1793410677837
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796112310968
    ],
    "🧟 RESUCITADO": [
     "🧟 RESUCITADO",
@@ -6438,6 +6462,20 @@
     "🥉 AL PODIO",
     "t1",
     1793317391221
+   ]
+  }
+ },
+ "fabris": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1796112310968
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796112310968
    ]
   }
  },
@@ -9033,10 +9071,20 @@
     "t1",
     1794764146474
    ],
+   "🏁 SEMIFINALISTA SERIAL": [
+    "🏁 SEMIFINALISTA SERIAL",
+    "t1",
+    1796112310968
+   ],
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x2",
     "t1",
     1793029252929
+   ],
+   "💯 CENTENARIO": [
+    "💯 CENTENARIO",
+    "t1",
+    1796112310968
    ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
@@ -9112,6 +9160,20 @@
     "🥉 AL PODIO",
     "t1",
     1793930915855
+   ]
+  }
+ },
+ "leiter": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1796112310968
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796112310968
    ]
   }
  },
@@ -9681,6 +9743,30 @@
     "🧳 VIAJERO",
     "t1",
     1793392282898
+   ]
+  }
+ },
+ "lisenin": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1796112310968
+   ],
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1796112310968
+   ],
+   "🚪 DEBUT CON CORONA": [
+    "🚪 DEBUT CON CORONA",
+    "t1",
+    1796112310968
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796112310968
    ]
   }
  },
@@ -10844,6 +10930,11 @@
     "👑 CAMPEÓN x1",
     "t1",
     1794764146474
+   ],
+   "💯 CENTENARIO": [
+    "💯 CENTENARIO",
+    "t1",
+    1796112310968
    ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
@@ -12630,6 +12721,11 @@
     "🌍 TROTAMUNDOS",
     "t1",
     1794353523538
+   ],
+   "💯 CENTENARIO": [
+    "💯 CENTENARIO",
+    "t1",
+    1796112310968
    ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
@@ -15172,7 +15268,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x18",
+    "👑 CAMPEÓN x19",
     "t1",
     1793029252929
    ],
@@ -19174,6 +19270,16 @@
  },
  "tho": {
   "servidor": {
+   "🏅 PODIOS": [
+    "🏅 PODIOS",
+    "t1",
+    1796112310968
+   ],
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1796112310968
+   ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
     "t1",
@@ -19181,6 +19287,11 @@
    ]
   },
   "temporada": {
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1796112310968
+   ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
     "t1",
@@ -19262,6 +19373,11 @@
  },
  "tony": {
   "servidor": {
+   "🏅 PODIOS": [
+    "🏅 PODIOS",
+    "t1",
+    1796112310968
+   ],
    "🏆 CAMPEÓN": [
     "🏆 CAMPEÓN",
     "t1",
@@ -21599,6 +21715,20 @@
     "🥉 AL PODIO",
     "t1",
     1794803808212
+   ]
+  }
+ },
+ "zafe": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1796112310968
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796112310968
    ]
   }
  },

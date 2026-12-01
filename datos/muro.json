@@ -204,10 +204,6 @@
 "temporada"
 ]
 },
-"nc": {
-"rg": "D",
-"c": []
-},
 "tam": {
 "rg": "B",
 "c": []
@@ -220,6 +216,10 @@
 "servidor",
 "temporada"
 ]
+},
+"nc": {
+"rg": "D",
+"c": []
 },
 "okam": {
 "rg": "C",
@@ -464,6 +464,15 @@
 "temporada"
 ]
 },
+"marcos": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "lordviruzz": {
 "rg": "D",
 "c": [
@@ -488,15 +497,6 @@
 },
 "vilca": {
 "rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"marcos": {
-"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -612,6 +612,10 @@
 "temporada"
 ]
 },
+"monet": {
+"rg": "C",
+"c": []
+},
 "gocho": {
 "rg": "C",
 "c": [
@@ -636,10 +640,6 @@
 "servidor",
 "temporada"
 ]
-},
-"monet": {
-"rg": "C",
-"c": []
 },
 "trelok": {
 "rg": "B",
@@ -757,6 +757,14 @@
 "temporada"
 ]
 },
+"darnbless": {
+"rg": "E",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "1200": {
 "rg": "E",
 "c": []
@@ -781,14 +789,6 @@
 "eclipsito": {
 "rg": "D",
 "c": []
-},
-"darnbless": {
-"rg": "E",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
 },
 "badterne": {
 "rg": "",
@@ -933,10 +933,6 @@
 "temporada"
 ]
 },
-"assuan": {
-"rg": "",
-"c": []
-},
 "krish": {
 "rg": "E",
 "c": [
@@ -975,6 +971,10 @@
 ]
 },
 "under": {
+"rg": "",
+"c": []
+},
+"assuan": {
 "rg": "",
 "c": []
 },
@@ -1170,6 +1170,14 @@
 "temporada"
 ]
 },
+"tho": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
 "kochi": {
 "rg": "",
 "c": [
@@ -1261,14 +1269,6 @@
 "c": []
 },
 "deluxe": {
-"rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
-},
-"tho": {
 "rg": "",
 "c": [
 "pais",
@@ -2955,22 +2955,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-22T06:29:59Z",
-"quien": [
-"Verc"
-],
-"carta": "pais"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-22T06:29:59Z",
-"quien": [
-"Velatz"
-],
-"carta": "pais"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-22T06:29:59Z",
@@ -6437,6 +6421,28 @@
 "Benjixo"
 ],
 "carta": "temporada"
+},
+{
+"tipo": "racha",
+"t": "2026-12-01T08:04:33Z",
+"quien": [
+"Colesito"
+],
+"ks": [
+"colesito"
+],
+"racha": 5
+},
+{
+"tipo": "racha",
+"t": "2026-12-01T08:04:33Z",
+"quien": [
+"OG"
+],
+"ks": [
+"og"
+],
+"racha": 5
 }
 ],
 "noche_antes": {
@@ -8857,7 +8863,7 @@
 "temporada:colesito": "2026-11-27T06:34:42Z"
 },
 "racha": {
-"makmah": 0,
+"makmah": 1,
 "oasis": 3,
 "pichulamc": 0,
 "erian": 1,
@@ -8866,10 +8872,10 @@
 "six": 2,
 "verc": 0,
 "vandu": 0,
-"panchok": 10,
+"panchok": 11,
 "carlosss": 2,
 "liberia": 0,
-"colesito": 4,
+"colesito": 5,
 "agus": 0,
 "mrstillballin": 5,
 "mco": 1,
@@ -8877,7 +8883,7 @@
 "yinn": 1,
 "miniboy": 0,
 "tam": 0,
-"og": 4,
+"og": 5,
 "abyssus": 1,
 "nc": 0,
 "nxuz": 0,
@@ -8893,7 +8899,7 @@
 "sinlimites": 0,
 "majiztral": 0,
 "criszj": 0,
-"bloody": 2,
+"bloody": 3,
 "tuca": 0,
 "drexx": 0,
 "cronox": 0,
@@ -8927,7 +8933,7 @@
 "leonart": 0,
 "lvel": 0,
 "dynoco": 0,
-"marcos": 2,
+"marcos": 3,
 "jupiter": 0,
 "eidp": 0,
 "gocho": 3,
@@ -9012,7 +9018,7 @@
 "sol": 3,
 "ezias": 0,
 "raizer": 0,
-"monet": 2,
+"monet": 0,
 "deluxe": 0,
 "ikonoxx": 0,
 "efimero": 0,
@@ -9072,7 +9078,7 @@
 "beneroo": 0,
 "yeyox": 3,
 "magic": 0,
-"tho": 0,
+"tho": 2,
 "mark98": 1,
 "kourier": 3,
 "agentesombra": 0,

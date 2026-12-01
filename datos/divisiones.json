@@ -1007,6 +1007,27 @@
      ]
     ],
     [
+     "Assuan",
+     1065,
+     10,
+     2,
+     0,
+     [
+      [
+       -11,
+       "Over"
+      ],
+      [
+       15,
+       "Magic"
+      ],
+      [
+       16,
+       "Mito"
+      ]
+     ]
+    ],
+    [
      "JOSHU",
      1065,
      6,
@@ -1427,27 +1448,6 @@
       [
        18,
        "NXUZ"
-      ]
-     ]
-    ],
-    [
-     "Assuan",
-     1046,
-     11,
-     3,
-     2,
-     [
-      [
-       -19,
-       "MAKMAH - LEITER - ZAFE"
-      ],
-      [
-       -11,
-       "Over"
-      ],
-      [
-       15,
-       "Magic"
       ]
      ]
     ],
@@ -4641,19 +4641,6 @@
       [
        24,
        "PRAISERIZA"
-      ]
-     ]
-    ],
-    [
-     "MAKMAH - LEITER - ZAFE",
-     1019,
-     1,
-     5,
-     2,
-     [
-      [
-       19,
-       "Assuan"
       ]
      ]
     ],
@@ -11823,7 +11810,7 @@
   "Ariaxer": 4,
   "Artezzy": 4,
   "Asika": 5,
-  "Assuan": 3,
+  "Assuan": 2,
   "Astral": 5,
   "Axinu": 5,
   "BELIKKO": 5,
@@ -15697,7 +15684,6 @@
  "ult": {
   "baja": [
    "AbrahamH",
-   "Assuan",
    "Deko",
    "Dynoco",
    "Dyzz",

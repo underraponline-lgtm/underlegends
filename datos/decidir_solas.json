@@ -2,284 +2,6 @@
  "_leeme": "Lo que ✅ Decidir cerró o contestó solo, con la regla y la prueba (sheet/decidir.py, resolver_solo()), para «Lo que se resolvió solo» del Dashboard y su «Deshacer». «deshechas»: lo que Dlx deshizo; ninguna regla lo vuelve a tocar. Dlx, 13/10/2026.",
  "solas": [
   {
-   "id": "a2de12cd92",
-   "tipo": "Batalla sin ganador",
-   "sec": "SIX SEVEN STYLE 3 · DDS · 16/11 · #652",
-   "que": "¿Quién ganó en semifinales?\nDominic 🇲🇽 🆚 crizj",
-   "r": "No se jugó",
-   "regla": "R23 · el tercer puesto que la llave escribe como otra semifinal, sin ganador: los dos quedan semifinalistas",
-   "rk": "R23",
-   "por": "el ciclo",
-   "porque": "es el tercer puesto (Dominic 🇲🇽 y crizj perdieron las semis) y la llave no dice quién lo ganó: los dos quedan como semifinalistas, el promedio de 3.º y 4.º",
-   "t": 1794859482146,
-   "filas": [
-    1436
-   ],
-   "variantes": [
-    "SIX SEVEN STYLE 3 · DDS · 16/11 · semifinales · Dominic 🇲🇽 🆚 crizj"
-   ],
-   "escribio": {
-    "batalla": "SIX SEVEN STYLE 3 · DDS · 16/11 · semifinales · Dominic 🇲🇽 🆚 crizj"
-   }
-  },
-  {
-   "id": "15e4934ba4",
-   "tipo": "Nombre desconocido",
-   "sec": "SIX SEVEN STYLE 3 · DDS · 16/11 · #652",
-   "que": "¿Quién es «Chocoperro»?",
-   "r": "Es Choco",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "alias de Choco: estaba en la llamada del evento con ese nombre",
-   "t": 1794859482146,
-   "filas": [
-    1438
-   ],
-   "variantes": [
-    "Chocoperro"
-   ],
-   "escribio": {
-    "alias": [
-     "Chocoperro",
-     "Choco"
-    ],
-    "filas": [
-     372
-    ]
-   }
-  },
-  {
-   "id": "2170a40a35",
-   "tipo": "Nombre desconocido",
-   "sec": "(sin titulo) · DDS · 10/10 · #602",
-   "que": "¿Quién es «DANU»?",
-   "r": "Es Vilca",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "alias de Vilca: la misma cuenta de Discord",
-   "t": 1794878395999,
-   "filas": [
-    1264
-   ],
-   "variantes": [
-    "DANU"
-   ],
-   "escribio": {
-    "alias": [
-     "DANU",
-     "Vilca"
-    ],
-    "filas": [
-     373
-    ]
-   }
-  },
-  {
-   "id": "890c23c1b7",
-   "tipo": "Nombre desconocido",
-   "sec": "TORNEOS · LKR · 05/11 · #620",
-   "que": "¿Quién es «Teorema 🇨🇱»?",
-   "r": "Es alguien nuevo: alta con su cuenta 1393987541929169056",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con su Discord (1393987541929169056)",
-   "t": 1794878395999,
-   "filas": [
-    1305
-   ],
-   "variantes": [
-    "Teorema 🇨🇱"
-   ],
-   "escribio": {
-    "alta": [
-     "Teorema",
-     "1393987541929169056"
-    ]
-   }
-  },
-  {
-   "id": "6b162beb74",
-   "tipo": "Nombre desconocido",
-   "sec": "no se k poner style · DDS · 28/10 · #616",
-   "que": "¿Quién es «Number Elixir 🇻🇪»?",
-   "r": "Es Number VE (en este evento)",
-   "regla": "R21 · la cuenta que se anotó así para ese evento es de alguien de la Lista que esa noche no jugó con su nombre",
-   "rk": "R21",
-   "por": "el ciclo",
-   "porque": "la cuenta @numbyng (en Discord: «#53 | 🐊 𝒩ᵤₘ𝒷ₑᵣ(𝒥𝒶𝓂𝒶𝓁 𝒱ℯ», «𝐍ᴜᴍʙᴇʀ 𝐔ɴʟᴇᴀsʜᴇᴅ») · en la Lista: Number VE se anotó como «Number Elixir» para ese evento, no es staff de DDS y esa noche no jugó con su nombre",
-   "t": 1794879237719,
-   "filas": [
-    1281
-   ],
-   "variantes": [
-    "Number Elixir 🇻🇪"
-   ],
-   "escribio": {
-    "quien": "no se k poner style · DDS · 28/10 · Number Elixir 🇻🇪"
-   }
-  },
-  {
-   "id": "480595927f",
-   "tipo": "Alias posible",
-   "sec": "🪪 Identidad",
-   "que": "¿«Number Elixir» es Number VE? La cuenta de Number VE en la Lista se anotó como «Number Elixir», y en el ranking suman aparte. Si es la misma persona, los puntos de «Number Elixir» pasan a Number VE.\nLa cuenta: https://discord.com/users/1310075576991875144",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no hace falta: «Number Elixir» ya no suma aparte en el ranking",
-   "t": 1794880964554,
-   "filas": [
-    1309
-   ],
-   "variantes": [
-    "DOS NOMBRES: «Number Elixir» → «Number VE» · cuenta 1310075576991875144"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "a5a8445b8c",
-   "tipo": "Nombre desconocido",
-   "sec": "(sin titulo) · LKR · 16/11 · #654",
-   "que": "¿Quién es «99 🇨🇱»?",
-   "r": "Es Soulb (en este evento)",
-   "regla": "R21 · la cuenta que se anotó así para ese evento es de alguien de la Lista que esa noche no jugó con su nombre",
-   "rk": "R21",
-   "por": "el ciclo",
-   "porque": "la cuenta @sj.2008_ (en Discord: «#56 | Soulb») · en la Lista: Soulb se anotó como «99» para ese evento, no es staff de LKR y esa noche no jugó con su nombre",
-   "t": 1794882894126,
-   "filas": [
-    1445
-   ],
-   "variantes": [
-    "99 🇨🇱"
-   ],
-   "escribio": {
-    "quien": "(sin titulo) · LKR · 16/11 · 99 🇨🇱"
-   }
-  },
-  {
-   "id": "8a9a20e6b0",
-   "tipo": "Nombre desconocido",
-   "sec": "(sin titulo) · LKR · 16/11 · #654",
-   "que": "¿Quién es «choque🇵🇪»?",
-   "r": "Es Andy (en este evento)",
-   "regla": "R21 · la cuenta que se anotó así para ese evento es de alguien de la Lista que esa noche no jugó con su nombre",
-   "rk": "R21",
-   "por": "el ciclo",
-   "porque": "la cuenta @andy._.2321 · en la Lista: Andy se anotó como «choque» para ese evento, no es staff de LKR y esa noche no jugó con su nombre",
-   "t": 1794882894126,
-   "filas": [
-    1451
-   ],
-   "variantes": [
-    "choque🇵🇪"
-   ],
-   "escribio": {
-    "quien": "(sin titulo) · LKR · 16/11 · choque🇵🇪"
-   }
-  },
-  {
-   "id": "f7207fed3a",
-   "tipo": "Alias posible",
-   "sec": "🪪 Identidad",
-   "que": "¿«99» es Soulb? La cuenta de Soulb en la Lista se anotó como «99», y en el ranking suman aparte. Si es la misma persona, los puntos de «99» pasan a Soulb.\nLa cuenta: https://discord.com/users/645308964141137952",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no hace falta: «99» ya no suma aparte en el ranking",
-   "t": 1794884834137,
-   "filas": [
-    1453
-   ],
-   "variantes": [
-    "DOS NOMBRES: «99» → «Soulb» · cuenta 645308964141137952"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "8648a11f7f",
-   "tipo": "Nombre desconocido",
-   "sec": "FAT BATTLES PALOOZA FECHA 10 FINALS · ACAD · 06/11 · #576",
-   "que": "¿Quién es «<:emoji_5:1462319885810925610>»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1794900731826,
-   "filas": [
-    1125
-   ],
-   "variantes": [
-    "<:emoji_5:1462319885810925610>"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "8aa82004a1",
-   "tipo": "Nombre desconocido",
-   "sec": "(sin titulo) · LKR · 16/11 · #654",
-   "que": "¿Quién es «LANCER 🇻🇪»? (también escrito «LANCER🇻🇪»)",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1794900731826,
-   "filas": [
-    1446,
-    1447
-   ],
-   "variantes": [
-    "LANCER 🇻🇪",
-    "LANCER🇻🇪"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "b2e7efb8bd",
-   "tipo": "Nombre desconocido",
-   "sec": "(sin titulo) · LKR · 16/11 · #654",
-   "que": "¿Quién es «Mecha 🇦🇷»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1794900731826,
-   "filas": [
-    1449
-   ],
-   "variantes": [
-    "Mecha 🇦🇷"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "4935618643",
-   "tipo": "Alias posible",
-   "sec": "🪪 Identidad",
-   "que": "¿«bootraxx» es BTRX? La cuenta de BTRX en la Lista se anotó como «bootraxx», y en el ranking suman aparte. Si es la misma persona, los puntos de «bootraxx» pasan a BTRX.\nLa cuenta: https://discord.com/users/1122273746099638354",
-   "r": "Es la misma persona",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "la misma persona: «bootraxx» ya es alias de BTRX",
-   "t": 1794900731826,
-   "filas": [
-    1441
-   ],
-   "variantes": [
-    "DOS NOMBRES: «bootraxx» → «BTRX» · cuenta 1122273746099638354"
-   ],
-   "escribio": {}
-  },
-  {
    "id": "187446d2ec",
    "tipo": "Nombre desconocido",
    "sec": "(sin titulo) · LKR · 16/11 · #654",
@@ -3776,6 +3498,194 @@
      406
     ]
    }
+  },
+  {
+   "id": "7d54777557",
+   "tipo": "Batalla sin ganador",
+   "sec": "CELEBRITY DEATH MATCH Vol. V · CH · 29/11 · #731",
+   "que": "¿Quién ganó en cuartos?\nNC + ASUAN 🆚 HAT + XPLICIT",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R22 · una batalla de equipos: cualquier respuesta paga lo mismo, porque quien gana y no sigue cobra su parte",
+   "rk": "R22",
+   "por": "el ciclo",
+   "porque": "es de equipos (NC + ASUAN vs HAT + XPLICIT): quien gana y no sigue cobra su parte, así que cualquier respuesta paga lo mismo, y en equipos no hay duelo",
+   "t": 1796112302602,
+   "filas": [
+    1900
+   ],
+   "variantes": [
+    "CELEBRITY DEATH MATCH Vol. V · CH · 29/11 · cuartos · NC + ASUAN 🆚 HAT + XPLICIT"
+   ],
+   "escribio": {
+    "batalla": "CELEBRITY DEATH MATCH Vol. V · CH · 29/11 · cuartos · NC + ASUAN 🆚 HAT + XPLICIT"
+   }
+  },
+  {
+   "id": "aac0e8179e",
+   "tipo": "Batalla sin ganador",
+   "sec": "2v2 2 · FDS · 23/10 · #527",
+   "que": "¿Quién ganó en cuartos?\nSin límites 🇵🇪 + Vilca🇵🇪 🆚 okam🇨🇷 + sosa🇺🇾",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R22 · una batalla de equipos: cualquier respuesta paga lo mismo, porque quien gana y no sigue cobra su parte",
+   "rk": "R22",
+   "por": "el ciclo",
+   "porque": "es de equipos (Sin límites 🇵🇪 + Vilca🇵🇪 vs okam🇨🇷 + sosa🇺🇾): quien gana y no sigue cobra su parte, así que cualquier respuesta paga lo mismo, y en equipos no hay duelo",
+   "t": 1796112302602,
+   "filas": [
+    1901
+   ],
+   "variantes": [
+    "2v2 2 · FDS · 23/10 · cuartos · Sin límites 🇵🇪 + Vilca🇵🇪 🆚 okam🇨🇷 + sosa🇺🇾"
+   ],
+   "escribio": {
+    "batalla": "2v2 2 · FDS · 23/10 · cuartos · Sin límites 🇵🇪 + Vilca🇵🇪 🆚 okam🇨🇷 + sosa🇺🇾"
+   }
+  },
+  {
+   "id": "f61d0fa144",
+   "tipo": "Nombre desconocido",
+   "sec": "CELEBRITY DEATH MATCH Vol. V · CH · 29/11 · #731",
+   "que": "¿Quién es «XPIICIT»?",
+   "r": "Es Xplicit",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "alias de Xplicit: estaba en la llamada del evento con un nombre parecido",
+   "t": 1796112302602,
+   "filas": [
+    1907
+   ],
+   "variantes": [
+    "XPIICIT"
+   ],
+   "escribio": {
+    "alias": [
+     "XPIICIT",
+     "Xplicit"
+    ],
+    "filas": [
+     407
+    ]
+   }
+  },
+  {
+   "id": "fb6552b204",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 · WOF · 28/11 · #724",
+   "que": "¿Quién es «Zaphyro🇵🇪»?",
+   "r": "Es alguien nuevo: alta con su cuenta 1132409337491488779",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (1132409337491488779)",
+   "t": 1796112302602,
+   "filas": [
+    1905
+   ],
+   "variantes": [
+    "Zaphyro🇵🇪"
+   ],
+   "escribio": {
+    "alta": [
+     "Zaphyro",
+     "1132409337491488779"
+    ]
+   }
+  },
+  {
+   "id": "96cca947f8",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 · WOF · 28/11 · #724",
+   "que": "¿Quién es «Colesito-Fabris-marcos»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796112302602,
+   "filas": [
+    1826
+   ],
+   "variantes": [
+    "Colesito-Fabris-marcos"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "2ea42712f7",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 · WOF · 28/11 · #724",
+   "que": "¿Quién es «Panchok-bloody-Lisenin»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796112302602,
+   "filas": [
+    1828
+   ],
+   "variantes": [
+    "Panchok-bloody-Lisenin"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "2e09f2df42",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 · WOF · 28/11 · #724",
+   "que": "¿Quién es «last-lizenin»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796112302602,
+   "filas": [
+    1829
+   ],
+   "variantes": [
+    "last-lizenin"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "d07c82275d",
+   "tipo": "Nombre desconocido",
+   "sec": "CELEBRITY DEATH MATCH Vol. V · CH · 29/11 · #731",
+   "que": "¿Quién es «MAKMAH - LEITER - ZAFE»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796112302602,
+   "filas": [
+    1863
+   ],
+   "variantes": [
+    "MAKMAH - LEITER - ZAFE"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "be7846ec81",
+   "tipo": "Nombre desconocido",
+   "sec": "CELEBRITY DEATH MATCH Vol. V · CH · 29/11 · #731",
+   "que": "¿Quién es «TONY - DARNBLESS - THO»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796112302602,
+   "filas": [
+    1866
+   ],
+   "variantes": [
+    "TONY - DARNBLESS - THO"
+   ],
+   "escribio": {}
   }
  ],
  "deshechas": []
