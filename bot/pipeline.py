@@ -791,6 +791,16 @@ def _lo_barato(correr):
         if not corre(['bot/reportes.py', '--corregir', '--aplicar'], callado=False):
             print('      ⚠️ no pude aplicar las correcciones: quedan para la próxima corrida')
 
+    # ⚠️ LA LLAVE PAGADA DE CADA EVENTO, ANTES DE LEER (01/12/2026): después de procesar se compara con la de ahora para
+    # avisar la que cambió después de pagarla (`bot/llaves_cambiadas.py`). En `.cache/`, que no se commitea
+    llaves_antes = os.path.join(BASE, '.cache', 'llaves_t1_antes.json')
+    try:
+        os.makedirs(os.path.dirname(llaves_antes), exist_ok=True)
+        shutil.copyfile(os.path.join(BASE, 'datos', 'llaves_t1.json'), llaves_antes)
+    except OSError as e:
+        print('      ⚠️ no pude copiar las llaves pagadas (%s): no se avisan las que cambien' % str(e)[:60])
+        llaves_antes = None
+
     paso(1, 'las llaves cargadas, al buzón (datos/entrada_buzon.json)')
     # ✅ EL LECTOR **YA ESCRIBE**, desde el 22/09/2026. Dlx: «pongamos
     # esto a prueba, estos 3 dias pongamos a prueba FFA, quiero ver si
@@ -886,6 +896,10 @@ def _lo_barato(correr):
     else:
         corre(['sheet/procesar_entrada.py', '--aplicar', '--limpiar'],
               callado=False)
+        # ⚠️ LA LLAVE QUE CAMBIÓ DESPUÉS DE PAGARLA, a Logs (01/12/2026, la revisión de salud de las llaves, mejora 8):
+        # lo pagado antes del lector contra lo de ahora. Sólo avisa: el recálculo es de Dlx. Nunca frena el ciclo
+        if llaves_antes:
+            corre(['bot/llaves_cambiadas.py', '--antes', llaves_antes, '--aplicar'], callado=True, mostrar=('⚠️',))
 
     # ── 1c · la vitrina del Ranking, recalculada ────────────────────
     #
@@ -1320,6 +1334,9 @@ def _lo_barato(correr):
         paso('2b3b', 'cómo leyó el bot las llaves')
         if not corre(['bot/salud_lector.py', '--publicar'], callado=False):
             print('      ⚠️ el informe del lector no salió: se reintenta en la próxima')
+        # 📈 y el número completo, por semana, para el Dashboard (`datos/salud_llaves.json`, sólo si cambió; 01/12/2026)
+        if not corre(['bot/salud_lector.py', '--tablero'], callado=False):
+            print('      ⚠️ el número de las llaves del Dashboard no se actualizó: queda el de antes')
         # ── 2b4 · el precio por cabeza: quién cazó qué, y lo que vence ────
         # 🔑 Dlx, 28/09/2026: «1. Ambos. 2. B». Resuelve los precios que la
         # gente puso en la página (el Durable Object) contra las llaves

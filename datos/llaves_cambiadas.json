@@ -1,0 +1,4 @@
+{
+ "_leeme": "Las llaves que cambiaron después de pagarlas (bot/llaves_cambiadas.py): por número de evento, los últimos cambios —quién gana y quién pierde, qué batalla cambió de ganador—, el mensaje de Logs que los avisó (msg) y si falta avisar (pend). Lo lee el Dashboard, en «Llaves y fondos».",
+ "eventos": {}
+}

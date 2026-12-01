@@ -4613,7 +4613,8 @@ const BUSCABLES = [
   ['Lo que avisó Logs', 'salud', 'sa-logs'], ['Errores de la página', 'salud', 'sa-errores'], ['El mapa en vivo y los atajos', 'salud', 'sa-atajos'],
   ['Historial de cambios (deshacer)', 'historial', 'hi-hist'], ['Quién tiene un rol del Dashboard', 'roles', 'ro-quien'],
   ['Qué puede cada rol (permisos)', 'roles', 'ro-permisos'], ['Dar o sacar un rol', 'roles', 'ro-dar'],
-  ['Qué llaves cuentan (sacar una del ranking)', 'control', 'co-llaves'], ['El fondo del VS en vivo de cada servidor', 'control', 'co-vs'],
+  ['Qué llaves cuentan (sacar una del ranking)', 'control', 'co-llaves'],
+  ['Cómo entran las llaves (solas o con ayuda, por semana)', 'control', 'co-salud'], ['Llaves que cambiaron después de pagarlas', 'control', 'co-cambiadas'], ['El fondo del VS en vivo de cada servidor', 'control', 'co-vs'],
   ['Los fondos de la gente que ya se ven (quitar uno)', 'control', 'co-fondos'],
 ];
 
@@ -5388,6 +5389,155 @@ function Organizadores({ o }) {
         </>
       ) : null}
       <p className="db-tx">«Cerró el bot» son las que nadie marcó en 48 h y cuentan como «Nadie siguió»; «Tardan» se mide desde el 11/11/2026.</p>
+    </div>
+  );
+}
+
+// ── 📈 CÓMO ENTRAN LAS LLAVES, SEMANA A SEMANA (01/12/2026, la revisión de salud de las llaves, mejora 7: «el número
+// semanal, completo y en el Dashboard, con la tendencia»). Lo calcula el ciclo (`bot/salud_lector.py --tablero`) y lo deja
+// en `datos/salud_llaves.json`; las llaves que cambiaron después de pagarlas, en `datos/llaves_cambiadas.json`
+// (`bot/llaves_cambiadas.py`). Las dos de GitHub, como `semanas.json`: no gastan KV ni el objeto. Se piden sólo al abrir
+// «Llaves y fondos»
+let saludLlP = null;
+const pedirSaludLl = () => (saludLlP = saludLlP || Promise.all(['salud_llaves.json', 'llaves_cambiadas.json'].map((f) =>
+  fetch(RAW + f, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null))));
+function useSaludLl(activo) {
+  const [x, setX] = useState(null);
+  useEffect(() => {
+    if (!activo) return undefined;
+    let vivo = true;
+    pedirSaludLl().then(([s, c]) => { if (vivo) setX({ s: s || false, c: c || false }); });
+    return () => { vivo = false; };
+  }, [activo]);
+  return x;
+}
+const sinAyuda = (w) => (w.solo || 0) + (w.reglas || 0) + (w.org || 0);
+const pctLl = (a, b) => (b ? Math.round((100 * a) / b) : null);
+// una caja: el número de la semana que terminó contra el promedio de las 4 de antes. `menos`: bajar es mejor
+function CajaLl({ t, a, b, menos, unidad, i }) {
+  if (a == null) return null;
+  const d = b == null ? null : Math.round(a - b);
+  const bien = d == null || d === 0 ? '' : (d > 0) !== !!menos ? 'db-sube' : 'db-baja';
+  return (
+    <div className="cs-caja" style={{ '--i': i }}>
+      <span>{t}</span><b>{num(a)}{unidad || ''}</b>
+      {d == null ? <small>sin semanas antes para comparar</small> : (
+        <small className={bien}>{d > 0 ? '▲ ' : d < 0 ? '▼ ' : '= '}{num(Math.abs(d))}{unidad || ''}<em> · las 4 de antes: {num(Math.round(b))}{unidad || ''}</em></small>
+      )}
+    </div>
+  );
+}
+const SEM_CAT = [['solo', 'Solos'], ['reglas', 'Reglas'], ['org', 'Organizador'], ['persona', 'Con alguien'], ['abierta', 'Abierta']];
+function SaludLlaves({ S }) {
+  if (S === null) return <p className="db-tx">Cargando…</p>;
+  if (!S || !(S.semanas || []).length) return <p className="db-tx">Todavía no hay números: el ciclo los arma en su próxima vuelta.</p>;
+  const ws = S.semanas;
+  const cerradas = ws.filter((w) => !w.en_curso);
+  const w = cerradas[cerradas.length - 1];
+  const antes = cerradas.slice(-5, -1).filter((x) => x.eventos);
+  const prom = (f) => (antes.length ? antes.reduce((t, x) => t + f(x), 0) / antes.length : null);
+  const pSin = (x) => pctLl(sinAyuda(x), x.eventos) || 0;
+  const pPer = (x) => pctLl(x.persona, x.eventos) || 0;
+  const rango = (x) => corto(x.desde) + '–' + corto(masDias(x.hasta, -1));
+  // los servidores de la semana que terminó y de las 4 de antes, juntos: una semana sola tiene muy pocas llaves
+  const svs = {};
+  for (const x of cerradas.slice(-5)) {
+    for (const [sv, c] of Object.entries(x.sv || {})) {
+      const s = svs[sv] || (svs[sv] = { eventos: 0, solo: 0, reglas: 0, org: 0, persona: 0, abierta: 0, nopub: 0 });
+      for (const k of Object.keys(s)) s[k] += c[k] || 0;
+    }
+  }
+  const filasSv = Object.entries(svs).filter(([, s]) => s.eventos || s.nopub).sort((a, b) => b[1].eventos - a[1].eventos);
+  const perm = Object.entries(S.permisos || {});
+  const A = S.ahora || {};
+  const dA = A.decidir || {};
+  return (
+    <div className="dz-org">
+      {w && w.eventos ? (
+        <>
+          <p className="db-tx">La semana del {rango(w)} contra el promedio de las 4 de antes. «Sin ayuda» es lo que entró solo, por las reglas del ciclo o porque
+            el organizador contestó con los botones.</p>
+          <div className="cs-cajas">
+            <CajaLl i={0} t="Eventos cargados" a={w.eventos} b={prom((x) => x.eventos)} />
+            <CajaLl i={1} t="Entraron sin ayuda" a={pSin(w)} b={prom(pSin)} unidad=" %" />
+            <CajaLl i={2} t="Necesitaron a alguien" a={pPer(w)} b={prom(pPer)} unidad=" %" menos />
+            <CajaLl i={3} t="Con pregunta abierta" a={w.abierta} b={prom((x) => x.abierta)} menos />
+            <CajaLl i={4} t="Recalculados" a={w.recalculados} b={prom((x) => x.recalculados)} menos />
+          </div>
+        </>
+      ) : <p className="db-tx">La semana que terminó no cargó ninguna llave.</p>}
+      <p className="db-tx">Hoy en ✅ Decidir, de llaves: <b>{num(dA.evento || 0)}</b> eventos · <b>{num(dA.batalla || 0)}</b> batallas · <b>{num(dA.nombre || 0)}</b> nombres sin contestar.
+        {' '}<b>{num(A.esperan || 0)}</b> llaves esperan ahí sin sumar ({num(A.esperan_campeon || 0)} porque no dicen quién ganó){A.duplicados ? <> y hay <b>{num(A.duplicados)}</b> posible{A.duplicados === 1 ? '' : 's'} evento{A.duplicados === 1 ? '' : 's'} contado{A.duplicados === 1 ? '' : 's'} dos veces</> : null}.</p>
+      <div className="dz-org-t" role="region" aria-label="Cómo entraron las llaves, por semana" tabIndex={0}>
+        <table>
+          <thead><tr><th>Semana</th><th>Eventos</th>{SEM_CAT.map(([k, t]) => <th key={k}>{t}</th>)}<th>Sin ayuda</th><th>Recalc.</th><th>No cuenta</th>
+            <th>Sin campeón</th><th>Esperan</th><th>Finales</th></tr></thead>
+          <tbody>{ws.slice().reverse().map((x) => (
+            <tr key={x.desde}>
+              <th scope="row">{rango(x)}{x.en_curso ? ' · en curso' : ''}</th><td>{num(x.eventos)}</td>
+              {SEM_CAT.map(([k]) => <td key={k} className={k === 'abierta' && x[k] ? 'mal' : ''}>{x[k] ? num(x[k]) : '—'}</td>)}
+              <td>{x.eventos ? pSin(x) + ' %' : '—'}</td>
+              <td>{x.recalculados ? num(x.recalculados) : '—'}</td><td>{x.no_cuenta ? num(x.no_cuenta) : '—'}</td>
+              <td>{x.sin_campeon ? num(x.sin_campeon) : '—'}</td>
+              <td title={x.esperan_campeon ? x.esperan_campeon + ' no dicen quién ganó' : undefined}>{x.esperan ? num(x.esperan) : '—'}</td>
+              <td className={x.finales && x.finales.nopub ? 'mal' : ''}>{x.finales && (x.finales.preg || x.finales.nopub)
+                ? num(x.finales.cont) + ' de ' + num(x.finales.preg) + (x.finales.nopub ? ' · ' + num(x.finales.nopub) + ' sin permiso' : '') : '—'}</td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+      {filasSv.length ? (
+        <>
+          <h4 className="dz-org-h">Por servidor · las últimas 5 semanas cerradas</h4>
+          <div className="dz-org-t" role="region" aria-label="Cómo entraron las llaves, por servidor" tabIndex={0}>
+            <table>
+              <thead><tr><th>Servidor</th><th>Eventos</th><th>Sin ayuda</th><th>Con alguien</th><th>Abiertas</th><th>Sin poder preguntar</th></tr></thead>
+              <tbody>{filasSv.map(([sv, s]) => {
+                const p = pctLl(sinAyuda(s), s.eventos);
+                return (
+                  <tr key={sv}>
+                    <th scope="row">{siglaDe(sv)}</th><td>{num(s.eventos)}</td>
+                    <td className={p != null && p < 50 ? 'mal' : ''}>{p == null ? '—' : num(sinAyuda(s)) + ' · ' + p + ' %'}</td>
+                    <td>{s.persona ? num(s.persona) : '—'}</td><td className={s.abierta ? 'mal' : ''}>{s.abierta ? num(s.abierta) : '—'}</td>
+                    <td className={s.nopub ? 'mal' : ''}>{s.nopub ? num(s.nopub) : '—'}</td>
+                  </tr>
+                );
+              })}</tbody>
+            </table>
+          </div>
+        </>
+      ) : null}
+      {perm.length ? (
+        <>
+          <h4 className="dz-org-h">Los permisos que le faltan al bot{S.permisos_cuando ? <small className="db-tx"> · medido {hace(S.permisos_cuando)}</small> : null}</h4>
+          <ul className="dz-org-l">{perm.map(([sv, qs]) => <li key={sv}><b>{siglaDe(sv)}</b> <span>{qs.join(', ')}</span></li>)}</ul>
+          <p className="db-tx">Son los permisos generales de su rol. «Sin poder preguntar» de la tabla de arriba es el canal de llaves: puede faltar aunque acá no figure.</p>
+        </>
+      ) : null}
+      <p className="db-tx">Cada evento cuenta una vez, por lo más pesado que necesitó; una semana vieja tuvo más tiempo para que alguien contestara, así que
+        «Abierta» baja y «Con alguien» sube con los días. No cuenta lo que cambiaría la rama nueva del lector, que todavía no se subió.</p>
+    </div>
+  );
+}
+// las llaves que cambiaron después de pagarlas: lo que ya avisó Logs, el más nuevo arriba
+function LlavesCambiadas({ C }) {
+  if (C === null) return <p className="db-tx">Cargando…</p>;
+  const evs = Object.entries((C && C.eventos) || {}).map(([n, e]) => [n, e, (e.cambios || [])[(e.cambios || []).length - 1] || {}])
+    .sort((a, b) => String(b[2].t || '').localeCompare(String(a[2].t || '')));
+  if (!evs.length) return <p className="db-tx">Ninguna desde que se mira (01/12/2026). Cuando una llave ya pagada cambia, el ciclo la vuelve a pagar como está y avisa acá y en Logs.</p>;
+  const pts = (x) => num(Math.abs(Number(x) || 0));
+  return (
+    <div className="dz-org">
+      <ol className="dz-org-l">{evs.slice(0, 20).map(([n, e, cb]) => (
+        <li key={n}>
+          <b>#{n} {e.nombre || '(sin título)'}</b> <small>{siglaDe(e.sv)} · {e.fecha}</small>
+          <span>{cb.t ? hace(cb.t) : ''}{cb.otro_mensaje ? ' · llegó otro mensaje' : ' · la editaron'}{(e.cambios || []).length > 1 ? ' · ' + e.cambios.length + ' cambios' : ''}{e.pend ? ' · todavía no salió en Logs' : ''}</span>
+          {(cb.gana || []).length ? <div className="db-tx">Ganan: {cb.gana.slice(0, 6).map((x) => x[0] + ' +' + pts(x[1])).join(', ')}</div> : null}
+          {(cb.pierde || []).length ? <div className="db-tx">Pierden: {cb.pierde.slice(0, 6).map((x) => x[0] + ' -' + pts(x[1])).join(', ')}</div> : null}
+          {(cb.bat || []).slice(0, 4).map((x, i) => <div key={i} className="db-tx">{x[0]}, {x[1]}: ganaba {x[2] || 'nadie'}, ahora {x[3] || 'nadie'}</div>)}
+          <div className="db-tx">Compararla con la llave entera, sin escribir: <code>gh workflow run recalcular.yml -f leer={n}</code>{e.link ? <> · <a href={e.link} target="_blank" rel="noopener noreferrer">la llave ↗</a></> : null}</div>
+        </li>
+      ))}</ol>
     </div>
   );
 }
@@ -6240,6 +6390,8 @@ export function Dashboard({ dc, liga }) {
   const [area, setArea0] = useState(leerArea);
   // 📌 lo que salió cada semana, para las marcas de Números (sólo se pide al abrir Números)
   const cambios = useCambios(!!st.d && area === 'numeros');
+  // 📈 cómo entran las llaves y las que cambiaron después de pagarlas (sólo se piden al abrir Llaves y fondos)
+  const saludLl = useSaludLl(!!st.d && area === 'control');
   // la cola que se abre: la que se eligió, o sola la primera que tiene algo
   const [sub, setSub] = useState('');
   const [abrir, setAbrir] = useState('');
@@ -6570,6 +6722,10 @@ export function Dashboard({ dc, liga }) {
       <>
         {ve('reportes') ? sec('co-llaves', 'QUÉ LLAVES CUENTAN', 'sacar una del ranking, o devolverla',
           <LlavesCuentan L={d.llaves_cuenta} liga={liga} alCambiar={(x) => cambiarD({ llaves_cuenta: x })} />) : null}
+        {ve('ajustes') ? sec('co-cambiadas', 'LLAVES QUE CAMBIARON DESPUÉS DE PAGARLAS', '¿una corrección o una trampa?',
+          <LlavesCambiadas C={saludLl ? saludLl.c : null} />) : null}
+        {ve('ajustes') ? sec('co-salud', 'CÓMO ENTRAN LAS LLAVES', 'semana a semana · ' + (saludLl && saludLl.s && saludLl.s.cuando ? 'medido ' + hace(saludLl.s.cuando) : 'lo mide el ciclo'),
+          <SaludLlaves S={saludLl ? saludLl.s : null} />) : null}
         {ve('ajustes') ? sec('co-vs', 'EL FONDO DEL VS EN VIVO', 'uno por servidor: el bot lo usa desde el próximo cruce',
           <FondosVs F={d.vs_fondos || {}} svs={[...new Set([...svsDe(d.chat, aj), ...((d.tiers || {}).servidores || []).map((x) => x.sv)])]} liga={liga}
             alCambiar={(x) => cambiarD({ vs_fondos: x })} />) : null}
