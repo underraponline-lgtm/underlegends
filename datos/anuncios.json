@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-01T05:06:14+00:00",
+ "cuando": "2026-12-01T05:25:35+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8454,6 +8454,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "FFA",
+   "canal": "✦📢—anuncios",
+   "tit": "Recuerden unirse a una crew en la pagina web que el torneo de 100 dolares se realizara en ",
+   "tx": "",
+   "cuando": "2026-12-01T05:12:44",
+   "msg_id": "1577190695439958057",
+   "link": "https://discord.com/channels/1468472442925092958/1468478722884501709/1577190695439958057"
+  },
+  {
    "servidor": "LKR",
    "canal": "anuncios",
    "tit": "PARTICIPANTE",
@@ -8704,15 +8713,6 @@
    "cuando": "2026-11-25T17:38:47",
    "msg_id": "1575204115926220820",
    "link": "https://discord.com/channels/1469009547971526659/1469943663332425738/1575204115926220820"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📢—anuncios",
-   "tit": "ya pueden ver videos cortos de la liga https://underlegends.pages.dev/freestyle-rap/reels",
-   "tx": "",
-   "cuando": "2026-11-25T07:42:34",
-   "msg_id": "1575054076603928616",
-   "link": "https://discord.com/channels/1468472442925092958/1468478722884501709/1575054076603928616"
   },
   {
    "servidor": "FRZ",
