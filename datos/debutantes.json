@@ -5264,7 +5264,7 @@
    "n": 688,
    "sv": "FFA",
    "vence": "2026-12-01T02:57:58+00:00",
-   "vencido": false
+   "vencido": true
   },
   "tixer": {
    "avisado": "2026-11-18",
