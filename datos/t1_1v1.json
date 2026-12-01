@@ -430,8 +430,6 @@
   [459, "12/10", "FFA", "semifinales", "BNA", "Velatz", "BNA", "Velatz"],
   [459, "12/10", "FFA", "final", "BNA", "Verc", "BNA", "Verc"],
   [465, "13/10", "FFA", "semifinales", "Erian", "francis", "Erian", "francis"],
-  [468, "13/10", "FFA", "semifinales", "Delux", "Liberia", "Delux", "Liberia"],
-  [468, "13/10", "FFA", "final", "Oasis", "Delux", "Oasis", "Delux"],
   [432, "08/10", "DDF", "cuartos", "Xclusivo", "Erian", "Xclusivo", "Erian"],
   [432, "08/10", "DDF", "cuartos", "19 FLEIVA WACK", "Number VE", "19 FLEIVA WACK", "Number VE"],
   [432, "08/10", "DDF", "cuartos", "Makmah", "Cronox", "Makmah", "Cronox"],
@@ -1046,9 +1044,6 @@
   [560, "02/11", "FFA", "semifinales", "LAST", "OKAM", "LAST", "OKAM"],
   [560, "02/11", "FFA", "semifinales", "mats", "Chop", "mats", "Chop"],
   [560, "02/11", "FFA", "final", "mats", "LAST", "mats", "LAST"],
-  [563, "02/11", "FFA", "semifinales", "PRAISERIZA", "Makmah", "PRAISERIZA", "Makmah"],
-  [563, "02/11", "FFA", "final", "Six", "PRAISERIZA", "Six", "PRAISERIZA"],
-  [563, "02/11", "FFA", "cuartos", "Vandu", "crakero", "Vandu", "crakero", "ganador: ✅ Decidir"],
   [587, "07/11", "FFA", "semifinales", "Agus", "NC", "Agus", "NC"],
   [587, "07/11", "FFA", "semifinales", "Oasis", "PRAISERIZA", "Oasis", "PRAISERIZA"],
   [587, "07/11", "FFA", "final", "Oasis", "Agus", "Oasis", "Agus"],
@@ -1953,6 +1948,9 @@
   [737, "30/11", "FFA", "cuartos", "Oasis", "EIDP", "Oasis", "EIDP"],
   [737, "30/11", "FFA", "semifinales", "Six", "Gus", "Six", "Gus", "Walk-in 1: six; Walk-in 1: gus 🇺🇾"],
   [737, "30/11", "FFA", "semifinales", "Oasis", "Provenza", "Oasis", "Provenza"],
-  [737, "30/11", "FFA", "final", "Oasis", "Six", "Oasis", "Six"]
+  [737, "30/11", "FFA", "final", "Oasis", "Six", "Oasis", "Six"],
+  [563, "02/11", "FFA", "semifinales", "PRAISERIZA", "Makmah", "PRAISERIZA", "Makmah", "ganador según #veredictos"],
+  [563, "02/11", "FFA", "cuartos", "Vandu", "crakero", "Vandu", "crakero", "ganador: ✅ Decidir"],
+  [563, "02/11", "FFA", "final", "Six", "PRAISERIZA", "Six", "PRAISERIZA", "final: ✅ Decidir (Dlx eligió a ojos de tailandia🇹🇭; el otro finalista lo dice la llave)"]
  ]
 }

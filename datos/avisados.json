@@ -11105,14 +11105,19 @@
     "Liberia"
    ],
    [
+    "Nemi, Delux, Erik",
+    "Geoka",
+    "Nemi, Delux, Erik"
+   ],
+   [
     "Oasis",
     "NC, Provenza, Gocho",
     "Oasis"
    ],
    [
-    "Delux",
+    "Erik, Nemi, Delux",
     "Liberia",
-    "Delux"
+    "Erik, Nemi, Delux"
    ],
    [
     "Oasis",
@@ -11121,16 +11126,16 @@
    ],
    [
     "Oasis",
-    "Delux",
+    "Nemi, Delux",
     "Oasis"
    ],
    [
-    "Marto",
+    "Marto AR",
     "Chop",
     ""
    ],
    [
-    "Marto",
+    "Marto AR",
     "Sin Limites",
     ""
    ],
@@ -11153,11 +11158,6 @@
     "Zaik 🇪🇸",
     "Warap",
     ""
-   ],
-   [
-    "Nemi, Delux, Erik",
-    "Geoka",
-    "Nemi, Delux, Erik"
    ],
    [
     "Tam, Agus, Verc",
@@ -11183,11 +11183,11 @@
    "Zignos": 20
   },
   "fecha": "13/10",
-  "firma": "f20aa98a8b8a63ce",
+  "firma": "491c930989f65a67",
   "msg": "1559752028111114252",
   "nombre": "DEM UZBEKISTAN FECHA 2",
   "num": 468,
-  "participantes": 36,
+  "participantes": 34,
   "sello": {
    "Oasis": "57c484cc5d64:5f7648916ad1"
   },
@@ -11195,14 +11195,19 @@
   "t": "2026-10-14T02:23:46Z",
   "tabla": [
    [
-    "Delux",
-    "Subcampeón",
-    7500
-   ],
-   [
     "Oasis",
     "Campeón",
     5000
+   ],
+   [
+    "Nemi",
+    "Subcampeón",
+    3750
+   ],
+   [
+    "Delux",
+    "Subcampeón",
+    3750
    ],
    [
     "Liberia",
@@ -11225,6 +11230,11 @@
     2500
    ],
    [
+    "Erik",
+    "Semifinal",
+    1750
+   ],
+   [
     "Colesito",
     "Cuartos",
     1250
@@ -11236,6 +11246,21 @@
    ],
    [
     "Geoka",
+    "Cuartos",
+    1250
+   ],
+   [
+    "NC",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Provenza",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Gocho",
     "Cuartos",
     1250
    ],
@@ -11285,7 +11310,7 @@
     1250
    ],
    [
-    "Marto",
+    "Marto AR",
     "Octavos",
     1250
    ],
@@ -11330,19 +11355,9 @@
     1250
    ],
    [
-    "NC",
+    "Tam",
     "Cuartos",
-    833
-   ],
-   [
-    "Provenza",
-    "Cuartos",
-    833
-   ],
-   [
-    "Gocho",
-    "Cuartos",
-    833
+    1250
    ]
   ],
   "v": 2
@@ -17116,9 +17131,19 @@
   "canal": "1468472443843776659",
   "duelos": [
    [
-    "NC, Snake, Snake NC",
-    "Teo, DO-C",
-    "NC, Snake, Snake NC"
+    "NC, Snake",
+    "Teito, DO-C",
+    "NC, Snake"
+   ],
+   [
+    "Snow, Velatz",
+    "Luz, Dyzz",
+    "Snow, Velatz"
+   ],
+   [
+    "Snow, Velatz",
+    "Makmah, Molusco",
+    "Snow, Velatz"
    ],
    [
     "Andres, Tam",
@@ -17136,39 +17161,34 @@
     "Andres, Tam"
    ],
    [
-    "223🇦🇹-LIBERIA🇦🇪",
+    "Six, Liberia",
     "Drexx, Adriagner",
-    "223🇦🇹-LIBERIA🇦🇪"
+    "Six, Liberia"
    ],
    [
-    "223🇦🇹-LIBERIA🇦🇪",
+    "Six, Liberia",
     "PichulaMc, Delux",
-    "223🇦🇹-LIBERIA🇦🇪"
+    "Six, Liberia"
    ],
    [
-    "223🇦🇹-LIBERIA🇦🇪",
+    "Six, Liberia",
     "Calíz, Shadow",
-    "223🇦🇹-LIBERIA🇦🇪"
+    "Six, Liberia"
    ],
    [
     "Snow, PichulaMc",
-    "223🇦🇹-LIBERIA🇦🇪",
+    "NC, Snake",
     "Snow, PichulaMc"
+   ],
+   [
+    "Andres, Tam",
+    "Six, Liberia",
+    "Andres, Tam"
    ],
    [
     "Snow, PichulaMc",
     "Andres, Tam",
     "Snow, PichulaMc"
-   ],
-   [
-    "Snow, Velatz",
-    "Luz, Dyzz",
-    "Snow, Velatz"
-   ],
-   [
-    "Snow, Velatz",
-    "Makmah, Molusco",
-    "Snow, Velatz"
    ]
   ],
   "ev_antes": {
@@ -17193,11 +17213,11 @@
    "Under": 4
   },
   "fecha": "19/10",
-  "firma": "04272bfcc8d0ec8d",
+  "firma": "0e5f8f6904f9bb19",
   "msg": "1561924402592088160",
   "nombre": "LA ISLA DE OKINAWA V.2",
   "num": 492,
-  "participantes": 28,
+  "participantes": 27,
   "sello": {
    "PichulaMc": "b034dceffc21:84b47cf43136",
    "Snow": "5d240d355f83:84b47cf43136"
@@ -17226,12 +17246,52 @@
     3750
    ],
    [
-    "Teo",
+    "NC",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Snake",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Six",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Liberia",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Teito",
     "Cuartos",
     1250
    ],
    [
     "DO-C",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Luz",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Dyzz",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Makmah",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Molusco",
     "Cuartos",
     1250
    ],
@@ -17291,22 +17351,7 @@
     1250
    ],
    [
-    "Luz",
-    "Cuartos",
-    1250
-   ],
-   [
-    "Dyzz",
-    "Cuartos",
-    1250
-   ],
-   [
-    "Makmah",
-    "Cuartos",
-    1250
-   ],
-   [
-    "Molusco",
+    "Velatz",
     "Cuartos",
     1250
    ]
@@ -33445,6 +33490,11 @@
     "PRAISERIZA"
    ],
    [
+    "Vandu",
+    "crakero",
+    "Vandu"
+   ],
+   [
     "Six",
     "71, Tenor, Tam",
     "Six"
@@ -33453,11 +33503,6 @@
     "Six",
     "PRAISERIZA",
     "Six"
-   ],
-   [
-    "Vandu",
-    "crakero",
-    "Vandu"
    ]
   ],
   "ev_antes": {
@@ -33476,7 +33521,7 @@
    "mats": 8
   },
   "fecha": "02/11",
-  "firma": "7fe8580add4c94c0",
+  "firma": "0b55590c6e1cd18a",
   "msg": "1567040820337443021",
   "nombre": "__ qcyo rapeen __",
   "num": 563,
@@ -33596,6 +33641,11 @@
     "0223 🇧🇧",
     "Cuartos",
     833
+   ],
+   [
+    "PichulaMc",
+    "Octavos",
+    625
    ]
   ],
   "v": 2

@@ -22850,7 +22850,7 @@
   ],
   "n": 468,
   "nombre": "DEM UZBEKISTAN FECHA 2",
-  "participantes": 36,
+  "participantes": 34,
   "rondas": [
    {
     "b": [
@@ -22897,7 +22897,7 @@
        "PichulaMc"
       ],
       "Tam, Velatz",
-      "triple (3 bandas, pasan 2); también pasa: Velatz"
+      "triple (3 bandas, pasan 2); también pasa: VELATZ"
      ],
      [
       [
@@ -22905,7 +22905,7 @@
        "Chop"
       ],
       "",
-      "cobra: Marto 🇦🇷; cobra: Chop🇭🇳; cobra: Sin límites 🇵🇪; nadie siguió: ✅ Decidir"
+      "cobra: Marto AR; cobra: CHOP; cobra: Sin límites 🇵🇪; nadie siguió: ✅ Decidir"
      ],
      [
       [
@@ -22913,7 +22913,7 @@
        "Sin Limites"
       ],
       "",
-      "cobra: Marto 🇦🇷; cobra: Chop🇭🇳; cobra: Sin límites 🇵🇪; nadie siguió: ✅ Decidir"
+      "cobra: Marto AR; cobra: CHOP; cobra: Sin límites 🇵🇪; nadie siguió: ✅ Decidir"
      ],
      [
       [
@@ -22921,7 +22921,7 @@
        "Yor"
       ],
       "",
-      "cobra: vandu🇨🇦; cobra: Yor 🇪🇸; cobra: Bna; nadie siguió: ✅ Decidir"
+      "cobra: vandu 🇨🇦; cobra: Yor 🇪🇸; cobra: Bna🇦🇿; nadie siguió: ✅ Decidir"
      ],
      [
       [
@@ -22929,7 +22929,7 @@
        "BNA"
       ],
       "",
-      "cobra: vandu🇨🇦; cobra: Yor 🇪🇸; cobra: Bna; nadie siguió: ✅ Decidir"
+      "cobra: vandu 🇨🇦; cobra: Yor 🇪🇸; cobra: Bna🇦🇿; nadie siguió: ✅ Decidir"
      ],
      [
       [
@@ -22937,7 +22937,7 @@
        "Xubaru"
       ],
       "",
-      "cobra: SAIK; cobra: Xubaru prime 🇧🇲; cobra: warap🇦🇷; nadie siguió: ✅ Decidir"
+      "cobra: SAIK; cobra: XUBARU PRIME; cobra: WARAP; nadie siguió: ✅ Decidir"
      ],
      [
       [
@@ -22945,7 +22945,7 @@
        "Warap"
       ],
       "",
-      "cobra: SAIK; cobra: Xubaru prime 🇧🇲; cobra: warap🇦🇷; nadie siguió: ✅ Decidir"
+      "cobra: SAIK; cobra: XUBARU PRIME; cobra: WARAP; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -22962,19 +22962,19 @@
      ],
      [
       [
+       "Nemi, Delux, Erik",
+       "Geoka"
+      ],
+      "Nemi, Delux, Erik",
+      "Walk-in 1: Geoka 🇦🇷"
+     ],
+     [
+      [
        "Oasis",
        "NC, Provenza, Gocho"
       ],
       "Oasis",
       "Walk-in 1: PARK JING SUN"
-     ],
-     [
-      [
-       "Nemi, Delux, Erik",
-       "Geoka"
-      ],
-      "Nemi, Delux, Erik",
-      "ganador: ✅ Decidir; Walk-in 1: Geoka 🇦🇷"
      ],
      [
       [
@@ -22991,10 +22991,10 @@
     "b": [
      [
       [
-       "Delux",
+       "Erik, Nemi, Delux",
        "Liberia"
       ],
-      "Delux",
+      "Erik, Nemi, Delux",
       ""
      ],
      [
@@ -23013,7 +23013,7 @@
      [
       [
        "Oasis",
-       "Delux"
+       "Nemi, Delux"
       ],
       "Oasis",
       ""
@@ -23025,14 +23025,19 @@
   "sv": "FFA",
   "tabla": [
    [
-    "Delux",
-    "Subcampeón",
-    7500
-   ],
-   [
     "Oasis",
     "Campeón",
     5000
+   ],
+   [
+    "Delux",
+    "Subcampeón",
+    3750
+   ],
+   [
+    "Nemi",
+    "Subcampeón",
+    3750
    ],
    [
     "Agus",
@@ -23053,6 +23058,11 @@
     "Velatz",
     "Cuartos",
     2500
+   ],
+   [
+    "Erik",
+    "Semifinal",
+    1750
    ],
    [
     "Ariaxer",
@@ -23090,6 +23100,11 @@
     1250
    ],
    [
+    "Gocho",
+    "Cuartos",
+    1250
+   ],
+   [
     "Konan",
     "Octavos",
     1250
@@ -23105,8 +23120,18 @@
     1250
    ],
    [
+    "NC",
+    "Cuartos",
+    1250
+   ],
+   [
     "PichulaMc",
     "Octavos",
+    1250
+   ],
+   [
+    "Provenza",
+    "Cuartos",
     1250
    ],
    [
@@ -23127,6 +23152,11 @@
    [
     "Snake",
     "Octavos",
+    1250
+   ],
+   [
+    "Tam",
+    "Cuartos",
     1250
    ],
    [
@@ -23158,21 +23188,6 @@
     "Zignos",
     "Cuartos",
     1250
-   ],
-   [
-    "Gocho",
-    "Cuartos",
-    833
-   ],
-   [
-    "NC",
-    "Cuartos",
-    833
-   ],
-   [
-    "Provenza",
-    "Cuartos",
-    833
    ]
   ]
  },
@@ -28104,16 +28119,16 @@
   ],
   "n": 492,
   "nombre": "LA ISLA DE OKINAWA V.2",
-  "participantes": 28,
+  "participantes": 27,
   "rondas": [
    {
     "b": [
      [
       [
-       "NC, Snake, Snake",
+       "NC, Snake",
        "Teito, DO-C"
       ],
-      "NC, Snake, Snake",
+      "NC, Snake",
       ""
      ],
      [
@@ -28137,13 +28152,13 @@
      ],
      [
       [
-       "223🇦🇹-LIBERIA🇦🇪",
+       "Six, Liberia",
        "Drexx, Adriagner",
        "PichulaMc, Delux",
-       "Calíz, VALLES-T"
+       "Calíz, Shadow"
       ],
-      "223🇦🇹-LIBERIA🇦🇪",
-      "triple (4 bandas); Sin integrantes: 223🇦🇹-LIBERIA🇦🇪"
+      "Six, Liberia",
+      "triple (4 bandas)"
      ]
     ],
     "r": "Cuartos"
@@ -28153,7 +28168,7 @@
      [
       [
        "Snow, PichulaMc",
-       "NC, Snake, Snake"
+       "NC, Snake"
       ],
       "Snow, PichulaMc",
       ""
@@ -28161,10 +28176,10 @@
      [
       [
        "Andres, Tam",
-       "223🇦🇹-LIBERIA🇦🇪"
+       "Six, Liberia"
       ],
       "Andres, Tam",
-      "Sin integrantes: 223🇦🇹-LIBERIA🇦🇪"
+      ""
      ]
     ],
     "r": "Semifinales"
@@ -28182,9 +28197,6 @@
     ],
     "r": "Final"
    }
-  ],
-  "sin": [
-   "223🇦🇹-LIBERIA🇦🇪"
   ],
   "sv": "FFA",
   "tabla": [
@@ -28209,14 +28221,24 @@
     3750
    ],
    [
-    "Snake",
+    "Liberia",
     "Semifinal",
-    3500
+    2625
    ],
    [
     "NC",
     "Semifinal",
-    1750
+    2625
+   ],
+   [
+    "Six",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Snake",
+    "Semifinal",
+    2625
    ],
    [
     "Adriagner",
@@ -28279,12 +28301,7 @@
     1250
    ],
    [
-    "VALLES-T",
-    "Cuartos",
-    1250
-   ],
-   [
-    "Tenor",
+    "Shadow",
     "Cuartos",
     1250
    ],
@@ -28294,7 +28311,17 @@
     1250
    ],
    [
+    "Tenor",
+    "Cuartos",
+    1250
+   ],
+   [
     "Under",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Velatz",
     "Cuartos",
     1250
    ],
@@ -41605,7 +41632,7 @@
        "Ezze"
       ],
       "Calíz, Makmah, PRAISERIZA",
-      "triple (5 bandas, pasan 3); también pasa: Makmah 🇻🇪 / praiserizas🇻🇪"
+      "triple (5 bandas, pasan 3); también pasa: makmah 🇻🇪 / praiserizas🇻🇪"
      ]
     ],
     "r": "Octavos"
@@ -41647,7 +41674,7 @@
        "Makmah"
       ],
       "PRAISERIZA",
-      ""
+      "ganador según #veredictos"
      ],
      [
       [
@@ -41655,7 +41682,7 @@
        "71, Tenor, Tam"
       ],
       "Six",
-      ""
+      "campeón: ✅ Decidir (Dlx eligió a ojos de tailandia🇹🇭)"
      ]
     ],
     "r": "Semifinales"
@@ -41668,7 +41695,7 @@
        "PRAISERIZA"
       ],
       "Six",
-      ""
+      "final: ✅ Decidir (Dlx eligió a ojos de tailandia🇹🇭; el otro finalista lo dice la llave)"
      ]
     ],
     "r": "Final"
@@ -41785,6 +41812,11 @@
     "Leopold sedar 🇸🇳",
     "Cuartos",
     833
+   ],
+   [
+    "PichulaMc",
+    "Octavos",
+    625
    ]
   ],
   "ver": {
@@ -52494,7 +52526,7 @@
   ],
   "n": 621,
   "nombre": "2v2 1",
-  "participantes": 9,
+  "participantes": 8,
   "rondas": [
    {
     "b": [
@@ -52512,7 +52544,7 @@
        "LAST, Leyenda"
       ],
       "",
-      "cobra: Vilca 🇵🇪 + Artezzy 🇵🇪; cobra: last 🏳️‍⚧️ - Leyenda x5 🇦🇷:; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+      "cobra: Vilca 🇵🇪 + Artezzy 🇵🇪; cobra: last 🏳️‍⚧️ + Leyenda x5 🇦🇷:; sin final: ✅ Decidir (la llave llega sólo a las semis)"
      ]
     ],
     "r": "Semifinales"
@@ -52520,11 +52552,6 @@
   ],
   "sv": "FDS",
   "tabla": [
-   [
-    "last 🏳️‍⚧️ - Leyenda x5 🇦🇷:",
-    "Semifinal",
-    3500
-   ],
    [
     "Artezzy",
     "Semifinal",
@@ -52537,6 +52564,16 @@
    ],
    [
     "Habraham 🇭🇳",
+    "Semifinal",
+    1750
+   ],
+   [
+    "LAST",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Leyenda",
     "Semifinal",
     1750
    ],
@@ -53691,6 +53728,11 @@
     2625
    ],
    [
+    "Paria",
+    "Semifinal",
+    2625
+   ],
+   [
     "mats",
     "Semifinal",
     2625
@@ -53722,11 +53764,6 @@
    ],
    [
     "Mc arepa",
-    "Cuartos",
-    1250
-   ],
-   [
-    "Paria",
     "Cuartos",
     1250
    ],
