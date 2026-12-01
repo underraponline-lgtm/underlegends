@@ -5923,6 +5923,66 @@
      ]
     ]
    ]
+  },
+  {
+   "que": "DDS · GRISELDA STYLE (#673, 21/11/2026): «🥉 T E R C E R   P U E S T O 🥉» es el 3.º y no una tercera semifinal: AbrahamH le gana a Nxuz el tercer puesto (el podio dice «🥉 3ER PUESTO: [ ABRAHAM ]»)",
+   "texto": "# 🏆 〕 [ GRISELDA STYLE ] 🏆\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n💥 C U A R T O S   D E   F I N A L 💥\n\n》🥊 1. [ MARK ]  🆚  [ MCO ]\n\n》🥊 2. [ ADRIAGNER ]  🆚  [ NXUZ ]  🆚  [ VILCA ] \n\n》🥊 3. [ SOUL B]  🆚  [ FECHA ]  🆚  [ GIANSITO ] \n\n》🥊 4. [ ABRAHAM ]  🆚  [ OKHAM ]    \n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n🌪️ S E M I F I N A L E S 🌪️\n\n》🎙️ A. [ MCO ]  🆚  [ NXUZ ]\n\n》🎙️ B. [ SOUL B ]  🆚  [ ABRAHAM ]\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n🥉 T E R C E R   P U E S T O 🥉\n\n》⚖️ [ NXUZ ]  🆚  [ ABRAHAM ]\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n👑 G R A N   F I N A L 👑\n\n》🏆 [ SOUL B ]  🆚  [ MCO ]\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n🌟 P O D I O   Y   P R E M I A C I O N E S 🌟\n\n🥇 CAMPEÓN: [ MCO ]\n\n🥈 2DO PUESTO: [ SOUL B ]\n\n🥉 3ER PUESTO: [ ABRAHAM ]\n\n💎 MVP DEL TORNEO: [ SOUL B ]",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "MARK",
+       "MCO"
+      ],
+      [
+       "ADRIAGNER",
+       "NXUZ",
+       "VILCA"
+      ],
+      [
+       "SOUL B",
+       "FECHA",
+       "GIANSITO"
+      ],
+      [
+       "ABRAHAM",
+       "OKHAM"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "MCO",
+       "NXUZ"
+      ],
+      [
+       "SOUL B",
+       "ABRAHAM"
+      ]
+     ]
+    ],
+    [
+     "TERCER LUGAR",
+     [
+      [
+       "NXUZ",
+       "ABRAHAM"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "SOUL B",
+       "MCO"
+      ]
+     ]
+    ]
+   ]
   }
  ],
  "veredictos": [
