@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-12-01T00:32:19Z",
+ "t": "2026-12-01T00:43:58Z",
  "sv": {
   "SR": {
    "filas": [
@@ -673,9 +673,16 @@
     [
      "Park Ji Sung",
      "cl",
-     17270,
-     2650,
+     17420,
+     2800,
      "Oasis"
+    ],
+    [
+     "Pichulamc",
+     "ar",
+     8130,
+     490,
+     "PichulaMc"
     ],
     [
      "Snow",
@@ -683,13 +690,6 @@
      8045,
      375,
      "Snow"
-    ],
-    [
-     "Pichulamc",
-     "ar",
-     8040,
-     400,
-     "PichulaMc"
     ],
     [
      "PRAISERIZA",
@@ -708,8 +708,8 @@
     [
      "SIX",
      "ar",
-     7180,
-     550,
+     7290,
+     660,
      "Six"
     ],
     [
@@ -1308,6 +1308,13 @@
      "Focox"
     ],
     [
+     "gus",
+     "uy",
+     480,
+     90,
+     "Gus"
+    ],
+    [
      "NC",
      "ar",
      480,
@@ -1418,13 +1425,6 @@
      390,
      0,
      "Evangeline"
-    ],
-    [
-     "gus",
-     "uy",
-     390,
-     0,
-     "Gus"
     ],
     [
      "",
@@ -2592,6 +2592,35 @@
        "Over",
        "Tercero",
        110
+      ]
+     ],
+     "fuera": []
+    },
+    {
+     "n": null,
+     "evento": "server muerto raideenlo",
+     "dia": "2026-11-30",
+     "rango": "bronce ii",
+     "puntos": [
+      [
+       "Oasis",
+       "Campeón",
+       150
+      ],
+      [
+       "Six",
+       "Subcampeón",
+       110
+      ],
+      [
+       "Gus",
+       "Tercero",
+       90
+      ],
+      [
+       "PichulaMc",
+       "Tercero",
+       90
       ]
      ],
      "fuera": []

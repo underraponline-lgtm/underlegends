@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-01T00:25:17+00:00",
+ "cuando": "2026-12-01T00:37:57+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4557,7 +4557,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "adriagner",
+     "n": "Adriana",
      "id": "1316490165836972104"
     }
    ],
@@ -4572,18 +4572,18 @@
    "premios": "SALON DE LA FAMA DE GDF",
    "staff": {
     "jurado": [
-     "adriagner"
+     "Adriana"
     ],
     "host": [
-     "adriagner"
+     "Adriana"
     ],
     "dj": [
-     "adriagner"
+     "Adriana"
     ]
    },
-   "autor": "adriagner",
+   "autor": "Adriana",
    "staff_cuentas": {
-    "adriagner": "1316490165836972104"
+    "Adriana": "1316490165836972104"
    },
    "categoria_id": "1469944166137073857"
   },
@@ -4622,7 +4622,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "adriagner",
+     "n": "Adriana",
      "id": "1316490165836972104"
     }
    ],
@@ -4637,18 +4637,18 @@
    "premios": "SALON DE LA FAMA DE GDF",
    "staff": {
     "jurado": [
-     "adriagner"
+     "Adriana"
     ],
     "host": [
-     "adriagner"
+     "Adriana"
     ],
     "dj": [
-     "adriagner"
+     "Adriana"
     ]
    },
-   "autor": "adriagner",
+   "autor": "Adriana",
    "staff_cuentas": {
-    "adriagner": "1316490165836972104"
+    "Adriana": "1316490165836972104"
    },
    "categoria_id": "1469944166137073857"
   },
@@ -4663,7 +4663,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "adriagner",
+     "n": "Adriana",
      "id": "1316490165836972104"
     }
    ],
@@ -4678,18 +4678,18 @@
    "premios": "",
    "staff": {
     "jurado": [
-     "adriagner"
+     "Adriana"
     ],
     "host": [
-     "adriagner"
+     "Adriana"
     ],
     "dj": [
-     "adriagner"
+     "Adriana"
     ]
    },
-   "autor": "adriagner",
+   "autor": "Adriana",
    "staff_cuentas": {
-    "adriagner": "1316490165836972104"
+    "Adriana": "1316490165836972104"
    },
    "categoria_id": "1558257515525836950"
   },
@@ -4975,7 +4975,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "adriagner",
+     "n": "Adriana",
      "id": "1316490165836972104"
     }
    ],
@@ -4990,18 +4990,18 @@
    "premios": "AURA",
    "staff": {
     "jurado": [
-     "adriagner"
+     "Adriana"
     ],
     "host": [
-     "adriagner"
+     "Adriana"
     ],
     "dj": [
-     "adriagner"
+     "Adriana"
     ]
    },
-   "autor": "adriagner",
+   "autor": "Adriana",
    "staff_cuentas": {
-    "adriagner": "1316490165836972104"
+    "Adriana": "1316490165836972104"
    },
    "categoria_id": "1309234419525222477"
   },
@@ -8725,6 +8725,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Trelok 🇨🇴",
+   "quien": "fibonacci_______________",
+   "discord_id": "597257327464284163",
+   "msg_id": "1577119299703804108",
+   "cuando": "2026-12-01T00:29:02"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -44715,15 +44724,6 @@
    "discord_id": "1055474244089286706",
    "msg_id": "1564731143088119879",
    "cuando": "2026-10-27T20:02:55"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Trelok 🇨🇴",
-   "quien": "fibonacci_______________",
-   "discord_id": "597257327464284163",
-   "msg_id": "1564731078663479347",
-   "cuando": "2026-10-27T20:02:40"
   }
  ]
 }
