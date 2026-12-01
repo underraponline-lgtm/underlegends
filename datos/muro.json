@@ -796,7 +796,12 @@
 },
 "benjixo": {
 "rg": "C",
-"c": []
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "valen": {
 "rg": "",
@@ -2950,39 +2955,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-22T00:45:12Z",
-"quien": [
-"Gus"
-],
-"carta": "temporada"
-},
-{
-"tipo": "rango",
-"t": "2026-10-22T03:30:44Z",
-"quien": [
-"MCO"
-],
-"rg": "B",
-"primero": false
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-22T06:29:59Z",
-"quien": [
-"Oasis"
-],
-"carta": "pais"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-22T06:29:59Z",
-"quien": [
-"Snow"
-],
-"carta": "pais"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-22T06:29:59Z",
@@ -6433,6 +6405,38 @@
 ],
 "rg": "E",
 "primero": true
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-01T00:29:35Z",
+"quien": [
+"Benjixo"
+],
+"carta": "competitivo"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-01T00:29:35Z",
+"quien": [
+"Benjixo"
+],
+"carta": "pais"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-01T00:29:35Z",
+"quien": [
+"Benjixo"
+],
+"carta": "servidor"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-01T00:29:35Z",
+"quien": [
+"Benjixo"
+],
+"carta": "temporada"
 }
 ],
 "noche_antes": {
