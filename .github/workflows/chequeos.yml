@@ -238,6 +238,9 @@ jobs:
           node bot/app_tesoro_prueba.mjs
           # ✋ «A mano» del Dashboard (01/12/2026): sólo el owner, lo que vale, los Puntos al toque y una vez, la cola del ciclo
           node bot/a_mano_prueba.mjs
+          # 📡 el directo de los eventos (01/12/2026): Tier 1, día por medio, varias plataformas, apagado sin DIRECTO=1
+          node bot/directo_prueba.mjs
+          node grabador/directo_prueba.js
 
       # 🗺️ `herramientas/que_pide_cada_carta.py --auto` (04/11/2026) dibuja las cuatro cartas y da rojo si una pide un dato que
       # `datos/campos_por_carta.json` no tiene, porque ese dato no redibuja nada. No escribe: volver a medir redibuja todas las
