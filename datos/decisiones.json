@@ -2001,6 +2001,27 @@
  },
  "quien": {
   "_leeme": "Quién era de verdad un nombre de UNA llave: «evento · servidor · fecha · nombre» -> {\"es\": persona}. Lo decide Dlx desde un reporte en el Dashboard (13/10/2026) y lo lee llaves_a_entrada.otro_en_evento(); bot/reportes.py corrige además las filas ya escritas.",
+  "World Of Free EVENT · WOF · 21/10 · Kris’s": {
+   "es": "Krish",
+   "antes": "Kris’s",
+   "cuando": "01/12 10:30 AM ET",
+   "por": "Claude (auditoría de las pandillas)",
+   "nota": "World Of Free EVENT (#717, WOF, 21/10): Panchok gana su octavo y pasa los cuartos con DarnBless; la final la escribe «Panchoc & darnbless» y el podio «CAMPEÓN: panchok & darn». «Kris’s» es Krish, que ganó su octavo y pelea los cuartos con ese nombre."
+  },
+  "World Of Free EVENT · WOF · 21/10 · Panchoc": {
+   "es": "Panchok",
+   "antes": "Panchoc",
+   "cuando": "01/12 10:30 AM ET",
+   "por": "Claude (auditoría de las pandillas)",
+   "nota": "World Of Free EVENT (#717, WOF, 21/10): Panchok gana su octavo y pasa los cuartos con DarnBless; la final la escribe «Panchoc & darnbless» y el podio «CAMPEÓN: panchok & darn». «Kris’s» es Krish, que ganó su octavo y pelea los cuartos con ese nombre."
+  },
+  "DUPLAZO · WOF · 13/11 · R-fran": {
+   "es": "R-Flow",
+   "antes": "R-fran",
+   "cuando": "01/12 3:30 AM ET",
+   "por": "Claude (auditoría de las pandillas)",
+   "nota": "DUPLAZO (#703, WOF, 13/11) es de duplas fijas: «R-flow & Panchok» en cuartos, «Panchock & R-fran» en la semi y «Panchok & R-flow» en la final y en el podio. «R-fran» es R-Flow escrito mal, no Refran (el AKA RFran -> Refran): Refran cobraba la semi de R-Flow como «ganó en equipo y no siguió»."
+  },
   "PRITTY FREE · FFA · 05/10 · baggio🇮🇹": {
    "es": "Oasis",
    "antes": "baggio🇮🇹",
