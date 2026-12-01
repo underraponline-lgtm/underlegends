@@ -4781,6 +4781,16 @@ def _con_nota(L):
     g = _GE.para_web(_GENTE['g'].get(str(L.get('n'))))
     if g:
         L['gente'] = g
+    # 👀 «✓ Confirmada por quien la organizó» en «Ver llave» (01/12/2026, `bot/lo_lei_bien.py`): sólo en la franja de lo
+    # comprobado (`ver`), que traen las llaves desde el 11/11; un «Está bien» de un organizador observado no cuenta
+    if 'c' not in _GENTE:
+        try:
+            import lo_lei_bien as _LB
+            _GENTE['c'] = _LB.confirmadas()
+        except Exception:                                # noqa: BLE001
+            _GENTE['c'] = set()
+    if isinstance(L.get('ver'), dict) and str(L.get('n')) in _GENTE['c']:
+        L['ver'] = dict(L['ver'], conf=1)
     return L
 
 
@@ -4904,6 +4914,21 @@ def _self_check():
         nonlocal mal
         mal += not cond
         print('   %s %s' % ('ok' if cond else '🔴', que))
+
+    # 👀 «✓ Confirmada por quien la organizó» (01/12/2026): sólo en la franja `ver`, y sólo lo confirmado que vale
+    _antes_c = _GENTE.get('c')
+    _GENTE['c'] = {'7'}
+    if os.path.join(BASE, 'sheet') not in sys.path:
+        sys.path.insert(0, os.path.join(BASE, 'sheet'))
+    try:
+        _a, _b, _c = _con_nota({'n': 7, 'ver': {'min': 3}}), _con_nota({'n': 7}), _con_nota({'n': 8, 'ver': {'min': 3}})
+        ok(_a['ver'] == {'min': 3, 'conf': 1} and 'ver' not in _b and 'conf' not in _c['ver'],
+           '«confirmada por quien la organizó»: en la franja de lo comprobado y sólo en las confirmadas')
+    finally:
+        if _antes_c is None:
+            _GENTE.pop('c', None)
+        else:
+            _GENTE['c'] = _antes_c
 
     # 🎙️ el staff en el perfil
     _q = lambda n: {'rubik': 'rubik', 'ana 🇦🇷': 'ana'}.get(str(n).lower())  # noqa: E731

@@ -45,7 +45,10 @@ QUE = {'ganador': 'El ganador está mal', 'gente': 'Falta o sobra alguien',
        # 🚩 reportar usuario (21/10/2026): `perfil:<clave>`, ver `validarReporte()` de avisos.js
        'perfil': 'Algo de su perfil',
        # 🛡️ (16/11/2026) lo que corrigió el staff de un servidor en su llave, y lo que sugirió un asistente (`socioLlave()`)
-       'staff': 'Lo corrigió el staff del servidor', 'sugerencia': 'Una sugerencia del staff del servidor'}
+       'staff': 'Lo corrigió el staff del servidor', 'sugerencia': 'Una sugerencia del staff del servidor',
+       # 👀 (01/12/2026) «Algo está mal» de «¿Lo leí bien?»: quien publicó la llave (o su staff) vio cómo la leyó el bot
+       # (`bot/lo_lei_bien.py`; el formulario, `lb:m:` en bot/worker.js)
+       'organizador': 'El organizador dice que algo está mal'}
 
 
 def leer():

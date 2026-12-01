@@ -4177,6 +4177,94 @@ console.log('\n«EL PASE DE RAPERO»\n');
   env.AVISOS = antes;
 }
 
+{
+  // 👀 «¿LO LEÍ BIEN?» (01/12/2026, `bot/lo_lei_bien.py`): la imagen de cómo el bot leyó la llave, con «Está bien» y «Algo
+  // está mal». Lo marca quien la publicó, el staff o Dlx; la versión de la llave viaja en el botón; lo de «Algo está mal» es
+  // un 📣 Reporte de ese evento. Y 📋 la plantilla de llave: «Plantilla» de /llave y «El ejemplo, para copiar» del panel
+  console.log('\n«¿LO LEÍ BIEN?» Y LA PLANTILLA DE LLAVE\n');
+  const antes = env.AVISOS, conf = [], reps = [];
+  env.AVISOS = { idFromName: () => 'liga', get: () => ({ fetch: async (url, opc) => {
+    const u = String(url);
+    if (u.endsWith('/llave-conf')) {
+      const b = JSON.parse(opc.body);
+      const ya = conf.find((c) => c.k === b.k);
+      conf.push(b);
+      return new Response(JSON.stringify(ya ? { ya: true, que: ya.que, quien: ya.quien } : { ok: true }));
+    }
+    if (u.endsWith('/reportar')) {
+      const b = JSON.parse(opc.body);
+      reps.push(b);
+      return new Response(JSON.stringify(b.texto === 'otra vez' ? { error: 'tope' } : { ok: true, id: reps.length }));
+    }
+    return new Response('{"ok":true}');
+  } }) };
+  const O = '832733202769641554', N = '740', G = '1468472442925092958';
+  const msg = { flags: 32768, components: [
+    { type: 10, content: '<@' + O + '>' },
+    { type: 17, accent_color: 1, components: [{ type: 10, content: '### 👀 ¿Lo leí bien?' },
+      { type: 12, items: [{ media: { url: 'https://pub-x.r2.dev/kit/leida-740-a.png' } }] }] },
+    { type: 1, components: [
+      { type: 2, style: 3, label: 'Está bien', custom_id: `lb:ok:${N}:${O}:2` },
+      { type: 2, style: 2, label: 'Algo está mal', custom_id: `lb:mal:${N}:${O}:2` },
+      { type: 2, style: 5, label: 'La llave', url: 'https://underlegends.pages.dev/freestyle-rap/llave/740' }] }] };
+  const tocar = (quien, permisos, custom) => pedir({ type: 3, guild_id: G, message: msg,
+    member: { user: { id: quien }, permissions: permisos }, data: { component_type: 2, custom_id: custom } });
+  const enviar = (quien, permisos, custom, que, bat) => pedir({ type: 5, guild_id: G, message: msg,
+    member: { user: { id: quien }, permissions: permisos }, data: { custom_id: custom, components: [
+      { type: 1, components: [{ type: 4, custom_id: 'que', value: que }] },
+      { type: 1, components: [{ type: 4, custom_id: 'bat', value: bat }] }] } });
+  const STAFF = '555666777888999000', OTRO = '111222333444555666';
+  let r = await tocar(OTRO, '0', `lb:ok:${N}:${O}:2`);
+  ok('¿lo leí bien?: alguien que no publicó la llave ni es del staff no lo marca (un aviso sólo para él)',
+     r.json?.type === 4 && (r.json?.data?.flags & 64) === 64 && !conf.length && TX(r.json.data).includes(`<@${O}>`), JSON.stringify(r.json).slice(0, 160));
+  r = await tocar(O, '0', `lb:ok:${N}:${O}:2`);
+  let d = r.json?.data || {};
+  let t = JSON.stringify(d.components || []);
+  ok('«Está bien»: lo marca el organizador, la versión va al objeto, y el mensaje queda sin los dos botones pero con «La llave»',
+     r.json?.type === 7 && (d.flags & 32768) === 32768 && conf[0]?.k === '740:2' && conf[0]?.que === 'ok' && conf[0]?.quien === O
+     && t.includes('lo confirmó <@' + O + '>') && !t.includes('lb:') && t.includes('/freestyle-rap/llave/740')
+     && d.components[1].type === 17 && d.components[1].components[1].type === 12 && (d.allowed_mentions?.parse || []).length === 0,
+     t.slice(0, 260));
+  r = await tocar(STAFF, '0', `lb:ok:${N}:${O}:2`);
+  ok('… y sin permisos de staff, otro no puede marcar la misma', r.json?.type === 4 && conf.length === 1);
+  r = await tocar(STAFF, String(8192), `lb:ok:${N}:${O}:2`);
+  t = JSON.stringify(r.json?.data?.components || []);
+  ok('… y si el staff toca después, vale la primera: dice quién la confirmó', r.json?.type === 7 && t.includes('lo confirmó <@' + O + '>'), t.slice(0, 200));
+  r = await tocar(STAFF, String(8192), `lb:mal:${N}:${O}:2`);
+  const md = r.json?.data || {};
+  ok('«Algo está mal»: el staff abre el formulario, con la versión en su custom_id, 300 letras y la batalla opcional',
+     r.json?.type === 9 && md.custom_id === `lb:m:${N}:${O}:2` && md.components?.[0]?.components?.[0]?.max_length === 300
+     && md.components?.[0]?.components?.[0]?.required === true && md.components?.[1]?.components?.[0]?.required === false
+     && String(md.title || '').length <= 45, JSON.stringify(r.json).slice(0, 220));
+  r = await enviar(STAFF, String(8192), `lb:m:${N}:${O}:2`, '  en cuartos   ganó Mito ', 'Cuartos, Makmah vs Mito');
+  d = r.json?.data || {};
+  t = JSON.stringify(d.components || []);
+  ok('el formulario: un 📣 Reporte de ese evento («organizador»), el «mal» en el objeto y la pregunta contestada',
+     reps[0]?.llave === '740' && reps[0]?.que === 'organizador' && reps[0]?.texto === 'en cuartos ganó Mito'
+     && reps[0]?.batalla === 'Cuartos, Makmah vs Mito' && reps[0]?.quien === STAFF && conf.at(-1)?.que === 'mal' && conf.at(-1)?.k === '740:2'
+     && r.json?.type === 7 && t.includes('avisó que algo está mal') && !t.includes('lb:'), JSON.stringify(reps) + ' ' + t.slice(0, 200));
+  r = await enviar(OTRO, '0', `lb:m:${N}:${O}:2`, 'esto es trampa', '');
+  ok('el formulario de alguien que no puede marcarlo no llega a ningún lado', r.json?.type === 4 && reps.length === 1);
+  r = await enviar(O, '0', `lb:m:${N}:${O}:2`, ' x ', '');
+  ok('sin decir qué está mal, lo pide de nuevo', r.json?.type === 4 && reps.length === 1 && /Cuéntame/.test(TX(r.json.data)));
+  r = await enviar(O, '0', `lb:m:${N}:${O}:2`, 'otra vez', '');
+  ok('con el tope de reportes del día, se lo dice y no marca nada', r.json?.type === 4 && /muchos avisos/.test(TX(r.json.data))
+     && conf.filter((c) => c.que === 'mal').length === 1);
+  r = await tocar(O, '0', `lb:ok:${N}:${O}:x`);
+  ok('un botón con la versión rota no anota nada', r.json?.type === 4 && conf.length === 3);
+  // 📋 la plantilla de llave
+  r = await pedir({ type: 3, guild_id: G, member: { user: { id: OTRO } }, data: { component_type: 2, custom_id: 'pl:ver' } });
+  d = r.json?.data || {};
+  ok('📋 Plantilla (de /llave): sólo a quien la toca, en V2, con las cinco reglas, el ejemplo y su botón para copiarlo',
+     r.json?.type === 4 && (d.flags & 64) === 64 && (d.flags & 32768) === 32768 && TX(d).includes('🥇 Campeón: Makmah')
+     && TX(d).includes('**5.**') && PZ(d, 2).some((b) => b.custom_id === 'pl:ej') && !MEDIR(d).problemas.length,
+     TX(d).slice(0, 120) + ' ' + MEDIR(d).problemas.join(', '));
+  r = await pedir({ type: 3, guild_id: G, member: { user: { id: OTRO } }, data: { component_type: 2, custom_id: 'pl:ej' } });
+  ok('📄 El ejemplo, para copiar: el bloque de código solo, a quien lo toca',
+     r.json?.type === 4 && (r.json?.data?.flags & 64) === 64 && TX(r.json.data).includes('```text\n# NOMBRE DEL EVENTO VOL. 3'), TX(r.json?.data || {}).slice(0, 120));
+  env.AVISOS = antes;
+}
+
 // 👥 LAS CREWS EN EL BOT (19/10/2026): la invitación sale en el canal, mencionando al invitado, con botones que sólo él
 // toca; quien no está verificado no se invita; y lo que va al objeto lleva quién es según Discord, nunca otra cosa
 console.log('\nLAS CREWS\n');

@@ -717,6 +717,10 @@ def _self_check():
     if pendientes({'1': dict(f, retirada='junta sin «+»'), '2': f}) != {'2': f}:
         malos.append('una pregunta retirada no se aplica aunque la contesten')
     malos += _prueba_nuevo()
+    # 👀 y su pariente, «¿Lo leí bien?» (`bot/lo_lei_bien.py`, 01/12/2026): la misma ruta al organizador, para TODA llave
+    # terminada de FFA y DDF. Su self-check corre acá para estar en CI sin tocar el workflow
+    import lo_lei_bien as LB
+    malos += ['¿lo leí bien?: %s' % x for x in LB.self_check()]
     for x in malos:
         print('   ❌ %s' % x)
     print('   %s preguntas al organizador: el mensaje, los botones, el menú y cuándo; el chat de staff, las 48 h y el '

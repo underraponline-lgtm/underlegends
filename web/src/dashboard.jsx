@@ -3303,8 +3303,9 @@ const ESTADO_REP = {
   listo: ['listo', ''], prueba: ['era una prueba', ''],
 };
 // 🛡️ (16/11/2026) `staff`: lo corrigió el staff del servidor en su panel; `sugerencia`: lo propuso un asistente (`socioLlave()`)
+// 👀 `organizador` (01/12/2026): «Algo está mal» de «¿Lo leí bien?», lo manda quien publicó la llave desde Discord
 const QUE_REP = { ganador: 'el ganador', gente: 'falta o sobra alguien', nombre: 'un nombre', otro: 'otra cosa', perfil: 'su perfil',
-  staff: 'lo corrigió su servidor', sugerencia: 'una sugerencia de su servidor' };
+  staff: 'lo corrigió su servidor', sugerencia: 'una sugerencia de su servidor', organizador: 'el organizador dice que algo está mal' };
 // 🏷️ QUÉ ES LO REPORTADO, EN PALABRAS Y EN UN SOLO LUGAR (18/11/2026): se armaba a mano en cuatro y sólo la Bandeja
 // conocía los cuatro tipos; el Resumen, «Desde tu última visita» y la ficha decían «llave #perfil:makmah» o «una liga»
 // por un perfil o una llave en vivo

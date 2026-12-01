@@ -2440,6 +2440,8 @@ export function Llave({ liga, vivoL, n: n0, raiz, dc }) {
                   <li className={L.ver.org ? (L.ver.org === 'gana' ? 'ojo' : '') : 'si'}>{L.ver.org === 'gana' ? '⚠ La ganó quien la organizó' : L.ver.org === 'juega' ? '· Quien la organizó también compitió' : '✓ Quien la organizó no compitió'}</li>
                   <li className={L.ver.copia ? 'ojo' : 'si'}>{L.ver.copia ? '⚠ Se parece a la llave #' + L.ver.copia : '✓ No es copia de otra llave'}</li>
                   {L.ver.rev ? <li className="si">✓ Revisada por la Liga</li> : null}
+                  {/* 👀 «¿Lo leí bien?» (01/12/2026, bot/lo_lei_bien.py): quien la organizó vio cómo la leyó el bot y dijo «Está bien» */}
+                  {L.ver.conf ? <li className="si">✓ Confirmada por quien la organizó</li> : null}
                 </ul>
               ) : null}
               {L.vivo ? (

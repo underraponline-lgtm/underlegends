@@ -77,6 +77,8 @@ import * as GR from './grabados.js';
 import * as VD from './verificar_dc.js';
 // ✅ verificarse en la página y con /verificar: los roles de DRA salen de la misma tabla que el panel (bot/verificar_web.js)
 import * as VW from './verificar_web.js';
+// 📋 la plantilla de llave (01/12/2026): «📋 Plantilla» de /llave y «📄 El ejemplo» del panel. Copia de bot/plantilla_llave.py
+import { PLANTILLA, PLANTILLA_MSG } from './plantilla_llave.js';
 // 📬 los botones de los hilos privados del buzón (`bzn:…`). Ver bot/buzon.js
 import * as BZ from './buzon.js';
 // 🗂️ los botones de los foros de DRA (servidores-rap, crews, ligas: bot/foros_dra.py), 28/11/2026
@@ -1441,6 +1443,40 @@ const URL_VINCULAR = V.URL_VINCULAR; // la misma página que el botón que `V.me
 const alObjeto = (env, ruta, cuerpo) => env.AVISOS.get(env.AVISOS.idFromName('liga')).fetch('https://avisos/' + ruta, {
   method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo || {}),
 }).then((r) => r.json()).catch(() => ({ error: 'red' }));
+
+// ── 👀 «¿LO LEÍ BIEN?» (01/12/2026, `bot/lo_lei_bien.py`) ─────────────────────────────────────────────────────────────
+// Dlx: «haz todos», al punto 4 de la revisión de las llaves de la T1. Cuando una llave de FFA o DDF termina, el ciclo le
+// muestra al organizador la imagen de cómo la leyó el bot con dos botones, `lb:<ok|mal>:<evento>:<organizador>:<versión>`
+// (el organizador va en `0` si no se sabe). La versión sube cada vez que la llave cambia y el ciclo edita el mensaje: lo
+// que se marcó en una versión vieja no confirma la nueva. ⚠️ No frena los puntos: corrige lo que se leyó mal.
+/** ¿Puede marcarlo? Quien publicó la llave, el staff del servidor (administrador, gestionar el servidor o los mensajes) o
+ *  Dlx: la misma regla que las preguntas de `bot/finales.py` (`dud`). */
+export function lbPuede(i, autor) {
+  const did = idDe(i);
+  let perm = 0n;
+  try { perm = BigInt((i.member && i.member.permissions) || '0'); } catch (e) { perm = 0n; }
+  const staff = (perm & 8n) !== 0n || (perm & 32n) !== 0n || (perm & 8192n) !== 0n;
+  return !!did && (did === String(autor) || did === DUENO || staff);
+}
+/** El mensaje de la pregunta ya contestado: sin sus dos botones (queda «La llave») y con lo que pasó, afuera del recuadro. */
+export function lbContestado(msg, linea) {
+  const comps = ((msg && msg.components) || []).map((c) => (c.type === COMP.FILA
+    ? Object.assign({}, c, { components: (c.components || []).filter((b) => !String(b.custom_id || '').startsWith('lb:')) })
+    : c)).filter((c) => c.type !== COMP.FILA || c.components.length);
+  const f = comps.findIndex((c) => c.type === COMP.FILA);
+  comps.splice(f < 0 ? comps.length : f, 0, V.T(linea));
+  return { flags: V2, components: comps, allowed_mentions: { parse: [] } };
+}
+/** `[evento, organizador, versión]` de un `custom_id` de «¿Lo leí bien?», o `null` si no vale. */
+function lbPartes(id) {
+  const [, , n, autor, ver] = String(id || '').split(':');
+  return /^\d{1,7}$/.test(n || '') && /^\d{1,25}$/.test(autor || '') && /^\d{1,3}$/.test(ver || '') ? [n, autor, ver] : null;
+}
+const lbNoEsTuyo = (autor) => aviso(autor !== '0'
+  ? `Esto es para <@${autor}>, que publicó la llave, o para el staff del servidor: ellos saben cómo terminó.`
+  : 'Esto es para quien publicó la llave o para el staff del servidor: ellos saben cómo terminó.');
+//: el largo de lo que se puede escribir en «Algo está mal»: el de un reporte de la página (`validarReporte()`)
+export const LB_TEXTO = 300;
 
 /**
  * «Un momento» ya, y el mensaje (efímero) cuando `trabajo()` termina: un mensaje V2 (`ficha()`).
@@ -3147,6 +3183,7 @@ const AYUDA = {
     '',
     'Sale como la leyó el bot: si algo se ve mal, es que se leyó mal y conviene avisar.',
     'Es para el **staff y los organizadores** del servidor. Tarda uno o dos minutos.',
+    'Debajo, **📋 Plantilla**: cómo escribir la llave para que el bot la lea sola (recomendada, no obligatoria).',
   ].join('\n'),
   card: (m) => [
     '## `/card` — la tarjeta',
@@ -6012,6 +6049,38 @@ export default {
           return V.avisoMsg((r && r.txt) || 'No pude: prueba de nuevo.');
         });
       }
+      // 👀 «¿Lo leí bien?» → ✏️ «Algo está mal» (`lb:m:<evento>:<organizador>:<versión>`, 01/12/2026): lo escrito llega a
+      // ✅ Decidir y al Dashboard como un 📣 Reporte de ese evento (`que: 'organizador'`, ver `reportar()` del objeto y
+      // bot/reportes.py), y la pregunta queda contestada. Quién lo manda lo dice Discord
+      if (que === 'lb') {
+        const esperarLm = frenado(idDe(i), 'click');
+        if (esperarLm) return espera(esperarLm);
+        const p = lbPartes(i.data && i.data.custom_id);
+        if (!p) return aviso('Ya no pude leer eso: prueba de nuevo.');
+        const [n, autor, ver] = p;
+        if (!lbPuede(i, autor)) return lbNoEsTuyo(autor);
+        // los campos, en filas (el formulario de siempre) o en etiquetas (`component`, el de ahora)
+        const campo = (cid) => {
+          for (const f of (i.data.components || [])) {
+            for (const c of (f.components || [f.component]).filter(Boolean)) if (c.custom_id === cid) return String(c.value || '');
+          }
+          return '';
+        };
+        const texto = campo('que').replace(/\s+/g, ' ').trim().slice(0, LB_TEXTO);
+        const batalla = campo('bat').replace(/\s+/g, ' ').trim().slice(0, 120);
+        if (texto.length < 3) return aviso('Cuéntame qué está mal: con unas palabras alcanza.');
+        const did = idDe(i);
+        const r = await alObjeto(env, 'reportar', { quien: did, llave: n, que: 'organizador', texto, batalla });
+        if (r.error === 'tope') return aviso('Ya mandaste muchos avisos hoy: si falta algo más, escríbele a un Moderador de la Liga.');
+        if (!r.ok) return aviso('No pude mandarlo: prueba de nuevo en un rato.');
+        await alObjeto(env, 'llave-conf', { k: `${n}:${ver}`, que: 'mal', quien: did });
+        const linea = `✏️ <@${did}> avisó que algo está mal. ¡Gracias! La Liga lo revisa y lo corrige.`;
+        if (i.message) {
+          return new Response(JSON.stringify({ type: RESPONDE.ACTUALIZAR, data: lbContestado(i.message, linea) }),
+            { headers: { 'content-type': 'application/json' } });
+        }
+        return aviso('✏️ ¡Gracias! Le llegó a la Liga: lo revisa y lo corrige.');
+      }
       if (que !== 'vm') return aviso('Ya no pude leer eso: prueba de nuevo.');
       const esperarVm = frenado(idDe(i), 'click');
       if (esperarVm) return espera(esperarVm);
@@ -6442,6 +6511,44 @@ export default {
           type: RESPONDE.ACTUALIZAR,
           data: { content: texto.slice(0, 1990), components: quedan, allowed_mentions: { parse: [] } },
         }), { headers: { 'content-type': 'application/json' } });
+      }
+
+      // ── 👀 «¿Lo leí bien?» (01/12/2026): ✅ Está bien y ✏️ Algo está mal. Ver `lbPuede()` y `bot/lo_lei_bien.py` ────────
+      if (que === 'lb') {
+        const esperarLb = frenado(idDe(i), 'click');
+        if (esperarLb) return espera(esperarLb);
+        const p = lbPartes(id);
+        if (!p) return aviso('Ese botón ya no anda.');
+        const [n, autor, ver] = p;
+        if (!lbPuede(i, autor)) return lbNoEsTuyo(autor);
+        // ✏️ «Algo está mal»: el formulario. Lo que se escribe llega a ✅ Decidir como un 📣 Reporte de ese evento
+        if (quien === 'mal') {
+          return new Response(JSON.stringify({ type: 9, data: { custom_id: `lb:m:${n}:${autor}:${ver}`, title: '¿Qué está mal en la llave?',
+            components: [
+              { type: 1, components: [{ type: 4, custom_id: 'que', style: 2, required: true, min_length: 3, max_length: LB_TEXTO,
+                label: 'Qué está mal', placeholder: 'Ej.: en cuartos ganó Mito, no Makmah. Falta Deko en la llave.' }] },
+              { type: 1, components: [{ type: 4, custom_id: 'bat', style: 1, required: false, max_length: 120,
+                label: 'La batalla (si es una sola)', placeholder: 'Ej.: Cuartos, Makmah vs Mito' }] }] } }),
+          { headers: { 'content-type': 'application/json' } });
+        }
+        if (quien !== 'ok') return aviso('Ese botón ya no anda.');
+        const did = idDe(i);
+        const j = await alObjeto(env, 'llave-conf', { k: `${n}:${ver}`, que: 'ok', quien: did });
+        if (!j.ok && !j.ya) return aviso('No pude anotarlo: prueba de nuevo en un rato.');
+        const linea = j.ya && j.que === 'mal'
+          ? `✏️ <@${j.quien}> ya avisó que algo está mal: la Liga lo revisa.`
+          : `✅ **Está bien**: lo confirmó <@${j.ya ? j.quien : did}>. ¡Gracias! La llave queda confirmada por quien la organizó.`;
+        return new Response(JSON.stringify({ type: RESPONDE.ACTUALIZAR, data: lbContestado(i.message, linea) }),
+          { headers: { 'content-type': 'application/json' } });
+      }
+
+      // ── 📋 la plantilla de llave (01/12/2026): «📋 Plantilla» de /llave (`pl:ver`) y «📄 El ejemplo, para copiar» del panel
+      // fijado (`pl:ej`). Sólo a quien lo toca. El texto es el de bot/plantilla_llave.py
+      if (que === 'pl') {
+        const esperarPl = frenado(idDe(i), 'click');
+        if (esperarPl) return espera(esperarPl);
+        if (quien === 'ej') return aviso('📄 **El ejemplo, para copiar.** Mantén apretado el bloque (o toca «Copiar») y cambia los nombres:\n```text\n' + PLANTILLA.ejemplo + '\n```');
+        return responderV2(RESPONDE.MENSAJE, Object.assign({}, PLANTILLA_MSG, { flags: PLANTILLA_MSG.flags | EFIMERO }));
       }
 
       // ── 🛡️ el anti-raid: el panel (sólo el dueño) y los botones de cada aviso (dueño o admin) ─────────────────────

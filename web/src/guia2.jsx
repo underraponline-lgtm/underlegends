@@ -14,6 +14,8 @@
 // la semana son las mismas que dice su texto, al lado.
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import TAGS from './tags_catalogo.json';
+// 📋 la plantilla de llave (01/12/2026): copia de bot/plantilla_llave.py (`--copias`), la misma del panel de Discord
+import PL from './plantilla_llave.json';
 import { norm, num } from './liga.js';
 import { Carta, Ico } from './piezas.jsx';
 import { MW_TIENDA, NOMBRE_EV, PALABRAS, PREGUNTAS, PUESTOS, SEMANA, pideLargo, textoSemana } from './guia.jsx';
@@ -51,10 +53,41 @@ const DURA = { temporada: 'Dura esta temporada', siempre: 'Para siempre', semana
 const PARTES = ['var(--tinta)', 'var(--verde)', 'var(--magenta)', '#8A8F98', '#F2B705'];
 const nombreTag = (t) => t.replace(' x%d', ' ×N').replace('%d', 'N');
 // las pestañas del papel, y en cuál vive cada sección que el buscador conoce («tarjetas» y «empezar» están arriba)
-const PESTANAS = [['basico', 'Lo básico'], ['puntos', 'Puntos y rangos'], ['semana', 'La semana'], ['tags', 'Los TAG'], ['palabras', 'Palabras'], ['preguntas', 'Preguntas']];
-const PESTANA_DE = { aprende: 'basico', mw: 'basico', puntos: 'puntos', rangos: 'puntos', semana: 'semana', tags: 'tags', palabras: 'palabras', preguntas: 'preguntas' };
+// 📋 «Para organizar» (01/12/2026): la plantilla de llave. `/freestyle-rap/guia/organizar` abre en esa pestaña (el link
+// del panel fijado en Discord)
+const PESTANAS = [['basico', 'Lo básico'], ['puntos', 'Puntos y rangos'], ['semana', 'La semana'], ['tags', 'Los TAG'], ['palabras', 'Palabras'], ['preguntas', 'Preguntas'],
+  ['org', 'Para organizar']];
+const PESTANA_DE = { aprende: 'basico', mw: 'basico', puntos: 'puntos', rangos: 'puntos', semana: 'semana', tags: 'tags', palabras: 'palabras', preguntas: 'preguntas', org: 'org' };
 const NOMBRE_SEC = { aprende: 'Aprende la Liga', empezar: 'Cómo empezar', tarjetas: 'Tus tarjetas', tags: 'Los TAG', puntos: 'Puntos por puesto',
-  rangos: 'Rangos, OVR y Score', mw: 'Most Wanted y Tienda', semana: 'Lo de cada semana', palabras: 'Las palabras', preguntas: 'Preguntas' };
+  rangos: 'Rangos, OVR y Score', mw: 'Most Wanted y Tienda', semana: 'Lo de cada semana', palabras: 'Las palabras', preguntas: 'Preguntas', org: 'Para organizar' };
+// el **negrito** y el `código` de los textos de la plantilla (los mismos que se ven en Discord)
+const conMarcas = (t) => String(t || '').split(/(\*\*[^*]+\*\*|`[^`]+`)/).map((p, i) => (p.startsWith('**') && p.length > 4 ? <b key={i}>{p.slice(2, -2)}</b>
+  : p.startsWith('`') && p.length > 2 ? <code key={i}>{p.slice(1, -1)}</code> : p));
+const sinMarcas = (t) => String(t || '').replace(/\*\*|`/g, '');
+
+// 📋 PARA ORGANIZAR (Dlx, 01/12/2026: «haz todos»): la plantilla de llave recomendada, la misma del panel fijado en el canal
+// de llaves y del botón «📋 Plantilla» de /llave. Recomendada, no obligatoria: la llave cuenta igual
+function Organizar() {
+  const [copiado, setCopiado] = useState(false);
+  const copiar = () => {
+    try {
+      navigator.clipboard.writeText(PL.ejemplo).then(() => { setCopiado(true); setTimeout(() => setCopiado(false), 2000); }, () => {});
+    } catch (e) { /* sin portapapeles: el bloque se puede seleccionar igual */ }
+  };
+  return (
+    <div className="gx-org" id="gx-org">
+      <h3 className="gx-sub">{sinMarcas(PL.titulo).replace(/^\W+/, '')}</h3>
+      <p className="gx-nota">{conMarcas(PL.intro)}</p>
+      <ol className="gx-org-reglas">{PL.reglas.map((r, i) => <li key={i} id={'gx-org-' + i}>{conMarcas(r)}</li>)}</ol>
+      <div className="gx-org-ej">
+        <div className="gx-org-cab"><b>Ejemplo</b>
+          <button type="button" className="gx-org-copiar" onClick={copiar} aria-live="polite">{copiado ? 'Copiado' : 'Copiar'}</button></div>
+        <pre><code>{PL.ejemplo}</code></pre>
+      </div>
+      <p className="gx-nota">{PL.cierre} En Discord, <code>/llave</code> te muestra cómo la leyó el bot, y al terminar cada llave te lo pregunta.</p>
+    </div>
+  );
+}
 
 // el texto plano de algo de React (las respuestas de las preguntas traen links y código), para buscarlo
 function plano(n) {
@@ -339,7 +372,7 @@ function Palabras() {
   );
 }
 
-export function Guia({ liga, dc }) {
+export function Guia({ liga, dc, sub }) {
   const G = liga.d.guia || {};
   // 🪨 desde la T2 el Ranking ELO es el de temporada (el lobby trae `et` en las divisiones)
   const esT2 = !!(liga.d.div && liga.d.div.et);
@@ -348,7 +381,9 @@ export function Guia({ liga, dc }) {
   const rangos = liga.d.rangos || [];
   const [q0, setQ] = useState('');
   const q = norm(q0).trim();
-  const [tab, setTab] = useState('basico');
+  const [tab, setTab] = useState(sub === 'organizar' ? 'org' : 'basico');
+  // 📋 el link del panel de Discord (`/freestyle-rap/guia/organizar`) abre en «Para organizar», también con la Guía abierta
+  useEffect(() => { if (sub === 'organizar') setTab('org'); }, [sub]);
   const [cual, setCual] = useState('temporada');
   const [sel, setSel] = useState({});
   const [lomo, setLomo] = useState(reqs[0] ? reqs[0].id : null);
@@ -387,6 +422,8 @@ export function Guia({ liga, dc }) {
       ...(G.score || []).map((x) => ['rangos', 'Score · ' + x[1], x[3] + ' % del Score. ' + (x[2] || ''), { id: 'gx-score' }]),
       ...(confTxt ? [['rangos', 'Confianza', 'Multiplica el Score y premia competir más: ' + confTxt + '.', { id: 'gx-conf' }]] : []),
       ...CARTAS_TAG.flatMap(([c, n]) => ((TAGS.cat || {})[c] || []).map((x, i) => ['tags', nombreTag(x[0]) + ' · ' + n, x[2], { id: 'gx-tag-' + c + '-' + i, tag: [c, i] }])),
+      ['org', 'Plantilla de llave', sinMarcas(PL.intro), { id: 'gx-org' }],
+      ...PL.reglas.map((r, i) => ['org', 'Plantilla de llave · regla ' + (i + 1), sinMarcas(r), { id: 'gx-org-' + i }]),
     ];
   }, [reqs, rgs, G, P, confTxt]);
   // primero lo que lo dice en el título
@@ -469,6 +506,7 @@ export function Guia({ liga, dc }) {
         <div className="rka-pes gx-pes" role="tablist" aria-label="Qué ver de la Guía">
           {PESTANAS.map(([id, t]) => {
             const n = { basico: 9, puntos: rgs.length, semana: SEMANA.length, tags: ntag, palabras: PALABRAS.length, preguntas: PREGUNTAS.length }[id];
+            // 📋 «Para organizar» sin número: es una plantilla, no una lista
             return <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>{t}{n ? <small>{n}</small> : null}</button>;
           })}
         </div>
@@ -530,6 +568,8 @@ export function Guia({ liga, dc }) {
             {PREGUNTAS.map(([t, a], i) => <details key={t} id={'gx-faq-' + i}><summary>{t}</summary><p>{a}</p></details>)}
           </div>
         ) : null}
+
+        {tab === 'org' ? <div className="gx-p"><Organizar /></div> : null}
       </section>
     </>
   );

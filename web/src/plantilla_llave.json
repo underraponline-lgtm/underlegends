@@ -1,0 +1,14 @@
+{
+ "titulo": "📋 Plantilla de llave",
+ "intro": "Si escribes tu llave así, el bot de la **Liga Global** la lee solo y tus resultados entran al ranking sin preguntarte nada. Es una recomendación, no una obligación: tu llave cuenta igual.",
+ "reglas": [
+  "El nombre del evento en el primer renglón, siempre igual, y no lo cambies después.",
+  "Una ronda por título, escrita de corrido (`CUARTOS`, no `C U A R T O S`).",
+  "Una batalla por renglón: `Nombre 🇦🇷 vs Nombre 🇨🇱`, con la bandera de cada uno.",
+  "Al terminar, el podio con 🥇 🥈 🥉 y el puesto escrito (`🥇 Campeón: Nombre`). Si alguien entró de walk-in o volvió revivido, escríbelo entre paréntesis al lado de su nombre: `Tato 🇸🇻 (walk-in)`.",
+  "Si te equivocas, edita el mismo mensaje: no publiques otro."
+ ],
+ "ejemplo": "# NOMBRE DEL EVENTO VOL. 3\n1 vs 1 · 29/11\n\n## CUARTOS\nMakmah 🇻🇪 vs Mito 🇦🇷\nNumber 🇺🇾 vs Deko 🇦🇷\nLeyenda 🇦🇷 vs Tato 🇸🇻\nVilca 🇵🇪 vs Shadow 🇨🇴\n\n## SEMIFINALES\nMakmah 🇻🇪 vs Number 🇺🇾\nTato 🇸🇻 vs Vilca 🇵🇪\n\n## TERCER PUESTO\nNumber 🇺🇾 vs Vilca 🇵🇪\n\n## FINAL\nMakmah 🇻🇪 vs Tato 🇸🇻\n\n🥇 Campeón: Makmah 🇻🇪\n🥈 Subcampeón: Tato 🇸🇻\n🥉 Tercer puesto: Number 🇺🇾",
+ "cierre": "Copia el ejemplo, cambia los nombres y publícalo en el canal de llaves de tu servidor.",
+ "_leeme": "GENERADO por `python bot/plantilla_llave.py --copias`: no se edita a mano."
+}

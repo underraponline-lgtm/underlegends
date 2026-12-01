@@ -4138,6 +4138,64 @@
      ]
     ]
    ]
+  },
+  {
+   "que": "📋 LA PLANTILLA DE LLAVE recomendada (bot/plantilla_llave.py, 01/12/2026): una ronda por título, una batalla por renglón con su bandera y el podio con el puesto escrito",
+   "texto": "# NOMBRE DEL EVENTO VOL. 3\n1 vs 1 · 29/11\n\n## CUARTOS\nMakmah 🇻🇪 vs Mito 🇦🇷\nNumber 🇺🇾 vs Deko 🇦🇷\nLeyenda 🇦🇷 vs Tato 🇸🇻\nVilca 🇵🇪 vs Shadow 🇨🇴\n\n## SEMIFINALES\nMakmah 🇻🇪 vs Number 🇺🇾\nTato 🇸🇻 vs Vilca 🇵🇪\n\n## TERCER PUESTO\nNumber 🇺🇾 vs Vilca 🇵🇪\n\n## FINAL\nMakmah 🇻🇪 vs Tato 🇸🇻\n\n🥇 Campeón: Makmah 🇻🇪\n🥈 Subcampeón: Tato 🇸🇻\n🥉 Tercer puesto: Number 🇺🇾",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "Makmah 🇻🇪",
+       "Mito 🇦🇷"
+      ],
+      [
+       "Number 🇺🇾",
+       "Deko 🇦🇷"
+      ],
+      [
+       "Leyenda 🇦🇷",
+       "Tato 🇸🇻"
+      ],
+      [
+       "Vilca 🇵🇪",
+       "Shadow 🇨🇴"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Makmah 🇻🇪",
+       "Number 🇺🇾"
+      ],
+      [
+       "Tato 🇸🇻",
+       "Vilca 🇵🇪"
+      ]
+     ]
+    ],
+    [
+     "TERCER LUGAR",
+     [
+      [
+       "Number 🇺🇾",
+       "Vilca 🇵🇪"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "Makmah 🇻🇪",
+       "Tato 🇸🇻"
+      ]
+     ]
+    ]
+   ]
   }
  ],
  "veredictos": [

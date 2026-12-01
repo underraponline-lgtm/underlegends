@@ -4272,6 +4272,8 @@ const RUTAS = {
   '/avisos/cierre-vivo': 'POST',
   // 🏁 quién ganó cada final que se preguntó con botones, para el ciclo: con `claveCiclo()`. Ver `finalElegir()`
   '/avisos/finales': 'GET',
+  // 👀 «¿Lo leí bien?»: lo que contestó cada organizador, para el ciclo (`bot/lo_lei_bien.py`): con `claveCiclo()`
+  '/avisos/llaves-conf': 'GET',
   // 🧰 la imagen de /afiche o /llave ya dibujada (`bot/kit.py`), con `claveCiclo()`. Ver `kitListo()`
   '/avisos/kit-listo': 'POST',
   // 🖼️ los afiches que esperan y su texto, de la tarea `afiche.yml`: con `claveCiclo()`. Ver `afichePoner()`
@@ -9357,6 +9359,12 @@ export async function rutaAvisos(req, env, ruta) {
     if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
     return elObjeto(env).fetch('https://avisos/finales');
   }
+  // 👀 LO QUE CONTESTÓ CADA ORGANIZADOR A «¿LO LEÍ BIEN?», PARA EL CICLO (`bot/lo_lei_bien.py`): con su clave
+  if (ruta === '/avisos/llaves-conf') {
+    const k = req.headers.get('x-lg-ciclo') || '';
+    if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    return elObjeto(env).fetch('https://avisos/llaves-conf');
+  }
   // 💬 EL CHAT DE CADA SERVIDOR, PARA EL CICLO (`avisar.evento()`): con su clave, como lo del Pase
   if (ruta === '/avisos/chat-canales') {
     const k = req.headers.get('x-lg-ciclo') || '';
@@ -10677,6 +10685,24 @@ export class Avisos {
     return { ok: true };
   }
 
+  /**
+   * 👀 «¿LO LEÍ BIEN?» (01/12/2026, `bot/lo_lei_bien.py`): lo que contestó quien publicó la llave (o su staff) a la imagen
+   * de cómo la leyó el bot. `<evento>:<versión>`, `que` = `ok` (Está bien) o `mal` (Algo está mal: el texto va aparte, como
+   * un reporte). Vale la primera respuesta de cada versión; otra que llegue se contesta con lo que ya estaba. Guarda las
+   * últimas 300: el ciclo las pasa a `datos/llaves_confirmadas.json` y no las necesita más.
+   */
+  llaveConf(d) {
+    const k = String((d && d.k) || ''), que = String((d && d.que) || ''), quien = String((d && d.quien) || '');
+    if (!/^\d{1,7}:\d{1,3}$/.test(k) || !['ok', 'mal'].includes(que) || !/^\d{5,25}$/.test(quien)) return { error: 'datos' };
+    const f = this.leer('llaves_conf') || {};
+    if (f[k]) return { ya: true, que: f[k].que, quien: f[k].quien };
+    f[k] = { que, quien, t: Date.now() };
+    const ks = Object.keys(f).sort((x, y) => f[x].t - f[y].t);
+    for (const x of ks.slice(0, Math.max(0, ks.length - 300))) delete f[x];
+    this.guardar('llaves_conf', f);
+    return { ok: true };
+  }
+
   // ── 🛡️ EL ANTI-RAID (18/10/2026) ─────────────────────────────────────────────────────────────────────────────────────
   // Lo elige el dueño de cada servidor con `/antiraid` (bot/antiraid.js); acá vive lo elegido y la vuelta de cada minuto.
   antiraidCfg(gid) {
@@ -11820,6 +11846,8 @@ export class Avisos {
       if (ruta === '/inscritos') return json(this.inscritosLista(), 200, 0);
       // 🏁 quién ganó cada final que el ciclo preguntó (`bot/finales.py`), con la clave del ciclo
       if (ruta === '/finales') return json(this.leer('finales') || {}, 200, 0);
+      // 👀 lo que contestó cada organizador a «¿Lo leí bien?» (`bot/lo_lei_bien.py`), con la clave del ciclo
+      if (ruta === '/llaves-conf') return json(this.leer('llaves_conf') || {}, 200, 0);
       if (ruta === '/liga-cambios') return json({ ok: true, cambios: this.ligaCambiosCiclo() }, 200, 0);
       if (ruta === '/vs-cola') return json(this.vsCola(new URL(req.url).searchParams.get('sv') || ''), 200, 0);
       // 🖼️ /perfil y /vitrina a pedido (20/11/2026): lo que espera, para la tarea, y lo hecho, para el ciclo. Ver `imgPedir()`
@@ -11870,6 +11898,8 @@ export class Avisos {
       const d = await req.json().catch(() => null);
       if (!d) return json({ error: 'no es JSON' }, 400);
       if (ruta === '/final') return json(this.finalElegir(d));
+      // 👀 «¿Lo leí bien?»: el botón del organizador, sólo del Worker (no está en `RUTAS`). Ver `llaveConf()`
+      if (ruta === '/llave-conf') return json(this.llaveConf(d));
       // 🧰 /afiche y /llave: el permiso para contestar, del Worker; y la imagen, de la tarea (ver `kitGuardar()`)
       if (ruta === '/kit') return json(this.kitGuardar(d));
       if (ruta === '/kit-listo') return json(await this.kitListo(d));
@@ -21747,7 +21777,10 @@ export class Avisos {
       return { ok: !!(r && r.ok), estado: r ? r.status : 0 };
     }
     const nombre = k.tipo === 'llave' ? 'llave.png' : 'afiche.png';
-    const fila = k.tipo === 'llave' && url ? [V.enlace('Verla en la página', V.PAGINAS + '/freestyle-rap/eventos')] : [];
+    // 📋 y la plantilla de llave (01/12/2026, Dlx: «haz todos»): cómo escribirla para que el bot la lea sola (`pl:ver`, sólo
+    // a quien la toca; el texto, en bot/plantilla_llave.py)
+    const fila = k.tipo === 'llave' && url ? [V.enlace('Verla en la página', V.PAGINAS + '/freestyle-rap/eventos'),
+      V.boton('Plantilla', 'pl:ver', 2, { emoji: { name: '📋' } })] : [];
     const cuerpo = (img) => {
       const m = V.mensaje({ color: colorChat(k.sv), efimero: false, filas: [fila],
         dentro: [img ? V.galeria({ media: { url: img }, description: k.tipo === 'llave' ? 'La llave' : 'El afiche' }) : null, V.T(texto)] });

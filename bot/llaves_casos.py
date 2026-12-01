@@ -244,6 +244,12 @@ INVENTADOS = [
     ('👥 … y la « x » que nadie vio antes en la llave sigue siendo un nombre (`ED X EDD`), y el número sin bandera también (`1 - ANA`)',
      'CUARTOS\n[NEMI + DELUX + ERIK] vs [GEOKA]\n[ED X EDD] vs [1 - ANA]\nSEMIFINALES\n[ERIK X NEMI X DELUX] vs [ED X EDD]\nFINAL\n[NEMI X DELUX] vs [ED X EDD]\n'),
 ]
+# 📋 LA PLANTILLA DE LLAVE QUE SE RECOMIENDA (Dlx, 01/12/2026, «haz todos»): el ejemplo tiene que leerse igual en Python y
+# en la página, que es lo que pedía el punto 5 del informe de las llaves. Vive en `bot/plantilla_llave.py`: si cambia, se
+# rehace este caso (y `plantilla_llave.py --auto` mira además los ganadores, que este contrato no compara)
+import plantilla_llave as _PL  # noqa: E402
+INVENTADOS.append(('📋 LA PLANTILLA DE LLAVE recomendada (bot/plantilla_llave.py, 01/12/2026): una ronda por título, '
+                   'una batalla por renglón con su bandera y el podio con el puesto escrito', _PL.EJEMPLO))
 
 
 def rondas(texto):
@@ -441,6 +447,16 @@ def _self_check():
         ok = bool(m) and m.group(1) == E.PARECIDAS
         mal += not ok
         print('   %s la tabla de letras parecidas de %s es la de escuchar.py' % ('✅' if ok else '🔴', js))
+    # 📋 la plantilla de llave (01/12/2026): que el ejemplo esté entre los casos, que el lector saque sus ocho batallas
+    # con su ganador y que las copias del Worker y de la página no se separen (`bot/plantilla_llave.py`)
+    pl = _PL.self_check()
+    if not any(c['texto'] == _PL.EJEMPLO for c in casos):
+        pl.append('el ejemplo no está entre los casos (rehacerlo con el de INVENTADOS)')
+    for x in pl:
+        print('   🔴 la plantilla de llave: %s' % x)
+    if not pl:
+        print('   ✅ la plantilla de llave: el lector la lee entera y sus copias coinciden')
+    mal += len(pl)
     print('')
     return mal
 

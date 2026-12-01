@@ -1539,7 +1539,7 @@ const errStaff = (x) => ERR_STAFF[x && x.error] || 'No se pudo: ' + ((x && x.err
 
 // 🛠️ TUS LLAVES: lo que reportó la gente de tus llaves y lo que sugirió tu equipo. Corregir se hace en la llave misma
 const QUE_LL = { ganador: 'El ganador está mal', gente: 'Falta o sobra alguien', nombre: 'Un nombre está mal', otro: 'Otra cosa',
-  staff: 'Corrección de tu equipo', sugerencia: 'Sugerencia de tu equipo' };
+  staff: 'Corrección de tu equipo', sugerencia: 'Sugerencia de tu equipo', organizador: 'Quien la organizó dice que algo está mal' };
 const ESTADO_LL = { '': 'Sin revisar', corregir: 'Corregido: entra al ranking en la próxima media hora', aplicado: 'Aplicado',
   listo: 'Cerrado', prueba: 'Cerrado', no_pude: 'No se pudo aplicar: lo mira la Liga' };
 const fixTxt = (f) => (!f ? '' : f.tipo === 'ganador' ? 'ganó ' + limpio(f.ganador) + ' (' + RONDA(f.ronda) + ')'

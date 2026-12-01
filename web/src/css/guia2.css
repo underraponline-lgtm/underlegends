@@ -232,6 +232,19 @@
 .gx-faq a{color:inherit;text-decoration:underline}
 @media (hover: hover) and (pointer: fine){.gx-faq summary:hover{text-decoration:underline}}
 
+/* 📋 para organizar (01/12/2026): la plantilla de llave, con su ejemplo en papel de tinta y «Copiar» */
+.gx-org{display:grid;gap:14px;max-width:78ch}
+.gx-org .gx-sub{margin-top:0}
+.gx-org code{padding:1px 5px;border:1px solid currentColor;font-size:13.5px}
+.gx-org-reglas{display:grid;gap:8px;margin:0;padding:0 0 0 22px;font:500 14.5px/1.5 Archivo,sans-serif}
+.gx-org-reglas li::marker{font-weight:900}
+.gx-org-ej{border:2px solid var(--tinta);background:var(--caja)}
+.gx-org-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 14px;border-bottom:2px solid var(--tinta);font:800 14px/1.2 Archivo,sans-serif;text-transform:uppercase}
+.gx-org-copiar{min-height:44px;min-width:44px;padding:0 14px;border:0;background:var(--inv);color:var(--inv-tinta);font:800 13.5px/1 Archivo,sans-serif;cursor:pointer}
+.gx-org-copiar:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+.gx-org-ej pre{margin:0;padding:14px;overflow-x:auto;font:500 14px/1.55 ui-monospace,Consolas,monospace;white-space:pre}
+.gx-org-ej pre code{padding:0;border:0;font-size:inherit}
+
 @media (prefers-reduced-motion: reduce){.gx-st,.gx-busca{transition:none}}
 @media (max-width: 639px){
   /* las seis pestañas, en dos filas de tres: deslizándose, tres quedaban escondidas sin ninguna pista */

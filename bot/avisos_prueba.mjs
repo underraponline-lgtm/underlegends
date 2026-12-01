@@ -6812,6 +6812,47 @@ const ok = (cond, que, det) => {
   }
 }
 
+// 👀 «¿LO LEÍ BIEN?» EN EL OBJETO (01/12/2026, `llaveConf()`): la primera respuesta de cada versión vale, la de otra versión es
+// otra, lo raro no se anota, el ciclo lo lee por `/llaves-conf`; y «Algo está mal» entra a la cola de reportes como
+// `organizador`, para ✅ Decidir (`/reportar`, el mismo de la página). Y /llave lleva «📋 Plantilla» (`kitListo()`)
+{
+  let DatabaseSync = null;
+  try { ({ DatabaseSync } = await import('node:sqlite')); } catch (e) { DatabaseSync = null; }
+  if (DatabaseSync) {
+    console.log('\n👀 «¿lo leí bien?» en el objeto\n');
+    const db = new DatabaseSync(':memory:');
+    const sql = {
+      exec(q, ...ps) {
+        const t = String(q).trim();
+        if (!ps.length && /;\s*\S/.test(t)) { db.exec(t); return { toArray: () => [], rowsWritten: 0 }; }
+        const st = db.prepare(t);
+        if (/^\s*(SELECT|WITH|PRAGMA)/i.test(t)) { const rows = st.all(...ps); return { toArray: () => rows }; }
+        const r = st.run(...ps);
+        return { toArray: () => [], rowsWritten: r.changes };
+      },
+    };
+    const kv = new Map();
+    const o = new A.Avisos({ storage: { sql, setAlarm() {}, getAlarm() { return null; } }, blockConcurrencyWhile: async (f) => f() },
+      { DISCORD_TOKEN: 'x', KV: { get: async (k) => kv.get(k) || null, put: async (k, v) => { kv.set(k, v); } } });
+    await new Promise((r) => setTimeout(r, 5));
+    const ORG = '832733202769641554', STF = '555666777888999000';
+    const a = o.llaveConf({ k: '740:1', que: 'ok', quien: ORG });
+    const b = o.llaveConf({ k: '740:1', que: 'mal', quien: STF });
+    const c = o.llaveConf({ k: '740:2', que: 'mal', quien: STF });
+    ok(a.ok && b.ya && b.que === 'ok' && b.quien === ORG && c.ok, '¿lo leí bien?: vale la primera respuesta de cada versión; otra versión es otra pregunta',
+      JSON.stringify([a, b, c]));
+    const malos = [{ k: '740', que: 'ok', quien: ORG }, { k: '740:1', que: 'quizas', quien: ORG }, { k: '740:3', que: 'ok', quien: 'nadie' }];
+    ok(malos.every((d) => o.llaveConf(d).error === 'datos'), '¿lo leí bien?: sin versión, otra respuesta o sin cuenta, no se anota');
+    const g = await (await o.fetch(new Request('https://avisos/llaves-conf'))).json();
+    ok(g['740:1']?.que === 'ok' && g['740:2']?.que === 'mal' && Object.keys(g).length === 2, '¿lo leí bien?: el ciclo lo lee entero', JSON.stringify(g));
+    const r = await (await o.fetch(new Request('https://avisos/reportar', { method: 'POST',
+      body: JSON.stringify({ quien: STF, llave: '740', que: 'organizador', texto: 'en cuartos ganó Mito', batalla: 'Cuartos' }) }))).json();
+    const cola = JSON.parse(kv.get('reportes') || '[]');
+    ok(r.ok && cola.some((x) => x.llave === '740' && x.que === 'organizador' && x.texto === 'en cuartos ganó Mito'),
+      '«Algo está mal»: entra a la cola de reportes (✅ Decidir) como «organizador»', JSON.stringify(cola).slice(0, 200));
+  }
+}
+
 if (fallas) {
   console.log(`\n❌ ${fallas} prueba(s) fallaron`);
   process.exit(1);

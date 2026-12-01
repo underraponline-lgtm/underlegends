@@ -1548,6 +1548,14 @@ def _lo_barato(correr):
         paso('2b4c', 'el aviso de los ganadores')
         if not corre(['bot/aviso_ganadores.py', '--aplicar'], callado=False):
             print('      ⚠️ el aviso de los ganadores falló: queda para la próxima corrida')
+    # ── 2b4c2 · 👀 «¿Lo leí bien?» (`bot/lo_lei_bien.py`, Dlx 01/12/2026: «haz todos»): a cada llave terminada de FFA y DDF,
+    # su organizador ve la imagen de cómo la leyó el bot con «Está bien» y «Algo está mal»; si la llave cambia después, se
+    # edita el mismo mensaje. Lee lo que contestaron y lo deja en `datos/llaves_confirmadas.json`. No frena los puntos
+    # ni el ciclo
+    if correr:
+        paso('2b4c2', '¿lo leí bien?')
+        if not corre(['bot/lo_lei_bien.py', '--aplicar'], callado=True, mostrar=('👀', '🔁', '⚠️', '⏸️')):
+            print('      ⚠️ «¿lo leí bien?» falló: queda para la próxima corrida')
     # ── 2b4d · 🗞️ las imágenes de la semana para las redes de cada socio (`bot/redes.py`, el plan de los tiers; Dlx,
     # 20/11/2026: «Sí, ármalo»): desde el lunes a las 12 PM ET, una vez por servidor y semana, dos al Tier 2 y cinco al
     # Tier 1, a R2 y a «Tu servidor»; y al canal que eligió su dueño. Después de las notas (2b8h) y de la gente (2b8h2),
