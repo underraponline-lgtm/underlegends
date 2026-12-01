@@ -688,8 +688,8 @@
    "temporada": "f9b58d1b3087:775cafa61376"
   },
   "Gus": {
-   "competitivo": "a09f615ce915:c17e72b5a3e0",
-   "pais": "8bf33033d5b0:041084b8779f",
+   "competitivo": "6a10824cc404:c17e72b5a3e0",
+   "pais": "7187b3c742cc:041084b8779f",
    "servidor": "40284e475678:1c2630476696:ed8290",
    "temporada": "e330c9908bf7:775cafa61376"
   },
@@ -1029,8 +1029,8 @@
    "servidor": "411fec4dda48:1c2630476696:aa8232"
   },
   "Lalox": {
-   "competitivo": "2be9bdc6f01e:c17e72b5a3e0",
-   "pais": "af1269466359:041084b8779f",
+   "competitivo": "f5f00d9115bb:c17e72b5a3e0",
+   "pais": "e54aca01b0c1:041084b8779f",
    "servidor": "b5b5ef1b52c6:1c2630476696:e4fbfa",
    "temporada": "8aa51fae5e06:775cafa61376"
   },
@@ -1437,8 +1437,8 @@
   },
   "ONZASS": {},
   "Oasis": {
-   "competitivo": "554df1433347:c17e72b5a3e0",
-   "pais": "f0efa46d2a19:041084b8779f",
+   "competitivo": "daad007e441a:c17e72b5a3e0",
+   "pais": "8ce650462ddf:041084b8779f",
    "servidor": "ca0cc9185d40:1c2630476696:40a77e",
    "temporada": "4de5ee1cb661:775cafa61376"
   },
@@ -1545,8 +1545,8 @@
    "temporada": "6fbe31bdf7a9:775cafa61376"
   },
   "Provenza": {
-   "competitivo": "25c1656976c1:c17e72b5a3e0",
-   "pais": "22e9c693d519:041084b8779f",
+   "competitivo": "417e9091782e:c17e72b5a3e0",
+   "pais": "96b9494d35a5:041084b8779f",
    "servidor": "0c4c900a0878:1c2630476696:980594",
    "temporada": "8eb05667197b:775cafa61376"
   },
@@ -1748,8 +1748,8 @@
    "temporada": "e0a1ee4f7ca1:775cafa61376"
   },
   "Six": {
-   "competitivo": "a441d749f465:c17e72b5a3e0",
-   "pais": "ee113aee57f9:041084b8779f",
+   "competitivo": "a9c5d949b92d:c17e72b5a3e0",
+   "pais": "f12f09d5b222:041084b8779f",
    "servidor": "af3008a97c40:1c2630476696:9b3a50",
    "temporada": "0a7958610b88:775cafa61376"
   },
@@ -2261,5 +2261,5 @@
    "servidor": "7f8885a35a6d:1c2630476696:71cf5a"
   }
  },
- "cuando": "2026-12-01T01:11:57+00:00"
+ "cuando": "2026-12-01T01:18:04+00:00"
 }
