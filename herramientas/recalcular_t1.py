@@ -6,6 +6,7 @@
     python herramientas/recalcular_t1.py --informe X --aplicar --sin 405   # aplica todo menos el #405
     python herramientas/recalcular_t1.py --informe X --aplicar --solo 495,505   # aplica esos y nada más
     python herramientas/recalcular_t1.py --leer 495,505 --json X   # lee sólo esas llaves: segundos, no 31 minutos
+    python herramientas/recalcular_t1.py --auto      # el self-check, sin Discord ni el Sheet
 
 Dlx, 08/10/2026: *«recalcula todo con el sistema actual… antes había problemas porque el sistema antiguo aún
 estaba»*. A «¿recalculo los 72 eventos con las reglas de hoy?», *«A»*: primero medirlo y mostrar quién cambia.
@@ -19,6 +20,8 @@ CÓMO
    menos de una semana: acá se pide de a 100 con `before` hasta pasar `comun/temporada.INICIO`.
 3. Cada evento, por el motor de hoy (`motor.procesar()`), con el número que ya tiene en `Eventos Procesados`.
 4. Contra `Resultados`: por persona (los puntos de los eventos, sin el Most Wanted, que va aparte) y por evento.
+   Un evento cambia si cambian sus puntos, el puesto de alguien o sus duelos en `1v1` (01/12/2026, el #633: ver
+   `dif_duelos()`).
 
 ⚠️ LO QUE NO SE ENCUENTRA EN DISCORD NO «SALE»: una llave borrada, una cargada de #veredictos que ya no está o una
 decidida a mano quedan como están. La lista los separa para no confundir «cambió» con «no la pude leer».
@@ -201,6 +204,7 @@ def _hijo(salida):
     ya = PE.numeros_por_evento(_EJ.hoja('Eventos Procesados'))
     tab, mods = motor.tablas(), motor.modificadores()
     resolver, _n = motor._resolvedor()
+    import resultados as _RES
     nuevos = {}
     sin_numero = []
     for (nombre, sv, fecha), bs in evs.items():
@@ -211,10 +215,12 @@ def _hijo(salida):
             sin_numero.append([nombre, sv, fecha, 'el motor no pudo: %s' % e])
             continue
         clave = str(n) if n else 'nuevo:%s|%s|%s' % (nombre, sv, fecha)
+        # ⚔️ y los duelos que escribiría en `1v1`, con el mismo filtro que `resultados.guardar()` (ver `_duelo()`)
+        uno = [_duelo(f[3], f[4], f[5], f[6]) for f in _RES._filas_uno(dict(ev, num=n or 0, fecha=fecha, servidor=sv))]
         nuevos[clave] = {'nombre': nombre, 'sv': sv, 'fecha': fecha, 'n': n, 'filas': bs,
                          'pts': {r['rapero']: int(r['puntos']) for r in ev['resultados']},
                          'pos': {r['rapero']: r['posicion'] for r in ev['resultados']},
-                         'avisos': ev['avisos'], 'sin_resolver': ev['sin_resolver']}
+                         'uno': uno, 'avisos': ev['avisos'], 'sin_resolver': ev['sin_resolver']}
     # lo de hoy: `Resultados` = [n, fecha, sv, escala, rapero, cc, posición, puntos, mw, total]
     hoy = {}
     import ajustes_mano as _AJ
@@ -231,6 +237,15 @@ def _hijo(salida):
         d = hoy.setdefault(n, {'fecha': str(f[1]), 'sv': str(f[2]), 'pts': {}, 'pos': {}})
         d['pts'][str(f[4]).strip()] = d['pts'].get(str(f[4]).strip(), 0) + p
         d['pos'][str(f[4]).strip()] = str(f[6])
+    # y lo de hoy en `1v1` = [n, fecha, sv, ronda, A, B, ganador, perdedor, notas]: sólo de los eventos que están en
+    # `Resultados`, para no inventar uno que «no se pudo volver a leer»
+    for _h in hoy.values():
+        _h['uno'] = []
+    for f in _EJ.hoja('1v1').filas():
+        f = list(f) + [''] * 9
+        n = str(f[0]).strip()
+        if n in hoy:
+            hoy[n]['uno'].append(_duelo(f[3], f[4], f[5], f[6]))
     nombres = {str(v): k for k, v in ya.items()}
     out = {'hoy': hoy, 'nuevos': nuevos, 'nombres': {k: list(v) for k, v in nombres.items()},
            # 🎯 los números que se pidieron con `--leer`, para que el informe separe «no se pudo» de «no se pidió»
@@ -263,6 +278,49 @@ def _parecido(a, b):
     """Cuánta gente comparten dos eventos, sobre el más chico (0 a 1)."""
     a, b = set(a), set(b)
     return len(a & b) / max(1, min(len(a), len(b)))
+
+
+def _duelo(ronda, a, b, g):
+    """⚔️ Un duelo de `1v1` como se compara: `[ronda, a, b, ganador]`, con los lados en orden (A contra B y B contra A
+    son el mismo duelo) y sin las notas, que cambian de texto sin cambiar el duelo («ganador: ✅ Decidir»)."""
+    a, b = sorted([str(a or '').strip(), str(b or '').strip()], key=str.lower)
+    return [str(ronda or '').strip(), a, b, str(g or '').strip()]
+
+
+def dif_duelos(h, e):
+    """⚔️ Los duelos de un evento que salen de `1v1` y los que entran, si se vuelve a escribir (01/12/2026, el #633).
+
+    Hasta acá un evento «cambiaba» sólo si cambiaban sus PUNTOS. KISS OF SHINIGAMI (FFA, 13/11) tiene un `pokemon` en
+    `datos/decisiones.json` (los refuerzos de la final no cobran y la final NO es un duelo 1v1) y los puntos no se
+    mueven, así que releerlo no lo reescribía y «633 final Oasis vs Snow» se quedaba en `datos/t1_1v1.json`.
+    `(None, None)` si alguno de los dos no trae duelos: un detalle guardado antes de esto (`--informe`) no los tiene,
+    y sin el dato no se inventa un cambio."""
+    if 'uno' not in h or 'uno' not in e:
+        return None, None
+    import collections
+    antes = collections.Counter(tuple(x) for x in h['uno'])
+    ahora = collections.Counter(tuple(x) for x in e['uno'])
+    return sorted((antes - ahora).elements()), sorted((ahora - antes).elements())
+
+
+def dif_puestos(h, e):
+    """🏅 `{rapero: (antes, ahora)}` de quien sigue en el evento con los mismos puntos y otro puesto (la ronda en
+    `Resultados`). El que cambia de puntos ya sale con su puesto en la línea de los puntos."""
+    hp, ep = h.get('pos') or {}, e.get('pos') or {}
+    return {q: (str(hp[q]), str(ep[q])) for q in set(hp) & set(ep)
+            if str(hp[q]).strip() != str(ep[q]).strip()
+            and (h.get('pts') or {}).get(q, 0) == (e.get('pts') or {}).get(q, 0)}
+
+
+def _txt_duelos(fuera, entran, cuantos=4):
+    """`duelos: -1 (final Oasis vs Snow) · +1 (…)`, o `''` si no cambia ninguno."""
+    def _l(xs, signo):
+        if not xs:
+            return ''
+        txt = ', '.join('%s %s vs %s' % (r or '?', a, b) for r, a, b, _g in xs[:cuantos])
+        return '%s%d (%s%s)' % (signo, len(xs), txt, ', …' if len(xs) > cuantos else '')
+    partes = [p for p in (_l(fuera or [], '-'), _l(entran or [], '+')) if p]
+    return 'duelos: %s' % ' · '.join(partes) if partes else ''
 
 
 def emparejar(d):
@@ -350,15 +408,22 @@ def _informe(d, detalle=None):
     cambios = sorted(((tot_n.get(q, 0) - tot_h.get(q, 0), q) for q in set(tot_h) | set(tot_n)
                       if tot_n.get(q, 0) != tot_h.get(q, 0)), key=lambda x: (-abs(x[0]), x[1]))
     # por evento
-    ev_cambian = []
+    # ⚔️ UN EVENTO TAMBIÉN CAMBIA SI CAMBIAN SUS DUELOS O SUS PUESTOS, con los mismos puntos (01/12/2026, el #633: ver
+    # `dif_duelos()`). Los puntos de cada uno no se tocan: se cuentan igual que antes
+    ev_cambian, otros = [], {}
     for k, e in sorted(nuevos.items(), key=lambda kv: (kv[0].startswith('nuevo:'), kv[0])):
         if k.startswith('nuevo:'):
             continue
         h = hoy.get(k, {'pts': {}})
-        if h['pts'] != e['pts']:
+        fuera, entran_d = dif_duelos(h, e)
+        puestos = dif_puestos(h, e)
+        if h['pts'] != e['pts'] or fuera or entran_d or puestos:
             mas = {q: e['pts'].get(q, 0) - h['pts'].get(q, 0) for q in set(h['pts']) | set(e['pts'])
                    if e['pts'].get(q, 0) != h['pts'].get(q, 0)}
             ev_cambian.append((k, e, mas))
+            otros[k] = {'duelos': _txt_duelos(fuera, entran_d), 'puestos': puestos}
+    d['_otros'] = {k: {'duelos': v['duelos'], 'puestos': {q: list(p) for q, p in v['puestos'].items()}}
+                   for k, v in otros.items()}
     entran = [(k, e) for k, e in nuevos.items() if k.startswith('nuevo:')]
     # 🚫 `--sin 405,423`: los que NO se aplican. Hace falta acá y no editando el JSON: este informe vuelve a calcular la
     # lista, y el 15/10/2026 un #405 sacado a mano del archivo entró igual (cargó el nombre de un equipo como persona)
@@ -419,6 +484,14 @@ def _informe(d, detalle=None):
                                                          e['pos'].get(q, '—')))
             if len(mas) > 8:
                 print('          … y %d más' % (len(mas) - 8))
+            ot = otros.get(k) or {}
+            pu = sorted((ot.get('puestos') or {}).items())
+            for q, (a, b) in pu[:8]:
+                print('          %-22s %7s   %s → %s' % (q[:22], 'puesto', a, b))
+            if len(pu) > 8:
+                print('          … y %d puesto(s) más' % (len(pu) - 8))
+            if ot.get('duelos'):
+                print('          %s' % ot['duelos'][:160])
     if esperan:
         print('\n   -- cambian por una batalla que espera ✅ Decidir: NO se aplican --')
         for k, e, bs in esperan:
@@ -548,11 +621,61 @@ def aplicar(d):
             f.write('\n')
 
 
+def _auto():
+    """El self-check, sin Discord ni el Sheet: un informe sobre eventos inventados (`--auto`)."""
+    import contextlib
+    fallas = []
+
+    def ok(nombre, cond, det=''):
+        print('   %s %s%s' % ('✅' if cond else '❌', nombre, ('  · %s' % det) if det and not cond else ''))
+        if not cond:
+            fallas.append(nombre)
+
+    pts = {'Oasis': 10000, 'Snow': 3750, 'Molusco': 5250}
+    pos = {'Oasis': 'Campeón', 'Snow': 'Subcampeón', 'Molusco': 'Semifinal'}
+    semi = _duelo('semifinales', 'Snow', 'Molusco', 'Snow')
+    final = _duelo('final', 'Oasis', 'Snow', 'Oasis')
+    ev = lambda n, uno=None, p=None: dict({'nombre': 'EV %s' % n, 'sv': 'FFA', 'fecha': '13/11', 'n': int(n),
+                                           'filas': [{}], 'pts': dict(pts), 'pos': dict(p or pos)},
+                                          **({'uno': uno} if uno is not None else {}))
+    hoy = {n: {'fecha': '13/11', 'sv': 'FFA', 'pts': dict(pts), 'pos': dict(pos), 'uno': [semi, final]}
+           for n in ('90001', '90002', '90003', '90004', '90005')}
+    hoy['90002']['uno'] = [_duelo('final', 'Snow', 'Oasis', 'Oasis'), semi]
+    # el que no se relee: otro día y otra gente, o `emparejar()` lo toma por un duplicado
+    hoy['90005'] = {'fecha': '01/11', 'sv': 'FFA', 'pts': {'Hades': 2500}, 'pos': {'Hades': 'Cuartos'}, 'uno': []}   # el mismo duelo, al revés y en otro orden
+    nuevos = {'90001': ev('90001', [semi]),                                     # los mismos puntos y sin la final
+              '90002': ev('90002', [semi, final]),                              # igual: no cambia
+              '90003': ev('90003'),                                             # un detalle viejo, sin duelos
+              '90004': ev('90004', [semi, final], dict(pos, Snow='Semifinal'))}  # sólo el puesto
+    d = {'hoy': hoy, 'nuevos': nuevos, 'pedidos': 0,
+         'nombres': {n: ['EV %s' % n, 'FFA', '13/11'] for n in hoy}}
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        _informe(d)
+    txt = buf.getvalue()
+    ok('los mismos puntos y un duelo menos: el evento cambia', '90001' in d['_cambian'], d['_cambian'])
+    ok('y lo dice: «duelos: -1 (final Oasis vs Snow)»', 'duelos: -1 (final Oasis vs Snow)' in txt, txt[-600:])
+    ok('el mismo duelo con los lados al revés no es un cambio', '90002' not in d['_cambian'], d['_cambian'])
+    ok('un detalle sin duelos (guardado antes) no inventa un cambio', '90003' not in d['_cambian'], d['_cambian'])
+    ok('el mismo puntaje con otro puesto cambia, y se ve', '90004' in d['_cambian']
+       and 'Subcampeón → Semifinal' in txt, txt[-600:])
+    ok('lo que no se pudo volver a leer sigue igual: queda como está',
+       '1 no se pudieron volver a leer' in txt and '#90005' in txt and '90005' not in d['_cambian'], txt[:600])
+    ok('y los puntos por persona no se mueven', 'persona(s) cambian' in txt and txt.count('0 persona(s) cambian') == 1,
+       txt[:300])
+    a, b = dif_duelos({'uno': [semi, semi]}, {'uno': [semi]})
+    ok('un duelo repetido se cuenta dos veces', a == [tuple(semi)] and not b, '%s %s' % (a, b))
+    print('\n   recalcular_t1: %s' % ('todo bien' if not fallas else '%d falla(s)' % len(fallas)))
+    return 1 if fallas else 0
+
+
 def main():
     try:
         sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     except AttributeError:
         pass
+    if '--auto' in sys.argv:
+        return _auto()
     if '--hijo' in sys.argv:
         return _hijo(sys.argv[sys.argv.index('--hijo') + 1])
     detalle = sys.argv[sys.argv.index('--json') + 1] if '--json' in sys.argv else None
