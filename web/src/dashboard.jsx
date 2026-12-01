@@ -4412,6 +4412,64 @@ function resumenAM(x, ins, paises) {
   }
   return x.tipo;
 }
+// 📺 EL DIRECTO (01/12/2026): Kick, YouTube y Twitch van solos desde el grabador; Instagram y TikTok dan una clave por
+// transmisión, así que Dlx la pega acá el día que se transmite. El objeto la guarda hasta la medianoche ET y nunca la
+// devuelve entera (`directoExtraPublico()` de bot/avisos.js): acá se ve la plataforma, el servidor y los últimos 4
+async function pedirDirecto(cuerpo) {
+  const r = await fetch('/api/avisos/dueno/directo', { method: 'POST', credentials: 'same-origin',
+    headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error(r.status === 401 ? 'la sesión venció: entra de nuevo' : r.status === 404 ? 'el bot todavía no se actualizó' : j.error || String(r.status));
+  return j;
+}
+function DirectoExtra() {
+  const [x, setX] = useState(undefined);
+  const [pl, setPl] = useState('instagram');
+  const [url, setUrl] = useState('');
+  const [clave, setClave] = useState('');
+  const [ocup, setOcup] = useState(false);
+  const [msg, setMsg] = useState('');
+  useEffect(() => {
+    let vivo = true;
+    pedirDirecto({ op: 'ver' }).then((j) => { if (vivo) setX(j.extra || null); }).catch((e) => { if (vivo) { setX(null); setMsg('No pude leerla: ' + e.message); } });
+    return () => { vivo = false; };
+  }, []);
+  const hacer = async (op) => {
+    setOcup(true); setMsg('');
+    try {
+      const j = await pedirDirecto(op === 'guardar' ? { op, pl, url: url.trim(), clave: clave.trim() } : { op });
+      setX(j.extra || null);
+      if (op === 'guardar') { setClave(''); setMsg('✅ Guardada: el grabador la suma al directo en su próxima vuelta (si ya está transmitiendo, se corta unos segundos).'); }
+      else setMsg('Borrada: el directo sigue sólo en Kick, YouTube y Twitch.');
+    } catch (e) { setMsg('No se pudo: ' + e.message); }
+    setOcup(false);
+  };
+  const falta = !/^rtmps?:\/\//.test(url.trim()) ? 'Pega la URL del servidor (empieza con rtmp:// o rtmps://).' : clave.trim().length < 6 ? 'Pega la clave de transmisión.' : '';
+  return (
+    <div className="db-am">
+      <p className="db-tx">El directo sale solo a Kick, YouTube y Twitch los días que toca (Tier 1, día por medio, el primer evento que arranca).
+        Instagram y TikTok dan una clave nueva cada vez: crea la transmisión en la app, copia la URL y la clave, y pégalas acá.
+        Va en horizontal, igual que en las otras.</p>
+      {x === undefined ? <p className="db-tx">Cargando…</p> : x ? (
+        <p className="db-tx">Hoy: <b>{x.pl === 'tiktok' ? 'TikTok' : 'Instagram'}</b> · {x.host} · clave …{x.fin} · vence {horaAM(x.hasta)}{' '}
+          <button type="button" className="btn chico" disabled={ocup} onClick={() => hacer('borrar')}>Borrar</button></p>
+      ) : <p className="db-tx">Hoy no hay ninguna: el directo va sólo a Kick, YouTube y Twitch.</p>}
+      <div className="db-opc" role="group" aria-label="Plataforma">{[['instagram', 'Instagram'], ['tiktok', 'TikTok']].map(([k, t]) => (
+        <button key={k} type="button" className={pl === k ? 'on' : ''} aria-pressed={pl === k} onClick={() => setPl(k)}>{t}</button>))}</div>
+      <div className="db-rep-form">
+        <label className="db-campo"><span>URL del servidor</span>
+          <input type="text" className="db-sel" value={url} placeholder="rtmps://…" autoComplete="off" spellCheck={false} onChange={(e) => setUrl(e.target.value)} /></label>
+        <label className="db-campo"><span>Clave de transmisión</span>
+          <input type="password" className="db-sel" value={clave} placeholder="la clave que te da la app" autoComplete="off" onChange={(e) => setClave(e.target.value)} /></label>
+        <div className="db-am-btns">
+          <button type="button" className="btn verde chico" disabled={ocup || !!falta} onClick={() => hacer('guardar')}>Transmitir también en {pl === 'tiktok' ? 'TikTok' : 'Instagram'}</button>
+        </div>
+        {falta ? <small>{falta}</small> : null}
+        {msg ? <small role="status">{msg}</small> : null}
+      </div>
+    </div>
+  );
+}
 function AMano({ A, dir, liga, alCambiar }) {
   const x = A || {};
   const [tipo, setTipo] = useState('pdt');
@@ -6831,8 +6889,14 @@ export function Dashboard({ dc, liga }) {
       </>
     );
   } else if (areaV === 'amano') {
-    vista = sec('am-nuevo', 'HACER ALGO A MANO', 'sin commitear: los Puntos al toque, lo demás en la próxima vuelta del ciclo',
-      <AMano A={d.a_mano} dir={(d.roles || {}).dir || []} liga={liga} alCambiar={(y) => cambiarD({ a_mano: y })} />);
+    vista = (
+      <>
+        {sec('am-nuevo', 'HACER ALGO A MANO', 'sin commitear: los Puntos al toque, lo demás en la próxima vuelta del ciclo',
+          <AMano A={d.a_mano} dir={(d.roles || {}).dir || []} liga={liga} alCambiar={(y) => cambiarD({ a_mano: y })} />)}
+        {sec('am-directo', 'TRANSMITIR TAMBIÉN EN INSTAGRAM/TIKTOK', 'la clave de hoy: el grabador la suma al directo y vence a la medianoche ET',
+          <DirectoExtra />)}
+      </>
+    );
   } else if (areaV === 'roles') {
     vista = (
       <>

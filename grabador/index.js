@@ -61,6 +61,7 @@ import { Recibidor, GUILD_DRA as GUILD_RECIBIDOR } from './recibidor.js';
 import { Fallas, motivoDe, textoFalla } from './entrada.js';
 import { Bienvenida, cacheMiembros, filtrarPaquetes } from './bienvenida.js';
 import { Presentate, PanelAbajo } from './presentate.js';
+import { Directo } from './directo.js';
 
 const lista = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Boolean);
 const num = (s, d) => (Number.isFinite(Number(s)) && String(s).trim() !== '' ? Number(s) : d);
@@ -135,6 +136,8 @@ export const PRUEBA_MICRO = lista(E.PRUEBA_MICRO);
 let prueba = null;
 //: 🎙️👀 los micrófonos y el público de las llamadas en vivo (vivo.js). `VIVO=0` en Railway lo apaga
 let llamadas = null;
+//: 📺 el directo de los eventos (directo.js): APAGADO salvo `DIRECTO=1` en Railway
+let directo = null;
 //: una llave publicada hace más que esto ya no cuenta como «en juego» (lo mismo que `LLAVE_H` de en_llamada.py)
 const LLAVE_H = 3;
 //: 🔴 EL APODO MIENTRAS GRABA (ponerApodo). Dlx, 25/11/2026: *«en vez q diga grabando simplemente pon el emoji rojo al
@@ -530,6 +533,8 @@ class Grabacion {
     if (this.pausa || this.cerrando) return;
     this.pausa = { t: performance.now(), d: Date.now(), ms: this.ms(), razon, hasta, retoma };
     this.pausas++;
+    // 📺 nunca en vivo sin grabar: en pausa el directo corta (si vuelve, puede seguir el mismo evento)
+    if (directo) directo.termino(this.guild.id, 'la grabación está en pausa (' + razon + ')');
     clearInterval(this.reloj);
     for (const st of this.subs.values()) st.destroy();
     this.subs.clear();
@@ -606,6 +611,8 @@ class Grabacion {
       medidor?.agregar(p, ms);
       if (medidor) this.habla.agregar(id, ms);
       else this.musica.agregar(id, ms);
+      // 📺 y al directo, si se está transmitiendo esta llamada (los bots, como música)
+      if (directo) directo.paquete(this.guild.id, id, p, !medidor);
     });
     // un error de descifrado corta el flujo: se suelta y el próximo «empezó a hablar» lo vuelve a abrir
     st.once('error', (e) => { anotar('⚠️ una voz se cortó:', String(e.message || e).slice(0, 100)); this.subs.delete(id); });
@@ -666,6 +673,7 @@ class Grabacion {
   async terminar(razon) {
     if (this.cerrando) return;
     this.cerrando = true;
+    if (directo) directo.termino(this.guild.id, razon);
     // 🚪 NUNCA TERMINÓ DE ENTRAR: no hay nada que entregar. Antes mandaba igual «NaN min · 0 voces» a Logs (FRZ, 24/11
     // 11:17 PM ET: Railway la apagó mientras probaba entrar) y el `grabando` de ese servidor lo cerraba el catch de `entrar()`
     if (this.t0 === undefined) {
@@ -992,6 +1000,8 @@ async function vuelta(client) {
     // 🚪 SIN `await`: entrar puede tardar los 30 s de `entersState` y, esperándolo, la vuelta frenaba a los demás servidores
     entrar(client, nueva, c.n);
   }
+  // 📺 el directo mira las grabaciones de esta vuelta (sin esperarlo: no frena a las grabaciones)
+  if (directo) directo.vuelta(grabando);
 }
 
 // ── 💾 lo que quedó de antes de un reinicio ───────────────────────────────
@@ -1151,7 +1161,8 @@ function medir() {
   anotar(`📊 ${(mem.rss / 1e6).toFixed(0)} MB (heap ${(mem.heapUsed / 1e6).toFixed(0)}) · CPU ${pct.toFixed(1)} %`
     + ` · caché ${mi} miembros, ${client.users.cache.size} usuarios`
     + (BIENVENIDA ? ` · 👋 ${bienvenidas ? bienvenidas.cuenta.bienvenidas + bienvenidas.cuenta.tandas : 0} bienvenidas, ${tirados.n} paquetes tirados` : '')
-    + (g.length ? ' · grabando ' + g.join('; ') : ''));
+    + (g.length ? ' · grabando ' + g.join('; ') : '')
+    + (directo && directo.resumen() ? ' · ' + directo.resumen() : ''));
 }
 
 // ── arranque ──────────────────────────────────────────────────────────────
@@ -1200,6 +1211,8 @@ process.on('unhandledRejection', (e) => anotar('⚠️ sin atrapar:', String(e?.
 process.on('uncaughtException', (e) => anotar('⚠️ sin atrapar:', String(e?.message || e).slice(0, 200)));
 process.on('SIGTERM', async () => {
   anotar('🛑 Railway me apaga: cierro lo que haya');
+  // 📺 el directo primero: cerrar sus caños deja los destinos bien cerrados
+  if (directo) await directo.parar('se reinició el grabador').catch(() => {});
   // 👀 la tanda del público que estaba juntando, antes de irse (si no, se pierden esos minutos)
   if (llamadas) await llamadas.mandarPublico(Date.now(), true).catch(() => {});
   // 💾 con una carpeta propia (`CARPETA`, un volumen de Railway) se deja para el próximo arranque: mezclar no entra en los
@@ -1251,6 +1264,15 @@ client.once(Events.ClientReady, async () => {
     if (me && esApodoGrabando(me.nickname)) {
       me.setNickname(null, 'reinicio: no está grabando').catch(() => { apodosColgados.add(g.id); });
     }
+  }
+  // 📺 EL DIRECTO (directo.js, 01/12/2026): sólo con `DIRECTO=1`. Las claves (KICK_STREAM_URL/KEY, YOUTUBE_STREAM_KEY,
+  // TWITCH_STREAM_KEY) van en Variables de Railway; la que falta, esa plataforma no va. `DIRECTO_PRUEBA=<carpeta>` escribe
+  // archivos en vez de transmitir
+  if (E.DIRECTO === '1') {
+    directo = new Directo({ env: E, vigia: VIGIA, clave: claveCiclo(E.DISCORD_TOKEN), carpeta: BASE, anotar,
+      avisar: async (texto) => { const c = await client.channels.fetch(ENTREGA); await c.send({ content: texto, allowedMentions: { parse: [] } }); } });
+    const pls = ['KICK_STREAM_KEY', 'YOUTUBE_STREAM_KEY', 'TWITCH_STREAM_KEY'].filter((k) => E[k]).map((k) => k.split('_')[0].toLowerCase());
+    anotar(`📺 directo: prendido (${pls.length ? pls.join(', ') : 'sin claves'}${E.DIRECTO_PRUEBA ? ', a archivos' : ''}) · Tier 1, día por medio`);
   }
   setInterval(() => vuelta(client).catch((e) => anotar('⚠️ vuelta:', String(e.message || e).slice(0, 150))), 20000);
   arrancarPrueba(client);

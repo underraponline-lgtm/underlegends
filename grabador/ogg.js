@@ -23,7 +23,7 @@ export const HZ = 48000;
 //: menos que esto entre dos paquetes es la misma ráfaga (ver arriba)
 export const RAFAGA_MS = 300;
 //: cuántos paquetes entran como mucho en una página (~1 s de audio): cada página es una escritura a disco
-const POR_PAGINA = 50;
+export const POR_PAGINA = 50;
 
 // ── el CRC de Ogg (polinomio 0x04C11DB7, sin reflejar, arranca en 0) ──
 const TABLA = new Uint32Array(256);
@@ -51,8 +51,8 @@ export function muestrasDe(p) {
   return Math.round(cuadros * ms * HZ / 1000);
 }
 
-/** Una página Ogg. `tipo`: 2 = la primera, 4 = la última, 0 = las demás. */
-function pagina(serie, nro, granulo, paquetes, tipo) {
+/** Una página Ogg. `tipo`: 2 = la primera, 4 = la última, 0 = las demás. (También la usa el directo, directo.js) */
+export function pagina(serie, nro, granulo, paquetes, tipo) {
   const lazos = [];
   for (const p of paquetes) {
     let n = p.length;
@@ -75,7 +75,7 @@ function pagina(serie, nro, granulo, paquetes, tipo) {
 }
 
 /** Cuántos lazos (bytes de la tabla de segmentos) ocupa un paquete. */
-const lazosDe = (p) => Math.floor(p.length / 255) + 1;
+export const lazosDe = (p) => Math.floor(p.length / 255) + 1;
 
 export class PistaOpus {
   /**

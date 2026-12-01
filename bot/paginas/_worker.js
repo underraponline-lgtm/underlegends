@@ -238,6 +238,8 @@ const AVISOS = {
   '/api/avisos/dueno/decidir': 'POST',
   // ✋ «A mano» desde el Dashboard (01/12/2026, sólo el owner). ⚠️ `a-mano-ciclo` y `a-mano-estados` NO van acá: son del ciclo
   '/api/avisos/dueno/a-mano': 'POST',
+  // 📺 la clave de Instagram/TikTok del directo de hoy (01/12/2026, sólo el owner). ⚠️ `directo-ciclo` NO va acá: es del grabador
+  '/api/avisos/dueno/directo': 'POST',
   // 🏷️ los roles de cada perfil (cualquiera) y ponerlos (sólo Dlx), 13/10/2026. ⚠️ `roles-estados` NO va acá
   '/api/avisos/roles': 'GET',
   '/api/avisos/dueno/rol': 'POST', '/api/avisos/dueno/permisos': 'POST', '/api/avisos/dueno/llave-cuenta': 'POST', '/api/avisos/dueno/vs-fondo': 'POST',

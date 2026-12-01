@@ -4469,6 +4469,9 @@ const RUTAS = {
   // sistema»): sólo el owner pide; lo del objeto se aplica al toque y lo de datos/ lo toma el ciclo, con su clave, y
   // avisa cómo le fue. El mismo camino que ✅ Decidir. Ver `validarAMano()`, `duenoAMano()` y bot/a_mano.py
   '/avisos/dueno/a-mano': 'POST', '/avisos/a-mano-ciclo': 'GET', '/avisos/a-mano-estados': 'POST',
+  // 📺 EL DIRECTO (01/12/2026): la clave de Instagram/TikTok del día la pega sólo el owner; el grabador lee la imagen del VS
+  // en juego y esa clave con la del ciclo. Ver `validarDirectoExtra()`, `duenoDirectoExtra()` y `directoCiclo()`
+  '/avisos/dueno/directo': 'POST', '/avisos/directo-ciclo': 'GET',
   // 🏷️ los roles de cada uno en la página (13/10/2026): los ve cualquiera; el ciclo manda los que salen solos, con su
   // clave, y Dlx pone o saca. Ver `roles()`, `rolesEstados()` y `duenoRol()`
   '/avisos/roles': 'GET', '/avisos/roles-estados': 'POST', '/avisos/dueno/rol': 'POST', '/avisos/dueno/permisos': 'POST',
@@ -5784,6 +5787,34 @@ export function validarPermisos(v) {
 //: ¿esos roles pueden hacer eso? Owner, todo. `tabla`, la vigente (sin ella, la de siempre)
 export const puedeRol = (roles, que, tabla) => (roles || []).includes('owner')
   || (roles || []).some((r) => ((tabla || PERMISOS)[que] || []).includes(r));
+
+// 📺 EL DIRECTO (01/12/2026). Dlx: los eventos en vivo como beneficio, SÓLO de los Tier 1, día por medio, el primero que
+// arranca ese día, a Kick, YouTube y Twitch a la vez y solo. Lo transmite el grabador (`grabador/directo.js`), que le
+// pregunta acá dos cosas con la clave del ciclo (`directoCiclo()`): la imagen del VS de la batalla que se está jugando (la
+// última de `vs_cola` ya anunciada en el chat) y, si Dlx la pegó, la clave de Instagram o TikTok de ese día —esas dos
+// piden una clave por transmisión, así que no pueden vivir en Railway—. La pega Dlx en el Dashboard («Transmitir
+// también en Instagram/TikTok», `duenoDirectoExtra()`): vence al final del día ET, y el Dashboard nunca la vuelve a ver
+// entera (`directoExtraPublico()`: la plataforma, el servidor y los últimos 4)
+export const DIRECTO_PLATAFORMAS = ['instagram', 'tiktok'];
+/** ¿Vale la clave de Instagram/TikTok que pegó Dlx? `{pl, url, clave}` o `{error}` en palabras. Pura. */
+export function validarDirectoExtra(d) {
+  if (!d || typeof d !== 'object') return { error: 'faltan datos' };
+  const pl = String(d.pl || '');
+  if (!DIRECTO_PLATAFORMAS.includes(pl)) return { error: 'elige Instagram o TikTok' };
+  const url = String(d.url || '').trim().replace(/\/+$/, '');
+  // ⚠️ ni `|`, ni `[`, ni `]`, ni `\`: el grabador junta los destinos en uno solo de ffmpeg (el muxer `tee`), que los usa
+  if (!/^rtmps?:\/\/[A-Za-z0-9.-]{3,120}(:\d{2,5})?(\/[A-Za-z0-9._~\-/]*)?$/.test(url)) return { error: 'la URL tiene que empezar con rtmp:// o rtmps://' };
+  const clave = String(d.clave || '').trim();
+  if (!/^[A-Za-z0-9._~\-?=&%:+/]{6,400}$/.test(clave)) return { error: 'esa clave de transmisión no parece una' };
+  return { pl, url, clave };
+}
+// (vence con `finDiaET()`, la de siempre: la clave de Instagram/TikTok es de una transmisión, no se guarda para mañana)
+/** Lo que el Dashboard ve de la clave del día, o `null` si no hay o venció: nunca la clave entera. */
+export function directoExtraPublico(x, ahora = Date.now()) {
+  if (!x || !x.clave || !(Number(x.hasta) > ahora)) return null;
+  return { pl: x.pl, host: (String(x.url || '').match(/^rtmps?:\/\/([^/:]+)/) || [])[1] || '', fin: String(x.clave).slice(-4),
+    t: Number(x.t) || 0, hasta: Number(x.hasta) };
+}
 
 // ✋ «A MANO» (01/12/2026). Dlx: «no quiero commitear… hacer todo eso de action github que es cada 30 m, para agregar
 // un par de cosas… algo que añadamos manualmente cosas nuevas sin la necesidad de activar todo ese sistema»; de las
@@ -9235,6 +9266,35 @@ export async function rutaAvisos(req, env, ruta) {
     return elObjeto(env).fetch('https://avisos/dueno-a-mano', { method: 'POST', body: JSON.stringify(c),
       headers: { 'content-type': 'application/json' } });
   }
+  // 📺 EL DIRECTO: la clave de Instagram/TikTok del día, SÓLO EL OWNER (como «A mano»: no está en la tabla de permisos).
+  // Lo que vale lo dice `validarDirectoExtra()`; acá sólo la forma y quién pide
+  if (ruta === '/avisos/dueno/directo') {
+    const crudo = await req.text();
+    if (crudo.length > 2048) return json({ error: 'demasiado grande' }, 413);
+    let d = null;
+    try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
+    const op = d && typeof d === 'object' ? String(d.op || 'ver') : '';
+    if (!d || typeof d !== 'object' || !['ver', 'guardar', 'borrar'].includes(op)
+        || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token)))) return json({ error: 'faltan datos' }, 400);
+    const q = await quienPide(req, env, d);
+    if (!q.id) return json({ error: q.error }, q.estado);
+    if (q.id !== DUENO) {
+      console.warn('[seguridad] la clave del directo la pidió alguien que no es el owner');
+      return json({ error: 'no' }, 403);
+    }
+    const c = { op, por: q.id };
+    for (const k of ['pl', 'url', 'clave']) if (typeof d[k] === 'string') c[k] = d[k];
+    return elObjeto(env).fetch('https://avisos/dueno-directo', { method: 'POST', body: JSON.stringify(c),
+      headers: { 'content-type': 'application/json' } });
+  }
+  // 📺 y lo que lee el grabador: con la clave del ciclo (lleva la clave de Instagram/TikTok entera)
+  if (ruta === '/avisos/directo-ciclo') {
+    const k = req.headers.get('x-lg-ciclo') || '';
+    if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    const sv = String(new URL(req.url).searchParams.get('sv') || '').toUpperCase();
+    if (sv && !/^[A-Z0-9]{2,6}$/.test(sv)) return json({ error: 'sv' }, 400);
+    return elObjeto(env).fetch('https://avisos/directo-ciclo' + (sv ? '?sv=' + sv : ''));
+  }
   // ✋ y lo que espera al ciclo, y cómo le fue: con su clave
   if (ruta === '/avisos/a-mano-ciclo' || ruta === '/avisos/a-mano-estados') {
     const k = req.headers.get('x-lg-ciclo') || '';
@@ -12019,6 +12079,8 @@ export class Avisos {
       if (ruta === '/decidir-ciclo') return json(this.decidirCiclo(), 200, 0);
       // ✋ lo de «A mano» que espera al ciclo (`bot/a_mano.py`), con su clave
       if (ruta === '/a-mano-ciclo') return json(this.aManoCiclo(), 200, 0);
+      // 📺 lo que lee el grabador para el directo (`grabador/directo.js`), con su clave
+      if (ruta === '/directo-ciclo') return json(this.directoCiclo(new URL(req.url).searchParams.get('sv') || ''), 200, 0);
       // 📅 lo agendado con /agendar, para el ciclo (`bot/agenda.py`), con su clave
       if (ruta === '/agenda-ciclo') return json(this.agendaCiclo(), 200, 0);
       if (ruta === '/hinchas') return json(this.hinchas(), 200, 0);
@@ -12163,6 +12225,7 @@ export class Avisos {
       if (ruta === '/dueno-vs-fondo') return json(await this.duenoVsFondo(d));
       if (ruta === '/dueno-decidir') return json(this.duenoDecidir(d));
       if (ruta === '/dueno-a-mano') return json(this.duenoAMano(d));
+      if (ruta === '/dueno-directo') return json(this.duenoDirectoExtra(d));
       if (ruta === '/a-mano-estados') return json(this.aManoEstados(d));
       if (ruta === '/reportes-estados') return json(await this.reportesEstados(d));
       if (ruta === '/alta') return await this.alta(d);
@@ -18141,6 +18204,56 @@ export class Avisos {
     }
     this.sql.exec("DELETE FROM a_mano WHERE estado != 'pendiente' AND creado < ?", ahora - A_MANO_DIAS * 864e5);
     return { ok: true, n };
+  }
+
+  /**
+   * 📺 La clave de Instagram/TikTok del día (`/avisos/dueno/directo`, sólo el owner): `ver`, `guardar` o `borrar`. Lo que
+   * vuelve es lo que se puede mostrar (`directoExtraPublico()`): la clave entera sólo sale por `directoCiclo()`.
+   */
+  duenoDirectoExtra(d, ahora = Date.now()) {
+    const op = String((d && d.op) || 'ver');
+    if (op === 'borrar') {
+      this.guardar('directo_extra', null);
+      return { ok: true, extra: null };
+    }
+    if (op === 'guardar') {
+      const v = validarDirectoExtra(d);
+      if (v.error) return v;
+      const x = Object.assign(v, { t: ahora, hasta: finDiaET(ahora), por: String((d && d.por) || '') });
+      this.guardar('directo_extra', x);
+      return { ok: true, extra: directoExtraPublico(x, ahora) };
+    }
+    if (op !== 'ver') return { error: 'no sé hacer eso' };
+    return { ok: true, extra: directoExtraPublico(this.leer('directo_extra'), ahora) };
+  }
+
+  /**
+   * 📺 Para el grabador (`/avisos/directo-ciclo`, con la clave del ciclo): la batalla que se está jugando en ese servidor —el
+   * último VS que ya salió en el chat, por la hora de su mensaje: `msg` vacío es el de la que sigue, dibujado de antemano y
+   * todavía no anunciado— con su imagen si ya llegó (`url`, si no vacía), y la clave de Instagram/TikTok del día, entera.
+   */
+  directoCiclo(sv, ahora = Date.now()) {
+    sv = String(sv || '').toUpperCase();
+    let vs = null;
+    if (/^[A-Z0-9]{2,6}$/.test(sv)) {
+      let mejor = null;
+      for (const f of this.sql.exec("SELECT id, msg, datos, estado, url, t FROM vs_cola WHERE sv = ? AND msg != '' AND t > ? " +
+        'ORDER BY t DESC LIMIT 30', sv, ahora - 6 * HORA).toArray()) {
+        const tm = msDeId(f.msg) || Number(f.t) || 0;
+        if (!mejor || tm > mejor.tm) mejor = { f, tm };
+      }
+      if (mejor) {
+        let x = {};
+        try { x = JSON.parse(mejor.f.datos) || {}; } catch (e) { x = {}; }
+        const nom = (y) => String((y && y.n) || '').slice(0, 40);
+        const lados = Array.isArray(x.grupos) ? x.grupos.map((g) => (g || []).map(nom).filter(Boolean).join(' y ')) : [nom(x.a), nom(x.b)];
+        vs = { id: mejor.f.id, t: mejor.tm, url: mejor.f.estado === 'hecho' && mejor.f.url ? String(mejor.f.url) : '',
+          titulo: lados.filter(Boolean).join(' vs ').slice(0, 120), ronda: String(x.ronda || ''), ev: String(x.ev || '') };
+      }
+    }
+    const e = this.leer('directo_extra');
+    const extra = e && e.clave && Number(e.hasta) > ahora ? { pl: e.pl, url: e.url, clave: e.clave } : null;
+    return { ok: true, t: ahora, vs, extra };
   }
 
   /** «A mano» para el Dashboard: los últimos pedidos, lo que se puede elegir, los topes y cuándo pasó el ciclo. */
