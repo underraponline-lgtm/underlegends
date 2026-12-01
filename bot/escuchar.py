@@ -1683,7 +1683,31 @@ def _piezas_guion(lado):
         return []
     for p in ps:
         n = norm(p)
-        if len(n) < 2 or n.isdigit():
+        # 🔢 sólo números NO es un nombre (el número de la batalla, `1 - Panchok`)… salvo con su bandera: «223🇦🇹» es
+        # alguien (#492, OKINAWA V.2: «223🇦🇹-LIBERIA🇦🇪» es Six + Liberia, y quedaban sin cobrar su tercer puesto)
+        if len(n) < 2 or (n.isdigit() and not re.search(_BANDERA, p)):
+            return []
+    return ps
+
+
+#: 👥 la « x » que une a los de un equipo sin banderas: `ERIK X NEMI X DELUX` (ver `_piezas_x()`)
+X_EQUIPO = re.compile(r'\s+[xX]\s+')
+
+
+def _piezas_x(lado):
+    """Los integrantes de un lado escrito con « x » (`ERIK X NEMI X DELUX` -> 3), o `[]`. Cada pieza, un nombre (dos
+    letras o más). Con una bandera por cada uno ya lo parte `_equipo_con_x()` en `traducir()`; esto es el que viene
+    sin banderas, y sólo se parte si cada pieza ya estuvo antes en la llave (ver `_equipos_con_guiones()`)."""
+    if not lado or re.search(r'[+,&()（）]', lado):
+        return []
+    ps = [p.strip() for p in X_EQUIPO.split(lado)]
+    if len(ps) < 2:
+        return []
+    for p in ps:
+        n = norm(p)
+        # 🔢 sólo números NO es un nombre (el número de la batalla, `1 - Panchok`)… salvo con su bandera: «223🇦🇹» es
+        # alguien (#492, OKINAWA V.2: «223🇦🇹-LIBERIA🇦🇪» es Six + Liberia, y quedaban sin cobrar su tercer puesto)
+        if len(n) < 2 or (n.isdigit() and not re.search(_BANDERA, p)):
             return []
     return ps
 
@@ -1705,22 +1729,35 @@ def _equipos_con_guiones(rs):
       · o cada pieza ya peleó SOLA en una ronda anterior —la regla exacta de `_equipos_con_espacios()`—: el equipo de
         una pandilla se arma con los que ganaron antes.
     Y nunca si el nombre entero ya apareció solo antes: ése es una persona (`YIN-SON` en cuartos sigue siéndolo en la
-    semi). Ver `_piezas_guion()` para lo que no es un lado con guiones."""
+    semi). Ver `_piezas_guion()` para lo que no es un lado con guiones.
+
+    👥 Y LA « X » SIN BANDERAS (01/12/2026, las pandillas de la T1): DEM UZBEKISTAN FECHA 2 (#468, FFA, 13/10) tiene en
+    cuartos el equipo `NEMI + DELUX + ERIK`, en la semi `ERIK X NEMI X DELUX` y en la final `NEMI X DELUX`. Leídos
+    enteros, el lector los llevaba a Delux solo: Delux cobró el subcampeonato entero (7.500), Nemi y Erik nada, y la
+    semi y la final quedaron como duelos de Delux en `1v1`. La « x » sólo se parte si CADA pieza ya estuvo antes en
+    esta llave, sola o adentro de un equipo (`en_equipo`): «Ed x Edd» de la nada sigue siendo un nombre. Y lo mismo
+    vale desde ahora para el guion: una pieza que peleó antes adentro de un equipo también «ya estuvo»."""
     def de_equipo(x):
         return bool(re.search(r'[+,&]', x or '')) or bool(_piezas_guion(x))
     total = sum(1 for _r, bats in rs for b in bats for x in b if de_equipo(x))
-    vistos, out = set(), []
+    vistos, en_equipo, out = set(), set(), []
     for ronda, bats in rs:
         lados = [x for b in bats for x in b if norm(HISTORIA.sub('', x or ''))]
         eq = [x for x in lados if de_equipo(x)]
         formato = total >= GUION_LADOS and len(lados) >= 2 and len(eq) >= GUION_MINIMO * len(lados)
+        antes = vistos | en_equipo
 
         def partir(x):
             ps = _piezas_guion(x)
-            if not ps or norm(x) in vistos:
+            if ps:
+                if norm(x) in vistos:
+                    return x
+                if formato or all(norm(p) in antes for p in ps):
+                    return ' + '.join(ps)
                 return x
-            if formato or all(norm(p) in vistos for p in ps):
-                return ' + '.join(ps)
+            px = _piezas_x(x)
+            if px and norm(x) not in vistos and all(norm(p) in antes for p in px):
+                return ' + '.join(px)
             return x
         out.append((ronda, [[partir(x) for x in b] for b in bats]))
         # ⚠️ LO QUE QUEDÓ DESPUÉS DE PARTIR, no lo que vino: un equipo ya partido no es «alguien que peleó solo», y si
@@ -1729,7 +1766,10 @@ def _equipos_con_guiones(rs):
             for x in b:
                 if not re.search(r'[+,&]', x or ''):
                     vistos.add(norm(HISTORIA.sub('', x or '')))
+                else:
+                    en_equipo.update(norm(p) for p in re.split(r'[+,&]', HISTORIA.sub('', x or '')))
         vistos.discard('')
+        en_equipo.discard('')
     return out
 
 
@@ -5836,6 +5876,16 @@ def _check_dialectos():
              ('FINAL', [['YIN-SON', 'PANCHOK + DLX + MAURO']])]
          and _piezas_guion('- L') == [] and _piezas_guion('Millonari-O') == []
          and _piezas_guion('A-B + C') == [] and _piezas_guion('Park-Ji Sung🇰🇷(Fokox🇲🇽)') == []),
+        # 👥 la « x » sin banderas (#468, DEM UZBEKISTAN FECHA 2) y el número con su bandera (#492, OKINAWA V.2)
+        ('👥 `ERIK X NEMI X DELUX` es el equipo de cuartos (#468); `ED X EDD`, que nadie vio antes, sigue siendo uno',
+         rondas_de('# CUARTOS\n⌞SEBITA⌝ vs ⌞NEMI + DELUX + ERIK⌝\n⌞NEMI⌝ vs ⌞ED X EDD⌝\n# SEMIFINALES\n'
+                   '⌞SEBITA⌝ vs ⌞ERIK X NEMI X DELUX⌝\n# FINAL\n⌞PARK⌝ vs ⌞NEMI X DELUX⌝\n')
+         == [('CUARTOS', [['SEBITA', 'NEMI + DELUX + ERIK'], ['NEMI', 'ED X EDD']]),
+             ('SEMIFINALES', [['SEBITA', 'ERIK + NEMI + DELUX']]), ('FINAL', [['PARK', 'NEMI + DELUX']])]),
+        ('👥 `223🇦🇹-LIBERIA🇦🇪` en una ronda de equipos son dos (#492): el número con su bandera es alguien, sin ella no',
+         rondas_de('# CUARTOS\n⌞NC🇮🇶+SNAKE🇦🇷⌝ 🆚 ⌞TEO🇨🇴+DO-C🇵🇾⌝\n⌞223🇦🇹-LIBERIA🇦🇪⌝ 🆚 ⌞DREXX🇵🇪+ADRIAGNER🇳🇮⌝\n'
+                   '# FINAL\n⌞NC🇮🇶+SNAKE🇦🇷⌝ 🆚 ⌞223🇦🇹-LIBERIA🇦🇪⌝\n')[-1]
+         == ('FINAL', [['NC🇮🇶+SNAKE🇦🇷', '223🇦🇹 + LIBERIA🇦🇪']]) and _piezas_guion('1 - Panchok') == []),
         ('el campeón escrito con espacios engancha con su equipo',
          [x[2] for x in resolver(urbf.replace('POLLO SPORT 🆚 NC\nPOLLO 🆚 MIA\n', 'POLLO 🆚 MIA\n')
                                  + 'CAMPEÓN 🏆 : SEBITAS HASSAN\n') if x[0] == 'FINAL']

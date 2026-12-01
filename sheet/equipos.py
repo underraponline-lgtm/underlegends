@@ -61,9 +61,19 @@ _DIBUJO = re.compile('[' + re.escape(DIBUJO) + ']')
 #: `sosa, papa, bna`. Es la forma que `CLAUDE.md` llama «un default que no es
 #: la decision»: la decision vivia en el codigo con el formato equivocado.
 #:
-#: ⚠️ `&` y ` y ` NO se parten, a proposito: partir de mas junta a dos
-#: personas distintas en una, y eso es peor que no partir. Ver el self-check.
-SEPS = ('+', ',')
+#: ⚠️ ` y ` NO se parte, a proposito: un nombre suelto con « y » es un
+#: nombre. La llave que escribe así sus equipos se lee entera (`con_y()`).
+#:
+#: 👥 `&` SÍ, DESDE EL 01/12/2026 (las pandillas de la T1, Dlx: «arregla
+#: todo»). El lector ya leía `&` como equipo para seguir quién pasa
+#: (`escuchar._equipo()`, `_miembros()` y la página), y el motor no: tres
+#: llaves de WOF y una de SGR pagaron a «Panchoc & darnbless» campeón con
+#: 7.500 como UNA persona (#717), al DUPLAZO entero así (#703) y a
+#: «LIL GOSU & 🇪🇬» (#701), con Panchok, DarnBless, R-Flow, 1200 y los
+#: demás en cero por esas batallas. Medido sobre las llaves de la T1: ningún
+#: nombre de la Lista ni de AKAs lleva `&`, y todos los lados con `&` de la
+#: temporada son parejas.
+SEPS = ('+', ',', '&')
 SEP = '+'                       # el que usa la gente; se deja por claridad
 
 # 🔴 EL PARENTESIS TAMBIEN SEPARA, Y NO SABERLO INVENTO PERSONAS. Medido el
@@ -116,8 +126,8 @@ _PAREN = re.compile(r'[(（][^)）]*[)）]?')
 #: 😶 el emoji propio de Discord (`<:logocypherhood:1258…>`, `<a:fuego:123>`): adorno o bandera, nunca un nombre
 _EMOJI_PROPIO = re.compile(r'<a?:\w+:\d+>')
 #: 😶 un integrante que es sólo emojis propios, con el separador que lo une: detrás de otro y delante de otro
-_SOLO_EMOJI_ATRAS = re.compile(r'\s*[+,]\s*(?:<a?:\w+:\d+>\s*)+(?=[+,]|$)')
-_SOLO_EMOJI_ADELANTE = re.compile(r'^\s*(?:<a?:\w+:\d+>\s*)+[+,]\s*')
+_SOLO_EMOJI_ATRAS = re.compile(r'\s*[+,&]\s*(?:<a?:\w+:\d+>\s*)+(?=[+,&]|$)')
+_SOLO_EMOJI_ADELANTE = re.compile(r'^\s*(?:<a?:\w+:\d+>\s*)+[+,&]\s*')
 #: 📛 la arroba escrita a mano delante de un nombre (`@j.nibbana`): es cómo se escribió, no parte del nombre. ⚠️ La mención
 #: de verdad (`<@123…>`) no se toca: ésa es la cuenta, y el lector la resuelve aparte
 _ARROBA = re.compile(r'^@(?=[^\W\d_]|\d)')
@@ -339,14 +349,17 @@ def _self_check():
           % ('✅' if todo else '🔴'))
     mal += not todo
 
-    # ⚠️ `&` y ` y ` NO se parten: partir de mas junta a dos personas en
-    # una. Se deja escrito como prueba para que nadie lo "arregle" sin
-    # decidirlo.
+    # ⚠️ « y » NO se parte en un nombre suelto (la llave entera sí: `con_y()`). Y `&` SÍ, desde el 01/12/2026: los
+    # lados reales de la T1 con `&`, y el `&` que queda colgando de una bandera (#701: «LIL GOSU & 🇪🇬», la bandera de
+    # su pareja escrita adelante) no deja una persona llamada «LIL GOSU &»
     n1, _ = integrantes('Snow & Velatz')
     n2, _ = integrantes('Juan y Pedro')
-    ok = len(n1) == 1 and len(n2) == 1
-    print('   %s `&` y « y » NO parten: partir de más junta a dos en una'
-          % ('✅' if ok else '🔴'))
+    n3, c3 = integrantes('penescrotopene & lvl & Afinnpapa')
+    n4, c4 = integrantes('LIL GOSU & 🇪🇬, Erian')
+    ok = (len(n1) == 2 and len(n2) == 1 and len(n3) == 3 and not c3 and n4 == ['LIL GOSU', 'Erian'] and not c4
+          and integrantes('R-flow & Panchok')[0] == ['R-flow', 'Panchok'] and not cuenta_como_duelo('Panchoc & darnbless', 'Ana'))
+    print('   %s `&` parte (el DUPLAZO de WOF, #703) y « y » suelta no; la bandera colgada de un `&` no es nadie'
+          % ('✅' if ok else '🔴 %r %r %r %r' % (n1, n2, n3, n4)))
     mal += not ok
 
     # 👥 la « y » de una llave de equipos (la DDS del 10/10, #444), y nunca la de un nombre suelto

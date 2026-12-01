@@ -1310,6 +1310,13 @@ def por_discord(preguntas, respuestas, eventos, dry=True):
         # con la cuenta de quien los anotó (28/09/2026). Ver `_ENTRE_BANDERAS`.
         if len(_nombres_insc(det)) > 1:
             continue
+        # 👥 NI UN LADO ESCRITO COMO EQUIPO (01/12/2026): «HAT - XPIICIT - ASSUAN», «TONY - DARNBLESS», «ZAFE - GEOKA» y
+        # «COLESITO - OG» de la CELEBRITY DEATH MATCH Vol. V (#731, CH, 29/11) son pandillas, y el 30/11 la regla de la
+        # llamada los hizo alias de UNO de los suyos (Assuan, DarnBless, Geoka, Colesito) porque estaba en la llamada «con
+        # un nombre parecido». Un equipo no es una cuenta: con guion entre espacios, «&», «+», « y », « x » o «vs», no se
+        # une a nadie solo
+        if parece_equipo(det):
+            continue
         # 🔑 EL NOMBRE QUE CRECE EN LA LLAVE (01/10/2026): la otra forma ya es alguien de la Lista. Ver `_crecio_de()`
         real_c = _crecio_de(p, eventos, padron_l, akas)
         if real_c and not AK.son_distintos(det, real_c, akas):
@@ -1458,6 +1465,13 @@ TOPE_DOS = 10
 
 #: un nombre de equipo: «Crack and Krank», «Ana y Bea», «Ana & Bea». Nunca se une ni se engancha solo
 _EQUIPO_RE = re.compile(r'(?i)\s(?:and|y|&|\+|x|vs\.?)\s')
+
+
+def parece_equipo(nombre):
+    """👥 ¿Un nombre de la llave escrito como equipo? «HAT - XPIICIT - ASSUAN», «Ana & Bea», «Crack and Krank»: el guion
+    entre espacios o un conector de `_EQUIPO_RE`. No es una cuenta: `por_discord()` no lo une a nadie (01/12/2026)."""
+    n = ' %s ' % str(nombre or '')
+    return bool(_EQUIPO_RE.search(n) or re.search(r'\s[-–—]\s', n))
 
 
 def _se_parecen(a, b):
@@ -6531,6 +6545,10 @@ def _self_check():
     _d6 = dos_nombres(_ins, _men, _ls, _cp, _jg, _rd, es_equipo=lambda n: n == 'Kude')
     ok(all(a != 'Kude' for a, _b in {(x['alias'], x['real']) for x in _d6['unir']}),
        'un equipo que la llave nombra con UN nombre (`es_equipo`) tampoco se une solo')
+    # 👥 la pandilla escrita con guion no es una cuenta (#731, 30/11/2026: «HAT - XPIICIT - ASSUAN» quedó alias de Assuan)
+    ok(parece_equipo('HAT - XPIICIT - ASSUAN') and parece_equipo('TONY - DARNBLESS') and parece_equipo('Ana & Bea')
+       and not parece_equipo('YIN-SON 🇺🇸') and not parece_equipo('Park-Ji Sung') and not parece_equipo('Leonar-T'),
+       'una pandilla escrita con guion entre espacios no se une sola a uno de los suyos; YIN-SON y Leonar-T son nombres')
     _q = {'tipo': 'Alias posible', 'detalle': 'DOS NOMBRES: «Shisui» → «Velatz» · cuenta 1'}
     ok(interpretar(_q, MISMA) == ('unir', ('Shisui', 'Velatz'))
        and interpretar(_q, OTRA) == ('distintos', ('Shisui', 'Velatz')),

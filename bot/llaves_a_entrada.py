@@ -850,10 +850,12 @@ def plantel(texto, ids=None):
                 # peleó. Va primero porque su marca `(P)` es un paréntesis.
                 n = E._sin_pokemon(n)
                 for x in _PAREN.findall(n):
-                    for p in re.split(r'[+,/]', x.strip('()（）')):
+                    for p in re.split(r'[+,/&]', x.strip('()（）')):
                         if len(E.norm(p)) >= 2:
                             adentro.add(E.norm(p))
-                partes = re.split(r'[+,/]|\s-\s', _PAREN.sub('', n))
+                # 👥 y el `&` (01/12/2026): «R-flow & Panchok» son dos. Contado como uno, el DUPLAZO de WOF (#703, 16
+                # personas en 8 duplas) daba 14 y cobraba con la escala 8-15 (ver `sheet/equipos.py`, SEPS)
+                partes = re.split(r'[+,/&]|\s-\s', _PAREN.sub('', n))
                 for parte in partes:
                     k = E.norm(parte)
                     if len(k) >= 2 or (k and len(partes) == 1):
@@ -3064,6 +3066,98 @@ def _formatos_guardados(ruta=None):
         return {}
 
 
+#: 👥 lo de entre paréntesis que NO es un integrante, aunque el evento sea un draft: marcas y notas del organizador
+_PAR_NO_ES = re.compile(r'^\s*(?:\d*\s*[RPS]|pok[eé]mon|reviv\w*|revived|re+mplazo|suplente|default|extra\b.*|comod[ií]n'
+                        r'|invitad[oa])\s*$', re.I)
+#: un nombre de la llave con su paréntesis pegado: «snow🇨🇴(gian🇨🇦+pelota🇵🇾)». Lo de antes, sin separadores de equipo
+#: ni marcos: es UNA persona (con un «+» antes es el pokémon de un equipo, `escuchar.sin_refuerzos()`)
+_PAR_DRAFT = re.compile(r'(?P<antes>[^\s\[\]⌞⌝⌜⌟「」『』+,&()（）:][^\[\]⌞⌝⌜⌟「」『』+,&()（）\n]*?)[ \t]*[(（][ \t]*'
+                        r'(?P<dentro>[^()（）\n]+?)[ \t]*(?:[)）]|(?=[\]⌝」』\n]|$))')
+
+
+def parentesis_de_draft(texto):
+    """👥 EN UN DRAFT, `X(Y+Z)` SON X, Y y Z: el equipo de X con los que se llevó. El texto con esos lados en «+».
+
+    🔴 QCYO RAPEEN 19 (#735, FFA, 29/11/2026, anunciado «pandillas») escribe sus equipos así: en la semi
+    `snow🇨🇴(gian🇨🇦)` y `Park-Ji Sung🇰🇷(Fokox🇲🇽)`, en la final `snow🇨🇴(gian🇨🇦+pelota🇵🇾)` contra `Park-Ji Sung🇰🇷(Fokox🇲🇽+
+    familiafortunayexito🇫🇷)`, y el podio igual. El lector borraba el paréntesis —`equipos._PAREN`, la regla de ELRAP
+    FECHA 6 (#353, 24/09), donde es «a quién le ganó»— y la final quedaba Park-Ji Sung contra Snow, de a uno: Oasis
+    cobró 10.000 solo, y Fokox, familiafortunayexito, Gian y pelota se quedaron sin su parte de la final.
+
+    ⚠️ SON LOS DEL EQUIPO Y NO «A QUIÉN LE GANÓ», MEDIDO EN ESA LLAVE: en los cuartos de tres, el que gana tiene UNO
+    entre paréntesis aunque le ganó a dos (snow le ganó a gian y a trelok: `snow(gian)`), que es el «pasa y llévate a
+    1» de las pandillas (Dlx, 14/10/2026: *«si tú ganas, eliges a quien quieres llevarte»*); y en la final Snow suma a
+    «pelota🇵🇾», que no es el que perdió la semi (Lrs) sino su compañero —la cuenta que se anotó «evanbourne» es la que
+    se anotó «pelotadel10»—. Con «a quién le ganó», ahí diría Lrs.
+
+    ⚠️ SÓLO EN UN DRAFT (`E.DRAFT`, en el anuncio o en la llave) y sólo pegado a UNA persona: pegado a un equipo
+    (`Zignos + Presagio(SIX)`) es el pokémon (Dlx, 08/10/2026), y fuera de un draft sigue siendo la historia o el
+    refuerzo. Las marcas —`(R)`, `(P)`, `(Revivido)`, `(REMPLAZO)`, `(SUPLENTE)`…— no son nadie (`_PAR_NO_ES`).
+    Medido sobre las 371 llaves de la T1: la única de un draft con un nombre entre paréntesis es la #735."""
+    def _uno(mo):
+        dentro = mo.group('dentro').strip()
+        if _PAR_NO_ES.match(dentro) or not re.search(r'[^\W\d_]', E.norm(dentro) or ''):
+            return mo.group(0)
+        # lo que va antes en el MISMO lado: si ya es un equipo, el paréntesis es su pokémon
+        lado = re.split(r'[\[⌞⌜「『:：⌝⌟\]」』]|🆚|\bvs\.?\b', mo.string[:mo.start()].split('\n')[-1], flags=re.I)[-1]
+        if re.search(r'[+,&]', lado):
+            return mo.group(0)
+        return mo.group('antes').rstrip() + ' + ' + dentro
+    return _PAR_DRAFT.sub(_uno, str(texto or ''))
+
+
+def capitan_de_draft(filas):
+    """👥 EN EL DRAFT CON PARÉNTESIS, EL QUE «TAMBIÉN PASA» Y VUELVE ADENTRO DEL MISMO EQUIPO NO PASÓ: SE LO LLEVARON.
+
+    En la #735 (qcyo rapeen 19) los cuartos son de a tres —«gian 🆚 snow 🆚 trelok»— y en la semi aparece
+    `snow🇨🇴(gian🇨🇦)`: ganó snow y se llevó a gian. Leído con `parentesis_de_draft()` la semi es «snow + gian», y como
+    los dos aparecen después, el lector los daba por «pasan 2»: gian no cobraba su eliminación, que en un draft es suya
+    ENTERA aparte de su parte del equipo (guía §9.1). Si TODOS los que pasaron una batalla van juntos en UN lado de la
+    ronda siguiente, pasó sólo el primero de ese lado —el de afuera del paréntesis— y los otros cayeron ahí; los marca
+    después `marcar_revividos()` como drafteados. Sólo para las llaves que `parentesis_de_draft()` cambió."""
+    def _k(x):
+        return E.norm(E.HISTORIA.sub('', x or ''))
+
+    def _r(f):
+        r = (f.get('ronda') or '').upper()
+        r = E.ALIAS.get(r, r)
+        return E.ORDEN.index(r) if r in E.ORDEN else -1
+
+    out, i = [], 0
+    while i < len(filas):
+        f = filas[i]
+        nota = str(f.get('notas') or '')
+        m = re.search(re.escape(TAMBIEN_PASA) + r'\s*([^;|·]+)', nota)
+        if not m or not f.get('ganador'):
+            out.append(f)
+            i += 1
+            continue
+        grupo = [f]
+        while (i + len(grupo) < len(filas) and filas[i + len(grupo)].get('ganador') == f.get('ganador')
+               and filas[i + len(grupo)].get('notas') == f.get('notas') and filas[i + len(grupo)].get('ronda') == f.get('ronda')):
+            grupo.append(filas[i + len(grupo)])
+        i += len(grupo)
+        pasan = [f['ganador']] + [x.strip() for x in m.group(1).split(' / ') if x.strip()]
+        kp = [_k(x) for x in pasan]
+        r0 = _r(f)
+        sig = min((_r(g) for g in filas if _r(g) > r0), default=None) if r0 >= 0 else None
+        capitan = None
+        for g in (g for g in filas if sig is not None and _r(g) == sig):
+            for lado in (g.get('ladoA'), g.get('ladoB')):
+                ms = [_k(x) for x in re.split(r'[+,&]', E.HISTORIA.sub('', lado or '')) if _k(x)]
+                if len(ms) > 1 and all(k in ms for k in kp):
+                    capitan = next((p for p, k in zip(pasan, kp) if k == ms[0]), None)
+        if capitan is None:
+            out += grupo
+            continue
+        base = re.sub(r';?\s*' + re.escape(TAMBIEN_PASA) + r'\s*[^;|·]+', '', nota)
+        base = re.sub(r'(triple \(\d+ bandas), pasan \d+\)', r'\1)', base).strip('; ')
+        perdieron = [g.get('ladoB') if g.get('ladoA') == f['ganador'] else g.get('ladoA') for g in grupo]
+        for x in perdieron + [p for p in pasan if p != capitan]:
+            out.append(dict(f, ladoA=capitan, ladoB=x, ganador=capitan, notas=base))
+    return out
+
+
 def formato_de(anuncio):
     """Lo que un anuncio dice del formato: su modalidad y su nombre («Pandillas · LA REDENCION VOL.4»), o ''.
 
@@ -3773,7 +3867,7 @@ _CARGADAS = [None]
 YA_PARTE, YA_MIN = 0.8, 3
 
 
-def ya_cargada(nom, sv, fec, filas, cargadas=None):
+def ya_cargada(nom, sv, fec, filas, cargadas=None, eventos=None):
     """El número del evento YA CARGADO, con otro nombre, que tiene casi todas las batallas de éste; o None.
 
     🔴 EL FFA WORLD CUP DEL 27/09 CONTÓ DOS VECES (#366 y #409), y lo destapó Molusco (Dlx, 07/10/2026: *«me dijo
@@ -3786,8 +3880,17 @@ def ya_cargada(nom, sv, fec, filas, cargadas=None):
     se ve; por las BATALLAS sí —las mismas, del mismo servidor y del mismo día o el siguiente (la final pasada la
     medianoche)—, con los nombres como los cuenta el ranking (`rankings.canon()`: FULLY es Oasis). ⚠️ Desde `YA_MIN`
     batallas: dos cruces iguales pueden ser casualidad, y la gente de FFA se cruza seguido.
+
+    👯 Y EL MISMO NOMBRE ESCRITO DISTINTO TAMBIÉN ES OTRO NÚMERO (01/12/2026). Un evento con el mismo nombre se salteaba
+    acá —«es el mismo, se está releyendo»—, pero el número sale del nombre TAL CUAL (`procesar_entrada.
+    numeros_por_evento()`), y `norm()` no ve ni los «__» ni las mayúsculas: el pedazo repostado de «__ DESGRACIAS EN
+    TOKYO VOL 33 PANDILLAS __» (#675, semis y final) entró como «DESGRACIAS EN TOKYO VOL 33 PANDILLAS», el #730, y doce
+    personas cobraron dos veces la semi y la final; «qcyo rapeen 12» (#680) es el «QCYO RAPEEN 12» (#593). Con
+    `eventos` (`(nombre, sv, fecha) -> número` de `Eventos Procesados`) el de nombre igual se saltea sólo si ES ese
+    número; si este nombre daría otro, es un duplicado como cualquiera.
     """
     cargadas = _cargadas() if cargadas is None else cargadas
+    eventos = _eventos_cargados() if eventos is None else eventos
     k = _clave_rapero()
     mias = {frozenset((k(f.get('ladoA')), k(f.get('ladoB')))) for f in filas
             if k(f.get('ladoA')) and k(f.get('ladoB')) and k(f.get('ladoA')) != k(f.get('ladoB'))}
@@ -3796,11 +3899,30 @@ def ya_cargada(nom, sv, fec, filas, cargadas=None):
         return None
     for ll in cargadas:
         d1 = _dia_de(ll.get('fecha'))
-        if ll.get('sv') != sv or d1 is None or abs((d1 - d0).days) > 1 or E.norm(ll.get('nombre')) == E.norm(nom):
+        if ll.get('sv') != sv or d1 is None or abs((d1 - d0).days) > 1:
+            continue
+        # ⚠️ sin `Eventos Procesados` a mano, como antes: el del mismo nombre es el mismo
+        if E.norm(ll.get('nombre')) == E.norm(nom) and (not eventos or str(eventos.get((nom, sv, fec))) == str(ll.get('n'))):
             continue
         if len(mias & _pares_de(ll, k)) >= YA_PARTE * len(mias):
             return ll.get('n')
     return None
+
+
+_EVENTOS_CARGADOS = [None]
+
+
+def _eventos_cargados():
+    """`{(nombre tal cual, servidor, fecha): número}` de `Eventos Procesados` (`datos/<temporada>_eventos.json`), leído
+    una vez; `{}` si no está. Para `ya_cargada()`: el número de un evento sale de su nombre TAL CUAL."""
+    if _EVENTOS_CARGADOS[0] is None:
+        try:
+            with io.open(os.path.join(BASE, 'datos', '%s_eventos.json' % TEMP.ACTUAL), encoding='utf-8') as f:
+                fs = (json.load(f) or {}).get('filas') or []
+            _EVENTOS_CARGADOS[0] = {(str(x[1]), str(x[2]), str(x[3])): x[0] for x in fs if len(x) >= 4}
+        except (OSError, ValueError, AttributeError):
+            _EVENTOS_CARGADOS[0] = {}
+    return _EVENTOS_CARGADOS[0]
 
 
 def _cargadas():
@@ -4633,6 +4755,27 @@ def _self_check():
         ('y si «Pandillas» lo dice sólo el anuncio, también (LA REDENCIÓN VOL.4)',
          'Drafteado: Beto' in ' '.join(f['notas'] for f in fpa) and 'Revivido' not in ' '.join(f['notas'] for f in fpa)
          and formato_de({'modalidad': ' Pandillas ', 'nombre': 'X'}) == 'Pandillas · X' and formato_de(None) == ''),
+        # 👥 el draft con paréntesis (#735, qcyo rapeen 19, FFA, 29/11/2026): los de adentro son del equipo
+        ('👥 en un draft, `snow🇨🇴(gian🇨🇦+pelota🇵🇾)` es un equipo de tres y el podio también (#735); el pokémon de un '
+         'equipo, las marcas y el revivido quedan como vinieron',
+         parentesis_de_draft('# FINAL\n# [snow🇨🇴(gian🇨🇦+pelota🇵🇾)]  🆚 [Park-Ji Sung🇰🇷(Fokox🇲🇽+familiafortunayexito🇫🇷)]\n'
+                             '# 🥇 𝄆 CAMPEÓN: Park-Ji Sung🇰🇷(Fokox🇲🇽+familiafortunayexito🇫🇷)')
+         == ('# FINAL\n# [snow🇨🇴 + gian🇨🇦+pelota🇵🇾]  🆚 [Park-Ji Sung🇰🇷 + Fokox🇲🇽+familiafortunayexito🇫🇷]\n'
+             '# 🥇 𝄆 CAMPEÓN: Park-Ji Sung🇰🇷 + Fokox🇲🇽+familiafortunayexito🇫🇷')
+         and parentesis_de_draft('⌞Zignos 🇩🇴 + Presagio 🇦🇷(SIX)⌝ 🆚 ⌞ANA (R)⌝ 🆚 ⌞Bea(Revivido)⌝ 🆚 ⌞CRIZJ(REMPLAZO)⌝')
+         == '⌞Zignos 🇩🇴 + Presagio 🇦🇷(SIX)⌝ 🆚 ⌞ANA (R)⌝ 🆚 ⌞Bea(Revivido)⌝ 🆚 ⌞CRIZJ(REMPLAZO)⌝'),
+        ('👥 … y en esa llave, el de la triple que «también pasa» y vuelve en el MISMO equipo cayó: se lo llevaron '
+         '(gian, #735); el que pasa a otro lado sí pasó',
+         [(f['ladoA'], f['ladoB'], f['ganador'], f['notas']) for f in capitan_de_draft([
+             {'ronda': 'cuartos', 'ladoA': 'gian', 'ladoB': 'trelok', 'ganador': 'gian',
+              'notas': 'triple (3 bandas, pasan 2); también pasa: snow'},
+             {'ronda': 'cuartos', 'ladoA': 'Ana', 'ladoB': 'Cid', 'ganador': 'Ana',
+              'notas': 'triple (3 bandas, pasan 2); también pasa: Bea'},
+             {'ronda': 'semifinales', 'ladoA': 'snow + gian', 'ladoB': 'Ana', 'ganador': 'snow + gian', 'notas': ''},
+             {'ronda': 'semifinales', 'ladoA': 'Bea', 'ladoB': 'Dan', 'ganador': 'Bea', 'notas': ''}])]
+         == [('snow', 'trelok', 'snow', 'triple (3 bandas)'), ('snow', 'gian', 'snow', 'triple (3 bandas)'),
+             ('Ana', 'Cid', 'Ana', 'triple (3 bandas, pasan 2); también pasa: Bea'),
+             ('snow + gian', 'Ana', 'snow + gian', ''), ('Bea', 'Dan', 'Bea', '')]),
         ('la «R» suelta después de la bandera es revivido; sin bandera, no (Dlx: «C»)',
          [m.group(1) for m in REVIVIDO_R.finditer(
              '▪️   [PICHULITA 🇦🇷 + SIX 🇦🇷 R] 🆚 [GOCHO 🇨🇴 R + ANA 🇦🇷]\n⌞RICKY FORT 🇦🇷 R⌝ 🆚 ⌞ROMEO R⌝\n'
@@ -5106,6 +5249,14 @@ def _self_check():
     _ds = [('X', 'FINAL', None, 'última ronda y no dice campeón', ['Ana', 'Caro'])]
     _gv = {'llaves': [dict(_g['llaves'][0], cuando='2026-09-28T02:32:26+00:00')]}
     _gr = {'llaves': [dict(_g['llaves'][0], texto=_rem)]}
+    # el #675 y su pedazo repostado, el #730 (21/11/2026): las dos semis y la final por equipos
+    _p675 = [{'ladoA': 'FAMILIAFORTUNAYEXITO 🇨🇱 + CRONOX 🇨🇱 + PRAISERIZA 🇻🇪', 'ladoB': 'MCO 🇦🇷 + ERIAN 🇵🇦 + MAKMAH 🇻🇪'},
+             {'ladoA': 'COLESITO 🇨🇴 + LRS 🇦🇷 + INHUMAN 🇦🇷', 'ladoB': 'PARIA 🇦🇷 + STATUS 🇻🇪 + ZIGNOS 🇩🇴'},
+             {'ladoA': 'FAMILIAFORTUNAYEXITO + CRONOX + PRAISERIZA + MCO', 'ladoB': 'COLESITO + INHUMAN + LRS + ZIGNOS'}]
+    _c675 = {'n': 675, 'sv': 'FFA', 'fecha': '21/11', 'nombre': 'DESGRACIAS EN TOKYO VOL 33 PANDILLAS', 'rondas': [
+        {'b': [[['familiafortunayexito, Cronox, PRAISERIZA', 'MCO, Erian, Makmah']],
+               [['Colesito, LRS, Inhuman', 'Paria, Status, Zignos']]]},
+        {'b': [[['familiafortunayexito, Cronox, PRAISERIZA, MCO', 'Colesito, Inhuman, LRS, Zignos']]]}]}
     casos = [
         ('la llave que junta sin «+» a gente que jugó suelta (Rempalago, DENME MODERADOR): sí',
          junta_sin_mas([_rem]) and junta_sin_mas([_den])),
@@ -5124,6 +5275,14 @@ def _self_check():
                     cargadas=[{'n': 414, 'sv': 'FFA', 'fecha': '06/10', 'nombre': 'VOL 26 PANDILLAS', 'rondas': [
                         {'b': [[['Beto, Ana', 'Dani, Caro']], [['Fer, Eze', 'Hugo, Gus']]]},
                         {'b': [[['Beto, Ana', 'Fer, Eze']]]}]}]) == 414),
+        # 👯 el #730 (21/11/2026): el pedazo repostado del #675 con el nombre sin los «__» era otro número
+        ('el mismo nombre escrito distinto (sin los «__») es otro número: el pedazo repostado es el ya cargado (#730 = '
+         '#675); releer el propio #675 no se saltea',
+         ya_cargada('DESGRACIAS EN TOKYO VOL 33 PANDILLAS', 'FFA', '21/11', _p675,
+                    cargadas=[_c675], eventos={('__ DESGRACIAS EN TOKYO VOL 33 PANDILLAS __', 'FFA', '21/11'): 675}) == 675
+         and ya_cargada('__ DESGRACIAS EN TOKYO VOL 33 PANDILLAS __', 'FFA', '21/11', _p675, cargadas=[_c675],
+                        eventos={('__ DESGRACIAS EN TOKYO VOL 33 PANDILLAS __', 'FFA', '21/11'): 675}) is None
+         and ya_cargada('DESGRACIAS EN TOKYO VOL 33 PANDILLAS', 'FFA', '21/11', _p675, cargadas=[_c675], eventos={}) is None),
     ]
     for que, ok in casos:
         mal += not ok
@@ -5433,14 +5592,6 @@ def main():
                 conocidos=inscriptos_de(_sv_v))
             g = dict(g, llaves=[_hv], plantel=plantel(_hv['texto']))
             de_veredictos.append((nom, codigo_servidor(_v['g'])[0], fec, len(_v['batallas'])))
-        del_grupo, d_grupo = [], []
-        for h in g['llaves']:
-            f, d, sab = filas_de(h, nombre=nom, fecha=fec,
-                                 gente_grupo=g['plantel'])
-            del_grupo += f
-            d_grupo += d
-            sabidas.update(sab)
-        _txt = [h.get('texto') or '' for h in g['llaves']]
         # 🔑 EL FORMATO, TAMBIÉN DEL ANUNCIO (14/10/2026): por el nombre, o el anuncio que se le dio a la llave sin título;
         # si ya no está en la lista, el que se guardó la vez anterior. Ver `formato_de()`
         _sv_f = codigo_servidor((g['llaves'][0] if g['llaves'] else {}).get('guild'))[0]
@@ -5459,6 +5610,22 @@ def main():
             formatos_nuevos[_clf] = _fmt
         else:
             _fmt = formatos_viejos.get(_clf, '')
+        # 👥 EN UN DRAFT, EL PARÉNTESIS SON LOS DEL EQUIPO: ver `parentesis_de_draft()`. Antes de leer la llave
+        _par_draft = False
+        if E.DRAFT.search(_fmt or '') or any(E.DRAFT.search(h.get('texto') or '') for h in g['llaves']):
+            _ll_d = [dict(h, texto=parentesis_de_draft(h.get('texto') or '')) for h in g['llaves']]
+            _par_draft = any(x['texto'] != (h.get('texto') or '') for x, h in zip(_ll_d, g['llaves']))
+            g = dict(g, llaves=_ll_d)
+        del_grupo, d_grupo = [], []
+        for h in g['llaves']:
+            f, d, sab = filas_de(h, nombre=nom, fecha=fec,
+                                 gente_grupo=g['plantel'])
+            del_grupo += f
+            d_grupo += d
+            sabidas.update(sab)
+        if _par_draft:
+            del_grupo = capitan_de_draft(del_grupo)
+        _txt = [h.get('texto') or '' for h in g['llaves']]
         # los nombres de cada mención de estas llaves, para los walk-ins
         _ids = {}
         for h in g['llaves']:

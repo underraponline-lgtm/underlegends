@@ -620,7 +620,21 @@
     if (ps.length < 2) return [];
     for (var i = 0; i < ps.length; i++) {
       var n = norm(ps[i]);
-      if (n.length < 2 || /^\d+$/.test(n)) return [];
+      if (n.length < 2 || (/^\d+$/.test(n) && !/[\u{1F1E6}-\u{1F1FF}]/u.test(ps[i]))) return [];
+    }
+    return ps;
+  }
+
+  /* 👥 `escuchar._piezas_x()`: `ERIK X NEMI X DELUX` (#468, 13/10/2026), la « x » sin banderas. Sólo se parte si cada
+     pieza ya estuvo antes en la llave, sola o adentro de un equipo */
+  var X_EQUIPO = /\s+[xX]\s+/;
+  function piezasX(lado) {
+    if (!lado || /[+,&()（）]/.test(lado)) return [];
+    var ps = String(lado).split(X_EQUIPO).map(function (p) { return p.trim(); });
+    if (ps.length < 2) return [];
+    for (var i = 0; i < ps.length; i++) {
+      var n = norm(ps[i]);
+      if (n.length < 2 || (/^\d+$/.test(n) && !/[\u{1F1E6}-\u{1F1FF}]/u.test(ps[i]))) return [];
     }
     return ps;
   }
@@ -629,24 +643,34 @@
     var deEquipo = function (x) { return /[+,&]/.test(x || '') || piezasGuion(x).length > 0; };
     var total = 0;
     rs.forEach(function (R) { R[1].forEach(function (b) { b.forEach(function (x) { if (deEquipo(x)) total++; }); }); });
-    var vistos = new Set(), out = [];
+    var vistos = new Set(), enEquipo = new Set(), out = [];
     rs.forEach(function (R) {
       var lados = [];
       R[1].forEach(function (b) { b.forEach(function (x) { if (norm(String(x || '').replace(HISTORIA, ''))) lados.push(x); }); });
       var eq = lados.filter(deEquipo).length;
       var formato = total >= GUION_LADOS && lados.length >= 2 && eq >= GUION_MINIMO * lados.length;
+      var antes = function (p) { var n = norm(p); return vistos.has(n) || enEquipo.has(n); };
       var partir = function (x) {
         var ps = piezasGuion(x);
-        if (!ps.length || vistos.has(norm(x))) return x;
-        if (formato || ps.every(function (p) { return vistos.has(norm(p)); })) return ps.join(' + ');
+        if (ps.length) {
+          if (vistos.has(norm(x))) return x;
+          if (formato || ps.every(antes)) return ps.join(' + ');
+          return x;
+        }
+        var px = piezasX(x);
+        if (px.length && !vistos.has(norm(x)) && px.every(antes)) return px.join(' + ');
         return x;
       };
       out.push([R[0], R[1].map(function (b) { return b.map(partir); })]);
       // lo que quedó después de partir, no lo que vino (ver Python)
       out[out.length - 1][1].forEach(function (b) {
-        b.forEach(function (x) { if (!/[+,&]/.test(x || '')) vistos.add(norm(String(x || '').replace(HISTORIA, ''))); });
+        b.forEach(function (x) {
+          if (!/[+,&]/.test(x || '')) vistos.add(norm(String(x || '').replace(HISTORIA, '')));
+          else String(x || '').replace(HISTORIA, '').split(/[+,&]/).forEach(function (p) { enEquipo.add(norm(p)); });
+        });
       });
       vistos.delete('');
+      enEquipo.delete('');
     });
     return out;
   }

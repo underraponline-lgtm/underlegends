@@ -576,6 +576,57 @@ def juntos(nombre, resolver, otros_lados=()):
     return partes
 
 
+def _siguio_con_otro_nombre(m, lado, b, batallas, resolver):
+    """👥 ¿El integrante `m` del equipo `lado`, que ganó la batalla `b`, siguió en una ronda posterior escrito de otra
+    forma? Sí si en una ronda posterior hay un lado del MISMO tamaño con todos sus compañeros (por persona) y, en el
+    lugar que queda, un nombre que contiene al suyo o se le parece (0,85): «MOTOR V8» y «EL MOTOR V8» (#701, SGR,
+    20/10/2026). Lo usa «ganó en equipo y no siguió»: sin esto el mismo cobraba dos veces, una por cada grafía."""
+    import difflib
+    from comun.claves import clave
+    ms = equipo(lado) or []
+    if len(ms) < 2 or m not in ms:
+        return False
+    r0 = ronda_de(b.get('ronda'))
+    if r0 not in ORDEN_RONDAS:
+        return False
+
+    def igual(x, y):
+        # la misma persona, o el mismo nombre con una letra de más o de menos («Carda» y «Cardan», «Calis» y «Calíz»)
+        if resolver(x) == resolver(y):
+            return True
+        kx, ky = clave(x), clave(y)
+        return (min(len(kx), len(ky)) >= 3
+                and (kx in ky or ky in kx or difflib.SequenceMatcher(None, kx, ky).ratio() >= SIGUIO_PARECIDO))
+    for b2 in batallas:
+        r2 = ronda_de(b2.get('ronda'))
+        if r2 not in ORDEN_RONDAS or ORDEN_RONDAS.index(r2) <= ORDEN_RONDAS.index(r0):
+            continue
+        for c in ('ladoA', 'ladoB'):
+            ms2 = list(equipo(b2.get(c)) or [])
+            if len(ms2) != len(ms):
+                continue
+            # cada uno del equipo con uno distinto del lado de después: primero los que son la misma persona
+            libres, sobra = list(ms2), []
+            for x in ms:
+                y = next((y for y in libres if resolver(y) == resolver(x)), None)
+                if y is None:
+                    sobra.append(x)
+                else:
+                    libres.remove(y)
+            for x in sobra:
+                y = next((y for y in libres if igual(x, y)), None)
+                if y is None:
+                    break
+                libres.remove(y)
+            else:
+                return True
+    return False
+
+
+#: cuánto se tienen que parecer dos grafías para ser el mismo integrante de un equipo que siguió (`_siguio_con_otro_nombre()`)
+SIGUIO_PARECIDO = 0.8
+
+
 def _rivales_de(nombre, batallas, resolver):
     """Las claves de los RIVALES del lado `nombre`: los otros lados de las filas donde juega él, para `juntos()`.
 
@@ -803,6 +854,28 @@ def procesar(batallas, num, fecha, servidor, participantes=None,
         for x, e in cambio.items():
             if e and not (x in _ys and _ys[x] == e):
                 avisos.append('JUNTOS: «%s» son %s (un equipo escrito sin «+»)' % (x, e))
+    # 👥 EN UN LADO, CADA INTEGRANTE ES OTRA PERSONA (01/12/2026, las pandillas de la T1). DUO STYLE 2 VS 2 (#602, DDS)
+    # escribe «VILCA Y DANU» en tres rondas, y desde que un alias unió DANU -> Vilca el lado es Vilca dos veces: Vilca
+    # cobra las dos partes. Y «Funk🇦🇷+Funk🇻🇪+gian🇦🇷» (#681, FFA) son dos Funk de dos países que la clave junta.
+    # Quién es cada uno no se adivina acá: se dice, y va a `Pendientes` («pelean en la misma batalla», como el alias
+    # que choca), con el lado entero para que se pueda decidir
+    _dos_veces = []
+    for b in batallas:
+        for c in ('ladoA', 'ladoB'):
+            ms = equipo(b.get(c)) if b.get(c) else []
+            if len(ms) < 2:
+                continue
+            # ⚠️ con el resolvedor de abajo y comparando la clave: el de arriba fija la grafía del evento con la primera
+            # que ve («una clave, una persona»), y preguntarle acá, antes de pagar, cambiaba qué grafía queda
+            qs = [_clave_p(_base_res(m) or '') for m in ms]
+            for q in sorted({q for q in qs if q and qs.count(q) > 1}):
+                k = (str(b.get(c)), q)
+                if k not in _dos_veces:
+                    _dos_veces.append(k)
+                    avisos.append('MISMO LADO: %s pelean en la misma batalla y del mismo lado («%s»), y los dos son %s: '
+                                  'son dos personas y una cobra por las dos'
+                                  % (' y '.join('«%s»' % m for m, x in zip(ms, qs) if x == q), b.get(c),
+                                     next(_base_res(m) for m, x in zip(ms, qs) if x == q)))
     # 🔑 R8 (Dlx, 13/10/2026, «Sí»): UNA BATALLA DE ALGUIEN CONTRA SÍ MISMO NO EXISTE: no paga ni es duelo. FVS UNDER
     # (#461) escribe a Mathias con las dos banderas —`[🇻🇪Mathias🇪🇸]`— y su final traía, además de «Mathias 🇪🇸 vs Rfran
     # 🇪🇸», una batalla «Mathias 🇪🇸 vs mathias 🇻🇪»: Mathhias contra Mathhias. Con ella no había campeón, Mathhias cobraba
@@ -1108,23 +1181,48 @@ def procesar(batallas, num, fecha, servidor, participantes=None,
     # las respuestas paguen lo mismo, y la pregunta se cierra sola (`decidir.R22`). Lo de Geoka sigue igual para el 1 contra
     # 1: ahí quien no sigue puede ser un nombre troll y se decide por persona. Cobra su parte —la ronda dividida por el
     # equipo, como la cobra el equipo que la perdió— y sólo quien no tiene ya un puesto
+    #
+    # 🏆 Y TAMBIÉN EL EQUIPO DE «también pasa:» (de la auditoría de los lectores del 20/11/2026, rama `claude/lectores-hoy`,
+    # traído con las pandillas el 01/12/2026). En un grupo donde pasan varios, el lector escribe de ganador sólo al PRIMERO
+    # que pasa y a los demás los anota en la nota (`llaves_a_entrada.TAMBIEN_PASA`): «triple (5 bandas, pasan 2); también
+    # pasa: ojos de tailandia🇹🇭+pichula🇦🇷». Esto leía sólo el ganador, así que el equipo que pasaba segundo no cobraba
+    # nunca. QCYO RAPEEN (#563, FFA, 02/11): PichulaMc pasó los octavos con Six y no siguió (le faltan 625). QCYO RAPEEN 12
+    # (#593, FFA, 08/11): «okam🇨🇷+GHV🇨🇷» pasó la clasificatoria, okam siguió y GHV quedó en 0 (le faltan 312). ⚠️ SÓLO
+    # LOS LADOS DE 2 O MÁS: el que pasa solo y no sigue es el 1 contra 1 de Geoka, y ahí se decide por persona. Y la nota
+    # se corta también en «·»: ahí empieza la ruta del evento (« · cuenta nueva, con su anuncio»), no un nombre
     for b in batallas:
-        g = str(b.get('ganador') or '').strip()
         puesto = COBRA.get(ronda_de(b.get('ronda')))
-        if not g or not puesto or (nadie and _clave_lado(g) in nadie):
+        if not puesto:
             continue
+        g = str(b.get('ganador') or '').strip()
+        tambien = [x.strip() for mq in re.finditer(r'también pasa\s*:\s*([^;|·]+)', str(b.get('notas') or ''), re.I)
+                   for x in mq.group(1).split(' / ')]
         pk = _pk(b)
-        ms = [m for m in (equipo(g) or []) if resolver(m) not in pk]
-        if len(equipo(g) or []) < 2 or not ms:
-            continue
-        cuota = (tab.get(puesto, 0) or _paga(b) or pago_fuera_de_escala(esc, puesto)) // len(ms)
-        for m in ms:
-            q = resolver(m)
-            if not q or q in res:
+        for lado in [g] + tambien:
+            if not lado or (nadie and _clave_lado(lado) in nadie):
                 continue
-            sumar(m, cuota, puesto)
-            if q in res:
-                res[q]['notas'] += 'Ganó en equipo y no siguió '
+            # ⚠️ el tamaño ANTES de resolver: el que pasa solo en la nota y no sigue no cobra, y preguntarle al
+            # resolvedor por él lo dejaría anotado como un nombre desconocido para `Pendientes`
+            eq = equipo(lado) or []
+            if len(eq) < 2:
+                continue
+            ms = [m for m in eq if resolver(m) not in pk]
+            if not ms:
+                continue
+            cuota = (tab.get(puesto, 0) or _paga(b) or pago_fuera_de_escala(esc, puesto)) // len(ms)
+            for m in ms:
+                q = resolver(m)
+                if not q or q in res:
+                    continue
+                # 👥 SÍ SIGUIÓ, ESCRITO DE OTRA FORMA (01/12/2026). La #701 (SGR) escribe «MOTOR V8 & BLOODY» en cuartos
+                # y «EL MOTOR V8 & BLOODY» en la semi y la final: el mismo equipo —el lector lo sigue—, pero «MOTOR V8» no
+                # tenía puesto y cobraba ADEMÁS sus cuartos como «ganó y no siguió». Si el equipo siguió entero en una
+                # ronda posterior, con este integrante escrito parecido, no es alguien que no siguió
+                if _siguio_con_otro_nombre(m, lado, b, batallas, resolver):
+                    continue
+                sumar(m, cuota, puesto)
+                if q in res:
+                    res[q]['notas'] += 'Ganó en equipo y no siguió '
 
     # 🔴 EL REVIVIDO: 50 % DE SU PUESTO FINAL + LA PRIMERA DERROTA ENTERA.
     # Guía de formatos de Dlx (23/09/2026, §3.7): «TORNEO DE PLAZAS — RBK
@@ -2076,6 +2174,92 @@ def _self_check():
        and _pf.get('Cid', ('', 0))[0] == 'Semifinal' and not any(p == 'Subcampeón' for p, _x in _pf.values())
        and not any('otro finalista' in k for k in _pf) and 'el otro finalista' not in _cf['sin_resolver'],
        '%s · %s' % (_pf, _cf['sin_resolver']))
+
+    # 🏆 y el equipo que pasa SEGUNDO, el de «también pasa:» (20/11/2026). QCYO RAPEEN (#563, FFA, 02/11): el triple de
+    #    octavos lo pasan Vandu —el ganador de la fila— y «Six + Pichula», que va en la nota; Six sigue y sale campeón,
+    #    Pichula no sigue y no tenía fila. Del otro grupo pasan 3 y el trío de la nota llega a la semi: no cobra dos veces
+    _tp = 'triple (5 bandas, pasan 2); también pasa: Six + Pichula'
+    _t3 = 'triple (4 bandas, pasan 3); también pasa: Uno + Tnor + Tam / Fami'
+    _l563 = [{'ronda': 'octavos', 'ladoA': 'Vandu', 'ladoB': 'Mats', 'ganador': 'Vandu', 'notas': _tp},
+             {'ronda': 'octavos', 'ladoA': 'Vandu', 'ladoB': 'Lvel', 'ganador': 'Vandu', 'notas': _tp},
+             {'ronda': 'octavos', 'ladoA': 'Ceros', 'ladoB': 'Ikon', 'ganador': 'Ceros', 'notas': _t3},
+             {'ronda': 'cuartos', 'ladoA': 'Six', 'ladoB': 'Lrs + Caliz', 'ganador': 'Six'},
+             {'ronda': 'cuartos', 'ladoA': 'Prai', 'ladoB': 'Fami + Ceros', 'ganador': 'Prai'},
+             {'ronda': 'semifinales', 'ladoA': 'Six', 'ladoB': 'Uno + Tnor + Tam', 'ganador': 'Six'},
+             {'ronda': 'semifinales', 'ladoA': 'Prai', 'ladoB': 'Vandu', 'ganador': 'Prai'},
+             {'ronda': 'final', 'ladoA': 'Six', 'ladoB': 'Prai', 'ganador': 'Six'}]
+    _p563, _ = _pp(_l563)
+    ok('#563: el equipo de «también pasa:» que no sigue cobra su parte de la ronda; el que siguió, lo suyo y nada más',
+       _p563.get('Pichula', {}).get('puntos') == t16['16+']['octavos'] // 2
+       and _p563.get('Pichula', {}).get('posicion') == ETIQUETA['octavos']
+       and 'Ganó en equipo y no siguió' in _p563.get('Pichula', {}).get('notas', '')
+       and _p563.get('Six', {}).get('puntos') == t16['16+']['campeon']
+       and _p563.get('Tnor', {}).get('posicion') == ETIQUETA['semifinal']
+       and 'no siguió' not in _p563.get('Tnor', {}).get('notas', '')
+       and _p563.get('Tnor', {}).get('puntos') == _p563.get('Uno', {}).get('puntos'), '%s' % _p563.get('Pichula'))
+    # QCYO RAPEEN 12 (#593, FFA, 08/11): de la clasificatoria —paga como dieciseisavos— pasan cuatro; «okam + GHV» va en
+    # la nota con dos de a uno. okam sigue y GHV no. Y el que pasa SOLO y no sigue no cobra: es el 1 contra 1 de Geoka
+    _tc = 'triple (6 bandas, pasan 4); también pasa: Okam + GHV / Mini / Solo'
+    _l593 = [{'ronda': 'clasificatorias', 'ladoA': 'Oasis', 'ladoB': 'Romeo', 'ganador': 'Oasis', 'notas': _tc},
+             {'ronda': 'clasificatorias', 'ladoA': 'Oasis', 'ladoB': 'Monet', 'ganador': 'Oasis', 'notas': _tc},
+             {'ronda': 'octavos', 'ladoA': 'Mco', 'ladoB': 'Okam', 'ganador': 'Mco'},
+             {'ronda': 'octavos', 'ladoA': 'Lvel', 'ladoB': 'Mini', 'ganador': 'Lvel'},
+             {'ronda': 'final', 'ladoA': 'Oasis', 'ladoB': 'Mco', 'ganador': 'Oasis'}]
+    _p593, _ = _pp(_l593)
+    ok('#593: GHV, que pasó la clasificatoria con okam y no siguió, cobra la mitad de 625; el que pasa solo, nada',
+       _p593.get('GHV', {}).get('puntos') == t16['16+']['r32'] // 2
+       and _p593.get('GHV', {}).get('posicion') == ETIQUETA['r32']
+       and _p593.get('Okam', {}).get('posicion') == ETIQUETA['octavos'] and 'Solo' not in _p593,
+       '%s · %s' % (_p593.get('GHV'), _p593.get('Solo')))
+    # ⚠️ y al que pasa solo no se le pregunta al resolvedor: si no está en la Lista, no va a `Pendientes` por esto
+    _con593 = {'Oasis', 'Romeo', 'Monet', 'Mco', 'Okam', 'Lvel', 'Mini', 'GHV'}
+
+    def _rf(x):
+        x = str(x or '').strip()
+        if x and x not in _con593:
+            _rf.fallo.add(x)
+        return x
+    _rf.fallo = set()
+    _e593f = procesar([dict(b) for b in _l593], num=593, fecha='08/11', servidor='FFA', participantes=29, tab=t16,
+                      mods=mods, resolver=_rf)
+    ok('… y el que pasa solo en la nota no queda en `Pendientes` como un nombre desconocido',
+       'Solo' not in _e593f['sin_resolver'] and not _e593f['sin_resolver'], '%s' % _e593f['sin_resolver'])
+    # y con los mismos filtros que el ganador: el pokemon de ese equipo no cobra ni divide
+    _p593k, _ = _pp([dict(b, notas=b['notas'].replace('Okam + GHV', 'Okam + GHV + Poke') + '; Pokemon: Poke')
+                     if b.get('notas') else b for b in _l593])
+    ok('… y el pokemon del equipo de la nota no cobra ni divide',
+       'Poke' not in _p593k and _p593k.get('GHV', {}).get('puntos') == t16['16+']['r32'] // 2,
+       '%s · %s' % (_p593k.get('GHV'), _p593k.get('Poke')))
+    # ⚠️ y con la ruta del evento pegada al final de cada nota, como la pega el lector cuando la llave es de una cuenta
+    #    nueva (`llaves_a_entrada.RUTA_CUENTA_NUEVA`): «…; también pasa: Okam + GHV / Mini / Solo · cuenta nueva, con su
+    #    anuncio». Sin cortar en «·» el que pasa solo era «Solo · cuenta nueva» + «con su anuncio», un equipo de dos
+    #    fantasmas que cobraba, y Okam y GHV dividían de más
+    _ruta = ' · cuenta nueva, con su anuncio'
+    _p593r, _ = _pp([dict(b, notas=(b.get('notas') or '') + _ruta) for b in _l593])
+    _fant = sorted(k for k in _p593r if '·' in k or 'anuncio' in k or 'cuenta' in k)
+    ok('#593 con « · cuenta nueva, con su anuncio» al final de la nota: ningún fantasma, y GHV sigue en la mitad de 625',
+       not _fant and _p593r.get('GHV', {}).get('puntos') == t16['16+']['r32'] // 2 and 'Solo' not in _p593r,
+       '%s · %s' % (_fant, _p593r.get('GHV')))
+
+    # 👥 LAS PANDILLAS DE LA T1 (01/12/2026). El `&` es un equipo (#703 DUPLAZO, #717, WOF): el campeón se reparte y no
+    #    es un duelo. El que siguió con otra grafía no cobra además «ganó y no siguió» (#701, «MOTOR V8» / «EL MOTOR
+    #    V8»). Y la misma persona dos veces en un lado se avisa como un alias que choca (#602, «Vilca, Vilca»)
+    _am = procesar([{'ronda': 'cuartos', 'ladoA': 'MOTOR V8 & 🇨🇴, Bloody', 'ladoB': 'Makmah, Mathias',
+                     'ganador': 'MOTOR V8 & 🇨🇴, Bloody'},
+                    {'ronda': 'cuartos', 'ladoA': 'R-flow & Panchok', 'ladoB': 'Nebu & Kixxy', 'ganador': 'R-flow & Panchok'},
+                    {'ronda': 'semifinales', 'ladoA': 'EL MOTOR V8 & 🇨🇴, Bloody', 'ladoB': 'R-flow & Panchok',
+                     'ganador': 'EL MOTOR V8 & 🇨🇴, Bloody'},
+                    {'ronda': 'final', 'ladoA': 'EL MOTOR V8 & 🇨🇴, Bloody', 'ladoB': 'Vilca + Vilca',
+                     'ganador': 'EL MOTOR V8 & 🇨🇴, Bloody'}],
+                   num=1, fecha='20/10', servidor='SGR', participantes=16, tab=t16, mods=mods, resolver=_yo)
+    _pa = {r['rapero']: (r['posicion'], r['puntos']) for r in _am['resultados']}
+    ok('👥 `&` reparte (R-flow y Panchok, la mitad de la semi cada uno) y no es duelo; «MOTOR V8» siguió como «EL '
+       'MOTOR V8» y no cobra aparte; «Vilca + Vilca» se avisa',
+       _pa.get('R-flow') == ('Semifinal', 2625) and _pa.get('Panchok') == ('Semifinal', 2625)
+       and _pa.get('Nebu', ('', 0))[1] == 1250 and _pa.get('EL MOTOR V8') == ('Campeón', 5000)
+       and 'MOTOR V8' not in _pa and not any(__import__('equipos').es_duelo(d.get('a'), d.get('b'), d.get('ganador')) for d in _am['duelos'])
+       and any(a.startswith('MISMO LADO:') and 'pelean en la misma batalla' in a for a in _am['avisos']),
+       '%s · %s' % (_pa, [a for a in _am['avisos'] if 'MISMO' in a]))
 
     mal = nonlocal_mal[0]
     print('')
