@@ -130,6 +130,9 @@
 .pf8{padding:0}
 .pf8-cover{position:relative;height:150px;background:color-mix(in srgb,var(--mo-c) 55%,#030304)}
 .pf8.con-fondo .pf8-cover{background:linear-gradient(0deg,rgba(3,3,4,.6),rgba(3,3,4,0) 55%),var(--pf-fondo) var(--pf-pos,center 35%)/cover no-repeat}
+/* 🔎 una imagen chica no se estira más de 1,5× (`usePortadaChica()` de perfil.jsx, 01/12/2026): a lo que da, sobre ella
+   misma oscurecida */
+.pf8.con-fondo.pf8-chica .pf8-cover{background:linear-gradient(0deg,rgba(3,3,4,.6),rgba(3,3,4,0) 55%),var(--pf-fondo) var(--pf-pos,center 35%)/var(--pf-tam) no-repeat,linear-gradient(rgba(3,3,4,.82),rgba(3,3,4,.82)),var(--pf-fondo) var(--pf-pos,center 35%)/cover no-repeat}
 /* 🎯 `--pf-pos`: dónde eligió que caiga su portada (28/11/2026, `posDe()` de fondos.js); sin elegir, la de siempre */
 .pf8-cab{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"carta acc" "tx tx" "bar bar" "qe qe";gap:12px 14px;
   padding:0 16px 20px;margin-top:-60px}

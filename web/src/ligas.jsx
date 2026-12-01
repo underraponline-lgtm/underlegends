@@ -790,10 +790,13 @@ const Tag3 = ({ k }) => <span className={'lq3-tag k3-' + k}>{EST3[k]}</span>;
 const fondo3 = (L) => L.fl || escenaDe(L.sv) || '';
 const desde3 = (liga, t) => (t ? liga.cuando(t) : '');
 // la carta de liga de alguien (o su cara), para el cara a cara y el campeón
-function Carta3({ liga, L, raw, h, cls = '' }) {
+// 🔎 `ancho`: donde se dibuja grande (el rey de las ligas, ~210 px), la chica de 300 px no alcanza en una pantalla 2x
+// (medido el 01/12/2026: 0,71): va con la grande en el `srcSet` y el navegador elige por la densidad
+function Carta3({ liga, L, raw, h, cls = '', ancho = 0 }) {
   const k = h.kDe(raw);
   const u = k ? cartaLiga(liga, L.id, k) : '';
-  return u ? <img className={'lq3-carta ' + cls} src={u} alt={'Carta de liga de ' + limpio(raw)} loading="lazy" decoding="async" />
+  const ss = u && ancho ? u + ' 300w, ' + cartaLiga(liga, L.id, k, true) + ' 776w' : undefined;
+  return u ? <img className={'lq3-carta ' + cls} src={u} srcSet={ss} sizes={ss ? ancho + 'px' : undefined} alt={'Carta de liga de ' + limpio(raw)} loading="lazy" decoding="async" />
     : <span className={'lq3-sinc ' + cls}>{h.cara(raw, 'cara lq3-sinc-c')}</span>;
 }
 // 📈 la carrera del 1.º y el 2.º fecha a fecha (de las fechas del detalle): los puntos acumulados, directa 3, réplica 2 y 1
@@ -996,7 +999,7 @@ function Numeros3({ liga, ls, hs, det, est, top }) {
         <div className="lq3-rey">
           <p className="lq3-rey-t"><b>El que más gana en las ligas</b><small>y los que mandan en cada una</small></p>
           <span className="lq3-lados">{vivas.slice(0, 3).map(lider)}</span>
-          <span className="lq3-rey-c"><Carta3 liga={liga} L={rey.L} raw={rey.raw} h={hs[rey.L.id]} /><b>{hs[rey.L.id].ak(rey.raw)}</b><small>{rey.g} ganadas de {rey.j}</small></span>
+          <span className="lq3-rey-c"><Carta3 liga={liga} L={rey.L} raw={rey.raw} h={hs[rey.L.id]} ancho={210} /><b>{hs[rey.L.id].ak(rey.raw)}</b><small>{rey.g} ganadas de {rey.j}</small></span>
           <span className="lq3-lados">{vivas.slice(3, 6).map(lider)}</span>
         </div>
       ) : null}

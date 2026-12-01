@@ -38,6 +38,7 @@ import { QuienEsMods } from './mods_perfil.jsx';
 import { TeEspera } from './te_espera.jsx';
 import CSS_PAGINA from './css/perfil.css?inline';
 import { usarCss } from './css.js';
+import { TOPE_FOTO } from './tope_foto.js';
 import { bajarGlobal } from './global_datos.js';
 
 // 🎨 su CSS, con su pedazo (web/src/css/perfil.css)
@@ -432,6 +433,37 @@ function NumerosB({ liga, f, q }) {
   );
 }
 
+// 🔎 LA PORTADA NO SE ESTIRA MÁS DE 1,5× (01/12/2026, Dlx con la portada de un perfil: «asegúrate que todo esté en máxima
+// calidad… acá no lo está»). La portada va a todo el ancho y recorta «cover»: a 1333 px en una pantalla 2x pide 2666 px de
+// imagen. Si la imagen que subió es más chica que eso dividido 1,5 (`TOPE_FOTO`), se dibuja a lo que da —centrada y
+// donde la puso (`--pf-pos`)— sobre ella misma oscurecida, en vez de inflarla. Sólo con su propia imagen: las escenas y
+// las banderas son de la página y miden lo que miden. Las de antes del 01/12 se subieron estiradas a 2400 y no se
+// pueden detectar: se arreglan subiéndolas de nuevo
+function usePortadaChica(bg, ref) {
+  const [tam, setTam] = useState('');
+  const u = (/^url\("(https:\/\/pub-[a-z0-9]+\.r2\.dev\/fondos\/[a-f0-9]{24}\.(?:webp|jpg|png))"\)$/.exec(bg || '') || [])[1] || '';
+  useEffect(() => {
+    setTam('');
+    const el = ref.current;
+    if (!u || !el || typeof ResizeObserver === 'undefined') return undefined;
+    let nw = 0;
+    const medir = () => {
+      const r = el.getBoundingClientRect();
+      if (!nw || !r.width || !el.offsetWidth) return;
+      const pide = r.width * (window.devicePixelRatio || 1);
+      // el ancho que da la imagen a 1,5×, en píxeles CSS de la portada (`r.width / offsetWidth` es el zoom de `.app`)
+      setTam(nw * TOPE_FOTO < pide ? Math.round((el.offsetWidth * nw * TOPE_FOTO) / pide) + 'px auto' : '');
+    };
+    const im = new Image();
+    im.onload = () => { nw = im.naturalWidth; medir(); };
+    im.src = u;
+    const ro = new ResizeObserver(medir);
+    ro.observe(el);
+    return () => { ro.disconnect(); im.onload = null; };
+  }, [u, ref]);
+  return tam;
+}
+
 function Cabeza({ liga, f, k, p, e, dc, esYo, onEmblemas, ems, numeros, ex }) {
   // ⭐ con la lista ENTERA (`liga.sigo`, 18/11/2026): `liga.sigue` va filtrada por las 200 filas de la tabla, así que a los
   // de fuera el botón les decía siempre «Seguir» y tocarlo te sacaba (`alternarSigo()` mira la lista de verdad)
@@ -462,6 +494,8 @@ function Cabeza({ liga, f, k, p, e, dc, esYo, onEmblemas, ems, numeros, ex }) {
   // 🖼️ lo que eligió para «Tu perfil» en Tus fondos (17/11/2026): su imagen, su bandera o su servidor; en automático, la
   // imagen si la quiere en su perfil, como siempre
   const fondoPf = fondoEn(fo, 'perfil', { cc: f && f.cc, sv: svE || (f && f.sv) });
+  const portadaRef = useRef(null);
+  const tamPf = usePortadaChica(fondoPf, portadaRef);
   const [qe, setQe] = useState('');
   const [aviso, setAviso] = useState('');
   const [rep, setRep] = useState(false);
@@ -489,9 +523,9 @@ function Cabeza({ liga, f, k, p, e, dc, esYo, onEmblemas, ems, numeros, ex }) {
   const frase = fr ? <q className="pf8-frase">{fr}</q> : null;
   return (
     <>
-    <div className={'escena pf8' + (fondoPf ? ' con-fondo' : '')} style={{ '--mo-c': (sv && sv.color) || '#E41373', '--mo-o': 0.85, '--mo-c2': '#29B298', ...silueta(sv && svE, sv && sv.color), ...(fondoPf ? { '--pf-fondo': fondoPf } : {}), ...(fondoPf && posDe(fo) ? { '--pf-pos': posDe(fo) } : {}) }}>
+    <div className={'escena pf8' + (fondoPf ? ' con-fondo' : '') + (tamPf ? ' pf8-chica' : '')} style={{ '--mo-c': (sv && sv.color) || '#E41373', '--mo-o': 0.85, '--mo-c2': '#29B298', ...silueta(sv && svE, sv && sv.color), ...(fondoPf ? { '--pf-fondo': fondoPf } : {}), ...(fondoPf && posDe(fo) ? { '--pf-pos': posDe(fo) } : {}), ...(tamPf ? { '--pf-tam': tamPf } : {}) }}>
       {/* 🛍️ la portada y lo del perfil que se puso en la Tienda (tanda 3, puesto.js): el fondo detrás, los stickers y la entrada encima */}
-      <div className="pf8-cover"><FondoT k={k} lugar="perfil" /><CapaPerfilT k={k} foto={liga.avUrl(k, 256) || ''} n={limpio(f.n)} /></div>
+      <div className="pf8-cover" ref={portadaRef}><FondoT k={k} lugar="perfil" /><CapaPerfilT k={k} foto={liga.avUrl(k, 256) || ''} n={limpio(f.n)} /></div>
       <MenuMas liga={liga} f={f} k={k} esYo={esYo} dc={dc} onEmblemas={() => onEmblemas('')} onReportar={() => setRep(true)} onAjustes={() => setAj(true)} />
       <section className="pf8-cab">
         {/* 👤 SU FOTO, EN UN CÍRCULO, en vez de la carta (Dlx, 21/10/2026: «en vez de la tarjeta que sea la foto elegida en

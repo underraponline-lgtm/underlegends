@@ -6,8 +6,13 @@
  * 🛡️ El canvas no copia los metadatos: la ubicación de una foto del celular no viaja (ver `tieneMetadatos()` en avisos.js).
  * 🤖 `sinWebp` (23/11/2026): PNG, y si no entra, JPG. Es para lo que va a Discord —la foto y el banner del bot en cada
  * servidor—, que sólo acepta esos dos; el PNG primero porque un logo con transparencia en JPG queda sobre negro.
+ * 🔎 `sinAgrandar` (01/12/2026, Dlx: «asegúrate que todo esté en máxima calidad… acá no lo está», con la portada de un
+ * perfil): una imagen más chica que `AN`×`AL` se guarda a SU tamaño, con la misma forma, en vez de estirarla. Estirarla
+ * no agrega detalle (los fondos de 2400 px de Luck y de LilDrako tienen el detalle de uno de ~1000: medido achicándolos a
+ * la mitad y volviéndolos a agrandar, cambian menos de 1 de 255) y le escondía a la página cuánto mide de verdad, que es
+ * lo que necesita para no estirarla de más (`usePortadaChica()` de perfil.jsx).
  */
-export async function achicar(archivo, AN, AL, TOPE, sinWebp = false) {
+export async function achicar(archivo, AN, AL, TOPE, sinWebp = false, sinAgrandar = false) {
   const url = URL.createObjectURL(archivo);
   try {
     // ⚠️ con un Error con texto (18/11/2026): `onerror` rechazaba con el Event del <img>, que no trae `.message`, y con una
@@ -20,6 +25,11 @@ export async function achicar(archivo, AN, AL, TOPE, sinWebp = false) {
     // 🔎 cuánto medía la imagen de verdad, para avisar si es más chica de lo que se va a mostrar (Dlx, 12/11/2026: «el fondo
     // no se ve en HD»)
     const origen = { w: img.naturalWidth, h: img.naturalHeight };
+    if (sinAgrandar) {
+      // lo que entra del original con la forma pedida («cover»): si mide menos que el cuadro, el cuadro baja a eso
+      const anchoUtil = Math.min(img.naturalWidth, (img.naturalHeight * AN) / AL);
+      if (anchoUtil < AN) { AL = Math.max(1, Math.round((anchoUtil * AL) / AN)); AN = Math.max(1, Math.round(anchoUtil)); }
+    }
     // 📏 si a ese tamaño no entra en el tope ni con la calidad más baja (una foto con mucho grano), se prueba más chica: el
     // 83 % y el 67 %. Medido: un fondo dibujado de 2400×960 pesa 246 KB a 0.92; ruido puro no entra ni a 0.5 (887 KB)
     for (const f of [1, 0.83, 0.67]) {

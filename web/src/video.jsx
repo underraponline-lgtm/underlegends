@@ -22,13 +22,20 @@ const chicos = () => { try { return JSON.parse(localStorage.getItem(CHICOS) || '
 const anotarChico = (vid) => {
   try { const xs = chicos().filter((x) => x !== vid); xs.push(vid); localStorage.setItem(CHICOS, JSON.stringify(xs.slice(-200))); } catch (e) { /* sin almacenamiento */ }
 };
+// 🔎 sin la de 1280 (`hq720`), la de 640 (`sddefault`) antes que la de 480 (`hqdefault`), 01/12/2026: medido en Publicaciones,
+// una miniatura de 283 px con la de 480 quedaba en 0,85 en una pantalla 2x. Las dos tienen franjas negras arriba y abajo
+// (son 4:3) y el recorte las saca: la de 640 trae 640×360 de video y la de 480, 480×270
 export function Miniatura({ vid, cls }) {
   const chico = chicos().includes(vid);
   const atras = (im) => {
-    if (!im.dataset.atras) { im.dataset.atras = '1'; anotarChico(vid); im.src = 'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg'; }
+    const paso = im.dataset.atras || '';
+    if (!paso) anotarChico(vid);
+    if (paso === '2') return;
+    im.dataset.atras = paso ? '2' : '1';
+    im.src = 'https://i.ytimg.com/vi/' + vid + (paso ? '/hqdefault.jpg' : '/sddefault.jpg');
   };
   return (
-    <img className={cls} alt="" src={'https://i.ytimg.com/vi/' + vid + (chico ? '/hqdefault.jpg' : '/hq720.jpg')} loading="lazy" decoding="async" data-atras={chico ? '1' : undefined}
+    <img className={cls} alt="" src={'https://i.ytimg.com/vi/' + vid + (chico ? '/sddefault.jpg' : '/hq720.jpg')} loading="lazy" decoding="async" data-atras={chico ? '1' : undefined}
       onLoad={(e) => { if (e.currentTarget.naturalWidth <= 120) atras(e.currentTarget); }}
       onError={(e) => atras(e.currentTarget)} />
   );

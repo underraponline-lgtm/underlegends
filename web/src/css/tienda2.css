@@ -188,6 +188,9 @@
 .tn-cartel-cara{display:grid;place-items:center;width:100%;aspect-ratio:1;margin:12px 0;overflow:hidden;background:#2A2A30;color:#F6F6F4;font:900 72px/1 Archivo,sans-serif}
 .tn-cartel-cara img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2)}
 .tn-cartel-cara .ct-in{position:relative;display:block;width:100%;height:100%}
+/* 🔎 una foto chica no se estira más de 1,5× (tope_foto.js, 01/12/2026): queda como una foto pegada en el papel del cartel */
+.tn-cartel-cara:has(img[data-tope]){background:transparent}
+.tn-cartel-cara img[data-tope]{box-shadow:0 0 0 4px var(--tinta)}
 .tn-cartel-n{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;max-width:100%;font:900 30px/1 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase}
 .tn-cartel-n .tn-flag{flex:none}
 .tn-cartel-v{display:block;margin-top:8px;font:800 52px/.9 "Barlow Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}

@@ -17,7 +17,7 @@
 import { useRef, useState } from 'react';
 import { limpio, mult, num, quienMira, siglaDe, utc } from './liga.js';
 import { seguirSv, useSvsSigo } from './svs_sigo.js';
-import { Algunos, Bandera, Cara, Compartir, Ico, Poster, Sec, aDiscord, accion, enlace, nombrePais, silueta, usePerfiles } from './piezas.jsx';
+import { Algunos, Bandera, Cara, Compartir, Ico, Poster, Sec, aDiscord, accion, banderaSrcSet, enlace, nombrePais, silueta, usePerfiles } from './piezas.jsx';
 import { McPersona } from './medio.jsx';
 import { CrewCirculo } from './arriba.jsx';
 import { crewViva, useCrews } from './crews.js';
@@ -501,7 +501,8 @@ export function PaginaPais({ liga, cc: cc0 }) {
     <>
       {/* el puesto va en la tira y no también en el cartel; la gente, en «Toda su gente» y en el índice */}
       <Portada forma="bandera" color="#E41373" nombre={nom}
-        emblema={<img alt={'La bandera de ' + nom} src={'/banderas/g/' + cc + '.webp'} />}
+        // 🔎 la de 240 px se dibuja acá a 168 (0,74 en una pantalla 2x): con la de 1280 en el `srcSet` (01/12/2026)
+        emblema={<img alt={'La bandera de ' + nom} src={'/banderas/g/' + cc + '.webp'} srcSet={banderaSrcSet(cc)} sizes="168px" />}
         acciones={<Compartir cls="btn borde" url={enlace('#/pais/' + cc)} texto={nom + ' en la Liga Global'} />}
         // el «de 21» en chico (revisión 22/11/2026): a 390, «#11 de» y el «21» solo en el renglón de abajo
         numeros={[['PUESTO', P ? <>#{i + 1}<small className="ent-de"> de {ps.length}</small></> : '—', 'dest'], ['PUNTOS', num(pts || 0)],

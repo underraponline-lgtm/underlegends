@@ -7,6 +7,7 @@ import * as RQ from './requisitos.js';
 import { usePases } from './pase.js';
 import { ConMarco } from './marcos.jsx';
 import { ConEfecto, capaCara, nombreTienda, tieneAro, usePuesto } from './puesto.js';
+import { topeFoto } from './tope_foto.js';
 
 const TRAZOS = {
   // 💬 el globo de los comentarios (13/11/2026, «Lo último»)
@@ -358,6 +359,11 @@ export function Compartir({ url, texto, titulo = 'Liga Global', cls = 'btn borde
   );
 }
 
+// 🔎 la bandera en grande (01/12/2026): la de 240 px y la de 1280 (`/banderas/xl/`), para un `srcSet`; el navegador baja la
+// grande sólo donde hace falta. Emiratos y Noruega no tienen la de 1280: sólo la chica
+const SIN_XL = new Set(['ae', 'no']);
+export const banderaSrcSet = (cc) => (cc && !SIN_XL.has(cc) ? '/banderas/g/' + cc + '.webp 240w, /banderas/xl/' + cc + '.webp 1280w' : undefined);
+
 export function Bandera({ cc, cls = 'r-flag' }) {
   const [mal, setMal] = useState(null);
   if (!cc || mal === cc) return null;
@@ -381,7 +387,9 @@ export function Cara({ liga, k, nombre, cls = 'cara', lazy = false, grande = fal
   // `con-aro`: el aro de la Tienda reemplaza al dorado del premium (no van dos anillos)
   const cl = capaT ? cls + ' con-tienda' + (tieneAro(P) ? ' con-aro' : '') : cls;
   const envuelve = (x) => (capaT ? <span className="ct-in">{x}{capaT}</span> : x);
-  if (src && mal !== src) return <span className={cl} data-fk={k || undefined}>{envuelve(<img alt="" src={src} loading={lazy ? 'lazy' : undefined} decoding={lazy ? 'async' : undefined} onError={() => setMal(src)} />)}</span>;
+  // 🔎 `grande`: si la foto es más chica de lo que se dibuja (casi todas las de Discord miden 256), no se estira más de
+  // 1,5×: se dibuja más chica adentro de su lugar (tope_foto.js, 01/12/2026)
+  if (src && mal !== src) return <span className={cl} data-fk={k || undefined}>{envuelve(<img alt="" src={src} loading={lazy ? 'lazy' : undefined} decoding={lazy ? 'async' : undefined} onError={() => setMal(src)} onLoad={grande ? topeFoto : undefined} />)}</span>;
   if (sinFoto) return <span className={cl + ' sil'} data-fk={k || undefined}>{envuelve(<img alt="" src={sinFoto} loading={lazy ? 'lazy' : undefined} decoding="async" />)}</span>;
   return <span className={cl + ' ini'} data-fk={k || undefined}>{envuelve((limpio(nombre).slice(0, 1) || '?').toUpperCase())}</span>;
 }
@@ -477,7 +485,12 @@ export function Carta({ liga, k, cual = 'temporada', cls = 'ci', abre = true, ma
   // en producción unas horas del 19/10/2026 (Dlx: «mirá cómo quedó esta parte»: Lo último y Los que mandan)
   useLayoutEffect(() => {
     if (ancho || !ref.current) return;
-    const w = ref.current.getBoundingClientRect().width;
+    // 🔎 (01/12/2026) también por el ALTO y sin transformaciones: una carta que se dimensiona por su alto (las de
+    // Publicaciones, `height:100%; width:auto`) mide casi 0 de ancho sin imagen, y una que entra con una animación de
+    // escala mide de menos; las dos se llevaban la chica y se dibujaban a 182 px (0,82 en una pantalla 2x). El alto por
+    // 0,75 (la carta más ancha, País, es 924×1230) estima de más antes que de menos
+    const el = ref.current, r = el.getBoundingClientRect();
+    const w = Math.max(r.width, el.offsetWidth || 0, (r.height || 0) * 0.75, (el.offsetHeight || 0) * 0.75);
     setAncho(w > 0 ? w * Math.max(1, window.devicePixelRatio || 1) : -1);
   }, [ancho, src0]);
   if (!src0 || fallas > 1) return <SinCarta liga={liga} k={k} nombre={f ? f.n : (liga.nombreDe ? liga.nombreDe(k, nombre) : nombre || k)} cc={f ? f.cc : ''} cls={cls} cual={cual} />;

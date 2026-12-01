@@ -433,9 +433,14 @@ export const DosCol = ({ a, b }) => <div className="cpc-2c"><div>{a}</div><div>{
 // achica acá antes de mandarla: recortada al centro, en webp, bajo los 600 KB (ver `fondo()` en avisos.js) ──
 // 🔎 2400×960 desde el 12/11/2026 (Dlx: «el fondo no se ve en HD»): con 1600×640 la cabecera del perfil, a 1850 px de
 // ancho y en una pantalla de alta densidad, la estiraba más del doble. El tope del Worker (600 KB) no cambia: entra igual
-const FONDO_W = 2400, FONDO_H = 960, FONDO_TOPE = 600 * 1024;
+// 🔎 2560×1024 y SIN AGRANDAR desde el 01/12/2026 (Dlx, con la portada de un perfil: «asegúrate que todo esté en máxima
+// calidad… acá no lo está»). La portada va a todo el ancho: a 1333 px en una pantalla 2x pide 2666, y 2400 quedaba en 0,90.
+// Y una imagen chica ya no se estira a 2400 al subirla (`sinAgrandar` de imagen.js): se guarda a su tamaño, así la
+// página sabe cuánto mide y no la agranda de más (`usePortadaChica()` de perfil.jsx). El tope del Worker (600 KB) no
+// cambia: si no entra, `achicar()` baja la calidad y después el tamaño
+const FONDO_W = 2560, FONDO_H = 1024, FONDO_TOPE = 600 * 1024;
 
-const achicar = (archivo, AN = FONDO_W, AL = FONDO_H, TOPE = FONDO_TOPE) => achicarImagen(archivo, AN, AL, TOPE);
+const achicar = (archivo, AN = FONDO_W, AL = FONDO_H, TOPE = FONDO_TOPE) => achicarImagen(archivo, AN, AL, TOPE, false, AN === FONDO_W && AL === FONDO_H);
 // 🧩 también los usa la pestaña Perfil del Inventario («el probador», perfil_inv.jsx)
 export { achicar as achicarFondo, FONDO_W, FONDO_H };
 
