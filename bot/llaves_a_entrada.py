@@ -1280,8 +1280,8 @@ ESPERAN_A_DLX = {
         'escala). «Sí cuenta» = así'),
     ('LLAVES PARA LA DISCORD STYLE 17', 'DDS', '23/10'): (
         'la batalla «CARLOS vs MARTINES» a la que contestaste «Nadie siguió» el 14/11 (como una semifinal) está debajo de '
-        '«••• TERCER LUGAR •••»: la lectura nueva la lee como el tercer puesto, y MARTINES —que en esa llave sólo juega '
-        'ahí; MARTINEZ (MaYeuTyK) jugó las semis— deja de cobrar 5.250. ¿MARTINES es MARTINEZ? «Sí cuenta» = así'),
+        '«••• TERCER LUGAR •••»: la lectura nueva la lee como el tercer puesto, y MARTINES (que en esa llave sólo juega '
+        'ahí; MARTINEZ, que es MaYeuTyK, jugó las semis) deja de cobrar 5.250. ¿MARTINES es MARTINEZ? «Sí cuenta» = así'),
 }
 #: el origen de esa pregunta en `Pendientes`. ⚠️ Sin «llaves»: con «llaves», ✅ Decidir la lee como una llave retenida
 ORIGEN_ESPERA = 'lector: espera a Dlx'
