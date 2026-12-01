@@ -344,9 +344,9 @@
    "servidor": "0e8f51b25221:1c2630476696:055f77"
   },
   "DLX": {
-   "competitivo": "23e0887a6980:c17e72b5a3e0",
+   "competitivo": "a2fc61ad539e:c17e72b5a3e0",
    "pais": "6925698e9149:041084b8779f",
-   "servidor": "8544f5844fdb:1c2630476696:132451",
+   "servidor": "7c2cdb9345b5:1c2630476696:132451",
    "temporada": "a19d457de462:775cafa61376"
   },
   "DNK": {},
@@ -961,9 +961,9 @@
    "temporada": "39c77944b7a8:775cafa61376"
   },
   "Krish": {
-   "competitivo": "34b9b2fdaf0e:c17e72b5a3e0",
+   "competitivo": "0536bd6ab9bd:c17e72b5a3e0",
    "pais": "cb492a32eee9:041084b8779f",
-   "servidor": "ef560f3a96a9:1c2630476696:2ea58b",
+   "servidor": "3598eb2d6619:1c2630476696:2ea58b",
    "temporada": "c3df98048f56:775cafa61376"
   },
   "Krozakeo": {
@@ -1195,9 +1195,9 @@
   },
   "Malva": {},
   "Marcos": {
-   "competitivo": "8c92e13a2932:c17e72b5a3e0",
-   "pais": "7731303c200b:041084b8779f",
-   "servidor": "8dc5a5a3473a:1c2630476696:bcd566",
+   "competitivo": "1eba52478a3f:c17e72b5a3e0",
+   "pais": "79789c326730:041084b8779f",
+   "servidor": "aa288acb0324:1c2630476696:bcd566",
    "temporada": "b5aafb64d0b7:775cafa61376"
   },
   "Masino": {
@@ -1678,9 +1678,9 @@
    "servidor": "0b43c108cb74:1c2630476696:c82496"
   },
   "SONIC_DORADITO": {
-   "competitivo": "96bd633cad15:c17e72b5a3e0",
+   "competitivo": "84dc6c47066f:c17e72b5a3e0",
    "pais": "cf89def7f1e5:041084b8779f",
-   "servidor": "9b958aef0d31:1c2630476696:24d71d",
+   "servidor": "0bb3261a87e7:1c2630476696:24d71d",
    "temporada": "d957d57ee616:775cafa61376"
   },
   "SPD": {
@@ -1873,9 +1873,9 @@
    "servidor": "46f3d0a2d16c:1c2630476696:980594"
   },
   "Tmax Turbo [PN]": {
-   "competitivo": "e5490ff41f4b:c17e72b5a3e0",
+   "competitivo": "f7a6a05c77a2:c17e72b5a3e0",
    "pais": "aff19306bece:041084b8779f",
-   "servidor": "01fa56709852:1c2630476696:6203c7",
+   "servidor": "65092794d906:1c2630476696:6203c7",
    "temporada": "579b26440bab:775cafa61376"
   },
   "Tole Lirica": {
@@ -2275,5 +2275,5 @@
    "servidor": "7f8885a35a6d:1c2630476696:71cf5a"
   }
  },
- "cuando": "2026-12-01T20:19:45+00:00"
+ "cuando": "2026-12-01T20:47:22+00:00"
 }
