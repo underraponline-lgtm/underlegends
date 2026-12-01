@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-01T18:25:21+00:00",
+ "cuando": "2026-12-01T18:55:57+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -7500,7 +7500,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "Fin",
+   "autor": "AFinPapá",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
@@ -7760,7 +7760,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "Fin",
+   "autor": "AFinPapá",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
@@ -8454,6 +8454,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "SGR",
+   "canal": "【📌】Anuncios",
+   "tit": "QUIERO QUE TODO EL MUNDO VAYA A ESTA HISTORIA DE INSTAGRAM A VOTAR POR Akkah PR.",
+   "tx": "_¡🇵🇷 Akkah PR (Heat) cuenta con nuestro apoyo! Vamo’ Vamo’ Vamo’._",
+   "cuando": "2026-12-01T18:37:03",
+   "msg_id": "1577393109036171295",
+   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1577393109036171295"
+  },
+  {
    "servidor": "FRZ",
    "canal": "➣「📩」anuncios",
    "tit": "Micro D'Or 2026 🔱",
@@ -8524,15 +8533,6 @@
    "cuando": "2026-11-30T00:05:47",
    "msg_id": "1576751061409210562",
    "link": "https://discord.com/channels/1074328197400887388/1081721420373041264/1576751061409210562"
-  },
-  {
-   "servidor": "SGR",
-   "canal": "【📌】Anuncios",
-   "tit": "_Tras finalizar la primera edición de las competencias ALL STAR ⭐️; 4 freestylers que part",
-   "tx": "🇦🇷 BISHOP & 🇨🇱 APERTICKS vs 🇵🇷 SADIK & 🇵🇷 RÖDAS — ESTRELLAS & ARTISTAS — EXHIBICIÓN La próxima edición de las competencias ALL STAR ⭐️ vendrá con más sorpresas. Asegúrense de anotarse a estas competencias ya que, indepen",
-   "cuando": "2026-11-30T00:03:16",
-   "msg_id": "1576750429377662984",
-   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1576750429377662984"
   },
   {
    "servidor": "FDS",

@@ -989,7 +989,7 @@
    "n": 698,
    "sv": "CH",
    "vence": "2026-12-01T18:43:42+00:00",
-   "vencido": false
+   "vencido": true
   },
   "DELIRANTE": {
    "avisado": "2026-11-26",
@@ -1002,7 +1002,7 @@
    "n": 698,
    "sv": "CH",
    "vence": "2026-12-01T18:43:42+00:00",
-   "vencido": false
+   "vencido": true
   },
   "DIANA": {
    "avisado": "2026-11-30",
