@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-01T21:06:51+00:00",
+ "cuando": "2026-12-01T21:25:54+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8695,6 +8695,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "guanche🇮🇨 🇪🇦",
+   "quien": "widervarox_07462",
+   "discord_id": "1400844754308042812",
+   "msg_id": "1577431324782895221",
+   "cuando": "2026-12-01T21:08:55"
+  },
   {
    "servidor": "ACAD",
    "canal": "📝┇inscripciones-1",
@@ -44685,15 +44694,6 @@
    "discord_id": "1448692821170061374",
    "msg_id": "1564770284999942155",
    "cuando": "2026-10-27T22:38:27"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Carlos",
-   "quien": "carlosss.mc23",
-   "discord_id": "958103803616444528",
-   "msg_id": "1564770234383212697",
-   "cuando": "2026-10-27T22:38:15"
   }
  ]
 }
