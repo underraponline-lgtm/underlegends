@@ -7393,27 +7393,30 @@ def _self_check():
     _i_nx = integrantes_inscritos('Nxuz + tayo', 'DDS', inscripciones=[{'servidor': 'DDS', 'texto': '(Nxuz + tayo)🇵🇪'}])
     # ➖ LA PAREJA ESCRITA CON GUION (19/11/2026). #492 (LA ISLA DE OKINAWA V.2, FFA, 19/10): «223🇦🇹-LIBERIA🇦🇪» —«223»
     # es Six en FFA (`por_servidor`)— perdió la semi con Andres + Tam y quedaba «Sin integrantes». La llave, rehecha con
-    # las batallas de `datos/llaves_t1.json` (el texto ya no está en la lectura guardada)
+    # las batallas de `datos/llaves_t1.json` (el texto ya no está en la lectura guardada).
+    # 🔀 JUNTADO CON MAIN EL 01/12/2026: desde «PANCHOK-DLX-MAURO» (a604e6332) la LECTURA ya parte el guion de una ronda
+    # de equipos (`escuchar._equipos_con_guiones()`), así que la fila llega «223🇦🇹 + LIBERIA🇦🇪» y no como un equipo con
+    # nombre. Manda esa regla, que es la más nueva y la medida: `integrantes_por_guion()` queda de respaldo para el
+    # equipo con nombre que la lectura deja entero. Las filas de estos casos son las que lee hoy `rondas_de()`
     _t492 = ('# CUARTOS\n[Snow + Velatz] VS [Luz + Dyzz] VS [Makmah + Molusco]\n'
              '[Andres + Tam] VS [Millonari-O + Zaik 🇪🇸] VS [DarnBless + Under] VS [Tenor + Provenza]\n'
              '[223🇦🇹-LIBERIA🇦🇪] VS [Drexx + Adriagner] VS [PichulaMc + Delux] VS [Calíz + VALLES-T]\n'
              '# SEMIFINALES\n[Snow + PichulaMc] VS [NC + Snake]\n[Andres + Tam] VS [223🇦🇹-LIBERIA🇦🇪]\n'
              '# FINAL\n[Snow + PichulaMc] VS [Andres + Tam]\n')
 
-    def _f492():
+    def _semi492(t):
+        return [r for r in E.rondas_de(t) if r[0] == 'SEMIFINALES'][0][1][1][1]
+
+    def _f492(t=_t492):
         return [{'evento': 'LA ISLA DE OKINAWA V.2', 'servidor': 'FFA', 'fecha': '19/10', 'ronda': 'semifinales',
-                 'ladoA': 'Andres + Tam', 'ladoB': '223🇦🇹-LIBERIA🇦🇪', 'ganador': 'Andres + Tam', 'notas': ''}]
+                 'ladoA': 'Andres + Tam', 'ladoB': _semi492(t), 'ganador': 'Andres + Tam', 'notas': ''}]
     _e492, _e492_i = marcar_equipos(_f492(), [_t492], cuando='2026-10-19T23:00:00+00:00', inscripciones=[],
                                     decidir=_nada)
     _e492 = otro_en_servidor(_e492, 'FFA')
-    # … y si Liberia juega además en otro lado de la llave, no se adivina (la misma regla que la inscripción)
-    _e492o, _e492o_i = marcar_equipos(_f492(), [_t492.replace('[Luz + Dyzz]', '[Liberia + Dyzz]')],
-                                      cuando='2026-10-19T23:00:00+00:00', inscripciones=[], decidir=_nada)
-    # … y TRES piezas que son alguien en un 2v2 no son la pareja: el tamaño del formato manda (20/11/2026). Con Konan y
-    # Axinu, que no juegan en otro lado de esa llave: con Snow y Dyzz, que sí, lo frenaba igual la regla del otro lado
-    _e492t, _e492t_i = marcar_equipos(
-        [dict(_f492()[0], ladoB='Liberia-Konan-Axinu')], [_t492.replace('223🇦🇹-LIBERIA🇦🇪', 'Liberia-Konan-Axinu')],
-        cuando='2026-10-19T23:00:00+00:00', inscripciones=[], decidir=_nada)
+    # … y aunque Liberia juegue además en otro lado de la llave, o la pareja sea de TRES en un 2v2, la lectura la parte
+    # igual: es la regla de main (cada pieza un nombre y la ronda de equipos), y la que se queda
+    _t492o = _t492.replace('[Luz + Dyzz]', '[Liberia + Dyzz]')
+    _t492t = _t492.replace('223🇦🇹-LIBERIA🇦🇪', 'Liberia-Konan-Axinu')
     # 🔀 y lo que entra DESPUÉS del último `otro_en_servidor()` —la final marcada en la llave o la de ✅ Decidir, y una
     # batalla de «nadie siguió»— con sus equipos marcados y los nombres de ESE servidor (`lo_sumado_con_equipos()`,
     # 20/11/2026): una final de FFA decidida a mano, «223🇦🇹-LIBERIA🇦🇪» contra «Snow + PichulaMc», tiene que cobrarla
@@ -7421,10 +7424,11 @@ def _self_check():
     _b_g = {'evento': 'PRUEBA GUION', 'servidor': 'FFA', 'fecha': '19/10', 'participantes': 16}
     _lei_g = [dict(_b_g, ronda='semifinales', ladoA='Snow + PichulaMc', ladoB='NC + Snake', ganador='Snow + PichulaMc',
                    notas='')]
-    _sum_g = [dict(_b_g, ronda='final', ladoA='223🇦🇹-LIBERIA🇦🇪', ladoB='Snow + PichulaMc', ganador='223🇦🇹-LIBERIA🇦🇪',
+    _p_g = _semi492(_t492)
+    _sum_g = [dict(_b_g, ronda='final', ladoA=_p_g, ladoB='Snow + PichulaMc', ganador=_p_g,
                    notas='final: ✅ Decidir'),
-              dict(_b_g, ronda='semifinales', ladoA='223🇦🇹-LIBERIA🇦🇪', ladoB='Andres + Tam', ganador='',
-                   notas='cobra: 223🇦🇹-LIBERIA🇦🇪; cobra: Andres + Tam; nadie siguió: ✅ Decidir')]
+              dict(_b_g, ronda='semifinales', ladoA=_p_g, ladoB='Andres + Tam', ganador='',
+                   notas='cobra: %s; cobra: Andres + Tam; nadie siguió: ✅ Decidir' % _p_g)]
     _inf_g = []
     _s_g = lo_sumado_con_equipos([dict(f) for f in _lei_g + _sum_g], len(_lei_g), [_t492], '2026-10-19T23:00:00+00:00',
                                  _inf_g, sv='FFA', inscripciones=[], decidir=_nada)
@@ -7449,7 +7453,9 @@ def _self_check():
         # y otra vez, como corre en el ciclo (lo leído y lo decidido): no cambia nada ni se anota dos veces
         f2 = equipos_de_lo_decidido([dict(x) for x in f], tx, cu, inf, inscripciones=[], decidir=_nada)
         return f, inf, f2 == f
-    _e621, _e621_i, _e621_igual = _r621(_l621)
+    # la pareja como la lee hoy `rondas_de()` (la regla de main: ver arriba, #492)
+    _l621m = [r for r in E.rondas_de(_t621) if r[0] == 'SEMIFINALES'][0][1][1][1]
+    _e621, _e621_i, _e621_igual = _r621(_l621m)
     _e621s, _e621s_i, _e621s_igual = _r621('TEAM VENECIA')
     # 🔑 la inscripción y la llave nombran a la misma persona de dos formas («Hinjkybesuk» es BNA: Dlx, 12/10/2026, y
     # así se anotó en #449): la inscripción dice «BNA + Rudo» y la llave pone a «HINJKYBESUK» en otro lado. Se tiene que
@@ -7737,36 +7743,32 @@ def _self_check():
         ('la inscripción dice BNA y la llave pone en otro lado a HINJKYBESUK, su AKA: se sigue viendo, por persona',
          _e_aka[0]['ladoB'] == 'TEAM VENECIA' and 'otro lado' in _e_aka_i[0][5]),
         # ➖ la pareja con guion (19/11/2026)
-        ('#492 (FFA, 19/10): «223🇦🇹-LIBERIA🇦🇪» es una pareja —«223» es Six en FFA y Liberia está en la Lista—, y se '
-         'queda como la escribió la llave: el nombre lo pone lo que viene después',
-         integrantes_por_guion('223🇦🇹-LIBERIA🇦🇪', 'FFA') == ['223🇦🇹', 'LIBERIA🇦🇪']
-         and _e492[0]['ladoB'] == 'Six + LIBERIA🇦🇪' and 'Equipo: 223🇦🇹-LIBERIA🇦🇪' in _e492[0]['notas']
-         and 'Sin integrantes' not in _e492[0]['notas'] and _e492_i[0][4] == ['223🇦🇹', 'LIBERIA🇦🇪']),
+        ('#492 (FFA, 19/10): la lectura parte «223🇦🇹-LIBERIA🇦🇪» en «223🇦🇹 + LIBERIA🇦🇪» (la regla de main) y «223» es '
+         'Six en FFA: cobran Six y Liberia; `integrantes_por_guion()` la sigue reconociendo, de respaldo',
+         _semi492(_t492) == '223🇦🇹 + LIBERIA🇦🇪' and _e492[0]['ladoB'] == 'Six + LIBERIA🇦🇪'
+         and 'Sin integrantes' not in _e492[0]['notas'] and _e492_i == []
+         and integrantes_por_guion('223🇦🇹-LIBERIA🇦🇪', 'FFA') == ['223🇦🇹', 'LIBERIA🇦🇪']),
         ('… sólo si TODAS las piezas son alguien: «223» fuera de FFA no es nadie, «YIN - SON 🇺🇸» (#491, ACAD) es una '
          'persona que dio de alta Dlx, y «Leonar-T» y «VALLES-T» son nombres',
          integrantes_por_guion('223🇦🇹-LIBERIA🇦🇪', 'ACAD') == [] and integrantes_por_guion('YIN - SON 🇺🇸', 'ACAD') == []
          and integrantes_por_guion('Leonar-T 🇲🇽') == [] and integrantes_por_guion('VALLES-T') == []
          and integrantes_por_guion('Liberia - Liberia') == [] and integrantes_por_guion('Liberia -') == []),
-        ('… y si una pieza juega además en otro lado de la llave, no se adivina',
-         _e492o[0]['ladoB'] == '223🇦🇹-LIBERIA🇦🇪' and 'Sin integrantes' in _e492o[0]['notas']
-         and 'otro lado' in _e492o_i[0][5]),
-        ('… y tres piezas que son alguien («Liberia-Konan-Axinu») en un 2v2 no son la pareja: «Sin integrantes»',
-         integrantes_por_guion('Liberia-Konan-Axinu', 'FFA') == ['Liberia', 'Konan', 'Axinu']
-         and _e492t[0]['ladoB'] == 'Liberia-Konan-Axinu' and 'Sin integrantes' in _e492t[0]['notas']
-         and _e492t_i[0][4] == []),
+        ('… y la lectura la parte igual si una pieza juega además en otro lado, o si son tres en un 2v2: manda la regla '
+         'de main, que la ronda sea de equipos',
+         _semi492(_t492o) == '223🇦🇹 + LIBERIA🇦🇪' and _semi492(_t492t) == 'Liberia + Konan + Axinu'
+         and integrantes_por_guion('Liberia-Konan-Axinu', 'FFA') == ['Liberia', 'Konan', 'Axinu']),
         ('🔀 la final y el «nadie siguió» que entran después del último otro_en_servidor: con su equipo y con «223» ya '
          'Six (FFA), también en el «cobra:»; lo leído no cambia, y sin filas nuevas no se toca nada',
          'Six' in _s_g[1]['ladoA'].split(' + ') and _s_g[1]['ganador'] == _s_g[1]['ladoA']
-         and '223' not in _s_g[1]['ladoA'] and 'Equipo: 223🇦🇹-LIBERIA🇦🇪' in _s_g[1]['notas']
+         and '223' not in _s_g[1]['ladoA']
          and 'Six' in _s_g[2]['ladoA'].split(' + ') and re.search(r'cobra: Six \+ ', _s_g[2]['notas'])
-         and '223' not in _s_g[2]['notas'].replace('Equipo: 223🇦🇹-LIBERIA🇦🇪', '')
-         and _s_g[0] == dict(_lei_g[0]) and _s_g0 == _lei_g and [x[4] for x in _inf_g] == [['223🇦🇹', 'LIBERIA🇦🇪']]),
+         and '223' not in _s_g[2]['notas']
+         and _s_g[0] == dict(_lei_g[0]) and _s_g0 == _lei_g),
         ('#621 (FDS, 25/09): la semi sin final (R26) de «last 🏳️‍⚧️ - Leyenda x5 🇦🇷:» ya no cobra como UNA persona: '
          'LAST + Leyenda, también en el «cobra:»',
-         [f['ladoB'] for f in _e621 if 'Vilca' in f['ladoA']] == ['last 🏳️‍⚧️ + Leyenda x5 🇦🇷']
-         and any('cobra: last 🏳️‍⚧️ + Leyenda x5 🇦🇷;' in f['notas'] for f in _e621)
-         and not any('cobra: ' + _l621 in f['notas'] for f in _e621)
-         and [x[4] for x in _e621_i] == [['last 🏳️‍⚧️', 'Leyenda x5 🇦🇷']] and _e621_igual),
+         ' + ' in _l621m and [f['ladoB'] for f in _e621 if 'Vilca' in f['ladoA']] == [_l621m]
+         and any('cobra: %s;' % _l621m in f['notas'] for f in _e621)
+         and not any('cobra: ' + _l621 in f['notas'] for f in _e621) and _e621_igual),
         ('… y el equipo que no se sabe quiénes son, «Sin integrantes» también ahí (el motor no le paga), sin anotarlo '
          'dos veces',
          any('Sin integrantes: TEAM VENECIA' in f['notas'] and 'cobra: TEAM VENECIA' in f['notas'] for f in _e621s)
@@ -10065,7 +10067,7 @@ def main():
         del_grupo, d_grupo = [], []
         for h in g['llaves']:
             f, d, sab = filas_de(h, nombre=nom, fecha=fec,
-                                 gente_grupo=g['plantel'])
+                                 gente_grupo=g['plantel'], formato=_fmt)
             del_grupo += f
             d_grupo += d
             sabidas.update(sab)
