@@ -68,7 +68,6 @@
   [458, "LA REDENCIÓN", "FFA", "12/10", 24, "16+", "✅"],
   [459, "__ LA BELLA ARTE DE LA DESGRACIA VOL4 __", "FFA", "12/10", 26, "16+", "✅"],
   [465, "QCYO RAPEEN", "FFA", "13/10", 12, "8-15", "✅"],
-  [467, "__ LA BELLA ARTE DE LA DESGRACIA VOL5 __", "FFA", "13/10", 24, "16+", "✅"],
   [468, "DEM UZBEKISTAN FECHA 2", "FFA", "13/10", 36, "16+", "✅"],
   [432, "GALACTICOS DEL FREESTYLE VOL.10", "DDF", "08/10", 9, "8-15", "✅"],
   [442, "SORTEO Y FIXTURE OFICIAL 19 CUP VOL. 1", "DDF", "10/10", 8, "8-15", "✅"],
@@ -85,7 +84,6 @@
   [484, "__ LA BELLA ARTE DE LA DESGRACIA VOL7 __", "FFA", "18/10", 24, "16+", "✅"],
   [485, "LA ISLA DE OKINAWA V.1", "FFA", "18/10", 22, "16+", "✅"],
   [487, "__ FREESTYLE LEAGUE __", "FFA", "19/10", 9, "8-15", "✅"],
-  [489, "ME QUISIERA MORIR PERO NO MULTIVERSE VOL.2", "FFA", "19/10", 19, "16+", "✅"],
   [490, "LA REDENCIÓN", "FFA", "19/10", 25, "16+", "✅"],
   [461, "FVS UNDER", "FVS", "26/09", 15, "8-15", "✅"],
   [500, "19 (EDICIÓN FUTCARD VOL 4)", "DDF", "22/10", 9, "8-15", "✅"],
@@ -370,6 +368,8 @@
   [731, "CELEBRITY DEATH MATCH Vol. V", "CH", "29/11", 32, "16+", "✅"],
   [735, "__ qcyo rapeen __", "FFA", "29/11", 20, "16+", "✅"],
   [736, "DISCORD TIENE LETRA BORN AGAIN III", "FFA", "30/11", 20, "16+", "✅"],
-  [737, "SERVER MUERTO RAIDEENLO", "FFA", "30/11", 11, "8-15", "✅"]
+  [737, "SERVER MUERTO RAIDEENLO", "FFA", "30/11", 11, "8-15", "✅"],
+  [467, "__ LA BELLA ARTE DE LA DESGRACIA VOL5 __", "FFA", "13/10", 24, "16+", "✅"],
+  [489, "ME QUISIERA MORIR PERO NO MULTIVERSE VOL.2", "FFA", "19/10", 19, "16+", "✅"]
  ]
 }

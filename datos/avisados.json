@@ -10714,7 +10714,7 @@
    ],
    [
     "Cinexfilo",
-    "Teo",
+    "Teito",
     "Cinexfilo"
    ],
    [
@@ -10734,7 +10734,7 @@
    ],
    [
     "OG",
-    "Magic, OG",
+    "Magic",
     "OG"
    ],
    [
@@ -10839,7 +10839,7 @@
    "Verc": 8
   },
   "fecha": "13/10",
-  "firma": "643045a81f214474",
+  "firma": "fbf6e3ba06f0e525",
   "msg": "1559705366705475605",
   "nombre": "__ LA BELLA ARTE DE LA DESGRACIA VOL5 __",
   "num": 467,
@@ -10911,7 +10911,7 @@
     1250
    ],
    [
-    "Teo",
+    "Teito",
     "Octavos",
     1250
    ],
@@ -10927,6 +10927,11 @@
    ],
    [
     "PichulaMc",
+    "Octavos",
+    1250
+   ],
+   [
+    "Magic",
     "Octavos",
     1250
    ],
@@ -10964,11 +10969,6 @@
     "Delux",
     "Octavos",
     1250
-   ],
-   [
-    "Magic",
-    "Octavos",
-    625
    ]
   ],
   "v": 2
@@ -16093,7 +16093,7 @@
   "duelos": [
    [
     "Trot",
-    "Magic, OG",
+    "Magic",
     "Trot"
    ],
    [
@@ -16103,7 +16103,7 @@
    ],
    [
     "Dyzz",
-    "Kwl🇳🇮",
+    "Kwl",
     "Dyzz"
    ],
    [
@@ -16123,7 +16123,7 @@
    ],
    [
     "Xubaru, Makmah",
-    "matacuak🇵🇪",
+    "Andy",
     "Xubaru, Makmah"
    ],
    [
@@ -16175,7 +16175,7 @@
    "yinn": 19
   },
   "fecha": "19/10",
-  "firma": "ad36b73a4761cfbd",
+  "firma": "c8d229e494578d6e",
   "msg": "1561829021870723213",
   "nombre": "ME QUISIERA MORIR PERO NO MULTIVERSE VOL.2",
   "num": 489,
@@ -16244,12 +16244,17 @@
     1750
    ],
    [
+    "Magic",
+    "R32",
+    625
+   ],
+   [
     "J.r",
     "R32",
     625
    ],
    [
-    "Kwl🇳🇮",
+    "Kwl",
     "R32",
     625
    ],
@@ -16269,7 +16274,7 @@
     625
    ],
    [
-    "matacuak🇵🇪",
+    "Andy",
     "R32",
     625
    ],
@@ -16277,11 +16282,6 @@
     "Panchok",
     "R32",
     625
-   ],
-   [
-    "Magic",
-    "R32",
-    312
    ]
   ],
   "v": 2

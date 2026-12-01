@@ -22596,7 +22596,7 @@
      [
       [
        "OG",
-       "Magic, OG",
+       "Magic",
        "Xubaru"
       ],
       "OG",
@@ -22785,6 +22785,11 @@
     1250
    ],
    [
+    "Magic",
+    "Octavos",
+    1250
+   ],
+   [
     "Makmah",
     "Octavos",
     1250
@@ -22833,11 +22838,6 @@
     "Xubaru",
     "Octavos",
     1250
-   ],
-   [
-    "Magic",
-    "Octavos",
-    625
    ]
   ]
  },
@@ -27305,10 +27305,10 @@
       [
        "Trot",
        "yinn, Liberia",
-       "Magic, OG"
+       "Magic"
       ],
       "Trot, yinn, Liberia",
-      "triple (3 bandas, pasan 2); también pasa: yinn 🇲🇦 + sebita 🇺🇸"
+      "triple (3 bandas, pasan 2); también pasa: YINN🇲🇦+SEBITA🇲🇾"
      ],
      [
       [
@@ -27339,7 +27339,7 @@
        "Panchok"
       ],
       "Xubaru, Makmah, Colesito",
-      "triple (5 bandas, pasan 2); también pasa: colesito"
+      "triple (5 bandas, pasan 2); también pasa: colesito🇨🇴"
      ]
     ],
     "r": "Filtros"
@@ -27473,6 +27473,11 @@
     625
    ],
    [
+    "Magic",
+    "R32",
+    625
+   ],
+   [
     "Panchok",
     "R32",
     625
@@ -27491,11 +27496,6 @@
     "francis",
     "R32",
     625
-   ],
-   [
-    "Magic",
-    "R32",
-    312
    ]
   ]
  },
