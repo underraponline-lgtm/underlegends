@@ -1260,6 +1260,10 @@
 "temporada"
 ]
 },
+"0223": {
+"rg": "E",
+"c": []
+},
 "ikonoxx": {
 "rg": "E",
 "c": []
@@ -1274,10 +1278,6 @@
 },
 "millonario": {
 "rg": "",
-"c": []
-},
-"0223": {
-"rg": "E",
 "c": []
 },
 "deluxe": {
@@ -1326,6 +1326,10 @@
 "temporada"
 ]
 },
+"keozz": {
+"rg": "",
+"c": []
+},
 "lewito": {
 "rg": "",
 "c": [
@@ -1337,6 +1341,13 @@
 "rg": "",
 "c": [
 "servidor"
+]
+},
+"rbk": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
 ]
 },
 "zeta": {
@@ -1507,13 +1518,6 @@
 "fleivaman": {
 "rg": "",
 "c": []
-},
-"rbk": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
 },
 "ragna": {
 "rg": "",
@@ -9100,7 +9104,8 @@
 "kuni": 2,
 "xervoe": 0,
 "saiko": 0,
-"afinn": 0
+"afinn": 0,
+"keozz": 0
 },
 "sem": {
 "id": "2026-11-30",

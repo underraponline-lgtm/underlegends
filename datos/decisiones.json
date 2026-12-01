@@ -1840,6 +1840,20 @@
    "cuando": "2026-12-01 3:04 AM ET",
    "por": "el ciclo (R22)",
    "nota": "es de equipos (Sin límites 🇵🇪 + Vilca🇵🇪 vs okam🇨🇷 + sosa🇺🇾): quien gana y no sigue cobra su parte, así que cualquier respuesta paga lo mismo, y en equipos no hay duelo"
+  },
+  "servermuertoraideenlo|FFA|30/11|cuartos|0223|nadiesevainscribir": {
+   "ganador": "(nadie siguió)",
+   "batalla": "SERVER MUERTO RAIDEENLO · FFA · 30/11 · cuartos · Nadie se va inscribir 🇦🇷 🆚 0223 🇧🇧",
+   "cuando": "2026-12-01 4:53 PM ET",
+   "por": "el organizador, con el menú (<@1462602972197556237>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "servermuertoraideenlo|FFA|30/11|cuartos|keozz|snx": {
+   "ganador": "(nadie siguió)",
+   "batalla": "SERVER MUERTO RAIDEENLO · FFA · 30/11 · cuartos · Keozz 🆚 Snx 🇻🇪",
+   "cuando": "2026-12-01 4:53 PM ET",
+   "por": "el organizador, con el menú (<@1462602972197556237>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
   }
  },
  "anuncios_fuera": {

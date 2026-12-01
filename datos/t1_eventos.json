@@ -211,6 +211,7 @@
   [702, "OLIMTRICA", "WOF", "12/11", 21, "16+", "✅"],
   [703, "DUPLAZO", "WOF", "13/11", 22, "16+", "✅"],
   [575, "GALACTICOS DEL FREESTYLE VOL.17", "DDF", "06/11", 10, "8-15", "✅"],
+  [633, "KISS OF SHINIGAMI", "FFA", "13/11", 17, "16+", "✅"],
   [363, "__ RAP EXHIBITION 1 8 __", "SR", "22/09", 31, "16+", "✅"],
   [568, "EL ONMITRIX VOL 1", "CH", "23/09", 29, "16+", "✅"],
   [360, "__ GENESIS BATTLES __", "SR", "25/09", 13, "8-15", "✅"],
@@ -368,7 +369,6 @@
   [731, "CELEBRITY DEATH MATCH Vol. V", "CH", "29/11", 32, "16+", "✅"],
   [735, "__ qcyo rapeen __", "FFA", "29/11", 20, "16+", "✅"],
   [736, "DISCORD TIENE LETRA BORN AGAIN III", "FFA", "30/11", 20, "16+", "✅"],
-  [737, "SERVER MUERTO RAIDEENLO", "FFA", "30/11", 11, "8-15", "✅"],
-  [633, "KISS OF SHINIGAMI", "FFA", "13/11", 17, "16+", "✅"]
+  [737, "SERVER MUERTO RAIDEENLO", "FFA", "30/11", 11, "8-15", "✅"]
  ]
 }

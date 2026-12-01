@@ -2743,7 +2743,20 @@
     "ronda": "CUARTOS"
    }
   ],
-  "respondidas": {},
+  "resp": {
+   "0": {
+    "por": "otro",
+    "t": 1796161056153
+   },
+   "1": {
+    "por": "otro",
+    "t": 1796161069297
+   }
+  },
+  "respondidas": {
+   "0": "(nadie siguió)",
+   "1": "(nadie siguió)"
+  },
   "sin_permiso": false,
   "staff_probado": false,
   "sv": "FFA",

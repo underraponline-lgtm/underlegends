@@ -112,11 +112,11 @@
    },
    "FFA": {
     "duelos": "0/2",
-    "ev": 8,
+    "ev": 9,
     "oro": 0,
-    "ovr": 46,
+    "ovr": 47,
     "pod": 0,
-    "pts": 26248,
+    "pts": 30748,
     "racha": "0/0"
    }
   },
@@ -8272,12 +8272,12 @@
   "Keozz": {
    "FFA": {
     "duelos": "3/3",
-    "ev": 1,
+    "ev": 2,
     "oro": 1,
-    "ovr": 45,
+    "ovr": 46,
     "pod": 1,
-    "pts": 11250,
-    "racha": "1/1",
+    "pts": 18000,
+    "racha": "0/1",
     "tg": {
      "fin": 1,
      "nuevo": true
@@ -12583,6 +12583,20 @@
     "racha": "0/0"
    }
   },
+  "Nadie se va inscribir 🇦🇷": {
+   "FFA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4500,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "Nain sdp": {
    "FFA": {
     "duelos": "",
@@ -13275,12 +13289,12 @@
     "racha": "0/0"
    },
    "FFA": {
-    "duelos": "50/57",
+    "duelos": "49/56",
     "ev": 51,
     "oro": 32,
     "ovr": 83,
     "pod": 41,
-    "pts": 650864,
+    "pts": 649864,
     "racha": "3/13",
     "tg": {
      "fin": 40
@@ -14534,11 +14548,11 @@
    },
    "FFA": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 1875,
+    "pts": 6375,
     "racha": "0/0"
    },
    "FRZ": {
@@ -16205,7 +16219,7 @@
     }
    },
    "FFA": {
-    "duelos": "19/31",
+    "duelos": "19/30",
     "ev": 48,
     "oro": 8,
     "ovr": 73,

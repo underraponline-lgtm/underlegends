@@ -1040,6 +1040,7 @@
    "vencido": false
   },
   "DOOM": {
+   "avisado_cumplido": "2026-12-01",
    "con": 738,
    "cumplido": "2026-11-23T20:54:15+00:00",
    "debut": "2026-11-18T18:39:54+00:00",
@@ -2299,9 +2300,10 @@
   },
   "Keozz": {
    "avisado": "2026-11-30",
+   "avisado_cumplido": "2026-12-01",
    "chat": "2026-11-30",
-   "con": null,
-   "cumplido": "",
+   "con": 737,
+   "cumplido": "2026-11-30T23:40:54+00:00",
    "debut": "2026-11-30T16:19:06+00:00",
    "did": "845522836408107009",
    "evento": "DISCORD TIENE LETRA BORN AGAIN III",
@@ -2898,6 +2900,7 @@
    "vencido": true
   },
   "Martines": {
+   "avisado_cumplido": "2026-12-01",
    "con": 720,
    "cumplido": "2026-10-28T19:26:17+00:00",
    "debut": "2026-10-24T00:02:15+00:00",
@@ -3088,6 +3091,18 @@
    "vence": "2026-11-19T22:38:21+00:00",
    "vencido": true
   },
+  "Nadie se va inscribir": {
+   "avisado": "2026-12-01",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-30T23:40:54+00:00",
+   "did": "",
+   "evento": "SERVER MUERTO RAIDEENLO",
+   "n": 737,
+   "sv": "FFA",
+   "vence": "2026-12-07T23:40:54+00:00",
+   "vencido": false
+  },
   "Nain sdp": {
    "avisado": "2026-10-30",
    "chat": "2026-10-31",
@@ -3241,6 +3256,7 @@
   },
   "Ojitos canábicos": {
    "avisado": "2026-11-26",
+   "avisado_cumplido": "2026-12-01",
    "chat": "2026-11-26",
    "con": 738,
    "cumplido": "2026-11-23T20:54:15+00:00",
@@ -4988,6 +5004,7 @@
    "vencido": true
   },
   "pelota": {
+   "avisado": "2026-12-01",
    "con": null,
    "cumplido": "",
    "debut": "2026-11-30T04:32:30+00:00",
