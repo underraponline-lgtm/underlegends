@@ -452,6 +452,12 @@
    "cuando": "2026-11-26 6:31 PM ET",
    "por": "Dlx (✅ Decidir)"
   },
+  "(sin titulo) 9:50 PM · LKR · 17/11": {
+   "decision": "no cuenta",
+   "cuando": "2026-12-01 5:00 PM ET",
+   "por": "Dlx (✅ Decidir, 26/11), también para esta parte",
+   "nota": "El 26/11 Lil Drako contestó «No cuenta» a «(sin titulo) · LKR · 17/11» («el bot leyó mal la llave»), cuando las dos llaves sin título de LKR de ese día eran UN evento. Desde `choques_sin_titulo()` son dos, y la de las 9:50 PM (Puppy campeón) se llama así: Dlx, 01/12/2026 («haz todos»), que el «No cuenta» valga para las dos partes"
+  },
   "𓆩 𓆪 WORLD OF FREE · WOF · 28/10": {
    "campeon": {
     "ganador": "(sin campeón)",
