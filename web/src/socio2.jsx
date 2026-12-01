@@ -2195,7 +2195,8 @@ function Puerta({ texto, entrar, reintentar }) {
 // 🔀 EL PANEL NUEVO (01/12/2026): más páginas y más chicas, y el elegidor de servidores con buscador y por tier. Hasta que
 // Dlx diga, sólo en el navegador que abrió `?prev=panel2` (`?noprev=panel2` lo apaga); los dueños siguen con el de hoy.
 // ⚠️ PARA PASARLO A TODOS, UNA LÍNEA: `const PANEL2 = () => true;`
-const PANEL2 = () => { try { return !!localStorage.getItem('lg:prev-panel2'); } catch (e) { return false; } };
+// ✅ PARA TODOS desde el 01/12/2026 (Dlx, a la lista de mejoras: «haz todos»)
+const PANEL2 = () => true;
 
 export function PanelSocio({ liga, q }) {
   const [j, setJ] = useState(null);
