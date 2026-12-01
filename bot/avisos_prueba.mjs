@@ -6853,6 +6853,123 @@ const ok = (cond, que, det) => {
   }
 }
 
+// 🕵️ LAS PISTAS EN VIVO (01/12/2026): lo que no cuadra entre la llamada y la llave, sin IA ni transcripción. Cada tipo de
+// pista, y que una batalla normal —los dos rapean, el público con el micrófono abierto, el beat sonando— no dé ninguna
+{
+  console.log('\n🕵️ las pistas en vivo: la llamada contra la llave\n');
+  const ID = { ana: '710000000000000001', bea: '710000000000000002', cami: '710000000000000003', dora: '710000000000000004',
+    eva: '710000000000000005', fio: '710000000000000006', juan: '710000000000000009', pub: '710000000000000099' };
+  const L = { id: '9', rondas: [{ r: 'Octavos', b: [[['Ana', 'Bea'], '', ''], [['Cami', 'Dora'], '', ''], [['Eva', 'Fio'], '', '']] }] };
+  const gente = (l) => String(l).split(/\s*[,+&]\s*/).map((n) => ({ n, id: ID[A.claveTurno(n)] || '' }));
+  const idsDe = (l) => gente(l).map((y) => y.id).filter(Boolean);
+  const ids = { ana: ID.ana, bea: ID.bea, cami: ID.cami, dora: ID.dora, eva: ID.eva, fio: ID.fio };
+  const todos = Object.values(ID);
+  const voz = (ha, x = {}) => Object.assign({ ab: Object.keys(ha).map((k) => ID[k]).concat([ID.pub]), en: todos,
+    ha: Object.fromEntries(Object.entries(ha).map(([k, s]) => [ID[k], s])), mu: 60, mv: true, nk: {} }, x);
+  const anotados = new Set([ID.ana, ID.bea]);
+  const P = (v, o = {}) => {
+    const sel = A.batallaVivo(L, v, idsDe, false);
+    return { sel, ps: A.pistasVivo(L, v, sel, gente, Object.assign({ ids, insc: (id) => anotados.has(id) }, o)) };
+  };
+  const tipos = (ps) => ps.map((p) => p.tipo + (p.did ? ':' + Object.keys(ID).find((k) => ID[k] === p.did) : '')).join(',');
+
+  // 0 · normal: Ana y Bea rapean (la de la llave), el público con el micrófono abierto, el beat suena y los apodos cuadran
+  const n0 = P(voz({ ana: 40, bea: 35 }, { nk: { [ID.ana]: 'Ana', [ID.bea]: '#3 | UL | Bea' } }));
+  ok(n0.sel && n0.sel.lados.join() === 'Ana,Bea' && n0.sel.porRap && !n0.ps.length,
+    'una batalla normal (los dos rapean, el público con el micrófono abierto, el beat, «#3 | UL | Bea»): ninguna pista', tipos(n0.ps));
+  // 1 · suplente: la llave dice Ana vs Bea, rapean Ana y Juan (no se anotó); Bea está y no rapea
+  const n1 = P(voz({ ana: 40, juan: 38 }));
+  const s1 = n1.ps[0] || {};
+  ok(n1.sel.lados.join() === 'Ana,Bea' && n1.ps.length === 1 && s1.tipo === 'suplente' && s1.did === ID.juan && s1.bat === 'Octavos:0'
+    && s1.dato.por.join() === 'Bea' && s1.dato.ins === 0 && s1.dato.llave === 0,
+  'suplente: rapearon Ana y una cuenta que no es de la llave ni se anotó; Bea no rapeó', JSON.stringify(n1.ps));
+  // 2 · tres en un 1 contra 1 (un «Pokémon»): Ana, Bea y Juan
+  const n2 = P(voz({ ana: 30, bea: 30, juan: 25 }));
+  ok(n2.sel.porRap && tipos(n2.ps) === 'tres:juan', 'tres cuentas rapean en un 1 contra 1: pista «tres» de la tercera', tipos(n2.ps));
+  // 3 · el orden: rapean Eva y Fio y la llave dice Ana vs Bea
+  const n3 = P(voz({ eva: 40, fio: 40 }));
+  ok(n3.sel.lados.join() === 'Eva,Fio' && n3.sel.porRap && tipos(n3.ps) === 'orden' && n3.ps[0].dato.llave === 'Octavos:0'
+    && n3.ps[0].dato.llaveLados.join() === 'Ana,Bea', 'la jugaron salteada: se anuncia la que rapean y queda la pista «orden»', tipos(n3.ps));
+  // 4 · todavía rapeó uno solo de otra batalla (Cami): la de la llave no se anuncia —espera— y no se acusa a nadie
+  const n4 = P(voz({ cami: 40 }));
+  ok(n4.sel && n4.sel.esperaMic && n4.sel.otraRapea && n4.sel.lados.join() === 'Ana,Bea' && !n4.ps.length,
+    'rapea Cami (de otra batalla de la ronda) y nadie de Ana vs Bea: la de la llave espera y no hay pista', JSON.stringify(n4.sel));
+  const n4b = P(voz({ ana: 40 }));
+  ok(!n4b.sel.esperaMic && n4b.sel.lados.join() === 'Ana,Bea' && !n4b.ps.length, 'si rapea alguien de la de la llave, ésa sale, sin pistas');
+  // 5 · el apodo: Bea se llama «Cami» en la llamada (el nombre de OTRA cuenta) y Ana «xX troll Xx»
+  const n5 = P(voz({ ana: 40, bea: 40 }, { nk: { [ID.ana]: 'xX troll Xx', [ID.bea]: 'Cami 🇨🇱' } }));
+  const ap = Object.fromEntries(n5.ps.filter((p) => p.tipo === 'apodo').map((p) => [p.did, p.dato]));
+  ok(n5.ps.length === 2 && ap[ID.bea] && ap[ID.bea].fuerte === 1 && ap[ID.bea].otro === ID.cami && ap[ID.ana] && ap[ID.ana].fuerte === 0,
+    'apodos: el de Bea es el nombre de otra cuenta (fuerte); el de Ana no es de nadie (débil). Se compara por la cuenta', JSON.stringify(n5.ps));
+  // 6 · rap sin beat, en una grabación donde ya sonó el bot de música; sin bot de música en la noche, nada
+  const n6 = P(voz({ ana: 40, bea: 35 }, { mu: 0 }));
+  ok(tipos(n6.ps) === 'sin_beat' && n6.ps[0].dato.rap === 75 && n6.ps[0].bat === 'Octavos:0', 'rap sin beat: 75 s en «Ana vs Bea»', tipos(n6.ps));
+  ok(!P(voz({ ana: 40, bea: 35 }, { mu: 0, mv: false })).ps.length, 'si en la noche nunca sonó un bot de música, no se dice «sin beat»');
+  // 7 · sin grabación (sólo micrófonos): batallaVivo como antes y ninguna pista de quién rapea (un micrófono abierto puede ser del público)
+  const v7 = { ab: [ID.ana, ID.juan, ID.pub], en: todos };
+  const n7 = P(v7);
+  ok(JSON.stringify(n7.sel) === JSON.stringify(A.batallaVivo(L, v7, idsDe, false)) && n7.sel.lados.join() === 'Ana,Bea' && !n7.ps.length,
+    'sin lo que se rapea, sólo micrófonos: la de la llave como antes y ninguna pista', tipos(n7.ps));
+  ok(A.rapeando(v7) === null && A.rapeando(voz({ ana: 3 })).size === 1, '`rapeando()`: sin `ha` no se sabe (null)');
+  // 8 · lo que se lleva el ciclo: sin las de un minuto, y sin el presentador (ajeno en 4 batallas de la misma llave)
+  const fila = (bat, tipo, did, n) => ({ sv: 'FFA', llave: '9', bat, tipo, did, lados: '["Ana","Bea"]', dato: '{"rap":30}', n, t: 1 });
+  const pc = A.pistasCiclo([fila('O:0', 'suplente', ID.juan, 3), fila('O:1', 'suplente', ID.eva, 1),
+    ...[0, 1, 2, 3].map((i) => fila('O:' + i, i % 2 ? 'tres' : 'suplente', ID.pub, 5)), fila('', 'apodo', ID.pub, 4)]);
+  ok(pc.length === 2 && pc[0][3] === 'suplente' && pc[0][4] === ID.juan && pc[0][5].join() === 'Ana,Bea' && pc[0][6].rap === 30
+    && pc[1][3] === 'apodo', 'al ciclo: una de un minuto no va, el que habla en 4 batallas es el presentador; su apodo sí', JSON.stringify(pc));
+  // 9 · `vozVivo()` guarda lo que se rapea de Railway y lo conserva si la foto siguiente viene de GitHub (sin `ha`)
+  const est = {};
+  const yo = { leer: (k) => est[k], guardar: (k, v) => { est[k] = v; } };
+  const G = '111222333444';
+  A.Avisos.prototype.vozVivo.call(yo, { g: { [G]: { ab: [ID.ana], en: todos, ha: { [ID.ana]: 40, x: 9 }, mu: 12, mv: 1, nk: { [ID.ana]: 'Ana\n' } } } }, 1000);
+  A.Avisos.prototype.vozVivo.call(yo, { g: { [G]: { ab: [ID.ana, ID.bea], en: todos } } }, 61000);
+  const g9 = est.voz_vivo.g[G];
+  ok(g9.ab.length === 2 && g9.ha[ID.ana] === 40 && !('x' in g9.ha) && g9.mu === 12 && g9.mv === true && g9.th === 1000,
+    'vozVivo: lo que se rapea queda de la foto de Railway aunque la siguiente venga de GitHub', JSON.stringify(g9));
+  A.Avisos.prototype.vozVivo.call(yo, { g: { [G]: { ab: [], en: todos } } }, 1000 + A.VOZ_FRESCA + 1);
+  ok(!est.voz_vivo.g[G].ha, 'y vence con `VOZ_FRESCA`, como los micrófonos');
+
+  // 10 · el objeto de verdad (node:sqlite, sólo en esta PC): dos vueltas del vigía, y la ruta del ciclo
+  let DatabaseSync = null;
+  try { ({ DatabaseSync } = await import('node:sqlite')); } catch (e) { DatabaseSync = null; }
+  if (DatabaseSync) {
+    const db = new DatabaseSync(':memory:');
+    const sql = {
+      exec(q, ...ps) {
+        const t = String(q).trim();
+        if (!ps.length && /;\s*\S/.test(t)) { db.exec(t); return { toArray: () => [] }; }
+        const st = db.prepare(t);
+        if (/^\s*(SELECT|WITH|PRAGMA)/i.test(t)) { const rows = st.all(...ps); return { toArray: () => rows }; }
+        st.run(...ps);
+        return { toArray: () => [] };
+      },
+    };
+    const kv = new Map([['turnos:nombres', JSON.stringify({ v: 1, n: ids })],
+      ['web:lobby', JSON.stringify({ tabla: Object.keys(ids).map((k, i) => ({ n: k[0].toUpperCase() + k.slice(1), k, ovr: 80 - i })) })]]);
+    const o = new A.Avisos({ storage: { sql, setAlarm() {}, getAlarm() { return null; }, transactionSync: (f) => f() },
+      blockConcurrencyWhile: async (f) => f() }, { DISCORD_TOKEN: 'x', KV: { get: async (k) => kv.get(k) ?? null } });
+    await new Promise((r) => setTimeout(r, 5));
+    const T = Date.parse('2026-12-01T23:00:00Z');
+    sql.exec("INSERT INTO vivo (id, canal, sv, g, autor, pub, ed, texto, visto, men) VALUES ('9', '2', 'FFA', ?, 'x', ?, ?, ?, ?, '[]')",
+      G, T - 60000, T, '# COPA\n`[ OCTAVOS ]`\n⌞Ana 🇦🇷⌝ 🆚 ⌞Bea 🇨🇱⌝\n⌞Cami 🇻🇪⌝ 🆚 ⌞Dora 🇲🇽⌝\n', T);
+    const foto = (t) => o.vozVivo({ g: { [G]: { sv: 'FFA', ab: [ID.ana, ID.juan], en: todos, ha: { [ID.ana]: 40, [ID.juan]: 38 }, mu: 50, mv: true } } }, t);
+    foto(T);
+    const n1v = await o.pistasVivoRonda(T);
+    foto(T + 60000);
+    await o.pistasVivoRonda(T + 60000);
+    foto(T + 70000);
+    await o.pistasVivoRonda(T + 70000);   // una vuelta de más en el mismo minuto no suma
+    const filas = sql.exec('SELECT tipo, did, bat, n FROM vivo_pista').toArray();
+    ok(n1v === 1 && filas.length === 1 && filas[0].tipo === 'suplente' && filas[0].did === ID.juan && filas[0].n === 2,
+      'el objeto: la misma pista en dos minutos es UNA fila con n = 2 (una vuelta de más en el mismo minuto no suma)', JSON.stringify(filas));
+    const r = await (await o.fetch(new Request('https://avisos/mic-ciclo'))).json();
+    ok(Array.isArray(r.filas) && r.pistas.length === 1 && r.pistas[0][3] === 'suplente' && r.pistas[0][0] === 'FFA' && r.pistas[0][7] === 2,
+      'y el ciclo la lee por la ruta de siempre (`/avisos/mic-ciclo`, `pistas`)', JSON.stringify(r.pistas));
+    ok(!JSON.stringify(o.leer('pistas_vivo')).includes(ID.juan), '🔒 el estado dice cuántas, nunca quién', JSON.stringify(o.leer('pistas_vivo')));
+    ok(await o.pistasVivoRonda(T + 10 * 60000) === 0, 'sin la llamada al día no hace nada');
+  } else console.log('  (sin node:sqlite: la parte del objeto no corre acá)');
+}
+
 if (fallas) {
   console.log(`\n❌ ${fallas} prueba(s) fallaron`);
   process.exit(1);

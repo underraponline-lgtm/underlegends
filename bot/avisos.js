@@ -1265,6 +1265,12 @@ export function batallaVivo(L, voz, idsDe, probada) {
     if (ids.some((id) => ab.has(id))) return 'abierto';
     return ids.some((id) => en.has(id)) ? 'callado' : 'fuera';
   };
+  // 🕵️ quién RAPEA de verdad (`ha`, de la grabación de ULAYA: `rapeando()`), si se sabe: el público deja el micrófono
+  // abierto, pero no rapea
+  const ra = rapeando(voz);
+  const idsL = (l) => [].concat(idsDe(l) || []).map(String).filter((x) => /^\d{5,25}$/.test(x));
+  const rapea = (l) => !!ra && idsL(l).some((id) => ra.has(id));
+  const fuertesR = [];
   const fuertes = [], debiles = [];
   // las rondas con batallas por jugar, y la ÚLTIMA que ya tiene todas sus batallas armadas: si la de después está entera,
   // la de antes terminó aunque el organizador no haya marcado alguna (Cypherhood, 19/11/2026 a las 11:03 PM: los Octavos
@@ -1280,13 +1286,26 @@ export function batallaVivo(L, voz, idsDe, probada) {
       const bat = { r: R.r, i: x.i, lados: x.lados, hecha: false };
       if (abiertos === e.length) fuertes.push(bat);
       else if (abiertos && abiertos === e.length - 1 && e.includes('?')) debiles.push(bat);
+      if (ra && x.lados.every(rapea)) fuertesR.push(Object.assign({}, bat));
     }
   }
+  // 🕵️ UNA sola batalla con TODOS sus lados rapeando: ésa se está jugando, diga lo que diga el micrófono del público
+  if (fuertesR.length === 1) return Object.assign(fuertesR[0], { porVoz: 'fuerte', porRap: true });
   if (fuertes.length === 1) return Object.assign(fuertes[0], { porVoz: 'fuerte' });
   if (!fuertes.length && debiles.length === 1) return Object.assign(debiles[0], { porVoz: 'debil' });
   if (!base) return null;
   const eb = base.lados.map(lado);
   if (eb.includes('fuera')) return null;
+  // 🕵️ LA DE LA LLAVE NO SE ANUNCIA SI SE ESTÁ JUGANDO OTRA (01/12/2026, las pistas en vivo): nadie de ella rapea y, en su
+  // misma ronda, otra sin decidir ya tiene un lado rapeando —la jugaron salteada y todavía no rapeó el otro—. Espera (como
+  // `esperaMic`: se le dibuja la imagen) hasta que rapee alguien suyo, o hasta que la otra se decida. Sólo su ronda: el que
+  // acaba de ganar sigue rapeando y ya está anotado en la de después
+  if (ra && ra.size && !base.lados.some(rapea)) {
+    const R0 = conPend.find((x) => x.R.r === base.r);
+    if (R0 && R0.pend.some((x) => x.i !== base.i && x.lados.some(rapea))) {
+      return Object.assign({}, base, { esperaMic: true, otraRapea: true });
+    }
+  }
   return probada && fuertes.length < 2 && debiles.length < 2 && eb.includes('callado')
     ? Object.assign({}, base, { esperaMic: true }) : base;
 }
@@ -1316,6 +1335,143 @@ export function pistasMic(sel, voz, gente) {
   if (sin.length !== 1 || sin[0].n !== 1) return [];
   const sobran = [...ab].filter((x) => /^\d{5,25}$/.test(x) && !conocidos.has(x));
   return sobran.length === 1 ? [{ lado: String(sin[0].l), did: sobran[0] }] : [];
+}
+
+// ── 🕵️ LAS PISTAS EN VIVO: LO QUE NO CUADRA ENTRE LA LLAMADA Y LA LLAVE (01/12/2026) ─────────────────────────────────────
+// Dlx quiere que el bot «entienda» los eventos en vivo, en tres capas; ésta es la primera, sin IA, sin transcribir y sin
+// costo: lo que ya se sabe —quién está en la llamada, quién tiene el micrófono abierto y, mientras ULAYA graba, quién RAPEA
+// de verdad (`ha`, grabador/vivo.js `rapeoReciente()`), si suena el beat y el apodo de cada uno— contra lo que dice la
+// llave. Lo que no cuadra es una PISTA, nunca un cambio: va a la tabla `vivo_pista` del objeto (`pistasVivoRonda()`) y el
+// ciclo la lee por la misma ruta que las del micrófono (`/avisos/mic-ciclo`, `pistas`), para ✅ Decidir. Las que sirven en
+// vivo ya actúan adentro de `batallaVivo()`: la batalla que se anuncia es la que rapean, y la de la llave espera si se está
+// jugando otra. Seis tipos:
+//   · `suplente` — en la batalla que se juega rapeó una cuenta que no es de ningún lado, y un lado con cuenta no rapeó
+//                  («la llave decía Ana vs Bea y rapearon Ana y la cuenta de Juan»);
+//   · `tres`     — en un 1 contra 1 rapearon tres cuentas o más, con los dos lados rapeando (un «Pokémon», un refuerzo);
+//   · `ajeno`    — lo mismo en un cruce que no es de 1 contra 1;
+//   · `orden`    — la que se juega no es la que la llave dice que va (`dato.llave`);
+//   · `apodo`    — quien rapea se llama en la llamada distinto de su nombre en la Lista y sus alias; `dato.otro` si el apodo
+//                  es el nombre de OTRA cuenta (un apodo troll, o alguien que se hace pasar). Se compara por la CUENTA;
+//                  el apodo nunca dice quién es;
+//   · `sin_beat` — un buen rato de rap sin que suene el bot de música, en una grabación donde ya había sonado.
+// 🔒 Los IDs y los apodos, al objeto y al ciclo con su clave; el estado y el log dicen cuántas.
+
+//: 🕵️ un ajeno visto en tantas batallas de la misma llave es el presentador o el jurado: no es pista
+export const PISTA_FIJO = 4;
+//: minutos (vueltas del vigía) que tiene que verse una pista para contar: un minuto suelto es un cruce de micrófonos
+export const PISTA_MIN_N = 2;
+//: segundos de rap en la ventana de la grabación (`RAPEO_VENTANA_S`, 150) sin beat para decir «sin beat»
+export const SIN_BEAT_RAP_S = 60;
+//: el beat que suena menos que esto en la ventana no cuenta (un corte del bot al cambiar de pista)
+export const SIN_BEAT_MU_S = 2;
+
+/** 🕵️ Las cuentas que RAPEAN ahora (`voz.ha`, de la grabación), o `null` si no se sabe (ULAYA no graba ahí). */
+export function rapeando(voz) {
+  if (!voz || !voz.ha || typeof voz.ha !== 'object') return null;
+  return new Set(Object.keys(voz.ha).filter((id) => /^\d{5,25}$/.test(id) && Number(voz.ha[id]) > 0));
+}
+
+/** Un apodo de Discord comparable con los nombres de la Lista: sin el puesto ni la crew de adelante («#81 | UL | Gus»). */
+export function apodoClave(nk) {
+  const x = String(nk || '');
+  return claveTurno(x.includes('|') ? x.split('|').filter((p) => p.trim()).pop() || '' : x);
+}
+
+/**
+ * 🕵️ Las pistas de UNA vuelta del vigía en una llave en juego: `[{tipo, bat, did, lados, dato}]` (ver el encabezado).
+ * `sel` es lo de `batallaVivo()` con la misma `voz`; `gente(lado)` es `genteChat()` de ese lado. `o.ids` el índice de
+ * nombres (`turnos:nombres`: nombre de la Lista o alias → cuenta) y `o.insc(id)`, si esa cuenta se anotó en ese servidor.
+ * Pura.
+ */
+export function pistasVivo(L, voz, sel, gente, o = {}) {
+  const out = [];
+  if (!L || !voz || typeof gente !== 'function') return out;
+  const valido = (x) => /^\d{5,25}$/.test(String(x || ''));
+  const ra = rapeando(voz);
+  const base = batallaChat(L);
+  const clave = (b) => (b ? String(b.r) + ':' + b.i : '');
+  const lados = (b) => (b ? b.lados.map((l) => String(l).slice(0, 80)).slice(0, 6) : []);
+  // 🔀 se juega otra que la de la llave (sólo si la eligieron los micrófonos o el rap, no por el orden)
+  if (sel && sel.porVoz === 'fuerte' && base && (base.r !== sel.r || base.i !== sel.i)) {
+    out.push({ tipo: 'orden', bat: clave(sel), did: '', lados: lados(sel), dato: { llave: clave(base), llaveLados: lados(base) } });
+  }
+  // 👥 quién rapea en la que se juega: sólo con lo que se rapea de verdad (un micrófono abierto puede ser del público), y
+  // sólo si alguien de ella rapea —si no, no se sabe si se juega—
+  let enBat = new Set();
+  if (sel && !sel.esperaMic) {
+    const porLado = sel.lados.map((l) => [].concat(gente(l) || []));
+    const idsLado = porLado.map((gs) => gs.map((y) => String((y && y.id) || '')).filter(valido));
+    enBat = new Set(idsLado.flat());
+    const rapeaLado = idsLado.map((ids) => (ids.length ? ids.some((id) => ra && ra.has(id)) : null));
+    if (ra && rapeaLado.some((x) => x === true)) {
+      const ajenos = [...ra].filter((id) => !enBat.has(id));
+      // con un lado sin cuenta, el que sobra es ese lado: eso lo dice `pistasMic()`, no esto
+      const sinCuenta = rapeaLado.some((x) => x === null);
+      const callados = sel.lados.filter((l, k) => rapeaLado[k] === false).map((l) => String(l).slice(0, 80));
+      const uno = sel.lados.length === 2 && porLado.every((gs) => gs.length === 1);
+      const tipo = callados.length ? 'suplente' : sinCuenta ? null : uno ? 'tres' : 'ajeno';
+      if (tipo && ajenos.length) {
+        const enLlave = new Set();
+        for (const R of L.rondas || []) for (const b of R.b || []) for (const l of b[0] || []) {
+          if (l) [].concat(gente(l) || []).forEach((y) => { if (y && valido(y.id)) enLlave.add(String(y.id)); });
+        }
+        for (const did of ajenos.slice(0, 4)) {
+          const ins = typeof o.insc === 'function' ? (o.insc(did) ? 1 : 0) : -1;
+          out.push({ tipo, bat: clave(sel), did, lados: lados(sel),
+            dato: Object.assign({ rap: Math.round(Number(voz.ha[did]) || 0), llave: enLlave.has(did) ? 1 : 0, ins },
+              callados.length ? { por: callados.slice(0, 3) } : {}) });
+        }
+      }
+    }
+  }
+  // 🏷️ el apodo de quien rapea (o, sin grabación, de quien tiene el micrófono abierto en la que se juega por voz)
+  if (voz.nk && typeof voz.nk === 'object' && o.ids) {
+    const nombres = new Map();
+    for (const [n, id] of Object.entries(o.ids)) {
+      const k = String(id || '');
+      if (!nombres.has(k)) nombres.set(k, new Set());
+      nombres.get(k).add(n);
+    }
+    const ab = new Set((voz.ab || []).map(String));
+    const quienes = ra ? [...ra] : sel && sel.porVoz ? [...enBat].filter((id) => ab.has(id)) : [];
+    for (const did of quienes) {
+      const nk = String(voz.nk[did] || '');
+      const kn = apodoClave(nk);
+      const mios = nombres.get(did);
+      if (!nk || kn.length < 2 || !mios || !mios.size) continue;
+      if (mios.has(kn) || [...mios].some((m) => m.length >= 3 && kn.length >= 3 && (kn.includes(m) || m.includes(kn)))) continue;
+      const otro = String(o.ids[kn] || '');
+      const ajeno = valido(otro) && otro !== did;
+      out.push({ tipo: 'apodo', bat: '', did, lados: [], dato: { nk: nk.slice(0, 40), otro: ajeno ? otro : '', fuerte: ajeno ? 1 : 0 } });
+    }
+  }
+  // 🎵 rap sin beat, en una grabación donde ya sonó el bot de música
+  if (ra && ra.size && voz.mv && Number(voz.mu || 0) < SIN_BEAT_MU_S) {
+    const rap = [...ra].reduce((s, id) => s + (Number(voz.ha[id]) || 0), 0);
+    if (rap >= SIN_BEAT_RAP_S) out.push({ tipo: 'sin_beat', bat: clave(sel && !sel.esperaMic ? sel : null), did: '', lados: lados(sel && !sel.esperaMic ? sel : null), dato: { rap: Math.round(rap) } });
+  }
+  return out;
+}
+
+/**
+ * 🕵️ Las filas de `vivo_pista` que el ciclo se lleva (`/avisos/mic-ciclo`, `pistas`): `[[sv, llave, bat, tipo, did,
+ * [lados], {dato}, n, t]]`. Sin las de menos de `PISTA_MIN_N` minutos, y sin el que aparece «de afuera» en `PISTA_FIJO`
+ * batallas o más de la misma llave (el presentador, el jurado). Pura.
+ */
+export function pistasCiclo(filas) {
+  const deAfuera = new Set(['suplente', 'tres', 'ajeno']);
+  const cuantas = new Map();
+  for (const f of filas || []) {
+    if (!deAfuera.has(f.tipo) || !f.did) continue;
+    const k = f.llave + ' ' + f.did;
+    if (!cuantas.has(k)) cuantas.set(k, new Set());
+    cuantas.get(k).add(f.bat);
+  }
+  const json = (x, d) => { try { return JSON.parse(x || ''); } catch (e) { return d; } };
+  return (filas || []).filter((f) => Number(f.n) >= PISTA_MIN_N
+    && !(deAfuera.has(f.tipo) && f.did && (cuantas.get(f.llave + ' ' + f.did) || new Set()).size >= PISTA_FIJO))
+    .map((f) => [String(f.sv || ''), String(f.llave), String(f.bat || ''), String(f.tipo), String(f.did || ''),
+      json(f.lados, []), json(f.dato, {}), Number(f.n) || 0, Number(f.t) || 0]);
 }
 
 /** La batalla sin decidir que viene después de `bat` en el orden de la llave (dos lados o más), o `null`. */
@@ -10046,6 +10202,11 @@ export class Avisos {
       // 🪪🎙️ QUIÉN ES EL LADO DESCONOCIDO, POR SU MICRÓFONO (22/11/2026): ver `pistasMic()`. Una fila por batalla
       this.sql.exec('CREATE TABLE IF NOT EXISTS mic_pista (sv TEXT NOT NULL, lado TEXT NOT NULL, did TEXT NOT NULL, ' +
         'llave TEXT NOT NULL, bat TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (sv, lado, did, llave, bat)) WITHOUT ROWID');
+      // 🕵️ LO QUE NO CUADRA ENTRE LA LLAMADA Y LA LLAVE (01/12/2026): ver `pistasVivo()`. Una fila por pista, que suma un
+      // minuto (`n`) cada vuelta del vigía en que se vuelve a ver
+      this.sql.exec('CREATE TABLE IF NOT EXISTS vivo_pista (llave TEXT NOT NULL, bat TEXT NOT NULL, tipo TEXT NOT NULL, ' +
+        "did TEXT NOT NULL, sv TEXT NOT NULL DEFAULT '', lados TEXT NOT NULL DEFAULT '', dato TEXT NOT NULL DEFAULT '', " +
+        'n INTEGER NOT NULL DEFAULT 1, t0 INTEGER NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (llave, bat, tipo, did)) WITHOUT ROWID');
       // 🎙️📣 QUIÉN ANUNCIÓ CADA EVENTO (22/11/2026, Dlx: «ulaya will join their events channel when an event is announced
       // and the organizer joins»): el grabador entra a la llamada donde está esa persona. Aparte del cuerpo del aviso, que
       // va a los navegadores: el ID de quien anuncia no tiene por qué viajar ahí. Ver `anunciadosCiclo()`
@@ -11880,8 +12041,12 @@ export class Avisos {
       if (ruta === '/mic-ciclo') {
         // las de la temporada: 120 días alcanzan y la tabla no crece sin fin
         this.sql.exec('DELETE FROM mic_pista WHERE t < ?', Date.now() - 120 * DIA_MS);
+        // 🕵️ y lo que no cuadró en vivo entre la llamada y la llave (`pistasVivo()`): la misma ruta, la misma clave
+        this.sql.exec('DELETE FROM vivo_pista WHERE t < ?', Date.now() - 120 * DIA_MS);
         return json({ filas: this.sql.exec('SELECT sv, lado, did, llave, bat, t FROM mic_pista').toArray()
-          .map((f) => [f.sv, f.lado, f.did, f.llave, f.bat, f.t]) }, 200, 0);
+          .map((f) => [f.sv, f.lado, f.did, f.llave, f.bat, f.t]),
+        pistas: pistasCiclo(this.sql.exec('SELECT sv, llave, bat, tipo, did, lados, dato, n, t FROM vivo_pista ' +
+          'ORDER BY t DESC LIMIT 4000').toArray()) }, 200, 0);
       }
       if (ruta === '/veredictos-canales') return json({ lista: (this.leer('canales') || {}).veredictos || [] }, 200, 0);
       // 🗳️ CADA VERSIÓN de cada mensaje de #veredictos de las últimas 12 h (Dlx, 26/10/2026: «pensé que ya habías
@@ -12651,6 +12816,10 @@ export class Avisos {
       // 🕵️ y quién es cada nombre de las llaves en vivo. Nunca frena al vigía: ver `quienes()`
       try { await this.quienes(ahora); } catch (e) {
         this.guardar('quien', { ...(this.leer('quien') || {}), error: String(e).slice(0, 160) });
+      }
+      // 🕵️ y lo que no cuadra entre la llamada y la llave. Nunca frena al vigía: ver `pistasVivoRonda()`
+      try { await this.pistasVivoRonda(ahora); } catch (e) {
+        this.guardar('pistas_vivo', { t: ahora, error: String(e).slice(0, 160) });
       }
       // 🙋 y quiénes se anotaron a cada evento, antes de la llave. Nunca frena al vigía: ver `anotados()`
       try { await this.anotados(ahora); } catch (e) {
@@ -13574,10 +13743,25 @@ export class Avisos {
    */
   vozVivo(d, ahora = Date.now()) {
     const ids = (xs) => (Array.isArray(xs) ? xs : []).map(String).filter((x) => /^\d{5,25}$/.test(x)).slice(0, 400);
+    // 🕵️ lo que se rapea (`ha`, `mu`, `mv`, `nk`: grabador/vivo.js `rapeoReciente()`), sólo de Railway mientras graba. La
+    // conexión de GitHub no lo trae: si la última foto vino de ahí, se queda lo de Railway mientras esté al día (`th`)
+    const antes = (this.leer('voz_vivo') || {}).g || {};
     const g = {};
     for (const [gid, v] of Object.entries((d && d.g) || {}).slice(0, 30)) {
       if (!/^\d{5,25}$/.test(gid) || !v || typeof v !== 'object') continue;
       g[gid] = { ab: ids(v.ab), en: ids(v.en), t: ahora };
+      if (v.ha && typeof v.ha === 'object') {
+        const ha = {};
+        for (const [id, s] of Object.entries(v.ha).slice(0, 40)) if (/^\d{5,25}$/.test(id) && Number(s) > 0) ha[id] = Math.min(999, Math.round(Number(s)));
+        const nk = {};
+        for (const [id, n] of Object.entries((v.nk && typeof v.nk === 'object') ? v.nk : {}).slice(0, 12)) {
+          if (/^\d{5,25}$/.test(id) && n) nk[id] = String(n).slice(0, 40);
+        }
+        Object.assign(g[gid], { ha, mu: Math.max(0, Math.min(999, Math.round(Number(v.mu) || 0))), mv: !!v.mv, nk, th: ahora });
+      } else if (antes[gid] && antes[gid].ha && ahora - (Number(antes[gid].th) || 0) <= VOZ_FRESCA) {
+        const a = antes[gid];
+        Object.assign(g[gid], { ha: a.ha, mu: a.mu, mv: a.mv, nk: a.nk || {}, th: a.th });
+      }
     }
     this.guardar('voz_vivo', { t: ahora, g });
     return { ok: true, n: Object.keys(g).length };
@@ -13698,6 +13882,64 @@ export class Avisos {
     const v = this.leer('voz_vivo');
     const x = v && v.g && v.g[String(g || '')];
     return x && ahora - (Number(x.t) || 0) <= VOZ_FRESCA ? x : null;
+  }
+
+  /**
+   * 🕵️ LAS PISTAS EN VIVO, UNA VUELTA (01/12/2026): ver `pistasVivo()`. Cada minuto, en los servidores con la llamada al
+   * día (`vozDe()`) y una llave tocada en las últimas 3 horas: la más nueva de ese servidor, la batalla que se juega
+   * (`batallaVivo()`, con la misma gente que el bot en vivo) y lo que no cuadra, a `vivo_pista`. Sin llamada al día no
+   * hace nada (no lee ni una fila de `vivo`). Nunca frena al vigía. 🔒 El estado dice cuántas, nunca quién.
+   */
+  async pistasVivoRonda(ahora = Date.now()) {
+    const vv = (this.leer('voz_vivo') || {}).g || {};
+    const gs = Object.keys(vv).filter((g) => ahora - (Number(vv[g] && vv[g].t) || 0) <= VOZ_FRESCA);
+    if (!gs.length) return 0;
+    const filas = this.sql.exec('SELECT id, canal, sv, g, autor, pub, ed, texto FROM vivo WHERE ed > ?', ahora - 3 * HORA)
+      .toArray().filter((f) => gs.includes(String(f.g)));
+    if (!filas.length) return 0;
+    if (!globalThis.LlaveVivo) await import('./llave_vivo.js');
+    const LV = globalThis.LlaveVivo;
+    if (!LV) return 0;
+    const dc = await this.datosCruce(ahora);
+    const ids = await this.indiceNombres(ahora);
+    const quien = (this.leer('quien') || {}).svs || {};
+    let n = 0;
+    for (const g of gs) {
+      const bs = LV.unirPartidas(filas.filter((f) => String(f.g) === g));
+      const b = bs.reduce((m, x) => (!m || (Number(x.ed) || 0) > (Number(m.ed) || 0) ? x : m), null);
+      let L = null;
+      try { L = b ? LV.aLlave(b) : null; } catch (e) { L = null; }
+      if (!L || !L.id) continue;
+      const sv = String(L.sv || b.sv || '');
+      const qsv = quien[sv] || {};
+      const buscar = (nm) => {
+        const q = qsv[normPagina(nm)];
+        return (q && (dc.tabla[q] || dc.perf[q]) ? q : '') || dc.buscar(nm);
+      };
+      const gente = (l) => genteChat(l, buscar, dc.tabla, ids);
+      const voz = this.vozDe(g, ahora);
+      if (!voz) continue;
+      const sel = batallaVivo(L, voz, (l) => gente(l).map((y) => y.id).filter(Boolean), false);
+      // quien anunció el evento suele ser el presentador: no es un «ajeno» (`anuncio_autor`)
+      const fijos = new Set(this.sql.exec('SELECT autor FROM anuncio_autor WHERE g = ? AND ini BETWEEN ? AND ?',
+        g, ahora - 8 * HORA, ahora + 2 * HORA).toArray().map((f) => String(f.autor)));
+      const insc = (id) => this.sql.exec('SELECT 1 AS x FROM inscritos WHERE sv = ? AND autor_id = ? AND pub > ? LIMIT 1',
+        sv, String(id), ahora - 36 * HORA).toArray().length > 0;
+      for (const p of pistasVivo(L, voz, sel, gente, { ids, insc })) {
+        if (p.did && fijos.has(p.did) && p.tipo !== 'apodo') continue;
+        try {
+          this.sql.exec('INSERT INTO vivo_pista (llave, bat, tipo, did, sv, lados, dato, n, t0, t) VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?) ' +
+            'ON CONFLICT(llave, bat, tipo, did) DO UPDATE SET ' +
+            'n = CASE WHEN excluded.t - vivo_pista.t >= 50000 THEN vivo_pista.n + 1 ELSE vivo_pista.n END, ' +
+            't = CASE WHEN excluded.t - vivo_pista.t >= 50000 THEN excluded.t ELSE vivo_pista.t END, ' +
+            'dato = excluded.dato, lados = excluded.lados',
+          String(L.id), p.bat, p.tipo, p.did, sv, JSON.stringify(p.lados || []), JSON.stringify(p.dato || {}).slice(0, 400), ahora, ahora);
+          n++;
+        } catch (e) { /* una pista menos */ }
+      }
+    }
+    this.guardar('pistas_vivo', { t: ahora, n });
+    return n;
   }
 
   /** Los veredictos de los servidores con un evento en juego. Ver `PATRON_VEREDICTOS`. */
@@ -26112,6 +26354,8 @@ export class Avisos {
       // cuántos servidores, y la última tanda del público con cuántos y cuántos llegaron a los 20 min. Sólo cuentas, nunca IDs
       voz_vivo: (() => { const v = this.leer('voz_vivo'); return v ? { t: v.t, servidores: Object.keys(v.g || {}).length } : null; })(),
       publico: this.leer('publico') || null,
+      // 🕵️ las pistas en vivo de la última vuelta (`pistasVivoRonda()`): cuántas, nunca de quién
+      pistas_vivo: this.leer('pistas_vivo') || null,
       pruebas: {
         dispositivos: conPrueba,
         ultima: up ? { t: new Date(up.creado).toISOString(), estado: up.estado,

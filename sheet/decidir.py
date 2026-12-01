@@ -1162,6 +1162,7 @@ def _mic():
     con la clave del ciclo; sin red o sin clave, `[]`."""
     if 'mic' not in _DATOS:
         _DATOS['mic'] = []
+        _DATOS.setdefault('vivo', [])
         if not SIN_RED:
             try:
                 sys.path.append(os.path.join(BASE, 'bot'))
@@ -1173,7 +1174,10 @@ def _mic():
                 if tok:
                     r = requests.get(WORKER + '/avisos/mic-ciclo', headers={'x-lg-ciclo': CC.clave(tok)}, timeout=25)
                     if r.status_code == 200:
-                        _DATOS['mic'] = [tuple(f) for f in (r.json() or {}).get('filas') or [] if len(f) >= 6]
+                        _j = r.json() or {}
+                        _DATOS['mic'] = [tuple(f) for f in _j.get('filas') or [] if len(f) >= 6]
+                        # 🕵️ y lo que no cuadró en vivo entre la llamada y la llave (`pistasVivo()`, 01/12/2026)
+                        _DATOS['vivo'] = [tuple(f) for f in _j.get('pistas') or [] if len(f) >= 9]
             except Exception as e:                       # noqa: BLE001
                 print('   ⚠️ no pude leer los micrófonos: %s' % str(e)[:60])
     return _DATOS['mic']
@@ -1216,6 +1220,81 @@ def _en_mic(nombre, num, eventos=None):
         for d, b in sorted(por.items(), key=lambda x: -len(x[1]))[:3]]
     pista = '🎙️ Con el micrófono abierto en su batalla, en %s: %s' % (ev[1], _y(quienes))
     return pista, [por_id[d] for d in por if d in por_id]
+
+
+def _vivo():
+    """`[(sv, llave, batalla, tipo, did, [lados], {dato}, minutos, t)]`: lo que no cuadró en vivo entre la llamada y la
+    llave (`pistasVivo()` de bot/avisos.js, desde el 01/12/2026), de la misma ruta que `_mic()`."""
+    if 'mic' not in _DATOS:
+        _mic()
+    return _DATOS.get('vivo') or []
+
+
+def _cuenta_dicha(did):
+    """Una cuenta en palabras para una pista: su nombre en la Lista, el dueño de una «otra cuenta», o que no está."""
+    por_id = _lista_por_id()
+    if str(did) in por_id:
+        return 'la cuenta de %s' % por_id[str(did)]
+    d = _dueno_de_cuenta(did)
+    return ('una cuenta de %s' % d) if d else 'una cuenta fuera de la Lista (%s)' % did
+
+
+def _texto_vivo(f):
+    """🕵️ Una pista en vivo (`_vivo()`) en una línea, o `''`."""
+    _sv, _ll, bat, tipo, did, lados, dato, n, _t = f[:9]
+    dato = dato or {}
+    cruce = ' vs '.join(str(x) for x in lados or []) or 'una batalla'
+    ronda = (' (%s)' % str(bat).split(':')[0]) if bat else ''
+    mins = ' · %d min' % n if n else ''
+    extra = ''
+    if dato.get('llave') == 1:
+        extra += '; juega en otra batalla de esa llave'
+    if dato.get('ins') == 0:
+        extra += '; no se anotó en ese servidor'
+    if tipo == 'suplente':
+        return '🕵️ En vivo, en «%s»%s: rapeó %s y no %s%s%s' % (
+            cruce, ronda, _cuenta_dicha(did), _y(['«%s»' % x for x in dato.get('por') or []]) or 'un lado', extra, mins)
+    if tipo == 'tres':
+        return '🕵️ En vivo, en «%s»%s: rapearon los dos y también %s (¿un refuerzo?)%s%s' % (cruce, ronda, _cuenta_dicha(did), extra, mins)
+    if tipo == 'ajeno':
+        return '🕵️ En vivo, en «%s»%s: rapeó también %s, que no es de ningún lado%s%s' % (cruce, ronda, _cuenta_dicha(did), extra, mins)
+    if tipo == 'orden':
+        return '🕵️ En vivo se jugó «%s»%s cuando la llave decía que iba «%s»%s' % (
+            cruce, ronda, ' vs '.join(str(x) for x in dato.get('llaveLados') or []) or 'otra', mins)
+    if tipo == 'apodo':
+        otro = (', que es el nombre de %s' % _cuenta_dicha(dato['otro'])) if dato.get('otro') else ''
+        return '🕵️ En la llamada, %s se llamaba «%s»%s%s' % (_cuenta_dicha(did), dato.get('nk') or '?', otro, mins)
+    if tipo == 'sin_beat':
+        return '🕵️ En vivo, %s: %s s de rap sin beat%s' % (('en «%s»%s' % (cruce, ronda)) if lados else 'una batalla', dato.get('rap') or '?', mins)
+    return ''
+
+
+def _en_vivo(nombre=None, num=None, eventos=None, lados=None):
+    """`[líneas]`: las pistas en vivo de la llave de ese evento (por su servidor y su ventana, `_ventana()`) que tocan a
+    ese nombre —está en la batalla, o un apodo de la llamada era ese nombre— o, con `lados`, a esa batalla. 🔑 Dlx,
+    01/12/2026: que el bot «entienda» los eventos en vivo; acá son pistas, nunca respuestas."""
+    ev, desde, hasta = _ventana(num, eventos)
+    if not ev or len(ev) < 2 or desde is None:
+        return []
+    parte = lambda l: {norm(_sin_bandera(x)) for x in re.split(r'\s*[+&,]\s*', str(l or '')) if x.strip()} - {''}
+    k = norm(_sin_bandera(nombre)) if nombre else ''
+    quiero = {norm(_sin_bandera(x)) for x in lados or []} - {''}
+    out = []
+    for f in _vivo():
+        if str(f[0]).upper() != str(ev[1]).upper() or not (desde <= (f[8] or 0) <= hasta + 3600000):
+            continue
+        en = set().union(*[parte(x) for x in f[5] or []]) if f[5] else set()
+        if f[3] == 'orden':
+            en |= set().union(*[parte(x) for x in (f[6] or {}).get('llaveLados') or []]) if (f[6] or {}).get('llaveLados') else set()
+        toca = False
+        if k and len(k) >= 2:
+            toca = k in en or (f[3] == 'apodo' and norm(_sin_bandera(str((f[6] or {}).get('nk') or '').split('|')[-1])) == k)
+        if quiero and {norm(_sin_bandera(x)) for x in f[5] or []} == quiero:
+            toca = True
+        t = _texto_vivo(f) if toca else ''
+        if t and t not in out:
+            out.append(t)
+    return out[:4]
 
 
 #: un nombre de hasta tantas letras es «corto»: se parece a demasiada gente
@@ -3853,11 +3932,17 @@ def _pistas(p):
         out.append(_posibles(p['detalle']))
         out.append(_en_llamada(p['detalle'], _num_evento(p))[0])
         out.append(_en_mic(p['detalle'], _num_evento(p))[0])
+        # 🕵️ lo que no cuadró en vivo con ese nombre (01/12/2026): quién rapeó por él, su apodo, el orden
+        out += _en_vivo(p['detalle'], _num_evento(p))
         out.append(_termino(p['detalle'], _num_evento(p)))
         out += _peleas(p['detalle'], _num_evento(p))
     elif t == 'Batalla sin ganador':
         mot = (p['match'] or '').strip()
         out.append(_MOTIVO.get(mot, mot) if mot else '')
+        # 🕵️ y lo que no cuadró en vivo en esa batalla: quién rapeó de verdad (01/12/2026)
+        _pb = partes_batalla(p.get('detalle'))
+        if _pb:
+            out += _en_vivo(num=_num_evento(p), lados=_pb[4])
     elif t == 'alta':
         if p['sug'] and p['sug'] != '—':
             out.append('¿Será %s?' % p['sug'].replace(', ', ' o '))
@@ -6407,6 +6492,21 @@ def _self_check():
             _DATOS['mic'] = [('FFA', 'PEPE', '2', 'L1', 'Octavos:0', t0), ('FFA', 'PEPE', '9', 'L2', 'Cuartos:1', t0)]
             qm = armar([(100, {'Tipo': nd, 'Detalle': 'PEPE 🇻🇪', 'Origen': 'evento #371'})], ev4)
             ok(_cuenta_de(qm[0], ev4)[1] != 'microfono', '🎙️ dos cuentas distintas para el mismo nombre: no elige')
+            # 🕵️ las pistas en vivo (01/12/2026): la llave decía «PEPE vs LALO» y rapeó la cuenta de Jult por LALO
+            _DATOS['vivo'] = [
+                ('FFA', 'L9', 'Octavos:0', 'suplente', '2', ['PEPE 🇻🇪', 'LALO'], {'por': ['LALO'], 'llave': 0, 'ins': 0, 'rap': 40}, 3, t0 + 600000),
+                ('FFA', 'L9', 'Octavos:1', 'orden', '', ['TITO', 'CHAN'], {'llave': 'Octavos:0', 'llaveLados': ['PEPE', 'LALO']}, 2, t0 + 700000),
+                ('FFA', 'L9', '', 'apodo', '2', [], {'nk': '#4 | LALO', 'otro': '', 'fuerte': 0}, 2, t0 + 800000),
+                ('FFA', 'L9', 'Octavos:0', 'tres', '2', ['ZETA', 'YOYO'], {'llave': 0, 'ins': 1}, 2, t0 + 5 * 86400000)]
+            pv = _en_vivo('LALO', '371', ev4)
+            ok(len(pv) == 3 and 'rapeó la cuenta de Jult y no «LALO»' in pv[0] and 'no se anotó' in pv[0]
+               and 'la llave decía que iba «PEPE vs LALO»' in pv[1] and 'se llamaba «#4 | LALO»' in pv[2],
+               '🕵️ las pistas en vivo de ese nombre: quién rapeó por él, el orden y su apodo en la llamada  %s' % pv)
+            ok(_en_vivo('ZETA', '371', ev4) == [] and _en_vivo('LALO', '999', ev4) == [],
+               '🕵️ lo de otra noche no es de este evento, y sin evento no hay pista')
+            ok(len(_en_vivo(num='371', eventos=ev4, lados=['PEPE 🇻🇪', 'LALO'])) == 1,
+               '🕵️ y la «Batalla sin ganador» de esos dos lados la trae')
+            _DATOS['vivo'] = []
             _DATOS['mic'] = []
             _DATOS['llamada']['FFA']['5'] = {'n': ['Motera'], 'c': ['🎤'], 't': [t0 + 900000]}
             qs = armar([(91, {'Tipo': nd, 'Detalle': 'MOTERA 🇨🇴', 'Origen': 'evento #371'})], ev4)

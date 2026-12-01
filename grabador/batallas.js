@@ -295,6 +295,40 @@ function rapeaEn(tramos, lim) {
   return false;
 }
 
+/**
+ * 🕵️ ¿RAPEÓ EN LOS ÚLTIMOS SEGUNDOS? (01/12/2026, las pistas en vivo: `rapeoReciente()` de vivo.js). La misma regla que
+ * `rapeaEn()` —`RAP_S` de habla en `RAP_VENTANA_S`, o un turno denso—, pero mirando sólo `[desdeMs, hastaMs]` de la
+ * grabación y sin recorrer la noche entera: se llama cada minuto. Devuelve los segundos que habló ahí si rapeó, o 0.
+ */
+export function rapeaVentana(tramos, desdeMs, hastaMs) {
+  const tr = [];
+  for (let i = (tramos || []).length - 1; i >= 0; i--) {
+    const [a, b] = tramos[i];
+    if (b <= desdeMs) break;
+    if (a < hastaMs) tr.push([Math.max(a, desdeMs) - desdeMs, Math.min(b, hastaMs) - desdeMs]);
+  }
+  if (!tr.length) return 0;
+  const n = Math.max(1, Math.ceil((hastaMs - desdeMs) / 1000 / PASO_S));
+  const a = porBalde(tr, n);
+  const w = Math.max(1, Math.round(RAP_VENTANA_S / PASO_S));
+  let rapea = false;
+  for (let k = 0; k + Math.min(w, n) <= n && !rapea; k++) rapea = rapeaDesde(a, k, w, n);
+  return rapea ? Math.round(a.reduce((s, x) => s + x, 0)) : 0;
+}
+
+/** 🎵 Los segundos que sonó la música de algún bot en `[desdeMs, hastaMs]` (`Habla.t` de la música). */
+export function musicaVentana(musica, desdeMs, hastaMs) {
+  let s = 0;
+  for (const tr of (musica && musica.values ? musica.values() : [])) {
+    for (let i = tr.length - 1; i >= 0; i--) {
+      const [a, b] = tr[i];
+      if (b <= desdeMs) break;
+      s += Math.max(0, Math.min(b, hastaMs) - Math.max(a, desdeMs));
+    }
+  }
+  return Math.round(s / 1000);
+}
+
 // 🎤 EL PRESENTADOR, EN UN EVENTO CORTO (25/11/2026, WOF: 28 min). Las ventanas de las anclas duran de 10 a 25 min, así que
 // en una grabación corta cubren casi toda la grabación y TODOS hablaban en el 60 % de ellas: los diez quedaban «fijos» y
 // nunca había suplente. Ahora cuentan sólo las ventanas de menos de la mitad de la grabación, y además es fijo quien habla

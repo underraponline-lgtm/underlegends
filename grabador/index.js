@@ -1255,7 +1255,12 @@ client.once(Events.ClientReady, async () => {
   setInterval(() => vuelta(client).catch((e) => anotar('⚠️ vuelta:', String(e.message || e).slice(0, 150))), 20000);
   arrancarPrueba(client);
   if (E.VIVO !== '0') {
-    llamadas = new LlamadasVivo({ client, token: E.DISCORD_TOKEN, canalesDe: (gid) => CANALES_DE[gid] || null, anotar });
+    // 🕵️ y lo que se rapea en la grabación en curso de ese servidor, para las pistas en vivo (`rapeoReciente()` de vivo.js)
+    const hablaDe = (gid) => {
+      const g = grabando.get(gid);
+      return g && !g.cerrando && !g.pausa && g.t0 !== undefined ? { habla: g.habla.t, musica: g.musica.t, ms: g.ms() } : null;
+    };
+    llamadas = new LlamadasVivo({ client, token: E.DISCORD_TOKEN, canalesDe: (gid) => CANALES_DE[gid] || null, hablaDe, anotar });
     llamadas.arrancar();
     anotar('🎙️👀 micrófonos y público de las llamadas en vivo: prendido');
   }

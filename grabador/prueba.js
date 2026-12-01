@@ -362,6 +362,35 @@ console.log('\n🎙️👀 las llamadas en vivo: micrófonos y público\n');
   const p2 = pedidos.filter((p) => p.ruta === '/avisos/publico').pop();
   ok(p2 && p2.b.tanda === p1.b.tanda && p2.b.min['701'] === 8 && L.tandas.size === 0,
     'si no llegó, sale de nuevo con el MISMO id (el objeto no la cuenta dos veces) y lo de ese minuto adentro');
+  ok(!('ha' in mic.b.g['111111']) && !('nk' in mic.b.g['111111']), 'sin grabación en ese servidor, la foto es la de siempre (sin `ha`)');
+
+  // 🕵️ lo que se rapea, para las pistas en vivo (01/12/2026): `rapeoReciente()` sobre la grabación en curso
+  const B = await import('./batallas.js');
+  const h = new B.Habla(), mu = new B.Habla();
+  const hablar = (hh, id, a, b, respira = 0) => { for (let ms = a * 1000; ms < b * 1000; ms += 20) if (!respira || (ms / 1000 - a) % 4 < 4 - respira) hh.agregar(id, ms); };
+  hablar(h, '710000000000000001', 900, 960);              // Ana, hace rato (fuera de la ventana; los tramos llegan en orden)
+  hablar(h, '710000000000000001', 1000, 1060, 0.6);       // Ana rapea un minuto, respirando
+  hablar(h, '710000000000000002', 1062, 1120, 0.6);       // Bea le contesta
+  hablar(h, '710000000000000003', 1100, 1102);            // el presentador: «¡tiempo!»
+  for (let s = 1101; s < 1120; s += 4) hablar(h, '710000000000000004', s, s + 1);   // alguien del público, de a ratos
+  hablar(mu, 'beatbot', 990, 1080);                       // el beat, hasta 1080
+  const r = V.rapeoReciente({ habla: h.t, musica: mu.t, ms: 1125 * 1000 });
+  ok(r && Object.keys(r.ha).sort().join() === '710000000000000001,710000000000000002' && r.ha['710000000000000002'] > 40 && r.mv === true
+    && r.mu === 90, `rapean Ana y Bea en los últimos ${V.RAPEO_VENTANA_S} s; el presentador y el público no; el beat sonó 90 s (${JSON.stringify(r)})`);
+  const r2 = V.rapeoReciente({ habla: h.t, musica: mu.t, ms: 1300 * 1000 });
+  ok(r2 && !Object.keys(r2.ha).length && r2.mu === 0 && r2.mv === true, 'tres minutos después ya no rapea nadie, y no suena el beat (pero sonó en la noche)');
+  ok(V.rapeoReciente(null) === null && V.apodoLimpio('  Ana\n\t🇦🇷 ') === 'Ana 🇦🇷', 'sin grabación, nada; el apodo, en una línea');
+  // y viaja con la foto de los micrófonos, con el apodo de quien rapea
+  const gm = new Map([['710000000000000001', { displayName: '#3 | Ana' }], ['710000000000000002', { displayName: 'Bea' }]]);
+  const client2 = { on() {}, guilds: { cache: new Map([['111111', { id: '111111', afkChannelId: 'afk', voiceStates: { cache: voz },
+    members: { cache: gm } }]]) } };
+  const L2 = new V.LlamadasVivo({ client: client2, token: 'abc', anotar: () => {}, fetch: fetchFalso,
+    hablaDe: (gid) => (gid === '111111' ? { habla: h.t, musica: mu.t, ms: 1125 * 1000 } : null) });
+  pedidos.length = 0;
+  await L2.minuto(Date.now());
+  const m2 = (pedidos.find((p) => p.ruta === '/avisos/voz-vivo') || { b: { g: {} } }).b.g['111111'] || {};
+  ok(m2.ab && m2.ha && m2.ha['710000000000000001'] > 0 && m2.mu === 90 && m2.mv === true && m2.nk['710000000000000001'] === '#3 | Ana'
+    && m2.nk['710000000000000002'] === 'Bea', 'con grabación, la foto lleva quién rapea, el beat y sus apodos', JSON.stringify(m2));
 }
 
 // ── ⚔️ cada batalla en la grabación (batallas.js, 21/11/2026) ──

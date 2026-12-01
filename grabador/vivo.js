@@ -17,6 +17,7 @@
 // 🔒 IDs de gente: al objeto y a ningún otro lado. El log dice cuántos, nunca quién.
 import crypto from 'node:crypto';
 import { Events } from 'discord.js';
+import { rapeaVentana, musicaVentana } from './batallas.js';
 
 export const VIGIA = 'https://liga-global-bot.liga-global-ul.workers.dev';
 //: 🎙️ una llave publicada o editada hace más que esto ya no está en juego (lo mismo que `LLAVE_H` de en_llamada.py)
@@ -85,6 +86,39 @@ export function enJuego(llaves, ahora, horas) {
   return out;
 }
 
+// 🕵️ LO QUE SE RAPEA AHORA, PARA LAS PISTAS EN VIVO (01/12/2026; Dlx: que el bot «entienda» los eventos en vivo, capa 1:
+// sin IA ni transcripción). Mientras ULAYA graba un servidor sabe quién HABLA de verdad (Discord sólo manda audio de quien
+// habla: `Habla` de batallas.js), y eso dice más que un micrófono abierto —el público también lo deja abierto—. Con la foto
+// de los micrófonos van `ha` (quién RAPEÓ en los últimos `RAPEO_VENTANA_S`, con la regla de `rapeaVentana()`, y cuántos
+// segundos), `mu` (segundos de música de un bot en esa ventana), `mv` (si en esta grabación ya sonó un bot de música: sin
+// eso no se puede decir «sin beat») y `nk` (el apodo en ese servidor de quien rapea, para comparar con su nombre de la
+// Lista). 🔒 Al objeto y a ningún otro lado; el log no los dice.
+//: la ventana: un turno largo y el del rival (dos turnos de un minuto entran)
+export const RAPEO_VENTANA_S = 150;
+//: los apodos que se mandan, como mucho (los que rapean son dos, tres o cuatro)
+export const APODOS_MAX = 12;
+
+/**
+ * `{ha, mu, mv}` de una grabación en curso: `habla` y `musica` son los `Habla.t` (id → tramos en ms de la grabación) y
+ * `ms` el instante actual de la grabación. Sin grabación (`null`), `null`.
+ */
+export function rapeoReciente(g, ventanaS = RAPEO_VENTANA_S) {
+  if (!g || !g.habla || !(Number(g.ms) > 0)) return null;
+  const hasta = Number(g.ms), desde = Math.max(0, hasta - ventanaS * 1000);
+  const ha = {};
+  for (const [id, tr] of g.habla) {
+    if (!/^\d{5,25}$/.test(String(id))) continue;
+    const s = rapeaVentana(tr, desde, hasta);
+    if (s) ha[String(id)] = s;
+  }
+  let mv = false;
+  for (const tr of (g.musica && g.musica.values ? g.musica.values() : [])) if (tr && tr.length) { mv = true; break; }
+  return { ha, mu: musicaVentana(g.musica, desde, hasta), mv };
+}
+
+/** El apodo en limpio, para el objeto: sin saltos de línea y con tope. */
+export const apodoLimpio = (s) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+
 /** El estado de voz de discord.js, a lo que usan las funciones de arriba. */
 const plano = (vs) => ({
   id: vs.id, canal: vs.channelId, bot: !!(vs.member && vs.member.user && vs.member.user.bot),
@@ -97,10 +131,11 @@ export class LlamadasVivo {
    * @param {import('discord.js').Client} o.client
    * @param {string} o.token            el DISCORD_TOKEN, para la clave del ciclo
    * @param {(gid: string) => string[]|null} o.canalesDe   las llamadas de competencia conocidas de un servidor
+   * @param {(gid: string) => object|null} o.hablaDe   🕵️ la grabación en curso de un servidor (`{habla, musica, ms}`), o null
    * @param {Function} o.anotar         el log
    */
-  constructor({ client, token, canalesDe = () => null, anotar = console.log, fetch: f = globalThis.fetch }) {
-    Object.assign(this, { client, canalesDe, anotar, fetch: f });
+  constructor({ client, token, canalesDe = () => null, hablaDe = () => null, anotar = console.log, fetch: f = globalThis.fetch }) {
+    Object.assign(this, { client, canalesDe, hablaDe, anotar, fetch: f });
     this.clave = claveCiclo(token);
     this.vivos = {};          // g -> {sv, llave, ed}, con LLAVE_H
     this.vivoT = 0;
@@ -143,12 +178,27 @@ export class LlamadasVivo {
     return guild ? [...guild.voiceStates.cache.values()].map(plano) : [];
   }
 
-  /** 🎙️ La foto de los micrófonos de los servidores en juego: `{g: {sv, ab, en}}`. */
+  /** 🎙️ La foto de los micrófonos de los servidores en juego: `{g: {sv, ab, en}}`, y si ULAYA graba ahí, lo que se rapea
+   *  (`ha`, `mu`, `mv`, `nk`: ver `rapeoReciente()`). */
   fotoMic() {
     const out = {};
     for (const [g, v] of Object.entries(this.vivos)) {
       if (!this.client.guilds.cache.has(g)) continue;
       out[g] = Object.assign(microfonos(this.estados(g)), { sv: v.sv });
+      let r = null;
+      try { r = rapeoReciente(this.hablaDe(g)); } catch (e) { r = null; }
+      if (!r) continue;
+      Object.assign(out[g], r);
+      // los apodos de quien rapea y, si son pocos, de quien tiene el micrófono abierto
+      const guild = this.client.guilds.cache.get(g);
+      const ids = [...new Set(Object.keys(r.ha).concat(out[g].ab.length <= 6 ? out[g].ab : []))].slice(0, APODOS_MAX);
+      const nk = {};
+      for (const id of ids) {
+        const m = guild && guild.members && guild.members.cache && guild.members.cache.get(id);
+        const n = apodoLimpio(m && (m.displayName || (m.user && (m.user.globalName || m.user.username))));
+        if (n) nk[id] = n;
+      }
+      if (Object.keys(nk).length) out[g].nk = nk;
     }
     return out;
   }
