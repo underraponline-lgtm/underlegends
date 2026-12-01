@@ -125,6 +125,10 @@ def resultado(run):
     n = n[-1] if n else None
     au = [int(x) for x in re.findall(r'(\d+) batallas en audio', log)]
     ULTIMO_AUDIOS = au[-1] if au else None
+    # 🧱 una noche floja da 0 shorts A PROPÓSITO (el piso de calidad del motor, Dlx 01/12/2026: «sí, eso de los shorts es muy
+    # buena idea»): «piso: 0 de N batallas llegan» es una corrida bien, no una falla que se reintenta y avisa por DM
+    if j.get('conclusion') == 'success' and not n and re.search(r'piso: 0 de \d+ batallas llegan', log):
+        return 'bien', 0
     return ('bien' if j.get('conclusion') == 'success' and n else 'mal'), n
 
 
@@ -196,7 +200,7 @@ def main():
             # 🚨 EL ROBOT NO FALLA CALLADO (Dlx, 25/11: «all of them»): si la segunda vuelta también salió mal, o salieron
             # shorts pero ninguna batalla en audio, UN DM a Dlx con la corrida. Por pantalla, sólo que se avisó
             falla = ('salió mal dos veces: %s shorts' % (n if n is not None else 0)) if est == 'mal' and v['como'] == 'reintento' \
-                else ('salieron %d shorts pero ninguna batalla en audio' % n) if est == 'bien' and ULTIMO_AUDIOS == 0 else ''
+                else ('salieron %d shorts pero ninguna batalla en audio' % n) if est == 'bien' and n and ULTIMO_AUDIOS == 0 else ''
             if falla:
                 v['falla'] = falla             # de madrugada no se avisa: se avisa de día (abajo)
             if falla and APLICAR and not v.get('avisado') and not _madrugada():
