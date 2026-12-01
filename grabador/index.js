@@ -345,6 +345,7 @@ class Grabacion {
     this.quien = new Map();      // id -> { nombre, bot }
     this.medidores = new Map();  // id -> MedidorVoz (sólo personas: la música de un bot no recibe avisos)
     this.habla = new Habla();     // ⚔️ cuándo habló cada uno (sólo personas): para ubicar cada batalla (batallas.js)
+    this.musica = new Habla();    // 🎵 cuándo sonó la música de un bot (el beat): va al guion, no ubica batallas
     this.avisos = 0;
     this.midiendo = false;
     this.vacia = null;           // desde cuándo hay menos de SALIR_CON
@@ -371,7 +372,8 @@ class Grabacion {
     try {
       fs.writeFileSync(path.join(this.dir, 'estado.json'), JSON.stringify({ v: 1, g: this.guild.id, canal: this.canal.id,
         motivo: this.motivo, inicio: this.inicio.toISOString(), seg: this.ms() / 1000, afuera: this.afuera, pausas: this.pausas,
-        quien: Object.fromEntries(this.quien), voces: [...this.pistas.keys()], habla: Object.fromEntries(this.habla.t), ...extra }));
+        quien: Object.fromEntries(this.quien), voces: [...this.pistas.keys()], habla: Object.fromEntries(this.habla.t),
+        musica: Object.fromEntries(this.musica.t), ...extra }));
     } catch (e) { /* una foto menos */ }
   }
 
@@ -603,6 +605,7 @@ class Grabacion {
       pista.agregar(p, ms);
       medidor?.agregar(p, ms);
       if (medidor) this.habla.agregar(id, ms);
+      else this.musica.agregar(id, ms);
     });
     // un error de descifrado corta el flujo: se suelta y el próximo «empezó a hablar» lo vuelve a abrir
     st.once('error', (e) => { anotar('⚠️ una voz se cortó:', String(e.message || e).slice(0, 100)); this.subs.delete(id); });
@@ -809,7 +812,7 @@ class Grabacion {
         try {
           const hj = path.join(this.trabajo, 'habla.json');
           fs.writeFileSync(hj, JSON.stringify({ v: 1, servidor: this.guild?.id || '', inicio: this.inicio.toISOString(),
-            seg: Math.round(seg), habla: Object.fromEntries(this.habla.t) }));
+            seg: Math.round(seg), habla: Object.fromEntries(this.habla.t), musica: Object.fromEntries(this.musica.t) }));
           await canal.send({ files: [{ attachment: hj, name: 'habla.json' }], allowedMentions: { parse: [] } });
         } catch (e) { anotar('⚠️ habla.json:', String(e.message || e).slice(0, 120)); }
         // ⚔️ y cada batalla por separado, si se puede: nunca frena la entrega de la grabación entera
@@ -872,7 +875,7 @@ class Grabacion {
     if (!bs.length) return { ubicadas: 0, total, motivo: !r.ok ? `el Worker contestó ${r.status}` : !total ? 'no hay llave tocada mientras grababa' : `0 de ${total} batallas de la llave ubicadas por quién habló` };
     // 🎭 quién es quién en cada una (el foco del short): por ahora al log, para comprobarlo en un evento de verdad
     for (const b of bs) {
-      try { b.guion = guion(b, this.habla.t); anotar(`🎭 ${b.nombres.join(' vs ')}: ${resumenGuion(b.guion)}`); } catch (e) {
+      try { b.guion = guion(b, this.habla.t, this.musica.t); anotar(`🎭 ${b.nombres.join(' vs ')}: ${resumenGuion(b.guion)}`); } catch (e) {
         anotar('⚠️ guion:', String(e.message || e).slice(0, 100));
       }
     }
@@ -1025,6 +1028,7 @@ async function recuperar(client) {
     r.cerrando = true;
     r.quien = new Map(Object.entries(e.quien || {}));
     for (const [id, l] of Object.entries(e.habla || {})) r.habla.t.set(id, l);
+    for (const [id, l] of Object.entries(e.musica || {})) r.musica.t.set(id, l);
     for (const id of e.voces || []) {
       const ruta = path.join(dir, id + '.ogg');
       if (fs.existsSync(ruta) && fs.statSync(ruta).size > 0) r.pistas.set(id, { ruta });

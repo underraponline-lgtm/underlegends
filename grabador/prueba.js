@@ -571,6 +571,16 @@ console.log('\n⚔️ cada batalla en la grabación\n');
   ok(g3.otros.length === 1 && Math.abs(g3.otros[0][0] - 66) < 0.2 && Math.abs(g3.otros[0][1] - 75) < 0.2,
     'el que habla largo sin pelear es el presentador: no es turno ni reacción');
   ok(B.resumenGuion(g3) === 'turnos Ana 1 · Bea 1 · 2 reacciones del público · presentador 9 s', 'el resumen del log: ' + B.resumenGuion(g3));
+  // 🎵 el beat (01/12/2026): los paquetes del bot de música, aparte de `habla`. Suena de 1040 a 1132 (con un corte de 1 s
+  // al cambiar de pista) y antes, de 1000 a 1010, una canción de fondo que el motor descarta (nadie rapea)
+  const mus = new B.Habla();
+  for (let ms = 1000e3; ms < 1010e3; ms += 20) mus.agregar('jockie', ms);
+  for (let ms = 1040e3; ms < 1132e3; ms += 20) if (ms < 1090e3 || ms >= 1091e3) mus.agregar('jockie', ms);
+  const g3m = B.guion({ desde: 995, hasta: 1135, lados: [['ana'], ['bea']], nombres: ['Ana', 'Bea'] }, h3.t, mus.t);
+  ok(JSON.stringify(g3m.musica) === '[[5,15],[45,137]]' && JSON.stringify(g3m.turnos) === JSON.stringify(g3.turnos),
+    `el guion trae cuándo sonó el beat, en segundos del clip, sin tocar los turnos (${JSON.stringify(g3m.musica)})`);
+  ok(!('musica' in g3) && B.resumenGuion(g3m).endsWith(' · beat 102 s') && JSON.stringify(B.musicaDe(mus.t, 1200, 1300)) === '[]',
+    'sin el bot de música, el guion queda como antes; con él, el log dice cuánto beat hubo');
   // 👥 un 2vs2: cada turno dice quién de la pareja rapeó (el short hace brillar a ese, no al equipo entero)
   const h2v2 = new B.Habla();
   const habla2v2 = (id, a, b) => { for (let ms = a * 1000; ms < b * 1000; ms += 20) h2v2.agregar(id, ms); };

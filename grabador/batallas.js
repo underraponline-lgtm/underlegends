@@ -521,11 +521,26 @@ function unir(tramos, hueco) {
   return out;
 }
 
+// 🎵 CUÁNDO SUENA EL BEAT (Dlx, 01/12/2026: «cuando empieza el beat, es ahí cuando la ronda empieza. Si no hay beat, ¿por
+// qué grabar eso?»). La música la pone un bot (Jockie, Rythm…) y Discord sólo manda sus paquetes mientras suena, igual que
+// con la voz: sus paquetes son el reloj del beat. Van aparte de `habla` (`Grabacion.musica`, que no ubica batallas) y entran
+// al guion como `musica: [[a, z]]`: el motor deja de cada batalla sólo lo que se rapea con beat (`archivo_reels.tramos()`).
+// Dos tramos a menos de `MUSICA_HUECO_S` son el mismo beat (un corte del bot al cambiar de pista)
+export const MUSICA_HUECO_S = 2;
+
+/** Los tramos donde suena algún bot de música adentro del clip `[desde, hasta]` (segundos del clip), o [] si no hubo. */
+export function musicaDe(musica, desde, hasta) {
+  if (!musica) return [];
+  const todos = [...musica.values()].flatMap((tr) => recortar(tr, desde, hasta));
+  return unir(todos, MUSICA_HUECO_S).filter(([a, z]) => z - a >= 1).map(([a, z]) => [decima(a), decima(z)]);
+}
+
 /**
  * Quién es quién en una batalla de `ubicarTodas()`: `{dur, lados: [{n, ids}], voz, turnos: [{lado, i, f}],
- * publico: [{t, n}], otros}`. `habla` es el `Map(id → tramos)` de toda la grabación (sólo personas: los bots no entran).
+ * publico: [{t, n}], otros, musica}`. `habla` es el `Map(id → tramos)` de toda la grabación (sólo personas: los bots no
+ * entran); `musica`, el de los bots (el beat, ver `musicaDe()`).
  */
-export function guion(b, habla) {
+export function guion(b, habla, musica = null) {
   const desde = b.desde, hasta = b.hasta;
   const lados = (b.lados || []).map((l) => (l || []).map(String));
   const enBatalla = new Set(lados.flat());
@@ -572,6 +587,7 @@ export function guion(b, habla) {
     }),
     publico: publico.map((p) => ({ t: decima(p.t), n: p.quien.size })),
     otros: otros.sort((x, y) => x[0] - y[0]).map(([a, z]) => [decima(a), decima(z)]),
+    ...(musica ? { musica: musicaDe(musica, desde, hasta) } : {}),
   };
 }
 
@@ -579,7 +595,9 @@ export function guion(b, habla) {
 export function resumenGuion(g) {
   const t = g.lados.map((l, k) => `${l.n || '?'} ${g.turnos.filter((x) => x.lado === k).length}`).join(' · ');
   const pres = Math.round(g.otros.reduce((s, [a, z]) => s + z - a, 0));
-  return `turnos ${t} · ${g.publico.length} reacciones del público` + (pres ? ` · presentador ${pres} s` : '');
+  const beat = Math.round((g.musica || []).reduce((s, [a, z]) => s + z - a, 0));
+  return `turnos ${t} · ${g.publico.length} reacciones del público` + (pres ? ` · presentador ${pres} s` : '')
+    + (g.musica ? ` · beat ${beat} s` : '');
 }
 
 /** «1:02:05» o «12:31». */
