@@ -17803,7 +17803,7 @@ export class Avisos {
 
   /** «A mano» para el Dashboard: los últimos pedidos, lo que se puede elegir, los topes y cuándo pasó el ciclo. */
   aManoDueno() {
-    const xs = this.sql.exec('SELECT id, tipo, datos, estado, creado, aplicado, error, quien FROM a_mano ORDER BY creado DESC LIMIT 40')
+    const xs = this.sql.exec('SELECT id, tipo, datos, estado, creado, aplicado, error, quien FROM a_mano ORDER BY creado DESC, rowid DESC LIMIT 40')
       .toArray().map((r) => {
         let datos = {};
         try { datos = JSON.parse(r.datos) || {}; } catch (e) { datos = {}; }
