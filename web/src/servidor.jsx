@@ -72,8 +72,8 @@ export function MesSv({ liga, sv, enc }) {
               <small>{mayus(m.nombre)} {m.mes.slice(0, 4)}</small>
               <ul>{S.cats_sv.map(([c, n]) => {
                 const x = (m.sv[sv].cats || {})[c] || {};
-                const fila = (x.nom || []).find((y) => y.op === x.gana);
-                return fila ? <li key={c}><Nominado liga={liga} cat={c} x={fila} /><em>{n}</em>{reparto(x, liga)}</li> : null;
+                const filas = [x.gana].concat(x.tambien || []).map((op) => (x.nom || []).find((y) => y.op === op)).filter(Boolean);
+                return filas.length ? <li key={c}>{filas.map((fila) => <Nominado key={fila.op} liga={liga} cat={c} x={fila} />)}<em>{n}</em>{reparto(x, liga)}</li> : null;
               })}</ul>
             </div>
           ))}

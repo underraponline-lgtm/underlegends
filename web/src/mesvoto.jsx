@@ -250,7 +250,9 @@ export function CatVoto({ liga, enc, cat, nombre, de, x, encId, cerrado, nota, g
   const nom0 = (x && x.nom) || [];
   if (!nom0.length) return null;
   const gana = cerrado ? x.gana : '';
-  const nom = gana ? nom0.filter((y) => y.op === gana).concat(nom0.filter((y) => y.op !== gana)) : nom0;
+  // 🤝 `tambien`: otro ganador agregado después del cierre (bot/mes_awards.py, `ganadores_sv()`): los dos con «GANÓ», primero
+  const ganan = gana ? [gana].concat(x.tambien || []) : [];
+  const nom = gana ? nom0.filter((y) => ganan.includes(y.op)).concat(nom0.filter((y) => !ganan.includes(y.op))) : nom0;
   const E = encId ? ((liga.d.enc || []).find((e) => e.id === encId) || null) : null;
   const mio = E && enc ? enc.mio[E.id] : '';
   const est = (E && enc && enc.est[E.id]) || {};
@@ -273,7 +275,7 @@ export function CatVoto({ liga, enc, cat, nombre, de, x, encId, cerrado, nota, g
         {pie ? <span className="sd-pie" aria-live="polite">{pie}</span> : null}
       </div>
       <ol className="sd-noms" style={{ '--cols': cols }} aria-label={nombre}>
-        {nom.map((y) => <li key={y.op}><Nom liga={liga} cat={cat} y={y} tipo={tipo} E={E} mio={mio} va={est.va} gana={gana && y.op === gana} /></li>)}
+        {nom.map((y) => <li key={y.op}><Nom liga={liga} cat={cat} y={y} tipo={tipo} E={E} mio={mio} va={est.va} gana={ganan.includes(y.op)} /></li>)}
       </ol>
     </div>
   );

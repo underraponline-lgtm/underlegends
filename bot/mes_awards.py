@@ -715,6 +715,13 @@ def ganadores_sv(d=None, con_x=False):
                 fila = next((y for y in x.get('nom') or [] if y['op'] == x.get('gana')), None)
                 if fila:
                     out.append((mes, sv, cat, x['gana'], fila, x) if con_x else (mes, sv, cat, x['gana'], fila))
+                # 🤝 `tambien`: otro ganador agregado a mano después del cierre (Dlx, 01/12/2026, el rapero de octubre en FRZ:
+                # «dáselo también a Dynoco», que con los datos corregidos del #533 iba arriba). El de antes NO se saca: ya cobró.
+                # Cobra por `premio` (agregarlo ahí con su Discord) y sale en la publicación y en el Salón como uno más
+                for op2 in x.get('tambien') or []:
+                    f2 = next((y for y in x.get('nom') or [] if y['op'] == op2), None)
+                    if f2 and op2 != x.get('gana'):
+                        out.append((mes, sv, cat, op2, f2, x) if con_x else (mes, sv, cat, op2, f2))
     return out
 
 

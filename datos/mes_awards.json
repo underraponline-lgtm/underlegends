@@ -2653,6 +2653,13 @@
          "pts": 7500,
          "oro": 1,
          "ev": 1
+        },
+        {
+         "op": "Dynoco",
+         "n": "Dynoco",
+         "pts": 17000,
+         "oro": 2,
+         "ev": 3
         }
        ],
        "cuenta": {},
@@ -2664,8 +2671,17 @@
          "Scritura",
          "1559007314126704653",
          1000
+        ],
+        [
+         "Dynoco",
+         "588547235621371936",
+         1000
         ]
-       ]
+       ],
+       "tambien": [
+        "Dynoco"
+       ],
+       "nota": "Dynoco, agregado el 01/12/2026 (Dlx: «dáselo también a Dynoco»): con el #533 partido en tres eventos iba primero con 17.000. Scritura conserva el suyo."
       },
       "staff": {
        "nom": [
