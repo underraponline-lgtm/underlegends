@@ -2795,5 +2795,52 @@
   "sv": "WOF",
   "t_pregunta": ""
  },
+ "1577773502662971454": {
+  "autor": "1345454905325781012",
+  "canal": "1470097588635176960",
+  "canal_pregunta": "1470097588635176960",
+  "cuando": "2026-12-02T19:48:36.649000+00:00",
+  "donde": "llave",
+  "evento": "19 CUP X GDF DDF VOL. 1",
+  "fecha": "02/12",
+  "llave": "1577773502662971454",
+  "pregunta": "1577820099455488142",
+  "preguntada": "2026-12-02 5:53 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "FINAL",
+     "Ganador Semi 2"
+    ],
+    "ronda": "FINAL"
+   },
+   {
+    "lados": [
+     "SEMI 1",
+     "Adriagner🇳🇮"
+    ],
+    "ronda": "SEMIFINALES"
+   },
+   {
+    "lados": [
+     "LLAVE 1",
+     "Bloody"
+    ],
+    "ronda": "CUARTOS"
+   },
+   {
+    "lados": [
+     "LLAVE 2",
+     "Dominick 🇵🇪"
+    ],
+    "ronda": "CUARTOS"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": false,
+  "staff_probado": false,
+  "sv": "DDF",
+  "t_pregunta": "2026-12-02T22:53:46+00:00"
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }
