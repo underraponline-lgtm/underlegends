@@ -16275,6 +16275,41 @@
      []
     ]
    ]
+  },
+  "1577520377096179803": {
+   "id": "1577520377096179803",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796180566811,
+   "ed": 1796181525139,
+   "texto": "`[ OCTAVOS ]`\n⌞LRS AGUSTIN LA RELIQUIA MITO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞GUS XCLU BOTRAX⌝\n⌞OKAM⌝ 🆚 ⌞MCO⌝ 🆚 ⌞KARDEX⌝ 🆚 ⌞SIX⌝ 🆚 ⌞MD⌝",
+   "batallas": [
+    [
+     "OCTAVOS",
+     [
+      "LRS AGUSTIN LA RELIQUIA MITO",
+      "PARK JI SUNG",
+      "GUS XCLU BOTRAX"
+     ],
+     "PARK JI SUNG",
+     "veredicto",
+     []
+    ],
+    [
+     "OCTAVOS",
+     [
+      "OKAM",
+      "MCO",
+      "KARDEX",
+      "SIX",
+      "MD"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ]
+   ]
   }
  }
 }
