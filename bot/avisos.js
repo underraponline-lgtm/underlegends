@@ -5827,6 +5827,9 @@ export function directoExtraPublico(x, ahora = Date.now()) {
 export const A_MANO_TIPOS = ['pdt', 'insignia', 'pais', 'renombrar', 'mes', 'puntos'];
 //: los que se aplican en el objeto, sin esperar al ciclo
 export const A_MANO_AL_TOQUE = ['pdt'];
+//: ✏️ y lo que entra a la misma cola desde la Tienda, no desde el Dashboard (02/12/2026): el cambio de AKA comprado
+//: (`pedirAka()` de bot/tienda.js). `validarAMano()` no lo acepta: Dlx renombra con `renombrar`, gratis
+export const A_MANO_TIENDA = ['aka'];
 export const A_MANO_PDT_MAX = 100000;
 //: ✋ los Puntos de Temporada a mano (Dlx, 01/12/2026, «haz todos»): de -20.000 a 20.000 y nunca 0. Una fila «Ajuste» de
 //: ese evento en los resultados (`sheet/ajustes_mano.py`), que suma puntos y no cuenta como evento jugado. El mismo
@@ -7963,7 +7966,9 @@ export async function rutaAvisos(req, env, ruta) {
     // y abrir uno contestaba «Ese regalo ya no está» a todos. Las pruebas llamaban a la Tienda directo y no lo vieron:
     // ahora `bot/avisos_prueba.mjs` compara lo que lee bot/tienda.js con esta lista
     const c = { accion: d.accion, pieza: d.pieza, col: d.col, piezas: d.piezas, ranura: d.ranura, para: d.para, msg: d.msg,
-      id: d.id, si: d.si, poner: d.poner, v: d.v, i: d.i, dia: d.dia };
+      id: d.id, si: d.si, poner: d.poner, v: d.v, i: d.i, dia: d.dia, nuevo: d.nuevo, clave: d.clave };
+    // ✏️ el cambio de AKA (02/12/2026): el nombre nuevo y la clave del toque, sólo como texto (`pedirAka()` de bot/tienda.js)
+    for (const x of ['nuevo', 'clave']) if (c[x] !== undefined) c[x] = typeof c[x] === 'string' ? c[x].slice(0, x === 'nuevo' ? 80 : 40) : undefined;
     for (const x of Object.keys(c)) if (c[x] === undefined) delete c[x];
     const cuerpo = Object.assign(c, { quien: q.id, de: claveValida(de) ? de : '' });
     if (cfg && Number.isInteger(cfg.inicial)) { cuerpo.inicial = cfg.inicial; cuerpo.desde = Date.parse(cfg.desde || '') || 0; }
@@ -9320,7 +9325,8 @@ export async function rutaAvisos(req, env, ruta) {
     if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
     if (ruta === '/avisos/a-mano-ciclo') return elObjeto(env).fetch('https://avisos/a-mano-ciclo');
     const crudo = await req.text();
-    if (crudo.length > 60000) return json({ error: 'demasiado grande' }, 413);
+    // (02/12/2026: de 60.000 a 200.000, porque las opciones traen los nombres ocupados para el cambio de AKA, ~40 KB)
+    if (crudo.length > 200000) return json({ error: 'demasiado grande' }, 413);
     return elObjeto(env).fetch('https://avisos/a-mano-estados', { method: 'POST', body: crudo,
       headers: { 'content-type': 'application/json' } });
   }
@@ -18154,6 +18160,8 @@ export class Avisos {
       // sólo lo que todavía espera al ciclo: los Puntos ya se dieron, y lo aplicado no se deshace desde acá
       const n = this.sql.exec("UPDATE a_mano SET estado = 'cancelado', aplicado = ? WHERE id = ? AND estado = 'pendiente'",
         ahora, String(d.cual || '')).rowsWritten || 0;
+      // ✏️ un cambio de AKA comprado en la Tienda, cancelado: le vuelven los Puntos (`akaCerrar()` de bot/tienda.js)
+      if (n) TI.akaCerrar(this, String(d.cual || ''), 'cancelado', 'Lo canceló la Liga', ahora);
       return n ? { ok: true, a_mano: this.aManoDueno() } : { error: 'ya no se puede cancelar: no está esperando al ciclo' };
     }
     if (op !== 'crear') return { error: 'no sé hacer eso' };
@@ -18164,11 +18172,12 @@ export class Avisos {
       : ahora.toString(36) + Math.random().toString(36).slice(2, 10);
     const id = 'am-' + clave;
     if (this.sql.exec('SELECT 1 AS x FROM a_mano WHERE id = ?', id).toArray()[0]) return { ok: true, ya: true, a_mano: this.aManoDueno() };
-    const dia = this.sql.exec('SELECT COUNT(*) AS n FROM a_mano WHERE creado > ?', ahora - 864e5).toArray()[0].n;
+    // (los cambios de AKA que compra la gente en la Tienda tienen sus propios topes: no cuentan acá)
+    const dia = this.sql.exec("SELECT COUNT(*) AS n FROM a_mano WHERE creado > ? AND tipo NOT IN ('" + A_MANO_TIENDA.join("','") + "')", ahora - 864e5).toArray()[0].n;
     if (dia >= A_MANO_DIA) return { error: 'ya van ' + dia + ' pedidos en 24 horas: es el tope' };
     const alToque = A_MANO_AL_TOQUE.includes(v.tipo);
     if (!alToque) {
-      const cola = this.sql.exec("SELECT COUNT(*) AS n FROM a_mano WHERE estado = 'pendiente'").toArray()[0].n;
+      const cola = this.sql.exec("SELECT COUNT(*) AS n FROM a_mano WHERE estado = 'pendiente' AND tipo NOT IN ('" + A_MANO_TIENDA.join("','") + "')").toArray()[0].n;
       if (cola >= A_MANO_EN_COLA) return { error: 'ya hay ' + cola + ' esperando al ciclo: espera a que pase' };
     }
     this.sql.exec('INSERT INTO a_mano (id, tipo, datos, estado, creado, quien) VALUES (?, ?, ?, ?, ?, ?)', id, v.tipo,
@@ -18206,12 +18215,15 @@ export class Avisos {
     const es = d && d.estados && typeof d.estados === 'object' ? Object.entries(d.estados).slice(0, 200) : [];
     for (const [id, x] of es) {
       if (!x || !['aplicado', 'error'].includes(x.estado)) continue;
-      const r = this.sql.exec('SELECT estado FROM a_mano WHERE id = ?', String(id)).toArray()[0];
+      const r = this.sql.exec('SELECT estado, tipo FROM a_mano WHERE id = ?', String(id)).toArray()[0];
       if (!r || !['pendiente', 'cancelado'].includes(r.estado) || (r.estado === 'cancelado' && x.estado !== 'aplicado')) continue;
       const t = Number(x.t) > 0 && Number(x.t) <= ahora + 6e5 ? Number(x.t) : ahora;
       const err = r.estado === 'cancelado' ? 'lo cancelaste cuando el ciclo ya lo estaba aplicando' : String(x.error || '').slice(0, 240);
-      n += this.sql.exec('UPDATE a_mano SET estado = ?, aplicado = ?, error = ? WHERE id = ?', x.estado, t,
+      const m = this.sql.exec('UPDATE a_mano SET estado = ?, aplicado = ?, error = ? WHERE id = ?', x.estado, t,
         x.estado === 'error' || r.estado === 'cancelado' ? err : '', String(id)).rowsWritten || 0;
+      n += m;
+      // ✏️ un cambio de AKA de la Tienda: aplicado avisa; rechazado devuelve los Puntos (`akaCerrar()` de bot/tienda.js)
+      if (m && r.tipo === 'aka') TI.akaCerrar(this, String(id), x.estado, x.estado === 'error' ? String(x.error || '').slice(0, 160) : '', ahora, r.estado);
     }
     const o = d && d.opciones && typeof d.opciones === 'object' ? d.opciones : null;
     if (o) {
@@ -18224,7 +18236,18 @@ export class Avisos {
       // 🗓️ los eventos de la temporada, para los Puntos de Temporada: `[número, nombre, servidor, fecha]`
       const evs = (Array.isArray(o.eventos) ? o.eventos : []).slice(0, 400).filter((x) => Array.isArray(x) && Number.isInteger(Number(x[0])) && Number(x[0]) > 0)
         .map((x) => [Number(x[0]), String(x[1] || '').slice(0, 40), String(x[2] || '').slice(0, 10), String(x[3] || '').slice(0, 5)]);
-      this.guardar('a_mano_opc', { t: ahora, insignias: ins, paises: pai, mes, eventos: evs });
+      // ✏️ para el cambio de AKA de la Tienda: los nombres y alias que ya son de alguien (`{clave: clave del dueño}`) y los
+      // famosos (`famosos._CON_ADORNOS`), así el objeto no cobra un nombre que el ciclo va a rechazar seguro
+      const ak = o.aka && typeof o.aka === 'object' ? o.aka : null;
+      const ocupados = {};
+      if (ak && ak.ocupados && typeof ak.ocupados === 'object') {
+        for (const [kk, v] of Object.entries(ak.ocupados).slice(0, 20000)) {
+          if (kk && kk.length <= 60 && typeof v === 'string' && v.length <= 60) ocupados[kk] = v;
+        }
+      }
+      const famosos = ak && Array.isArray(ak.famosos) ? ak.famosos.slice(0, 2000).map(String).filter((x) => /^[a-z0-9]{2,40}$/.test(x)) : [];
+      const akaOpc = ak ? { ocupados, famosos } : ((this.leer('a_mano_opc') || {}).aka || null);
+      this.guardar('a_mano_opc', Object.assign({ t: ahora, insignias: ins, paises: pai, mes, eventos: evs }, akaOpc ? { aka: akaOpc } : {}));
     } else {
       this.guardar('a_mano_opc', Object.assign({}, this.leer('a_mano_opc') || {}, { t: ahora }));
     }

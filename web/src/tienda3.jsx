@@ -63,7 +63,13 @@ const ERRORES = { incluida: 'Esta versión viene gratis con su pieza: no se comp
   ya_lo_tiene: 'Ya lo tiene.', no_verificado: 'Esa persona no está verificada.', no_se_regala: 'No se regala.', verificate: 'Primero verifícate.',
   no_miembro: 'El drop del día es de los Miembros de DRA.', ya: 'Ya abriste el de hoy.', todavia: 'La billetera todavía no está lista: prueba en un rato.',
   // (18/11/2026) los dos que la hoja de error (`errorPop`) mostraba como código: «No se pudo: lista_llena»
-  lista_llena: 'Tu lista está llena: saca alguna para sumar otra.', red: 'No hay conexión: prueba de nuevo.' };
+  lista_llena: 'Tu lista está llena: saca alguna para sumar otra.', red: 'No hay conexión: prueba de nuevo.',
+  // ✏️ el cambio de AKA (02/12/2026): los mismos códigos que `validarAka()` y `pedirAka()` de bot/tienda.js
+  aka_largo: 'El nombre tiene más de 20 caracteres.', aka_corto: 'El nombre necesita al menos 2 letras o números.',
+  aka_signos: 'Sólo letras, números, espacios y . - _ \' ! ? & + * ~ ^ ( ): sin @, #, barras ni emojis.', aka_link: 'El nombre no puede llevar links.',
+  aka_mismo: 'Ya te llamas así.', aka_feo: 'Ese nombre no pasa el filtro de palabras.', aka_ocupado: 'Ese nombre ya es de otra persona de la Liga (o es su alias).',
+  aka_famoso: 'Ese nombre es de un rapero conocido: elige uno tuyo.', aka_sin_lista: 'Todavía no estás en la Lista de la Liga: compite en tu primer evento y vuelve.',
+  aka_con_nombre: 'El cambio de AKA se pide con el nombre nuevo: recarga la Tienda.', aka_pendiente: 'Ya tienes un cambio esperando: se aplica en la próxima vuelta del ciclo.', aka_cola: 'Hay muchos cambios esperando: prueba en un rato.' };
 const esFondo = (c) => ['fp', 'fv', 'fe', 'fd', 'ff', 'fr'].includes(c);
 const seProbar = (p) => !!p && (['aro', 'deco', 'nom', 'carta'].includes(p.c) || esFondo(p.c));
 // lo de tu perfil no se prueba en el escenario, pero se pone igual (sale en tu perfil)
@@ -558,11 +564,29 @@ function gruposCarta(X, S, st, tengo, ids, vacio) {
 // (desde tu perfil, tu cuenta, tu menú y el Inventario), con su chip en el índice y con esta caja arriba de Nombres
 /** La pieza del cambio de AKA, o null si el catálogo no la trae (entonces no se dibuja nada: «sin dato no hay pieza») */
 const akaDe = (S) => Object.keys((S.cat && S.cat.piezas) || {}).find((id) => S.cat.piezas[id].c === 'serv') || null;
+// ✏️ cómo va tu último cambio de AKA (`yo.aka`, `akaDe()` de bot/tienda.js): pendiente, hecho o rechazado (con los Puntos de vuelta)
+function akaEstado(S) {
+  const a = S.yo && S.yo.aka;
+  if (!a) return '';
+  if (a.estado === 'pendiente') return 'Pendiente: «' + esc(a.nuevo) + '» se aplica en la próxima vuelta del ciclo.';
+  if (a.estado === 'aplicado') return 'Listo: ya te llamas «' + esc(a.nuevo) + '».';
+  return 'No se hizo' + (a.error ? ': ' + esc(a.error) : '') + '. Te devolvimos los Puntos.';
+}
+// lo que la página ya puede decir sin preguntar (lo demás —de otro, famoso, el filtro— lo dice el objeto)
+function akaPista(n) {
+  const x = String(n || '').replace(/\s+/g, ' ').trim();
+  if (!x) return '';
+  if ([...x].length > 20) return ERRORES.aka_largo;
+  if (/https?|www\.|discord|\.gg\b|\.(com|net|org|io|xyz|ly|me|tv|gg)\b/i.test(x)) return ERRORES.aka_link;
+  if (!/^[\p{L}\p{M}\p{N} .\-_'!?&+*~^()]+$/u.test(x)) return ERRORES.aka_signos;
+  if (x.normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '').length < 2) return ERRORES.aka_corto;
+  return '';
+}
 function cajaAka(X, S, tengo) {
   const id = akaDe(S);
   if (!id) return '';
   const p = S.cat.piezas[id], pr = precioIt(S, id), pronto = tiene(p, 'pronto');
-  const estado = pronto ? 'Sale pronto: ponlo en tu lista y la campana te avisa el día que se pueda.' : tengo.has(id) ? 'Ya lo tienes.' : '';
+  const estado = pronto ? 'Sale pronto: ponlo en tu lista y la campana te avisa el día que se pueda.' : akaEstado(S) || '';
   return `<div class="tz-aka" style="--r:${RZ[p.r][1]}"><span class="tz-aka-v">${vista(X, id)}</span>
     <div class="tz-aka-t"><b>Cambia tu AKA</b><span>${esc(p.d)}</span>${estado ? `<small>${estado}</small>` : ''}</div>
     <div class="tz-aka-b"><span class="tz-aka-p"><i class="tzr-pdt" aria-hidden="true">P</i>${num(pr)}</span><button class="tz-b blanco" data-abre="${id}">${pronto ? 'Ver' : 'Cambiar mi AKA'}</button></div></div>`;
@@ -686,6 +710,13 @@ function fichaPieza(X, S, st, tengo, liga, id) {
     if (mio) acc += `<div class="tz-tuyo">✓ Lo tienes${S.yo.numeros[id] ? ' · el tuyo es el #' + S.yo.numeros[id] + ' de ' + (ed ? ed.copias : 10) : ''}</div>${sePone(p) ? '<button class="tz-b prim" data-acc="poner">Usar ahora</button>' : ''}${inv && inv.deshacer ? '<button class="tz-b" data-acc="deshacer">Deshacer</button>' : ''}`;
     // 👑 una versión incluida (25/11/2026): viene gratis con su pieza; sola no se compra
     else if (tiene(p, 'inc')) acc += `<p class="tz-nota tz-ancho">Viene <b>gratis</b> con <b>${esc((S.cat.piezas[p.g] || {}).n || '')}</b>: quien la tiene, tiene todas sus versiones.</p><button class="tz-b prim" data-abre="${p.g}">Ver ${esc((S.cat.piezas[p.g] || {}).n || '')}</button><button class="tz-b" data-acc="probar">Probar</button>`;
+    // ✏️ el cambio de AKA se pide con el nombre nuevo (`aka`), no se compra como una pieza
+    else if (p.c === 'serv' && !tiene(p, 'pronto')) {
+      const a = S.yo && S.yo.aka, est = akaEstado(S);
+      if (est) acc += `<p class="tz-aka-est tz-ancho${a && a.estado === 'error' ? ' mal' : ''}">${est}</p>`;
+      acc += a && a.estado === 'pendiente' ? '<p class="tz-nota tz-ancho">Si no pasa, te devolvemos los Puntos solos.</p>'
+        : `<button class="tz-b prim" data-acc="aka">Cambiar mi AKA por ${num(pr)}</button><p class="tz-nota tz-ancho">Se revisa que no sea de otra persona ni de un famoso y que pase el filtro de palabras. Se cobra al pedirlo; si no pasa, te devolvemos los Puntos.</p>`;
+    }
     else if (tiene(p, 'pronto')) acc += `<p class="tz-fecha tz-ancho">Sale pronto</p><p class="tz-nota tz-ancho">Todavía no se vende: falta terminar lo que hace. Ponla en tu lista y la campana te avisa.</p>${cor}`;
     else if (tiene(p, 'num')) {
       const abre = ed && Date.now() >= ed.venta, hay = quedan(S, id);
@@ -702,6 +733,19 @@ function fichaPieza(X, S, st, tengo, liga, id) {
     acc += S.yo.saldo >= pr ? `<div class="tz-conf caja">${lineas(S, id)}${seProbar(p) && !tiene(p, 'num') ? `<label class="tz-check"><input type="checkbox" data-poneral ${st.ponerAl ? 'checked' : ''}> Ponérmela al comprar</label>` : ''}<p class="tz-nota">${tiene(p, 'num') ? 'Las ediciones numeradas no se deshacen.' : 'Si te la pones, ya no se puede deshacer.'}</p></div>
       <div class="tz-dos"><button class="tz-b" data-acc="ver">Cancelar</button><button class="tz-b prim" data-acc="confirmar"${st.va ? ' disabled' : ''}>${st.va ? 'Comprando…' : 'Comprar por ' + num(pr)}</button></div>`
       : `<p class="tz-conf falta">Te faltan <b>${num(pr - S.yo.saldo)}</b> Puntos (tienes ${num(S.yo.saldo)}). Se ganan compitiendo, entrando cada día y con tus Tareas.</p><button class="tz-b" data-acc="ver">Volver</button>`;
+  } else if (paso === 'aka') {
+    // ✏️ escribir el nombre nuevo: la pista sale mientras escribes; lo demás lo dice el objeto al pedirlo
+    const pista = akaPista(st.akaNuevo);
+    const vale = !!String(st.akaNuevo || '').trim() && !pista;
+    const base = 'De 2 a 20 caracteres. «' + ((liga.T && liga.T[st.k] && liga.T[st.k].n) || 'Tu nombre de hoy') + '» queda como tu alias.';
+    acc += `<label class="tz-aka-l tz-ancho"><span>Tu AKA nuevo</span><input class="tz-busca" data-aka-input type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Por ejemplo: El Tigre" value="${esc(st.akaNuevo || '')}" aria-describedby="tz-aka-pista"></label>
+      <p class="tz-nota tz-ancho" id="tz-aka-pista" data-base="${esc(base)}">${pista ? '<b class="tz-aka-mal">' + pista + '</b>' : esc(base)}</p>
+      ${S.yo.saldo >= pr ? `<div class="tz-conf caja">${lineas(S, id)}</div>
+      <div class="tz-dos"><button class="tz-b" data-acc="ver">Cancelar</button><button class="tz-b prim" data-acc="pedir-aka"${st.va || !vale ? ' disabled' : ''}>${st.va ? 'Pidiendo…' : 'Pedir el cambio por ' + num(pr)}</button></div>`
+    : `<p class="tz-conf falta">Te faltan <b>${num(pr - S.yo.saldo)}</b> Puntos (tienes ${num(S.yo.saldo)}). Se ganan compitiendo, entrando cada día y con tus Tareas.</p><button class="tz-b" data-acc="ver">Volver</button>`}`;
+  } else if (paso === 'aka-hecho') {
+    const a = (st.res && st.res.aka) || (S.yo && S.yo.aka) || {};
+    acc += `<div class="tz-tuyo">✓ Pedido: «${esc(a.nuevo || '')}»</div><p class="tz-nota tz-ancho">Pendiente: se aplica en la próxima vuelta del ciclo, en la Lista, en tu perfil y en tu apodo de DRA. Te avisa la campana; si no pasa, te devolvemos los Puntos.</p><button class="tz-b" data-acc="cerrar">Seguir mirando</button>`;
   } else if (paso === 'regalar') acc += regaloHTML(X, S, st, liga, id);
   else if (paso === 'hecho') {
     const r = st.res || {};
@@ -998,7 +1042,7 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
     // sin cuenta se mira y se prueba todo; lo que mueve Puntos o guarda algo tuyo pasa por Discord (y vuelve a la Tienda)
     // (18/11/2026) también «Comprar todo» (`__puesto`): sin cuenta abría la hoja con «tienes 0: te faltan…»
     const pideCuenta = d.acc === 'entrar' || (S.anon && (d.deseo || d.publico !== undefined || d.regalo || d.drop !== undefined || d.comprar || d.rgAbrir !== undefined || d.rgComprar !== undefined ||
-      d.reclamar || d.abre === '__bill' || d.abre === '__puesto' || ['comprar', 'regalar', 'poner', 'deseo', 'deshacer', 'confirmar', 'confirmar-puesto', 'confirmar-regalo'].includes(d.acc)));
+      d.reclamar || d.abre === '__bill' || d.abre === '__puesto' || ['comprar', 'regalar', 'poner', 'deseo', 'deshacer', 'confirmar', 'confirmar-puesto', 'confirmar-regalo', 'aka', 'pedir-aka'].includes(d.acc)));
     if (pideCuenta) { if (window.urlLogin) location.href = window.urlLogin('t'); return; }
     if (d.deseo) { const si = !S.yo.deseos.includes(d.deseo); accion({ accion: 'deseo', pieza: d.deseo, si }); return; }
     if (d.publico !== undefined) { accion({ accion: 'deseo-publico', si: !S.yo.deseo_publico }); return; }
@@ -1036,6 +1080,13 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
       if (a === 'cerrar') Object.assign(E, { abierta: null, paso: null, error: '', ponerAl: false });
       else if (a === 'ver' || a === 'comprar') Object.assign(E, { paso: a, error: '' });
       else if (a === 'regalar') Object.assign(E, { paso: 'regalar', para: '', busca: '', error: '' });
+      // ✏️ el cambio de AKA: escribir el nombre, y pedirlo (con una clave por toque: tocar dos veces no cobra dos veces)
+      else if (a === 'aka') { Object.assign(E, { paso: 'aka', error: '', akaClave: Date.now().toString(36) + Math.random().toString(36).slice(2, 8) }); setTimeout(enfocarAka, 0); }
+      else if (a === 'pedir-aka') {
+        if (E.va || akaPista(E.akaNuevo)) return;
+        accion({ accion: 'aka', nuevo: String(E.akaNuevo || '').trim(), clave: E.akaClave }, () => { E.paso = 'aka-hecho'; E.akaNuevo = ''; });
+        return;
+      }
       else if (a === 'volver') { E.puesto = Object.assign({}, E.mio.puesto); E.fondo = Object.assign({}, E.mio.fondo); E.comparar = false; }
       else if (a === 'probar') { const p = S.cat.piezas[id]; probar(id); E.tab = tabDe(p); E.comparar = false; E.abierta = window.innerWidth < 900 ? '__prob' : null; E.paso = null; irAlProbador(); }
       else if (a === 'poner') { const p = S.cat.piezas[id]; accion({ accion: 'poner', ranura: ranuraDe(p), pieza: id }, () => { probar(id, true); Object.assign(E, { abierta: null, paso: null }); }); return; }
@@ -1087,8 +1138,24 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
     else if (d.elige) E.para = d.elige;
     pinta();
   }
+  // el HTML se rehace en cada letra: el cursor vuelve al final del nombre
+  function enfocarAka() {
+    const el = raiz.current && raiz.current.querySelector('[data-aka-input]');
+    if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+  }
   function cambio(e) {
     if (e.target.matches('[data-poneral]')) { E.ponerAl = e.target.checked; return; }
+    // ✏️ el nombre nuevo: se cambia sólo la pista y el botón, sin rehacer la hoja (rehacerla en cada letra se comía letras)
+    if (e.target.matches('[data-aka-input]')) {
+      E.akaNuevo = e.target.value;
+      const hoja = e.target.closest('.tz-hoja');
+      const pista = akaPista(E.akaNuevo), pp = hoja && hoja.querySelector('#tz-aka-pista'), bt = hoja && hoja.querySelector('[data-acc="pedir-aka"]');
+      if (pp) { pp.textContent = ''; if (pista) { const x = document.createElement('b'); x.className = 'tz-aka-mal'; x.textContent = pista; pp.appendChild(x); } else pp.textContent = pp.dataset.base || ''; }
+      if (bt && !E.va) bt.disabled = !String(E.akaNuevo || '').trim() || !!pista;
+      // el «no» del intento anterior se va cuando escribes otro nombre
+      if (E.error) { E.error = ''; const f = hoja && hoja.querySelector('.tz-acc > .tz-conf.falta'); if (f) f.remove(); }
+      return;
+    }
     if (e.target.matches('[data-busca]')) {
       E.busca = e.target.value; pinta();
       setTimeout(() => { const h = document.getElementById('inicio-nuevo'); const i = h && h.shadowRoot && h.shadowRoot.querySelector('[data-busca]'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 0);

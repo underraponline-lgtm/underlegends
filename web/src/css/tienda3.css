@@ -966,3 +966,10 @@
   .tzr-ds-t b{font-size:15px}.tzr-ds-t small{font-size:11px}
   .tzr-ds .tzr-a-drop{min-height:36px;padding-top:0;padding-bottom:0}
 }
+/* ✏️ el cambio de AKA comprado (02/12/2026): cómo va el pedido, y el campo del nombre nuevo */
+.tz-aka-est{margin:0;padding:8px 10px;border-left:3px solid #29B298;background:#071a10;color:#9EE6B8;font-size:14px}
+.tz-aka-est.mal{border-left-color:#E41373;background:#1d0712;color:#FF8DB9}
+.tz-aka-l{display:grid;gap:6px}
+.tz-aka-l span{font:700 12px/1 var(--tz-e);letter-spacing:.08em;text-transform:uppercase;color:#A5A5A0}
+.tz-aka-l input{width:100%;font-size:18px}
+.tz-aka-mal{color:#FF8DB9;font-weight:700}

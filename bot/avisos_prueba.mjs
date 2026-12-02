@@ -7032,6 +7032,118 @@ const ok = (cond, que, det) => {
   } else console.log('  (sin node:sqlite: la parte del objeto no corre acá)');
 }
 
+// ── ✏️ EL CAMBIO DE AKA COMPRADO (02/12/2026, bot/tienda.js `pedirAka()` + la cola de «A mano»): qué nombre vale, que se
+// cobra al pedirlo y una sola vez, que el ciclo lo lee, y que los Puntos vuelven solos si el ciclo lo rechaza o la Liga lo
+// cancela —y se vuelven a cobrar si el ciclo lo aplicó igual—. El nombre lo revisa también el ciclo (bot/a_mano.py --auto)
+{
+  console.log('\n✏️ el cambio de AKA');
+  const TI = await import('./tienda.js');
+  const v = (n, ctx) => TI.validarAka(n, ctx);
+  const OC = { oasis: 'oasis', parkjisunk: 'oasis', tigrito: 'tigrito' };
+  const FAM = ['chuty', 'aczino'];
+  ok(v('El Tigre').nuevo === 'El Tigre' && v('  Ana   María 🇦🇷 ').nuevo === 'Ana María' && v('Ржунимагу').nuevo && v('Lázaro').nuevo,
+    'el AKA: un nombre común, sin bandera ni espacios de más, de cualquier alfabeto');
+  ok(v('x').error === 'aka_corto' && v('!!').error === 'aka_corto' && v('a'.repeat(21)).error === 'aka_largo' && v('a'.repeat(20)).nuevo,
+    'el AKA: de 2 a 20, con al menos 2 letras o números');
+  ok(v('<@123>').error === 'aka_signos' && v('#canal').error === 'aka_signos' && v('A | B').error === 'aka_signos' && v('Fuego 🔥').error === 'aka_signos'
+    && v('miweb.com').error === 'aka_link' && v('discord.gg/x').error,
+  'el AKA: sin menciones, canales, barras, emojis ni links');
+  ok(v('Put0').error === 'aka_feo' && v('El Hijodeputa').error === 'aka_feo' && v('Conchita').nuevo && v('Penelope').nuevo,
+    'el AKA: el filtro de palabras, también con números en vez de letras (y lo que sólo se parece pasa)');
+  ok(v('Tigrito', { actual: 'Tigrito 🇨🇴' }).error === 'aka_mismo' && v('Oasis', { ocupados: OC, yo: 'makmah' }).error === 'aka_ocupado'
+    && v('Park Ji Sunk', { ocupados: OC, yo: 'oasis', actual: 'Oasis' }).nuevo && v('Chutyy', { famosos: FAM }).error === 'aka_famoso'
+    && v('MC Aczino2', { famosos: FAM }).error === 'aka_famoso' && v('Trueno Jr', { famosos: FAM }).nuevo,
+  'el AKA: no el suyo de hoy, no el nombre ni el alias de otro (su propio alias sí), no un famoso con sus adornos');
+  ok(TI.claveAka('Lázaro 🇦🇷') === 'lazaro' && TI.claveAka('Ржунимагу') === 'ржунимагу' && TI.claveAka('Park-Ji Sunk') === 'parkjisunk',
+    'la clave del AKA es la de comun/claves.py');
+
+  let DatabaseSync = null;
+  try { ({ DatabaseSync } = await import('node:sqlite')); } catch (e) { DatabaseSync = null; }
+  if (!DatabaseSync) {
+    console.log('  ⓘ sin node:sqlite: el cambio de AKA no se prueba sobre el objeto');
+  } else {
+    const db = new DatabaseSync(':memory:');
+    const sql = {
+      exec(q, ...ps) {
+        const t = String(q).trim();
+        if (!ps.length && /;\s*\S/.test(t)) { db.exec(t); return { toArray: () => [], rowsWritten: 0 }; }
+        const st = db.prepare(t);
+        if (/^\s*(SELECT|WITH|PRAGMA)/i.test(t)) { const rows = st.all(...ps); return { toArray: () => rows, rowsWritten: 0 }; }
+        const r = st.run(...ps);
+        return { toArray: () => [], rowsWritten: Number(r.changes) };
+      },
+    };
+    const o = new A.Avisos({ storage: { sql, setAlarm() {}, getAlarm() { return null; }, transactionSync: (f) => f() },
+      blockConcurrencyWhile: async (f) => f() }, { DISCORD_TOKEN: 'x', KV: { get: async () => null } });
+    await new Promise((r) => setTimeout(r, 5));
+    const H = { DUENO: A.DUENO, diaET: A.diaET, rangoDiaET: A.rangoDiaET, semanaDeDia: A.semanaDeDia, claveValida: A.claveValida };
+    const TIGRE = '410000000000000001', OASIS = '410000000000000002', POBRE = '410000000000000003', NADIE = '410000000000000004';
+    const INI = 30000;
+    const cat = {
+      abierta: true, temp: 'T1', precios: [1000, 2000, 10000, 20000, 50000, 100000], desc: { prem: 0.8, col: 0.5, col_prem: 0.4 },
+      regalos_semana: 3, regalo_dias: 14, deshacer_h: 24, baja_dias: 14,
+      piezas: { X1: { c: 'aro', r: 1 }, S1: { c: 'serv', r: 2, t: ['pronto'], n: 'Cambio de nombre' } },
+      vitrina: { ids: ['X1'], hasta: Date.now() + 7 * 86400000 }, colecciones: {}, ediciones: {}, gratis: {},
+    };
+    ok(TI.catalogoGuardar(o, { catalogo: cat }).ok, 'el catálogo de muestra, con el cambio de AKA «pronto»');
+    const acc = (q, k, d, ini = INI) => TI.tiendaAccion(o, Object.assign({ quien: q, de: k, inicial: ini, desde: 0 }, d), H);
+    const mia = (q, k) => TI.tiendaMia(o, { quien: q, de: k, inicial: INI, desde: 0 }, H);
+    const saldo = (q, ini = INI) => o.saldo(q, 0, ini);
+    const fila = (id) => sql.exec('SELECT * FROM a_mano WHERE id = ?', id).toArray()[0];
+    const camp = (q, id) => sql.exec('SELECT titulo, cuerpo, url FROM bandeja WHERE quien = ? AND clave = ?', q, 'taka:' + id).toArray()[0];
+    ok(acc(TIGRE, 'tigrito', { accion: 'aka', nuevo: 'El Tigre' }).error === 'pronto', 'con «pronto» en el catálogo no se vende');
+    cat.piezas.S1.t = [];
+    TI.catalogoGuardar(o, { catalogo: cat });
+    ok(acc(TIGRE, 'tigrito', { accion: 'comprar', pieza: 'S1' }).error === 'aka_con_nombre' && saldo(TIGRE) === INI,
+      'el cambio de AKA no se compra como una pieza (una página vieja lo cobraría sin cambiar nada)');
+    ok(acc(TIGRE, 'tigrito', { accion: 'aka', nuevo: 'El Tigre' }).error === 'aka_sin_lista', 'sin el directorio del ciclo, nadie está en la Lista');
+    o.rolesEstados({ dir: [{ id: TIGRE, k: 'tigrito', n: 'Tigrito 🇨🇴' }, { id: OASIS, k: 'oasis', n: 'Oasis' }, { id: POBRE, k: 'pobre', n: 'Pobre' }] });
+    o.aManoEstados({ estados: {}, opciones: { insignias: [], paises: [], mes: [], eventos: [], aka: { ocupados: OC, famosos: FAM } } });
+    ok((o.leer('a_mano_opc') || {}).aka && o.leer('a_mano_opc').aka.ocupados.parkjisunk === 'oasis', 'el ciclo le manda al objeto los nombres ocupados y los famosos');
+    ok(acc(NADIE, 'nadie', { accion: 'aka', nuevo: 'Alguien' }).error === 'aka_sin_lista' && acc(TIGRE, 'tigrito', { accion: 'aka', nuevo: 'Oasis' }).error === 'aka_ocupado'
+      && acc(TIGRE, 'tigrito', { accion: 'aka', nuevo: 'Chuty' }).error === 'aka_famoso' && acc(TIGRE, 'tigrito', { accion: 'aka', nuevo: 'x' }).error === 'aka_corto'
+      && acc(POBRE, 'pobre', { accion: 'aka', nuevo: 'Rico' }, 5000).error === 'saldo' && saldo(TIGRE) === INI,
+    'no se cobra: fuera de la Lista, un nombre de otro, un famoso, uno corto, o sin los Puntos');
+    // 💸 se cobra al pedirlo, y una vez
+    let r = acc(TIGRE, 'tigrito', { accion: 'aka', nuevo: '  El Tigre ', clave: 'akatigre01' });
+    const f1 = fila('am-akatigre01');
+    ok(r.ok && r.precio === 10000 && saldo(TIGRE) === INI - 10000 && f1 && f1.tipo === 'aka' && f1.estado === 'pendiente' && f1.quien === 'tienda:' + TIGRE
+      && JSON.parse(f1.datos).nuevo === 'El Tigre' && JSON.parse(f1.datos).n === 'Tigrito 🇨🇴' && r.aka.estado === 'pendiente',
+    'pedido: se cobran 10.000 al pedirlo y queda en la cola de «A mano», con el nombre de hoy y el nuevo', JSON.stringify([r, f1]));
+    ok(acc(TIGRE, 'tigrito', { accion: 'aka', nuevo: 'El Tigre', clave: 'akatigre01' }).ya && saldo(TIGRE) === INI - 10000
+      && acc(TIGRE, 'tigrito', { accion: 'aka', nuevo: 'Otro Tigre', clave: 'akatigre02' }).error === 'aka_pendiente' && saldo(TIGRE) === INI - 10000,
+    'el mismo toque dos veces no cobra dos veces, y con uno esperando no se pide otro');
+    const ci = o.aManoCiclo().pedidos.find((x) => x.id === 'am-akatigre01');
+    ok(ci && ci.tipo === 'aka' && ci.datos.id === TIGRE && ci.datos.nuevo === 'El Tigre' && mia(TIGRE, 'tigrito').yo.aka.estado === 'pendiente',
+      'el ciclo lo lee, y la Tienda lo muestra pendiente', JSON.stringify(ci));
+    // ↩️ el ciclo lo rechaza: vuelven los Puntos, una vez
+    o.aManoEstados({ estados: { 'am-akatigre01': { estado: 'error', error: 'Ese nombre ya es de otra persona de la Liga', t: Date.now() } } });
+    o.aManoEstados({ estados: { 'am-akatigre01': { estado: 'error', error: 'otra vez', t: Date.now() } } });
+    const c1 = camp(TIGRE, 'am-akatigre01');
+    const y1 = mia(TIGRE, 'tigrito').yo.aka;
+    ok(saldo(TIGRE) === INI && y1.estado === 'error' && /otra persona/.test(y1.error) && c1 && /no se hizo/.test(c1.titulo) && /10\.000 Puntos/.test(c1.cuerpo),
+      'el ciclo lo rechaza: los Puntos vuelven una sola vez, con el motivo en la campana', JSON.stringify([saldo(TIGRE), y1, c1]));
+    // ✅ el ciclo lo aplica: no se devuelve nada y avisa
+    r = acc(TIGRE, 'tigrito', { accion: 'aka', nuevo: 'El Tigre', clave: 'akatigre03' });
+    o.aManoEstados({ estados: { 'am-akatigre03': { estado: 'aplicado', error: '', t: Date.now() } } });
+    const c3 = camp(TIGRE, 'am-akatigre03');
+    ok(r.ok && saldo(TIGRE) === INI - 10000 && mia(TIGRE, 'tigrito').yo.aka.estado === 'aplicado' && c3 && c3.titulo === '✏️ Ya te llamas El Tigre'
+      && /Tigrito/.test(c3.cuerpo), 'el ciclo lo aplica: queda cobrado y le avisa con su nombre nuevo', JSON.stringify(c3));
+    // 🛑 la Liga lo cancela desde el Dashboard: vuelven los Puntos; si el ciclo igual lo aplicó, se cobran de nuevo
+    acc(OASIS, 'oasis', { accion: 'aka', nuevo: 'Oasis Rey', clave: 'akaoasis01' });
+    ok(saldo(OASIS) === INI - 10000 && o.duenoAMano({ op: 'cancelar', cual: 'am-akaoasis01' }).ok && saldo(OASIS) === INI
+      && /canceló la Liga/.test(camp(OASIS, 'am-akaoasis01').cuerpo), 'cancelado desde el Dashboard: vuelven los Puntos');
+    o.aManoEstados({ estados: { 'am-akaoasis01': { estado: 'aplicado', error: '', t: Date.now() } } });
+    ok(saldo(OASIS) === INI - 10000 && fila('am-akaoasis01').estado === 'aplicado',
+      'y si el ciclo ya lo estaba aplicando, el nombre cambió: la devolución se saca (se cobró por algo que pasó)');
+    // ✋ lo de la Tienda no come los topes del Dashboard
+    const dia = sql.exec("SELECT COUNT(*) AS n FROM a_mano WHERE tipo = 'aka'").toArray()[0].n;
+    ok(dia >= 3 && A.A_MANO_TIENDA.includes('aka') && !A.A_MANO_TIPOS.includes('aka')
+      && A.validarAMano({ tipo: 'aka', id: TIGRE, motivo: 'xxx', nuevo: 'Gratis' }, [{ id: TIGRE, k: 'tigrito', n: 'Tigrito' }], {}).error === 'no sé hacer eso',
+    'el cambio de AKA no se pide desde el Dashboard (Dlx renombra gratis con `renombrar`), y lo de la Tienda va aparte');
+  }
+}
+
 if (fallas) {
   console.log(`\n❌ ${fallas} prueba(s) fallaron`);
   process.exit(1);

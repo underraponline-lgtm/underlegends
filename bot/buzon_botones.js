@@ -223,6 +223,7 @@ export const COMPRA_NO = {
   verificate: 'Para comprar, verifícate en DRA.', cerrada: 'La Tienda todavía no abrió.', no_esta: '🔄 Hoy no está en la vitrina.',
   fuera_de_fecha: '⏳ Hoy no se vende: tiene su fecha.', todavia_no: '🔢 Todavía no sale a la venta.', cerrada_ed: '🔢 Esa edición ya cerró.',
   agotada: '🔢 Se agotaron.', premio: '🏅 No se vende: es el premio de una colección.', incluida: '✨ Viene gratis con su pieza.',
+  aka_con_nombre: '✏️ El cambio de AKA se pide con el nombre nuevo, en la página: Tienda → Nombres.',
   todavia: 'No pude ver tu saldo: prueba de nuevo en un minuto.', no_la_tienes: 'Todavía no es tuya.', numerada: '🔢 Las ediciones se compran de a una, en la página.',
 };
 const PIEZA = /^[A-Z]{1,3}[0-9]{1,3}$/;

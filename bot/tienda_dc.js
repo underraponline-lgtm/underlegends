@@ -39,6 +39,8 @@ export const ESTADO = 'tienda_dc';
 export const HUB = 'https://underlegends.pages.dev';
 export const URL_TIENDA = HUB + '/freestyle-rap/tienda';
 // 🎒 directo a «De la Tienda» del Inventario (02/12/2026): ahí está todo lo comprado, no sólo los efectos de carta
+//: ✏️ la ficha del cambio de AKA en la página (`#/tienda/aka`, web/src/tienda3.jsx)
+export const URL_AKA = URL_TIENDA + '/aka';
 export const URL_INVENTARIO = HUB + '/freestyle-rap/inventario/tienda';
 //: cuántos pedidos a Discord por vuelta como mucho (la vuelta va en su propio pedido al objeto: ver `vigilar()` de avisos.js)
 export const POR_VUELTA = 10;
@@ -251,7 +253,9 @@ export function botonesPieza(cat, id, ahora, o = {}) {
   const pr = precioDe(cat, id, ahora);
   const no = TI.vendible(cat, id, ahora);
   return [
-    no ? null : V.boton(pr.gratis ? 'Reclamar gratis' : 'Comprar · ' + pr.txt, 'bzn:tc:' + id, 3, { emoji: { name: '🛒' } }),
+    // ✏️ el cambio de AKA se pide con el nombre nuevo, en la página (02/12/2026): acá no hay dónde escribirlo
+    no ? null : p.c === 'serv' ? V.enlace('Cambiar mi AKA · ' + pr.txt, URL_AKA, '✏️')
+      : V.boton(pr.gratis ? 'Reclamar gratis' : 'Comprar · ' + pr.txt, 'bzn:tc:' + id, 3, { emoji: { name: '🛒' } }),
     o.mas === false ? null : V.boton('Más opciones', 'bzn:tm:' + id, 2, { emoji: { name: '➕' } }),
     SE_PRUEBA(p) ? V.enlace('Probarme', urlProbar(id), '👕') : null,
   ].filter(Boolean);
@@ -545,6 +549,7 @@ export function deCerca(S, valor, ahora = Date.now(), img = IMG) {
   const seRegala = !(p.c === 'serv' || t.some((x) => ['num', 'prem', 'col', 'gratis', 'inc'].includes(x)) || (cat.gratis || {})[v]);
   const acciones = (mia ? [] : botonesPieza(cat, v, ahora, { mas: false }).filter((b) => !b.url))
     .concat(mia && (SE_PRUEBA(p) || p.c === 'perfil') ? [V.boton('Ponérmela', 'bzn:tpn:' + v, 3, { emoji: { name: '✅' } })] : [])
+    .concat(p.c === 'serv' && !no && !mia ? [V.enlace('Cambiar mi AKA', URL_AKA, '✏️')] : [])
     .concat(SE_PRUEBA(p) ? [V.enlace('Probarme', urlProbar(v), '👕')] : [])
     .concat(mia ? [] : [V.boton(enLista ? 'En tu lista' : 'A mi lista', 'bzn:tl:' + v + ':' + (enLista ? 0 : 1), 2, { emoji: { name: enLista ? '💖' : '🤍' } })])
     .concat(seRegala && !no ? [V.enlace('Regalar', urlVer(v), '🎁')] : []);

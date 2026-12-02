@@ -390,6 +390,8 @@ export function tiendaMia(o, d, H) {
     deseo_publico: !!(pref && pref.deseo_publico),
     colecciones: cols,
     numeros: Object.fromEntries(filas(o, 'SELECT pieza, numero FROM tienda_num WHERE quien = ?', quien).map((r) => [r.pieza, r.numero])),
+    // ✏️ el último cambio de AKA que pediste (pendiente, aplicado o rechazado), para la Tienda
+    aka: akaDe(o, quien, ahora),
     regalos_quedan: Math.max(0, cat.regalos_semana - enviados),
     regalos: filas(o, "SELECT id, de, que, piezas, msg, t, fin FROM tienda_regalo WHERE para = ? AND estado = 'pendiente' ORDER BY t", quien)
       .map((r) => { const de = o.claveDe(r.de) || ''; return { id: r.id, que: r.que, piezas: JSON.parse(r.piezas), msg: MENSAJES[r.msg] || '', t: r.t, fin: r.fin, de, dn: nombreDe(o, de) }; }),
@@ -479,6 +481,9 @@ export function tiendaAccion(o, d, H) {
       const id = String(d.pieza || '');
       const no = vendible(cat, id, ahora);
       if (no) return mal(no);
+      // ✏️ el cambio de AKA no se compra como pieza: se pide con el nombre nuevo (`aka`). Una página vieja lo cobraría sin
+      // cambiar nada
+      if (cat.piezas[id].c === 'serv') return mal('aka_con_nombre');
       if (tiene.has(id)) return mal('ya_la_tienes');
       const p = cat.piezas[id];
       if (p.t.includes('prem') && !prem) return mal('premium', 403);
@@ -507,6 +512,7 @@ export function tiendaAccion(o, d, H) {
         if (no) return mal(no, 400, { pieza: x });
         if (tiene.has(x)) return mal('ya_la_tienes', 400, { pieza: x });
         if (cat.piezas[x].t.includes('num')) return mal('numerada', 400, { pieza: x });
+        if (cat.piezas[x].c === 'serv') return mal('aka_con_nombre', 400, { pieza: x });
         if (cat.piezas[x].t.includes('prem') && !prem) return mal('premium', 403, { pieza: x });
       }
       let sueltas = ids.slice();
@@ -537,6 +543,9 @@ export function tiendaAccion(o, d, H) {
     });
     return { ok: true, piezas: lineas.map((l) => l[0]), total, saldo: saldo - total, colecciones: hechas };
   }
+
+  // ✏️ el cambio de AKA: no es una pieza que se guarda, es un pedido al ciclo (ver `pedirAka()`)
+  if (a === 'aka') return pedirAka(o, d, cat, quien, prem, ahora);
 
   if (a === 'deshacer') {
     const id = String(d.pieza || '');
@@ -657,6 +666,149 @@ export function tiendaAccion(o, d, H) {
 // ⚠️ La XP del Pase quedó afuera: sale de las Tareas, que calcula el ciclo; un regalo no tiene cómo sumarle sin tocar el Pase
 // Dlx, 25/11/2026, al ver la 8.38 con ocho: «que hayan menos, son demasiados, quizás unos 5». Las otras piezas de la
 // vitrina se ven como siempre
+// ── ✏️ EL CAMBIO DE AKA, COMPRADO (02/12/2026) ──────────────────────────────────────────────────────────────────────
+// Dlx: «haz que el cambio de AKA de la tienda esté disponible». La pieza de la ranura `serv` («Cambio de nombre», S1) no
+// se guarda en el inventario: es un PEDIDO. Se compra con el nombre nuevo, que se revisa acá con lo que el ciclo mandó
+// (`a_mano_opc.aka`: los nombres y alias que ya son de alguien, y los famosos), se cobra al pedirlo y queda en la cola
+// de «A mano» (tabla `a_mano`, tipo `aka`). El ciclo (`bot/a_mano.py`, paso 2d de `escuchar`) lo vuelve a revisar con la
+// Lista de verdad, lo aplica —la Lista, el alias viejo → nuevo y el apodo de DRA— y avisa; si lo rechaza, o Dlx lo
+// cancela desde el Dashboard, los Puntos vuelven solos (`akaCerrar()`). Las veces que quieras: cada vez cuesta lo mismo.
+// ⚠️ Las reglas del nombre están dos veces a propósito, acá y en bot/filtro_nombres.py: acá para no cobrar algo que
+// seguro se rechaza; allá, la que manda. El self-check de Python compara las dos listas.
+export const AKA_MIN = 2;
+export const AKA_MAX = 20;
+//: cuántos cambios de AKA pueden esperar al ciclo a la vez, de todos (uno por persona)
+export const AKA_EN_COLA = 40;
+//: cuántos días se muestra el resultado del último pedido en la Tienda
+export const AKA_DIAS = 30;
+//: las palabras que no van en un nombre (enteras, después de pasar el «leet» a letras). La misma lista que
+//: `FEAS` de bot/filtro_nombres.py
+export const AKA_FEAS = ['puta', 'puto', 'putita', 'mierda', 'verga', 'vrga', 'pendejo', 'pendeja', 'marica', 'maricon',
+  'culero', 'culera', 'cabron', 'cabrona', 'chingada', 'chingado', 'pinga', 'zorra', 'perra', 'coño', 'cono', 'concha',
+  'conchatumadre', 'malparido', 'malparida', 'gonorrea', 'hijueputa', 'hijodeputa', 'idiota', 'imbecil', 'estupido',
+  'retrasado', 'mongolico', 'subnormal', 'sudaca', 'negrata', 'violador', 'pedofilo', 'porno', 'sexo', 'pene', 'vagina',
+  'fuck', 'fucker', 'shit', 'bitch', 'cunt', 'dick', 'pussy', 'whore', 'slut', 'nigga', 'nigger', 'faggot', 'retard',
+  'nazi', 'hitler', 'kkk'];
+//: y las que no van ni siquiera pegadas a otra palabra (`FEAS_DENTRO` de bot/filtro_nombres.py)
+export const AKA_FEAS_DENTRO = ['hijodeputa', 'hijueputa', 'conchatumadre', 'malparido', 'nigger', 'nigga', 'faggot',
+  'maricon', 'pedofil', 'violador', 'hitler'];
+const LEET = { 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', '@': 'a', $: 's' };
+const BANDERA = /[\u{1F1E6}-\u{1F1FF}]/gu;
+/** La clave de una persona, como `comun/claves.clave()`: NFD, minúsculas, y todo lo alfanumérico de cualquier alfabeto */
+export const claveAka = (s) => String(s == null ? '' : s).replace(BANDERA, '').replace(/❓/g, '').normalize('NFD').toLowerCase()
+  .replace(/[^\p{L}\p{N}]/gu, '');
+/** Como `famosos.plano()`: sin tildes, sin signos ni espacios, en minúsculas, sólo a-z y 0-9 */
+export const planoAka = (s) => String(s == null ? '' : s).normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+/** Como `famosos._sin_adornos()`: el número del final, las letras repetidas y un «MC», «el», «real»… pegado */
+export function sinAdornosAka(n) {
+  const out = new Set();
+  for (const x of [n, n.replace(/\d+$/, '')]) {
+    for (const y of [x, x.replace(/(.)\1+/g, '$1')]) {
+      for (const z of [y, y.replace(/^(?:mc|el|the|real|elreal)/, ''), y.replace(/(?:mc|oficial|official|real|rap)$/, '')]) {
+        if (z.length >= 2) out.add(z);
+      }
+    }
+  }
+  return out;
+}
+/** ¿Lleva una palabra fea? Por palabra entera (con el «leet» pasado a letras) y, las peores, también pegadas */
+export function feoAka(nombre) {
+  const base = String(nombre || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[013457@$]/g, (c) => LEET[c] || c);
+  const palabras = base.split(/[^a-zñ]+/).filter(Boolean);
+  if (palabras.some((w) => AKA_FEAS.includes(w) || AKA_FEAS.includes(w.replace(/(.)\1+/g, '$1')))) return true;
+  const junto = base.replace(/[^a-zñ]/g, '');
+  return AKA_FEAS_DENTRO.some((w) => junto.includes(w) || junto.replace(/(.)\1+/g, '$1').includes(w));
+}
+/**
+ * ¿Vale este nombre? `{nuevo}` (limpio) o `{error}`. `ctx`: `actual` (su nombre de hoy), `yo` (su clave), `ocupados`
+ * (`{clave: clave de su dueño}`: los nombres de la Lista y los alias) y `famosos` (los planos con adornos de
+ * `famosos._CON_ADORNOS`). Pura: la usan el objeto y sus pruebas
+ */
+export function validarAka(nuevo0, ctx = {}) {
+  const nuevo = String(nuevo0 == null ? '' : nuevo0).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(BANDERA, '').replace(/\s+/g, ' ').trim();
+  const largo = [...nuevo].length;
+  if (largo > AKA_MAX) return { error: 'aka_largo' };
+  if (/https?|www\.|discord|\.gg\b|\.(com|net|org|io|xyz|ly|me|tv|gg)\b/i.test(nuevo)) return { error: 'aka_link' };
+  if (!/^[\p{L}\p{M}\p{N} .\-_'!?&+*~^()]+$/u.test(nuevo)) return { error: 'aka_signos' };
+  const k = claveAka(nuevo);
+  if (largo < AKA_MIN || k.length < AKA_MIN) return { error: 'aka_corto' };
+  if (nuevo === String(ctx.actual || '').replace(BANDERA, '').trim()) return { error: 'aka_mismo' };
+  if (feoAka(nuevo)) return { error: 'aka_feo' };
+  const due = ctx.ocupados && Object.prototype.hasOwnProperty.call(ctx.ocupados, k) ? ctx.ocupados[k] : null;
+  if (due != null && due !== String(ctx.yo || '')) return { error: 'aka_ocupado' };
+  const fam = new Set(ctx.famosos || []);
+  const p = planoAka(nuevo);
+  if (p && [...sinAdornosAka(p)].some((x) => fam.has(x))) return { error: 'aka_famoso' };
+  return { nuevo };
+}
+const akaPieza = (cat) => Object.keys(cat.piezas).find((id) => cat.piezas[id].c === 'serv') || null;
+/** El último cambio de AKA de esa persona (de los últimos `AKA_DIAS`), para la Tienda: `null` si no pidió ninguno */
+export function akaDe(o, quien, ahora = Date.now()) {
+  let r = null;
+  try {
+    r = fila(o, "SELECT id, datos, estado, creado, aplicado, error FROM a_mano WHERE tipo = 'aka' AND quien = ? AND creado > ? " +
+      'ORDER BY creado DESC LIMIT 1', 'tienda:' + quien, ahora - AKA_DIAS * DIA_MS);
+  } catch (e) { return null; }   // (un objeto sin la tabla de «A mano», como el de algunas pruebas)
+  if (!r) return null;
+  let x = {};
+  try { x = JSON.parse(r.datos) || {}; } catch (e) { x = {}; }
+  return { id: r.id, estado: r.estado, nuevo: x.nuevo || '', viejo: x.n || '', precio: x.precio || 0, error: r.error || '', creado: r.creado, aplicado: r.aplicado || 0 };
+}
+function pedirAka(o, d, cat, quien, prem, ahora) {
+  const id = akaPieza(cat);
+  if (!id) return mal('no_existe');
+  const no = vendible(cat, id, ahora);
+  if (no) return mal(no);
+  // sólo quien está en la Lista tiene un AKA que cambiar (`roles_dir`: cada persona de la Lista con su Discord)
+  const yo = ((o.leer('roles_dir') || {}).dir || []).find((x) => x && String(x.id) === quien);
+  if (!yo) return mal('aka_sin_lista', 403);
+  // 🔁 una clave por toque de la página: tocar dos veces, o reintentar, no pide (ni cobra) dos veces
+  const clave = /^[a-z0-9]{8,32}$/.test(String(d.clave || '')) ? String(d.clave) : ahora.toString(36) + Math.random().toString(36).slice(2, 10);
+  const rid = 'am-' + clave;
+  if (fila(o, "SELECT 1 AS x FROM a_mano WHERE id = ? AND quien = ?", rid, 'tienda:' + quien)) return { ok: true, ya: true, aka: akaDe(o, quien, ahora) };
+  if (fila(o, "SELECT 1 AS x FROM a_mano WHERE tipo = 'aka' AND quien = ? AND estado = 'pendiente'", 'tienda:' + quien)) return mal('aka_pendiente', 409);
+  const cola = Number((fila(o, "SELECT COUNT(*) AS n FROM a_mano WHERE tipo = 'aka' AND estado = 'pendiente'") || {}).n) || 0;
+  if (cola >= AKA_EN_COLA) return mal('aka_cola', 503);
+  const ak = (o.leer('a_mano_opc') || {}).aka || {};
+  const v = validarAka(d.nuevo, { actual: yo.n, yo: claveAka(yo.n), ocupados: ak.ocupados || {}, famosos: ak.famosos || [] });
+  if (v.error) return mal(v.error);
+  const precio = precioPieza(cat, id, prem, ahora);
+  const saldo = saldoDe(o, d);
+  if (saldo === null) return mal('todavia', 503);
+  if (precio > saldo) return mal('saldo', 409, { saldo, precio });
+  const datos = { id: quien, k: String(yo.k || '').slice(0, 60), n: String(yo.n || '').slice(0, 60), nuevo: v.nuevo, precio, pieza: id,
+    motivo: 'Lo compró en la Tienda' };
+  o.state.storage.transactionSync(() => {
+    o.sql.exec('INSERT INTO a_mano (id, tipo, datos, estado, creado, quien) VALUES (?, ?, ?, ?, ?, ?)', rid, 'aka', JSON.stringify(datos),
+      'pendiente', ahora, 'tienda:' + quien);
+    mover(o, 'taka:' + quien + ':' + rid, quien, -precio, ahora);
+  });
+  return { ok: true, aka: akaDe(o, quien, ahora), precio, saldo: saldo - precio };
+}
+/**
+ * Cuando un cambio de AKA se cierra (lo llaman `aManoEstados()` y `duenoAMano()` de bot/avisos.js): `aplicado` avisa
+ * en la campana; `error` o `cancelado` devuelven los Puntos (una vez: el id del movimiento es el del pedido). Y si el
+ * ciclo lo aplicó después de cancelado, el nombre ya cambió: la devolución se saca (se cobró por algo que pasó).
+ */
+export function akaCerrar(o, rid, estado, motivo = '', ahora = Date.now(), antes = 'pendiente') {
+  const r = fila(o, "SELECT datos FROM a_mano WHERE id = ? AND tipo = 'aka'", rid);
+  if (!r) return;
+  let x = {};
+  try { x = JSON.parse(r.datos) || {}; } catch (e) { x = {}; }
+  const quien = String(x.id || '');
+  if (!QUIEN.test(quien)) return;
+  const dev = 'taka-dev:' + quien + ':' + rid;
+  if (estado === 'aplicado') {
+    if (antes === 'cancelado') o.sql.exec('DELETE FROM tienda WHERE id = ?', dev);
+    o.aBandeja(quien, 'taka:' + rid, 'tienda', '✏️ Ya te llamas ' + x.nuevo, '«' + (x.n || '') + '» queda como tu alias.', '#/tienda/aka', '', ahora);
+    return;
+  }
+  if (fila(o, 'SELECT 1 AS x FROM tienda WHERE id = ?', dev)) return;
+  mover(o, dev, quien, Number(x.precio) || 0, ahora);
+  o.aBandeja(quien, 'taka:' + rid, 'tienda', '↩️ Tu cambio de AKA no se hizo', (motivo ? motivo + '. ' : '') + 'Te devolvimos los ' +
+    num(Number(x.precio) || 0) + ' Puntos.', '#/tienda/aka', '', ahora);
+}
+
 export const REGALOS_MAX = 5;
 export const REGALO_CHANCES = { gratis: 0.02, drop: 0.04, pdt: 0.06 };
 export const REGALO_DESC = [[10, 18], [15, 16], [20, 14], [25, 12], [30, 10], [35, 9], [40, 8], [45, 7], [50, 6]];

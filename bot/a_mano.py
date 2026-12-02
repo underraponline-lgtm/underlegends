@@ -15,6 +15,10 @@ panel «A mano» en el Dashboard, sólo suyo. Lo del objeto (los Puntos de Tiend
     renombrar   el nombre visible en la Lista             -> `lista_raperos.renombrar()` + el alias viejo -> nuevo
     mes         un ganador más de un premio cerrado       -> `tambien`, `nom` y `premio` de datos/mes_awards.json
     puntos      sumar o restar Puntos de Temporada        -> una fila «Ajuste» de ese evento en datos/t1_resultados.json
+    aka         ✏️ un cambio de AKA COMPRADO en la Tienda (no lo pide Dlx: lo mete `pedirAka()` de bot/tienda.js en la
+                misma cola) -> se vuelve a revisar el nombre (`bot/filtro_nombres.validar()`), y como `renombrar`: la
+                Lista y el alias viejo -> nuevo; además, el nombre del apodo de DRA. Si no pasa, error con el motivo,
+                y el objeto le devuelve los Puntos solo (`akaCerrar()`)
 
 Y avisa cómo le fue (`/avisos/a-mano-estados`): aplicado, o error con el motivo en palabras. De paso manda lo que existe
 para elegir —las insignias, los países, los premios cerrados y los eventos—, que el objeto usa para validar.
@@ -63,6 +67,11 @@ INSIGNIAS = 'insignias_a_mano.json'
 AKAS = 'akas_a_mano.json'
 MES = 'mes_awards.json'
 PADRON = 'padron.json'
+#: ✏️ las listas de alias (`pares`: [alias, nombre]) que cuentan como «ese nombre ya es de alguien» para un cambio de AKA
+AKAS_TODOS = ('akas.json', AKAS)
+#: DRA: ahí se cambia el apodo del que compró su AKA (`/apodo` toma el nombre de ese apodo, `sincronizar_puesto.nombre_de()`)
+GUILD_DRA = '841017460341604382'
+API = 'https://discord.com/api/v10'
 #: cuántos hechos se guardan (los más nuevos): alcanza y sobra para que un aviso perdido se repita
 GUARDA = 400
 #: los premios de servidor a los que se les suma un ganador (los mismos que `A_MANO_CATS_MES` de bot/avisos.js)
@@ -193,7 +202,7 @@ class Ctx:
     self-check pone las suyas."""
 
     def __init__(self, aplicar, datos=DATOS, lista=None, fila_mes=None, clave=None, ahora=None, insignias=None, paga=None,
-                 base=BASE):
+                 base=BASE, famoso=None, nick=None):
         self.aplicar, self.datos = aplicar, datos
         #: la raíz de donde `espejo_t1` lee y escribe `datos/t1_resultados.json` (el self-check pone la suya)
         self.base = base
@@ -204,6 +213,30 @@ class Ctx:
         self._insignias = insignias
         self.paga = paga or _paga_real
         self._padron = None
+        #: ✏️ el cambio de AKA: si es de un famoso (`famosos.es_famoso`) y cómo se cambia el apodo de DRA (`_nick_dra`)
+        self._famoso = famoso
+        self.nick = nick or (lambda did, nuevo: _nick_dra(did, nuevo, self.aplicar))
+
+    def famoso(self, n):
+        if self._famoso is None:
+            import famosos as FA
+            self._famoso = FA.es_famoso
+        return self._famoso(n)
+
+    def ocupados(self):
+        """✏️ `{clave: clave del dueño}`: los nombres de la Lista (el padrón) y los alias de `akas.json` y `akas_a_mano.json`.
+        Con la clave de `comun/claves.clave()`, la misma del objeto (`claveAka()` de bot/tienda.js)."""
+        from comun.claves import clave as CL
+        out = {}
+        for p in _leer(self.datos, PADRON, []) or []:
+            if p.get('raw'):
+                k = CL(p['raw'])
+                out.setdefault(k, k)
+        for nom in AKAS_TODOS:
+            for par in (_leer(self.datos, nom, {}) or {}).get('pares') or []:
+                if isinstance(par, list) and len(par) >= 2 and par[0] and par[1]:
+                    out.setdefault(CL(par[0]), CL(par[1]))
+        return out
 
     def insignias(self):
         if self._insignias is None:
@@ -293,7 +326,12 @@ def renombrar(p, ctx):
         ok, motivo = ctx.lista.renombrar(viejo, nuevo, 'A mano, %s: %s' % (_fecha_et(ctx.ahora), d.get('motivo', '')))
         if not ok:
             return 'error', motivo or 'no se pudo renombrar en la Lista'
-    # 🪪 el nombre viejo, alias del nuevo: las llaves que lo escriban caen en la persona, y la vitrina no «encoge»
+    _alias(ctx, viejo, nuevo)
+    return 'aplicado', ''
+
+
+def _alias(ctx, viejo, nuevo):
+    """🪪 el nombre viejo, alias del nuevo: las llaves que lo escriban caen en la persona, y la vitrina no «encoge»."""
     if ctx.clave(viejo) != ctx.clave(nuevo):
         ak = _leer(ctx.datos, AKAS, {}) or {}
         pares = ak.setdefault('pares', [])
@@ -306,6 +344,86 @@ def renombrar(p, ctx):
             if ctx.aplicar:
                 pares.append([viejo, nuevo])
                 _escribir(ctx.datos, AKAS, ak)
+
+
+def _nick_nuevo(actual, nuevo):
+    """El apodo de DRA con el nombre nuevo: lo que va antes de la última barra queda («#23 | FLB | Bloody» -> «#23 | FLB |
+    Tigre»); sin barras, el nombre nuevo. Sin apodo, nada (`None`): el /apodo toma el nombre de la Lista, que ya cambió.
+    Hasta 32 caracteres (el tope de Discord): si no entra con las marcas, sólo el nombre (el /apodo las vuelve a poner)."""
+    a = (actual or '').strip()
+    if not a:
+        return None
+    if '|' in a:
+        x = '%s | %s' % (a.rsplit('|', 1)[0].rstrip(), nuevo)
+        return x if len(x) <= 32 else nuevo[:32]
+    return nuevo[:32]
+
+
+def _nick_dra(did, nuevo, aplicar):
+    """✏️ Le pone el nombre nuevo a su apodo de DRA. `(ok, qué pasó)`: un apodo que no se puede tocar (el dueño del
+    servidor, o no está en DRA) no frena el cambio de AKA, sólo se dice. Sin `aplicar`, sólo dice qué haría."""
+    try:
+        import requests
+        import fotos as F
+        tok = F.env('DISCORD_TOKEN', obligatorio=False)
+        if not tok:
+            return False, 'sin el token del bot: el apodo queda como está'
+        h = {'Authorization': 'Bot ' + tok}
+        r = requests.get('%s/guilds/%s/members/%s' % (API, GUILD_DRA, did), headers=h, timeout=20)
+        if r.status_code == 404:
+            return False, 'no está en DRA'
+        if not r.ok:
+            return False, 'Discord dijo %s al leer su apodo' % r.status_code
+        actual = r.json().get('nick') or ''
+        nick = _nick_nuevo(actual, nuevo)
+        if nick is None or nick == actual:
+            return True, 'el apodo no cambia (%s)' % (actual or 'sin apodo')
+        if not aplicar:
+            return True, 'cambiaría el apodo: %s -> %s' % (actual, nick)
+        r = requests.patch('%s/guilds/%s/members/%s' % (API, GUILD_DRA, did), timeout=20,
+                           headers=dict(h, **{'Content-Type': 'application/json', 'X-Audit-Log-Reason': 'Liga Global: cambio de AKA (Tienda)'}),
+                           data=json.dumps({'nick': nick}))
+        if r.status_code in (200, 204):
+            return True, 'apodo: %s -> %s' % (actual, nick)
+        return False, 'Discord dijo %s al cambiar el apodo' % r.status_code
+    except Exception as e:                               # noqa: BLE001
+        return False, 'no pude cambiar el apodo (%s)' % str(e)[:80]
+
+
+def aka(p, ctx):
+    """✏️ Un cambio de AKA comprado en la Tienda. El objeto ya lo cobró y revisó el nombre con lo que sabía; acá se revisa
+    con la Lista de verdad, y si pasa, como `renombrar` (la Lista y el alias viejo -> nuevo) más el apodo de DRA. Si no
+    pasa, error con el motivo en palabras: el objeto devuelve los Puntos."""
+    # 🧹 vive en bot/ y no en comun/: comun/ entera entra en la huella de las cuatro cartas y las redibujaría todas
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import filtro_nombres as FN
+    from comun.claves import clave as CL
+    d = p['datos']
+    did = str(d.get('id') or '')
+    nuevo = FN.limpio(d.get('nuevo'))
+    viejo = ctx.nombre(did, d.get('n'))
+    # ¿ya está? (el runner murió entre escribir la Lista y commitear los hechos): el padrón ya con el nuevo, o la Lista
+    hecho = bool(nuevo) and limpio(viejo) == nuevo
+    if hecho:
+        viejo = limpio(d.get('n'))
+    elif viejo and ctx.lista.existe(nuevo) and not ctx.lista.existe(viejo):
+        hecho = True
+    if not hecho:
+        if not viejo or not ctx.lista.existe(viejo):
+            return 'error', 'No te encontramos en la Lista'
+        n, err = FN.validar(d.get('nuevo'), actual=viejo, ocupados=ctx.ocupados(), yo=CL(viejo), famoso=ctx.famoso)
+        if err:
+            return 'error', FN.MOTIVOS.get(err, err)
+        ok, motivo = ctx.lista.renombrar(viejo, n, 'Tienda, %s: cambio de AKA comprado' % _fecha_et(ctx.ahora))
+        if not ok:
+            return 'error', motivo or 'No se pudo cambiar en la Lista'
+        nuevo = n
+    _alias(ctx, viejo, nuevo)
+    if ctx.aplicar:
+        ok, que = ctx.nick(did, nuevo)
+        print('      %s %s' % ('🏷️' if ok else '⚠️', que))
+    else:
+        print('      🏷️ (simulacro) el apodo de DRA pasaría a llevar «%s»' % nuevo)
     return 'aplicado', ''
 
 
@@ -392,7 +510,7 @@ def puntos(p, ctx):
     return 'aplicado', ''
 
 
-ACCIONES = {'insignia': insignia, 'pais': pais, 'renombrar': renombrar, 'mes': mes, 'puntos': puntos}
+ACCIONES = {'insignia': insignia, 'pais': pais, 'renombrar': renombrar, 'mes': mes, 'puntos': puntos, 'aka': aka}
 
 
 def aplicar_uno(p, ctx):
@@ -462,6 +580,13 @@ def opciones(ctx):
         if len({x[0] for x in mes_}) >= MESES_OFRECE:
             break
     out['mes'] = mes_
+    # ✏️ para el cambio de AKA de la Tienda: los nombres y alias ocupados y los famosos, así el objeto no cobra lo que acá
+    # se va a rechazar seguro (`pedirAka()` de bot/tienda.js)
+    try:
+        import famosos as FA
+        out['aka'] = {'ocupados': ctx.ocupados(), 'famosos': sorted(FA._CON_ADORNOS)}
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ sin los nombres ocupados (%s)' % str(e)[:80])
     # 🗓️ los eventos de la temporada, los más nuevos primero: `[número, nombre, servidor, fecha]`
     try:
         import espejo_t1 as EJ
@@ -672,6 +797,8 @@ def _self_check():
         # ✋ LOS PUNTOS DE TEMPORADA: una fila «Ajuste» en t1_resultados.json, en una carpeta aparte (la que lee
         # `espejo_t1` con `base`: la de verdad no se toca)
         _check_puntos(ok, T)
+        # ✏️ el cambio de AKA comprado en la Tienda
+        _check_aka(ok, T)
         # 📋 lo que se ofrece en el Dashboard
         o = opciones(ctx())
         ok(o['insignias'] == ['debut', 'mes_sv_rapero'] and ['ve', 'Venezuela'] in o['paises'] and o['mes'] == [['2026-10', 'FRZ', ['rapero', 'staff']]],
@@ -685,8 +812,10 @@ def _self_check():
             tipos = re.findall(r"'(\w+)'", re.search(r'A_MANO_TIPOS = \[(.*?)\]', js).group(1))
             toque = re.findall(r"'(\w+)'", re.search(r'A_MANO_AL_TOQUE = \[(.*?)\]', js).group(1))
             cats = re.findall(r"'(\w+)'", re.search(r'A_MANO_CATS_MES = \[(.*?)\]', js).group(1))
-            ok(sorted(set(tipos) - set(toque)) == sorted(ACCIONES) and tuple(cats) == CATS_MES,
-               'lo que el objeto manda al ciclo (%s) es lo que este paso sabe hacer, y las categorías coinciden' % ', '.join(sorted(set(tipos) - set(toque))))
+            tienda = re.findall(r"'(\w+)'", re.search(r'A_MANO_TIENDA = \[(.*?)\]', js).group(1))
+            ok(sorted((set(tipos) - set(toque)) | set(tienda)) == sorted(ACCIONES) and tuple(cats) == CATS_MES,
+               'lo que el objeto manda al ciclo (%s) es lo que este paso sabe hacer, y las categorías coinciden'
+               % ', '.join(sorted((set(tipos) - set(toque)) | set(tienda))))
             tope = re.search(r'A_MANO_PUNTOS_MAX = (\d+)', js)
             ok(bool(tope) and int(tope.group(1)) == PUNTOS_MAX, 'el tope de los Puntos de Temporada es el mismo en el objeto y acá (%d)' % PUNTOS_MAX)
         except (OSError, AttributeError) as ex:
@@ -698,6 +827,80 @@ def _self_check():
         shutil.rmtree(tmp, ignore_errors=True)
     print('\n   %s\n' % ('todo bien' if not mal else '🔴 %d mal' % mal))
     return mal
+
+
+def _check_aka(ok, T):
+    """✏️ El cambio de AKA comprado en la Tienda, sobre una carpeta y una Lista de mentira: lo que pasa se aplica como un
+    renombre más el apodo de DRA; lo que no, vuelve con el motivo en palabras (y el objeto devuelve los Puntos)."""
+    import shutil
+    import tempfile
+    tmp = tempfile.mkdtemp(prefix='a_mano_aka_')
+    try:
+        _escribir(tmp, PADRON, [{'raw': 'Tigrito', 'discord_id': '700000000000000001'}, {'raw': 'Oasis', 'discord_id': '700000000000000002'},
+                                {'raw': 'Fantasma', 'discord_id': '700000000000000004'}])
+        _escribir(tmp, AKAS, {'pares': [['Park ji sunk', 'Oasis']], 'no_confundir': []})
+        _escribir(tmp, 'akas.json', {'pares': [['El Viejo Tigre', 'Tigrito']]})
+        lista = _ListaFalsa({'Tigrito': 'co', 'Oasis': 'cl'})
+        nicks = []
+
+        def nick(did, nuevo):
+            nicks.append((did, nuevo))
+            return True, 'apodo de prueba'
+
+        def c(aplicar=True):
+            return Ctx(aplicar, datos=tmp, lista=lista, ahora=T, insignias=['debut'], famoso=lambda n: _norm(n) in ('chuty', 'chutyy'), nick=nick)
+        oc = c().ocupados()
+        ok(oc.get('oasis') == 'oasis' and oc.get('parkjisunk') == 'oasis' and oc.get('elviejotigre') == 'tigrito',
+           'los ocupados: los nombres del padrón y los alias de las dos listas, con su dueño', oc)
+
+        def pedido(i, did, n, nuevo):
+            return {'id': 'am-aka%07d' % i, 'tipo': 'aka', 'datos': {'id': did, 'n': n, 'nuevo': nuevo, 'precio': 10000, 'pieza': 'S1',
+                                                                      'motivo': 'Lo compró en la Tienda'}}
+        P = [pedido(1, '700000000000000001', 'Tigrito', 'El Tigre'),
+             pedido(2, '700000000000000002', 'Oasis', 'Tigrito'),
+             pedido(3, '700000000000000002', 'Oasis', 'El Viejo Tigre'),
+             pedido(4, '700000000000000002', 'Oasis', 'Chutyy'),
+             pedido(5, '700000000000000002', 'Oasis', 'Put0 Amo'),
+             pedido(6, '700000000000000002', 'Oasis', '<@123>'),
+             pedido(7, '700000000000000003', 'Nadie', 'Alguien'),
+             pedido(8, '700000000000000004', 'Fantasma', 'Fantasmita')]
+        with contextlib.redirect_stdout(io.StringIO()):
+            e0 = correr(P[:1], Ctx(False, datos=tmp, lista=_ListaFalsa(dict(lista.f)), ahora=T, insignias=['debut'],
+                                   famoso=lambda n: False, nick=nick))
+        ok(e0['am-aka0000001']['estado'] == 'aplicado' and 'Tigrito' in lista.f and not nicks and not os.path.exists(os.path.join(tmp, HECHOS)),
+           'sin --aplicar dice qué haría: ni la Lista ni el apodo')
+        with contextlib.redirect_stdout(io.StringIO()):
+            e = correr(P, c())
+        ak = _leer(tmp, AKAS, {})
+        ok(e['am-aka0000001']['estado'] == 'aplicado' and 'El Tigre' in lista.f and 'Tigrito' not in lista.f
+           and ['Tigrito', 'El Tigre'] in ak['pares'] and nicks == [('700000000000000001', 'El Tigre')]
+           and any(x[0] == 'renombrar' and x[1:3] == ('Tigrito', 'El Tigre') for x in lista.llamadas),
+           'un nombre que pasa: la Lista, el alias viejo -> nuevo y el apodo de DRA', [lista.llamadas, nicks])
+        err = {k: v['error'] for k, v in e.items() if v['estado'] == 'error'}
+        ok(err.get('am-aka0000002') == 'Ese nombre ya es de otra persona de la Liga'
+           and err.get('am-aka0000003') == 'Ese nombre ya es de otra persona de la Liga'
+           and err.get('am-aka0000004') == 'Ese nombre es de un rapero conocido'
+           and err.get('am-aka0000005') == 'Ese nombre no pasa el filtro de palabras'
+           and err.get('am-aka0000006', '').startswith('El nombre sólo puede llevar')
+           and err.get('am-aka0000007') == 'No te encontramos en la Lista'
+           and err.get('am-aka0000008') == 'No te encontramos en la Lista' and len(nicks) == 1,
+           'lo que no pasa vuelve con el motivo en palabras (el nombre de otro, su alias, un famoso, el filtro, signos, sin Lista)', err)
+        # ✏️ «Tigrito» quedó libre... pero es alias de El Tigre ahora: tampoco
+        with contextlib.redirect_stdout(io.StringIO()):
+            e2 = correr([pedido(9, '700000000000000002', 'Oasis', 'Tigrito')], c())
+        ok(e2['am-aka0000009']['error'] == 'Ese nombre ya es de otra persona de la Liga', 'el nombre viejo de alguien sigue siendo suyo (es su alias)')
+        # 💥 el runner murió después de renombrar en la Lista y antes de commitear los hechos: no se rechaza ni se repite
+        os.remove(os.path.join(tmp, HECHOS))
+        n_ll = len(lista.llamadas)
+        with contextlib.redirect_stdout(io.StringIO()):
+            e3 = correr(P[:1], c())
+        ok(e3['am-aka0000001']['estado'] == 'aplicado' and len(lista.llamadas) == n_ll and _leer(tmp, AKAS, {})['pares'].count(['Tigrito', 'El Tigre']) == 1,
+           'sin los hechos, el que ya se aplicó no se rechaza (su nombre ya es suyo) ni se repite')
+        ok(_nick_nuevo('#23 | FLB | Tigrito', 'El Tigre') == '#23 | FLB | El Tigre' and _nick_nuevo('Tigrito', 'El Tigre') == 'El Tigre'
+           and _nick_nuevo('', 'El Tigre') is None and _nick_nuevo('A' * 25 + ' | Tigrito', 'El Tigre') == 'El Tigre',
+           'el apodo de DRA: se cambia el nombre (lo de después de la última barra); sin apodo no se pone uno; con el tope de 32')
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def _check_puntos(ok, T):

@@ -4405,6 +4405,8 @@ function resumenAM(x, ins, paises) {
   if (x.tipo === 'insignia') { const i = ins.find((c) => c[0] === d.insignia); return 'La insignia ' + (i ? i[1] + ' ' + i[2] : d.insignia) + ' a ' + n; }
   if (x.tipo === 'pais') { const p = paises.find((c) => c[0] === d.cc); return n + ' pasa a ' + (p ? p[1] : String(d.cc || '').toUpperCase()); }
   if (x.tipo === 'renombrar') return n + ' pasa a llamarse ' + d.nuevo;
+  // ✏️ el cambio de AKA que alguien compró en la Tienda (02/12/2026): cancelarlo le devuelve los Puntos
+  if (x.tipo === 'aka') return n + ' compró su cambio de AKA: ' + d.nuevo + ' (' + num(d.precio || 0) + ' PdT)';
   if (x.tipo === 'mes') return n + ' también gana ' + (AM_CAT[d.cat] || d.cat) + ' de ' + d.sv + ' (' + mesLargo(d.mes) + ')';
   if (x.tipo === 'puntos') {
     const p = Number(d.puntos) || 0;
