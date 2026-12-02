@@ -6178,6 +6178,12 @@ def _pregunta(p):
         mot = re.sub(r'\.?\s*NO se sumó nada\.?\s*$', '', match).strip()
         return ('No sumó nada porque %s' % mot[0].lower() + mot[1:] if mot
                 else 'No sumó nada. ¿Cuenta?', '—', ['No cuenta', 'Sí cuenta'])
+    # ⏸️ la que espera a Dlx (`llaves_a_entrada.ORIGEN_ESPERA`, 02/12/2026): la pregunta vive en «Posible match» y la
+    # suelta «Sí cuenta». Caía en «Algo raro al puntuar» con el nombre del evento y sin ese botón, así que no se podía
+    # contestar desde ✅ Decidir
+    if t == 'Evento dudoso' and str(p.get('origen') or '').strip().lower() == 'lector: espera a dlx':
+        return ((match or det).strip(), '—',
+                ['Sí cuenta', 'Dejar para después'])
     if t == 'Evento dudoso':
         return ('Algo raro al puntuar: %s' % det, '—',
                 ['Está bien así', 'Hay que revisarlo'])
@@ -8596,6 +8602,10 @@ def _self_check():
        'el motivo se dice en palabras')
     ok(interpretar(dud, 'Sí cuenta') == ('evento', 'cuenta'),
        '«Sí cuenta» destraba un evento retenido')
+    _esp = dict(dud, origen='lector: espera a Dlx', match='¿MARTINES es MARTINEZ? «Sí cuenta» = así. Queda como está')
+    ok(_pregunta(_esp)[2] == ['Sí cuenta', 'Dejar para después'] and 'MARTINES' in _pregunta(_esp)[0]
+       and interpretar(_esp, 'Sí cuenta') == ('evento', 'cuenta'),
+       '⏸️ la que espera a Dlx dice su pregunta y trae «Sí cuenta»')
     ok(interpretar(dud, 'Dejar para después')[0] == 'esperar',
        '«Dejar para después» la deja abierta')
     ok(clave('A', ' x ') == clave('A', 'x'), 'el id no depende de espacios')
