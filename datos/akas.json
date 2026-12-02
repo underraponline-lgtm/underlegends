@@ -477,7 +477,8 @@
   "volg": "Rodas",
   "betelguese": "Benjixo",
   "parkjisunk": "Oasis",
-  "magicog": "Magic"
+  "magicog": "Magic",
+  "theog": "OG"
  },
  "pares": [
   [
@@ -2407,6 +2408,10 @@
   [
    "Magic OG",
    "Magic"
+  ],
+  [
+   "TheOg",
+   "OG"
   ]
  ],
  "no_confundir": [

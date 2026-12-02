@@ -130,7 +130,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "50bee437ad8b031f",
+ "info_h": "a0973a1cc0723431",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -290,13 +290,13 @@
    "titulo": "[LKR] FMS Plaza Underground"
   },
   "snake-generations": {
-   "firma": "73da02ca8569ddcd",
+   "firma": "04f0c662fe9bff3a",
    "hilo": "1576364251445075999",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakegenerations-61041b69e2.png",
-   "img_h": "61041b69e2",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakegenerations-e3fcf45a0f.png",
+   "img_h": "e3fcf45a0f",
    "mas": [],
    "msg": "1576364251445075999",
-   "t": "2026-12-02T00:34:20Z",
+   "t": "2026-12-02T01:32:19Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193831",
@@ -576,5 +576,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-02T00:34:22Z"
+ "t": "2026-12-02T01:32:20Z"
 }
