@@ -120,27 +120,50 @@ function useVolumen(au, esc) {
 const L_SUBS = 'lg:subtitulos';
 const subsGuardados = () => { try { return localStorage.getItem(L_SUBS) !== '0'; } catch (e) { return true; } };
 
-// 🎤 EL ESCENARIO: lo dibuja la página en vivo sobre el audio (no hay video guardado). Las dos tarjetas frente a frente
-// (`v.lados`, `[{n, cara}]` de quien abre: la llave), el que rapea encendido según los turnos y su tarjeta latiendo con su voz,
-// el fondo del VS de su servidor y el renglón que suena como subtítulo
+// 🎤 EL ESCENARIO: lo dibuja la página en vivo sobre el audio (no hay video guardado). Las tarjetas de los que se enfrentan,
+// el que rapea encendido según los turnos y su tarjeta latiendo con su voz, el fondo del VS de su servidor y el renglón que
+// suena como subtítulo.
+// 🃏 CON EL FORMATO DE LA BATALLA (02/12/2026, Dlx: «que se vean las tarjetas de los que están en la batalla, como el VS del
+// vigía»): `v.grupos` son los lados, cada uno `{n, gente: [{n, cara}]}`, como `html_vs_grupos()` de bot/kit.py: un 1v1 son dos
+// cartas, un todos contra todos de tres son tres columnas, un 2v2 son cuatro cartas en dos lados y un 3v3, seis. Con dos lados,
+// cada uno en su mitad y el VS en el medio; con más, una columna por lado y un VS chico entre cada una.
+// 🎙️ QUIÉN RAPEA lo dicen los turnos del robot (`D.turnos`, `[[segundo, nombre]]`): el nombre es el de un lado entero («A + B»,
+// se encienden los dos) o el de una persona. Si el nombre no es de nadie de la batalla, o no hay turnos, no se enciende nadie
+// ni se apaga nadie: no se adivina. `v.lados` (`[{n, cara}]`, uno por lado) es la forma de antes y vale igual
+const gruposDe = (v) => (v.grupos || (v.lados || []).map((l) => ({ n: l.n, gente: [l] })))
+  .filter((g) => g && (g.gente || []).length).slice(0, 6);
 function Escenario({ v, D, t, cur, subs, setSubs, escRef, encima = null }) {
   const fondo = useFondoVs(v.sv);
-  const lados = (v.lados || []).slice(0, 2);
-  if (lados.length < 2) return null;
+  const grupos = gruposDe(v);
+  if (grupos.length < 2) return null;
   let quien = '';
   for (const [s, n] of (D && D.turnos) || []) if (s <= t + 0.2) quien = nrm(n);
-  const on = (l) => !!quien && nrm(l.n) === quien;
+  const ladoOn = (g) => !!quien && nrm(g.n) === quien;
+  const pOn = (g, p) => ladoOn(g) || (!!quien && nrm(p.n) === quien);
+  const alguno = grupos.some((g) => g.gente.some((p) => pOn(g, p)));
   const linea = subs && cur >= 0 ? D.letra[cur][1] : '';
   const hayLetra = !!(D && (D.letra || []).length);
+  const S = grupos.length;
+  const max = Math.max(...grupos.map((g) => g.gente.length));
+  // las columnas: un lado, un VS, un lado… (con dos, el VS grande del medio)
+  const cols = grupos.map(() => 'minmax(0,1fr)').join(' auto ');
   return (
-    <div ref={escRef} className={'vau-esc' + (quien ? ' turnos' : '') + (fondo ? ' con-fondo' : '')}
-      style={fondo ? { backgroundImage: 'linear-gradient(rgba(5,5,6,.45), rgba(5,5,6,.65)), url("' + fondo + '")' } : undefined}>
-      {lados.map((l, i) => (
-        <div key={i} className={'vau-lado' + (i ? ' der' : '') + (on(l) ? ' on' : '')}>
-          <span className="vau-carta">{l.cara}</span><b>{l.n}</b>{on(l) ? <small>al micrófono</small> : null}
-        </div>
-      ))}
-      <span className="vau-vs" aria-hidden="true">VS</span>
+    <div ref={escRef} className={'vau-esc vau-s' + Math.min(S, 5) + ' vau-m' + Math.min(max, 4) + (alguno ? ' turnos' : '') + (fondo ? ' con-fondo' : '')}
+      style={{ gridTemplateColumns: cols, ...(fondo ? { backgroundImage: 'linear-gradient(rgba(5,5,6,.45), rgba(5,5,6,.65)), url("' + fondo + '")' } : {}) }}>
+      {grupos.map((g, i) => {
+        const on = g.gente.some((p) => pOn(g, p));
+        return [
+          i ? <span key={'vs' + i} className="vau-vs" aria-hidden="true">VS</span> : null,
+          <div key={i} className={'vau-g n' + Math.min(g.gente.length, 4) + (on ? ' on' : '')}>
+            <div className="vau-gc">
+              {g.gente.map((p, j) => (
+                <span key={j} className={'vau-p' + (pOn(g, p) ? ' on' : '')} title={p.n}><span className="vau-carta">{p.cara}</span></span>
+              ))}
+            </div>
+            <b>{g.n}</b>{on ? <small>al micrófono</small> : null}
+          </div>,
+        ];
+      })}
       {linea ? <p className="vau-linea" aria-live="off">{linea}</p> : null}
       {hayLetra ? (
         <button type="button" className={'vau-cc' + (subs ? ' on' : '')} aria-pressed={subs} onClick={() => setSubs(!subs)}
@@ -208,7 +231,7 @@ export function AudioBatalla({ v, alTerminar = null, auto = true, alEmpezar = nu
     </button>
   ) : null;
   const sobre = play || encima ? <>{encima}{play}</> : null;
-  const conEsc = (v.lados || []).length >= 2;
+  const conEsc = gruposDe(v).length >= 2;
   return (
     <div className="vid-audio">
       <Escenario v={v} D={D} t={t} cur={cur} subs={subs} setSubs={setSubs} escRef={esc} encima={sobre} />

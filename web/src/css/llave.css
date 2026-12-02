@@ -530,22 +530,39 @@
 /* 🎬 el evento entero (25/11/2026): entre lo de arriba y las llaves, con el reproductor de la batalla */
 .lk-ev{display:flex;flex-direction:column;gap:10px}
 .lk-ev-baj{margin:0;color:var(--gris)}
+/* 🧭 el reproductor (02/12/2026, Dlx: «lo de las rondas ponlo en un mejor lugar»): el escenario manda. En la compu, las
+   batallas en una columna al costado, del alto del escenario y con su barra si son muchas (se desliza para abajo, nunca de
+   costado); en el celular, debajo de las acciones */
+.lk-ev-rep{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.lk-ev-pri{display:flex;flex-direction:column;gap:10px;min-width:0}
+.lk-ev-lado{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lk-ev-lt{margin:0;font:900 12px/1 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+@media (min-width: 1000px){
+  .lk-ev-rep.con-lista{grid-template-columns:minmax(0,1fr) minmax(260px,320px)}
+  .lk-ev-rep.con-lista .lk-ev-caps{grid-template-columns:minmax(0,1fr);max-height:calc(min(50vh,400px) + 126px);overflow-y:auto;
+    overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin}
+}
 .lk-ev-ahora{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font:600 15px/1.3 Archivo,sans-serif}
 .lk-ev-ahora b{font-weight:900;text-transform:uppercase;letter-spacing:.04em}
 .lk-ev-ahora small{margin-left:auto;color:var(--gris);font-size:12px}
+.lk-ev-pri .vau-esc{margin-bottom:10px}
+@media (max-width: 599.98px){.lk-ev .vid-audio{padding:10px}}
 .lk-ev-caps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
-.lk-ev-caps button{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:8px 10px;text-align:left;
+.lk-ev-caps button{width:100%;min-height:44px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:8px 10px;text-align:left;
   background:transparent;border:1px solid var(--linea);border-radius:2px;color:inherit;font:500 13px/1.25 Archivo,sans-serif;cursor:pointer}
 .lk-ev-caps button small{font:800 10px/1 Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
 .lk-ev-caps button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lk-ev-caps button em{font-style:normal;color:var(--gris);font-size:12px}
 .lk-ev-caps button.on{border-color:#E41373;box-shadow:inset 3px 0 0 #E41373}
 .lk-ev-caps button:hover{border-color:currentColor}
-/* 🏁 el resultado de cada batalla, sin spoilers por defecto, y el link de un momento (25/11/2026, Dlx: «Todas», el #6 y el #7) */
+/* 🏁 las acciones, juntas (02/12/2026): los resultados sin spoilers, el link de un momento y la grabación completa del Premium */
 .lk-ev-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .lk-ev-sp.on{border-color:var(--tinta)}
 .lk-ev-dijo{font:800 13px/1 Archivo,sans-serif;color:var(--verde)}
 .lk-ev-nota{margin:0;color:var(--gris);font-size:13px}
+@media (max-width: 599.98px){.lk-ev-bar .btn{flex:1 1 auto;justify-content:center}}
+/* en la compu, las tres en un renglón (con la grabación completa abierta, «Ocultar…» bajaba sola a otra fila) */
+@media (min-width: 600px){.lk-ev-bar .btn{padding:0 12px;font-size:13px}}
 .lk-ev-caps .lk-ev-res{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;padding-top:6px;border-top:1px solid var(--suave);
   font:600 12px/1.3 Archivo,sans-serif;font-style:normal;color:var(--tinta);animation:lk-ev-res 220ms cubic-bezier(.23,1,.32,1)}
 .lk-ev-res b{font-weight:900;color:var(--verde)}
@@ -553,23 +570,20 @@
 .lk-ev-caps .lk-ev-res small{font:600 12px/1.3 Archivo,sans-serif;letter-spacing:0;text-transform:none;color:var(--gris)}
 @keyframes lk-ev-res{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.lk-ev-caps .lk-ev-res{animation:none}}
-/* ✨ «Lo mejor de la noche» (25/11/2026, el #5): chico, arriba del escenario; cada parte lleva a su batalla entera */
-.lk-ev-mj{display:flex;flex-direction:column;gap:10px;padding:12px;border:2px solid var(--linea);border-radius:2px}
-.lk-ev-mj-t{font:600 15px/1.2 Archivo,sans-serif}
+/* ✨ «Lo mejor de la noche» (02/12/2026, Dlx: «un bloque pequeño con los shorts»): debajo del escenario, los shorts del evento
+   parados (9:16) y chicos, en una grilla que baja de línea. Sin shorts, no está */
+.lk-ev-mj{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:2px solid var(--linea)}
+.lk-ev-mj-t{font:600 14px/1.2 Archivo,sans-serif}
 .lk-ev-mj-t b{font-weight:900;text-transform:uppercase;letter-spacing:.04em}
 .lk-ev-mj-t small{color:var(--gris);font-size:13px}
-.lk-ev-mj audio{display:block;width:100%}
-.lk-ev-mj-p{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px}
-.lk-ev-mj-p li{display:flex;gap:6px;min-width:0}
-.lk-ev-mj-a,.lk-ev-mj-ir{min-height:44px;background:transparent;border:1px solid var(--linea);border-radius:2px;color:inherit;cursor:pointer}
-.lk-ev-mj-a{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 10px;
-  text-align:left;font:500 13px/1.25 Archivo,sans-serif}
-.lk-ev-mj-a small{font:800 10px/1 Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
-.lk-ev-mj-a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lk-ev-mj-a em{font-style:normal;color:var(--gris);font-size:12px;font-variant-numeric:tabular-nums}
-.lk-ev-mj-p li.on .lk-ev-mj-a{border-color:#E41373;box-shadow:inset 3px 0 0 #E41373}
-.lk-ev-mj-ir{flex:none;padding:0 10px;font:800 11px/1 Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:var(--gris)}
-@media (hover: hover) and (pointer: fine){.lk-ev-mj-a:hover,.lk-ev-mj-ir:hover{border-color:currentColor}}
-.lk-ev-mj-a:focus-visible,.lk-ev-mj-ir:focus-visible{outline:2px solid #E41373;outline-offset:2px}
-/* 📱 chico de verdad: las partes, en una caja de ~4 filas que se desliza (la lista entera empujaba el escenario una pantalla) */
-@media (max-width: 599.98px){.lk-ev-mj-p{grid-template-columns:minmax(0,1fr);max-height:206px;overflow-y:auto;overscroll-behavior:contain}}
+.lk-ev-mj-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,112px));gap:10px}
+.lk-ev-mj-s{width:100%;display:flex;flex-direction:column;gap:4px;padding:0;background:transparent;border:0;color:inherit;text-align:left;cursor:pointer}
+.lk-ev-mj-f{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;border:2px solid var(--linea);border-radius:2px;background:#050506}
+.lk-ev-mj-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lk-ev-mj-f i{position:absolute;left:6px;bottom:6px;display:grid;place-items:center;width:28px;height:28px;border-radius:2px;background:rgba(5,5,6,.78);
+  color:#F6F6F6;font:900 12px/1 Archivo,sans-serif;font-style:normal}
+.lk-ev-mj-s small{font:800 10px/1 Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+.lk-ev-mj-n{font:600 12px/1.25 Archivo,sans-serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@media (hover: hover) and (pointer: fine){.lk-ev-mj-s:hover .lk-ev-mj-f{border-color:currentColor}}
+.lk-ev-mj-s:focus-visible{outline:2px solid #E41373;outline-offset:2px}
+@media (max-width: 599.98px){.lk-ev-mj-l{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}

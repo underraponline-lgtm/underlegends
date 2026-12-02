@@ -26,7 +26,7 @@ import { deBatalla, normN, ridDe, tituloDe, useArchivo } from './archivo_ul.js';
 import { AudioBatalla, abrirVideo } from './video.jsx';
 // 🎙️💎 los eventos grabados con el Premium (28/11/2026): 30 s de cada batalla, la tuya entera, todo con el Premium
 import { filasDe, useGrabados } from './grabado.js';
-import { AccesoGrabado, CartelPrevia, MarcaFila, PartesEvento } from './grabado.jsx';
+import { AccesoGrabado, BotonPartes, CartelPrevia, ListaPartes, MarcaFila, hayPartes } from './grabado.jsx';
 
 // 🎨 su CSS, con su pedazo (web/src/css/llave.css)
 usarCss('llave', CSS_PAGINA);
@@ -548,7 +548,7 @@ function ShortB({ ctx, ls, gano, fin }) {
         onClick={(e) => { e.stopPropagation(); abrirVideo({ mp4: x.url, portada: x.portada, tit: (x.nombres || []).join(' vs ') + ' · ' + tituloDe(x) }); }}><span aria-hidden="true">▶</span>{chico ? null : 'SHORT'}</button> : null}
       {au ? <button type="button" className={'lk-short' + (chico ? ' ico' : '')} aria-label={'Escuchar la batalla entera: ' + vs} title="Escuchar la batalla entera"
         onClick={(e) => { e.stopPropagation(); abrirVideo({ audio: au.url, det: au.det || '', tit: vs + ' · ' + tituloDe(au) + (au.previa ? ' · 30 s' : ''),
-          sv: ctx.L && ctx.L.sv, lados: ls.slice(0, 2).map((s) => ({ n: limpio(s), cara: caraEscenario(ctx, s) })) }); }}><span aria-hidden="true">♫</span>{chico ? null : 'AUDIO'}</button> : null}
+          sv: ctx.L && ctx.L.sv, grupos: gruposEsc(ctx, ls) }); }}><span aria-hidden="true">♫</span>{chico ? null : 'AUDIO'}</button> : null}
       {pub && fin ? pub : null}
     </span>
     </>
@@ -560,7 +560,7 @@ const RONDA_TXT = { octavos: 'Octavos', cuartos: 'Cuartos', semifinales: 'Semifi
 const mmssE = (t) => Math.floor((t || 0) / 60) + ':' + String(Math.floor((t || 0) % 60)).padStart(2, '0');
 const rondaTxt = (r) => RONDA_TXT[String(r || '').toLowerCase()] || r || '';
 // ✨ «LO MEJOR DE LA NOCHE» (25/11/2026, Dlx: «Todas», el #5) no es una batalla: no entra en la lista ni en el paso de una a
-// otra. Desde el 28/11 llega aparte en la grabación con el Premium (`mejor` de /api/grabados, libre para todos)
+// otra. Desde el 02/12/2026 son los shorts del evento (`MejorNoche`, abajo), no el montaje de audio
 
 // 🏁 EL RESULTADO DE CADA BATALLA DEL EVENTO ENTERO (25/11/2026, Dlx: «Todas», el #6). Sale de la llave que la página ya
 // tiene: la batalla con los mismos lados (por su nombre limpio o por quién es, `idDe`) y, si hay dos iguales —una revancha
@@ -622,46 +622,46 @@ const momentoPedido = () => {
   } catch (e) { return null; }
 };
 
-// ✨ el reproductor de «Lo mejor de la noche», chico: el audio y sus partes (de qué batalla sale cada una, con su ronda y los
-// dos), y desde cada parte, la batalla entera en el escenario de abajo, en ese segundo (`origen_desde`). `det` es mejor.json:
-// {v:1, ev, dur, partes:[{k, r, nombres, desde, hasta, origen_desde}]}. Sin partes, sólo el audio
-function MejorNoche({ m, xs, saltar }) {
-  const au = useRef(null);
-  const [P, setP] = useState(null);
-  const [t, setT] = useState(0);
-  useEffect(() => {
-    let vivo = true;
-    if (m.det) fetch(m.det).then((r) => (r.ok ? r.json() : null)).then((j) => { if (vivo && j && Array.isArray(j.partes)) setP(j); }).catch(() => {});
-    return () => { vivo = false; };
-  }, [m.det]);
-  const ps = (P && P.partes) || [];
-  const dur = m.dur || (P && P.dur) || 0;
-  const cur = ps.findIndex((p) => t >= (p.desde || 0) && t < (p.hasta || 0));
-  const ir = (s) => { const a = au.current; if (a) { a.currentTime = s || 0; a.play().catch(() => {}); } };
+// ✨ «LO MEJOR DE LA NOCHE», CHICO Y CON LOS SHORTS (02/12/2026, Dlx: «Lo mejor de la noche… se come la parte de abajo, donde
+// están las rondas, el video completo y las batallas. Quita esa versión grande» y «que sea un bloque pequeño con los shorts de
+// las mejores rimas de ese evento, sólo si se hicieron; si no hay, que no aparezca nada. Va debajo del video grabado»). Son los
+// shorts del archivo (`reels/archivo.json`, `useArchivo()`) de ESTA llave —por su número o por la clave del evento de la
+// grabación, que es la misma del robot—, en el orden en que se jugaron. Cada uno abre su short en la ventana de siempre.
+// ⚠️ El montaje de audio de antes (`mejor` de /api/grabados) ya no se muestra: era la «versión grande» que se quitó
+function MejorNoche({ xs }) {
+  if (!xs.length) return null;
   return (
     <div className="lk-ev-mj" role="group" aria-label="Lo mejor de la noche">
-      <div className="lk-ev-mj-t"><b>Lo mejor de la noche</b>{dur ? <small>{' · '}{Math.max(1, Math.round(dur / 60))}{' min'}</small> : null}</div>
-      <audio ref={au} src={m.url} controls preload="metadata" onTimeUpdate={(e) => setT(e.currentTarget.currentTime)} />
-      {ps.length ? (
-        <ol className="lk-ev-mj-p">
-          {ps.map((p, j) => {
-            const k = xs.findIndex((y) => String(y.k) === String(p.k));
-            const vs = (p.nombres || []).map((nm) => limpio(nm)).join(' vs ');
-            return (
-              <li key={j} className={j === cur ? 'on' : ''}>
-                <button type="button" className="lk-ev-mj-a" aria-current={j === cur ? 'true' : undefined} onClick={() => ir(p.desde)}
-                  title={'Escuchar esta parte (' + mmssE(p.desde) + ')'}>
-                  <small>{rondaTxt(p.r)}</small><span>{vs}</span><em>{mmssE(p.desde)}</em>
-                </button>
-                {k >= 0 ? <button type="button" className="lk-ev-mj-ir" onClick={() => { if (au.current) au.current.pause(); saltar(k, p.origen_desde || 0); }}
-                  aria-label={'La batalla entera: ' + vs + ', desde ' + mmssE(p.origen_desde)} title="Escuchar la batalla entera, desde esta parte">{'Entera ›'}</button> : null}
-              </li>
-            );
-          })}
-        </ol>
-      ) : null}
+      <div className="lk-ev-mj-t"><b>Lo mejor de la noche</b><small>{' · '}{xs.length}{xs.length === 1 ? ' short' : ' shorts'}</small></div>
+      <ol className="lk-ev-mj-l">
+        {xs.map((x) => {
+          const vs = (x.nombres || []).map(limpio).join(' vs ');
+          return (
+            <li key={x.ev + '-' + x.k}>
+              <button type="button" className="lk-ev-mj-s" aria-label={'Ver el short: ' + vs + ', ' + rondaTxt(x.ronda)}
+                onClick={() => abrirVideo({ mp4: x.url, portada: x.portada, tit: vs + ' · ' + tituloDe(x) })}>
+                <span className="lk-ev-mj-f">
+                  {x.portada ? <img src={x.portada} alt="" loading="lazy" decoding="async" /> : null}
+                  <i aria-hidden="true">▶</i>
+                </span>
+                <small>{rondaTxt(x.ronda)}</small>
+                <span className="lk-ev-mj-n">{vs}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
+}
+
+// 🃏 los lados de una batalla para el escenario, con la gente de cada uno: «A + B» (o «A, B») son dos cartas del mismo lado.
+// La tarjeta de cada uno, como en la llave (`caraEscenario()`)
+function gruposEsc(ctx, nombres) {
+  return (nombres || []).map((s) => ({
+    n: limpio(s),
+    gente: partes(texto(s)).map((m) => ({ n: limpio(m), cara: caraEscenario(ctx, m) })),
+  })).filter((g) => g.gente.length);
 }
 
 // 🎬 EL EVENTO ENTERO (25/11/2026, Dlx: «la competencia completa con todas las rondas, skipeando los vacíos y momentos nada
@@ -672,8 +672,12 @@ function MejorNoche({ m, xs, saltar }) {
 // 🏁 Y CON SU RESULTADO (25/11/2026, el #6): oculto por defecto —el evento se escucha como se vivió—, con «Mostrar resultados»
 // recordado en este navegador. Oculto, el de cada batalla aparece solo cuando su audio terminó: en la lista y, al terminar,
 // sobre el escenario (unos segundos, y sigue la próxima)
+// 🧭 EL ORDEN, REHECHO (02/12/2026, Dlx: «lo de las rondas ponlo en un mejor lugar» y «Mostrar resultados, Compartir este
+// momento y La grabación completa, juntos»): el escenario manda. En la compu, las batallas al costado del escenario, en una
+// columna que se recorre sin perder el escenario de vista; debajo del escenario, las tres acciones en una sola fila y «Lo mejor
+// de la noche». En el celular, uno debajo del otro: escenario, acciones, lo mejor (chico) y las batallas
 const PAUSA_FIN = 6000;
-function EventoCompleto({ ctx, xs, mejor = null, acc = null }) {
+function EventoCompleto({ ctx, xs, cortos = [], acc = null }) {
   const raizR = useRef(null);
   const escR = useRef(null);
   const auR = useRef(null);
@@ -682,22 +686,21 @@ function EventoCompleto({ ctx, xs, mejor = null, acc = null }) {
   const [i, setI] = useState(i0 >= 0 ? i0 : 0);
   const [va, setVa] = useState(i0 >= 0);
   const [desde, setDesde] = useState(i0 >= 0 ? pedido.s : null);
-  const [salto, setSalto] = useState(0);
   const [ver, setVer0] = useState(resGuardado);
   const [oidas, setOidas] = useState(() => new Set());
   const [fin, setFin] = useState(-1);
   const [dijo, setDijo] = useState('');
+  const [completa, setCompleta] = useState(false);
   const setVer = (x) => { setVer0(x); try { localStorage.setItem(L_RES, x ? '1' : '0'); } catch (e) { /* sin almacenamiento */ } };
   const res = useMemo(() => xs.map((y) => resultadoDe(ctx, y)), [xs, ctx.prin, ctx.votoDe]); // eslint-disable-line react-hooks/exhaustive-deps
   const clave = (y) => y.ev + '-' + y.k;
-  // 🔗 el link de un momento: baja hasta el escenario (no hasta el título: con «Lo mejor de la noche» arriba, el ▶ quedaba
-  // fuera de la pantalla en el celular)
+  // 🔗 el link de un momento: baja hasta el escenario (no hasta el título: en el celular, el ▶ quedaba fuera de la pantalla)
   useEffect(() => {
     if (i0 < 0) return undefined;
     const t = setTimeout(() => { const e = escR.current || raizR.current; if (e) e.scrollIntoView({ block: 'start' }); }, 250);
     return () => clearTimeout(t);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  // 🔇 un audio a la vez: el de «Lo mejor de la noche» y el del escenario no suenan juntos
+  // 🔇 un audio a la vez: el del escenario y el de la grabación completa no suenan juntos
   useEffect(() => {
     const r = raizR.current;
     if (!r) return undefined;
@@ -716,17 +719,24 @@ function EventoCompleto({ ctx, xs, mejor = null, acc = null }) {
     const t = setTimeout(() => setDijo(''), 2500);
     return () => clearTimeout(t);
   }, [dijo]);
+  // 📜 la batalla que suena, a la vista en su columna (sin mover la página: sólo la columna)
+  const listaR = useRef(null);
+  useEffect(() => {
+    const l = listaR.current;
+    const b = l && l.querySelector('button.on');
+    if (!l || !b || l.scrollHeight <= l.clientHeight + 2) return;
+    const lr = l.getBoundingClientRect();
+    const br = b.getBoundingClientRect();
+    if (br.top < lr.top || br.bottom > lr.bottom) l.scrollTop += br.top - lr.top - 8;
+  }, [i]);
   const x = xs[Math.min(i, xs.length - 1)];
-  if (!x && !mejor && !(acc && acc.partes.length)) return null;
+  const conPartes = hayPartes(acc);
+  if (!x && !cortos.length && !conPartes) return null;
   const total = xs.reduce((s, y) => s + (y.dur || 0), 0);
   const ronda = (y) => rondaTxt(y.ronda);
   const vs = (y) => (y.nombres || []).map((nm) => limpio(nm)).join(' vs ');
-  const lados = x ? (x.nombres || []).slice(0, 2).map((nm) => ({ n: limpio(nm), cara: caraEscenario(ctx, nm) })) : [];
+  const grupos = x ? gruposEsc(ctx, x.nombres) : [];
   const ir = (j) => { setFin(-1); setDesde(null); setVa(true); setI(j); };
-  const saltar = (j, s) => {
-    setFin(-1); setDesde(Math.max(0, Math.floor(s || 0))); setVa(true); setI(j); setSalto((z) => z + 1);
-    if (escR.current) escR.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  };
   const visto = (j) => ver || oidas.has(clave(xs[j]));
   const terminar = () => {
     // 🎙️💎 terminó un adelanto de 30 s: el cartel del Premium (y sigue solo al próximo, como el del resultado)
@@ -755,38 +765,52 @@ function EventoCompleto({ ctx, xs, mejor = null, acc = null }) {
       {i + 1 < xs.length ? <button type="button" onClick={() => ir(i + 1)}>{'Siguiente batalla ›'}</button> : null}
     </div>
   ) : null;
+  // 🎛️ las tres acciones, en un grupo: los resultados, compartir el momento y (Premium) la grabación completa
+  const acciones = (x && hayRes) || x || conPartes ? (
+    <div className="lk-ev-bar" role="group" aria-label="Acciones del reproductor">
+      {x && hayRes ? <button type="button" className={'btn borde2 chico lk-ev-sp' + (ver ? ' on' : '')} aria-pressed={ver} onClick={() => setVer(!ver)}>
+        {ver ? 'Ocultar resultados' : 'Mostrar resultados'}</button> : null}
+      {x ? <button type="button" className="btn borde2 chico" onClick={compartir}><Ico n="compartir" t={18} /><span>{'Compartir este momento'}</span></button> : null}
+      <BotonPartes F={acc} abierta={completa} setAbierta={setCompleta} />
+      {dijo ? <span className="lk-ev-dijo" role="status">{dijo}</span> : null}
+    </div>
+  ) : null;
   return (
     <section ref={raizR} className="sec lk-sec lk-ev" aria-label="El evento entero">
       <div className="sec-t"><h2>El evento entero</h2>{xs.length ? <span className="tj-n">{xs.length} {xs.length === 1 ? 'batalla' : 'batallas'} · {Math.max(1, Math.round(total / 60))} min</span> : null}</div>
       <p className="lk-ev-baj">Batalla tras batalla, de la primera a la final, sin las esperas del medio.</p>
       {acc ? <AccesoGrabado F={acc} /> : null}
-      {mejor ? <MejorNoche m={mejor} xs={xs} saltar={saltar} /> : null}
-      {x ? (
-        <>
-          <div className="lk-ev-ahora" ref={escR}><b>{ronda(x)}</b> · {vs(x)}<small>{i + 1} de {xs.length}</small></div>
-          <AudioBatalla key={clave(x) + '-' + salto} v={{ audio: x.url, det: x.det || '', lados, sv: (ctx.L && ctx.L.sv) || x.sv, tit: vs(x) + ' · ' + ronda(x) }} auto={va}
-            desde={desde} auRef={auR} encima={cartel} alEmpezar={() => setVa(true)} alTerminar={terminar} rondas={false} />
-          <div className="lk-ev-bar">
-            {hayRes ? <button type="button" className={'btn borde2 chico lk-ev-sp' + (ver ? ' on' : '')} aria-pressed={ver} onClick={() => setVer(!ver)}>
-              {ver ? 'Ocultar resultados' : 'Mostrar resultados'}</button> : null}
-            <button type="button" className="btn borde2 chico" onClick={compartir}><Ico n="compartir" t={18} /><span>{'Compartir este momento'}</span></button>
-            {dijo ? <span className="lk-ev-dijo" role="status">{dijo}</span> : null}
+      <div className={'lk-ev-rep' + (x && xs.length > 1 ? ' con-lista' : '')}>
+        <div className="lk-ev-pri">
+          {x ? (
+            <>
+              <div className="lk-ev-ahora" ref={escR}><b>{ronda(x)}</b> · {vs(x)}<small>{i + 1} de {xs.length}</small></div>
+              <AudioBatalla key={clave(x)} v={{ audio: x.url, det: x.det || '', grupos, sv: (ctx.L && ctx.L.sv) || x.sv, tit: vs(x) + ' · ' + ronda(x) }} auto={va}
+                desde={desde} auRef={auR} encima={cartel} alEmpezar={() => setVa(true)} alTerminar={terminar} rondas={false} />
+            </>
+          ) : null}
+          {acciones}
+          {x && hayRes && !ver ? <p className="lk-ev-nota">Sin spoilers: el resultado de cada batalla aparece cuando termina de sonar.</p> : null}
+          <ListaPartes F={acc} abierta={completa} />
+          <MejorNoche xs={cortos} />
+        </div>
+        {x && xs.length > 1 ? (
+          <div className="lk-ev-lado">
+            <h3 className="lk-ev-lt">Las batallas</h3>
+            <ol className="lk-ev-caps" ref={listaR}>
+              {xs.map((y, j) => (
+                <li key={clave(y)}>
+                  <button type="button" className={j === i ? 'on' : ''} aria-current={j === i ? 'true' : undefined} onClick={() => ir(j)}>
+                    <small>{ronda(y)}</small><span>{vs(y)}</span><em>{mmssE(y.previa ? Math.min(y.durp, y.dur || y.durp) : y.dur)}</em>
+                    <MarcaFila y={y} />
+                    {res[j] && visto(j) ? <ResultadoEv res={res[j]} /> : null}
+                  </button>
+                </li>
+              ))}
+            </ol>
           </div>
-          {hayRes && !ver ? <p className="lk-ev-nota">Sin spoilers: el resultado de cada batalla aparece cuando termina de sonar.</p> : null}
-          <ol className="lk-ev-caps">
-            {xs.map((y, j) => (
-              <li key={clave(y)}>
-                <button type="button" className={j === i ? 'on' : ''} aria-current={j === i ? 'true' : undefined} onClick={() => ir(j)}>
-                  <small>{ronda(y)}</small><span>{vs(y)}</span><em>{mmssE(y.previa ? Math.min(y.durp, y.dur || y.durp) : y.dur)}</em>
-                  <MarcaFila y={y} />
-                  {res[j] && visto(j) ? <ResultadoEv res={res[j]} /> : null}
-                </button>
-              </li>
-            ))}
-          </ol>
-        </>
-      ) : null}
-      {acc ? <PartesEvento F={acc} /> : null}
+        ) : null}
+      </div>
     </section>
   );
 }
@@ -2011,6 +2035,13 @@ export function Llave({ liga, vivoL, n: n0, raiz, dc }) {
   const evAud = useMemo(() => (F ? F.xs : []).slice().sort((a, b) =>
     ((ORDEN_RONDA[String(a.ronda || '').toLowerCase()] ?? 9) - (ORDEN_RONDA[String(b.ronda || '').toLowerCase()] ?? 9)) || a.k - b.k), [F]);
   const audsLlave = evAud;
+  // ✨ «Lo mejor de la noche»: los shorts de esta llave (por su número o por la clave del evento grabado), en el orden en que se
+  // jugaron. Sin ninguno, el bloque no aparece
+  const cortosEv = useMemo(() => {
+    const ev = F && F.ev && F.ev.ev ? String(F.ev.ev) : '';
+    return arch.filter((x) => String(x.ll) === String(n0) || (!!ev && String(x.ev) === ev)).slice().sort((a, b) =>
+      ((ORDEN_RONDA[String(a.ronda || '').toLowerCase()] ?? 9) - (ORDEN_RONDA[String(b.ronda || '').toLowerCase()] ?? 9)) || a.k - b.k);
+  }, [arch, F, n0]);
   // ✎ ¿los lápices de Mods valen acá? Dlx, o Admin y Moderador de la página (`liga` de `socio-roles`, 20/11/2026)
   const [puedeLapiz, setPuedeLapiz] = useState(false);
   useEffect(() => {
@@ -2500,7 +2531,7 @@ export function Llave({ liga, vivoL, n: n0, raiz, dc }) {
       </div>
 
       {/* 🎬 el evento entero, entre lo de arriba y las llaves (Dlx, 25/11/2026). Sin sus audios (más de 15 días, o no se grabó), nada */}
-      {!enVivo && F && (evAud.length || F.mejor || F.partes.length) ? <EventoCompleto ctx={ctx} xs={evAud} mejor={F.mejor} acc={F} /> : null}
+      {!enVivo && F && (evAud.length || cortosEv.length || hayPartes(F)) ? <EventoCompleto ctx={ctx} xs={evAud} cortos={cortosEv} acc={F} /> : null}
 
       {/* 🎨 LAS PESTAÑAS, SOBRE LA PIEL (Dlx, 03/10/2026: el escenario negro arriba y el cuadro sobre la piel, con las
           casillas encima; «ni toda blanca ni toda negra»). Su fondo, el de su servidor si quien mira no eligió un tema
