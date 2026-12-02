@@ -1960,6 +1960,11 @@
    },
    "organizadores": [
     [
+     "nachonc",
+     21,
+     1
+    ],
+    [
      "Mark",
      15,
      1
@@ -1972,12 +1977,12 @@
    ],
    "semillero": {
     "nuevos": {
-     "FFA": 2
+     "FFA": 5
     },
     "gente": {
-     "FFA": 23
+     "FFA": 39
     },
-    "gana": null
+    "gana": "FFA"
    },
    "meta_va": {
     "ACAD": 0,
@@ -1989,7 +1994,7 @@
     "DRA": 0,
     "DW": 0,
     "FDS": 0,
-    "FFA": 23,
+    "FFA": 39,
     "FFS": 0,
     "FRZ": 0,
     "FVS": 0,

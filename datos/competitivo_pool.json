@@ -771,7 +771,7 @@
   "din_v": 26,
   "din_t": 46,
   "crn_t": 41,
-  "cri_t": 97,
+  "cri_t": 98,
   "pos": 11,
   "total": 93,
   "rango": "A",
@@ -5103,7 +5103,7 @@
   "din_v": 10,
   "din_t": 22,
   "crn_t": 5,
-  "cri_t": 71,
+  "cri_t": 72,
   "pos": 52,
   "total": 93,
   "rango": "C",
@@ -6627,7 +6627,7 @@
    "bestia": 1,
    "clasico": 1,
    "dg": 7,
-   "riv": 20,
+   "riv": 21,
    "venc": 7
   },
   "tg_p": {
@@ -11595,19 +11595,23 @@
   "pos_sv": "",
   "arc_sv": 0,
   "tg_c": {
+   "bestia": 1,
    "clasico": 1,
-   "riv": 3
+   "dg": 1,
+   "riv": 4,
+   "venc": 1
   },
   "tg_p": {
-   "paises": 1
+   "paises": 1,
+   "paisesg": 1
   },
   "nac": {
    "evn": 0,
    "evi": 0,
    "com": 0,
    "top": [
-    8,
-    "co"
+    7,
+    "cl"
    ]
   }
  },
@@ -30612,7 +30616,7 @@
   "din_v": 0,
   "din_t": 0,
   "crn_t": 1,
-  "cri_t": 7,
+  "cri_t": 8,
   "pos": 556,
   "total": 93,
   "rango": "",
@@ -39614,12 +39618,12 @@
   }
  },
  {
-  "full": "kardex 🇨🇱",
+  "full": "kardex",
   "raw": "kardex",
   "cc": "cl",
   "sv": "FFA",
   "crew": "",
-  "discord_id": "",
+  "discord_id": "803316497526816779",
   "verificado": false,
   "ev": 1,
   "score": 1.6,
@@ -39640,7 +39644,7 @@
   "din_v": 0,
   "din_t": 0,
   "crn_t": 0,
-  "cri_t": 0,
+  "cri_t": 3,
   "pos": 750,
   "total": 93,
   "rango": "",
