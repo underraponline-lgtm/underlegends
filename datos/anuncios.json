@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-02T20:55:40+00:00",
+ "cuando": "2026-12-02T21:09:59+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8674,6 +8674,24 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Nexo 🇻🇪",
+   "quien": "nexorap",
+   "discord_id": "1496335454138798190",
+   "msg_id": "1577792152061218877",
+   "cuando": "2026-12-02T21:02:43"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Snx 🇻🇪",
+   "quien": "ismel_0555",
+   "discord_id": "1458603256292053037",
+   "msg_id": "1577791141125030011",
+   "cuando": "2026-12-02T20:58:41"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -44655,24 +44673,6 @@
    "discord_id": "1102713474947227818",
    "msg_id": "1564818422850785311",
    "cuando": "2026-10-28T01:49:44"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Rydo🇩🇪",
-   "quien": "drigo5409",
-   "discord_id": "674043115237015671",
-   "msg_id": "1564818243544162479",
-   "cuando": "2026-10-28T01:49:02"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Richard 🇪🇨",
-   "quien": "ricardflex",
-   "discord_id": "750718442050551858",
-   "msg_id": "1564818213039247371",
-   "cuando": "2026-10-28T01:48:54"
   }
  ]
 }
