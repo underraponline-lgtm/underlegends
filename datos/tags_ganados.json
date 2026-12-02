@@ -4363,6 +4363,15 @@
    ]
   }
  },
+ "danu": {
+  "temporada": {
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796230497036
+   ]
+  }
+ },
  "darkomc": {
   "temporada": {
    "🧳 VIAJERO": [
@@ -4786,6 +4795,11 @@
     "t1",
     1795661323968
    ],
+   "🎯 FRANCOTIRADOR": [
+    "🎯 FRANCOTIRADOR",
+    "t1",
+    1796230497036
+   ],
    "😈 BESTIA NEGRA": [
     "😈 BESTIA NEGRA",
     "t1",
@@ -4974,6 +4988,15 @@
    ]
   }
  },
+ "dominic": {
+  "temporada": {
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796230497036
+   ]
+  }
+ },
  "dominick": {
   "competitivo": {
    "⚔️ DUELISTA": [
@@ -5142,6 +5165,11 @@
     "t1",
     1793029252929
    ],
+   "🧟 RESUCITADO": [
+    "🧟 RESUCITADO",
+    "t1",
+    1796230497036
+   ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
     "t1",
@@ -5305,6 +5333,15 @@
     "🧳 VIAJERO",
     "t1",
     1793029252929
+   ]
+  }
+ },
+ "drope": {
+  "temporada": {
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796230497036
    ]
   }
  },
@@ -6063,6 +6100,13 @@
   }
  },
  "emizor": {
+  "competitivo": {
+   "🤝 SIN MIEDO": [
+    "🤝 SIN MIEDO",
+    "t1",
+    1796230497036
+   ]
+  },
   "pais": {
    "DA LA CARA": [
     "DA LA CARA",
@@ -6479,6 +6523,13 @@
     "📆 HABITUÉ",
     "t1",
     1793029252929
+   ]
+  },
+  "temporada": {
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1796230497036
    ]
   }
  },
@@ -7398,6 +7449,15 @@
    ]
   }
  },
+ "habraham": {
+  "temporada": {
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796230497036
+   ]
+  }
+ },
  "hades": {
   "temporada": {
    "🧳 VIAJERO": [
@@ -7934,10 +7994,25 @@
  },
  "jeixder": {
   "pais": {
+   "DA LA CARA": [
+    "DA LA CARA",
+    "t1",
+    1796230497036
+   ],
    "EMBAJADOR": [
     "EMBAJADOR",
     "t1",
     1793927666370
+   ],
+   "INTERNACIONAL": [
+    "INTERNACIONAL",
+    "t1",
+    1796230497036
+   ],
+   "SIN FRONTERAS": [
+    "SIN FRONTERAS",
+    "t1",
+    1796230497036
    ]
   },
   "temporada": {
@@ -7945,6 +8020,11 @@
     "🌍 TROTAMUNDOS",
     "t1",
     1793927666370
+   ],
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1796230497036
    ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
@@ -7955,6 +8035,11 @@
     "🔟 DOBLE DÍGITO",
     "t1",
     1793939867107
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796230497036
    ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
@@ -8990,6 +9075,13 @@
   }
  },
  "kusoh": {
+  "servidor": {
+   "🧱 FUNDADOR": [
+    "🧱 FUNDADOR",
+    "t1",
+    1796230497036
+   ]
+  },
   "temporada": {
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
@@ -11156,6 +11248,11 @@
     "t1",
     1796017040497
    ],
+   "INTERNACIONAL": [
+    "INTERNACIONAL",
+    "t1",
+    1796230497036
+   ],
    "PIONERO": [
     "PIONERO",
     "t1",
@@ -11176,7 +11273,7 @@
   },
   "temporada": {
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x1",
+    "👑 CAMPEÓN x2",
     "t1",
     1796017040497
    ],
@@ -11184,6 +11281,11 @@
     "📈 EN ASCENSO",
     "t1",
     1796057783163
+   ],
+   "📋 SEMANA PERFECTA": [
+    "📋 SEMANA PERFECTA",
+    "t1",
+    1796230497036
    ],
    "🔟 DOBLE DÍGITO": [
     "🔟 DOBLE DÍGITO",
@@ -14429,6 +14531,11 @@
     "🥉 AL PODIO",
     "t1",
     1793029252929
+   ],
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1796230497036
    ]
   }
  },
@@ -14872,6 +14979,11 @@
  },
  "ondadisko": {
   "temporada": {
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796230497036
+   ],
    "🧟 RESUCITADO": [
     "🧟 RESUCITADO",
     "t1",
@@ -14946,6 +15058,11 @@
    ]
   },
   "servidor": {
+   "🏅 PODIOS": [
+    "🏅 PODIOS",
+    "t1",
+    1796230497036
+   ],
    "🏆 CAMPEÓN": [
     "🏆 CAMPEÓN",
     "t1",
@@ -17624,6 +17741,11 @@
  },
  "scritura": {
   "temporada": {
+   "🌍 TROTAMUNDOS": [
+    "🌍 TROTAMUNDOS",
+    "t1",
+    1796230497036
+   ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
     "t1",
@@ -19128,6 +19250,15 @@
     "🧳 VIAJERO",
     "t1",
     1794695812317
+   ]
+  }
+ },
+ "tato": {
+  "temporada": {
+   "🧟 RESUCITADO": [
+    "🧟 RESUCITADO",
+    "t1",
+    1796230497036
    ]
   }
  },
@@ -21390,6 +21521,11 @@
     "REY DEL DERBI",
     "t1",
     1795901713435
+   ],
+   "SIN FRONTERAS": [
+    "SIN FRONTERAS",
+    "t1",
+    1796230497036
    ]
   },
   "temporada": {
@@ -21412,6 +21548,11 @@
     "📈 EN ASCENSO",
     "t1",
     1796057783163
+   ],
+   "📋 SEMANA PERFECTA": [
+    "📋 SEMANA PERFECTA",
+    "t1",
+    1796230497036
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",

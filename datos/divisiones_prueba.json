@@ -445,7 +445,11 @@
        "Revo"
       ]
      ]
-    ],
+    ]
+   ]
+  ],
+  [
+   [
     [
      "Inku",
      64,
@@ -466,11 +470,7 @@
        "Gocho"
       ]
      ]
-    ]
-   ]
-  ],
-  [
-   [
+    ],
     [
      "Geoka",
      63,
@@ -683,7 +683,7 @@
     ],
     [
      "Itohimo",
-     54,
+     55,
      3,
      5,
      2,
@@ -932,7 +932,7 @@
     ],
     [
      "Sosa",
-     32,
+     33,
      4,
      5,
      1,
@@ -4430,7 +4430,7 @@
   "Elinge_TIMP": 935,
   "Eliot": 1103,
   "Elsoolar": 969,
-  "EmiZor": 904,
+  "EmiZor": 905,
   "Emilio Alva": 972,
   "Emilio Alva aka mr cachondo folla mama de lord 🔥🇧🇱": 1074,
   "Emily Family": 967,
@@ -4479,7 +4479,7 @@
   "Gal_Mc": 976,
   "Galaby": 986,
   "Garxzii": 962,
-  "Geoka": 1058,
+  "Geoka": 1057,
   "Geremy": 976,
   "Gero": 994,
   "Gerox": 982,
@@ -4663,7 +4663,7 @@
   "Marley🇦🇷": 1033,
   "Marto AR": 1137,
   "Masino": 1063,
-  "Mathhias": 954,
+  "Mathhias": 955,
   "Matias": 990,
   "Mato 🇵🇪": 909,
   "Mau KC": 1020,
@@ -4827,7 +4827,7 @@
   "Showsero🇬🇵": 996,
   "SikoV": 978,
   "Simon": 976,
-  "Sin Limites": 893,
+  "Sin Limites": 886,
   "Six": 1144,
   "Skala": 943,
   "Skiller": 946,
@@ -4839,7 +4839,7 @@
   "Sombra": 1002,
   "Soneto": 996,
   "Sosa": 1003,
-  "Soulb": 1003,
+  "Soulb": 1009,
   "Spartan": 975,
   "Status": 1007,
   "Steven🇨🇴": 1000,
@@ -4882,7 +4882,7 @@
   "Vacile🇪🇸": 1034,
   "Valdoza": 914,
   "Valdrax": 989,
-  "Valen": 1176,
+  "Valen": 1175,
   "Vandu": 1081,
   "Vargas": 989,
   "Velatz": 997,
@@ -5089,7 +5089,7 @@
   "Hades": 0,
   "Hedorah": 0,
   "Inhuman": 0,
-  "Inku": 3,
+  "Inku": 2,
   "Itohimo": 2,
   "Ivan": 0,
   "Izaya": 0,
@@ -5350,7 +5350,7 @@
   "Hades": 5,
   "Hedorah": 5,
   "Inhuman": 5,
-  "Inku": 4,
+  "Inku": 5,
   "Itohimo": 5,
   "Ivan": 5,
   "Izaya": 5,
@@ -6142,7 +6142,6 @@
   "sube": [
    "Dios",
    "EIDP",
-   "Inku",
    "Kourier",
    "MaYeuTyK",
    "Marto AR",

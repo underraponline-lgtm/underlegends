@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-02T16:28:50+00:00",
+ "cuando": "2026-12-02T16:46:19+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -6220,7 +6220,7 @@
      "id": "987149314591719474"
     },
     {
-     "n": "VILCA",
+     "n": "MVILCA",
      "id": "846870712950194196"
     }
    ],
@@ -8426,6 +8426,15 @@
   {
    "servidor": "LKR",
    "canal": "Anuncios📣",
+   "tit": "INFORMACIÓN",
+   "tx": "DIRECTA +3️⃣ REPLICA G +2️⃣ DIRECTA P -0️⃣ REPLICA P +1️⃣",
+   "cuando": "2026-12-02T16:31:16",
+   "msg_id": "1577723843504504874",
+   "link": "https://discord.com/channels/1558611504046153750/1577479087281144029/1577723843504504874"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "Anuncios📣",
    "tit": "FORMATO DE LA FMS ARGENTINA 🇦🇷 (J1)",
    "tx": "ROUND1️⃣ 8X8 3 ENTRADAS CON TEMÁTICA ROUND2️⃣Y 3️⃣ MINUTO IDA Y VUELTA ROUND4️⃣ 2 ENTRADAS ACAPELLA 4X4 5 ENTRADAS CON BEAT",
    "cuando": "2026-12-02T16:21:31",
@@ -8440,15 +8449,6 @@
    "cuando": "2026-12-02T10:22:15",
    "msg_id": "1577630974978560131",
    "link": "https://discord.com/channels/1558611504046153750/1577479087281144029/1577630974978560131"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "Anuncios📣",
-   "tit": "OCTAVA BATALLA DE LA NOCHE",
-   "tx": "",
-   "cuando": "2026-12-02T10:17:05",
-   "msg_id": "1577629677206376479",
-   "link": "https://discord.com/channels/1558611504046153750/1577479087281144029/1577629677206376479"
   },
   {
    "servidor": "FRZ",

@@ -95,6 +95,21 @@
    "sv-urbf": "2026-11-29",
    "temporada": "2026-11-29"
   },
+  "khalil": {
+   "bloq-competitivo": "2026-12-02",
+   "bloq-pais": "2026-12-02",
+   "competitivo": "2026-12-02",
+   "pais": "2026-12-02",
+   "servidor": "2026-12-02",
+   "sv-dra": "2026-12-02",
+   "sv-sr": "2026-12-02",
+   "temporada": "2026-12-02"
+  },
+  "mosy": {
+   "servidor": "2026-12-02",
+   "sv-dra": "2026-12-02",
+   "sv-sr": "2026-12-02"
+  },
   "noone": {
    "bloq-competitivo": "2026-11-30",
    "bloq-pais": "2026-11-30",
@@ -109,8 +124,8 @@
    "temporada": "2026-11-30"
   }
  },
- "pasaban": 449,
- "cuando": "2026-12-02T08:02:47Z",
+ "pasaban": 447,
+ "cuando": "2026-12-02T16:54:51Z",
  "borradas": [
   [
    "clitax",

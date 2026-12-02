@@ -130,7 +130,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "d90710b34486d78d",
+ "info_h": "6edca93ed904f73e",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -195,13 +195,13 @@
    "titulo": "[FDS] FDS Perú"
   },
   "fmh-albiceleste": {
-   "firma": "024c2a4b94a2ebea",
+   "firma": "f3f222df79159cf3",
    "hilo": "1576364570082021447",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhalbiceleste-ccc5d4174b.png",
    "img_h": "ccc5d4174b",
    "mas": [],
    "msg": "1576364570082021447",
-   "t": "2026-11-29T20:04:27Z",
+   "t": "2026-12-02T16:53:51Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721728",
@@ -227,13 +227,13 @@
    "titulo": "[URB] FMH Andes"
   },
   "fmh-carimex": {
-   "firma": "fe2a15314d600041",
+   "firma": "3b1ec96582a9a4d5",
    "hilo": "1576364710796984401",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhcarimex-8bba9cb0fa.png",
    "img_h": "8bba9cb0fa",
    "mas": [],
    "msg": "1576364710796984401",
-   "t": "2026-11-29T22:02:49Z",
+   "t": "2026-12-02T16:54:07Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721728",
@@ -243,13 +243,13 @@
    "titulo": "[URB] FMH Carimex"
   },
   "fmh-tricolor": {
-   "firma": "5a23b6ed5f80a117",
+   "firma": "bb8149ffcc7efa0b",
    "hilo": "1576364614826991770",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhtricolor-a48126f639.png",
    "img_h": "a48126f639",
    "mas": [],
    "msg": "1576364614826991770",
-   "t": "2026-11-29T20:04:31Z",
+   "t": "2026-12-02T16:54:04Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721728",
@@ -259,13 +259,13 @@
    "titulo": "[URB] FMH Tricolor"
   },
   "lkr-fms-coliseo": {
-   "firma": "b842020bc6a12638",
+   "firma": "01de43403664cb45",
    "hilo": "1576364193266012330",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmscoliseo-08cdb955c1.png",
    "img_h": "08cdb955c1",
    "mas": [],
    "msg": "1576364193266012330",
-   "t": "2026-11-29T20:03:59Z",
+   "t": "2026-12-02T16:53:49Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
@@ -550,13 +550,13 @@
    "titulo": "[URB] Urban Freestyle"
   },
   "WOF": {
-   "firma": "93213d3cd6d1a91b",
+   "firma": "1ef0941073a900ec",
    "hilo": "1576365633921359965",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/wof-f5509c7bbc.png",
    "img_h": "f5509c7bbc",
    "mas": [],
    "msg": "1576365633921359965",
-   "t": "2026-12-01T17:10:25Z",
+   "t": "2026-12-02T16:54:09Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -576,5 +576,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-02T07:30:48Z"
+ "t": "2026-12-02T16:54:10Z"
 }

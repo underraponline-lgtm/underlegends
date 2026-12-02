@@ -1,131 +1,6 @@
 {
- "_leeme": "Lo que ✅ Decidir cerró o contestó solo, con la regla y la prueba (sheet/decidir.py, resolver_solo()), para «Lo que se resolvió solo» del Dashboard y su «Deshacer». «deshechas»: lo que Dlx deshizo; ninguna regla lo vuelve a tocar. Dlx, 13/10/2026.",
+ "_leeme": "Lo que ✅ Decidir cerró o contestó solo, con la regla y la prueba (sheet/decidir.py, resolver_solo()), para «Lo que se resolvió solo» del Dashboard y su «Deshacer». «deshechas»: lo que Dlx deshizo; ninguna regla lo vuelve a tocar. Dlx, 13/10/2026. «nacidas»: el día (hora del este) que cada pregunta abierta apareció por primera vez, para los DIAS_PARECIDO de para_dlx(); «» = ya estaba abierta el 19/11/2026 y cuenta desde su evento.",
  "solas": [
-  {
-   "id": "005b80ae7b",
-   "tipo": "Nombre desconocido",
-   "sec": "CHOP ES CEO V.4 · CH · 17/11 · #661",
-   "que": "¿Quién es «Mf doom🇺🇸»?",
-   "r": "Es Agente sombra",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "alias de Agente sombra: se anotó así en inscripciones",
-   "t": 1794981836774,
-   "filas": [
-    1492
-   ],
-   "variantes": [
-    "Mf doom🇺🇸"
-   ],
-   "escribio": {
-    "alias": [
-     "Mf doom",
-     "Agente sombra"
-    ],
-    "filas": [
-     377
-    ]
-   }
-  },
-  {
-   "id": "8183219850",
-   "tipo": "Nombre desconocido",
-   "sec": "CHOP ES CEO V.4 · CH · 17/11 · #661",
-   "que": "¿Quién es «BLACKMEME🇨🇱»? (también escrito «blackmeme🇨🇱»)",
-   "r": "Es alguien nuevo: alta con su cuenta 814959258725777419",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con la cuenta que estaba en la llamada con ese nombre (814959258725777419)",
-   "t": 1794981836774,
-   "filas": [
-    1487,
-    1493
-   ],
-   "variantes": [
-    "BLACKMEME🇨🇱",
-    "blackmeme🇨🇱"
-   ],
-   "escribio": {
-    "alta": [
-     "BLACKMEME",
-     "814959258725777419"
-    ]
-   }
-  },
-  {
-   "id": "3ece22ba13",
-   "tipo": "Nombre desconocido",
-   "sec": "CHOP ES CEO V.4 · CH · 17/11 · #661",
-   "que": "¿Quién es «Flash 🇺🇸»?",
-   "r": "Es alguien nuevo: alta con su cuenta 1339483432207781928",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (1339483432207781928)",
-   "t": 1794981836774,
-   "filas": [
-    1488
-   ],
-   "variantes": [
-    "Flash 🇺🇸"
-   ],
-   "escribio": {
-    "alta": [
-     "Flash",
-     "1339483432207781928"
-    ]
-   }
-  },
-  {
-   "id": "763bb06863",
-   "tipo": "Nombre desconocido",
-   "sec": "CHOP ES CEO V.4 · CH · 17/11 · #661",
-   "que": "¿Quién es «K1NGT0🇨🇱»?",
-   "r": "Es alguien nuevo: alta con su cuenta 630925224426340372",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con la cuenta que estaba en la llamada con ese nombre (630925224426340372)",
-   "t": 1794981836774,
-   "filas": [
-    1489
-   ],
-   "variantes": [
-    "K1NGT0🇨🇱"
-   ],
-   "escribio": {
-    "alta": [
-     "K1NGT0",
-     "630925224426340372"
-    ]
-   }
-  },
-  {
-   "id": "daf13d036d",
-   "tipo": "Nombre desconocido",
-   "sec": "CHOP ES CEO V.4 · CH · 17/11 · #661",
-   "que": "¿Quién es «tato🇦🇷»?",
-   "r": "Es alguien nuevo: alta con su cuenta 1451439942256562256",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con la cuenta que estaba en la llamada con ese nombre (1451439942256562256)",
-   "t": 1794981836774,
-   "filas": [
-    1495
-   ],
-   "variantes": [
-    "tato🇦🇷"
-   ],
-   "escribio": {
-    "alta": [
-     "tato",
-     "1451439942256562256"
-    ]
-   }
-  },
   {
    "id": "fbfe97407a",
    "tipo": "Nombre desconocido",
@@ -4249,6 +4124,1428 @@
      "803316497526816779"
     ]
    }
+  },
+  {
+   "id": "967affc3b0",
+   "tipo": "Evento dudoso",
+   "sec": "Shaoling Battles 1v1 3 · FDS · 29/09 · #611",
+   "que": "Algo raro al puntuar: SUMA: el puesto «Subcampeón» reparte 12500 y vale 5000 — ¿un equipo que no se dividió? (guía, Parte 2 §13)",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "el motor ya no da este aviso: en el #611 cargado «Subcampeón» reparte 12500 y hoy vale 12500 (final sin campeón: 1.º + 2.º entre los dos finalistas, desde el 17/11)",
+   "t": 1796230484119,
+   "filas": [
+    1276
+   ],
+   "variantes": [
+    "SUMA: el puesto «Subcampeón» reparte 12500 y vale 5000 — ¿un equipo que no se dividió? (guía, Parte 2 §13)"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "7ac3e83e2c",
+   "tipo": "Evento dudoso",
+   "sec": "RED BULL · LKR · 18/10 · #613",
+   "que": "Algo raro al puntuar: SUMA: el puesto «Subcampeón» reparte 17500 y vale 7500 — ¿un equipo que no se dividió? (guía, Parte 2 §13)",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "el motor ya no da este aviso: en el #613 cargado «Subcampeón» reparte 17500 y hoy vale 17500 (final sin campeón: 1.º + 2.º entre los dos finalistas, desde el 17/11)",
+   "t": 1796230484119,
+   "filas": [
+    1277
+   ],
+   "variantes": [
+    "SUMA: el puesto «Subcampeón» reparte 17500 y vale 7500 — ¿un equipo que no se dividió? (guía, Parte 2 §13)"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "be9b9e0b73",
+   "tipo": "Batalla sin ganador",
+   "sec": "MIDNIGHT MIAMI · DDF · 01/10 · #387",
+   "que": "¿Quién ganó en cuartos?\nMINIBOY🇨🇱 🆚 NEXUZ🇵🇪",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 62 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    250
+   ],
+   "variantes": [
+    "MIDNIGHT MIAMI · DDF · 01/10 · cuartos · MINIBOY🇨🇱 🆚 NEXUZ🇵🇪"
+   ],
+   "escribio": {
+    "batalla": "MIDNIGHT MIAMI · DDF · 01/10 · cuartos · MINIBOY🇨🇱 🆚 NEXUZ🇵🇪"
+   }
+  },
+  {
+   "id": "ef5f86723b",
+   "tipo": "Batalla sin ganador",
+   "sec": "JH DE LA CRUZ CUP · DDF · 04/10 · #395",
+   "que": "¿Quién ganó en cuartos?\nCrisZJ🇵🇪 🆚 Assuan 🇴",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 59 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    297
+   ],
+   "variantes": [
+    "JH DE LA CRUZ CUP · DDF · 04/10 · cuartos · CrisZJ🇵🇪 🆚 Assuan 🇴"
+   ],
+   "escribio": {
+    "batalla": "JH DE LA CRUZ CUP · DDF · 04/10 · cuartos · CrisZJ🇵🇪 🆚 Assuan 🇴"
+   }
+  },
+  {
+   "id": "15ecad89e5",
+   "tipo": "Batalla sin ganador",
+   "sec": "JH DE LA CRUZ CUP · DDF · 04/10 · #395",
+   "que": "¿Quién ganó en cuartos?\nPlayer🇻🇪 🆚 Ezias🇵🇾",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 59 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    298
+   ],
+   "variantes": [
+    "JH DE LA CRUZ CUP · DDF · 04/10 · cuartos · Player🇻🇪 🆚 Ezias🇵🇾"
+   ],
+   "escribio": {
+    "batalla": "JH DE LA CRUZ CUP · DDF · 04/10 · cuartos · Player🇻🇪 🆚 Ezias🇵🇾"
+   }
+  },
+  {
+   "id": "1d30c248d9",
+   "tipo": "Batalla sin ganador",
+   "sec": "MINI CUP GOD 110 · DDF · 05/10 · #406",
+   "que": "¿Quién ganó en cuartos?\nAdriagner🇳🇮 🆚 FISICS🇵🇪",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 58 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    353
+   ],
+   "variantes": [
+    "MINI CUP GOD 110 · DDF · 05/10 · cuartos · Adriagner🇳🇮 🆚 FISICS🇵🇪"
+   ],
+   "escribio": {
+    "batalla": "MINI CUP GOD 110 · DDF · 05/10 · cuartos · Adriagner🇳🇮 🆚 FISICS🇵🇪"
+   }
+  },
+  {
+   "id": "fdf30459cc",
+   "tipo": "Batalla sin ganador",
+   "sec": "NOCHE DE BOOMBAP · DDF · 06/10 · #415",
+   "que": "¿Quién ganó en semifinales?\nCarlos 🆚 Sebita🇱🇷",
+   "r": "No se jugó",
+   "regla": "R4 · una batalla que es copia de otra ya cargada",
+   "rk": "R4",
+   "por": "el ciclo",
+   "porque": "es la misma batalla que «Carlosss vs Liberia» (ganó Carlosss), ya cargada en el #415: contestar «Ganó» la contaría dos veces",
+   "t": 1796230484119,
+   "filas": [
+    387
+   ],
+   "variantes": [
+    "NOCHE DE BOOMBAP · DDF · 06/10 · semifinales · Carlos 🆚 Sebita🇱🇷"
+   ],
+   "escribio": {
+    "batalla": "NOCHE DE BOOMBAP · DDF · 06/10 · semifinales · Carlos 🆚 Sebita🇱🇷"
+   }
+  },
+  {
+   "id": "aa194a0a7d",
+   "tipo": "Batalla sin ganador",
+   "sec": "SACABRONCA · FFA · 09/10 · #441",
+   "que": "¿Quién ganó en octavos?\nGuess 🇦🇷 🆚 cronox 🇨🇱",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 54 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    486
+   ],
+   "variantes": [
+    "SACABRONCA · FFA · 09/10 · octavos · Guess 🇦🇷 🆚 cronox 🇨🇱"
+   ],
+   "escribio": {
+    "batalla": "SACABRONCA · FFA · 09/10 · octavos · Guess 🇦🇷 🆚 cronox 🇨🇱"
+   }
+  },
+  {
+   "id": "190b5f0cd7",
+   "tipo": "Batalla sin ganador",
+   "sec": "FREESTYLE LEAGUE · FFA · 19/10 · #487",
+   "que": "¿Quién ganó en cuartos?\nSin límites 🇵🇪 🆚 emi 🇲🇽",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 44 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    750
+   ],
+   "variantes": [
+    "__ FREESTYLE LEAGUE __ · FFA · 19/10 · cuartos · Sin límites 🇵🇪 🆚 emi 🇲🇽"
+   ],
+   "escribio": {
+    "batalla": "__ FREESTYLE LEAGUE __ · FFA · 19/10 · cuartos · Sin límites 🇵🇪 🆚 emi 🇲🇽"
+   }
+  },
+  {
+   "id": "78cdc3c885",
+   "tipo": "Batalla sin ganador",
+   "sec": "2v2 2 · FDS · 23/10 · #527",
+   "que": "¿Quién ganó en cuartos?\nMillonari-O 🇵🇾 + Last 🇺🇾 🆚 Lrs🇦🇷 + Artezzy 🇵🇪",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R22 · una batalla de equipos: cualquier respuesta paga lo mismo, porque quien gana y no sigue cobra su parte",
+   "rk": "R22",
+   "por": "el ciclo",
+   "porque": "es de equipos (Millonari-O 🇵🇾 + Last 🇺🇾 vs Lrs🇦🇷 + Artezzy 🇵🇪): quien gana y no sigue cobra su parte, así que cualquier respuesta paga lo mismo, y en equipos no hay duelo",
+   "t": 1796230484119,
+   "filas": [
+    857
+   ],
+   "variantes": [
+    "2v2 2 · FDS · 23/10 · cuartos · Millonari-O 🇵🇾 + Last 🇺🇾 🆚 Lrs🇦🇷 + Artezzy 🇵🇪"
+   ],
+   "escribio": {
+    "batalla": "2v2 2 · FDS · 23/10 · cuartos · Millonari-O 🇵🇾 + Last 🇺🇾 🆚 Lrs🇦🇷 + Artezzy 🇵🇪"
+   }
+  },
+  {
+   "id": "26fef25c40",
+   "tipo": "Batalla sin ganador",
+   "sec": "WORLD OF FREE · LKR · 23/10 · #526",
+   "que": "¿Quién ganó en octavos?\nBTRECE 🆚 RICARD",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 40 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    859
+   ],
+   "variantes": [
+    "WORLD OF FREE · LKR · 23/10 · octavos · BTRECE 🆚 RICARD"
+   ],
+   "escribio": {
+    "batalla": "WORLD OF FREE · LKR · 23/10 · octavos · BTRECE 🆚 RICARD"
+   }
+  },
+  {
+   "id": "7bbd173bc4",
+   "tipo": "Batalla sin ganador",
+   "sec": "Chupame un huevo CUP · LKR · 24/10 · #528",
+   "que": "¿Quién ganó en cuartos?\nDios 🇲🇽 🆚 Terry 🇦🇷",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 39 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    1004
+   ],
+   "variantes": [
+    "Chupame un huevo CUP · LKR · 24/10 · cuartos · Dios 🇲🇽 🆚 Terry 🇦🇷"
+   ],
+   "escribio": {
+    "batalla": "Chupame un huevo CUP · LKR · 24/10 · cuartos · Dios 🇲🇽 🆚 Terry 🇦🇷"
+   }
+  },
+  {
+   "id": "3556844705",
+   "tipo": "Batalla sin ganador",
+   "sec": "PANDILLAS NO VAMOS A TAGUEAR NI A ESPERAR A NADIE VOL 2 · CH · 20/10 · #571",
+   "que": "¿Quién pasó en octavos?\nmasino 🆚 Pichula mc 🇦🇷 🆚 Lso🇦🇷",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 43 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    1063
+   ],
+   "variantes": [
+    "PANDILLAS NO VAMOS A TAGUEAR NI A ESPERAR A NADIE VOL 2 · CH · 20/10 · octavos · masino 🆚 Pichula mc 🇦🇷 🆚 Lso🇦🇷"
+   ],
+   "escribio": {
+    "batalla": "PANDILLAS NO VAMOS A TAGUEAR NI A ESPERAR A NADIE VOL 2 · CH · 20/10 · octavos · masino 🆚 Pichula mc 🇦🇷 🆚 Lso🇦🇷"
+   }
+  },
+  {
+   "id": "d915770d2a",
+   "tipo": "Batalla sin ganador",
+   "sec": "PLAZA UNDERGROUND BRACKET CLASIFICATORIO · LKR · 19/10 · #614",
+   "que": "¿Quién ganó en cuartos?\nRichard 🇪🇨 🆚 ANDY🇵🇪",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 44 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    1274
+   ],
+   "variantes": [
+    "PLAZA UNDERGROUND BRACKET CLASIFICATORIO · LKR · 19/10 · cuartos · Richard 🇪🇨 🆚 ANDY🇵🇪"
+   ],
+   "escribio": {
+    "batalla": "PLAZA UNDERGROUND BRACKET CLASIFICATORIO · LKR · 19/10 · cuartos · Richard 🇪🇨 🆚 ANDY🇵🇪"
+   }
+  },
+  {
+   "id": "028bffb528",
+   "tipo": "Batalla sin ganador",
+   "sec": "MINUTOS A SANGRE - D3ATHROW EN VIVO VOL 3 · CH · 26/10 · #572",
+   "que": "¿Quién pasó en octavos?\nyo mc 🇨🇱 🆚 Pollo Sport 🇦🇷 🆚 Yio🇲🇽",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 37 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    1412
+   ],
+   "variantes": [
+    "MINUTOS A SANGRE - D3ATHROW EN VIVO VOL 3 · CH · 26/10 · octavos · yo mc 🇨🇱 🆚 Pollo Sport 🇦🇷 🆚 Yio🇲🇽"
+   ],
+   "escribio": {
+    "batalla": "MINUTOS A SANGRE - D3ATHROW EN VIVO VOL 3 · CH · 26/10 · octavos · yo mc 🇨🇱 🆚 Pollo Sport 🇦🇷 🆚 Yio🇲🇽"
+   }
+  },
+  {
+   "id": "a1f2c93581",
+   "tipo": "Batalla sin ganador",
+   "sec": "ESPECIAL HALLOWEEN · WOF · 01/11 · #719",
+   "que": "¿Quién ganó en cuartos?\nmarcos 🆚 gus 🇺🇾",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 31 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    1814
+   ],
+   "variantes": [
+    "ESPECIAL HALLOWEEN · WOF · 01/11 · cuartos · marcos 🆚 gus 🇺🇾"
+   ],
+   "escribio": {
+    "batalla": "ESPECIAL HALLOWEEN · WOF · 01/11 · cuartos · marcos 🆚 gus 🇺🇾"
+   }
+  },
+  {
+   "id": "d14af474ab",
+   "tipo": "Batalla sin ganador",
+   "sec": "MANIJA Y NUEVA ERA VOL.1 · CH · 29/09 · #569",
+   "que": "¿Quién pasó en octavos?\nNumber VE 🆚 el hnito de leitan 🇦🇷 🆚 el familiar 🆚 xclusivo",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 64 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    1930
+   ],
+   "variantes": [
+    "MANIJA Y NUEVA ERA VOL.1 · CH · 29/09 · octavos · Number VE 🆚 el hnito de leitan 🇦🇷 🆚 el familiar 🆚 xclusivo"
+   ],
+   "escribio": {
+    "batalla": "MANIJA Y NUEVA ERA VOL.1 · CH · 29/09 · octavos · Number VE 🆚 el hnito de leitan 🇦🇷 🆚 el familiar 🆚 xclusivo"
+   }
+  },
+  {
+   "id": "594c73204d",
+   "tipo": "Batalla sin ganador",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién ganó en octavos?\nT MAX TURBO 🆚 ASUKA",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 35 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    1932
+   ],
+   "variantes": [
+    "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · octavos · T MAX TURBO 🆚 ASUKA"
+   ],
+   "escribio": {
+    "batalla": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · octavos · T MAX TURBO 🆚 ASUKA"
+   }
+  },
+  {
+   "id": "22e38eafa7",
+   "tipo": "Batalla sin ganador",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién ganó en octavos?\nDominick 🇵🇪 🆚 onzas.s 🇻🇪",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 35 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    1933
+   ],
+   "variantes": [
+    "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · octavos · Dominick 🇵🇪 🆚 onzas.s 🇻🇪"
+   ],
+   "escribio": {
+    "batalla": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · octavos · Dominick 🇵🇪 🆚 onzas.s 🇻🇪"
+   }
+  },
+  {
+   "id": "f22074cb53",
+   "tipo": "Batalla sin ganador",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién ganó en octavos?\nMC DL 🆚 IZAYA",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 35 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    1934
+   ],
+   "variantes": [
+    "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · octavos · MC DL 🆚 IZAYA"
+   ],
+   "escribio": {
+    "batalla": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · octavos · MC DL 🆚 IZAYA"
+   }
+  },
+  {
+   "id": "d7aee009f2",
+   "tipo": "Batalla sin ganador",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién ganó en octavos?\nmc DarnBless 🇨🇴 🆚 KIXXZ",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 35 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    1935
+   ],
+   "variantes": [
+    "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · octavos · mc DarnBless 🇨🇴 🆚 KIXXZ"
+   ],
+   "escribio": {
+    "batalla": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · octavos · mc DarnBless 🇨🇴 🆚 KIXXZ"
+   }
+  },
+  {
+   "id": "59b5aeab29",
+   "tipo": "Batalla sin ganador",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién ganó en octavos?\n1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪 🆚 Panchok 🇨🇱",
+   "r": "No se jugó",
+   "regla": "R4 · una batalla que es copia de otra ya cargada",
+   "rk": "R4",
+   "por": "el ciclo",
+   "porque": "es la misma batalla que «1200 vs Panchok» (ganó 1200), ya cargada en el #720: contestar «Ganó» la contaría dos veces",
+   "t": 1796230484119,
+   "filas": [
+    1936
+   ],
+   "variantes": [
+    "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · octavos · 1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪 🆚 Panchok 🇨🇱"
+   ],
+   "escribio": {
+    "batalla": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · octavos · 1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪 🆚 Panchok 🇨🇱"
+   }
+  },
+  {
+   "id": "bee7936f44",
+   "tipo": "Batalla sin ganador",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién ganó en octavos?\nAsuka 🆚 onzas.s 🇻🇪",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 35 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    1937
+   ],
+   "variantes": [
+    "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · octavos · Asuka 🆚 onzas.s 🇻🇪"
+   ],
+   "escribio": {
+    "batalla": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · octavos · Asuka 🆚 onzas.s 🇻🇪"
+   }
+  },
+  {
+   "id": "2d4dd77957",
+   "tipo": "Batalla sin ganador",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién ganó en octavos?\nEmi 🆚 Izaya",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 35 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    1938
+   ],
+   "variantes": [
+    "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · octavos · Emi 🆚 Izaya"
+   ],
+   "escribio": {
+    "batalla": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · octavos · Emi 🆚 Izaya"
+   }
+  },
+  {
+   "id": "39e35ea20f",
+   "tipo": "Batalla sin ganador",
+   "sec": "World Of Free EVENT · WOF · 13/10 · #740",
+   "que": "¿Quién ganó en octavos?\nUnder🇨🇴 🆚 Chop🇭🇳",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 50 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1796230484119,
+   "filas": [
+    1939
+   ],
+   "variantes": [
+    "World Of Free EVENT · WOF · 13/10 · octavos · Under🇨🇴 🆚 Chop🇭🇳"
+   ],
+   "escribio": {
+    "batalla": "World Of Free EVENT · WOF · 13/10 · octavos · Under🇨🇴 🆚 Chop🇭🇳"
+   }
+  },
+  {
+   "id": "45c9d9cfa3",
+   "tipo": "Nombre desconocido",
+   "sec": "RED BULL REGIONAL · FDS · 21/11 · #668",
+   "que": "¿Quién es «Chaz🇵🇪»?",
+   "r": "Es Dominick (en este evento)",
+   "regla": "R21 · la cuenta que se anotó así para ese evento es de alguien de la Lista que esa noche no jugó con su nombre",
+   "rk": "R21",
+   "por": "el ciclo",
+   "porque": "la cuenta @dominick_fnf777 (en Discord: «🇵🇪 | LN | 𝙳𝙾𝙼𝙸𝙽𝙸𝙲𝙺», «𝐷𝜃𝑚𝑖𝜂𝑖𝜍𝜅 ♱ 𝛴𝑚𝜃 𝄞») · en la Lista: Dominick se anotó como «Chaz» para ese evento, no es staff de FDS y esa noche no jugó con su nombre",
+   "t": 1796230484119,
+   "filas": [
+    1955
+   ],
+   "variantes": [
+    "Chaz🇵🇪"
+   ],
+   "escribio": {
+    "quien": "RED BULL REGIONAL · FDS · 21/11 · Chaz🇵🇪"
+   }
+  },
+  {
+   "id": "1b9bd3d4f1",
+   "tipo": "Nombre desconocido",
+   "sec": "STREET BARS V1 · WOF · 21/11 · #707",
+   "que": "¿Quién es «Ojitos canábicos 🇨🇱»?",
+   "r": "Es Soulb (en este evento)",
+   "regla": "R21 · la cuenta que se anotó así para ese evento es de alguien de la Lista que esa noche no jugó con su nombre",
+   "rk": "R21",
+   "por": "el ciclo",
+   "porque": "la cuenta @sj.2008_ (en Discord: «#56 | Soulb», «Ojitos canábicos») · en la Lista: Soulb se anotó como «Ojitos canábicos» para ese evento, no es staff de WOF y esa noche no jugó con su nombre",
+   "t": 1796230484119,
+   "filas": [
+    1956
+   ],
+   "variantes": [
+    "Ojitos canábicos 🇨🇱"
+   ],
+   "escribio": {
+    "quien": "STREET BARS V1 · WOF · 21/11 · Ojitos canábicos 🇨🇱"
+   }
+  },
+  {
+   "id": "80dfbe776a",
+   "tipo": "Nombre desconocido",
+   "sec": "TORNEOS · LKR · 05/11 · #620",
+   "que": "¿Quién es «LARRIX🇦🇷»?",
+   "r": "Es Terry (en este evento)",
+   "regla": "R21 · la cuenta que se anotó así para ese evento es de alguien de la Lista que esa noche no jugó con su nombre",
+   "rk": "R21",
+   "por": "el ciclo",
+   "porque": "la cuenta @terry_0053 (en Discord: «McLovin», «mclo53») · en la Lista: Terry se anotó como «LARRIX» para ese evento, no es staff de LKR y esa noche no jugó con su nombre",
+   "t": 1796230484119,
+   "filas": [
+    1960
+   ],
+   "variantes": [
+    "LARRIX🇦🇷"
+   ],
+   "escribio": {
+    "quien": "TORNEOS · LKR · 05/11 · LARRIX🇦🇷"
+   }
+  },
+  {
+   "id": "f4ad3bab2a",
+   "tipo": "Nombre desconocido",
+   "sec": "KISS OF SHINIGAMI · FFA · 07/11 · #587",
+   "que": "¿Quién es «dyzzcord🇨🇱»?",
+   "r": "Es Dyzz (en este evento)",
+   "regla": "R21 · la cuenta que se anotó así para ese evento es de alguien de la Lista que esa noche no jugó con su nombre",
+   "rk": "R21",
+   "por": "el ciclo",
+   "porque": "la cuenta @dyzzmc (en Discord: «#70 | 📿», «Huesitos») · en la Lista: Dyzz se anotó como «dyzzcord» para ese evento, no es staff de FFA y esa noche no jugó con su nombre",
+   "t": 1796230484119,
+   "filas": [
+    1961
+   ],
+   "variantes": [
+    "dyzzcord🇨🇱"
+   ],
+   "escribio": {
+    "quien": "KISS OF SHINIGAMI · FFA · 07/11 · dyzzcord🇨🇱"
+   }
+  },
+  {
+   "id": "2a214e97d6",
+   "tipo": "Nombre desconocido",
+   "sec": "FATS BATTLES PALOOZA FECHA 8 · ACAD · 23/10 · #504",
+   "que": "¿Quién es «LUIS 🇦🇷»?",
+   "r": "Es alguien nuevo: alta con su cuenta 761726431704383518",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con su Discord (761726431704383518)",
+   "t": 1796230484119,
+   "filas": [
+    813
+   ],
+   "variantes": [
+    "LUIS 🇦🇷"
+   ],
+   "escribio": {
+    "alta": [
+     "LUIS",
+     "761726431704383518"
+    ]
+   }
+  },
+  {
+   "id": "a767c2e9c0",
+   "tipo": "Nombre desconocido",
+   "sec": "qcyo rapeen Pandillas · FFA · 11/11 · #610",
+   "que": "¿Quién es «PHOBOS 🇲🇽»?",
+   "r": "Es alguien nuevo: alta con su cuenta 721593404726968451",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (hay otra cuenta llamada así fuera de FFA) (721593404726968451)",
+   "t": 1796230484119,
+   "filas": [
+    1258
+   ],
+   "variantes": [
+    "PHOBOS 🇲🇽"
+   ],
+   "escribio": {
+    "alta": [
+     "PHOBOS",
+     "721593404726968451"
+    ]
+   }
+  },
+  {
+   "id": "bc80eef129",
+   "tipo": "Nombre desconocido",
+   "sec": "MINUTOS A SANGRE - D3ATHROW EN VIVO VOL 3 · CH · 26/10 · #572",
+   "que": "¿Quién es «lil monja 🇦🇷»?",
+   "r": "Es alguien nuevo: alta con su cuenta 225778185369812992",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (hay otras 2 cuenta llamada así) (225778185369812992)",
+   "t": 1796230484119,
+   "filas": [
+    1374
+   ],
+   "variantes": [
+    "lil monja 🇦🇷"
+   ],
+   "escribio": {
+    "alta": [
+     "lil monja",
+     "225778185369812992"
+    ]
+   }
+  },
+  {
+   "id": "1450a3470f",
+   "tipo": "Nombre desconocido",
+   "sec": "VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS · DW · 27/09 · #670",
+   "que": "¿Quién es «Usagi 🇨🇴»?",
+   "r": "Es alguien nuevo: alta con su cuenta 469351016676982784",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con su Discord (469351016676982784)",
+   "t": 1796230484119,
+   "filas": [
+    1543
+   ],
+   "variantes": [
+    "Usagi 🇨🇴"
+   ],
+   "escribio": {
+    "alta": [
+     "Usagi",
+     "469351016676982784"
+    ]
+   }
+  },
+  {
+   "id": "3fd1c3db7b",
+   "tipo": "Nombre desconocido",
+   "sec": "OLIMTRICA · WOF · 12/11 · #702",
+   "que": "¿Quién es «LowenSR»?",
+   "r": "Es alguien nuevo: alta con su cuenta 300616509422698497",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con su Discord (300616509422698497)",
+   "t": 1796230484119,
+   "filas": [
+    1657
+   ],
+   "variantes": [
+    "LowenSR"
+   ],
+   "escribio": {
+    "alta": [
+     "LowenSR",
+     "300616509422698497"
+    ]
+   }
+  },
+  {
+   "id": "57bbb08650",
+   "tipo": "Nombre desconocido",
+   "sec": "COMPE CHOP NUEVO CEO · CH · 13/11 · #656",
+   "que": "¿Quién es «Thebradty»?",
+   "r": "Es alguien nuevo: alta con su cuenta 1273808162541010967",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con su Discord (1273808162541010967)",
+   "t": 1796230484119,
+   "filas": [
+    1953
+   ],
+   "variantes": [
+    "Thebradty"
+   ],
+   "escribio": {
+    "alta": [
+     "Thebradty",
+     "1273808162541010967"
+    ]
+   }
+  },
+  {
+   "id": "f83e0790d5",
+   "tipo": "Nombre desconocido",
+   "sec": "EL ONMITRIX VOL 1 · CH · 23/09 · #568",
+   "que": "¿Quién es «JAUANAN🇦🇷»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1074
+   ],
+   "variantes": [
+    "JAUANAN🇦🇷"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "90b7a774ff",
+   "tipo": "Nombre desconocido",
+   "sec": "MANIJA Y NUEVA ERA VOL.1 · CH · 29/09 · #569",
+   "que": "¿Quién es «el familiar»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1082
+   ],
+   "variantes": [
+    "el familiar"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "aa4108de0a",
+   "tipo": "Nombre desconocido",
+   "sec": "MANIJA Y NUEVA ERA VOL.1 · CH · 29/09 · #569",
+   "que": "¿Quién es «el hnito de leitan 🇦🇷»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1083
+   ],
+   "variantes": [
+    "el hnito de leitan 🇦🇷"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "f5bc1ca4b2",
+   "tipo": "Nombre desconocido",
+   "sec": "RAP SIN GROSERIAS 4 · FDS · 08/11 · #591",
+   "que": "¿Quién es «Santiki 🇦🇷»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1172
+   ],
+   "variantes": [
+    "Santiki 🇦🇷"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "387479cb73",
+   "tipo": "Nombre desconocido",
+   "sec": "FATS BATTLES PALOOZA FECHA 7 · ACAD · 19/10 · #491",
+   "que": "¿Quién es «MHAKMA 🇻🇪»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1371
+   ],
+   "variantes": [
+    "MHAKMA 🇻🇪"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "737a22574d",
+   "tipo": "Nombre desconocido",
+   "sec": "PORNO MASCOTAS. · CEU · 29/10 · #640",
+   "que": "¿Quién es «PENESCROTO»? (también escrito «penescroto»)",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1405,
+    1769
+   ],
+   "variantes": [
+    "PENESCROTO",
+    "penescroto"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "1eed3bdb4e",
+   "tipo": "Nombre desconocido",
+   "sec": "CHOP COMPE CEO V.3 · CH · 15/11 · #648",
+   "que": "¿Quién es «INGE»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1420
+   ],
+   "variantes": [
+    "INGE"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "34d7e3c000",
+   "tipo": "Nombre desconocido",
+   "sec": "CHOP COMPE CEO V.3 · CH · 15/11 · #648",
+   "que": "¿Quién es «JUKAN»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1421
+   ],
+   "variantes": [
+    "JUKAN"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "fb8814ad57",
+   "tipo": "Nombre desconocido",
+   "sec": "COMPE CHOP NUEVO CEO · CH · 13/11 · #656",
+   "que": "¿Quién es «Rizaz»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1468
+   ],
+   "variantes": [
+    "Rizaz"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "c6075da727",
+   "tipo": "Nombre desconocido",
+   "sec": "MULTIVERS VIDA O MUERTE · LKR · 12/11 · #658",
+   "que": "¿Quién es «1469704413013737585 Lizzenin 🇦🇷»? (también escrito «@1469704413013737585 Lizzenin 🇦🇷»)",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1476,
+    1477
+   ],
+   "variantes": [
+    "1469704413013737585 Lizzenin 🇦🇷",
+    "@1469704413013737585 Lizzenin 🇦🇷"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "41e048fcb3",
+   "tipo": "Nombre desconocido",
+   "sec": "DISCORD STYLE ED. 15 · DDS · 07/10 · #578",
+   "que": "¿Quién es «CHSE»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1545
+   ],
+   "variantes": [
+    "CHSE"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "5866a7bc23",
+   "tipo": "Nombre desconocido",
+   "sec": "NOMBRE COMPETENCIA · UFLUC · 07/10 · #683",
+   "que": "¿Quién es «Uzi :CL:»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1586
+   ],
+   "variantes": [
+    "Uzi :CL:"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "d535b3efb0",
+   "tipo": "Nombre desconocido",
+   "sec": "OLIMTRICA · WOF · 12/11 · #702",
+   "que": "¿Quién es «El Pache»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1654
+   ],
+   "variantes": [
+    "El Pache"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "6986988848",
+   "tipo": "Nombre desconocido",
+   "sec": "OLIMTRICA · WOF · 14/11 · #704",
+   "que": "¿Quién es «LSD»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1672
+   ],
+   "variantes": [
+    "LSD"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "9506150aae",
+   "tipo": "Nombre desconocido",
+   "sec": "ME QUISIERA MORIR PERO NO MULTIVERSE VOL.1 · WOF · 18/10 · #716",
+   "que": "¿Quién es «Madd dog»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1752
+   ],
+   "variantes": [
+    "Madd dog"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "12c4fa8b01",
+   "tipo": "Nombre desconocido",
+   "sec": "ESPECIAL HALLOWEEN · WOF · 01/11 · #719",
+   "que": "¿Quién es «Peneescroto»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1768
+   ],
+   "variantes": [
+    "Peneescroto"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "f449eb9733",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién es «01\\. 🎤»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1780
+   ],
+   "variantes": [
+    "01\\. 🎤"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "82b6fe4fbe",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién es «02\\. 🎤 Izaya»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1782
+   ],
+   "variantes": [
+    "02\\. 🎤 Izaya"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "60d02e8ec1",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién es «05\\. 🎤 TEO»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1784
+   ],
+   "variantes": [
+    "05\\. 🎤 TEO"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "d4ecdae237",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién es «01\\. 🎤 1200»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1789
+   ],
+   "variantes": [
+    "01\\. 🎤 1200"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "3d123e533c",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién es «02\\. 🎤 Asuka»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1790
+   ],
+   "variantes": [
+    "02\\. 🎤 Asuka"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "e9f651e9e7",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién es «03\\. 🎤 T MAX TURBO»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1792
+   ],
+   "variantes": [
+    "03\\. 🎤 T MAX TURBO"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "7200aef437",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién es «04\\. 🎤 Dominic»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1793
+   ],
+   "variantes": [
+    "04\\. 🎤 Dominic"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "f9ac618fec",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién es «04\\. 🎤 Emi»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1794
+   ],
+   "variantes": [
+    "04\\. 🎤 Emi"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "381b845fc8",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién es «06\\. 🎤 MC DL»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1795
+   ],
+   "variantes": [
+    "06\\. 🎤 MC DL"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "ba45302089",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién es «07\\. 🎤 MC Darnbless»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1796
+   ],
+   "variantes": [
+    "07\\. 🎤 MC Darnbless"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "334c653c77",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién es «08\\. 🎤 Magic OG»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1797
+   ],
+   "variantes": [
+    "08\\. 🎤 Magic OG"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "0aa94302d5",
+   "tipo": "Nombre desconocido",
+   "sec": "𓆩 𓆪 WORLD OF FREE · WOF · 28/10 · #720",
+   "que": "¿Quién es «ASUKA»? (también escrito «Asuka», «asuka»)",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1798,
+    1948,
+    1949
+   ],
+   "variantes": [
+    "ASUKA",
+    "Asuka",
+    "asuka"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "1119c7b725",
+   "tipo": "Nombre desconocido",
+   "sec": "MMLO TRECEMILVECES · FFA · 29/11 · #726",
+   "que": "¿Quién es «Garesentimental 🇩🇴»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1840
+   ],
+   "variantes": [
+    "Garesentimental 🇩🇴"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "98b963f7db",
+   "tipo": "Nombre desconocido",
+   "sec": "(sin titulo) · SGR · 20/10 · #701",
+   "que": "¿Quién es «MOTOR V8»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1911
+   ],
+   "variantes": [
+    "MOTOR V8"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "0b8b03ee75",
+   "tipo": "Nombre desconocido",
+   "sec": "DUPLAZO · WOF · 13/11 · #703",
+   "que": "¿Quién es «Calis»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1914
+   ],
+   "variantes": [
+    "Calis"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "22cddca88c",
+   "tipo": "Nombre desconocido",
+   "sec": "DUPLAZO · WOF · 13/11 · #703",
+   "que": "¿Quién es «Carda»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1915
+   ],
+   "variantes": [
+    "Carda"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "97d7c134a2",
+   "tipo": "Nombre desconocido",
+   "sec": "DUPLAZO · WOF · 13/11 · #703",
+   "que": "¿Quién es «Daikka»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1917
+   ],
+   "variantes": [
+    "Daikka"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "bd43c61eed",
+   "tipo": "Nombre desconocido",
+   "sec": "DUPLAZO · WOF · 13/11 · #703",
+   "que": "¿Quién es «Deika»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796230484119,
+   "filas": [
+    1918
+   ],
+   "variantes": [
+    "Deika"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "039b1519c5",
+   "tipo": "Alias posible",
+   "sec": "🪪 Identidad",
+   "que": "¿«Kochi2011» es otra cuenta de Kochi? Tienen cuentas de Discord distintas, son del mismo país, los nombres se parecen y nunca jugaron el mismo evento. Si es la misma persona, los puntos de «Kochi2011» pasan a Kochi y esa cuenta abre sus cartas.\nLa de «Kochi2011»: https://discord.com/users/1564405977493545130\nLa de Kochi: https://discord.com/users/1357885526404894870",
+   "r": "Es otra persona",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "otra persona: Dlx ya dijo que «Kochi2011» y «Kochi» son dos personas (AKAs, no confundir: «Dlx, 12/11/2026 («Sí, pásalos»): dos personas, dos cuentas; el de la Lista no es miembro de DDS y el de DDS es el que se anota ahí»)",
+   "t": 1796230484119,
+   "filas": [
+    1334
+   ],
+   "variantes": [
+    "DOS CUENTAS: «Kochi2011» → «Kochi» · cuentas 1564405977493545130 y 1357885526404894870"
+   ],
+   "escribio": {}
   }
  ],
  "deshechas": [
@@ -4273,5 +5570,404 @@
    "zafegeoka",
    "geoka"
   ]
- ]
+ ],
+ "nacidas": {
+  "55c2aee142": "",
+  "8463c19ee3": "",
+  "182f79a6b0": "",
+  "5b49a7f4b3": "",
+  "7933f2d7df": "",
+  "f1c73f109e": "",
+  "e28b5e15aa": "",
+  "8e737684fd": "",
+  "d029cc638d": "",
+  "ab924d3999": "",
+  "3b0419b021": "",
+  "1fa91b5468": "",
+  "4db295ca6f": "",
+  "fd189b77d0": "",
+  "aa3b7df445": "",
+  "3be584ea1c": "",
+  "b0c38684ea": "",
+  "768c6435e5": "",
+  "a27377abbd": "",
+  "6a445366d9": "",
+  "997c4b0fce": "",
+  "0564992819": "",
+  "b8a91137e6": "",
+  "2bfb88058d": "",
+  "9b1540e25c": "",
+  "96bb204a8c": "",
+  "f212da5101": "",
+  "1f742e999f": "",
+  "9dc0a3a8d0": "",
+  "00401616db": "",
+  "9a897cbe90": "",
+  "a71b2e0d20": "",
+  "e0de9aa84b": "",
+  "4946dd7185": "",
+  "e732e647d3": "",
+  "65b04b0dac": "",
+  "5cff381a59": "",
+  "51e81413f6": "",
+  "fba8663088": "",
+  "d86d109e4d": "",
+  "955da6d1da": "",
+  "9a484cc485": "",
+  "e369e9e50b": "",
+  "610b11f2bb": "",
+  "602b0b5fcb": "",
+  "4002f07770": "",
+  "7d098e4d25": "",
+  "33c6f9b691": "",
+  "bc6a0522e8": "",
+  "84aefc1e0b": "",
+  "2ad4e913bd": "",
+  "fc8abc7cf8": "",
+  "6972e33c49": "",
+  "8b3bd3913b": "",
+  "137439577b": "",
+  "4d4c656924": "",
+  "64c2e55edf": "",
+  "12f5628752": "",
+  "b79e8c25d4": "",
+  "29d632488c": "",
+  "b7e5cb57f3": "",
+  "c79f5ffea6": "",
+  "17e5c66cb0": "",
+  "d98977f373": "",
+  "30a8f54437": "",
+  "fd46ffc88c": "",
+  "b27263968b": "",
+  "2ee5c94270": "",
+  "1a3a52241b": "",
+  "10d845c83c": "",
+  "678bff7137": "",
+  "5d950c498e": "",
+  "3392967d32": "",
+  "1fa335993b": "",
+  "bb7fbed3ce": "",
+  "f3d3bc9a8b": "",
+  "95d5bdd9f7": "",
+  "92646d6ce4": "",
+  "30055e74a9": "",
+  "9f2b381917": "",
+  "25d5f269d2": "",
+  "c4de4ff17a": "",
+  "f70a162c53": "",
+  "5f5da23699": "",
+  "996f383e9c": "",
+  "d1086c5982": "",
+  "2e9b56e3e5": "",
+  "362968df86": "",
+  "9675f8548a": "",
+  "8e1bb49df9": "",
+  "348616251f": "",
+  "b7570fe1c5": "",
+  "83b8b21f78": "",
+  "3adad61355": "",
+  "9b498097a3": "",
+  "ab3f7910a2": "",
+  "3533a8bbe5": "",
+  "d3e27feb11": "",
+  "3929e85377": "",
+  "b222c3798a": "",
+  "efeadb8e3e": "",
+  "c52faf0680": "",
+  "8f9891414d": "",
+  "0ac41fff80": "",
+  "c80416ce74": "",
+  "e77b830397": "",
+  "29fa798e17": "",
+  "b7a4a2bfa8": "",
+  "cbaccd0997": "",
+  "d5c412e327": "",
+  "dfaf060c68": "",
+  "2c733f38d7": "",
+  "f0fc7edbf2": "",
+  "b0d7b96f3b": "",
+  "1e36c7bab7": "",
+  "3a38e7be19": "",
+  "32ad30150b": "",
+  "8a0d3f3d7e": "",
+  "c24db5e86f": "",
+  "6e9a5cc684": "",
+  "672218da8f": "",
+  "5b5cfd05ad": "",
+  "e8b307445f": "",
+  "e773e9003b": "",
+  "a195741c1b": "",
+  "8d73231f6e": "",
+  "0c92743e17": "",
+  "3ca3dcfa7a": "",
+  "098e517872": "",
+  "db33869c13": "",
+  "ec9d2829f9": "",
+  "0ceead3624": "",
+  "efb98830a1": "",
+  "5457b1f463": "",
+  "4014211284": "",
+  "04b8a4c212": "",
+  "a6b2e64c75": "",
+  "48d18500b3": "",
+  "aadfb25d98": "",
+  "6f912926c4": "",
+  "7d5f810e46": "",
+  "c116dd57c9": "",
+  "ea000c0cc0": "",
+  "49efd1e86b": "",
+  "8ceda92f99": "",
+  "ad1f002f7f": "",
+  "3a97c7d88b": "",
+  "52c40b9aeb": "",
+  "8659a1ae98": "",
+  "a5892d25e7": "",
+  "affe692f7b": "",
+  "d42e1178e3": "",
+  "f58add9e95": "",
+  "9b2154dba3": "",
+  "7cf9309f8a": "",
+  "74d4e12c43": "",
+  "30a90f2f90": "",
+  "181182b4d9": "",
+  "07486cf126": "",
+  "4806c5287b": "",
+  "aa10b82bd7": "",
+  "f6cf0b4097": "",
+  "82892cc435": "",
+  "f1a3081c22": "",
+  "89eab33a27": "",
+  "70ecdd8fd1": "",
+  "b9184f886a": "",
+  "7e707aed89": "",
+  "c9480479c0": "",
+  "f565d6033c": "",
+  "a2a004b97f": "",
+  "4d90d44521": "",
+  "cf840ac217": "",
+  "7904d2fba8": "",
+  "920d92e426": "",
+  "7fbc5e1da9": "",
+  "4a882c577e": "",
+  "a659218a35": "",
+  "b486312e52": "",
+  "879875efcf": "",
+  "876875ca00": "",
+  "deb68a531b": "",
+  "9e614199f9": "",
+  "48627551f9": "",
+  "9318ac2011": "",
+  "7f0c969c78": "",
+  "a66146b623": "",
+  "77c3e653f3": "",
+  "66693dc199": "",
+  "68b2203831": "",
+  "9b78ee9a23": "",
+  "1fe23f07d2": "",
+  "5cc1516cfc": "",
+  "2760572429": "",
+  "62ec5dac99": "",
+  "b897881cb0": "",
+  "0b5867e0b9": "",
+  "7cd9304534": "",
+  "fe8f7aea3e": "",
+  "c51d94b9ed": "",
+  "c5e1f87835": "",
+  "ac44640dcc": "",
+  "a2f5e65c7f": "",
+  "c10f8c0b3d": "",
+  "ca8d7f15ed": "",
+  "792ee23998": "",
+  "48b02f4f94": "",
+  "23d9d4e7f4": "",
+  "d84dbe78ca": "",
+  "c54d22d4c2": "",
+  "295420c9a0": "",
+  "1273a52ba1": "",
+  "f96110a476": "",
+  "8ca9ca27dd": "",
+  "740c9317a5": "",
+  "cc1cb518de": "",
+  "e59dc6a3e8": "",
+  "dc5da0984b": "",
+  "cb0bc072bb": "",
+  "d5800fa208": "",
+  "e39a874f1f": "",
+  "c0d6a94737": "",
+  "495c31a852": "",
+  "eb32257661": "",
+  "1b4a83e97d": "",
+  "9cf609536f": "",
+  "fc81296a08": "",
+  "fcc3933233": "",
+  "7ff18dcab7": "",
+  "4df454c14d": "",
+  "14f95f5f2e": "",
+  "fca1831964": "",
+  "10c9304276": "",
+  "f2be05b661": "",
+  "d41e761d22": "",
+  "d3a16a7b57": "",
+  "d1d800b36d": "",
+  "28ee661137": "",
+  "b4f35fe900": "",
+  "b3fa347044": "",
+  "b310498933": "",
+  "f8e69ceda1": "",
+  "4a0804ebdd": "",
+  "8cae724035": "",
+  "9a3bd94428": "",
+  "efb82fa899": "",
+  "b7cd3f3394": "",
+  "42c3ff47c4": "",
+  "a00886f39c": "",
+  "f607542dde": "",
+  "2218702398": "",
+  "c30e18dd47": "",
+  "551ba502c7": "",
+  "e9d6bd90df": "",
+  "d4964b7328": "",
+  "fe267cab7b": "",
+  "6fc2e1e4e3": "",
+  "aedb7f023e": "",
+  "ac1938d592": "",
+  "4c6fd15946": "",
+  "3f024aa905": "",
+  "2c90f6f62f": "",
+  "caba11ea95": "",
+  "38b7a27627": "",
+  "2db339fc81": "",
+  "2cd058345b": "",
+  "4e9c0a9981": "",
+  "d8bc1fc6e4": "",
+  "11419e07e3": "",
+  "74c5439b36": "",
+  "84fcd1de52": "",
+  "8bbc248af6": "",
+  "b1addbb054": "",
+  "e9d1afe75f": "",
+  "e4030d0fe5": "",
+  "1ae4cd7cfb": "",
+  "2d6836ca78": "",
+  "c168b4de41": "",
+  "9c1b92e06f": "",
+  "1534bbbcd0": "",
+  "ab324247d7": "",
+  "32f249d62d": "",
+  "072c8aceba": "",
+  "5d34008f8f": "",
+  "5d9bf658c8": "",
+  "839c786c51": "",
+  "fcefb9d0b2": "",
+  "1c53306845": "",
+  "aa77c98268": "",
+  "680a022c09": "",
+  "485f6c6923": "",
+  "a5d4a803d3": "",
+  "18c828c029": "",
+  "c14fffccc7": "",
+  "e5224cbf3f": "",
+  "a931726e9e": "",
+  "62329e4958": "",
+  "efa2bc1b1e": "",
+  "2a8179e492": "",
+  "568b55a463": "",
+  "ef4a8d80a0": "",
+  "b107b384dc": "",
+  "d2a5612da7": "",
+  "cb6d9f1065": "",
+  "ad86404707": "",
+  "2add2d5e9f": "",
+  "a3f366a5d7": "",
+  "f98a13ebc5": "",
+  "71a7d17850": "",
+  "70dfbd05c8": "",
+  "6bc7813c28": "",
+  "59a91ed161": "",
+  "3968096e00": "",
+  "d55ba8b121": "",
+  "f3d21ffef3": "",
+  "bb1d58ba80": "",
+  "e08b3d3744": "",
+  "6d444659f6": "",
+  "bf84ff7876": "",
+  "48c84353c9": "",
+  "a403394730": "",
+  "94f899bd8e": "",
+  "ecf1b62663": "",
+  "20ed96750b": "",
+  "7d2e9c9195": "",
+  "1308187485": "",
+  "ed2b39dca8": "",
+  "b1cc86e338": "",
+  "ba1e5c24be": "",
+  "7f0b4375fe": "",
+  "a49ef6ca5a": "",
+  "cf22785a94": "",
+  "8c934142bd": "",
+  "3a3bbb97f5": "",
+  "0db2edb5c3": "",
+  "6fe38e08d3": "",
+  "71fd342f05": "",
+  "42c5e473f7": "",
+  "fd8ff0a5d3": "",
+  "a02ce0a512": "",
+  "bfd1a4cc78": "",
+  "8cde8fbc17": "",
+  "ab31f9ef01": "",
+  "ef62d2d37e": "",
+  "299d6e466c": "",
+  "90bceb8630": "",
+  "0ab085e342": "",
+  "cd0383e8f7": "",
+  "b06a3aa76d": "",
+  "ae93e42867": "",
+  "c9b997c592": "",
+  "6716481844": "",
+  "aec5a87326": "",
+  "5c3a29599d": "",
+  "63f02e5d88": "",
+  "5dd37d6dac": "",
+  "6accc0c138": "",
+  "3ac833abac": "",
+  "9918570c1a": "",
+  "a9e092978b": "",
+  "a340c4a8a8": "",
+  "9b5ac9e284": "",
+  "d6d02cb3e2": "",
+  "9d12ae0f63": "",
+  "3766475824": "",
+  "af5abba282": "",
+  "b61e509f31": "",
+  "6bc02f4282": "",
+  "8dac22dbbd": "",
+  "4dc79e3e39": "",
+  "8a8a34915e": "",
+  "bb197ee2c7": "",
+  "48ac904e55": "",
+  "ddc60594f6": "",
+  "dfa71a5806": "",
+  "4fdc69972c": "",
+  "cb75ec9b0d": "",
+  "3ca021008e": "",
+  "92bfda9130": "",
+  "aa5e939dfd": "",
+  "71162d4abc": "",
+  "f4655d3759": "",
+  "e026cd03aa": "",
+  "cfafc4784d": "",
+  "2e087ee816": "",
+  "d948265bf7": "",
+  "e7536a8bbf": "",
+  "39bea33939": "",
+  "2d48bd9210": "",
+  "9fa95621b2": "",
+  "0bf3173df7": "",
+  "7ecef8e038": "",
+  "0f56b709ec": "",
+  "5e2b7e1199": "",
+  "fcfca46fdf": "",
+  "118354c8a2": "",
+  "b2e9aa042b": ""
+ }
 }
