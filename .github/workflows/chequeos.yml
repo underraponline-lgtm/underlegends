@@ -241,8 +241,18 @@ jobs:
           # 📡 el directo de los eventos (01/12/2026): Tier 1, día por medio, varias plataformas, apagado sin DIRECTO=1
           node bot/directo_prueba.mjs
           # la prueba del grabador hace un directo de 10 s de verdad, y el runner no trae ffmpeg (el 01/12 dio ENOENT)
-          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
-          node grabador/directo_prueba.js
+          # ⏱️ 02/12/2026: ese apt tardó 14,5 min (man-db y needrestart) y el trabajo se cortó en su tope de 15, con
+          # todo lo de antes en verde. Sin man-db ni needrestart, sin recomendados y con 4 min de tope; si no llega, esta
+          # prueba sola se saltea con aviso en vez de tumbar el CI entero
+          if ! command -v ffmpeg >/dev/null; then
+            sudo rm -f /var/lib/man-db/auto-update
+            timeout 240 bash -c 'sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null' || true
+          fi
+          if command -v ffmpeg >/dev/null; then
+            node grabador/directo_prueba.js
+          else
+            echo "::warning::sin ffmpeg (apt no llegó en 4 min): grabador/directo_prueba.js no se probó"
+          fi
 
       # 🗺️ `herramientas/que_pide_cada_carta.py --auto` (04/11/2026) dibuja las cuatro cartas y da rojo si una pide un dato que
       # `datos/campos_por_carta.json` no tiene, porque ese dato no redibuja nada. No escribe: volver a medir redibuja todas las
