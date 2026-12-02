@@ -543,6 +543,30 @@
    "cuando": "2026-12-01 5:00 PM ET",
    "por": "Dlx (✅ Decidir, 26/11), también para esta parte",
    "nota": "El 26/11 Lil Drako contestó «No cuenta» a «(sin titulo) · LKR · 17/11» («el bot leyó mal la llave»), cuando las dos llaves sin título de LKR de ese día eran UN evento. Desde `choques_sin_titulo()` son dos, y la de las 9:50 PM (Puppy campeón) se llama así: Dlx, 01/12/2026 («haz todos»), que el «No cuenta» valga para las dos partes"
+  },
+  "__ RAP EXHIBITION 2 8 __ · SR · 29/09": {
+   "decision": "cuenta",
+   "cuando": "2026-12-02 2:20 PM ET",
+   "por": "Claude, con la prueba (regla de Dlx del 02/12/2026: «if there's enough evidence… go ahead do it»)",
+   "nota": "#372: «CEEGE» es IFX 🇦🇷: su cuenta (598344541770219550) se anotó «ceegee 🇦🇷» en SR 24 minutos antes de la llave, en la misma tanda de inscripciones que el resto de los nombres; nadie más se anotó parecido."
+  },
+  "LLAVES PARA LA DISCORD STYLE 17 · DDS · 23/10": {
+   "decision": "cuenta",
+   "cuando": "2026-12-02 2:20 PM ET",
+   "por": "Claude, con la prueba (regla de Dlx del 02/12/2026: «if there's enough evidence… go ahead do it»)",
+   "nota": "#580: «MARTINES» es un error de tipeo del semifinalista MARTINEZ (MaYeuTyK): las semis son MARTINEZ vs NXUS y VILCA vs CARLOS, y el 3.º/4.º dice «CARLOS VS MARTINES», con 🥉 CARLOS."
+  },
+  "RED BULL COLOMBIA · LKR · 09/11": {
+   "decision": "cuenta",
+   "cuando": "2026-12-02 2:20 PM ET",
+   "por": "Claude, con la prueba (regla de Dlx del 02/12/2026: «if there's enough evidence… go ahead do it»)",
+   "nota": "#597: «L 🇨🇴» jugó: la cuenta l.rap (1317231402697363507, nombre visible «L», en LKR desde el 11/10) se anotó «L 🇨🇴» en LKR; la llave del organizador lo tiene en octavos, cuartos y semi. Y Miniboy ganó su octavo: la llave lo pone en cuartos; el «NUMBER» lo marcó alguien que ni organizó ni jugó."
+  },
+  "ELITE FESTIVAL VOL. 1 · ACAD · 13/11": {
+   "decision": "cuenta",
+   "cuando": "2026-12-02 2:20 PM ET",
+   "por": "Claude, con la prueba (regla de Dlx del 02/12/2026: «if there's enough evidence… go ahead do it»)",
+   "nota": "#630: «SOSA 🇺🇾» es .SosaATR: su cuenta (1471153954254622774) se anotó «sosa 🇺🇾» en ACAD 28 minutos antes de la llave; la de Sosa no se anotó."
   }
  },
  "no_rankear": {
@@ -1233,11 +1257,12 @@
    "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
   },
   "redbullcolombia|LKR|09/11|octavos|miniboy|number": {
-   "ganador": "NUMBER",
+   "ganador": "Miniboy🇨🇱",
    "batalla": "RED BULL COLOMBIA · LKR · 09/11 · octavos · Miniboy🇨🇱 🆚 NUMBER",
-   "cuando": "2026-11-09 8:23 PM ET",
-   "por": "el organizador, con el botón (<@1458603256292053037>)",
-   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+   "cuando": "2026-12-02 2:20 PM ET",
+   "por": "Claude, con la prueba (regla de Dlx del 02/12/2026: «if there's enough evidence… go ahead do it»)",
+   "nota": "la llave del organizador (editada mientras se jugaba) pone a Miniboy en cuartos («L VS MINIBOY»); «NUMBER» lo marcó una cuenta que no organizó ni jugó.",
+   "antes": "NUMBER"
   },
   "jkwodjakbv1|FFA|09/11|cuartos|dobell|mito": {
    "ganador": "Mito🇦🇷",
@@ -2021,6 +2046,13 @@
    "cuando": "2026-12-02 11:54 AM ET",
    "por": "el ciclo (R25)",
    "nota": "nadie dijo quién ganó en 50 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "elitefestivalvol1|ACAD|13/11|octavos|caliz|erian|kravitz": {
+   "ganador": "",
+   "batalla": "ELITE FESTIVAL VOL. 1 · ACAD · 13/11 · octavos · caliz 🇲🇽 🆚 erian 🆚 KRAVITZ 🇦🇷",
+   "cuando": "2026-12-02 2:20 PM ET",
+   "por": "Claude, con la prueba (regla de Dlx del 02/12/2026: «if there's enough evidence… go ahead do it»)",
+   "nota": "nadie de ese grupo llega a cuartos, y el grupo 7 mandó dos (Molusco e Izaya) a llenar el octavo lugar: el grupo no se jugó. Igual que como estaba cargado."
   }
  },
  "anuncios_fuera": {
