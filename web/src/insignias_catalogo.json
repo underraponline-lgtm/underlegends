@@ -3,19 +3,19 @@
 "debut",
 "🎤",
 "Debut",
-"Jugó su primer evento en la Liga"
+"Compitió en su primer evento de la Liga"
 ],
 [
 "ev10",
 "🔟",
 "Constante",
-"Jugó 10 eventos en una temporada"
+"Compitió en 10 eventos en una temporada"
 ],
 [
 "ev25",
 "📅",
 "Infaltable",
-"Jugó 25 eventos en una temporada"
+"Compitió en 25 eventos en una temporada"
 ],
 [
 "podio",
@@ -39,7 +39,7 @@
 "trotamundos",
 "🌍",
 "Trotamundos",
-"Jugó en 3 servidores distintos"
+"Compitió en 3 servidores distintos"
 ],
 [
 "racha",
@@ -123,7 +123,7 @@
 "piedra_hierro",
 "⛓️",
 "Hierro",
-"Jugó el Ranking ELO de una temporada: su mejor piedra fue Hierro"
+"Compitió en el Ranking ELO de una temporada: su mejor piedra fue Hierro"
 ],
 [
 "piedra_jade",
@@ -171,7 +171,7 @@
 "liga",
 "📋",
 "De liga",
-"Jugó una liga de los servidores"
+"Compitió en una liga de los servidores"
 ],
 [
 "invicto",

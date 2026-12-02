@@ -191,7 +191,7 @@
    [
     "🛫 NÓMADA",
     "t2",
-    "Jugar en 6 servidores o más.",
+    "Competir en 6 servidores o más.",
     "temporada"
    ],
    [
@@ -203,7 +203,7 @@
    [
     "🌍 TROTAMUNDOS",
     "t3",
-    "Jugar en 4 servidores o más.",
+    "Competir en 4 servidores o más.",
     "temporada"
    ],
    [
@@ -233,19 +233,19 @@
    [
     "🎖️ CURTIDO",
     "t3",
-    "Jugar 20 eventos.",
+    "Competir en 20 eventos.",
     "temporada"
    ],
    [
     "📅 INFALTABLE",
     "t3",
-    "Jugar todas las semanas que ya terminaron.",
+    "Competir todas las semanas que ya terminaron.",
     "temporada"
    ],
    [
     "🧳 VIAJERO",
     "t3",
-    "Jugar en 3 servidores.",
+    "Competir en 3 servidores.",
     "temporada"
    ],
    [
@@ -257,7 +257,7 @@
    [
     "🔟 DOBLE DÍGITO",
     "t4",
-    "Jugar 10 eventos.",
+    "Competir en 10 eventos.",
     "temporada"
    ],
    [
@@ -269,7 +269,7 @@
    [
     "🎤 COMPETIDOR",
     "t4",
-    "El de todos los que juegan.",
+    "El de todos los que compiten.",
     "estado"
    ]
   ],
@@ -483,7 +483,7 @@
    [
     "📖 HISTORIA VIVA",
     "t2",
-    "Jugar 30 eventos en tu servidor.",
+    "Competir en 30 eventos de tu servidor.",
     "temporada"
    ],
    [
@@ -495,13 +495,13 @@
    [
     "🏛️ PILAR",
     "t2",
-    "Jugar 15 eventos en tu servidor.",
+    "Competir en 15 eventos de tu servidor.",
     "temporada"
    ],
    [
     "🔑 LLAVE DE LA CASA",
     "t2",
-    "Jugar la mitad o más de los eventos de tu servidor.",
+    "Competir en la mitad o más de los eventos de tu servidor.",
     "temporada"
    ],
    [
@@ -537,7 +537,7 @@
    [
     "📆 HABITUÉ",
     "t4",
-    "Jugar 5 eventos en tu servidor.",
+    "Competir en 5 eventos de tu servidor.",
     "temporada"
    ],
    [
@@ -701,7 +701,7 @@
    [
     "KILÓMETROS",
     "t2",
-    "Jugar 40 eventos.",
+    "Competir en 40 eventos.",
     "temporada"
    ],
    [
@@ -719,7 +719,7 @@
    [
     "EMBAJADOR",
     "t3",
-    "Jugar en 4 servidores o más.",
+    "Competir en 4 servidores o más.",
     "temporada"
    ],
    [
@@ -755,7 +755,7 @@
    [
     "DA LA CARA",
     "t4",
-    "Jugar 12 eventos.",
+    "Competir en 12 eventos.",
     "temporada"
    ],
    [

@@ -43,13 +43,13 @@ SALIDA = os.path.join(BASE, 'datos', 'insignias.json')
 
 #: (id, emoji, nombre, cómo se gana). El orden es el de la página.
 CATALOGO = (
-    ('debut', '🎤', 'Debut', 'Jugó su primer evento en la Liga'),
-    ('ev10', '🔟', 'Constante', 'Jugó 10 eventos en una temporada'),
-    ('ev25', '📅', 'Infaltable', 'Jugó 25 eventos en una temporada'),
+    ('debut', '🎤', 'Debut', 'Compitió en su primer evento de la Liga'),
+    ('ev10', '🔟', 'Constante', 'Compitió en 10 eventos en una temporada'),
+    ('ev25', '📅', 'Infaltable', 'Compitió en 25 eventos en una temporada'),
     ('podio', '🥉', 'Al podio', 'Terminó en el podio de un evento'),
     ('campeon', '🏆', 'Campeón', 'Ganó un evento'),
     ('tricampeon', '👑', 'Tricampeón', 'Ganó 3 eventos en una temporada'),
-    ('trotamundos', '🌍', 'Trotamundos', 'Jugó en 3 servidores distintos'),
+    ('trotamundos', '🌍', 'Trotamundos', 'Compitió en 3 servidores distintos'),
     ('racha', '🔥', 'En llamas', 'Llegó arriba de la llave en 3 eventos seguidos'),
     # 🌅 las de la página (aprobadas el 13/10/2026, NOVEDADES 3.05–3.07: «las insignias de los hitos y del día 7»): el día 7
     # de «Tus primeros 7 días» y los hitos de la racha diaria (`RACHA_HITOS` de bot/avisos.js). Las cuenta el objeto
@@ -69,7 +69,7 @@ CATALOGO = (
     ('primera', '🏟️', 'Primera División', 'Llegó a la Primera División'),
     # 💎 el fin de temporada del Ranking ELO (27/10/2026, Dlx: «puntos de tienda e insignia»): la piedra más alta a la
     # que llegó en la temporada, una por piedra. Ver `divisiones.piedra_fin()`
-    ('piedra_hierro', '⛓️', 'Hierro', 'Jugó el Ranking ELO de una temporada: su mejor piedra fue Hierro'),
+    ('piedra_hierro', '⛓️', 'Hierro', 'Compitió en el Ranking ELO de una temporada: su mejor piedra fue Hierro'),
     ('piedra_jade', '🟢', 'Jade', 'Llegó a Jade en el Ranking ELO de una temporada'),
     ('piedra_zafiro', '🔷', 'Zafiro', 'Llegó a Zafiro en el Ranking ELO de una temporada'),
     ('piedra_rubi', '🔴', 'Rubí', 'Llegó a Rubí en el Ranking ELO de una temporada'),
@@ -80,7 +80,7 @@ CATALOGO = (
     ('pluma', '🖋️', 'Pluma', 'Sumó en 3 fechas del Writing Challenge'),
     # 🏟️ las ligas de los servidores (16/10/2026, Dlx: «reconocimiento a estos participantes de las ligas»). Ver
     # `bot/ligas.py`: el invicto sale de rehacer sus batallas en orden; el podio y el campeón, del Salón (✅ Decidir)
-    ('liga', '📋', 'De liga', 'Jugó una liga de los servidores'),
+    ('liga', '📋', 'De liga', 'Compitió en una liga de los servidores'),
     ('invicto', '💎', 'Invicto', 'Llegó a 5 ganadas sin perder ninguna en una liga'),
     ('liga_podio', '🎖️', 'Podio de liga', 'Terminó entre los tres primeros de una liga'),
     ('liga_campeon', '🏅', 'Campeón de liga', 'Ganó una liga de los servidores'),

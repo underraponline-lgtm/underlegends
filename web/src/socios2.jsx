@@ -160,7 +160,7 @@ function ParaTi({ liga, svs, act, mios, ir }) {
   if (!xs.length) return null;
   return (
     <div className="rka-caja sk-pt">
-      <h2 className="rka-h">{mios ? 'Para ti: dónde jugar' : 'Dónde se juega esta semana'}<small>{porTier ? 'los Tier 1' : mios ? 'donde todavía no estás' : 'por sus eventos de 7 días'}</small></h2>
+      <h2 className="rka-h">{mios ? 'Para ti: dónde competir' : 'Dónde se compite esta semana'}<small>{porTier ? 'los Tier 1' : mios ? 'donde todavía no estás' : 'por sus eventos de 7 días'}</small></h2>
       <ul className="sk-pt-l">
         {xs.map(({ s, a, p }) => (
           <li key={s.sv} style={{ '--c': s.color || '#29B298' }}>
@@ -307,7 +307,7 @@ function colsDe(n, lo, hi) {
 // 🔎 LOS FILTROS (02/12/2026, Dlx: «mejor filtrado: tier, país, actividad, qué ofrecen»). Se suman entre sí (y): cada uno
 // achica la lista. Sólo se ofrece el que tiene con qué medirse
 const FILTROS = [
-  ['act', 'Jugaron esta semana', (s, c) => (c.act[s.sv] || 0) > 0],
+  ['act', 'Compitieron esta semana', (s, c) => (c.act[s.sv] || 0) > 0],
   ['prox', 'Con evento anunciado', (s, c) => c.prox.has(s.sv)],
   ['comp', 'Cuentan para el Competitivo', (s) => !!(s.cu && s.cu.c)],
   ['carta', 'Con carta de Servidor', (s) => s.tier === 1 || s.tier === 2],
