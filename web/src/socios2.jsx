@@ -21,9 +21,15 @@
 // Servidor de su mejor (sin carta, su logo en su color), en pestañas por tier. Las piezas de la escena son las `rka-`
 // del Ranking (ranking_a.jsx); lo de Socios, con `sk-`. Lo de más abajo (lo que publican, sumar tu servidor, la Liga en
 // números) no cambió.
+//
+// 🧭 02/12/2026, la revisión de Dlx página por página: la guerra de la semana baja a su propio lugar, debajo de los
+// servidores (arriba queda «Dónde jugar esta semana», que es lo que hace falta para elegir); los 19 socios van en la misma
+// grilla (los que esperan su primer evento ya no quedan aparte, en chico: se leía como que eran 16); el cartel es más
+// ancho y con fondo propio; qué da cada tier, en una tabla de ✓; y la lista se filtra por actividad, por lo que ofrece y
+// por el país de su gente.
 import { useState } from 'react';
-import { limpio, mult, num, siglaDe } from './liga.js';
-import { Algunos, Carta, Compartir, Ico, Sec, enlace } from './piezas.jsx';
+import { PAIS, limpio, mult, num, siglaDe, utc } from './liga.js';
+import { Algunos, Bandera, Carta, Compartir, Ico, Sec, enlace } from './piezas.jsx';
 import { LaLiga } from './medio.jsx';
 import { REDES } from './servidor.jsx';
 import { Miniatura, abrirVideo } from './video.jsx';
@@ -78,12 +84,99 @@ function Mx({ x, ant, sv }) {
   return <span className={'sk-mx ' + cl}>{mult(v)}<small>{a == null ? 'nuevo' : v > a ? '▲ desde ' + mult(a) : v < a ? '▼ desde ' + mult(a) : 'igual'}</small></span>;
 }
 // 🥈 el Tier 2, todo lo del 1 menos «Unirme a los Tier 1» (Dlx, 19/11/2026; `PRESET` de bot/tiers.py), y las ligas del
-// Tier 3 también son duelos desde el mismo día («que sus ligas sí cuenten si son tier 3»)
-const QUE_TIER = (min) => ({
-  1: ['Suma a la Temporada y al Competitivo', 'Sus ligas cuentan como duelos', 'Su carta de Servidor', 'Sale en «Unirme a los Tier 1»'],
-  2: ['Suma a la Temporada y al Competitivo', 'Sus ligas cuentan como duelos', 'Su carta de Servidor'],
-  3: [sumaTx(min), 'Sus ligas cuentan como duelos', 'No cuenta para el Competitivo'],
-});
+// Tier 3 también son duelos desde el mismo día («que sus ligas sí cuenten si son tier 3»).
+// ✅ EN UNA TABLA (02/12/2026, Dlx: «la info de Tier 1 / Tier 2… se ve fea»): eran tres renglones de frases cortadas con
+// «·». Una fila por cosa y una columna por tier se lee de un vistazo. `true` ✓, `false` ✕, un texto cuando es «sí, pero»
+const QUE_TIER = (min) => [
+  ['Suma a la Temporada', { 1: true, 2: true, 3: min ? 'eventos de ' + min + ' o más' : true }],
+  ['Cuenta para el Competitivo', { 1: true, 2: true, 3: false }],
+  ['Sus ligas cuentan como duelos', { 1: true, 2: true, 3: true }],
+  ['Su carta de Servidor', { 1: true, 2: true, 3: false }],
+  ['Sale en «Unirme a los Tier 1»', { 1: true, 2: false, 3: false }],
+  ['Calendario, campana, Publicaciones y su página', { 1: true, 2: true, 3: true }],
+];
+function TierTabla({ tiers, sel, min }) {
+  if (!tiers.length) return null;
+  return (
+    <div className="sk-mt-w">
+      <table className="sk-mt">
+        <caption>Qué da cada tier</caption>
+        <thead><tr><th scope="col"><span className="sk-mt-oc">Qué da</span></th>{tiers.map((t) => <th key={t} scope="col" className={sel === t ? 'on' : ''}><TierChip s={{ tier: t }} /></th>)}</tr></thead>
+        <tbody>
+          {QUE_TIER(min).map(([tx, v]) => (
+            <tr key={tx}>
+              <th scope="row">{tx}</th>
+              {tiers.map((t) => (
+                <td key={t} className={(sel === t ? 'on ' : '') + (v[t] === false ? 'no' : 'si')}>
+                  {v[t] === true ? <span aria-label="Sí">✓</span> : v[t] === false ? <span aria-label="No">✕</span> : <small>✓ {v[t]}</small>}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+// 📈 EVENTOS DE LOS ÚLTIMOS 7 DÍAS POR SERVIDOR: `actividad.dias` del payload (`_actividad()` de bot/subir_web.py, 14 días,
+// el último es hoy). Sin el dato, vacío: nadie se recomienda por actividad
+function actividadDe(liga) {
+  const out = {};
+  (((liga.d.actividad || {}).dias) || []).slice(-7).forEach(([, o]) => Object.entries(o || {}).forEach(([sv, n]) => { out[sv] = (out[sv] || 0) + (Number(n) || 0); }));
+  return out;
+}
+// 🏠 los servidores donde está quien mira, medidos contra Discord (`svs` de /api/cuenta, ver `quienSoy()` de cuenta.js).
+// `null` si no se sabe (sin cuenta, o una cuenta de antes de que lo guardara): ahí no se dice «donde no estás»
+function misSvs(liga) {
+  const dc = typeof window !== 'undefined' ? window.DC : null;
+  if (!dc || !Array.isArray(dc.svs) || !dc.svs.length) return null;
+  const m = new Set();
+  dc.svs.forEach((x) => { const X = String(x || '').toUpperCase(); m.add(X); const s = liga.svs[X]; if (s && s.sigla) m.add(String(s.sigla).toUpperCase()); });
+  return m;
+}
+const estoyEn = (mios, s) => !!mios && (mios.has(String(s.sv).toUpperCase()) || mios.has(String(s.sigla || '').toUpperCase()));
+// 🌎 el país de su gente: de las filas de la temporada (las 200 del lobby), cuántos de cada país juegan en cada servidor.
+// No es «el país del servidor» (eso no está en ningún lado): es dónde está su gente que más compite
+function paisesDe(liga) {
+  const out = {};
+  (liga.d.tabla || []).forEach((f) => { if (f && f.sv && f.cc) { const o = out[f.sv] || (out[f.sv] = {}); o[f.cc] = (o[f.cc] || 0) + 1; } });
+  return out;
+}
+
+// ── ⭐ DÓNDE JUGAR ESTA SEMANA (02/12/2026, Dlx: «arriba, recomendar a qué servidores unirse»): los más activos —eventos de
+// los últimos 7 días y los anunciados para los próximos 7—, y si se sabe dónde estás, sólo donde todavía no. Sin
+// actividad en ninguno, los Tier 1 por puntos ──
+function ParaTi({ liga, svs, act, mios, ir }) {
+  const sem = liga.ahora + 7 * 86400000;
+  const luego = liga.luego();
+  const proxDe = (sv) => luego.filter((e) => e.sv === sv && !e.sin_hora && utc(liga.cuandoDe(e)) < sem);
+  const base = svs.filter((s) => !estoyEn(mios, s));
+  let xs = base.map((s) => ({ s, a: act[s.sv] || 0, p: proxDe(s.sv) })).map((x) => Object.assign(x, { v: x.a * 2 + x.p.length * 3 }))
+    .filter((x) => x.v > 0).sort((a, b) => (b.v - a.v) || ((b.s.pts || 0) - (a.s.pts || 0)));
+  const porTier = !xs.length;
+  if (porTier) xs = base.filter((s) => s.tier === 1).map((s) => ({ s, a: 0, p: [] }));
+  xs = xs.slice(0, 4);
+  if (!xs.length) return null;
+  return (
+    <div className="rka-caja sk-pt">
+      <h2 className="rka-h">{mios ? 'Para ti: dónde jugar' : 'Dónde se juega esta semana'}<small>{porTier ? 'los Tier 1' : mios ? 'donde todavía no estás' : 'por sus eventos de 7 días'}</small></h2>
+      <ul className="sk-pt-l">
+        {xs.map(({ s, a, p }) => (
+          <li key={s.sv} style={{ '--c': s.color || '#29B298' }}>
+            <button type="button" className="sk-pt-a" onClick={() => ir(s.sv)} aria-label={'Ver el cartel de ' + (s.nombre || s.sv)}>
+              <img alt="" src={liga.logo(s.sv)} />
+              <span><b>{s.nombre || s.sv}</b>
+                <small>{[s.tier ? 'Tier ' + s.tier : '', a ? a + (a === 1 ? ' evento' : ' eventos') + ' en 7 días' : '', p.length ? 'el próximo, ' + liga.dia(liga.cuandoDe(p[0])) : '',
+                  !a && !p.length ? num(s.n) + ' raperos en la ' + liga.temp : ''].filter(Boolean).join(' · ')}</small></span>
+            </button>
+            {s.invita ? <a className="btn verde chico sk-pt-e" href={s.invita} target="_blank" rel="noopener noreferrer">Entrar ↗</a> : null}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 // ── ⚔️ LA GUERRA DE ESTA SEMANA: los pares (`mult.guerra.pares`), cada lado con su multiplicador, y quién ganó la pasada
 // con sus puntos por rapero (`mult.ant.guerra`: `gana` y `ppp`). Cada lado lleva a su cartel ──
@@ -122,11 +215,11 @@ function Guerra({ liga, mm, ant, ir }) {
 }
 
 // ── 📊 la tabla de servidores, en barras por puntos de la temporada: cada barra lleva a su cartel (hacía eso el muro) ──
-function TablaSv({ liga, activos, ir }) {
+function TablaSv({ liga, activos, esperan, ir }) {
   if (!activos.length) return null;
   const max = Math.max(1, ...activos.map((s) => s.pts || 0));
   return (
-    <div className="rka-caja">
+    <div className="rka-caja sk-tabla">
       <h2 className="rka-h">La tabla de servidores<small>por puntos de la {liga.temp}</small></h2>
       <ol className="sk-barras">
         {activos.map((s, i) => (
@@ -139,6 +232,13 @@ function TablaSv({ liga, activos, ir }) {
           </li>
         ))}
       </ol>
+      {/* y los que todavía no jugaron, abajo con su logo: sin esto la tabla decía 16 y los socios son 19 (02/12/2026) */}
+      {esperan.length ? (
+        <p className="sk-bar-esp">
+          <span>{esperan.length === 1 ? 'Espera su primer evento' : 'Esperan su primer evento'}</span>
+          {esperan.map((s) => <button key={s.sv} type="button" onClick={() => ir(s.sv)} aria-label={s.nombre || s.sv}><img alt="" src={liga.logo(s.sv)} />{siglaDe(s.sv)}</button>)}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -158,15 +258,22 @@ function Cartel({ liga, s, x }) {
   const nombre = s.nombre || s.sv;
   const activo = !!(s.n || s.pts);
   return (
-    <li className="sk-ct" id={idDe(s.sv)} style={{ '--c': s.color || '#29B298' }}>
-      <a className="sk-af" href={href} aria-label={'La página de ' + nombre}>
-        {conCarta ? <span className="sk-ct-cw"><Carta liga={liga} k={mejor.k} cual="servidor" cls="sk-ct-carta" abre={false} /></span>
-          : <img className="sk-ct-lg" alt="" src={liga.logo(s.sv, true)} />}
+    <li className={'sk-ct' + (activo ? '' : ' esp')} id={idDe(s.sv)} style={{ '--c': s.color || '#29B298' }}>
+      {/* 🖼️ LA PORTADA, MÁS ANCHA Y CON FONDO (02/12/2026, Dlx: «mejor un fondo propio, o “Esperando su primer evento”
+          cuando no hay nada, en una forma más rectangular»): su banner si tiene, si no su color en degradé con una trama
+          y su logo grande de marca de agua; encima, su logo y la carta de Servidor de su mejor */}
+      <a className={'sk-af' + (conCarta ? ' con-carta' : '')} href={href} aria-label={'La página de ' + nombre}>
+        <span className="sk-af-f" aria-hidden="true">
+          {s.banner ? <img className="sk-af-bn" alt="" src={s.banner} loading="lazy" /> : <img className="sk-af-mg" alt="" src={liga.logo(s.sv, true)} loading="lazy" />}
+        </span>
+        <img className="sk-ct-lg" alt="" src={liga.logo(s.sv, true)} />
+        {conCarta ? <span className="sk-ct-cw"><Carta liga={liga} k={mejor.k} cual="servidor" cls="sk-ct-carta" abre={false} /></span> : null}
+        {activo ? null : <span className="sk-af-esp">Esperando su primer evento</span>}
         <span className="sk-ct-t"><TierChip s={s} /></span>
         <span className="sk-ct-x">{mult(x || 1)}</span>
       </a>
       <a className="sk-ct-n" href={href}>{nombre}</a>
-      <small className="sk-ct-s">{siglaDe(s.sv)}{s.tag ? ' · ' + String(s.tag).toUpperCase() : ''}{mejor ? ' · su mejor, ' + limpio(mejor.n) : activo ? '' : ' · esperando su primer evento'}</small>
+      <small className="sk-ct-s">{siglaDe(s.sv)}{s.tag ? ' · ' + String(s.tag).toUpperCase() : ''}{mejor ? ' · su mejor, ' + limpio(mejor.n) : ''}</small>
       <dl className="sk-ct-num">
         <div><dt>Raperos</dt><dd>{corto(s.n)}</dd></div>
         <div><dt>Puntos</dt><dd>{corto(s.pts)}</dd></div>
@@ -189,28 +296,54 @@ function Cartel({ liga, s, x }) {
   );
 }
 
-// cuántas columnas en la compu: de 5 a 7, la que deja menos lugares vacíos en la última fila (con 14, dos de 7)
-function colsDe(n) {
-  let mejor = 7; let hueco = 99;
-  for (let c = 7; c >= 5; c -= 1) { const h = Math.ceil(n / c) * c - n; if (h < hueco) { hueco = h; mejor = c; } }
+// cuántas columnas: entre `lo` y `hi`, la que deja menos lugares vacíos en la última fila. Dos juegos, porque desde el
+// cartel ancho (02/12/2026) entran 4 o 5 a ~1333 y 5 o 6 desde ~1600
+function colsDe(n, lo, hi) {
+  let mejor = hi; let hueco = 99;
+  for (let c = hi; c >= lo; c -= 1) { const h = Math.ceil(n / c) * c - n; if (h < hueco) { hueco = h; mejor = c; } }
   return mejor;
 }
 
-// ── la cartelera, en pestañas: Todos, uno por tier y los que esperan su primer evento. Arriba, qué cuenta cada tier ──
-function Cartelera({ liga, svs, esperan, tab, setTab }) {
+// 🔎 LOS FILTROS (02/12/2026, Dlx: «mejor filtrado: tier, país, actividad, qué ofrecen»). Se suman entre sí (y): cada uno
+// achica la lista. Sólo se ofrece el que tiene con qué medirse
+const FILTROS = [
+  ['act', 'Jugaron esta semana', (s, c) => (c.act[s.sv] || 0) > 0],
+  ['prox', 'Con evento anunciado', (s, c) => c.prox.has(s.sv)],
+  ['comp', 'Cuentan para el Competitivo', (s) => !!(s.cu && s.cu.c)],
+  ['carta', 'Con carta de Servidor', (s) => s.tier === 1 || s.tier === 2],
+  ['redes', 'Con redes', (s) => (s.redes || []).length > 0],
+  ['nuevo', 'Donde no estás', (s, c) => !!c.mios && !estoyEn(c.mios, s)],
+];
+const ORDEN = [['pts', 'Puntos de la temporada', (s) => s.pts || 0], ['act', 'Más activos esta semana', (s, c) => (c.act[s.sv] || 0) * 1e12 + (s.pts || 0)],
+  ['n', 'Más raperos', (s) => s.n || 0], ['miembros', 'Más miembros en Discord', (s) => s.miembros || 0], ['x', 'Multiplicador de la semana', (s, c) => (c.mm[s.sv] || 1) * 1e12 + (s.pts || 0)]];
+
+// ── la cartelera, en pestañas: Todos, uno por tier y los que esperan su primer evento. Arriba, qué da cada tier y los
+// filtros. TODOS EN LA MISMA GRILLA (02/12/2026): los que esperan iban aparte y en chico, y Dlx contaba 16 socios de 19 ──
+function Cartelera({ liga, svs, esperan, tab, setTab, act, mios }) {
   const mm = (liga.d.mult || {}).sv || {};
+  const [fs, setFs] = useState([]);
+  const [pais, setPais] = useState('');
+  const [orden, setOrden] = useState('pts');
   const tiers = [1, 2, 3].filter((t) => svs.some((s) => s.tier === t));
   const tabs = [['todos', 'Todos', svs.length], ...tiers.map((t) => ['t' + t, 'Tier ' + t, svs.filter((s) => s.tier === t).length])];
   if (esperan.length) tabs.push(['esp', 'Esperando', esperan.length]);
   const t = tabs.some((x) => x[0] === tab) ? tab : 'todos';
-  const xs = t === 'todos' ? svs : t === 'esp' ? esperan : svs.filter((s) => 't' + s.tier === t);
-  // 🧩 (revisión 21/11/2026) en «Todos», los que esperan su primer evento van aparte, en carteles chicos y a lo ancho: con
-  // los 16 en seis columnas quedaban 6, 6 y 4, y un hueco de dos carteles (~470×600) al final
-  const aparte = t === 'todos' && xs.length - esperan.length >= 5 ? xs.filter((s) => esperan.includes(s)) : [];
-  const ys = aparte.length ? xs.filter((s) => !aparte.includes(s)) : xs;
+  const ctx = { act, mm, mios, prox: new Set(liga.luego().map((e) => e.sv)) };
+  const filtros = FILTROS.filter(([id, , f]) => (id === 'nuevo' ? !!mios : svs.some((s) => f(s, ctx)) && !svs.every((s) => f(s, ctx))));
+  const PS = paisesDe(liga);
+  const paises = [...new Set(svs.flatMap((s) => Object.keys(PS[s.sv] || {})))].filter((cc) => PAIS[cc])
+    .sort((a, b) => PAIS[a].localeCompare(PAIS[b], 'es'));
+  const pz = paises.includes(pais) ? pais : '';
+  const activos = fs.filter((id) => filtros.some((f) => f[0] === id));
+  const val = (ORDEN.find((o) => o[0] === orden) || ORDEN[0])[2];
+  const xs = (t === 'todos' ? svs : t === 'esp' ? esperan : svs.filter((s) => 't' + s.tier === t))
+    .filter((s) => activos.every((id) => FILTROS.find((f) => f[0] === id)[2](s, ctx)))
+    .filter((s) => !pz || (PS[s.sv] || {})[pz])
+    .slice().sort((a, b) => val(b, ctx) - val(a, ctx));
   const min = (svs.find((s) => s.cu && s.cu.min) || { cu: {} }).cu.min;
-  const QUE = QUE_TIER(min);
-  const leg = t === 'todos' || t === 'esp' ? tiers : tiers.filter((n) => 't' + n === t);
+  const sel = /^t\d$/.test(t) ? Number(t.slice(1)) : 0;
+  const toca = (id) => setFs((v) => (v.includes(id) ? v.filter((x) => x !== id) : v.concat(id)));
+  const hay = activos.length || pz;
   return (
     <>
       {tabs.length > 1 ? (
@@ -220,23 +353,40 @@ function Cartelera({ liga, svs, esperan, tab, setTab }) {
           ))}
         </div>
       ) : null}
-      {/* 🏅 qué cuenta cada tier (Dlx, 13/11/2026: «especificar qué TIER son cada socio y ver qué significa eso»). Lo de
-          cada servidor —que Dlx puede cambiar en el Dashboard— va en su cartel */}
-      {leg.length ? (
-        <dl className="sk-tleg">
-          {leg.map((n) => <div key={n}><dt><TierChip s={{ tier: n }} /></dt><dd>{QUE[n].join(' · ')}</dd></div>)}
-        </dl>
-      ) : null}
-      <ul className="sk-cart" style={{ '--cols': colsDe(ys.length) }}>
-        {ys.map((s) => <Cartel key={s.sv} liga={liga} s={s} x={mm[s.sv]} />)}
-      </ul>
-      {aparte.length ? (
-        <>
-          <h3 className="sk-st sk-esp-t">Esperando su primer evento</h3>
-          <ul className="sk-cart chicos">{aparte.map((s) => <Cartel key={s.sv} liga={liga} s={s} x={mm[s.sv]} />)}</ul>
-        </>
-      ) : null}
-      <p className="sk-tleg-p">Y todos, sea cual sea su tier: sus eventos en el calendario, la campana y Publicaciones, su página y sus ligas.</p>
+      {/* 🏅 qué da cada tier (Dlx, 13/11/2026: «especificar qué TIER son cada socio y ver qué significa eso»), en tabla
+          desde el 02/12. Lo de cada servidor —que Dlx puede cambiar en el Dashboard— va en su cartel */}
+      <TierTabla tiers={tiers} sel={sel} min={min} />
+      <div className="sk-fil">
+        {filtros.length ? (
+          <div className="sk-fil-c" role="group" aria-label="Filtrar servidores">
+            {filtros.map(([id, tx]) => <button key={id} type="button" aria-pressed={activos.includes(id)} className={activos.includes(id) ? 'on' : ''} onClick={() => toca(id)}>{tx}</button>)}
+          </div>
+        ) : null}
+        <div className="sk-fil-s">
+          {paises.length > 1 ? (
+            <label>Con gente de
+              <select className="cw-sel" value={pz} onChange={(e) => setPais(e.target.value)}>
+                <option value="">Cualquier país</option>
+                {paises.map((cc) => <option key={cc} value={cc}>{PAIS[cc]}</option>)}
+              </select>
+            </label>
+          ) : null}
+          <label>Ordenar
+            <select className="cw-sel" value={orden} onChange={(e) => setOrden(e.target.value)}>
+              {ORDEN.map(([id, tx]) => <option key={id} value={id}>{tx}</option>)}
+            </select>
+          </label>
+          {pz ? <Bandera cc={pz} cls="sk-fil-b" /> : null}
+        </div>
+      </div>
+      {xs.length ? (
+        <ul className="sk-cart" style={{ '--cols': colsDe(xs.length, 4, 5), '--cols-xl': colsDe(xs.length, 5, 6) }}>
+          {xs.map((s) => <Cartel key={s.sv} liga={liga} s={s} x={mm[s.sv]} />)}
+        </ul>
+      ) : (
+        <p className="sk-fil-0">Ningún servidor con eso.{hay ? <> <button type="button" className="te-link" onClick={() => { setFs([]); setPais(''); }}>Quitar los filtros</button></> : null}</p>
+      )}
+      {pz ? <p className="sk-tleg-p">«Con gente de»: los que tienen gente de ese país entre los 200 primeros de la temporada.</p> : null}
     </>
   );
 }
@@ -305,9 +455,14 @@ export function Socios({ liga }) {
   const mm = M.sv || {};
   const ant = antDe(M);
   const [tab, setTab] = useState('todos');
+  // 🔁 ir a un cartel también saca los filtros (la cartelera se arma de nuevo): el que se busca tiene que estar
+  const [vuelta, setVuelta] = useState(0);
+  const act = actividadDe(liga);
+  const mios = misSvs(liga);
   // a un cartel: con «Todos» puesto, que el que se busca esté en la lista; y recién después de dibujarla, bajar
   const ir = (sv) => {
     setTab('todos');
+    setVuelta((v) => v + 1);
     requestAnimationFrame(() => requestAnimationFrame(() => irA(idDe(sv))));
   };
   // la franja: cuatro números con su porqué (las piezas de la llave, como el Ranking)
@@ -324,7 +479,8 @@ export function Socios({ liga }) {
   ].filter(Boolean);
   const guerra = <Guerra liga={liga} mm={M} ant={ant} ir={ir} />;
   const hayGuerra = ((M.guerra || {}).pares || []).some((p) => p && liga.svs[p[0]] && liga.svs[p[1]]);
-  const tabla = <TablaSv liga={liga} activos={activos} ir={ir} />;
+  const tabla = <TablaSv liga={liga} activos={activos} esperan={esperan} ir={ir} />;
+  const paraTi = <ParaTi liga={liga} svs={svs} act={act} mios={mios} ir={ir} />;
   // 🤝 unirte a los Tier 1 con un toque, eligiendo a cuáles (13/11/2026, ver unirse.jsx): sin la cañería, ni la caja
   const t1 = tier1De(liga);
   const unirme = t1.length && typeof window !== 'undefined' && typeof window.unirmeTier1 === 'function' ? (
@@ -354,17 +510,27 @@ export function Socios({ liga }) {
             </div>
           </div>
           <Franja items={franja} />
-          {/* sin guerra esta semana, la tabla pasa a la izquierda y la columna queda para unirse */}
-          <div className={'rka-dos' + (hayGuerra || unirme ? '' : ' sk-solo')}>
-            <div className="rka-izq">{hayGuerra ? guerra : tabla}</div>
-            {hayGuerra || unirme ? <div className="rka-rail">{hayGuerra ? tabla : null}{unirme}</div> : null}
+          {/* ⭐ arriba, dónde jugar (02/12/2026); la guerra bajó a su propio lugar, debajo de los servidores. Sin nada que
+              recomendar, la tabla pasa a la izquierda y la columna queda para unirse */}
+          <div className={'rka-dos' + (unirme ? '' : ' sk-solo')}>
+            <div className="rka-izq">{paraTi}</div>
+            {unirme ? <div className="rka-rail">{unirme}</div> : null}
           </div>
+          {tabla}
         </section>
       </div>
       <Sec id="sk-servidores" titulo="Los servidores" extra="rka-papel sk-papel"
         bajada={'Un cartel por servidor, con la carta de Servidor de su mejor rapero; sin carta todavía, su logo. En orden por los puntos que hizo su gente en la ' + liga.temp + '.'}>
-        <Cartelera liga={liga} svs={svs} esperan={esperan} tab={tab} setTab={setTab} />
+        <Cartelera key={vuelta} liga={liga} svs={svs} esperan={esperan} tab={tab} setTab={setTab} act={act} mios={mios} />
       </Sec>
+      {/* ⚔️ LA GUERRA DE LA SEMANA, EN SU LUGAR (02/12/2026, Dlx: «¿hace falta mostrarla ahí?»). Arriba ocupaba la mitad
+          de la portada con nueve pares; para quien llega a Socios lo primero es qué servidores hay y dónde jugar. Acá
+          sigue entera, en su escena, y cada lado lleva a su cartel */}
+      {hayGuerra ? (
+        <div className="escena sk-esc2" style={{ '--mo-c': '#E41373', '--mo-o': 0.85, '--mo-c2': '#29B298' }}>
+          <section className="sk-cab rka sk-guerra-sec" id="sk-guerra">{guerra}</section>
+        </div>
+      ) : null}
       <Publican liga={liga} svs={svs} />
       {pat.length ? (
         <Sec id="sk-pat" titulo="Patrocinadores">

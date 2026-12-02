@@ -20,7 +20,7 @@ import { limpio, norm, num } from './liga.js';
 import { Bandera, Cara, ConMas, Vacio, accion, usePerfiles } from './piezas.jsx';
 import { CrewCirculo } from './arriba.jsx';
 import { escudoDe, tinta } from './escudo.jsx';
-import { accionCrew, armarCrews as armar, cierreCrews, errorCrew, faltaCierre, pedirCrews, pedirMia, useCrews } from './crews.js';
+import { accionCrew, armarCrews as armar, cierreCrews, errorCrew, faltaCierre, pedirCrews, pedirMia, ptsSemana, useCrews } from './crews.js';
 import { Anillo, CrearCrew, EntrarDeNuevo, TierChip, consejosCrew } from './crewpanel.jsx';
 import CSS_PAGINA from './css/crews.css?inline';
 import { usarCss } from './css.js';
@@ -58,6 +58,10 @@ export function CrewsPagina({ liga, dc, qs }) {
   const [q, setQ] = useState('');
   const [selId, setSel] = useState(null);
   const [como, setComo] = useState(false);
+  // 🗂️ TRES VISTAS (02/12/2026, Dlx: «la página de crews está bien, pero tendría que haber más opciones: ranking de crews,
+  // “Tu crew”…»): Explorar (lo de siempre), el Ranking de las crews y Tu crew, sin salir de la página. `?ver=ranking` o
+  // `?ver=tu` la abren ahí
+  const [vista, setVista] = useState(() => { const m = /(?:^|&)ver=(ranking|tu)(?:&|$)/.exec(qs || ''); return m ? m[1] : 'explorar'; });
   const T = liga.d.crews_tiers && liga.d.crews_tiers.nombres ? liga.d.crews_tiers : null;
   // 🧑 la fila entera de quien está más allá de los 200 (18/11/2026): `armar` la toma de /api/perfiles, pero en una carga
   // en frío de Crews nadie lo bajaba ni rearmaba la lista al llegar —faltaban banderas, «De tu servidor/país» y salía
@@ -68,7 +72,9 @@ export function CrewsPagina({ liga, dc, qs }) {
   // «Te aceptan» prendido para quien busca crew (como «sólo clanes a los que puedo entrar» de Clash of Clans)
   const fil = filElegido !== null ? filElegido : dc && mia && mia.de && !mia.crew ? 'lugar' : '';
   const nq = norm(q).trim();
-  const lista = xs.filter((x) => !x.mia)
+  // 🟩 TU CREW TAMBIÉN EN LA LISTA (02/12/2026, Dlx: «mi crew no aparece en la lista, sólo arriba»): en su lugar del
+  // orden, pintada (`.mia`). Antes se sacaba porque ya estaba en la franja de arriba
+  const lista = xs
     .filter((x) => !nq || norm(x.c.nombre).includes(nq) || norm(x.c.sigla || '').includes(nq))
     .filter((x) => (fil === 'lugar' ? x.puede : fil === 'abiertas' ? x.c.entrada === 'abierta' && !x.llena : fil === 'activas' ? x.act >= 2
       : fil === 'conozco' ? x.conozco.length > 0 : fil === 'servidor' ? x.deMiSv > 0 : fil === 'pais' ? x.deMiPais > 0
@@ -92,7 +98,10 @@ export function CrewsPagina({ liga, dc, qs }) {
     .sort((a, b) => (b.reco - a.reco) || (b.pts - a.pts)).slice(0, 8) : [];
   // 🙋 «SER EL 2.º»: de las 29 crews, 16 tenían una sola persona y en 12 su fundador jugó esa semana. Gente activa, sola
   const solas = sinCrew ? xs.filter((x) => !x.mia && x.ks.length === 1 && x.act >= 2 && (x.puede || !dc)).sort((a, b) => b.reco - a.reco).slice(0, 10) : [];
-  const fundar = () => { setAbierto(true); setTimeout(() => irA('crw-tu'), 30); };
+  const fundar = () => { setVista('explorar'); setAbierto(true); setTimeout(() => irA('crw-tu'), 30); };
+  // «Encontrar mi crew»: a la lista, con «Te aceptan» si hay cuenta
+  const buscar = () => { setVista('explorar'); if (dc && mia && mia.de) setFil('lugar'); setTimeout(() => irA(reco.length ? 'crw-mazo' : 'crw-buscar'), 30); };
+  const promo = sinCrew && !abierto ? <PromoCrew xs={xs} T={T} dc={dc} mia={mia} miaNo={miaNo} todas={todas} fundar={fundar} buscar={buscar} /> : null;
   // 👆 la vista previa: la que tocaste, o la primera de la lista
   const sel = lista.find((x) => x.c.id === selId) || lista[0] || null;
   const cierre = cierreCrews(liga);
@@ -112,7 +121,8 @@ export function CrewsPagina({ liga, dc, qs }) {
                 : mia && !mia.de ? <a className="btn verde" href="#/cuenta/verificar">Verificarme para fundar o entrar</a>
                   : puedeFundar ? <button type="button" className="btn verde" onClick={fundar}>Fundar una crew · {num((mia && mia.precio) ?? 2500)} Puntos</button> : null}
               {buscando && reco.length ? <button type="button" className="btn osc" onClick={() => irA('crw-mazo')}>⚡ Encontrar mi crew</button> : null}
-              <a className="btn osc" href="#/ranking/crews">Ranking de crews</a>
+              {/* 🏆 abre la vista Ranking de esta misma página (02/12/2026); la del Ranking general sigue en #/ranking/crews */}
+              <button type="button" className="btn osc" onClick={() => { setVista('ranking'); setTimeout(() => irA('crv-vistas'), 30); }}>Ranking de crews</button>
             </div>
           </div>
           {/* 🕐 «(hora del este)» (18/11/2026): la hora no pasa por la zona de Ajustes, y sin decirlo se leía como la tuya */}
@@ -120,14 +130,28 @@ export function CrewsPagina({ liga, dc, qs }) {
         </section>
       </div>
       <div className="crw-main2">
+        <nav className="crv-vistas" id="crv-vistas" aria-label="Qué ver de las crews">
+          {[['explorar', 'Explorar'], ['ranking', 'Ranking'], ['tu', 'Tu crew']].map(([id, tx]) => (
+            <button key={id} type="button" className={vista === id ? 'on' : ''} aria-pressed={vista === id} onClick={() => setVista(id)}>
+              {tx}{id === 'tu' && mias ? <small>{mias.c.sigla || limpio(mias.c.nombre)}</small> : null}</button>
+          ))}
+        </nav>
+        {vista === 'ranking' ? <RankingCrews liga={liga} xs={xs} T={T} todas={todas} todasNo={todasNo} />
+          : vista === 'tu' ? (mias ? <VistaTuCrew liga={liga} x={mias} xs={xs} T={T} mia={mia} />
+            : <>
+              <TuCrew liga={liga} dc={dc} mia={mia} miaNo={miaNo} x={mias} xs={xs} T={T} armar={abierto} setArmar={setAbierto} />
+              {promo}
+            </>)
+            : <>
         <TuCrew liga={liga} dc={dc} mia={mia} miaNo={miaNo} x={mias} xs={xs} T={T} armar={abierto} setArmar={setAbierto} />
+        {promo}
         {reco.length ? (
           <section className="crw-sec" id="crw-mazo" aria-labelledby="crw-mazo-h">
             <div className="crw-tit"><h2 id="crw-mazo-h">Para ti</h2><small>{buscando ? 'Desliza. La que te guste: «Unirme» y estás adentro.' : 'Las crews más vivas de la semana.'}</small></div>
             <ul className="crw-mazo">{reco.map((x) => <li key={x.c.id}><CartaCrew liga={liga} x={x} T={T} dc={dc} mia={mia} /></li>)}</ul>
           </section>
         ) : null}
-        <section className="crw-sec" aria-labelledby="crw-todas">
+        <section className="crw-sec" id="crw-buscar" aria-labelledby="crw-todas">
           <div className="crw-tit"><h2 id="crw-todas">Buscar una crew</h2><small>{num(lista.length)} {lista.length === 1 ? 'crew' : 'crews'} · tocas una y la ves al costado</small></div>
           <div className="crw-busca" data-tuto="crw-todas">
             <input type="search" className="cw-busca" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Busca una crew por nombre o sigla"
@@ -147,7 +171,7 @@ export function CrewsPagina({ liga, dc, qs }) {
             : lista.length ? (
               <div className="crw-busqueda">
                 <ul className="crw-filas">{lista.map((x) => (
-                  <li key={x.c.id} className={sel && sel.c.id === x.c.id ? 'on' : ''}>
+                  <li key={x.c.id} className={(sel && sel.c.id === x.c.id ? 'on' : '') + (x.mia ? ' mia' : '')}>
                     <FilaCrew liga={liga} x={x} T={T} dc={dc} mia={mia} onVer={() => setSel(x.c.id)} />
                     {/* 📱 en el celular, la vista previa se abre debajo de la que tocaste */}
                     {sel && sel.c.id === x.c.id && selId ? <div className="crw-prev-cel"><Ficha liga={liga} x={x} T={T} dc={dc} mia={mia} /></div> : null}
@@ -182,6 +206,7 @@ export function CrewsPagina({ liga, dc, qs }) {
           </div>
         </div>
         {como ? <div className="crw-dos crw-como-dos"><Tiers T={T} xs={xs} /><ComoFunciona todas={todas} T={T} /></div> : null}
+            </>}
       </div>
     </>
   );
@@ -239,7 +264,7 @@ function FilaCrew({ liga, x, T, dc, mia, onVer }) {
     <div className={'crw-fila' + (x.invitado ? ' inv' : '')}>
       <button type="button" className="sin-boton crw-fila-a" onClick={onVer} aria-label={'Ver ' + limpio(c.nombre) + ' al costado'}>
         <CrewCirculo c={{ logo: x.logo, crew: c.nombre }} cls="crw-logo" />
-        <span className="crw-n"><b>{limpio(c.nombre)}</b><small>{c.sigla ? '[' + c.sigla + '] · ' : ''}{e}{x.nueva && x.ks.length < 5 ? ' · nueva' : ''}</small></span>
+        <span className="crw-n"><b>{limpio(c.nombre)}{x.mia ? <em className="crv-tuya">Tu crew</em> : null}</b><small>{c.sigla ? '[' + c.sigla + '] · ' : ''}{e}{x.nueva && x.ks.length < 5 ? ' · nueva' : ''}</small></span>
       </button>
       <TierChip n={x.tier} T={T} chico />
       <span className="crw-fila-d"><b>{x.ks.length}</b>/{x.max}<small>gente</small></span>
@@ -484,6 +509,172 @@ function ComoFunciona({ todas, T }) {
         <li><b>Cambiarse</b>: si te invitan estando en otra, puedes cambiarte; después esperas 7 días para moverte de nuevo.</li>
         {T ? <li><b>Los tiers</b>: de {T.nombres[0]} a {T.nombres[T.nombres.length - 1]}, cada lunes por lo que compitió la crew.</li> : null}
       </ul>
+    </section>
+  );
+}
+
+/**
+ * 📣 «CREA TU CREW O ÚNETE» (02/12/2026, Dlx: «promocionar más las crews»): para quien todavía no tiene una, arriba de la
+ * lista y en «Tu crew». Lo que dice sale de los datos —cuántas te aceptan, los tiers, el cofre— y el botón es el que le
+ * sirve a cada uno: entrar con Discord, verificarse o fundar, y siempre buscar.
+ */
+function PromoCrew({ xs, T, dc, mia, miaNo, todas, fundar, buscar }) {
+  const vivas = xs.filter((x) => x.ks.length);
+  if (!vivas.length) return null;
+  const teAceptan = dc && mia && mia.de ? xs.filter((x) => x.puede && !x.mia).length : 0;
+  const abiertas = xs.filter((x) => x.c.entrada === 'abierta' && !x.llena).length;
+  const C = T && T.cofre;
+  const precio = (mia && mia.precio) ?? (todas && todas.precio) ?? 2500;
+  const puntos = [
+    teAceptan ? [teAceptan === 1 ? '1 crew te acepta hoy' : teAceptan + ' crews te aceptan hoy', 'entras con un toque o con un pedido'] :
+      abiertas ? [abiertas === 1 ? '1 crew abierta' : abiertas + ' crews abiertas', 'entra quien quiera, en un toque'] : null,
+    T ? ['Suben de tier cada lunes', 'de ' + T.nombres[0] + ' a ' + T.nombres[T.nombres.length - 1] + ', por lo que compite su gente'] : null,
+    C && C.pdt ? ['El cofre de la semana', 'si compite la mitad: ' + num(C.pdt) + ' Puntos de Tienda a cada uno que compitió' + (C.top ? ' y ' + num(C.top) + ' al que más sumó' : '')] : null,
+    ['Su sigla en tu apodo', 'el bot puede ponerla en tu nombre de Discord'],
+  ].filter(Boolean);
+  const puedeFundar = dc && mia && mia.de && !mia.crew;
+  return (
+    <section className="crv-promo" aria-labelledby="crv-promo-h">
+      <div className="crv-promo-t">
+        <small>{num(vivas.length)} crews · {num(xs.reduce((a, x) => a + x.ks.length, 0))} raperos</small>
+        <h2 id="crv-promo-h">Compite en crew</h2>
+        <p>Arma la tuya con tu gente o súmate a una. Lo que compite cada uno suma para la crew: sube de tier y abre el cofre de la semana.</p>
+        <div className="crv-promo-b">
+          {!dc || (!mia && miaNo) ? <button type="button" className="btn verde" onClick={accion.entrar}>{dc ? 'Entrar de nuevo con Discord' : 'Entrar con Discord'}</button>
+            : mia && !mia.de ? <a className="btn verde" href="#/cuenta/verificar">Verificarme para entrar</a>
+              : puedeFundar ? <button type="button" className="btn verde" onClick={fundar}>Crear mi crew · {num(precio)} Puntos</button> : null}
+          <button type="button" className="btn osc" onClick={buscar}>Unirme a una crew</button>
+        </div>
+      </div>
+      <ul className="crv-promo-l">
+        {puntos.map(([b, t]) => <li key={b}><b>{b}</b><span>{t}</span></li>)}
+      </ul>
+    </section>
+  );
+}
+
+const ORD_RK = [
+  ['pts', 'La temporada', (x) => x.pts, (x) => num(x.pts) + ' pts'],
+  ['sem', 'Esta semana', (x) => x.semPts, (x) => num(x.semPts) + ' pts'],
+  ['act', 'Más activas', (x) => x.jugaron * 1e9 + x.semPts, (x) => x.jugaron + ' de ' + x.ks.length + ' compitieron'],
+  ['gente', 'Más gente', (x) => x.ks.length * 1e9 + x.pts, (x) => x.ks.length + '/' + x.max],
+];
+
+/**
+ * 🏆 EL RANKING DE LAS CREWS, ADENTRO DE CREWS (02/12/2026): la temporada, la semana, las más activas y las más grandes, con
+ * la tuya pintada. Arriba, las cuatro que mandan en cada cosa. Los puntos de la temporada son los del payload (`crews`),
+ * la semana y el tier los de bot/crews_tiers.py: nada se calcula acá.
+ */
+function RankingCrews({ liga, xs, T, todas, todasNo }) {
+  const [ord, setOrd] = useState('pts');
+  if (!todas) return <p className="pub-tx">{todasNo ? <>No pude traer las crews. <button type="button" className="te-link" onClick={() => pedirCrews(true)}>Probar de nuevo</button></> : 'Cargando las crews…'}</p>;
+  const vivas = xs.filter((x) => x.ks.length);
+  if (!vivas.length) return <Vacio titulo="Todavía no hay crews" texto="La primera que se funde estrena el ranking." />;
+  const [, , val, txt] = ORD_RK.find((o) => o[0] === ord) || ORD_RK[0];
+  const ys = vivas.slice().sort((a, b) => (val(b) - val(a)) || (b.pts - a.pts));
+  const top = (f) => vivas.slice().sort((a, b) => (f(b) - f(a)) || (b.pts - a.pts))[0];
+  const recs = [
+    ['Más puntos en la ' + liga.temp, top((x) => x.pts), (x) => x.pts > 0, (x) => num(x.pts) + ' pts'],
+    ['La más activa esta semana', top((x) => x.jugaron * 1e9 + x.semPts), (x) => x.jugaron > 0, (x) => x.jugaron + ' de ' + x.ks.length + ' compitieron'],
+    ['La más grande', top((x) => x.ks.length), (x) => x.ks.length > 1, (x) => x.ks.length + ' raperos'],
+    ['El tier más alto', top((x) => x.tier * 1e9 + x.semPts), (x) => !!T, (x) => (T ? T.nombres[x.tier] : '')],
+  ].filter(([, x, ok]) => x && ok(x));
+  return (
+    <>
+      {recs.length ? (
+        <ul className="crv-recs" aria-label="Las que mandan">
+          {recs.map(([t, x, , v]) => (
+            <li key={t} className={x.mia ? 'yo' : ''}>
+              <small>{t}</small>
+              <a href={enlaceCrew(x.c.id)}><CrewCirculo c={{ logo: x.logo, crew: x.c.nombre }} cls="crw-logo chico" /><b>{limpio(x.c.nombre)}</b></a>
+              <span>{v(x)}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <section className="crw-sec" aria-labelledby="crv-rk-h">
+        <div className="crw-tit"><h2 id="crv-rk-h">Ranking de crews</h2><small>{num(ys.length)} crews{ys.some((x) => x.mia) ? ' · la tuya, pintada' : ''}</small></div>
+        <div className="crv-ord" role="group" aria-label="Ordenar el ranking">
+          {ORD_RK.map(([id, t]) => <button key={id} type="button" className={ord === id ? 'on' : ''} aria-pressed={ord === id} onClick={() => setOrd(id)}>{t}</button>)}
+        </div>
+        <ol className="crv-rk">
+          {ys.map((x, i) => (
+            <li key={x.c.id} className={x.mia ? 'yo' : ''}>
+              <span className="crv-p">{i + 1}</span>
+              <CrewCirculo c={{ logo: x.logo, crew: x.c.nombre }} cls="crw-logo chico" />
+              <a className="crv-n" href={enlaceCrew(x.c.id)}><b>{limpio(x.c.nombre)}{x.mia ? <em className="crv-tuya">Tu crew</em> : null}</b>
+                <small>{x.c.sigla ? '[' + x.c.sigla + '] · ' : ''}{x.ks.length}/{x.max} · {x.jugaron} {x.jugaron === 1 ? 'compitió' : 'compitieron'} esta semana</small></a>
+              <TierChip n={x.tier} T={T} chico />
+              <b className="crv-v">{txt(x)}</b>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </>
+  );
+}
+
+/**
+ * 🟩 TU CREW, DE UN VISTAZO (02/12/2026): dónde está en el ranking y en la semana, lo que le falta para subir de tier y
+ * cómo le va a cada uno esta semana. Para lo demás (invitar, roles, ajustes), su página.
+ */
+function VistaTuCrew({ liga, x, xs, T, mia }) {
+  const vivas = xs.filter((y) => y.ks.length);
+  const rkT = vivas.slice().sort((a, b) => b.pts - a.pts).indexOf(x) + 1;
+  const enTier = vivas.filter((y) => y.tier === x.tier).sort((a, b) => b.semPts - a.semPts);
+  const rkS = enTier.indexOf(x) + 1;
+  const sube = T && T.sube[x.tier];
+  const pct = sube ? Math.min(100, Math.round((100 * x.semPts) / sube)) : 100;
+  const sem = ptsSemana(liga);
+  const gente = x.filas.slice().sort((a, b) => ((sem.get(b.k) || 0) - (sem.get(a.k) || 0)) || ((a.pos || 1e9) - (b.pos || 1e9)));
+  const L = liga.d.rangos || [];
+  const color = (r) => (L.find((y) => y.r === r) || {}).color || 'var(--gris)';
+  const manda = mia && (mia.rol === 'lider' || mia.rol === 'colider');
+  const datos = [
+    ['En la ' + liga.temp, rkT ? '#' + rkT : '—', 'de ' + vivas.length + ' crews · ' + num(x.pts) + ' pts'],
+    T ? ['Esta semana', rkS ? '#' + rkS : '—', 'en ' + T.nombres[x.tier] + ' · ' + num(x.semPts) + ' pts'] : null,
+    ['Compitieron', x.jugaron + ' de ' + x.ks.length, 'esta semana'],
+    x.letra ? ['Su nivel', x.letra, x.mejor && x.mejor !== x.letra ? 'la mejor, ' + x.mejor : 'la letra del medio'] : null,
+  ].filter(Boolean);
+  return (
+    <section className="crv-tu" aria-label="Tu crew">
+      <div className="crv-tu-c">
+        <CrewCirculo c={{ logo: x.logo, crew: x.c.nombre }} cls="crw-logo grande" />
+        <div>
+          <small>TU CREW{mia && mia.rol ? ' · ' + ({ lider: 'Líder', colider: 'Colíder', veterano: 'Veterano', miembro: 'Miembro' })[mia.rol] : ''}</small>
+          <h2>{limpio(x.c.nombre)}{x.c.sigla ? <em> [{x.c.sigla}]</em> : null}</h2>
+          <TierChip n={x.tier} T={T} chico />
+        </div>
+        <span className="crv-tu-b">
+          <a className="btn verde" href={enlaceCrew(x.c.id)}>Ir a mi crew</a>
+          {manda ? <a className="btn borde2" href={enlaceCrew(x.c.id) + '/ajustes'}>Ajustes e invitar</a> : null}
+        </span>
+      </div>
+      <dl className="crv-tu-d">
+        {datos.map(([t, v, c]) => <div key={t}><dt>{t}</dt><dd><b>{v}</b><small>{c}</small></dd></div>)}
+      </dl>
+      {sube ? (
+        <div className="crv-tu-sube">
+          <span>Para subir a <b>{T.nombres[x.tier + 1]}</b>: {num(sube)} pts{(T.juegan || [])[x.tier + 1] > 1 ? ' y que compitan ' + T.juegan[x.tier + 1] : ''}</span>
+          <i aria-hidden="true"><u style={{ width: pct + '%' }} /></i>
+          <small>{x.semPts >= sube ? 'Ya tiene los puntos de esta semana' : 'Le faltan ' + num(sube - x.semPts) + ' pts · cierra el lunes 11 AM (hora del este)'}</small>
+        </div>
+      ) : null}
+      {gente.length ? (
+        <div className="crw-sec">
+          <div className="crw-tit"><h2>Su gente esta semana</h2><small>por los puntos de la semana</small></div>
+          <ol className="crv-gente">
+            {gente.map((f) => (
+              <li key={f.k}>
+                <a href={'#/r/' + encodeURIComponent(f.k)}><Cara liga={liga} k={f.k} nombre={f.n} cls="cara crw-cara" lazy /><b>{limpio(f.n)}</b></a>
+                {f.rg ? <b className="crw-rg" style={{ background: color(f.rg) }}>{f.rg}</b> : <span />}
+                <small>{f.pos ? '#' + f.pos + ' de la Liga' : ''}</small>
+                <b className="crv-v">{sem.get(f.k) ? num(sem.get(f.k)) + ' pts' : '—'}</b>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : null}
     </section>
   );
 }
