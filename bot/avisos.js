@@ -4249,6 +4249,8 @@ const RUTAS = {
   // 🃏 los efectos de carta, uno por carta (28/11/2026): cuántos hay y quién los tiene (sólo lee), y acomodar lo puesto
   // (sin `aplicar`, sólo dice qué haría). Con la clave del ciclo: `bot/tienda_efectos.py`
   '/avisos/tienda-efectos': 'POST', '/avisos/tienda-efectos-acomodar': 'POST',
+  // 🔎 lo de UNA persona en la Tienda, para soporte (02/12/2026): sólo lee, con la clave del ciclo (`tiendaDe()`)
+  '/avisos/tienda-de-ciclo': 'GET',
   '/avisos/tienda-arte': 'POST', '/avisos/tienda-arte-subir': 'POST', '/avisos/imagen-prueba': 'POST', '/avisos/tienda-uso': 'GET',
   // 🛍️ la Tienda en el canal de DRA (28/11/2026), con la clave del ciclo: prender, apagar, mirar (`bot/tienda_discord.py`)
   '/avisos/tienda-discord': 'POST', '/avisos/dinamica-dc': 'POST', '/avisos/juegos-ulaya': 'POST',
@@ -7968,6 +7970,23 @@ export async function rutaAvisos(req, env, ruta) {
     return elObjeto(env).fetch('https://avisos' + ruta.slice('/avisos'.length), {
       method: 'POST', body: JSON.stringify(cuerpo), headers: { 'content-type': 'application/json' },
     });
+  }
+  // 🔎 LO DE UNA PERSONA EN LA TIENDA, PARA SOPORTE (02/12/2026, «compró algo y no le funciona»): con la clave del ciclo,
+  // `?k=<clave>` o `?id=<discord id>`. Sólo lee y sólo lo de esa persona (ver `tiendaDe()` de bot/tienda.js). Con la
+  // billetera de la temporada, como `/avisos/tienda`, para que traiga su saldo
+  if (ruta === '/avisos/tienda-de-ciclo') {
+    const kc = req.headers.get('x-lg-ciclo') || '';
+    if (!env.DISCORD_TOKEN || kc !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    const u = new URL(req.url).searchParams;
+    const p = new URLSearchParams();
+    const kq = String(u.get('k') || '').toLowerCase(), iq = String(u.get('id') || '');
+    if (iq) { if (!/^[0-9]{5,25}$/.test(iq)) return json({ error: 'faltan datos' }, 400); p.set('id', iq); }
+    else if (kq) { if (!claveValida(kq)) return json({ error: 'faltan datos' }, 400); p.set('k', kq); }
+    else return json({ error: 'faltan datos' }, 400);
+    let cfg = null;
+    try { cfg = JSON.parse((await env.KV.get('precios', { cacheTtl: 60 })) || 'null'); } catch (e) { cfg = null; }
+    if (cfg && Number.isInteger(cfg.inicial)) { p.set('inicial', String(cfg.inicial)); p.set('desde', String(Date.parse(cfg.desde || '') || 0)); }
+    return elObjeto(env).fetch('https://avisos/tienda-de-ciclo?' + p.toString());
   }
   // 🛍️ el arte de la Tienda, con la clave del ciclo: son ~300 KB, más que el tope de las otras rutas del ciclo
   if (ruta === '/avisos/tienda-arte-subir') {
@@ -12093,6 +12112,13 @@ export class Avisos {
       }
       if (ruta === '/pedidos-ciclo') return json(this.pedidosCiclo(), 200, 0);
       if (ruta === '/pedidos-leer') return json(this.pedidosLeer(), 200, 0);
+      // 🔎 lo de una persona en la Tienda, para soporte (con la clave del ciclo; es un GET: va antes del cuerpo)
+      if (ruta === '/tienda-de-ciclo') {
+        const u = new URL(req.url).searchParams;
+        const r = TI.tiendaDe(this, { k: u.get('k') || '', id: u.get('id') || '',
+          inicial: u.get('inicial') === null ? undefined : Number(u.get('inicial')), desde: Number(u.get('desde')) || 0 });
+        return json(r, r.estado || 200, 0);
+      }
       // 🧪 para el ciclo (`bot/primerizos.py`): a quién se avisó y quién quedó sin aviso (es un GET: va antes del cuerpo)
       if (ruta === '/vuelve-ciclo') return json(this.vuelveCiclo(), 200, 0);
       // 🐣 los anotados al Evento de Nuevos, para el Dashboard (con la clave del ciclo): ver `lista()` en bot/nuevos.js

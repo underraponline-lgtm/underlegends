@@ -6005,8 +6005,9 @@ const ok = (cond, que, det) => {
         const fs = await import('node:fs');
         const src = (f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
         const lee = new Set([...src('./tienda.js').matchAll(/\bd\.([a-z_]+)/g)].map((m) => m[1]));
-        // los que llegan por otra puerta (el catálogo y el arte, con la clave del ciclo) o los pone el Worker mismo
-        for (const x of ['catalogo', 'arte', 'forzar', 'prem', 'col_prem', 'quien', 'de', 'inicial', 'desde']) lee.delete(x);
+        // los que llegan por otra puerta (el catálogo, el arte y la persona de soporte —`k` de `tiendaDe()`—, con la clave
+        // del ciclo) o los pone el Worker mismo
+        for (const x of ['catalogo', 'arte', 'forzar', 'prem', 'col_prem', 'quien', 'de', 'inicial', 'desde', 'k']) lee.delete(x);
         const m = /const c = \{ (accion: d\.accion[^}]*)\};/.exec(src('./avisos.js'));
         const pasa = new Set(m ? [...m[1].matchAll(/([a-z_]+): d\./g)].map((x) => x[1]) : []);
         const faltan = [...lee].filter((x) => !pasa.has(x));
@@ -6206,6 +6207,67 @@ const ok = (cond, que, det) => {
       sql.exec("DELETE FROM tienda_puesto WHERE quien = ?", CAR);
       sql.exec("DELETE FROM tienda_inv WHERE quien = ? AND pieza IN ('E1', 'E2')", CAR);
       o.guardar('tienda_cat', antesCat);
+    }
+
+    // 🔎 LO DE UNA PERSONA, PARA SOPORTE (02/12/2026, «compró algo en la tienda y no le funciona»): `tiendaDe()` y su ruta
+    // `/avisos/tienda-de-ciclo`. Sólo con la clave del ciclo, sólo lee, sólo lo de esa persona (ni el Discord ID ni la clave
+    // de quien le regaló o a quien regaló, ni los IDs que viajan dentro de una referencia de la billetera), con topes
+    {
+      const FEL = '400000000000000020';
+      sql.exec('INSERT INTO jugo_temp (quien, temp, k, eventos) VALUES (?, ?, ?, ?)', FEL, 'T1', 'fel', 1);
+      sql.exec("INSERT INTO tienda_inv (quien, pieza, origen, pagado, t, usada, grupo) VALUES (?, 'X1', 'compra', 2000, ?, 1, ''), (?, 'F1', 'compra', 900, ?, 0, ?)",
+        FEL, ahora - 5000, FEL, ahora - 4000, 'tcol:C1:' + ahora);
+      sql.exec("INSERT INTO tienda_puesto (quien, ranura, pieza, t) VALUES (?, 'aro', 'X1', ?)", FEL, ahora - 3000);
+      sql.exec("INSERT INTO tienda_deshecha (quien, pieza, t) VALUES (?, 'X3', ?)", FEL, ahora - 6000);
+      sql.exec("INSERT INTO tienda_regalo (id, de, para, para_k, que, piezas, pagado, t, fin) VALUES ('rprueba1', ?, ?, 'fel', 'X4', '[\"X4\"]', 2000, ?, ?)",
+        ANA, FEL, ahora - 2000, ahora + 86400000);
+      sql.exec("INSERT INTO tienda_regalo (id, de, para, para_k, que, piezas, pagado, t, fin) VALUES ('rprueba2', ?, ?, 'bea', 'F2', '[\"F2\"]', 2000, ?, ?)",
+        FEL, BEA, ahora - 1000, ahora + 86400000);
+      sql.exec('INSERT INTO tienda (id, ref, quien, monto, t) VALUES (?, 0, ?, -2000, ?)', 'tcompra:' + FEL + ':X1:' + (ahora - 5000), FEL, ahora - 5000);
+      sql.exec('INSERT INTO tienda (id, ref, quien, monto, t) VALUES (?, 0, ?, 500, ?)', 'refj:' + ANA + ':' + FEL, FEL, ahora - 100);
+      for (let i = 0; i < 25; i++) sql.exec('INSERT INTO tienda (id, ref, quien, monto, t) VALUES (?, 0, ?, 10, ?)', 'prueba:' + i, FEL, ahora - 900000 - i);
+      const cuenta = () => ['tienda_inv', 'tienda_puesto', 'tienda_deshecha', 'tienda_regalo', 'tienda']
+        .map((t) => sql.exec('SELECT COUNT(*) AS n FROM ' + t).toArray()[0].n).join(',');
+      const antes = cuenta();
+      const td = TI.tiendaDe(o, { k: 'fel', inicial: INI, desde: 0 }, ahora);
+      const c = td.cuentas && td.cuentas[0];
+      const x1 = c && c.inv.find((x) => x.p === 'X1');
+      ok(td.ok && td.k === 'fel' && td.cuentas.length === 1 && c.id === FEL && c.inv.length === 2 && x1 && x1.pagado === 2000 && x1.t === ahora - 5000
+        && x1.origen === 'compra' && x1.usada && x1.c === 'aro' && c.puesto.aro.p === 'X1' && c.puesto.aro.dibuja && c.deshechas[0].p === 'X3'
+        && c.saldo === o.saldo(FEL, 0, INI),
+        'lo de una persona: lo que tiene (cuándo y cuánto pagó), lo puesto, lo deshecho y su saldo', JSON.stringify(td).slice(0, 600));
+      ok(c.regalos.recibidos.length === 1 && c.regalos.recibidos[0].piezas[0] === 'X4' && c.regalos.enviados.length === 1 && c.regalos.enviados[0].que === 'F2'
+        && c.mov.length === TI.TIENDA_DE_MAX.mov && c.mov[0].ref === 'refj:…:…' && c.mov.some((m) => m.ref.startsWith('tcompra:…:X1:')),
+        'los regalos pendientes de las dos puntas y los últimos 20 movimientos, sin los Discord IDs de adentro', JSON.stringify([c.regalos, c.mov.slice(0, 3)]));
+      const txt = JSON.stringify(td);
+      ok(!txt.includes(ANA) && !txt.includes(BEA) && !/"(ana|bea)"/.test(txt) && !/"(de|para|para_k)"/.test(txt),
+        'sin nada de las otras personas: ni sus IDs ni sus claves');
+      const porId = TI.tiendaDe(o, { id: FEL }, ahora);
+      ok(porId.ok && porId.k === 'fel' && porId.cuentas[0].inv.length === 2 && porId.cuentas[0].saldo === null
+        && TI.tiendaDe(o, { k: 'nadie' }, ahora).cuentas.length === 0 && TI.tiendaDe(o, {}).error === 'faltan datos'
+        && TI.tiendaDe(o, { id: 'abc' }).error === 'faltan datos' && TI.tiendaDe(o, { k: "x' OR 1=1" }).error === 'faltan datos',
+        'por Discord ID también; una clave sin cuentas da vacío; y lo mal formado, «faltan datos»');
+      ok(cuenta() === antes, 'y no escribe nada', antes + ' → ' + cuenta());
+      // la ruta: sólo con la clave del ciclo, GET, y le pasa al objeto la clave o el ID y la billetera de la temporada
+      const vistos = [];
+      const envTd = { DISCORD_TOKEN: 't', KV: { get: async (kk) => (kk === 'precios' ? JSON.stringify({ inicial: 5000, desde: '2026-09-22T00:00:00Z' }) : null) },
+        AVISOS: { idFromName: () => 'x', get: () => ({ fetch: async (u) => { vistos.push(String(u)); return new Response('{"ok":true}'); } }) } };
+      const kTd = await A.claveCiclo('t');
+      const pTd = async (qs, kk, m = 'GET') => (await A.rutaAvisos(new Request('https://x/avisos/tienda-de-ciclo' + qs, { method: m, headers: kk ? { 'x-lg-ciclo': kk } : {} }),
+        envTd, '/avisos/tienda-de-ciclo')).status;
+      ok(await pTd('?k=fel', '') === 404 && await pTd('?k=fel', 'otra') === 404 && await pTd('?k=fel', kTd, 'POST') === 405 && !vistos.length
+        && await pTd('', kTd) === 400 && await pTd('?id=12ab', kTd) === 400 && !vistos.length
+        && await pTd('?k=Fel', kTd) === 200 && vistos[0] === 'https://avisos/tienda-de-ciclo?k=fel&inicial=5000&desde=' + Date.parse('2026-09-22T00:00:00Z')
+        && await pTd('?id=' + FEL, kTd) === 200 && vistos[1].startsWith('https://avisos/tienda-de-ciclo?id=' + FEL + '&'),
+        'la ruta: sólo con la clave del ciclo y por GET; al objeto le llega la clave (o el ID) y la billetera', JSON.stringify(vistos));
+      // y el objeto la contesta por su ruta interna
+      const rI = await o.fetch(new Request('https://avisos/tienda-de-ciclo?k=fel&inicial=' + INI + '&desde=0'));
+      const jI = await rI.json();
+      ok(rI.status === 200 && jI.ok && jI.cuentas[0].id === FEL && jI.cuentas[0].saldo === o.saldo(FEL, 0, INI),
+        'el objeto contesta /tienda-de-ciclo con lo mismo', JSON.stringify(jI).slice(0, 200));
+      sql.exec("DELETE FROM tienda_regalo WHERE id IN ('rprueba1', 'rprueba2')");
+      for (const t of ['tienda_inv', 'tienda_puesto', 'tienda_deshecha', 'tienda']) sql.exec('DELETE FROM ' + t + ' WHERE quien = ?', FEL);
+      sql.exec('DELETE FROM jugo_temp WHERE quien = ?', FEL);
     }
 
     // 🎟️ LAS EDICIONES Y LAS VERSIONES, DE CUALQUIER RAREZA (28/11/2026, Dlx: «no sólo limitarnos a que la rareza más

@@ -1089,6 +1089,62 @@ export function efectosAcomodar(o, aplicar = false) {
   return { ok: true, sacar: sacar.map((s) => ({ k: o.claveDe(s.quien) || '', ranura: s.ranura, pieza: s.pieza, va: s.va })), fotos: conFoto.size, aplicado: !!aplicar };
 }
 
+// ── 🔎 LO DE UNA PERSONA, PARA SOPORTE (02/12/2026) ──────────────────────────────────────────────────────────────────
+// Dlx, 02/12/2026: «XUBARU me dijo que compró algo en la tienda pero no le funciona». Lo que alguien compró vivía sólo en
+// el objeto, y lo único que lo leía era su propia sesión (`tiendaMia()`) o el «Ver como alguien» de Mods, que da cuántas
+// piezas y no cuáles. Con la clave del ciclo, SÓLO LEE, y sólo lo de esa persona:
+//   · lo que tiene (pieza, de dónde vino, cuánto pagó y cuándo), lo que lleva puesto, lo que deshizo
+//   · los regalos pendientes que mandó o le mandaron, SIN la otra persona (ni su Discord ID ni su clave)
+//   · sus últimos movimientos de la billetera; las referencias pierden cualquier Discord ID que tengan adentro (los de un
+//     referido, `refj:<de>:<quien>`, son de otro)
+// Topes por cuenta (`TIENDA_DE_MAX`) y como mucho `TIENDA_DE_MAX.cuentas` cuentas de una clave.
+export const TIENDA_DE_MAX = { cuentas: 5, inv: 300, deshechas: 100, regalos: 20, mov: 20 };
+const SIN_IDS = (s) => String(s == null ? '' : s).replace(/\d{15,25}/g, '…');
+/**
+ * `/avisos/tienda-de-ciclo` (con la clave del ciclo): `d.k` (la clave de su perfil: todas sus cuentas) o `d.id` (una
+ * cuenta de Discord). Con `d.inicial`/`d.desde` (la billetera de la temporada, la pone el Worker), también su saldo.
+ * `{ok, k, n, abierta, cuentas: [{id, saldo, inv, puesto, deshechas, regalos: {recibidos, enviados}, mov}]}`
+ */
+export function tiendaDe(o, d, ahora = Date.now()) {
+  const id = String((d && d.id) || ''), k0 = String((d && d.k) || '').toLowerCase();
+  let quienes;
+  if (id) {
+    if (!QUIEN.test(id)) return mal('faltan datos');
+    quienes = [id];
+  } else if (k0) {
+    if (k0.length > 60 || !/^[\p{L}\p{N}][\p{L}\p{N}-]*$/u.test(k0)) return mal('faltan datos');
+    quienes = o.quienesDeClave(k0).map(String).filter((q) => QUIEN.test(q)).slice(0, TIENDA_DE_MAX.cuentas);
+  } else return mal('faltan datos');
+  const k = k0 || o.claveDe(id) || '';
+  const cat = catalogo(o, ahora);
+  const pieza = (x) => {
+    const p = cat && cat.piezas[x];
+    return p ? Object.assign({ n: p.n, c: p.c, r: p.r }, p.carta ? { carta: p.carta } : {}) : { fuera: true };
+  };
+  const ini = Number(d && d.inicial);
+  const cuentas = quienes.map((q) => {
+    const inv = filas(o, 'SELECT pieza, origen, pagado, t, usada, grupo FROM tienda_inv WHERE quien = ? ORDER BY t DESC LIMIT ?', q, TIENDA_DE_MAX.inv)
+      .map((r) => Object.assign({ p: r.pieza }, pieza(r.pieza), { origen: r.origen, pagado: r.pagado, t: r.t, usada: !!r.usada },
+        r.grupo ? { grupo: SIN_IDS(r.grupo) } : {}));
+    const puesto = Object.fromEntries(filas(o, 'SELECT ranura, pieza, t FROM tienda_puesto WHERE quien = ? ORDER BY ranura', q)
+      .map((r) => [r.ranura, { p: r.pieza, t: r.t, dibuja: !!(cat && cat.piezas[r.pieza] && ranuraDe(cat.piezas[r.pieza]) === r.ranura) }]));
+    const deshechas = filas(o, 'SELECT pieza, t FROM tienda_deshecha WHERE quien = ? ORDER BY t DESC LIMIT ?', q, TIENDA_DE_MAX.deshechas)
+      .map((r) => ({ p: r.pieza, t: r.t }));
+    // los regalos pendientes, sin la otra punta
+    const regalo = (r) => ({ id: r.id, que: r.que, piezas: (() => { try { return JSON.parse(r.piezas); } catch (e) { return []; } })(),
+      pagado: r.pagado, t: r.t, fin: r.fin });
+    const recibidos = filas(o, "SELECT id, que, piezas, pagado, t, fin FROM tienda_regalo WHERE para = ? AND estado = 'pendiente' ORDER BY t DESC LIMIT ?",
+      q, TIENDA_DE_MAX.regalos).map(regalo);
+    const enviados = filas(o, "SELECT id, que, piezas, pagado, t, fin FROM tienda_regalo WHERE de = ? AND estado = 'pendiente' ORDER BY t DESC LIMIT ?",
+      q, TIENDA_DE_MAX.regalos).map(regalo);
+    const mov = filas(o, 'SELECT id, monto, t FROM tienda WHERE quien = ? ORDER BY t DESC LIMIT ?', q, TIENDA_DE_MAX.mov)
+      .map((r) => ({ ref: SIN_IDS(r.id), monto: r.monto, t: r.t }));
+    return { id: q, saldo: Number.isInteger(ini) ? o.saldo(q, Number(d.desde) || 0, ini) : null, inv, puesto, deshechas,
+      regalos: { recibidos, enviados }, mov };
+  });
+  return { ok: true, k, n: nombreDe(o, k), abierta: !!(cat && cat.abierta), cuentas };
+}
+
 // ── MUDARSE Y OLVIDARSE ─────────────────────────────────────────────────────────────────────────────────────────────
 /** Lo de la Tienda que no tiene `quien` (los regalos), a la cuenta nueva. Lo demás se muda en la lista de `mudarCuenta()`. */
 export function tiendaMudar(o, viejo, nuevo) {
