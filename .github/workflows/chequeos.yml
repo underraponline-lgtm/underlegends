@@ -240,6 +240,8 @@ jobs:
           node bot/a_mano_prueba.mjs
           # 📡 el directo de los eventos (01/12/2026): Tier 1, día por medio, varias plataformas, apagado sin DIRECTO=1
           node bot/directo_prueba.mjs
+          # la prueba del grabador hace un directo de 10 s de verdad, y el runner no trae ffmpeg (el 01/12 dio ENOENT)
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
           node grabador/directo_prueba.js
 
       # 🗺️ `herramientas/que_pide_cada_carta.py --auto` (04/11/2026) dibuja las cuatro cartas y da rojo si una pide un dato que
