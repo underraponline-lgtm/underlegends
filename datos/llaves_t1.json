@@ -22225,7 +22225,7 @@
        ".SosaATR, ONDADISKO"
       ],
       "Guess, nemmii_as",
-      ""
+      "Drafteado: ONDADISKO 🇨🇱 🇺🇾"
      ],
      [
       [
@@ -22261,7 +22261,7 @@
    ],
    [
     "ONDADISKO",
-    "Semifinal",
+    "Subcampeón",
     3416
    ],
    [
@@ -33627,6 +33627,19 @@
     "b": [
      [
       [
+       "Habraham 🇭🇳",
+       "Leyenda"
+      ],
+      "Habraham 🇭🇳",
+      "podio: tercer puesto sin batalla en la llave"
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
        "nzux 🇵🇪",
        "Vilca"
       ],
@@ -33651,13 +33664,13 @@
    ],
    [
     "Habraham 🇭🇳",
-    "Semifinal",
-    3500
+    "Tercero",
+    4000
    ],
    [
     "Leyenda",
-    "Semifinal",
-    3500
+    "Cuarto",
+    3000
    ],
    [
     "Artezzy",
@@ -33950,6 +33963,14 @@
      ],
      [
       [
+       "Sin Limites",
+       "Abraham"
+      ],
+      "Sin Limites",
+      ""
+     ],
+     [
+      [
        "Chop",
        "Mato 🇧🇴"
       ],
@@ -34061,6 +34082,19 @@
     "b": [
      [
       [
+       "CrisZJ",
+       "Sin Limites"
+      ],
+      "CrisZJ",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
        "Soulb",
        "Chop"
       ],
@@ -34085,13 +34119,13 @@
    ],
    [
     "CrisZJ",
-    "Semifinal",
-    5250
+    "Tercero",
+    6000
    ],
    [
     "Sin Limites",
-    "Semifinal",
-    5250
+    "Cuarto",
+    4500
    ],
    [
     "Abraham",
@@ -34505,6 +34539,19 @@
     "b": [
      [
       [
+       ".SosaATR",
+       "OKAM"
+      ],
+      ".SosaATR",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
        "giansito",
        "Soulb"
       ],
@@ -34529,13 +34576,13 @@
    ],
    [
     ".SosaATR",
-    "Semifinal",
-    3500
+    "Tercero",
+    4000
    ],
    [
     "OKAM",
-    "Semifinal",
-    3500
+    "Cuarto",
+    3000
    ],
    [
     "Mc arepa",
@@ -34636,6 +34683,19 @@
     "b": [
      [
       [
+       "Soulb",
+       "Artezzy"
+      ],
+      "Soulb",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
        "LAST",
        "Vilca"
       ],
@@ -34659,14 +34719,14 @@
     5000
    ],
    [
-    "Artezzy",
-    "Semifinal",
-    3500
+    "Soulb",
+    "Tercero",
+    4000
    ],
    [
-    "Soulb",
-    "Semifinal",
-    3500
+    "Artezzy",
+    "Cuarto",
+    3000
    ],
    [
     "LRS",
@@ -35236,7 +35296,7 @@
       "triple (3 bandas)"
      ]
     ],
-    "r": "Octavos"
+    "r": "Filtros"
    },
    {
     "b": [
@@ -35246,7 +35306,7 @@
        "Vilca"
       ],
       ".SosaATR",
-      "Walk-in 1: sosa; Walk-in 1: Vilca🇧🇲"
+      ""
      ],
      [
       [
@@ -35254,7 +35314,7 @@
        "Artezzy"
       ],
       "NXUZ",
-      "Walk-in 1: Nxuz 🇵🇪; Walk-in 1: Artezzy 🇵🇪"
+      ""
      ],
      [
       [
@@ -35263,7 +35323,7 @@
        "Raizer"
       ],
       "OKAM",
-      "triple (3 bandas); Walk-in 1: okam🇨🇷; Walk-in 1: Luck 🇵🇾"
+      "triple (3 bandas)"
      ],
      [
       [
@@ -35272,7 +35332,7 @@
        "Leyenda"
       ],
       "giansito",
-      "triple (3 bandas); Walk-in 1: CrisZJ"
+      "triple (3 bandas)"
      ]
     ],
     "r": "Cuartos"
@@ -35302,6 +35362,19 @@
     "b": [
      [
       [
+       ".SosaATR",
+       "OKAM"
+      ],
+      ".SosaATR",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
        "giansito",
        "NXUZ"
       ],
@@ -35320,14 +35393,34 @@
     7500
    ],
    [
-    ".SosaATR",
-    "Semifinal",
-    3500
-   ],
-   [
     "NXUZ",
     "Subcampeón",
-    2500
+    5000
+   ],
+   [
+    ".SosaATR",
+    "Tercero",
+    4000
+   ],
+   [
+    "OKAM",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Artezzy",
+    "Cuartos",
+    2000
+   ],
+   [
+    "CrisZJ",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2000
    ],
    [
     "Lucky",
@@ -35340,43 +35433,23 @@
     2000
    ],
    [
-    "OKAM",
-    "Semifinal",
-    1750
-   ],
-   [
-    "Artezzy",
-    "Cuartos",
-    1000
-   ],
-   [
-    "CrisZJ",
-    "Cuartos",
-    1000
-   ],
-   [
-    "Leyenda",
-    "Cuartos",
-    1000
-   ],
-   [
     "Vilca",
     "Cuartos",
-    1000
+    2000
    ],
    [
     "Miniboy",
-    "Octavos",
+    "R32",
     625
    ],
    [
     "Teito",
-    "Octavos",
+    "R32",
     625
    ],
    [
     "TøKīØ🦠🧠",
-    "Octavos",
+    "R32",
     625
    ]
   ],
@@ -42683,12 +42756,12 @@
      ],
      [
       [
-       "Number VE",
+       "Number",
        "BLITZ",
        "Polosport",
        "Iguana"
       ],
-      "Number VE",
+      "Number",
       "triple (4 bandas)"
      ],
      [
@@ -42709,16 +42782,6 @@
        "Cronox"
       ],
       "Soulb",
-      "triple (4 bandas)"
-     ],
-     [
-      [
-       "Number VE",
-       "el hnito de leitan 🇦🇷",
-       "el familiar",
-       "Xclusivo"
-      ],
-      "Number VE",
       "triple (4 bandas)"
      ],
      [
@@ -42768,6 +42831,16 @@
       ],
       "",
       "cobra: CNC 🇲🇽; cobra: Paria🇦🇷; cobra: Naw 🇺🇾; cobra: Urbana JJ 🇻🇪; nadie siguió: ✅ Decidir"
+     ],
+     [
+      [
+       "Number VE",
+       "el hnito de leitan 🇦🇷",
+       "el familiar",
+       "xclusivo"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -42793,7 +42866,7 @@
      [
       [
        "Makmah",
-       "Number VE"
+       "Number"
       ],
       "Makmah",
       "Walk-in 1: Makma 🇻🇪"
@@ -42872,7 +42945,7 @@
     2500
    ],
    [
-    "Number VE",
+    "Number",
     "Cuartos",
     2500
    ],
@@ -42977,27 +43050,12 @@
     1250
    ],
    [
-    "Xclusivo",
-    "Octavos",
-    1250
-   ],
-   [
     "dxg",
     "Octavos",
     1250
    ],
    [
     "effar",
-    "Octavos",
-    1250
-   ],
-   [
-    "el familiar",
-    "Octavos",
-    1250
-   ],
-   [
-    "el hnito de leitan 🇦🇷",
     "Octavos",
     1250
    ],
@@ -46276,6 +46334,19 @@
     "b": [
      [
       [
+       "oriuz",
+       "Benji 🇵🇪"
+      ],
+      "oriuz",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
        "NXUZ",
        "MCO"
       ],
@@ -46294,14 +46365,14 @@
     7500
    ],
    [
-    "Benji 🇵🇪",
-    "Semifinal",
-    3500
+    "oriuz",
+    "Tercero",
+    4000
    ],
    [
-    "oriuz",
-    "Semifinal",
-    3500
+    "Benji 🇵🇪",
+    "Cuarto",
+    3000
    ],
    [
     "MCO",
@@ -46405,17 +46476,22 @@
       ],
       "MCO",
       ""
-     ],
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
      [
       [
        "Lilñaño",
        "Benji 🇵🇪"
       ],
-      "",
-      "cobra: Black D-mon 🇪🇨🇺🇸; cobra: Benji 🇵🇪; nadie siguió: ✅ Decidir"
+      "Lilñaño",
+      ""
      ]
     ],
-    "r": "Semifinales"
+    "r": "Tercer puesto"
    },
    {
     "b": [
@@ -46444,14 +46520,14 @@
     5000
    ],
    [
-    "Benji 🇵🇪",
-    "Semifinal",
-    3500
+    "Lilñaño",
+    "Tercero",
+    4000
    ],
    [
-    "Lilñaño",
-    "Semifinal",
-    3500
+    "Benji 🇵🇪",
+    "Cuarto",
+    3000
    ],
    [
     "Choco",
@@ -47375,6 +47451,19 @@
     "b": [
      [
       [
+       "Mc arepa",
+       "Scot"
+      ],
+      "Mc arepa",
+      "podio: tercer puesto sin batalla en la llave"
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
        "Dios",
        "Sin Limites"
       ],
@@ -47399,8 +47488,8 @@
    ],
    [
     "Mc arepa",
-    "Semifinal",
-    3500
+    "Tercero",
+    4000
    ],
    [
     "Mito",
@@ -47419,8 +47508,8 @@
    ],
    [
     "Scot",
-    "Semifinal",
-    875
+    "Cuarto",
+    750
    ],
    [
     "Cinexfilo",
@@ -49477,6 +49566,14 @@
      ],
      [
       [
+       "TOBALSILLO, Mark98",
+       "Dominick, SAMGAMING"
+      ],
+      "TOBALSILLO, Mark98",
+      ""
+     ],
+     [
+      [
        "Vilca, DANU",
        "Nobu, NIT NATION"
       ],
@@ -49519,14 +49616,6 @@
       ],
       "KUN, Carlosss",
       ""
-     ],
-     [
-      [
-       "TOBALSILLO, Mark98",
-       "Dominick, SAMGAMING"
-      ],
-      "",
-      "cobra: TOBALSILLO + Mark98; cobra: DOMINICK + SAMGAMING; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -49539,7 +49628,7 @@
        "Mark98, TOBALSILLO"
       ],
       "AbrahamH, Chop",
-      "Walk-in 1: Mark98 + TOBALSILLO"
+      ""
      ],
      [
       [
@@ -49593,6 +49682,19 @@
     "b": [
      [
       [
+       "Vilca, DANU",
+       "Chase, MCO"
+      ],
+      "Vilca, DANU",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
        "SOL, Sadik",
        "AbrahamH, Chop"
       ],
@@ -49626,24 +49728,24 @@
     3750
    ],
    [
-    "Chase",
-    "Semifinal",
-    2625
-   ],
-   [
     "DANU",
-    "Semifinal",
-    2625
-   ],
-   [
-    "MCO",
-    "Semifinal",
-    2625
+    "Tercero",
+    3000
    ],
    [
     "Vilca",
-    "Semifinal",
-    2625
+    "Tercero",
+    3000
+   ],
+   [
+    "Chase",
+    "Cuarto",
+    2250
+   ],
+   [
+    "MCO",
+    "Cuarto",
+    2250
    ],
    [
     "Carlosss",
@@ -49671,7 +49773,17 @@
     1250
    ],
    [
+    "Mark98",
+    "Cuartos",
+    1250
+   ],
+   [
     "NXUZ",
+    "Cuartos",
+    1250
+   ],
+   [
+    "TOBALSILLO",
     "Cuartos",
     1250
    ],
@@ -49683,11 +49795,6 @@
    [
     "MANU",
     "Octavos",
-    625
-   ],
-   [
-    "Mark98",
-    "Cuartos",
     625
    ],
    [
@@ -49713,11 +49820,6 @@
    [
     "SAMGAMING",
     "Octavos",
-    625
-   ],
-   [
-    "TOBALSILLO",
-    "Cuartos",
     625
    ],
    [
@@ -49934,17 +50036,22 @@
       ],
       "Vilca",
       ""
-     ],
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
      [
       [
        "Monet",
        "CrisZJ"
       ],
       "Monet",
-      "ganador: ✅ Decidir"
+      ""
      ]
     ],
-    "r": "Semifinales"
+    "r": "Tercer puesto"
    },
    {
     "b": [
@@ -49968,19 +50075,19 @@
     7500
    ],
    [
-    "CrisZJ",
-    "Semifinal",
-    7000
-   ],
-   [
     "Vilca",
     "Subcampeón",
     5000
    ],
    [
     "Monet",
-    "Semifinal",
-    3500
+    "Tercero",
+    4000
+   ],
+   [
+    "CrisZJ",
+    "Cuarto",
+    3000
    ],
    [
     "Benji 🇵🇪",
@@ -50061,7 +50168,7 @@
        "TøKīØ🦠🧠"
       ],
       "",
-      "cobra: CrisZJ; cobra: Tokio🇦🇷; nadie siguió: ✅ Decidir"
+      "cobra: CrisZJ🇵🇪; cobra: Tokio🇦🇷; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -51583,17 +51690,17 @@
   ],
   "n": 616,
   "nombre": "no se k poner style",
-  "participantes": 19,
+  "participantes": 17,
   "rondas": [
    {
     "b": [
      [
       [
-       "》 A.  nc",
+       "NC",
        "BTRX",
        "Miniboy"
       ],
-      "》 A.  nc",
+      "NC",
       "triple (3 bandas)"
      ],
      [
@@ -51898,8 +52005,8 @@
     "b": [
      [
       [
-       "Panchok",
-       "Milo"
+       "Milo",
+       "Panchok"
       ],
       "",
       "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
@@ -52649,7 +52756,7 @@
        "LRS"
       ],
       "",
-      "cobra: CrisZJ; cobra: LRS; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+      "cobra: CrisZJ🇵🇪; cobra: LRS; sin final: ✅ Decidir (la llave llega sólo a las semis)"
      ],
      [
       [
@@ -52854,6 +52961,19 @@
     "b": [
      [
       [
+       "19",
+       "Makmah"
+      ],
+      "19",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
        "Carlosss",
        "OG"
       ],
@@ -52878,13 +52998,13 @@
    ],
    [
     "19",
-    "Semifinal",
-    5250
+    "Tercero",
+    6000
    ],
    [
     "Makmah",
-    "Semifinal",
-    5250
+    "Cuarto",
+    4500
    ],
    [
     "Cinexfilo",
@@ -53514,6 +53634,19 @@
     "b": [
      [
       [
+       "OKAM",
+       "NXUZ"
+      ],
+      "OKAM",
+      "podio: tercer puesto sin batalla en la llave"
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
        "Dios",
        "Artezzy"
       ],
@@ -53537,14 +53670,14 @@
     7500
    ],
    [
-    "NXUZ",
-    "Semifinal",
-    5250
+    "OKAM",
+    "Tercero",
+    6000
    ],
    [
-    "OKAM",
-    "Semifinal",
-    5250
+    "NXUZ",
+    "Cuarto",
+    4500
    ],
    [
     "CrisZJ",
@@ -53819,7 +53952,7 @@
        "Calíz"
       ],
       "Monet, Leyenda",
-      "triple (4 bandas, pasan 2); también pasa: Leyenda.X5 🇦🇷; Revivido: Damián 🇵🇪"
+      "triple (4 bandas, pasan 2); también pasa: Leyenda.X5 🇦🇷; Revivido: Dominick"
      ],
      [
       [
@@ -53829,7 +53962,7 @@
        "Molusco"
       ],
       "Chuwin, Oasis",
-      "triple (4 bandas, pasan 2); también pasa: Park ji sunk🇰🇷; Drafteado: Chuwin; Revivido: yinn"
+      "triple (4 bandas, pasan 2); también pasa: Park ji sunk🇰🇷; Drafteado: Chuwin 🇪🇸; Revivido: yinn"
      ],
      [
       [
@@ -53910,6 +54043,11 @@
     5125
    ],
    [
+    "Dominick",
+    "Cuartos",
+    3750
+   ],
+   [
     "Molusco",
     "Cuartos",
     3750
@@ -53941,11 +54079,6 @@
    ],
    [
     "Calíz",
-    "Cuartos",
-    2500
-   ],
-   [
-    "Dominick",
     "Cuartos",
     2500
    ],
@@ -54522,19 +54655,25 @@
      [
       [
        "Dios",
+       ".SosaATR",
+       "NXUZ"
+      ],
+      "Dios",
+      "triple (3 bandas)"
+     ]
+    ],
+    "r": "Filtros"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dios",
        "Raizer",
        "4'C 🇲🇽"
       ],
       "Dios",
       "triple (3 bandas)"
-     ],
-     [
-      [
-       "Dios",
-       "Raizer"
-      ],
-      "Dios",
-      ""
      ],
      [
       [
@@ -54644,6 +54783,16 @@
     "araya",
     "Cuartos",
     2000
+   ],
+   [
+    ".SosaATR",
+    "R32",
+    625
+   ],
+   [
+    "NXUZ",
+    "R32",
+    625
    ]
   ],
   "ver": {
@@ -55576,10 +55725,9 @@
      ],
      [
       [
-       "REPECHAJE",
        "Krish"
       ],
-      "REPECHAJE",
+      "",
       "ganador: ✅ Decidir"
      ]
     ],
@@ -55847,8 +55995,7 @@
      ],
      [
       [
-       "Geoka",
-       "REPECHAJE"
+       "Geoka"
       ],
       "Geoka",
       ""
@@ -55938,11 +56085,6 @@
    ],
    [
     "Nerick",
-    "Cuartos",
-    2000
-   ],
-   [
-    "REPECHAJE",
     "Cuartos",
     2000
    ]
@@ -58004,6 +58146,19 @@
     "b": [
      [
       [
+       "Dominic 🇲🇽",
+       "CrisZJ"
+      ],
+      "Dominic 🇲🇽",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
        "BTRX",
        "Mito"
       ],
@@ -58027,14 +58182,14 @@
     5000
    ],
    [
-    "CrisZJ",
-    "Semifinal",
-    3500
+    "Dominic 🇲🇽",
+    "Tercero",
+    4000
    ],
    [
-    "Dominic 🇲🇽",
-    "Semifinal",
-    3500
+    "CrisZJ",
+    "Cuarto",
+    3000
    ],
    [
     "Choco",
@@ -58135,6 +58290,19 @@
     "b": [
      [
       [
+       "Mc arepa",
+       "NXUZ"
+      ],
+      "Mc arepa",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
        "Dios",
        "Senticide"
       ],
@@ -58159,13 +58327,13 @@
    ],
    [
     "Mc arepa",
-    "Semifinal",
-    3500
+    "Tercero",
+    4000
    ],
    [
     "NXUZ",
-    "Semifinal",
-    3500
+    "Cuarto",
+    3000
    ],
    [
     "Chente",
@@ -58499,10 +58667,26 @@
     "b": [
      [
       [
+       "Gocho",
+       "Eze"
+      ],
+      "Gocho",
+      ""
+     ],
+     [
+      [
        "Rizaz",
        "MCNadie"
       ],
       "Rizaz",
+      ""
+     ],
+     [
+      [
+       "NC",
+       "K1NGT0"
+      ],
+      "NC",
       ""
      ],
      [
@@ -58515,6 +58699,22 @@
      ],
      [
       [
+       "Makmah",
+       "Oasis"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "astrid",
+       "Masino"
+      ],
+      "astrid",
+      ""
+     ],
+     [
+      [
        "Lover",
        "compare"
       ],
@@ -58523,40 +58723,8 @@
      ],
      [
       [
-       "Gocho",
-       "Eze"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
-     ],
-     [
-      [
-       "K1NGT0",
-       "Nc🇲🇿"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
-     ],
-     [
-      [
        "Mark",
        "Mito"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
-     ],
-     [
-      [
-       "Oasis",
-       "Makmah"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
-     ],
-     [
-      [
-       "astrid",
-       "Masino"
       ],
       "",
       "sin ganador: espera en ✅ Decidir"
@@ -58592,11 +58760,11 @@
      ],
      [
       [
-       "The Og",
+       "OG",
        "Thebradty"
       ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
+      "OG",
+      "Walk-in 1: Thebradty"
      ]
     ],
     "r": "Cuartos"
@@ -58609,7 +58777,7 @@
        "PRAISERIZA"
       ],
       "OG",
-      "ganador: ✅ Decidir"
+      ""
      ],
      [
       [
@@ -58617,10 +58785,23 @@
        "NC"
       ],
       "Makmah",
-      "ganador: ✅ Decidir"
+      ""
      ]
     ],
     "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "PRAISERIZA",
+       "NC"
+      ],
+      "PRAISERIZA",
+      "podio: tercer puesto sin batalla en la llave"
+     ]
+    ],
+    "r": "Tercer puesto"
    },
    {
     "b": [
@@ -58649,14 +58830,14 @@
     7500
    ],
    [
-    "NC",
-    "Semifinal",
-    5250
+    "PRAISERIZA",
+    "Tercero",
+    6000
    ],
    [
-    "PRAISERIZA",
-    "Semifinal",
-    5250
+    "NC",
+    "Cuarto",
+    4500
    ],
    [
     "Gocho",
@@ -58674,8 +58855,33 @@
     2500
    ],
    [
+    "Eze",
+    "Octavos",
+    1250
+   ],
+   [
+    "K1NGT0",
+    "Octavos",
+    1250
+   ],
+   [
     "MCNadie",
     "Octavos",
+    1250
+   ],
+   [
+    "Masino",
+    "Octavos",
+    1250
+   ],
+   [
+    "Oasis",
+    "Octavos",
+    1250
+   ],
+   [
+    "Thebradty",
+    "Cuartos",
     1250
    ],
    [
@@ -58981,11 +59187,11 @@
      ],
      [
       [
-       "1469704413013737585 Lizzenin 🇦🇷",
+       "Lizzenin 🇦🇷",
        "Under",
        "Majiztral"
       ],
-      "1469704413013737585 Lizzenin 🇦🇷",
+      "Lizzenin 🇦🇷",
       "triple (3 bandas)"
      ]
     ],
@@ -59004,7 +59210,7 @@
      [
       [
        "MaYeuTyK",
-       "1469704413013737585 Lizzenin 🇦🇷"
+       "Lizzenin 🇦🇷"
       ],
       "MaYeuTyK",
       ""
@@ -59039,12 +59245,12 @@
     5000
    ],
    [
-    "1469704413013737585 Lizzenin 🇦🇷",
+    "LVS",
     "Semifinal",
     3500
    ],
    [
-    "LVS",
+    "Lizzenin 🇦🇷",
     "Semifinal",
     3500
    ],
@@ -59488,7 +59694,7 @@
        "Simon"
       ],
       "",
-      "cobra: 0223 🇧🇧; cobra: Simon🇺🇸; cobra: Nestor🇺🇾; nadie siguió: ✅ Decidir"
+      "cobra: 0223 🇧🇧; cobra: Simon🇸🇪; cobra: Nestor🇺🇾; nadie siguió: ✅ Decidir"
      ],
      [
       [
@@ -59496,7 +59702,7 @@
        "Nestor"
       ],
       "",
-      "cobra: 0223 🇧🇧; cobra: Simon🇺🇸; cobra: Nestor🇺🇾; nadie siguió: ✅ Decidir"
+      "cobra: 0223 🇧🇧; cobra: Simon🇸🇪; cobra: Nestor🇺🇾; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -61016,6 +61222,19 @@
     "b": [
      [
       [
+       "Dios",
+       "Telmex"
+      ],
+      "Dios",
+      "podio: tercer puesto sin batalla en la llave"
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
        "Majiztral",
        "Mc arepa"
       ],
@@ -61035,8 +61254,8 @@
    ],
    [
     "Telmex",
-    "Semifinal",
-    3500
+    "Cuarto",
+    3000
    ],
    [
     "Mc arepa",
@@ -61054,14 +61273,14 @@
     1000
    ],
    [
-    "Raizer",
-    "Cuartos",
+    "Dios",
+    "Tercero",
     1000
    ],
    [
-    "Dios",
-    "Semifinal",
-    875
+    "Raizer",
+    "Cuartos",
+    1000
    ],
    [
     "Vilca",
@@ -61418,7 +61637,7 @@
        "replisan"
       ],
       "Dios",
-      "Revivido: Dios 🇲🇽; Revivido: replisan"
+      "Revivido: replisan"
      ],
      [
       [
@@ -61436,7 +61655,7 @@
        "CrisZJ"
       ],
       "Fecha",
-      "triple (3 bandas); Revivido: Fecha 🇦🇷"
+      "triple (3 bandas)"
      ],
      [
       [
@@ -61467,17 +61686,22 @@
       ],
       "AbrahamH",
       ""
-     ],
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
      [
       [
        "Dios",
        "Fecha"
       ],
       "Dios",
-      "ganador según #veredictos"
+      ""
      ]
     ],
-    "r": "Semifinales"
+    "r": "Tercer puesto"
    },
    {
     "b": [
@@ -61501,14 +61725,19 @@
     7500
    ],
    [
-    "Fecha",
-    "Semifinal",
-    5250
-   ],
-   [
     "AbrahamH",
     "Subcampeón",
     5000
+   ],
+   [
+    "Dios",
+    "Tercero",
+    4000
+   ],
+   [
+    "Fecha",
+    "Cuarto",
+    3000
    ],
    [
     "replisan",
@@ -61539,11 +61768,6 @@
     "Vilca",
     "Cuartos",
     2000
-   ],
-   [
-    "Dios",
-    "Semifinal",
-    1750
    ]
   ],
   "ver": {
@@ -61710,7 +61934,7 @@
        "Vilca"
       ],
       "NXUZ",
-      "triple (3 bandas); Revivido: Nxuz🇵🇪"
+      "triple (3 bandas)"
      ],
      [
       [
@@ -61727,7 +61951,7 @@
        "OKAM"
       ],
       "AbrahamH",
-      "Revivido: Abraham"
+      ""
      ]
     ],
     "r": "Cuartos"
@@ -61749,17 +61973,22 @@
       ],
       "Soulb",
       ""
-     ],
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
      [
       [
        "AbrahamH",
        "NXUZ"
       ],
       "AbrahamH",
-      "ganador según #veredictos"
+      ""
      ]
     ],
-    "r": "Semifinales"
+    "r": "Tercer puesto"
    },
    {
     "b": [
@@ -61783,19 +62012,19 @@
     7500
    ],
    [
-    "NXUZ",
-    "Semifinal",
-    5250
-   ],
-   [
     "Soulb",
     "Subcampeón",
     5000
    ],
    [
     "AbrahamH",
-    "Semifinal",
-    3500
+    "Tercero",
+    4000
+   ],
+   [
+    "NXUZ",
+    "Cuarto",
+    3000
    ],
    [
     "Adriagner",
@@ -61898,7 +62127,7 @@
        "DarnBless"
       ],
       "MCO",
-      "triple (3 bandas); Revivido: Jupiter"
+      "triple (3 bandas); Revivido: Jupiter 🇲🇽"
      ],
      [
       [
@@ -64109,6 +64338,19 @@
     "b": [
      [
       [
+       "Xervoe",
+       "CrisZJ"
+      ],
+      "Xervoe",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
        "Dios",
        "NXUZ"
       ],
@@ -64132,14 +64374,14 @@
     5000
    ],
    [
-    "CrisZJ",
-    "Semifinal",
-    3500
+    "Xervoe",
+    "Tercero",
+    4000
    ],
    [
-    "Xervoe",
-    "Semifinal",
-    3500
+    "CrisZJ",
+    "Cuarto",
+    3000
    ],
    [
     "Mathhias",
@@ -64301,6 +64543,19 @@
     "b": [
      [
       [
+       "LRS",
+       "Cronox"
+      ],
+      "LRS",
+      "podio: tercer puesto sin batalla en la llave"
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
        "Inku",
        "Gocho"
       ],
@@ -64324,14 +64579,14 @@
     7500
    ],
    [
-    "Cronox",
-    "Semifinal",
-    5250
+    "LRS",
+    "Tercero",
+    6000
    ],
    [
-    "LRS",
-    "Semifinal",
-    5250
+    "Cronox",
+    "Cuarto",
+    4500
    ],
    [
     "Julda",
@@ -65166,7 +65421,7 @@
        "Bloody, Prosu"
       ],
       "OG, Juanpa",
-      ""
+      "Drafteado: Prosu 🇨🇴 _"
      ],
      [
       [
@@ -65202,7 +65457,7 @@
    ],
    [
     "Prosu",
-    "Semifinal",
+    "Subcampeón",
     5125
    ],
    [
@@ -65559,17 +65814,22 @@
       ],
       "Lilñaño",
       ""
-     ],
-     [
-      [
-       "Dios 🇲🇽",
-       "MARTINEZ"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
      ]
     ],
     "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dios",
+       "MaYeuTyK"
+      ],
+      "Dios",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
    },
    {
     "b": [
@@ -65599,13 +65859,13 @@
    ],
    [
     "Dios",
-    "Semifinal",
-    3500
+    "Tercero",
+    4000
    ],
    [
     "MaYeuTyK",
-    "Semifinal",
-    3500
+    "Cuarto",
+    3000
    ],
    [
     "Mito",
@@ -65712,7 +65972,7 @@
      [
       [
        "McK 🇨🇴",
-       "deko"
+       "deko 🇦🇷"
       ],
       "",
       "sin ganador: espera en ✅ Decidir"
@@ -65950,7 +66210,7 @@
        "Deuxs"
       ],
       "PRAISERIZA",
-      "triple (5 bandas)"
+      "triple (5 bandas); Revivido: Tato 🇸🇻"
      ]
     ],
     "r": "Octavos"
@@ -66070,6 +66330,11 @@
     2500
    ],
    [
+    "tato",
+    "Octavos",
+    1875
+   ],
+   [
     "Akuseru",
     "Octavos",
     1250
@@ -66111,11 +66376,6 @@
    ],
    [
     "Vandu",
-    "Octavos",
-    1250
-   ],
-   [
-    "tato",
     "Octavos",
     1250
    ]
@@ -69693,7 +69953,7 @@
   ],
   "n": 720,
   "nombre": "𓆩 𓆪 WORLD OF FREE",
-  "participantes": 43,
+  "participantes": 42,
   "rondas": [
    {
     "b": [
@@ -69708,17 +69968,25 @@
      [
       [
        "Lvel 🇻🇪",
-       "05\\. 🎤 TEO"
+       "Teo"
       ],
       "Lvel 🇻🇪",
       ""
      ],
      [
       [
-       "03\\. 🎤 penescrotopene",
-       "DarnBless"
+       "Magic",
+       "EmiZor"
       ],
-      "03\\. 🎤 penescrotopene",
+      "Magic",
+      ""
+     ],
+     [
+      [
+       "1200",
+       "mc DarnBless 🇨🇴"
+      ],
+      "1200",
       ""
      ],
      [
@@ -69732,7 +70000,7 @@
      [
       [
        "1200",
-       "02\\. 🎤 Izaya"
+       "Izaya"
       ],
       "1200",
       ""
@@ -69740,7 +70008,7 @@
      [
       [
        "1200",
-       "01\\. 🎤"
+       "Panchok"
       ],
       "1200",
       ""
@@ -69763,67 +70031,59 @@
      ],
      [
       [
-       "03\\. 🎤 T MAX TURBO",
+       "1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪",
+       "Panchok 🇨🇱"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Asuka",
+       "onzas.s 🇻🇪"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Dominick 🇵🇪",
+       "onzas.s 🇻🇪"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Emi",
+       "Izaya"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "MC DL",
+       "IZAYA"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "T MAX TURBO",
        "ASUKA"
       ],
       "",
-      "cobra: 03\\. 🎤 T MAX TURBO; cobra: ASUKA; nadie siguió: ✅ Decidir"
+      "sin ganador: espera en ✅ Decidir"
      ],
      [
       [
-       "04\\. 🎤 Dominic",
-       "ONZASS"
-      ],
-      "",
-      "cobra: 04\\. 🎤 Dominic; cobra: onzas.s 🇻🇪; nadie siguió: ✅ Decidir"
-     ],
-     [
-      [
-       "06\\. 🎤 MC DL",
-       "Izaya"
-      ],
-      "",
-      "cobra: 06\\. 🎤 MC DL; cobra: IZAYA; nadie siguió: ✅ Decidir"
-     ],
-     [
-      [
-       "07\\. 🎤 MC Darnbless",
+       "mc DarnBless 🇨🇴",
        "KIXXZ"
       ],
       "",
-      "cobra: 07\\. 🎤 MC Darnbless; cobra: KIXXZ; nadie siguió: ✅ Decidir"
-     ],
-     [
-      [
-       "08\\. 🎤 Magic OG",
-       "EmiZor"
-      ],
-      "",
-      "cobra: 08\\. 🎤 Magic OG; cobra: Emi; nadie siguió: ✅ Decidir"
-     ],
-     [
-      [
-       "01\\. 🎤 1200",
-       "Panchok"
-      ],
-      "",
-      "cobra: 01\\. 🎤 1200; cobra: Panchok 🇨🇱; nadie siguió: ✅ Decidir"
-     ],
-     [
-      [
-       "02\\. 🎤 Asuka",
-       "ONZASS"
-      ],
-      "",
-      "cobra: 02\\. 🎤 Asuka; cobra: onzas.s 🇻🇪; nadie siguió: ✅ Decidir"
-     ],
-     [
-      [
-       "04\\. 🎤 Emi",
-       "Izaya"
-      ],
-      "",
-      "cobra: 04\\. 🎤 Emi; cobra: Izaya; nadie siguió: ✅ Decidir"
+      "sin ganador: espera en ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -69937,6 +70197,11 @@
     2500
    ],
    [
+    "Magic",
+    "Cuartos",
+    2500
+   ],
+   [
     "Marcos",
     "Cuartos",
     2500
@@ -69962,71 +70227,6 @@
     1312
    ],
    [
-    "01\\. 🎤",
-    "Octavos",
-    1250
-   ],
-   [
-    "01\\. 🎤 1200",
-    "Octavos",
-    1250
-   ],
-   [
-    "02\\. 🎤 Asuka",
-    "Octavos",
-    1250
-   ],
-   [
-    "02\\. 🎤 Izaya",
-    "Octavos",
-    1250
-   ],
-   [
-    "03\\. 🎤 T MAX TURBO",
-    "Octavos",
-    1250
-   ],
-   [
-    "04\\. 🎤 Dominic",
-    "Octavos",
-    1250
-   ],
-   [
-    "04\\. 🎤 Emi",
-    "Octavos",
-    1250
-   ],
-   [
-    "05\\. 🎤 TEO",
-    "Octavos",
-    1250
-   ],
-   [
-    "06\\. 🎤 MC DL",
-    "Octavos",
-    1250
-   ],
-   [
-    "07\\. 🎤 MC Darnbless",
-    "Octavos",
-    1250
-   ],
-   [
-    "08\\. 🎤 Magic OG",
-    "Octavos",
-    1250
-   ],
-   [
-    "ASUKA",
-    "Octavos",
-    1250
-   ],
-   [
-    "DarnBless",
-    "Octavos",
-    1250
-   ],
-   [
     "EmiZor",
     "Octavos",
     1250
@@ -70042,18 +70242,8 @@
     1250
    ],
    [
-    "Magic",
-    "Cuartos",
-    1250
-   ],
-   [
     "Malva",
     "Cuartos",
-    1250
-   ],
-   [
-    "ONZASS",
-    "Octavos",
     1250
    ],
    [
@@ -70064,6 +70254,16 @@
    [
     "Shogun",
     "Cuartos",
+    1250
+   ],
+   [
+    "Teo",
+    "Octavos",
+    1250
+   ],
+   [
+    "mc DarnBless 🇨🇴",
+    "Octavos",
     1250
    ]
   ],
@@ -72639,6 +72839,11 @@
     5125
    ],
    [
+    "Millonari-O",
+    "Semifinal",
+    5125
+   ],
+   [
     "Gian",
     "Subcampeón",
     5000
@@ -72650,11 +72855,6 @@
    ],
    [
     "LRS",
-    "Semifinal",
-    2625
-   ],
-   [
-    "Millonari-O",
     "Semifinal",
     2625
    ],
@@ -73000,7 +73200,7 @@
        "Gus"
       ],
       "Six",
-      "Walk-in 1: six; Walk-in 1: gus 🇺🇾"
+      "Walk-in 1: six 🇦🇱; Walk-in 1: gus 🇺🇾"
      ],
      [
       [
@@ -73443,6 +73643,246 @@
   ],
   "ver": {
    "min": 93,
+   "v": 1
+  }
+ },
+ "740": {
+  "dia": "2026-10-13",
+  "escala": "8-15",
+  "fecha": "13/10",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1559706617178619976"
+  ],
+  "n": 740,
+  "nombre": "World Of Free EVENT",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Drope",
+       "Musicdum"
+      ],
+      "Drope",
+      ""
+     ],
+     [
+      [
+       "Marto AR",
+       "LRS"
+      ],
+      "Marto AR",
+      ""
+     ],
+     [
+      [
+       "Under🇨🇴",
+       "Chop🇭🇳"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Drope",
+       "Scritura"
+      ],
+      "Drope",
+      ""
+     ],
+     [
+      [
+       "Marto AR",
+       "Kusoh"
+      ],
+      "Marto AR",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Marto AR",
+       "Drope"
+      ],
+      "Marto AR",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "Marto AR",
+    "Campeón",
+    7500
+   ],
+   [
+    "Drope",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Kusoh",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Scritura",
+    "Cuartos",
+    2000
+   ],
+   [
+    "LRS",
+    "Octavos",
+    625
+   ],
+   [
+    "Musicdum",
+    "Octavos",
+    625
+   ]
+  ],
+  "ver": {
+   "min": 150,
+   "v": 1
+  }
+ },
+ "741": {
+  "dia": "2026-10-29",
+  "escala": "8-15",
+  "fecha": "29/10",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1565464227823485063"
+  ],
+  "n": 741,
+  "nombre": "SKIBIDI TOILET",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "MaYeuTyK",
+       "OEP"
+      ],
+      "MaYeuTyK",
+      ""
+     ],
+     [
+      [
+       "LRS",
+       "fandemotera"
+      ],
+      "LRS",
+      ""
+     ],
+     [
+      [
+       "JEIXDER",
+       "Krish"
+      ],
+      "JEIXDER",
+      "Revivido: Krish 🇪🇸"
+     ],
+     [
+      [
+       "Krish",
+       "Marcos"
+      ],
+      "Krish",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "MaYeuTyK",
+       "LRS"
+      ],
+      "MaYeuTyK",
+      ""
+     ],
+     [
+      [
+       "JEIXDER",
+       "Krish"
+      ],
+      "JEIXDER",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "JEIXDER",
+       "MaYeuTyK"
+      ],
+      "JEIXDER",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "JEIXDER",
+    "Campeón",
+    7500
+   ],
+   [
+    "MaYeuTyK",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Krish",
+    "Semifinal",
+    3750
+   ],
+   [
+    "LRS",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Marcos",
+    "Cuartos",
+    2000
+   ],
+   [
+    "OEP",
+    "Cuartos",
+    2000
+   ],
+   [
+    "fandemotera",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 47,
+   "org": "juega",
    "v": 1
   }
  }

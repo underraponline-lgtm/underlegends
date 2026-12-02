@@ -8,7 +8,7 @@
    "lista": [
     [
      "multi",
-     "Juega un evento del servidor con el multiplicador más alto",
+     "Compite en un evento del servidor con el multiplicador más alto",
      "facil",
      1,
      300
@@ -1761,7 +1761,7 @@
    "lista": [
     [
      "eventos2",
-     "Juega 2 eventos",
+     "Compite en 2 eventos",
      "facil",
      2,
      300
@@ -2066,6 +2066,12 @@
      8,
      0
     ],
+    "Drope": [
+     1,
+     2,
+     2,
+     0
+    ],
     "Dynoco": [
      3,
      8,
@@ -2313,7 +2319,7 @@
      0
     ],
     "Kusoh": [
-     1,
+     2,
      4,
      4,
      0
@@ -2331,7 +2337,7 @@
      0
     ],
     "LRS": [
-     6,
+     7,
      4,
      4,
      0
@@ -2457,9 +2463,9 @@
      0
     ],
     "Marto AR": [
+     2,
      1,
-     16,
-     16,
+     1,
      0
     ],
     "Masino": [
@@ -2534,6 +2540,12 @@
      8,
      0
     ],
+    "Musicdum": [
+     1,
+     16,
+     16,
+     0
+    ],
     "NC": [
      9,
      1,
@@ -2590,8 +2602,8 @@
     ],
     "ONDADISKO": [
      1,
-     4,
-     4,
+     2,
+     2,
      0
     ],
     "ONZASS": [
@@ -2763,7 +2775,7 @@
      0
     ],
     "Scritura": [
-     2,
+     3,
      4,
      4,
      0
@@ -3109,6 +3121,7 @@
     "Delux": 900,
     "Dominick": 900,
     "Drexx": 300,
+    "Drope": 600,
     "Dynoco": 300,
     "El Wachin": 600,
     "EmiZor": 900,
@@ -3133,7 +3146,7 @@
     "Kochi": 300,
     "Kravitz": 900,
     "Krish": 300,
-    "Kusoh": 600,
+    "Kusoh": 900,
     "LAST": 2900,
     "LRS": 900,
     "Leonart": 900,
@@ -3150,6 +3163,7 @@
     "Majiztral": 300,
     "Makmah": 900,
     "Marcos": 900,
+    "Marto AR": 2900,
     "Masino": 900,
     "Mato 🇧🇴": 300,
     "Miniboy": 900,
@@ -3221,7 +3235,7 @@
    "lista": [
     [
      "multi",
-     "Juega un evento del servidor con el multiplicador más alto",
+     "Compite en un evento del servidor con el multiplicador más alto",
      "facil",
      1,
      300
@@ -3250,7 +3264,7 @@
     ],
     [
      "dorado",
-     "Juega el evento dorado de Snake Rap",
+     "Compite en el evento dorado de Snake Rap",
      "dorado",
      1,
      600,
@@ -4225,6 +4239,13 @@
      0,
      0
     ],
+    "MARTINES": [
+     0,
+     0,
+     4,
+     0,
+     0
+    ],
     "MATUK 🇦🇷": [
      0,
      0,
@@ -4299,13 +4320,6 @@
      0,
      0,
      8,
-     0,
-     0
-    ],
-    "Martines": [
-     0,
-     0,
-     4,
      0,
      0
     ],
@@ -5181,7 +5195,7 @@
    "lista": [
     [
      "formato",
-     "Juega un evento que no sea 1 vs 1: 2 vs 2, pandillas, multiverse, 5 vidas…",
+     "Compite en un evento que no sea 1 vs 1: 2 vs 2, pandillas, multiverse, 5 vidas…",
      "facil",
      1,
      300
@@ -5210,7 +5224,7 @@
     ],
     [
      "dorado",
-     "Juega el evento dorado de Freestyle Zone",
+     "Compite en el evento dorado de Freestyle Zone",
      "dorado",
      1,
      600,
@@ -5222,83 +5236,6 @@
     ".SosaATR": [
      1,
      3,
-     0,
-     0,
-     0
-    ],
-    "01\\. 🎤": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "01\\. 🎤 1200": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "02\\. 🎤 Asuka": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "02\\. 🎤 Izaya": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "03\\. 🎤 T MAX TURBO": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "04\\. 🎤 Dominic": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "04\\. 🎤 Emi": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "05\\. 🎤 TEO": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "06\\. 🎤 MC DL": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "07\\. 🎤 MC Darnbless": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "08\\. 🎤 Magic OG": [
-     0,
-     0,
      0,
      0,
      0
@@ -5348,13 +5285,6 @@
     "ANG": [
      0,
      1,
-     0,
-     0,
-     0
-    ],
-    "ASUKA": [
-     0,
-     0,
      0,
      0,
      0
@@ -5914,7 +5844,7 @@
     ],
     "JEIXDER": [
      0,
-     2,
+     3,
      0,
      0,
      0
@@ -5996,13 +5926,6 @@
      0,
      0
     ],
-    "Khalil": [
-     1,
-     0,
-     0,
-     0,
-     0
-    ],
     "Kochi2011": [
      1,
      2,
@@ -6033,7 +5956,7 @@
     ],
     "Krish": [
      0,
-     1,
+     2,
      0,
      0,
      0
@@ -6067,8 +5990,8 @@
      0
     ],
     "LRS": [
-     2,
-     4,
+     3,
+     5,
      0,
      0,
      0
@@ -6171,6 +6094,13 @@
      0,
      0
     ],
+    "MARTINES": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
     "MAT MC": [
      0,
      1,
@@ -6208,7 +6138,7 @@
     ],
     "MaYeuTyK": [
      0,
-     5,
+     6,
      0,
      0,
      0
@@ -6250,19 +6180,12 @@
     ],
     "Marcos": [
      0,
-     6,
+     7,
      0,
      0,
      0
     ],
     "Mark98": [
-     0,
-     1,
-     0,
-     0,
-     0
-    ],
-    "Martines": [
      0,
      1,
      0,
@@ -6444,6 +6367,13 @@
      0,
      0
     ],
+    "OEP": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
     "OG": [
      1,
      2,
@@ -6459,13 +6389,6 @@
      0
     ],
     "ONDADISKO": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "ONZASS": [
      0,
      0,
      0,
@@ -6566,13 +6489,6 @@
     "QUEEN": [
      0,
      0,
-     0,
-     0,
-     0
-    ],
-    "REPECHAJE": [
-     0,
-     1,
      0,
      0,
      0
@@ -6962,6 +6878,13 @@
      0,
      0
     ],
+    "fandemotera": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
     "fenix": [
      0,
      0,
@@ -7022,6 +6945,13 @@
      1,
      4,
      1,
+     0,
+     0
+    ],
+    "mc DarnBless 🇨🇴": [
+     0,
+     0,
+     0,
      0,
      0
     ],
@@ -7120,8 +7050,8 @@
     "KIRITO": 300,
     "Karumailafmasha🇹🇼": 300,
     "Keider": 600,
-    "Khalil": 300,
     "Kochi2011": 2900,
+    "Krish": 600,
     "Kyss": 600,
     "LAST": 600,
     "LRS": 900,
@@ -7200,7 +7130,7 @@
    "lista": [
     [
      "eventos2",
-     "Juega 2 eventos",
+     "Compite en 2 eventos",
      "facil",
      2,
      300
@@ -7229,7 +7159,7 @@
     ],
     [
      "dorado",
-     "Juega el evento dorado de Academia de Rap",
+     "Compite en el evento dorado de Academia de Rap",
      "dorado",
      1,
      600,
@@ -7254,7 +7184,7 @@
     ],
     "19": [
      1,
-     0,
+     1,
      4,
      0,
      0
@@ -7861,6 +7791,13 @@
      0,
      1
     ],
+    "MARTINES": [
+     1,
+     0,
+     4,
+     0,
+     0
+    ],
     "MCO": [
      5,
      0,
@@ -7891,13 +7828,6 @@
     ],
     "Marcos": [
      3,
-     0,
-     4,
-     0,
-     0
-    ],
-    "Martines": [
-     1,
      0,
      4,
      0,
@@ -8460,6 +8390,7 @@
    "pts": {
     "0223 🇧🇧": 300,
     "1200": 1000,
+    "19": 600,
     "19 FLEIVA WACK": 2900,
     "AREZ": 300,
     "Adriagner": 300,
@@ -8552,7 +8483,7 @@
    "lista": [
     [
      "multi",
-     "Juega un evento del servidor con el multiplicador más alto",
+     "Compite en un evento del servidor con el multiplicador más alto",
      "facil",
      1,
      300
@@ -8581,7 +8512,7 @@
     ],
     [
      "dorado",
-     "Juega el evento dorado de Snake Rap",
+     "Compite en el evento dorado de Snake Rap",
      "dorado",
      1,
      600,
@@ -8590,6 +8521,13 @@
     ]
    ],
    "prog": {
+    ".SosaATR": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
     "0223 🇧🇧": [
      0,
      0,
@@ -8598,13 +8536,6 @@
      0
     ],
     "1200": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "1469704413013737585 Lizzenin 🇦🇷": [
      0,
      0,
      0,
@@ -9360,6 +9291,13 @@
      0,
      0
     ],
+    "K1NGT0": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
     "KARDIOLOGO": [
      0,
      0,
@@ -9521,6 +9459,13 @@
      0,
      0
     ],
+    "Lizzenin 🇦🇷": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
     "Lord Viruzz": [
      0,
      0,
@@ -9664,7 +9609,7 @@
     "Mc arepa": [
      0,
      0,
-     2,
+     3,
      0,
      0
     ],
@@ -9706,7 +9651,7 @@
     "Monet": [
      0,
      1,
-     1,
+     2,
      0,
      0
     ],
@@ -9726,7 +9671,7 @@
     ],
     "NC": [
      0,
-     1,
+     2,
      1,
      0,
      0
@@ -9790,7 +9735,7 @@
     "OKAM": [
      0,
      0,
-     1,
+     2,
      0,
      0
     ],
@@ -9818,7 +9763,7 @@
     "PRAISERIZA": [
      0,
      1,
-     1,
+     2,
      0,
      0
     ],
@@ -10116,6 +10061,13 @@
      0,
      0
     ],
+    "Thebradty": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
     "Tmax Turbo [PN]": [
      0,
      0,
@@ -10307,7 +10259,7 @@
     ],
     "astrid": [
      0,
-     0,
+     1,
      0,
      0,
      0
@@ -10509,9 +10461,12 @@
     "Mc arepa": 1000,
     "Miniboy": 2900,
     "Mito": 2900,
+    "Monet": 1000,
     "NXUZ": 300,
     "Noone": 600,
+    "OKAM": 1000,
     "Oasis": 1000,
+    "PRAISERIZA": 1000,
     "PUNISHER": 600,
     "Panchok": 1000,
     "Prosu": 600,
@@ -10530,7 +10485,7 @@
    "lista": [
     [
      "formato",
-     "Juega un evento que no sea 1 vs 1: 2 vs 2, pandillas, multiverse, 5 vidas…",
+     "Compite en un evento que no sea 1 vs 1: 2 vs 2, pandillas, multiverse, 5 vidas…",
      "facil",
      1,
      300
@@ -10559,7 +10514,7 @@
     ],
     [
      "dorado",
-     "Juega el evento dorado de Freestyle Discord Series",
+     "Compite en el evento dorado de Freestyle Discord Series",
      "dorado",
      1,
      600,
@@ -10822,7 +10777,7 @@
     ],
     "Dominic 🇲🇽": [
      0,
-     0,
+     1,
      4,
      0,
      0
@@ -11930,6 +11885,7 @@
     "Deko": 600,
     "Deuxs": 1300,
     "Dios": 1200,
+    "Dominic 🇲🇽": 600,
     "Dominick": 300,
     "Drexx": 300,
     "Dyzz": 300,
@@ -12005,7 +11961,7 @@
    "lista": [
     [
      "multi",
-     "Juega un evento del servidor con el multiplicador más alto",
+     "Compite en un evento del servidor con el multiplicador más alto",
      "facil",
      1,
      300
@@ -12034,7 +11990,7 @@
     ],
     [
      "dorado",
-     "Juega el evento dorado de FMS Ceuta",
+     "Compite en el evento dorado de FMS Ceuta",
      "dorado",
      1,
      600,
@@ -12061,12 +12017,6 @@
      "s": [
       "WOF",
       "ACAD"
-     ]
-    },
-    "23": {
-     "d": [],
-     "s": [
-      "CH"
      ]
     },
     "AbrahamH": {
@@ -12151,6 +12101,16 @@
       "CH"
      ]
     },
+    "Calíz": {
+     "d": [
+      0,
+      1
+     ],
+     "s": [
+      "FFA",
+      "LKR"
+     ]
+    },
     "Chente": {
      "d": [
       5
@@ -12221,16 +12181,6 @@
      "s": [
       "FFA",
       "CH"
-     ]
-    },
-    "Deuxs": {
-     "d": [
-      1,
-      5
-     ],
-     "s": [
-      "FFA",
-      "URBF"
      ]
     },
     "Dios": {
@@ -12358,6 +12308,12 @@
      "s": [
       "CH",
       "FFA"
+     ]
+    },
+    "K1NGT0": {
+     "d": [],
+     "s": [
+      "CH"
      ]
     },
     "Keider": {
@@ -12579,7 +12535,7 @@
      ],
      "s": [
       "DDS",
-      "DDF"
+      "FDS"
      ]
     },
     "OG": {
@@ -12594,8 +12550,7 @@
     },
     "ONZASS": {
      "d": [
-      1,
-      2
+      1
      ],
      "s": [
       "WOF",
@@ -12896,6 +12851,17 @@
     }
    },
    "presas": {
+    ".SosaATR": [
+     "BTRX",
+     "revancha",
+     [
+      582,
+      "DDS",
+      "27/10",
+      "cuartos"
+     ],
+     0
+    ],
     "0223 🇧🇧": [
      "Assuan",
      "revancha",
@@ -12915,12 +12881,6 @@
     ],
     "123 🇦🇲": [
      "Thaniel",
-     "escena",
-     null,
-     0
-    ],
-    "1469704413013737585 Lizzenin 🇦🇷": [
-     "crakero",
      "escena",
      null,
      0
@@ -13001,7 +12961,7 @@
      0
     ],
     "Afinnpapa": [
-     "ONZASS",
+     "Kusoh",
      "escena",
      null,
      0
@@ -13146,7 +13106,7 @@
      0
     ],
     "BLITZ": [
-     "Gus",
+     "Magic",
      "escena",
      null,
      0
@@ -13163,7 +13123,7 @@
      0
     ],
     "BTRX": [
-     "MaYeuTyK",
+     "Calíz",
      "escena",
      null,
      0
@@ -13301,7 +13261,7 @@
      0
     ],
     "Chente": [
-     "Magic",
+     "Deko",
      "escena",
      null,
      0
@@ -13393,10 +13353,10 @@
      0
     ],
     "DarnBless": [
-     "Paria",
+     "BNA",
      "escena",
      null,
-     1
+     0
     ],
     "Deikka": [
      "Efimero",
@@ -13597,7 +13557,7 @@
      0
     ],
     "Elinge_TIMP": [
-     "Simon",
+     "Yor",
      "escena",
      null,
      0
@@ -13674,7 +13634,7 @@
       671,
       "DDS",
       "21/11",
-      "semifinales"
+      "tercer lugar"
      ],
      0
     ],
@@ -13879,7 +13839,7 @@
      0
     ],
     "JEIXDER": [
-     "Deuxs",
+     "Jupiter",
      "escena",
      null,
      0
@@ -13949,9 +13909,14 @@
      0
     ],
     "K1NGT0": [
-     "Simon",
-     "escena",
-     null,
+     "NC",
+     "revancha",
+     [
+      656,
+      "CH",
+      "13/11",
+      "octavos"
+     ],
      0
     ],
     "KARDIOLOGO": [
@@ -14075,7 +14040,7 @@
      0
     ],
     "Krish": [
-     "ONZASS",
+     "Player",
      "escena",
      null,
      0
@@ -14234,6 +14199,12 @@
     ],
     "LitKunai": [
      "Julda",
+     "escena",
+     null,
+     0
+    ],
+    "Lizzenin 🇦🇷": [
+     "crakero",
      "escena",
      null,
      0
@@ -14534,7 +14505,7 @@
      0
     ],
     "Mosquitrap 🦟": [
-     "Ariaxer",
+     "Jupiter",
      "escena",
      null,
      0
@@ -14616,7 +14587,7 @@
      0
     ],
     "Number VE": [
-     "Drexx",
+     "MaYeuTyK",
      "escena",
      null,
      0
@@ -14934,13 +14905,13 @@
      0
     ],
     "Showsero🇬🇵": [
-     "MaYeuTyK",
+     "Calíz",
      "escena",
      null,
      0
     ],
     "Simon": [
-     "23",
+     "K1NGT0",
      "escena",
      null,
      0
@@ -14969,14 +14940,9 @@
      0
     ],
     "Sosa": [
-     "Colesito",
-     "revancha",
-     [
-      398,
-      "ACAD",
-      "22/09",
-      "cuartos"
-     ],
+     "Izaya",
+     "escena",
+     null,
      0
     ],
     "Soulb": [
@@ -15089,6 +15055,17 @@
      "Julda",
      "escena",
      null,
+     0
+    ],
+    "Thebradty": [
+     "OG",
+     "revancha",
+     [
+      656,
+      "CH",
+      "13/11",
+      "cuartos"
+     ],
      0
     ],
     "Tmax Turbo [PN]": [
@@ -15305,7 +15282,7 @@
      0
     ],
     "Zanz": [
-     "Simon",
+     "K1NGT0",
      "escena",
      null,
      0
@@ -15981,7 +15958,7 @@
     "Dios": [
      1,
      4,
-     8,
+     9,
      0,
      0
     ],
@@ -16995,8 +16972,8 @@
     ],
     "Xervoe": [
      1,
-     2,
-     6,
+     3,
+     7,
      1,
      0
     ],
@@ -17207,7 +17184,7 @@
     "DEATH ROW": 900,
     "DELIRANTE": 300,
     "DIANA 🇦🇷": 300,
-    "DarnBless": 900,
+    "DarnBless": 300,
     "Deko": 300,
     "Deuxs": 300,
     "Dios": 2900,
@@ -17315,7 +17292,7 @@
     "Vandu": 300,
     "Vilca": 300,
     "WAYO": 300,
-    "Xervoe": 2100,
+    "Xervoe": 3700,
     "Xplicit": 300,
     "Yeyox": 300,
     "ZAFE": 300,
@@ -17344,14 +17321,14 @@
    "lista": [
     [
      "formato",
-     "Juega un evento que no sea 1 vs 1: 2 vs 2, pandillas, multiverse, 5 vidas…",
+     "Compite en un evento que no sea 1 vs 1: 2 vs 2, pandillas, multiverse, 5 vidas…",
      "facil",
      1,
      300
     ],
     [
      "eventos4",
-     "Juega 4 eventos",
+     "Compite en 4 eventos",
      "media",
      4,
      600
@@ -17373,7 +17350,7 @@
     ],
     [
      "dorado",
-     "Juega el evento dorado de Freestyle Zone",
+     "Compite en el evento dorado de Freestyle Zone",
      "dorado",
      1,
      600,
@@ -17450,6 +17427,14 @@
      "s": [
       "CH",
       "ACAD"
+     ]
+    },
+    "BLITZ": {
+     "d": [
+      6
+     ],
+     "s": [
+      "FFA"
      ]
     },
     "Bloody": {
@@ -17605,15 +17590,6 @@
       "CH"
      ]
     },
-    "Efimero": {
-     "d": [
-      5
-     ],
-     "s": [
-      "WOF",
-      "CH"
-     ]
-    },
     "EmiZor": {
      "d": [
       6
@@ -17661,6 +17637,16 @@
      ],
      "s": [
       "FFA"
+     ]
+    },
+    "Gus": {
+     "d": [
+      2,
+      5
+     ],
+     "s": [
+      "FFA",
+      "ACAD"
      ]
     },
     "Inku": {
@@ -17727,16 +17713,6 @@
       "CEU"
      ]
     },
-    "LRS": {
-     "d": [
-      0,
-      3
-     ],
-     "s": [
-      "FFA",
-      "CH"
-     ]
-    },
     "Lalox": {
      "d": [
       3,
@@ -17745,6 +17721,15 @@
      "s": [
       "FFA",
       "CH"
+     ]
+    },
+    "Leonart": {
+     "d": [
+      2
+     ],
+     "s": [
+      "ACAD",
+      "FFA"
      ]
     },
     "Lilñaño": {
@@ -17839,8 +17824,8 @@
     "Masino": {
      "d": [],
      "s": [
-      "DDF",
-      "CH"
+      "CH",
+      "DDF"
      ]
     },
     "Mathhias": {
@@ -18250,6 +18235,16 @@
      "s": [
       "FFA"
      ]
+    },
+    "yinn": {
+     "d": [
+      5,
+      6
+     ],
+     "s": [
+      "FFA",
+      "ACAD"
+     ]
     }
    },
    "presas": {
@@ -18480,7 +18475,7 @@
      0
     ],
     "BLITZ": [
-     "Marto AR",
+     "Kyss",
      "escena",
      null,
      0
@@ -18612,13 +18607,13 @@
      0
     ],
     "CrisZJ": [
-     "NXUZ",
+     "Xervoe",
      "revancha",
      [
       687,
       "DDS",
       "23/11",
-      "semifinales"
+      "tercer lugar"
      ],
      0
     ],
@@ -18691,7 +18686,7 @@
      0
     ],
     "DarnBless": [
-     "Keider",
+     "Leonart",
      "escena",
      null,
      0
@@ -18758,7 +18753,7 @@
      0
     ],
     "Dominick": [
-     "Soulb",
+     "yinn",
      "escena",
      null,
      0
@@ -18901,7 +18896,7 @@
       671,
       "DDS",
       "21/11",
-      "semifinales"
+      "tercer lugar"
      ],
      0
     ],
@@ -18986,7 +18981,7 @@
      0
     ],
     "Gian": [
-     "Marto AR",
+     "BLITZ",
      "escena",
      null,
      0
@@ -19096,7 +19091,7 @@
      0
     ],
     "JEIXDER": [
-     "Efimero",
+     "Gus",
      "escena",
      null,
      0
@@ -19164,9 +19159,14 @@
      0
     ],
     "K1NGT0": [
-     "tato",
-     "escena",
-     null,
+     "NC",
+     "revancha",
+     [
+      656,
+      "CH",
+      "13/11",
+      "octavos"
+     ],
      0
     ],
     "KRS": [
@@ -19330,7 +19330,7 @@
      0
     ],
     "LRS": [
-     "Geoka",
+     "Dios",
      "escena",
      null,
      0
@@ -19450,7 +19450,7 @@
      0
     ],
     "Lvel": [
-     "LRS",
+     "Dios",
      "escena",
      null,
      0
@@ -19784,7 +19784,7 @@
      0
     ],
     "Number VE": [
-     "Dominick",
+     "Adriagner",
      "escena",
      null,
      0
@@ -19818,7 +19818,7 @@
      0
     ],
     "ONZASS": [
-     "crakero",
+     "Marto AR",
      "escena",
      null,
      0
@@ -20006,7 +20006,7 @@
      0
     ],
     "Rodas": [
-     "Julda",
+     "crakero",
      "escena",
      null,
      0
@@ -21166,7 +21166,7 @@
   ".SosaATR": 3100,
   "0223 🇧🇧": 900,
   "1200": 4800,
-  "19": 300,
+  "19": 900,
   "19 FLEIVA WACK": 7000,
   "23": 600,
   "3279 🇧🇭": 300,
@@ -21243,18 +21243,20 @@
   "DO-C": 600,
   "Dantemx": 1200,
   "DarkoMC": 300,
-  "DarnBless": 2800,
+  "DarnBless": 2200,
   "Deko": 900,
   "Delux": 3400,
   "Denik": 300,
   "Desio": 600,
   "Deuxs": 2500,
   "Dios": 6400,
+  "Dominic 🇲🇽": 600,
   "Dominick": 5900,
   "Drakm": 300,
   "Drelain": 300,
   "Drexx": 5500,
   "Drezz🇵🇪": 300,
+  "Drope": 600,
   "Dynoco": 3100,
   "Dyzz": 2700,
   "EGI": 300,
@@ -21344,7 +21346,6 @@
   "Keider": 3300,
   "Keozz": 1300,
   "Keplatoo🇪🇸": 600,
-  "Khalil": 300,
   "Kminant": 300,
   "Kochi": 600,
   "Kochi2011": 2900,
@@ -21352,11 +21353,11 @@
   "Korey": 300,
   "Kravitz": 1200,
   "Krinkross🇪🇸": 300,
-  "Krish": 600,
+  "Krish": 1200,
   "Kronos": 300,
   "Kun Z": 300,
   "Kuni": 300,
-  "Kusoh": 600,
+  "Kusoh": 900,
   "Kyron": 300,
   "Kyss": 3500,
   "LAST": 4800,
@@ -21402,7 +21403,7 @@
   "Marcos": 2800,
   "Mark98": 1600,
   "Marley🇦🇷": 300,
-  "Marto AR": 600,
+  "Marto AR": 3500,
   "Masino": 2800,
   "Mathhias": 4700,
   "Matias": 300,
@@ -21418,7 +21419,7 @@
   "Mito": 7200,
   "Mochi DG": 300,
   "Molusco": 6700,
-  "Monet": 3800,
+  "Monet": 4800,
   "Mosquitrap 🦟": 5000,
   "Motera": 4200,
   "Mr.Kude": 1400,
@@ -21439,7 +21440,7 @@
   "Number": 300,
   "Number VE": 2800,
   "OG": 11800,
-  "OKAM": 5100,
+  "OKAM": 6100,
   "ONDADISKO": 600,
   "ONZASS": 1200,
   "Oasis": 12700,
@@ -21447,7 +21448,7 @@
   "Over": 10900,
   "PAPA DE TOALLIN": 300,
   "PIERR🇵🇪": 300,
-  "PRAISERIZA": 6700,
+  "PRAISERIZA": 7700,
   "PROMETHEUS BIB 🇨🇴": 300,
   "PUNISHER": 600,
   "Panchok": 10700,
@@ -21543,7 +21544,7 @@
   "XXX 🇻🇪": 300,
   "XXXX 🇻🇪": 300,
   "Xclusivo": 6700,
-  "Xervoe": 2100,
+  "Xervoe": 3700,
   "Xplicit": 600,
   "Xubaru": 4500,
   "YIN-SON 🇺🇸": 1000,

@@ -10,6 +10,7 @@
   "nombre": "RAP SIN GROSERIAS 1",
   "ns": 1,
   "participantes": 8,
+  "personas": 8,
   "rondas": [
    {
     "b": [
@@ -115,6 +116,7 @@
   "nombre": "𓆩⚡𓆪 WORLD OF FREE",
   "ns": 1,
   "participantes": 8,
+  "personas": 8,
   "rondas": [
    {
     "b": [
@@ -422,6 +424,8 @@
   "nombre": "Fat under Palooza",
   "ns": 1,
   "participantes": 6,
+  "personas": 6,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -855,6 +859,8 @@
   "nombre": "VERSO STYLE everyone",
   "ns": 1,
   "participantes": 7,
+  "personas": 7,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -910,6 +916,19 @@
     "b": [
      [
       [
+       "LAST",
+       "Mika🇵🇷"
+      ],
+      "LAST",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
        "Mito",
        "Vize"
       ],
@@ -934,12 +953,12 @@
    ],
    [
     "LAST",
-    "Semifinal",
+    "Tercero",
     0
    ],
    [
     "Mika🇵🇷",
-    "Semifinal",
+    "Cuarto",
     0
    ],
    [
@@ -1019,6 +1038,8 @@
   "nombre": "TIRAR MORBO",
   "ns": 1,
   "participantes": 9,
+  "personas": 7,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -1176,6 +1197,8 @@
   "nombre": "INICIO",
   "ns": 1,
   "participantes": 7,
+  "personas": 7,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -1708,6 +1731,8 @@
   "nombre": "EL BOLSILLO MAGICO DE DORAEMON",
   "ns": 1,
   "participantes": 4,
+  "personas": 4,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -1779,6 +1804,7 @@
   "nombre": "- RED BULL TORNEO DE PLAZAS 2026 -",
   "ns": 1,
   "participantes": 8,
+  "personas": 8,
   "rondas": [
    {
     "b": [
@@ -2142,6 +2168,8 @@
   "nombre": "(sin titulo)",
   "ns": 1,
   "participantes": 7,
+  "personas": 7,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -2356,6 +2384,8 @@
   "nombre": "ZAIK CUP",
   "ns": 1,
   "participantes": 4,
+  "personas": 4,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -2536,6 +2566,8 @@
   "nombre": "ESTACION FANTASMAL",
   "ns": 1,
   "participantes": 7,
+  "personas": 7,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -2659,6 +2691,8 @@
   "nombre": "5 VIDAS 18:53",
   "ns": 1,
   "participantes": 7,
+  "personas": 7,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -2837,40 +2871,49 @@
       ],
       "Player",
       "batalla 22 · votos 1–0"
+     ],
+     [
+      [
+       "TøKīØ🦠🧠",
+       "Player"
+      ],
+      "",
+      "batalla 23 · sin ganador: ningún juez votó con texto"
      ]
     ],
     "r": "5 vidas"
    }
   ],
+  "sin_terminar": 1,
   "sv": "LKR",
   "tabla": [
    [
     "Lastima🏳️‍🌈",
-    "Campeón",
+    "En pie",
     0
    ],
    [
     "Shadow",
-    "Campeón",
+    "En pie",
     0
    ],
    [
     "Player",
-    "Tercero",
+    "En pie",
     0
    ],
    [
     "TøKīØ🦠🧠",
-    "Cuarto",
-    0
-   ],
-   [
-    "Calíz",
-    "Cuartos",
+    "En pie",
     0
    ],
    [
     "LAST",
+    "En pie",
+    0
+   ],
+   [
+    "Calíz",
     "Cuartos",
     0
    ],
@@ -3389,6 +3432,7 @@
   "nombre": "RAP SIN GROSERIAS 2",
   "ns": 1,
   "participantes": 8,
+  "personas": 8,
   "rondas": [
    {
     "b": [
@@ -3530,6 +3574,7 @@
   "nombre": "GG SANGRERAP 1",
   "ns": 1,
   "participantes": 16,
+  "personas": 15,
   "rondas": [
    {
     "b": [
@@ -3762,6 +3807,8 @@
   "nombre": "PORNO TRANS",
   "ns": 1,
   "participantes": 5,
+  "personas": 5,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -3839,6 +3886,7 @@
   "nombre": "NOMBRE COMPETENCIA",
   "ns": 1,
   "participantes": 9,
+  "personas": 9,
   "rondas": [
    {
     "b": [
@@ -4095,6 +4143,8 @@
   "nombre": "PUERTA MAGICA",
   "ns": 1,
   "participantes": 6,
+  "personas": 6,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -4384,6 +4434,7 @@
   "nombre": "MF DOOM Y MADLIB EDICION 1",
   "ns": 1,
   "participantes": 9,
+  "personas": 9,
   "rondas": [
    {
     "b": [
@@ -4610,6 +4661,7 @@
   "nombre": "LLAVES PARA LA DISCORD STYLE 18",
   "ns": 1,
   "participantes": 17,
+  "personas": 17,
   "rondas": [
    {
     "b": [
@@ -5036,6 +5088,8 @@
   "nombre": "DISOBEY",
   "ns": 1,
   "participantes": 10,
+  "personas": 7,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -5161,6 +5215,7 @@
   "nombre": "GRAND THEFT AUTO",
   "ns": 1,
   "participantes": 15,
+  "personas": 15,
   "rondas": [
    {
     "b": [
@@ -5434,6 +5489,7 @@
   "nombre": "GG SANGRERAP 4",
   "ns": 1,
   "participantes": 8,
+  "personas": 8,
   "rondas": [
    {
     "b": [
@@ -5562,6 +5618,8 @@
   "nombre": "COMPE NOS FOLLAMOS A NOBITA",
   "ns": 1,
   "participantes": 6,
+  "personas": 6,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -5719,6 +5777,8 @@
   "nombre": "COMPE NOS FOLLAMOS A NOBITA",
   "ns": 1,
   "participantes": 6,
+  "personas": 6,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -5836,6 +5896,8 @@
   "nombre": "RAPER CUP VOL.1",
   "ns": 1,
   "participantes": 5,
+  "personas": 5,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -5913,6 +5975,8 @@
   "nombre": "5 VIDAS 21:12",
   "ns": 1,
   "participantes": 6,
+  "personas": 6,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -6024,36 +6088,37 @@
     "r": "5 vidas"
    }
   ],
+  "sin_terminar": 1,
   "sv": "LKR",
   "tabla": [
    [
     "Hedorah",
-    "Campeón",
+    "En pie",
     0
    ],
    [
     "LAST",
-    "Subcampeón",
+    "En pie",
     0
    ],
    [
     "Liam",
-    "Subcampeón",
+    "En pie",
     0
    ],
    [
     "Mathhias",
-    "Subcampeón",
+    "En pie",
     0
    ],
    [
     "Calíz",
-    "Cuartos",
+    "En pie",
     0
    ],
    [
     "Player",
-    "Cuartos",
+    "En pie",
     0
    ]
   ]
@@ -6683,6 +6748,8 @@
   "nombre": "RANKED 2",
   "ns": 1,
   "participantes": 7,
+  "personas": 7,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -6750,6 +6817,8 @@
   "nombre": "5 VIDAS 16:44",
   "ns": 1,
   "participantes": 8,
+  "personas": 5,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -6901,26 +6970,27 @@
     "r": "5 vidas"
    }
   ],
+  "sin_terminar": 1,
   "sv": "LKR",
   "tabla": [
    [
     "TOKYO 🇺🇸🇦🇷",
-    "Campeón",
+    "En pie",
     0
    ],
    [
     "Adriagner",
-    "Subcampeón",
+    "En pie",
     0
    ],
    [
     "LAST",
-    "Tercero",
+    "En pie",
     0
    ],
    [
     "Leyenda",
-    "Tercero",
+    "En pie",
     0
    ],
    [
@@ -6941,6 +7011,8 @@
   "nombre": "YYY891",
   "ns": 1,
   "participantes": 9,
+  "personas": 7,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -7919,6 +7991,8 @@
   "nombre": "Flow Master",
   "ns": 1,
   "participantes": 9,
+  "personas": 7,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -8042,6 +8116,8 @@
   "nombre": "Distrito 4x4",
   "ns": 1,
   "participantes": 4,
+  "personas": 4,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -8126,6 +8202,7 @@
   "nombre": "RED BULL",
   "ns": 1,
   "participantes": 16,
+  "personas": 16,
   "rondas": [
    {
     "b": [
@@ -8340,6 +8417,7 @@
   "nombre": "- RED BULL NACIONAL PERÚ 2026 -",
   "ns": 1,
   "participantes": 16,
+  "personas": 16,
   "rondas": [
    {
     "b": [
@@ -8577,6 +8655,7 @@
   "nombre": "Shaoling Battles 1v1 4",
   "ns": 1,
   "participantes": 8,
+  "personas": 8,
   "rondas": [
    {
     "b": [
@@ -9426,6 +9505,7 @@
   "nombre": "OLIMTRICA",
   "ns": 1,
   "participantes": 17,
+  "personas": 17,
   "rondas": [
    {
     "b": [
@@ -9639,6 +9719,7 @@
   "nombre": "Shaoling Battles 1v1 2",
   "ns": 1,
   "participantes": 8,
+  "personas": 8,
   "rondas": [
    {
     "b": [
@@ -9767,6 +9848,8 @@
   "nombre": "Distrito 4x4",
   "ns": 1,
   "participantes": 4,
+  "personas": 4,
+  "pide": 8,
   "rondas": [
    {
     "b": [
@@ -9904,6 +9987,7 @@
   "nombre": "Chupame un huevo CUP",
   "ns": 1,
   "participantes": 10,
+  "personas": 10,
   "rondas": [
    {
     "b": [
@@ -10233,6 +10317,7 @@
   "nombre": "ZONA DE GUERRA",
   "ns": 1,
   "participantes": 8,
+  "personas": 8,
   "rondas": [
    {
     "b": [
@@ -10374,6 +10459,7 @@
   "nombre": "UWC NACIONAL ANDES",
   "ns": 1,
   "participantes": 9,
+  "personas": 9,
   "rondas": [
    {
     "b": [

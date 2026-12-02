@@ -1,6 +1,7 @@
 {
  "_leeme": "El formato de cada evento según su anuncio (modalidad · nombre del anuncio), por evento|servidor|fecha. Se guarda porque el anuncio se va de datos/anuncios.json y la llave se vuelve a leer: el formato decide cómo se lee quién vuelve (en pandillas, el que el ganador se lleva es drafteado, no revivido). Lo escribe formato_de() de bot/llaves_a_entrada.py. Dlx, 14/10/2026.",
  "eventos": {
+  "(sin titulo)|DDF|15/11": "RED BULL INTERNACIONAL",
   "- DEM BATTLES -|FRZ|23/11": "DEM BATTLES",
   "- DEM BATTLES -|FRZ|24/11": "DEM BATTLES",
   "- FMS CHILE -|FRZ|01/10": "FMS CHILE",
@@ -177,6 +178,7 @@
   "SNAKE INSIGNIA 7 8|SR|31/10": "SNAKE INSIGNIA",
   "SNAKE INSIGNIA 8 8|SR|13/11": "SNAKE INSIGNIA",
   "STREET BARS V1|WOF|21/11": "Batallas donde cada MC tendrá 4 entradas individuales 1 vs 1 para demostrar su nivel, ingenio y capacidad de respuesta. · 𓆩⚡𓆪 WORLD OF FREE",
+  "SUPREMACIA 1|CEU|16/11": "SUPREMACIA CUP 1",
   "Shaoling Battles 1v1 2|FDS|27/09": "SHAOLING BATTLES 1v1",
   "Shaoling Battles 1v1 3|FDS|29/09": "SHAOLING BATTLES 1v1",
   "Shaoling Battles 1v1 4|FDS|01/10": "SHAOLING BATTLES 1v1",

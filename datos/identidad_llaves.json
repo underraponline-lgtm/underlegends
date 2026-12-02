@@ -1,5 +1,5 @@
 {
- "_leeme": "Quién es quién según cada llave: evento|sv|fecha -> menciones {nombre normalizado: Discord ID} (renglones «NOMBRE <@id>» y la mención que pasó de ronda con un nombre) y crece [[antes, después]] (el mismo, escrito más largo o más corto de una ronda a otra). Lo escribe identidad_de_grupo() de bot/llaves_a_entrada.py y lo usa sheet/decidir.py. Dlx, 01/10/2026: «mejorar la detección de personas automáticamente».",
+ "_leeme": "Quién es quién según cada llave: evento|sv|fecha -> menciones {nombre normalizado: Discord ID} (renglones «NOMBRE <@id>» y la mención que pasó de ronda con un nombre), crece [[antes, después]] (el mismo, escrito más largo o más corto de una ronda a otra) y parecido [[antes, después]] (pasó de ronda porque el nombre de después se le parece: una pista, no una prueba). Lo escribe identidad_de_grupo() de bot/llaves_a_entrada.py y lo usa sheet/decidir.py. Dlx, 01/10/2026: «mejorar la detección de personas automáticamente».",
  "eventos": {
   "19cupfutcardeditionvol3|DDF|21/10": {
    "crece": [
@@ -15,17 +15,51 @@
     "1230786360202362902subcampeon": "1493416945037611140"
    }
   },
+  "celebritydeathmatchvolv|CH|29/11": {
+   "parecido": [
+    [
+     "ZAFEYN 🇨🇱",
+     "ZAFE"
+    ]
+   ]
+  },
   "chopcompeceov2|CH|14/11": {
    "menciones": {
     "jeixder": "1236088830604476526",
     "miniboy": "950011515434573824"
    }
   },
+  "chopcompeceov3|CH|15/11": {
+   "parecido": [
+    [
+     "JUKAN",
+     "Yukan"
+    ],
+    [
+     "INGE",
+     "Elinge 🇨🇱"
+    ]
+   ]
+  },
   "chopcompechillv1|CH|19/11": {
    "menciones": {
     "campeon": "597240876573392946",
     "subcampeon": "897942226955563068"
-   }
+   },
+   "parecido": [
+    [
+     "Mathias 🇻🇪",
+     "mats🇺🇾"
+    ]
+   ]
+  },
+  "chopcompenocturnav1|CH|19/11": {
+   "parecido": [
+    [
+     "yeyoz🇲🇽",
+     "Yeyox 🇲🇽"
+    ]
+   ]
   },
   "compeaterradora|CH|02/11": {
    "menciones": {
@@ -48,7 +82,13 @@
     "nc": "1523082259870257315",
     "secondplacesubcampeon": "897942226955563068",
     "theog": "425356695309516810"
-   }
+   },
+   "parecido": [
+    [
+     "Rizaz",
+     "Rizas"
+    ]
+   ]
   },
   "dembattles|FRZ|23/11": {
    "menciones": {
@@ -111,6 +151,30 @@
     "parkjisung": "979878316846768139"
    }
   },
+  "discordstyleed15|DDS|07/10": {
+   "parecido": [
+    [
+     "CHASE",
+     "CHSE"
+    ],
+    [
+     "CHSE",
+     "CHASE"
+    ],
+    [
+     "Vilca",
+     "VILKA"
+    ]
+   ]
+  },
+  "discordstyleed16|DDS|17/10": {
+   "parecido": [
+    [
+     "elviolaginas",
+     "VIOLAGINAS"
+    ]
+   ]
+  },
   "discordtieneletrabornagainiii|FFA|30/11": {
    "menciones": {
     "organizador": "1471344428064178248"
@@ -128,6 +192,34 @@
     "nc": "1523082259870257315",
     "pichulitamc": "578697503130779649"
    }
+  },
+  "elonmitrixvol1|CH|23/09": {
+   "parecido": [
+    [
+     "JAUANAN🇦🇷",
+     "JUANAN🇦🇷"
+    ]
+   ]
+  },
+  "especialhalloween|WOF|01/11": {
+   "parecido": [
+    [
+     "penescroto",
+     "Peneescroto"
+    ],
+    [
+     "Peneescroto",
+     "PeneEscrotoPene"
+    ]
+   ]
+  },
+  "especialhalloween|WOF|11/11": {
+   "parecido": [
+    [
+     "Panchok 🇨🇱",
+     "Panchock🇨🇱"
+    ]
+   ]
   },
   "fatbattlespaloozaedicionhaloween|ACAD|31/10": {
    "crece": [
@@ -179,6 +271,14 @@
     "sol": "753104364347850772"
    }
   },
+  "freestyleestelar|CH|28/11": {
+   "parecido": [
+    [
+     "YEYOY",
+     "Yeyox 🇲🇽"
+    ]
+   ]
+  },
   "ggsangrerap3|FDS|21/10": {
    "crece": [
     [
@@ -192,6 +292,18 @@
     "1134949465921441943": "1071185986366742630",
     "11446236128779698288": "1177668622227886112"
    }
+  },
+  "grandtheftauto|UFLUC|22/11": {
+   "parecido": [
+    [
+     "Dominick 🇵🇪",
+     "y Dominick 🇵🇪"
+    ],
+    [
+     "Shaggy 🇵🇷",
+     "y Shaggy 🇵🇷"
+    ]
+   ]
   },
   "irlandafreestyle|FRZ|14/10": {
    "menciones": {
@@ -249,6 +361,30 @@
     "organizador": "877285342158397500"
    }
   },
+  "llavesparaladiscordstyle18|DDS|30/10": {
+   "parecido": [
+    [
+     "BOTRAXX",
+     "BROTAXX"
+    ]
+   ]
+  },
+  "llavesparaladiscordstyle19|DDS|01/11": {
+   "parecido": [
+    [
+     "LIZENNIN",
+     "LIZENIN"
+    ]
+   ]
+  },
+  "llavesparalashowserastyle4|DDS|02/11": {
+   "parecido": [
+    [
+     "NEXUS",
+     "nxus"
+    ]
+   ]
+  },
   "marruecosenventav1|FFA|26/09": {
    "menciones": {
     "makma": "897942226955563068",
@@ -261,11 +397,59 @@
     "soneto": "745324578347286528"
    }
   },
+  "masterstyleremake|DDS|27/10": {
+   "parecido": [
+    [
+     "nexus",
+     "nxus"
+    ]
+   ]
+  },
+  "mequisieramorirperonomultiversevol1|WOF|18/10": {
+   "parecido": [
+    [
+     "Mad dog",
+     "Madd dog"
+    ],
+    [
+     "Madd dog",
+     "Mad dog"
+    ],
+    [
+     "Asuka",
+     "Asika"
+    ]
+   ]
+  },
+  "mequisieramorirperonomultiversevol1|WOF|25/10": {
+   "parecido": [
+    [
+     "Panchock🇨🇱",
+     "Panchok 🇨🇱"
+    ]
+   ]
+  },
   "nochedeboombap|DDF|06/10": {
    "crece": [
     [
      "ERIAN EL MAS WACK🇱🇰",
      "ERIAN🇱🇰"
+    ]
+   ]
+  },
+  "nombrecompetencia|UFLUC|07/10": {
+   "parecido": [
+    [
+     "Uzi :CL:",
+     "uzi 🇨🇱"
+    ]
+   ]
+  },
+  "nosekponerstyle|DDS|28/10": {
+   "parecido": [
+    [
+     "BASTY",
+     "bastty"
     ]
    ]
   },
@@ -275,12 +459,36 @@
      "Perro Trump",
      "Perro"
     ]
+   ],
+   "parecido": [
+    [
+     "LowenSR",
+     "Lowen"
+    ],
+    [
+     "El Pache",
+     "El Parche"
+    ]
    ]
   },
   "pandillasderapvol1|ACAD|13/11": {
    "menciones": {
     "monet": "1501320596485701642"
-   }
+   },
+   "parecido": [
+    [
+     "Leyenda.X5 🇦🇷",
+     "Leyenda"
+    ]
+   ]
+  },
+  "pornomascotas|CEU|29/10": {
+   "parecido": [
+    [
+     "PENESCROTO",
+     "PENESCROTOPENE"
+    ]
+   ]
   },
   "prittyfree3|FFA|05/10": {
    "menciones": {
@@ -350,6 +558,14 @@
     "ojosdetailandia": "639232575461654538"
    }
   },
+  "redbullcaracasregionalt5|URBF|08/11": {
+   "parecido": [
+    [
+     "Makmah🇻🇪",
+     "makma🇻🇪"
+    ]
+   ]
+  },
   "redbullnacionalperu2026|FDS|04/10": {
    "menciones": {
     "giansito": "664288438563897354",
@@ -381,6 +597,14 @@
     "organizador": "563072268830244864"
    }
   },
+  "sintitulo|DDS|12/10": {
+   "parecido": [
+    [
+     "nexus",
+     "nxus"
+    ]
+   ]
+  },
   "sintitulo|FFA|27/09": {
    "menciones": {
     "ezee": "341753322148986881",
@@ -390,6 +614,22 @@
     "snow": "1097714486795849748",
     "sol": "753104364347850772"
    }
+  },
+  "sixsevenstyle|DDS|27/10": {
+   "parecido": [
+    [
+     "Btrx",
+     "botrax"
+    ]
+   ]
+  },
+  "snakeinsignia88|SR|13/11": {
+   "parecido": [
+    [
+     "MAGMA",
+     "MAKMA"
+    ]
+   ]
   },
   "theimpact|FRZ|26/11": {
    "menciones": {
@@ -402,6 +642,82 @@
     [
      "paria sin remedio 🇦🇷",
      "paria 🇦🇷"
+    ]
+   ]
+  },
+  "torneo|WOF|18/11": {
+   "parecido": [
+    [
+     "MF DOOM 🇵🇪",
+     "DOOM"
+    ]
+   ]
+  },
+  "uwcnacionalandes|UFLUC|01/11": {
+   "parecido": [
+    [
+     "Kochi 🇨🇱",
+     "Koshi🇨🇱"
+    ]
+   ]
+  },
+  "versoelitevol1|CH|15/11": {
+   "parecido": [
+    [
+     "makmah 🇻🇪",
+     "MAKMA🇻🇪"
+    ],
+    [
+     "GEOKA🇦🇷",
+     "GEOKA (EZE🇦🇷 ) 🇦🇷"
+    ]
+   ]
+  },
+  "worldoffreeevent|WOF|21/10": {
+   "parecido": [
+    [
+     "Krish 🇪🇸",
+     "Kris’s"
+    ],
+    [
+     "Panchok 🇨🇱",
+     "Panchoc"
+    ]
+   ]
+  },
+  "𓆩𓆪worldoffreetournament𓆩𓆪|WOF|28/11": {
+   "parecido": [
+    [
+     "Panchock🇨🇱",
+     "Panchok"
+    ],
+    [
+     "bloody",
+     "Bloddy"
+    ],
+    [
+     "Marcosq14",
+     "Marcos"
+    ]
+   ]
+  },
+  "𓆩𓆪worldoffree|WOF|28/10": {
+   "parecido": [
+    [
+     "LVEL",
+     "LVL"
+    ],
+    [
+     "Magic OG",
+     "Magic"
+    ],
+    [
+     "",
+     "Penescrotopene"
+    ],
+    [
+     "Martinez",
+     "Martines"
     ]
    ]
   }

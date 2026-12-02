@@ -10,7 +10,7 @@
   "esperan": 34,
   "esperan_campeon": 23
  },
- "cuando": "2026-12-02T04:21:16Z",
+ "cuando": "2026-12-02T16:33:58Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -55,7 +55,7 @@
    "en_curso": false,
    "esperan": 0,
    "esperan_campeon": 0,
-   "eventos": 35,
+   "eventos": 36,
    "finales": {
     "cont": 10,
     "nopub": 1,
@@ -68,7 +68,7 @@
    "recalculados": 5,
    "reglas": 1,
    "sin_campeon": 2,
-   "solo": 12,
+   "solo": 13,
    "sv": {
     "ACAD": {
      "abierta": 0,
@@ -171,12 +171,12 @@
     },
     "WOF": {
      "abierta": 1,
-     "eventos": 1,
+     "eventos": 2,
      "nopub": 0,
      "org": 0,
      "persona": 0,
      "reglas": 0,
-     "solo": 0
+     "solo": 1
     }
    }
   },
@@ -318,7 +318,7 @@
    "en_curso": false,
    "esperan": 2,
    "esperan_campeon": 1,
-   "eventos": 45,
+   "eventos": 46,
    "finales": {
     "cont": 6,
     "nopub": 2,
@@ -331,7 +331,7 @@
    "recalculados": 6,
    "reglas": 3,
    "sin_campeon": 5,
-   "solo": 10,
+   "solo": 11,
    "sv": {
     "ACAD": {
      "abierta": 0,
@@ -443,12 +443,12 @@
     },
     "WOF": {
      "abierta": 0,
-     "eventos": 2,
+     "eventos": 3,
      "nopub": 0,
      "org": 0,
      "persona": 1,
      "reglas": 0,
-     "solo": 1
+     "solo": 2
     }
    }
   },
@@ -580,8 +580,8 @@
    },
    "hasta": "2026-11-16",
    "no_cuenta": 2,
-   "org": 0,
-   "persona": 7,
+   "org": 1,
+   "persona": 6,
    "recalculados": 2,
    "reglas": 5,
    "sin_campeon": 0,
@@ -627,8 +627,8 @@
      "abierta": 0,
      "eventos": 1,
      "nopub": 0,
-     "org": 0,
-     "persona": 1,
+     "org": 1,
+     "persona": 0,
      "reglas": 0,
      "solo": 0
     },
@@ -724,7 +724,7 @@
     "preg": 3
    },
    "hasta": "2026-11-23",
-   "no_cuenta": 1,
+   "no_cuenta": 2,
    "org": 3,
    "persona": 1,
    "recalculados": 1,

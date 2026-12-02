@@ -14,28 +14,6 @@
   "WOF": "2026-11-26"
  },
  "retos": {
-  "01\\. 🎤": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-28T19:26:17+00:00",
-   "did": "",
-   "evento": "𓆩 𓆪 WORLD OF FREE",
-   "n": 720,
-   "sv": "WOF",
-   "vence": "2026-11-04T19:26:17+00:00",
-   "vencido": true
-  },
-  "01\\. 🎤 1200": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-28T19:26:17+00:00",
-   "did": "",
-   "evento": "𓆩 𓆪 WORLD OF FREE",
-   "n": 720,
-   "sv": "WOF",
-   "vence": "2026-11-04T19:26:17+00:00",
-   "vencido": true
-  },
   "0223": {
    "avisado": "2026-11-04",
    "avisado_cumplido": "2026-11-06",
@@ -50,105 +28,6 @@
    "vence": "2026-11-10T02:50:33+00:00",
    "vencido": false
   },
-  "02\\. 🎤 Asuka": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-28T19:26:17+00:00",
-   "did": "",
-   "evento": "𓆩 𓆪 WORLD OF FREE",
-   "n": 720,
-   "sv": "WOF",
-   "vence": "2026-11-04T19:26:17+00:00",
-   "vencido": true
-  },
-  "02\\. 🎤 Izaya": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-28T19:26:17+00:00",
-   "did": "",
-   "evento": "𓆩 𓆪 WORLD OF FREE",
-   "n": 720,
-   "sv": "WOF",
-   "vence": "2026-11-04T19:26:17+00:00",
-   "vencido": true
-  },
-  "03\\. 🎤 T MAX TURBO": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-28T19:26:17+00:00",
-   "did": "",
-   "evento": "𓆩 𓆪 WORLD OF FREE",
-   "n": 720,
-   "sv": "WOF",
-   "vence": "2026-11-04T19:26:17+00:00",
-   "vencido": true
-  },
-  "04\\. 🎤 Dominic": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-28T19:26:17+00:00",
-   "did": "",
-   "evento": "𓆩 𓆪 WORLD OF FREE",
-   "n": 720,
-   "sv": "WOF",
-   "vence": "2026-11-04T19:26:17+00:00",
-   "vencido": true
-  },
-  "04\\. 🎤 Emi": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-28T19:26:17+00:00",
-   "did": "",
-   "evento": "𓆩 𓆪 WORLD OF FREE",
-   "n": 720,
-   "sv": "WOF",
-   "vence": "2026-11-04T19:26:17+00:00",
-   "vencido": true
-  },
-  "05\\. 🎤 TEO": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-28T19:26:17+00:00",
-   "did": "",
-   "evento": "𓆩 𓆪 WORLD OF FREE",
-   "n": 720,
-   "sv": "WOF",
-   "vence": "2026-11-04T19:26:17+00:00",
-   "vencido": true
-  },
-  "06\\. 🎤 MC DL": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-28T19:26:17+00:00",
-   "did": "",
-   "evento": "𓆩 𓆪 WORLD OF FREE",
-   "n": 720,
-   "sv": "WOF",
-   "vence": "2026-11-04T19:26:17+00:00",
-   "vencido": true
-  },
-  "07\\. 🎤 MC Darnbless": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-28T19:26:17+00:00",
-   "did": "",
-   "evento": "𓆩 𓆪 WORLD OF FREE",
-   "n": 720,
-   "sv": "WOF",
-   "vence": "2026-11-04T19:26:17+00:00",
-   "vencido": true
-  },
-  "08\\. 🎤 Magic OG": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-28T19:26:17+00:00",
-   "did": "",
-   "evento": "𓆩 𓆪 WORLD OF FREE",
-   "n": 720,
-   "sv": "WOF",
-   "vence": "2026-11-04T19:26:17+00:00",
-   "vencido": true
-  },
   "123": {
    "avisado": "2026-11-18",
    "chat": "2026-11-18",
@@ -160,18 +39,6 @@
    "n": 660,
    "sv": "FFA",
    "vence": "2026-11-25T04:56:25+00:00",
-   "vencido": true
-  },
-  "1469704413013737585 Lizzenin": {
-   "avisado": "2026-11-17",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-13T00:02:33+00:00",
-   "did": "",
-   "evento": "MULTIVERS VIDA O MUERTE",
-   "n": 658,
-   "sv": "LKR",
-   "vence": "2026-11-20T00:02:33+00:00",
    "vencido": true
   },
   "23": {
@@ -335,17 +202,6 @@
    "n": 532,
    "sv": "FFA",
    "vence": "2026-11-03T03:32:41+00:00",
-   "vencido": true
-  },
-  "ASUKA": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-28T19:26:17+00:00",
-   "did": "",
-   "evento": "𓆩 𓆪 WORLD OF FREE",
-   "n": 720,
-   "sv": "WOF",
-   "vence": "2026-11-04T19:26:17+00:00",
    "vencido": true
   },
   "AZUKI": {
@@ -1260,15 +1116,16 @@
    "vencido": true
   },
   "Drope": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-20T22:07:15+00:00",
+   "avisado_cumplido": "2026-12-02",
+   "con": 571,
+   "cumplido": "2026-10-20T22:07:15+00:00",
+   "debut": "2026-10-13T23:17:15+00:00",
    "did": "1559723085345587218",
-   "evento": "PANDILLAS NO VAMOS A TAGUEAR NI A ESPERAR A NADIE VOL 2",
-   "n": 571,
-   "sv": "CH",
-   "vence": "2026-10-27T22:07:15+00:00",
-   "vencido": true
+   "evento": "World Of Free EVENT",
+   "n": 740,
+   "sv": "WOF",
+   "vence": "2026-10-20T23:17:15+00:00",
+   "vencido": false
   },
   "EL MOTOR V8": {
    "con": null,
@@ -2166,16 +2023,17 @@
   },
   "K1NGT0": {
    "avisado": "2026-11-18",
+   "avisado_cumplido": "2026-12-02",
    "chat": "2026-11-19",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-18T03:02:41+00:00",
+   "con": 661,
+   "cumplido": "2026-11-18T03:02:41+00:00",
+   "debut": "2026-11-14T04:32:52+00:00",
    "did": "630925224426340372",
-   "evento": "CHOP ES CEO V.4",
-   "n": 661,
+   "evento": "COMPE CHOP NUEVO CEO",
+   "n": 656,
    "sv": "CH",
-   "vence": "2026-11-25T03:02:41+00:00",
-   "vencido": true
+   "vence": "2026-11-21T04:32:52+00:00",
+   "vencido": false
   },
   "KARDIOLOGO": {
    "avisado": "2026-11-13",
@@ -2351,19 +2209,6 @@
    "vence": "2026-11-25T03:02:41+00:00",
    "vencido": true
   },
-  "Khalil": {
-   "avisado": "2026-10-27",
-   "chat": "2026-10-28",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-27T20:14:48+00:00",
-   "did": "1131762620345634927",
-   "evento": "FREESTYLE FOR ALL ESPECIAL 1800 PANDILLAS",
-   "n": 536,
-   "sv": "FFA",
-   "vence": "2026-11-03T20:14:48+00:00",
-   "vencido": true
-  },
   "Kixxy": {
    "con": null,
    "cumplido": "",
@@ -2448,16 +2293,17 @@
   },
   "Kusoh": {
    "avisado": "2026-10-13",
+   "avisado_cumplido": "2026-12-02",
    "chat": "2026-10-15",
-   "con": null,
-   "cumplido": "",
+   "con": 740,
+   "cumplido": "2026-10-13T23:17:15+00:00",
    "debut": "2026-10-13T15:58:57+00:00",
    "did": "1447024559197782138",
    "evento": "mathias cup",
    "n": 466,
    "sv": "FVS",
    "vence": "2026-10-20T15:58:57+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Kwl": {
    "avisado": "2026-10-19",
@@ -2686,6 +2532,17 @@
    "vence": "2026-11-10T02:50:33+00:00",
    "vencido": false
   },
+  "Lizzenin": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-13T00:02:33+00:00",
+   "did": "",
+   "evento": "MULTIVERS VIDA O MUERTE",
+   "n": 658,
+   "sv": "LKR",
+   "vence": "2026-11-20T00:02:33+00:00",
+   "vencido": true
+  },
   "Lobatn": {
    "avisado": "2026-11-30",
    "con": null,
@@ -2810,6 +2667,18 @@
    "vence": "2026-10-26T04:19:55+00:00",
    "vencido": true
   },
+  "MARTINES": {
+   "avisado_cumplido": "2026-12-02",
+   "con": 720,
+   "cumplido": "2026-10-28T19:26:17+00:00",
+   "debut": "2026-10-24T00:02:15+00:00",
+   "did": "",
+   "evento": "LLAVES PARA LA DISCORD STYLE 17",
+   "n": 580,
+   "sv": "DDS",
+   "vence": "2026-10-31T00:02:15+00:00",
+   "vencido": false
+  },
   "MAT MC": {
    "con": null,
    "cumplido": "",
@@ -2911,18 +2780,6 @@
    "sv": "FFA",
    "vence": "2026-11-05T03:04:48+00:00",
    "vencido": true
-  },
-  "Martines": {
-   "avisado_cumplido": "2026-12-01",
-   "con": 720,
-   "cumplido": "2026-10-28T19:26:17+00:00",
-   "debut": "2026-10-24T00:02:15+00:00",
-   "did": "",
-   "evento": "LLAVES PARA LA DISCORD STYLE 17",
-   "n": 580,
-   "sv": "DDS",
-   "vence": "2026-10-31T00:02:15+00:00",
-   "vencido": false
   },
   "Matias": {
    "avisado": "2026-10-29",
@@ -3492,17 +3349,6 @@
    "vence": "2026-10-26T01:35:44+00:00",
    "vencido": true
   },
-  "REPECHAJE": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-29T15:39:00+00:00",
-   "did": "",
-   "evento": "PORNO MASCOTAS.",
-   "n": 640,
-   "sv": "CEU",
-   "vence": "2026-11-05T15:39:00+00:00",
-   "vencido": true
-  },
   "Raezer": {
    "avisado": "2026-11-23",
    "chat": "2026-11-23",
@@ -3788,8 +3634,8 @@
    "avisado": "2026-10-12",
    "avisado_cumplido": "2026-10-15",
    "chat": "2026-10-12",
-   "con": 475,
-   "cumplido": "2026-10-15T01:41:57+00:00",
+   "con": 740,
+   "cumplido": "2026-10-13T23:17:15+00:00",
    "debut": "2026-10-12T22:01:43+00:00",
    "did": "1559007314126704653",
    "evento": "GODZ",
@@ -4067,6 +3913,17 @@
    "sv": "FFA",
    "vence": "2026-11-22T23:33:06+00:00",
    "vencido": false
+  },
+  "Thebradty": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-14T04:32:52+00:00",
+   "did": "",
+   "evento": "COMPE CHOP NUEVO CEO",
+   "n": 656,
+   "sv": "CH",
+   "vence": "2026-11-21T04:32:52+00:00",
+   "vencido": true
   },
   "Tier": {
    "avisado": "2026-11-30",
@@ -4732,6 +4589,17 @@
    "vence": "2026-11-07T06:06:01+00:00",
    "vencido": true
   },
+  "fandemotera": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-10-29T20:35:56+00:00",
+   "did": "",
+   "evento": "SKIBIDI TOILET",
+   "n": 741,
+   "sv": "WOF",
+   "vence": "2026-11-05T20:35:56+00:00",
+   "vencido": true
+  },
   "fenix": {
    "avisado": "2026-10-29",
    "chat": "2026-10-30",
@@ -4918,6 +4786,17 @@
    "n": 661,
    "sv": "CH",
    "vence": "2026-11-25T03:02:41+00:00",
+   "vencido": true
+  },
+  "mc DarnBless": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-10-28T19:26:17+00:00",
+   "did": "",
+   "evento": "𓆩 𓆪 WORLD OF FREE",
+   "n": 720,
+   "sv": "WOF",
+   "vence": "2026-11-04T19:26:17+00:00",
    "vencido": true
   },
   "mesaleelsemenrosa": {

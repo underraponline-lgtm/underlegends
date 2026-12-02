@@ -1,287 +1,1415 @@
 {
- "_leeme": "Las llaves incompletas (sin campeón, sin subcampeón o con batallas sin ganador) que el ciclo vuelve a pedir a Discord en las corridas siguientes, aunque ya no estén entre los últimos mensajes de su canal; recién después de 3 relecturas se le pregunta al organizador. Lo escribe bot/llaves_a_entrada.py (marcar_releer) y lo lee bot/escuchar.py (a_releer). Dlx, 16/10/2026.",
+ "_leeme": "Las llaves incompletas (sin campeón, sin subcampeón o con batallas sin ganador) que el ciclo vuelve a pedir a Discord en las corridas siguientes, aunque ya no estén entre los últimos mensajes de su canal; recién después de 3 relecturas se le pregunta al organizador. Lo escribe bot/llaves_a_entrada.py (marcar_releer) y lo lee bot/escuchar.py (a_releer). Dlx, 16/10/2026. Con su primera ronda (pares) y la publicación borrada que ya tenía (antes): si se borra y se vuelve a publicar, la nueva conserva la fecha (llaves_a_entrada.fecha_de_la_borrada).",
  "llaves": {
   "1553925043841540234": {
    "canal": "1394905025230147584",
    "desde": "2026-11-21T23:33:31+00:00",
    "evento": "VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS",
    "fecha": "27/09",
+   "pares": [
+    [
+     "aldre",
+     "sol",
+     "volk"
+    ],
+    [
+     "arez",
+     "gutan",
+     "maukc"
+    ],
+    [
+     "bloody",
+     "usagi",
+     "zignos"
+    ],
+    [
+     "cj",
+     "denik",
+     "saito"
+    ]
+   ],
    "por": "R24",
+   "ronda": "FILTROS",
    "sv": "DW",
-   "vistas": 417
+   "vistas": 418
+  },
+  "1554680295192662017": {
+   "canal": "1222379620494741604",
+   "desde": "2026-12-02T16:27:06+00:00",
+   "evento": "MANIJA Y NUEVA ERA VOL.1",
+   "fecha": "29/09",
+   "pares": [
+    [
+     "andy",
+     "cronox",
+     "gutty",
+     "soulb"
+    ],
+    [
+     "blitz",
+     "iguana",
+     "number",
+     "pollosport"
+    ],
+    [
+     "cnc",
+     "naw",
+     "paria",
+     "urbanajj"
+    ],
+    [
+     "dxg",
+     "marihuanatico",
+     "vandu",
+     "zignos"
+    ],
+    [
+     "effar",
+     "erian",
+     "lucho",
+     "masino"
+    ],
+    [
+     "elfamiliar",
+     "elhnitodeleitan",
+     "number",
+     "xclusivo"
+    ],
+    [
+     "hh",
+     "higtme",
+     "khatalien",
+     "ruvi"
+    ],
+    [
+     "lrs",
+     "nc",
+     "snow"
+    ]
+   ],
+   "ronda": "OCTAVOS",
+   "sv": "CH",
+   "vistas": 1
   },
   "1558965596106793002": {
    "canal": "1500675902042931280",
    "desde": "2026-10-26T05:24:12+00:00",
    "evento": "RAP SIN GROSERIAS 1",
    "fecha": "11/10",
+   "pares": [
+    [
+     "abraham",
+     "chop"
+    ],
+    [
+     "artezzy",
+     "nxuz"
+    ],
+    [
+     "leyenda",
+     "vilcaconchatumare"
+    ],
+    [
+     "matoyt",
+     "raizer"
+    ]
+   ],
+   "ronda": "CUARTOS",
    "sv": "FDS",
-   "vistas": 1374
+   "vistas": 1375
+  },
+  "1559706617178619976": {
+   "canal": "1558623675224293536",
+   "desde": "2026-12-02T16:27:25+00:00",
+   "evento": "World Of Free EVENT",
+   "fecha": "13/10",
+   "pares": [
+    [
+     "chop",
+     "under"
+    ],
+    [
+     "drope",
+     "musicdum"
+    ],
+    [
+     "kusoh",
+     "scritura"
+    ],
+    [
+     "lrs",
+     "marto"
+    ]
+   ],
+   "ronda": "OCTAVOS",
+   "sv": "WOF",
+   "vistas": 1
   },
   "1563292037246091265": {
    "canal": "1560645507095728278",
    "desde": "2026-10-26T05:24:13+00:00",
    "evento": "WORLD OF FREE",
    "fecha": "23/10",
+   "pares": [
+    [
+     "bootrax",
+     "dyzz"
+    ],
+    [
+     "btrece",
+     "ricard"
+    ],
+    [
+     "caliz",
+     "martinez"
+    ],
+    [
+     "fisics",
+     "zafk"
+    ],
+    [
+     "ismel",
+     "last"
+    ],
+    [
+     "makma",
+     "zaik"
+    ],
+    [
+     "matthias",
+     "miniboy"
+    ],
+    [
+     "teito",
+     "tokio"
+    ]
+   ],
+   "ronda": "OCTAVOS",
    "sv": "LKR",
-   "vistas": 1374
+   "vistas": 1375
   },
   "1563384237233676330": {
    "canal": "1500675902042931280",
    "desde": "2026-12-01T08:04:59+00:00",
    "evento": "2v2 2",
    "fecha": "23/10",
+   "pares": [
+    [
+     "lrsartezzy",
+     "millonariolast"
+    ],
+    [
+     "okamsosa",
+     "sinlimitesvilca"
+    ],
+    [
+     "revoxubaru",
+     "scotsosamientras"
+    ]
+   ],
    "por": "batalla",
+   "ronda": "CUARTOS",
    "sv": "FDS",
-   "vistas": 34
+   "vistas": 35
   },
   "1564319932315860993": {
    "canal": "1222379620494741604",
    "desde": "2026-11-26T21:24:12+00:00",
    "evento": "MINUTOS A SANGRE - D3ATHROW EN VIVO VOL 3",
    "fecha": "26/10",
+   "pares": [
+    [
+     "akvmolt",
+     "lucho",
+     "nc"
+    ],
+    [
+     "criszj",
+     "lilmonja",
+     "quasimoto"
+    ],
+    [
+     "drexx",
+     "koffi",
+     "sikov"
+    ],
+    [
+     "jeixder",
+     "pichulamc",
+     "trelok"
+    ],
+    [
+     "jupiter",
+     "sinlimites",
+     "sultan"
+    ],
+    [
+     "lvel",
+     "mcnadie",
+     "zanz"
+    ],
+    [
+     "makma",
+     "number",
+     "vandu"
+    ],
+    [
+     "pollosport",
+     "yio",
+     "yomc"
+    ]
+   ],
+   "ronda": "OCTAVOS",
    "sv": "CH",
-   "vistas": 227
+   "vistas": 228
+  },
+  "1565084308509687990": {
+   "canal": "1558623675224293536",
+   "desde": "2026-12-02T16:27:25+00:00",
+   "evento": "𓆩 𓆪 WORLD OF FREE",
+   "fecha": "28/10",
+   "pares": [
+    [
+     "1200",
+     "panchok"
+    ],
+    [
+     "asuka",
+     "onzass"
+    ],
+    [
+     "asuka",
+     "tmaxturbo"
+    ],
+    [
+     "dominic",
+     "onzass"
+    ],
+    [
+     "efimero",
+     "penescrotopene"
+    ],
+    [
+     "emi",
+     "izaya"
+    ],
+    [
+     "emi",
+     "magicog"
+    ],
+    [
+     "izaya",
+     "mcdl"
+    ],
+    [
+     "izaya",
+     "penescrotopene"
+    ],
+    [
+     "kixxz",
+     "mcdarnbless"
+    ],
+    [
+     "kixxz",
+     "panchok"
+    ],
+    [
+     "lvel",
+     "teo"
+    ],
+    [
+     "marcos",
+     "panchok"
+    ],
+    [
+     "mcdarnbless",
+     "penescrotopene"
+    ],
+    [
+     "panchok",
+     "penescrotopene"
+    ]
+   ],
+   "ronda": "OCTAVOS",
+   "sv": "WOF",
+   "vistas": 1
+  },
+  "1566468423368708278": {
+   "canal": "1558623675224293536",
+   "desde": "2026-12-02T16:27:24+00:00",
+   "evento": "ESPECIAL HALLOWEEN",
+   "fecha": "01/11",
+   "pares": [
+    [
+     "afinn",
+     "tmax"
+    ],
+    [
+     "darnbless",
+     "trot"
+    ],
+    [
+     "gus",
+     "marcosq"
+    ],
+    [
+     "martinez",
+     "penescroto"
+    ]
+   ],
+   "ronda": "CUARTOS",
+   "sv": "WOF",
+   "vistas": 1
+  },
+  "1567293893651988521": {
+   "canal": "1558623675224293536",
+   "desde": "2026-12-02T16:27:24+00:00",
+   "evento": "COMPE ATERRADORA",
+   "fecha": "03/11",
+   "pares": [
+    [
+     "bishap",
+     "mats"
+    ],
+    [
+     "chop",
+     "panchok"
+    ],
+    [
+     "fin",
+     "warap"
+    ],
+    [
+     "krish",
+     "marcos"
+    ]
+   ],
+   "ronda": "CUARTOS",
+   "sv": "WOF",
+   "vistas": 1
+  },
+  "1567985136035827782": {
+   "canal": "1558623675224293536",
+   "desde": "2026-12-02T16:27:24+00:00",
+   "evento": "𓆩⚡𓆪 WORLD OF FREE",
+   "fecha": "05/11",
+   "pares": [
+    [
+     "darbles",
+     "under"
+    ],
+    [
+     "jovenshelong",
+     "kaotiko92"
+    ],
+    [
+     "lrs",
+     "onzas"
+    ],
+    [
+     "magicog",
+     "panchok"
+    ],
+    [
+     "teo",
+     "tmax"
+    ]
+   ],
+   "ronda": "CUARTOS",
+   "sv": "WOF",
+   "vistas": 1
   },
   "1568355756569264161": {
    "canal": "1540440885471477832",
    "desde": "2026-11-23T22:54:03+00:00",
    "evento": "UWC NACIONAL TRICOLOR",
    "fecha": "06/11",
+   "pares": [
+    [
+     "cinexfilo",
+     "teo"
+    ],
+    [
+     "grey",
+     "pipelindo"
+    ],
+    [
+     "lvel",
+     "snx"
+    ],
+    [
+     "makma",
+     "shadow"
+    ]
+   ],
+   "ronda": "CUARTOS",
    "sv": "UFLUC",
-   "vistas": 338
+   "vistas": 339
+  },
+  "1568737805486792816": {
+   "canal": "1558623675224293536",
+   "desde": "2026-12-02T16:27:24+00:00",
+   "evento": "ESPECIAL HALLOWEEN",
+   "fecha": "07/11",
+   "pares": [
+    [
+     "afinn",
+     "mayeutick"
+    ],
+    [
+     "cacha",
+     "last"
+    ],
+    [
+     "kourier",
+     "under"
+    ],
+    [
+     "lvl",
+     "penescrotopene"
+    ]
+   ],
+   "ronda": "CUARTOS",
+   "sv": "WOF",
+   "vistas": 1
+  },
+  "1569454054264799243": {
+   "canal": "1558623675224293536",
+   "desde": "2026-12-02T16:27:23+00:00",
+   "evento": "𓆩⚡𓆪 HUEVOVERSE YUPILAND 3",
+   "fecha": "09/11",
+   "pares": [
+    [
+     "1200",
+     "mayeutyk"
+    ],
+    [
+     "jazi",
+     "krish"
+    ],
+    [
+     "kris",
+     "lord"
+    ],
+    [
+     "siaek",
+     "sosa"
+    ]
+   ],
+   "ronda": "CUARTOS",
+   "sv": "WOF",
+   "vistas": 1
   },
   "1570143117074763839": {
    "canal": "1518202754294612028",
    "desde": "2026-11-16T16:28:02+00:00",
    "evento": "RED BULL BATALLA",
    "fecha": "11/11",
+   "pares": [
+    [
+     "krigay",
+     "teito"
+    ],
+    [
+     "lrs",
+     "mester"
+    ],
+    [
+     "marcos",
+     "teitorap"
+    ]
+   ],
+   "ronda": "CUARTOS",
    "sv": "CEU",
-   "vistas": 625
+   "vistas": 626
+  },
+  "1570515924065452116": {
+   "canal": "1558623675224293536",
+   "desde": "2026-12-02T16:27:24+00:00",
+   "evento": "OLIMTRICA",
+   "fecha": "12/11",
+   "pares": [
+    [
+     "1200",
+     "panchok"
+    ],
+    [
+     "1200",
+     "teito"
+    ],
+    [
+     "akuseru",
+     "lowensr"
+    ],
+    [
+     "elpache",
+     "wil"
+    ],
+    [
+     "homes",
+     "teo"
+    ],
+    [
+     "krish",
+     "tmx"
+    ],
+    [
+     "perrotrump",
+     "wil"
+    ],
+    [
+     "rflow",
+     "unpibe"
+    ]
+   ],
+   "ronda": "OCTAVOS",
+   "sv": "WOF",
+   "vistas": 1
   },
   "1570644564551671840": {
    "canal": "1558611505040064607",
    "desde": "2026-11-13T05:24:11+00:00",
    "evento": "COMPETENCIA 1 VS 1",
    "fecha": "12/11",
+   "pares": [
+    [
+     "chop",
+     "miniboy"
+    ],
+    [
+     "last",
+     "matthias"
+    ],
+    [
+     "lvel",
+     "tokio"
+    ],
+    [
+     "shadow",
+     "vilca"
+    ]
+   ],
+   "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 744
-  },
-  "1570917198128615515": {
-   "canal": "1309234583023124531",
-   "desde": "2026-11-17T20:53:44+00:00",
-   "evento": "ELITE FESTIVAL VOL. 1",
-   "fecha": "13/11",
-   "sv": "ACAD",
-   "vistas": 579
+   "vistas": 745
   },
   "1571020068995866745": {
    "canal": "1222379620494741604",
    "desde": "2026-11-26T21:24:11+00:00",
    "evento": "COMPE CHOP NUEVO CEO",
    "fecha": "13/11",
+   "pares": [
+    [
+     "mcnadie",
+     "rizaz"
+    ]
+   ],
+   "ronda": "OCTAVOS",
    "sv": "CH",
-   "vistas": 227
+   "vistas": 228
   },
   "1571291275737436293": {
    "canal": "1558623675224293536",
    "desde": "2026-11-27T03:37:11+00:00",
    "evento": "OLIMTRICA",
    "fecha": "14/11",
+   "pares": [
+    [
+     "1200",
+     "xmile"
+    ],
+    [
+     "akuseru",
+     "marto"
+    ],
+    [
+     "dyzz",
+     "verranca"
+    ],
+    [
+     "feliposo",
+     "ziarki"
+    ],
+    [
+     "finn",
+     "yinn"
+    ],
+    [
+     "gustabine",
+     "under"
+    ],
+    [
+     "lsd",
+     "teito"
+    ],
+    [
+     "mayeutyk",
+     "panchok"
+    ]
+   ],
+   "ronda": "OCTAVOS",
    "sv": "WOF",
-   "vistas": 212
+   "vistas": 213
   },
   "1571574024637784249": {
    "canal": "1558623675224293536",
    "desde": "2026-11-27T03:37:11+00:00",
    "evento": "HUEVOVERSE YUPILAND 2",
    "fecha": "15/11",
+   "pares": [
+    [
+     "1200",
+     "marcos",
+     "player"
+    ],
+    [
+     "afinn",
+     "soulog",
+     "under"
+    ],
+    [
+     "akuseru",
+     "krish",
+     "mats"
+    ],
+    [
+     "caliz",
+     "compare",
+     "darn"
+    ]
+   ],
+   "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 212
+   "vistas": 213
   },
   "1571600949678702675": {
    "canal": "1222379620494741604",
    "desde": "2026-11-26T21:24:11+00:00",
    "evento": "VERSO ELITE VOL.1",
    "fecha": "15/11",
+   "pares": [
+    [
+     "0223",
+     "finnpapa"
+    ],
+    [
+     "beneroo",
+     "majiztral"
+    ],
+    [
+     "deko",
+     "xclusivo"
+    ],
+    [
+     "domi",
+     "zignos"
+    ],
+    [
+     "elfelpudo",
+     "og"
+    ],
+    [
+     "makmah",
+     "sultan"
+    ],
+    [
+     "mats",
+     "tho"
+    ],
+    [
+     "soul",
+     "vandu"
+    ]
+   ],
+   "ronda": "OCTAVOS",
    "sv": "CH",
-   "vistas": 227
+   "vistas": 228
   },
-  "1571643167667916952": {
-   "canal": "1571614058874933278",
-   "desde": "2026-11-18T20:54:11+00:00",
-   "evento": "RED BULL INTERNACIONAL",
-   "fecha": "15/11",
-   "sv": "DDF",
-   "vistas": 542
+  "1571995008217911299": {
+   "canal": "1518202754294612028",
+   "desde": "2026-12-02T16:27:20+00:00",
+   "evento": "SUPREMACIA 1",
+   "fecha": "16/11",
+   "pares": [
+    [
+     "dominic",
+     "sosa"
+    ],
+    [
+     "fin",
+     "liam"
+    ],
+    [
+     "geoka",
+     "last"
+    ],
+    [
+     "koz",
+     "monet"
+    ]
+   ],
+   "ronda": "CUARTOS",
+   "sv": "CEU",
+   "vistas": 1
   },
-  "1572680346724728954": {
-   "canal": "1558623675224293536",
-   "desde": "2026-12-01T17:54:01+00:00",
-   "evento": "𓆩⚡𓆪 HUEVOVERSE YUPILAND 3",
-   "fecha": "18/11",
-   "sv": "WOF",
-   "vistas": 31
+  "1572077418926047346": {
+   "canal": "1558611505040064607",
+   "desde": "2026-12-02T16:27:25+00:00",
+   "evento": "(sin titulo) 9:34 PM",
+   "fecha": "16/11",
+   "pares": [
+    [
+     "adriagner",
+     "player"
+    ],
+    [
+     "caliz",
+     "tokio"
+    ],
+    [
+     "l",
+     "mosqui"
+    ],
+    [
+     "last",
+     "under"
+    ]
+   ],
+   "ronda": "CUARTOS",
+   "sv": "LKR",
+   "vistas": 1
   },
   "1572682783296594022": {
    "canal": "1558623675224293536",
    "desde": "2026-11-27T03:57:11+00:00",
    "evento": "TORNEO",
    "fecha": "18/11",
+   "pares": [
+    [
+     "1200",
+     "marcos"
+    ],
+    [
+     "darnbless",
+     "koz",
+     "mfdoom"
+    ],
+    [
+     "darnbless",
+     "panchok"
+    ],
+    [
+     "doom",
+     "onzas"
+    ],
+    [
+     "fin",
+     "shikamaru"
+    ],
+    [
+     "koz",
+     "ziarki"
+    ],
+    [
+     "marcos",
+     "okam",
+     "shikamaru"
+    ],
+    [
+     "okam",
+     "tmax"
+    ]
+   ],
+   "ronda": "OCTAVOS",
    "sv": "WOF",
-   "vistas": 210
+   "vistas": 211
   },
   "1572765832969453710": {
    "canal": "1558611505040064607",
    "desde": "2026-11-19T01:54:06+00:00",
    "evento": "(sin titulo)",
    "fecha": "18/11",
+   "pares": [
+    [
+     "caliz",
+     "miniboy",
+     "shadow"
+    ],
+    [
+     "caliz",
+     "romeo",
+     "xubaru"
+    ],
+    [
+     "chop",
+     "lizeninn",
+     "mco"
+    ],
+    [
+     "nexus",
+     "under",
+     "vilca"
+    ]
+   ],
+   "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 531
+   "vistas": 532
   },
   "1573015399572705374": {
    "canal": "1558623675224293536",
    "desde": "2026-11-27T03:47:02+00:00",
    "evento": "DEBUT",
    "fecha": "19/11",
+   "pares": [
+    [
+     "darkomc",
+     "fin"
+    ],
+    [
+     "jeixder",
+     "teo"
+    ],
+    [
+     "koz",
+     "player"
+    ],
+    [
+     "matito",
+     "shadow"
+    ]
+   ],
+   "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 211
+   "vistas": 212
   },
   "1573118651232682066": {
    "canal": "1558623675224293536",
    "desde": "2026-11-27T03:37:11+00:00",
    "evento": "ROBO DE IMAGEN",
    "fecha": "19/11",
+   "pares": [
+    [
+     "aczino",
+     "akapellah"
+    ],
+    [
+     "benjixso",
+     "caquinna"
+    ],
+    [
+     "dalia",
+     "marithea",
+     "sweetpain"
+    ],
+    [
+     "fabiuki",
+     "fusok",
+     "nasircatriel",
+     "navas"
+    ]
+   ],
+   "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 212
+   "vistas": 213
   },
   "1573428440936357919": {
    "canal": "1560645507095728278",
    "desde": "2026-11-20T22:53:50+00:00",
    "evento": "(sin titulo)",
    "fecha": "20/11",
+   "pares": [
+    [
+     "agus",
+     "tokio"
+    ],
+    [
+     "caliz",
+     "lizeninn"
+    ],
+    [
+     "dominick",
+     "fin"
+    ],
+    [
+     "ismel",
+     "last"
+    ],
+    [
+     "king",
+     "romeo"
+    ],
+    [
+     "kuzoh",
+     "player"
+    ],
+    [
+     "martinez",
+     "mosqui"
+    ],
+    [
+     "onzas",
+     "player"
+    ]
+   ],
+   "ronda": "OCTAVOS",
    "sv": "LKR",
-   "vistas": 456
+   "vistas": 457
   },
   "1573795087161229394": {
    "canal": "1500675902042931280",
    "desde": "2026-11-21T21:53:46+00:00",
    "evento": "RED BULL REGIONAL",
    "fecha": "21/11",
+   "pares": [
+    [
+     "darko",
+     "mco"
+    ],
+    [
+     "miniboy",
+     "mito"
+    ],
+    [
+     "telmex",
+     "vilca"
+    ]
+   ],
+   "ronda": "OCTAVOS",
    "sv": "FDS",
-   "vistas": 421
+   "vistas": 422
   },
   "1573862570366996482": {
    "canal": "1558623675224293536",
    "desde": "2026-11-27T03:37:11+00:00",
    "evento": "STREET BARS V1",
    "fecha": "21/11",
+   "pares": [
+    [
+     "assuan",
+     "cris"
+    ],
+    [
+     "darnbless",
+     "vlad"
+    ],
+    [
+     "dominick",
+     "nxvz"
+    ],
+    [
+     "dyzz",
+     "mfdoom"
+    ],
+    [
+     "efimero",
+     "soulog"
+    ],
+    [
+     "kuni",
+     "ojitocanabicos"
+    ],
+    [
+     "miniboy",
+     "nemi"
+    ],
+    [
+     "mito",
+     "tmax"
+    ]
+   ],
+   "ronda": "OCTAVOS",
    "sv": "WOF",
-   "vistas": 212
+   "vistas": 213
   },
   "1574217678510362707": {
    "canal": "1560645507095728278",
    "desde": "2026-11-23T16:26:56+00:00",
    "evento": "(sin titulo)",
    "fecha": "22/11",
+   "pares": [
+    [
+     "caliz",
+     "ismel"
+    ],
+    [
+     "dominick",
+     "miniboy"
+    ],
+    [
+     "hedorah",
+     "liam"
+    ],
+    [
+     "keider",
+     "lize"
+    ],
+    [
+     "last",
+     "matthias"
+    ],
+    [
+     "mcglock",
+     "molusco"
+    ],
+    [
+     "onzas",
+     "xervo"
+    ],
+    [
+     "shadow",
+     "soulb"
+    ]
+   ],
+   "ronda": "OCTAVOS",
    "sv": "LKR",
-   "vistas": 353
+   "vistas": 354
   },
   "1574528533953388605": {
    "canal": "1558623675224293536",
    "desde": "2026-12-01T16:54:16+00:00",
    "evento": "FMS CONCEPCION",
    "fecha": "23/11",
+   "pares": [
+    [
+     "guanche",
+     "last"
+    ],
+    [
+     "kourier",
+     "mayeutykrevivido"
+    ],
+    [
+     "mayeutyk",
+     "scot"
+    ],
+    [
+     "mco",
+     "ojitoscanabicos"
+    ]
+   ],
+   "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 33
+   "vistas": 34
   },
   "1575277187521712159": {
    "canal": "1558623675224293536",
    "desde": "2026-11-30T05:27:14+00:00",
    "evento": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
    "fecha": "25/11",
+   "pares": [
+    [
+     "1200",
+     "tmax"
+    ],
+    [
+     "blacklive",
+     "mayeutyk"
+    ],
+    [
+     "criszj",
+     "marto"
+    ],
+    [
+     "dios",
+     "onzass"
+    ],
+    [
+     "efimero",
+     "kuni"
+    ],
+    [
+     "kochi",
+     "molusco"
+    ],
+    [
+     "mtz",
+     "rflow"
+    ]
+   ],
+   "ronda": "OCTAVOS",
    "sv": "WOF",
-   "vistas": 86
+   "vistas": 87
   },
   "1575337444847652926": {
    "canal": "1558623675224293536",
    "desde": "2026-11-27T03:47:02+00:00",
    "evento": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 9:28 PM",
    "fecha": "25/11",
+   "pares": [
+    [
+     "cajita",
+     "skalaboy"
+    ],
+    [
+     "criszj",
+     "mathias"
+    ],
+    [
+     "gus",
+     "masino"
+    ],
+    [
+     "mats",
+     "shadow"
+    ],
+    [
+     "mayeuti",
+     "tmax"
+    ],
+    [
+     "mck",
+     "player"
+    ]
+   ],
+   "ronda": "OCTAVOS",
    "sv": "WOF",
-   "vistas": 211
+   "vistas": 212
   },
   "1575355385399873650": {
    "canal": "1487207377601040516",
    "desde": "2026-11-27T04:53:41+00:00",
    "evento": "Backtime",
    "fecha": "25/11",
+   "pares": [
+    [
+     "1001elpornoenpersona",
+     "miniboy"
+    ],
+    [
+     "abrahamsrrl",
+     "blackdmon"
+    ],
+    [
+     "deko",
+     "mck"
+    ],
+    [
+     "dios",
+     "leonart"
+    ],
+    [
+     "drexx",
+     "kochi"
+    ],
+    [
+     "geremy",
+     "monet"
+    ],
+    [
+     "gus",
+     "lalox"
+    ],
+    [
+     "hjt",
+     "sebita"
+    ]
+   ],
+   "ronda": "OCTAVOS",
    "sv": "FFA",
-   "vistas": 207
-  },
-  "1575364174823817349": {
-   "canal": "1563698791595507743",
-   "desde": "2026-11-26T05:15:13+00:00",
-   "evento": "NOCTURNA STYLE",
-   "fecha": "25/11",
-   "sv": "DDS",
-   "vistas": 244
+   "vistas": 208
   },
   "1575604793529999501": {
    "canal": "1309234583023124531",
    "desde": "2026-11-27T03:46:49+00:00",
    "evento": "Opening Especial Pashion 1",
    "fecha": "26/11",
+   "pares": [
+    [
+     "alter",
+     "eclipse"
+    ],
+    [
+     "chuwin",
+     "player"
+    ],
+    [
+     "chuwin",
+     "tutopalestina"
+    ],
+    [
+     "epil",
+     "pacheco"
+    ]
+   ],
+   "ronda": "CUARTOS",
    "sv": "ACAD",
-   "vistas": 211
+   "vistas": 212
   },
   "1575897308980318239": {
    "canal": "1558623675224293536",
    "desde": "2026-11-27T18:24:25+00:00",
    "evento": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
    "fecha": "27/11",
+   "pares": [
+    [
+     "1200aritmetrico",
+     "marcosmilica"
+    ],
+    [
+     "diosmonet",
+     "matiassanti"
+    ],
+    [
+     "efimerojaber",
+     "teitokrish"
+    ],
+    [
+     "panchokafinn",
+     "rflowvwm"
+    ]
+   ],
+   "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 195
+   "vistas": 196
   },
   "1575944427229421670": {
    "canal": "1309234583023124531",
    "desde": "2026-11-27T20:24:03+00:00",
    "evento": "COMPE POR Q ME PINTO POR Q ANDO AL PEDO",
    "fecha": "27/11",
+   "pares": [
+    [
+     "caliz",
+     "corvo"
+    ],
+    [
+     "dios",
+     "lilnano"
+    ],
+    [
+     "martynez",
+     "og"
+    ],
+    [
+     "mcmecagoentuputamadre",
+     "riley"
+    ]
+   ],
+   "ronda": "CUARTOS",
    "sv": "ACAD",
-   "vistas": 191
+   "vistas": 192
   },
   "1576320662232891554": {
    "canal": "1309234583023124531",
    "desde": "2026-11-28T21:23:43+00:00",
    "evento": "CHOP COMPE x LA CREW",
    "fecha": "28/11",
+   "pares": [
+    [
+     "agustinlareliquia",
+     "mito"
+    ],
+    [
+     "bloody",
+     "eclipse"
+    ],
+    [
+     "colesito",
+     "leyendax5"
+    ],
+    [
+     "domi",
+     "gcnehitor"
+    ],
+    [
+     "drexx",
+     "prosu"
+    ],
+    [
+     "majiztral",
+     "mayeutyk"
+    ],
+    [
+     "panchok",
+     "vr"
+    ]
+   ],
+   "ronda": "OCTAVOS",
    "sv": "ACAD",
-   "vistas": 147
+   "vistas": 148
   },
   "1576343469255958791": {
    "canal": "1558623675224293536",
    "desde": "2026-11-28T22:10:36+00:00",
    "evento": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
    "fecha": "28/11",
+   "pares": [
+    [
+     "bloody",
+     "chop",
+     "panchock"
+    ],
+    [
+     "darkomc",
+     "krish",
+     "last"
+    ],
+    [
+     "dominick",
+     "rflow",
+     "zaphyro"
+    ],
+    [
+     "marcosq14",
+     "monet",
+     "vice"
+    ]
+   ],
+   "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 144
+   "vistas": 145
   },
   "1576372495840182325": {
    "canal": "1309234583023124531",
    "desde": "2026-11-29T00:54:05+00:00",
    "evento": "PASAR EL RATO LaCrew",
    "fecha": "28/11",
+   "pares": [
+    [
+     "caliz",
+     "makmah",
+     "tokio"
+    ],
+    [
+     "crk",
+     "dominick",
+     "mathias"
+    ],
+    [
+     "infecte",
+     "vr"
+    ],
+    [
+     "monet",
+     "wachin"
+    ]
+   ],
+   "ronda": "CUARTOS",
    "sv": "ACAD",
-   "vistas": 138
+   "vistas": 139
   },
   "1577424591503237152": {
    "canal": "1558623675224293536",
    "desde": "2026-12-01T22:54:44+00:00",
    "evento": "Crisz vsMi lidel",
    "fecha": "01/12",
+   "pares": [
+    [
+     "1200",
+     "darbles"
+    ],
+    [
+     "masino",
+     "zafay2"
+    ],
+    [
+     "sinlimites",
+     "vice"
+    ]
+   ],
+   "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 20
+   "vistas": 21
   }
  }
 }
