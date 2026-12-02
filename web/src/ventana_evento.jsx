@@ -8,7 +8,14 @@ import { limpio } from './liga.js';
 import { Cara } from './piezas.jsx';
 import { AudioBatalla } from './video.jsx';
 import { filasDe, largo } from './grabado.js';
-import { AccesoGrabado, CartelPrevia, MarcaFila, PartesEvento } from './grabado.jsx';
+import { AccesoGrabado, BotonPartes, CartelPrevia, ListaPartes, MarcaFila, hayPartes } from './grabado.jsx';
+
+// 💎 la grabación completa (Premium): el botón y sus partes, como en la llave (llave.jsx los separa desde el 02/12/2026)
+function PartesEvento({ F }) {
+  const [abierta, setAbierta] = useState(false);
+  if (!hayPartes(F)) return null;
+  return (<><BotonPartes F={F} abierta={abierta} setAbierta={setAbierta} /><ListaPartes F={F} abierta={abierta} /></>);
+}
 import { PAUSA_FIN, mmss, pedirGrab, rondaTxt, vs } from './eventos_grabados.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
