@@ -12997,6 +12997,17 @@
    "b": "ADRIAGNER🇳🇮",
    "ganador": "MATTHIAS 🇻🇪",
    "votos": "2–0"
+  },
+  "1577531694913818705": {
+   "id": "1577531694913818705",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796183265189,
+   "a": "MAGIC",
+   "b": "DREXX NEXUZ",
+   "ganador": "MAGIC",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16282,8 +16293,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1796180566811,
-   "ed": 1796181525139,
-   "texto": "`[ OCTAVOS ]`\n⌞LRS AGUSTIN LA RELIQUIA MITO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞GUS XCLU BOTRAX⌝\n⌞OKAM⌝ 🆚 ⌞MCO⌝ 🆚 ⌞KARDEX⌝ 🆚 ⌞SIX⌝ 🆚 ⌞MD⌝",
+   "ed": 1796183308742,
+   "texto": "`[ OCTAVOS ]`\n⌞LRS AGUSTIN LA RELIQUIA MITO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞GUS XCLU BOTRAX⌝\n⌞OKAM⌝ 🆚 ⌞MCO⌝ 🆚 ⌞KARDEX⌝ 🆚 ⌞SIX⌝ 🆚 ⌞MD⌝\n⌞GC⌝ 🆚 ⌞DANTE⌝ 🆚 ⌞SOUL⌝ 🆚 ⌞YOMC⌝\n`[ CUARTOS ]`\n⌞3279⌝ 🆚 ⌞PARK JI SUNG ABYSUSS⌝\n⌞YO MC⌝ 🆚 ⌞0233⌝\n⌞MAGIC⌝ 🆚 ⌞DREXX NEXUZ⌝",
    "batallas": [
     [
      "OCTAVOS",
@@ -16306,7 +16317,49 @@
       "MD"
      ],
      null,
+     "no aparece nadie después",
+     []
+    ],
+    [
+     "OCTAVOS",
+     [
+      "GC",
+      "DANTE",
+      "SOUL",
+      "YOMC"
+     ],
+     "YOMC",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "3279",
+      "PARK JI SUNG ABYSUSS"
+     ],
+     null,
      "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "YO MC",
+      "0233"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "MAGIC",
+      "DREXX NEXUZ"
+     ],
+     "MAGIC",
+     "veredicto",
      []
     ]
    ]
