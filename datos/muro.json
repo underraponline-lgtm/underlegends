@@ -116,15 +116,6 @@
 "temporada"
 ]
 },
-"og": {
-"rg": "A",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "mito": {
 "rg": "B",
 "c": [
@@ -138,6 +129,15 @@
 "rg": "S",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"og": {
+"rg": "A",
+"c": [
+"competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -2963,14 +2963,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-22T06:29:59Z",
-"quien": [
-"OG"
-],
-"carta": "pais"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-22T06:29:59Z",
@@ -6454,6 +6446,17 @@
 "six"
 ],
 "racha": 5
+},
+{
+"tipo": "racha",
+"t": "2026-12-02T02:32:14Z",
+"quien": [
+"OG"
+],
+"ks": [
+"og"
+],
+"racha": 5
 }
 ],
 "noche_antes": {
@@ -8896,7 +8899,7 @@
 "yinn": 1,
 "miniboy": 0,
 "tam": 0,
-"og": 2,
+"og": 5,
 "abyssus": 1,
 "nc": 0,
 "nxuz": 0,
