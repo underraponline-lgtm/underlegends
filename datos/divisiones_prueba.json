@@ -69,6 +69,27 @@
      ]
     ],
     [
+     "MCO",
+     119,
+     20,
+     4,
+     2,
+     [
+      [
+       17,
+       "Mito"
+      ],
+      [
+       20,
+       "Soulb"
+      ],
+      [
+       20,
+       "AbrahamH"
+      ]
+     ]
+    ],
+    [
      "Oasis",
      117,
      8,
@@ -170,27 +191,6 @@
       [
        14,
        "Cajita"
-      ]
-     ]
-    ],
-    [
-     "MCO",
-     91,
-     20,
-     4,
-     1,
-     [
-      [
-       -11,
-       "Deuxs"
-      ],
-      [
-       18,
-       "Mito"
-      ],
-      [
-       20,
-       "AbrahamH"
       ]
      ]
     ],
@@ -322,7 +322,7 @@
     ],
     [
      "Sakro",
-     77,
+     76,
      3,
      4,
      0,
@@ -338,27 +338,6 @@
       [
        15,
        "Launok"
-      ]
-     ]
-    ],
-    [
-     "Soulb",
-     76,
-     13,
-     4,
-     0,
-     [
-      [
-       -17,
-       "Mito"
-      ],
-      [
-       18,
-       "Tuca"
-      ],
-      [
-       -21,
-       "Molusco"
       ]
      ]
     ],
@@ -427,7 +406,7 @@
     ],
     [
      "Kourier",
-     69,
+     71,
      5,
      4,
      0,
@@ -437,12 +416,33 @@
        "Scot"
       ],
       [
-       15,
+       16,
        "MaYeuTyK"
       ],
       [
        -20,
        "Revo"
+      ]
+     ]
+    ],
+    [
+     "Soulb",
+     66,
+     14,
+     4,
+     0,
+     [
+      [
+       -16,
+       "Mito"
+      ],
+      [
+       -20,
+       "MCO"
+      ],
+      [
+       18,
+       "Tuca"
       ]
      ]
     ]
@@ -529,7 +529,7 @@
        "EIDP"
       ],
       [
-       -18,
+       -17,
        "MCO"
       ]
      ]
@@ -640,27 +640,6 @@
      ]
     ],
     [
-     "Deuxs",
-     58,
-     9,
-     5,
-     2,
-     [
-      [
-       11,
-       "MCO"
-      ],
-      [
-       8,
-       "Guess"
-      ],
-      [
-       -17,
-       "OG"
-      ]
-     ]
-    ],
-    [
      "19 FLEIVA WACK",
      58,
      3,
@@ -746,6 +725,27 @@
       [
        16,
        "LAST"
+      ]
+     ]
+    ],
+    [
+     "Deuxs",
+     47,
+     9,
+     5,
+     2,
+     [
+      [
+       8,
+       "Guess"
+      ],
+      [
+       -17,
+       "OG"
+      ],
+      [
+       18,
+       "PichulaMc"
       ]
      ]
     ],
@@ -3304,14 +3304,6 @@
      ]
     ],
     [
-     "Ojitos canábicos 🇨🇱",
-     0,
-     1,
-     5,
-     0,
-     []
-    ],
-    [
      "PAPA DE TOALLIN",
      0,
      1,
@@ -4635,7 +4627,7 @@
   "MAWS🇻🇪": 1004,
   "MAXIMILIANO CALVO": 1000,
   "MCNadie": 1064,
-  "MCO": 1137,
+  "MCO": 1138,
   "MD": 991,
   "METRA": 989,
   "METRO": 977,
@@ -4671,7 +4663,7 @@
   "Miniboy": 888,
   "Minis": 969,
   "Misterioso": 1026,
-  "Mito": 1003,
+  "Mito": 1002,
   "Mochi DG": 932,
   "Molt": 922,
   "Molusco": 1086,
@@ -4718,7 +4710,6 @@
   "ONDADISKO": 973,
   "ONZASS": 938,
   "Oasis": 1335,
-  "Ojitos canábicos 🇨🇱": 987,
   "Olga de Kiev 🇩🇴": 1006,
   "Oni 🇦🇷": 994,
   "Ortiz": 1010,
@@ -4733,7 +4724,6 @@
   "PRAISERIZA": 1231,
   "PROMETHEUS BIB 🇨🇴": 975,
   "PRV": 995,
-  "PUBLIC ENEMY": 989,
   "PUNISHER": 971,
   "Paja lenta🇬🇩": 972,
   "Panchok": 1320,
@@ -4834,7 +4824,7 @@
   "Sombra": 1002,
   "Soneto": 996,
   "Sosa": 1003,
-  "Soulb": 1000,
+  "Soulb": 993,
   "Spartan": 975,
   "Status": 1007,
   "Steven🇨🇴": 1000,
@@ -4973,6 +4963,7 @@
   "nzux 🇵🇪": 1070,
   "oriuz": 1059,
   "pibe": 975,
+  "publicenemy🇦🇷": 989,
   "replisan": 919,
   "rodrilp": 1076,
   "romeo": 951,
@@ -5123,7 +5114,7 @@
   "Lord Viruzz": 0,
   "Luzzano": 0,
   "MAT MC": 0,
-  "MCO": 4,
+  "MCO": 5,
   "MD": 0,
   "METRO": 0,
   "MTZ": 1,
@@ -5158,7 +5149,6 @@
   "OKAM": 0,
   "ONZASS": 0,
   "Oasis": 3,
-  "Ojitos canábicos 🇨🇱": 0,
   "Over": 6,
   "PRAISERIZA": 1,
   "Panchok": 3,
@@ -5418,7 +5408,6 @@
   "OKAM": 5,
   "ONZASS": 5,
   "Oasis": 4,
-  "Ojitos canábicos 🇨🇱": 5,
   "Over": 3,
   "PRAISERIZA": 5,
   "Panchok": 4,
@@ -5653,6 +5642,12 @@
     "MCO",
     4,
     1
+   ],
+   [
+    "2026-11-23",
+    "MCO",
+    4,
+    2
    ],
    [
     "2026-11-23",

@@ -264,7 +264,7 @@
   "msg": "1557194237617901639"
  },
  "415": {
-  "firma": "NOCHE DE BOOMBAP|06/10|9|4|1|0",
+  "firma": "NOCHE DE BOOMBAP|06/10|9|4|0|0",
   "msg": "1557217063636828263"
  },
  "416": {
@@ -980,7 +980,7 @@
    "Zetryko": 2
   },
   "fecha": "07/10",
-  "firma": "db059690929e4102",
+  "firma": "1f6964c8a4e7ea9b",
   "msg": "1557548977703092425",
   "nombre": "MORTAL KOMBAT MAPACHE CUP",
   "num": 424,
@@ -24931,6 +24931,11 @@
     "Sin Limites, Vilca",
     "OKAM, .SosaATR",
     ""
+   ],
+   [
+    "Millonari-O, LAST",
+    "LRS, Artezzy",
+    ""
    ]
   ],
   "ev_antes": {
@@ -24943,7 +24948,7 @@
    "Tayo": 1
   },
   "fecha": "23/10",
-  "firma": "9bcda17e91061024",
+  "firma": "46c075951219ca9e",
   "msg": "1564147718501433356",
   "nombre": "2v2 2",
   "num": 527,
@@ -25007,6 +25012,16 @@
    ],
    [
     "Vilca",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Millonari-O",
+    "Cuartos",
+    1250
+   ],
+   [
+    "LAST",
     "Cuartos",
     1250
    ]
@@ -33277,7 +33292,7 @@
    "Xclusivo": 19
   },
   "fecha": "02/11",
-  "firma": "07e6de80686629c2",
+  "firma": "224f38dd855faca6",
   "msg": "1566909178818076723",
   "nombre": "GALACTICOS DEL FREESTYLE VOL.15",
   "num": 561,
@@ -45801,7 +45816,7 @@
    "crakero": 7
   },
   "fecha": "12/11",
-  "firma": "2ea2f4e448a6152b",
+  "firma": "d8297d42cc4331e8",
   "msg": "1570578147399827479",
   "nombre": "CUPO A LA MULTIVERS",
   "num": 624,
@@ -45942,7 +45957,7 @@
    "crakero": 8
   },
   "fecha": "12/11",
-  "firma": "f360e049ee4cbad5",
+  "firma": "2f5c58df3b202e52",
   "msg": "1570581400896278600",
   "nombre": "- LIGA INMORTAL -",
   "num": 625,
@@ -47414,7 +47429,7 @@
    "jazi": 2
   },
   "fecha": "13/11",
-  "firma": "6c17a79e6651a387",
+  "firma": "cd1cb15b6302ca24",
   "msg": "1570957683136139355",
   "nombre": "SNAKE INSIGNIA 8 8",
   "num": 631,
@@ -48274,7 +48289,7 @@
    "Teito": 39
   },
   "fecha": "14/11",
-  "firma": "8753ad194fd78132",
+  "firma": "643e67fd55e27ce4",
   "msg": "1571194503703035995",
   "nombre": "COMPE DEMASIADO MAÑANERA",
   "num": 635,
@@ -51112,7 +51127,7 @@
    "kychi": 1
   },
   "fecha": "15/11",
-  "firma": "3538b0097a788d19",
+  "firma": "eca7aea296c12c70",
   "msg": "1571954381262295063",
   "nombre": "(sin titulo)",
   "num": 651,
@@ -54841,7 +54856,7 @@
    ],
    [
     "Telmex",
-    "Chaz🇵🇪",
+    "Dominick",
     "Telmex"
    ],
    [
@@ -54875,7 +54890,7 @@
    "Vilca": 26
   },
   "fecha": "21/11",
-  "firma": "7af96b7b75959756",
+  "firma": "2e4f8a465ad7fbc0",
   "msg": "1573818856223539201",
   "nombre": "RED BULL REGIONAL",
   "num": 668,
@@ -54917,7 +54932,7 @@
     1000
    ],
    [
-    "Chaz🇵🇪",
+    "Dominick",
     "Cuartos",
     1000
    ],
