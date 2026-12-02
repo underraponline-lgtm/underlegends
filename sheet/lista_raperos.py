@@ -37,9 +37,13 @@ segunda fila de la Lista —la que hacía contar a la misma persona dos
 veces—, y antes de irse le pasa a la otra lo que ésta no tenía: el ID, el
 país, la foto, la verificación y sus notas.
 
-⚠️ DOS IDS DISTINTOS NO SE FUSIONAN. Si la fila doble y la real tienen
-cada una un Discord ID y no son el mismo, son dos cuentas: eso lo decide
-Dlx, no este script. Se avisa y se saltea.
+⚠️ DOS IDS DISTINTOS SE FUSIONAN SÓLO CON LA PRUEBA ANOTADA. Si la fila
+doble y la real tienen cada una un Discord ID distinto, son dos cuentas: se
+funden si el ID de la doble está en `cuentas` del real (`akas_a_mano.json`,
+con su porqué en `_leeme`), y la fila queda con el ID del real. Si no está,
+se avisa y se saltea. Hasta el 02/12/2026 esto «lo decidía Dlx»; Dlx: *«if
+there's enough evidence to connect both of them go ahead do it. Do not
+depend on me too many times»*.
 """
 import io
 import json
@@ -459,8 +463,22 @@ def dobles():
             and PAD.norm(alias[PAD.norm(p['raw'])]) != PAD.norm(p['raw'])]
 
 
-def _mezcla(real, doble, col, alias_full):
-    """La fila real con lo que la doble tenía y ella no. None si chocan IDs."""
+def _otras_cuentas(real):
+    """Los Discord ID que `datos/akas_a_mano.json` (`cuentas`) declara como OTRAS cuentas de `real`."""
+    try:
+        with io.open(os.path.join(BASE, 'datos', 'akas_a_mano.json'), encoding='utf-8') as f:
+            cu = (json.load(f) or {}).get('cuentas') or {}
+    except (OSError, ValueError):
+        return set()
+    return {str(x) for k, ids in cu.items() if PAD.norm(k) == PAD.norm(real) for x in (ids or [])}
+
+
+def _mezcla(real, doble, col, alias_full, otras=()):
+    """La fila real con lo que la doble tenía y ella no. None si chocan IDs.
+
+    🔑 DOS IDS DISTINTOS SÍ SE FUNDEN si el de la doble ya está declarado como OTRA cuenta del real (`cuentas` de
+    `akas_a_mano.json`). Dlx, 02/12/2026: *«if there's enough evidence to connect both of them go ahead do it»*: la
+    prueba se anota en `cuentas` (con su porqué en `_leeme`) y la fila queda con el ID del real."""
     out = list(real) + [''] * (len(COLUMNAS) - len(real))
     out = out[:len(COLUMNAS)]
     for c in ('Bandera', 'SV', 'Discord ID', 'Avatar', 'País', 'Crew'):
@@ -469,7 +487,9 @@ def _mezcla(real, doble, col, alias_full):
             continue
         a, b = _celda(real, j), _celda(doble, j)
         if c == 'Discord ID' and a and b and a != b:
-            return None
+            if b not in otras:
+                return None
+            continue
         if not a and b:
             out[j] = b
     j = col.get('Verificado')
@@ -520,10 +540,10 @@ def fusionar(aplicar=False, solo=None):
                 continue
             prueba, suyas = fila, []
             for na, doble in fa:
-                m = _mezcla(prueba, doble, col, _celda(doble, col['Rapero']))
+                m = _mezcla(prueba, doble, col, _celda(doble, col['Rapero']), _otras_cuentas(r))
                 if m is None:
-                    print('   ⚠️ %s -> %s: tienen DOS Discord ID distintos; se saltea'
-                          % (a, r))
+                    print('   ⚠️ %s -> %s: tienen DOS Discord ID distintos y el de %s no está en `cuentas` de %s '
+                          '(akas_a_mano.json); se saltea' % (a, r, a, r))
                     break
                 prueba = m
                 suyas.append(na)

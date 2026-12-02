@@ -163,7 +163,9 @@
   "🔎 17/11/2026, auditoría de cuentas (Dlx: «haz un audit de cada miembro en la liga» y «yo puedo estar equivocado también, que mis decisiones no afecten las tuyas, si muestra que estoy equivocado»): «Volg» es Rodas — la cuenta de la fila Volg (1492592375812587551, @rodaaa_mc, nombre visible «Volg») es la otra cuenta de Rodas desde el 14/10, se anotó «volg» en la #561 (DDF) y «roda» 29 veces, y Volg (#435 y #561) nunca jugó una llave con Rodas; la regla A del 09/11 le había dado esa cuenta a una fila nueva por su nombre visible. «Betelguese»/«Betelgeuse» es Benjixo — su cuenta (1493317254581063680, @csgo47., nombre visible «BETELGEUSE») se anotó «betelgeuse» 3 veces en FFA y URBF, donde jugó Betelguese (#369, #387, #462, #550), y «benjixo» en FFA; nunca jugaron la misma llave, y las banderas de Betelguese (🇦🇪) y de esas inscripciones (🇮🇶, 🇱🇸) eran de broma: las de Benjixo son 🇦🇷.",
   "🔑 21/11/2026 3:55 AM ET: «Park ji sunk» es Oasis 🇨🇱 (Dlx: «cambia el nombre de parkjin sung a oasis como su aka oficial»). Es «Park-Ji Sung» con una k, y ese ya era suyo (la hoja AKAs: PARK JI-SUNG y PARKJINGSUN -> Oasis), pero la k cambia la clave (`parkjisunk`) y no lo juntaba. En la PANDILLAS DE RAP VOL.1 (#629, ACAD, 13/11) jugó con Chuwin: cuartos como «Oasis», la semi como «Park ji sunk🇰🇷» y la final otra vez como Oasis, así que la tabla de Temporada lo tenía como otra persona (6.497 pts, 1 evento) y su debut como insignia aparte.",
   "🎭 20/11/2026: «Magic OG» es Magic 🇲🇽. Es el nombre de Discord de su cuenta de la Lista (915051512575717457, @soul011294: «👤 | MAGIC OG», «SOUL OG»), que se anotó «magicog» en FFA el 13/10 y el 16/10 —ninguna otra cuenta usó ese nombre—, y las llaves lo escribieron así en LA BELLA ARTE DE LA DESGRACIA VOL5 (#467, 13/10) y en ME QUISIERA MORIR PERO NO MULTIVERSE VOL.2 (#489, 19/10). Sin el alias, `motor.juntos()` lo partía en Magic + OG, con OG (otra persona y otra cuenta, 425356695309516810) en el otro lado del mismo triple: Magic cobraba la mitad (625 de 1.250 y 312 de 625). «SOUL OG» ya era suyo en la hoja AKAs. Claude, con la prueba (auditoría de los lectores del 19/11/2026, punto 24).",
-  "🎤 01/12/2026 8:00 PM ET: «TheOg» / «THE OG 🇻🇪» es OG 🇻🇪 (425356695309516810, Discord «the0g.»: todas sus inscripciones, también las de CYH, son «OG🇻🇪» desde esa cuenta). Las llaves de Cypherhood lo escribieron «THE OG» y fue a otra fila sin Discord ID: #571 (PANDILLAS VOL 2), #674 (CELEBRITY DEATH MATCH IV, cuartos) y #731 (CDM V: pierde la primera como «THE OG» y sigue de refuerzo de Colesito como «OG»). En el #571 los dos nombres están en dos grupos de octavos distintos (la regla de «los dos en el mismo evento»): Dlx, 01/12/2026, a la pregunta: «Yes, merge». Lo pidió Og, que no veía sus eventos de CYH."
+  "🎤 01/12/2026 8:00 PM ET: «TheOg» / «THE OG 🇻🇪» es OG 🇻🇪 (425356695309516810, Discord «the0g.»: todas sus inscripciones, también las de CYH, son «OG🇻🇪» desde esa cuenta). Las llaves de Cypherhood lo escribieron «THE OG» y fue a otra fila sin Discord ID: #571 (PANDILLAS VOL 2), #674 (CELEBRITY DEATH MATCH IV, cuartos) y #731 (CDM V: pierde la primera como «THE OG» y sigue de refuerzo de Colesito como «OG»). En el #571 los dos nombres están en dos grupos de octavos distintos (la regla de «los dos en el mismo evento»): Dlx, 01/12/2026, a la pregunta: «Yes, merge». Lo pidió Og, que no veía sus eventos de CYH.",
+  "🐢 02/12/2026 5:20 AM ET: «Khalil» es LRS 🇦🇷 (Dlx: «khalil is lrs»). La fila Khalil (cuenta @khalil_check, 1131762620345634927, «khalil🔥», un solo evento: #536 FFA, octavos) es otra cuenta de LRS y va a `cuentas`; la cuenta nueva de LRS (1271260378654969947, @lrs37895) llevaba en DRA el apodo «khalil 🐢» y se armaba «#67 | khalil 🐢» en los 9 servidores: se puso «#67 | LRS» a mano el mismo día. Nunca jugaron la misma llave.",
+  "📏 02/12/2026, LA REGLA CAMBIÓ (Dlx: «Remove that rule… if there's enough evidence to connect both of them go ahead do it. Do not depend on me too many times»): «un alias y su nombre real en el mismo evento» y «dos Discord ID distintos» ya no esperan a Dlx. Con prueba suficiente (inscripciones por ID, nombre de Discord, apodo en DRA, bandera, con quién jugó) se fusiona: el alias va a `pares`, la otra cuenta a `cuentas` (y entonces `lista_raperos.py --fusionar` funde las dos filas), y una persona dos veces en un evento queda con la fila que más paga (`resultados._una_por_persona`)."
  ],
  "cuentas": {
   "Monet": [
@@ -183,6 +185,9 @@
   ],
   "Deko": [
    "1525316933786927137"
+  ],
+  "LRS": [
+   "1131762620345634927"
   ]
  },
  "pares": [
@@ -529,6 +534,10 @@
   [
    "TheOg",
    "OG"
+  ],
+  [
+   "Khalil",
+   "LRS"
   ]
  ],
  "no_confundir": [

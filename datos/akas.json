@@ -478,7 +478,8 @@
   "betelguese": "Benjixo",
   "parkjisunk": "Oasis",
   "magicog": "Magic",
-  "theog": "OG"
+  "theog": "OG",
+  "khalil": "LRS"
  },
  "pares": [
   [
@@ -2412,6 +2413,10 @@
   [
    "TheOg",
    "OG"
+  ],
+  [
+   "Khalil",
+   "LRS"
   ]
  ],
  "no_confundir": [
