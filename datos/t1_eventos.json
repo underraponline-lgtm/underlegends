@@ -214,6 +214,10 @@
   [709, "ESPECIAL HALLOWEEN", "WOF", "11/11", 10, "8-15", "✅"],
   [702, "OLIMTRICA", "WOF", "12/11", 21, "16+", "✅"],
   [703, "DUPLAZO", "WOF", "13/11", 22, "16+", "✅"],
+  [372, "__ RAP EXHIBITION 2 8 __", "SR", "29/09", 19, "16+", "✅"],
+  [580, "LLAVES PARA LA DISCORD STYLE 17", "DDS", "23/10", 18, "16+", "✅"],
+  [597, "RED BULL COLOMBIA", "LKR", "09/11", 16, "16+", "✅"],
+  [630, "ELITE FESTIVAL VOL. 1", "ACAD", "13/11", 24, "16+", "✅"],
   [363, "__ RAP EXHIBITION 1 8 __", "SR", "22/09", 31, "16+", "✅"],
   [568, "EL ONMITRIX VOL 1", "CH", "23/09", 29, "16+", "✅"],
   [360, "__ GENESIS BATTLES __", "SR", "25/09", 13, "8-15", "✅"],
@@ -369,10 +373,6 @@
   [735, "__ qcyo rapeen __", "FFA", "29/11", 20, "16+", "✅"],
   [736, "DISCORD TIENE LETRA BORN AGAIN III", "FFA", "30/11", 20, "16+", "✅"],
   [737, "SERVER MUERTO RAIDEENLO", "FFA", "30/11", 11, "8-15", "✅"],
-  [739, "__ qcyo rapeen __", "FFA", "01/12", 21, "16+", "✅"],
-  [372, "__ RAP EXHIBITION 2 8 __", "SR", "29/09", 19, "16+", "✅"],
-  [580, "LLAVES PARA LA DISCORD STYLE 17", "DDS", "23/10", 18, "16+", "✅"],
-  [597, "RED BULL COLOMBIA", "LKR", "09/11", 16, "16+", "✅"],
-  [630, "ELITE FESTIVAL VOL. 1", "ACAD", "13/11", 24, "16+", "✅"]
+  [739, "__ qcyo rapeen __", "FFA", "01/12", 21, "16+", "✅"]
  ]
 }

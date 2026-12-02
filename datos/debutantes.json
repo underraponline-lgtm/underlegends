@@ -481,6 +481,17 @@
    "vence": "2026-10-30T22:07:27+00:00",
    "vencido": false
   },
+  "BENJI": {
+   "con": 580,
+   "cumplido": "2026-10-24T00:02:15+00:00",
+   "debut": "2026-10-20T23:49:06+00:00",
+   "did": "",
+   "evento": "MINI COMPE LLAVES",
+   "n": 606,
+   "sv": "DDS",
+   "vence": "2026-10-27T23:49:06+00:00",
+   "vencido": false
+  },
   "BENJIXSO": {
    "con": null,
    "cumplido": "",
@@ -563,18 +574,6 @@
    "sv": "ACAD",
    "vence": "2026-11-07T22:31:17+00:00",
    "vencido": true
-  },
-  "Benji": {
-   "avisado_cumplido": "2026-12-02",
-   "con": 580,
-   "cumplido": "2026-10-24T00:02:15+00:00",
-   "debut": "2026-10-20T23:49:06+00:00",
-   "did": "",
-   "evento": "MINI COMPE LLAVES",
-   "n": 606,
-   "sv": "DDS",
-   "vence": "2026-10-27T23:49:06+00:00",
-   "vencido": false
   },
   "Berrun": {
    "avisado": "2026-11-05",
@@ -1244,19 +1243,6 @@
    "n": 610,
    "sv": "FFA",
    "vence": "2026-11-19T04:08:19+00:00",
-   "vencido": true
-  },
-  "Eldinoco": {
-   "avisado": "2026-10-29",
-   "chat": "2026-10-29",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-30T01:30:46+00:00",
-   "did": "",
-   "evento": "GALACTICOS DEL FREESTYLE VOL.12",
-   "n": 544,
-   "sv": "DDF",
-   "vence": "2026-11-06T01:30:46+00:00",
    "vencido": true
   },
   "Emilio Alva aka mr cachondo folla mama de lord 🔥": {
@@ -2668,18 +2654,6 @@
    "vence": "2026-10-26T04:19:55+00:00",
    "vencido": true
   },
-  "MARTINES": {
-   "avisado_cumplido": "2026-12-02",
-   "con": 720,
-   "cumplido": "2026-10-28T19:26:17+00:00",
-   "debut": "2026-10-24T00:02:15+00:00",
-   "did": "",
-   "evento": "LLAVES PARA LA DISCORD STYLE 17",
-   "n": 580,
-   "sv": "DDS",
-   "vence": "2026-10-31T00:02:15+00:00",
-   "vencido": false
-  },
   "MAT MC": {
    "con": null,
    "cumplido": "",
@@ -2781,6 +2755,17 @@
    "sv": "FFA",
    "vence": "2026-11-05T03:04:48+00:00",
    "vencido": true
+  },
+  "Martines": {
+   "con": 732,
+   "cumplido": "2026-11-02T18:42:58+00:00",
+   "debut": "2026-10-28T19:26:17+00:00",
+   "did": "",
+   "evento": "𓆩 𓆪 WORLD OF FREE",
+   "n": 720,
+   "sv": "WOF",
+   "vence": "2026-11-04T19:26:17+00:00",
+   "vencido": false
   },
   "Matias": {
    "avisado": "2026-10-29",

@@ -3649,6 +3649,10 @@
 "mes_sv_rapero": [
 "2026-12-01T05:56:49Z",
 "prueba"
+],
+"duelista": [
+"2026-12-02T19:58:09Z",
+"prueba"
 ]
 },
 "Dyzz": {
@@ -3968,20 +3972,6 @@
 ],
 "trotamundos": [
 "2026-11-23T22:57:16Z",
-"prueba"
-]
-},
-"Eldinoco": {
-"debut": [
-"2026-10-30T02:26:59Z",
-"prueba"
-],
-"podio": [
-"2026-10-30T02:26:59Z",
-"prueba"
-],
-"ascenso": [
-"2026-11-09T21:27:39Z",
 "prueba"
 ]
 },

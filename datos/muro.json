@@ -63,15 +63,6 @@
 "temporada"
 ]
 },
-"mco": {
-"rg": "A",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "six": {
 "rg": "B",
 "c": [
@@ -83,6 +74,15 @@
 },
 "colesito": {
 "rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"mco": {
+"rg": "A",
 "c": [
 "competitivo",
 "pais",
@@ -370,6 +370,14 @@
 "temporada"
 ]
 },
+"chop": {
+"rg": "C",
+"c": []
+},
+"hassan": {
+"rg": "A",
+"c": []
+},
 "drexx": {
 "rg": "C",
 "c": [
@@ -378,14 +386,6 @@
 "servidor",
 "temporada"
 ]
-},
-"chop": {
-"rg": "C",
-"c": []
-},
-"hassan": {
-"rg": "A",
-"c": []
 },
 "caliz": {
 "rg": "D",
@@ -544,6 +544,15 @@
 "temporada"
 ]
 },
+"dynoco": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "paria": {
 "rg": "D",
 "c": []
@@ -611,15 +620,6 @@
 "rg": "C",
 "c": []
 },
-"dynoco": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "monet": {
 "rg": "C",
 "c": []
@@ -657,19 +657,19 @@
 "temporada"
 ]
 },
+"richard": {
+"rg": "D",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "trelok": {
 "rg": "B",
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"richard": {
-"rg": "D",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -1014,10 +1014,6 @@
 "rg": "",
 "c": []
 },
-"sultan": {
-"rg": "E",
-"c": []
-},
 "vr": {
 "rg": "D",
 "c": []
@@ -1046,15 +1042,6 @@
 "rg": "E",
 "c": [
 "competitivo",
-"servidor",
-"temporada"
-]
-},
-"dxg": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -1108,6 +1095,10 @@
 "temporada"
 ]
 },
+"sultan": {
+"rg": "E",
+"c": []
+},
 "zekha": {
 "rg": "",
 "c": [
@@ -1138,6 +1129,15 @@
 "scot": {
 "rg": "",
 "c": []
+},
+"dxg": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "eliot": {
 "rg": "",
@@ -1307,10 +1307,6 @@
 "rg": "",
 "c": []
 },
-"pomberito": {
-"rg": "",
-"c": []
-},
 "senticide": {
 "rg": "",
 "c": []
@@ -1413,6 +1409,10 @@
 "servidor",
 "temporada"
 ]
+},
+"pomberito": {
+"rg": "",
+"c": []
 },
 "agentesombra": {
 "rg": "",
@@ -2964,14 +2964,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-22T06:29:59Z",
-"quien": [
-"Bloody"
-],
-"carta": "pais"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-22T06:29:59Z",
@@ -6462,6 +6454,15 @@
 "kourier"
 ],
 "pts": 41109
+},
+{
+"tipo": "rango",
+"t": "2026-12-02T20:05:16Z",
+"quien": [
+"Dynoco"
+],
+"rg": "B",
+"primero": false
 }
 ],
 "noche_antes": {
@@ -8804,9 +8805,9 @@
 "praiseriza",
 "panchok",
 "snow",
-"mco",
 "six",
-"colesito"
+"colesito",
+"mco"
 ],
 "competitivo": [
 "oasis",
