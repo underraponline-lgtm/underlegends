@@ -388,14 +388,23 @@ def sin_adornos(llaves, dry=True):
         # 👯 LA MISMA PERSONA DOS VECES EN UN EVENTO (17/11/2026): la #491 tenía «YIN-SON 🇺🇸» subcampeón (1.500) y
         # «YIN - SON 🇺🇸» cuartos (1.250), la misma clave escrita con y sin espacios, y cobraba las dos. Nadie juega dos
         # veces la misma llave: queda la fila que más paga y la otra se va. Era la única de la temporada
+        # 🎤 Y POR EL ALIAS, no sólo por la clave (01/12/2026): «TheOg» es OG (`akas_a_mano.json`) y en el #571 y el #731
+        # quedaban las dos filas, que `rankings.canon()` junta en una persona y SUMA (la #731: semifinal 1.750 como OG y
+        # octavos 1.250 como «THE OG», que pierde la primera y sigue de refuerzo de Colesito). Medido sobre la T1 entera
+        # con los alias de ese día: esos dos y ningún otro. Sin el mapa de alias, la clave sola, como antes
         if hoja == 'Resultados':
+            try:
+                import rankings as _RK
+                _canon = _RK.canon
+            except Exception:  # noqa: BLE001 — sin rankings se compara como antes
+                _canon = lambda n: n  # noqa: E731
             mejor = {}
             import ajustes_mano as _AJ
             for i, f in enumerate(filas):
                 # ✋ un ajuste a mano no cobra el evento otra vez: suma lo que se le debía (`sheet/ajustes_mano.py`)
                 if i in fuera or not str(f[4]).strip() or _AJ.es_ajuste(f):
                     continue
-                k = (str(f[0]).strip(), clave(f[4]))
+                k = (str(f[0]).strip(), clave(_canon(str(f[4]).strip())) or clave(f[4]))
                 if not k[1]:
                     continue
                 if k in mejor:
