@@ -242,7 +242,7 @@ export const SERVIDORES = [
   // todavía —no tiene URL propia y el bot no puede listar las suyas—: con `invita`
   // vacío el bot no manda nada, que es lo que dice `datos/servidores.json`.
   // 🃏 SIN CARTA DESDE EL 15/11/2026: es Tier 3 desde el 20/10 (Dashboard) y Dlx, a «¿la carta de Servidor de FFS se
-  // queda?»: «Sacarla». Como FDS, LKR, DDS y CEU (`sinCarta`); su camiseta sale también de `que_cambio.SERVIDORES`
+  // queda?»: «Sacarla». Como FDS, LKR y CEU (`sinCarta`); su camiseta sale también de `que_cambio.SERVIDORES`
   { sv: 'FFS', nombre: 'FFS League', guild: '1367688812892913774', invita: 'https://discord.gg/whrjpJUfuz', sinCarta: true },
   // 🌌 DDF (03/10/2026): de la Liga (Dlx: «Haz todo lo necesario para que esta sea una buena inclusión»), con la
   // invitación permanente que creó el bot (`bot/invitaciones.py`)
@@ -264,8 +264,9 @@ export const SERVIDORES = [
   // x cierto»), con la invitación permanente que creó el bot (`bot/invitaciones.py`)
   { sv: 'CH', nombre: 'Cypherhood', guild: '1074328197400887388', invita: 'https://discord.gg/GxKa9EBqEY', sigla: 'CYH' },
   // 🎤 DISCORD STYLE (06/11/2026): socio Tier 3, dado de alta por Dlx desde el Dashboard y completado a mano como LKR el
-  // 08/11: su página y sus eventos, SIN carta de Servidor (`sinCarta`)
-  { sv: 'DDS', nombre: 'Discord Style', guild: '1443770831598649528', invita: 'https://discord.gg/HTERZJAcYR', sigla: 'DDS', sinCarta: true },
+  // 08/11: su página y sus eventos. 🃏 CON CARTA DE SERVIDOR DESDE EL 02/12/2026 (el dueño de DDS eligió la A, «el
+  // escenario»: `los_nueve.dds_def()`), así que ya no lleva `sinCarta` y entra al menú de /card
+  { sv: 'DDS', nombre: 'Discord Style', guild: '1443770831598649528', invita: 'https://discord.gg/HTERZJAcYR', sigla: 'DDS' },
   // 🖤 FMS CEUTA (15/11/2026): socio Tier 3 (Dlx: «asegurate de incluir este servidor como tier 3»), sumado con
   // `herramientas/sumar_servidor.py --tier 3`: su página, sus eventos y su liga, SIN carta de Servidor (`sinCarta`)
   { sv: 'CEU', nombre: 'FMS Ceuta', guild: '1513624656538636459', invita: 'https://discord.gg/mmXHVpUajm', sigla: 'CEU', sinCarta: true },

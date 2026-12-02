@@ -418,6 +418,183 @@ def ch_trueno():
     return 'data:image/svg+xml;base64,' + base64.b64encode(svg.encode('utf-8')).decode()
 
 
+#: 🎤 DISCORD STYLE: (la frambuesa del rol de sus dueños, el blanco de su pegatina). Su logo es blanco y negro
+DDS_COLORES = ('#AD1457', '#F5F0F2')
+#: las tres camisetas que se le mostraron a Dlx el 01/12/2026; `dds_def()` arma la que se pida
+DDS_OPCIONES = ('escenario', 'ecualizador', 'vinilo')
+DDS_OPCION = 'escenario'
+
+
+def dds_def(op=None):
+    """La tupla de `defs()` para DDS con la camiseta `op`."""
+    A, B = DDS_COLORES
+    op = op or DDS_OPCION
+    arriba = ['radial-gradient(ellipse 70% 26% at 50% 15%,rgba(173,20,87,.20),transparent 72%)',
+              'linear-gradient(172deg,#3A0A20 0%,#1A0510 46%,#070205 100%)']
+    f = {'escenario': dds_escenario, 'ecualizador': dds_ecualizador, 'vinilo': dds_vinilo}[op]
+    capa, extra, desc = f()
+    return (B, A, ','.join([f'url({capa}) 0 0/300px 487px no-repeat'] + arriba), extra, '', desc)
+
+
+def _svg(cuerpo, defs=''):
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 487" width="300" height="487"><defs>'
+           + defs + '</defs>' + cuerpo + '</svg>')
+    return 'data:image/svg+xml;base64,' + base64.b64encode(svg.encode('utf-8')).decode()
+
+
+def _panel():
+    return 'M' + ' L'.join(f'{x},{_linea(x):.1f}' for x in range(0, 301, 5)) + ' L300,487 L0,487 Z'
+
+
+#: 🎤 la pegatina de DDS: blanco con tinta negra gruesa, como su logo; la frambuesa es la de la carta
+DDS_TINTA, DDS_PAPEL, DDS_FRAMB = '#060305', '#F5F0F2', '#AD1457'
+
+
+def _mic(x, y, ang, k=1.0, uid=''):
+    """Un micrófono de mano como el del logo, con la cabeza en (x, y), inclinado `ang` grados."""
+    r = 8.2 * k
+    rejilla = ''.join(f'<path d="M{-r:.1f},{d:.1f} L{r:.1f},{d:.1f}" stroke="{DDS_TINTA}" stroke-width=".9"/>'
+                      for d in (-r * .45, 0, r * .45))
+    rejilla += ''.join(f'<path d="M{d:.1f},{-r:.1f} L{d:.1f},{r:.1f}" stroke="{DDS_TINTA}" stroke-width=".9"/>'
+                       for d in (-r * .45, 0, r * .45))
+    return (f'<g transform="translate({x:.1f} {y:.1f}) rotate({ang})">'
+            # el mango, que se afina hacia abajo
+            f'<path d="M{-r * .62:.1f},{r * .7:.1f} L{-r * .34:.1f},{r * 3.3:.1f} Q0,{r * 3.6:.1f} {r * .34:.1f},{r * 3.3:.1f} '
+            f'L{r * .62:.1f},{r * .7:.1f} Z" fill="{DDS_PAPEL}" stroke="{DDS_TINTA}" stroke-width="1.8" stroke-linejoin="round"/>'
+            f'<rect x="{-r * .7:.1f}" y="{r * .62:.1f}" width="{r * 1.4:.1f}" height="{r * .42:.1f}" fill="{DDS_TINTA}"/>'
+            # la cabeza, con su rejilla y la luz de arriba
+            f'<clipPath id="cab{uid}"><circle r="{r:.1f}"/></clipPath>'
+            f'<circle r="{r:.1f}" fill="{DDS_PAPEL}"/>'
+            f'<g clip-path="url(#cab{uid})">{rejilla}</g>'
+            f'<circle r="{r:.1f}" fill="none" stroke="{DDS_TINTA}" stroke-width="1.9"/>'
+            f'<path d="M{-r * .55:.1f},{-r * .35:.1f} A{r * .62:.1f},{r * .62:.1f} 0 0 1 {-r * .05:.1f},{-r * .66:.1f}" '
+            'stroke="#FFFFFF" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
+            '</g>')
+
+
+def dds_escenario():
+    """El escenario: dos micrófonos de pie, cada uno en su luz, en las dos puntas del panel.
+
+    🎤 Del logo de DDS sale el micrófono —blanco con tinta negra, como su pegatina— y de su nombre, el escenario. La luz
+    es la frambuesa de la carta y baja de arriba, de afuera del panel: dos conos que terminan en un charco en el piso.
+    ⚠️ Los pies van en x < 60 y x > 240: el nombre, los círculos, el TAG y el UL quedan libres (lo que Dlx le pidió al
+    planeta de DDF). Las dos puntas no son espejo: el de la derecha está un poco más alto y gira menos.
+    """
+    def cono(x_arriba, x_piso, ancho):
+        y0, y1 = _linea(x_arriba) - 2, _pie_pico(x_piso) - 4
+        return (f'<path d="M{x_arriba - 5},{y0:.1f} L{x_arriba + 5},{y0:.1f} L{x_piso + ancho},{y1:.1f} '
+                f'L{x_piso - ancho},{y1:.1f} Z" fill="url(#cono)" filter="url(#bl)"/>'
+                f'<ellipse cx="{x_piso}" cy="{y1 - 1:.1f}" rx="{ancho + 8}" ry="7" fill="url(#charco)"/>')
+
+    K = 1.28
+
+    def pie(x, alto, ang, uid):
+        yb = _pie_pico(x) - 5
+        yc = yb - alto
+        return (f'<g stroke="{DDS_TINTA}" stroke-linecap="round" fill="none">'
+                f'<path d="M{x},{yb:.1f} L{x - 11},{yb + 5:.1f} M{x},{yb:.1f} L{x + 11},{yb + 5:.1f} '
+                f'M{x},{yb:.1f} L{x},{yb + 6:.1f}" stroke-width="2.6"/>'
+                f'<path d="M{x},{yb:.1f} L{x},{yc:.1f}" stroke-width="3.2"/></g>'
+                f'<path d="M{x - .6},{yb - 1:.1f} L{x - .6},{yc + 2:.1f}" stroke="#E9C9D7" stroke-width=".9" '
+                'stroke-linecap="round" opacity=".75"/>'
+                + _mic(x, yc - 8.2 * K * 2.9, ang, K, uid))
+
+    cuerpo = (f'<path d="{_panel()}" fill="url(#piso)"/>'
+              + cono(14, 31, 23) + cono(288, 269, 22)
+              + pie(31, 30, 22, 'i') + pie(269, 36, -15, 'd'))
+    defs = ('<linearGradient id="piso" x1="0" y1="0" x2="0" y2="1"><stop offset=".62" stop-color="#1A0912"/>'
+            '<stop offset="1" stop-color="#050204"/></linearGradient>'
+            f'<linearGradient id="cono" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0377F" stop-opacity=".95"/>'
+            '<stop offset=".65" stop-color="#E0377F" stop-opacity=".42"/><stop offset="1" stop-color="#FF7DB2" stop-opacity=".32"/>'
+            '</linearGradient>'
+            '<radialGradient id="charco"><stop offset="0" stop-color="#FF8FBF" stop-opacity=".55"/>'
+            f'<stop offset=".6" stop-color="{DDS_FRAMB}" stop-opacity=".25"/><stop offset="1" stop-color="{DDS_FRAMB}" stop-opacity="0"/>'
+            '</radialGradient>'
+            '<filter id="bl" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="2.2"/></filter>')
+    return (_svg(cuerpo, defs),
+            f'background-image:url({tx("humo")});background-size:cover;background-position:center 80%;'
+            'mix-blend-mode:screen;opacity:.10',
+            'el escenario: dos micrófonos de su logo, cada uno en su luz frambuesa')
+
+
+#: 🎚️ las barras del ecualizador: (x, alto en bloques). Puestas a mano: altas en las puntas, bajan hacia el medio, y una
+#: punta no es el espejo de la otra. Entre x=58 y 242 no hay ninguna (el nombre, los círculos, el TAG y el UL)
+DDS_BARRAS = ((9, 11), (20, 13), (31, 9), (42, 10), (53, 6),
+              (247, 7), (258, 10), (269, 8), (280, 13), (291, 10))
+
+
+def dds_ecualizador():
+    """El ecualizador: las barras de un medidor de volumen suben desde el pie por las dos puntas.
+
+    🎚️ Un evento de DDS se escucha: el gesto es el sonido, no un objeto. Cada barra son bloques que van de la frambuesa
+    oscura al rosa y terminan en un bloque blanco suelto (el «pico», como en un medidor de verdad), con el resplandor
+    detrás. ⚠️ Puestas a mano en `DDS_BARRAS`: al azar salían parejas, que es el peine de la primera vuelta de URBAN.
+    """
+    BLOQ, HUECO, W = 3.8, 1.5, 8
+    barras = ''
+    for x, n in DDS_BARRAS:
+        y = _pie_pico(x) - 3
+        for i in range(n):
+            t = i / 13
+            c = '#%02X%02X%02X' % (int(120 + 135 * t), int(14 + 110 * t), int(62 + 120 * t))
+            barras += f'<rect x="{x - W / 2:.1f}" y="{y - (i + 1) * (BLOQ + HUECO):.1f}" width="{W}" height="{BLOQ}" fill="{c}"/>'
+        yp = y - (n + 1.6) * (BLOQ + HUECO)
+        if n >= 8:
+            barras += f'<rect x="{x - W / 2:.1f}" y="{yp:.1f}" width="{W}" height="2.2" fill="{DDS_PAPEL}"/>'
+    cuerpo = (f'<path d="{_panel()}" fill="url(#neg)"/>'
+              f'<path d="{_panel()}" fill="url(#resI)"/><path d="{_panel()}" fill="url(#resD)"/>'
+              f'<g filter="url(#hal)" opacity=".55">{barras}</g>' + barras)
+    defs = ('<linearGradient id="neg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#170810"/>'
+            '<stop offset="1" stop-color="#060204"/></linearGradient>'
+            f'<radialGradient id="resI" gradientUnits="userSpaceOnUse" cx="30" cy="420" r="80"><stop offset="0" '
+            f'stop-color="{DDS_FRAMB}" stop-opacity=".45"/><stop offset="1" stop-color="{DDS_FRAMB}" stop-opacity="0"/></radialGradient>'
+            f'<radialGradient id="resD" gradientUnits="userSpaceOnUse" cx="270" cy="420" r="80"><stop offset="0" '
+            f'stop-color="{DDS_FRAMB}" stop-opacity=".45"/><stop offset="1" stop-color="{DDS_FRAMB}" stop-opacity="0"/></radialGradient>'
+            '<filter id="hal" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>')
+    return _svg(cuerpo, defs), '', 'el ecualizador: barras de volumen suben por las dos puntas'
+
+
+def dds_vinilo():
+    """El vinilo: un disco negro asoma desde el pie, con sus surcos, el reflejo y el sello frambuesa.
+
+    💿 La composición de DDF —una forma grande que sube desde el pie, pasa detrás del TAG y no toca el UL— con otro
+    material: allá es luz (un planeta con el borde encendido), acá es un objeto negro y brillante. El sello asoma en la
+    punta de abajo, debajo del UL, del color de la carta.
+    """
+    # ⚠️ el sello arriba en y=455: el UL termina en 450.4 (`python comun/pie.py`), así que no lo toca
+    cx, cy, R, SELLO = 150, 505, 165, 50
+    radios = [SELLO + 6 + 2.1 * i for i in range(int((R - SELLO - 9) / 2.1))]
+    surcos = ''.join(f'<circle cx="{cx}" cy="{cy}" r="{r:.1f}" fill="none" stroke="#FFFFFF" stroke-width=".45" '
+                     f'opacity="{.10 if i % 3 == 0 else .05}"/>' for i, r in enumerate(radios))
+
+    def cuna(a0, a1, op):
+        # el reflejo: una cuña desde el centro, como la luz de arriba sobre el disco. ⚠️ Ninguna pasa por arriba del
+        # centro: ahí está el UL, y con la cuña de -100° el reflejo le caía detrás (medido: 44 px)
+        p = [(cx + R * math.cos(math.radians(a)), cy + R * math.sin(math.radians(a))) for a in (a0, a1)]
+        return (f'<path d="M{cx},{cy} L{p[0][0]:.1f},{p[0][1]:.1f} A{R},{R} 0 0 1 {p[1][0]:.1f},{p[1][1]:.1f} Z" '
+                f'fill="url(#brillo)" opacity="{op}" filter="url(#bl)"/>')
+    cuerpo = (f'<path d="{_panel()}" fill="url(#neg)"/>'
+              f'<circle cx="{cx}" cy="{cy}" r="{R + 6}" fill="{DDS_FRAMB}" opacity=".40" filter="url(#hal)"/>'
+              f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#disco)"/>'
+              '<g clip-path="url(#dentro)">' + cuna(-150, -116, .95) + cuna(-56, -32, .6) + '</g>'
+              + surcos
+              + f'<circle cx="{cx}" cy="{cy}" r="{R - .6}" fill="none" stroke="#E3628F" stroke-width="1.1" opacity=".85"/>'
+              f'<circle cx="{cx}" cy="{cy}" r="{SELLO}" fill="url(#sello)"/>'
+              f'<circle cx="{cx}" cy="{cy}" r="{SELLO - 1}" fill="none" stroke="#FFFFFF" stroke-width=".6" opacity=".35"/>')
+    defs = ('<linearGradient id="neg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#170810"/>'
+            '<stop offset="1" stop-color="#070305"/></linearGradient>'
+            '<radialGradient id="disco"><stop offset=".3" stop-color="#151012"/><stop offset=".85" stop-color="#0B080A"/>'
+            '<stop offset="1" stop-color="#1A1217"/></radialGradient>'
+            '<radialGradient id="sello" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#D2286F"/>'
+            '<stop offset="1" stop-color="#7A0C3B"/></radialGradient>'
+            '<linearGradient id="brillo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD3E6" stop-opacity=".55"/>'
+            '<stop offset="1" stop-color="#FFD3E6" stop-opacity="0"/></linearGradient>'
+            f'<clipPath id="dentro"><circle cx="{cx}" cy="{cy}" r="{R - 2}"/></clipPath>'
+            '<filter id="bl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>'
+            '<filter id="hal" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>')
+    return _svg(cuerpo, defs), '', 'el vinilo: un disco negro asoma desde el pie, con el sello frambuesa'
+
+
 # ══ LA DEFINICION CANONICA DE CADA FONDO ══
 # sv: (acento, color base, fondo css, capa extra css, remate css, descripcion)
 def defs():
@@ -652,11 +829,14 @@ def defs():
         'inset 0 0 34px rgba(58,150,242,.30)',
         'el fuego de su propio logo, en dos capas')
 
+    # DDS · Discord Style. Ver `dds_def()`
+    d['DDS'] = dds_def()
+
     return d
 
 
 D = defs()
-ORDEN = ['SR', 'TFC', 'TWR', 'FTN', 'DRA', 'FRZ', 'URBF', 'EFA', 'FFA', 'FFS', 'DDF', 'ACAD', 'FVS', 'CH', 'RZ']
+ORDEN = ['SR', 'TFC', 'TWR', 'FTN', 'DRA', 'FRZ', 'URBF', 'EFA', 'FFA', 'FFS', 'DDF', 'ACAD', 'FVS', 'CH', 'DDS', 'RZ']
 
 
 ESTRELLAS = json.load(open(os.path.join(BASE, 'datos', 'estrellas.json'),

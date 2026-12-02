@@ -70,7 +70,9 @@ PLACA = (16, 16, 22)
 # mucho mas grande que un crest con anillo de texto. URBF y TWR son marcas de
 # trazo grueso y pasa parecido. Con nueve logos, una tabla es mas honesta que
 # seguir inventando formulas.
-AJUSTE = {'FRZ': 0.68, 'URBF': 0.93, 'FFA': 0.90, 'SR': 0.90, 'DRA': 0.88}
+AJUSTE = {'FRZ': 0.68, 'URBF': 0.93, 'FFA': 0.90, 'SR': 0.90, 'DRA': 0.88, 'DDS': 0.85}
+# 🎤 DDS 0.85 (01/12/2026): la pegatina entera tiene que entrar en el círculo. A tope de caja la punta del rayo de
+# abajo llegaba al 110 % del radio y el círculo se la comía; así llega al 94 %, lo mismo que la de URBF.
 # 🟠 URBF 0.86 -> 0.93 el 04/10/2026, junto con su fondo propio oscuro
 # (`comun/emblema.py`): con la corona y los chorreados a la vista, el logo
 # entero puede llenar el circulo. Medido: la tinta llegaba al 87% del radio
@@ -154,6 +156,32 @@ def _alfa(suave, duro):
 # herramientas/procesar_logos.py en su modo "vivo", justamente para TWR.
 POR_SATURACION = {'TWR'}
 
+# 🎤 DDS (01/12/2026) es una PEGATINA: tinta negra gruesa con relleno blanco, dibujada sobre papel. Quitarle el papel
+# por color (lo de arriba) la partía en dos: la «D» es cerrada y `binary_fill_holes` la rellenaba, pero la «S» queda
+# abierta por una juntura de 2 px y su blanco se iba con el papel. Medido: la «D» blanca y la «S» del color de la carta,
+# o sea dos logos distintos. Acá se cierra la silueta (un cierre de radio 4 sella esa juntura y no come nada más: de 4
+# a 10 el área rellena sube 0,4 %), se rellena entera de blanco limpio —sin el grano del papel, que a 66 px es suciedad—
+# y la tinta va encima. El fondo de la pieza sigue siendo el de la carta: es la marca, no el papel.
+PEGATINA = {'DDS'}
+
+
+def pegatina(a, radio=4):
+    """La silueta entera del logo, blanca, con la tinta negra encima; afuera, transparente."""
+    from scipy import ndimage
+    lum = a[:, :, :3].astype(float).mean(axis=2)
+    tinta = lum < 120
+    st = ndimage.iterate_structure(ndimage.generate_binary_structure(2, 1), radio)
+    sil = ndimage.binary_fill_holes(ndimage.binary_closing(tinta, st))
+    sil = sin_manchitas(sil)
+    # el borde de afuera, suave: la silueta y la rampa de la tinta, la mayor de las dos
+    borde = ndimage.gaussian_filter(sil.astype(float), .8)
+    alfa = np.maximum(np.where(sil, 1.0, borde * (lum < 200)), np.clip((200 - lum) / 80, 0, 1))
+    # papel -> blanco limpio, tinta -> casi negro, con la rampa del antialias en el medio
+    k = np.clip((236 - lum) / (236 - 40), 0, 1)[:, :, None]
+    rgb = (np.array([247, 245, 243]) * (1 - k) + np.array([12, 10, 12]) * k)
+    out = np.dstack([rgb, alfa * 255]).clip(0, 255).astype(np.uint8)
+    return out
+
 
 def sin_manchitas(m, minimo=0.02):
     """Borra las manchas sueltas de menos del 2% de la mancha mas grande.
@@ -204,7 +232,10 @@ for f in sorted(os.listdir(SRC)):
     im = Image.open(os.path.join(SRC, f)).convert('RGBA')
     a = np.array(im)
     opaco = (a[:, :, 3] < 250).mean() <= 0.02
-    if opaco and sv not in A_SANGRE:
+    if sv in PEGATINA:
+        a = pegatina(a)
+        im = Image.fromarray(a)
+    elif opaco and sv not in A_SANGRE:
         a = a.copy()
         if sv in POR_SATURACION:
             a[:, :, 3] = alfa_por_saturacion(a)

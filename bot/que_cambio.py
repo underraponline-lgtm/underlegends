@@ -97,7 +97,9 @@ TODAS = sorted(COMO_R2.values())
 #: 🃏 Y SIN FFS DESDE EL 15/11/2026: es Tier 3 (Dashboard, 20/10) y Dlx, a si su carta de Servidor se quedaba, «Sacarla».
 #: Su fondo sigue en `todos_sv.DEFS`, sin usar. Esta lista es además la que deja pasar las camisetas que la gente ya tiene
 #: en R2 (`svc` en `subir_datos.py` y `subir_web.py`): una de un servidor que salió de acá no se ofrece ni se muestra
-SERVIDORES = ('ACAD', 'CH', 'DDF', 'DRA', 'EFA', 'FFA', 'FRZ', 'FTN', 'FVS', 'SR', 'TFC', 'TWR', 'URBF')
+#: 🎤 Y DDS VUELVE EL 02/12/2026, ahora CON carta: el dueño de DDS eligió la A, «el escenario» (`los_nueve.dds_def()`), y
+#: su fondo está en `todos_sv.DEFS`. Entra con su escudo (`comun/escudos_cuad/sv_dds.png`) y sin `sinCarta` en el Worker
+SERVIDORES = ('ACAD', 'CH', 'DDF', 'DDS', 'DRA', 'EFA', 'FFA', 'FRZ', 'FTN', 'FVS', 'SR', 'TFC', 'TWR', 'URBF')
 
 
 def camisetas(quienes):
