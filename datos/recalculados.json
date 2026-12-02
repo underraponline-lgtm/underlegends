@@ -43,6 +43,12 @@
    "nombre": "__ DESGRACIAS EN TOKYO VOL 16 2VS2 __",
    "sv": "FFA"
   },
+  "372": {
+   "cuando": "2026-12-02T19:40:18+00:00",
+   "fecha": "29/09",
+   "nombre": "__ RAP EXHIBITION 2 8 __",
+   "sv": "SR"
+  },
   "379": {
    "cuando": "2026-11-09T23:22:59+00:00",
    "fecha": "01/10",
@@ -343,6 +349,18 @@
    "nombre": "COMPE ATERRADORA",
    "sv": "CH"
   },
+  "580": {
+   "cuando": "2026-12-02T19:40:18+00:00",
+   "fecha": "23/10",
+   "nombre": "LLAVES PARA LA DISCORD STYLE 17",
+   "sv": "DDS"
+  },
+  "597": {
+   "cuando": "2026-12-02T19:40:18+00:00",
+   "fecha": "09/11",
+   "nombre": "RED BULL COLOMBIA",
+   "sv": "LKR"
+  },
   "621": {
    "cuando": "2026-12-01T16:46:31+00:00",
    "fecha": "25/09",
@@ -354,6 +372,12 @@
    "fecha": "12/11",
    "nombre": "TORNEO CLANDESTINO V.2",
    "sv": "FFA"
+  },
+  "630": {
+   "cuando": "2026-12-02T19:40:18+00:00",
+   "fecha": "13/11",
+   "nombre": "ELITE FESTIVAL VOL. 1",
+   "sv": "ACAD"
   },
   "633": {
    "cuando": "2026-12-01T21:48:22+00:00",

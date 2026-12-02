@@ -92,7 +92,7 @@
   "msg": "1554362792432246878"
  },
  "372": {
-  "firma": "__ RAP EXHIBITION 2 8 __|29/09|18|13|2|0",
+  "firma": "__ RAP EXHIBITION 2 8 __|29/09|18|13|1|0",
   "msg": "1554619603953385566"
  },
  "373": {
@@ -37642,11 +37642,6 @@
     "NXUZ",
     "Vilca",
     "NXUZ"
-   ],
-   [
-    "Carlosss",
-    "MARTINES",
-    ""
    ]
   ],
   "ev_antes": {
@@ -37667,7 +37662,7 @@
    "oriuz": 7
   },
   "fecha": "23/10",
-  "firma": "d38606e21610a4d1",
+  "firma": "d41ec84df531cc3b",
   "msg": "1569508003776823307",
   "nombre": "LLAVES PARA LA DISCORD STYLE 17",
   "num": 580,
@@ -37695,11 +37690,6 @@
    ],
    [
     "Carlosss",
-    "Semifinal",
-    5250
-   ],
-   [
-    "MARTINES",
     "Semifinal",
     5250
    ],
@@ -47060,7 +47050,7 @@
    ],
    [
     "Carlosss",
-    "Sosa",
+    ".SosaATR",
     "Carlosss"
    ],
    [
@@ -47142,11 +47132,11 @@
    "Vandu": 50
   },
   "fecha": "13/11",
-  "firma": "e2e35e419134a958",
+  "firma": "40a637693e843def",
   "msg": "1570942520354017351",
   "nombre": "ELITE FESTIVAL VOL. 1",
   "num": 630,
-  "participantes": 28,
+  "participantes": 24,
   "sello": {
    "Carlosss": "60d15f9e1dee:7a510334494e"
   },
@@ -47234,7 +47224,7 @@
     1250
    ],
    [
-    "Sosa",
+    ".SosaATR",
     "Octavos",
     1250
    ],

@@ -5175,7 +5175,7 @@
      [
       [
        "MCO",
-       "CEEGE",
+       "IFX 🇦🇷",
        "Zeta"
       ],
       "MCO",
@@ -5322,17 +5322,17 @@
     1250
    ],
    [
-    "CEEGE",
-    "Octavos",
-    1250
-   ],
-   [
     "EMMY",
     "Octavos",
     1250
    ],
    [
     "GP",
+    "Octavos",
+    1250
+   ],
+   [
+    "IFX 🇦🇷",
     "Octavos",
     1250
    ],
@@ -45674,14 +45674,6 @@
       ],
       "Vilca",
       ""
-     ],
-     [
-      [
-       "Carlosss",
-       "MARTINES"
-      ],
-      "",
-      "cobra: Carlosss; cobra: MARTINES; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Semifinales"
@@ -45714,11 +45706,6 @@
    ],
    [
     "Carlosss",
-    "Semifinal",
-    5250
-   ],
-   [
-    "MARTINES",
     "Semifinal",
     5250
    ],
@@ -48839,14 +48826,14 @@
  },
  "597": {
   "dia": "2026-11-09",
-  "escala": "8-15",
+  "escala": "16+",
   "fecha": "09/11",
   "links": [
    "https://discord.com/channels/1558611504046153750/1560645507095728278/1569438907714769002"
   ],
   "n": 597,
   "nombre": "RED BULL COLOMBIA",
-  "participantes": 14,
+  "participantes": 16,
   "rondas": [
    {
     "b": [
@@ -48900,11 +48887,19 @@
      ],
      [
       [
-       "Number VE",
-       "Miniboy"
+       "L 🇨🇴",
+       "Mito"
       ],
-      "Number VE",
-      "ganador: ✅ Decidir"
+      "L 🇨🇴",
+      ""
+     ],
+     [
+      [
+       "Miniboy",
+       "Number VE"
+      ],
+      "Miniboy",
+      ""
      ]
     ],
     "r": "Octavos"
@@ -48933,7 +48928,15 @@
        "Majiztral"
       ],
       "Richard",
-      "ganador según #veredictos"
+      ""
+     ],
+     [
+      [
+       "L 🇨🇴",
+       "Miniboy"
+      ],
+      "L 🇨🇴",
+      ""
      ]
     ],
     "r": "Cuartos"
@@ -48946,6 +48949,14 @@
        "Makmah"
       ],
       "Vandu",
+      ""
+     ],
+     [
+      [
+       "Richard",
+       "L 🇨🇴"
+      ],
+      "Richard",
       ""
      ]
     ],
@@ -48970,67 +48981,82 @@
    [
     "Richard",
     "Campeón",
-    7500
+    10000
    ],
    [
     "Vandu",
     "Subcampeón",
-    5000
+    7500
+   ],
+   [
+    "L 🇨🇴",
+    "Semifinal",
+    5250
    ],
    [
     "Makmah",
     "Semifinal",
-    3500
+    5250
    ],
    [
     "Lvel 🇻🇪",
     "Cuartos",
-    2000
+    2500
    ],
    [
     "Majiztral",
     "Cuartos",
-    2000
+    2500
+   ],
+   [
+    "Miniboy",
+    "Cuartos",
+    2500
    ],
    [
     "NEXOR",
     "Cuartos",
-    2000
+    2500
    ],
    [
     "Carlosss",
     "Octavos",
-    625
+    1250
    ],
    [
     "Cinexfilo",
     "Octavos",
-    625
+    1250
    ],
    [
     "KOJIRO",
     "Octavos",
-    625
+    1250
    ],
    [
     "Mathhias",
     "Octavos",
-    625
+    1250
    ],
    [
-    "Miniboy",
+    "Mito",
     "Octavos",
-    625
+    1250
+   ],
+   [
+    "Number VE",
+    "Octavos",
+    1250
    ],
    [
     "Shadow",
     "Octavos",
-    625
+    1250
    ],
    [
     "Under",
     "Octavos",
-    625
+    1250
    ]
   ],
   "ver": {
@@ -54453,7 +54479,7 @@
   ],
   "n": 630,
   "nombre": "ELITE FESTIVAL VOL. 1",
-  "participantes": 28,
+  "participantes": 24,
   "rondas": [
    {
     "b": [
@@ -54496,7 +54522,7 @@
       [
        "Carlosss",
        "Rbk",
-       "Sosa"
+       ".SosaATR"
       ],
       "Carlosss",
       "triple (3 bandas)"
@@ -54519,15 +54545,6 @@
       ],
       "Molusco, Izaya",
       "triple (4 bandas, pasan 2); también pasa: Izaya 🇨🇱"
-     ],
-     [
-      [
-       "Calíz 🇲🇽",
-       "erian",
-       "KRAVITZ 🇦🇷"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -54598,7 +54615,7 @@
        "Chop"
       ],
       "Carlosss",
-      "ganador según #veredictos"
+      ""
      ]
     ],
     "r": "Final"
@@ -54645,6 +54662,11 @@
     "Molusco",
     "Cuartos",
     2500
+   ],
+   [
+    ".SosaATR",
+    "Octavos",
+    1250
    ],
    [
     "BTRX",
@@ -54698,11 +54720,6 @@
    ],
    [
     "Ryuk",
-    "Octavos",
-    1250
-   ],
-   [
-    "Sosa",
     "Octavos",
     1250
    ],
