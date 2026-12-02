@@ -38,7 +38,8 @@ const G = D.DRA;
 export const ESTADO = 'tienda_dc';
 export const HUB = 'https://underlegends.pages.dev';
 export const URL_TIENDA = HUB + '/freestyle-rap/tienda';
-export const URL_INVENTARIO = HUB + '/freestyle-rap/inventario';
+// 🎒 directo a «De la Tienda» del Inventario (02/12/2026): ahí está todo lo comprado, no sólo los efectos de carta
+export const URL_INVENTARIO = HUB + '/freestyle-rap/inventario/tienda';
 //: cuántos pedidos a Discord por vuelta como mucho (la vuelta va en su propio pedido al objeto: ver `vigilar()` de avisos.js)
 export const POR_VUELTA = 10;
 //: cada cuánto se mira todo aunque no cambie el día (un catálogo nuevo)

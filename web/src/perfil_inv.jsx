@@ -128,6 +128,8 @@ export default function PerfilProbador({ liga, dc, k, cartas, principalAhora, pr
     ...LUGARES.map(([l, n]) => [l, l === 'perfil' ? 'Portada del perfil' : sinEl(n), st ? valorFondo(l) : '…']),
     ['Lo tuyo', null],
     ['imagen', 'Tu imagen', estadoImg],
+    // ✏️ tu AKA, que se cambia en la Tienda (02/12/2026, Dlx: «muy a mano desde distintos lugares»)
+    ...(dc ? [['aka', 'Tu AKA', limpio(yo.n || (dc && dc.n) || k || '')]] : []),
     ['frase', 'Tu frase', frase ? '«' + frase.slice(0, 26) + (frase.length > 26 ? '…' : '') + '»' : 'Sin frase todavía'],
     ['emblemas', 'Tus emblemas', 'En tu perfil'],
   ];
@@ -195,6 +197,13 @@ export default function PerfilProbador({ liga, dc, k, cartas, principalAhora, pr
     );
   } else if (sel === 'frase') {
     opciones = k ? <FraseEditor k={k} /> : <p className="ves-nota">Verifícate para escribir tu frase.</p>;
+  } else if (sel === 'aka') {
+    opciones = (
+      <div className="pv-img">
+        <p className="ves-p">Tu AKA es tu nombre en toda la Liga: el ranking, tu perfil, tus cartas y los comentarios. Se cambia en la Tienda, con Puntos de Tienda, y el de ahora queda como alias.</p>
+        <a className="ves-btn blanco" href="#/tienda/aka">Cambiar mi AKA</a>
+      </div>
+    );
   } else if (sel === 'emblemas') {
     opciones = (
       <div className="pv-img">
@@ -205,7 +214,7 @@ export default function PerfilProbador({ liga, dc, k, cartas, principalAhora, pr
   }
   const titOps = sel === 'carta' ? 'Tu carta principal · la que te representa en /card, tu perfil y el ranking'
     : LUGAR[sel] ? (sel === 'perfil' ? 'Portada del perfil' : LUGAR[sel][1]) + ' · ' + LUGAR[sel][2].replace(/\.$/, '').toLowerCase()
-      : sel === 'imagen' ? 'Tu imagen' : sel === 'frase' ? 'Tu frase · debajo de tu nombre' : 'Tus emblemas';
+      : sel === 'imagen' ? 'Tu imagen' : sel === 'frase' ? 'Tu frase · debajo de tu nombre' : sel === 'aka' ? 'Tu AKA · tu nombre en toda la Liga' : 'Tus emblemas';
 
   return (
     <section className="pvi">

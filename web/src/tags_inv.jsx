@@ -58,6 +58,8 @@ const EstiloJuego = lazy(() => import('./juego.jsx'));
 const Coleccion = lazy(() => import('./coleccion.jsx'));
 // 👤 la pestaña Perfil, «el probador» (17/11/2026). Ver `perfil_inv.jsx`
 const PerfilProbador = lazy(() => import('./perfil_inv.jsx'));
+// 🛍️ lo de la Tienda, todo lo que compraste con su vista grande y ponértelo o sacártelo (02/12/2026). Ver `inv_tienda.jsx`
+const InvTienda = lazy(() => import('./inv_tienda.jsx'));
 
 const CARTAS = [['temporada', 'Temporada'], ['competitivo', 'Competitiva'], ['servidor', 'Servidor'], ['pais', 'País']];
 const GRUPO = { siempre: 'para siempre', temporada: 'de temporada', pase: 'edición limitada' };
@@ -216,7 +218,8 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
   // 29/11): el dueño ve lo que GANÓ, como cualquiera. Tenerlo todo es ahora sólo con «Tener todo (prueba)» prendido en MODS
   const yo = yo0 && (comoUsuario || (esDueno && !pruebaInv)) ? Object.assign({}, yo0, { dueno: false }) : yo0;
   const [mk, setMk] = useState(null);
-  const [sec, setSec] = useState(['principal', 'fondo', 'frase', 'emblemas'].includes(ranura0) ? 'perfil' : ranura0 === 'coleccion' ? 'col'
+  // 🛍️ `#/inventario/tienda` (lo que abre «Mi inventario» después de comprar en Discord) va directo a lo de la Tienda
+  const [sec, setSec] = useState(carta0 === 'tienda' || ranura0 === 'tienda' ? 'tienda' : ['principal', 'fondo', 'frase', 'emblemas'].includes(ranura0) ? 'perfil' : ranura0 === 'coleccion' ? 'col'
     : ranura0 === 'juego' ? 'juego' : 'cartas');
   const [carta, setCarta] = useState(CARTAS.some(([c]) => c === carta0) ? carta0 : 'temporada');
   const [ran, setRan] = useState(RANURAS.some(([r]) => r === ranura0) ? ranura0 : 'tag');
@@ -713,7 +716,8 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
 
       <div className="ves-sec" role="tablist" aria-label="Qué miras">
         {[['cartas', 'Cartas', sinCartas ? 'Ninguna todavía' : cartas.length + ' de 4'], ['perfil', 'Perfil', 'Fondo, frase y más'],
-          ['juego', 'Estilo de juego', 'Cómo rapeas'], ['col', 'Colección', insMias.size + (insMias.size === 1 ? ' insignia' : ' insignias')]].map(([id, n, s]) => (
+          ['juego', 'Estilo de juego', 'Cómo rapeas'], ['col', 'Colección', insMias.size + (insMias.size === 1 ? ' insignia' : ' insignias')],
+          ['tienda', 'De la Tienda', 'Aros, nombres, fondos y más']].map(([id, n, s]) => (
           <button key={id} type="button" role="tab" aria-selected={sec === id} className={sec === id ? 'on' : ''} onClick={() => { setSec(id); setSel(null); }}>
             <b>{n}</b><small>{s}</small></button>
         ))}
@@ -895,6 +899,11 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
         <Suspense fallback={<p className="ves-nota">Cargando…</p>}>
           <PerfilProbador liga={liga} dc={dc} k={k} cartas={cartas} principalAhora={principalAhora} principalG={principalG} probar={probar} sinCartas={sinCartas} />
         </Suspense>
+      ) : null}
+
+      {/* 🛍️ LO DE LA TIENDA (02/12/2026): todo lo que compraste, por tipo, con su vista grande y ponértelo o sacártelo */}
+      {sec === 'tienda' ? (
+        <Suspense fallback={<p className="ves-nota">Cargando…</p>}><InvTienda liga={liga} dc={dc} k={k} /></Suspense>
       ) : null}
 
       {/* 🎮 el estilo de juego va directo sobre el negro, sin el panel gris (el remake del 17/11/2026, `juego.jsx`) */}

@@ -225,6 +225,8 @@ export function CuentaPC({ liga, dc, parte, tema, onTema, temaSv, onTemaSv, soci
     ['Lo tuyo', [['#/cuenta/resumen', 'yo', 'Tu cuenta', '', 'resumen'], ['#/inventario', 'mochila', 'Inventario', 'tus TAGs, marcos y cartas'],
       ['#/pase', 'pase', 'Pase rapero', 'tu nivel y tus premios'], ['#/tienda', 'tienda', 'Tienda', 'tus Puntos de Tienda'],
       k ? ['#/r/' + encodeURIComponent(k), 'perfil', 'Mi perfil público', 'lo que ven los demás'] : null,
+      // ✏️ el cambio de AKA, que se compra en la Tienda (02/12/2026): abre su ficha
+      dc ? ['#/tienda/aka', 'lapiz', 'Cambiar mi AKA', 'tu nombre en toda la Liga'] : null,
       ...PAGINAS.filter((x) => x[1] === 'Lo tuyo' && x[0] !== 'resumen').map(([id, , n, ico]) => ['#/cuenta/' + id, ico, n, '', id])].filter(Boolean)],
     ['Tú', PAGINAS.filter((x) => x[1] === 'Tú').map(([id, , n, ico]) => ['#/cuenta/' + id, ico, n, '', id])],
     ['Tu gente', MENU_GENTE.map(([id, ico, n]) => ['#/cuenta/' + id, ico, n, id === 'crew' && crew ? limpio(crew.c.nombre) : '', id])],

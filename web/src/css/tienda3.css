@@ -6,7 +6,6 @@
 /* ↔️ la columna nunca más ancha que la pantalla (26/11/2026): la fila de la Ropa UL la estiraba a 1478 px en el celular y
    el Drop, que va abajo de todo, salía cortado a la derecha */
 .app.noche .tz{--tz-ok:#29B298}
-.tz-w{display:contents}
 .tz .tz-ok{color:var(--tz-ok)}
 .tz-ensayo{margin:12px 16px 0;padding:8px 12px;background:#E8B923;color:#030304;font:800 13.5px/1.3 var(--tz-f)}
 /* el «¿Cómo funciona?» de la página va arriba a la derecha (comofunciona.jsx: 12 + 34 px) y tapaba el aviso y el
@@ -336,8 +335,35 @@
 .tz-pop-cab small{font:700 12.5px/1.2 var(--tz-e);letter-spacing:.08em;text-transform:uppercase;color:#A5A5A0}
 .tz-x{width:36px;height:36px;background:#030304;border:1.5px solid #2A2C31;border-radius:3px;color:#F6F6F6;cursor:pointer;font-size:18px}
 .tz-f-vis{position:relative;display:grid;place-items:center;min-height:210px;background:#030304;overflow:hidden}
-.tz-vg-av .ta-av{width:200px;height:200px}.tz-vg-nom .ta-nom{font-size:52px}.tz-vg-carta .ta-carta{width:160px}
-.tz-vg-caja{position:relative;width:100%;height:240px}
+/* 🔍 LA VISTA GRANDE (02/12/2026, Dlx: «una vista previa de todo… no un pedacito, sino una grande»): lo de adentro
+   (tu foto, tu carta, la escena agrandada) vive en tienda_vista.css, que comparte el Inventario. Acá, la ficha ancha:
+   en la compu, la vista a la izquierda y lo demás a la derecha */
+@media (min-width:900px){
+  .tz-hoja.tz-hoja-g{width:min(1000px,calc(100% - 48px))}
+  .tz-hoja-g .tz-ficha{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  .tz-hoja-g .tz-pop-cab{grid-column:1/-1}
+  .tz-hoja-g .tz-f-inf{align-content:start}
+}
+/* las piezas de una colección abren su ficha (con su vista grande) */
+.tz-j-mini{padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.tz-j-mini .tz-j{display:block}
+@media (hover:hover) and (pointer:fine){.tz-j-mini:hover .tz-j{outline:1.5px solid #E41373;outline-offset:1px}}
+/* ✏️ el cambio de AKA, a todo el ancho arriba de Nombres (02/12/2026): su arte, qué es, el precio y su ficha */
+.tz-aka{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) auto;gap:16px;align-items:center;margin:0 0 14px;padding:12px;
+  background:#0B0C0E;color:#F6F6F6;border:1.5px solid #2A2C31;border-left:4px solid var(--r,#F6F6F6);border-radius:4px}
+.tz-aka-v{position:relative;display:grid;place-items:center;height:110px;overflow:hidden;background:#030304;border-radius:3px}
+.tz-aka-v .ta-cambio{zoom:.55}
+.tz-aka-t{display:grid;gap:4px;min-width:0}
+.tz-aka-t b{font:900 22px/1.05 var(--tz-f);font-stretch:115%;text-transform:uppercase}
+.tz-aka-t span{font-size:14px;color:#C9C9C4}
+.tz-aka-t small{font:700 12px/1.3 var(--tz-e);letter-spacing:.06em;text-transform:uppercase;color:#9EE6B8}
+.tz-aka-b{display:grid;gap:8px;justify-items:end}
+.tz-aka-p{display:inline-flex;align-items:center;gap:6px;font:900 22px/1 var(--tz-f);font-variant-numeric:tabular-nums}
+@media (max-width:599.98px){
+  .tz-aka{grid-template-columns:minmax(0,1fr);gap:10px}
+  .tz-aka-b{grid-template-columns:auto auto;justify-content:space-between;align-items:center}
+}
+.tz-ix .tz-ix-aka{border-color:#F6F6F6}
 .tz-f-inf{display:grid;gap:10px;padding:16px}
 .tz-f-inf > p{font-size:14px;color:#C9C9C4}
 .tz-donde{font-size:13px!important;color:#A5A5A0!important}
@@ -698,7 +724,9 @@
 .tzr .tz-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
 .tzr .tz-q{border:0;box-shadow:none;transition:transform .14s cubic-bezier(.23,1,.32,1),box-shadow .14s cubic-bezier(.23,1,.32,1)}
 .tzr .tz-q-v{height:auto;aspect-ratio:1;border-top:4px solid var(--r)}
-.tzr .tz-q-v .ta-av{width:112px;height:112px}.tzr .tz-q-v .ta-carta{width:78px}.tzr .tz-q-v .ta-nom{font-size:24px}
+/* 💍 (02/12/2026, Dlx: los aros del catálogo «podrían verse mejor»: el aro en tu cara y a buen tamaño, no un botón chico)
+   el aro y la deco ocupan dos tercios del cuadro, en vez de 112 px fijos en un cuadro de ~200 */
+.tzr .tz-q-v .ta-av{width:68%;height:auto;aspect-ratio:1}.tzr .tz-q-v .ta-carta{width:78px}.tzr .tz-q-v .ta-nom{font-size:24px}
 .tzr .tz-cor{top:10px;right:8px;width:32px;height:32px}
 .tzr .tz-et{top:10px}
 .tzr .tz-q-i{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:10px 10px 12px}
@@ -712,7 +740,18 @@
 @media (hover:hover) and (pointer:fine){.tzr .tz-q:not(.prob):not(.on):hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--r)}}
 .tzr .tz-gfx .tz-q-v{height:auto;aspect-ratio:4/5}
 .tzr .tz-gfx .tz-cor{top:10px}
-@media (max-width:599.98px){.tzr .tz-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tzr .tz-q-v .ta-av{width:96px;height:96px}}
+@media (max-width:599.98px){.tzr .tz-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+/* ⚖️ SIN FILAS CORTADAS DE UN LADO (02/12/2026, Dlx: «que la Tienda sea más simétrica»): la grilla del catálogo es una fila
+   que baja de línea con los cuadros del mismo ancho, y la última, si queda incompleta, va CENTRADA en vez de pegada a la
+   izquierda. Cuántos por fila sale del ancho de la columna (`container`), como hacía `auto-fill` de 150 px */
+.tzr .tz-col-cat{container-type:inline-size}
+.tzr .tz-grid:not(.tz-cols){--tzc:2;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.tzr .tz-grid:not(.tz-cols) > *{flex:0 0 calc((100% - (var(--tzc) - 1) * 16px) / var(--tzc));min-width:0}
+.tzr .tz-grid:not(.tz-cols) > .tz-vacio{flex-basis:100%}
+@container (min-width:482px){.tzr .tz-grid:not(.tz-cols){--tzc:3}}
+@container (min-width:648px){.tzr .tz-grid:not(.tz-cols){--tzc:4}}
+@container (min-width:814px){.tzr .tz-grid:not(.tz-cols){--tzc:5}}
+@media (max-width:599.98px){.tzr .tz-grid:not(.tz-cols){gap:12px}.tzr .tz-grid:not(.tz-cols) > *{flex-basis:calc((100% - 12px) / 2)}}
 
 /* ── 29/11/2026, Dlx: «haz el fondo de arriba blanco y el catálogo negro». Arriba, papel blanco (se fue el video): las
    cartas negras con su logo de color y el panel negro resaltan solos. Abajo, el catálogo en negro. Los dos fijos, en
@@ -741,7 +780,9 @@
 .tzr .tz-mas{display:grid}
 .tzr #tz-x-cabezas{background:#F6F6F4;color:#030304;--fondo:#F6F6F4;--tinta:#030304;--linea:#030304;--suave:#D3D3CE;--gris:#55554F;--caja:#E9E9E5;--inv:#030304;--inv-tinta:#F6F6F6;--magenta-tx:#B80F5D}
 /* la ropa: en la compu, una grilla (nada de costado); las fotos de verdad sobre negro, los dibujos sobre su papel */
-@media (min-width:900px){.tzr .tn-merch-rail{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));grid-auto-columns:auto;overflow:visible}}
+/* ⚖️ (02/12/2026, «más simétrica») de a cinco por fila y la última centrada: con `auto-fill` eran seis y tres pegadas a la izquierda */
+@media (min-width:900px){.tzr .tn-merch-rail{display:flex;flex-wrap:wrap;justify-content:center;overflow:visible}
+  .tzr .tn-merch-rail > *{flex:0 0 calc((100% - 4 * 12px) / 5);min-width:0}}
 .tzr .tn-prenda-img img[src*="/ropa/"]{object-fit:contain;padding:8%;background:#030304}
 .tzr .tn-prenda-img:has(img[src*="/ropa/"]){background:#030304}
 
@@ -873,7 +914,9 @@
   .tzr-cuerpo{container-type:inline-size;height:var(--tzr-h);grid-template-columns:auto minmax(300px,1fr);gap:28px;align-items:stretch}
   .tzr .dq-cajon{align-self:stretch;height:var(--tzr-h);display:block}
   .tzr .dq-cajon-f{--hv:calc((var(--tzr-h) - (var(--fc,2) - 1) * 14px) / var(--fc,2));--fw:min(calc(var(--hv) * 150 / 219),calc((100cqw - 330px - 28px - (var(--cc,4) - 1) * 12px) / var(--cc,4)));
-    height:100%;flex:none;grid-template-columns:repeat(var(--cc,4),var(--fw));grid-auto-rows:auto;align-content:space-between;gap:14px 12px}
+    height:100%;flex:none;grid-template-columns:repeat(var(--cc,4),var(--fw));grid-auto-rows:auto;align-content:center;gap:14px 12px}
+  /* ⚖️ (02/12/2026, «más simétrica») las dos filas juntas y al medio: con `space-between`, cuando las cartas se achicaban
+     por el ancho quedaba un hueco entre las dos filas */
   .tzr .dq-cajon-f > .dq-fu{grid-template-rows:auto auto auto;height:auto}
   .tzr .dq-cajon-f > .dq-fu .dq-fu-v{width:var(--fw);height:calc(var(--fw) * 219 / 150);align-self:start}
   .tzr .dq-fu-t{font-size:13px}.tzr .dq-fu-s{font-size:11.5px}

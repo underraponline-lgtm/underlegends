@@ -341,6 +341,8 @@ function MenuMas({ liga, f, k, esYo, dc, onEmblemas, onReportar, onAjustes }) {
             <button type="button" role="menuitem" onClick={() => { setAb(false); onAjustes(); }}>⚙ Ajustes de mi perfil</button>
             <button type="button" role="menuitem" onClick={() => { setAb(false); onEmblemas(); }}>◆ Ver mis emblemas</button>
             <a role="menuitem" href="#/cuenta/fondo">🖼 Cambiar mi fondo</a>
+            {/* ✏️ el cambio de AKA es de la Tienda (02/12/2026): abre su ficha */}
+            <a role="menuitem" href="#/tienda/aka">✏ Cambiar mi AKA</a>
             <a role="menuitem" href="#/cuenta/perfil">＠ Mi foto y mis redes</a>
           </> : null}
           <Compartir cls="pf8-menu-i" url={url} texto={limpio(f.n) + ' en la Liga Global'} etiqueta={esYo ? 'Compartir mi perfil' : 'Compartir el perfil'} />

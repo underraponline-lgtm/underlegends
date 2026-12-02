@@ -11,6 +11,7 @@
 // ⚠️ Lo que se ve se arma como texto (como la maqueta) y los toques se atajan en el contenedor: así la página es la maqueta
 // tal cual, y cada pieza del arte, un molde. La plata la decide el objeto: acá sólo se muestra lo que él dijo.
 import { RZ } from './tienda_rz.js';
+import { FOTO_MUERTA, armarX, arteFondo, avatar, carta, enLugar, esc, inicialSvg, nombre, useZoomVista, vista, vistaGrande } from './tienda_vista.js';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { DUENO, hora, num } from './liga.js';
 import { useModsEstado } from './mods.js';
@@ -20,7 +21,7 @@ import { refrescarPases, usePases } from './pase.js';
 import { abrirConEscenario, dropQuietoSvg, pedirDrops } from './drops.jsx';
 import { useIndice } from './indice.js';
 import { sonar } from './sonidos.js';
-import { CARTA_FX_N, RANURA_FX, cartaDeFx, datosFxTexto, paraTu, ranuraDe } from './puesto.js';
+import { CARTA_FX_N, RANURA_FX, cartaDeFx, paraTu, ranuraDe } from './puesto.js';
 
 usarCss('tienda3', CSS_PAGINA);
 
@@ -68,7 +69,6 @@ const seProbar = (p) => !!p && (['aro', 'deco', 'nom', 'carta'].includes(p.c) ||
 // lo de tu perfil no se prueba en el escenario, pero se pone igual (sale en tu perfil)
 const sePone = (p) => seProbar(p) || (!!p && p.c === 'perfil');
 const tiene = (p, x) => !!p && (p.t || []).includes(x);
-const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const enVentana = (w, t) => !!w && t >= w.desde && t < w.hasta;
 // 🎄 LO DE NAVIDAD Y LO GRATIS, FUERA DE SU VENTANA (18/11/2026): el objeto contesta `fuera_de_fecha` (`vendible()` de
 // bot/tienda.js) y la página lo ofrecía igual —«Reclamar gratis», «Comprar» y «Comprar todo» fallaban con «Ya no se
@@ -103,57 +103,10 @@ function precioCol(S, col, set) {
 }
 const pct = (d) => Math.round((1 - d) * 100) + ' %';
 
-// ── el arte: los moldes con tu foto, tu carta y tu nombre ──
-// las imágenes del molde llevan su respaldo (`data-ini`): una cara o una carta que no carga pasa a la inicial o a la muestra
-function moldeX(X, h) {
-  if (!h) return '';
-  return h.split('src="__FOTO__"').join('src="__FOTO__" data-ini="' + X.ini + '"').split('src="__CARTA__"').join('src="__CARTA__" data-ini="' + X.cartaIni + '"')
-    .split('__FOTO__').join(X.foto).split('__CARTA__').join(X.carta).split('__N__').join(X.n);
-}
-// 🃏 `X.vfx`: tus datos para los efectos por carta (el color de tu rango, de tu servidor, tu bandera: `datosFx()` de puesto.js)
-const envolver = (X, h) => `<span class="ta-raiz tz-w" style="--carta:url('${X.carta}');--dragon:url('/ul-blanco.png');${X.vfx ? X.vfx.style : ''}"${X.vfx ? X.vfx.attrs : ''}${X.cfx ? ` data-cfx="${X.cfx}"` : ''}>${h}</span>`;
-// 🃏 CADA EFECTO, SOBRE SU CARTA (29/11/2026, Dlx con la captura de la Tienda: «asegúrate q cada tarjeta muestre la tarjeta q
-// es»). El probador ya lo hacía (`carta()`), y el cuadro de la grilla (`vista()`) dibujaba tu Temporada en las cuatro
-// secciones. `cfx` le dice al CSS qué forma tiene esa carta: el molde trae la de la Temporada (900/1314) y la Competitiva,
-// la Servidor y la de País son más angostas o más anchas (tienda3.css, `[data-cfx]`)
-// Sin esa carta (bloqueada o sin cuenta) va la muestra, que tiene la forma de la Temporada: ahí no se cambia la forma
-const conSuCarta = (X, id) => {
-  if (!(id && X.cartas && X.fx && X.fx[id])) return X;
-  const c = X.cartas[X.fx[id]] || X.cartas.temporada || X.carta;
-  return Object.assign({}, X, { carta: c, cfx: c === X.cartaIni ? '' : X.fx[id] });
-};
-// 🙂 SIN FOTO, LA INICIAL: como en el resto de la página (Dlx: «la web con la inicial»). Quien no tiene cara en la tabla,
-// o tiene un link de Discord que ya murió (cambió la foto), se probaba los aros sobre un ícono de imagen rota. La cara
-// que falla se anota y no se vuelve a pedir en cada repintado
-const FOTO_MUERTA = new Set();
-// y sin carta (sin cuenta, o todavía no tienes la de Temporada), una de muestra: la silueta de la carta y «Tu carta». Sin
-// comillas simples adentro, porque va en un `url('…')` del estilo
-const CARTA_MUESTRA = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 438"><rect x="3" y="3" width="294" height="432" rx="10" fill="#17191E" stroke="#3A3D45" stroke-width="6"/><rect x="24" y="24" width="252" height="250" rx="6" fill="#22252B"/><circle cx="150" cy="128" r="46" fill="#2E3138"/><path d="M78 274c8-50 40-78 72-78s64 28 72 78z" fill="#2E3138"/><text x="150" y="338" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="900" font-size="34" fill="#F6F6F6">TU CARTA</text><rect x="70" y="368" width="160" height="10" rx="5" fill="#2E3138"/><rect x="95" y="392" width="110" height="10" rx="5" fill="#2E3138"/></svg>');
-function inicialSvg(n) {
-  const ch = ([...String(n || '').replace(/[^\p{L}\p{N}]/gu, '')][0] || '?').toUpperCase();
-  return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2A2A33"/><text x="50" y="50" dy=".35em" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="900" font-size="50" fill="#F6F6F6">${ch}</text></svg>`);
-}
-function avatar(X, aro, deco) {
-  const a = aro && X.p[aro], d = deco && X.p[deco];
-  return envolver(X, `<div class="ta-av"><img class="ta-av-foto" alt="" src="${X.foto}" data-ini="${X.ini}"><div class="ta-av-capa">${a ? moldeX(X, a.aro) : ''}</div><div class="ta-av-capa">${d ? moldeX(X, d.deco) : ''}</div></div>`);
-}
-function nombre(X, id) {
-  const a = id && X.p[id];
-  if (!a) return envolver(X, `<span class="ta-nom" data-t="${X.n}">${X.n}</span>`);
-  if (a.letras) return envolver(X, `<span class="ta-nom ta-${id.toLowerCase()}" data-t="${X.n}">${[...X.crudo].map((ch, i) => `<span class="ta-l" style="animation-delay:${(i * 0.13).toFixed(1)}s">${esc(ch)}</span>`).join('')}</span>`);
-  return envolver(X, moldeX(X, a.nom));
-}
-// 🃏 cada efecto se prueba sobre SU carta (28/11/2026): el de la Competitiva, sobre tu Competitiva (sin ella, la muestra)
-function carta(X, id) {
-  const a = id && X.p[id];
-  const Y = conSuCarta(X, id);
-  return envolver(Y, a && a.carta ? moldeX(Y, a.carta) : `<div class="ta-carta"><img alt="" src="${Y.carta}" data-ini="${Y.cartaIni}"></div>`);
-}
 // 🃏 «Para tu Temporada»: de qué carta es un efecto, en su cuadro y en su ficha
 const paraCarta = (p) => (p && p.c === 'carta' ? `<span class="tz-para">${esc(paraTu(p))}</span>` : '');
-const vista = (X, id) => { const Y = conSuCarta(X, id); return envolver(Y, moldeX(Y, (X.p[id] || {}).v)); };
-const arteFondo = (X, id) => envolver(X, moldeX(X, (X.p[id] || {}).fondo));
-const enLugar = (X, id) => envolver(X, moldeX(X, (X.p[id] || {}).lugar));
+// ── el arte de las piezas (los moldes con tu foto, tu carta y tu nombre) y la vista grande: en tienda_vista.js, que
+// también usa el Inventario (inv_tienda.jsx) ──
 
 // ── lo que se ve ──
 function cambiado(st) {
@@ -599,6 +552,21 @@ function gruposCarta(X, S, st, tengo, ids, vacio) {
   }).join('');
   return secs || `<p class="tz-vacio">${vacio}</p>`;
 }
+// ✏️ EL CAMBIO DE AKA, FÁCIL DE ENCONTRAR (02/12/2026, Dlx: «haz que el cambio de AKA de la tienda esté disponible y muy
+// a mano desde distintos lugares»). Es la pieza de la ranura `serv` del catálogo (cuál es, lo dice el catálogo y no una
+// lista acá); su precio, sus reglas y si ya se vende los decide el objeto, como siempre. Se llega con `#/tienda/aka`
+// (desde tu perfil, tu cuenta, tu menú y el Inventario), con su chip en el índice y con esta caja arriba de Nombres
+/** La pieza del cambio de AKA, o null si el catálogo no la trae (entonces no se dibuja nada: «sin dato no hay pieza») */
+const akaDe = (S) => Object.keys((S.cat && S.cat.piezas) || {}).find((id) => S.cat.piezas[id].c === 'serv') || null;
+function cajaAka(X, S, tengo) {
+  const id = akaDe(S);
+  if (!id) return '';
+  const p = S.cat.piezas[id], pr = precioIt(S, id), pronto = tiene(p, 'pronto');
+  const estado = pronto ? 'Sale pronto: ponlo en tu lista y la campana te avisa el día que se pueda.' : tengo.has(id) ? 'Ya lo tienes.' : '';
+  return `<div class="tz-aka" style="--r:${RZ[p.r][1]}"><span class="tz-aka-v">${vista(X, id)}</span>
+    <div class="tz-aka-t"><b>Cambia tu AKA</b><span>${esc(p.d)}</span>${estado ? `<small>${estado}</small>` : ''}</div>
+    <div class="tz-aka-b"><span class="tz-aka-p"><i class="tzr-pdt" aria-hidden="true">P</i>${num(pr)}</span><button class="tz-b blanco" data-abre="${id}">${pronto ? 'Ver' : 'Cambiar mi AKA'}</button></div></div>`;
+}
 const barraFiltros = (st) => `<div class="tz-filtros" role="group" aria-label="Filtrar las piezas"><span class="tz-filtros-g">${FILTROS.map(([k, n]) => `<button data-filtro="${k}" aria-pressed="${(st.filtro || 'todas') === k}">${n}</button>`).join('')}</span><span class="tz-filtros-g">${ORDENES.map(([k, n]) => `<button data-orden="${k}" aria-pressed="${(st.orden || 'rareza') === k}">${n}</button>`).join('')}</span></div>`;
 function piezas(X, S, st, tengo) {
   const c = S.cat, t = st.tab, especial = (p) => tiene(p, 'nav') || tiene(p, 'num');
@@ -628,7 +596,8 @@ function piezas(X, S, st, tengo) {
   if (t === 'deseo') return `<div class="tz-aviso"><b>Tu lista · ${S.yo.deseos.length}</b><span>La campana te avisa cuando algo de acá entra en la vitrina, baja de precio o sale a la venta.</span><button class="tz-sw" role="switch" aria-checked="${S.yo.deseo_publico}" data-publico>${S.yo.deseo_publico ? 'Se ve en tu perfil' : 'Sólo la ves tú'}</button></div>${grilla(S.yo.deseos)}`;
   if (t === 'fondo') return conFiltros(de((p, id) => p.c === st.lugar && vende(p, id) && !especial(p)));
   const ids = de((p, id) => p.c === t && vende(p, id) && !especial(p) && !tiene(p, 'prem'));
-  if (t === 'nom') ids.push(...de((p) => p.c === 'serv'));
+  // ✏️ el cambio de AKA, arriba de los estilos de nombre y a todo el ancho (`cajaAka`): suelto en la grilla era un cuadro más
+  if (t === 'nom') return cajaAka(X, S, tengo) + conFiltros(ids);
   if (t === 'carta') return barraFiltros(st) + gruposCarta(X, S, st, tengo, filtrar(S, st, tengo, ids), vacio);
   return conFiltros(ids);
 }
@@ -667,14 +636,6 @@ function barraCelu(S, st, tengo) {
 
 // ── las hojas (la ficha, comprar lo puesto, la billetera, las reglas, el drop) ──
 const popCab = (t, sub, pc) => `<div class="tz-pop-cab" style="--pc:${pc || '#F6F6F6'}"><span class="tz-pop-ico" aria-hidden="true"></span><div><b>${t}</b><small>${sub || ''}</small></div><button class="tz-x" data-acc="cerrar" aria-label="Cerrar">×</button></div>`;
-function vistaGrande(X, S, id) {
-  const p = S.cat.piezas[id];
-  if (p.c === 'aro') return `<div class="tz-vg-av">${avatar(X, id, null)}</div>`;
-  if (p.c === 'deco') return `<div class="tz-vg-av">${avatar(X, null, id)}</div>`;
-  if (p.c === 'nom') return `<div class="tz-vg-nom">${nombre(X, id)}</div>`;
-  if (p.c === 'carta') return `<div class="tz-vg-carta">${carta(X, id)}</div>`;
-  return `<div class="tz-vg-caja">${vista(X, id)}</div>`;
-}
 const noRegalo = (S, id) => { const p = S.cat.piezas[id]; return p.c === 'serv' ? 'el cambio de nombre es sólo para ti' : S.cat.gratis[id] ? 'es gratis para todos' : tiene(p, 'num') ? 'las ediciones numeradas no se regalan' : tiene(p, 'prem') ? 'las piezas Premium no se regalan' : ''; };
 function lineas(S, id) {
   const p = S.cat.piezas[id], base = S.cat.precios[p.r], pr = precioIt(S, id);
@@ -761,7 +722,7 @@ function fichaPieza(X, S, st, tengo, liga, id) {
     return `<div class="tz-duenos"><b>Quién tiene cada número</b><ol>${f.join('')}</ol><p class="tz-nota">Si no se venden todas, la edición se cierra con las vendidas y no se reedita nunca.</p></div>`;
   })() : '';
   return `<div class="tz-ficha" role="dialog" aria-label="${esc(p.n)}">${popCab(esc(p.n), subDe(S, id), RZ[p.r][1])}
-    <div class="tz-f-vis">${turnaFicha(S, id) ? turnan(S, id, (v) => vistaGrande(X, S, v), 'f') : vistaGrande(X, S, id)}</div>
+    <div class="tz-f-vis tz-vg-stage">${turnaFicha(S, id) ? turnan(S, id, (v) => vistaGrande(X, S, v), 'f') : vistaGrande(X, S, id)}</div>
     <div class="tz-f-inf">${selectorVar(X, S, tengo, id)}${unaEtiqueta(S, tengo, id) || paraCarta(p) ? `<div class="tz-fila">${paraCarta(p)}${unaEtiqueta(S, tengo, id)}</div>` : ''}
       <p>${esc(p.d)}</p><p class="tz-donde"><b>Se ve en:</b> ${DONDE[p.c] || ''}.${EN_DISCORD[p.c] ? ' ' + EN_DISCORD[p.c] : ''}</p>
       ${paso === 'ver' && !mio ? `<div class="tz-f-precio">${precio}</div>` : ''}
@@ -778,7 +739,8 @@ function fichaCol(X, S, st, tengo, liga, cid) {
   else if (paso === 'regalar') acc += regaloHTML(X, S, st, liga, cid);
   else if (paso === 'regalado') acc += `<div class="tz-tuyo">Enviado</div><p class="tz-nota tz-ancho">Le llegó a su campana. Si no la acepta en 14 días, te vuelven los Puntos.</p><button class="tz-b" data-acc="cerrar">Seguir mirando</button>`;
   else if (paso === 'hecho') acc += `<div class="tz-tuyo">✓ ¡Completaste la colección «${esc(j.n)}»!</div><p class="tz-nota tz-ancho">Te llevas su insignia para tu perfil y su pieza exclusiva, que no se vende.</p><button class="tz-b" data-acc="cerrar">Seguir mirando</button>`;
-  const minis = j.piezas.map((id) => `<div class="tz-j-mini${tengo.has(id) ? ' mio' : ''}"><div class="tz-j">${arteV(X, S, id)}</div><span>${lugarCol(S.cat.piezas[id])} · ${tengo.has(id) ? '✓ lo tienes' : num(S.cat.precios[S.cat.piezas[id].r])}</span></div>`).join('');
+  // 🔍 cada pieza de la colección abre su ficha, con su vista grande (02/12/2026: el cuadrito sólo era un pedazo)
+  const minis = j.piezas.map((id) => `<button class="tz-j-mini${tengo.has(id) ? ' mio' : ''}" data-abre="${id}" aria-label="Ver ${esc(S.cat.piezas[id].n)} en grande"><span class="tz-j">${arteV(X, S, id)}</span><span>${lugarCol(S.cat.piezas[id])} · ${tengo.has(id) ? '✓ lo tienes' : num(S.cat.precios[S.cat.piezas[id].r])}</span></button>`).join('');
   return `<div class="tz-ficha" role="dialog" aria-label="Colección ${esc(j.n)}">${popCab('Colección «' + esc(j.n) + '»', ya + ' de ' + j.piezas.length + ' · al completarla, premio', '#29B298')}
     <div class="tz-f-inf"><p>${esc(j.d)} Las piezas combinan entre sí, y cada una también se vende sola; la colección cobra sólo las que te faltan. <b>Si la completas</b> (de a una o todas juntas) te llevas su insignia y una pieza exclusiva que no se vende.</p>
       <span class="tz-colbar" style="--p:${Math.round(ya / j.piezas.length * 100)}%"><i></i></span>
@@ -1152,6 +1114,24 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
     } else Object.assign(E, { abierta: id, paso: null, msg: 0, error: '', busca: '', para: '', res: null, ponerAl: false });
     pinta();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // ✏️ `#/tienda/aka` (02/12/2026): la ficha del cambio de AKA, con la pestaña Nombres atrás. Llega desde tu perfil, tu
+  // cuenta, tu menú y el Inventario; también con la Tienda ya abierta (la dirección cambia sin volver a montarla). La
+  // dirección vuelve a `#/tienda`, así el mismo link sirve otra vez
+  useEffect(() => {
+    const mirar = () => {
+      const r = window.rutaLG ? '#/' + window.rutaLG() : window.location.hash || '';
+      if (!/^#\/tienda\/aka\b/i.test(r)) return;
+      try { window.history.replaceState(window.history.state, '', window.urlLG ? window.urlLG('#/tienda') : '#/tienda'); } catch (e) { /* queda la dirección */ }
+      const id = akaDe(S);
+      if (!id) return;
+      Object.assign(E, { tab: 'nom', abierta: id, paso: null, msg: 0, error: '', busca: '', para: '', res: null, ponerAl: false });
+      pinta();
+    };
+    mirar();
+    window.addEventListener('hashchange', mirar);
+    window.addEventListener('lg:dir', mirar);
+    return () => { window.removeEventListener('hashchange', mirar); window.removeEventListener('lg:dir', mirar); };
+  }, [S.cat]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const f = (e) => { if (e.key === 'Escape' && E.abierta) { Object.assign(E, { abierta: null, paso: null, ponerAl: false }); pinta(); } };
     window.addEventListener('keydown', f);
@@ -1176,6 +1156,8 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
 
   // 🔁 las piezas con versiones las van turnando (`turnan`)
   useTurnos(raiz);
+  // 🔍 y las vistas de escena de la ficha, del ancho de la ficha
+  useZoomVista(raiz);
   // ⏱️ la cuenta de «Tapado hoy» avanza sola: se cambian sus dígitos cada segundo, sin repintar la Tienda
   useEffect(() => {
     const t = setInterval(() => {
@@ -1199,16 +1181,8 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
   if (!A) return <section className="sec tn-sec tn-espera" aria-live="polite"><div className="sec-t"><h2>Tienda</h2></div>{falloArte
     ? <p className="pronto-p">No pude cargar la Tienda.{' '}<button type="button" className="btn borde2 chico" onClick={reintentarArte}>Reintentar</button></p>
     : <p className="pronto-p">Cargando la Tienda…</p>}</section>;
-  const fila = (liga.T && liga.T[k]) || (liga.X && liga.X[k]) || {};
-  const crudo = String(fila.n || (dc && (dc.rapero || dc.n)) || 'Tú');
-  // la cara: la de la tabla, la de tu cuenta de Discord, la de quien compitió y no está en la tabla; si no hay, la inicial
-  const cara = liga.avUrl(k, 1024) || (dc && dc.av ? 'https://cdn.discordapp.com/avatars/' + dc.av + '.webp?size=1024' : null) || (liga.avNombre ? liga.avNombre(crudo, 1024) : null);
-  const ini = inicialSvg(crudo);
-  const X = { p: A.p, foto: esc(cara && !FOTO_MUERTA.has(cara) ? cara : ini), ini: esc(ini), carta: esc((k && liga.cartaUrl(k, 'temporada')) || CARTA_MUESTRA), cartaIni: esc(CARTA_MUESTRA), n: esc(crudo), crudo,
-    // 🃏 tus cuatro cartas, y de cuál es cada efecto: el probador lo muestra sobre la suya
-    cartas: Object.fromEntries(Object.keys(RANURA_FX).map((c) => [c, esc((k && liga.cartaUrl(k, c)) || CARTA_MUESTRA)])),
-    fx: Object.fromEntries(Object.entries(S.cat.piezas || {}).filter(([, p]) => p && p.c === 'carta').map(([id, p]) => [id, cartaDeFx(p)])),
-    vfx: k ? datosFxTexto(k) : null };
+  // tus datos para los moldes: tu cara (o la inicial), tus cuatro cartas (o la muestra) y tu nombre (`armarX`, tienda_vista.js)
+  const X = armarX(liga, dc, k, A.p, S.cat.piezas);
   let hoja = '';
   if (E.abierta) {
     const id = E.abierta;
@@ -1241,6 +1215,8 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
         return <li key={id + (tab || '')}><button type="button" className={on ? 'on' : ''} aria-current={on ? 'true' : undefined}
           onClick={() => { if (tab) { E.tab = tab; if (tab === 'fondo' && !E.lugar) E.lugar = 'fp'; E.comparar = false; pinta(); } ix.ir(id); }}>{t}</button></li>;
       })}
+      {/* ✏️ el cambio de AKA, a un toque desde arriba de todo (abre su ficha) */}
+      {akaDe(S) ? <li><button type="button" className="tz-ix-aka" onClick={() => { Object.assign(E, { tab: 'nom', abierta: akaDe(S), paso: null, msg: 0, error: '', busca: '', para: '', res: null, ponerAl: false }); pinta(); }}>✏️ Cambiar mi AKA</button></li> : null}
       <li><button type="button" className="tz-ix-r" onClick={() => { E.abierta = '__reglas'; pinta(); }}>¿Cómo funciona?</button></li></ol>
     </nav>
   ) : null;
@@ -1276,7 +1252,8 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
           todo»): iba entre el probador y Precio por cabeza */}
       <div className="tzr-verde" onClick={clic} dangerouslySetInnerHTML={{ __html: drop }} />
       <div onClick={clic} dangerouslySetInnerHTML={{ __html: barra }} />
-      {hoja ? <div className="tz-capa" onClick={clic} onInput={cambio} onChange={cambio} dangerouslySetInnerHTML={{ __html: `<div class="tz-velo" data-acc="cerrar"></div><div class="tz-hoja">${hoja}</div>` }} /> : null}
+      {/* 🔍 la ficha de una pieza es ancha (la vista grande a un lado y lo demás al otro, en la compu) */}
+      {hoja ? <div className="tz-capa" onClick={clic} onInput={cambio} onChange={cambio} dangerouslySetInnerHTML={{ __html: `<div class="tz-velo" data-acc="cerrar"></div><div class="tz-hoja${S.cat.piezas[E.abierta] ? ' tz-hoja-g' : ''}">${hoja}</div>` }} /> : null}
     </div>
   );
 }

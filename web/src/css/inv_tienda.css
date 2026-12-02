@@ -1,0 +1,41 @@
+/* 🛍️ LO DE LA TIENDA, EN EL INVENTARIO (02/12/2026, inv_tienda.jsx). Con la piel del vestidor (`ves-`, inventario.css):
+   negro, paneles de borde fino, radios ≤4. Las clases llevan `ivt-` para no chocar con las globales del shadow root.
+   En la compu la grilla baja de línea (nada de filas de costado); la vista grande es la de la Tienda (tienda_vista.css) */
+.ivt{display:grid;gap:14px;min-width:0}
+.ivt-cab{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+@media (max-width:620px){.ivt-cab{grid-template-columns:minmax(0,1fr)}}
+.ivt-gt{display:flex;align-items:baseline;gap:10px;padding-top:10px;border-top:3px solid var(--v-tinta,#F6F6F6)}
+.ivt-gt h3{margin:0;font:900 22px/1 Archivo,sans-serif;text-transform:uppercase;font-stretch:115%}
+.ivt-gn{font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:var(--v-gris,#A5A5A0)}
+.ivt-donde{max-width:80ch}
+.ivt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+@media (max-width:520px){.ivt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.ivt-q{position:relative;display:grid;align-content:start;min-width:0;background:#030304;border:1.5px solid var(--v-borde2,#2A2C31);border-top:4px solid var(--r,#F6F6F6);border-radius:3px;overflow:hidden}
+.ivt-q.on{border-color:var(--v-verde,#29B298);border-top-color:var(--r,#F6F6F6)}
+.ivt-v{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;padding:0;border:0;background:#16161A;color:#F6F6F6;cursor:zoom-in;overflow:hidden}
+.ivt-v .ta-av{width:62%;height:auto;aspect-ratio:1}
+.ivt-v .ta-carta{width:44%}
+.ivt-v .ta-nom{font-size:24px}
+.ivt-v .ta-fondo,.ivt-v .ta-mk{position:absolute;inset:0}
+.ivt-et{position:absolute;left:8px;top:8px;padding:3px 7px;border-radius:3px;background:var(--v-verde,#29B298);color:#030304;font:800 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.ivt-i{display:grid;gap:4px;padding:10px}
+.ivt-i b{font:800 15px/1.15 Archivo,sans-serif;overflow-wrap:anywhere}
+.ivt-i small{font:700 12px/1.25 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--v-gris,#A5A5A0)}
+.ivt-b{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.ivt-b .ves-btn{min-height:36px;padding:0 12px;font-size:12.5px}
+.ivt-ok{font:800 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--v-verde,#29B298)}
+@media (hover:hover) and (pointer:fine){.ivt-v:hover{outline:1.5px solid var(--v-rosa,#E41373);outline-offset:-1.5px}}
+
+/* la vista grande: una hoja como la ficha de la Tienda (en el celular sube desde abajo) */
+.ivt-capa{position:fixed;inset:0;z-index:60}
+.ivt-velo{position:absolute;inset:0;background:rgba(3,3,4,.78)}
+.ivt-hoja{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1000px,calc(100% - 48px));max-height:90%;overflow:auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  background:#0B0C0E;color:#F6F6F6;border:1.5px solid #2A2C31;border-radius:4px}
+.ivt-hc{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 38px;gap:12px;align-items:center;padding:14px;border-top:3px solid var(--r,#F6F6F6);border-bottom:1px solid #1f2126}
+.ivt-hc b{display:block;font:900 20px/1.1 Archivo,sans-serif;font-stretch:115%;text-transform:uppercase}
+.ivt-hc small{font:700 12.5px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#A5A5A0}
+.ivt-x{width:38px;height:38px;background:#030304;border:1.5px solid #2A2C31;border-radius:3px;color:#F6F6F6;cursor:pointer;font-size:19px}
+.ivt-hi{display:grid;gap:10px;align-content:start;padding:16px}
+@media (max-width:899.98px){
+  .ivt-hoja{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;grid-template-columns:minmax(0,1fr);border-radius:4px 4px 0 0}
+}

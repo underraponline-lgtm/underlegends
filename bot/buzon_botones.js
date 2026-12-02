@@ -310,7 +310,9 @@ export async function ponerme(env, quien, id) {
   const r = await alObjeto(env, 'tienda-accion', await deTienda(env, quien, { accion: 'poner', ranura: TI.ranuraDe(p), pieza: String(id) }));
   if (!r || !r.ok) return aviso(COMPRA_NO[r && r.error] || FALLO, linkTienda());
   return aviso(D.e('check', G) + ' **Te pusiste ' + p.n + '.** Se ve en la página al instante' + (p.c === 'carta' ? ', y en `/card` unos minutos después.' : '.'),
-    [V.enlace('Ver mi perfil', HUB + '/freestyle-rap/inventario', '👤')]);
+    // 🎒 (02/12/2026) el botón decía «Ver mi perfil» y abría el Inventario: ahora dice adónde va, y el Inventario abre en
+    // «De la Tienda», donde está lo que te pusiste (antes sólo mostraba los efectos de carta)
+    [V.enlace('Mi inventario', TDC.URL_INVENTARIO, '🎒')]);
 }
 
 // ═══ 💰 mis Puntos de Tienda y 👤 mi perfil (28/11/2026, Dlx: «agrega un botón de mis puntos de tienda, mis cartas, mi

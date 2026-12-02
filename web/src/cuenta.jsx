@@ -364,6 +364,8 @@ function Quien({ liga, dc }) {
         {yo ? <a className="btn verde chico" href={'#/r/' + encodeURIComponent(yo.k)}>Ver mi perfil público</a>
           : dc && dc.clave ? <a className="btn verde chico" href={'#/r/' + encodeURIComponent(dc.clave)}>Ver mi perfil público</a>
           : <a className="btn verde chico" href="#/cuenta/verificar">Verificarme</a>}
+        {/* ✏️ cambiar tu AKA vive en la Tienda (02/12/2026, Dlx: «muy a mano desde distintos lugares»): abre su ficha */}
+        {dc ? <a className="btn borde2 chico" href="#/tienda/aka">Cambiar mi AKA</a> : null}
         {/* salir (o «no soy yo») vive acá desde la 3.74: antes era el último botón de la lista, debajo de todo */}
         <button type="button" className="btn borde2 chico" onClick={accion.salir}>{dc ? 'Salir' : 'No soy yo'}</button>
       </div>
