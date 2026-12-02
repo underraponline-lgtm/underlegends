@@ -467,7 +467,13 @@
    },
    "cuando": "2026-11-27 12:39 PM ET",
    "por": "el ciclo (R24)",
-   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)",
+   "decision": "no cuenta",
+   "no_cuenta": {
+    "cuando": "2026-12-02 1:50 PM ET",
+    "por": "Claude, con la regla de Dlx del 02/12/2026 («if there's enough evidence… go ahead do it»)",
+    "nota": "#720. El mensaje de la llave es un torneo de BEATBOX 1 contra 1 («BEAT BOX BATTLES», 12 competidores), no de freestyle; lo cargado además trae la final de equipos de arriba, que no está en ese mensaje, 11 filas que no son personas («01. 🎤», «03. 🎤 T MAX TURBO», «08. 🎤 Magic OG»…, 13.750 pts) y tres equipos cobrando como personas. Dlx, 01/12: «no tengo ni idea». Se deshace sacando «decision»: vuelve a entrar sola."
+   }
   },
   "UWC NACIONAL ANDES · UFLUC · 01/11": {
    "campeon": {
