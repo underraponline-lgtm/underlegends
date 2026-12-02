@@ -21,6 +21,7 @@ import { comentar, delHilo, useComentarios } from './comentarios.jsx';
 import { ComentariosFlotantes } from './flotantes.jsx';
 import { Carita, LU_REAC } from './medio.jsx';
 import { usePase } from './pase.js';
+import { ropaTodas } from './ropa.js';
 import { nombreSv } from './temas.js';
 
 
@@ -280,25 +281,30 @@ export function Stickers({ logos }) {
 // «pronto» y el botón a la Tienda. La ropa sigue siendo la misma (`Prenda`, `Stickers`); el catálogo NO se pide acá:
 // sería un pedido al objeto por cada visita al Inicio
 export function Merch({ liga }) {
+  // 👕 LA ROPA DE VERDAD, AL FINAL DEL INICIO (02/12/2026, Dlx: «pon los objetos reales de la tienda real ABAJO del Inicio»).
+  // Era la franja corta de la Tienda con la ropa dibujada; ahora es la ropa de la Liga: la camiseta de FFA con su precio y
+  // dónde se compra, y la de Under Legends que sale pronto (ropa.js, el mismo lugar que la Tienda). A lo ancho y en una
+  // grilla que baja de línea: nada se desliza de costado en la compu. Los marcos y efectos siguen en la Tienda (el link)
   const svs = liga ? Object.values(liga.svs || {}).filter((s) => s.color && s.sv && s.logo) : [];
-  const ropa = [
-    { k: 'remera', n: 'Camiseta UL', dib: <Prenda tipo="remera" color="#141414" logo="/ul.png" /> },
-    { k: 'buzo', n: 'Buzo Liga Global', dib: <Prenda tipo="buzo" color="#E41373" logo="/ul.png" texto="LIGA GLOBAL" /> },
-    { k: 'gorra', n: 'Gorra UL', dib: <Prenda tipo="gorra" color="#F2F2F2" logo="/ul.png" /> },
-    svs.length ? { k: 'stickers', n: 'Stickers', dib: <Stickers logos={['/ul.png', ...svs.map((s) => liga.logo(s.sv))]} /> } : null,
-  ].filter(Boolean);
+  const ropa = ropaTodas(liga && liga.svs).filter((x) => !x.stickers || svs.length);
   return (
-    <Sec id="merch" titulo="La Tienda" extra="negra mqb">
-      <div className="mqb-g">
-        <div className="mqb-t">
-          <p className="mqb-p">Marcos, efectos, fondos y TAGs para tu perfil y tus tarjetas, con tus <b>Puntos de Tienda</b>.</p>
-          <p className="mqb-pronto"><span className="tag-pronto">PRONTO</span><span>La ropa de Under Legends y de sus socios.</span></p>
-          <a className="btn mqb-b" href="#/tienda">Ir a la Tienda <Ico n="flecha" t={16} /></a>
-        </div>
-        <ul className="mqb-ropa" aria-label="La ropa, pronto">
-          {ropa.map((c) => <li key={c.k}><div className="mqb-img">{c.dib}</div><span>{c.n}</span></li>)}
-        </ul>
-      </div>
+    <Sec id="merch" titulo="La ropa de la Liga" enlace="Ir a la Tienda" href="#/tienda" extra="negra mqc"
+      bajada="La que ya se vende y la que viene. Los marcos, efectos y fondos para tu perfil están en la Tienda, con tus Puntos.">
+      <ul className="mqc-g">
+        {ropa.map((x) => (
+          <li key={x.k} className={'mqc-c' + (x.href ? ' real' : '')}>
+            <div className="mqc-img">
+              {x.foto ? <img alt={x.n} src={x.foto} loading="lazy" decoding="async" />
+                : x.stickers ? <Stickers logos={['/ul.png', ...svs.map((s) => liga.logo(s.sv))]} /> : <Prenda {...x.prenda} />}
+              {x.href ? null : <span className="tag-pronto mqc-pronto">PRONTO</span>}
+            </div>
+            <b>{x.n}</b>
+            <small>{x.sub}</small>
+            {x.href ? <a className="mqc-b" href={x.href} target="_blank" rel="noopener noreferrer">{x.precio} · Cómprala en {x.donde}</a>
+              : <span className="mqc-pr">Sale pronto</span>}
+          </li>
+        ))}
+      </ul>
     </Sec>
   );
 }

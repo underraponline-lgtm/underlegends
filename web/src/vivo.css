@@ -6793,6 +6793,25 @@ dialog.pn-pop.pop-gratis{--pc:#F5C542;width:min(640px,calc(100vw - 32px))}
   .app .mqb-g{grid-template-columns:1fr;padding:16px}
   .app .mqb-p{font-size:15px}
 }
+/* 👕 LA ROPA DE LA LIGA, AL FINAL DEL INICIO (02/12/2026, abajo.jsx `Merch`): a lo ancho, una grilla que baja de línea.
+   Cada prenda en su escenario oscuro con trama; la que se vende de verdad lleva su precio y el botón a donde se compra,
+   las demás «Pronto» */
+.mqc-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px}
+.mqc-c{display:grid;grid-template-rows:auto auto auto 1fr;gap:5px;min-width:0;padding:12px;border:1px solid #232326;border-radius:4px;background:#141417}
+.mqc-c.real{border-color:#1d5a4e;box-shadow:5px 5px 0 #29B298}
+.mqc-img{position:relative;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;border-radius:3px;
+  background:repeating-linear-gradient(0deg,transparent 0 15px,rgba(255,255,255,.035) 15px 16px),repeating-linear-gradient(90deg,transparent 0 15px,rgba(255,255,255,.035) 15px 16px),
+  radial-gradient(80% 70% at 50% 40%,#2e3036,#0B0C0E 80%)}
+.mqc-img img,.mqc-img svg{width:86%;height:86%;object-fit:contain;display:block}
+.mqc-pronto{position:absolute;left:8px;top:8px}
+.mqc-c b{font:900 15px/1.15 Archivo,sans-serif;color:#F6F6F6;text-wrap:balance}
+.mqc-c small{font:500 12.5px/1.35 Archivo,sans-serif;color:#b9bbc2}
+.mqc-b{align-self:end;justify-self:start;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;margin-top:4px;background:#29B298;color:#030304;
+  font:800 13px/1 Archivo,sans-serif;text-decoration:none;border-radius:2px}
+.mqc-b:focus-visible{outline:2px solid #F6F6F6;outline-offset:2px}
+@media (hover: hover) and (pointer: fine){.mqc-b:hover{background:#3DD6B6}}
+.mqc-pr{align-self:end;font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gris2);margin-top:4px}
+@media (max-width: 479.98px){.app .mqc-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.app .mqc-c{padding:9px}.app .mqc-b{font-size:12px;padding:0 9px}}
 @media (max-width: 479.98px){
   .app .mqb-ropa{gap:6px}
   .app .mqb-ropa li{font-size:11px}
@@ -7866,33 +7885,37 @@ a.qn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
   .amv-l.uno .amv-b{min-height:54px;padding:0 32px;font-size:21px;box-shadow:5px 5px 0 #030304}
 }
 
-/* 🛍️ LA CAJA DE LA TIENDA, LLENA (02/12/2026, panel.jsx `PnTienda`): tres artículos de verdad (el color es el de su rareza,
-   `RZ` de tienda_rz.js, en línea) y tres de la ropa (ropa.js) */
-.pnx-ti{gap:7px}
+/* 🛍️ LA CAJA DE LA TIENDA: TRES PIEZAS DIBUJADAS (02/12/2026, la segunda vuelta; panel.jsx `PnTienda`). Del tamaño de
+   siempre: una fila de tres cuadritos con el arte de la pieza (puesto.js) sobre una trama, el borde del color de su rareza
+   (`RZ`, en línea) y su nombre y precio. El arte se dibujó para un cuadro grande: acá va achicado por ranura */
 .pnx-et{font:800 10px/1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:#4FE0C1}
-.pnx-art{display:grid;gap:5px}
-.pnx-art-f{--r:#9AA4B2;display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:8px;padding:3px 8px 3px 3px;
-  background:#000;border:1.5px solid var(--borde2);border-left:3px solid var(--r)}
-.pnx-art-g{width:26px;height:26px;display:grid;place-items:center;border-radius:3px;background:color-mix(in srgb,var(--r) 22%,#101114);color:var(--r);
-  font:900 13px/1 Archivo,sans-serif;font-style:normal}
-.pnx-art-t{display:grid;gap:2px;min-width:0}
-.pnx-art-t small{font:700 10px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--r)}
-.pnx-art-t b{font:800 13px/1.1 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pnx-art-f strong{display:inline-flex;align-items:center;gap:4px;font:900 13px/1 Archivo,sans-serif;color:var(--gris2);white-space:nowrap;font-variant-numeric:tabular-nums}
-.pnx-art-f.si strong{color:#4FE0C1}
-.pnx-art-f strong u{text-decoration:none;font-size:12px}
-.pnx-ropa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.pnx-ropa-c{display:grid;gap:3px;justify-items:center;align-content:start;text-align:center;min-width:0;padding:4px 4px 5px;background:#000;border:1.5px solid var(--borde2)}
-.pnx-ropa-c[role=link]{cursor:pointer;border-color:#1d5a4e}
-.pnx-ropa-img{width:100%;max-width:58px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;background:radial-gradient(closest-side,#3a3c42,#0B0C0E)}
-.pnx-ropa-img img,.pnx-ropa-img svg{width:100%;height:100%;object-fit:contain;display:block}
-.pnx-ropa-c b{font:800 11px/1.1 Archivo,sans-serif;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pnx-ropa-c small{font:700 11px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--gris2)}
-.pnx-ropa-c small.si{color:#4FE0C1}
+.pnx-pz{display:grid;gap:5px;min-width:0}
+.pnx-pz-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pnx-pz-c{--r:#9AA4B2;display:grid;gap:3px;align-content:start;min-width:0;text-align:center}
+.pnx-pz-img{position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:1 / .82;border:1.5px solid var(--r);border-radius:3px;
+  background:repeating-linear-gradient(0deg,transparent 0 11px,rgba(255,255,255,.04) 11px 12px),repeating-linear-gradient(90deg,transparent 0 11px,rgba(255,255,255,.04) 11px 12px),
+  radial-gradient(90% 80% at 50% 30%,color-mix(in srgb,var(--r) 26%,#14151A),#050507 75%)}
+.pnx-pz-img > i{font:900 20px/1 Archivo,sans-serif;font-style:normal;color:var(--r)}
+.pnx-pz-arte{display:grid;place-items:center;width:100%;height:100%;pointer-events:none}
+.pnx-pz-w{display:contents}
+.pnx-pz-arte .ta-av{position:relative;width:46px;height:46px}
+.pnx-pz-arte .ta-av-foto{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.pnx-pz-arte .ta-nom{font-size:15px;max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pnx-pz-arte .ta-nom .ta-gotas{display:none}
+.pnx-pz-arte .ta-carta{width:36px}
+.pnx-pz-arte .ta-carta img{width:100%;display:block}
+.pnx-pz-esc{position:absolute;inset:0;overflow:hidden}
+.pnx-pz-esc .ta-fondo,.pnx-pz-esc > *{position:absolute;inset:0}
+.pnx-pz-nuevo{position:absolute;left:0;top:0;padding:2px 4px;background:var(--r);color:#030304;font:900 8px/1 Archivo,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase}
+.pnx-pz-c b{font:800 11px/1.1 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pnx-pz-c small{font:900 12px/1 Archivo,sans-serif;color:var(--gris2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pnx-pz-c.si small{color:#4FE0C1}
+.pnx-pz-c small u{text-decoration:none}
 
 /* 🎟️ EL PASE CON LO QUE VIENE (02/12/2026, `PnPase`): los próximos niveles y lo que abre cada uno, y la tarea de hoy */
 .pnx-viene{display:grid;gap:4px}
 .pnx-viene .pnx-et{color:var(--oro)}
+.pnx-viene.uno{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px}
 .pnx-viene-f{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;padding:3px 8px 3px 3px;background:rgba(0,0,0,.45);border:1px solid #3a3220}
 .pnx-viene-f i{font:800 12px/1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.05em;padding:4px 6px;background:#2a2410;color:#F5D76E;white-space:nowrap}
 .pnx-viene-f b{font:700 12px/1.15 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#E9E3CF}
@@ -7923,7 +7946,6 @@ a.qn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .pn .pnx-tip-av{background:#2a2410;color:#F5D76E}
 .pnx-tip .pn-dice p strong{color:#F6F6F6}
 .pnx-tip .pn-resp{background:#E8B923}
-@media (max-width: 899px){.pn-cr-l li:nth-child(n+4){display:none}}
 
 /* ↔️ LA SEGUNDA PARTE DEL INICIO USA EL ANCHO (02/12/2026, Dlx: «MES AWARDS, el panel, la carta, la Tienda, los videos y
    Los que mandan quedan apretados al medio con negro a los costados»): el tope pasa de 1200 a 1400, el mismo del
