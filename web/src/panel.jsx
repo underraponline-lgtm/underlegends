@@ -1603,7 +1603,7 @@ export function PnTienda({ saldo, dc, cuadro = false, liga = null }) {
     const fc = caraK && liga ? liga.fila(caraK) : null;
     const tieneCrew = !!(liga && liga.yo && liga.crewDe(liga.yo));
     const viejos = [
-      ['mira', 'Precio por cabeza', Number(T.min) || 500, true],
+      ['mira', 'Ponle precio', Number(T.min) || 500, true],
       tieneCrew ? ['novedades', '+1 semana de tu promo', 2500, false] : ['crews', 'Fundar tu crew', 2500, false],
     ];
     return (

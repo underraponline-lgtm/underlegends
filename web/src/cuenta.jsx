@@ -153,7 +153,7 @@ function ParteSonido() {
 // paso a paso y con un dibujo por paso: ver web/src/instalar.jsx (Dlx, 01/10/2026: «sé más específico»)
 function ParteInstalar() {
   return (
-    <Caja t="La Liga en tu celular" d="Instalada, queda en tu pantalla de inicio y se abre de un toque, como cualquier app. En el iPhone es además lo que habilita los avisos de eventos.">
+    <Caja t="La Liga como app" d="Instalada, queda en tu pantalla de inicio (o en tu compu, en su propia ventana) y se abre de un toque, como cualquier app. En el iPhone es además lo que habilita los avisos de eventos.">
       <PasosInstalar />
     </Caja>
   );
@@ -187,28 +187,30 @@ function grupos(liga, dc, tema, temaSv, camp) {
   const nSigue = (liga.sigueTodos || liga.sigue).length;
   const crew = crewDe(dc && dc.clave);
   return [
-    ['TU PERFIL', [
+    // 🧭 (02/12/2026, Dlx: «lo tuyo arriba y la configuración abajo, sin repetir»): Tu estilo, que se abría sólo por link, va
+    // con lo tuyo; los avisos, con los demás ajustes de la app
+    ['TÚ', [
       ['perfil', 'perfil', 'Foto y redes', yo ? 'tu foto, tu frase, tus redes y tu servidor' : 'lo que los demás ven de ti'],
-      ['fondo', 'tema', 'Tus fondos', 'tu imagen y qué va en cada lugar'],
+      ['estilo', 'micro', 'Tu estilo', 'tu estilo de juego y cómo se ven tus cartas'],
+      ['fondo', 'imagen', 'Tus fondos', 'tu imagen y qué va en cada lugar'],
     ]],
     ['TU GENTE', [
       // 👥 las crews que arma la gente (19/10/2026): la tuya y tus invitaciones; armar una, en Crews (3.73)
       ['crew', 'socios', 'Mi crew', crew ? 'la tuya: ' + limpio(crew.c.nombre) : 'tus invitaciones; se arman en Crews'],
       ['siguiendo', 'seguir', 'Siguiendo', nSigue ? nSigue + (nSigue === 1 ? ' rapero' : ' raperos') : 'todavía nadie'],
     ]],
-    ['AVISOS', [
+    ['AJUSTES DE LA APP', [
       ['avisos', 'campana', 'Avisos de eventos', avisos ? 'activados en este dispositivo' : 'apagados'],
-    ]],
-    ['LA APP', [
       ['apariencia', 'tema', 'Apariencia', nombreTema(tema, temaSv)],
       ['hora', 'reloj', 'Hora y zona', f + ' · ' + z],
       ['accesibilidad', 'calma', 'Accesibilidad', resumenAx(aj)],
-      ['instalar', 'instalar', 'Instalar la app', 'en tu pantalla de inicio'],
+      ['instalar', 'instalar', 'Instalar la app', 'en tu celular o en la PC'],
     ]],
-    ['AYUDA Y TUS DATOS', [
+    ['SOPORTE Y TUS DATOS', [
+      // 🙋 los pedidos (17/10/2026): perdí mi cuenta, ese no soy yo, mi país, un video que no es mío. «Soporte», como en el
+      // menú de tu cara (02/12/2026): era «Algo está mal» acá y «Soporte» allá
+      ['algo-mal', 'soporte', 'Soporte', 'perdí mi cuenta, mi país, algo está mal'],
       ['privacidad', 'candado', 'Privacidad y mis datos', 'tu foto, lo que guardamos y este dispositivo'],
-      // 🙋 los pedidos (17/10/2026): perdí mi cuenta, ese no soy yo, mi país, un video que no es mío
-      ['algo-mal', 'aviso', 'Algo está mal', 'perdí mi cuenta, mi país, un video…'],
       // 🎮 la bienvenida otra vez, entera (Dlx, 12/11/2026: «que la gente pueda ver completamente todo eso como introducción
       // nuevamente, ya sea por ese link o por una opción dentro de configuraciones»): es la página `#/bienvenida`
       ['introduccion', 'micro', 'La introducción', 'la bienvenida de la Liga, otra vez'],
@@ -324,7 +326,7 @@ function AnilloNivel({ dc }) {
 // 🎨 el color del cuadradito de cada fila, como en la maqueta (20/10/2026): verde lo tuyo, magenta tu gente; el resto, gris
 // ⚠️ magenta es `mg` y no `m` (18/11/2026): `.m` es la batalla de la llave chica del Inicio (estilo.css) y, global en el
 // shadow root, le ponía un borde de 2 px a los cuadraditos de Tu gente
-const ICO_COLOR = { perfil: 'v', fondo: 'v', crew: 'mg', siguiendo: 'mg' };
+const ICO_COLOR = { perfil: 'v', estilo: 'v', fondo: 'v', crew: 'mg', siguiendo: 'mg' };
 
 function Quien({ liga, dc }) {
   const yo = liga.yo;
@@ -1269,9 +1271,20 @@ const PEDIDOS = [
   ['falla', 'Algo no funciona', 'Un botón, una página o un comando del bot que falla.'],
   ['otro', 'Otra cosa', 'Lo que no entra en las de arriba.'],
 ];
+// 🛟 SOPORTE, MÁS SIMPLE (02/12/2026, Dlx: «más simple e intuitivo, y más lindo: hoy son literalmente cuadrados»). Eran
+// diez cajas iguales en una grilla. Ahora, cuatro grupos con su ícono y cada pedido una fila (lo que pasa y una línea);
+// al elegir uno la lista se cierra en esa fila, con «Cambiar», y abajo aparece lo que hay que contar. Arriba, los tres
+// pasos: qué pasa, cuéntanos, te avisamos. Los diez pedidos y lo que manda cada uno no cambian
+const GRUPOS_PED = [
+  ['Tu cuenta', 'candado', ['cuenta', 'hackeo']],
+  ['Tus datos en la Liga', 'perfil', ['identidad', 'pais', 'puntos', 'carta', 'video']],
+  ['Premios', 'regalo', ['premio']],
+  ['Otra cosa', 'aviso', ['falla', 'otro']],
+];
 // 💡 lo que ya se puede hacer al instante, sin esperar a nadie: se dice antes de pedir (17/10/2026: la llave tiene su
 // «¿Algo está mal en esta llave?», que se corrige y se aplica solo, y los videos que subiste vos tienen «Quitar»)
 const ATAJO_PED = {
+  cuenta: 'Pídelo desde tu cuenta nueva: quien lo mira también ve lo que el bot sabe de la cuenta con la que entraste (tu apodo en DRA y desde cuándo estás).',
   hackeo: 'Primero cambia la contraseña y revisa tu correo en Discord. Pídelo desde la cuenta nueva: la vieja deja de entrar a tu perfil.',
   falla: 'Si puedes, di qué tocaste, en qué página y si fue en el celular o en la compu.',
   identidad: '¿Es el resultado de una llave? Lo más rápido es abrir esa llave y tocar «¿Algo está mal en esta llave?»: '
@@ -1336,11 +1349,33 @@ function Pedidos({ liga, dc }) {
     texto: 'Cuéntanos un poco más.', pais: 'Elige tu país.', video: 'Ese link no es de un video de YouTube.' };
   return (
     <>
-      <Caja t="¿Qué está mal?" d="Lo mira Dlx o un Moderador. Si es tu cuenta, también ve lo que el bot sabe de la cuenta con la que entraste (tu apodo en DRA y desde cuándo estás), así que pídelo desde la cuenta nueva.">
-        <div className="pd-tipos" role="radiogroup" aria-label="Qué está mal">{PEDIDOS.map(([t, n, d]) => (
-          <button key={t} type="button" role="radio" aria-checked={tipo === t} className={'pd-tipo' + (tipo === t ? ' on' : '')} onClick={() => { setTipo(t); setEst({}); if (t === 'video' && !k && yoK) setK(yoK); }}>
-            <b>{n}</b><small>{d}</small></button>
-        ))}</div>
+      <Caja t="¿En qué te ayudamos?" d="Lo mira Dlx o un Moderador, y la respuesta te llega en la campana." cls="pd-caja">
+        <ol className="pd-pasos" aria-label="Cómo funciona">
+          {['Qué pasa', 'Cuéntanos', 'Te avisamos'].map((x, i) => (
+            <li key={x} className={(i === 0 && !tipo) || (i === 1 && tipo) ? 'on' : i === 0 && tipo ? 'ya' : ''}><b>{i === 0 && tipo ? <Ico n="ok" t={13} /> : i + 1}</b>{x}</li>
+          ))}
+        </ol>
+        {tipo ? (
+          // elegido: la fila sola, con «Cambiar»
+          <div className="pd-sel">
+            <span className="pd-ic" aria-hidden="true"><Ico n={(GRUPOS_PED.find((g) => g[2].includes(tipo)) || [0, 'aviso'])[1]} t={18} /></span>
+            <span className="pd-sel-t"><b>{(PEDIDOS.find((x) => x[0] === tipo) || [])[1]}</b><small>{(PEDIDOS.find((x) => x[0] === tipo) || [])[2]}</small></span>
+            <button type="button" className="btn borde2 chico" onClick={() => { setTipo(''); setEst({}); }}>Cambiar</button>
+          </div>
+        ) : (
+          <div className="pd-grupos" role="radiogroup" aria-label="Qué está mal">{GRUPOS_PED.map(([g, ic, ts]) => (
+            <div key={g} className="pd-g">
+              <p className="pd-g-t"><Ico n={ic} t={15} />{g}</p>
+              <ul>{ts.map((t) => {
+                const [, n, d] = PEDIDOS.find((x) => x[0] === t) || [];
+                return (
+                  <li key={t}><button type="button" role="radio" aria-checked={false} className="pd-fila" onClick={() => { setTipo(t); setEst({}); if (t === 'video' && !k && yoK) setK(yoK); }}>
+                    <span className="pd-fila-t"><b>{n}</b><small>{d}</small></span><i aria-hidden="true">›</i></button></li>
+                );
+              })}</ul>
+            </div>
+          ))}</div>
+        )}
         {ATAJO_PED[tipo] ? <p className="pd-atajo">💡 {ATAJO_PED[tipo]}</p> : null}
         {conPerfil ? (
           <div className="pd-campo">
@@ -1374,8 +1409,8 @@ function Pedidos({ liga, dc }) {
       {mios && mios.length ? (
         <Caja t="Tus pedidos" d="Los últimos que mandaste.">
           <ul className="pd-mios">{mios.map((p) => (
-            <li key={p.id}><b>{(PEDIDOS.find((x) => x[0] === p.tipo) || [])[1] || p.tipo}</b>
-              <small>{ESTADO_PED[p.estado] || p.estado}{p.nota ? ' · ' + p.nota : ''}</small></li>
+            <li key={p.id} className={'pd-e-' + (p.estado || 'espera')}><b>{(PEDIDOS.find((x) => x[0] === p.tipo) || [])[1] || p.tipo}</b>
+              <small><em>{ESTADO_PED[p.estado] || p.estado}</em>{p.nota ? ' · ' + p.nota : ''}</small></li>
           ))}</ul>
         </Caja>
       ) : null}
@@ -1739,7 +1774,7 @@ export function Cuenta({ liga, dc, parte, tema, onTema, temaSv, onTemaSv }) {
   // 📱 los links de las páginas de la compu (cuenta_pc.jsx) abren en el celular la parte que las tiene: un link copiado en
   // la compu y abierto en el teléfono no se queda en la lista. Tu estilo y Tu servidor se abren solas, como verificarse
   const enMovil = { fondos: 'fondo', temas: 'apariencia', resumen: 'cuenta', app: 'hora', ayuda: 'algo-mal' }[parte] || parte;
-  const extra = parte === 'verificar' ? ['verificar', 'ok', 'Verificarme', ''] : parte === 'estilo' ? ['estilo', 'micro', 'Tu estilo', '']
+  const extra = parte === 'verificar' ? ['verificar', 'ok', 'Verificarme', '']
     : parte === 'servidor' ? ['servidor', 'servidor', 'Tu servidor', ''] : null;
   const actual = extra || todas.find((x) => x[0] === enMovil) || null;
   // en la computadora siempre hay una abierta: la primera

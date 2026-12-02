@@ -323,3 +323,41 @@
 .tf-fila-v{display:grid;justify-items:end;gap:4px}
 .tf-fila-v b{font:900 22px/1 Archivo,sans-serif}
 .tf-fila-v i{font:800 13px/1 "Barlow Condensed",sans-serif;font-style:normal;padding:3px 8px;background:var(--suave);color:#030304}
+
+/* 🪪 la cara de arriba del menú de Tu cuenta lleva a tu perfil público (02/12/2026) */
+a.cpc-yo{color:var(--tinta);text-decoration:none;margin:-6px -6px 0;padding:6px;border-radius:4px}
+@media (hover:hover) and (pointer:fine){a.cpc-yo:hover{background:var(--caja)}}
+a.cpc-yo:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.cpc-yo-ver{font:700 12.5px/1.2 Archivo,sans-serif;font-style:normal;color:var(--magenta-tx,#B80F5D)}
+
+/* 🛟 SOPORTE, MÁS SIMPLE (02/12/2026, Dlx: «hoy son literalmente cuadrados»): los tres pasos arriba, cuatro grupos con su
+   ícono y cada pedido una fila; el elegido queda solo, con «Cambiar», y el estado de cada pedido tuyo en su pastilla */
+.pd-caja{gap:12px}
+.pd-pasos{display:flex;flex-wrap:wrap;gap:6px 18px;margin:2px 0 4px;padding:0;list-style:none;justify-self:stretch}
+.pd-pasos li{display:inline-flex;align-items:center;gap:7px;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+.pd-pasos li b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid var(--suave);font:800 12px/1 Archivo,sans-serif}
+.pd-pasos li.on{color:var(--tinta)}
+.pd-pasos li.on b{border-color:#E41373;background:#E41373;color:#fff}
+.pd-pasos li.ya b{border-color:var(--verde);background:var(--verde);color:#fff}
+.pd-grupos{display:grid;gap:14px;justify-self:stretch}
+.pd-g{display:grid;gap:4px}
+.pd-g-t{display:flex;align-items:center;gap:7px;margin:0 0 2px;font:700 12.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.pd-g-t .ico{color:#E41373}
+.pd-g ul{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--suave)}
+.pd-fila{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:52px;padding:9px 6px 9px 10px;border:0;border-bottom:1px solid var(--suave);
+  border-left:3px solid transparent;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.pd-fila-t{display:grid;gap:2px;min-width:0}
+.pd-fila b{font:800 14.5px/1.25 Archivo,sans-serif}
+.pd-fila small{font:500 13px/1.35 Archivo,sans-serif;color:var(--gris)}
+.pd-fila i{font:400 22px/1 Archivo,sans-serif;font-style:normal;color:var(--gris)}
+.pd-fila:focus-visible{outline:2px solid var(--verde);outline-offset:-2px}
+@media (hover:hover) and (pointer:fine){.pd-fila:hover{background:var(--caja);border-left-color:#E41373}.pd-fila:hover i{color:#E41373}}
+.pd-sel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;justify-self:stretch;padding:12px;border:2px solid #E41373;box-shadow:4px 4px 0 #E41373}
+.pd-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--caja);color:#E41373}
+.pd-sel-t{display:grid;gap:2px;min-width:0}
+.pd-sel-t b{font:800 15px/1.25 Archivo,sans-serif}
+.pd-sel-t small{font:500 13px/1.35 Archivo,sans-serif;color:var(--gris)}
+.pd-mios em{font-style:normal;display:inline-block;padding:2px 7px;border-radius:3px;background:var(--caja);color:var(--tinta);font-weight:700}
+.pd-mios .pd-e-hecho em,.pd-mios .pd-e-si em{background:var(--verde);color:#030304}
+.pd-mios .pd-e-no em{background:#E41373;color:#fff}
+@media (max-width:420px){.pd-sel{grid-template-columns:auto minmax(0,1fr)}.pd-sel .btn{grid-column:1/-1;justify-self:start}}

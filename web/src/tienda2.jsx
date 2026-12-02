@@ -103,7 +103,7 @@ function Catalogo({ liga, todas, mia }) {
   const crew = (todas && todas.precio) ?? null;
   const nombre = mia && (mia.precio_nombre ?? null);
   const items = [
-    ['cabeza', 'Precio por cabeza', num(T.min), 'Ponle precio a un rapero: el primero que le gana en un evento se lo lleva.', 'Ponerle precio', () => irA('tn-cabeza')],
+    ['cabeza', 'Ponle precio', num(T.min), 'Pon Puntos sobre un rapero: el primero que le gana en un evento se los lleva.', 'Ponerle precio', () => irA('tn-cabeza')],
     ['promo', 'Una semana más de tu promo', num(PROMO_SEMANA), 'Tu tema o tu video sigue una semana más en Publicaciones, tu perfil y las historias.', 'Ver mis promos', () => irA('tn-promo')],
     crew != null ? ['crew', 'Fundar una crew', num(crew), 'Tu crew, con su escudo, su lema y hasta ' + ((todas && todas.max) || 20) + ' raperos.', 'Ir a Crews', '#/crews'] : null,
     nombre != null ? ['nombre', 'Nombre o escudo nuevo', num(nombre), 'Para el Líder: cambiarle el nombre, la sigla o el escudo a tu crew.', 'Ir a Crews', '#/crews'] : null,
@@ -142,19 +142,23 @@ function Fila({ liga, n, f: f0, v, on, onSel, cara, info }) {
   );
 }
 
-// 🤠 SE BUSCA (29/11/2026, el remake de la Tienda; el estilo de la maqueta aprobada, Dlx: «es simplemente el estilo»): cada
+// 🤠 EL CARTEL (29/11/2026, el remake de la Tienda; el estilo de la maqueta aprobada, Dlx: «es simplemente el estilo»): cada
 // cabeza con precio es un cartel grande y un poco torcido, con la cara en blanco y negro, el nombre, lo que vale y «Puntos al
 // que le gane». La más cara lleva su sello. Tocarlo abre lo mismo que la fila de antes
-function Cartel({ liga, n, f: f0, v, on, onSel, primero }) {
+// 🏷️ «RECOMPENSA» Y NO «SE BUSCA» (02/12/2026, Dlx: el nombre chocaba con el Most Wanted, que ya es «Se busca»). Y el cartel
+// SIN precio (`libre`): alguien del ranking que todavía no tiene, con «Ponle el primero». Llena la fila con gente de verdad
+// cuando hay pocas recompensas (con una sola quedaba un cartel y dos tercios en blanco)
+function Cartel({ liga, n, f: f0, v, on, onSel, primero, libre }) {
   const f = f0 || liga.fila(n);
+  const nom = limpio(f ? f.n : n);
   return (
-    <button type="button" className={'tn-cartel' + (on ? ' on' : '')} aria-expanded={on} onClick={onSel}
-      aria-label={'Se busca: ' + limpio(f ? f.n : n) + ', ' + num(v) + ' Puntos de Tienda al que le gane'}>
-      <span className="tn-cartel-se" aria-hidden="true">Se busca</span>
+    <button type="button" className={'tn-cartel' + (on ? ' on' : '') + (libre ? ' libre' : '')} aria-expanded={on} onClick={onSel}
+      aria-label={libre ? nom + ': sin precio todavía. Ponle el primero' : 'Recompensa: ' + nom + ', ' + num(v) + ' Puntos de Tienda al que le gane'}>
+      <span className="tn-cartel-se" aria-hidden="true">{libre ? 'Sin precio' : 'Recompensa'}</span>
       <Cara liga={liga} k={f ? f.k : ''} nombre={f ? f.n : n} cls="tn-cartel-cara" grande />
-      <b className="tn-cartel-n">{limpio(f ? f.n : n)}{f && f.cc ? <Bandera cc={f.cc} cls="tn-flag" /> : null}</b>
-      <b className="tn-cartel-v">{num(v)}</b>
-      <small className="tn-cartel-r">Puntos al que le gane</small>
+      <b className="tn-cartel-n">{nom}{f && f.cc ? <Bandera cc={f.cc} cls="tn-flag" /> : null}</b>
+      {libre ? <b className="tn-cartel-v tn-cartel-pon">Ponle el primero</b> : <b className="tn-cartel-v">{num(v)}</b>}
+      <small className="tn-cartel-r">{libre ? (f && f.pos ? '#' + f.pos + ' de la Temporada' : 'de la Temporada') : 'Puntos al que le gane'}</small>
       {primero ? <em className="tn-sello">La más cara</em> : null}
     </button>
   );
@@ -227,6 +231,14 @@ function useFuera(liga, activo) {
   return [filas, !!P || typeof window.perfiles !== 'function'];
 }
 
+// 🧱 cuántos carteles van en la pared: filas llenas en la compu (de a `cols`) y en el celular (de a 2), nunca menos de una
+// fila. Lo que falta para llenarla son carteles «sin precio» de gente del ranking (ver `Cartel`)
+function paredLlena(n, cols) {
+  const pc = Math.max(cols, Math.ceil(n / cols) * cols);
+  const cel = Math.max(2, Math.ceil(n / 2) * 2);
+  return { pc, cel, total: Math.max(pc, cel) };
+}
+
 function Cabezas({ liga, dc }) {
   // 🔁 se redibuja con `lg:precios` (18/11/2026): adentro de la Tienda nueva llega como `partes.cabezas`, un elemento que
   // React no vuelve a dibujar cuando ella se repinta, y después de confirmar no salía ni «Poniendo…» ni «✓ Pusiste»: el
@@ -235,6 +247,7 @@ function Cabezas({ liga, dc }) {
   const T = liga.d.tienda;
   const [sel, setSel] = useState({ n: '', d: '' });
   const [q, setQ] = useState('');
+  const busca = useRef(null);
   const v = valores();
   const qq = norm(q).trim();
   const enTabla = (n) => (liga.d.tabla || []).some((x) => x.n === n);
@@ -244,13 +257,20 @@ function Cabezas({ liga, dc }) {
   const top = Object.keys(v).filter((c) => v[c] > 0 && puede(c)).sort((a, b) => v[b] - v[a]);
   const res = qq ? (liga.d.tabla || []).filter((x) => !x.fc && norm(x.n).includes(qq))
     .concat([...fuera.values()].filter((x) => norm(x.n).includes(qq))).slice(0, 8) : [];
-  // sin buscar: los primeros del ranking que todavía no tienen precio (quien no sabe a quién, empieza por ahí)
+  // los primeros del ranking que todavía no tienen precio (quien no sabe a quién, empieza por ahí): primero llenan la pared,
+  // y los que sobran van en la lista de abajo del buscador
   const yo = liga.yo && liga.yo.k;
-  const sug = qq ? [] : liga.oficiales().filter((x) => !x.fc && !v[x.n] && x.k !== yo).slice(0, top.length ? 4 : 6);
+  const libres = liga.oficiales().filter((x) => !x.fc && !v[x.n] && x.k !== yo).slice(0, 12);
+  // 🧱 LA PARED SIN HUECOS (02/12/2026, Dlx: «hay sólo una cabeza y un espacio blanco gigante a la derecha»): de a 3 en la
+  // compu (de a 4 con muchas) y de a 2 en el celular, y lo que falta para llenar la fila, con carteles «sin precio»
+  const muchas = top.length > 6;
+  const P = paredLlena(top.length, muchas ? 4 : 3);
+  const enPared = libres.slice(0, Math.max(0, P.total - top.length));
+  const sug = qq ? [] : libres.slice(enPared.length, enPared.length + 4);
   const elegir = (n, d) => setSel((s) => (s.n === n && s.d === d ? { n: '', d: '' } : { n, d }));
-  const lista = (ns, d) => ns.map((n, i) => (
+  const lista = (ns, d) => ns.map((n) => (
     <li key={n}>
-      <Fila liga={liga} n={n} f={fila(n)} v={v[n] || 0} on={sel.n === n && sel.d === d} onSel={() => elegir(n, d)} cara={d === 'top' && i === 0 && top.length > 1} info={d === 'sug'} />
+      <Fila liga={liga} n={n} f={fila(n)} v={v[n] || 0} on={sel.n === n && sel.d === d} onSel={() => elegir(n, d)} info={d === 'sug'} />
       {sel.n === n && sel.d === d ? <Panel liga={liga} n={n} f={fila(n)} dc={dc} /> : null}
     </li>
   ));
@@ -264,51 +284,74 @@ function Cabezas({ liga, dc }) {
     if (ant && ant.clave === clave) { ant.monto += Number(x.monto) || 0; ant.veces += 1; return; }
     cazas.push(Object.assign({}, x, { clave, monto: Number(x.monto) || 0, veces: 1 }));
   });
-  const nombre = (x) => liga.aka(x);
+  // 👉 «Elige a quién»: baja al buscador y lo deja listo para escribir
+  const irBuscar = () => {
+    const el = busca.current;
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => { try { el.focus({ preventScroll: true }); } catch (e) { /* igual */ } }, 350);
+  };
+  const cierra = falta(liga, T.fin);
+  const pared = [...top.map((n) => [n, false]), ...enPared.map((x) => [x.n, true])];
   return (
-    <section data-tuto="tn-precio" className="sec tn-sec" id="tn-cabeza" aria-labelledby="tn-cab-t">
-      <div className="sec-t"><h2 id="tn-cab-t">Precio por cabeza</h2>
-        <span className="tn-cierra">{falta(liga, T.fin) ? 'CIERRA EN ' + falta(liga, T.fin) : 'CERRADA'}<small>{liga.dia(T.fin)}</small></span></div>
-      <ol className="tn-pasos">
-        <li><b>1</b><span>Pones Puntos de Tienda sobre un rapero de la temporada.</span></li>
-        <li><b>2</b><span>El primero que le gana en un evento de la Liga se los lleva, <b>y lo mismo suma a su Temporada</b>.</span></li>
-        <li><b>3</b><span>Si nadie lo caza en la semana, vuelven a quien los puso. Una cabeza vale como mucho <b>{num(T.tope)}</b>, y nadie ve quién puso.</span></li>
-      </ol>
-      {top.length ? (
-        <div className="tn-buscados-w">
-          <h3 className="tn-h">Las cabezas de esta semana<small>{top.length}</small></h3>
-          <ul className="tn-buscados">
-            {top.map((n, i) => <li key={n}><Cartel liga={liga} n={n} f={fila(n)} v={v[n] || 0} on={sel.n === n && sel.d === 'top'} onSel={() => elegir(n, 'top')} primero={i === 0 && top.length > 1} /></li>)}
-          </ul>
-          {sel.d === 'top' && sel.n && top.includes(sel.n) ? <Panel liga={liga} n={sel.n} f={fila(sel.n)} dc={dc} /> : null}
+    <section data-tuto="tn-precio" className="sec tn-sec tn-pp" id="tn-cabeza" aria-labelledby="tn-cab-t">
+      {/* 🏷️ «PONLE PRECIO» (02/12/2026, Dlx: «necesita otro nombre, choca con el Most Wanted… y promociónalo más»). Era
+          «Precio por cabeza», y en la Liga «Se busca» ya es el Most Wanted. Cambia sólo lo que se lee: las claves, el
+          `#tn-cabeza` y la ruta siguen iguales, así los links de antes llegan acá */}
+      <div className={'tn-pp-top' + (muchas ? ' muchas' : '')}>
+        <div className="tn-pp-intro">
+          <div className="sec-t"><h2 id="tn-cab-t">Ponle precio</h2>
+            <span className="tn-cierra">{cierra ? 'CIERRA EN ' + cierra : 'CERRADA'}<small>{liga.dia(T.fin)}</small></span></div>
+          <p className="tn-pp-lead">Elige a un rapero y pon Puntos de Tienda sobre él. <b>El primero que le gane en un evento de la Liga se los lleva</b>, y lo mismo suma a su Temporada.</p>
+          <ol className="tn-pasos">
+            <li><b>1</b><span>Eliges a quién y cuánto: desde <b>{num(T.min)}</b> Puntos de Tienda.</span></li>
+            <li><b>2</b><span>Sale en la pared con su recompensa, y todos saben que ganarle paga.</span></li>
+            <li><b>3</b><span>Si nadie le gana en la semana, tus Puntos vuelven a ti. Una cabeza vale como mucho <b>{num(T.tope)}</b>, y nadie ve quién puso.</span></li>
+          </ol>
+          <div className="tn-pp-cta">
+            <button type="button" className="btn negro tn-pp-b" onClick={irBuscar}>Elige a quién</button>
+            <small>{top.length ? (top.length === 1 ? 'Una recompensa' : top.length + ' recompensas') + ' esta semana' : 'Esta semana nadie tiene precio todavía: el primero puede ser el tuyo'}</small>
+          </div>
         </div>
-      ) : null}
+        {pared.length ? (
+          <div className="tn-pp-muro">
+            <h3 className="tn-h">{top.length ? 'Las recompensas de esta semana' : 'Los primeros del ranking, sin precio'}{top.length ? <small>{top.length}</small> : null}</h3>
+            <ul className={'tn-buscados' + (muchas ? ' de4' : '')}>
+              {pared.map(([n, libre], i) => (
+                // lo que no entra en una fila llena del celular o de la compu, no va ahí
+                <li key={n} className={i >= P.pc ? 'solo-cel' : i >= P.cel ? 'solo-pc' : undefined}>
+                  <Cartel liga={liga} n={n} f={fila(n)} v={v[n] || 0} on={sel.n === n && sel.d === 'muro'} onSel={() => elegir(n, 'muro')}
+                    primero={!libre && i === 0 && top.length > 1} libre={libre} />
+                </li>
+              ))}
+            </ul>
+            {sel.d === 'muro' && sel.n && pared.some(([n]) => n === sel.n) ? <Panel liga={liga} n={sel.n} f={fila(sel.n)} dc={dc} />
+              : <p className="tn-pp-pista">Toca un cartel para ponerle precio o subirle la recompensa.</p>}
+          </div>
+        ) : null}
+      </div>
       <div className={'tn-dos' + (cazas.length ? ' con-cobros' : '')}>
         <div>
-          <h3 className="tn-h">Ponerle precio a alguien</h3>
-          {!top.length ? <p className="tn-nota">Esta semana todavía nadie tiene precio: el primero puede ser el tuyo.</p> : null}
-          <input type="search" className="tn-busca" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Busca a quién"
+          <h3 className="tn-h">Busca a quién ponerle precio</h3>
+          <input ref={busca} type="search" className="tn-busca" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cualquiera de la temporada"
             aria-label="Buscar un rapero para ponerle precio" enterKeyHint="search" />
           {qq ? (res.length ? <ul className="tn-lista">{lista(res.map((x) => x.n), 'res')}</ul>
             : <p className="tn-nota">{fueraListo ? 'No hay nadie con ese nombre en la temporada.' : 'Buscando…'}</p>)
-            : sug.length ? <><small className="tn-sug">Los primeros del ranking sin precio</small><ul className="tn-lista">{lista(sug.map((x) => x.n), 'sug')}</ul></> : null}
+            : sug.length ? <><small className="tn-sug">Otros del ranking sin precio</small><ul className="tn-lista">{lista(sug.map((x) => x.n), 'sug')}</ul></> : null}
         </div>
       {cazas.length ? (
         <div className="tn-cobros">
-          <h3 className="tn-h">Cobrado</h3>
+          <h3 className="tn-h">Recompensas cobradas</h3>
           <ul className="tn-libro">
-            {cazas.map((x, i) => {
-              const f = liga.quien(x.cabeza);
-              return (
-                <li key={i}>
-                  <span className="tn-libro-c">{x.por.slice(0, 2).map((y) => { const g = liga.quien(y[0]); return <Cara key={y[0]} liga={liga} k={g ? g.k : ''} nombre={y[0]} cls="tn-lc" />; })}</span>
-                  {/* 🪪 con su perfil (17/11/2026): las caras de quienes cobraron ya están a la izquierda; la de la cabeza, en el texto */}
-                  <span className="tn-libro-t"><span><b><Algunos liga={liga} nombres={x.por.map((y) => y[0])} cara={false} /></b>{x.por.length > 1 ? ' le ganaron a ' : ' le ganó a '}
-                    <b><Alguien liga={liga} nombre={x.cabeza} /></b>{x.veces > 1 ? ' ×' + x.veces : ''}</span><small>{limpio(x.ev)}{x.t ? ' · ' + liga.cuando(x.t) : ''}</small></span>
-                  <b className="tn-mas">+{num(x.monto)}{x.por.length > 1 ? <small> entre {x.por.length}</small> : null}</b>
-                </li>
-              );
-            })}
+            {cazas.map((x, i) => (
+              <li key={i}>
+                <span className="tn-libro-c">{x.por.slice(0, 2).map((y) => { const g = liga.quien(y[0]); return <Cara key={y[0]} liga={liga} k={g ? g.k : ''} nombre={y[0]} cls="tn-lc" />; })}</span>
+                {/* 🪪 con su perfil (17/11/2026): las caras de quienes cobraron ya están a la izquierda; la de la cabeza, en el texto */}
+                <span className="tn-libro-t"><span><b><Algunos liga={liga} nombres={x.por.map((y) => y[0])} cara={false} /></b>{x.por.length > 1 ? ' le ganaron a ' : ' le ganó a '}
+                  <b><Alguien liga={liga} nombre={x.cabeza} /></b>{x.veces > 1 ? ' ×' + x.veces : ''}</span><small>{limpio(x.ev)}{x.t ? ' · ' + liga.cuando(x.t) : ''}</small></span>
+                <b className="tn-mas">+{num(x.monto)}{x.por.length > 1 ? <small> entre {x.por.length}</small> : null}</b>
+              </li>
+            ))}
           </ul>
         </div>
       ) : null}
@@ -339,11 +382,34 @@ function TuPromo({ liga, dc }) {
       : e.error === 'vencida' ? 'Ya salió de la página.' : e.error === 'no_es_tuya' ? 'Esta promo no es tuya.'
         : e.error === 'todavia' ? 'La tienda todavía no está lista: prueba en un rato.' : e.error ? 'No pude alargarla. Prueba de nuevo.' : '');
   const dia = (ms) => liga.dia(new Date(ms).toISOString()).replace(/ · .*$/, '');
+  // 📣 LAS PROMOS DE AHORA, DE EJEMPLO (02/12/2026, Dlx: «Tu promo: promociónalo más»). Quien no sabe qué es una promo la
+  // entiende viendo tres: las que están en la página ahora (las de otros), con su miniatura y de quién son. Sin ninguna,
+  // no va (sin dato no hay pieza)
+  const vivas = (liga.muro || []).filter((it) => it.tipo === 'promo' && it.hasta && utc(it.hasta) > liga.ahora && !(yo && (it.ks || []).includes(yo)));
+  const ejemplos = vivas.slice().sort((a, b) => (b.img || b.vid ? 1 : 0) - (a.img || a.vid ? 1 : 0)).slice(0, 3);
+  const deQuien = (it) => (it.quien || []).map(limpio).filter(Boolean).join(' y ') || limpio(it.tit || '');
   return (
     <section className="sec tn-sec" id="tn-promo" aria-labelledby="tn-promo-t">
       <div className="sec-t"><h2 id="tn-promo-t">Tu promo, una semana más</h2></div>
-      <p className="tn-nota">Cada promo está <b>una semana</b> en la página —en Publicaciones, tu perfil y el círculo de las historias—.
-        Si es tuya, la alargas <b>una semana más por {num(PROMO_SEMANA)} Puntos de Tienda</b>, y de nuevo cuando vuelva a vencer.</p>
+      {/* sin rayas largas: lo de adentro de «—…—» va entre comas (es texto público) */}
+      <p className="tn-nota">Comparte tu tema o tu video en el canal de promoción de tu servidor y sale <b>gratis una semana</b> en la página.
+        Si es tuya, la alargas <b>una semana más por {num(PROMO_SEMANA)} Puntos de Tienda</b>, y de nuevo cada vez que vuelva a vencer.</p>
+      <ul className="tn-promo-donde" aria-label="Dónde sale tu promo">
+        <li><Ico n="publicaciones" t={16} />Publicaciones</li>
+        <li><Ico n="perfil" t={16} />Tu perfil</li>
+        <li><Ico n="reels" t={16} />Las historias</li>
+      </ul>
+      {ejemplos.length ? (
+        <div className="tn-promo-ej">
+          <span className="tn-promo-ej-t"><small>En la página ahora · {vivas.length === 1 ? '1 promo' : vivas.length + ' promos'}</small>
+            <a className="tn-a" href="#/publicaciones">Ver las promos <Ico n="flecha" t={14} /></a></span>
+          <ul>{ejemplos.map((it) => (
+            <li key={it.id}><a href="#/publicaciones" aria-label={'Promo de ' + deQuien(it) + ', en Publicaciones'}>
+              {it.img ? <img alt="" src={it.img} loading="lazy" /> : <span className="tn-promo-sin" aria-hidden="true">▶</span>}
+              <span>{deQuien(it)}</span></a></li>
+          ))}</ul>
+        </div>
+      ) : null}
       {!dc ? <p className="tn-nota fuerte">Entra con Discord para ver las tuyas.
         <button type="button" className="btn verde chico" onClick={() => { if (typeof window.pedirBilletera === 'function') window.pedirBilletera(true); }}>Entrar con Discord</button></p>
         : !xs.length ? <p className="tn-nota fuerte">Ahora no tienes ninguna en la página: comparte tu tema o tu video en el canal de promoción de tu servidor y aparece acá.</p>

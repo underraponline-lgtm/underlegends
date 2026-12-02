@@ -363,8 +363,35 @@ function Talonario({ liga, R }) {
   );
 }
 
+// 🪜 EL CAMINO DE CADA INVITADO (02/12/2026, Dlx: «mostrar los pasos que puedo seguir por cada invitado… "llegó con tu link
+// y se verificó, le falta llegar al Pase nivel 1 para que cuente", "le falta verificarse"… más visual, un progreso por
+// invitado»). Cada uno con su camino de pasos —llegó, se verificó, nivel 1 del Pase (con su XP), cuenta y, si existe el
+// premio del padrino, su primer evento— y, debajo, qué le falta y qué puedes hacer tú. Con lo que ya manda `refMio()`:
+// `v` (verificado), `xp`/`meta`, `cumple`; el primer evento sale de /api/perfiles (los eventos en que compitió)
+function caminoDe(x, R, P) {
+  const sabe = typeof x.v === 'boolean';
+  const meta = x.meta || 0;
+  const xp = Math.min(x.xp || 0, meta || Infinity);
+  const jugo = !!(x.cumple && x.k && P && P.p && P.p[x.k] && (P.p[x.k].ev || []).length);
+  // cada paso: [clave, nombre, estado ('si' | 'ahora' | 'no' | 'nose'), lo de abajo]
+  const v = x.cumple || x.v === true;
+  const nivel = x.cumple || (x.v && meta && xp >= meta);
+  const pasos = [
+    ['llego', 'Llegó con tu link', 'si', ''],
+    ['verif', v ? 'Se verificó' : 'Verificarse', v ? 'si' : sabe ? 'ahora' : 'nose', ''],
+    ['nivel', 'Nivel 1 del Pase', nivel ? 'si' : v ? 'ahora' : 'no', x.v && !x.cumple && meta ? num(xp) + ' / ' + num(meta) + ' XP' : ''],
+    ['cuenta', 'Cuenta para ti', x.cumple ? 'si' : nivel ? 'ahora' : 'no', R && R.pdt ? '+' + num(R.pdt) + ' Puntos' : ''],
+  ];
+  if (R && R.jugo) pasos.push(['jugo', 'Su primer evento', jugo ? 'si' : x.cumple ? 'ahora' : 'no', '+' + num(R.jugo) + ' y un Drop']);
+  return { pasos, sabe, meta, xp, jugo };
+}
+
+// lo que dice la etiqueta de arriba a la derecha, según el paso que sigue
+const AHORA = { verif: 'Falta verificarse', nivel: 'Falta el nivel 1', cuenta: 'Cuenta en un momento', jugo: 'Falta su primer evento' };
+
 function Invitados({ liga, R }) {
   const [copiado, setCopiado] = useState(false);
+  const P = usePerfiles();
   const xs = (R && R.lista) || [];
   if (!xs.length) return null;
   const ya = xs.filter((x) => x.cumple), pend = xs.filter((x) => !x.cumple);
@@ -376,60 +403,61 @@ function Invitados({ liga, R }) {
   const copiar = async () => {
     try { await navigator.clipboard.writeText(texto); setCopiado(true); setTimeout(() => setCopiado(false), 1800); } catch (e) { setCopiado(false); }
   };
+  const verificados = xs.filter((x) => x.cumple || x.v === true).length;
+  // los que esperan algo, primero (los que ya cuentan, abajo); dentro de cada grupo, como vienen (lo más nuevo arriba)
+  const orden = [...pend, ...ya];
+  const tarjeta = (x, i) => {
+    const conNombre = x.k && (x.cumple || x.v);
+    const n = conNombre ? nombreK(liga, x.k) : '';
+    const C = caminoDe(x, R, P);
+    const ahora = C.pasos.find((y) => y[2] === 'ahora');
+    // qué le falta, y qué puedes hacer tú (una línea, en palabras)
+    const falta = x.cumple
+      ? (C.jugo || !R.jugo ? 'Ya cuenta: te dio ' + num(R.pdt) + ' Puntos de Tienda y ' + num(R.xp) + ' XP del Pase.'
+        : 'Ya cuenta. Cuando compita en su primer evento te llegan ' + num(R.jugo) + ' Puntos más y un Drop: pásale los eventos de esta semana.')
+      : lleno ? 'Ya completaste tus ' + max + ': los que llegan ahora no suman.'
+        : !C.sabe ? 'Cuenta cuando se verifique y llegue al nivel 1 del Pase (dos Tareas).'
+          : !x.v ? 'Le falta verificarse: con el rol Miembro de DRA. Pásale el recordatorio de abajo. Al verificarse aparece acá con su nombre (puede tardar media hora).'
+            : C.meta && C.xp < C.meta ? 'Se verificó. Le faltan ' + num(C.meta - C.xp) + ' XP para el nivel 1 del Pase: con dos Tareas diarias, o una semanal, llega.'
+              : 'Ya llegó al nivel 1 del Pase: cuenta en un momento.';
+    const cab = (
+      <>
+        {n ? <Cara liga={liga} k={x.k} nombre={n} cls="cara rf-iv-c" lazy /> : <span className="rf-iv-q" aria-hidden="true">?</span>}
+        <span className="rf-iv-t"><b>{n || (x.v ? 'Tu invitado' : 'Alguien')}</b>
+          <small>{x.cumple ? <>Cuenta desde el <time>{diaCrew(x.t)}</time></> : <>Llegó el <time>{diaCrew(x.t)}</time></>}</small></span>
+        <span className={'rf-iv-ok' + (x.cumple ? '' : ' pend')}>{x.cumple ? 'Cuenta · ' + x.n + ' de ' + max : ahora ? AHORA[ahora[0]] : 'En camino'}</span>
+      </>
+    );
+    return (
+      <li key={(x.cumple ? 'c' : 'p') + i} className={'rf-cam' + (x.cumple ? ' ya' : '')}>
+        {x.cumple && x.k ? <a className="rf-cam-cab" href={'#/r/' + encodeURIComponent(x.k)}>{cab}</a> : <div className="rf-cam-cab">{cab}</div>}
+        <ol className="rf-cam-l" aria-label={'El camino de ' + (n || 'tu invitado')}>
+          {C.pasos.map(([k, t, e, d]) => (
+            <li key={k} className={'rf-cam-p ' + e + (k === 'jugo' ? ' extra' : '')}>
+              <span className="rf-cam-o" aria-hidden="true">{e === 'si' ? <Ico n="ok" t={14} /> : e === 'nose' ? '?' : null}</span>
+              <span className="rf-cam-t"><b>{t}</b>{k === 'nivel' && x.v && !x.cumple && C.meta ? (
+                <span className="rf-xp" role="progressbar" aria-label="XP del Pase para el nivel 1" aria-valuemin={0} aria-valuemax={C.meta} aria-valuenow={C.xp}>
+                  <b style={{ width: Math.round((100 * C.xp) / C.meta) + '%' }} />
+                </span>
+              ) : null}{d ? <small>{d}</small> : null}</span>
+              <span className="rf-sr">{e === 'si' ? ' (hecho)' : e === 'ahora' ? ' (es lo que sigue)' : e === 'nose' ? ' (no se sabe todavía)' : ' (falta)'}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="rf-cam-f">{falta}</p>
+      </li>
+    );
+  };
   return (
     <div className="rf-col">
       <h2 className="rf-h2">Tus invitados</h2>
-      <p className="rf-iv-cuenta">{xs.length + (xs.length === 1 ? ' llegó' : ' llegaron') + ' · ' + ya.length + (ya.length === 1 ? ' cuenta' : ' cuentan')}</p>
-      <ul className="rf-iv-l">
-        {ya.map((x, i) => {
-          const n = x.k ? nombreK(liga, x.k) : 'Invitado ' + x.n;
-          const dentro = (
-            <>
-              <Cara liga={liga} k={x.k} nombre={n} cls="cara rf-iv-c" lazy />
-              <span className="rf-iv-t"><b>{n}</b>{x.t ? <small>Cuenta desde el <time>{diaCrew(x.t)}</time></small> : null}</span>
-              <span className="rf-iv-ok">{'Cuenta · ' + x.n + ' de ' + max}</span>
-            </>
-          );
-          return <li key={'c' + i}>{x.k ? <a className="rf-iv" href={'#/r/' + encodeURIComponent(x.k)}>{dentro}</a> : <span className="rf-iv">{dentro}</span>}</li>;
-        })}
-        {/* 🔎 QUÉ LE FALTA A CADA UNO, POR SEPARADO (19/11/2026, Dlx: «la persona que invité me dice que ya se verificó»): decía
-            «le falta verificarse y llegar al nivel 1» a todos por igual. Ahora los tres pasos —llegó, se verificó, nivel 1
-            del Pase— con la XP que lleva, y quién es en cuanto se verifica (antes no es de la Liga: «Alguien») */}
-        {pend.map((x, i) => {
-          const n = x.v && x.k ? nombreK(liga, x.k) : '';
-          // sin `v` es un objeto de antes de este cambio: no sabemos si se verificó, y no hay que decir que no
-          const sabe = typeof x.v === 'boolean';
-          const meta = x.meta || 0;
-          const xp = Math.min(x.xp || 0, meta || Infinity);
-          const falta = x.v && meta ? Math.max(0, meta - (x.xp || 0)) : 0;
-          return (
-            <li key={'p' + i}>
-              <span className="rf-iv rf-iv-p rf-iv-pend">
-                {n ? <Cara liga={liga} k={x.k} nombre={n} cls="cara rf-iv-c" lazy /> : <span className="rf-iv-q" aria-hidden="true">?</span>}
-                <span className="rf-iv-t">
-                  <b>{n || (x.v ? 'Tu invitado' : 'Alguien')}</b>
-                  <small>Llegó el <time>{diaCrew(x.t)}</time></small>
-                  <span className="rf-pasos">
-                    <i className="si">Llegó con tu link</i>
-                    <i className={x.v ? 'si' : ''}>{!sabe ? 'Verificarse' : x.v ? 'Verificado' : 'Falta verificarse'}</i>
-                    <i className={x.v && !falta ? 'si' : ''}>{x.v && meta ? 'Pase: ' + num(xp) + ' de ' + num(meta) + ' XP' : 'Nivel 1 del Pase'}</i>
-                  </span>
-                  {x.v && meta ? (
-                    <span className="rf-xp" role="progressbar" aria-label="XP del Pase para el nivel 1" aria-valuemin={0} aria-valuemax={meta} aria-valuenow={xp}>
-                      <b style={{ width: Math.round((100 * xp) / meta) + '%' }} />
-                    </span>
-                  ) : null}
-                  <small className="rf-falta">{lleno ? 'Ya completaste tus ' + max + ': los que llegan ahora no suman.'
-                    : !sabe ? 'Cuenta cuando se verifique y llegue al nivel 1 del Pase (dos Tareas).'
-                    : !x.v ? 'Cuando se verifique (con el rol Miembro de DRA) aparece acá con su nombre. Puede tardar hasta media hora en verse.'
-                    : falta ? 'Le faltan ' + num(falta) + ' XP del Pase para el nivel 1: con las Tareas diarias o una semanal llega.'
-                      : 'Ya llegó al nivel 1: cuenta en un momento.'}</small>
-                </span>
-              </span>
-            </li>
-          );
-        })}
-      </ul>
+      {/* el embudo, en tres números: cuántos llegaron, cuántos se verificaron y cuántos ya cuentan */}
+      <dl className="rf-emb">
+        <div><dt>Llegaron</dt><dd>{xs.length}</dd></div>
+        <div><dt>Se verificaron</dt><dd>{verificados}</dd></div>
+        <div className="ok"><dt>Cuentan</dt><dd>{ya.length}</dd></div>
+      </dl>
+      <ul className="rf-iv-l">{orden.map(tarjeta)}</ul>
       {pend.length && !lleno ? (
         <div className="rf-rec">
           <b>¿Se trabó alguien? Pásale esto:</b>

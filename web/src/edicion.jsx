@@ -72,7 +72,7 @@ function Tapa({ liga, it, xs, grande = false }) {
   if (t === 'caza' || t === 'precio') {
     return (
       <div className={cls + ' ed-buscado'}><div className="ed-cartel"><Cara liga={liga} k={kDe(liga, it.a)} nombre={it.a} cls="ed-bc" grande />
-        <strong>Se busca</strong><b>+{num(it.pts)}</b><small>{limpio(it.a || '')}{t === 'caza' ? ' · ' + limpio(it.cat || 'Most Wanted') : ' · precio por su cabeza'}</small></div></div>
+        <strong>{t === 'caza' ? 'Se busca' : 'Recompensa'}</strong><b>+{num(it.pts)}</b><small>{limpio(it.a || '')}{t === 'caza' ? ' · ' + limpio(it.cat || 'Most Wanted') : ' · Ponle precio'}</small></div></div>
     );
   }
   if (t === 'tarjeta' && k) return <div className={cls + ' ed-cartas'}><Carta liga={liga} k={k} cual={it.carta} cls="ed-carta" abre={false} /><span className="ed-nueva">Nueva</span></div>;

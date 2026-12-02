@@ -105,7 +105,7 @@ function Precio({ liga, f, esYo, dc }) {
         : dc ? 'Elige cuánto ponerle.' : 'Para poner un precio entras con Discord: toca un monto.';
   return (
     <section className="sec pf-sec pf8-pr">
-      <div className="sec-t"><h2>Precio por su cabeza</h2><a href="#/tienda">Cómo funciona <Ico n="flecha" t={16} /></a></div>
+      <div className="sec-t"><h2>Su recompensa</h2><a href="#/tienda">Cómo funciona <Ico n="flecha" t={16} /></a></div>
       <p className="pf-bajada">El primero que le gane en un evento de la Liga se lleva lo que vale, en Puntos de Tienda y en su Temporada.</p>
       <p className="pf-pr"><b><NombreT k={f.k} n={limpio(f.n)} /></b> vale <span className="pf-pr-v">{num(v)}</span>
         {v < T.tope ? <> · se le pueden poner {num(queda)} más</> : <> · ya vale lo máximo</>}</p>

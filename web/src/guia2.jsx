@@ -241,7 +241,7 @@ const MW_CIFRA = {
   'El Elegido': ['3', 'votos y entra al próximo', '#/publicaciones', 'Votar'],
   'El ×2 votado': ['×2', 'como mínimo, el más votado', '#/publicaciones', 'Votar'],
   'Puntos de Tienda': ['5.000', 'para arrancar', '#/tienda', 'Ir a la Tienda'],
-  'Precio por cabeza': ['1.º', 'que le gane, se los lleva', '#/tienda', 'Poner un precio'],
+  'Ponle precio': ['1.º', 'que le gane, se los lleva', '#/tienda', 'Poner un precio'],
 };
 function MwTienda({ mw }) {
   return (

@@ -833,3 +833,15 @@ button.sx-tier:hover{background:#141416}
   .sx-menu-l button{font-size:14px;padding:4px 8px}
   .cz-elegir-cel .sx-elegir{padding-bottom:10px}
 }
+
+/* 🗂️ la barra, sólo los grupos (02/12/2026, Dlx: «la lista de la izquierda es muy larga»): una fila por grupo, su ícono, su
+   nombre y sus páginas en una línea gris; las páginas siguen como pestañas arriba del papel */
+.cz-lado .sx-nav-gr ul{margin:0;padding:0;border:0;gap:2px}
+.cz-lado .sx-nav-gr button{align-items:center;gap:10px;min-height:48px;padding:6px 10px;white-space:normal}
+.sx-nav-i{flex:none;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--esc-linea);color:var(--esc-tinta)}
+.sx-nav-i svg{width:15px;height:15px}
+.sx-nav-x{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.sx-nav-x b{font:800 14.5px/1.1 Archivo,sans-serif;color:var(--esc-tinta)}
+.sx-nav-x small{font:600 12px/1.2 Archivo,sans-serif;color:var(--esc-gris);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cz-lado .sx-nav-gr button[aria-current="page"] .sx-nav-x b,.cz-lado .sx-nav-gr button[aria-current="page"] .sx-nav-x small{color:#030304}
+.cz-lado .sx-nav-gr button[aria-current="page"] .sx-nav-i{border-color:#030304;color:#030304}

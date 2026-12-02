@@ -1272,7 +1272,7 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
   // tu crew, ropa UL, al último, pero que puedas ir por categorías así como el Inicio»): el índice pegado de las páginas
   // largas (`useIndice`, indice.js). Las ranuras son chips que abren su pestaña del cajón; lo demás baja a su sección
   const chips = [['tz-vitrina', 'Vitrina'], ...CATS.map(([k, n]) => ['tz-prob', n, k]),
-    ...(partes ? [['tz-x-cabezas', 'Precio por cabeza'], ['tz-x-promo', 'Tu promo'], ['tz-x-crew', 'Tu crew'], ['tz-x-ropa', 'Ropa UL']] : []),
+    ...(partes ? [['tz-x-cabezas', 'Ponle precio'], ['tz-x-promo', 'Tu promo'], ['tz-x-crew', 'Tu crew'], ['tz-x-ropa', 'Ropa UL']] : []),
     ['tz-drop', 'Drop del día']]
     .filter(([id]) => ix.hay.includes(id));
   const indice = chips.length > 2 ? (

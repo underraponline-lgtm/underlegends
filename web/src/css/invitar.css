@@ -249,3 +249,49 @@ a.rf-iv:hover{outline:2px solid var(--linea);outline-offset:-2px}
 .rf-xp b{display:block;height:100%;background:var(--rf-vtx);min-width:2px}
 .rf-iv-t small.rf-falta{margin-top:6px;color:var(--tinta);opacity:.8}
 .rf-col .rf-iv-cuenta{margin:-4px 0 0;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+
+/* 🪜 EL CAMINO DE CADA INVITADO (02/12/2026, Dlx: «un progreso por invitado… más visual»): arriba el embudo en tres números;
+   cada invitado una ficha con su camino de pasos unidos por una raya —hecho en el verde de la página, lo que sigue con el
+   aro magenta que late, lo que falta en gris punteado— y debajo, en una línea, qué le falta y qué puedes hacer tú */
+.rf-emb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;border:2px solid var(--linea);border-radius:4px;overflow:hidden}
+.rf-emb div{display:grid;gap:4px;padding:10px 12px;border-left:2px solid var(--linea)}
+.rf-emb div:first-child{border-left:0}
+.rf-emb dt{order:2;font:700 13px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+.rf-emb dd{order:1;margin:0;font:900 30px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.rf-emb .ok{background:var(--rf-palido)}
+.rf-emb .ok dd{color:var(--rf-vtx)}
+.rf-cam{display:grid;gap:12px;padding:12px 14px 14px;border:2px dashed var(--rf-borde);border-radius:4px}
+.rf-cam.ya{border-style:solid;border-color:transparent;background:var(--caja)}
+.rf-cam-cab{display:flex;align-items:center;gap:12px;min-width:0;color:var(--tinta);text-decoration:none}
+a.rf-cam-cab:hover b{text-decoration:underline}
+.rf-iv-ok.pend{background:none;border:1.5px solid #E41373;color:var(--magenta-tx,#B80F5D)}
+.rf-cam-l{--n:4;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin:0;padding:0;list-style:none}
+.rf-cam-l:has(> li:nth-child(5)){--n:5}
+.rf-cam-p{position:relative;display:grid;justify-items:center;align-content:start;gap:6px;padding:0 4px;text-align:center}
+/* la raya que une cada paso con el anterior: llena si el anterior ya está */
+.rf-cam-p + .rf-cam-p::before{content:"";position:absolute;top:12px;right:calc(50% + 15px);left:calc(-50% + 15px);height:3px;background:var(--rf-borde)}
+.rf-cam-p.si + .rf-cam-p::before{background:var(--rf-vtx)}
+.rf-cam-o{position:relative;z-index:1;display:grid;place-items:center;width:26px;height:26px;box-sizing:border-box;border-radius:50%;
+  border:2.5px dashed var(--rf-borde);background:var(--fondo);color:var(--gris);font:900 13px/1 Archivo,sans-serif}
+.rf-cam-p.si .rf-cam-o{border:0;background:var(--rf-vtx);color:var(--fondo)}
+.rf-cam-p.ahora .rf-cam-o{border:3px solid #E41373;animation:rf-cam-late 1.6s var(--eo) infinite}
+.rf-cam-p.extra .rf-cam-o{border-radius:4px}
+.rf-cam-t{display:grid;justify-items:center;gap:3px;min-width:0}
+.rf-cam-t > b{font:800 12.5px/1.15 Archivo,sans-serif;color:var(--gris);text-wrap:balance}
+.rf-cam-p.si .rf-cam-t > b{color:var(--rf-vtx)}
+.rf-cam-p.ahora .rf-cam-t > b{color:var(--tinta)}
+.rf-cam-t small{font:700 12px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--gris)}
+.rf-cam-t .rf-xp{width:100%;max-width:110px;margin-top:2px}
+.rf-cam-f{margin:0;padding:9px 11px;border-left:3px solid #E41373;background:var(--caja);font:500 14px/1.45 Archivo,sans-serif;color:var(--tinta)}
+.rf-cam.ya .rf-cam-f{border-left-color:var(--rf-vtx);background:var(--fondo)}
+.rf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+@keyframes rf-cam-late{0%,100%{box-shadow:0 0 0 0 rgba(228,19,115,.45)}50%{box-shadow:0 0 0 6px rgba(228,19,115,0)}}
+@media (prefers-reduced-motion:reduce){.rf-cam-p.ahora .rf-cam-o{animation:none}}
+.app.calma .rf-cam-p.ahora .rf-cam-o{animation:none}
+@container rf (max-width:420px){
+  .rf-cam-t > b{font-size:11px}
+  .rf-cam-t small{font-size:10.5px}
+  .rf-cam{padding:10px}
+}
+/* con la lista larga, «Así se ve tu link» y «Cómo cuenta» acompañan al bajar (la lista crece con cada invitado) */
+@media (min-width:900px){.rf-dos:not(.solo) > .rf-col:last-child{position:sticky;top:96px;align-self:start}}

@@ -22,23 +22,27 @@ const W = window;
 const leer = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
 
 // las páginas: [id, grupo, nombre, ícono, las partes que junta (las cajas de `Parte`)]
+// 🧭 TÚ ARRIBA, LOS AJUSTES ABAJO (02/12/2026, Dlx: «en Mi cuenta, lo tuyo arriba y la configuración abajo… junta lo de "tú"
+// que está repartido, que no se repita»). Eran «Lo tuyo» (con la app, la privacidad y la ayuda adentro) y «Tú» aparte, y tu
+// perfil salía dos veces («Tu perfil» y «Mi perfil público»). Ahora: Tú (tu cuenta, tu perfil y tus cosas) · Tu gente ·
+// Ajustes (los temas, la app, la privacidad y la ayuda). Tu perfil público es tu cara, arriba del menú
 const PAGINAS = [
-  ['resumen', 'Lo tuyo', 'Tu cuenta', 'yo', []],
+  ['resumen', 'Tú', 'Tu cuenta', 'yo', []],
   ['perfil', 'Tú', 'Tu perfil', 'perfil', ['perfil']],
-  ['temas', 'Tú', 'Tus temas', 'tema', ['apariencia']],
-  ['fondos', 'Tú', 'Tus fondos', 'imagen', ['fondo']],
   ['estilo', 'Tú', 'Tu estilo', 'micro', ['estilo']],
+  ['fondos', 'Tú', 'Tus fondos', 'imagen', ['fondo']],
+  ['temas', 'Ajustes', 'Tus temas', 'tema', ['apariencia']],
   // 👥 TU GENTE, UNA SOLA PÁGINA (18/11/2026, Dlx: «Yes, merge them»). Tu crew, Tu servidor y Siguiendo eran tres
   // páginas cortas al lado de un menú más alto, y debajo quedaba blanco (1.016×528 en Tu crew, medido con sesión a 1333).
   // En el menú siguen las tres (`MENU_GENTE`): cada una abre esta página y baja hasta su caja si no se ve
   ['gente', 'Tu gente', 'Tu gente', 'crews', ['crew', 'servidor', 'siguiendo']],
-  ['app', 'Lo tuyo', 'La app', 'reloj', ['hora', 'avisos', 'accesibilidad', 'instalar']],
-  ['privacidad', 'Lo tuyo', 'Privacidad y datos', 'candado', ['privacidad']],
-  ['ayuda', 'Lo tuyo', 'Ayuda', 'soporte', ['algo-mal', 'introduccion', 'guia', 'novedades', 'legal']],
+  ['app', 'Ajustes', 'La app', 'reloj', ['hora', 'avisos', 'accesibilidad', 'instalar']],
+  ['privacidad', 'Ajustes', 'Privacidad y datos', 'candado', ['privacidad']],
+  ['ayuda', 'Ajustes', 'Soporte y ayuda', 'soporte', ['algo-mal', 'introduccion', 'guia', 'novedades', 'legal']],
 ];
 // los nombres de cada parte cuando van juntas en una página (cada una con su título)
 const NOMBRE_PARTE = { hora: 'Hora y zona', avisos: 'Avisos de eventos', accesibilidad: 'Accesibilidad',
-  instalar: 'Instalar la app', 'algo-mal': 'Algo está mal', introduccion: 'La introducción', guia: 'Guía', novedades: 'Novedades', legal: 'Términos y privacidad',
+  instalar: 'Instalar la app', 'algo-mal': 'Soporte', introduccion: 'La introducción', guia: 'Guía', novedades: 'Novedades', legal: 'Términos y privacidad',
   crew: 'Tu crew', servidor: 'Tu servidor', siguiendo: 'Siguiendo' };
 // las partes que ya traen su título en su caja («Mi crew», «Tu servidor · …», «Sigues a 10»): sin el de la parte encima
 const SIN_TITULO = ['crew', 'servidor', 'siguiendo'];
@@ -160,9 +164,9 @@ function Resumen({ liga, dc }) {
             <p className="cu-d">{crew ? 'Tu crew: ' + limpio(crew.c.nombre) + '.' : 'Todavía no estás en una crew.'} Sigues a {nSigue} {nSigue === 1 ? 'rapero' : 'raperos'}.</p>
             <div className="cu-btns"><a className="btn borde2 chico" href="#/cuenta/crew">Tu crew</a><a className="btn borde2 chico" href="#/cuenta/siguiendo">Siguiendo</a></div>
           </> : <p className="cu-d">Entra con Discord para ver tu crew y a quién sigues.</p>}</section>
-        <section className="cu-caja"><h3>Ayuda</h3>
+        <section className="cu-caja"><h3>Soporte y ayuda</h3>
           <p className="cu-d">Si algo está mal (perdiste tu cuenta, tu país, un video que no es tuyo), o para repasar cómo funciona la Liga.</p>
-          <div className="cu-btns"><a className="btn borde2 chico" href="#/cuenta/algo-mal">Algo está mal</a><a className="btn borde2 chico" href="#/cuenta/guia">Guía</a></div></section>
+          <div className="cu-btns"><a className="btn borde2 chico" href="#/cuenta/algo-mal">Pedir soporte</a><a className="btn borde2 chico" href="#/cuenta/guia">Guía</a></div></section>
       </div>
     </>
   );
@@ -179,6 +183,12 @@ export function EntrarError() {
     return () => W.removeEventListener('lg:cuentaest', f);
   }, []);
   return W.ENTRAR_ERR ? <p className="cu-d" role="alert">{W.ENTRAR_ERR}</p> : null;
+}
+
+/** La cara de arriba del menú: con clave, el link a tu perfil público */
+function Yo({ k, children }) {
+  return k ? <a className="cpc-yo" data-tuto="cu-quien" href={'#/r/' + encodeURIComponent(k)}>{children}</a>
+    : <div className="cpc-yo" data-tuto="cu-quien">{children}</div>;
 }
 
 export function CuentaPC({ liga, dc, parte, tema, onTema, temaSv, onTemaSv, socio, dueno }) {
@@ -220,28 +230,31 @@ export function CuentaPC({ liga, dc, parte, tema, onTema, temaSv, onTemaSv, soci
   const grupos = [
     socio || dueno ? ['Tus paneles', [socio ? ['#/socio', 'servidor', 'Panel del servidor', 'las estadísticas de tus servidores'] : null,
       dueno ? ['#/dashboard', 'tablero', 'Dashboard', 'lo que espera que decidas'] : null].filter(Boolean)] : null,
-    // 🧺 LO TUYO, ARRIBA Y CON TODO (Dlx, 17/11/2026: «tu cuenta y ayuda súbelo a lo tuyo… que no haya cuenta y ayuda,
-    // simplemente sube esos arriba, y tu cuenta encima de inventario»): sin los grupos «Tu cuenta» ni «La app y ayuda»
-    ['Lo tuyo', [['#/cuenta/resumen', 'yo', 'Tu cuenta', '', 'resumen'], ['#/inventario', 'mochila', 'Inventario', 'tus TAGs, marcos y cartas'],
-      ['#/pase', 'pase', 'Pase rapero', 'tu nivel y tus premios'], ['#/tienda', 'tienda', 'Tienda', 'tus Puntos de Tienda'],
-      k ? ['#/r/' + encodeURIComponent(k), 'perfil', 'Mi perfil público', 'lo que ven los demás'] : null,
+    // 🧺 TÚ, ARRIBA Y CON TODO (Dlx, 17/11/2026: «tu cuenta encima de inventario»; 02/12/2026: «lo tuyo arriba, la
+    // configuración abajo»): tu cuenta, tu perfil, tus cosas (Inventario, estilo, fondos) y donde se ganan y se gastan
+    ['Tú', [['#/cuenta/resumen', 'yo', 'Tu cuenta', '', 'resumen'], ['#/cuenta/perfil', 'perfil', 'Tu perfil', 'foto, frase, redes y videos', 'perfil'],
+      ['#/inventario', 'mochila', 'Inventario', 'tus TAGs, marcos y cartas'],
       // ✏️ el cambio de AKA, que se compra en la Tienda (02/12/2026): abre su ficha
-      dc ? ['#/tienda/aka', 'lapiz', 'Cambiar mi AKA', 'tu nombre en toda la Liga'] : null,
-      ...PAGINAS.filter((x) => x[1] === 'Lo tuyo' && x[0] !== 'resumen').map(([id, , n, ico]) => ['#/cuenta/' + id, ico, n, '', id])].filter(Boolean)],
-    ['Tú', PAGINAS.filter((x) => x[1] === 'Tú').map(([id, , n, ico]) => ['#/cuenta/' + id, ico, n, '', id])],
+      ...(dc ? [['#/tienda/aka', 'lapiz', 'Cambiar mi AKA', 'tu nombre en toda la Liga']] : []),
+      ...PAGINAS.filter((x) => x[1] === 'Tú' && x[0] !== 'resumen' && x[0] !== 'perfil').map(([id, , n, ico]) => ['#/cuenta/' + id, ico, n, '', id]),
+      ['#/pase', 'pase', 'Pase rapero', 'tu nivel y tus premios'], ['#/tienda', 'tienda', 'Tienda', 'tus Puntos de Tienda']]],
     ['Tu gente', MENU_GENTE.map(([id, ico, n]) => ['#/cuenta/' + id, ico, n, id === 'crew' && crew ? limpio(crew.c.nombre) : '', id])],
+    ['Ajustes', PAGINAS.filter((x) => x[1] === 'Ajustes').map(([id, , n, ico]) => ['#/cuenta/' + id, ico, n, '', id])],
   ].filter(Boolean);
   // en el menú se marca la que se abrió: en Tu gente, la de las tres que se tocó (la crew si se entró por `#/cuenta/gente`)
   const activo = pag === 'gente' ? (MENU_GENTE.some((x) => x[0] === parte) ? parte : 'crew') : pag;
   return (
     <div className="cpc">
       <aside data-tuto="cu-nav" className="cpc-menu" aria-label="Tu cuenta">
-        <div className="cpc-yo" data-tuto="cu-quien">
+        {/* 🪪 TU PERFIL, ARRIBA DE TODO (02/12/2026, Dlx: «mi perfil arriba de lo tuyo»): tu cara lleva a tu perfil público
+            (era «Mi perfil público», una fila más adentro de «Lo tuyo») */}
+        <Yo k={k} liga={liga} yo={yo} dc={dc}>
           {yo ? <Cara liga={liga} k={yo.k} nombre={yo.n} cls="cpc-cara" /> : dc ? <CaraDc dc={dc} cls="cpc-cara" /> : <span className="cpc-cara"><Ico n="yo" t={22} /></span>}
           <span><b>{limpio(yo ? yo.n : dc ? dc.n : 'Sin entrar')}</b>
             {/* (18/11/2026) «1 día», no «1 días»: el singular, como en el Resumen */}
-            <small>{[yo && yo.pos ? '#' + yo.pos : '', nItems ? 'nivel ' + nItems : '', R && R.racha && R.racha.actual ? R.racha.actual + (R.racha.actual === 1 ? ' día' : ' días') : ''].filter(Boolean).join(' · ') || 'tu cuenta'}</small></span>
-        </div>
+            <small>{[yo && yo.pos ? '#' + yo.pos : '', nItems ? 'nivel ' + nItems : '', R && R.racha && R.racha.actual ? R.racha.actual + (R.racha.actual === 1 ? ' día' : ' días') : ''].filter(Boolean).join(' · ') || 'tu cuenta'}</small>
+            {k ? <em className="cpc-yo-ver">Ver mi perfil público ›</em> : null}</span>
+        </Yo>
         <Buscador />
         {grupos.map(([g, xs]) => {
           const lista = (
@@ -252,7 +265,7 @@ export function CuentaPC({ liga, dc, parte, tema, onTema, temaSv, onTemaSv, soci
           );
           // 🔒 SIN ENTRAR, «TÚ» Y «TU GENTE» PLEGADOS (21/11/2026, la revisión visual G6#14): todo lo de adentro pide entrar,
           // y abiertos estiraban el menú 380 px más abajo que la página. Se abren con un toque (o solos si estás en una)
-          if (!dc && (g === 'Tú' || g === 'Tu gente')) {
+          if (!dc && g === 'Tu gente') {
             return (
               <details className="cpc-g cpc-plega" key={g} open={xs.some((x) => x[4] === activo) || undefined}>
                 <summary className="cpc-gt"><span>{g}</span><small>{xs.length}</small><i aria-hidden="true">›</i></summary>

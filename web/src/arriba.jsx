@@ -187,7 +187,7 @@ export const QUE_ES = {
   '#/crews': 'Arma tu crew o súmate a una, con su tier',
   '#/salon': 'Los campeones, los récords y lo más difícil de la Liga',
   '#/pase': 'Premios por participar en la temporada',
-  '#/tienda': 'Tus Puntos de Tienda, y el precio por cabeza', '#/invitar': 'Tu link de invitación, tu track y tus invitados', '#/socios': 'Los servidores que forman la Liga',
+  '#/tienda': 'Tus Puntos de Tienda, y Ponle precio', '#/invitar': 'Tu link de invitación, tu track y tus invitados', '#/socios': 'Los servidores que forman la Liga',
   '#/guia': 'Cómo funciona todo',
 };
 
@@ -3236,7 +3236,7 @@ export function Instalar() {
       <span className="inst-tx"><b>{tactil || ios ? 'La Liga en tu celular' : 'La Liga como app'}</b>
         <small>{ev ? 'Instálala como app y prende la campana de avisos: te llevas un Tesoro del Dragón.'
           : 'En el iPhone se instala desde Safari. Instálala y prende la campana de avisos: te llevas un Tesoro del Dragón.'}</small></span>
-      {ev ? <button type="button" className="btn verde chico" onClick={instalar}>Instalar</button>
+      {ev ? <button type="button" className="btn verde chico" onClick={instalar}>{tactil || ios ? 'Instalar' : 'Instalar en la PC'}</button>
         // los pasos, con un dibujo por paso, viven en Ajustes (Dlx, 01/10/2026: «sé más específico»)
         : <a className="btn verde chico" href="#/cuenta/instalar">Ver cómo</a>}
       <button type="button" className="btn-ico inst-x" aria-label="No mostrar más" onClick={cerrar}><Ico n="cerrar" t={18} /></button>

@@ -885,7 +885,7 @@ function PrimerizosLista({ P, vuelve, liga, alVuelve }) {
 // 💰 LOS PUNTOS DE TIENDA (25/10/2026, el research: «la economía mínima»). Qué entra y qué sale cada día y de dónde, quién
 // tiene cuánto y lo raro de 24 h, del objeto (`economiaDueno()` de bot/avisos.js). El origen es el principio del id de
 // cada movimiento: lo que no está en la lista se muestra tal cual
-const ORIGEN_PDT = { ap: 'apuestas', precio: 'precios por cabeza', semana: 'premio de la semana', rdia: 'racha diaria', rhito: 'hitos de racha',
+const ORIGEN_PDT = { ap: 'apuestas', precio: 'Ponle precio', semana: 'premio de la semana', rdia: 'racha diaria', rhito: 'hitos de racha',
   bien: 'bienvenida', crew: 'crear una crew', 'crew-nombre': 'nombre de crew', 'crew-logo': 'logo de crew', mw: 'Most Wanted', div: 'divisiones',
   mis: 'misiones', caza: 'cazas', mes: 'MES AWARDS', comp: 'Competencias', promo: 'promos', salon: 'Salón',
   // los que salían con su código (12/11/2026, mirándolo con Dlx): «deb», «promox», «pase»

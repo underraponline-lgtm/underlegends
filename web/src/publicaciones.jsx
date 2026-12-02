@@ -119,9 +119,9 @@ export function Pub({ liga, it, A }) {
     det = num(it.personas) + ' entraron gratis · ' + num(it.boletos) + ' boletos · ' + (it.semilla === 'a-mano' ? 'lo eligió la Liga' : 'semilla ' + String(it.semilla || '').slice(0, 12) + '…');
     acc = <a className="pub-a" href="#/pase">Ver el Pase</a>;
   } else if (it.tipo === 'precio') {
-    cat = 'PRECIO POR SU CABEZA';
+    cat = 'RECOMPENSA COBRADA';
     vis = <Cara liga={liga} k={ks[0] || ''} nombre={q[0] || '?'} cls="cara pub-cara" />;
-    txt = <>{nombres}{q.length > 1 ? ' le ganaron a ' : ' le ganó a '}<b><Alguien liga={liga} nombre={it.a} /></b> y cobra el precio por su cabeza: <b>{num(it.pts)}</b></>;
+    txt = <>{nombres}{q.length > 1 ? ' le ganaron a ' : ' le ganó a '}<b><Alguien liga={liga} nombre={it.a} /></b> y cobra la recompensa que tenía: <b>{num(it.pts)}</b></>;
     det = it.ev ? limpio(it.ev) : '';
   } else if (it.tipo === 'premios') {
     cat = 'PREMIOS DE LA SEMANA';

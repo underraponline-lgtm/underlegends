@@ -18,6 +18,9 @@ import { DUENO } from './liga.js';
 import { useRoles } from './roles.js';
 import { useSocio } from './panelsocio.js';
 import { prendidosMods, tieneMods, useModsEstado } from './mods.js';
+// 🖥️ una compu: mouse como puntero principal y no un iPad (lo mismo que `esCompu()` de instalar.jsx, sin traer esa página)
+const esCompu = () => !!(window.matchMedia && window.matchMedia('(pointer: fine)').matches && window.matchMedia('(hover: hover)').matches)
+  && !(/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
 
 export function YoMenu({ k, dc, nombre, cara, abajo = false, sale = false, onCerrar }) {
   const [nuevos, setNuevos] = useState(0);
@@ -34,6 +37,23 @@ export function YoMenu({ k, dc, nombre, cara, abajo = false, sale = false, onCer
   const prem = esPremium(pub, k);
   const marco = prem ? marcoPremium(pub, k) : '';
   const caja = useRef(null);
+  // 🖥️ «Instalar en la PC» (02/12/2026): sólo donde el navegador avisa que se puede (`beforeinstallprompt`, guardado en
+  // `window.__instalar` por index.html) y en una compu que todavía no la tiene instalada
+  const [inst, setInst] = useState(() => window.__instalar || null);
+  useEffect(() => {
+    const f = () => setInst(window.__instalar || null);
+    window.addEventListener('lg:instalar', f);
+    return () => window.removeEventListener('lg:instalar', f);
+  }, []);
+  const yaApp = !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  const instalarPc = inst && !yaApp && esCompu() ? (e) => {
+    e.preventDefault();
+    const ev = inst;
+    window.__instalar = null;
+    setInst(null);
+    try { ev.prompt(); } catch (err) { /* el navegador no quiso */ }
+    onCerrar();
+  } : null;
   useEffect(() => {
     let vivo = true;
     pasePost('tags-mios', {}).then((d) => { if (vivo && d && d._ok) setNuevos(cuantosNuevos(d)); });
@@ -87,7 +107,6 @@ export function YoMenu({ k, dc, nombre, cara, abajo = false, sale = false, onCer
     // estén en esa lista de opciones, tu cuenta arriba y soporte abajo de todo»)
     ['#/cuenta', 'engranaje', 'Tu cuenta', 'foto, redes, avisos y la app'],
     ['#/inventario', 'mochila', 'Inventario', nuevos ? nuevos + (nuevos === 1 ? ' cosa nueva' : ' cosas nuevas') : 'tus TAGs, marcos y cartas', nuevos > 0],
-    [k ? '#/r/' + encodeURIComponent(k) : '#/cuenta/perfil', 'perfil', 'Mi perfil', 'lo que ven los demás'],
     // 🛍️ la Tienda vive acá desde que salió del menú de arriba (Dlx, 12/11/2026: «Tienda me gusta en tu cuenta… ahí nos
     // ahorramos un espacio»): es donde se gastan tus Puntos
     ['#/tienda', 'tienda', 'Tienda', 'marcos, efectos y fondos con tus Puntos'],
@@ -95,11 +114,12 @@ export function YoMenu({ k, dc, nombre, cara, abajo = false, sale = false, onCer
     ['#/pase', prem ? 'sello' : 'pase', 'Pase rapero', prem ? 'Premium' + (marco ? ' · marco ' + marco : '') + ' · +' + boostPremium(pub) + ' % de XP' : 'tu nivel y tus premios'],
     // 🎁 Invita y gana (17/11/2026): también acá, porque en pantallas angostas el regalo de arriba no entra
     ['#/invitar', 'regalo', 'Invita y gana', 'tu link y tus invitados'],
+    instalarPc ? ['#/cuenta/instalar', 'instalar', 'Instalar en la PC', 'la Liga en su propia ventana', false, instalarPc] : null,
     ['#/cuenta/algo-mal', 'soporte', 'Soporte', 'perdí mi cuenta, mi país, algo está mal'],
-  ];
-  const fila = ([h, ic, n, d, nuevo]) => (
+  ].filter(Boolean);
+  const fila = ([h, ic, n, d, nuevo, fn]) => (
     <li key={h + n}>
-      <a href={h} role="menuitem" className={'nt-f' + (nuevo ? ' nueva' : '')} onClick={onCerrar}>
+      <a href={h} role="menuitem" className={'nt-f' + (nuevo ? ' nueva' : '')} onClick={fn || onCerrar}>
         <span className="nt-cara"><span className="nt-c nt-ico" aria-hidden="true">{ic === 'sello' ? <SelloPremium t={20} /> : <Ico n={ic} t={20} />}</span></span>
         <span className="nt-t"><b>{n}</b><small className={nuevo ? 'nv' : ''}>{d}</small></span>
         <span className="nt-hora" aria-hidden="true">›</span>
@@ -108,9 +128,14 @@ export function YoMenu({ k, dc, nombre, cara, abajo = false, sale = false, onCer
   );
   return (
     <div className={'yo-menu' + (abajo ? ' abajo' : '') + (sale ? ' sale' : '')} ref={caja} role="menu" aria-label="Lo tuyo">
+      {/* 🪪 TU PERFIL, ARRIBA DE «LO TUYO» (02/12/2026, Dlx: «mi perfil debería estar arriba de lo tuyo»): tu cara y tu
+          nombre son la puerta a tu perfil (era una fila más, la tercera de la lista) */}
       <div className="nt-h">
-        {cara ? <span className="yo-menu-cara" aria-hidden="true">{cara}</span> : null}
-        <h2>{nombre || 'Lo tuyo'}</h2>
+        <a className="ym-yo" role="menuitem" href={k ? '#/r/' + encodeURIComponent(k) : '#/cuenta/perfil'} onClick={onCerrar}>
+          {cara ? <span className="yo-menu-cara" aria-hidden="true">{cara}</span> : null}
+          <span className="ym-yo-t"><h2>{nombre || 'Lo tuyo'}</h2><small>{k ? 'Ver mi perfil · lo que ven los demás' : 'Tu perfil'}</small></span>
+          <span className="nt-hora" aria-hidden="true">›</span>
+        </a>
         <button type="button" className="nt-ib" aria-label="Cerrar" onClick={onCerrar}><Ico n="cerrar" t={16} /></button>
       </div>
       <div className="nt-cuerpo">

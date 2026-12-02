@@ -215,9 +215,9 @@ function contenido(liga, it, pub) {
     c.det = num(it.personas) + ' entraron gratis · ' + num(it.boletos) + ' boletos · ' + (it.semilla === 'a-mano' ? 'lo eligió la Liga' : 'semilla ' + String(it.semilla || '').slice(0, 12) + '…');
     c.acc = <a className="pb-a" href="#/pase">Ver el Pase</a>;
   } else if (it.tipo === 'precio') {
-    c.cat = 'Precio por su cabeza';
+    c.cat = 'Recompensa cobrada';
     c.vis = cara;
-    c.txt = <>Le gané a <b><Alguien liga={liga} nombre={it.a} /></b>{otros} y {q.length > 1 ? 'cobramos' : 'cobro'} el precio por su cabeza: <b>{num(it.pts)}</b></>;
+    c.txt = <>Le gané a <b><Alguien liga={liga} nombre={it.a} /></b>{otros} y {q.length > 1 ? 'cobramos' : 'cobro'} la recompensa que tenía: <b>{num(it.pts)}</b></>;
     c.det = it.ev ? nombreEv(it.ev, it.ll) : '';
   } else if (it.tipo === 'premios') {
     c.cat = 'Premios de la semana';

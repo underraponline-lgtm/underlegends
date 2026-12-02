@@ -973,6 +973,7 @@ function Servidor({ liga, x, svs, onSel, t, permisos, v2 }) {
   // 📱 el menú del panel nuevo en el celular (y debajo de 1200 px, donde no hay barra): cerrado, una fila con dónde estás
   const [menu, setMenu] = useState(false);
   const [nav, setNav] = useState('hoy');
+  const ultimaDe = useRef({});
   const [quieto, setQuieto] = useState(false);
   useEffect(() => { const k = setTimeout(() => setQuieto(true), 1600); return () => clearTimeout(k); }, []);
   const raiz = useRef(null);
@@ -1097,6 +1098,8 @@ function Servidor({ liga, x, svs, onSel, t, permisos, v2 }) {
   const tabV = v2 && !PAGS.some(([, , ps]) => ps.some(([k]) => k === tab)) ? 'agenda' : tab;
   const actual = nav === 'hoy' ? 'hoy' : tabV;
   const grupoDe = PAGS.find(([, , ps]) => ps.some(([k]) => k === tabV)) || null;
+  // la última página que se abrió de cada grupo: a ésa vuelve la barra
+  if (grupoDe && nav !== 'hoy') ultimaDe.current[grupoDe[0]] = tabV;
   const cuentaDe = (k) => (k === 'cola' && preg.length && p_('final') ? <span className="cz-cuenta">{preg.length}</span> : null);
   const hechos = (filas || []).length - faltan.length;
   const emb = <div className="cz-emb"><span className="cz-logo">{logo ? <img alt="" src={logo} /> : <b>{siglaDe(x.sv)}</b>}</span><span><b>{limpio(x.nombre || siglaDe(x.sv))}</b><small>{m.miembros ? num(m.miembros) + ' miembros' : siglaDe(x.sv)}</small></span></div>;
@@ -1108,14 +1111,19 @@ function Servidor({ liga, x, svs, onSel, t, permisos, v2 }) {
           {emb}
           {svs.length > 1 ? (v2 ? <Elegir2 liga={liga} svs={svs} sel={x.sv} onSel={onSel} /> : <Elegir liga={liga} svs={svs} sel={x.sv} onSel={onSel} />) : null}
           {v2 ? (
-            <nav aria-label="Tu panel" className="sx-nav">{PAGS.map(([g, ico, ps]) => (
-              <div key={g} className="sx-nav-g">
-                <p className="sx-nav-t">{ICO_CZ[ico]}{g}</p>
-                <ul>{ps.map(([k, tt]) => (
-                  <li key={k}><button type="button" aria-current={actual === k ? 'page' : undefined} onClick={() => ir(k)}>{tt}{cuentaDe(k)}</button></li>
-                ))}</ul>
-              </div>
-            ))}</nav>
+            // 🗂️ LA BARRA, SÓLO LOS GRUPOS (02/12/2026, Dlx: «la lista de la izquierda es muy larga»). Eran 7 títulos y 20
+            // páginas colgadas; ahora una fila por grupo, con sus páginas dichas en una línea gris, y adentro del papel las del
+            // grupo siguen como pestañas (`sx-pes`). Tocar un grupo vuelve a la última página que abriste de él
+            <nav aria-label="Tu panel" className="sx-nav sx-nav-gr"><ul>{PAGS.map(([g, ico, ps]) => {
+              const on = actual === 'hoy' ? ps.some(([k]) => k === 'hoy') : !!(grupoDe && grupoDe[0] === g);
+              const cuenta = ps.map(([k]) => cuentaDe(k)).find(Boolean) || null;
+              const ult = ultimaDe.current[g];
+              return (
+                <li key={g}><button type="button" aria-current={on ? 'page' : undefined} onClick={() => ir(ult && ps.some(([k]) => k === ult) ? ult : ps[0][0])}>
+                  <span className="sx-nav-i" aria-hidden="true">{ICO_CZ[ico]}</span>
+                  <span className="sx-nav-x"><b>{g}</b>{ps.length > 1 ? <small>{ps.map((y) => y[1]).join(' · ')}</small> : null}</span>{cuenta}</button></li>
+              );
+            })}</ul></nav>
           ) : <nav aria-label="Tu panel">{agrupar([['hoy', 'Tu cabina'], ...AREAS]).map(([g, xs]) => (
             <Fragment key={g}>
               <p className="cz-grupo">{g}</p>
@@ -1131,7 +1139,8 @@ function Servidor({ liga, x, svs, onSel, t, permisos, v2 }) {
         </aside></div>
         <div className="cz-principal">
           {/* 🧪 el panel nuevo es una vista de prueba (`?prev=panel2`): que se note, y cómo volver al de hoy */}
-          {v2 ? <p className="sx-prueba">Vista de prueba: el panel nuevo · <a href="?noprev=panel2">ver el de hoy</a></p> : null}
+          {/* (02/12/2026) sin «Vista de prueba · ver el de hoy»: desde el 01/12 el panel nuevo es el de todos (`PANEL2`) y el link
+              ya no volvía a nada */}
           {svs.length > 1 ? <div className="cz-elegir-cel">{v2 ? <Elegir2 liga={liga} svs={svs} sel={x.sv} onSel={onSel} /> : <Elegir liga={liga} svs={svs} sel={x.sv} onSel={onSel} />}</div> : null}
           <section className="cz-esc">
             <i className="cz-deco d1" /><i className="cz-deco d2" />
@@ -2119,7 +2128,7 @@ function FondoVs({ sv, rol, permisos }) {
 // 🏷️ (18/11/2026) y los demás que el muro marca con `sv` (bot/muro.py, ligas.py, mes_awards.py): sin ellos salían crudos
 // («campeon», «caza», «precio», «promo»)
 const MURO_TIPO = { anuncio: 'Anuncio', svlunes: 'Lunes', svsemana: 'La semana', svmeta: 'Meta', svtop: 'Top', svrecord: 'Récord', svnuevo: 'Nuevo', svtier: 'Tier', svchat: 'El chat',
-  campeon: 'Campeón', caza: 'Caza', precio: 'Precio por cabeza', promo: 'Promo', flyer: 'Flyer de liga', ligahito: 'Liga', mesaward: 'MES AWARDS' };
+  campeon: 'Campeón', caza: 'Caza', precio: 'Ponle precio', promo: 'Promo', flyer: 'Flyer de liga', ligahito: 'Liga', mesaward: 'MES AWARDS' };
 // de qué es y de quién, para que dos del mismo evento (las dos cazas de una noche) no salgan idénticas
 const muroDe = (x) => (x.ev ? nombreEv(x.ev, x.ll) : limpio(x.ln || x.tit || ''));
 const muroQuien = (x) => (x.quien || []).map(limpio).filter(Boolean).join(' y ');

@@ -238,6 +238,77 @@ function S4() {
   );
 }
 
+// ── la compu, con Chrome o Edge (02/12/2026, Dlx: «agrega una opción de instalar en la PC») ──────────────────────
+// la ventana del navegador: pestaña, barra de direcciones con el ícono de instalar a la derecha, y la página
+function Ventana({ anillo, menu }) {
+  return (
+    <>
+      <rect className="pi-tel" x="6" y="14" width="148" height="112" rx="7" />
+      <rect className="pi-g" x="14" y="21" width="44" height="8" rx="3" />
+      <rect className="pi-g" x="14" y="34" width="116" height="13" rx="6.5" />
+      <text className="pi-url" style={{ fontSize: 5.4 }} x="20" y="42.6">underlegends.pages.dev</text>
+      {/* el ícono de instalar: una pantalla con una flecha hacia abajo */}
+      <rect className="pi-trazo" x="113" y="37" width="11" height="7.5" rx="1.2" />
+      <path className="pi-trazo" d="M118.5 38.6v3.6m-1.7-1.7 1.7 1.7 1.7-1.7" />
+      {[38, 40.5, 43].map((cy) => <circle key={cy} className="pi-t" cx="142" cy={cy} r="1.1" />)}
+      {anillo ? <circle className="pi-anillo" cx="118.5" cy="40.5" r="10" /> : null}
+      {menu ? <circle className="pi-anillo" cx="142" cy="40.5" r="7" /> : null}
+      <rect x="10" y="52" width="140" height="18" fill="#030304" />
+      <image href={ICONO} x="13" y="54" width="14" height="14" />
+      <rect x="31" y="58" width="40" height="4" fill="#F6F6F6" />
+      {[96, 70, 110, 84].map((w, i) => <rect key={i} className="pi-g" x="14" y={78 + i * 11} width={w} height="5" rx="2.5" />)}
+    </>
+  );
+}
+const SvgPc = ({ children }) => <svg className="pi-svg" viewBox="0 0 160 150" aria-hidden="true">{children}<rect className="pi-g" x="52" y="130" width="56" height="5" rx="2.5" /></svg>;
+function C1() {
+  return <SvgPc><Ventana anillo /></SvgPc>;
+}
+function C2() {
+  return (
+    <SvgPc>
+      <Ventana menu />
+      <rect className="pi-menu" x="66" y="46" width="84" height="74" rx="5" />
+      {[54, 64].map((y) => <rect key={y} className="pi-g" x="74" y={y} width={y === 54 ? 50 : 60} height="4.5" rx="2.2" />)}
+      <text className="pi-tx" style={{ fontSize: 5.6 }} x="74" y="81">Guardar y compartir ›</text>
+      <rect className="pi-caja" x="60" y="86" width="96" height="16" rx="4" />
+      <text className="pi-tx" style={{ fontSize: 5.6 }} x="66" y="96.5">Instalar como aplicación</text>
+      <Anillo x="58" y="84" width="100" height="20" />
+      <rect className="pi-g" x="74" y="109" width="44" height="4.5" rx="2.2" />
+    </SvgPc>
+  );
+}
+function C3() {
+  return (
+    <SvgPc>
+      <Ventana /><rect className="pi-velo" x="6" y="14" width="148" height="112" rx="7" />
+      <rect className="pi-caja" x="70" y="48" width="80" height="62" rx="7" />
+      <text className="pi-tx pi-tit" style={{ fontSize: 7 }} x="78" y="61">¿Instalar app?</text>
+      <Icono x={78} y={67} s={14} />
+      <text className="pi-tx" style={{ fontSize: 6 }} x="96" y="74">Liga Global</text>
+      <text className="pi-tx pi-acc" style={{ fontSize: 6.4 }} x="114" y="101">Instalar</text>
+      <Anillo x="108" y="92" width="38" height="14" />
+    </SvgPc>
+  );
+}
+// la app en su propia ventana, y su ícono en la barra de tareas
+function C4() {
+  return (
+    <svg className="pi-svg" viewBox="0 0 160 150" aria-hidden="true">
+      <rect className="pi-fondo-ini" x="2" y="6" width="156" height="128" rx="6" />
+      <rect className="pi-tel" x="18" y="16" width="124" height="90" rx="6" />
+      <rect x="22" y="20" width="116" height="14" fill="#030304" />
+      <image href={ICONO} x="25" y="22" width="10" height="10" />
+      <rect x="40" y="25" width="34" height="3.5" fill="#F6F6F6" />
+      {[88, 62, 100, 74].map((w, i) => <rect key={i} className="pi-g" x="26" y={42 + i * 13} width={w} height="5" rx="2.5" />)}
+      <rect className="pi-g" x="2" y="118" width="156" height="16" />
+      {[46, 62, 94, 110].map((x) => <rect key={x} className="pi-app" x={x} y="121" width="10" height="10" rx="2.5" />)}
+      <Icono x={77} y={120} s={12} />
+      <Anillo x="72" y="116" width="22" height="20" />
+    </svg>
+  );
+}
+
 const PASOS = {
   android: [
     [A1, <>Abre <b>underlegends.pages.dev</b> en <b>Chrome</b> y toca los <b>tres puntos ⋮</b>, arriba a la derecha.</>],
@@ -252,6 +323,12 @@ const PASOS = {
     [I4, <>Si aparece <b>«Abrir como app web»</b>, déjalo prendido. Toca <b>«Agregar»</b>.</>],
     [Listo, <>Ábrela desde el <b>ícono nuevo</b>: en el iPhone, así es como se pueden activar los avisos de eventos.</>],
   ],
+  pc: [
+    [C1, <>Abre <b>underlegends.pages.dev</b> en <b>Chrome</b> o <b>Edge</b> y toca el ícono de <b>instalar</b> (una pantalla con una flecha), a la derecha de la barra de direcciones.</>],
+    [C2, <>¿No lo ves? En Chrome, menú <b>⋮</b> › <b>«Transmitir, guardar y compartir»</b> › <b>«Instalar página como aplicación»</b>. En Edge, menú <b>…</b> › <b>«Aplicaciones»</b> › <b>«Instalar este sitio como aplicación»</b>.</>],
+    [C3, <>Confirma con <b>«Instalar»</b>.</>],
+    [C4, <>Listo: la Liga se abre en <b>su propia ventana</b> y queda en tu barra de tareas (o en el Dock), como cualquier programa.</>],
+  ],
   samsung: [
     [S1, <>Abre <b>underlegends.pages.dev</b> en <b>Samsung Internet</b> y toca el menú <b>≡</b>, abajo a la derecha.</>],
     [S2, <>Toca <b>«Agregar página a»</b> (el ícono con el <b>+</b>).</>],
@@ -262,8 +339,12 @@ const PASOS = {
 };
 
 //: los nombres de cada pestaña, y cómo se lee cada lista
-const CUALES = [['android', 'Android'], ['samsung', 'Samsung'], ['ios', 'iPhone']];
-const DICE = { android: 'En Android, con Chrome', samsung: 'En un Samsung, con Samsung Internet', ios: 'En el iPhone, con Safari' };
+const CUALES = [['android', 'Android'], ['samsung', 'Samsung'], ['ios', 'iPhone'], ['pc', 'En la PC']];
+const DICE = { android: 'En Android, con Chrome', samsung: 'En un Samsung, con Samsung Internet', ios: 'En el iPhone, con Safari', pc: 'En la compu, con Chrome o Edge' };
+/** 🖥️ ¿Una compu? Con mouse y sin pantalla táctil como puntero principal (un iPad con teclado sigue siendo iPhone/iPad) */
+export function esCompu() {
+  return !esIphone() && !!(W.matchMedia && W.matchMedia('(pointer: fine)').matches && W.matchMedia('(hover: hover)').matches);
+}
 export function esSamsung() {
   return /SamsungBrowser/i.test((W.navigator || {}).userAgent || '');
 }
@@ -274,7 +355,7 @@ export function esIphone() {
 }
 
 export function PasosInstalar() {
-  const [cual, setCual] = useState(() => (esIphone() ? 'ios' : esSamsung() ? 'samsung' : 'android'));
+  const [cual, setCual] = useState(() => (esIphone() ? 'ios' : esSamsung() ? 'samsung' : esCompu() ? 'pc' : 'android'));
   const [ev, setEv] = useState(() => W.__instalar || null);
   useEffect(() => {
     const f = () => setEv(W.__instalar || null);
@@ -291,10 +372,13 @@ export function PasosInstalar() {
   if (app) return <p className="cu-d">Ya la estás usando como app.</p>;
   return (
     <>
+      {/* 🖥️ «INSTALAR EN LA PC» (02/12/2026): donde el navegador avisa que se puede (`beforeinstallprompt`, que index.html
+          guarda en `window.__instalar`: Chrome y Edge, también en la compu), un botón que la instala de una vez. Donde no
+          avisa (Firefox, Safari), los pasos a mano y qué hacer en cada uno */}
       {ev ? (
         <div className="pi-ya">
-          <span><b>Tu teléfono la instala de un toque.</b><small>Si prefieres hacerlo a mano, abajo están los pasos.</small></span>
-          <button type="button" className="btn verde chico" onClick={instalar}>Instalar</button>
+          <span><b>{esCompu() ? 'Tu navegador la instala en la PC de un toque.' : 'Tu teléfono la instala de un toque.'}</b><small>Si prefieres hacerlo a mano, abajo están los pasos.</small></span>
+          <button type="button" className="btn verde chico" onClick={instalar}>{esCompu() ? 'Instalar en la PC' : 'Instalar'}</button>
         </div>
       ) : null}
       <div className="x-seg cu-seg pi-cual" role="group" aria-label="Tu teléfono">
@@ -311,6 +395,7 @@ export function PasosInstalar() {
         ))}
       </ol>
       {cual === 'android' ? <p className="cu-nota">¿Tienes un Samsung y usas Samsung Internet? Mira la pestaña <b>Samsung</b>.</p> : null}
+      {cual === 'pc' ? <p className="cu-nota">¿Safari en una Mac? Menú <b>Archivo</b> › <b>«Agregar al Dock»</b>. En <b>Firefox</b> no se puede instalar: ábrela en Chrome o Edge.</p> : null}
     </>
   );
 }

@@ -283,6 +283,59 @@ export function BotonModsCab({ dc, k }) {
 }
 
 /**
+ * ✎ LA BARRA DE LOS LÁPICES (02/12/2026, Dlx: «los lápices para corregir: que sean mejores y más claros de usar»). Prendidos,
+ * no se sabía que estaban prendidos ni dónde había uno: había que buscar un círculo magenta de 24 px en cada batalla, y
+ * apagarlos pedía abrir Mods. Ahora, mientras están prendidos, una barra abajo dice cuántos hay en esta página, lleva al
+ * siguiente (lo marca un momento) y los apaga ahí mismo. Sin ninguno en la página, dice dónde sí hay.
+ * Lo que cuenta: lo mismo que el panel busca con `lapiz` en `herramientasDe()`.
+ */
+const LAPICES = '.lk-lapiz, .om-b.lapiz, .lp3-mods, .md-qe, .om';
+function raizApp() {
+  const app = document.querySelector('#inicio-nuevo');
+  return app && app.shadowRoot ? app.shadowRoot : document;
+}
+export function BarraLapices({ dc, k }) {
+  const partes = useRuta();
+  const Q = useQuienMod(dc, k, partes[0] === 'sv' ? partes[1] : '');
+  const deLiga = useDeLiga(dc);
+  const M = useModsEstado();
+  const puede = !!dc && (Q.owner || Q.admin || deLiga);
+  const on = puede && !!M.lapices;
+  const [n, setN] = useState(0);
+  const i = useRef(-1);
+  // cuántos hay: la página los dibuja cuando llega lo suyo (una llave, una liga), así que se cuenta de nuevo cada tanto
+  useEffect(() => {
+    if (!on) return undefined;
+    const contar = () => setN(raizApp().querySelectorAll(LAPICES).length);
+    contar();
+    const t = setInterval(contar, 1500);
+    return () => clearInterval(t);
+  }, [on, partes.join('/')]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { i.current = -1; }, [partes.join('/')]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!on) return null;
+  const siguiente = () => {
+    const xs = [...raizApp().querySelectorAll(LAPICES)];
+    if (!xs.length) return;
+    i.current = (i.current + 1) % xs.length;
+    const el = xs[i.current];
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('modt-brilla');
+    setTimeout(() => el.classList.remove('modt-brilla'), 1600);
+    if (el.matches('button') && el.focus) setTimeout(() => { try { el.focus({ preventScroll: true }); } catch (e) { /* igual */ } }, 450);
+  };
+  return (
+    <div className="modt-lap" role="status" aria-live="polite">
+      <span className="modt-lap-ic" aria-hidden="true">✎</span>
+      <span className="modt-lap-t"><b>Lápices prendidos</b>
+        <small>{n ? (n === 1 ? '1 cosa para corregir en ' : n + ' cosas para corregir en ') + dondeEstas(partes) + ': toca el lápiz magenta'
+          : 'En ' + dondeEstas(partes) + ' no hay nada para corregir. Abre una llave, una liga o Publicaciones'}</small></span>
+      {n ? <button type="button" className="modt-lap-b" onClick={siguiente}>{n > 1 ? 'Ir al siguiente' : 'Ir al lápiz'}</button> : null}
+      <button type="button" className="modt-lap-b apagar" onClick={() => ponerMod('lapices', false)}>Apagar</button>
+    </div>
+  );
+}
+
+/**
  * 📱 LA M (sólo en el celular, y sólo donde hay algo para hacer): abajo a la derecha, arriba de la flecha de subir.
  * Mantenerla apretada la esconde (vuelve desde la página Mods).
  */
@@ -313,12 +366,14 @@ export function BotonModsFlot({ dc, k }) {
     window.addEventListener('scroll', pedir, { passive: true });
     return () => { window.removeEventListener('scroll', pedir); if (cuadro) cancelAnimationFrame(cuadro); };
   }, []);
-  if (!hay || !visible || (!xs.length && !prendidosMods(M))) return null;
+  const lapices = <BarraLapices dc={dc} k={k} />;
+  if (!hay || !visible || (!xs.length && !prendidosMods(M))) return lapices;
   const on = prendidosMods(M);
   const apretar = () => { largo.current = setTimeout(() => { largo.current = -1; setAviso(true); }, 650); };
   const soltar = () => { if (largo.current > 0) clearTimeout(largo.current); };
   return (
     <>
+      {lapices}
       <button type="button" className={'modt-b modt-flot' + (on ? ' on' : '') + (fuera && !ab ? ' fuera' : '')} aria-haspopup="dialog" aria-expanded={ab}
         aria-label={'Mods en esta página' + (xs.length ? ': ' + xs.length + (xs.length === 1 ? ' cosa' : ' cosas') : '')}
         onPointerDown={apretar} onPointerUp={soltar} onPointerLeave={soltar} onContextMenu={(e) => e.preventDefault()}
