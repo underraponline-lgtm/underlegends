@@ -263,10 +263,10 @@
    "temporada": "1313dc381037:775cafa61376"
   },
   "Carlosss": {
-   "competitivo": "aea6a0afc81c:c17e72b5a3e0",
+   "competitivo": "dff15b0c17b5:c17e72b5a3e0",
    "pais": "8c7ffe6677a3:041084b8779f",
    "servidor": "6226adf2f645:1c2630476696:132451",
-   "temporada": "03813d10fa62:775cafa61376"
+   "temporada": "fd82ee934d1d:775cafa61376"
   },
   "Catarsis": {
    "competitivo": "5c6f4f6b60ec:c17e72b5a3e0",
@@ -1150,7 +1150,7 @@
    "competitivo": "1b2cd5527a3c:c17e72b5a3e0",
    "pais": "3fb3765f62ad:041084b8779f",
    "servidor": "fe16fd3f729d:1c2630476696:132451",
-   "temporada": "1412d4c2ab25:775cafa61376"
+   "temporada": "ad1c066eb515:775cafa61376"
   },
   "MD": {},
   "METORITO": {},
@@ -1268,10 +1268,10 @@
    "temporada": "a8574c5b5820:775cafa61376"
   },
   "Mito": {
-   "competitivo": "a0c16e442d9c:c17e72b5a3e0",
+   "competitivo": "1da62d8eb956:c17e72b5a3e0",
    "pais": "ec5cc7d61bb3:041084b8779f",
    "servidor": "a487ed4ed78a:1c2630476696:6203c7",
-   "temporada": "bab3e544c892:775cafa61376"
+   "temporada": "c18daa1aff44:775cafa61376"
   },
   "Mknoli": {
    "servidor": "0995b01c57e5:1c2630476696:1b952d"
@@ -1423,10 +1423,10 @@
    "temporada": "f9783215876b:775cafa61376"
   },
   "OG": {
-   "competitivo": "fb74f1fe95d4:c17e72b5a3e0",
-   "pais": "b9b9d80f673c:041084b8779f",
-   "servidor": "26082947e8a8:1c2630476696:35630e",
-   "temporada": "2b15d0c2be98:775cafa61376"
+   "competitivo": "6aaf07458188:c17e72b5a3e0",
+   "pais": "878a83adcff9:041084b8779f",
+   "servidor": "90a2e3c48f41:1c2630476696:35630e",
+   "temporada": "780a8ac3ae69:775cafa61376"
   },
   "OKAM": {
    "competitivo": "1f5dbb899705:c17e72b5a3e0",
@@ -2275,5 +2275,5 @@
    "servidor": "7f8885a35a6d:1c2630476696:71cf5a"
   }
  },
- "cuando": "2026-12-02T02:36:00+00:00"
+ "cuando": "2026-12-02T02:52:28+00:00"
 }
