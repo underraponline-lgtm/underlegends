@@ -2762,5 +2762,38 @@
   "sv": "FFA",
   "t_pregunta": "2026-12-01T01:24:28+00:00"
  },
+ "1577424591503237152": {
+  "autor": "1533933094673973260",
+  "canal": "1558623675224293536",
+  "canal_pregunta": "",
+  "cuando": "2026-12-01T20:42:09.746000+00:00",
+  "donde": "",
+  "evento": "Crisz vsMi lidel",
+  "fecha": "01/12",
+  "llave": "1577424591503237152",
+  "pregunta": "",
+  "preguntada": "2026-12-01 7:24 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪",
+     "mi lidel"
+    ],
+    "ronda": "FINAL"
+   },
+   {
+    "lados": [
+     "Sin límites 🇵🇪",
+     "Vice 🇨🇷"
+    ],
+    "ronda": "CUARTOS"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": true,
+  "staff_probado": true,
+  "sv": "WOF",
+  "t_pregunta": ""
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }
