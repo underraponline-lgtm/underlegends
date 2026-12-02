@@ -4806,13 +4806,6 @@
      0,
      0
     ],
-    "TheOg": [
-     0,
-     0,
-     16,
-     0,
-     0
-    ],
     "Tmax Turbo [PN]": [
      0,
      0,
@@ -9789,7 +9782,7 @@
     ],
     "OG": [
      0,
-     0,
+     1,
      1,
      0,
      0
@@ -10119,13 +10112,6 @@
     "Thaniel": [
      0,
      0,
-     0,
-     0,
-     0
-    ],
-    "TheOg": [
-     0,
-     1,
      0,
      0,
      0
@@ -11214,7 +11200,7 @@
     ],
     "MCO": [
      1,
-     0,
+     1,
      1,
      0,
      0
@@ -11639,13 +11625,6 @@
      0,
      0
     ],
-    "TheOg": [
-     0,
-     0,
-     8,
-     0,
-     0
-    ],
     "Tmax Turbo [PN]": [
      0,
      0,
@@ -11968,7 +11947,7 @@
     "Lalox": 600,
     "LitKunai": 300,
     "Lord Viruzz": 300,
-    "MCO": 1300,
+    "MCO": 2900,
     "Majiztral": 1600,
     "Makmah": 300,
     "Mark98": 1600,
@@ -12609,8 +12588,8 @@
       5
      ],
      "s": [
-      "FFA",
-      "CH"
+      "CH",
+      "FFA"
      ]
     },
     "ONZASS": {
@@ -14649,15 +14628,15 @@
      0
     ],
     "OG": [
-     "BNA",
+     "MCO",
      "revancha",
      [
-      667,
-      "FFA",
+      674,
+      "CH",
       "21/11",
       "cuartos"
      ],
-     0
+     1
     ],
     "OKAM": [
      "AbrahamH",
@@ -15112,17 +15091,6 @@
      null,
      0
     ],
-    "TheOg": [
-     "MCO",
-     "revancha",
-     [
-      674,
-      "CH",
-      "21/11",
-      "cuartos"
-     ],
-     0
-    ],
     "Tmax Turbo [PN]": [
      "Mito",
      "revancha",
@@ -15434,9 +15402,14 @@
      0
     ],
     "crakero": [
-     "Jupiter",
-     "escena",
-     null,
+     "OG",
+     "revancha",
+     [
+      656,
+      "CH",
+      "13/11",
+      "octavos"
+     ],
      0
     ],
     "dark": [
@@ -16929,13 +16902,6 @@
      0,
      0
     ],
-    "TheOg": [
-     1,
-     0,
-     0,
-     0,
-     0
-    ],
     "Tier": [
      1,
      0,
@@ -17308,7 +17274,7 @@
     "NXUZ": 300,
     "Nickinicolebana 🇦🇷": 300,
     "Noone": 300,
-    "OG": 1300,
+    "OG": 1900,
     "OKAM": 300,
     "Oasis": 300,
     "Over": 2900,
@@ -17341,7 +17307,6 @@
     "Tayo": 300,
     "Tenor": 300,
     "Thaniel": 300,
-    "TheOg": 300,
     "Tier": 300,
     "Tony": 300,
     "Trelok": 300,
@@ -17963,7 +17928,7 @@
     },
     "OG": {
      "d": [
-      1,
+      5,
       6
      ],
      "s": [
@@ -18063,6 +18028,14 @@
      "s": [
       "FFA",
       "ACAD"
+     ]
+    },
+    "Provenza": {
+     "d": [
+      6
+     ],
+     "s": [
+      "FFA"
      ]
     },
     "R-Flow": {
@@ -18168,12 +18141,6 @@
      "s": [
       "FFA",
       "DW"
-     ]
-    },
-    "TheOg": {
-     "d": [],
-     "s": [
-      "CH"
      ]
     },
     "Tmax Turbo [PN]": {
@@ -18408,7 +18375,7 @@
      0
     ],
     "Agus": [
-     "Sin Limites",
+     "Provenza",
      "escena",
      null,
      0
@@ -18550,7 +18517,7 @@
      0
     ],
     "CHAVETO 🇩🇴": [
-     "TheOg",
+     "Eber",
      "escena",
      null,
      0
@@ -18703,7 +18670,7 @@
      0
     ],
     "DIANA 🇦🇷": [
-     "TheOg",
+     "Eber",
      "escena",
      null,
      0
@@ -18861,7 +18828,7 @@
      0
     ],
     "Eber": [
-     "TheOg",
+     "CNC",
      "escena",
      null,
      0
@@ -18970,7 +18937,7 @@
      0
     ],
     "Flow real": [
-     "TheOg",
+     "Eber",
      "escena",
      null,
      0
@@ -19061,7 +19028,7 @@
      0
     ],
     "HAT": [
-     "TheOg",
+     "Eber",
      "escena",
      null,
      0
@@ -19102,7 +19069,7 @@
      0
     ],
     "Inhuman": [
-     "TheOg",
+     "Thaniel",
      "escena",
      null,
      0
@@ -19313,7 +19280,7 @@
      0
     ],
     "Kronos": [
-     "TheOg",
+     "Eber",
      "escena",
      null,
      0
@@ -19400,7 +19367,7 @@
      0
     ],
     "Leiter": [
-     "TheOg",
+     "Eber",
      "escena",
      null,
      0
@@ -19701,7 +19668,7 @@
      0
     ],
     "Minis": [
-     "TheOg",
+     "Gian",
      "escena",
      null,
      0
@@ -20338,17 +20305,6 @@
      ],
      0
     ],
-    "TheOg": [
-     "MCO",
-     "revancha",
-     [
-      674,
-      "CH",
-      "21/11",
-      "cuartos"
-     ],
-     0
-    ],
     "Tier": [
      "Gian",
      "escena",
@@ -20468,7 +20424,7 @@
      0
     ],
     "WAYO": [
-     "TheOg",
+     "Eber",
      "escena",
      null,
      0
@@ -20554,7 +20510,7 @@
      0
     ],
     "ZAFE": [
-     "TheOg",
+     "Eber",
      "escena",
      null,
      0
@@ -21304,7 +21260,7 @@
   "MATICERNA": 300,
   "MATUK 🇦🇷": 1300,
   "MCNadie": 2400,
-  "MCO": 11400,
+  "MCO": 13000,
   "MD": 300,
   "METRO": 300,
   "MHS": 300,
@@ -21356,7 +21312,7 @@
   "Nova": 300,
   "Number": 300,
   "Number VE": 2800,
-  "OG": 11200,
+  "OG": 11800,
   "OKAM": 4800,
   "ONDADISKO": 600,
   "ONZASS": 1200,
@@ -21437,7 +21393,6 @@
   "Telmex": 600,
   "Tenor": 8500,
   "Thaniel": 600,
-  "TheOg": 300,
   "Tier": 600,
   "Tmax Turbo [PN]": 300,
   "Tony": 1300,

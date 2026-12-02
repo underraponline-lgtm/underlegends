@@ -20,39 +20,17 @@
   [],
   [],
   [],
-  [],
   [
    [
     [
-     "OG",
-     161,
-     17,
-     3,
-     1,
-     [
-      [
-       23,
-       "Over"
-      ],
-      [
-       12,
-       "Chente"
-      ],
-      [
-       15,
-       "Ariaxer"
-      ]
-     ]
-    ],
-    [
      "Over",
-     123,
+     124,
      12,
      4,
      2,
      [
       [
-       -23,
+       -22,
        "OG"
       ],
       [
@@ -62,6 +40,31 @@
       [
        18,
        "PRAISERIZA"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   [
+    [
+     "OG",
+     172,
+     21,
+     3,
+     1,
+     [
+      [
+       22,
+       "Over"
+      ],
+      [
+       11,
+       "Chente"
+      ],
+      [
+       15,
+       "Ariaxer"
       ]
      ]
     ],
@@ -108,27 +111,6 @@
      ]
     ],
     [
-     "MCO",
-     103,
-     20,
-     4,
-     1,
-     [
-      [
-       18,
-       "Mito"
-      ],
-      [
-       20,
-       "AbrahamH"
-      ],
-      [
-       19,
-       "Dios"
-      ]
-     ]
-    ],
-    [
      "Marto AR",
      102,
      6,
@@ -167,6 +149,27 @@
       [
        14,
        "Xervoe"
+      ]
+     ]
+    ],
+    [
+     "MCO",
+     97,
+     20,
+     4,
+     1,
+     [
+      [
+       -11,
+       "Deuxs"
+      ],
+      [
+       18,
+       "Mito"
+      ],
+      [
+       20,
+       "AbrahamH"
       ]
      ]
     ],
@@ -256,7 +259,7 @@
     ],
     [
      "Xervoe",
-     82,
+     83,
      12,
      4,
      0,
@@ -312,7 +315,7 @@
        "Magic"
       ],
       [
-       18,
+       19,
        "Mito"
       ]
      ]
@@ -396,7 +399,7 @@
        "LIZE🇦🇷"
       ],
       [
-       14,
+       15,
        "Mc Glock"
       ]
      ]
@@ -419,27 +422,6 @@
       [
        8,
        "Daulinov"
-      ]
-     ]
-    ],
-    [
-     "Colesito",
-     68,
-     10,
-     4,
-     0,
-     [
-      [
-       8,
-       "TheOg"
-      ],
-      [
-       8,
-       "Kronos"
-      ],
-      [
-       -21,
-       "Panchok"
       ]
      ]
     ],
@@ -511,6 +493,27 @@
      ]
     ],
     [
+     "Geoka",
+     63,
+     6,
+     5,
+     2,
+     [
+      [
+       18,
+       "Salmón"
+      ],
+      [
+       16,
+       "Dynoco"
+      ],
+      [
+       -16,
+       "Raezer"
+      ]
+     ]
+    ],
+    [
      "Mark98",
      63,
      5,
@@ -554,7 +557,7 @@
     ],
     [
      "Yeyox",
-     61,
+     62,
      8,
      5,
      2,
@@ -575,7 +578,7 @@
     ],
     [
      "Mito",
-     60,
+     61,
      27,
      5,
      2,
@@ -591,6 +594,27 @@
       [
        -18,
        "MCO"
+      ]
+     ]
+    ],
+    [
+     "Colesito",
+     60,
+     10,
+     5,
+     2,
+     [
+      [
+       8,
+       "Kronos"
+      ],
+      [
+       -21,
+       "Panchok"
+      ],
+      [
+       19,
+       "Dominick"
       ]
      ]
     ],
@@ -637,23 +661,23 @@
      ]
     ],
     [
-     "Geoka",
-     57,
-     6,
+     "Deuxs",
+     58,
+     9,
      5,
      2,
      [
       [
-       18,
-       "Salmón"
+       11,
+       "MCO"
       ],
       [
-       16,
-       "Dynoco"
+       8,
+       "Guess"
       ],
       [
-       -16,
-       "Raezer"
+       -17,
+       "OG"
       ]
      ]
     ],
@@ -722,27 +746,6 @@
       [
        16,
        "LAST"
-      ]
-     ]
-    ],
-    [
-     "Deuxs",
-     46,
-     9,
-     5,
-     2,
-     [
-      [
-       8,
-       "Guess"
-      ],
-      [
-       -18,
-       "OG"
-      ],
-      [
-       19,
-       "PichulaMc"
       ]
      ]
     ],
@@ -914,7 +917,7 @@
      1,
      [
       [
-       -20,
+       -19,
        "OG"
       ],
       [
@@ -1353,27 +1356,6 @@
      ]
     ],
     [
-     "TheOg",
-     16,
-     4,
-     5,
-     0,
-     [
-      [
-       -8,
-       "Colesito"
-      ],
-      [
-       8,
-       "Inhuman"
-      ],
-      [
-       8,
-       "Geoka"
-      ]
-     ]
-    ],
-    [
      "Bloody",
      16,
      3,
@@ -1604,7 +1586,7 @@
        "Hedorah"
       ],
       [
-       14,
+       15,
        "Keider"
       ]
      ]
@@ -2396,7 +2378,7 @@
      0,
      [
       [
-       -8,
+       -7,
        "OG"
       ],
       [
@@ -2413,7 +2395,7 @@
      0,
      [
       [
-       -12,
+       -11,
        "OG"
       ],
       [
@@ -2485,7 +2467,7 @@
        "LIZE🇦🇷"
       ],
       [
-       14,
+       15,
        "Liam"
       ]
      ]
@@ -3032,7 +3014,7 @@
      [
       [
        -8,
-       "TheOg"
+       "OG"
       ]
      ]
     ],
@@ -3169,7 +3151,7 @@
      0,
      [
       [
-       -14,
+       -15,
        "Hedorah"
       ]
      ]
@@ -3247,7 +3229,7 @@
      0,
      [
       [
-       -14,
+       -15,
        "Molusco"
       ]
      ]
@@ -4297,7 +4279,7 @@
   "Cinexfilo": 957,
   "Ciro": 988,
   "Clitax": 976,
-  "Colesito": 1119,
+  "Colesito": 1122,
   "Corvo": 1009,
   "Cris": 977,
   "CrisZJ": 984,
@@ -4348,7 +4330,7 @@
   "El Cuicho🇪🇨": 973,
   "El Wachin": 1002,
   "El felpudo 974 🇨🇫": 976,
-  "El felpudo 🇨🇳": 988,
+  "El felpudo 🇨🇳": 989,
   "El novio de tu novia 🇧🇧": 973,
   "Elbesaabuelas": 886,
   "Eldinoco🇦🇷": 1019,
@@ -4402,9 +4384,9 @@
   "GP": 964,
   "GS🇦🇷": 982,
   "Gal_Mc": 976,
-  "Galaby": 985,
+  "Galaby": 986,
   "Garxzii": 962,
-  "Geoka": 1062,
+  "Geoka": 1065,
   "Geremy": 976,
   "Gero": 994,
   "Gerox": 982,
@@ -4444,7 +4426,7 @@
   "Indígena": 973,
   "Ineedrubbers🇮🇱": 990,
   "Infecte": 960,
-  "Inhuman": 989,
+  "Inhuman": 994,
   "Inko": 988,
   "Inku": 1040,
   "Isabella 🇦🇷": 982,
@@ -4564,7 +4546,7 @@
   "MAWS🇻🇪": 1004,
   "MAXIMILIANO CALVO": 1000,
   "MCNadie": 1066,
-  "MCO": 1134,
+  "MCO": 1137,
   "MD": 991,
   "METRA": 990,
   "METRO": 978,
@@ -4575,9 +4557,9 @@
   "Mad dog": 1000,
   "Magic": 1004,
   "Mail O": 969,
-  "Majiztral": 1026,
+  "Majiztral": 1027,
   "Mak Dok": 983,
-  "Makmah": 1063,
+  "Makmah": 1064,
   "Malva": 941,
   "Manolito🇨🇴": 989,
   "Marcos": 1049,
@@ -4601,7 +4583,7 @@
   "Miniboy": 888,
   "Minis": 969,
   "Misterioso": 1026,
-  "Mito": 1002,
+  "Mito": 1003,
   "Mochi DG": 933,
   "Molt": 921,
   "Molusco": 1087,
@@ -4641,7 +4623,7 @@
   "Number VE": 904,
   "Nxvz 🇵🇪": 973,
   "OEP": 949,
-  "OG": 1215,
+  "OG": 1206,
   "OKAM": 964,
   "OMEGAX": 1024,
   "ONDADISKO": 972,
@@ -4651,7 +4633,7 @@
   "Olga de Kiev 🇩🇴": 1006,
   "Oni 🇦🇷": 994,
   "Ortiz": 1010,
-  "Over": 1269,
+  "Over": 1268,
   "Ozu": 972,
   "PAPA DE TOALLIN": 963,
   "PARADOJA": 988,
@@ -4692,7 +4674,7 @@
   "RIQUEZA": 988,
   "RODRO": 976,
   "RT": 937,
-  "Raezer": 1069,
+  "Raezer": 1070,
   "Rafael JR": 1024,
   "Ragna": 1135,
   "Raizer": 912,
@@ -4728,7 +4710,7 @@
   "SOL": 1057,
   "SONIC_DORADITO": 941,
   "SOUTHSIDEFLAVA🇦🇪": 1028,
-  "SULTAN": 924,
+  "SULTAN": 923,
   "SYEPORUTE 🏴‍☠️": 988,
   "Sadik": 1083,
   "Saiko": 1020,
@@ -4770,7 +4752,7 @@
   "Stt🇮🇨": 991,
   "Surya": 990,
   "Swid": 996,
-  "TEGO": 980,
+  "TEGO": 981,
   "TG": 949,
   "THO": 1037,
   "TMAX TURBAO": 972,
@@ -4783,12 +4765,11 @@
   "Teo": 997,
   "Terry": 1047,
   "Thaniel": 946,
-  "TheOg": 1016,
   "Tiago Context 🇦🇷": 968,
   "Tiagoms": 991,
   "Tier": 984,
   "Tizi": 974,
-  "Tmax Turbo [PN]": 917,
+  "Tmax Turbo [PN]": 918,
   "Tony": 1028,
   "Toretto Mexicano": 988,
   "Trelok": 1045,
@@ -4865,7 +4846,7 @@
   "botrax": 1019,
   "cardozo": 990,
   "compare": 900,
-  "crakero": 924,
+  "crakero": 929,
   "dark": 971,
   "desaparecido": 988,
   "doble h": 975,
@@ -4964,7 +4945,7 @@
   "Choco": 0,
   "Chop": 0,
   "Cinexfilo": 0,
-  "Colesito": 3,
+  "Colesito": 2,
   "Cris": 0,
   "CrisZJ": 0,
   "Crk": 0,
@@ -5091,7 +5072,7 @@
   "ONZASS": 0,
   "Oasis": 3,
   "Ojitos canábicos 🇨🇱": 0,
-  "Over": 5,
+  "Over": 6,
   "PRAISERIZA": 1,
   "Panchok": 3,
   "Paria": 0,
@@ -5141,7 +5122,6 @@
   "Tenor": 0,
   "Teo": 0,
   "Thaniel": 0,
-  "TheOg": 0,
   "Tier": 0,
   "Tmax Turbo [PN]": 0,
   "Tony": 0,
@@ -5226,7 +5206,7 @@
   "Choco": 5,
   "Chop": 5,
   "Cinexfilo": 5,
-  "Colesito": 4,
+  "Colesito": 5,
   "Cris": 5,
   "CrisZJ": 5,
   "Crk": 5,
@@ -5353,7 +5333,7 @@
   "ONZASS": 5,
   "Oasis": 4,
   "Ojitos canábicos 🇨🇱": 5,
-  "Over": 4,
+  "Over": 3,
   "PRAISERIZA": 5,
   "Panchok": 4,
   "Paria": 5,
@@ -5403,7 +5383,6 @@
   "Tenor": 5,
   "Teo": 5,
   "Thaniel": 5,
-  "TheOg": 5,
   "Tier": 5,
   "Tmax Turbo [PN]": 5,
   "Tony": 5,
@@ -5462,11 +5441,6 @@
  ],
  "pagaria": {
   "subidas": [
-   [
-    "2026-11-23",
-    "Colesito",
-    4
-   ],
    [
     "2026-11-23",
     "Dios",
@@ -5912,7 +5886,6 @@
   ],
   "sem": "2026-11-23",
   "sube": [
-   "Colesito",
    "Dios",
    "EIDP",
    "Kourier",

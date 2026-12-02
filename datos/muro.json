@@ -116,6 +116,15 @@
 "temporada"
 ]
 },
+"og": {
+"rg": "A",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "mito": {
 "rg": "B",
 "c": [
@@ -129,15 +138,6 @@
 "rg": "S",
 "c": [
 "competitivo",
-"servidor",
-"temporada"
-]
-},
-"og": {
-"rg": "A",
-"c": [
-"competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -8896,7 +8896,7 @@
 "yinn": 1,
 "miniboy": 0,
 "tam": 0,
-"og": 5,
+"og": 2,
 "abyssus": 1,
 "nc": 0,
 "nxuz": 0,
