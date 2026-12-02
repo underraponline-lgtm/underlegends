@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-02T20:25:24+00:00",
+ "cuando": "2026-12-02T20:55:40+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -5687,30 +5687,6 @@
    "categoria_id": "1489848582189224103"
   },
   {
-   "nombre": "COMPETENCIA 1 VS 1",
-   "servidor": "LKR",
-   "canal": "✦・EVENTOS",
-   "msg_id": "1570581836931801099",
-   "cuando": "2026-11-12T23:31:29",
-   "canal_id": "1558611505040064607",
-   "guild_id": "1558611504046153750",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "e45a56d4d9bc3622",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "YA",
-   "fecha": "",
-   "premios": "CUPO A UN VIDA O MUERTE",
-   "staff": {},
-   "autor": "Mosquitrap 🦟🇦🇷",
-   "staff_cuentas": {},
-   "categoria_id": "1558611505040064605"
-  },
-  {
    "nombre": "COMPE SORPRESA",
    "servidor": "CH",
    "canal": "📢—anuncios",
@@ -8698,6 +8674,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Kyron 🇻🇪",
+   "quien": "jack088796_51938",
+   "discord_id": "1476071368150880286",
+   "msg_id": "1577789864865169499",
+   "cuando": "2026-12-02T20:53:37"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "O.E.P 🇨🇴",
+   "quien": "puto_si_me_mencionas.",
+   "discord_id": "817432890807156756",
+   "msg_id": "1577787054539153409",
+   "cuando": "2026-12-02T20:42:27"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES-2",
+   "texto": "Alek🇪🇸",
+   "quien": "adriagner",
+   "discord_id": "1316490165836972104",
+   "msg_id": "1577783385408016528",
+   "cuando": "2026-12-02T20:27:52"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -44670,33 +44673,6 @@
    "discord_id": "750718442050551858",
    "msg_id": "1564818213039247371",
    "cuando": "2026-10-28T01:48:54"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCION-2",
-   "texto": "Richard 🇪🇨",
-   "quien": "ricardflex",
-   "discord_id": "750718442050551858",
-   "msg_id": "1564818144328024185",
-   "cuando": "2026-10-28T01:48:38"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Nxuz🇵🇪",
-   "quien": "elinzano1009",
-   "discord_id": "1089661639508377630",
-   "msg_id": "1564817890689949799",
-   "cuando": "2026-10-28T01:47:38"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Jahno Afrodisiaco 🇦🇷",
-   "quien": "jahnoesremelomaniaco",
-   "discord_id": "653011056184000513",
-   "msg_id": "1564817778924585062",
-   "cuando": "2026-10-28T01:47:11"
   }
  ]
 }

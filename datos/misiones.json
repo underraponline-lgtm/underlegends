@@ -1069,6 +1069,11 @@
      0,
      16
     ],
+    "ROSMEL 🇻🇪": [
+     1,
+     0,
+     8
+    ],
     "RT": [
      1,
      2,
@@ -1094,7 +1099,7 @@
      0,
      1
     ],
-    "Reyes": [
+    "ReyexXMC": [
      1,
      0,
      8
@@ -1118,11 +1123,6 @@
      1,
      2,
      4
-    ],
-    "Rosmel 🇻🇪": [
-     1,
-     0,
-     8
     ],
     "Ruvick": [
      1,
@@ -1691,17 +1691,17 @@
     "Prodigy": 300,
     "Prosu": 300,
     "Provenza": 2900,
+    "ROSMEL 🇻🇪": 300,
     "RT": 1300,
     "Ram": 300,
     "Rayo": 300,
     "Respawm🇭🇳": 300,
     "Respawn": 1300,
-    "Reyes": 300,
+    "ReyexXMC": 300,
     "Richard": 300,
     "Riolu": 300,
     "Risa": 300,
     "Rodas": 300,
-    "Rosmel 🇻🇪": 300,
     "Ruvick": 300,
     "SAEVA": 300,
     "SINTEXT": 300,
@@ -21465,6 +21465,7 @@
   "Provenza": 6900,
   "Pulido": 300,
   "Puppy": 1000,
+  "ROSMEL 🇻🇪": 300,
   "RT": 1300,
   "Ragna": 1000,
   "Raizer": 1200,
@@ -21475,12 +21476,11 @@
   "Respawn": 1300,
   "Respetadorde mujeres 🇨🇽": 300,
   "Revo": 1000,
-  "Reyes": 300,
+  "ReyexXMC": 300,
   "Richard": 2800,
   "Riolu": 300,
   "Risa": 300,
   "Rodas": 1200,
-  "Rosmel 🇻🇪": 300,
   "Ruvick": 600,
   "Ryuk": 300,
   "SAEVA": 300,
