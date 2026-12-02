@@ -668,14 +668,6 @@
 "temporada"
 ]
 },
-"kyss": {
-"rg": "D",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "mcnadie": {
 "rg": "C",
 "c": [
@@ -753,6 +745,14 @@
 ]
 },
 "richard": {
+"rg": "D",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
+"kyss": {
 "rg": "D",
 "c": [
 "competitivo",
