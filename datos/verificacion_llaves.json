@@ -10,8 +10,28 @@
   "__ DESGRACIAS EN TOKYO VOL 32 1v1 __|FFA|21/11": "2026-11-27T18:54:18Z"
  },
  "eventos": {
+  "(sin titulo) 12:04 PM|LKR|10/11": {
+   "min": 52,
+   "v": 1
+  },
+  "(sin titulo) 8:02 PM|LKR|10/11": {
+   "min": 27,
+   "v": 1
+  },
+  "(sin titulo) 8:38 PM|LKR|10/11": {
+   "min": 36,
+   "v": 1
+  },
   "(sin titulo) 9:34 PM|LKR|16/11": {
    "min": 7,
+   "v": 1
+  },
+  "(sin titulo) 9:49 PM|LKR|10/11": {
+   "min": 27,
+   "v": 1
+  },
+  "(sin titulo)|DDF|10/10": {
+   "min": 36,
    "v": 1
   },
   "(sin titulo)|DDF|15/11": {
@@ -177,6 +197,34 @@
    "min": 17480,
    "v": 1
   },
+  "19 (EDICIÓN FUTCARD VOL 4)|DDF|22/10": {
+   "min": 17,
+   "v": 1
+  },
+  "19 CUP - FUTCARD EDITION VOL.3|DDF|21/10": {
+   "min": 36,
+   "v": 1
+  },
+  "19 CUP FUTCARD - EDICIÓN 7|DDF|25/10": {
+   "min": 44,
+   "v": 1
+  },
+  "19 CUP FUTCARD EDICIÓN 5|DDF|23/10": {
+   "min": 35,
+   "v": 1
+  },
+  "19 CUP HALLOWEEN 2026 LLAVES DE COMPETENCIA|DDF|31/10": {
+   "min": 112,
+   "v": 1
+  },
+  "19 CUP LLAVES|DDF|31/10": {
+   "min": 14,
+   "v": 1
+  },
+  "19 FUTCARD EDITION - 6 COMPE GAY|DDF|24/10": {
+   "min": 33,
+   "v": 1
+  },
   "2v2 1|FDS|25/09": {
    "min": 58,
    "v": 1
@@ -285,8 +333,16 @@
    "min": 50,
    "v": 1
   },
+  "COMPE POR 1.5 DOLARES|FFA|12/10": {
+   "min": 129,
+   "v": 1
+  },
   "COMPE POR Q ME PINTO POR Q ANDO AL PEDO|ACAD|27/11": {
    "min": 37,
+   "v": 1
+  },
+  "COMPE SACABRONCA|FFA|09/10": {
+   "min": 191,
    "v": 1
   },
   "COMPETENCIA 1 VS 1|LKR|12/11": {
@@ -309,8 +365,20 @@
    "min": 143,
    "v": 1
   },
+  "DEM UZBEKISTAN FECHA 2|FFA|13/10": {
+   "min": 147,
+   "v": 1
+  },
+  "DEM UZBEKISTAN FECHA 3|FFA|14/10": {
+   "min": 23,
+   "v": 1
+  },
   "DESGRACIAS EN TOKYO VOL 33 PANDILLAS|FFA|21/11": {
    "min": 46,
+   "v": 1
+  },
+  "DETALLES DEL EVENTO|FFA|26/10": {
+   "min": 458,
    "v": 1
   },
   "DISCORD STYLE ED. 15|DDS|07/10": {
@@ -338,6 +406,10 @@
    "v": 1
   },
   "DUPLAZO|WOF|13/11": {
+   "v": 1
+  },
+  "EL CAMINO DEL MONJE V.2|DDF|28/10": {
+   "min": 40,
    "v": 1
   },
   "EL CAMINO HACIA LA GLORIA COMIENZA AQUÍ|DDF|14/11": {
@@ -417,12 +489,40 @@
    "min": 48,
    "v": 1
   },
+  "FMS UNDER|DDF|12/10": {
+   "min": 48,
+   "v": 1
+  },
   "FREESTYLE ESTELAR|CH|28/11": {
    "min": 57,
    "v": 1
   },
+  "FREESTYLE LEAGUE N3|FFA|19/10": {
+   "min": 54,
+   "org": "juega",
+   "v": 1
+  },
   "FU BATTLE NIGHT|CEU|15/11": {
    "min": 31,
+   "v": 1
+  },
+  "Fecha Rempalago Vol. 64 compe express por plata|FFA|11/10": {
+   "min": 70,
+   "v": 1
+  },
+  "GALACTICOS DEL FREESTYLE VOL.10|DDF|08/10": {
+   "min": 97,
+   "obs": 1,
+   "v": 1
+  },
+  "GALACTICOS DEL FREESTYLE VOL.11|DDF|10/10": {
+   "min": 83,
+   "obs": 1,
+   "v": 1
+  },
+  "GALACTICOS DEL FREESTYLE VOL.12|DDF|29/10": {
+   "min": 52,
+   "obs": 1,
    "v": 1
   },
   "GALACTICOS DEL FREESTYLE VOL.15|DDF|02/11": {
@@ -437,6 +537,21 @@
   },
   "GALACTICOS DEL FREESTYLE VOL.1|ACAD|11/11": {
    "min": 66,
+   "obs": 1,
+   "v": 1
+  },
+  "GALACTICOS DEL FREESTYLE VOL.7|DDF|05/10": {
+   "min": 61,
+   "obs": 1,
+   "v": 1
+  },
+  "GALACTICOS DEL FREESTYLE VOL.8|DDF|06/10": {
+   "min": 68,
+   "obs": 1,
+   "v": 1
+  },
+  "GALACTICOS DEL FREESTYLE VOL.9|DDF|08/10": {
+   "min": 93,
    "obs": 1,
    "v": 1
   },
@@ -471,12 +586,38 @@
    "min": 34,
    "v": 1
   },
+  "GRISELDA RECORDS VOL. 2|DDF|23/10": {
+   "min": 44,
+   "v": 1
+  },
+  "GRISELDA RECORDS VOL. 3|DDF|23/10": {
+   "min": 32,
+   "v": 1
+  },
+  "GRISELDA RECORDS VOL. 4|DDF|24/10": {
+   "min": 30,
+   "v": 1
+  },
+  "GRISELDA RECORDS VOL. 5|DDF|24/10": {
+   "min": 26,
+   "v": 1
+  },
+  "GRISELDA RECORDS VOL. 6|DDF|25/10": {
+   "min": 31,
+   "org": "juega",
+   "v": 1
+  },
   "GRISELDA STYLE|DDS|21/11": {
    "min": 69,
    "v": 1
   },
   "GRISELDA TIME VOL. 7|FFA|19/11": {
    "min": 80,
+   "v": 1
+  },
+  "Galacticos del Freestyle vol.13|DDF|30/10": {
+   "min": 69,
+   "obs": 1,
    "v": 1
   },
   "HALOWEEN|CEU|30/10": {
@@ -489,6 +630,10 @@
   },
   "HUEVOVERSE YUPILAND 2|WOF|15/11": {
    "min": 68,
+   "v": 1
+  },
+  "IDENTITY V|DDF|25/10": {
+   "min": 42,
    "v": 1
   },
   "IDS V.2|URBF|12/10": {
@@ -507,6 +652,10 @@
    "min": 85,
    "v": 1
   },
+  "JH DE LA CRUZ CUP|DDF|04/10": {
+   "min": 52,
+   "v": 1
+  },
   "K.O.M VOL.10|FFA|08/11": {
    "min": 67,
    "v": 1
@@ -517,6 +666,38 @@
   },
   "KISS OF SHINIGAMI|FFA|13/11": {
    "min": 115,
+   "v": 1
+  },
+  "LA ISLA DE OKINAWA V.1|FFA|18/10": {
+   "min": 251,
+   "v": 1
+  },
+  "LA ISLA DE OKINAWA V.2|FFA|19/10": {
+   "min": 94,
+   "v": 1
+  },
+  "LA MISIÓN DEL MONJE|DDF|18/10": {
+   "min": 71,
+   "v": 1
+  },
+  "LA REDENCION|FFA|10/10": {
+   "min": 7258,
+   "v": 1
+  },
+  "LA REDENCIÓN|FFA|12/10": {
+   "min": 100,
+   "v": 1
+  },
+  "LA REDENCIÓN|FFA|15/10": {
+   "min": 86,
+   "v": 1
+  },
+  "LA REDENCIÓN|FFA|19/10": {
+   "min": 113,
+   "v": 1
+  },
+  "LA SUPERCIVENCIA DEL MAS FUERTE CHYPHER|FFA|12/10": {
+   "min": 75,
    "v": 1
   },
   "LLAVES PARA LA DISCORD STYLE 17|DDS|23/10": {
@@ -553,6 +734,10 @@
    "org": "gana",
    "v": 1
   },
+  "ME QUISIERA MORIR PERO NO MULTIVERSE VOL.1|FFA|12/10": {
+   "min": 154,
+   "v": 1
+  },
   "ME QUISIERA MORIR PERO NO MULTIVERSE VOL.1|WOF|18/10": {
    "min": 149,
    "org": "juega",
@@ -563,11 +748,22 @@
    "org": "juega",
    "v": 1
   },
+  "ME QUISIERA MORIR PERO NO MULTIVERSE VOL.2|FFA|19/10": {
+   "min": 186,
+   "v": 1
+  },
+  "MELGAR Agustín la reliquia FT diamante azul|DDF|08/10": {
+   "v": 1
+  },
   "MF DOOM Y MADLIB EDICION 1|DDS|07/11": {
    "v": 1
   },
   "MF DOOM Y MADLIB EDICION 1|DDS|10/11": {
    "min": 51,
+   "v": 1
+  },
+  "MIDNIGHT MIAMI|DDF|01/10": {
+   "min": 2253,
    "v": 1
   },
   "MINI COMPE LLAVES|DDS|08/10": {
@@ -576,6 +772,10 @@
   },
   "MINI COMPE LLAVES|DDS|20/10": {
    "min": 62,
+   "v": 1
+  },
+  "MINI CUP GOD 110|DDF|05/10": {
+   "min": 64,
    "v": 1
   },
   "MINUTOS A SANGRE - D3ATHROW EN VIVO VOL 3|CH|26/10": {
@@ -589,12 +789,25 @@
   "MMLO TRECEMILVECES|FFA|29/11": {
    "v": 1
   },
+  "MORTAL KOMBAT MAPACHE CUP|DDF|07/10": {
+   "min": 40,
+   "v": 1
+  },
+  "MORTAL KOMBAT MAPACHE CUP|DDF|11/10": {
+   "min": 32,
+   "v": 1
+  },
   "MULTIVERS VIDA O MUERTE|LKR|12/11": {
    "min": 7,
    "v": 1
   },
   "MUNDIALITO|ACAD|17/10": {
    "min": 53,
+   "v": 1
+  },
+  "NOCHE DE BOOMBAP|DDF|06/10": {
+   "min": 11,
+   "org": "juega",
    "v": 1
   },
   "NOCTURNA STYLE 2 everyone|DDS|26/11": {
@@ -607,6 +820,10 @@
   },
   "NOMBRE COMPETENCIA|UFLUC|07/10": {
    "min": 247,
+   "v": 1
+  },
+  "NOMBRE DE LA COMPETENCIA|DDF|26/10": {
+   "min": 159,
    "v": 1
   },
   "NOS FOLLAMOS TODOS A KRISHI|CEU|14/10": {
@@ -688,6 +905,22 @@
    "min": 48,
    "v": 1
   },
+  "PRITTY FREE|FFA|13/10": {
+   "min": 79,
+   "v": 1
+  },
+  "PROYECTO X VOL.2|DDF|09/10": {
+   "min": 893,
+   "v": 1
+  },
+  "PROYECTO X VOL.3|DDF|16/10": {
+   "min": 83,
+   "v": 1
+  },
+  "PROYECTO X|DDF|08/10": {
+   "min": 134,
+   "v": 1
+  },
   "PURISTAS DEL HIP HOP|FFA|23/11": {
    "min": 150,
    "v": 1
@@ -699,6 +932,13 @@
   "PUTA CUP|LKR|10/11": {
    "min": 84,
    "org": "juega",
+   "v": 1
+  },
+  "QCYO RAPEEN 3|FFA|25/10": {
+   "min": 133,
+   "v": 1
+  },
+  "QCYO RAPEEN|FFA|13/10": {
    "v": 1
   },
   "RANKED 1|FDS|10/11": {
@@ -812,6 +1052,14 @@
    "min": 49,
    "v": 1
   },
+  "ROUSS CUP 1|DDF|27/10": {
+   "min": 81,
+   "v": 1
+  },
+  "Rap para Raperos #1|FFA|29/10": {
+   "min": 141,
+   "v": 1
+  },
   "Rap para Raperos 2|FFA|31/10": {
    "min": 132,
    "org": "juega",
@@ -870,6 +1118,10 @@
    "min": 118,
    "v": 1
   },
+  "SORTEO Y FIXTURE OFICIAL 19 CUP VOL. 1|DDF|10/10": {
+   "min": 59,
+   "v": 1
+  },
   "STREET BARS V1|WOF|21/11": {
    "min": 1052,
    "v": 1
@@ -916,6 +1168,10 @@
   "TORNEO|WOF|18/11": {
    "min": 119,
    "org": "juega",
+   "v": 1
+  },
+  "TRIBIA|FFA|17/10": {
+   "min": 75,
    "v": 1
   },
   "UFL BATTLES V2|UFLUC|03/10": {
@@ -980,8 +1236,20 @@
    "min": 46,
    "v": 1
   },
+  "ZONA MORTAL|DDF|23/10": {
+   "min": 47,
+   "v": 1
+  },
+  "ZONA MORTAL|DDF|28/10": {
+   "min": 28,
+   "v": 1
+  },
   "ZONA MORTAL|DDF|29/11": {
    "min": 30,
+   "v": 1
+  },
+  "__ AGUANTE EL ROJO Y EL BARCELONA Multiverse __|FFA|25/10": {
+   "min": 133,
    "v": 1
   },
   "__ ALL VALLEY __|FFA|11/11": {
@@ -1004,9 +1272,20 @@
    "min": 47,
    "v": 1
   },
+  "__ DESGRACIAS EN TOKYO VOL 28 PANDILLAS __|FFA|16/10": {
+   "min": 125,
+   "v": 1
+  },
+  "__ DESGRACIAS EN TOKYO VOL 29 PANDILLAS __|FFA|20/10": {
+   "min": 130,
+   "v": 1
+  },
+  "__ DESGRACIAS EN TOKYO VOL 30 1 VS 1 __|FFA|21/10": {
+   "min": 145,
+   "v": 1
+  },
   "__ DESGRACIAS EN TOKYO VOL 32 1v1 __|FFA|21/11": {
-   "copia": 667,
-   "min": 103,
+   "min": 116,
    "v": 1
   },
   "__ DESGRACIAS EN TOKYO VOL 33 PANDILLAS __|FFA|21/11": {
@@ -1021,12 +1300,64 @@
    "min": 112,
    "v": 1
   },
+  "__ DESGRACIAS EN TOKYO VOL27 __|FFA|16/10": {
+   "min": 134,
+   "v": 1
+  },
+  "__ FREESTYLE FOR ALL ESPECIAL 1800 2v2 __|FFA|24/10": {
+   "min": 140,
+   "v": 1
+  },
+  "__ FREESTYLE FOR ALL ESPECIAL 1800 PANDILLAS __|FFA|27/10": {
+   "min": 172,
+   "v": 1
+  },
+  "__ FREESTYLE FOR ALL ESPECIAL 1800 __|FFA|23/10": {
+   "min": 441,
+   "v": 1
+  },
+  "__ FREESTYLE LEAGUE __|FFA|19/10": {
+   "min": 52,
+   "v": 1
+  },
   "__ GENESIS BATTLES __|SR|25/09": {
    "min": 2503,
    "v": 1
   },
+  "__ HJKSLOWT V.1 __|FFA|11/10": {
+   "min": 129,
+   "v": 1
+  },
+  "__ Inserte Nombre de la Compe __|FFA|14/10": {
+   "min": 58,
+   "v": 1
+  },
   "__ JKWODJAKB V.1 __|FFA|09/11": {
    "min": 77,
+   "v": 1
+  },
+  "__ LA BELLA ARTE DE LA DESGRACIA VOL 6 PANDILLAS __|FFA|14/10": {
+   "min": 131,
+   "v": 1
+  },
+  "__ LA BELLA ARTE DE LA DESGRACIA VOL4 __|FFA|12/10": {
+   "min": 33,
+   "v": 1
+  },
+  "__ LA BELLA ARTE DE LA DESGRACIA VOL5 __|FFA|13/10": {
+   "min": 123,
+   "v": 1
+  },
+  "__ LA BELLA ARTE DE LA DESGRACIA VOL7 __|FFA|18/10": {
+   "min": 60,
+   "v": 1
+  },
+  "__ LA ISLA DE OKINAWA V.3 __|FFA|22/10": {
+   "min": 12,
+   "v": 1
+  },
+  "__ LA ISLA DE OKINAWA V.4 __|FFA|23/10": {
+   "min": 124,
    "v": 1
   },
   "__ LA PALERA DEL KACHUM __|FFA|02/11": {
@@ -1053,6 +1384,14 @@
    "min": 183,
    "v": 1
   },
+  "__ QCYO RAPEEN 5 __|FFA|27/10": {
+   "min": 91,
+   "v": 1
+  },
+  "__ QCYO RAPEEN 6 __|FFA|28/10": {
+   "min": 1156,
+   "v": 1
+  },
   "__ RAP EXHIBITION 1 8 __|SR|22/09": {
    "min": 142,
    "v": 1
@@ -1061,9 +1400,12 @@
    "min": 108,
    "v": 1
   },
+  "__ SI NO SOS FOURBAR NO QUIERO NADA VOL.1 __|FFA|22/10": {
+   "min": 94,
+   "v": 1
+  },
   "__ la palera del edi __|FFA|01/11": {
-   "min": 65,
-   "org": "juega",
+   "min": 83,
    "v": 1
   },
   "__ mesi __|FFA|27/11": {
@@ -1081,6 +1423,14 @@
   },
   "__ qcyo rapeen 17 __|FFA|15/11": {
    "min": 118,
+   "v": 1
+  },
+  "__ qcyo rapeen 2 __|FFA|21/10": {
+   "min": 1299,
+   "v": 1
+  },
+  "__ qcyo rapeen 4 __|FFA|26/10": {
+   "min": 81,
    "v": 1
   },
   "__ qcyo rapeen 7 __|FFA|29/10": {

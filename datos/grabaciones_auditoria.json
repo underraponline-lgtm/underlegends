@@ -1,6 +1,6 @@
 {
  "_leeme": "La auditoría diaria de las grabaciones de ULAYA (bot/auditar_grabaciones.py, paso 2b8k): qué día ET ya se auditó (una vez por día), cómo dio y de qué servidor es cada canal que nombra ULAYA. Lo guarda guardar.sh.",
- "auditado": "2026-12-01",
+ "auditado": "2026-12-02",
  "canales": {
   "1259011822111952987": "1074328197400887388",
   "1259013175836147752": "1074328197400887388",
@@ -25,9 +25,9 @@
   "1573103040070950972": "1558593868587339868"
  },
  "ultimo": {
-  "dia": "2026-11-30",
+  "dia": "2026-12-01",
   "faltan": 0,
-  "grabadas": 2,
+  "grabadas": 1,
   "sin_bot": 0
  }
 }

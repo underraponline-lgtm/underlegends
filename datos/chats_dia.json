@@ -19719,15 +19719,24 @@
    }
   },
   "2026-12-01": {
-   "CEU": {
+   "ACAD": {
     "elogios": {},
     "emoji": {},
     "favoritos": {},
     "gente": 1,
     "habla": {
-     "trot": 1
+     "adriagner": 1
     },
     "hora": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
      0,
      0,
      0,
@@ -19742,24 +19751,11 @@
      1,
      0,
      0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
      0
     ],
     "jerga": {},
-    "menciona": {
-     "teito": 1
-    },
-    "mencionan": {
-     "teito": 1
-    },
+    "menciona": {},
+    "mencionan": {},
     "motivos": {},
     "msgs": 1,
     "pelean": {},
@@ -19771,10 +19767,99 @@
     "retos": {},
     "risa": {},
     "voz": {
-     "trot": {
+     "adriagner": {
       "e": {},
       "j": {},
       "m": 1,
+      "ma": 0,
+      "mi": 1,
+      "r": {}
+     }
+    }
+   },
+   "CEU": {
+    "elogios": {},
+    "emoji": {},
+    "favoritos": {},
+    "gente": 5,
+    "habla": {
+     "joakko": 2,
+     "krish": 2,
+     "motera": 1,
+     "trot": 2
+    },
+    "hora": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     1,
+     1,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "jerga": {},
+    "menciona": {
+     "andymc": 1,
+     "joakko": 1,
+     "krish": 1,
+     "motera": 1,
+     "teito": 1
+    },
+    "mencionan": {
+     "andymc": 1,
+     "joakko": 1,
+     "krish": 1,
+     "motera": 1,
+     "teito": 1
+    },
+    "motivos": {},
+    "msgs": 8,
+    "pelean": {},
+    "raid": 0,
+    "raiders": 0,
+    "regresos": {},
+    "responde": {},
+    "retiros": {},
+    "retos": {},
+    "risa": {},
+    "voz": {
+     "krish": {
+      "e": {},
+      "j": {},
+      "m": 2,
+      "ma": 0,
+      "mi": 0,
+      "r": {}
+     },
+     "motera": {
+      "e": {},
+      "j": {},
+      "m": 1,
+      "ma": 0,
+      "mi": 1,
+      "r": {}
+     },
+     "trot": {
+      "e": {},
+      "j": {},
+      "m": 2,
       "ma": 0,
       "mi": 0,
       "r": {}
@@ -19784,12 +19869,24 @@
    "CH": {
     "elogios": {},
     "emoji": {
+     "🔥": 1,
      "🤣": 1
     },
     "favoritos": {},
-    "gente": 5,
+    "gente": 18,
     "habla": {
-     "kunz": 1
+     "cnc": 2,
+     "dlx": 1,
+     "efimero": 1,
+     "eliot": 6,
+     "ggwan": 1,
+     "jazi": 1,
+     "kravitz": 1,
+     "kunz": 1,
+     "magic": 1,
+     "nyco": 1,
+     "og": 3,
+     "sanito": 2
     },
     "hora": [
      1,
@@ -19805,37 +19902,80 @@
      1,
      3,
      0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
+     3,
+     3,
+     9,
+     3,
+     3,
+     2,
+     7,
+     2,
+     1,
+     5,
      0
     ],
-    "jerga": {},
+    "jerga": {
+     "bro": 1
+    },
     "menciona": {
-     "deathrow": 1,
-     "nyco": 1
+     "deathrow": 2,
+     "dlx": 2,
+     "efimero": 2,
+     "eliot": 3,
+     "jazi": 1,
+     "nyco": 1,
+     "og": 2,
+     "sanito": 1
     },
     "mencionan": {
      "deathrow": 1,
-     "nyco": 1
+     "dlx": 1,
+     "efimero": 2,
+     "eliot": 2,
+     "jazi": 1,
+     "nyco": 1,
+     "og": 2,
+     "sanito": 1
     },
     "motivos": {},
-    "msgs": 7,
+    "msgs": 45,
     "pelean": {},
     "raid": 0,
     "raiders": 0,
     "regresos": {},
-    "responde": {},
+    "responde": {
+     "cnc>jazi": 1,
+     "dlx>og": 1,
+     "efimero>og": 1,
+     "og>dlx": 1,
+     "og>efimero": 1
+    },
     "retiros": {},
     "retos": {},
-    "risa": {}
+    "risa": {
+     "jaja": 2,
+     "xd": 2
+    },
+    "voz": {
+     "kravitz": {
+      "e": {},
+      "j": {},
+      "m": 1,
+      "ma": 0,
+      "mi": 0,
+      "r": {}
+     },
+     "og": {
+      "e": {},
+      "j": {
+       "bro": 1
+      },
+      "m": 3,
+      "ma": 0,
+      "mi": 1,
+      "r": {}
+     }
+    }
    },
    "CHZ": {
     "elogios": {},
@@ -19887,9 +20027,12 @@
     "elogios": {},
     "emoji": {},
     "favoritos": {},
-    "gente": 1,
+    "gente": 5,
     "habla": {
-     "numberve": 5
+     "19fleivawack": 4,
+     "dantemx": 2,
+     "dominick": 4,
+     "numberve": 16
     },
     "hora": [
      0,
@@ -19905,36 +20048,77 @@
      5,
      0,
      0,
+     11,
      0,
      0,
      0,
+     2,
      0,
      0,
+     1,
+     7,
      0,
-     0,
-     0,
-     0,
-     0,
-     0
+     1
     ],
     "jerga": {},
-    "menciona": {},
-    "mencionan": {},
+    "menciona": {
+     "19fleivawack": 2,
+     "criszj": 1,
+     "dantemx": 1,
+     "dominick": 1,
+     "numberve": 4
+    },
+    "mencionan": {
+     "19fleivawack": 1,
+     "criszj": 1,
+     "dantemx": 1,
+     "dominick": 1,
+     "numberve": 2
+    },
     "motivos": {},
-    "msgs": 5,
+    "msgs": 27,
     "pelean": {},
     "raid": 0,
     "raiders": 0,
     "regresos": {},
-    "responde": {},
+    "responde": {
+     "19fleivawack>numberve": 2,
+     "dantemx>dominick": 1,
+     "dominick>dantemx": 1,
+     "dominick>numberve": 2,
+     "numberve>19fleivawack": 2
+    },
     "retiros": {},
     "retos": {},
-    "risa": {},
+    "risa": {
+     "jaja": 1,
+     "xd": 3
+    },
     "voz": {
+     "dantemx": {
+      "e": {},
+      "j": {},
+      "m": 2,
+      "ma": 0,
+      "mi": 0,
+      "r": {
+       "jaja": 1
+      }
+     },
+     "dominick": {
+      "e": {},
+      "j": {},
+      "m": 4,
+      "ma": 0,
+      "mi": 0,
+      "r": {
+       "xd": 1
+      }
+     },
      "numberve": {
       "e": {},
       "j": {},
-      "m": 5,
+      "m": 16,
       "ma": 0,
       "mi": 0,
       "r": {}
@@ -19993,9 +20177,23 @@
     "elogios": {},
     "emoji": {},
     "favoritos": {},
-    "gente": 1,
+    "gente": 16,
     "habla": {
-     "dlx": 1
+     "abyssus": 6,
+     "andres": 1,
+     "deuxs": 1,
+     "dlx": 16,
+     "eidp": 4,
+     "garxzii": 6,
+     "gocho": 1,
+     "gus": 3,
+     "ikonoxx": 3,
+     "lildrako": 4,
+     "lrs": 6,
+     "mito": 40,
+     "nc": 16,
+     "oasis": 7,
+     "six": 1
     },
     "hora": [
      0,
@@ -20010,6 +20208,665 @@
      0,
      0,
      1,
+     1,
+     0,
+     9,
+     14,
+     2,
+     0,
+     1,
+     0,
+     11,
+     20,
+     48,
+     10
+    ],
+    "jerga": {
+     "bro": 1,
+     "god": 1
+    },
+    "menciona": {
+     "agus": 3,
+     "btrx": 1,
+     "dlx": 4,
+     "eidp": 5,
+     "geoka": 1,
+     "gocho": 2,
+     "gus": 1,
+     "ikonoxx": 1,
+     "julda": 1,
+     "lrs": 10,
+     "mito": 2,
+     "nc": 8,
+     "oasis": 3,
+     "six": 1
+    },
+    "mencionan": {
+     "agus": 1,
+     "btrx": 1,
+     "dlx": 3,
+     "eidp": 1,
+     "geoka": 1,
+     "gocho": 1,
+     "gus": 1,
+     "ikonoxx": 1,
+     "julda": 1,
+     "lrs": 1,
+     "mito": 1,
+     "nc": 7,
+     "oasis": 1,
+     "six": 1
+    },
+    "motivos": {},
+    "msgs": 117,
+    "pelean": {},
+    "raid": 0,
+    "raiders": 0,
+    "regresos": {},
+    "responde": {
+     "dlx>nc": 1,
+     "dlx>oasis": 1,
+     "gocho>nc": 1,
+     "ikonoxx>nc": 1,
+     "lildrako>dlx": 1,
+     "lildrako>nc": 1,
+     "mito>eidp": 1,
+     "mito>ikonoxx": 1,
+     "mito>lrs": 4,
+     "mito>nc": 1,
+     "oasis>dlx": 1
+    },
+    "retiros": {},
+    "retos": {},
+    "risa": {
+     "jsjs": 1,
+     "xd": 1
+    },
+    "voz": {
+     "abyssus": {
+      "e": {},
+      "j": {},
+      "m": 6,
+      "ma": 0,
+      "mi": 2,
+      "r": {}
+     },
+     "andres": {
+      "e": {},
+      "j": {},
+      "m": 1,
+      "ma": 0,
+      "mi": 1,
+      "r": {}
+     },
+     "deuxs": {
+      "e": {},
+      "j": {},
+      "m": 1,
+      "ma": 0,
+      "mi": 1,
+      "r": {}
+     },
+     "eidp": {
+      "e": {},
+      "j": {},
+      "m": 4,
+      "ma": 0,
+      "mi": 0,
+      "r": {
+       "jsjs": 1
+      }
+     },
+     "gocho": {
+      "e": {},
+      "j": {},
+      "m": 1,
+      "ma": 0,
+      "mi": 1,
+      "r": {}
+     },
+     "gus": {
+      "e": {},
+      "j": {
+       "bro": 1
+      },
+      "m": 3,
+      "ma": 0,
+      "mi": 1,
+      "r": {}
+     },
+     "ikonoxx": {
+      "e": {},
+      "j": {},
+      "m": 3,
+      "ma": 0,
+      "mi": 0,
+      "r": {}
+     },
+     "lrs": {
+      "e": {},
+      "j": {},
+      "m": 6,
+      "ma": 0,
+      "mi": 0,
+      "r": {}
+     },
+     "mito": {
+      "e": {},
+      "j": {},
+      "m": 40,
+      "ma": 0,
+      "mi": 26,
+      "r": {}
+     },
+     "nc": {
+      "e": {},
+      "j": {},
+      "m": 16,
+      "ma": 0,
+      "mi": 10,
+      "r": {}
+     },
+     "oasis": {
+      "e": {},
+      "j": {},
+      "m": 7,
+      "ma": 0,
+      "mi": 1,
+      "r": {
+       "xd": 1
+      }
+     },
+     "six": {
+      "e": {},
+      "j": {},
+      "m": 1,
+      "ma": 0,
+      "mi": 1,
+      "r": {}
+     }
+    }
+   },
+   "LKR": {
+    "elogios": {},
+    "emoji": {
+     "💀": 2,
+     "🔥": 1
+    },
+    "favoritos": {},
+    "gente": 16,
+    "habla": {
+     "adriagner": 34,
+     "afinnpapa": 1,
+     "aya1607": 1,
+     "caliz": 11,
+     "darnbless": 2,
+     "dominick": 9,
+     "drakm": 2,
+     "hedorah": 2,
+     "leonart": 11,
+     "makmah": 8,
+     "mcdl": 3,
+     "mito": 2,
+     "numberve": 57,
+     "rbk": 17,
+     "urko": 2
+    },
+    "hora": [
+     59,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     33,
+     10,
+     16,
+     1,
+     4,
+     0,
+     24,
+     2,
+     3,
+     9,
+     0,
+     0,
+     0,
+     0,
+     97,
+     2
+    ],
+    "jerga": {
+     "barras": 1,
+     "che": 2,
+     "hermano": 1,
+     "pana": 1
+    },
+    "menciona": {
+     "adriagner": 6,
+     "caliz": 6,
+     "dominick": 7,
+     "drakm": 1,
+     "hedorah": 1,
+     "leonart": 2,
+     "mito": 1,
+     "nobu": 6,
+     "numberve": 10,
+     "rbk": 10,
+     "terry": 1,
+     "walker": 2
+    },
+    "mencionan": {
+     "adriagner": 3,
+     "caliz": 2,
+     "dominick": 3,
+     "drakm": 1,
+     "hedorah": 1,
+     "leonart": 2,
+     "mito": 1,
+     "nobu": 4,
+     "numberve": 3,
+     "rbk": 6,
+     "terry": 1,
+     "walker": 2
+    },
+    "motivos": {},
+    "msgs": 263,
+    "pelean": {},
+    "raid": 0,
+    "raiders": 0,
+    "regresos": {},
+    "responde": {
+     "adriagner>dominick": 1,
+     "adriagner>numberve": 3,
+     "adriagner>rbk": 1,
+     "caliz>leonart": 1,
+     "dominick>numberve": 4,
+     "dominick>rbk": 2,
+     "drakm>rbk": 1,
+     "hedorah>rbk": 2,
+     "kusoh>leonart": 1,
+     "leonart>caliz": 1,
+     "numberve>adriagner": 1,
+     "numberve>dominick": 4,
+     "numberve>rbk": 2,
+     "rbk>adriagner": 1,
+     "rbk>dominick": 2
+    },
+    "retiros": {},
+    "retos": {},
+    "risa": {
+     "JAJA": 1,
+     "jaja": 1,
+     "xd": 2
+    },
+    "voz": {
+     "adriagner": {
+      "e": {
+       "💀": 1,
+       "🔥": 1
+      },
+      "j": {},
+      "m": 34,
+      "ma": 3,
+      "mi": 21,
+      "r": {}
+     },
+     "caliz": {
+      "e": {},
+      "j": {},
+      "m": 11,
+      "ma": 0,
+      "mi": 0,
+      "r": {
+       "JAJA": 1
+      }
+     },
+     "darnbless": {
+      "e": {},
+      "j": {},
+      "m": 2,
+      "ma": 0,
+      "mi": 1,
+      "r": {}
+     },
+     "dominick": {
+      "e": {},
+      "j": {},
+      "m": 9,
+      "ma": 1,
+      "mi": 0,
+      "r": {}
+     },
+     "leonart": {
+      "e": {},
+      "j": {},
+      "m": 11,
+      "ma": 0,
+      "mi": 9,
+      "r": {
+       "xd": 2
+      }
+     },
+     "makmah": {
+      "e": {},
+      "j": {},
+      "m": 8,
+      "ma": 0,
+      "mi": 6,
+      "r": {}
+     },
+     "mito": {
+      "e": {},
+      "j": {},
+      "m": 2,
+      "ma": 0,
+      "mi": 0,
+      "r": {}
+     },
+     "numberve": {
+      "e": {},
+      "j": {
+       "barras": 1,
+       "che": 1,
+       "hermano": 2
+      },
+      "m": 57,
+      "ma": 0,
+      "mi": 5,
+      "r": {}
+     },
+     "rbk": {
+      "e": {},
+      "j": {},
+      "m": 17,
+      "ma": 2,
+      "mi": 3,
+      "r": {
+       "jaja": 1
+      }
+     }
+    }
+   },
+   "SR": {
+    "elogios": {},
+    "emoji": {},
+    "favoritos": {},
+    "gente": 3,
+    "habla": {
+     "aya1607": 1,
+     "gp": 1,
+     "mito": 4,
+     "mosy": 1,
+     "og": 1
+    },
+    "hora": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     1,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "jerga": {},
+    "menciona": {},
+    "mencionan": {},
+    "motivos": {},
+    "msgs": 10,
+    "pelean": {},
+    "raid": 0,
+    "raiders": 0,
+    "regresos": {},
+    "responde": {},
+    "retiros": {},
+    "retos": {},
+    "risa": {},
+    "voz": {
+     "mito": {
+      "e": {},
+      "j": {},
+      "m": 4,
+      "ma": 0,
+      "mi": 1,
+      "r": {}
+     },
+     "og": {
+      "e": {},
+      "j": {},
+      "m": 1,
+      "ma": 0,
+      "mi": 0,
+      "r": {}
+     }
+    }
+   },
+   "URBF": {
+    "elogios": {},
+    "emoji": {
+     "👀": 1
+    },
+    "favoritos": {},
+    "gente": 3,
+    "habla": {
+     "christopher": 12,
+     "hades": 9,
+     "og": 1
+    },
+    "hora": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     18,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "jerga": {
+     "bro": 1
+    },
+    "menciona": {
+     "christopher": 4,
+     "dxg": 1,
+     "hades": 5
+    },
+    "mencionan": {
+     "christopher": 1,
+     "dxg": 1,
+     "hades": 1
+    },
+    "motivos": {},
+    "msgs": 22,
+    "pelean": {},
+    "raid": 0,
+    "raiders": 0,
+    "regresos": {},
+    "responde": {
+     "christopher>hades": 3,
+     "hades>christopher": 4
+    },
+    "retiros": {},
+    "retos": {},
+    "risa": {},
+    "voz": {
+     "og": {
+      "e": {
+       "👀": 1
+      },
+      "j": {},
+      "m": 1,
+      "ma": 0,
+      "mi": 0,
+      "r": {}
+     }
+    }
+   },
+   "WOF": {
+    "elogios": {},
+    "emoji": {
+     "⚡": 2,
+     "🎤": 2,
+     "🏆": 2,
+     "🔥": 2
+    },
+    "favoritos": {},
+    "gente": 16,
+    "habla": {
+     "afinnpapa": 4,
+     "lobatn": 1,
+     "magic": 1,
+     "marcos": 1,
+     "npk": 1,
+     "onzass": 3,
+     "rbk": 1,
+     "ruvick": 1,
+     "sanito": 1,
+     "under": 1
+    },
+    "hora": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     2,
+     4,
+     0,
+     5,
+     6,
+     2,
+     0,
+     2,
+     0,
+     3,
+     0,
+     1,
+     0
+    ],
+    "jerga": {
+     "barras": 1,
+     "flow": 1
+    },
+    "menciona": {
+     "krish": 1,
+     "ruvick": 1
+    },
+    "mencionan": {
+     "krish": 1,
+     "ruvick": 1
+    },
+    "motivos": {},
+    "msgs": 26,
+    "pelean": {},
+    "raid": 0,
+    "raiders": 0,
+    "regresos": {},
+    "responde": {},
+    "retiros": {},
+    "retos": {},
+    "risa": {},
+    "voz": {
+     "marcos": {
+      "e": {},
+      "j": {},
+      "m": 1,
+      "ma": 0,
+      "mi": 1,
+      "r": {}
+     },
+     "onzass": {
+      "e": {},
+      "j": {},
+      "m": 3,
+      "ma": 0,
+      "mi": 1,
+      "r": {}
+     },
+     "rbk": {
+      "e": {},
+      "j": {},
+      "m": 1,
+      "ma": 0,
+      "mi": 0,
+      "r": {}
+     },
+     "under": {
+      "e": {},
+      "j": {},
+      "m": 1,
+      "ma": 0,
+      "mi": 0,
+      "r": {}
+     }
+    }
+   }
+  },
+  "2026-12-02": {
+   "CEU": {
+    "elogios": {},
+    "emoji": {},
+    "favoritos": {},
+    "gente": 3,
+    "habla": {
+     "krish": 17,
+     "marcos": 11,
+     "trot": 14
+    },
+    "hora": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     42,
      0,
      0,
      0,
@@ -20025,52 +20882,142 @@
     ],
     "jerga": {},
     "menciona": {
-     "oasis": 1,
-     "six": 1
+     "joakko": 3,
+     "krish": 8,
+     "marcos": 12,
+     "motera": 4,
+     "teito": 6,
+     "trot": 13
     },
     "mencionan": {
-     "oasis": 1,
-     "six": 1
+     "joakko": 2,
+     "krish": 2,
+     "marcos": 2,
+     "motera": 1,
+     "teito": 3,
+     "trot": 2
     },
     "motivos": {},
-    "msgs": 1,
+    "msgs": 42,
     "pelean": {},
     "raid": 0,
     "raiders": 0,
     "regresos": {},
-    "responde": {},
+    "responde": {
+     "krish>marcos": 4,
+     "krish>trot": 4,
+     "marcos>krish": 6,
+     "marcos>trot": 3,
+     "trot>krish": 1,
+     "trot>marcos": 1
+    },
     "retiros": {},
     "retos": {},
-    "risa": {}
+    "risa": {},
+    "voz": {
+     "krish": {
+      "e": {},
+      "j": {},
+      "m": 17,
+      "ma": 0,
+      "mi": 3,
+      "r": {}
+     },
+     "marcos": {
+      "e": {},
+      "j": {},
+      "m": 11,
+      "ma": 0,
+      "mi": 10,
+      "r": {}
+     },
+     "trot": {
+      "e": {},
+      "j": {},
+      "m": 14,
+      "ma": 0,
+      "mi": 0,
+      "r": {}
+     }
+    }
    },
-   "LKR": {
+   "CH": {
     "elogios": {},
-    "emoji": {
-     "💀": 1
-    },
+    "emoji": {},
     "favoritos": {},
-    "gente": 11,
+    "gente": 4,
     "habla": {
-     "adriagner": 2,
-     "aya1607": 1,
-     "caliz": 6,
-     "darnbless": 1,
-     "mcdl": 3,
-     "numberve": 19,
-     "rbk": 1
+     "cnc": 2,
+     "warap": 3
     },
     "hora": [
-     59,
+     0,
      1,
      0,
      0,
      0,
      0,
      0,
+     0,
      2,
-     33,
-     10,
-     16,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "jerga": {},
+    "menciona": {
+     "jazi": 1,
+     "warap": 1
+    },
+    "mencionan": {
+     "jazi": 1,
+     "warap": 1
+    },
+    "motivos": {},
+    "msgs": 8,
+    "pelean": {},
+    "raid": 0,
+    "raiders": 0,
+    "regresos": {},
+    "responde": {
+     "cnc>warap": 1
+    },
+    "retiros": {},
+    "retos": {},
+    "risa": {}
+   },
+   "DDF": {
+    "elogios": {},
+    "emoji": {},
+    "favoritos": {},
+    "gente": 2,
+    "habla": {
+     "numberve": 2
+    },
+    "hora": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
      1,
      0,
      0,
@@ -20086,94 +21033,43 @@
      0
     ],
     "jerga": {
-     "barras": 1,
-     "che": 2,
-     "hermano": 1,
-     "pana": 1
+     "oe": 1
     },
     "menciona": {
-     "adriagner": 1,
-     "caliz": 4,
-     "nobu": 4,
-     "numberve": 2,
-     "walker": 2
+     "criszj": 1,
+     "dominick": 1
     },
     "mencionan": {
-     "adriagner": 1,
-     "caliz": 1,
-     "nobu": 4,
-     "numberve": 2,
-     "walker": 2
+     "criszj": 1,
+     "dominick": 1
     },
     "motivos": {},
-    "msgs": 122,
+    "msgs": 3,
     "pelean": {},
     "raid": 0,
     "raiders": 0,
     "regresos": {},
-    "responde": {
-     "adriagner>numberve": 1
-    },
+    "responde": {},
     "retiros": {},
     "retos": {},
     "risa": {},
     "voz": {
-     "adriagner": {
+     "numberve": {
       "e": {},
       "j": {},
       "m": 2,
-      "ma": 0,
-      "mi": 2,
-      "r": {}
-     },
-     "caliz": {
-      "e": {},
-      "j": {},
-      "m": 6,
-      "ma": 0,
-      "mi": 0,
-      "r": {}
-     },
-     "darnbless": {
-      "e": {},
-      "j": {},
-      "m": 1,
-      "ma": 0,
-      "mi": 1,
-      "r": {}
-     },
-     "numberve": {
-      "e": {},
-      "j": {
-       "barras": 1,
-       "che": 1,
-       "hermano": 1
-      },
-      "m": 19,
-      "ma": 0,
-      "mi": 4,
-      "r": {}
-     },
-     "rbk": {
-      "e": {},
-      "j": {},
-      "m": 1,
       "ma": 0,
       "mi": 0,
       "r": {}
      }
     }
    },
-   "SR": {
+   "FFA": {
     "elogios": {},
     "emoji": {},
     "favoritos": {},
-    "gente": 3,
-    "habla": {
-     "aya1607": 1,
-     "gp": 1,
-     "mosy": 1
-    },
+    "gente": 2,
+    "habla": {},
     "hora": [
      0,
      0,
@@ -20183,8 +21079,8 @@
      0,
      0,
      0,
+     1,
      0,
-     2,
      1,
      0,
      0,
@@ -20204,7 +21100,7 @@
     "menciona": {},
     "mencionan": {},
     "motivos": {},
-    "msgs": 3,
+    "msgs": 2,
     "pelean": {},
     "raid": 0,
     "raiders": 0,
@@ -20214,13 +21110,15 @@
     "retos": {},
     "risa": {}
    },
-   "URBF": {
+   "LKR": {
     "elogios": {},
     "emoji": {},
     "favoritos": {},
-    "gente": 1,
+    "gente": 5,
     "habla": {
-     "christopher": 3
+     "leonart": 1,
+     "majiztral": 1,
+     "numberve": 6
     },
     "hora": [
      0,
@@ -20232,8 +21130,8 @@
      0,
      0,
      0,
-     0,
-     0,
+     1,
+     8,
      3,
      0,
      0,
@@ -20249,16 +21147,23 @@
      0
     ],
     "jerga": {
-     "bro": 1
+     "bro": 1,
+     "oe": 1
     },
     "menciona": {
-     "hades": 1
+     "emilioalva": 1,
+     "kyron": 1,
+     "majiztral": 1,
+     "xclusivo": 1
     },
     "mencionan": {
-     "hades": 1
+     "emilioalva": 1,
+     "kyron": 1,
+     "majiztral": 1,
+     "xclusivo": 1
     },
     "motivos": {},
-    "msgs": 3,
+    "msgs": 12,
     "pelean": {},
     "raid": 0,
     "raiders": 0,
@@ -20266,35 +21171,59 @@
     "responde": {},
     "retiros": {},
     "retos": {},
-    "risa": {}
+    "risa": {
+     "JAJA": 1
+    },
+    "voz": {
+     "leonart": {
+      "e": {},
+      "j": {},
+      "m": 1,
+      "ma": 0,
+      "mi": 0,
+      "r": {}
+     },
+     "majiztral": {
+      "e": {},
+      "j": {},
+      "m": 1,
+      "ma": 1,
+      "mi": 0,
+      "r": {}
+     },
+     "numberve": {
+      "e": {},
+      "j": {},
+      "m": 6,
+      "ma": 0,
+      "mi": 0,
+      "r": {}
+     }
+    }
    },
    "WOF": {
     "elogios": {},
-    "emoji": {
-     "⚡": 1,
-     "🎤": 1,
-     "🏆": 1,
-     "🔥": 1
-    },
+    "emoji": {},
     "favoritos": {},
-    "gente": 3,
+    "gente": 8,
     "habla": {
-     "rbk": 1
+     "afinnpapa": 1,
+     "onzass": 5
     },
     "hora": [
      0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
+     1,
      0,
      0,
      1,
      0,
+     0,
      2,
      0,
+     1,
+     5,
+     1,
+     1,
      0,
      0,
      0,
@@ -20307,14 +21236,11 @@
      0,
      0
     ],
-    "jerga": {
-     "barras": 1,
-     "flow": 1
-    },
+    "jerga": {},
     "menciona": {},
     "mencionan": {},
     "motivos": {},
-    "msgs": 3,
+    "msgs": 12,
     "pelean": {},
     "raid": 0,
     "raiders": 0,
@@ -20324,24 +21250,23 @@
     "retos": {},
     "risa": {},
     "voz": {
-     "rbk": {
+     "onzass": {
       "e": {},
       "j": {},
-      "m": 1,
+      "m": 5,
       "ma": 0,
-      "mi": 0,
+      "mi": 4,
       "r": {}
      }
     }
    }
   }
  },
- "leido": "2026-12-01",
+ "leido": "2026-12-02",
  "servidores": [
   "ACAD",
   "CEU",
   "CH",
-  "CHZ",
   "DDF",
   "DDS",
   "DW",

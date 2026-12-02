@@ -8067,7 +8067,7 @@
      [
       [
        "PichulaMc",
-       "Betelguese"
+       "Benjixo"
       ],
       "PichulaMc",
       ""
@@ -8090,11 +8090,11 @@
      ],
      [
       [
-       "MINIBOY🇨🇱",
-       "NEXUZ🇵🇪"
+       "Miniboy",
+       "NXUZ"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Miniboy 🇨🇱; cobra: NEXUZ🇵🇪; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -8152,7 +8152,17 @@
     3500
    ],
    [
-    "Betelguese",
+    "Benjixo",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Miniboy",
+    "Cuartos",
+    2000
+   ],
+   [
+    "NXUZ",
     "Cuartos",
     2000
    ],
@@ -8171,7 +8181,11 @@
     "Semifinal",
     1750
    ]
-  ]
+  ],
+  "ver": {
+   "min": 2253,
+   "v": 1
+  }
  },
  "388": {
   "dia": "2026-09-29",
@@ -9518,19 +9532,19 @@
      ],
      [
       [
-       "CrisZJ🇵🇪",
-       "Assuan 🇴"
+       "CrisZJ",
+       "Assuan"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: CrisZJ🇵🇪; cobra: Assuan; nadie siguió: ✅ Decidir"
      ],
      [
       [
-       "Player🇻🇪",
-       "Ezias🇵🇾"
+       "Player",
+       "Ezias🥈✒️🧢🐍"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Player🇻🇪; cobra: Ezias🇵🇾; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -9588,6 +9602,21 @@
     3500
    ],
    [
+    "Assuan",
+    "Cuartos",
+    2000
+   ],
+   [
+    "CrisZJ",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Ezias🥈✒️🧢🐍",
+    "Cuartos",
+    2000
+   ],
+   [
     "Majiztral",
     "Cuartos",
     2000
@@ -9598,11 +9627,20 @@
     2000
    ],
    [
+    "Player",
+    "Cuartos",
+    2000
+   ],
+   [
     "Eclipsito",
     "Semifinal",
     1750
    ]
-  ]
+  ],
+  "ver": {
+   "min": 52,
+   "v": 1
+  }
  },
  "396": {
   "dia": "2026-10-04",
@@ -11987,11 +12025,11 @@
      ],
      [
       [
-       "Adriagner🇳🇮",
-       "FISICS🇵🇪"
+       "Adriagner",
+       "Fisics"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Adriagner🇳🇮; cobra: FISICS🇵🇪; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -12059,6 +12097,16 @@
     2000
    ],
    [
+    "Adriagner",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Fisics",
+    "Cuartos",
+    2000
+   ],
+   [
     "MaYeuTyK",
     "Cuartos",
     2000
@@ -12068,7 +12116,11 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 64,
+   "v": 1
+  }
  },
  "407": {
   "dia": "2026-10-05",
@@ -12564,7 +12616,12 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 68,
+   "obs": 1,
+   "v": 1
+  }
  },
  "411": {
   "dia": "2026-10-06",
@@ -13609,7 +13666,6 @@
   "escala": "8-15",
   "fecha": "06/10",
   "links": [
-   "https://discord.com/channels/1469009547971526659/1470097588635176960/1557204711390715986",
    "https://discord.com/channels/1469009547971526659/1470097588635176960/1557213906928271485"
   ],
   "n": 415,
@@ -13639,7 +13695,7 @@
       [
        "Liberia",
        "Number VE",
-       "VALLES-T"
+       "Shadow"
       ],
       "Liberia",
       "triple (3 bandas)"
@@ -13672,22 +13728,6 @@
       ],
       "Carlosss",
       ""
-     ],
-     [
-      [
-       "Carlos",
-       "Sebita🇱🇷"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
-     ],
-     [
-      [
-       "erian 🇵🇦",
-       "CrisZJ🇵🇪"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
      ]
     ],
     "r": "Semifinales"
@@ -13749,11 +13789,16 @@
     2000
    ],
    [
-    "VALLES-T",
+    "Shadow",
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 11,
+   "org": "juega",
+   "v": 1
+  }
  },
  "416": {
   "dia": "2026-10-06",
@@ -14975,7 +15020,11 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 40,
+   "v": 1
+  }
  },
  "425": {
   "dia": "2026-10-07",
@@ -15706,7 +15755,12 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 93,
+   "obs": 1,
+   "v": 1
+  }
  },
  "428": {
   "dia": "2026-09-27",
@@ -16787,7 +16841,12 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 97,
+   "obs": 1,
+   "v": 1
+  }
  },
  "433": {
   "dia": "2026-10-08",
@@ -18911,24 +18970,11 @@
     "b": [
      [
       [
-       "JULIX",
-       "Agus"
-      ],
-      "JULIX",
-      "podio: tercer puesto sin batalla en la llave"
-     ]
-    ],
-    "r": "Tercer puesto"
-   },
-   {
-    "b": [
-     [
-      [
        "Walker",
        "EIDP"
       ],
       "Walker",
-      ""
+      "ganador según #veredictos"
      ]
     ],
     "r": "Final"
@@ -18947,14 +18993,14 @@
     5000
    ],
    [
-    "JULIX",
-    "Tercero",
-    4000
+    "Agus",
+    "Semifinal",
+    3500
    ],
    [
-    "Agus",
-    "Cuarto",
-    3000
+    "JULIX",
+    "Semifinal",
+    3500
    ],
    [
     "EmiZor",
@@ -18976,7 +19022,11 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 59,
+   "v": 1
+  }
  },
  "444": {
   "dia": "2026-10-10",
@@ -19116,7 +19166,11 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 36,
+   "v": 1
+  }
  },
  "446": {
   "dia": "2026-10-10",
@@ -19262,7 +19316,12 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 83,
+   "obs": 1,
+   "v": 1
+  }
  },
  "447": {
   "dia": "2026-10-10",
@@ -19279,10 +19338,10 @@
     "b": [
      [
       [
-       "Oasis, Letrao🇨🇱",
+       "Oasis, letrao",
        "kerkoide"
       ],
-      "Oasis, Letrao🇨🇱",
+      "Oasis, letrao",
       ""
      ],
      [
@@ -19348,10 +19407,10 @@
     "b": [
      [
       [
-       "Oasis, Letrao🇨🇱",
+       "Oasis, letrao",
        "Guess"
       ],
-      "Oasis, Letrao🇨🇱",
+      "Oasis, letrao",
       ""
      ],
      [
@@ -19385,10 +19444,10 @@
     "b": [
      [
       [
-       "Oasis, Letrao🇨🇱",
+       "Oasis, letrao",
        "Verc"
       ],
-      "Oasis, Letrao🇨🇱",
+      "Oasis, letrao",
       ""
      ],
      [
@@ -19406,10 +19465,10 @@
     "b": [
      [
       [
-       "Oasis, Letrao🇨🇱",
+       "Oasis, letrao",
        "Snow"
       ],
-      "Oasis, Letrao🇨🇱",
+      "Oasis, letrao",
       ""
      ]
     ],
@@ -19434,12 +19493,12 @@
     5250
    ],
    [
-    "Letrao🇨🇱",
+    "Oasis",
     "Campeón",
     5000
    ],
    [
-    "Oasis",
+    "letrao",
     "Campeón",
     5000
    ],
@@ -19508,7 +19567,11 @@
     "Octavos",
     625
    ]
-  ]
+  ],
+  "ver": {
+   "min": 7258,
+   "v": 1
+  }
  },
  "448": {
   "dia": "2026-10-11",
@@ -19893,7 +19956,11 @@
     "Octavos",
     1250
    ]
-  ]
+  ],
+  "ver": {
+   "min": 129,
+   "v": 1
+  }
  },
  "450": {
   "dia": "2026-10-08",
@@ -20317,7 +20384,7 @@
        "ONZASS"
       ],
       "VIXOVERSO",
-      "Revivido: onzass"
+      "Revivido: onzas.s 🇻🇪"
      ],
      [
       [
@@ -20353,10 +20420,10 @@
      ],
      [
       [
-       "Mau KC 🇨🇴, Denik",
+       "Mau KC, Denik",
        "Jupiter"
       ],
-      "Mau KC 🇨🇴, Denik",
+      "Mau KC, Denik",
       ""
      ],
      [
@@ -20368,7 +20435,7 @@
        "ikonoxx"
       ],
       "Erian, ONZASS",
-      "triple (5 bandas, pasan 2); también pasa: onzass"
+      "triple (5 bandas, pasan 2); también pasa: onzas.s 🇻🇪"
      ]
     ],
     "r": "Octavos"
@@ -20393,10 +20460,10 @@
      ],
      [
       [
-       "Mau KC 🇨🇴, Denik",
+       "Mau KC, Denik",
        "Majiztral"
       ],
-      "Mau KC 🇨🇴, Denik",
+      "Mau KC, Denik",
       ""
      ],
      [
@@ -20423,7 +20490,7 @@
      [
       [
        "Guess",
-       "Mau KC 🇨🇴, Denik"
+       "Mau KC, Denik"
       ],
       "Guess",
       ""
@@ -20473,7 +20540,7 @@
     2625
    ],
    [
-    "Mau KC 🇨🇴",
+    "Mau KC",
     "Semifinal",
     2625
    ],
@@ -20542,7 +20609,11 @@
     "Octavos",
     625
    ]
-  ]
+  ],
+  "ver": {
+   "min": 154,
+   "v": 1
+  }
  },
  "455": {
   "dia": "2026-10-12",
@@ -20664,7 +20735,11 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 48,
+   "v": 1
+  }
  },
  "456": {
   "dia": "2026-10-11",
@@ -20852,7 +20927,7 @@
        "OEP"
       ],
       "yinn, Verc",
-      "triple (3 bandas, pasan 2); también pasa: Verc"
+      "triple (3 bandas, pasan 2); también pasa: verc 🇨🇱"
      ],
      [
       [
@@ -20861,7 +20936,7 @@
        "Cajita"
       ],
       "Snow, Teito",
-      "triple (3 bandas, pasan 2); también pasa: Teo🇨🇴; Drafteado: snow"
+      "triple (3 bandas, pasan 2); también pasa: Teito; Drafteado: snow🇨🇴"
      ],
      [
       [
@@ -20879,7 +20954,7 @@
        "Lvel 🇻🇪"
       ],
       "JJ, ONZASS",
-      "triple (3 bandas, pasan 2); también pasa: onzas 🇻🇪; Drafteado: JJ 🇨🇴"
+      "triple (3 bandas, pasan 2); también pasa: ONZAS🇻🇪; Drafteado: JJ🇨🇴"
      ],
      [
       [
@@ -20888,7 +20963,7 @@
        "Keider"
       ],
       "Makmah, NC",
-      "triple (3 bandas, pasan 2); también pasa: Nc"
+      "triple (3 bandas, pasan 2); también pasa: nc🇰🇷"
      ],
      [
       [
@@ -20897,7 +20972,7 @@
        "Ariaxer"
       ],
       "Guess, Efimero",
-      "triple (3 bandas, pasan 2); también pasa: Efimero 🇨🇱; Drafteado: Guess 🇦🇷"
+      "triple (3 bandas, pasan 2); también pasa: EFIMERO🇨🇱; Drafteado: Guess 🇦🇷"
      ],
      [
       [
@@ -20915,7 +20990,7 @@
        "DO-C"
       ],
       "Zignos, EmiZor",
-      "triple (3 bandas, pasan 2); también pasa: emi 🇲🇽"
+      "triple (3 bandas, pasan 2); también pasa: Emi 🇲🇽"
      ]
     ],
     "r": "Octavos"
@@ -21114,7 +21189,11 @@
     "Cuartos",
     1250
    ]
-  ]
+  ],
+  "ver": {
+   "min": 100,
+   "v": 1
+  }
  },
  "459": {
   "dia": "2026-10-12",
@@ -21411,7 +21490,11 @@
     "Octavos",
     1250
    ]
-  ]
+  ],
+  "ver": {
+   "min": 33,
+   "v": 1
+  }
  },
  "460": {
   "dia": "2026-10-12",
@@ -22466,7 +22549,10 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "v": 1
+  }
  },
  "466": {
   "dia": "2026-10-13",
@@ -23212,17 +23298,17 @@
        "Teito"
       ],
       "Warap, Verc",
-      "triple (4 bandas, pasan 2); también pasa: Verc"
+      "triple (4 bandas, pasan 2); también pasa: verc 🇨🇱"
      ],
      [
       [
        "PichulaMc",
        "Agus",
        "SINTEXT",
-       "MTZ"
+       "DSM"
       ],
       "PichulaMc, Agus",
-      "triple (4 bandas, pasan 2); también pasa: agus"
+      "triple (4 bandas, pasan 2); también pasa: agus🇦🇷"
      ],
      [
       [
@@ -23233,7 +23319,7 @@
        "Makmah"
       ],
       "Liberia, nemmii_as",
-      "triple (5 bandas, pasan 2); también pasa: Nemi 🇦🇷"
+      "triple (5 bandas, pasan 2); también pasa: nemmii_as"
      ],
      [
       [
@@ -23245,7 +23331,7 @@
        "Jult"
       ],
       "Gocho, Cronox, Provenza",
-      "triple (6 bandas, pasan 3); también pasa: cronox 🇨🇱 / za"
+      "triple (6 bandas, pasan 3); también pasa: Cronox 🇨🇱 / za🇦🇷"
      ]
     ],
     "r": "Octavos"
@@ -23376,6 +23462,11 @@
     1250
    ],
    [
+    "DSM",
+    "Octavos",
+    1250
+   ],
+   [
     "Jult",
     "Octavos",
     1250
@@ -23392,11 +23483,6 @@
    ],
    [
     "Lord Viruzz",
-    "Octavos",
-    1250
-   ],
-   [
-    "MTZ",
     "Octavos",
     1250
    ],
@@ -23420,7 +23506,11 @@
     "Octavos",
     1250
    ]
-  ]
+  ],
+  "ver": {
+   "min": 79,
+   "v": 1
+  }
  },
  "470": {
   "dia": "2026-10-14",
@@ -23560,7 +23650,11 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 58,
+   "v": 1
+  }
  },
  "471": {
   "dia": "2026-10-14",
@@ -23900,7 +23994,7 @@
        "Zaik 🇪🇸"
       ],
       "Zignos, ikonoxx",
-      "triple (3 bandas, pasan 2); también pasa: IKONOX 🇺🇾; Drafteado: Zignos"
+      "triple (3 bandas, pasan 2); también pasa: IKONOX 🇺🇾; Drafteado: zIGNOS 🇩🇴"
      ],
      [
       [
@@ -23913,11 +24007,11 @@
      ],
      [
       [
-       "Mr Still Ballin",
+       "Over",
        "Under",
        "Chente"
       ],
-      "Mr Still Ballin, Under",
+      "Over, Under",
       "triple (3 bandas, pasan 2); también pasa: Under🇨🇴; Drafteado: mr still ballin 🇳🇴"
      ],
      [
@@ -23927,7 +24021,7 @@
        "Bloody"
       ],
       "Abyssus, Verc",
-      "triple (3 bandas, pasan 2); también pasa: Verc"
+      "triple (3 bandas, pasan 2); también pasa: verc 🇨🇱"
      ],
      [
       [
@@ -23945,7 +24039,7 @@
        "Chop"
       ],
       "Six, Vandu",
-      "triple (3 bandas, pasan 2); también pasa: vandu🇨🇦; Drafteado: six"
+      "triple (3 bandas, pasan 2); también pasa: vandu 🇨🇦; Drafteado: six"
      ]
     ],
     "r": "Octavos"
@@ -23971,7 +24065,7 @@
      [
       [
        "Verc, Abyssus",
-       "Mr Still Ballin, Under"
+       "Over, Under"
       ],
       "Verc, Abyssus",
       ""
@@ -23999,10 +24093,10 @@
      ],
      [
       [
-       "Verc, Abyssus, Mr Still Ballin",
+       "Verc, Abyssus, Over",
        "Luzzano, Delux, Six"
       ],
-      "Verc, Abyssus, Mr Still Ballin",
+      "Verc, Abyssus, Over",
       ""
      ]
     ],
@@ -24013,7 +24107,7 @@
      [
       [
        "Oasis, Colesito, PichulaMc, Zignos",
-       "Mr Still Ballin, Verc, Abyssus, Six"
+       "Over, Verc, Abyssus, Six"
       ],
       "Oasis, Colesito, PichulaMc, Zignos",
       ""
@@ -24040,7 +24134,7 @@
     3750
    ],
    [
-    "Mr Still Ballin",
+    "Over",
     "Subcampeón",
     3125
    ],
@@ -24144,7 +24238,11 @@
     "Cuartos",
     1250
    ]
-  ]
+  ],
+  "ver": {
+   "min": 131,
+   "v": 1
+  }
  },
  "473": {
   "dia": "2026-10-14",
@@ -24748,11 +24846,6 @@
     2500
    ],
    [
-    "nemmii_as",
-    "Cuartos",
-    2500
-   ],
-   [
     "PichulaMc",
     "Cuartos",
     2500
@@ -24761,6 +24854,16 @@
     "Six",
     "Cuartos",
     2500
+   ],
+   [
+    "nemmii_as",
+    "Cuartos",
+    2500
+   ],
+   [
+    ".SosaATR",
+    "Octavos",
+    1250
    ],
    [
     "BTRX",
@@ -24803,11 +24906,6 @@
     1250
    ],
    [
-    ".SosaATR",
-    "Octavos",
-    1250
-   ],
-   [
     "Tuca",
     "Octavos",
     1250
@@ -24817,7 +24915,11 @@
     "Octavos",
     1250
    ]
-  ]
+  ],
+  "ver": {
+   "min": 86,
+   "v": 1
+  }
  },
  "477": {
   "dia": "2026-10-16",
@@ -24838,7 +24940,7 @@
        "Xubaru"
       ],
       "Guess",
-      "Revivido: Ax🇻🇪"
+      "Revivido: AX🇩🇪"
      ],
      [
       [
@@ -24846,7 +24948,7 @@
        "Makmah"
       ],
       "nemmii_as",
-      "Revivido: makma 🇻🇪"
+      "Revivido: MAKMA🇻🇪"
      ],
      [
       [
@@ -24862,7 +24964,7 @@
        "Molusco"
       ],
       "Panchok",
-      "Revivido: Molusco"
+      "Revivido: Molusco 🇦🇷"
      ],
      [
       [
@@ -24870,7 +24972,7 @@
        "1200"
       ],
       "Liberia",
-      "Revivido: 1200 🇰🇷"
+      "Revivido: 1200 🇨🇷"
      ],
      [
       [
@@ -25045,7 +25147,11 @@
     "Octavos",
     1250
    ]
-  ]
+  ],
+  "ver": {
+   "min": 134,
+   "v": 1
+  }
  },
  "478": {
   "dia": "2026-10-16",
@@ -25575,16 +25681,16 @@
        "Teito"
       ],
       "Snow, Verc",
-      "triple (3 bandas, pasan 2); también pasa: Verc"
+      "triple (3 bandas, pasan 2); también pasa: verc 🇨🇱"
      ],
      [
       [
-       "Mr Still Ballin",
+       "Over",
        "Neo",
        "Paria"
       ],
-      "Mr Still Ballin, Neo",
-      "triple (3 bandas, pasan 2); también pasa: Neo🇦🇷; Revivido: Paria🇦🇷"
+      "Over, Neo",
+      "triple (3 bandas, pasan 2); también pasa: Neo 🇦🇷; Revivido: Paria 🇦🇷"
      ],
      [
       [
@@ -25593,7 +25699,7 @@
        "Joshema"
       ],
       "Zignos, Provenza",
-      "triple (3 bandas, pasan 2); también pasa: za; Drafteado: Zignos"
+      "triple (3 bandas, pasan 2); también pasa: ZA 🇺🇸; Drafteado: zIGNOS 🇩🇴"
      ],
      [
       [
@@ -25602,7 +25708,7 @@
        "Xclusivo"
       ],
       "Bloody, Makmah",
-      "triple (3 bandas, pasan 2); también pasa: makma 🇻🇪"
+      "triple (3 bandas, pasan 2); también pasa: MAKMA 🇻🇪"
      ],
      [
       [
@@ -25611,7 +25717,7 @@
        "Paria"
       ],
       "OG, Colesito",
-      "triple (3 bandas, pasan 2); también pasa: colesito"
+      "triple (3 bandas, pasan 2); también pasa: colesito🇨🇴"
      ],
      [
       [
@@ -25655,7 +25761,7 @@
      [
       [
        "Oasis, Trot",
-       "Neo, Mr Still Ballin"
+       "Neo, Over"
       ],
       "Oasis, Trot",
       "Drafteado: NEO 🇦🇷"
@@ -25789,13 +25895,8 @@
     1250
    ],
    [
-    "Mr Still Ballin",
+    "Over",
     "Cuartos",
-    1250
-   ],
-   [
-    "nemmii_as",
-    "Octavos",
     1250
    ],
    [
@@ -25819,11 +25920,20 @@
     1250
    ],
    [
+    "nemmii_as",
+    "Octavos",
+    1250
+   ],
+   [
     "yinn",
     "Cuartos",
     1250
    ]
-  ]
+  ],
+  "ver": {
+   "min": 125,
+   "v": 1
+  }
  },
  "481": {
   "dia": "2026-10-16",
@@ -26236,7 +26346,7 @@
       [
        "Jupiter",
        "Guess",
-       "lil, Gosu Z"
+       "Gosu Z"
       ],
       "Jupiter, Guess",
       "triple (3 bandas, pasan 2); también pasa: Guess 🇦🇷"
@@ -26257,7 +26367,7 @@
        "MTZ"
       ],
       "Provenza, Vandu",
-      "triple (3 bandas, pasan 2); también pasa: vandu🇨🇦"
+      "triple (3 bandas, pasan 2); también pasa: vandu 🇨🇦"
      ],
      [
       [
@@ -26266,7 +26376,7 @@
        "Player"
       ],
       "Erian, Verc",
-      "triple (3 bandas, pasan 2); también pasa: Verc"
+      "triple (3 bandas, pasan 2); también pasa: verc 🇨🇱"
      ]
     ],
     "r": "Cuartos"
@@ -26329,8 +26439,23 @@
     2500
    ],
    [
+    "Gosu Z",
+    "Cuartos",
+    2000
+   ],
+   [
     "Jult",
     "Cuartos",
+    2000
+   ],
+   [
+    "Jupiter",
+    "Semifinal",
+    2000
+   ],
+   [
+    "LRS",
+    "Semifinal",
     2000
    ],
    [
@@ -26344,36 +26469,20 @@
     2000
    ],
    [
-    "Jupiter",
-    "Semifinal",
-    1750
-   ],
-   [
-    "LRS",
-    "Semifinal",
-    1750
-   ],
-   [
     "Provenza",
     "Subcampeón",
-    1666
+    2000
    ],
    [
     "Vandu",
     "Subcampeón",
-    1666
-   ],
-   [
-    "Gosu Z",
-    "Cuartos",
-    1000
-   ],
-   [
-    "lil",
-    "Cuartos",
-    1000
+    2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 75,
+   "v": 1
+  }
  },
  "484": {
   "dia": "2026-10-18",
@@ -26404,7 +26513,7 @@
        "Player"
       ],
       "Six, Chop",
-      "triple (3 bandas, pasan 2); también pasa: Chop🇭🇳"
+      "triple (3 bandas, pasan 2); también pasa: CHOP🇭🇳"
      ],
      [
       [
@@ -26641,11 +26750,6 @@
     1250
    ],
    [
-    "nemmii_as",
-    "Octavos",
-    1250
-   ],
-   [
     "Neo",
     "Octavos",
     1250
@@ -26664,8 +26768,17 @@
     "Soulb",
     "Octavos",
     1250
+   ],
+   [
+    "nemmii_as",
+    "Octavos",
+    1250
    ]
-  ]
+  ],
+  "ver": {
+   "min": 60,
+   "v": 1
+  }
  },
  "485": {
   "dia": "2026-10-18",
@@ -26676,7 +26789,7 @@
   ],
   "n": 485,
   "nombre": "LA ISLA DE OKINAWA V.1",
-  "participantes": 22,
+  "participantes": 21,
   "rondas": [
    {
     "b": [
@@ -26689,7 +26802,7 @@
        "Xubaru"
       ],
       "Panchok, 1200",
-      "triple (5 bandas, pasan 2); también pasa: 1200 🇰🇷; Drafteado: Panchok 🇨🇱"
+      "triple (5 bandas, pasan 2); también pasa: 1200 🇨🇷; Drafteado: Panchok 🇨🇱"
      ],
      [
       [
@@ -26700,7 +26813,7 @@
        "ONZASS"
       ],
       "Liberia, Tam",
-      "triple (5 bandas, pasan 2); también pasa: tam"
+      "triple (5 bandas, pasan 2); también pasa: tam🇻🇪"
      ],
      [
       [
@@ -26709,10 +26822,10 @@
        "Jobaking",
        "Oasis",
        "Vandu",
-       "Cazafla anti cazanova🇭🇹"
+       "Cazafla anti cazanova🇧🇦"
       ],
       "Polosport, Warap",
-      "triple (6 bandas, pasan 2); también pasa: warap🇦🇷"
+      "triple (6 bandas, pasan 2); también pasa: WARAP🇦🇷"
      ],
      [
       [
@@ -26811,7 +26924,7 @@
     937
    ],
    [
-    "Cazafla anti cazanova🇭🇹",
+    "Cazafla anti cazanova🇧🇦",
     "R32",
     625
    ],
@@ -26865,7 +26978,11 @@
     "R32",
     625
    ]
-  ]
+  ],
+  "ver": {
+   "min": 251,
+   "v": 1
+  }
  },
  "486": {
   "dia": "2026-10-18",
@@ -27054,11 +27171,11 @@
      ],
      [
       [
-       "Sin límites 🇵🇪",
-       "emi 🇲🇽"
+       "Sin Limites",
+       "EmiZor"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Sin límites 🇵🇪; cobra: Emi 🇲🇽; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -27071,7 +27188,7 @@
        "Makmah"
       ],
       "Molusco",
-      "Walk-in 1: Molusco"
+      "Walk-in 1: Molusco 🇦🇷"
      ],
      [
       [
@@ -27134,6 +27251,11 @@
     3000
    ],
    [
+    "EmiZor",
+    "Cuartos",
+    2000
+   ],
+   [
     "Guess",
     "Cuartos",
     2000
@@ -27142,8 +27264,17 @@
     "Joshema",
     "Cuartos",
     2000
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 52,
+   "v": 1
+  }
  },
  "488": {
   "dia": "2026-10-19",
@@ -27793,7 +27924,11 @@
     "Octavos",
     416
    ]
-  ]
+  ],
+  "ver": {
+   "min": 113,
+   "v": 1
+  }
  },
  "491": {
   "dia": "2026-10-19",
@@ -28352,7 +28487,7 @@
        "Calíz"
       ],
       "Provenza, Neo",
-      "triple (3 bandas, pasan 2); también pasa: Neo🇦🇷"
+      "triple (3 bandas, pasan 2); también pasa: Neo 🇦🇷"
      ],
      [
       [
@@ -28361,7 +28496,7 @@
        "Drexx"
       ],
       "NC, Six",
-      "triple (3 bandas, pasan 2); también pasa: six; Drafteado: Nc"
+      "triple (3 bandas, pasan 2); también pasa: six; Drafteado: nc🇰🇷"
      ],
      [
       [
@@ -28370,7 +28505,7 @@
        "Kourier"
       ],
       "Oasis, Snow",
-      "triple (3 bandas, pasan 2); también pasa: Seko Boy🇨🇴"
+      "triple (3 bandas, pasan 2); también pasa: seko boy🇨🇴"
      ],
      [
       [
@@ -28379,7 +28514,7 @@
        "Jobaking"
       ],
       "Abyssus, Velatz",
-      "triple (3 bandas, pasan 2); también pasa: Shisui 🇯🇵; Drafteado: Abyssus 🇨🇦"
+      "triple (3 bandas, pasan 2); también pasa: SHISUI 🇨🇱; Drafteado: abyssus 🇵🇦"
      ],
      [
       [
@@ -28388,7 +28523,7 @@
        "Makmah"
       ],
       "PichulaMc, Tam",
-      "triple (3 bandas, pasan 2); también pasa: tam"
+      "triple (3 bandas, pasan 2); también pasa: tam🇻🇪"
      ],
      [
       [
@@ -28397,7 +28532,7 @@
        "Cronox"
       ],
       "AKARK, Desu",
-      "triple (3 bandas, pasan 2); también pasa: DESUU 🇨🇱; Drafteado: asura 🇯🇵"
+      "triple (3 bandas, pasan 2); también pasa: DESUU 🇨🇱; Drafteado: AKARK"
      ],
      [
       [
@@ -28406,7 +28541,7 @@
        "Musicdum"
       ],
       "Player, Andres",
-      "triple (3 bandas, pasan 2); también pasa: nhp 🇨🇱"
+      "triple (3 bandas, pasan 2); también pasa: NHP 🇨🇱"
      ],
      [
       [
@@ -28417,7 +28552,7 @@
        "Dyzz"
       ],
       "Vandu, SULTAN",
-      "triple (5 bandas, pasan 2); también pasa: Sultán🇧🇴; Drafteado: vandu 🇨🇦"
+      "triple (5 bandas, pasan 2); también pasa: Sultán 🇧🇴; Drafteado: vandu 🇨🇦"
      ]
     ],
     "r": "Octavos"
@@ -28517,6 +28652,11 @@
     3125
    ],
    [
+    "AKARK",
+    "Semifinal",
+    3000
+   ],
+   [
     "Vandu",
     "Semifinal",
     3000
@@ -28540,11 +28680,6 @@
     "Provenza",
     "Subcampeón",
     1875
-   ],
-   [
-    "AKARK",
-    "Semifinal",
-    1750
    ],
    [
     "Six",
@@ -28626,7 +28761,11 @@
     "Octavos",
     1250
    ]
-  ]
+  ],
+  "ver": {
+   "min": 130,
+   "v": 1
+  }
  },
  "494": {
   "dia": "2026-10-21",
@@ -29649,7 +29788,7 @@
      [
       [
        "Aldre",
-       "Ineedrubbers🇮🇱",
+       "INEEDRUBBERS🇮🇱",
        "Andres"
       ],
       "Aldre",
@@ -29657,10 +29796,10 @@
      ],
      [
       [
-       "SULTAN",
-       "Andres"
+       "Andres",
+       "SULTAN"
       ],
-      "SULTAN",
+      "Andres",
       ""
      ],
      [
@@ -29690,14 +29829,6 @@
        "DarnBless"
       ],
       "Aldre",
-      ""
-     ],
-     [
-      [
-       "DarnBless",
-       "SULTAN"
-      ],
-      "DarnBless",
       ""
      ]
     ],
@@ -29735,11 +29866,6 @@
     5000
    ],
    [
-    "SULTAN",
-    "Semifinal",
-    3500
-   ],
-   [
     "Andres",
     "Cuartos",
     2000
@@ -29750,7 +29876,12 @@
     2000
    ],
    [
-    "Ineedrubbers🇮🇱",
+    "INEEDRUBBERS🇮🇱",
+    "Cuartos",
+    2000
+   ],
+   [
+    "SULTAN",
     "Cuartos",
     2000
    ],
@@ -29759,7 +29890,11 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 12,
+   "v": 1
+  }
  },
  "499": {
   "dia": "2026-10-22",
@@ -30008,7 +30143,11 @@
     "Octavos",
     1250
    ]
-  ]
+  ],
+  "ver": {
+   "min": 94,
+   "v": 1
+  }
  },
  "500": {
   "dia": "2026-10-22",
@@ -30053,7 +30192,7 @@
        "Makmah"
       ],
       "",
-      "cobra: Uzi; cobra: makmah 🇻🇪; nadie siguió: ✅ Decidir"
+      "cobra: Uzi; cobra: Makmah 🇻🇪; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -30122,7 +30261,11 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 17,
+   "v": 1
+  }
  },
  "501": {
   "dia": "2026-10-23",
@@ -30423,7 +30566,7 @@
      [
       [
        "Carlosss",
-       "VALLES-T"
+       "Shadow"
       ],
       "Carlosss",
       ""
@@ -30507,7 +30650,7 @@
     2000
    ],
    [
-    "VALLES-T",
+    "Shadow",
     "Cuartos",
     2000
    ],
@@ -30516,7 +30659,11 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 47,
+   "v": 1
+  }
  },
  "503": {
   "dia": "2026-10-23",
@@ -30921,10 +31068,10 @@
      ],
      [
       [
-       "Mathhias, LUIS 🇦🇷",
+       "Mathhias, LUIS",
        "Hotaru Adeyemi 🏳️‍⚧️, TøKīØ🦠🧠"
       ],
-      "Mathhias, LUIS 🇦🇷",
+      "Mathhias, LUIS",
       ""
      ]
     ],
@@ -31110,7 +31257,7 @@
     625
    ],
    [
-    "LUIS 🇦🇷",
+    "LUIS",
     "Octavos",
     625
    ],
@@ -31417,7 +31564,11 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 44,
+   "v": 1
+  }
  },
  "507": {
   "dia": "2026-10-23",
@@ -31434,10 +31585,10 @@
     "b": [
      [
       [
-       "VALLES-T",
+       "Shadow",
        "Dominick"
       ],
-      "VALLES-T",
+      "Shadow",
       ""
      ],
      [
@@ -31472,7 +31623,7 @@
      [
       [
        "Xubaru",
-       "VALLES-T"
+       "Shadow"
       ],
       "Xubaru",
       ""
@@ -31515,7 +31666,7 @@
     3500
    ],
    [
-    "VALLES-T",
+    "Shadow",
     "Semifinal",
     3500
    ],
@@ -31544,7 +31695,11 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 32,
+   "v": 1
+  }
  },
  "508": {
   "dia": "2026-10-24",
@@ -31562,7 +31717,7 @@
      [
       [
        "Adriagner",
-       "VALLES-T"
+       "Shadow"
       ],
       "Adriagner",
       ""
@@ -31599,7 +31754,7 @@
      [
       [
        "Adriagner",
-       "Noa"
+       "Noah"
       ],
       "Adriagner",
       ""
@@ -31647,7 +31802,7 @@
     3500
    ],
    [
-    "Noa",
+    "Noah",
     "Semifinal",
     3500
    ],
@@ -31667,11 +31822,15 @@
     2000
    ],
    [
-    "VALLES-T",
+    "Shadow",
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 33,
+   "v": 1
+  }
  },
  "509": {
   "dia": "2026-10-24",
@@ -31798,7 +31957,11 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 26,
+   "v": 1
+  }
  },
  "510": {
   "dia": "2026-10-24",
@@ -31864,7 +32027,7 @@
        "Dominick"
       ],
       "NXUZ",
-      "Walk-in 1: Nexuz; Walk-in 1: Dominick🇵🇪"
+      "Walk-in 1: Nexuz; Walk-in 1: Dominick 🇵🇪"
      ]
     ],
     "r": "Semifinales"
@@ -31925,7 +32088,11 @@
     "Semifinal",
     1750
    ]
-  ]
+  ],
+  "ver": {
+   "min": 30,
+   "v": 1
+  }
  },
  "511": {
   "dia": "2026-10-25",
@@ -31954,7 +32121,7 @@
        "Sin Limites"
       ],
       "Bloody",
-      "Revivido: Sin límites 🇵🇪"
+      "Revivido: sin límites 🇵🇪"
      ],
      [
       [
@@ -31967,7 +32134,7 @@
      [
       [
        "Sin Limites",
-       "Lizeninn"
+       "Mito"
       ],
       "Sin Limites",
       ""
@@ -31980,7 +32147,7 @@
      [
       [
        "Bloody",
-       "Fix 17"
+       "Fix"
       ],
       "Bloody",
       ""
@@ -32028,7 +32195,7 @@
     3750
    ],
    [
-    "Fix 17",
+    "Fix",
     "Semifinal",
     3500
    ],
@@ -32043,11 +32210,16 @@
     2000
    ],
    [
-    "Lizeninn",
+    "Mito",
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 31,
+   "org": "juega",
+   "v": 1
+  }
  },
  "512": {
   "dia": "2026-10-24",
@@ -32080,10 +32252,18 @@
      ],
      [
       [
-       "Zack🇺🇸, Cody🇺🇸",
+       "Colo, Dynoco",
+       "Artezzy, Soneto"
+      ],
+      "Colo, Dynoco",
+      ""
+     ],
+     [
+      [
+       "ZACK 🇺🇸, CODY 🇺🇸",
        "Teito, NILS"
       ],
-      "Zack🇺🇸, Cody🇺🇸",
+      "ZACK 🇺🇸, CODY 🇺🇸",
       ""
      ],
      [
@@ -32097,7 +32277,7 @@
      [
       [
        "Marto AR, Guess",
-       "Lizeninn, Molusco"
+       "Mito, Molusco"
       ],
       "Marto AR, Guess",
       ""
@@ -32117,14 +32297,6 @@
       ],
       "NC, Lukas",
       ""
-     ],
-     [
-      [
-       "Colo el rojito, Dynoco",
-       "Artezzy, Soneto"
-      ],
-      "Colo el rojito, Dynoco",
-      "ganador: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -32157,10 +32329,10 @@
      ],
      [
       [
-       "Zack🇺🇸, Cody🇺🇸",
+       "ZACK 🇺🇸, CODY 🇺🇸",
        "NC, Lukas"
       ],
-      "Zack🇺🇸, Cody🇺🇸",
+      "ZACK 🇺🇸, CODY 🇺🇸",
       ""
      ]
     ],
@@ -32179,7 +32351,7 @@
      [
       [
        "EL TERROR DE TU WA 🇦🇷",
-       "Zack🇺🇸, Cody🇺🇸"
+       "ZACK 🇺🇸, CODY 🇺🇸"
       ],
       "EL TERROR DE TU WA 🇦🇷",
       "Sin integrantes: EL TERROR DE TU WA 🇦🇷"
@@ -32195,7 +32367,7 @@
        "Six, MATUK 🇦🇷"
       ],
       "EL TERROR DE TU WA 🇦🇷",
-      "ganador: ✅ Decidir"
+      "ganador: ✅ Decidir; Sin integrantes: EL TERROR DE TU WA 🇦🇷"
      ]
     ],
     "r": "Final"
@@ -32218,7 +32390,7 @@
     3750
    ],
    [
-    "Cody🇺🇸",
+    "CODY 🇺🇸",
     "Semifinal",
     2625
    ],
@@ -32233,7 +32405,7 @@
     2625
    ],
    [
-    "Zack🇺🇸",
+    "ZACK 🇺🇸",
     "Semifinal",
     2625
    ],
@@ -32313,12 +32485,12 @@
     625
    ],
    [
-    "Lizeninn",
+    "Makmah",
     "Octavos",
     625
    ],
    [
-    "Makmah",
+    "Mito",
     "Octavos",
     625
    ],
@@ -32347,7 +32519,11 @@
     "Octavos",
     625
    ]
-  ]
+  ],
+  "ver": {
+   "min": 140,
+   "v": 1
+  }
  },
  "513": {
   "dia": "2026-10-25",
@@ -32487,7 +32663,11 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 44,
+   "v": 1
+  }
  },
  "514": {
   "dia": "2026-10-25",
@@ -34826,11 +35006,11 @@
      ],
      [
       [
-       "BTRECE",
-       "RICARD"
+       "Btrece",
+       "Richard"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: BTRECE; cobra: RICARD; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -34950,6 +35130,11 @@
     2500
    ],
    [
+    "Btrece",
+    "Octavos",
+    1250
+   ],
+   [
     "Dyzz",
     "Octavos",
     1250
@@ -34966,6 +35151,11 @@
    ],
    [
     "Mathhias",
+    "Octavos",
+    1250
+   ],
+   [
+    "Richard",
     "Octavos",
     1250
    ],
@@ -35021,11 +35211,11 @@
      ],
      [
       [
-       "Millonari-O 🇵🇾 + Last 🇺🇾",
-       "Lrs🇦🇷 + Artezzy 🇵🇪"
+       "Millonari-O, LAST",
+       "LRS, Artezzy"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Millonari-O 🇵🇾 + Last 🇺🇾; cobra: Lrs🇦🇷 + Artezzy 🇵🇪; nadie siguió: ✅ Decidir"
      ],
      [
       [
@@ -35109,6 +35299,16 @@
     "Scot",
     "Semifinal",
     2625
+   ],
+   [
+    "LAST",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Millonari-O",
+    "Cuartos",
+    1250
    ],
    [
     "NXUZ",
@@ -35502,11 +35702,11 @@
      ],
      [
       [
-       "Wackmc🇪🇸",
+       "Wackmc🇻🇪",
        "Tam",
        "Miniboy"
       ],
-      "Wackmc🇪🇸",
+      "Wackmc🇻🇪",
       "triple (3 bandas); ganador: ✅ Decidir"
      ]
     ],
@@ -35609,7 +35809,11 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 159,
+   "v": 1
+  }
  },
  "531": {
   "dia": "2026-10-26",
@@ -35975,7 +36179,7 @@
        "ANG"
       ],
       "Makmah, Zignos",
-      "triple (5 bandas, pasan 2); también pasa: Zignos"
+      "triple (5 bandas, pasan 2); también pasa: zIGNOS 🇩🇴"
      ],
      [
       [
@@ -35986,7 +36190,7 @@
        "Jult"
       ],
       "Badterne, PRAISERIZA",
-      "triple (5 bandas, pasan 2); también pasa: praiseriza"
+      "triple (5 bandas, pasan 2); también pasa: praiseriza 🇻🇪"
      ],
      [
       [
@@ -35999,7 +36203,7 @@
        "PichulaMc"
       ],
       "Zignos, Kyss, Parttttt🎅🏿",
-      "triple (7 bandas, pasan 3); también pasa: kyss / Parttttt🎅🏿; Drafteado: Zignos"
+      "triple (7 bandas, pasan 3); también pasa: kyss 🇲🇽 / Parttttt🎅🏿; Drafteado: zIGNOS 🇩🇴"
      ]
     ],
     "r": "Cuartos"
@@ -36012,7 +36216,7 @@
        "Provenza, Makmah"
       ],
       "yinn, Six",
-      ""
+      "Drafteado: parttt🇨🇨"
      ],
      [
       [
@@ -36048,7 +36252,7 @@
    ],
    [
     "Provenza",
-    "Semifinal",
+    "Subcampeón",
     5125
    ],
    [
@@ -36131,7 +36335,11 @@
     "Subcampeón",
     2500
    ]
-  ]
+  ],
+  "ver": {
+   "min": 81,
+   "v": 1
+  }
  },
  "533": {
   "dia": "2026-10-27",
@@ -36525,7 +36733,7 @@
        "Miniboy"
       ],
       "OG, Teito",
-      "triple (4 bandas, pasan 2); también pasa: Teo 🇨🇴"
+      "triple (4 bandas, pasan 2); también pasa: Teito"
      ],
      [
       [
@@ -36535,16 +36743,16 @@
        "Scritura"
       ],
       "Jobaking, Deuxs",
-      "triple (4 bandas, pasan 2); también pasa: familiafortunaexito 🇫🇷; Drafteado: Joba 🇨🇱"
+      "triple (4 bandas, pasan 2); también pasa: FAMILIAFORTUNAEXITO 🇨🇱; Drafteado: Joba 🇨🇱"
      ],
      [
       [
        "Polosport",
-       "Mr Still Ballin",
+       "Over",
        "Lvel 🇻🇪",
        "KIRITO"
       ],
-      "Polosport, Mr Still Ballin",
+      "Polosport, Over",
       "triple (4 bandas, pasan 2); también pasa: mr still ballin 🇳🇴"
      ],
      [
@@ -36565,17 +36773,17 @@
        "LSO"
       ],
       "Erian, Provenza",
-      "triple (4 bandas, pasan 2); también pasa: PROVENZA 🇦🇷; Drafteado: erian"
+      "triple (4 bandas, pasan 2); también pasa: Provenza 🇺🇸; Drafteado: erian 🇵🇦"
      ],
      [
       [
        "PichulaMc",
        "Abyssus",
-       "Khalil",
+       "LRS",
        "SULTAN"
       ],
       "PichulaMc, Abyssus",
-      "triple (4 bandas, pasan 2); también pasa: Abyssus 🇨🇦"
+      "triple (4 bandas, pasan 2); también pasa: abyssus 🇵🇦"
      ],
      [
       [
@@ -36595,7 +36803,7 @@
        "Trot"
       ],
       "Trelok, francis",
-      "triple (4 bandas, pasan 2); también pasa: francis 🇨🇷; Drafteado: trelok"
+      "triple (4 bandas, pasan 2); también pasa: francis 🇨🇷; Drafteado: trelok 🇨🇴"
      ]
     ],
     "r": "Octavos"
@@ -36620,10 +36828,10 @@
      ],
      [
       [
-       "Polosport, Mr Still Ballin",
+       "Polosport, Over",
        "Six, MATUK 🇦🇷"
       ],
-      "Polosport, Mr Still Ballin",
+      "Polosport, Over",
       "Drafteado: SIX 🇦🇷"
      ],
      [
@@ -36649,10 +36857,10 @@
      ],
      [
       [
-       "Mr Still Ballin, Polosport, Six",
+       "Over, Polosport, Six",
        "OG, Teito, Erian"
       ],
-      "Mr Still Ballin, Polosport, Six",
+      "Over, Polosport, Six",
       "ganador: ✅ Decidir"
      ]
     ],
@@ -36735,6 +36943,11 @@
     1750
    ],
    [
+    ".SosaATR",
+    "Octavos",
+    1250
+   ],
+   [
     "Calíz",
     "Octavos",
     1250
@@ -36755,7 +36968,7 @@
     1250
    ],
    [
-    "Khalil",
+    "LRS",
     "Octavos",
     1250
    ],
@@ -36815,11 +37028,6 @@
     1250
    ],
    [
-    ".SosaATR",
-    "Octavos",
-    1250
-   ],
-   [
     "Trot",
     "Octavos",
     1250
@@ -36834,7 +37042,11 @@
     "Cuartos",
     1250
    ]
-  ]
+  ],
+  "ver": {
+   "min": 172,
+   "v": 1
+  }
  },
  "537": {
   "dia": "2026-10-27",
@@ -36871,7 +37083,7 @@
       [
        "Makmah",
        "Sin Limites",
-       "Lizeninn"
+       "Mito"
       ],
       "Makmah",
       "triple (3 bandas)"
@@ -36966,12 +37178,12 @@
     2000
    ],
    [
-    "Lizeninn",
+    "Miniboy",
     "Cuartos",
     2000
    ],
    [
-    "Miniboy",
+    "Mito",
     "Cuartos",
     2000
    ],
@@ -36985,7 +37197,11 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 81,
+   "v": 1
+  }
  },
  "539": {
   "dia": "2026-10-27",
@@ -37008,17 +37224,17 @@
        "LRS"
       ],
       "Oasis, Badterne",
-      "triple (4 bandas, pasan 2); también pasa: Gianlamaldad🇮🇶"
+      "triple (4 bandas, pasan 2); también pasa: gianlamaldad🇨🇦"
      ],
      [
       [
        "Liberia",
-       "Jahno Afrodisiaco 🇦🇷",
+       "melomaniaco",
        "Drexx",
        "Dyzz",
        "Millonari-O"
       ],
-      "Liberia, Jahno Afrodisiaco 🇦🇷",
+      "Liberia, melomaniaco",
       "triple (5 bandas, pasan 2); también pasa: Jahno Afrodisiaco 🇦🇷"
      ],
      [
@@ -37076,7 +37292,7 @@
      [
       [
        "Badterne",
-       "Jahno Afrodisiaco 🇦🇷"
+       "melomaniaco"
       ],
       "Badterne",
       ""
@@ -37142,11 +37358,6 @@
     5250
    ],
    [
-    "Jahno Afrodisiaco 🇦🇷",
-    "Cuartos",
-    2500
-   ],
-   [
     "Liberia",
     "Cuartos",
     2500
@@ -37158,6 +37369,11 @@
    ],
    [
     "mats",
+    "Cuartos",
+    2500
+   ],
+   [
+    "melomaniaco",
     "Cuartos",
     2500
    ],
@@ -37221,13 +37437,18 @@
     "Octavos",
     1250
    ]
-  ]
+  ],
+  "ver": {
+   "min": 91,
+   "v": 1
+  }
  },
  "540": {
   "dia": "2026-10-28",
   "escala": "8-15",
   "fecha": "28/10",
   "links": [
+   "https://discord.com/channels/1469009547971526659/1470097588635176960/1565062232650416261",
    "https://discord.com/channels/1469009547971526659/1470097588635176960/1565068590317572247"
   ],
   "n": 540,
@@ -37238,10 +37459,10 @@
     "b": [
      [
       [
-       "Lizenin",
+       "Mito",
        "Teito"
       ],
-      "Lizenin",
+      "Mito",
       ""
      ],
      [
@@ -37276,7 +37497,7 @@
      [
       [
        "Carlosss",
-       "Lizenin"
+       "Mito"
       ],
       "Carlosss",
       ""
@@ -37324,7 +37545,7 @@
     3500
    ],
    [
-    "Lizenin",
+    "Mito",
     "Semifinal",
     3500
    ],
@@ -37348,7 +37569,11 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 28,
+   "v": 1
+  }
  },
  "541": {
   "dia": "2026-10-28",
@@ -37499,7 +37724,7 @@
      [
       [
        "PichulaMc",
-       "Cazafla anti cazanova🇭🇹",
+       "Cazafla anti cazanova🇧🇦",
        "Manteca mantecosa 🇨🇾",
        "Gus, Tuca"
       ],
@@ -37674,7 +37899,7 @@
     1250
    ],
    [
-    "Cazafla anti cazanova🇭🇹",
+    "Cazafla anti cazanova🇧🇦",
     "Octavos",
     1250
    ],
@@ -37728,7 +37953,11 @@
     "Octavos",
     625
    ]
-  ]
+  ],
+  "ver": {
+   "min": 1156,
+   "v": 1
+  }
  },
  "543": {
   "dia": "2026-10-29",
@@ -37807,10 +38036,10 @@
      ],
      [
       [
-       "Teo",
+       "Teito",
        "Jobaking"
       ],
-      "Teo",
+      "Teito",
       "ganador: ✅ Decidir"
      ]
     ],
@@ -37824,7 +38053,7 @@
        "yinn"
       ],
       "NC",
-      "Walk-in 1: yinn"
+      "Walk-in 1: yinn 🇲🇦"
      ],
      [
       [
@@ -38013,7 +38242,11 @@
     "Cuartos",
     1250
    ]
-  ]
+  ],
+  "ver": {
+   "min": 141,
+   "v": 1
+  }
  },
  "544": {
   "dia": "2026-10-29",
@@ -38067,10 +38300,10 @@
     "b": [
      [
       [
-       "Eldinoco🇦🇷",
+       "Eldinoco🇨🇩",
        "Miniboy"
       ],
-      "Eldinoco🇦🇷",
+      "Eldinoco🇨🇩",
       ""
      ],
      [
@@ -38089,7 +38322,7 @@
      [
       [
        "Makmah",
-       "Eldinoco🇦🇷"
+       "Eldinoco🇨🇩"
       ],
       "Makmah",
       ""
@@ -38106,7 +38339,7 @@
     7500
    ],
    [
-    "Eldinoco🇦🇷",
+    "Eldinoco🇨🇩",
     "Subcampeón",
     5000
    ],
@@ -38140,7 +38373,12 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 52,
+   "obs": 1,
+   "v": 1
+  }
  },
  "545": {
   "dia": "2026-10-29",
@@ -38157,11 +38395,11 @@
     "b": [
      [
       [
-       "Guaicurús🇰🇷",
+       "Neo",
        "yinn, Verc",
        "OKAM"
       ],
-      "Guaicurús🇰🇷, yinn, Verc",
+      "Neo, yinn, Verc",
       "triple (3 bandas, pasan 2); también pasa: Yinn🇲🇦  + Verc🇨🇱"
      ],
      [
@@ -38203,10 +38441,10 @@
     "b": [
      [
       [
-       "Guaicurús🇰🇷",
+       "Neo",
        "Karumailafmasha🇹🇼"
       ],
-      "Guaicurús🇰🇷",
+      "Neo",
       ""
      ],
      [
@@ -38240,10 +38478,10 @@
     "b": [
      [
       [
-       "Guaicurús🇰🇷",
+       "Neo",
        "publicenemy🇦🇷, Liberia"
       ],
-      "Guaicurús🇰🇷",
+      "Neo",
       ""
      ],
      [
@@ -38262,7 +38500,7 @@
      [
       [
        "Presagio, PRAISERIZA, Oasis",
-       "Guaicurús🇰🇷"
+       "Neo"
       ],
       "Presagio, PRAISERIZA, Oasis",
       ""
@@ -38274,7 +38512,7 @@
   "sv": "FFA",
   "tabla": [
    [
-    "Guaicurús🇰🇷",
+    "Neo",
     "Subcampeón",
     7500
    ],
@@ -38552,7 +38790,12 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 69,
+   "obs": 1,
+   "v": 1
+  }
  },
  "547": {
   "dia": "2026-10-30",
@@ -39355,12 +39598,12 @@
      [
       [
        "oriuz",
-       "Betelguese",
+       "Benjixo",
        "Assuan",
        "Mc arepa",
        "Ezze"
       ],
-      "oriuz, Betelguese, Assuan",
+      "oriuz, Benjixo, Assuan",
       "triple (5 bandas, pasan 3); también pasa: BETELGEUSE🇱🇸 / Assuan 🇨🇱"
      ],
      [
@@ -39386,7 +39629,7 @@
        "Number VE"
       ],
       "Erian, Tenor, PRAISERIZA",
-      "triple (8 bandas, pasan 3); también pasa: TENOR🇵🇪 / Praiseriza"
+      "triple (8 bandas, pasan 3); también pasa: tenor🇻🇪 / praiseriza 🇻🇪"
      ],
      [
       [
@@ -39399,7 +39642,7 @@
        "Kravitz"
       ],
       "Paria, Provenza, Six, MCO",
-      "triple (7 bandas, pasan 4); también pasa: za🇺🇸 / six 🇦🇨 / MCO 🇦🇷; Drafteado: Paria🇦🇷"
+      "triple (7 bandas, pasan 4); también pasa: za🇺🇸 / six / MCO 🇦🇷; Drafteado: Paria 🇦🇷"
      ]
     ],
     "r": "Octavos"
@@ -39413,16 +39656,16 @@
        "Mito"
       ],
       "Six, Tenor",
-      "triple (3 bandas, pasan 2); también pasa: TENOR🇵🇪"
+      "triple (3 bandas, pasan 2); también pasa: tenor🇻🇪"
      ],
      [
       [
-       "Betelguese",
+       "Benjixo",
        "PRAISERIZA",
        "yinn"
       ],
-      "Betelguese, PRAISERIZA",
-      "triple (3 bandas, pasan 2); también pasa: Praiseriza"
+      "Benjixo, PRAISERIZA",
+      "triple (3 bandas, pasan 2); también pasa: praiseriza 🇻🇪"
      ],
      [
       [
@@ -39441,7 +39684,7 @@
        "Akuseru"
       ],
       "MCO, Paria",
-      "triple (4 bandas, pasan 2); también pasa: Paria🇦🇷"
+      "triple (4 bandas, pasan 2); también pasa: Paria 🇦🇷"
      ]
     ],
     "r": "Cuartos"
@@ -39450,10 +39693,10 @@
     "b": [
      [
       [
-       "PRAISERIZA, Betelguese",
+       "PRAISERIZA, Benjixo",
        "Six, Tenor"
       ],
-      "PRAISERIZA, Betelguese",
+      "PRAISERIZA, Benjixo",
       "Drafteado: tenor🇻🇪"
      ],
      [
@@ -39471,10 +39714,10 @@
     "b": [
      [
       [
-       "Tenor, Betelguese, PRAISERIZA",
+       "Tenor, Benjixo, PRAISERIZA",
        "Paria, Erian, Provenza"
       ],
-      "Tenor, Betelguese, PRAISERIZA",
+      "Tenor, Benjixo, PRAISERIZA",
       ""
      ]
     ],
@@ -39494,7 +39737,7 @@
     5125
    ],
    [
-    "Betelguese",
+    "Benjixo",
     "Campeón",
     3333
    ],
@@ -40441,7 +40684,11 @@
     "Cuartos",
     2000
    ]
-  ]
+  ],
+  "ver": {
+   "min": 14,
+   "v": 1
+  }
  },
  "556": {
   "dia": "2026-11-01",
@@ -40874,7 +41121,7 @@
        "AFR"
       ],
       "Gus, Vandu",
-      "triple (4 bandas, pasan 2); también pasa: Vandu 🇨🇦"
+      "triple (4 bandas, pasan 2); también pasa: vandu 🇨🇦"
      ],
      [
       [
@@ -41113,7 +41360,7 @@
        "ikonoxx"
       ],
       "Badterne, Erian",
-      "triple (3 bandas, pasan 2); también pasa: Erian 🇻🇨"
+      "triple (3 bandas, pasan 2); también pasa: Erian 🇳🇱"
      ],
      [
       [
@@ -41124,7 +41371,7 @@
        "NC"
       ],
       "Dyzz, Vandu",
-      "triple (5 bandas, pasan 2); también pasa: Vandu 🇨🇦"
+      "triple (5 bandas, pasan 2); también pasa: vandu 🇨🇦"
      ],
      [
       [
@@ -41439,7 +41686,7 @@
      [
       [
        "Xclusivo",
-       "Volg",
+       "Rodas",
        "Marcos"
       ],
       "Xclusivo",
@@ -41544,7 +41791,7 @@
     2000
    ],
    [
-    "Volg",
+    "Rodas",
     "Cuartos",
     2000
    ]
@@ -42055,7 +42302,7 @@
        "Andres"
       ],
       "yinn, Agus, Six",
-      "triple (4 bandas, pasan 3); también pasa: agus🇦🇷 / six 🇦🇩; Drafteado: yinn 🇲🇦"
+      "triple (4 bandas, pasan 3); también pasa: agus🇦🇷 / six; Drafteado: yinn 🇲🇦"
      ],
      [
       [
@@ -42065,7 +42312,7 @@
        "Rodas"
       ],
       "Molusco, Vandu, LRS",
-      "triple (4 bandas, pasan 3); también pasa: vandu 🇨🇦 / lrs 🇻🇪"
+      "triple (4 bandas, pasan 3); también pasa: vandu 🇨🇦 / Lrs🇦🇷"
      ],
      [
       [
@@ -42110,7 +42357,7 @@
        "Makmah"
       ],
       "Tam, Molusco",
-      "triple (3 bandas, pasan 2); también pasa: Molusco 🇦🇷; Walk-in 1: tam🇻🇪"
+      "triple (3 bandas, pasan 2); también pasa: Molusco 🇨🇻; Walk-in 1: tam🇻🇪"
      ],
      [
       [
@@ -42119,7 +42366,7 @@
        "Lvel 🇻🇪"
       ],
       "Geoka, Vandu",
-      "triple (3 bandas, pasan 2); también pasa: vandu 🇨🇦"
+      "triple (3 bandas, pasan 2); también pasa: vandu 🇨🇦; Drafteado: Geoka 🇦🇷"
      ],
      [
       [
@@ -42128,7 +42375,7 @@
        "PichulaMc"
       ],
       "Agus, Six",
-      "triple (3 bandas, pasan 2); también pasa: six 🇦🇩"
+      "triple (3 bandas, pasan 2); también pasa: six"
      ]
     ],
     "r": "Cuartos"
@@ -42172,7 +42419,7 @@
   "tabla": [
    [
     "Geoka",
-    "Semifinal",
+    "Campeón",
     5958
    ],
    [
@@ -42810,6 +43057,30 @@
      ],
      [
       [
+       "Number VE",
+       "el hnito de leitan 🇦🇷"
+      ],
+      "",
+      "cobra: Number VE; cobra: el hnito de leitan 🇦🇷; cobra: el familiar; cobra: xclusivo; nadie siguió: ✅ Decidir"
+     ],
+     [
+      [
+       "Number VE",
+       "el familiar"
+      ],
+      "",
+      "cobra: Number VE; cobra: el hnito de leitan 🇦🇷; cobra: el familiar; cobra: xclusivo; nadie siguió: ✅ Decidir"
+     ],
+     [
+      [
+       "Number VE",
+       "Xclusivo"
+      ],
+      "",
+      "cobra: Number VE; cobra: el hnito de leitan 🇦🇷; cobra: el familiar; cobra: xclusivo; nadie siguió: ✅ Decidir"
+     ],
+     [
+      [
        "CNC",
        "Paria"
       ],
@@ -42831,16 +43102,6 @@
       ],
       "",
       "cobra: CNC 🇲🇽; cobra: Paria🇦🇷; cobra: Naw 🇺🇾; cobra: Urbana JJ 🇻🇪; nadie siguió: ✅ Decidir"
-     ],
-     [
-      [
-       "Number VE",
-       "el hnito de leitan 🇦🇷",
-       "el familiar",
-       "xclusivo"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -43025,6 +43286,11 @@
     1250
    ],
    [
+    "Number VE",
+    "Octavos",
+    1250
+   ],
+   [
     "Paria",
     "Octavos",
     1250
@@ -43050,12 +43316,27 @@
     1250
    ],
    [
+    "Xclusivo",
+    "Octavos",
+    1250
+   ],
+   [
     "dxg",
     "Octavos",
     1250
    ],
    [
     "effar",
+    "Octavos",
+    1250
+   ],
+   [
+    "el familiar",
+    "Octavos",
+    1250
+   ],
+   [
+    "el hnito de leitan 🇦🇷",
     "Octavos",
     1250
    ],
@@ -43713,21 +43994,28 @@
      ],
      [
       [
-       "lil monja 🇦🇷",
+       "lil monja",
        "Agente sombra",
        "CrisZJ"
       ],
-      "lil monja 🇦🇷",
+      "lil monja",
       "triple (3 bandas); ganador: ✅ Decidir"
      ],
      [
       [
-       "yo mc 🇨🇱",
-       "Pollo Sport 🇦🇷",
-       "Yio🇲🇽"
+       "Cronox",
+       "Polosport"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: yo mc 🇨🇱; cobra: Pollo Sport 🇦🇷; cobra: Yio🇲🇽; nadie siguió: ✅ Decidir"
+     ],
+     [
+      [
+       "Cronox",
+       "Yio"
+      ],
+      "",
+      "cobra: yo mc 🇨🇱; cobra: Pollo Sport 🇦🇷; cobra: Yio🇲🇽; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -43857,6 +44145,11 @@
     1250
    ],
    [
+    "Cronox",
+    "Octavos",
+    1250
+   ],
+   [
     "Drexx",
     "Octavos",
     1250
@@ -43892,6 +44185,11 @@
     1250
    ],
    [
+    "Polosport",
+    "Octavos",
+    1250
+   ],
+   [
     "SikoV",
     "Octavos",
     1250
@@ -43903,6 +44201,11 @@
    ],
    [
     "Vandu",
+    "Octavos",
+    1250
+   ],
+   [
+    "Yio",
     "Octavos",
     1250
    ],
@@ -44178,7 +44481,7 @@
        "Joven shenlong"
       ],
       "Erian, Paria",
-      "triple (4 bandas, pasan 2); también pasa: Paria🇦🇷"
+      "triple (4 bandas, pasan 2); también pasa: Paria 🇦🇷"
      ]
     ],
     "r": "Cuartos"
@@ -46576,7 +46879,7 @@
       [
        "Agus",
        "Gus",
-       "dyzzcord🇨🇱"
+       "Dyzz"
       ],
       "Agus",
       "triple (3 bandas)"
@@ -46686,6 +46989,11 @@
     4500
    ],
    [
+    "Dyzz",
+    "Cuartos",
+    2500
+   ],
+   [
     "Geoka",
     "Cuartos",
     2500
@@ -46722,11 +47030,6 @@
    ],
    [
     "PRV",
-    "Cuartos",
-    2500
-   ],
-   [
-    "dyzzcord🇨🇱",
     "Cuartos",
     2500
    ],
@@ -47684,7 +47987,7 @@
        "Under"
       ],
       "sh🇧🇿, Carlos, Lvel 🇻🇪, Tam, MCO",
-      "triple (5 bandas, pasan 4); también pasa: Lvel 🇻🇪 / tam🇻🇪 / Mco 🇦🇷"
+      "triple (5 bandas, pasan 4); también pasa: Lvel 🇻🇪 / tam🇻🇪 / MCO 🇦🇷"
      ],
      [
       [
@@ -47695,7 +47998,7 @@
        "Player"
       ],
       "crakero, Erian, PRAISERIZA",
-      "triple (5 bandas, pasan 3); también pasa: Erian 🇵🇦 / praiseriza; Revivido: Za🇮🇨"
+      "triple (5 bandas, pasan 3); también pasa: Erian 🇳🇱 / praiseriza 🇻🇪; Revivido: Za🇮🇨"
      ]
     ],
     "r": "Clasificatorias"
@@ -47741,7 +48044,7 @@
        "Surya, Provenza"
       ],
       "Oasis, Six",
-      "triple (3 bandas, pasan 2); también pasa: six 🇦🇩"
+      "triple (3 bandas, pasan 2); también pasa: six"
      ],
      [
       [
@@ -47791,7 +48094,7 @@
      [
       [
        "Oasis",
-       "crakero"
+       "tomyhilfigher"
       ],
       "Oasis",
       ""
@@ -47875,7 +48178,7 @@
     2500
    ],
    [
-    "crakero",
+    "tomyhilfigher",
     "Cuartos",
     2500
    ],
@@ -47968,6 +48271,11 @@
     "sh🇧🇿",
     "Octavos",
     625
+   ],
+   [
+    "GHV",
+    "R32",
+    312
    ],
    [
     "yinn",
@@ -48260,7 +48568,7 @@
        "Colesito"
       ],
       "Deko",
-      "triple (4 bandas); Walk-in 2: Deko 🇦🇷; Walk-in 2: Kravitz 🇨🇷"
+      "triple (4 bandas); Walk-in 2: deko 🇦🇷; Walk-in 2: Kravitz 🇨🇷"
      ],
      [
       [
@@ -49216,10 +49524,10 @@
      ],
      [
       [
-       "dyz🇨🇱",
+       "Dyzz",
        "Miniboy"
       ],
-      "dyz🇨🇱",
+      "Dyzz",
       ""
      ],
      [
@@ -49273,7 +49581,7 @@
        "Deko"
       ],
       "NC",
-      "Walk-in 1: nc 🇰🇷; Walk-in 1: Deko 🇦🇷"
+      "Walk-in 1: nc🇰🇷; Walk-in 1: deko 🇦🇷"
      ],
      [
       [
@@ -49319,6 +49627,19 @@
     "b": [
      [
       [
+       "Dyzz",
+       "NC"
+      ],
+      "Dyzz",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
        "yinn",
        "Guess"
       ],
@@ -49343,13 +49664,8 @@
    ],
    [
     "Dyzz",
-    "Semifinal",
-    5250
-   ],
-   [
-    "NC",
-    "Semifinal",
-    2625
+    "Tercero",
+    6000
    ],
    [
     "Jupiter",
@@ -49365,6 +49681,11 @@
     "Verc",
     "Cuartos",
     2500
+   ],
+   [
+    "NC",
+    "Cuarto",
+    2250
    ],
    [
     "0223 🇧🇧",
@@ -50459,7 +50780,7 @@
        "Pipe"
       ],
       "NC, Gocho, Tenor",
-      "triple (3 bandas); Revivido: nc🇲🇿"
+      "triple (3 bandas); Revivido: nc🇲🇿; Revivido: gocho🇲🇿; Revivido: tenor🇲🇿"
      ],
      [
       [
@@ -50605,12 +50926,12 @@
    [
     "Gocho",
     "Semifinal",
-    1750
+    1708
    ],
    [
     "Tenor",
     "Semifinal",
-    1750
+    1708
    ],
    [
     "Mito",
@@ -50785,7 +51106,7 @@
       [
        "YOUNG VLAD",
        "Oasis",
-       "PHOBOS 🇲🇽",
+       "PHOBOS",
        "Trelok"
       ],
       "YOUNG VLAD, Oasis",
@@ -50877,7 +51198,7 @@
     2500
    ],
    [
-    "PHOBOS 🇲🇽",
+    "PHOBOS",
     "Cuartos",
     2500
    ],
@@ -51449,19 +51770,19 @@
      ],
      [
       [
-       "VALLES-T",
+       "Shadow",
        "Hedorah"
       ],
-      "VALLES-T",
+      "Shadow",
       ""
      ],
      [
       [
-       "Richard 🇪🇨",
-       "ANDY🇵🇪"
+       "Richard",
+       "Andy"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Richard 🇪🇨; cobra: andy 🇵🇪; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -51479,10 +51800,10 @@
      [
       [
        "Mosquitrap 🦟",
-       "VALLES-T"
+       "Shadow"
       ],
       "Mosquitrap 🦟",
-      "Walk-in 1: Mosquitrap 🇦🇷"
+      "Walk-in 1: Mosquitrap 🦟🇦🇷"
      ]
     ],
     "r": "Semifinales"
@@ -51509,7 +51830,7 @@
     6250
    ],
    [
-    "VALLES-T",
+    "Shadow",
     "Semifinal",
     3500
    ],
@@ -51524,6 +51845,11 @@
     3125
    ],
    [
+    "Andy",
+    "Cuartos",
+    2000
+   ],
+   [
     "Calíz",
     "Cuartos",
     2000
@@ -51535,6 +51861,11 @@
    ],
    [
     "Hedorah",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Richard",
     "Cuartos",
     2000
    ]
@@ -51601,7 +51932,7 @@
        "LAST"
       ],
       "PichulaMc",
-      "Walk-in 1: Last🇬🇶"
+      "Walk-in 1: Last🇺🇾🇪🇸"
      ],
      [
       [
@@ -52402,16 +52733,16 @@
      ],
      [
       [
-       "Sweet pain🇻🇪",
+       "Andy MC",
        "Nitro🇨🇱"
       ],
-      "Sweet pain🇻🇪",
+      "Andy MC",
       ""
      ],
      [
       [
        "Carlosss",
-       "VALLES-T"
+       "Shadow"
       ],
       "Carlosss",
       ""
@@ -52426,26 +52757,26 @@
      ],
      [
       [
-       "LARRIX🇦🇷",
+       "Terry",
        "Kravitz"
       ],
-      "LARRIX🇦🇷",
+      "Terry",
       ""
      ],
      [
       [
-       "Teorema 🇨🇱",
-       "Trueno"
+       "Rafael JR",
+       "KairoX"
       ],
-      "Teorema 🇨🇱",
+      "Rafael JR",
       ""
      ],
      [
       [
-       "WOS",
+       "wosito",
        "Hardcore"
       ],
-      "WOS",
+      "wosito",
       ""
      ],
      [
@@ -52464,7 +52795,7 @@
      [
       [
        "Adriagner",
-       "Sweet pain🇻🇪"
+       "Andy MC"
       ],
       "Adriagner",
       ""
@@ -52479,16 +52810,16 @@
      ],
      [
       [
-       "Teorema 🇨🇱",
-       "LARRIX🇦🇷"
+       "Rafael JR",
+       "Terry"
       ],
-      "Teorema 🇨🇱",
+      "Rafael JR",
       ""
      ],
      [
       [
        "URKO",
-       "WOS"
+       "wosito"
       ],
       "URKO",
       ""
@@ -52509,7 +52840,7 @@
      [
       [
        "URKO",
-       "Teorema 🇨🇱"
+       "Rafael JR"
       ],
       "URKO",
       ""
@@ -52549,12 +52880,12 @@
     5250
    ],
    [
-    "Teorema 🇨🇱",
+    "Rafael JR",
     "Semifinal",
     5250
    ],
    [
-    "LARRIX🇦🇷",
+    "Andy MC",
     "Cuartos",
     2500
    ],
@@ -52564,17 +52895,22 @@
     2500
    ],
    [
-    "Sweet pain🇻🇪",
+    "Terry",
     "Cuartos",
     2500
    ],
    [
-    "WOS",
+    "wosito",
     "Cuartos",
     2500
    ],
    [
     "Hardcore",
+    "Octavos",
+    1250
+   ],
+   [
+    "KairoX",
     "Octavos",
     1250
    ],
@@ -52599,17 +52935,12 @@
     1250
    ],
    [
+    "Shadow",
+    "Octavos",
+    1250
+   ],
+   [
     "Soulb",
-    "Octavos",
-    1250
-   ],
-   [
-    "Trueno",
-    "Octavos",
-    1250
-   ],
-   [
-    "VALLES-T",
     "Octavos",
     1250
    ]
@@ -54998,7 +55329,7 @@
        "BTRX, Mosquitrap 🦟, Calíz"
       ],
       "Oasis, Miniboy",
-      "triple (3 bandas, pasan 2); también pasa: Miniboy🇨🇱"
+      "triple (3 bandas, pasan 2); también pasa: Miniboy🇬🇫"
      ],
      [
       [
@@ -57096,7 +57427,7 @@
        "Molusco"
       ],
       "yinn, Colesito, Agus",
-      "triple (4 bandas, pasan 3); también pasa: colesito🇨🇽 / agus"
+      "triple (4 bandas, pasan 3); también pasa: colesito🇨🇴 / agus🇦🇷"
      ]
     ],
     "r": "Octavos"
@@ -57126,7 +57457,7 @@
        "Tenor, Benjixo"
       ],
       "Eze, PichulaMc",
-      "Revivido: pichula🇦🇷"
+      "Revivido: ezee🇧🇷; Revivido: pichula🇦🇷"
      ],
      [
       [
@@ -57182,14 +57513,14 @@
     10000
    ],
    [
-    "Eze",
-    "Semifinal",
-    5125
-   ],
-   [
     "PichulaMc",
     "Semifinal",
     3937
+   ],
+   [
+    "Eze",
+    "Subcampeón",
+    3875
    ],
    [
     "xr 🇧🇼",
@@ -59364,7 +59695,7 @@
       [
        "Deko",
        "Julda",
-       "tommyhilfiger1312🇾🇹",
+       "crakero",
        "Snow",
        "romeo"
       ],
@@ -59616,12 +59947,12 @@
     1250
    ],
    [
-    "romeo",
+    "crakero",
     "Octavos",
     1250
    ],
    [
-    "tommyhilfiger1312🇾🇹",
+    "romeo",
     "Octavos",
     1250
    ]
@@ -60463,7 +60794,7 @@
        "Mc uchiha"
       ],
       "BNA, Six, Colesito",
-      "triple (5 bandas, pasan 3); también pasa: six / colesito🇨🇽"
+      "triple (5 bandas, pasan 3); también pasa: six / colesito🇨🇴"
      ],
      [
       [
@@ -60475,7 +60806,7 @@
        "doble h"
       ],
       "Colesito, XXX 🇻🇪",
-      "triple (6 bandas, pasan 2); también pasa: XXX 🇻🇪; Drafteado: colesito🇨🇽"
+      "triple (6 bandas, pasan 2); también pasa: XXX 🇻🇪; Drafteado: colesito🇨🇴"
      ]
     ],
     "r": "Cuartos"
@@ -60538,6 +60869,11 @@
     3333
    ],
    [
+    "NC",
+    "Cuartos",
+    3125
+   ],
+   [
     "Mito",
     "Semifinal",
     2625
@@ -60574,11 +60910,6 @@
    ],
    [
     "Mexicano🇲🇽",
-    "Cuartos",
-    2500
-   ],
-   [
-    "NC",
     "Cuartos",
     2500
    ],
@@ -61202,10 +61533,10 @@
      [
       [
        "Telmex",
-       "Chaz🇵🇪"
+       "Dominick"
       ],
       "Telmex",
-      "Walk-in 1: Chaz🇵🇪"
+      "Walk-in 1: Dominick"
      ]
     ],
     "r": "Cuartos"
@@ -61276,11 +61607,6 @@
     2500
    ],
    [
-    "Chaz🇵🇪",
-    "Cuartos",
-    1000
-   ],
-   [
     "Chente",
     "Cuartos",
     1000
@@ -61288,6 +61614,11 @@
    [
     "Dios",
     "Tercero",
+    1000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
     1000
    ],
    [
@@ -61473,11 +61804,11 @@
      ],
      [
       [
-       "Usagi 🇨🇴",
+       "Usagi",
        "Zignos",
        "Bloody"
       ],
-      "Usagi 🇨🇴, Zignos",
+      "Usagi, Zignos",
       "triple (3 bandas, pasan 2); también pasa: Zignos 🇩🇴"
      ],
      [
@@ -61521,10 +61852,10 @@
      ],
      [
       [
-       "Usagi 🇨🇴",
+       "Usagi",
        "Denik"
       ],
-      "Usagi 🇨🇴",
+      "Usagi",
       ""
      ],
      [
@@ -62403,7 +62734,7 @@
        "Dyzz"
       ],
       "SAIDEM, Makmah",
-      "triple (3 bandas, pasan 2); también pasa: Makmah 🇻🇪"
+      "triple (3 bandas, pasan 2); también pasa: makmah 🇻🇪"
      ],
      [
       [
@@ -62421,7 +62752,7 @@
        "Akuseru"
       ],
       "Izaya, PRAISERIZA",
-      "triple (3 bandas, pasan 2); también pasa: praiseriza"
+      "triple (3 bandas, pasan 2); también pasa: praiseriza 🇻🇪"
      ],
      [
       [
@@ -67971,7 +68302,7 @@
      [
       [
        "Kuni",
-       "Ojitos canábicos 🇨🇱"
+       "Soulb"
       ],
       "Kuni",
       ""
@@ -68162,7 +68493,7 @@
     1250
    ],
    [
-    "Ojitos canábicos 🇨🇱",
+    "Soulb",
     "Octavos",
     1250
    ],
@@ -69877,16 +70208,16 @@
      ],
      [
       [
-       "TMAX 🇪🇸",
-       "afinn"
+       "Marcos",
+       "Gus"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: marcos; cobra: gus 🇺🇾; nadie siguió: ✅ Decidir"
      ],
      [
       [
-       "marcos",
-       "gus 🇺🇾"
+       "TMAX 🇪🇸",
+       "afinn"
       ],
       "",
       "sin ganador: espera en ✅ Decidir"
@@ -69947,7 +70278,17 @@
     3500
    ],
    [
+    "Gus",
+    "Cuartos",
+    2000
+   ],
+   [
     "MaYeuTyK",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Marcos",
     "Cuartos",
     2000
    ]
@@ -70044,51 +70385,27 @@
      ],
      [
       [
-       "1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪",
-       "Panchok 🇨🇱"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
-     ],
-     [
-      [
-       "Asuka",
-       "onzas.s 🇻🇪"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
-     ],
-     [
-      [
-       "Dominick 🇵🇪",
-       "onzas.s 🇻🇪"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
-     ],
-     [
-      [
-       "Emi",
-       "Izaya"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
-     ],
-     [
-      [
-       "MC DL",
-       "IZAYA"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
-     ],
-     [
-      [
-       "T MAX TURBO",
+       "Tmax Turbo [PN]",
        "ASUKA"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: T MAX TURBO; cobra: ASUKA; nadie siguió: ✅ Decidir"
+     ],
+     [
+      [
+       "Dominick",
+       "ONZASS"
+      ],
+      "",
+      "cobra: Dominick 🇵🇪; cobra: onzas.s 🇻🇪; nadie siguió: ✅ Decidir"
+     ],
+     [
+      [
+       "Mc dl",
+       "Izaya"
+      ],
+      "",
+      "cobra: MC DL; cobra: IZAYA; nadie siguió: ✅ Decidir"
      ],
      [
       [
@@ -70096,7 +70413,23 @@
        "KIXXZ"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: mc DarnBless 🇨🇴; cobra: KIXXZ; nadie siguió: ✅ Decidir"
+     ],
+     [
+      [
+       "ASUKA",
+       "ONZASS"
+      ],
+      "",
+      "cobra: Asuka; cobra: onzas.s 🇻🇪; nadie siguió: ✅ Decidir"
+     ],
+     [
+      [
+       "EmiZor",
+       "Izaya"
+      ],
+      "",
+      "cobra: Emi; cobra: Izaya; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -70240,6 +70573,16 @@
     1312
    ],
    [
+    "ASUKA",
+    "Octavos",
+    1250
+   ],
+   [
+    "Dominick",
+    "Octavos",
+    1250
+   ],
+   [
     "EmiZor",
     "Octavos",
     1250
@@ -70260,6 +70603,16 @@
     1250
    ],
    [
+    "Mc dl",
+    "Octavos",
+    1250
+   ],
+   [
+    "ONZASS",
+    "Octavos",
+    1250
+   ],
+   [
     "Richard",
     "Cuartos",
     1250
@@ -70271,6 +70624,11 @@
    ],
    [
     "Teo",
+    "Octavos",
+    1250
+   ],
+   [
+    "Tmax Turbo [PN]",
     "Octavos",
     1250
    ],
@@ -73690,11 +74048,11 @@
      ],
      [
       [
-       "Under🇨🇴",
-       "Chop🇭🇳"
+       "Under",
+       "Chop"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Under🇨🇴; cobra: Chop🇭🇳; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -73757,12 +74115,22 @@
     2000
    ],
    [
+    "Chop",
+    "Octavos",
+    625
+   ],
+   [
     "LRS",
     "Octavos",
     625
    ],
    [
     "Musicdum",
+    "Octavos",
+    625
+   ],
+   [
+    "Under",
     "Octavos",
     625
    ]
@@ -73896,6 +74264,137 @@
   "ver": {
    "min": 47,
    "org": "juega",
+   "v": 1
+  }
+ },
+ "742": {
+  "dia": "2026-11-10",
+  "escala": "8-15",
+  "fecha": "10/11",
+  "links": [
+   "https://discord.com/channels/1558611504046153750/1558611505040064607/1569759753209647135"
+  ],
+  "n": 742,
+  "nombre": "(sin titulo) 12:04 PM",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Mathhias",
+       "black live"
+      ],
+      "Mathhias",
+      ""
+     ],
+     [
+      [
+       "LAST",
+       "OKAM"
+      ],
+      "LAST",
+      ""
+     ],
+     [
+      [
+       "Erian",
+       "Adriagner"
+      ],
+      "Erian",
+      ""
+     ],
+     [
+      [
+       "MaYeuTyK",
+       "Fin"
+      ],
+      "MaYeuTyK",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Mathhias",
+       "LAST"
+      ],
+      "Mathhias",
+      ""
+     ],
+     [
+      [
+       "Erian",
+       "MaYeuTyK"
+      ],
+      "Erian",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Erian",
+       "Mathhias"
+      ],
+      "Erian",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "LKR",
+  "tabla": [
+   [
+    "Erian",
+    "Campeón",
+    7500
+   ],
+   [
+    "Mathhias",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "LAST",
+    "Semifinal",
+    3500
+   ],
+   [
+    "MaYeuTyK",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Adriagner",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Fin",
+    "Cuartos",
+    2000
+   ],
+   [
+    "OKAM",
+    "Cuartos",
+    2000
+   ],
+   [
+    "black live",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 52,
    "v": 1
   }
  }

@@ -479,6 +479,11 @@
      0,
      16
     ],
+    "Fisics": [
+     0,
+     0,
+     8
+    ],
     "Flama": [
      0,
      2,
@@ -1964,7 +1969,7 @@
      2,
      0
     ],
-    "Cazafla anti cazanova🇭🇹": [
+    "Cazafla anti cazanova🇧🇦": [
      1,
      32,
      32,
@@ -1989,7 +1994,7 @@
      0
     ],
     "Chop": [
-     10,
+     11,
      2,
      2,
      0
@@ -2026,6 +2031,12 @@
     ],
     "DO-C": [
      4,
+     16,
+     16,
+     0
+    ],
+    "DSM": [
+     1,
      16,
      16,
      0
@@ -2097,7 +2108,7 @@
      0
     ],
     "EmiZor": [
-     3,
+     4,
      4,
      4,
      0
@@ -2409,7 +2420,7 @@
      0
     ],
     "MTZ": [
-     2,
+     1,
      8,
      8,
      0
@@ -2793,7 +2804,7 @@
      0
     ],
     "Sin Limites": [
-     11,
+     12,
      4,
      4,
      0
@@ -2877,7 +2888,7 @@
      0
     ],
     "Under": [
-     3,
+     4,
      8,
      8,
      0
@@ -3026,12 +3037,6 @@
      8,
      0
     ],
-    "lil": [
-     1,
-     8,
-     8,
-     0
-    ],
     "lykan": [
      1,
      16,
@@ -3157,7 +3162,6 @@
     "Lvel": 300,
     "MALBORO": 600,
     "MCO": 2900,
-    "MTZ": 300,
     "Mad dog": 600,
     "Magic": 300,
     "Majiztral": 300,
@@ -3331,7 +3335,7 @@
     ],
     "Adriagner": [
      0,
-     5,
+     4,
      1,
      0,
      0
@@ -3374,7 +3378,7 @@
     "Andy": [
      0,
      0,
-     32,
+     8,
      0,
      0
     ],
@@ -3410,13 +3414,6 @@
      0,
      0,
      16,
-     0,
-     0
-    ],
-    "BENJI 🇵🇪": [
-     0,
-     0,
-     2,
      0,
      0
     ],
@@ -3462,6 +3459,13 @@
      0,
      0
     ],
+    "Benji 🇵🇪": [
+     0,
+     0,
+     2,
+     0,
+     0
+    ],
     "Benjixo": [
      0,
      0,
@@ -3490,6 +3494,13 @@
      0,
      0
     ],
+    "Btrece": [
+     0,
+     0,
+     16,
+     0,
+     0
+    ],
     "Bull12r": [
      0,
      0,
@@ -3502,6 +3513,13 @@
      2,
      1,
      1,
+     0
+    ],
+    "CODY 🇺🇸": [
+     0,
+     0,
+     4,
+     0,
      0
     ],
     "Cabece": [
@@ -3543,13 +3561,6 @@
      0,
      0,
      8,
-     0,
-     0
-    ],
-    "Cody🇺🇸": [
-     0,
-     0,
-     4,
      0,
      0
     ],
@@ -3847,10 +3858,17 @@
      0,
      0
     ],
+    "Fix": [
+     0,
+     0,
+     4,
+     0,
+     0
+    ],
     "Fix 17": [
      0,
      1,
-     4,
+     99,
      0,
      0
     ],
@@ -3952,17 +3970,17 @@
      0,
      0
     ],
+    "INEEDRUBBERS🇮🇱": [
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
     "Iguana": [
      0,
      0,
      16,
-     0,
-     0
-    ],
-    "Ineedrubbers🇮🇱": [
-     0,
-     0,
-     8,
      0,
      0
     ],
@@ -4148,7 +4166,7 @@
      0,
      0
     ],
-    "LUIS 🇦🇷": [
+    "LUIS": [
      0,
      0,
      16,
@@ -4485,6 +4503,13 @@
      0
     ],
     "Noa": [
+     0,
+     0,
+     99,
+     0,
+     0
+    ],
+    "Noah": [
      0,
      0,
      4,
@@ -4967,17 +4992,17 @@
      0,
      0
     ],
+    "ZACK 🇺🇸": [
+     0,
+     0,
+     4,
+     0,
+     0
+    ],
     "ZAFK": [
      0,
      0,
      16,
-     0,
-     0
-    ],
-    "Zack🇺🇸": [
-     0,
-     0,
-     4,
      0,
      0
     ],
@@ -5110,9 +5135,9 @@
     "Agus": 1600,
     "Aldre": 1000,
     "Andres": 1000,
-    "BENJI 🇵🇪": 1000,
     "BNA": 1000,
     "Badterne": 1000,
+    "Benji 🇵🇪": 1000,
     "Bloody": 1000,
     "Blurryface": 1000,
     "CJ": 1800,
@@ -5289,6 +5314,13 @@
      0,
      0
     ],
+    "ASUKA": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
     "Abyssus": [
      1,
      1,
@@ -5394,13 +5426,6 @@
      0,
      0
     ],
-    "BENJI 🇵🇪": [
-     0,
-     1,
-     1,
-     0,
-     0
-    ],
     "BLITZ": [
      0,
      2,
@@ -5457,6 +5482,13 @@
      0,
      0
     ],
+    "Benji 🇵🇪": [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
     "Benjixo": [
      0,
      1,
@@ -5506,7 +5538,7 @@
      1,
      0
     ],
-    "Cazafla anti cazanova🇭🇹": [
+    "Cazafla anti cazanova🇧🇦": [
      1,
      0,
      0,
@@ -5660,16 +5692,9 @@
      0,
      0
     ],
-    "Eldinoco🇦🇷": [
-     0,
-     1,
-     0,
-     0,
-     0
-    ],
     "Eldinoco🇨🇩": [
      0,
-     0,
+     1,
      0,
      0,
      0
@@ -5781,7 +5806,7 @@
     ],
     "Gus": [
      1,
-     2,
+     3,
      0,
      0,
      0
@@ -6180,7 +6205,7 @@
     ],
     "Marcos": [
      0,
-     7,
+     8,
      0,
      0,
      0
@@ -6389,6 +6414,13 @@
      0
     ],
     "ONDADISKO": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "ONZASS": [
      0,
      0,
      0,
@@ -6808,6 +6840,13 @@
      0,
      0
     ],
+    "Yio": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
     "Yor": [
      0,
      0,
@@ -7016,15 +7055,15 @@
     "Andres": 900,
     "Artezzy": 600,
     "BELIKKO": 300,
-    "BENJI 🇵🇪": 1000,
     "BLITZ": 600,
     "Badterne": 2900,
     "BastyRetro": 1600,
     "Bau": 1000,
+    "Benji 🇵🇪": 1000,
     "Calíz": 900,
     "Carlosmo": 600,
     "Carlosss": 1400,
-    "Cazafla anti cazanova🇭🇹": 300,
+    "Cazafla anti cazanova🇧🇦": 300,
     "Chop": 600,
     "CrisZJ": 600,
     "Crk": 600,
@@ -7151,11 +7190,11 @@
     ],
     [
      "caza",
-     "Gánale un duelo a Dominick",
+     "Gánale un duelo a PichulaMc",
      "caza",
      1,
      800,
-     "Dominick"
+     "PichulaMc"
     ],
     [
      "dorado",
@@ -7294,13 +7333,6 @@
      0,
      1
     ],
-    "BENJI 🇵🇪": [
-     4,
-     1,
-     4,
-     0,
-     0
-    ],
     "BOTRAXX": [
      1,
      0,
@@ -7312,6 +7344,13 @@
      3,
      1,
      2,
+     0,
+     0
+    ],
+    "Benji 🇵🇪": [
+     4,
+     1,
+     4,
      0,
      0
     ],
@@ -7470,7 +7509,7 @@
      1
     ],
     "Dyzz": [
-     4,
+     5,
      0,
      8,
      0,
@@ -7553,10 +7592,17 @@
      0,
      0
     ],
+    "GHV": [
+     1,
+     0,
+     32,
+     0,
+     0
+    ],
     "Geoka": [
      2,
      0,
-     4,
+     1,
      0,
      0
     ],
@@ -7673,13 +7719,6 @@
      0
     ],
     "Krtman": [
-     1,
-     0,
-     8,
-     0,
-     0
-    ],
-    "LARRIX🇦🇷": [
      1,
      0,
      8,
@@ -8177,7 +8216,7 @@
      0
     ],
     "Terry": [
-     1,
+     2,
      0,
      2,
      0,
@@ -8303,13 +8342,6 @@
      0
     ],
     "crakero": [
-     2,
-     0,
-     8,
-     0,
-     0
-    ],
-    "dyzzcord🇨🇱": [
      1,
      0,
      8,
@@ -8372,6 +8404,13 @@
      0,
      0
     ],
+    "tomyhilfigher": [
+     1,
+     0,
+     8,
+     0,
+     0
+    ],
     "wosito": [
      1,
      0,
@@ -8397,8 +8436,8 @@
     "Agus": 1300,
     "Akuseru": 300,
     "Aszecas": 600,
-    "BENJI 🇵🇪": 900,
     "BTRX": 900,
+    "Benji 🇵🇪": 900,
     "Berrun": 600,
     "Calíz": 2900,
     "Carlosss": 1300,
@@ -8418,7 +8457,7 @@
     "Evangeline": 900,
     "Ezias🥈✒️🧢🐍": 600,
     "Forza": 600,
-    "Geoka": 300,
+    "Geoka": 1300,
     "Inko": 300,
     "JJ": 1600,
     "Joven shenlong": 300,
@@ -8459,6 +8498,7 @@
     "Six": 2900,
     "Tam": 300,
     "Teito": 900,
+    "Terry": 300,
     "Tmax Turbo [PN]": 300,
     "Trelok": 2900,
     "Under": 300,
@@ -8469,7 +8509,6 @@
     "Vilca": 300,
     "Xclusivo": 2900,
     "Yor": 600,
-    "crakero": 300,
     "ikonoxx": 300,
     "luisito 🏆": 300,
     "mats": 1300,
@@ -8689,13 +8728,6 @@
      0,
      0
     ],
-    "BENJI 🇵🇪": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
     "BLITZ": [
      0,
      0,
@@ -8718,6 +8750,13 @@
      0
     ],
     "Badterne": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "Benji 🇵🇪": [
      0,
      0,
      0,
@@ -8992,8 +9031,8 @@
     ],
     "Dyzz": [
      0,
-     0,
      1,
+     2,
      0,
      0
     ],
@@ -9063,7 +9102,7 @@
     "Erian": [
      0,
      0,
-     2,
+     3,
      0,
      1
     ],
@@ -9077,7 +9116,7 @@
     "Eze": [
      0,
      0,
-     0,
+     1,
      0,
      0
     ],
@@ -9101,6 +9140,13 @@
      1,
      0,
      1
+    ],
+    "Fin": [
+     0,
+     0,
+     0,
+     0,
+     0
     ],
     "Fisics": [
      0,
@@ -9595,7 +9641,7 @@
     "Mathhias": [
      0,
      0,
-     0,
+     1,
      0,
      0
     ],
@@ -9753,7 +9799,7 @@
      0,
      0
     ],
-    "PHOBOS 🇲🇽": [
+    "PHOBOS": [
      0,
      0,
      0,
@@ -10271,6 +10317,13 @@
      0,
      0
     ],
+    "black live": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
     "blackstar27": [
      0,
      0,
@@ -10444,6 +10497,7 @@
     "Dios": 1000,
     "Dominick": 300,
     "Dynoco": 600,
+    "Dyzz": 1000,
     "Eclipsito": 300,
     "Erian": 1600,
     "Fazer": 1200,
@@ -10684,13 +10738,6 @@
      0,
      0
     ],
-    "Chaz🇵🇪": [
-     0,
-     0,
-     8,
-     0,
-     1
-    ],
     "Chente": [
      0,
      0,
@@ -10787,7 +10834,7 @@
      0,
      2,
      0,
-     0
+     1
     ],
     "Dorado": [
      0,
@@ -11360,13 +11407,6 @@
      1,
      0,
      1,
-     0,
-     0
-    ],
-    "Ojitos canábicos 🇨🇱": [
-     0,
-     0,
-     16,
      0,
      0
     ],
@@ -11846,13 +11886,6 @@
      0,
      0
     ],
-    "tommyhilfiger1312🇾🇹": [
-     0,
-     0,
-     16,
-     0,
-     0
-    ],
     "y Shaggy 🇵🇷": [
      0,
      0,
@@ -11878,7 +11911,6 @@
     "Assuan": 1000,
     "BNA": 900,
     "BTRX": 1600,
-    "Chaz🇵🇪": 600,
     "Chente": 600,
     "Colesito": 900,
     "Cronox": 1300,
@@ -11886,7 +11918,7 @@
     "Deuxs": 1300,
     "Dios": 1200,
     "Dominic 🇲🇽": 600,
-    "Dominick": 300,
+    "Dominick": 900,
     "Drexx": 300,
     "Dyzz": 300,
     "EIDP": 600,
@@ -12042,6 +12074,15 @@
       "WOF"
      ]
     },
+    "Agente sombra": {
+     "d": [
+      5
+     ],
+     "s": [
+      "CH",
+      "DW"
+     ]
+    },
     "Akuseru": {
      "d": [
       0,
@@ -12161,7 +12202,7 @@
      ],
      "s": [
       "FFA",
-      "DDF"
+      "CH"
      ]
     },
     "DarnBless": {
@@ -12240,6 +12281,13 @@
      "s": [
       "FFA",
       "ACAD"
+     ]
+    },
+    "Fin": {
+     "d": [],
+     "s": [
+      "LKR",
+      "URBF"
      ]
     },
     "Fisics": {
@@ -12360,12 +12408,12 @@
     },
     "LAST": {
      "d": [
-      3,
+      1,
       6
      ],
      "s": [
-      "CEU",
-      "LKR"
+      "LKR",
+      "CEU"
      ]
     },
     "Liam": {
@@ -12550,7 +12598,8 @@
     },
     "ONZASS": {
      "d": [
-      1
+      1,
+      2
      ],
      "s": [
       "WOF",
@@ -12633,6 +12682,16 @@
      "s": [
       "FDS",
       "FFA"
+     ]
+    },
+    "SULTAN": {
+     "d": [
+      4,
+      6
+     ],
+     "s": [
+      "FFA",
+      "CH"
      ]
     },
     "Saiko": {
@@ -12944,7 +13003,7 @@
      0
     ],
     "Abyssus": [
-     "Zignos",
+     "Soulb",
      "escena",
      null,
      0
@@ -12996,7 +13055,7 @@
      0
     ],
     "Akuseru": [
-     "Deko",
+     "SULTAN",
      "escena",
      null,
      0
@@ -13082,12 +13141,6 @@
      null,
      0
     ],
-    "BENJI 🇵🇪": [
-     "Dios",
-     "escena",
-     null,
-     0
-    ],
     "BENJIXSO 🇺🇾": [
      "Tmax Turbo [PN]",
      "escena",
@@ -13137,6 +13190,12 @@
       "27/10",
       "final"
      ],
+     0
+    ],
+    "Benji 🇵🇪": [
+     "Dios",
+     "escena",
+     null,
      0
     ],
     "Benjixo": [
@@ -13250,12 +13309,6 @@
     ],
     "Chase": [
      "Jupiter",
-     "escena",
-     null,
-     0
-    ],
-    "Chaz🇵🇪": [
-     "Chente",
      "escena",
      null,
      0
@@ -13466,10 +13519,10 @@
      0
     ],
     "Drexx": [
-     "Tam",
+     "MaYeuTyK",
      "escena",
      null,
-     0
+     1
     ],
     "Dynoco": [
      "Zignos",
@@ -13598,10 +13651,10 @@
      0
     ],
     "Erian": [
-     "Oasis",
+     "Makmah",
      "escena",
      null,
-     0
+     1
     ],
     "Erik": [
      "crakero",
@@ -13799,7 +13852,7 @@
      0
     ],
     "Hotaru Adeyemi 🏳️‍⚧️": [
-     "Lord Viruzz",
+     "Fisics",
      "escena",
      null,
      0
@@ -13833,7 +13886,7 @@
      0
     ],
     "Izaya": [
-     "Fisics",
+     "Agente sombra",
      "escena",
      null,
      0
@@ -14143,14 +14196,9 @@
      0
     ],
     "Leonart": [
-     "Vandu",
-     "revancha",
-     [
-      576,
-      "ACAD",
-      "06/11",
-      "final"
-     ],
+     "Lord Viruzz",
+     "escena",
+     null,
      0
     ],
     "Leyenda": [
@@ -14256,7 +14304,7 @@
      0
     ],
     "Lvel": [
-     "Dios",
+     "Mathhias",
      "escena",
      null,
      0
@@ -14363,7 +14411,7 @@
      0
     ],
     "Marcos": [
-     "Geoka",
+     "MaYeuTyK",
      "escena",
      null,
      0
@@ -14505,7 +14553,7 @@
      0
     ],
     "Mosquitrap 🦟": [
-     "Jupiter",
+     "Ariaxer",
      "escena",
      null,
      0
@@ -14637,19 +14685,13 @@
      ],
      0
     ],
-    "Ojitos canábicos 🇨🇱": [
-     "Kuni",
-     "escena",
-     null,
-     0
-    ],
     "PAPA DE TOALLIN": [
      "Afinnpapa",
      "escena",
      null,
      0
     ],
-    "PHOBOS 🇲🇽": [
+    "PHOBOS": [
      "crakero",
      "escena",
      null,
@@ -14713,7 +14755,7 @@
      0
     ],
     "Player": [
-     "Tmax Turbo [PN]",
+     "BNA",
      "escena",
      null,
      0
@@ -15366,6 +15408,12 @@
      ],
      0
     ],
+    "black live": [
+     "Fin",
+     "escena",
+     null,
+     0
+    ],
     "blackstar27": [
      "CNC",
      "escena",
@@ -15390,7 +15438,7 @@
      0
     ],
     "dark": [
-     "1200",
+     "Fin",
      "escena",
      null,
      0
@@ -15597,7 +15645,7 @@
      0
     ],
     "teito: arrow_right:": [
-     "1200",
+     "Fin",
      "escena",
      null,
      0
@@ -15617,12 +15665,6 @@
       "19/11",
       "cuartos"
      ],
-     0
-    ],
-    "tommyhilfiger1312🇾🇹": [
-     "Thaniel",
-     "escena",
-     null,
      0
     ],
     "wolffe": [
@@ -17190,13 +17232,13 @@
     "Dios": 2900,
     "Dominick": 600,
     "Drakm": 300,
-    "Drexx": 900,
+    "Drexx": 1500,
     "Dynoco": 300,
     "Dyzz": 300,
     "EIDP": 1700,
     "Eber": 300,
     "EmiZor": 300,
-    "Erian": 300,
+    "Erian": 900,
     "Flash": 300,
     "Flow real": 300,
     "Focox": 300,
@@ -17342,11 +17384,11 @@
     ],
     [
      "caza",
-     "Gánale un duelo a Makmah",
+     "Gánale un duelo a MCO",
      "caza",
      1,
      800,
-     "Makmah"
+     "MCO"
     ],
     [
      "dorado",
@@ -17388,12 +17430,22 @@
     },
     "Adriagner": {
      "d": [
-      3,
+      1,
       6
      ],
      "s": [
-      "DDF",
-      "LKR"
+      "LKR",
+      "DDF"
+     ]
+    },
+    "Agente sombra": {
+     "d": [
+      1,
+      5
+     ],
+     "s": [
+      "DW",
+      "CH"
      ]
     },
     "Agus": {
@@ -17420,13 +17472,6 @@
      "d": [],
      "s": [
       "FFA"
-     ]
-    },
-    "Assuan": {
-     "d": [],
-     "s": [
-      "CH",
-      "ACAD"
      ]
     },
     "BLITZ": {
@@ -17703,16 +17748,6 @@
       "CH"
      ]
     },
-    "LAST": {
-     "d": [
-      5,
-      6
-     ],
-     "s": [
-      "LKR",
-      "CEU"
-     ]
-    },
     "Lalox": {
      "d": [
       3,
@@ -17776,12 +17811,12 @@
     },
     "MaYeuTyK": {
      "d": [
-      2,
-      3
+      1,
+      2
      ],
      "s": [
-      "ACAD",
-      "LKR"
+      "LKR",
+      "ACAD"
      ]
     },
     "Majiztral": {
@@ -17804,16 +17839,6 @@
       "CH"
      ]
     },
-    "Marcos": {
-     "d": [
-      0,
-      2
-     ],
-     "s": [
-      "CEU",
-      "WOF"
-     ]
-    },
     "Marto AR": {
      "d": [],
      "s": [
@@ -17834,8 +17859,8 @@
       6
      ],
      "s": [
-      "URBF",
-      "ACAD"
+      "LKR",
+      "URBF"
      ]
     },
     "Miniboy": {
@@ -17949,12 +17974,6 @@
      "s": [
       "FFA",
       "ACAD"
-     ]
-    },
-    "Ojitos canábicos 🇨🇱": {
-     "d": [],
-     "s": [
-      "WOF"
      ]
     },
     "Over": {
@@ -18227,24 +18246,6 @@
      "s": [
       "CH"
      ]
-    },
-    "tommyhilfiger1312🇾🇹": {
-     "d": [
-      1
-     ],
-     "s": [
-      "FFA"
-     ]
-    },
-    "yinn": {
-     "d": [
-      5,
-      6
-     ],
-     "s": [
-      "FFA",
-      "ACAD"
-     ]
     }
    },
    "presas": {
@@ -18271,7 +18272,7 @@
      0
     ],
     "123 🇦🇲": [
-     "tommyhilfiger1312🇾🇹",
+     "Thaniel",
      "escena",
      null,
      0
@@ -18554,12 +18555,6 @@
      null,
      0
     ],
-    "Chaz🇵🇪": [
-     "Vilca",
-     "escena",
-     null,
-     0
-    ],
     "Chente": [
      "compare",
      "escena",
@@ -18578,7 +18573,7 @@
      0
     ],
     "Chop": [
-     "Marcos",
+     "OKAM",
      "escena",
      null,
      0
@@ -18601,7 +18596,7 @@
      0
     ],
     "Cris": [
-     "Ojitos canábicos 🇨🇱",
+     "Agente sombra",
      "escena",
      null,
      0
@@ -18663,7 +18658,7 @@
      0
     ],
     "DOOM": [
-     "Ojitos canábicos 🇨🇱",
+     "Kourier",
      "escena",
      null,
      0
@@ -18753,7 +18748,7 @@
      0
     ],
     "Dominick": [
-     "yinn",
+     "OG",
      "escena",
      null,
      0
@@ -18918,7 +18913,7 @@
      0
     ],
     "Flash": [
-     "Assuan",
+     "Kyss",
      "escena",
      null,
      0
@@ -18998,7 +18993,7 @@
      0
     ],
     "Guess": [
-     "LAST",
+     "Calíz",
      "escena",
      null,
      0
@@ -19056,7 +19051,7 @@
      0
     ],
     "Inhuman": [
-     "Thaniel",
+     "Minis",
      "escena",
      null,
      0
@@ -19306,7 +19301,7 @@
      0
     ],
     "LAST": [
-     "Guess",
+     "Mathhias",
      "escena",
      null,
      0
@@ -19353,7 +19348,7 @@
      0
     ],
     "Launok": [
-     "Masino",
+     "Drakm",
      "escena",
      null,
      0
@@ -19479,7 +19474,7 @@
      0
     ],
     "METRO": [
-     "tommyhilfiger1312🇾🇹",
+     "Inku",
      "escena",
      null,
      0
@@ -19643,7 +19638,7 @@
      0
     ],
     "Millonari-O": [
-     "Gian",
+     "BLITZ",
      "escena",
      null,
      0
@@ -19790,7 +19785,7 @@
      0
     ],
     "Nxvz 🇵🇪": [
-     "Ojitos canábicos 🇨🇱",
+     "Agente sombra",
      "escena",
      null,
      0
@@ -19898,7 +19893,7 @@
      0
     ],
     "Player": [
-     "Ariaxer",
+     "EIDP",
      "escena",
      null,
      0
@@ -20104,7 +20099,7 @@
      0
     ],
     "Sankabel": [
-     "tommyhilfiger1312🇾🇹",
+     "Inku",
      "escena",
      null,
      0
@@ -20399,7 +20394,7 @@
      0
     ],
     "Vlad": [
-     "Ojitos canábicos 🇨🇱",
+     "Agente sombra",
      "escena",
      null,
      0
@@ -20598,7 +20593,7 @@
      0
     ],
     "crakero": [
-     "EIDP",
+     "ONZASS",
      "escena",
      null,
      0
@@ -20814,7 +20809,7 @@
      0
     ],
     "tommyhilfiger1312🇾🇹": [
-     "Thaniel",
+     "Inku",
      "escena",
      null,
      0
@@ -21201,13 +21196,13 @@
   "Axinu": 300,
   "B.DEMON🇪🇨": 300,
   "BELIKKO": 300,
-  "BENJI 🇵🇪": 2900,
   "BLITZ": 2500,
   "BNA": 6100,
   "BTRX": 4000,
   "Badterne": 4200,
   "BastyRetro": 4500,
   "Bau": 1000,
+  "Benji 🇵🇪": 2900,
   "Benjixo": 2200,
   "Berrun": 600,
   "Bloody": 5300,
@@ -21222,9 +21217,8 @@
   "Carlosmo": 2200,
   "Carlosss": 9400,
   "Catarsis": 900,
-  "Cazafla anti cazanova🇭🇹": 300,
+  "Cazafla anti cazanova🇧🇦": 300,
   "Chase": 2200,
-  "Chaz🇵🇪": 600,
   "Chente": 900,
   "Chop": 5300,
   "Cinexfilo": 1200,
@@ -21251,14 +21245,14 @@
   "Deuxs": 2500,
   "Dios": 6400,
   "Dominic 🇲🇽": 600,
-  "Dominick": 5900,
+  "Dominick": 6500,
   "Drakm": 300,
   "Drelain": 300,
-  "Drexx": 5500,
+  "Drexx": 6100,
   "Drezz🇵🇪": 300,
   "Drope": 600,
   "Dynoco": 3100,
-  "Dyzz": 2700,
+  "Dyzz": 3700,
   "EGI": 300,
   "EIDP": 6100,
   "EL MOTOR V8": 1000,
@@ -21273,7 +21267,7 @@
   "Emilio Alva": 600,
   "Emily Family": 300,
   "Enkil": 300,
-  "Erian": 12200,
+  "Erian": 12800,
   "Erik": 2200,
   "Erizo": 300,
   "Evangeline": 2700,
@@ -21294,7 +21288,7 @@
   "Fritz": 600,
   "GARZXI": 300,
   "Gcnehitor": 300,
-  "Geoka": 5000,
+  "Geoka": 6000,
   "Geremy": 300,
   "Gero": 300,
   "Gian": 300,
@@ -21391,7 +21385,7 @@
   "MD": 600,
   "METRO": 300,
   "MHS": 300,
-  "MTZ": 3100,
+  "MTZ": 2800,
   "MaYeuTyK": 4700,
   "Mad dog": 600,
   "Magic": 900,
@@ -21519,6 +21513,7 @@
   "Teito": 2400,
   "Telmex": 600,
   "Tenor": 8500,
+  "Terry": 300,
   "Thaniel": 600,
   "Tier": 600,
   "Tmax Turbo [PN]": 300,
@@ -21564,7 +21559,7 @@
   "boemico": 600,
   "chekialo 🇧🇯": 1300,
   "compare": 300,
-  "crakero": 900,
+  "crakero": 600,
   "doble h": 900,
   "dxg": 300,
   "edilp🇺🇾": 300,

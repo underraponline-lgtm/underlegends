@@ -204,6 +204,17 @@
    "vence": "2026-11-03T03:32:41+00:00",
    "vencido": true
   },
+  "ASUKA": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-10-28T19:26:17+00:00",
+   "did": "",
+   "evento": "𓆩 𓆪 WORLD OF FREE",
+   "n": 720,
+   "sv": "WOF",
+   "vence": "2026-11-04T19:26:17+00:00",
+   "vencido": true
+  },
   "AZUKI": {
    "avisado": "2026-11-12",
    "con": null,
@@ -470,20 +481,6 @@
    "vence": "2026-10-30T22:07:27+00:00",
    "vencido": false
   },
-  "BENJI": {
-   "avisado": "2026-10-25",
-   "avisado_cumplido": "2026-11-09",
-   "chat": "2026-10-25",
-   "con": 580,
-   "cumplido": "2026-10-24T00:02:15+00:00",
-   "debut": "2026-10-20T23:49:06+00:00",
-   "did": "",
-   "evento": "MINI COMPE LLAVES",
-   "n": 606,
-   "sv": "DDS",
-   "vence": "2026-10-27T23:49:06+00:00",
-   "vencido": false
-  },
   "BENJIXSO": {
    "con": null,
    "cumplido": "",
@@ -566,6 +563,18 @@
    "sv": "ACAD",
    "vence": "2026-11-07T22:31:17+00:00",
    "vencido": true
+  },
+  "Benji": {
+   "avisado_cumplido": "2026-12-02",
+   "con": 580,
+   "cumplido": "2026-10-24T00:02:15+00:00",
+   "debut": "2026-10-20T23:49:06+00:00",
+   "did": "",
+   "evento": "MINI COMPE LLAVES",
+   "n": 606,
+   "sv": "DDS",
+   "vence": "2026-10-27T23:49:06+00:00",
+   "vencido": false
   },
   "Berrun": {
    "avisado": "2026-11-05",
@@ -655,6 +664,17 @@
    "vence": "2026-12-06T23:23:44+00:00",
    "vencido": false
   },
+  "CODY": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-10-25T00:48:12+00:00",
+   "did": "",
+   "evento": "FREESTYLE FOR ALL ESPECIAL 1800 2v2",
+   "n": 512,
+   "sv": "FFA",
+   "vence": "2026-11-01T00:48:12+00:00",
+   "vencido": true
+  },
   "Campoi": {
    "con": null,
    "cumplido": "",
@@ -739,19 +759,6 @@
    "vence": "2026-11-22T22:20:04+00:00",
    "vencido": true
   },
-  "Chaz": {
-   "avisado": "2026-11-22",
-   "chat": "2026-11-21",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-21T20:19:48+00:00",
-   "did": "",
-   "evento": "RED BULL REGIONAL",
-   "n": 668,
-   "sv": "FDS",
-   "vence": "2026-11-28T20:19:48+00:00",
-   "vencido": true
-  },
   "Choco": {
    "avisado": "2026-11-09",
    "chat": "2026-11-09",
@@ -802,19 +809,6 @@
    "n": 634,
    "sv": "FFA",
    "vence": "2026-11-21T03:28:31+00:00",
-   "vencido": true
-  },
-  "Cody": {
-   "avisado": "2026-10-25",
-   "chat": "2026-10-25",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-25T00:48:12+00:00",
-   "did": "",
-   "evento": "FREESTYLE FOR ALL ESPECIAL 1800 2v2",
-   "n": 512,
-   "sv": "FFA",
-   "vence": "2026-11-01T00:48:12+00:00",
    "vencido": true
   },
   "Colo": {
@@ -919,6 +913,17 @@
    "sv": "WOF",
    "vence": "2026-11-25T18:39:54+00:00",
    "vencido": false
+  },
+  "DSM": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-10-14T02:09:40+00:00",
+   "did": "",
+   "evento": "PRITTY FREE",
+   "n": 469,
+   "sv": "FFA",
+   "vence": "2026-10-21T02:09:40+00:00",
+   "vencido": true
   },
   "Dantemx": {
    "avisado": "2026-10-29",
@@ -1366,18 +1371,29 @@
    "vence": "2026-11-08T23:44:14+00:00",
    "vencido": true
   },
-  "Fix 17": {
-   "avisado": "2026-10-26",
-   "avisado_cumplido": "2026-10-26",
-   "con": 530,
-   "cumplido": "2026-10-26T22:03:17+00:00",
+  "Fix": {
+   "con": null,
+   "cumplido": "",
    "debut": "2026-10-25T04:08:34+00:00",
-   "did": "1079533414530678814",
+   "did": "",
    "evento": "GRISELDA RECORDS VOL. 6",
    "n": 511,
    "sv": "DDF",
    "vence": "2026-11-01T04:08:34+00:00",
-   "vencido": false
+   "vencido": true
+  },
+  "Fix 17": {
+   "avisado": "2026-10-26",
+   "avisado_cumplido": "2026-10-26",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-10-26T22:03:17+00:00",
+   "did": "1079533414530678814",
+   "evento": "NOMBRE DE LA COMPETENCIA",
+   "n": 530,
+   "sv": "DDF",
+   "vence": "2026-11-02T22:03:17+00:00",
+   "vencido": true
   },
   "Flash": {
    "avisado": "2026-11-18",
@@ -1739,6 +1755,17 @@
    "vence": "2026-11-14T21:37:35+00:00",
    "vencido": true
   },
+  "INEEDRUBBERS": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-10-22T15:06:42+00:00",
+   "did": "",
+   "evento": "LA ISLA DE OKINAWA V.3",
+   "n": 498,
+   "sv": "FFA",
+   "vence": "2026-10-29T15:06:42+00:00",
+   "vencido": true
+  },
   "Imagy": {
    "avisado": "2026-10-18",
    "avisado_cumplido": "2026-10-18",
@@ -1752,19 +1779,6 @@
    "sv": "FFA",
    "vence": "2026-10-25T20:57:26+00:00",
    "vencido": false
-  },
-  "Ineedrubbers": {
-   "avisado": "2026-10-23",
-   "chat": "2026-10-23",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-22T15:06:42+00:00",
-   "did": "",
-   "evento": "LA ISLA DE OKINAWA V.3",
-   "n": 498,
-   "sv": "FFA",
-   "vence": "2026-10-29T15:06:42+00:00",
-   "vencido": true
   },
   "Inhuman": {
    "avisado_cumplido": "2026-11-22",
@@ -2318,19 +2332,6 @@
    "vence": "2026-10-26T16:52:32+00:00",
    "vencido": true
   },
-  "LARRIX": {
-   "avisado": "2026-11-12",
-   "avisado_cumplido": "2026-11-12",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-06T03:25:32+00:00",
-   "did": "",
-   "evento": "TORNEOS",
-   "n": 620,
-   "sv": "LKR",
-   "vence": "2026-11-13T03:25:32+00:00",
-   "vencido": true
-  },
   "LEITAN": {
    "con": null,
    "cumplido": "",
@@ -2425,7 +2426,7 @@
    "con": null,
    "cumplido": "",
    "debut": "2026-10-23T22:07:27+00:00",
-   "did": "",
+   "did": "761726431704383518",
    "evento": "FATS BATTLES PALOOZA FECHA 8",
    "n": 504,
    "sv": "ACAD",
@@ -2809,15 +2810,16 @@
   },
   "Mc dl": {
    "avisado": "2026-10-26",
-   "con": null,
-   "cumplido": "",
+   "avisado_cumplido": "2026-12-02",
+   "con": 720,
+   "cumplido": "2026-10-28T19:26:17+00:00",
    "debut": "2026-10-25T03:55:52+00:00",
    "did": "1542676805826125926",
    "evento": "Chupame un huevo CUP",
    "n": 528,
    "sv": "LKR",
    "vence": "2026-11-01T03:55:52+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Mc uchiha": {
    "avisado": "2026-11-19",
@@ -3074,6 +3076,17 @@
    "vence": "2026-10-26T20:40:51+00:00",
    "vencido": true
   },
+  "Noah": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-10-24T17:26:28+00:00",
+   "did": "",
+   "evento": "19 FUTCARD EDITION - 6 COMPE GAY",
+   "n": 508,
+   "sv": "DDF",
+   "vence": "2026-10-31T17:26:28+00:00",
+   "vencido": true
+  },
   "Number Laden": {
    "avisado": "2026-10-30",
    "chat": "2026-10-31",
@@ -3117,15 +3130,15 @@
    "avisado": "2026-11-26",
    "avisado_cumplido": "2026-12-01",
    "chat": "2026-11-26",
-   "con": 738,
-   "cumplido": "2026-11-23T20:54:15+00:00",
-   "debut": "2026-11-22T00:47:57+00:00",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-23T20:54:15+00:00",
    "did": "",
-   "evento": "STREET BARS V1",
-   "n": 707,
+   "evento": "FMS CONCEPCION",
+   "n": 738,
    "sv": "WOF",
-   "vence": "2026-11-29T00:47:57+00:00",
-   "vencido": false
+   "vence": "2026-11-30T20:54:15+00:00",
+   "vencido": true
   },
   "Olga de Kiev": {
    "avisado": "2026-10-26",
@@ -3183,7 +3196,7 @@
    "con": null,
    "cumplido": "",
    "debut": "2026-11-12T04:08:19+00:00",
-   "did": "",
+   "did": "721593404726968451",
    "evento": "qcyo rapeen Pandillas",
    "n": 610,
    "sv": "FFA",
@@ -3890,15 +3903,16 @@
   },
   "Terry": {
    "avisado": "2026-11-12",
-   "con": null,
-   "cumplido": "",
+   "avisado_cumplido": "2026-12-02",
+   "con": 620,
+   "cumplido": "2026-11-06T03:25:32+00:00",
    "debut": "2026-11-06T02:03:35+00:00",
    "did": "1562656457034440835",
    "evento": "(sin titulo)",
    "n": 619,
    "sv": "LKR",
    "vence": "2026-11-13T02:03:35+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Thaniel": {
    "avisado": "2026-11-15",
@@ -3918,7 +3932,7 @@
    "con": null,
    "cumplido": "",
    "debut": "2026-11-14T04:32:52+00:00",
-   "did": "",
+   "did": "1273808162541010967",
    "evento": "COMPE CHOP NUEVO CEO",
    "n": 656,
    "sv": "CH",
@@ -4253,6 +4267,17 @@
    "vence": "2026-11-23T02:04:55+00:00",
    "vencido": true
   },
+  "ZACK": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-10-25T00:48:12+00:00",
+   "did": "",
+   "evento": "FREESTYLE FOR ALL ESPECIAL 1800 2v2",
+   "n": 512,
+   "sv": "FFA",
+   "vence": "2026-11-01T00:48:12+00:00",
+   "vencido": true
+  },
   "ZAFE": {
    "avisado": "2026-12-01",
    "con": null,
@@ -4275,19 +4300,6 @@
    "n": 526,
    "sv": "LKR",
    "vence": "2026-10-30T20:44:26+00:00",
-   "vencido": true
-  },
-  "Zack": {
-   "avisado": "2026-10-25",
-   "chat": "2026-10-25",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-25T00:48:12+00:00",
-   "did": "",
-   "evento": "FREESTYLE FOR ALL ESPECIAL 1800 2v2",
-   "n": 512,
-   "sv": "FFA",
-   "vence": "2026-11-01T00:48:12+00:00",
    "vencido": true
   },
   "Zamo": {
@@ -4458,15 +4470,15 @@
    "avisado": "2026-11-09",
    "avisado_cumplido": "2026-11-10",
    "chat": "2026-11-09",
-   "con": null,
-   "cumplido": "",
+   "con": 742,
+   "cumplido": "2026-11-10T17:04:49+00:00",
    "debut": "2026-11-09T14:38:17+00:00",
    "did": "1523008096660885505",
    "evento": "COMPE MAÑANERA",
    "n": 594,
    "sv": "URBF",
    "vence": "2026-11-16T14:38:17+00:00",
-   "vencido": true
+   "vencido": false
   },
   "blackstar27": {
    "avisado": "2026-11-14",
@@ -4548,19 +4560,6 @@
    "n": 718,
    "sv": "WOF",
    "vence": "2026-11-01T15:41:26+00:00",
-   "vencido": true
-  },
-  "dyzzcord": {
-   "avisado": "2026-11-09",
-   "chat": "2026-11-09",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-08T03:22:22+00:00",
-   "did": "",
-   "evento": "KISS OF SHINIGAMI",
-   "n": 587,
-   "sv": "FFA",
-   "vence": "2026-11-15T03:22:22+00:00",
    "vencido": true
   },
   "edilp": {
@@ -4739,19 +4738,6 @@
    "sv": "FFA",
    "vence": "2026-11-19T01:06:26+00:00",
    "vencido": false
-  },
-  "lil": {
-   "avisado": "2026-10-18",
-   "chat": "2026-10-17",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-18T02:26:23+00:00",
-   "did": "",
-   "evento": "TRIBIA",
-   "n": 483,
-   "sv": "FFA",
-   "vence": "2026-10-25T02:26:23+00:00",
-   "vencido": true
   },
   "lvl": {
    "con": null,
@@ -5066,15 +5052,26 @@
    "avisado": "2026-11-24",
    "avisado_cumplido": "2026-11-26",
    "chat": "2026-11-24",
-   "con": 690,
-   "cumplido": "2026-11-24T20:43:30+00:00",
-   "debut": "2026-11-18T04:56:25+00:00",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-24T20:43:30+00:00",
    "did": "",
-   "evento": "NEW GENESIS",
-   "n": 660,
+   "evento": "DESGRACIAS EN TOKYO VOL 35 1vs1",
+   "n": 690,
    "sv": "FFA",
-   "vence": "2026-11-25T04:56:25+00:00",
-   "vencido": false
+   "vence": "2026-12-01T20:43:30+00:00",
+   "vencido": true
+  },
+  "tomyhilfigher": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-09T03:16:00+00:00",
+   "did": "",
+   "evento": "QCYO RAPEEN 12",
+   "n": 593,
+   "sv": "FFA",
+   "vence": "2026-11-16T03:16:00+00:00",
+   "vencido": true
   },
   "viper": {
    "con": null,

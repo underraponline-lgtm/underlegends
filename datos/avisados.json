@@ -152,7 +152,7 @@
   "msg": "1556072598926925925"
  },
  "387": {
-  "firma": "MIDNIGHT MIAMI|01/10|7|6|1|0",
+  "firma": "MIDNIGHT MIAMI|01/10|9|6|1|0",
   "msg": "1556072599979565138"
  },
  "388": {
@@ -184,7 +184,7 @@
   "msg": "1556409009525887088"
  },
  "395": {
-  "firma": "JH DE LA CRUZ CUP|04/10|6|5|0|0",
+  "firma": "JH DE LA CRUZ CUP|04/10|10|5|0|0",
   "msg": "1556416648288796743"
  },
  "396": {
@@ -228,7 +228,7 @@
   "msg": "1556809264754860095"
  },
  "406": {
-  "firma": "MINI CUP GOD 110|05/10|7|6|0|0",
+  "firma": "MINI CUP GOD 110|05/10|9|6|0|0",
   "msg": "1556846948227752017"
  },
  "407": {
@@ -6257,9 +6257,9 @@
   "canal": "1468472443843776659",
   "duelos": [
    [
-    "Oasis, Letrao🇨🇱",
+    "Oasis, letrao",
     "kerkoide",
-    "Oasis, Letrao🇨🇱"
+    "Oasis, letrao"
    ],
    [
     "Guess",
@@ -6297,9 +6297,9 @@
     "Tam"
    ],
    [
-    "Oasis, Letrao🇨🇱",
+    "Oasis, letrao",
     "Guess",
-    "Oasis, Letrao🇨🇱"
+    "Oasis, letrao"
    ],
    [
     "Verc",
@@ -6317,9 +6317,9 @@
     "Tam"
    ],
    [
-    "Oasis, Letrao🇨🇱",
+    "Oasis, letrao",
     "Verc",
-    "Oasis, Letrao🇨🇱"
+    "Oasis, letrao"
    ],
    [
     "Snow",
@@ -6327,9 +6327,9 @@
     "Snow"
    ],
    [
-    "Oasis, Letrao🇨🇱",
+    "Oasis, letrao",
     "Snow",
-    "Oasis, Letrao🇨🇱"
+    "Oasis, letrao"
    ]
   ],
   "ev_antes": {
@@ -6348,7 +6348,7 @@
    "Zignos": 14
   },
   "fecha": "10/10",
-  "firma": "9a7d155a45e9f5ae",
+  "firma": "21c2f35667729906",
   "msg": "1558711597571121174",
   "nombre": "LA REDENCION",
   "num": 447,
@@ -6380,7 +6380,7 @@
     5000
    ],
    [
-    "Letrao🇨🇱",
+    "letrao",
     "Campeón",
     5000
    ],
@@ -6751,7 +6751,7 @@
    "Verc": 2
   },
   "fecha": "11/10",
-  "firma": "7706315d2a7e085c",
+  "firma": "0d835d563a2ca224",
   "msg": "1558907912582078525",
   "nombre": "__ HJKSLOWT V.1 __",
   "num": 449,
@@ -7715,7 +7715,7 @@
    ],
    [
     "Guess",
-    "Erian, Marto",
+    "Erian, Marto AR",
     "Guess"
    ],
    [
@@ -7729,9 +7729,9 @@
     "nebu"
    ],
    [
-    "Mau KC 🇨🇴, Denik",
+    "Mau KC, Denik",
     "Jupiter",
-    "Mau KC 🇨🇴, Denik"
+    "Mau KC, Denik"
    ],
    [
     "Erian",
@@ -7759,9 +7759,9 @@
     "ONZASS"
    ],
    [
-    "Mau KC 🇨🇴, Denik",
+    "Mau KC, Denik",
     "Majiztral",
-    "Mau KC 🇨🇴, Denik"
+    "Mau KC, Denik"
    ],
    [
     "Guess",
@@ -7775,7 +7775,7 @@
    ],
    [
     "Guess",
-    "Mau KC 🇨🇴, Denik",
+    "Mau KC, Denik",
     "Guess"
    ],
    [
@@ -7803,7 +7803,7 @@
    "yinn": 15
   },
   "fecha": "12/10",
-  "firma": "adad3d453b1e37c6",
+  "firma": "ad830eecea090080",
   "msg": "1559247601923137630",
   "nombre": "ME QUISIERA MORIR PERO NO MULTIVERSE VOL.1",
   "num": 454,
@@ -7835,7 +7835,7 @@
     3750
    ],
    [
-    "Mau KC 🇨🇴",
+    "Mau KC",
     "Semifinal",
     2625
    ],
@@ -7905,7 +7905,7 @@
     1250
    ],
    [
-    "Marto",
+    "Marto AR",
     "Octavos",
     625
    ]
@@ -11765,7 +11765,7 @@
    "Xubaru": 4
   },
   "fecha": "14/10",
-  "firma": "d4b52074c630ea43",
+  "firma": "67d3c62d48af1dc4",
   "msg": "1559809185120518145",
   "nombre": "__ Inserte Nombre de la Compe __",
   "num": 470,
@@ -19031,7 +19031,7 @@
    ],
    [
     "Aldre",
-    "Ineedrubbers🇮🇱",
+    "INEEDRUBBERS🇮🇱",
     "Aldre"
    ],
    [
@@ -19040,9 +19040,9 @@
     "Aldre"
    ],
    [
-    "SULTAN",
     "Andres",
-    "SULTAN"
+    "SULTAN",
+    "Andres"
    ],
    [
     "DarnBless",
@@ -19060,11 +19060,6 @@
     "Aldre"
    ],
    [
-    "DarnBless",
-    "SULTAN",
-    "DarnBless"
-   ],
-   [
     "OKAM",
     "Aldre",
     "OKAM"
@@ -19079,7 +19074,7 @@
    "Sin Limites": 21
   },
   "fecha": "22/10",
-  "firma": "5e79ec53b37f5440",
+  "firma": "93c3fb0db74c275f",
   "msg": "1562845541493374976",
   "nombre": "__ LA ISLA DE OKINAWA V.3 __",
   "num": 498,
@@ -19106,22 +19101,22 @@
     5000
    ],
    [
-    "SULTAN",
-    "Semifinal",
-    3500
-   ],
-   [
     "Sin Limites",
     "Cuartos",
     2000
    ],
    [
-    "Ineedrubbers🇮🇱",
+    "INEEDRUBBERS🇮🇱",
     "Cuartos",
     2000
    ],
    [
     "Andres",
+    "Cuartos",
+    2000
+   ],
+   [
+    "SULTAN",
     "Cuartos",
     2000
    ],
@@ -24421,6 +24416,11 @@
     "giansito",
     "Soulb",
     "giansito"
+   ],
+   [
+    ".SosaATR",
+    "OKAM",
+    ".SosaATR"
    ]
   ],
   "ev_antes": {
@@ -24430,7 +24430,7 @@
    "Vilca": 1
   },
   "fecha": "21/10",
-  "firma": "8e2cb86f7020b90a",
+  "firma": "fd0fbfb173ec4df9",
   "msg": "1564147710842507265",
   "nombre": "GG SANGRERAP 3",
   "num": 524,
@@ -24453,13 +24453,13 @@
    ],
    [
     ".SosaATR",
-    "Semifinal",
-    3500
+    "Tercero",
+    4000
    ],
    [
     "OKAM",
-    "Semifinal",
-    3500
+    "Cuarto",
+    3000
    ],
    [
     "Vandu",
@@ -24563,6 +24563,11 @@
     "LAST",
     "Vilca",
     "LAST"
+   ],
+   [
+    "Soulb",
+    "Artezzy",
+    "Soulb"
    ]
   ],
   "ev_antes": {
@@ -24576,7 +24581,7 @@
    "Vilca": 1
   },
   "fecha": "22/10",
-  "firma": "831adb7db0671f92",
+  "firma": "bfe75f95932ebe58",
   "msg": "1564147714000953499",
   "nombre": "GG SANGRERAP 4",
   "num": 525,
@@ -24598,14 +24603,14 @@
     5000
    ],
    [
-    "Artezzy",
-    "Semifinal",
-    3500
+    "Soulb",
+    "Tercero",
+    4000
    ],
    [
-    "Soulb",
-    "Semifinal",
-    3500
+    "Artezzy",
+    "Cuarto",
+    3000
    ],
    [
     "Shadow",
@@ -26250,7 +26255,7 @@
    "yinn": 23
   },
   "fecha": "26/10",
-  "firma": "8951c5fb6f8330d3",
+  "firma": "c6dab62659738181",
   "msg": "1564502462986190889",
   "nombre": "__ qcyo rapeen 4 __",
   "num": 532,
@@ -26270,7 +26275,7 @@
    ],
    [
     "Provenza",
-    "Semifinal",
+    "Subcampeón",
     5125
    ],
    [
@@ -28927,9 +28932,9 @@
     "Ezze"
    ],
    [
-    "Lizeninn",
+    "Mito",
     "Dantemx",
-    "Lizeninn"
+    "Mito"
    ],
    [
     "OG",
@@ -28943,7 +28948,7 @@
    ],
    [
     "OG",
-    "Lizeninn",
+    "Mito",
     "OG"
    ],
    [
@@ -28953,13 +28958,13 @@
    ],
    [
     "NC",
-    "Lizeninn",
+    "Mito",
     "NC"
    ],
    [
-    "Teo",
+    "Teito",
     "Jobaking",
-    "Teo"
+    "Teito"
    ]
   ],
   "ev_antes": {
@@ -28981,7 +28986,7 @@
    "yinn": 26
   },
   "fecha": "29/10",
-  "firma": "2f5df84232c8b798",
+  "firma": "7dff42f353abe14b",
   "msg": "1565508537881198633",
   "nombre": "Rap para Raperos #1",
   "num": 543,
@@ -29008,7 +29013,7 @@
     6000
    ],
    [
-    "Lizeninn",
+    "Mito",
     "Cuarto",
     4500
    ],
@@ -30324,7 +30329,7 @@
    "mats": 5
   },
   "fecha": "26/10",
-  "firma": "24a4baade7367212",
+  "firma": "97a10616ef71ee8c",
   "msg": "1565899302046277764",
   "nombre": "RAP SIN GROSERIAS 1",
   "num": 548,
@@ -33211,14 +33216,14 @@
   "canal": "1566326935058124832",
   "duelos": [
    [
-    "Evangeline🇵🇪",
+    "Evangeline",
     "Dominick",
-    "Evangeline🇵🇪"
+    "Evangeline"
    ],
    [
-    "Evangeline🇵🇪",
+    "Evangeline",
     "Krtman",
-    "Evangeline🇵🇪"
+    "Evangeline"
    ],
    [
     "Makmah",
@@ -33232,7 +33237,7 @@
    ],
    [
     "Xclusivo",
-    "Volg 🇵🇦",
+    "Rodas",
     "Xclusivo"
    ],
    [
@@ -33247,7 +33252,7 @@
    ],
    [
     "Makmah",
-    "Evangeline🇵🇪",
+    "Evangeline",
     "Makmah"
    ],
    [
@@ -33272,7 +33277,7 @@
    "Xclusivo": 19
   },
   "fecha": "02/11",
-  "firma": "c07723713c8ca7c7",
+  "firma": "07e6de80686629c2",
   "msg": "1566909178818076723",
   "nombre": "GALACTICOS DEL FREESTYLE VOL.15",
   "num": 561,
@@ -33294,7 +33299,7 @@
     5000
    ],
    [
-    "Evangeline🇵🇪",
+    "Evangeline",
     "Semifinal",
     3500
    ],
@@ -33324,7 +33329,7 @@
     2000
    ],
    [
-    "Volg 🇵🇦",
+    "Rodas",
     "Cuartos",
     2000
    ],
@@ -34004,7 +34009,7 @@
    "yinn": 30
   },
   "fecha": "03/11",
-  "firma": "80d685322483b890",
+  "firma": "b51853a56b8ad440",
   "msg": "1567394632550187149",
   "nombre": "__ qcyo rapeen 10 __",
   "num": 565,
@@ -34018,7 +34023,7 @@
   "tabla": [
    [
     "Geoka",
-    "Semifinal",
+    "Campeón",
     5958
    ],
    [
@@ -36489,7 +36494,7 @@
    "ikonoxx": 8
   },
   "fecha": "06/11",
-  "firma": "e24b53660a9c9742",
+  "firma": "1275f1d6041db1b3",
   "msg": "1568364084817297492",
   "nombre": "GALACTICOS DEL FREESTYLE VOL.17",
   "num": 575,
@@ -38677,7 +38682,7 @@
    "oriuz": 7
   },
   "fecha": "03/11",
-  "firma": "135ca4a656f373a4",
+  "firma": "31ff92325ab0d47e",
   "msg": "1569508038820237324",
   "nombre": "SIX SEVEN STYLE",
   "num": 585,
@@ -38838,7 +38843,7 @@
    "NXUZ": 36
   },
   "fecha": "07/11",
-  "firma": "fafb2ec5aaf89234",
+  "firma": "d003ba156363fe3b",
   "msg": "1569508050510028801",
   "nombre": "MF DOOM Y MADLIB EDICION 1",
   "num": 586,
@@ -46077,7 +46082,7 @@
    "TøKīØ🦠🧠": 13
   },
   "fecha": "12/11",
-  "firma": "374865041a2cd4cf",
+  "firma": "42a803bd4fd84717",
   "msg": "1570602754639007937",
   "nombre": "RAP SIN GROSERIAS 5",
   "num": 626,
@@ -46286,6 +46291,11 @@
     "Dios",
     "Artezzy",
     "Dios"
+   ],
+   [
+    "OKAM",
+    "NXUZ",
+    "OKAM"
    ]
   ],
   "ev_antes": {
@@ -46306,7 +46316,7 @@
    "Vilca": 22
   },
   "fecha": "12/11",
-  "firma": "33d1993843779b28",
+  "firma": "71f09be3116fc640",
   "msg": "1570602758506151978",
   "nombre": "RANKED 1",
   "num": 627,
@@ -46328,14 +46338,14 @@
     7500
    ],
    [
-    "NXUZ",
-    "Semifinal",
-    5250
+    "OKAM",
+    "Tercero",
+    6000
    ],
    [
-    "OKAM",
-    "Semifinal",
-    5250
+    "NXUZ",
+    "Cuarto",
+    4500
    ],
    [
     "Raizer",
@@ -48042,7 +48052,7 @@
    "romeo": 4
   },
   "fecha": "13/11",
-  "firma": "2dc0e4fa04f464de",
+  "firma": "3671410ddd9ea2de",
   "msg": "1571023860630028319",
   "nombre": "__ qcyo rapeen 15 __",
   "num": 634,
@@ -51404,6 +51414,11 @@
     "Dios",
     "Senticide",
     "Dios"
+   ],
+   [
+    "Mc arepa",
+    "NXUZ",
+    "Mc arepa"
    ]
   ],
   "ev_antes": {
@@ -51417,7 +51432,7 @@
    "crakero": 11
   },
   "fecha": "13/11",
-  "firma": "24d6aa1010d85c2f",
+  "firma": "6b786b10894f3042",
   "msg": "1572055186955046984",
   "nombre": "RAP SIN GROSERIAS 6",
   "num": 653,
@@ -51440,13 +51455,13 @@
    ],
    [
     "Mc arepa",
-    "Semifinal",
-    3500
+    "Tercero",
+    4000
    ],
    [
     "NXUZ",
-    "Semifinal",
-    3500
+    "Cuarto",
+    3000
    ],
    [
     "Leyenda",
@@ -52620,7 +52635,7 @@
    ],
    [
     "Deko",
-    "tommyhilfiger1312🇾🇹",
+    "crakero",
     "Deko"
    ],
    [
@@ -52742,7 +52757,7 @@
    "romeo": 5
   },
   "fecha": "17/11",
-  "firma": "52fe3600be2ce3ff",
+  "firma": "8316ef5b02d1b613",
   "msg": "1572482511865380916",
   "nombre": "__ NEW GENESIS __",
   "num": 660,
@@ -52874,7 +52889,7 @@
     1250
    ],
    [
-    "tommyhilfiger1312🇾🇹",
+    "crakero",
     "Octavos",
     1250
    ],
@@ -68140,6 +68155,150 @@
    ],
    [
     "Marcos",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "742": {
+  "antes": {
+   "Adriagner": [
+    44,
+    50,
+    false
+   ],
+   "Erian": [
+    3,
+    3,
+    false
+   ],
+   "Fin": [
+    146,
+    225,
+    false
+   ],
+   "LAST": [
+    57,
+    69,
+    false
+   ],
+   "MaYeuTyK": [
+    35,
+    38,
+    false
+   ],
+   "Mathhias": [
+    48,
+    56,
+    false
+   ],
+   "OKAM": [
+    25,
+    27,
+    false
+   ],
+   "black live": [
+    208,
+    460,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Mathhias",
+    "black live",
+    "Mathhias"
+   ],
+   [
+    "LAST",
+    "OKAM",
+    "LAST"
+   ],
+   [
+    "Erian",
+    "Adriagner",
+    "Erian"
+   ],
+   [
+    "MaYeuTyK",
+    "Fin",
+    "MaYeuTyK"
+   ],
+   [
+    "Mathhias",
+    "LAST",
+    "Mathhias"
+   ],
+   [
+    "Erian",
+    "MaYeuTyK",
+    "Erian"
+   ],
+   [
+    "Erian",
+    "Mathhias",
+    "Erian"
+   ]
+  ],
+  "ev_antes": {
+   "Adriagner": 27,
+   "Erian": 92,
+   "Fin": 6,
+   "LAST": 30,
+   "MaYeuTyK": 38,
+   "Mathhias": 25,
+   "OKAM": 39,
+   "black live": 2
+  },
+  "fecha": "10/11",
+  "nombre": "(sin titulo) 12:04 PM",
+  "num": 742,
+  "participantes": 8,
+  "sello": {
+   "Erian": "212461f923ce:fc80e10c1b4e"
+  },
+  "sv": "LKR",
+  "t": "2026-12-02T16:58:16Z",
+  "tabla": [
+   [
+    "Erian",
+    "Campeón",
+    7500
+   ],
+   [
+    "Mathhias",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "LAST",
+    "Semifinal",
+    3500
+   ],
+   [
+    "MaYeuTyK",
+    "Semifinal",
+    3500
+   ],
+   [
+    "black live",
+    "Cuartos",
+    2000
+   ],
+   [
+    "OKAM",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Adriagner",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Fin",
     "Cuartos",
     2000
    ]
