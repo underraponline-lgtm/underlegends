@@ -141,7 +141,7 @@
   },
   "Artezzy": {
    "competitivo": "f79869407eea:c17e72b5a3e0",
-   "pais": "0fd7def9d589:041084b8779f",
+   "pais": "66fbca6fc614:041084b8779f",
    "servidor": "60669cd80dea:1c2630476696:655d26",
    "temporada": "aef5aeb906ac:775cafa61376"
   },
@@ -1147,8 +1147,8 @@
    "temporada": "a720ad2477b2:775cafa61376"
   },
   "MCO": {
-   "competitivo": "d9f465f1e739:c17e72b5a3e0",
-   "pais": "4207cc8b4b02:041084b8779f",
+   "competitivo": "1b2cd5527a3c:c17e72b5a3e0",
+   "pais": "3fb3765f62ad:041084b8779f",
    "servidor": "fe16fd3f729d:1c2630476696:132451",
    "temporada": "2d8a147c87a1:775cafa61376"
   },
@@ -2275,5 +2275,5 @@
    "servidor": "7f8885a35a6d:1c2630476696:71cf5a"
   }
  },
- "cuando": "2026-12-01T23:57:10+00:00"
+ "cuando": "2026-12-02T00:15:36+00:00"
 }
