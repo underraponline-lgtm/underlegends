@@ -193,7 +193,7 @@ def adivina(pool, paises, vitrinas=None, pros=None):
         if not p or not p.get('cc') or len(n) < 3:
             continue
         pistas = ['Es de %s.' % paises.get(p['cc'], p['cc'].upper()),
-                  'Juega sobre todo en %s.' % _sv(p['sv']) if p.get('sv') else 'Juega en la Liga Global.',
+                  'Compite sobre todo en %s.' % _sv(p['sv']) if p.get('sv') else 'Compite en la Liga Global.',
                   'Está #%d en el ranking de %s.' % (pos, rk), _letras(n)]
         alias = list(dict.fromkeys(x for x in (n, _limpio(p.get('full')), n.replace(' ', '')) if x))
         out.append({'n': n, 'alias': alias, 'pistas': pistas})

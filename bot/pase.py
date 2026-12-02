@@ -92,7 +92,7 @@ MIDE = ('activo', 'fel', 'vivo', 'precio', 'dra', 'caza', 'voto', 'apuesta', 'si
 DIARIAS = (
     ('entrar', 'Entra hoy', 'Con tu cuenta en la página, usando el bot o jugando un evento.', 'activo', 1, 150),
     ('felicitar1', 'Felicita a alguien', 'Con 👏 en una publicación de Publicaciones.', 'fel', 1, 150),
-    ('vivo1', 'Mira una llave en vivo', 'Abre con tu cuenta la llave de un evento mientras se juega, y déjala abierta 20 '
+    ('vivo1', 'Mira una llave en vivo', 'Abre con tu cuenta la llave de un evento mientras se disputa, y déjala abierta 20 '
      'segundos.', 'vivo', 1, 150),
 )
 #: 🆕 LAS TAREAS NUEVAS (Dlx, 14/10/2026: «mejorá las misiones del pase»), desde la semana del lunes 19/10, con las
@@ -136,14 +136,14 @@ SEMANALES = (
     ('dias', 'Entra 3 días', 'Tres días cualesquiera de la semana: la página con tu cuenta, el bot o un evento.',
      'activo', 3, 500),
     ('felicitar', 'Felicita a 3 personas', 'Con 👏 en Publicaciones: tres publicaciones distintas.', 'fel', 3, 500),
-    ('dra', 'Juega un evento en DRA', 'Cualquier evento de DRA de esta semana.', 'dra', 1, 500),
+    ('dra', 'Compite en un evento de DRA', 'Cualquier evento de DRA de esta semana.', 'dra', 1, 500),
     ('vivo', 'Mira 2 llaves en vivo', 'Dos llaves distintas mientras se juegan, con tu cuenta: 20 segundos cada una en la '
      'página, o 20 minutos en la llamada del evento.', 'vivo', 2, 500),
     ('precio', 'Pon precio a una cabeza', 'En la Tienda, con tus Puntos de Tienda: a cualquiera de los buscados.',
      'precio', 1, 500),
     # 🏆 LA TAREA DEL TIER 1 (20/11/2026, el plan de los tiers; Dlx: «Como 6.ª semanal»): lleva gente a sus eventos. Vale
     # desde la semana del 16/11 (`SEMANALES_DESDE`): el objeto no la paga en las semanas de antes ni le cuenta para el sorteo
-    ('t1', 'Juega en un servidor Tier 1', 'Cualquier evento de un servidor Tier 1 de esta semana (DRA también cuenta).', 't1', 1, 500),
+    ('t1', 'Compite en un servidor Tier 1', 'Cualquier evento de un servidor Tier 1 de esta semana (DRA también cuenta).', 't1', 1, 500),
 )
 #: 🏆 desde qué semana vale cada semanal que se sumó después (el lunes, en hora del este): sin esto, el objeto la revisaría
 #: en TODAS las semanas del Pase y la pagaría para atrás (ver `config()`)
@@ -152,13 +152,13 @@ TEMPORADA = (
     ('fel10', 'Felicita a 10 personas', 'En toda la temporada, con 👏 en Publicaciones.', 'fel', 10, 1500),
     ('vivo5', 'Mira 5 llaves en vivo', 'En toda la temporada: en la página, o 20 minutos en la llamada del evento.', 'vivo',
      5, 1500),
-    ('dra3', 'Juega 3 eventos en DRA', 'En toda la temporada.', 'dra', 3, 2000),
+    ('dra3', 'Compite en 3 eventos de DRA', 'En toda la temporada.', 'dra', 3, 2000),
     ('fel20', 'Felicita a 20 personas', 'En toda la temporada.', 'fel', 20, 2000),
     ('vivo10', 'Mira 10 llaves en vivo', 'En toda la temporada: en la página, o 20 minutos en la llamada del evento.',
      'vivo', 10, 2000),
     ('caza', 'Caza a un buscado', 'Gánale a un buscado del Most Wanted, en cualquier servidor de la Liga.', 'caza', 1,
      3000),
-    ('dra5', 'Juega 5 eventos en DRA', 'En toda la temporada.', 'dra', 5, 3000),
+    ('dra5', 'Compite en 5 eventos de DRA', 'En toda la temporada.', 'dra', 5, 3000),
     ('dias30', 'Entra 30 días', 'En toda la temporada: la página con tu cuenta, el bot o un evento.', 'activo', 30,
      3000),
 )

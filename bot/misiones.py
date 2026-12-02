@@ -75,22 +75,22 @@ NUEVAS_DESDE = '2026-10-19'
 #: enclítico, que sólo se diferencia por la tilde—; en tú es «Gánale», también en la cacería de `calcular()`)
 CATALOGO = {
     'facil': {
-        'eventos2': ('Juega 2 eventos', 'eventos', 2),
+        'eventos2': ('Compite en 2 eventos', 'eventos', 2),
         'duelo1': ('Gana un duelo', 'duelos', 1),
-        'multi': ('Juega un evento del servidor con el multiplicador más alto', 'multi', 1),
+        'multi': ('Compite en un evento del servidor con el multiplicador más alto', 'multi', 1),
         'mundo1': ('Gánale un duelo a alguien de otro país', 'paises', 1, NUEVAS_DESDE),
-        'formato': ('Juega un evento que no sea 1 vs 1: 2 vs 2, pandillas, multiverse, 5 vidas…', 'formato', 1,
+        'formato': ('Compite en un evento que no sea 1 vs 1: 2 vs 2, pandillas, multiverse, 5 vidas…', 'formato', 1,
                     NUEVAS_DESDE),
     },
     'media': {
         'duelos3': ('Gana 3 duelos', 'duelos', 3),
         'semis': ('Llega a una semifinal', 'llego', 4),
-        'nuevo': ('Juega en un servidor donde todavía no jugaste esta temporada', 'nuevo', 1),
+        'nuevo': ('Compite en un servidor donde todavía no competiste esta temporada', 'nuevo', 1),
         'arriba1': ('Gánale un duelo a alguien de rango más alto que el tuyo', 'arriba1', 1, NUEVAS_DESDE),
-        'eventos4': ('Juega 4 eventos', 'eventos', 4, NUEVAS_DESDE),
+        'eventos4': ('Compite en 4 eventos', 'eventos', 4, NUEVAS_DESDE),
         'cuartos2': ('Llega a cuartos de final en 2 eventos', 'cuartos', 2, NUEVAS_DESDE),
         'mundo3': ('Gánale a raperos de 3 países distintos al tuyo', 'paises', 3, NUEVAS_DESDE),
-        'chico': ('Juega un evento de %s', 'chico', 1, NUEVAS_DESDE),
+        'chico': ('Compite en un evento de %s', 'chico', 1, NUEVAS_DESDE),
     },
     'dificil': {
         'final': ('Llega a una final', 'llego', 2),
@@ -560,7 +560,7 @@ def calcular(evs, dus, ahora, desde=None, mult=None, writing=None, ctx=None):
         if sid >= DORADO_DESDE and sid in dorados:
             sv_d, n_d = dorados[sid]
             # 🆕 con su servidor al final (`x[6]`): la página pone su escudo
-            lista.append(['dorado', 'Juega el evento dorado de %s' % _nombre_sv(sv_d), 'dorado', 1, PUNTOS_DORADO,
+            lista.append(['dorado', 'Compite en el evento dorado de %s' % _nombre_sv(sv_d), 'dorado', 1, PUNTOS_DORADO,
                           n_d, sv_d])
         wr_f, wr_q = wr_sem.get(sid) or ([], set())
         if wr_f:
@@ -803,7 +803,7 @@ def campanas_presa(d, ids):
         p = pistas.get(presa) or {}
         dias = _y([_DIAS[i] for i in sorted(set(p.get('d') or [])) if 0 <= i < 7][:3])
         svs = _y([_sigla(x) for x in (p.get('s') or [])[:3]])
-        pista = (' Suele jugar %s%s.' % (dias, (', en ' + svs) if svs else '')) if dias else (' Suele jugar en %s.' % svs if svs else '')
+        pista = (' Suele competir %s%s.' % (dias, (', en ' + svs) if svs else '')) if dias else (' Suele competir en %s.' % svs if svs else '')
         out.append([did, ('🎯 Tu presa de la semana: %s' % presa)[:120],
                     ('%s%s Quedar por encima de %s en un evento (o ganarle un duelo): +%d.' % (por, pista, presa, PUNTOS_PRESA))[:240]])
     return sid, out
@@ -1069,7 +1069,7 @@ def _self_check_nuevas(ok):
         'fin': '2026-10-26T15:00:00Z', 'pts': {},
         'lista': [fila('mundo1'), fila('chico', 'SR'), fila('mundo3'), ['caza', 'Gánale un duelo a Dan', 'caza', 1,
                                                                         PUNTOS_CAZA, 'Dan'],
-                  ['dorado', 'Juega el evento dorado de Urban', 'dorado', 1, PUNTOS_DORADO, None, 'URBF']],
+                  ['dorado', 'Compite en el evento dorado de Urban', 'dorado', 1, PUNTOS_DORADO, None, 'URBF']],
         'prog': {'Ana': [1, 0, 2, 1, 0]}}}})
     L = w['lista']
     ok([x['q'] for x in L] == ['paises', 'chico', 'paises', 'caza', 'dorado'] and L[1]['sv'] == 'SR' == L[1]['x']

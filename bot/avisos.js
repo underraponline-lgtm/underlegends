@@ -2268,14 +2268,14 @@ export function titulosCruce(x) {
   if ((fa.ev || 0) >= 25 && (fb.ev || 0) >= 25) pon('LOS VETERANOS', 'entre los dos llevan ' + (fa.ev + fb.ev) + ' eventos esta temporada');
   if (fa.ev && fb.ev && fa.ev <= 2 && fb.ev <= 2) pon('SANGRE NUEVA', 'los dos recién empiezan esta temporada');
   const nuevo = [a, b].find((y) => y.k && !y.hay && !y.f);
-  if (nuevo) pon('DEBUT', nuevo.n + ' juega su primer evento de la temporada');
+  if (nuevo) pon('DEBUT', nuevo.n + ' compite en su primer evento de la temporada');
   const elite = ['S', 'SS', 'SSS'];
   if (elite.includes(fa.rg) && elite.includes(fb.rg)) pon('DUELO DE ÉLITE', 'letra ' + fa.rg + ' contra letra ' + fb.rg);
   // 🏠 de dónde viene cada uno
   const SV = String(x.sv || '').toUpperCase();
   if (SV && fa.sv && fb.sv && (fa.sv === SV) !== (fb.sv === SV)) {
     const [l, v] = fa.sv === SV ? [a, b] : [b, a];
-    pon('LOCAL CONTRA VISITANTE', l.n + ' juega en casa y ' + v.n + ' viene de ' + v.f.sv);
+    pon('LOCAL CONTRA VISITANTE', l.n + ' compite en casa y ' + v.n + ' viene de ' + v.f.sv);
   }
   if (fa.cc && fa.cc === fb.cc) pon('DUELO ' + (GENTILICIO[fa.cc] || 'ENTRE COMPATRIOTAS'));
   if (fa.cc && fb.cc && fa.cc !== fb.cc && PAIS_DE[fa.cc] && PAIS_DE[fb.cc]) pon(PAIS_DE[fa.cc] + ' VS ' + PAIS_DE[fb.cc]);
@@ -4979,7 +4979,7 @@ export function subeCofre(t, rs) {
   return { cofre: c, sube };
 }
 //: qué suma un paso de la barra del día (cada cosa, una vez por día)
-export const PASOS_QUE = { jugo: 'Jugar un evento', cm: 'Comentar', fel: 'Felicitar', voto: 'Votar o apostar',
+export const PASOS_QUE = { jugo: 'Competir en un evento', cm: 'Comentar', fel: 'Felicitar', voto: 'Votar o apostar',
   tarea: 'Una Tarea del Pase', promo: 'Abrir una promo o seguir a alguien' };
 //: ⭐ el Star Dragon (13/11/2026, Dlx: «1 star dragon por cada red social q nos siga», y a la propuesta, «Sí, así»): un
 //: Dragón Drop que sale de Vinilo para arriba. Es un drop como los demás con origen `star:`: la página lo pinta azul
@@ -5032,7 +5032,7 @@ export const NUEVO_PISTA = [
   ['Tu gente', ['titulo', 'Buena Gente'], [['sigue3', 'Sigue a 3 raperos', ['pdt', 200]],
     ['fel', 'Felicita un logro', ['pdt', 100]], ['historia', 'Mira una historia', ['pdt', 100]]]],
   ['Tu Pase', ['drop', 2], [['nivel1', 'Llega al nivel 1 del Pase', ['pdt', 300]], ['tareas2', 'Haz 2 Tareas del Pase', ['pdt', 300]]]],
-  ['A la cancha', ['drop', 1], [['cancha', 'Juega un evento o apuesta en un VS', ['pdt', 1000]]]],
+  ['A la cancha', ['drop', 1], [['cancha', 'Compite en un evento o apuesta en un VS', ['pdt', 1000]]]],
   ['Tu crew', ['star', 1], [['crew', 'Súmate a una crew o ármala', ['pdt', 500]], ['cm', 'Comenta en Publicaciones', ['pdt', 200]]]],
   ['Maestro', ['caja'], [['completo', 'Termina el tutorial completo', ['cofre', 0]], ['encuesta', 'Vota una encuesta', ['pdt', 200]]]],
 ];
@@ -5668,7 +5668,7 @@ export function enControlVuelve(k) {
 }
 export const PLANTILLAS_VUELVE = {
   evento: ['🎤 Te esperamos en el próximo evento', 'Esta semana hay eventos en los servidores de la Liga: mira el calendario y anótate.', '/freestyle-rap/eventos'],
-  pase: ['🎟️ Tu Pase de rapero te espera', 'Juega un evento esta semana y suma XP en tu Pase: las tareas diarias y semanales también suman.', '/freestyle-rap/pase'],
+  pase: ['🎟️ Tu Pase de rapero te espera', 'Compite en un evento esta semana y suma XP en tu Pase: las tareas diarias y semanales también suman.', '/freestyle-rap/pase'],
   crew: ['👥 Súmate a una crew', 'Las crews juegan juntas, se apoyan en las llaves y suben de tier cada semana.', '/freestyle-rap/crews'],
 };
 function decisionReporte0(d) {
@@ -6577,7 +6577,7 @@ export function resumenTexto(x, lunes) {
     L.push('🏆 Los que más puntos hicieron acá en la temporada: ' + rs.map(([n, , , pts], i) => (i + 1) + '. ' + String(n).replace(/[*_~`|>]/g, '') + ' (' + pts + ')').join(' · '));
   }
   const v = p.vuelven;
-  if (v && v.n >= 8) L.push('🔁 De los que debutaron acá, vuelve a jugar el **' + Math.round((100 * v.v) / v.n) + ' %**.');
+  if (v && v.n >= 8) L.push('🔁 De los que debutaron acá, vuelve a competir el **' + Math.round((100 * v.v) / v.n) + ' %**.');
   L.push('Todo el detalle: ' + HUB + '/freestyle-rap/sv/' + encodeURIComponent(x.sigla || x.sv));
   return L.join('\n').slice(0, 1900);
 }
@@ -19480,7 +19480,7 @@ export class Avisos {
     this.sql.exec('INSERT INTO libres (a, b, t, creada) VALUES (?, ?, ?, ?)', a, b, t, ahora);
     const id = this.sql.exec('SELECT last_insert_rowid() AS id').toArray()[0].id;
     // 🔔 a quien retaron le llega a su bandeja (la campana de la página; nunca por DM)
-    for (const q of this.quienesDeClave(b)) this.aBandeja(q, 'libre:' + id, 'libre', '⚔️ Te retaron a una batalla libre', 'Míralo en tu Inicio: cuando la jueguen, cada uno dice quién ganó.', '/freestyle-rap/', a, ahora);
+    for (const q of this.quienesDeClave(b)) this.aBandeja(q, 'libre:' + id, 'libre', '⚔️ Te retaron a una batalla libre', 'Míralo en tu Inicio: cuando la disputen, cada uno dice quién ganó.', '/freestyle-rap/', a, ahora);
     return { ok: true, id, libres: this.libresDe(quien).libres };
   }
 
@@ -20028,7 +20028,7 @@ export class Avisos {
     let nombre = '';
     try { const kq = this.claveDe(quien); nombre = kq ? String((JSON.parse(this.persona('p:' + kq) || '{}') || {}).n || '') : ''; } catch (e) { nombre = ''; }
     this.aBandeja(r.de, 'ref:jugo:' + quien, 'ref', '🥇 ' + (nombre || 'Tu invitado') + ' jugó su primer evento',
-      '+' + REF_JUGO_PDT + ' Puntos de Tienda y un Drop por traerlo a jugar.', HUB + '/freestyle-rap/invitar', '', ahora);
+      '+' + REF_JUGO_PDT + ' Puntos de Tienda y un Drop por traerlo a competir.', HUB + '/freestyle-rap/invitar', '', ahora);
     return true;
   }
 
