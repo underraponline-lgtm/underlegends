@@ -14,6 +14,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { limpio, norm, num, utc } from './liga.js';
 import { Alguien, Algunos, Bandera, Cara, DosToques, Ico } from './piezas.jsx';
 import { Prenda, Stickers } from './abajo.jsx';
+import { ROPA_REAL } from './ropa.js';
 import { useCrews } from './crews.js';
 import { useSalon } from './mesawards.jsx';
 import CSS_PAGINA from './css/tienda2.css?inline';
@@ -478,9 +479,7 @@ function SeGanan({ liga }) {
 // general de FFA («Compren la camisa 20$», con foto): va primera, con su foto en vez del dibujo y el link a ese mensaje, y
 // el dibujo de FFA se va de los socios. La venden ellos, no la Tienda: se compra en su Discord, no con Puntos
 // 🧼 (29/11/2026, el remake) la foto limpia: sin fondo, más negra y con su borde de sticker (la de antes, camiseta-ffa.webp, queda)
-const ROPA_REAL = {
-  FFA: { foto: '/ropa/camiseta-ffa-limpia.webp', precio: '20 $', link: 'https://discord.com/channels/1468472442925092958/1468472443843776659/1573767760700514387' },
-};
+// 🧵 desde el 02/12/2026 `ROPA_REAL` vive en ropa.js: un solo lugar para la Tienda y el Inicio
 // ── la ropa de ejemplo (la de abajo.jsx), con «EJEMPLO» una sola vez ──
 function Merch({ liga }) {
   const svs = Object.values(liga.svs || {}).filter((s) => s.color && s.sv);

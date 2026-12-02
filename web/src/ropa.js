@@ -3,7 +3,7 @@
 // SE INVENTA: un precio sólo va si alguien lo publicó (la camiseta de FFA, «Compren la camisa 20$» en su chat general,
 // 21/11/2026). La segunda vuelta de Dlx (02/12): la ropa va AL FINAL del Inicio, en su sección (`Merch` de abajo.jsx), y
 // no en el cuadro de la Tienda del panel, que muestra las piezas de la Tienda de la página.
-// ⚠️ tienda2.jsx todavía tiene su copia (otra sesión trabaja ese archivo): cuando se toque, que importe esto.
+// tienda2.jsx la importa de acá desde el 02/12/2026.
 export const ROPA_REAL = {
   FFA: { foto: '/ropa/camiseta-ffa-limpia.webp', precio: '20 $', link: 'https://discord.com/channels/1468472442925092958/1468472443843776659/1573767760700514387' },
 };
