@@ -121,11 +121,76 @@ def limpio(nombre):
     ⚔️ Y una batalla no es un nombre (17/11/2026): «- L VS MOSQUI» (LKR) salió del renglón «- 🇨🇴L VS MOSQUI🇦🇷», que
     `llaves_a_entrada.titulo()` no reconoce como batalla porque «L» tiene una letra. Se arregla SÓLO AL MOSTRARLO: en el
     lector cambiaría la identidad del evento —(nombre, servidor, fecha)— y, medido con `comparar_lector --fresco`, lo
-    juntaba con la otra «(sin titulo)» de LKR de ese día. Un renglón con viñeta y «VS» se muestra como sin título"""
+    juntaba con la otra «(sin titulo)» de LKR de ese día. Un renglón con viñeta y «VS» se muestra como sin título.
+    ⚠️ Desde el 20/11/2026 el lector sí lee «L» (`escuchar._lado_corto_vale()`, punto 4 de la auditoría del 19/11), así
+    que `titulo()` ya no da ese nombre; esto queda para los que ya se guardaron así (`datos/llaves_sin_sumar.json`)"""
     s = str(nombre or '').strip().strip('_*~ ').strip()
     if re.match(r'[-•*·]\s', str(nombre or '').strip()) and re.search(r'(?i)\S\s*\bv\.?s\.?\b\s*\S', s):
         return '(sin titulo)'
     return s
+
+
+#: 🏷️ LA PLANTILLA SIN LLENAR NO ES UN NOMBRE (auditoría de los lectores, 19/11/2026, punto 36). Cuatro eventos se
+#: cargaron con la plantilla como nombre: #470 «__ Inserte Nombre de la Compe __» (FFA, 14/10), #530 «NOMBRE DE LA
+#: COMPETENCIA» (DDF, 26/10), #531 «DETALLES DEL EVENTO» (FFA, 26/10; en MES AWARDS, «yinn, campeón de DETALLES DEL
+#: EVENTO») y #596 «ORDEN DEL CHYPHER» (FFA, 05/11). Va con `search`: la plantilla llega entre subrayados, corchetes,
+#: comillas o emojis. «Inserte… nombre», en cualquier parte (nadie se llama así); lo demás, sólo si es el título entero,
+#: porque «NOMBRE DE LA COMPETENCIA: COPA X» sí trae su nombre. Un solo lugar: lo usan el lector
+#: (`llaves_a_entrada.TITULO_VACIO`) y la página (`nombre_visible()`)
+PLANTILLA = re.compile(r'inserte\s+(?:aqu[ií]\s+)?(?:el\s+)?nombre|'
+                       r'^[\W_]*(?:detalles\s+del\s+evento|orden\s+del?\s+ch?[iy]ph?er|'
+                       r'nombre\s+(?:del?|de\s+la)\s+(?:compe(?:tencia)?|evento|torneo))[\W_]*$', re.I)
+#: `datos/nombres_llaves.json`, leído una vez (`_nombres_llaves()`)
+_NOMBRES_LLAVES = [None]
+
+
+def _nombres_llaves():
+    """`{id del mensaje de la llave: registro}` de `datos/nombres_llaves.json`, leído una vez."""
+    if _NOMBRES_LLAVES[0] is None:
+        try:
+            with io.open(os.path.join(BASE, 'datos', 'nombres_llaves.json'), encoding='utf-8') as f:
+                _NOMBRES_LLAVES[0] = (json.load(f) or {}).get('llaves') or {}
+        except (OSError, ValueError):
+            _NOMBRES_LLAVES[0] = {}
+    return _NOMBRES_LLAVES[0]
+
+
+def nombre_visible(nombre, links=(), nombres=None):
+    """El nombre de una llave como se MUESTRA: el de `limpio()` y, si es una plantilla sin llenar (`PLANTILLA`), el
+    nombre de su anuncio guardado con su mensaje en `datos/nombres_llaves.json` (`nombre_anuncio`), o «(sin titulo)».
+
+    #470 «__ Inserte Nombre de la Compe __» se muestra «FREESTYLE LEAGUE» y #596 «ORDEN DEL CHYPHER», «LA SUPERVIVENCIA
+    DEL MAS FUERTE la vuelta #6»: los dos anuncios eran de la misma cuenta que la llave, y el nombre se guardó a mano
+    porque `datos/anuncios.json` guarda sólo los últimos de cada canal (el del #470 ya salió). #530 y #531 no tienen uno
+    seguro y quedan sin título (la página pone el del calendario o «la llave #N»).
+
+    🔴 SÓLO AL MOSTRAR, NUNCA EN `datos/llaves_t1.json` (punto 36, 19/11/2026). Ahí el nombre funciona como identidad:
+    `llaves_a_entrada.ya_cargada()` busca el mismo evento cargado con OTRO nombre, `finales.py` guarda las decisiones
+    del evento con ese nombre y `decidir.entrada_evento()` las busca por nombre, servidor y fecha, y `_formatos()` de
+    `subir_web.py` busca el formato con él. Con otro nombre ahí, el #470 pasa a ser «otro evento»: es la regla del 07/10
+    (la PRITTY FREE 3 entró como #417 con el #412 cargado). Por eso no lo hace `limpio()` —que llena ese archivo desde
+    `armar()`— sino `subir_web.py` sobre lo que ya va a la página, como el «- L VS MOSQUI» de Dlx del 17/11."""
+    s = limpio(nombre)
+    if not PLANTILLA.search(s):
+        return s
+    guardados = _nombres_llaves() if nombres is None else nombres
+    for link in links or ():
+        r = guardados.get(_id_mensaje(link)) or {}
+        if str(r.get('nombre_anuncio') or '').strip():
+            return limpio(r['nombre_anuncio'])
+    return '(sin titulo)'
+
+
+def a_la_vista(regs, nombres=None):
+    """`{n: nombre que se muestra}` de las llaves de `regs` cuyo nombre visible no es el de `limpio()` (ver
+    `nombre_visible()`). Vacío casi siempre: hoy son 4 de 298."""
+    out = {}
+    for n, r in (regs or {}).items():
+        if isinstance(r, dict):
+            v = nombre_visible(r.get('nombre'), r.get('links') or (), nombres)
+            if v != limpio(r.get('nombre')):
+                out[str(n)] = v
+    return out
 
 
 def clave_nombre(s):
@@ -492,8 +557,10 @@ def _juntar(bs):
     return out
 
 
-#: 🏆 la parte de la nota con los demás que pasan de un grupo (`llaves_a_entrada.TAMBIEN_PASA`)
-_TAMBIEN = re.compile(r'también pasa\s*:\s*([^;|]+)')
+#: 🏆 la parte de la nota con los demás que pasan de un grupo (`llaves_a_entrada.TAMBIEN_PASA`). Se corta también en
+#: «·», que es como el lector pega la ruta del evento al final de cada nota (« · cuenta nueva, con su anuncio»): sin
+#: eso el último que pasa se dibujaba con la ruta pegada. El mismo corte que el motor (20/11/2026, #593)
+_TAMBIEN = re.compile(r'también pasa\s*:\s*([^;|·]+)')
 _RESOLVER = []
 
 
@@ -1127,6 +1194,13 @@ def _self_check():
        and _con_los_que_pasan([[['A', 'B'], 'A', 'triple (4 bandas, pasan 2)']]) == [[['A', 'B'], 'A', 'triple (4 bandas, pasan 2)']],
        'un grupo donde pasan varios: los demás de la nota entran al grupo, con su nombre de la Lista, y el ganador dice '
        'todos; sin esa parte de la nota, queda como estaba  %s' % ([g_tp, g_tp2],))
+    # ⚠️ y con la ruta del evento pegada al final (« · cuenta nueva, con su anuncio», 20/11/2026, el corte del motor en
+    #    #593): el último que pasa se dibuja solo, sin la ruta pegada
+    g_rt = _con_los_que_pasan([[['Gocho', 'Lord'], 'Gocho',
+                                'triple (6 bandas, pasan 3); también pasa: cronox / za · cuenta nueva, con su anuncio']],
+                              resolver=lambda x: {'za': 'Provenza'}.get(x, x))
+    ok(g_rt[0][0] == ['Gocho', 'cronox', 'Provenza', 'Lord'],
+       'y con « · cuenta nueva, con su anuncio» al final de la nota, el último que pasa sin la ruta  %s' % (g_rt,))
     ok(r['nombre'] == 'PRUEBA VOL.2', 'el nombre sin el subrayado de Discord')
     ok(r['tabla'][0][:2] == ['Ana', 'Campeón'], 'la tabla, de más puntos a menos')
     ok(r['dia'] == '2026-09-24', 'la fecha con año  (%s)' % r['dia'])
@@ -1394,6 +1468,22 @@ def _self_check():
     _nt = notas({'n': 654}, _nd)
     ok(_nt == {'v': {'puppy': 8.4, 'nitro': 5.6, 'doble j': 6.4}, 'mvp': 'puppy'} and notas({'n': 1}, _nd) is None,
        'la nota de bot/notas.py, con cada integrante por clave_nota(); una llave sin nota, sin nada  %s' % _nt)
+
+    # 🏷️ LA PLANTILLA SIN LLENAR, SÓLO AL MOSTRARLA (punto 36, 19/11/2026): #470 con el nombre de su anuncio guardado,
+    # #530 sin ninguno; las demás como siempre, y `armar()` —que llena datos/llaves_t1.json— no la toca
+    _nl = {'1559799289608151111': {'nombre': '__ Inserte Nombre de la Compe __', 'nombre_anuncio': 'FREESTYLE LEAGUE'}}
+    _l470 = ['https://discord.com/channels/1468472442925092958/1487207377601040516/1559799289608151111']
+    _l530 = ['https://discord.com/channels/1469009547971526659/1470097588635176960/1564399046649708647']
+    ok(nombre_visible('__ Inserte Nombre de la Compe __', _l470, _nl) == 'FREESTYLE LEAGUE'
+       and nombre_visible('NOMBRE DE LA COMPETENCIA', _l530, _nl) == '(sin titulo)'
+       and nombre_visible('DETALLES DEL EVENTO', [], _nl) == '(sin titulo)'
+       and nombre_visible('__ TOKYO __', _l470, _nl) == 'TOKYO'
+       and nombre_visible('NOMBRE DE LA COMPETENCIA: COPA X', _l530, _nl) == 'NOMBRE DE LA COMPETENCIA: COPA X',
+       'la plantilla (#470 «Inserte Nombre de la Compe», #530) se muestra con el nombre de su anuncio o sin título')
+    _r470 = armar(dict(ev, num=470, nombre='__ Inserte Nombre de la Compe __'), _l470)
+    ok(_r470['nombre'] == 'Inserte Nombre de la Compe'
+       and a_la_vista({'470': _r470, '360': armar(ev, [])}, _nl) == {'470': 'FREESTYLE LEAGUE'},
+       'y sólo al mostrarla: en datos/llaves_t1.json el #470 sigue con el suyo, que es su identidad')
 
     print('')
     print('   %s' % ('todo bien' if not mal else '🔴 %d mal' % mal))

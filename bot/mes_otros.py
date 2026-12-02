@@ -739,7 +739,12 @@ def datos(vistas_guardadas=None):
         except (OSError, ValueError):
             return None
     regs = LW.leer()
-    evs = MU.eventos_de(regs)
+    # 🏷️ CON EL NOMBRE QUE SE MUESTRA (punto 36 de la auditoría de los lectores, revisión del 20/11/2026): el «Evento
+    # del mes» y el «Momento» nombran el evento, y el #596 (FFA, 05/11) se llama «ORDEN DEL CHYPHER» en
+    # datos/llaves_t1.json; el 01/12 noviembre se nomina con lo de acá. Sólo para nombrarlo: el cruce con los anuncios
+    # (`LW.cruzar()`) y los duelos van con `regs`, donde el nombre es identidad. Ver `muro.con_nombre_visible()`
+    import muro as MR
+    evs = MU.eventos_de(MR.con_nombre_visible(regs)[0])
     nombre_ev = {e[0]: e[4] for e in evs}
     inst = LW.instantes(regs)
     duelos = []
@@ -1059,6 +1064,24 @@ def _self_check():
        and v2['2026-10']['ver'] == {'SR|2026-10-09': {'42': ['gx']}, 'SR|2026-10-10': {'43': ['je']}},
        'el staff de a poco: queda lo de antes, entra el anuncio que lo dice (no el de agosto ni el que no dice nada), y '
        'los veredictos por día en hora del este (las 2:30 UTC del 10 son el 9)', str(v2['2026-10']))
+    # 🏷️ LA PLANTILLA SIN LLENAR NO SE NOMINA COMO NOMBRE (punto 36, revisión del 20/11/2026): el #596 (FFA, 05/11) es
+    # «ORDEN DEL CHYPHER» en datos/llaves_t1.json, y el 01/12 noviembre se nomina con `datos()`; con el anuncio guardado
+    # se llama LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6, y el #531 («DETALLES DEL EVENTO»), sin nombre: «#531»
+    import muro as _MRm
+    import multiplicadores as _MUm
+    _l596 = 'https://discord.com/channels/1468472442925092958/1487207377601040516/1567935310438867005'
+    _rg = {'596': {'nombre': 'ORDEN DEL CHYPHER', 'sv': 'FFA', 'fecha': '05/11', 'links': [_l596], 'tabla': []},
+           '531': {'nombre': 'DETALLES DEL EVENTO', 'sv': 'FFA', 'fecha': '26/10', 'links': [], 'tabla': []}}
+    _ev = {e[0]: e[4] for e in _MUm.eventos_de(_MRm.con_nombre_visible(_rg, {'1567935310438867005': {
+        'nombre_anuncio': 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6'}})[0])}
+    try:
+        import inspect as _ins
+        _usa = 'MU.eventos_de(MR.con_nombre_visible(regs)[0])' in _ins.getsource(datos)
+    except (OSError, TypeError):
+        _usa = False
+    ok(_ev == {596: 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6', 531: ''} and _usa,
+       'el «Evento del mes» y el «Momento», con el nombre que se muestra (#596 «ORDEN DEL CHYPHER» → el de su anuncio)',
+       '%s%s' % (_ev, '' if _usa else ' · datos() no lo usa'))
     print('\n   %s\n' % ('todo bien' if not mal else '🔴 %d mal' % mal))
     return mal
 

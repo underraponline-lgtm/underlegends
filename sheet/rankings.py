@@ -731,7 +731,12 @@ def duelos_de_ligas():
     `[(instante, a, b, ganador)]` de esta temporada, con los nombres pasados por el padrón. `[]` si no se puede leer.
 
     Dlx, 12/10/2026: *«1. A»* —las batallas de liga cuentan como DUELOS (el Ranking Duelos y el Win%) y el Score no—.
-    Por eso entran sólo a esto: `competitivo.py` lee `Resultados` y no los ve."""
+    Por eso entran sólo a esto: `competitivo.py` lee `Resultados` y no los ve.
+
+    🪞 EL PADRÓN SE APLICA ADENTRO DE `ligas.duelos()` (`r=`) Y NO ACÁ, porque recién con los nombres de la Lista se ve
+    que una batalla es de alguien contra sí mismo, y ahí se saca (`ligas.contra_si()`). «CRIZJ vs PIPAS» (FMS Perú, J3,
+    13/10): con el alias Pipas → CrisZJ eran dos duelos jugados y uno ganado de CrisZJ contra CrisZJ (la auditoría de los
+    lectores, punto 19, 19/11/2026)."""
     try:
         _b = os.path.join(BASE, 'bot')
         if _b not in sys.path:
@@ -741,7 +746,7 @@ def duelos_de_ligas():
         from comun import temporada as _T
         desde = str(getattr(_T, 'INICIO', '') or '')[:10]
         r, _n = _MO._resolvedor()
-        return [(t, r(a), r(b), r(g)) for t, a, b, g in _LI.duelos(desde + 'T00:00:00Z' if desde else None)]
+        return _LI.duelos(desde + 'T00:00:00Z' if desde else None, r=r)
     except Exception as e:                                # noqa: BLE001
         print('   ⚠️ sin los duelos de las ligas (%s)' % str(e)[:80])
         return []
@@ -3051,6 +3056,41 @@ def _self_check():
     mal += not ok
     print('   %s las batallas de liga suman duelos a Ana (1 de 2), y Zed, que no juega en la Liga, no entra'
           % ('✅' if ok else '🔴'))
+    # 🪞 Y LA DE ALGUIEN CONTRA SÍ MISMO NO ES UN DUELO (la auditoría de los lectores, punto 19, 19/11/2026). FMS Perú J3
+    # (DDF, 13/10, msg 1559695385902059541): «CRIZJ vs PIPAS», y con el alias Pipas → CrisZJ eran dos duelos jugados y
+    # uno ganado de CrisZJ contra CrisZJ. El padrón se aplica ADENTRO de `ligas.duelos()` (`r=`): ahí se ve y se saca
+    import contextlib as _cl
+    _bt = os.path.join(BASE, 'bot')
+    if _bt not in sys.path:
+        sys.path.insert(0, _bt)
+    import ligas as _LIx
+    import motor as _MOx
+    import tiers as _TIx
+    from comun import temporada as _TEx
+    # ⚠️ con la temporada y los beneficios fijos (revisión del punto 19, 20/11/2026): `duelos_de_ligas()` filtra desde
+    # `temporada.INICIO` y `ligas.duelos()` saca los servidores sin `duelos` (`tiers.sin`). Con la T2 arrancada, o si DDF
+    # perdiera el beneficio, esto se ponía rojo con el código bien
+    _gl = (_LIx.leer, _MOx._resolvedor, dict(_LIx.CONTRA_SI), _TEx.INICIO, _TIx.sin)
+    try:
+        _TEx.INICIO = _TEx.INICIO_PRUEBA
+        _TIx.sin = lambda *a, **k: set()
+        _LIx.leer = lambda ruta=None: {'ligas': {'fms-peru': {'n': 'FMS Perú', 'sv': 'DDF', 'batallas': [
+            ['1559695385902059541', '2026-10-13T22:32:37Z', 3, 'CRIZJ', 'PIPAS', 'CRIZJ', 'directa', ''],
+            ['1560026077584294039', '2026-10-14T20:26:40Z', 3, 'CRIZJ', 'LSD', 'LSD', 'directa', '']]}}}
+        _MOx._resolvedor = lambda: ((lambda n: {'CRIZJ': 'CrisZJ', 'PIPAS': 'CrisZJ'}.get(n, n)), 0)
+        with _cl.redirect_stdout(io.StringIO()):
+            _dl = duelos_de_ligas()
+        _agp = agregar([[1, '22/09', 'DDF', '8-15', 'CrisZJ', 'pe', 'Campeón', 10, '', 10, ''],
+                        [1, '22/09', 'DDF', '8-15', 'LSD', 'pe', 'Subcampeón', 5, '', 5, '']], [], duelos_extra=_dl)
+    finally:
+        _LIx.leer, _MOx._resolvedor = _gl[0], _gl[1]
+        _LIx.CONTRA_SI.clear()
+        _LIx.CONTRA_SI.update(_gl[2])
+        _TEx.INICIO, _TIx.sin = _gl[3], _gl[4]
+    ok = [x[1:] for x in _dl] == [('CrisZJ', 'LSD', 'LSD')] and _agp.get('CrisZJ', {}).get('_duelos') == '0/1'
+    mal += not ok
+    print('   %s «CRIZJ vs PIPAS» (FMS Perú, 13/10) con el alias de Pipas no es un duelo: CrisZJ 0/1 y no 1/3 (%s)'
+          % ('✅' if ok else '🔴', _agp.get('CrisZJ', {}).get('_duelos')))
 
     # 🔑 LA RACHA DE EVENTOS, como la definió Dlx el 25/09/2026. Ver
     # `_umbral()`: semifinal si la llave es de 16, la final si es de 8.

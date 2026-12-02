@@ -208,7 +208,11 @@ SOLO_STAFF = frozenset({'organizador', 'jurado', 'dj', 'host', 'mencion'})
 # 🏷️ Y LO QUE ESTÁ DONDE VA EL NOMBRE PERO NO LO ES: la etiqueta de la plantilla sin llenar («NOMBRE», «NOMBRE DE LA
 # COMPETENCIA», DDF), un encabezado («DATOS DEL EVENTO», ACADEMIA) o un campo que el lector no conocía («HORARIOS DE
 # INSCRIPCION: ya», DDS). Ahí el evento SÍ es un evento: queda, con el nombre de su formato (`sin_nombre()`)
-NO_NOMBRE = re.compile(r'(NOMBRE(?: (?:DEL?|DE LA) [A-Z]+)?\W*$|TITULO\W*$|DATOS DEL EVENTO|INFORMACION\b|INDICACIONES|'
+# ⚠️ «DETALLES DEL EVENTO» también (#531, FFA, 26/10/2026: el anuncio de Kravitz se leyó con ese nombre, la llave sin
+# título lo heredó media hora después y MES AWARDS dijo «yinn, campeón de DETALLES DEL EVENTO»), y el «Inserte nombre
+# de la compe» de la plantilla de FFA (#470, 14/10, que estaba en la llave). Punto 36 de la auditoría del 19/11
+NO_NOMBRE = re.compile(r'(NOMBRE(?: (?:DEL?|DE LA) [A-Z]+)?\W*$|TITULO\W*$|DATOS DEL EVENTO|DETALLES DEL EVENTO|'
+                       r'INSERTE (?:AQUI )?(?:EL )?NOMBRE|INFORMACION\b|INDICACIONES|'
                        r'RECOMENDACIONES|REGLAS\b|HORARIOS? DE INSCRIPCION|INSCRIPCIONES?\W*:)')
 
 
@@ -933,6 +937,30 @@ def pide_ocr(m, ahora=None):
     return (ahora - t).total_seconds() <= OCR_HORAS * 3600
 
 
+def de_la_liga(m):
+    """¿La imagen la publicó la Liga —Dlx (`DUENO`) o su bot (`BOT_ID`)—? Entonces no es el afiche de un evento.
+
+    🔴 LAS CAPTURAS DE LA LIGA ENTRABAN AL CALENDARIO COMO EVENTOS (auditoría de los lectores, 19/11/2026). Dlx sube a
+    las novedades de FFA las capturas de la página: «FREESTYLE FOR ALL 57» (la ficha de Panchok, 05/10), «LOS QUE MANDAN
+    95» (15/10), «T1 63» (la carta de Agus, 22/10) y «LAS LIGAS» (04/11). Con una imagen y poco texto parecían afiches,
+    la IA las leía y cada una estuvo 71 horas en el calendario. De los 26 afiches que pasaron por el calendario,
+    éstos son los cuatro de su cuenta (la huella 797ecd0ceee716c6 de `datos/anuncios.json`), y ninguno era un evento.
+    ⚠️ Sólo para el afiche: su TEXTO se sigue leyendo como cualquier anuncio, y `pide_ocr()` no cambia (también decide
+    qué llaves en imagen lee `escuchar.py`). Lo mismo en el vigía: `esAfiche()` de bot/avisos.js."""
+    return str((m.get('author') or {}).get('id') or '') in (BOT_ID, DUENO)
+
+
+def afiche_a_leer(m, mem, ahora=None):
+    """¿Se lee el afiche de `m`, que el lector de texto no entendió? `'nuevo'` (de estos días: `pide_ocr()`), `'viejo'`
+    (ya leído y guardado en `mem`, pasadas las 72 horas: ver `afiche_guardado_vigente()`) o `''`. El que subió la Liga,
+    nunca: ver `de_la_liga()`."""
+    if de_la_liga(m):
+        return ''
+    if pide_ocr(m, ahora):
+        return 'nuevo'
+    return 'viejo' if imagen_de(m) and str(m.get('id') or '') in (mem or {}).get('msgs', {}) else ''
+
+
 _HORA_AFICHE = re.compile(r'\b\d{1,2}(?:[:.]\d{2})?\s*(?:A\.?\s?M|P\.?\s?M|HS|HRS)\b|\b\d{1,2}:\d{2}\b', re.I)
 _FECHA_AFICHE = re.compile(r'\b(?:LUNES|MARTES|MI[EÉ]RCOLES|JUEVES|VIERNES|S[AÁ]BADO|DOMINGO|HOY|MA[NÑ]ANA)\b'
                            r'|\b\d{1,2}\s+DE\s+(?:ENERO|FEBRERO|MARZO|ABRIL|MAYO|JUNIO|JULIO|AGOSTO|SEPTIEMBRE|'
@@ -981,7 +1009,7 @@ def afiche_guardado_vigente(m, mem, a, ahora=None):
     return ahora <= t + dt.timedelta(hours=AFICHE_HORAS_DESPUES)
 
 
-def rotular_afiche(texto):
+def rotular_afiche(texto, publicado=None):
     """El texto de un afiche con los rótulos de una plantilla, para `parsear()`.
 
     Un afiche no escribe «HORARIO:» —pone «7PM CHILE» en grande—, así que el
@@ -1001,7 +1029,26 @@ def rotular_afiche(texto):
     NOVIEMBRE» / «7:00 PM» / «HORA PERU». Leído renglón por renglón, la fecha quedaba sin mes y la hora sin país, así
     que `cuando.momento()` no sabía cuándo era y el evento del sábado salió en «Lo que pasó» el mismo día en que se
     anunció. «DE <MES>» se pega al renglón de arriba cuando ése termina en un número (el día), y «HORA <PAÍS>» cuando
-    el de arriba trae una hora: ver `_pegar_renglones()`."""
+    el de arriba trae una hora: ver `_pegar_renglones()`.
+
+    🔴 UN «CONFIRMADO» O UN «LINE UP» CIERRA EL NOMBRE (#562, LKR, 02/11/2026). El line-up de la FMS Colombia de LKR
+    repite «Freestyle Master Series» / «LINE UP» / «#FMSColombia» en cada tarjeta, y debajo «CONFIRMADO» / «ZZZ», el
+    primer confirmado. Al título se le pega un renglón corto que aparezca antes del primer campo, así que el evento
+    quedó «Freestyle Master Series ZZZ» y así llegó a la página y a Discord. Los rótulos del line-up (`_ROTULO_LINEUP`)
+    no son nombre, y lo que viene debajo de uno que va DESPUÉS del nombre es la gente, no el evento. ⚠️ Un rótulo al
+    principio, antes de cualquier nombre, es el encabezado del afiche: el nombre viene abajo («LINE UP» / «LA COMPE» /
+    «VOL2» es LA COMPE VOL2). ⚠️ NO SE PIDE QUE EL CORTO SEA EL SEGUNDO
+    RENGLÓN: «Red Bull» / «19 CONTRA» / «TODOS» (DDF, 09/11) y «321» / «Red Bull» / «BATALA» (DDF, 15/11) se llaman
+    «Red Bull TODOS» y «321 BATALA» justamente por eso; medido sobre los 88 afiches leídos, pedirlo cambiaba esos dos
+    nombres y otros dos.
+
+    🔴 EL AFICHE DE OTRA FECHA NO ES UN ANUNCIO (auditoría de los lectores, 19/11/2026). Con `publicado` —cuándo se
+    subió—, si la fecha escrita ya pasó o cae a más de `AFICHE_DIAS` días, se devuelve vacío: la JORNADA 1 de FMS en
+    Vorterix (LKR, 02/11: «DOM. 18 DE OCTUBRE», dos semanas antes) y la Red Bull Batalla del «7 DE FEBRERO» (LKR, 30/10
+    dos veces y 02/11) entraron al calendario: 56 horas la JORNADA, hasta 20 la Red Bull. Ver `_fecha_fuera()`. ⚠️ NO SE
+    PIDE una hora que se pueda convertir: `cuando.momento()` no sabe cuándo es en 19 de los 26 afiches que entraron,
+    y pedirla sacaría del calendario al menos 9 eventos reales (MUERTE SUBITA, RED BULL CREW ×2, DUO STYLE, 321
+    BATALA, TORNEO CLASIFICATORIO…). Sin fecha con el mes escrito, el afiche queda como hasta hoy."""
     ls = [l.strip() for l in str(texto or '').splitlines() if l.strip()]
     franjas = sum(bool(re.search(r'\b\d{1,2}[:.]\d{2}\s*[-–a]\s*\d{1,2}[:.]\d{2}\b', l)) for l in ls)
     if franjas >= 3 or any(len(re.findall(r'\b(?:%s)\b' % '|'.join(('LUNES', 'MARTES', 'MIERCOLES', 'JUEVES', 'VIERNES',
@@ -1010,6 +1057,8 @@ def rotular_afiche(texto):
         return ''
     ls = _pegar_renglones(ls)
     titulo, resto, visto = [], [], False
+    # ⚠️ el nombre ya se cerró: pasó un rótulo de line-up después de él (#562)
+    cerrado = False
     for l in ls:
         if campo_de(l):
             visto = True
@@ -1023,11 +1072,56 @@ def rotular_afiche(texto):
         elif re.search(r'\bPREMIO', l, re.I):
             visto = True
             resto.append('PREMIO: ' + l)
-        elif not visto and (not titulo or (len(titulo) == 1 and len(l) <= 6)):
+        elif _ROTULO_LINEUP.match(norm_linea(l)):
+            resto.append(l)
+            cerrado = cerrado or bool(titulo)
+        elif not visto and not cerrado and (not titulo or (len(titulo) == 1 and len(l) <= 6)):
             titulo.append(l)
         else:
             resto.append(l)
+    if publicado and _fecha_fuera(resto, publicado):
+        return ''
     return '\n'.join((['# ' + ' '.join(titulo)] if titulo else []) + resto)
+
+
+#: los rótulos de un line-up, que van arriba de cada nombre y no son el nombre del evento (#562, ver `rotular_afiche()`)
+_ROTULO_LINEUP = re.compile(r'^(?:LINE ?-? ?UP|CONFIRMAD[OA]S?)$')
+#: 📅 a cuántos días de publicado puede caer la fecha del afiche. Medido sobre los afiches leídos por la IA (el historial
+#: de `datos/ocr_anuncios.json`, 96 al 20/11): los eventos de verdad caen entre el mismo día y 21 días después (DISCORD
+#: STYLE 20, DDS, subido el 08/11 para el 29/11; después, FREESTYLE MASTER HONGO a 17); lo que no era de Discord, a 97 y
+#: 100 días (la Red Bull del 7 de febrero) o ya jugado (la JORNADA 1: a 350, contada hacia adelante)
+AFICHE_DIAS = 45
+
+
+def _fecha_fuera(resto, publicado):
+    """¿La fecha escrita del afiche (con el mes: `cuando._fecha_escrita()`) ya pasó, o cae a más de `AFICHE_DIAS` días de
+    `publicado`? `resto` son los renglones ya rotulados. La FECHA primero y, si no trae el mes, el HORARIO, igual que
+    `cuando.hora_bandera()`. Un día de tolerancia hacia atrás, para el que se sube pasada la medianoche.
+
+    🔴 TAMBIÉN EN EL CAMBIO DE AÑO (revisión del 20/11/2026). Se probaba el año de `publicado` y el siguiente, nunca el
+    anterior: «31 DE DICIEMBRE» subido el 01/01 a las 02:30 UTC —el 31 a la noche en América— daba el 31/12 del año
+    que viene y se descartaba. La T1 cierra el 31/12, y esa noche puede haber eventos. Un año que no tiene esa fecha
+    (el 29 de febrero) se saltea; si ninguno la tiene, no está fuera, como antes."""
+    import datetime as dt
+    import cuando as _C
+    pub = _C._leer_iso(str(publicado or '').replace('Z', ''))
+    if pub is None:
+        return False
+    tipo = [(l, ('fecha' if l.startswith('FECHA: ') else 'horario' if l.startswith('HORARIO: ')
+                 else (campo_de(l) or ('',))[0])) for l in resto]
+    fe = next((f for k in ('fecha', 'horario') for l, t in tipo if t == k for f in [_C._fecha_escrita(l)] if f), None)
+    if not fe:
+        return False
+    valida = False
+    for y in (pub.year - 1, pub.year, pub.year + 1):
+        try:
+            d = dt.date(y, fe[0], fe[1])
+        except ValueError:
+            continue
+        valida = True
+        if d >= pub.date() - dt.timedelta(days=1):
+            return (d - pub.date()).days > AFICHE_DIAS
+    return valida
 
 
 def _ocr_memoria(ruta=None):
@@ -1254,6 +1348,9 @@ POR_CANAL = {'eventos': 25, 'inscripciones': 600}
 OFICIAL = re.compile(r'anuncio|novedad|noticia|announce|news|comunicad', re.I)
 #: el bot de la Liga (ULAYA, el `APP_ID` de bot/avisos.js): lo que publica en esos canales es de la Liga, no del servidor
 BOT_ID = '1550026808404217926'
+#: y la cuenta de Dlx (el `DUENO` de bot/avisos.js y de `verificados.py`; el self-check mira que sean el mismo). Ver
+#: `de_la_liga()`
+DUENO = '739338101603696681'
 OFICIALES_POR_SV = 3
 OFICIALES_TOPE = 30
 OFICIALES_DIAS = 45
@@ -1382,16 +1479,17 @@ def leer(s, por_canal=None):
                 a = parsear(m, cod, nombre, gid)
                 # 🖼️ UN AFICHE: el mismo lector, sobre su texto (ver `texto_de_imagen()`)
                 # ⚠️ el ya leído entra también pasadas las 72 horas, sin pedirle nada a la IA: ver
-                # `afiche_guardado_vigente()`
-                nuevo = not a and pide_ocr(m)
-                viejo = not a and not nuevo and imagen_de(m) and str(m.get('id') or '') in leer.ocr['msgs']
-                if nuevo or viejo:
+                # `afiche_guardado_vigente()`. 🔴 Y la imagen que subió la Liga no es un afiche: ver `de_la_liga()`
+                cual = '' if a else afiche_a_leer(m, leer.ocr)
+                viejo = cual == 'viejo'
+                if cual:
                     t_img = texto_de_imagen(m, leer.ocr, cuenta_ocr)
                     if t_img:
                         # ⚠️ EL AFICHE PRIMERO: su título es el nombre del evento; lo que se
-                        # escribe al lado («vengan a inscribirse…») es la invitación
-                        a = parsear(dict(m, content=rotular_afiche(t_img) + '\n' + (m.get('content') or '')),
-                                    cod, nombre, gid)
+                        # escribe al lado («vengan a inscribirse…») es la invitación. Con cuándo se publicó: el de
+                        # otra fecha no es un anuncio (ver `rotular_afiche()`)
+                        a = parsear(dict(m, content=rotular_afiche(t_img, m.get('timestamp')) + '\n'
+                                         + (m.get('content') or '')), cod, nombre, gid)
                         if a and viejo and not afiche_guardado_vigente(m, leer.ocr, a):
                             a = None
                         if a:
@@ -1927,6 +2025,106 @@ def _self_check():
     mal += not ok
     print('   %s un afiche ya leído sigue pasadas las 72 horas mientras su evento no pasó (hasta %d horas después);'
           ' sin leer o sin hora, no' % ('✅' if ok else '🔴', AFICHE_HORAS_DESPUES))
+    # 🔴 LOS QUE MANDAN 95 (FFA, novedades, 15/10/2026): la captura que subió Dlx no se lee como afiche, ni nueva ni ya
+    # leída, ni lo que sube el bot; la de un organizador, sí. Y las dos cuentas, las mismas que en avisos.js y verificados
+    af_lqm = dict(afiche, id='1560102246736470056', timestamp='2026-10-15T01:29:20+00:00', author={'id': DUENO})
+    d15 = _dt.datetime(2026, 10, 15, 2, 0, tzinfo=_dt.timezone.utc)
+    mem_lqm = {'msgs': {af_lqm['id']: {'texto': 'LOS QUE MANDAN\n95'}}}
+    try:
+        import verificados as _VE
+        with io.open(os.path.join(SCR, 'avisos.js'), encoding='utf-8') as _f:
+            _js = _f.read()
+        cuentas = (DUENO == _VE.DUENO and "export const DUENO = '%s'" % DUENO in _js
+                   and "export const APP_ID = '%s'" % BOT_ID in _js)
+    except Exception:                                    # noqa: BLE001
+        cuentas = False
+    ok = (cuentas and afiche_a_leer(af_lqm, mem_lqm, d15) == ''
+          and afiche_a_leer(af_lqm, mem_lqm, d15 + _dt.timedelta(days=5)) == ''
+          and afiche_a_leer(dict(af_lqm, author={'id': BOT_ID}), {'msgs': {}}, d15) == ''
+          and afiche_a_leer(dict(af_lqm, author={'id': '1'}), {'msgs': {}}, d15) == 'nuevo'
+          and afiche_a_leer(dict(af_lqm, author={'id': '1'}), mem_lqm, d15 + _dt.timedelta(days=5)) == 'viejo'
+          and pide_ocr(af_lqm, d15))
+    mal += not ok
+    print('   %s la imagen que sube la Liga (Dlx o su bot) no se lee como afiche; la de un organizador, sí%s'
+          % ('✅' if ok else '🔴', '' if cuentas else '  (las cuentas no son las de avisos.js o verificados.py)'))
+    # 🔴 EL AFICHE DE OTRA FECHA (LKR, con el texto que devolvió la IA): la JORNADA 1 de FMS en Vorterix, subida el 02/11
+    # para el 18/10, y la Red Bull Batalla del 7 de febrero, subida el 30/10 (dos veces) y el 02/11. Sin cuándo se
+    # publicó, como hasta hoy. Y el más lejano de verdad, que estuvo en el calendario: DISCORD STYLE 20 (DDS, msg
+    # 1568858360151941140), subido el 08/11 para el 29/11, a 21 días (el texto de la IA, sin los horarios de cada país)
+    _jor =('JORNADA 1\nBUENOS AIRES\nDOM. 18 DE OCTUBRE\nLUGAR: TEATRO VORTERIX\nINICIO FMS: 17:30H\n'
+            'ENTRADAS EN: FMS.TV\nOCB | VORTERIX | mts | ALLACCESS')
+    _rb = ('Red Bull\nBATALLA\n5 VIDAS\n\nY O I K E R \t\t\t\t\tJ O T A\n8 : 0 0 \t\t\t\t\t\t8 : 0 0\n\nC H U T Y\n\n'
+           '7 DE FEBRERO\n\n16 HRS MEX | 17 HRS COL | 19 HRS ARG | 23 HRS ESP\n\nredbull.com/batalla')
+    _hongo = 'FREESTYLE MASTER\nHONGO\n24 DE OCTUBRE\n20:00'
+    _ds20 = ('DISCORD STYLE FREESTYLE LEAGUE\n\nDISCORD STYLE 20\n\nUNA ÚLTIMA JORNADA\nUN RECUERDO MÁS QUE DEJAR\n\n'
+             'FECHA: DOMINGO \n29 DE NOVIEMBRE\n\nHORA: 7:00 PM PERÚ\n\nHORARIOS INTERNACIONALES\n\nPERÚ: 7:00 PM\n'
+             'ESPAÑA: 1:00 AM DEL LUNES 30\n\nINSCRIPCIONES\nSE ABRIRÁN UNOS DÍAS ANTES.')
+    ok = (rotular_afiche(_jor, '2026-11-02T11:19:25+00:00') == ''
+          and parsear(dict(afiche, content='@everyone\n' + rotular_afiche(_jor, '2026-11-02T11:19:25+00:00')),
+                      'LKR', 'anuncios') is None
+          and rotular_afiche(_rb, '2026-10-30T00:23:47+00:00') == ''
+          and parsear(dict(afiche, content='@everyone\n' + rotular_afiche(_rb)), 'LKR', 'anuncios') is not None
+          and rotular_afiche(_hongo, '2026-10-07T04:02:39+00:00') != ''
+          and rotular_afiche(_ds20, '2026-11-08T05:23:01+00:00') != ''
+          and rotular_afiche(leido, afiche['timestamp']) == rotular_afiche(leido)
+          and rotular_afiche(_dds, af_dds['timestamp']) == rotular_afiche(_dds)
+          # ⚠️ pasada la medianoche, el de ayer sigue: un día de tolerancia
+          and rotular_afiche('LA COMPE\n18 DE OCTUBRE\n9 PM', '2026-10-19T03:30:00') != ''
+          # 🔴 y en el cambio de año: el 31/12 subido el 01/01 a las 02:30 UTC (el 31 a la noche en América) sigue;
+          # subido el 03/01, ya pasó
+          and rotular_afiche('GRAN CIERRE\n31 DE DICIEMBRE\n11 PM ARGENTINA', '2027-01-01T02:30:00+00:00') != ''
+          and rotular_afiche('GRAN CIERRE\n31 DE DICIEMBRE\n11 PM ARGENTINA', '2027-01-03T02:30:00+00:00') == ''
+          # ⚠️ el 29 de febrero no corta la búsqueda: 2026 y 2027 no lo tienen, 2028 sí (a 90 días: fuera; a 9, no)
+          and rotular_afiche('LA COMPE\n29 DE FEBRERO\n9 PM', '2027-12-01T18:00:00') == ''
+          and rotular_afiche('LA COMPE\n29 DE FEBRERO\n9 PM', '2028-02-20T18:00:00') != '')
+    # ⚠️ y `leer()` le pasa cuándo se publicó: sin eso, nada de lo de arriba llega al ciclo y estos casos seguirían en
+    # verde, porque prueban `rotular_afiche()` suelta
+    try:
+        import inspect as _ins
+        pasa_pub = "rotular_afiche(t_img, m.get('timestamp'))" in _ins.getsource(leer)
+    except (OSError, TypeError):
+        pasa_pub = False
+    ok = ok and pasa_pub
+    mal += not ok
+    print('   %s un afiche cuya fecha ya pasó (JORNADA 1, 02/11 para el 18/10) o cae a más de %d días (Red Bull, 30/10 '
+          'y 02/11 para el 7/2) no es un anuncio; el de 21 días (DISCORD STYLE 20) y el 31/12 subido el 01/01, sí%s'
+          % ('✅' if ok else '🔴', AFICHE_DIAS, '' if pasa_pub else '  (leer() no le pasa cuándo se publicó)'))
+    # 🔴 #562 (LKR, 02/11/2026): el line-up de la FMS Colombia, con el texto que devolvió la IA. El «ZZZ» de abajo del
+    # «CONFIRMADO» se pegaba al nombre; ahora el nombre es «Freestyle Master Series», VALHALLA VOL1 sigue entero y
+    # «Red Bull» / «19 CONTRA» / «TODOS» (DDF, 09/11/2026) sigue siendo «Red Bull TODOS»
+    _fms = ('Freestyle Master Series\nLINE UP\n#FMSColombia\nFreestyle Master Series\nLINE UP\n#FMSColombia\n'
+            'CONFIRMADO\nZZZ\n1ra Temporada\nCONFIRMADO\nLUISMc\nOCB | Tr- ce\nDOMINICAN\n1ra Temporada\n'
+            'CONFIRMADO\nHIREX\nOCB | Tr- ce\nCONFIRMADO\nMATTHIAS\n1ra Temporada\nMATTHIAS\n11.10\n17:30HRS\n'
+            'CONFIRMADO\nGERONIMO\nBOGOTÁ')
+    a4 = parsear(dict(afiche, id='1566872940094554203', timestamp='2026-11-02T17:53:40+00:00',
+                      content='@everyone\n' + rotular_afiche(_fms, '2026-11-02T17:53:40+00:00')), 'LKR', 'anuncios')
+    a5 = parsear(dict(afiche, content='@everyone\n' + rotular_afiche('LINE UP\nLA COMPE\nVOL2\n8 PM')), 'LKR', 'anuncios')
+    a6 = parsear(dict(afiche, content='@everyone\n' + rotular_afiche(
+        'Red Bull\n19 CONTRA \nTODOS\n\n1 MC, VARIAS BATALLAS, 1 LOGRO\n\nDDF, | DISCORD\n\n9 DE NOVIEMBRE 2026',
+        '2026-11-09T19:34:30+00:00')), 'DDF', 'Eventos')
+    ok = bool(a4) and a4['nombre'] == 'Freestyle Master Series' and a['nombre'] == 'VALHALLA VOL1' \
+        and bool(a5) and a5['nombre'] == 'LA COMPE VOL2' and bool(a6) and a6['nombre'] == 'Red Bull TODOS'
+    mal += not ok
+    print('   %s un afiche de line-up: ni «CONFIRMADO» ni el nombre de abajo se pegan al título (#562 «ZZZ»); '
+          '«Red Bull TODOS», sí%s' % ('✅' if ok else '🔴', '' if ok else '  %s · %s · %s' % (
+              a4 and a4['nombre'], a5 and a5['nombre'], a6 and a6['nombre'])))
+
+    # 🏷️ #531 (FFA, 26/10/2026): el anuncio de Kravitz, armado con los campos que guardó `datos/anuncios.json` ese día
+    # (el texto ya no está). Se leía «DETALLES DEL EVENTO» y la llave sin título lo heredó; ahora es un evento con el
+    # nombre de su formato, como «DATOS DEL EVENTO». Y la plantilla de FFA del #470 (14/10), igual
+    _det = ('# DETALLES DEL EVENTO\nORGANIZADOR: KRAVITZ\nRANGO: BRONCE III\nFECHA: HOY\nHORARIO: CUANDO TODO ESTÉ LISTO\n'
+            'PREMIOS: ROL CAMPEON Y PUNTOS RANKING\nJURADO: Kravitz\nHOST: 🎤 KRAVITZ 🇨🇷\nDJ: Kravitz\n@everyone')
+    a7 = parsear({'content': _det, 'id': '1564400559778300125', 'timestamp': '2026-10-26T22:09:18'}, 'FFA', 'eventos')
+    a8 = parsear({'content': _det.replace('# DETALLES DEL EVENTO', '# __ Inserte Nombre de la Compe __\nMODALIDAD: 1 🆚 1'),
+                  'id': '8', 'timestamp': '2026-10-14T05:18:09'}, 'FFA', 'eventos')
+    a9 = parsear({'content': _det.replace('# DETALLES DEL EVENTO', '# FREESTYLE LEAGUE'), 'id': '9',
+                  'timestamp': '2026-10-14T05:18:09'}, 'FFA', 'eventos')
+    ok = bool(a7) and a7['nombre'] == 'COMPE SIN NOMBRE' and bool(a8) and a8['nombre'] == 'COMPE 1 1' \
+        and bool(a9) and a9['nombre'] == 'FREESTYLE LEAGUE'
+    mal += not ok
+    print('   %s «DETALLES DEL EVENTO» (#531) e «Inserte Nombre de la Compe» (#470) no son el nombre: queda el formato%s'
+          % ('✅' if ok else '🔴', '' if ok else '  %s · %s · %s' % (a7 and a7['nombre'], a8 and a8['nombre'],
+                                                                     a9 and a9['nombre'])))
 
     # 📢 LOS ANUNCIOS OFICIALES: un anuncio de verdad sí; un «@everyone» solo, lo del bot de la Liga y lo vacío, no
     real = {'id': '1560000000000000001', 'timestamp': '2026-11-12T18:00:00+00:00', 'author': {'id': '9'},

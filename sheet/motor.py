@@ -93,6 +93,31 @@ def pago_fuera_de_escala(esc, puesto):
     """Lo que paga `puesto` en la escala `esc` cuando `Config` no lo tiene (`FUERA_DE_ESCALA`, R19), o 0."""
     return (FUERA_DE_ESCALA.get(esc) or {}).get(puesto, 0)
 
+
+def final_sin_campeon(ganador, notas):
+    """🏆 R24: ¿la final no tiene ganador y lleva la nota «sin campeón» de ✅ Decidir? (La doble no: eso lo mira
+    `procesar()`.) Una función y no una línea suelta porque la usan dos: `procesar()` para pagar el promedio, y
+    `decidir.suma_ya_no()` para saber si el aviso de SUMA de un evento ya cargado sigue saliendo."""
+    return not str(ganador or '').strip() and 'sin campeón' in str(notas or '').lower()
+
+
+#: los puestos de un solo dueño, los únicos que mira el chequeo de SUMA (§13): en semis y cuartos hay tantos perdedores
+#: como batallas
+PUESTOS_SUMA = ('campeon', 'subcampeon', 'tercero', 'cuarto')
+
+
+def vale_el_puesto(tab, pu, sin_campeon=False):
+    """🔴 Lo que un puesto de un solo dueño puede repartir, para el chequeo de SUMA (guía, Parte 2 §13): lo que dice la
+    tabla, salvo el subcampeón de una final sin campeón (R24), que se lleva 1.º + 2.º entre los dos finalistas.
+
+    ⚠️ UN SOLO LUGAR PARA ESTA REGLA (auditoría de los lectores, 19/11/2026): el arreglo del 17/11 la escribió dentro de
+    `procesar()`, y las preguntas que el aviso viejo ya había abierto en ✅ Decidir —#8 del #611 y #9 del #613— seguían
+    ahí, porque nada sabía que el aviso había dejado de salir. `decidir.suma_ya_no()` las cierra con esta misma cuenta:
+    si mañana la regla cambia otra vez, el cierre la sigue sola."""
+    if pu == 'subcampeon' and sin_campeon:
+        return tab.get('campeon', 0) + tab.get('subcampeon', 0)
+    return tab.get(pu, 0)
+
 #: la fase de eliminación de una NAVE DE FUNA: paga por lugar, con empate.
 #: Ver `procesar()` y `llaves_a_entrada.filas_funa()`.
 FUNA_R = 'fase de eliminacion'
@@ -1028,8 +1053,7 @@ def procesar(batallas, num, fecha, servidor, participantes=None,
     # 🏆 R24 DE ✅ DECIDIR: LA FINAL SIN CAMPEÓN (Dlx, 12/11/2026: «me gustan todas»). Nadie dijo quién ganó en 7 días: los
     # dos finalistas cobran el promedio de 1.º y 2.º, como la semifinal es el de 3.º y 4.º. Quedan como Subcampeón
     # —llegaron a la final y no se sabe más— y el campeonato no lo cobra nadie
-    sin_campeon = (final and not doble and not str(final.get('ganador') or '').strip()
-                   and 'sin campeón' in str(final.get('notas') or '').lower())
+    sin_campeon = bool(final and not doble and final_sin_campeon(final.get('ganador'), final.get('notas')))
     if sin_campeon:
         prom = (tab.get('campeon', 0) + tab.get('subcampeon', 0)) // 2
         for lado in (final.get('ladoA'), final.get('ladoB')):
@@ -1165,6 +1189,11 @@ def procesar(batallas, num, fecha, servidor, participantes=None,
             ms = equipo(x) or [x]
             pts = tab.get(puesto, 0) or _paga(b) or pago_fuera_de_escala(esc, puesto)
             for m in ms:
+                # 👥 el equipo sin integrantes no es nadie, tampoco en el `cobra:` (19/11/2026). La semi sin final de
+                # la 2v2 1 (#621, FDS, R26) llega con «cobra: last 🏳️‍⚧️ - Leyenda x5 🇦🇷:», y preguntarle al resolvedor
+                # por él lo dejaba anotado como un nombre desconocido aunque `sumar()` no le pagara
+                if nadie and _clave_lado(m) in nadie:
+                    continue
                 q = resolver(m)
                 if not q or q in res:
                     continue
@@ -1195,6 +1224,11 @@ def procesar(batallas, num, fecha, servidor, participantes=None,
         if not puesto:
             continue
         g = str(b.get('ganador') or '').strip()
+        # ⚠️ y se corta también en «·»: es como el lector le pega a TODAS las notas de un evento la ruta por la que entró
+        # (`llaves_a_entrada.RUTA_CUENTA_NUEVA`, « · cuenta nueva, con su anuncio»). Sin ese corte el último que pasa
+        # quedaba «Solo · cuenta nueva, con su anuncio», `equipo()` lo partía por la coma y el que pasa solo era un
+        # equipo de dos fantasmas: medido con las filas de #593 y ese sufijo, 5 nombres inventados y ~2.200 puntos.
+        # Ningún nombre del padrón lleva «·»
         tambien = [x.strip() for mq in re.finditer(r'también pasa\s*:\s*([^;|·]+)', str(b.get('notas') or ''), re.I)
                    for x in mq.group(1).split(' / ')]
         pk = _pk(b)
@@ -1288,13 +1322,11 @@ def procesar(batallas, num, fecha, servidor, participantes=None,
     # la guía lo da como el falso positivo que hay que saber separar. Y
     # sólo los puestos de un solo dueño: en semis y cuartos hay tantos
     # perdedores como batallas, y en las amenazas más.
-    for pu in ('campeon', 'subcampeon', 'tercero', 'cuarto'):
-        base = tab.get(pu, 0)
+    for pu in PUESTOS_SUMA:
         # ⚠️ una final sin campeón (R24) le paga a cada finalista el promedio de 1.º y 2.º, anotado como «subcampeon»: lo
         # que se reparte es 1.º + 2.º. Sin esto, cada evento así avisaba «reparte 17500 y vale 7500» en cada corrida
-        # (#611, #613 y #616), un falso positivo que tapaba a los de verdad (revisión del 17/11/2026)
-        if pu == 'subcampeon' and sin_campeon:
-            base = tab.get('campeon', 0) + tab.get('subcampeon', 0)
+        # (#611, #613 y #616), un falso positivo que tapaba a los de verdad (revisión del 17/11/2026). Ver `vale_el_puesto()`
+        base = vale_el_puesto(tab, pu, sin_campeon)
         tot = sum(c for ap in aportes.values() for x, c in ap if x == pu)
         if base and tot > base:
             avisos.append('SUMA: el puesto «%s» reparte %d y vale %d — ¿un '
@@ -1752,6 +1784,71 @@ def _self_check():
        _nd.get('Mco') == con_eq.get('Mco') and _nd.get('Mak') == con_eq.get('Mak')
        and _nd.get('Math', {}).get('puntos') == _nd.get('Mini', {}).get('puntos') == con_eq.get('Mini', {}).get('puntos'),
        '%s' % _nd)
+    # 🏆 y el equipo que pasa SEGUNDO, el de «también pasa:» (20/11/2026). QCYO RAPEEN (#563, FFA, 02/11): el triple de
+    #    octavos lo pasan Vandu —el ganador de la fila— y «Six + Pichula», que va en la nota; Six sigue y sale campeón,
+    #    Pichula no sigue y no tenía fila. Del otro grupo pasan 3 y el trío de la nota llega a la semi: no cobra dos veces
+    _tp = 'triple (5 bandas, pasan 2); también pasa: Six + Pichula'
+    _t3 = 'triple (4 bandas, pasan 3); también pasa: Uno + Tnor + Tam / Fami'
+    _l563 = [{'ronda': 'octavos', 'ladoA': 'Vandu', 'ladoB': 'Mats', 'ganador': 'Vandu', 'notas': _tp},
+             {'ronda': 'octavos', 'ladoA': 'Vandu', 'ladoB': 'Lvel', 'ganador': 'Vandu', 'notas': _tp},
+             {'ronda': 'octavos', 'ladoA': 'Ceros', 'ladoB': 'Ikon', 'ganador': 'Ceros', 'notas': _t3},
+             {'ronda': 'cuartos', 'ladoA': 'Six', 'ladoB': 'Lrs + Caliz', 'ganador': 'Six'},
+             {'ronda': 'cuartos', 'ladoA': 'Prai', 'ladoB': 'Fami + Ceros', 'ganador': 'Prai'},
+             {'ronda': 'semifinales', 'ladoA': 'Six', 'ladoB': 'Uno + Tnor + Tam', 'ganador': 'Six'},
+             {'ronda': 'semifinales', 'ladoA': 'Prai', 'ladoB': 'Vandu', 'ganador': 'Prai'},
+             {'ronda': 'final', 'ladoA': 'Six', 'ladoB': 'Prai', 'ganador': 'Six'}]
+    _p563, _ = _pp(_l563)
+    ok('#563: el equipo de «también pasa:» que no sigue cobra su parte de la ronda; el que siguió, lo suyo y nada más',
+       _p563.get('Pichula', {}).get('puntos') == t16['16+']['octavos'] // 2
+       and _p563.get('Pichula', {}).get('posicion') == ETIQUETA['octavos']
+       and 'Ganó en equipo y no siguió' in _p563.get('Pichula', {}).get('notas', '')
+       and _p563.get('Six', {}).get('puntos') == t16['16+']['campeon']
+       and _p563.get('Tnor', {}).get('posicion') == ETIQUETA['semifinal']
+       and 'no siguió' not in _p563.get('Tnor', {}).get('notas', '')
+       and _p563.get('Tnor', {}).get('puntos') == _p563.get('Uno', {}).get('puntos'), '%s' % _p563.get('Pichula'))
+    # QCYO RAPEEN 12 (#593, FFA, 08/11): de la clasificatoria —paga como dieciseisavos— pasan cuatro; «okam + GHV» va en
+    # la nota con dos de a uno. okam sigue y GHV no. Y el que pasa SOLO y no sigue no cobra: es el 1 contra 1 de Geoka
+    _tc = 'triple (6 bandas, pasan 4); también pasa: Okam + GHV / Mini / Solo'
+    _l593 = [{'ronda': 'clasificatorias', 'ladoA': 'Oasis', 'ladoB': 'Romeo', 'ganador': 'Oasis', 'notas': _tc},
+             {'ronda': 'clasificatorias', 'ladoA': 'Oasis', 'ladoB': 'Monet', 'ganador': 'Oasis', 'notas': _tc},
+             {'ronda': 'octavos', 'ladoA': 'Mco', 'ladoB': 'Okam', 'ganador': 'Mco'},
+             {'ronda': 'octavos', 'ladoA': 'Lvel', 'ladoB': 'Mini', 'ganador': 'Lvel'},
+             {'ronda': 'final', 'ladoA': 'Oasis', 'ladoB': 'Mco', 'ganador': 'Oasis'}]
+    _p593, _ = _pp(_l593)
+    ok('#593: GHV, que pasó la clasificatoria con okam y no siguió, cobra la mitad de 625; el que pasa solo, nada',
+       _p593.get('GHV', {}).get('puntos') == t16['16+']['r32'] // 2
+       and _p593.get('GHV', {}).get('posicion') == ETIQUETA['r32']
+       and _p593.get('Okam', {}).get('posicion') == ETIQUETA['octavos'] and 'Solo' not in _p593,
+       '%s · %s' % (_p593.get('GHV'), _p593.get('Solo')))
+    # ⚠️ y al que pasa solo no se le pregunta al resolvedor: si no está en la Lista, no va a `Pendientes` por esto
+    _con593 = {'Oasis', 'Romeo', 'Monet', 'Mco', 'Okam', 'Lvel', 'Mini', 'GHV'}
+
+    def _rf(x):
+        x = str(x or '').strip()
+        if x and x not in _con593:
+            _rf.fallo.add(x)
+        return x
+    _rf.fallo = set()
+    _e593f = procesar([dict(b) for b in _l593], num=593, fecha='08/11', servidor='FFA', participantes=29, tab=t16,
+                      mods=mods, resolver=_rf)
+    ok('… y el que pasa solo en la nota no queda en `Pendientes` como un nombre desconocido',
+       'Solo' not in _e593f['sin_resolver'] and not _e593f['sin_resolver'], '%s' % _e593f['sin_resolver'])
+    # y con los mismos filtros que el ganador: el pokemon de ese equipo no cobra ni divide
+    _p593k, _ = _pp([dict(b, notas=b['notas'].replace('Okam + GHV', 'Okam + GHV + Poke') + '; Pokemon: Poke')
+                     if b.get('notas') else b for b in _l593])
+    ok('… y el pokemon del equipo de la nota no cobra ni divide',
+       'Poke' not in _p593k and _p593k.get('GHV', {}).get('puntos') == t16['16+']['r32'] // 2,
+       '%s · %s' % (_p593k.get('GHV'), _p593k.get('Poke')))
+    # ⚠️ y con la ruta del evento pegada al final de cada nota, como la pega el lector cuando la llave es de una cuenta
+    #    nueva (`llaves_a_entrada.RUTA_CUENTA_NUEVA`): «…; también pasa: Okam + GHV / Mini / Solo · cuenta nueva, con su
+    #    anuncio». Sin cortar en «·» el que pasa solo era «Solo · cuenta nueva» + «con su anuncio», un equipo de dos
+    #    fantasmas que cobraba, y Okam y GHV dividían de más
+    _ruta = ' · cuenta nueva, con su anuncio'
+    _p593r, _ = _pp([dict(b, notas=(b.get('notas') or '') + _ruta) for b in _l593])
+    _fant = sorted(k for k in _p593r if '·' in k or 'anuncio' in k or 'cuenta' in k)
+    ok('#593 con « · cuenta nueva, con su anuncio» al final de la nota: ningún fantasma, y GHV sigue en la mitad de 625',
+       not _fant and _p593r.get('GHV', {}).get('puntos') == t16['16+']['r32'] // 2 and 'Solo' not in _p593r,
+       '%s · %s' % (_fant, _p593r.get('GHV')))
     # 👥 la llave que escribe sus equipos con « y » (la DDS del 10/10, #444) y 🚫 «WALKOVER», que no es nadie
     _cy, _ecy = _pp([{'ronda': 'cuartos', 'ladoA': 'Sol Y Sad', 'ladoB': 'WALKOVER', 'ganador': 'Sol Y Sad',
                       'notas': 'Revivido: WALKOVER'},
@@ -1765,15 +1862,23 @@ def _self_check():
        and _cy.get('Kun', {}).get('puntos') == _cy.get('Car', {}).get('puntos') < t16['16+']['subcampeon'] // 2
        and _cy.get('Dio', {}).get('puntos') == t16['16+']['cuartos'] // 2, '%s' % _cy)
     # 🏆 R24: la final sin campeón, los dos con el promedio de 1.º y 2.º; los de antes, su ronda
-    _sc, _ = _pp([{'ronda': 'semifinales', 'ladoA': 'Ana', 'ladoB': 'Beto', 'ganador': 'Ana'},
-                  {'ronda': 'semifinales', 'ladoA': 'Caro', 'ladoB': 'Dani', 'ganador': 'Caro'},
-                  {'ronda': 'final', 'ladoA': 'Ana', 'ladoB': 'Caro', 'ganador': '', 'notas': 'sin campeón: ✅ Decidir'}])
+    _sc, _esc = _pp([{'ronda': 'semifinales', 'ladoA': 'Ana', 'ladoB': 'Beto', 'ganador': 'Ana'},
+                     {'ronda': 'semifinales', 'ladoA': 'Caro', 'ladoB': 'Dani', 'ganador': 'Caro'},
+                     {'ronda': 'final', 'ladoA': 'Ana', 'ladoB': 'Caro', 'ganador': '', 'notas': 'sin campeón: ✅ Decidir'}])
     _pr = (t16['16+']['campeon'] + t16['16+']['subcampeon']) // 2
     ok('una final sin campeón paga a los dos finalistas el promedio de 1.º y 2.º, y nadie es campeón',
        _sc.get('Ana', {}).get('puntos') == _sc.get('Caro', {}).get('puntos') == _pr
        and _sc['Ana']['posicion'] == ETIQUETA['subcampeon'] and 'sin campeón' in _sc['Ana']['notas'].lower()
        and _sc.get('Beto', {}).get('puntos') == t16['16+']['semifinal']
        and not any(r.get('posicion') == ETIQUETA['campeon'] for r in _sc.values()), '%s' % _sc)
+    # … y no avisa SUMA (#613, RED BULL LKR 18/10: «reparte 17500 y vale 7500» hasta el 17/11), con la misma cuenta que
+    # usa `decidir.suma_ya_no()` para cerrar las preguntas que ese aviso abrió (`vale_el_puesto()`)
+    ok('… y no avisa SUMA: el subcampeón de una final sin campeón vale 1.º + 2.º (#613, 17.500)',
+       not any(a.startswith('SUMA:') for a in _esc['avisos'])
+       and vale_el_puesto(t16['16+'], 'subcampeon', True) == t16['16+']['campeon'] + t16['16+']['subcampeon']
+       and vale_el_puesto(t16['16+'], 'subcampeon') == t16['16+']['subcampeon']
+       and final_sin_campeon('', 'sin campeón: ✅ Decidir') and not final_sin_campeon('Ana', 'sin campeón')
+       and not final_sin_campeon('', ''), '%s' % ([a for a in _esc['avisos'] if a.startswith('SUMA:')] or '—'))
     # 🥈 R26: sin final, los de las semis cobran la semifinal con `cobra:` (también el que ganó la suya)
     _sf, _ = _pp([{'ronda': 'semifinales', 'ladoA': 'Ana', 'ladoB': 'Beto', 'ganador': 'Ana',
                    'notas': 'cobra: Ana; sin final: ✅ Decidir'},
@@ -1829,6 +1934,32 @@ def _self_check():
        and rtv.get('Ana', {}).get('puntos') == 2500 // 2
        and rtv.get('Caro', {}).get('puntos') == 10000 // 2,
        '%s · %s' % (sorted(rtv), etv['sin_resolver'] or '—'))
+    # 🥈 … tampoco en el `cobra:` de una semi sin final (R26): la 2v2 1 (#621, FDS, 25/09) llegaba con «cobra: <el lado>»
+    _conocidos.fallo = set()
+    _r26 = 'cobra: Ana + Beto; cobra: %s; sin final: ✅ Decidir (la llave llega sólo a las semis)' % _tv
+    e26 = procesar([{'ronda': 'semifinales', 'ladoA': 'Ana + Beto', 'ladoB': _tv, 'ganador': '',
+                     'notas': _r26 + '; Sin integrantes: ' + _tv}],
+                   num=621, fecha='25/09', servidor='FDS', participantes=16, tab=t16, mods=mods, resolver=_conocidos)
+    r26 = {r['rapero']: r for r in e26['resultados']}
+    ok('… ni en el «cobra:» de una semi sin final (R26, #621)',
+       sorted(r26) == ['Ana', 'Beto'] and not e26['sin_resolver']
+       and r26['Ana']['puntos'] == t16['16+']['semifinal'] // 2,
+       '%s · %s' % (sorted(r26), e26['sin_resolver'] or '—'))
+    # 🎟️ «REPECHAJE» es el lugar del que gane el repechaje (`equipos.NADIE`, 19/11/2026): no cobra ni se pregunta, y la
+    # batalla del rival se queda. PORNO MASCOTAS (#640, CEU, 29/10) y PORNO GAY (#638, 28/10), con lo que decidió ✅ Decidir
+    _conocidos.fallo = set()
+    erp = procesar([{'ronda': 'cuartos', 'ladoA': 'Ana', 'ladoB': 'REPECHAJE', 'ganador': 'Ana'},
+                    {'ronda': 'cuartos', 'ladoA': 'REPECHAJE', 'ladoB': 'Beto', 'ganador': 'REPECHAJE',
+                     'notas': 'ganador: ✅ Decidir'},
+                    {'ronda': 'final', 'ladoA': 'Ana', 'ladoB': 'Caro', 'ganador': 'Ana'}],
+                   num=640, fecha='29/10', servidor='CEU', participantes=16, tab=t16, mods=mods, resolver=_conocidos)
+    rrp = {r['rapero']: r for r in erp['resultados']}
+    # (el lado vacío lo pregunta sólo este resolvedor de prueba: el de verdad devuelve '' sin anotarlo)
+    ok('«REPECHAJE» no cobra ni es un nombre desconocido, y el que le perdió cobra su ronda (#640, #638)',
+       'REPECHAJE' not in rrp and not [x for x in erp['sin_resolver'] if x]
+       and rrp.get('Beto', {}).get('puntos') == t16['16+']['cuartos']
+       and not any('REPECHAJE' in (d['a'], d['b'], d['ganador']) for d in erp['duelos']),
+       '%s · %s' % (sorted(rrp), erp['sin_resolver'] or '—'))
 
     # 🔑 LA NAVE DE FUNA (Dlx, 29/09/2026): la de Revo del 2/5, 16 en la fase,
     #    13 con ❌, final tam–Guess y multi tercero por el podio. Los 13

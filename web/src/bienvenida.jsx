@@ -19,7 +19,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Ico } from './piezas.jsx';
 import { ConEfecto, usePuesto } from './puesto.js';
 import { Escudo, escudoDe } from './escudo.jsx';
-import { limpio, num, srcLogo, utc } from './liga.js';
+import { esSinTitulo, limpio, num, srcLogo, utc } from './liga.js';
 import { contar, enSemanaNueva, irSinHistoria, pedirRecorrido, tutoPoner } from './primera.js';
 import { pedirLigas } from './ligas_datos.js';
 import { usePases } from './pase.js';
@@ -324,8 +324,9 @@ function Paso1({ liga, unirme, cerrar, tit, cofre }) {
   const conTodas = ofi.find((f) => f.k && TIPOS.every(([t]) => (f.c || []).includes(t))) || ofi.find((f) => f.k && (f.c || []).length);
   // 📅 lo que viene en el calendario; si no hay nada por venir, lo último que se jugó
   const ahora = liga.ahora || Date.now();
-  // (sin nombre de verdad no va: una fila «(sin título)» no le dice nada a quien llega)
-  const cal = (liga.d.calendario || []).filter((e) => e && e.t && e.n && !/^\(?sin t[ií]tulo\)?$/i.test(String(e.n).trim()));
+  // (sin nombre de verdad no va: una fila «(sin título)» —o «(sin titulo) 9:49 PM», `esSinTitulo()`— no le dice nada a
+  // quien llega)
+  const cal = (liga.d.calendario || []).filter((e) => e && e.t && e.n && !esSinTitulo(e.n));
   const vienen = cal.filter((e) => utc(e.t) > ahora).sort((a, b) => utc(a.t) - utc(b.t));
   const evs = (vienen.length ? vienen : cal.filter((e) => e.jugado).sort((a, b) => utc(b.t) - utc(a.t))).slice(0, 4);
   const enVivo = (() => { try { return liga.vivo().length; } catch (e) { return 0; } })();

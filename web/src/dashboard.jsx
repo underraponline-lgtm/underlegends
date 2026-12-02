@@ -6,7 +6,7 @@
 // entrar; con otra cuenta, «esta página es del dueño» y nada más. Los ajustes pasan por la misma puerta
 // (`/avisos/dueno/ajuste`), y el servidor valida cada valor antes de guardarlo.
 import { Fragment, createContext, useContext, useEffect, useRef, useState } from 'react';
-import { diaISO, hora, limpio, mult, num, siglaDe } from './liga.js';
+import { SIN_TITULO_RE, diaISO, hora, limpio, mult, num, siglaDe } from './liga.js';
 import { Cara, DosToques, Ico, usePerfiles } from './piezas.jsx';
 import { urlFondo } from './fondos.js';
 import { pedirCrews, useCrews } from './crews.js';
@@ -2995,8 +2995,9 @@ async function pedirLlaveCuenta(cuerpo) {
   return j.llaves_cuenta;
 }
 
-// «(sin titulo)» es como el lector guarda la llave sin nombre: en pantalla, con su tilde
-const sinTitulo = (n) => (/^\(?sin t[ií]tulo\)?$/i.test(String(n || '').trim()) ? 'Sin título' : n);
+// «(sin titulo)» es como el lector guarda la llave sin nombre: en pantalla, con su tilde. También «(sin titulo) 9:49 PM»,
+// la segunda del mismo servidor y día (`SIN_TITULO_RE` de liga.js, 20/11/2026)
+const sinTitulo = (n) => (SIN_TITULO_RE.test(String(n || '').trim()) ? 'Sin título' : n);
 
 function LlavesCuentan({ L, liga, alCambiar }) {
   const todas = useLlavesTodas();
@@ -4014,6 +4015,9 @@ const QUE_ES = {
   'Evento duplicado': 'El mismo evento quedó cargado dos veces. Si es el mismo, se saca el repetido.',
   'Llave sin resolver': 'El bot no pudo leer esta llave.',
   'Liga terminada': 'Una liga de los servidores lleva tres semanas sin batallas. Si terminó, elige quién la ganó: entra al Salón de campeones con su insignia.',
+  // ⚖️ (20/11/2026) la del organizador contra la de #veredictos: `llaves_a_entrada.llave_de_veredictos_para()` y, si ya
+  // estaba cargado, `traba_de_veredictos()` (#556 y #564)
+  'Dos llaves': 'Este evento tiene dos llaves que dicen cosas distintas: la del organizador y la de #veredictos, la que escriben los jueces mientras se juega. Elige cuál vale; hasta entonces no cambia nada.',
 };
 const HACE = [
   [/^No cuenta$/, 'la llave no suma nada, para nadie.'],
@@ -4027,16 +4031,25 @@ const HACE = [
   [/^Está bien así$/, 'el bot deja todo como lo leyó.'],
   [/^Hay que revisarlo$/, 'queda marcado para revisarlo a mano.'],
   [/^Es la misma persona$/, 'une los dos nombres: los puntos y la tarjeta van juntos.'],
+  // 🪪 «dos filas, una persona» (la revisión del punto 17, 20/11/2026): antes caían en «Es …», que dice otra cosa
+  [/^Es la misma persona: juntar las dos filas$/, 'junta las dos filas en una: los puntos se suman, la Lista se queda con la cuenta de la persona que la pregunta nombra segunda y la otra pasa a ser su otra cuenta.'],
+  [/^Es la misma persona: juntar, y que quede la cuenta de /, 'junta las dos filas en una y la Lista queda con ESA cuenta: la que tenía la fila va a sus notas, sin ser de nadie.'],
+  [/^Es la misma persona: cambió de cuenta$/, 'la fila pasa a la cuenta nueva; la vieja queda en sus notas.'],
+  [/^Es otra persona con el mismo nombre$/, 'quedan separados: la Lista no cambia.'],
   [/^Es otra persona$/, 'quedan separados y no se vuelve a preguntar.'],
   [/^Es alguien nuevo$/, 'lo cuenta como una persona nueva.'],
   [/^Es un troll/, 'ese nombre no suma nada.'],
   [/^Es la cuenta /, 'ese nombre es de esa cuenta de Discord: suma a su persona.'],
   [/^Terminó: la ganó /, 'ése es el campeón de la liga: entra al Salón, con el 2º y el 3º de la tabla, y se publica.'],
   [/^Todavía no terminó$/, 'no se vuelve a preguntar hasta que compita y pare otra vez.'],
+  // 🎯 la que vale sólo en los eventos de la pregunta (la revisión del punto 27, 20/11/2026): no se vuelve alias
+  [/\((en este evento|en sus \d+ eventos)\)$/, 'ese nombre es de esa persona sólo en este evento: no pasa a ser su alias.'],
   [/^Es /, 'ese nombre es de esa persona de la Lista.'],
   [/^(Ya está resuelto|Ya lo revisé)$/, 'sólo cierra la pregunta.'],
   [/^Sí, es el mismo/, 'se saca el repetido y queda uno solo.'],
   [/^No, son eventos distintos$/, 'quedan los dos.'],
+  [/^Vale la del organizador$/, 'se carga la llave del organizador, y cobran todos los que están en ella.'],
+  [/^Vale la de #veredictos$/, 'se carga la de los jueces, y lo que el organizador tiene de más no cobra.'],
 ];
 const haceQue = (o) => (HACE.find(([re]) => re.test(o)) || [0, ''])[1];
 
@@ -4225,7 +4238,8 @@ function LlaveAlCostado({ s }) {
         </div>
       ))}
       <p className="dl-pie">{ll ? <><span className="dl-l dl-gano">ganó</span> </> : null}<span className="dl-l dl-marca">de la pregunta</span>
-        {ll && (ll.links || [])[0] ? <> · <a href={ll.links[0]} target="_blank" rel="noopener noreferrer">abrirla en Discord ↗</a></> : null}</p>
+        {/* 🗑️ el link MÁS NUEVO: el primero puede ser el de una llave que se borró y se volvió a publicar (20/11/2026) */}
+        {ll && (ll.links || []).length ? <> · <a href={ll.links[ll.links.length - 1]} target="_blank" rel="noopener noreferrer">abrirla en Discord ↗</a></> : null}</p>
     </aside>
   );
 }
@@ -4280,12 +4294,16 @@ function Solas({ x, alListo }) {
   const [abierto, setAbierto] = useState(false);
   const solas = x.solas || [];
   if (!solas.length) return null;
+  // 🔑 CADA ENTRADA CON SU CLAVE (`k`, «id:fila», 20/11/2026): R21 contesta un nombre una vez por evento, con el mismo id
+  // de pregunta, y un clic deshacía las dos (y React las marcaba juntas). Lo de antes, sin `k`, sigue por el id
+  const kDe = (s) => s.k || s.id;
   const des = new Set(x.deshacer || []);
+  const deshecha = (s) => des.has(kDe(s)) || des.has(s.id);
   const porRegla = {};
   for (const s of solas) porRegla[s.regla || 'otra'] = (porRegla[s.regla || 'otra'] || 0) + 1;
   const deshacer = async (s) => {
-    setOcup(s.id);
-    try { alListo(await contestarDecidir({ id: s.id, deshacer: true })); } catch (e) { /* queda como estaba */ }
+    setOcup(kDe(s));
+    try { alListo(await contestarDecidir(Object.assign({ id: s.id, deshacer: true }, s.k ? { k: s.k } : {}))); } catch (e) { /* queda como estaba */ }
     setOcup('');
   };
   const ver = abierto ? solas : solas.slice(0, 5);
@@ -4293,12 +4311,12 @@ function Solas({ x, alListo }) {
     <div className="db-solas">
       <h3>🤖 Lo que se resolvió solo <small>{solas.length} en 14 días · {Object.entries(porRegla).map(([r, n]) => r + ' ' + n).join(' · ')}</small></h3>
       <ul>{ver.map((s) => (
-        <li key={s.id} className={des.has(s.id) ? 'deshecha' : ''}>
+        <li key={kDe(s)} className={deshecha(s) ? 'deshecha' : ''}>
           <div className="db-l1"><span className="db-chip">{s.regla}</span><span className="db-chip">{s.tipo}</span><small>{hace(s.t)}</small></div>
           <p className="db-dec-que">{s.que}{s.sec ? <small> · {s.sec}</small> : null}</p>
           <p className="db-solas-r">→ <b>{s.r}</b>{s.porque ? <span> · {s.porque}</span> : null}</p>
-          {des.has(s.id) ? <small>Deshecha: vuelve a ✅ Decidir en la próxima corrida.</small>
-            : <button type="button" className="btn borde2 chico" disabled={ocup === s.id} onClick={() => deshacer(s)}>Deshacer</button>}
+          {deshecha(s) ? <small>Deshecha: vuelve a ✅ Decidir en la próxima corrida.</small>
+            : <button type="button" className="btn borde2 chico" disabled={ocup === kDe(s)} onClick={() => deshacer(s)}>Deshacer</button>}
         </li>
       ))}</ul>
       {solas.length > 5 ? <button type="button" className="evp-lnk" onClick={() => setAbierto(!abierto)}>{abierto ? 'Ver menos' : 'Ver las ' + solas.length}</button> : null}

@@ -7,7 +7,7 @@
 // ⚠️ TODO SALE DEL PAYLOAD (`calendario`, `proximos`, `llaves`, `actividad`, `orgs`) y de lo que app.js ya sabe en vivo
 // (`VIVO_L`): no hay ninguna llamada nueva. La campana la maneja campana.js (`window.Campana`); acá sólo se dibuja.
 import { Fragment, startTransition, useEffect, useMemo, useRef, useState } from 'react';
-import { DIAS, MESES, esSinTitulo, hora, limpio, minutosDelDia, norm, num, quienMira, recorte, resultado, siglaDe, utc } from './liga.js';
+import { DIAS, MESES, esSinTitulo, hora, limpio, minutosDelDia, norm, num, quienMira, raperosDe, recorte, resultado, siglaDe, utc } from './liga.js';
 import { claveOrg, seguirOrg, useOrgs } from './orgs.js';
 import { Alguien, Algunos, Anotados, Cara, Carta, Compartir, Ico, aDiscord, accion, enlace, useCampana } from './piezas.jsx';
 import { CuadroMini, LlaveCorta, cortaDe, eventoDelBoton, gcal, ganador, lados, llaveEnVivo } from './arriba.jsx';
@@ -251,7 +251,7 @@ async function imagenCampeon(liga, ll) {
     x += 72;
   } catch (e) { /* sin logo */ }
   letra(700, 34, true); g.fillStyle = '#F6F6F6'; g.textAlign = 'left';
-  g.fillText([siglaDe(ll.sv), ll.participantes ? ll.participantes + ' raperos' : '', fechaFija(liga, liga.fechaLlave(ll))].filter(Boolean).join(' · ').toUpperCase(), x, y);
+  g.fillText([siglaDe(ll.sv), raperosDe(ll) ? raperosDe(ll) + ' raperos' : '', fechaFija(liga, liga.fechaLlave(ll))].filter(Boolean).join(' · ').toUpperCase(), x, y);
   // la carta (o las dos de una pareja), con lo que queda arriba del escalón, la línea de la final y el logo
   const yc = y + 56;
   const tope = H - 280 - 48 - 70 - 210 - 28;
@@ -419,7 +419,7 @@ function detalleDe(liga, e, ll, sinSigla) {
   const x = e.px || {};
   // 🎭 el evento de estilo que marcó Dlx (17/11/2026): jugarlo da nivel en ese estilo. `je` es el nombre (`bot/eventos_estilo.py`)
   return [sinSigla ? '' : siglaDe(e.sv), e.je ? '🎭 evento de ' + e.je : '', formato(e.mod || inf.mod || x.modalidad), x.cupos ? 'cupos ' + String(x.cupos).toLowerCase() : '',
-    ll ? ll.participantes + ' raperos' : '',
+    ll ? raperosDe(ll) + ' raperos' : '',
     // 👥 de a uno y con su nombre de la Liga («HERYIETEERJOUK…» era Benjixo): `Liga.orgsDe()`
     (() => { const os = liga.orgsDe(x.org || x.os ? x : inf); return os.length ? 'organiza ' + os.map((o) => limpio(o.f ? o.f.n : o.n)).join(', ') : ''; })()]
     .filter(Boolean).join(' · ');
@@ -580,8 +580,9 @@ function LlaveRondas({ liga, ll, vivo }) {
     </div>
   );
 }
-// 🏅 el orden de los puestos, el mismo de `ORD_P` en llave.jsx (no se exporta: llave.jsx se baja aparte)
-const ORD_P = ['Campeón', 'Subcampeón', 'Tercero', 'Cuarto', 'Semifinal', 'Cuartos', 'Octavos', 'Dieciseisavos', 'R32'];
+// 🏅 el orden de los puestos, el mismo de `ORD_P` en llave.jsx (no se exporta: llave.jsx se baja aparte). «En pie»
+// primero: quien sigue con vidas en un 5 vidas sin terminar va antes que los que cayeron (revisión del 20/11/2026)
+const ORD_P = ['En pie', 'Campeón', 'Subcampeón', 'Tercero', 'Cuarto', 'Semifinal', 'Cuartos', 'Octavos', 'Dieciseisavos', 'R32'];
 const puestoDe = (x) => { const i = ORD_P.indexOf(x); return i < 0 ? 99 : i; };
 // el podio de un evento: del 1 al 4, con su cara
 // 🔴 POR PUESTO Y NO POR PUNTOS (18/11/2026): `tabla` viene de más puntos a menos, y con un walk-in o puntos de equipo el
@@ -949,7 +950,7 @@ function comoDatos(liga) {
     // 👥 de a uno y por su perfil (14/10/2026): «FLENNZS + LEWITO + AX» suma uno a cada uno, y «FLENNZS LEWITO» con
     // «FLENNZS LEWITO AX» ya no son dos organizadores distintos
     liga.orgsDe(inf).forEach(({ n, f }) => { const kk = f ? f.k : 'n:' + n.toLowerCase(); org[kk] = org[kk] || [n, 0]; org[kk][1] += 1; });
-    gente += ll.participantes || 0;
+    gente += raperosDe(ll);
   });
   // 📋 los formatos de TODA la temporada, con un nombre por formato (Dlx, 14/10/2026: «sé que han habido otros eventos,
   // por ejemplo nave de funa, 5 vidas…»): `subir_web.formato_evento()`. Sin ese dato, como antes: las llaves de acá
@@ -1414,7 +1415,7 @@ export function Eventos({ liga, vivoL, dia: diaRuta, avisos }) {
         <div className="evp-mo-txt">
           <div className="evp-mo-n"><img alt="" src={liga.logo(ultima.sv)} /><b><Algunos liga={liga} nombres={g} cara={false} /></b></div>
           {/* 🏷️ con el nombre que se lee: «(sin titulo)» es la marca del lector (18/11/2026) */}
-          <small className="evp-mo-s">{liga.nombreLlave(ultima)} · {siglaDe(ultima.sv)} · {ultima.participantes} raperos</small>
+          <small className="evp-mo-s">{liga.nombreLlave(ultima)} · {siglaDe(ultima.sv)} · {raperosDe(ultima)} raperos</small>
         </div>
         <div className="hero-acc">
           <button type="button" className="btn verde" onClick={() => accion.llave(ultima.n)}>Ver la llave</button>

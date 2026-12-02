@@ -1508,6 +1508,8 @@
 "Niveles anteriores": "Previous levels",
 "Niveles siguientes": "Next levels",
 "No cuenta para el Competitivo": "Doesn't count for Competitive",
+"No suma: pide {n}": "Doesn't count: needs {n}",
+"Los eventos de su servidor suman a la Temporada desde {n} raperos distintos": "Its server's events count toward the Season from {n} different rappers",
 "No edita ni borra los mensajes": "Doesn't edit or delete messages",
 "No expulsa ni banea": "Doesn't kick or ban",
 "No juegas esta liga": "You do not play this league",

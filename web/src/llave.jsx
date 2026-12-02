@@ -10,7 +10,7 @@
 // (`L.sin`); el Clásico, el 🎯 del Most Wanted, los puntos por puesto y «¿Algo está mal?». En la compu, el cuadro
 // entero con sus ramas (en espejo si entra), como antes.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { PAIS, capital, esSinTitulo, limpio, norm, normNombre, num } from './liga.js';
+import { PAIS, capital, esSinTitulo, limpio, norm, normNombre, num, raperosDe } from './liga.js';
 import { anotarMods, deshechaMods, useModsEstado } from './mods.js';
 import { Alguien, Algunos, Bandera, Cara, Compartir, Ico, Medalla, PUESTO_MEDALLA, enlace, silueta } from './piezas.jsx';
 import { ConEfecto, usePuesto } from './puesto.js';
@@ -33,7 +33,11 @@ import { AccesoGrabado, BotonPartes, CartelPrevia, ListaPartes, MarcaFila, hayPa
 usarCss('llave', CSS_PAGINA);
 
 const MEDALLA = PUESTO_MEDALLA;
-const ORD_P = ['Campeón', 'Subcampeón', 'Tercero', 'Cuarto', 'Semifinal', 'Cuartos', 'Octavos', 'Dieciseisavos', 'R32'];
+// ❤️ «En pie» primero (revisión del 20/11/2026): es el «lugar» de quien sigue con vidas en un 5 vidas sin terminar
+// (`llaves_a_entrada.vidas_sin_terminar()`). Esa tabla nunca tiene «Campeón», y todos los que siguen en pie van antes que
+// cualquiera que cayó, sea cual sea el puesto que éste conserva. Sin estar acá quedaba en 99, después de «Cuartos», y la
+// primera fila de Puntos —la resaltada— era la de Calíz y Rbk, los dos que cayeron (LKR, 13/11). Igual en eventos.jsx
+const ORD_P = ['En pie', 'Campeón', 'Subcampeón', 'Tercero', 'Cuarto', 'Semifinal', 'Cuartos', 'Octavos', 'Dieciseisavos', 'R32'];
 const PREVIAS = ['Filtros', 'Clasificatorias', 'Preliminares'];
 const BANDERAS = /[\u{1F1E6}-\u{1F1FF}]/gu;
 
@@ -1165,6 +1169,10 @@ function Vidas({ ctx, L, N }) {
   (L.tabla || []).forEach((r, i) => gente.forEach((s) => { if (!(s in lugar) && comparten(r[0], s)) lugar[s] = i; }));
   const ordenVivo = (s) => (cae[s] ? 1000 - cae[s] : perd[s]);
   gente.sort((a, b) => ((L.tabla || []).length ? (a in lugar ? lugar[a] : 99) - (b in lugar ? lugar[b] : 99) : ordenVivo(a) - ordenVivo(b)));
+  // ❤️ SIN NÚMERO PARA QUIEN SIGUE EN PIE SI NO TERMINÓ (revisión del 20/11/2026): el 13/11 de LKR numeraba 1.º a 5.º a los
+  // cinco en pie, por vidas perdidas —«1.º Lastima», la escalera que se sacó de la tabla—. El número, sólo para los que
+  // cayeron, que sí tienen lugar (`llaves_a_entrada.vidas_sin_terminar()`)
+  const sinLugar = (s) => !cae[s] && (!!L.sin_terminar || ((L.tabla || [])[lugar[s]] || [])[1] === 'En pie');
   return (
     <div className={'lk-vd' + (ctx.sigo ? ' siguiendo' : '')}>
       <ol className="lk-vd-t">
@@ -1172,7 +1180,7 @@ function Vidas({ ctx, L, N }) {
             (estilo.css): la fila de quien sigue en pie salía con margen, raya arriba y otro relleno. Ningún CSS la usa */}
         {gente.map((s, i) => (
           <li key={s} className={(cae[s] ? '' : 'lk-vd-pie') + (partes(s).some((m) => ctx.idDe(m) === ctx.sigo) ? ' sigue' : '')}>
-            <b className="lk-vd-l">{i + 1}.º</b>
+            <b className="lk-vd-l">{sinLugar(s) ? '—' : (i + 1) + '.º'}</b>
             <span className="lk-vd-n"><Persona ctx={ctx} x={s} /></span>
             <span className="lk-vd-cs" aria-label={(N - perd[s]) + ' de ' + N + ' vidas'}>
               {Array.from({ length: N }, (_, k) => <i key={k} className={k < N - perd[s] ? '' : 'x'}>{k < N - perd[s] ? '♥' : '♡'}</i>)}
@@ -1257,7 +1265,8 @@ function Barra({ ctx, tb }) {
   const nombre = f ? limpio(f.n) : ctx.nombres[ctx.sigo] || '';
   const p = ctx.pts[ctx.sigo];
   // 🏁 una en vivo con la final decidida no «se juega ahora» (18/11/2026): la cabecera ya decía «TERMINÓ» y la barra no
-  const res = p ? <><Medalla p={MEDALLA[p[0]]} />{(MEDALLA[p[0]] ? p[0] : 'Quedó en ' + p[0]) + ' · ' + num(p[1]) + ' pts'}</>
+  // ❤️ «Siguió en pie» y no «Quedó en En pie» (revisión del 20/11/2026): el lugar de quien no cayó en un 5 vidas sin terminar
+  const res = p ? <><Medalla p={MEDALLA[p[0]]} />{(MEDALLA[p[0]] ? p[0] : p[0] === 'En pie' ? 'Siguió en pie' : 'Quedó en ' + p[0]) + ' · ' + num(p[1]) + ' pts'}</>
     : ctx.L.vivo ? (ctx.L.terminada ? 'Terminó: los puntos llegan cuando se procese' : 'Se disputa ahora') : 'Sin puntos en esta llave';
   return (
     <aside className="lk-barra" style={{ '--lk-tb': tb + 'px' }} aria-live="polite">
@@ -1557,7 +1566,8 @@ function Numeros({ ctx, L, G, jur = null, vs = [] }) {
     t.push(['La figura', <><i className="lk-nu-star" aria-hidden="true">★</i>{N.v[N.mvp].toFixed(1)}</>, <>{nombreDe(ctx, N.mvp)}{', la nota más alta'}</>]);
   }
   if (N.bat) t.push(['El batacazo', <><i aria-hidden="true">🔥</i>{nombreDe(ctx, N.bat)}</>, 'ganó con 35 % de chance o menos']);
-  if (L.participantes) t.push(['Raperos', L.participantes, nIns ? nIns + ' se anotaron en el canal' : '']);
+  // 👥 en una que no suma, la gente y no el formato (`raperosDe()`, punto 35)
+  if (raperosDe(L)) t.push(['Raperos', raperosDe(L), nIns ? nIns + ' se anotaron en el canal' : '']);
   if (bats) t.push(['Batallas', bats, multi && bats > multi ? multi + ' de 3 a 5 MCs, ' + (bats - multi) + ' mano a mano' : multi ? 'todas de 3 a 5 MCs' : '']);
   if (js.length) {
     t.push(['El jurado', <>{js.length === 1 ? <CaraCtx ctx={ctx} m={js[0]} /> : null}{js.length === 1 ? nombreDe(ctx, js[0]) : js.length + ' jueces'}</>,
@@ -2452,9 +2462,12 @@ export function Llave({ liga, vivoL, n: n0, raiz, dc }) {
               <ul className="lk-datos">
                 {mod ? <li><b>{mod}</b></li> : null}
                 {rgo ? <li title={asc ? 'Puntos de ascenso en ' + (sv.nombre || L.sv) + ' (no en la Liga): ' + asc : undefined}>{rgo}{asc ? <small> · {asc}</small> : null}</li> : null}
-                {L.participantes ? <li><b>{L.participantes}</b> raperos</li> : null}
-                {/* 👀 la llave de un servidor que no suma (Tier 2 y 3): se ve, pero no cuenta (`llaves_a_entrada.para_ver()`) */}
-                {L.ns ? <li>No suma al ranking</li> : null}
+                {raperosDe(L) ? <li><b>{raperosDe(L)}</b> raperos</li> : null}
+                {/* 👀 la llave de un servidor que no suma (Tier 2 y 3): se ve, pero no cuenta (`llaves_a_entrada.para_ver()`).
+                    👥 Y si no sumó por la gente, cuánta pide (punto 35, 19/11/2026): «7 raperos · No suma: pide 8». DISOBEY
+                    (CEU 25/09) decía «10 raperos · No suma al ranking» con 7, y el panel del socio dice que con 8 suma */}
+                {L.ns ? <li title={L.pide ? 'Los eventos de su servidor suman a la Temporada desde ' + L.pide + ' raperos distintos' : undefined}>
+                  {L.pide ? 'No suma: pide ' + L.pide : 'No suma al ranking'}</li> : null}
                 {orgsL.length ? <li className="lk-orgs">{L.vivo && !L.terminada ? 'organiza' : 'organizó'}{orgYJ ? ' y juzgó' : ''}{' '}
                   {orgsL.map(({ n: on, f }, i) => [i ? ', ' : '', f
                     ? <a key={on} href={'#/r/' + encodeURIComponent(f.k)}><Cara liga={liga} k={f.k} nombre={f.n} cls="cara lk-oc" />{limpio(f.n)}</a>

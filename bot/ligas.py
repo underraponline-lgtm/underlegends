@@ -92,7 +92,12 @@ LIGAS = {
     'fmh-andes': {'n': 'FMH Andes', 'sv': 'URBF', 'fam': 'U', 'vre': r'(?:FMH|MASTER\s+HONGO).*ANDES|ANDES.*(?:FMH|MASTER\s+HONGO)', 'ver': '1511969253325017178',
                   'tabla': '1511969122961850448', 'an': '1511969014782365846', 'cc': 'CL'},
     'fmh-carimex': {'n': 'FMH Carimex', 'sv': 'URBF', 'fam': 'U', 'vre': r'(?:FMH|MASTER\s+HONGO).*CARIMEX|CARIMEX.*(?:FMH|MASTER\s+HONGO)', 'ver': '1511969585770004532',
-                    'tabla': '1511969454794477598', 'an': '1511969434531528814', 'cc': 'MX'},
+                    'tabla': '1511969454794477598', 'an': '1511969434531528814', 'cc': 'MX',
+                    # 🃏 «# Mierdatax vs Mierplink» (26/09/2026) es una broma escrita como título —se leen Kasaatx y Plink
+                    # deformados—, no una batalla: nadie se llama así, nunca cerró y quedaba «Sin veredicto todavía» en la
+                    # página (auditoría del 19/11, punto 42). No hay regla que la separe de un nombre raro de verdad: va
+                    # por su mensaje
+                    'anular': {'1553440578547748988': 'no es una batalla: «Mierdatax vs Mierplink», una broma, 26/09/2026'}},
     'fmh-tricolor': {'n': 'FMH Tricolor', 'sv': 'URBF', 'fam': 'U', 'vre': r'(?:FMH|MASTER\s+HONGO).*TRICOLOR|TRICOLOR.*(?:FMH|MASTER\s+HONGO)', 'ver': '1511973074973626428',
                      'tabla': '1511972739215261917', 'an': '1511972607338221680', 'cc': 'CO'},
     'fmh-under': {'n': 'FMH Under', 'sv': 'URBF', 'fam': 'U', 'vre': r'(?:FMH|MASTER\s+HONGO).*UNDER|UNDER.*(?:FMH|MASTER\s+HONGO)', 'ver': '1527565480003637268',
@@ -207,6 +212,20 @@ JORNADA = re.compile(r'\bJORNADA\s*-?\s*(\d{1,2})\b|\bBATALLA\s+J\s*(\d{1,2})\b'
 #: 🎤 un renglón que dice EXHIBICIÓN (sobre `_plano()`, sin tildes): la batalla que viene abajo no es de la liga (`_u()`)
 EXHIBICION = re.compile(r'\bEXHIBICION\b', re.I)
 REPLICA = re.compile(r'\bR[EÉ]PLICA\b', re.I)
+#: 🗓️ la jornada al final del título no es del nombre: «… - JORNADA 4» (FMH Under), «…| Jornada 2» (FDS) y, SIN
+#: separador, «MOCHI vs PROSU jornada 1» (FMH Tricolor, 06/09/2026, msg 1546261125560270858). Se pedía la raya o la
+#: barra, y quedó una persona «PROSU jornada 1» que no existe: `_quien()` buscaba «prosujornada1», ningún veredicto se le
+#: pudo pegar y la batalla sigue «Sin veredicto todavía» en la página. Punto 42 de la auditoría del 19/11/2026. ⚠️ El
+#: mismo en `lados()` de bot/ligas_vivo.js
+COLA_JORNADA = re.compile(r'(?:\s*[-|]\s*|\s+)JORNADA\s*\d+.*$', re.I)
+#: 🧾 «SUMATORIA TOTAL DEL BNA vs EIDP» (FMH Albiceleste, 29/08/2026, msg 1543067862237974548): el rótulo de una suma de
+#: puntos, no una batalla, como el `PTB TOTAL` que `lados()` ya descarta. ⚠️ No se lee como el cierre de EIDP vs BNA:
+#: el texto ya no está para ver qué decía (auditoría del 19/11, punto 42)
+SUMATORIA = re.compile(r'\bSUMATORIA\b', re.I)
+#: 🪧 «MC 1 vs MC 2» (FDS Perú, jornada 5, 10/11/2026, msg 1569678234612801619): la plantilla sin llenar, el mismo nombre
+#: con otro número a cada lado. Es el «PARTICIPANTE 1» de las llaves (`escuchar.CAJA_CUPO`) escrito como título. Sobre
+#: `clave()`: «mc1» y «mc2»
+CUPO = re.compile(r'(.*?[a-z])(\d{1,2})')
 
 
 def _letras(t):
@@ -256,9 +275,10 @@ def lados(linea, primera=False):
     a, b = partes
     # 🏛️ el número romano de la batalla adelante («V. LAST», «IV. TOKIO»: FMS Coliseo), con su punto y un espacio
     a = re.sub(r'^\s*[IVXLC]{1,6}\.\s+', '', a)
-    # «… - JORNADA 4» al final del título de FMH Under, y «…| Jornada 2» en el de FDS
+    # «… - JORNADA 4» al final del título de FMH Under, «…| Jornada 2» en el de FDS y «… jornada 1» sin nada (`COLA_JORNADA`)
     # 🔁 y «- RECUPERATIVA» (FMH España, 05/11/2026): «EFE - RECUPERATIVA» salía como si fuera su nombre, también en el chat
-    b = re.sub(r'\s*[-|]\s*(?:JORNADA\s*\d+|RECUPERATIVA\b).*$', '', b, flags=re.I)
+    b = COLA_JORNADA.sub('', b)
+    b = re.sub(r'\s*[-|]\s*RECUPERATIVA\b.*$', '', b, flags=re.I)
     # 💥 «KUSOH VS RICARDFLEX 💥 MAIN EVENT» (FMS LATAM, 12/11/2026): «MAIN EVENT» no es parte del nombre
     b = re.sub(r'\s*[-|]?\s*\b(?:CO-?)?MAIN\s+EVENT\b.*$', '', b, flags=re.I)
     a = re.sub(r'^.*?\b(?:CO-?)?MAIN\s+EVENT\b\s*[:|-]?\s*', '', a, flags=re.I)
@@ -268,6 +288,21 @@ def lados(linea, primera=False):
     if not (re.search(r'[A-Za-z]', a) and re.search(r'[A-Za-z]', b)) or len(a) > 40 or len(b) > 40:
         return None
     return a, b, ea, eb
+
+
+def no_es_batalla(a, b):
+    """¿Los dos lados de un título son de un rótulo (`SUMATORIA`) o de una plantilla sin llenar (`CUPO`), y no de dos
+    personas? Punto 42 de la auditoría de los lectores (19/11/2026): leídas como batallas quedaban pendientes para
+    siempre —nadie se llama «MC 1»— y salían en la página entre las «Sin veredicto todavía».
+
+    ⚠️ EL TÍTULO SE LEE IGUAL y se deja afuera al final (`leer_liga()`, como una exhibición): lo que viene abajo en ese
+    mensaje es de esa «batalla» y no se le pega a la de arriba. Si `lados()` lo descartara, un «# RÉPLICA» o un «DF» de
+    ese mensaje marcaría a la anterior (`_u_cierre()` y `_fd()` miran `bats[-1]`). Y lo guardado pasa por acá también
+    (`repasar()`)."""
+    if SUMATORIA.search(_plano(a)) or SUMATORIA.search(_plano(b)):
+        return True
+    ca, cb = CUPO.fullmatch(clave(a)), CUPO.fullmatch(clave(b))
+    return bool(ca and cb and ca.group(1) == cb.group(1) and ca.group(2) != cb.group(2))
 
 
 def _quien(texto, a, b):
@@ -1230,7 +1265,12 @@ def leer_liga(lid, msgs, ptb=None, dfs=None):
             dfs.extend(puntos_df(b))
         if b.get('df') or b.get('nulo') or df_suma or b.get('exh'):
             continue
+        # 🪧 un rótulo o una plantilla sin llenar («SUMATORIA TOTAL DEL BNA vs EIDP», «MC 1 vs MC 2»): se leyó para que lo
+        # de abajo no se le pegue a otra, y no es una batalla (`no_es_batalla()`, punto 42 de la auditoría del 19/11)
+        if no_es_batalla(b['a'], b['b']):
+            continue
         # el mismo título publicado dos veces (Faso vs MTZ, Albiceleste): cuenta el de después, que es el que se cerró
+        # (entre las tres que siguen; lo guardado de antes, con más tiempo de por medio, lo mira `repasar()`)
         par = {clave(b['a']), clave(b['b'])}
         if not b.get('gana') and any({clave(x['a']), clave(x['b'])} == par for x in bats[i + 1:i + 4]):
             continue
@@ -1239,6 +1279,60 @@ def leer_liga(lid, msgs, ptb=None, dfs=None):
         if ptb is not None and b.get('ptbv'):
             ptb[b['id']] = [round(b['ptbv'][0], 1), round(b['ptbv'][1], 1)]
     return out
+
+
+#: 🔁 hasta cuántos días después el mismo par CERRADO deja sin efecto la pendiente de antes (`repasar()`): los
+#: `CIERRA_DIAS` de silencio con que una liga se toma por terminada. Más allá puede ser otra temporada, y otra batalla
+REPETIDA_DIAS = CIERRA_DIAS
+
+
+def repasar(bats, cs=None):
+    """🧹 Lo GUARDADO, con las reglas de hoy (`correr()`, antes de seguir con lo leído). Punto 42 de la auditoría de los
+    lectores (19/11/2026): `correr()` une lo leído con lo que ya tenía y nunca saca una pendiente, y un arreglo al lector
+    no llegaba a lo que el canal ya no vuelve a mostrar (se leen 200 mensajes por corrida). Tres cosas:
+
+        · la que no es una batalla (`no_es_batalla()`) se va, como si se leyera hoy
+        · «PROSU jornada 1» pasa a «PROSU» (`COLA_JORNADA`, lo que `lados()` saca al leer). Sigue pendiente: el veredicto
+          de esa batalla ya no se vuelve a leer
+        · la PENDIENTE del mismo par que después CERRÓ, en la misma liga y en `REPETIDA_DIAS`, se va: el título se
+          publicó dos veces y vale el de después, lo que ya hace `leer_liga()` entre las tres siguientes. Jupiter vs MTZ
+          (FMH Tricolor, jornada 4): quedó pendiente el del 13/10 (msg 1559364406263939113) y cerró el del 18/10
+          (1561187791872721068), cinco días después; Masino vs Lvel (FMS Plaza Underground, LKR): el del 23/10
+          (1563275766467141643) y el del 25/10 (1563989380857598105). Los dos se guardaron antes de que existiera el cierre
+
+    ⚠️ El par es el mismo NOMBRE (`clave()`), no uno parecido: GUTI y GUTY son dos cuentas (🇨🇱 y 🇨🇴, NOVEDADES 4.37), y
+    para juntar dos grafías está «el mismo que otro de esta liga», que lo decide el staff (6.85). Y no se toca:
+        · la de OTRA jornada: es una revancha (Keider vs Nexus en FMS Titans, jornadas 2 y 4). ⚠️ Sólo si LAS DOS dicen
+          su jornada y no es la misma (revisión del 20/11/2026): una fila sin jornada no frena, y en FMH `None` no quiere
+          decir que no la tenga —`_u()` la toma de un renglón aparte, así que «MOCHI vs PROSU jornada 1» quedó con
+          `None`—. Una pendiente sin jornada con el mismo par cerrado en otra jornada, dentro de los 21 días, se sacaría;
+          hoy no hay ninguna, y una pendiente no suma
+        · la que el staff de la liga nombró en un cambio (`cs`, `aplicar_cambios()`): ésa la miró una persona
+        · la pendiente que va DESPUÉS de una cerrada (Last vs Marcos, FMS Ceuta): todavía puede cerrar
+    No mueve puntos: una pendiente no suma ni resta. `bats`: las listas de `leer_liga()`, de la más vieja a la más nueva
+    (`_orden()`); devuelve otras, sin tocar las de entrada."""
+    nombradas = {str((c.get('dato') or {}).get('bat') or '').split('-')[0] for c in cs or [] if isinstance(c, dict)}
+    out = []
+    for b in bats or []:
+        if no_es_batalla(b[3], b[4]):
+            continue
+        nb = COLA_JORNADA.sub('', str(b[4] or '')).strip()
+        if nb != b[4] and re.search(r'[A-Za-z]', nb):
+            b = [b[0], b[1], b[2], b[3], nb, nb if b[5] and clave(b[5]) == clave(b[4]) else b[5]] + list(b[6:])
+        out.append(b)
+    fuera = set()
+    for i, b in enumerate(out):
+        if b[5] or str(b[0]).split('-')[0] in nombradas:
+            continue
+        par, t0 = {clave(b[3]), clave(b[4])}, _instante(b[1])
+        for x in out[i + 1:]:
+            if not x[5] or {clave(x[3]), clave(x[4])} != par or (b[2] and x[2] and b[2] != x[2]):
+                continue
+            t1 = _instante(x[1])
+            if t0 and t1 and t1 - t0 <= dt.timedelta(days=REPETIDA_DIAS):
+                fuera.add(i)
+                break
+    return [b for i, b in enumerate(out) if i not in fuera]
 
 
 def cambios_staff():
@@ -1384,10 +1478,43 @@ def puntos_df(b):
     return out
 
 
+#: 🪞 las batallas de alguien CONTRA SÍ MISMO que se dejaron afuera en esta corrida: `{id de la batalla: (persona, a, b,
+#: instante)}`. Para avisar una sola vez: `tabla()` se llama decenas de veces por corrida con las mismas batallas
+CONTRA_SI = {}
+
+
+def contra_si(_id, t, a, b, ra, rb):
+    """🪞 ¿Las dos puntas de una batalla son LA MISMA PERSONA? `a`, `b`: como las escribió la liga; `ra`, `rb`: ya
+    pasadas por el padrón. Si lo son, lo avisa (una vez por batalla) y devuelve `True`: esa batalla no suma en ningún
+    lado, ni en la tabla (`tabla()`, `_hitos_de()`) ni en los duelos (`duelos()`).
+
+    🔴 FMS PERÚ J3 (13/10/2026, msg 1559695385902059541): «CRIZJ vs PIPAS», y ganó CRIZJ. El 15/10 Dlx unió Pipas →
+    CrisZJ por el #408 (DDF, 05/10: la cuenta de CrisZJ anotó «criszj» y, 32 s después, «pipas», y en esa llave sólo
+    jugó Pipas), y desde entonces esa batalla es CrisZJ contra CrisZJ. `tabla()` le sumaba LAS DOS PUNTAS —dos jugadas,
+    dos ganadas y dos veces los 3 de la directa— y con eso CrisZJ quedó 3.º del podio guardado (14/6/18, contra los 14
+    de SOL) y se llevó la insignia de podio el 12/11. En los duelos eran dos jugados y uno ganado. Es la auditoría de
+    los lectores, punto 19 (19/11/2026).
+
+    ⚠️ NO SE ADIVINA CUÁL DE LOS DOS ES OTRA PERSONA. La batalla se jugó, pero si dos nombres dan la misma persona hay
+    un AKA de más (o un nombre que usan dos), y no hay a quién darle el resultado: eso lo contesta Dlx. Hasta entonces
+    no suma, y se dice en la corrida."""
+    if not clave(ra) or clave(ra) != clave(rb):
+        return False
+    # ⚠️ y no queda sólo en el log: `decidir.ligas_contra_si()` lo lleva a ✅ Decidir, una vez por batalla (revisión
+    # del punto 19, 20/11/2026: si un alias equivocado arma otra, el ganador pierde sus 3 puntos sin que nadie pregunte)
+    if _id not in CONTRA_SI:
+        CONTRA_SI[_id] = (ra, a, b, t)
+        print('   🪞 una batalla de liga de %s contra sí mismo (%s, msg %s): «%s» contra «%s» dan la misma persona. No '
+              'suma en la tabla ni en los duelos: hay un AKA de más, o ese nombre es de dos personas'
+              % (ra, '%s/%s' % (str(t)[8:10], str(t)[5:7]) if t else 'sin fecha', _id, limpio(a) or a, limpio(b) or b))
+    return True
+
+
 def tabla(bats, r=None, dfs=None):
     """`[[nombre, jugadas, ganadas, puntos]]` de las batallas con resultado, sin los ExtraPlayers (son invitados).
     `r`: nombre → el de la Lista, para que «CRIZJ» y «CRISZJ» sean la misma fila (FMS PERU, 12/10/2026).
-    `dfs`: los puntos por DF de una liga que los suma (`puntos_df()`): sólo puntos, ni jugadas ni ganadas."""
+    `dfs`: los puntos por DF de una liga que los suma (`puntos_df()`): sólo puntos, ni jugadas ni ganadas.
+    🪞 Una batalla cuyas dos puntas dan la misma persona no suma, y se avisa (`contra_si()`: «CRIZJ vs PIPAS», FMS Perú)."""
     r = r or (lambda x: x)
     t = {}
     for _id, _t, _j, nom, pts in dfs or []:
@@ -1396,7 +1523,10 @@ def tabla(bats, r=None, dfs=None):
     for _id, _t, _j, a, b, gana, como, ex in bats:
         if not gana or como not in PUNTOS:
             continue
+        a0, b0 = a, b
         a, b, gana = r(a), r(b), r(gana)
+        if contra_si(_id, _t, a0, b0, a, b):
+            continue
         pg, pp = PUNTOS[como]
         for lado, nom in (('a', a), ('b', b)):
             if lado in ex:
@@ -2460,6 +2590,9 @@ def correr(aplicar=False):
     # 🏟️ todas las ligas que se leen, con sus canales: para el «ya la leo» del /setup (el vigía sigue sólo `FAM_VIGIA`)
     todas = []
     out = {}
+    # 🔕 de qué canal se leyeron los veredictos de cada liga: con esos mensajes se prueban los otros lectores
+    # (`linea_alarma()`)
+    ver_de = {}
     for lid, L in LIGAS.items():
         if L['sv'] in sin_ligas:
             continue
@@ -2476,6 +2609,7 @@ def correr(aplicar=False):
                               'beat': u['beat'], 'voz': u['voz']})
             if 'ver' not in u['faltan']:
                 todas.append({'n': L['n'], 'sv': L['sv'], 'g': m_sv['g'], 'ver': u['ver'], 'an': u['an'] or '', 'tabla': u['tabla'] or ''})
+        ver_de[lid] = L['ver']
         # 🔚 SUS CANALES YA NO ESTÁN: la temporada terminó (`cierres_de()`). Se anota la primera vez que se ve y se va si
         # vuelven. Sin la lista de canales, lo de antes
         if u is None:
@@ -2525,7 +2659,11 @@ def correr(aplicar=False):
         for b in nuevas:
             # la que se vuelve a leer reemplaza a la guardada: pudo cerrarse después
             guardadas[b[0]] = b
-        bats = [guardadas[k] for k in sorted(guardadas, key=_orden)]
+        # 🏟️ lo que cambió el staff (más abajo, `aplicar_cambios()`): `repasar()` no saca una batalla que el staff nombró
+        cs = (staff.get(lid) or []) if staff is not None else list(v.get('cambios') or [])
+        # 🧹 y lo guardado con las reglas de hoy: lo que no es una batalla, la jornada pegada al nombre y la pendiente cuyo
+        # par cerró después (`repasar()`, punto 42 de la auditoría del 19/11/2026). Lo nuevo ya viene así
+        bats = repasar([guardadas[k] for k in sorted(guardadas, key=_orden)], cs)
         # 📋 las FMH publican un RESUMEN con su tabla: cierra lo que el canal de veredictos dejó pendiente (`u_resumen()`)
         if L['fam'] == 'U' and L.get('tabla') and L['tabla'] not in muerto and any(not b[5] for b in bats):
             if L['tabla'] not in por_tabla:
@@ -2533,8 +2671,7 @@ def correr(aplicar=False):
                 time.sleep(0.3)
             u_resumen(por_tabla[L['tabla']], bats)
         # 🏟️ LO QUE CAMBIÓ EL STAFF DE SU SERVIDOR (Dlx, 16/11/2026: «todo»; `aplicar_cambios()`): sobre lo leído, que queda
-        # aparte en `leidas` (y `df_leidos`), así deshacer un cambio devuelve lo que dice el canal
-        cs = (staff.get(lid) or []) if staff is not None else list(v.get('cambios') or [])
+        # aparte en `leidas` (y `df_leidos`), así deshacer un cambio devuelve lo que dice el canal (`cs`, de más arriba)
         leidas, df_leidos = bats, dfs
         if cs:
             bats, dfs = aplicar_cambios(lid, leidas, dfs, cs)
@@ -2656,8 +2793,14 @@ def correr(aplicar=False):
                    'Desde el 11/11/2026: `temps` [{t, c, n, msg, p, ult, desde}] (cada campeón que anunció su servidor: '
                    'cierra esa temporada), `tn` (el número de la temporada que juega, si lo dice), `cerrada` {t} (sus '
                    'canales ya no están) y, arriba, `nuevas` (las ligas que el bot encontró solo: `fam` vacío hasta que '
-                   'un lector entienda sus veredictos).',
+                   'un lector entienda sus veredictos). Desde el 20/11/2026, `alarmas` {liga: {que, desde, n, c}}: la '
+                   'liga que no cierra sus batallas (`cero`) o cierra mucho menos que las de su lector (`bajo`), ya '
+                   'avisada a Logs.',
          't': ahora_s, 'ligas': out}
+    # 🔕 LA LIGA QUE NO CIERRA (punto 43 de la auditoría del 19/11/2026): a Logs una vez, con lo que cerraría otro lector
+    # sobre lo que se leyó hoy de sus veredictos (`avisar_alarmas()`)
+    d['alarmas'] = avisar_alarmas(d, viejo0.get('alarmas'), ahora, decis,
+                                  {lid: por_canal.get(c) or [] for lid, c in ver_de.items()}, aplicar)
     # 🆕 las ligas que se encontraron solas: las que todavía no se leen también, así no se vuelven a anunciar
     if ligas_nuevas:
         d['nuevas'] = ligas_nuevas
@@ -2718,6 +2861,225 @@ def _avisar_novedades(nuevas, viejas, campeones_, mapa=None):
         return avisar.mandar('🏟️ Las ligas: lo nuevo', lineas[:12])
     except Exception:                                    # noqa: BLE001
         return False
+
+
+# ── 🔕 LA LIGA QUE NO CIERRA NADA ───────────────────────────────────────────────────────────────────────────────────
+# Auditoría de los lectores del 19/11/2026, punto 43. FMS World Series (DDF) leyó 26 batallas del 13/10 al 26/10 y no
+# cerró NINGUNA —con el mismo lector y el mismo host que FMS Perú, que cerró 35 de 40—, y nada avisó: una liga sin
+# resultados no sale en la página (`para_web()` la salta) ni llega a ✅ Decidir (`terminadas()` pide su última batalla
+# con resultado). Cuando se vio, DDF ya había borrado el canal (01/11): esas 26 batallas, los duelos de unas 17
+# personas, no se recuperan. El aviso sirve para lo que venga, y por eso tiene que llegar a los días, no al mes.
+
+#: cuánto se le da a una batalla para cerrar antes de contarla: el veredicto llega a las horas, y lo que se cierra tarde
+#: no se cerró solo (medido en la auditoría: de 35 cierres de más de 3 días, ninguno sin un cambio de código)
+ALARMA_DIAS = 3
+#: 🔕 cuántas batallas de más de `ALARMA_DIAS` sin NINGÚN cierre en la temporada que se juega hacen sonar el aviso. Con
+#: 1 o 2 puede ser la primera fecha que todavía no se votó
+ALARMA_MIN = 3
+#: 📉 y la que cierra poco: con al menos tantas batallas de un lado y del otro, cerrar menos del `ALARMA_BAJO` de lo que
+#: cierran las demás de su familia (el mismo lector). Medido el 20/11/2026 con lo que va a ver el ciclo (ya con
+#: `repasar()`): FMH Carimex 21 de 36 (58 %) y FMH Tricolor 13 de 22 (59 %) contra el 79 y el 77 % de las otras FMH —el
+#: 73 y el 76 % de lo suyo— suenan; FMS Plaza (43 de 54, el 80 %, contra el 96 % de las otras del lector K —LKR, CEU y
+#: DDF—: el 83 %), no. FMH Under hoy ni se evalúa: Dlx cerró su temporada en ✅ Decidir el 19/10 (con sus números
+#: cerraría el 96 % de su familia). Con 0,75 Tricolor quedaba afuera, y es uno de los dos casos de la auditoría.
+#: (Revisión del 20/11/2026: decía «FMS Plaza 78 %», «las otras de LKR» y «FMH Under, el 92 %».) ⚠️ El mínimo de 10 de
+#: cada lado importa: Dimension Word Series 26 (DDF, lector K) cierra 2 de 3, y con un mínimo de 3 sonaría
+ALARMA_BAJO_MIN, ALARMA_BAJO = 10, 0.8
+#: y deja de estar avisada —puede volver a sonar— cuando vuelve a cerrar como su familia, o cuando arranca otra
+#: temporada. Más arriba que `ALARMA_BAJO` a propósito: una liga en el borde sonaría cada vez que lo cruza. FMH
+#: Carimex pasó del 80,2 al 79,8 % de su familia en 16 horas (21/10), y FMH Tricolor cruzó el 80 % cuatro veces del
+#: 29/10 al 11/11
+ALARMA_VUELVE = 0.9
+
+
+def cierres_por_liga(d, fams, ahora=None, decis=None):
+    """📊 Cuánto cierra cada liga: `{lid: {fam, desde, tras, n, c, cerradas, rn, rc}}`. `n` y `c`: las batallas de más de
+    `ALARMA_DIAS` de la temporada que se juega y cuántas de ésas cerraron; `cerradas`, las de toda esa temporada (una
+    de ayer que ya cerró dice que el lector la entiende). `rn` y `rc`: lo mismo con TODAS las batallas de las demás ligas
+    de su familia —también las de temporadas terminadas y canales borrados: FMS Perú cerró 35 de 40 y es la vara de
+    World Series—. Una liga sin temporada abierta (cerró, o se le borraron los canales) no está: no hay qué avisar.
+    `d`: `datos/ligas.json`; `fams`: `{lid: familia}`."""
+    ahora = ahora or dt.datetime.now(dt.timezone.utc)
+    corte = (ahora - dt.timedelta(days=ALARMA_DIAS)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    ligas = (d or {}).get('ligas') or {}
+    ref, out = {}, {}
+    for lid, x in ligas.items():
+        fam = (fams or {}).get(lid)
+        if not fam:
+            continue
+        bs = [b for b in x.get('batallas') or [] if b[1] and b[1] <= corte]
+        ref[lid] = (fam, len(bs), sum(1 for b in bs if b[5]))
+        ts = temporadas(x.get('batallas') or [], cierres_de(lid, x, decis), x.get('df'))
+        ab = ts[-1] if ts and not ts[-1]['hasta'] else None
+        if not ab:
+            continue
+        vs = [b for b in ab['bats'] if b[1] <= corte]
+        # `tras`: cuándo cerró la temporada anterior. Lo avisado es de ésta si arrancó después, aunque su primera
+        # batalla ya no sea la misma (un título que `repasar()` saca, una que borra el staff)
+        out[lid] = {'fam': fam, 'desde': ab['desde'], 'tras': ts[-2]['hasta'] if len(ts) > 1 else '', 'n': len(vs),
+                    'c': sum(1 for b in vs if b[5]), 'cerradas': sum(1 for b in ab['bats'] if b[5])}
+    for lid, e in out.items():
+        e['rn'] = sum(n for k, (f, n, _c) in ref.items() if f == e['fam'] and k != lid)
+        e['rc'] = sum(c for k, (f, _n, c) in ref.items() if f == e['fam'] and k != lid)
+    return out
+
+
+def que_falla(e):
+    """`'cero'` (`ALARMA_MIN` batallas viejas y ningún cierre), `'bajo'` (cierra menos de `ALARMA_BAJO` que su familia)
+    o `''`. Ver `cierres_por_liga()`."""
+    if e['n'] >= ALARMA_MIN and not e['cerradas']:
+        return 'cero'
+    if e['n'] >= ALARMA_BAJO_MIN and e['rn'] >= ALARMA_BAJO_MIN and e['rc'] and \
+            e['c'] / e['n'] < ALARMA_BAJO * e['rc'] / e['rn']:
+        return 'bajo'
+    return ''
+
+
+def _sana(e):
+    """Cierra como su familia otra vez (`ALARMA_VUELVE`), o —si no hay con quién compararla— cierra algo."""
+    if not e['n'] or not e['cerradas']:
+        return False
+    if e['rn'] < ALARMA_BAJO_MIN or not e['rc']:
+        return True
+    return e['c'] / e['n'] >= ALARMA_VUELVE * e['rc'] / e['rn']
+
+
+def alarmas(estado, viejas):
+    """🔕 Qué avisar y qué queda avisado: `([lid nuevos], {lid: memoria})`. `estado`: `cierres_por_liga()`; `viejas`:
+    lo ya avisado (`alarmas` de `datos/ligas.json`, que sobrevive al runner como `faltan`).
+
+    ⚠️ UNA VEZ POR LIGA Y POR TEMPORADA. Una liga avisada no vuelve a sonar aunque siga sin cerrar —World Series sonaría
+    cada hora hasta que DDF borrara la liga— ni cuando pasa de no cerrar nada a cerrar poco: es el mismo problema. Se
+    olvida cuando vuelve a cerrar como su familia (`_sana()`), cuando arranca otra temporada o cuando ya no tiene una
+    abierta; ahí, si vuelve a fallar, vuelve a sonar."""
+    nuevos, mem = [], {}
+    for lid, e in sorted(estado.items()):
+        v = (viejas or {}).get(lid)
+        if v and str(v.get('desde') or '') > e.get('tras', '') and not _sana(e):
+            mem[lid] = v
+            continue
+        q = que_falla(e)
+        if q:
+            nuevos.append(lid)
+            mem[lid] = {'que': q, 'desde': e['desde'], 'n': e['n'], 'c': e['c']}
+    return nuevos, mem
+
+
+def _pct(c, n):
+    return '%d %%' % round(100.0 * c / n) if n else '—'
+
+
+def linea_alarma(lid, L, e, msgs=None):
+    """🔕 El renglón de Logs de una liga que no cierra, con lo que `elegir_lector()` dice de los mensajes que se leyeron
+    hoy de sus veredictos. ⚠️ SE INFORMA, NO SE CAMBIA: el que más cierra no siempre lee bien. En las ligas de FFS el
+    lector K cerraba más que el FF (81 contra 78 en Argentina) adivinando por los números, con 5 a 7 ganadores
+    equivocados por liga, y en FMS Ceuta leía 16 de 53 y ponía a LAST arriba, cuando el campeón invicto fue Trot (ver
+    `esperan()`). Cambiarlo es de quien mira las batallas."""
+    fam = L.get('fam') or e['fam']
+    if que_falla(e) == 'cero':
+        ln = ['🔕 **%s** (%s) · %d batallas desde el %s y ninguna cerrada: el lector %s no entiende su cierre, o la liga no '
+              'publica sus resultados' % (L.get('n') or lid, L.get('sv') or '', e['n'], _corto(e['desde']), fam)]
+    else:
+        ln = ['📉 **%s** (%s) · cierra %d de %d (%s); las demás del lector %s, %d de %d (%s)' % (
+            L.get('n') or lid, L.get('sv') or '', e['c'], e['n'], _pct(e['c'], e['n']), fam, e['rc'], e['rn'],
+            _pct(e['rc'], e['rn']))]
+    ms = msgs or []
+    if not ms:
+        ln.append('   🧪 hoy no leí ningún mensaje de sus veredictos: no hay con qué probar otro lector')
+        return ln
+    # 🔴 LOS CONTEOS, NO EL CORTE DE `elegir_lector()` (revisión del 20/11/2026). Ése devuelve '' si nadie llega a
+    # `NUEVA_MIN`, y entonces el renglón decía «ningún otro lector cierra más (D1 1 · FD 1 · K 1)» con World Series en 0;
+    # y en un empate nombraba uno solo, el primero del dict, al azar. Ahora: los que cierran más que el suyo, todos los
+    # que empatan arriba, y si es menos que `NUEVA_MIN`, que es muy poco para saber
+    n, _mejor = elegir_lector(ms, fam)
+    suyo = n.get(fam, 0)
+    arriba = max([v for k, v in n.items() if k != fam] or [0])
+    otros = sorted(k for k, v in n.items() if k != fam and v == arriba and v > suyo)
+    cuenta = ' · '.join('%s %d' % (k, v) for k, v in sorted(n.items(), key=lambda kv: (-kv[1], kv[0])) if v)
+    if otros:
+        quienes = otros[0] if len(otros) == 1 else ', '.join(otros[:-1]) + ' y ' + otros[-1]
+        dice = ('el lector %s cerraría' if len(otros) == 1 else 'los lectores %s cerrarían') % quienes
+        el_suyo = ('%d' % suyo) if fam in n else '(%s) no se prueba así' % fam
+        if arriba < NUEVA_MIN:
+            ln.append('   🧪 en los %d mensajes que leí hoy, %s %d y el suyo %s (%s): es muy poco para saber' % (
+                len(ms), dice, arriba, el_suyo, cuenta))
+        else:
+            ln.append('   🧪 en los %d mensajes que leí hoy, %s %d y el suyo %s (%s). **No lo cambio solo**: con FFS y FMS '
+                      'Ceuta el que más cerraba ponía ganadores equivocados. Míralo antes de pasarla a %s' % (
+                          len(ms), dice, arriba, el_suyo, cuenta, otros[0] if len(otros) == 1 else 'uno de ésos'))
+    else:
+        ln.append('   🧪 en los %d mensajes que leí hoy ningún otro lector cierra más%s' % (
+            len(ms), (' (%s)' % cuenta) if cuenta else ': ninguno cierra nada'))
+    return ln
+
+
+def _corto(t):
+    """«2026-10-13T23:43:06Z» → «13/10»."""
+    return '%s/%s' % (t[8:10], t[5:7]) if len(t or '') >= 10 else '—'
+
+
+#: 📮 lo que entra en un aviso de Logs: los renglones que se cortaban antes (24) y menos que lo que `avisar.mandar()`
+#: deja sin recortar (4000 caracteres)
+ALARMA_RENGLONES, ALARMA_CARACTERES = 24, 3800
+
+
+def _avisar_alarmas(bloques, mandar=None):
+    """📮 `bloques`: `[(lid, renglones)]`. En tandas que entran enteras en un aviso, con el título según cuántas son;
+    devuelve las ligas cuyo aviso salió.
+
+    🔴 SE ANOTABAN TODAS AUNQUE SE CORTARAN (revisión del 20/11/2026): se mandaba `lineas[:24]` —12 ligas— y
+    `avisar.mandar()` recorta a los 4000 caracteres, pero todas las nuevas quedaban avisadas: una liga cortada no se
+    avisaba nunca, contra «se anota sólo si salió». Y el título decía «una no cierra» con tres (la primera corrida lista
+    World Series, Carimex y Tricolor). `mandar(titulo, renglones)`: el self-check; si no, `avisar.mandar()`."""
+    if mandar is None:
+        try:
+            import avisar
+            mandar = avisar.mandar
+        except Exception:                                # noqa: BLE001
+            return set()
+    salieron, tanda = set(), []
+
+    def _enviar(t):
+        if not t:
+            return
+        titulo = ('🏟️ Las ligas: una no cierra sus batallas' if len(t) == 1
+                  else '🏟️ Las ligas: %d no cierran sus batallas' % len(t))
+        try:
+            ok_ = mandar(titulo, [x for _lid, ls in t for x in ls])
+        except Exception:                                # noqa: BLE001
+            ok_ = False
+        if ok_:
+            salieron.update(lid for lid, _ls in t)
+    for lid, ls in bloques or []:
+        nueva = tanda + [(lid, ls)]
+        if tanda and (sum(len(x) for _l, x in nueva) > ALARMA_RENGLONES
+                      or sum(len(r) + 1 for _l, x in nueva for r in x) > ALARMA_CARACTERES):
+            _enviar(tanda)
+            nueva = [(lid, ls)]
+        tanda = nueva
+    _enviar(tanda)
+    return salieron
+
+
+def avisar_alarmas(d, viejas, ahora=None, decis=None, msgs_de=None, aplicar=False, ligas=None, mandar=None):
+    """🔕 La liga que no cierra, a Logs (con `aplicar`), y lo que queda avisado: `alarmas` de `datos/ligas.json`. `d`: lo
+    que se va a guardar; `msgs_de`: `{lid: los mensajes que se leyeron hoy de sus veredictos}`, para `linea_alarma()`.
+
+    ⚠️ SE ANOTA COMO AVISADA SÓLO SI SALIÓ. Si Discord no tomó el mensaje se vuelve a probar en la corrida siguiente:
+    anotarla igual sería callarla para siempre, que es lo que este aviso viene a arreglar."""
+    ligas = LIGAS if ligas is None else ligas
+    estado = cierres_por_liga(d, {k: x.get('fam') for k, x in ligas.items()}, ahora, decis)
+    nuevos, mem = alarmas(estado, viejas)
+    for lid in sorted(mem):
+        e = estado[lid]
+        print('   %s %-24s %d de %d cerradas (%s)%s' % ('🔕' if lid in nuevos else '·', ligas[lid]['n'], e['c'], e['n'],
+                                                     mem[lid]['que'], '' if lid in nuevos else ' · ya avisado'))
+    bloques = [(lid, linea_alarma(lid, ligas[lid], estado[lid], (msgs_de or {}).get(lid))) for lid in nuevos]
+    if aplicar and nuevos:
+        # ⚠️ sólo las que salieron (`_avisar_alarmas()` manda en tandas); las demás se prueban en la corrida siguiente
+        salio = _avisar_alarmas(bloques, mandar)
+        mem = {k: x for k, x in mem.items() if k not in nuevos or k in salio}
+    return mem
 
 
 def por_servidor(ruta=None):
@@ -2982,6 +3344,9 @@ def _hitos_de(bats, r, base):
     st, invictos, dias = {}, set(), []
     for b in bats:
         a, bb, g = rc(b[3]), rc(b[4]), rc(b[5])
+        # 🪞 la de alguien contra sí mismo no suma, como en `tabla()`: la punta tiene que ser la de la tabla que se ve
+        if contra_si(b[0], b[1], b[3], b[4], a, bb):
+            continue
         pg, pp = PUNTOS[b[6]]
         for lado, nom in (('a', a), ('b', bb)):
             if lado in (b[7] if len(b) > 7 else ''):
@@ -3333,9 +3698,12 @@ def para_kv(web):
     return {'lista': lista}
 
 
-def duelos(desde=None, ruta=None, ps=None):
+def duelos(desde=None, ruta=None, ps=None, r=None):
     """Para `rankings.agregar()`: `[(instante, a, b, ganador)]` de todas las ligas, con resultado y desde `desde`. Con
-    el nombre de ESE servidor (`por_servidor()`): el «FORCE» de Urban es ForceGP y cuenta en sus duelos."""
+    el nombre de ESE servidor (`por_servidor()`): el «FORCE» de Urban es ForceGP y cuenta en sus duelos.
+    `r`: nombre → el de la Lista (`rankings.duelos_de_ligas()` le pasa el del motor). Con él, la batalla cuyas dos
+    puntas dan la misma persona no es un duelo (`contra_si()`): «CRIZJ vs PIPAS» (FMS Perú, 13/10) le daba a CrisZJ
+    dos jugados y uno ganado contra sí mismo."""
     out = []
     ps = por_servidor() if ps is None else ps
     # 🤝 las ligas de un servidor que no suma no cuentan como duelos (`bot/tiers.py`: «el Tier 2 no suma»; desde el
@@ -3350,6 +3718,7 @@ def duelos(desde=None, ruta=None, ps=None):
             continue
         sv_m = ps.get(x.get('sv')) or {}
         de = lambda n: sv_m.get(clave(n)) or n           # noqa: E731
+        fin = (lambda n: r(de(n))) if r else de          # noqa: E731
         for _id, t, _j, a, b, gana, como, _ex in x.get('batallas') or []:
             if not gana or (desde and t < desde):
                 continue
@@ -3357,7 +3726,11 @@ def duelos(desde=None, ruta=None, ps=None):
                 ti = dt.datetime.fromisoformat(t.replace('Z', '+00:00'))
             except ValueError:
                 continue
-            out.append((ti, de(a), de(b), de(gana)))
+            pa, pb = fin(a), fin(b)
+            # 🪞 nadie pelea contra sí mismo: con un AKA de más, ese duelo no es de nadie (`contra_si()`)
+            if contra_si(_id, t, a, b, pa, pb):
+                continue
+            out.append((ti, pa, pb, fin(gana)))
     return out
 
 
@@ -3368,7 +3741,8 @@ def _self_check():
     def ok(c, q, extra=''):
         nonlocal mal
         mal += not c
-        print('   %s %s%s' % ('✅' if c else '🔴', q, ('  ' + extra) if extra and not c else ''))
+        # `str()`: varios pasan la lista que dio, y un caso del contrato que fallaba tiraba un TypeError en vez del rojo
+        print('   %s %s%s' % ('✅' if c else '🔴', q, ('  ' + str(extra)) if extra and not c else ''))
 
     def ms(*textos):
         return [{'id': str(1000 + i), 't': '2026-10-0%dT20:00:00Z' % (1 + i % 9), 'content': x} for i, x in enumerate(textos)]
@@ -3422,6 +3796,65 @@ def _self_check():
     ok(t[0][0] == 'SOL' and t[0][1:] == [2, 2, 5], 'la tabla: directa 3, réplica 2 y 1', str(t))
     ok(lados('# <:FMH_UNDER:1> MTZ 🇲🇽 VS NEISMC 🇦🇷 (EXHIBICION)') is None and lados('# PTB TOTAL X3') is None,
        'una exhibición o un PTB TOTAL no abren una batalla')
+
+    # 🧹 PUNTO 42 DE LA AUDITORÍA DE LOS LECTORES (19/11/2026), con las filas guardadas de verdad (`datos/ligas.json`): de
+    # las 82 «Sin veredicto todavía» de la página, 4 títulos no eran batallas y 2 eran pendientes de un par que ya cerró
+    ok(lados('# <:FMH_Tricolor:1> MOCHI 🇨🇴 VS PROSU 🇨🇴 jornada 1 <:FMH_Tricolor:1>')[:2] == ('MOCHI', 'PROSU')
+       and lados('# CINEXFILO 🇻🇪 VS MAKMA 🇻🇪 - JORNADA 4')[:2] == ('CINEXFILO', 'MAKMA')
+       and lados('# EFE VS ORTIZ - RECUPERATIVA')[:2] == ('EFE', 'ORTIZ'),
+       'la jornada al final del título se va también sin raya («PROSU jornada 1», FMH Tricolor, 06/09); con raya, y la '
+       'recuperativa, como antes')
+    ok(no_es_batalla('SUMATORIA TOTAL DEL BNA', 'EIDP') and no_es_batalla('MC 1', 'MC 2') and no_es_batalla('MC1', 'MC2')
+       and not no_es_batalla('MC AREPA', 'TELMEX') and not no_es_batalla('LEYENDA.X5', 'SOUL B')
+       and not no_es_batalla('TOKIO', 'TOKIO 2') and not no_es_batalla('HN 56', 'MTZ'),
+       '«SUMATORIA TOTAL DEL BNA vs EIDP» (FMH Albiceleste, 29/08) y «MC 1 vs MC 2» (FDS Perú, jornada 5, 10/11) no son '
+       'batallas; un nombre con número de verdad, sí')
+    u = leer_liga('fds-peru', ms('# <:FDSPERU:1> MC 1 <:vs:2> MC 2 | Jornada 5 <:FDSPERU:1>\nTotal:\nMC 1: (40)\nMC 2: (38)',
+                                 '# <:FDSPERU:1> TELMEX <:vs:2> CINEXFILO | Jornada 3 <:FDSPERU:1>\n## Gana CINEXFILO'))
+    ok([x[3:7] for x in u] == [['TELMEX', 'CINEXFILO', 'CINEXFILO', 'directa']],
+       'la plantilla de FDS se lee y se deja afuera: la batalla de verdad que sigue, igual', str(u))
+    _bnc = [{'id': '1553440578547748988', 't': '2026-09-26T16:18:15Z', 'content': '# Mierdatax vs Mierplink'}]
+    ok(leer_liga('fmh-carimex', _bnc) == [] and len(leer_liga('fmh-carimex', [dict(_bnc[0], id='1')])) == 1,
+       '«Mierdatax vs Mierplink» (FMH Carimex, 26/09) va por su mensaje (`anular`), no por una regla')
+    tri = [['1546261125560270858', '2026-09-06T20:49:40Z', None, 'MOCHI', 'PROSU jornada 1', '', '', ''],
+           ['1559364406263939113', '2026-10-13T00:37:26Z', 4, 'JUPITER', 'MTZ', '', '', 'b'],
+           ['1559685231768764508', '2026-10-13T21:52:16Z', 4, 'BLOODY', 'PROSU', 'BLOODY', 'directa', ''],
+           ['1561187791872721068', '2026-10-18T01:22:55Z', 4, 'JUPITER', 'MTZ', 'JUPITER', 'directa', 'b']]
+    rt = repasar(tri)
+    ok([x[0] for x in rt] == ['1546261125560270858', '1559685231768764508', '1561187791872721068']
+       and rt[0][3:6] == ['MOCHI', 'PROSU', ''] and tri[0][4] == 'PROSU jornada 1',
+       'lo guardado con las reglas de hoy (FMH Tricolor): «PROSU jornada 1» pasa a PROSU y sigue pendiente, y el Jupiter vs '
+       'MTZ pendiente del 13/10 se va porque cerró el 18/10, en la misma jornada; lo de entrada no se toca', str(rt))
+    alb = [['1543042429547057184', '2026-08-28T23:39:43Z', None, 'EIDP', 'BNA', '', '', ''],
+           ['1543067862237974548', '2026-08-29T01:20:47Z', None, 'SUMATORIA TOTAL DEL BNA', 'EIDP', '', '', '']]
+    fds = [['1569563665345019948', '2026-11-10T04:05:38Z', 3, 'TELMEX', 'CINEXFILO', 'CINEXFILO', 'directa', ''],
+           ['1569678234612801619', '2026-11-10T11:40:54Z', 5, 'MC 1', 'MC 2', '', '', '']]
+    ok([x[0] for x in repasar(alb)] == ['1543042429547057184'] and [x[0] for x in repasar(fds)] == ['1569563665345019948'],
+       'lo guardado que no es una batalla se va: la SUMATORIA (EIDP vs BNA sigue pendiente: no se lee como su cierre) y la '
+       'plantilla de FDS')
+    pla = [['1563275766467141643', '2026-10-23T19:39:46Z', None, 'MASINO', 'LVEL', '', '', ''],
+           ['1563989380857598105', '2026-10-25T18:55:25Z', None, 'MASINO', 'LVEL', 'MASINO', 'directa', '']]
+    ok([x[0] for x in repasar(pla)] == ['1563989380857598105']
+       and len(repasar(pla, [{'id': 1, 'tipo': 'ganador', 'dato': {'bat': '1563275766467141643', 'gana': 'LVEL'}}])) == 2,
+       'Masino vs Lvel (FMS Plaza, 23/10 y 25/10): la pendiente se va; si el staff de la liga la nombró, se queda')
+    # y lo que NO se saca: GUTI no es GUTY (dos cuentas), otra jornada es una revancha, la pendiente que va después de una
+    # cerrada puede cerrar todavía (FMS Ceuta, Last vs Marcos), y pasados los 21 días puede ser otra temporada.
+    # ⚠️ La GUTY vs TOKIO cerrada y las de ANA y BETO son de ejemplo: no son de nadie
+    gut = [['1543775380148846633', '2026-08-31T00:12:12Z', None, 'GUTI', 'TOKIO', '', '', ''],
+           ['1547000000000000000', '2026-09-08T20:00:00Z', None, 'GUTY', 'TOKIO', 'GUTY', 'directa', '']]
+    ceu = [['1562560267026698243', '2026-10-21T20:16:38Z', None, 'MARCOS', 'LAST', 'MARCOS', 'replica', ''],
+           ['1565402894189207644', '2026-10-29T16:32:13Z', None, 'LAST', 'MARCOS', '', '', '']]
+    rev = [['1', '2026-10-09T20:00:00Z', 2, 'ANA', 'BETO', '', '', ''], ['2', '2026-10-16T20:00:00Z', 4, 'ANA', 'BETO', 'ANA', 'directa', '']]
+    lej = [['1', '2026-09-01T20:00:00Z', None, 'ANA', 'BETO', '', '', ''], ['2', '2026-10-01T20:00:00Z', None, 'BETO', 'ANA', 'ANA', 'directa', '']]
+    # 🔴 y la pendiente que tiene OTRA PENDIENTE del mismo par después (revisión del 20/11/2026): sólo la saca una CERRADA.
+    # ADRIAGNER vs TOKIO (FMS World Series, jornada 2), las dos filas de verdad de datos/ligas.json, las dos sin ganador:
+    # sin pedir que la de después esté cerrada (`not x[5]`), la del 19/10 se perdía y nada se ponía rojo
+    wse = [['1561878838181629982', '2026-10-19T23:08:53Z', 2, 'ADRIAGNER', 'TOKIO', '', '', ''],
+           ['1562828337028665354', '2026-10-22T14:01:51Z', 2, 'ADRIAGNER', 'TOKIO', '', '', '']]
+    ok(all(len(repasar(x)) == 2 for x in (gut, ceu, rev, lej, wse)),
+       'no se saca: GUTI pendiente con GUTY cerrada (dos cuentas), otra jornada, la pendiente de después, la de 30 días '
+       'antes y la que tiene otra pendiente después (ADRIAGNER vs TOKIO, World Series, 19/10 y 22/10)',
+       str([len(repasar(x)) for x in (gut, ceu, rev, lej, wse)]))
 
     # 🔱 FRZ, la FZ LEAGUE: cada jornada cerrada en un mensaje, sólo la temporada más nueva
     fz = leer_liga('fzl', [
@@ -3708,10 +4141,253 @@ def _self_check():
     # «nada confirmado» dejaba de dar vacío y el self-check se ponía rojo sin que nada estuviera mal
     ok(campeones_hitos(dfin, d={})[0]['que'] == 'campeon' and campeones_hitos({}, d={}) == [],
        'el campeón confirmado también se publica')
+    _self_check_contra_si(ok)
     _self_check_pagina(ok)
     _self_check_temporadas(ok)
+    _self_check_alarma(ok)
     print('\n  %s\n' % ('todo ok' if not mal else '🔴 %d problema(s)' % mal))
     return 1 if mal else 0
+
+
+def _self_check_alarma(ok):
+    """🔕 La liga que no cierra (punto 43 de la auditoría del 19/11/2026), con las filas guardadas de verdad: las
+    primeras de FMS World Series y los números de cada liga en la historia de `datos/ligas.json`."""
+    utc = dt.timezone.utc
+
+    def filas(pre, n, cerradas, dia0, dias=5):
+        """`n` batallas de relleno, `cerradas` con ganador: los conteos de una liga de verdad sin copiar sus nombres."""
+        return [['%s%d' % (pre, i), '2026-%s-%02dT20:00:00Z' % (dia0[:2], int(dia0[3:]) + i % dias), 1, 'A%d' % i,
+                 'B%d' % i, 'A%d' % i if i < cerradas else '', 'directa' if i < cerradas else '', ''] for i in range(n)]
+
+    # las cuatro primeras de FMS World Series (DDF, D2), como están guardadas: ninguna cerró nunca
+    ws = [['1559713123630456983', '2026-10-13T23:43:06Z', 1, 'SNAKE', 'MATTHIAS', '', '', ''],
+          ['1559717712996081685', '2026-10-14T00:01:20Z', 1, 'LEONAR T', 'ISMEL', '', '', ''],
+          ['1560069385735897261', '2026-10-14T23:18:46Z', 1, 'LEONAR T', 'ADRIAGNER', '', '', ''],
+          ['1560074292903940108', '2026-10-14T23:38:16Z', 1, 'CÁLIZ', 'MAJIZTRAL', '', '', '']]
+    peru = filas('p', 40, 35, '10-06')                      # FMS Perú, el mismo lector y el mismo host: 35 de 40
+    lg = {'fms-world-series': {'n': 'FMS World Series', 'sv': 'DDF', 'fam': 'D2'},
+          'fms-peru': {'n': 'FMS Perú', 'sv': 'DDF', 'fam': 'D2'}}
+    fams = {k: x['fam'] for k, x in lg.items()}
+    # ⚠️ con su `cerrada` de verdad (revisión del 20/11/2026: datos/ligas.json la tiene desde el 12/11, y el caso de antes
+    # no): la familia cuenta también las temporadas cerradas y los canales borrados, y FMS Perú sigue siendo la vara
+    d = {'ligas': {'fms-world-series': {'batallas': ws},
+                   'fms-peru': {'batallas': peru, 'cerrada': {'t': '2026-11-12T01:59:01Z', 'fuente': 'canales'}}}}
+    a1 = dt.datetime(2026, 10, 17, 20, tzinfo=utc)
+    a2 = dt.datetime(2026, 10, 17, 23, 30, tzinfo=utc)
+    e1, e2 = cierres_por_liga(d, fams, a1, {}), cierres_por_liga(d, fams, a2, {})
+    n1, m1 = alarmas(e1, {})
+    n2, m2 = alarmas(e2, m1)
+    e3 = cierres_por_liga(d, fams, dt.datetime(2026, 11, 20, tzinfo=utc), {})
+    n3, m3 = alarmas(e3, m2)
+    ok(n1 == [] and n2 == ['fms-world-series'] and m2['fms-world-series']['que'] == 'cero' and n3 == []
+       and m3 == m2 and (e2['fms-world-series']['rc'], e2['fms-world-series']['rn']) == (35, 40)
+       and (e3['fms-world-series']['rc'], e3['fms-world-series']['rn']) == (35, 40) and 'fms-peru' not in e3,
+       'FMS World Series (DDF): suena el 17/10 a la noche, cuando ya hay 3 batallas de más de 3 días sin ningún cierre '
+       '(a la tarde eran 2: la primera fecha todavía se podía estar votando), y no vuelve a sonar: el 20/11 sigue avisada',
+       [n1, n2, n3, e2])
+    # una que cerró ayer dice que el lector la entiende, aunque las viejas sigan pendientes
+    d_ayer = {'ligas': {'x': {'batallas': ws[:3] + [['9', '2026-10-17T02:00:00Z', 1, 'C', 'D', 'C', 'directa', '']]}}}
+    ok(que_falla(cierres_por_liga(d_ayer, {'x': 'D2'}, a2, {})['x']) == '',
+       'una batalla que cerró ayer saca a la liga de «ninguna cerrada»: el lector entiende su cierre')
+    # 🔁 y una liga que cerró su temporada no avisa; si arranca otra y tampoco cierra, vuelve a sonar
+    d_cer = {'ligas': {'fms-world-series': {'batallas': ws, 'cerrada': {'t': '2026-11-01T12:00:00Z', 'fuente': 'canales'}},
+                       'fms-peru': {'batallas': peru}}}
+    e_cer = cierres_por_liga(d_cer, fams, dt.datetime(2026, 11, 2, tzinfo=utc), {})
+    nueva = [[str(5000 + i), '2026-11-0%dT20:00:00Z' % (2 + i), 1, 'E%d' % i, 'F%d' % i, '', '', ''] for i in range(3)]
+    d_nv = {'ligas': {'fms-world-series': dict(d_cer['ligas']['fms-world-series'], batallas=ws + nueva),
+                      'fms-peru': {'batallas': peru}}}
+    n_nv, _m = alarmas(cierres_por_liga(d_nv, fams, dt.datetime(2026, 11, 9, tzinfo=utc), {}), m2)
+    ok('fms-world-series' not in e_cer and alarmas(e_cer, m2) == ([], {}) and n_nv == ['fms-world-series'],
+       'una liga sin temporada abierta (DDF borró sus canales) no avisa y se olvida; la temporada que arranca después, '
+       'si tampoco cierra, vuelve a sonar', [e_cer, n_nv])
+    # y si su primera batalla se va (un título que `repasar()` saca, como la SUMATORIA del punto 42, o una que borra el
+    # staff), sigue siendo la misma temporada y no vuelve a sonar
+    d_sin1 = {'ligas': {'fms-world-series': {'batallas': ws[1:] + nueva}, 'fms-peru': {'batallas': peru}}}
+    e_sin1 = cierres_por_liga(d_sin1, fams, dt.datetime(2026, 11, 20, tzinfo=utc), {})
+    ok(e_sin1['fms-world-series']['desde'] != m2['fms-world-series']['desde'] and alarmas(e_sin1, m2)[0] == [],
+       'lo avisado es de la temporada, no de su primera batalla: si ésa se va, World Series no vuelve a sonar', e_sin1)
+
+    # 📉 LAS QUE CIERRAN POCO, con los números del 20/11/2026 que va a ver el ciclo (ya con `repasar()`, punto 42): FMH
+    # Carimex 21 de 36 y FMH Tricolor 13 de 22 contra las otras FMH; FMH Under (16 de 22, el 96 % de su familia) está en
+    # la media —hoy ni se evalúa: Dlx cerró su temporada el 19/10—, y FMS Plaza (LKR, 43 de 54, el 80 %, contra el 96 %
+    # de las otras del lector K) cierra menos pero no tanto. ⚠️ Y el mínimo de 10 de cada lado (revisión del 20/11/2026):
+    # Dimension Word Series 26 (DDF, lector K) cierra 2 de 3; con un mínimo de 3 sonaría, y nada se ponía rojo (las
+    # otras del lector K van en 92 y 89 para que, con ésta, den las 95 y 91 de verdad)
+    u = {'fmh-albiceleste': (23, 21), 'fmh-andes': (23, 23), 'fmh-carimex': (36, 21), 'fmh-tricolor': (22, 13),
+         'fmh-under': (22, 16), 'fmh-espana': (46, 35), 'lkr-fms-plaza': (54, 43), 'lkr-otras': (92, 89),
+         'ddf-dimension-word-series-26': (3, 2)}
+    d_u = {'ligas': {k: {'batallas': filas(k[4:7], n, c, '10-01', 25)} for k, (n, c) in u.items()}}
+    f_u = {k: 'K' if k.startswith(('lkr', 'ddf')) else 'U' for k in u}
+    e_u = cierres_por_liga(d_u, f_u, dt.datetime(2026, 11, 20, tzinfo=utc), {})
+    ok({k for k, e in e_u.items() if que_falla(e)} == {'fmh-carimex', 'fmh-tricolor'}
+       and (e_u['fmh-carimex']['rc'], e_u['fmh-carimex']['rn']) == (108, 136)
+       and (e_u['ddf-dimension-word-series-26']['c'], e_u['ddf-dimension-word-series-26']['n']) == (2, 3),
+       'cierra muy por debajo de su familia: FMH Carimex (21 de 36 contra 108 de 136) y FMH Tricolor (13 de 22 contra '
+       '116 de 150); FMH Under, FMS Plaza y Dimension Word Series 26 (2 de 3: muy pocas para comparar), no',
+       {k: (e['c'], e['n'], e['rc'], e['rn']) for k, e in e_u.items()})
+    # ⏸️ el borde, en la historia de `datos/ligas.json`: Carimex sonó el 13/10 (14 de 29 contra 50 de 79, el 76 % de su
+    # familia), el 21/10 a la 01:58 subió al 80,2 % (20 de 36 contra 70 de 101) y a las 17:28 bajó al 79,8 % (contra 71
+    # de 102). Sin el margen de `ALARMA_VUELVE` habría sonado otra vez a las 16 horas
+    def e_(c, n, rc, rn, desde='2026-08-28T01:13:17Z'):
+        return {'fam': 'U', 'desde': desde, 'n': n, 'c': c, 'cerradas': c, 'rn': rn, 'rc': rc}
+    h1, mh = alarmas({'fmh-carimex': e_(14, 29, 50, 79)}, {})
+    h2, mh = alarmas({'fmh-carimex': e_(20, 36, 70, 101)}, mh)
+    h3, mh = alarmas({'fmh-carimex': e_(20, 36, 71, 102)}, mh)
+    h4, mh2 = alarmas({'fmh-carimex': e_(33, 37, 108, 138)}, mh)
+    h5, _mh = alarmas({'fmh-carimex': e_(21, 36, 108, 136)}, mh2)
+    ok((h1, h2, h3) == (['fmh-carimex'], [], []) and h4 == [] and mh2 == {} and h5 == ['fmh-carimex'],
+       'FMH Carimex suena una vez el 13/10 y no otra el 21/10 por cruzar el borde; si vuelve a cerrar como las demás FMH '
+       'se olvida, y si vuelve a caer, suena', [h1, h2, h3, h4, mh2, h5])
+
+    # 🧪 qué lector cerraría más, sobre los mensajes de hoy: se informa y no se cambia
+    km = [{'id': str(3000 + i), 't': '2026-11-0%dT20:00:00Z' % (1 + i), 'content': x} for i, x in
+          enumerate(['# ANA vs BETO', 'ANA 28 - BETO 25', 'GANADOR ANA', '# CARLA vs DANI', 'GANADOR DANI'])]
+    L_ws = dict(lg['fms-world-series'])
+    ln = linea_alarma('fms-world-series', L_ws, e2['fms-world-series'], km)
+    ln0 = linea_alarma('fms-world-series', L_ws, e2['fms-world-series'], [])
+    um = [{'id': '1', 't': '2026-10-02T20:00:00Z', 'content': '# ZIGNOS 🇩🇴 VS BENJIXO 🇺🇾'},
+          {'id': '2', 't': '2026-10-02T21:00:00Z', 'content': '**ZIGNOS 🇩🇴 GANA DIRECTO, POR 9.5 PTS! +3**'}]
+    ln_u = linea_alarma('fmh-carimex', {'n': 'FMH Carimex', 'sv': 'URBF', 'fam': 'U'}, e_u['fmh-carimex'], um)
+    # 🔴 (revisión del 20/11/2026) con UN mensaje de formato K, World Series (D2, 0) da D1 1 · FD 1 · K 1: antes decía
+    # «ningún otro lector cierra más», porque `elegir_lector()` no elige nada debajo de `NUEVA_MIN`; y en el empate de
+    # arriba nombraba sólo a D1, el primero del dict. Ahora los nombra a todos, y con 1 dice que es muy poco
+    ln1 = linea_alarma('fms-world-series', L_ws, e2['fms-world-series'], km[:3])
+    ok(ln[0].startswith('🔕 **FMS World Series** (DDF) · 3 batallas desde el 13/10 y ninguna cerrada')
+       and 'los lectores D1, FD y K cerrarían 2 y el suyo 0 (D1 2 · FD 2 · K 2)' in ln[1] and 'No lo cambio solo' in ln[1]
+       and 'pasarla a uno de ésos' in ln[1] and L_ws['fam'] == 'D2'
+       and 'los lectores D1, FD y K cerrarían 1 y el suyo 0 (D1 1 · FD 1 · K 1): es muy poco para saber' in ln1[1]
+       and 'no hay con qué probar' in ln0[1] and ln_u[0].startswith('📉 **FMH Carimex** (URBF) · cierra 21 de 36 (58 %)')
+       and 'ningún otro lector cierra más (U 1)' in ln_u[1],
+       'el aviso dice qué lectores cerrarían más con lo que se leyó hoy —todos los que empatan, y si es 1, que es muy '
+       'poco— y NO lo cambia (con FFS y FMS Ceuta el que más cerraba ponía ganadores equivocados); sin mensajes, que no '
+       'hay con qué probar', [ln, ln1, ln0, ln_u])
+
+    # 📮 se anota como avisada sólo si salió, y sin --aplicar no sale
+    mandados = []
+
+    def mandar(ok_):
+        return lambda titulo, lineas: mandados.append((titulo, lineas)) or ok_
+    import contextlib
+    with contextlib.redirect_stdout(io.StringIO()):
+        r_mal = avisar_alarmas(d, {}, a2, {}, {}, True, lg, mandar(False))
+        r_bien = avisar_alarmas(d, {}, a2, {}, {}, True, lg, mandar(True))
+        n_env = len(mandados)
+        r_seco = avisar_alarmas(d, {}, a2, {}, {}, False, lg, mandar(True))
+    ok(r_mal == {} and list(r_bien) == ['fms-world-series'] and n_env == 2 and len(mandados) == 2
+       and list(r_seco) == ['fms-world-series'] and mandados[-1][0] == '🏟️ Las ligas: una no cierra sus batallas',
+       'si Discord no tomó el aviso no se anota (se vuelve a probar en la corrida siguiente); sin --aplicar no se manda',
+       [r_mal, r_bien, len(mandados)])
+    # 🔴 (revisión del 20/11/2026) varias a la vez: el título dice cuántas, y en tandas que entran enteras; se anota sólo la
+    # liga cuyo aviso salió. Antes: «una no cierra» con tres, `lineas[:24]` (12 ligas) y todas anotadas igual
+    _bl = [('l%02d' % i, ['🔕 **Liga %d** · ninguna cerrada' % i, '   🧪 hoy no leí nada']) for i in range(13)]
+    env = []
+    sal3 = _avisar_alarmas(_bl[:3], lambda t, ls: env.append((t, ls)) or True)
+    env2 = []
+    sal13 = _avisar_alarmas(_bl, lambda t, ls: env2.append((t, ls)) or len(env2) == 1)
+    ok(sal3 == {'l00', 'l01', 'l02'} and len(env) == 1 and env[0][0] == '🏟️ Las ligas: 3 no cierran sus batallas'
+       and len(env2) == 2 and len(env2[0][1]) == ALARMA_RENGLONES and env2[0][0] == '🏟️ Las ligas: 12 no cierran sus batallas'
+       and env2[1][0] == '🏟️ Las ligas: una no cierra sus batallas' and sal13 == {'l%02d' % i for i in range(12)},
+       'tres a la vez: «3 no cierran», en un aviso; trece: dos avisos que entran enteros, y si el segundo no sale, la '
+       'decimotercera no queda anotada', [sal3, [x[0] for x in env2], sorted(sal13)])
+    # … y `avisar_alarmas()` anota sólo esas: dos ligas que no cierran, un aviso por liga (con el tope en 2 renglones), y
+    # el segundo no sale
+    ws2 = [[x[0] + '2'] + x[1:] for x in ws]
+    d2 = {'ligas': dict(d['ligas'], **{'fms-world-series-2': {'batallas': ws2}})}
+    lg2 = dict(lg, **{'fms-world-series-2': {'n': 'FMS World Series 2', 'sv': 'DDF', 'fam': 'D2'}})
+    envm = []
+    _tope = globals()['ALARMA_RENGLONES']
+    globals()['ALARMA_RENGLONES'] = 2
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            r_par = avisar_alarmas(d2, {}, a2, {}, {}, True, lg2, lambda t, ls: envm.append(t) or len(envm) == 1)
+    finally:
+        globals()['ALARMA_RENGLONES'] = _tope
+    ok(len(envm) == 2 and list(r_par) == ['fms-world-series'],
+       'con dos avisos y el segundo sin salir, queda anotada sólo la liga del primero', [envm, r_par])
+
+
+def _self_check_contra_si(ok):
+    """🪞 Una batalla de alguien contra sí mismo no suma (la auditoría de los lectores, punto 19, 19/11/2026). Con las
+    batallas reales de FMS Perú (`datos/ligas.json`, 13/11): las 13 de CRIZJ, CRISZJ y PIPAS, y las seis de SOL que
+    faltan para su fila. «CRIZJ vs PIPAS» (J3, 13/10, msg 1559695385902059541) es la que da CrisZJ contra CrisZJ."""
+    import contextlib
+    import tempfile
+    print('\n  🪞 CrisZJ contra CrisZJ (FMS Perú, J3, 13/10)')
+    fp = [['1557138200290529313', '2026-10-06T21:11:17Z', 1, 'CRIZJ', 'NEXUS', 'NEXUS', 'directa', ''],
+          ['1557141675460137072', '2026-10-06T21:25:05Z', 1, 'LSD', 'PIPAS', 'LSD', 'directa', ''],
+          ['1557151769702957208', '2026-10-06T22:05:12Z', 1, 'PIPAS', 'DREXX', 'DREXX', 'directa', ''],
+          ['1557155534686134314', '2026-10-06T22:20:10Z', 1, 'CRIZJ', 'SILENCE', 'SILENCE', 'directa', ''],
+          ['1557814887151833099', '2026-10-08T18:00:11Z', 2, 'CRISZJ', 'DOMINICK', 'CRISZJ', 'directa', ''],
+          ['1557826883758858321', '2026-10-08T18:47:52Z', 2, 'PIPAS', 'NEXUS', 'PIPAS', 'directa', ''],
+          ['1558287387149336587', '2026-10-10T01:17:44Z', 2, 'JEIXDER', 'PIPAS', 'JEIXDER', 'directa', ''],
+          ['1558599598531022859', '2026-10-10T21:58:21Z', 3, 'DREXX', 'CRISZJ', 'CRISZJ', 'directa', ''],
+          ['1558626659580649583', '2026-10-10T23:45:53Z', 3, 'DOMINICK', 'PIPAS', 'DOMINICK', 'directa', ''],
+          ['1558924510663544924', '2026-10-11T19:29:26Z', 3, 'PIPAS', 'SOL', 'SOL', 'directa', ''],
+          ['1559321821692694599', '2026-10-12T21:48:13Z', 3, 'FISICS', 'CRIZJ', 'CRIZJ', 'directa', ''],
+          ['1559695385902059541', '2026-10-13T22:32:37Z', 3, 'CRIZJ', 'PIPAS', 'CRIZJ', 'directa', ''],
+          ['1560026077584294039', '2026-10-14T20:26:40Z', 3, 'CRIZJ', 'LSD', 'LSD', 'directa', ''],
+          ['1557084774512988264', '2026-10-06T17:38:59Z', 1, 'DREXX', 'SOL', 'SOL', 'directa', ''],
+          ['1557562858374565893', '2026-10-08T01:18:43Z', 1, 'DOMINICK', 'SOL', 'SOL', 'directa', ''],
+          ['1558299378295250956', '2026-10-10T02:05:23Z', 2, 'JEIXDER', 'SOL', 'JEIXDER', 'directa', ''],
+          ['1558930621860946061', '2026-10-11T19:53:43Z', 3, 'SOL', 'LSD', 'SOL', 'replica', ''],
+          ['1560413674991001724', '2026-10-15T22:06:51Z', 3, 'SOL', 'S1LENCE', 'SOL', 'directa', ''],
+          ['1560460323192967269', '2026-10-16T01:12:13Z', 3, 'SOL', 'FISICS', '', '', '']]
+    # el padrón de hoy: CRIZJ y CRISZJ son CrisZJ, y PIPAS también desde el 15/10 (el alias del #408)
+    hoy = lambda n: {'crizj': 'CrisZJ', 'criszj': 'CrisZJ', 'pipas': 'CrisZJ'}.get(clave(n), n)  # noqa: E731
+    sep = lambda n: {'crizj': 'CrisZJ', 'criszj': 'CrisZJ'}.get(clave(n), n)                     # noqa: E731
+    antes = dict(CONTRA_SI)
+    CONTRA_SI.clear()
+    try:
+        def fila(tb, n):
+            return next((f[1:] for f in tb if f[0] == n), None)
+        crudo = tabla(fp)
+        ok(fila(crudo, 'CRIZJ') == [5, 2, 6] and fila(crudo, 'PIPAS') == [7, 1, 3] and not CONTRA_SI,
+           'con los nombres como los escribe la liga son dos filas, y nadie pelea contra sí mismo', str(crudo))
+        ok(fila(tabla(fp, sep), 'CrisZJ') == [7, 4, 12] and not CONTRA_SI,
+           'sin el alias de Pipas, CrisZJ es 7/4/12 (lo que dice el informe si se separan)')
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            tbs = [tabla(fp, hoy) for _ in range(3)]
+        tb = tbs[0]
+        ok(fila(tb, 'CrisZJ') == [12, 4, 12],
+           'con el alias, «CRIZJ vs PIPAS» no suma: CrisZJ 12/4/12, no 14/6/18 (dos jugadas, dos ganadas y 6 puntos de '
+           'una batalla contra sí mismo)', str(fila(tb, 'CrisZJ')))
+        ok([f[0] for f in tb].index('SOL') < [f[0] for f in tb].index('CrisZJ') and fila(tb, 'SOL') == [6, 5, 14],
+           'y SOL (6/5/14) queda arriba de CrisZJ: el 3.º de FMS Perú ya no sale de esa batalla')
+        ok(list(CONTRA_SI) == ['1559695385902059541'] and out.getvalue().count('🪞') == 1
+           and '«CRIZJ» contra «PIPAS»' in out.getvalue() and '13/10' in out.getvalue(),
+           'se avisa una sola vez, con la fecha y los dos nombres, aunque la tabla se arme tres veces', out.getvalue())
+        # los duelos: el Ranking Duelos y el Win% (`rankings.duelos_de_ligas()` le pasa el padrón)
+        # ⚠️ sin los beneficios de verdad (revisión del punto 19, 20/11/2026): si DDF perdiera `duelos` en `bot/tiers.py`,
+        # esto se ponía rojo sin que nada estuviera mal
+        import tiers as _TI
+        _sin = _TI.sin
+        _TI.sin = lambda *a, **k: set()
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                ruta = os.path.join(tmp, 'ligas.json')
+                with io.open(ruta, 'w', encoding='utf-8') as f:
+                    json.dump({'ligas': {'fms-peru': {'n': 'FMS Perú', 'sv': 'DDF', 'batallas': fp}}}, f, ensure_ascii=False)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    du, du0 = duelos(ruta=ruta, ps={}, r=hoy), duelos(ruta=ruta, ps={})
+        finally:
+            _TI.sin = _sin
+        ok(len(du0) == 18 and len(du) == 17 and not [x for x in du if clave(x[1]) == clave(x[2])]
+           and sum(1 for x in du if 'CrisZJ' in x[1:3]) == 12 and sum(1 for x in du if x[3] == 'CrisZJ') == 4,
+           'en los duelos tampoco: 17 de 18, y CrisZJ 4 ganados de 12 en vez de 5 de 14', str(len(du)))
+        # 📣 y la punta y el invicto del muro (`_hitos_de()`): cuatro ganadas y la de contra sí mismo no son cinco
+        cuatro = [[str(i), '2026-10-0%dT20:00:00Z' % i, 1, 'CRISZJ', x, 'CRISZJ', 'directa', '']
+                  for i, x in enumerate(('NEXUS', 'DOMINICK', 'DREXX', 'FISICS'), 1)]
+        yo = [['5', '2026-10-05T20:00:00Z', 2, 'CRIZJ', 'PIPAS', 'CRIZJ', 'directa', '']]
+        quinta = [['6', '2026-10-06T20:00:00Z', 2, 'CRISZJ', 'SOL', 'CRISZJ', 'directa', '']]
+        with contextlib.redirect_stdout(io.StringIO()):
+            h1 = [h for h in _hitos_de(cuatro + yo, hoy, {}) if h['que'] == 'invicto']
+            h2 = [h for h in _hitos_de(cuatro + yo + quinta, hoy, {}) if h['que'] == 'invicto']
+        ok(not h1 and [h['t'][:10] for h in h2] == ['2026-10-06'],
+           'el invicto de cinco lo da la quinta ganada de verdad, no la batalla contra sí mismo', str(h1) + str(h2))
+    finally:
+        CONTRA_SI.clear()
+        CONTRA_SI.update(antes)
 
 
 def _self_check_temporadas(ok):

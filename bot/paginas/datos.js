@@ -190,8 +190,10 @@ function llaveDeEvento(e, ls) {
    de eventos también». La llave del organizador trae la forma entera —lo que falta jugar también— y #votaciones lo que
    se jugó de verdad: cada batalla de veredictos se pone sobre la de la llave que más gente comparte en esa ronda (sus
    lados y su ganador), y la que no está en la llave se agrega. Mismo servidor, a horario y con la mayoría de la gente
-   en común, como `escuchar.veredicto_de()`. Los puntos siguen saliendo del ciclo, que hace lo mismo con la llave
-   entera (`llaves_a_entrada.llave_de_veredictos_para()`). */
+   en común, como `escuchar.veredicto_de()`. Los puntos siguen saliendo del ciclo, que NO hace lo mismo: carga la de
+   #veredictos sólo si tiene todas las batallas que se jugaron (`llaves_a_entrada.llave_de_veredictos_para()`,
+   19/11/2026, #556 y #564). Acá se dibuja, y lo de la llave que se jugó y #veredictos no tiene se queda, con la misma
+   regla que el ciclo (`_cobertura()`): ver abajo. */
 function conVeredictos(L, lvs) {
   var n = function (s) { return LlaveVivo.norm(String(s || '').replace(/\s*[(（][^()（）]*[)）]?\s*$/u, '')); };
   var gente = function (lados) {
@@ -226,6 +228,9 @@ function conVeredictos(L, lvs) {
   var orden = ['FILTROS', 'CLASIFICATORIAS', 'PRELIMINARES', 'DIECISEISAVOS', 'OCTAVOS', 'CUARTOS', 'SEMIFINALES',
     'TERCER LUGAR', 'FINAL'];
   var ultimaV = Math.max.apply(null, V[0].batallas.map(function (b) { return orden.indexOf(b[0]); }));
+  // quién aparece en #veredictos esa noche, en cualquier ronda: para saber si lo de la llave que no está se jugó
+  var enV = {};
+  V[0].batallas.forEach(function (bv) { personas(bv[1]).forEach(function (k) { enV[k] = 1; }); });
   var porRonda = {};
   V[0].batallas.forEach(function (bv) { (porRonda[bv[0]] = porRonda[bv[0]] || []).push(bv); });
   Object.keys(porRonda).forEach(function (rv) {
@@ -251,8 +256,16 @@ function conVeredictos(L, lvs) {
       var nuevo = [bv[1].slice(), bv[2] || '', (bv[4] || []).length > 1 ? 'pasan ' + bv[4].length : '', []];
       if (iv in deV) nuevas[deV[iv]] = nuevo; else nuevas.push(nuevo);
     });
-    // si en veredictos ya se juega una ronda posterior, lo de la llave que no aparece en esta ronda no se jugó
-    if (orden.indexOf(rv) < ultimaV) nuevas = nuevas.filter(function (b, i) { return i >= R.b.length || i in deL; });
+    // si en veredictos ya se juega una ronda posterior, lo de la llave que no aparece en esta ronda puede no haberse
+    // jugado. 🔴 Pero no siempre (20/11/2026): era «no se jugó» siempre, y #556 «la palera del edi» (FFA, 01/11) se
+    // dibujaba sin el octavo de seis, que se jugó y #votaciones no anotó. Como el ciclo (`llaves_a_entrada._cobertura()`):
+    // no se jugó si nadie de esa batalla aparece esa noche, o si es un 1 contra 1 y aparece uno solo (no se presentó:
+    // la ① de #632); si no, se jugó y se queda
+    if (orden.indexOf(rv) < ultimaV) nuevas = nuevas.filter(function (b, i) {
+      if (i >= R.b.length || i in deL) return true;
+      var hay = b[0].filter(function (x) { return personas([x]).some(function (k) { return enV[k]; }); }).length;
+      return hay > 0 && !(b[0].length === 2 && hay === 1);
+    });
     R.b = nuevas;
   });
   // una ronda que sólo estaba en veredictos va en su lugar, no al final

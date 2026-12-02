@@ -650,7 +650,8 @@ const ok = (cond, que, det) => {
   let mal = 0;
   for (const c of casos) {
     const a = A.parsearAnuncio({ content: c.content });
-    const ms = a ? A.momentoMs(a.horario, c.timestamp, a.fecha || A.diaDelNombre(a.nombre)) : null;
+    // (con la fecha que le pasa el vigía: `fechaConNombre()`, igual que `cuando.momento()`)
+    const ms = a ? A.momentoMs(a.horario, c.timestamp, A.fechaConNombre(a.fecha, a.nombre)) : null;
     const js = {
       es: !!a,
       nombre: a ? a.nombre : '',
@@ -674,6 +675,56 @@ const ok = (cond, que, det) => {
     && A.horaBandera('21:00 🇦🇷', '2026-12-20T15:00:00', '2 de enero') === Date.parse('2027-01-03T00:00:00Z'),
   '«HORA: 7:00 PM 🇵🇪» le gana a «HORARIOS INTERNACIONALES», y «Domingo 29 de noviembre» es ese día (y «2 de enero», el año que viene)',
   JSON.stringify(dds));
+  // 📅 el punto 38 de la auditoría (19/11/2026): la fecha con números, el número suelto y «AHORA». Los bordes de la
+  // ventana no vienen en ningún mensaje real, así que van acá con lo que da `cuando.hora_bandera()` (su self-check)
+  const bordes = [
+    ['🇵🇪 Perú: 7:00 PM', '2026-10-12T23:14:20', '06/11', '2026-11-07T00:00:00'],   // Duo Style Vol.5 (DDS)
+    ['21:00🇪🇸', '2026-08-27T14:05:09', '30/8/2026', '2026-08-30T19:00:00'],
+    ['(16:30🇪🇸 )', '2026-08-14T15:21:54', '(15/8/2026)', '2026-08-15T14:30:00'],
+    ['22:30 🇨🇱', '2026-09-26T00:57:15', '04/10', '2026-10-05T01:30:00'],
+    ['22:30 🇨🇱', '2026-09-26T00:57:15', '25/09/26', '2026-09-26T01:30:00'],
+    ['23:30 🇨🇱', '2026-09-26T04:00:00', '25/09/26', '2026-09-26T02:30:00'],
+    ['22:30 🇨🇱', '2026-09-26T00:57:15', '7', '2026-09-26T01:30:00'],               // GENESIS BATTLES «Fecha 7» (SR)
+    ['23 HS 🇦🇷', '2026-08-25T01:30:52', '2', '2026-08-25T02:00:00'],
+    ['21:00 🇲🇽', '2026-11-19T19:46:46', '17/11/2026', null],
+    ['21:00 🇦🇷', '2026-10-05T06:09:00', '1/1', null],
+    ['21:00 🇦🇷', '2026-10-05T06:09:00', '19/11', '2026-11-20T00:00:00'],
+    ['21:00 🇦🇷', '2026-10-05T06:09:00', '20/11', null],
+    ['21:00 🇦🇷', '2026-10-05T06:09:00', '28/37 D', null],
+    ['21:00 🇦🇷', '2026-10-05T06:09:00', '3 2V2', null],
+    ['21:00 🇦🇷', '2026-10-05T06:09:00', '31/02', null],
+    ['6:40 🇵🇪 Perú', '2026-11-01T23:20:51', 'AHORA (si completamos)', '2026-11-01T23:20:51'],   // DISCORD STYLE 19
+    ['22:30 🇨🇱', '2026-09-26T22:10:00', 'en 20 minutos', '2026-09-26T22:30:00'],
+    // 🔴 la FECHA que cuenta desde la publicación tiene que EMPEZAR así (revisión del 20/11/2026): éstas, sin hora
+    ['21:00 🇦🇷', '2026-11-20T15:00:00', 'EN 2 SEMANAS', null],
+    ['21:00 🇦🇷', '2026-11-20T15:00:00', 'en 3 dias', null],
+    ['21:00 🇦🇷', '2026-11-20T15:00:00', 'Arrancamos mañana', null],
+    ['21:00 🇦🇷', '2026-11-20T15:00:00', 'ya se anunciará', null],
+    ['21:00 🇦🇷', '2026-11-20T15:00:00', 'Mañana ya', null],
+    ['21:00 🇦🇷', '2026-11-20T15:00:00', 'EN VIVO por twitch', null],
+    ['21:00 🇦🇷', '2026-11-20T15:00:00', 'YAAA', '2026-11-20T15:00:00'],
+    ['21:00 🇦🇷', '2026-11-20T15:00:00', 'en media hora', '2026-11-20T15:30:00'],
+  ];
+  const malB = bordes.filter(([h, p, f, e]) => {
+    const ms = A.horaBandera(h, p, f);
+    return (ms == null ? null : new Date(ms).toISOString().slice(0, 19)) !== e;
+  });
+  ok(!malB.length, 'la fecha con números entre −1 y +45 días, y «7» es la edición: lo mismo que Python', JSON.stringify(malB));
+  ok(new Date(A.momentoMs('6:40 🇵🇪 Perú', '2026-11-01T23:20:51', 'AHORA (si completamos)')).toISOString().slice(0, 19)
+    === '2026-11-01T23:20:51' && A.momentoMs('CUANDO TODO ESTÉ LISTO', '2026-10-26T22:09:18', 'HOY') == null
+    && A.momentoMs('', '2026-11-16T00:26:14', 'hoy y ahora') == null
+    && A.momentoMs('', '2026-11-10T21:01:25', 'en 20 minutos') == null
+    && new Date(A.momentoMs('22:00 HS ARG (45 minutos dps d', '2026-10-29T00:15:00', 'HOY YAYAYA')).toISOString().slice(0, 19)
+    === '2026-10-29T01:00:00',
+  '«FECHA: AHORA» (DISCORD STYLE 19, DDS) es la hora de publicación; «HOY» sigue sin hora; sin hora que leer, la fecha relativa no da una; y «HOY YAYAYA» con «22:00 HS ARG» sigue siendo hoy');
+  // 🔴 el número suelto no tapa el día del nombre (revisión del 20/11/2026): lo mismo que `cuando.fecha_con_nombre()`
+  const sab = A.momentoMs('22:30 🇨🇱', '2026-09-24T22:00:00', A.fechaConNombre('7', 'GENESIS SABADO'));
+  const gen = A.momentoMs('22:30 🇨🇱', '2026-09-26T00:57:15', A.fechaConNombre('7', 'GENESIS BATTLES'));
+  ok(sab != null && new Date(sab).toISOString().slice(0, 19) === '2026-09-27T01:30:00'
+    && gen != null && new Date(gen).toISOString().slice(0, 19) === '2026-09-26T01:30:00'
+    && A.fechaConNombre('7', 'COPA') === '7' && A.fechaConNombre('', 'LA DEL LUNES') === 'LUNES',
+  '«Fecha 7» con «SÁBADO» en el nombre es el sábado; sin día en el nombre, la edición: lo mismo que Python',
+  JSON.stringify([sab, gen]));
   // 🔑 la tarjeta del Centro de Competencias de DRA: sin texto, en un embed
   // (el contrato guarda sólo texto; ver el self-check de bot/anuncios.py)
   const inscr = '¡Inscríbete presionando el botón de abajo!';
@@ -1028,6 +1079,47 @@ const ok = (cond, que, det) => {
     'la mención trae el apodo, el nombre visible y el usuario; un id que no es un número, no');
 }
 
+// ── 🔤 un tipeo de su propio nombre no es anotar a otros (la auditoría de los lectores, punto 30, 19/11/2026) ──
+// @fobosrap17 se anotó «PHOBOS 🇲🇽» el 11 y el 13/11 y «Phobia 🇲🇽» el 10/11 en FFA: la #55 («¿quién es PHOBOS?», #610).
+// Las mismas cuentas y los mismos pares que el self-check de sheet/decidir.py: las tres copias dicen lo mismo
+{
+  console.log('\n  un tipeo de su propio nombre (PHOBOS y Phobia, #610), como decidir.grafias_de_cuenta()');
+  ok(A.mismaGrafia('phobos', 'phobia') && A.mismaGrafia('tenor', 'tnor') && A.mismaGrafia('mato', 'matito') &&
+    A.mismaGrafia('k1ngt0', 'kingto') && A.mismaGrafia('prr', 'prrr'),
+  'una grafía: 2 letras con 5 o más, 0,8 o más, o uno dentro del otro');
+  ok(!A.mismaGrafia('gocho', 'lucho') && !A.mismaGrafia('choka', 'geoka') && A.GRAFIA_LARGO === 6,
+    'dos nombres de 5 letras a dos letras no son la misma grafía: «gocho» y «lucho» son dos cuentas (revisión del punto 30)');
+  ok(!A.mismaGrafia('campoy', 'canoiy') && !A.mismaGrafia('player', 'steven') && !A.mismaGrafia('ola', 'olx') &&
+    Math.abs(A.parecidoNombres('tenor', 'tnor') - 8 / 9) < 1e-9 && Math.abs(A.parecidoNombres('campoy', 'canoiy') - 2 / 3) < 1e-9 &&
+    A.letrasEntre('campoy', 'canoiy') === 3 && A.letrasEntre('ab', 'ba') === 1,
+  'no: «campoy» y «canoiy» (3 letras, 0,67), Player y Steven; el parecido y las letras dan lo mismo que difflib y _letras()');
+  ok(A.grafiasDeCuenta([['phobos', '🇲🇽'], ['phobos', '🇲🇽'], ['phobia', '🇲🇽']]) === 'parecido' &&
+    A.grafiasDeCuenta([['prr', ''], ['prrr', '🇦🇴']]) === 'siempre' && A.grafiasDeCuenta([['player', ''], ['steven', '']]) === '' &&
+    A.grafiasDeCuenta([['phobos', '🇲🇽'], ['phobia', '🇦🇷']]) === '' && A.grafiasDeCuenta([['prr', '🇲🇽'], ['prrr', '🇦🇷']]) === 'siempre',
+  'PHOBOS es una grafía nueva; «prr» la de siempre; Player y Steven no; con dos banderas la nueva no vale (la de siempre sí)');
+  const insc = [
+    { autor_id: '721593404726968451', texto: 'PHOBOS 🇲🇽' }, { autor_id: '721593404726968451', texto: 'PHOBOS 🇲🇽' },
+    { autor_id: '721593404726968451', texto: 'Phobia 🇲🇽' },
+    { autor_id: '1451400270264274944', texto: 'Infected🇨🇴' }, { autor_id: '1451400270264274944', texto: 'Incfected🇨🇴' },
+    { autor_id: '1533174828855722102', texto: 'Campoy🇪🇸' }, { autor_id: '1533174828855722102', texto: 'canoiy🇪🇸' },
+  ];
+  const res = { duenos: { infected: ['1174409397397631030'] } };
+  const idx = A.indiceVivo(insc, {}, {}, res);
+  const q = A.quienesDe(['PHOBOS 🇲🇽', 'Phobia', 'Infected 🇨🇴', 'Incfected', 'Campoy'], idx);
+  ok(q.phobos === '721593404726968451' && q.phobia === '721593404726968451' && !q.infected && !q.incfected && !q.campoy,
+    'PHOBOS y Phobia son @fobosrap17; la cuenta de DARK ANGEL no («Infected» es de Infecte); Campoy tampoco: ' + JSON.stringify(q));
+  ok(A.quienesDe(['Infected'], A.indiceVivo(insc, {}, {})).infected === '1451400270264274944' &&
+    !A.quienesDe(['Incfected'], A.indiceVivo([...insc, { autor_id: '1174409397397631030', texto: 'Infected' }], {}, {})).incfected,
+  'sin la Lista entraba; y que la cuenta de Infecte se anote «Infected» alcanza para frenarla');
+  ok(!A.quienesDe(['PHOBOS 🇵🇪'], idx).phobos &&
+    A.quienesDe(['PHOBOS 🇵🇪'], A.indiceVivo(insc, { '721593404726968451': { n: ['PHOBOS'] } }, {}, res)).phobos === '721593404726968451' &&
+    A.chocaBandera('X 🇵🇪', '🇲🇽') && !A.chocaBandera('X', '🇲🇽') && !A.chocaBandera('X 🇲🇽', '🇲🇽🇨🇴'),
+  'un «PHOBOS 🇵🇪» no es lo que entró por un tipeo con 🇲🇽; si la llamada lo dice, sí (la bandera es sólo de la inscripción)');
+  ok(A.deOtraCuenta(['shadw', 'shadow'], '2', { shadow: ['1', '2'] }, { shadow: ['1'] }, ['1']) === '' &&
+    A.deOtraCuenta(['mato', 'matito'], '1555731451180482560', {}, { mato: ['702969188121313352'] }) === 'mato',
+  'la otra cuenta de la misma persona no es «otra»; la que se anotó «Mato» en FDS sí (frena a MAT MC)');
+}
+
 
 // 🙋 LOS ANOTADOS (03/10/2026): qué cuenta como inscripción, de qué evento es, y de quién es la cara
 {
@@ -1319,6 +1411,16 @@ const ok = (cond, que, det) => {
       await o.eventosDiscord(t0 + 120e3);
       ok(est('e4').estado === 9 && est('e4').error === 'permiso' && (o.eventosDiscordEstado(t0 + 200e3).FFA || {}).error === 'permiso',
         'sin el permiso de crear eventos queda anotado para el Dashboard, sin reintentar', JSON.stringify(est('e4')));
+      // 🔴 se borra por cuándo termina, no por cuándo se anotó (revisión del 20/11/2026): la fecha con números se cree
+      // hasta 45 días después, y una fila anotada hace 31 días para un evento de dentro de una hora se borraba creada
+      fila('e5', 'FFA', t0 + 3600e3);
+      o.sql.exec("UPDATE ev_discord SET estado = 1, ev = 'EV5', t = ? WHERE id = 'e5'", t0 - 31 * 86400e3);
+      fila('e6', 'FFA', t0 - 32 * 86400e3);
+      o.sql.exec("UPDATE ev_discord SET estado = 3, ev = 'EV6' WHERE id = 'e6'");
+      await o.eventosDiscord(t0 + 180e3);
+      ok(est('e5').estado === 1 && est('e5').ev === 'EV5' && est('e6').estado === undefined,
+        'la fila de un evento anotado hace 31 días que todavía no empezó sigue; la de uno que terminó hace más de 30, no',
+        JSON.stringify([est('e5'), est('e6')]));
       ok(A.ajusteValido('eventos_discord', { FFA: true, DRA: false }) && A.ajusteValido('eventos_discord', { ffa: true }) === undefined,
         'el ajuste: siglas de servidor y sí o no');
       o.ajuste({ cual: 'eventos_discord', valor: null });
@@ -1955,6 +2057,20 @@ const ok = (cond, que, det) => {
       && o.decidirCiclo().deshacer.includes('s1') && bien.decidir.deshacer.includes('s1'),
     '✅ Decidir: el grupo y la importancia pasan (sólo alta, media o baja), y lo que una regla resolvió se deshace y el ciclo se entera',
     JSON.stringify([dsh.preguntas, malo, o.decidirCiclo()]));
+    // 🔑 deshacer POR ENTRADA (20/11/2026): R21 contestó «LARRIX🇦🇷» como Terry en el #619 (fila 1293) y en el #620 (fila
+    // 1600), con el mismo id de pregunta. Deshacer la del #620 no toca la del #619 (`decidir.clave_sola()`)
+    o.decidirEstados({ preguntas: PS, solas: [
+      { id: '80dfbe776a', k: '80dfbe776a:1293', tipo: 'Nombre desconocido', sec: '#619', que: 'LARRIX', r: 'Es Terry (en este evento)', regla: 'R21', porque: 'x', t: 5 },
+      { id: '80dfbe776a', k: '80dfbe776a:1600', tipo: 'Nombre desconocido', sec: '#620', que: 'LARRIX', r: 'Es Terry (en este evento)', regla: 'R21', porque: 'x', t: 6 },
+      { id: 'otra', k: '<b>:1', tipo: 'x', t: 7 }] });
+    const k620 = o.duenoDecidir({ id: '80dfbe776a', k: '80dfbe776a:1600', deshacer: true });
+    const kMala = o.duenoDecidir({ id: '80dfbe776a', k: '80dfbe776a:9', deshacer: true });
+    const des20 = o.decidirCiclo().deshacer;
+    const so20 = o.decidirDueno().solas;
+    ok(k620.ok && kMala.error && des20.includes('80dfbe776a:1600') && !des20.includes('80dfbe776a:1293') && !des20.includes('80dfbe776a')
+      && so20[0].k === '80dfbe776a:1293' && so20[2].k === '' && VR({ id: '80dfbe776a', k: '80dfbe776a:1293', deshacer: true }, PS, so20).k === '80dfbe776a:1293',
+    '✅ Decidir: deshacer va por la entrada (`k`): la del #620 no se lleva la del #619, una clave que no está no vale, y una clave rara no pasa',
+    JSON.stringify([k620, kMala, des20, so20]));
     // 🏷️ los roles de la página (13/10/2026)
     const VRol = A.validarRol;
     ok(VRol({ id: '100000031', rol: 'asistente', si: true }).rol === 'asistente' && VRol({ id: '100000031', rol: 'owner', si: true }).error
@@ -4020,6 +4136,15 @@ const ok = (cond, que, det) => {
     { r: 'Semifinales', b: [[['Oasis 🇨🇱', 'OG'], '', '']] }] };
   ok(A.ladoGanador(L, 'Cuartos', 'Snow 🇨🇴', 'Oasis 🇨🇱') === 'B' && A.ladoGanador(L, 'Cuartos', 'OG', 'Ana') === 'A'
     && A.ladoGanador(L, 'Semifinales', 'Oasis 🇨🇱', 'OG') === '', 'quién ganó: el de la ronda siguiente o el escrito; si no, todavía no');
+  // 🎲 el ganador «disputado» (auditoría de los lectores, punto 32): RED BULL BATALLA (CEU, 11/11/2026), «TEITO» pasa por
+  // su nombre y «Teito rap», de la otra batalla, por parecido al mismo «TEITO». La llave lo muestra; la apuesta no se paga
+  {
+    const LD = { rondas: [{ r: 'Cuartos', b: [[['TEITO', 'KRIGAY'], 'TEITO', '', []], [['MARCOS', 'Teito rap'], 'Teito rap', '', [], 'disputado']] },
+      { r: 'Semifinales', b: [[['TEITO', 'BABIPH'], '', '', []]] }] };
+    ok(A.ladoGanador(LD, 'Cuartos', 'MARCOS', 'Teito rap') === 'B' && A.ladoGanador(LD, 'Cuartos', 'MARCOS', 'Teito rap', [], true) === ''
+      && A.ladoGanador(LD, 'Cuartos', 'TEITO', 'KRIGAY', [], true) === 'A',
+    'el ganador disputado se ve, pero la apuesta (con «único») no se paga; el de su nombre exacto sí');
+  }
   // 🌙 los duelos de esta noche (04/11/2026): entran a la forma y al cara a cara, y no se cuentan dos veces
   {
     const genteH = (l) => (l === 'Trio' ? [{ k: 'a', n: 'A' }, { k: 'b', n: 'B' }] : [{ k: l.toLowerCase(), n: l }]);
@@ -4513,6 +4638,27 @@ const ok = (cond, que, det) => {
         && m1.ok && m1.ocultos[0].id === 'abc123abc123' && m2.error === 'no_es_tuya' && (mkv.ocultos || []).includes('abc123abc123'),
       'lo demás del staff: contesta «¿quién es?» sólo de sus eventos (el asistente no), dice quién es un nombre, elige un fondo aprobado, anuncia un evento y oculta una publicación SUYA (que viaja en muro:no)',
         JSON.stringify([q1.error, q2.error, q3.error, q4.error, n1.error, v1.error, v2.error, ag1.error, ag2.error, m1.error, m2.error, mkv]).slice(0, 500));
+      // 🏟️ LA QUE DLX NO VE Y EL STAFF SÍ (punto 29 de la auditoría de los lectores, 19/11/2026): «ALTER 🇨🇱» (#414, FFA,
+      // 06/10) tiene una sola cuenta con ese nombre, y no está en FFA. El ciclo la publica con `staff`
+      // (`decidir.solo_staff()`); el Dashboard de Dlx no la muestra y el panel «¿quién es?» del staff de FFA sí
+      o.decidirEstados({ preguntas: [
+        { id: 'q5', tipo: 'Nombre desconocido', libre: true, staff: true, sec: 'FFA 1V1 · FFA · 06/10 · #414', que: '¿Quién es «ALTER 🇨🇱»?', opciones: ['Es alguien nuevo'] },
+        { id: 'q6', tipo: 'Nombre desconocido', libre: true, staff: 'sí', sec: 'FFA 1V1 · FFA · 06/10 · #414', que: '¿Quién es «Oni 🇦🇷»?', opciones: [] }] });
+      const pq = (o.leer('decidir_preguntas') || {}).preguntas || [];
+      const dq = o.decidirDueno().preguntas.map((p) => p.id);
+      const q5 = await st('400000000000000001', 'quien', 'ver');
+      const q6 = await st('400000000000000001', 'quien', 'contestar', { id: 'q5', r: 'Es Ana' });
+      ok(pq.length === 2 && pq[0].staff === true && pq[1].staff === false && dq.join() === 'q6' && q5.preguntas.map((p) => p.id).join() === 'q5,q6'
+        && q6.ok && q6.respuestas.q5.r === 'Es Ana' && o.decidirCiclo().respuestas.q5.r === 'Es Ana',
+      'la «¿quién es?» del staff: el objeto la guarda con su marca (sólo con `true`), el Dashboard de Dlx no la muestra, el panel del staff de FFA sí, y lo que contesta le llega al ciclo',
+        JSON.stringify([pq.map((p) => p.staff), dq, q5.error, q6.error]));
+      // 🏟️ y en el panel van PRIMERO (revisión del punto 29, 20/11/2026): el ciclo las manda al final y el panel corta en 40
+      o.decidirEstados({ preguntas: [
+        { id: 'q7', tipo: 'Nombre desconocido', libre: true, sec: 'FFA 1V1 · FFA · 06/10 · #414', que: '¿Quién es «Oni 🇦🇷»?', opciones: [] },
+        { id: 'q8', tipo: 'Nombre desconocido', libre: true, staff: true, sec: 'FFA 1V1 · FFA · 06/10 · #414', que: '¿Quién es «ALTER 🇨🇱»?', opciones: [] }] });
+      const q7 = await st('400000000000000001', 'quien', 'ver');
+      ok(q7.preguntas.map((p) => p.id).join() === 'q8,q7',
+      'en el panel del staff, la que sólo ve el staff va primero (si no, con más de 40 se cortaba justo ésa)', JSON.stringify(q7.preguntas.map((p) => p.id)));
       // 🌙 las horas sin bot y 🧪 probar el canal (16/11/2026)
       o._cfgT = new Map();
       const hs1 = await aj('400000000000000001', 'silencio', { desde: '01:00', hasta: '09:00' });
@@ -4845,6 +4991,12 @@ const ok = (cond, que, det) => {
     && !A.esAfiche({ content: 'x', attachments: [] }) && !A.esAfiche({ content: 'x'.repeat(200), attachments: img })
     && !A.esAfiche({ content: '', attachments: [{ content_type: 'video/mp4', width: 800 }] }) && A.AFICHE_TEXTO_MAX === 160,
   'un afiche es una imagen con poco texto (sin contar las menciones); un video o un texto largo, no');
+  // 🔴 LOS QUE MANDAN 95 (FFA, novedades, 15/10/2026, msg 1560102246736470056): la captura que subió Dlx no es un
+  // afiche, ni lo que sube el bot; la de un organizador, sí (auditoría de los lectores, 19/11/2026)
+  ok(!A.esAfiche({ content: '@everyone', attachments: img, author: { id: A.DUENO } })
+    && !A.esAfiche({ content: '', attachments: img, author: { id: A.APP_ID } })
+    && A.esAfiche({ content: '@everyone', attachments: img, author: { id: '1100000000000000001' } }),
+  'la imagen que sube la Liga (Dlx o su bot) no es un afiche; la de un organizador, sí');
 }
 
 {
@@ -7142,6 +7294,23 @@ const ok = (cond, que, det) => {
       && A.validarAMano({ tipo: 'aka', id: TIGRE, motivo: 'xxx', nuevo: 'Gratis' }, [{ id: TIGRE, k: 'tigrito', n: 'Tigrito' }], {}).error === 'no sé hacer eso',
     'el cambio de AKA no se pide desde el Dashboard (Dlx renombra gratis con `renombrar`), y lo de la Tienda va aparte');
   }
+}
+
+// 👯 LA LLAVE EN IMAGEN CON DUPLAS (DUO STYLE, DDS, 06/11/2026): el pedido de la llave le dice a la IA que una dupla va
+// unida con « + » y el «vs» sólo entre los que se enfrentan (`OCR_PEDIDO_LLAVE`); el del afiche no cambia
+{
+  const pedidos = [];
+  const env = { AI: { run: async (_m, q) => {
+    pedidos.push(q.messages[0].content[0].text);
+    return { response: 'LSD + JEIXDER vs REPLISAN + FECHA' };
+  } } };
+  const jpg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 16, 74, 70]);
+  const r = await A.textoDeImagen(env, jpg, 'llave');
+  await A.textoDeImagen(env, jpg, 'afiche');
+  ok(pedidos[0] === A.OCR_PEDIDO_LLAVE && /«A \+ B vs C \+ D»/.test(pedidos[0]) && /MARK X SEÑOR G/.test(pedidos[0]),
+    'la llave en imagen pide las duplas unidas: «A + B vs C + D» (no «MARK vs SEÑOR G»)');
+  ok(r.texto === 'LSD + JEIXDER vs REPLISAN + FECHA', 'y lo que copia la IA vuelve tal cual');
+  ok(pedidos[1] === A.OCR_PEDIDO && !/A \+ B vs/.test(pedidos[1]), 'el afiche se sigue pidiendo como antes');
 }
 
 if (fallas) {

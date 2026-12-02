@@ -46,7 +46,20 @@ WEB = 'https://underlegends.pages.dev/freestyle-rap/'
 
 
 def _et(t):
-    return t - dt.timedelta(hours=4)
+    """Un instante en hora del este, con su horario de verano o de invierno (como `cuotas._et()`).
+
+    🔴 ERA `t - 4 h` FIJO (punto 40 de la auditoría del 19/11/2026), y desde el 01/11/2026 el este es UTC−5: quien
+    debutaba entre las 11 y las 12 de la noche leía un día de más para el reto. Medido en `datos/debutantes.json`: 7 retos
+    —El padre de tu padre, PHOBOS e Ydimekemeamasaunqueseamentira debutaron en la #610 «qcyo rapeen Pandillas» (FFA) el
+    11/11 a las 11:08 PM ET; el aviso les dijo «juega otro antes del jueves 19/11» y el reto vencía el miércoles 18/11 a
+    esa hora—. El −4 queda sólo si falta la base de zonas."""
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=dt.timezone.utc)
+    try:
+        from zoneinfo import ZoneInfo
+        return t.astimezone(ZoneInfo('America/New_York'))
+    except Exception:                                    # noqa: BLE001
+        return t - dt.timedelta(hours=4)
 
 
 def _dia(t):
@@ -350,12 +363,21 @@ def _self_check():
     r = retos(evs, {'Beto': '123456'}, ahora=t(26))
     _a = dt.datetime(2026, 11, 22, 6, tzinfo=u)
     _r = lambda n, h: {'n': n, 'debut': (_a - dt.timedelta(hours=h)).isoformat()}  # noqa: E731
+    # 🕐 el caso real del punto 40: la #610 «qcyo rapeen Pandillas» (FFA), el 11/11/2026 a las 11:08 PM ET (04:08 UTC del 12)
+    r610 = retos([{'n': 610, 't': dt.datetime(2026, 11, 12, 4, 8, 19, tzinfo=u), 'sv': 'FFA', 'nombre': 'qcyo rapeen Pandillas',
+                   'fase': {'PHOBOS': 'Octavos'}}], {'PHOBOS': '77'}, ahora=dt.datetime(2026, 11, 12, 5, tzinfo=u))
     casos = [
         ('🌙 un debut de la noche espera al aviso de ganadores', _esperar_ganadores(_r(675, 1), _a, {})),
         ('🌙 antes de NOCHE_DESDE, la bienvenida sale sola', not _esperar_ganadores(_r(600, 1), _a, {})),
         ('🌙 si el aviso de ganadores no sale, la bienvenida sale sola', not _esperar_ganadores(_r(675, 1), _a, {'675': 'sin_chat'})),
         ('🌙 si ya salió, no se repite', _esperar_ganadores(_r(675, 30), _a, {'675': {'msg': '1'}})),
         ('🌙 pasado un día sin aviso, sale sola', not _esperar_ganadores(_r(675, 30), _a, {})),
+        ('🕐 el día del reto en hora del este con su horario (punto 40): PHOBOS debutó en la #610 el 11/11 a las 11:08 PM ET y '
+         'su reto vence el miércoles 18/11, no el jueves 19/11; en octubre (UTC−4) igual que antes',
+         'antes del miércoles 18/11' in avisos_pagina([('PHOBOS', r610['PHOBOS'])], [])[0]['cuerpo']
+         and 'antes del miércoles 18/11' in mensaje_chat([('PHOBOS', r610['PHOBOS'])])[2]
+         and _dia(dt.datetime(2026, 10, 14, 3, 30, tzinfo=u)) == 'martes 13/10'
+         and _et(dt.datetime(2026, 11, 20, 4, 30, tzinfo=u)).strftime('%Y-%m-%d') == '2026-11-19'),
         ('quien debutó antes del reto no tiene reto', 'Ana' not in r),
         ('otro evento el mismo día cuenta: Beto cumple', r['Beto']['cumplido'] and r['Beto']['con'] == 3),
         ('pasados los 7 días no cuenta: Caro venció', not r['Caro']['cumplido'] and r['Caro']['vencido']),

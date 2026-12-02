@@ -733,10 +733,18 @@ def armar():
         # las filas cuyo nombre comparte más de una persona. Ver `_quien()`.
         llaves = _con_claves(llaves, _de)
         todas = _con_claves(todas, _de)
+        # 🏷️ LA PLANTILLA SIN LLENAR NO SE MUESTRA COMO NOMBRE (punto 36 de la auditoría de los lectores, 19/11/2026): el
+        # #470 «__ Inserte Nombre de la Compe __» se ve FREESTYLE LEAGUE, el #596 «ORDEN DEL CHYPHER», LA SUPERVIVENCIA
+        # DEL MAS FUERTE la vuelta #6, y el #530 y el #531, sin título. SÓLO EN LO QUE VA A LA PÁGINA, y después de todo
+        # lo que cruza por nombre: en `regs` —y en datos/llaves_t1.json— el nombre es su identidad, y con él se buscan el
+        # formato (`_formatos()`), los anuncios y las decisiones. Ver `llaves_web.nombre_visible()`
+        _vis = _LW.a_la_vista(regs)
+        llaves, todas = _a_la_vista(_vis, regs, llaves, todas, calendario, _LW)
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ sin llaves para «Lo que pasó» (%s)' % str(e)[:60])
         regs, llaves, calendario, todas = {}, {}, [], {}
         n_eventos = 0
+        _vis = {}
 
     # 🔑 LA FASE: prueba hasta que arranca la temporada, y sus fechas. La
     # página decide qué mostrar según el día de quien mira. Ver `FECHAS`.
@@ -783,6 +791,11 @@ def armar():
             _pf['redes'] = _RE.para_web()
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ las imágenes de redes no entraron a la web (%s)' % str(e)[:60])
+    # 🏷️ y en el historial de cada perfil, el mismo nombre que en la llave (`_vis`, arriba; punto 36). Después de
+    # `debutantes()`, que guarda el evento con su nombre de siempre en datos/debutantes.json
+    for _n, _v in _vis.items():
+        if isinstance((_pf or {}).get('e'), dict) and _n in _pf['e'] and _pf['e'][_n]:
+            _pf['e'][_n][0] = _v
     # 👥 quién organiza, con su perfil —también el staff que no compite y los de fuera de la tabla— (14/10/2026)
     _orgs_pago = _orgs(ann, tabla, pool, staff=_staff_rol, perfiles=set(_pf or {}))
     _en_t = {f.get('k') for f in tabla}
@@ -891,7 +904,7 @@ def armar():
         'records': _records(gente, regs, _comp),
         # 🔑 MOST WANTED: el tablero del período, los cazadores de la temporada
         # y qué se cazó en cada llave. Ver `_mw()` y `bot/most_wanted.py`.
-        'mw': _mw(gente),
+        'mw': _mw(gente, _vis),
         # 🔑 LOS MULTIPLICADORES DE LA SEMANA: el Inicio los muestra y cada
         # evento lleva el suyo. Ver `_mult()` y `bot/multiplicadores.py`.
         'mult': _mult(),
@@ -2197,6 +2210,15 @@ def _cuando_ev(ms, dia, jug_t):
             if ms else '')
 
 
+def _raperos_de(r):
+    """👥 «N raperos» de una llave, como `raperosDe()` de web/src/liga.js: en una que no suma (`ns`), su gente
+    (`personas`, de `llaves_a_entrada.para_ver()`) si la tiene; si no, `participantes`, que es el formato (la escala
+    del motor, Dlx 28/09). Punto 35 de la auditoría de los lectores, y su revisión del 20/11/2026."""
+    if (r or {}).get('ns') and r.get('personas') is not None:
+        return int(r.get('personas') or 0)
+    return int((r or {}).get('participantes') or 0)
+
+
 def _perfiles(gente, comp, regs, cal=None):
     """Lo que la página de cada rapero necesita y el lobby no trae.
 
@@ -2244,8 +2266,10 @@ def _perfiles(gente, comp, regs, cal=None):
         # 🚫 el 6.º, 1 si la llave NO SUMA (18/11/2026): `regs` trae también las de `datos/llaves_sin_sumar.json` (`ns`,
         # sumadas en `armar()`), que «no cuentan para nada», y la página del servidor las contaba en «De un vistazo», en
         # el índice y en «Sus eventos» (CEU: 26 contra los 10 de la tira). Quien lee por posición lee de [0] a [4]
-        e[n] = [r.get('nombre') or '', r.get('sv') or '', t, int(r.get('participantes') or 0),
-                r.get('fecha') or '', 1 if r.get('ns') else 0]
+        # 👥 [3], la gente y no el formato en la que no suma (punto 35, revisión del 20/11/2026): el perfil de Trot decía
+        # «DISOBEY · CEU · 10 raperos» con 7 en la llave. La misma regla que `raperosDe()` de web/src/liga.js: `personas`
+        # si es una que no suma y la tiene; si no, `participantes`
+        e[n] = [r.get('nombre') or '', r.get('sv') or '', t, _raperos_de(r), r.get('fecha') or '', 1 if r.get('ns') else 0]
         for fila in r.get('tabla') or []:
             q = de(fila[0])
             if q in por:
@@ -2596,7 +2620,17 @@ def _sueltas(items, regs, LW, ahora):
             if ms is not None:
                 con_nombre.setdefault(((r.get('sv') or ''), _nombre_base(r.get('nombre'))), []).append(ms)
     for i in sorted(items, key=lambda x: str(x.get('cuando'))):
-        if i.get('llave') or str(i.get('cuando')) > ahora or _no_evento(i.get('nombre')):
+        # 📣 un nombre de `_NO_EVENTO` con formato o premio SÍ es un evento (punto 39 de la auditoría, 19/11/2026): CEU
+        # anunció «NUEVA TEMPORADA» el 01/11 (1V1, «+ 5PT DEL RANKING», msg 1566555286284800123) y su llave «INICIO» salió
+        # 10 minutos después, del mismo autor; el calendario lo mostraba dos veces, el anuncio «SIN LLAVE» al lado de la
+        # llave sola. Los que no son eventos —«NUEVO DESTINO DE RED BULL CREW!!!» (ACAD, 30/10) y «UN PLACER MOSTRAR AL
+        # EQUIPO DE TRABAJO DE ESTA NACIONAL» (ACAD, 07/11)— no traen ni una cosa ni la otra. ⚠️ «HORARIOS DE INSCRIPCION»
+        # sí puede ser un evento: los dos de DDS (05/11 y 10/11) traían premio, «HONOR Y UN RECONOCIMIENTO EN EL APARTADO
+        # VITRINA», y el de CH del 01/08, «1 vs 1» y premio. Desde el 17/11 el lector los llama «COMPE SIN NOMBRE»
+        # (`anuncios.NO_NOMBRE`), y el del 10/11 se lleva la #604 por la hora: era el anuncio de MF DOOM Y MADLIB
+        # (revisión del 20/11/2026). ⚠️ El ítem no lleva los cupos: sólo `mod` y `pre` (ver `_calendario()`)
+        if i.get('llave') or str(i.get('cuando')) > ahora or (_no_evento(i.get('nombre'))
+                                                                and not (i.get('mod') or i.get('pre'))):
             continue
         t0 = ms_de(i)
         if t0 is None:
@@ -2626,12 +2660,29 @@ def _sueltas(items, regs, LW, ahora):
     return hechas
 
 
-#: lo que un servidor publica en su canal de eventos y NO es un evento: no se lleva una llave por la hora
+#: lo que un servidor publica en su canal de eventos y NO es un evento: no se lleva una llave por la hora, salvo que el
+#: anuncio traiga formato o premio (punto 39, 19/11/2026: la «NUEVA TEMPORADA» 1V1 de CEU del 01/11 sí era un evento)
 _NO_EVENTO = re.compile(r'(?i)horarios? de inscrip|equipo de trabajo|nuevo destino|nueva temporada|est[aá] aqu[ií]|se prende')
 
 
 def _no_evento(nombre):
     return bool(_NO_EVENTO.search(str(nombre or '')))
+
+
+def _a_la_vista(vis, regs, llaves, todas, calendario, LW):
+    """🏷️ `(llaves, todas)` con el nombre que se muestra (`vis`, de `llaves_web.a_la_vista()`), y el calendario igual,
+    en su lugar: la llave que sale sola, sin anuncio, con el nombre de la llave. Punto 36 de la auditoría (19/11/2026):
+    el #470 «Inserte Nombre de la Compe» se ve FREESTYLE LEAGUE. ⚠️ `regs` no se toca: ahí el nombre es su identidad.
+    ⚠️ Un evento del calendario que viene de su ANUNCIO lleva el nombre del anuncio, y ése no se cambia"""
+    if not vis:
+        return llaves, todas
+    llaves = {n: dict(r, nombre=vis[str(n)]) if str(n) in vis else r for n, r in llaves.items()}
+    todas = {n: dict(r, nombre=vis[str(n)]) if str(n) in vis else r for n, r in todas.items()}
+    for c in calendario:
+        n = str(c.get('ll') or '')
+        if n in vis and n in regs and LW.clave_nombre(c.get('n')) == LW.clave_nombre(regs[n].get('nombre')):
+            c['n'] = vis[n]
+    return llaves, todas
 
 
 def _calendario(ann, regs, llaves, LW, CU, ahora, info=None):
@@ -2709,10 +2760,12 @@ def _calendario(ann, regs, llaves, LW, CU, ahora, info=None):
         ms = LW._primero(r.get('links'))
         if ms is None:
             continue
+        # 🗑️ el link, el MÁS NUEVO: el primero puede ser el de una llave borrada y vuelta a publicar (revisión del frente,
+        # 20/11/2026, `llaves_a_entrada.links_del_grupo()`). El instante sí es el del más viejo (`_primero()`)
         items.append({'nombre': r.get('nombre') or '', 'sv': r.get('sv') or '',
                       'cuando': _d.datetime.fromtimestamp(ms / 1000, _d.timezone.utc)
                       .strftime('%Y-%m-%dT%H:%M:%S'),
-                      'sh': 0, 'link': (r.get('links') or [''])[0], 'llave': int(n)})
+                      'sh': 0, 'link': (r.get('links') or [''])[-1], 'llave': int(n)})
     out = []
     # 🔁 una llave, un evento: dos anuncios del mismo evento se llevan la misma (`llaves_web._mismo_evento()`, para «Lo que
     # pasó») y el calendario lo mostraba dos veces (IRLANDA FREESTYLE #533, RAP SIN GROSERIAS 5 #626, 16/11/2026)
@@ -4436,8 +4489,11 @@ def _mw_suma(d=None):
     return _MWM.suma(_mw_leer() if d is None else d)
 
 
-def _mw(gente):
+def _mw(gente, vis=None):
     """Most Wanted para la página: el tablero, los cazadores y la caza en cada llave.
+
+    `vis`: `{número de llave: nombre que se muestra}` (`llaves_web.a_la_vista()`, punto 36). La caza guarda el nombre
+    del evento de ese día —el #530 dice «NOMBRE DE LA COMPETENCIA»—: se va por el número (`n`); «(sin titulo)», vacío.
 
     🔑 Dlx, 27/09/2026: el tablero va en el panel del Inicio —*«por eso puse
     el panel ahí»*—, la caza queda escrita en la llave del evento *«para
@@ -4466,7 +4522,9 @@ def _mw(gente):
                  v=b.get('valor') or 0, e=b.get('estado') or 'suelto', ev=b.get('ev') or 0)
         if b.get('caza'):
             c = b['caza']
-            x['c'] = {'ev': c.get('evento') or '', 'sv': c.get('sv') or '', 't': c.get('t') or '',
+            _v = (vis or {}).get(str(c.get('n')))
+            x['c'] = {'ev': ('' if _v == '(sin titulo)' else _v) if _v is not None else c.get('evento') or '',
+                      'sv': c.get('sv') or '', 't': c.get('t') or '',
                       'n': c.get('n'),
                       'por': [dict(persona(y['n']), cobra=y.get('cobra') or 0) for y in c.get('por') or []]}
         if b.get('paga'):
@@ -4997,6 +5055,58 @@ def _self_check():
     _vll = [c['ll'] for c in (_calf or []) if c.get('ll')]
     ok(len(_vll) == len(set(_vll)), 'ninguna llave sale dos veces en el calendario  (%d eventos con llave)' % len(_vll))
     import llaves_web as _LWs
+    # 🏷️ LA PLANTILLA SIN LLENAR, CON EL NOMBRE QUE SE MUESTRA (punto 36, 19/11/2026): en la llave, en todas y en el
+    # calendario de la llave que sale sola; el calendario que viene de un anuncio y `regs`, como estaban
+    _rg = {'470': {'nombre': 'Inserte Nombre de la Compe'}, '596': {'nombre': 'ORDEN DEL CHYPHER'}}
+    _cal = [{'ll': 470, 'n': 'Inserte Nombre de la Compe'}, {'ll': 596, 'n': 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6'}]
+    _vi = {'470': 'FREESTYLE LEAGUE', '596': 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6'}
+    _lv, _tv = _a_la_vista(_vi, _rg, {'470': dict(_rg['470'])}, {'470': dict(_rg['470']), '9': {'nombre': 'X'}}, _cal,
+                           _LWs)
+    ok(_lv['470']['nombre'] == 'FREESTYLE LEAGUE' and _tv['470']['nombre'] == 'FREESTYLE LEAGUE'
+       and _tv['9']['nombre'] == 'X' and _cal[0]['n'] == 'FREESTYLE LEAGUE'
+       and _cal[1]['n'] == 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6' and _rg['470']['nombre'] == 'Inserte Nombre de la Compe'
+       and (todas or {}).get('470', {}).get('nombre', 'FREESTYLE LEAGUE') == 'FREESTYLE LEAGUE',
+       'la llave con la plantilla como nombre se muestra con el de su anuncio (#470 FREESTYLE LEAGUE), y su identidad queda')
+    # 🏷️ Y EN TODO LO DEMÁS QUE LO MUESTRA, con el payload de verdad (revisión del 20/11/2026): el historial de cada
+    # perfil (`_pf['e']`; con `_pf['e'][_n][0] = _v` → `pass` esto seguía verde) y lo que arma el muro —las
+    # publicaciones de cada perfil (`mu`) y las de Publicaciones—, que lee datos/llaves_t1.json por su lado: Xubaru
+    # «campeón de Inserte Nombre de la Compe» (#470), yinn de «DETALLES DEL EVENTO» (#531), Verc de «ORDEN DEL CHYPHER»
+    # (#596), PichulaMc (#530), el «tercero» de Sin Limites y la caza de MCNadie a Makmah en el #530
+    _pe = (perf or {}).get('e') or {}
+    _pl = re.compile(r'inserte\s+nombre|detalles del evento|orden del ch|nombre de la competencia', re.I)
+    try:
+        import muro as _MRs
+        import muro_solos as _MSs
+        _fu = _MRs._fuentes()
+        _pubs = (_MRs.campeones(_fu['llaves'], _fu['instantes'])
+                 + _MSs.de_llaves(_fu['llaves'], _fu['instantes'], None)[0] + _MRs.most_wanted(_fu['mw'], _fu['vis']))
+        _malos = [(x.get('tipo'), x.get('ev')) for x in _pubs if _pl.search(str(x.get('ev') or ''))]
+        _c470 = [x.get('ev') for x in _pubs if x.get('tipo') == 'campeon' and x.get('ll') == 470]
+    except Exception as e:                               # noqa: BLE001
+        _malos, _c470 = ['%s' % e], []
+    _cz = [b['c'] for per in [((p.get('mw') or {}).get('b') or []) + ((p.get('mw') or {}).get('ant') or [])]
+           for b in per if b.get('c')]
+    ok(('470' not in _pe or _pe['470'][0] == 'FREESTYLE LEAGUE')
+       and not [n for n, e in _pe.items() if e and _pl.search(str(e[0]))]
+       and not _malos and _c470 in ([], ['FREESTYLE LEAGUE'])
+       and not [c for c in _cz if _pl.search(str(c.get('ev') or ''))],
+       'la plantilla tampoco en el historial de los perfiles (#470 «%s»), en el muro (%d con plantilla%s) ni en las '
+       'cazas del Most Wanted' % ((_pe.get('470') or ['—'])[0], len(_malos), ': %s' % _malos[:3] if _malos else ''))
+
+    # 👥 «N RAPEROS» EN EL PERFIL, LA GENTE Y NO EL FORMATO (punto 35, revisión del 20/11/2026): DISOBEY (CEU, 25/09, msg
+    # 1553149282754760759) no suma y tiene 7 personas —LAST, Telmex y Krish juegan dos veces en cuartos— y 10 de formato;
+    # el perfil de Trot decía «CEU · 10 raperos». Una que suma, o una que no suma sin `personas`, sigue con el formato
+    _rdis = {'n': 154760759, 'nombre': 'DISOBEY', 'sv': 'CEU', 'fecha': '25/09', 'dia': '2026-09-25',
+             'participantes': 10, 'ns': 1, 'personas': 7, 'pide': 8, 'rondas': [], 'tabla': [['Trot', 'Campeón', 0]],
+             'links': ['https://discord.com/channels/1513624656538636459/1518202754294612028/1553149282754760759']}
+    try:
+        _edis = _perfiles([{'raw': 'Trot', 'n': 'Trot', 'k': 'trot'}], [], {'154760759': _rdis})['e']['154760759']
+    except Exception as e:                               # noqa: BLE001
+        _edis = ['%s' % e]
+    ok(len(_edis) > 3 and _edis[3] == 7 and _edis[5] == 1
+       and _raperos_de(dict(_rdis, ns=0)) == 10 and _raperos_de({k: v for k, v in _rdis.items() if k != 'personas'}) == 10,
+       'el perfil dice la gente de la que no suma (DISOBEY: 7 raperos, no los 10 del formato), como `raperosDe()`  %s'
+       % _edis)
 
     def _ll(nombre, sv, iso):
         ms = int(__import__('datetime').datetime.fromisoformat(iso + '+00:00').timestamp() * 1000)
@@ -5039,8 +5149,27 @@ def _self_check():
          {'460': _ll('GODZ', 'SR', '2026-10-12T22:01:00')}, [None, None]),
         ('por la hora: más de 75 minutos, no', [_a('El bosque de Artemisa', 'SR', '2026-10-12T22:00:00')],
          {'460': _ll('GODZ', 'SR', '2026-10-12T23:30:00')}, [None]),
-        ('por la hora: lo que no es un evento («HORARIOS DE INSCRIPCION»), no', [_a('HORARIOS DE INSCRIPCION: ya', 'DDS', '2026-11-10T21:01:00')],
-         {'604': _ll('MF DOOM Y MADLIB EDICION 1', 'DDS', '2026-11-10T21:30:00')}, [None]),
+        # 📣 (revisión del 20/11/2026) lo que no es un evento, con un anuncio que de verdad no trae nada: «NUEVO DESTINO DE
+        # RED BULL CREW!!!» (ACAD, 30/10, msg 1565813734583173327, sin formato ni premio); la llave es armada, 20 minutos
+        # después. El caso de antes era «HORARIOS DE INSCRIPCION» sin su premio, y el anuncio real lo traía: va abajo
+        ('por la hora: lo que no es un evento («NUEVO DESTINO DE RED BULL CREW», ACAD, sin formato ni premio), no',
+         [_a('NUEVO DESTINO DE RED BULL CREW!!!', 'ACAD', '2026-10-30T19:44:45')],
+         {'990': _ll('LA COMPE DE ACAD', 'ACAD', '2026-10-30T20:05:00')}, [None]),
+        # y el de DDS del 10/11 tal cual era hasta el 17/11 (msg 1569819295305965670): con su premio es un evento, el de
+        # MF DOOM Y MADLIB, y se lleva la #604 por la hora
+        ('por la hora: «HORARIOS DE INSCRIPCION: ya» con su premio (DDS, 10/11) sí es un evento: se lleva la #604',
+         [dict(_a('HORARIOS DE INSCRIPCION: ya', 'DDS', '2026-11-10T21:01:25'),
+               pre='HONOR Y UN RECONOCIMIENTO EN EL APARTADO VITRINA (SI QUIERES PON EL Q QUIERAS)')],
+         {'604': _ll('MF DOOM Y MADLIB EDICION 1', 'DDS', '2026-11-10T21:30:00')}, ['604']),
+        # 📣 punto 39 (19/11/2026): con formato o premio, el nombre de `_NO_EVENTO` sí es un evento
+        ('por la hora: «NUEVA TEMPORADA» 1V1 con premio sí es un evento (CEU, 01/11; «INICIO» 10 min después)',
+         [dict(_a('NUEVA TEMPORADA', 'CEU', '2026-11-01T20:51:25', mod='1V1'), pre='+ 5PT DEL RANKING')],
+         {'119233924': _ll('INICIO', 'CEU', '2026-11-01T21:01:55')}, ['119233924']),
+        ('por la hora: …también con el premio solo (como la de CEU del 11/11)',
+         [dict(_a('NUEVA TEMPORADA', 'CEU', '2026-11-01T20:51:25'), pre='SMEN DE BURRO Y PT PARA EL RANKING')],
+         {'119233924': _ll('INICIO', 'CEU', '2026-11-01T21:01:55')}, ['119233924']),
+        ('por la hora: …pero sin formato ni premio, no', [_a('NUEVA TEMPORADA', 'CEU', '2026-11-01T20:51:25')],
+         {'119233924': _ll('INICIO', 'CEU', '2026-11-01T21:01:55')}, [None]),
         ('por la hora: el repetido de un evento que ya tiene su llave con ese nombre, no',
          [_a('GALACTICOS DEL FREESTYLE VOL.1', 'ACAD', '2026-11-12T22:33:00')],
          {'608': _ll('GALACTICOS DEL FREESTYLE VOL.1', 'ACAD', '2026-11-12T01:52:00'), '624': _ll('CUPO A LA MULTIVERS', 'ACAD', '2026-11-12T22:38:00')},

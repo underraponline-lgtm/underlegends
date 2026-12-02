@@ -36,12 +36,17 @@ API = 'https://discord.com/api/v10'
 
 def texto_para(m, leido):
     """Lo que el vigía tiene que leer: el texto del afiche con sus rótulos y, abajo, lo que el organizador escribió. Es lo
-    mismo que arma el ciclo (`anuncios.leer()`). `''` si el afiche no dijo nada."""
+    mismo que arma el ciclo (`anuncios.leer()`). `''` si el afiche no dijo nada.
+
+    🔴 CON CUÁNDO SE PUBLICÓ, Y `''` SI NO ES UN AFICHE (auditoría de los lectores, 19/11/2026): el afiche de otra fecha
+    —la JORNADA 1 de FMS en Vorterix, subida a LKR el 02/11 para el 18/10— o un horario de clases, `rotular_afiche()` lo
+    devuelve vacío, y entonces no se le manda nada al vigía."""
     import anuncios as A
     leido = str(leido or '').strip()
     if not leido:
         return ''
-    return A.rotular_afiche(leido) + '\n' + str((m or {}).get('content') or '')
+    r = A.rotular_afiche(leido, (m or {}).get('timestamp'))
+    return r + '\n' + str((m or {}).get('content') or '') if r else ''
 
 
 def main():
@@ -96,6 +101,12 @@ def _self_check():
     ok(t.startswith('# VALHALLA VOL1') and 'HORARIO: 7PM CHILE' in t and t.endswith('@everyone'),
        'el texto del afiche va con sus rótulos y, abajo, lo que escribió el organizador')
     ok(texto_para({'content': 'x'}, '   ') == '', 'un afiche que no dijo nada no se manda como texto')
+    # 🔴 la JORNADA 1 de FMS en Vorterix (LKR, msg 1566773725909622885), subida el 02/11/2026 para el 18/10: con cuándo
+    # se publicó no es un afiche y no se le manda nada al vigía. Subida el 17/10, sí
+    jor = 'JORNADA 1\nBUENOS AIRES\nDOM. 18 DE OCTUBRE\nLUGAR: TEATRO VORTERIX\nINICIO FMS: 17:30H'
+    ok(texto_para({'content': '@everyone', 'timestamp': '2026-11-02T11:19:25.000000+00:00'}, jor) == ''
+       and texto_para({'content': '@everyone', 'timestamp': '2026-10-17T11:19:25+00:00'}, jor).startswith('# JORNADA 1'),
+       'el afiche de otra fecha (JORNADA 1, subida el 02/11 para el 18/10) no se le manda al vigía')
     import anuncios as A
     a = A.parsear({'id': '1', 'timestamp': '2026-10-04T18:00:00', 'author': {'global_name': 'x'},
                    'content': texto_para({'content': '@everyone'}, 'VALHALLA\nVOL1\nDOMINGO 4 DE OCTUBRE\n7PM CHILE')},

@@ -184,6 +184,12 @@ def _hijo(salida):
     # tiene las batallas de las tres, y las dos nuevas se salteaban como «la misma, con otro nombre». Los eventos que
     # se piden por número se sacan de esa comparación: se están volviendo a leer, no están cargados. Lo que entra
     # sigue sin escribirse si no se nombra con `--entran`
+    # ⚠️ Y EL NOMBRE DE LA LLAVE DEL LINK SÓLO SE CAMBIA ACÁ, EN EL RECÁLCULO (`--leer N`), NUNCA EN UNA CORRIDA DEL
+    # CICLO (revisión del frente, 20/11/2026): desde el #651, la llave cuyo mensaje está en los `links` de un evento
+    # cargado conserva el nombre cargado (`llaves_a_entrada.nombre_de_la_cargada()`), así que un nombre puesto a mano en
+    # `datos/nombres_llaves.json` para ESA llave lo deshace sin avisar la primera corrida del ciclo que pase en el medio.
+    # Va en la misma corrida que el `--leer`. Las llaves que se parten y NO son las del link (las dos nuevas del #533)
+    # no tienen ese problema
     if leer:
         _nums = {n.strip() for n in leer.split(',') if n.strip().isdigit()}
         L._CARGADAS[0] = [x for x in L._cargadas() if str(x.get('n')) not in _nums]

@@ -136,9 +136,14 @@ def campeones(llaves, instantes):
     return out
 
 
-def most_wanted(mw):
-    """🎯 las cazas, 🛡️ quien sobrevivió y 🗳️ El Elegido, de la temporada del período de ahora."""
+def most_wanted(mw, vis=None):
+    """🎯 las cazas, 🛡️ quien sobrevivió y 🗳️ El Elegido, de la temporada del período de ahora.
+
+    `vis`, `{número de llave: nombre que se muestra}` de `con_nombre_visible()`: la caza guarda en `datos/mw.json` el
+    nombre del evento como estaba ese día, y el #530 dice «NOMBRE DE LA COMPETENCIA» (MCNadie cazó a Makmah). Se va por
+    el número de la llave (`n`), no por el nombre."""
     import most_wanted as MW
+    vis = vis or {}
     out = []
     for per in MW.periodos(mw or {}):
         for b in per.get('buscados') or []:
@@ -149,7 +154,8 @@ def most_wanted(mw):
                 c = b['caza']
                 por = c.get('por') or []
                 out.append({'tipo': 'caza', 't': c.get('t') or per.get('fin') or '', 'quien': [y['n'] for y in por],
-                            'a': b['n'], 'cat': b.get('cn') or '', 'ev': c.get('evento') or '',
+                            'a': b['n'], 'cat': b.get('cn') or '',
+                            'ev': vis[str(c.get('n'))] if str(c.get('n')) in vis else c.get('evento') or '',
                             'sv': c.get('sv') or '', 'pts': sum(y.get('cobra') or 0 for y in por)})
             elif b.get('estado') == 'sobrevivio' and per.get('fin'):
                 out.append({'tipo': 'sobrevivio', 't': per['fin'], 'quien': [b['n']], 'cat': b.get('cn') or '',
@@ -708,11 +714,32 @@ def con_claves(items, tabla, entera=None):
     return out
 
 
+def con_nombre_visible(regs, nombres=None):
+    """`(llaves, {número: nombre})`: las llaves cuyo nombre es una plantilla sin llenar, con el nombre que se MUESTRA
+    (`llaves_web.a_la_vista()`), y cuáles son. ⚠️ Una copia: `regs` no se toca.
+
+    🏷️ PUNTO 36 DE LA AUDITORÍA DE LOS LECTORES, LA OTRA MITAD (revisión del 20/11/2026). `subir_web.py` le cambiaba el
+    nombre a la llave, al calendario y al historial del perfil, pero el muro lee `datos/llaves_t1.json` por su lado:
+    yinn «campeón de DETALLES DEL EVENTO» (#531), Verc «campeón de ORDEN DEL CHYPHER» (#596), Xubaru «campeón de
+    Inserte Nombre de la Compe» (#470) —en su mismo perfil, el historial decía FREESTYLE LEAGUE—, PichulaMc (#530) y
+    el «tercero en Inserte Nombre de la Compe» de Sin Limites. Todo lo que el muro hace con el nombre es mostrarlo (la
+    identidad de cada publicación es el número de llave: `id_de()`), así que acá se puede cambiar.
+    ⚠️ «(sin titulo)» llega como `''`: `mes_otros.que_es()` pone entonces «un evento» y la página «la llave #N»
+    (`nombreEv()`); con el texto, MES AWARDS diría «campeón de (sin titulo)»."""
+    import llaves_web as LW
+    vis = {str(n): ('' if v == '(sin titulo)' else v) for n, v in LW.a_la_vista(regs, nombres).items()}
+    if not vis:
+        return regs, {}
+    return {n: dict(r, nombre=vis[str(n)]) if str(n) in vis else r for n, r in (regs or {}).items()}, vis
+
+
 def _fuentes():
     """De dónde sale lo que se vuelve a armar en cada corrida."""
     import llaves_web as LW
     regs = LW.leer()
-    return {'llaves': regs, 'instantes': LW.instantes(regs), 'mw': _j('datos', 'mw.json'),
+    # 🏷️ con el nombre que se muestra (punto 36): ver `con_nombre_visible()`
+    llaves, vis = con_nombre_visible(regs)
+    return {'llaves': llaves, 'vis': vis, 'instantes': LW.instantes(regs), 'mw': _j('datos', 'mw.json'),
             'precios': _j('datos', 'precios.json'), 'mult': _j('datos', 'multiplicadores.json'),
             'anuncios': _j('datos', 'anuncios.json'), 'pase': _j('datos', 'pase_niveles.json'),
             'ligas': _j('datos', 'ligas.json'), 'promos': _j('datos', 'promos.json'),
@@ -879,7 +906,7 @@ def _todo(p, guardado, ahora, fuentes, promos_por=None):
     solos_fijos = (de_ll + MS.de_semanas(fuentes.get('mult'), fuentes.get('llaves'), fuentes.get('instantes'), svs, ahora)
                    + MS.de_crews(fuentes.get('crews_vivas'), p.get('tabla')))
     todo = (anotados + camps + solos_fijos
-            + most_wanted(fuentes.get('mw')) + precios_cobrados(fuentes.get('precios'))
+            + most_wanted(fuentes.get('mw'), fuentes.get('vis')) + precios_cobrados(fuentes.get('precios'))
             + premios(fuentes.get('mult')) + anuncios(fuentes.get('anuncios'))
             + pase(fuentes.get('pase'), p.get('tabla')) + sorteos(fuentes.get('pase'), p.get('tabla'))
             + novedades(p.get('novedades'))
@@ -1267,6 +1294,31 @@ def _self_check():
            'la clave de una publicación, también por los alias; el nombre exacto de la tabla gana siempre')
     finally:
         _ALIAS_MURO[0] = viejo_al
+    # 🏷️ LA PLANTILLA SIN LLENAR NO SE PUBLICA COMO NOMBRE (punto 36, revisión del 20/11/2026), con los de verdad: #470
+    # «Inserte Nombre de la Compe» (FFA, 14/10; Xubaru campeón, Sin Limites tercero) con su anuncio guardado, FREESTYLE
+    # LEAGUE; #531 «DETALLES DEL EVENTO» (FFA, 26/10; yinn) sin ninguno, así que vacío; y la caza del #530 (MCNadie a
+    # Makmah), por el número. Una llave con su nombre, igual; y `regs` no se toca
+    _l470 = 'https://discord.com/channels/1468472442925092958/1487207377601040516/1559799289608151111'
+    _l531 = 'https://discord.com/channels/1468472442925092958/1487207377601040516/1564408032534859868'
+    _rg = {'470': {'nombre': 'Inserte Nombre de la Compe', 'sv': 'FFA', 'dia': '2026-10-14', 'links': [_l470],
+                   'tabla': [['Xubaru', 'Campeón'], ['Otro', 'Subcampeón'], ['Sin Limites', 'Tercero']]},
+           '531': {'nombre': 'DETALLES DEL EVENTO', 'sv': 'FFA', 'dia': '2026-10-26', 'links': [_l531],
+                   'tabla': [['yinn', 'Campeón']]},
+           '9': {'nombre': 'COPA', 'sv': 'FFA', 'dia': '2026-10-27', 'links': [], 'tabla': [['Ana', 'Campeón']]}}
+    _vl, _vv = con_nombre_visible(_rg, {'1559799289608151111': {'nombre_anuncio': 'FREESTYLE LEAGUE'}})
+    _cp = {x['ll']: x['ev'] for x in campeones(_vl, {})}
+    import muro_solos as _MSv
+    _pd = [x['ev'] for x in _MSv.de_llaves(_vl, {}, None)[0] if x['tipo'] == 'podio' and x['quien'] == ['Sin Limites']]
+    _cz = most_wanted({'actual': {'id': '2026-10-26', 'inicio': '2026-10-26T00:00:00Z', 'buscados': [
+        {'n': 'Makmah', 'cat': 'rey', 'cn': 'El Rey', 'estado': 'cazado', 'caza': {
+            'n': 530, 'evento': 'NOMBRE DE LA COMPETENCIA', 'sv': 'DDF', 't': '2026-10-26T22:03:17Z',
+            'por': [{'n': 'MCNadie', 'cobra': 20000}]}}]}}, {'530': ''})
+    ok(_cp == {470: 'FREESTYLE LEAGUE', 531: '', 9: 'COPA'} and _pd == ['FREESTYLE LEAGUE']
+       and [x['ev'] for x in _cz if x['tipo'] == 'caza'] == [''] and _vv == {'470': 'FREESTYLE LEAGUE', '531': ''}
+       and _rg['470']['nombre'] == 'Inserte Nombre de la Compe' and con_nombre_visible(
+           {'9': _rg['9']}, {})[0] == {'9': _rg['9']},
+       'la plantilla como nombre (#470, #531, la caza del #530) se publica con el que se muestra: FREESTYLE LEAGUE o '
+       'vacío («un evento»)  %s · %s' % (_cp, _pd))
     print('\n   %s\n' % ('todo bien' if not mal else '🔴 %d mal' % mal))
     return mal
 

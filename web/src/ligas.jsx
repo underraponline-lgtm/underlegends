@@ -1485,6 +1485,11 @@ function cuentas(liga, ls, hs, det) {
     const h = hs[L.id];
     ((det[L.id] || {}).fechas || []).forEach((f) => f.b.forEach((b) => {
       if (!b[2]) return;
+      // 🪞 la de alguien contra sí mismo no cuenta, como en `bot/ligas.contra_si()` (revisión del punto 19, 20/11/2026):
+      // «CRIZJ vs PIPAS» (FMS Perú, 13/10) da CrisZJ de los dos lados, y acá le sumaba una ganada y dos jugadas, y una
+      // ganada a Perú, que empata con España en «Los países»
+      const ka = h.kDe(b[0]);
+      if (ka && ka === h.kDe(b[1])) return;
       [b[0], b[1]].forEach((raw) => {
         const k = h.kDe(raw);
         const g = b[2] === raw ? 1 : 0;

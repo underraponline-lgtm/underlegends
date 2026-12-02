@@ -20,10 +20,21 @@ Urban Freestyle— y las rondas que Python saca de cada una:
 
 Si alguien toca el lector de un lado solo, CI se pone rojo en el otro.
 
-⚠️ SÓLO LAS RONDAS, NO LOS PUNTOS NI LOS GANADORES DUDOSOS. La llave en vivo
-no suma nada —los puntos siguen saliendo del ciclo— y el que decide quién
-pasó con parecidos y con el padrón es Python. Lo que la página tiene que
-leer igual es la forma: qué rondas hay y quiénes pelean en cada batalla.
+⚠️ LAS RONDAS, Y NO LOS PUNTOS. La llave en vivo no suma nada —los puntos
+siguen saliendo del ciclo—. Lo que la página tiene que leer igual es la
+forma: qué rondas hay y quiénes pelean en cada batalla.
+
+🔍 Y DESDE EL 20/11/2026 TAMBIÉN QUIÉN PASÓ, en la lista `ganadores`
+(auditoría de los lectores, punto 32). Esto decía «ni los ganadores
+dudosos: el que decide con parecidos es Python», y en vivo 90 batallas de
+las 242 llaves del caché quedaban sin ganador mientras el ciclo las daba.
+La página trajo las reglas de TEXTO de `escuchar.resolver()` —el parecido,
+el robado, el nombre que crece, el revivido y la negrita—, y estos casos
+dicen que las dos dan lo mismo sobre el mismo texto, sin el tercer puesto
+(que el podio de Python arma aparte). Lo que necesita el padrón, las
+inscripciones o los nombres de cada mención sigue siendo del ciclo:
+
+    python bot/llaves_casos.py --ganadores <casos.json>   [{que, texto}] -> rehace `ganadores`
 
 ⚠️ LAS MENCIONES VAN TAPADAS (`<@1>`): el repo es público.
 """
@@ -257,6 +268,33 @@ def rondas(texto):
     return [[r, [list(b) for b in bs]] for r, bs in E.rondas_de(E.traducir(E.plano(texto)))]
 
 
+def ganadores(texto):
+    """Quién pasó, como la página lo tiene que decir igual (punto 32): `[[ronda, [lados], ganador, pasan]]` de
+    `escuchar.resolver()` sin contexto —sin inscriptos, padrón ni menciones—, que es lo que la página sabe. `pasan` es
+    cuántos pasan cuando no hay un ganador (0 si hay uno, o si no pasó nadie). Sin el TERCER LUGAR: el podio de Python
+    arma esa batalla aunque la llave no la tenga, y la página no la dibuja."""
+    out = []
+    for r, lados, g, z in E.resolver(E.traducir(E.plano(texto))):
+        if r == 'TERCER LUGAR':
+            continue
+        m = re.match(r'pasan (\d+)', z or '')
+        out.append([r, list(lados), g or '', int(m.group(1)) if m else 0])
+    return out
+
+
+def armar_ganadores(archivo):
+    """Rehace la lista `ganadores` del contrato desde un json `[{que, texto}]`, con las menciones tapadas."""
+    with io.open(archivo, encoding='utf-8') as f:
+        nuevos = json.load(f)
+    with io.open(CASOS, encoding='utf-8') as f:
+        d = json.load(f)
+    d['ganadores'] = [{'que': c['que'], 'texto': tapar(c['texto']), 'batallas': ganadores(tapar(c['texto']))}
+                      for c in nuevos]
+    with io.open(CASOS, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+    print('%d caso(s) de ganadores en %s' % (len(d['ganadores']), os.path.relpath(CASOS, BASE)))
+
+
 def tapar(texto):
     """Las menciones tapadas, numeradas en el orden en que aparecen."""
     ids = {}
@@ -285,16 +323,19 @@ def armar(scan):
     for que, t in INVENTADOS:
         casos.append({'que': que, 'texto': t, 'rondas': rondas(t)})
     # ⚠️ LOS DE #VEREDICTOS SE QUEDAN: no salen de un barrido de llaves
+    # 🔍 y tampoco las otras listas —`funa`, `llaves_v`, `ganadores` (punto 32)—, que tampoco salen de él y se perdían
     try:
         with io.open(CASOS, encoding='utf-8') as f:
-            ver = json.load(f).get('veredictos') or []
+            antes = json.load(f)
     except (OSError, ValueError):
-        ver = []
+        antes = {}
+    otras = {k: v for k, v in antes.items() if k not in ('_leeme', 'casos', 'veredictos')}
     with io.open(CASOS, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump({'_leeme': 'El contrato entre escuchar.py y bot/paginas/llave_vivo.js. '
-                             'Se rehace con `python bot/llaves_casos.py --armar <scan>`; '
-                             'los de #veredictos, con `--veredictos <que> <filas.json>`.',
-                   'casos': casos, 'veredictos': ver}, f, ensure_ascii=False, indent=1)
+        json.dump(dict({'_leeme': 'El contrato entre escuchar.py y bot/paginas/llave_vivo.js. '
+                                  'Se rehace con `python bot/llaves_casos.py --armar <scan>`; '
+                                  'los de #veredictos, con `--veredictos <que> <filas.json>`.',
+                        'casos': casos, 'veredictos': antes.get('veredictos') or []}, **otras),
+                  f, ensure_ascii=False, indent=1)
     print('%d casos en %s' % (len(casos), os.path.relpath(CASOS, BASE)))
 
 
@@ -440,6 +481,11 @@ def _self_check():
         ok = llaves_v(c['filas']) == c['llaves']
         mal += not ok
         print('   %s llave de veredictos: %s' % ('✅' if ok else '🔴', c['que']))
+    # 🔍 quién pasó (punto 32): Python sigue dando lo anotado, y `node bot/llave_vivo_prueba.mjs` dice que la página también
+    for c in d.get('ganadores') or []:
+        ok = ganadores(c['texto']) == c['batallas']
+        mal += not ok
+        print('   %s quién pasó: %s' % ('✅' if ok else '🔴', c['que']))
     # 🌲 la tabla de letras parecidas es UNA, escrita tres veces: Python, la página y el vigía (12/10/2026)
     for js in ('paginas/llave_vivo.js', 'avisos.js'):
         with io.open(os.path.join(SCR, js), encoding='utf-8') as f:
@@ -477,5 +523,8 @@ if __name__ == '__main__':
         sys.exit(0)
     if '--funa' in sys.argv:
         armar_funa()
+        sys.exit(0)
+    if '--ganadores' in sys.argv:
+        armar_ganadores(sys.argv[sys.argv.index('--ganadores') + 1])
         sys.exit(0)
     print(__doc__)

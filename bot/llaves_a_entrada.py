@@ -87,23 +87,17 @@ MIN_PLANTEL = 4
 IGUAL = 0.6
 
 
-def no_suman(hallazgos, fuera=None, solo_temp=None):
-    """🤝 `(los que suman, los que no)`: las llaves de un servidor que no suma al ranking (Tier 2 y 3, o `suma` apagado
-    en el Dashboard: `tiers.guilds_sin('suma')`) se leen y se siguen en vivo, pero NO entran a `Entrada` (Dlx,
-    20/10/2026: «tier 2 y 3 no cuentan para el ranking»). Es la única puerta: lo que no pasa por acá no llega al ranking.
-    Sin poder leer los niveles, no entra ninguna de las que ya se sabía que no suman: la lista de antes."""
+def _puerta(fuera=None, solo_temp=None):
+    """🤝 Lo que mira la puerta de `no_suman()`: `(fuera, solo_temp, minimo, desde)`. `fuera` son los guilds que no suman
+    (`suma` apagado), `solo_temp` los que suman sólo a la Temporada (sin `competitivo`) y `minimo` la gente que éstos
+    piden. Vive aparte porque `para_ver()` tiene que decir POR QUÉ no sumó una llave, y eso lo dice esta misma puerta,
+    no una copia de la regla (punto 35 de la auditoría de los lectores, 19/11/2026)."""
     if fuera is None:
         try:
             import tiers as _TI
             fuera = _TI.guilds_sin('suma')
         except Exception:                                # noqa: BLE001
             fuera = set()
-    si, no = [], []
-    for h in hallazgos:
-        (no if str(h.get('guild') or '') in fuera else si).append(h)
-    # 🏆 LOS QUE SUMAN SÓLO A LA TEMPORADA (T2 y T3 desde el 26/10/2026, `tiers.PRESET`) PIDEN 8 PARTICIPANTES: un evento
-    # chico no entra. Se cuenta por EVENTO y no por mensaje —una llave se postea por rondas, y la de la final sola son
-    # dos nombres—: las llaves del servidor se agrupan como el resto (`agrupar()`) y cuenta el plantel del grupo
     if solo_temp is None:
         try:
             import tiers as _TI
@@ -112,11 +106,28 @@ def no_suman(hallazgos, fuera=None, solo_temp=None):
             solo_temp, minimo, desde = set(), 8, ''
     else:
         minimo, desde = 8, ''
+    return fuera, solo_temp, minimo, desde
+
+
+def no_suman(hallazgos, fuera=None, solo_temp=None):
+    """🤝 `(los que suman, los que no)`: las llaves de un servidor que no suma al ranking (Tier 2 y 3, o `suma` apagado
+    en el Dashboard: `tiers.guilds_sin('suma')`) se leen y se siguen en vivo, pero NO entran a `Entrada` (Dlx,
+    20/10/2026: «tier 2 y 3 no cuentan para el ranking»). Es la única puerta: lo que no pasa por acá no llega al ranking.
+    Sin poder leer los niveles, no entra ninguna de las que ya se sabía que no suman: la lista de antes."""
+    fuera, solo_temp, minimo, desde = _puerta(fuera, solo_temp)
+    si, no = [], []
+    for h in hallazgos:
+        (no if str(h.get('guild') or '') in fuera else si).append(h)
+    # 🏆 LOS QUE SUMAN SÓLO A LA TEMPORADA (T2 y T3 desde el 26/10/2026, `tiers.PRESET`) PIDEN 8 PARTICIPANTES: un evento
+    # chico no entra. Se cuenta por EVENTO y no por mensaje —una llave se postea por rondas, y la de la final sola son
+    # dos nombres—: las llaves del servidor se agrupan como el resto (`agrupar()`) y cuenta el plantel del grupo
     # (y un corte propio de fecha si `tiers.SOLO_TEMPORADA_DESDE` lo tiene; hoy no: cuentan desde el arranque de la T1)
     chicas = {id(h) for h in si if str(h.get('guild') or '') in solo_temp and str(h.get('cuando') or '') < desde}
     for g in set(str(h.get('guild') or '') for h in si) & set(solo_temp):
         for grupo in agrupar([h for h in si if str(h.get('guild') or '') == g]):
-            if len(grupo['plantel']) < minimo:
+            # 🖼️ el plantel sin las imágenes viejas, que traen lo que la IA leyó mal, y en «chicas» TODAS las llaves del
+            # grupo: si no, la imagen vieja de un evento chico sumaba sola (20/11/2026, `sin_imagenes_viejas()`)
+            if len(sin_imagenes_viejas(grupo)['plantel']) < minimo:
                 chicas |= {id(h) for h in grupo['llaves']}
     if chicas:
         no += [h for h in si if id(h) in chicas]
@@ -130,7 +141,7 @@ SIN_SUMAR = os.path.join(BASE, 'datos', 'llaves_sin_sumar.json')
 BASE_N = 10 ** 8
 
 
-def para_ver(sin_sumar, aplicar=False):
+def para_ver(sin_sumar, aplicar=False, fuera=None, solo_temp=None):
     """👀 Las llaves de los servidores que no suman, armadas como las de `datos/llaves_t1.json` pero en
     `datos/llaves_sin_sumar.json`, que lee SÓLO la página (`subir_web.py`: el calendario y «Ver llave»).
 
@@ -139,9 +150,17 @@ def para_ver(sin_sumar, aplicar=False):
     Wanted, las insignias, los multiplicadores y los MES AWARDS. El motor sólo arma la tabla —quién llegó a dónde— y los
     puntos van en 0, así ni la página dice que alguien sumó.
 
+    Cada registro lleva además su gente y, si no sumó por eso, el mínimo que no alcanzó (`con_personas()`).
+
     Lo de cada corrida reemplaza a lo anterior, salvo las que Discord ya no muestra: ésas se quedan."""
     import motor
     import llaves_web as LW
+    fuera, solo_temp, minimo, _desde = _puerta(fuera, solo_temp)
+
+    def _pide(guild):
+        # 👥 lo que la puerta pide a ese servidor: el mínimo si suma sólo a la Temporada, nada si no suma o suma entero
+        g = str(guild or '')
+        return minimo if g in solo_temp and g not in fuera else 0
     mods = {'walkin': {0: 0.0, 1: 0.0, 2: 0.0, 3: 0.0}, 'revivido': 0.0, 'invitado': 0.0}
     try:
         # la copia de `Config` alcanza: los puntos van en 0, la tabla sólo dice quién llegó a dónde
@@ -154,7 +173,7 @@ def para_ver(sin_sumar, aplicar=False):
     except (OSError, ValueError):
         viejo = {}
     regs = {k: v for k, v in viejo.items() if not k.startswith('_')}
-    nuevas = 0
+    nuevas, hechas = 0, set()
     grupos = agrupar(sin_sumar)
     # 🔑 SIN TÍTULO, EL NOMBRE DE SU ANUNCIO, como en el camino de las que suman (`nombre_por_anuncio()`). Primero los
     # anuncios que ya tienen su llave por el nombre: dos llaves no se llevan el mismo
@@ -177,8 +196,11 @@ def para_ver(sin_sumar, aplicar=False):
                 nom = nombre_por_anuncio(g, guardados, anuncios, tomados) or nom
             sv = codigo_servidor(h0.get('guild'))[0] or ''
             filas = []
-            for h in g['llaves']:
-                filas += filas_de(h, nom, fec)[0]
+            # 🖼️ las filas, de la imagen más nueva; el nombre y la fecha, de todas (`sin_imagenes_viejas()`)
+            for h in sin_imagenes_viejas(g)['llaves']:
+                f_h, d_h, _s_h = filas_de(h, nom, fec)
+                # ❤️ la batalla de un 5 vidas que quedó sin ganador va al tablero, en su lugar (ver `vidas_con_dudas()`)
+                filas += vidas_con_dudas(f_h, d_h) if h.get('vidas') else f_h
             if not filas or nom == '(sin titulo)':
                 continue
             n = BASE_N + int(h0['msg_id']) % BASE_N
@@ -192,9 +214,50 @@ def para_ver(sin_sumar, aplicar=False):
         r = dict(LW.armar(ev, links, pendientes=[]), ns=1)
         # los puntos del motor ordenan la tabla (el campeón primero) y después se borran: no sumó nada
         r['tabla'] = [[q, pos, 0] for q, pos, _p in r.get('tabla') or []]
+        # ❤️ UN 5 VIDAS SIN TERMINAR NO TIENE PODIO (punto 34 de la auditoría de los lectores, 19/11/2026): ver
+        # `vidas_sin_terminar()`. Y sus avisos `VIDAS:` del motor se dicen acá: en el camino que suma van a Pendientes, y
+        # en éste se perdían (lo que no suma no le pregunta nada a Dlx: «No cuenta para nada»)
+        r, sin_t = vidas_sin_terminar(r)
+        # 👥 LA GENTE QUE CONTÓ LA PUERTA, no el formato (punto 35): el plantel del grupo, que es lo que mide `no_suman()`.
+        # ⚠️ Un 5 vidas de #veredictos no trae texto y su plantel da 0: ahí, la gente de sus batallas (`personas_de()`).
+        # Y ésa NO es lo que contó la puerta (revisión del 20/11/2026): para `no_suman()` ese 5 vidas tiene plantel 0, así
+        # que en un servidor que suma sólo a la Temporada no suma nunca, tenga la gente que tenga (5 VIDAS 18:53, LKR
+        # 13/11: plantel 0 en la puerta y 7 en el tablero). Hoy no hace daño —tuvieron 7 y 6, y «pide 8» es cierto—;
+        # que la puerta los cuente es otro punto, porque mueve puntos
+        r = con_personas(r, len(g['plantel']) or None, _pide(h0.get('guild')))
+        if any(h.get('vidas') for h in g['llaves']):
+            # (una vez cada uno: «pelea después de perder» sale en cada batalla de más)
+            avs = list(dict.fromkeys(a for a in ev.get('avisos') or () if str(a).startswith('VIDAS:')
+                                     and not (sin_t and 'terminan' in str(a))))
+            if sin_t:
+                print('   ❤️ %s (%s · %s): sin terminar, %d en pie%s: el tablero, sin podio'
+                      % (nom, sv, fec, sin_t['en_pie'], ' y %d batalla(s) sin ganador' % sin_t['sin_ganador']
+                         if sin_t['sin_ganador'] else ''))
+            for a in avs:
+                print('   ❤️ %s (%s · %s): %s' % (nom, sv, fec, a))
         if regs.get(str(n)) != r:
             nuevas += 1
         regs[str(n)] = r
+        hechas.add(str(n))
+    # ❤️ y los que ya estaban guardados y esta corrida no volvió a armar —Discord ya no los muestra, o #veredictos los
+    # olvidó—: se quedan (ver arriba), y con el podio que se les inventó si no se les saca acá
+    for k in [k for k in regs if k not in hechas]:
+        r, sin_t = vidas_sin_terminar(regs[k])
+        if sin_t and r != regs[k]:
+            print('   ❤️ %s (%s · %s): guardado con podio y sin terminar, %d en pie: el tablero, sin podio'
+                  % (r.get('nombre'), r.get('sv'), r.get('fecha'), sin_t['en_pie']))
+        # 👥 y su gente, si se guardó antes de que la llevara (punto 35): contada en el registro —ya no hay plantel—, con
+        # el guild de su link, y SÓLO SI CUADRA CON EL FORMATO (`personas_que_cuadran()`, revisión del 20/11/2026): sin
+        # plantel se contaba de menos y quedaba así para siempre. La que ya la tiene se queda con la suya: es la gente del
+        # registro, contada con los tiers del día en que se marcó (⚠️ `pide` no se vuelve a mirar si el servidor cambia
+        # de tier)
+        if 'personas' not in r:
+            _pz = personas_que_cuadran(r)
+            if _pz is not None:
+                r = con_personas(r, _pz, _pide(_guild_de(r)))
+        if r != regs[k]:
+            regs[k] = r
+            nuevas += 1
     print('   👀 %d llave(s) de servidores que no suman, para verlas en la página (%d nueva(s) o cambiada(s))'
           % (len(regs), nuevas))
     if aplicar and nuevas:
@@ -207,6 +270,201 @@ def para_ver(sin_sumar, aplicar=False):
             json.dump(d, f, ensure_ascii=False, indent=1, sort_keys=True)
             f.write('\n')
     return regs
+
+
+#: ❤️ el «lugar» de quien todavía tiene vidas en un 5 vidas sin terminar (`vidas_sin_terminar()`): no es un puesto, y es
+#: la palabra que ya usa el tablero de la página (`Vidas` en web/src/llave.jsx: «en pie» / «cayó en la batalla N»)
+EN_PIE = 'En pie'
+_VIDAS_R = re.compile(r'^(\d+)\s*vidas?$', re.I)
+
+
+def vidas_con_dudas(filas, dudas):
+    """❤️ Las filas de un 5 vidas con las batallas que quedaron SIN GANADOR, en su lugar y con el ganador vacío. Sólo
+    para la página (`para_ver()`): el motor no le saca una vida a nadie por ellas (`motor.lugares_vidas()`), y el
+    tablero las muestra como «Sin ganador: no le sacó vida a nadie».
+
+    🔴 LKR, 13/11/2026 (msg 1570949682635481330): la batalla 23, TOKIO vs PLAYER, no tuvo un solo voto en texto.
+    `filas_vidas()` la manda a ✅ Decidir como duda, y `para_ver()` se quedaba sólo con las filas (`filas_de(...)[0]`):
+    la batalla desaparecía sin aviso, y era la que decía que el evento seguía. En el camino que suma esa misma duda
+    congela el evento entero hasta que alguien la conteste; acá —«No cuenta para nada»— no se pregunta, se muestra.
+
+    ⚠️ La réplica empatada no es una duda (la decide la de después) y sigue afuera, como en el camino que suma."""
+    extra = []
+    for d in dudas or ():
+        m = re.search(r'batalla (\d+)$', str(d[1] if len(d) > 1 else ''))
+        lados = list(d[4]) if len(d) > 4 and d[4] else []
+        if not m or len(lados) != 2 or not filas:
+            continue
+        extra.append(dict(filas[0], ladoA=lados[0], ladoB=lados[1], ganador='',
+                          notas='batalla %s · sin ganador: %s' % (m.group(1), d[3] if len(d) > 3 else '')))
+    if not extra:
+        return filas
+
+    def _n(f):
+        m = re.match(r'batalla (\d+)', str(f.get('notas') or ''))
+        return int(m.group(1)) if m else 0
+    return sorted(list(filas) + extra, key=_n)
+
+
+def vidas_sin_terminar(r):
+    """❤️ `(registro, info)`: el registro de un 5 vidas que no terminó, con su tabla sin podio. `info` es `None` si
+    terminó o si no es de vidas (y el registro vuelve igual); si no, `{'en_pie', 'cayeron', 'sin_ganador', 'vidas'}`.
+
+    🔴 EL PODIO INVENTADO (punto 34 de la auditoría de los lectores, 19/11/2026). `motor.lugares_vidas()` ordena a los
+    que terminan en pie por las vidas que les quedan, y los que tienen las mismas empatan: es la regla de Dlx para un 5
+    vidas CORTADO que suma (28/09/2026, «A y b»), y ahí se carga después de 45 minutos y él lo confirma en ✅ Decidir
+    («❤️ Vidas»). Lo que no suma no pasa por ✅ Decidir, así que ese orden salía publicado como si fuera el resultado:
+      · LKR 13/11 (msg 1570949682635481330): 23 batallas, 7 raperos, sólo 2 se quedaron sin vidas, y la página ponía a
+        Lastima y a Shadow como «Campeón» —una derrota cada uno—, y al perfil de los dos les sumaba un título.
+      · LKR 18/11 (msg 1572796666162057348): 13 batallas, 6 raperos, nadie perdió más de 3 vidas, y Hedorah salía
+        campeón con LAST, Liam y Mathhias de subcampeones.
+    Sin terminar, quien sigue con vidas va como «En pie» (`EN_PIE`), sin lugar, y quien ya las perdió conserva el suyo:
+    ése sí se sabe —el primero en caer es el último—. La tabla va en el orden del tablero: los en pie, de menos vidas
+    perdidas a más, y después los que cayeron, del último en caer al primero (antes, a igual puesto, por el nombre:
+    Calíz, que cayó en la 21, salía antes que LAST, en pie). Y el registro lleva `sin_terminar`.
+
+    ⚠️ TERMINÓ es lo que `escuchar._vidas_de_tanda()` llama `terminada` —todos menos uno sin vidas—, pero contado sobre
+    el REGISTRO (los nombres que ya resolvió el motor) y no sobre el hallazgo: así sirve también para lo que ya estaba
+    guardado y esta corrida no vuelve a armar.
+
+    🔴 UNA BATALLA SIN GANADOR NO SACA AL CAMPEÓN (revisión del 20/11/2026). Decía que tampoco dejaba terminar, y hacía
+    lo contrario de lo que quería: con todos menos uno sin vidas, el que sigue en pie pasaba a «En pie» y los que cayeron
+    se quedaban con Subcampeón, Tercero… —una tabla con subcampeón y sin campeón—. Lo que una batalla sin ganador puede
+    mover es el orden de los que cayeron, no al campeón: él sólo caería si la perdió teniendo ya todas menos una vida
+    perdida, y ése es el único caso en que no terminó. Hoy no hay ninguno real (de las 49 llaves que no suman, los únicos
+    5 vidas son los dos de LKR).
+
+    ⚠️ EL LUGAR DE QUIEN CAYÓ NO ES TAN SEGURO SI EL MOTOR AVISA QUE PELEÓ DESPUÉS (`VIDAS:` en el log de la corrida). El
+    13/11, Rbk pierde su quinta vida en la 16 y después gana la 19 y pierde la 20; y la 10 y la 11 son Tokio contra Rbk
+    seguidas, las dos 1–0, con forma de una réplica leída como dos batallas. Si la 10 fue réplica, Rbk cayó en la 20 y no
+    en la 16. Hoy no cambia nada a la vista —Rbk 7.º y Calíz 6.º, los dos «Cuartos»—, pero el lugar se da por el conteo.
+
+    ⚠️ NO TOCA `datos/llaves_t1.json`: un 5 vidas que suma y se cortó lo ordena la regla de Dlx, con su confirmación."""
+    rs = [R for R in (r or {}).get('rondas') or [] if R.get('b')]
+    m = _VIDAS_R.match(str(rs[0].get('r') or '').strip()) if len(rs) == 1 else None
+    if not m or not int(m.group(1)):
+        return r, None
+    N = int(m.group(1))
+    perd, cae, sin_g, en_sin_g = {}, {}, 0, set()
+    for i, b in enumerate(rs[0]['b'], 1):
+        lados = [x for x in (b[0] if b else None) or [] if x]
+        g = (b[1] if len(b) > 1 else '') or ''
+        for x in lados:
+            perd.setdefault(E.norm(x), 0)
+        if not g:
+            if 'réplica' not in str(b[2] if len(b) > 2 else ''):
+                sin_g += 1
+                # quién estaba en ella: ver abajo
+                en_sin_g |= {E.norm(x) for x in lados}
+            continue
+        p = [x for x in lados if E.norm(x) != E.norm(g)]
+        if len(lados) != 2 or len(p) != 1:
+            continue
+        k = E.norm(p[0])
+        perd[k] += 1
+        if perd[k] == N:
+            cae[k] = i
+    # 🔴 terminó: todos menos uno sin vidas. Una batalla sin ganador sólo lo impide si el que queda en pie la peleó y
+    # termina con todas menos una perdidas: si la perdió, cayó él también. Ver arriba
+    if len(perd) > 1 and len(cae) == len(perd) - 1 \
+            and not any(k in en_sin_g and perd[k] == N - 1 for k in perd if k not in cae):
+        return r, None
+    tabla = list(r.get('tabla') or [])
+    pos = {id(t): i for i, t in enumerate(tabla)}
+    en_pie = sorted((t for t in tabla if E.norm(t[0]) not in cae),
+                    key=lambda t: (perd.get(E.norm(t[0]), 0), pos[id(t)]))
+    fuera = sorted((t for t in tabla if E.norm(t[0]) in cae), key=lambda t: (-cae[E.norm(t[0])], pos[id(t)]))
+    nueva = [[t[0], EN_PIE] + list(t[2:]) for t in en_pie] + [list(t) for t in fuera]
+    return dict(r, tabla=nueva, sin_terminar=1), {'en_pie': len(en_pie), 'cayeron': len(fuera),
+                                                  'sin_ganador': sin_g, 'vidas': N}
+
+
+def personas_de(r):
+    """👥 La gente distinta de un registro ya armado (`llaves_web.armar()`), normalizada: los lados de sus batallas —con
+    los equipos partidos: «Habraham 🇭🇳, Raizer» son dos—, la fase de una nave de funa y la tabla. Es lo que se puede
+    contar cuando ya no hay plantel: lo guardado que la corrida no vuelve a leer, y el 5 vidas de #veredictos, que no trae
+    texto (`con_personas()`)."""
+    out = set()
+    for R in (r or {}).get('rondas') or []:
+        for b in R.get('b') or []:
+            for x in (b[0] if b else None) or []:
+                for p in str(x or '').split(','):
+                    if E.norm(p):
+                        out.add(E.norm(p))
+    for f in list((r or {}).get('funa') or []) + list((r or {}).get('tabla') or []):
+        if f and E.norm(f[0]):
+            out.add(E.norm(f[0]))
+    return out
+
+
+def con_personas(r, personas=None, pide=0):
+    """👥 El registro de una llave que no suma con `personas` —la gente distinta— y `pide` —el mínimo que no alcanzó, si
+    es por eso que no sumó—. Sin `personas`, las cuenta en el registro (`personas_de()`).
+
+    🔴 «10 RAPEROS · NO SUMA» CON 7 (punto 35 de la auditoría de los lectores, 19/11/2026). La página ponía
+    `participantes`, que es el FORMATO: el que revive ocupa dos lugares y el equipo con un solo nombre cuenta por dos,
+    porque eso elige la escala (Dlx, 28/09/2026, por la COMPE DEL VACILE: *«en sí el formato es de 16»*). Pero la
+    puerta de un Tier 3 (`no_suman()`) cuenta GENTE —el plantel del evento— contra `tiers.MIN_SOLO_TEMPORADA`, y el
+    Dashboard le dice al socio que sus eventos de 8 o más suman. Así que DISOBEY (CEU, 25/09, msg 1553149282754760759)
+    decía «10 raperos · No suma al ranking» con 7 personas —LAST, Telmex y Krish juegan dos veces en cuartos—, y YYY891
+    (CEU, 24/09, msg 1552719256368578631) «9» con 7: 13 llaves que no suman mostraban 8 o más.
+    ⚠️ `participantes` NO SE TOCA: es la escala del motor (`motor.escala_de()`), la regla de Dlx del 28/09. Esto es un
+    campo aparte, sólo para la página: «7 raperos · No suma: pide 8».
+    ⚠️ `pide` sólo si de verdad no llegó: con la gente del mínimo para arriba no sumó por otra cosa (el servidor no
+    sumaba cuando se leyó, como la RAP SIN GROSERIAS 1 de FDS del 11/10, con 8), y la página no puede decir «pide 8».
+    Y nunca en un servidor que no suma entero (`suma` apagado): ahí dice «No suma al ranking», como antes."""
+    if personas is None:
+        personas = len(personas_de(r))
+    out = dict(r or {}, personas=int(personas))
+    out.pop('pide', None)
+    if pide and personas < pide:
+        out['pide'] = int(pide)
+    return out
+
+
+def personas_que_cuadran(r):
+    """👥 La gente de un registro guardado SIN plantel —lo que la corrida no vuelve a leer—, sólo si cuadra con su
+    formato: la gente distinta (`personas_de()`) más los que se repiten en la primera ronda (el que revive, el que
+    vuelve a jugar en un triple; una batalla repetida se cuenta una vez) tiene que dar `participantes`. Si no, `None`:
+    la página sigue con `participantes` y «No suma al ranking», como antes, y la corrida siguiente lo vuelve a mirar.
+
+    🔴 SIN PLANTEL SE CONTABA DE MENOS, Y QUEDABA PARA SIEMPRE (revisión del 20/11/2026). `llaves_web.armar()` deja
+    afuera las batallas sin ganador, y al segundo que pasa de un triple no lo trae ninguna fila. Medido sobre las 7
+    llaves que se releen, donde hay con qué comparar: en 2 el registro da menos que la puerta (INICIO 6 contra 7,
+    SUPREMACIA 1 4 contra 6). En lo que se ve: A NOBITA LE ESTAN PEGANDO (CEU 26/09, msg 1553344945312497667), con una
+    sola semifinal guardada, pasaba de «5 raperos» a «2 raperos · No suma: pide 8»; RED BULL REGIONAL CHILE ED.1 (CEU
+    26/09) de 8 a 7, con pipaso sin su batalla de cuartos —si fueron 8, sumaba con la regla del 26/10—; GORROCOPTERO
+    de 10 a 5, Unidos por doraemon de 5 a 4. De las 15 guardadas que se ven cuadran 9 —DISOBEY 7+3=10, YYY891 7+2=9,
+    TIRAR MORBO 7+2=9— y ésas conservan el arreglo.
+
+    ⚠️ Un 5 vidas va aparte: su `participantes` ya es la gente (`V['n']` del motor), y en su única ronda todos se
+    repiten."""
+    rs = [R for R in (r or {}).get('rondas') or [] if R.get('b')]
+    part = int((r or {}).get('participantes') or 0)
+    gente = personas_de(r)
+    if len(rs) == 1 and _VIDAS_R.match(str(rs[0].get('r') or '').strip()):
+        return part or len(gente) or None
+    if not rs or not part:
+        return None
+    vistas, veces = set(), {}
+    for b in rs[0]['b']:
+        lados = tuple(sorted({E.norm(p) for x in (b[0] if b else None) or [] for p in str(x or '').split(',')
+                              if E.norm(p)}))
+        if not lados or lados in vistas:
+            continue
+        vistas.add(lados)
+        for x in lados:
+            veces[x] = veces.get(x, 0) + 1
+    return len(gente) if len(gente) + sum(v - 1 for v in veces.values()) == part else None
+
+
+def _guild_de(r):
+    """El guild de un registro guardado, de su link de Discord (`https://discord.com/channels/<guild>/<canal>/<msg>`)."""
+    for l in (r or {}).get('links') or []:
+        m = re.search(r'/channels/(\d+)/', str(l))
+        if m:
+            return m.group(1)
+    return ''
 
 
 def nombre_por_anuncio(g, guardados=None, anuncios=None, tomados=None):
@@ -294,9 +552,12 @@ _IDS = [None]
 _INSC = [None]
 
 
-#: una bandera con un nombre antes y otro después: ahí va un «+»
+#: la palabra que une a los dos de una pareja: «y», «e», «x», «ft». Suelta, con un espacio después: «yinn», «xx» o
+#: «ezee» son nombres, no conectores
+_CONECTOR_LETRA = '(?:[yYeExX]|[fF][tT]\\.?)'
+#: una bandera con un nombre antes y otro después: ahí va un «+», y el conector que estaba se va (ver `con_mas()`)
 _BANDERA_ENTRE = re.compile('([^\\s\U0001F1E6-\U0001F1FF]\\s*(?:[\U0001F1E6-\U0001F1FF]{2})+)'
-                            '\\s+(?=[^\\s\U0001F1E6-\U0001F1FF+&,/(])')
+                            '\\s+(?:' + _CONECTOR_LETRA + '\\s+|-\\s*)?(?=[^\\s\U0001F1E6-\U0001F1FF+&,/(])')
 
 
 def con_mas(texto):
@@ -308,8 +569,81 @@ def con_mas(texto):
     («TEAM VENECIA 🇲🇦 🇻🇪», «Garxziiscity 🇦🇿🇲🇽 🇻🇪🇦🇷») ni la de adelante
     («🇦🇷 DELUXE»): sólo la que tiene un nombre a cada lado. Es la misma regla
     que `decidir._ENTRE_BANDERAS`.
+
+    🔴 Y EL CONECTOR QUE YA ESTABA SE VA: si no, es el nombre del segundo. La cuenta de Geoka anotó «0223 🇧🇧 y Jahno
+    🇧🇧» para TORNEO CLANDESTINO V.2 (#628, FFA, 12/11/2026) y esto lo dejaba «0223 🇧🇧 + y Jahno 🇧🇧». La llave
+    escribe «[0223 🇺🇦 + Jahno 🇺🇦]», la canonización le ponía la inscripción por parecido, y así cobró cuartos
+    (1.250) «y Jahno», una persona que no existe, que entró a la vitrina, a MW, a las misiones y a los debutantes —y
+    ULAYA lo nombró como debutante en el chat de FFA—. Se come «y», «e», «x» y «ft» (sueltos, con espacio después)
+    y el «-»: medido sobre las 4.000 inscripciones de `anuncios.json` del 20/11, cambian 18 textos y los 18 son
+    conectores (10 de letra: «Ozu 🇺🇾 x Havo 🇺🇾», «Luz 🇨🇱 X GARXZII», «Yinn🇲🇦 ft xx🇮🇨 y tam🇻🇪»; 8 de guion:
+    «yinn 🇨🇦 - mezu 🇨🇦», «okam🇨🇷 -sosa🇺🇾»). El de guion no hacía daño —`norm()` se come el guion— pero es el
+    mismo conector. El «&» ya no recibía «+» y se queda: ya es un separador de equipo. «🆚» y «VS» tampoco se tocan:
+    no son una pareja.
+
+    ⚠️ ESTO NO DICE QUE «0223» SEA GEOKA. En la semi de esa llave el mismo equipo es «[Geoka 🇺🇦 + Jahno 🇺🇦]», y la
+    cuenta de Geoka se anotó como «0223» unas 20 veces, pero quién es quién lo contesta Dlx (✅ Decidir, «¿"0223" es
+    Geoka?»): hasta entonces «0223 🇧🇧» sigue cobrando aparte. Con el «y» fuera, «Jahno 🇧🇧» es melomaniaco, que ya
+    cobra la semi, así que el «nadie siguió» de cuartos no le paga dos veces (`motor`: sólo cobra quien no tiene puesto).
+    👯 Y LA «X» ENTRE DOS NOMBRES CON BANDERA, ANTES (DUO STYLE, DDS, 06/11/2026). La dupla se anotó «LSD 🇵🇪 X Jeixder
+    🇵🇪» (27/10) y «Ozu 🇺🇾 x Havo 🇺🇾»: el «+» caía detrás de la primera bandera y la «X» quedaba pegada al segundo, así
+    que el candidato era «LSD 🇵🇪 + X Jeixder 🇵🇪» y la llave, canonizada contra él, cargaba a alguien llamado «X Jeixder».
+    Con una bandera por nombre, como mínimo (`escuchar._equipo_con_x()`): una «x» suelta puede ser parte de un nombre.
     """
-    return _BANDERA_ENTRE.sub(r'\1 + ', str(texto or ''))
+    return _BANDERA_ENTRE.sub(r'\1 + ', E._equipo_con_x(str(texto or '')))
+
+
+#: una mención en una inscripción, también la de un rol: la misma de `inscripciones._aka()`
+_MENCION_INSC = re.compile(r'<@[&!]?\d+>')
+#: la mención pegada a un «+», «&», «,» o «/», o a un «y», «e», «x» o «ft» suelto: es un integrante de una pareja, no
+#: un adorno. «Akkamarru🇪🇸 y <@1385…>» (FFA, 25/10/2026) sin la mención quedaba «Akkamarru🇪🇸 + y»: el «y» de pareja
+_MENCION_EN_EQUIPO = re.compile('\x00[\\s\U0001F1E6-\U0001F1FF]*(?:[+&,/]|\\s' + _CONECTOR_LETRA + '\\s)'
+                                '|(?:[+&,/]|(?:^|\\s)' + _CONECTOR_LETRA + '\\s)[\\s\U0001F1E6-\U0001F1FF]*\x00')
+
+
+def sin_mencion(texto):
+    """La inscripción sin la mención de adelante: «<@1469…> Lizzenin 🇦🇷» -> «Lizzenin 🇦🇷».
+
+    🔴 LA MENCIÓN NO ES EL NOMBRE, Y TAMPOCO ES QUIÉN ES. MULTIVERS VIDA O MUERTE (#658, LKR, 12/11/2026) le pagó la
+    semifinal, 3.500, a «1469704413013737585 Lizzenin 🇦🇷»: la inscripción la escribió otra cuenta (@martinez4080)
+    con una mención adelante, la canonización le ponía ese texto al «Lizzenin 🇦🇷» de la llave y `nombre_visible()`
+    cambiaba la mención por el número. Y la mención tampoco identifica: esa cuenta no es la de nadie del padrón. Se
+    saca, como ya hace `inscripciones._aka()`; el nombre que queda es el que se compara.
+
+    ⚠️ PERO SI LA MENCIÓN ES UN INTEGRANTE, SE QUEDA. «<@1555…>🇪🇸+KRAVITZ🇨🇷» (FFA, 18/10/2026) es Zaik + Kravitz:
+    sin la mención quedaba «🇪🇸+KRAVITZ🇨🇷», o sea UNO llamado Kravitz, y así es como el #595 le pagó a Zaik. Con la
+    mención adentro, `escuchar.canonizador()` no se la da a un lado que no la trae.
+    """
+    t = str(texto or '')
+    if not _MENCION_INSC.search(t):
+        return t
+    if _MENCION_EN_EQUIPO.search(_MENCION_INSC.sub('\x00', t)):
+        return t
+    return re.sub(r'\s+', ' ', _MENCION_INSC.sub(' ', t)).strip()
+
+
+#: el «+» suelto de una inscripción: «+Kravitz🇨🇷», «vandu 🇨🇦 +» (FFA), «VR🇨🇴 +» (ACAD)
+_SEP_SUELTO = re.compile(r'^[\s+&,/]+|[\s+&,/]+$')
+
+
+def sin_separador_suelto(texto):
+    """«vandu 🇨🇦 +» -> «vandu 🇨🇦»: el «+» de «me anoto», no un equipo cortado.
+
+    🔴 COMO NOMBRE, ESE «+» TIRA LA BATALLA ENTERA. `sheet/equipos.integrantes()` lee un separador sin nadie al lado
+    como un lado que vino cortado, y eso no se carga: va a Pendientes. Le toca al lado cuando es la inscripción que la
+    canonización elige: sacada la pareja con la mención de Zaik (ver `sin_mencion()`), «+Kravitz🇨🇷» (FFA, 05/11) es la
+    que queda para el Kravitz de JKWODJAKB V.1 (#595) en cuanto las «Kravitz 🇨🇷» más viejas se caen de la ventana. Y ya
+    le tocaba a VR en ACAD: con el `anuncios.json` del 19/11, releer FAT BATTLES PALOOZA T.3 FECHA 6 (#438) y GALACTICOS
+    DEL FREESTYLE VOL.1 (#608) le ponía «VR🇨🇴 +». Son 8 de 4.000 (19/11/2026).
+    """
+    return _SEP_SUELTO.sub('', str(texto or ''))
+
+
+def candidato_de(texto):
+    """Una inscripción como candidato de la canonización: sin mención, sin «+» suelto y la pareja con su «+». '' si no
+    queda nombre. Es lo que hace `inscriptos_de()` con cada una; vive aparte para que el self-check pruebe lo mismo."""
+    t = sin_separador_suelto(sin_mencion((texto or '').strip()))
+    return con_mas(t) if t else ''
 
 
 def inscriptos_de(sv):
@@ -347,6 +681,12 @@ def inscriptos_de(sv):
     ⚠️ Y SALE DE `datos/anuncios.json`, que el ciclo ya refresca en el
     paso anterior. Pedirle a Discord otra vez sería una segunda fuente
     para lo mismo, y la que se quede vieja no avisa.
+
+    🔑 EN EL ORDEN DE `anuncios.json`, DE LA MÁS NUEVA A LA MÁS VIEJA, y
+    ese orden importa: entre dos con el mismo nombre y sin la bandera de
+    la llave, la canonización se queda con la última, la más vieja (ver
+    `escuchar.canonizador()`, 19/11/2026). Y sin la mención de adelante
+    ni el «+» suelto: ver `candidato_de()`.
     """
     if _INSC[0] is None:
         d = {}
@@ -354,9 +694,9 @@ def inscriptos_de(sv):
             p = os.path.join(BASE, 'datos', 'anuncios.json')
             with io.open(p, encoding='utf-8') as f:
                 for x in (json.load(f) or {}).get('inscripciones') or []:
-                    t = (x.get('texto') or '').strip()
+                    t = candidato_de(x.get('texto'))
                     if t:
-                        d.setdefault(x.get('servidor') or '', []).append(con_mas(t))
+                        d.setdefault(x.get('servidor') or '', []).append(t)
         except (OSError, ValueError):
             # ⚠️ SIN INSCRIPTOS SE SIGUE, con el comportamiento de antes.
             # Quedarse sin procesar una llave porque falta un json es peor
@@ -562,6 +902,10 @@ def _inscripciones_solas(sv):
     ⚠️ SÓLO LAS DE UN NOMBRE, Y NO LAS DE QUIEN ANOTA A OTROS: es la regla de `decidir._inscritos()`. Una
     inscripción de pareja no dice quién es quién, y una cuenta que se anotó con dos nombres distintos («Player» y
     «Steven», desde la del organizador) está anotando gente, no a sí misma. Dos grafías del mismo sí valen.
+    🔤 Y EL MISMO CON UN ERROR DE TIPEO TAMBIÉN, con el resguardo y la bandera de `decidir` (la auditoría de los
+    lectores, punto 30, 19/11/2026): «PHOBOS 🇲🇽» y «Phobia 🇲🇽» desde @fobosrap17 en FFA. Ver
+    `decidir.grafias_de_cuenta()`, `de_otra_cuenta()` y `choca_bandera()`; lo que entró así deja su bandera en
+    `_PERS_SV_B`, y `personas()` no se lo da a un nombre de la llave con otra.
     """
     if sv not in _PERS_SV:
         try:
@@ -570,28 +914,89 @@ def _inscripciones_solas(sv):
                 ins = (json.load(f) or {}).get('inscripciones') or []
         except (OSError, ValueError, ImportError):
             ins, D = [], None
-        por = collections.defaultdict(list)
-        for x in ins:
-            did = str(x.get('discord_id') or '')
-            if D is None or (x.get('servidor') or '') != sv or not did.isdigit():
-                continue
-            t = re.sub(r'\(.*?\)|\(.*$', ' ', str(x.get('texto') or ''))
-            partes = [q for p in D._SEP_INSC.split(t) for q in D._ENTRE_BANDERAS.split(p)]
-            ns = [E.norm(p) for p in partes if len(E.norm(p)) >= 2]
-            if len(ns) == 1:
-                por[did].append(ns[0])
-        out = collections.defaultdict(set)
-        for did, ns in por.items():
-            corto = min(ns, key=len)
-            if all(corto in n for n in ns):
-                for n in ns:
-                    out[n].add('id:%s' % did)
-        # 🔑 y el de la pareja con la bandera de la cuenta: «belleza🇮🇨» es Provenza (`decidir.suyos_de_pareja()`)
-        for did, sv2, n in (D.suyos_de_pareja(ins) if D is not None else ()):
-            if sv2 == sv:
-                out[n].add('id:%s' % did)
-        _PERS_SV[sv] = out
+        _PERS_SV[sv], _PERS_SV_B[sv] = inscripciones_solas_de(ins, sv, D) if D is not None else ({}, {})
     return _PERS_SV[sv]
+
+
+def inscripciones_solas_de(ins, sv, D, resguardo=None):
+    """`({nombre: {id:<cuenta>}}, {(nombre, persona): banderas})` de `_inscripciones_solas()`, de la lista cruda de
+    inscripciones. `D` es `decidir`; `resguardo`, `(duenos, usados, hermanas)` (sin eso, `_resguardo()`)."""
+    por, usado = collections.defaultdict(list), collections.defaultdict(set)
+    todas = collections.defaultdict(list)
+    for x in ins or ():
+        did = str(x.get('discord_id') or '')
+        if not did.isdigit():
+            continue
+        t = re.sub(r'\(.*?\)|\(.*$', ' ', str(x.get('texto') or ''))
+        partes = [q for p in D._SEP_INSC.split(t) for q in D._ENTRE_BANDERAS.split(p)]
+        ns = [E.norm(p) for p in partes if len(E.norm(p)) >= 2]
+        if len(ns) == 1:
+            # ⚠️ quién usó cada nombre, en TODOS los servidores: el resguardo es el de `decidir`, que mira todos
+            usado[ns[0]].add(did)
+            todas[did].append((ns[0], frozenset(D._BANDERA.findall(t))))
+            if (x.get('servidor') or '') == sv:
+                por[did].append((ns[0], frozenset(D._BANDERA.findall(t))))
+    out, flags = collections.defaultdict(set), {}
+    duenos, usados, hermanas = resguardo or (_resguardo(D) if por else ({}, {}, {}))
+    for n, ds in usados.items():
+        usado[n] |= set(ds)
+    for did, xs in por.items():
+        g = D.grafias_de_cuenta(xs)
+        # ⚠️ LA GRAFÍA NUEVA, CON TODOS LOS SERVIDORES, COMO `decidir.indice_inscritos()` (revisión del punto 30,
+        # 20/11/2026). Por servidor, el lector tomaba 3 cuentas más que decidir: la de Soulb en CH («Ojitos» y «ojos
+        # melancólicos») —que en otros servidores anota a Abel, Animus, 99, Cazafla…—, la de Calíz en FDS y la de Krish
+        # en LKR. La regla de siempre (`siempre`) sigue por servidor, como era
+        if g == 'parecido' and not D.grafias_de_cuenta(todas[did]):
+            continue
+        if not g or (g == 'parecido' and D.de_otra_cuenta({n for n, _b in xs}, did, duenos, usado,
+                                                           hermanas.get(did))):
+            continue
+        fl = next(iter({b for _n, b in xs if b}), frozenset())
+        for n, _b in xs:
+            out[n].add('id:%s' % did)
+            if g == 'parecido':
+                flags[(n, 'id:%s' % did)] = fl
+    # 🔑 y el de la pareja con la bandera de la cuenta: «belleza🇮🇨» es Provenza (`decidir.suyos_de_pareja()`)
+    for did, sv2, n in D.suyos_de_pareja(ins):
+        if sv2 == sv:
+            out[n].add('id:%s' % did)
+    return out, flags
+
+
+#: 🔤 `{servidor: {(nombre, persona): banderas}}` de lo que `_inscripciones_solas()` tomó por la grafía nueva
+_PERS_SV_B = {}
+#: el resguardo de `decidir.de_otra_cuenta()`, con los nombres como los compara este lector (`escuchar.norm`)
+_RESGUARDO = [None]
+
+
+def _resguardo(D):
+    """`(duenos, usados, hermanas)` para `decidir.de_otra_cuenta()`: la Lista, la hoja AKAs, las otras cuentas, el
+    historial de inscripciones y las menciones de llaves y podios. Los mismos datos que `decidir._resguardo()`, con la
+    clave de este lector. Se arma una vez."""
+    if _RESGUARDO[0] is None:
+        def leer(nombre):
+            try:
+                with io.open(os.path.join(BASE, 'datos', nombre + '.json'), encoding='utf-8') as f:
+                    return json.load(f) or {}
+            except (OSError, ValueError):
+                return {}
+        try:
+            import construir_padron as PAD
+            filas = PAD.cargar() or []
+        except Exception:                                # noqa: BLE001
+            filas = []
+        try:
+            import construir_akas as AK
+            mapa = (AK.cargar() or {}).get('alias') or {}
+        except Exception:                                # noqa: BLE001
+            mapa = {}
+        cuentas = leer('akas_a_mano').get('cuentas') or {}
+        _RESGUARDO[0] = (D.duenos_de(filas, mapa, cuentas, norm_=E.norm),
+                         D.usados_de(leer('inscritos_hist').get('filas') or [],
+                                     leer('identidad_llaves').get('eventos') or {},
+                                     leer('podio_menciones').get('eventos') or {}, norm_=E.norm),
+                         D.hermanas_de(filas, cuentas))
+    return _RESGUARDO[0]
 
 
 def personas(sv='', menciones=None):
@@ -618,17 +1023,25 @@ def personas(sv='', menciones=None):
     """
     idx, lista = _personas_base()
     insc = _inscripciones_solas(sv or '')
+    flags = _PERS_SV_B.get(sv or '') or {}
     men = collections.defaultdict(set)
     for did, ns in (menciones or {}).items():
         for n in ns or ():
             if E.norm(n):
                 men[E.norm(n)].add('id:%s' % did)
+    try:
+        import decidir as D
+        choca = D.choca_bandera
+    except ImportError:
+        choca = lambda _n, _b: False                    # noqa: E731
 
     def quien(nombre):
         k = E.norm(nombre)
         if len(k) < 3 and k not in _cortos_a_mano():
             return frozenset()
-        ps = set(idx.get(k) or ()) | set(insc.get(k) or ()) | set(men.get(k) or ())
+        # 🔤 lo que entró por un tipeo de su propio nombre, sólo con su bandera (`decidir.choca_bandera()`, punto 30)
+        de_insc = {x for x in insc.get(k) or () if not (flags and choca(nombre, flags.get((k, x))))}
+        ps = set(idx.get(k) or ()) | de_insc | set(men.get(k) or ())
         if len(ps & lista) > 1:
             return frozenset()
         return frozenset(ps)
@@ -650,13 +1063,118 @@ def _iso_de(ms):
     return datetime.datetime.fromtimestamp(int(ms) / 1000.0, datetime.timezone.utc).isoformat(timespec='seconds')
 
 
-def llave_de_veredictos_para(g, llaves_v=None):
+#: «REPLICA : RAIZER 🆚 DIOS» (RANKED 2, FDS, 13/11/2026): la réplica anotada como batalla en #veredictos
+_REPLICA_V = re.compile(r'(?i)^\s*r[eé]plica\b\s*[:.\-–]?\s*')
+
+
+def _cobertura(V, rs, quien=None):
+    """`(faltan, sobran)`: lo que una llave de #veredictos (`V`) y la del organizador (`rs`, `escuchar.rondas_de()`) no
+    comparten, BATALLA CON BATALLA y en todas las rondas. Pura (salvo `quien`, `personas()`).
+
+    🔴 #556 «la palera del edi» (FFA, 01/11/2026) y #564 «Rayos y Centellas» (URBF, 03/11/2026): la de #veredictos
+    estaba recortada y reemplazó a la del organizador. A la de #556 le faltaban el octavo de seis (lrs, lisen, makmah,
+    Monet, Kravitz, geoka) y dos de los cuatro cuartos; a la de #564, la triple Miniboy/Dominik/Lizeninn. El chequeo
+    miraba sólo la 1.ª ronda, con un 75 % que las dos pasaban (3 de 4), y contaba la réplica como batalla.
+
+    Cada batalla del organizador busca la de #veredictos de su misma ronda con la que comparte más gente (por nombre,
+    con el mismo nombre escrito más largo —PRAISERIZA y PRAISERIZAS— o casi igual —MR STILL BALIN y mr still ballin—,
+    o por ser la misma persona con `quien`), una con una. La réplica de #veredictos no es una batalla: su renglón dice
+    «réplica» o repite a la gente de la batalla de antes. Lo del organizador que queda sin pareja es:
+
+      · `nadie`  ninguno de sus lados aparece en #veredictos: no se jugó. Es la tolerancia que nació con la DOS
+                 GENERACIONES VOL 2 (FFA, 01/10/2026: «un octavo sin nadie»)
+      · `wo`     un 1 contra 1 en el que uno aparece y el otro no aparece en toda la noche: no se presentó. Es la ①
+                 de #632 RANKED 2 (FDS, 13/11/2026: Izaya tachado y jugando en la ACADEMIA a esa hora), que Dlx aprobó
+                 así el 16/11/2026 (5.65)
+      · `falta`  todo lo demás: la batalla se jugó —dos de sus lados estaban esa noche, o en una de tres o más pasó
+                 alguien— y #veredictos no la tiene
+
+    `faltan` son las `(ronda, lados, clase)` sin pareja, de las tres clases; `sobran`, las batallas de #veredictos sin
+    pareja en la del organizador (la DOS GENERACIONES: el octavo de Zignos, Abyssus, Korey, Eyou y Tayo).
+    """
+    import difflib
+
+    def k(x):
+        return E.norm(E.HISTORIA.sub('', _REPLICA_V.sub('', str(x or ''))))
+
+    def igual(a, b):
+        ka, kb = k(a), k(b)
+        if not ka or not kb:
+            return False
+        if ka == kb or (min(len(ka), len(kb)) >= 4 and (ka.startswith(kb) or kb.startswith(ka))):
+            return True
+        if min(len(ka), len(kb)) >= 5 and difflib.SequenceMatcher(None, ka, kb).ratio() >= 0.88:
+            return True
+        if quien is not None:
+            qa, qb = quien(a), quien(b)
+            return bool(qa and qb and qa & qb)
+        return False
+
+    ver = [(E.ALIAS.get(b[0], b[0]), list(b[1])) for b in batallas_sin_replica(V, igual)]
+    org = [(E.ALIAS.get(r[0], r[0]), list(b)) for r in rs for b in r[1] if b]
+    # 🔑 LA PAREJA DE MÁS GENTE EN COMÚN PRIMERO, en toda la ronda: en #556 «MR STILL BALIN 🆚 BLITZ 🆚 LISEN» comparte
+    # uno con el octavo de seis (lisen) y dos con el de tres (BLITZ y mr still ballin), y es del de tres
+    pares = sorted(((sum(1 for x in lados if any(igual(x, y) for y in vl)), -i, -j)
+                    for i, (r, lados) in enumerate(org) for j, (vr, vl) in enumerate(ver) if vr == r), reverse=True)
+    de_org, de_ver = set(), set()
+    for n, i, j in pares:
+        if n > 0 and -i not in de_org and -j not in de_ver:
+            de_org.add(-i)
+            de_ver.add(-j)
+    faltan = []
+    for i, (r, lados) in enumerate(org):
+        if i in de_org:
+            continue
+        hay = [x for x in lados if any(igual(x, y) for _vr, vl in ver for y in vl)]
+        faltan.append((r, lados, 'nadie' if not hay else 'wo' if len(lados) == 2 and len(hay) == 1 else 'falta'))
+    sobran = [(r, lados) for j, (r, lados) in enumerate(ver) if j not in de_ver]
+    return faltan, sobran
+
+
+def batallas_sin_replica(V, igual=None):
+    """Las batallas de una llave de #veredictos sin la réplica, que no es otra batalla: el renglón que dice «réplica»
+    («REPLICA : RAIZER 🆚 DIOS», #632 RANKED 2, FDS, 13/11/2026) o el que vuelve a nombrar sólo a gente de la batalla de
+    antes, en la misma ronda. `igual(a, b)`: si dos nombres son el mismo (por defecto, `escuchar.norm()`)."""
+    igual = igual or (lambda a, b: bool(E.norm(a)) and E.norm(_REPLICA_V.sub('', a)) == E.norm(_REPLICA_V.sub('', b)))
+    out, ant = [], None
+    for b in V.get('batallas') or ():
+        lados = list(b[1])
+        if ant is not None and ant[0] == b[0] and (any(_REPLICA_V.match(str(x)) for x in lados) or (
+                len(lados) >= 2 and all(any(igual(x, y) for y in ant[1]) for x in lados))):
+            continue
+        out.append(b)
+        ant = b
+    return out
+
+
+def _dichas(bats, n=3):
+    """«octavos: A 🆚 B · cuartos: C 🆚 D» de unas `(ronda, lados, …)`, las primeras `n` y cuántas más."""
+    t = ' · '.join('%s: %s' % (b[0].lower(), ' 🆚 '.join(b[1])) for b in bats[:n])
+    return t + (' y %d más' % (len(bats) - n) if len(bats) > n else '')
+
+
+def llave_de_veredictos_para(g, llaves_v=None, motivo=None, elegida=None):
     """La llave de #veredictos que es ESTE evento y está completa, o `None`. Ver `hallazgo_de_veredicto()`.
 
     Tiene que ser del mismo servidor, de entre 3 horas antes de la llave y 6 después de su último toque, con la mayoría
     de la gente en común (`escuchar.veredicto_de()`), con su final decidida (`escuchar.completa()`), y tiene que
-    EMPEZAR donde empieza la llave del organizador: la misma primera ronda, con al menos 3 de cada 4 de sus batallas.
-    Una de veredictos que arrancó a mitad del evento dejaría afuera las primeras rondas. Si dos sirven, ninguna.
+    EMPEZAR donde empieza la llave del organizador: la misma primera ronda, con al menos 3 de cada 4 de sus batallas
+    (sin la réplica, que no es una batalla). Una de veredictos que arrancó a mitad del evento dejaría afuera las
+    primeras rondas. Si dos sirven, ninguna.
+
+    🔴 Y TIENE QUE TENER TODAS LAS BATALLAS QUE SE JUGARON, EN TODAS LAS RONDAS (19/11/2026). #556 «la palera del edi»
+    (FFA, 01/11) y #564 «Rayos y Centellas» (URBF, 03/11) se cargaron con una de #veredictos recortada: a la de #556 le
+    faltaban el octavo de seis y dos de los cuatro cuartos —13 personas en la escala de 8–15 en vez de 17 en la de 16+,
+    Over campeón con 4.375 en vez de 10.000, Makmah y Geoka «walk-in» y Snow, Lrs, lisen, Monet y Kravitz sin fila—, y a
+    la de #564, la triple Miniboy/Dominik/Lizeninn. Batalla con batalla (`_cobertura()`):
+      · si no le falta ninguna que se haya jugado, manda la de #veredictos, como siempre;
+      · si le falta alguna y no trae nada que la del organizador no tenga, está recortada: se queda la del organizador
+        (que en los dos casos se lee bien);
+      · si le falta alguna Y trae batallas que la del organizador no tiene, las dos dicen cosas distintas y no se
+        adivina: `None`, y con `motivo` (una lista) se anota `('dos', qué)` para preguntarlo en ✅ Decidir.
+    `elegida` es lo que Dlx contestó ahí («organizador» o «veredictos», `decidir.llave_elegida()`), y manda; puede ser
+    una función, que se llama sólo si hace falta.
+    En `motivo` también va `('recortada', qué)`, para que la corrida lo diga.
     """
     lls = llaves_v if llaves_v is not None else E._VER_LLAVES[0]
     if not lls or not g.get('llaves'):
@@ -681,12 +1199,221 @@ def llave_de_veredictos_para(g, llaves_v=None):
     # dantedelux`). El reemplazo es para la llave recortada de un 1 contra 1 (DOS GENERACIONES VOL 2)
     if any('+' in str(x) for r in rs for b in r[1] for x in b):
         return None
+    previa = []
     if rs:
         r0 = E.ALIAS.get(rs[0][0], rs[0][0])
-        vr0 = [bt for bt in V['batallas'] if bt[0] == V['batallas'][0][0]]
+        # 🔑 LA PREVIA DEL ORGANIZADOR QUE #VEREDICTOS NO TRAE SE LE SUMA ADELANTE (19/11/2026). RANKED 2 (#632, FDS,
+        # 13/11) se cargó con la llave de #veredictos —la que Dlx aprobó el 16/11 (5.65)—, guardada en
+        # `datos/veredictos.json` antes de que se leyera «# PLAY - OFF» (`escuchar.PLAY_OFF`); ese canal ya no se relee.
+        # Con el play-off leído en la del organizador, las dos dejaban de empezar igual y la del organizador se quedaba
+        # con todo: Izaya, que no peleó («MC AREPA PASA DEFRENTE»), cobraba cuartos, y se perdía el 3.er puesto que esa
+        # llave no deja leer. La de #veredictos sigue mandando si empieza en la SEGUNDA ronda del organizador y lo único
+        # que le falta es la previa: se le pone adelante, con el ganador que da la llave del organizador. Así entran
+        # SOSATR y Nxuz, que jugaron el play-off, y lo demás queda como se aprobó
+        if (r0 == 'FILTROS' and V['batallas'][0][0] != 'FILTROS' and len(rs) > 1
+                and E.ALIAS.get(rs[1][0], rs[1][0]) == V['batallas'][0][0]):
+            previa = [[b[0], list(b[1]), b[2], b[3], list(getattr(b, 'pasan', None) or [])]
+                      for h in g['llaves'] for b in E.resolver(h.get('texto') or '') if b[0] == 'FILTROS']
+            rs, r0 = rs[1:], V['batallas'][0][0]
+        # ⚠️ la réplica no completa el cupo: en #632 «REPLICA : RAIZER» era la 4.ª de los cuartos
+        vr0 = [bt for bt in batallas_sin_replica(V) if bt[0] == V['batallas'][0][0]]
         if V['batallas'][0][0] != r0 or len(vr0) < 0.75 * len(rs[0][1]):
             return None
-    return V
+        faltan, sobran = _cobertura(V, rs, q)
+        jugadas = [f for f in faltan if f[2] == 'falta']
+        if jugadas and callable(elegida):
+            elegida = elegida()
+        if jugadas and elegida != 'veredictos':
+            if elegida == 'organizador':
+                return None
+            que = ('a la de #veredictos le faltan %d batallas que se jugaron (%s)' % (len(jugadas), _dichas(jugadas))
+                   if len(jugadas) > 1 else
+                   'a la de #veredictos le falta una batalla que se jugó (%s)' % _dichas(jugadas))
+            if sobran:
+                que += ' y trae %d que la del organizador no tiene (%s)' % (len(sobran), _dichas(sobran))
+            if motivo is not None:
+                motivo.append(('dos' if sobran else 'recortada', que))
+            return None
+    return dict(V, batallas=previa + list(V['batallas'])) if previa else V
+
+
+def _canal_de(link):
+    """El canal de un link de Discord (`…/channels/<guild>/<canal>/<mensaje>`), o `''`."""
+    p = str(link or '').rstrip('/').split('/')
+    return p[-2] if len(p) >= 3 and p[-1].isdigit() and p[-2].isdigit() else ''
+
+
+def _canales_veredictos():
+    """Los #veredictos de la Liga que recuerda el barrido (`escuchar.canales_veredictos()`, en `E.MEMORIA`)."""
+    try:
+        with io.open(E.MEMORIA, encoding='utf-8') as f:
+            return set(((json.load(f) or {}).get('veredictos') or {}).keys())
+    except (OSError, ValueError, AttributeError):
+        return set()
+
+
+def ligas_de(g):
+    """Los códigos de servidor de las llaves de `g` que CUENTAN (de la Liga), en orden. Es la clave con que se anota y se
+    busca lo que Dlx decide de un evento: `ligas[0]` en `main()`, y la respuesta de «Dos llaves» se busca con lo mismo
+    (20/11/2026: se buscaba con el servidor de la primera llave del grupo, que puede no contar)."""
+    return [codigo_servidor(h.get('guild'))[0] for h in g.get('llaves') or () if codigo_servidor(h.get('guild'))[1] == 'liga']
+
+
+#: ⏸️ LO QUE ESPERA LA RESPUESTA DE DLX: `{(evento, servidor, fecha): pregunta}` de eventos YA CARGADOS que la lectura de
+#: la rama de los lectores cambiaría por una regla nueva, cuando el cambio depende de una pregunta que Dlx todavía no
+#: contestó. Dlx, 01/12/2026, al juntar `claude/lectores-hoy` con main («haz todos»): las preguntas abiertas del informe
+#: NO se contestan solas, van a ✅ Decidir. Mientras espera, el evento queda como está cargado (lo mismo que hace
+#: `traba_de_veredictos()` con #556 y #564) y la pregunta va a `Pendientes`. Se suelta con «Sí cuenta» (la lectura
+#: nueva) o sacando la entrada de acá cuando Dlx contesta otra cosa; «No cuenta» lo saca, como siempre.
+ESPERAN_A_DLX = {
+    ('RED BULL COLOMBIA', 'LKR', '09/11'): (
+        'la llave dice «- L VS LIZENINN», «- L VS MINIBOY» y «- RICARD VS L». ¿«L 🇨🇴» es una persona que jugó? Si lo es, '
+        'el evento pasa de 14 a 16 participantes (escala 16+, de 26.375 a 48.000 pts), L cobra la semifinal (5.250) y '
+        'Miniboy gana su octavo contra Number VE, porque juega cuartos contra L: el organizador había contestado «ganó '
+        'NUMBER» con la llave leída a medias. «Sí cuenta» = así; si no, di quién es L'),
+    ('__ RAP EXHIBITION 2 8 __', 'SR', '29/09'): (
+        '¿«CEEGE» es IFX 🇦🇷? Su AKA es «Ceegee» (una letra menos) y la regla nueva de la grafía los uniría: IFX +1.250 '
+        'y CEEGE -1.250. «Sí cuenta» = son la misma persona; la pregunta «¿quién es CEEGE?» sigue abierta también'),
+    ('ELITE FESTIVAL VOL. 1', 'ACAD', '13/11'): (
+        '¿el «sosa🇺🇾» de la llave es .SosaATR y no Sosa 🇦🇷? La regla nueva lo une por la inscripción con su bandera '
+        '(«sosa🇺🇾»): .SosaATR +1.250 y Sosa -1.250. Además «3. CHOP» pasa a ser CHOP (28 a 24 participantes, misma '
+        'escala). «Sí cuenta» = así'),
+    ('LLAVES PARA LA DISCORD STYLE 17', 'DDS', '23/10'): (
+        'la batalla «CARLOS vs MARTINES» a la que contestaste «Nadie siguió» el 14/11 (como una semifinal) está debajo de '
+        '«••• TERCER LUGAR •••»: la lectura nueva la lee como el tercer puesto, y MARTINES (que en esa llave sólo juega '
+        'ahí; MARTINEZ, que es MaYeuTyK, jugó las semis) deja de cobrar 5.250. ¿MARTINES es MARTINEZ? «Sí cuenta» = así'),
+}
+#: el origen de esa pregunta en `Pendientes`. ⚠️ Sin «llaves»: con «llaves», ✅ Decidir la lee como una llave retenida
+ORIGEN_ESPERA = 'lector: espera a Dlx'
+
+
+def espera_a_dlx(nom, sv, fec, cargado, decision):
+    """⏸️ La pregunta de `ESPERAN_A_DLX` que frena este evento, o `None`. Pura: `cargado` es el evento ya cargado (o
+    `None`) y `decision` la de ✅ Decidir para el evento («cuenta» la suelta). Sólo frena lo YA CARGADO: lo nuevo no
+    está en la lista."""
+    q = ESPERAN_A_DLX.get((nom, sv, fec))
+    if not q or not cargado or decision == 'cuenta':
+        return None
+    return q
+
+
+def cargado_como(nom, sv, fec, cargadas=None):
+    """El evento YA CARGADO (`datos/llaves_t1.json`) con esta identidad —nombre, servidor y fecha—, o `None`."""
+    return next((ll for ll in (_cargadas() if cargadas is None else cargadas)
+                 if ll.get('sv') == sv and ll.get('fecha') == fec and E.norm(ll.get('nombre')) == E.norm(nom)), None)
+
+
+def cargada_de_veredictos(nom, sv, fec, g, cargadas=None, canales=None):
+    """⚖️ El evento YA CARGADO como `(nom, sv, fec)` que entró con la llave de #veredictos, o `None`.
+
+    Se sabe por el LINK que quedó guardado en `datos/llaves_t1.json`: el de una llave de #veredictos es el mensaje de
+    #votaciones (en #556, el canal 1487206164864438513) y no el de la llave del organizador. Tiene que ser TODO de un
+    #veredictos y no ser de este grupo: FDS publica algunas llaves en su propio #veredictos, y ésa es la del
+    organizador. ⚠️ Por el link y no por la memoria de #veredictos (`escuchar.VER_DIAS`, 21 días): cuando esa memoria
+    vence, la llave de los jueces deja de estar, y el lector cargaría la del organizador sin que nadie lo elija."""
+    canales = _canales_veredictos() if canales is None else canales
+    if not canales:
+        return None
+    propios = {'https://discord.com/channels/%s/%s/%s' % (h.get('guild'), h.get('canal_id'), h.get('msg_id'))
+               for h in g.get('llaves') or () if h.get('msg_id')}
+    for ll in (_cargadas() if cargadas is None else cargadas):
+        if ll.get('sv') != sv or ll.get('fecha') != fec or E.norm(ll.get('nombre')) != E.norm(nom):
+            continue
+        ls = [x for x in ll.get('links') or () if x]
+        if ls and all(_canal_de(x) in canales for x in ls) and not set(ls) & propios:
+            return ll
+    return None
+
+
+def _puntos_por_persona(tabla):
+    """`{clave: puntos}` de una tabla `[(nombre, puesto, puntos)]` o de los `resultados` del motor."""
+    from comun.claves import clave
+    out = collections.Counter()
+    for x in tabla or ():
+        n, p = (x.get('rapero'), x.get('puntos')) if isinstance(x, dict) else (x[0], x[2])
+        out[clave(n)] += int(p or 0)
+    return dict(out)
+
+
+def _puntos_con_motor(filas, ll):
+    """Lo que pagaría el motor con `filas`, como lo carga `procesar_entrada.py`: `{clave: puntos}`, o `None`."""
+    try:
+        import motor
+        ev = motor.procesar([dict(f) for f in filas], num=int(ll.get('n') or 0), fecha=ll.get('fecha'),
+                            servidor=ll.get('sv'), tab=motor.tablas(), mods=motor.modificadores())
+    except Exception:                                    # noqa: BLE001
+        return None
+    return _puntos_por_persona(ev.get('resultados'))
+
+
+def traba_de_veredictos(nom, sv, fec, g, filas, elegida=None, cargadas=None, canales=None, puntos=None):
+    """🔒 `(retener, qué)`: si el evento YA ESTÁ CARGADO con la llave de #veredictos y esta corrida cargaría otra cosa.
+
+    🔴 #556 «la palera del edi» (FFA, 01/11) y #564 «Rayos y Centellas» (URBF, 03/11) se cargaron con una llave de
+    #veredictos recortada, y desde el 19/11 la recortada deja la del organizador (`llave_de_veredictos_para()`). Pero
+    cargar es REEMPLAZAR: `procesar_entrada.numeros_por_evento()` reusa el número del evento con el mismo nombre,
+    servidor y fecha, y todo lo de abajo lo pisa. O sea que la corrida siguiente los volvía a pagar sin que Dlx dijera
+    nada —#556 de 19.500 a 48.000 y #564 de 15.875 a 29.500— y con errores de identidad en la del organizador (en #556
+    «Zaik 🇪🇸+KRAVITZ🇨🇷» como un lado y lisen pegado a Mito; en #564 «Dominick el disonantico🇵🇪» sin resolver). Y lo
+    mismo pasa solo, con el código de antes, cuando vence la memoria de #veredictos (21 días).
+
+    Así que lo cargado con #veredictos no cambia solo: se retiene (el lector hace `continue`, y lo cargado queda como
+    está) y se le pregunta a Dlx en ✅ Decidir como «Dos llaves», con los puntos de antes y los de después.
+      · `elegida == 'organizador'`: Dlx eligió la del organizador, y se carga;
+      · `elegida == 'veredictos'`: queda la cargada, sin preguntar otra vez;
+      · y si con lo de ahora el motor paga exactamente lo mismo a cada uno, no hay nada que preguntar.
+    `puntos(filas, ll)` -> `{clave: puntos}` (por defecto, el motor: `_puntos_con_motor()`); `None` si no se pudo, y
+    entonces se retiene igual, que es lo seguro."""
+    ll = cargada_de_veredictos(nom, sv, fec, g, cargadas, canales)
+    if not ll or elegida == 'organizador':
+        return False, ''
+    if elegida == 'veredictos':
+        return True, ''
+    antes = _puntos_por_persona(ll.get('tabla'))
+    despues = (puntos or _puntos_con_motor)(filas, ll)
+    if despues is not None and despues == antes:
+        return False, ''
+    que = ('ya está cargado con la de #veredictos (#%s: %s pts entre %d personas), y con la del organizador sería %s'
+           % (ll.get('n'), '{:,}'.format(sum(antes.values())).replace(',', '.'), len(antes),
+              ('%s pts entre %d personas' % ('{:,}'.format(sum(despues.values())).replace(',', '.'), len(despues)))
+              if despues is not None else 'otra cosa (el motor no la pudo calcular)'))
+    return True, que
+
+
+def _ronda_siguiente(bats):
+    """Quién pasa de cada batalla SIN VOTO de una llave de #veredictos, con los nombres ya canonizados. Toca `bats`
+    (`[ronda, lados, ganador, razón, pasan]`) en su lugar, como `hallazgo_de_veredicto()` los arma.
+
+    🔴 #556 «la palera del edi» (FFA, 01/11/2026): `escuchar.llaves_de_veredictos()` decide «ronda siguiente» con el
+    nombre tal cual lo escribió #votaciones, antes de pasar por la inscripción, y en el octavo decía «MR STILL BALIN» y
+    en la semi «mr still ballin🇮🇲». No eran el mismo, así que del octavo pasó BLITZ solo y Over (Mr Still Ballin) salió
+    «revivido» y campeón «(R)» con 4.375. Con los nombres ya anotados es la misma regla de siempre —pasa quien aparece
+    en una ronda posterior; de dos en una de dos, el que vuelve en la misma ronda perdió—, y vale sólo para lo que suma
+    gente: nunca le saca un pase a nadie.
+    ⚠️ La batalla con VOTO no se toca: ahí manda el veredicto, aunque otro de sus lados siga (es un revivido: DOS
+    GENERACIONES VOL 2, FFA, 01/10/2026, «en una de tres manda el veredicto: pasa Six, no "pasan 2"»).
+    ⚠️ Y el TERCER LUGAR no es «después» de las semis: lo juegan los que las perdieron.
+    """
+    orden = {r: E.ORDEN.index(r) for r in {b[0] for b in bats} if r in E.ORDEN}
+    for i, b in enumerate(bats):
+        if b[3] == 'veredicto' or b[0] not in orden:
+            continue
+        despues = {E.norm(x) for bb in bats if bb[0] != 'TERCER LUGAR' and orden.get(bb[0], -1) > orden[b[0]]
+                   for x in bb[1]}
+        pasan = [x for x in b[1] if E.norm(x) in despues]
+        if len(pasan) == 2 and len(b[1]) == 2:
+            misma = {E.norm(x) for bb in bats[i + 1:] if bb[0] == b[0] for x in bb[1]}
+            rev = [x for x in pasan if E.norm(x) in misma]
+            if len(rev) == 1:
+                pasan = [x for x in pasan if x != rev[0]]
+        antes = {E.norm(x) for x in ([b[2]] if b[2] else []) + list(b[4] or [])}
+        if len(pasan) <= len(antes) or not antes <= {E.norm(x) for x in pasan}:
+            continue
+        if len(pasan) == 1:
+            b[2], b[3], b[4] = pasan[0], 'ronda siguiente', []
+        else:
+            b[2], b[3], b[4] = None, 'pasan %d, no hay un ganador' % len(pasan), pasan
+    return bats
 
 
 def hallazgo_de_veredicto(V, h0, quien=None, conocidos=None):
@@ -700,17 +1427,39 @@ def hallazgo_de_veredicto(V, h0, quien=None, conocidos=None):
     siguiente con su nombre y UNA persona de esa ronda —que nadie de la suya explica por su nombre— es él, es ella.
 
     🔑 Y CADA NOMBRE, COMO SE ANOTÓ (`conocidos`, la canonización del lector: `escuchar.canonizador()`): en #votaciones
-    dice «Kurlw🇦🇷» y la inscripción, «kurl 🇦🇷» —Jult—. Sin esto entraba como alguien nuevo."""
+    dice «Kurlw🇦🇷» y la inscripción, «kurl 🇦🇷» —Jult—. Sin esto entraba como alguien nuevo.
+
+    👥 SALVO EL MISMO NOMBRE CON OTRA BANDERA EN DOS BATALLAS DE LA MISMA RONDA (revisión del 20/11/2026): como en
+    `filas_de()` con `separar`, ésos se quedan como los escribió #votaciones —la inscripción les cambiaba la bandera, y
+    con ella quién es cada uno: la GG SANGRERAP 1 (FDS, 14/10, #521) por este camino volvía a dar UN «Abraham»— y no
+    pasan a otro nombre. Lo demás de los homónimos (el nombre de la Lista de cada bandera y la pregunta) lo hace
+    `filas_de()` sobre el texto que sale de acá, que los trae con su bandera. Medido el 20/11 sobre las 69 llaves de
+    #veredictos del caché: hoy no hay ninguna así.
+
+    🔑 Y «RONDA SIGUIENTE» SE VUELVE A MIRAR CON LOS NOMBRES YA ANOTADOS (`_ronda_siguiente()`, 19/11/2026)."""
     _c = E.canonizador(conocidos) if conocidos else None
+    lineas, ult = [], None
+    for r, lados, _g, _r, _p in V['batallas']:
+        if r != ult:
+            lineas.append('`[ %s ]`' % r)
+            ult = r
+        lineas.append(' 🆚 '.join('⌞%s⌝' % x for x in lados))
+    _sv = codigo_servidor(V.get('g') or h0.get('guild'))[0]
+    sep = {k for k, d in homonimos_de_ronda('\n'.join(lineas), _sv).items() if d['es'] != 'uno'}
+
+    def _aparte(x):
+        return bool(sep) and E.norm(E.HISTORIA.sub('', x or '')) in sep
 
     def c(x):
-        return _c(x) if (_c is not None and x) else x
+        return _c(x) if (_c is not None and x and not _aparte(x)) else x
     bats = [[r, [c(x) for x in lados], c(gan), razon, [c(x) for x in (pasan or [])]]
             for r, lados, gan, razon, pasan in V['batallas']]
+    if _c is not None:
+        _ronda_siguiente(bats)
     if quien is not None:
         idx = {r: E.ORDEN.index(r) for r in {b[0] for b in bats} if r in E.ORDEN}
         for b in bats:
-            if not b[2] or b[0] not in idx:
+            if not b[2] or b[0] not in idx or _aparte(b[2]):
                 continue
             sig = [x for bb in bats if idx.get(bb[0], -1) > idx[b[0]] for x in bb[1]]
             if not sig or E.norm(b[2]) in {E.norm(x) for x in sig}:
@@ -1100,7 +1849,48 @@ EQUIPO_INSC_H = 36
 #: «Me tiene sin cuidado🇯🇲🔥(PARIA+KRAVITZ)» · «TEAM X: A + B» · «TEAM X = A y B»
 _INSC_EQUIPO = re.compile(r'^(?P<nom>[^(:=\uff08]{2,60}?)\s*(?:[(\uff08](?P<par>[^()\uff08\uff09]+)[)\uff09]'
                           r'|[:=]\s*(?P<pos>.+))\s*$')
+#: 🔑 «(El terror de tu waa) bna🇦🇫 + neo🇦🇫» (FFA, #512, 24/10/2026): el nombre entre paréntesis ADELANTE y quiénes
+#: son después. Medido sobre las 4.000 inscripciones guardadas: 4 renglones empiezan con «(…)» y éste es el único que
+#: nombra a dos o más después —«(Nxuz + tayo)🇵🇪», «(Aarón El arte🇮🇲)» y «(separados)» no nombran a nadie afuera—, y
+#: los dos o más los pide `integrantes_inscritos()`
+_INSC_EQUIPO_ANTES = re.compile(r'^[(\uff08](?P<nom>[^()\uff08\uff09]{2,60})[)\uff09]\s*(?P<pos>.+?)\s*$')
+#: cuánto se tiene que parecer el nombre del equipo en la inscripción al de la llave (`_mismo_equipo()`; #512: 0,966)
+EQUIPO_PARECIDO = 0.85
 _INSC_T = [None]
+
+
+def _mismo_equipo(a, b):
+    """Si dos nombres de equipo YA NORMALIZADOS son el mismo, con un typo de por medio.
+
+    🔴 #512 (FREESTYLE FOR ALL ESPECIAL 1800 2v2, FFA, 24/10/2026): la llave dice «EL TERROR DE TU WA 🇦🇷» y la cuenta
+    de BNA lo había anotado 45 minutos antes como «(El terror de tu waa)». Comparando exacto no eran el mismo, y el
+    equipo CAMPEÓN quedó «Sin integrantes»: sus 10.000 no los cobró nadie y la nota del evento puso de MVP a un equipo.
+
+    ⚠️ ES UN PARECIDO DE CADENA (`difflib`), NO `parecido()`: ése mide conjuntos (Jaccard) y acá lo que cambia es una
+    letra. Y con dos frenos, porque un nombre de equipo parecido puede ser OTRO equipo de la misma noche:
+      · desde 6 letras: en un nombre corto una letra ya es otro nombre;
+      · con los mismos números: «LOS PIBES 1» y «LOS PIBES 2» se parecen 0,89 y son dos equipos.
+    """
+    if a == b:
+        return True
+    if min(len(a), len(b)) < 6 or re.sub(r'\D', '', a) != re.sub(r'\D', '', b):
+        return False
+    import difflib
+    return difflib.SequenceMatcher(None, a, b).ratio() >= EQUIPO_PARECIDO
+
+
+def _persona_unica(nombre):
+    """La persona de la Lista que es `nombre` por su nombre o un AKA, SIN MIRAR LA BANDERA; `None` si no es de una sola.
+
+    Las mismas reglas que `personas()`: un nombre de dos personas de la Lista no es de ninguna, y los de 1 y 2 letras
+    no se reconocen salvo los que dijo Dlx (`_cortos_a_mano()`).
+    """
+    k = E.norm(E.HISTORIA.sub('', nombre or ''))
+    if not k or (len(k) < 3 and k not in _cortos_a_mano()):
+        return None
+    idx, lista = _personas_base()
+    ps = set(idx.get(k) or ()) & lista
+    return next(iter(ps)) if len(ps) == 1 else None
 
 
 def _instante(x):
@@ -1114,7 +1904,7 @@ def _instante(x):
         d.astimezone(_dt.timezone.utc).replace(tzinfo=None)
 
 
-def integrantes_inscritos(equipo, sv, cuando=None, inscripciones=None):
+def integrantes_inscritos(equipo, sv, cuando=None, inscripciones=None, otros_equipos=()):
     """Con quiénes se anotó un equipo, según su inscripción; `[]` si no se sabe.
 
     🔑 «Me tiene sin cuidado🇯🇲🔥(PARIA+KRAVITZ)» (FFA, 25/09/2026): el nombre
@@ -1122,10 +1912,29 @@ def integrantes_inscritos(equipo, sv, cuando=None, inscripciones=None):
     mismo servidor y de las `EQUIPO_INSC_H` horas antes de la llave: un
     nombre de equipo es de ESE evento (Dlx: *«solo un equipo creado x este
     evento»*), y otra noche el mismo nombre puede ser otra gente.
+
+    🔑 Y TAMBIÉN «(NOMBRE) A + B», con el nombre del equipo con un typo (#512,
+    FFA, 24/10/2026: «(El terror de tu waa) bna🇦🇫 + neo🇦🇫» es la inscripción
+    de «EL TERROR DE TU WA 🇦🇷»). Ver `_INSC_EQUIPO_ANTES` y `_mismo_equipo()`.
+    ⚠️ El nombre igual gana al parecido; si dos inscripciones se parecen al
+    nombre y dicen gente distinta, no se elige: `[]`; y un parecido que es
+    EXACTAMENTE otro equipo de la misma llave (`otros_equipos`, las claves
+    `E.norm`) es la inscripción de ése: «LAS INVENCIBLES» no se queda con la
+    de «LOS INVENCIBLES» (0,929), que son otra gente.
+
+    🔴 LOS INTEGRANTES VAN COMO LOS ESCRIBIERON, CON SU BANDERA (20/11/2026).
+    Hubo un paso que los pasaba a su nombre de la Lista sin mirar la bandera, y
+    corría ANTES de las dos reglas de Dlx que leen el nombre como se escribió:
+    `otro_en_servidor()` (03/10, «8. A 9. A») y `por_bandera()` (12/11). Con él,
+    «(AGUSTIN + Tito)» en DDF cobraba Agus y no EIDP, y «CARLOS🇪🇨» en FFA
+    Carlos 🇲🇽 y no Carlosss: siete identidades de la bandera y tres alias por
+    servidor que se perdían. Y #512 no lo necesitaba: el motor ya resuelve
+    «bna🇦🇫» como BNA y «neo🇦🇫» como Neo.
     """
     k = E.norm(E.HISTORIA.sub('', equipo or ''))
     if not k:
         return []
+    parecidos = []
     if inscripciones is None:
         if _INSC_T[0] is None:
             try:
@@ -1144,14 +1953,62 @@ def integrantes_inscritos(equipo, sv, cuando=None, inscripciones=None):
             if ti is None or not (t0 - _dt.timedelta(hours=EQUIPO_INSC_H) <= ti <= t0 + _dt.timedelta(hours=6)):
                 continue
         for renglon in str(x.get('texto') or '').splitlines():
-            m = _INSC_EQUIPO.match(renglon.strip())
-            if not m or E.norm(m.group('nom')) != k:
+            m = _INSC_EQUIPO.match(renglon.strip()) or _INSC_EQUIPO_ANTES.match(renglon.strip())
+            if not m or not _mismo_equipo(E.norm(m.group('nom')), k):
                 continue
-            ms = [p.strip() for p in re.split(r'[+,&/]|\s+y\s+', m.group('par') or m.group('pos') or '')
+            # ⚠️ el parecido que es EXACTAMENTE otro equipo de esa llave es la inscripción de ése, no un typo de éste
+            if E.norm(m.group('nom')) != k and E.norm(m.group('nom')) in otros_equipos:
+                continue
+            ms = [p.strip() for p in re.split(r'[+,&/]|\s+y\s+', m.groupdict().get('par') or m.group('pos') or '')
                   if E.norm(p)]
-            if len(ms) >= 2:
+            if len(ms) < 2:
+                continue
+            if E.norm(m.group('nom')) == k:
                 return ms
+            parecidos.append(ms)
+    # parecidos que dicen gente distinta: no se elige entre dos equipos
+    if parecidos and len({tuple(sorted(E.norm(p) for p in ms)) for ms in parecidos}) == 1:
+        return parecidos[0]
     return []
+
+
+#: ➖ el guion entre los dos de una pareja escrita sin «+», con espacios o sin ellos (`integrantes_por_guion()`)
+_GUION = re.compile(r'\s*[-–—]\s*')
+
+
+def integrantes_por_guion(nombre, sv=''):
+    """👥 Los integrantes de un equipo que la llave escribe con GUION, como los escribe, o `[]`.
+
+    🔴 #492 (LA ISLA DE OKINAWA V.2, FFA, 19/10/2026): el 2v2 escribe la pareja «223🇦🇹-LIBERIA🇦🇪», y como el guion no
+    separa (`equipos.SEPS`) quedó «Sin integrantes»: la semifinal —5.250, es un 16+— no la cobró nadie, cuando «223»
+    es Six en FFA (Dlx, `por_servidor` de `akas_a_mano.json`) y Liberia está en la Lista. Y la 2v2 1 (#621, FDS,
+    25/09) escribe «last 🏳️‍⚧️ - Leyenda x5 🇦🇷:»: LAST y Leyenda («Leyenda x5» es su AKA).
+
+    ⚠️ SÓLO SI TODAS LAS PIEZAS SON ALGUIEN, como `motor.juntos()`: «YIN - SON 🇺🇸» (#491, ACAD, 19/10) es UNA persona
+    —Dlx la dio de alta así, «nuevo: queda con este nombre»— y ni «YIN» ni «SON» son de la Lista; «Leonar-T», «VALLES-T»
+    o «Millonari-O» tampoco se parten, porque «T» y «O» no son nadie. Alguien es quien dice `_persona_unica()` —la Lista
+    y los AKAs, uno solo, sin los de 1 y 2 letras— o un nombre que Dlx dijo de quién es EN ESE servidor (`sv`). Y dos
+    piezas de la misma persona no son una pareja. Un nombre que ya es de alguien, entero, no se toca.
+
+    ⚠️ LAS PIEZAS VAN COMO LAS ESCRIBE LA LLAVE, CON SU BANDERA, y no con el nombre de la Lista (como la inscripción del
+    #512): lo que viene después —`otro_en_servidor()`, `por_bandera()`, el motor— las resuelve como a cualquier integrante
+    escrito con «+», y la bandera es lo que `por_bandera()` mira: en la #527 (FDS) «sosa🇺🇾» es .SosaATR y no Sosa 🇦🇷.
+    """
+    s = re.sub(r'\s+', ' ', E.HISTORIA.sub('', str(nombre or ''))).strip()
+    if not s or _persona_unica(s):
+        return []
+    piezas = [p.strip().rstrip(':;,').strip() for p in _GUION.split(s)]
+    if len(piezas) < 2 or not all(E.norm(p) for p in piezas):
+        return []
+    m = (_otros_por_servidor().get(sv) or {}) if sv else {}
+    quienes = []
+    for p in piezas:
+        a = m.get(E.norm(p))
+        q = (_persona_unica(a) or 'sv:%s' % E.norm(a)) if a else _persona_unica(p)
+        if not q:
+            return []
+        quienes.append(q)
+    return piezas if len(set(quienes)) == len(quienes) else []
 
 
 def marcar_equipos(filas, textos=(), cuando=None, inscripciones=None, decidir=None):
@@ -1169,11 +2026,18 @@ def marcar_equipos(filas, textos=(), cuando=None, inscripciones=None, decidir=No
       2. su inscripción (`integrantes_inscritos()`), si nombra a tantos
          como el formato y ninguno juega además en otro lado de la llave
          —ME TIENE SIN CUIDADO (VOL.13) se anotó como PARIA + KRAVITZ, y la
-         llave los pone también como pareja aparte: eso no se adivina—.
+         llave los pone también como pareja aparte: eso no se adivina—;
+      3. el guion del propio nombre, si cada pieza es alguien
+         (`integrantes_por_guion()`: «223🇦🇹-LIBERIA🇦🇪», #492), con las
+         mismas dos reglas que la inscripción.
     Con integrantes, el lado pasa a ser ellos (`Equipo: nombre` en la nota)
-    y cada uno cobra su parte. Sin integrantes, el lado queda como lo
+    y cada uno cobra su parte —también en el `cobra:` de la nota, que nombra
+    el lado entero—. Sin integrantes, el lado queda como lo
     escribió la llave con `Sin integrantes: lado`: el motor no le paga a
     nadie ni lo trata como un nombre desconocido (`motor.nadie`).
+
+    ⚠️ Corre DOS veces por llave: sobre lo leído y sobre lo que sumó ✅ Decidir
+    (`equipos_de_lo_decidido()`). Lo ya marcado no cambia la segunda vez.
 
     Devuelve `(filas, [(evento, servidor, fecha, equipo, [integrantes], por_qué)])`.
     """
@@ -1215,6 +2079,12 @@ def marcar_equipos(filas, textos=(), cuando=None, inscripciones=None, decidir=No
                 for lado in b:
                     for m in E._miembros(lado):
                         otros.add(E.norm(E.HISTORIA.sub('', m)))
+    # 🔑 y por PERSONA, no sólo por cómo está escrito: la inscripción y la llave pueden nombrar a la misma persona de
+    # dos formas —«TEAM VENECIA: BNA + Rudo» anotado, y «[HINJKYBESUK + NC]» en la llave, que es un AKA de BNA—
+    otros_p = {p for p in (_persona_unica(o) for o in otros) if p}
+
+    def _en_otro_lado(m):
+        return E.norm(E.HISTORIA.sub('', m)) in otros or (_persona_unica(m) or '') in otros_p
     # ⚠️ QUIEN JUEGA SOLO NO ES UN EQUIPO: en un 2VS2 al que no le vino la
     # pareja, el lado de un nombre es una PERSONA del padrón o de los AKAs, y
     # cobra como siempre
@@ -1226,22 +2096,42 @@ def marcar_equipos(filas, textos=(), cuando=None, inscripciones=None, decidir=No
     if not equipos:
         return filas, []
     ev, sv, fe = f0.get('evento') or '', f0.get('servidor') or '', f0.get('fecha') or ''
+    # quién es un nombre EN ESE servidor (`por_servidor`): «223» es Six en FFA, también para ver si juega en otro lado
+    _alias_sv = _otros_por_servidor().get(sv) or {}
     plan, informe = {}, []
     for k, (crudo, n) in equipos.items():
         nombre = re.sub(r'\s+', ' ', E.HISTORIA.sub('', crudo)).strip()
         ms = decidir(ev, sv, fe, nombre)
         por = 'lo decidió Dlx'
         if ms is None:
-            ms = integrantes_inscritos(nombre, sv, cuando, inscripciones)
+            # (con los OTROS equipos de la llave: el parecido que es exactamente uno de ellos es su inscripción)
+            ms = integrantes_inscritos(nombre, sv, cuando, inscripciones, otros_equipos=set(equipos) - {k})
             por = 'su inscripción'
             if ms and len(ms) != n:
                 ms, por = [], 'la inscripción nombra a %d y el formato es de %d' % (len(ms), n)
-            elif ms and any(E.norm(E.HISTORIA.sub('', m)) in otros for m in ms):
+            elif ms and any(_en_otro_lado(m) for m in ms):
                 ms, por = [], 'la inscripción dice %s, y la llave los pone también en otro lado' % ' + '.join(ms)
             elif not ms:
                 por = 'ni la llave ni una inscripción dicen quiénes son'
+            # ➖ y si no, el guion del nombre, cuando cada pieza es alguien (#492, #621): ver `integrantes_por_guion()`
+            gs = [] if ms else integrantes_por_guion(nombre, sv)
+            if gs and n and len(gs) != n:
+                gs = []
+            if gs and any(_en_otro_lado(x) or (_alias_sv.get(E.norm(x)) and _en_otro_lado(_alias_sv[E.norm(x)]))
+                          for x in gs):
+                por, gs = 'el guion dice %s, y la llave los pone también en otro lado' % ' + '.join(gs), []
+            if gs:
+                ms, por = gs, 'el guion: %s, cada uno es alguien' % ' + '.join(gs)
         plan[k] = (ms, nombre)
         informe.append((ev, sv, fe, nombre, ms, por))
+
+    def _cobra(q):
+        """💰 `cobra: <el lado entero>` -> `cobra: <sus integrantes>`. Las filas de ✅ Decidir (R26, «nadie siguió»)
+        traen el lado como lo escribió la llave, y el motor lo cobraba como UNA persona: la #621 (FDS, 25/09) le pagaba
+        la semifinal entera —3.500— a «last 🏳️‍⚧️ - Leyenda x5 🇦🇷:». Sin integrantes queda como está: `motor.nadie`"""
+        x = q.group(2)
+        ms = (plan.get(E.norm(E.HISTORIA.sub('', x))) or ([], ''))[0]
+        return q.group(1) + (' + '.join(ms) + x[len(x.rstrip()):] if ms else x)
     for f in filas:
         for campo in ('ladoA', 'ladoB', 'ganador'):
             v = f.get(campo) or ''
@@ -1254,7 +2144,42 @@ def marcar_equipos(filas, textos=(), cuando=None, inscripciones=None, decidir=No
                 _con_nota(f, 'Equipo: %s' % nombre)
             else:
                 _con_nota(f, 'Sin integrantes: %s' % v)
+        if 'cobra' in str(f.get('notas') or '').lower():
+            f['notas'] = re.sub(r'(cobra\s*:\s*)([^;|]+)', _cobra, f['notas'], flags=re.I)
     return filas, informe
+
+
+def equipos_de_lo_decidido(filas, textos, cuando, informe, **kw):
+    """👥 `marcar_equipos()` otra vez, con las filas que sumó ✅ Decidir: las filas, y `informe` con lo nuevo.
+
+    🔴 Las batallas que contesta Dlx —«ganó X», «nadie siguió», R24, R26— entran DESPUÉS de marcar los equipos de lo
+    leído, con el lado como lo escribió la llave, y nadie las marcaba. En la 2v2 1 (#621, FDS, 25/09) el ciclo mismo
+    había dicho que «last 🏳️‍⚧️ - Leyenda x5 🇦🇷:» era un equipo, y la semi sin final (R26) se lo pagó igual como a una
+    persona: 3.500. En la #527 (FDS, 23/10) esperan dos batallas así, con «okam🇨🇷 -sosa🇺🇾» y «Scot 🇵🇪 - Sosa 🇺🇾 +
+    mientras». Va ANTES de los nombres por servidor y por bandera, como con lo leído: después, el lado ya no se llama
+    como en la llave. ⚠️ Lo que ya estaba marcado no cambia, y el mismo equipo no se anota dos veces en `informe`."""
+    filas, inf = marcar_equipos(filas, textos, cuando=cuando, **kw)
+    ya = {tuple(x[:4]) for x in informe}
+    informe += [x for x in inf if tuple(x[:4]) not in ya]
+    return filas
+
+
+def lo_sumado_con_equipos(filas, desde, textos, cuando, informe, sv=None, vidas=False, **kw):
+    """👥🔀 Si `filas` creció desde la fila `desde` (lo que sumó ✅ Decidir, o la final marcada en la llave): sus equipos
+    (`equipos_de_lo_decidido()`) y, con `sv`, los nombres por servidor, por evento y por bandera, en ese orden.
+
+    🔴 EL ORDEN ES LO QUE ARREGLA (20/11/2026). La final marcada en la llave (`ganador_marcado()`) y la de ✅ Decidir
+    (`decidir.final_decidida()`) entraban DESPUÉS del último `otro_en_servidor()`: el guion aceptaba «223🇦🇹» porque
+    Dlx dijo que en FFA es Six, y la pieza le llegaba cruda al motor, que la pagaba como un fantasma (con una final de
+    FFA hecha a mano: «223🇦🇹» 5.000 y Liberia 5.000, en vez de Six 5.000 y Liberia 5.000). Aplicarlos otra vez no
+    cambia lo que ya cambiaron (12/11/2026). ⚠️ El 5 vidas no se marca (`vidas`): sus lados ya los arma su lector."""
+    if len(filas) <= desde:
+        return filas
+    if not vidas:
+        filas = equipos_de_lo_decidido(filas, textos, cuando, informe, **kw)
+    if sv:
+        filas = por_bandera(otro_en_evento(otro_en_servidor(filas, sv)))
+    return filas
 
 
 def parecido(a, b):
@@ -1353,8 +2278,10 @@ def codigo_servidor(guild_id):
     return None, 'desconocido'
 
 
-def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None):
-    """(filas para `Entrada`, dudas, sabidas) de UNA llave.
+def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None, formato='', hist=None, conocidos=None):
+    """(filas para `Entrada`, dudas, sabidas) de UNA llave. `formato`: lo que dice su anuncio (`formato_de()`).
+    `hist` y `conocidos` —opcionales, para el self-check— reemplazan a `datos/inscritos_hist.json` y a las
+    inscripciones de `anuncios.json` (`inscriptos_de()`), así la prueba no depende de qué se cayó de la ventana.
 
     🔴 `nombre` LO PONE EL GRUPO, Y ESO CIERRA UNA GRIETA DE COMPOSICION.
     `titulo()` dice en su propio docstring *«solo para NOMBRARLO, nunca
@@ -1440,10 +2367,29 @@ def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None):
 
     # 🔑 Y QUIÉN ES CADA NOMBRE, por su cuenta: el que cambia de nombre de una ronda a otra sigue
     # siendo él (02/10/2026, Oasis como «Park-Ji Sung🇰🇷»). Ver `personas()`.
-    _q = personas(sv, hallazgo.get('menciones'))
+    _q0 = _q = personas(sv, hallazgo.get('menciones'))
+    # 🔤 Y LA GRAFÍA CORTA DE QUIEN SE ANOTÓ PARA ESTE EVENTO, cuando desaparece justo donde entra él (OJITOS y SOUL B,
+    # #648): ver `quien_con_grafias()`. La llave de #veredictos ya viene resuelta y no pasa por acá. ⚠️ Sin los nombres
+    # que Dlx decidió para ESTE evento (revisión del 20/11/2026): ésos los cambia `otro_en_evento()` después
+    if hallazgo.get('res') is None:
+        try:
+            import decidir as DEC
+            _dec = DEC.quien_en_evento(ev, sv, fecha) or {}
+        except Exception:                                # noqa: BLE001
+            _dec = {}
+        _q = quien_con_grafias(_q0, sv, [hallazgo], hist=hist, decididos=_dec)
+    # 👥 EL MISMO NOMBRE CON OTRA BANDERA EN DOS BATALLAS DE LA MISMA RONDA: ver `homonimos_de_ronda()`. Los que son dos
+    # —o no se sabe— van a `resolver()` como están escritos; los 'dos', después, con su nombre de la Lista. ⚠️ Con el
+    # formato del anuncio (revisión del 20/11/2026), como `marcar_revividos()`: si no, en un evento que dice
+    # «Pandillas» sólo en el anuncio, uno los separaba y el otro no. Y también la llave de #veredictos: viene resuelta,
+    # pero `hallazgo_de_veredicto()` deja a esos dos con su bandera, y acá reciben su nombre de la Lista y su pregunta
+    homs = homonimos_de_ronda(txt, sv, formato=formato)
     # 🔑 la llave como se jugó, de #veredictos, ya viene resuelta: ver `hallazgo_de_veredicto()`
-    res = hallazgo['res'] if hallazgo.get('res') is not None else \
-        E.resolver(txt, conocidos=inscriptos_de(sv), ids=ids, quien=_q)
+    res = _con_su_nombre(hallazgo['res'], homs) if hallazgo.get('res') is not None else _con_su_nombre(
+        E.resolver(txt, conocidos=inscriptos_de(sv) if conocidos is None else conocidos, ids=ids, quien=_q,
+                   separar={k for k, d in homs.items() if d['es'] != 'uno'}), homs)
+    # y los que no se sabe, para preguntarlos: ver `main()`
+    hallazgo['_homonimos'] = [d for d in homs.values() if d['es'] is None]
     # 🔑 lo que la llave enseñó de quién es quién: ver `identidad_de_grupo()`
     hallazgo['_cambios'] = list(getattr(res, 'cambios', ()) or ())
     for bat in res:
@@ -1483,8 +2429,11 @@ def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None):
             caen = [l for l in lados if l not in pasan]
             # 🏆 Y LOS DEMÁS QUE PASAN, EN LA NOTA (Dlx, 14/10/2026, con la PRITTY FREE: «la llave no fue detectada
             # correctamente que digamos»). Cada fila es «el primero que pasó contra uno que cayó», así que al segundo
-            # que pasa no lo anotaba nadie: verc, agus, Nemi, cronox y za no salían en los octavos de su grupo. No
-            # cambia ningún pago (el motor sólo mira quién cayó); la llave de la página lo dibuja (`llaves_web.armar()`)
+            # que pasa no lo anotaba nadie: verc, agus, Nemi, cronox y za no salían en los octavos de su grupo. La llave
+            # de la página lo dibuja (`llaves_web.armar()`). ⚠️ Y DESDE EL 20/11/2026 CAMBIA PAGOS: el motor la lee en
+            # el bucle de la regla 4.51 («Ganó en equipo y no siguió»), así que el EQUIPO de esta nota que no sigue
+            # cobra su parte de la ronda, como el ganador de la fila (PichulaMc en #563, GHV en #593). El que pasa solo
+            # y no sigue, no: ése es el 1 contra 1 de Geoka
             nota = 'triple (%d bandas, pasan %d)' % (len(lados), len(pasan))
             if len(pasan) > 1:
                 nota += '; ' + TAMBIEN_PASA + ' ' + ' / '.join(_v(x) for x in pasan[1:])
@@ -1608,7 +2557,76 @@ def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None):
             filas.append(dict(base, ronda='fase de eliminación', ladoA='', ladoB=n, ganador='',
                               notas='fase de grupos: cayó en el grupo %s (%d en el grupo)' % (g, por_g[g])))
         sabidas['fase de grupos: %d grupos, %d cayeron' % (len(por_g), caen)] += 1
+    # 🔤 Y LOS NOMBRES QUE NADIE CONOCE, CON LAS FILAS YA RESUELTAS (auditoría del 19/11/2026, punto 20): cada integrante
+    # de un equipo contra las inscripciones de una persona (`con_integrantes()`, «Park ji sunk🇰🇷 + Chuwin🇪🇸» de la #629)
+    # y la grafía corta o con una letra cambiada de quien se anotó para este evento (`grafias_del_evento()`, «LANCER L»
+    # de la #659). Después de decidir quién ganó, a propósito: ver `escuchar.canonizador()` (`integrantes`). Las dudas se
+    # quedan como se leyeron: con su texto se guarda lo que se contesta en ✅ Decidir. ⚠️ Con el `quien` de siempre y no
+    # con el de las grafías: con ése, el nombre que hay que cambiar ya «es alguien» y no se cambiaba, y lo hacía después
+    # `main()` según hubiera o no una batalla decidida antes en la corrida (#479, #372: el resultado dependía del orden)
+    if filas and hallazgo.get('res') is None:
+        filas = con_integrantes(filas, sv, [hallazgo], conocidos=conocidos, hist=hist)
+        filas, hallazgo['_grafias'] = grafias_del_evento(filas, sv, [hallazgo], gente_grupo or gente, quien=_q0,
+                                                         hist=hist)
     return filas, dudas, sabidas
+
+
+_INTEG = {}
+
+
+def con_integrantes(filas, sv, llaves, conocidos=None, hist=None):
+    """👥 Las filas con cada integrante de un equipo que nadie conoce llevado a la inscripción de una persona que se anotó
+    para ESTE evento (`llaves`, ver `inscritos_del_evento()`): la regla 3 de la canonización, integrante por integrante
+    (`escuchar.canonizador()`, `integrantes`). Los lados, el ganador y los equipos de «cobra:» y «también pasa:».
+    `conocidos` —opcional— son las inscripciones (`inscriptos_de()`), y `hist` las de `inscritos_hist.json`.
+
+    ⚠️ QUIÉN SE ANOTÓ SALE DE `inscritos_hist.json`, PERO EL NOMBRE QUE SE PONE SALE DE `anuncios.json` (revisión del
+    20/11/2026). `del_evento` sólo filtra el mapa de `escuchar.canonizador()`, que se arma con `inscriptos_de()`: las
+    4.000 inscripciones más nuevas. La de la #629, «Park-Ji Sung🇰🇷» (ACAD, 13/11), está hoy en esa ventana —el 20/11
+    iba del 17/10 al 20/11— y se cae a mediados de diciembre; desde ahí, releer la #629 o recalcularla vuelve a dar
+    «Park ji sunk» y Oasis pierde los 2.625 de la semi. `inscritos_hist.json` no guarda la inscripción como se escribió
+    (sólo el nombre normalizado y la bandera), así que armar el candidato con eso le pondría a la fila «parkjisung🇰🇷».
+    Queda para un punto aparte, medido antes con `comparar_lector`."""
+    if conocidos is None:
+        if sv not in _INTEG:
+            c = E.canonizador(inscriptos_de(sv))
+            _INTEG[sv] = getattr(c, 'integrantes', None)
+        f0 = _INTEG[sv]
+    else:
+        c = E.canonizador(conocidos)
+        f0 = getattr(c, 'integrantes', None)
+    del_evento = {n for ns in inscritos_del_evento(sv, llaves, hist).values() for n in ns}
+    if f0 is None or not del_evento:
+        return filas
+
+    def f(x):
+        return f0(x, del_evento)
+    for fila in filas:
+        for k in ('ladoA', 'ladoB', 'ganador'):
+            if fila.get(k) and E._equipo(fila[k]):
+                fila[k] = f(fila[k])
+        notas = str(fila.get('notas') or '')
+        if '+' in notas or '&' in notas:
+            def _en_nota(q):
+                xs = q.group(2).split(' / ')
+                ys = [f(x) if E._equipo(x) else x for x in xs]
+                return q.group(0) if ys == xs else q.group(1) + ' / '.join(ys)
+            fila['notas'] = re.sub(r'((?:cobra|también pasa)\s*:\s*)([^;|]+)', _en_nota, notas, flags=re.I)
+    return filas
+
+
+def _con_grafias_de_grupo(filas, sv, g, quien=None, hist=None, conocidos=None):
+    """Las filas de un grupo con `con_integrantes()` y `grafias_del_evento()` otra vez: las que suma ✅ Decidir salen de
+    la pregunta con el nombre como se leyó. Lo leído ya pasó por `filas_de()`, y pasarlo otra vez no lo cambia. Lo que
+    cambia se suma a lo de la primera llave del grupo, para el resumen. `hist` y `conocidos`, para el self-check."""
+    if not filas or not sv:
+        return filas
+    llaves = g.get('llaves') or []
+    filas, cambios = grafias_del_evento(con_integrantes(filas, sv, llaves, conocidos=conocidos, hist=hist), sv, llaves,
+                                        g.get('plantel') or (), quien=quien, hist=hist)
+    if cambios and g.get('llaves'):
+        g['llaves'][0]['_grafias'] = list(g['llaves'][0].get('_grafias') or []) + cambios
+    return filas
 
 
 def _otros_por_servidor():
@@ -1660,24 +2678,45 @@ def _partes(x, f):
     return ''.join(p if i % 2 else f(p) for i, p in enumerate(partes))
 
 
+#: 🔴 las notas que nombran a una persona del lado y le cambian lo que cobra: «Walk-in N: X», «Revivido: X»,
+#: «Drafteado: X» y «Pokemon: X» (`marcar_walkins()`, `marcar_revividos()`, `marcar_pokemones()`). El motor resuelve
+#: ese X contra la Lista por su cuenta, así que tiene que decir lo mismo que el lado: ver `_en_cada_nombre()`.
+#: ⚠️ «Sin integrantes: X» NO va: no nombra a una persona sino a un lado que no es nadie, y el motor lo compara con el
+#: lado TAL CUAL (`motor._clave_lado()`); en #527 (FDS) esa nota todavía dice «okam🇨🇷 -sosa🇺🇾» y el lado ya es
+#: «OKAM, .SosaATR», y renombrarla podía dejar sin pagar a la pareja campeona
+NOTA_CON_NOMBRE = re.compile(r'((?:walk-in\s+\d+|revivido|drafteado|pokemon)\s*:\s*)([^;|]+)', re.I)
+
+
 def _nombres_de_fila(fila):
-    """Los textos con nombres de una fila: los lados, el ganador, el `cobra: X` y «también pasa:» de la nota."""
+    """Los textos con nombres de una fila: los lados, el ganador, el `cobra: X`, «también pasa:» y las notas que
+    nombran a una persona (`NOTA_CON_NOMBRE`)."""
     out = [fila.get(k) for k in ('ladoA', 'ladoB', 'ganador') if fila.get(k)]
     notas = str(fila.get('notas') or '')
     out += [q.group(2) for q in re.finditer(r'(cobra\s*:\s*)([^;|]+)', notas, re.I)]
-    out += [x.strip() for q in re.finditer(r'(también pasa\s*:\s*)([^;|]+)', notas) for x in q.group(2).split(' / ')]
+    # ⚠️ «también pasa:» se corta también en «·», como en el motor (20/11/2026): es como se pega al final de cada nota
+    # la ruta del evento (« · cuenta nueva, con su anuncio», `RUTA_CUENTA_NUEVA`)
+    out += [x.strip() for q in re.finditer(r'(también pasa\s*:\s*)([^;|·]+)', notas) for x in q.group(2).split(' / ')]
+    out += [q.group(2) for q in NOTA_CON_NOMBRE.finditer(notas)]
     return out
 
 
 def _en_cada_nombre(filas, f):
     """Las filas con `f` aplicada a cada integrante de cada nombre (ver `_partes()`): los lados, el ganador, el
-    `cobra: X` y «también pasa:» de la nota."""
+    `cobra: X`, «también pasa:» y las notas que nombran a una persona (`NOTA_CON_NOMBRE`)."""
     def cambia(x):
         return _partes(x, f)
     for fila in filas:
         for k in ('ladoA', 'ladoB', 'ganador'):
             if fila.get(k):
                 fila[k] = cambia(fila[k])
+        # 🔴 Y LAS NOTAS QUE NOMBRAN A UNA PERSONA (auditoría del 19/11/2026): el lado se renombraba y la nota no, así
+        # que el motor le aplicaba la nota a otro. #493 (FFA, 20/10): «Drafteado: asura 🇯🇵» con el lado ya «AKARK» —
+        # AKARK cobraba 1.750 y no 3.000—; #629 (ACAD, 13/11): «Revivido: Damián 🇵🇪» iba al Damian de la Lista y no a
+        # Dominick (2.500 y no 3.750); #486 (DDF, 18/10): «Drafteado: CARLOS🇪🇨» no era Carlosss, que salía semifinal y
+        # no campeón; y #529 (FDS, 26/10): «Walk-in 1: Sosa» y «Walk-in 1: Luck» no alcanzaban a .SosaATR ni a Lucky.
+        # El mismo `cambia()` que los lados, así que dice lo mismo que ellos. Ver `NOTA_CON_NOMBRE`
+        if NOTA_CON_NOMBRE.search(str(fila.get('notas') or '')):
+            fila['notas'] = NOTA_CON_NOMBRE.sub(lambda q: q.group(1) + cambia(q.group(2)), fila['notas'])
         # y el `cobra: X` de la nota: el motor lo busca en la Lista sin saber del servidor, así que «cobra: Yo mc»
         # le pagaba al «Yo mc» de la ACADEMIA y no a Cronox (DEM UZBEKISTAN, FFA, 07/10/2026)
         if 'cobra' in str(fila.get('notas') or '').lower():
@@ -1685,10 +2724,366 @@ def _en_cada_nombre(filas, f):
                                    fila['notas'], flags=re.I)
         # 🏆 y los demás que pasan de un grupo (14/10/2026): son nombres de ese servidor como los de los lados
         if TAMBIEN_PASA in str(fila.get('notas') or ''):
-            fila['notas'] = re.sub(r'(también pasa\s*:\s*)([^;|]+)',
-                                   lambda q: q.group(1) + ' / '.join(cambia(x.strip()) for x in q.group(2).split(' / ')),
+            # (cortado también en «·», como `_nombres_de_fila()`, y con el espacio de antes del «·» en su lugar)
+            fila['notas'] = re.sub(r'(también pasa\s*:\s*)([^;|·]+)',
+                                   lambda q: q.group(1) + ' / '.join(cambia(x.strip()) for x in q.group(2).split(' / '))
+                                   + q.group(2)[len(q.group(2).rstrip()):],
                                    fila['notas'])
     return filas
+
+
+# ── 🔤 LA GRAFÍA CORTA O CON UNA LETRA CAMBIADA (auditoría del 19/11/2026, punto 20) ─────────────────────────────────
+#
+# 🔴 «LANCER L🇻🇪» COBRABA COMO ALGUIEN QUE NO EXISTE. En la (sin titulo) de LKR del 17/11 (#659) perdió los cuartos
+# con Nc-Nacho y sus 2.000 quedaron en un nombre nuevo, sin siquiera una pregunta en ✅ Decidir, cuando Dlx había
+# decidido ese mismo día que en LKR «Lancer» es Player (`por_servidor`) y la cuenta de Player se había anotado «Lancer
+# lirical🇻🇪» 11 minutos antes de la llave. `otro_en_servidor()` pide el nombre exacto, y «lancerl» no es «lancer».
+# En la CHOP COMPE CEO V.3 (#648, CH, 15/11) el octavo «OJITOS vs LVEL» quedó sin ganador y «SOUL B» entró a cuartos
+# como walk-in: la cuenta de Soulb se había anotado «Ojitos melancólicos 🇨🇱» dos minutos antes.
+#
+# ⚠️ PERO «UN ALIAS Y UNA LETRA» SOLO ES RUIDO: medido sobre los «Nombre desconocido» pendientes del 19/11, contra los
+# alias de `akas.json` daba al menos ocho falsos —METRA→«letra» (Adriagner), MANU→«danu» (Vilca), ANDER→«jander»
+# (Ambidextro), 123→«223» (Six), PRV→«prr» (Hassan), KUN→«kur» (Jult), tkl→«ckl» (BNA), VECA→«vela» (Velatz)—. Por eso
+# acá la grafía se acepta SÓLO contra dos cosas, y siempre con una segunda prueba en la llave:
+#   · un alias de ESE servidor (`por_servidor`, lo decide Dlx), cuando esa persona se anotó con su cuenta para ESTE
+#     evento y no juega en la llave con otro nombre: el nombre de la llave juega en su lugar;
+#   · la inscripción de ESTE evento, de una cuenta que en el evento anotó un solo nombre —una que anota a otros no
+#     dice quién es quién: la de Soulb anotó a Abel 🇦🇷 en LKR— y que no es el de otra persona de la Lista. Con la
+#     misma prueba de arriba (`grafias_del_evento()`), o con la de `quien_con_grafias()`: que ese nombre desaparezca
+#     justo cuando entra, como walk-in, la persona de esa cuenta.
+# Y con letras suficientes: un nombre de 3 o 4 letras a una de otro es otro nombre, no un tipeo («123» y «223»).
+#
+# 🔴 UNA INSCRIPCIÓN SUELTA CON OTRO NOMBRE NO ES UN DISFRAZ (revisión del 20/11/2026). La regla de arriba daba por buena
+# la inscripción de una cuenta con un nombre que no es el suyo, y el repo ya decía lo contrario: `decidir.dos_nombres()`
+# (2.49, con el «sí» de Dlx) pide dos pruebas porque «una inscripción suelta con otro nombre es casi siempre alguien
+# anotando a un amigo» —Player a «Steven» en la COMPE DEL VACILE 1 (#368, URBF, 28/09)—, y `_inscripciones_solas()` y
+# `indiceVivo()` de `avisos.js` toman por anotador a la cuenta que usa dos nombres. «Que el dueño no juegue con otro
+# nombre» no separa al amigo del disfraz: en los dos casos el dueño no juega. Medido sobre `llaves_t1.json` con estos
+# `_objetivos()`: «Stevenn🇨🇴» pasaba a Player en #368; «LARIX🇦🇷» a Terry en TORNEOS (#620, LKR, 05/11), cuando para
+# el sistema «larrix» es Filozico; «Nitroo🇨🇱» a Hedorah en #654 (LKR, 16/11), y «nitro» lo anotaron otras dos cuentas.
+# Por eso, en los objetivos de inscripción (`_objetivos()`):
+#   (a) nunca un nombre que el sistema le da a OTRA persona (`personas(sv)`): «larrix» es Filozico;
+#   (b) nunca uno que anotaron dos cuentas o más en ese servidor, desde siempre hasta que terminó el evento
+#       (`firmas_hasta()`): «nitro», «kodigo»;
+#   (c) y para la fila (`grafias_del_evento()`), sólo la grafía de un nombre que el sistema YA le da a esa persona
+#       —la Lista, los AKAs o la inscripción de su propia cuenta (`personas(sv)`)—: así la grafía nunca confía más que
+#       el nombre exacto, que antes quedaba desconocido mientras su abreviatura sí era alguien («Lobo Estepario» y
+#       «LOBO E.»). «Mr Still Billin» es Over porque «Mr Still Ballin» ya es Over en los AKAs (#479), «CEEGE» es IFX
+#       por «Ceegee» (#372), y «LANCER L» es Player por el alias de LKR (#659); «wei shenlong» (#416) y «LOBO E.» (LKR,
+#       10/11) vuelven a ✅ Decidir con su pista.
+# La progresión (`quien_con_grafias()`) se queda sin (c): su segunda prueba —que el nombre desaparezca justo donde entra
+# esa persona como walk-in— sí separa al amigo, que no se va de la llave cuando entra el dueño. Con (a) y (b), «OJITOS»
+# sigue siendo Soulb en la #648.
+
+#: el comienzo de otro nombre, desde estas letras: «OJITOS» de «Ojitos melancólicos», «LOBO E.» de «Lobo Estepario»
+GRAFIA_PREFIJO = 5
+#: una letra de diferencia, desde estas —las de `decidir.TIPEO_MIN`—: «Park ji sunk» y «Park-Ji Sung», «LANCER L» y
+#: el alias «Lancer»
+GRAFIA_LETRA = 5
+#: las inscripciones de ESTE evento: las del servidor desde estas horas antes de la llave hasta su última edición. LKR
+#: hace eventos cada hora: la cuenta de Player se anotó «player» a las 8:47 PM y «Lancer lirical» a las 9:39 PM del
+#: 17/11, y la #659 se publicó a las 9:50 PM; con dos nombres en la ventana, esa cuenta no cuenta como inscripción
+GRAFIA_VENTANA_H = 3
+
+
+def una_letra(a, b):
+    """¿`a` y `b` difieren en UNA letra: agregada, sacada, cambiada o dos seguidas dadas vuelta? (`decidir._letras()`)"""
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        d = [i for i in range(len(a)) if a[i] != b[i]]
+        return len(d) == 1 or (len(d) == 2 and d[1] == d[0] + 1 and a[d[0]] == b[d[1]] and a[d[1]] == b[d[0]])
+    corto, largo = sorted((a, b), key=len)
+    return any(largo[:i] + largo[i + 1:] == corto for i in range(len(largo)))
+
+
+def grafia_cerca(k, t):
+    """`'prefijo'`, `'una letra'` o `None`: ¿el nombre de la llave `k` es una grafía corta o con una letra cambiada de
+    `t`? Los dos ya normalizados (`escuchar.norm()`).
+
+    ⚠️ EL CORTO ES EL DE LA LLAVE, NUNCA AL REVÉS: la llave abrevia («OJITOS» de «Ojitos melancólicos», «LOBO E.» de
+    «Lobo Estepario»). Al revés, un renglón roto se volvía alguien: en DENME MODERADOR LPM (URBF, 28/09) la semi dice
+    «Prosu velatz player erian 7», cinco nombres pegados, y como empieza con «prosu» le daba a Prosu el triple de
+    cuartos que jugó con Velatz y Player. «LANCER L» contra el alias «Lancer» es una letra de más, no un prefijo."""
+    if not k or not t or k == t:
+        return None
+    if GRAFIA_PREFIJO <= len(k) < len(t) and t.startswith(k):
+        return 'prefijo'
+    if min(len(k), len(t)) >= GRAFIA_LETRA and una_letra(k, t):
+        return 'una letra'
+    return None
+
+
+_HIST = [None]
+
+
+def _hist_por_sv():
+    """`{sv: [(ms, cuenta, nombre)]}` de `datos/inscritos_hist.json`, que guarda cada inscripción aunque el organizador
+    vacíe el canal: sin él, el resultado de releer una llave cambiaría cuando su inscripción se cae de las 4.000 de
+    `anuncios.json`. Una pareja no está (`autoidentificar.fila_hist()`). Se lee una vez."""
+    if _HIST[0] is None:
+        out = collections.defaultdict(list)
+        try:
+            with io.open(os.path.join(BASE, 'datos', 'inscritos_hist.json'), encoding='utf-8') as f:
+                filas = (json.load(f) or {}).get('filas') or []
+        except (OSError, ValueError):
+            filas = []
+        for f in filas:
+            if len(f) >= 4 and str(f[0]).isdigit() and f[2] and E.norm(f[3]):
+                out[f[1] or ''].append(((int(f[0]) >> 22) + 1420070400000, str(f[2]), E.norm(f[3])))
+        _HIST[0] = dict(out)
+    return _HIST[0]
+
+
+def _ventana_evento(llaves):
+    """`(desde, hasta)` en ms: de `GRAFIA_VENTANA_H` horas antes de la primera llave a la última vez que se tocó una.
+    `None` si las llaves no dicen cuándo."""
+    ts = [m for h in llaves or () for m in (_ms_de(h.get('cuando')), _ms_de(h.get('editado'))) if m]
+    if not ts:
+        return None
+    return min(_ms_de(h.get('cuando')) or min(ts) for h in llaves) - GRAFIA_VENTANA_H * 3600000, max(ts)
+
+
+def _filas_hist(sv, hist=None):
+    """`[(ms, cuenta, nombre normalizado)]` de `sv`: las de `datos/inscritos_hist.json`, o las de `hist` (el self-check)."""
+    if hist is None:
+        return _hist_por_sv().get(sv) or ()
+    return [((int(f[0]) >> 22) + 1420070400000, str(f[2]), E.norm(f[3])) for f in hist
+            if (f[1] or '') == sv and str(f[0]).isdigit() and f[2] and E.norm(f[3])]
+
+
+def inscritos_del_evento(sv, llaves, hist=None):
+    """`{cuenta: {nombres normalizados}}`: quién se anotó en `sv` para el evento de `llaves` y con qué nombres.
+
+    El evento va de `GRAFIA_VENTANA_H` horas antes de la primera llave hasta la última vez que se tocó una. `hist`
+    —opcional, para el self-check— son filas como las de `datos/inscritos_hist.json`."""
+    v = _ventana_evento(llaves)
+    if not v:
+        return {}
+    out = collections.defaultdict(set)
+    for t, did, n in _filas_hist(sv, hist):
+        if v[0] <= t <= v[1]:
+            out[did].add(n)
+    return dict(out)
+
+
+def firmas_hasta(sv, llaves, hist=None):
+    """`{nombre normalizado: {cuentas}}`: qué cuentas anotaron cada nombre en `sv`, desde siempre hasta que terminó el
+    evento de `llaves`. Hasta el evento y no hasta hoy, para que releer la llave dé lo mismo dentro de un mes."""
+    v = _ventana_evento(llaves)
+    out = collections.defaultdict(set)
+    for t, did, n in (_filas_hist(sv, hist) if v else ()):
+        if t <= v[1]:
+            out[n].add(did)
+    return dict(out)
+
+
+_NOMBRE_DE = [None]
+
+
+def _nombre_de_persona():
+    """`{persona: nombre en la Lista}`, con la persona como la escribe `personas()` (`id:<cuenta>` o `n:<nombre>`).
+    Una persona con dos nombres distintos en la Lista no tiene ninguno: no se elige."""
+    if _NOMBRE_DE[0] is None:
+        out = {}
+        try:
+            import construir_padron as PAD
+            filas = PAD.cargar() or []
+        except Exception:                                # noqa: BLE001
+            filas = []
+        for x in filas:
+            p = ('id:%s' % x['discord_id']) if x.get('discord_id') else ('n:%s' % E.norm(x.get('raw') or ''))
+            if p in ('n:', 'id:') or not x.get('raw'):
+                continue
+            out[p] = x['raw'] if out.get(p, x['raw']) == x['raw'] else None
+        _NOMBRE_DE[0] = out
+    return _NOMBRE_DE[0]
+
+
+def _objetivos(sv, ev_insc, alias_sv=None, firmas=None, conocido=False):
+    """`[(nombre normalizado, persona, por qué)]`: contra qué se acepta una grafía en ESTE evento. Ver arriba.
+
+    Sin `alias_sv`, sólo las inscripciones del evento; con él, también los alias de ese servidor de quien se anotó.
+    `firmas` (`firmas_hasta()`) saca el nombre que anotaron dos cuentas o más —(b), revisión del 20/11/2026—, y
+    `conocido` deja sólo el que el sistema ya le da a esa persona —(c), para la fila—. (a) va siempre."""
+    idx, lista = _personas_base()
+    q = personas(sv)
+    out = []
+    for did, ns in ev_insc.items():
+        p = 'id:%s' % did
+        if len(ns) != 1 or p not in lista:
+            continue
+        n = next(iter(ns))
+        # ⚠️ y lo escrito no es OTRA persona de la Lista: entonces anotó a un amigo, no se disfrazó (como
+        # `gente_evento._quien_jugo()`, 17/11/2026, «Motera»)
+        if ((idx.get(n) or set()) & lista) - {p}:
+            continue
+        # 🔴 (a) ni de otra persona para el sistema: «larrix» es Filozico (su cuenta lo anotó tres veces en LKR), y
+        # Terry lo anotó una sola, en TORNEOS (#620, 05/11)
+        ps = set(q(n))
+        if ps - {p}:
+            continue
+        # 🔴 (b) ni un nombre que anotaron dos cuentas o más hasta el evento: «nitro» en LKR (#654, 16/11)
+        if firmas is not None and len(firmas.get(n) or ()) > 1:
+            continue
+        # 🔴 (c) para la fila, sólo lo que el sistema ya sabe de esa persona: «steven» no es Player (#368)
+        if conocido and p not in ps:
+            continue
+        out.append((n, p, 'su cuenta se anotó «%s» para este evento' % n))
+    for a, r in (alias_sv or {}).items():
+        ps = (idx.get(E.norm(r)) or set()) & lista
+        if len(ps) != 1:
+            continue
+        p = next(iter(ps))
+        if p.startswith('id:') and p[3:] in ev_insc:
+            out.append((a, p, 'en %s «%s» es %s, y se anotó para este evento' % (sv, a, r)))
+    return out
+
+
+def _desconocido(k, quien, alias_sv=None):
+    """¿El nombre normalizado `k` es de nadie? Ni de la Lista ni de los AKAs, ni de una inscripción de su cuenta, ni un
+    alias de ese servidor —ése lo cambia `otro_en_servidor()`, exacto—."""
+    return bool(k) and k not in E._personas() and k not in (alias_sv or {}) and not (quien and quien(k))
+
+
+_NO_TOCAR = [None]
+
+
+def _lo_que_dijo_dlx():
+    """`(trolls, uniones deshechas)` de ✅ Decidir (`decidir.no_rankear()`, `decidir.pares_deshechos()`): un nombre
+    que Dlx marcó «Es un troll» no se vuelve una persona, y una unión que deshizo no se vuelve a hacer por acá."""
+    if _NO_TOCAR[0] is None:
+        try:
+            import decidir as DEC
+            _NO_TOCAR[0] = (set(DEC.no_rankear() or ()), {tuple(x) for x in DEC.pares_deshechos() or ()})
+        except Exception:                                # noqa: BLE001
+            _NO_TOCAR[0] = (set(), set())
+    return _NO_TOCAR[0]
+
+
+def _se_puede_unir(k, t, real):
+    """¿Nada de lo decidido impide que `k` (escrito) sea `real` por la grafía `t`? Ni troll, ni unión deshecha, ni un
+    par «no confundir» de `akas.json` (`Blood`/`Bloody`).
+
+    🔴 NI EN LO ESCRITO NI EN LO INSCRIPTO (revisión del 20/11/2026). Se miraba sólo `k`, y la grafía lo esquivaba: Dlx
+    marcó «Los dueños de tu burra» como troll (`no_rankear`), la cuenta de Prodigy lo anotó en la #405 (FFA, 05/10) como
+    nombre de pareja, y «LOS DUEÑOS DE TU BURR» pasaba a Prodigy por prefijo. Hoy no está en ninguna llave cargada."""
+    trolls, deshechos = _lo_que_dijo_dlx()
+    r = E.norm(real)
+    dist = E._distintos()
+    return (k not in trolls and t not in trolls and (k, r) not in deshechos and (t, r) not in deshechos
+            and frozenset((k, r)) not in dist and frozenset((k, t)) not in dist)
+
+
+def quien_con_grafias(quien, sv, llaves, hist=None, decididos=None):
+    """🔤 `quien` (`personas()`) que, para el nombre que no conoce, da la persona que se anotó para ESTE evento con un
+    nombre del que ése es una grafía corta o con una letra cambiada. Ver arriba, punto 20.
+
+    Es para `escuchar.resolver()`, y la segunda prueba la pone él: sólo une a quien no aparece en la ronda siguiente
+    con su nombre con UNO de esa ronda que nadie explica por su nombre y que es la misma persona. En la CHOP COMPE CEO
+    V.3 (#648, CH, 15/11): «OJITOS» no sigue después de octavos y en cuartos aparece «SOUL B», que no jugó octavos; la
+    cuenta de Soulb se anotó «Ojitos melancólicos 🇨🇱» a las 9:02 PM y la llave es de las 9:04. Pasa OJITOS, con el
+    nombre de cuartos: Lvel cobra sus octavos (no tenía nada) y Soulb los cuartos enteros (cobraba la mitad, walk-in).
+
+    🔴 REVISIÓN DEL 20/11/2026, tres cosas:
+      · los objetivos sin (a) ni (b) —ver arriba—: «LARIX🇦🇷» de TORNEOS (#620) no es Terry, y «Nitroo🇨🇱» de la #654
+        no es Hedorah;
+      · NI UN NOMBRE QUE DLX DECIDIÓ PARA ESTE EVENTO (`decididos`, `decidir.quien_en_evento()`), como en
+        `grafias_del_evento()`. Acá hacía más falta: `resolver()` le pone el nombre de la ronda siguiente —OJITOS pasa
+        a «SOUL B» en su fila de octavos—, y después `otro_en_evento()` ya no encuentra el nombre para aplicar lo que
+        Dlx dijo;
+      · ⚠️ Y EL NOMBRE EXACTO DE LA INSCRIPCIÓN NO, aunque eso deje una incoherencia: la abreviatura se une y el nombre
+        entero no —`grafia_cerca()` no da nada si son iguales, y `personas()` deja afuera a la cuenta que anota dos
+        nombres—, así que una llave con «OJITOS» y «Ojitos melancólicos» partiría a la misma persona en Soulb y un
+        desconocido (hoy no hay ninguna así). Se probó unir también el exacto con la misma prueba, y `comparar_lector`
+        mostró el problema: en RAP SIN GROSERIAS 4 (#591, FDS, 08/11) la cuenta de Scot anotó «Santiki» 26 minutos
+        antes, «Santiki 🇦🇷» gana cuartos (✅ Decidir) y Scot entra en semis de walk-in, y la progresión los juntaba.
+        Para la revisión del 20/11 ése es uno de los casos donde el dueño de la cuenta juega aparte, o sea dos
+        personas: quién es Santiki lo dice Dlx, no un walk-in.
+    ⚠️ EN VIVO NO ES ASÍ, A PROPÓSITO: el vigía (`avisos.js`, `indiceVivo()`) y la página reconocen sólo el nombre
+    exacto, y nunca a una cuenta que anota dos nombres. No tienen `inscritos_hist` ni corren esto, así que en la #648
+    la llave en vivo muestra OJITOS sin ganador y a SOUL B como walk-in, y la cargada a SOUL B ganando octavos. Es la
+    dirección segura: en vivo no se le da a nadie lo que no es suyo, y lo que cobra lo decide el ciclo.
+    """
+    obj = _objetivos(sv, inscritos_del_evento(sv, llaves, hist), firmas=firmas_hasta(sv, llaves, hist))
+    if not obj:
+        return quien
+    nombres = _nombre_de_persona()
+    decididos = decididos or {}
+
+    def q(nombre):
+        ps = quien(nombre) if quien else frozenset()
+        k = E.norm(nombre)
+        if ps or not _desconocido(k, None) or k in decididos:
+            return ps
+        cands = {p for t, p, _por in obj if grafia_cerca(k, t) and nombres.get(p)
+                 and _se_puede_unir(k, t, nombres[p])}
+        return frozenset(cands) if len(cands) == 1 else frozenset()
+    return q
+
+
+def grafias_del_evento(filas, sv, llaves, plantel=(), quien=None, hist=None, mapa=None, decididos=None):
+    """🔤 `(filas, cambios)`: el nombre que nadie conoce, cambiado por la persona de la que es una grafía corta o con
+    una letra cambiada, si la prueba alcanza. Ver arriba, punto 20. `cambios` son `[(lo escrito, persona, por qué)]`.
+
+    La segunda prueba, en la llave: que esa persona no juegue en ella con ningún otro nombre (`plantel`, el de todo el
+    grupo, más los nombres de las filas) —entonces el nombre de la llave juega en su lugar— y que ningún otro nombre
+    del evento sea también una grafía de ella. En la #659, «LANCER L🇻🇪» pasa a Player: el alias de LKR «Lancer», la
+    cuenta de Player anotada para el evento, y Player no está en la llave con otro nombre.
+
+    🔴 Y LA INSCRIPCIÓN, SÓLO SI EL SISTEMA YA LE DA ESE NOMBRE A ESA PERSONA (revisión del 20/11/2026, (c) de arriba):
+    esa segunda prueba no separa al amigo del disfraz. «Stevenn🇨🇴» pasaba a Player en la #368 y «LOBO E.🇲🇽» a Mc Glock
+    en la (sin titulo) de LKR del 10/11 —su cuenta anotó también «Kodigo 🇦🇷», que anotaron cuatro cuentas—. El alias de
+    ESE servidor sigue como estaba: ése lo decidió Dlx.
+    """
+    alias_sv = (_otros_por_servidor() if mapa is None else mapa).get(sv) or {}
+    q = quien or personas(sv)
+    obj = _objetivos(sv, inscritos_del_evento(sv, llaves, hist), alias_sv, firmas=firmas_hasta(sv, llaves, hist),
+                     conocido=True)
+    if not obj or not filas:
+        return filas, []
+    nombres = _nombre_de_persona()
+    # ⚠️ y lo que Dlx dijo de ESTE evento manda (`otro_en_evento()`, que corre después): ese nombre no se toca
+    if decididos is None:
+        try:
+            import decidir as DEC
+            decididos = DEC.quien_en_evento(*_del_evento(filas)) or {}
+        except Exception:                                # noqa: BLE001
+            decididos = {}
+    escritos = {}
+    for fila in filas:
+        for x in _nombres_de_fila(fila):
+            for p in re.split(_SEP_PARTES, str(x or ''))[::2]:
+                if E.norm(p):
+                    escritos.setdefault(E.norm(p), p.strip())
+    todos = set(plantel or ()) | set(escritos)
+    elegidos = {}
+    for k in escritos:
+        if not _desconocido(k, q, alias_sv) or k in decididos:
+            continue
+        cands = {}
+        for t, p, por in obj:
+            if grafia_cerca(k, t) and nombres.get(p) and _se_puede_unir(k, t, nombres[p]):
+                cands.setdefault(p, por)
+        if len(cands) != 1:
+            continue
+        p, por = next(iter(cands.items()))
+        real = nombres[p]
+        # la segunda prueba: la persona no juega en la llave con otro nombre
+        otro = [x for x in todos if x != k and (x == E.norm(real) or p in q(x)
+                                                 or E.norm(alias_sv.get(x) or '') == E.norm(real))]
+        if not otro:
+            elegidos.setdefault(p, []).append((k, real, por))
+    cambio, cambios = {}, []
+    for p, ks in elegidos.items():
+        # y uno solo: si dos nombres del evento son grafías de la misma persona, no se elige
+        if len(ks) == 1:
+            k, real, por = ks[0]
+            cambio[k] = real
+            cambios.append((escritos[k], real, por))
+    if cambio:
+        filas = _en_cada_nombre(filas, lambda x: cambio.get(E.norm(x), x))
+    return filas, cambios
 
 
 #: lo que `por_bandera()` lee una sola vez por corrida: el padrón y las inscripciones (ver `_datos_bandera()`)
@@ -1793,6 +3188,158 @@ def por_bandera(filas, padron=None, firmas=None):
     # el que va sin bandera sigue al que la lleva, si todos los que la llevan dicen lo mismo
     sin = {k: next(iter(v)) for k, v in por_k.items() if len(v) == 1 and None not in v}
     return _en_cada_nombre(filas, lambda p: a_quien.get(p) or (sin.get(clave(p)) if not E._banderas(p) else None) or p)
+
+
+def _cc_de(bandera):
+    """«🇺🇾» -> «uy»."""
+    return ''.join(chr(ord(c) - 0x1F1E6 + 97) for c in bandera)
+
+
+def quien_es_cada_bandera(escritos, padron=None, firmas=None):
+    """`{'es': 'dos' | 'uno' | None, 'a': {país: nombre de la Lista}}` de un nombre que la llave escribe con dos
+    banderas en la misma ronda (`escritos`: `{país: como está escrito}`). Ver `homonimos_de_ronda()`.
+
+        'dos'   cada bandera señala a una persona de la Lista, y no a la misma: son dos, y cada uno cobra lo suyo
+        'uno'   las dos combinaciones de nombre y bandera las firmó la misma cuenta, y sólo ésa: es uno, como siempre
+        None    no se sabe: no se juntan, y se pregunta
+
+    A quién señala una bandera, con lo que ya se usa para eso y nada nuevo: la fila de la Lista con ese nombre, si es
+    de ese país, o `quien_por_bandera()` (la regla de Carlos y Carlosss, Dlx, 12/11/2026, que pide la firma en
+    `inscritos_hist`). MANIJA (CH, #569): «Number 🇺🇾» es Number y «Number 🇻🇪» es Number VE → 'dos'. VALHALLA VOL1 (ACAD,
+    #400): «JEIXDER 🇦🇷» y «JEIXDER🇵🇪» los anotó la misma cuenta, 1236088830604476526, cincuenta minutos antes de la llave
+    → 'uno'. GG SANGRERAP 1 (FDS, #521): «Abraham 🇻🇪» es el de la Lista, pero 🇭🇳 no es de nadie → None.
+
+    ⚠️ LA FIRMA SOLA NO ALCANZA PARA DECIR 'dos': una cuenta que anota un nombre no siempre es la de esa persona
+    (Artezzy anotó «abraham 🇻🇪» en la FDS el 14/10). Para 'uno' sí, porque 'uno' es lo de siempre: no cambia nada.
+    """
+    if padron is None or firmas is None:
+        padron, firmas = _datos_bandera()
+    from comun.claves import clave
+    a, firmantes = {}, {}
+    for cc, nom in escritos.items():
+        k = clave(nom)
+        p = padron.get(k)
+        a[cc] = p[0] if p and p[1] == cc else quien_por_bandera(nom, padron, firmas)
+        firmantes[cc] = set(firmas.get((k, cc)) or ())
+    if all(a.values()) and len({clave(v) for v in a.values()}) == len(a):
+        return {'es': 'dos', 'a': a}
+    if all(len(f) == 1 for f in firmantes.values()) and len(set().union(*firmantes.values())) == 1:
+        return {'es': 'uno', 'a': {}}
+    return {'es': None, 'a': {cc: v for cc, v in a.items() if v}}
+
+
+def homonimos_de_ronda(texto, sv='', padron=None, firmas=None, formato=''):
+    """👥 `{nombre normalizado: {'ronda', 'escritos', 'es', 'a'}}`: el mismo nombre en DOS BATALLAS DE LA MISMA RONDA,
+    cada vez con una bandera, y no la misma. `es` y `a` los decide `quien_es_cada_bandera()`. `formato` es lo que dice
+    el ANUNCIO (`formato_de()`): un draft puede decirlo sólo ahí.
+
+    🔴 LA BANDERA SE PERDÍA ANTES DE QUE NADIE LA MIRARA (auditoría del 19/11/2026, punto 15). `resolver()` canoniza cada
+    nombre contra las inscripciones del servidor, y la inscripción no trae la bandera de la llave —o trae otra—:
+      · GG SANGRERAP 1 (FDS, 14/10, #521): «Abraham 🇻🇪» pierde octavos y «Abraham 🇭🇳» gana los suyos; se anotaron
+        dos cuentas distintas, y salía UN «Revivido: Abraham» (2.500) mientras AbrahamH quedaba en 0;
+      · MANIJA Y NUEVA ERA VOL.1 (CH, 29/09, #569): los cuartos de «Number 🇺🇾» los cobraba Number VE;
+      · FAT BATTLES FECHA 6 (ACAD, 09/10, #438): «🇨🇴 ZETRYKO» pierde octavos con Andy y «ZETRYKO 🇨🇱» sale campeón, y el
+        campeón salía revivido —la mitad—.
+    `marcar_revividos()` ya tenía su regla de la bandera, pero le llegaban los nombres sin ella.
+
+    ⚠️ SÓLO LADOS DE UNO, Y NUNCA EN FFA NI EN UN DRAFT: ahí el mismo nombre con otra bandera es la misma persona —Six en
+    QCYO RAPEEN 12 (FFA, 08/11, #593), «six🇮🇶» suelto y «six🇦🇷» en una pareja de la misma ronda—, y las banderas de FFA
+    son casi siempre de broma. Ni la doble eliminación, donde el que pierde vuelve por reglamento.
+    ⚠️ Y CADA VEZ CON UNA BANDERA: «Abraham» sin bandera y «Abraham 🇭🇳» no dicen nada, y sigue la regla de la guía
+    (§3.7): el mismo nombre dos veces en la misma ronda es el revivido.
+    ⚠️ EL DRAFT, TAMBIÉN DEL ANUNCIO (revisión del 20/11/2026): `marcar_revividos()` ya lo sacaba del texto Y del
+    formato —LA REDENCIÓN VOL.4 y GENESIS BATTLES dicen «MODALIDAD: Pandillas» sólo en el anuncio—, y esto miraba sólo
+    el texto: en un evento así, `resolver()` separaba a los dos y `marcar_revividos()` no, y cada uno decidía distinto.
+    """
+    if not texto or sv == 'FFA' or E.DRAFT.search(texto) or E.DRAFT.search(formato or ''):
+        return {}
+    if padron is None or firmas is None:
+        padron, firmas = _datos_bandera()
+    # ⚠️ SIN LA LISTA NO SE CAMBIA NADA, como en `por_bandera()`: separar a todos por las dudas sería peor que antes
+    if not padron:
+        return {}
+    try:
+        rs = E.rondas_de(E.plano(texto))
+        if E.es_doble(rs):
+            return {}
+    except Exception:                                    # noqa: BLE001
+        return {}
+    out = {}
+    for ronda, bats in rs:
+        if ronda == 'TERCER LUGAR':
+            continue
+        vistos = collections.defaultdict(dict)          # nombre -> {batalla: [(banderas, como está escrito)]}
+        for i, b in enumerate(bats):
+            for n in b:
+                if E._miembros(n) or ',' in n:
+                    continue
+                nn = E.HISTORIA.sub('', n).strip()
+                k = E.norm(nn)
+                if k:
+                    vistos[k].setdefault(i, []).append((sorted(set(E._banderas(nn))), nn))
+        for k, por_b in vistos.items():
+            if len(por_b) < 2 or k in out:
+                continue
+            todas = [x for v in por_b.values() for x in v]
+            if any(len(bs) != 1 for bs, _n in todas):
+                continue
+            escritos = {}
+            for bs, nn in todas:
+                escritos.setdefault(_cc_de(bs[0]), nn)
+            if len(escritos) < 2:
+                continue
+            out[k] = dict(quien_es_cada_bandera(escritos, padron, firmas), ronda=ronda, escritos=escritos)
+    return out
+
+
+def pregunta_homonimos(ev, sv, fecha, d):
+    """El detalle de la pregunta de ✅ Decidir por dos con el mismo nombre que la bandera no dice quién es cada uno
+    (`d`, de `homonimos_de_ronda()` con `es` None). Sale como «Algo raro al puntuar: …» (`decidir`, «Evento dudoso»).
+
+    🔑 «Si no se puede saber, preguntar; nunca juntar en silencio» (auditoría del 19/11/2026, punto 15). La llave
+    los deja separados —no hay revivido—, pero el motor junta por nombre (`motor.procesar()`, «una clave, una persona,
+    dentro del evento»), así que hasta que alguien diga quién es cada uno cobran como uno solo.
+
+    🔴 Y TIENE QUE DECIR QUÉ HACER CON CADA RESPUESTA (revisión del 20/11/2026). Sale como «Evento dudoso», con «Está
+    bien así» y «Hay que revisarlo», y ninguna de las dos dice quién es cada uno ni cambia nada: contestarla no
+    arreglaba el #521 —AbrahamH sigue en 0—. No hay todavía una respuesta que lo aplique sola: la decisión por evento
+    (`quien` en `decisiones.json`, `decidir.quien_en_evento()`) va por el nombre SIN bandera, así que «Abraham 🇭🇳 es
+    AbrahamH» se llevaría también al Abraham 🇻🇪. Hasta que exista, la pregunta dice lo que se sabe de cada bandera
+    (la fila de la Lista de ese país, `d['a']`), que «Está bien así» los deja cobrando como uno —lo de hoy— y que
+    para dos va «Hay que revisarlo» con quién es cada uno en 📝 NOTA, que se guarda (`decidir.COLS`) y se carga a
+    mano."""
+    ns = ['«%s»' % n for n in d['escritos'].values()]
+    quienes = ns[0] if len(ns) == 1 else '%s y %s' % (', '.join(ns[:-1]), ns[-1])
+    a = d.get('a') or {}
+    sabe = ['«%s» es %s, de la Lista' % (n, a[cc]) for cc, n in d['escritos'].items() if a.get(cc)]
+    return ('%s pelean en dos batallas de %s de %s (%s, %s), y la bandera no dice de qué cuenta es cada uno.%s No se '
+            'leen como un revivido, pero el motor les paga como a una sola persona. Si es la misma persona, contesta '
+            '«Está bien así»: siguen cobrando como uno. Si son dos, contesta «Hay que revisarlo» y escribe en 📝 NOTA '
+            'quién es cada uno (un nombre de la Lista, o «nuevo»): todavía no hay una respuesta que lo cargue sola, así '
+            'que se corrige a mano.' % (quienes, str(d.get('ronda') or '').lower(), ev, sv, fecha,
+                                        (' ' + '; '.join(sabe) + '.') if sabe else ''))
+
+
+def _con_su_nombre(res, homs):
+    """Las batallas de `resolver()` con el nombre de la Lista de cada bandera, donde `homonimos_de_ronda()` dijo 'dos':
+    «Number 🇻🇪» -> «Number VE» en la MANIJA. El que ya se llama como su fila de la Lista queda como lo escribió la llave."""
+    from comun.claves import clave
+    dos = {k: d['a'] for k, d in homs.items() if d.get('es') == 'dos'}
+    if not dos:
+        return res
+
+    def f(x):
+        if not x:
+            return x
+        nn = E.HISTORIA.sub('', x)
+        bs = sorted(set(E._banderas(nn)))
+        quien = (dos.get(E.norm(nn)) or {}).get(_cc_de(bs[0])) if len(bs) == 1 else None
+        return quien if quien and clave(quien) != clave(nn) else x
+    out = E.Resueltas(E.Batalla((r, [f(x) for x in lados], f(g), razon),
+                                pasan=[f(x) for x in getattr(b, 'pasan', None) or ()])
+                      for b in res for (r, lados, g, razon) in [b])
+    out.cambios = getattr(res, 'cambios', ()) or ()
+    return out
 
 
 def _del_evento(filas):
@@ -1924,6 +3471,9 @@ def _preguntar_h():
         return QUIETA_H
 
 
+#: 🔒 el origen de «Dos llaves» cuando el evento YA está cargado con la de #veredictos (`traba_de_veredictos()`): no se
+#: cierra sola por tener campeón (`pendientes._resuelto_ya()`), y ✅ Decidir dice que no se sumó nada nuevo
+ORIGEN_TRABADA = 'llaves de Discord · ya cargado con #veredictos'
 #: 🧭 la nota de las filas de una llave de cuenta nueva que entró por su anuncio (ver `procesar_entrada.rutas_raras()`)
 RUTA_CUENTA_NUEVA = 'cuenta nueva, con su anuncio'
 #: 🏁 una llave se le pregunta al organizador mientras está fresca: Dlx, 12/10/2026, *«al finalizar el evento, o sea
@@ -1990,6 +3540,14 @@ def marcar_releer(g, nom, sv, fec, releer, ahora=None):
     if x is None:
         x = releer[k] = {'canal': str(h.get('canal_id') or ''), 'evento': nom, 'sv': sv, 'fecha': fec, 'vistas': 0,
                          'desde': (ahora or datetime.datetime.now(datetime.timezone.utc)).isoformat(timespec='seconds')}
+    # 🗑️ Y SU PRIMERA RONDA, y la publicación borrada que ya tenía (20/11/2026): si el organizador la borra y la vuelve
+    # a publicar, la nueva se reconoce por sus parejas y conserva la fecha (`publicaciones_conocidas()`). Una entrada de
+    # antes, o la que anotó R24 (`decidir.releer_por_r24()`), la gana en la corrida siguiente
+    r, p = _primera_ronda(h)
+    if r and p and not x.get('pares'):
+        x['ronda'], x['pares'] = r, sorted(sorted(q) for q in p)
+    if (g.get('_borrada') or {}).get('links') and not x.get('antes'):
+        x['antes'] = list(g['_borrada']['links'])
     x['_hoy'] = True
     return int(x.get('vistas') or 0) >= E.RELEER_VECES
 
@@ -2010,7 +3568,9 @@ def guardar_releer(releer, aplicar=True):
                                  'el ciclo vuelve a pedir a Discord en las corridas siguientes, aunque ya no estén entre '
                                  'los últimos mensajes de su canal; recién después de 3 relecturas se le pregunta al '
                                  'organizador. Lo escribe bot/llaves_a_entrada.py (marcar_releer) y lo lee '
-                                 'bot/escuchar.py (a_releer). Dlx, 16/10/2026.',
+                                 'bot/escuchar.py (a_releer). Dlx, 16/10/2026. Con su primera ronda (pares) y la '
+                                 'publicación borrada que ya tenía (antes): si se borra y se vuelve a publicar, la '
+                                 'nueva conserva la fecha (llaves_a_entrada.fecha_de_la_borrada).',
                        'llaves': out}, f, ensure_ascii=False, indent=1, sort_keys=True)
             f.write('\n')
     return out
@@ -2069,6 +3629,41 @@ _GANADO = re.compile(r'(?:ganad[oa]|ganador(?:a)?|gan[oó])\s*[#:]\s*(.+?)\s*(?:
 #: 🏆 el otro finalista que nadie dijo (un «Bracket incompleto» al que Dlx le eligió el campeón): no cobra ni es duelo, y
 #: tampoco es un nombre desconocido. Va como «Sin integrantes», el mismo trato que un equipo que nadie sabe quiénes son
 OTRO_FINALISTA = 'el otro finalista'
+
+
+def sin_campeon_contestado(limpias, cd):
+    """🏆 `(filas, campeón de la llave o None)`: si Dlx contestó «sin campeón» (R24) y la llave AHORA dice un campeón, manda
+    lo contestado. La final queda sin ganador y con la nota de R24 —los dos finalistas cobran el promedio de 1.º y 2.º,
+    como hoy— y se devuelve el campeón que dice la llave, para avisarlo.
+
+    🔴 FAT BATTLES PALOOZA EDICIÓN HALOWEEN (#617, ACAD, 31/10/2026), al juntar la rama de los lectores con main (01/12):
+    la rama lee la corona al pie («# 👑 MILO 🇲🇽») como CAMPEÓN, y la llave pasaba a tener campeón. Como `con_campeon()`
+    sólo corre si la llave no lo tiene, el «sin campeón» que Dlx contestó en ✅ Decidir (12/11) dejaba de aplicarse y
+    Milo salía campeón solo: +1.250 a Milo y −1.250 a Panchok. Un cambio de campeón no entra sin que Dlx lo diga: con
+    «Ganó MILO 🇲🇽» la decisión cambia y esto ya no corre.
+
+    ⚠️ Sólo si la final de la llave es la MISMA que Dlx vio (los mismos dos lados, `decidir.clave_lado()`) y es una
+    sola: si la llave cambió, es otra pregunta y sigue el camino de siempre (`con_campeon()`)."""
+    import decidir as DEC
+    if not cd or not cd.get('promedio') or cd.get('ganador') != DEC.CAMPEON_PROMEDIO:
+        return limpias, None
+    k = DEC.clave_lado
+    quiero = [{k(x) for x in lados} for lados in cd.get('batallas') or []]
+    fin = [i for i, f in enumerate(limpias)
+           if str(f.get('ronda') or '').strip().lower() == 'final' and str(f.get('ganador') or '').strip()]
+    if len(fin) != 1:
+        return limpias, None
+    f = limpias[fin[0]]
+    if {k(f.get('ladoA')), k(f.get('ladoB'))} not in quiero:
+        return limpias, None
+    g = str(f.get('ganador')).strip()
+    n0 = str(f.get('notas') or '').strip()
+    out = list(limpias)
+    # ⚠️ la MISMA nota que pone `con_campeon()` para R24, letra por letra: es lo que ya está cargado, y una nota
+    # distinta haría ver la llave como cambiada después de pagarla
+    out[fin[0]] = dict(f, ganador='', notas=(n0 + '; ' if n0 else '') + (
+        '%s: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)' % SIN_CAMPEON_NOTA))
+    return out, g
 
 
 def con_campeon(limpias, d_grupo, cd, base):
@@ -2603,14 +4198,16 @@ def podio_de_grupo(g, filas, norm_nombre):
 #   · la mención que el lector hizo pasar a la ronda siguiente con un nombre
 #     (`<@1273…>` en octavos, «SHULIOT🇦🇷» en cuartos): ese nombre es esa cuenta;
 #   · el nombre que crece de una ronda a otra (`escuchar._crecio()`): PARIA en
-#     octavos, «PARIA SIN REMEDIO» en cuartos, con el mismo compañero.
+#     octavos, «PARIA SIN REMEDIO» en cuartos, con el mismo compañero;
+#   · y el que pasó de ronda por parecido (19/11/2026): «BTRX» en semis,
+#     «botrax» en la final. Una pista, no una prueba: ver `decidir._parecio_de()`.
 #
 # Va a `IDENTIDAD`, por evento, y lo usa ✅ Decidir (`decidir._cuenta_de()` y
 # `decidir.por_discord()`), igual que el podio. Medido el 01/10/2026: de las 39
 # preguntas «¿quién es?» abiertas, SHULIOT tenía su cuenta en la propia llave.
 #
 #: `{'<evento normalizado>|<sv>|<dd/mm>': {'menciones': {nombre normalizado: id},
-#:   'crece': [[antes, después], …]}}`
+#:   'crece': [[antes, después], …], 'parecido': [[antes, después], …]}}`
 IDENTIDAD = os.path.join(BASE, 'datos', 'identidad_llaves.json')
 #: lo que en un renglón del podio es una etiqueta y no un nombre
 _ETIQUETA = re.compile(
@@ -2652,10 +4249,14 @@ def menciones_con_nombre(texto):
 
 
 def identidad_de_grupo(g):
-    """`{'menciones': {nombre normalizado: id}, 'crece': [[antes, después]]}` de las
+    """`{'menciones': {nombre normalizado: id}, 'crece': [[antes, después]], 'parecido': [[antes, después]]}` de las
     llaves de un grupo: lo que dicen sus renglones y lo que `resolver()` aprendió
-    (`_cambios`, que deja `filas_de()` en cada llave). `{}` si no dice nada."""
-    menc, crece = {}, []
+    (`_cambios`, que deja `filas_de()` en cada llave). `{}` si no dice nada.
+
+    🔑 `parecido` (19/11/2026): el que pasó de ronda porque el nombre de la ronda siguiente se le parece —«BTRX» en
+    semis, «botrax» en la final de SIX SEVEN STYLE (DDS, 27/10)—. Es una pista y no una prueba: ✅ Decidir lo une sólo
+    con las trabas de `decidir._parecio_de()`."""
+    menc, crece, parec = {}, [], []
     for h in g.get('llaves') or []:
         for k, did in menciones_con_nombre(h.get('texto') or '').items():
             menc.setdefault(k, set()).add(did)
@@ -2664,12 +4265,16 @@ def identidad_de_grupo(g):
                 menc.setdefault(E.norm(c[2]), set()).add(c[1])
             elif c[0] == 'crece' and [c[1], c[2]] not in crece:
                 crece.append([c[1], c[2]])
+            elif c[0] == 'parecido' and [c[1], c[2]] not in parec:
+                parec.append([c[1], c[2]])
     menc = {k: next(iter(v)) for k, v in menc.items() if len(v) == 1}
     out = {}
     if menc:
         out['menciones'] = menc
     if crece:
         out['crece'] = crece
+    if parec:
+        out['parecido'] = parec
     return out
 
 
@@ -2695,6 +4300,10 @@ def llave_de_broma(g, conocidos, anuncios, nom, sv, fec, inferido=None, por_hora
     if any(con_rol(h.get('autor_id'), sv, roles) for h in hs):
         return None
     quien = ', '.join(sorted({str(h.get('autor') or '?') for h in hs}))
+    # 🔴 la sin título que se llama «(sin titulo) 9:49 PM» porque otra de ese día ya es «(sin titulo)» (`choques_sin_titulo()`)
+    # no tiene anuncio: su nombre no salió de ninguno, y se la trata como a cualquier llave sin título
+    if inferido is not None and not inferido.get('anuncio') and E.norm(nom).startswith(E.norm(SIN_TITULO)):
+        inferido, nom = None, SIN_TITULO
     if inferido is not None:
         if inferido.get('autor_h') and inferido['autor_h'] in {huella_autor(h) for h in hs}:
             return None
@@ -2768,8 +4377,8 @@ def fase_sin_batallas(texto):
             if cy:
                 actual = 'CYPHER'
             else:
-                e = re.sub(r'\s+', ' ', m.group(1).upper()).strip()
-                e = E.ALIAS.get(e, e)
+                # 🔢 también la ronda que dice el número («8vos de Final»): ver `escuchar.nombre_de_ronda()`
+                e = E.nombre_de_ronda(m.group(1))
                 actual = e if e in FASE_PREVIA else None
             gente, bats = 0, 0
             continue
@@ -2849,7 +4458,28 @@ def marcar_walkins(filas, textos=(), ids=None, quien=None, sv=None):
     `<@id>`, y `norm()` borra la mención: PROVENZA, que pasó una batalla de
     cuatro donde pasan dos, no quedaba en ninguna fila de octavos y en
     cuartos salía «Walk-in 1» —la mitad de sus puntos— por haber jugado.
+
+    👥 Y UN EQUIPO ESCRITO CON « Y » ES UN EQUIPO, si su llave escribe así
+    sus equipos (`equipos.con_y()`, `escuchar._con_su_y()`). DUO STYLE 2 VS 2
+    EDICION 4 (DDS, #602, 10/10/2026) juega octavos como «TOBALSILLO Y MARK»
+    y cuartos como «MARK Y TOBALSILLO»: para esto era UNA persona que
+    aparecía recién en cuartos —«markytobalsillo» no está en octavos, que
+    traen «tobalsilloymark», y se parecen 0,667—, así que salía «Walk-in 1»
+    y el motor les pagaba la mitad: Mark98 y TOBALSILLO 625 cada uno en vez
+    de 1.250. Leída como equipo, cae en la regla de arriba (SOLO
+    INDIVIDUALES), igual que escrita con « + ». La « y » se mira en el texto
+    de la llave y en las filas, cada uno por su lado: las filas pueden
+    traer ya nombres corregidos.
     """
+    # 👥 la « y » de esta llave: ver el docstring
+    textos = list(textos or ())
+    with E.llave_con_y([n for t in textos for _r, bats in E.rondas_de(t) for b in bats for n in b],
+                       [f.get(c) for f in filas for c in ('ladoA', 'ladoB')]):
+        return _marcar_walkins(filas, textos, ids, quien, sv)
+
+
+def _marcar_walkins(filas, textos, ids, quien, sv):
+    """El cuerpo de `marcar_walkins()`, con la « y » de su llave puesta (`escuchar.llave_con_y()`)."""
     def _k(n):
         return E.norm(E.HISTORIA.sub('', n or ''))
 
@@ -2994,13 +4624,66 @@ def marcar_revividos(filas, textos=(), formato=''):
         return [p for p in (_k(x) for x in re.split(
             r'[+,&]', E.HISTORIA.sub('', lado or ''))) if p]
 
+    def _de_equipo(p, lado):
+        """¿La bandera de `p` es la del EQUIPO y no la suya? Dos banderas en esa parte, o el lado entero con la misma."""
+        bs = set(E._banderas(p))
+        if len(bs) > 1:
+            return True
+        ms = [x for x in re.split(r'[+,&]', E.HISTORIA.sub('', lado or '')) if _k(x)]
+        return len(ms) > 1 and all(set(E._banderas(x)) == bs for x in ms)
+
     def _otra_bandera(lado, m, h):
-        """¿El `m` de `lado` y el `m` de la fila `h` llevan banderas distintas? Entonces son dos personas."""
+        """¿El `m` de `lado` y el `m` de la fila `h` llevan banderas distintas? Entonces son dos personas.
+
+        🔴 SALVO TRES CASOS, DONDE LA BANDERA NO ES DE ESA PERSONA (auditoría del 19/11/2026, punto 15). La regla nació
+        para ZETRYKO (abajo), y saltaba también al drafteado o al revivido de un equipo:
+          · ESA PARTE TRAE DOS BANDERAS: IDS V.2 (URBF, 12/10, #464) escribe «🇺🇾 SOSA ONDADISKO 🇨🇱», el lector lo
+            arma «.SosaATR + ONDADISKO 🇨🇱 🇺🇾», y la final «… + ONDADISKO 🇨🇱»: Ondadisko quedaba semifinal y no
+            subcampeón;
+          · TODO EL LADO CON LA MISMA: QCYO RAPEEN 10 (FFA, 03/11, #565) gana la final con «agus🇦🇷+six🇦🇷+geoka🇦🇷» y
+            Geoka había perdido la semi como «geoka 🇧🇫»: quedaba semifinal y no campeón, sin su 🥇. ALL VALLEY (FFA,
+            11/11, #609): «nc🇲🇿+gocho🇲🇿+tenor🇲🇿» pierde cuartos y gocho y tenor vuelven en otro equipo, con las suyas;
+          · EL NOMBRE ES DE UNA SOLA FILA DE LA LISTA: es la regla de Dlx del 25/09 —*«la bandera no siempre es
+            decoración»*, pero sí lo es para quien ya está en la Lista—. QCYO RAPEEN 17 (FFA, 15/11, #647): «ezee🇧🇷»
+            pierde la semi y «ezee🇦🇷» llega a la final; Eze cobraba 5.125 donde le tocan 3.875. Salvo que la bandera
+            señale a otro de la Lista (`quien_por_bandera()`: «CARLOS🇪🇨» es Carlosss).
+        Y LOS DE `apartes` SE SEPARAN SIEMPRE: la propia llave los puso en dos batallas de la misma ronda con dos
+        banderas (`homonimos_de_ronda()`), así que ahí la bandera sí dice quién es cada uno.
+
+        🔴 Y TAMBIÉN, SIEMPRE, LOS QUE DLX DECLARÓ DOS PERSONAS QUE SÓLO CAMBIAN DE BANDERA (revisión del 20/11/2026).
+        La regla de la fila única es la mitad de la de Dlx del 25/09; la otra mitad es su excepción: la guía de formatos
+        (23/09/2026, parte 5) tiene «Zeta 🇨🇴 ≠ Zeta 🇲🇽» en `no_confundir` de `akas.json`, y `rankings._grafia()` ya lo
+        respeta (`_POR_BANDERA`: «aunque Zeta esté en el padrón, ahí la bandera manda»). Zeta tiene una sola fila en la
+        Lista, así que sin esto el Zeta 🇨🇴 de SR y el Zeta 🇲🇽 de La Copa Underap se juntaban como un revivido en
+        cuanto uno perdiera y el otro siguiera en la misma llave. Con d9a5423b4^ no salía ninguna nota; con d9a5423b4,
+        «Revivido: Zeta 🇨🇴». Es un par con las dos claves iguales: `escuchar._distintos()` lo guarda como
+        `frozenset({'zeta'})`.
+        ⚠️ «Volk 🇲🇽 y volk 🇨🇴 NO se juntan» (Dlx, 24/09/2026) está escrito en el `_leeme` de `akas_a_mano.json` y no
+        en `no_confundir`, así que esto no lo ve. Y sumarlo ahí no es gratis: `rankings._grafia()` separa por la bandera
+        ESCRITA EN EL NOMBRE, y el #354 guarda «Volk 🇲🇽» mientras el #353, el #501 y el #504 guardan «Volk» con «mx»
+        aparte. Medido el 20/11 con `rankings.agregar()` sobre `t1_resultados.json`: Volk pasaba de 6.375 a dos filas de
+        la vitrina, «Volk» 3.750 y «Volk 🇲🇽» 2.625 —la misma persona partida en dos—. Va aparte.
+        """
         def _de(x):
             return [p for p in re.split(r'[+,&]', E.HISTORIA.sub('', x or '')) if _k(p) == m]
-        aca = [E._banderas(p) for p in _de(lado)]
-        alla = [E._banderas(p) for p in _de(h.get('ladoA')) + _de(h.get('ladoB'))]
-        return bool(aca and alla and all(a and b and a != b for a in aca for b in alla))
+        aca = [(p, lado) for p in _de(lado)]
+        alla = [(p, x) for x in (h.get('ladoA'), h.get('ladoB')) for p in _de(x)]
+        if not (aca and alla and all(E._banderas(a) and E._banderas(b) and E._banderas(a) != E._banderas(b)
+                                     for a, _l in aca for b, _l2 in alla)):
+            return False
+        if m in apartes or frozenset([m]) in E._distintos():
+            return True
+        if any(_de_equipo(p, l) for p, l in aca + alla):
+            return False
+        return not _una_fila(m, [p for p, _l in aca + alla])
+
+    def _una_fila(m, partes):
+        """¿`m` es de una sola persona de la Lista (con sus AKAs), y ninguna bandera señala a otra?"""
+        idx, lista = _personas_base()
+        if len({p for p in idx.get(m) or () if p in lista}) != 1:
+            return False
+        padron, firmas = _datos_bandera()
+        return not any(quien_por_bandera(p, padron, firmas) for p in partes)
 
     revividos = {}
     # 🔑 EN UN DRAFT, QUIEN VUELVE DENTRO DE UN EQUIPO ES UN DRAFTEADO, no
@@ -3008,6 +4691,10 @@ def marcar_revividos(filas, textos=(), formato=''):
     # parte del equipo al 100 %. En la llave se ven igual, así que lo
     # decide que la llave diga que es un draft.
     es_draft = any(E.DRAFT.search(t or '') for t in textos) or bool(E.DRAFT.search(formato or ''))
+    # 👥 los que la llave puso con dos banderas en la misma ronda: ver `_otra_bandera()`. Nunca en un draft
+    _sv = next((f.get('servidor') for f in filas if f.get('servidor')), '')
+    apartes = set() if es_draft else {k for t in textos for k, d in homonimos_de_ronda(t or '', _sv).items()
+                                      if d['es'] != 'uno'}
     drafteados = set()
     # 1. la notacion, en el texto crudo: `(R)`, `1R` y la «R» suelta después de la bandera
     for t in textos:
@@ -3207,9 +4894,27 @@ def formato_de(anuncio):
     a = anuncio or {}
     return ' · '.join(x for x in (str(a.get('modalidad') or '').strip(), str(a.get('nombre') or '').strip()) if x)
 #: 🔑 el título que no dice qué evento es: la llave lleva el nombre de su anuncio (ver el bucle de `main()`, 12/10/2026)
-TITULO_VACIO = re.compile(r'^\s*(?:el\s+|la\s+)?(?:bracket|brackets|llave|llaves|cuadro|fixture|torneo|compe|competencia|'
-                          r'nombre de la compe(?:tencia)?)(?:\s+(?:del?|de la)\s+(?:torneo|evento|compe|competencia))?\s*$',
-                          re.I)
+#: ⚠️ «TORNEOS» también, y no sólo el singular (#620, LKR, 05/11/2026: el evento quedó «TORNEOS», que es el nombre del
+#: canal de voz en la captura que Caliz subió media hora después de la llave). ⚠️ Esto mira el título de la LLAVE: el
+#: nombre del #620 vino del anuncio y está guardado en `datos/nombres_llaves.json`, así que no cambia. Que un anuncio
+#: con un nombre así no nombre la llave espera la regla de las dos «(sin titulo)» del mismo día (punto 2 de la
+#: auditoría del 19/11): sin el anuncio, el #620 sería «(sin titulo)» como el #619 y los dos caerían en un evento solo.
+#: 🏷️ Y LA PLANTILLA SIN LLENAR (punto 36 de la auditoría, 19/11/2026): «__ Inserte Nombre de la Compe __» (#470, FFA,
+#: 14/10) y «ORDEN DEL CHYPHER» (#596, FFA, 05/11) tenían a mano el anuncio de la misma cuenta con el nombre de verdad
+#: —FREESTYLE LEAGUE, 7 minutos antes; LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6, 14 minutos antes— y no lo tomaron:
+#: el `match` con `^\s*` no pasaba los subrayados, y las dos frases no estaban. Ahora va con `search` (ver
+#: `titulo_vacio()`): el título entero, con lo que lo adorna alrededor («__ BRACKET __»), o la plantilla de
+#: `llaves_web.PLANTILLA`, que es la misma que mira la página
+import llaves_web as _LWT                                # noqa: E402
+TITULO_VACIO = re.compile(r'^[\W_]*(?:el\s+|la\s+)?(?:bracket|brackets|llave|llaves|cuadro|fixture|torneos?|compe|'
+                          r'competencia)(?:\s+(?:del?|de la)\s+(?:torneo|evento|compe|competencia))?[\W_]*$|'
+                          + _LWT.PLANTILLA.pattern, re.I)
+
+
+def titulo_vacio(nom):
+    """¿El título de la llave no dice qué evento es? `TITULO_VACIO` con `search`: «BRACKET DEL TORNEO», «TORNEOS»,
+    «__ Inserte Nombre de la Compe __», «ORDEN DEL CHYPHER»; «TORNEO CLANDESTINO V.2» o «COPA X», no."""
+    return bool(TITULO_VACIO.search(str(nom or '')))
 
 
 def _hora_et(ms):
@@ -3242,6 +4947,25 @@ def anuncio_de_llave(g, anuncios=None, tomados=()):
 
     ⚠️ LA HORA NOMBRA PERO NO RESPALDA a quien nunca publicó una llave: eso lo
     decide `llave_de_broma()`, que pide además la misma cuenta.
+
+    🔴 UN AFICHE SIN HORA NO ES CANDIDATO SI SU CUENTA ANUNCIÓ OTRO CON HORA (auditoría de los lectores, 19/11/2026;
+    achicada en la revisión del frente del 20/11, ver el filtro de abajo).
+    El #651 de DDF (15/11) se cargó «(sin titulo)» porque a esa hora había dos:
+    RED BULL INTERNACIONAL («18:00🇨🇱») y el afiche «321 BATALA», que no dice la
+    hora —sólo «DOMINGO 15 DE NOVIEMBRE»— y entraba por la de publicación. Los dos
+    eran de la misma cuenta y la llave de otra, así que no se elegía ninguno. El
+    18/11 el afiche salió de `datos/anuncios.json`, quedó uno solo y la llave ya
+    cargada pasó a llamarse RED BULL INTERNACIONAL: otro evento, una pregunta que
+    sobraba (la #34) y la #17, que seguía abierta con el link del #651 ya pagado.
+    ⚠️ SÓLO EL AFICHE (`de_imagen`, `bot/anuncios.py`): un anuncio de texto sin
+    horario sigue entrando por cuándo se publicó, que es la regla de arriba.
+    Medido el 20/11 sobre las 18 llaves sin título del caché del lector: con los
+    anuncios que había al cargarlo (del 16 al 18/11) cambia sólo el #651, de
+    ninguno a RED BULL INTERNACIONAL; con los de hoy y con los 565 de la historia
+    de `anuncios.json`, ninguna (en la historia el #651 sigue con dos: RED BULL
+    INTERNACIONAL se anunció dos veces). Las 2 con título de una cuenta nueva, que
+    también pasan por acá, no cambian. Sacar a todo anuncio sin horario le quitaba
+    el suyo a 1 de las 7 que lo tienen hoy (a 2 con la historia entera).
     """
     import cuando as CU
     hs = g.get('llaves') or []
@@ -3256,10 +4980,22 @@ def anuncio_de_llave(g, anuncios=None, tomados=()):
             continue
         if str(a.get('msg_id') or '') in tomados:
             continue
-        ti = _ms_de(CU.momento(a) or a.get('cuando'))
+        mo = CU.momento(a)
+        ti = _ms_de(mo or a.get('cuando'))
         if ti is None or not ti - ANTES_MS <= t0 <= ti + DESPUES_MS:
             continue
-        cands.append((abs(t0 - ti), a))
+        cands.append((abs(t0 - ti), a, mo is None and bool(a.get('de_imagen'))))
+    # 🖼️ EL AFICHE SIN HORA SALE SÓLO SI SU MISMA CUENTA ANUNCIÓ OTRO CON HORA EN LA VENTANA (revisión del frente,
+    # 20/11/2026). Sacarlo siempre era más ancho de lo que se midió: 3 de las 4 llaves de la T1 que tomaron su nombre
+    # de un afiche se habrían quedado sin nombre —LOS QUE MANDAN 95 (FFA, 15/10), Freestyle Master Series ZZZ (#562,
+    # LKR, 02/11) y TORNEOS (#620, LKR, 05/11)—: en las tres el afiche era el único candidato (con el anuncios.json del
+    # commit en que apareció cada uno: antes, su nombre; sacándolo siempre, ninguno). La medición de arriba no las
+    # veía porque son más viejas que el caché. Y sacarlo siempre dejaba de frenar una adivinanza: un afiche sin hora
+    # que comparte la ventana con un anuncio de OTRA cuenta (FFA 05/10 y 15/10, DDF 24/10) ya no hacía «dos o más»,
+    # y la llave se llevaba el nombre del otro. El #651 es justo el caso de la misma cuenta: RED BULL INTERNACIONAL
+    # y «321 BATALA» los publicó 510af39b195956df, y ahí el que dice la hora manda
+    con_hora = {c[1].get('autor_h') for c in cands if not c[2] and c[1].get('autor_h')}
+    cands = [(d, a) for d, a, sin_hora in cands if not (sin_hora and a.get('autor_h') in con_hora)]
     if not cands:
         return None, 'ningún anuncio de %s a esa hora' % sv
     def _de(a):
@@ -3273,6 +5009,113 @@ def anuncio_de_llave(g, anuncios=None, tomados=()):
         return propios[0][1], '%s: de %d anuncios a esa hora, el de la misma cuenta' % (_de(propios[0][1]), len(cands))
     return None, '%d anuncios de %s a esa hora (%s)' % (
         len(cands), sv, ', '.join(_de(c[1]) for c in sorted(cands, key=lambda c: c[0])))
+
+
+def nombre_de_plantilla(g, nom, anuncio, cargadas=None, de_anuncio=None):
+    """El nombre de una llave cuyo TÍTULO no dice qué evento es (`titulo_vacio()`): el de su anuncio (`anuncio`, el de
+    `anuncio_de_llave()`), si lo publicó la MISMA cuenta que la llave. `(nombre, por qué)` o `(None, por qué no)`.
+
+    🏷️ Punto 36 de la auditoría de los lectores (19/11/2026): #470 «__ Inserte Nombre de la Compe __» (FFA, 14/10) y
+    #596 «ORDEN DEL CHYPHER» (FFA, 05/11) tenían el anuncio de su misma cuenta —FREESTYLE LEAGUE, 7 minutos antes; LA
+    SUPERVIVENCIA DEL MAS FUERTE la vuelta #6, 14 minutos antes— y quedaron con la plantilla. Sirve para las dos ramas
+    de `main()`: la cuenta nueva (12/10/2026) y la que ya publicó llaves, que antes no miraba el título.
+
+    Y SI NO ESTÁ SEGURO, LA LLAVE SE QUEDA CON SU TÍTULO, que es lo que hacía siempre:
+    - 🔴 la llave YA CARGADA no se renombra (`cargadas`, por el link de su mensaje): el nombre es un tercio de la
+      identidad y con otro entra como OTRO evento —la regla del 07/10, la PRITTY FREE 3 (#417) con el #412 cargado—.
+      Los cuatro de la auditoría están cargados: se arreglan sólo al mostrarlos (`llaves_web.nombre_visible()`).
+    - un anuncio de otra cuenta no nombra una llave con título: la hora sola no alcanza.
+    - ⚠️ el nombre con número que YA ES de otro evento cargado de ese servidor, otro día, no se copia: el número dice
+      que es aquél. #530 «NOMBRE DE LA COMPETENCIA» (DDF, 26/10, 6:03 PM): 3 minutos antes, el anuncio «GRISELDA
+      RECORDS VOL. 6», que es el nombre del #511 del 25/10.
+    - dos anuncios distintos que se llaman igual el mismo día ya son de otro evento (`de_anuncio`, como en las sin
+      título): el título queda.
+    - 🔴 y un nombre que YA ES de un evento cargado de ese servidor ESE MISMO día, con otros links, tampoco (revisión
+      del 20/11/2026). Ahí la identidad (nombre, servidor, fecha) quedaría igual a la de aquél, `ya_cargada()` la deja
+      pasar porque saltea los que se llaman igual, y las filas se juntarían con las del evento cargado. Casi siempre
+      lo frena `tomados` —el anuncio de la llave con título ya quedó tomado por su nombre—, pero no si esa llave no
+      está en la lectura de esa corrida."""
+    if not titulo_vacio(nom):
+        return None, 'el título dice qué evento es'
+    hs = g.get('llaves') or []
+    if not anuncio or not hs:
+        return None, 'sin anuncio a esa hora'
+    nuevo = (anuncio.get('nombre') or '').strip()
+    if not nuevo or titulo_vacio(nuevo):
+        return None, 'su anuncio tampoco dice el nombre'
+    if not anuncio.get('autor_h') or anuncio['autor_h'] not in {huella_autor(h) for h in hs}:
+        return None, 'el anuncio de esa hora es de otra cuenta'
+    cargadas = _cargadas() if cargadas is None else cargadas
+    import llaves_web as LW
+    mios = {str(h.get('msg_id') or '') for h in hs} - {''}
+    ya = next((ll for ll in cargadas if mios & {LW._id_mensaje(x) for x in ll.get('links') or ()}), None)
+    if ya:
+        return None, 'ya está cargada como #%s: su nombre no cambia' % ya.get('n')
+    sv, fec = codigo_servidor(hs[0].get('guild'))[0], fecha_de(g)
+    if LW._numeros(nuevo)[1]:
+        otro = next((ll for ll in cargadas if ll.get('sv') == sv and ll.get('fecha') != fec
+                     and LW.clave_nombre(ll.get('nombre')) == LW.clave_nombre(nuevo)), None)
+        if otro:
+            return None, '«%s» ya es el #%s (%s): el anuncio repite el número' % (nuevo, otro.get('n'), otro.get('fecha'))
+    # ⚠️ con otros links: el de esta misma llave ya salió arriba (`ya`)
+    mismo = next((ll for ll in cargadas if ll.get('sv') == sv and ll.get('fecha') == fec
+                  and LW.clave_nombre(ll.get('nombre')) == LW.clave_nombre(nuevo)
+                  and not mios & {LW._id_mensaje(x) for x in ll.get('links') or ()}), None)
+    if mismo:
+        return None, '«%s» ya es el #%s de ese mismo día: se juntarían' % (nuevo, mismo.get('n'))
+    _otro = (de_anuncio or {}).get((nuevo, sv, fec))
+    if _otro and _otro != str(anuncio.get('msg_id') or ''):
+        return None, '«%s» ya es de otro anuncio ese día' % nuevo
+    return nuevo, 'el título es una plantilla («%s»): el de su anuncio, de la misma cuenta' % str(nom).strip()
+
+
+def nombre_con_titulo(g, nom, anuncios, tomados, conocidos, de_anuncio, cargadas=None):
+    """El nombre de una llave CON título (no «(sin titulo)») por el anuncio de su misma cuenta: `(nombre, inferido, por
+    qué)`, con `inferido` el registro que se guarda en `NOMBRES` (`None` si no se toma ningún anuncio). Las dos ramas
+    de `main()` que antes vivían sueltas en el bucle:
+
+    - 🔑 LA CUENTA NUEVA (12/10/2026: MORTAL KOMBAT MAPACHE CUP de Walker, «BRACKET DEL TORNEO»): el anuncio de la misma
+      cuenta a esa hora la respalda aunque el título diga algo, y si el título es vacío o una plantilla lleva su nombre.
+    - 🏷️ LA QUE YA PUBLICÓ LLAVES (punto 36, 19/11/2026: #470 «Inserte Nombre de la Compe», #596 «ORDEN DEL
+      CHYPHER»): sólo si el título es una plantilla, y con las salvaguardas de `nombre_de_plantilla()`.
+
+    🔴 POR QUÉ ES UNA FUNCIÓN (revisión del 20/11/2026): la rama de la cuenta conocida es la que arregla los eventos que
+    vienen, y estando suelta en `main()` nada se ponía rojo si dejaba de correr —con `elif False and …` los dos
+    self-checks seguían en verde—. Ahora el self-check la prueba con el #596 de verdad.
+
+    Cambia `tomados` y `de_anuncio` como lo hacía el bucle, y marca `g['_ruta']` en la cuenta nueva. ⚠️ No a un 5 vidas
+    (su nombre lo da `nombre_vidas()`), y la de la cuenta conocida tampoco a un pedazo suelto (`_chico`)."""
+    hs = g.get('llaves') or []
+    if nom == '(sin titulo)' or not hs or any(h.get('vidas') for h in hs):
+        return nom, None, ''
+    sv, fec = codigo_servidor(hs[0].get('guild'))[0], fecha_de(g)
+    huellas = {huella_autor(h) for h in hs}
+    if not any(huella_autor(h) in conocidos for h in hs):
+        _a, _c = anuncio_de_llave(g, anuncios, tomados)
+        if not (_a and _a.get('autor_h') and _a['autor_h'] in huellas):
+            return nom, None, ''
+        _aid = str(_a.get('msg_id') or '')
+        # 🏷️ con las salvaguardas de `nombre_de_plantilla()` (punto 36, 19/11/2026): ni una ya cargada, ni el nombre
+        # con número de otro evento
+        _nv, _ = nombre_de_plantilla(g, nom, _a, cargadas=cargadas, de_anuncio=de_anuncio)
+        if _nv:
+            nom = _nv
+            de_anuncio.setdefault((nom, sv, fec), _aid)
+        tomados.add(_aid)
+        # 🧭 y la fila lo dice, para el aviso de Logs de `procesar_entrada.rutas_raras()`
+        g['_ruta'] = RUTA_CUENTA_NUEVA
+        return nom, {'nombre': nom, 'anuncio': _aid, 'sv': sv, 'autor_h': _a['autor_h']}, \
+            'su anuncio, de la misma cuenta: «%s»' % (_a.get('nombre') or '').strip()
+    if hs[0].get('_chico') or not titulo_vacio(nom):
+        return nom, None, ''
+    _a, _c = anuncio_de_llave(g, anuncios, tomados)
+    _nv, _pq = nombre_de_plantilla(g, nom, _a, cargadas=cargadas, de_anuncio=de_anuncio)
+    if not _nv:
+        return nom, None, ''
+    _aid = str(_a.get('msg_id') or '')
+    tomados.add(_aid)
+    de_anuncio.setdefault((_nv, sv, fec), _aid)
+    return _nv, {'nombre': _nv, 'anuncio': _aid, 'sv': sv, 'autor_h': _a['autor_h']}, _pq
 
 
 def nombre_propio(g, nom, anuncio=None):
@@ -3474,7 +5317,7 @@ def nombre_de_choque(g, nom, anuncio=None, usados=()):
     return '%s (%d)' % (base, k)
 
 
-def choques_de_titulo(grupos, guardados=None, anuncios=None):
+def choques_de_titulo(grupos, guardados=None, anuncios=None, cargadas=None):
     """Los grupos CON título que se llaman igual que OTRO evento del mismo servidor y día, cada uno con el nombre que lo
     separa. Deja `g['_choque']` en el que cambia y `g['_choque_queda']` en el que se queda con el título
     (`{'nombre', 'de', 'anuncio', 'autor_h', 'sv', 'por'}`), y devuelve `[(antes, después, sv, fecha, por qué)]`.
@@ -3495,9 +5338,15 @@ def choques_de_titulo(grupos, guardados=None, anuncios=None):
     y la primera aparece después, la que ya tenía el título lo sigue teniendo.
 
     ⚠️ NO: las sin título (las nombra su anuncio, con la regla del 06/10), un pedazo `_chico` (una final sola no dice
-    de qué evento es), los 5 vidas, ni un nombre ya guardado."""
+    de qué evento es), los 5 vidas, ni un nombre ya guardado.
+
+    🔴 Y LA QUE YA ESTÁ CARGADA CON ESE NOMBRE SE QUEDA CON ÉL, como la guardada (19/11/2026): su mensaje está en los
+    `links` del evento (`cargada_de()`). «La primera» no siempre es ésa, y desde el #651 a una llave cargada no se le
+    cambia el nombre (`nombre_de_la_cargada()`): si se la renombraba acá, el bucle la devolvía a su nombre y las dos
+    quedaban otra vez en un evento, que es justo lo que esto arregla."""
     guardados = _nombres_guardados() if guardados is None else guardados
     anuncios = _anuncios() if anuncios is None else anuncios
+    cargadas = _cargadas() if cargadas is None else cargadas
     por_clave, por_dia = collections.OrderedDict(), {}
     for g in grupos:
         hs = g.get('llaves') or []
@@ -3513,7 +5362,9 @@ def choques_de_titulo(grupos, guardados=None, anuncios=None):
             nom = nombre_de(g)
             if nom == '(sin titulo)':
                 continue
-        por_clave.setdefault((nom, sv, fec), []).append((g, bool(_ya)))
+        _cl = None if _ya else cargada_de(g, SIN_TITULO, sv, fec, cargadas)
+        por_clave.setdefault((nom, sv, fec), []).append(
+            (g, bool(_ya) or bool(_cl and E.norm(_cl.get('nombre')) == E.norm(nom))))
         por_dia.setdefault((sv, fec), {}).setdefault(nom, []).append(g)
     out = []
     for (nom, sv, fec), gs in por_clave.items():
@@ -3560,6 +5411,206 @@ def _nombres_guardados(ruta=None):
             return (json.load(f) or {}).get('llaves') or {}
     except (OSError, ValueError):
         return {}
+
+
+#: el nombre que el lector le pone a la llave sin título y sin anuncio: es la marca, y un tercio de la identidad
+SIN_TITULO = '(sin titulo)'
+
+
+def _gente_lado(lado, k, alias=None):
+    """Las PERSONAS de un lado, como las carga el lector, para comparar huellas (`_huella_grupo()`, `_huella_cargada()`).
+
+    🔴 UN EQUIPO ESCRITO CON «Y» NO ERA NADIE DEL EVENTO CARGADO (revisión del frente, 20/11/2026). La huella comparaba
+    el lado entero de la llave contra el ya resuelto del evento cargado: «ABRAHAM Y CHOP» daba 'abrahamychop' y el #602
+    (DDS, 10/10, DUO STYLE 2 VS 2 EDICION 4) tiene «AbrahamH, Chop». Su propia llave contra su versión cargada daba
+    parecido 0,00 y finales distintas, así que la llave reposteada (otro mensaje, el mismo texto) salía «(sin titulo)
+    2:29 PM»: el evento otra vez, con otro número, 18 personas pagadas dos veces. Ahora cada lado se parte en personas
+    por donde las parte el lector —«+», «,», «&», « y » y « -» (`_SEP_PARTES`, lo de `equipos.con_y()` y la pareja
+    «okam🇨🇷 -sosa🇺🇾» de la FDS)—, sin el paréntesis del reemplazo («CRIZJ(REMPLAZO)»), sin los lugares vacíos
+    («WALKOVER»), con la regla de su servidor (`akas_a_mano.json`: en DDS «CARLOS» es Carlosss) y como las cuenta el
+    ranking (`k`). ⚠️ SÓLO PARA COMPARAR: partir un nombre con « y » de más acá no paga a nadie."""
+    try:
+        import equipos as EQ
+        nadie = EQ.no_es_nadie
+    except Exception:                                    # noqa: BLE001
+        def nadie(x):
+            return False
+    out = set()
+    for p in re.split(_SEP_PARTES, str(lado or ''))[::2]:
+        p = re.sub(r'[(（][^)）]*[)）]?', '', p).strip()
+        if not p or nadie(p):
+            continue
+        if alias:
+            p = alias.get(E.norm(p), p)
+        x = k(p)
+        if x:
+            out.add(x)
+    return out
+
+
+def _huella_grupo(g, k, alias=None):
+    """`(gente, {final})` de un grupo, para `dos_sin_titulo()`: las personas de todos los lados de todas sus llaves y las
+    de la final de la más nueva que la trae —CON o SIN ganador: las tres llaves incompletas de LKR del 10/11 no dicen el
+    campeón, y su final es lo único que las separa del #601—, como las carga el lector (`_gente_lado()`)."""
+    if '_huella_st' not in g:
+        gente, final = set(), None
+        for h in sorted(g.get('llaves') or [], key=lambda x: str(x.get('cuando') or '')):
+            try:
+                rs = E.resolver(h.get('texto') or '', ids=ids_de(h))
+            except Exception:                            # noqa: BLE001
+                rs = []
+            for r in rs or ():
+                if not isinstance(r, (list, tuple)) or len(r) < 2:
+                    continue
+                ks = set().union(*[_gente_lado(x, k, alias) for x in r[1] or ()]) if r[1] else set()
+                gente |= ks
+                if E.ALIAS.get(str(r[0]).upper(), str(r[0]).upper()) == 'FINAL' and len(ks) >= 2:
+                    final = frozenset(ks)
+        g['_huella_st'] = (gente, {final} if final else set())
+    return g['_huella_st']
+
+
+def _huella_cargada(ll, k, alias=None):
+    """`(gente, {finales})` de un evento ya cargado (`datos/llaves_t1.json`), como `_huella_grupo()`. Las finales son un
+    conjunto porque un evento mezclado —el #601 entre el 11 y el 16/11, con la llave de Erian y la de Adriagner— trae
+    dos."""
+    gente, finales = set(), set()
+    for R in ll.get('rondas') or []:
+        r = E.norm(R.get('r'))
+        for b in R.get('b') or []:
+            ks = set().union(*[_gente_lado(x, k, alias) for x in (b[0] if b else None) or ()]) if b and b[0] else set()
+            gente |= ks
+            if 'final' in r and 'semi' not in r and len(ks) >= 2:
+                finales.add(frozenset(ks))
+    return gente, finales
+
+
+def _cargada_completa(ll):
+    """¿El evento cargado `ll` tiene campeón (la tabla, o la final con ganador)? Para `dos_sin_titulo()`."""
+    if any(len(t) > 1 and E.norm(t[1]) == E.norm('Campeón') for t in (ll or {}).get('tabla') or []):
+        return True
+    return any(len(b) > 1 and str(b[1] or '').strip() for R in (ll or {}).get('rondas') or []
+               if 'final' in E.norm(R.get('r')) and 'semi' not in E.norm(R.get('r')) for b in R.get('b') or [])
+
+
+def dos_sin_titulo(a, b, completo=False):
+    """`(sí/no, por qué)`: ¿dos llaves «(sin titulo)» del mismo servidor y día son DOS eventos? Pura, sobre las huellas
+    de `_huella_grupo()` / `_huella_cargada()`.
+
+    Son dos sólo si las tres cosas: la gente no se parece como la de un mismo evento (`IGUAL`, el corte de `agrupar()`),
+    la de una no está toda en la otra —una llave en dos mensajes: las rondas que siguen repiten a la gente de las
+    primeras— y cada una trae su propia final, con otros finalistas —una reposteada trae la misma, y una partida en dos
+    mensajes la trae en uno solo—. Ante la duda, una: es lo que pasaba siempre (`dos_eventos()`).
+
+    ⚠️ LA MISMA FINAL ES LA MISMA GENTE, NO EL MISMO TEXTO (revisión del frente, 20/11/2026): las finales se comparan
+    persona por persona y con el corte de `IGUAL` —«ABRAHAM + CHOP vs SOL + SADIK» y «AbrahamH, Chop vs Sadik, Sol»
+    comparten tres de cinco—, no exactas.
+
+    🔴 Y CONTRA UN EVENTO COMPLETO, AUNQUE A ESTA LE FALTE LA FINAL (`completo`: `b` es el evento cargado con campeón, o su
+    llave). Una llave abandonada en semis el mismo día que el #601 compartía su clave porque no traía final; con un «Ganó
+    X» de Dlx o R26 su campeón se guardaba en esa clave, y `con_campeon()` cargaba sus semis dentro del #601: se mezclaban
+    como el #601 de la auditoría. Un evento completo no se continúa con gente nueva: es otra si la mayoría de su gente no
+    está en el evento. ⚠️ La mayoría, y no «alguien nuevo»: un pedazo con un reemplazo sigue siendo el evento."""
+    (ga, fa), (gb, fb) = a, b
+    if ga and gb and (parecido(ga, gb) >= IGUAL or ga <= gb or gb <= ga):
+        return False, 'la misma gente: es la misma llave'
+    if fa and fb and not any(parecido(x, y) >= IGUAL for x in fa for y in fb):
+        return True, 'otra llave, con su propia final (%s, contra %s)' % (
+            ' vs '.join(sorted(next(iter(fa)))), ' vs '.join(sorted(next(iter(fb)))))
+    if completo and fb and not fa and ga and len(ga & gb) * 2 < len(ga):
+        return True, 'otra llave: el evento ya está completo, y %d de sus %d no están ahí' % (len(ga - gb), len(ga))
+    return False, 'no trae su propia final'
+
+
+def choques_sin_titulo(grupos, guardados=None, cargadas=None):
+    """Las llaves «(sin titulo)» de un servidor y día que son OTRO evento que la que se queda con ese nombre, cada una con
+    el suyo. Deja `g['_sin_titulo'] = {'nombre', 'sv', 'por'}` en las que cambian y devuelve `[(antes, después, sv,
+    fecha, por qué)]`, como `choques_de_titulo()`.
+
+    🔴 DOS LLAVES SIN TÍTULO DEL MISMO SERVIDOR Y DÍA SON DOS EVENTOS (auditoría de los lectores, 19/11/2026). La
+    identidad de un evento es (nombre, servidor, fecha), y la llave sin título y sin anuncio se llama «(sin titulo)»:
+    LKR tuvo el 10/11 cinco, `agrupar()` las separó bien y las cinco cayeron en el #601. La de Erian campeón (12:04 PM)
+    entró primero; después se le sumó la de Adriagner (6:46 PM) y el #601 pagó las dos mezcladas, y el 17/11, cuando la
+    de Erian salió de los 25 mensajes que se leen de su canal, quedó sólo la de Adriagner: 8 personas, 27.500 pts y 7
+    duelos perdidos. Las otras tres —finales Letra vs Replik, Mecha vs 99 y SWEET P vs Rife, sin campeón— compartían UNA
+    fila de Pendientes con el link de otra llave, y «No cuenta» ahí borraba el #601 entero (`decidir._decision_de_evento()`
+    y `procesar_entrada.sacar_descartados()` van por esa clave). El 17/11 lo mismo con el #659.
+
+    ⚠️ CUÁL SE QUEDA CON «(sin titulo)»: la llave cuyo mensaje ya está en los `links` del evento cargado con ese nombre
+    (`datos/llaves_t1.json`); si esa llave no se leyó en esta corrida, lo que es el mismo evento que el cargado —una
+    reposteada—; sin evento cargado, la primera del día. «La primera» sola no alcanza: la llave cargada del #601 hoy es
+    la de Adriagner, la segunda, y renombrarla cargaría su evento otra vez con otro número. Las demás cambian sólo si
+    son otro evento que todas las que se quedan (`dos_sin_titulo()`); si son el mismo que alguna, se le juntan.
+
+    ⚠️ EL NOMBRE NUEVO, POR LA MISMA VÍA QUE `choques_de_titulo()` (`nombre_de_choque()`): el renglón de arriba que
+    nombra la ronda y el evento si lo hay y, si no, la hora ET de su llave —«(sin titulo) 9:49 PM»—. Se guarda en
+    `NOMBRES`, así la corrida que la lee sola sigue con él. La que se queda no se guarda: sigue buscando su anuncio como
+    siempre.
+
+    ⚠️ NO: un pedazo `_chico` (una final sola no dice de qué llave es), los 5 vidas, ni una llave con nombre guardado."""
+    guardados = _nombres_guardados() if guardados is None else guardados
+    cargadas = _cargadas() if cargadas is None else cargadas
+    st = E.norm(SIN_TITULO)
+    por_dia, todos = collections.OrderedDict(), {}
+    for g in grupos:
+        hs = g.get('llaves') or []
+        if not hs:
+            continue
+        clave = (codigo_servidor(hs[0].get('guild'))[0], fecha_de(g))
+        todos.setdefault(clave, []).append(g)
+        if hs[0].get('_chico') or any(h.get('vidas') for h in hs):
+            continue
+        if any(str(h.get('msg_id') or '') in guardados for h in hs) or nombre_de(g) != SIN_TITULO:
+            continue
+        por_dia.setdefault(clave, []).append(g)
+    out = []
+    k = None
+    alias_sv = None
+    for (sv, fec), gs in por_dia.items():
+        ll = next((x for x in cargadas if x.get('sv') == sv and x.get('fecha') == fec
+                   and E.norm(x.get('nombre')) == st), None)
+        if len(gs) < 2 and ll is None:
+            continue
+        k = k or _clave_rapero()
+        if alias_sv is None:
+            alias_sv = _otros_por_servidor()
+        al = alias_sv.get(sv) or {}
+        mids = {str(u).rstrip('/').rsplit('/', 1)[-1] for u in (ll or {}).get('links') or []}
+        gs = sorted(gs, key=_t0)
+        suyas = [g for g in gs if mids & {str(h.get('msg_id') or '') for h in g['llaves']}]
+        # (la huella, qué es, y si es el evento cargado con campeón: contra eso, una sin final también es otra)
+        completo = ll is not None and _cargada_completa(ll)
+        if suyas:
+            quedan = [(_huella_grupo(g, k, al), 'la llave del #%s' % ll.get('n'), completo) for g in suyas]
+        elif ll is not None:
+            quedan = [(_huella_cargada(ll, k, al), 'el #%s, ya cargado' % ll.get('n'), completo)]
+        else:
+            quedan = []
+        # los nombres que ya tiene otro evento de ese día: el nuevo no puede ser uno de ésos
+        usados = [x.get('nombre') or '' for x in cargadas if x.get('sv') == sv and x.get('fecha') == fec]
+        usados += [nombre_de(g) for g in todos[(sv, fec)] if not any(h.get('vidas') for h in g['llaves'])]
+        nuevos = []
+        for g in gs:
+            if any(g is x for x in suyas):
+                continue
+            hg = _huella_grupo(g, k, al)
+            if not quedan:
+                quedan.append((hg, 'la primera llave sin título de ese día', False))
+                continue
+            motivos = [dos_sin_titulo(hg, q, c) for q, _d, c in quedan]
+            if not all(m[0] for m in motivos):
+                quedan.append((hg, 'la misma que %s' % next(d for (q, d, _c), m in zip(quedan, motivos) if not m[0]),
+                               False))
+                continue
+            nuevo = next((n for h2, n in nuevos if not dos_sin_titulo(hg, h2)[0]), None)
+            if nuevo is None:
+                nuevo = nombre_de_choque(g, SIN_TITULO, None, usados=usados)
+                usados.append(nuevo)
+                nuevos.append((hg, nuevo))
+            por = '«%s» ya es de %s ese día, y ésta es %s: queda «%s»' % (SIN_TITULO, quedan[0][1], motivos[0][1], nuevo)
+            g['_sin_titulo'] = {'nombre': nuevo, 'sv': sv, 'por': por}
+            out.append((SIN_TITULO, nuevo, sv, fec, por))
+    return out
 
 
 def nombre_vidas(h, anuncios=None):
@@ -3715,10 +5766,244 @@ def fecha_de(grupo):
     que llega después, a veces días; el evento se jugó cuando se
     publicó la primera. Es la misma razón por la que `_ddmm()` usa
     `timestamp` y no `edited_timestamp`.
+
+    🗑️ Y SI LA PRIMERA SE BORRÓ, LA DE ELLA (20/11/2026, RANKED 1 de FDS,
+    #627): la que `fecha_de_la_borrada()` le dejó al grupo antes que nada
+    de la corrida. Ver ahí.
     """
+    if (grupo.get('_borrada') or {}).get('fecha'):
+        return grupo['_borrada']['fecha']
     fs = [h.get('cuando') or '' for h in grupo['llaves']]
     fs = [f for f in fs if f]
     return _ddmm(min(fs)) if fs else ''
+
+
+#: 🗑️ LA LLAVE BORRADA Y VUELTA A PUBLICAR (`fecha_de_la_borrada()`): hasta cuántos días antes del mensaje más viejo del
+#: grupo pudo publicarse la que se borró, y cuántas parejas de la primera ronda tienen que ser las mismas —y también la
+#: mitad de la ronda más chica—. RANKED 1 (FDS) se publicó el 10/11 a las 6:53 PM ET y volvió el 12/11 a las 7:35 PM:
+#: dos días, con sus 6 octavos entre los 8 de la nueva. ⚠️ VARIAS PAREJAS A LA VEZ: una sola se repite entre eventos
+#: —DIOS vs RAIZER está también en RANKED 2 (13/11) y DIOS vs OKAM en RAP SIN GROSERIAS #5 (12/11)—
+BORRADA_DIAS = 3
+BORRADA_PAREJAS = 3
+
+
+def _id_de_link(link):
+    """El ID del mensaje de un link de Discord (o el ID solo), o `''`."""
+    m = re.search(r'(\d{15,22})/?$', str(link or '').strip())
+    return m.group(1) if m else ''
+
+
+def _ms_de_id(mid):
+    """Cuándo se publicó un mensaje de Discord, en ms: lo trae su ID, como en `llaves_web.instante()`. O `None`."""
+    i = int(_id_de_link(mid) or 0)
+    return (i >> 22) + 1420070400000 if i > 0 else None
+
+
+def _borradas_guardadas(ruta=None):
+    """`{id del mensaje borrado: {'canal', 'sv', 'ronda', 'pares', 'fecha', 'de'}}`: las publicaciones borradas que el
+    lector ya reconoció (`fecha_de_la_borrada()`), guardadas en `NOMBRES` (`borradas`) con `--aplicar`. Sin vencimiento:
+    ver `publicaciones_conocidas()`."""
+    try:
+        with io.open(ruta or NOMBRES, encoding='utf-8') as f:
+            return (json.load(f) or {}).get('borradas') or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def borradas_a_guardar(grupos, guardadas):
+    """`{id del mensaje borrado: lo que se guarda}` de los grupos que `marcar_borradas()` marcó con una publicación borrada
+    que no estaba guardada todavía. Pura. Ver `publicaciones_conocidas()`."""
+    out = {}
+    for g in grupos:
+        b = g.get('_borrada') or {}
+        for c in b.get('conocidas') or ():
+            if c.get('id') and c['id'] not in guardadas:
+                out[c['id']] = {'canal': c.get('canal') or '', 'sv': c.get('sv') or '', 'ronda': c.get('ronda') or '',
+                                'pares': c.get('pares') or [], 'fecha': b.get('fecha') or '',
+                                'de': sorted(str(h.get('msg_id')) for h in g.get('llaves') or [] if h.get('msg_id'))}
+    return out
+
+
+def publicaciones_conocidas(ver_llaves=None, releer=None, guardadas=None):
+    """🗑️ `[{'id', 'canal', 'sv', 'ms', 'ronda', 'pares', 'de'}]`: los mensajes de llave que el repo recuerda aunque
+    Discord ya no los devuelva, cada uno con su primera ronda (`_primera_ronda()`). Para `fecha_de_la_borrada()`.
+
+    · Las llaves de #veredictos guardadas (`escuchar.vidas()`, `datos/veredictos.json`, `escuchar.VER_DIAS` días). En
+      FDS el canal de las llaves también se lee como de veredictos, así que ahí queda cada versión de la llave del
+      organizador: la de RANKED 1 del 10/11 (1569862472523980801) sigue guardada aunque Discord ya no la devuelve.
+    · La cola de relectura (`releer_llaves.json`), con la primera ronda que guarda desde el 20/11/2026
+      (`marcar_releer()`) y, en `antes`, la publicación borrada que esa llave ya tenía: así la fecha sigue mientras la
+      nueva espera, aunque la vieja ya no esté ni en #veredictos. ⚠️ Las entradas de antes no traen parejas: no cuentan,
+      y el nombre solo no alcanza (el título se reutiliza: ver el encabezado).
+    · 🔴 Y LO QUE EL LECTOR YA RECONOCIÓ, guardado en `NOMBRES` (`borradas`, `_borradas_guardadas()`), SIN VENCIMIENTO
+      (revisión del frente, 20/11/2026). Las dos de arriba se olvidan: #veredictos a los `escuchar.VER_DIAS` (21) días, y
+      la cola sólo anota las llaves incompletas. Una llave que se queda sin cargar —con «No cuenta», esperando ✅ Decidir
+      o retenida— pasaba al día 21 a leerse con su propia fecha, y las decisiones se guardan por nombre · servidor ·
+      fecha: un «No cuenta» guardado como «RANKED 1 · FDS · 10/11» dejaba de verla y entraba «RANKED 1 · FDS · 12/11»,
+      un evento nuevo que se pagaba. En FDS no es raro: en la lectura del 16/11 faltan 4 mensajes de llave de su canal
+      en tres semanas, y tiene llaves que esperan semanas en ✅ Decidir. Es lo que `NOMBRES` ya hacía con el nombre."""
+    out = []
+    for x in ver_llaves or ():
+        mid = str((x or {}).get('id') or '')
+        r, p = _primera_ronda({'texto': (x or {}).get('texto') or ''})
+        if mid and r and p:
+            out.append({'id': mid, 'canal': str(x.get('canal') or ''), 'sv': codigo_servidor(x.get('g'))[0],
+                        'ms': int(x.get('pub') or 0) or _ms_de_id(mid), 'ronda': r, 'pares': p, 'de': '#veredictos'})
+    for k, v in (releer or {}).items():
+        v = v or {}
+        p = {frozenset(q) for q in v.get('pares') or () if len(set(q)) >= 2}
+        if not v.get('ronda') or not p:
+            continue
+        for mid, canal in [(str(k), str(v.get('canal') or ''))] + [
+                (m.group(2), m.group(1)) for m in (re.search(r'/channels/\d+/(\d+)/(\d+)', str(u))
+                                                   for u in v.get('antes') or ()) if m]:
+            out.append({'id': mid, 'canal': canal, 'sv': v.get('sv') or '', 'ms': _ms_de_id(mid), 'ronda': v['ronda'],
+                        'pares': p, 'de': 'la cola de relectura'})
+    for k, v in (guardadas or {}).items():
+        v = v or {}
+        p = {frozenset(q) for q in v.get('pares') or () if len(set(q)) >= 2}
+        if v.get('ronda') and p:
+            out.append({'id': str(k), 'canal': str(v.get('canal') or ''), 'sv': v.get('sv') or '', 'ms': _ms_de_id(k),
+                        'ronda': v['ronda'], 'pares': p, 'de': 'lo guardado (nombres_llaves.json)'})
+    return [c for c in out if c['ms']]
+
+
+def fecha_de_la_borrada(g, conocidas, leidos, sv, nombres=(), cargadas=None):
+    """🗑️ `{'fecha', 'links', 'por'}` (y `conocidas`, lo que se guarda) de un grupo cuya llave se publicó antes en un
+    mensaje que esta lectura ya no trae; o `None`.
+
+    🔴 RANKED 1 (FDS, auditoría de los lectores del 19/11/2026). La llave se publicó el 10/11 a las 6:53 PM ET y esa
+    noche se votaron 11 batallas en #votaciones; después el organizador la borró y el 12/11 a las 7:35 PM la volvió a
+    publicar completa, en otro mensaje. `fecha_de()` y `llaves_web.instantes()` sólo veían el que sigue en el canal, y
+    el evento se cargó del 12/11 (#627). Medido con `rankings.agregar_temporada()` sobre `datos/t1_resultados.json`, con
+    el instante del 10/11 cambia la Asistencia de esa semana —días distintos— de cuatro, y nada más: hoy CrisZJ cobra
+    1.000 que no le tocan, y Crk, Mc arepa y Raizer no cobran los suyos (y la racha 🔥 de Dios dice 4/4 y no 3/3). Es lo
+    que `nombres_nuevos` ya hacía con el nombre —«si la llave se reposteó y el mensaje viejo se borra, el nombre
+    sigue»—, con la fecha: el mensaje viejo se recuerda (`publicaciones_conocidas()`), y la fecha y el primer link salen
+    de él.
+
+    ⚠️ ES ESTA LLAVE si es del mismo servidor y del MISMO CANAL que un mensaje del grupo, se publicó hasta
+    `BORRADA_DIAS` días ANTES del más viejo del grupo y su primera ronda es la misma, con `BORRADA_PAREJAS` parejas
+    iguales o más y la mitad de la más chica. ⚠️ Y ESTA LECTURA NO LO TRAE: si lo trae, `agrupar()` ya decidió —en el
+    grupo, `fecha_de()` lo cuenta sola; en otro, es otro evento—. ⚠️ Lo de #votaciones NO: esas batallas también son
+    del 10/11, pero el mensaje no es la llave y sigue ahí, en otro canal (1569865021301858345, con 4 de sus 7 octavos en
+    la llave).
+
+    🔴 Y SÓLO SI LA LLAVE TODAVÍA NO SE CARGÓ. La fecha es un tercio de la identidad
+    (`procesar_entrada.numeros_por_evento()`): a una cargada, otra fecha la vuelve a cargar con otro número. Con un
+    mensaje del grupo en los `links` de un evento cargado no se busca nada —el #627 se queda del 12/11: corregirlo es
+    una pregunta para Dlx—, y tampoco con el mismo (nombre, servidor, fecha) de un cargado (`nombres`: el título y lo
+    guardado en `NOMBRES`).
+    ⚠️ PERO LA QUE YA SE CARGÓ CON LA FECHA DE LA BORRADA LA CONSERVA: el evento cargado tiene el link viejo y ese
+    mensaje sigue sin estar. Sin esto, cuando #veredictos se olvida de la borrada (`escuchar.VER_DIAS`), la llave
+    volvería a la fecha de su mensaje y entraría otra vez, y con el mismo nombre ni `ya_cargada()` la frena. ⚠️ Sólo si
+    la fecha cambia: con la misma, los links se rehacen con lo que se lee, como siempre, y así es como se limpia un
+    evento que juntó dos llaves —el #601 de LKR (10/11), cuyas otras llaves se publicaron antes que la suya—."""
+    hs = [h for h in g.get('llaves') or [] if h.get('msg_id')]
+    if not hs or any(h.get('vidas') or h.get('_chico') for h in hs):
+        return None
+    t0 = min((t for t in (_ms_de(h.get('cuando')) for h in hs) if t is not None), default=None)
+    if t0 is None:
+        return None
+    propios = {str(h['msg_id']) for h in hs}
+    leidos = set(leidos or ()) | propios
+    cargadas = _cargadas() if cargadas is None else cargadas
+    suya = _ddmm(_iso_de(t0))
+    cls = [ll for ll in cargadas if propios & {_id_de_link(u) for u in ll.get('links') or []}]
+    if cls:
+        if len(cls) != 1 or not cls[0].get('fecha') or cls[0]['fecha'] == suya:
+            return None
+        viejos = sorted((t, u) for u in cls[0].get('links') or () for t in [_ms_de_id(u)]
+                        if t is not None and t < t0 and _id_de_link(u) not in leidos)
+        if not viejos:
+            return None
+        return {'fecha': cls[0]['fecha'], 'links': [u for _t, u in viejos],
+                'por': 'ya está cargada como el #%s del %s, con una llave que esta lectura ya no trae: se queda esa fecha'
+                       % (cls[0].get('n'), cls[0]['fecha'])}
+    nn = {E.norm(n) for n in nombres or () if n and E.norm(n) != E.norm(SIN_TITULO)}
+    if any(ll.get('sv') == sv and ll.get('fecha') == suya and E.norm(ll.get('nombre')) in nn for ll in cargadas):
+        return None
+    canales = {str(h.get('canal_id') or '') for h in hs} - {''}
+    primeras = [(r, p) for r, p in map(_primera_ronda, hs) if r and p]
+    cands = {}
+    for c in conocidas or ():
+        if (c.get('sv') != sv or c.get('canal') not in canales or c.get('id') in leidos
+                or not t0 - BORRADA_DIAS * 86400000 <= int(c.get('ms') or 0) < t0):
+            continue
+        for r, p in primeras:
+            n = len(p & c['pares'])
+            if r == c['ronda'] and n >= BORRADA_PAREJAS and n >= 0.5 * min(len(p), len(c['pares'])):
+                cands.setdefault(c['id'], (int(c['ms']), c, n, len(p)))
+                break
+    if not cands:
+        return None
+    orden = sorted(cands.values(), key=lambda x: x[0])
+    ms, c, n, de = orden[0]
+    gid = next((str(h['guild']) for h in hs if h.get('guild')), '')
+    try:
+        from zoneinfo import ZoneInfo
+        t = datetime.datetime.fromtimestamp(ms / 1000.0, ZoneInfo('America/New_York'))
+    except Exception:                                    # noqa: BLE001
+        t = datetime.datetime.fromtimestamp(ms / 1000.0, datetime.timezone(datetime.timedelta(hours=-5)))
+    # ⚠️ «ESTA LECTURA YA NO LO TRAE», NO «SE BORRÓ» (revisión del frente, 20/11/2026): la regla no comprueba que el
+    # mensaje se borró, sólo que esta lectura —los últimos 25 de cada canal, `escuchar.barrer()`— no lo trae. Hoy en FDS
+    # es lo mismo (la ventana llega al 31/08 y faltan sólo los borrados), pero con el canal lleno una llave que sigue en
+    # Discord sale de la ventana. En la lectura del 16/11 hay 223 pares de llaves de eventos distintos del mismo canal a
+    # 3 días o menos, y ninguno pasa el criterio de parejas
+    return {'fecha': _ddmm(_iso_de(ms)),
+            'links': ['https://discord.com/channels/%s/%s/%s' % (gid, x[1]['canal'], x[1]['id']) for x in orden],
+            # lo que se guarda en `NOMBRES` (`borradas_a_guardar()`): así la fecha no depende de que #veredictos o la
+            # cola de relectura se acuerden
+            'conocidas': [{'id': x[1]['id'], 'canal': x[1]['canal'], 'sv': sv, 'ronda': x[1]['ronda'],
+                           'pares': sorted(sorted(q) for q in x[1]['pares'])} for x in orden],
+            'por': 'se publicó el %s a las %s ET (%s) y esta lectura ya no lo trae: %d de %d parejas de %s iguales, de %s'
+                   % (t.strftime('%d/%m'), t.strftime('%I:%M %p').lstrip('0'), c['id'], n, de, c['ronda'].lower(),
+                      c['de'])}
+
+
+def marcar_borradas(grupos, conocidas, leidos, guardados, cargadas=None):
+    """🗑️ `[(nombre, sv, fecha de su mensaje, borrada)]`: los grupos cuya llave se publicó antes en un mensaje que esta
+    lectura no trae (`fecha_de_la_borrada()`), con `g['_borrada']` puesto. Lo que `main()` hace antes que nada; los
+    nombres que busca son el del grupo y lo guardado en `NOMBRES` (`guardados`) para sus mensajes.
+
+    🔴 VIVÍA SUELTO EN `main()` (revisión del frente, 20/11/2026): sacar la llamada, o no copiar el nombre a la borrada,
+    dejaba `--auto` en verde, y comparar_lector tampoco lo veía (el #627 está cargado y la regla no se activa)."""
+    out = []
+    for g in grupos:
+        if not g.get('llaves'):
+            continue
+        sv = codigo_servidor(g['llaves'][0].get('guild'))[0]
+        ns = [nombre_de(g)] + [(guardados.get(str(h.get('msg_id') or '')) or {}).get('nombre') for h in g['llaves']]
+        b = fecha_de_la_borrada(g, conocidas, leidos, sv, ns, cargadas)
+        if b:
+            out.append((ns[0], sv, fecha_de(g), b))
+            g['_borrada'] = b
+    return out
+
+
+def nombres_de_la_borrada(g, nombres_nuevos, guardados):
+    """`{id del mensaje borrado: el nombre}`: el nombre que se guarda para el grupo, también para su publicación borrada
+    —es su primer link (`links_del_grupo()`), y por ese mensaje el calendario cruza la llave con su anuncio
+    (`llaves_web.cruzar()`) y `gente_evento` la encuentra—. Lo que ya está guardado igual no se repite. Pura."""
+    if not g.get('_borrada'):
+        return {}
+    nb = next((nombres_nuevos.get(str(h.get('msg_id'))) or guardados.get(str(h.get('msg_id')))
+               for h in g['llaves'] if str(h.get('msg_id') or '') in nombres_nuevos
+               or str(h.get('msg_id') or '') in guardados), None)
+    if not nb:
+        return {}
+    return {_id_de_link(u): nb for u in g['_borrada'].get('links') or ()
+            if _id_de_link(u) and guardados.get(_id_de_link(u)) != nb}
+
+
+def links_del_grupo(g):
+    """Los links de la llave en Discord, del más viejo al más nuevo: los mensajes del grupo y, primero, la publicación
+    borrada que es esta misma llave (`fecha_de_la_borrada()`). De ahí salen el instante del evento
+    (`llaves_web.instantes()`, el más viejo) y el «Ver llave» del hub."""
+    vivos = ['https://discord.com/channels/%s/%s/%s' % (h['guild'], h['canal_id'], h['msg_id'])
+             for h in sorted(g['llaves'], key=lambda x: str(x.get('cuando') or ''))
+             if h.get('guild') and h.get('canal_id') and h.get('msg_id')]
+    return [u for u in (g.get('_borrada') or {}).get('links') or [] if u not in vivos] + vivos
 
 
 def sin_repetir(filas):
@@ -3963,6 +6248,179 @@ def _eventos_cargados():
         except (OSError, ValueError, AttributeError):
             _EVENTOS_CARGADOS[0] = {}
     return _EVENTOS_CARGADOS[0]
+def cargada_de(g, nom, sv, fec, cargadas=None):
+    """El evento YA CARGADO (`datos/llaves_t1.json`) que es este grupo, o None.
+
+    ⚠️ POR EL MENSAJE DE LA LLAVE, que es lo que no cambia: los `links` que guardó el evento contra los mensajes del
+    grupo. Si ninguno, por (nombre, servidor, fecha) cuando es UNO solo y no es «(sin titulo)» —el 10/11 LKR tuvo cinco
+    llaves sin título, y la de una no es la de otra—. Dos eventos con el mismo mensaje: ninguno, que no se elige."""
+    cargadas = _cargadas() if cargadas is None else cargadas
+    mids = {str(h.get('msg_id') or '') for h in g.get('llaves') or []} - {''}
+    xs = [ll for ll in cargadas if ll.get('sv') == sv
+          and mids & {str(u).rstrip('/').rsplit('/', 1)[-1] for u in ll.get('links') or []}]
+    if xs:
+        return xs[0] if len(xs) == 1 else None
+    if E.norm(nom) == E.norm('(sin titulo)'):
+        return None
+    xs = [ll for ll in cargadas if ll.get('sv') == sv and ll.get('fecha') == fec and E.norm(ll.get('nombre')) == E.norm(nom)]
+    return xs[0] if len(xs) == 1 else None
+
+
+def conservar_nombre_cargado(g, nom, inferido, por_hora, fec, ya, nombres_nuevos, cargadas=None):
+    """`(nombre, inferido, por_hora)` del grupo después de `nombre_de_la_cargada()`, como lo aplica `main()`: al final de
+    todos los caminos que escriben en `NOMBRES`, si el grupo ya tenía nombre guardado (`ya`) o uno de esos caminos le
+    acaba de dejar uno (`nombres_nuevos`). Si no cambia nada, lo mismo que entró.
+
+    🔴 VIVÍA SUELTO EN `main()` Y NINGÚN CASO LO MIRABA (revisión del frente, 20/11/2026): con el bloque apagado
+    (`if _nc and False`), `llaves_a_entrada.py --auto` seguía en 0 rojos, porque el caso del #651 llamaba a la función
+    directo. Ahora el self-check prueba ESTO con el grupo del #651 y lo guardado como RED BULL INTERNACIONAL."""
+    if not g.get('llaves') or not (ya or any(str(h.get('msg_id') or '') in nombres_nuevos for h in g['llaves'])):
+        return nom, inferido, por_hora
+    nc = nombre_de_la_cargada(g, nom, inferido, codigo_servidor(g['llaves'][0].get('guild'))[0], fec, nombres_nuevos,
+                              cargadas)
+    if not nc:
+        return nom, inferido, por_hora
+    return nc[0], nc[1], (por_hora + ' · ' if por_hora else '') + nc[2]
+
+
+def nombre_de_la_cargada(g, nom, inferido, sv, fec, nombres_nuevos, cargadas=None):
+    """🔴 `(nombre, inferido, por qué)` de un grupo cuya llave YA ESTÁ CARGADA con OTRO nombre: el del evento cargado,
+    que queda escrito en `nombres_nuevos` para cada mensaje del grupo, con el anuncio que ya tenía; o `None`.
+
+    A UNA LLAVE YA CARGADA NO SE LE CAMBIA EL NOMBRE (07/10/2026, la PRITTY FREE: el #412 entró otra vez como #417 por
+    un nombre cambiado). El nombre es un tercio de la identidad del evento —(nombre, servidor, fecha)—: con otro, la
+    llave se lee como otro evento. `ya_cargada()` frena que se pague dos veces, pero no que se lea mal.
+
+    🔴 #651 (DDF, 15/11/2026, auditoría de los lectores del 19/11): se cargó «(sin titulo)» —dos anuncios a esa hora,
+    ver `anuncio_de_llave()`— y el 18/11 a las 4:03 PM ET el ciclo le escribió «RED BULL INTERNACIONAL» en `NOMBRES`
+    (4d4e6221e), cuando el afiche que empataba salió de `datos/anuncios.json`. Desde entonces la llave se leía con otro
+    nombre: la respuesta del organizador (Walker campeón, guardada con la clave del «(sin titulo)») ya no le caía, la
+    final volvía sin ganador y nació la #34 de ✅ Decidir, un «Bracket incompleto» de un evento ya pagado a 16 personas.
+
+    ⚠️ POR EL MENSAJE DE LA LLAVE (`cargada_de()` sin nombre): los `links` del evento cargado, que es lo que no cambia.
+    Ni por el nombre ni por las batallas: eso es `ya_cargada()`. ⚠️ CON EL ANUNCIO QUE YA TENÍA: el calendario cruza
+    por ese id (`llaves_web.cruzar()`) y `gente_evento` lo lee —es lo que se hizo a mano con la #624 en la 6.22—.
+    ⚠️ LA MISMA FORMA NO ES OTRO NOMBRE: el #470 se cargó «Inserte Nombre de la Compe» y su mensaje dice
+    «__ Inserte Nombre de la Compe __» (`E.norm()` los iguala). ⚠️ Y UN EVENTO MEZCLADO SE SIGUE PUDIENDO PARTIR: la
+    llave del link se queda con el nombre y las otras llevan el suyo, como el #533 de IRLANDA (6e857397f) y
+    `choques_de_titulo()` / `choques_sin_titulo()`; lo que ya no pasa es que la del link cambie de identidad sola. Y
+    en el recálculo, lo que se relee por número no está cargado (`herramientas/recalcular_t1.py` lo saca de
+    `_CARGADAS`): ahí un nombre se puede cambiar a propósito."""
+    cl = cargada_de(g, SIN_TITULO, sv, fec, cargadas)
+    if not cl or not (cl.get('nombre') or '').strip() or E.norm(cl.get('nombre')) == E.norm(nom):
+        return None
+    viejo = cl['nombre']
+    # el anuncio, de lo que se iba a guardar —el `inferido` de una sin título es el anuncio mismo, sin `anuncio`— o de
+    # lo ya guardado
+    ya = next((nombres_nuevos[str(h.get('msg_id'))] for h in g.get('llaves') or []
+               if str(h.get('msg_id') or '') in nombres_nuevos), None) or inferido or {}
+    inf = {'nombre': viejo, 'anuncio': str(ya.get('anuncio') or ''), 'sv': sv, 'autor_h': ya.get('autor_h') or ''}
+    for h in g.get('llaves') or []:
+        if h.get('msg_id'):
+            nombres_nuevos[str(h['msg_id'])] = inf
+    return viejo, inf, 'ya está cargada como el #%s «%s»: no se le cambia el nombre (iba a ser «%s»)' % (
+        cl.get('n'), viejo, nom)
+
+
+def de_veredicto_cargado(d_grupo, cargada, k=None, vigente=None):
+    """⚖️ `[(duda, ganador)]`: las batallas sin ganador de esta lectura que el EVENTO CARGADO ya tiene ganadas por
+    #veredictos. `ganador` es el lado de la duda, como lo escribe esta lectura. Pura con `k` (`_clave_rapero()`).
+
+    🔴 EL VEREDICTO VENCE Y EL EVENTO NO (19/11/2026). La batalla de #veredictos se guarda `escuchar.VER_BAT_DIAS` (7
+    días) y la llave se sigue leyendo semanas. A los 7 días la final que sólo decía #veredictos volvía sin ganador: el
+    evento —ya cargado, con su campeón en `Resultados`— pasaba a «sin campeón», iba como «Bracket incompleto» falso,
+    sus dudas dejaban de salir y entraba a la cola de relectura para siempre. En el #597 RED BULL COLOMBIA (LKR, 09/11)
+    «Majiztral 🆚 RICARD» se cerró en esa misma corrida (`pendientes._resuelto_ya()`) y Majiztral sigue con 0. En la
+    cola de relectura, el 19/11 a las 10 PM ET: el #526 llevaba 888 corridas, el #557 407, el #594 139 y el #597 128. Lo
+    que el veredicto dijo ya está escrito en el evento cargado («ganador según #veredictos»): de ahí vuelve, con la
+    misma nota, así cargarlo otra vez no cambia nada.
+
+    ⚠️ SÓLO LO QUE DECIDIÓ #VEREDICTOS. Otra batalla ganada en el evento cargado y sin ganador en la lectura es otra
+    cosa —una copia de la llave con los nombres crudos, la R4 de ✅ Decidir—. Y sólo si los lados son los mismos, uno a
+    uno, por cómo los cuenta el ranking («RICARD» es Richard): si no se sabe cuál es el ganador, no vuelve.
+
+    🔴 Y SÓLO SI DE VERDAD VENCIÓ (revisión del frente, 20/11/2026). `escuchar.ganador_por_veredicto()` devuelve `None`
+    también a propósito: cuando hay dos veredictos de la misma pareja con ganadores distintos —una revancha, una
+    corrección—. Si el segundo llega después de cargado el evento, esto volvía a poner sin avisar el primer ganador en vez
+    de preguntarle a Dlx. Hoy no pasa, pero en la memoria de veredictos hay cuatro parejas así en LKR (snx/player,
+    caliz/player, last/caliz y caliz/hedorah). `vigente(lados)` dice si queda algún veredicto de esa pareja en la memoria
+    (`veredicto_vigente()`): entonces la duda es de verdad, y se queda."""
+    k = k or _clave_rapero()
+    try:
+        import decidir as DEC
+        rc = DEC.ronda_canon
+    except Exception:                                    # noqa: BLE001
+        def rc(r):
+            return E.norm(r)
+    out = []
+    for d in d_grupo or ():
+        if len(d) < 5 or len(d[4] or ()) < 2:
+            continue
+        q = [k(x) for x in d[4]]
+        if '' in q or len(set(q)) != len(q):
+            continue
+        if vigente is not None and vigente(list(d[4])):
+            continue
+        for R in (cargada or {}).get('rondas') or []:
+            if rc(R.get('r')) != rc(d[1]):
+                continue
+            for b in R.get('b') or []:
+                if (len(b) < 3 or 'veredictos' not in str(b[2] or '').lower() or not str(b[1] or '').strip()
+                        or sorted(k(x) for x in b[0] or []) != sorted(q)):
+                    continue
+                gan = [x for x in d[4] if k(x) == k(b[1])]
+                if len(gan) == 1 and not any(o is d for o, _g in out):
+                    out.append((d, gan[0]))
+    return out
+
+
+def pregunta_retenida(motivo, clave, link_de, link=''):
+    """El «Posible match» del «Evento dudoso» de una llave retenida: el motivo y el link de SU grupo (`link`, el de la
+    llave más nueva del grupo que se retuvo), o si no lo trae, el de la clave (`link_de`). Ver el `retenidos.append()`
+    de `main()`: el de la clave puede ser de otro grupo con el mismo nombre, servidor y fecha."""
+    t = motivo + '. NO se sumó nada.'
+    lk = link or link_de.get(clave)
+    return '%s · %s' % (t, lk) if lk else t
+
+
+def veredicto_vigente(lados, llaves, batallas=None, quien=None):
+    """¿Queda en la memoria de #veredictos (`escuchar._VER_BATALLAS`, o `batallas`) algún veredicto de la pareja `lados`
+    para alguna de las `llaves` (sus hallazgos: el mismo servidor y a menos de `escuchar.VER_VENTANA_H`)? Es lo que separa
+    un veredicto que VENCIÓ de uno AMBIGUO: los dos hacen que `ganador_por_veredicto()` diga `None`. Ver
+    `de_veredicto_cargado()`. Por cada veredicto suelto, con la misma comparación que usa el lector (`quien`, el suyo)."""
+    if len(lados or ()) != 2:
+        return False
+    bats = E._VER_BATALLAS[0] if batallas is None else batallas
+    for v in bats or ():
+        for h in llaves or ():
+            if E.ganador_por_veredicto(list(lados), h.get('guild'), h.get('cuando'), quien=quien, batallas=[v]):
+                return True
+    return False
+
+
+def sumar_veredicto_vencido(limpias, d_grupo, cargada, base, nom, sv, fec, n_plantel, k=None, vigente=None):
+    """⚖️ `(filas nuevas, d_grupo que queda, [(duda, ganador)])`: lo que decidió #veredictos y ya venció, del evento
+    cargado (`de_veredicto_cargado()`), como lo suma `main()`. Pura: `main()` le pasa el evento cargado
+    (`cargada_de()`), `k` (`_clave_rapero()`) y `vigente` (`veredicto_vigente()` con los hallazgos del grupo), y después
+    corrige los nombres de las filas nuevas (`otro_en_servidor()`, `otro_en_evento()`, `por_bandera()`).
+
+    🔴 VIVÍA SUELTO EN `main()` Y NINGÚN CASO LO MIRABA (revisión del frente, 20/11/2026): con `if False and` puesto
+    adelante, `llaves_a_entrada.py --auto` y `llaves_casos.py --auto` seguían en verde. Probado con el #597."""
+    if not (d_grupo and limpias and cargada):
+        return [], list(d_grupo or ()), []
+    rv = de_veredicto_cargado(d_grupo, cargada, k, vigente=vigente)
+    nuevas = []
+    for d, gan in rv:
+        for otro in [x for x in d[4] if x != gan]:
+            nuevas.append({
+                'evento': base.get('evento') or nom, 'servidor': base.get('servidor') or sv,
+                'fecha': base.get('fecha') or fec, 'participantes': base.get('participantes') or n_plantel,
+                'ronda': d[1].lower(), 'ladoA': gan, 'ladoB': otro, 'ganador': gan,
+                # ⚠️ LA MISMA NOTA QUE CUANDO EL VEREDICTO ESTABA (`filas_de()`, que sólo lo usa con dos lados): la carga
+                # sale igual, y la corrida siguiente lo vuelve a encontrar en el evento cargado
+                'notas': 'ganador según #veredictos'})
+    usadas = {id(d) for d, _g in rv}
+    return nuevas, [d for d in d_grupo if id(d) not in usadas], rv
 
 
 def _cargadas():
@@ -4058,12 +6516,78 @@ def duplicados_cargados(cargadas=None):
     return sorted(out)
 
 
-def tiene_campeon(filas):
+def final_como_llave(filas, dudas=()):
+    """🔎 La final de una llave como la leyó el bot, armada como las de `datos/llaves_t1.json` —`{'rondas': [{'r':
+    'Final', 'b': [[lados, ganador, nota], …]}]}`— para preguntarle a `finales.forma_ok()` si tiene forma de llave.
+
+    Cada batalla UNA vez. La de tres o cuatro bandas es una fila por cada uno que cae (`filas_de()`), y la de «nadie
+    siguió» de ✅ Decidir, una por cada uno contra el primero: acá vuelven a ser una —el mismo primero, el mismo que
+    pasó y la misma marca—, como al guardarla (`llaves_web._juntar()`). `dudas`: las batallas sin ganador de
+    `filas_de()`, `(evento, ronda, quiénes, razón, lados, …)`."""
+    bats, juntas = [], {}
+    for f in filas or ():
+        if str(f.get('ronda') or '').strip().lower() != 'final':
+            continue
+        nota = str(f.get('notas') or '')
+        b = [[f.get('ladoA') or '', f.get('ladoB') or ''], f.get('ganador') or '', nota]
+        if 'banda' in nota.lower() or 'nadie siguió' in nota.lower():
+            k = (E.norm(f.get('ladoA')), E.norm(f.get('ganador')), nota.split(';')[0].strip())
+            if k in juntas:
+                juntas[k][0].append(b[0][1])
+                continue
+            juntas[k] = b
+        bats.append(b)
+    for d in dudas or ():
+        if len(d) >= 5 and E.nombre_de_ronda(d[1]) == 'FINAL':
+            bats.append([list(d[4]), '', 'sin ganador'])
+    return {'rondas': [{'r': 'Final', 'b': bats}]}
+
+
+def sin_campeon(limpias, d_grupo, hq, en_pausa=lambda: False, forma=True):
+    """🏁 Qué se hace con la llave de este grupo: `None` si tiene campeón y se carga; si no, `'en curso'` (espera, sin
+    preguntar nada a Dlx), `'mal leída'` o `'incompleta'` («Bracket incompleto» en ✅ Decidir). `hq`: las horas que lleva
+    quieta (`horas_quieta()`); `en_pausa()`, si el organizador avisó que sigue otro día (`pausada()`: se le pregunta
+    sólo si hace falta).
+
+    🔎 `'mal leída'` es la que tiene ganador en la final y no forma de llave (`tiene_campeon()`: el #562). Va a ✅
+    Decidir como «Evento dudoso» —«No cuenta», o «Sí cuenta», que la carga como está— y NO como «Bracket incompleto»:
+    ahí cada «Ganó X» le pagaría la final a todos los de las otras batallas (`con_campeon()`: «nadie siguió», y cada uno
+    cobra esa ronda). Mientras se juega espera igual que cualquiera: el #562 se leyó 21 minutos después de publicado.
+    `forma=False`: lo que Dlx ya dijo —un «Sí cuenta», la final o el campeón que eligió— manda sobre la forma."""
+    if tiene_campeon(limpias, d_grupo if forma else None):
+        return None
+    # 📢 o en pausa, si el organizador avisó que sigue otro día (`pausada()`; sólo se le pregunta al vigía cuando ya pasó
+    # la espera de siempre)
+    if hq is not None and (hq < QUIETA_H or (hq < PAUSADA_H and en_pausa())):
+        return 'en curso'
+    return 'mal leída' if forma and tiene_campeon(limpias) else 'incompleta'
+
+
+def tiene_campeon(filas, dudas=None):
     """`True` si alguna fila es la FINAL con ganador: se sabe quién ganó.
 
     🔴 EN LA DOBLE, LA ÚLTIMA FINAL (FFA, Doble Eliminación Vol. 2, 08/10/2026). Si el que viene de perdedores gana
     la gran final, se juega otra —la revancha— y la primera ya tiene ganador (`escuchar._resolver_doble()`): con
-    «alguna fila» la llave se cargaba mientras se jugaba la segunda, sin campeón. Ahí manda la última."""
+    «alguna fila» la llave se cargaba mientras se jugaba la segunda, sin campeón. Ahí manda la última.
+
+    🔎 Y CON FORMA DE LLAVE, si vienen las batallas sin ganador (`dudas`): #562 FMS ZZZ (LKR, 02/11/2026). El ciclo la
+    vio a medio jugar, unos 21 minutos después de publicada, leyó UNA ronda «Final» con 8 batallas —una con ganador— y
+    la cargó: Calíz cobró campeón (10.000) por ganar una batalla de primera ronda, y Leonart subcampeón (3.750). Antes
+    de la corrida siguiente la llave se borró de Discord, y el evento quedó así. Una final tiene a lo sumo dos batallas
+    (la final y el tercer puesto): es la regla de `finales.forma_ok()`, que hasta hoy se miraba recién al preguntarle
+    al organizador y a las 48 h, con el evento ya cargado. Medido el 20/11/2026 sobre los 298 eventos de
+    `datos/llaves_t1.json`: sólo la #562 no la cumple (la #533, con sus tres finales, ya se partió en tres eventos).
+    Una llave sin forma de llave NO tiene campeón: no se carga, y quien llama decide qué se hace con ella. Sin
+    `dudas`, como antes: quien sólo quiere saber si ya hay ganador —para no ir a buscarlo a la llave, a la final o al
+    campeón de ✅ Decidir— no mira la forma."""
+    if dudas is not None:
+        try:
+            import finales as FIN
+            if not FIN.forma_ok(final_como_llave(filas, dudas)):
+                return False
+        except ImportError:
+            pass
+
     def es(f, r):
         return str(f.get('ronda') or '').strip().lower() == r
     fin = [f for f in filas if es(f, 'final')]
@@ -4076,6 +6600,9 @@ def tiene_campeon(filas):
                for f in fin)
 
 
+#: 🔎 por qué no se cargó la llave sin forma de llave (`tiene_campeon()`): lo lee Dlx en ✅ Decidir, «No sumó nada porque…»
+MAL_LEIDA = ('la final tiene %d batallas, y una final tiene a lo sumo dos (la final y el tercer puesto): lo más seguro '
+             'es que el bot leyó mal la llave. Si la llave está bien, «Sí cuenta» la carga como está')
 #: 🏆 la nota de la final que se carga sin campeón (R24 de ✅ Decidir): la lee `motor.procesar()`
 SIN_CAMPEON_NOTA = 'sin campeón'
 #: 🥈 la nota de las semis de una llave «sin final» (R26): cobran la semifinal con `cobra:`
@@ -4195,9 +6722,63 @@ def otro_evento(g, h):
     return False
 
 
+#: 🖼️ cuánto de la gente de una imagen vieja tiene que estar en la nueva para ser la misma llave (`sin_imagenes_viejas()`)
+IMAGEN_DENTRO = 0.8
+
+
+def sin_imagenes_viejas(g):
+    """Un grupo NUEVO, sin las imágenes que la más nueva ya trae —la misma llave, más vieja—; las que se tiraron, en
+    `_viejas`. `g` no se toca.
+
+    🖼️ DUO STYLE (DDS, 06/11/2026) SE PUBLICÓ EN CINCO IMÁGENES, una por ronda jugada: una imagen no se edita, así que
+    cada avance es un mensaje nuevo, y la IA lee cada una un poco distinto. Las tres que son llave, leídas como duplas
+    (`escuchar.duplas_de_imagen()`), caen en el mismo grupo, y las dos viejas agregaban al plantel lo que la IA leyó
+    mal: «REPLUSAN» y «RAUBLES» —gente que no existe— y «BLACKDMAN», que daban 36 participantes donde hubo 32; y la de
+    las 9:18 PM, con las semis copiadas tres veces, 19 batallas sin ganador para ✅ Decidir. `sin_sorteos_viejos()` las
+    tiraba de casualidad, como sorteos rehechos, porque la de las 8:44 PM comparte 6 de sus 8 octavos con la última (el
+    corte es 80 %). Probado con «RAIBLES» bien leído en esa imagen: se quedaba, y entraban un octavo de más («SADIK +
+    SOL 🆚 BLACK DMON + CARLOS») y 36 participantes.
+    ⚠️ LA MÁS NUEVA TAMBIÉN LEE MAL, y por eso esto no decide quién es quién. «BLACK DMON» SÍ existe: Black Dmon
+    🇪🇨🇺🇸, inscripto con su cuenta (698611862031433779, LA ISLA DE OKINAWA V.4, FFA, 30/10), y el afiche de los
+    BOMBOS escribe «BLACK DMON X CARLOS». La imagen de las 8:44 PM lo leyó bien y la que se queda, la de las 10:45 PM,
+    lo leyó «BLACK DIWON». Antes de cargar DUO STYLE hace falta el alias BLACK DIWON -> Black Dmon, o el octavo que
+    perdieron (625) va a un nombre que no es nadie.
+
+    La más nueva manda, como en `sin_sorteos_viejos()`, y una vieja se va si su gente está en la nueva (`IMAGEN_DENTRO`)
+    y no trae más rondas. ⚠️ Sólo imágenes: las de texto no se repiten, se editan. Y la mitad de una llave publicada en
+    otra imagen no se va: su gente no está en la otra mitad. El plantel se vuelve a contar sin ellas.
+
+    🔴 Y NO VA EN `agrupar()` (20/11/2026): corre recién al armar las filas (`main()`, `para_ver()`) y al contar el
+    plantel de los que suman sólo a la Temporada (`no_suman()`). Adentro de `agrupar()` cambiaba dos cosas que no debía:
+      · la IDENTIDAD del evento —nombre, fecha, lo ya guardado, el anuncio—, que sale de todas las llaves del grupo: una
+        imagen nueva publicada después de medianoche ET le movía la fecha del 06/11 al 07/11, contra la regla de
+        `fecha_de()` («el evento se jugó cuando se publicó la primera»), y una sin título le cambiaba el nombre a
+        «(sin titulo)»; eso deja huérfano lo que Dlx ya decidió de ese evento;
+      · y en `no_suman()` las imágenes tiradas no entraban a «chicas»: un evento de 6 personas en un servidor que pide 8
+        (Tier 2 y 3, `tiers.PRESET`) quedaba con su imagen vieja sumando sola al ranking."""
+    imgs = sorted([h for h in g['llaves'] if h.get('imagen')], key=lambda h: str(h.get('cuando') or ''), reverse=True)
+    if len(imgs) < 2:
+        return dict(g, _viejas=[])
+    n0 = imgs[0]
+    p0 = plantel(n0.get('texto') or '', ids_de(n0))
+    r0 = {E.ALIAS.get(r, r) for r, bs in E.rondas_de(n0.get('texto') or '') if bs}
+    fuera = set()
+    for h in imgs[1:]:
+        p = plantel(h.get('texto') or '', ids_de(h))
+        r = {E.ALIAS.get(x, x) for x, bs in E.rondas_de(h.get('texto') or '') if bs}
+        if p and len(p & p0) >= IMAGEN_DENTRO * len(p) and len(r) <= len(r0):
+            fuera.add(id(h))
+    if not fuera:
+        return dict(g, _viejas=[])
+    quedan = [h for h in g['llaves'] if id(h) not in fuera]
+    return dict(g, llaves=quedan, _viejas=[h for h in g['llaves'] if id(h) in fuera],
+                plantel=set().union(*(plantel(h.get('texto') or '', ids_de(h)) for h in quedan)))
+
+
 def agrupar(hallazgos):
     """Junta las llaves que son el MISMO evento, por plantel (y no dos eventos jugados en días distintos con la misma
-    gente: `otro_evento()`)."""
+    gente: `otro_evento()`). ⚠️ Con TODAS sus imágenes: de cuál salen las filas lo dice `sin_imagenes_viejas()`, que
+    corre después."""
     grupos = []
     for h in hallazgos:
         p = plantel(h['texto'], ids_de(h))
@@ -4417,6 +6998,67 @@ def _self_check():
         mal += not ok
         print('   %s %s' % ('✅' if ok else '🔴', que))
 
+    # 🔎 LA LLAVE SIN FORMA DE LLAVE NO TIENE CAMPEÓN (auditoría de los lectores del 19/11/2026, punto 7): #562 FMS ZZZ
+    # (LKR, 02/11/2026), con sus 8 batallas como quedaron en `datos/llaves_t1.json` y el veredicto que le dio a Calíz la
+    # suya (#veredictos, 22:14 UTC, unos 11 minutos después de publicada la llave). Ver `tiene_campeon()`
+    print('\n  la llave sin forma de llave no tiene campeón: la «Final» de 8 del #562')
+    _v562 = [{'id': '1566938693443391491', 'sv': 'LKR', 'g': str(h.get('guild')), 'pub': 1793657696000,
+              'a': 'Leonar-T 🇲🇽', 'b': 'Calíz', 'ganador': 'Calíz', 'votos': '2–1'}]
+    _t562 = E.LLAVE_562.replace('8VOS DE FINAL', 'FINAL').replace('## 4TOS DE FINAL\nCalíz 🆚 ⌞⌝\n', '')
+    _ver_antes = E._VER_BATALLAS[0]
+    E._VER_BATALLAS[0] = _v562
+    try:
+        f562, d562, _s = filas_de(dict(h, texto=_t562, cuando='2026-11-02T22:03:45+00:00'))
+        f8v, d8v, _s = filas_de(dict(h, texto=E.LLAVE_562, cuando='2026-11-02T22:03:45+00:00'))
+    finally:
+        E._VER_BATALLAS[0] = _ver_antes
+
+    def fin(a, b, g='', nota=''):
+        return {'ronda': 'final', 'ladoA': a, 'ladoB': b, 'ganador': g, 'notas': nota}
+    _tri = [fin('Ana', 'Bea', 'Ana', 'triple (3 bandas)'), fin('Ana', 'Cami', 'Ana', 'triple (3 bandas)')]
+    _cero = [dict(fin('', x), notas='triple (4 bandas, pasan 0)') for x in ('Ana', 'Bea', 'Cami', 'Dora')]
+    _nadie = [fin('Ana', 'Bea', '', 'cobra: Ana; cobra: Bea; cobra: Cami; nadie siguió: ✅ Decidir'),
+              fin('Ana', 'Cami', '', 'cobra: Ana; cobra: Bea; cobra: Cami; nadie siguió: ✅ Decidir')]
+    _n = lambda f, d=(): len(final_como_llave(f, d)['rondas'][0]['b'])     # noqa: E731
+    casos = [
+        ('#562 como se leyó —una «Final» de 8, y Calíz ganó la suya por #veredictos—: sin mirar la forma había campeón '
+         '(y se cargó); mirándola, no',
+         tiene_campeon(f562) and not tiene_campeon(f562, d562) and _n(f562, d562) == 8
+         # (el nombre, sin mirar cómo se escribe: con la Lista de hoy sale «Calíz 🇲🇽», el 20/11 salía «Caliz🇲🇽»)
+         and [E.norm(f['ganador']) for f in f562 if f['ronda'] == 'final'] == ['caliz']),
+        ('… y con «8VOS DE FINAL» son octavos: Calíz pasa, y sin final no hay campeón (`escuchar.RONDA_NUMERO`)',
+         [f['ronda'] for f in f8v] == ['octavos'] and {str(d[1]) for d in d8v} == {'OCTAVOS'}
+         and not tiene_campeon(f8v, d8v)),
+        ('una final de verdad sigue teniendo campeón: la final y el tercer puesto que la llave no marcó',
+         tiene_campeon([fin('Ana', 'Bea', 'Ana')], [('X', 'FINAL', 'Cami vs Dora', 'x', ['Cami', 'Dora'])])),
+        ('… la de tres bandas (dos filas, una batalla), y la doble con la revancha (FFA, 08/10)',
+         _n(_tri) == 1 and tiene_campeon(_tri, [])
+         and tiene_campeon([{'ronda': 'llave de perdedores', 'ganador': 'Pi'}, fin('Ma', 'Pi', 'Pi'),
+                            fin('Ma', 'Pi', 'Ma')], [])),
+        ('… la de cuatro donde no pasa nadie (cuatro filas) y el «nadie siguió» de ✅ Decidir (dos): una batalla cada una',
+         _n(_cero) == 1 and _n(_nadie) == 1 and _n(_nadie + [fin('Dora', 'Eva', 'Dora')]) == 2),
+        ('tres finales con ganador no tienen forma de llave (IRLANDA FREESTYLE, FRZ, 27/10: tres llaves en un número)',
+         not tiene_campeon([fin('Dynoco', 'MTZ', 'Dynoco'), fin('Dynoco', 'Erian', 'Dynoco'),
+                            fin('Ragna', 'Andresito', 'Ragna')], [])),
+        ('sin las batallas sin ganador, como antes: no mira la forma (`ganador_marcado()`, la final y el campeón de Dlx)',
+         tiene_campeon([fin('Dynoco', 'MTZ', 'Dynoco'), fin('Dynoco', 'Erian', 'Dynoco'),
+                        fin('Ragna', 'Andresito', 'Ragna')])),
+        # 🏁 y qué se hace con ella (`sin_campeon()`): el #562 se leyó a los 21 minutos de publicado
+        ('#562 a los 21 minutos: espera como cualquier llave que se está jugando, sin cargar ni preguntar nada',
+         sin_campeon(f562, d562, 0.35) == 'en curso'),
+        ('#562 quieta 13 h: «mal leída», a ✅ Decidir como «Evento dudoso» (No cuenta / Sí cuenta), no como «Bracket '
+         'incompleto»', sin_campeon(f562, d562, 13) == 'mal leída' and '8 batallas' in MAL_LEIDA % _n(f562, d562)),
+        ('… con el «Sí cuenta» de Dlx (o la final o el campeón que eligió) se carga como está',
+         sin_campeon(f562, d562, 13, forma=False) is None),
+        ('… y lo de antes, igual: con campeón se carga, sin final quieta es «Bracket incompleto», y en pausa espera',
+         sin_campeon([fin('Ana', 'Bea', 'Ana')], [], 13) is None and sin_campeon(f8v, d8v, 13) == 'incompleta'
+         and sin_campeon(f8v, d8v, 20, lambda: True) == 'en curso'
+         and sin_campeon(f8v, d8v, 20, lambda: False) == 'incompleta'),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+
     print('\n  la Parte 2 de la guía: pokemon, invitado, draft, fases')
     hp = dict(h, texto=('`[ SEMIFINALES ]`\n⌞Ana⌝ 🆚 ⌞Beto⌝\n⌞Caro⌝ 🆚 ⌞Dani⌝\n'
                         '`[ FINAL ]`\n⌞Ana⌝ ⌞Beto (P)⌝ 🆚 ⌞Caro⌝ ⌞Eze⌝\n'
@@ -4463,6 +7105,40 @@ def _self_check():
     wc2 = wc.replace('⌞YINN⌝ 🆚 ⌞MOLUSCO⌝', '⌞YINN⌝ 🆚 ⌞ZETA⌝').replace(
         '⌞FULLY⌝ 🆚 ⌞MOLUSCO⌝', '⌞FULLY⌝ 🆚 ⌞ZETA⌝')
     fwc2 = marcar_walkins(filas_de(dict(h, texto=wc2))[0], [wc2])
+    # 🔑 GG SANGRERAP #6 (FDS, #529, 26/10/2026), la llave de verdad: el «PLAY - OFF» es la previa de dos batallas por
+    # dos lugares (`escuchar.PLAY_OFF`). Leído como octavos, los seis que entraron directo a cuartos eran «Walk-in 1» y
+    # cobraban la mitad: NXUZ, OKAM, Vilca, Artezzy, CrisZJ y Leyenda
+    w529 = ('╔══════════════════════╗\n                 GG SANGRERAP| #6\n╚══════════════════════╝\n\n'
+            'PLAY - OFF | 4x4 - 4 entradas\n\n① [ Raizer🇵🇪 ] vs [ Teo 🇨🇴 ] \n'
+            '② [ Tokio🇬🇩 ] vs [ giansito🇵🇪 ] vs [ Miniboy🇨🇱 ]\n\nCUARTOS DE FINAL | 8x8 -> tematica \n\n'
+            '① [ Vilca 🇵🇪 ] vs [ sosa🇺🇾 ] \n② [ Artezzy 🇵🇪 ] vs [ Nxuz 🇵🇪 ] \n'
+            '③ [ okam🇨🇷 ] vs [ Luck 🇵🇾 ]  vs [ Raizer🇵🇪 ]\n④ [ CrisZJ 🇵🇪 ] vs [ Leyenda.X5 🇦🇷 ] vs [ giansito🇵🇪 ]\n\n'
+            'SEMIFINALES | MIN IDA Y VUELTA - 4x4 - 3 entradas\n\n① [ sosa 🇺🇾 ] vs [ Nxuz 🇵🇪 ] \n'
+            '② [ okam🇨🇷 ] vs [ giansito🇵🇪 ] \n\nFINAL |\n① [ Nxuz 🇵🇪 ] vs [ giansito🇵🇪 ] \n\nTERCER LUGAR | \n'
+            '① [ sosa 🇺🇾 ] vs [ okam🇨🇷 ]\n\n────────── RESULTADOS ──────────\n\nCAMPEÓN: [ giansito🇵🇪 ]\n'
+            'SUBCAMPEÓN: [ Nxuz🇵🇪 ]\n🥉 [ sosa 🇺🇾 ]\n')
+    fw529 = marcar_walkins(filas_de(dict(h, texto=w529))[0], [w529])
+    # 👥 DUO STYLE 2 VS 2 EDICION 4 (DDS, #602, 10/10/2026), entera: «MARK Y TOBALSILLO» en cuartos es el «TOBALSILLO Y
+    # MARK» de octavos escrito al revés (`escuchar._con_su_y()`). Leído como una persona salía «Walk-in 1» y el motor le
+    # pagaba la mitad a cada uno. Y un nombre con « y » en una llave de uno contra uno sigue siendo un nombre
+    fw602 = marcar_walkins(filas_de(dict(h, texto=E.LLAVE_602))[0], [E.LLAVE_602])
+    # … y en la segunda pasada, después de ✅ Decidir, con el nombre ya corregido en las filas y no en el texto
+    _f602 = filas_de(dict(h, texto=E.LLAVE_602))[0]
+    for f in _f602:
+        if f['ronda'] == 'cuartos':
+            for c in ('ladoA', 'ladoB', 'ganador'):
+                f[c] = (f.get(c) or '').replace('MARK Y TOBALSILLO', 'Mark98 Y TOBALSILLO')
+    fw602b = marcar_walkins(_f602, [E.LLAVE_602])
+    # … y con una fila de ✅ Decidir que escribe su equipo con coma, como `llaves_t1.json` («Dios, ICON»): con una coma a
+    # la vista `con_y()` dice que las filas no son de una llave con « y », y lo dice el texto
+    _f602 = filas_de(dict(h, texto=E.LLAVE_602))[0]
+    for f in _f602:
+        if f['ronda'] == 'octavos' and f['ganador'] == 'DIOS Y ICON':
+            f['ladoA'] = f['ganador'] = 'Dios, ICON'
+    fw602c = marcar_walkins(_f602, [E.LLAVE_602])
+    wy = ('# OCTAVOS\n⌞Ana⌝ 🆚 ⌞Beto⌝\n⌞Caro⌝ 🆚 ⌞Dani⌝\n⌞Eva⌝ 🆚 ⌞Fede⌝\n⌞Gus⌝ 🆚 ⌞Hugo⌝\n'
+          '# CUARTOS\n⌞Ana⌝ 🆚 ⌞Caro⌝\n⌞Eva⌝ 🆚 ⌞JUAN Y PEDRO⌝\n# FINAL\n⌞Ana⌝ 🆚 ⌞Eva⌝\nCAMPEÓN: Ana')
+    fwy = marcar_walkins(filas_de(dict(h, texto=wy))[0], [wy])
     # MARRUECOS EN VENTA V.1 recortada: octavos sólo con menciones, una
     # batalla de cuatro donde pasan dos (OKAM y PROVENZA)
     wm = ('# OCTAVOS\n[<@41>] 🆚 [<@42>] 🆚 [<@43>] 🆚 [<@44>]\n'
@@ -4539,6 +7215,118 @@ def _self_check():
         _fver = filas_de(hallazgo_de_veredicto(_V, _hv0), nombre='Dos Generaciones', fecha='01/10')[0] if _V else []
         # la de veredictos que empieza en la FINAL (a mitad del evento) no reemplaza a nada
         _V2 = llave_de_veredictos_para(_gv, E.llaves_de_veredictos(_rv[5:]))
+        # 🔑 y la de #veredictos guardada sin el play-off del organizador (RANKED 2, #632, FDS, 13/11/2026, recortada):
+        # sigue mandando, con la previa del organizador adelante
+        _org_po = ('RANKED | #2\n\nPLAY-OFF - 4x4 - 4 entradas\n\n[ Sosatr ] vs [ Nxuz ] vs [ Dios ]\n\n'
+                   'CUARTOS DE FINAL | 4x4\n\n[ Izaya ] vs [ Mcarepa ]\n[ Raizer ] vs [ Dios ]\n\nFINAL | 12x12\n'
+                   '[ Mcarepa ] vs [ Dios ]\n\nCAMPEÓN: [ Dios ]')
+        _hv_po = dict(_hv0, texto=_org_po)
+        _rv_po = [_fv(0, '# CUARTOS'), _fv(10, '## IZAYA VS MCAREPA'), _fv(20, 'MCAREPA'), _fv(30, '## RAIZER VS DIOS'),
+                  _fv(40, '### DIOS'), _fv(50, '# FINAL'), _fv(60, '## MCAREPA VS DIOS'), _fv(70, 'Dios')]
+        _g_po = {'llaves': [_hv_po], 'plantel': plantel(_org_po, {})}
+        _V_po = llave_de_veredictos_para(_g_po, E.llaves_de_veredictos(_rv_po))
+        _f_po = filas_de(hallazgo_de_veredicto(_V_po, _hv_po), nombre='RANKED 2', fecha='13/11')[0] if _V_po else []
+        _V_po2 = llave_de_veredictos_para(_g_po, E.llaves_de_veredictos(_rv_po[5:]))
+        # 🔁 y con la réplica (RANKED 2, #632): la de tres del organizador, y en #veredictos `# REPLICA : RAIZER VS
+        # DIOS` debajo. La leída hoy la funde; la guardada antes de la regla tenía el cuarto de más, y al cargarla se
+        # funde igual (`escuchar.sin_replicas_guardadas()`, lo que hace `main()` con `ver_llaves`)
+        _org_rp = _org_po.replace('[ Raizer ] vs [ Dios ]', "[ 4'C ] vs [ Raizer ] vs [ Dios ]")
+        _hv_rp = dict(_hv0, texto=_org_rp)
+        _rv_rp = [_fv(0, '# CUARTOS'), _fv(10, '## IZAYA VS MCAREPA'), _fv(20, 'MCAREPA'),
+                  _fv(30, "## RAIZER VS DIOS VS 4'C"), _fv(38, '# REPLICA : RAIZER VS DIOS'), _fv(40, '### DIOS'),
+                  _fv(50, '# FINAL'), _fv(60, '## MCAREPA VS DIOS'), _fv(70, 'Dios')]
+        _g_rp = {'llaves': [_hv_rp], 'plantel': plantel(_org_rp, {})}
+        _V_rp = (E.llaves_de_veredictos(_rv_rp) or [{}])[0]
+        _V_rpg = dict(_V_rp, batallas=_V_rp['batallas'][:2] + [['CUARTOS', ['REPLICA : RAIZER', 'DIOS'], 'DIOS',
+                                                                 'veredicto', []]] + _V_rp['batallas'][2:])
+
+        def _filas_rp(V):
+            V = llave_de_veredictos_para(_g_rp, [V])
+            return filas_de(hallazgo_de_veredicto(V, _hv_rp), nombre='RANKED 2', fecha='13/11')[0] if V else []
+        _f_rp, _f_rpg, _f_rpc = (_filas_rp(_V_rp), _filas_rp(E.sin_replicas_guardadas(_V_rpg)),
+                                 _filas_rp(_V_rpg))
+
+        def _par(org, filas_v):
+            """(la de veredictos que se elige o None, el motivo, la llave de veredictos) de una llave y sus mensajes"""
+            hv = dict(h, texto=org, cuando=_iso_de(_t0 - 600000), editado=_iso_de(_t0 + 3600000), menciones={})
+            lv = E.llaves_de_veredictos([_fv(i * 10, t) for i, t in enumerate(filas_v)])
+            mot = []
+            return (llave_de_veredictos_para({'llaves': [hv], 'plantel': plantel(org, {})}, lv, motivo=mot),
+                    mot, lv[0] if lv else None, {'llaves': [hv], 'plantel': plantel(org, {})}, lv)
+        # 🔴 #556 «la palera del edi» (FFA, 01/11/2026): a la de #votaciones le faltan el octavo de seis y dos cuartos
+        _o556 = ('# la palera del edi\n`[ OCTAVOS ]`\n⌞praiseriza⌝ 🆚 ⌞Millonari-O⌝ 🆚 ⌞Calíz⌝ 🆚 ⌞snow⌝\n'
+                 '⌞lrs⌝ 🆚 ⌞lisen⌝ 🆚 ⌞makmah⌝ 🆚 ⌞Monet⌝ 🆚 ⌞Kravitz⌝ 🆚 ⌞geoka⌝\n'
+                 '⌞Lizen⌝ 🆚 ⌞BLITZ⌝ 🆚 ⌞mr still ballin⌝\n⌞okam⌝ 🆚 ⌞nc⌝ 🆚 ⌞yinn⌝ 🆚 ⌞erian⌝\n'
+                 '`[ CUARTOS ]`\n⌞BLITZ⌝ 🆚 ⌞praiseriza⌝\n⌞makmah⌝ 🆚 ⌞nc⌝\n⌞mr still ballin⌝ 🆚 ⌞snow⌝\n'
+                 '⌞geoka⌝ 🆚 ⌞erian⌝\n`[ SEMIFINALES ]`\n⌞BLITZ⌝ 🆚 ⌞makmah⌝\n⌞mr still ballin⌝ 🆚 ⌞geoka⌝\n'
+                 '`[ FINAL ]`\n⌞makmah⌝ 🆚 ⌞mr still ballin⌝\nCAMPEÓN: mr still ballin')
+        _v556 = ['# [ OCTAVOS ]', '⌞MR STILL BALIN⌝ 🆚 ⌞BLITZ⌝ 🆚 ⌞LISEN⌝',
+                 '⌞PRAISERIZAS⌝ 🆚 ⌞MILLONARIO⌝ 🆚 ⌞CALIZ⌝ 🆚 ⌞SNOW⌝', 'SNOW',
+                 '⌞okam⌝ 🆚 ⌞nc⌝ 🆚 ⌞yinn⌝ 🆚 ⌞erian⌝', 'erian', '# [ CUARTOS ]', '⌞makmah⌝ 🆚 ⌞nc⌝', 'makmah',
+                 '⌞geoka⌝ 🆚 ⌞erian⌝', 'geoka', '# [ SEMIFINALES ]', '⌞BLITZ⌝ 🆚 ⌞makmah⌝',
+                 '⌞GEOKA⌝ 🆚 ⌞mr still ballin⌝', '# [ FINAL ]', '⌞MR STILL BALLIN⌝ 🆚 ⌞MAKMAH⌝', 'MR STILL BALLIN']
+        _r556 = _par(_o556, _v556)
+        # 🔴 #564 «Rayos y Centellas» (URBF, 03/11/2026): a la de #veredictos le falta la triple de Lizeninn
+        _o564 = ('# Rayos y Centellas\n`[ CUARTOS ]`\n⌞O.E.P⌝ 🆚 ⌞Makmah⌝\n⌞Agus⌝ 🆚 ⌞Sebita⌝\n'
+                 '⌞Familiafortunayexito⌝ 🆚 ⌞Lvel⌝\n⌞Miniboy⌝ 🆚 ⌞Dominik el disonantico⌝ 🆚 ⌞Lizeninn⌝\n'
+                 '`[ SEMIFINALES ]`\n⌞Makmah⌝ 🆚 ⌞Sebita⌝\n⌞Familiafortunayexito⌝ 🆚 ⌞Lizeninn⌝\n'
+                 '`[ FINAL ]`\n⌞Makmah⌝ 🆚 ⌞Lizeninn⌝\nCAMPEÓN: Makmah')
+        _v564 = ['# [ CUARTOS ]', '⌞O.E.P⌝ 🆚 ⌞MAKMAH⌝', 'MAKMAH', '⌞AGUS⌝ 🆚 ⌞SEBITA⌝', 'SEBITA',
+                 '⌞FAMILIAFORTUNAYEXITO⌝ 🆚 ⌞LVEL⌝', 'FAMILIAFORTUNAYEXITO', '# [ CUARTOS ]', '# [ SEMIFINALES ]',
+                 '⌞MAKMAH⌝ 🆚 ⌞SEBITA⌝', 'MAKMAH', '⌞FAMILIAFORTUNAYEXITO⌝ 🆚 ⌞LIZENINN⌝', 'LIZENINN',
+                 '# [ FINAL ]', '⌞MAKMAH⌝ 🆚 ⌞LIZENINN⌝', 'MAKMAH']
+        _r564 = _par(_o564, _v564)
+        # ✅ #632 RANKED 2 (FDS, 13/11/2026), como lo aprobó Dlx el 16/11 (5.65): la ① no se jugó —Izaya no se
+        # presentó— y «REPLICA : RAIZER» es la réplica, no la cuarta batalla
+        _o632 = ('# RANKED 2\n`[ CUARTOS ]`\n⌞Izaya⌝ 🆚 ⌞MCAREPA⌝\n⌞tomyhilfiger1312⌝ 🆚 ⌞CrisZJ⌝\n'
+                 '⌞Artezzy⌝ 🆚 ⌞Araya⌝\n⌞4\'C⌝ 🆚 ⌞Raizer⌝ 🆚 ⌞Dios⌝\n`[ SEMIFINALES ]`\n'
+                 '⌞MCAREPA⌝ 🆚 ⌞tomyhilfiger1312⌝\n⌞Artezzy⌝ 🆚 ⌞Dios⌝\n`[ FINAL ]`\n⌞tomyhilfiger1312⌝ 🆚 ⌞Dios⌝\n'
+                 'CAMPEÓN: Dios')
+        _v632 = ['# [ CUARTOS ]', '⌞RAIZER⌝ 🆚 ⌞DIOS⌝ 🆚 ⌞4´C⌝', '⌞REPLICA : RAIZER⌝ 🆚 ⌞DIOS⌝', 'DIOS',
+                 '⌞CRAKERO⌝ 🆚 ⌞CRISZJ⌝', 'CRAKERO', '⌞SORAYA⌝ 🆚 ⌞ARTEZZY⌝', 'ARTEZZY', '# [ SEMIFINALES ]',
+                 '⌞MC AREPA⌝ 🆚 ⌞CRAKERO⌝', 'CRAKERO', '⌞ARTEZZY⌝ 🆚 ⌞DIOS⌝', 'DIOS', '# [ FINAL ]',
+                 '⌞DIOS⌝ 🆚 ⌞CRAKERO⌝', 'DIOS']
+        _r632 = _par(_o632, _v632)
+        # ⚖️ y la que dice OTRA cosa: le falta una de tres que se jugó y trae un tercer puesto que el organizador no
+        _odos = ('# DOS\n`[ CUARTOS ]`\n⌞Anita⌝ 🆚 ⌞Beto⌝\n⌞Caro⌝ 🆚 ⌞Dani⌝\n⌞Evaristo⌝ 🆚 ⌞Fito⌝\n'
+                 '⌞Gabo⌝ 🆚 ⌞Hugo⌝ 🆚 ⌞Ines⌝\n`[ SEMIFINALES ]`\n⌞Anita⌝ 🆚 ⌞Caro⌝\n⌞Evaristo⌝ 🆚 ⌞Gabo⌝\n'
+                 '`[ FINAL ]`\n⌞Anita⌝ 🆚 ⌞Evaristo⌝\nCAMPEÓN: Anita')
+        _vdos = ['# [ CUARTOS ]', '⌞Anita⌝ 🆚 ⌞Beto⌝', 'Anita', '⌞Caro⌝ 🆚 ⌞Dani⌝', 'Caro', '⌞Evaristo⌝ 🆚 ⌞Fito⌝',
+                 'Evaristo', '# [ SEMIFINALES ]', '⌞Anita⌝ 🆚 ⌞Caro⌝', 'Anita', '⌞Evaristo⌝ 🆚 ⌞Gabo⌝', 'Evaristo',
+                 '# [ TERCER LUGAR ]', '⌞Caro⌝ 🆚 ⌞Gabo⌝', 'Caro', '# [ FINAL ]', '⌞Anita⌝ 🆚 ⌞Evaristo⌝', 'Anita']
+        _rdos = _par(_odos, _vdos)
+        # ⚠️ y la réplica no completa el 75 % de la 1.ª ronda: dos cuartos y una réplica no son tres de cuatro
+        _orep = ('# REP\n`[ CUARTOS ]`\n⌞Anita⌝ 🆚 ⌞Beto⌝\n⌞Caro⌝ 🆚 ⌞Dani⌝\n⌞Evaristo⌝ 🆚 ⌞Fito⌝\n⌞Gabo⌝ 🆚 ⌞Hugo⌝\n'
+                 '`[ SEMIFINALES ]`\n⌞Anita⌝ 🆚 ⌞Caro⌝\n⌞Evaristo⌝ 🆚 ⌞Gabo⌝\n`[ FINAL ]`\n⌞Anita⌝ 🆚 ⌞Evaristo⌝\n'
+                 'CAMPEÓN: Anita')
+        _rrep = _par(_orep, ['# [ CUARTOS ]', '⌞Anita⌝ 🆚 ⌞Beto⌝', '⌞REPLICA : Anita⌝ 🆚 ⌞Beto⌝', 'Anita',
+                             '⌞Caro⌝ 🆚 ⌞Dani⌝', 'Caro', '# [ SEMIFINALES ]', '⌞Anita⌝ 🆚 ⌞Caro⌝', 'Anita',
+                             '⌞Evaristo⌝ 🆚 ⌞Gabo⌝', 'Evaristo', '# [ FINAL ]', '⌞Anita⌝ 🆚 ⌞Evaristo⌝', 'Anita'])
+        # ⚠️ y la réplica tampoco es una batalla DE MÁS al emparejar (20/11/2026): a ésta le falta la de tres de los
+        # cuartos, que se jugó, y trae una réplica de la de Anita. Recortada y no «dos»: si la réplica contara, sobraría
+        # una batalla y el evento entero esperaría a Dlx
+        _rrp = _par(_odos, ['# [ CUARTOS ]', '⌞Anita⌝ 🆚 ⌞Beto⌝', '⌞REPLICA : Anita⌝ 🆚 ⌞Beto⌝', 'Anita',
+                            '⌞Caro⌝ 🆚 ⌞Dani⌝', 'Caro', '⌞Evaristo⌝ 🆚 ⌞Fito⌝', 'Evaristo', '# [ SEMIFINALES ]',
+                            '⌞Anita⌝ 🆚 ⌞Caro⌝', 'Anita', '⌞Evaristo⌝ 🆚 ⌞Gabo⌝', 'Evaristo', '# [ FINAL ]',
+                            '⌞Anita⌝ 🆚 ⌞Evaristo⌝', 'Anita'])
+        _eldos = (llave_de_veredictos_para(_rdos[3], _rdos[4], elegida='veredictos'),
+                  llave_de_veredictos_para(_rdos[3], _rdos[4], motivo=[], elegida='organizador'),
+                  llave_de_veredictos_para(_rdos[3], _rdos[4], elegida=lambda: 'veredictos'))
+        # 🔑 «ronda siguiente» con los nombres ya anotados (#556: «MR STILL BALIN» en el octavo y «mr still ballin» en
+        # la semi): con la inscripción pasan los dos del de tres; sin ella, BLITZ solo (la prueba mide algo). La de
+        # cuatro con voto no se toca: erian ganó y nc es revivido
+        _vrs = E.llaves_de_veredictos([_fv(i * 10, t) for i, t in enumerate(_v556)])[0]
+        _ins = ['mr still ballin 🇳🇴', 'BLITZ 🇮🇱', 'erian', 'nc', 'makmah', 'geoka']
+        # 🪪 sin el AKA que llegó el 26/11 («MR STILL BALIN» -> Over, del ciclo): con él, el nombre del octavo ya es alguien,
+        # la canonización no lo toca (regla 2) y la prueba no mide la regla. Los dos son Over para el motor igual
+        _ep556 = E._PERSONAS[0]
+        E._PERSONAS[0] = set(E._personas()) - {'mrstillbalin'}
+        try:
+            _hrs = hallazgo_de_veredicto(_vrs, _hv0, conocidos=_ins)
+        finally:
+            E._PERSONAS[0] = _ep556
+        _hrs0 = hallazgo_de_veredicto(_vrs, _hv0)
+        _oct = lambda hh, x: next((b for b in hh['res'] if b[0] == 'OCTAVOS' and x in b[1]), None)   # noqa: E731
         # 🔑 un nombre de dos letras vale sólo si Dlx dijo de quién es: «za» es Provenza (`_cortos_a_mano()`)
         _PERS[0] = ({'za': {'id:5'}, 'provenzal': {'id:5'}, 'zz': {'id:6'}}, {'id:5', 'id:6'})
         _CORTOS[0] = {'za'}
@@ -4550,6 +7338,56 @@ def _self_check():
         _CORTOS[0] = None
         _PERS_SV.clear()
         _PERS_SV.update(_sv_antes)
+    # 🔤 UN TIPEO DE SU PROPIO NOMBRE (la auditoría de los lectores, punto 30, 19/11/2026): @fobosrap17 se anotó «PHOBOS
+    # 🇲🇽» el 11 y el 13/11 y «Phobia 🇲🇽» el 10/11 en FFA, y la cuenta de DARK ANGEL «Infected🇨🇴» en FFA y LKR y
+    # «Incfected🇨🇴» en DDS. Las inscripciones y las cuentas son las de verdad; el resguardo, el de `decidir`.
+    # ⚠️ LOS SERVIDORES ESTÁN JUNTADOS A PROPÓSITO (revisión del punto 30, 20/11/2026): acá van todas en FFA para que la
+    # grafía nueva tenga con qué jugar. En los datos de verdad, por servidor, la regla de siempre ya le daba «infected» a
+    # esa cuenta en FFA, ACAD, DDF y LKR, y `personas()` no se la da porque choca con Infecte por AKAs
+    import decidir as _D30
+    _i30 = [{'servidor': 'FFA', 'texto': 'PHOBOS 🇲🇽', 'discord_id': '721593404726968451'},
+            {'servidor': 'FFA', 'texto': 'PHOBOS 🇲🇽', 'discord_id': '721593404726968451'},
+            {'servidor': 'FFA', 'texto': 'Phobia 🇲🇽', 'discord_id': '721593404726968451'},
+            {'servidor': 'FFA', 'texto': 'Infected🇨🇴', 'discord_id': '1451400270264274944'},
+            {'servidor': 'FFA', 'texto': 'Infected🇨🇴', 'discord_id': '1451400270264274944'},
+            {'servidor': 'FFA', 'texto': 'Incfected🇨🇴', 'discord_id': '1451400270264274944'},
+            {'servidor': 'FFA', 'texto': 'Player 🇻🇪', 'discord_id': '7'}, {'servidor': 'FFA', 'texto': 'Steven', 'discord_id': '7'}]
+    _r30 = (_D30.duenos_de([{'raw': 'Infecte', 'discord_id': '1174409397397631030'}], {'Infected': 'Infecte'},
+                           norm_=E.norm), {}, {})
+    _s30, _b30 = inscripciones_solas_de(_i30, 'FFA', _D30, _r30)
+    _s30b, _b30b = inscripciones_solas_de(_i30, 'FFA', _D30, ({}, {}, {}))
+    # 🔤 Y LO QUE LLEGA POR EL RESGUARDO (revisión del punto 30, 20/11/2026): la de MAT MC se anota «Mato 🇧🇴» y «Matito
+    # 🇧🇴» en FDS, y en el historial OTRA cuenta (702969188121313352) se anotó «Matito»; la otra cuenta de Shadow, que
+    # escribe su nombre, no es «otra» (`hermanas`); y la de Soulb, «Ojitos/ojos melancólicos 🇨🇱» en CH, anota en FFA a
+    # Abel y Animus: por servidor parecía una grafía, con todos los servidores —como `decidir`— no lo es
+    _i30m = [{'servidor': 'FDS', 'texto': 'Mato 🇧🇴', 'discord_id': '1555731451180482560'},
+             {'servidor': 'FDS', 'texto': 'Matito 🇧🇴', 'discord_id': '1555731451180482560'}]
+    _s30m = inscripciones_solas_de(_i30m, 'FDS', _D30, ({}, {'matito': {'702969188121313352'}}, {}))[0]
+    _s30m0 = inscripciones_solas_de(_i30m, 'FDS', _D30, ({}, {}, {}))[0]
+    _i30h = [{'servidor': 'LKR', 'texto': 'Shadoww', 'discord_id': '1548906948307451906'},
+             {'servidor': 'LKR', 'texto': 'Shadow', 'discord_id': '1548906948307451906'},
+             {'servidor': 'LKR', 'texto': 'Shadou', 'discord_id': '1548906948307451906'}]
+    _s30h = inscripciones_solas_de(_i30h, 'LKR', _D30, ({}, {'shadou': {'1461433944237936829'}},
+                                                        {'1548906948307451906': {'1461433944237936829'}}))[0]
+    _s30h0 = inscripciones_solas_de(_i30h, 'LKR', _D30, ({}, {'shadou': {'1461433944237936829'}}, {}))[0]
+    _i30s = [{'servidor': 'CH', 'texto': 'Ojitos melancólicos 🇨🇱', 'discord_id': '645308964141137952'},
+             {'servidor': 'CH', 'texto': 'ojos melancólicos 🇨🇱', 'discord_id': '645308964141137952'}]
+    _s30s0 = inscripciones_solas_de(_i30s, 'CH', _D30, ({}, {}, {}))[0]
+    _s30s = inscripciones_solas_de(_i30s + [{'servidor': 'FFA', 'texto': 'Abel 🇦🇷', 'discord_id': '645308964141137952'},
+                                            {'servidor': 'FFA', 'texto': 'Animus 🇨🇱', 'discord_id': '645308964141137952'}],
+                                   'CH', _D30, ({}, {}, {}))[0]
+    _pers30 = (_PERS[0], dict(_PERS_SV), dict(_PERS_SV_B))
+    _PERS[0] = ({}, set())
+    _PERS_SV['FFA'], _PERS_SV_B['FFA'] = _s30, _b30
+    try:
+        _q30 = personas('FFA')
+        _q30 = (_q30('PHOBOS 🇲🇽'), _q30('Phobia'), _q30('PHOBOS 🇵🇪'))
+    finally:
+        _PERS[0] = _pers30[0]
+        _PERS_SV.clear()
+        _PERS_SV.update(_pers30[1])
+        _PERS_SV_B.clear()
+        _PERS_SV_B.update(_pers30[2])
     # las llaves de broma: A publicó en la pre-temporada, B una que se cargó
     # (su mensaje está en los links) y C una que nunca se cargó
     _hb = [{'autor_id': 'A1', 'autor': 'viejo', 'cuando': '2026-09-10T02:00:00+00:00', 'msg_id': '11'},
@@ -4595,6 +7433,136 @@ def _self_check():
           'ladoB': 'Six', 'ganador': 'Ed, Edd y Eddy 🇻🇪', 'notas': ''}],
         ['# FINAL\n[Ed, Edd y Eddy🇻🇪] 🆚 [Six]\n'], cuando=_cu, inscripciones=[],
         decidir=lambda ev, sv, fe, n: ['Provenza', 'Tam', 'Tenor'] if E.norm(n) == 'ededdyeddy' else None)
+    # 🏆 #512 (FREESTYLE FOR ALL ESPECIAL 1800 2v2, FFA, 24/10/2026): el campeón «EL TERROR DE TU WA 🇦🇷» se había
+    # anotado 45 minutos antes desde la cuenta de BNA, y «LOS LAPICES DEL EXAMEN CHUNIN» como «(geoka+nc)» con NC
+    # jugando además con Lukas. Las dos inscripciones tal cual (`datos/anuncios.json`) y la primera ronda de la llave
+    _i512 = [{'servidor': 'FFA', 'texto': '(El terror de tu waa) bna🇦🇫 + neo🇦🇫',
+              'cuando': '2026-10-25T00:03:28'},
+             {'servidor': 'FFA', 'texto': 'los lapices del examen chunin(geoka+nc🇰🇷🇰🇷)',
+              'cuando': '2026-10-25T00:02:23'}]
+    _t512 = ('# OCTAVOS\n[MATUK 🇦🇷 + Six] VS [Makmah + Paria]\n[EL TERROR DE TU WA 🇦🇷] VS [Jeisy + Apolo]\n'
+             '[Zack🇺🇸 + Cody🇺🇸] VS [Teito + NILS]\n[NXUZ + BENJI 🇵🇪] VS [LOS LAPICES DEL EXAMEN CHUNIN 🇦🇷]\n'
+             '[Marto AR + Guess] VS [Lizeninn + Molusco]\n[PichulaMc + Bull12r] VS [LRS + AKKAMARU 🇪🇸]\n'
+             '[NC + Lukas] VS [BastyRetro + GGWAN]\n[Colo el rojito + Dynoco] VS [Artezzy + Soneto]\n'
+             '# FINAL\n[EL TERROR DE TU WA 🇦🇷] VS [Six + MATUK 🇦🇷]\n')
+
+    _b512 = ({'ronda': 'octavos', 'ladoA': 'NXUZ + BENJI 🇵🇪', 'ladoB': 'LOS LAPICES DEL EXAMEN CHUNIN 🇦🇷',
+              'ganador': 'NXUZ + BENJI 🇵🇪'},
+             {'ronda': 'final', 'ladoA': 'EL TERROR DE TU WA 🇦🇷', 'ladoB': 'Six + MATUK 🇦🇷',
+              'ganador': 'EL TERROR DE TU WA 🇦🇷'})
+
+    def _f512():
+        return [dict(evento='FREESTYLE FOR ALL ESPECIAL 1800 2v2', servidor='FFA', fecha='24/10', notas='', **x)
+                for x in _b512]
+    _cu512 = '2026-10-25T00:48:12+00:00'
+    _e512, _e512_i = marcar_equipos(_f512(), [_t512], cuando=_cu512, inscripciones=_i512, decidir=_nada)
+    # y lo que el parecido NO junta: otro número es otro equipo, y dos parecidos con gente distinta no se eligen
+    _i_num = integrantes_inscritos('LOS PIBES 1', 'FFA', inscripciones=[
+        {'servidor': 'FFA', 'texto': 'LOS PIBES 2 (ANA+BETO)'}])
+    _i_dos = integrantes_inscritos('EL TERROR DE TU WA', 'FFA', inscripciones=[
+        {'servidor': 'FFA', 'texto': '(El terror de tu waa) bna + neo'},
+        {'servidor': 'FFA', 'texto': 'El terror de tu wah (Six + Matuk)'}])
+    # «(Nxuz + tayo)🇵🇪» (DDS, 22/10/2026) es una pareja anotada, no un equipo con nombre: no nombra a nadie afuera
+    _i_nx = integrantes_inscritos('Nxuz + tayo', 'DDS', inscripciones=[{'servidor': 'DDS', 'texto': '(Nxuz + tayo)🇵🇪'}])
+    # ➖ LA PAREJA ESCRITA CON GUION (19/11/2026). #492 (LA ISLA DE OKINAWA V.2, FFA, 19/10): «223🇦🇹-LIBERIA🇦🇪» —«223»
+    # es Six en FFA (`por_servidor`)— perdió la semi con Andres + Tam y quedaba «Sin integrantes». La llave, rehecha con
+    # las batallas de `datos/llaves_t1.json` (el texto ya no está en la lectura guardada).
+    # 🔀 JUNTADO CON MAIN EL 01/12/2026: desde «PANCHOK-DLX-MAURO» (a604e6332) la LECTURA ya parte el guion de una ronda
+    # de equipos (`escuchar._equipos_con_guiones()`), así que la fila llega «223🇦🇹 + LIBERIA🇦🇪» y no como un equipo con
+    # nombre. Manda esa regla, que es la más nueva y la medida: `integrantes_por_guion()` queda de respaldo para el
+    # equipo con nombre que la lectura deja entero. Las filas de estos casos son las que lee hoy `rondas_de()`
+    _t492 = ('# CUARTOS\n[Snow + Velatz] VS [Luz + Dyzz] VS [Makmah + Molusco]\n'
+             '[Andres + Tam] VS [Millonari-O + Zaik 🇪🇸] VS [DarnBless + Under] VS [Tenor + Provenza]\n'
+             '[223🇦🇹-LIBERIA🇦🇪] VS [Drexx + Adriagner] VS [PichulaMc + Delux] VS [Calíz + VALLES-T]\n'
+             '# SEMIFINALES\n[Snow + PichulaMc] VS [NC + Snake]\n[Andres + Tam] VS [223🇦🇹-LIBERIA🇦🇪]\n'
+             '# FINAL\n[Snow + PichulaMc] VS [Andres + Tam]\n')
+
+    def _semi492(t):
+        return [r for r in E.rondas_de(t) if r[0] == 'SEMIFINALES'][0][1][1][1]
+
+    def _f492(t=_t492):
+        return [{'evento': 'LA ISLA DE OKINAWA V.2', 'servidor': 'FFA', 'fecha': '19/10', 'ronda': 'semifinales',
+                 'ladoA': 'Andres + Tam', 'ladoB': _semi492(t), 'ganador': 'Andres + Tam', 'notas': ''}]
+    _e492, _e492_i = marcar_equipos(_f492(), [_t492], cuando='2026-10-19T23:00:00+00:00', inscripciones=[],
+                                    decidir=_nada)
+    _e492 = otro_en_servidor(_e492, 'FFA')
+    # … y aunque Liberia juegue además en otro lado de la llave, o la pareja sea de TRES en un 2v2, la lectura la parte
+    # igual: es la regla de main (cada pieza un nombre y la ronda de equipos), y la que se queda
+    _t492o = _t492.replace('[Luz + Dyzz]', '[Liberia + Dyzz]')
+    _t492t = _t492.replace('223🇦🇹-LIBERIA🇦🇪', 'Liberia-Konan-Axinu')
+    # 🔀 y lo que entra DESPUÉS del último `otro_en_servidor()` —la final marcada en la llave o la de ✅ Decidir, y una
+    # batalla de «nadie siguió»— con sus equipos marcados y los nombres de ESE servidor (`lo_sumado_con_equipos()`,
+    # 20/11/2026): una final de FFA decidida a mano, «223🇦🇹-LIBERIA🇦🇪» contra «Snow + PichulaMc», tiene que cobrarla
+    # Six y no un «223🇦🇹» que no es nadie
+    _b_g = {'evento': 'PRUEBA GUION', 'servidor': 'FFA', 'fecha': '19/10', 'participantes': 16}
+    _lei_g = [dict(_b_g, ronda='semifinales', ladoA='Snow + PichulaMc', ladoB='NC + Snake', ganador='Snow + PichulaMc',
+                   notas='')]
+    _p_g = _semi492(_t492)
+    _sum_g = [dict(_b_g, ronda='final', ladoA=_p_g, ladoB='Snow + PichulaMc', ganador=_p_g,
+                   notas='final: ✅ Decidir'),
+              dict(_b_g, ronda='semifinales', ladoA=_p_g, ladoB='Andres + Tam', ganador='',
+                   notas='cobra: %s; cobra: Andres + Tam; nadie siguió: ✅ Decidir' % _p_g)]
+    _inf_g = []
+    _s_g = lo_sumado_con_equipos([dict(f) for f in _lei_g + _sum_g], len(_lei_g), [_t492], '2026-10-19T23:00:00+00:00',
+                                 _inf_g, sv='FFA', inscripciones=[], decidir=_nada)
+    _s_g0 = lo_sumado_con_equipos([dict(f) for f in _lei_g], len(_lei_g), [_t492], '2026-10-19T23:00:00+00:00', [],
+                                  sv='FFA', inscripciones=[], decidir=_nada)
+    # 🥈 #621 (2v2 1, FDS, 25/09): la semi sin final (R26) entra DESPUÉS de marcar lo leído, con el lado de la llave
+    _t621 = ('SEMIFINALES | 4x4 - 8x8 libre\n'
+             '① [ Cinexfilo 🇻🇪 + Mato 🇵🇪  ] vs [ Habraham 🇭🇳 + raizer 🇵🇪  ]\n'
+             '② [ Vilca 🇵🇪 + Artezzy 🇵🇪  ] vs [ last  🏳️‍⚧️ - Leyenda x5 🇦🇷:   ]\n'
+             'TERCER LUGAR | 4x4\n1    [ Cinexfilo 🇻🇪 + Mato 🇵🇪 ] vs [ Vilca 🇵🇪 + Artezzy 🇵🇪 ]\n')
+    _l621 = 'last 🏳️‍⚧️ - Leyenda x5 🇦🇷:'
+    _b621 = {'evento': '2v2 1', 'servidor': 'FDS', 'fecha': '25/09', 'participantes': 9}
+
+    def _r621(t):
+        f, _d, _ok = con_campeon([dict(_b621, ronda='semifinales', ladoA='Habraham 🇭🇳 + raizer 🇵🇪',
+                                       ladoB='Cinexfilo 🇻🇪 + Mato 🇵🇪', ganador='Habraham 🇭🇳 + raizer 🇵🇪', notas='')],
+                                 [('2v2 1', 'SEMIFINALES', 'x', 'x', ['Vilca 🇵🇪 + Artezzy 🇵🇪', t])],
+                                 {'ganador': '(sin campeón)', 'sin_final': True, 'ronda': 'semifinal',
+                                  'batallas': [['Vilca 🇵🇪 + Artezzy 🇵🇪', t]]}, _b621)
+        inf, tx, cu = [], [_t621.replace('last  🏳️‍⚧️ - Leyenda x5 🇦🇷:', t)], '2026-09-26T01:25:16+00:00'
+        f = equipos_de_lo_decidido(f, tx, cu, inf, inscripciones=[], decidir=_nada)
+        # y otra vez, como corre en el ciclo (lo leído y lo decidido): no cambia nada ni se anota dos veces
+        f2 = equipos_de_lo_decidido([dict(x) for x in f], tx, cu, inf, inscripciones=[], decidir=_nada)
+        return f, inf, f2 == f
+    # la pareja como la lee hoy `rondas_de()` (la regla de main: ver arriba, #492)
+    _l621m = [r for r in E.rondas_de(_t621) if r[0] == 'SEMIFINALES'][0][1][1][1]
+    _e621, _e621_i, _e621_igual = _r621(_l621m)
+    _e621s, _e621s_i, _e621s_igual = _r621('TEAM VENECIA')
+    # 🔑 la inscripción y la llave nombran a la misma persona de dos formas («Hinjkybesuk» es BNA: Dlx, 12/10/2026, y
+    # así se anotó en #449): la inscripción dice «BNA + Rudo» y la llave pone a «HINJKYBESUK» en otro lado. Se tiene que
+    # seguir viendo: por persona, no por cómo quedó escrito
+    _e_aka, _e_aka_i = marcar_equipos(_feq(), [_teq.replace('[SNOW + NC]', '[HINJKYBESUK + NC]')], cuando=_cu,
+                                      decidir=_nada, inscripciones=[
+                                          {'servidor': 'FFA', 'texto': 'TEAM VENECIA: BNA + Rudo',
+                                           'cuando': '2026-09-28T23:00:00'}])
+    # 🔴 GUARDIA (20/11/2026): los integrantes de una inscripción van COMO LOS ESCRIBIERON, y las dos reglas de Dlx que
+    # leen el nombre así —`otro_en_servidor()` (03/10) y `por_bandera()` (12/11)— los siguen encontrando. Con la
+    # cadena entera, como en el ciclo: en FFA «CARLOS🇪🇨» es Carlosss, y en DDF «AGUSTIN» es EIDP. Pasarlos antes a su
+    # nombre de la Lista los dejaba en Carlos 🇲🇽 y en Agus
+    def _guardia(sv, insc):
+        _t = ('# CUARTOS\n[LOS PROBADOS] VS [Ana + Beto]\n[Caro + Dani] VS [Eze + Fer]\n'
+              '# FINAL\n[LOS PROBADOS] VS [Caro + Dani]\n')
+        _f = [{'evento': 'PRUEBA GUARDIA', 'servidor': sv, 'fecha': '01/11', 'ronda': 'final', 'ladoA': 'LOS PROBADOS',
+               'ladoB': 'Caro + Dani', 'ganador': 'LOS PROBADOS', 'notas': ''}]
+        _f, _ = marcar_equipos(_f, [_t], cuando='2026-11-02T01:00:00+00:00', decidir=_nada, inscripciones=[
+            {'servidor': sv, 'texto': insc, 'cuando': '2026-11-02T00:10:00'}])
+        return por_bandera(otro_en_evento(otro_en_servidor(_f, sv)))[0]['ganador']
+    _g_ffa = _guardia('FFA', 'LOS PROBADOS (CARLOS🇪🇨 + Tito)')
+    _g_ddf = _guardia('DDF', 'LOS PROBADOS (AGUSTIN + Tito)')
+    # 👯 y el parecido no le da a un equipo la inscripción de OTRO equipo de la misma llave: «LOS INVENCIBLES» se anotó
+    # como Juan + Pedro y «LAS INVENCIBLES» no tiene inscripción (se parecen 0,929)
+    _tin = ('# CUARTOS\n[LOS INVENCIBLES] VS [Ana + Beto]\n[LAS INVENCIBLES] VS [Caro + Dani]\n'
+            '[Gus + Hugo] VS [Ines + Juli]\n[Kiko + Leo] VS [Mia + Nico]\n'
+            '# FINAL\n[LOS INVENCIBLES] VS [LAS INVENCIBLES]\n')
+    _e_inv, _e_inv_i = marcar_equipos(
+        [{'evento': 'PRUEBA INV', 'servidor': 'FFA', 'fecha': '01/11', 'ronda': 'final', 'ladoA': 'LOS INVENCIBLES',
+          'ladoB': 'LAS INVENCIBLES', 'ganador': 'LOS INVENCIBLES', 'notas': ''}],
+        [_tin], cuando='2026-11-02T01:00:00+00:00', decidir=_nada,
+        inscripciones=[{'servidor': 'FFA', 'texto': 'LOS INVENCIBLES (Juan + Pedro)', 'cuando': '2026-11-02T00:10:00'}])
+    # ✂️ y un nombre corto sólo vale igual: «DUO (A+B)» no es la inscripción de «DUOS» (se parecen 0,857)
+    _i_duo = integrantes_inscritos('DUOS', 'FFA', inscripciones=[{'servidor': 'FFA', 'texto': 'DUO (Ana+Beto)'}])
     _pv = E._PERSONAS[0]
     E._PERSONAS[0] = {'teamvenecia'}            # como si fuera alguien del padrón
     try:
@@ -4628,6 +7596,30 @@ def _self_check():
     _fo_cob = otro_en_servidor([{'ladoA': 'Sin límites 🇵🇪', 'ladoB': 'Yo mc 🇨🇱', 'ganador': '',
                                  'notas': 'cobra: Sin límites 🇵🇪; cobra: Yo mc 🇨🇱; nadie siguió: ✅ Decidir'}],
                                'FFA', mapa={'FFA': {'yomc': 'Cronox'}})
+    # 🔴 las notas que nombran a una persona siguen al lado (auditoría del 19/11/2026), con los casos reales: ver
+    # `NOTA_CON_NOMBRE`. #629 (ACAD, 13/11) «Revivido: Damián 🇵🇪» es Dominick, #486 (DDF, 18/10) «Drafteado: CARLOS🇪🇨»
+    # es Carlosss, #529 (FDS, 26/10) «Walk-in 1: Sosa» y «Luck» son .SosaATR y Lucky, y «Sin integrantes:» queda igual
+    _nn_acad = otro_en_servidor([{'ladoA': 'Monet, Leyenda', 'ladoB': 'Damián 🇵🇪', 'ganador': 'Monet, Leyenda',
+                                  'notas': 'triple (4 bandas, pasan 2); también pasa: Leyenda.X5 🇦🇷; Revivido: Damián 🇵🇪'}],
+                                'ACAD', mapa={'ACAD': {'damian': 'Dominick'}})
+    _nn_ddf = otro_en_servidor([{'ladoA': 'Mosquitrap 🦟, Adriagner', 'ladoB': 'CARLOS🇪🇨, Keider',
+                                 'ganador': 'Mosquitrap 🦟, Adriagner', 'notas': 'Drafteado: CARLOS🇪🇨'}],
+                               'DDF', mapa={'DDF': {'carlos': 'Carlosss'}})
+    _nn_fds = otro_en_servidor([{'ladoA': 'sosa🇺🇾', 'ladoB': 'Vilca 🇵🇪', 'ganador': 'sosa🇺🇾',
+                                 'notas': 'Walk-in 1: Sosa; Walk-in 1: Vilca🇵🇪'},
+                                {'ladoA': 'okam🇨🇷', 'ladoB': 'Luck 🇵🇾', 'ganador': 'okam🇨🇷',
+                                 'notas': 'triple (3 bandas); Walk-in 1: OKAM🇨🇷; Walk-in 1: Luck 🇵🇾; Pokemon: luck'},
+                                {'ladoA': 'okam🇨🇷 -sosa🇺🇾', 'ladoB': 'Scot', 'ganador': 'okam🇨🇷 -sosa🇺🇾',
+                                 'notas': 'Sin integrantes: okam🇨🇷 -sosa🇺🇾'}],
+                               'FDS', mapa={'FDS': {'sosa': '.SosaATR', 'luck': 'Lucky'}})
+    # … y lo de un evento (#493, FFA, 20/10: «Drafteado: asura 🇯🇵» es AKARK, lo decidió el ciclo con la R21) y la bandera
+    _nn_ev = otro_en_evento([{'evento': 'PANDILLAS', 'servidor': 'FFA', 'fecha': '20/10', 'ronda': 'octavos',
+                              'ladoA': 'AKARK, Desu', 'ladoB': 'asura 🇯🇵', 'ganador': 'AKARK, Desu',
+                              'notas': 'triple (3 bandas, pasan 2); también pasa: DESUU 🇨🇱; Drafteado: asura 🇯🇵'}],
+                            decidir=lambda ev, sv, fe: {'asura': 'AKARK'} if ev == 'PANDILLAS' else {})
+    _nn_pb = por_bandera([{'ladoA': 'CARLOS🇪🇨', 'ladoB': 'X', 'ganador': 'CARLOS🇪🇨', 'notas': 'Revivido: CARLOS🇪🇨'}],
+                         padron={'carlos': ('Carlos', 'mx', '1'), 'carlosss': ('Carlosss', 'ec', '2')},
+                         firmas={('carlos', 'ec'): {'2'}, ('carlos', 'mx'): {'1'}})
     # 📣 lo corregido desde un reporte (13/10/2026): el nombre, sólo en ESE evento; el ganador, aunque la llave diga otro
     _ev464 = [{'evento': 'IDS V.2', 'servidor': 'URBF', 'fecha': '12/10', 'ronda': 'cuartos', 'ladoA': 'Agus 🇦🇷',
                'ladoB': 'Korey', 'ganador': 'Agus 🇦🇷', 'notas': ''},
@@ -4747,6 +7739,26 @@ def _self_check():
         ('y el «cobra: X» de la nota también: en FFA «Yo mc» es Cronox, y quien no cambia queda igual',
          _fo_cob[0]['ladoB'] == 'Cronox'
          and _fo_cob[0]['notas'] == 'cobra: Sin límites 🇵🇪; cobra: Cronox; nadie siguió: ✅ Decidir'),
+        ('y las notas que nombran a una persona siguen al lado: «Revivido: Damián» es Dominick en ACAD (#629), '
+         '«Drafteado: CARLOS🇪🇨» Carlosss en DDF (#486), «Walk-in 1: Sosa / Luck» .SosaATR y Lucky en FDS (#529), '
+         'y «Pokemon:» también; «Sin integrantes:» no, y lo que no está en la regla queda igual',
+         _nn_acad[0]['notas'] == 'triple (4 bandas, pasan 2); también pasa: Leyenda.X5 🇦🇷; Revivido: Dominick'
+         and _nn_ddf[0]['notas'] == 'Drafteado: Carlosss' and _nn_ddf[0]['ladoB'] == 'Carlosss, Keider'
+         and _nn_fds[0]['notas'] == 'Walk-in 1: .SosaATR; Walk-in 1: Vilca🇵🇪'
+         and _nn_fds[1]['notas'] == 'triple (3 bandas); Walk-in 1: OKAM🇨🇷; Walk-in 1: Lucky; Pokemon: Lucky'
+         and _nn_fds[2]['ladoA'] == 'okam🇨🇷 -.SosaATR' and _nn_fds[2]['notas'] == 'Sin integrantes: okam🇨🇷 -sosa🇺🇾'),
+        ('… también lo que se decidió para UN evento («Drafteado: asura 🇯🇵» es AKARK en #493) y lo que dice la bandera',
+         _nn_ev[0]['ladoB'] == 'AKARK'
+         and _nn_ev[0]['notas'] == 'triple (3 bandas, pasan 2); también pasa: DESUU 🇨🇱; Drafteado: AKARK'
+         and _nn_pb[0]['notas'] == 'Revivido: Carlosss'),
+        # ⚠️ «también pasa:» con la ruta del evento al final (« · cuenta nueva, con su anuncio», 20/11/2026, el corte del
+        #    motor en #593): el último que pasa cambia, y la ruta queda como estaba, con su espacio
+        ('y «también pasa:» con « · cuenta nueva, con su anuncio» al final: el último cambia y la ruta queda intacta',
+         otro_en_servidor([{'ladoA': 'A', 'ladoB': 'B', 'ganador': 'A',
+                            'notas': 'triple (4 bandas, pasan 2); también pasa: Yo mc 🇨🇱 · ' + RUTA_CUENTA_NUEVA}],
+                          'FFA', mapa={'FFA': {'yomc': 'Cronox'}})[0]['notas']
+         == 'triple (4 bandas, pasan 2); también pasa: Cronox · ' + RUTA_CUENTA_NUEVA
+         and _nombres_de_fila({'notas': 'también pasa: Okam + GHV / Solo · ' + RUTA_CUENTA_NUEVA})[-1] == 'Solo'),
         ('ganó su octavo y no siguió: con la decisión de Dlx, su batalla dice «cobra: Geoka» y nada más cambia',
          _fc_si[0]['notas'] == 'triple (3 bandas); cobra: Geoka 🇦🇷' and _fc_si[1]['notas'] == ''
          and not any('cobra' in f['notas'] for f in _fc_no)),
@@ -4779,6 +7791,61 @@ def _self_check():
         ('… también en un MULTIVERSE, donde el formato no dice nada, y sin tocar al otro lado (qcyo rapeen 2, #497)',
          _eq_mix[0]['ladoA'] == 'Provenza + Tam + Tenor' and _eq_mix[0]['ganador'] == 'Provenza + Tam + Tenor'
          and _eq_mix[0]['ladoB'] == 'Six' and 'Equipo: Ed, Edd y Eddy' in _eq_mix[0]['notas'] and len(_eq_mix_i) == 1),
+        ('#512 (FFA, 24/10): «(El terror de tu waa) bna🇦🇫 + neo🇦🇫» es la inscripción de «EL TERROR DE TU WA 🇦🇷» —el '
+         'nombre adelante y con un typo—, con los integrantes como los escribieron',
+         integrantes_inscritos('EL TERROR DE TU WA 🇦🇷', 'FFA', _cu512, _i512) == ['bna🇦🇫', 'neo🇦🇫']),
+        ('… y el campeón cobra: la final pasa a bna + neo, también de ganador, y el motor se los paga a BNA y a Neo',
+         [E.norm(x) for x in _e512[1]['ladoA'].split(' + ')] == ['bna', 'neo'] and _e512[1]['ganador'] == _e512[1]['ladoA']
+         and 'Equipo: EL TERROR DE TU WA' in _e512[1]['notas'] and 'Sin integrantes' not in _e512[1]['notas']
+         and [__import__('motor')._resolvedor()[0](x) for x in _e512[1]['ganador'].split(' + ')] == ['BNA', 'Neo']),
+        ('🛡️ guardia: los integrantes de la inscripción llegan a las reglas de Dlx como los escribieron: en FFA '
+         '«CARLOS🇪🇨» es Carlosss (por_bandera) y en DDF «AGUSTIN» es EIDP (por_servidor)',
+         _g_ffa.split(' + ')[0] == 'Carlosss' and _g_ddf.split(' + ')[0] == 'EIDP'),
+        ('el parecido no le da a «LAS INVENCIBLES» la inscripción de «LOS INVENCIBLES», otro equipo de la llave: Juan y '
+         'Pedro cobran una vez',
+         _e_inv[0]['ladoA'] == 'Juan + Pedro' and _e_inv[0]['ladoB'] == 'LAS INVENCIBLES'
+         and 'Sin integrantes: LAS INVENCIBLES' in _e_inv[0]['notas']),
+        ('y un nombre de menos de 6 letras sólo vale igual: «DUO (Ana+Beto)» no es «DUOS»', _i_duo == []),
+        ('… y LOS LAPICES DEL EXAMEN CHUNIN sigue sin integrantes: NC juega además con Lukas',
+         _e512[0]['ladoB'] == 'LOS LAPICES DEL EXAMEN CHUNIN 🇦🇷'
+         and 'Sin integrantes: LOS LAPICES DEL EXAMEN CHUNIN' in _e512[0]['notas']
+         and any('otro lado' in x[5] for x in _e512_i if 'LAPICES' in x[3])),
+        ('el parecido no junta «LOS PIBES 1» con «LOS PIBES 2», ni elige entre dos parecidos con gente distinta, y '
+         '«(Nxuz + tayo)🇵🇪» no es un equipo con nombre',
+         _i_num == [] and _i_dos == [] and _i_nx == []),
+        ('la inscripción dice BNA y la llave pone en otro lado a HINJKYBESUK, su AKA: se sigue viendo, por persona',
+         _e_aka[0]['ladoB'] == 'TEAM VENECIA' and 'otro lado' in _e_aka_i[0][5]),
+        # ➖ la pareja con guion (19/11/2026)
+        ('#492 (FFA, 19/10): la lectura parte «223🇦🇹-LIBERIA🇦🇪» en «223🇦🇹 + LIBERIA🇦🇪» (la regla de main) y «223» es '
+         'Six en FFA: cobran Six y Liberia; `integrantes_por_guion()` la sigue reconociendo, de respaldo',
+         _semi492(_t492) == '223🇦🇹 + LIBERIA🇦🇪' and _e492[0]['ladoB'] == 'Six + LIBERIA🇦🇪'
+         and 'Sin integrantes' not in _e492[0]['notas'] and _e492_i == []
+         and integrantes_por_guion('223🇦🇹-LIBERIA🇦🇪', 'FFA') == ['223🇦🇹', 'LIBERIA🇦🇪']),
+        ('… sólo si TODAS las piezas son alguien: «223» fuera de FFA no es nadie, «YIN - SON 🇺🇸» (#491, ACAD) es una '
+         'persona que dio de alta Dlx, y «Leonar-T» y «VALLES-T» son nombres',
+         integrantes_por_guion('223🇦🇹-LIBERIA🇦🇪', 'ACAD') == [] and integrantes_por_guion('YIN - SON 🇺🇸', 'ACAD') == []
+         and integrantes_por_guion('Leonar-T 🇲🇽') == [] and integrantes_por_guion('VALLES-T') == []
+         and integrantes_por_guion('Liberia - Liberia') == [] and integrantes_por_guion('Liberia -') == []),
+        ('… y la lectura la parte igual si una pieza juega además en otro lado, o si son tres en un 2v2: manda la regla '
+         'de main, que la ronda sea de equipos',
+         _semi492(_t492o) == '223🇦🇹 + LIBERIA🇦🇪' and _semi492(_t492t) == 'Liberia + Konan + Axinu'
+         and integrantes_por_guion('Liberia-Konan-Axinu', 'FFA') == ['Liberia', 'Konan', 'Axinu']),
+        ('🔀 la final y el «nadie siguió» que entran después del último otro_en_servidor: con su equipo y con «223» ya '
+         'Six (FFA), también en el «cobra:»; lo leído no cambia, y sin filas nuevas no se toca nada',
+         'Six' in _s_g[1]['ladoA'].split(' + ') and _s_g[1]['ganador'] == _s_g[1]['ladoA']
+         and '223' not in _s_g[1]['ladoA']
+         and 'Six' in _s_g[2]['ladoA'].split(' + ') and re.search(r'cobra: Six \+ ', _s_g[2]['notas'])
+         and '223' not in _s_g[2]['notas']
+         and _s_g[0] == dict(_lei_g[0]) and _s_g0 == _lei_g),
+        ('#621 (FDS, 25/09): la semi sin final (R26) de «last 🏳️‍⚧️ - Leyenda x5 🇦🇷:» ya no cobra como UNA persona: '
+         'LAST + Leyenda, también en el «cobra:»',
+         ' + ' in _l621m and [f['ladoB'] for f in _e621 if 'Vilca' in f['ladoA']] == [_l621m]
+         and any('cobra: %s;' % _l621m in f['notas'] for f in _e621)
+         and not any('cobra: ' + _l621 in f['notas'] for f in _e621) and _e621_igual),
+        ('… y el equipo que no se sabe quiénes son, «Sin integrantes» también ahí (el motor no le paga), sin anotarlo '
+         'dos veces',
+         any('Sin integrantes: TEAM VENECIA' in f['notas'] and 'cobra: TEAM VENECIA' in f['notas'] for f in _e621s)
+         and [x[4] for x in _e621s_i] == [[]] and _e621s_igual),
         ('el pokemon de la final queda anotado en esa fila',
          len(fin) == 1 and 'Pokemon: Beto' in fin[0]['notas']),
         ('y no se lo cuenta como revivido (§10.3)', 'Revivido' not in notas),
@@ -4848,6 +7915,21 @@ def _self_check():
             'MATICERNA' in f['notas'] for f in fwc)),
         ('pero el que aparece recién en cuartos sigue siendo walk-in',
          [f['notas'] for f in fwc2 if 'Walk-in' in f['notas']] == ['Walk-in 1: ZETA']),
+        ('GG SANGRERAP #6 (FDS, #529): el «PLAY - OFF» es la previa (filtros), así que los seis que entraron directo a '
+         'cuartos no son walk-in',
+         not any('Walk-in' in f['notas'] for f in fw529)
+         and [f['ronda'] for f in fw529][:3] == ['filtros'] * 3
+         and sum(1 for f in fw529 if f['ronda'] == 'cuartos') == 6),
+        ('DUO STYLE 2 VS 2 EDICION 4 (DDS, #602): «MARK Y TOBALSILLO» en cuartos es el equipo de octavos escrito al '
+         'revés, no un walk-in (Mark98 y TOBALSILLO cobran 1.250 y no 625), y ganó su octavo',
+         not any('Walk-in' in f['notas'] for f in fw602)
+         and any(f['ronda'] == 'octavos' and f['ganador'] == 'TOBALSILLO Y MARK' for f in fw602)),
+        ('… también con el nombre ya corregido en las filas («Mark98 Y TOBALSILLO», la segunda pasada de los walk-ins)',
+         any(f['ladoB'] == 'Mark98 Y TOBALSILLO' for f in fw602b) and not any('Walk-in' in f['notas'] for f in fw602b)),
+        ('… y con otra fila de octavos, de ✅ Decidir, escrita con coma («Dios, ICON»): la « y » la dice el texto',
+         any(f['ladoA'] == 'Dios, ICON' for f in fw602c) and not any('Walk-in' in f['notas'] for f in fw602c)),
+        ('… pero en una llave de uno contra uno «JUAN Y PEDRO» es un nombre: si aparece recién en cuartos, es walk-in',
+         [f['notas'] for f in fwy if 'Walk-in' in f['notas']] == ['Walk-in 1: JUAN Y PEDRO']),
         ('el que revive en la primera ronda ocupa dos lugares: la escala es del formato',
          repetidos_en_la_primera('# OCTAVOS\n⌞MAJI⌝ 🆚 ⌞MOTE⌝\n⌞TG⌝ 🆚 ⌞MAJI⌝\n'
                                  '# CUARTOS\n⌞MOTE⌝ 🆚 ⌞MAJI⌝\n') == 1
@@ -4874,6 +7956,34 @@ def _self_check():
                         [{'nombre': 'DENME MODERADOR LPM', 'servidor': 'URBF',
                           'cuando': '2026-09-29T20:00:00'}], 'DENME MODERADOR LPM', 'URBF',
                         '29/09') is None),
+        # ⏸️ lo que espera a Dlx (01/12/2026): frena el evento ya cargado, lo suelta «Sí cuenta», y lo nuevo no se frena
+        ('⏸️ #597, #372, #630 y #580 esperan a Dlx: cargados, quedan como están; con «Sí cuenta», o sin cargar, siguen; y '
+         'ninguna pregunta dice «llaves» en el origen (sería una llave retenida)',
+         bool(espera_a_dlx('RED BULL COLOMBIA', 'LKR', '09/11', {'n': 597}, None))
+         and bool(espera_a_dlx('__ RAP EXHIBITION 2 8 __', 'SR', '29/09', {'n': 372}, None))
+         and bool(espera_a_dlx('ELITE FESTIVAL VOL. 1', 'ACAD', '13/11', {'n': 630}, None))
+         and bool(espera_a_dlx('LLAVES PARA LA DISCORD STYLE 17', 'DDS', '23/10', {'n': 580}, None))
+         and espera_a_dlx('RED BULL COLOMBIA', 'LKR', '09/11', {'n': 597}, 'cuenta') is None
+         and espera_a_dlx('RED BULL COLOMBIA', 'LKR', '09/11', None, None) is None
+         and espera_a_dlx('RED BULL COLOMBIA', 'LKR', '10/11', {'n': 1}, None) is None
+         and 'llaves' not in ORIGEN_ESPERA.lower()),
+        # 🏆 #617 (ACAD, 31/10): Dlx contestó «sin campeón» y después la llave se lee con la corona al pie: manda lo
+        # contestado, la final queda sin ganador con la nota de R24, y se dice quién dice la llave
+        ('#617: el «sin campeón» de Dlx manda sobre la corona que la llave trae después; con otra final, o con «Ganó X», '
+         'no se toca',
+         (lambda cd617, f617: sin_campeon_contestado(f617, cd617)[1] == 'MILO 🇲🇽'
+          and sin_campeon_contestado(f617, cd617)[0][1]['ganador'] == ''
+          and SIN_CAMPEON_NOTA in sin_campeon_contestado(f617, cd617)[0][1]['notas']
+          and sin_campeon_contestado(f617, cd617)[0][0] == f617[0]
+          and tiene_campeon(sin_campeon_contestado(f617, cd617)[0])
+          and sin_campeon_contestado([f617[0], dict(f617[1], ladoB='MCO 🇦🇷')], cd617) == (
+              [f617[0], dict(f617[1], ladoB='MCO 🇦🇷')], None)
+          and sin_campeon_contestado(f617, dict(cd617, ganador='MILO 🇲🇽', promedio=False)) == (f617, None)
+          and sin_campeon_contestado(f617, None) == (f617, None))(
+             {'ganador': '(sin campeón)', 'promedio': True, 'ronda': 'final', 'batallas': [['Panchok 🇨🇱', 'MILO 🇲🇽']],
+              'pasaron': []},
+             [{'ronda': 'semifinales', 'ladoA': 'MILO 🇲🇽', 'ladoB': 'Tokio🇦🇷', 'ganador': 'MILO 🇲🇽', 'notas': ''},
+              {'ronda': 'final', 'ladoA': 'MILO 🇲🇽', 'ladoB': 'Panchok 🇨🇱', 'ganador': 'MILO 🇲🇽', 'notas': ''}])),
         # 🏆 el campeón que Dlx eligió en un «Bracket incompleto» (13/10/2026): `con_campeon()` y `ultima_ronda_de()`
         ('Bracket incompleto, «Ganó nacho» en una semifinal de tres sin final: nacho le gana a los otros dos (cobran '
          'semifinal) y es campeón contra «el otro finalista», que no cobra ni es duelo',
@@ -5020,6 +8130,10 @@ def _self_check():
          identidad_de_grupo({'llaves': [{'texto': 'MVP: SOL🇵🇪 <@8>', '_cambios': [
              ('mencion', '9', 'SHULIOT🇦🇷'), ('crece', 'MATI🇦🇷', 'MATICERNA🇦🇷')]}]})
          == {'menciones': {'sol': '8', 'shuliot': '9'}, 'crece': [['MATI🇦🇷', 'MATICERNA🇦🇷']]}),
+        ('… y el que pasó de ronda por parecido, una vez aunque lo digan dos llaves del grupo (SIX SEVEN STYLE, #582)',
+         identidad_de_grupo({'llaves': [{'texto': '', '_cambios': [('parecido', 'Btrx', 'botrax')]},
+                                        {'texto': '', '_cambios': [('parecido', 'Btrx', 'botrax')]}]})
+         == {'parecido': [['Btrx', 'botrax']]}),
         ('el que pasó octavos escrito como mención no es walk-in (MARRUECOS)',
          not any('Walk-in' in f['notas'] for f in fwm)),
         ('… y sin los nombres de la mención lo era: la prueba mide algo',
@@ -5034,6 +8148,21 @@ def _self_check():
          _ox and _ox[0][2] is None),
         ('… y un nombre de dos personas de la Lista no es de ninguna',
          _sol == frozenset()),
+        ('un tipeo de su propio nombre no es anotar a otros: «PHOBOS» y «Phobia» son @fobosrap17 en FFA (#610)',
+         _s30.get('phobos') == {'id:721593404726968451'} and _s30.get('phobia') == {'id:721593404726968451'}
+         and _q30[0] == _q30[1] == frozenset({'id:721593404726968451'})),
+        ('… pero no para un «PHOBOS 🇵🇪»: lo que entró por un tipeo va con su bandera',
+         _q30[2] == frozenset() and _b30.get(('phobos', 'id:721593404726968451')) == frozenset(['🇲🇽'])),
+        ('… ni la cuenta de DARK ANGEL: «Infected» es de Infecte, otra fila con otra cuenta (sin eso entraba)',
+         'infected' not in _s30 and 'incfected' not in _s30 and _s30b.get('infected') == {'id:1451400270264274944'}),
+        ('… y Player y Steven siguen siendo alguien que anota a otros',
+         'player' not in _s30 and 'steven' not in _s30 and 'player' not in _s30b),
+        ('el resguardo del historial frena a MAT MC: otra cuenta se anotó «Matito» (FDS); sin él, entraba',
+         'mato' not in _s30m and 'matito' not in _s30m and _s30m0.get('matito') == {'id:1555731451180482560'}),
+        ('la otra cuenta de Shadow no es «otra»: con sus hermanas, «Shadou» sigue siendo de él',
+         _s30h.get('shadou') == {'id:1548906948307451906'} and 'shadou' not in _s30h0),
+        ('la grafía nueva mira todos los servidores, como decidir: «ojos melancólicos» (CH) no es Soulb, que en FFA anota '
+         'a Abel y Animus', 'ojosmelancolicos' not in _s30s and _s30s0.get('ojosmelancolicos') == {'id:645308964141137952'}),
         ('un nombre de dos letras no es de nadie, salvo que Dlx haya dicho de quién: «za» es Provenza',
          _za == (frozenset({'id:5'}), frozenset())),
         ('la final sin campeón la decide #veredictos: hay campeón y la fila lo dice (POESÍA CRUDA)',
@@ -5052,6 +8181,45 @@ def _self_check():
          not any('ACH' in (f['ladoA'], f['ladoB']) for f in _fver)
          and any(f['ronda'] == 'octavos' and f['ganador'] == 'Six' and f['ladoB'] == 'Abyssus' for f in _fver)),
         ('… pero la que empieza a mitad del evento no reemplaza a nadie', _V2 is None),
+        ('RANKED 2 (FDS, #632): la de #veredictos guardada sin el «PLAY-OFF» del organizador sigue mandando, con la '
+         'previa adelante: SOSATR y Nxuz entran por los filtros y los cuartos son los que se votaron',
+         bool(_V_po) and [b[0] for b in _V_po['batallas']] == ['FILTROS', 'CUARTOS', 'CUARTOS', 'FINAL']
+         and [b[3] for b in _V_po['batallas'][1:]] == ['veredicto'] * 3
+         and sorted(f['ladoB'] for f in _f_po if f['ronda'] == 'filtros') == ['Nxuz', 'Sosatr']
+         and tiene_campeon(_f_po)),
+        ('… y la que empieza más adelante que la segunda ronda sigue sin reemplazar a nadie', _V_po2 is None),
+        ('RANKED 2 (#632) con la réplica: «REPLICA : RAIZER» no es nadie, ni leída hoy ni guardada de antes de la '
+         'regla —sin el cuarto de más, y con las 7 personas de la llave, no 8—',
+         bool(_f_rp) and _f_rp == _f_rpg
+         and not any('REPLICA' in (f['ladoA'] + f['ladoB']).upper() for f in _f_rp)
+         and sorted((f['ladoA'], f['ladoB']) for f in _f_rp if f['ronda'] == 'cuartos')
+         == [('DIOS', "4'C"), ('DIOS', 'RAIZER'), ('MCAREPA', 'IZAYA')]
+         and {f['participantes'] for f in _f_rp} == {7}),
+        ('… y sin fundirla, la guardada traía el cuarto de más y contaba 8 (la prueba mide algo)',
+         any('REPLICA' in (f['ladoA'] + f['ladoB']).upper() for f in _f_rpc)
+         and {f['participantes'] for f in _f_rpc} == {8}),
+        ('#556 (FFA, 01/11): la de #votaciones sin el octavo de seis ni dos cuartos no reemplaza a la del organizador',
+         _r556[0] is None and [m[0] for m in _r556[1]] == ['recortada'] and 'le faltan 3 batallas' in _r556[1][0][1]),
+        ('#564 (URBF, 03/11): sin la triple de Miniboy, Dominik y Lizeninn, tampoco',
+         _r564[0] is None and [m[0] for m in _r564[1]] == ['recortada'] and 'Miniboy' in _r564[1][0][1]),
+        ('#632 (FDS, 13/11) queda como Dlx lo aprobó: la ① sin Izaya es un walk-over y manda la de #veredictos',
+         _r632[0] is not None and not _r632[1]),
+        ('… y su «REPLICA : RAIZER» no es una batalla más de los cuartos',
+         _r632[2] is not None and len([b for b in batallas_sin_replica(_r632[2]) if b[0] == 'CUARTOS']) == 3
+         and len([b for b in _r632[2]['batallas'] if b[0] == 'CUARTOS']) == 4),
+        ('… y no completa el 75 % de la 1.ª ronda: dos cuartos y una réplica no reemplazan a cuatro cuartos',
+         _rrep[2] is not None and E.completa(_rrep[2]) and _rrep[0] is None),
+        ('si le falta una que se jugó Y trae una que el organizador no tiene, no se adivina: a ✅ Decidir',
+         _rdos[0] is None and [m[0] for m in _rdos[1]] == ['dos'] and 'tercer lugar: Caro 🆚 Gabo' in _rdos[1][0][1]),
+        ('… y con una réplica, a la que le falta una que se jugó: recortada, no «dos» (la réplica no sobra)',
+         _rrp[0] is None and [m[0] for m in _rrp[1]] == ['recortada']),
+        ('… y lo que Dlx elige manda: «veredictos» la carga, «organizador» no pregunta más (también como función)',
+         _eldos[0] is not None and _eldos[1] is None and _eldos[2] is not None),
+        ('«ronda siguiente» con los nombres anotados: del de tres de #556 pasan BLITZ y Mr Still Ballin, no BLITZ solo',
+         len(getattr(_oct(_hrs, 'BLITZ 🇮🇱'), 'pasan', None) or []) == 2 and _oct(_hrs, 'BLITZ 🇮🇱')[2] is None),
+        ('… sin la inscripción, como antes: BLITZ solo (la prueba mide algo)', _oct(_hrs0, 'BLITZ')[2] == 'BLITZ'),
+        ('… y la de cuatro con voto no se toca: erian ganó y nc vuelve como revivido',
+         _oct(_hrs, 'erian')[2] == 'erian' and not getattr(_oct(_hrs, 'erian'), 'pasan', None)),
         ('filtros con nombres y sin batallas: se descarta',
          fase_sin_batallas('# COPA\nFILTROS\nAna\nBeto\nCaro\nDani\n'
                            'SEMIFINALES\nAna vs Beto\nCaro vs Dani\n'
@@ -5128,6 +8296,118 @@ def _self_check():
         mal += not ok
         print('   %s %s' % ('✅' if ok else '🔴', que))
 
+    # 🔒 LO YA CARGADO CON LA DE #VEREDICTOS NO CAMBIA SOLO (20/11/2026, #556 «la palera del edi», FFA, 01/11): el
+    # link guardado en `datos/llaves_t1.json` es el de #votaciones, y la del organizador pagaría otra cosa
+    print('\n  lo ya cargado con la de #veredictos')
+    _vch, _ffa_g = '1487206164864438513', '1468472442925092958'
+    _l556 = {'n': 556, 'nombre': 'la palera del edi', 'sv': 'FFA', 'fecha': '01/11',
+             'links': ['https://discord.com/channels/%s/%s/1566317222245310496' % (_ffa_g, _vch)],
+             'tabla': [['Over', 'Campeón', 4375], ['makmah', 'Subcampeón', 3000], ['geoka', 'Semifinal', 1250]]}
+    _g556 = {'llaves': [{'guild': _ffa_g, 'canal_id': '1487207377601040516', 'msg_id': '1566300000000000000'}]}
+    _desp = lambda f, ll: {'over': 10000, 'makmah': 7500, 'geoka': 5250, 'kravitz': 1250}   # noqa: E731
+    _igual = lambda f, ll: {'over': 4375, 'makmah': 3000, 'geoka': 1250}                     # noqa: E731
+    _tb = lambda **kw: traba_de_veredictos('la palera del edi', 'FFA', '01/11', kw.pop('g', _g556), [],  # noqa: E731
+                                           cargadas=kw.pop('cargadas', [_l556]), canales=kw.pop('canales', {_vch}),
+                                           puntos=kw.pop('puntos', _desp), **kw)
+    _t_si = _tb()
+    casos = [
+        ('#556 (FFA, 01/11): cargada con la de #votaciones y la del organizador pagaría otra cosa: se retiene y se '
+         'pregunta, con los puntos de antes y de después',
+         _t_si[0] and '8.625 pts entre 3 personas' in _t_si[1] and '24.000 pts entre 4 personas' in _t_si[1]),
+        ('… Dlx eligió la del organizador: se carga; eligió la de #veredictos: queda la cargada, sin preguntar otra vez',
+         _tb(elegida='organizador') == (False, '') and _tb(elegida='veredictos') == (True, '')),
+        ('… si el motor paga exactamente lo mismo a cada uno, no hay nada que preguntar; si no lo pudo calcular, se '
+         'retiene igual',
+         _tb(puntos=_igual) == (False, '') and _tb(puntos=lambda f, ll: None)[0]
+         and 'otra cosa' in _tb(puntos=lambda f, ll: None)[1]),
+        ('… y por el LINK guardado, no por la memoria de #veredictos (vence a los 21 días): sin la llave de los jueces '
+         'en la lectura, igual se retiene',
+         traba_de_veredictos('la palera del edi', 'FFA', '01/11', _g556, [], elegida=None, cargadas=[_l556],
+                             canales={_vch}, puntos=_desp)[0]),
+        ('no es de #veredictos si el link es de la llave de este grupo (FDS publica algunas en su #veredictos), si el '
+         'canal no es un #veredictos o si no está cargado',
+         _tb(g={'llaves': [{'guild': _ffa_g, 'canal_id': _vch, 'msg_id': '1566317222245310496'}]}) == (False, '')
+         and _tb(canales={'1'}) == (False, '') and _tb(cargadas=[dict(_l556, fecha='02/11')]) == (False, '')
+         and _canal_de(_l556['links'][0]) == _vch and _canal_de('x') == ''),
+        # ⚠️ y la respuesta de Dlx se busca con la MISMA clave con que se anota la pregunta: el servidor de la primera llave
+        # que cuenta, aunque el grupo empiece con una de un servidor que no (20/11/2026)
+        ('la clave de «Dos llaves» es el servidor de la primera llave que CUENTA, no el de la primera del grupo',
+         ligas_de({'llaves': [{'guild': '123'}, {'guild': _ffa_g}]}) == ['FFA'] and ligas_de({'llaves': []}) == []),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+
+    # 👯 DUO STYLE (DDS, 06/11/2026): la llave en imágenes, leída como duplas (`escuchar.duplas_de_imagen()`), con lo que
+    # la IA devolvió de verdad de sus tres imágenes que son llave. Ver `sin_imagenes_viejas()` y `con_mas()`
+    print('\n  DUO STYLE: una llave de duplas en cinco imágenes')
+    _dds, _bom = '1443770831598649528', E.pares_con_x(E.DUO_STYLE_AFICHES)
+    _ms_id = lambda m: datetime.datetime.fromtimestamp(((int(m) >> 22) + 1420070400000) / 1000.0,   # noqa: E731
+                                                       datetime.timezone.utc).isoformat()
+    _imgs = [{'texto': E.duplas_de_imagen(E.traducir(E.plano(E.juntar_rondas(E.sin_vacios(t)))), _bom),
+              'guild': _dds, 'servidor': 'DDS', 'msg_id': m, 'cuando': _ms_id(m), 'fecha': '06/11', 'imagen': True}
+             for m, t in sorted(E.DUO_STYLE_IA.items(), reverse=True)]
+    _gd = agrupar([dict(h) for h in _imgs])
+    # las filas salen de la más nueva (`sin_imagenes_viejas()`), que corre DESPUÉS de agrupar
+    _gn = sin_imagenes_viejas(_gd[0]) if len(_gd) == 1 else {'llaves': [{}], 'plantel': set(), '_viejas': []}
+    _ul = _gn['llaves'][0]
+    _fd, _dd, _sd = filas_de(dict(_ul), nombre='DUO STYLE', fecha='06/11', gente_grupo=_gn['plantel']) \
+        if _ul.get('texto') else ([], [], {})
+    _con = dict(_ul, texto=(_ul.get('texto') or '') + '\nCAMPEÓN: CHASE + MCO')
+    _fc = filas_de(_con, nombre='DUO STYLE', fecha='06/11', gente_grupo=_gn['plantel'])[0] if _ul.get('texto') else []
+    # 🔴 y la IDENTIDAD sale de TODAS las imágenes (20/11/2026): una llave de 1 contra 1 en dos imágenes, la misma gente
+    # y las mismas rondas; la vieja a las 11:40 PM ET del 06/11 con su título, la nueva a las 00:41 ET del 07/11 sin él.
+    # Con el filtro adentro de `agrupar()` el evento pasaba a ser «(sin titulo)» del 07/11
+    _cp = 'OCTAVOS\nANA 🆚 BETO\nCARO 🆚 DANI\nEZE 🆚 FER\nGALA 🆚 HUGO\nCUARTOS\nANA 🆚 CARO\nEZE 🆚 GALA\n'
+    _gid = agrupar([{'texto': 'COPA PRUEBA\n' + _cp, 'guild': _dds, 'servidor': 'DDS', 'msg_id': '1',
+                     'cuando': '2026-11-07T04:40:00+00:00', 'fecha': '06/11', 'imagen': True},
+                    {'texto': _cp, 'guild': _dds, 'servidor': 'DDS', 'msg_id': '2',
+                     'cuando': '2026-11-07T05:41:00+00:00', 'fecha': '07/11', 'imagen': True}])
+    # 🏆 y un evento chico de un servidor que pide 8 (DDS suma sólo a la Temporada), en dos imágenes: no suma NINGUNA.
+    # Con el filtro adentro de `agrupar()`, la vieja quedaba fuera de «chicas» y sumaba sola
+    _ch6 = 'OCTAVOS\nANA 🆚 BETO\nCARO 🆚 DANI\nEZE 🆚 FER\nCUARTOS\nANA 🆚 CARO\nFINAL\nANA 🆚 EZE\nCAMPEÓN: ANA\n'
+    _si6, _no6 = no_suman([{'texto': 'VIEJA\n' + _ch6, 'guild': _dds, 'servidor': 'DDS', 'msg_id': '3',
+                            'cuando': '2026-11-07T01:00:00+00:00', 'imagen': True},
+                           {'texto': 'NUEVA\n' + _ch6, 'guild': _dds, 'servidor': 'DDS', 'msg_id': '4',
+                            'cuando': '2026-11-07T02:00:00+00:00', 'imagen': True}], fuera=set(), solo_temp={_dds})
+    _miembros = [q.strip() for f in _fd for x in (f['ladoA'], f['ladoB']) for q in re.split(r'[+,]', x)]
+    casos = [
+        ('las tres imágenes que son llave son UN evento, y las filas salen de la más nueva (10:45 PM)',
+         len(_gd) == 1 and len(_gd[0]['llaves']) == 3 and len(_gn['llaves']) == 1 and len(_gn['_viejas']) == 2
+         and _ul.get('msg_id') == '1568471424459345951'),
+        # ⚠️ «BLACK DMON» SÍ existe (Black Dmon 🇪🇨🇺🇸): lo leyó bien la imagen vieja de las 8:44 PM, y la que se queda
+        # lo leyó «BLACK DIWON». Hace falta el alias antes de cargar DUO STYLE (`sin_imagenes_viejas()`)
+        ('… y el plantel son las 32 personas de las 16 duplas, sin «REPLUSAN», «RAUBLES» ni «BLACKDMAN»',
+         len(_gn['plantel']) == 32 and not {'replusan', 'raubles', 'blackdman'} & _gn['plantel']),
+        ('la identidad sale de TODAS las imágenes: la nueva de después de medianoche y sin título no le cambia la fecha '
+         'ni el nombre (COPA PRUEBA, 06/11)',
+         len(_gid) == 1 and fecha_de(_gid[0]) == '06/11' and nombre_de(_gid[0]) == 'COPA PRUEBA'
+         and len(sin_imagenes_viejas(_gid[0])['llaves']) == 1),
+        ('un evento de 6 en dos imágenes, en un servidor que pide 8: no suma ninguna de las dos',
+         _si6 == [] and sorted(h['msg_id'] for h in _no6) == ['3', '4']),
+        ('14 batallas con su ganador (8 octavos, 4 cuartos, 2 semis) y la final, sin campeón escrito, a preguntar',
+         len(_fd) == 14 and [d[1] for d in _dd] == ['FINAL'] and all(f['ganador'] == f['ladoA'] for f in _fd)),
+        ('… con el campeón, 15: CHASE + MCO ganan la final',
+         len(_fc) == 15 and any(f['ronda'] == 'final' and E.norm(f['ganador']) in ('chasemco', 'mcochase') for f in _fc)),
+        ('nadie se llama «X Jeixder»: la inscripción «LSD 🇵🇪 X Jeixder 🇵🇪» es una dupla',
+         _miembros and not any(re.match(r'(?i)x\s', q) for q in _miembros)
+         and con_mas('LSD 🇵🇪 X Jeixder 🇵🇪') == 'LSD 🇵🇪 + Jeixder 🇵🇪'
+         and con_mas('Ozu 🇺🇾 x Havo 🇺🇾') == 'Ozu 🇺🇾 + Havo 🇺🇾'
+         and con_mas('27 🇺🇸 Piyi 🇲🇽') == '27 🇺🇸 + Piyi 🇲🇽' and con_mas('Rex x Ana') == 'Rex x Ana'),
+        # la mitad de una llave publicada en otra imagen no es una imagen vieja: su gente no está en la otra mitad
+        ('dos mitades de una llave en dos imágenes se quedan las dos',
+         len(sin_imagenes_viejas({'plantel': set(), 'llaves': [
+             dict(_imgs[0], texto='OCTAVOS\nANA + BETO 🆚 CARO + DANI\nEZE + FER 🆚 GALA + HUGO\nCUARTOS\n'
+                                  'ANA + BETO 🆚 EZE + FER'),
+             dict(_imgs[1], texto='OCTAVOS\nIVO + JUAN 🆚 KIKE + LUZ\nMAX + NOE 🆚 OLGA + PIA\nCUARTOS\n'
+                                  'IVO + JUAN 🆚 MAX + NOE')]})['llaves']) == 2),
+        ('y una llave de texto nunca se va por esto: se edita, no se repite',
+         len(sin_imagenes_viejas({'plantel': set(), 'llaves': [dict(h, imagen=False) for h in _imgs]})['llaves']) == 3),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+
     # 🔴 DOS EVENTOS CON LA MISMA GENTE (FMS Ceuta, 16/11/2026): PUERTA MAGICA del 23/09 y YYY891 del 24/09, recortadas
     print('\n  dos eventos jugados con la misma gente, en días distintos')
     _ceu = '1513624656538636459'
@@ -5190,9 +8470,9 @@ def _self_check():
     _c1, _c2, _c3 = '2026-10-27T18:35:17+00:00', '2026-10-27T19:27:41+00:00', '2026-10-27T23:35:00+00:00'
     _ll = lambda tx, c, m, gd=_frz: {'texto': tx, 'guild': gd, 'cuando': c, 'msg_id': m}   # noqa: E731
 
-    def _ch(llaves, guardados=None, anuncios=None):
+    def _ch(llaves, guardados=None, anuncios=None, cargadas=()):
         gs = agrupar([dict(h) for h in llaves])
-        out = choques_de_titulo(gs, guardados or {}, _ia if anuncios is None else anuncios)
+        out = choques_de_titulo(gs, guardados or {}, _ia if anuncios is None else anuncios, list(cargadas))
         return gs, {n for _a, n, _s, _f, _p in out}
 
     _tres = [_ll(_i1, _c1, 'L1'), _ll(_i2, _c2, 'L2'), _ll(_i3, _c3, 'L3')]
@@ -5239,7 +8519,227 @@ def _self_check():
          and titulo(_d2) == 'EL CAMINO HACIA LA GLORIA COMIENZA AQUÍ'),
         ('un guion no es lo que el renglón agrega: «- IRLANDA FREESTYLE - 3:23 PM» y no «… - - -»',
          nombre_propio({'llaves': [{'texto': _i1}]}, _irl_n, {'cuando': '2026-10-27T19:23:11'}) == _irl_n + ' 3:23 PM'),
+        # 🔴 y la que ya está cargada con el título se queda con él aunque no sea la primera (19/11/2026): ver
+        # `nombre_de_la_cargada()`, que la devolvería a su nombre
+        ('la que ya está cargada con el título —su mensaje en los links del evento— se queda con él, aunque no sea '
+         'la primera: cambian las otras dos',
+         _ch(_tres, cargadas=[{'n': 533, 'nombre': _irl_n, 'sv': 'FRZ', 'fecha': '27/10',
+                               'links': ['https://discord.com/channels/%s/838595860275003402/L2' % _frz]}])[1]
+         == {_irl_n + ' 2:32 PM', _irl_n + ' 7:33 PM'}),
     ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+
+    # 🔴 #651 (DDF, 15/11/2026, auditoría de los lectores del 19/11): se cargó «(sin titulo)» por un afiche sin hora que
+    # empataba con RED BULL INTERNACIONAL, y el 18/11 el ciclo le guardó ese nombre a la llave ya cargada. Ver
+    # `anuncio_de_llave()` y `nombre_de_la_cargada()`
+    print('\n  la llave ya cargada no cambia de nombre (#651, DDF)')
+    _m651 = '1571643167667916952'
+    _g651 = {'llaves': [{'guild': _ddf, 'canal_id': '1571614058874933278', 'msg_id': _m651,
+                         'cuando': '2026-11-15T21:48:50.890000+00:00'}]}
+    _rb = {'servidor': 'DDF', 'nombre': 'RED BULL INTERNACIONAL', 'msg_id': '1571575774190772337',
+           'cuando': '2026-11-15T17:21:03', 'horario': '18:00🇨🇱', 'fecha': '', 'autor_h': '510af39b195956df'}
+    _321 = {'servidor': 'DDF', 'nombre': '321 BATALA', 'msg_id': '1571615314238771422', 'cuando': '2026-11-15T19:58:10',
+            'horario': '', 'fecha': 'DOMINGO 15 DE NOVIEMBRE', 'autor_h': '510af39b195956df', 'de_imagen': True}
+    _c651 = {'n': 651, 'nombre': SIN_TITULO, 'sv': 'DDF', 'fecha': '15/11',
+             'links': ['https://discord.com/channels/%s/1571614058874933278/%s' % (_ddf, _m651)]}
+    _bien = {_m651: {'nombre': SIN_TITULO, 'anuncio': _rb['msg_id'], 'sv': 'DDF', 'autor_h': _rb['autor_h']}}
+    # lo que ya estaba guardado (4d4e6221e), y lo que el camino de la sin título iba a guardar (`inferido` es el anuncio)
+    _ya651 = {'nombre': 'RED BULL INTERNACIONAL', 'anuncio': _rb['msg_id'], 'sv': 'DDF', 'autor_h': _rb['autor_h']}
+    _nn1, _nn2 = {}, {_m651: dict(_ya651)}
+    _r1 = nombre_de_la_cargada(_g651, 'RED BULL INTERNACIONAL', dict(_ya651), 'DDF', '15/11', _nn1, [_c651])
+    _r2 = nombre_de_la_cargada(_g651, 'RED BULL INTERNACIONAL', _rb, 'DDF', '15/11', _nn2, [_c651])
+    _c470 = {'n': 470, 'nombre': 'Inserte Nombre de la Compe', 'sv': 'FFA', 'fecha': '14/10',
+             'links': ['https://discord.com/channels/1468472442925092958/1487207377601040516/1559799289608151111']}
+    # 🖼️ los tres afiches sin hora que SÍ nombraron su llave en la T1, con el anuncios.json del commit en que apareció
+    # cada uno (revisión del frente, 20/11/2026): en los tres era el único candidato. Y uno de otra cuenta que comparte
+    # la ventana con el de RED BULL INTERNACIONAL (FFA 05/10 y 15/10, DDF 24/10 en la historia): ahí son dos, ninguno
+    _lkr8 = '1558611504046153750'
+    _afi = [('Freestyle Master Series ZZZ (#562, LKR, 02/11)', _lkr8, '2026-11-02T22:03:45+00:00',
+             {'servidor': 'LKR', 'nombre': 'Freestyle Master Series ZZZ', 'msg_id': '1566872940094554203',
+              'cuando': '2026-11-02T17:53:40', 'horario': '17:30HRS', 'fecha': '', 'autor_h': '80e0eb5c03ff9aaf',
+              'de_imagen': True}),
+            ('TORNEOS (#620, LKR, 05/11)', _lkr8, '2026-11-06T03:25:32+00:00',
+             {'servidor': 'LKR', 'nombre': 'TORNEOS', 'msg_id': '1568111536562503742', 'cuando': '2026-11-06T03:55:24',
+              'horario': '2:20:16', 'fecha': '', 'autor_h': 'c8d55d8b39f1b761', 'de_imagen': True}),
+            ('LOS QUE MANDAN 95 (FFA, 15/10)', '1468472442925092958', '2026-10-15T03:18:52+00:00',
+             {'servidor': 'FFA', 'nombre': 'LOS QUE MANDAN 95', 'msg_id': '1560102246736470056',
+              'cuando': '2026-10-15T01:29:20', 'horario': '', 'fecha': '11/11', 'autor_h': '797ecd0ceee716c6',
+              'de_imagen': True})]
+    _nom_afi = [(q, (anuncio_de_llave({'llaves': [{'guild': gd, 'cuando': c}]}, [a])[0] or {}).get('nombre'), a['nombre'])
+                for q, gd, c, a in _afi]
+    casos = [
+        ('un afiche sin hora no es candidato si su misma cuenta anunció otro con hora: entre RED BULL INTERNACIONAL '
+         '(«18:00🇨🇱») y el afiche «321 BATALA», que sólo dice el día, la llave es del primero',
+         (anuncio_de_llave(_g651, [_rb, _321])[0] or {}).get('msg_id') == _rb['msg_id']),
+        ('un anuncio de TEXTO sin horario sí sigue entrando, por cuándo se publicó: con los dos, ninguno',
+         anuncio_de_llave(_g651, [_rb, dict(_321, de_imagen=False)])[0] is None),
+        ('pero el afiche sin hora que es el único sí nombra su llave: %s' % ', '.join(q for q, _n, _e in _nom_afi),
+         all(n == e for _q, n, e in _nom_afi)),
+        ('y el de OTRA cuenta en la misma ventana sigue frenando la adivinanza: son dos, ninguno',
+         anuncio_de_llave(_g651, [_rb, dict(_321, autor_h='otra')])[0] is None),
+        ('en `main()`: el grupo del #651 con lo guardado como RED BULL INTERNACIONAL vuelve a «(sin titulo)», con el '
+         'anuncio guardado, y uno sin nombre nuevo ni guardado no se toca',
+         conservar_nombre_cargado(_g651, 'RED BULL INTERNACIONAL', dict(_ya651), 'a esa hora', '15/11', True,
+                                  {_m651: dict(_ya651)}, [_c651])[0] == SIN_TITULO
+         # (y la primera vez, sin nada guardado: el camino de la sin título le acaba de dejar el nombre del anuncio)
+         and conservar_nombre_cargado(_g651, 'RED BULL INTERNACIONAL', _rb, '', '15/11', False, {_m651: dict(_ya651)},
+                                      [_c651])[0] == SIN_TITULO
+         and conservar_nombre_cargado(_g651, 'RED BULL INTERNACIONAL', None, '', '15/11', False, {}, [_c651])
+         == ('RED BULL INTERNACIONAL', None, '')),
+        ('la llave cargada como «(sin titulo)» sigue «(sin titulo)», con el anuncio guardado: lo que ya estaba '
+         'guardado con otro nombre y lo que se iba a guardar',
+         bool(_r1) and _r1[0] == SIN_TITULO and _nn1 == _bien and bool(_r2) and _r2[0] == SIN_TITULO
+         and _nn2 == _bien and '#651' in _r1[2]),
+        ('la misma forma no es otro nombre (#470, «__ Inserte Nombre de la Compe __»), y una llave que no está en los '
+         'links del evento no se toca',
+         nombre_de_la_cargada({'llaves': [{'msg_id': '1559799289608151111'}]}, '__ Inserte Nombre de la Compe __', None,
+                              'FFA', '14/10', {}, [_c470]) is None
+         and nombre_de_la_cargada({'llaves': [{'msg_id': '1'}]}, 'RED BULL INTERNACIONAL', None, 'DDF', '15/11', {},
+                                  [_c651]) is None),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+
+    # 🔴 DOS LLAVES «(SIN TITULO)» DEL MISMO SERVIDOR Y DÍA (LKR, 10/11/2026: cinco en el #601, recortadas). La de
+    # Adriagner (6:46 PM) es la del #601 cargado; la de Erian campeón (12:04 PM) se perdió el 17/11, y las tres
+    # incompletas compartían una pregunta que con «No cuenta» borraba el #601. Ver `choques_sin_titulo()`
+    print('\n  dos llaves sin título del mismo servidor y día')
+    import decidir as DEC
+    _lkr = '1558611504046153750'
+    _erian = ('# CUARTOS #\n- Black live 🇨🇴 VS Mathias 🇻🇪\n- Okam🇨🇷 VS Last🇺🇾\n- Erian 🇨🇳 VS Adriagner🇳🇮\n'
+              '- Martinez 🇺🇾  VS  Fin 🇦🇷\n# SEMIFINAL #\n- Mathias 🇻🇪  VS Last 🇺🇾\n- Erian 🇨🇳  VS Martinez 🇺🇾\n'
+              '# FINAL #\n- Mathias 🇻🇪  VS Erian 🇨🇳\n\nCAMPEÓN: Erian 🇨🇳\nSUBCAMPEÓN: Mathias 🇻🇪\n@everyone')
+    _adri = ('# CUARTOS\n- LAST VS ADRIAGNER\n- MC DL VS MARTINEZ\n- CÁLIZ VS LIZENINN\n- MONET VS MINIBOY\n'
+             '# SEMIFINAL\n- ADRIAGNER VS MARTINEZ\n- CALIZ VS MINIBOY\n# FINAL\n- ADRIAGNER VS CALIZ\n@everyone')
+    _sweet = ('# CUARTOS\n- 🇪🇸SKONE VS SWEET PAIN 🇪🇸\n- 🇨🇴FAT N VS LOBO E.🇲🇽\n- 🇦🇷RIFE VS MECHA🇦🇷\n'
+              '- 🇵🇪NEKROOS VS TEOREMA🇨🇱\n# SEMIFINAL\n- 🇪🇸SWEET P. VS LOBO E.🇲🇽\n- 🇦🇷RIFE VS TEOREMA🇨🇱\n'
+              '# FINAL\n- 🇪🇸SWEET P. VS RIFE🇦🇷\n@everyone')
+    _ms_e, _ms_a, _ms_s = '1569759753209647135', '1569860821947777190', '1569906887166529648'
+    _c601 = {'n': 601, 'nombre': SIN_TITULO, 'sv': 'LKR', 'fecha': '10/11',
+             'links': ['https://discord.com/channels/%s/1560645507095728278/%s' % (_lkr, _ms_a)],
+             'rondas': [{'r': 'Cuartos', 'b': [[['Adriagner', 'LAST'], 'Adriagner'], [['MaYeuTyK', 'Mc dl'], 'MaYeuTyK'],
+                                               [['Calíz', 'Mito'], 'Calíz'], [['Miniboy', 'Monet'], 'Miniboy']]},
+                        {'r': 'Semifinales', 'b': [[['Adriagner', 'MaYeuTyK'], 'Adriagner'],
+                                                   [['Calíz', 'Miniboy'], 'Calíz']]},
+                        {'r': 'Final', 'b': [[['Adriagner', 'Calíz'], 'Adriagner']]}]}
+    _lk_e = {'texto': _erian, 'guild': _lkr, 'cuando': '2026-11-10T17:04:49+00:00', 'msg_id': _ms_e}
+    _lk_a = {'texto': _adri, 'guild': _lkr, 'cuando': '2026-11-10T23:46:26+00:00', 'msg_id': _ms_a}
+    _lk_s = {'texto': _sweet, 'guild': _lkr, 'cuando': '2026-11-11T02:49:29+00:00', 'msg_id': _ms_s}
+
+    def _st(llaves, cargadas=(), guardados=None):
+        gs = agrupar([dict(h) for h in llaves])
+        out = choques_sin_titulo(gs, guardados or {}, list(cargadas))
+        return gs, {g['llaves'][0]['msg_id']: (g.get('_sin_titulo') or {}).get('nombre', SIN_TITULO) for g in gs}, out
+
+    _gs5, _n5, _o5 = _st([_lk_e, _lk_a, _lk_s], [_c601])
+    # la reposteada de la de Adriagner con otro mensaje (la original se borró): es el #601, aunque su link no esté
+    _rep = dict(_lk_a, msg_id='999', cuando='2026-11-11T00:10:00+00:00')
+    # la de Adriagner en dos mensajes: los cuartos en uno, las semis y la final en otro (su gente está en el primero)
+    _a1 = dict(_lk_a, texto=_adri.split('# SEMIFINAL')[0], msg_id='A1')
+    _a2 = dict(_lk_a, texto='# SEMIFINAL' + _adri.split('# SEMIFINAL')[1], msg_id='A2', cuando='2026-11-11T00:30:00+00:00')
+    _vid = {'guild': _lkr, 'cuando': '2026-11-10T19:00:00+00:00', 'msg_id': 'V1', 'texto': '',
+            'vidas': {'batallas': [], 'terminada': True}}
+    casos = [
+        ('las tres son tres grupos (si no, el caso no prueba nada)', len(_gs5) == 3),
+        ('la del #601 cargado se queda con «(sin titulo)», aunque se publicó después que la de Erian',
+         _n5[_ms_a] == SIN_TITULO),
+        ('las otras dos llevan su nombre, con la hora ET de su llave: tres identidades y no una',
+         _n5[_ms_e] == SIN_TITULO + ' 12:04 PM' and _n5[_ms_s] == SIN_TITULO + ' 9:49 PM' and len(set(_n5.values())) == 3),
+        ('y «No cuenta» en la pregunta de la de SWEET P ya no es el #601: otra clave, que no se confunde normalizada',
+         E.norm(_n5[_ms_s]) != E.norm(SIN_TITULO)
+         and DEC.entrada_evento({'%s · LKR · 10/11' % _n5[_ms_s]: {'decision': 'no cuenta'}}, '%s · LKR · 10/11'
+                                % SIN_TITULO, (SIN_TITULO, 'LKR', '10/11')) == (None, None)),
+        ('la de Erian sola, con la de Adriagner ya fuera de la lectura: es otra que el #601, y no lo pisa',
+         _st([_lk_e], [_c601])[1] == {_ms_e: SIN_TITULO + ' 12:04 PM'}),
+        ('la reposteada sola es el #601 (la misma final), y sin evento cargado la primera del día se queda',
+         _st([_rep], [_c601])[1] == {'999': SIN_TITULO}
+         and _st([_lk_e, _lk_s])[1] == {_ms_e: SIN_TITULO, _ms_s: SIN_TITULO + ' 9:49 PM'}),
+        ('una llave en dos mensajes no se parte, y una sola sin evento cargado no cambia',
+         set(_st([_a1, _a2], [_c601])[1].values()) == {SIN_TITULO} and _st([_lk_s])[2] == []),
+        ('ni un nombre ya guardado, ni un 5 vidas',
+         _st([_lk_e, _lk_a], [_c601], {_ms_e: {'nombre': 'OTRO'}})[1][_ms_e] == SIN_TITULO
+         and not any(g.get('_sin_titulo') for g in _st([_vid, _lk_a], [_c601])[0])),
+    ]
+    # 🔴 LA REPOSTEADA DEL #602 (DDS, 10/10, DUO STYLE 2 VS 2 EDICION 4), recortada: la llave escribe los equipos «ABRAHAM
+    # Y CHOP» y el evento cargado los tiene resueltos, «AbrahamH, Chop». Comparando lados enteros daba parecido 0,00 y
+    # «otra final»: salía «(sin titulo) 2:29 PM», un evento nuevo con las 18 personas del #602 (revisión del frente,
+    # 20/11/2026). Ver `_gente_lado()`
+    _dds = '1443770831598649528'
+    _t602 = ('# ‼️ DUO STYLE 2 VS 2 EDICION 4 🔥🎶\n# 🧨 •••OCTAVOS••• 🧨\n[ABRAHAM Y CHOP] VS [CRIZJ Y PIPA]\n'
+             '[TOBALSILLO Y MARK] VS [DOMINICK Y SAMGAMING]\n[RAIBLES Y V1UDON] VS [CRIZJ(REMPLAZO) Y NEXUS]\n'
+             '[CHASE Y MCO] VS [MANU Y ALEJOZZ]\n[DIOS Y ICON] VS [WALKOVER]\n[SOL Y SADIK] VS [WALKOVER]\n'
+             '# 🪓 ••• CUARTOS ••• ⛏️\n[ABRAHAM Y CHOP] VS [MARK Y TOBALSILLO]\n[CHASE Y MCO ] VS [DIOS Y ICON]\n'
+             '[SOL Y SADIK] VS [RAIBLES Y V1UDON]\n# 🔱 ••• SEMIFINALES ••• 🔱\n[ABRAHAM Y CHOP] VS [RAIBLES Y V1UDON]\n'
+             '[CHASE Y MCO] VS [SOL Y SADIK]\n# 👑 ••• FINAL ••• 👑\n[ABRAHAM Y CHOP] VS [SOL Y SADIK]')
+    _c602 = {'n': 602, 'nombre': SIN_TITULO, 'sv': 'DDS', 'fecha': '10/10',
+             'links': ['https://discord.com/channels/%s/1558236459247468608/1558531979949899898' % _dds],
+             'tabla': [['SOL', 'Campeón', 5000], ['Sadik', 'Campeón', 5000]],
+             'rondas': [{'r': 'Octavos', 'b': [[['AbrahamH, Chop', 'CrisZJ, PIPA'], 'AbrahamH, Chop'],
+                                               [['TOBALSILLO, Mark98', 'Dominick, SAMGAMING'], 'TOBALSILLO, Mark98'],
+                                               [['RAIBLES, V1UDON', 'CrisZJ, NXUZ'], 'RAIBLES, V1UDON'],
+                                               [['Chase, MCO', 'MANU, alejozz'], 'Chase, MCO'], [['Dios, ICON']],
+                                               [['SOL, Sadik']]]},
+                        {'r': 'Cuartos', 'b': [[['AbrahamH, Chop', 'Mark98, TOBALSILLO'], 'AbrahamH, Chop'],
+                                               [['Chase, MCO', 'Dios, ICON'], 'Chase, MCO'],
+                                               [['SOL, Sadik', 'RAIBLES, V1UDON'], 'SOL, Sadik']]},
+                        {'r': 'Semifinales', 'b': [[['AbrahamH, Chop', 'RAIBLES, V1UDON'], 'AbrahamH, Chop'],
+                                                   [['SOL, Sadik', 'Chase, MCO'], 'SOL, Sadik']]},
+                        {'r': 'Final', 'b': [[['SOL, Sadik', 'AbrahamH, Chop'], 'SOL, Sadik']]}]}
+    _r602 = {'texto': _t602, 'guild': _dds, 'cuando': '2026-10-10T18:29:40+00:00', 'msg_id': '999000000000000001'}
+    # la llave del link con los nombres que el evento cargado tiene de OTRA forma (como si los hubiera resuelto una regla
+    # de servidor que el ranking no conoce): sólo el link dice que es la suya
+    _c601x = dict(_c601, rondas=[{'r': 'Final', 'b': [[['Uno', 'Dos'], 'Uno']]},
+                                 {'r': 'Cuartos', 'b': [[['Tres', 'Cuatro'], 'Tres'], [['Cinco', 'Seis'], 'Cinco']]}])
+    # ⚠️ las piezas de `dos_sin_titulo()`, cada una sola (con dos grupos de `agrupar()` no se puede: agrupar ya junta lo
+    # que se parece). `a`/`b` son (gente, {final})
+    _fA, _fB = frozenset({'ana', 'bea'}), frozenset({'ana', 'cid'})
+    _ab8 = set('abcdefgh')
+    casos += [
+        ('la reposteada del #602 (DDS, 10/10) sola, con otro mensaje: los equipos con «Y» son la misma gente que el '
+         'evento cargado, y sigue siendo el #602', _st([_r602], [_c602])[1] == {_r602['msg_id']: SIN_TITULO}),
+        ('… persona por persona: «ABRAHAM Y CHOP» son dos, y «CRIZJ(REMPLAZO)» es CrisZJ',
+         {'chop', 'abraham'} <= _gente_lado('ABRAHAM Y CHOP', _clave_rapero())
+         and len(_gente_lado('ABRAHAM Y CHOP', _clave_rapero())) == 2
+         and _gente_lado('WALKOVER', _clave_rapero()) == set()
+         and _gente_lado('CRIZJ(REMPLAZO) Y NEXUS', _clave_rapero()) == _gente_lado('CRIZJ Y NEXUS', _clave_rapero())),
+        ('la llave cuyo mensaje es el del #601 se queda con «(sin titulo)» aunque sus nombres no se parezcan a los ya '
+         'resueltos: lo decide el link', _st([_lk_a], [_c601x])[1] == {_ms_a: SIN_TITULO}),
+        ('la gente parecida (IGUAL) es la misma llave, aunque traiga otra final',
+         dos_sin_titulo((set('abcdefgy'), {_fA}), (set('abcdefgz'), {_fB}))[0] is False),
+        ('y la que está toda en la otra (una final corregida, en otro mensaje con menos rondas), también',
+         dos_sin_titulo((set('abcd'), {_fA}), (_ab8, {_fB}))[0] is False
+         and dos_sin_titulo((set('abcd') | {'x', 'y'}, {_fA}), (_ab8, {_fB}))[0] is True),
+        ('la misma final escrita con otra gente de su equipo («ABRAHAM» y «AbrahamH») es la misma final',
+         dos_sin_titulo((set('mnop'), {frozenset({'abraham', 'chop', 'sol', 'sadik'})}),
+                        (set('qrst'), {frozenset({'abrahamh', 'chop', 'sol', 'sadik'})}))[0] is False),
+        ('una abandonada en semis (sin final) con otra gente, contra el evento cargado con campeón: es otra llave; '
+         'contra uno sin campeón, o un pedazo con un reemplazo, no',
+         dos_sin_titulo((set('wxyz'), set()), (_ab8, {_fB}), completo=True)[0] is True
+         and dos_sin_titulo((set('wxyz'), set()), (_ab8, {_fB}))[0] is False
+         and dos_sin_titulo((set('abcz') | {'q'}, set()), (_ab8, {_fB}), completo=True)[0] is False),
+        ('… y en `choques_sin_titulo()`: las semis de SWEET P sin su final, el mismo día que el #601 completo, llevan su '
+         'nombre', _st([dict(_lk_s, texto=_sweet.split('# FINAL')[0])], [dict(_c601, tabla=[['Adriagner', 'Campeón']])])[1]
+         == {_ms_s: SIN_TITULO + ' 9:49 PM'}),
+    ]
+    # 🃏 y la renombrada no tiene anuncio: si la publicó una cuenta nueva, se retiene como cualquier sin título («no trae
+    # título»), no con «por la hora es «(sin titulo) 9:49 PM», pero no sé quién publicó ese anuncio»
+    _gb = {'llaves': [dict(_lk_s, autor='nueva', autor_id='1', autor_h='h-nueva')]}
+    _mb = llave_de_broma(_gb, set(), [], SIN_TITULO + ' 9:49 PM', 'LKR', '10/11',
+                         inferido={'nombre': SIN_TITULO + ' 9:49 PM', 'anuncio': '', 'sv': 'LKR', 'autor_h': ''},
+                         por_hora='ninguna', roles={})
+    # 🔗 la pregunta de la retenida lleva el link de SU grupo, no el último de la clave: con la de broma y la del #601 en
+    # la misma clave, el de la clave era el del #601 y `borraria_otra()` no frenaba su «No cuenta»
+    _ldk = {('(sin titulo)', 'LKR', '10/11'): _c601['links'][0]}
+    casos.append(('la retenida lleva el link de su llave aunque la clave tenga el de otra (la del #601)',
+                  pregunta_retenida('de broma', ('(sin titulo)', 'LKR', '10/11'), _ldk, 'https://x/1/2/3')
+                  == 'de broma. NO se sumó nada. · https://x/1/2/3'
+                  and pregunta_retenida('de broma', ('(sin titulo)', 'LKR', '10/11'), _ldk).endswith(_ms_a)))
+    casos.append(('la renombrada de una cuenta nueva se retiene «no trae título», como cualquier sin título  (%s)'
+                  % (_mb or '')[:60], bool(_mb) and 'no trae título (' in _mb and 'anuncio lo publicó' not in _mb
+                  and 'no sé quién' not in _mb))
     for que, ok in casos:
         mal += not ok
         print('   %s %s' % ('✅' if ok else '🔴', que))
@@ -5289,6 +8789,256 @@ def _self_check():
         ('y el resumen para confirmar dice el campeón y el orden',
          resumen_vidas(f2, 5).startswith('23 batallas · 5 raperos | Campeón: DELUXE 🇦🇷 | 2.º ')
          if f2 else False),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+
+    # ❤️ UN 5 VIDAS SIN TERMINAR NO TIENE PODIO (punto 34 de la auditoría de los lectores, 19/11/2026): los dos de LKR, que
+    # no suma, con las batallas de #veredictos («G>P» ganó G; «A~B» sin ganador) y la tabla que se guardó
+    print('\n  ❤️ un 5 vidas sin terminar, sin podio')
+
+    def _vds(s):
+        """`(a, b, ganador)` de cada batalla."""
+        return [tuple(x.split('>')) + (x.split('>')[0],) if '>' in x else tuple(x.split('~')) + ('',)
+                for x in s.split()]
+
+    def _reg_v(bs, tabla, fecha='18/11'):
+        return {'n': 1, 'nombre': '5 VIDAS 21:12', 'sv': 'LKR', 'fecha': fecha, 'ns': 1,
+                'tabla': [[q, p, 0] for q, p in tabla],
+                'rondas': [{'r': '5 vidas', 'b': [[[a, b], g, 'batalla %d' % i] for i, (a, b, g) in enumerate(bs, 1)]}]}
+    # LKR 18/11 (msg 1572796666162057348): 13 batallas, 6 raperos, nadie perdió más de 3 vidas, y Hedorah salía campeón
+    _b18 = _vds('Calíz>Liam Player>Calíz Mathhias>Player Hedorah>Mathhias Hedorah>Liam Hedorah>Calíz Hedorah>Player '
+                'Hedorah>Mathhias Hedorah>LAST Calíz>Hedorah Calíz>Player Calíz>LAST Hedorah>Calíz')
+    _r18 = _reg_v(_b18, [('Hedorah', 'Campeón'), ('LAST', 'Subcampeón'), ('Liam', 'Subcampeón'),
+                         ('Mathhias', 'Subcampeón'), ('Calíz', 'Cuartos'), ('Player', 'Cuartos')])
+    _v18, _i18 = vidas_sin_terminar(_r18)
+    # LKR 13/11 (msg 1570949682635481330): 22 batallas con ganador y la 23, TOKIO vs PLAYER, sin un voto en texto. Sólo
+    # Rbk (el SNX de #veredictos) y Calíz se quedaron sin vidas; Lastima y Shadow salían «Campeón» con una derrota
+    _b13 = _vds('Player>Shadow Player>Rbk Player>Calíz Player>LAST Player>Tokio Player>Rbk Calíz>Player Calíz>LAST '
+                'Tokio>Calíz Tokio>Rbk Tokio>Rbk LAST>Tokio Calíz>LAST Rbk>Calíz Rbk>Player Tokio>Rbk Tokio>Lastima '
+                'Tokio>Calíz Rbk>Tokio LAST>Rbk LAST>Calíz Player>LAST')
+    _f13 = [{'evento': '5 VIDAS 18:53', 'servidor': 'LKR', 'fecha': '13/11', 'participantes': 7, 'ronda': '5 vidas',
+             'ladoA': g, 'ladoB': b if g == a else a, 'ganador': g, 'notas': 'batalla %d · votos 1–0' % i}
+            for i, (a, b, g) in enumerate(_b13, 1)]
+    _d23 = ('5 VIDAS 18:53', '5 vidas, batalla 23', 'TOKIO vs PLAYER', 'ningún juez votó con texto', ['Tokio', 'Player'])
+    _f13d = vidas_con_dudas(_f13, [_d23])
+    # y una sin ganador en el medio (la 5) va en su lugar, no al final
+    _f13m = vidas_con_dudas(_f13[:4] + _f13[5:], [('5 VIDAS 18:53', '5 vidas, batalla 5', 'PLAYER vs TOKIO', 'x',
+                                                    ['Player', 'Tokio'])])
+    _t13 = [('Lastima', 'Campeón'), ('Shadow', 'Campeón'), ('Player', 'Tercero'), ('Tokio', 'Cuarto'),
+            ('Calíz', 'Cuartos'), ('LAST', 'Cuartos'), ('Rbk', 'Cuartos')]
+    _r13 = _reg_v([(f['ladoA'], f['ladoB'], f['ganador']) for f in _f13d], _t13, '13/11')
+    _v13, _i13 = vidas_sin_terminar(_r13)
+    _v13b, _i13b = vidas_sin_terminar(_reg_v(_b13, _t13, '13/11'))
+    # la SNAKE ARENA VOL. 2 (#365) sí terminó: DELUXE, el único en pie
+    _rsa = _reg_v([(f['ladoA'], f['ladoB'], f['ganador']) for f in f2], [('DELUXE 🇦🇷', 'Campeón')]) if f2 else None
+    _llave = {'n': 2, 'tabla': [['Ana', 'Campeón', 0]], 'rondas': [{'r': 'Final', 'b': [[['Ana', 'Beto'], 'Ana', '']]}]}
+
+    def _pod(r):
+        return [t[0] for t in r.get('tabla') or [] if t[1] in ('Campeón', 'Subcampeón')]
+    casos = [
+        ('LKR 18/11: Hedorah ya no sale campeón, ni LAST, Liam y Mathhias subcampeones: los seis «En pie»',
+         not _pod(_v18) and [t[1] for t in _v18['tabla']] == [EN_PIE] * 6 and _v18.get('sin_terminar')
+         and _i18 and _i18['en_pie'] == 6 and not _i18['sin_ganador']),
+        ('… en el orden del tablero: de menos vidas perdidas a más (Hedorah 1, LAST, Liam y Mathhias 2, Calíz y Player 3)',
+         [t[0] for t in _v18['tabla']] == ['Hedorah', 'LAST', 'Liam', 'Mathhias', 'Calíz', 'Player']),
+        ('LKR 13/11: la batalla 23, TOKIO vs PLAYER, va al tablero sin ganador y en su lugar; antes se perdía',
+         len(_f13d) == 23 and _f13d[-1]['ganador'] == '' and _f13d[-1]['notas'].startswith('batalla 23 · sin ganador')
+         and _f13d[:22] == _f13 and len(_f13m) == 22 and _f13m[4]['notas'].startswith('batalla 5 · sin ganador')),
+        ('LKR 13/11: ni Lastima ni Shadow son campeones; cinco en pie, y Calíz y Rbk, que cayeron, conservan su lugar',
+         not _pod(_v13) and _i13 and _i13['en_pie'] == 5 and _i13['sin_ganador'] == 1
+         and [t[:2] for t in _v13['tabla']] == [['Lastima', EN_PIE], ['Shadow', EN_PIE], ['Player', EN_PIE],
+                                                ['Tokio', EN_PIE], ['LAST', EN_PIE], ['Calíz', 'Cuartos'],
+                                                ['Rbk', 'Cuartos']]),
+        ('… y también sin la batalla 23: con cinco en pie no terminó (lo guardado se arregla aunque no se vuelva a leer)',
+         _i13b and not _pod(_v13b) and _i13b['en_pie'] == 5),
+        ('dos veces da lo mismo (la corrida siguiente no lo vuelve a cambiar)',
+         vidas_sin_terminar(_v13)[0] == _v13 and vidas_sin_terminar(_v18)[0] == _v18),
+        ('la SNAKE ARENA VOL. 2, que terminó, y una llave común quedan como estaban',
+         _rsa is not None and vidas_sin_terminar(_rsa) == (_rsa, None) and vidas_sin_terminar(_llave) == (_llave, None)),
+    ]
+    # 🔴 (revisión del 20/11/2026) cuatro partes que seguían verdes al deshacerlas, porque en los dos casos de LKR el motor
+    # ya daba ese orden. Con la tabla del motor en otro orden: los en pie, por vidas perdidas (y a igual, como venían);
+    # los que cayeron, del último en caer al primero (el 13/11, Calíz cayó en la 21 y Rbk en la 16)
+    _v18r, _ = vidas_sin_terminar(_reg_v(_b18, [('Player', 'Cuartos'), ('Calíz', 'Cuartos'), ('Mathhias', 'Subcampeón'),
+                                                ('Liam', 'Subcampeón'), ('LAST', 'Subcampeón'), ('Hedorah', 'Campeón')]))
+    _v13r, _ = vidas_sin_terminar(_reg_v(_b13, [('Rbk', 'Cuartos'), ('Calíz', 'Cuartos'), ('LAST', 'Cuartos'),
+                                                ('Tokio', 'Cuarto'), ('Player', 'Tercero'), ('Shadow', 'Campeón'),
+                                                ('Lastima', 'Campeón')], '13/11'))
+    # 🔴 la batalla sin ganador no saca al campeón (armados, 2 vidas): A queda en pie y B y C cayeron, con una B~C sin
+    # ganador en el medio: terminó, con su campeón. Pero si la peleó A y termina con una sola vida perdida, no se sabe:
+    # si la perdió, cayó él también
+    _rv = lambda bs: {'n': 1, 'nombre': 'VIDAS', 'sv': 'LKR', 'fecha': '13/11', 'ns': 1,  # noqa: E731
+                      'tabla': [['A', 'Campeón', 0], ['C', 'Subcampeón', 0], ['B', 'Tercero', 0]],
+                      'rondas': [{'r': '2 vidas', 'b': [[[a, b], g, n] for a, b, g, n in bs]}]}
+    _sg1 = _rv([('A', 'B', 'A', 'batalla 1'), ('B', 'C', '', 'batalla 2 · sin ganador'), ('A', 'C', 'A', 'batalla 3'),
+                ('A', 'B', 'A', 'batalla 4'), ('A', 'C', 'A', 'batalla 5')])
+    _sg2 = _rv([('B', 'A', 'B', 'batalla 1'), ('A', 'C', '', 'batalla 2 · sin ganador'), ('A', 'B', 'A', 'batalla 3'),
+                ('A', 'C', 'A', 'batalla 4'), ('A', 'B', 'A', 'batalla 5'), ('A', 'C', 'A', 'batalla 6')])
+    # ⚠️ la réplica empatada no es una batalla sin ganador (la decide la de después): el 18/11 con una al final
+    _r18rep = _reg_v(_b18, [('Hedorah', 'Campeón'), ('LAST', 'Subcampeón'), ('Liam', 'Subcampeón'),
+                            ('Mathhias', 'Subcampeón'), ('Calíz', 'Cuartos'), ('Player', 'Cuartos')])
+    _r18rep['rondas'][0]['b'].append([['Hedorah', 'LAST'], '', 'batalla 14 · réplica empatada'])
+    _, _i18rep = vidas_sin_terminar(_r18rep)
+    casos += [
+        ('con la tabla del motor al revés, los en pie siguen yendo por vidas perdidas (Hedorah 1; Mathhias, Liam y LAST 2; '
+         'Player y Calíz 3)',
+         _v18r is not None and [t[0] for t in _v18r['tabla']] == ['Hedorah', 'Mathhias', 'Liam', 'LAST', 'Player', 'Calíz']),
+        ('… y los que cayeron, del último al primero: Calíz (cayó en la 21) antes que Rbk (en la 16)',
+         _v13r is not None and [t[0] for t in _v13r['tabla']][-2:] == ['Calíz', 'Rbk']),
+        ('una batalla sin ganador entre dos que cayeron no saca al campeón: terminó, y la tabla queda',
+         vidas_sin_terminar(_sg1) == (_sg1, None)),
+        ('… pero si la peleó el que queda en pie con todas menos una perdidas, no terminó: «En pie», sin campeón',
+         (vidas_sin_terminar(_sg2)[1] or {}).get('sin_ganador') == 1
+         and [t[:2] for t in vidas_sin_terminar(_sg2)[0]['tabla']][0] == ['A', EN_PIE]),
+        ('la réplica empatada no cuenta como batalla sin ganador (LKR 18/11 con una al final)',
+         _i18rep is not None and _i18rep['sin_ganador'] == 0),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+    # y `para_ver()` entero, con el 13/11 de verdad tal como lo arma #veredictos —sin lo ya guardado—: la página no
+    # recibe un «Campeón», recibe la batalla 23 y el evento marcado
+    import tempfile as _tf
+    # («A,B:G»: los dos lados como los escribió el canal y el que ganó; la 23 sin ganador)
+    _crudo = ('SHADOW,PLAYER:PLAYER PLAYER,SNX:PLAYER PLAYER,CALIZ:PLAYER PLAYER,LAST:PLAYER TOKIO,PLAYER:PLAYER '
+              'PLAYER,SNX:PLAYER PLAYER,CALIZ:CALIZ CALIZ,LAST:CALIZ CALIZ,TOKIO:TOKIO TOKIO,SNX:TOKIO TOKIO,SNX:TOKIO '
+              'TOKIO,LAST:LAST LAST,CALIZ:CALIZ SNX,CALIZ:SNX PLAYER,SNX:SNX SNX,TOKIO:TOKIO Lastima,TOKIO:TOKIO '
+              'TOKIO,CALIZ:TOKIO SNX,TOKIO:SNX SNX,LAST:LAST CALIZ,LAST:LAST LAST,PLAYER:PLAYER TOKIO,PLAYER:')
+    _bv = [[x.split(':')[0].split(','), x.split(':')[1], 'votos 1–0' if x.split(':')[1] else '', '']
+           for x in _crudo.split()]
+    _bv[0][3] = '1570949682635481330'
+    _h13 = {'servidor': '🔥LKR (Champios Legue)🐉', 'guild': '1558611504046153750', 'canal_id': '1564463626855645234',
+            'msg_id': '1570949682635481330', 'cuando': '2026-11-13T23:53:11+00:00', 'texto': '', 'fecha': '13/11',
+            'vidas': {'id': '1570949682635481330', 'n': 7, 'vidas': 5, 'ronda': '5 vidas', 'terminada': False,
+                      'pub': 1794613991174, 'batallas': _bv}}
+    # 👥 (punto 35) y una llave común de un Tier 3, tal como se leyó: INICIO (CEU, 01/11, msg 1566557928419233924), dos
+    # triples en cuartos y la final sin jugar. La puerta contó 7 personas; el registro trae 6, porque los triples sin
+    # ganador no dan filas: tiene que quedar la de la puerta
+    _hini = {'servidor': 'Fms ceuta', 'guild': '1513624656538636459', 'canal_id': '1518202754294612028',
+             'msg_id': '1566557928419233924', 'cuando': '2026-11-01T21:01:55.374000+00:00', 'fecha': '01/11',
+             'autor': 'krishsss11111', 'autor_id': '1513620494199558295', 'menciones': {},
+             'texto': '# INICIO \nMARCOS VS ADRIANEX VS GEOKA \nLVEL VS KRISH VS SHADOW \n\nSEMI FINAL\n[Marcos] VS '
+                      '[Caliz] \n[Krish] VS [Geoka] \n\nFINAL\n[] VS []\n\nCAMPEON🏆\n\n\nSUB CAMPEON🥈 \n\nTERCER '
+                      'PUESTO🥉\n\nMVP🌟\n\n@everyone'}
+    # (los dos servidores suman sólo a la Temporada, como hoy: así no depende de `datos/niveles.json`)
+    _solo = {'1558611504046153750', '1513624656538636459'}
+    # (y el 18/11 ya guardado con su campeón, que esta corrida no vuelve a leer: se queda, pero sin el podio)
+    _l18 = 'https://discord.com/channels/1558611504046153750/1564463626855645234/1572796666162057348'
+    _ss = SIN_SUMAR
+    with _tf.TemporaryDirectory() as _tmp:
+        globals()['SIN_SUMAR'] = os.path.join(_tmp, 'llaves_sin_sumar.json')
+        with io.open(SIN_SUMAR, 'w', encoding='utf-8') as f:
+            json.dump({'162057348': dict(_r18, links=[_l18])}, f, ensure_ascii=False)
+        try:
+            _pv = para_ver([_h13, _hini], fuera=set(), solo_temp=_solo)
+        except Exception as _e:                          # noqa: BLE001
+            print('   🔴 para_ver() no armó el 5 vidas: %s' % str(_e)[:80])
+            _pv = {}
+        finally:
+            globals()['SIN_SUMAR'] = _ss
+    _pini = _pv.pop('119233924', {})
+    _pv0 = next((v for k, v in _pv.items() if k != '162057348'), {})
+    _bs0 = ((_pv0.get('rondas') or [{}])[0].get('b') or [])
+    ok = (len(_pv) == 2 and not _pod(_pv0) and _pv0.get('sin_terminar') == 1 and len(_bs0) == 23 and not _bs0[-1][1]
+          and sum(1 for t in _pv0.get('tabla') or [] if t[1] == EN_PIE) == 5)
+    mal += not ok
+    print('   %s y `para_ver()` entero, con el 13/11 crudo de #veredictos: sin campeón, 5 en pie y las 23 batallas'
+          % ('✅' if ok else '🔴'))
+    ok = _pv.get('162057348', {}).get('tabla') == _v18['tabla'] and _pv['162057348'].get('sin_terminar') == 1
+    mal += not ok
+    print('   %s … y el 18/11, guardado con Hedorah campeón y que esta corrida no vuelve a leer, queda sin el podio'
+          % ('✅' if ok else '🔴'))
+
+    print('\n  👥 «N raperos» en lo que no suma: la gente, no el formato (punto 35)')
+    # DISOBEY (CEU, 25/09, msg 1553149282754760759), tal como está guardada: la página decía «10 raperos · No suma» y en
+    # la llave hay 7 —LAST, Telmex y Krish vuelven a jugar en un cuarto de cuatro—
+    _dis = {'n': 154760759, 'nombre': 'DISOBEY', 'sv': 'CEU', 'fecha': '25/09', 'escala': '8-15', 'participantes': 10,
+            'ns': 1, 'links': ['https://discord.com/channels/1513624656538636459/1518202754294612028/1553149282754760759'],
+            'rondas': [{'r': 'Cuartos', 'b': [[['TOXIKO', 'Krish'], 'TOXIKO', ''], [['Marcos', 'LAST'], 'Marcos', ''],
+                                              [['LAST', 'Telmex', 'Dominick', 'Krish'], 'LAST', 'triple (4 bandas)'],
+                                              [['Trot', 'Telmex'], 'Trot', '']]},
+                       {'r': 'Semifinales', 'b': [[['Trot', 'TOXIKO'], 'Trot', ''], [['LAST', 'Marcos'], 'LAST', '']]},
+                       {'r': 'Final', 'b': [[['Trot', 'LAST'], 'Trot', '']]}],
+            'tabla': [['Trot', 'Campeón', 0], ['LAST', 'Subcampeón', 0], ['Marcos', 'Semifinal', 0],
+                      ['TOXIKO', 'Semifinal', 0], ['Dominick', 'Cuartos', 0], ['Krish', 'Cuartos', 0],
+                      ['Telmex', 'Cuartos', 0]]}
+    _cdis = con_personas(_dis, None, 8)
+    # RAP SIN GROSERIAS 1 (FDS, 11/10, msg 1558965596106793002), guardada sin la final: 8 personas, que llegan al mínimo.
+    # No sumó porque FDS no sumaba cuando se leyó: decir «pide 8» con 8 sería mentir
+    _rsg = {'n': 106793002, 'sv': 'FDS', 'participantes': 8, 'ns': 1,
+            'rondas': [{'r': 'Cuartos', 'b': [[['Mato yt 🇵🇪🤡', 'Raizer'], 'Mato yt 🇵🇪🤡', ''], [['Artezzy', 'NXUZ'], 'Artezzy', ''],
+                                              [['Chop', 'Abraham 🇻🇪'], 'Chop', ''],
+                                              [['Vilca conchatumare🇵🇪', 'Leyenda'], 'Vilca conchatumare🇵🇪', '']]},
+                       {'r': 'Semifinales', 'b': [[['Mato yt 🇵🇪🤡', 'Artezzy'], 'Mato yt 🇵🇪🤡', ''],
+                                                  [['Chop', 'Vilca conchatumare🇵🇪'], 'Chop', '']]}],
+            'tabla': [['Artezzy', 'Semifinal', 0], ['Vilca conchatumare🇵🇪', 'Semifinal', 0], ['Abraham 🇻🇪', 'Cuartos', 0],
+                      ['Leyenda', 'Cuartos', 0], ['NXUZ', 'Cuartos', 0], ['Raizer', 'Cuartos', 0]]}
+    # 2v2 1 (FDS, 25/09): una semifinal de equipos guardada, «Habraham 🇭🇳, Raizer» son dos (y sin partir, la cuenta
+    # daba 4 igual: «habrahamraizer» y «cinexfilomato» en vez de los dos que pasaron. Por eso se mira quiénes)
+    _2v2 = {'rondas': [{'r': 'Semifinales', 'b': [[['Habraham 🇭🇳, Raizer', 'Cinexfilo, Mato 🇵🇪'], 'Habraham 🇭🇳, Raizer', '']]}],
+            'tabla': [['Cinexfilo', 'Semifinal', 0], ['Mato 🇵🇪', 'Semifinal', 0]]}
+    _p18 = _pv.get('162057348', {})
+    casos = [
+        ('DISOBEY (CEU 25/09): 7 raperos y «pide 8», no los 10 del formato',
+         _cdis.get('personas') == 7 and _cdis.get('pide') == 8),
+        ('… y `participantes` sigue en 10: es la escala del motor (Dlx, 28/09), no se toca',
+         _cdis.get('participantes') == 10 and _cdis.get('escala') == '8-15'),
+        ('RAP SIN GROSERIAS 1 (FDS 11/10): 8 raperos, sin «pide» aunque el servidor pida 8: llegó al mínimo',
+         con_personas(_rsg, None, 8).get('personas') == 8 and 'pide' not in con_personas(_rsg, None, 8)),
+        ('un servidor que no suma entero (sin mínimo) no dice «pide»: «No suma al ranking», como antes',
+         'pide' not in con_personas(_dis, None, 0) and con_personas(_dis, None, 0).get('personas') == 7),
+        ('los equipos se cuentan de a uno: la semifinal del 2v2 1 (FDS 25/09) son Habraham, Raizer, Cinexfilo y Mato',
+         personas_de(_2v2) == {'habraham', 'raizer', 'cinexfilo', 'mato'}),
+        ('dos veces da lo mismo, y un «pide» viejo se va si ya no corresponde',
+         con_personas(_cdis, 7, 8) == _cdis and 'pide' not in con_personas(_cdis, 7, 0)),
+        ('`para_ver()`, INICIO (CEU 01/11): los 7 que contó la puerta —el registro sólo trae 6— y «pide 8»',
+         _pini.get('personas') == 7 and _pini.get('pide') == 8 and len(personas_de(_pini)) == 6
+         and _pini.get('participantes') == 7),
+        ('`para_ver()`, el 5 vidas del 13/11 de #veredictos, que no trae texto: 7 raperos (no 0) y «pide 8»',
+         _pv0.get('personas') == 7 and _pv0.get('pide') == 8),
+        ('`para_ver()`, el 18/11 guardado antes, que no se vuelve a leer: 6 raperos y «pide 8», por el guild de su link',
+         _p18.get('personas') == 6 and _p18.get('pide') == 8 and _guild_de(_p18) == '1558611504046153750'),
+    ]
+    # 🔴 (revisión del 20/11/2026) lo guardado sin plantel, sólo si cuadra con el formato. A NOBITA LE ESTAN PEGANDO (CEU
+    # 26/09, msg 1553344945312497667) tal como está guardada: una sola semifinal, Marcos contra Adrianex, y participantes
+    # 5. Contada en el registro daba «2 raperos · No suma: pide 8»; queda sin `personas`, con sus 5 y «No suma». DISOBEY
+    # (7 + 3 que vuelven a jugar = 10) y TIRAR MORBO (CEU 27/09, cuartos guardados dos veces: 7 + 2 = 9), sí
+    _nob = {'n': 112497667, 'nombre': 'A NOBITA LE ESTAN PEGANDO', 'sv': 'CEU', 'fecha': '26/09', 'participantes': 5,
+            'escala': '4-7', 'ns': 1,
+            'links': ['https://discord.com/channels/1513624656538636459/1518202754294612028/1553344945312497667'],
+            'rondas': [{'b': [[['Marcos', 'Adrianex'], 'Marcos', '']], 'r': 'Semifinales'}],
+            'tabla': [['Adrianex', 'Semifinal', 0]]}
+    _q = [[['Majiztral', 'Ivan'], 'Majiztral', ''], [['Trot', 'Teito'], 'Trot', ''],
+          [['Marcos', 'Krish', 'Kaotiko🇪🇸'], 'Marcos', 'triple (3 bandas)'], [['Teito', 'Krish'], 'Teito', '']]
+    _tm = {'participantes': 9, 'rondas': [{'r': 'Cuartos', 'b': _q + _q}, {'r': 'Final', 'b': [[['Majiztral', 'Teito'], 'Majiztral', '']]}],
+           'tabla': [['Majiztral', 'Campeón', 0], ['Teito', 'Subcampeón', 0], ['Marcos', 'Semifinal', 0],
+                     ['Trot', 'Semifinal', 0], ['Ivan', 'Cuartos', 0], ['Kaotiko🇪🇸', 'Cuartos', 0], ['Krish', 'Cuartos', 0]]}
+    _ss = SIN_SUMAR
+    with _tf.TemporaryDirectory() as _tmp:
+        globals()['SIN_SUMAR'] = os.path.join(_tmp, 'llaves_sin_sumar.json')
+        with io.open(SIN_SUMAR, 'w', encoding='utf-8') as f:
+            json.dump({'112497667': _nob, '154760759': _dis}, f, ensure_ascii=False)
+        try:
+            _pvn = para_ver([], fuera=set(), solo_temp=_solo)
+            # ⚠️ y un servidor que no suma entero (`fuera`) tampoco dice «pide 8», aunque también suma sólo a la Temporada:
+            # INICIO (CEU 01/11) con CEU apagado
+            _pvf = para_ver([_hini], fuera={'1513624656538636459'}, solo_temp=_solo).get('119233924', {})
+        except Exception as _e:                          # noqa: BLE001
+            print('   🔴 para_ver() con lo guardado: %s' % str(_e)[:80])
+            _pvn, _pvf = {}, {}
+        finally:
+            globals()['SIN_SUMAR'] = _ss
+    casos += [
+        ('A NOBITA (CEU 26/09), guardada con una sola semifinal: no cuadra con sus 5 y queda sin «2 raperos · pide 8»',
+         personas_que_cuadran(_nob) is None and 'personas' not in _pvn.get('112497667', {'personas': 1})
+         and 'pide' not in _pvn.get('112497667', {'pide': 1})),
+        ('… DISOBEY (7 + 3 = 10) y TIRAR MORBO (7 + 2 = 9, con sus cuartos dos veces), sí: 7 raperos',
+         personas_que_cuadran(_dis) == 7 and personas_que_cuadran(_tm) == 7
+         and _pvn.get('154760759', {}).get('personas') == 7 and _pvn['154760759'].get('pide') == 8),
+        ('INICIO (CEU 01/11) con CEU sin sumar: 7 raperos y sin «pide» (no suma nada, no es por la gente)',
+         _pvf.get('personas') == 7 and 'pide' not in _pvf),
     ]
     for que, ok in casos:
         mal += not ok
@@ -5348,6 +9098,568 @@ def _self_check():
         mal += not ok
         print('   %s %s' % ('✅' if ok else '🔴', que))
 
+    # ⚖️ EL #597 RED BULL COLOMBIA (LKR, 09/11/2026): la final la decía sólo #veredictos, el veredicto venció a los 7 días
+    # y el evento cargado —campeón Richard— volvía «sin campeón». Del evento cargado vuelve la final, y nada más
+    print('\n  ⚖️ lo que decidió #veredictos y ya venció')
+    _c597 = {'n': 597, 'nombre': 'RED BULL COLOMBIA', 'sv': 'LKR', 'fecha': '09/11',
+             'links': ['https://discord.com/channels/1558611504046153750/1560645507095728278/1569438907714769002'],
+             'rondas': [{'r': 'Cuartos', 'b': [[['Richard', 'Mosqui'], 'Richard', ''],
+                                               [['Majiztral 🇨🇴', 'RICARD'], '', 'sin ganador: espera en ✅ Decidir']]},
+                        {'r': 'Final', 'b': [[['Richard', 'Vandu'], 'Richard', 'ganador según #veredictos']]}]}
+    _otra = dict(_c597, n=601, nombre='(sin titulo)', links=[], rondas=[])
+    _k597 = lambda x: {'ricard': 'richard'}.get(E.norm(x), E.norm(x))      # noqa: E731  (el ranking: RICARD es Richard)
+    _fin = ('RED BULL COLOMBIA', 'FINAL', 'RICARD vs VANDU', 'última ronda y no dice campeón', ['RICARD', 'VANDU'])
+    _cua = ('RED BULL COLOMBIA', 'CUARTOS', 'Majiztral 🇨🇴 vs RICARD', 'no aparece nadie después',
+            ['Majiztral 🇨🇴', 'RICARD'])
+    _rv0 = de_veredicto_cargado([_cua, _fin], _c597, _k597)
+    _g597 = {'llaves': [{'msg_id': '1569438907714769002'}]}
+    casos = [
+        ('el grupo es el evento cargado por el mensaje de su llave, aunque se llame distinto; sin el mensaje, por el '
+         'nombre, y un «(sin titulo)» sin mensaje no es ninguno',
+         (cargada_de(_g597, 'OTRO NOMBRE', 'LKR', '09/11', [_c597, _otra]) or {}).get('n') == 597
+         and (cargada_de({'llaves': [{'msg_id': '1'}]}, 'RED BULL COLOMBIA', 'LKR', '09/11', [_c597]) or {}).get('n')
+         == 597 and cargada_de({'llaves': [{'msg_id': '1'}]}, '(sin titulo)', 'LKR', '09/11', [_otra]) is None),
+        ('la final que dijo #veredictos vuelve del evento cargado, con el lado como lo escribe la llave (RICARD)',
+         [(d[1], g_) for d, g_ in _rv0] == [('FINAL', 'RICARD')]),
+        ('y la de cuartos que el evento cargado tiene sin ganador sigue siendo una duda',
+         not any(d is _cua for d, _g in _rv0)),
+        ('lo que el evento cargado ganó sin #veredictos no vuelve: eso es otra cosa (la copia, R4 de ✅ Decidir)',
+         de_veredicto_cargado([_fin], dict(_c597, rondas=[{'r': 'Final', 'b': [[['Richard', 'Vandu'], 'Richard', '']]}]),
+                              _k597) == []),
+        ('ni si los lados no son los mismos', de_veredicto_cargado(
+            [_fin[:4] + (['RICARD', 'MOSQUI'],)], _c597, _k597) == []),
+    ]
+    # ⚖️ lo que suma `main()` (revisión del frente, 20/11/2026): la final vuelve como fila, con la misma nota, y la duda
+    # sale de las que se preguntan. Con un veredicto de esa pareja todavía en la memoria, en cambio, no: es una revancha
+    # o una corrección (`ganador_por_veredicto()` da `None` a propósito), y se le pregunta a Dlx
+    _b597 = {'evento': 'RED BULL COLOMBIA', 'servidor': 'LKR', 'fecha': '09/11', 'participantes': 16}
+    _nv, _dq, _rv1 = sumar_veredicto_vencido([_b597], [_cua, _fin], _c597, _b597, 'RED BULL COLOMBIA', 'LKR', '09/11',
+                                             16, _k597)
+    _h597 = [{'guild': '1558611504046153750', 'cuando': '2026-11-10T02:00:00+00:00'}]
+    _vv = [{'g': '1558611504046153750', 'a': 'RICARD', 'b': 'VANDU', 'ganador': 'VANDU',
+            'pub': int(datetime.datetime(2026, 11, 10, 3, 0, tzinfo=datetime.timezone.utc).timestamp() * 1000)}]
+    _nv2, _dq2, _rv2 = sumar_veredicto_vencido([_b597], [_cua, _fin], _c597, _b597, 'RED BULL COLOMBIA', 'LKR', '09/11',
+                                               16, _k597, vigente=lambda lados: veredicto_vigente(lados, _h597, _vv))
+    casos += [
+        ('el #597 en `main()`: la final vuelve como una fila RICARD gana a VANDU con «ganador según #veredictos», y en '
+         'las dudas queda sólo la de cuartos',
+         [(f['ronda'], f['ladoA'], f['ladoB'], f['ganador'], f['notas']) for f in _nv]
+         == [('final', 'RICARD', 'VANDU', 'RICARD', 'ganador según #veredictos')] and _dq == [_cua]),
+        ('pero con un veredicto de esa pareja todavía en la memoria (otro ganador: una revancha), no vuelve nada: la duda '
+         'se queda para Dlx', _nv2 == [] and _rv2 == [] and _dq2 == [_cua, _fin]
+         and veredicto_vigente(['RICARD', 'VANDU'], _h597, _vv) and not veredicto_vigente(['RICARD', 'VANDU'], _h597, [])
+         and not veredicto_vigente(['RICARD', 'VANDU'], [{'guild': '1', 'cuando': _h597[0]['cuando']}], _vv)),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+
+    # 🗑️ RANKED 1 (FDS, #627): se publicó el 10/11 a las 6:53 PM ET (1569862472523980801, seis octavos), el organizador
+    # la borró y el 12/11 a las 7:35 PM la volvió a publicar completa (1570597974667432037). Esa noche se votaron 11
+    # batallas en #votaciones (1569865021301858345, otro canal). La lectura del 16/11 ya no trae el mensaje del 10/11
+    print('\n  🗑️ la llave que se borró y se volvió a publicar')
+    _gfd, _cfd, _cvo = '1489848581203689535', '1500675902042931280', '1536574435761332334'
+    _lnk = lambda c, m: 'https://discord.com/channels/%s/%s/%s' % (_gfd, c, m)      # noqa: E731
+    _l_o, _l_p = _lnk(_cfd, '1569862472523980801'), _lnk(_cfd, '1570597974667432037')
+    _oct6 = [('Scot 🇦🇷', 'Raizer🇵🇪'), ('Dios 🇲🇽', 'Lrs🇦🇷'), ('CRK 🇲🇽', 'Soul B 🇨🇱'),
+             ('Leyenda.X5 🇦🇷', 'Artezzy 🇵🇪'), ('Scot 🇦🇷', 'Nxuz🇵🇪'), ('CrisZJ 🇵🇪', 'Mat MC 🇧🇴')]
+    _ver = lambda bs: '`[ OCTAVOS ]`\n' + '\n'.join('⌞%s⌝ 🆚 ⌞%s⌝' % b for b in bs)    # noqa: E731
+    # la del 12/11, como la escribió el organizador
+    _P = {'msg_id': '1570597974667432037', 'guild': _gfd, 'canal_id': _cfd, 'servidor': 'FDS',
+          'cuando': '2026-11-13T00:35:37.460000+00:00',
+          'texto': 'RANKED | #1\n\nOCTAVOS DE FINAL | 4x4 - 5 entradas\n\n'
+                   + '\n'.join('%s [ %s ] vs [ %s ]' % (n, a, b) for n, (a, b) in zip(
+                       '①②③④①②③④', _oct6 + [('Calíz 🇲🇽', 'Mcarepa 🇻🇪'), ('OKAM🇨🇷', 'Vilca🇧🇲')]))
+                   + '\n\nCUARTOS DE FINAL  | MIN. IDA Y VUELTA\n\n① [ Raizer🇵🇪 ] vs [ Dios 🇲🇽 ]\n'
+                     '② [ Nxuz🇵🇪 ] vs [ CrisZJ 🇵🇪 ]\n③  [ Soul B 🇨🇱 ] vs [ Artezzy 🇵🇪 ]\n'
+                     '④ [ Mcarepa 🇻🇪 ] vs [ OKAM🇨🇷 ]'}
+    _gP = lambda: {'llaves': [dict(_P)], 'plantel': plantel(_P['texto'])}          # noqa: E731
+    # la del 10/11, como la guardó #veredictos (`datos/veredictos.json`): en FDS ese canal también es de veredictos
+    _O = {'id': '1569862472523980801', 'g': _gfd, 'canal': _cfd, 'pub': 1794354780084, 'texto': _ver(_oct6)}
+    _V = {'id': '1569865021301858345', 'g': _gfd, 'canal': _cvo, 'pub': 1794355387760, 'texto': _ver([
+        ('CALIZ', 'MCAREPA'), ('NC', 'RAIZER'), ('DIOS', 'LRS'), ('CRK', 'SOUL B'), ('ARTESI', 'MITO.X10'),
+        ('NXUZ', 'SCOT'), ('CRISZJ', 'MATO MC')])}
+    _leidos = {'1570597974667432037', '1570572793651798197'}
+    _bor = lambda ver=(_O, _V), rl=None, le=_leidos, cg=(), ns=('RANKED 1',): fecha_de_la_borrada(   # noqa: E731
+        _gP(), publicaciones_conocidas(list(ver), rl), le, 'FDS', ns, list(cg))
+    _b0 = _bor()
+    _c627 = {'n': 627, 'nombre': 'RANKED 1', 'sv': 'FDS', 'fecha': '12/11', 'links': [_l_p]}
+    # la cola de relectura, como la deja `marcar_releer()` con la llave del 10/11
+    _rl = {}
+    marcar_releer({'llaves': [{'msg_id': '1569862472523980801', 'canal_id': _cfd, 'texto': _ver(_oct6)}]},
+                  'RANKED 1', 'FDS', '10/11', _rl)
+    _rl = guardar_releer(_rl, aplicar=False)
+    _gPb = dict(_gP(), _borrada=_b0 or {})
+    _rlP = {}
+    marcar_releer(_gPb, 'RANKED 1', 'FDS', '10/11', _rlP)
+    _rlP = guardar_releer(_rlP, aplicar=False)
+    casos = [
+        ('la del 12/11 sin cargar lleva la fecha del 10/11 y, primero, el link del mensaje borrado; fecha_de() la dice',
+         bool(_b0) and _b0['fecha'] == '10/11' and _b0['links'] == [_l_o] and fecha_de(_gPb) == '10/11'
+         and links_del_grupo(_gPb) == [_l_o, _l_p] and '6 de 8 parejas de octavos' in _b0['por']),
+        ('ya cargada (el #627, por el link de su mensaje), no se toca: corregirla es una pregunta para Dlx; tampoco si '
+         'se cargó con otro nombre',
+         _bor(cg=[_c627]) is None and _bor(cg=[dict(_c627, nombre='(sin titulo)')]) is None),
+        ('ni con su mismo nombre, servidor y fecha cargado aunque sin el link (una llave cargada a mano)',
+         _bor(cg=[dict(_c627, links=[])]) is None and bool(_bor(cg=[dict(_c627, links=[], nombre='RANKED 2')]))),
+        ('si la lectura trae el mensaje del 10/11, agrupar() ya decidió: no es una borrada',
+         _bor(le=_leidos | {'1569862472523980801'}) is None),
+        ('#votaciones no: 4 de sus 7 octavos están en la llave, pero es otro canal y el mensaje sigue ahí',
+         _bor(ver=[_V]) is None),
+        ('más de 3 días antes, o después, no es esta llave',
+         _bor(ver=[dict(_O, pub=_O['pub'] - 2 * 86400000)]) is None
+         and _bor(ver=[dict(_O, pub=1794530137460 + 60000)]) is None),
+        ('con 2 parejas iguales no alcanza aunque sean la mitad: se repiten entre eventos (DIOS vs RAIZER en RANKED 2)',
+         _bor(ver=[dict(_O, texto=_ver(_oct6[:2] + [('Okam', 'Ezze'), ('Tomy', 'Luck')]))]) is None),
+        ('ni 3 de 8: menos de la mitad',
+         _bor(ver=[dict(_O, texto=_ver(_oct6[:3] + [('Okam', 'Ezze'), ('Tomy', 'Luck'), ('Izaya', 'Choza'),
+                                                    ('Nito', 'Tokio'), ('Showsero', 'Vilca')]))]) is None),
+        ('ni con otra primera ronda (los mismos seis, como cuartos)',
+         _bor(ver=[dict(_O, texto=_ver(_oct6).replace('OCTAVOS', 'CUARTOS'))]) is None),
+        ('la cola de relectura guarda la primera ronda, y con ella alcanza aunque #veredictos ya no la tenga',
+         _rl.get('1569862472523980801', {}).get('ronda') == 'OCTAVOS'
+         and len(_rl['1569862472523980801'].get('pares') or []) == 6
+         and (_bor(ver=(), rl=_rl) or {}).get('fecha') == '10/11'),
+        ('una entrada de la cola sin parejas (las de antes) no cuenta',
+         _bor(ver=(), rl={'1569862472523980801': {'canal': _cfd, 'sv': 'FDS', 'evento': 'RANKED 1'}}) is None),
+        ('la del 12/11 que sigue esperando guarda la borrada (antes), y la corrida siguiente la conserva sin nada más',
+         _rlP.get('1570597974667432037', {}).get('antes') == [_l_o]
+         and (_bor(ver=(), rl=_rlP) or {}).get('fecha') == '10/11'),
+        ('la que ya se cargó con la fecha del 10/11 la conserva, con su link viejo, aunque nadie recuerde la borrada',
+         (_bor(ver=(), cg=[dict(_c627, fecha='10/11', links=[_l_o, _l_p])]) or {}).get('links') == [_l_o]
+         and (_bor(ver=(), cg=[dict(_c627, fecha='10/11', links=[_l_o, _l_p])]) or {}).get('fecha') == '10/11'),
+        ('y si el mensaje viejo está en la lectura, o la cargada ya es de esa fecha, no hay nada que conservar',
+         _bor(ver=(), cg=[dict(_c627, fecha='10/11', links=[_l_o, _l_p])], le=_leidos | {'1569862472523980801'})
+         is None and _bor(ver=(), cg=[dict(_c627, links=[_l_o, _l_p])]) is None),
+        ('un 5 vidas o un pedazo suelto (_chico) no se buscan',
+         fecha_de_la_borrada({'llaves': [dict(_P, _chico=True)]}, publicaciones_conocidas([_O]), _leidos, 'FDS',
+                             cargadas=[]) is None
+         and fecha_de_la_borrada({'llaves': [dict(_P, vidas={'x': 1})]}, publicaciones_conocidas([_O]), _leidos,
+                                 'FDS', cargadas=[]) is None),
+    ]
+    # 🔴 (revisión del frente, 20/11/2026) LA FECHA DE LA BORRADA SE GUARDA, como el nombre: a los 21 días #veredictos se
+    # olvida y la cola sólo anota las incompletas; una llave sin cargar («No cuenta», en ✅ Decidir, retenida) pasaba a
+    # leerse con su propia fecha y entraba como otro evento. Lo guardado (`borradas` de `NOMBRES`) no vence
+    _gb0 = dict(_gP(), _borrada=_b0 or {})
+    _guard = borradas_a_guardar([_gb0], {})
+    _sinmem = (lambda: fecha_de_la_borrada(_gP(), publicaciones_conocidas((), None, _guard), _leidos, 'FDS', ('RANKED 1',),
+                                           []))()
+    # y lo que hace `main()`: el grupo de RANKED 1, sin el #627 cargado y con él; y el nombre guardado, también para la borrada
+    _gm1, _gm2 = _gP(), _gP()
+    _mb1 = marcar_borradas([_gm1], publicaciones_conocidas([_O, _V]), _leidos, {}, [])
+    _mb2 = marcar_borradas([_gm2], publicaciones_conocidas([_O, _V]), _leidos, {}, [_c627])
+    _nomR = {'nombre': 'RANKED 1', 'anuncio': '', 'sv': 'FDS', 'autor_h': ''}
+    casos += [
+        ('la del 12/11 sin cargar, sin #veredictos ni la cola, sigue del 10/11 con lo guardado (el mensaje borrado, su '
+         'primera ronda y su fecha)', set(_guard) == {'1569862472523980801'} and _guard['1569862472523980801']['fecha']
+         == '10/11' and len(_guard['1569862472523980801']['pares']) == 6 and (_sinmem or {}).get('fecha') == '10/11'),
+        ('y lo ya guardado no se vuelve a guardar', borradas_a_guardar([_gb0], _guard) == {}),
+        ('el «por» dice que esta lectura ya no lo trae, no que se borró (la regla no lo comprueba)',
+         'esta lectura ya no lo trae' in (_b0 or {}).get('por', '') and 'ya no está' not in (_b0 or {}).get('por', '')),
+        ('en `main()`: RANKED 1 sin el #627 cargado queda del 10/11 con los links [10/11, 12/11]; con el #627, nada',
+         [(n, f, b['fecha']) for n, _s, f, b in _mb1] == [('RANKED 1', '12/11', '10/11')] and fecha_de(_gm1) == '10/11'
+         and links_del_grupo(_gm1) == [_l_o, _l_p] and _mb2 == [] and not _gm2.get('_borrada')),
+        ('y el nombre que se guarda para el grupo va también al mensaje borrado (por ahí cruza el calendario)',
+         nombres_de_la_borrada(_gm1, {'1570597974667432037': _nomR}, {}) == {'1569862472523980801': _nomR}
+         and nombres_de_la_borrada(_gm1, {}, {'1569862472523980801': _nomR, '1570597974667432037': _nomR}) == {}
+         and nombres_de_la_borrada(_gm2, {'1570597974667432037': _nomR}, {}) == {}),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+
+    # 👥 LA BANDERA DENTRO DE UNA LLAVE (auditoría del 19/11/2026, punto 15): el mismo nombre con otra bandera en dos
+    # batallas de la misma ronda, y la bandera del equipo entre rondas. Las llaves, recortadas de las de verdad; la
+    # Lista, las firmas y las inscripciones van de mentira y fijas —como pasa en el caché—, para que la prueba no
+    # dependa de la Lista de hoy
+    print('\n  la bandera dentro de una llave: dos con el mismo nombre, y la del equipo')
+    _hm_antes = (_POR_BANDERA.get('d'), _PERS[0], _INSC[0], dict(_PERS_SV))
+    _POR_BANDERA['d'] = ({'number': ('Number', 'uy', '458'), 'numberve': ('Number VE', 've', '131'),
+                          'abraham': ('Abraham', 've', '148'), 'abrahamh': ('AbrahamH', 'sv', '102'),
+                          'zetryko': ('Zetryko', 'cl', '661'), 'jeixder': ('JEIXDER', 'pe', '123'),
+                          'eze': ('Eze', 'ar', '341')},
+                         {('number', 'uy'): {'458'}, ('number', 've'): {'131'}, ('abraham', 've'): {'143'},
+                          ('abraham', ''): {'102'}, ('zetryko', 'cl'): {'661'}, ('jeixder', 'ar'): {'123'},
+                          ('jeixder', 'pe'): {'123'}})
+    _POR_BANDERA.pop('memo', None)
+    _PERS[0] = ({'number': {'id:458'}, 'numberve': {'id:131'}, 'abraham': {'id:148'}, 'zetryko': {'id:661'},
+                 'jeixder': {'id:123'}, 'eze': {'id:341'}, 'ezee': {'id:341'}},
+                {'id:458', 'id:131', 'id:148', 'id:661', 'id:123', 'id:341'})
+    # la inscripción que causaba la fusión: la única de CH es «Number 🇻🇪»; la de FDS, «Abraham» sin bandera
+    _INSC[0] = {'CH': ['Number 🇻🇪'], 'FDS': ['Abraham'], 'ACAD': ['Zetryko 🇨🇱', 'Jeixder 🇦🇷']}
+    _PERS_SV.clear()
+    _PERS_SV.update({'CH': {}, 'FDS': {}, 'ACAD': {}})
+    try:
+        _g = {'CH': '1074328197400887388', 'FDS': '1489848581203689535', 'ACAD': '765045834647339038'}
+        _gg = ('# GG SANGRERAP 1\n`[ OCTAVOS ]`\n⌞Luck 🇵🇾⌝ 🆚 ⌞Artezzy 🇵🇪⌝\n⌞Sin límites 🇵🇪⌝ 🆚 ⌞Abraham 🇻🇪⌝\n'
+               '⌞Mato 🇧🇴⌝ 🆚 ⌞ChopAntiTrans🇭🇳⌝\n⌞Abraham 🇭🇳⌝ 🆚 ⌞Leyenda.X5 🇦🇷⌝\n`[ CUARTOS ]`\n'
+               '⌞Luck 🇵🇾⌝ 🆚 ⌞Sin límites 🇵🇪⌝\n⌞ChopAntiTrans🇭🇳⌝ 🆚 ⌞Abraham 🇭🇳⌝\n`[ FINAL ]`\n'
+               '⌞Sin límites 🇵🇪⌝ 🆚 ⌞ChopAntiTrans🇭🇳⌝\nCAMPEÓN: ChopAntiTrans🇭🇳')
+        _hgg = {'texto': _gg, 'guild': _g['FDS'], 'servidor': 'FDS', 'fecha': '14/10'}
+        _fgg = marcar_revividos(filas_de(_hgg)[0], [_gg])
+        _mj = ('# MANIJA Y NUEVA ERA VOL.1\n`[ OCTAVOS ]`\n⌞Blitz 🇵🇪⌝ 🆚 ⌞Number 🇺🇾⌝ 🆚 ⌞Iguana 🇵🇪⌝\n'
+               '⌞Number 🇻🇪⌝ 🆚 ⌞el familiar⌝ 🆚 ⌞Xclusivo 🇻🇪⌝\n⌞Snow 🇨🇴⌝ 🆚 ⌞NC 🇪🇬⌝\n⌞Soul B 🇨🇱⌝ 🆚 ⌞Cronox 🇨🇱⌝\n'
+               '`[ CUARTOS ]`\n⌞Number 🇺🇾⌝ 🆚 ⌞Makma 🇻🇪⌝\n⌞Snow 🇨🇴⌝ 🆚 ⌞Soul b 🇨🇱⌝\n`[ FINAL ]`\n'
+               '⌞Makma 🇻🇪⌝ 🆚 ⌞Soul b 🇨🇱⌝\nCAMPEÓN: Soul b 🇨🇱')
+        _fmj, _dmj, _s = filas_de({'texto': _mj, 'guild': _g['CH'], 'servidor': 'CH', 'fecha': '29/09'})
+        _fb = ('# FAT BATTLES FECHA 6\n`[ OCTAVOS ]`\n⌞ZETRYKO 🇨🇴⌝ 🆚 ⌞ANDY 🇵🇪⌝\n⌞ZETRYKO 🇨🇱⌝ 🆚 ⌞GEOKA 🇦🇷⌝\n'
+               '⌞PANCHOK 🇨🇱⌝ 🆚 ⌞DAMIAN 🇵🇪⌝\n⌞ECLIPSE 🇨🇱⌝ 🆚 ⌞VR 🇨🇴⌝\n`[ CUARTOS ]`\n⌞ANDY 🇵🇪⌝ 🆚 ⌞ZETRYKO 🇨🇱⌝\n'
+               '⌞PANCHOK 🇨🇱⌝ 🆚 ⌞ECLIPSE 🇨🇱⌝\n`[ FINAL ]`\n⌞ZETRYKO 🇨🇱⌝ 🆚 ⌞ECLIPSE 🇨🇱⌝\nCAMPEÓN: ZETRYKO 🇨🇱')
+        _ffb = marcar_revividos(filas_de({'texto': _fb, 'guild': _g['ACAD'], 'servidor': 'ACAD', 'fecha': '09/10'})[0],
+                                [_fb])
+        _vh = ('# VALHALLA VOL1\n`[ CUARTOS ]`\n⌞WARRIORVID 🇨🇴⌝ 🆚 ⌞JEIXDER 🇦🇷⌝\n⌞JEIXDER🇵🇪⌝ 🆚 ⌞NXUZ 🇵🇪⌝\n'
+               '`[ FINAL ]`\n⌞WARRIORVID 🇨🇴⌝ 🆚 ⌞JEIXDER🇵🇪⌝\nCAMPEÓN: WARRIORVID 🇨🇴')
+        _fvh = marcar_revividos(filas_de({'texto': _vh, 'guild': _g['ACAD'], 'servidor': 'ACAD', 'fecha': '04/10'})[0],
+                                [_vh])
+        _six = '`[ OCTAVOS ]`\n⌞six🇮🇶⌝ 🆚 ⌞Romeo🇲🇽⌝\n⌞six🇦🇷⌝ 🆚 ⌞Monet 🇲🇽⌝\n`[ FINAL ]`\n⌞six🇦🇷⌝ 🆚 ⌞Romeo🇲🇽⌝'
+
+        # entre rondas, la bandera del equipo: las filas como las deja el lector
+        def _fr(r, a, b, n=''):
+            return {'evento': 'X', 'servidor': 'FFA', 'fecha': '01/11', 'ronda': r, 'ladoA': a, 'ladoB': b,
+                    'ganador': a, 'notas': n}
+        _ids = marcar_revividos([_fr('semifinales', 'GUESS + nemmii_as', '.SosaATR + ONDADISKO 🇨🇱 🇺🇾'),
+                                 _fr('final', 'PRESAGIO 🇦🇷 + NC 🇦🇷 + AGUSTÍN51K',
+                                     'GUESS 🇦🇷 + nemmii_as + ONDADISKO 🇨🇱')])
+        _q10 = marcar_revividos([_fr('semifinales', 'agus🇦🇷+six🇦🇷', 'geoka 🇧🇫+vandu🇨🇦'),
+                                 _fr('final', 'agus🇦🇷+six🇦🇷+geoka🇦🇷', 'Molusco 🇨🇻+tam🇻🇪+yinn🇲🇦')])
+        _av = marcar_revividos([_fr('cuartos', 'EddyLaSombra 🇱🇷', 'nc🇲🇿+gocho🇲🇿+tenor🇲🇿'),
+                                _fr('cuartos', 'Mito🇦🇷 + gocho🇨🇴 + tenor🇻🇪', 'Yinn🇲🇦 + xx🇮🇨 + tam🇻🇪')])
+        _q17 = [_fr('semifinales', 'Rizas🇻🇪', 'ezee🇧🇷+pichula🇦🇷'),
+                _fr('semifinales', 'gocho🇨🇴+ezee🇦🇷+agus🇦🇷', 'xr 🇧🇼'),
+                _fr('final', 'Rizas🇻🇪', 'gocho🇨🇴+ezee🇦🇷+agus🇦🇷')]
+        _fq17 = marcar_revividos([dict(f) for f in _q17])
+        # 🔴 revisión del 20/11/2026: «Zeta 🇨🇴 ≠ Zeta 🇲🇽» (guía de Dlx, 23/09, parte 5, `no_confundir`) con Zeta de UNA
+        # fila de la Lista: el de SR pierde octavos y el de La Copa Underap juega cuartos. El `no_confundir`, de mentira
+        # y fijo como lo demás; sin él, la fila única sigue juntándolos (lo de d9a5423b4)
+        _PERS[0] = (dict(_PERS[0][0], zeta={'id:535'}), _PERS[0][1] | {'id:535'})
+        _zeta = [dict(_fr('octavos', 'ANDY 🇵🇪', 'Zeta 🇨🇴'), servidor='ACAD'),
+                 dict(_fr('cuartos', 'Zeta 🇲🇽', 'Bea 🇦🇷'), servidor='ACAD')]
+        _dist_antes = E._DISTINTOS[0]
+        try:
+            E._DISTINTOS[0] = {frozenset(['zeta'])}
+            _fzeta = marcar_revividos([dict(f) for f in _zeta])
+            E._DISTINTOS[0] = set()
+            _fzeta_x = marcar_revividos([dict(f) for f in _zeta])
+        finally:
+            E._DISTINTOS[0] = _dist_antes
+        # la llave de #veredictos (`hallazgo_de_veredicto()`): la GG SANGRERAP 1 como si viniera de #votaciones, con la
+        # inscripción «Abraham» de FDS; y el draft que dice sólo el anuncio
+        _t521 = _ms_de('2026-10-14T23:00:00+00:00')
+        _V521 = {'batallas': [['OCTAVOS', ['Sin límites 🇵🇪', 'Abraham 🇻🇪'], 'Sin límites 🇵🇪', '', []],
+                              ['OCTAVOS', ['Abraham 🇭🇳', 'Leyenda.X5 🇦🇷'], 'Abraham 🇭🇳', '', []],
+                              ['CUARTOS', ['ChopAntiTrans🇭🇳', 'Abraham 🇭🇳'], 'ChopAntiTrans🇭🇳', '', []],
+                              ['FINAL', ['Sin límites 🇵🇪', 'ChopAntiTrans🇭🇳'], 'ChopAntiTrans🇭🇳', '', []]],
+                 'canal': 'v', 'id': str((_t521 - 1420070400000) << 22), 'pub': _t521, 'ed': _t521, 'g': _g['FDS']}
+        _hv521 = hallazgo_de_veredicto(_V521, {'guild': _g['FDS'], 'servidor': 'FDS', 'fecha': '14/10'},
+                                       conocidos=['Abraham'])
+        _fv521 = filas_de(_hv521, nombre='GG SANGRERAP 1', fecha='14/10')[0]
+        _hgg_p = {'texto': _gg, 'guild': _g['FDS'], 'servidor': 'FDS', 'fecha': '14/10'}
+        filas_de(_hgg_p, formato='Pandillas · GG SANGRERAP 1')
+        _PERS[0] = ({}, set())
+        _fq17x = marcar_revividos([dict(f) for f in _q17])
+        _hom_gg = homonimos_de_ronda(_gg, 'FDS')
+    finally:
+        _POR_BANDERA.pop('d', None)
+        _POR_BANDERA.pop('memo', None)
+        if _hm_antes[0] is not None:
+            _POR_BANDERA['d'] = _hm_antes[0]
+        _PERS[0], _INSC[0] = _hm_antes[1], _hm_antes[2]
+        _PERS_SV.clear()
+        _PERS_SV.update(_hm_antes[3])
+
+    def _notas(fs):
+        return ' '.join(f.get('notas') or '' for f in fs)
+    _lados = [(f['ronda'], f['ladoA'], f['ladoB']) for f in _fgg]
+    casos = [
+        ('GG SANGRERAP 1 (#521, FDS, 14/10): «Abraham 🇻🇪» pierde octavos y «Abraham 🇭🇳» gana los suyos; la inscripción '
+         '«Abraham» no les borra la bandera y no sale «Revivido: Abraham»',
+         'Revivido' not in _notas(_fgg) and ('octavos', 'Sin límites 🇵🇪', 'Abraham 🇻🇪') in _lados
+         and ('octavos', 'Abraham 🇭🇳', 'Leyenda.X5 🇦🇷') in _lados and ('cuartos', 'ChopAntiTrans🇭🇳', 'Abraham 🇭🇳') in _lados),
+        ('… y como la 🇭🇳 no es de nadie de la Lista, no se elige: se pregunta',
+         _hom_gg.get('abraham', {}).get('es') is None and _hgg.get('_homonimos')
+         and pregunta_homonimos('GG SANGRERAP 1', 'FDS', '14/10', _hgg['_homonimos'][0]).startswith(
+             '«Abraham 🇻🇪» y «Abraham 🇭🇳» pelean en dos batallas de octavos de GG SANGRERAP 1 (FDS, 14/10)')),
+        ('… y la pregunta dice lo que se sabe de cada bandera y qué hace cada respuesta (revisión del 20/11: «Está bien '
+         'así» y «Hay que revisarlo» no decían quién es cada uno)',
+         all(x in pregunta_homonimos('GG SANGRERAP 1', 'FDS', '14/10', _hgg['_homonimos'][0])
+             for x in ('«Abraham 🇻🇪» es Abraham, de la Lista', '«Está bien así»: siguen cobrando como uno',
+                       '«Hay que revisarlo» y escribe en 📝 NOTA'))),
+        ('… también si la llave viene de #veredictos: «Abraham 🇻🇪» y «Abraham 🇭🇳» no pasan a la inscripción «Abraham» '
+         '(`hallazgo_de_veredicto()`), y se pregunta igual',
+         ('octavos', 'Sin límites 🇵🇪', 'Abraham 🇻🇪') in [(f['ronda'], f['ladoA'], f['ladoB']) for f in _fv521]
+         and ('cuartos', 'ChopAntiTrans🇭🇳', 'Abraham 🇭🇳') in [(f['ronda'], f['ladoA'], f['ladoB']) for f in _fv521]
+         and bool(_hv521.get('_homonimos'))),
+        ('… y en un evento que dice «Pandillas» sólo en el anuncio, `filas_de()` tampoco separa: lo mismo que decide '
+         '`marcar_revividos()` con ese formato',
+         homonimos_de_ronda(_gg, 'FDS', formato='Pandillas · GG SANGRERAP 1') == {} and not _hgg_p.get('_homonimos')),
+        ('«Zeta 🇨🇴 ≠ Zeta 🇲🇽» (guía de Dlx, parte 5): una fila de la Lista, pero declarados dos por la bandera; el que '
+         'pierde octavos y el que juega cuartos no son un revivido (sin la declaración, sí)',
+         'Revivido' not in _notas(_fzeta) and 'Revivido: Zeta 🇨🇴' in _notas(_fzeta_x)),
+        ('MANIJA Y NUEVA ERA VOL.1 (#569, CH, 29/09): «Number 🇺🇾» gana su octavo y pierde los cuartos, y «Number 🇻🇪» —Number '
+         'VE— ya no «pasa» con él: su batalla espera en ✅ Decidir',
+         [(f['ronda'], f['ladoA'], f['ladoB']) for f in _fmj if 'Number' in f['ladoA'] + f['ladoB']]
+         == [('octavos', 'Number 🇺🇾', 'Blitz 🇵🇪'), ('octavos', 'Number 🇺🇾', 'Iguana 🇵🇪'),
+             ('cuartos', 'Makma 🇻🇪', 'Number 🇺🇾')]
+         and any('Number VE' in d[2] for d in _dmj)),
+        ('FAT BATTLES FECHA 6 (#438, ACAD, 09/10): «ZETRYKO 🇨🇴» pierde octavos con Andy y el campeón «ZETRYKO 🇨🇱» no sale '
+         'revivido, aunque Zetryko sea una sola fila de la Lista',
+         'Revivido' not in _notas(_ffb)
+         and ('octavos', 'ANDY 🇵🇪', 'ZETRYKO 🇨🇴') in [(f['ronda'], f['ladoA'], f['ladoB']) for f in _ffb]),
+        ('VALHALLA VOL1 (#400, ACAD, 04/10): «JEIXDER 🇦🇷» y «JEIXDER🇵🇪» los firmó la misma cuenta: es uno, y es el revivido '
+         'de siempre; en FFA no se separa nunca (Six, #593)',
+         'Revivido: Jeixder' in _notas(_fvh) and homonimos_de_ronda(_vh, 'ACAD').get('jeixder', {}).get('es') == 'uno'
+         and homonimos_de_ronda(_six, 'FFA') == {} and homonimos_de_ronda(_six, 'CH') != {}),
+        ('IDS V.2 (#464, URBF, 12/10): la parte con dos banderas («ONDADISKO 🇨🇱 🇺🇾») no separa: Ondadisko es drafteado',
+         'Drafteado: ONDADISKO' in _notas(_ids)),
+        ('QCYO RAPEEN 10 (#565, FFA, 03/11) y ALL VALLEY (#609, FFA, 11/11): el lado entero con la misma bandera es la del '
+         'equipo: Geoka es drafteado, y gocho y tenor revividos',
+         'Drafteado: geoka' in _notas(_q10) and 'Revivido: gocho' in _notas(_av) and 'Revivido: tenor' in _notas(_av)),
+        ('QCYO RAPEEN 17 (#647, FFA, 15/11): «ezee🇧🇷» y «ezee🇦🇷» son una sola fila de la Lista (Eze): revivido. Sin la '
+         'fila, la bandera sigue separando a quien el sistema no conoce (Dlx, 25/09)',
+         'Revivido: ezee' in _notas(_fq17) and 'Revivido: ezee' not in _notas(_fq17x)),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+
+    # 🔴 LA INSCRIPCIÓN COMO CANDIDATO (19/11/2026): sin la mención que no es el nombre, con la que es un integrante, y
+    # sin el «+» de «me anoto». Son inscripciones reales de `anuncios.json`, en su orden (la más nueva primero)
+    print('\n  la inscripción, como candidato de la canonización')
+    _liz = '<@1469704413013737585> Lizzenin 🇦🇷'
+    _krv = [candidato_de(t) for t in ('+Kravitz🇨🇷', '<@1555067257376346122>🇪🇸+KRAVITZ🇨🇷')]
+    # el lado de cuartos del #628 canonizado con las inscripciones de FFA de esa noche (y la de Jahno solo), partido como
+    # lo parte el motor
+    import equipos as _EQ
+    _eq628 = _EQ.integrantes(E.canonizador([candidato_de(t) for t in (
+        'Jahno 🇦🇷', '0223 🇧🇧 y Jahno 🇧🇧', 'Jahno 🇦🇷 + El que pinte')])('0223 🇺🇦 + Jahno 🇺🇦'))
+    casos = [
+        ('MULTIVERS VIDA O MUERTE (#658, LKR, 12/11): «<@1469…> Lizzenin 🇦🇷», que anotó otra cuenta, es «Lizzenin 🇦🇷»; '
+         'la semifinal no la cobra «1469704413013737585 Lizzenin 🇦🇷»',
+         candidato_de(_liz) == 'Lizzenin 🇦🇷' and E.canonizador([candidato_de(_liz)])('Lizzenin 🇦🇷') == 'Lizzenin 🇦🇷'),
+        ('JKWODJAKB V.1 (#595, FFA, 09/11): la mención que es un integrante se queda —«<@1555…>🇪🇸+KRAVITZ🇨🇷» es Zaik + '
+         'Kravitz— y el «+» de «+Kravitz🇨🇷» se va: el Kravitz que jugó solo es «Kravitz🇨🇷», no la pareja ni un lado cortado',
+         _krv[1] == '<@1555067257376346122>🇪🇸+KRAVITZ🇨🇷' and E.canonizador(_krv)('Kravitz 🇨🇺') == 'Kravitz🇨🇷'),
+        ('… y la pareja escrita con «+» o con banderas sigue siendo una pareja',
+         candidato_de('Zaik 🇪🇸  + Kravitz 🇨🇷') == 'Zaik 🇪🇸  + Kravitz 🇨🇷'
+         and candidato_de('27 🇺🇸 Piyi 🇲🇽') == '27 🇺🇸 + Piyi 🇲🇽'),
+        ('TORNEO CLANDESTINO V.2 (#628, FFA, 12/11): «0223 🇧🇧 y Jahno 🇧🇧» es 0223 + Jahno —el «y» se va y no cobra '
+         'cuartos «y Jahno»—, y los otros conectores también («x», «ft», «-»); «yinn» y «xx» no son conectores',
+         _eq628[0] == ['0223 🇧🇧', 'Jahno 🇧🇧']
+         and candidato_de('Yinn🇲🇦 ft xx🇮🇨 y tam🇻🇪') == 'Yinn🇲🇦 + xx🇮🇨 + tam🇻🇪'
+         and candidato_de('Luz 🇨🇱 X GARXZII') == 'Luz 🇨🇱 + GARXZII'
+         and candidato_de('okam🇨🇷 -sosa🇺🇾') == 'okam🇨🇷 + sosa🇺🇾'
+         and candidato_de('yinn 🇨🇦 - mezu 🇨🇦') == 'yinn 🇨🇦 + mezu 🇨🇦'
+         and candidato_de('Oasis🇨🇱 & Rizas🇻🇪') == 'Oasis🇨🇱 & Rizas🇻🇪'),
+        ('… y la mención después del «y» es el otro de la pareja (FFA, 25/10): «Akkamarru🇪🇸 y <@1385…>» no queda '
+         '«Akkamarru🇪🇸 + y»; la mención se queda y el canonizador no se la da a un lado que no la trae',
+         candidato_de('Akkamarru🇪🇸 y <@1385452830684614697>') == 'Akkamarru🇪🇸 + <@1385452830684614697>'
+         and candidato_de('<@1525996330042921081>  yooooo DarnBless 🇨🇴') == 'yooooo DarnBless 🇨🇴'),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+
+    # 🔤 LA GRAFÍA CORTA O CON UNA LETRA CAMBIADA (auditoría del 19/11/2026, punto 20). Las inscripciones son filas reales
+    # de `inscritos_hist.json` (mensaje, servidor, cuenta, nombre, bandera) y las horas, las de cada llave en Discord. La
+    # Lista y los AKAs, los de verdad: Player, Soulb, Oasis, Over y Mc Glock con su cuenta
+    print('\n  la grafía corta o con una letra cambiada, contra lo de ESE servidor y ESE evento')
+    _f1 = lambda a, b, g, n='': {'evento': 'EV', 'servidor': 'X', 'fecha': '', 'ronda': 'cuartos',  # noqa: E731
+                                 'ladoA': a, 'ladoB': b, 'ganador': g, 'notas': n}
+    _l659 = [{'cuando': '2026-11-18T02:50:43+00:00'}]
+    _h659 = [['1572428007501602857', 'LKR', '817387658656874536', 'player', 've'],
+             ['1572441060200947743', 'LKR', '817387658656874536', 'lancerlirical', 've']]
+    _p659 = {E.norm(x) for x in ('Nc-Nacho', 'LANCER L🇻🇪', 'MaYeuTyK', 'Vilca', 'Soulb', 'Papo', 'Puppy', 'NACHO SRK')}
+    _g659 = lambda mapa, hist, pl=_p659: grafias_del_evento(  # noqa: E731
+        [_f1('Nc-Nacho', 'LANCER L🇻🇪', 'Nc-Nacho')], 'LKR', _l659, pl, hist=hist, mapa=mapa, decididos={})
+    _lkr = {'LKR': {'lancer': 'Player'}}
+    _chop = ('✅ 🦹🏻‍♂️🧟‍♂️CHOP COMPE CEO V.3 👻🎃\n \n[OCTAVOS DE FINAL]\n \n[ OJITOS ] 🆚  [LVEL ]\n'
+             '[SIMON ] 🆚  [ LAMBO]\n[  YOR] 🆚  [AGUSTIN  ]\n[ JUKAN ] 🆚  [ GAL MC]\n[COLESITO ] 🆚  [ NC ]\n'
+             '[ CHAMAKO] 🆚  [INGE ]\n[ LETRAS] 🆚  [ LEWITO  ]\n[ Luciano] 🆚  [ Tam] \n \n[CUARTOS DE FINAL]\n \n'
+             '➡️  [SOUL B ] 🆚  [COLESITI ]\n➡️  [ Lambo]🆚 [ELINGE ]\n➡️  [ YOR ] 🆚  [ LETRAS]\n➡️  [yukan ] 🆚  [TAM ]\n')
+    _l648 = [{'cuando': '2026-11-16T02:04:55+00:00'}]
+    _h648 = [['1571706996900499549', 'CH', '645308964141137952', 'ojitosmelancolicos', 'cl']]
+    _q648 = lambda hist: quien_con_grafias(personas('CH'), 'CH', _l648, hist=hist)  # noqa: E731
+    _oct = lambda q: [b[2] for b in E.resolver(_chop, quien=q) if b[0] == 'OCTAVOS' and 'LVEL' in b[1]]  # noqa: E731
+    # la cuenta de Ortiz anotó «Motera» en URBF (14/10): Motera es otra persona de la Lista, con su cuenta
+    _ort = [['1560045852079427649', 'URBF', '554307478326738946', 'motera', '']]
+    _l_ort = [{'cuando': _iso_de((1560045852079427649 >> 22) + 1420070400000 + 600000)}]
+    # la PRADERAP VOL.1 (#479, ACAD, 16/10) recortada, por `filas_de()` entera: con `inscritos_hist.json` de verdad
+    _h479 = {'texto': '# PRADERAP VOL.1\n••• 🌎 OCTAVOS 🌎 ••• \n[Panchok 🇨🇱] VS [Mr Still Billin 🇧🇻] \n'
+                      '[VECA 🇧🇱] VS [Vandu 🇨🇴]\n ••• 🔥 CUARTOS 🔥 ••• \n[Panchok 🇨🇱] VS [VECA 🇧🇱] \n',
+             'guild': '765045834647339038', 'servidor': 'ACAD', 'cuando': '2026-10-16T20:31:59+00:00',
+             'msg_id': '1560752190266548245'}
+    _semi629 = [_f1('Leyenda + monet', 'Park ji sunk🇰🇷  + Chuwin🇪🇸', 'Leyenda + monet', 'ganador según #veredictos')]
+    _l629 = [{'cuando': '2026-11-13T17:33:49+00:00'}]
+    _h629 = [['1570850848764854353', 'ACAD', '979878316846768139', 'parkjisung', 'kr']]
+    _ins629 = ['Park-Ji Sung🇰🇷', 'Park-Ji Sung🇰🇷 + Sebita🇱🇷', 'Chuwin 🇪🇸']
+    # 🔴 REVISIÓN DEL 20/11/2026: lo que el sistema sabe de cada nombre por las inscripciones de `anuncios.json`
+    # (`_inscripciones_solas()`) va de mentira y fijo, para que la prueba no cambie cuando algo se cae de la ventana;
+    # las inscripciones de cada evento son filas reales de `inscritos_hist.json`, y los dueños de las cuentas, los de
+    # verdad de la Lista (Terry, Filozico, Hedorah, Player, Mc Glock, Prodigy, Soulb, Over)
+    # 🪪 Y SIN LOS AKAs QUE LLEGARON DESPUÉS (01/12/2026, al juntar las seis ramas sobre el main de hoy): «ojitos» ya es
+    # Soulb en `datos/akas.json` y «Park ji sunk» es Oasis (Dlx, 21/11). Con el alias, los dos ya son alguien y la regla
+    # de la grafía no se mira —el resultado es el mismo: cobran Soulb y Oasis—. Estos casos prueban la regla, así que
+    # los dos nombres van como el día del evento: sin dueño
+    _sin_aka = {'ojitos', 'parkjisunk'}
+    _pers_antes, _epers_antes = _PERS[0], E._PERSONAS[0]
+    _ib, _lb = _personas_base()
+    _PERS[0] = ({k: v for k, v in _ib.items() if k not in _sin_aka}, _lb)
+    E._PERSONAS[0] = set(E._personas()) - _sin_aka
+    _sv_antes, _nt_antes = dict(_PERS_SV), _NO_TOCAR[0]
+    try:
+        _PERS_SV.update({'LKR': {}, 'URBF': {}, 'FFA': {}, 'CH': {}})
+        _NO_TOCAR[0] = ({'losduenosdetuburra'}, set())
+        # (a) TORNEOS (#620, LKR, 05/11): «LARIX🇦🇷» y la inscripción «larrix» de Terry, 1:44 AM, la única hasta ahí
+        _l620 = [{'cuando': '2026-11-06T03:25:32+00:00'}]
+        _h620 = [['1568078643769376771', 'LKR', '1562656457034440835', 'larrix', 'ar']]
+        _q620_terry = quien_con_grafias(personas('LKR'), 'LKR', _l620, hist=_h620)('LARIX🇦🇷')
+        _PERS_SV['LKR'] = {'larrix': {'id:1498441174728577025'}}     # para el sistema, «larrix» es Filozico
+        _q620 = quien_con_grafias(personas('LKR'), 'LKR', _l620, hist=_h620)('LARIX🇦🇷')
+        _g620 = grafias_del_evento([_f1('LARIX🇦🇷', 'Kravitz', 'LARIX🇦🇷')], 'LKR', _l620, {'larix', 'kravitz'},
+                                   hist=_h620, mapa={}, decididos={})[0][0]['ladoA']
+        _PERS_SV['LKR'] = {}
+        # (b) la (sin titulo) de LKR del 16/11 (#654): «Nitroo🇨🇱» y la inscripción «nitro» de Hedorah, 12:46 AM; la
+        # cuenta de TøKīØ ya había anotado «nitro» el 06/11
+        _l654 = [{'cuando': '2026-11-17T01:03:04+00:00'}]
+        _hed = ['1572050347743125566', 'LKR', '1168982381156388998', 'nitro', 'cl']
+        _tok = ['1568105101850050561', 'LKR', '1249980492951060561', 'nitro', 'cl']
+        _q654_solo = quien_con_grafias(personas('LKR'), 'LKR', _l654, hist=[_hed])('Nitroo🇨🇱')
+        _q654 = quien_con_grafias(personas('LKR'), 'LKR', _l654, hist=[_tok, _hed])('Nitroo🇨🇱')
+        # (c) COMPE DEL VACILE 1 (#368, URBF, 28/09): la cuenta de Player anotó «Steven» 18 minutos antes de la llave
+        _l368 = [{'cuando': '2026-09-28T18:48:58+00:00'}]
+        _h368 = [['1554198759163039826', 'URBF', '817387658656874536', 'steven', 'co']]
+        _g368 = lambda: grafias_del_evento([_f1('Stevenn🇨🇴', 'Nobu', 'Stevenn🇨🇴')], 'URBF', _l368,  # noqa: E731
+                                           {'stevenn', 'nobu'}, hist=_h368, mapa={}, decididos={})[0][0]['ladoA']
+        _s368 = _g368()
+        _PERS_SV['URBF'] = {'steven': {'id:817387658656874536'}}      # como si su cuenta sólo se anotara «Steven»
+        _s368_si = _g368()
+        _PERS_SV['URBF'] = {}
+        # la (sin titulo) de LKR del 10/11: «Lobo Estepario» de Mc Glock, que en LKR anotó también «Kodigo 🇦🇷»
+        _lobo = grafias_del_evento([_f1('LOBO E.🇲🇽', 'Fat N🇨🇴', 'LOBO E.🇲🇽')], 'LKR',
+                                   [{'cuando': '2026-11-11T02:49:29+00:00'}], {'loboe', 'fatn'}, decididos={}, mapa={},
+                                   hist=[['1569905092109533185', 'LKR', '1520281483309224017', 'loboestepario', 'mx']]
+                                   )[0][0]['ganador']
+        # el troll en lo inscripto: «Los dueños de tu burra» (no_rankear), de la cuenta de Prodigy en la #405 (FFA, 05/10)
+        _l405 = [{'cuando': '2026-10-05T20:40:00+00:00'}]
+        _h405 = [['1556764437233537105', 'FFA', '748841088676003932', 'losduenosdetuburra', '']]
+        _burra = quien_con_grafias(personas('FFA'), 'FFA', _l405, hist=_h405)('LOS DUEÑOS DE TU BURR')
+        _NO_TOCAR[0] = (set(), set())
+        _burra_si = quien_con_grafias(personas('FFA'), 'FFA', _l405, hist=_h405)('LOS DUEÑOS DE TU BURR')
+        _NO_TOCAR[0] = ({'losduenosdetuburra'}, set())
+        # lo que Dlx decide para ESE evento, y el nombre exacto de la inscripción (#648)
+        _q648_dec = quien_con_grafias(personas('CH'), 'CH', _l648, hist=_h648, decididos={'ojitos': 'Lvel'})('OJITOS')
+        _q648_exacto = quien_con_grafias(personas('CH'), 'CH', _l648, hist=_h648)('Ojitos melancólicos 🇨🇱')
+        # por `filas_de()` entera: la CHOP COMPE (#648) y la semi de la #629 recortada, con sus inscripciones de verdad
+        _f648 = filas_de({'texto': _chop, 'guild': '1074328197400887388', 'servidor': 'CH',
+                          'cuando': '2026-11-16T02:04:55+00:00'}, hist=_h648)[0]
+        # … y si Dlx hubiera dicho de quién es «OJITOS» en ESE evento, `filas_de()` no lo une por la progresión
+        import decidir as _DEC
+        _qe_antes = _DEC.quien_en_evento
+        try:
+            _DEC.quien_en_evento = lambda ev, sv, fe: {'ojitos': 'Lvel'} if sv == 'CH' else {}
+            _f648_dec = filas_de({'texto': _chop, 'guild': '1074328197400887388', 'servidor': 'CH',
+                                  'cuando': '2026-11-16T02:04:55+00:00'}, hist=_h648)[0]
+        finally:
+            _DEC.quien_en_evento = _qe_antes
+        _t629 = ('# PANDILLAS DE RAP VOL.1\n`[ SEMIFINALES ]`\n⌞Leyenda + monet⌝ 🆚 ⌞Park ji sunk🇰🇷 + Chuwin🇪🇸⌝\n'
+                 '`[ FINAL ]`\n⌞Leyenda + monet⌝ 🆚 ⌞Zanti + Keider⌝\n')
+        _f629 = filas_de({'texto': _t629, 'guild': '765045834647339038', 'servidor': 'ACAD',
+                          'cuando': '2026-11-13T17:33:49+00:00'}, conocidos=_ins629, hist=_h629)[0]
+        # y las filas que suma ✅ Decidir (`_con_grafias_de_grupo()`): la de la #479, con la inscripción de Over
+        _g479 = _con_grafias_de_grupo([_f1('Panchok 🇨🇱', 'Mr Still Billin 🇧🇻', 'Panchok 🇨🇱', 'ganador: ✅ Decidir')],
+                                      'ACAD', {'llaves': [dict(_h479)], 'plantel': {'panchok', 'mrstillbillin'}},
+                                      hist=[['1560741110752481392', 'ACAD', '794200141023412244', 'mrstillballin', 'no']])
+    finally:
+        _PERS_SV.clear()
+        _PERS_SV.update(_sv_antes)
+        _NO_TOCAR[0] = _nt_antes
+    casos = [
+        ('#659 (LKR, 17/11): «LANCER L🇻🇪» es Player —el alias de LKR «Lancer» (Dlx, 17/11) con una letra de más, y la '
+         'cuenta de Player anotada para el evento—; no cobra los 2.000 alguien que no existe',
+         _g659(_lkr, _h659)[0][0]['ladoB'] == 'Player' and _g659(_lkr, _h659)[1][0][1] == 'Player'),
+        ('… sin el alias no: la cuenta de Player anotó dos nombres esa noche («player» y «Lancer lirical»), y una que '
+         'anota dos no dice quién es quién',
+         _g659({}, _h659)[0][0]['ladoB'] == 'LANCER L🇻🇪'),
+        ('… ni si Player no se anotó para ESTE evento, ni si juega en la llave con otro nombre: la segunda prueba',
+         _g659(_lkr, [])[0][0]['ladoB'] == 'LANCER L🇻🇪'
+         and _g659(_lkr, _h659, _p659 | {'player'})[0][0]['ladoB'] == 'LANCER L🇻🇪'),
+        ('CHOP COMPE CEO V.3 (#648, CH, 15/11): «OJITOS» es Soulb —su cuenta se anotó «Ojitos melancólicos» dos minutos '
+         'antes— y pasa como «SOUL B», que entraba de walk-in: Lvel cobra sus octavos',
+         _q648(_h648)('OJITOS') == frozenset({'id:645308964141137952'}) and _oct(_q648(_h648)) == ['SOUL B']
+         and _oct(personas('CH')) == [None]),
+        ('… pero no si esa cuenta anotó otro nombre para el evento (la de Soulb anota a Abel en LKR), ni contra la '
+         'inscripción de OTRA persona de la Lista: «Motera», de la cuenta de Ortiz, no hace de Ortiz a un «MOTER»',
+         not _q648(_h648 + [['1571706996900499550', 'CH', '645308964141137952', 'abel', 'ar']])('OJITOS')
+         and _oct(_q648(_h648 + [['1571706996900499550', 'CH', '645308964141137952', 'abel', 'ar']])) == [None]
+         and not quien_con_grafias(personas('URBF'), 'URBF', _l_ort, hist=_ort)('MOTER')),
+        ('PRADERAP VOL.1 (#479, ACAD, 16/10): «Mr Still Billin 🇧🇻» es Over (su cuenta se anotó «mr still ballin» 44 '
+         'minutos antes, y «Mr Still Ballin» ya es Over en los AKAs)',
+         grafias_del_evento([_f1('Panchok 🇨🇱', 'Mr Still Billin 🇧🇻', 'Panchok 🇨🇱')], 'ACAD',
+                            [{'cuando': '2026-10-16T20:31:59+00:00'}], {'panchok', 'mrstillbillin'}, decididos={},
+                            hist=[['1560741110752481392', 'ACAD', '794200141023412244', 'mrstillballin', 'no']],
+                            mapa={})[0][0]['ladoB'] == 'Over'),
+        ('… pero la (sin titulo) de LKR del 10/11: «LOBO E.🇲🇽» ya NO es Mc Glock por «Lobo Estepario» (revisión del 20/11): '
+         'su cuenta anotó también «Kodigo» en LKR, el sistema no le da ese nombre, y vuelve a ✅ Decidir',
+         _lobo == 'LOBO E.🇲🇽'),
+        ('(a) TORNEOS (#620, LKR, 05/11): «LARIX🇦🇷» no es Terry —anotó «larrix» una vez— si para el sistema «larrix» es '
+         'Filozico; sin eso, sí lo sería',
+         not _q620 and _g620 == 'LARIX🇦🇷' and _q620_terry == frozenset({'id:1562656457034440835'})),
+        ('(b) la (sin titulo) de LKR del 16/11 (#654): «Nitroo🇨🇱» no es Hedorah si «nitro» lo anotaron dos cuentas hasta el '
+         'evento (la de TøKīØ, el 06/11); con la de Hedorah sola, sí',
+         not _q654 and _q654_solo == frozenset({'id:1168982381156388998'})),
+        ('(c) COMPE DEL VACILE 1 (#368, URBF, 28/09): «Stevenn🇨🇴» no es Player porque su cuenta anotó «Steven» una vez: '
+         'una inscripción suelta con otro nombre es alguien anotando a un amigo (`decidir.dos_nombres()`); sólo si el '
+         'sistema ya le diera «Steven» a Player',
+         _s368 == 'Stevenn🇨🇴' and _s368_si == 'Player'),
+        ('el troll también en lo inscripto: «LOS DUEÑOS DE TU BURR» no pasa a Prodigy por «Los dueños de tu burra», que '
+         'Dlx marcó como troll (#405, FFA, 05/10)',
+         not _burra and _burra_si == frozenset({'id:748841088676003932'})),
+        ('#648: lo que Dlx decide para ESE evento manda —con «OJITOS» decidido, la progresión no lo une, tampoco por '
+         '`filas_de()`—; y el nombre exacto de la inscripción no se une por la progresión (Santiki y Scot, #591)',
+         not _q648_dec and not _q648_exacto
+         and not any(f['ronda'] == 'octavos' and E.norm(f['ladoB']) == 'lvel' for f in _f648_dec)),
+        ('por `filas_de()` entera, con sus inscripciones: en la CHOP COMPE (#648) Lvel cobra su octavo contra SOUL B, y en '
+         'la semi de la #629 «Park ji sunk🇰🇷» es «Park-Ji Sung🇰🇷»',
+         any(f['ronda'] == 'octavos' and f['ganador'] == 'SOUL B' and E.norm(f['ladoB']) == 'lvel' for f in _f648)
+         and any('Park-Ji Sung🇰🇷' in f['ladoB'] and 'Chuwin' in f['ladoB'] and 'sunk' not in f['ladoB']
+                 for f in _f629 if f['ronda'] == 'semifinales')),
+        ('… y las filas que suma ✅ Decidir pasan por lo mismo (`_con_grafias_de_grupo()`): «Mr Still Billin 🇧🇻» es Over',
+         _g479[0]['ladoB'] == 'Over'),
+        ('… y por `filas_de()`, en la misma corrida y siempre: el nombre que la grafía ya une para la progresión se cambia '
+         'igual en la fila (si no, lo cambiaba `main()` sólo si antes había habido una batalla decidida)',
+         # ⚠️ 01/12/2026: con las inscripciones de hoy, la llave toma «mr still ballin 🇳🇴» —la que su cuenta anotó, que ya
+         # es Over en los AKAs— y no «Over»: lo que se prueba es que «Mr Still Billin 🇧🇻» no quede como alguien que no existe
+         [f['ladoA'] for f in filas_de(dict(_h479))[0]][:1] == ['Panchok 🇨🇱']
+         and personas('ACAD')(filas_de(dict(_h479))[0][0]['ladoB']) == personas('ACAD')('Over') != frozenset()),
+        ('el corto es el de la llave: «Prosu velatz player erian 7» (DENME MODERADOR LPM, URBF, 28/09) no es Prosu; y 3 o '
+         '4 letras a una de otra no es un tipeo: 123/223 (Six), PRV/prr, KUN/kur, tkl/ckl, VECA/vela, MANU/danu',
+         grafia_cerca('ojitos', 'ojitosmelancolicos') == 'prefijo' and grafia_cerca('lancerl', 'lancer') == 'una letra'
+         and grafia_cerca('parkjisunk', 'parkjisung') == 'una letra'
+         and grafia_cerca('prosuvelatzplayererian7', 'prosu') is None
+         # «park» no agarra a «Park Sung-jong» (YOUNG VLAD), ni «Park ji sunk» tampoco
+         and grafia_cerca('park', 'parksungjong') is None and grafia_cerca('parkjisunk', 'parksungjong') is None
+         and not any(grafia_cerca(a, b) for a, b in (('123', '223'), ('prv', 'prr'), ('kun', 'kur'), ('tkl', 'ckl'),
+                                                     ('veca', 'vela'), ('manu', 'danu')))),
+        ('… y METRA o ANDER, a una letra de «letra» y de «jander», no son nadie: esos alias son de `akas.json`, no de ESE '
+         'servidor ni de una inscripción del evento',
+         grafias_del_evento([_f1('METRA', 'Xx', 'METRA'), _f1('ANDER', 'Yy', 'ANDER')], 'FFA',
+                            [{'cuando': '2026-10-20T02:00:00+00:00'}], {'metra', 'ander', 'xx', 'yy'}, hist=[], mapa={},
+                            decididos={})[1] == []),
+        ('PANDILLAS DE RAP VOL.1 (#629, ACAD, 13/11): en la semi «Park ji sunk🇰🇷 + Chuwin🇪🇸» pasa a «Park-Ji Sung🇰🇷» '
+         '—la inscripción de la cuenta de Oasis, 13 minutos antes—, integrante por integrante, y Chuwin se queda como está',
+         con_integrantes([dict(x) for x in _semi629], 'ACAD', _l629, conocidos=_ins629, hist=_h629)[0]['ladoB']
+         == 'Park-Ji Sung🇰🇷  + Chuwin🇪🇸'),
+        ('… pero sólo contra las inscripciones de ESTE evento: sin la de Oasis en la ventana, se queda (en la 2v2 1, #621 '
+         'de FDS, «Habraham 🇭🇳» pasaba a un «Abraham» de otro día)',
+         con_integrantes([dict(x) for x in _semi629], 'ACAD', _l629, conocidos=_ins629, hist=[])[0]['ladoB']
+         == 'Park ji sunk🇰🇷  + Chuwin🇪🇸'),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+    # 🪪 los AKAs de hoy vuelven (los casos de arriba se evalúan recién en la lista)
+    _PERS[0], E._PERSONAS[0] = _pers_antes, _epers_antes
+
     # 📬 EL BUZÓN EN VEZ DE LA HOJA `Entrada` (etapa 3a, 11/11/2026): lo que deja el lector es lo que lee el procesador,
     # sin duplicar en dos corridas seguidas, y el 5 vidas no pierde sus revanchas. Sin credenciales: anda en CI
     print('\n  el buzón, de ida y vuelta')
@@ -5373,6 +9685,100 @@ def _self_check():
              _vacio and _PE.leer_entrada(ruta=_b)[0] == []),
         ]
     for que, ok in casos_b:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+    # 🏷️ EL TÍTULO QUE NO DICE QUÉ EVENTO ES, también en plural (#620, LKR, 05/11/2026: «TORNEOS»); uno con nombre, no
+    ok = all(titulo_vacio(t) for t in ('BRACKET DEL TORNEO', 'TORNEOS', 'torneo', 'Llaves')) \
+        and not any(titulo_vacio(t) for t in ('TORNEOS DE LA ACADEMIA', 'TORNEO CLANDESTINO V.2', 'COPA X'))
+    mal += not ok
+    print('   %s un título como «TORNEOS» no dice qué evento es (#620); «TORNEO CLANDESTINO V.2» sí'
+          % ('✅' if ok else '🔴'))
+    # 🏷️ LA PLANTILLA SIN LLENAR (punto 36, 19/11/2026), con los cuatro títulos de verdad y lo que los adorna: #470 (FFA,
+    # 14/10), #530 (DDF, 26/10), #531 (FFA, 26/10) y #596 (FFA, 05/11); los nombres de sus anuncios, no
+    ok = all(titulo_vacio(t) for t in ('__ Inserte Nombre de la Compe __', 'NOMBRE DE LA COMPETENCIA',
+                                       'DETALLES DEL EVENTO', 'ORDEN DEL CHYPHER', '`[ORDEN DEL CYPHER]`', '__ BRACKET __')) \
+        and not any(titulo_vacio(t) for t in ('FREESTYLE LEAGUE', 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6',
+                                              'GRISELDA RECORDS VOL. 6', 'NOMBRE DE LA COMPETENCIA: COPA X', 'BRACKET 2'))
+    mal += not ok
+    print('   %s la plantilla sin llenar tampoco (#470 «__ Inserte Nombre de la Compe __», #596 «ORDEN DEL CHYPHER», #530, '
+          '#531), con sus subrayados; «NOMBRE DE LA COMPETENCIA: COPA X», sí dice' % ('✅' if ok else '🔴'))
+    # y el nombre de su anuncio, si es de la MISMA cuenta y la llave no está cargada. #596: la llave de las 11:15 AM ET y
+    # «LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6», de esa cuenta, a las 11:00. #530: el anuncio de 3 minutos antes es
+    # «GRISELDA RECORDS VOL. 6», que con ese número ya es el #511 del 25/10
+    _f596 = {'llaves': [{'autor_id': 'K596', 'guild': _ffa, 'msg_id': '1567935310438867005',
+                         'cuando': '2026-11-05T16:15:08+00:00'}]}
+    _a596 = {'nombre': 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6', 'servidor': 'FFA', 'msg_id': '1567931721117204662',
+             'cuando': '2026-11-05T16:00:53', 'horario': '', 'autor_h': huella_autor({'autor_id': 'K596'})}
+    _c596 = [{'n': 596, 'sv': 'FFA', 'fecha': '05/11', 'nombre': 'ORDEN DEL CHYPHER',
+              'links': ['https://discord.com/channels/%s/1487207377601040516/1567935310438867005' % _ffa]}]
+    _ddf = '1469009547971526659'
+    _f530 = {'llaves': [{'autor_id': 'K530', 'guild': _ddf, 'msg_id': '1564399046649708647',
+                         'cuando': '2026-10-26T22:03:17+00:00'}]}
+    _a530 = {'nombre': 'GRISELDA RECORDS VOL. 6', 'servidor': 'DDF', 'msg_id': '1564398230580756483',
+             'cuando': '2026-10-26T22:00:03', 'horario': '', 'autor_h': huella_autor({'autor_id': 'K530'})}
+    _c511 = [{'n': 511, 'sv': 'DDF', 'fecha': '25/10', 'nombre': 'GRISELDA RECORDS VOL. 6',
+              'links': ['https://discord.com/channels/%s/1470097588635176960/1563766194366844972' % _ddf]}]
+    casos_p = [
+        ('#596: «ORDEN DEL CHYPHER» lleva el nombre de su anuncio, de la misma cuenta',
+         nombre_de_plantilla(_f596, 'ORDEN DEL CHYPHER', _a596, cargadas=[])[0]
+         == 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6'),
+        ('pero no si el anuncio es de otra cuenta, ni si la llave ya está cargada (#596 lo está: se arregla al mostrarla)',
+         nombre_de_plantilla(_f596, 'ORDEN DEL CHYPHER', dict(_a596, autor_h='otra'), cargadas=[])[0] is None
+         and nombre_de_plantilla(_f596, 'ORDEN DEL CHYPHER', _a596, cargadas=_c596)[0] is None),
+        ('ni si ese nombre ya es de otro anuncio ese día, ni si el título dice qué evento es',
+         nombre_de_plantilla(_f596, 'ORDEN DEL CHYPHER', _a596, cargadas=[], de_anuncio={
+             ('LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6', 'FFA', '05/11'): '1'})[0] is None
+         and nombre_de_plantilla(_f596, 'COPA X', _a596, cargadas=[])[0] is None),
+        ('#530: «GRISELDA RECORDS VOL. 6» ya es el #511 (25/10) y no se copia; sin el #511, sí',
+         nombre_de_plantilla(_f530, 'NOMBRE DE LA COMPETENCIA', _a530, cargadas=_c511)[0] is None
+         and nombre_de_plantilla(_f530, 'NOMBRE DE LA COMPETENCIA', _a530, cargadas=[])[0] == 'GRISELDA RECORDS VOL. 6'),
+        # 🔴 un nombre que ya es de un evento cargado ESE MISMO día, con otros links (revisión del 20/11/2026): la
+        # identidad quedaría igual a la de aquél y las filas se juntarían
+        ('#596: tampoco si «LA SUPERVIVENCIA…» ya es un evento cargado de FFA ese mismo día, con otro mensaje',
+         nombre_de_plantilla(_f596, 'ORDEN DEL CHYPHER', _a596, cargadas=[
+             {'n': 900, 'sv': 'FFA', 'fecha': '05/11', 'nombre': 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6',
+              'links': ['https://discord.com/channels/%s/1487207377601040516/1567930000000000000' % _ffa]}])[0] is None
+         and nombre_de_plantilla(_f596, 'ORDEN DEL CHYPHER', _a596, cargadas=[
+             {'n': 900, 'sv': 'FFA', 'fecha': '04/11', 'nombre': 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #5',
+              'links': ['https://discord.com/channels/%s/1487207377601040516/1567930000000000000' % _ffa]}])[0]
+         == 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6'),
+    ]
+    # 🔴 Y LO QUE LLAMA `main()` (revisión del 20/11/2026): las dos ramas de la llave CON título, ahora en
+    # `nombre_con_titulo()`. La de la cuenta que ya publicó llaves —la que arregla los eventos que vienen— no tenía
+    # ningún caso: con `elif False and …` en `main()`, los dos self-checks seguían en verde. El #596 de verdad (FFA,
+    # 05/11): la llave 1567935310438867005 de una cuenta conocida y el anuncio 1567931721117204662 de esa cuenta
+    _con596 = {huella_autor({'autor_id': 'K596'})}
+    _tm, _da = set(), {}
+    _g596 = dict(_f596)
+    _r596 = nombre_con_titulo(_g596, 'ORDEN DEL CHYPHER', [_a596], _tm, _con596, _da, cargadas=[])
+    _tm2 = set()
+    _r596c = nombre_con_titulo(dict(_f596), 'ORDEN DEL CHYPHER', [_a596], _tm2, _con596, {}, cargadas=_c596)
+    # la cuenta nueva (12/10/2026): «BRACKET DEL TORNEO» lleva el de su anuncio y la ruta queda marcada; con título, lo
+    # respalda pero no lo cambia
+    _fnew = {'llaves': [dict(_f596['llaves'][0], autor_id='NUEVA')]}
+    _anew = dict(_a596, autor_h=huella_autor({'autor_id': 'NUEVA'}))
+    _rnew = nombre_con_titulo(_fnew, 'BRACKET DEL TORNEO', [_anew], set(), _con596, {}, cargadas=[])
+    _rcopa = nombre_con_titulo(dict(_fnew), 'COPA X', [_anew], set(), _con596, {}, cargadas=[])
+    try:
+        import inspect as _ins
+        _llama = ("nom, inferido, por_hora = nombre_con_titulo(g, nom, anuncios_l, tomados, conocidos, de_anuncio)"
+                  in _ins.getsource(main))
+    except (OSError, TypeError):
+        _llama = False
+    casos_p += [
+        ('#596 de una cuenta conocida, sin cargar: «LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6», guardado de qué '
+         'anuncio es y el anuncio tomado; cargado, queda «ORDEN DEL CHYPHER» y no toma nada',
+         _r596[0] == 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6'
+         and (_r596[1] or {}).get('anuncio') == '1567931721117204662' and '1567931721117204662' in _tm
+         and _da.get(('LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6', 'FFA', '05/11')) == '1567931721117204662'
+         and _r596c[0] == 'ORDEN DEL CHYPHER' and _r596c[1] is None and not _tm2),
+        ('una cuenta nueva: «BRACKET DEL TORNEO» lleva el de su anuncio; «COPA X» se queda con el suyo, respaldada',
+         _rnew[0] == 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6' and _rnew[1] is not None
+         and _fnew.get('_ruta') == RUTA_CUENTA_NUEVA and '_ruta' not in _g596
+         and _rcopa[0] == 'COPA X' and (_rcopa[1] or {}).get('nombre') == 'COPA X'),
+        ('y `main()` la llama%s' % ('' if _llama else ': NO, la rama no corre'), _llama),
+    ]
+    for que, ok in casos_p:
         mal += not ok
         print('   %s %s' % ('✅' if ok else '🔴', que))
     return mal
@@ -5413,6 +9819,9 @@ def main():
     # que este paso entre en un ciclo por hora. Ver `escuchar.conocidos()`.
     # Llamar a `barrer` directo anda igual y cuesta 48 s todas las veces.
     hallazgos, info = E.escuchar(s)
+    # 🗑️ los mensajes de llave que trajo esta lectura, todos: lo que no está acá puede ser una llave borrada
+    # (`fecha_de_la_borrada()`)
+    leidos = {str(h.get('msg_id') or '') for h in hallazgos} - {''}
     # 🤝 las de los servidores que no suman: leídas (y seguidas en vivo), afuera del ranking. Ver `no_suman()`
     hallazgos, sin_sumar = no_suman(hallazgos)
     if sin_sumar:
@@ -5427,7 +9836,9 @@ def main():
     # las batallas y las llaves de #veredictos de esta lectura, también si vino guardada (`comparar_lector.py`): ver
     # `escuchar.ganador_por_veredicto()` y `llave_de_veredictos_para()`
     E._VER_BATALLAS[0] = info.get('ver_batallas') or E._VER_BATALLAS[0] or []
-    E._VER_LLAVES[0] = info.get('ver_llaves') or E._VER_LLAVES[0] or []
+    # 🔁 con la réplica fundida en su batalla (RANKED 2, #632): `escuchar.vidas()` ya lo hace con lo guardado, y esto
+    # cubre la lectura que vino guardada de antes de la regla, que no pasa por ahí. Hacerlo dos veces no cambia nada
+    E._VER_LLAVES[0] = [E.sin_replicas_guardadas(x) for x in (info.get('ver_llaves') or E._VER_LLAVES[0] or [])]
     n_ch, n_msg = info['canales'], info['mensajes']
     # 🔑 QUIÉN YA PUBLICÓ UNA LLAVE, con la lista entera —la pre-temporada
     # también cuenta—, antes de filtrar. Ver `llave_de_broma()`.
@@ -5467,6 +9878,25 @@ def main():
     import llaves_web as LW
     guardados, nombres_nuevos, sin_titulo = _nombres_guardados(), {}, []
     formatos_viejos, formatos_nuevos = _formatos_guardados(), {}
+    # 🗑️ LA LLAVE QUE SE BORRÓ Y SE VOLVIÓ A PUBLICAR TIENE LA FECHA DE LA PRIMERA (20/11/2026, RANKED 1 de FDS, #627):
+    # ver `fecha_de_la_borrada()`. Antes que lo demás, que ya pregunta la fecha: los anuncios de ese día y los choques
+    # ⚠️ Con lo ya reconocido y guardado en `NOMBRES` (`borradas`), que no vence: ver `publicaciones_conocidas()`
+    borradas, borradas_g, borradas_nuevas = [], _borradas_guardadas(), {}
+    try:
+        _conocidas = publicaciones_conocidas(E._VER_LLAVES[0], E.releer_pendientes(), borradas_g)
+        borradas = marcar_borradas(grupos, _conocidas, leidos, guardados)
+        borradas_nuevas = borradas_a_guardar(grupos, borradas_g)
+    except Exception as e:                               # noqa: BLE001
+        for g in grupos:
+            g.pop('_borrada', None)
+        borradas, borradas_nuevas = [], {}
+        print('   ⚠️ no pude buscar las llaves borradas (%s): cada una con la fecha de su mensaje, como siempre'
+              % str(e)[:80])
+    if borradas:
+        print('   -- una llave que esta lectura ya no trae y se volvió a publicar: la fecha es la de la primera --')
+        for _n_b, _sv_b, _f_b, _b in borradas:
+            print('     %s · %s · %s -> %s  %s' % (_n_b, _sv_b, _f_b, _b['fecha'], _b['por']))
+        print('')
     tomados = {str(x.get('anuncio') or '') for x in guardados.values()}
     # 🔴 Y DE QUÉ ANUNCIO ES CADA NOMBRE YA GUARDADO: `(nombre, servidor, fecha) -> anuncio`. Ver «dos anuncios con el
     # mismo nombre el mismo día», abajo
@@ -5500,6 +9930,20 @@ def main():
         for _antes, _nuevo, _sv_c, _fec_c, _por_c in choques:
             print('     %s · %s  %s' % (_sv_c, _fec_c, _por_c))
         print('')
+    # 🔴 Y DOS LLAVES «(SIN TITULO)» DEL MISMO SERVIDOR Y DÍA TAMBIÉN SON DOS (19/11/2026, LKR 10/11: cinco en el #601).
+    # Se queda con el nombre la del evento cargado; las demás llevan el suyo. Ver `choques_sin_titulo()`
+    try:
+        choques_st = choques_sin_titulo(grupos, guardados)
+    except Exception as e:                               # noqa: BLE001
+        choques_st = []
+        for g in grupos:
+            g.pop('_sin_titulo', None)
+        print('   ⚠️ no pude separar las llaves sin título del mismo día (%s): quedan como siempre' % str(e)[:80])
+    if choques_st:
+        print('   -- dos llaves sin título del mismo servidor y día: cada una con su nombre --')
+        for _antes, _nuevo, _sv_c, _fec_c, _por_c in choques_st:
+            print('     %s · %s  %s' % (_sv_c, _fec_c, _por_c))
+        print('')
 
     todas, dudas, sabidas = [], [], collections.Counter()
     ya_cargadas = []   # la que ya está en el ranking con otro nombre: ver `ya_cargada()`
@@ -5514,9 +9958,18 @@ def main():
     _releer = E.releer_pendientes()   # 🔁 las llaves incompletas que se releen antes de preguntar (`marcar_releer()`)
     esperan, vidas_cargados, vidas_b = [], [], []   # los 5 vidas de #veredictos
     de_veredictos = []                                # las llaves que se cargaron como se jugaron, de #veredictos
+    de_veredicto_viejo = []                           # ⚖️ lo de #veredictos que venció, del evento cargado
+    # ⚖️ la de #veredictos que no reemplazó a la del organizador porque estaba recortada, y la que dice otra cosa y
+    # espera a Dlx en ✅ Decidir: ver `llave_de_veredictos_para()`
+    ver_recortadas, dos_llaves = [], []
+    # 🔒 y la que ya está cargada con la de #veredictos y esta corrida cambiaría: ver `traba_de_veredictos()`
+    ver_trabadas = []
+    esperan_dlx = []
     links_llaves = {}                   # 'evento|servidor|fecha' -> [links]
     podio_ev = {}                       # 'evento|servidor|fecha' -> {nombre: id}
     ident_ev = {}                       # 'evento|servidor|fecha' -> lo de identidad_de_grupo()
+    homonimos_q = []                    # 👥 (evento, sv, fecha, lo de homonimos_de_ronda()): dos con el mismo nombre
+    grafias_q = []                      # 🔤 (evento, sv, fecha, escrito, persona, por qué): la grafía de quien se anotó
     equipos_inf = []                    # los equipos con un solo nombre
     link_de = {}                        # (evento, fecha) y evento -> link
     import decidir as DEC
@@ -5559,22 +10012,17 @@ def main():
         # minutos después, «Fecha Rempalago Vol. 64…». Los dos quedaban retenidos «de broma» —cuenta nueva y ningún
         # anuncio con ESE nombre— y el calendario mostraba el anuncio sin llave. El anuncio de la misma cuenta a la hora
         # de la llave la respalda (la regla de `llave_de_broma()` para las sin título), queda guardado de qué anuncio es
-        # —así el calendario la cruza— y si el título no dice nada («BRACKET DEL TORNEO»), lleva el nombre del anuncio
-        elif (nom != '(sin titulo)' and g['llaves'] and not any(h.get('vidas') for h in g['llaves'])
-                and not any(huella_autor(h) in conocidos for h in g['llaves'])):
-            _a, _c = anuncio_de_llave(g, anuncios_l, tomados)
-            if _a and _a.get('autor_h') and _a['autor_h'] in {huella_autor(h) for h in g['llaves']}:
-                if TITULO_VACIO.match(nom):
-                    nom = (_a.get('nombre') or nom).strip()
-                tomados.add(str(_a.get('msg_id') or ''))
-                _sv_i = codigo_servidor(g['llaves'][0].get('guild'))[0]
-                inferido = {'nombre': nom, 'anuncio': str(_a.get('msg_id') or ''), 'sv': _sv_i, 'autor_h': _a['autor_h']}
+        # —así el calendario la cruza— y si el título no dice nada («BRACKET DEL TORNEO»), lleva el nombre del anuncio.
+        # 🏷️ CON TÍTULO DE PLANTILLA Y DE UNA CUENTA QUE YA PUBLICÓ LLAVES (punto 36 de la auditoría, 19/11/2026): el de su
+        # anuncio, pero SÓLO si lo publicó esa misma cuenta a esa hora; si no, el título queda como está. «__ Inserte
+        # Nombre de la Compe __» (#470) o «ORDEN DEL CHYPHER» (#596) de una cuenta conocida quedaban así. Queda guardado
+        # (`NOMBRES`), porque el anuncio se va de la lista y la llave se vuelve a leer. Las dos, en `nombre_con_titulo()`
+        elif nom != '(sin titulo)' and g['llaves'] and not any(h.get('vidas') for h in g['llaves']):
+            nom, inferido, por_hora = nombre_con_titulo(g, nom, anuncios_l, tomados, conocidos, de_anuncio)
+            if inferido is not None:
                 for h in g['llaves']:
                     if h.get('msg_id'):
                         nombres_nuevos[str(h['msg_id'])] = inferido
-                por_hora = 'su anuncio, de la misma cuenta: «%s»' % (_a.get('nombre') or '').strip()
-                # 🧭 y la fila lo dice, para el aviso de Logs de `procesar_entrada.rutas_raras()`
-                g['_ruta'] = RUTA_CUENTA_NUEVA
         elif nom == '(sin titulo)' and g['llaves'] and not g['llaves'][0].get('_chico') \
                 and not any(h.get('vidas') for h in g['llaves']):
             inferido, por_hora = anuncio_de_llave(g, anuncios_l, tomados)
@@ -5597,6 +10045,17 @@ def main():
                 for h in g['llaves']:
                     if h.get('msg_id'):
                         nombres_nuevos[str(h['msg_id'])] = _r
+        # 🔴 SIN TÍTULO Y SIN ANUNCIO, Y OTRA LLAVE DE ESE DÍA YA ES «(sin titulo)» (19/11/2026, LKR 10/11): el nombre que
+        # le dio `choques_sin_titulo()`, guardado para que quede fijo. Sólo si el anuncio no la nombró: el suyo manda. Y
+        # queda como `inferido`, igual que en las corridas que siguen, que entran por `_ya` (lo mismo que `_choque`)
+        _st = None if _ya else g.get('_sin_titulo')
+        if _st and nom == SIN_TITULO:
+            nom = _st['nombre']
+            por_hora = (por_hora + ' · ' if por_hora else '') + _st['por']
+            inferido = {'nombre': nom, 'anuncio': '', 'sv': _st['sv'], 'autor_h': ''}
+            for h in g['llaves']:
+                if h.get('msg_id'):
+                    nombres_nuevos[str(h['msg_id'])] = inferido
         # 🔴 Y CON TÍTULO, DOS EVENTOS QUE SE LLAMAN IGUAL EL MISMO DÍA TAMBIÉN SON DOS (18/11/2026): el nombre que les dio
         # `choques_de_titulo()`, guardado para que quede fijo —el que se queda con el título también—. Después de los
         # caminos de arriba: el de una cuenta nueva con un título vacío («BRACKET DEL TORNEO») ya lleva el de su anuncio
@@ -5620,6 +10079,14 @@ def main():
                 if h.get('vidas') and h.get('msg_id'):
                     nombres_nuevos[str(h['msg_id'])] = {'nombre': nom, 'anuncio': '', 'autor_h': '',
                                                         'sv': codigo_servidor(h.get('guild'))[0]}
+        # 🔴 Y NUNCA OTRO NOMBRE PARA UNA LLAVE YA CARGADA (19/11/2026, #651): ni el que se iba a guardar recién ni el que
+        # ya estaba guardado. Al final de todos los caminos de arriba, que son los que escriben en `NOMBRES`; una llave
+        # con título que no pasa por ahí sigue como siempre (`ya_cargada()`). Ver `nombre_de_la_cargada()`
+        nom, inferido, por_hora = conservar_nombre_cargado(g, nom, inferido, por_hora, fec, _ya, nombres_nuevos)
+        # 🗑️ Y LA LLAVE BORRADA, CON EL NOMBRE QUE SE GUARDA PARA SU GRUPO (20/11/2026): es su primer link
+        # (`links_del_grupo()`), y por el mensaje de ese link el calendario cruza la llave con su anuncio
+        # (`llaves_web.cruzar()`) y `gente_evento` la encuentra. Lo mismo que se hace con cada mensaje del grupo
+        nombres_nuevos.update(nombres_de_la_borrada(g, nombres_nuevos, guardados))
         if inferido is not None or nom == '(sin titulo)':
             sin_titulo.append((nom, codigo_servidor((g['llaves'] or [{}])[0].get('guild'))[0], fec, por_hora,
                                inferido is not None))
@@ -5639,12 +10106,33 @@ def main():
             for _h in g['llaves']:
                 link_de[(nom, codigo_servidor(_h.get('guild'))[0], fec)] = _lk[-1]
             link_de[nom] = None if nom in link_de else _lk[-1]
+        # 🖼️ DE UNA LLAVE EN IMÁGENES, LAS FILAS SALEN DE LA MÁS NUEVA (`sin_imagenes_viejas()`), y recién acá: el nombre,
+        # la fecha, lo ya guardado, el anuncio y el link de arriba salen de TODAS las del grupo. Si el filtro corría antes
+        # (en `agrupar()`), una imagen publicada después de medianoche le movía la fecha al evento (20/11/2026)
+        _gi = sin_imagenes_viejas(g)
+        if _gi['_viejas']:
+            sabidas['imagen vieja de la misma llave: se queda la más nueva'] += len(_gi['_viejas'])
+            g = _gi
         # 🔑 LA LLAVE COMO SE JUGÓ, DE #VEREDICTOS, MANDA (02/10/2026). Dlx: *«el orden verdadero de las llaves para ese
         # evento estaba en el canal de veredictos»*. La DOS GENERACIONES VOL 2 (FFA) tenía la llave del organizador mal
         # actualizada —ACH y DXG que no pelearon, un «pasan 2» que no fue, un octavo sin nadie— y en #votaciones estaba
         # la noche entera. Si una llave de veredictos es ESTE evento y está completa, se cargan sus batallas en lugar de
         # las del organizador: ver `llave_de_veredictos_para()`. El nombre, la fecha y el link siguen siendo del grupo
-        _v = llave_de_veredictos_para(g)
+        # 🔴 Y SÓLO SI TIENE TODAS LAS BATALLAS QUE SE JUGARON (19/11/2026, #556 y #564): la recortada deja la del
+        # organizador, y la que además trae otras se pregunta (`dos_llaves`, más abajo) con lo que Dlx haya elegido
+        # ⚠️ CON LA MISMA CLAVE CON QUE SE ANOTA LA PREGUNTA (`dos_llaves`, con `ligas[0]`): el servidor de la primera
+        # llave que CUENTA, no el de la primera del grupo. Si el grupo empezaba con una de un servidor que no cuenta, la
+        # respuesta de Dlx no se encontraba nunca y el evento quedaba retenido (20/11/2026)
+        _lg_g = ligas_de(g)
+        _sv_g = _lg_g[0] if _lg_g else codigo_servidor((g['llaves'] or [{}])[0].get('guild'))[0]
+        _mot_v = []
+        _v = llave_de_veredictos_para(g, motivo=_mot_v, elegida=lambda: DEC.llave_elegida(nom, _sv_g, fec))
+        _dos_v = None
+        for _cl, _que in _mot_v:
+            if _cl == 'dos':
+                _dos_v = _que
+            else:
+                ver_recortadas.append((nom, _sv_g, fec, _que))
         if _v:
             _sv_v = codigo_servidor(_v['g'])[0]
             _hv = hallazgo_de_veredicto(_v, g['llaves'][0], quien=personas(
@@ -5653,7 +10141,9 @@ def main():
             g = dict(g, llaves=[_hv], plantel=plantel(_hv['texto']))
             de_veredictos.append((nom, codigo_servidor(_v['g'])[0], fec, len(_v['batallas'])))
         # 🔑 EL FORMATO, TAMBIÉN DEL ANUNCIO (14/10/2026): por el nombre, o el anuncio que se le dio a la llave sin título;
-        # si ya no está en la lista, el que se guardó la vez anterior. Ver `formato_de()`
+        # si ya no está en la lista, el que se guardó la vez anterior. Ver `formato_de()`. ⚠️ Antes de `filas_de()`
+        # (revisión del 20/11/2026), para que `homonimos_de_ronda()` vea el draft que sólo dice el anuncio, como
+        # `marcar_revividos()`; se arma igual que antes, con las llaves que quedan después de #veredictos
         _sv_f = codigo_servidor((g['llaves'][0] if g['llaves'] else {}).get('guild'))[0]
         _clf = '|'.join((nom, _sv_f, fec))
         try:
@@ -5679,7 +10169,7 @@ def main():
         del_grupo, d_grupo = [], []
         for h in g['llaves']:
             f, d, sab = filas_de(h, nombre=nom, fecha=fec,
-                                 gente_grupo=g['plantel'])
+                                 gente_grupo=g['plantel'], formato=_fmt)
             del_grupo += f
             d_grupo += d
             sabidas.update(sab)
@@ -5749,8 +10239,7 @@ def main():
         # ⚠️ Sólo en servidores que CUENTAN: las llaves de los de
         # `solo_identidad` no dan filas por diseño, y sin esto cada una
         # parecería un evento sin campeón.
-        ligas = [codigo_servidor(h.get('guild'))[0] for h in g['llaves']
-                 if codigo_servidor(h.get('guild'))[1] == 'liga']
+        ligas = ligas_de(g)
         # 🔴 LO QUE LA GUÍA NO DEJA SUMAR SE RETIENE ENTERO, antes de
         # preguntar por el campeón: una fase previa sin batallas descarta
         # el evento (Parte 2, §12) y una llave rumbo al Interserver usa
@@ -5842,8 +10331,37 @@ def main():
             if not _mv or dec == 'cuenta':
                 VL.sumar(_prev_v, (nom, ligas[0], fec), limpias, ligas[0], _dia_v, g)
         if ligas and motivo and dec != 'cuenta':
-            retenidos.append((nom, ligas[0], fec, motivo))
+            # 🔗 CON EL LINK DE ESTE GRUPO, no el de la clave (revisión del frente, 20/11/2026): `link_de` guarda uno por
+            # (nombre, servidor, fecha) y con dos grupos en la misma clave gana el último que pasó por acá —la misma causa
+            # que le dio a la #7 el link del #601—. Una llave de broma sin final que comparte la clave con el evento
+            # cargado llevaba el link del cargado, y entonces `decidir.borraria_otra()` (sin batallas, por el link) no
+            # frenaba su «No cuenta», que borraba los dos
+            retenidos.append((nom, ligas[0], fec, motivo, _lk[-1] if _lk else ''))
             continue
+        # ⚖️ LA DEL ORGANIZADOR Y LA DE #VEREDICTOS DICEN COSAS DISTINTAS (`llave_de_veredictos_para()`): no se carga
+        # ninguna hasta que Dlx elija en ✅ Decidir. Cargar una y que después elija la otra pediría un recálculo
+        if ligas and _dos_v:
+            # 🔒 y si el evento YA está cargado (con cualquiera de las dos), la pregunta lo dice y no se cierra sola por
+            # tener campeón, que lo tiene desde antes (`pendientes._resuelto_ya()`, 20/11/2026)
+            if cargado_como(nom, ligas[0], fec):
+                ver_trabadas.append((nom, ligas[0], fec, 'ya está cargado, y ' + _dos_v))
+            else:
+                dos_llaves.append((nom, ligas[0], fec, _dos_v))
+            continue
+        # ⏸️ Y LO QUE ESPERA UNA RESPUESTA DE DLX NO CAMBIA SOLO (01/12/2026): ver `ESPERAN_A_DLX`
+        _esp = espera_a_dlx(nom, ligas[0], fec, cargado_como(nom, ligas[0], fec), dec) if ligas else None
+        if _esp:
+            esperan_dlx.append((nom, ligas[0], fec, _esp))
+            continue
+        # 🔒 Y LA QUE YA ESTÁ CARGADA CON LA DE #VEREDICTOS NO CAMBIA SOLA (20/11/2026, #556 y #564): cargar es reemplazar,
+        # así que la recortada —o la memoria de #veredictos vencida— la volvía a pagar con la del organizador sin que Dlx
+        # lo eligiera. Se retiene y se pregunta, con los puntos de antes y de después: ver `traba_de_veredictos()`
+        if ligas and not _v and not any(h.get('vidas') for h in g['llaves']):
+            _tr, _tq = traba_de_veredictos(nom, ligas[0], fec, g, limpias,
+                                           elegida=DEC.llave_elegida(nom, ligas[0], fec))
+            if _tr:
+                ver_trabadas.append((nom, ligas[0], fec, _tq))
+                continue
         # 🔑 LA BATALLA QUE DECIDIÓ DLX EN ✅ DECIDIR entra como una batalla
         # más: el que perdió cobra su ronda y, de a dos, es un duelo. La que
         # sigue sin decidir se pregunta sola, UNA POR BATALLA (ver
@@ -5889,10 +10407,29 @@ def main():
                     'notas': ('triple (%d bandas); ' % len(d[4]) if len(d[4]) > 2 else '')
                     + 'ganador: ✅ Decidir'})
         d_grupo = quedan
+        # ⚖️ Y LO QUE DECIDIÓ #VEREDICTOS Y YA VENCIÓ, del evento cargado (19/11/2026): ver `de_veredicto_cargado()`. Sin
+        # esto el #597 —cargado, con campeón— pasaba a «sin campeón» a los 7 días del veredicto de su final
+        # ⚠️ y sólo lo que de verdad venció: con un veredicto de esa pareja todavía en la memoria, la duda es una revancha
+        # o una corrección, y se le pregunta a Dlx (`veredicto_vigente()`)
+        _rv = []
+        if ligas and d_grupo and limpias:
+            _cv = cargada_de(g, nom, ligas[0], fec)
+            _nv, d_grupo, _rv = sumar_veredicto_vencido(
+                limpias, d_grupo, _cv, base, nom, ligas[0], fec, len(g['plantel']),
+                vigente=lambda lados, _ll=g.get('llaves') or []: veredicto_vigente(lados, _ll, quien=_quien))
+            if _rv:
+                limpias = por_bandera(otro_en_evento(otro_en_servidor(limpias + _nv, ligas[0])))
+                de_veredicto_viejo.append((nom, ligas[0], fec, len(_rv), _cv.get('n')))
+        # 👥 y los equipos de las filas que sumó ✅ Decidir, ANTES de los nombres por servidor: ver `equipos_de_lo_decidido()`
+        _vidas_g = any(h.get('vidas') for h in g['llaves'])
+        _cu_g = min((str(h.get('cuando') or '') for h in g['llaves']), default='')
+        # (los nombres por servidor y por bandera de esas filas van justo abajo, para lo decidido de todas las llaves)
+        limpias = lo_sumado_con_equipos(limpias, n_leidas, _txt, _cu_g, equipos_inf, vidas=_vidas_g)
         # y las filas que sumó ✅ Decidir, con los nombres que en ESE servidor son otra persona (`otro_en_servidor()` ya
         # corrió sobre las leídas; aplicarlo otra vez no cambia lo que ya estaba): «Yo mc» en FFA es Cronox (07/10/2026)
         if decididas and ligas:
-            limpias = por_bandera(otro_en_evento(otro_en_servidor(limpias, ligas[0])))
+            limpias = por_bandera(otro_en_evento(_con_grafias_de_grupo(otro_en_servidor(limpias, ligas[0]), ligas[0], g,
+                                                                       _quien)))
         # 🔑 y el ganador que Dlx corrigió desde un reporte, aunque la llave diga otro (13/10/2026): `ganador_forzado()`.
         # Al final, con todas las filas —también las de ✅ Decidir— y los nombres ya corregidos
         limpias = ganador_forzado(limpias)
@@ -5903,7 +10440,7 @@ def main():
         # quien jugó una batalla decidida no constaba en esa ronda: en la DEM UZBEKISTAN (FFA, 06/10) Provenza ganó sus
         # cuartos como «za» —«pasó Za», Dlx— y salía «Walk-in 2» en semis; y Saz, que entró de reemplazo a esos
         # cuartos, no salía walk-in. Sólo en las llaves con algo decidido en esta corrida: las demás no cambian.
-        if decididas > _dec0 and limpias and not any(h.get('vidas') for h in g['llaves']):
+        if (decididas > _dec0 or _rv) and limpias and not any(h.get('vidas') for h in g['llaves']):
             for f in limpias:
                 if 'Walk-in' in str(f.get('notas') or ''):
                     f['notas'] = '; '.join(x for x in re.split(r'\s*;\s*', f['notas'])
@@ -5911,6 +10448,7 @@ def main():
             limpias = marcar_walkins(limpias, _txt, _ids, quien=_quien, sv=ligas[0] if ligas else None)
         # 🔑 EL GANADOR QUE LA LÍNEA MARCA («• Ganado # 19🇲🇦 vs CHOP🇭🇳», la final de MORTAL KOMBAT MAPACHE CUP, DDF,
         # 11/10/2026): el campeón está escrito, no hay que preguntárselo a nadie. Ver `ganador_marcado()`
+        _n_fin = len(limpias)
         if d_grupo and limpias and not tiene_campeon(limpias):
             _q2, _b = [], limpias[0]
             for d in d_grupo:
@@ -5930,7 +10468,10 @@ def main():
         # 🔑 LA FINAL QUE LA LLAVE NO ESCRIBIÓ, si Dlx dijo cuál fue (`final` en la decisión del evento): COMPE DE
         # UDDI (22/09) puso en la final sólo «ERIAN» —el ganador— y nunca la batalla (Dlx: *«3. Sí»*, ganó Erian).
         fd = DEC.final_decidida(nom, ligas[0], fec) if ligas else None
+        # 🔎 lo que Dlx dijo de la final o del campeón, ya puesto: manda sobre la forma (ver abajo, `tiene_campeon()`)
+        _por_dlx = False
         if fd and not tiene_campeon(limpias):
+            _por_dlx = True
             for otro in [x for x in fd['lados'] if x != fd['ganador']]:
                 limpias.append({
                     'evento': base.get('evento') or nom, 'servidor': base.get('servidor') or ligas[0],
@@ -5938,12 +10479,29 @@ def main():
                     'participantes': base.get('participantes') or len(g['plantel']),
                     'ronda': 'final', 'ladoA': fd['ganador'], 'ladoB': otro, 'ganador': fd['ganador'],
                     'notas': 'final: ✅ Decidir'})
+        # 👥 y los equipos de esas finales (la marcada en la llave y la de ✅ Decidir), como los de arriba, y 🔀 DESPUÉS sus
+        # nombres por servidor y por bandera: entran después del último `otro_en_servidor()`, y «223🇦🇹-LIBERIA🇦🇪» le
+        # llegaba al motor con «223🇦🇹» crudo, que en FFA es Six (20/11/2026). Ver `lo_sumado_con_equipos()`
+        limpias = lo_sumado_con_equipos(limpias, _n_fin, _txt, _cu_g, equipos_inf, sv=ligas[0] if ligas else None,
+                                        vidas=_vidas_g)
         # 🏆 Y EL CAMPEÓN QUE DLX ELIGIÓ EN UN «BRACKET INCOMPLETO» (13/10/2026): ver `con_campeon()`
         cd = DEC.campeon_decidido(nom, ligas[0], fec) if ligas else None
+        # 🏆 y el «sin campeón» que Dlx contestó manda sobre la llave que DESPUÉS se lee con campeón (#617, la corona al
+        # pie): ver `sin_campeon_contestado()`
+        limpias, _gan_llave = sin_campeon_contestado(limpias, cd)
+        if _gan_llave:
+            print('   🏆 %s · %s · %s: la llave dice campeón %s y en ✅ Decidir se contestó «sin campeón»: queda lo '
+                  'contestado (los dos finalistas, el promedio). «Ganó %s» lo cambia'
+                  % (nom[:30], ligas[0], fec, _gan_llave, _gan_llave))
+            _por_dlx = True
         if cd and not tiene_campeon(limpias):
             limpias, d_grupo, _calza = con_campeon(limpias, d_grupo, cd, {
                 'evento': base.get('evento') or nom, 'servidor': base.get('servidor') or ligas[0],
                 'fecha': base.get('fecha') or fec, 'participantes': base.get('participantes') or len(g['plantel'])})
+            # 👥 y los equipos de las filas que sumó (R24, R26, el campeón): la #621 (FDS) cobraba «last 🏳️‍⚧️ - Leyenda
+            # x5 🇦🇷:» como una persona. ANTES de los nombres por servidor, como arriba: `equipos_de_lo_decidido()`
+            if _calza and not _vidas_g:
+                limpias = equipos_de_lo_decidido(limpias, _txt, _cu_g, equipos_inf)
             # ⚠️ y si ya no calza (la llave creció o cambió), la pregunta vuelve: ver `con_campeon()`
             if not _calza:
                 print('   🏆 %s · %s · %s: el campeón que eligió Dlx (%s) ya no calza con la llave: la pregunta vuelve'
@@ -5951,16 +10509,28 @@ def main():
                 campeon_viejo.add('%s · %s · %s' % (nom, ligas[0], fec))
             else:
                 campeon_bien.add('%s · %s · %s' % (nom, ligas[0], fec))
+                _por_dlx = True
             # 🔀 y las filas que sumó, con las mismas reglas por nombre que las leídas: salen de la decisión con el nombre
             # tal cual, y «Pepe Mujica🇦🇷» de una semifinal sin final (#622, FDS) seguía siendo Pepe Mujica y no LRS —el
             # paso 0c lo corregía y esto lo volvía a escribir—. Aplicarlas otra vez no cambia lo ya cambiado (12/11/2026)
-            limpias = por_bandera(otro_en_evento(otro_en_servidor(limpias, ligas[0])))
-        if ligas and not tiene_campeon(limpias):
-            hq = horas_quieta(g)
-            # 📢 o en pausa, si el organizador avisó que sigue otro día (`pausada()`; sólo se le pregunta al vigía
-            # cuando ya pasó la espera de siempre)
-            if hq is not None and (hq < QUIETA_H or (hq < PAUSADA_H and pausada(g, ligas[0]))):
+            limpias = por_bandera(otro_en_evento(_con_grafias_de_grupo(otro_en_servidor(limpias, ligas[0]), ligas[0], g,
+                                                                       _quien)))
+        # 🔎 Y LA QUE NO TIENE FORMA DE LLAVE TAMPOCO TIENE CAMPEÓN (#562 FMS ZZZ, LKR, 02/11/2026): más de dos batallas
+        # en la final. Ver `tiene_campeon()` y `sin_campeon()`. Salvo que Dlx ya haya dicho algo: un «Sí cuenta», o la
+        # final o el campeón que eligió en ✅ Decidir
+        _forma = not (dec == 'cuenta' or _por_dlx)
+        hq = horas_quieta(g) if ligas else None
+        _como = sin_campeon(limpias, d_grupo, hq, lambda: pausada(g, ligas[0]), forma=_forma) if ligas else None
+        if _como:
+            # 🔎 la final tiene ganador y no forma de llave: se dice también mientras espera
+            _n_fin = len(final_como_llave(limpias, d_grupo)['rondas'][0]['b'])
+            if _forma and tiene_campeon(limpias):
+                print('   🔎 %s · %s · %s: la leí con %d batallas en la final, y una final tiene a lo sumo dos: no tiene '
+                      'forma de llave y no se carga' % (nom[:30], ligas[0], fec, _n_fin))
+            if _como == 'en curso':
                 en_curso.append((nom, hq))
+            elif _como == 'mal leída':
+                retenidos.append((nom, ligas[0], fec, MAL_LEIDA % _n_fin))
             else:
                 # 🏆 la última ronda primero, también lo que sí tiene ganador: de ahí salen los «Ganó X» (`ultima_ronda_de()`)
                 incompletos.append((nom, ligas[0], fec, ultima_ronda_de(limpias, d_grupo)))
@@ -5978,6 +10548,20 @@ def main():
         if ya:
             ya_cargadas.append((nom, ligas[0], fec, ya))
             continue
+        # 👥 y el mismo nombre con dos banderas en una ronda, si no se sabe quién es cada uno: se pregunta
+        # (`homonimos_de_ronda()`; lo deja `filas_de()` en cada llave). ⚠️ ANTES DEL 🔒 (revisión del 20/11/2026): FAT
+        # BATTLES PALOOZA T.3 FECHA 6 (#438, ACAD, 09/10) la corrigió el recálculo, y el `continue` de abajo se saltaba
+        # la pregunta: «ZETRYKO 🇨🇴» se quedaba en 0 en la tabla cargada sin que nadie preguntara quién es. Lo cargado no
+        # cambia —el 🔒 sigue mandando—; sólo se pregunta
+        if limpias:
+            _vh = set()
+            for h in g['llaves']:
+                for d in h.get('_homonimos') or ():
+                    _kh = tuple(sorted(d['escritos'].items()))
+                    if _kh not in _vh:
+                        _vh.add(_kh)
+                        homonimos_q.append((limpias[0].get('evento') or nom, limpias[0].get('servidor') or '',
+                                            limpias[0].get('fecha') or fec, d))
         # 🔒 lo que corrigió el recálculo y no cambió desde entonces se queda como está (`corregido_por_recalculo()`)
         _rc = corregido_por_recalculo(nom, ligas[0], fec, g, _recs) if ligas else None
         if _rc:
@@ -6010,19 +10594,23 @@ def main():
                 ident_ev['%s|%s|%s' % (DEC.norm(limpias[0].get('evento') or nom),
                                        limpias[0].get('servidor') or '',
                                        limpias[0].get('fecha') or fec)] = _id
+            # 🔤 y la grafía corta o con una letra cambiada que se le dio a quien se anotó (`grafias_del_evento()`)
+            for _e, _p, _por in sorted({x for h in g['llaves'] for x in h.get('_grafias') or ()}):
+                grafias_q.append((limpias[0].get('evento') or nom, limpias[0].get('servidor') or '',
+                                  limpias[0].get('fecha') or fec, _e, _p, _por))
         # 🔑 LOS LINKS DE LA LLAVE EN DISCORD, para «Ver llaves» del hub.
         # Acá es el único lugar donde existen: `Entrada` tiene nueve
         # columnas y el mensaje no es una. Van todos los del grupo —un
         # organizador que corrige y re-publica deja dos—, el más nuevo al
         # final. Ver `sheet/llaves_web.py`.
+        # 🗑️ Y PRIMERO EL DE LA LLAVE QUE SE BORRÓ, si es ésta (20/11/2026,
+        # RANKED 1 de FDS): el instante del evento es el del link más viejo
+        # (`llaves_web.instantes()`), y de ahí la Asistencia de la semana. Ver
+        # `links_del_grupo()`.
         if limpias:
             k = '|'.join(str(limpias[0].get(c) or '').strip()
                          for c in ('evento', 'servidor', 'fecha'))
-            links_llaves[k] = [
-                'https://discord.com/channels/%s/%s/%s'
-                % (h['guild'], h['canal_id'], h['msg_id'])
-                for h in sorted(g['llaves'], key=lambda x: str(x.get('cuando') or ''))
-                if h.get('guild') and h.get('canal_id') and h.get('msg_id')]
+            links_llaves[k] = links_del_grupo(g)
     if repes:
         print('   %d batalla(s) repetida(s) entre mensajes del mismo '
               'evento: se cuentan una vez\n' % repes)
@@ -6042,6 +10630,17 @@ def main():
         print('   ❤️ %s (%s · %s): 5 vidas de #veredictos, %d batalla(s)' % (ev, sv_i, fec_i, nb))
     for ev, sv_i, fec_i, nb in de_veredictos:
         print('   ⚖️ %s (%s · %s): la llave como se jugó, de #veredictos (%d batallas)' % (ev, sv_i, fec_i, nb))
+    for ev, sv_i, fec_i, nb, n_c in de_veredicto_viejo:
+        print('   ⚖️ %s (%s · %s): %d batalla(s) de #veredictos que ya venció, del #%s cargado' % (ev, sv_i, fec_i, nb, n_c))
+    for ev, sv_i, fec_i, que in ver_recortadas:
+        print('   ⚖️ %s (%s · %s): se queda la del organizador, %s' % (ev, sv_i, fec_i, que))
+    for ev, sv_i, fec_i, que in dos_llaves:
+        print('   ⚖️ %s (%s · %s): espera en ✅ Decidir, %s' % (ev, sv_i, fec_i, que))
+    for ev, sv_i, fec_i, que in ver_trabadas:
+        print('   🔒 %s (%s · %s): queda como está cargado, %s'
+              % (ev, sv_i, fec_i, que or 'porque Dlx eligió la de #veredictos'))
+    for ev, sv_i, fec_i, _q in esperan_dlx:
+        print('   ⏸️ %s (%s · %s): queda como está cargado hasta que Dlx conteste en ✅ Decidir' % (ev, sv_i, fec_i))
     for ev, nb in esperan:
         print('   ⏸️ %s: 5 vidas que espera %d batalla(s) en ✅ Decidir' % (ev, nb))
     if decididas:
@@ -6075,7 +10674,7 @@ def main():
             print('     %-32s %s · %s' % (ev[:32], sv_i, fec_i))
     if retenidos:
         print('\n   -- retenidos: la guía no deja sumarlos --')
-        for ev, sv_i, fec_i, mot in retenidos:
+        for ev, sv_i, fec_i, mot, *_ in retenidos:
             print('     %-32s %s · %s\n        %s' % (ev[:32], sv_i, fec_i,
                                                    mot))
     if sin_titulo:
@@ -6089,6 +10688,16 @@ def main():
             print('     %-28s %s · %s · %s: %s (%s)'
                   % (ev[:28], sv_i, fec_i, nom_i,
                      ' + '.join(ms) if ms else 'nadie', por))
+    if grafias_q:
+        print('\n   -- 🔤 la grafía corta o con una letra cambiada de quien se anotó para el evento: cobra esa persona --')
+        for ev, sv_i, fec_i, esc, per, por in grafias_q:
+            print('     %-28s %s · %s · %s -> %s (%s)' % (ev[:28], sv_i, fec_i, esc, per, por))
+    if homonimos_q:
+        print('\n   -- 👥 el mismo nombre con otra bandera en la misma ronda, y no se sabe quién es cada uno: '
+              'no se juntan, se pregunta --')
+        for ev, sv_i, fec_i, d in homonimos_q:
+            print('     %-28s %s · %s · %s: %s' % (ev[:28], sv_i, fec_i, d['ronda'].lower(),
+                                                  ' / '.join(d['escritos'].values())))
 
     try:
         import finales as FIN
@@ -6123,7 +10732,7 @@ def main():
 
     # el nombre que su anuncio le dio a cada llave sin título, sumado a lo de antes: el anuncio se va del canal y la
     # llave no (ver `NOMBRES`)
-    if nombres_nuevos:
+    if nombres_nuevos or borradas_nuevas:
         try:
             with io.open(NOMBRES, 'w', encoding='utf-8', newline='\n') as _f:
                 json.dump({'_leeme': 'El nombre que le dio su anuncio a cada llave SIN título, por id del mensaje de '
@@ -6131,7 +10740,10 @@ def main():
                                      'huella, nunca la cuenta). Se guarda porque el anuncio se va del canal y la llave '
                                      'no: sin esto volvería a «(sin titulo)», otro evento con otro número. Lo escribe '
                                      'anuncio_de_llave() de bot/llaves_a_entrada.py. Dlx, 03/10/2026.',
-                           'llaves': dict(guardados, **nombres_nuevos)}, _f, ensure_ascii=False, indent=1,
+                           'llaves': dict(guardados, **nombres_nuevos),
+                           # 🗑️ y las publicaciones borradas que el lector ya reconoció (`fecha_de_la_borrada()`), por
+                           # id del mensaje que esta lectura ya no trae: su primera ronda y la fecha que le dio a su llave
+                           'borradas': dict(borradas_g, **borradas_nuevas)}, _f, ensure_ascii=False, indent=1,
                           sort_keys=True)
                 _f.write('\n')
         except OSError as e:
@@ -6230,18 +10842,21 @@ def main():
         with io.open(IDENTIDAD, 'w', encoding='utf-8', newline='\n') as _f:
             json.dump({'_leeme': 'Quién es quién según cada llave: evento|sv|fecha -> menciones '
                                  '{nombre normalizado: Discord ID} (renglones «NOMBRE <@id>» y la '
-                                 'mención que pasó de ronda con un nombre) y crece [[antes, después]] '
-                                 '(el mismo, escrito más largo o más corto de una ronda a otra). Lo '
+                                 'mención que pasó de ronda con un nombre), crece [[antes, después]] '
+                                 '(el mismo, escrito más largo o más corto de una ronda a otra) y '
+                                 'parecido [[antes, después]] (pasó de ronda porque el nombre de '
+                                 'después se le parece: una pista, no una prueba). Lo '
                                  'escribe identidad_de_grupo() de bot/llaves_a_entrada.py y lo usa '
                                  'sheet/decidir.py. Dlx, 01/10/2026: «mejorar la detección de '
                                  'personas automáticamente».',
                        'eventos': ident_todo}, _f, ensure_ascii=False, indent=1, sort_keys=True)
             _f.write('\n')
         if ident_ev:
-            print('   🪪 las llaves dicen quién es quién: %d mención(es) con nombre y %d nombre(s) '
-                  'que cambian, en %d evento(s)'
+            print('   🪪 las llaves dicen quién es quién: %d mención(es) con nombre, %d nombre(s) '
+                  'que cambian y %d que pasan por parecido, en %d evento(s)'
                   % (sum(len(v.get('menciones') or {}) for v in ident_ev.values()),
-                     sum(len(v.get('crece') or ()) for v in ident_ev.values()), len(ident_ev)))
+                     sum(len(v.get('crece') or ()) for v in ident_ev.values()),
+                     sum(len(v.get('parecido') or ()) for v in ident_ev.values()), len(ident_ev)))
     except OSError as e:
         print('   ⚠️ no pude guardar quién es quién de las llaves (%s)' % str(e)[:60])
 
@@ -6274,9 +10889,12 @@ def main():
              if not any(d[0] == ev for d in batallas_q)]
     # 📢 las canceladas nuevas, antes que nada: lo de abajo ya depende de que se sepa que se retuvieron
     guardar_canceladas()
-    # ⚠️ Y LA LISTA DE LAS QUE SIGUEN SIN GANADOR, para que `Pendientes` cierre
-    # sola la pregunta de una batalla que el organizador completó en Discord
-    # (ver `pendientes._resuelto_ya()`). Se escribe en cada corrida.
+    # ⚠️ Y LA LISTA DE LAS QUE SIGUEN SIN GANADOR. Se escribe en cada corrida.
+    # 🔴 Faltar de acá NO es «el organizador la completó» (19/11/2026): una
+    # batalla sale también si su llave no se leyó o su evento pasó a «sin
+    # campeón». `pendientes._resuelto_ya()` la cierra con una prueba —una
+    # decisión, o ganada en el evento cargado—, y `anotar_varios()` reabre la
+    # que vuelve acá después de cerrada (`pendientes.reabrir_batallas()`).
     try:
         with io.open(os.path.join(BASE, 'datos', 'batallas_sin_ganador.json'), 'w',
                      encoding='utf-8', newline='\n') as _f:
@@ -6290,8 +10908,8 @@ def main():
     # que con el nombre solo se volverían una fila.
     lote += [('Evento dudoso', 'llaves de Discord',
               '%s · %s · %s' % (ev, sv_i, fec_i),
-              con_link(mot + '. NO se sumó nada.', (ev, sv_i, fec_i)))
-             for ev, sv_i, fec_i, mot in retenidos]
+              pregunta_retenida(mot, (ev, sv_i, fec_i), link_de, *x))
+             for ev, sv_i, fec_i, mot, *x in retenidos]
     lote += [('Bracket incompleto', 'llaves de Discord',
               '%s · %s · %s' % (ev, sv_i, fec_i),
               ' | '.join(['sin campeón y sin tocar hace %d h o más: la '
@@ -6302,6 +10920,24 @@ def main():
              for ev, sv_i, fec_i, cosas in incompletos]
     # ❤️ B: cada 5 vidas cargado solo, para que Dlx lo confirme o lo saque
     lote += vidas_b
+    # 👥 y los dos con el mismo nombre que la bandera no dice quién es cada uno (`homonimos_de_ronda()`). ⚠️ El origen
+    # no dice «llaves» a propósito: con «llaves», ✅ Decidir la lee como una llave retenida («No sumó nada porque…»)
+    lote += [('Evento dudoso', 'llave: el mismo nombre con otra bandera', pregunta_homonimos(ev, sv_i, fec_i, d),
+              link_de.get((ev, sv_i, fec_i)) or '')
+             for ev, sv_i, fec_i, d in homonimos_q]
+    # ⚖️ y la del organizador contra la de #veredictos, cuando dicen cosas distintas: ver `llave_de_veredictos_para()`
+    lote += [('Dos llaves', 'llaves de Discord', '%s · %s · %s' % (ev, sv_i, fec_i),
+              con_link(que[0].upper() + que[1:] + '. NO se sumó nada.', (ev, sv_i, fec_i)))
+             for ev, sv_i, fec_i, que in dos_llaves]
+    # 🔒 y la ya cargada con la de #veredictos, que esta corrida cambiaría (`traba_de_veredictos()`). Con otro ORIGEN:
+    # ésta no se cierra sola porque el evento tenga campeón, que lo tiene desde antes (`pendientes._resuelto_ya()`)
+    lote += [('Dos llaves', ORIGEN_TRABADA, '%s · %s · %s' % (ev, sv_i, fec_i),
+              con_link(que[0].upper() + que[1:] + '. Queda como está hasta que elijas.', (ev, sv_i, fec_i)))
+             for ev, sv_i, fec_i, que in ver_trabadas if que]
+    # ⏸️ y lo que espera una respuesta de Dlx (`ESPERAN_A_DLX`): una vez por evento, como «Evento dudoso»
+    lote += [('Evento dudoso', ORIGEN_ESPERA, '%s · %s · %s' % (ev, sv_i, fec_i),
+              con_link(que[0].upper() + que[1:] + '. Queda como está cargado hasta que contestes.', (ev, sv_i, fec_i)))
+             for ev, sv_i, fec_i, que in esperan_dlx]
     if lote:
         k = P.anotar_varios(lote)
         print('   ✅ %d nueva(s) en `Pendientes` (%d ya estaban)'

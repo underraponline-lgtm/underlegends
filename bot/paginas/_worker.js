@@ -817,8 +817,11 @@ async function vistaLlave(req, env, n, url) {
   if (!x || !x.nombre) return null;
   const s = L && (L.svs || []).find((y) => y && y.sv === x.sv);
   const camp = (x.tabla || []).filter((f) => Array.isArray(f) && f[1] === 'Campeón').map((f) => String(f[0]).trim()).slice(0, 2);
-  // «(sin titulo)» es como el lector guarda la llave sin nombre: se la llama por su número (como su miniatura, bot/og_links.py)
-  const nombre = /^\(?\s*sin\s+t[ií]tulo\s*\)?$/i.test(String(x.nombre).trim()) ? 'Llave #' + n : String(x.nombre).trim();
+  // «(sin titulo)» es como el lector guarda la llave sin nombre: se la llama por su número (como su miniatura, bot/og_links.py).
+  // ⏰ También «(sin titulo) 9:49 PM» y «… (2)»: la segunda sin título del mismo servidor y día (20/11/2026, `SIN_TITULO_RE`
+  // de web/src/liga.js). Es la marca del lector, no un nombre
+  const nombre = /^\(?\s*sin\s+t[ií]tulo\s*\)?(?:\s+\d{1,2}:\d{2}\s*[AP]M)?(?:\s*\(\d+\))?$/i.test(String(x.nombre).trim())
+    ? 'Llave #' + n : String(x.nombre).trim();
   const desc = [x.fecha ? String(x.fecha) : '', s ? s.nombre : String(x.sv || ''), x.participantes ? x.participantes + ' participantes' : '',
     camp.length ? 'Campeón: ' + camp.join(' y ') : ''].filter(Boolean).join(' · ') + '. La llave completa, batalla por batalla.';
   const og = (await hayOg('llave', n)) || (x.sv ? await hayOg('sv', slugOg(x.sv)) : '');

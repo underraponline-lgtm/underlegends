@@ -537,6 +537,12 @@
    "cuando": "01/12/2026 11:30 AM ET",
    "por": "Dlx (chat, 01/12/2026)",
    "nota": "Dlx, 01/12/2026: «carga los puntos de las personas que necesitan». La llave del #563 en Discord llega sólo a las semis (la final venía de #votaciones, que ya no está): es la respuesta «Ganó ojos de tailandia» a «Bracket incompleto», con lo que ya estaba cargado —Six (ojos de tailandia) campeón contra PRAISERIZA—, para que el recálculo le pague a PichulaMc los octavos que pasó con su equipo (625)."
+  },
+  "(sin titulo) 9:50 PM · LKR · 17/11": {
+   "decision": "no cuenta",
+   "cuando": "2026-12-01 5:00 PM ET",
+   "por": "Dlx (✅ Decidir, 26/11), también para esta parte",
+   "nota": "El 26/11 Lil Drako contestó «No cuenta» a «(sin titulo) · LKR · 17/11» («el bot leyó mal la llave»), cuando las dos llaves sin título de LKR de ese día eran UN evento. Desde `choques_sin_titulo()` son dos, y la de las 9:50 PM (Puppy campeón) se llama así: Dlx, 01/12/2026 («haz todos»), que el «No cuenta» valga para las dos partes"
   }
  },
  "no_rankear": {

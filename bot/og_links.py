@@ -96,6 +96,10 @@ VIEJA_DIAS = 7
 SELLOS_HOY = os.path.join(SALIDA, 'sellos_img.json')
 #: el bot/paginas de este repo, para `--local`
 PAGINAS = os.path.join(BASE, 'bot', 'paginas')
+#: 🏷️ la marca del lector para la llave sin nombre: «(sin titulo)», y desde el 20/11/2026 también «(sin titulo) 9:49 PM» o
+#: «… (2)», la segunda del mismo servidor y día (`choques_sin_titulo()` de bot/llaves_a_entrada.py). La misma regla que
+#: `SIN_TITULO_RE` de web/src/liga.js y que `vistaLlave()` de bot/paginas/_worker.js: el self-check compara las tres
+SIN_TITULO = re.compile(r'^\(?\s*sin\s+t[ií]tulo\s*\)?(?:\s+\d{1,2}:\d{2}\s*[AP]M)?(?:\s*\(\d+\))?$', re.I)
 
 
 def slug_og(x):
@@ -303,9 +307,10 @@ def _cine(L, LG=None, nombres=None, ahora=None):
         sub = [str(r[0]).strip() for r in tb if r[1] == 'Subcampeón'][:1]
         part = x.get('participantes') or len(tb)
         # «(sin titulo)» es como el lector guarda la llave sin nombre (ver `_titulo()` de bot/aviso_ganadores.py): el título
-        # pasa a ser su número, y el servidor y la fecha van al sello
+        # pasa a ser su número, y el servidor y la fecha van al sello. ⏰ También «(sin titulo) 9:49 PM» y «… (2)», la segunda
+        # sin título del mismo servidor y día (20/11/2026): `SIN_TITULO`, la misma regla que `SIN_TITULO_RE` de liga.js
         nom = str(x['nombre']).strip()
-        sin = bool(re.match(r'^\(?\s*sin\s+t[ií]tulo\s*\)?$', nom, re.I))
+        sin = bool(SIN_TITULO.match(nom))
         sello = ' · '.join(y for y in (str(x.get('sv') or ''), str(x.get('fecha') or '')) if y) if sin else 'Llave #%s · %s' % (n, x.get('sv') or '')
         out.append(('llave', str(n), {'f': FO.fondo_de('llave', int(n)), 'l': 'a', 's': sello or 'Llave',
                                       'a': 'Llave #%s' % n if sin else nom, 'b': 'campeón: ' + ' y '.join(camp) if camp else 'el %s' % (x.get('fecha') or ''),
@@ -953,6 +958,24 @@ def _self_check():
        'las llaves: el campeón y la final; las en vivo, no')
     ok(C[('llave', '659')]['a'] == 'Llave #659' and C[('llave', '659')]['s'] == 'LKR · 17/11',
        'una llave «(sin titulo)» se llama por su número, con el servidor y la fecha en el sello')
+    # ⏰ y la segunda sin título del mismo día, que el lector llama por su hora (LKR, 10/11/2026: «(sin titulo) 9:49 PM»)
+    Lh = dict(Lc, llaves={'670': {'nombre': '(sin titulo) 9:49 PM', 'sv': 'LKR', 'fecha': '10/11', 'participantes': 8,
+                                  'tabla': [['Rife', 'Campeón', 1]]}})
+    Ch = {(t, s): d for t, s, d in _cine(Lh, {}, {'ar': 'Argentina'}, hoy7)}
+    ok(Ch[('llave', '670')]['a'] == 'Llave #670' and all(SIN_TITULO.match(x) for x in (
+        '(sin titulo)', '(sin titulo) 9:49 PM', '(Sin Título) 12:04 PM (2)', 'sin titulo'))
+       and not any(SIN_TITULO.match(x) for x in ('(sin titulo) de LKR', 'SIN TITULO CUP 2', 'COMPE 9:49 PM')),
+       'y «(sin titulo) 9:49 PM» también se llama «Llave #670»: la hora es la marca del lector, no un nombre')
+    # 🔁 la misma regla en las tres: acá, en liga.js (la página) y en _worker.js (la vista previa del link)
+    _re_py = SIN_TITULO.pattern
+    for _arch, _rx in (('web/src/liga.js', r'export const SIN_TITULO_RE = /(.+)/i;'),
+                       ('bot/paginas/_worker.js', r'const nombre = /(.+)/i\.test\(String\(x\.nombre\)')):
+        try:
+            with io.open(os.path.join(BASE, *_arch.split('/')), encoding='utf-8') as f:
+                _m = re.search(_rx, f.read())
+        except OSError:
+            _m = None
+        ok(_m is not None and _m.group(1) == _re_py, 'la marca «(sin titulo)» es la misma regla en %s' % _arch)
     ok(C[('liga', 'fmh-espana')]['b'] == 'jornada 9' and C[('sv', 'ffa')]['a'] == 'FFA', 'las ligas con su jornada y los servidores con su sigla')
     ok('ranking' not in {s for t, s in C} and 'tarjetas' not in {s for t, s in C}, 'sin cartas no hay podio ni abanico: esas páginas quedan con la de antes')
     with io.open(os.path.join(BASE, 'bot', 'ci', 'guardar.sh'), encoding='utf-8') as f:

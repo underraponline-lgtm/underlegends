@@ -2509,7 +2509,7 @@ export function favoritoDe(a, b, na, nb, mas = [], nmas = []) {
   return n && !n.includes(',') ? n : '';
 }
 
-export function ladoGanador(L, ronda, a, b, mas = []) {
+export function ladoGanador(L, ronda, a, b, mas = [], unico = false) {
   const rondas = (L && L.rondas) || [];
   // 🧮 con N lados (un «todos contra todos»): la letra del que pasó, o '' si todavía no se sabe
   const kl = [a, b].concat(mas || []).map(claveTurno);
@@ -2518,6 +2518,11 @@ export function ladoGanador(L, ronda, a, b, mas = []) {
     for (const bt of batallasDe(rondas[k])) {
       const ks = (bt[0] || []).map(claveTurno);
       if (!kl.every((x) => ks.includes(x))) continue;
+      // 🎲 `unico` (las apuestas): con un ganador «disputado» todavía no se sabe. Desde el 20/11/2026 la llave en vivo
+      // decide quién pasó también por parecido, como el ciclo (auditoría de los lectores, punto 32), y lo que se paga con
+      // Puntos de Tienda no se deshace: si otro lado de la ronda reclama el mismo nombre de la ronda siguiente, uno de los
+      // dos no es (CEU, 11/11/2026: «TEITO» y «Teito rap» los dos al «TEITO» de las semis). Ver `LlaveVivo.resolver()`
+      if (unico && bt[4] === 'disputado') return '';
       const pas = pasaronChat(rondas, k, bt).map(claveTurno);
       if (pas.length !== 1) return '';
       const i = kl.indexOf(pas[0]);
@@ -3073,7 +3078,9 @@ const NO_TITULOS = ['SUPLENTES', 'CLASIFICADOS', 'RESULTADOS', 'FELICIDADES',
 // `anuncios.py`: el contrato (`avisos_casos.json`) los ata
 const NO_EVENTO = /^(UNANSE|UNETE|ENTREN+(?![A-Z])|INICI[OA] LA COMPE|YA (?:INICIA|COMIENZA|EMPIEZA|EMPEZAMOS|ARRANCA)|EMPEZAMOS|ARRANCAMOS|COMENZAMOS|VENGAN A LA LLAMADA|A LA LLAMADA|CONECTENSE)/;
 const SOLO_STAFF = new Set(['organizador', 'jurado', 'dj', 'host', 'mencion']);
-const NO_NOMBRE = /^(NOMBRE(?: (?:DEL?|DE LA) [A-Z]+)?\W*$|TITULO\W*$|DATOS DEL EVENTO|INFORMACION\b|INDICACIONES|RECOMENDACIONES|REGLAS\b|HORARIOS? DE INSCRIPCION|INSCRIPCIONES?\W*:)/;
+// ⚠️ y «DETALLES DEL EVENTO» (#531, FFA, 26/10) y el «Inserte nombre de la compe» de la plantilla de FFA (#470): punto 36
+// de la auditoría del 19/11/2026, igual que en `anuncios.py`
+const NO_NOMBRE = /^(NOMBRE(?: (?:DEL?|DE LA) [A-Z]+)?\W*$|TITULO\W*$|DATOS DEL EVENTO|DETALLES DEL EVENTO|INSERTE (?:AQUI )?(?:EL )?NOMBRE|INFORMACION\b|INDICACIONES|RECOMENDACIONES|REGLAS\b|HORARIOS? DE INSCRIPCION|INSCRIPCIONES?\W*:)/;
 /** 🏷️ «COMPE» y su formato, o «COMPE SIN NOMBRE»: `anuncios.sin_nombre()` */
 export function sinNombre(modalidad) {
   const m = String(modalidad || '').replace(/<a?:\w+:\d+>|[^\p{L}\p{N}_\s/+-]/gu, ' ').replace(/\s+/g, ' ').trim().toUpperCase();
@@ -3264,6 +3271,10 @@ export function nombreDe(texto) {
 /**
  * 🖼️ ¿Un anuncio que es sólo una imagen? Un adjunto de imagen y poco texto propio (sin menciones), la misma regla que
  * `anuncios.pide_ocr()` del ciclo (`OCR_TEXTO_MAX`). Dlx, 09/11/2026, a «el vigía no lee afiches»: *«arreglemos eso»*.
+ * 🔴 Y NO LO QUE SUBE LA LIGA (auditoría de los lectores, 19/11/2026): las capturas de la página que Dlx sube a las
+ * novedades de FFA —«LOS QUE MANDAN 95», «T1 63», «LAS LIGAS», la ficha de «FREESTYLE FOR ALL 57»— parecían afiches y
+ * entraban al calendario. Lo de su cuenta (`DUENO`) o del bot (`APP_ID`) no se lee como afiche, igual que
+ * `anuncios.de_la_liga()` del ciclo.
  */
 /**
  * ⚡ La tabla que escribe una consulta (`INSERT [OR …] INTO`, `REPLACE INTO`, `UPDATE`, `DELETE FROM`), o ''. Con esto el
@@ -3277,6 +3288,8 @@ export function tablaQueEscribe(q) {
 
 export const AFICHE_TEXTO_MAX = 160;
 export function esAfiche(m) {
+  const autor = String((m && m.author && m.author.id) || '');
+  if (autor === DUENO || autor === APP_ID) return false;
   const img = (m && Array.isArray(m.attachments) ? m.attachments : [])
     .some((a) => String((a && a.content_type) || '').startsWith('image/') && a.width);
   const txt = String((m && m.content) || '').replace(/<[@#][!&]?\d+>|@everyone|@here/g, ' ').trim();
@@ -3689,6 +3702,36 @@ function fechaEscrita(texto) {
   const d = parseInt(m[1], 10);
   return d >= 1 && d <= 31 ? [m[2] === 'SETIEMBRE' ? 9 : MESES_JS.indexOf(m[2]) + 1, d] : null;
 }
+// 📅 «06/11», «30/8/2026», «(15/8/2026)»: la fecha con números, día y mes. Sólo del campo FECHA (en el horario un
+// «8/12» es un cupo). El mismo patrón que `cuando._FECHA_NUM`, y la misma ventana (`FECHA_NUM_DIAS`)
+const FECHA_NUM = /(?<![0-9/])([0-9]{1,2})\s*\/\s*([0-9]{1,2})(?:\s*\/\s*([0-9]{4}|[0-9]{2}))?(?![0-9/])/;
+// 🔢 un número suelto es la edición («Fecha 7» de GENESIS BATTLES, SR), no un día: `cuando._NUMERO_SUELTO`
+const NUMERO_SUELTO = /^\s*[0-9]{1,3}\s*$/;
+const FECHA_NUM_DIAS = 45;
+// ⏱️ la FECHA que cuenta desde la publicación —«AHORA», «YAAA», «en 20 minutos»— tiene que EMPEZAR así, y sin «mañana»,
+// «días», «semanas», «mes» ni «anuncia» (revisión del 20/11/2026: «EN 2 SEMANAS» daba las 15:02 del día de publicación).
+// `cuando._FECHA_YA` y `cuando._FECHA_NO_YA`, con el mismo `\s` y `\b` de Python (`S` y `B`)
+const FECHA_YA = re('^[^\\p{L}\\p{N}]*(?:ahora|(?:ya)+a*|right' + S + '+now|en' + S + '+media' + S + '+hora|en' + S +
+  '+[0-9]{1,3}' + S + '*(?:m|min|mins|minutos?|h|hs|hr|hrs|horas?)?)' + B, 'i');
+const FECHA_NO_YA = re(B + '(?:MANANA|DIAS?|SEMANAS?|MES(?:ES)?|ANUNCIA' + W + '*)' + B);
+/** `cuando._fecha_ya()`: ¿la FECHA dice que arranca al publicarse, o en unos minutos? */
+function fechaYa(fecha) {
+  const f = String(fecha || '');
+  return FECHA_YA.test(f) && !FECHA_NO_YA.test(sinTildes(f));
+}
+/** `cuando.fecha_con_nombre()`: la fecha del anuncio y, si viene vacía o es sólo la edición («Fecha 7»), el día que dice
+ *  el nombre: «GENESIS SÁBADO» con «Fecha 7» es el sábado (revisión del 20/11/2026) */
+export function fechaConNombre(fecha, nombre) {
+  const f = String(fecha || '');
+  return !f.trim() || NUMERO_SUELTO.test(f) ? (diaDelNombre(nombre) || f) : f;
+}
+/** `cuando._fecha_numerica()`: `[día, mes, año o null]` de «06/11» o «30/8/2026», o `null` */
+function fechaNumerica(texto) {
+  const m = FECHA_NUM.exec(String(texto || ''));
+  if (!m) return null;
+  const a = m[3] ? parseInt(m[3], 10) : null;
+  return [parseInt(m[1], 10), parseInt(m[2], 10), a == null ? null : (m[3].length === 2 ? 2000 + a : a)];
+}
 function horaDe(texto) {
   const t = String(texto || '');
   let h, mi, ap;
@@ -3741,11 +3784,37 @@ export function horaBandera(horario, publicado, fecha) {
     }
     return null;
   }
+  let f = String(fecha || '').trim();
+  // 🔢 «Fecha 7» es la edición (GENESIS BATTLES, SR, 26/09/2026): cuenta como si no hubiera fecha. `cuando.hora_bandera()`
+  if (NUMERO_SUELTO.test(f)) f = '';
+  // 📅 «FECHA: 06/11» (Duo Style Vol.5, DDS, 12/10/2026) es ese día si cae entre −1 y +45 días; si no, sin hora
+  const fn = fechaNumerica(f);
+  if (fn) {
+    const loc1 = pared(zona, pub);
+    const hoy1 = loc1.ms - (loc1.ms % DIA_MS);
+    const y1 = new Date(loc1.ms).getUTCFullYear();
+    let base = null;
+    for (const y of (fn[2] != null ? [fn[2]] : [y1, y1 + 1])) {
+      const b = Date.UTC(y, fn[1] - 1, fn[0]);
+      const x = new Date(b);
+      if (x.getUTCFullYear() !== y || x.getUTCMonth() !== fn[1] - 1 || x.getUTCDate() !== fn[0]) return null;
+      base = b;
+      if (b >= hoy1 - DIA_MS) break;
+    }
+    if (base < hoy1 - DIA_MS || base > hoy1 + FECHA_NUM_DIAS * DIA_MS) return null;
+    return deLaPared(zona, base + (hm[0] * 60 + hm[1]) * MIN);
+  }
   let dia = diaDe(t);
-  const f = String(fecha || '').trim();
   if (dia == null && f) {
     dia = diaDe(f);
-    if (dia == null && !/^hoy\b/i.test(f)) return null;
+    // ⏱️ «FECHA: AHORA» es la hora de publicación, no «hoy» (DISCORD STYLE 19, DDS, 01/11/2026: con «6:40 🇵🇪» sin PM,
+    // «hoy» daba las 6:40 de la mañana siguiente). Sólo acá, con una hora que la fecha anulaba: sin hora, el
+    // calendario toma la de la llave. `cuando.hora_bandera()`
+    if (dia == null && !/^hoy\b/i.test(f)) {
+      // 🔴 y sólo si la FECHA empieza con eso (`fechaYa()`): «EN 2 SEMANAS» o «Arrancamos mañana» no son la publicación
+      const d0 = fechaYa(f) ? desfase(f) : null;
+      return d0 == null ? null : pub + d0 * MIN;
+    }
   }
   const loc = pared(zona, pub);
   const hoy = loc.ms - (loc.ms % DIA_MS);
@@ -4523,8 +4592,20 @@ export const OCR_PEDIDO = 'Copia TODO el texto que se lee en esta imagen, rengl�
 // 🏆 LA LLAVE QUE ES UNA IMAGEN (Dlx, 07/10/2026: «ya deberías poder reconocer las imágenes, ¿no?»): la IA la copia en
 // el formato que lee `bot/escuchar.py` —las rondas, o las dos llaves de la doble eliminación con «MATCH N: A vs B»— y
 // el ciclo la lee como cualquier otra. Sólo transcribe: quién ganó lo decide el lector por dónde sigue cada uno
+// 👯 Y UN LADO PUEDE SER UNA DUPLA (DUO STYLE, DDS, 06/11/2026): el afiche escribe cada dupla en su casillero, «MARK X
+// SEÑOR G», y como el pedido decía «copia cada cruce A vs B», la IA copió cada DUPLA como un cruce —«MARK vs SEÑOR G»—:
+// en cada «batalla» pasaban los dos y la llave de 32 personas dio cero filas. Ahora el equipo va unido con « + », que
+// el lector ya lee como equipo (la edición 4, en texto, lo escribía «[ABRAHAM Y CHOP] VS [CRIZJ Y PIPA]»), y el «vs»
+// separa sólo a los que se enfrentan. Para lo que ya se leyó con el pedido de antes, `escuchar.duplas_de_imagen()`
+// junta las duplas cuando hay dos pruebas (que pasen las dos, y un afiche con la «X»). ⚠️ Sin probar con la IA de
+// verdad: una llave de 1 contra 1 que escriba el cruce «A X B» en un casillero podría salir como UNA dupla. Hay que
+// mirar la primera llave en imagen de 1 contra 1 que se lea con este pedido (en las 242 llaves de texto guardadas,
+// ninguna usa la «X» como «vs»)
 export const OCR_PEDIDO_LLAVE = 'Esta imagen es la llave (bracket) de un torneo. Copia cada cruce que tenga nombres, '
   + 'con los nombres EXACTAMENTE como están escritos, en este formato y nada más:\n'
+  + 'si un casillero tiene un EQUIPO o una DUPLA (dos o más nombres juntos, por ejemplo «MARK X SEÑOR G», «A + B» o '
+  + '«A Y B»), escribe sus nombres unidos con « + » y el cruce como «A + B vs C + D»: el «vs» va sólo entre los que se '
+  + 'enfrentan, nunca entre los de un mismo casillero;\n'
   + 'el título del torneo en el primer renglón, si se ve;\n'
   + 'si es de doble eliminación, un renglón «WINNER BRACKET» y abajo «MATCH 1: A vs B» por cada cruce, en orden de '
   + 'número; después «LOSER BRACKET» con los suyos; después «GRAN FINAL» con el suyo (o los dos, si hay revancha). '
@@ -6261,9 +6342,14 @@ export function validarRol(d) {
  */
 export function validarRespuestaDecidir(d, preguntas, solas) {
   const id = String((d && d.id) || '');
-  // 🤖 deshacer lo que una regla resolvió sola: tiene que ser una de las que el ciclo dijo que resolvió
+  // 🤖 deshacer lo que una regla resolvió sola: tiene que ser una de las que el ciclo dijo que resolvió.
+  // 🔑 POR ENTRADA (`k`, «id:fila», 20/11/2026): una pregunta puede tener varias —R21 contesta un nombre en cada evento:
+  // «LARRIX🇦🇷» es Terry en el #619 y en el #620, con el mismo id— y deshacer una deshacía las dos. Sin `k` (lo de antes),
+  // por la pregunta. Ver `decidir.clave_sola()`
   if (d && d.deshacer === true) {
-    return (solas || []).some((x) => x && x.id === id) ? { id, deshacer: true } : { error: 'eso no lo resolvió una regla' };
+    const k = String((d && d.k) || '');
+    const s = (solas || []).find((x) => x && x.id === id && (!k || x.k === k));
+    return s ? (k ? { id, k, deshacer: true } : { id, deshacer: true }) : { error: 'eso no lo resolvió una regla' };
   }
   const p = (preguntas || []).find((x) => x && x.id === id);
   if (!p) return { error: 'esa pregunta ya no está' };
@@ -7260,9 +7346,101 @@ export function mencionesDe(m) {
   return out;
 }
 
-/** `Map(nombre normalizado -> Set(cuentas))` con las tres pistas. Ver el encabezado de esta sección. */
-export function indiceVivo(inscritos, voz, menciones) {
+// ── 🔤 DOS GRAFÍAS DEL MISMO NOMBRE, CON UN ERROR DE TIPEO (la auditoría de los lectores, punto 30, 19/11/2026) ──
+// Es `decidir.grafias_de_cuenta()`, y las tres copias tienen que decir lo mismo (la tercera es
+// `llaves_a_entrada._inscripciones_solas()`). La regla de siempre pedía que el nombre más corto estuviera DENTRO de los
+// demás («prr» y «prrr»): @fobosrap17 se anotó «PHOBOS 🇲🇽» dos veces en FFA (11 y 13/11) y «Phobia 🇲🇽» una (10/11), y
+// quedaba como alguien que anota a otros. Ahora también vale un parecido de 0,8 o más, o hasta 2 letras de diferencia
+// con 5 letras o más, sin dos banderas distintas. «campoy» y «canoiy» (la cuenta de Campoy, 15 y 16/11) siguen sin ser
+// una: 0,67 y 3 letras.
+export const GRAFIA_PARECIDO = 0.8;
+export const GRAFIA_LETRAS = 2;
+// ⚠️ 6 y no 5, como `decidir.GRAFIA_LARGO` (revisión del punto 30, 20/11/2026): con 5 pasaban por las letras 103 pares de
+// nombres de cuentas distintas, 85 de 5 letras —gocho/lucho, choka/geoka, gizmo/ritmo—; con 6, 18
+export const GRAFIA_LARGO = 6;
+
+/** `difflib.SequenceMatcher(None, a, b).ratio()`, para nombres cortos (como `parecidoEv()` de llave_vivo.js). */
+export function parecidoNombres(a, b) {
+  if (!a.length && !b.length) return 1;
+  const mm = (a0, a1, b0, b1) => {
+    let k = 0, ia = a0, jb = b0;
+    for (let i = a0; i < a1; i++) {
+      for (let j = b0; j < b1; j++) {
+        let n = 0;
+        while (i + n < a1 && j + n < b1 && a[i + n] === b[j + n]) n++;
+        if (n > k) { k = n; ia = i; jb = j; }
+      }
+    }
+    return k ? k + mm(a0, ia, b0, jb) + mm(ia + k, a1, jb + k, b1) : 0;
+  };
+  return 2 * mm(0, a.length, 0, b.length) / (a.length + b.length);
+}
+
+/** Cuántas letras separan a `a` de `b`: agregar, sacar, cambiar una o dar vuelta dos seguidas (`decidir._letras()`). */
+export function letrasEntre(a, b) {
+  const d = [];
+  for (let i = 0; i <= a.length; i++) { d.push([]); for (let j = 0; j <= b.length; j++) d[i].push(i * j ? 0 : i + j); }
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1] ? 1 : 0));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  }
+  return d[a.length][b.length];
+}
+
+/** ¿Dos nombres normalizados son el mismo escrito distinto? `decidir.misma_grafia()`. */
+export function mismaGrafia(a, b) {
+  if (!a || !b) return false;
+  if (a.indexOf(b) >= 0 || b.indexOf(a) >= 0 || parecidoNombres(a, b) >= GRAFIA_PARECIDO) return true;
+  return Math.min(a.length, b.length) >= GRAFIA_LARGO && letrasEntre(a, b) <= GRAFIA_LETRAS;
+}
+
+/** Las banderas de un texto, ordenadas y juntas («🇲🇽»), sin la nota entre paréntesis (`decidir._banderas_insc()`). */
+export function banderasInscripcion(texto) {
+  const t = String(texto || '').replace(/\(.*?\)|\(.*$/g, ' ');
+  return [...new Set(t.match(/[\u{1F1E6}-\u{1F1FF}]{2}/gu) || [])].sort().join('');
+}
+
+/** 'siempre', 'parecido' o '': `decidir.grafias_de_cuenta()`. `xs` es `[[nombre normalizado, banderas]]`. */
+export function grafiasDeCuenta(xs) {
+  const ns = (xs || []).map((x) => x[0]).filter(Boolean);
+  if (!ns.length) return '';
+  const corto = ns.reduce((a, b) => (b.length < a.length ? b : a));
+  if (ns.every((n) => n.indexOf(corto) >= 0)) return 'siempre';
+  if (new Set((xs || []).map((x) => x[1]).filter(Boolean)).size > 1) return '';
+  const ds = [...new Set(ns)].sort();
+  for (let i = 0; i < ds.length; i++) for (let j = i + 1; j < ds.length; j++) if (!mismaGrafia(ds[i], ds[j])) return '';
+  return 'parecido';
+}
+
+/** El primero de `nombres` que ya es de OTRA cuenta, o ''. `decidir.de_otra_cuenta()`: `duenos` (la Lista y AKAs) y
+ *  `usados` (otras cuentas que se anotaron con ese nombre), como `{nombre: [cuentas]}`; `hermanas`: las de la misma persona. */
+export function deOtraCuenta(nombres, id, duenos, usados, hermanas) {
+  const yo = new Set([String(id), ...(hermanas || []).map(String)]);
+  for (const n of [...new Set(nombres || [])].sort()) {
+    const ids = ((duenos || {})[n] || []).map(String);
+    if (ids.length && !ids.some((x) => yo.has(x))) return n;
+    if (((usados || {})[n] || []).some((x) => !yo.has(String(x)))) return n;
+  }
+  return '';
+}
+
+/** ¿El nombre de la llave lleva banderas y ninguna es de las que usó la cuenta al anotarse? `decidir.choca_bandera()`. */
+export function chocaBandera(nombre, banderas) {
+  const q = String(nombre || '').match(/[\u{1F1E6}-\u{1F1FF}]{2}/gu) || [];
+  const b = String(banderas || '').match(/[\u{1F1E6}-\u{1F1FF}]{2}/gu) || [];
+  return !!(q.length && b.length && !q.some((x) => b.indexOf(x) >= 0));
+}
+
+/** `Map(nombre normalizado -> Set(cuentas))` con las tres pistas. Ver el encabezado de esta sección.
+ *  🔤 `resguardo` (`{duenos, usados, hermanas}`, opcional) es el de `decidir.de_otra_cuenta()` para la grafía nueva; a
+ *  `usados` se le suman las inscripciones que llegan. ⚠️ El vigía no tiene la Lista, así que lo que falta lo cubre la
+ *  página: `kDe()` prueba la tabla y los alias ANTES que `VIVO.quien` —«Infected» es Infecte por AKAs aunque la cuenta de
+ *  DARK ANGEL se anote así—. Lo que entra por la grafía nueva deja su bandera en `idx.banderas` (ver `quienesDe()`). */
+export function indiceVivo(inscritos, voz, menciones, resguardo) {
   const idx = new Map();
+  idx.banderas = new Map();
   const poner = (n, id) => {
     const k = normPagina(n);
     if (k.length < 3 || !id) return;
@@ -7270,30 +7448,44 @@ export function indiceVivo(inscritos, voz, menciones) {
     idx.get(k).add(String(id));
   };
   const por = new Map();
+  const r = resguardo || {};
+  const usados = {};
+  for (const [n, ids] of Object.entries(r.usados || {})) usados[n] = [...(ids || [])].map(String);
   for (const x of inscritos || []) {
     const id = String((x && x.autor_id) || '');
     const ns = nombresInscripcion(x && x.texto);
     if (!/^\d+$/.test(id) || ns.length !== 1) continue;
     if (!por.has(id)) por.set(id, []);
-    por.get(id).push(ns[0]);
+    por.get(id).push([ns[0], banderasInscripcion(x && x.texto)]);
+    (usados[ns[0]] = usados[ns[0]] || []).push(id);
   }
-  // dos grafías del mismo («prr» y «prrr») valen; dos nombres distintos desde una cuenta son alguien anotando a otros
-  for (const [id, ns] of por) {
-    const corto = ns.reduce((a, b) => (b.length < a.length ? b : a));
-    if (ns.every((n) => n.indexOf(corto) >= 0)) ns.forEach((n) => poner(n, id));
+  // dos grafías del mismo («prr» y «prrr», o «PHOBOS» y «Phobia») valen; dos nombres distintos desde una cuenta son
+  // alguien anotando a otros
+  for (const [id, xs] of por) {
+    const g = grafiasDeCuenta(xs);
+    if (!g || (g === 'parecido' && deOtraCuenta(xs.map((x) => x[0]), id, r.duenos, usados, (r.hermanas || {})[id]))) continue;
+    const fl = (xs.find((x) => x[1]) || [])[1] || '';
+    for (const [n] of xs) {
+      poner(n, id);
+      if (g === 'parecido') idx.banderas.set(n + '|' + id, fl);
+    }
   }
-  for (const [id, e] of Object.entries(voz || {})) for (const n of (e && e.n) || []) poner(n, id);
-  for (const [id, ns] of Object.entries(menciones || {})) for (const n of ns || []) poner(n, id);
+  // la llamada y la mención no pasan por la bandera: sólo lo que entró por un tipeo de la inscripción
+  const otra = (n, id) => { poner(n, id); idx.banderas.delete(normPagina(n) + '|' + String(id)); };
+  for (const [id, e] of Object.entries(voz || {})) for (const n of (e && e.n) || []) otra(n, id);
+  for (const [id, ns] of Object.entries(menciones || {})) for (const n of ns || []) otra(n, id);
   return idx;
 }
 
-/** `{nombre normalizado: cuenta}` de los nombres que tienen UNA sola cuenta en el índice. */
+/** `{nombre normalizado: cuenta}` de los nombres que tienen UNA sola cuenta en el índice. 🔤 Lo que entró por la grafía
+ *  nueva no vale para un nombre de la llave con otra bandera (`chocaBandera()`). */
 export function quienesDe(nombres, idx) {
   const out = {};
+  const fl = (idx && idx.banderas) || new Map();
   for (const n of nombres || []) {
     const k = normPagina(n);
-    const s = idx.get(k);
-    if (k.length >= 3 && s && s.size === 1) out[k] = [...s][0];
+    const s = [...(idx.get(k) || [])].filter((id) => !(fl.size && chocaBandera(n, fl.get(k + '|' + id))));
+    if (k.length >= 3 && s.length === 1) out[k] = s[0];
   }
   return out;
 }
@@ -9263,7 +9455,7 @@ export async function rutaAvisos(req, env, ruta) {
       return json({ error: 'no' }, 403);
     }
     return elObjeto(env).fetch('https://avisos/dueno-decidir', {
-      method: 'POST', body: JSON.stringify({ id: d.id, r: d.r, nota: d.nota, borrar: d.borrar === true, deshacer: d.deshacer === true, por: q.id }),
+      method: 'POST', body: JSON.stringify({ id: d.id, k: d.k, r: d.r, nota: d.nota, borrar: d.borrar === true, deshacer: d.deshacer === true, por: q.id }),
       headers: { 'content-type': 'application/json' },
     });
   }
@@ -14515,7 +14707,8 @@ export class Avisos {
     for (const ap of vivas) {
       if (pedidos >= 3) break;
       const L = llaves.get(ap.llave);
-      const g = L ? ladoGanador(L, ap.ronda, ap.a, ap.b) : '';
+      // 🎲 sólo con un ganador único: el «disputado» no se paga (ver `ladoGanador()`), y a las horas se devuelve
+      const g = L ? ladoGanador(L, ap.ronda, ap.a, ap.b, [], true) : '';
       let estado = '', d = {};
       const vence = ahora - ap.abre > (L ? 8 : 6) * HORA;
       if (g || vence) {
@@ -15277,7 +15470,7 @@ export class Avisos {
       if (!c.afiche && esAfiche(m)) { try { this.encolarAfiche(m, c, ahora); } catch (e) { /* sigue */ } }
       return descartar();
     }
-    const ini = momentoMs(a.horario, m.timestamp, a.fecha || diaDelNombre(a.nombre));
+    const ini = momentoMs(a.horario, m.timestamp, fechaConNombre(a.fecha, a.nombre));
     // 🔴 LA REGLA: tarde es peor que nunca
     if (ini != null ? ini < ahora - GRACIA : ahora - publicado > EDAD_SIN_HORA) {
       return descartar();
@@ -15433,7 +15626,10 @@ export class Avisos {
           'discord ' + r.status, f.id);
       }
     }
-    this.sql.exec('DELETE FROM ev_discord WHERE t < ?', ahora - 30 * DIA_MS);
+    // 🔴 POR CUÁNDO TERMINA Y NO POR CUÁNDO SE ANOTÓ (revisión del 20/11/2026): se borraba a los 30 días de anotado, y la
+    // fecha con números se cree hasta 45 días después (`FECHA_NUM_DIAS`; con el mes escrito, sin tope). Un evento a 31
+    // días perdía su fila antes de la hora: nunca pasaba a EN VIVO ni a terminado, ni seguía una cancelación
+    this.sql.exec('DELETE FROM ev_discord WHERE fin < ?', ahora - 30 * DIA_MS);
   }
 
   /** 📅 `{SV: {creados, error}}`: los eventos de Discord de los últimos 7 días, para el Dashboard. */
@@ -16396,6 +16592,19 @@ export class Avisos {
         for (const b of nv) {
           const fresca = ahora - (Date.parse(b.t) || 0) <= LIV.TITULO_FRESCO;
           await alta(b, !fresca ? 'vieja' : L.fam === 'U' ? 'arranca' : 'definiendo');
+        }
+        // 🪧 LA PLANTILLA O EL RÓTULO SE GUARDA, QUIETO (revisión del 20/11/2026). `leerMensajes()` la deja en `bats` y no en
+        // las nuevas, así no se anuncia; pero sin guardarla, la protección valía sólo en esta pasada: un «# RÉPLICA» o un
+        // «DF» que llega en la siguiente caía en la batalla de verdad de antes, y el chat decía «sin resultado» en vez del
+        // ganador. Va como 'vieja' —no se mueve, no sale en la página ni en el chat— y sin `ligaGente()`; con su propia id,
+        // porque la de la batalla es la del mensaje y uno puede traer las dos
+        for (const b of bats) {
+          if (!b.pl || mias.some((f) => f.d === b)) continue;
+          const tb = Date.parse(b.t) || ahora;
+          b.n = L.n; b.sv = L.sv; b.t0 = tb;
+          const f = { id: L.id + ':' + b.id + ':pl', liga: L.id, ini: tb, ult: ahora, estado: 'vieja', d: b, antes: '' };
+          filas.push(f);
+          mias.push(f);
         }
       }
       // 3️⃣ las señales de cada una, y a qué estado pasa
@@ -18083,7 +18292,11 @@ export class Avisos {
        efectos: Object.fromEntries(Object.entries((p.efectos && typeof p.efectos === 'object' && !Array.isArray(p.efectos)) ? p.efectos : {})
          .slice(0, 14).filter(([, xs]) => Array.isArray(xs)).map(([k, xs]) => [String(k).slice(0, 80),
            xs.slice(0, 12).filter((y) => Array.isArray(y)).map((y) => [String(y[0] || '').slice(0, 40), Math.max(0, Math.min(100000, Number(y[1]) || 0))])])),
-       igual: p.igual === true, vence: Number(p.vence) > 0 ? Number(p.vence) : 0, sug: String(p.sug || '').slice(0, 120) }));
+       igual: p.igual === true, vence: Number(p.vence) > 0 ? Number(p.vence) : 0, sug: String(p.sug || '').slice(0, 120),
+       // 🏟️ la que Dlx no ve y el staff de su servidor sí (`decidir.solo_staff()`, punto 29 de la auditoría, 19/11/2026): su
+       // única cuenta no está en ese servidor. Queda en esta lista —el panel «¿quién es?» la lee y la contesta por
+       // `duenoDecidir()`— y `decidirDueno()` la saca. ⚠️ Sin esto el objeto se la comía, como pasó con el grupo
+       staff: p.staff === true }));
     this.guardar('decidir_preguntas', { t: Date.now(), preguntas: ps });
     // 🔎 la Lista entera para el buscador de «Es alguien de la Lista» (11/11/2026): `[nombre con bandera, país]`. Se
     // reemplaza sólo si cambió (`h`): son ~1.100 nombres y casi nunca se mueven
@@ -18101,7 +18314,8 @@ export class Avisos {
     // ciclo entero (los últimos 14 días) cada vez: se reemplaza
     if (Array.isArray(d && d.solas)) {
       const solas = d.solas.slice(0, 300).filter((x) => x && typeof x.id === 'string' && x.id.length <= 60).map((x) => ({
-        id: x.id, tipo: String(x.tipo || '').slice(0, 40), sec: String(x.sec || '').slice(0, 120), que: String(x.que || '').slice(0, 300),
+        // 🔑 la clave de la entrada (`decidir.clave_sola()`): es lo que se deshace
+        id: x.id, k: /^[\w.-]{1,60}:\d{1,16}$/.test(String(x.k || '')) ? String(x.k) : '', tipo: String(x.tipo || '').slice(0, 40), sec: String(x.sec || '').slice(0, 120), que: String(x.que || '').slice(0, 300),
         r: String(x.r || '').slice(0, 120), regla: String(x.regla || '').slice(0, 60), porque: String(x.porque || '').slice(0, 400),
         t: Number(x.t) || 0 }));
       this.guardar('decidir_solas', { t: Date.now(), solas });
@@ -18118,8 +18332,9 @@ export class Avisos {
   decidirCiclo() {
     const respuestas = {};
     for (const r of this.sql.exec('SELECT id, r, nota, t, por FROM decidir_resp').toArray()) respuestas[r.id] = { r: r.r, nota: r.nota, t: r.t, por: r.por };
-    // 🤖 lo que Dlx deshizo de lo que una regla resolvió: la regla no se vuelve a aplicar y la pregunta vuelve
-    return { respuestas, deshacer: (this.leer('decidir_deshacer') || []).map((x) => x.id) };
+    // 🤖 lo que Dlx deshizo de lo que una regla resolvió: la regla no se vuelve a aplicar y la pregunta vuelve. Cada uno por
+    // su clave de entrada (`k`) y, lo de antes de eso, por su id (`decidir.deshacer()` entiende las dos)
+    return { respuestas, deshacer: (this.leer('decidir_deshacer') || []).map((x) => x.k || x.id) };
   }
 
   /** Dlx contesta (o se arrepiente: `borrar`). Lo aplica el ciclo en su próxima corrida. */
@@ -18130,8 +18345,8 @@ export class Avisos {
     if (v.deshacer) {
       // 🤖 queda anotado 30 días: lo lee el ciclo (`decidirCiclo()`) y no la vuelve a resolver
       const corte = Date.now() - 30 * 864e5;
-      const des = (this.leer('decidir_deshacer') || []).filter((x) => x.t > corte && x.id !== v.id);
-      des.push({ id: v.id, t: Date.now(), por: this.nombrePor(d.por) });
+      const des = (this.leer('decidir_deshacer') || []).filter((x) => x.t > corte && (x.k || x.id) !== (v.k || v.id));
+      des.push(Object.assign({ id: v.id, t: Date.now(), por: this.nombrePor(d.por) }, v.k ? { k: v.k } : {}));
       this.guardar('decidir_deshacer', des.slice(-300));
     } else if (v.borrar) this.sql.exec('DELETE FROM decidir_resp WHERE id = ?', v.id);
     else {
@@ -18141,11 +18356,14 @@ export class Avisos {
     return { ok: true, decidir: this.decidirDueno() };
   }
 
-  /** ✅ Decidir para el Dashboard: las preguntas, cuándo las publicó el ciclo y lo ya contestado. */
+  /** ✅ Decidir para el Dashboard: las preguntas, cuándo las publicó el ciclo y lo ya contestado. 🏟️ Sin las que son sólo
+   * del staff de su servidor (`staff`, `decidir.solo_staff()`): ALTER (#414, FFA) tiene una sola cuenta con ese nombre y
+   * no está en FFA, así que Dlx no tiene a quién elegir; el panel de FFA —su dueño y el equipo que él sumó— puede que sí
+   * (`socioStaff()`). */
   decidirDueno() {
     const x = this.leer('decidir_preguntas') || {};
     const c = this.decidirCiclo();
-    return { t: x.t || null, preguntas: x.preguntas || [], respuestas: c.respuestas,
+    return { t: x.t || null, preguntas: (x.preguntas || []).filter((p) => !(p && p.staff)), respuestas: c.respuestas,
       solas: (this.leer('decidir_solas') || {}).solas || [], deshacer: c.deshacer,
       lista: (this.leer('decidir_lista') || {}).lista || [] };
   }
@@ -21525,6 +21743,9 @@ export class Avisos {
    * 🛡️ MÁS COSAS DEL STAFF DE CADA SERVIDOR (Dlx, 16/11/2026: «me gustan todas las ideas»). `que`:
    * · `quien`: las «¿Quién es X?» de ✅ Decidir de SUS eventos, y contestarlas (moderador para arriba) por el mismo
    *   camino que el Dashboard (`duenoDecidir()`), con la nota de quién fue. Lo aplica el ciclo (`sheet/decidir.py`).
+   *   🏟️ También las que Dlx ya no ve (`staff`, 19/11/2026): su única cuenta no está en ese servidor, y quién era lo puede
+   *   saber el panel de ese servidor —el dueño y su equipo (`sociosDe`)— (`decidir.solo_staff()`). Ésas van PRIMERO: el
+   *   panel muestra 40, van al final de la lista del ciclo y un servidor con más de 40 se quedaba sin ver justo éstas.
    * · `nombres`: sus inscripciones de los últimos 3 días y «este nombre es tal persona» en SU servidor (moderador para
    *   arriba): el AKA de ese servidor, lo aplica el ciclo (`bot/reportes.py`, `nombres_socios()`).
    * · `vs`: el fondo del VS de su servidor, uno de los aprobados (`vs:<sv>` o `ev:<sv>`, del repo; admin para arriba).
@@ -21553,7 +21774,9 @@ export class Avisos {
     };
     if (que === 'quien') {
       const deSv = (p) => String(p.sec || '').split(' · ').map((x) => x.trim()).includes(sv);
-      const ps = ((this.leer('decidir_preguntas') || {}).preguntas || []).filter((p) => p && p.libre && deSv(p));
+      // 🏟️ primero las que sólo ve el staff (`staff`): con 40 de tope, al final se cortaban (revisión del punto 29)
+      const ps = ((this.leer('decidir_preguntas') || {}).preguntas || []).filter((p) => p && p.libre && deSv(p))
+        .sort((a, b) => (b.staff === true) - (a.staff === true));
       const ver = () => {
         const resp = {};
         for (const p of ps) {

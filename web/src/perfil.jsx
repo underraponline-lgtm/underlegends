@@ -1090,7 +1090,8 @@ const PUESTO_ORDEN = ['Campeón', 'Subcampeón', 'Tercero', 'Cuarto', 'Semifinal
 const ordenPuesto = (x) => (PUESTO_ORDEN.indexOf(x) < 0 ? 99 : PUESTO_ORDEN.indexOf(x));
 const COLOR_PUESTO = { Campeón: '#E7B622', Subcampeón: '#A9AEB6', Tercero: '#D9782F', Cuarto: '#D9782F', Semifinal: '#D9782F', Cuartos: '#4FA89A', Octavos: '#9DD3C9' };
 const colorPuesto = (x) => COLOR_PUESTO[x] || '#C9C9C4';
-const MEDALLA_TX = { Campeón: '1º', Subcampeón: '2º', Tercero: '3º', Cuarto: '4º', Semifinal: 'SEMI', Cuartos: 'CUAR', Octavos: 'OCT' };
+// ❤️ «PIE» y no «EN P» (revisión del 20/11/2026): quien siguió en pie en un 5 vidas sin terminar (LKR 13/11 y 18/11)
+const MEDALLA_TX = { Campeón: '1º', Subcampeón: '2º', Tercero: '3º', Cuarto: '4º', Semifinal: 'SEMI', Cuartos: 'CUAR', Octavos: 'OCT', 'En pie': 'PIE' };
 const PODIO = ['Campeón', 'Subcampeón', 'Tercero'];
 const MES_LARGO = ['ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO', 'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'];
 const MES_CORTO = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];

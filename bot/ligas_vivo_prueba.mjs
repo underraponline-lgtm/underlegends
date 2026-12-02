@@ -32,8 +32,8 @@ for (const c of casos) {
   c.msgs.forEach((content, i) => V.leerMensajes(c.fam, [{ id: String(i + 1), t: '2026-11-04T00:0' + (i % 10) + ':00Z', content }], bats));
   // lo provisorio se decide al final, como en Python (`resolverU()`)
   bats.forEach((b) => V.resolverU(b, Date.parse('2026-11-05T00:00:00Z')));
-  // sin los DF ni las exhibiciones, como `leer_liga()`
-  const res = bats.filter((b) => !b.df && !b.exh).map((b) => [b.a, b.b, b.gana, b.como]);
+  // sin los DF, las exhibiciones ni las plantillas (`pl`, `noEsBatalla()`), como `leer_liga()`
+  const res = bats.filter((b) => !b.df && !b.exh && !b.pl).map((b) => [b.a, b.b, b.gana, b.como]);
   ok(JSON.stringify(res) === JSON.stringify(c.res), c.n + (JSON.stringify(res) === JSON.stringify(c.res) ? '' : ' → ' + JSON.stringify(res)));
 }
 
@@ -64,6 +64,14 @@ ok(b5[0].gana === 'BETO', '«GANA DIRECTO» cierra en el momento');
 
 ok(V.titulosDe('# BLOODY 🇨🇴 <:vs:1> VARGAS 🇨🇴\ntexto').length === 1 && !V.titulosDe('# IMAGENES: 8x8').length && !V.titulosDe('').length,
   'en Visuales sólo cuenta el título con los dos; las imágenes y las temáticas, no');
+// 🪧 la plantilla y el rótulo (punto 42 de la auditoría, 19/11/2026): ni candidata en Visuales ni alta en el vigía, así no se
+// anuncia «MC 1 vs MC 2 está arrancando» en el chat
+const bpl = [];
+const npl = V.leerMensajes('U', [{ id: '1', t: '2026-11-04T00:00:00Z', content: '# MC 1 🇵🇪 VS MC 2 🇵🇪' },
+  { id: '2', t: '2026-11-04T00:01:00Z', content: '# SUMATORIA TOTAL DEL BNA VS EIDP' }], bpl);
+ok(!npl.length && bpl.length === 2 && bpl.every((b) => b.pl) && !V.titulosDe('# MC 1 VS MC 2').length
+  && !V.titulosDe('# SUMATORIA TOTAL DEL BNA VS EIDP').length,
+  'la plantilla «MC 1 vs MC 2» y la «SUMATORIA TOTAL» se leen (lo de abajo es suyo) y no se dan de alta ni salen en Visuales');
 
 // 🚦 los estados
 const T = 1_000_000_000;
@@ -242,6 +250,26 @@ if (!DatabaseSync) {
   pub(VERK, '# MAKMA +3PTO', 402);
   await vuelta(403);
   ok(estadoDe().filter((x) => x === 'terminada').length === 2 && mandados.length === nMand, 'LKR: cierra, y sin canal del bot en vivo no dice nada');
+
+  // 🪧 EL RÓTULO Y SU RÉPLICA EN DOS PASADAS (revisión del 20/11/2026, punto 42): la «SUMATORIA TOTAL» sale en una vuelta y
+  // el «# RÉPLICA» en la siguiente. Sin guardar el rótulo, la réplica caía en CECI vs DANI, que había cerrado por 3 puntos,
+  // y el chat decía «sin resultado». Guardado quieto ('vieja'), la réplica es suya, y CECI gana
+  pub(VER, '# CECI VS DANI', 500);
+  await vuelta(500);
+  pub(VER, '**CECI : 36**\nDANI: 33\n# CECI Por 3 Puntos', 515);
+  await vuelta(515);
+  pub(VER, '# SUMATORIA TOTAL DE CECI VS DANI', 516);
+  await vuelta(516);
+  pub(VER, '# ⚔️ RÉPLICA ⚔️', 517);
+  await vuelta(517);
+  await vuelta(530);
+  const filasCD = sql.exec('SELECT estado, datos FROM liga_vivo ORDER BY ini').toArray().map((f) => [f.estado, JSON.parse(f.datos)]);
+  const cd = filasCD.find(([, d]) => d.a === 'CECI' && d.b === 'DANI');
+  const rot = filasCD.find(([, d]) => d.pl);
+  ok(cd && !cd[1].rep && cd[1].gana === 'CECI' && cd[0] === 'terminada' && rot && rot[0] === 'vieja' && rot[1].rep
+    && !o.ligasAhora(T0 + 530 * M).some((x) => /SUMATORIA/i.test(JSON.stringify(x))),
+  'el rótulo y su réplica en dos vueltas: la réplica es del rótulo (guardado quieto), y CECI vs DANI cierra con CECI',
+  JSON.stringify(filasCD.slice(-2).map(([e, d]) => [e, d.a, d.b, d.gana, d.rep, d.pl])));
 
   globalThis.fetch = antesF;
 }

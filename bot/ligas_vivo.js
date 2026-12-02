@@ -36,6 +36,11 @@ const SEP = /(?:\s|(?<=[\u{1F1E6}-\u{1F1FF}]))(?:vs\.?|v\/s|versus)(?:\s|(?=[\u{
 const JORNADA = /\bJORNADA\s*-?\s*(\d{1,2})\b|\bBATALLA\s+J\s*(\d{1,2})\b/i;
 //: 🎤 un renglón con EXHIBICIÓN arriba del título: esa batalla no es de la liga (`EXHIBICION` y `_u()` de ligas.py)
 const EXHIBICION = /\bEXHIBICION\b/i;
+//: 🗓️ «… - JORNADA 4», «…| Jornada 2» y sin nada, «… jornada 1»: no es del nombre (`COLA_JORNADA` de ligas.py, punto 42 de
+//: la auditoría del 19/11/2026). 🧾 «SUMATORIA TOTAL DEL BNA vs EIDP» y 🪧 «MC 1 vs MC 2» no son batallas (`no_es_batalla()`)
+const COLA_JORNADA = /(?:\s*[-|]\s*|\s+)JORNADA\s*\d+.*$/i;
+const SUMATORIA = /\bSUMATORIA\b/i;
+const CUPO = /^(.*?[a-z])(\d{1,2})$/;
 const NO_PAL = '[^\\p{L}\\p{N}_]*';
 const GANA = new RegExp('^' + NO_PAL + '(.+?)\\s+GANA\\s+(DIRECTO|DIRECTA|EN\\s+(?:LA\\s+)?R[EÉ]PLICA|DESPU[EÉ]S\\s+DE\\s+[\\p{L}\\p{N}_]+\\s+R[EÉ]PLICAS?)', 'iu');
 const GANA_DESPUES = new RegExp('^' + NO_PAL + 'GANA\\s+(.+)$', 'iu');
@@ -72,7 +77,8 @@ export function lados(linea, primera = false) {
   const [a00, b00] = partes;
   const a0 = a00.replace(/^\s*[IVXLC]{1,6}\.\s+/, '');
   // 💥 «KUSOH VS RICARDFLEX 💥 MAIN EVENT»: no es parte del nombre (el mismo que `lados()` de ligas.py)
-  const b0 = b00.replace(/\s*[-|]\s*(?:JORNADA\s*\d+|RECUPERATIVA\b).*$/i, '').replace(/\s*[-|]?\s*\b(?:CO-?)?MAIN\s+EVENT\b.*$/i, '');
+  // 🗓️ y la jornada del final también sin raya ni barra: «MOCHI vs PROSU jornada 1» (FMH Tricolor, 06/09; `COLA_JORNADA`)
+  const b0 = b00.replace(COLA_JORNADA, '').replace(/\s*[-|]\s*RECUPERATIVA\b.*$/i, '').replace(/\s*[-|]?\s*\b(?:CO-?)?MAIN\s+EVENT\b.*$/i, '');
   const a1 = a0.replace(/^.*?\b(?:CO-?)?MAIN\s+EVENT\b\s*[:|-]?\s*/i, '');
   const a = limpio(a1), b = limpio(b0);
   if (!/[A-Za-z]/.test(a) || !/[A-Za-z]/.test(b) || a.length > 40 || b.length > 40) return null;
@@ -85,6 +91,13 @@ export function quien(texto, a, b) {
   const ha = !!ka && t.includes(ka), hb = !!kb && t.includes(kb);
   if (ha && hb) return ka.includes(kb) && ka !== kb ? 'a' : kb.includes(ka) ? 'b' : null;
   return ha ? 'a' : hb ? 'b' : null;
+}
+/** 🪧 ¿Un rótulo («SUMATORIA TOTAL…») o una plantilla sin llenar («MC 1 vs MC 2») y no dos personas? `no_es_batalla()` de
+ *  ligas.py. El título se lee igual —lo de abajo es suyo y no se le pega a la de arriba— y no se avisa ni se muestra. */
+export function noEsBatalla(a, b) {
+  if (SUMATORIA.test(plano(a)) || SUMATORIA.test(plano(b))) return true;
+  const ca = CUPO.exec(clave(a)), cb = CUPO.exec(clave(b));
+  return !!(ca && cb && ca[1] === cb[1] && ca[2] !== cb[2]);
 }
 export const marcaReplica = (linea) => /^replica(\d|final|directa)?$/.test(plano(linea).replace(EMOJI, ' ').toLowerCase().replace(/[^a-z0-9]/g, ''));
 const num = (x) => Number(String(x).replace(',', '.'));
@@ -367,7 +380,14 @@ export function leerMensajes(fam, msgs, bats, dosHoras = 2 * 3600 * 1000) {
         }
         const pr = par(ls[0], ls[1]);
         const hay = bats.find((b) => par(b.a, b.b) === pr && Math.abs(tm - (Date.parse(b.t) || 0)) <= dosHoras);
-        if (!hay) { const b = nueva(m, ls, j); if (fam === 'K') b.df = DF_K.test(pp); if (exh) b.exh = true; bats.push(b); nuevas.push(b); }
+        // 🪧 la plantilla o el rótulo (`noEsBatalla()`): entra a `bats` para que su mensaje no cierre a la de arriba, pero no a
+        // `nuevas`, así el vigía no la da de alta ni la anuncia en el chat. ⚠️ El vigía la guarda quieta, como 'vieja'
+        // (`ligasVuelta()` en bot/avisos.js): si no, en la pasada siguiente ya no estaba y la réplica caía en la de arriba
+        if (!hay) {
+          const b = nueva(m, ls, j); if (fam === 'K') b.df = DF_K.test(pp); if (exh) b.exh = true;
+          if (noEsBatalla(ls[0], ls[1])) b.pl = true;
+          bats.push(b); if (!b.pl) nuevas.push(b);
+        }
         exh = false;
         vistos = new Set();
         continue;
@@ -385,7 +405,7 @@ export function leerMensajes(fam, msgs, bats, dosHoras = 2 * 3600 * 1000) {
 
 /** Los títulos `A vs B` de un mensaje de Visuales. */
 export function titulosDe(content) {
-  return String(content || '').split(/\r?\n/).map(lados).filter(Boolean).slice(0, 2);
+  return String(content || '').split(/\r?\n/).map(lados).filter((t) => t && !noEsBatalla(t[0], t[1])).slice(0, 2);
 }
 export const mismoPar = (x, a, b) => par(x.a, x.b) === par(a, b);
 

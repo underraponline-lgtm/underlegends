@@ -37,6 +37,24 @@ for (const c of casos) {
   ok(c.que, js(r) === js(c.rondas), `JS:     ${js(r).slice(0, 300)}\n      Python: ${js(c.rondas).slice(0, 300)}`);
 }
 
+// 🔍 QUIÉN PASÓ, CONTRA PYTHON (auditoría de los lectores, 19/11/2026, punto 32): la lista `ganadores` guarda lo que
+// `escuchar.resolver()` dice de cada llave sin contexto —el parecido, el robado, el nombre que crece, el revivido y la
+// negrita—, y la página tiene que decir lo mismo. Sin el tercer puesto, que el podio de Python arma aparte
+console.log('\n1b · quién pasó, contra Python (bot/llaves_casos.json, `ganadores`)\n');
+const { ganadores: casosG = [] } = JSON.parse(readFileSync(join(aqui, 'llaves_casos.json'), 'utf8'));
+const pasanN = (n) => { const m = /pasan (\d+)/.exec(n || ''); return m ? +m[1] : 0; };
+const quienPasa = (t) => {
+  const tt = LV.traducir(LV.plano(t));
+  return JSON.parse(js(LV.resolver(LV.rondasDe(tt), tt))).filter((R) => R[0] !== 'TERCER LUGAR')
+    .flatMap((R) => R[1].map((x) => [R[0], x[0], x[1] || '', pasanN(x[2])]));
+};
+ok('hay casos de quién pasó', casosG.length >= 10, String(casosG.length));
+for (const c of casosG) {
+  const r = quienPasa(c.texto);
+  const malas = c.batallas.map((x, k) => (js(x) === js(r[k]) ? '' : `Python ${js(x)} · JS ${js(r[k])}`)).filter(Boolean);
+  ok(c.que, r.length === c.batallas.length && !malas.length, `${r.length} de ${c.batallas.length} · ${malas.slice(0, 2).join(' | ').slice(0, 400)}`);
+}
+
 console.log('\n2 · lo que sólo hace la página: quién pasó, el campeón y el árbol\n');
 const doom = '▪️ **⚖️[•CUARTOS DE FINAL•]📰**\n' +
   '▪️   [**FULLY🇨🇱&DXG🇲🇽**] 📰 [SCOT🇦🇷&TRRRR🇯🇲]\n' +
@@ -63,6 +81,24 @@ ok('la ronda que se juega, en una llave sin final', LV.aLlave({ id: '1', texto:
 ok('el SUB-CAMPEÓN nunca es el campeón',
   LV.lineaCampeon('SUB-CAMPEÓN: Pollo\nCAMPEÓN: Hassan') === 'Hassan' &&
   LV.lineaCampeon('SUB-CAMPEÓN: Pollo') === '');
+// 👥 LA MANIJA Y NUEVA ERA VOL.1 (CH, 29/09/2026, #569) recortada: «Number 🇺🇾» y «Number 🇻🇪» pelean dos octavos y en
+// cuartos sigue el uruguayo. Como `escuchar._sigue_con_su_bandera()` (revisión del 20/11/2026): el octavo del veneco no
+// lo gana él. En FFA no se separa (Six, #593), y sin servidor tampoco
+{
+  const mj = '# MANIJA Y NUEVA ERA VOL.1\n[OCTAVOS DE FINAL]\n[Blitz 🇵🇪 ] 🆚 [Number 🇺🇾  ] 🆚 [Iguana 🇵🇪]\n' +
+    '[ Number 🇻🇪 ] 🆚 [el familiar ] 🆚 [Xclusivo 🇻🇪  ]\n[Snow 🇨🇴 ] 🆚 [NC 🇪🇬 ]\n[Soul B 🇨🇱 ] 🆚 [Cronox 🇨🇱 ]\n' +
+    '[CUARTOS DE FINAL]\n[ Number 🇺🇾 ] 🆚 [Makma 🇻🇪]\n[Snow 🇨🇴 ] 🆚 [Soul b 🇨🇱]\n[LA FINAL]\n[Makma 🇻🇪] 🆚 [Soul b 🇨🇱]\n' +
+    'CAMPEÓN: Soul b 🇨🇱\n';
+  const oct = (sv) => {
+    const x = LV.aLlave({ id: '1', sv: sv, texto: mj });
+    return x ? x.rondas.filter((R) => R.r === 'Octavos')[0].b.slice(0, 2).map((b) => b[1]) : null;
+  };
+  ok('MANIJA (#569, CH): «Number 🇺🇾» gana su octavo y «Number 🇻🇪» no gana el suyo por la bandera de cuartos',
+    js(oct('CH')) === js(['Number 🇺🇾', '']), js(oct('CH')));
+  ok('… y en FFA, o sin servidor, la bandera no separa: como antes, pasan los dos',
+    js(oct('FFA')) === js(['Number 🇺🇾', 'Number 🇻🇪']) && js(oct('')) === js(['Number 🇺🇾', 'Number 🇻🇪']),
+    js([oct('FFA'), oct('')]));
+}
 // VERSO ELITE MATS (CH, 15/11/2026): «PRIMER LUGAR», como `escuchar.CAMPEON`
 ok('«PRIMER LUGAR» es la línea del campeón', LV.lineaCampeon('PRIMER LUGAR: Hassan') === 'Hassan',
   LV.lineaCampeon('PRIMER LUGAR: Hassan'));
@@ -203,6 +239,87 @@ ok('TEAM VENECIA va como equipo sin integrantes (`sin`), y cuenta dos para la es
   JSON.stringify(lv16.sin) === JSON.stringify(['TEAM VENECIA 🇲🇦 🇻🇪']) && lv16.participantes === 16,
   JSON.stringify([lv16.sin, lv16.participantes]));
 ok('en un 1vs1 no hay equipos', !LV.aLlave({ id: '1', texto: '# CUARTOS\n[A] 🆚 [B]\n[C] 🆚 [D]\n' }).sin.length);
+// 🔑 el lado de una letra (auditoría de los lectores, 19/11/2026, punto 4): RED BULL COLOMBIA (LKR, #597, 09/11/2026)
+{
+  const c597 = casos.find((x) => /#597/.test(x.que));
+  const L597 = c597 ? LV.aLlave({ id: '1', texto: c597.texto }) : null;
+  const pasan = (r) => ((L597 && L597.rondas.find((R) => R.r === r)) || { b: [] }).b.map((b) => b[1]).join(' | ');
+  ok('RED BULL COLOMBIA (LKR, #597): «- L VS LIZENINN» cuenta, así que son 16 personas y no 14',
+    !!L597 && L597.participantes === 16, js(L597 && L597.participantes));
+  ok('… L pasa octavos y cuartos, Miniboy cae con L, y RICARD gana la semi contra L',
+    pasan('Cuartos') === 'MAKMA | VANDU | RICARD | L' && pasan('Semifinales') === 'VANDU | RICARD',
+    `${pasan('Cuartos')} · ${pasan('Semifinales')}`);
+}
+// 🔑 la misma mención en la ronda siguiente (auditoría de los lectores, 19/11/2026, punto 25): COMPE CHOP NUEVO CEO
+// (CH, #656, 13/11/2026), con las menciones crudas —tapadas—, como llegan cuando el vigía no las pudo cambiar por
+// `@nombre`. El nombre que es la mención de después (`makma`, `The Og`) necesita el padrón: eso es del ciclo
+{
+  const c656 = casos.find((x) => /#656/.test(x.que));
+  const L656 = c656 ? LV.aLlave({ id: '1', texto: c656.texto }) : null;
+  const pasan = (r) => ((L656 && L656.rondas.find((R) => R.r === r)) || { b: [] }).b.map((b) => b[1]).join(' | ');
+  // 🔍 y «Rizaz» pasa a cuartos como «Rizas», por parecido, como en el ciclo (punto 32)
+  ok('COMPE CHOP NUEVO CEO (CH, #656): la misma mención en cuartos pasa octavos (Gocho, NC, Makmah y astrid), y «Rizaz» es «Rizas»',
+    pasan('Octavos') === '<@1> | Rizaz | <@4> |  | <@7> | <@8> |  | ', pasan('Octavos'));
+  ok('… y OG pasa la semi con la misma mención en la final', pasan('Semifinales') === '<@5> | ', pasan('Semifinales'));
+  ok('… y una mención cruda ya no «pasa» con cualquier otra: «The Og» contra <@14> no se la da a <@14>, que no siguió',
+    pasan('Cuartos') === ' | Rizas |  | ', pasan('Cuartos'));
+  ok('… ni dos menciones juntas dan «pasan 2»',
+    !!L656 && L656.rondas.every((R) => R.b.every((b) => !/pasan/.test(b[2] || ''))),
+    js(L656 && L656.rondas.map((R) => R.b.map((b) => b[2]))));
+  // lo que NO alcanza, igual que `escuchar._check_mencion_siguiente()`
+  const de = (t, r) => ((LV.aLlave({ id: '1', texto: t }) || { rondas: [] }).rondas.find((R) => R.r === r) || { b: [] })
+    .b.map((b) => b[1]).join(' | ');
+  ok('NO la mención que está dos veces en la ronda (el revivido): gana el otro, y la del revivido queda sin decir',
+    de('# OCTAVOS\n[<@1>] vs [<@2>]\n[<@3>] vs [<@1>]\n# CUARTOS\n[<@1>] vs [<@2>]\n', 'Octavos') === '<@2> | ',
+    de('# OCTAVOS\n[<@1>] vs [<@2>]\n[<@3>] vs [<@1>]\n# CUARTOS\n[<@1>] vs [<@2>]\n', 'Octavos'));
+  ok('NO la mención que está en dos lados de la ronda siguiente',
+    de('# CUARTOS\n[<@1>] vs [<@2>]\n[<@3>] vs [<@4>]\n# SEMIFINAL\n[<@1>] vs [<@3>]\n[<@1>] vs [<@4>]\n', 'Cuartos') === ' | ',
+    de('# CUARTOS\n[<@1>] vs [<@2>]\n[<@3>] vs [<@4>]\n# SEMIFINAL\n[<@1>] vs [<@3>]\n[<@1>] vs [<@4>]\n', 'Cuartos'));
+}
+// 🔢 el número de cada cruce y ⚽ la fase de grupos (auditoría de los lectores, 19/11/2026, punto 33). Lo que cuenta es lo
+// que ve la página: cuántos jugaron, el nombre del evento y quién pasó. Los textos de los grupos son las llaves reales
+{
+  const deCaso = (re) => { const c = casos.find((x) => re.test(x.que)); return c ? LV.aLlave({ id: '1', texto: c.texto }) : null; };
+  const pasan = (L, r) => ((L && L.rondas.find((R) => R.r === r)) || { b: [] }).b.map((b) => b[1]).join(' | ');
+  const L630 = deCaso(/#630/);
+  ok('ELITE FESTIVAL VOL. 1 (ACAD, #630): «3\\. CHOP» es CHOP, así que CHOP, CARLOS y DREXX pasan octavos, y son 24 y no 28',
+    pasan(L630, 'Octavos') === 'MAYEUTYK 🇺🇾 | HOTARU 🇦🇷 | CHOP 🇭🇳 | MAKMAH 🇻🇪 | CARLOS 🇪🇨 | DREXX 🇵🇪 |  | ' &&
+    L630.participantes === 24, `${pasan(L630, 'Octavos')} · ${L630 && L630.participantes}`);
+  const L616 = deCaso(/#616/);
+  // 🔍 y «BASTY» gana el suyo con el nombre que crece, como en el ciclo (punto 32)
+  ok('no se k poner style (DDS, #616): «》 A.  nc» es «nc» y gana su cuarto, como «》 C. delux»; son 17 y no 19',
+    !!L616 && L616.rondas[0].b[0][0][0] === 'nc' && pasan(L616, 'Cuartos') === 'nc | crizj | delux | BASTY' &&
+    L616.participantes === 17, js(L616 && [L616.rondas[0].b[0][0], pasan(L616, 'Cuartos'), L616.participantes]));
+  const Lceu = deCaso(/SUPREMACIA 1/);
+  ok('SUPREMACIA 1 (Fms ceuta, 16/11/2026): con «1️⃣ … 7️⃣» los cuartos no se pierden, y Geoka, Monet, Fin y Sosa pasan',
+    pasan(Lceu, 'Cuartos') === 'Geoka 🇦🇷 | Monet 🇨🇳 | Fin🏳️‍⚧ | Sosa' && pasan(Lceu, 'Semifinales') === 'Geoka🇦🇷 | Fin🏳️‍⚧' &&
+    Lceu.participantes === 8, `${pasan(Lceu, 'Cuartos')} · ${pasan(Lceu, 'Semifinales')} · ${Lceu && Lceu.participantes}`);
+  const t482 = '### 🏆 Grupo 1\n\n* TROT 🇪🇸\n\n* PANCHOK 🇨🇱 ⚽️\n\n* DREXX 🇵🇪\n\n* ARIAXER 🇦🇷\n\n### 🏆 Grupo 2\n\n* MAKMAH 🇻🇪 \n\n' +
+    '* LVEL 🇻🇪\n\n* MAJIZTRAL 🇨🇴\n\n* ERIAN 🇵🇦 ⚽️\n\n### 🏆 Grupo 3\n\n* KOURIER 🇲🇽\n\n* EMILIO ALVA 🇲🇽 ⚽️\n\n* JÚPITER 🇲🇽\n\n' +
+    '* CÁLIZ 🇲🇽\n\n### 🏆 Grupo 4\n\n* JUPITER 🇲🇽 ⚽️\n\n* LVEL 🇻🇪\n\n* LEYENDA 🇦🇷\n\n* CALIZ 🇲🇽\n\n\n### SEMIS ⚔️\n\n' +
+    'EMILIO ALVA 🇲🇽 vs JÚPITER 🇲🇽\n\nPANCHOK 🇨🇱 vs ERIAN 🇵🇦\n\n### FINAL 👑\n\nEMILIO ALVA 🇲🇽 vs PANCHOK 🇨🇱\n\nCAMPEÓN: PANCHOK 🇨🇱';
+  const t401 = '# GRUPO A\n\n* ARDEAN 🇵🇪 ⚽️\n\n* TROT 🇪🇸\n\n* VELATZ 🇨🇱 ⚽️\n\n* MC GLOCK 🇲🇽\n\n# GRUPO B\n\n* EFÍMERO 🇨🇱 ⚽️\n\n' +
+    '* CALIZ 🇲🇽\n\n* CORVO 🇧🇴\n\n* EMILIO ALVA 🇲🇽 ⚽️\n\n# GRUPO C\n\n* LORD 🇨🇴\n\n* ZETRYKO 🇨🇱 ⚽️\n\n* DREXX 🇵🇪\n\n' +
+    '* FLAMA 🇦🇷 ⚽️\n\n# GRUPO D\n\n* UDDIZIM 🇧🇷\n\n* UZI 🇨🇱 ⚽️\n\n* FOL 🇦🇷 ⚽️\n\n* BLAXX 🇨🇱\n\n# GRUPO E\n\n' +
+    '* REDSTONITA 🇸🇻\n\n* PANCHOK 🇨🇱 ⚽️\n\n* CARLOS 🇪🇨 ⚽️\n\n* LVEL 🇻🇪\n\n# GRUPO F\n\n* SEKKA 🇦🇷\n\n* ABYSSUS 🇨🇦 ⚽️\n\n' +
+    '* MONET 🇲🇽\n\n* KUDE 🇦🇷 ⚽️\n\n\n# CUARTOS ⚔️\n\n\nARDEAN 🇵🇪 vs EFÍMERO 🇨🇱 vs ZETRYKO 🇨🇱\n\n' +
+    'UZI 🇨🇱 vs PANCHOK 🇨🇱 vs ABYSSUS 🇨🇦\n\nVELATZ 🇨🇱 vs EMILIO 🇲🇽 vs FLAMA 🇦🇷\n\nFOL 🇦🇷 vs ABYSSUS 🇨🇦 vs KUDE 🇦🇷\n\n\n' +
+    '# SEMIFINAL\n\nZETRYKO 🇨🇱 vs PANCHOK 🇨🇱\n\nEMILIO ALVA 🇲🇽 vs ABYSSUS 🇨🇦\n\n\n# FINAL \n\nZETRYKO 🇨🇱 vs ABYSSUS 🇨🇦';
+  const L482 = LV.aLlave({ id: '1', texto: t482 }), L401 = LV.aLlave({ id: '1', texto: t401 });
+  // (el ciclo: 13 y 26 —25 y ABYSSUS dos veces en cuartos—, `llaves_a_entrada.plantel()`)
+  ok('MUNDIALITO (ACAD, #482): cuentan los cuatro grupos, 13 y no 4, y el evento no se llama «Grupo 1» ni como alguien de adentro',
+    L482.participantes === 13 && L482.nombre === 'La llave', js([L482.participantes, L482.nombre]));
+  ok('COPA DE GRUPOS (ACAD, #401): seis grupos, 26 y no 13, y el evento no se llama «GRUPO A» ni «ARDEAN»',
+    L401.participantes === 26 && L401.nombre === 'La llave', js([L401.participantes, L401.nombre]));
+  ok('… y el nombre que va arriba del primer grupo sí es el del evento; «FASE DE GRUPOS» suelto no',
+    LV.titulo('# MUNDIALITO\n' + t482) === 'MUNDIALITO' && LV.titulo('## FASE DE GRUPOS\n' + t482) === '',
+    js([LV.titulo('# MUNDIALITO\n' + t482), LV.titulo('## FASE DE GRUPOS\n' + t482)]));
+  ok('… quién pasa de cada grupo es la marca (⚽), y un «Grupo 1» suelto con dos nombres no es una fase',
+    js((LV.gruposDe(t482) || []).filter((x) => x[2]).map((x) => x[0] + ':' + x[1])) ===
+      js(['1:PANCHOK 🇨🇱', '2:ERIAN 🇵🇦', '3:EMILIO ALVA 🇲🇽', '4:JUPITER 🇲🇽']) &&
+    LV.gruposDe('### Grupo 1\n* a\n* b\n# FINAL\na vs b') === null,
+    js((LV.gruposDe(t482) || []).filter((x) => x[2])));
+}
 
 console.log('\n3 · lo que guarda el vigía (bot/avisos.js)\n');
 const { pareceLlave, conNombres } = await import('./avisos.js');
@@ -333,6 +450,42 @@ console.log('\n7 · la llave de #veredictos, contra Python (bot/llaves_casos.jso
 for (const c of JSON.parse(readFileSync(join(aqui, 'llaves_casos.json'), 'utf8')).llaves_v || []) {
   const r = LV.llavesDeVeredictos(c.filas).map((L) => L.batallas);
   ok(c.que, js(r) === js(c.llaves), `JS:     ${js(r).slice(0, 600)}\n      Python: ${js(c.llaves).slice(0, 600)}`);
+}
+
+// 🔁 «REPLICA : X» NO ES UNA PERSONA (RANKED 2, #632, FDS, 13/11/2026): el contrato de arriba trae la llave entera; esto
+// mira lo que el contrato no ve, igual que `escuchar._check_replica()`
+console.log('\n7b · la réplica no es una persona: «# REPLICA : RAIZER VS DIOS» (RANKED 2, #632)\n');
+{
+  const T1 = 1794616086002;
+  const fv = (seg, texto, autor = 'j8') => ({ id: String((BigInt(T1 + seg * 1000) - 1420070400000n) << 22n), canal: 'v',
+    sv: 'FDS', g: '77', autor, pub: T1 + seg * 1000, ed: T1 + seg * 1000, texto });
+  const lados = (rows) => LV.llavesDeVeredictos(rows).map((L) => L.batallas.map((b) => [b[0], b[1]]));
+  const gana = (rows, lado) => {
+    const b = [].concat(...LV.llavesDeVeredictos(rows).map((L) => L.batallas)).find((x) => x[1][0] === lado);
+    return b ? [b[2], b[3]] : null;
+  };
+  const g1 = gana([fv(395, '#  CUARTOS'), fv(427, '## RAIZER VS DIOS VS 4´C'), fv(435, '# REPLICA : RAIZER VS DIOS'),
+    fv(500, '### 4´C'), fv(610, '### DIOS')], 'RAIZER');
+  ok('la réplica se funde con «RAIZER VS DIOS VS 4´C» y los votos que siguen son sólo entre los de la réplica',
+    js(g1) === js(['DIOS', 'veredicto']), js(g1));
+  const g2 = gana([fv(0, '# CUARTOS'), fv(10, '## ANA VS BEA'), fv(20, 'ANA'), fv(21, 'ANA'), fv(22, 'BEA'),
+    fv(30, '# REPLICA: ANA VS BEA'), fv(40, 'BEA')], 'ANA');
+  ok('… y los votos de antes se borran: hubo réplica porque no decidieron', js(g2) === js(['BEA', 'veredicto']), js(g2));
+  const l3 = lados([fv(0, '# CUARTOS'), fv(10, '## ANA VS BEA VS CAMI'), fv(20, 'ANA'), fv(30, '# SEMIFINALES'),
+    fv(40, 'REPLICA: ANA VS BEA'), fv(50, 'ANA'), fv(60, '## Mcnadie vs Pichu (réplica)'), fv(70, 'Pichu'),
+    fv(80, '## REPLICAS VS BEA')]);
+  ok('NO se funde si sus lados no están en la anterior de ESA ronda: queda suya, sin la marca; «REPLICAS» es un nombre',
+    js(l3) === js([[['CUARTOS', ['ANA', 'BEA', 'CAMI']], ['SEMIFINALES', ['ANA', 'BEA']],
+      ['SEMIFINALES', ['Mcnadie', 'Pichu']], ['SEMIFINALES', ['REPLICAS', 'BEA']]]]), js(l3));
+  // en un 5 vidas sigue siendo su propia batalla, como la réplica que no se marca: «réplica» en la de antes
+  for (const tit of ['# REPLICA: ANA 🆚 BEA', '# ANA 🆚 BEA (réplica)']) {
+    const v5 = LV.veredictos([fv(0, '# ANA 🆚 BEA', 'org'), fv(10, 'ANA', 'a'), fv(11, 'BEA', 'b'), fv(20, tit, 'org'),
+      fv(30, 'ANA', 'a'), fv(31, 'ANA', 'b'), fv(40, '# ANA 🆚 CAMI', 'org'), fv(50, 'ANA', 'a'),
+      fv(60, '# CAMI 🆚 BEA', 'org'), fv(70, 'CAMI', 'a'), fv(80, '# BEA 🆚 ANA', 'org'), fv(90, 'BEA', 'a')]);
+    const b5 = v5.length ? v5[0].rondas[0].b.slice(0, 2).map((x) => [x[0], x[1], x[2]]) : [];
+    ok(`5 vidas con «${tit.slice(2)}»: la pareja, sin la marca, y la de antes con «réplica»`,
+      js(b5) === js([[['ANA', 'BEA'], '', 'votos 1–1 · réplica'], [['ANA', 'BEA'], 'ANA', 'votos 2–0']]), js(b5));
+  }
 }
 
 // 🔑 ¿DE QUÉ ANUNCIO ES ESTA LLAVE? (`LlaveVivo.deEvento()`, 05/10/2026). FFA anunció «DESGRACIAS EN TOKYO VOL 23 1v1»
@@ -468,11 +621,191 @@ console.log('\n9 · lo de la pasada del 18/11: participantes, el tercero y el ar
   const c2 = casos.find((x) => /la 🥉 sola/.test(x.que));
   const T2 = c2 ? LV.aLlave({ id: '1', texto: c2.texto }).rondas.find((R) => R.r === 'Tercer puesto') : null;
   ok('un tercero compartido («Bea + Dora») sigue sin ganador', !!T2 && T2.b[0][1] === '', js(T2 && T2.b[0]));
+  // 🥉 el 3.º que la llave escribe (auditoría de los lectores, 19/11/2026, punto 6): la página lo muestra como Python
+  const ter3 = (re) => {
+    const c3 = casos.find((x) => re.test(x.que));
+    const L3 = c3 ? LV.aLlave({ id: '1', texto: c3.texto }) : null;
+    const R3 = L3 && L3.rondas.find((R) => R.r === 'Tercer puesto');
+    return R3 ? R3.b.map((b) => b[1]) : null;
+  };
+  ok('MF DOOM (DDS, #604): «T E R C E R   P U E S T O» es el tercer puesto y el podio dice MONET', js(ter3(/#604/)) === js(['MONET']),
+    js(ter3(/#604/)));
+  ok('GG SANGRERAP #6 (FDS, #529): con «TERCER LUGAR |» arriba, el «🥉 [ sosa ]» del pie es el 3.º',
+    js(ter3(/#529.*TERCER LUGAR/)) === js(['sosa 🇺🇾']), js(ter3(/#529.*TERCER LUGAR/)));
+  ok('RAP SIN GROSERIAS #6 (FDS, #653): «4x4» no es el nombre del 3.º', js(ter3(/#653/)) === js(['MCAREPA']), js(ter3(/#653/)));
+  ok('ALL VALLEY (LKR, #650): `**__3ER PUESTO:__** Soul B`, sin borde de palabra adelante del 3',
+    js(ter3(/#650/)) === js(['Soul B 🇨🇱']), js(ter3(/#650/)));
+  ok('no se k poner style (DDS, #616): sin podio, la batalla sin «vs» de abajo no es el 3.º', js(ter3(/#616/)) === js(['']),
+    js(ter3(/#616/)));
+  const trad = (re) => { const c3 = casos.find((x) => re.test(x.que)); return c3 ? LV.traducir(LV.plano(c3.texto)) : ''; };
+  ok('DISCORD STYLE ED. 15 (DDS, #578): «SUBCAMPEÓN: ABRAHAM 🥉 | VILCA» son dos renglones, y el segundo es el 3.º',
+    trad(/#578/).indexOf('SUBCAMPEÓN: ABRAHAM\n3ER PUESTO: VILCA') >= 0, trad(/#578/).slice(-80));
+  ok('Shaoling Battles #2 (FDS, #519): «3ER PUESTO | 4x4» es el formato, así que el «🥉 [ Habraham ]» del pie es el 3.º',
+    trad(/#519/).indexOf('3ER PUESTO: [ Habraham') >= 0, trad(/#519/).slice(-80));
+  // RAP SIN GROSERIAS #4 (FDS, #591, 08/11/2026) escribe las etiquetas del podio abajo del 3.º; acá, con su batalla
+  const t591 = 'SEMIFINALES\n[Scot] vs [dios]\n[Mcarepa] vs [sin limites]\nTERCER LUGAR |\n① [ Scot ] vs [ Mcarepa ]\n' +
+    'FINAL\n[sin limites] vs [dios]\nCAMPEÓN: [ DIOS ]\nSUBCAMPEÓN: [SIN LIMITES]\n3ER PUESTO: [  MCAREPA]\n<@1> \n<@2>\n@dan666._ \n';
+  const T591 = LV.aLlave({ id: '1', texto: t591 }).rondas.find((R) => R.r === 'Tercer puesto');
+  ok('las menciones de abajo de «3ER PUESTO: [ MCAREPA]» son sus etiquetas, no otro 3.º (FDS, #591)',
+    !!T591 && T591.b[0][1] === 'Mcarepa', js(T591 && T591.b[0]));
+  // 👑 la corona al pie es el campeón, como `escuchar.CORONA` (auditoría de los lectores del 19/11/2026, punto 24)
+  const campeonDe = (re) => {
+    const c4 = casos.find((x) => re.test(x.que));
+    const L4 = c4 ? LV.aLlave({ id: '1', texto: c4.texto }) : null;
+    const F4 = L4 && L4.rondas.find((R) => R.r === 'Final');
+    return F4 ? [F4.b[0][1], L4.terminada] : null;
+  };
+  ok('FAT BATTLES HALOWEEN (ACAD, #617): «# 👑 MILO 🇲🇽» al pie es el campeón y la llave terminó',
+    js(campeonDe(/#617/)) === js(['MILO 🇲🇽', true]), js(campeonDe(/#617/)));
+  ok('ELITE FESTIVAL VOL. 1 (ACAD, #630): «# 👑CARLOS👑», con la corona a los dos lados: CARLOS, sin la de atrás',
+    js(campeonDe(/#630/)) === js(['CARLOS 🇪🇨', true]) && /CAMPEÓN: CARLOS$/.test(trad(/#630/)),
+    js(campeonDe(/#630/)) + ' · ' + trad(/#630/).slice(-30));
+  ok('GG SANGRERAP 4 (FDS, #525): «Vilca🇵🇪👑» lleva la corona y perdió: el campeón es Last',
+    (campeonDe(/#525/) || [])[0] === 'Last 🇺🇾', js(campeonDe(/#525/)));
+  const fin4 = '# SEMIS\n[Ana 🇦🇷] vs [Bea]\n[Cami 🇻🇪] vs [Dora]\n# FINAL\n[Ana 🇦🇷] vs [Cami 🇻🇪]\n';
+  ok('la corona que no nombra a un finalista no es el campeón: una frase de DDF, un alias, el MVP',
+    fin(fin4 + '\n👑 **¡QUE COMIENCE LA BATALLA!** 👑\n\n@everyone') === '' &&
+    fin('# FINAL\nPANCHOK 🇨🇱 vs MILO 🇲🇽\n\n# 👑 MILO MALAVIBRA') === '' && fin(fin4 + '👑 MVP | **Ana 🇦🇷**') === '',
+    js([fin(fin4 + '\n👑 **¡QUE COMIENCE LA BATALLA!** 👑'), fin('# FINAL\nPANCHOK 🇨🇱 vs MILO 🇲🇽\n\n# 👑 MILO MALAVIBRA')]));
+  // (la mención cruda se traduce igual que en Python; quién es lo dice el ciclo. En vivo llega como `@nombre`)
+  ok('… y la misma mención sí: «👑 <@2>» es «CAMPEÓN: <@2>», y «👑 @Cami» con la final del vigía es Cami',
+    LV.traducir('# FINAL\n[<@1>] 🆚 [<@2>]\n👑 <@2>').endsWith('CAMPEÓN: <@2>') &&
+    fin('# FINAL\n[@Ana] 🆚 [@Cami]\n👑 @Cami') === '@Cami',
+    js([LV.traducir('# FINAL\n[<@1>] 🆚 [<@2>]\n👑 <@2>').slice(-20), fin('# FINAL\n[@Ana] 🆚 [@Cami]\n👑 @Cami')]));
+  // 👥 la « y » de una llave que escribe así sus equipos, como `escuchar._con_su_y()` (auditoría de los lectores del
+  // 19/11/2026, punto 24)
+  const ganDe = (t, r, lado) => {
+    const Ly = LV.aLlave({ id: '1', texto: t });
+    const Ry = Ly && Ly.rondas.find((R) => R.r === r);
+    const by = Ry && Ry.b.find((x) => x[0].indexOf(lado) >= 0);
+    return by ? by[1] : null;
+  };
+  const c602 = casos.find((x) => /#602/.test(x.que));
+  const t602 = c602 ? c602.texto : '';
+  const mas602 = t602.replace(/ Y (?!4RTO)/g, ' + ');
+  ok('DUO STYLE 2 VS 2 EDICION 4 (DDS, #602): el octavo de «TOBALSILLO Y MARK» lo ganó el equipo, que en cuartos es «MARK Y TOBALSILLO»',
+    ganDe(t602, 'Octavos', 'TOBALSILLO Y MARK') === 'TOBALSILLO Y MARK', js(ganDe(t602, 'Octavos', 'TOBALSILLO Y MARK')));
+  // (con « + » la página muestra el equipo con comas: «TOBALSILLO, MARK»)
+  ok('… igual que escrita con « + », y el 3.º del podio («VILCA Y DANU», «VILCA + DANU») sigue siendo del equipo',
+    ganDe(mas602, 'Octavos', 'TOBALSILLO, MARK') === 'TOBALSILLO, MARK' &&
+    ganDe(t602, 'Tercer puesto', 'VILCA Y DANU') === 'VILCA Y DANU' && ganDe(mas602, 'Tercer puesto', 'VILCA, DANU') === 'VILCA, DANU',
+    js([ganDe(mas602, 'Octavos', 'TOBALSILLO, MARK'), ganDe(t602, 'Tercer puesto', 'VILCA Y DANU'), ganDe(mas602, 'Tercer puesto', 'VILCA, DANU')]));
+  ok('NO un equipo del podio que no es ninguno de los dos, ni uno a medias, ni dos personas juntas en 🥉 de un uno contra uno',
+    ganDe(t602.replace('3ER PUESTO: VILCA Y DANU', '3ER PUESTO: VILCA Y NOBU'), 'Tercer puesto', 'VILCA Y DANU') === '' &&
+    ganDe(t602.replace('3ER PUESTO: VILCA Y DANU', '3ER PUESTO: VILCA'), 'Tercer puesto', 'VILCA Y DANU') === '' &&
+    ganDe(mas602.replace('3ER PUESTO: VILCA + DANU', '3ER PUESTO: VILCA + NOBU'), 'Tercer puesto', 'VILCA, DANU') === '' &&
+    ganDe('# SEMIS\n[Ana] vs [Bea]\n[Cami] vs [Dora]\n# TERCER LUGAR\n[Bea] vs [Dora]\n# FINAL\n[Ana] vs [Cami]\n3ER PUESTO: Bea + Dora',
+      'Tercer puesto', 'Bea') === '');
+  // (la segunda, justo después de la #602: si la « y » se quedara puesta, «TOBALSILLO Y MARK» sería un equipo acá también)
+  ok('NO el nombre suelto con « y » de una llave de uno contra uno, y la « y » de la #602 no se queda puesta para la siguiente',
+    ganDe('# CUARTOS\n[Ana] vs [Bea]\n[Cami] vs [Juan y Pedro]\n# FINAL\n[Ana] vs [Pedro y Juan]\n', 'Cuartos', 'Cami') === '' &&
+    ganDe(t602, 'Octavos', 'TOBALSILLO Y MARK') === 'TOBALSILLO Y MARK' &&
+    ganDe('# CUARTOS\n[Ana] vs [Bea]\n[Cami] vs [TOBALSILLO Y MARK]\n# FINAL\n[Ana] vs [MARK Y TOBALSILLO]\n', 'Cuartos', 'Cami') === '');
+  // 🔢 las rondas escritas con número no son la final (auditoría de los lectores del 19/11/2026, punto 7): lo que muestra
+  // la página. Ver `escuchar.RONDA_NUMERO` y `nombreDeRonda()`
+  const llaveDe = (re) => { const c = casos.find((x) => re.test(x.que)); return c ? LV.aLlave({ id: '1', texto: c.texto }) : null; };
+  const formaDe = (Ln) => (Ln ? Ln.rondas.map((R) => R.r + ' ' + R.b.length) : null);
+  const fms = llaveDe(/^FDS · FMS DAY, Clasificatorio/), l562 = llaveDe(/^#562 FMS ZZZ/), otrasN = llaveDe(/^… las otras formas: «16avos/);
+  ok('FMS DAY (FDS, 26/04/2026): la página muestra octavos, cuartos y semis, no dos finales',
+    js(formaDe(fms)) === js(['Octavos 8', 'Cuartos 2', 'Semifinales 1']), js(formaDe(fms)));
+  const pasa562 = l562 ? l562.rondas[0].b.filter((b) => b[1]).map((b) => b[1]) : null;
+  ok('#562 (LKR, 02/11/2026): con «8VOS DE FINAL», 8 octavos y Calíz pasa a cuartos; sin final, la llave no terminó',
+    js(formaDe(l562)) === js(['Octavos 8', 'Cuartos 1']) && js(pasa562) === js(['Calíz']) && l562.terminada === false,
+    js([formaDe(l562), pasa562, l562 && l562.terminada]));
+  ok('«16avos de final», «1/8 DE FINAL», «CUARTO DE FINAL» y «1 / 2 FINAL», cada una su ronda; «🏅 4to lugar» no es una batalla',
+    js(formaDe(otrasN)) === js(['Dieciseisavos 2', 'Octavos 4', 'Cuartos 2', 'Semifinales 1', 'Final 1']), js(formaDe(otrasN)));
+  // (en #veredictos, como `escuchar.llaves_de_veredictos()`: «# 8VOS DE FINAL» abre los octavos)
+  const t0v = 1793656800000, idv = (s) => String((BigInt(t0v + s * 1000) - 1420070400000n) << 22n);
+  const filaV = (s, texto) => ({ id: idv(s), canal: 'v', sv: 'LKR', g: '77', autor: 'org', pub: t0v + s * 1000, ed: t0v + s * 1000, texto });
+  const lv562 = LV.llavesDeVeredictos([filaV(0, '# 8VOS DE FINAL'), filaV(10, 'Calíz 🆚 Leonar-T 🇲🇽'), filaV(20, 'Calíz'),
+    filaV(30, 'Hirex🇨🇴 🆚 teito 🇨🇴'), filaV(40, 'teito'), filaV(50, '# 4TOS DE FINAL'), filaV(60, 'Calíz 🆚 teito 🇨🇴'), filaV(70, 'Calíz')]);
+  ok('#veredictos también: «# 8VOS DE FINAL» y «# 4TOS DE FINAL» son octavos y cuartos (`escuchar.llaves_de_veredictos()`)',
+    lv562.length === 1 && js(lv562[0].batallas.map((b) => b[0])) === js(['OCTAVOS', 'OCTAVOS', 'CUARTOS']),
+    js(lv562.map((x) => x.batallas.map((b) => b[0]))));
   const fuenteLV = readFileSync(join(aqui, 'paginas', 'llave_vivo.js'), 'utf8');
   ok('llave_vivo.js sin lookbehind (Safari < 16.4 no lo entiende y tumba el archivo entero)', !/\(\?<[=!]/.test(fuenteLV),
     (fuenteLV.match(/.*\(\?<[=!].*/g) || []).join('\n'));
   const vs = [...fuenteLV.matchAll(/^  var (\w+)\s*=/gm)].map((m) => m[1]);
   ok('ningún var del IIFE se declara dos veces', vs.length === new Set(vs).size, vs.filter((x, i) => vs.indexOf(x) !== i).join());
+}
+
+// 🔍 LO QUE LA PÁGINA DECIDE COMO EL CICLO (auditoría de los lectores, 19/11/2026, punto 32). Quién pasó lo ata contra
+// Python la parte 1b; acá, lo que sólo tiene la página: la línea del campeón que llega con la mención ya como `@nombre`, el
+// ganador «disputado» que las apuestas no pagan, y la cuenta de difflib
+console.log('\n10 · el parecido del ciclo, el campeón en medio de la línea y el ganador disputado\n');
+{
+  // el número de `difflib.SequenceMatcher(None, a, b).ratio()`, medido en Python: el orden de a y b cambia el número
+  ok('el parecido es el de difflib: «saito»/«saitoblody» 0,667, «rizaz»/«rizas» 0,8, «teitorap»/«teito» 0,769, «jukan»/«yukan» 0,8',
+    LV.parecidoNombre('SAITO', ['SAITO(blody)']) === null && LV.parecidoNombre('Rizaz', ['Rizas']) === 'Rizas'
+      && LV.parecidoNombre('Teito rap', ['TEITO']) === 'TEITO' && LV.parecidoNombre('JUKAN', ['yukan']) === 'yukan'
+      && LV.parecidoNombre('', ['x']) === null && LV.parecidoNombre('<@1>', ['<@2>']) === null,
+    js([LV.parecidoNombre('SAITO', ['SAITO(blody)']), LV.parecidoNombre('Rizaz', ['Rizas'])]));
+  ok('… y entre dos igual de parecidos, el que Python elige (el que va después): «abcd» entre «abce» y «abcf»',
+    LV.parecidoNombre('abcd', ['abce', 'abcf']) === 'abcf', LV.parecidoNombre('abcd', ['abce', 'abcf']));
+  // `get_close_matches('bcbab', ['bacbb'])` da [] y al revés ['bcbab']: el candidato es `a` y la palabra `b` (medido)
+  ok('… y con el candidato y la palabra en el lugar de Python: «bcbab» no encuentra «bacbb», pero «bacbb» sí a «bcbab»',
+    LV.parecidoNombre('bcbab', ['bacbb']) === null && LV.parecidoNombre('bacbb', ['bcbab']) === 'bcbab',
+    js([LV.parecidoNombre('bcbab', ['bacbb']), LV.parecidoNombre('bacbb', ['bcbab'])]));
+  // 🔑 la negrita sólo con tres que la confirman y ninguna que mienta (`escuchar._por_negrita()`; los tres, medidos en Python)
+  const negr = (t) => LV.aLlave({ id: '1', texto: t }).rondas[0].b.map((b) => b[1]);
+  const tN = '# CUARTOS\n[**ANA**] 🆚 [BEA]\n[**CAMI**] 🆚 [DORA]\n[**EVA**] 🆚 [FLOR]\n[GIA] 🆚 [%]\n# SEMIFINAL\n[ANA] 🆚 [CAMI]\n[ZZZ] 🆚 [HANA]\n';
+  ok('la negrita dice quién ganó el cuarto que no sigue (EVA), si tres veces dijo la verdad; con dos, nada',
+    js(negr(tN.replace('%', '**HANA**'))) === js(['ANA', 'CAMI', 'EVA', 'HANA']) && js(negr(tN.replace('%', 'HANA'))) === js(['ANA', 'CAMI', '', 'HANA']),
+    js([negr(tN.replace('%', '**HANA**')), negr(tN.replace('%', 'HANA'))]));
+  ok('… y nada si una vez mintió (la negrita en GIA y siguió HANA)',
+    js(negr('# CUARTOS\n[**ANA**] 🆚 [BEA]\n[**CAMI**] 🆚 [DORA]\n[**EVA**] 🆚 [FLOR]\n[**GIA**] 🆚 [HANA]\n[**IRIS**] 🆚 [JUANA]\n' +
+      '# SEMIFINAL\n[ANA] 🆚 [CAMI]\n[ZZZ] 🆚 [HANA]\n[IRIS] 🆚 [X]\n')) === js(['ANA', 'CAMI', '', 'HANA', 'IRIS']));
+  const campeon = (lineaC, a, b) => {
+    const L = LV.aLlave({ id: '1', texto: `# SEMIFINAL\n[${a}] vs [X1]\n[${b}] vs [X2]\n# FINAL\n[${a}] vs [${b}]\n${lineaC}\n` });
+    const F = L && L.rondas.find((R) => R.r === 'Final');
+    return F ? F.b[0][1] : '(sin final)';
+  };
+  // SNAKE INSIGNIA 4/8 (SR, #430, 08/10/2026) y GODZ (SR, #460, 12/10/2026), como llegan del vigía: la mención ya es
+  // `@nombre`. El ciclo las carga con el padrón («por mención»); en vivo no terminaban (el apodo de Discord, cambiado)
+  ok('SNAKE INSIGNIA 4/8 (#430): «1ER PUESTO: ┋ @juan//MCO» es MCO, el nombre en medio de la línea',
+    campeon(' 1ER PUESTO: ┋ @juan//MCO \n 2DO PUESTO: ┋ @kal ', 'Global Hustler🇦🇷', 'MCO🇦🇷') === 'MCO🇦🇷',
+    campeon(' 1ER PUESTO: ┋ @juan//MCO \n 2DO PUESTO: ┋ @kal ', 'Global Hustler🇦🇷', 'MCO🇦🇷'));
+  ok('GODZ (#460): «<:CAMPEON1:…> ⋯ ⌞🇨🇴 @Prosu 🇨🇴⌝ ⋯ <:CAMPEON1:…>» es PROSU: el emoji es lo que marca la línea',
+    campeon('<:CAMPEON1:1446236128779698288> ⋯ ⌞🇨🇴 @Prosu 🇨🇴⌝ ⋯ <:CAMPEON1:1446236128779698288>', 'PROSU 🇨🇴', 'ABYSSUS 🇵🇦')
+      === 'PROSU 🇨🇴');
+  ok('NO si la línea nombra a los dos finalistas: «@juan//MCO y ZETA» con ZETA en la final (sin ZETA, MCO)',
+    campeon('1ER PUESTO: @juan//MCO y ZETA', 'ZETA', 'MCO') === '' &&
+      campeon('1ER PUESTO: @juan//MCO y ZETA', 'Global Hustler', 'MCO') === 'MCO',
+    js([campeon('1ER PUESTO: @juan//MCO y ZETA', 'ZETA', 'MCO'), campeon('1ER PUESTO: @juan//MCO y ZETA', 'Global Hustler', 'MCO')]));
+  ok('NO un nombre de dos letras en medio de una palabra: «el gran prince» no es NC',
+    campeon('CAMPEÓN: el gran prince', 'NC', 'LETRAS') === '', campeon('CAMPEÓN: el gran prince', 'NC', 'LETRAS'));
+  ok('NO los números que el emoji se deja en la línea: «144» no es «<:CAMPEON1:1446236128779698288>»',
+    campeon('<:CAMPEON1:1446236128779698288> ⋯ @otro ⋯', '144', 'ABYSSUS') === '',
+    campeon('<:CAMPEON1:1446236128779698288> ⋯ @otro ⋯', '144', 'ABYSSUS'));
+  ok('… y el tercer puesto no se lee así: «3ER PUESTO: el gran prince» no le da el 3.º a nadie',
+    (() => {
+      const L = LV.aLlave({ id: '1', texto: '# SEMIFINAL\n[NC] vs [ANA]\n[MCO] vs [BEA]\n# TERCER LUGAR\n[NC] vs [MCO]\n# FINAL\n[ANA] vs [BEA]\n3ER PUESTO: el gran prince del MCO2\n' });
+      const T = L && L.rondas.find((R) => R.r === 'Tercer puesto');
+      return T ? T.b[0][1] : '(sin)';
+    })() === '');
+  // 🎲 el «disputado»: se ve, pero no se paga (`ladoGanador()` de `bot/avisos.js`)
+  const deG = (re) => { const c = casosG.find((x) => re.test(x.que)); return c ? LV.aLlave({ id: '1', texto: c.texto }) : null; };
+  const lceu = deG(/RED BULL BATALLA \(11\/11/), ldds = deG(/31\/03\/2026/);
+  const cuartosCeu = lceu ? lceu.rondas.find((R) => R.r === 'Cuartos').b : [];
+  ok('RED BULL BATALLA (CEU, 11/11/2026): «Teito rap» gana su cuarto, pero «disputado»: el «TEITO» de las semis es del otro',
+    js(cuartosCeu.map((b) => [b[1], b[4] || ''])) === js([['TEITO', ''], ['Teito rap', 'disputado'], ['', '']]),
+    js(cuartosCeu.map((b) => [b[1], b[4] || ''])));
+  const octDds = ldds ? ldds.rondas.find((R) => R.r === 'Octavos').b : [];
+  ok('DDS (31/03/2026): «BLACK DEMON» pasa como «BLACK D MON» y nadie se lo disputa: «BLACK MOUSE» sigue con su nombre',
+    octDds.some((b) => b[1] === 'BLACK DEMON' && !b[4]) && octDds.every((b) => !b[4]), js(octDds.map((b) => [b[1], b[4]])));
+  ok('ganador por nombre exacto: nunca disputado', LV.aLlave({ id: '1', texto: '# CUARTOS\n[ANA] vs [BEA]\n[ANAA] vs [CAMI]\n# SEMIFINAL\n[ANA] vs [CAMI]\n' })
+    .rondas[0].b.every((b) => !b[4]));
+  // el revivido, como `escuchar._check_vivo_igual()`: la mención cruda no es «el mismo nombre» que otra mención
+  const Lrev = LV.aLlave({ id: '1', texto: '# OCTAVOS\n[<@1>] vs [ANA]\n[<@3>] vs [BEA]\n# CUARTOS\n[<@1>] vs [BEA]\n[ANA] vs [CAMI]\n' });
+  ok('el revivido no es la mención cruda: <@1> y ANA siguen los dos, así que «pasan 2» (la forma de COMPE CHOP, #656)',
+    js(Lrev.rondas[0].b[0].slice(1, 3)) === js(['', 'pasan 2']), js(Lrev.rondas[0].b[0]));
+  // la persona con otro nombre (`quien` de la página) no se lleva un nombre que alguien de la ronda reclama por parecido
+  const q = (n) => ({ 'Park-Ji Sung': ['oasis'], 'OASYS': ['oasis'] }[String(n).trim()] || []);
+  const Lq = LV.aLlave({ id: '1', texto: '# CUARTOS\n[Park-Ji Sung] vs [BEA]\n[OASIS] vs [CAMI]\n[DANI] vs [EVA]\n[FER] vs [GUS]\n' +
+    '# SEMIFINAL\n[BEA] vs [OASYS]\n[DANI] vs [FER]\n' }, q);
+  ok('«OASYS» es de «OASIS» por parecido, así que «Park-Ji Sung» no pasa por ser la misma persona (`escuchar._explicado()`)',
+    js(Lq.rondas[0].b.map((b) => [b[1], b[2]])) === js([['BEA', ''], ['OASIS', ''], ['DANI', ''], ['FER', '']]),
+    js(Lq.rondas[0].b.map((b) => [b[1], b[2]])));
 }
 
 console.log(mal ? `\n🔴 ${mal} mal\n` : '\n   todo ok\n');

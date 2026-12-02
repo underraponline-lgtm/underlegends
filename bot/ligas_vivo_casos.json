@@ -197,6 +197,18 @@
     "# ANA VS BETO\n## ANA",
     "## buena batalla\ncomentario: la próxima es CECI 🆚 DANI"],
    "res": [["ANA", "BETO", "ANA", "directa"]]},
-  {"n": "FMH: «# EXHIBICIÓN» en su renglón, arriba del título, no es de la liga (FMH España, 10/11/2026)", "fam": "U", "msgs": ["# <:FMH:1> EXHIBICIÓN <:microfono:3> <:FMH_UNDER:4>\n# <:FMH:1> ANA 🇨🇴 <:vs:2> BETO 🇨🇴 <:FMH:1>", "**ANA 🇨🇴 : 36**\nBETO 🇨🇴: 33\n# ANA 🇨🇴 Por 3 Puntos Brother", "# <:FMH:1> CECI 🇨🇴 <:vs:2> DANI 🇨🇴 <:FMH:1>", "**CECI 🇨🇴 : 35**\nDANI 🇨🇴: 30\n# CECI 🇨🇴 Por 5 Puntos Brother"], "res": [["CECI", "DANI", "CECI", "directa"]]}
+  {"n": "FMH: «# EXHIBICIÓN» en su renglón, arriba del título, no es de la liga (FMH España, 10/11/2026)", "fam": "U", "msgs": ["# <:FMH:1> EXHIBICIÓN <:microfono:3> <:FMH_UNDER:4>\n# <:FMH:1> ANA 🇨🇴 <:vs:2> BETO 🇨🇴 <:FMH:1>", "**ANA 🇨🇴 : 36**\nBETO 🇨🇴: 33\n# ANA 🇨🇴 Por 3 Puntos Brother", "# <:FMH:1> CECI 🇨🇴 <:vs:2> DANI 🇨🇴 <:FMH:1>", "**CECI 🇨🇴 : 35**\nDANI 🇨🇴: 30\n# CECI 🇨🇴 Por 5 Puntos Brother"], "res": [["CECI", "DANI", "CECI", "directa"]]},
+  {"n": "FMH: la jornada pegada al final sin raya no es del nombre, y el cierre la encuentra («… jornada 1», FMH Tricolor, 06/09/2026)", "fam": "U", "msgs": [
+    "# <:FMH:1> ANA 🇨🇴 <:vs:2> BETO 🇨🇴 jornada 1 <:FMH:1>",
+    "BETO GANA DIRECTO"],
+   "res": [["ANA", "BETO", "BETO", "directa"]]},
+  {"n": "FMH: «SUMATORIA TOTAL» no es una batalla, y su réplica no es de la de arriba (FMH Albiceleste, 29/08/2026)", "fam": "U", "msgs": [
+    "# ANA 🇦🇷 VS BETO 🇦🇷",
+    "**ANA : 36**\nBETO: 33\n# ANA Por 3 Puntos",
+    "# SUMATORIA TOTAL DE ANA 🇦🇷 VS BETO 🇦🇷\n# ⚔️ RÉPLICA ⚔️"],
+   "res": [["ANA", "BETO", "ANA", "directa"]]},
+  {"n": "FDS: la plantilla sin llenar «MC 1 vs MC 2» no es una batalla (FDS Perú, jornada 5, 10/11/2026)", "fam": "U", "msgs": [
+    "# <:FDSPERU:1> MC 1 <:vs:2> MC 2 | Jornada 5 <:FDSPERU:1>"],
+   "res": []}
  ]
 }
