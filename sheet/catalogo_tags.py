@@ -47,7 +47,7 @@ CATALOGO = {
         ('🗺️ CONQUISTADOR', 't2', 'Salir campeón en 2 servidores distintos.'),
         ('🎯 CAZADOR CAZADO', 't2', 'Cazar a alguien en el Most Wanted y que también te cacen.'),
         ('📋 SEMANA PERFECTA x%d', 't2', 'Completar las Misiones de 2 semanas o más.'),
-        ('🎯 CAZARRECOMPENSAS', 't2', 'Entre cazas y precios por cabeza cobrados, 2 o más.'),
+        ('🎯 CAZARRECOMPENSAS', 't2', 'Entre cazas y recompensas cobradas, 2 o más.'),
         ('📜 SE BUSCA', 't2', 'Estar suelto en el Most Wanted de esta semana.'),
         ('💰 CABEZA CON PRECIO', 't2', 'Que alguien ponga precio por tu cabeza.'),
         ('🐺 LOBO SOLITARIO', 't2', 'Cazar a un buscado sin ayuda.'),

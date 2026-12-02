@@ -74,7 +74,7 @@ OTRAS = (
     ('organizador', 'Organizador del mes', 'los eventos que organizó y la gente que juntaron', 'persona'),
     ('staff', 'Staff del mes', 'las fechas en que fue jurado, host o DJ, o publicó los veredictos', 'persona'),
     ('duelista', 'Duelista del mes', 'los duelos 1v1 que ganó', 'persona'),
-    ('cazador', 'Cazador del mes', 'las cabezas que cazó (Most Wanted y precio por cabeza)', 'persona'),
+    ('cazador', 'Cazador del mes', 'las cabezas que cazó (Most Wanted y Ponle precio)', 'persona'),
     ('batacazo', 'Batacazo del mes', 'la victoria contra alguien más arriba en el ranking', 'persona'),
     ('imparable', 'Imparable del mes', 'los duelos ganados seguidos', 'persona'),
     ('evento', 'Evento del mes', 'la gente que juntó (el premio es de quien lo organizó)', 'persona'),
