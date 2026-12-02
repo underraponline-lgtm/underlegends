@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-01T23:25:50+00:00",
+ "cuando": "2026-12-01T23:56:09+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8424,6 +8424,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "WOF",
+   "canal": "🔔・vs・Anuncios-de-eventos",
+   "tit": "🏆 FREESTYLE GENERATIONS-(FORMATO RED BULL 20 AÑOS)",
+   "tx": "Different generations. One champion. ¡Comienza el camino hacia la primera edición de FREESTYLE GENERATIONS! Una competición que reunirá a distintas generaciones del freestyle para descubrir quién consigue hacerse con el ",
+   "cuando": "2026-12-01T23:32:17",
+   "msg_id": "1577467404898795541",
+   "link": "https://discord.com/channels/1558593868587339868/1558598645874430013/1577467404898795541"
+  },
+  {
    "servidor": "SGR",
    "canal": "【📌】Anuncios",
    "tit": "QUIERO QUE TODO EL MUNDO VAYA A ESTA HISTORIA DE INSTAGRAM A VOTAR POR Akkah PR.",
@@ -8620,15 +8629,6 @@
    "cuando": "2026-11-26T21:40:53",
    "msg_id": "1575627430604050577",
    "link": "https://discord.com/channels/1443770831598649528/1487338739033178132/1575627430604050577"
-  },
-  {
-   "servidor": "WOF",
-   "canal": "📢〢・Anuncios",
-   "tit": "WORLD OF FREE",
-   "tx": "BUSCAMOS MODERADORES Estamos buscando personas que quieran formar parte del equipo de organización de World of Free. Buscamos gente con iniciativa, que quiera organizar competencias, mantener activa la comunidad y traer ",
-   "cuando": "2026-11-26T17:37:18",
-   "msg_id": "1575566133468336161",
-   "link": "https://discord.com/channels/1558593868587339868/1566961462872899694/1575566133468336161"
   },
   {
    "servidor": "DW",
