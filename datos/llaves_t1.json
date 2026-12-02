@@ -11697,10 +11697,10 @@
     "b": [
      [
       [
-       "Reyes, Rosmel 🇻🇪",
+       "ReyexXMC, ROSMEL 🇻🇪",
        "LOS LOCOS ESOS DE AHI 🇦🇷"
       ],
-      "Reyes, Rosmel 🇻🇪",
+      "ReyexXMC, ROSMEL 🇻🇪",
       "Sin integrantes: LOS LOCOS ESOS DE AHI 🇦🇷"
      ],
      [
@@ -11737,6 +11737,14 @@
      ],
      [
       [
+       "Abyssus, Oasis",
+       "LOS DUEÑOS DE TU BURRA 🇦🇷"
+      ],
+      "Abyssus, Oasis",
+      "Sin integrantes: LOS DUEÑOS DE TU BURRA 🇦🇷"
+     ],
+     [
+      [
        "Andres, ANTORCHA",
        "Zaik 🇪🇸, Dyzz"
       ],
@@ -11750,14 +11758,6 @@
       ],
       "Zignos, Six",
       ""
-     ],
-     [
-      [
-       "Abysuss, Oasis",
-       "LOS DUEÑOS DE TU BURRA 🇦🇷"
-      ],
-      "Abysuss, Oasis",
-      "ganador: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -11767,7 +11767,7 @@
      [
       [
        "Snow, Velatz",
-       "Reyes, Rosmel 🇻🇪"
+       "ReyexXMC, ROSMEL 🇻🇪"
       ],
       "Snow, Velatz",
       ""
@@ -11824,6 +11824,19 @@
     "b": [
      [
       [
+       "Andres, ANTORCHA",
+       "Oasis, Abyssus"
+      ],
+      "Andres, ANTORCHA",
+      "podio: tercer puesto sin batalla en la llave"
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
        "PRAISERIZA, Polosport",
        "Velatz, Snow"
       ],
@@ -11835,6 +11848,7 @@
    }
   ],
   "sin": [
+   "LOS DUEÑOS DE TU BURRA 🇦🇷",
    "LOS LOCOS ESOS DE AHI 🇦🇷"
   ],
   "sv": "FFA",
@@ -11861,23 +11875,23 @@
    ],
    [
     "ANTORCHA",
-    "Semifinal",
-    2625
-   ],
-   [
-    "Abyssus",
-    "Semifinal",
-    2625
+    "Tercero",
+    3000
    ],
    [
     "Andres",
-    "Semifinal",
-    2625
+    "Tercero",
+    3000
+   ],
+   [
+    "Abyssus",
+    "Cuarto",
+    2250
    ],
    [
     "Oasis",
-    "Semifinal",
-    2625
+    "Cuarto",
+    2250
    ],
    [
     "Iguana",
@@ -11890,22 +11904,17 @@
     1250
    ],
    [
-    "LOS DUEÑOS DE TU BURRA 🇦🇷",
-    "Octavos",
-    1250
-   ],
-   [
     "Neo",
     "Cuartos",
     1250
    ],
    [
-    "Reyes",
+    "ROSMEL 🇻🇪",
     "Cuartos",
     1250
    ],
    [
-    "Rosmel 🇻🇪",
+    "ReyexXMC",
     "Cuartos",
     1250
    ],
