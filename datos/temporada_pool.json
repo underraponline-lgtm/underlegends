@@ -4825,7 +4825,6 @@
   "rango": "E",
   "tg_t": {
    "dcor": true,
-   "reciente": true,
    "relampago": true,
    "svc": 1,
    "trios": 1
@@ -12180,7 +12179,6 @@
   "total": 271,
   "rango": "E",
   "tg_t": {
-   "reciente": true,
    "trios": 1
   }
  },
@@ -12314,7 +12312,6 @@
   "total": 271,
   "rango": "E",
   "tg_t": {
-   "reciente": true,
    "trios": 1
   }
  },
@@ -13129,10 +13126,7 @@
   "pos": 449,
   "fc": true,
   "total": 271,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "Lucho",
@@ -15319,10 +15313,7 @@
   "pos": 501,
   "fc": true,
   "total": 271,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "ANTORCHA",
@@ -20972,10 +20963,7 @@
   "pos": 645,
   "fc": true,
   "total": 271,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "KRS",
@@ -21109,10 +21097,7 @@
   "pos": 649,
   "fc": true,
   "total": 271,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "Nestor",
@@ -21143,10 +21128,7 @@
   "o": 611,
   "pos": 233,
   "total": 271,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "ojos melancólicos 🇨🇱",
@@ -21314,10 +21296,7 @@
   "pos": 653,
   "fc": true,
   "total": 271,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "XMILE",
@@ -21917,10 +21896,7 @@
   "pos": 668,
   "fc": true,
   "total": 271,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "Agustin UY",
