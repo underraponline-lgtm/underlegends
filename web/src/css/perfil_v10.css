@@ -249,6 +249,8 @@
 .pv-np-ic{position:absolute !important;right:8px;top:8px;width:26px;height:26px}
 .pv-np-ic svg{width:100%;height:100%}
 .pv-np-card{height:104px;width:auto;border-radius:3px;box-shadow:0 0 0 2px #030304}
+/* con efecto de la Tienda (`CartaFx`, 02/12/2026): la caja lleva la clase y la imagen la llena */
+.pv-np-card > img{display:block;height:100%;width:auto;border-radius:inherit}
 .pv-np-vs,.pv-np-pila{display:flex;align-items:center;gap:6px}
 .pv-np-vs em{font:400 18px/1 Anton,Archivo,sans-serif;font-style:normal;color:#F6F6F6}
 .pv-np-vs .pv-cara,.pv-np-pila .pv-cara{width:52px;height:52px;box-shadow:0 0 0 2px #030304}

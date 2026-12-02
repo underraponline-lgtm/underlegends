@@ -16,6 +16,7 @@
 import { useEffect, useState } from 'react';
 import { capital, diaISO, hora, limpio, num, siglaDe, utc } from './liga.js';
 import { Cara, Compartir, Ico, accion, usePerfiles } from './piezas.jsx';
+import { CartaFx } from './puesto.js';
 import { diaCrew } from './crews.js';
 import { REF_ERROR, mandarRef, pedirRef, useRefPendiente } from './referidos.js';
 import CSS_PAGINA from './css/invitar.css?inline';
@@ -122,7 +123,8 @@ function Llegaste({ liga, dc, rp }) {
     <>
       <div className="escena rl-esc">
         <section className="rl-cab">
-          {carta && !sinCarta ? <img className="rl-carta" src={carta} alt={'La carta de ' + de + ', que te invitó'} onError={() => setSinCarta(true)} />
+          {/* 🃏 con su efecto de la Tienda (02/12/2026, Dlx: «en todos lados donde se muestra una carta, que salgan sus efectos y texturas») */}
+          {carta && !sinCarta ? <CartaFx k={rp.k} className="rl-carta" src={carta} alt={'La carta de ' + de + ', que te invitó'} onError={() => setSinCarta(true)} />
             : <Cara liga={liga} k={rp.k} nombre={de} cls="cara rl-cara" grande />}
           <div className="rl-tx rf-entra">
             <span className="tag">UNA INVITACIÓN · {String(liga.temp || '').toUpperCase()}</span>

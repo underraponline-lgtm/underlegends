@@ -13,6 +13,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { PAIS, capital, esSinTitulo, limpio, norm, normNombre, num } from './liga.js';
 import { anotarMods, deshechaMods, useModsEstado } from './mods.js';
 import { Alguien, Algunos, Bandera, Cara, Compartir, Ico, Medalla, PUESTO_MEDALLA, enlace, silueta } from './piezas.jsx';
+import { ConEfecto, usePuesto } from './puesto.js';
 import { SigueRivales } from './sugeridos.jsx';
 import { completar, enOrden, esArbol, esDoble, jugado, partirDoble } from './arriba.jsx';
 import { usePases, vioVivo, vivoPendiente } from './pase.js';
@@ -174,6 +175,7 @@ const urlCarta = (ctx, f, chica = false) => {
 // contorno, menos de 200 el anillo y la pieza principal. `ancho`: el que ya se sabe (MiniP); si no, se mide
 function ImgCarta({ ctx, f, cls, grande = false, ancho = 0 }) {
   const pub = usePases();
+  const P = usePuesto(f && f.k);
   const mk = f && pub && pub.m && pub.m[f.k];
   const ref = useRef(null);
   const [w, setW] = useState(ancho);
@@ -186,8 +188,10 @@ function ImgCarta({ ctx, f, cls, grande = false, ancho = 0 }) {
   });
   const chica = grande ? null : urlCarta(ctx, f, true);
   const full = urlCarta(ctx, f);
-  const img = <img ref={ref} className={cls} alt="" src={chica || full} loading="lazy" decoding="async"
+  const img0 = <img ref={ref} className={cls} alt="" src={chica || full} loading="lazy" decoding="async"
     onError={chica ? (e) => { if (e.currentTarget.src !== full) e.currentTarget.src = full; } : undefined} />;
+  // 🃏 con su efecto de la Tienda (02/12/2026, Dlx: «en todos lados donde se muestra una carta, que salgan sus efectos y texturas»): como `Carta` de piezas.jsx, adentro del marco
+  const img = full ? <ConEfecto P={P} src={full} cual={cartaLlave(ctx, f)}>{img0}</ConEfecto> : img0;
   const W = ancho || w;
   if (!mk || !W) return img;
   const liga = ctx.liga;

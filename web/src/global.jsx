@@ -794,7 +794,7 @@ function Arma({ X, yo, movil }) {
     </div>
   );
 }
-function Como({ X, D, yo, movil, verGrupo }) {
+function Como({ X, D, yo, movil, verGrupo, abierto, setAbierto }) {
   const fu = D.fu || {};
   const L = [['La Liga', 'eventos de Discord de la Liga y sus socios', 'liga'], ['YouTube', 'canales de plazas y ligas', 'youtube'], ['Freestylestats', 'llaves de torneos', 'fstats'],
     ['UrbanStreet', 'resultados de plazas', 'urbanstreet'], ['fms.tv', 'jornadas FMS, voto por voto', 'fms']].map(([n, s, k]) => [n, s, (fu[k] && fu[k].n) || 0]).filter((y) => y[2]);
@@ -811,7 +811,11 @@ function Como({ X, D, yo, movil, verGrupo }) {
   };
   return (
     <section className="gl-esc gl-in gl-como" id="gl-como">
-      <div className="gl-sec-t"><h2>¿Cómo funciona?</h2><small>{'Próxima tabla: ' + diaTx(lunes)}</small></div>
+      {/* 📖 CERRADO DE ENTRADA (02/12/2026, Dlx: «no muestres tanto texto de cómo funciona; que sea opcional, un "Cómo
+          funciona" que se despliega»). El título queda a la vista y todo lo demás se abre al tocarlo; el «¿Cómo funciona?»
+          del afiche lo abre y baja hasta acá */}
+      <details className="gl-como-det" open={abierto} onToggle={(e) => setAbierto(e.currentTarget.open)}>
+      <summary className="gl-sec-t gl-como-sum"><h2>¿Cómo funciona?</h2><small>{abierto ? 'Cerrar' : 'Ver cómo se calcula · próxima tabla: ' + diaTx(lunes)}</small></summary>
       <div className="gl-como-in">
         <p className="gl-como-lede">Cuenta sólo la T1, del 22/09 al 31/12: todos arrancaron en cero. Cada batalla ganada vale según <b>dónde fue</b>, <b>contra quién</b>, <b>cómo</b> y <b>en qué ronda</b>.</p>
         <Arma X={X} yo={yo} movil={movil} />
@@ -838,6 +842,7 @@ function Como({ X, D, yo, movil, verGrupo }) {
             <p className="gl-mut2">Tabla del {diaTx(diaDe(D.t))}. Se recalcula cada lunes.</p></div>
         </div>
       </div>
+      </details>
     </section>
   );
 }
@@ -908,7 +913,15 @@ function Ficha({ X, liga, g, yo, cerrar }) {
         <div className="gl-fi-n"><h2>{nombre(g)}</h2><p><Bandera cc={g.cc} cls="gl-flag" />{g.cc ? nombrePais(g.cc) : 'Sin país'} <Etiq g={g} />{g.jb ? <> <Marca g={g} /></> : null}</p></div>
         <button type="button" className="gl-cerrar" onClick={cerrar} aria-label="Cerrar la ficha"><Ico n="cerrar" t={16} /></button>
       </div>
-      {tu ? null : <BotonSeguirG liga={liga} g={g} si={loSigo(g)} seguir={seguir} />}
+      {/* ⬆️ «Ver su perfil», ARRIBA, al lado de Seguir (02/12/2026, Dlx: «tiene que estar arriba, no abajo»): vivía al
+          final de la ficha, después de su carrera y su camino */}
+      {tu && esLiga(g) ? null : (
+        <div className="gl-fi-acc">
+          {!esLiga(g) ? <a className="btn chico gl-fi-perfil" href={'#/global/' + encodeURIComponent(g.k)}>Ver su perfil</a>
+            : g.hk ? <a className="btn chico gl-fi-perfil" href={'#/r/' + g.hk}>Ver su perfil</a> : null}
+          {tu ? null : <BotonSeguirG liga={liga} g={g} si={loSigo(g)} seguir={seguir} />}
+        </div>
+      )}
       <div className="gl-datos"><div><small>Puesto</small><b>{g.pos ? '#' + g.pos : '—'}</b></div><div><small>Puntos</small><b>{g.jb ? n1(g.p) : '—'}</b></div><div><small>Disputadas</small><b>{g.jb || 0}</b></div></div>
       {g.jb && g.nb ? <Record g={g} /> : null}
       {b ? <p className="gl-mejor"><span>{tu ? 'Tu mejor victoria' : 'Su mejor victoria'}</span><PorQue X={X} g={g} tu={tu} min />. <b>+{n1(b[4])}</b></p> : null}
@@ -919,14 +932,10 @@ function Ficha({ X, liga, g, yo, cerrar }) {
       {H ? <Historia h={(H.p || {})[g.k]} /> : null}
       <Camino X={X} g={g} tu={tu} />
       {otro ? <p className="gl-homo">Hay otro <b>{nombre(otro)}</b> en la tabla: <Bandera cc={otro.cc} cls="gl-flag" /> {otro.cc ? nombrePais(otro.cc) : 'sin país'}, {gruposTx(otro)}{otro.pos ? ', #' + otro.pos : ''}. La bandera los separa.</p> : null}
-      {tu ? null : esLiga(g) ? (
-        g.hk ? <div className="gl-homo"><b>Está en la Liga.</b> <a className="gl-lnk" href={'#/r/' + g.hk}>Ver su perfil</a></div> : null
-      ) : (
+      {tu || esLiga(g) ? null : (
         <div className="gl-invita"><h3>No está en la Liga</h3><p>Invítalo: si se une, sus batallas en la Liga también suman acá y puede pelear el Ranking de la T1.</p>
           <a className="btn" href="#/invitar"><Ico n="seguir" t={16} />Invitar a la Liga</a><small>Con tu link de Invita y gana: si entra, cuenta para ti.</small></div>
       )}
-      {/* 🪪 su perfil entero (24/11/2026): la carrera por competencia, el récord y sus batallas */}
-      {!esLiga(g) ? <a className="btn gl-fi-perfil" href={'#/global/' + encodeURIComponent(g.k)}>Ver su perfil</a> : null}
     </div>
   );
 }
@@ -1078,6 +1087,7 @@ export function RankingGlobal({ liga, dc, movil }) {
     return () => window.removeEventListener('lg:dir', leer);
   }, [X]);
   const [pq, setPq] = useState(false);
+  const [como, setComo] = useState(false);
   const [filtro, setFiltro] = useState({ g: 'todos', pais: 'todos', sinProv: false, q: '', pag: 0 });
   const papel = useRef(null);
   const yoL = liga && liga.yo;
@@ -1092,7 +1102,13 @@ export function RankingGlobal({ liga, dc, movil }) {
   if (!X) return <section className="gl-esc gl-in gl-cargando" aria-busy="true"><p>Cargando el ranking global…</p></section>;
   const ir = (el) => { if (el) el.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'start' }); };
   const verGrupo = (v) => { setFiltro({ g: v, pais: 'todos', sinProv: false, q: '', pag: 0 }); ir(papel.current); };
-  const irComo = (e) => { e.preventDefault(); const r = e.currentTarget.getRootNode(); ir(r.getElementById ? r.getElementById('gl-como') : null); };
+  const irComo = (e) => {
+    e.preventDefault();
+    const r = e.currentTarget.getRootNode();
+    setComo(true);
+    // se abre y recién después se baja: cerrado mide un renglón y el destino quedaba corto
+    requestAnimationFrame(() => ir(r.getElementById ? r.getElementById('gl-como') : null));
+  };
   const verPq = () => setPq(true);
   const lunes = proximoLunes(D.t);
   const cuenta = [miles(X.conPts) + ' con puntos'].concat(X.sinPts ? [miles(X.sinPts) + ' sin ganar todavía'] : [], X.noJugo.length ? [X.noJugo.length + ' sin competir'] : []);
@@ -1111,7 +1127,7 @@ export function RankingGlobal({ liga, dc, movil }) {
           <Rail X={X} liga={liga} yo={yo} abrir={setFicha} setFiltro={setFiltro} />
         </div>
       </section>
-      <Como X={X} D={D} yo={yo} movil={movil} verGrupo={verGrupo} />
+      <Como X={X} D={D} yo={yo} movil={movil} verGrupo={verGrupo} abierto={como} setAbierto={setComo} />
       {ficha ? (
         <Dialogo key={ficha.k} cls="gl-lado" etiqueta={'Ficha de ' + nombre(ficha)} onCerrar={() => setFicha(null)}>
           {(cerrar) => <Ficha X={X} liga={liga} g={ficha} yo={yo} cerrar={cerrar} />}

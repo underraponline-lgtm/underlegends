@@ -55,7 +55,8 @@ const RK_SUBS = [['Temporada', 'temporada', 'Los puntos y el OVR de la temporada
   ['Actividad', 'eventos', 'Quién compite más: en general y en eventos', 'pulso'],
   ['Países', 'paises', 'Por los puntos de su gente', 'mundo'], ['Crews', 'crews', 'Por los puntos de sus miembros', 'crews'],
   ['Ascensos', 'ascensos', 'El ascenso de cada servidor, al día', 'subir'],
-  ['Most Wanted', 'mw', 'Los buscados de la semana', 'mira'], ['Misiones', 'misiones', 'Las de la semana, para todos', 'ok']];
+  // 🎯 sin «Misiones» (02/12/2026, Dlx: «quita Misiones del ranking»): ver `RANKINGS` de ranking.jsx
+  ['Most Wanted', 'mw', 'Los buscados de la semana', 'mira']];
 export const GRUPOS = [
   ['Inicio', '#/'],
   ['Ranking', '#/ranking', RK_SUBS.map(([n, s, d, i]) => [n, '#/ranking/' + s, d, i])],

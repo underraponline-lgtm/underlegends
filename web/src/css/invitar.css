@@ -125,6 +125,9 @@ a.rf-iv:hover{outline:2px solid var(--linea);outline-offset:-2px}
 .rl-carta{width:150px;height:auto;transform:rotate(-3deg);filter:drop-shadow(0 18px 28px rgba(0,0,0,.55));
   animation:rlCarta 420ms var(--eo) both;transition:transform 220ms var(--eo)}
 @keyframes rlCarta{from{opacity:0;transform:translateY(16px) rotate(-6deg)}to{opacity:1;transform:rotate(-3deg)}}
+/* con efecto de la Tienda, la clase pasa a la caja (`CartaFx`) y la imagen la llena (02/12/2026) */
+.rl-carta.ct-host{width:150px}
+.rl-carta > img{display:block;width:100%;height:auto}
 .rl-cara{width:120px;height:120px;font-size:44px}
 .rl-tx{display:grid;gap:14px;justify-items:start;min-width:0;width:100%;animation-delay:60ms}
 .rl-h1{font-size:34px;line-height:.95;margin:6px 0 2px;overflow-wrap:anywhere}
@@ -204,7 +207,7 @@ a.rf-iv:hover{outline:2px solid var(--linea);outline-offset:-2px}
   .app .rf-h1{font-size:52px}
   .app .rf-err{margin:0 var(--gut) 18px}
   .app .rl-cab{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:56px;align-items:center;padding:44px var(--gut) 48px}
-  .app .rl-carta{width:100%;max-width:300px}
+  .app .rl-carta,.app .rl-carta.ct-host{width:100%;max-width:300px}
   .app .rl-h1{font-size:50px}
   .app .rl-paso{grid-template-columns:30px minmax(0,1fr) auto}
   .app .rl-paso-b{grid-column:3}

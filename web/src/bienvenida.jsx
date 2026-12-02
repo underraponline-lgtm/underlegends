@@ -17,6 +17,7 @@
 // ⚠️ Sin degradés, sin blur y con radios chicos (las reglas del remake); con «Menos animaciones», quieta.
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Ico } from './piezas.jsx';
+import { ConEfecto, usePuesto } from './puesto.js';
 import { Escudo, escudoDe } from './escudo.jsx';
 import { limpio, num, srcLogo, utc } from './liga.js';
 import { contar, enSemanaNueva, irSinHistoria, pedirRecorrido, tutoPoner } from './primera.js';
@@ -130,6 +131,20 @@ function Corona({ cls }) {
       <path d="M17 66 L20 30 L45 57 L68 15 L96 55 L121 27 L123 66" fill="none" stroke="#FFF0A8" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" opacity=".7" />
       <circle cx="18" cy="20" r="5" fill="#FFD024" /><circle cx="69" cy="5" r="5.5" fill="#FFD024" /><circle cx="124" cy="16" r="5" fill="#FFD024" />
     </svg>
+  );
+}
+
+// 🃏 una carta de alguien, con su efecto de la Tienda encima si tiene uno puesto (02/12/2026, Dlx: «en todos lados donde
+// se muestra una carta, que salgan sus efectos y texturas»). La chica o la grande según el ancho, como antes
+function CartaBv({ liga, k, cual, cls }) {
+  const P = usePuesto(k);
+  const src = liga.cartaUrl(k, cual);
+  return (
+    <ConEfecto P={P} src={src} cual={cual}>
+      <img className={cls} alt="" src={src}
+        srcSet={liga.cartaUrl(k, cual, true) + ' 300w, ' + src + ' 900w'} sizes="(max-width: 899px) 120px, 220px"
+        onError={(e) => { if (e.currentTarget.currentSrc !== src) { e.currentTarget.srcset = ''; e.currentTarget.src = src; } }} />
+    </ConEfecto>
   );
 }
 
@@ -301,11 +316,7 @@ function Paso1({ liga, unirme, cerrar, tit, cofre }) {
       alt: 'Carta de liga de ' + limpio(lider.n), que: lider.liga ? '#1 de ' + lider.liga : '#1 de su liga', quien: limpio(lider.n), atras: lider.atras },
   ].filter((c) => c && c.src);
   const nombreSv = (s) => ((liga.svs || {})[s] || {}).nombre || s;
-  const carta = (k, cual, cls) => (
-    <img className={cls} alt="" src={liga.cartaUrl(k, cual)}
-      srcSet={liga.cartaUrl(k, cual, true) + ' 300w, ' + liga.cartaUrl(k, cual) + ' 900w'} sizes="(max-width: 899px) 120px, 220px"
-      onError={(e) => { const g = liga.cartaUrl(k, cual); if (e.currentTarget.currentSrc !== g) { e.currentTarget.srcset = ''; e.currentTarget.src = g; } }} />
-  );
+  const carta = (k, cual, cls) => <CartaBv liga={liga} k={k} cual={cual} cls={cls} />;
   let ult = null;
   try { const c = liga.muroLimpio().find((it) => it.tipo === 'campeon'); ult = c ? liga.itemMuro(c) : null; } catch (e) { ult = null; }
   // 🃏 las cuatro cartas, de quien tenga más (el primero que tenga las cuatro, si hay)

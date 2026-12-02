@@ -738,12 +738,37 @@ def vista_de(out):
     return v
 
 
-def reels_vista(out, n_inicio=12):
-    """`{o: [ids], r: {id: [título, canal, «Nombre vs Nombre»]}}`: cada short una vez, con todos los que nombra, en el
-    orden del feed de web/src/reels.jsx (`armar()`): por RONDAS —uno de cada persona en el orden de la tabla, después el
-    segundo de cada una—. `o` son los primeros `n_inicio`, para la fila «Reels de la semana» del Inicio; `r` los tiene
-    a todos, para la vista previa de cualquier link"""
+def novedad(shorts):
+    """`{id: (día en que se vio por primera vez, lugar en su canal)}` de datos/global_shorts.json. Cada canal se guarda
+    del más nuevo al más viejo, así que su lugar desempata entre los del mismo día: así salen primero los más nuevos de
+    cada canal y no los cuarenta y ocho de uno solo"""
+    lugar, out = {}, {}
+    for x in shorts or []:
+        if not isinstance(x, list) or len(x) < 3 or x[0] in out:
+            continue
+        n = lugar.get(x[2], 0)
+        lugar[x[2]] = n + 1
+        out[x[0]] = (x[3] if len(x) > 3 and x[3] else '', n)
+    return out
+
+
+def reels_vista(out, n_inicio=12, shorts=None):
+    """`{o: [ids], r: {id: [título, canal, «Nombre vs Nombre»]}}`: cada short una vez, con todos los que nombra. `r` los
+    tiene a todos, para la vista previa de cualquier link; `o` son los primeros `n_inicio`, para la fila «Videos de la
+    semana» del Inicio.
+
+    🔁 `o` VA POR NOVEDAD (02/12/2026, Dlx: «los Videos de la semana no se actualizan, nunca cambian»). Iba en el orden
+    del feed de web/src/reels.jsx —por rondas, uno de cada persona en el orden de la tabla—, y la cabeza de la tabla
+    casi no se mueve: del 26/11 al 01/12 salieron los mismos doce. Ahora van primero los shorts que se vieron hace menos
+    (`novedad()`, del día en que el canal los subió a su pestaña), y la ronda sólo desempata"""
     out = out or {}
+    if shorts is None:
+        try:
+            import global_fuente_shorts as GS
+            shorts = GS.guardados()
+        except Exception:                                # noqa: BLE001 — sin la lista, el orden del feed
+            shorts = []
+    nov = novedad(shorts)
     cs = out.get('cs') or []
     G = [g for g in (out.get('g') or []) if isinstance(g, dict) and g.get('k')]
     nom = {g['k']: g.get('n') or g['k'] for g in G}
@@ -761,7 +786,10 @@ def reels_vista(out, n_inicio=12):
         k = f['ks'][0]
         f['ronda'] = ronda.get(k, 0)
         ronda[k] = f['ronda'] + 1
-    orden = sorted(range(len(filas)), key=lambda i: (filas[i]['ronda'], i))
+    def clave(i):
+        dia, lugar = nov.get(filas[i]['vid'], ('', 10 ** 6))
+        return (-int(dia.replace('-', '') or 0), lugar, filas[i]['ronda'], i)
+    orden = sorted(range(len(filas)), key=clave)
     # nunca dos seguidos del mismo canal ni de la misma persona, como el feed
     o, resto = [], [filas[i] for i in orden]
     while resto and len(o) < n_inicio:
@@ -821,6 +849,15 @@ def _self_check():
                          {'k': '', 'n': 'Sin clave', 'p': 3}]})
     if vv != {'a': ['A', 'ar', 'pro', 1], 'b': ['B', '', 'plaza', 0]}:
         mal.append('vista_de() no arma la vista previa como la página: %r' % vv)
+    # 🔁 la fila del Inicio va por novedad: lo visto hace menos primero, y entre los del mismo día el más nuevo de cada canal
+    rv = reels_vista({'cs': ['A', 'B'], 'g': [
+        {'k': 'top', 'n': 'Top', 'vs': [['viejo1xxxxx', 0, [], 't'], ['viejo2xxxxx', 0, [], 't']]},
+        {'k': 'otro', 'n': 'Otro', 'vs': [['nuevoAxxxxx', 0, [], 't'], ['nuevoBxxxxx', 1, [], 't'], ['nuevoB2xxxx', 1, [], 't']]}]},
+        n_inicio=4, shorts=[['nuevoBxxxxx', 't', 'B', '2026-12-08'], ['nuevoB2xxxx', 't', 'B', '2026-12-08'],
+                            ['nuevoAxxxxx', 't', 'A', '2026-12-08'], ['viejo1xxxxx', 't', 'A', '2026-11-25'],
+                            ['viejo2xxxxx', 't', 'A', '2026-11-25']])
+    if set(rv['o'][:2]) != {'nuevoBxxxxx', 'nuevoAxxxxx'} or rv['o'][-1] == 'nuevoB2xxxx' and 'viejo2xxxxx' in rv['o']:
+        mal.append('reels_vista() no pone primero lo más nuevo: %r' % rv['o'])
     # 🏷️ los grupos: puede tener los tres; la escena sigue siendo una
     G = grupos_de
     casos = [(G('a', {}, 'plaza', {'plaza'}), ['plaza']),

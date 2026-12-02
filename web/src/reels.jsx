@@ -25,7 +25,7 @@
 // viven en este navegador.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Bandera, Cara as CaraLiga, nombrePais } from './piezas.jsx';
-import { aQuienSigo } from './liga.js';
+import { aQuienSigo, siglaDe } from './liga.js';
 import { PREFIJO, migrarReels } from './sigo_global.js';
 import { siluetaDe } from './sin_foto.js';
 import { abrirVideo } from './video.jsx';
@@ -111,7 +111,9 @@ function armarHoy(evs, L) {   // `arch`: un short del archivo (pasó su día): s
       });
       if (!gente.length) return;
       const t = (RONDA[x.ronda] || x.ronda || '') + ' · ' + (x.evento || '') + ((x.porque || []).length ? ' — ' + x.porque.join(' · ') : '');
-      out.push({ vid, canal: 'Under Legends', t, ks: gente.map((g) => g.k), gente, orden: -1, ronda: -1, deLiga: true, hoy: !arch, propio: true, vence: x.vence });
+      // `dia` y `sv` (02/12/2026): «Lo último» los ordena por día y «Por servidor» los filtra por donde fue el evento
+      const dia = x.dia || (String(ev).match(/\d{4}-\d{2}-\d{2}/) || [''])[0];
+      out.push({ vid, canal: 'Under Legends', t, ks: gente.map((g) => g.k), gente, orden: -1, ronda: -1, deLiga: true, hoy: !arch, propio: true, vence: x.vence, dia, sv: x.sv || '' });
     });
   }
   return out;
@@ -531,16 +533,19 @@ function useFeed(liga, inicio) {
   const [listoL, setListoL] = useState(false);
   const [H, setH] = useState(null);
   const [C, setC] = useState(null);
+  const [A, setA] = useState([]);
   useEffect(() => {
     let vivo = true;
     // se espera también a los de hoy (dos archivos chicos de R2): si llegaran después, el feed se reordenaría
     // 🔗 y un link a un short de la Liga que ya pasó su día (`/freestyle-rap/reels/ul-…`, 25/11/2026): sale del archivo de 30
     // días (`archivo_ul.js`), así el link sigue andando después de que deja el feed
-    const delLink = /^ul-/.test(inicio) ? bajarArchivo() : Promise.resolve([]);
-    Promise.all([bajarLiga(), bajarHoy(), delLink]).then(([d, h, a]) => {
+    // 🗂️ y el archivo se baja SIEMPRE (02/12/2026, «¿Qué quieres ver?»): de ahí salen «Lo último» y «Mejores rimas», los
+    // shorts de los eventos de la Liga de los últimos 30 días. Es un json chico de R2, uno por visita
+    Promise.all([bajarLiga(), bajarHoy(), bajarArchivo()]).then(([d, h, a]) => {
       if (!vivo) return;
       const hs = h || [];
-      const ya = hs.some(({ ev, xs }) => (xs || []).some((x, j) => 'ul-' + normN(ev).slice(0, 40) + '-' + (j + 1) === inicio));
+      setA(Array.isArray(a) ? a : []);
+      const ya = !/^ul-/.test(inicio) || hs.some(({ ev, xs }) => (xs || []).some((x, j) => 'ul-' + normN(ev).slice(0, 40) + '-' + (j + 1) === inicio));
       const x = ya ? null : (a || []).find((y) => 'ul-' + normN(y.ev).slice(0, 40) + '-' + y.k === inicio);
       if (x) {
         const xs = Array(Math.max(0, x.k - 1)).fill(null);
@@ -556,6 +561,36 @@ function useFeed(liga, inicio) {
   const X = useMemo(() => (D ? preparar(D, liga) : null), [D, liga]);
   // se espera a la Liga (es un archivo chico): si llegara después, el feed se reordenaría mientras lo miras
   const todos = useMemo(() => (X && listoL ? [...armarHoy(H || [], L), ...armar(X, D, L)] : []), [X, D, L, H, listoL]);
+  // 🎤 LAS MEJORES RIMAS DE LA LIGA (02/12/2026): los de hoy y los del archivo (30 días), una vez cada uno, del evento más
+  // nuevo al más viejo. Van aparte de `todos`: sumarlos ahí cambiaba el orden de «Para ti», que nadie pidió
+  const rimas = useMemo(() => {
+    if (!listoL) return [];
+    const porEv = new Map();
+    for (const y of A) {
+      if (!y || !y.ev || !(y.k > 0)) continue;
+      const xs = porEv.get(y.ev) || [];
+      xs[y.k - 1] = { url: y.url, portada: y.portada, vence: y.hasta, nombres: y.nombres, ronda: y.ronda, evento: y.evento, sv: y.sv, porque: [], dia: y.dia };
+      porEv.set(y.ev, xs);
+    }
+    const arch = [...porEv].map(([ev, xs]) => ({ ev, xs: Array.from(xs, (y) => y || null), arch: true }));
+    const ya = new Set();
+    const out = [];
+    for (const r of [...armarHoy(H || [], L), ...armarHoy(arch, L)]) if (!ya.has(r.vid)) { ya.add(r.vid); out.push(r); }
+    return out.sort((a, b) => (b.hoy ? 1 : 0) - (a.hoy ? 1 : 0) || String(b.dia || '').localeCompare(String(a.dia || '')));
+  }, [A, H, L, listoL]);
+  // 🏟️ DE QUÉ SERVIDOR ES CADA VIDEO: el de su evento (los de la Liga) o el del canal que lo subió (los canales de los
+  // socios, de /liga_shorts.json). La persona NO: un video de Red Bull Chile de alguien de FRZ no es un video de FRZ
+  const canalSv = useMemo(() => {
+    const m = new Map();
+    if (L) {
+      const csl = L.cs || [];
+      for (const s of Array.isArray(L.s) ? L.s : []) if (s && s[2] && csl[s[1]]) m.set(csl[s[1]], s[2]);
+      for (const [k, n] of Object.entries(L.svn || {})) if (n && !m.has(n)) m.set(n, k);
+    }
+    return m;
+  }, [L]);
+  const svDe = (x) => (x.propio ? x.sv || '' : canalSv.get(x.canal) || '');
+  const [sv, setSv] = useState('');
   // ⭐ a quién sigues: los de la Liga (`lg:sigo`, el de siempre) y los del global (en este navegador)
   const [sigo, setSigo] = useState(() => aQuienSigo());
   useEffect(() => {
@@ -609,10 +644,14 @@ function useFeed(liga, inicio) {
   }, []);
   const claveG = filtro === 'guardados' ? guardo.join(',') : filtro === 'siguiendo' ? sigo.join(',') : '';
   const lista = useMemo(() => {
-    const base = filtro === 'pro' ? todos.filter((r) => !dePlaza(r)) : filtro === 'plaza' ? todos.filter((r) => dePlaza(r) && !deLaLiga(r))
+    const base0 = filtro === 'pro' ? todos.filter((r) => !dePlaza(r)) : filtro === 'plaza' ? todos.filter((r) => dePlaza(r) && !deLaLiga(r))
       : filtro === 'liga' ? todos.filter(deLaLiga)
       : filtro === 'siguiendo' ? todos.filter((r) => r.gente.some(loSigo))
-      : filtro === 'guardados' ? todos.filter((r) => guardo.includes(r.vid)) : todos;
+      : filtro === 'guardados' ? todos.filter((r) => guardo.includes(r.vid))
+      : filtro === 'rimas' ? rimas
+      // con un servidor elegido, «Para ti» suma sus rimas: son de ese servidor y si no, quedaban afuera
+      : sv ? todos.concat(rimas.filter((r) => !todos.some((t) => t.vid === r.vid))) : todos;
+    const base = sv ? base0.filter((r) => svDe(r) === sv) : base0;
     // 👤 sólo esa persona: todos sus shorts (los vistos al final, por `ordenar`). Sin shorts suyos, el feed queda como está
     if (persona) {
       const suyos = todos.filter((r) => r.gente.some((g) => idDe(g) === persona.id));
@@ -629,7 +668,8 @@ function useFeed(liga, inicio) {
     }
     const primero = traer || inicio;
     const sinVer = filtro === 'guardados' ? base : base.filter((r) => !v0.has(r.vid) || r.vid === primero);
-    const o = ordenar(sinVer, vistos0.current, menos, notas);
+    // «Lo último» / «Mejores rimas»: en el orden de los días, no en el de «Para ti»
+    const o = filtro === 'rimas' ? sinVer.slice() : ordenar(sinVer, vistos0.current, menos, notas);
     // 🎬 los de la Liga de HOY, primero en «Para ti» y en «La Liga» (los no vistos; los vistos quedan donde caen)
     if (filtro === 'todo' || filtro === 'liga') {
       const vistosH = new Set(vistos0.current);
@@ -642,7 +682,7 @@ function useFeed(liga, inicio) {
     return o;
     // `menos` cambia el orden sólo al cambiar de filtro: marcar «no me interesa» no te mueve el reel que estás viendo
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [todos, filtro, inicio, claveG, notas ? 1 : 0, vistosVer, persona, traer]);
+  }, [todos, filtro, inicio, claveG, notas ? 1 : 0, vistosVer, persona, traer, sv, rimas]);
   const [i, setI] = useState(0);
   const [cargados, setCargados] = useState(VER);
   const [fin, setFin] = useState(false);
@@ -653,7 +693,7 @@ function useFeed(liga, inicio) {
     pend.current = null;
     const j = id ? lista.findIndex((r) => r.gente.some((g) => idDe(g) === id)) : -1;
     setI(Math.max(0, j)); setFin(false); setCargados(VER);
-  }, [filtro, persona]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [filtro, persona, sv]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (i >= cargados - 2 && cargados < lista.length) setCargados((c) => Math.min(lista.length, c + MAS));
   }, [i, cargados, lista.length]);
@@ -693,13 +733,14 @@ function useFeed(liga, inicio) {
       const suyos = todosClips.filter((c) => c.gente.some((g) => idDe(g) === persona.id));
       return suyos.filter((c) => !v0.has(c.vid)).concat(suyos.filter((c) => v0.has(c.vid)));
     }
+    const delSv = sv ? todosClips.filter((c) => svDe(c) === sv) : todosClips;
     if (modoClips === 'vistos') {
       const pos = new Map(vistos0.current.map((v, j) => [v, j]));
-      return todosClips.filter((c) => pos.has(c.vid)).sort((a, b) => pos.get(b.vid) - pos.get(a.vid));
+      return delSv.filter((c) => pos.has(c.vid)).sort((a, b) => pos.get(b.vid) - pos.get(a.vid));
     }
     const v0 = new Set(vistos0.current);
-    return todosClips.filter((c) => (c.seg > corte) === largos && !v0.has(c.vid));
-  }, [todosClips, modoClips, corte, vistosVer, persona]); // eslint-disable-line react-hooks/exhaustive-deps
+    return delSv.filter((c) => (c.seg > corte) === largos && !v0.has(c.vid));
+  }, [todosClips, modoClips, corte, vistosVer, persona, sv]); // eslint-disable-line react-hooks/exhaustive-deps
   const hayLargos = todosClips.some((c) => c.seg > corte);
   const hayVistosC = todosClips.some((c) => vistos0.current.includes(c.vid));
   const [clip, setClip] = useState(null);
@@ -746,6 +787,46 @@ function useFeed(liga, inicio) {
     pend.current = id;
     setFiltro('todo');
   };
+  // 🧭 «¿QUÉ QUIERES VER?» (02/12/2026, Dlx: «categorizar mucho más… por servidor, por tipo, por jugador, lo último»).
+  // Cuántos hay de cada cosa (lo que no tiene nada no se ofrece) y qué hace elegir cada una
+  const cuentas = useMemo(() => {
+    const porSv = {};
+    const suma = (x) => { const s = svDe(x); if (s) porSv[s] = (porSv[s] || 0) + 1; };
+    const ya = new Set();
+    for (const r of todos.concat(rimas)) if (!ya.has(r.vid)) { ya.add(r.vid); suma(r); }
+    todosClips.forEach(suma);
+    return {
+      shorts: todos.length, rimas: rimas.length,
+      cortos: todosClips.filter((c) => c.seg <= corte).length, largos: todosClips.filter((c) => c.seg > corte).length,
+      liga: todos.filter(deLaLiga).length, pro: todos.filter((r) => !dePlaza(r)).length, plaza: todos.filter((r) => dePlaza(r) && !deLaLiga(r)).length,
+      svs: Object.keys(porSv).sort((a, b) => porSv[b] - porSv[a]).map((s) => [s, porSv[s]]),
+    };
+  }, [todos, rimas, todosClips, corte, canalSv]); // eslint-disable-line react-hooks/exhaustive-deps
+  const elegir = {
+    // un filtro del feed: sin servidor, sin persona y en vertical
+    filtro: (k) => { quieto.current = false; setClip(null); setPersona(null); setSv(''); setFiltro(k); },
+    // un servidor: sus shorts (y sus rimas) en el feed y sus videos en la lista. Otra vez, lo saca
+    sv: (s) => {
+      quieto.current = false; setClip(null); setPersona(null); setSv((x) => (x === s ? '' : s));
+      if (filtro !== 'todo' && filtro !== 'rimas') setFiltro('todo');
+      // si ese servidor no tiene videos cortos, la lista abre en los largos (si no, quedaba vacía y sin el botón para cambiar)
+      const suyos = todosClips.filter((c) => svDe(c) === s);
+      if (suyos.length && !suyos.some((c) => c.seg <= corte)) setModoClips('largos');
+      else if (suyos.length && modoClips === 'largos' && !suyos.some((c) => c.seg > corte)) setModoClips('cortos');
+    },
+    // un tipo: los shorts, las rimas, o el primer video de esa duración (corre en el centro, como al tocarlo en la lista)
+    tipo: (t) => {
+      quieto.current = false;
+      setPersona(null);
+      if (t === 'shorts') { setClip(null); if (filtro === 'rimas') setFiltro('todo'); return; }
+      if (t === 'rimas') { setClip(null); setFiltro('rimas'); return; }
+      setModoClips(t);
+      const v0 = new Set(vistos0.current);
+      const xs = todosClips.filter((c) => (c.seg > corte) === (t === 'largos') && (!sv || svDe(c) === sv));
+      const c = xs.find((y) => !v0.has(y.vid)) || xs[0];
+      if (c) { setFin(false); setDir(1); setClip(c); }
+    },
+  };
   const conmuta = (xs, set, k, v) => { const nx = xs.includes(v) ? xs.filter((x) => x !== v) : [...xs, v]; set(nx); ls.set(k, nx); return nx; };
   const hayLiga = todos.some(deLaLiga);
   const filtros = FILTROS.filter(([k]) => (k !== 'liga' || hayLiga) && (k !== 'guardados' || guardo.length || filtro === 'guardados')
@@ -755,6 +836,7 @@ function useFeed(liga, inicio) {
     liga, filtros, loSigo, seguir, todos, irA, dir,
     // 🎞️ los horizontales: la lista, el que corre (`clip`) y lo que se ve ahora (`ahora`: el horizontal o el short)
     clips, clip, ahora: clip || cur, modoClips, setModoClips, hayLargos, hayVistosC, yaVisto, todosClips, irVid,
+    sv, cuentas, elegir, corte,
     persona, verPersona: (g) => { quieto.current = false; setClip(null); setPersona((p) => (p && p.id === idDe(g) ? null : { id: idDe(g), n: nombre(g) })); },
     todaLaGente: () => setPersona(null),
     verClip: (c) => { quieto.current = false; setFin(false); setDir(1); setClip(c); },
@@ -826,15 +908,98 @@ function Voto({ r, clase = '' }) {
 
 // lo que dice cada filtro cuando no tiene nada
 const VACIO = { siguiendo: 'Todavía no sigues a nadie con videos', guardados: 'Todavía no guardaste ningún video', liga: 'Todavía no hay videos de la Liga',
-  todo: 'Ya viste todos los videos', vistos: 'Todavía no viste ningún video' };
+  todo: 'Ya viste todos los videos', vistos: 'Todavía no viste ningún video', rimas: 'Ya viste lo último de la Liga' };
 const VACIO_P = {
   todo: 'Llegan más cada lunes. Los que viste están en «Vistos».',
   vistos: 'Un video pasa a «Vistos» cuando lo miras 3 segundos.',
   siguiendo: 'Toca la cara de alguien en un video y «Seguir»: sus videos salen acá.',
   guardados: 'Toca el marcador en un video y lo encuentras acá.',
   liga: 'Salen de los canales de YouTube de los servidores socios.',
+  rimas: 'Las mejores rimas salen después de cada evento grabado de la Liga.',
 };
 const FILTROS = [['todo', 'Para ti'], ['siguiendo', 'Siguiendo'], ['liga', 'La Liga'], ['pro', 'Pros'], ['plaza', 'Under'], ['guardados', 'Guardados'], ['vistos', 'Vistos']];
+
+/** 🧭 lo que se está viendo, en palabras: «Para ti», «Batallas enteras · FRZ», «Sólo Mecha» */
+function etiquetaDe(F) {
+  const t = F.persona ? 'Sólo ' + F.persona.n : F.clip ? (F.clip.seg > F.corte ? 'Batallas enteras' : 'Clips')
+    : F.filtro === 'rimas' ? 'Lo último' : (FILTROS.find((f) => f[0] === F.filtro) || FILTROS[0])[1];
+  return t + (F.sv && !F.persona ? ' · ' + siglaDe(F.sv) : '');
+}
+
+/**
+ * 🧭 «¿QUÉ QUIERES VER?» (02/12/2026, Dlx: «categoriza mucho más: por servidor, por tipo —batallas, mejores rimas, shorts—,
+ * por jugador, lo último»). Todo sale de lo que la página ya baja: los shorts (del Ranking global y de los socios), las
+ * rimas de los eventos de la Liga (hoy y el archivo de 30 días) y los videos horizontales con su duración. Cada grupo es una
+ * pregunta y cada opción dice cuántos hay; lo que no tiene nada no se ofrece. En la compu se abre desde la franja de arriba;
+ * en el celular, desde «Qué ver». Elegir algo cierra el panel y lo pone a correr
+ */
+function QueVer({ F, cerrar, caras = 9 }) {
+  const C = F.cuentas;
+  // las caras justas para una fila en la compu (9) o dos de cuatro en el celular (8): una sola abajo quedaba suelta
+  const { rec } = useGente(F, 0, caras);
+  const listo = (fn) => () => { fn(); if (cerrar) cerrar(); };
+  const tipo = F.persona ? '' : F.clip ? (F.clip.seg > F.corte ? 'largos' : 'cortos') : F.filtro === 'rimas' ? 'rimas' : 'shorts';
+  const op = (k, on, t, n, sub, fn, pre) => (
+    <button key={k} type="button" className={'rls-qv-op' + (on ? ' on' : '')} aria-pressed={on} onClick={listo(fn)}>
+      {pre || null}<span className="rls-qv-tx"><b>{t}</b>{sub ? <small>{sub}</small> : null}</span>{n ? <em>{n}</em> : null}
+    </button>
+  );
+  const escenas = F.filtros.filter(([k]) => k === 'liga' || k === 'pro' || k === 'plaza');
+  const feed = F.filtros.filter(([k]) => k !== 'liga' && k !== 'pro' && k !== 'plaza');
+  const libre = !F.persona && !F.clip;
+  const tipos = [['shorts', 'Shorts', 'En vertical, uno tras otro', C.shorts], ['rimas', 'Mejores rimas', 'De los eventos de la Liga', C.rimas],
+    ['cortos', 'Clips', 'Videos de hasta 5 minutos', C.cortos], ['largos', 'Batallas enteras', 'De más de 5 minutos', C.largos]].filter((x) => x[3]);
+  return (
+    <div className="rls-qv">
+      <section className="rls-qv-g">
+        <h3>Para empezar</h3>
+        <div className="rls-qv-ops">
+          {/* «Lo último» es de toda la Liga: saca el servidor elegido (en «Por tipo», «Mejores rimas» lo deja) */}
+          {C.rimas ? op('nuevo', libre && F.filtro === 'rimas' && !F.sv, 'Lo último', 0, 'Lo más nuevo de la Liga', () => F.elegir.filtro('rimas')) : null}
+          {feed.map(([k, n]) => op(k, libre && F.filtro === k && !F.sv, n, 0, null, () => F.elegir.filtro(k)))}
+        </div>
+      </section>
+      {tipos.length > 1 ? (
+        <section className="rls-qv-g">
+          <h3>Por tipo</h3>
+          <div className="rls-qv-ops">{tipos.map(([k, n, sub, c]) => op('t' + k, tipo === k, n, c, sub, () => F.elegir.tipo(k)))}</div>
+        </section>
+      ) : null}
+      {escenas.length > 1 ? (
+        <section className="rls-qv-g">
+          <h3>Por escena</h3>
+          <div className="rls-qv-ops">{escenas.map(([k, n]) => op(k, libre && F.filtro === k, n, C[k], k === 'liga' ? 'La Liga y sus socios' : k === 'pro' ? 'FMS, Red Bull, World Cup' : 'Plazas y torneos', () => F.elegir.filtro(k)))}</div>
+        </section>
+      ) : null}
+      {C.svs.length ? (
+        <section className="rls-qv-g">
+          <h3>Por servidor</h3>
+          <div className="rls-qv-ops sv">
+            {C.svs.map(([sv, n]) => op('s' + sv, F.sv === sv, siglaDe(sv), n, null, () => F.elegir.sv(sv),
+              <img className="rls-qv-logo" alt="" src={F.liga && F.liga.logo ? F.liga.logo(sv) : ''} loading="lazy" />))}
+          </div>
+        </section>
+      ) : null}
+      {rec.length ? (
+        <section className="rls-qv-g">
+          <h3>Por rapero</h3>
+          <div className="rls-qv-ops gente">
+            {rec.map((x) => {
+              const on = !!F.persona && F.persona.id === idDe(x.g);
+              return (
+                <button key={idDe(x.g)} type="button" className={'rls-qv-cara' + (on ? ' on' : '')} aria-pressed={on}
+                  aria-label={'Sólo ' + nombre(x.g) + ', ' + x.n + (x.n === 1 ? ' video' : ' videos')} onClick={listo(() => F.verPersona(x.g))}>
+                  <Cara liga={F.liga} g={x.g} cls="rls-cara" /><span>{nombre(x.g)}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="rls-qv-nota">¿Buscas a otro? Escribe su nombre en el buscador.</p>
+        </section>
+      ) : null}
+    </div>
+  );
+}
 
 async function compartir(r, setCopiado) {
   const url = linkDe(r.vid);
@@ -949,13 +1114,14 @@ function useEntrada(ref, k, dir, px) {
 }
 
 // ═══════════════════════════════ EL CELULAR (la E) ═══════════════════════════════
-function HojaBusca({ F, cerrar }) {
+function HojaBusca({ F, cerrar, auto = true }) {
   const [q, setQ] = useState('');
+  // 🧭 sin nada escrito, debajo del buscador va «¿Qué quieres ver?» (02/12/2026)
   return (
     <div className="rls-bv cel">
-      <b className="rls-hoja-t">Buscar videos</b>
-      <CajaBusca q={q} setQ={setQ} auto />
-      <Resultados F={F} q={q} alTocar={cerrar} />
+      <b className="rls-hoja-t">¿Qué quieres ver?</b>
+      <CajaBusca q={q} setQ={setQ} auto={auto} />
+      {q.trim() ? <Resultados F={F} q={q} alTocar={cerrar} /> : <QueVer F={F} cerrar={cerrar} caras={8} />}
     </div>
   );
 }
@@ -1061,7 +1227,7 @@ function ReelsCel({ F }) {
           <span className="tag">VIDEOS</span>
           <b>{VACIO[F.filtro] || 'Todavía no hay reels'}</b>
           <p>{VACIO_P[F.filtro] || 'Llegan más cada lunes.'}</p>
-          <button type="button" className="rls-bt prim" onClick={() => F.setFiltro(F.filtro === 'todo' ? 'vistos' : 'todo')}>{F.filtro === 'todo' ? 'Ver los vistos' : 'Ver Para ti'}</button>
+          <button type="button" className="rls-bt prim" onClick={() => F.elegir.filtro(F.filtro === 'todo' && !F.sv ? 'vistos' : 'todo')}>{F.filtro === 'todo' && !F.sv ? 'Ver los vistos' : 'Ver Para ti'}</button>
         </div>
       </div>
     );
@@ -1069,7 +1235,7 @@ function ReelsCel({ F }) {
   // 📐 EL VIDEO LO MÁS GRANDE QUE ENTRE (8.16, ver `geometria()`): el mismo rectángulo para el reproductor y para su póster,
   // así que pausar no mueve nada; lo demás se alinea a sus bordes
   const G = geometria(medida.w, medida.h);
-  const filtroN = (FILTROS.find((f) => f[0] === F.filtro) || FILTROS[0])[1];
+  const filtroN = etiquetaDe(F);
   const batalla = batallaDe(r);
   const verBatalla = () => {
     pausarMenu();
@@ -1138,8 +1304,9 @@ function ReelsCel({ F }) {
             ) : (
               <button type="button" className="rls-filtro" aria-haspopup="dialog" onClick={() => { pausarMenu(); setHoja('filtros'); }}>{filtroN}<Ico n="abajo" t={18} /></button>
             )}
-            <button type="button" className="rls-ib rls-lupa" aria-label="Buscar videos" aria-haspopup="dialog" onClick={() => { pausarMenu(); setHoja('buscar'); }}><Ico n="buscar" /></button>
-            {yt.mudo ? <button type="button" className="rls-sonido" onClick={() => yt.sonido(true)}><Ico n="mudo" t={18} />{medida.w < 400 && F.clips.length ? 'Sonido' : 'Toca para el sonido'}</button>
+            {/* 🧭 «Qué ver» (02/12/2026): era una lupa sola; abre el buscador con «¿Qué quieres ver?» debajo */}
+            <button type="button" className="rls-qv-cel" aria-label={'¿Qué quieres ver? Ahora: ' + filtroN} aria-haspopup="dialog" onClick={() => { pausarMenu(); setHoja('buscar'); }}><Ico n="buscar" t={18} /><span>Qué ver</span></button>
+            {yt.mudo ? <button type="button" className="rls-sonido" onClick={() => yt.sonido(true)}><Ico n="mudo" t={18} />{medida.w < 520 && F.clips.length ? 'Sonido' : 'Toca para el sonido'}</button>
               : <button type="button" className="rls-ib" aria-label="Silenciar" onClick={() => yt.sonido(false)}><Ico n="sonido" /></button>}
           </div>
           {c ? null : (
@@ -1206,16 +1373,10 @@ function ReelsCel({ F }) {
       {hoja ? (
         <div className="rls-velo" onClick={(e) => { if (e.target === e.currentTarget) setHoja(''); }}>
           <div className="rls-hoja" role="dialog" aria-modal="true"
-            aria-label={hoja === 'ficha' ? 'La ficha' : hoja === 'voto' ? '¿Quién ganó?' : hoja === 'filtros' ? 'Qué ver' : hoja === 'buscar' ? 'Buscar videos' : 'Más opciones'}>
+            aria-label={hoja === 'ficha' ? 'La ficha' : hoja === 'voto' ? '¿Quién ganó?' : hoja === 'filtros' || hoja === 'buscar' ? '¿Qué quieres ver?' : 'Más opciones'}>
             <span className="rls-asa" aria-hidden="true" />
             {hoja === 'buscar' ? <HojaBusca F={F} cerrar={() => setHoja('')} /> : hoja === 'voto' ? <Voto r={r} clase="cel" /> : hoja === 'filtros' ? (
-              <>
-                <b className="rls-hoja-t">Qué ver</b>
-                {F.filtros.map(([k, n]) => (
-                  <button key={k} type="button" className={'rls-op' + (F.filtro === k ? ' ok' : '')} aria-pressed={F.filtro === k}
-                    onClick={() => { F.setFiltro(k); setHoja(''); }}>{F.filtro === k ? <Ico n="listo" t={20} /> : <span className="rls-op-h" />}{n}</button>
-                ))}
-              </>
+              <HojaBusca F={F} cerrar={() => setHoja('')} auto={false} />
             ) : hoja === 'ficha' ? (
               <>
                 {r.t ? <p className="rls-hoja-p">{r.t}</p> : null}
@@ -1468,6 +1629,23 @@ function ColVideos({ F, ancho }) {
 
 function ReelsPc({ F }) {
   const [modo, setModo] = useState('menu');
+  // 🧭 «¿Qué quieres ver?», abierto o no; se cierra con Esc o tocando afuera
+  // (`false` cerrado; abierto, el alto de la franja: el panel va justo debajo)
+  const [qv, setQv] = useState(false);
+  const qvRef = useRef(null);
+  const cabRef = useRef(null);
+  useEffect(() => {
+    if (qv === false) return undefined;
+    const k = (e) => { if (e.key === 'Escape') setQv(false); };
+    const fuera = (e) => {
+      const el = qvRef.current;
+      const t = e.composedPath ? e.composedPath() : [];
+      if (el && !t.includes(el) && !t.some((n) => n && n.classList && n.classList.contains('rls-qv-b'))) setQv(false);
+    };
+    window.addEventListener('keydown', k);
+    window.addEventListener('pointerdown', fuera);
+    return () => { window.removeEventListener('keydown', k); window.removeEventListener('pointerdown', fuera); };
+  }, [qv !== false]); // eslint-disable-line react-hooks/exhaustive-deps
   const [copiado, setCopiado] = useState(false);
   const [aviso, setAviso] = useState(null);
   const cambiando = useRef(false);
@@ -1565,7 +1743,7 @@ function ReelsPc({ F }) {
   // 🎨 LA FRANJA, EN UNA SOLA FILA (8.16): la etiqueta y el título a la izquierda, los filtros a la derecha. Con el título de
   // 42 px, su bajada y las pestañas abajo se comía ~270 px del primer pliegue, que ahora son del video
   const cab = (
-    <div className="escena rls-esc">
+    <div className="escena rls-esc" ref={cabRef}>
       <div className="rls-esc-in">
         <div className="rls-esc-tx">
           <span className="tag">VIDEOS{F.temp ? ' · ' + F.temp : ''}</span>
@@ -1579,23 +1757,29 @@ function ReelsPc({ F }) {
               <button type="button" aria-pressed={esClip} className={esClip ? 'on' : ''} onClick={() => { if (!esClip) F.verClip(F.clips[0]); }}>Videos</button>
             </div>
           ) : null}
+          <button type="button" className={'rls-qv-b' + (qv !== false ? ' on' : '')} aria-expanded={qv !== false} aria-haspopup="dialog"
+            onClick={() => setQv(qv !== false ? false : ((cabRef.current && cabRef.current.offsetTop + cabRef.current.offsetHeight) || 68))}>
+            <b>¿Qué quieres ver?</b><span>{etiquetaDe(F)}</span><Ico n="abajo" t={16} /></button>
           <div className="rls-chips" role="group" aria-label="Qué ver">
-            {fs.map(([k, n]) => <button key={k} type="button" aria-pressed={F.filtro === k} className={F.filtro === k ? 'on' : ''} onClick={() => F.setFiltro(k)}>{n}</button>)}
+            {fs.map(([k, n]) => <button key={k} type="button" aria-pressed={F.filtro === k && !F.sv} className={F.filtro === k && !F.sv ? 'on' : ''} onClick={() => F.elegir.filtro(k)}>{n}</button>)}
           </div>
         </div>
       </div>
     </div>
   );
+  const panelQv = qv !== false ? (
+    <div className="rls-qv-pop" ref={qvRef} role="dialog" aria-label="¿Qué quieres ver?" style={{ top: qv }}><QueVer F={F} cerrar={() => setQv(false)} /></div>
+  ) : null;
   const estilo = { '--rls-alto': M.alto + 'px' };
   const grilla = M.cols ? { gridTemplateColumns: M.cols } : undefined;
   if (!r) {
     return (
-      <section className="rls-pc">{cab}
+      <section className="rls-pc">{cab}{panelQv}
         <div className="rls-pc-teatro" ref={teatro} style={estilo}>
           <div className="rls-pc-in"><div className="rls-pc-cuerpo vacio">
             {medida.gente ? <ColVideos F={F} ancho={320} /> : null}
             <div className="rls-vacio"><b>{VACIO[F.filtro] || 'Todavía no hay reels'}</b><p>{VACIO_P[F.filtro] || 'Llegan más cada lunes.'}</p>
-              <button type="button" className="rls-btc" onClick={() => F.setFiltro(F.filtro === 'todo' ? 'vistos' : 'todo')}>{F.filtro === 'todo' ? 'Ver los vistos' : 'Ver Para ti'}</button></div>
+              <button type="button" className="rls-btc" onClick={() => F.elegir.filtro(F.filtro === 'todo' && !F.sv ? 'vistos' : 'todo')}>{F.filtro === 'todo' && !F.sv ? 'Ver los vistos' : 'Ver Para ti'}</button></div>
           </div></div>
         </div>
       </section>
@@ -1619,7 +1803,7 @@ function ReelsPc({ F }) {
   // video, y adentro del panel cada cosa tiene su lugar fijo: pasar de reel no mueve ninguna caja
   return (
     <section className="rls-pc">
-      {cab}
+      {cab}{panelQv}
       <div className="rls-pc-teatro" ref={teatro} style={estilo}>
         <div className="rls-pc-luz" aria-hidden="true">{esClip ? <img key={r.vid} className="rls-luz" alt="" src={'https://i.ytimg.com/vi/' + r.vid + '/mqdefault.jpg'} /> : <Poster key={r.vid} vid={r.vid} cls="rls-luz" />}</div>
         <div className="rls-pc-in">

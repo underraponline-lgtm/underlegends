@@ -25,7 +25,7 @@ import { usarCss } from './css.js';
 import { pedirLigas } from './ligas_datos.js';
 import { ConMarco } from './marcos.jsx';
 import { usePases } from './pase.js';
-import { NombreT } from './puesto.js';
+import { ConEfecto, NombreT, usePuesto } from './puesto.js';
 
 // 🎨 su CSS, con su pedazo (web/src/css/tarjetas.css)
 usarCss('tarjetas', CSS_PAGINA);
@@ -167,9 +167,12 @@ function faltaDe(c, { cs, nv, nivel, pide = [] }) {
 // «SIN CARTA» encima de cartas que sí existen. Sin fila, la de R2 directo; si tampoco está, recién ahí «SIN CARTA»
 function TuCarta({ liga, k, cual, cls, nombre }) {
   const [mal, setMal] = useState(false);
+  const P = usePuesto(k);
   if (liga.T[k]) return <Carta liga={liga} k={k} cual={cual} cls={cls} abre={false} />;
   if (mal) return <SinCarta liga={liga} k={k} nombre={nombre || k} cc="" cls={cls} />;
-  return <img className={cls} alt={'Tu carta ' + cual} src={liga.d.r2 + '/' + encodeURIComponent(k) + '/' + cual + '.webp'} loading="lazy" onError={() => setMal(true)} />;
+  // 🃏 con su efecto de la Tienda (02/12/2026, Dlx: «en todos lados donde se muestra una carta, que salgan sus efectos y texturas»): como `Carta`, la capa encima de la imagen
+  const src = liga.d.r2 + '/' + encodeURIComponent(k) + '/' + cual + '.webp';
+  return <ConEfecto P={P} src={src} cual={cual}><img className={cls} alt={'Tu carta ' + cual} src={src} loading="lazy" onError={() => setMal(true)} /></ConEfecto>;
 }
 
 // 🏟️ LAS CARTAS DE LIGA (/api/ligas, `cartas` de 05_Liga/ciclo.py: `{clave: [[liga, versión, OVR de liga, puesto], …]}`,

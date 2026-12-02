@@ -192,7 +192,8 @@ function Momentos({ liga, k, f, p, D, esYo, ligas, ir }) {
           + (titSv ? ' · ' + titSv + (titSv === 1 ? ' título' : ' títulos') : '') : esYo ? 'Tu casa en la Liga' : 'Su casa en la Liga'}</small></> }];
     if ((f.c || []).includes('servidor')) {
       ss.push({ id: 'mom:' + k + ':sv-carta', tag: tuSu + ' CARTA DE ' + sg, esc: f.sv, beat: 'trap', cta: 'Ver la carta', ir: { carta: k, cual: 'servidor' },
-        cuerpo: <><img className="st-carta" alt="" src={liga.cartaUrl(k, 'servidor')} /></> });
+        // 🃏 con su efecto de la Tienda (02/12/2026, Dlx: «en todos lados donde se muestra una carta, que salgan sus efectos y texturas»)
+        cuerpo: <><CartaFx k={k} className="st-carta" src={liga.cartaUrl(k, 'servidor')} /></> });
     }
     xs.push(['sv', 'Mi servidor', img(liga.logo(f.sv), sg), '', sv.color || '#29B298', 'logo', abrirH('sv', ss, () => { location.hash = '#/sv/' + sg; })]);
   }
@@ -665,7 +666,7 @@ function EventosV({ liga, k, f, p, D, esYo, extra, fr, setFr }) {
     if (caza) tags.push('cazó a ' + sinB(caza.a));
     if (z.gano.length >= 3) tags.push(z.gano.length + ' duelos ganados');
     let im;
-    if (n5 === 'c' && cp) im = <><span className="pv-np-ic">{SVG.corona}</span><img className="pv-np-card" alt="" src={liga.cartaUrl(k, cp)} loading="lazy" /></>;
+    if (n5 === 'c' && cp) im = <><span className="pv-np-ic">{SVG.corona}</span><CartaFx k={k} className="pv-np-card" src={liga.cartaUrl(k, cp)} loading="lazy" /></>;
     else if (n5 === 's') im = <><span className="pv-np-ic">{SVG.copa('#C9CDD2')}</span><span className="pv-np-vs"><Cara liga={liga} k={k} nombre={f.n} cls="cara pv-cara" /><em>VS</em>{z.cayo ? <CaraN liga={liga} n={z.cayo} /> : null}</span></>;
     else if (n5 === 't') im = <><span className="pv-np-ic">{SVG.copa('#C8702A')}</span><span className="pv-np-pila"><Cara liga={liga} k={k} nombre={f.n} cls="cara pv-cara" />{z.gano.slice(-3).map((n, i) => <CaraN key={i} liga={liga} n={n} />)}</span></>;
     else if (n5 === 'q') im = <span className="pv-np-ronda"><b>{CORTO[x.pu] || 'R32'}</b>{z.cayo ? <span><CaraN liga={liga} n={z.cayo} />cayó con {sinB(z.cayo)}</span> : <span>{x.gente} raperos</span>}</span>;

@@ -637,7 +637,10 @@ const DIV_ELO_T2 = {
 };
 export const subDe = (liga, id) => (id === 'divisiones' && liga && liga.d.div && liga.d.div.m === 'elo'
   ? { ...SUBS.divisiones, ...(liga.d.div.et ? DIV_ELO_T2 : DIV_ELO) } : SUBS[id]);
-export const RANKINGS = ['temporada', 'divisiones', 'global', 'competitivo', 'servidores', 'duelos', 'podios', 'rachas', 'eventos', 'paises', 'crews', 'ascensos', 'mw', 'misiones'];
+// 🎯 SIN «MISIONES» (02/12/2026, Dlx: «quita Misiones del ranking, va a cambiar mucho»): fuera de las pestañas, de las
+// flechas y del menú de arriba (arriba.jsx). `SUBS.misiones` queda para que un link viejo (`#/misiones`, el Pase, «Por qué
+// estás ahí») siga abriendo las de la semana en vez de caer en la Temporada sin avisar
+export const RANKINGS = ['temporada', 'divisiones', 'global', 'competitivo', 'servidores', 'duelos', 'podios', 'rachas', 'eventos', 'paises', 'crews', 'ascensos', 'mw'];
 
 function req(L, id) {
   const q = (L.d.requisitos || []).find((x) => x.id === id);
@@ -1084,6 +1087,8 @@ function Detalle({ x, cfg, f, perf }) {
     return (
       <div className="rk-det-in">
         <div className="rk-det-l">
+          {/* ⬆️ el link, ARRIBA (02/12/2026, Dlx: «la opción "Ver su perfil" tiene que estar arriba, no abajo») */}
+          <div className="rk-det-acc rk-det-arriba"><a className="btn negro chico" href={href}>Ver {cfg.grupo === 'pais' ? nombrePais(f.cc) : limpio(f.crew)}</a></div>
           {cats ? <Versus x={x} a={mia} b={f} cats={cats} lados={lados} /> : null}
           <span className="rk-det-t">SU GENTE{gente.length ? ' · ' + gente.length : ''}</span>
           {gente.length ? (
@@ -1094,7 +1099,6 @@ function Detalle({ x, cfg, f, perf }) {
               ))}
             </ol>
           ) : <p className="rk-det-c">Nadie con puesto todavía.</p>}
-          <div className="rk-det-acc"><a className="btn negro chico" href={href}>Ver {cfg.grupo === 'pais' ? nombrePais(f.cc) : limpio(f.crew)}</a></div>
         </div>
       </div>
     );
@@ -1126,6 +1130,9 @@ function Detalle({ x, cfg, f, perf }) {
     <div className="rk-det-in">
       {cual ? <div className="rk-det-carta"><Carta liga={liga} k={f.k} cual={cual} cls="rk-det-ci" /></div> : null}
       <div className="rk-det-l">
+        {/* ⬆️ «Ver su perfil», ARRIBA (02/12/2026, Dlx: «tiene que estar arriba, no abajo»): abajo había que pasar sus
+            números, la comparación, las semanas y sus eventos para encontrarlo */}
+        <div className="rk-det-acc rk-det-arriba"><a className="btn negro chico" href={'#/r/' + encodeURIComponent(f.k)}>Ver su perfil</a></div>
         <dl className="rk-det-n">
           {nums.det(t, c).filter(Boolean).map(([dt, dd]) => <div key={dt}><dt>{dt}</dt><dd>{dd}</dd></div>)}
         </dl>
@@ -1153,10 +1160,7 @@ function Detalle({ x, cfg, f, perf }) {
             ))}
           </ol>
         )}
-        <div className="rk-det-acc">
-          <a className="btn negro chico" href={'#/r/' + encodeURIComponent(f.k)}>Ver su perfil</a>
-          {evs && evs.length > 5 ? <span className="rk-det-mas">y {evs.length - 5} eventos más en su perfil</span> : null}
-        </div>
+        {evs && evs.length > 5 ? <div className="rk-det-acc"><a className="rk-det-mas" href={'#/r/' + encodeURIComponent(f.k)}>y {evs.length - 5} eventos más en su perfil</a></div> : null}
       </div>
     </div>
   );
@@ -1626,31 +1630,31 @@ export function Ranking({ liga, sub: subRuta, ver: abre = '', dc, raiz }) {
                   la franja y el costado del título quedaba vacío; vuelve como antes, sin caja (`.con-podio` en rka.css) */}
               {top.length ? <div className="rka-pod-cab"><Podio liga={liga} cfg={cfg} top={top} sem={sub === 'temporada' ? sem : null} /></div> : null}
               <Franja items={franja} />
-              {/* sin `rk-igual` desde que el podio subió al lado del título: la pelea sola, estirada al alto de la columna de al lado, quedaba una caja vacía */}
-              <div className="rka-dos">
-                <div className="rka-izq">
-                  {sub === 'temporada' && pel ? (
-                    <Pelea liga={liga} p={pel} va={'#' + numero(cfg, pel.a) + ' · ' + num(pel.a.pts) + ' pts'} vb={'#' + numero(cfg, pel.b) + ' · ' + num(pel.b.pts) + ' pts'}
-                      pie={pel.d ? <>Separados por <b>{pel.d} de OVR</b>.</> : <>Los dos con <b>{pel.a.ovr} de OVR</b>; los separan <b>{num(pel.d2)} pts</b>.</>} />
-                  ) : null}
+              {/* 🧱 LAS CAJAS EN UNA FILA A LO ANCHO (02/12/2026, Dlx: «debajo de la pelea más cerrada hay un espacio muy vacío»
+                  y, del Competitivo, «otra vez un espacio gigante vacío»). Eran dos columnas —la de la izquierda con la pelea
+                  sola (o nada, en el Competitivo) y la de la derecha con tres cajas apiladas—, así que la izquierda quedaba
+                  vacía 400 px. Ahora cada caja es una columna de la misma fila, todas del mismo alto, y «Se movieron» de la
+                  Temporada baja a lo ancho en tres columnas (`Movidos cols`). En el celular, una debajo de la otra, como antes */}
+              <div className={'rka-fila' + (sub === 'temporada' ? ' rka-fila-t' : '')}>
+                {sub === 'temporada' && pel ? (
+                  <Pelea liga={liga} p={pel} va={'#' + numero(cfg, pel.a) + ' · ' + num(pel.a.pts) + ' pts'} vb={'#' + numero(cfg, pel.b) + ' · ' + num(pel.b.pts) + ' pts'}
+                    pie={pel.d ? <>Separados por <b>{pel.d} de OVR</b>.</> : <>Los dos con <b>{pel.a.ovr} de OVR</b>; los separan <b>{num(pel.d2)} pts</b>.</>} />
+                ) : null}
+                <div className="rka-caja rka-tu">
+                  <TuTira x={x} cfg={cfg} sub={sub} base={base} iYo={iYo} lugar={lugar} yo={yo} dc={dc} encontrarme={encontrarme} tira={tira} miraEst={miraEst} />
                 </div>
-                <div className="rka-rail">
-                  <div className="rka-caja rka-tu">
-                    <TuTira x={x} cfg={cfg} sub={sub} base={base} iYo={iYo} lugar={lugar} yo={yo} dc={dc} encontrarme={encontrarme} tira={tira} miraEst={miraEst} />
-                  </div>
-                  {sub === 'temporada' ? <Movidos liga={liga} base={base} yoK={x.yoK} /> : null}
-                  {sub === 'competitivo' ? <AUnPaso liga={liga} base={base} yoK={x.yoK} /> : null}
-                  {sub === 'podios' ? <MasPodios liga={liga} base={base} yoK={x.yoK} /> : null}
-                  {!['temporada', 'competitivo', 'podios'].includes(sub) && pel ? (
-                    <Pelea liga={liga} p={pel} vis={visDe} href={hrefDe} nombre={nombreDe} va={'#' + numero(cfg, pel.a) + ' · ' + valTxt(cfg.valor[0](pel.a))} vb={'#' + numero(cfg, pel.b) + ' · ' + valTxt(cfg.valor[0](pel.b))}
-                      pie={pel.d ? <>Separados por <b>{valTxt(pel.d)}</b>.</> : <><b>Empatados</b>: los ordena el desempate de este ranking.</>} />
-                  ) : null}
-                  {sub === 'competitivo' && pel ? (
-                    <Pelea liga={liga} p={pel} va={'#' + numero(cfg, pel.a) + ' · ' + coma(pel.a.sc, pel.d < 0.1 ? 2 : 1)} vb={'#' + numero(cfg, pel.b) + ' · ' + coma(pel.b.sc, pel.d < 0.1 ? 2 : 1)}
-                      pie={pel.d >= 0.005 ? <>Separados por <b>{coma(pel.d, pel.d < 0.1 ? 2 : 1)} de Score</b>: el próximo evento decide quién queda arriba.</> : <><b>Empatados</b> en el Score: el próximo evento los separa.</>} />
-                  ) : null}
-                </div>
+                {sub === 'competitivo' ? <AUnPaso liga={liga} base={base} yoK={x.yoK} /> : null}
+                {sub === 'podios' ? <MasPodios liga={liga} base={base} yoK={x.yoK} /> : null}
+                {!['temporada', 'competitivo', 'podios'].includes(sub) && pel ? (
+                  <Pelea liga={liga} p={pel} vis={visDe} href={hrefDe} nombre={nombreDe} va={'#' + numero(cfg, pel.a) + ' · ' + valTxt(cfg.valor[0](pel.a))} vb={'#' + numero(cfg, pel.b) + ' · ' + valTxt(cfg.valor[0](pel.b))}
+                    pie={pel.d ? <>Separados por <b>{valTxt(pel.d)}</b>.</> : <><b>Empatados</b>: los ordena el desempate de este ranking.</>} />
+                ) : null}
+                {sub === 'competitivo' && pel ? (
+                  <Pelea liga={liga} p={pel} va={'#' + numero(cfg, pel.a) + ' · ' + coma(pel.a.sc, pel.d < 0.1 ? 2 : 1)} vb={'#' + numero(cfg, pel.b) + ' · ' + coma(pel.b.sc, pel.d < 0.1 ? 2 : 1)}
+                    pie={pel.d >= 0.005 ? <>Separados por <b>{coma(pel.d, pel.d < 0.1 ? 2 : 1)} de Score</b>: el próximo evento decide quién queda arriba.</> : <><b>Empatados</b> en el Score: el próximo evento los separa.</>} />
+                ) : null}
               </div>
+              {sub === 'temporada' ? <Movidos liga={liga} base={base} yoK={x.yoK} cols={movil ? 1 : 3} /> : null}
               {/* la escalera de letras, a lo ancho: adentro de la columna del podio dejaba la de al lado vacía */}
               {sub === 'competitivo' ? <EscaleraLetras liga={liga} base={base} yoK={x.yoK} movil={movil} /> : null}
             </>

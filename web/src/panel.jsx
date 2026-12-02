@@ -15,13 +15,15 @@
 // ⚠️ SIN DEGRADÉS: cada panel lleva su color en un fondo teñido y un borde (la regla del remake), no en un degradé.
 // ⚠️ Los comentarios de los personajes de la Liga son BOTS y lo dicen (`bot`): Dlx, «Liga characters as bots yeah».
 import { RZ } from './tienda_rz.js';
+import { ropaInicio } from './ropa.js';
+import { Prenda } from './abajo.jsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { diaISO, hora, limpio, num, siglaDe, srcLogo, utc } from './liga.js';
 import { Bandera, Cara, Ico, accion, nombrePais, useCampana } from './piezas.jsx';
 import { CartaFx, FondoT, NombreT } from './puesto.js';
 import { fondoEn, useFondos } from './fondos.js';
 import { Escudo, escudoDe } from './escudo.jsx';
-import { avance, pasePost, usePase, usePases } from './pase.js';
+import { avance, pasePost, premioTexto, proximoEspecial, usePase, usePases } from './pase.js';
 import { cuantosNuevos } from './inv_nuevos.js';
 import { cobrarRacha } from './racha.js';
 import { dondeEstoy, enFrase, faltaTxt, nombreDe, useCompetencias } from './competencias_datos.js';
@@ -903,6 +905,60 @@ function Chip({ liga, x, elegida, onElegir }) {
   );
 }
 
+// 💬 LO QUE TE DICEN, DEBAJO DE TU CARTA (12/11/2026), Y CUANDO YA CONTESTASTE, UN CONSEJO (02/12/2026, Dlx: «una vez que
+// la persona lo contestó, que desaparezca o muestre otra cosa, un consejo»). El comentario de verdad se va solo cuando
+// contestas en su hilo (`comTuyo` ya no lo trae); el del personaje de la Liga no tiene hilo, así que se recuerda que tocaste
+// «Responder» en este navegador (`lg:pn-com-ya`, la clave de ESE mensaje: uno nuevo vuelve a salir). El consejo sale del
+// Pase, nunca escrito acá: la tarea de hoy que te falta, o una de la semana con su explicación
+const COM_YA = 'lg:pn-com-ya';
+const leerYa = () => { try { return localStorage.getItem(COM_YA) || ''; } catch (e) { return ''; } };
+function PnComentario({ liga, yo, comTuyo, contestado, ll, bot, fechaUlt, ronda, children }) {
+  const [ya, setYa] = useState(leerYa);
+  const P = usePase(!!yo);
+  const pub = usePases();
+  const clave = comTuyo ? 'c:' + comTuyo.id + ':' + comTuyo.c.t : ll ? 'b:' + (ll.n || ll.nombre || '') : '';
+  const marcar = () => { try { localStorage.setItem(COM_YA, clave); } catch (e) { /* sin guardar */ } setYa(clave); };
+  // el del personaje ya contestado, o ya contestaste lo que te dijeron de verdad (eso no llega acá: `comTuyo` lo saltea)
+  const consejo = !comTuyo && !!ll && (contestado || (!!clave && ya === clave) || ya.slice(0, 2) === 'c:');
+  if (consejo) {
+    const hoy = P && P.miembro && P.hoy ? (P.hoy.tareas || []).find((t) => t && !t.hecha) : null;
+    const sem = ((pub && pub.cfg && pub.cfg.semanales) || []).filter((x) => Array.isArray(x) && x[1] && x[2]);
+    const s = sem.length ? sem[Math.floor(Date.now() / 864e5) % sem.length] : null;
+    const tx = hoy ? [hoy.t, '+' + num(hoy.xp || 0) + ' XP en tu Pase si la haces hoy.'] : s ? [s[1], s[2]] : null;
+    return (
+      <div className="pn-com pnx-tip">
+        {tx ? (
+          <span className="pn-dice"><span className="pn-bot-av pnx-tip-av" aria-hidden="true"><Ico n="xp" t={16} /></span>
+            <b>Consejo<span className="pn-tag-bot">{hoy ? 'hoy' : 'esta semana'}</span></b>
+            <p><strong>{tx[0]}.</strong> {tx[1]}</p></span>
+        ) : <span className="pn-dice"><b>Ya contestaste</b><p>Cuando alguien te comente, aparece acá.</p></span>}
+        {tx ? <a className="pn-resp" href="#/pase">Ver el Pase</a> : null}
+        {children}
+      </div>
+    );
+  }
+  return (
+    <div className="pn-com">
+      {/* 💬 lo último que te comentaron en una publicación tuya (de verdad o simulado, con su etiqueta), y Responder te
+          lleva a ESA publicación con el hilo abierto (12/11/2026); sin ninguno, el personaje de la Liga de antes */}
+      {comTuyo ? (
+        <span className="pn-dice">{comTuyo.c.et === 'l' ? <span className="pn-bot-av" aria-hidden="true">{comTuyo.c.k.toUpperCase()}</span>
+          : <Cara liga={liga} k={comTuyo.c.k} nombre={comTuyo.c.n} cls="cara pn-bot-av" />}
+          <b>{limpio(comTuyo.c.n)}{comTuyo.c.et === 's' ? <span className="pn-tag-bot">simulado</span> : comTuyo.c.et === 'l' ? <span className="pn-tag-bot">Liga</span> : null}
+            <small>· {hace(comTuyo.c.t)}</small></b>
+          <p>{comTuyo.c.tx}</p></span>
+      ) : (
+        <span className="pn-dice"><span className="pn-bot-av" aria-hidden="true">{bot[1]}</span>
+          <b>{bot[0]}<span className="pn-tag-bot">bot</span><small>{fechaUlt ? '· ' + hace(fechaUlt) : ''}</small></b>
+          <p>{ll ? textoBot(ronda, limpio(ll.nombre)) : 'Todavía no competiste en la ' + (liga.temp || 'T1') + '. ¿Te anotas al próximo?'}</p></span>
+      )}
+      <a className="pn-resp" href={comTuyo ? '#/publicaciones/' + comTuyo.id : ll ? '#/publicaciones' : '#/eventos'}
+        onClick={comTuyo || ll ? marcar : undefined}>{comTuyo || ll ? 'Responder' : 'Ver eventos'}</a>
+      {children}
+    </div>
+  );
+}
+
 export function Vestuario({ liga, dc }) {
   const yo = liga.yo;
   const el = useElegidos();
@@ -972,14 +1028,20 @@ export function Vestuario({ liga, dc }) {
   const ronda = ult ? ult[1] : viejo ? viejo.r : '';
   const bot = BOTS[(ll ? String(ll.n).split('').reduce((s, ch) => s + ch.charCodeAt(0), 0) : 0) % BOTS.length];
   // 💬 el último comentario en una publicación tuya (las de los últimos días del muro)
+  // ✅ YA CONTESTADO, NO SE PIDE DE NUEVO (02/12/2026, Dlx: «una vez que la persona lo contestó, que desaparezca o muestre
+  // otra cosa, un consejo»). Contestado = en ese hilo hay un comentario tuyo DESPUÉS del suyo, o tocaste «Responder» en
+  // este mismo (`lg:pn-com-ya`, en este navegador: el del personaje de la Liga no tiene hilo donde mirarlo)
+  let contestado = false;
   const comTuyo = (() => {
     const ahoraMs = Date.now();
     let mejor = null;
     for (const it of liga.muro || []) {
       const ks = Array.isArray(it.ks) ? it.ks : [];
       if (!it.id || !ks.includes(yo.k)) continue;
-      const hs = delHilo(it, ahoraMs).filter((c) => c.k !== yo.k);
+      const todos = delHilo(it, ahoraMs);
+      const hs = todos.filter((c) => c.k !== yo.k);
       const c = hs[hs.length - 1];
+      if (c && todos.some((x) => x.k === yo.k && x.t > c.t)) { contestado = true; continue; }
       if (c && (!mejor || c.t > mejor.c.t)) mejor = { id: it.id, c };
     }
     return mejor;
@@ -1004,28 +1066,14 @@ export function Vestuario({ liga, dc }) {
           ) : nC ? <div className="pn-nav"><b>{noms[0]}</b></div> : <small className="pn-gris">Tus cartas salen con el nivel 1 del Pase</small>}
         </div>
         <div className="pn-der">{conCarta.slice(3).map((x) => <Chip key={x[0]} liga={liga} x={x} elegida={i} onElegir={setElegida} />)}</div>
-        <div className="pn-com">
-          {/* 💬 lo último que te comentaron en una publicación tuya (de verdad o simulado, con su etiqueta), y Responder te
-              lleva a ESA publicación con el hilo abierto (12/11/2026); sin ninguno, el personaje de la Liga de antes */}
-          {comTuyo ? (
-            <span className="pn-dice">{comTuyo.c.et === 'l' ? <span className="pn-bot-av" aria-hidden="true">{comTuyo.c.k.toUpperCase()}</span>
-              : <Cara liga={liga} k={comTuyo.c.k} nombre={comTuyo.c.n} cls="cara pn-bot-av" />}
-              <b>{limpio(comTuyo.c.n)}{comTuyo.c.et === 's' ? <span className="pn-tag-bot">simulado</span> : comTuyo.c.et === 'l' ? <span className="pn-tag-bot">Liga</span> : null}
-                <small>· {hace(comTuyo.c.t)}</small></b>
-              <p>{comTuyo.c.tx}</p></span>
-          ) : (
-            <span className="pn-dice"><span className="pn-bot-av" aria-hidden="true">{bot[1]}</span>
-              <b>{bot[0]}<span className="pn-tag-bot">bot</span><small>{fechaUlt ? '· ' + hace(fechaUlt) : ''}</small></b>
-              <p>{ll ? textoBot(ronda, limpio(ll.nombre)) : 'Todavía no competiste en la ' + (liga.temp || 'T1') + '. ¿Te anotas al próximo?'}</p></span>
-          )}
-          <a className="pn-resp" href={comTuyo ? '#/publicaciones/' + comTuyo.id : ll ? '#/publicaciones' : '#/eventos'}>{comTuyo || ll ? 'Responder' : 'Ver eventos'}</a>
+        <PnComentario liga={liga} yo={yo} comTuyo={comTuyo} contestado={contestado} ll={ll} bot={bot} fechaUlt={fechaUlt} ronda={ronda}>
           {ll && !ultArriba ? (
             <button type="button" className="pn-ult" onClick={() => (ll.n ? accion.llave(ll.n) : (location.hash = '#/r/' + encodeURIComponent(yo.k)))}>
               <span className="pn-cal"><i>{fechaCon(new Date(fechaUlt), { weekday: 'short' }).replace('.', '')}</i><b>{fechaCon(new Date(fechaUlt), { day: 'numeric' })}</b></span>
               <span className="pn-ult-t"><em>Tu último evento · {ronda}</em><strong>{limpio(ll.nombre)}</strong></span><small>Ver el evento ›</small>
             </button>
           ) : null}
-        </div>
+        </PnComentario>
         <nav className="pn-acc" aria-label="Lo tuyo">
           <button type="button" onClick={() => est.current && est.current.showModal()}><Ico n="ranking" t={22} /><b>Estadísticas</b><small>Tus números</small></button>
           <a href="#/inventario"><Ico n="tarjetas" t={22} /><b>Inventario</b><small>Tus TAGs</small>
@@ -1314,7 +1362,9 @@ export function PnCrew({ liga }) {
       {fondo}
       <h4>Crew</h4>
       <span className="pn-q">Sin crew</span><small>Súmate a una o arma la tuya</small>
-      <ul className="pn-cr-l">{todas.slice(0, 3).map((c) => { const t = tierDe(c); return (
+      {/* 📋 cinco y no tres (02/12/2026): la Tienda de al lado creció con sus artículos y su ropa, y con tres quedaba un hueco
+          en el medio de este cuadro. En el celular (una fila que se desliza) siguen siendo tres: `.pn-cr-l li:nth-child(n+4)` */}
+      <ul className="pn-cr-l">{todas.slice(0, 5).map((c) => { const t = tierDe(c); return (
         <li key={c.crew}>{logo(c, 'pn-cr-mini')}<b>{limpio(c.crew)}</b>{t ? <em style={{ color: t[1] }}>{t[0]}</em> : null}</li>); })}</ul>
     </a>
   );
@@ -1328,8 +1378,10 @@ export function PnMisiones({ liga, chica = false }) {
   const mio = yo ? Object.keys(M.prog || {}).find((raw) => liga.esDe(raw, yo.k)) : null;
   const hechas = mio ? lista.filter((x, i) => ((M.prog[mio] || [])[i] || 0) >= x.m).length : 0;
   const mw = liga.d.mw || {};
+  // 🎯 UN SOLO «SE BUSCA» Y EL RESTO, LAS MISIONES (02/12/2026, Dlx: «en vez de 3 fotos de Se busca, 1 y lo demás misiones»).
+  // Sin misiones esta semana, los tres carteles de antes: sin dato no hay pieza, y el cuadro no queda a medias
   const sueltos = (mw.b || []).filter((b) => b.e !== 'cazado' && b.e !== 'escondio' && !(yo && b.k === yo.k))
-    .sort((a, b) => (Number(b.v) || 0) - (Number(a.v) || 0)).slice(0, 3);
+    .sort((a, b) => (Number(b.v) || 0) - (Number(a.v) || 0)).slice(0, lista.length ? 1 : 3);
   const nSueltos = (mw.b || []).filter((b) => b.e !== 'cazado' && b.e !== 'escondio').length;
   const teBuscan = !!(yo && liga.buscado(yo.k));
   const dlg = useRef(null);
@@ -1376,7 +1428,23 @@ export function PnMisiones({ liga, chica = false }) {
       <div className="pn-mi-cab"><h4>Misiones</h4>{M.bono ? <span className="pn-bono">+{num(M.bono)} de bono</span> : null}</div>
       <span className="pn-mi-sub">{lista.length ? <span className="pn-sellos" aria-label={hechas + ' de ' + lista.length}>{lista.map((x, i) => <i key={x.id} className={i < hechas ? 'si' : ''} />)}</span> : null}
         <small>{teBuscan ? 'Te buscan a ti · ' : ''}{nSueltos} {nSueltos === 1 ? 'sigue suelto' : 'siguen sueltos'}</small></span>
-      {sueltos.length ? <span className="pn-carteles">{sueltos.map((b) => (
+      {lista.length ? (
+        <span className={'pnx-mi' + (sueltos.length ? '' : ' sin-cartel')}>
+          {sueltos.map((b) => (
+            <span key={b.k} className="pn-cartel"><em>SE BUSCA</em><Cara liga={liga} k={b.k} nombre={b.n} cls="pn-cartel-c" /><b>{limpio(b.n)}</b><span>{num(Number(b.v) || 0)}</span></span>
+          ))}
+          <span className="pnx-mi-l">{lista.slice(0, 3).map((x, i) => {
+            const v = Math.min(x.m, prog[i] || 0);
+            return (
+              <span key={x.id} className={'pnx-mi-f' + (v >= x.m ? ' hecha' : '')}>
+                <b title={x.t}>{x.t}</b>
+                <small>{v >= x.m ? '✓ hecha' : v + '/' + x.m}<em>+{num(x.p)}</em></small>
+                <i aria-hidden="true"><u style={{ width: Math.round((100 * v) / Math.max(1, x.m)) + '%' }} /></i>
+              </span>
+            );
+          })}{lista.length > 3 ? <small className="pnx-mi-mas">y {lista.length - 3} más</small> : null}</span>
+        </span>
+      ) : sueltos.length ? <span className="pn-carteles">{sueltos.map((b) => (
         <span key={b.k} className="pn-cartel"><em>SE BUSCA</em><Cara liga={liga} k={b.k} nombre={b.n} cls="pn-cartel-c" /><b>{limpio(b.n)}</b><span>{num(Number(b.v) || 0)}</span></span>
       ))}</span> : null}
     </a>
@@ -1384,7 +1452,9 @@ export function PnMisiones({ liga, chica = false }) {
   );
 }
 
-// ── 🎟️ EL PASE, decorativo: tu nivel en un hexágono, la pista y lo que viene después del último ─────────────────────
+// ── 🎟️ EL PASE: tu nivel en un hexágono, cuánto te falta y LO QUE VIENE DETRÁS (02/12/2026, Dlx: «el bloque del Pase se ve
+// vacío»). Los premios de los próximos niveles salen de la cuenta pública del Pase (`cfg.premios` de /avisos/pases, la que
+// ya baja la página) o de tu Pase; nada se escribe acá. Sin cuenta, desde el nivel 1: lo que abre el primero
 export function PnPase({ dc, chico = false }) {
   const P = usePase(!!dc);
   // ⚠️ `avance()` es null en el último nivel (no hay siguiente): con el 30 completo decía «para los miembros de DRA» (Dlx)
@@ -1396,14 +1466,32 @@ export function PnPase({ dc, chico = false }) {
   const nivel = a ? P.nivel || 0 : 0;
   const tramos = 10;
   const llenos = Math.round((nivel / niveles) * tramos);
+  const premios = (P && Array.isArray(P.premios) && P.premios.length ? P.premios : (pub && pub.cfg && pub.cfg.premios)) || [];
+  // los dos niveles que siguen y el próximo que da algo más que Puntos, sin repetir
+  const sig = premios.filter((p) => Array.isArray(p) && p[0] > nivel).slice(0, 2);
+  const esp = proximoEspecial(premios, sig.length ? sig[sig.length - 1][0] : nivel);
+  const viene = esp && !sig.some((p) => p[0] === esp[0]) ? sig.concat([esp]) : sig;
+  // 📝 y la tarea de hoy que te falta, con su XP (sólo con tu Pase: es lo que te acerca al próximo)
+  const tarea = mio ? ((P.hoy && P.hoy.tareas) || []).find((t) => t && !t.hecha) || null : null;
   return (
-    <a className={'pn-cu pn-pa' + (chico ? ' chico' : '')} href="#/pase">
+    <a className={'pn-cu pn-pa' + (chico ? ' chico' : '') + (viene.length ? ' pnx-pa' : '')} href="#/pase">
       <h4>Pase rapero</h4>
       <span className="pn-nv"><span className="pn-hex">{a ? nivel : niveles}</span>
         <span><b>{a ? 'Nivel ' + nivel + ' de ' + niveles : niveles + ' niveles'}</b>
           <small>{a ? (a.falta ? 'te faltan ' + num(a.falta) + ' XP para el ' + (nivel + 1) : '¡lo completaste!') : dc && P && P.listo ? 'para los miembros de DRA' : 'Tareas que dan premios'}</small></span></span>
       {a && a.de ? <span className="pn-xp" aria-label={num(a.lleva) + ' de ' + num(a.de) + ' XP'}><i><u style={{ width: Math.round((100 * a.lleva) / a.de) + '%' }} /></i><small>{num(a.lleva)} / {num(a.de)} XP</small></span>
         : mio ? <span className="pn-xp lleno"><i><u style={{ width: '100%' }} /></i><small>Pase completo</small></span> : null}
+      {viene.length ? (
+        <span className="pnx-viene">
+          <em className="pnx-et">{a ? 'Lo que abres después' : 'Lo que abres al competir'}</em>
+          {viene.map((p) => (
+            <span key={p[0]} className={'pnx-viene-f' + (p[2] ? ' esp' : '')}>
+              <i>Nv {p[0]}</i><b>{p[2] ? premioTexto(p) : '+' + num(p[1]) + ' Puntos de Tienda'}</b>
+            </span>
+          ))}
+        </span>
+      ) : null}
+      {tarea ? <span className="pnx-tarea"><Ico n="xp" t={14} /><small>Hoy: {tarea.t}</small><strong>+{num(tarea.xp || 0)} XP</strong></span> : null}
       <span className="pn-pista" aria-hidden="true">{Array.from({ length: tramos }, (_, j) => <i key={j} className={(j < llenos ? 'si' : '') + ((j + 1) % 5 === 0 ? ' hito' : '')} />)}</span>
       <span className="pn-cola"><Ico n="premio" t={20} /><small>Del {niveles} en adelante, un Dragón Drop cada 3.000 XP y más Puntos</small></span>
     </a>
@@ -1415,88 +1503,149 @@ export function PnPase({ dc, chico = false }) {
 // cuenta (sin cuenta el cuadro es el de siempre: el Inicio es la página más vista y no vale un pedido al objeto por visita), y
 // guardada 10 minutos en la pestaña. Devuelve lo del objeto si abre (`cat`, `yo`), o null
 const TN_CLAVE = 'lg:tienda-nueva';
-function useTiendaNuevaChica(dc) {
+// 🛍️ sin cuenta, el catálogo de todos (`anon`), UNA VEZ POR DÍA en este navegador: la vitrina rota a la medianoche y es un
+// pedido al objeto, así que el Inicio no lo repite en cada visita (02/12/2026)
+const TN_ANON = 'lg:tienda-ini';
+const recorte = (j) => ({ vitrina: j.cat.vitrina, piezas: j.cat.piezas, precios: j.cat.precios, gratis: j.cat.gratis || {}, navidad: j.cat.navidad || null });
+function useTiendaNuevaChica(dc, activo = true) {
   const [S, setS] = useState(() => {
-    try { const g = JSON.parse(sessionStorage.getItem(TN_CLAVE) || 'null'); return g && Date.now() - g.t < 600000 && g.id === (dc && dc.id) ? g.S : null; } catch (e) { return null; }
+    try {
+      if (dc) { const g = JSON.parse(sessionStorage.getItem(TN_CLAVE) || 'null'); return g && Date.now() - g.t < 600000 && g.id === dc.id ? g.S : null; }
+      const g = JSON.parse(localStorage.getItem(TN_ANON) || 'null');
+      return g && g.dia === diaISO(new Date()) && g.S ? g.S : null;
+    } catch (e) { return null; }
   });
   useEffect(() => {
-    if (!dc || S || typeof window.conCuenta !== 'function') return undefined;
+    if (!activo || S) return undefined;
     let vivo = true;
+    if (!dc) {
+      fetch('/api/avisos/tienda', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"anon":1}' })
+        .then((r) => (r.ok ? r.json() : null)).then((j) => {
+          const ok = j && j.ok && j.abierta && j.cat && j.cat.piezas ? { cat: recorte(j), yo: null } : false;
+          try { if (ok) localStorage.setItem(TN_ANON, JSON.stringify({ dia: diaISO(new Date()), S: ok })); } catch (e) { /* sin guardar */ }
+          if (vivo) setS(ok);
+        }).catch(() => { if (vivo) setS(false); });
+      return () => { vivo = false; };
+    }
+    if (typeof window.conCuenta !== 'function') return undefined;
     window.conCuenta('/api/avisos/tienda', {}).then((j) => {
-      const ok = j && j.ok && (j.abierta || j.ensayo) && j.yo && j.cat ? { cat: { vitrina: j.cat.vitrina, piezas: j.cat.piezas, precios: j.cat.precios }, yo: { regalos: j.yo.regalos || [] } } : false;
+      const y = j && j.yo;
+      const ok = j && j.ok && (j.abierta || j.ensayo) && y && j.cat
+        ? { cat: recorte(j), yo: { regalos: y.regalos || [], inv: Array.isArray(y.inv) ? y.inv : [], puesto: y.puesto || {}, prem: !!y.prem } } : false;
       try { sessionStorage.setItem(TN_CLAVE, JSON.stringify({ t: Date.now(), id: dc.id, S: ok })); } catch (e) { /* sin guardar */ }
       if (vivo) setS(ok);
     }).catch(() => { if (vivo) setS(false); });
     return () => { vivo = false; };
-  }, [dc && dc.id]); // eslint-disable-line react-hooks/exhaustive-deps
-  return S || null;
+  }, [dc && dc.id, activo]); // eslint-disable-line react-hooks/exhaustive-deps
+  return activo ? S || null : null;
+}
+
+// 🛒 TRES ARTÍCULOS DE VERDAD PARA QUIEN MIRA (02/12/2026, Dlx: «la caja de la Tienda está muy vacía… cosas que le puedan
+// interesar»). Del catálogo vivo, nunca escritos acá: lo que es nuevo hoy (la vitrina), lo que te alcanza con tus Puntos y
+// lo de la misma ranura que ya usas; sin lo que ya tienes, lo de Premium si no lo eres, lo que todavía no se vende ni lo de
+// Navidad fuera de su ventana. Uno por ranura mientras se pueda, así no salen tres aros
+const RANURA_N = { aro: 'Aro', deco: 'Deco', nom: 'Nombre', carta: 'Carta', perfil: 'Perfil', serv: 'Nombre', fp: 'Fondo', fv: 'Fondo', fe: 'Fondo', fd: 'Fondo', ff: 'Fondo', fr: 'Fondo' };
+const RANURA_G = { aro: '◯', deco: '✦', nom: 'Aa', carta: '▭', perfil: '▣', serv: 'Aa' };
+export function paraTi(cat, yo, saldo, ahora = Date.now(), n = 3) {
+  const P = (cat && cat.piezas) || {};
+  const pr = (cat && cat.precios) || [];
+  const tengo = new Set((yo && yo.inv) || []);
+  const usa = new Set(Object.keys((yo && yo.puesto) || {}));
+  const nav = cat && cat.navidad;
+  const enNav = !!(nav && ahora >= nav.desde && ahora < nav.hasta);
+  const vit = (cat && cat.vitrina && cat.vitrina.ids) || [];
+  const precio = (id) => { const g = ((cat && cat.gratis) || {})[id]; return g && ahora >= g.desde && ahora < g.hasta ? 0 : Number(pr[P[id].r]) || 0; };
+  const xs = [];
+  for (const id of Object.keys(P)) {
+    const p = P[id], t = (p && p.t) || [];
+    if (!p || !RANURA_N[p.c] || tengo.has(id) || t.includes('pronto') || t.includes('num') || t.includes('inc')
+      || (t.includes('prem') && !(yo && yo.prem)) || (t.includes('nav') && !enNav)) continue;
+    const $ = precio(id), v = vit.includes(id), alc = saldo != null && saldo >= $, mia = usa.has(p.c);
+    xs.push({ id, p, $, v, alc, mia, s: (v ? 4 : 0) + (alc ? 2 : 0) + (mia ? 1 : 0) - (v ? vit.indexOf(id) / 100 : 0) });
+  }
+  // a igual puntaje: lo que te alcanza, de lo más caro a lo más barato (lo mejor que puedes comprar); si no, lo más barato
+  xs.sort((a, b) => b.s - a.s || (a.alc && b.alc ? b.$ - a.$ : a.$ - b.$));
+  const out = [], rs = new Set();
+  for (const x of xs) { if (out.length < n && !rs.has(RANURA_N[x.p.c])) { out.push(x); rs.add(RANURA_N[x.p.c]); } }
+  for (const x of xs) { if (out.length < n && !out.includes(x)) out.push(x); }
+  return out;
+}
+function RopaIni({ liga }) {
+  const xs = ropaInicio(liga && liga.svs);
+  if (!xs.length) return null;
+  return (
+    <span className="pnx-ropa">
+      {xs.map((x) => {
+        const cuerpo = <><span className="pnx-ropa-img">{x.foto ? <img alt="" src={x.foto} loading="lazy" decoding="async" /> : <Prenda {...x.prenda} />}</span>
+          <b>{x.n}</b><small className={x.real ? 'si' : ''}>{x.et}</small></>;
+        // la que se vende de verdad lleva a donde se compra (su Discord); las otras son parte de la caja, que va a la Tienda
+        return x.href ? <span key={x.k} className="pnx-ropa-c" role="link" tabIndex={0} title={'Comprar en su Discord'}
+          onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(x.href, '_blank', 'noopener'); }}
+          onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); window.open(x.href, '_blank', 'noopener'); } }}>{cuerpo}</span>
+          : <span key={x.k} className="pnx-ropa-c">{cuerpo}</span>;
+      })}
+    </span>
+  );
 }
 export function PnTienda({ saldo, dc, cuadro = false, liga = null }) {
   const valor = typeof W.valorCabezas === 'function' ? W.valorCabezas() || {} : {};
   const tope = Object.values(valor).reduce((m, v) => Math.max(m, Number(v) || 0), 0);
   const mios = useMios(dc);
-  // 🛍️ la Tienda nueva, si está abierta para quien mira (o es el dueño, el ensayo): la misma pregunta que tienda2.jsx
-  const nueva = useTiendaNuevaChica(dc);
-  // 🔁 cuadrada, en el lugar de Eventos (12/11/2026, Dlx: «intercambiar tienda x eventos»)
-  // 🪟 «EL ESCAPARATE» (17/11/2026, Dlx a la maqueta https://claude.ai/artifact/WsyPQxba5yfKmPhcCL1xEC: «Tienda A»): una sola
-  // cosa grande con su luz girando —hoy la cabeza más cara; con la Tienda nueva, la pieza de la vitrina con el color de su
-  // rareza— y debajo dos líneas: lo que más se compra con su precio y si te alcanza, o el Dragón Drop del día y tus regalos
-  if (cuadro && nueva) {
-    const c = nueva.cat, id = (c.vitrina && c.vitrina.ids || [])[0], p = id ? c.piezas[id] : null;
-    const rz = p ? RZ[p.r] || RZ[0] : null;
-    const regalos = (nueva.yo && nueva.yo.regalos || []).length;
-    return (
-      <a className="pn-cu pn-ti2 pn-ti3" href="#/tienda">
-        <div className="pn-ti2-cab"><h4>Tienda</h4>
-          {saldo != null ? <span className="pn-ti2-bill"><i aria-hidden="true">$</i><b>{num(saldo)}</b></span> : null}</div>
-        {p ? (
-          <span className="pn-ti3-f" style={{ '--r': rz[1] }}>
-            <span className="pn-ti3-luz" aria-hidden="true"><i /><em>✦</em></span>
-            <span className="pn-ti3-t"><em>La vitrina de la semana</em><b>{limpio(p.n)}</b><small>{rz[0]} · {num((c.precios || {})[p.r] || 0)}</small></span>
-          </span>
-        ) : null}
-        <span className="pn-ti3-l">
-          <span><i>🎁 Tu Dragón Drop del día</i><strong>gratis</strong></span>
-          {regalos ? <span className="si"><i>{regalos === 1 ? 'Un regalo para ti' : regalos + ' regalos para ti'}</i><strong>Ver</strong></span> : null}
-        </span>
-        <small className="pn-ti2-ir">Ver la vitrina ›</small>
-      </a>
-    );
-  }
+  // 🛍️ el catálogo vivo: con cuenta, la misma pregunta que tienda2.jsx; sin cuenta, el de todos una vez por día
+  const nueva = useTiendaNuevaChica(dc, cuadro);
   if (cuadro) {
-    // 🛍️ COMO UNA TIENDA DE VERDAD (12/11/2026, Dlx: «creo que tienda… puede ser mejor»): la cabeza más cara con su cara
-    // (lo que más se mira), y lo que se vende hoy con su precio y si te alcanza (los mismos que `Catalogo` de tienda2.jsx)
-    const T = liga.d.tienda || {};
+    // 🪟 LA CAJA LLENA (02/12/2026, Dlx: «muy vacía»): tres artículos de verdad para ti y tres de la ropa (ropa.js). Sin
+    // catálogo (no llegó), lo de antes: la cabeza más cara y lo que siempre se vende, con su precio y si te alcanza
+    const items = nueva ? paraTi(nueva.cat, nueva.yo, saldo) : [];
+    const regalos = ((nueva && nueva.yo && nueva.yo.regalos) || []).length;
+    const T = (liga && liga.d.tienda) || {};
     const caraK = Object.keys(valor).reduce((m, k) => (!m || (Number(valor[k]) || 0) > (Number(valor[m]) || 0) ? k : m), '');
-    const fc = caraK ? liga.fila(caraK) : null;
-    const tieneCrew = !!(liga.yo && liga.crewDe(liga.yo));
-    // dos líneas y no tres: el escaparate se lleva el lugar (la tercera era fundar tu crew, que sigue en la Tienda)
-    const items = [
+    const fc = caraK && liga ? liga.fila(caraK) : null;
+    const tieneCrew = !!(liga && liga.yo && liga.crewDe(liga.yo));
+    const viejos = [
       ['mira', 'Precio por cabeza', Number(T.min) || 500, true],
       tieneCrew ? ['novedades', '+1 semana de tu promo', 2500, false] : ['crews', 'Fundar tu crew', 2500, false],
     ];
     return (
-      <a className="pn-cu pn-ti2 pn-ti3" href="#/tienda">
+      <a className="pn-cu pn-ti2 pn-ti3 pnx-ti" href="#/tienda">
         <div className="pn-ti2-cab"><h4>Tienda</h4>
           {saldo != null ? <span className="pn-ti2-bill"><i aria-hidden="true">$</i><b>{num(saldo)}</b></span> : null}</div>
-        {tope ? (
-          <span className="pn-ti3-f" style={{ '--r': 'var(--oro)' }}>
-            <span className="pn-ti3-luz con-cara" aria-hidden="true"><i /><Cara liga={liga} k={fc ? fc.k : ''} nombre={fc ? fc.n : caraK} cls="cara pn-ti2-c" /></span>
-            <span className="pn-ti3-t"><em>La cabeza más cara</em><b>{fc ? <NombreT k={fc.k} n={limpio(fc.n)} /> : limpio(caraK)}</b><small>{num(tope)} si lo cazas</small></span>
+        {items.length ? (
+          <span className="pnx-art">
+            <em className="pnx-et">{nueva.yo ? 'Para ti' : 'Nuevo hoy en la vitrina'}</em>
+            {items.map((x) => {
+              const rz = RZ[x.p.r] || RZ[0];
+              return (
+                <span key={x.id} className={'pnx-art-f' + (x.alc ? ' si' : '')} style={{ '--r': rz[1] }}>
+                  <i className="pnx-art-g" aria-hidden="true">{RANURA_G[x.p.c] || '▦'}</i>
+                  <span className="pnx-art-t"><small>{RANURA_N[x.p.c]}{x.v && nueva.yo ? ' · nuevo hoy' : ''}</small><b>{limpio(x.p.n)}</b></span>
+                  <strong>{x.$ ? num(x.$) : 'Gratis'}{saldo != null ? <u aria-label={x.alc ? 'te alcanza' : 'no te alcanza'}>{x.alc ? '✓' : ''}</u> : null}</strong>
+                </span>
+              );
+            })}
           </span>
-        ) : null}
-        <span className="pn-ti2-l">
-          {/* 💲 sin saldo no hay píldora ni marca (revisión 22/11/2026, G1#14 y G6#22): «$ —» y «desde 500 –» se leían como un dato
-              roto, y el «–» era el «no te alcanza» de alguien sin saldo. Con saldo, el precio apagado ya dice que no alcanza */}
-          {items.map(([ic, t, p, desde]) => {
-            const ok = saldo != null && saldo >= p;
-            return (
-              <span key={t} className={ok ? 'si' : ''}><Ico n={ic} t={16} /><i>{t}</i>
-                <strong>{desde ? 'desde ' : ''}{num(p)}</strong>{saldo != null ? <u aria-label={ok ? 'te alcanza' : 'no te alcanza'}>{ok ? '✓' : ''}</u> : null}</span>
-            );
-          })}
-        </span>
-        <small className="pn-ti2-ir">{mios && mios.marcos != null ? num(mios.marcos) + ' marcos · ' : ''}Ir a la Tienda ›</small>
+        ) : (
+          <>
+            {tope ? (
+              <span className="pn-ti3-f" style={{ '--r': 'var(--oro)' }}>
+                <span className="pn-ti3-luz con-cara" aria-hidden="true"><i /><Cara liga={liga} k={fc ? fc.k : ''} nombre={fc ? fc.n : caraK} cls="cara pn-ti2-c" /></span>
+                <span className="pn-ti3-t"><em>La cabeza más cara</em><b>{fc ? <NombreT k={fc.k} n={limpio(fc.n)} /> : limpio(caraK)}</b><small>{num(tope)} si lo cazas</small></span>
+              </span>
+            ) : null}
+            <span className="pn-ti2-l">
+              {viejos.map(([ic, t, p, desde]) => {
+                const ok = saldo != null && saldo >= p;
+                return (
+                  <span key={t} className={ok ? 'si' : ''}><Ico n={ic} t={16} /><i>{t}</i>
+                    <strong>{desde ? 'desde ' : ''}{num(p)}</strong>{saldo != null ? <u aria-label={ok ? 'te alcanza' : 'no te alcanza'}>{ok ? '✓' : ''}</u> : null}</span>
+                );
+              })}
+            </span>
+          </>
+        )}
+        <em className="pnx-et">La ropa de la Liga</em>
+        <RopaIni liga={liga} />
+        <small className="pn-ti2-ir">{regalos ? (regalos === 1 ? '🎁 Un regalo para ti · ' : '🎁 ' + regalos + ' regalos para ti · ') : mios && mios.marcos != null ? num(mios.marcos) + ' marcos · ' : ''}Ir a la Tienda ›</small>
       </a>
     );
   }

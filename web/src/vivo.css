@@ -19,7 +19,7 @@
    Socios quedaba a 1,08:1—. El Ranking ya lo tenía en rka.css (sólo carga ahí); esto cubre Socios, los servidores, los países y
    el Inicio. Va en la CAPA y no en `.ta-nom`, porque un efecto puede ser texto recortado de su fondo; y en línea, no
    `inline-block`, así la elipsis de las filas sigue andando. Sobre negro la placa no se ve: queda como en Noche */
-.clara .ta-raiz.nom-tienda{padding:0 5px;border-radius:3px;background:#030304;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* ⬛→✍️ 02/12/2026: la placa negra se fue (Dlx: «nombres en negro»); el contorno de 1 px de puesto.js hace el mismo trabajo */
 /* ⬛ entre una página que termina en negro y el pie negro no va el blanco del margen (Dlx, 16/11/2026, con la captura del
    Merchandising: «espacios raros»). `.sec.negra+.pie.negra` ya lo hacía, pero las páginas van adentro de `.pg-entra` y el pie
    no es su hermano: quedaba una franja blanca de 26 px */
@@ -7814,6 +7814,107 @@ a.qn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
   .amv-mas{display:none}
 }
 @media (min-width:601px){.amv-c.amv-oculta{display:none}}
+/* 🎧 UNA LLAMADA SOLA, GRANDE; DOS O TRES, PARTES IGUALES (02/12/2026, Dlx: «se ve un bloque y el resto del espacio vacío»).
+   `auto-fill` dejaba lugares vacíos a la derecha; con una sola, la fila entera con el color de su servidor de fondo (en
+   línea, `--amv-c`: nunca escrito acá), el logo, el nombre y los números grandes, y una trama de ecualizador */
+.amv-sv{font:800 11px/1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--amv-c,var(--verde));
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:601px){
+  .amv-l.pocas{grid-template-columns:repeat(var(--amv-n,2),minmax(0,1fr))}
+  .amv-l.pocas.n3{--amv-n:3}
+  .amv-l.pocas .amv-c{min-height:80px;padding:12px 14px 12px 14px;gap:14px}
+  .amv-l.pocas .amv-c>img{width:52px;height:52px}
+  .amv-l.pocas .amv-tx b{font-size:18px}
+  .amv-l.uno{grid-template-columns:minmax(0,1fr)}
+  .amv-l.uno .amv-c{position:relative;overflow:hidden;isolation:isolate;min-height:112px;padding:16px 22px 16px 20px;gap:20px;border-left-width:8px;
+    background:linear-gradient(90deg,color-mix(in srgb,var(--amv-c,#29B298) 24%,#0B0C0E),#0B0C0E 62%)}
+  .amv-l.uno .amv-c::after{content:"";position:absolute;z-index:-1;right:150px;top:18%;bottom:18%;width:min(34%,360px);pointer-events:none;
+    background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--amv-c,#29B298) 55%,transparent) 0 3px,transparent 3px 10px);
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 30% 70%,transparent);
+    mask-image:linear-gradient(180deg,transparent,#000 30% 70%,transparent);opacity:.35}
+  .amv-l.uno .amv-c>img{width:76px;height:76px;border-radius:6px}
+  .amv-l.uno .amv-tx{gap:7px}
+  .amv-l.uno .amv-sv{font-size:14px}
+  .amv-l.uno .amv-tx b{font-size:28px;line-height:1.05;font-stretch:110%}
+  .amv-l.uno .amv-tx small{font-size:15px;gap:0 10px}
+  .amv-l.uno .amv-tx small em{font-size:16px}
+  .amv-l.uno .amv-b{min-height:54px;padding:0 32px;font-size:21px;box-shadow:5px 5px 0 #030304}
+}
+
+/* 🛍️ LA CAJA DE LA TIENDA, LLENA (02/12/2026, panel.jsx `PnTienda`): tres artículos de verdad (el color es el de su rareza,
+   `RZ` de tienda_rz.js, en línea) y tres de la ropa (ropa.js) */
+.pnx-ti{gap:7px}
+.pnx-et{font:800 10px/1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:#4FE0C1}
+.pnx-art{display:grid;gap:5px}
+.pnx-art-f{--r:#9AA4B2;display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:8px;padding:3px 8px 3px 3px;
+  background:#000;border:1.5px solid var(--borde2);border-left:3px solid var(--r)}
+.pnx-art-g{width:26px;height:26px;display:grid;place-items:center;border-radius:3px;background:color-mix(in srgb,var(--r) 22%,#101114);color:var(--r);
+  font:900 13px/1 Archivo,sans-serif;font-style:normal}
+.pnx-art-t{display:grid;gap:2px;min-width:0}
+.pnx-art-t small{font:700 10px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--r)}
+.pnx-art-t b{font:800 13px/1.1 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pnx-art-f strong{display:inline-flex;align-items:center;gap:4px;font:900 13px/1 Archivo,sans-serif;color:var(--gris2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pnx-art-f.si strong{color:#4FE0C1}
+.pnx-art-f strong u{text-decoration:none;font-size:12px}
+.pnx-ropa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pnx-ropa-c{display:grid;gap:3px;justify-items:center;align-content:start;text-align:center;min-width:0;padding:4px 4px 5px;background:#000;border:1.5px solid var(--borde2)}
+.pnx-ropa-c[role=link]{cursor:pointer;border-color:#1d5a4e}
+.pnx-ropa-img{width:100%;max-width:58px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;background:radial-gradient(closest-side,#3a3c42,#0B0C0E)}
+.pnx-ropa-img img,.pnx-ropa-img svg{width:100%;height:100%;object-fit:contain;display:block}
+.pnx-ropa-c b{font:800 11px/1.1 Archivo,sans-serif;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pnx-ropa-c small{font:700 11px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--gris2)}
+.pnx-ropa-c small.si{color:#4FE0C1}
+
+/* 🎟️ EL PASE CON LO QUE VIENE (02/12/2026, `PnPase`): los próximos niveles y lo que abre cada uno, y la tarea de hoy */
+.pnx-viene{display:grid;gap:4px}
+.pnx-viene .pnx-et{color:var(--oro)}
+.pnx-viene-f{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;padding:3px 8px 3px 3px;background:rgba(0,0,0,.45);border:1px solid #3a3220}
+.pnx-viene-f i{font:800 12px/1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.05em;padding:4px 6px;background:#2a2410;color:#F5D76E;white-space:nowrap}
+.pnx-viene-f b{font:700 12px/1.15 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#E9E3CF}
+.pnx-viene-f.esp{border-color:#6b5414}
+.pnx-viene-f.esp i{background:linear-gradient(160deg,#F5D76E,#B8860B);color:#1a1300}
+.pnx-viene-f.esp b{color:#F5D76E}
+.pnx-tarea{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;color:#F5D76E}
+.pnx-tarea small{font:600 12px/1.2 Archivo,sans-serif;color:#E9E3CF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pnx-tarea strong{font:900 12px/1 Archivo,sans-serif;white-space:nowrap}
+
+/* 🎯 MISIONES: UN «SE BUSCA» Y LAS MISIONES AL LADO (02/12/2026, `PnMisiones`) */
+.pnx-mi{display:grid;grid-template-columns:minmax(68px,30%) minmax(0,1fr);gap:8px;flex:1 1 auto;min-height:0;margin-top:2px}
+.pnx-mi.sin-cartel{grid-template-columns:minmax(0,1fr)}
+.pnx-mi .pn-cartel{align-self:stretch;align-content:stretch;grid-template-rows:auto minmax(0,1fr) auto auto}
+.pn .pnx-mi .pn-cartel-c{width:100%;height:100%;min-height:56px;max-height:none;aspect-ratio:auto}
+.pnx-mi-l{display:grid;align-content:start;gap:5px;min-width:0}
+.pnx-mi-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;padding:5px 7px;background:rgba(0,0,0,.45);border:1px solid #3a2a18}
+.pnx-mi-f b{font:700 12px/1.15 Archivo,sans-serif;color:#E9DFC4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pnx-mi-f small{display:flex;align-items:baseline;gap:6px;font:800 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.03em;color:#C9B998;white-space:nowrap}
+.pnx-mi-f small em{font-style:normal;color:#E0703A}
+.pnx-mi-f i{grid-column:1 / -1;height:4px;background:#2b2113;display:block;position:relative}
+.pnx-mi-f i u{position:absolute;inset:0 auto 0 0;background:#E0703A;text-decoration:none}
+.pnx-mi-f.hecha b{color:#9d927a}
+.pnx-mi-f.hecha small{color:#29B298}
+.pnx-mi-mas{font:700 11px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#C9B998}
+
+/* 💡 contestado, un consejo del Pase en vez del mismo pedido (02/12/2026, `PnComentario`) */
+.pn .pnx-tip-av{background:#2a2410;color:#F5D76E}
+.pnx-tip .pn-dice p strong{color:#F6F6F6}
+.pnx-tip .pn-resp{background:#E8B923}
+@media (max-width: 899px){.pn-cr-l li:nth-child(n+4){display:none}}
+
+/* ↔️ LA SEGUNDA PARTE DEL INICIO USA EL ANCHO (02/12/2026, Dlx: «MES AWARDS, el panel, la carta, la Tienda, los videos y
+   Los que mandan quedan apretados al medio con negro a los costados»): el tope pasa de 1200 a 1400, el mismo del
+   escenario de arriba (`--gut-esc` de estilo.css), así las dos partes terminan en la misma línea. Sólo el Inicio
+   (`.pg-ini`, App.jsx): las demás páginas siguen con el suyo */
+@media (min-width: 900px){.app .pg-ini > :is(.lobby,.rlf,.sec){--gut:max(40px, calc((100% - 1400px) / 2))}}
+/* 🏟️ EL FONDO PROPIO EN LOS QUE MANDAN, DETRÁS DE LA CARA Y EL NOMBRE (02/12/2026, Dlx: «los fondos… que se vayan o que
+   entren bien»). La capa de fondo_propio.jsx se apaga al 55 % de la fila, y en esta fila eso es casi todo: la imagen de
+   alguien (una botella, un paisaje) cruzaba la barra y el número. Acá se queda en la parte de la persona —el puesto, su
+   carta chica y su nombre— y se apaga antes de la barra, como en el #1, que tiene más lugar */
+.mn-f > .fp-capa{-webkit-mask-image:linear-gradient(90deg,#000 0 18%,transparent 52%);mask-image:linear-gradient(90deg,#000 0 18%,transparent 52%)}
+.mn-top > .fp-capa{-webkit-mask-image:linear-gradient(90deg,#000 0 30%,transparent 72%);mask-image:linear-gradient(90deg,#000 0 30%,transparent 72%)}
+@media (max-width: 899px){.mn-f > .fp-capa{-webkit-mask-image:linear-gradient(90deg,#000 0 35%,transparent 78%);mask-image:linear-gradient(90deg,#000 0 35%,transparent 78%)}}
+/* 👑 la corona y las esquinas del marco del Pase salen ~48 px por arriba de la carta grande y se montaban sobre las pestañas
+   (COMPETITIVO, ELO): con ese marco, toda la fila baja lo justo, las dos columnas juntas para que el #1 siga alineado */
+.mn:has(> .mn-uno .mk:not(.chica)){margin-top:34px}
 /* 🎁 LA PRUEBA DEL PREMIUM, FLOTANDO (premium_flot.jsx, 01/12/2026, Dlx: «un pop-up flotante que esté ahí como volando»). Un
    aviso, no una ventana: abajo a la izquierda en la compu (a la derecha están la flecha de subir y el aviso de versión) y en el
    celular arriba de la barra, a lo ancho (la flecha de subir se corre arriba de ella: `data-pie-fijo`). El escenario negro con la sombra corrida verde de las

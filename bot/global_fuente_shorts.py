@@ -112,6 +112,10 @@ def actualizar(aplicar=True):
     except (OSError, ValueError):
         viejo = []
     hoy = dt.date.today().isoformat()
+    # 📅 EL DÍA EN QUE SE VIO POR PRIMERA VEZ, NO LA ÚLTIMA (02/12/2026, Dlx: «los Videos de la semana no se actualizan»).
+    # Antes cada corrida le ponía `hoy` a todo lo que seguía en la pestaña, así que el día no decía cuál era nuevo y la
+    # fila del Inicio (`reels_vista()` de global_ranking.py) no tenía con qué ordenar por novedad
+    primero = {x[0]: x[3] for x in viejo if isinstance(x, list) and len(x) > 3 and x[3]}
     nuevos, avisos = [], []
     for c in cfg.get('canales') or []:
         try:
@@ -119,14 +123,14 @@ def actualizar(aplicar=True):
         except Exception as e:                           # noqa: BLE001
             avisos.append('%s: no pude leer sus shorts (%s)' % (c['nombre'], str(e)[:80]))
             continue
-        nuevos += [[vid, t, c['slug'], hoy] for vid, t in xs]
+        nuevos += [[vid, t, c['slug'], primero.get(vid, hoy)] for vid, t in xs]
         time.sleep(PAUSA)
     ya = {x[0] for x in nuevos}
     todo = (nuevos + [x for x in viejo if x[0] not in ya])[:GUARDAR]
     if aplicar:
         with io.open(SALIDA, 'w', encoding='utf-8', newline='\n') as f:
             json.dump({'_leeme': 'Los shorts de los canales del Ranking global (bot/global_fuente_shorts.py): [id, título, canal, '
-                       'cuándo se vio]. No suman puntos: van a los videos verticales del perfil de quien nombran.', 's': todo},
+                       'cuándo se vio por primera vez]. No suman puntos: van a los videos verticales del perfil de quien nombran.', 's': todo},
                       f, ensure_ascii=False, separators=(',', ':'))
     return todo, avisos
 

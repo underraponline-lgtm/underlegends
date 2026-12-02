@@ -217,7 +217,7 @@
 }
 /* 🛍️ el nombre de la Tienda sobre el cartel claro (revisión 22/11/2026): el efecto se diseñó sobre negro, y en Clara
    «ganó Majiztral» (letras #F6F6F6) quedaba a 1,08:1 y se veía sólo la cara. Su placa negra, como en el Ranking (rka.css) */
-.clara .sk-ct .ta-raiz.nom-tienda{display:inline-block;max-width:100%;box-sizing:border-box;vertical-align:bottom;padding:0 5px;border-radius:3px;background:#030304}
+/* ⬛→✍️ 02/12/2026: sin placa negra; el contorno de 1 px de puesto.js */
 @media (min-width: 1500px){.app .sk-cart{grid-template-columns:repeat(var(--cols-xl,6),minmax(0,1fr))}}
 
 /* ⭐ dónde jugar esta semana (02/12/2026): un renglón por servidor, que lleva a su cartel, y «Entrar» a su Discord */

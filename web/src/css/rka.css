@@ -206,8 +206,7 @@
    rosa `ta-n1`, y con `ta-n13` (letras #F6F6F6) Majiztral quedaba a 1,03:1 en la fila clara. El efecto se diseñó sobre negro
    y llega de un dato que no controlamos, así que en Clara lleva su placa negra: debajo de la CAPA y no del efecto (un efecto
    puede ser un texto recortado de su fondo, y pisárselo lo borra). En la escena negra la placa no se ve */
-.clara :is(.rk-t,.rk-lista,.rka-papel,.ent-papel,.rka-camino,.rk-podio) .ta-raiz.nom-tienda{display:inline-block;max-width:100%;box-sizing:border-box;
-  vertical-align:bottom;padding:0 5px;border-radius:3px;background:#030304}
+/* ⬛→✍️ 02/12/2026: sin placa negra; el contorno de 1 px de puesto.js (`.clara .nom-tienda .ta-nom`) */
 
 /* 🏆 el podio al lado del título (25/11/2026, `.con-podio` de ranking.jsx): en la compu, el texto a la izquierda y el podio a
    la derecha en la misma fila; todo lo demás (la franja, las dos columnas) va a lo ancho debajo. Desde 1200 px: a 1024 la carta #2

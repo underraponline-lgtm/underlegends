@@ -800,6 +800,8 @@ h1,h2,h3,p{margin:0}
 .st-h{font:900 24px/1.05 Archivo,sans-serif;font-stretch:115%;text-transform:uppercase;margin:0;text-wrap:balance}
 .st-h.grande{font-size:34px}
 .st-carta{width:190px;height:auto;display:block}
+.st-carta.ct-host{width:190px}
+.st-carta > img{display:block;width:100%;height:auto}
 .st-cara{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;background:#2A2A2E;color:#F6F6F6;
   font:900 44px/1 Archivo,sans-serif;box-shadow:0 0 0 3px var(--verde);overflow:hidden}
 .st-cara img{width:100%;height:100%;object-fit:cover}

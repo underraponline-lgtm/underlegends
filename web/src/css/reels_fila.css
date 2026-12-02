@@ -12,7 +12,15 @@
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rlf-r:hover .rlf-img img{transform:scale(1.03)}
 .rlf-r:focus-visible{outline:2px solid #29B298;outline-offset:2px}
-@media (min-width: 900px){.rlf{padding:0 24px}.rlf-rail{grid-auto-columns:170px}}
+/* ↔️ en la compu, al ancho del resto del Inicio (02/12/2026: el `--gut` de `.pg-ini`, vivo.css) y SIN DESLIZARSE DE COSTADO:
+   con el mouse una fila sin barra no se mueve y lo que queda afuera no se ve (pc-sin-filas-de-costado). Una fila de
+   grilla con los que entran enteros; el resto, en «Ver todos» */
+@media (min-width: 900px){
+  .rlf{max-width:none;padding:0 var(--gut, 24px)}
+  .rlf-rail{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));grid-template-rows:auto;grid-auto-rows:0;row-gap:0;
+    overflow:hidden;scroll-snap-type:none;padding-bottom:0}
+  .rlf-rail > .rlf-r{min-width:0}
+}
 @media (prefers-reduced-motion: reduce){.rlf-img img{transition:none}}
 .rlf-top .rlf-img{border-color:#E41373}
 .rlf-sello{position:absolute;left:0;top:0;padding:5px 8px;background:#E41373;color:#fff;font:800 11px/1 Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal}

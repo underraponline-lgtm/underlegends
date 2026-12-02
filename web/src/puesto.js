@@ -29,11 +29,31 @@ const CSS_PAGINA = `
 .ini>.ct-in{display:grid;place-items:center}
 .cara-tienda{position:absolute;inset:-33.4%;pointer-events:none;z-index:1}
 .app .con-aro.sp-prem-aro,.app .con-aro.sp-prem-aro-g,.app .con-aro.pc-oro{box-shadow:none}
-.ta-raiz.nom-tienda{--tx:currentColor;display:inline}
+/* ✍️ EL NOMBRE DE LA TIENDA SE LEE EN CUALQUIER FONDO (02/12/2026, Dlx: «algunos nombres se ven en NEGRO, Arian y otros»).
+   Dos causas: (1) la fila le pasaba su text-shadow negro (el de los fondos propios, vivo.css) y en los efectos de texto
+   recortado (Brillo, Arcoíris, Fuego, Cromo…: color transparente + background-clip:text) la sombra se pinta ENCIMA del
+   degradado: Erian salía gris oscuro. La capa no hereda sombra; cada efecto trae la suya. (2) en Clara iba sobre una placa
+   negra (22/11): legible, pero un rectángulo negro en el medio de la fila. Ahora un contorno oscuro de 1 px alrededor de
+   las letras (drop-shadow, que sí respeta el recorte): sobre negro no se nota, sobre blanco dibuja la letra */
+.ta-raiz.nom-tienda{--tx:currentColor;display:inline;text-shadow:none}
+.nom-tienda .ta-nom{filter:drop-shadow(0 0 .6px #05060A) drop-shadow(0 1px 1px rgba(5,6,10,.75))}
+.clara .nom-tienda .ta-nom{filter:drop-shadow(1px 0 0 #05060A) drop-shadow(-1px 0 0 #05060A) drop-shadow(0 1px 0 #05060A) drop-shadow(0 -1px 0 #05060A)}
 .nom-tienda .ta-nom{font-family:inherit!important;font-size:inherit!important;font-weight:inherit!important;font-stretch:inherit!important;
   letter-spacing:inherit!important;line-height:inherit!important;vertical-align:baseline;max-width:100%}
 /* en una fila angosta (el ranking, un nombre con su cara, la ficha) se corta con «…» como el nombre de siempre */
 .rk-qa .nom-tienda .ta-nom,.qn .nom-tienda .ta-nom,.fh-t .nom-tienda .ta-nom{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+/* …pero sólo de costado: con overflow:hidden se cortaban las letras que saltan (Flow, Ritmo) y las gotas del Grafiti */
+@supports (overflow:clip){.rk-qa .nom-tienda .ta-nom,.qn .nom-tienda .ta-nom,.fh-t .nom-tienda .ta-nom,.rk-qa > a:has(> .nom-tienda){overflow-x:clip;overflow-y:visible}}
+/* 📏 LOS EFECTOS QUE SE DIBUJARON EN PÍXELES, A LA ESCALA DEL NOMBRE (02/12/2026, Xubaru: «el Grafiti no funciona»). El arte
+   se hizo a 46 px (la vista de la Tienda): la sombra rosa de 4 px, el borde de 2 px y las gotas de 16–22 px del Grafiti, y
+   el salto de 12 px del Flow. En una fila de 15 px eso era un segundo nombre rosa debajo y gotas más altas que la letra:
+   se leía como un error. En em, cada uno guarda la proporción que tiene en la Tienda */
+.nom-tienda .ta-n11{-webkit-text-stroke-width:max(1px,.045em);text-shadow:max(1px,.085em) max(1px,.085em) 0 #E41373}
+.nom-tienda .ta-n11 .ta-gotas{height:.5em}
+.nom-tienda .ta-n11 .ta-gotas i{width:max(2px,.11em);height:.35em!important}
+.nom-tienda .ta-n11 .ta-gotas i:nth-child(2){height:.48em!important}
+.nom-tienda .ta-n13 .ta-l{animation-name:nt-flow}
+@keyframes nt-flow{0%,32%,100%{transform:translateY(0)}11%{transform:translateY(-.26em)}18%{transform:translateY(.04em)}}
 .ct-host{position:relative;display:block;width:fit-content;max-width:100%;line-height:0}
 .ct-fx{position:absolute;inset:0;pointer-events:none;z-index:1}
 .ct-fx>.ta-carta{width:100%;height:100%;aspect-ratio:auto}

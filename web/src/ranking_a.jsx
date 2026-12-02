@@ -200,22 +200,28 @@ export function Pelea({ liga, p, va, vb, pie, vis, href, nombre }) {
 }
 
 // ── se movieron desde el lunes (la Temporada): los que más subieron y los que más bajaron, como «El camino» ──────────
-export function Movidos({ liga, base, yoK }) {
+// `cols` (02/12/2026): a lo ancho de la escena, el camino en columnas que se leen de arriba abajo (`--filas`); cada
+// columna termina en su `fin` (sin la raya que baja al siguiente). Con 1, la lista de siempre
+export function Movidos({ liga, base, yoK, cols = 1 }) {
   const con = base.filter((f) => f.mv && f.pos);
   const up = con.filter((f) => f.mv > 0).sort((a, b) => b.mv - a.mv || a.pos - b.pos).slice(0, 8);
   const dn = con.filter((f) => f.mv < 0).sort((a, b) => a.mv - b.mv || a.pos - b.pos).slice(0, 3);
   if (!up.length && !dn.length) return null;
+  const n = up.length + dn.length;
+  const c = Math.max(1, Math.min(cols, n));
+  const filas = Math.ceil(n / c);
+  const todos = up.concat(dn);
   const fila = (f) => (
-    <li key={f.k} className={'rka-paso ' + (f.mv > 0 ? 'up' : 'dn') + (f.k === yoK ? ' tuyo' : '')}>
+    <li key={f.k} className={'rka-paso ' + (f.mv > 0 ? 'up' : 'dn') + (f.k === yoK ? ' tuyo' : '') + (c > 1 && (todos.indexOf(f) + 1) % filas === 0 ? ' fin' : '')}>
       <i aria-hidden="true" />
       <a className="rka-x" href={'#/r/' + encodeURIComponent(f.k)}><Cara liga={liga} k={f.k} nombre={f.n} cls="cara rka-mc" /><b>{limpio(f.n)}</b><small>ahora #{f.pos}</small></a>
       <span className={'rka-mv ' + (f.mv > 0 ? 'up' : 'dn')}>{Math.abs(f.mv)}<span className="rk-sr">{f.mv > 0 ? ' puestos arriba' : ' puestos abajo'}</span></span>
     </li>
   );
   return (
-    <div className="rka-caja">
+    <div className={'rka-caja' + (c > 1 ? ' rka-mov-ancho' : '')}>
       <h2 className="rka-h">Se movieron<small>desde el lunes</small></h2>
-      <ol className="rka-camino">{up.map(fila)}{dn.map(fila)}</ol>
+      <ol className="rka-camino" style={c > 1 ? { '--filas': filas, '--cols': c } : undefined}>{up.map(fila)}{dn.map(fila)}</ol>
     </div>
   );
 }

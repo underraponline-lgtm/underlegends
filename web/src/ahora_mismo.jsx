@@ -86,16 +86,20 @@ export function AhoraMismo({ liga }) {
         <small className="amv-n">{gente} {gente === 1 ? 'persona' : 'personas'} en {ll.length === 1 ? '1 llamada' : ll.length + ' llamadas'}</small>
       </div>
       {/* todas en la lista: en el celular se deslizan; en la compu las de más de `VISIBLES` esperan a «Ver las N» (CSS) */}
-      <ul className={'amv-l' + (ll.length === 1 ? ' uno' : '')}>
+      {/* 🎧 UNA SOLA, GRANDE (02/12/2026, Dlx: «hoy se ve un bloque y el resto del espacio vacío… si hay una, que sea
+          grande; con más, bien acomodadas»): con una, la fila entera con el nombre del servidor y los números en grande; con
+          dos o tres, partes iguales del ancho; con más, la grilla de siempre (vivo.css, `.amv-l.uno` y `.amv-l.pocas`) */}
+      <ul className={'amv-l' + (ll.length === 1 ? ' uno' : ll.length <= 3 ? ' pocas n' + ll.length : '')}>
         {ll.map((x, i) => {
           const s = svs[x.sv];
           const { inv, canal } = linksDe(x, s);
           const sigla = s.sigla || x.sv;
           const href = inv || canal;
           return (
-            <li key={x.g + ':' + x.c} className={'amv-c' + (!todas && i >= VISIBLES ? ' amv-oculta' : '')} style={{ borderLeftColor: s.color || undefined }}>
+            <li key={x.g + ':' + x.c} className={'amv-c' + (!todas && i >= VISIBLES ? ' amv-oculta' : '')} style={{ borderLeftColor: s.color || undefined, '--amv-c': s.color || undefined }}>
               <img alt="" src={liga.logo(x.sv)} loading="lazy" />
               <span className="amv-tx">
+                {ll.length <= 3 && s.nombre ? <em className="amv-sv">{s.nombre}</em> : null}
                 <b title={x.n}>{x.n}</b>
                 {/* cada dato con su «·» delante y sin cortarse: al bajar de renglón, el punto nunca queda colgando */}
                 <small><em>{sigla}</em><span className="amv-dt">· <Ico n="yo" t={13} /> {x.p} en la llamada</span>

@@ -805,7 +805,7 @@
 }
 /* 🛍️ el nombre de la Tienda sobre las bandas blancas (revisión 22/11/2026): el efecto se diseñó sobre negro y llega de un
    dato que no controlamos (`ta-n13` es blanco: 1,08:1). En Clara lleva su placa negra, como en el Ranking (rka.css) */
-.clara .pf9-banda.blanca .ta-raiz.nom-tienda{display:inline-block;max-width:100%;box-sizing:border-box;vertical-align:bottom;padding:0 5px;border-radius:3px;background:#030304}
+/* ⬛→✍️ 02/12/2026: sin placa negra; el contorno de 1 px de puesto.js */
 
 /* 🔒 «TU CARTA TE ESPERA» (te_espera.jsx, 23/11/2026; Dlx: «yes add it, and maybe other ways to remind people they are 1
    step away»). Quien no se verificó: un panel oscuro —en Clara también, como los paneles de las bandas— con su carta de
