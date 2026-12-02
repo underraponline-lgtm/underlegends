@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-02T18:55:42+00:00",
+ "cuando": "2026-12-02T19:25:46+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8725,6 +8725,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "1Lobatn 🇦🇷",
+   "quien": "gotoearnings_baxx10",
+   "discord_id": "720049586558861475",
+   "msg_id": "1577763590339960966",
+   "cuando": "2026-12-02T19:09:13"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -44715,15 +44724,6 @@
    "discord_id": "1538845917476560976",
    "msg_id": "1564790435640115282",
    "cuando": "2026-10-27T23:58:32"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCIONES",
-   "texto": "Number 🇻🇪",
-   "quien": "numbyng",
-   "discord_id": "1310075576991875144",
-   "msg_id": "1564789943283359805",
-   "cuando": "2026-10-27T23:56:34"
   }
  ]
 }
