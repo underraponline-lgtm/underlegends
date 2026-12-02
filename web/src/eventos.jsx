@@ -21,7 +21,7 @@ import { NombreT } from './puesto.js';
 // 🎯 «Busco batalla» (29/11/2026): la misma cola que el panel de buscar-batalla en DRA (bot/busco.js). Apagado hasta los 3.000
 import { BuscoBatalla } from './busco.jsx';
 // 🎙️▶ los eventos grabados, arriba y en cada evento (02/12/2026, Dlx: «la gente no sabe que los eventos se graban»)
-import { BotonVerEvento, GrabadosArriba, abrirEvento, useGrabLlave, useRecientes } from './eventos_grabados.jsx';
+import { BotonVerEvento, GrabadosArriba, abrirEvento, useRecientes } from './eventos_grabados.jsx';
 
 // 🎨 su CSS, con su pedazo (web/src/css/eventos.css)
 usarCss('eventos', CSS_PAGINA);
@@ -606,7 +606,7 @@ function Podio({ liga, ll }) {
 // campeón con su carta y la llave de a una ronda
 // `arriba`: el evento en vivo cuya llave ya está en el escenario de arriba: acá no se repite
 // `campVivo`: el campeón de una llave que terminó y el ciclo todavía no procesó (`liga.recienTerminadas()`)
-function Elegido({ liga, it, sig, pub, Ap }) {
+function Elegido({ liga, it, sig, pub, Ap, grab }) {
   const e = it.c;
   const est = it.est;
   const ll = e.ll ? (liga.d.llaves || {})[e.ll] : null;
@@ -630,8 +630,6 @@ function Elegido({ liga, it, sig, pub, Ap }) {
   const det = detalleDe(liga, e, ll, true);
   // la llave en vivo (o recién terminada, sin procesar): de a una ronda si trae rondas, si no el cuadro
   const Lx = !ll && it.L && !it.arriba ? it.L : null;
-  // 🎙️▶ terminado y con llave: si se grabó, se ve desde acá (sin entrar a la llave)
-  const Gll = useGrabLlave(est === 'hecho' && e.ll ? e.ll : null, liga.diaClave(e.t));
   return (
     <article className={'evs es-' + est + (dor ? ' dorado' : '')} style={{ '--c': color }} id="ev-elegido" aria-label={nombreCal(liga, e)}>
       <header className="evs-cab">
@@ -681,7 +679,8 @@ function Elegido({ liga, it, sig, pub, Ap }) {
       {/* 🎭 marcarlo de estilo, con los lápices de Mods (20/11/2026): Dlx, o el staff de su servidor si es Tier 1 o 2 */}
       <EstiloMods e={e} />
       <div className="evs-acc">
-        <BotonVerEvento ll={e.ll} G={Gll} />
+        {/* 🎙️▶ terminado y grabado: se ve desde acá, sin entrar a la llave (del resumen de la visita, sin otro pedido) */}
+        {est === 'hecho' ? <BotonVerEvento ll={e.ll} grab={grab} /> : null}
         <Acciones liga={liga} e={e} L={it.L} fut={est === 'prox'} ll={est === 'hecho' && camp.length ? ll : null} est={est} />
         {pub ? <Aplauso liga={liga} it={pub} A={Ap} /> : null}
       </div>
@@ -1495,9 +1494,9 @@ export function Eventos({ liga, vivoL, dia: diaRuta, avisos }) {
   // (`itemsDia` se arma de cero), así que se mira lo que lleva adentro
   const sigSel = selIt && selIt.est === 'hecho' ? sigDe(selIt.c, prox.length + vivos.length) : null;
   const pubSel = selIt && selIt.c.ll != null ? pubs[String(selIt.c.ll)] : null;
-  const panel = useMemo(() => (selIt ? <Elegido key={selIt.id} liga={liga} it={selIt} sig={sigSel} pub={pubSel} Ap={Ap} /> : null),
+  const panel = useMemo(() => (selIt ? <Elegido key={selIt.id} liga={liga} it={selIt} sig={sigSel} pub={pubSel} Ap={Ap} grab={grab} /> : null),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [selIt && selIt.id, selIt && selIt.est, selIt && selIt.c, liga, sigSel, pubSel, Ap]);
+    [selIt && selIt.id, selIt && selIt.est, selIt && selIt.c, liga, sigSel, pubSel, Ap, grab]);
 
   return (
     <>

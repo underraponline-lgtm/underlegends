@@ -207,9 +207,35 @@ if (!DatabaseSync) {
   ok(l.ok && !l.hay, 'una llave sin grabación: «no hay»');
   ok((await GR.lista(o, { ll: 'x' })).error, 'una llave rara: error');
 
+  // 📋 el resumen de varias llaves en un pedido (02/12/2026, arriba de Eventos y «Apareciste en un video»)
+  let z = GR.resumen(o, { lls: ['701', '702', '701'] }, AHORA);
+  ok(z.ok && z.yo === 'anon' && z.eventos.length === 1 && z.eventos[0].ll === '701', 'resumen: sólo las llaves con grabación, sin repetir', JSON.stringify(z));
+  const e0 = z.eventos[0] || {};
+  ok(e0.n === 2 && e0.enteras === 0 && e0.previas === 2 && e0.mejor && e0.tuyas.length === 0, 'resumen sin cuenta: 2 batallas, las 2 en adelanto, lo mejor sí, ninguna tuya', JSON.stringify(e0));
+  ok(!JSON.stringify(z).includes('grab/') && !JSON.stringify(z).includes(A) && !JSON.stringify(z).includes(B), 'el resumen no lleva claves de R2 ni IDs');
+  z = GR.resumen(o, { lls: ['701'], quien: B }, AHORA);
+  ok(z.yo === 'libre' && z.eventos[0].enteras === 1 && z.eventos[0].previas === 1 && z.eventos[0].tuyas.length === 1 && z.eventos[0].tuyas[0].k === 1, 'resumen de Bea: su batalla entera (y es «tuya»), la otra en adelanto', JSON.stringify(z.eventos[0]));
+  z = GR.resumen(o, { lls: ['701'], quien: A }, AHORA);
+  ok(z.eventos[0].enteras === 2 && z.eventos[0].tuyas.length === 2, 'resumen de Ana: las dos son suyas');
+  z = GR.resumen(o, { lls: ['701'], quien: X }, AHORA);
+  ok(z.yo === 'premium' && z.eventos[0].enteras === 2 && z.eventos[0].tuyas.length === 0, 'resumen Premium: todo entero, nada «tuyo»');
+  ok(pedidosDc === 2, 'el resumen no le pregunta nada a Discord (no trae las partes)');
+  ok(GR.resumen(o, { lls: [] }).error && GR.resumen(o, { lls: ['x'] }).error, 'resumen sin llaves válidas: error');
+  ok(GR.resumen(o, { lls: Array.from({ length: 30 }, (_, i) => String(700 + i)) }, AHORA).eventos.length === 1, 'resumen con 30 llaves: se cortan en MAX_RESUMEN y no revienta');
+
   // la puerta del Worker: la lista sellada y el audio por pedazos
   const envW = Object.assign({}, env, { AVISOS: { idFromName: () => 'x', get: () => ({ fetch: (u, init) => o.fetch(new Request(u, init)) }) } });
   const sesion = (q) => async () => q;
+  // 📋 el resumen por la puerta del Worker: varias llaves o `resumen=1`, con la sesión; sin token también anda (no sella)
+  const wz = await GR.ruta(new Request('https://w/grabados?ll=701,702'), Object.assign({}, envW, { DISCORD_TOKEN: '' }), null, false, sesion(B));
+  const WZ = await wz.json();
+  ok(wz.status === 200 && wz.headers.get('cache-control') === 'no-store' && WZ.yo === 'libre' && WZ.eventos.length === 1 && WZ.eventos[0].tuyas.length === 1,
+    'resumen por el Worker: la sesión de Bea, su batalla', JSON.stringify(WZ));
+  const wz1 = await (await GR.ruta(new Request('https://w/grabados?ll=701&resumen=1'), envW, null, false, sesion(''))).json();
+  ok(wz1.ok && wz1.yo === 'anon' && wz1.eventos.length === 1 && !('batallas' in wz1), 'una llave con resumen=1: el resumen, no la lista');
+  ok((await GR.ruta(new Request('https://w/grabados?ll=' + Array.from({ length: GR.MAX_RESUMEN + 1 }, (_, i) => 700 + i).join(',')), envW, null, false, sesion(''))).status === 400,
+    'resumen con más de MAX_RESUMEN llaves: 400');
+  ok((await GR.ruta(new Request('https://w/grabados?ll=701,x'), envW, null, false, sesion(''))).status === 400, 'resumen con una llave rara: 400');
   const w = await GR.ruta(new Request('https://w/grabados?ll=701'), envW, null, false, sesion(B));
   const W = await w.json();
   const crudo = JSON.stringify(W);

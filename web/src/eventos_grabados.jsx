@@ -9,17 +9,20 @@
 //
 // ⚠️ QUÉ OYE CADA UNO LO DECIDE EL WORKER, como en la llave: `/api/grabados?ll=<n>` con tu sesión trae, por batalla, el
 // adelanto de 30 s, tu batalla entera o todo (Premium). Acá no se decide nada: se muestra lo que llegó.
-// ⚠️ CUÁLES ESTÁN GRABADOS: no hay una lista pública de grabaciones, y no se suma ninguna ruta nueva al Worker. Los eventos
-// grabados son los que el robot procesó, y esos dejan sus shorts en `reels/archivo.json` (R2 público, el mismo que ya leen
-// el perfil y la llave, archivo_ul.js) con el número de su llave. Se pregunta al Worker sólo por esos (los más nuevos,
-// `MAX`), una vez por visita. Lo que contestó «no hay» y ya tiene más de 3 días no se vuelve a preguntar en este
-// navegador (`lg:grab-no`, una comodidad: si se borra, se vuelve a preguntar).
+// ⚠️ CUÁLES ESTÁN GRABADOS: no hay una lista pública de grabaciones. Los eventos grabados son los que el robot procesó, y
+// esos dejan sus shorts en `reels/archivo.json` (R2 público, el mismo que ya leen el perfil y la llave, archivo_ul.js) con
+// el número de su llave. Los más nuevos (`MAX`) se preguntan al Worker EN UN SOLO PEDIDO POR VISITA, para el bloque de
+// arriba, el ▶ de cada evento y el aviso juntos: `/api/grabados?ll=729,737&resumen=1` (`resumen()` de bot/grabados.js:
+// cuántas batallas, qué oyes tú, cuáles son tuyas; sin audio). Cada `/api/grabados` es un pedido al objeto, y sus lecturas
+// ya crecen más rápido que la Liga: con uno por evento eran hasta 8 por visita. La respuesta se guarda en sessionStorage
+// para toda la visita (`lg:grab-res`, atada a la cuenta que mira). La lista entera de un evento (con su audio sellado) la
+// pide sólo la ventana, al tocar ▶. Lo que el Worker dijo que no tiene grabación y ya tiene más de 3 días no se vuelve a
+// preguntar en este navegador (`lg:grab-no`, una comodidad: si se borra, se vuelve a preguntar).
 // ⚠️ LO YA AVISADO va en `lg:tuvideo-visto` (la lista de «Tu batalla ya tiene video», tu_video.jsx) como `gb:<evento>`: ya
 // sigue a tu cuenta en todos tus dispositivos (sync_cuenta.js `REGLAS` y `UI_CLAVES` de bot/avisos.js) sin tocar el Worker.
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { limpio, siglaDe } from './liga.js';
 import { bajarArchivo } from './archivo_ul.js';
-import { filasDe } from './grabado.js';
 import { useTapado } from './anima.js';
 import CSS from './css/eventos_grabados.css?inline';
 import { usarCss } from './css.js';
@@ -58,9 +61,8 @@ function marcarVisto(ids) {
 
 // ── LOS DATOS ────────────────────────────────────────────────────────────────────────────────────────────────────────
 const pedidos = new Map();
-/** Lo que dice el Worker de la grabación de una llave, una vez por visita mientras el sello vale: la lista si hay, `false`
- *  si el Worker dijo que no hay, y `null` si no se pudo preguntar (eso no se guarda: se vuelve a probar la próxima vez).
- *  ⚠️ Sólo el «no hay» del Worker cuenta para `lg:grab-no`: un corte de red no puede apagar un evento en este navegador */
+/** La lista ENTERA de un evento (con el audio sellado), para la ventana: una vez mientras el sello vale. La lista si hay,
+ *  `false` si el Worker dijo que no hay, y `null` si no se pudo preguntar (eso no se guarda: se vuelve a probar). */
 export function pedirGrab(ll) {
   const k = String(ll || '');
   if (!/^\d{1,9}$/.test(k)) return Promise.resolve(null);
@@ -91,19 +93,46 @@ function eventosDelArchivo() {
   return archivoP;
 }
 
+// 🗂️ el resumen, guardado para la visita: atado a quién mira (al entrar con Discord cambia lo que oyes), media hora como
+// mucho, y sirve mientras cubra las llaves de ahora (si `lg:grab-no` sacó alguna, lo guardado sigue sirviendo)
+const SS = 'lg:grab-res';
+const RES_MIN = 30 * 60000;
+const quienCache = () => { try { const d = JSON.parse(localStorage.getItem('lg:dc') || 'null'); return (d && (d.clave || d.id)) || ''; } catch (e) { return ''; } };
+function resGuardado(quien, lls) {
+  try {
+    const x = JSON.parse(sessionStorage.getItem(SS) || 'null');
+    return x && x.c === quien && Date.now() - x.t < RES_MIN && Array.isArray(x.lls) && lls.every((l) => x.lls.includes(l)) ? x.r : null;
+  } catch (e) { return null; }
+}
+function resGuardar(quien, lls, r) { try { sessionStorage.setItem(SS, JSON.stringify({ c: quien, lls, t: Date.now(), r })); } catch (e) { /* sin guardar: se vuelve a pedir */ } }
+
 let recientesP = null;
-/** Los eventos grabados más nuevos que se pueden escuchar: lo del archivo con lo que dijo el Worker (`G`). */
+/** Los eventos grabados más nuevos que se pueden escuchar: lo del archivo (la portada) con su resumen (`n`, `enteras`,
+ *  `previas`, `mejor`, `tuyas`) y `yo` (anon · libre · premium). UN pedido al Worker por visita; `[]` si no hay o falló. */
 export function pedirRecientes() {
   if (!recientesP) {
     recientesP = eventosDelArchivo().then((es) => {
       const no = leerJ(NO);
       const cand = es.filter((e) => !no.includes(e.ll)).slice(0, MAX);
-      return Promise.all(cand.map((e) => pedirGrab(e.ll).then((G) => {
-        if (!G) { if (G === false && viejo(e.dia)) anotarNo(e.ll); return null; }
-        const F = filasDe(G, e.ll);
-        if (!F || (!F.xs.length && !F.mejor)) return null;
-        return Object.assign({}, e, { G, F, nombre: (G.ev && G.ev.nombre) || e.nombre, sv: (G.ev && G.ev.sv) || e.sv, dia: (G.ev && G.ev.dia) || e.dia });
-      }))).then((xs) => xs.filter(Boolean));
+      if (!cand.length) return [];
+      const lls = cand.map((e) => e.ll);
+      const quien = quienCache();
+      const ya = resGuardado(quien, lls);
+      const pr = ya ? Promise.resolve(ya) : fetch('/api/grabados?ll=' + lls.join(',') + '&resumen=1', { credentials: 'same-origin', cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.ok && Array.isArray(j.eventos)) { resGuardar(quien, lls, j); return j; } return null; })
+        .catch(() => null);
+      return pr.then((R) => {
+        if (!R) return [];
+        const por = {};
+        R.eventos.forEach((x) => { por[String(x.ll)] = x; });
+        // ⚠️ sólo un «no está» del Worker (la respuesta llegó) cuenta para `lg:grab-no`: un corte de red no apaga nada
+        cand.forEach((e) => { if (!por[e.ll] && viejo(e.dia)) anotarNo(e.ll); });
+        return cand.filter((e) => por[e.ll]).map((e) => {
+          const x = por[e.ll];
+          return Object.assign({}, e, x, { ll: e.ll, yo: R.yo || 'anon', tuyas: Array.isArray(x.tuyas) ? x.tuyas : [],
+            nombre: x.nombre || e.nombre, sv: x.sv || e.sv, dia: x.dia || e.dia });
+        });
+      });
     }).catch(() => []);
   }
   return recientesP;
@@ -121,37 +150,17 @@ export function useRecientes(activo = true) {
   return xs;
 }
 
-/** La grabación de UNA llave (la del evento abierto en Eventos): `undefined` mientras llega, `null` si no hay. Sólo se pregunta
- *  por lo que pudo grabarse: desde el 28/11, de hasta 90 días y que no haya dicho «no hay» antes en este navegador. */
-export function useGrabLlave(ll, diaK) {
-  const ok = !!ll && /^\d{1,6}$/.test(String(ll)) && String(diaK || '') >= DESDE && !leerJ(NO).includes(String(ll))
-    && Date.now() - Date.parse(String(diaK) + 'T12:00:00Z') < 90 * 86400000;
-  const [G, setG] = useState(undefined);
-  useEffect(() => {
-    if (!ok) { setG(null); return undefined; }
-    let vivo = true;
-    setG(undefined);
-    pedirGrab(ll).then((g) => {
-      if (!vivo) return;
-      if (g === false && viejo(diaK)) anotarNo(String(ll));
-      setG(g || null);
-    });
-    return () => { vivo = false; };
-  }, [ll, diaK, ok]);
-  return ok ? G : null;
-}
-
 /** ▶ Abre el evento grabado encima de la página. `k`: la batalla con la que arranca (la tuya, desde el aviso). */
 export function abrirEvento(ll, k = null) {
   W.dispatchEvent(new CustomEvent('lg:ver-evento', { detail: { ll: String(ll), k } }));
 }
 
 // lo que se puede oír, dicho en una línea: «30 s de cada batalla», «Tu batalla entera», «Entero»
-function queOyes(F) {
-  if (!F) return '';
-  if (F.yo === 'premium') return 'Entero, con el Premium';
-  if (F.tuyas) return F.tuyas === 1 ? 'Tu batalla suena entera' : 'Tus batallas suenan enteras';
-  return F.xs.length ? '30 s gratis de cada batalla' : 'Lo mejor de la noche';
+function queOyes(e) {
+  if (!e) return '';
+  if (e.yo === 'premium') return 'Entero, con el Premium';
+  if (e.tuyas.length) return e.tuyas.length === 1 ? 'Tu batalla suena entera' : 'Tus batallas suenan enteras';
+  return e.previas || e.enteras ? '30 s gratis de cada batalla' : 'Lo mejor de la noche';
 }
 
 // ── 1. ARRIBA DE EVENTOS ─────────────────────────────────────────────────────────────────────────────────────────────
@@ -174,8 +183,7 @@ export function GrabadosArriba({ liga, cls = '' }) {
       </div>
       <ul className="egr-l">
         {vis.map((e) => {
-          const F = e.F;
-          const n = F.xs.length + F.cerradas.length;
+          const n = e.n || 0;
           const c = (liga.svs[e.sv] || {}).color || '#29B298';
           return (
             <li key={e.ll}>
@@ -184,12 +192,12 @@ export function GrabadosArriba({ liga, cls = '' }) {
                 <span className="egr-img">
                   {e.portada ? <img alt="" src={e.portada} loading="lazy" decoding="async" /> : null}
                   <i className="egr-play" aria-hidden="true">▶</i>
-                  {F.tuyas ? <em className="egr-tu">TÚ</em> : null}
+                  {e.tuyas.length ? <em className="egr-tu">TÚ</em> : null}
                 </span>
                 <span className="egr-tx">
                   <small><img alt="" src={liga.logo(e.sv)} />{siglaDe(e.sv)} · {e.dia === hoyK ? 'hoy' : e.dia === ayerK ? 'ayer' : dia3(e.dia)}</small>
                   <b>{limpio(e.nombre) || 'Evento grabado'}</b>
-                  <span>{n ? n + (n === 1 ? ' batalla' : ' batallas') + ' · ' : ''}{queOyes(F)}</span>
+                  <span>{n ? n + (n === 1 ? ' batalla' : ' batallas') + ' · ' : ''}{queOyes(e)}</span>
                 </span>
               </button>
             </li>
@@ -201,24 +209,17 @@ export function GrabadosArriba({ liga, cls = '' }) {
   );
 }
 
-/** ▶ El botón de un evento de la lista o del calendario: sólo si ese evento tiene grabación. */
-export function BotonVerEvento({ ll, G, cls = 'btn chico egr-bt', texto = 'Ver el evento grabado' }) {
-  if (!G) return null;
-  const F = filasDe(G, ll);
-  if (!F || (!F.xs.length && !F.mejor)) return null;
+/** ▶ El botón del evento elegido en Eventos: sólo si está entre los grabados (`grab`, las llaves del resumen de la visita:
+ *  no hace otro pedido). */
+export function BotonVerEvento({ ll, grab, cls = 'btn chico egr-bt', texto = 'Ver el evento grabado' }) {
+  if (!ll || !grab || !grab.has(String(ll))) return null;
   return <button type="button" className={cls} onClick={(e) => { e.stopPropagation(); abrirEvento(ll); }}><span aria-hidden="true">▶</span>{texto}</button>;
 }
 
 // ── 2. «APARECISTE EN UN VIDEO» ──────────────────────────────────────────────────────────────────────────────────────
-// tu fila en una llave del lobby: por la clave cuando viene, si no por el nombre (como `miFila()` de eventos.jsx)
-function estoyEn(liga, ll) {
-  const yo = liga && liga.yo;
-  if (!yo || !ll) return false;
-  return (ll.tabla || []).some((r) => (r[3] ? r[3] === yo.k : ((liga.quien(r[0]) || {}).k === yo.k)));
-}
-
-/** Una vez por evento: si entraste con Discord y rapeaste en un evento grabado de los últimos 7 días. Se pregunta al Worker
- *  sólo por las llaves donde estás (según el lobby), y la batalla es «tuya» por tu Discord ID (`tuya` de /api/grabados).
+/** Una vez por evento: si entraste con Discord y rapeaste en un evento grabado de los últimos 7 días. Sale del MISMO resumen
+ *  de la visita que el bloque de Eventos (`pedirRecientes()`, un pedido): la batalla es «tuya» por tu Discord ID (`tuyas`).
+ *  Sin Discord no se pregunta nada.
  *  Como «Tu batalla ya tiene video»: nunca encima de otra ventana, ni con la pantalla de carga ni con la bienvenida. */
 export function PopApareciste({ liga, yo, pagina, ocupado }) {
   const tapado = useTapado();
@@ -231,16 +232,10 @@ export function PopApareciste({ liga, yo, pagina, ocupado }) {
     let vivo = true;
     let t = 0;
     const desde = new Date(Date.now() - DIAS_POP * 86400000).toISOString().slice(0, 10);
-    eventosDelArchivo().then((es) => {
+    pedirRecientes().then((es) => {
       const vs0 = vistos();
-      const mios = es.filter((e) => e.dia >= desde && !vs0.includes('gb:' + e.ev) && estoyEn(liga, (liga.d.llaves || {})[e.ll])).slice(0, 3);
-      return Promise.all(mios.map((e) => pedirGrab(e.ll).then((G) => {
-        const F = G ? filasDe(G, e.ll) : null;
-        const y = F && F.xs.find((b) => b.tuya);
-        return y ? { e, F, y, ev: (G.ev && G.ev.ev) || e.ev } : null;
-      })));
-    }).then((rs) => {
-      const r = (rs || []).filter(Boolean)[0];
+      const e = es.find((x) => x.dia >= desde && x.tuyas.length && !vs0.includes('gb:' + x.ev));
+      const r = e ? { e, y: e.tuyas[0], ev: e.ev } : null;
       if (!vivo || !r) return;
       // 👀 cuando nada más está a la vista: después de «Tu batalla ya tiene video» (2,5 s), y si hay otra ventana, espera
       const mirar = () => {
@@ -289,7 +284,7 @@ export function PopApareciste({ liga, yo, pagina, ocupado }) {
         <div className="tv-tx">
           <span className="tv-tag">EVENTO GRABADO</span>
           <h2 id="egr-pop-t">Apareciste en un video</h2>
-          <p className="tv-de">{[limpio(abierto.e.nombre), rondaTxt(y.ronda), rival ? 'contra ' + rival : ''].filter(Boolean).join(' · ')}</p>
+          <p className="tv-de">{[limpio(abierto.e.nombre), rondaTxt(y.r), rival ? 'contra ' + rival : ''].filter(Boolean).join(' · ')}</p>
           <p className="tv-mas">El bot grabó el evento. Tu batalla suena entera, gratis: es tuya.</p>
           <div className="tv-bts">
             <button type="button" className="btn verde tv-ver" onClick={ver}>Verlo</button>

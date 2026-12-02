@@ -420,6 +420,54 @@ export async function lista(o, d, ahora = Date.now(), pedir = fetch) {
     partes, mejor: mj.ok ? E.mejor : null };
 }
 
+//: cuántos eventos entran en un resumen (`resumen()`): los de arriba de Eventos son 8
+export const MAX_RESUMEN = 10;
+//: cuántas batallas «tuyas» se cuentan por evento en el resumen (para el aviso alcanza con una)
+const MAX_TUYAS = 3;
+/**
+ * 📋 EL RESUMEN DE VARIOS EVENTOS, EN UN SOLO PEDIDO (02/12/2026). Arriba de Eventos («Eventos grabados») y el aviso
+ * «Apareciste en un video» (web/src/eventos_grabados.jsx) preguntaban `lista()` evento por evento: hasta 8 pedidos al objeto
+ * por visita, con su índice entero cada uno. Esto contesta todos de una, sin sellar nada (no lleva audio): por evento, cuántas
+ * batallas, cuántas oye entera quien mira y cuántas en adelanto, si hay «Lo mejor de la noche», y las suyas (`tuyas`: su
+ * número, la ronda y los lados, para decir «Cuartos contra X»). Qué oye cada uno sale de `acceso()`, como en `lista()`.
+ * `{lls: ['729', '737'], quien, roles?}` → `{ok, yo, eventos: [{ll, ev, nombre, sv, dia, n, enteras, previas, mejor, tuyas}]}`;
+ * una llave sin grabación vigente no viene (la página la da por «no hay»). Hasta `MAX_RESUMEN` llaves.
+ */
+export function resumen(o, d, ahora = Date.now()) {
+  const lls = [...new Set((Array.isArray(d && d.lls) ? d.lls : []).map(String).filter((x) => /^\d{1,9}$/.test(x)))].slice(0, MAX_RESUMEN);
+  if (!lls.length) return { error: 'datos' };
+  const quien = SNOW.test(String((d && d.quien) || '')) ? String(d.quien) : '';
+  const cfg = cfgDe(o);
+  const premium = premiumObjeto(o, quien, ahora, Array.isArray(d.roles) ? d.roles : null);
+  const yo = !quien ? 'anon' : premium ? 'premium' : 'libre';
+  const marcas = lls.map(() => '?').join(', ');
+  // la grabación más nueva de cada llave (una llave puede tener dos si se volvió a registrar: manda la última, como `lista()`)
+  const evs = {};
+  for (const f of o.sql.exec('SELECT ev, ll, sv, nombre, dia, mejor, t, hasta_e, hasta_p, hasta_v FROM grab_ev WHERE ll IN (' + marcas + ') AND hasta_p > ? ORDER BY t DESC',
+    ...lls, ahora).toArray()) {
+    if (!evs[f.ll]) evs[f.ll] = filaEv(f);
+  }
+  const lista0 = Object.values(evs);
+  if (!lista0.length) return { ok: true, yo, eventos: [] };
+  const porEv = {};
+  for (const f of o.sql.exec('SELECT ev, k, r, nombres, ids, entera, previa, retirada FROM grab_b WHERE ev IN (' + lista0.map(() => '?').join(', ') + ') ORDER BY k',
+    ...lista0.map((E) => E.ev)).toArray()) (porEv[f.ev] = porEv[f.ev] || []).push(filaB(f));
+  const eventos = lista0.map((E) => {
+    let enteras = 0, previas = 0, n = 0;
+    const tuyas = [];
+    for (const b of porEv[E.ev] || []) {
+      if (b.retirada) continue;
+      n += 1;
+      if (acceso({ tipo: 'entera', quien, premium, b, ev: E, ahora, cfg }).ok) enteras += 1;
+      else if (acceso({ tipo: 'previa', quien, premium, b, ev: E, ahora, cfg }).ok) previas += 1;
+      if (quien && b.ids.includes(quien) && tuyas.length < MAX_TUYAS) tuyas.push({ k: b.k, r: b.r, nombres: b.nombres });
+    }
+    return { ll: E.ll, ev: E.ev, nombre: E.nombre, sv: E.sv, dia: E.dia, n, enteras, previas,
+      mejor: !!acceso({ tipo: 'mejor', quien, premium, ev: E, ahora, cfg }).ok, tuyas };
+  }).filter((e) => e.n || e.mejor);
+  return { ok: true, yo, eventos };
+}
+
 /** 🗑️ Borra de R2 (sin esperar a nadie: si falla, queda huérfano y lo levanta `podar()` del motor). */
 async function borrarR2(o, bk, ks) {
   const B = bucketDe(o.env || {}, bk);
@@ -477,6 +525,7 @@ export async function rutaObjeto(o, req, ruta) {
   const d = await req.json().catch(() => null);
   const ahora = Date.now();
   if (ruta === '/grabados-lista') { const r = await lista(o, d || {}, ahora); return json(r, r.error ? 400 : 200); }
+  if (ruta === '/grabados-resumen') { const r = resumen(o, d || {}, ahora); return json(r, r.error ? 400 : 200); }
   if (ruta === '/grabados-registrar') {
     const r = registrar(o, d, ahora);
     if (r.error) return json(r, 400);
@@ -598,6 +647,16 @@ export async function ruta(req, env, ctx, esCiclo, sesionDe) {
   if (!env.AVISOS) return json({ error: 'sin objeto' }, 503);
   if (p === '/grabados') {
     if (req.method !== 'GET') return json({ error: 'método' }, 405);
+    // 📋 varias llaves (`?ll=729,737,739` o `&resumen=1`): el resumen de cada una, en un solo pedido al objeto (`resumen()`).
+    // Sin audio ni sellos: no necesita el token. Una llave sola, sin `resumen`, sigue siendo la lista de siempre
+    const lls = (u.searchParams.get('ll') || '').split(',').filter(Boolean);
+    if (lls.length > 1 || u.searchParams.get('resumen') === '1') {
+      if (!lls.length || lls.length > MAX_RESUMEN || !lls.every((x) => /^\d{1,9}$/.test(x))) return json({ error: 'datos' }, 400);
+      const quienR = sesionDe ? await sesionDe(env, req) : '';
+      let Rz;
+      try { Rz = await (await alObjeto(env, 'grabados-resumen', { lls, quien: quienR })).json(); } catch (e) { return json({ error: 'objeto' }, 502); }
+      return json(Rz || { error: 'objeto' }, Rz && !Rz.error ? 200 : 400);
+    }
     if (!env.DISCORD_TOKEN) return json({ error: 'sin token' }, 503);
     const ll = u.searchParams.get('ll') || '';
     if (!/^\d{1,9}$/.test(ll)) return json({ error: 'datos' }, 400);
