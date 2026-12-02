@@ -99,7 +99,7 @@ export function AhoraMismo({ liga }) {
             <li key={x.g + ':' + x.c} className={'amv-c' + (!todas && i >= VISIBLES ? ' amv-oculta' : '')} style={{ borderLeftColor: s.color || undefined, '--amv-c': s.color || undefined }}>
               <img alt="" src={liga.logo(x.sv)} loading="lazy" />
               <span className="amv-tx">
-                {ll.length <= 3 && s.nombre ? <em className="amv-sv">{s.nombre}</em> : null}
+                {ll.length === 1 && s.nombre ? <em className="amv-sv">{s.nombre}</em> : null}
                 <b title={x.n}>{x.n}</b>
                 {/* cada dato con su «·» delante y sin cortarse: al bajar de renglón, el punto nunca queda colgando */}
                 <small><em>{sigla}</em><span className="amv-dt">· <Ico n="yo" t={13} /> {x.p} en la llamada</span>

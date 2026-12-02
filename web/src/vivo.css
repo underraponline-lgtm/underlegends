@@ -7866,9 +7866,6 @@ a.qn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media (min-width:601px){
   .amv-l.pocas{grid-template-columns:repeat(var(--amv-n,2),minmax(0,1fr))}
   .amv-l.pocas.n3{--amv-n:3}
-  .amv-l.pocas .amv-c{min-height:80px;padding:12px 14px 12px 14px;gap:14px}
-  .amv-l.pocas .amv-c>img{width:52px;height:52px}
-  .amv-l.pocas .amv-tx b{font-size:18px}
   .amv-l.uno{grid-template-columns:minmax(0,1fr)}
   .amv-l.uno .amv-c{position:relative;overflow:hidden;isolation:isolate;min-height:112px;padding:16px 22px 16px 20px;gap:20px;border-left-width:8px;
     background:linear-gradient(90deg,color-mix(in srgb,var(--amv-c,#29B298) 24%,#0B0C0E),#0B0C0E 62%)}
@@ -7892,7 +7889,7 @@ a.qn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .pnx-pz{display:grid;gap:5px;min-width:0}
 .pnx-pz-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .pnx-pz-c{--r:#9AA4B2;display:grid;gap:3px;align-content:start;min-width:0;text-align:center}
-.pnx-pz-img{position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:1 / .82;border:1.5px solid var(--r);border-radius:3px;
+.pnx-pz-img{position:relative;display:grid;place-items:center;overflow:hidden;height:var(--pz-h,100.4px);border:1.5px solid var(--r);border-radius:3px;
   background:repeating-linear-gradient(0deg,transparent 0 11px,rgba(255,255,255,.04) 11px 12px),repeating-linear-gradient(90deg,transparent 0 11px,rgba(255,255,255,.04) 11px 12px),
   radial-gradient(90% 80% at 50% 30%,color-mix(in srgb,var(--r) 26%,#14151A),#050507 75%)}
 .pnx-pz-img > i{font:900 20px/1 Archivo,sans-serif;font-style:normal;color:var(--r)}
@@ -7911,6 +7908,11 @@ a.qn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .pnx-pz-c small{font:900 12px/1 Archivo,sans-serif;color:var(--gris2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pnx-pz-c.si small{color:#4FE0C1}
 .pnx-pz-c small u{text-decoration:none}
+/* 📏 el alto de los cuadritos está medido para que el cuadro de la Tienda mida lo mismo que antes de las piezas (02/12/2026,
+   contra e407afb: 230 px con saldo y 211 sin él, a 1333): px fijos y no proporción, así no cambia con el ancho */
+.pnx-pz.sin-saldo{--pz-h:93.9px}
+/* con la página agrandada (zoom 1.2 desde 1680) el redondeo cambia: medido a 1920 */
+@media (min-width: 1680px){.pnx-pz{--pz-h:99.33px}.pnx-pz.sin-saldo{--pz-h:92.83px}}
 
 /* 🎟️ EL PASE CON LO QUE VIENE (02/12/2026, `PnPase`): los próximos niveles y lo que abre cada uno, y la tarea de hoy */
 .pnx-viene{display:grid;gap:4px}
@@ -7941,6 +7943,9 @@ a.qn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .pnx-mi-f.hecha b{color:#9d927a}
 .pnx-mi-f.hecha small{color:#29B298}
 .pnx-mi-mas{font:700 11px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#C9B998}
+/* 📏 en el celular los seis cuadros miden lo que el más alto, y antes ése era Misiones con sus tres carteles (229 px): el
+   cartel solo se estira hasta ahí para que la fila mida lo de antes */
+@media (max-width: 899px){.pn .pn-mitades .pnx-mi .pn-cartel-c,.pn .pnx-mi .pn-cartel-c{min-height:112.2px}}
 
 /* 💡 contestado, un consejo del Pase en vez del mismo pedido (02/12/2026, `PnComentario`) */
 .pn .pnx-tip-av{background:#2a2410;color:#F5D76E}
@@ -7951,7 +7956,10 @@ a.qn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
    Los que mandan quedan apretados al medio con negro a los costados»): el tope pasa de 1200 a 1400, el mismo del
    escenario de arriba (`--gut-esc` de estilo.css), así las dos partes terminan en la misma línea. Sólo el Inicio
    (`.pg-ini`, App.jsx): las demás páginas siguen con el suyo */
-@media (min-width: 900px){.app .pg-ini > :is(.lobby,.rlf,.sec){--gut:max(40px, calc((100% - 1400px) / 2))}}
+/* ⚖️ …MENOS EL LOBBY (02/12/2026, la tercera vuelta, Dlx: «¿seguro que están en su tamaño original?»): con 1400 el panel se
+   ensanchaba y la carta del medio y los cuadros de los costados cambiaban de alto (a 1920, 727 contra 777). El lobby
+   (MES AWARDS, la fila de arriba, Ahora mismo y el panel) vuelve a su tope de 1200 y sus cuadros miden lo de antes */
+@media (min-width: 900px){.app .pg-ini > :is(.rlf,.sec){--gut:max(40px, calc((100% - 1400px) / 2))}}
 /* 🏟️ EL FONDO PROPIO EN LOS QUE MANDAN, DETRÁS DE LA CARA Y EL NOMBRE (02/12/2026, Dlx: «los fondos… que se vayan o que
    entren bien»). La capa de fondo_propio.jsx se apaga al 55 % de la fila, y en esta fila eso es casi todo: la imagen de
    alguien (una botella, un paisaje) cruzaba la barra y el número. Acá se queda en la parte de la persona —el puesto, su

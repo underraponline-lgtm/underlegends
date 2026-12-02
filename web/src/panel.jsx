@@ -1643,7 +1643,7 @@ export function PnTienda({ saldo, dc, cuadro = false, liga = null }) {
         <div className="pn-ti2-cab"><h4>Tienda</h4>
           {saldo != null ? <span className="pn-ti2-bill"><i aria-hidden="true">$</i><b>{num(saldo)}</b></span> : null}</div>
         {items.length ? (
-          <span className="pnx-pz">
+          <span className={'pnx-pz' + (saldo == null ? ' sin-saldo' : '')}>
             <em className="pnx-et">{nueva.yo ? 'Para ti' : 'Nuevo hoy en la vitrina'}</em>
             <span className="pnx-pz-l">
               {items.map((x) => {
