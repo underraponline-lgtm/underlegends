@@ -2,7 +2,8 @@
 // gusta, pásalo a la página real»*. Es Publicaciones contada como un diario deportivo, un día por edición:
 //   · arriba el número de la edición, la fecha y los cuatro números de la semana (lo que eran los «Minis» del costado);
 //   · el TITULAR: el campeón de la noche con la escena de su servidor, su cara y su podio; la cita en primera persona
-//     (la regla de la 5.46: cada publicación la firma quien la protagoniza) y el hilo abierto con respuestas rápidas;
+//     (la regla de la 5.46: cada publicación la firma quien la protagoniza) y sus comentarios (desde el 02/12/2026, los
+//     mismos de todo el sitio: `SocialPub`, más abajo);
 //   · al costado: los resultados, «Felicita hoy» (lo que nadie felicitó: reemplaza a «Lo más felicitado», que con 1 o 2
 //     felicitaciones por publicación no decía nada), «Tu día acá» (las Tareas del Pase de esta página) y lo que viene;
 //   · «Lo que pasó»: cada publicación con su PORTADA (Dlx: *«me gusta que haya fotos de portada por cada publicación…
@@ -19,8 +20,9 @@ import { ksDe, limpio, nombreEv, num, siglaDe, utc } from './liga.js';
 import { escenaDe } from './arriba.jsx';
 import { SonidoChip } from './sonido_chip.jsx';
 import { Cara, Carta, accion } from './piezas.jsx';
-import { Hilo, delHilo } from './comentarios.jsx';
-import { LuSocial } from './medio.jsx';
+import { comentarAca, delHilo } from './comentarios.jsx';
+import { LuNube, LuSocial } from './medio.jsx';
+import { ComentariosFlotantes } from './flotantes.jsx';
 import { pedirLigas } from './ligas_datos.js';
 import CSS_ED from './css/edicion.css?inline';
 import { usarCss } from './css.js';
@@ -148,7 +150,6 @@ function Reto({ liga, it }) {
 function Nota({ liga, it, xs, A, P, H, fuerte, reto }) {
   const c = H.contenido(liga, it, H.pub);
   if (!c) return null;
-  const hilo = it.id ? delHilo(it, Date.now()) : [];
   const logro = !!H.LOGROS[it.tipo];
   const k = ksDe(it)[0];
   const srv = DE_SERVIDOR.has(it.tipo);
@@ -160,11 +161,11 @@ function Nota({ liga, it, xs, A, P, H, fuerte, reto }) {
         <h4>{c.txt}</h4>
         {c.det ? <small className="ed-det">{c.det}</small> : null}
         <div className="ed-firma"><H.Autor liga={liga} it={it} pub={H.pub} />{k && !srv ? <Seguir liga={liga} k={k} /> : null}<time>{H.hace(liga, it.t)}</time></div>
-        <div className="ed-acc">{logro ? <H.Felicitar liga={liga} it={it} A={A} /> : null}{c.acc}{it.id ? <LuSocial liga={liga} it={it} A={A} hilo={hilo} P={P} sinCm /> : null}</div>
+        {logro || c.acc ? <div className="ed-acc">{logro ? <H.Felicitar liga={liga} it={it} A={A} /> : null}{c.acc}</div> : null}
         {/* 🔊 la que tiene sonido, como Instagram (22/11/2026): el logro con el beat de su estilo */}
         {it.id ? <SonidoChip id={it.id} estilo={H.sonidoDe(it)} /> : null}
         {reto ? <Reto liga={liga} it={it} /> : null}
-        {it.id ? <Hilo liga={liga} it={it} ver={chica() ? 1 : 2} rapidas /> : null}
+        <SocialPub liga={liga} it={it} A={A} P={P} />
         <OcultarMods it={it} fijo={liga.muroFijo} />
       </div>
     </article>
@@ -350,6 +351,48 @@ export function useDias(liga, todos) {
     return out;
   }, [todos, liga]);
 }
+// ⚡ «ÚLTIMA HORA», ARRIBA DE TODO (02/12/2026, Dlx: «Publicaciones se siente muy cargada… pon Última hora arriba»). Era la
+// cinta de la edición, debajo de los círculos y del buscador, y sólo en la compu: ahora es lo primero de la página, en el
+// celular también. Lo del día de la edición que se está mirando.
+// (sin nombre —el resumen de la noche, una liga— va sólo lo que pasó: salía «: RESUMEN DE LA NOCHE»)
+function tickDe(liga, xs, H) {
+  return xs.filter((it) => it.tipo !== 'svred').slice(0, 12).map((it) => {
+    const c = H.contenido(liga, it, H.pub);
+    if (!c) return '';
+    const q = DE_SERVIDOR.has(it.tipo) ? siglaDe(liga.svDe(it)) : limpio(quien1(it));
+    const que = typeof c.txt === 'string' ? c.txt : c.cat;
+    return q ? q + ': ' + que : que;
+  }).filter(Boolean);
+}
+export function UltimaHora({ liga, D, H }) {
+  if (!D) return null;
+  const tick = tickDe(liga, D.xs, H);
+  if (!tick.length) return null;
+  return (
+    <div className="ed ed-arriba">
+      <div className="ed-ticker" aria-label="Última hora"><b>Última hora</b><div className="ed-pista"><span className="ed-ti">{tick.map((t, i) => <span key={i}>{t}</span>)}</span><span className="ed-ti" aria-hidden="true">{tick.map((t, i) => <span key={i}>{t}</span>)}</span></div></div>
+    </div>
+  );
+}
+
+// 💬 LOS COMENTARIOS, COMO EN EL RESTO DE LA PÁGINA (02/12/2026, Dlx: «que los comentarios se vean y funcionen igual en todos
+// lados»). Eran tres cosas distintas: acá el hilo abierto con respuestas rápidas, en la lista el globo que llevaba a la hoja
+// de la publicación, y en el Inicio y el perfil las reacciones con el último comentario que abren la hoja encima. Ahora es
+// esto último en todos lados: `LuSocial` (reacciones y el globo) y debajo el último comentario (`LuNube`) o, en lo grande
+// con 2 o más, los que flotan (`ComentariosFlotantes`), lo mismo que la novedad grande del Inicio. Tocar cualquiera abre
+// la misma hoja (`comentarAca`, la de App.jsx), sin salir de donde estás
+export function SocialPub({ liga, it, A, P, grande = false }) {
+  if (!it || !it.id) return null;
+  const hilo = delHilo(it, Date.now());
+  return (
+    <div className="ed-soc">
+      <LuSocial liga={liga} it={it} A={A} hilo={hilo} P={P} aca />
+      {grande && hilo.length >= 2 ? <ComentariosFlotantes liga={liga} it={it} hilo={hilo} cls="cfl-feat" onAbrir={() => comentarAca(it)()} />
+        : <LuNube liga={liga} it={it} hilo={hilo} n={grande ? 2 : 1} aca />}
+    </div>
+  );
+}
+
 // 📰 la cabecera de la edición: el número, la fecha y los cuatro números de la semana. Va aparte del resto porque los
 // círculos y el buscador quedan entre las dos, siempre en el mismo lugar (si cambiaran de lugar al escribir la primera
 // letra —la edición pasa a la lista—, el buscador perdería el foco)
@@ -465,15 +508,6 @@ export function Edicion({ liga, todos, dias, di, setDi, A, P, H }) {
   // 📲 las redes de los socios (bot/redes_socios.py, 28/11/2026): lo más nuevo, en su sección como las promos
   const redes = todos.filter((it) => it.tipo === 'svred' && it !== h).slice(0, 6);
   const chats = xs.filter((it) => it.tipo === 'svchat').concat(di === 0 ? (dias[1] || { xs: [] }).xs.filter((it) => it.tipo === 'svchat') : []).slice(0, 6);
-  // (sin nombre —el resumen de la noche, una liga— va sólo lo que pasó: salía «: RESUMEN DE LA NOCHE»)
-  const tick = xs.filter((it) => it.tipo !== 'svred').slice(0, 12).map((it) => {
-    const c = H.contenido(liga, it, H.pub);
-    if (!c) return '';
-    const q = DE_SERVIDOR.has(it.tipo) ? siglaDe(liga.svDe(it)) : limpio(quien1(it));
-    const que = typeof c.txt === 'string' ? c.txt : c.cat;
-    return q ? q + ': ' + que : que;
-  }).filter(Boolean);
-  const hiloH = h && h.id ? delHilo(h, Date.now()) : [];
   // 🧩 las piezas de «Lo que pasó», en orden: lo fuerte, la jornada de liga, lo demás y los grupos. «¿Le quieres ganar?» va
   // una vez por servidor (el titular primero): salía «Avisarme de CYH» en cada nota de CYH
   const conReto = new Set(h && h.tipo === 'campeon' ? [liga.svDe(h)] : []);
@@ -494,9 +528,6 @@ export function Edicion({ liga, todos, dias, di, setDi, A, P, H }) {
 
   return (
     <div className="ed">
-      {tick.length ? (
-        <div className="ed-ticker" aria-label="Última hora"><b>Última hora</b><div className="ed-pista"><span className="ed-ti">{tick.map((t, i) => <span key={i}>{t}</span>)}</span><span className="ed-ti" aria-hidden="true">{tick.map((t, i) => <span key={i}>{t}</span>)}</span></div></div>
-      ) : null}
       <div className="ed-portada">
         {h && ch ? (
           <article className={'ed-prin ed-t-' + tono(h)} data-pub={h.id || undefined}>
@@ -504,9 +535,9 @@ export function Edicion({ liga, todos, dias, di, setDi, A, P, H }) {
             <p className="ed-kicker">{fijada ? <span className="ed-fija">📌 Fijada</span> : null}{ch.cat}{h.part ? ' · ' + h.part + ' raperos' : ''}</p>
             <h2 className="ed-tit">«{ch.txt}»</h2>
             <p className="ed-bajada"><b>{limpio(quien1(h) || '')}</b>{quien1(h) ? ', ' + H.hace(liga, h.t).toLowerCase() + '. ' : ''}{podio.map((p) => limpio(quien1(p)) + (p.puesto === 'Subcampeón' ? ' salió segundo' : ' salió tercero')).join(' y ')}{podio.length ? '.' : ''}</p>
-            <div className="ed-acc">{H.LOGROS[h.tipo] ? <H.Felicitar liga={liga} it={h} A={A} /> : null}{ch.acc}{h.id ? <LuSocial liga={liga} it={h} A={A} hilo={hiloH} P={P} sinCm /> : null}</div>
+            {H.LOGROS[h.tipo] || ch.acc ? <div className="ed-acc">{H.LOGROS[h.tipo] ? <H.Felicitar liga={liga} it={h} A={A} /> : null}{ch.acc}</div> : null}
             {h.tipo === 'campeon' ? <Reto liga={liga} it={h} /> : null}
-            {h.id ? <Hilo liga={liga} it={h} ver={4} rapidas /> : null}
+            <SocialPub liga={liga} it={h} A={A} P={P} grande />
             <OcultarMods it={h} fijo={liga.muroFijo} />
           </article>
         ) : null}

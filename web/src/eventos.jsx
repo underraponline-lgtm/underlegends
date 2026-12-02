@@ -20,6 +20,8 @@ import { EstiloMods } from './mods_estilo.jsx';
 import { NombreT } from './puesto.js';
 // 🎯 «Busco batalla» (29/11/2026): la misma cola que el panel de buscar-batalla en DRA (bot/busco.js). Apagado hasta los 3.000
 import { BuscoBatalla } from './busco.jsx';
+// 🎙️▶ los eventos grabados, arriba y en cada evento (02/12/2026, Dlx: «la gente no sabe que los eventos se graban»)
+import { BotonVerEvento, GrabadosArriba, abrirEvento, useGrabLlave, useRecientes } from './eventos_grabados.jsx';
 
 // 🎨 su CSS, con su pedazo (web/src/css/eventos.css)
 usarCss('eventos', CSS_PAGINA);
@@ -432,7 +434,9 @@ function Sigla({ liga, sv }) {
 // chip—. Tocarla lo abre abajo, en el elegido. `conDia`: en las listas de varios días, la fecha arriba de la hora
 // `ultimo`: en «Lo último que se jugó» la pastilla «TERMINÓ» no se dibuja (22/11/2026, la 2.ª revisión · Von Restorff):
 // en una lista que ya se llama así eran 30 de 35 iguales y tapaban a las 5 que tienen campeón
-function Fila({ liga, it, sel, onSel, conDia, ultimo }) {
+// 🎙️ `grab`: el evento tiene grabación (eventos_grabados.jsx): al lado de la fila, su ▶ (un botón aparte: adentro de la fila
+// sería un botón dentro de otro)
+function Fila({ liga, it, sel, onSel, conDia, ultimo, grab }) {
   const e = it.c;
   const ll = e.ll ? (liga.d.llaves || {})[e.ll] : null;
   const camp = ll ? liga.campeon(ll) : [];
@@ -443,7 +447,7 @@ function Fila({ liga, it, sel, onSel, conDia, ultimo }) {
   // 🔑 sin una hora que se pueda leer (`sh`, 18/11/2026): «—» en la columna (no entra «anunciado …») y lo dice al lado
   const sh = it.est === 'prox' && !!e.sh;
   return (
-    <li id={idEv(e)}>
+    <li id={idEv(e)} className={grab ? 'egr-con' : undefined}>
       <button type="button" className={'evl-f es-' + it.est + (sel ? ' sel' : '') + (liga.esDorado(e.n, e.sv) ? ' dorado' : '')} style={{ '--c': color }}
         aria-pressed={!!sel} onClick={onSel}>
         {sh ? <span className="evp-tlh" aria-hidden="true"><b>—</b></span> : <HoraCol t={e.t} dia={conDia ? fechaFija(liga, e.t) : ''} />}
@@ -454,6 +458,7 @@ function Fila({ liga, it, sel, onSel, conDia, ultimo }) {
           <span className="evl-camp">{fc.length ? <Pila liga={liga} filas={fc} /> : null}<b>{camp.length ? nombreCamp(camp) : it.campVivo}</b></span>
         ) : ultimo && txt === 'TERMINÓ' ? null : <span className={'evl-est' + (it.est === 'vivo' ? ' vivo' : '')}>{txt}</span>}
       </button>
+      {grab ? <button type="button" className="egr-fila" onClick={() => abrirEvento(e.ll)} aria-label={'Ver el evento grabado: ' + nombreCal(liga, e)} title="Ver el evento grabado">▶</button> : null}
     </li>
   );
 }
@@ -468,7 +473,7 @@ const durDe = (liga, c) => {
 // color de su servidor, en su hora y con su largo estimado; lo que ya pasó, apagado; lo en vivo, con borde rojo; el
 // campeón, un punto dorado con su inicial. La línea de «ahora», sólo en el día de hoy. En el teléfono se desliza de
 // costado con la columna de los servidores fija
-function Guia({ liga, items, sel, onSel, esHoy }) {
+function Guia({ liga, items, sel, onSel, esHoy, grab }) {
   const xs = items.filter((it) => !isNaN(utc(it.c.t))).map((it) => ({ it, h: minutosDelDia(it.c.t) / 60, d: durDe(liga, it.c), k: 0 }));
   if (!xs.length) return null;
   const H0 = Math.min(6, Math.floor(Math.min(...xs.map((x) => x.h))));
@@ -515,7 +520,7 @@ function Guia({ liga, items, sel, onSel, esHoy }) {
                       aria-pressed={sel === id} aria-label={nombreCal(liga, e) + ', ' + horaEv(liga, y.it) + (g.length ? ', ganó ' + nombreCamp(g) : y.it.est === 'vivo' ? ', en vivo' : '')}
                       title={nombreCal(liga, e) + ' · ' + horaEv(liga, y.it) + (g.length ? ' · ganó ' + nombreCamp(g) : '')} onClick={() => onSel(id)}>
                       {/* 🔑 sin una hora que se pueda leer (`sh`, 18/11/2026), «anunciado …» (`horaEv`): va en la hora de publicación */}
-                      <b>{nombreCal(liga, e)}</b><small>{horaEv(liga, y.it)}{y.it.est === 'vivo' ? ' · en vivo' : y.it.est === 'cancelado' ? ' · cancelado' : y.it.est === 'pausa' ? ' · en pausa' : ''}</small>
+                      <b>{nombreCal(liga, e)}</b><small>{horaEv(liga, y.it)}{y.it.est === 'vivo' ? ' · en vivo' : y.it.est === 'cancelado' ? ' · cancelado' : y.it.est === 'pausa' ? ' · en pausa' : ''}{grab && e.ll && grab.has(String(e.ll)) ? ' · ▶ grabado' : ''}</small>
                       {/* la cara del campeón y no su inicial (22/11/2026, la 2.ª revisión · reconocer antes que recordar): un
                           círculo con una «M» no se entendía sin pasar el mouse */}
                       {cp ? (() => { const q = liga.quien(String(cp).trim()); return <Cara liga={liga} k={q ? q.k : ''} nombre={String(cp).trim()} cls="cara evg-cp" />; })() : null}
@@ -625,6 +630,8 @@ function Elegido({ liga, it, sig, pub, Ap }) {
   const det = detalleDe(liga, e, ll, true);
   // la llave en vivo (o recién terminada, sin procesar): de a una ronda si trae rondas, si no el cuadro
   const Lx = !ll && it.L && !it.arriba ? it.L : null;
+  // 🎙️▶ terminado y con llave: si se grabó, se ve desde acá (sin entrar a la llave)
+  const Gll = useGrabLlave(est === 'hecho' && e.ll ? e.ll : null, liga.diaClave(e.t));
   return (
     <article className={'evs es-' + est + (dor ? ' dorado' : '')} style={{ '--c': color }} id="ev-elegido" aria-label={nombreCal(liga, e)}>
       <header className="evs-cab">
@@ -674,6 +681,7 @@ function Elegido({ liga, it, sig, pub, Ap }) {
       {/* 🎭 marcarlo de estilo, con los lápices de Mods (20/11/2026): Dlx, o el staff de su servidor si es Tier 1 o 2 */}
       <EstiloMods e={e} />
       <div className="evs-acc">
+        <BotonVerEvento ll={e.ll} G={Gll} />
         <Acciones liga={liga} e={e} L={it.L} fut={est === 'prox'} ll={est === 'hecho' && camp.length ? ll : null} est={est} />
         {pub ? <Aplauso liga={liga} it={pub} A={Ap} /> : null}
       </div>
@@ -1204,6 +1212,9 @@ export function Eventos({ liga, vivoL, dia: diaRuta, avisos }) {
   const bajarSel = useRef(false);
   // 👏 felicitar al campeón desde el elegido: su publicación del muro, por el número de la llave (como en Campeones)
   const Ap = useAplausos();
+  // 🎙️ los eventos grabados más nuevos (eventos_grabados.jsx): su ▶ en la lista y la marca en la guía
+  const rec = useRecientes();
+  const grab = useMemo(() => new Set((rec || []).map((x) => String(x.ll))), [rec]);
   const pubs = useMemo(() => {
     const m = {};
     (liga.muro || []).forEach((it) => { if (it.tipo === 'campeon' && it.id && it.ll != null && !m[String(it.ll)]) m[String(it.ll)] = it; });
@@ -1310,7 +1321,7 @@ export function Eventos({ liga, vivoL, dia: diaRuta, avisos }) {
   const de = (est) => itemsDia.filter((it) => it.est === est);
   const selVis = selIt ? selIt.id : '';
   // un evento de otro día (lo que viene, lo último): tocarlo abre su día con él elegido
-  const filaOtra = (c, est) => { const it = { c, est, id: idEv(c) }; return <Fila key={it.id} liga={liga} it={it} conDia ultimo={est === 'hecho'} onSel={() => abrirDia(liga.diaClave(c.t), c)} />; };
+  const filaOtra = (c, est) => { const it = { c, est, id: idEv(c) }; return <Fila key={it.id} liga={liga} it={it} conDia ultimo={est === 'hecho'} grab={!!c.ll && grab.has(String(c.ll))} onSel={() => abrirDia(liga.diaClave(c.t), c)} />; };
 
   // ── la tira: de 6 días atrás a 2 adelante, y los días de la semana que pasó con algo ──
   const tiraDias = [];
@@ -1512,6 +1523,9 @@ export function Eventos({ liga, vivoL, dia: diaRuta, avisos }) {
           {momento}
         </section>
       </div>
+      {/* 🎙️▶ ARRIBA, LO GRABADO (02/12/2026, Dlx: «la gente no sabe que los eventos se graban»): los últimos eventos con
+          grabación, y cada uno se escucha sin entrar a la llave. Sin ninguno, no se dibuja */}
+      <GrabadosArriba liga={liga} cls="evp-cuerpo" />
       <BuscoBatalla />
       <nav data-tuto="ev-dias" className="evp-dias" aria-label="Días">
         <div className="evp-dias-in" ref={tira}>
@@ -1599,12 +1613,12 @@ export function Eventos({ liga, vivoL, dia: diaRuta, avisos }) {
                 </div>
               ) : null}
             </div>
-            {itemsDia.length && forma === 'hora' ? <Guia liga={liga} items={itemsDia} sel={selVis} onSel={ver} esHoy={dia === hoyK} /> : null}
+            {itemsDia.length && forma === 'hora' ? <Guia liga={liga} items={itemsDia} sel={selVis} onSel={ver} esHoy={dia === hoyK} grab={grab} /> : null}
             {itemsDia.length && forma === 'lista' ? (
               <div className="evp-grupos">
                 {[['vivo', '● En vivo'], ['pausa', '⏸ En pausa'], ['prox', dia === hoyK ? 'Más tarde' : 'Por disputarse'], ['hecho', 'Terminados'], ['cancelado', 'Cancelados']].map(([est, t]) => (de(est).length ? (
                   <section key={est} className="grupo"><h3 className={'g-t' + (est === 'vivo' ? ' vivo' : '')}>{t}</h3>
-                    <ol className="evl">{de(est).map((it) => <Fila key={it.id} liga={liga} it={it} sel={selVis === it.id} onSel={() => ver(it.id)} />)}</ol></section>
+                    <ol className="evl">{de(est).map((it) => <Fila key={it.id} liga={liga} it={it} sel={selVis === it.id} grab={!!it.c.ll && grab.has(String(it.c.ll))} onSel={() => ver(it.id)} />)}</ol></section>
                 ) : null))}
               </div>
             ) : null}

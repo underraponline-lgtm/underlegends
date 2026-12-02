@@ -25,12 +25,12 @@ import { Miniatura, abrirVideo } from './video.jsx';
 import { useAplausos } from './aplausos.js';
 import { Hilo, delHilo, useComentarios } from './comentarios.jsx';
 import { barraDe } from './sugeridos.jsx';
-import { LuNube, LuSocial } from './medio.jsx';
+import { LuSocial } from './medio.jsx';
 import { usePase, usePases } from './pase.js';
 import { SelloPremium, esPremium } from './sello.jsx';
 import { PopCab } from './pop.jsx';
 import { useCalma } from './anima.js';
-import { EdCab, Edicion, useDias } from './edicion.jsx';
+import { EdCab, Edicion, SocialPub, UltimaHora, useDias } from './edicion.jsx';
 import { PLATAFORMA } from './publicaciones.jsx';
 import CSS_PAGINA from './css/publicaciones2.css?inline';
 import { usarCss } from './css.js';
@@ -552,12 +552,13 @@ function useVisto(muro) {
 // cada publicación. Ahora cada pieza es una que el Inicio ya tiene:
 // - ARRIBA, EL ESCENARIO: lo más fuerte de estos días (campeón, caza, la noche, MES AWARDS) con la escena de su servidor
 //   (`escenaDe()`, las mismas de arriba.jsx), su carta, Felicitar y la tira para pasar a los otros (8 s, quieto con el mouse).
-// - LOS CÍRCULOS DE LAS HISTORIAS son los servidores: tocar uno filtra; el aro verde, si trae algo desde tu última visita.
+// - (LOS CÍRCULOS DE LAS HISTORIAS, uno por servidor, se fueron el 02/12/2026: Dlx, «se siente muy cargada… quita los
+//   círculos de historias de arriba». Un servidor se busca por su sigla en el buscador.)
 // - EL BUSCADOR Y LOS CHIPS DE LA CAMPANA, pegados arriba, con cuántas hay de cada cosa.
 // - LAS FILAS DE LO ÚLTIMO: lo fuerte grande y con Felicitar; lo demás en renglón; los del mismo día, juntos (cartas en
 //   abanico, rangos en fila, anuncios en lista). Las reacciones y la nube son las de Lo último (`LuSocial`, `LuNube`).
-// - LOS COMENTARIOS YA NO VAN ABIERTOS: la nube con el último y «💬 N», que abre la hoja (`#/publicaciones/<id>`, el mismo
-//   link de la campana y de Lo último).
+// - LOS COMENTARIOS YA NO VAN ABIERTOS: la nube con el último y «💬 N», que abre la hoja. Desde el 02/12/2026 son los mismos
+//   del resto del sitio en toda la página, también en la edición (`SocialPub` de edicion.jsx), y abren la hoja encima.
 // - EL DÍA MÁS NUEVO, ENTERO; los anteriores en una caja (sus campeones en miniatura y cuántas hubo de cada cosa) que se
 //   abre. Con un filtro, la búsqueda o un servidor elegido, todo entero: ahí la lista ya es corta.
 // - AL COSTADO, los minis del panel (tocar uno filtra), lo más felicitado, las encuestas en corto y la campana. En el
@@ -604,7 +605,7 @@ function cartaDe(liga, k) {
 }
 
 // ── arriba: el escenario, con lo más fuerte de estos días ──
-function Escenario({ liga, xs, A }) {
+function Escenario({ liga, xs, A, P }) {
   const pub = usePases();
   const [i, setI] = useState(0);
   const [quieto, setQuieto] = useState(false);
@@ -642,8 +643,9 @@ function Escenario({ liga, xs, A }) {
           </div>
           <h1 className="pw-grito">{plano(liga, it)}</h1>
           {c.det ? <p className="pw-esc-sub">{c.det}</p> : null}
-          <div className="pw-esc-acc">{LOGROS[it.tipo] ? <Felicitar liga={liga} it={it} A={A} /> : null}{c.acc}
-            {it.id ? <a className="pb-a" href={'#/publicaciones/' + it.id}>💬 Comentar</a> : null}</div>
+          <div className="pw-esc-acc">{LOGROS[it.tipo] ? <Felicitar liga={liga} it={it} A={A} /> : null}{c.acc}</div>
+          {/* 💬 los comentarios como en el resto de la página (02/12/2026): era un «💬 Comentar» que llevaba a otra hoja */}
+          <SocialPub liga={liga} it={it} A={A} P={P} />
         </div>
         <div className="pw-esc-vis">{vis}</div>
       </div>
@@ -663,34 +665,6 @@ function Escenario({ liga, xs, A }) {
         </div>
       ) : null}
     </section>
-  );
-}
-
-// ── los círculos de las historias: cada servidor es un filtro ──
-function Circulos({ liga, todos, sv, setSv, sigo, visto }) {
-  const cnt = {};
-  const nuevo = {};
-  todos.forEach((it) => {
-    const s = liga.svDe(it);
-    if (!s) return;
-    cnt[s] = (cnt[s] || 0) + 1;
-    if (visto && utc(it.t) > visto) nuevo[s] = 1;
-  });
-  const svs = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]);
-  const sigoN = todos.filter((it) => ksDe(it).some((k) => sigo.includes(k))).length;
-  return (
-    <nav className="pw-circ" aria-label="Por servidor">
-      <button type="button" className={sv ? '' : 'on'} aria-pressed={!sv} onClick={() => setSv('')}>
-        <span className="pw-aro"><img alt="" src="/ul.png" /></span><small>Todo</small></button>
-      {sigoN ? <button type="button" className={sv === 'sigo' ? 'on' : ''} aria-pressed={sv === 'sigo'} onClick={() => setSv(sv === 'sigo' ? '' : 'sigo')}>
-        <span className="pw-aro ico" aria-hidden="true">★</span><small>A quien sigo</small></button> : null}
-      {svs.map((s) => (
-        <button type="button" key={s} className={sv === s ? 'on' : ''} aria-pressed={sv === s} onClick={() => setSv(sv === s ? '' : s)}
-          aria-label={siglaDe(s) + ': ' + cnt[s] + ' publicaciones'}>
-          <span className={'pw-aro' + (nuevo[s] ? ' nuevo' : '')}><img alt="" src={liga.logo(s)} /><em>{cnt[s]}</em></span><small>{siglaDe(s)}</small>
-        </button>
-      ))}
-    </nav>
   );
 }
 
@@ -828,10 +802,10 @@ export function Fila({ liga, it, A, P, nuevo }) {
   const pub = usePases();
   const c = contenido(liga, it, pub);
   if (!c) return null;
-  const hilo = it.id ? delHilo(it, Date.now()) : [];
   const logro = !!LOGROS[it.tipo];
   const tono = 'c-' + (COLOR[it.tipo] || (ANUNCIOS[it.tipo] ? 'a' : 'n'));
-  const social = it.id && it.tipo !== 'flyer' ? <><LuSocial liga={liga} it={it} A={A} hilo={hilo} P={P} /><LuNube liga={liga} it={it} hilo={hilo} /></> : null;
+  // 💬 los comentarios como en el resto de la página (02/12/2026, `SocialPub` de edicion.jsx): abren la hoja encima
+  const social = it.id && it.tipo !== 'flyer' ? <SocialPub liga={liga} it={it} A={A} P={P} grande={fuerte(it)} /> : null;
   // 🔊 las que tienen sonido, como Instagram (22/11/2026): la promo con su canción, el logro con el beat de su estilo
   const son = it.id ? <SonidoChip id={it.id} estilo={sonidoDe(it)} /> : null;
   if (fuerte(it)) {
@@ -1132,8 +1106,12 @@ export function Publicaciones({ liga, enc, foco = '' }) {
   let raya = false;
   return (
     <div className="pw">
-      {lista ? <Escenario liga={liga} xs={destacadas} A={A} /> : <EdCab liga={liga} todos={todos} D={eds[Math.min(di, eds.length - 1)]} H={H} />}
-      <Circulos liga={liga} todos={todos} sv={sv} setSv={setSv} sigo={sigo} visto={visto} />
+      {/* ⚡ «Última hora», lo primero de la página (02/12/2026, Dlx: «se siente muy cargada… pon Última hora arriba») */}
+      {lista ? null : <UltimaHora liga={liga} D={eds[Math.min(di, eds.length - 1)]} H={H} />}
+      {lista ? <Escenario liga={liga} xs={destacadas} A={A} P={P} /> : <EdCab liga={liga} todos={todos} D={eds[Math.min(di, eds.length - 1)]} H={H} />}
+      {/* ⭕ los círculos de los servidores (las «historias» de arriba) se fueron (02/12/2026, Dlx: «quita los círculos de
+          historias de arriba»). Un servidor se sigue buscando por su sigla en el buscador, y «A quien sigo» queda en su
+          cuadro («Sigo») */}
       <div ref={marca} aria-hidden="true" />
       <div data-tuto="pb-fil" className="pw-barra">
         <label className="pw-busca"><Ico n="buscar" t={16} />

@@ -28,8 +28,13 @@
 .ed-franja span { font: 700 11.5px/1.1 'Barlow Condensed', Archivo, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--esc-gris); }
 .ed-solo-pc { display: none; }
 
-/* ── la cinta de última hora (en la compu; con menos movimiento, quieta) ── */
-.ed-ticker { display: none; }
+/* ── la cinta de última hora: arriba de todo, en la compu y en el celular (02/12/2026; con menos movimiento, quieta) ── */
+.ed-ticker { display: flex; gap: 12px; align-items: center; overflow: hidden; white-space: nowrap; padding: 9px var(--ed-g); background: var(--esc-tinta); color: var(--escenario); }
+.ed-ticker > b { position: relative; z-index: 1; flex: none; padding: 5px 8px; background: var(--escenario); color: var(--esc-tinta); font: 800 13px/1 'Barlow Condensed', Archivo, sans-serif; letter-spacing: .1em; text-transform: uppercase; box-shadow: 12px 0 0 var(--esc-tinta); }
+.ed-pista { display: flex; animation: ed-corre 70s linear infinite; }
+.ed-ticker:hover .ed-pista, .ed-ticker:focus-within .ed-pista { animation-play-state: paused; }
+.ed-ti { display: inline-flex; gap: 26px; padding-right: 26px; font: 700 14px/1 'Barlow Condensed', Archivo, sans-serif; letter-spacing: .03em; text-transform: uppercase; }
+.ed-ti > span::before { content: '▲ '; }
 @keyframes ed-corre { to { transform: translateX(-50%); } }
 
 /* ── la portada ── */
@@ -226,12 +231,6 @@
   .ed-mast-mid { grid-template-columns: auto minmax(0, 1fr); gap: 24px; }
   .ed-franja { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .ed-solo-pc { display: inline; }
-  .ed-ticker { display: flex; gap: 12px; align-items: center; overflow: hidden; white-space: nowrap; padding: 9px var(--ed-g); background: var(--esc-tinta); color: var(--escenario); }
-  .ed-ticker > b { position: relative; z-index: 1; flex: none; padding: 5px 8px; background: var(--escenario); color: var(--esc-tinta); font: 800 13px/1 'Barlow Condensed', Archivo, sans-serif; letter-spacing: .1em; text-transform: uppercase; box-shadow: 12px 0 0 var(--esc-tinta); }
-  .ed-pista { display: flex; animation: ed-corre 70s linear infinite; }
-  .ed-ticker:hover .ed-pista, .ed-ticker:focus-within .ed-pista { animation-play-state: paused; }
-  .ed-ti { display: inline-flex; gap: 26px; padding-right: 26px; font: 700 14px/1 'Barlow Condensed', Archivo, sans-serif; letter-spacing: .03em; text-transform: uppercase; }
-  .ed-ti > span::before { content: '▲ '; }
   .ed-portada { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 28px; padding: 24px var(--ed-g); }
   .ed-tit { font-size: clamp(36px, 4.6vw, 72px); }
   /* 🧱 una grilla de filas de 2 px y no `columns` (revisión 22/11/2026, `useMamposteria` en edicion.jsx): cada nota va a la

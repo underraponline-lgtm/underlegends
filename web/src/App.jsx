@@ -22,6 +22,8 @@ import { irSinHistoria, pasosEnInicio, quiereBienvenida, quiereTutorial } from '
 import { ComoFunciona } from './comofunciona.jsx';
 import { AvisoVersion } from './novedad.jsx';
 import { PopTuVideo } from './tu_video.jsx';
+// 🎙️▶ el evento grabado encima de cualquier página y «Apareciste en un video» (02/12/2026, eventos_grabados.jsx)
+import { GrabadosGlobal } from './eventos_grabados.jsx';
 // 🎁 la prueba de 14 días del Premium, flotando abajo para quien puede reclamarla (01/12/2026, premium_flot.jsx)
 import { PruebaFlotante } from './premium_flot.jsx';
 import { FranjaMods } from './mods.jsx';
@@ -1071,6 +1073,7 @@ const lugar = sv ? 'sv/' + sv : pagina === 'crew' || pagina === 'pais' || (pagin
           ve ella misma (espera a que no haya otra ventana). ⚠️ NO con `quiereTutorial()`: es «verdad» toda la primera semana,
           y justo los nuevos —el 42 % que juega una vez— no la verían nunca */}
       <Aislada reinicio={reinicio} n="TuVideo"><PopTuVideo muro={muro} yo={yo} pagina={pagina} ocupado={pagina === 'bienvenida'} /></Aislada>
+      <Aislada reinicio={reinicio} n="Grabados"><GrabadosGlobal liga={liga} yo={yo} pagina={pagina} ocupado={pagina === 'bienvenida'} /></Aislada>
       {pagina === 'bienvenida' ? <Aislada reinicio={reinicio} n="Bienvenida"><Suspense fallback={null}><Bienvenida liga={liga} dc={yo.dc} /></Suspense></Aislada> : null}
       {quiereTutorial() || repite.n ? <Aislada reinicio={reinicio} n="Tutorial"><Suspense fallback={null}><Tutorial liga={liga} dc={yo.dc} pagina={paginaMenu} sv={sv} pedido={repite} /></Suspense></Aislada> : null}
       {/* ❓ el «¿Cómo funciona?» de cada página con capítulo, y el aviso de que el tutorial es nuevo (comofunciona.jsx) */}

@@ -365,26 +365,7 @@
   .app .pw-tira{grid-auto-columns:minmax(0,1fr);padding:0 var(--gut,40px) 20px}
 }
 
-/* los círculos: cada servidor es un filtro */
-.pw-circ{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:14px 16px;background:var(--pw-panel);border-bottom:1px solid var(--pw-borde)}
-.pw-circ::-webkit-scrollbar{display:none}
-.pw-circ button{flex:none;display:grid;justify-items:center;gap:6px;width:62px;padding:0;border:0;background:none;color:var(--tinta);cursor:pointer}
-.pw-aro{position:relative;width:56px;height:56px;border-radius:50%;padding:3px;display:grid;place-items:center;background:#141417;box-shadow:0 0 0 2px var(--pw-borde2)}
-.pw-aro img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.pw-aro.ico{font:900 22px/1 Archivo,sans-serif;color:var(--pw-oro)}
-.pw-aro.nuevo{box-shadow:0 0 0 2.5px #29B298}
-.pw-circ button.on .pw-aro{box-shadow:0 0 0 3px #E41373}
-.pw-aro em{position:absolute;right:-5px;bottom:-3px;min-width:20px;height:18px;padding:0 4px;display:grid;place-items:center;border-radius:9px;background:var(--tinta);color:#030304;font:800 11px/1 Archivo,sans-serif;font-style:normal}
-.pw-circ small{max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
-.pw-circ button.on small{color:var(--tinta)}
-@media (hover: hover) and (pointer: fine){.pw-circ button:hover .pw-aro{box-shadow:0 0 0 2px var(--tinta)}}
-@media (min-width: 900px){.app .pw-circ{padding:16px var(--gut,40px)}}
-/* 🖱️ con el mouse, en una grilla que baja de renglón (revisión 22/11/2026): los 17 sumaban 1.411 px en 1.333, FFS quedaba
-   cortado en el borde y sin barra no se podía mover. Con el dedo sigue siendo una fila que se desliza */
-@media (hover: hover) and (pointer: fine){
-  .app .pw-circ{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:12px 8px;overflow:visible}
-  .app .pw-circ button{width:auto;min-width:0}
-}
+/* (los círculos de los servidores se fueron el 02/12/2026: Dlx, «quita los círculos de historias de arriba») */
 
 /* la barra pegada: el buscador y los chips de la campana */
 .pw-barra{position:sticky;top:0;z-index:4;display:grid;gap:10px;padding:10px 16px;background:rgba(3,3,4,.96);border-bottom:1px solid var(--pw-borde)}
@@ -503,6 +484,8 @@
 /* las reacciones de Lo último, acá */
 .pw .lu-soc{margin-top:2px}
 .pw .lu-nube{max-width:100%}
+/* en el escenario de arriba, la nube mide lo que mide en el Inicio (02/12/2026: los comentarios, iguales en todo el sitio) */
+.pw .pw-esc .lu-nube{max-width:460px}
 
 /* un día de antes, cerrado */
 .pw-res{display:grid;gap:12px;padding:14px;background:var(--pw-panel);border:1.5px solid var(--pw-borde)}
