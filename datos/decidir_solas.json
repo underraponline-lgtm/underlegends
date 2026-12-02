@@ -2,197 +2,6 @@
  "_leeme": "Lo que ✅ Decidir cerró o contestó solo, con la regla y la prueba (sheet/decidir.py, resolver_solo()), para «Lo que se resolvió solo» del Dashboard y su «Deshacer». «deshechas»: lo que Dlx deshizo; ninguna regla lo vuelve a tocar. Dlx, 13/10/2026.",
  "solas": [
   {
-   "id": "da750cdba1",
-   "tipo": "Nombre desconocido",
-   "sec": "VERSO ELITE VOL.1 · CH · 15/11 · #657",
-   "que": "¿Quién es «RESPIRACIÓN»?",
-   "r": "Es Efimero",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "alias de Efimero: estaba en la llamada del evento con un nombre parecido",
-   "t": 1794962381454,
-   "filas": [
-    1471
-   ],
-   "variantes": [
-    "RESPIRACIÓN"
-   ],
-   "escribio": {
-    "alias": [
-     "RESPIRACIÓN",
-     "Efimero"
-    ],
-    "filas": [
-     375
-    ]
-   }
-  },
-  {
-   "id": "b917d1393a",
-   "tipo": "Nombre desconocido",
-   "sec": "VERSO ELITE VOL.1 · CH · 15/11 · #657",
-   "que": "¿Quién es «RESPIRACIÓN 🇨🇱»?",
-   "r": "Es Efimero",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "alias de Efimero: estaba en la llamada del evento con un nombre parecido",
-   "t": 1794962381454,
-   "filas": [
-    1472
-   ],
-   "variantes": [
-    "RESPIRACIÓN 🇨🇱"
-   ],
-   "escribio": {
-    "alias": [
-     "RESPIRACIÓN",
-     "Efimero"
-    ],
-    "filas": [
-     375
-    ]
-   }
-  },
-  {
-   "id": "c85da6c660",
-   "tipo": "Nombre desconocido",
-   "sec": "COMPE CHOP NUEVO CEO · CH · 13/11 · #656",
-   "que": "¿Quién es «Lover»?",
-   "r": "Es alguien nuevo: alta con su cuenta 1510224298416017420",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con la cuenta que la llave menciona con ese nombre (1510224298416017420)",
-   "t": 1794962381454,
-   "filas": [
-    1467
-   ],
-   "variantes": [
-    "Lover"
-   ],
-   "escribio": {
-    "alta": [
-     "Lover",
-     "1510224298416017420"
-    ]
-   }
-  },
-  {
-   "id": "208362db8b",
-   "tipo": "Nombre desconocido",
-   "sec": "COMPE CHOP NUEVO CEO · CH · 13/11 · #656",
-   "que": "¿Quién es «astrid 🇲🇽»?",
-   "r": "Es alguien nuevo: alta con su cuenta 312312241909399552",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (312312241909399552)",
-   "t": 1794962381454,
-   "filas": [
-    1469
-   ],
-   "variantes": [
-    "astrid 🇲🇽"
-   ],
-   "escribio": {
-    "alta": [
-     "astrid",
-     "312312241909399552"
-    ]
-   }
-  },
-  {
-   "id": "f72f14e4ac",
-   "tipo": "Nombre desconocido",
-   "sec": "VERSO ELITE VOL.1 · CH · 15/11 · #657",
-   "que": "¿Quién es «beneroo🇨🇱»?",
-   "r": "Es alguien nuevo: alta con su cuenta 899160988480319508",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (899160988480319508)",
-   "t": 1794962381454,
-   "filas": [
-    1473
-   ],
-   "variantes": [
-    "beneroo🇨🇱"
-   ],
-   "escribio": {
-    "alta": [
-     "beneroo",
-     "899160988480319508"
-    ]
-   }
-  },
-  {
-   "id": "fb8814ad57",
-   "tipo": "Nombre desconocido",
-   "sec": "COMPE CHOP NUEVO CEO · CH · 13/11 · #656",
-   "que": "¿Quién es «Rizaz»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1794962381454,
-   "filas": [
-    1468
-   ],
-   "variantes": [
-    "Rizaz"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "b8e3e48561",
-   "tipo": "Alias posible",
-   "sec": "🪪 Identidad",
-   "que": "¿«Betelguese» es Benjixo? La cuenta de Benjixo en la Lista se anotó como «Betelguese», y en el ranking suman aparte. Si es la misma persona, los puntos de «Betelguese» pasan a Benjixo.\nLa cuenta: https://discord.com/users/1493317254581063680",
-   "r": "Es la misma persona",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "la misma persona: «Betelguese» ya es alias de Benjixo",
-   "t": 1794967643894,
-   "filas": [
-    980
-   ],
-   "variantes": [
-    "DOS NOMBRES: «Betelguese» → «Benjixo» · cuenta 1493317254581063680"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "0d4eb0a471",
-   "tipo": "Nombre desconocido",
-   "sec": "(sin titulo) · LKR · 17/11 · #659",
-   "que": "¿Quién es «NACHO SRK🇪🇸🇦🇷»?",
-   "r": "Es Mito",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "alias de Mito: la misma cuenta de Discord",
-   "t": 1794974507438,
-   "filas": [
-    1483
-   ],
-   "variantes": [
-    "NACHO SRK🇪🇸🇦🇷"
-   ],
-   "escribio": {
-    "alias": [
-     "NACHO SRK",
-     "Mito"
-    ],
-    "filas": [
-     376
-    ]
-   }
-  },
-  {
    "id": "005b80ae7b",
    "tipo": "Nombre desconocido",
    "sec": "CHOP ES CEO V.4 · CH · 17/11 · #661",
@@ -4416,6 +4225,30 @@
     "DOS NOMBRES: «MATITO» → «MAT MC» · cuenta 1555731451180482560"
    ],
    "escribio": {}
+  },
+  {
+   "id": "fcc9ba1a26",
+   "tipo": "Nombre desconocido",
+   "sec": "qcyo rapeen · FFA · 01/12 · #739",
+   "que": "¿Quién es «kardex 🇨🇱»?",
+   "r": "Es alguien nuevo: alta con su cuenta 803316497526816779",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (803316497526816779)",
+   "t": 1796185800402,
+   "filas": [
+    1926
+   ],
+   "variantes": [
+    "kardex 🇨🇱"
+   ],
+   "escribio": {
+    "alta": [
+     "kardex",
+     "803316497526816779"
+    ]
+   }
   }
  ],
  "deshechas": [

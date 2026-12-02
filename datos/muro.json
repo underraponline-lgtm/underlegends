@@ -161,7 +161,7 @@
 ]
 },
 "nxuz": {
-"rg": "B",
+"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -823,6 +823,14 @@
 "temporada"
 ]
 },
+"gus": {
+"rg": "E",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "artezzy": {
 "rg": "",
 "c": [
@@ -881,14 +889,6 @@
 ]
 },
 "rodas": {
-"rg": "E",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"gus": {
 "rg": "E",
 "c": [
 "competitivo",
@@ -992,6 +992,10 @@
 "servidor",
 "temporada"
 ]
+},
+"0223": {
+"rg": "E",
+"c": []
 },
 "leyenda": {
 "rg": "",
@@ -1097,6 +1101,10 @@
 "pais",
 "servidor"
 ]
+},
+"magic": {
+"rg": "E",
+"c": []
 },
 "juasmio": {
 "rg": "",
@@ -1208,10 +1216,6 @@
 "rg": "",
 "c": []
 },
-"magic": {
-"rg": "E",
-"c": []
-},
 "chase": {
 "rg": "",
 "c": [
@@ -1219,14 +1223,6 @@
 ]
 },
 "benji": {
-"rg": "",
-"c": []
-},
-"senticide": {
-"rg": "",
-"c": []
-},
-"berrun": {
 "rg": "",
 "c": []
 },
@@ -1260,10 +1256,6 @@
 "temporada"
 ]
 },
-"0223": {
-"rg": "E",
-"c": []
-},
 "ikonoxx": {
 "rg": "E",
 "c": []
@@ -1292,6 +1284,13 @@
 "rg": "",
 "c": []
 },
+"dantemx": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
 "zaik": {
 "rg": "E",
 "c": [
@@ -1308,6 +1307,10 @@
 "rg": "",
 "c": []
 },
+"senticide": {
+"rg": "",
+"c": []
+},
 "liam": {
 "rg": "",
 "c": [
@@ -1316,6 +1319,10 @@
 ]
 },
 "mrkude": {
+"rg": "",
+"c": []
+},
+"berrun": {
 "rg": "",
 "c": []
 },
@@ -1399,13 +1406,6 @@
 "agentesombra": {
 "rg": "",
 "c": []
-},
-"dantemx": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
 },
 "yor": {
 "rg": "",
@@ -7413,108 +7413,6 @@
 }
 },
 "noches": {
-"2026-11-15": {
-"tipo": "resnoche",
-"t": "2026-11-16T08:00:00Z",
-"dia": "2026-11-15",
-"eventos": 4,
-"part": 70,
-"campeones": [
-{
-"ev": "RED BULL NACIONAL PLAZAS T.5",
-"sv": "URBF",
-"ll": 645,
-"quien": [
-[
-"Campoy",
-"campoy"
-]
-]
-},
-{
-"ev": "FU BATTLE NIGHT",
-"sv": "CEU",
-"ll": 646,
-"quien": [
-[
-"Motera",
-"motera"
-]
-]
-},
-{
-"ev": "qcyo rapeen 17",
-"sv": "FFA",
-"ll": 647,
-"quien": [
-[
-"PRAISERIZA",
-"praiseriza"
-]
-]
-},
-{
-"ev": "CHOP COMPE CEO V.3",
-"sv": "CH",
-"ll": 648,
-"quien": [
-[
-"Colesito",
-"colesito"
-]
-]
-}
-],
-"suman": [
-{
-"n": "Colesito",
-"k": "colesito",
-"pts": 11250,
-"ev": 2
-},
-{
-"n": "Campoy",
-"k": "campoy",
-"pts": 10000,
-"ev": 1
-},
-{
-"n": "PRAISERIZA",
-"k": "praiseriza",
-"pts": 10000,
-"ev": 1
-}
-],
-"suben": [
-{
-"n": "leteletras",
-"k": "",
-"de": 680,
-"a": 419
-},
-{
-"n": "compare",
-"k": "",
-"de": 626,
-"a": 383
-},
-{
-"n": "Sweet pain",
-"k": "",
-"de": 571,
-"a": 372
-}
-],
-"sorpresas": [
-{
-"n": "Campoy",
-"k": "campoy",
-"que": "primer",
-"ev": "RED BULL NACIONAL PLAZAS T.5",
-"desde": 439
-}
-]
-},
 "2026-11-16": {
 "tipo": "resnoche",
 "t": "2026-11-17T08:00:00Z",
@@ -8806,6 +8704,71 @@
 ],
 "suben": [],
 "sorpresas": []
+},
+"2026-12-01": {
+"tipo": "resnoche",
+"t": "2026-12-02T08:00:00Z",
+"dia": "2026-12-01",
+"eventos": 1,
+"part": 21,
+"campeones": [
+{
+"ev": "qcyo rapeen",
+"sv": "FFA",
+"ll": 739,
+"quien": [
+[
+"Abyssus",
+"abyssus"
+],
+[
+"Oasis",
+"oasis"
+]
+]
+}
+],
+"suman": [
+{
+"n": "0223 🇧🇧",
+"k": "0223",
+"pts": 5250,
+"ev": 1
+},
+{
+"n": "Magic",
+"k": "magic",
+"pts": 5250,
+"ev": 1
+},
+{
+"n": "Abyssus",
+"k": "abyssus",
+"pts": 5000,
+"ev": 1
+}
+],
+"suben": [
+{
+"n": "MD",
+"k": "",
+"de": 609,
+"a": 573
+},
+{
+"n": "0223 🇧🇧",
+"k": "0223",
+"de": 320,
+"a": 302
+},
+{
+"n": "Dantemx",
+"k": "dantemx",
+"de": 137,
+"a": 128
+}
+],
+"sorpresas": []
 }
 },
 "extra": {
@@ -8880,7 +8843,7 @@
 },
 "racha": {
 "makmah": 1,
-"oasis": 3,
+"oasis": 4,
 "pichulamc": 0,
 "erian": 1,
 "praiseriza": 3,
@@ -8894,13 +8857,13 @@
 "colesito": 4,
 "agus": 0,
 "mrstillballin": 5,
-"mco": 1,
+"mco": 0,
 "provenza": 0,
 "yinn": 1,
 "miniboy": 0,
 "tam": 0,
 "og": 5,
-"abyssus": 1,
+"abyssus": 2,
 "nc": 0,
 "nxuz": 0,
 "okam": 0,
@@ -8922,11 +8885,11 @@
 "chop": 0,
 "geoka": 0,
 "tenor": 1,
-"lrs": 1,
+"lrs": 0,
 "xclusivo": 1,
 "trot": 0,
 "adriagner": 0,
-"btrx": 1,
+"btrx": 2,
 "polosport": 2,
 "xubaru": 0,
 "lordviruzz": 0,
@@ -8999,7 +8962,7 @@
 "juanpa": 4,
 "aldre": 0,
 "lucky": 0,
-"gus": 0,
+"gus": 1,
 "zetryko": 2,
 "mtz": 4,
 "julix-x": 0,
@@ -9055,7 +9018,7 @@
 "romeo": 0,
 "millonario": 1,
 "melomaniaco": 0,
-"0223": 0,
+"0223": 1,
 "riolu": 0,
 "under": 0,
 "valdoza": 0,
@@ -9093,7 +9056,7 @@
 "lalox": 0,
 "beneroo": 0,
 "yeyox": 3,
-"magic": 0,
+"magic": 1,
 "tho": 2,
 "mark98": 1,
 "kourier": 4,

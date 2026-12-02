@@ -1,14 +1,6 @@
 {
  "_leeme": "El texto de los anuncios que son una imagen, leído por la IA de Cloudflare (/avisos/ocr del Worker), por id del mensaje: así cada afiche se lee una sola vez. Lo escribe bot/anuncios.py. Dlx, 05/10/2026. Se borra a los 30 días.",
  "msgs": {
-  "1566525068635545680": {
-   "texto": "",
-   "t": "2026-11-01T18:55:29"
-  },
-  "1566611895228571699": {
-   "texto": "Red Bull\nBATALLA\n\nHONDURAS\nCHOP\nRED BULL BATALLA NACIONAL 2026\n\nPODIO 2026\n\nMATTHIAS\nCHOP\nLUIS",
-   "t": "2026-11-02T00:55:51"
-  },
   "1566674897646657568": {
    "texto": "Red Bull\nBATALLA\n5 VIDAS\n\nY O I K E R \t\t\t\t\tJ O T A\n8 : 0 0 \t\t\t\t\t\t8 : 0 0\n\nM E C H A \t\t\t\t\tR A P D E R\n8 : 0 0 \t\t\t\t\t\t8 : 0 0\n\nC H U T Y\n\n7 DE FEBRERO\n\n16 HRS MEX | 17 HRS COL | 19 HRS ARG | 23 HRS ESP\n\nredbull.com/batalla",
    "t": "2026-11-02T04:57:25"
@@ -412,6 +404,26 @@
   "1577034011568635957": {
    "texto": "COMUNICADO OFICIAL\n\nESTIMADOS SEGUIDORES Y COMPETIDORES\n\nQueremos transmitir a través de este comunicado que el competidor HEAT dejará de formar parte del Line Up Oficial de la Temporada III de Salgado Records.\n\nEl competidor decidió darse de baja voluntariamente.\n\nQueremos agradecer a HEAT por formar parte de la FASE I de la Temporada III y regalarnos batallas que siempre serán recordadas.\n\nGracias por confiar en este proyecto y ayudarlo a crecer. Salgado Records siempre será tu casa.",
    "t": "2026-11-30T18:56:04"
+  },
+  "1577533784826576986": {
+   "texto": "FMSARG\nTEMP 2026/27\n\nMAKMA\nCHOP\nSHADOW\nMATTHIAS\nANTORCHA\nCÁLIZ\nSOUL B\nHEDORAH\nLAST\n\nMINIBOY \nVS \nLIZENNIN",
+   "t": "2026-12-02T04:16:52"
+  },
+  "1577537507476635690": {
+   "texto": "JORNADA 1\n18 DE OCTUBRE\nBUENOS\nAIRES\n\nFREESTYLE\nMASTER\nSERIES\n\nLAST\nVERSUS\nSHADOW\n\nLUGAR: TEATRO VORTERIX\nHORARIO: 17:30H\n\nENTRADAS EN: FMS.TV\n\nOCB | VORTERIX | mts AGENCY | ALLACCESS",
+   "t": "2026-12-02T04:16:49"
+  },
+  "1577537871445754037": {
+   "texto": "JORNADA 1\n18 DE OCTUBRE\nBUENOS\nAIRES\n\nFREESTYLE\nMASTER\nSERIES\n\nMATTHIAS\nVERSUS\nSOUL B\n\nLUGAR: TEATRO VORTERIX\nHORARIO 17:30H\n\nENTRADAS EN: FMS.TV\n\nOCB | mts | VORTERIX | ALLACCESS",
+   "t": "2026-12-02T04:16:40"
+  },
+  "1577538240414490695": {
+   "texto": "JORNADAA 1\n18 DE OCTUBRE\nBUENOS AIRES\n\nFREESTYLE\nMASTER\nSERIES\n\nMAKMA\nVERSUS\nANTORCHA\n\nLUGAR: TEATRO VORTERIX\nHORARIO: 17:30H\n\nENTRADAS EN: FMS.TV\n\nOCB | mts AGENCY | VORTERIX | ALLACCESS",
+   "t": "2026-12-02T04:16:35"
+  },
+  "1577538377660637337": {
+   "texto": "JORNADA 1\n18 DE OCTUBRE\nBUENOS\nAIRES\n\nFREESTYLE\nMASTER\nSERIES\n\nHEDORAH\nVERSUS\nCHOP\n\nLUGAR: TEATRO VORTERIX\nHORARIO: 17:30H\n\nENTRADAS EN: FMS.TV\n\nOCB | mts AGENCY | VORTERIX | ALLACCESS",
+   "t": "2026-12-02T04:16:28"
   }
  }
 }

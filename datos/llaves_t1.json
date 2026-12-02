@@ -73205,5 +73205,245 @@
    "min": 48,
    "v": 1
   }
+ },
+ "739": {
+  "dia": "2026-12-01",
+  "escala": "16+",
+  "fecha": "01/12",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1577518789267038231"
+  ],
+  "n": 739,
+  "nombre": "qcyo rapeen",
+  "participantes": 21,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Oasis, Abyssus",
+       "Gus, BTRX, xclu🇮🇴",
+       "LRS, Mito, EIDP"
+      ],
+      "Oasis, Abyssus, Gus, BTRX, xclu🇮🇴",
+      "triple (3 bandas, pasan 2); también pasa: gus 🇺🇾 + Bootrax🇵🇪+xclu🇮🇴"
+     ],
+     [
+      [
+       "MCO",
+       "3279 🇧🇭",
+       "OKAM",
+       "kardex 🇨🇱",
+       "MD"
+      ],
+      "MCO, 3279 🇧🇭",
+      "triple (5 bandas, pasan 2); también pasa: 3279 🇧🇭"
+     ],
+     [
+      [
+       "Magic",
+       "Cronox",
+       "Gcnehitor",
+       "Dantemx"
+      ],
+      "Magic, Cronox",
+      "triple (4 bandas, pasan 2); también pasa: Cronox"
+     ],
+     [
+      [
+       "Drexx, NXUZ",
+       "0223 🇧🇧",
+       "Julda"
+      ],
+      "Drexx, NXUZ, 0223 🇧🇧",
+      "triple (3 bandas, pasan 2); también pasa: 0223 🇧🇧"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Oasis, Abyssus",
+       "3279 🇧🇭"
+      ],
+      "Oasis, Abyssus",
+      ""
+     ],
+     [
+      [
+       "0223 🇧🇧",
+       "Cronox"
+      ],
+      "0223 🇧🇧",
+      ""
+     ],
+     [
+      [
+       "Magic",
+       "Drexx, NXUZ"
+      ],
+      "Magic",
+      ""
+     ],
+     [
+      [
+       "Gus, BTRX, xclu🇮🇴",
+       "MCO"
+      ],
+      "Gus, BTRX, xclu🇮🇴",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Oasis, Abyssus",
+       "0223 🇧🇧"
+      ],
+      "Oasis, Abyssus",
+      ""
+     ],
+     [
+      [
+       "Gus, BTRX, xclu🇮🇴",
+       "Magic"
+      ],
+      "Gus, BTRX, xclu🇮🇴",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Oasis, Abyssus",
+       "Gus, BTRX, xclu🇮🇴"
+      ],
+      "Oasis, Abyssus",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "0223 🇧🇧",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Magic",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Abyssus",
+    "Campeón",
+    5000
+   ],
+   [
+    "Oasis",
+    "Campeón",
+    5000
+   ],
+   [
+    "3279 🇧🇭",
+    "Cuartos",
+    2500
+   ],
+   [
+    "BTRX",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "Cronox",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Gus",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "MCO",
+    "Cuartos",
+    2500
+   ],
+   [
+    "xclu🇮🇴",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "Dantemx",
+    "Octavos",
+    1250
+   ],
+   [
+    "Drexx",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Gcnehitor",
+    "Octavos",
+    1250
+   ],
+   [
+    "Julda",
+    "Octavos",
+    1250
+   ],
+   [
+    "MD",
+    "Octavos",
+    1250
+   ],
+   [
+    "NXUZ",
+    "Cuartos",
+    1250
+   ],
+   [
+    "OKAM",
+    "Octavos",
+    1250
+   ],
+   [
+    "kardex 🇨🇱",
+    "Octavos",
+    1250
+   ],
+   [
+    "EIDP",
+    "Octavos",
+    416
+   ],
+   [
+    "LRS",
+    "Octavos",
+    416
+   ],
+   [
+    "Mito",
+    "Octavos",
+    416
+   ]
+  ],
+  "ver": {
+   "min": 76,
+   "v": 1
+  }
  }
 }

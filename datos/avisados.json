@@ -67552,5 +67552,299 @@
    ]
   ],
   "v": 2
+ },
+ "739": {
+  "antes": {
+   "Abyssus": [
+    23,
+    23,
+    false
+   ],
+   "BTRX": [
+    38,
+    42,
+    false
+   ],
+   "Cronox": [
+    40,
+    44,
+    false
+   ],
+   "Dantemx": [
+    138,
+    201,
+    false
+   ],
+   "Drexx": [
+    43,
+    49,
+    false
+   ],
+   "EIDP": [
+    283,
+    68,
+    true
+   ],
+   "Gus": [
+    92,
+    116,
+    false
+   ],
+   "Julda": [
+    76,
+    91,
+    false
+   ],
+   "LRS": [
+    34,
+    37,
+    false
+   ],
+   "MCO": [
+    8,
+    8,
+    false
+   ],
+   "MD": [
+    603,
+    558,
+    true
+   ],
+   "Magic": [
+    318,
+    167,
+    true
+   ],
+   "Mito": [
+    14,
+    14,
+    false
+   ],
+   "NXUZ": [
+    19,
+    19,
+    false
+   ],
+   "OKAM": [
+    25,
+    27,
+    false
+   ],
+   "Oasis": [
+    2,
+    2,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Oasis, Abyssus",
+    "LRS, Mito, EIDP",
+    "Oasis, Abyssus"
+   ],
+   [
+    "MCO",
+    "OKAM",
+    "MCO"
+   ],
+   [
+    "MCO",
+    "kardex 🇨🇱",
+    "MCO"
+   ],
+   [
+    "MCO",
+    "MD",
+    "MCO"
+   ],
+   [
+    "Magic",
+    "Gcnehitor",
+    "Magic"
+   ],
+   [
+    "Magic",
+    "Dantemx",
+    "Magic"
+   ],
+   [
+    "Drexx, NXUZ",
+    "Julda",
+    "Drexx, NXUZ"
+   ],
+   [
+    "Oasis, Abyssus",
+    "3279 🇧🇭",
+    "Oasis, Abyssus"
+   ],
+   [
+    "0223 🇧🇧",
+    "Cronox",
+    "0223 🇧🇧"
+   ],
+   [
+    "Magic",
+    "Drexx, NXUZ",
+    "Magic"
+   ],
+   [
+    "Gus, BTRX, xclu🇮🇴",
+    "MCO",
+    "Gus, BTRX, xclu🇮🇴"
+   ],
+   [
+    "Oasis, Abyssus",
+    "0223 🇧🇧",
+    "Oasis, Abyssus"
+   ],
+   [
+    "Gus, BTRX, xclu🇮🇴",
+    "Magic",
+    "Gus, BTRX, xclu🇮🇴"
+   ],
+   [
+    "Oasis, Abyssus",
+    "Gus, BTRX, xclu🇮🇴",
+    "Oasis, Abyssus"
+   ]
+  ],
+  "ev_antes": {
+   "Abyssus": 24,
+   "BTRX": 23,
+   "Cronox": 39,
+   "Dantemx": 5,
+   "Drexx": 45,
+   "EIDP": 16,
+   "Gus": 18,
+   "Julda": 13,
+   "LRS": 50,
+   "MCO": 58,
+   "MD": 2,
+   "Magic": 12,
+   "Mito": 62,
+   "NXUZ": 65,
+   "OKAM": 38,
+   "Oasis": 52
+  },
+  "fecha": "01/12",
+  "noche": true,
+  "nombre": "__ qcyo rapeen __",
+  "num": 739,
+  "participantes": 21,
+  "sello": {
+   "Abyssus": "b5a47929912a:775cafa61376",
+   "Oasis": "3627d813818f:775cafa61376"
+  },
+  "sv": "FFA",
+  "t": "2026-12-02T04:15:46Z",
+  "tabla": [
+   [
+    "0223 🇧🇧",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Magic",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Oasis",
+    "Campeón",
+    5000
+   ],
+   [
+    "Abyssus",
+    "Campeón",
+    5000
+   ],
+   [
+    "Gus",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "BTRX",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "xclu🇮🇴",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "3279 🇧🇭",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Cronox",
+    "Cuartos",
+    2500
+   ],
+   [
+    "MCO",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Drexx",
+    "Cuartos",
+    1250
+   ],
+   [
+    "NXUZ",
+    "Cuartos",
+    1250
+   ],
+   [
+    "OKAM",
+    "Octavos",
+    1250
+   ],
+   [
+    "kardex 🇨🇱",
+    "Octavos",
+    1250
+   ],
+   [
+    "MD",
+    "Octavos",
+    1250
+   ],
+   [
+    "Gcnehitor",
+    "Octavos",
+    1250
+   ],
+   [
+    "Dantemx",
+    "Octavos",
+    1250
+   ],
+   [
+    "Julda",
+    "Octavos",
+    1250
+   ],
+   [
+    "LRS",
+    "Octavos",
+    416
+   ],
+   [
+    "Mito",
+    "Octavos",
+    416
+   ],
+   [
+    "EIDP",
+    "Octavos",
+    416
+   ]
+  ],
+  "v": 2
  }
 }

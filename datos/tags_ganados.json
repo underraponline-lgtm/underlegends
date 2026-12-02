@@ -595,7 +595,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x7",
+    "👑 CAMPEÓN x8",
     "t1",
     1793029252929
    ],
@@ -603,6 +603,11 @@
     "💀 REGICIDA",
     "t1",
     1792953978519
+   ],
+   "💯 BICENTENARIO": [
+    "💯 BICENTENARIO",
+    "t1",
+    1796185810343
    ],
    "💯 CENTENARIO": [
     "💯 CENTENARIO",
@@ -2563,6 +2568,11 @@
     "🏆 CAMPEÓN",
     "t1",
     1792953978519
+   ],
+   "🏟️ FINALISTA DE CASA": [
+    "🏟️ FINALISTA DE CASA",
+    "t1",
+    1796185810343
    ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
@@ -5246,6 +5256,11 @@
     "t1",
     1794020823182
    ],
+   "💯 BICENTENARIO": [
+    "💯 BICENTENARIO",
+    "t1",
+    1796185810343
+   ],
    "💯 CENTENARIO": [
     "💯 CENTENARIO",
     "t1",
@@ -7335,6 +7350,11 @@
  },
  "gus": {
   "servidor": {
+   "🏛️ PILAR": [
+    "🏛️ PILAR",
+    "t1",
+    1796185810343
+   ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
     "t1",
@@ -7356,6 +7376,11 @@
     "🔟 DOBLE DÍGITO",
     "t1",
     1793588669220
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796185810343
    ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
@@ -10326,6 +10351,11 @@
     "🌍 TROTAMUNDOS",
     "t1",
     1795751107837
+   ],
+   "🐺 LOBO SOLITARIO": [
+    "🐺 LOBO SOLITARIO",
+    "t1",
+    1796185810343
    ],
    "🔟 DOBLE DÍGITO": [
     "🔟 DOBLE DÍGITO",
@@ -14316,7 +14346,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x32",
+    "👑 CAMPEÓN x33",
     "t1",
     1793029252929
    ],
@@ -21188,6 +21218,20 @@
     "🧟 RESUCITADO",
     "t1",
     1795751107837
+   ]
+  }
+ },
+ "xclu": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1796185810343
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796185810343
    ]
   }
  },

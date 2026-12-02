@@ -1,4 +1,18 @@
 {
  "_leeme": "«¿Lo leí bien?» (bot/lo_lei_bien.py, Dlx 01/12/2026): a qué llaves terminadas se les mostró al organizador cómo las leyó el bot, el mensaje (para editarlo si la llave cambia) y lo que contestó. Una vez por evento, por su número.",
- "llaves": {}
+ "llaves": {
+  "739": {
+   "autor": "1574183742329852005",
+   "canal": "1487207377601040516",
+   "dia_pregunta": "2026-12-01",
+   "donde": "llave",
+   "huella": "6f0e15e76090",
+   "msg": "1577541605601050808",
+   "n": 739,
+   "preguntada": "01/12 11:27 PM ET",
+   "sv": "FFA",
+   "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/kit/leida-739-48d78753a8.png",
+   "v": 1
+  }
+ }
 }

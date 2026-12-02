@@ -20850,7 +20850,21 @@
    },
    "prog": {
     "0223 🇧🇧": [
+     1,
+     2,
      0,
+     0,
+     0
+    ],
+    "3279 🇧🇭": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Abyssus": [
+     1,
      1,
      0,
      0,
@@ -20863,7 +20877,28 @@
      0,
      0
     ],
+    "BTRX": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
     "Chente": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Cronox": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Dantemx": [
      1,
      1,
      0,
@@ -20877,21 +20912,42 @@
      0,
      0
     ],
-    "EIDP": [
+    "Drexx": [
+     1,
+     1,
      0,
+     0,
+     0
+    ],
+    "EIDP": [
+     1,
+     2,
+     0,
+     0,
+     0
+    ],
+    "Gcnehitor": [
+     1,
      1,
      0,
      0,
      0
     ],
     "Gus": [
-     0,
      1,
+     2,
      0,
      0,
      0
     ],
     "Jaber": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Julda": [
      1,
      1,
      0,
@@ -20912,6 +20968,13 @@
      0,
      0
     ],
+    "LRS": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
     "Lalox": [
      0,
      1,
@@ -20919,7 +20982,35 @@
      0,
      0
     ],
+    "MCO": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "MD": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
     "Magic": [
+     2,
+     2,
+     0,
+     0,
+     0
+    ],
+    "Mito": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "NXUZ": [
      1,
      1,
      0,
@@ -20940,9 +21031,16 @@
      0,
      0
     ],
-    "Oasis": [
-     0,
+    "OKAM": [
      1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Oasis": [
+     1,
+     2,
      0,
      0,
      0
@@ -21009,34 +21107,69 @@
      0,
      0,
      0
+    ],
+    "kardex 🇨🇱": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "xclu🇮🇴": [
+     1,
+     1,
+     0,
+     0,
+     0
     ]
    },
    "pts": {
+    "0223 🇧🇧": 300,
+    "3279 🇧🇭": 300,
+    "Abyssus": 300,
     "BLITZ": 1300,
+    "BTRX": 300,
     "Chente": 300,
+    "Cronox": 300,
+    "Dantemx": 300,
     "Dominick": 300,
+    "Drexx": 300,
+    "EIDP": 300,
+    "Gcnehitor": 300,
+    "Gus": 300,
     "Jaber": 300,
+    "Julda": 300,
     "Keozz": 1300,
     "Konan": 300,
+    "LRS": 300,
+    "MCO": 300,
+    "MD": 300,
     "Magic": 300,
+    "Mito": 300,
+    "NXUZ": 300,
     "OG": 1900,
+    "OKAM": 300,
+    "Oasis": 300,
     "Over": 300,
     "PAPA DE TOALLIN": 300,
     "Paria": 300,
     "Provenza": 300,
     "Snow": 300,
     "Valen": 300,
-    "Vandu": 300
+    "Vandu": 300,
+    "kardex 🇨🇱": 300,
+    "xclu🇮🇴": 300
    }
   }
  },
  "suma": {
   ".SosaATR": 3100,
-  "0223 🇧🇧": 600,
+  "0223 🇧🇧": 900,
   "1200": 4800,
   "19": 300,
   "19 FLEIVA WACK": 7000,
   "23": 600,
+  "3279 🇧🇭": 300,
   "AGUSTÍN51K": 1900,
   "AKARK": 600,
   "ALESS": 300,
@@ -21048,7 +21181,7 @@
   "Abraham": 300,
   "AbrahamH": 4000,
   "AbrahamSRRL": 300,
-  "Abyssus": 6500,
+  "Abyssus": 6800,
   "Adriagner": 4700,
   "Agente sombra": 600,
   "Agus": 9600,
@@ -21071,7 +21204,7 @@
   "BENJI 🇵🇪": 2900,
   "BLITZ": 2500,
   "BNA": 6100,
-  "BTRX": 3700,
+  "BTRX": 4000,
   "Badterne": 4200,
   "BastyRetro": 4500,
   "Bau": 1000,
@@ -21100,7 +21233,7 @@
   "Corvo": 1000,
   "CrisZJ": 5700,
   "Crk": 2800,
-  "Cronox": 4800,
+  "Cronox": 5100,
   "DAVIJUAN": 300,
   "DEATH ROW": 900,
   "DELIRANTE": 300,
@@ -21108,7 +21241,7 @@
   "DLX": 300,
   "DNK": 300,
   "DO-C": 600,
-  "Dantemx": 900,
+  "Dantemx": 1200,
   "DarkoMC": 300,
   "DarnBless": 2800,
   "Deko": 900,
@@ -21120,12 +21253,12 @@
   "Dominick": 5900,
   "Drakm": 300,
   "Drelain": 300,
-  "Drexx": 5200,
+  "Drexx": 5500,
   "Drezz🇵🇪": 300,
   "Dynoco": 3100,
   "Dyzz": 2700,
   "EGI": 300,
-  "EIDP": 5800,
+  "EIDP": 6100,
   "EL MOTOR V8": 1000,
   "EL PIBE 🇦🇷": 600,
   "Eber": 300,
@@ -21158,6 +21291,7 @@
   "Forza": 600,
   "Fritz": 600,
   "GARZXI": 300,
+  "Gcnehitor": 300,
   "Geoka": 5000,
   "Geremy": 300,
   "Gero": 300,
@@ -21165,7 +21299,7 @@
   "Global Hustler": 1000,
   "Gocho": 3100,
   "Guess": 4800,
-  "Gus": 1200,
+  "Gus": 1500,
   "HAT": 300,
   "HH": 300,
   "HJT": 300,
@@ -21199,7 +21333,7 @@
   "Joven shenlong": 300,
   "Juanpa": 600,
   "Juasmio": 1900,
-  "Julda": 2000,
+  "Julda": 2300,
   "Julix": 900,
   "Julix🇧🇴": 1000,
   "Jult": 600,
@@ -21229,7 +21363,7 @@
   "LEITAN": 1000,
   "LEWITO": 1300,
   "LKS 🇨🇱": 300,
-  "LRS": 5200,
+  "LRS": 5500,
   "LSO": 600,
   "Lalox": 900,
   "Launok": 300,
@@ -21252,8 +21386,8 @@
   "MATICERNA": 300,
   "MATUK 🇦🇷": 1300,
   "MCNadie": 2400,
-  "MCO": 13000,
-  "MD": 300,
+  "MCO": 13300,
+  "MD": 600,
   "METRO": 300,
   "MHS": 300,
   "MTZ": 3100,
@@ -21281,7 +21415,7 @@
   "Millonari-O": 600,
   "Miniboy": 11000,
   "Minis": 300,
-  "Mito": 6900,
+  "Mito": 7200,
   "Mochi DG": 300,
   "Molusco": 6700,
   "Monet": 3800,
@@ -21291,7 +21425,7 @@
   "Musicdum": 300,
   "N1k": 300,
   "NC": 8300,
-  "NXUZ": 5900,
+  "NXUZ": 6200,
   "NYCO": 300,
   "Nemi": 600,
   "Neo": 3500,
@@ -21305,10 +21439,10 @@
   "Number": 300,
   "Number VE": 2800,
   "OG": 11800,
-  "OKAM": 4800,
+  "OKAM": 5100,
   "ONDADISKO": 600,
   "ONZASS": 1200,
-  "Oasis": 12400,
+  "Oasis": 12700,
   "Ortiz": 600,
   "Over": 10900,
   "PAPA DE TOALLIN": 300,
@@ -21438,6 +21572,7 @@
   "giansito": 1000,
   "ikonoxx": 1200,
   "jazi": 900,
+  "kardex 🇨🇱": 300,
   "kerkoide": 300,
   "kychi": 300,
   "letrao": 1300,
@@ -21461,6 +21596,7 @@
   "tommyhilfiger1312🇾🇹": 300,
   "viper": 600,
   "wei shenlong": 300,
+  "xclu🇮🇴": 300,
   "yinn": 8600,
   "z2z": 300
  },
