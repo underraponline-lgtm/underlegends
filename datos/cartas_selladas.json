@@ -249,8 +249,8 @@
    "servidor": "112d3f10a7b3:d5821bf6a6ae:e4fbfa"
   },
   "Calíz": {
-   "competitivo": "ec1bd87860f9:a8cac9f8e10a",
-   "pais": "6052371f13f4:0692d60fefa4",
+   "competitivo": "d58f6d195b43:a8cac9f8e10a",
+   "pais": "458c3bd970cf:0692d60fefa4",
    "servidor": "3177bc127db0:d5821bf6a6ae:26f01b",
    "temporada": "eabbf69cdb4f:fc80e10c1b4e"
   },
@@ -1180,8 +1180,8 @@
    "temporada": "34f946bd3c55:fc80e10c1b4e"
   },
   "Makmah": {
-   "competitivo": "8816c6441230:a8cac9f8e10a",
-   "pais": "42fb7160b941:0692d60fefa4",
+   "competitivo": "eaa976ecb053:a8cac9f8e10a",
+   "pais": "678e943992de:0692d60fefa4",
    "servidor": "c2e707c09f2e:d5821bf6a6ae:839be8",
    "temporada": "cd50e7326027:fc80e10c1b4e"
   },
@@ -2272,5 +2272,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-02T23:09:06+00:00"
+ "cuando": "2026-12-02T23:40:08+00:00"
 }
