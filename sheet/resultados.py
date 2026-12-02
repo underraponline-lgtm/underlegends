@@ -89,7 +89,35 @@ def _filas_res(ev, paises, clave):
         out.append([ev['num'], ev['fecha'], ev['servidor'], ev.get('escala', ''),
                     nom, paises.get(clave(nom), ''), r.get('posicion', ''),
                     pts, mw or '', pts - mw, str(r.get('notas', '')).strip()])
-    return out
+    return _una_por_persona(out, clave)
+
+
+def _una_por_persona(filas, clave):
+    """👯 UNA FILA POR PERSONA Y EVENTO, también por el alias (01/12/2026): la que más paga.
+
+    `sin_adornos()` ya lo hacía con lo escrito, pero el ciclo relee las llaves recientes y las vuelve a escribir DESPUÉS:
+    en la #731 sacaba la fila «TheOg» (octavos, 1.250; es OG) y la relectura la ponía otra vez, y la Temporada le sumaba
+    las dos a OG. Al escribir ya no entra. Sin el mapa de alias, la clave sola."""
+    try:
+        import rankings as _RK
+        canon = _RK.canon
+    except Exception:  # noqa: BLE001
+        canon = lambda n: n  # noqa: E731
+    mejor, fuera = {}, set()
+    for i, f in enumerate(filas):
+        k = clave(canon(str(f[4]))) or clave(str(f[4]))
+        if not k:
+            continue
+        if k in mejor:
+            j = mejor[k]
+            sale, queda = (i, j) if int(float(f[7] or 0)) <= int(float(filas[j][7] or 0)) else (j, i)
+            print('      👯 #%s «%s» (%s) ya cobra como «%s» (%s): fuera'
+                  % (f[0], filas[sale][4], filas[sale][6], filas[queda][4], filas[queda][6]))
+            fuera.add(sale)
+            mejor[k] = queda
+        else:
+            mejor[k] = i
+    return [f for i, f in enumerate(filas) if i not in fuera]
 
 
 def _filas_uno(ev):
