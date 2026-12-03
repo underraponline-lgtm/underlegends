@@ -65,7 +65,13 @@
   "DEBUT · WOF · 19/11 · cuartos · JEIXDER 🆚 TEO": "2026-11-27T03:55:38.588714+00:00",
   "DEBUT · WOF · 19/11 · cuartos · K-OZ🇨🇱 🆚 player🇻🇪": "2026-11-27T21:35:23.238380+00:00",
   "DEBUT · WOF · 19/11 · cuartos · SHADOW 🇨🇴 🆚 # MAtito 🇧🇴": "2026-11-29T23:49:35.154660+00:00",
+  "ESPECIAL HALLOWEEN · WOF · 01/11 · cuartos · TMAX 🇪🇸 🆚 afinn": "2026-12-03T16:42:36.939720+00:00",
+  "ESPECIAL HALLOWEEN · WOF · 01/11 · semifinales · TROT 🆚 Taurus": "2026-12-03T16:42:36.939720+00:00",
+  "ESPECIAL HALLOWEEN · WOF · 07/11 · cuartos · Afinn 🆚 MaYeuTick": "2026-12-03T16:42:36.939720+00:00",
+  "ESPECIAL HALLOWEEN · WOF · 07/11 · cuartos · Last🇺🇾 🆚 Cacha": "2026-12-03T16:42:36.939720+00:00",
+  "ESPECIAL HALLOWEEN · WOF · 07/11 · semifinales · Scot 🇦🇷 🆚 TAURUS": "2026-12-03T16:42:36.939720+00:00",
   "FMS CONCEPCION · WOF · 23/11 · cuartos · Last🇺🇾 🆚 guanche🇮🇨 (🇪🇦 + )": "2026-12-01T17:11:20.673006+00:00",
+  "OLIMTRICA · WOF · 12/11 · octavos · Homes 🆚 Teo": "2026-12-03T16:42:36.939720+00:00",
   "OLIMTRICA · WOF · 14/11 · cuartos · Dyzz🇨🇱 🆚 LSD": "2026-11-27T03:45:26.341711+00:00",
   "OLIMTRICA · WOF · 14/11 · octavos · 1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪 🆚 Xmile": "2026-11-27T03:45:26.341711+00:00",
   "OLIMTRICA · WOF · 14/11 · octavos · Akuseru 🆚 marto 🇦🇷": "2026-11-27T03:45:26.341711+00:00",
@@ -85,6 +91,10 @@
  "ciclo:cola": {
   "t": "2026-12-03T03:00:40.741837+00:00",
   "texto": "4 corridas del ciclo se cancelaron esperando su turno de dibujar (02/12 10:00 PM ET): la anterior tardó de más. Lo que no dibujaron lo dibuja la próxima.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/47010956585"
+ },
+ "ciclo:escuchar": {
+  "t": "2026-12-03T16:42:36.129518+00:00",
+  "texto": "El ciclo, en «escuchar», se cortó antes de terminar (03/12 11:42 AM ET): llegó a su tiempo máximo o alguien la canceló. Lo que alcanzó a sellar queda; el resto sigue en la próxima corrida.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/47149710689"
  },
  "grabaciones:FRZ": {
   "t": "2026-11-26T17:28:05.519425+00:00",
