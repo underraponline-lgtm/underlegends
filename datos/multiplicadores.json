@@ -1973,14 +1973,24 @@
      "Benjixo",
      10,
      1
+    ],
+    [
+     "Mc arepa",
+     6,
+     1
+    ],
+    [
+     "Xubaru",
+     6,
+     1
     ]
    ],
    "semillero": {
     "nuevos": {
-     "FFA": 5
+     "FFA": 6
     },
     "gente": {
-     "FFA": 39
+     "FFA": 49
     },
     "gana": "FFA"
    },
@@ -1994,7 +2004,7 @@
     "DRA": 0,
     "DW": 0,
     "FDS": 0,
-    "FFA": 39,
+    "FFA": 49,
     "FFS": 0,
     "FRZ": 0,
     "FVS": 0,

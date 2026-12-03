@@ -1,4 +1,36 @@
 {
  "_leeme": "Las llaves que cambiaron después de pagarlas (bot/llaves_cambiadas.py): por número de evento, los últimos cambios —quién gana y quién pierde, qué batalla cambió de ganador—, el mensaje de Logs que los avisó (msg) y si falta avisar (pend). Lo lee el Dashboard, en «Llaves y fondos».",
- "eventos": {}
+ "eventos": {
+  "743": {
+   "cambios": [
+    {
+     "bat": [],
+     "edit": "2026-12-03T01:24:13Z",
+     "gana": [
+      [
+       "Playazo12",
+       2000
+      ]
+     ],
+     "huella": "763e9bc9d812",
+     "otro_mensaje": false,
+     "pierde": [
+      [
+       "playazo",
+       -2000
+      ]
+     ],
+     "pub": "2026-12-03T00:19:13Z",
+     "t": "2026-12-03T01:35:20Z"
+    }
+   ],
+   "fecha": "02/12",
+   "link": "https://discord.com/channels/1468472442925092958/1487207377601040516/1577841603182198817",
+   "msg": "1577860763266318337",
+   "msg_t": "2026-12-03T01:35:20Z",
+   "nombre": "MUSSITO",
+   "pend": false,
+   "sv": "FFA"
+  }
+ }
 }

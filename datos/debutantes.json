@@ -482,6 +482,7 @@
    "vencido": false
   },
   "BENJI": {
+   "avisado_cumplido": "2026-12-02",
    "con": 580,
    "cumplido": "2026-10-24T00:02:15+00:00",
    "debut": "2026-10-20T23:49:06+00:00",
@@ -2757,6 +2758,7 @@
    "vencido": true
   },
   "Martines": {
+   "avisado_cumplido": "2026-12-02",
    "con": 732,
    "cumplido": "2026-11-02T18:42:58+00:00",
    "debut": "2026-10-28T19:26:17+00:00",
@@ -3269,6 +3271,18 @@
    "n": 502,
    "sv": "DDF",
    "vence": "2026-10-30T22:29:39+00:00",
+   "vencido": false
+  },
+  "Playazo12": {
+   "avisado": "2026-12-02",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-03T00:19:13+00:00",
+   "did": "1472344806687637515",
+   "evento": "MUSSITO",
+   "n": 743,
+   "sv": "FFA",
+   "vence": "2026-12-10T00:19:13+00:00",
    "vencido": false
   },
   "Poxe": {
@@ -4867,18 +4881,6 @@
    "sv": "CH",
    "vence": "2026-11-26T19:39:40+00:00",
    "vencido": true
-  },
-  "playazo": {
-   "chat": "2026-12-02",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-03T00:19:13+00:00",
-   "did": "",
-   "evento": "MUSSITO",
-   "n": 743,
-   "sv": "FFA",
-   "vence": "2026-12-10T00:19:13+00:00",
-   "vencido": false
   },
   "publicenemy": {
    "avisado": "2026-10-29",

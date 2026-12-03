@@ -13943,6 +13943,20 @@
     }
    }
   },
+  "Playazo12": {
+   "FFA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4500,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "Player": {
    "ACAD": {
     "duelos": "0/1",
@@ -19969,20 +19983,6 @@
     "pod": 0,
     "pts": 4125,
     "racha": "0/0"
-   }
-  },
-  "playazo": {
-   "FFA": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 4500,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
    }
   },
   "publicenemy🇦🇷": {
