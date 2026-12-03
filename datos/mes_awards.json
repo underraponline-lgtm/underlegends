@@ -15472,6 +15472,29 @@
      "cuentas": {
       "ajoel": "563072268830244864"
      }
+    },
+    "1578087662441594903": {
+     "sv": "CEU",
+     "nombre": "FU BATTLE DAY II",
+     "mo": "2026-12-03T16:36:58Z",
+     "staff": {
+      "jurado": [
+       "Krish el adivino (la revolucion)"
+      ],
+      "dj": [
+       "Krish el adivino (la revolucion)"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "KRISH",
+       "id": ""
+      }
+     ],
+     "organizador": "KRISH",
+     "cuentas": {
+      "Krish el adivino (la revolucion)": "1513620494199558295"
+     }
     }
    },
    "ver": {
@@ -15516,6 +15539,13 @@
       "Mcarepa",
       "Abraham",
       "abraham_e29_03496"
+     ]
+    },
+    "CEU|2026-12-03": {
+     "1513620494199558295": [
+      "# 83 I Krish adivina todas",
+      "Krish el adivino (la revolucion)",
+      "krishsss11111"
      ]
     }
    }
