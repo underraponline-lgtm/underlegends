@@ -1,6 +1,6 @@
 {
  "_leeme": "Las ligas de los servidores: cada batalla y su resultado, y la tabla que sale de eso. Lo arma bot/ligas.py en cada corrida; las reglas viven ahí. Sin los mensajes: el repo es público. `batallas`: [id del mensaje, instante, jornada, a, b, ganador (vacío: pendiente), directa|replica, extras]. Las batallas con resultado cuentan como duelos (Ranking Duelos y Win%; el Score no). `flyer`: el último afiche de su canal de anuncios, re-alojado en R2 (`url`); `prox`: la próxima fecha que anunció (`d` el día, `t` el instante si lo dijo). Desde el 17/10/2026: `ptb` {id de la batalla: [PTB de a, de b]}, `flyers` (la galería, en R2), `staff` [[discord_id, nombre, mensajes en anuncios, en veredictos, último]] y `nov` (lo nuevo de las últimas horas, para «Seguir la liga»). Desde el 11/11/2026: `temps` [{t, c, n, msg, p, ult, desde}] (cada campeón que anunció su servidor: cierra esa temporada), `tn` (el número de la temporada que juega, si lo dice), `cerrada` {t} (sus canales ya no están) y, arriba, `nuevas` (las ligas que el bot encontró solo: `fam` vacío hasta que un lector entienda sus veredictos). Desde el 20/11/2026, `alarmas` {liga: {que, desde, n, c}}: la liga que no cierra sus batallas (`cero`) o cierra mucho menos que las de su lector (`bajo`), ya avisada a Logs.",
- "t": "2026-12-03T22:01:42Z",
+ "t": "2026-12-03T22:30:59Z",
  "ligas": {
   "fmh-albiceleste": {
    "n": "FMH Albiceleste",
@@ -6649,14 +6649,24 @@
      "ZETA",
      "directa",
      ""
+    ],
+    [
+     "1578173624232312984",
+     "2026-12-03T22:18:33Z",
+     null,
+     "PARTIM",
+     "ROAD",
+     "PARTIM",
+     "replica",
+     ""
     ]
    ],
    "tabla": [
     [
      "ROAD",
-     7,
+     8,
      6,
-     18
+     19
     ],
     [
      "LIBERIA",
@@ -6665,15 +6675,15 @@
      17
     ],
     [
+     "PARTIM",
+     7,
+     5,
+     15
+    ],
+    [
      "SIX",
      9,
      5,
-     13
-    ],
-    [
-     "PARTIM",
-     6,
-     4,
      13
     ],
     [
@@ -6879,6 +6889,10 @@
     "1577484192831246388": [
      116.0,
      122.5
+    ],
+    "1578173624232312984": [
+     151.5,
+     150.5
     ]
    },
    "flyers": [
@@ -7000,15 +7014,15 @@
      "847124099243180042",
      "gxbrrlaljndrr",
      0,
-     17,
-     "2026-12-02T00:38:59Z"
+     15,
+     "2026-12-03T22:18:33Z"
     ],
     [
      "694719521461764126",
      "Jothazé",
      0,
-     8,
-     "2026-12-02T00:33:24Z"
+     10,
+     "2026-12-03T22:16:18Z"
     ],
     [
      "1070553144964173906",
@@ -7055,6 +7069,14 @@
      "que": "res",
      "ids": [
       "1577484192831246388"
+     ]
+    },
+    {
+     "id": "r:snake-generations:1578173624232312984",
+     "t": "2026-12-03T22:31:26Z",
+     "que": "res",
+     "ids": [
+      "1578173624232312984"
      ]
     }
    ]

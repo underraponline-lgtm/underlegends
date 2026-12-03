@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-03T21:56:06+00:00",
+ "cuando": "2026-12-03T22:25:28+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8503,6 +8503,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "FRZ",
+   "canal": "➣「📩」anuncios",
+   "tit": "🇨🇱 El sábado 5 de diciembre tendremos la Final Nacional de Chile donde se definirá quién r",
+   "tx": "⏳ | Horario del evento por paises: 🇦🇷🇨🇱🇧🇷 — 8:30 p.m. 🇻🇪🇩🇴🇵🇷 — 7:30 p.m. 🇨🇴🇪🇨🇵🇪🇵🇦 — 6:30 p.m. 🇲🇽🇬🇹🇭🇳🇸🇻🇳🇮🇨🇷 — 5:30 p.m. ⚠️ | En caso de no clasificar en el evento en el que participes, podrás volver a intentarlo en los si",
+   "cuando": "2026-12-03T22:20:12",
+   "msg_id": "1578174041179557948",
+   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1578174041179557948"
+  },
+  {
    "servidor": "LKR",
    "canal": "fms-anuncios",
    "tit": "todas las fms tendrán 5 jornada",
@@ -8582,15 +8591,6 @@
    "cuando": "2026-12-01T23:32:17",
    "msg_id": "1577467404898795541",
    "link": "https://discord.com/channels/1558593868587339868/1558598645874430013/1577467404898795541"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "tit": "Micro D'Or 2026 🔱",
-   "tx": "ASÍ SE ENCUENTRA EL TOP 10 DEL MICRO D'OR HASTA NOVIEMBRE. 📊 ℹ️ | El premio de El Mejor MC del Año (Micro D'Or) se entrega al que más puntos haga durante la temporada anual. ℹ️ | Se toman en cuenta torneos desde el 1 de ",
-   "cuando": "2026-12-01T17:03:46",
-   "msg_id": "1577369633965481996",
-   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1577369633965481996"
   },
   {
    "servidor": "FFA",
