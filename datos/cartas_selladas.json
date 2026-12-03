@@ -1252,9 +1252,6 @@
    "pais": "15af8941df52:0692d60fefa4",
    "servidor": "b6020a7de461:d5821bf6a6ae:7d9cf1"
   },
-  "Milo_coloSSJ": {
-   "servidor": "7a47dc67fbee:d5821bf6a6ae:980594"
-  },
   "Miniboy": {
    "competitivo": "dcf12a1861da:a8cac9f8e10a",
    "pais": "e49dd578300e:0692d60fefa4",
@@ -1442,7 +1439,7 @@
    "competitivo": "e87ddfe3a2ca:a8cac9f8e10a",
    "pais": "4837da8c3c45:0692d60fefa4",
    "servidor": "fbcc37160ba8:d5821bf6a6ae:40a77e",
-   "temporada": "563fed70cdd6:fc80e10c1b4e"
+   "temporada": "516f0842d61b:fc80e10c1b4e"
   },
   "Olaf": {
    "servidor": "db75c1a01e35:d5821bf6a6ae:d3b124"
@@ -1477,7 +1474,7 @@
    "competitivo": "e6189b87b2f9:a8cac9f8e10a",
    "pais": "8ea1d30b8800:0692d60fefa4",
    "servidor": "bc18a570c58b:d5821bf6a6ae:acc4a5",
-   "temporada": "d109ce8a2917:fc80e10c1b4e"
+   "temporada": "6ca6b764c77c:fc80e10c1b4e"
   },
   "PUBLIC ENEMY": {},
   "Panchok": {
@@ -1501,7 +1498,7 @@
    "competitivo": "a74d660010aa:a8cac9f8e10a",
    "pais": "004b754b57ac:0692d60fefa4",
    "servidor": "38a5e52dbe20:d5821bf6a6ae:839be8",
-   "temporada": "431cc24aaaa8:fc80e10c1b4e"
+   "temporada": "fddb27c6ef96:fc80e10c1b4e"
   },
   "Pipe": {
    "competitivo": "4491a6318b71:a8cac9f8e10a",
@@ -2285,5 +2282,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-03T17:29:38+00:00"
+ "cuando": "2026-12-03T18:36:34+00:00"
 }
