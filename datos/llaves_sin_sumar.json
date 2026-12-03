@@ -6513,6 +6513,104 @@
    ]
   ]
  },
+ "166076458": {
+  "dia": "2026-12-02",
+  "escala": "4-7",
+  "fecha": "02/12",
+  "links": [
+   "https://discord.com/channels/1489848581203689535/1536574435761332334/1577865113766076458"
+  ],
+  "n": 166076458,
+  "nombre": "5 VIDAS 20:52",
+  "ns": 1,
+  "participantes": 5,
+  "personas": 5,
+  "pide": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "NXUZ",
+       "Artezzy"
+      ],
+      "NXUZ",
+      "batalla 1 · siguió peleando"
+     ],
+     [
+      [
+       "NXUZ",
+       "Raizer"
+      ],
+      "NXUZ",
+      "batalla 2 · votos 1–0"
+     ],
+     [
+      [
+       "NXUZ",
+       "Mc arepa"
+      ],
+      "NXUZ",
+      "batalla 3 · votos 1–0"
+     ],
+     [
+      [
+       "Telmex",
+       "NXUZ"
+      ],
+      "Telmex",
+      "batalla 4 · votos 2–0"
+     ],
+     [
+      [
+       "Artezzy",
+       "Telmex"
+      ],
+      "Artezzy",
+      "batalla 5 · votos 1–0"
+     ],
+     [
+      [
+       "NXUZ",
+       "Artezzy"
+      ],
+      "NXUZ",
+      "batalla 6 · votos 1–0"
+     ]
+    ],
+    "r": "5 vidas"
+   }
+  ],
+  "sin_terminar": 1,
+  "sv": "FDS",
+  "tabla": [
+   [
+    "Mc arepa",
+    "En pie",
+    0
+   ],
+   [
+    "NXUZ",
+    "En pie",
+    0
+   ],
+   [
+    "Raizer",
+    "En pie",
+    0
+   ],
+   [
+    "Telmex",
+    "En pie",
+    0
+   ],
+   [
+    "Artezzy",
+    "En pie",
+    0
+   ]
+  ]
+ },
  "166996482": {
   "dia": "2026-11-21",
   "escala": "16+",

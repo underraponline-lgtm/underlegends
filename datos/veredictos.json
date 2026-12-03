@@ -528,6 +528,74 @@
     ]
    ],
    "terminada": false
+  },
+  "1577864738552021094": {
+   "id": "1577864738552021094",
+   "canal": "1536574435761332334",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "pub": 1796262668980,
+   "ed": 1796264867102,
+   "n": 5,
+   "vidas": 5,
+   "ronda": "5 vidas",
+   "batallas": [
+    [
+     [
+      "Artezzy",
+      "Nxuz"
+     ],
+     "Nxuz",
+     "siguió peleando",
+     "1577865113766076458"
+    ],
+    [
+     [
+      "Nxuz",
+      "Raizer"
+     ],
+     "Nxuz",
+     "votos 1–0",
+     "1577867871948902483"
+    ],
+    [
+     [
+      "Nxuz",
+      "MC AREPA"
+     ],
+     "Nxuz",
+     "votos 1–0",
+     "1577869285177688255"
+    ],
+    [
+     [
+      "Nxuz",
+      "TELMEX"
+     ],
+     "TELMEX",
+     "votos 2–0",
+     "1577870763397226558"
+    ],
+    [
+     [
+      "Artezzy",
+      "TELMEX"
+     ],
+     "Artezzy",
+     "votos 1–0",
+     "1577872411234140271"
+    ],
+    [
+     [
+      "Artezzy",
+      "Nxuz"
+     ],
+     "Nxuz",
+     "votos 1–0",
+     "1577873023854452818"
+    ]
+   ],
+   "terminada": false
   }
  },
  "batallas": {
@@ -13064,6 +13132,17 @@
    "ganador": "TELMEX",
    "votos": "2–0"
   },
+  "1577870853964824769": {
+   "id": "1577870853964824769",
+   "sv": "🔥LKR (Champios Legue)🐉",
+   "g": "1558611504046153750",
+   "canal": "1577480726662877194",
+   "pub": 1796264127008,
+   "a": "MATTHIAS🇻🇪",
+   "b": "LAST🇺🇾",
+   "ganador": "MATTHIAS🇻🇪",
+   "votos": "1–0"
+  },
   "1577872411234140271": {
    "id": "1577872411234140271",
    "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
@@ -13073,6 +13152,17 @@
    "a": "Artezzy",
    "b": "TELMEX",
    "ganador": "Artezzy",
+   "votos": "1–0"
+  },
+  "1577873023854452818": {
+   "id": "1577873023854452818",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796264644350,
+   "a": "Artezzy",
+   "b": "Nxuz",
+   "ganador": "Nxuz",
    "votos": "1–0"
   }
  },

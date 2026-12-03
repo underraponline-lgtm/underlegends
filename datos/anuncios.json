@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-03T02:23:48+00:00",
+ "cuando": "2026-12-03T02:37:14+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8733,6 +8733,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "MCO 🇦🇷",
+   "quien": "mcorap",
+   "discord_id": "1048744067313451050",
+   "msg_id": "1577875879818694708",
+   "cuando": "2026-12-03T02:35:25"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "Matito 🇧🇴",
+   "quien": "4456540222",
+   "discord_id": "1555731451180482560",
+   "msg_id": "1577874065363042305",
+   "cuando": "2026-12-03T02:28:12"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "Matito 🇧🇴",
+   "quien": "4456540222",
+   "discord_id": "1555731451180482560",
+   "msg_id": "1577873491095457937",
+   "cuando": "2026-12-03T02:25:55"
+  },
   {
    "servidor": "FRZ",
    "canal": "➣「📝」inscripciones",
@@ -44705,33 +44732,6 @@
    "discord_id": "734945161158852630",
    "msg_id": "1565144522009350195",
    "cuando": "2026-10-28T23:25:33"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📜〕INSCRIPCIONES",
-   "texto": "Nxuz🇵🇪",
-   "quien": "n_x_u_z_",
-   "discord_id": "1089661639508377630",
-   "msg_id": "1565144517504540676",
-   "cuando": "2026-10-28T23:25:31"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📜〕INSCRIPCIONES",
-   "texto": "Artezzy 🇵🇪  X Sin Limites 🇵🇪",
-   "quien": "h6itam29",
-   "discord_id": "1435531540472795240",
-   "msg_id": "1565137548341153984",
-   "cuando": "2026-10-28T22:57:50"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📜〕INSCRIPCIONES",
-   "texto": "Ozu 🇺🇾 x Havo 🇺🇾",
-   "quien": "manolo2285",
-   "discord_id": "523171142605733890",
-   "msg_id": "1565116823291035780",
-   "cuando": "2026-10-28T21:35:29"
   }
  ]
 }
