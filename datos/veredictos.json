@@ -535,7 +535,7 @@
    "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
    "g": "1489848581203689535",
    "pub": 1796262668980,
-   "ed": 1796266452433,
+   "ed": 1796267142448,
    "n": 6,
    "vidas": 5,
    "ronda": "5 vidas",
@@ -620,6 +620,15 @@
      "MATO",
      "votos 1–0",
      "1577880433641783417"
+    ],
+    [
+     [
+      "Artezzy",
+      "MC AREPA"
+     ],
+     "Artezzy",
+     "votos 1–0",
+     "1577883468619059261"
     ]
    ],
    "terminada": false
@@ -13223,6 +13232,17 @@
    "a": "MATO",
    "b": "Artezzy",
    "ganador": "MATO",
+   "votos": "1–0"
+  },
+  "1577883468619059261": {
+   "id": "1577883468619059261",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796267134576,
+   "a": "Artezzy",
+   "b": "MC AREPA",
+   "ganador": "Artezzy",
    "votos": "1–0"
   }
  },

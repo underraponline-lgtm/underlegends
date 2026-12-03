@@ -509,10 +509,6 @@
 "temporada"
 ]
 },
-"xclusivo": {
-"rg": "C",
-"c": []
-},
 "dynoco": {
 "rg": "B",
 "c": [
@@ -521,6 +517,10 @@
 "servidor",
 "temporada"
 ]
+},
+"xclusivo": {
+"rg": "C",
+"c": []
 },
 "last": {
 "rg": "E",
@@ -1276,17 +1276,17 @@
 "temporada"
 ]
 },
-"deluxe": {
+"dantemx": {
 "rg": "",
 "c": [
-"pais",
 "servidor",
 "temporada"
 ]
 },
-"dantemx": {
+"deluxe": {
 "rg": "",
 "c": [
+"pais",
 "servidor",
 "temporada"
 ]
@@ -8738,7 +8738,7 @@
 "n": "Galaby",
 "k": "",
 "de": 691,
-"a": 526
+"a": 448
 },
 {
 "n": "Luz",
