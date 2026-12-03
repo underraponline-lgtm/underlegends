@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-03T00:25:50+00:00",
+ "cuando": "2026-12-03T00:55:30+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8781,6 +8781,24 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Kaizz🇦🇷",
+   "quien": "renzoschmunk76",
+   "discord_id": "432983360932020224",
+   "msg_id": "1577849294021599404",
+   "cuando": "2026-12-03T00:49:46"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "dyaDEMA🇨🇷",
+   "quien": "playazo12",
+   "discord_id": "1472344806687637515",
+   "msg_id": "1577845276238946406",
+   "cuando": "2026-12-03T00:33:48"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -44762,24 +44780,6 @@
    "discord_id": "639232575461654538",
    "msg_id": "1564827786735255635",
    "cuando": "2026-10-28T02:26:57"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Lautaro la sinceridad 🇨🇨",
-   "quien": "goksito_8",
-   "discord_id": "1325042155819106324",
-   "msg_id": "1564825941958721537",
-   "cuando": "2026-10-28T02:19:37"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "sin limites 🇵🇪  (suplente)",
-   "quien": "sinlimites2026",
-   "discord_id": "1508623564285149357",
-   "msg_id": "1564825299210862665",
-   "cuando": "2026-10-28T02:17:04"
   }
  ]
 }
