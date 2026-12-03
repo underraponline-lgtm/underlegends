@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-03T01:48:01+00:00",
+ "cuando": "2026-12-03T01:59:40+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8781,6 +8781,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "Mayanmc🇲🇽",
+   "quien": "imnotmaya_yt.",
+   "discord_id": "1487886377923121243",
+   "msg_id": "1577864832596582562",
+   "cuando": "2026-12-03T01:51:31"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "SIN LIMITES 🇵🇪",
+   "quien": "sinlimites2026",
+   "discord_id": "1508623564285149357",
+   "msg_id": "1577864697489658028",
+   "cuando": "2026-12-03T01:50:59"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "sankabel 🇨🇴",
+   "quien": "sankabelmegaremake6683",
+   "discord_id": "938525117296812052",
+   "msg_id": "1577864210438947007",
+   "cuando": "2026-12-03T01:49:03"
+  },
   {
    "servidor": "FDS",
    "canal": "✅╏inscripciones-express",
@@ -44753,33 +44780,6 @@
    "discord_id": "913850096062439456",
    "msg_id": "1565060498842460161",
    "cuando": "2026-10-28T17:51:40"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Adriagner🇳🇮",
-   "quien": "adriagner",
-   "discord_id": "1316490165836972104",
-   "msg_id": "1565060493285003376",
-   "cuando": "2026-10-28T17:51:39"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Tuca 🇦🇷",
-   "quien": "tuquitta",
-   "discord_id": "458702447913861130",
-   "msg_id": "1565060493541114047",
-   "cuando": "2026-10-28T17:51:39"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Carlos",
-   "quien": "carlosss.mc23",
-   "discord_id": "958103803616444528",
-   "msg_id": "1565060476935733349",
-   "cuando": "2026-10-28T17:51:35"
   }
  ]
 }
