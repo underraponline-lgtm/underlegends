@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-12-03T20:32:54Z",
+ "t": "2026-12-03T21:00:46Z",
  "sv": {
   "SR": {
    "filas": [
@@ -580,6 +580,13 @@
      "Dios"
     ],
     [
+     "Vacile",
+     "es",
+     1000,
+     1000,
+     ""
+    ],
+    [
      "Cuenta borrada",
      "ve",
      500,
@@ -587,8 +594,70 @@
      ""
     ]
    ],
-   "sumado": [],
-   "pendiente": [],
+   "sumado": [
+    {
+     "n": 473,
+     "evento": "FF Freestyle: Clasico VOL.1",
+     "dia": "2026-10-14",
+     "rango": "plata",
+     "puntos": [
+      [
+       "Vacile",
+       "Subcampeón",
+       1000
+      ]
+     ],
+     "fuera": [
+      "Motera",
+      "Ortiz",
+      "Trot"
+     ]
+    }
+   ],
+   "pendiente": [
+    {
+     "que": "rango",
+     "compe": "ccff",
+     "evento": "CCFF V.2",
+     "dia": "2026-09-28"
+    },
+    {
+     "que": "rango",
+     "compe": "ids",
+     "evento": "IDS V.3",
+     "dia": "2026-11-09"
+    },
+    {
+     "que": "rango",
+     "compe": "rayos y centellas",
+     "evento": "Rayos y Centellas",
+     "dia": "2026-11-09"
+    },
+    {
+     "que": "rango",
+     "compe": "red bull caracas regional",
+     "evento": "RED BULL CARACAS REGIONAL T.5",
+     "dia": "2026-11-09"
+    },
+    {
+     "que": "rango",
+     "compe": "compe mananera",
+     "evento": "Compe mañanera",
+     "dia": "2026-11-14"
+    },
+    {
+     "que": "rango",
+     "compe": "compe demasiado mananera",
+     "evento": "Compe demasiado mañanera",
+     "dia": "2026-11-14"
+    },
+    {
+     "que": "rango",
+     "compe": "underfree",
+     "evento": "Underfree",
+     "dia": "2026-11-27"
+    }
+   ],
    "oficial": {
     "dia": "2026-09-21",
     "nota": "",

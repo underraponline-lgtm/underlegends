@@ -12691,7 +12691,7 @@
      "mo": "2026-11-18T02:48:17Z",
      "staff": {
       "jurado": [
-       "CHOP⁴",
+       "CHOP⁴ SANITY",
        "dyzzmc",
        "Diego🦉"
       ]
@@ -12699,7 +12699,7 @@
      "orgs": [],
      "organizador": "",
      "cuentas": {
-      "CHOP⁴": "1364747464170668042",
+      "CHOP⁴ SANITY": "1364747464170668042",
       "Diego🦉": "559905831932526603"
      }
     },
@@ -12755,13 +12755,13 @@
      "mo": "2026-11-19T19:46:16Z",
      "staff": {
       "jurado": [
-       "CHOP⁴"
+       "CHOP⁴ SANITY"
       ]
      },
      "orgs": [],
      "organizador": "",
      "cuentas": {
-      "CHOP⁴": "1364747464170668042"
+      "CHOP⁴ SANITY": "1364747464170668042"
      }
     },
     "1573095169283334234": {
@@ -13418,16 +13418,16 @@
      "mo": "2026-11-28T19:23:13Z",
      "staff": {
       "host": [
-       "CHOP⁴"
+       "CHOP⁴ SANITY"
       ],
       "dj": [
-       "CHOP⁴"
+       "CHOP⁴ SANITY"
       ]
      },
      "orgs": [],
      "organizador": "",
      "cuentas": {
-      "CHOP⁴": "1364747464170668042"
+      "CHOP⁴ SANITY": "1364747464170668042"
      }
     },
     "1576401785663529081": {
@@ -15064,7 +15064,7 @@
      ],
      "1458603256292053037": [
       "Ismel",
-      "Valles t(siempre pierdo la final",
+      "Ismel",
       "ismel_0555"
      ]
     },
@@ -15114,7 +15114,7 @@
     "ACAD|2026-11-28": {
      "1364747464170668042": [
       "",
-      "CHOP⁴",
+      "CHOP⁴ SANITY",
       "30fps30hz"
      ]
     },
@@ -15629,6 +15629,13 @@
       "#JUSTICIA PARA UFO/ZANDERT",
       "Erian 恵理久",
       "deslanofthemind"
+     ]
+    },
+    "LKR|2026-12-03": {
+     "1548906948307451906": [
+      "",
+      "#99 |ALEXXXOL🇨🇴🔥🐉",
+      "tenacious_dragon_23394"
      ]
     }
    }

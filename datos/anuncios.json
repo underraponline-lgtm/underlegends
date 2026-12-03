@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-03T20:25:33+00:00",
+ "cuando": "2026-12-03T20:55:19+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4800,15 +4800,15 @@
    "premios": "",
    "staff": {
     "host": [
-     "CHOP⁴"
+     "CHOP⁴ SANITY"
     ],
     "dj": [
-     "CHOP⁴"
+     "CHOP⁴ SANITY"
     ]
    },
-   "autor": "CHOP⁴",
+   "autor": "CHOP⁴ SANITY",
    "staff_cuentas": {
-    "CHOP⁴": "1364747464170668042"
+    "CHOP⁴ SANITY": "1364747464170668042"
    },
    "categoria_id": "1309234419525222477"
   },
@@ -5704,30 +5704,6 @@
    "categoria_id": "1489848582189224103"
   },
   {
-   "nombre": "COMPETENCIA 1 VS 1",
-   "servidor": "LKR",
-   "canal": "✦・EVENTOS",
-   "msg_id": "1570581836931801099",
-   "cuando": "2026-11-12T23:31:29",
-   "canal_id": "1558611505040064607",
-   "guild_id": "1558611504046153750",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "e45a56d4d9bc3622",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "YA",
-   "fecha": "",
-   "premios": "CUPO A UN VIDA O MUERTE",
-   "staff": {},
-   "autor": "Mosquitrap 🦟🇦🇷",
-   "staff_cuentas": {},
-   "categoria_id": "1558611505040064605"
-  },
-  {
    "nombre": "COMPE SORPRESA",
    "servidor": "CH",
    "canal": "📢—anuncios",
@@ -5856,12 +5832,12 @@
    "premios": "",
    "staff": {
     "jurado": [
-     "CHOP⁴"
+     "CHOP⁴ SANITY"
     ]
    },
-   "autor": "CHOP⁴",
+   "autor": "CHOP⁴ SANITY",
    "staff_cuentas": {
-    "CHOP⁴": "1364747464170668042"
+    "CHOP⁴ SANITY": "1364747464170668042"
    },
    "categoria_id": "1080379388320817233"
   },
@@ -5886,14 +5862,14 @@
    "premios": "",
    "staff": {
     "jurado": [
-     "CHOP⁴",
+     "CHOP⁴ SANITY",
      "dyzzmc",
      "Diego🦉"
     ]
    },
-   "autor": "CHOP⁴",
+   "autor": "CHOP⁴ SANITY",
    "staff_cuentas": {
-    "CHOP⁴": "1364747464170668042",
+    "CHOP⁴ SANITY": "1364747464170668042",
     "Diego🦉": "559905831932526603"
    },
    "categoria_id": "1080379388320817233"
@@ -8774,6 +8750,51 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Vice 🇳🇮",
+   "quien": "dreamero",
+   "discord_id": "1395903355909570633",
+   "msg_id": "1578150050079576146",
+   "cuando": "2026-12-03T20:44:52"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES-2",
+   "texto": "onzas.s 🇻🇪",
+   "quien": "onzas.s",
+   "discord_id": "345317656288559125",
+   "msg_id": "1578149156206149745",
+   "cuando": "2026-12-03T20:41:19"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "onzas.s 🇻🇪",
+   "quien": "onzas.s",
+   "discord_id": "345317656288559125",
+   "msg_id": "1578149129995948134",
+   "cuando": "2026-12-03T20:41:13"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "MaYeuTyK 🇺🇾",
+   "quien": "martinez4080",
+   "discord_id": "756958777126682674",
+   "msg_id": "1578147251526832251",
+   "cuando": "2026-12-03T20:33:45"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Dominick 🇵🇪",
+   "quien": "dominick_fnf777",
+   "discord_id": "1439048698142134436",
+   "msg_id": "1578145382830178455",
+   "cuando": "2026-12-03T20:26:19"
+  },
   {
    "servidor": "LKR",
    "canal": "⟡・INSCRIPCIONES",
@@ -44728,51 +44749,6 @@
    "discord_id": "1095893775383023708",
    "msg_id": "1565196541915046070",
    "cuando": "2026-10-29T02:52:15"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Cazafla anti cazanova🇧🇦",
-   "quien": "sj.2008_",
-   "discord_id": "645308964141137952",
-   "msg_id": "1565195875049803788",
-   "cuando": "2026-10-29T02:49:36"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Under🇨🇴",
-   "quien": "ander074883",
-   "discord_id": "1026746712779395113",
-   "msg_id": "1565195416385880158",
-   "cuando": "2026-10-29T02:47:47"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Joba🇨🇱+ mihuevoizquierdo🇨🇱+ mihuevoderecho🇨🇱",
-   "quien": "jobains",
-   "discord_id": "1095893775383023708",
-   "msg_id": "1565195413164920883",
-   "cuando": "2026-10-29T02:47:46"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Manteca mantecosa 🇨🇾",
-   "quien": "goksito_8",
-   "discord_id": "1325042155819106324",
-   "msg_id": "1565195409263960235",
-   "cuando": "2026-10-29T02:47:45"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "ACH 🇦🇷",
-   "quien": "ach0101001",
-   "discord_id": "1424765111930982513",
-   "msg_id": "1565195357837861076",
-   "cuando": "2026-10-29T02:47:33"
   }
  ]
 }
