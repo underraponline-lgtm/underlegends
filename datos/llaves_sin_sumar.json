@@ -6523,8 +6523,8 @@
   "n": 166076458,
   "nombre": "5 VIDAS 20:52",
   "ns": 1,
-  "participantes": 5,
-  "personas": 5,
+  "participantes": 6,
+  "personas": 6,
   "pide": 8,
   "rondas": [
    {
@@ -6576,6 +6576,22 @@
       ],
       "NXUZ",
       "batalla 6 · votos 1–0"
+     ],
+     [
+      [
+       "MATO",
+       "Raizer"
+      ],
+      "MATO",
+      "batalla 7 · votos 2–0"
+     ],
+     [
+      [
+       "MATO",
+       "Mc arepa"
+      ],
+      "MATO",
+      "batalla 8 · votos 1–0"
      ]
     ],
     "r": "5 vidas"
@@ -6585,17 +6601,12 @@
   "sv": "FDS",
   "tabla": [
    [
-    "Mc arepa",
+    "MATO",
     "En pie",
     0
    ],
    [
     "NXUZ",
-    "En pie",
-    0
-   ],
-   [
-    "Raizer",
     "En pie",
     0
    ],
@@ -6606,6 +6617,16 @@
    ],
    [
     "Artezzy",
+    "En pie",
+    0
+   ],
+   [
+    "Mc arepa",
+    "En pie",
+    0
+   ],
+   [
+    "Raizer",
     "En pie",
     0
    ]
