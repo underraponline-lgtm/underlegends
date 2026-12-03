@@ -142,6 +142,7 @@
  },
  "ajoel08": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ajoel08/servidor.webp",
+  "sv-dds": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ajoel08/sv-dds.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ajoel08/sv-dra.webp",
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ajoel08/sv-ffa.webp",
   "sv-frz": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ajoel08/sv-frz.webp",
@@ -588,6 +589,7 @@
  "byfoxxmc": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/byfoxxmc/servidor.webp",
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/byfoxxmc/sv-ch.webp",
+  "sv-dds": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/byfoxxmc/sv-dds.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/byfoxxmc/sv-dra.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/byfoxxmc/temporada.webp"
  },
@@ -1087,6 +1089,7 @@
   "sv-acad": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/djcalambremister/sv-acad.webp",
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/djcalambremister/sv-ch.webp",
   "sv-ddf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/djcalambremister/sv-ddf.webp",
+  "sv-dds": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/djcalambremister/sv-dds.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/djcalambremister/sv-dra.webp",
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/djcalambremister/sv-ffa.webp",
   "sv-frz": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/djcalambremister/sv-frz.webp",
@@ -1261,6 +1264,7 @@
  "ecce": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ecce/servidor.webp",
   "sv-acad": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ecce/sv-acad.webp",
+  "sv-dds": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ecce/sv-dds.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ecce/sv-dra.webp",
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ecce/sv-ffa.webp",
   "sv-frz": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ecce/sv-frz.webp",
@@ -1836,6 +1840,7 @@
   "pais": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/icon/pais.webp",
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/icon/servidor.webp",
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/icon/sv-ch.webp",
+  "sv-dds": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/icon/sv-dds.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/icon/sv-dra.webp",
   "sv-frz": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/icon/sv-frz.webp",
   "sv-urbf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/icon/sv-urbf.webp"
@@ -1876,6 +1881,7 @@
   "sv-acad": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/infecte/sv-acad.webp",
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/infecte/sv-ch.webp",
   "sv-ddf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/infecte/sv-ddf.webp",
+  "sv-dds": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/infecte/sv-dds.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/infecte/sv-dra.webp"
  },
  "inhuman": {
@@ -3042,6 +3048,7 @@
  "minipekka505": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/minipekka505/servidor.webp",
   "sv-acad": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/minipekka505/sv-acad.webp",
+  "sv-dds": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/minipekka505/sv-dds.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/minipekka505/sv-dra.webp"
  },
  "minis": {
@@ -3154,6 +3161,7 @@
   "pais": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/motera/pais.webp",
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/motera/servidor.webp",
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/motera/sv-ch.webp",
+  "sv-dds": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/motera/sv-dds.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/motera/sv-dra.webp",
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/motera/sv-ffa.webp",
   "sv-ffs": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/motera/sv-ffs.webp",
@@ -3331,6 +3339,7 @@
   "sv-acad": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/nitt/sv-acad.webp",
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/nitt/sv-ch.webp",
   "sv-ddf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/nitt/sv-ddf.webp",
+  "sv-dds": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/nitt/sv-dds.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/nitt/sv-dra.webp",
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/nitt/sv-ffa.webp",
   "sv-frz": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/nitt/sv-frz.webp",
@@ -4294,6 +4303,7 @@
   "sv-acad": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sol/sv-acad.webp",
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sol/sv-ch.webp",
   "sv-ddf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sol/sv-ddf.webp",
+  "sv-dds": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sol/sv-dds.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sol/sv-dra.webp",
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sol/sv-ffa.webp",
   "sv-ffs": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sol/sv-ffs.webp",
@@ -4409,6 +4419,7 @@
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/surxf/servidor.webp",
   "sv-acad": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/surxf/sv-acad.webp",
   "sv-ddf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/surxf/sv-ddf.webp",
+  "sv-dds": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/surxf/sv-dds.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/surxf/sv-dra.webp",
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/surxf/sv-ffa.webp",
   "sv-ffs": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/surxf/sv-ffs.webp",
@@ -4682,6 +4693,7 @@
   "sv-acad": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/val/sv-acad.webp",
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/val/sv-ch.webp",
   "sv-ddf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/val/sv-ddf.webp",
+  "sv-dds": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/val/sv-dds.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/val/sv-dra.webp",
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/val/sv-ffa.webp",
   "sv-ffs": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/val/sv-ffs.webp",
@@ -4754,6 +4766,7 @@
   "sv-acad": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/versekiz/sv-acad.webp",
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/versekiz/sv-ch.webp",
   "sv-ddf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/versekiz/sv-ddf.webp",
+  "sv-dds": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/versekiz/sv-dds.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/versekiz/sv-dra.webp",
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/versekiz/sv-ffa.webp",
   "sv-ffs": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/versekiz/sv-ffs.webp",
@@ -4871,6 +4884,7 @@
  "xhay": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/xhay/servidor.webp",
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/xhay/sv-ch.webp",
+  "sv-dds": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/xhay/sv-dds.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/xhay/sv-dra.webp",
   "sv-ffs": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/xhay/sv-ffs.webp",
   "sv-fvs": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/xhay/sv-fvs.webp",
@@ -5022,6 +5036,7 @@
  },
  "zamy": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/zamy/servidor.webp",
+  "sv-dds": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/zamy/sv-dds.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/zamy/sv-dra.webp",
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/zamy/sv-ffa.webp"
  },

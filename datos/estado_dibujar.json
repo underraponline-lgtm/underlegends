@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-03T06:23:13Z",
+ "cuando": "2026-12-03T06:38:12Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 5582.2,
+ "dur_s": 850.1,
  "pasos": [
   {
    "n": "2f",
@@ -15,73 +15,73 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.0
+   "s": 0.8
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.5
+   "s": 0.3
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 15.0
+   "s": 14.3
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 36.4
+   "s": 41.8
   },
   {
    "n": "5",
-   "que": "tanda 1 de 7 · 40 persona(s)",
+   "que": "tanda 1 de 2 · 40 persona(s)",
    "ok": true,
-   "s": 5347.3
+   "s": 675.0
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 100.9
+   "s": 56.3
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 79.9
+   "s": 60.6
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "744",
-  "nombre": "- DEM BATTLES -",
-  "sv": "FRZ",
-  "dia": "2026-12-02"
+  "n": "745",
+  "nombre": "𓆩⚡𓆪 WORLD OF FREE",
+  "sv": "WOF",
+  "dia": "2026-11-05"
  },
  "cuotas": {
   "kv": {
-   "write": 306,
-   "read": 11449
+   "write": 338,
+   "read": 12374
   },
   "objeto": {
-   "leidas": 1146239,
-   "escritas": 24519,
-   "pedidos": 10441
+   "leidas": 1180651,
+   "escritas": 25116,
+   "pedidos": 10941
   },
   "worker": {
-   "pedidos": 24423,
+   "pedidos": 24580,
    "errores": 0,
-   "sub": 29567,
+   "sub": 29738,
    "cortados": 0,
    "p50_ms": 1.09,
-   "p99_ms": 17.91,
+   "p99_ms": 17.89,
    "cpu": {
-    "total": 53777,
-    "objeto_10": 2644,
-    "worker_10": 1317
+    "total": 54102,
+    "objeto_10": 2637,
+    "worker_10": 1312
    }
   },
   "r2": {
