@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-02T23:54:46+00:00",
+ "cuando": "2026-12-03T00:25:50+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -349,6 +349,45 @@
    "categoria_id": "1511754900026032139"
   },
   {
+   "nombre": "mussito",
+   "servidor": "FFA",
+   "canal": "✦🏆—eventos",
+   "msg_id": "1577836446960590960",
+   "cuando": "2026-12-02T23:58:43",
+   "canal_id": "1487206325602484295",
+   "guild_id": "1468472442925092958",
+   "organizador": "",
+   "orgs": [
+    {
+     "n": "mussito",
+     "id": "1001769091851370597"
+    },
+    {
+     "n": "Revo sanity",
+     "id": "1528203989152174110"
+    },
+    {
+     "n": "xxxxxx.ax",
+     "id": "1397110475594010700"
+    }
+   ],
+   "autor_h": "62c2dfab3e0c8ae8",
+   "cupos_texto": "12/16",
+   "inscriptos": 12,
+   "cupo_total": 16,
+   "rango": "A",
+   "modalidad": "1v1",
+   "horario": "en 5",
+   "fecha": "",
+   "premios": "VIP+CEO",
+   "staff": {},
+   "autor": "mussito",
+   "staff_cuentas": {},
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
+  },
+  {
    "nombre": "qcyo rapeen 19",
    "servidor": "FFA",
    "canal": "✦🏆—eventos",
@@ -375,7 +414,9 @@
    "staff": {},
    "autor": "nc",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "server muerto, raideenlo",
@@ -404,7 +445,9 @@
    "staff": {},
    "autor": "BETELGEUSE",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "DISCORD TIENE LETRA BORN AGAIN III",
@@ -433,7 +476,9 @@
    "staff": {},
    "autor": "Mark",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "qcyo rapeen 19",
@@ -462,7 +507,9 @@
    "staff": {},
    "autor": "nc",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "DISCORD TIENE LETRA BORN AGAIN",
@@ -491,7 +538,9 @@
    "staff": {},
    "autor": "Mark",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "estoy aburrido vol 1",
@@ -520,7 +569,9 @@
    "staff": {},
    "autor": "Colesito",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "DISCORD TIENE LETRA BORN AGAIN",
@@ -549,7 +600,9 @@
    "staff": {},
    "autor": "Mark",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "mesi",
@@ -578,7 +631,9 @@
    "staff": {},
    "autor": "nc",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "Backtime",
@@ -607,7 +662,9 @@
    "staff": {},
    "autor": "Julda 💤",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "DESGRACIAS EN TOKYO VOL 34 1 VS 1",
@@ -641,7 +698,9 @@
    },
    "autor": "Lewito",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "PURISTAS DEL HIP HOP",
@@ -670,7 +729,9 @@
    "staff": {},
    "autor": "Crakero_1312",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "Backtime",
@@ -699,7 +760,9 @@
    "staff": {},
    "autor": "Julda 💤",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "PURISTAS DEL HIP HOP",
@@ -728,7 +791,9 @@
    "staff": {},
    "autor": "Crakero_1312",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "qcyo rapeen 18",
@@ -757,7 +822,9 @@
    "staff": {},
    "autor": "nc",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "NEW GENESIS II",
@@ -786,7 +853,9 @@
    "staff": {},
    "autor": "Erian 恵理久",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "DESGRACIAS EN TOKYO VOL 34 2vs2",
@@ -820,7 +889,9 @@
    },
    "autor": "Lewito",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "Dlx págame negro Vol.12",
@@ -849,7 +920,9 @@
    "staff": {},
    "autor": "Fuentes🎸💤 𓆩🪽𓆪",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "DESGRACIAS EN TOKYO VOL 33 PANDILLAS",
@@ -883,7 +956,9 @@
    },
    "autor": "Lewito",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "DESGRACIAS EN TOKYO VOL 32 1 VS 1",
@@ -917,7 +992,9 @@
    },
    "autor": "Lewito",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "GRISELDA TIME VOL. 7",
@@ -946,7 +1023,9 @@
    "staff": {},
    "autor": "Geronimo",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "KRDX BATTLES",
@@ -975,7 +1054,9 @@
    "staff": {},
    "autor": "kvrdex",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "NEW GENESIS",
@@ -1004,7 +1085,9 @@
    "staff": {},
    "autor": "Erian 恵理久",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "qcyo rapeen 17",
@@ -1033,36 +1116,9 @@
    "staff": {},
    "autor": "Nc",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
-  },
-  {
-   "nombre": "qcyo rapeen 16",
-   "servidor": "FFA",
-   "canal": "✦🏆—eventos",
-   "msg_id": "1571236413024772179",
-   "cuando": "2026-11-14T18:52:33",
-   "canal_id": "1487206325602484295",
-   "guild_id": "1468472442925092958",
-   "organizador": "@nachonc_",
-   "orgs": [
-    {
-     "n": "nachonc_",
-     "id": ""
-    }
-   ],
-   "autor_h": "d83234c3da26ac85",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "bronce",
-   "modalidad": "MULTIVERSE",
-   "horario": "en 30",
-   "fecha": "",
-   "premios": "aura",
-   "staff": {},
-   "autor": "Nc",
-   "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
+   "categoria_id": "1468478330826260500",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-03T00:00:53"
   },
   {
    "nombre": "FLEIVA FREE",
@@ -8725,6 +8781,150 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "La gonorrea del Bajo 🇨🇴",
+   "quien": "sblk2130",
+   "discord_id": "729064766307434587",
+   "msg_id": "1577841922486050948",
+   "cuando": "2026-12-03T00:20:29"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Makmah 🇻🇪",
+   "quien": "makmah_g",
+   "discord_id": "897942226955563068",
+   "msg_id": "1577841878911418529",
+   "cuando": "2026-12-03T00:20:18"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "yo mc 🇨🇱",
+   "quien": "curtirelmambonuncafueunaopcion",
+   "discord_id": "1487658663148785734",
+   "msg_id": "1577839702529155134",
+   "cuando": "2026-12-03T00:11:39"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Compare 🇪🇨",
+   "quien": "rene0129",
+   "discord_id": "1157322349775949855",
+   "msg_id": "1577839494286016544",
+   "cuando": "2026-12-03T00:10:50"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "MCNADIE 🇦🇷",
+   "quien": "mcnadie5",
+   "discord_id": "792195339717312512",
+   "msg_id": "1577839013031706635",
+   "cuando": "2026-12-03T00:08:55"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Miniboy🇨🇱",
+   "quien": "min_g16m",
+   "discord_id": "950011515434573824",
+   "msg_id": "1577838457408192523",
+   "cuando": "2026-12-03T00:06:43"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "tommyhilfiger1312🇾🇹",
+   "quien": "crakero_crew_1312",
+   "discord_id": "1374555884868337738",
+   "msg_id": "1577837990296813629",
+   "cuando": "2026-12-03T00:04:51"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "saz🇨🇴",
+   "quien": "sazlaconsistencia",
+   "discord_id": "558872103554646017",
+   "msg_id": "1577837890837151816",
+   "cuando": "2026-12-03T00:04:27"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "mariano troilo 🇧🇩",
+   "quien": "ivanjajaa",
+   "discord_id": "639232575461654538",
+   "msg_id": "1577837738395177155",
+   "cuando": "2026-12-03T00:03:51"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Calíz 🇲🇽",
+   "quien": "caliz123_",
+   "discord_id": "1546111597343146044",
+   "msg_id": "1577837527258243133",
+   "cuando": "2026-12-03T00:03:01"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "MCO 🇦🇷",
+   "quien": "mcorap",
+   "discord_id": "1048744067313451050",
+   "msg_id": "1577837523755864157",
+   "cuando": "2026-12-03T00:03:00"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "agus🇦🇷",
+   "quien": "agusdcab",
+   "discord_id": "494965289042182164",
+   "msg_id": "1577837484203712663",
+   "cuando": "2026-12-03T00:02:51"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "zignos",
+   "quien": "emekultra",
+   "discord_id": "1071185986366742630",
+   "msg_id": "1577837192582008863",
+   "cuando": "2026-12-03T00:01:41"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Xplicit🇨🇱",
+   "quien": "xplicitto",
+   "discord_id": "1448524024861822978",
+   "msg_id": "1577837095828070473",
+   "cuando": "2026-12-03T00:01:18"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Luz🇨🇱",
+   "quien": "luzz0",
+   "discord_id": "820803699928072193",
+   "msg_id": "1577837082271813643",
+   "cuando": "2026-12-03T00:01:15"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Thaniel 🇻🇪",
+   "quien": "than1el__",
+   "discord_id": "1400122840606441603",
+   "msg_id": "1577837062227496993",
+   "cuando": "2026-12-03T00:01:10"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -44580,150 +44780,6 @@
    "discord_id": "1508623564285149357",
    "msg_id": "1564825299210862665",
    "cuando": "2026-10-28T02:17:04"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "mats🇺🇾",
-   "quien": "matttt.15",
-   "discord_id": "597240876573392946",
-   "msg_id": "1564825012823662695",
-   "cuando": "2026-10-28T02:15:56"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Lizen🇦🇷",
-   "quien": "lizeninn.",
-   "discord_id": "1493416945037611140",
-   "msg_id": "1564821167120846945",
-   "cuando": "2026-10-28T02:00:39"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Lrs🇦🇷",
-   "quien": "lrs0378",
-   "discord_id": "1385452830684614697",
-   "msg_id": "1564820953685430412",
-   "cuando": "2026-10-28T01:59:48"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCION-2",
-   "texto": "oriuz",
-   "quien": "oriuz",
-   "discord_id": "764617398602039371",
-   "msg_id": "1564820810643013666",
-   "cuando": "2026-10-28T01:59:14"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCION-2",
-   "texto": "CrisZJ",
-   "quien": "criszjono",
-   "discord_id": "1462237816829513971",
-   "msg_id": "1564820698457702481",
-   "cuando": "2026-10-28T01:58:47"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "okam🇨🇷",
-   "quien": "okam77_25976",
-   "discord_id": "1512148565890306153",
-   "msg_id": "1564820321461338218",
-   "cuando": "2026-10-28T01:57:17"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "gianlamaldad🇨🇦",
-   "quien": "gianlam4ld4d",
-   "discord_id": "1514844014325796977",
-   "msg_id": "1564820236417507479",
-   "cuando": "2026-10-28T01:56:57"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Millonari-O 🇵🇾",
-   "quien": "pelotadel_10_68491",
-   "discord_id": "1373340031413911624",
-   "msg_id": "1564820113776058419",
-   "cuando": "2026-10-28T01:56:28"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Agustín la reliquia 🇺🇾",
-   "quien": "fabrythenoob7n76687",
-   "discord_id": "595648807920861205",
-   "msg_id": "1564820001163059261",
-   "cuando": "2026-10-28T01:56:01"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Calíz 🇲🇽",
-   "quien": "caliz123_",
-   "discord_id": "1546111597343146044",
-   "msg_id": "1564819537965097092",
-   "cuando": "2026-10-28T01:54:10"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "MCNADIE🇦🇷",
-   "quien": "mcnadie5",
-   "discord_id": "792195339717312512",
-   "msg_id": "1564819392527728723",
-   "cuando": "2026-10-28T01:53:36"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Molusco 🇦🇷",
-   "quien": "moluscoanvriento_79058",
-   "discord_id": "1363285354442133778",
-   "msg_id": "1564819375083487446",
-   "cuando": "2026-10-28T01:53:31"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "tenor🇻🇪",
-   "quien": "tenor_25499",
-   "discord_id": "1370860602972569632",
-   "msg_id": "1564819351666819103",
-   "cuando": "2026-10-28T01:53:26"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Kravitz 🇨🇷",
-   "quien": "thekravitz777",
-   "discord_id": "1345962362615894027",
-   "msg_id": "1564818844076347423",
-   "cuando": "2026-10-28T01:51:25"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCION-2",
-   "texto": "Vilca🇵🇪",
-   "quien": "n_x_u_z_",
-   "discord_id": "1089661639508377630",
-   "msg_id": "1564818524701204562",
-   "cuando": "2026-10-28T01:50:09"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Andresito🇦🇷",
-   "quien": "andresito09322",
-   "discord_id": "1102713474947227818",
-   "msg_id": "1564818422850785311",
-   "cuando": "2026-10-28T01:49:44"
   }
  ]
 }
