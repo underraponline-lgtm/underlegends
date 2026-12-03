@@ -11517,7 +11517,7 @@
      "2026-11-29T23:23:44Z"
     ],
     "1127646ad0bb": [
-     1,
+     2,
      [
       "LRS"
      ],
@@ -11541,12 +11541,20 @@
      "2026-11-30T16:19:06Z"
     ],
     "938f003508a9": [
-     1,
+     2,
      [
       "Oasis"
      ],
      "Oasis, campeón de SERVER MUERTO RAIDEENLO",
      "2026-11-30T23:40:54Z"
+    ],
+    "f675177f8d3a": [
+     1,
+     [
+      "Adriagner"
+     ],
+     "Adriagner llegó al nivel 30 del Pase",
+     "2026-12-01T03:57:08Z"
     ]
    },
    "an": {
@@ -15300,7 +15308,7 @@
    "promo": {},
    "pub": {
     "906308524bfa": [
-     2,
+     3,
      [
       "Lvel"
      ],
@@ -15308,7 +15316,7 @@
      "2026-12-01T18:08:07Z"
     ],
     "a57f9464fa96": [
-     2,
+     3,
      [
       "MCO"
      ],
@@ -15340,7 +15348,7 @@
      "2026-12-03T00:19:13Z"
     ],
     "4d210225a26a": [
-     1,
+     2,
      [
       "Dantemx"
      ],
@@ -15348,7 +15356,7 @@
      "2026-12-03T03:15:06Z"
     ],
     "18cf3d4c9b0c": [
-     1,
+     2,
      [
       "MTZ"
      ],
@@ -15386,6 +15394,50 @@
      ],
      "Kourier · svtop",
      "2026-12-02T17:09:56Z"
+    ],
+    "d7823c1d2d35": [
+     1,
+     [
+      "Abyssus",
+      "Oasis"
+     ],
+     "Abyssus y Oasis, campeón de qcyo rapeen",
+     "2026-12-02T02:56:28Z"
+    ],
+    "62b0aa1c2c57": [
+     1,
+     [
+      "Magic"
+     ],
+     "Magic cazó a NXUZ",
+     "2026-12-02T02:56:28Z"
+    ],
+    "9117248a1dff": [
+     1,
+     [
+      "Abyssus",
+      "BTRX",
+      "Gus",
+      "Oasis"
+     ],
+     "Abyssus y BTRX cazó a Mito",
+     "2026-12-02T02:56:28Z"
+    ],
+    "57c176b4c114": [
+     1,
+     [
+      "Magic"
+     ],
+     "Magic cazó a Drexx",
+     "2026-12-02T02:56:28Z"
+    ],
+    "0b4321def99a": [
+     1,
+     [
+      "OKAM"
+     ],
+     "OKAM llegó al nivel 30 del Pase",
+     "2026-12-02T00:05:13Z"
     ]
    },
    "an": {
@@ -15495,6 +15547,30 @@
      "cuentas": {
       "Krish el adivino (la revolucion)": "1513620494199558295"
      }
+    },
+    "1578102205469163571": {
+     "sv": "URBF",
+     "nombre": "SERVER MUERTO EQUISDE",
+     "mo": "2026-12-03T17:34:45Z",
+     "staff": {
+      "jurado": [
+       "papo wos trueno"
+      ],
+      "host": [
+       "misionero"
+      ],
+      "dj": [
+       "alcazone"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "Erian 恵理久",
+       "id": "1055474244089286706"
+      }
+     ],
+     "organizador": "Erian 恵理久",
+     "cuentas": {}
     }
    },
    "ver": {
@@ -15546,6 +15622,13 @@
       "# 83 I Krish adivina todas",
       "Krish el adivino (la revolucion)",
       "krishsss11111"
+     ]
+    },
+    "URBF|2026-12-03": {
+     "1055474244089286706": [
+      "#JUSTICIA PARA UFO/ZANDERT",
+      "Erian 恵理久",
+      "deslanofthemind"
      ]
     }
    }
@@ -15865,16 +15948,16 @@
   ],
   "2026-12": [
    [
+    "1204164715350196284",
+    24
+   ],
+   [
     "1492228152691396720",
     22
    ],
    [
     "739338101603696681",
     17
-   ],
-   [
-    "1204164715350196284",
-    12
    ],
    [
     "1512148565890306153",
