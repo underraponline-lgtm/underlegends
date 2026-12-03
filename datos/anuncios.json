@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-03T03:25:06+00:00",
+ "cuando": "2026-12-03T03:55:03+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -347,6 +347,30 @@
    "autor": "MMC.",
    "staff_cuentas": {},
    "categoria_id": "1511754900026032139"
+  },
+  {
+   "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
+   "servidor": "FFA",
+   "canal": "✦📢—anuncios",
+   "msg_id": "1577890128653983826",
+   "cuando": "2026-12-03T03:32:02",
+   "canal_id": "1468478722884501709",
+   "guild_id": "1468472442925092958",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "e5b61fe603dd63a6",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "",
+   "fecha": "1v1",
+   "premios": "",
+   "staff": {},
+   "autor": "LIL DRAKO RAP",
+   "staff_cuentas": {},
+   "categoria_id": "1497457390637809837"
   },
   {
    "nombre": "mussito",
@@ -8733,6 +8757,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "AMR🇪🇸",
+   "quien": "aya16071726",
+   "discord_id": "733667408513859664",
+   "msg_id": "1577892839340249219",
+   "cuando": "2026-12-03T03:42:48"
+  },
   {
    "servidor": "FRZ",
    "canal": "➣「📝」inscripciones",
@@ -44723,15 +44756,6 @@
    "discord_id": "1310075576991875144",
    "msg_id": "1565144526967013397",
    "cuando": "2026-10-28T23:25:34"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📜〕INSCRIPCIONES",
-   "texto": "CrisZJ🇵🇪",
-   "quien": "criszjono",
-   "discord_id": "1462237816829513971",
-   "msg_id": "1565144523431092415",
-   "cuando": "2026-10-28T23:25:33"
   }
  ]
 }

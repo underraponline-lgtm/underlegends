@@ -1581,7 +1581,7 @@
    "n": 697,
    "sv": "FFA",
    "vence": "2026-12-03T03:39:52+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Ghost": {
    "con": null,
@@ -1652,7 +1652,7 @@
    "n": 697,
    "sv": "FFA",
    "vence": "2026-12-03T03:39:52+00:00",
-   "vencido": false
+   "vencido": true
   },
   "HOTU": {
    "avisado": "2026-10-26",
@@ -3422,7 +3422,7 @@
    "n": 697,
    "sv": "FFA",
    "vence": "2026-12-03T03:39:52+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Respetadorde mujeres": {
    "avisado": "2026-11-29",
