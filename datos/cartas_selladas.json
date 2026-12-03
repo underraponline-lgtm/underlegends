@@ -1252,6 +1252,9 @@
    "pais": "15af8941df52:0692d60fefa4",
    "servidor": "b6020a7de461:d5821bf6a6ae:7d9cf1"
   },
+  "Milo_coloSSJ": {
+   "servidor": "7a47dc67fbee:d5821bf6a6ae:980594"
+  },
   "Miniboy": {
    "competitivo": "dcf12a1861da:a8cac9f8e10a",
    "pais": "e49dd578300e:0692d60fefa4",
@@ -1721,9 +1724,6 @@
    "pais": "e97a8cd5ae3c:0692d60fefa4",
    "servidor": "9f6e698e61a7:d5821bf6a6ae:c82496",
    "temporada": "b32f31e3517c:fc80e10c1b4e"
-  },
-  "SeB": {
-   "servidor": "6aea09ef9e16:d5821bf6a6ae:055f77"
   },
   "Selek": {
    "competitivo": "3aea07247518:a8cac9f8e10a",
@@ -2285,5 +2285,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-03T06:36:16+00:00"
+ "cuando": "2026-12-03T17:29:38+00:00"
 }
