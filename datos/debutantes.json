@@ -4868,6 +4868,18 @@
    "vence": "2026-11-26T19:39:40+00:00",
    "vencido": true
   },
+  "playazo": {
+   "chat": "2026-12-02",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-03T00:19:13+00:00",
+   "did": "",
+   "evento": "MUSSITO",
+   "n": 743,
+   "sv": "FFA",
+   "vence": "2026-12-10T00:19:13+00:00",
+   "vencido": false
+  },
   "publicenemy": {
    "avisado": "2026-10-29",
    "chat": "2026-10-30",

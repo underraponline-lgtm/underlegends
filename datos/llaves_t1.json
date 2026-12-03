@@ -74423,5 +74423,160 @@
    "min": 52,
    "v": 1
   }
+ },
+ "743": {
+  "dia": "2026-12-02",
+  "escala": "8-15",
+  "fecha": "02/12",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1577841603182198817"
+  ],
+  "n": 743,
+  "nombre": "MUSSITO",
+  "participantes": 12,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Luz",
+       "Thaniel",
+       "Xplicit"
+      ],
+      "Luz",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Agus",
+       "playazo",
+       "MCO"
+      ],
+      "Agus",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Six",
+       "Calíz",
+       "DarnBless"
+      ],
+      "Six",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "MCNadie",
+       "compare",
+       "Kaizz"
+      ],
+      "MCNadie",
+      "triple (3 bandas)"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Six",
+       "Luz"
+      ],
+      "Six",
+      ""
+     ],
+     [
+      [
+       "Agus",
+       "MCNadie"
+      ],
+      "Agus",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Agus",
+       "Six"
+      ],
+      "Agus",
+      "ganador según #veredictos"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "Agus",
+    "Campeón",
+    7500
+   ],
+   [
+    "Six",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Luz",
+    "Semifinal",
+    3500
+   ],
+   [
+    "MCNadie",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Kaizz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MCO",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Thaniel",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Xplicit",
+    "Cuartos",
+    2000
+   ],
+   [
+    "compare",
+    "Cuartos",
+    2000
+   ],
+   [
+    "playazo",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 57,
+   "v": 1
+  }
  }
 }

@@ -1019,6 +1019,11 @@
     "t1",
     1793029252929
    ],
+   "🏅 VITRINA LLENA": [
+    "🏅 VITRINA LLENA",
+    "t1",
+    1796261590535
+   ],
    "🏆 CAMPEÓN": [
     "🏆 CAMPEÓN",
     "t1",
@@ -1107,7 +1112,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x6",
+    "👑 CAMPEÓN x7",
     "t1",
     1793029252929
    ],
@@ -19649,6 +19654,13 @@
   }
  },
  "thaniel": {
+  "servidor": {
+   "📆 HABITUÉ": [
+    "📆 HABITUÉ",
+    "t1",
+    1796261590535
+   ]
+  },
   "temporada": {
    "🧳 VIAJERO": [
     "🧳 VIAJERO",

@@ -63,6 +63,15 @@
 "temporada"
 ]
 },
+"mco": {
+"rg": "A",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "six": {
 "rg": "B",
 "c": [
@@ -74,15 +83,6 @@
 },
 "colesito": {
 "rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"mco": {
-"rg": "A",
 "c": [
 "competitivo",
 "pais",
@@ -142,6 +142,15 @@
 "temporada"
 ]
 },
+"agus": {
+"rg": "S",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "miniboy": {
 "rg": "C",
 "c": [
@@ -162,15 +171,6 @@
 },
 "liberia": {
 "rg": "S",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"agus": {
-"rg": "A",
 "c": [
 "competitivo",
 "pais",
@@ -370,6 +370,15 @@
 "temporada"
 ]
 },
+"caliz": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "chop": {
 "rg": "C",
 "c": []
@@ -380,15 +389,6 @@
 },
 "drexx": {
 "rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"caliz": {
-"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -674,6 +674,15 @@
 "temporada"
 ]
 },
+"mcnadie": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "jupiter": {
 "rg": "D",
 "c": [
@@ -685,15 +694,6 @@
 },
 "ariaxer": {
 "rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"mcnadie": {
-"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -1334,6 +1334,10 @@
 "c": []
 },
 "keozz": {
+"rg": "",
+"c": []
+},
+"compare": {
 "rg": "",
 "c": []
 },
@@ -2964,14 +2968,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-22T06:29:59Z",
-"quien": [
-"Miniboy"
-],
-"carta": "pais"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-22T06:29:59Z",
@@ -6463,6 +6459,15 @@
 ],
 "rg": "B",
 "primero": false
+},
+{
+"tipo": "rango",
+"t": "2026-12-03T01:32:28Z",
+"quien": [
+"Agus"
+],
+"rg": "S",
+"primero": false
 }
 ],
 "noche_antes": {
@@ -7400,85 +7405,6 @@
 }
 },
 "noches": {
-"2026-11-16": {
-"tipo": "resnoche",
-"t": "2026-11-17T08:00:00Z",
-"dia": "2026-11-16",
-"eventos": 2,
-"part": 16,
-"campeones": [
-{
-"ev": "SIX SEVEN STYLE 3",
-"sv": "DDS",
-"ll": 652,
-"quien": [
-[
-"BTRX",
-"btrx"
-]
-]
-},
-{
-"ev": "(sin titulo)",
-"sv": "LKR",
-"ll": 654,
-"quien": [
-[
-"Puppy",
-""
-]
-]
-}
-],
-"suman": [
-{
-"n": "BTRX",
-"k": "btrx",
-"pts": 7500,
-"ev": 1
-},
-{
-"n": "Puppy",
-"k": "",
-"pts": 7500,
-"ev": 1
-},
-{
-"n": "Mito",
-"k": "mito",
-"pts": 5000,
-"ev": 1
-}
-],
-"suben": [
-{
-"n": "Choco",
-"k": "",
-"de": 633,
-"a": 478
-},
-{
-"n": "Nitro🇨🇱",
-"k": "",
-"de": 665,
-"a": 565
-},
-{
-"n": "Fisics",
-"k": "",
-"de": 365,
-"a": 341
-}
-],
-"sorpresas": [
-{
-"n": "Puppy",
-"k": "",
-"que": "debut",
-"ev": "(sin titulo)"
-}
-]
-},
 "2026-11-17": {
 "tipo": "resnoche",
 "t": "2026-11-18T08:00:00Z",
@@ -8756,6 +8682,67 @@
 }
 ],
 "sorpresas": []
+},
+"2026-12-02": {
+"tipo": "resnoche",
+"t": "2026-12-03T08:00:00Z",
+"dia": "2026-12-02",
+"eventos": 1,
+"part": 12,
+"campeones": [
+{
+"ev": "MUSSITO",
+"sv": "FFA",
+"ll": 743,
+"quien": [
+[
+"Agus",
+"agus"
+]
+]
+}
+],
+"suman": [
+{
+"n": "Agus",
+"k": "agus",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "Six",
+"k": "six",
+"pts": 5000,
+"ev": 1
+},
+{
+"n": "Luz",
+"k": "",
+"pts": 3500,
+"ev": 1
+}
+],
+"suben": [
+{
+"n": "Luz",
+"k": "",
+"de": 249,
+"a": 194
+},
+{
+"n": "Xplicit",
+"k": "",
+"de": 164,
+"a": 152
+},
+{
+"n": "compare",
+"k": "compare",
+"de": 342,
+"a": 330
+}
+],
+"sorpresas": []
 }
 },
 "extra": {
@@ -8805,9 +8792,9 @@
 "praiseriza",
 "panchok",
 "snow",
+"mco",
 "six",
-"colesito",
-"mco"
+"colesito"
 ],
 "competitivo": [
 "oasis",
@@ -8836,14 +8823,14 @@
 "erian": 1,
 "praiseriza": 3,
 "snow": 0,
-"six": 6,
+"six": 7,
 "verc": 0,
 "vandu": 0,
 "panchok": 11,
 "carlosss": 2,
 "liberia": 0,
 "colesito": 4,
-"agus": 0,
+"agus": 1,
 "mrstillballin": 5,
 "mco": 0,
 "provenza": 0,
@@ -8933,7 +8920,7 @@
 "19fleivawack": 1,
 "artezzy": 0,
 "vallest": 0,
-"darnbless": 1,
+"darnbless": 0,
 "sultan": 0,
 "trelok": 2,
 "emizor": 0,
@@ -9060,7 +9047,8 @@
 "saiko": 0,
 "afinn": 0,
 "keozz": 0,
-"fin": 1
+"fin": 1,
+"compare": 0
 },
 "sem": {
 "id": "2026-11-30",

@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-03T00:55:30+00:00",
+ "cuando": "2026-12-03T01:24:51+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8781,6 +8781,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "RIZÓFORA 🇨🇴",
+   "quien": "markcastillo_0",
+   "discord_id": "1471344428064178248",
+   "msg_id": "1577853529941352539",
+   "cuando": "2026-12-03T01:06:36"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "erian",
+   "quien": "deslanofthemind",
+   "discord_id": "1055474244089286706",
+   "msg_id": "1577851180871065691",
+   "cuando": "2026-12-03T00:57:16"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "praiseriza",
+   "quien": "lein7426",
+   "discord_id": "1078792444080046271",
+   "msg_id": "1577850638371393692",
+   "cuando": "2026-12-03T00:55:07"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -44753,33 +44780,6 @@
    "discord_id": "597257327464284163",
    "msg_id": "1564837574629916703",
    "cuando": "2026-10-28T03:05:51"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "presagio 🇦🇷 🇦🇷 🇦🇷",
-   "quien": "eltractorjonshon",
-   "discord_id": "852667585593868288",
-   "msg_id": "1564837349597249598",
-   "cuando": "2026-10-28T03:04:57"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "yo mc 🇨🇱",
-   "quien": "cronoxzito",
-   "discord_id": "1487658663148785734",
-   "msg_id": "1564833585486364734",
-   "cuando": "2026-10-28T02:49:59"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "six",
-   "quien": "ivanjajaa",
-   "discord_id": "639232575461654538",
-   "msg_id": "1564827786735255635",
-   "cuando": "2026-10-28T02:26:57"
   }
  ]
 }

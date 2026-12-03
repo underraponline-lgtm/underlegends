@@ -68309,5 +68309,208 @@
    ]
   ],
   "v": 2
+ },
+ "743": {
+  "antes": {
+   "Agus": [
+    20,
+    20,
+    false
+   ],
+   "Calíz": [
+    42,
+    48,
+    false
+   ],
+   "DarnBless": [
+    79,
+    96,
+    false
+   ],
+   "Kaizz": [
+    448,
+    367,
+    true
+   ],
+   "Luz": [
+    250,
+    769,
+    false
+   ],
+   "MCNadie": [
+    73,
+    88,
+    false
+   ],
+   "MCO": [
+    10,
+    10,
+    false
+   ],
+   "Six": [
+    8,
+    8,
+    false
+   ],
+   "Thaniel": [
+    359,
+    238,
+    true
+   ],
+   "Xplicit": [
+    164,
+    291,
+    false
+   ],
+   "compare": [
+    343,
+    216,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Luz",
+    "Thaniel",
+    "Luz"
+   ],
+   [
+    "Luz",
+    "Xplicit",
+    "Luz"
+   ],
+   [
+    "Agus",
+    "playazo",
+    "Agus"
+   ],
+   [
+    "Agus",
+    "MCO",
+    "Agus"
+   ],
+   [
+    "Six",
+    "Calíz",
+    "Six"
+   ],
+   [
+    "Six",
+    "DarnBless",
+    "Six"
+   ],
+   [
+    "MCNadie",
+    "compare",
+    "MCNadie"
+   ],
+   [
+    "MCNadie",
+    "Kaizz",
+    "MCNadie"
+   ],
+   [
+    "Six",
+    "Luz",
+    "Six"
+   ],
+   [
+    "Agus",
+    "MCNadie",
+    "Agus"
+   ],
+   [
+    "Agus",
+    "Six",
+    "Agus"
+   ]
+  ],
+  "ev_antes": {
+   "Agus": 28,
+   "Calíz": 41,
+   "DarnBless": 27,
+   "Kaizz": 2,
+   "Luz": 1,
+   "MCNadie": 10,
+   "MCO": 59,
+   "Six": 42,
+   "Thaniel": 6,
+   "Xplicit": 5,
+   "compare": 6
+  },
+  "fecha": "02/12",
+  "noche": true,
+  "nombre": "MUSSITO __",
+  "num": 743,
+  "participantes": 12,
+  "sello": {
+   "Agus": "aeb879614032:fc80e10c1b4e"
+  },
+  "sv": "FFA",
+  "t": "2026-12-03T01:24:02Z",
+  "tabla": [
+   [
+    "Agus",
+    "Campeón",
+    7500
+   ],
+   [
+    "Six",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Luz",
+    "Semifinal",
+    3500
+   ],
+   [
+    "MCNadie",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Thaniel",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Xplicit",
+    "Cuartos",
+    2000
+   ],
+   [
+    "playazo",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MCO",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    2000
+   ],
+   [
+    "compare",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Kaizz",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }
