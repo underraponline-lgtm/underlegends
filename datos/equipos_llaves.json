@@ -2,6 +2,14 @@
  "_leeme": "Los equipos que una llave nombra con UN nombre (TEAM VENECIA): quiénes cobran, y por qué. Lo escribe marcar_equipos() de bot/llaves_a_entrada.py en cada corrida; lo lee Pendientes para no preguntar por ellos como si fueran personas. Dlx, 29/09/2026.",
  "equipos": [
   {
+   "evento": "FU BATTLE NIGHT II",
+   "sv": "CEU",
+   "fecha": "03/12",
+   "equipo": "reprechaje",
+   "integrantes": [],
+   "por": "ni la llave ni una inscripción dicen quiénes son"
+  },
+  {
    "evento": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
    "sv": "WOF",
    "fecha": "27/11",
