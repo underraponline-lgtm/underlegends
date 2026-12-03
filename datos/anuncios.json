@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-03T19:55:30+00:00",
+ "cuando": "2026-12-03T20:25:33+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8774,6 +8774,69 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Lvel 🇻🇪",
+   "quien": "soycoma__42587",
+   "discord_id": "1241407042195816459",
+   "msg_id": "1578144952339267746",
+   "cuando": "2026-12-03T20:24:37"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "makmah 🇻🇪",
+   "quien": "makmah_g",
+   "discord_id": "897942226955563068",
+   "msg_id": "1578144903207329803",
+   "cuando": "2026-12-03T20:24:25"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Snx 🇻🇪",
+   "quien": "ismel_0555",
+   "discord_id": "1458603256292053037",
+   "msg_id": "1578144680594514074",
+   "cuando": "2026-12-03T20:23:32"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Drakm 🇭🇳",
+   "quien": "liamxdddxddd_95590",
+   "discord_id": "1531514653593567424",
+   "msg_id": "1578144553838313573",
+   "cuando": "2026-12-03T20:23:02"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "DarnBless 🇨🇴",
+   "quien": "juanclaudio0959",
+   "discord_id": "1508771760709963930",
+   "msg_id": "1578144542530605238",
+   "cuando": "2026-12-03T20:22:59"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Black Dmon 🇪🇨🇺🇸",
+   "quien": "bidi8812",
+   "discord_id": "698611862031433779",
+   "msg_id": "1578144533835681984",
+   "cuando": "2026-12-03T20:22:57"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Adriagner🇳🇮",
+   "quien": "adriagner",
+   "discord_id": "1316490165836972104",
+   "msg_id": "1578144474633216112",
+   "cuando": "2026-12-03T20:22:43"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -44710,69 +44773,6 @@
    "discord_id": "1424765111930982513",
    "msg_id": "1565195357837861076",
    "cuando": "2026-10-29T02:47:33"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "oriuz 🇦🇷",
-   "quien": "oriuz",
-   "discord_id": "764617398602039371",
-   "msg_id": "1565195309515284613",
-   "cuando": "2026-10-29T02:47:21"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Number🇺🇾",
-   "quien": "number9408",
-   "discord_id": "458519920330670086",
-   "msg_id": "1565195303932395563",
-   "cuando": "2026-10-29T02:47:20"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Jahno El Melomaníaco 🇦🇷",
-   "quien": "jahnoesremelomaniaco",
-   "discord_id": "653011056184000513",
-   "msg_id": "1565195272890359840",
-   "cuando": "2026-10-29T02:47:12"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Yor 🇪🇸",
-   "quien": "yor1312",
-   "discord_id": "855875724774735922",
-   "msg_id": "1565195229613658125",
-   "cuando": "2026-10-29T02:47:02"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Tuca 🇦🇷",
-   "quien": "tuquitta",
-   "discord_id": "458702447913861130",
-   "msg_id": "1565195208101208175",
-   "cuando": "2026-10-29T02:46:57"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "gus 🇺🇾 + Tuca 🇦🇷",
-   "quien": "agusdema",
-   "discord_id": "989640104765177956",
-   "msg_id": "1565195208117715060",
-   "cuando": "2026-10-29T02:46:57"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Luck 🇵🇾",
-   "quien": "luck.vc",
-   "discord_id": "1367919102382964878",
-   "msg_id": "1565195186722709586",
-   "cuando": "2026-10-29T02:46:52"
   }
  ]
 }
