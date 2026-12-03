@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-02T23:24:44+00:00",
+ "cuando": "2026-12-02T23:54:46+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4423,6 +4423,33 @@
     "SNAKE": "1213599699207065691"
    },
    "categoria_id": "1373343272482902127"
+  },
+  {
+   "nombre": "GDF X 19 CUP",
+   "servidor": "DDF",
+   "canal": "『📢』Eventos",
+   "msg_id": "1577771286073974845",
+   "cuando": "2026-12-02T19:39:48",
+   "canal_id": "1470097121284980736",
+   "guild_id": "1469009547971526659",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "b360fced798207fd",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "",
+   "fecha": "AHORA",
+   "premios": "LA CABEZA DE BOHEMIO",
+   "staff": {},
+   "autor": "FUCK CHAVISMO",
+   "staff_cuentas": {},
+   "de_imagen": true,
+   "categoria_id": "1469944166137073857",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-02T19:39:56"
   },
   {
    "nombre": "ZONA MORTAL",

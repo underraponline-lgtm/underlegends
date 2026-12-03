@@ -1,30 +1,6 @@
 {
  "_leeme": "El texto de los anuncios que son una imagen, leído por la IA de Cloudflare (/avisos/ocr del Worker), por id del mensaje: así cada afiche se lee una sola vez. Lo escribe bot/anuncios.py. Dlx, 05/10/2026. Se borra a los 30 días.",
  "msgs": {
-  "1566674897646657568": {
-   "texto": "Red Bull\nBATALLA\n5 VIDAS\n\nY O I K E R \t\t\t\t\tJ O T A\n8 : 0 0 \t\t\t\t\t\t8 : 0 0\n\nM E C H A \t\t\t\t\tR A P D E R\n8 : 0 0 \t\t\t\t\t\t8 : 0 0\n\nC H U T Y\n\n7 DE FEBRERO\n\n16 HRS MEX | 17 HRS COL | 19 HRS ARG | 23 HRS ESP\n\nredbull.com/batalla",
-   "t": "2026-11-02T04:57:25"
-  },
-  "1566773725909622885": {
-   "texto": "JORNADA 1\nBUENOS AIRES\nDOM. 18 DE OCTUBRE\nLUGAR: TEATRO VORTERIX\nINICIO FMS: 17:30H\nENTRADAS EN: FMS.TV\nOCB | VORTERIX | mts | ALLACCESS",
-   "t": "2026-11-02T16:25:22"
-  },
-  "1566872940094554203": {
-   "texto": "Freestyle Master Series\nLINE UP\n#FMSColombia\nFreestyle Master Series\nLINE UP\n#FMSColombia\nFreestyle Master Series\nLINE UP\n#FMSColombia\nCONFIRMADO\nZZZ\n1ra Temporada\nCONFIRMADO\nLUISMc\nOCB | Tr- ce\nDOMINICAN\n1ra Temporada\nCONFIRMADO\nHIREX\nOCB | Tr- ce\n1ra Temporada\nFreestyle Master Series\nLINE UP\n#FMSColombia\nFreestyle Master Series\nLINE UP\n#FMSColombia\nFreestyle Master Series\nLINE UP\n#FMSColombia\nCONFIRMADO\nLeonarT\nOCB | Tr- ce\nCONFIRMADO\nMARTÍNEZ\nOCB\nCONFIRMADO\nCáliz\nOCB | Tr- ce\nFreestyle Master Series\nLINE UP\n#FMSColombia\nFreestyle Master Series\nLINE UP\n#FMSColombia\nFreestyle Master Series\nLINE UP\n#FMSColombia\nCONFIRMADO\nSHADOW\n1ra Temporada\nCONFIRMADO\nHotu A.\n1ra Temporada\nCONFIRMADO\nGERÓNIMO\n1ra Temporada\nFreestyle Master Series\nLINE UP\n#FMSColombia\nFreestyle Master Series\nLINE UP\n#FMSColombia\nFreestyle Master Series\nLINE UP\n#FMSColombia\nCONFIRMADO\nMATTHIAS\n1ra Temporada\nMATTHIAS\n11.10\n17:30HRS\nCONFIRMADO\nGERONIMO\nBOGOTÁ",
-   "t": "2026-11-02T17:55:46"
-  },
-  "1566881739463204968": {
-   "texto": "pues que ya hacía falta una batalla contra mi hermanit oha mostrado muchísimo nivel en las últimas compes en la que hemos participado\n\nGERÓNIMO\nEN ENTREVISTA CON ANDRÉS PINZÓN",
-   "t": "2026-11-02T18:55:18"
-  },
-  "1566886520634343655": {
-   "texto": "FMSCOLOMBIA\nH I R E X",
-   "t": "2026-11-02T18:55:16"
-  },
-  "1566904712236638342": {
-   "texto": "",
-   "t": "2026-11-02T20:17:10"
-  },
   "1567296492534767667": {
    "texto": "DUO STYLE\n\nSILENCE X KOCHI\n\nDUPLA CONFIRMADA\n\n6 DE NOVIEMBRE 7 PM\n\nDISCORD STYLE",
    "t": "2026-11-06T05:55:22"
@@ -424,6 +400,10 @@
   "1577538377660637337": {
    "texto": "JORNADA 1\n18 DE OCTUBRE\nBUENOS\nAIRES\n\nFREESTYLE\nMASTER\nSERIES\n\nHEDORAH\nVERSUS\nCHOP\n\nLUGAR: TEATRO VORTERIX\nHORARIO: 17:30H\n\nENTRADAS EN: FMS.TV\n\nOCB | mts AGENCY | VORTERIX | ALLACCESS",
    "t": "2026-12-02T04:16:28"
+  },
+  "1577771286073974845": {
+   "texto": "GDF X 19\nCUP\n8 CUPOS\nPREMIO:\nLA CABEZA DE BOHEMIO\nSEDE: GDF\nFECHA: AHORA\nINSCRIPCIÓN: GRATIS",
+   "t": "2026-12-02T23:54:21"
   }
  }
 }
