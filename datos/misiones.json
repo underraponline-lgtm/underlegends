@@ -2684,13 +2684,7 @@
      0
     ],
     "Poxe": [
-     1,
-     16,
-     16,
-     0
-    ],
-    "Poxe 🇵🇪": [
-     1,
+     2,
      16,
      16,
      0
@@ -3189,6 +3183,7 @@
     "PichulaMc": 2900,
     "Player": 300,
     "Polosport": 900,
+    "Poxe": 300,
     "Presagio": 2900,
     "Prosu": 2900,
     "Provenza": 900,
@@ -21593,6 +21588,7 @@
   "Player": 3800,
   "Polosport": 3100,
   "Pomberito": 2900,
+  "Poxe": 300,
   "Presagio": 5100,
   "Prodigy": 300,
   "Prosu": 4100,

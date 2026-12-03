@@ -3326,15 +3326,16 @@
    "vencido": false
   },
   "Poxe": {
-   "con": null,
-   "cumplido": "",
+   "avisado_cumplido": "2026-12-03",
+   "con": 613,
+   "cumplido": "2026-10-18T20:30:10+00:00",
    "debut": "2026-10-14T23:10:06+00:00",
-   "did": "",
+   "did": "789231343196045382",
    "evento": "GG SANGRERAP 1",
    "n": 521,
    "sv": "FDS",
    "vence": "2026-10-21T23:10:06+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Pulido": {
    "avisado": "2026-11-29",

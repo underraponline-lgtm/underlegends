@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-03T22:55:05+00:00",
+ "cuando": "2026-12-03T23:25:34+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8503,6 +8503,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "DRA",
+   "canal": "🛩️ ̊┊anuncios",
+   "tit": "Hola muchas gracias por la recepcion que estamos teniendo, el servidor no esta al 100% en ",
+   "tx": "",
+   "cuando": "2026-12-03T23:00:35",
+   "msg_id": "1578184202313007195",
+   "link": "https://discord.com/channels/841017460341604382/1578183923530207303/1578184202313007195"
+  },
+  {
    "servidor": "FRZ",
    "canal": "➣「📩」anuncios",
    "tit": "🇨🇱 El sábado 5 de diciembre tendremos la Final Nacional de Chile donde se definirá quién r",
@@ -8762,15 +8771,6 @@
    "cuando": "2026-11-21T21:07:56",
    "msg_id": "1573807199174533182",
    "link": "https://discord.com/channels/1469009547971526659/1469943663332425738/1573807199174533182"
-  },
-  {
-   "servidor": "DW",
-   "canal": "「🔔」ANUNCIOS",
-   "tit": "TABLA DE LA JORNADA 1",
-   "tx": "¡NO OLVIDEN SEGUIRNOS EN INSTAGRAM!",
-   "cuando": "2026-11-21T16:58:06",
-   "msg_id": "1573744329254633504",
-   "link": "https://discord.com/channels/1300152346189496330/1394902437990629437/1573744329254633504"
   }
  ],
  "inscripciones": [

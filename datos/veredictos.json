@@ -13310,80 +13310,53 @@
    "b": "ADRIAGNER🇳🇮",
    "ganador": "MAKMA 🇻🇪",
    "votos": "2–0"
+  },
+  "1578182352889319626": {
+   "id": "1578182352889319626",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796338394139,
+   "a": "MAJIZTRAL",
+   "b": "RAIZER",
+   "ganador": "RAIZER",
+   "votos": "1–0"
+  },
+  "1578184340112809987": {
+   "id": "1578184340112809987",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796338867930,
+   "a": "poxe",
+   "b": "aRTEZY",
+   "ganador": "aRTEZY",
+   "votos": "1–0"
+  },
+  "1578185685058453526": {
+   "id": "1578185685058453526",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796339188590,
+   "a": "SIN LIMITES",
+   "b": "DIOS",
+   "ganador": "DIOS",
+   "votos": "1–0"
+  },
+  "1578188844363288719": {
+   "id": "1578188844363288719",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796339941827,
+   "a": "MATO",
+   "b": "XPLICITT",
+   "ganador": "MATO",
+   "votos": "1–0"
   }
  },
  "llaves": {
-  "1570572793651798197": {
-   "id": "1570572793651798197",
-   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
-   "g": "1489848581203689535",
-   "canal": "1500675902042931280",
-   "pub": 1794524133838,
-   "ed": 1794530168824,
-   "texto": "`[ CUARTOS ]`\n⌞crk⌝ 🆚 ⌞raizer⌝\n⌞Nito nanel⌝ 🆚 ⌞mcarepa⌝\n⌞OKAM⌝ 🆚 ⌞DIOS⌝\n⌞tokio⌝ 🆚 ⌞showsero⌝\n`[ SEMIFINALES ]`\n⌞crk⌝ 🆚 ⌞mcarepa⌝\n⌞dios⌝ 🆚 ⌞showsero⌝\n`[ FINAL ]`",
-   "batallas": [
-    [
-     "CUARTOS",
-     [
-      "crk",
-      "raizer"
-     ],
-     "crk",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Nito nanel",
-      "mcarepa"
-     ],
-     "mcarepa",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "OKAM",
-      "DIOS"
-     ],
-     "DIOS",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "tokio",
-      "showsero"
-     ],
-     "showsero",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "SEMIFINALES",
-     [
-      "crk",
-      "mcarepa"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "SEMIFINALES",
-     [
-      "dios",
-      "showsero"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ]
-   ]
-  },
   "1570597974667432037": {
    "id": "1570597974667432037",
    "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
@@ -16703,7 +16676,7 @@
    "g": "1489848581203689535",
    "canal": "1500675902042931280",
    "pub": 1796337787922,
-   "ed": 1796337906866,
+   "ed": 1796339982781,
    "texto": "`[ CUARTOS ]`\n⌞Majiztral 🇨🇴⌝ 🆚 ⌞Raizer🇵🇪⌝\n⌞Artezzy 🇵🇪⌝ 🆚 ⌞Poxe🇵🇪⌝\n⌞Sin límites 🇵🇪⌝ 🆚 ⌞Dios 🇲🇽⌝\n⌞Matito 🇧🇴⌝ 🆚 ⌞Xplicit🇨🇱⌝\n`[ SEMIFINALES ]`",
    "batallas": [
     [
