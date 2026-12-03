@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-03T20:55:19+00:00",
+ "cuando": "2026-12-03T21:25:28+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8750,6 +8750,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "MCO 🇦🇷",
+   "quien": "mcorap",
+   "discord_id": "1048744067313451050",
+   "msg_id": "1578152901723955281",
+   "cuando": "2026-12-03T20:56:12"
+  },
   {
    "servidor": "LKR",
    "canal": "⟡・INSCRIPCIONES",
@@ -44740,15 +44749,6 @@
    "discord_id": "1190746928774922311",
    "msg_id": "1565196619362607236",
    "cuando": "2026-10-29T02:52:34"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Jobacastrado🇨🇱",
-   "quien": "jobains",
-   "discord_id": "1095893775383023708",
-   "msg_id": "1565196541915046070",
-   "cuando": "2026-10-29T02:52:15"
   }
  ]
 }
