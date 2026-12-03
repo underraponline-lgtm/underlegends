@@ -76,7 +76,7 @@
   "rango": "SSS",
   "tg_t": {
    "busc": 6,
-   "cab": 3,
+   "cab": 4,
    "dcor": true,
    "dobles": 12,
    "fcrew": true,
@@ -169,7 +169,7 @@
   "rango": "S",
   "tg_t": {
    "busc": 8,
-   "cab": 1,
+   "cab": 2,
    "dcor": true,
    "dobles": 18,
    "infalt": true,
@@ -213,7 +213,7 @@
   "rango": "S",
   "tg_t": {
    "busc": 2,
-   "cab": 2,
+   "cab": 3,
    "cobro": 1,
    "dcor": true,
    "dobles": 5,

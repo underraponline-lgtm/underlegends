@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-03T17:56:18+00:00",
+ "cuando": "2026-12-03T18:25:41+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8519,6 +8519,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "LKR",
+   "canal": "fms-anuncios",
+   "tit": "depende de la cantidad de enfrentamientos y participantes",
+   "tx": "",
+   "cuando": "2026-12-03T18:01:32",
+   "msg_id": "1578108947267854367",
+   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1578108947267854367"
+  },
+  {
    "servidor": "FRZ",
    "canal": "➣「📩」anuncios",
    "tit": "MICRO DE ORO 2026",
@@ -8681,15 +8690,6 @@
    "link": "https://discord.com/channels/1467763447117778989/1553080521096044584/1576362165684928562"
   },
   {
-   "servidor": "LKR",
-   "canal": "🐉ANUNCIOS",
-   "tit": "CUARTO CLASIFICADO PAL 5 VIDAS CAMPEONES @last5724",
-   "tx": "",
-   "cuando": "2026-11-28T16:47:05",
-   "msg_id": "1576278270951948328",
-   "link": "https://discord.com/channels/1558611504046153750/1564463277348487219/1576278270951948328"
-  },
-  {
    "servidor": "DDS",
    "canal": "🚨〕ANUNCIOS",
    "tit": "🎉🔥 ¡HOY ESTAMOS DE ANIVERSARIO! 🔥🎉",
@@ -8790,6 +8790,24 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "texto": "Panchok 🇨🇱",
+   "quien": "panchok0103",
+   "discord_id": "1400508144920170577",
+   "msg_id": "1578110043167920210",
+   "cuando": "2026-12-03T18:05:54"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "texto": "martynez 🇺🇾",
+   "quien": "martinez4080",
+   "discord_id": "756958777126682674",
+   "msg_id": "1578107848842420235",
+   "cuando": "2026-12-03T17:57:10"
+  },
   {
    "servidor": "URBF",
    "canal": "《📑》Inscripciones",
@@ -44771,24 +44789,6 @@
    "discord_id": "897942226955563068",
    "msg_id": "1565191240260124693",
    "cuando": "2026-10-29T02:31:11"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Pichulamc 🇦🇷",
-   "quien": "dariel.ivo",
-   "discord_id": "578697503130779649",
-   "msg_id": "1565190979387129871",
-   "cuando": "2026-10-29T02:30:09"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Bootrax Humilde🇵🇪",
-   "quien": "gianfraxruizescor11",
-   "discord_id": "1122273746099638354",
-   "msg_id": "1565187548173566025",
-   "cuando": "2026-10-29T02:16:31"
   }
  ]
 }
