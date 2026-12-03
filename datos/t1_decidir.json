@@ -3,7 +3,7 @@
  "grilla": [
   ["✅  DECIDIR", "", "", "", "", "", "", ""],
   ["Lo que el sistema no pudo resolver solo. Elige una respuesta en la columna amarilla ✍️ —si es alguien que ya está en la Lista de Raperos, escribe su nombre como figura ahí— y el ciclo la aplica en menos de media hora. La fila se pone verde cuando está contestada. Para aclarar algo, 📝 NOTA: se guarda.", "", "", "", "", "", "", ""],
-  ["198 para decidir   —   🏆 55 eventos   ·   📣 1 📣 Reporte   ·   ⚔️ 30 batallas   ·   👤 56 nombres   ·   🪪 51 de identidad   ·   🏆 5 🏆 Ligas   ·   actualizado 03/12 05:34 PM ET", "", "", "", "", "", "", ""],
+  ["199 para decidir   —   🏆 55 eventos   ·   📣 1 📣 Reporte   ·   ⚔️ 30 batallas   ·   👤 56 nombres   ·   🪪 51 de identidad   ·   🏆 6 🏆 Ligas   ·   actualizado 03/12 06:04 PM ET", "", "", "", "", "", "", ""],
   ["", "", "", "", "", "", "", ""],
   ["#", "Tipo", "Qué hay que decidir", "Pistas", "✍️ RESPUESTA", "📝 NOTA", "Estado", "id"],
   ["▸  FVS UNDER · FVS · 26/09 · #461   ·   ver la llave ↗", "", "", "", "", "", "", ""],
@@ -323,6 +323,7 @@
   ["196", "🏆 Ligas", "¿Terminó FMH Andes? Lleva 30 días sin batallas y sin una fecha anunciada. Si terminó, ¿quién la ganó? El campeón entra al Salón de campeones, con su insignia", "1º MAXIRAP, 2º BastyRetro, 3º Zetryko", "", "", "", "fcfca46fdf"],
   ["197", "🏆 Ligas", "¿Terminó FMH Albiceleste? Lleva 28 días sin batallas y sin una fecha anunciada. Si terminó, ¿quién la ganó? El campeón entra al Salón de campeones, con su insignia", "1º Zignos, 2º Erik, 3º BNA", "", "", "", "118354c8a2"],
   ["198", "🏆 Ligas", "¿Terminó FMH Tricolor? Lleva 29 días sin batallas y sin una fecha anunciada. Si terminó, ¿quién la ganó? El campeón entra al Salón de campeones, con su insignia", "1º Bloody, 2º Colesito, 3º Juasmio", "", "", "", "b2e9aa042b"],
+  ["199", "🏆 Ligas", "¿Terminó Dimension Word Series 26? Lleva 22 días sin batallas y sin una fecha anunciada. Si terminó, ¿quién la ganó? El campeón entra al Salón de campeones, con su insignia", "1º Walker, 2º Carlosss, 3º nebu", "", "", "", "0196977941"],
   ["", "", "", "", "", "", "", ""],
   ["✔️  Lo último que se aplicó", "", "", "", "", "", "", ""],
   ["", "👤 Nombre", "TONY - DARNBLESS", "evento #731", "alias de DarnBless", "", "✔️ aplicado", ""],

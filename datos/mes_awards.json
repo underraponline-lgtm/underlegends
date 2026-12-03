@@ -15571,6 +15571,20 @@
      ],
      "organizador": "Erian 恵理久",
      "cuentas": {}
+    },
+    "1578178508771819722": {
+     "sv": "FDS",
+     "nombre": "RANKED",
+     "mo": "2026-12-03T22:37:57Z",
+     "staff": {},
+     "orgs": [
+      {
+       "n": "Cu?",
+       "id": "1452005860493492335"
+      }
+     ],
+     "organizador": "@Cu?",
+     "cuentas": {}
     }
    },
    "ver": {
@@ -15641,6 +15655,13 @@
       "Adriagner la cuarta barra",
       "",
       "adriagner"
+     ]
+    },
+    "FDS|2026-12-03": {
+     "1435531540472795240": [
+      "",
+      "Artezzy",
+      "h6itam29"
      ]
     }
    }
