@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-03T04:25:13+00:00",
+ "cuando": "2026-12-03T04:55:24+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -2045,30 +2045,6 @@
    "premios": "",
    "staff": {},
    "autor": "ajoel",
-   "staff_cuentas": {},
-   "categoria_id": "1076324234588082206"
-  },
-  {
-   "nombre": "POR ULTIMO SE DEFINEN LOS ULTIMOS 2 CUPOS PARA LA COPA FEDERACION",
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "msg_id": "1519846164625756341",
-   "cuando": "2026-06-25T23:26:03",
-   "canal_id": "850777668386291712",
-   "guild_id": "838593179187544064",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "62134e35e5b6d209",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "🇦🇷🇧🇷 — 9:00 p.m.",
-   "fecha": "",
-   "premios": "",
-   "staff": {},
-   "autor": "B.M",
    "staff_cuentas": {},
    "categoria_id": "1076324234588082206"
   },
@@ -8486,6 +8462,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "FRZ",
+   "canal": "➣「📩」anuncios",
+   "tit": "MICRO DE ORO 2026",
+   "tx": "Estamos en el ultimo mes de la temporada 2026 y asi se encuentra el top tres de los Rookies del año; 🥇 | 🇦🇷 (6to tabla general) 🥈 | 🇦🇷 (8vo tabla general) 🥉 | 🇲🇽 (17mo tabla general)",
+   "cuando": "2026-12-03T04:39:42",
+   "msg_id": "1577907157234483210",
+   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1577907157234483210"
+  },
+  {
    "servidor": "LKR",
    "canal": "fms-anuncios",
    "tit": "CLASIFICACIÓN DE LA FMS INTER",
@@ -8709,15 +8694,6 @@
    "cuando": "2026-11-26T16:17:39",
    "msg_id": "1575546088809693344",
    "link": "https://discord.com/channels/1300152346189496330/1394902437990629437/1575546088809693344"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "tit": "RED BULL BATALLA 2026",
-   "tx": "🚨 RECORDATORIO 🚨 📆 Esta temporada de Red Bull abrirá con la Final Nacional de Chile el 5 de diciembre. 📍 Calendario completo: 5 de Diciembre | 🇨🇱 Final Nacional Chile 6 de Diciembre | 🇲🇽 Final Nacional México 11 de Dicie",
-   "cuando": "2026-11-26T02:43:50",
-   "msg_id": "1575341284883824702",
-   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1575341284883824702"
   },
   {
    "servidor": "CEU",

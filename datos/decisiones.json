@@ -567,6 +567,23 @@
    "cuando": "2026-12-02 2:20 PM ET",
    "por": "Claude, con la prueba (regla de Dlx del 02/12/2026: «if there's enough evidence… go ahead do it»)",
    "nota": "#630: «SOSA 🇺🇾» es .SosaATR: su cuenta (1471153954254622774) se anotó «sosa 🇺🇾» en ACAD 28 minutos antes de la llave; la de Sosa no se anotó."
+  },
+  "𓆩⚡𓆪 WORLD OF FREE · WOF · 05/11": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "promedio": true,
+    "ronda": "final",
+    "batallas": [
+     [
+      "Panchok",
+      "under"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-03 12:03 AM ET",
+   "por": "el ciclo (R24)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
   }
  },
  "no_rankear": {
