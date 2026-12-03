@@ -7,11 +7,11 @@ on:
   workflow_dispatch:
     inputs:
       que:
-        description: ver (no publica) · reel · semana · noches (publica eso ya)
+        description: ver (no publica) · reel · semana · noches (publica eso ya) · cuentas (sólo lee, lista privada)
         required: true
         default: ver
         type: choice
-        options: [ver, reel, semana, noches]
+        options: [ver, reel, semana, noches, cuentas]
 
 concurrency:
   group: instagram
@@ -41,5 +41,8 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: |
           export UL_RAIZ="$GITHUB_WORKSPACE"
+          # 📍 «cuentas» (03/12/2026): comprueba un lote de la lista privada del motor (plazas_ig.py) con Business
+          # Discovery. Sólo lee Instagram, y el registro dice números, nunca qué cuentas
+          if [ "$QUE" = cuentas ]; then cd m && python plazas_ig.py --lote 30 2>/dev/null | grep -E '^cuentas:' || echo "cuentas: no anduvo"; exit 0; fi
           if [ "$QUE" = ver ]; then A="--ver"; else A="--ya $QUE"; fi
           cd m && python instagram_calendario.py $A 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"
