@@ -74578,5 +74578,142 @@
    "min": 65,
    "v": 1
   }
+ },
+ "744": {
+  "dia": "2026-12-02",
+  "escala": "8-15",
+  "fecha": "02/12",
+  "links": [
+   "https://discord.com/channels/838593179187544064/838595860275003402/1577872655627984979"
+  ],
+  "n": 744,
+  "nombre": "- DEM BATTLES -",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "NZ",
+       "Dantemx"
+      ],
+      "NZ",
+      ""
+     ],
+     [
+      [
+       "Dynoco",
+       "Howlz🇲🇽"
+      ],
+      "Dynoco",
+      ""
+     ],
+     [
+      [
+       "MCO",
+       "MTZ",
+       "Galaby"
+      ],
+      "MCO",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Céim",
+       "Shadow"
+      ],
+      "Céim",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "NZ",
+       "Dynoco"
+      ],
+      "NZ",
+      ""
+     ],
+     [
+      [
+       "MCO",
+       "Céim"
+      ],
+      "MCO",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "MCO",
+       "NZ"
+      ],
+      "MCO",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FRZ",
+  "tabla": [
+   [
+    "MCO",
+    "Campeón",
+    7500
+   ],
+   [
+    "NZ",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Céim",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Dynoco",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Dantemx",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Galaby",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Howlz🇲🇽",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MTZ",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Shadow",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 39,
+   "v": 1
+  }
  }
 }

@@ -2516,7 +2516,7 @@
    "Zeta": 4
   },
   "fecha": "08/10",
-  "firma": "64a809d0204f2528",
+  "firma": "3f842eea90c3fc8b",
   "msg": "1557926456259248232",
   "nombre": "SNAKE INSIGNIA 4 8",
   "num": 430,
@@ -18533,7 +18533,7 @@
    "Velatz": 38
   },
   "fecha": "21/10",
-  "firma": "ed33521b79a2be80",
+  "firma": "4766b3b5a3266ac7",
   "msg": "1562607463755161734",
   "nombre": "SNAKE INSIGNIA 6 8",
   "num": 496,
@@ -23404,7 +23404,7 @@
    "Vandu": 34
   },
   "fecha": "25/10",
-  "firma": "26d0c376e87de515",
+  "firma": "ef3ad26da6711938",
   "msg": "1564145050185891903",
   "nombre": "CHILL",
   "num": 518,
@@ -30599,7 +30599,7 @@
    "Walker": 8
   },
   "fecha": "30/10",
-  "firma": "e780b4fd762163dc",
+  "firma": "58a5f64de59fad76",
   "msg": "1565898869114413108",
   "nombre": "IDS V.3",
   "num": 549,
@@ -38687,7 +38687,7 @@
    "oriuz": 7
   },
   "fecha": "03/11",
-  "firma": "9b5b1b730cee7de0",
+  "firma": "f8935970b02888f8",
   "msg": "1569508038820237324",
   "nombre": "SIX SEVEN STYLE",
   "num": 585,
@@ -38848,7 +38848,7 @@
    "NXUZ": 36
   },
   "fecha": "07/11",
-  "firma": "ed3aa9402e206ef1",
+  "firma": "16a2ae690374db64",
   "msg": "1569508050510028801",
   "nombre": "MF DOOM Y MADLIB EDICION 1",
   "num": 586,
@@ -39964,7 +39964,7 @@
    "Vilca": 15
   },
   "fecha": "08/11",
-  "firma": "0a65fb63743f527b",
+  "firma": "6353223fefa1d5b6",
   "msg": "1569508065508593856",
   "nombre": "RAP SIN GROSERIAS 4",
   "num": 591,
@@ -42234,7 +42234,7 @@
    "Vilca": 16
   },
   "fecha": "10/11",
-  "firma": "781df793fdbc1b0d",
+  "firma": "58f92d8c28fd86e4",
   "msg": "1569848635271680124",
   "nombre": "MF DOOM Y MADLIB EDICION 1",
   "num": 604,
@@ -42513,7 +42513,7 @@
    "oriuz": 7
   },
   "fecha": "20/10",
-  "firma": "f74aa248c4d22fae",
+  "firma": "a0da72a4ddb15c3b",
   "msg": "1570247714254360748",
   "nombre": "MINI COMPE LLAVES",
   "num": 606,
@@ -46087,7 +46087,7 @@
    "TøKīØ🦠🧠": 13
   },
   "fecha": "12/11",
-  "firma": "e0b9ab8bc249f2d4",
+  "firma": "2a31055f52b058df",
   "msg": "1570602754639007937",
   "nombre": "RAP SIN GROSERIAS 5",
   "num": 626,
@@ -46321,7 +46321,7 @@
    "Vilca": 22
   },
   "fecha": "12/11",
-  "firma": "da0d1918197e25e4",
+  "firma": "0c2deaf7663360ab",
   "msg": "1570602758506151978",
   "nombre": "RANKED 1",
   "num": 627,
@@ -50545,7 +50545,7 @@
    "Yor": 5
   },
   "fecha": "15/11",
-  "firma": "4bef11ee50c8f4a1",
+  "firma": "6005050ea512e42b",
   "msg": "1571735800801136702",
   "nombre": "CHOP COMPE CEO V.3",
   "num": 648,
@@ -55370,7 +55370,7 @@
    "replisan": 3
   },
   "fecha": "21/11",
-  "firma": "b9834bb479a34026",
+  "firma": "558f374e418981c8",
   "msg": "1573909518906298399",
   "nombre": "BOOM BAP STYLE",
   "num": 671,
@@ -56776,7 +56776,7 @@
    "Xubaru": 14
   },
   "fecha": "22/11",
-  "firma": "a44435a2cb66f33a",
+  "firma": "18dd10f56f64e476",
   "msg": "1574226556270936128",
   "nombre": "INICIO DEL FIN VOL.1",
   "num": 677,
@@ -68507,6 +68507,149 @@
    ],
    [
     "Kaizz",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "744": {
+  "antes": {
+   "Dantemx": [
+    128,
+    181,
+    false
+   ],
+   "Dynoco": [
+    58,
+    68,
+    false
+   ],
+   "Galaby": [
+    691,
+    662,
+    true
+   ],
+   "MCO": [
+    8,
+    8,
+    false
+   ],
+   "MTZ": [
+    74,
+    89,
+    false
+   ],
+   "Shadow": [
+    89,
+    113,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "NZ",
+    "Dantemx",
+    "NZ"
+   ],
+   [
+    "Dynoco",
+    "Howlz🇲🇽",
+    "Dynoco"
+   ],
+   [
+    "MCO",
+    "MTZ",
+    "MCO"
+   ],
+   [
+    "MCO",
+    "Galaby",
+    "MCO"
+   ],
+   [
+    "Céim",
+    "Shadow",
+    "Céim"
+   ],
+   [
+    "NZ",
+    "Dynoco",
+    "NZ"
+   ],
+   [
+    "MCO",
+    "Céim",
+    "MCO"
+   ],
+   [
+    "MCO",
+    "NZ",
+    "MCO"
+   ]
+  ],
+  "ev_antes": {
+   "Dantemx": 6,
+   "Dynoco": 24,
+   "Galaby": 1,
+   "MCO": 60,
+   "MTZ": 11,
+   "Shadow": 33
+  },
+  "fecha": "02/12",
+  "noche": true,
+  "nombre": "- DEM BATTLES -",
+  "num": 744,
+  "participantes": 9,
+  "sello": {
+   "MCO": "2eb7b2f20c83:fc80e10c1b4e"
+  },
+  "sv": "FRZ",
+  "t": "2026-12-03T03:06:08Z",
+  "tabla": [
+   [
+    "MCO",
+    "Campeón",
+    7500
+   ],
+   [
+    "NZ",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Dynoco",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Céim",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Dantemx",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Howlz🇲🇽",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MTZ",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Galaby",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Shadow",
     "Cuartos",
     2000
    ]

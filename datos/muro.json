@@ -513,6 +513,15 @@
 "rg": "C",
 "c": []
 },
+"dynoco": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "last": {
 "rg": "E",
 "c": [
@@ -537,15 +546,6 @@
 },
 "xubaru": {
 "rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"dynoco": {
-"rg": "B",
 "c": [
 "competitivo",
 "pais",
@@ -814,6 +814,14 @@
 "rg": "E",
 "c": []
 },
+"shadow": {
+"rg": "E",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "badterne": {
 "rg": "",
 "c": []
@@ -860,14 +868,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"shadow": {
-"rg": "E",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -1284,16 +1284,16 @@
 "temporada"
 ]
 },
-"mark98": {
-"rg": "",
-"c": []
-},
 "dantemx": {
 "rg": "",
 "c": [
 "servidor",
 "temporada"
 ]
+},
+"mark98": {
+"rg": "",
+"c": []
 },
 "zaik": {
 "rg": "E",
@@ -8687,8 +8687,8 @@
 "tipo": "resnoche",
 "t": "2026-12-03T08:00:00Z",
 "dia": "2026-12-02",
-"eventos": 1,
-"part": 12,
+"eventos": 2,
+"part": 21,
 "campeones": [
 {
 "ev": "MUSSITO",
@@ -8700,9 +8700,26 @@
 "agus"
 ]
 ]
+},
+{
+"ev": "- DEM BATTLES -",
+"sv": "FRZ",
+"ll": 744,
+"quien": [
+[
+"MCO",
+"mco"
+]
+]
 }
 ],
 "suman": [
+{
+"n": "MCO",
+"k": "mco",
+"pts": 9500,
+"ev": 2
+},
 {
 "n": "Agus",
 "k": "agus",
@@ -8710,19 +8727,19 @@
 "ev": 1
 },
 {
-"n": "Six",
-"k": "six",
-"pts": 5000,
-"ev": 1
-},
-{
-"n": "Luz",
+"n": "NZ",
 "k": "",
-"pts": 3500,
+"pts": 5000,
 "ev": 1
 }
 ],
 "suben": [
+{
+"n": "Galaby",
+"k": "",
+"de": 691,
+"a": 526
+},
 {
 "n": "Luz",
 "k": "",
@@ -8734,12 +8751,6 @@
 "k": "",
 "de": 164,
 "a": 152
-},
-{
-"n": "compare",
-"k": "compare",
-"de": 342,
-"a": 331
 }
 ],
 "sorpresas": []
@@ -8831,7 +8842,7 @@
 "colesito": 4,
 "agus": 1,
 "mrstillballin": 5,
-"mco": 0,
+"mco": 1,
 "provenza": 0,
 "yinn": 1,
 "miniboy": 0,
@@ -8938,7 +8949,7 @@
 "lucky": 0,
 "gus": 1,
 "zetryko": 2,
-"mtz": 4,
+"mtz": 0,
 "julix-x": 0,
 "alexi": 0,
 "erik": 3,

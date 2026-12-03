@@ -1965,6 +1965,12 @@
   [739, "01/12", "FFA", "cuartos", "0223 🇧🇧", "Cronox", "0223 🇧🇧", "Cronox"],
   [743, "02/12", "FFA", "semifinales", "Six", "Luz", "Six", "Luz"],
   [743, "02/12", "FFA", "semifinales", "Agus", "MCNadie", "Agus", "MCNadie"],
-  [743, "02/12", "FFA", "final", "Agus", "Six", "Agus", "Six", "ganador según #veredictos"]
+  [743, "02/12", "FFA", "final", "Agus", "Six", "Agus", "Six", "ganador según #veredictos"],
+  [744, "02/12", "FRZ", "cuartos", "NZ", "Dantemx", "NZ", "Dantemx"],
+  [744, "02/12", "FRZ", "cuartos", "Dynoco", "Howlz🇲🇽", "Dynoco", "Howlz🇲🇽"],
+  [744, "02/12", "FRZ", "cuartos", "Céim", "Shadow", "Céim", "Shadow"],
+  [744, "02/12", "FRZ", "semifinales", "NZ", "Dynoco", "NZ", "Dynoco"],
+  [744, "02/12", "FRZ", "semifinales", "MCO", "Céim", "MCO", "Céim"],
+  [744, "02/12", "FRZ", "final", "MCO", "NZ", "MCO", "NZ"]
  ]
 }
