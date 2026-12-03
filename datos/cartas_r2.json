@@ -383,7 +383,8 @@
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/aya1607/sv-dra.webp",
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/aya1607/sv-ffa.webp",
   "sv-frz": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/aya1607/sv-frz.webp",
-  "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/aya1607/sv-sr.webp"
+  "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/aya1607/sv-sr.webp",
+  "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/aya1607/temporada.webp"
  },
  "basik": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/basik/servidor.webp",
@@ -1797,6 +1798,16 @@
   "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/hirex/sv-sr.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/hirex/temporada.webp"
  },
+ "howlz": {
+  "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/howlz/bloq-competitivo.webp",
+  "bloq-pais": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/howlz/bloq-pais.webp",
+  "competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/howlz/competitivo.webp",
+  "pais": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/howlz/pais.webp",
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/howlz/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/howlz/sv-dra.webp",
+  "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/howlz/sv-ffa.webp",
+  "sv-frz": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/howlz/sv-frz.webp"
+ },
  "humildad": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/humildad/bloq-competitivo.webp",
   "bloq-pais": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/humildad/bloq-pais.webp",
@@ -1815,7 +1826,8 @@
  "hz": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/hz/servidor.webp",
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/hz/sv-ch.webp",
-  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/hz/sv-dra.webp"
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/hz/sv-dra.webp",
+  "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/hz/temporada.webp"
  },
  "icon": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/icon/bloq-competitivo.webp",

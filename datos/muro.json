@@ -260,15 +260,6 @@
 "temporada"
 ]
 },
-"lrs": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "majiztral": {
 "rg": "C",
 "c": [
@@ -305,6 +296,15 @@
 ]
 },
 "sinlimites": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"lrs": {
 "rg": "D",
 "c": [
 "competitivo",
@@ -649,10 +649,6 @@
 "temporada"
 ]
 },
-"onzass": {
-"rg": "E",
-"c": []
-},
 "lilnano": {
 "rg": "C",
 "c": [
@@ -739,6 +735,10 @@
 "servidor",
 "temporada"
 ]
+},
+"onzass": {
+"rg": "E",
+"c": []
 },
 "1200": {
 "rg": "E",
@@ -950,10 +950,6 @@
 "temporada"
 ]
 },
-"under": {
-"rg": "",
-"c": []
-},
 "abrahamh": {
 "rg": "",
 "c": [
@@ -985,18 +981,13 @@
 "temporada"
 ]
 },
+"under": {
+"rg": "",
+"c": []
+},
 "kuni": {
 "rg": "",
 "c": [
-"pais",
-"servidor",
-"temporada"
-]
-},
-"tmaxturbopn": {
-"rg": "",
-"c": [
-"competitivo",
 "pais",
 "servidor",
 "temporada"
@@ -1009,6 +1000,15 @@
 "leyenda": {
 "rg": "",
 "c": []
+},
+"tmaxturbopn": {
+"rg": "",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "fazer": {
 "rg": "",
@@ -8836,7 +8836,7 @@
 "six": 7,
 "verc": 0,
 "vandu": 0,
-"panchok": 12,
+"panchok": 11,
 "carlosss": 2,
 "liberia": 0,
 "colesito": 4,
