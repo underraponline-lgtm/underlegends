@@ -421,7 +421,11 @@
   "1578133395697828041": {
    "t": "2026-12-03T19:38",
    "como": "reintento",
-   "run": 47200656178
+   "run": 47200656178,
+   "res": "mal",
+   "listos": 0,
+   "falla": "salió mal dos veces: 0 shorts",
+   "avisado": true
   }
  }
 }
