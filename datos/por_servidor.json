@@ -135,8 +135,7 @@
     "pts": 35458,
     "racha": "0/3",
     "tg": {
-     "fin": 4,
-     "llave": true
+     "fin": 4
     }
    }
   },
@@ -3673,10 +3672,7 @@
     "ovr": 44,
     "pod": 0,
     "pts": 9300,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "DarkoMC": {
@@ -3753,11 +3749,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 8,
+    "ev": 9,
     "oro": 1,
     "ovr": 48,
     "pod": 1,
-    "pts": 22250,
+    "pts": 24250,
     "racha": "0/1",
     "tg": {
      "fin": 1
@@ -4125,8 +4121,7 @@
     "pts": 30000,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    },
    "FRZ": {
@@ -4157,10 +4152,7 @@
     "ovr": 43,
     "pod": 0,
     "pts": 5775,
-    "racha": "1/1",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "1/1"
    }
   },
   "Diz🇨🇱": {
@@ -6236,10 +6228,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3750,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Gero": {
@@ -6626,10 +6615,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3750,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "HOTU": {
@@ -6687,10 +6673,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 688,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Hardcore": {
@@ -8140,14 +8123,14 @@
     "racha": "0/0"
    }
   },
-  "Kaotico 🏆": {
+  "Kaotico": {
    "WOF": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 2625,
+    "pts": 6125,
     "racha": "1/1"
    }
   },
@@ -8373,10 +8356,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1375,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Kochi2011": {
@@ -8725,8 +8705,7 @@
     "pts": 21000,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    },
    "FFA": {
@@ -9168,12 +9147,12 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 3,
+    "ev": 4,
     "oro": 0,
-    "ovr": 45,
+    "ovr": 46,
     "pod": 1,
-    "pts": 10375,
-    "racha": "1/1",
+    "pts": 13875,
+    "racha": "0/1",
     "tg": {
      "fin": 1,
      "fund": true
@@ -9303,10 +9282,7 @@
     "ovr": 45,
     "pod": 0,
     "pts": 18000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Lamborguini 🇦🇷": {
@@ -9453,10 +9429,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3300,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "LKR": {
     "duelos": "",
@@ -10520,8 +10493,7 @@
     "pts": 8250,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    }
   },
@@ -10668,11 +10640,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
-    "ovr": 45,
+    "ovr": 46,
     "pod": 1,
-    "pts": 10000,
+    "pts": 12000,
     "racha": "1/1",
     "tg": {
      "fin": 1
@@ -11157,8 +11129,7 @@
     "pts": 5500,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    }
   },
@@ -11213,10 +11184,7 @@
     "ovr": 43,
     "pod": 0,
     "pts": 5775,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "FVS": {
     "duelos": "3/3",
@@ -11284,10 +11252,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 688,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Matias": {
@@ -12080,8 +12045,7 @@
     "pts": 8250,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    },
    "LKR": {
@@ -13302,11 +13266,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 4,
+    "ev": 5,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 45,
     "pod": 0,
-    "pts": 10775,
+    "pts": 12775,
     "racha": "1/1"
    }
   },
@@ -13731,14 +13695,14 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 11,
+    "ev": 12,
     "oro": 9,
-    "ovr": 54,
-    "pod": 10,
-    "pts": 75416,
-    "racha": "8/8",
+    "ovr": 55,
+    "pod": 11,
+    "pts": 81666,
+    "racha": "9/9",
     "tg": {
-     "fin": 10,
+     "fin": 11,
      "llave": true
     }
    }
@@ -14543,10 +14507,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3936,
-    "racha": "1/1",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "1/1"
    }
   },
   "Rayden": {
@@ -15797,8 +15758,7 @@
     "pts": 12375,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    }
   },
@@ -15928,10 +15888,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 688,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Shikamarus": {
@@ -16197,10 +16154,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1031,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Skiller": {
@@ -16802,11 +16756,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 4,
+    "ev": 5,
     "oro": 0,
     "ovr": 44,
     "pod": 0,
-    "pts": 5125,
+    "pts": 8625,
     "racha": "0/0"
    }
   },
@@ -17001,11 +16955,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 11,
+    "ev": 12,
     "oro": 0,
-    "ovr": 48,
+    "ovr": 49,
     "pod": 1,
-    "pts": 27850,
+    "pts": 29850,
     "racha": "1/2",
     "tg": {
      "bcasa": true,
@@ -17407,13 +17361,14 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 3,
+    "ev": 4,
     "oro": 0,
-    "ovr": 44,
-    "pod": 0,
-    "pts": 7875,
+    "ovr": 46,
+    "pod": 1,
+    "pts": 14125,
     "racha": "1/1",
     "tg": {
+     "fin": 1,
      "fund": true
     }
    }
@@ -19003,10 +18958,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1375,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "blackstar27": {
@@ -19248,10 +19200,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3300,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "FVS": {
     "duelos": "0/1",
@@ -19505,6 +19454,17 @@
     "pod": 0,
     "pts": 13500,
     "racha": "1/1"
+   }
+  },
+  "joven she long": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2000,
+    "racha": "0/0"
    }
   },
   "kaiser🇵🇷": {

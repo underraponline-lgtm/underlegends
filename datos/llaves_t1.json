@@ -74715,5 +74715,162 @@
    "min": 39,
    "v": 1
   }
+ },
+ "745": {
+  "dia": "2026-11-05",
+  "escala": "8-15",
+  "fecha": "05/11",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1567985136035827782"
+  ],
+  "n": 745,
+  "nombre": "𓆩⚡𓆪 WORLD OF FREE",
+  "participantes": 12,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Teo",
+       "Tmax Turbo [PN]"
+      ],
+      "Teo",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "Magic"
+      ],
+      "Panchok",
+      ""
+     ],
+     [
+      [
+       "kaotiko 92",
+       "joven she long"
+      ],
+      "kaotiko 92",
+      ""
+     ],
+     [
+      [
+       "Under",
+       "DarnBless"
+      ],
+      "Under",
+      ""
+     ],
+     [
+      [
+       "LRS",
+       "ONZASS"
+      ],
+      "LRS",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Panchok",
+       "Teito"
+      ],
+      "Panchok",
+      ""
+     ],
+     [
+      [
+       "Under",
+       "Kaotico"
+      ],
+      "Under",
+      ""
+     ],
+     [
+      [
+       "Under",
+       "LRS"
+      ],
+      "Under",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Panchok",
+       "Under"
+      ],
+      "",
+      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "Panchok",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Under",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Kaotico",
+    "Semifinal",
+    3500
+   ],
+   [
+    "LRS",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Teito",
+    "Semifinal",
+    3500
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Magic",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ONZASS",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Cuartos",
+    2000
+   ],
+   [
+    "joven she long",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 58,
+   "v": 1
+  }
  }
 }

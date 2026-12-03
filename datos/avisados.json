@@ -68655,5 +68655,167 @@
    ]
   ],
   "v": 2
+ },
+ "745": {
+  "antes": {
+   "DarnBless": [
+    79,
+    96,
+    false
+   ],
+   "LRS": [
+    34,
+    37,
+    false
+   ],
+   "Magic": [
+    299,
+    119,
+    true
+   ],
+   "ONZASS": [
+    289,
+    93,
+    true
+   ],
+   "Panchok": [
+    6,
+    6,
+    false
+   ],
+   "Teito": [
+    64,
+    77,
+    false
+   ],
+   "Tmax Turbo [PN]": [
+    102,
+    134,
+    false
+   ],
+   "Under": [
+    303,
+    130,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Teo",
+    "Tmax Turbo [PN]",
+    "Teo"
+   ],
+   [
+    "Panchok",
+    "Magic",
+    "Panchok"
+   ],
+   [
+    "kaotiko 92",
+    "joven she long",
+    "kaotiko 92"
+   ],
+   [
+    "Under",
+    "DarnBless",
+    "Under"
+   ],
+   [
+    "LRS",
+    "ONZASS",
+    "LRS"
+   ],
+   [
+    "Panchok",
+    "Teito",
+    "Panchok"
+   ],
+   [
+    "Under",
+    "Kaotico",
+    "Under"
+   ],
+   [
+    "Under",
+    "LRS",
+    "Under"
+   ],
+   [
+    "Panchok",
+    "Under",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "DarnBless": 28,
+   "LRS": 54,
+   "Magic": 13,
+   "ONZASS": 19,
+   "Panchok": 39,
+   "Teito": 47,
+   "Tmax Turbo [PN]": 19,
+   "Under": 15
+  },
+  "fecha": "05/11",
+  "nombre": "𓆩⚡𓆪 WORLD OF FREE",
+  "num": 745,
+  "participantes": 12,
+  "sello": {},
+  "sv": "WOF",
+  "t": "2026-12-03T05:24:00Z",
+  "tabla": [
+   [
+    "Panchok",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Under",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Teito",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Kaotico",
+    "Semifinal",
+    3500
+   ],
+   [
+    "LRS",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Magic",
+    "Cuartos",
+    2000
+   ],
+   [
+    "joven she long",
+    "Cuartos",
+    2000
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ONZASS",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

@@ -7446,7 +7446,7 @@
      0
     ],
     "DarnBless": [
-     3,
+     4,
      0,
      8,
      0,
@@ -7683,6 +7683,13 @@
      0,
      0
     ],
+    "Kaotico": [
+     1,
+     0,
+     4,
+     0,
+     0
+    ],
     "Keider": [
      6,
      0,
@@ -7726,7 +7733,7 @@
      0
     ],
     "LRS": [
-     7,
+     8,
      0,
      2,
      0,
@@ -7829,6 +7836,13 @@
      8,
      0,
      1
+    ],
+    "Magic": [
+     1,
+     0,
+     8,
+     0,
+     0
     ],
     "Majiztral": [
      2,
@@ -7998,6 +8012,13 @@
      0,
      1
     ],
+    "ONZASS": [
+     1,
+     0,
+     8,
+     0,
+     0
+    ],
     "Oasis": [
      4,
      0,
@@ -8020,7 +8041,7 @@
      0
     ],
     "Panchok": [
-     2,
+     3,
      0,
      1,
      0,
@@ -8188,7 +8209,7 @@
      0
     ],
     "Teito": [
-     2,
+     3,
      1,
      2,
      0,
@@ -8209,7 +8230,7 @@
      0
     ],
     "Tmax Turbo [PN]": [
-     2,
+     3,
      0,
      8,
      0,
@@ -8230,9 +8251,9 @@
      0
     ],
     "Under": [
-     2,
+     3,
      0,
-     8,
+     2,
      0,
      0
     ],
@@ -8345,6 +8366,13 @@
      1,
      0,
      4,
+     0,
+     0
+    ],
+    "joven she long": [
+     1,
+     0,
+     8,
      0,
      0
     ],
@@ -11046,7 +11074,7 @@
      0,
      0
     ],
-    "Kaotico 🏆": [
+    "Kaotico": [
      0,
      0,
      4,
@@ -12786,7 +12814,7 @@
     "Tmax Turbo [PN]": {
      "d": [
       2,
-      5
+      3
      ],
      "s": [
       "WOF",
@@ -13399,10 +13427,10 @@
      0
     ],
     "DarnBless": [
-     "BNA",
+     "Paria",
      "escena",
      null,
-     0
+     1
     ],
     "Deikka": [
      "Efimero",
@@ -13932,7 +13960,7 @@
      0
     ],
     "Jult": [
-     "Gus",
+     "Magic",
      "escena",
      null,
      0
@@ -14011,7 +14039,7 @@
      ],
      0
     ],
-    "Kaotico 🏆": [
+    "Kaotico": [
      "Afinnpapa",
      "escena",
      null,
@@ -14668,7 +14696,7 @@
      0
     ],
     "ONZASS": [
-     "Kyss",
+     "crakero",
      "escena",
      null,
      0
@@ -14759,7 +14787,7 @@
      0
     ],
     "Player": [
-     "BNA",
+     "Tmax Turbo [PN]",
      "escena",
      null,
      0
@@ -15160,7 +15188,7 @@
      0
     ],
     "Under": [
-     "crakero",
+     "Tmax Turbo [PN]",
      "escena",
      null,
      0
@@ -17228,7 +17256,7 @@
     "DEATH ROW": 900,
     "DELIRANTE": 300,
     "DIANA 🇦🇷": 300,
-    "DarnBless": 300,
+    "DarnBless": 900,
     "Deko": 300,
     "Deuxs": 300,
     "Dios": 2900,
@@ -17565,6 +17593,16 @@
       "WOF"
      ]
     },
+    "DarnBless": {
+     "d": [
+      5,
+      6
+     ],
+     "s": [
+      "WOF",
+      "CH"
+     ]
+    },
     "Deko": {
      "d": [
       0,
@@ -17620,15 +17658,6 @@
      "s": [
       "FFA",
       "ACAD"
-     ]
-    },
-    "Dynoco": {
-     "d": [
-      3
-     ],
-     "s": [
-      "CH",
-      "DDF"
      ]
     },
     "EIDP": {
@@ -17769,15 +17798,6 @@
       "CH"
      ]
     },
-    "Leonart": {
-     "d": [
-      2
-     ],
-     "s": [
-      "ACAD",
-      "FFA"
-     ]
-    },
     "Lilñaño": {
      "d": [
       2,
@@ -17848,13 +17868,6 @@
      "s": [
       "FFA",
       "CH"
-     ]
-    },
-    "Marto AR": {
-     "d": [],
-     "s": [
-      "CH",
-      "FFA"
      ]
     },
     "Masino": {
@@ -18008,7 +18021,7 @@
     },
     "Panchok": {
      "d": [
-      2,
+      3,
       5
      ],
      "s": [
@@ -18152,8 +18165,8 @@
     },
     "Tmax Turbo [PN]": {
      "d": [
-      0,
-      2
+      2,
+      3
      ],
      "s": [
       "WOF",
@@ -18692,7 +18705,7 @@
      0
     ],
     "DarnBless": [
-     "Leonart",
+     "Keider",
      "escena",
      null,
      0
@@ -19198,8 +19211,8 @@
      ],
      0
     ],
-    "Kaotico 🏆": [
-     "DOOM",
+    "Kaotico": [
+     "ONZASS",
      "escena",
      null,
      0
@@ -19336,7 +19349,7 @@
      0
     ],
     "LRS": [
-     "Dios",
+     "Soulb",
      "escena",
      null,
      0
@@ -19491,7 +19504,7 @@
      0
     ],
     "MTZ": [
-     "1200",
+     "Tmax Turbo [PN]",
      "escena",
      null,
      0
@@ -19824,7 +19837,7 @@
      0
     ],
     "ONZASS": [
-     "Marto AR",
+     "crakero",
      "escena",
      null,
      0
@@ -19870,7 +19883,7 @@
      0
     ],
     "Paria": [
-     "Keider",
+     "DarnBless",
      "escena",
      null,
      0
@@ -20258,7 +20271,7 @@
      0
     ],
     "Teito": [
-     "Dynoco",
+     "Adriagner",
      "escena",
      null,
      0
@@ -21362,7 +21375,7 @@
   "DO-C": 600,
   "Dantemx": 1200,
   "DarkoMC": 300,
-  "DarnBless": 2200,
+  "DarnBless": 2800,
   "Deko": 900,
   "Delux": 3400,
   "Denik": 300,

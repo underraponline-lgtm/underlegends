@@ -2172,15 +2172,15 @@
    "vence": "2026-11-29T00:47:24+00:00",
    "vencido": true
   },
-  "Kaotico 🏆": {
+  "Kaotico": {
    "con": null,
    "cumplido": "",
-   "debut": "2026-11-18T18:39:54+00:00",
+   "debut": "2026-11-05T19:33:08+00:00",
    "did": "",
-   "evento": "TORNEO",
-   "n": 713,
+   "evento": "𓆩⚡𓆪 WORLD OF FREE",
+   "n": 745,
    "sv": "WOF",
-   "vence": "2026-11-25T18:39:54+00:00",
+   "vence": "2026-11-12T19:33:08+00:00",
    "vencido": true
   },
   "Karumailafmasha": {
@@ -4711,6 +4711,17 @@
    "n": 548,
    "sv": "FDS",
    "vence": "2026-11-03T02:05:05+00:00",
+   "vencido": true
+  },
+  "joven she long": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-05T19:33:08+00:00",
+   "did": "",
+   "evento": "𓆩⚡𓆪 WORLD OF FREE",
+   "n": 745,
+   "sv": "WOF",
+   "vence": "2026-11-12T19:33:08+00:00",
    "vencido": true
   },
   "kaiser": {
