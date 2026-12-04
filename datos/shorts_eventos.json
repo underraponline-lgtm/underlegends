@@ -426,6 +426,11 @@
    "listos": 0,
    "falla": "salió mal dos veces: 0 shorts",
    "avisado": true
+  },
+  "1578192263857578034": {
+   "t": "2026-12-03T23:32",
+   "como": "pedido",
+   "run": 47235716409
   }
  }
 }
