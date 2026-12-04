@@ -2843,7 +2843,30 @@
     "ronda": "CUARTOS"
    }
   ],
-  "respondidas": {},
+  "resp": {
+   "0": {
+    "por": "otro",
+    "t": 1796422119739
+   },
+   "1": {
+    "por": "otro",
+    "t": 1796422104855
+   },
+   "2": {
+    "por": "otro",
+    "t": 1796422122069
+   },
+   "3": {
+    "por": "otro",
+    "t": 1796422113683
+   }
+  },
+  "respondidas": {
+   "0": "FINAL",
+   "1": "Adriagner🇳🇮",
+   "2": "Bloody",
+   "3": "Dominick 🇵🇪"
+  },
   "sin_permiso": false,
   "staff_probado": false,
   "sv": "DDF",

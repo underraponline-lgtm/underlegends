@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-04T21:55:38+00:00",
+ "cuando": "2026-12-04T22:25:13+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8723,6 +8723,24 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "lucho 🇦🇷",
+   "quien": "chichaa4",
+   "discord_id": "585229076063846410",
+   "msg_id": "1578537300831371338",
+   "cuando": "2026-12-04T22:23:40"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Molusco",
+   "quien": "moluscoanvriento_79058",
+   "discord_id": "1363285354442133778",
+   "msg_id": "1578537290886676614",
+   "cuando": "2026-12-04T22:23:37"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -44704,24 +44722,6 @@
    "discord_id": "768561204707983361",
    "msg_id": "1565514757463605411",
    "cuando": "2026-10-29T23:56:44"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones-2",
-   "texto": "Makmah 🇻🇪",
-   "quien": "makmah_g",
-   "discord_id": "897942226955563068",
-   "msg_id": "1565513085014245438",
-   "cuando": "2026-10-29T23:50:05"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones-2",
-   "texto": "Gocho🇹🇼",
-   "quien": "gocho444.",
-   "discord_id": "1324178951119175711",
-   "msg_id": "1565512550878150677",
-   "cuando": "2026-10-29T23:47:57"
   }
  ]
 }

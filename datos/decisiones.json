@@ -2094,6 +2094,34 @@
    "cuando": "2026-12-04 12:35 AM ET",
    "por": "el ciclo (R25)",
    "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "19cupxgdfddfvol1|DDF|02/12|final|final|ganadorsemi2": {
+   "ganador": "FINAL",
+   "batalla": "19 CUP X GDF DDF VOL. 1 · DDF · 02/12 · final · FINAL 🆚 Ganador Semi 2",
+   "cuando": "2026-12-04 5:23 PM ET",
+   "por": "el organizador, con el menú (<@1316490165836972104>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "19cupxgdfddfvol1|DDF|02/12|semifinales|adriagner|semi1": {
+   "ganador": "Adriagner🇳🇮",
+   "batalla": "19 CUP X GDF DDF VOL. 1 · DDF · 02/12 · semifinales · SEMI 1 🆚 Adriagner🇳🇮",
+   "cuando": "2026-12-04 5:23 PM ET",
+   "por": "el organizador, con el menú (<@1316490165836972104>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "19cupxgdfddfvol1|DDF|02/12|cuartos|bloody|llave1": {
+   "ganador": "Bloody",
+   "batalla": "19 CUP X GDF DDF VOL. 1 · DDF · 02/12 · cuartos · LLAVE 1 🆚 Bloody",
+   "cuando": "2026-12-04 5:23 PM ET",
+   "por": "el organizador, con el menú (<@1316490165836972104>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "19cupxgdfddfvol1|DDF|02/12|cuartos|dominick|llave2": {
+   "ganador": "Dominick 🇵🇪",
+   "batalla": "19 CUP X GDF DDF VOL. 1 · DDF · 02/12 · cuartos · LLAVE 2 🆚 Dominick 🇵🇪",
+   "cuando": "2026-12-04 5:23 PM ET",
+   "por": "el organizador, con el menú (<@1316490165836972104>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
   }
  },
  "anuncios_fuera": {
