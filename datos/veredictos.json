@@ -13354,6 +13354,39 @@
    "b": "XPLICITT",
    "ganador": "MATO",
    "votos": "1–0"
+  },
+  "1578191629456769057": {
+   "id": "1578191629456769057",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796340605845,
+   "a": "RAIZER",
+   "b": "ARTEZZY",
+   "ganador": "RAIZER",
+   "votos": "1–0"
+  },
+  "1578193959547576422": {
+   "id": "1578193959547576422",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796341161382,
+   "a": "SIN LIMITES",
+   "b": "MATO",
+   "ganador": "SIN LIMITES",
+   "votos": "1–0"
+  },
+  "1578194998602506332": {
+   "id": "1578194998602506332",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796341409112,
+   "a": "ARTEZZY",
+   "b": "MATO",
+   "ganador": "MATO",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16676,7 +16709,7 @@
    "g": "1489848581203689535",
    "canal": "1500675902042931280",
    "pub": 1796337787922,
-   "ed": 1796339982781,
+   "ed": 1796341442825,
    "texto": "`[ CUARTOS ]`\n⌞Majiztral 🇨🇴⌝ 🆚 ⌞Raizer🇵🇪⌝\n⌞Artezzy 🇵🇪⌝ 🆚 ⌞Poxe🇵🇪⌝\n⌞Sin límites 🇵🇪⌝ 🆚 ⌞Dios 🇲🇽⌝\n⌞Matito 🇧🇴⌝ 🆚 ⌞Xplicit🇨🇱⌝\n`[ SEMIFINALES ]`",
    "batallas": [
     [
