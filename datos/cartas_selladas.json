@@ -1595,6 +1595,9 @@
    "servidor": "12a953e986d4:d5821bf6a6ae:a1aa7e",
    "temporada": "f9b6a5f29f12:fc80e10c1b4e"
   },
+  "Raul": {
+   "servidor": "e4f237bd84f7:d5821bf6a6ae:055f77"
+  },
   "Raven": {
    "servidor": "fd3f1b437e73:d5821bf6a6ae:568a5f"
   },
@@ -2215,7 +2218,7 @@
    "temporada": "f989aca57b40:fc80e10c1b4e"
   },
   "nueve7": {
-   "competitivo": "9918a172fe30:a8cac9f8e10a",
+   "competitivo": "3d75e07369be:a8cac9f8e10a",
    "pais": "255ca945e05d:0692d60fefa4",
    "servidor": "63623d86e582:d5821bf6a6ae:62e67f"
   },
@@ -2286,5 +2289,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-04T21:03:09+00:00"
+ "cuando": "2026-12-04T21:15:00+00:00"
 }
