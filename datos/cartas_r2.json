@@ -1277,7 +1277,9 @@
  },
  "eduxhill": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/eduxhill/servidor.webp",
-  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/eduxhill/sv-dra.webp"
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/eduxhill/sv-dra.webp",
+  "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/eduxhill/sv-ffa.webp",
+  "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/eduxhill/temporada.webp"
  },
  "elchapo504": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/elchapo504/servidor.webp",
