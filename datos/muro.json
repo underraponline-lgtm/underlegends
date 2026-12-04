@@ -522,15 +522,6 @@
 "rg": "C",
 "c": []
 },
-"last": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "polosport": {
 "rg": "C",
 "c": [
@@ -560,6 +551,15 @@
 "eidp": {
 "rg": "C",
 "c": []
+},
+"last": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "mcarepa": {
 "rg": "",
@@ -8792,8 +8792,6 @@
 ]
 },
 "top10_t": {
-"temporada:panchok": "2026-11-27T03:44:28Z",
-"temporada:vandu": "2026-11-27T03:54:36Z",
 "temporada:colesito": "2026-11-27T06:34:42Z"
 },
 "racha": {

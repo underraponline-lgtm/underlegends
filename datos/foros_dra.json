@@ -130,7 +130,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "605682e0d9c326e2",
+ "info_h": "f406903119d2b945",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -259,13 +259,13 @@
    "titulo": "[URB] FMH Tricolor"
   },
   "lkr-fms-argentina": {
-   "firma": "64db188dfc0e80ba",
+   "firma": "ce842d6e83b36f13",
    "hilo": "1577822576695189576",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsargentina-406b6d30e1.png",
-   "img_h": "406b6d30e1",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsargentina-f207556469.png",
+   "img_h": "f207556469",
    "mas": [],
    "msg": "1577822576695189576",
-   "t": "2026-12-04T03:03:11Z",
+   "t": "2026-12-04T04:03:08Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
@@ -432,13 +432,13 @@
    "titulo": "[DNW] DANGER WORLD"
   },
   "FDS": {
-   "firma": "8bde33d4a4268572",
+   "firma": "504f67749227307e",
    "hilo": "1576365530833485934",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fds-7252be7cc0.png",
    "img_h": "7252be7cc0",
    "mas": [],
    "msg": "1576365530833485934",
-   "t": "2026-12-04T01:04:12Z",
+   "t": "2026-12-04T04:03:10Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -592,5 +592,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-04T03:03:15Z"
+ "t": "2026-12-04T04:03:11Z"
 }
