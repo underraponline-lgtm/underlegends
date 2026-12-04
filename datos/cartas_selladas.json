@@ -119,10 +119,10 @@
    "servidor": "0b2d2062e4a6:d5821bf6a6ae:980594"
   },
   "Andres": {
-   "competitivo": "b5d9f65f8cbd:a8cac9f8e10a",
+   "competitivo": "5554e7c66780:a8cac9f8e10a",
    "pais": "5ae8c236d290:0692d60fefa4",
    "servidor": "85c28e6e1a6f:d5821bf6a6ae:acc4a5",
-   "temporada": "93ae2298fa94:fc80e10c1b4e"
+   "temporada": "9c29e442c169:fc80e10c1b4e"
   },
   "Andy": {
    "competitivo": "cccca89ad9dc:a8cac9f8e10a",
@@ -401,10 +401,10 @@
    "temporada": "cbff6c0b7f31:fc80e10c1b4e"
   },
   "Delux": {
-   "competitivo": "4e8d799af3c0:a8cac9f8e10a",
+   "competitivo": "86a7adf41f83:a8cac9f8e10a",
    "pais": "abf0f0bd9e87:0692d60fefa4",
    "servidor": "09e9c4fc2c35:d5821bf6a6ae:27842c",
-   "temporada": "9be306e9bf07:fc80e10c1b4e"
+   "temporada": "3a2f6886679c:fc80e10c1b4e"
   },
   "Deluxe": {
    "competitivo": "d4f6cd826b0c:a8cac9f8e10a",
@@ -1188,8 +1188,8 @@
    "temporada": "7a5b35d544d2:fc80e10c1b4e"
   },
   "Makmah": {
-   "competitivo": "b23a73092c77:a8cac9f8e10a",
-   "pais": "5908fffe912a:0692d60fefa4",
+   "competitivo": "65bfbf9b5462:a8cac9f8e10a",
+   "pais": "c5118243b723:0692d60fefa4",
    "servidor": "d1f20dd5512b:d5821bf6a6ae:839be8",
    "temporada": "cd50e7326027:fc80e10c1b4e"
   },
@@ -1911,10 +1911,10 @@
    "temporada": "5f7e007244a0:fc80e10c1b4e"
   },
   "TøKīØ🦠🧠": {
-   "competitivo": "679deea5ec3d:a8cac9f8e10a",
-   "pais": "dc9a09128df5:0692d60fefa4",
-   "servidor": "610f61bf620b:d5821bf6a6ae:318ba8",
-   "temporada": "1419fb0a64ef:fc80e10c1b4e"
+   "competitivo": "89f57b11c112:a8cac9f8e10a",
+   "pais": "4215dc8a730b:0692d60fefa4",
+   "servidor": "0fcdea13d218:d5821bf6a6ae:318ba8",
+   "temporada": "40602d2f8c2b:fc80e10c1b4e"
   },
   "UDDIZIM": {},
   "UL OFICIA": {
@@ -2285,5 +2285,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-04T02:39:30+00:00"
+ "cuando": "2026-12-04T03:14:40+00:00"
 }
