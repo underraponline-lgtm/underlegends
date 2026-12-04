@@ -227,10 +227,30 @@
     "nivel": "D",
     "base": 4000,
     "o": 175,
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 5000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Semifinal",
+    "valor": 5000,
+    "caza": {
+     "n": 748,
+     "evento": "DESGRACIAS EN TOKYO VOL 36 PANDILLAS",
+     "sv": "FFA",
+     "t": "2026-12-04T20:57:59Z",
+     "por": [
+      {
+       "n": "Abyssus",
+       "cobra": 1750
+      },
+      {
+       "n": "Eze",
+       "cobra": 1750
+      },
+      {
+       "n": "Provenza",
+       "cobra": 1750
+      }
+     ]
+    }
    },
    {
     "n": "OG",

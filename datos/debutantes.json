@@ -1934,9 +1934,10 @@
   },
   "Jaber": {
    "avisado": "2026-11-30",
+   "avisado_cumplido": "2026-12-04",
    "chat": "2026-11-30",
-   "con": null,
-   "cumplido": "",
+   "con": 748,
+   "cumplido": "2026-12-04T20:57:59+00:00",
    "debut": "2026-11-30T16:19:06+00:00",
    "did": "1233850822459392023",
    "evento": "DISCORD TIENE LETRA BORN AGAIN III",
@@ -2133,6 +2134,19 @@
    "sv": "CH",
    "vence": "2026-11-26T19:39:40+00:00",
    "vencido": true
+  },
+  "KSAI": {
+   "avisado": "2026-12-04",
+   "chat": "2026-12-04",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-04T20:57:59+00:00",
+   "did": "",
+   "evento": "DESGRACIAS EN TOKYO VOL 36 PANDILLAS",
+   "n": 748,
+   "sv": "FFA",
+   "vence": "2026-12-11T20:57:59+00:00",
+   "vencido": false
   },
   "Kain": {
    "avisado": "2026-10-16",
@@ -2367,6 +2381,19 @@
    "sv": "CH",
    "vence": "2026-10-27T22:07:15+00:00",
    "vencido": true
+  },
+  "LEOZ": {
+   "avisado": "2026-12-04",
+   "chat": "2026-12-04",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-04T20:57:59+00:00",
+   "did": "",
+   "evento": "DESGRACIAS EN TOKYO VOL 36 PANDILLAS",
+   "n": 748,
+   "sv": "FFA",
+   "vence": "2026-12-11T20:57:59+00:00",
+   "vencido": false
   },
   "LGBD": {
    "avisado": "2026-10-29",
@@ -4265,6 +4292,19 @@
    "vence": "2026-10-26T22:24:26+00:00",
    "vencido": true
   },
+  "YUNQUE": {
+   "avisado": "2026-12-04",
+   "chat": "2026-12-04",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-04T20:57:59+00:00",
+   "did": "",
+   "evento": "DESGRACIAS EN TOKYO VOL 36 PANDILLAS",
+   "n": 748,
+   "sv": "FFA",
+   "vence": "2026-12-11T20:57:59+00:00",
+   "vencido": false
+  },
   "Yahweh": {
    "avisado": "2026-11-11",
    "chat": "2026-11-12",
@@ -4808,6 +4848,19 @@
    "sv": "WOF",
    "vence": "2026-10-25T14:47:38+00:00",
    "vencido": true
+  },
+  "manu": {
+   "avisado": "2026-12-04",
+   "chat": "2026-12-04",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-04T20:57:59+00:00",
+   "did": "",
+   "evento": "DESGRACIAS EN TOKYO VOL 36 PANDILLAS",
+   "n": 748,
+   "sv": "FFA",
+   "vence": "2026-12-11T20:57:59+00:00",
+   "vencido": false
   },
   "masterx": {
    "avisado": "2026-11-18",

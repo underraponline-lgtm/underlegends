@@ -75153,5 +75153,299 @@
    "min": 66,
    "v": 1
   }
+ },
+ "748": {
+  "dia": "2026-12-04",
+  "escala": "16+",
+  "fecha": "04/12",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1578515736651890823"
+  ],
+  "n": 748,
+  "nombre": "DESGRACIAS EN TOKYO VOL 36 PANDILLAS",
+  "participantes": 25,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Gus",
+       "Jaber",
+       "Sanito"
+      ],
+      "Gus",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "manu🇦🇷",
+       "KSAI 🇪🇸",
+       "yinn"
+      ],
+      "manu🇦🇷",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Inku",
+       "Musicdum",
+       "Ariaxer"
+      ],
+      "Inku",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Makmah",
+       "Thaniel",
+       "Dios"
+      ],
+      "Makmah",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Provenza",
+       "DarnBless",
+       "Sankabel"
+      ],
+      "Provenza",
+      "triple (3 bandas); Drafteado: ZA 🇦🇷"
+     ],
+     [
+      [
+       "MCO",
+       "LEOZ 🇻🇪",
+       "YUNQUE 🇻🇪"
+      ],
+      "MCO",
+      "triple (3 bandas); Drafteado: MCO 🇦🇷"
+     ],
+     [
+      [
+       "Keider",
+       "NXUZ",
+       "Calíz"
+      ],
+      "Keider",
+      "triple (3 bandas); Drafteado: KEIDER🇻🇪"
+     ],
+     [
+      [
+       "Abyssus",
+       "Mito",
+       "Zignos",
+       "Eze"
+      ],
+      "Abyssus",
+      "triple (4 bandas)"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Gus, Sanito",
+       "MCO, YUNQUE 🇻🇪"
+      ],
+      "Gus, Sanito",
+      ""
+     ],
+     [
+      [
+       "Inku, Ariaxer",
+       "manu🇦🇷, yinn"
+      ],
+      "Inku, Ariaxer",
+      ""
+     ],
+     [
+      [
+       "Makmah, Dios",
+       "Keider, Calíz"
+      ],
+      "Makmah, Dios",
+      ""
+     ],
+     [
+      [
+       "Abyssus, Eze",
+       "Provenza, Sankabel"
+      ],
+      "Abyssus, Eze",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Gus, Sanito, MCO",
+       "Makmah, Dios, Keider"
+      ],
+      "Gus, Sanito, MCO",
+      ""
+     ],
+     [
+      [
+       "Eze, Abyssus, Provenza",
+       "yinn, Inku, Ariaxer"
+      ],
+      "Eze, Abyssus, Provenza",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Gus, Sanito, MCO, Keider",
+       "Eze, Abyssus, Provenza, yinn"
+      ],
+      "Gus, Sanito, MCO, Keider",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "yinn",
+    "Subcampeón",
+    6125
+   ],
+   [
+    "Keider",
+    "Campeón",
+    5500
+   ],
+   [
+    "MCO",
+    "Campeón",
+    3750
+   ],
+   [
+    "Sanito",
+    "Campeón",
+    3750
+   ],
+   [
+    "Eze",
+    "Subcampeón",
+    3125
+   ],
+   [
+    "Provenza",
+    "Subcampeón",
+    3125
+   ],
+   [
+    "Ariaxer",
+    "Semifinal",
+    3000
+   ],
+   [
+    "Dios",
+    "Semifinal",
+    3000
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Gus",
+    "Campeón",
+    2500
+   ],
+   [
+    "Sankabel",
+    "Cuartos",
+    2500
+   ],
+   [
+    "YUNQUE 🇻🇪",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Abyssus",
+    "Subcampeón",
+    1875
+   ],
+   [
+    "Inku",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Makmah",
+    "Semifinal",
+    1750
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1250
+   ],
+   [
+    "Jaber",
+    "Octavos",
+    1250
+   ],
+   [
+    "KSAI 🇪🇸",
+    "Octavos",
+    1250
+   ],
+   [
+    "LEOZ 🇻🇪",
+    "Octavos",
+    1250
+   ],
+   [
+    "Mito",
+    "Octavos",
+    1250
+   ],
+   [
+    "Musicdum",
+    "Octavos",
+    1250
+   ],
+   [
+    "NXUZ",
+    "Octavos",
+    1250
+   ],
+   [
+    "Thaniel",
+    "Octavos",
+    1250
+   ],
+   [
+    "Zignos",
+    "Octavos",
+    1250
+   ],
+   [
+    "manu🇦🇷",
+    "Cuartos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 125,
+   "v": 1
+  }
  }
 }

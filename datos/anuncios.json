@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-04T22:55:16+00:00",
+ "cuando": "2026-12-04T23:08:17+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8723,6 +8723,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "lil monja",
+   "quien": "freereal1988",
+   "discord_id": "225778185369812992",
+   "msg_id": "1578547931773018189",
+   "cuando": "2026-12-04T23:05:54"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -44713,15 +44722,6 @@
    "discord_id": "597240876573392946",
    "msg_id": "1565514809045286966",
    "cuando": "2026-10-29T23:56:56"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "TIRUMALAI KRISHNAMACHARYA 🫆 x BARON CRIMINEL 🇮🇷",
-   "quien": "vipertapestry",
-   "discord_id": "768561204707983361",
-   "msg_id": "1565514757463605411",
-   "cuando": "2026-10-29T23:56:44"
   }
  ]
 }

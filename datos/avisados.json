@@ -69087,5 +69087,401 @@
    ]
   ],
   "v": 2
+ },
+ "748": {
+  "antes": {
+   "Abyssus": [
+    23,
+    23,
+    false
+   ],
+   "Ariaxer": [
+    72,
+    88,
+    false
+   ],
+   "Calíz": [
+    41,
+    45,
+    false
+   ],
+   "DarnBless": [
+    80,
+    97,
+    false
+   ],
+   "Dios": [
+    27,
+    29,
+    false
+   ],
+   "Eze": [
+    135,
+    194,
+    false
+   ],
+   "Gus": [
+    82,
+    100,
+    false
+   ],
+   "Inku": [
+    126,
+    178,
+    false
+   ],
+   "Jaber": [
+    569,
+    512,
+    true
+   ],
+   "Keider": [
+    63,
+    75,
+    false
+   ],
+   "MCO": [
+    8,
+    8,
+    false
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Mito": [
+    14,
+    14,
+    false
+   ],
+   "Musicdum": [
+    191,
+    372,
+    false
+   ],
+   "NXUZ": [
+    18,
+    18,
+    false
+   ],
+   "Provenza": [
+    21,
+    21,
+    false
+   ],
+   "Sanito": [
+    658,
+    621,
+    true
+   ],
+   "Sankabel": [
+    240,
+    630,
+    false
+   ],
+   "Thaniel": [
+    353,
+    228,
+    true
+   ],
+   "Zignos": [
+    32,
+    35,
+    false
+   ],
+   "yinn": [
+    22,
+    22,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Gus",
+    "Jaber",
+    "Gus"
+   ],
+   [
+    "Gus",
+    "Sanito",
+    "Gus"
+   ],
+   [
+    "manu🇦🇷",
+    "KSAI 🇪🇸",
+    "manu🇦🇷"
+   ],
+   [
+    "manu🇦🇷",
+    "yinn",
+    "manu🇦🇷"
+   ],
+   [
+    "Inku",
+    "Musicdum",
+    "Inku"
+   ],
+   [
+    "Inku",
+    "Ariaxer",
+    "Inku"
+   ],
+   [
+    "Makmah",
+    "Thaniel",
+    "Makmah"
+   ],
+   [
+    "Makmah",
+    "Dios",
+    "Makmah"
+   ],
+   [
+    "Provenza",
+    "DarnBless",
+    "Provenza"
+   ],
+   [
+    "Provenza",
+    "Sankabel",
+    "Provenza"
+   ],
+   [
+    "MCO",
+    "LEOZ 🇻🇪",
+    "MCO"
+   ],
+   [
+    "MCO",
+    "YUNQUE 🇻🇪",
+    "MCO"
+   ],
+   [
+    "Keider",
+    "NXUZ",
+    "Keider"
+   ],
+   [
+    "Keider",
+    "Calíz",
+    "Keider"
+   ],
+   [
+    "Abyssus",
+    "Mito",
+    "Abyssus"
+   ],
+   [
+    "Abyssus",
+    "Zignos",
+    "Abyssus"
+   ],
+   [
+    "Abyssus",
+    "Eze",
+    "Abyssus"
+   ],
+   [
+    "Gus, Sanito",
+    "MCO, YUNQUE 🇻🇪",
+    "Gus, Sanito"
+   ],
+   [
+    "Inku, Ariaxer",
+    "manu🇦🇷, yinn",
+    "Inku, Ariaxer"
+   ],
+   [
+    "Makmah, Dios",
+    "Keider, Calíz",
+    "Makmah, Dios"
+   ],
+   [
+    "Abyssus, Eze",
+    "Provenza, Sankabel",
+    "Abyssus, Eze"
+   ],
+   [
+    "Gus, Sanito, MCO",
+    "Makmah, Dios, Keider",
+    "Gus, Sanito, MCO"
+   ],
+   [
+    "Eze, Abyssus, Provenza",
+    "yinn, Inku, Ariaxer",
+    "Eze, Abyssus, Provenza"
+   ],
+   [
+    "Gus, Sanito, MCO, Keider",
+    "Eze, Abyssus, Provenza, yinn",
+    "Gus, Sanito, MCO, Keider"
+   ]
+  ],
+  "ev_antes": {
+   "Abyssus": 25,
+   "Ariaxer": 20,
+   "Calíz": 42,
+   "DarnBless": 29,
+   "Dios": 25,
+   "Eze": 8,
+   "Gus": 20,
+   "Inku": 3,
+   "Jaber": 1,
+   "Keider": 24,
+   "MCO": 61,
+   "Makmah": 135,
+   "Mito": 64,
+   "Musicdum": 4,
+   "NXUZ": 68,
+   "Provenza": 48,
+   "Sanito": 1,
+   "Sankabel": 1,
+   "Thaniel": 7,
+   "Zignos": 36,
+   "yinn": 41
+  },
+  "fecha": "04/12",
+  "noche": true,
+  "nombre": "__ DESGRACIAS EN TOKYO VOL 36 PANDILLAS __",
+  "num": 748,
+  "participantes": 25,
+  "sello": {
+   "Gus": "e00623ab11d0:fc80e10c1b4e",
+   "Keider": "ca60a630b2a6:fc80e10c1b4e",
+   "MCO": "8b65a8213e11:fc80e10c1b4e",
+   "Sanito": ""
+  },
+  "sv": "FFA",
+  "t": "2026-12-04T23:07:20Z",
+  "tabla": [
+   [
+    "yinn",
+    "Subcampeón",
+    6125
+   ],
+   [
+    "Keider",
+    "Campeón",
+    5500
+   ],
+   [
+    "Sanito",
+    "Campeón",
+    3750
+   ],
+   [
+    "MCO",
+    "Campeón",
+    3750
+   ],
+   [
+    "Eze",
+    "Subcampeón",
+    3125
+   ],
+   [
+    "Provenza",
+    "Subcampeón",
+    3125
+   ],
+   [
+    "Dios",
+    "Semifinal",
+    3000
+   ],
+   [
+    "Ariaxer",
+    "Semifinal",
+    3000
+   ],
+   [
+    "Gus",
+    "Campeón",
+    2500
+   ],
+   [
+    "YUNQUE 🇻🇪",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Sankabel",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Abyssus",
+    "Subcampeón",
+    1875
+   ],
+   [
+    "Makmah",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Inku",
+    "Semifinal",
+    1750
+   ],
+   [
+    "manu🇦🇷",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Jaber",
+    "Octavos",
+    1250
+   ],
+   [
+    "KSAI 🇪🇸",
+    "Octavos",
+    1250
+   ],
+   [
+    "Musicdum",
+    "Octavos",
+    1250
+   ],
+   [
+    "Thaniel",
+    "Octavos",
+    1250
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1250
+   ],
+   [
+    "LEOZ 🇻🇪",
+    "Octavos",
+    1250
+   ],
+   [
+    "NXUZ",
+    "Octavos",
+    1250
+   ],
+   [
+    "Mito",
+    "Octavos",
+    1250
+   ],
+   [
+    "Zignos",
+    "Octavos",
+    1250
+   ]
+  ],
+  "v": 2
  }
 }

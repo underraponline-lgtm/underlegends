@@ -19071,7 +19071,7 @@
       "25/11",
       "cuartos"
      ],
-     0
+     1
     ],
     "HAT": [
      "Eber",
@@ -19272,7 +19272,7 @@
       "29/11",
       "semifinales"
      ],
-     0
+     1
     ],
     "Keplatoo🇪🇸": [
      "Flash",
@@ -20902,14 +20902,21 @@
      0
     ],
     "Abyssus": [
-     1,
-     1,
+     2,
+     2,
      0,
      0,
      0
     ],
     "Agus": [
      0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Ariaxer": [
+     1,
      1,
      0,
      0,
@@ -20937,8 +20944,8 @@
      0
     ],
     "Calíz": [
-     0,
      1,
+     2,
      0,
      0,
      0
@@ -20972,15 +20979,15 @@
      0
     ],
     "DarnBless": [
-     0,
      1,
+     2,
      0,
      0,
      0
     ],
     "Dios": [
-     0,
      1,
+     2,
      0,
      0,
      0
@@ -21013,6 +21020,13 @@
      0,
      0
     ],
+    "Eze": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
     "Galaby": [
      0,
      1,
@@ -21028,8 +21042,8 @@
      0
     ],
     "Gus": [
-     1,
      2,
+     3,
      0,
      0,
      0
@@ -21041,14 +21055,28 @@
      0,
      0
     ],
-    "Jaber": [
+    "Inku": [
      1,
      1,
      0,
      0,
      0
     ],
+    "Jaber": [
+     2,
+     2,
+     0,
+     0,
+     0
+    ],
     "Julda": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "KSAI 🇪🇸": [
      1,
      1,
      0,
@@ -21062,6 +21090,13 @@
      0,
      0
     ],
+    "Keider": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
     "Keozz": [
      1,
      2,
@@ -21070,6 +21105,13 @@
      0
     ],
     "Konan": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "LEOZ 🇻🇪": [
      1,
      1,
      0,
@@ -21112,8 +21154,8 @@
      0
     ],
     "MCO": [
-     1,
-     3,
+     2,
+     4,
      0,
      0,
      0
@@ -21146,7 +21188,21 @@
      0,
      0
     ],
+    "Makmah": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
     "Mito": [
+     2,
+     2,
+     0,
+     0,
+     0
+    ],
+    "Musicdum": [
      1,
      1,
      0,
@@ -21154,8 +21210,8 @@
      0
     ],
     "NXUZ": [
-     1,
-     1,
+     2,
+     2,
      0,
      0,
      0
@@ -21231,8 +21287,8 @@
      0
     ],
     "Provenza": [
-     1,
      2,
+     3,
      0,
      0,
      0
@@ -21246,6 +21302,20 @@
     ],
     "Rbk": [
      0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Sanito": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Sankabel": [
+     1,
      1,
      0,
      0,
@@ -21280,8 +21350,8 @@
      0
     ],
     "Thaniel": [
-     0,
      1,
+     2,
      0,
      0,
      0
@@ -21307,6 +21377,20 @@
      0,
      0
     ],
+    "YUNQUE 🇻🇪": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Zignos": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
     "compare": [
      0,
      1,
@@ -21321,7 +21405,21 @@
      0,
      0
     ],
+    "manu🇦🇷": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
     "xclu🇮🇴": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "yinn": [
      1,
      1,
      0,
@@ -21333,25 +21431,36 @@
     "0223 🇧🇧": 300,
     "3279 🇧🇭": 300,
     "Abyssus": 300,
+    "Ariaxer": 300,
     "BLITZ": 1300,
     "BTRX": 300,
+    "Calíz": 300,
     "Chente": 300,
     "Cronox": 300,
     "Dantemx": 300,
+    "DarnBless": 300,
+    "Dios": 300,
     "Dominick": 300,
     "Drexx": 300,
     "EIDP": 300,
+    "Eze": 300,
     "Gcnehitor": 300,
-    "Gus": 300,
+    "Gus": 900,
+    "Inku": 300,
     "Jaber": 300,
     "Julda": 300,
+    "KSAI 🇪🇸": 300,
+    "Keider": 900,
     "Keozz": 1300,
     "Konan": 300,
+    "LEOZ 🇻🇪": 300,
     "LRS": 300,
-    "MCO": 300,
+    "MCO": 900,
     "MD": 300,
     "Magic": 300,
+    "Makmah": 300,
     "Mito": 300,
+    "Musicdum": 300,
     "NXUZ": 300,
     "NZ": 1000,
     "OG": 1900,
@@ -21361,11 +21470,18 @@
     "PAPA DE TOALLIN": 300,
     "Paria": 300,
     "Provenza": 300,
+    "Sanito": 300,
+    "Sankabel": 300,
     "Snow": 300,
+    "Thaniel": 300,
     "Valen": 300,
     "Vandu": 300,
+    "YUNQUE 🇻🇪": 300,
+    "Zignos": 300,
     "kardex": 300,
-    "xclu🇮🇴": 300
+    "manu🇦🇷": 300,
+    "xclu🇮🇴": 300,
+    "yinn": 300
    }
   }
  },
@@ -21399,7 +21515,7 @@
   "Anderbarra": 300,
   "Andres": 5100,
   "Andy": 300,
-  "Ariaxer": 1500,
+  "Ariaxer": 1800,
   "Aritmetico": 300,
   "Artezzy": 600,
   "Asika": 1600,
@@ -21425,7 +21541,7 @@
   "CJ": 2100,
   "CNC": 300,
   "Cajita": 300,
-  "Calíz": 5000,
+  "Calíz": 5300,
   "Carlosmo": 2200,
   "Carlosss": 9400,
   "Catarsis": 900,
@@ -21449,13 +21565,13 @@
   "DO-C": 600,
   "Dantemx": 1200,
   "DarkoMC": 300,
-  "DarnBless": 2200,
+  "DarnBless": 2500,
   "Deko": 900,
   "Delux": 3400,
   "Denik": 300,
   "Desio": 600,
   "Deuxs": 2500,
-  "Dios": 6400,
+  "Dios": 6700,
   "Dominic 🇲🇽": 600,
   "Dominick": 6500,
   "Drakm": 300,
@@ -21483,7 +21599,7 @@
   "Erik": 2200,
   "Erizo": 300,
   "Evangeline": 2700,
-  "Eze": 300,
+  "Eze": 600,
   "Ezias🥈✒️🧢🐍": 900,
   "Ezze": 1600,
   "F1THER": 300,
@@ -21507,7 +21623,7 @@
   "Global Hustler": 1000,
   "Gocho": 3100,
   "Guess": 4800,
-  "Gus": 1500,
+  "Gus": 2100,
   "HAT": 300,
   "HH": 300,
   "HJT": 300,
@@ -21524,7 +21640,7 @@
   "Imagy": 300,
   "Inhuman": 300,
   "Inko": 300,
-  "Inku": 300,
+  "Inku": 600,
   "Itohimo": 600,
   "Ivan": 300,
   "Izaya": 300,
@@ -21547,9 +21663,10 @@
   "Jult": 600,
   "Jupiter": 2200,
   "KIRITO": 300,
+  "KSAI 🇪🇸": 300,
   "Kaizz": 300,
   "Karumailafmasha🇹🇼": 300,
-  "Keider": 3300,
+  "Keider": 4200,
   "Keozz": 1300,
   "Keplatoo🇪🇸": 600,
   "Kminant": 300,
@@ -21568,6 +21685,7 @@
   "Kyss": 3500,
   "LAST": 4800,
   "LEITAN": 1000,
+  "LEOZ 🇻🇪": 300,
   "LEWITO": 1300,
   "LKS 🇨🇱": 300,
   "LRS": 5500,
@@ -21593,7 +21711,7 @@
   "MATICERNA": 300,
   "MATUK 🇦🇷": 1300,
   "MCNadie": 2400,
-  "MCO": 13300,
+  "MCO": 13900,
   "MD": 600,
   "METRO": 300,
   "MHS": 300,
@@ -21602,7 +21720,7 @@
   "Mad dog": 600,
   "Magic": 900,
   "Majiztral": 6600,
-  "Makmah": 12600,
+  "Makmah": 12900,
   "Malva": 300,
   "Manolito🇨🇴": 300,
   "Manteca mantecosa 🇨🇾": 300,
@@ -21629,7 +21747,7 @@
   "Mosquitrap 🦟": 5000,
   "Motera": 4200,
   "Mr.Kude": 1400,
-  "Musicdum": 300,
+  "Musicdum": 600,
   "N1k": 300,
   "NC": 8300,
   "NXUZ": 6200,
@@ -21702,7 +21820,8 @@
   "Sadik": 2600,
   "Saiko": 300,
   "Sami": 300,
-  "Sankabel": 300,
+  "Sanito": 300,
+  "Sankabel": 600,
   "Santi": 1300,
   "Santo Trinidad 🇨🇴": 300,
   "Saz": 600,
@@ -21728,7 +21847,7 @@
   "Telmex": 600,
   "Tenor": 8500,
   "Terry": 300,
-  "Thaniel": 600,
+  "Thaniel": 900,
   "Tier": 600,
   "Tmax Turbo [PN]": 300,
   "Tony": 1300,
@@ -21758,6 +21877,7 @@
   "Xubaru": 4500,
   "YIN-SON 🇺🇸": 1000,
   "YOUNG VLAD": 1300,
+  "YUNQUE 🇻🇪": 300,
   "Yeyox": 900,
   "Yor": 600,
   "ZAFE": 300,
@@ -21766,7 +21886,7 @@
   "Zekha": 1000,
   "Zeta": 300,
   "Zetryko": 1600,
-  "Zignos": 7000,
+  "Zignos": 7300,
   "afinn": 600,
   "alejoz": 1000,
   "araya": 600,
@@ -21787,6 +21907,7 @@
   "kychi": 300,
   "letrao": 1300,
   "luisito 🏆": 300,
+  "manu🇦🇷": 300,
   "mats": 6500,
   "melomaniaco": 1200,
   "mito del coito 🇵🇦": 300,
@@ -21807,7 +21928,7 @@
   "viper": 600,
   "wei shenlong": 300,
   "xclu🇮🇴": 300,
-  "yinn": 8600,
+  "yinn": 8900,
   "z2z": 300
  },
  "temp": "prueba"

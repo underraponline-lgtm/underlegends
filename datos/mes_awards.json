@@ -3367,6 +3367,20 @@
          "oro": 0,
          "ev": 3
         }
+       ],
+       "cuenta": {
+        "Carlosss": 1,
+        "Leonart": 1
+       },
+       "gana": "Carlosss",
+       "por": "numeros",
+       "total": 2,
+       "premio": [
+        [
+         "Carlosss",
+         "958103803616444528",
+         0
+        ]
        ]
       },
       "revelacion": {
@@ -3378,6 +3392,17 @@
          "oro": 0,
          "ev": 1
         }
+       ],
+       "cuenta": {},
+       "gana": "romeo",
+       "por": "numeros",
+       "total": 0,
+       "premio": [
+        [
+         "romeo",
+         "1283642314517909517",
+         0
+        ]
        ]
       },
       "staff": {
@@ -3427,6 +3452,19 @@
          ],
          "d": "1 fecha de staff"
         }
+       ],
+       "cuenta": {
+        "Mosquitrap 🦟": 1
+       },
+       "gana": "ARDEAN",
+       "por": "numeros",
+       "total": 1,
+       "premio": [
+        [
+         "ARDEAN",
+         "879849220352393266",
+         0
+        ]
        ]
       }
      },
@@ -3547,6 +3585,22 @@
          "oro": 0,
          "ev": 3
         }
+       ],
+       "cuenta": {
+        "Makmah": 2,
+        "mats": 1,
+        "Julda": 1
+       },
+       "gana": "Makmah",
+       "votos": 2,
+       "total": 4,
+       "por": "votos",
+       "premio": [
+        [
+         "Makmah",
+         "897942226955563068",
+         0
+        ]
        ]
       },
       "revelacion": {
@@ -3572,6 +3626,20 @@
          "oro": 0,
          "ev": 1
         }
+       ],
+       "cuenta": {
+        "Skala": 3
+       },
+       "gana": "Skala",
+       "votos": 3,
+       "total": 3,
+       "por": "votos",
+       "premio": [
+        [
+         "Skala",
+         "610840969579069461",
+         0
+        ]
        ]
       },
       "staff": {
@@ -3621,6 +3689,20 @@
          ],
          "d": "2 fechas de staff"
         }
+       ],
+       "cuenta": {
+        "Chop": 3
+       },
+       "gana": "Chop",
+       "votos": 3,
+       "total": 3,
+       "por": "votos",
+       "premio": [
+        [
+         "Chop",
+         "1364747464170668042",
+         0
+        ]
        ]
       }
      },
@@ -3798,6 +3880,17 @@
          "oro": 0,
          "ev": 4
         }
+       ],
+       "cuenta": {},
+       "gana": "Walker",
+       "por": "numeros",
+       "total": 0,
+       "premio": [
+        [
+         "Walker",
+         "1247306019839938754",
+         0
+        ]
        ]
       },
       "revelacion": {
@@ -3809,6 +3902,17 @@
          "oro": 0,
          "ev": 1
         }
+       ],
+       "cuenta": {},
+       "gana": "Drakm",
+       "por": "numeros",
+       "total": 0,
+       "premio": [
+        [
+         "Drakm",
+         "1531514653593567424",
+         0
+        ]
        ]
       },
       "staff": {
@@ -3858,6 +3962,17 @@
          ],
          "d": "3 fechas de staff"
         }
+       ],
+       "cuenta": {},
+       "gana": "Adriagner",
+       "por": "numeros",
+       "total": 0,
+       "premio": [
+        [
+         "Adriagner",
+         "1316490165836972104",
+         0
+        ]
        ]
       }
      },
@@ -3960,6 +4075,19 @@
          "oro": 1,
          "ev": 2
         }
+       ],
+       "cuenta": {
+        "Dios": 1
+       },
+       "gana": "NXUZ",
+       "por": "numeros",
+       "total": 1,
+       "premio": [
+        [
+         "NXUZ",
+         "1089661639508377630",
+         0
+        ]
        ]
       },
       "staff": {
@@ -4009,6 +4137,19 @@
          ],
          "d": "1 fecha de staff"
         }
+       ],
+       "cuenta": {
+        "NXUZ": 1
+       },
+       "gana": "Benji Price",
+       "por": "numeros",
+       "total": 1,
+       "premio": [
+        [
+         "Benji Price",
+         "",
+         0
+        ]
        ]
       }
      },
@@ -4111,6 +4252,22 @@
          "oro": 1,
          "ev": 11
         }
+       ],
+       "cuenta": {
+        "Oasis": 3,
+        "PRAISERIZA": 1,
+        "Makmah": 2
+       },
+       "gana": "Oasis",
+       "votos": 3,
+       "total": 6,
+       "por": "votos",
+       "premio": [
+        [
+         "Oasis",
+         "979878316846768139",
+         0
+        ]
        ]
       },
       "revelacion": {
@@ -4143,6 +4300,20 @@
          "oro": 0,
          "ev": 1
         }
+       ],
+       "cuenta": {
+        "Julda": 3
+       },
+       "gana": "Julda",
+       "votos": 3,
+       "total": 3,
+       "por": "votos",
+       "premio": [
+        [
+         "Julda",
+         "1194813613786026136",
+         0
+        ]
        ]
       },
       "staff": {
@@ -4192,6 +4363,22 @@
          ],
          "d": "3 fechas de staff"
         }
+       ],
+       "cuenta": {
+        "NC": 1,
+        "Kravitz": 2,
+        "Cronox": 1
+       },
+       "gana": "Kravitz",
+       "votos": 2,
+       "total": 4,
+       "por": "votos",
+       "premio": [
+        [
+         "Kravitz",
+         "1345962362615894027",
+         0
+        ]
        ]
       }
      },
@@ -4450,6 +4637,19 @@
          "oro": 0,
          "ev": 2
         }
+       ],
+       "cuenta": {
+        "Mito": 1
+       },
+       "gana": "MTZ",
+       "por": "numeros",
+       "total": 1,
+       "premio": [
+        [
+         "MTZ",
+         "794733304729436212",
+         0
+        ]
        ]
       },
       "batalla": {
@@ -4503,6 +4703,22 @@
          ],
          "vistas": 67
         }
+       ],
+       "cuenta": {},
+       "gana": "q22OQWKPU70",
+       "por": "numeros",
+       "total": 0,
+       "premio": [
+        [
+         "Juasmio",
+         "729439360545587291",
+         0
+        ],
+        [
+         "Ragna",
+         "877285342158397500",
+         0
+        ]
        ]
       },
       "staff": {
@@ -4534,6 +4750,19 @@
          ],
          "d": "1 fecha de staff"
         }
+       ],
+       "cuenta": {
+        "ajoel08": 1
+       },
+       "gana": "ajoel08",
+       "por": "numeros",
+       "total": 1,
+       "premio": [
+        [
+         "ajoel08",
+         "563072268830244864",
+         0
+        ]
        ]
       }
      },
@@ -4611,6 +4840,19 @@
          "oro": 0,
          "ev": 1
         }
+       ],
+       "cuenta": {
+        "Makmah": 1
+       },
+       "gana": "Juanpa",
+       "por": "numeros",
+       "total": 1,
+       "premio": [
+        [
+         "Juanpa",
+         "918750979724288040",
+         0
+        ]
        ]
       },
       "staff": {
@@ -4651,6 +4893,17 @@
          ],
          "d": "1 fecha de staff"
         }
+       ],
+       "cuenta": {},
+       "gana": "d l o z c o r i a",
+       "por": "numeros",
+       "total": 0,
+       "premio": [
+        [
+         "d l o z c o r i a",
+         "",
+         0
+        ]
        ]
       }
      },
@@ -4712,6 +4965,19 @@
          "oro": 0,
          "ev": 1
         }
+       ],
+       "cuenta": {
+        "Makmah": 2
+       },
+       "gana": "Makmah",
+       "por": "numeros",
+       "total": 2,
+       "premio": [
+        [
+         "Makmah",
+         "897942226955563068",
+         0
+        ]
        ]
       },
       "revelacion": {
@@ -4737,6 +5003,19 @@
          "oro": 0,
          "ev": 1
         }
+       ],
+       "cuenta": {
+        "black live": 1
+       },
+       "gana": "Forza",
+       "por": "numeros",
+       "total": 1,
+       "premio": [
+        [
+         "Forza",
+         "1471506451146080497",
+         0
+        ]
        ]
       },
       "staff": {
@@ -4786,6 +5065,19 @@
          ],
          "d": "1 fecha de staff"
         }
+       ],
+       "cuenta": {
+        "Player": 1
+       },
+       "gana": "Erian",
+       "por": "numeros",
+       "total": 1,
+       "premio": [
+        [
+         "Erian",
+         "1055474244089286706",
+         0
+        ]
        ]
       }
      },
@@ -4842,7 +5134,8 @@
       "Zamo"
      ]
     }
-   }
+   },
+   "cerrado": "2026-12-04T23:15:27Z"
   }
  },
  "vivo": {
@@ -15246,7 +15539,7 @@
     },
     "DDF|2026-11-29": {
      "1437913232407920770": [
-      "#51 | Keider",
+      "#46 | Keider",
       "KEIDER",
       "mc.luisito"
      ],
