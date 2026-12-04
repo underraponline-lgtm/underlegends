@@ -123,7 +123,7 @@
   "rango": "S",
   "tg_t": {
    "busc": 5,
-   "cab": 8,
+   "cab": 9,
    "dobles": 24,
    "elite": true,
    "fenix": 1,
@@ -1529,7 +1529,7 @@
   "verificado": true,
   "pts": 244788,
   "ev": 39,
-  "wr": "46.2%",
+  "wr": "45.0%",
   "pod": 7,
   "oro": 2,
   "sem": 10,
