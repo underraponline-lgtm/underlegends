@@ -80,13 +80,13 @@
    "titulo": "[MTR] METRICOS"
   },
   "Rap tico": {
-   "firma": "141c2014d6c95eb8",
+   "firma": "da15725f92cc11f8",
    "hilo": "1576364950174044361",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/raptico-6d80ce8eff.png",
    "img_h": "6d80ce8eff",
    "mas": [],
    "msg": "1576364950174044361",
-   "t": "2026-12-02T04:29:37Z",
+   "t": "2026-12-04T01:04:10Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -130,7 +130,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "09a50a02d803be3f",
+ "info_h": "086d35cb07b75725",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -432,13 +432,13 @@
    "titulo": "[DNW] DANGER WORLD"
   },
   "FDS": {
-   "firma": "45937eeaeca90b17",
+   "firma": "8bde33d4a4268572",
    "hilo": "1576365530833485934",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fds-7252be7cc0.png",
    "img_h": "7252be7cc0",
    "mas": [],
    "msg": "1576365530833485934",
-   "t": "2026-11-29T20:05:46Z",
+   "t": "2026-12-04T01:04:12Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -592,5 +592,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-04T00:02:52Z"
+ "t": "2026-12-04T01:04:13Z"
 }
