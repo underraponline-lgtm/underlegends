@@ -6365,6 +6365,17 @@
     }
    }
   },
+  "Grey 🇻🇪": {
+   "UFLUC": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2000,
+    "racha": "0/0"
+   }
+  },
   "Guess": {
    "ACAD": {
     "duelos": "2/3",
@@ -13931,12 +13942,12 @@
   "Pipelindo": {
    "UFLUC": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 45,
     "pod": 1,
-    "pts": 6250,
-    "racha": "1/1",
+    "pts": 8250,
+    "racha": "0/1",
     "tg": {
      "fin": 1
     }

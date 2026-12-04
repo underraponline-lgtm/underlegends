@@ -75058,10 +75058,10 @@
      [
       [
        "Grey 🇻🇪",
-       "Pipelindo 🇨🇴"
+       "Pipelindo"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Grey 🇻🇪; cobra: Pipelindo 🇨🇴; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -75124,7 +75124,17 @@
     3500
    ],
    [
+    "Grey 🇻🇪",
+    "Cuartos",
+    2000
+   ],
+   [
     "Lvel 🇻🇪",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Pipelindo",
     "Cuartos",
     2000
    ],
