@@ -68817,5 +68817,155 @@
    ]
   ],
   "v": 2
+ },
+ "746": {
+  "antes": {
+   "Artezzy": [
+    88,
+    111,
+    false
+   ],
+   "Dios": [
+    26,
+    28,
+    false
+   ],
+   "MAT MC": [
+    384,
+    268,
+    true
+   ],
+   "Majiztral": [
+    30,
+    33,
+    false
+   ],
+   "Poxe": [
+    605,
+    557,
+    true
+   ],
+   "Raizer": [
+    124,
+    175,
+    false
+   ],
+   "Sin Limites": [
+    34,
+    37,
+    false
+   ],
+   "Xplicit": [
+    152,
+    245,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Raizer",
+    "Majiztral",
+    "Raizer"
+   ],
+   [
+    "Artezzy",
+    "Poxe",
+    "Artezzy"
+   ],
+   [
+    "Sin Limites",
+    "Dios",
+    "Sin Limites"
+   ],
+   [
+    "MAT MC",
+    "Xplicit",
+    "MAT MC"
+   ],
+   [
+    "Raizer",
+    "Artezzy",
+    "Raizer"
+   ],
+   [
+    "Sin Limites",
+    "MAT MC",
+    "Sin Limites"
+   ],
+   [
+    "Sin Limites",
+    "Raizer",
+    "Sin Limites"
+   ],
+   [
+    "MAT MC",
+    "Artezzy",
+    "MAT MC"
+   ]
+  ],
+  "ev_antes": {
+   "Artezzy": 20,
+   "Dios": 24,
+   "MAT MC": 5,
+   "Majiztral": 41,
+   "Poxe": 2,
+   "Raizer": 11,
+   "Sin Limites": 60,
+   "Xplicit": 6
+  },
+  "fecha": "03/12",
+  "noche": true,
+  "nombre": "RANKED 4",
+  "num": 746,
+  "participantes": 9,
+  "sello": {
+   "Sin Limites": "83bdb88741ec:fc80e10c1b4e"
+  },
+  "sv": "FDS",
+  "t": "2026-12-04T00:07:50Z",
+  "tabla": [
+   [
+    "Sin Limites",
+    "Campeón",
+    7500
+   ],
+   [
+    "Raizer",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "MAT MC",
+    "Tercero",
+    4000
+   ],
+   [
+    "Artezzy",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Majiztral",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Poxe",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Xplicit",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

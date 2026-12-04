@@ -74872,5 +74872,150 @@
    "min": 58,
    "v": 1
   }
+ },
+ "746": {
+  "dia": "2026-12-03",
+  "escala": "8-15",
+  "fecha": "03/12",
+  "links": [
+   "https://discord.com/channels/1489848581203689535/1500675902042931280/1578179810230800585"
+  ],
+  "n": 746,
+  "nombre": "RANKED 4",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Raizer",
+       "Majiztral"
+      ],
+      "Raizer",
+      ""
+     ],
+     [
+      [
+       "Artezzy",
+       "Poxe"
+      ],
+      "Artezzy",
+      ""
+     ],
+     [
+      [
+       "Sin Limites",
+       "Dios"
+      ],
+      "Sin Limites",
+      ""
+     ],
+     [
+      [
+       "MAT MC",
+       "Xplicit"
+      ],
+      "MAT MC",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Raizer",
+       "Artezzy"
+      ],
+      "Raizer",
+      ""
+     ],
+     [
+      [
+       "Sin Limites",
+       "MAT MC"
+      ],
+      "Sin Limites",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "MAT MC",
+       "Artezzy"
+      ],
+      "MAT MC",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "Sin Limites",
+       "Raizer"
+      ],
+      "Sin Limites",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FDS",
+  "tabla": [
+   [
+    "Sin Limites",
+    "Campeón",
+    7500
+   ],
+   [
+    "Raizer",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "MAT MC",
+    "Tercero",
+    4000
+   ],
+   [
+    "Artezzy",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Majiztral",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Poxe",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Xplicit",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 71,
+   "org": "juega",
+   "v": 1
+  }
  }
 }

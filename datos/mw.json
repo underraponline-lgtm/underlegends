@@ -176,10 +176,22 @@
     "nivel": "C",
     "base": 5000,
     "o": 34,
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 5000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Cuartos",
+    "valor": 5000,
+    "caza": {
+     "n": 746,
+     "evento": "RANKED 4",
+     "sv": "FDS",
+     "t": "2026-12-03T22:43:07Z",
+     "por": [
+      {
+       "n": "Sin Limites",
+       "cobra": 5000
+      }
+     ]
+    }
    },
    {
     "n": "Kuni",

@@ -13387,6 +13387,17 @@
    "b": "MATO",
    "ganador": "MATO",
    "votos": "1–0"
+  },
+  "1578195214101778575": {
+   "id": "1578195214101778575",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796341460491,
+   "a": "FINAL SIN LIMITES",
+   "b": "RAIZER",
+   "ganador": "FINAL SIN LIMITES",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16709,7 +16720,7 @@
    "g": "1489848581203689535",
    "canal": "1500675902042931280",
    "pub": 1796337787922,
-   "ed": 1796341442825,
+   "ed": 1796342050587,
    "texto": "`[ CUARTOS ]`\n⌞Majiztral 🇨🇴⌝ 🆚 ⌞Raizer🇵🇪⌝\n⌞Artezzy 🇵🇪⌝ 🆚 ⌞Poxe🇵🇪⌝\n⌞Sin límites 🇵🇪⌝ 🆚 ⌞Dios 🇲🇽⌝\n⌞Matito 🇧🇴⌝ 🆚 ⌞Xplicit🇨🇱⌝\n`[ SEMIFINALES ]`",
    "batallas": [
     [
