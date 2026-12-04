@@ -10,7 +10,7 @@
   "esperan": 41,
   "esperan_campeon": 29
  },
- "cuando": "2026-12-04T00:11:34Z",
+ "cuando": "2026-12-04T05:27:54Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -456,14 +456,14 @@
    "abierta": 5,
    "decidir": {
     "batalla": 0,
-    "evento": 3,
+    "evento": 2,
     "nombre": 5
    },
    "desde": "2026-11-02",
    "en_curso": false,
-   "esperan": 3,
-   "esperan_campeon": 3,
-   "eventos": 30,
+   "esperan": 2,
+   "esperan_campeon": 2,
+   "eventos": 31,
    "finales": {
     "cont": 4,
     "nopub": 5,
@@ -472,10 +472,10 @@
    "hasta": "2026-11-09",
    "no_cuenta": 1,
    "org": 1,
-   "persona": 11,
+   "persona": 12,
    "recalculados": 2,
    "reglas": 5,
-   "sin_campeon": 4,
+   "sin_campeon": 5,
    "solo": 8,
    "sv": {
     "ACAD": {
@@ -540,6 +540,15 @@
      "persona": 2,
      "reglas": 0,
      "solo": 1
+    },
+    "UFLUC": {
+     "abierta": 0,
+     "eventos": 1,
+     "nopub": 0,
+     "org": 0,
+     "persona": 1,
+     "reglas": 0,
+     "solo": 0
     },
     "URBF": {
      "abierta": 0,
@@ -937,13 +946,13 @@
    "abierta": 0,
    "decidir": {
     "batalla": 0,
-    "evento": 4,
+    "evento": 5,
     "nombre": 0
    },
    "desde": "2026-11-30",
    "en_curso": true,
-   "esperan": 4,
-   "esperan_campeon": 2,
+   "esperan": 5,
+   "esperan_campeon": 3,
    "eventos": 6,
    "finales": {
     "cont": 1,

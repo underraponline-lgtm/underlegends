@@ -68967,5 +68967,125 @@
    ]
   ],
   "v": 2
+ },
+ "747": {
+  "antes": {
+   "Cinexfilo": [
+    84,
+    102,
+    false
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Pipe": [
+    162,
+    281,
+    false
+   ],
+   "Rbk": [
+    135,
+    194,
+    false
+   ],
+   "Shadow": [
+    85,
+    107,
+    false
+   ],
+   "Teo": [
+    461,
+    383,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Cinexfilo",
+    "Teo",
+    "Cinexfilo"
+   ],
+   [
+    "Rbk",
+    "Lvel 🇻🇪",
+    "Rbk"
+   ],
+   [
+    "Makmah",
+    "Shadow",
+    "Makmah"
+   ],
+   [
+    "Cinexfilo",
+    "Pipe",
+    "Cinexfilo"
+   ],
+   [
+    "Makmah",
+    "Rbk",
+    "Makmah"
+   ],
+   [
+    "Cinexfilo",
+    "Makmah",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "Cinexfilo": 23,
+   "Makmah": 134,
+   "Pipe": 5,
+   "Rbk": 8,
+   "Shadow": 34,
+   "Teo": 3
+  },
+  "fecha": "06/11",
+  "nombre": "UWC NACIONAL TRICOLOR",
+  "num": 747,
+  "participantes": 9,
+  "sello": {},
+  "sv": "UFLUC",
+  "t": "2026-12-04T05:24:18Z",
+  "tabla": [
+   [
+    "Cinexfilo",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Makmah",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Pipe",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Rbk",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Teo",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Lvel 🇻🇪",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Shadow",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }
