@@ -999,10 +999,10 @@
   },
   "L": {},
   "LAST": {
-   "competitivo": "68a58b9f9874:a8cac9f8e10a",
-   "pais": "e4a1c7f92756:0692d60fefa4",
-   "servidor": "0d645677af3a:d5821bf6a6ae:42c95f",
-   "temporada": "cc58c767723d:fc80e10c1b4e"
+   "competitivo": "0ef1af64a89d:a8cac9f8e10a",
+   "pais": "c18cad7a8fab:0692d60fefa4",
+   "servidor": "aa31613bace3:d5821bf6a6ae:42c95f",
+   "temporada": "d74750f94d23:fc80e10c1b4e"
   },
   "LEWITO": {
    "competitivo": "dcf55c52b82d:a8cac9f8e10a",
@@ -1525,10 +1525,10 @@
    "temporada": "871fa23f800f:fc80e10c1b4e"
   },
   "Polosport": {
-   "competitivo": "d98356fadcc0:a8cac9f8e10a",
+   "competitivo": "57a8e44f8f1a:a8cac9f8e10a",
    "pais": "4e587013de49:0692d60fefa4",
    "servidor": "855602145891:d5821bf6a6ae:ff73ac",
-   "temporada": "d33c3cd809c8:fc80e10c1b4e"
+   "temporada": "226bf401240a:fc80e10c1b4e"
   },
   "Pomberito": {},
   "Presagio": {
@@ -1736,8 +1736,8 @@
   },
   "Sexo": {},
   "Shadow": {
-   "competitivo": "a86ab3f315c6:a8cac9f8e10a",
-   "pais": "d171d1717318:0692d60fefa4",
+   "competitivo": "64556b260eea:a8cac9f8e10a",
+   "pais": "21bc03b59264:0692d60fefa4",
    "servidor": "24d06e632471:d5821bf6a6ae:82e2eb",
    "temporada": "87616546b4fe:fc80e10c1b4e"
   },
@@ -2015,10 +2015,10 @@
    "temporada": "6acd681c97d3:fc80e10c1b4e"
   },
   "Xubaru": {
-   "competitivo": "c21ac85ba932:a8cac9f8e10a",
+   "competitivo": "16875bdf1c7a:a8cac9f8e10a",
    "pais": "832295fb7985:0692d60fefa4",
    "servidor": "dab261f932c5:d5821bf6a6ae:651f4a",
-   "temporada": "5f9da2ae5d3b:fc80e10c1b4e"
+   "temporada": "79a6055a8dda:fc80e10c1b4e"
   },
   "YACO": {
    "servidor": "8dc17afd358c:d5821bf6a6ae:980594"
@@ -2285,5 +2285,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-04T03:14:40+00:00"
+ "cuando": "2026-12-04T04:06:33+00:00"
 }
