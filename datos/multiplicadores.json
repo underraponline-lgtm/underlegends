@@ -1962,6 +1962,11 @@
    },
    "organizadores": [
     [
+     "LEWITO",
+     25,
+     1
+    ],
+    [
      "nachonc",
      21,
      1
@@ -1999,11 +2004,11 @@
    ],
    "semillero": {
     "nuevos": {
-     "FFA": 6,
+     "FFA": 9,
      "FRZ": 1
     },
     "gente": {
-     "FFA": 49,
+     "FFA": 64,
      "FRZ": 9,
      "FDS": 8
     },
@@ -2019,7 +2024,7 @@
     "DRA": 0,
     "DW": 0,
     "FDS": 8,
-    "FFA": 49,
+    "FFA": 64,
     "FFS": 0,
     "FRZ": 9,
     "FVS": 0,

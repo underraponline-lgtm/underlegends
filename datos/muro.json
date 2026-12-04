@@ -142,6 +142,15 @@
 "temporada"
 ]
 },
+"provenza": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "miniboy": {
 "rg": "C",
 "c": [
@@ -178,11 +187,10 @@
 "temporada"
 ]
 },
-"provenza": {
-"rg": "C",
+"abyssus": {
+"rg": "S",
 "c": [
 "competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -192,14 +200,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"abyssus": {
-"rg": "S",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -1139,6 +1139,14 @@
 "rg": "",
 "c": []
 },
+"eze": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
 "dxg": {
 "rg": "E",
 "c": [
@@ -1228,14 +1236,6 @@
 "oriuz": {
 "rg": "",
 "c": []
-},
-"eze": {
-"rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
 },
 "benji": {
 "rg": "",
