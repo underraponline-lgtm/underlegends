@@ -525,7 +525,7 @@
    "competitivo": "ac17ffb72aba:a8cac9f8e10a",
    "pais": "0fd9cf3f1400:0692d60fefa4",
    "servidor": "31b8b5f3778e:d5821bf6a6ae:2c83f2",
-   "temporada": "8d40ce3c1e57:fc80e10c1b4e"
+   "temporada": "a8e4fe66bec2:fc80e10c1b4e"
   },
   "EricRJ": {},
   "Erik": {
@@ -1174,8 +1174,8 @@
    "servidor": "1ee9b93c44e0:d5821bf6a6ae:980594"
   },
   "MaYeuTyK": {
-   "competitivo": "d61030e671b1:a8cac9f8e10a",
-   "pais": "a32ad8d18d3d:0692d60fefa4",
+   "competitivo": "fbe2b6f78831:a8cac9f8e10a",
+   "pais": "253c07a77674:0692d60fefa4",
    "servidor": "d0e24b86f032:d5821bf6a6ae:de63db",
    "temporada": "1441b4a9ecc0:fc80e10c1b4e"
   },
@@ -2285,5 +2285,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-04T01:06:17+00:00"
+ "cuando": "2026-12-04T02:39:30+00:00"
 }
