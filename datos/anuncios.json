@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-04T02:55:22+00:00",
+ "cuando": "2026-12-04T03:25:34+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8718,6 +8718,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Nobu",
+   "quien": "tenacious_dragon_23394",
+   "discord_id": "1548906948307451906",
+   "msg_id": "1578244743903707241",
+   "cuando": "2026-12-04T03:01:09"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "morbotraxsindobleo🇵🇪",
+   "quien": "gianfraxruizescor11",
+   "discord_id": "1122273746099638354",
+   "msg_id": "1578244682729914541",
+   "cuando": "2026-12-04T03:00:54"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "MarTyneZz (vamos a hacer la batalla de liga nobu de mrd) 🇺🇾",
+   "quien": "martinez4080",
+   "discord_id": "756958777126682674",
+   "msg_id": "1578244639406690325",
+   "cuando": "2026-12-04T03:00:44"
+  },
   {
    "servidor": "LKR",
    "canal": "⟡・INSCRIPCIONES-2",
@@ -44690,33 +44717,6 @@
    "discord_id": "1095893775383023708",
    "msg_id": "1565467048518090873",
    "cuando": "2026-10-29T20:47:09"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "noone🇵🇪",
-   "quien": "limitz2702",
-   "discord_id": "754749179410251847",
-   "msg_id": "1565467021116837909",
-   "cuando": "2026-10-29T20:47:02"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "makmah 🇻🇪",
-   "quien": "makmah_g",
-   "discord_id": "897942226955563068",
-   "msg_id": "1565466988158001413",
-   "cuando": "2026-10-29T20:46:54"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "texto": "Tokio🇬🇩",
-   "quien": "paratimiringuicaro",
-   "discord_id": "1249980492951060561",
-   "msg_id": "1565465474295267372",
-   "cuando": "2026-10-29T20:40:54"
   }
  ]
 }
