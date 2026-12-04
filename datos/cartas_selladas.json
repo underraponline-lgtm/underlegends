@@ -295,8 +295,8 @@
   },
   "Chop": {},
   "Cinexfilo": {
-   "competitivo": "b3e37b54dd64:a8cac9f8e10a",
-   "pais": "19705150dd5a:0692d60fefa4",
+   "competitivo": "c8e52a7e5a86:a8cac9f8e10a",
+   "pais": "a5a7ab2b49e3:0692d60fefa4",
    "servidor": "845ab05e8bf3:d5821bf6a6ae:fa5778",
    "temporada": "d1c3898b90cf:fc80e10c1b4e"
   },
@@ -379,7 +379,7 @@
    "competitivo": "8c95c6cceb99:a8cac9f8e10a",
    "pais": "6fb19ee946dc:0692d60fefa4",
    "servidor": "6378767e089b:d5821bf6a6ae:ed8290",
-   "temporada": "092f28efff1e:fc80e10c1b4e"
+   "temporada": "79dbac0491db:fc80e10c1b4e"
   },
   "Dash": {
    "servidor": "5326ca7e9e57:d5821bf6a6ae:ce9c52"
@@ -1137,7 +1137,7 @@
   },
   "Luzzano": {},
   "Lvel": {
-   "competitivo": "0db1a570d0e5:a8cac9f8e10a",
+   "competitivo": "8ad81f69022d:a8cac9f8e10a",
    "servidor": "9930ba83003e:d5821bf6a6ae:5f6472",
    "temporada": "a630dd232f08:fc80e10c1b4e"
   },
@@ -1188,8 +1188,8 @@
    "temporada": "cf2954ed92da:fc80e10c1b4e"
   },
   "Makmah": {
-   "competitivo": "10cb68f1ee10:a8cac9f8e10a",
-   "pais": "873f0beb694f:0692d60fefa4",
+   "competitivo": "73292cadad17:a8cac9f8e10a",
+   "pais": "5da37505b3aa:0692d60fefa4",
    "servidor": "27b32153c8e8:d5821bf6a6ae:839be8",
    "temporada": "101a584eb13c:fc80e10c1b4e"
   },
@@ -1504,8 +1504,8 @@
    "temporada": "fddb27c6ef96:fc80e10c1b4e"
   },
   "Pipe": {
-   "competitivo": "aeba2b794b83:a8cac9f8e10a",
-   "pais": "0bc21e829f6c:0692d60fefa4",
+   "competitivo": "7b873eba31bb:a8cac9f8e10a",
+   "pais": "1eceb97f2a4e:0692d60fefa4",
    "servidor": "6c3612967601:d5821bf6a6ae:206053",
    "temporada": "14e8a23d1707:fc80e10c1b4e"
   },
@@ -1600,8 +1600,8 @@
   "Rayden": {},
   "Rayo": {},
   "Rbk": {
-   "competitivo": "4a73298666d2:a8cac9f8e10a",
-   "pais": "a9f867f18efe:0692d60fefa4",
+   "competitivo": "00cad4254e79:a8cac9f8e10a",
+   "pais": "617c70ca1f1d:0692d60fefa4",
    "servidor": "5531655c103b:d5821bf6a6ae:fff249",
    "temporada": "b69ce416a6a1:fc80e10c1b4e"
   },
@@ -1736,8 +1736,8 @@
   },
   "Sexo": {},
   "Shadow": {
-   "competitivo": "70e1b1e12dc9:a8cac9f8e10a",
-   "pais": "8b2b045af31b:0692d60fefa4",
+   "competitivo": "27b842e21e92:a8cac9f8e10a",
+   "pais": "48b6693b849b:0692d60fefa4",
    "servidor": "1aaf35eb6ed8:d5821bf6a6ae:82e2eb",
    "temporada": "6ad49c5c5c01:fc80e10c1b4e"
   },
@@ -2285,5 +2285,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-04T06:42:38+00:00"
+ "cuando": "2026-12-04T06:57:46+00:00"
 }
