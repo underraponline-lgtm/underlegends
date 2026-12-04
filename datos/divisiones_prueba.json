@@ -24,7 +24,7 @@
    [
     [
      "Over",
-     125,
+     126,
      12,
      4,
      2,
@@ -38,7 +38,7 @@
        "DEATH ROW"
       ],
       [
-       19,
+       18,
        "PRAISERIZA"
       ]
      ]
@@ -1123,7 +1123,7 @@
      1,
      [
       [
-       -19,
+       -18,
        "Over"
       ],
       [
@@ -3903,14 +3903,6 @@
      []
     ],
     [
-     "Agustin La Reliquia 2",
-     0,
-     0,
-     5,
-     0,
-     []
-    ],
-    [
      "Aldre",
      0,
      0,
@@ -5267,7 +5259,6 @@
   "Adriagner": 0,
   "Agente sombra": 0,
   "Agus": 0,
-  "Agustin La Reliquia 2": 0,
   "Akuseru": 0,
   "Aldre": 0,
   "Andres": 0,
@@ -5527,7 +5518,6 @@
   "Adriagner": 5,
   "Agente sombra": 5,
   "Agus": 5,
-  "Agustin La Reliquia 2": 5,
   "Akuseru": 5,
   "Aldre": 5,
   "Andres": 5,

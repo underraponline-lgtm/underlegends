@@ -15847,13 +15847,6 @@
      0,
      0
     ],
-    "Agustin La Reliquia 2": [
-     1,
-     0,
-     0,
-     0,
-     0
-    ],
     "Akuseru": [
      1,
      0,
@@ -17275,7 +17268,6 @@
     "AbrahamH": 900,
     "AbrahamSRRL": 300,
     "Agus": 300,
-    "Agustin La Reliquia 2": 300,
     "Akuseru": 300,
     "Andres": 300,
     "Ariaxer": 900,
@@ -17690,6 +17682,7 @@
     },
     "EIDP": {
      "d": [
+      0,
       5
      ],
      "s": [
@@ -18435,12 +18428,6 @@
     ],
     "Agus": [
      "Sin Limites",
-     "escena",
-     null,
-     0
-    ],
-    "Agustin La Reliquia 2": [
-     "Gian",
      "escena",
      null,
      0
@@ -21405,7 +21392,6 @@
   "Adriagner": 4700,
   "Agente sombra": 600,
   "Agus": 9600,
-  "Agustin La Reliquia 2": 300,
   "Akuseru": 1500,
   "Akutagawa🇹🇼": 300,
   "Aldre": 3900,

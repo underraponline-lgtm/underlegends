@@ -259,13 +259,13 @@
    "titulo": "[URB] FMH Tricolor"
   },
   "lkr-fms-argentina": {
-   "firma": "40f62d851718a1a2",
+   "firma": "8871913aceb76959",
    "hilo": "1577822576695189576",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsargentina-cf025b3057.png",
-   "img_h": "cf025b3057",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsargentina-27a1073b62.png",
+   "img_h": "27a1073b62",
    "mas": [],
    "msg": "1577822576695189576",
-   "t": "2026-12-04T18:03:37Z",
+   "t": "2026-12-04T22:03:43Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
@@ -592,5 +592,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-04T21:00:50Z"
+ "t": "2026-12-04T22:03:45Z"
 }

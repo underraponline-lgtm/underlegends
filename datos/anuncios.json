@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-04T21:25:50+00:00",
+ "cuando": "2026-12-04T21:55:38+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8723,6 +8723,42 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "LALOX🇨🇷",
+   "quien": "lalitofr_1",
+   "discord_id": "1096531415916621936",
+   "msg_id": "1578527583237185688",
+   "cuando": "2026-12-04T21:45:03"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "LALOX🇨🇷",
+   "quien": "lalitofr_1",
+   "discord_id": "1096531415916621936",
+   "msg_id": "1578527255070773301",
+   "cuando": "2026-12-04T21:43:45"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "monja 🇦🇷",
+   "quien": "freereal1988",
+   "discord_id": "225778185369812992",
+   "msg_id": "1578525650543968489",
+   "cuando": "2026-12-04T21:37:22"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Eze",
+   "quien": "shinshakaru",
+   "discord_id": "341753322148986881",
+   "msg_id": "1578525595544059936",
+   "cuando": "2026-12-04T21:37:09"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -44686,42 +44722,6 @@
    "discord_id": "1324178951119175711",
    "msg_id": "1565512550878150677",
    "cuando": "2026-10-29T23:47:57"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones-2",
-   "texto": "okam🇨🇷",
-   "quien": "okam77_25976",
-   "discord_id": "1512148565890306153",
-   "msg_id": "1565512499137220659",
-   "cuando": "2026-10-29T23:47:45"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "yinn 🇲🇦",
-   "quien": "yinnmtz",
-   "discord_id": "1538896358679908437",
-   "msg_id": "1565512051596722236",
-   "cuando": "2026-10-29T23:45:58"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "riolu🇪🇸",
-   "quien": "alvaroriolu03",
-   "discord_id": "522777983921029162",
-   "msg_id": "1565494635810259105",
-   "cuando": "2026-10-29T22:36:46"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "yinn 🇲🇦",
-   "quien": "yinnmtz",
-   "discord_id": "1538896358679908437",
-   "msg_id": "1565494236026249399",
-   "cuando": "2026-10-29T22:35:11"
   }
  ]
 }
