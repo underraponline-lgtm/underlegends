@@ -221,6 +221,15 @@
 "temporada"
 ]
 },
+"sinlimites": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "okam": {
 "rg": "C",
 "c": [
@@ -253,15 +262,6 @@
 },
 "bloody": {
 "rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"sinlimites": {
-"rg": "D",
 "c": [
 "competitivo",
 "pais",

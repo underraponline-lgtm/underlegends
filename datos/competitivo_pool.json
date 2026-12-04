@@ -1172,7 +1172,7 @@
   },
   "nac": {
    "evn": 4,
-   "evi": 22,
+   "evi": 23,
    "com": 4,
    "top": [
     7,
@@ -4337,7 +4337,7 @@
   },
   "nac": {
    "evn": 10,
-   "evi": 37,
+   "evi": 38,
    "com": 2,
    "top": [
     3,
@@ -7284,23 +7284,23 @@
   "tg_c": {
    "bestia": 1,
    "clasico": 3,
-   "dg": 19,
+   "dg": 22,
    "fg": 2,
    "fp": 1,
-   "mata": 5,
-   "riv": 42,
-   "venc": 19,
-   "vengo": 2
+   "mata": 6,
+   "riv": 44,
+   "venc": 22,
+   "vengo": 3
   },
   "tg_p": {
-   "paises": 13,
-   "paisesg": 11,
+   "paises": 14,
+   "paisesg": 12,
    "pionero": true
   },
   "nac": {
-   "evn": 10,
-   "evi": 48,
-   "com": 1,
+   "evn": 11,
+   "evi": 49,
+   "com": 2,
    "top": [
     2,
     "cl"
@@ -14922,16 +14922,16 @@
    "bestia": 1,
    "clasico": 1,
    "dg": 1,
-   "riv": 3,
+   "riv": 4,
    "venc": 1
   },
   "tg_p": {
-   "paises": 3,
+   "paises": 4,
    "paisesg": 1
   },
   "nac": {
    "evn": 2,
-   "evi": 4,
+   "evi": 5,
    "com": 0,
    "top": [
     7,
@@ -18129,22 +18129,23 @@
   "arc_sv": 50,
   "tg_c": {
    "bestia": 1,
-   "clasico": 1,
-   "dg": 3,
+   "clasico": 2,
+   "dg": 5,
    "fp": 1,
-   "riv": 10,
-   "venc": 3
+   "riv": 11,
+   "venc": 5,
+   "vengo": 2
   },
   "tg_p": {
    "paises": 4,
    "paisesg": 3
   },
   "nac": {
-   "evn": 3,
-   "evi": 7,
-   "com": 1,
+   "evn": 4,
+   "evi": 8,
+   "com": 2,
    "top": [
-    11,
+    3,
     "co"
    ]
   }
@@ -21953,10 +21954,10 @@
   "tg_c": {
    "bestia": 1,
    "clasico": 4,
-   "dg": 8,
+   "dg": 9,
    "fp": 1,
-   "riv": 16,
-   "venc": 8,
+   "riv": 17,
+   "venc": 9,
    "vengo": 2
   },
   "tg_p": {
@@ -21964,9 +21965,9 @@
    "paisesg": 4
   },
   "nac": {
-   "evn": 6,
-   "evi": 11,
-   "com": 3,
+   "evn": 7,
+   "evi": 12,
+   "com": 4,
    "top": [
     10,
     "cl"
@@ -23936,19 +23937,19 @@
   "pos_sv": "",
   "arc_sv": 0,
   "tg_c": {
-   "bestia": 1,
+   "bestia": 2,
    "clasico": 2,
-   "dg": 3,
-   "riv": 5,
-   "venc": 3
+   "dg": 5,
+   "riv": 7,
+   "venc": 4
   },
   "tg_p": {
-   "paises": 3,
-   "paisesg": 2
+   "paises": 4,
+   "paisesg": 3
   },
   "nac": {
    "evn": 1,
-   "evi": 5,
+   "evi": 6,
    "com": 0,
    "top": [
     1,

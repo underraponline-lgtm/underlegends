@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-04T00:09:02+00:00",
+ "cuando": "2026-12-04T00:25:27+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8742,6 +8742,42 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Lasst🇺🇾",
+   "quien": "last5724",
+   "discord_id": "483070865081237505",
+   "msg_id": "1578205400308908135",
+   "cuando": "2026-12-04T00:24:49"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Miniboy🇨🇱",
+   "quien": "min_g16m",
+   "discord_id": "950011515434573824",
+   "msg_id": "1578205323699683451",
+   "cuando": "2026-12-04T00:24:30"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Richard 🇪🇨",
+   "quien": "ricardflex",
+   "discord_id": "750718442050551858",
+   "msg_id": "1578205223149768765",
+   "cuando": "2026-12-04T00:24:06"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "DarnBless 🇨🇴",
+   "quien": "juanclaudio0959",
+   "discord_id": "1508771760709963930",
+   "msg_id": "1578205135614779444",
+   "cuando": "2026-12-04T00:23:45"
+  },
   {
    "servidor": "LKR",
    "canal": "⟡・INSCRIPCIONES",
@@ -44705,42 +44741,6 @@
    "discord_id": "1544902851975843900",
    "msg_id": "1565451861643763783",
    "cuando": "2026-10-29T19:46:48"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📜〕INSCRIPCIONES",
-   "texto": "Infected🇩🇴 x Adriagner🇳🇮",
-   "quien": "adriagner",
-   "discord_id": "1316490165836972104",
-   "msg_id": "1565410303066243154",
-   "cuando": "2026-10-29T17:01:40"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📜〕INSCRIPCIONES",
-   "texto": "Infected🇨🇴🇩🇴",
-   "quien": "mxrio_xtz",
-   "discord_id": "1174409397397631030",
-   "msg_id": "1565386303988564140",
-   "cuando": "2026-10-29T15:26:18"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Akuseru 🇦🇷",
-   "quien": "akuseru_dionisio",
-   "discord_id": "1564834243039731832",
-   "msg_id": "1565215192302887014",
-   "cuando": "2026-10-29T04:06:22"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "andres 🇨🇱",
-   "quien": "andresnhp",
-   "discord_id": "1468995046161256706",
-   "msg_id": "1565207748260528129",
-   "cuando": "2026-10-29T03:36:47"
   }
  ]
 }

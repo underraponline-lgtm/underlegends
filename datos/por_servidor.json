@@ -16018,7 +16018,10 @@
     "ovr": 44,
     "pod": 0,
     "pts": 9250,
-    "racha": "0/0"
+    "racha": "0/0",
+    "tg": {
+     "dv": true
+    }
    },
    "FDS": {
     "duelos": "",
