@@ -130,7 +130,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "086d35cb07b75725",
+ "info_h": "b827c8b6b1cfd808",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -259,13 +259,13 @@
    "titulo": "[URB] FMH Tricolor"
   },
   "lkr-fms-argentina": {
-   "firma": "11af2c21dbd7efa2",
+   "firma": "441a8e9a99e9ce9f",
    "hilo": "1577822576695189576",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsargentina-8cfbb64a42.png",
-   "img_h": "8cfbb64a42",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsargentina-3492bf7b58.png",
+   "img_h": "3492bf7b58",
    "mas": [],
    "msg": "1577822576695189576",
-   "t": "2026-12-03T03:02:49Z",
+   "t": "2026-12-04T02:05:54Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
@@ -592,5 +592,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-04T01:04:13Z"
+ "t": "2026-12-04T02:05:55Z"
 }

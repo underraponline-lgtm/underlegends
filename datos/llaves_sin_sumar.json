@@ -430,16 +430,65 @@
       ],
       "Lilñaño",
       ""
+     ],
+     [
+      [
+       "Miniboy",
+       "MaYeuTyK"
+      ],
+      "Miniboy",
+      ""
      ]
     ],
     "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "MaYeuTyK",
+       "LAST"
+      ],
+      "MaYeuTyK",
+      "podio: tercer puesto sin batalla en la llave"
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "Lilñaño",
+       "Miniboy"
+      ],
+      "Lilñaño",
+      ""
+     ]
+    ],
+    "r": "Final"
    }
   ],
   "sv": "LKR",
   "tabla": [
    [
+    "Lilñaño",
+    "Campeón",
+    0
+   ],
+   [
+    "Miniboy",
+    "Subcampeón",
+    0
+   ],
+   [
+    "MaYeuTyK",
+    "Tercero",
+    0
+   ],
+   [
     "LAST",
-    "Semifinal",
+    "Cuarto",
     0
    ],
    [
