@@ -416,7 +416,7 @@
    "n": 700,
    "sv": "DDF",
    "vence": "2026-12-04T01:26:36+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Asika": {
    "con": null,
@@ -3567,7 +3567,7 @@
    "n": 700,
    "sv": "DDF",
    "vence": "2026-12-04T01:26:36+00:00",
-   "vencido": false
+   "vencido": true
   },
   "SOUTHSIDEFLAVA": {
    "avisado": "2026-11-29",

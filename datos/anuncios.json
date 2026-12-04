@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-04T00:56:00+00:00",
+ "cuando": "2026-12-04T01:25:24+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8718,6 +8718,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES-2",
+   "texto": "Mierdusco 🇦🇷",
+   "quien": "moluscoanvriento_79058",
+   "discord_id": "1363285354442133778",
+   "msg_id": "1578215928481587302",
+   "cuando": "2026-12-04T01:06:39"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Mierdusco 🇦🇷",
+   "quien": "moluscoanvriento_79058",
+   "discord_id": "1363285354442133778",
+   "msg_id": "1578215772889817220",
+   "cuando": "2026-12-04T01:06:02"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Nochesesecso2000❌🇵🇪",
+   "quien": "nobucito.",
+   "discord_id": "1577016388894064833",
+   "msg_id": "1578215010310688810",
+   "cuando": "2026-12-04T01:03:00"
+  },
   {
    "servidor": "LKR",
    "canal": "⟡・INSCRIPCIONES-2",
@@ -44690,33 +44717,6 @@
    "discord_id": "1249980492951060561",
    "msg_id": "1565465474295267372",
    "cuando": "2026-10-29T20:40:54"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Tokio🇬🇩",
-   "quien": "paratimiringuicaro",
-   "discord_id": "1249980492951060561",
-   "msg_id": "1565465273698353203",
-   "cuando": "2026-10-29T20:40:06"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Joba 🇨🇱",
-   "quien": "jobains",
-   "discord_id": "1095893775383023708",
-   "msg_id": "1565456276857557093",
-   "cuando": "2026-10-29T20:04:21"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Nxuz",
-   "quien": "elinzano1009",
-   "discord_id": "1089661639508377630",
-   "msg_id": "1565455440148439265",
-   "cuando": "2026-10-29T20:01:01"
   }
  ]
 }

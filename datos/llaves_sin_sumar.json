@@ -378,6 +378,87 @@
    ]
   ]
  },
+ "111611486": {
+  "dia": "2026-12-03",
+  "escala": "4-7",
+  "fecha": "03/12",
+  "links": [
+   "https://discord.com/channels/1558611504046153750/1558611505040064607/1578206651511611486"
+  ],
+  "n": 111611486,
+  "nombre": "COÑOESUSMADREVANAHACERCOMPEOSEVANBORRARLOSCANALES LAST",
+  "ns": 1,
+  "participantes": 7,
+  "personas": 7,
+  "pide": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Lilñaño",
+       "DarnBless"
+      ],
+      "Lilñaño",
+      ""
+     ],
+     [
+      [
+       "Miniboy",
+       "Adriagner"
+      ],
+      "Miniboy",
+      ""
+     ],
+     [
+      [
+       "MaYeuTyK",
+       "Richard"
+      ],
+      "MaYeuTyK",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Lilñaño",
+       "LAST"
+      ],
+      "Lilñaño",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   }
+  ],
+  "sv": "LKR",
+  "tabla": [
+   [
+    "LAST",
+    "Semifinal",
+    0
+   ],
+   [
+    "Adriagner",
+    "Cuartos",
+    0
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    0
+   ],
+   [
+    "Richard",
+    "Cuartos",
+    0
+   ]
+  ]
+ },
  "112497667": {
   "dia": "2026-09-26",
   "escala": "4-7",
