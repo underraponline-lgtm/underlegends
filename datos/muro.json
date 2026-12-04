@@ -434,14 +434,6 @@
 "rg": "C",
 "c": []
 },
-"tøkiø": {
-"rg": "B",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "delux": {
 "rg": "B",
 "c": [
@@ -460,6 +452,14 @@
 "c": [
 "competitivo",
 "pais",
+"servidor",
+"temporada"
+]
+},
+"tøkiø": {
+"rg": "B",
+"c": [
+"competitivo",
 "servidor",
 "temporada"
 ]
