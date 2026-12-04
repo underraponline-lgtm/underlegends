@@ -15847,6 +15847,13 @@
      0,
      0
     ],
+    "Agustin La Reliquia 2": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "Akuseru": [
      1,
      0,
@@ -17268,6 +17275,7 @@
     "AbrahamH": 900,
     "AbrahamSRRL": 300,
     "Agus": 300,
+    "Agustin La Reliquia 2": 300,
     "Akuseru": 300,
     "Andres": 300,
     "Ariaxer": 900,
@@ -17505,16 +17513,6 @@
      ],
      "s": [
       "DW",
-      "CH"
-     ]
-    },
-    "Agus": {
-     "d": [
-      1,
-      6
-     ],
-     "s": [
-      "FFA",
       "CH"
      ]
     },
@@ -18247,6 +18245,15 @@
       "DW"
      ]
     },
+    "araya": {
+     "d": [
+      4
+     ],
+     "s": [
+      "FFA",
+      "FDS"
+     ]
+    },
     "compare": {
      "d": [
       5,
@@ -18299,6 +18306,16 @@
      ],
      "s": [
       "CH"
+     ]
+    },
+    "yinn": {
+     "d": [
+      5,
+      6
+     ],
+     "s": [
+      "FFA",
+      "ACAD"
      ]
     }
    },
@@ -18418,6 +18435,12 @@
     ],
     "Agus": [
      "Sin Limites",
+     "escena",
+     null,
+     0
+    ],
+    "Agustin La Reliquia 2": [
+     "Gian",
      "escena",
      null,
      0
@@ -19111,14 +19134,9 @@
      0
     ],
     "Inku": [
-     "Agus",
-     "revancha",
-     [
-      689,
-      "FFA",
-      "24/11",
-      "cuartos"
-     ],
+     "araya",
+     "escena",
+     null,
      0
     ],
     "Itohimo": [
@@ -19969,14 +19987,9 @@
      0
     ],
     "Provenza": [
-     "Agus",
-     "revancha",
-     [
-      437,
-      "FFA",
-      "09/10",
-      "cuartos"
-     ],
+     "yinn",
+     "escena",
+     null,
      0
     ],
     "Pulido": [
@@ -20602,14 +20615,9 @@
      0
     ],
     "araya": [
-     "Agus",
-     "revancha",
-     [
-      689,
-      "FFA",
-      "24/11",
-      "cuartos"
-     ],
+     "Thaniel",
+     "escena",
+     null,
      0
     ],
     "beneroo": [
@@ -21397,6 +21405,7 @@
   "Adriagner": 4700,
   "Agente sombra": 600,
   "Agus": 9600,
+  "Agustin La Reliquia 2": 300,
   "Akuseru": 1500,
   "Akutagawa🇹🇼": 300,
   "Aldre": 3900,

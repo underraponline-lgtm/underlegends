@@ -142,15 +142,6 @@
 "temporada"
 ]
 },
-"agus": {
-"rg": "S",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "miniboy": {
 "rg": "C",
 "c": [
@@ -162,6 +153,15 @@
 },
 "nxuz": {
 "rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"agus": {
+"rg": "S",
 "c": [
 "competitivo",
 "pais",

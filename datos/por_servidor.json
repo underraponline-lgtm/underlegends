@@ -896,11 +896,11 @@
    },
    "FFA": {
     "duelos": "21/29",
-    "ev": 20,
+    "ev": 19,
     "oro": 4,
     "ovr": 66,
     "pod": 10,
-    "pts": 219639,
+    "pts": 217140,
     "racha": "1/6",
     "tg": {
      "fin": 9,
@@ -931,6 +931,17 @@
     "tg": {
      "fin": 1
     }
+   }
+  },
+  "Agustin La Reliquia 2": {
+   "FFA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2499,
+    "racha": "0/0"
    }
   },
   "Agustin UY": {

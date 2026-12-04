@@ -24,7 +24,7 @@
    [
     [
      "Over",
-     126,
+     125,
      12,
      4,
      2,
@@ -38,7 +38,7 @@
        "DEATH ROW"
       ],
       [
-       18,
+       19,
        "PRAISERIZA"
       ]
      ]
@@ -441,7 +441,7 @@
        "MCO"
       ],
       [
-       18,
+       17,
        "Tuca"
       ]
      ]
@@ -1074,27 +1074,6 @@
      ]
     ],
     [
-     "PRAISERIZA",
-     28,
-     5,
-     5,
-     1,
-     [
-      [
-       -18,
-       "Over"
-      ],
-      [
-       19,
-       "Marto AR"
-      ],
-      [
-       9,
-       "Deuxs"
-      ]
-     ]
-    ],
-    [
      "THO",
      28,
      5,
@@ -1133,6 +1112,27 @@
       [
        15,
        "NXUZ"
+      ]
+     ]
+    ],
+    [
+     "PRAISERIZA",
+     27,
+     5,
+     5,
+     1,
+     [
+      [
+       -19,
+       "Over"
+      ],
+      [
+       19,
+       "Marto AR"
+      ],
+      [
+       9,
+       "Deuxs"
       ]
      ]
     ],
@@ -3699,7 +3699,7 @@
      0,
      [
       [
-       -18,
+       -17,
        "Soulb"
       ]
      ]
@@ -3896,6 +3896,14 @@
     ],
     [
      "3279 🇧🇭",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
+     "Agustin La Reliquia 2",
      0,
      0,
      5,
@@ -5259,6 +5267,7 @@
   "Adriagner": 0,
   "Agente sombra": 0,
   "Agus": 0,
+  "Agustin La Reliquia 2": 0,
   "Akuseru": 0,
   "Aldre": 0,
   "Andres": 0,
@@ -5518,6 +5527,7 @@
   "Adriagner": 5,
   "Agente sombra": 5,
   "Agus": 5,
+  "Agustin La Reliquia 2": 5,
   "Akuseru": 5,
   "Aldre": 5,
   "Andres": 5,
