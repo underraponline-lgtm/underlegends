@@ -1578,7 +1578,7 @@
   "salon": "ceb99a2029e368c7",
   "socio": "505882504df70b87",
   "socios": "ebc336bb649b7bc3",
-  "tarjetas": "c9f7705b5713df18",
+  "tarjetas": "de2f9e3acf9e57ed",
   "tienda": "69ab0ce9f504f61d"
  },
  "pais": {
@@ -1602,7 +1602,7 @@
   "sv": "85c0da3a8e672f58",
   "us": "ab7f21db40e332f5",
   "uy": "86391c0256fef278",
-  "ve": "9ca41fe238f5762d"
+  "ve": "a23043e0e5fb93d0"
  },
  "perfil": {
   "abrahamh": "06fba5b8d578a5b0",
@@ -1635,7 +1635,7 @@
   "crk": "32eddc266b536195",
   "cronox": "a4aa23d37643c795",
   "dantemx": "0e8194b898b84cef",
-  "darnbless": "d36853edacb6f9ad",
+  "darnbless": "b4c8ab8ca1358159",
   "deko": "1023d4589dc31310",
   "delux": "f9d4fc122bb80afa",
   "deluxe": "e1659559b983bed5",
@@ -2205,8 +2205,8 @@
    "2026-12-03"
   ],
   "hades": [
-   "17c78163e4",
-   "2026-12-03"
+   "fc482956b9",
+   "2026-12-04"
   ],
   "hardcore": [
    "e0db83d0e3",
@@ -2821,8 +2821,8 @@
    "2026-12-03"
   ],
   "skala": [
-   "f928805384",
-   "2026-12-03"
+   "e2fec654cc",
+   "2026-12-04"
   ],
   "skaylau": [
    "22e6a62927",
@@ -3509,8 +3509,8 @@
    "2026-12-03"
   ],
   "hades": [
-   "95c23ac3d9",
-   "2026-12-03"
+   "c9d5f111ff",
+   "2026-12-04"
   ],
   "hardcore": [
    "38fce1948b",
