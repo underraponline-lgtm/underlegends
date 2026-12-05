@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-05T18:26:20+00:00",
+ "cuando": "2026-12-05T18:55:54+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -5131,6 +5131,42 @@
    "nombre": "FVS DEM",
    "servidor": "FVS",
    "canal": "「📢」Anuncios",
+   "msg_id": "1578840226808201277",
+   "cuando": "2026-12-05T18:27:23",
+   "canal_id": "1337126096373809284",
+   "guild_id": "1283205153624952975",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "69d2b997e7a8c546",
+   "cupos_texto": "16 O MENOS",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "D",
+   "modalidad": "1V1",
+   "horario": "EN BREVES",
+   "fecha": "",
+   "premios": "",
+   "staff": {
+    "jurado": [
+     "1- YO"
+    ],
+    "dj": [
+     "1-Yo"
+    ],
+    "host": [
+     "1-Yo"
+    ]
+   },
+   "autor": "carlosmo_33",
+   "staff_cuentas": {},
+   "categoria_id": "1337125417018200166",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-05T01:02:04"
+  },
+  {
+   "nombre": "FVS DEM",
+   "servidor": "FVS",
+   "canal": "「📢」Anuncios",
    "msg_id": "1578577066398589059",
    "cuando": "2026-12-05T01:01:41",
    "canal_id": "1337126096373809284",
@@ -6078,42 +6114,6 @@
     ]
    },
    "autor": "eselMQ",
-   "staff_cuentas": {},
-   "categoria_id": "1337125417018200166",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-05T01:02:04"
-  },
-  {
-   "nombre": "10 DE PIKAS",
-   "servidor": "FVS",
-   "canal": "「📢」Anuncios",
-   "msg_id": "1531305318489788457",
-   "cuando": "2026-07-27T14:20:38",
-   "canal_id": "1337126096373809284",
-   "guild_id": "1283205153624952975",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "f2d792a69fc01a5f",
-   "cupos_texto": "8",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "D",
-   "modalidad": "1v1",
-   "horario": "AHORA",
-   "fecha": "",
-   "premios": "",
-   "staff": {
-    "jurado": [
-     "1- YO"
-    ],
-    "dj": [
-     "1-Yo"
-    ],
-    "host": [
-     "1-Yo"
-    ]
-   },
-   "autor": "¢RAIZER¥",
    "staff_cuentas": {},
    "categoria_id": "1337125417018200166",
    "inscripciones": "abiertas",
@@ -9928,6 +9928,69 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Bloody Mc 🇨🇴",
+   "quien": "bloodypintor",
+   "discord_id": "692881329573986317",
+   "msg_id": "1578847357540237423",
+   "cuando": "2026-12-05T18:55:43"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Blaxx🇨🇱",
+   "quien": "2026queseamejor",
+   "discord_id": "1152904598806335548",
+   "msg_id": "1578846843792658483",
+   "cuando": "2026-12-05T18:53:41"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Makmah 🇻🇪",
+   "quien": "makmah_g",
+   "discord_id": "897942226955563068",
+   "msg_id": "1578842548850393239",
+   "cuando": "2026-12-05T18:36:37"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Am 🇬🇹",
+   "quien": "jirafa02",
+   "discord_id": "752763980077858829",
+   "msg_id": "1578840766665465917",
+   "cuando": "2026-12-05T18:29:32"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "MC MOÑO 🇨🇴",
+   "quien": "herrera08565",
+   "discord_id": "1443789562387365959",
+   "msg_id": "1578840569361465396",
+   "cuando": "2026-12-05T18:28:45"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Majiztral 🇨🇴",
+   "quien": "majiztral",
+   "discord_id": "1492228152691396720",
+   "msg_id": "1578840533781184658",
+   "cuando": "2026-12-05T18:28:36"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Dios 🇲🇽",
+   "quien": "dan666._",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1578840425001648249",
+   "cuando": "2026-12-05T18:28:10"
+  },
   {
    "servidor": "FVS",
    "canal": "「📜」Inscripciones",
@@ -45864,69 +45927,6 @@
    "discord_id": "425356695309516810",
    "msg_id": "1565780163113918598",
    "cuando": "2026-10-30T17:31:21"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Assuan 🇨🇱",
-   "quien": ".assuan._08335",
-   "discord_id": "1266557884058046507",
-   "msg_id": "1565780154964254811",
-   "cuando": "2026-10-30T17:31:19"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "mats🇺🇾",
-   "quien": "matttt.15",
-   "discord_id": "597240876573392946",
-   "msg_id": "1565779780824076410",
-   "cuando": "2026-10-30T17:29:50"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Makmah 🇻🇪",
-   "quien": "makmah_g",
-   "discord_id": "897942226955563068",
-   "msg_id": "1565773451287863367",
-   "cuando": "2026-10-30T17:04:41"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Calíz 🇲🇽",
-   "quien": "caliz123_",
-   "discord_id": "1546111597343146044",
-   "msg_id": "1565773399593197701",
-   "cuando": "2026-10-30T17:04:29"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Krish 🇪🇸",
-   "quien": "krishsss11111",
-   "discord_id": "1513620494199558295",
-   "msg_id": "1565772837023785132",
-   "cuando": "2026-10-30T17:02:14"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "quien me gane es marica🇪🇸",
-   "quien": "marcosq_14",
-   "discord_id": "1294600140815990858",
-   "msg_id": "1565772828316401869",
-   "cuando": "2026-10-30T17:02:12"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Polla de dragon🇨🇱",
-   "quien": "dyzzmc",
-   "discord_id": "1525996330042921081",
-   "msg_id": "1565772623030263972",
-   "cuando": "2026-10-30T17:01:23"
   }
  ]
 }
