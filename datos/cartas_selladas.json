@@ -1278,7 +1278,8 @@
    "temporada": "0da90d83ad6c:fc80e10c1b4e"
   },
   "Mknoli": {
-   "servidor": "0995b01c57e5:d5821bf6a6ae:1b952d"
+   "servidor": "0995b01c57e5:d5821bf6a6ae:1b952d",
+   "temporada": "5b5e7633df01:fc80e10c1b4e"
   },
   "Mochi DG": {
    "competitivo": "a461ba26078a:a8cac9f8e10a",
@@ -2272,9 +2273,6 @@
    "pais": "2435b7234249:0692d60fefa4",
    "servidor": "c21c3bd9bfc5:d5821bf6a6ae:94d46a"
   },
-  "valofree": {
-   "servidor": "d1061ebd6ca3:d5821bf6a6ae:055f77"
-  },
   "wodoz": {
    "servidor": "7291937a1a93:d5821bf6a6ae:980594"
   },
@@ -2292,5 +2290,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-05T07:35:27+00:00"
+ "cuando": "2026-12-05T20:18:37+00:00"
 }
