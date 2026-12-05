@@ -13232,150 +13232,31 @@
    "b": "MOLSUCO 🇦🇷",
    "ganador": "MOLSUCO 🇦🇷",
    "votos": "1–0"
+  },
+  "1578881420351373406": {
+   "id": "1578881420351373406",
+   "sv": "#LaCrew ||🎤ACADEMIA DE RAP 🎤",
+   "g": "765045834647339038",
+   "canal": "1309238412976590908",
+   "pub": 1796505064810,
+   "a": "LORD 🇨🇴",
+   "b": "BLACK DMON 🇪🇨",
+   "ganador": "BLACK DMON 🇪🇨",
+   "votos": "1–0"
+  },
+  "1578883556099489823": {
+   "id": "1578883556099489823",
+   "sv": "#LaCrew ||🎤ACADEMIA DE RAP 🎤",
+   "g": "765045834647339038",
+   "canal": "1309238412976590908",
+   "pub": 1796505574012,
+   "a": "MARTYENEZZ 🇺🇾",
+   "b": "CORVO 🇧🇴",
+   "ganador": "CORVO 🇧🇴",
+   "votos": "1–0"
   }
  },
  "llaves": {
-  "1571268832151076938": {
-   "id": "1571268832151076938",
-   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
-   "g": "1469009547971526659",
-   "canal": "1498009509036163173",
-   "pub": 1794690082348,
-   "ed": 1794697428678,
-   "texto": "`[ OCTAVOS ]`\n⌞WALKER 🇨🇴⌝ 🆚 ⌞MOLUSCO🇦🇷⌝\n⌞BLACK DEMON 🇪🇨⌝ 🆚 ⌞DREXX🇵🇪⌝\n⌞ECLIPSE 🇨🇱⌝ 🆚 ⌞MARTÍNEZ🇺🇾⌝\n⌞NEXUS 🇵🇪⌝ 🆚 ⌞DAN🇨🇴⌝\n⌞LSD 🇵🇪⌝ 🆚 ⌞INKU🇦🇷⌝\n⌞SILENCE 🇵🇪⌝ 🆚 ⌞KRISH🇪🇸⌝\n`[ CUARTOS ]`\n⌞WALKER 🇨🇴⌝ 🆚 ⌞B.DEMON🇪🇨⌝\n⌞NEXUS 🇵🇪⌝ 🆚 ⌞ECLIPSE 🇨🇱⌝\n⌞BTRECE 🇺🇾⌝ 🆚 ⌞LSD🇵🇪⌝\n⌞MAKMAH 🇻🇪⌝ 🆚 ⌞SILENCE 🇵🇪⌝\n⌞WaLkEr 🇨🇴⌝ 🆚 ⌞NeXuS🇵🇪⌝\n⌞LsD 🇵🇪⌝ 🆚 ⌞MaKmA🇻🇪⌝\n`[ FINAL ]`\n⌞MAKMA 🇻🇪⌝ 🆚 ⌞WALKER🇨🇴⌝",
-   "batallas": [
-    [
-     "OCTAVOS",
-     [
-      "WALKER 🇨🇴",
-      "MOLUSCO🇦🇷"
-     ],
-     "WALKER 🇨🇴",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "OCTAVOS",
-     [
-      "BLACK DEMON 🇪🇨",
-      "DREXX🇵🇪"
-     ],
-     null,
-     "no aparece nadie después",
-     []
-    ],
-    [
-     "OCTAVOS",
-     [
-      "ECLIPSE 🇨🇱",
-      "MARTÍNEZ🇺🇾"
-     ],
-     "ECLIPSE 🇨🇱",
-     "veredicto",
-     []
-    ],
-    [
-     "OCTAVOS",
-     [
-      "NEXUS 🇵🇪",
-      "DAN🇨🇴"
-     ],
-     "NEXUS 🇵🇪",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "OCTAVOS",
-     [
-      "LSD 🇵🇪",
-      "INKU🇦🇷"
-     ],
-     "LSD 🇵🇪",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "OCTAVOS",
-     [
-      "SILENCE 🇵🇪",
-      "KRISH🇪🇸"
-     ],
-     "SILENCE 🇵🇪",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "WALKER 🇨🇴",
-      "B.DEMON🇪🇨"
-     ],
-     "WALKER 🇨🇴",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "NEXUS 🇵🇪",
-      "ECLIPSE 🇨🇱"
-     ],
-     null,
-     "no aparece nadie después",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "BTRECE 🇺🇾",
-      "LSD🇵🇪"
-     ],
-     null,
-     "no aparece nadie después",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "MAKMAH 🇻🇪",
-      "SILENCE 🇵🇪"
-     ],
-     null,
-     "no aparece nadie después",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "WaLkEr 🇨🇴",
-      "NeXuS🇵🇪"
-     ],
-     "WaLkEr 🇨🇴",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "LsD 🇵🇪",
-      "MaKmA🇻🇪"
-     ],
-     "MaKmA🇻🇪",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "FINAL",
-     [
-      "MAKMA 🇻🇪",
-      "WALKER🇨🇴"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ]
-   ]
-  },
   "1571282397994156164": {
    "id": "1571282397994156164",
    "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",

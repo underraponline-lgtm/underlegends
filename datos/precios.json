@@ -2,30 +2,6 @@
  "_leeme": "El precio por cabeza: lo arma bot/precios.py en el ciclo (paso 2b4). Las reglas y los números viven en ese archivo.",
  "precios": [
   {
-   "id": 37,
-   "cabeza": "Oasis",
-   "monto": 5000,
-   "t": "2026-11-05T21:00:21Z",
-   "fin": "2026-11-09T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
-   "id": 38,
-   "cabeza": "Oasis",
-   "monto": 500,
-   "t": "2026-11-05T21:00:27Z",
-   "fin": "2026-11-09T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
-   "id": 39,
-   "cabeza": "Oasis",
-   "monto": 1000,
-   "t": "2026-11-05T21:00:28Z",
-   "fin": "2026-11-09T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
    "id": 40,
    "cabeza": "OG",
    "monto": 1000,

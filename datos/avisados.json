@@ -70005,5 +70005,144 @@
    ]
   ],
   "v": 2
+ },
+ "752": {
+  "antes": {
+   "Adriagner": [
+    44,
+    49,
+    false
+   ],
+   "Agus": [
+    20,
+    20,
+    false
+   ],
+   "Akuseru": [
+    109,
+    147,
+    false
+   ],
+   "Cronox": [
+    39,
+    43,
+    false
+   ],
+   "Keider": [
+    58,
+    68,
+    false
+   ],
+   "NC": [
+    274,
+    25,
+    true
+   ],
+   "Refran": [
+    147,
+    226,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Agus",
+    "NC",
+    "Agus"
+   ],
+   [
+    "Keider",
+    "Cronox",
+    "Keider"
+   ],
+   [
+    "Refran",
+    "Adriagner",
+    "Refran"
+   ],
+   [
+    "Akuseru",
+    "El J 🇨🇱",
+    "Akuseru"
+   ],
+   [
+    "Keider",
+    "Agus",
+    "Keider"
+   ],
+   [
+    "Refran",
+    "Akuseru",
+    "Refran"
+   ],
+   [
+    "Keider",
+    "Refran",
+    "Keider"
+   ]
+  ],
+  "ev_antes": {
+   "Adriagner": 29,
+   "Agus": 28,
+   "Akuseru": 11,
+   "Cronox": 41,
+   "Keider": 25,
+   "NC": 67,
+   "Refran": 4
+  },
+  "fecha": "05/12",
+  "noche": true,
+  "nombre": "ALIENS CUP",
+  "num": 752,
+  "participantes": 8,
+  "sello": {
+   "Keider": "dc91490dff7b:fc80e10c1b4e"
+  },
+  "sv": "FFA",
+  "t": "2026-12-05T21:24:46Z",
+  "tabla": [
+   [
+    "Keider",
+    "Campeón",
+    7500
+   ],
+   [
+    "Refran",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Agus",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Akuseru",
+    "Semifinal",
+    3500
+   ],
+   [
+    "NC",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Cronox",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Adriagner",
+    "Cuartos",
+    2000
+   ],
+   [
+    "El J 🇨🇱",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

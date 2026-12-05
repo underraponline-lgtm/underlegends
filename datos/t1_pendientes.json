@@ -1908,7 +1908,7 @@
   ["", "Nombre desconocido", "evento #724", "Zaphyro🇵🇪", "", "Resuelto", "Es alguien nuevo: alta con su cuenta 1132409337491488779 — nuevo: entró a la Lista con la cuenta con que se anotó (1132409337491488779)", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
   ["", "Nombre desconocido", "evento #731", "HAT", "Heat, Hatte 🇨🇱", "Pendiente", "", "", "", ""],
   ["", "Nombre desconocido", "evento #731", "XPIICIT", "Xplicit", "Resuelto", "Es Xplicit — alias de Xplicit: estaba en la llamada del evento con un nombre parecido", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
-  ["", "Nombre desconocido", "evento #731", "ZAFE", "Sanito", "Pendiente", "", "", "", ""],
+  ["", "Nombre desconocido", "evento #731", "ZAFE", "Sanito", "Resuelto", "el nombre ya resuelve", "el ciclo", "", ""],
   ["", "Nombre desconocido", "evento #701", "EL MOTOR V8", "", "Pendiente", "", "", "", ""],
   ["", "Nombre desconocido", "evento #701", "LIL GOSU", "Gosu Z", "Resuelto", "Es Gosu Z — alias de Gosu Z: la misma cuenta de Discord", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
   ["", "Nombre desconocido", "evento #701", "MOTOR V8", "", "Resuelto", "Ya no hace falta — ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien", "el ciclo (cierre)", "", ""],
@@ -2025,6 +2025,8 @@
   ["", "Nombre desconocido", "evento #751", "Kmbra 🇪🇸", "Umbral, Sombra", "Resuelto", "Es URKO — alias de URKO: se anotó así en inscripciones", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
   ["", "Nombre desconocido", "evento #751", "ZASKO 🇪🇸", "Zaiko", "Pendiente", "", "", "", ""],
   ["", "alta", "bot /card", "Cash(fusilador de maracuchos) = 1272024774499106817", "sv FVS · lo buscó otra persona con /card", "Resuelto", "Ya está resuelto — no usó /card: lo buscó otra persona, y no jugó en la T1 (ni su nombre ni con lo que se anotó está en ningún resultado). Si se anota sola, entra como cualquiera", "el ciclo (R3)", "", ""],
-  ["", "alta", "bot /card", "👤 | Natsuki = 1508616385125814442", "sv DRA · es alias de Catarsis", "Pendiente", "", "", "", ""]
+  ["", "alta", "bot /card", "👤 | Natsuki = 1508616385125814442", "sv DRA · es alias de Catarsis", "Pendiente", "", "", "", ""],
+  ["", "Evento dudoso", "llaves de Discord", "__ DESGRACIAS EN TOKYO VOL 35 1vs1 __ · FFA · 24/11", "es casi la misma llave que la #690 (misma final o las mismas batallas, FFA): parece la misma cargada dos veces. Si es otro evento, «Sí cuenta». NO se sumó nada. · https://discord.com/channels/1468472442925092958/1487207377601040516/1574890799378735117", "Pendiente", "", "", "", ""],
+  ["", "Nombre desconocido", "evento #752", "El J 🇨🇱", "", "Resuelto", "Es alguien nuevo: alta con su cuenta 861726949466308628 — nuevo: entró a la Lista con la cuenta con que se anotó (861726949466308628)", "el ciclo (su cuenta de Discord) (Discord)", "", ""]
  ]
 }

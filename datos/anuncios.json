@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-05T20:56:21+00:00",
+ "cuando": "2026-12-05T21:25:46+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -2034,30 +2034,6 @@
    "rango": "",
    "modalidad": "",
    "horario": "🇦🇷🇧🇷 — 8:40 p.m.",
-   "fecha": "",
-   "premios": "",
-   "staff": {},
-   "autor": "ajoel",
-   "staff_cuentas": {},
-   "categoria_id": "1076324234588082206"
-  },
-  {
-   "nombre": "BDM GOLD MEXICO",
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "msg_id": "1520485503282184295",
-   "cuando": "2026-06-27T17:46:33",
-   "canal_id": "850777668386291712",
-   "guild_id": "838593179187544064",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "3f20c1c4a774043d",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "🇦🇷🇧🇷 — 3:00 p.m.",
    "fecha": "",
    "premios": "",
    "staff": {},
@@ -9678,6 +9654,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "FRZ",
+   "canal": "➣「📩」anuncios",
+   "tit": "🚨 🚨 ES HOY 🚨 🚨",
+   "tx": "🇨🇱 Hoy sábado 5 de diciembre tendremos la Final Nacional de Chile donde se definirá quién representara la bandera chilena en la internacional. ⏳ | Horario del evento por paises: 🇦🇷🇨🇱🇧🇷 — 8:30 p.m. 🇻🇪🇩🇴🇵🇷 — 7:30 p.m. 🇨🇴🇪🇨",
+   "cuando": "2026-12-05T21:00:07",
+   "msg_id": "1578878665289109535",
+   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1578878665289109535"
+  },
+  {
    "servidor": "DDS",
    "canal": "🚨〕ANUNCIOS",
    "tit": "Proximamente mas informacion",
@@ -9793,15 +9778,6 @@
    "cuando": "2026-12-02T18:00:36",
    "msg_id": "1577746321513783467",
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1577746321513783467"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "tit": "RED BULL BATALLA 2026",
-   "tx": "🚨 RECORDATORIO, ARRANCAMOS ESTE MES 🚨 📆 Esta temporada de Red Bull abrirá con la Final Nacional de Chile el 5 de diciembre. 📍 Calendario completo: 5 de Diciembre | 🇨🇱 Final Nacional Chile 6 de Diciembre | 🇲🇽 Final Nacion",
-   "cuando": "2026-12-02T09:15:46",
-   "msg_id": "1577614243669479526",
-   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1577614243669479526"
   },
   {
    "servidor": "WOF",
@@ -9949,6 +9925,51 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "Adriagner🇳🇮",
+   "quien": "adriagner",
+   "discord_id": "1316490165836972104",
+   "msg_id": "1578879276172837067",
+   "cuando": "2026-12-05T21:02:33"
+  },
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "Dominick 🇵🇪",
+   "quien": "dominick_fnf777",
+   "discord_id": "1439048698142134436",
+   "msg_id": "1578879190344794125",
+   "cuando": "2026-12-05T21:02:13"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "DarnBless 🇨🇴",
+   "quien": "juanclaudio0959",
+   "discord_id": "1508771760709963930",
+   "msg_id": "1578878541599342593",
+   "cuando": "2026-12-05T20:59:38"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Paria🇦🇷",
+   "quien": "elconocimientoeslibertad",
+   "discord_id": "1286348537499488299",
+   "msg_id": "1578878192922534053",
+   "cuando": "2026-12-05T20:58:15"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Dios 🇲🇽",
+   "quien": "dan666._",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1578877777870979095",
+   "cuando": "2026-12-05T20:56:36"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45903,51 +45924,6 @@
    "discord_id": "1493416945037611140",
    "msg_id": "1565848141746675853",
    "cuando": "2026-10-30T22:01:29"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "4b🇨🇴",
-   "quien": "bruhsirxd",
-   "discord_id": "1468801860499411221",
-   "msg_id": "1565846094062293013",
-   "cuando": "2026-10-30T21:53:20"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "yo mc 🇨🇱",
-   "quien": "cronoxzito",
-   "discord_id": "1487658663148785734",
-   "msg_id": "1565845241783787754",
-   "cuando": "2026-10-30T21:49:57"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Sultán 🇧🇴",
-   "quien": "svlt4n.",
-   "discord_id": "1560477107598008355",
-   "msg_id": "1565844081505214648",
-   "cuando": "2026-10-30T21:45:21"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "71🇺🇸",
-   "quien": "provenzaaznevorp",
-   "discord_id": "711076230857752627",
-   "msg_id": "1565843753728745674",
-   "cuando": "2026-10-30T21:44:02"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Lambroggini 🇦🇷",
-   "quien": "lambroggini",
-   "discord_id": "285881921744142339",
-   "msg_id": "1565843092651642992",
-   "cuando": "2026-10-30T21:41:25"
   }
  ]
 }

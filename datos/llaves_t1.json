@@ -71724,7 +71724,7 @@
        "LitKunai"
       ],
       "Erian, Bloody",
-      "triple (3 bandas, pasan 2); también pasa: Bloody 🇨🇴; Revivido: erian 🇩🇴"
+      "triple (3 bandas, pasan 2); también pasa: Bloody 🇨🇴; Revivido: erian 🇬🇬"
      ],
      [
       [
@@ -72326,7 +72326,7 @@
      [
       [
        "Makmah, Leiter",
-       "ZAFE, Geoka"
+       "Sanito, Geoka"
       ],
       "Makmah, Leiter",
       "Drafteado: ZAFE"
@@ -72362,10 +72362,10 @@
      ],
      [
       [
-       "Makmah, Leiter, ZAFE",
+       "Makmah, Leiter, Sanito",
        "HAT, Xplicit, Assuan"
       ],
-      "Makmah, Leiter, ZAFE",
+      "Makmah, Leiter, Sanito",
       "Drafteado: HAT"
      ]
     ],
@@ -72376,7 +72376,7 @@
      [
       [
        "Tony, DarnBless, THO, Colesito",
-       "Makmah, Leiter, ZAFE, HAT"
+       "Makmah, Leiter, Sanito, HAT"
       ],
       "Tony, DarnBless, THO, Colesito",
       ""
@@ -72403,7 +72403,7 @@
     3625
    ],
    [
-    "ZAFE",
+    "Sanito",
     "Subcampeón",
     3125
    ],
@@ -76002,6 +76002,137 @@
   ],
   "ver": {
    "min": 67,
+   "v": 1
+  }
+ },
+ "752": {
+  "dia": "2026-12-05",
+  "escala": "8-15",
+  "fecha": "05/12",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1578872849173717175"
+  ],
+  "n": 752,
+  "nombre": "ALIENS CUP",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Agus",
+       "NC"
+      ],
+      "Agus",
+      ""
+     ],
+     [
+      [
+       "Keider",
+       "Cronox"
+      ],
+      "Keider",
+      ""
+     ],
+     [
+      [
+       "Refran",
+       "Adriagner"
+      ],
+      "Refran",
+      ""
+     ],
+     [
+      [
+       "Akuseru",
+       "El J 🇨🇱"
+      ],
+      "Akuseru",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Keider",
+       "Agus"
+      ],
+      "Keider",
+      ""
+     ],
+     [
+      [
+       "Refran",
+       "Akuseru"
+      ],
+      "Refran",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Keider",
+       "Refran"
+      ],
+      "Keider",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "Keider",
+    "Campeón",
+    7500
+   ],
+   [
+    "Refran",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Agus",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Akuseru",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Adriagner",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Cronox",
+    "Cuartos",
+    2000
+   ],
+   [
+    "El J 🇨🇱",
+    "Cuartos",
+    2000
+   ],
+   [
+    "NC",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 42,
    "v": 1
   }
  }

@@ -16896,6 +16896,13 @@
      0,
      0
     ],
+    "Sanito": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "Sankabel": [
      1,
      0,
@@ -17131,13 +17138,6 @@
      1,
      2,
      2,
-     0,
-     0
-    ],
-    "ZAFE": [
-     1,
-     0,
-     0,
      0,
      0
     ],
@@ -17413,6 +17413,7 @@
     "Ryuk": 300,
     "SOUTHSIDEFLAVA🇦🇪": 300,
     "SULTAN": 300,
+    "Sanito": 300,
     "Sankabel": 300,
     "Saz": 300,
     "Selek": 300,
@@ -17438,7 +17439,6 @@
     "Xervoe": 3700,
     "Xplicit": 300,
     "Yeyox": 300,
-    "ZAFE": 300,
     "Zignos": 300,
     "araya": 300,
     "compare": 300,
@@ -18143,6 +18143,12 @@
       "URBF"
      ]
     },
+    "Sanito": {
+     "d": [],
+     "s": [
+      "CH"
+     ]
+    },
     "Shadow": {
      "d": [
       0,
@@ -18610,7 +18616,7 @@
      0
     ],
     "CHAVETO 🇩🇴": [
-     "Eber",
+     "Sanito",
      "escena",
      null,
      0
@@ -18757,7 +18763,7 @@
      0
     ],
     "DIANA 🇦🇷": [
-     "Eber",
+     "Sanito",
      "escena",
      null,
      0
@@ -19024,7 +19030,7 @@
      0
     ],
     "Flow real": [
-     "Eber",
+     "Sanito",
      "escena",
      null,
      0
@@ -19115,7 +19121,7 @@
      1
     ],
     "HAT": [
-     "Eber",
+     "Sanito",
      "escena",
      null,
      0
@@ -19367,7 +19373,7 @@
      0
     ],
     "Kronos": [
-     "Eber",
+     "Sanito",
      "escena",
      null,
      0
@@ -19454,7 +19460,7 @@
      0
     ],
     "Leiter": [
-     "Eber",
+     "Sanito",
      "escena",
      null,
      0
@@ -20182,7 +20188,7 @@
      0
     ],
     "Sanito": [
-     "CNC",
+     "Eber",
      "escena",
      null,
      0
@@ -20500,7 +20506,7 @@
      0
     ],
     "WAYO": [
-     "Eber",
+     "Sanito",
      "escena",
      null,
      0
@@ -20581,12 +20587,6 @@
     ],
     "Yor": [
      "Luzzano",
-     "escena",
-     null,
-     0
-    ],
-    "ZAFE": [
-     "Eber",
      "escena",
      null,
      0
@@ -20956,6 +20956,13 @@
      0,
      0
     ],
+    "Adriagner": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
     "Agente sombra": [
      0,
      1,
@@ -20964,6 +20971,13 @@
      0
     ],
     "Agus": [
+     0,
+     2,
+     0,
+     0,
+     0
+    ],
+    "Akuseru": [
      0,
      1,
      0,
@@ -21028,7 +21042,7 @@
     ],
     "Cronox": [
      1,
-     1,
+     2,
      0,
      0,
      0
@@ -21085,6 +21099,13 @@
     "EIDP": [
      1,
      2,
+     0,
+     0,
+     0
+    ],
+    "El J 🇨🇱": [
+     0,
+     1,
      0,
      0,
      0
@@ -21175,8 +21196,8 @@
     ],
     "Keider": [
      1,
+     2,
      1,
-     0,
      0,
      0
     ],
@@ -21320,6 +21341,13 @@
      0,
      0
     ],
+    "NC": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
     "NXUZ": [
      2,
      2,
@@ -21420,8 +21448,8 @@
     ],
     "Refran": [
      0,
+     2,
      1,
-     0,
      0,
      0
     ],
@@ -21582,7 +21610,7 @@
     "Jaber": 300,
     "Julda": 300,
     "KSAI 🇪🇸": 300,
-    "Keider": 900,
+    "Keider": 1900,
     "Keozz": 1300,
     "Konan": 300,
     "LEOZ": 300,
@@ -21602,6 +21630,7 @@
     "PAPA DE TOALLIN": 300,
     "Paria": 300,
     "Provenza": 300,
+    "Refran": 1000,
     "Saiko": 600,
     "Sanito": 300,
     "Sankabel": 300,
@@ -21800,7 +21829,7 @@
   "KairoX": 300,
   "Kaizz": 300,
   "Karumailafmasha🇹🇼": 300,
-  "Keider": 4200,
+  "Keider": 5200,
   "Keozz": 1300,
   "Keplatoo🇪🇸": 600,
   "Kminant": 300,
@@ -21935,6 +21964,7 @@
   "Ram": 300,
   "Raxo": 300,
   "Rayo": 300,
+  "Refran": 1000,
   "Respawm🇭🇳": 300,
   "Respawn": 1300,
   "Respetadorde mujeres 🇨🇽": 300,
@@ -21956,7 +21986,7 @@
   "Sadik": 2600,
   "Saiko": 900,
   "Sami": 300,
-  "Sanito": 300,
+  "Sanito": 600,
   "Sankabel": 600,
   "Santi": 1300,
   "Santo Trinidad 🇨🇴": 300,
@@ -22017,7 +22047,6 @@
   "YUNQUE 🇻🇪": 300,
   "Yeyox": 900,
   "Yor": 600,
-  "ZAFE": 300,
   "Zaik": 600,
   "Zaza": 300,
   "Zekha": 1000,

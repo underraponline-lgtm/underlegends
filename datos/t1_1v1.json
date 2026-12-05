@@ -1213,6 +1213,9 @@
   [690, "24/11", "FFA", "semifinales", "JOSHU", "Over", "JOSHU", "Over"],
   [690, "24/11", "FFA", "semifinales", "Snow", "yinn", "Snow", "yinn"],
   [690, "24/11", "FFA", "final", "Snow", "JOSHU", "Snow", "JOSHU"],
+  [482, "17/10", "ACAD", "semifinales", "Emilio Alva", "Jupiter", "Emilio Alva", "Jupiter"],
+  [482, "17/10", "ACAD", "semifinales", "Panchok", "Erian", "Panchok", "Erian"],
+  [482, "17/10", "ACAD", "final", "Panchok", "Emilio Alva", "Panchok", "Emilio Alva"],
   [363, "22/09", "SR", "cuartos", "Six", "MCO", "Six", "MCO"],
   [363, "22/09", "SR", "cuartos", "Polosport", "Juanpa", "Polosport", "Juanpa"],
   [363, "22/09", "SR", "cuartos", "Luzzano", "MAXIMILIANO CALVO", "Luzzano", "MAXIMILIANO CALVO"],
@@ -1394,9 +1397,6 @@
   [579, "17/10", "DDS", "semifinales", "Sadik", "AbrahamH", "Sadik", "AbrahamH"],
   [579, "17/10", "DDS", "semifinales", "Chase", "CrisZJ", "Chase", "CrisZJ"],
   [579, "17/10", "DDS", "final", "Sadik", "Chase", "Sadik", "Chase"],
-  [482, "17/10", "ACAD", "semifinales", "Emilio Alva", "Jupiter", "Emilio Alva", "Jupiter"],
-  [482, "17/10", "ACAD", "semifinales", "Panchok", "Erian", "Panchok", "Erian"],
-  [482, "17/10", "ACAD", "final", "Panchok", "Emilio Alva", "Panchok", "Emilio Alva"],
   [606, "20/10", "DDS", "cuartos", "NXUZ", "MaYeuTyK", "NXUZ", "MaYeuTyK"],
   [606, "20/10", "DDS", "cuartos", "Vilca", "alejozz", "Vilca", "alejozz"],
   [606, "20/10", "DDS", "cuartos", "Benji 🇵🇪", "Adriagner", "Benji 🇵🇪", "Adriagner"],
@@ -1983,6 +1983,13 @@
   [750, "04/12", "FVS", "cuartos", "Molusco", "AGUSTÍN51K", "Molusco", "AGUSTÍN51K"],
   [750, "04/12", "FVS", "semifinales", "Thaniel", "Saiko", "Thaniel", "Saiko"],
   [750, "04/12", "FVS", "semifinales", "Molusco", "Geoka", "Molusco", "Geoka"],
-  [750, "04/12", "FVS", "final", "Molusco", "Thaniel", "Molusco", "Thaniel"]
+  [750, "04/12", "FVS", "final", "Molusco", "Thaniel", "Molusco", "Thaniel"],
+  [752, "05/12", "FFA", "cuartos", "Agus", "NC", "Agus", "NC"],
+  [752, "05/12", "FFA", "cuartos", "Keider", "Cronox", "Keider", "Cronox"],
+  [752, "05/12", "FFA", "cuartos", "Refran", "Adriagner", "Refran", "Adriagner"],
+  [752, "05/12", "FFA", "cuartos", "Akuseru", "El J 🇨🇱", "Akuseru", "El J 🇨🇱"],
+  [752, "05/12", "FFA", "semifinales", "Keider", "Agus", "Keider", "Agus"],
+  [752, "05/12", "FFA", "semifinales", "Refran", "Akuseru", "Refran", "Akuseru"],
+  [752, "05/12", "FFA", "final", "Keider", "Refran", "Keider", "Refran"]
  ]
 }

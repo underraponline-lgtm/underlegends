@@ -1218,6 +1218,18 @@
    "vence": "2026-11-14T21:37:35+00:00",
    "vencido": true
   },
+  "El J": {
+   "chat": "2026-12-05",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-05T20:37:01+00:00",
+   "did": "",
+   "evento": "ALIENS CUP",
+   "n": 752,
+   "sv": "FFA",
+   "vence": "2026-12-12T20:37:01+00:00",
+   "vencido": false
+  },
   "El Parche": {
    "con": null,
    "cumplido": "",
@@ -1354,7 +1366,7 @@
    "n": 724,
    "sv": "WOF",
    "vence": "2026-12-05T21:06:10+00:00",
-   "vencido": false
+   "vencido": true
   },
   "FanDAbel": {
    "avisado": "2026-10-25",
@@ -4394,18 +4406,6 @@
    "vence": "2026-11-01T00:48:12+00:00",
    "vencido": true
   },
-  "ZAFE": {
-   "avisado": "2026-12-01",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-29T23:23:44+00:00",
-   "did": "",
-   "evento": "CELEBRITY DEATH MATCH Vol. V",
-   "n": 731,
-   "sv": "CH",
-   "vence": "2026-12-06T23:23:44+00:00",
-   "vencido": false
-  },
   "ZAFK": {
    "avisado": "2026-10-26",
    "con": null,
@@ -4463,7 +4463,7 @@
    "n": 724,
    "sv": "WOF",
    "vence": "2026-12-05T21:06:10+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Zaza B": {
    "avisado": "2026-10-26",

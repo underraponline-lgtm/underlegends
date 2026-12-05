@@ -491,6 +491,15 @@
 "temporada"
 ]
 },
+"keider": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "lordviruzz": {
 "rg": "D",
 "c": [
@@ -536,15 +545,6 @@
 "c": []
 },
 "xubaru": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"keider": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -955,6 +955,15 @@
 "rg": "",
 "c": []
 },
+"akuseru": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "abrahamh": {
 "rg": "",
 "c": [
@@ -1078,15 +1087,6 @@
 "zetryko": {
 "rg": "",
 "c": [
-"pais",
-"servidor",
-"temporada"
-]
-},
-"akuseru": {
-"rg": "E",
-"c": [
-"competitivo",
 "pais",
 "servidor",
 "temporada"
@@ -1380,6 +1380,13 @@
 "rg": "",
 "c": [
 "servidor"
+]
+},
+"refran": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
 ]
 },
 "zeta": {
@@ -1908,13 +1915,6 @@
 "enek": {
 "rg": "",
 "c": []
-},
-"refran": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
 },
 "natsuki": {
 "rg": "",
@@ -7430,153 +7430,6 @@
 }
 },
 "noches": {
-"2026-11-21": {
-"tipo": "resnoche",
-"t": "2026-11-22T08:00:00Z",
-"dia": "2026-11-21",
-"eventos": 7,
-"part": 117,
-"campeones": [
-{
-"ev": "DESGRACIAS EN TOKYO VOL 32 1v1",
-"sv": "FFA",
-"ll": 667,
-"quien": [
-[
-"Abyssus",
-"abyssus"
-]
-]
-},
-{
-"ev": "RED BULL REGIONAL",
-"sv": "FDS",
-"ll": 668,
-"quien": [
-[
-"Majiztral",
-"majiztral"
-]
-]
-},
-{
-"ev": "CELEBRITY DEATH MATCH Vol. IV",
-"sv": "CH",
-"ll": 674,
-"quien": [
-[
-"MCO",
-"mco"
-]
-]
-},
-{
-"ev": "BOOM BAP STYLE",
-"sv": "DDS",
-"ll": 671,
-"quien": [
-[
-"MCO",
-"mco"
-]
-]
-},
-{
-"ev": "(sin titulo)",
-"sv": "LKR",
-"ll": 672,
-"quien": [
-[
-"Mosquitrap 🦟",
-"mosquitrap"
-]
-]
-},
-{
-"ev": "DESGRACIAS EN TOKYO VOL 33 PANDILLAS",
-"sv": "FFA",
-"ll": 675,
-"quien": [
-[
-"MCO",
-"mco"
-],
-[
-"PRAISERIZA",
-"praiseriza"
-],
-[
-"Cronox",
-"cronox"
-],
-[
-"Deuxs",
-"deuxs"
-]
-]
-},
-{
-"ev": "GRISELDA STYLE",
-"sv": "DDS",
-"ll": 673,
-"quien": [
-[
-"MCO",
-"mco"
-]
-]
-}
-],
-"suman": [
-{
-"n": "MCO",
-"k": "mco",
-"pts": 31250,
-"ev": 5
-},
-{
-"n": "Mito",
-"k": "mito",
-"pts": 14000,
-"ev": 4
-},
-{
-"n": "Abyssus",
-"k": "abyssus",
-"pts": 10000,
-"ev": 1
-}
-],
-"suben": [
-{
-"n": "Fecha",
-"k": "",
-"de": 710,
-"a": 373
-},
-{
-"n": "TheOg",
-"k": "",
-"de": 752,
-"a": 429
-},
-{
-"n": "Agente sombra",
-"k": "",
-"de": 367,
-"a": 145
-}
-],
-"sorpresas": [
-{
-"n": "Deuxs",
-"k": "deuxs",
-"que": "primer",
-"ev": "DESGRACIAS EN TOKYO VOL 33 PANDILLAS",
-"desde": 90
-}
-]
-},
 "2026-11-22": {
 "tipo": "resnoche",
 "t": "2026-11-23T08:00:00Z",
@@ -8761,6 +8614,67 @@
 "desde": 82
 }
 ]
+},
+"2026-12-05": {
+"tipo": "resnoche",
+"t": "2026-12-06T08:00:00Z",
+"dia": "2026-12-05",
+"eventos": 1,
+"part": 8,
+"campeones": [
+{
+"ev": "ALIENS CUP",
+"sv": "FFA",
+"ll": 752,
+"quien": [
+[
+"Keider",
+"keider"
+]
+]
+}
+],
+"suman": [
+{
+"n": "Keider",
+"k": "keider",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "Refran",
+"k": "refran",
+"pts": 5000,
+"ev": 1
+},
+{
+"n": "Agus",
+"k": "agus",
+"pts": 3500,
+"ev": 1
+}
+],
+"suben": [
+{
+"n": "Akuseru",
+"k": "akuseru",
+"de": 109,
+"a": 98
+},
+{
+"n": "Refran",
+"k": "refran",
+"de": 147,
+"a": 137
+},
+{
+"n": "Keider",
+"k": "keider",
+"de": 58,
+"a": 53
+}
+],
+"sorpresas": []
 }
 },
 "extra": {
@@ -8844,7 +8758,7 @@
 "carlosss": 2,
 "liberia": 0,
 "colesito": 4,
-"agus": 1,
+"agus": 0,
 "mrstillballin": 5,
 "mco": 3,
 "provenza": 1,
@@ -8896,7 +8810,7 @@
 "last": 0,
 "masino": 2,
 "teito": 0,
-"keider": 2,
+"keider": 3,
 "andres": 0,
 "leonart": 0,
 "lvel": 0,
@@ -9064,7 +8978,8 @@
 "fin": 1,
 "compare": 0,
 "matmc": 0,
-"thaniel": 1
+"thaniel": 1,
+"refran": 2
 },
 "sem": {
 "id": "2026-11-30",
