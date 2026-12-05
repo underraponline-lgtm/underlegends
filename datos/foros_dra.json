@@ -130,7 +130,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "a72d0661700d349c",
+ "info_h": "7742b00f9b1de990",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -446,13 +446,13 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "60eec126f98a004b",
+   "firma": "b1a277c756c9de73",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-3a17d9ac93.png",
    "img_h": "3a17d9ac93",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-12-05T21:36:23Z",
+   "t": "2026-12-05T22:34:54Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -525,13 +525,13 @@
    "titulo": "[SGR] Salgado Records"
   },
   "SR": {
-   "firma": "75dc14605d439784",
+   "firma": "608ac49fab3ef2dc",
    "hilo": "1576365397785968668",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/sr-65867621b7.png",
    "img_h": "65867621b7",
    "mas": [],
    "msg": "1576365397785968668",
-   "t": "2026-12-01T23:34:34Z",
+   "t": "2026-12-05T22:34:57Z",
    "tags": [
     "1501024637276917831",
     "1576364121161732117"
@@ -539,13 +539,13 @@
    "titulo": "[SNK] Snake Rap"
   },
   "UFLUC": {
-   "firma": "4b9c4440fc90907e",
+   "firma": "738a8911dba63e64",
    "hilo": "1576365712090472458",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ufluc-73cb968477.png",
    "img_h": "73cb968477",
    "mas": [],
    "msg": "1576365712090472458",
-   "t": "2026-12-04T06:02:12Z",
+   "t": "2026-12-05T22:34:59Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -592,5 +592,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-05T21:36:24Z"
+ "t": "2026-12-05T22:35:00Z"
 }

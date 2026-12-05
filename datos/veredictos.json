@@ -13287,90 +13287,64 @@
    "b": "PLAYER 🇻🇪",
    "ganador": "FRENÉTICO 🇨🇺",
    "votos": "1–0"
+  },
+  "1578892242851074069": {
+   "id": "1578892242851074069",
+   "sv": "#LaCrew ||🎤ACADEMIA DE RAP 🎤",
+   "g": "765045834647339038",
+   "canal": "1309238412976590908",
+   "pub": 1796507645095,
+   "a": "MCO 🇦🇷",
+   "b": "DARNBLESS 🇨🇴",
+   "ganador": "MCO 🇦🇷",
+   "votos": "1–0"
+  },
+  "1578894550791888997": {
+   "id": "1578894550791888997",
+   "sv": "#LaCrew ||🎤ACADEMIA DE RAP 🎤",
+   "g": "765045834647339038",
+   "canal": "1309238412976590908",
+   "pub": 1796508195351,
+   "a": "DANCOLL 🇻🇪",
+   "b": "ADRIAGNER 🇳🇮",
+   "ganador": "DANCOLL 🇻🇪",
+   "votos": "1–0"
+  },
+  "1578896625907269734": {
+   "id": "1578896625907269734",
+   "sv": "#LaCrew ||🎤ACADEMIA DE RAP 🎤",
+   "g": "765045834647339038",
+   "canal": "1309238412976590908",
+   "pub": 1796508690097,
+   "a": "MCO 🇦🇷",
+   "b": "DOMINICK 🇵🇪",
+   "ganador": "MCO 🇦🇷",
+   "votos": "1–0"
+  },
+  "1578897135259361412": {
+   "id": "1578897135259361412",
+   "sv": "ＳＮＡＫＥ 🐍 ＲＡＰ",
+   "g": "492346406976356374",
+   "canal": "863208026508623883",
+   "pub": 1796508811536,
+   "a": "COLESITO",
+   "b": "BAU",
+   "ganador": "COLESITO",
+   "votos": "1–0"
+  },
+  "1578899742098854091": {
+   "id": "1578899742098854091",
+   "sv": "#LaCrew ||🎤ACADEMIA DE RAP 🎤",
+   "g": "765045834647339038",
+   "canal": "1309238412976590908",
+   "pub": 1796509433055,
+   "a": "DANCOLL 🇻🇪",
+   "b": "TOKIO 🇦🇷",
+   "ganador": "DANCOLL 🇻🇪",
+   "votos": "1–0"
   }
  },
  "llaves": {
-  "1571282397994156164": {
-   "id": "1571282397994156164",
-   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
-   "g": "1469009547971526659",
-   "canal": "1498009509036163173",
-   "pub": 1794693316697,
-   "ed": 1794697428678,
-   "texto": "`[ CUARTOS ]`\n⌞WALKER 🇨🇴⌝ 🆚 ⌞B.DEMON🇪🇨⌝\n⌞NEXUS 🇵🇪⌝ 🆚 ⌞ECLIPSE 🇨🇱⌝\n⌞BTRECE 🇺🇾⌝ 🆚 ⌞LSD🇵🇪⌝\n⌞MAKMAH 🇻🇪⌝ 🆚 ⌞SILENCE 🇵🇪⌝\n⌞WaLkEr 🇨🇴⌝ 🆚 ⌞NeXuS🇵🇪⌝\n⌞LsD 🇵🇪⌝ 🆚 ⌞MaKmA🇻🇪⌝\n`[ FINAL ]`\n⌞MAKMA 🇻🇪⌝ 🆚 ⌞WALKER🇨🇴⌝",
-   "batallas": [
-    [
-     "CUARTOS",
-     [
-      "WALKER 🇨🇴",
-      "B.DEMON🇪🇨"
-     ],
-     "WALKER 🇨🇴",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "NEXUS 🇵🇪",
-      "ECLIPSE 🇨🇱"
-     ],
-     null,
-     "no aparece nadie después",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "BTRECE 🇺🇾",
-      "LSD🇵🇪"
-     ],
-     null,
-     "no aparece nadie después",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "MAKMAH 🇻🇪",
-      "SILENCE 🇵🇪"
-     ],
-     null,
-     "no aparece nadie después",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "WaLkEr 🇨🇴",
-      "NeXuS🇵🇪"
-     ],
-     "WaLkEr 🇨🇴",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "LsD 🇵🇪",
-      "MaKmA🇻🇪"
-     ],
-     "MaKmA🇻🇪",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "FINAL",
-     [
-      "MAKMA 🇻🇪",
-      "WALKER🇨🇴"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ]
-   ]
-  },
   "1571334149602541679": {
    "id": "1571334149602541679",
    "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
@@ -15770,6 +15744,47 @@
      [
       "EZE 🇦🇷 + ABYSSUS 🇵🇦 + ZA 🇦🇷 + YINN 🇪🇸",
       "GUS <a:URUGUAY:13402576145793679"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ]
+   ]
+  },
+  "1578896829259710595": {
+   "id": "1578896829259710595",
+   "sv": "ＳＮＡＫＥ 🐍 ＲＡＰ",
+   "g": "492346406976356374",
+   "canal": "863208026508623883",
+   "pub": 1796508738580,
+   "ed": 1796509278340,
+   "texto": "`[ CUARTOS ]`\n⌞BAU⌝ 🆚 ⌞COLESITO⌝\n⌞COLESITO⌝ 🆚 ⌞BAU⌝\n⌞MCO⌝ 🆚 ⌞FAZER⌝",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "BAU",
+      "COLESITO"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "COLESITO",
+      "BAU"
+     ],
+     "COLESITO",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "MCO",
+      "FAZER"
      ],
      null,
      "última ronda y no dice campeón",
