@@ -1420,7 +1420,7 @@
   "OEP": {
    "competitivo": "aa1be652675a:a8cac9f8e10a",
    "pais": "b25cbe4f2171:0692d60fefa4",
-   "servidor": "f5fd4deadb14:d5821bf6a6ae:1e792d",
+   "servidor": "f5fd4deadb14:d5821bf6a6ae:27842c",
    "temporada": "5132e209a052:fc80e10c1b4e"
   },
   "OG": {
@@ -1688,7 +1688,7 @@
   "SONIC_DORADITO": {
    "competitivo": "e562fd5329a8:a8cac9f8e10a",
    "pais": "dcbdb43f3a01:0692d60fefa4",
-   "servidor": "832676a4cfcd:d5821bf6a6ae:24d71d",
+   "servidor": "832676a4cfcd:d5821bf6a6ae:e6dc77",
    "temporada": "06573175828b:fc80e10c1b4e"
   },
   "SPD": {
@@ -2292,5 +2292,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-05T04:10:56+00:00"
+ "cuando": "2026-12-05T05:11:19+00:00"
 }
