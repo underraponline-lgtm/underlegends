@@ -75512,7 +75512,7 @@
        "Dios"
       ],
       "Molusco",
-      "Walk-in 1: MOLUSCO"
+      "Walk-in 1: Molusco 🇦🇷"
      ],
      [
       [
@@ -75524,11 +75524,11 @@
      ],
      [
       [
-       "Carlos",
-       "Mknoli🇨🇱"
+       "Mknoli",
+       "Carlos"
       ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
+      "Mknoli",
+      "ganador: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -75602,6 +75602,11 @@
     "MCO",
     "Cuarto",
     3000
+   ],
+   [
+    "Carlos",
+    "Cuartos",
+    2000
    ],
    [
     "Dios",

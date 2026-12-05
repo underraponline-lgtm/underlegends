@@ -2591,6 +2591,18 @@
     "pod": 0,
     "pts": 3125,
     "racha": "0/0"
+   },
+   "FVS": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3300,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "Carlosmo": {
