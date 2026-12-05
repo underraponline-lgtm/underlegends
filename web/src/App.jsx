@@ -182,6 +182,9 @@ const VisorCarta = pag(() => import('./visor.jsx').then((m) => ({ default: m.Vis
 const Tienda = pag(() => import('./tienda2.jsx').then((m) => ({ default: m.Tienda })));
 // 🎁 Invita y gana (17/11/2026): tu link de referido, el track y quién te invitó. Ver invitar.jsx y referidos.js
 const Invitar = pag(() => import('./invitar.jsx').then((m) => ({ default: m.Invitar })));
+// 🗺️ «Plazas cerca de ti» (04/12/2026): sólo con `?prev=plazas` y fuera del menú, hasta que Dlx la vea. Ver plazas.jsx
+const Plazas = pag(() => import('./plazas.jsx').then((m) => ({ default: m.Plazas })));
+const prevPlazas = () => { try { return localStorage.getItem('lg:prev-plazas') === '1'; } catch (e) { return false; } };
 // 🎬 Reels (24/11/2026): los shorts de las batallas, a pantalla completa en el celular. Ver reels.jsx
 const Reels = pag(() => import('./reels.jsx').then((m) => ({ default: m.Reels })));
 // y su fila en el Inicio, «Reels de la semana» (reels_fila.jsx): aparte, para que el Inicio no baje la página entera
@@ -946,6 +949,7 @@ const lugar = sv ? 'sv/' + sv : pagina === 'crew' || pagina === 'pais' || (pagin
       : pagina === 'ranking' || pagina === 'duelos' ? 'Los rankings'
       : pagina === 'eventos' || pagina === 'avisos' ? 'Los eventos'
       : pagina === 'pase' ? 'Pase de rapero' : pagina === 'tienda' ? 'La tienda' : pagina === 'invitar' ? 'Invita y gana'
+      : pagina === 'plazas' && prevPlazas() ? 'Plazas cerca de ti'
       : pagina === 'reels' ? 'Videos'
       : pagina === 'publicaciones' ? 'Publicaciones' : pagina === 'guia' ? 'Cómo funciona'
       : pagina === 'cambios' ? 'Changelog'
@@ -1093,6 +1097,7 @@ const lugar = sv ? 'sv/' + sv : pagina === 'crew' || pagina === 'pais' || (pagin
         : pagina === 'llave' && partes[1] ? <Aislada reinicio={reVivo} key={'Llave' + partes.slice(1).join('/')} n="Llave" pagina><Suspense fallback={<Cargando />}><Llave liga={liga} vivoL={vivoL} n={partes.slice(1).join('/')} raiz={raiz} dc={yo.dc} /></Suspense></Aislada>
         : pagina === 'tienda' ? <Aislada reinicio={reinicio} key="Tienda" n="Tienda" pagina><Suspense fallback={<Cargando />}><Tienda liga={liga} dc={yo.dc} /></Suspense></Aislada>
         : pagina === 'invitar' ? <Aislada reinicio={reinicio} key="Invitar" n="Invitar" pagina><Suspense fallback={<Cargando />}><Invitar liga={liga} dc={yo.dc} /></Suspense></Aislada>
+        : pagina === 'plazas' && prevPlazas() ? <Aislada reinicio={reinicio} key="Plazas" n="Plazas" pagina><Suspense fallback={<Cargando />}><Plazas liga={liga} dc={yo.dc} /></Suspense></Aislada>
         : pagina === 'reels' ? <Aislada reinicio={reinicio} key="Reels" n="Reels" pagina><Suspense fallback={<Cargando />}><Reels liga={liga} inicio={partes[1] || ''} /></Suspense></Aislada>
         : pagina === 'pase' ? <Aislada reinicio={reinicio} key="Pase" n="Pase" pagina><Suspense fallback={<Cargando />}><Pase liga={liga} dc={yo.dc} /></Suspense></Aislada>
         : pagina === 'crew' && partes[1] && crewAj !== null ? <Aislada reinicio={reinicio} key={'CrewAj' + partes[1]} n="CrewAj" pagina><Suspense fallback={<Cargando />}><AjustesCrew liga={liga} id={crewId} sec={crewAj} /></Suspense></Aislada>

@@ -166,6 +166,9 @@ jobs:
           # 🎙️💎 los eventos grabados con el Premium (28/11/2026): quién oye qué (30 s, su batalla, Premium por rol y por el objeto,
           # vencido), el Range, el sello que vence, el contrato con el motor, el foro, olvidarme y la puerta de la página
           node bot/grabados_prueba.mjs
+          # 🗺️ «Plazas cerca de ti» (04/12/2026): el cupo sin Premium (round(n/4) entre 3 y 8), la rotación semanal, que lo
+          # bloqueado viaje sin nombre ni cuenta, el Premium con la regla de los grabados, la ruta y el proxy de la página
+          node bot/plazas_prueba.mjs
           # 🔁 los que vuelven (28/11/2026): la revancha y la crew sobre el objeto de verdad (sólo suena el inactivo, 2 por día,
           # una vez por semana a la misma persona, el hilo de la crew o de-regreso, apagado no hace nada) y el push semanal
           node bot/regreso_prueba.mjs

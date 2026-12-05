@@ -1,0 +1,137 @@
+/* 🗺️ «Plazas cerca de ti» (web/src/plazas.jsx, 04/12/2026). Prefijo `plc-`, buscado: no lo usa nadie más (`.pz` es de las pestañas del Inicio, y estilo.css lo esconde).
+   Estructura y no color: el escenario negro arriba con los países como fichas (la elegida en blanco), el MAPA en un panel
+   negro con trama de puntos (el mismo negro en Clara y en Noche), y al lado, sobre el fondo del tema, la agenda con el día
+   en bloque invertido y las plazas como fichas de piel. Verde para lo que se abre, gris con candado para lo que no.
+   Radios de 4 px, sin degradés de color. */
+.plc{--plc-negro:#0B0B0D;--plc-tierra:#1B1B1F;--plc-hay:#2B2B31;--plc-on:#4A4A52;--plc-borde:#3A3A40;--eo:cubic-bezier(.23,1,.32,1);
+  container-type:inline-size;container-name:plc}
+
+/* ── la portada ── */
+.plc-cab{display:grid;gap:22px;padding:22px 16px 18px}
+.plc-cab-tx{display:grid;justify-items:start;gap:10px;min-width:0}
+.plc-h1{margin:6px 0 2px;font-size:38px;overflow-wrap:anywhere}
+.plc-cab-tx .hero-p{max-width:620px;font-size:15.5px;line-height:1.5}
+.plc-prev{margin:0;font:600 12.5px/1.4 Archivo,sans-serif;color:var(--esc-gris)}
+.plc-prev a{color:var(--esc-tinta);text-decoration:underline;text-underline-offset:2px}
+.plc-cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-top:2px solid var(--esc-tinta)}
+.plc-cifras div{padding:10px 12px 0 0;min-width:0}
+.plc-cifras dt{font:700 13px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--esc-gris)}
+.plc-cifras dd{margin:4px 0 0;font:900 40px/1 Archivo,sans-serif;font-stretch:125%;color:var(--esc-tinta)}
+
+/* las fichas de los países: en el celular una tira que se desliza, en la compu bajan de renglón */
+.plc-paises{display:flex;gap:8px;padding:2px 16px 18px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.plc-paises::-webkit-scrollbar{display:none}
+.plc-chip{appearance:none;flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:2px solid var(--esc-linea);
+  border-radius:4px;background:transparent;color:var(--esc-tinta);font:800 13.5px/1 Archivo,sans-serif;font-stretch:108%;cursor:pointer;
+  white-space:nowrap;transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease}
+.plc-chip span{font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;color:var(--esc-gris)}
+.plc-chip:hover{border-color:var(--esc-gris)}
+.plc-chip.on{background:#F6F6F6;border-color:#F6F6F6;color:#030304}
+.plc-chip.on span{color:#5E5E5A}
+.plc-chip:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.plc-chip:active{transform:translateY(1px)}
+.plc-chip-f{width:22px;height:15px;object-fit:cover;flex:none}
+
+/* ── el cuerpo: el mapa y, al lado, lo que viene y las plazas ── */
+.plc-cuerpo{padding-bottom:28px}
+.plc-grid{display:grid;gap:22px;min-width:0}
+.plc-izq,.plc-der{min-width:0}
+.plc-der{display:grid;gap:22px;align-content:start}
+.plc-nada{font-weight:700;color:var(--gris)}
+
+.plc-mapa{position:relative;border-radius:4px;overflow:hidden;border:1px solid #26262B;background-color:var(--plc-negro);
+  background-image:radial-gradient(circle at 1px 1px,rgba(246,246,246,.075) 1px,transparent 1.4px);background-size:14px 14px}
+.plc-mapa>svg{display:block;width:100%;height:auto;max-height:min(78vh,760px)}
+.plc-z{transform-origin:0 0;transition:transform 520ms var(--eo)}
+.plc-p{fill:var(--plc-tierra);stroke:#2E2E34;stroke-width:.6}
+.plc-p.hay{fill:var(--plc-hay);stroke:#45454C}
+.plc-p.on{fill:var(--plc-on);stroke:#F6F6F6;stroke-width:1.2}
+.plc-recuadro{fill:rgba(11,11,13,.6);stroke:#45454C;stroke-width:1;stroke-dasharray:4 3}
+.plc-pin{cursor:pointer;outline:none}
+.plc-pin-toque{fill:transparent}
+.plc-pin.otro{opacity:.45}
+.plc-pin-c{fill:var(--verde);stroke:#030304;stroke-width:0}
+.plc-pin.apagado .plc-pin-c{fill:#2A2A2E;stroke:#5A5A62}
+.plc-pin.sel .plc-pin-c,.plc-pin:focus-visible .plc-pin-c{fill:#F6F6F6}
+.plc-pin:hover .plc-pin-c{fill:#5FD3BC}
+.plc-pin.apagado:hover .plc-pin-c{fill:#3A3A40}
+.plc-pin-n{fill:#030304;font-family:Archivo,sans-serif;font-weight:900;text-anchor:middle;pointer-events:none}
+.plc-pin-t{fill:#F6F6F6;font-family:Archivo,sans-serif;font-weight:800;paint-order:stroke;stroke:#0B0B0D;stroke-linejoin:round;pointer-events:none}
+.plc-pin-b{fill:#2A2A2E;stroke:#0B0B0D}
+.plc-pin-cand{fill:none;stroke:#B9B9C0;stroke-width:2.6;pointer-events:none}
+.plc-mapa-todo{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:0;
+  border-radius:4px;background:#F6F6F6;color:#030304;font:800 13px/1 Archivo,sans-serif;font-stretch:108%;cursor:pointer}
+.plc-mapa-todo:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.plc-mapa-pie{margin:8px 0 0;font:500 13px/1.45 Archivo,sans-serif;color:var(--gris)}
+
+/* las ciudades del país elegido: sobre el fondo del tema */
+.plc-ciudades{display:flex;flex-wrap:wrap;gap:8px}
+.plc-chip.claro{border-color:var(--suave);color:var(--tinta);min-height:38px}
+.plc-chip.claro span{color:var(--gris)}
+.plc-chip.claro:hover{border-color:var(--linea)}
+.plc-chip.claro.on{background:var(--inv);border-color:var(--inv);color:var(--inv-tinta)}
+.plc-chip.claro.on span{color:var(--inv-tinta);opacity:.7}
+.plc-chip.claro.apagado{color:var(--gris)}
+
+.plc-bloque .sec-t{margin-bottom:12px}
+.plc-cuenta{font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--gris)}
+
+/* ── lo que viene: el día en bloque invertido ── */
+.plc-ag{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.plc-ag-i{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 10px 8px 8px;border-radius:4px;
+  background:var(--caja)}
+.plc-ag-d{display:grid;justify-items:center;align-content:center;height:58px;border-radius:4px;background:var(--inv);color:var(--inv-tinta)}
+.plc-ag-d b{font:900 26px/1 Archivo,sans-serif;font-stretch:115%}
+.plc-ag-d span{font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
+.plc-ag-tx{min-width:0}
+.plc-ag-k{margin:0;font:700 13px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--magenta-tx)}
+.plc-ag-tx h3{margin:2px 0 1px;font:900 16px/1.15 Archivo,sans-serif;font-stretch:110%;text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
+.plc-ag-l{margin:0;font:500 13.5px/1.35 Archivo,sans-serif;color:var(--gris);overflow-wrap:anywhere}
+.plc-ag-a{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border:2px solid var(--linea);border-radius:4px;
+  font:800 12.5px/1 Archivo,sans-serif;text-transform:uppercase;white-space:nowrap}
+.plc-ag-a:hover{background:var(--inv);color:var(--inv-tinta);border-color:var(--inv)}
+.plc-mas{margin-top:10px}
+
+/* ── las plazas: fichas de piel ── */
+.plc-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.plc-pl{display:grid;gap:5px;align-content:start;padding:12px 14px 12px;border-radius:4px;background:var(--caja);border-top:4px solid var(--verde);min-width:0}
+.plc-pl-k{display:flex;flex-wrap:wrap;gap:6px}
+.plc-tipo,.plc-socia{font:700 12.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:2px;
+  background:var(--inv);color:var(--inv-tinta)}
+.plc-socia{background:var(--magenta);color:#fff}
+.plc-pl h3{margin:2px 0 0;font:900 18px/1.1 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
+.plc-pl-donde{margin:0;font:600 13.5px/1.3 Archivo,sans-serif;color:var(--gris)}
+.plc-pl-fija,.plc-pl-prox{margin:2px 0 0;display:flex;gap:6px;align-items:flex-start;font:700 13.5px/1.35 Archivo,sans-serif}
+.plc-pl-fija .ico{margin-top:1px}
+.plc-pl-pie{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;margin-top:6px;padding-top:8px;
+  border-top:1px solid var(--suave);font:500 13px/1.3 Archivo,sans-serif;color:var(--gris)}
+.plc-pl-pie a{display:inline-flex;align-items:center;min-height:32px;color:var(--tinta);font-weight:800;text-decoration:underline;
+  text-underline-offset:2px;overflow-wrap:anywhere}
+
+/* ── lo que se ve con el Premium: el bloque negro con la llamada ── */
+.plc-bloq{display:grid;gap:12px;margin-top:12px;padding:16px;border-radius:4px;background:var(--plc-negro);color:#EFEFEF;border-left:4px solid #5A5A62}
+.plc-bloq-cab{display:flex;gap:12px;align-items:flex-start}
+.plc-bloq-cab .ico{color:#B9B9C0;margin-top:2px}
+.plc-bloq-cab p{margin:0;font:500 14px/1.45 Archivo,sans-serif;color:#C9C9D1;max-width:62ch}
+.plc-bloq-cab b{display:block;font:900 18px/1.15 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;color:#F6F6F6;margin-bottom:2px}
+.plc-bloq-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.plc-bloq-l li{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px dashed #5A5A62;border-radius:4px;
+  font:700 13px/1.2 Archivo,sans-serif;color:#B9B9C0}
+.plc-bloq-b{justify-self:start;white-space:normal;text-align:center;line-height:1.15}
+
+@media (prefers-reduced-motion:reduce){.plc-z,.plc-chip{transition:none}}
+
+/* la compu: la portada en dos columnas, los países bajan de renglón y el mapa acompaña a la columna de la derecha */
+@media (min-width:900px){
+  .app .plc-cab{grid-template-columns:minmax(0,1fr) minmax(0,440px);align-items:end;gap:40px;padding:36px var(--gut) 22px}
+  .app .plc-paises{flex-wrap:wrap;overflow:visible;padding:0 var(--gut) 26px}
+  .app .plc-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+  .app .plc-izq{position:sticky;top:76px}
+  .app .plc-h1{font-size:46px}
+}
+@container plc (max-width:420px){
+  .plc-cifras dd{font-size:32px}
+  .plc-ag-i{grid-template-columns:52px minmax(0,1fr)}
+  .plc-ag-d{height:52px}
+  .plc-ag-a{grid-column:2;justify-self:start;min-height:36px}
+}

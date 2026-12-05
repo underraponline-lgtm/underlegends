@@ -72,6 +72,8 @@ import * as BZ from './buzon.js';
 import * as AH from './ahora.js';
 // 🎙️💎 los eventos grabados con el Premium (28/11/2026): el índice, quién oye qué y el foro. bot/grabados.js
 import * as GR from './grabados.js';
+// 🗺️ «Plazas cerca de ti» (04/12/2026): sólo «¿es Premium?», con la regla de los grabados. bot/plazas.js
+import * as PZ from './plazas.js';
 // 🔁 los que vuelven (28/11/2026): revancha, «tu crew te reclama» y el push de «a tu hora». Apagado: bot/regreso.py
 import * as RG from './regreso.js';
 // 🛍️ la Tienda en el canal de DRA (28/11/2026): la vitrina de hoy y todo lo de la Tienda, editados. Apagado: bot/tienda_dc.js
@@ -12181,6 +12183,7 @@ export class Avisos {
       if (ruta === '/ahora-leer' || ruta === '/ahora-poner') return AH.rutaObjeto(this, req, ruta);
       // 🎙️💎 los eventos grabados: la lista, el registro del motor, la config, el foro y la poda. Sólo del Worker: bot/grabados.js
       if (ruta.startsWith('/grabados-')) return GR.rutaObjeto(this, req, ruta);
+      if (ruta === '/plazas-premium') return PZ.rutaObjeto(this, req);
       if (ruta.startsWith('/regreso-')) return RG.rutaObjeto(this, req, ruta, { empujar, cuerpoPersonal, MUERTA });
       // ⚙️ los ajustes para el ciclo, y con ellos los servidores que corrieron /setup (`setup_altas`, 19/11/2026): así
       // `bot/tiers.py` los da de alta en la misma lectura, sin otra ruta. ⚠️ `setup_altas` NO es un ajuste de Dlx: no se

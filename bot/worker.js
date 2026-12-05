@@ -72,6 +72,8 @@ import * as BB from './busco.js';
 import * as AH from './ahora.js';
 // 🎙️💎 los eventos grabados con el Premium (28/11/2026): 30 s para todos, tu batalla entera, el evento para el Pase. bot/grabados.js
 import * as GR from './grabados.js';
+// 🗺️ «Plazas cerca de ti» (04/12/2026): lo que ve cada uno, con el recorte del Premium hecho acá. bot/plazas.js
+import * as PZ from './plazas.js';
 // ✅ verificarse sin salir de Discord (28/11/2026): el panel de #verificate-aqui de DRA, paso a paso como el de YAGPDB.
 // Todo vive en bot/verificar_dc.js; acá sólo lo que necesita del Worker (el freno, los avisos, anotar para el ciclo)
 import * as VD from './verificar_dc.js';
@@ -5856,6 +5858,8 @@ export default {
     if (camino === '/ahora') return AH.ruta(req, env, esCiclo);
     // 🎙️💎 los eventos grabados (28/11/2026): la lista sellada (con la sesión), el audio con Range y lo del motor (clave del ciclo)
     if (camino === '/grabados' || camino.startsWith('/grabados/')) return GR.ruta(req, env, ctx, esCiclo, sesionDe);
+    // 🗺️ las plazas de freestyle (04/12/2026): GET, con la sesión si la hay; sin Premium, una parte por país. bot/plazas.js
+    if (camino === '/plazas') return PZ.ruta(req, env, sesionDe);
     // 🔁 los que vuelven (28/11/2026): lo de quien mira y el llamado (con la sesión), y lo del ciclo (con la clave). bot/regreso.js
     if (camino === '/regreso' || camino.startsWith('/regreso/')) return RG.ruta(req, env, ctx, esCiclo, sesionDe);
     // ✅ el panel de verificación de DRA (herramientas/verificar_dc_panel.py): publicarlo y sembrar los AKA, con la clave del ciclo

@@ -1203,6 +1203,19 @@ export default {
       return new Response(req.method === 'HEAD' ? null : r.body, { status: r.status, headers: vuelta });
     }
 
+    // 🗺️ «PLAZAS CERCA DE TI» (04/12/2026, bot/plazas.js). Sin el Premium cada uno ve una parte de las plazas de su país, y
+    // el recorte lo hace el Worker: con sesión va su cookie y NUNCA por el borde (cada uno ve otra cosa); sin sesión todos
+    // ven lo mismo, así que se guarda en el borde 5 minutos (la parte que se ve rota por semana)
+    if (url.pathname === '/api/plazas') {
+      if (req.method !== 'GET') return new Response('no', { status: 405 });
+      const cab = { 'content-type': 'application/json; charset=utf-8', ...SEGURO };
+      const pedir = (ses) => fetch(ORIGEN + '/plazas', { method: 'GET',
+        headers: Object.assign({ accept: 'application/json', 'x-lg-ip': ipDe(req) }, ses ? { 'x-lg-ses': ses } : {}) });
+      if (!sesion(req)) return delBorde(ctx, url, 300, () => pedir(''), { ...cab, 'cache-control': 'public, max-age=60' });
+      const r = await pedir(sesion(req));
+      return new Response(r.body, { status: r.status, headers: { ...cab, 'cache-control': 'no-store' } });
+    }
+
     // 🎯 «BUSCO BATALLA» (29/11/2026, bot/busco.js): lo que ve quien mira, y entrar o salir de la cola. Con la sesión, así que
     // NUNCA por el borde. Apagado hasta los 3.000: contesta `on: false`
     if (url.pathname === '/api/busco' || url.pathname === '/api/busco/entrar' || url.pathname === '/api/busco/salir') {
