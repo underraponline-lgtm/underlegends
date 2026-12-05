@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-05T21:07:47Z",
+ "cuando": "2026-12-05T21:57:49Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 161.3,
+ "dur_s": 1205.8,
  "pasos": [
   {
    "n": "2f",
@@ -15,73 +15,73 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.2
+   "s": 1.1
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.7
+   "s": 0.5
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 18.8
+   "s": 21.4
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 23.7
+   "s": 23.1
   },
   {
    "n": "5",
-   "que": "tanda 1 de 1 · 2 persona(s)",
+   "que": "tanda 1 de 4 · 40 persona(s)",
    "ok": true,
-   "s": 15.1
+   "s": 991.7
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 34.2
+   "s": 107.7
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 66.5
+   "s": 59.4
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "751",
-  "nombre": "(sin titulo)",
-  "sv": "LKR",
-  "dia": "2026-11-07"
+  "n": "752",
+  "nombre": "ALIENS CUP",
+  "sv": "FFA",
+  "dia": "2026-12-05"
  },
  "cuotas": {
   "kv": {
-   "write": 404,
-   "read": 28902
+   "write": 442,
+   "read": 30234
   },
   "objeto": {
-   "leidas": 2042169,
-   "escritas": 43481,
-   "pedidos": 22989
+   "leidas": 2191231,
+   "escritas": 47773,
+   "pedidos": 24669
   },
   "worker": {
-   "pedidos": 22240,
+   "pedidos": 21837,
    "errores": 0,
-   "sub": 29320,
+   "sub": 28768,
    "cortados": 0,
-   "p50_ms": 0.96,
-   "p99_ms": 14.04,
+   "p50_ms": 0.94,
+   "p99_ms": 13.68,
    "cpu": {
-    "total": 51115,
-    "objeto_10": 2361,
-    "worker_10": 614
+    "total": 50163,
+    "objeto_10": 2328,
+    "worker_10": 552
    }
   },
   "r2": {
