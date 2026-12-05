@@ -2005,12 +2005,14 @@
    "semillero": {
     "nuevos": {
      "FFA": 9,
-     "FRZ": 1
+     "FRZ": 1,
+     "FVS": 1
     },
     "gente": {
      "FFA": 64,
      "FRZ": 9,
-     "FDS": 8
+     "FDS": 8,
+     "FVS": 11
     },
     "gana": "FFA"
    },
@@ -2027,7 +2029,7 @@
     "FFA": 64,
     "FFS": 0,
     "FRZ": 9,
-    "FVS": 0,
+    "FVS": 11,
     "LKR": 0,
     "SGR": 0,
     "SR": 0,
