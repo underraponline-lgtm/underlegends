@@ -15946,6 +15946,20 @@
      "orgs": [],
      "organizador": "",
      "cuentas": {}
+    },
+    "1578632653978996737": {
+     "sv": "FFA",
+     "nombre": "hoy sali con un corte rocho",
+     "mo": "2026-12-05T04:42:34Z",
+     "staff": {},
+     "orgs": [
+      {
+       "n": "nachonc_",
+       "id": ""
+      }
+     ],
+     "organizador": "@nachonc_",
+     "cuentas": {}
     }
    },
    "ver": {
