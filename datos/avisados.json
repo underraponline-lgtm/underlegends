@@ -69483,5 +69483,197 @@
    ]
   ],
   "v": 2
+ },
+ "749": {
+  "antes": {
+   "Astral": [
+    249,
+    744,
+    false
+   ],
+   "Calíz": [
+    41,
+    45,
+    false
+   ],
+   "Dios": [
+    27,
+    29,
+    false
+   ],
+   "Luz": [
+    195,
+    384,
+    false
+   ],
+   "MCO": [
+    8,
+    8,
+    false
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Mathhias": [
+    43,
+    49,
+    false
+   ],
+   "Molusco": [
+    31,
+    34,
+    false
+   ],
+   "Raizer": [
+    107,
+    144,
+    false
+   ],
+   "Refran": [
+    177,
+    324,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Carlos",
+    "Astral",
+    "Carlos"
+   ],
+   [
+    "Dios",
+    "Raizer",
+    "Dios"
+   ],
+   [
+    "Refran",
+    "Herrera",
+    "Refran"
+   ],
+   [
+    "Refran",
+    "Luz",
+    "Refran"
+   ],
+   [
+    "Mknoli",
+    "Calíz",
+    "Mknoli"
+   ],
+   [
+    "Molusco",
+    "Dios",
+    "Molusco"
+   ],
+   [
+    "MCO",
+    "Mathhias",
+    "MCO"
+   ],
+   [
+    "Molusco",
+    "Refran",
+    "Molusco"
+   ],
+   [
+    "Makmah",
+    "MCO",
+    "Makmah"
+   ],
+   [
+    "Molusco",
+    "Makmah",
+    "Molusco"
+   ],
+   [
+    "Refran",
+    "MCO",
+    "Refran"
+   ]
+  ],
+  "ev_antes": {
+   "Astral": 1,
+   "Calíz": 43,
+   "Dios": 26,
+   "Luz": 2,
+   "MCO": 62,
+   "Makmah": 136,
+   "Mathhias": 26,
+   "Molusco": 35,
+   "Raizer": 12,
+   "Refran": 3
+  },
+  "fecha": "04/12",
+  "noche": true,
+  "nombre": "Zamo cup",
+  "num": 749,
+  "participantes": 13,
+  "sello": {
+   "Molusco": "d379cd20e183:fc80e10c1b4e"
+  },
+  "sv": "FVS",
+  "t": "2026-12-05T00:24:27Z",
+  "tabla": [
+   [
+    "Makmah",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Refran",
+    "Tercero",
+    4000
+   ],
+   [
+    "Molusco",
+    "Campeón",
+    3750
+   ],
+   [
+    "MCO",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mathhias",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Astral",
+    "Octavos",
+    625
+   ],
+   [
+    "Raizer",
+    "Octavos",
+    625
+   ],
+   [
+    "Herrera",
+    "Octavos",
+    625
+   ],
+   [
+    "Luz",
+    "Octavos",
+    625
+   ],
+   [
+    "Calíz",
+    "Octavos",
+    625
+   ]
+  ],
+  "v": 2
  }
 }

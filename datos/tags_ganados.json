@@ -12916,6 +12916,11 @@
    ]
   },
   "pais": {
+   "CONQUISTA AFUERA": [
+    "CONQUISTA AFUERA",
+    "t1",
+    1796430954406
+   ],
    "DA LA CARA": [
     "DA LA CARA",
     "t1",
@@ -12930,6 +12935,11 @@
     "INTERNACIONAL",
     "t1",
     1793029252929
+   ],
+   "MEDALLERO": [
+    "MEDALLERO",
+    "t1",
+    1796430954406
    ],
    "SIN FRONTERAS": [
     "SIN FRONTERAS",
@@ -13001,7 +13011,7 @@
     1793939867107
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x5",
+    "👑 CAMPEÓN x6",
     "t1",
     1793029252929
    ],

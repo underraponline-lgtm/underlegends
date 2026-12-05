@@ -21962,7 +21962,11 @@
     "Octavos",
     625
    ]
-  ]
+  ],
+  "ver": {
+   "min": 76,
+   "v": 1
+  }
  },
  "462": {
   "dia": "2026-10-12",
@@ -75445,6 +75449,198 @@
   ],
   "ver": {
    "min": 125,
+   "v": 1
+  }
+ },
+ "749": {
+  "dia": "2026-12-04",
+  "escala": "8-15",
+  "fecha": "04/12",
+  "links": [
+   "https://discord.com/channels/1283205153624952975/1337126410354950195/1578520163941097523"
+  ],
+  "n": 749,
+  "nombre": "Zamo cup",
+  "participantes": 13,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Carlos",
+       "Mathhias",
+       "Astral"
+      ],
+      "Carlos, Mathhias",
+      "triple (3 bandas, pasan 2); también pasa: Mathias 🇻🇪"
+     ],
+     [
+      [
+       "Dios",
+       "Makmah",
+       "Raizer"
+      ],
+      "Dios, Makmah",
+      "triple (3 bandas, pasan 2); también pasa: Makma"
+     ],
+     [
+      [
+       "Refran",
+       "Herrera",
+       "Luz"
+      ],
+      "Refran",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Mknoli",
+       "MCO",
+       "Calíz"
+      ],
+      "Mknoli, MCO",
+      "triple (3 bandas, pasan 2); también pasa: MCO 🇦🇷"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Molusco",
+       "Dios"
+      ],
+      "Molusco",
+      "Walk-in 1: MOLUSCO"
+     ],
+     [
+      [
+       "MCO",
+       "Mathhias"
+      ],
+      "MCO",
+      ""
+     ],
+     [
+      [
+       "Carlos",
+       "Mknoli🇨🇱"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Molusco",
+       "Refran"
+      ],
+      "Molusco",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "MCO"
+      ],
+      "Makmah",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Refran",
+       "MCO"
+      ],
+      "Refran",
+      "podio: tercer puesto sin batalla en la llave"
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "Molusco",
+       "Makmah"
+      ],
+      "Molusco",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FVS",
+  "tabla": [
+   [
+    "Makmah",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Refran",
+    "Tercero",
+    4000
+   ],
+   [
+    "Molusco",
+    "Campeón",
+    3750
+   ],
+   [
+    "MCO",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mathhias",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Astral",
+    "Octavos",
+    625
+   ],
+   [
+    "Calíz",
+    "Octavos",
+    625
+   ],
+   [
+    "Herrera",
+    "Octavos",
+    625
+   ],
+   [
+    "Luz",
+    "Octavos",
+    625
+   ],
+   [
+    "Raizer",
+    "Octavos",
+    625
+   ]
+  ],
+  "ver": {
+   "min": 98,
    "v": 1
   }
  }

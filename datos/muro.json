@@ -221,15 +221,6 @@
 "temporada"
 ]
 },
-"sinlimites": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "okam": {
 "rg": "C",
 "c": [
@@ -262,6 +253,15 @@
 },
 "bloody": {
 "rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"sinlimites": {
+"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -325,15 +325,6 @@
 "rg": "C",
 "c": []
 },
-"guess": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "walker": {
 "rg": "A",
 "c": [
@@ -370,6 +361,15 @@
 "temporada"
 ]
 },
+"guess": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "caliz": {
 "rg": "D",
 "c": [
@@ -381,10 +381,6 @@
 },
 "chop": {
 "rg": "C",
-"c": []
-},
-"hassan": {
-"rg": "A",
 "c": []
 },
 "drexx": {
@@ -421,15 +417,6 @@
 "temporada"
 ]
 },
-"trot": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "tuca": {
 "rg": "C",
 "c": []
@@ -443,12 +430,25 @@
 "temporada"
 ]
 },
+"hassan": {
+"rg": "A",
+"c": []
+},
 "bna": {
 "rg": "C",
 "c": []
 },
 "andres": {
 "rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"trot": {
+"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -653,14 +653,6 @@
 "rg": "E",
 "c": []
 },
-"lilnano": {
-"rg": "C",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "richard": {
 "rg": "D",
 "c": [
@@ -739,6 +731,14 @@
 "temporada"
 ]
 },
+"lilnano": {
+"rg": "C",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "1200": {
 "rg": "E",
 "c": []
@@ -776,10 +776,6 @@
 "servidor",
 "temporada"
 ]
-},
-"emizor": {
-"rg": "D",
-"c": []
 },
 "crakero": {
 "rg": "E",
@@ -851,6 +847,10 @@
 "servidor",
 "temporada"
 ]
+},
+"emizor": {
+"rg": "D",
+"c": []
 },
 "crk": {
 "rg": "E",
@@ -1015,10 +1015,6 @@
 "rg": "",
 "c": []
 },
-"mosquitrap": {
-"rg": "",
-"c": []
-},
 "ardean": {
 "rg": "",
 "c": [
@@ -1055,18 +1051,18 @@
 "temporada"
 ]
 },
-"xervoe": {
-"rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
-},
 "raizer": {
 "rg": "",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"xervoe": {
+"rg": "",
+"c": [
+"pais",
 "servidor",
 "temporada"
 ]
@@ -1091,14 +1087,6 @@
 "rg": "E",
 "c": [
 "competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"bastyretro": {
-"rg": "",
-"c": [
 "pais",
 "servidor",
 "temporada"
@@ -1132,6 +1120,10 @@
 ]
 },
 "alexi": {
+"rg": "",
+"c": []
+},
+"mosquitrap": {
 "rg": "",
 "c": []
 },
@@ -1173,6 +1165,14 @@
 "c": []
 },
 "catarsis": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
+"bastyretro": {
 "rg": "",
 "c": [
 "pais",
@@ -1226,10 +1226,6 @@
 ]
 },
 "giansito": {
-"rg": "",
-"c": []
-},
-"19": {
 "rg": "",
 "c": []
 },
@@ -1293,6 +1289,10 @@
 "servidor",
 "temporada"
 ]
+},
+"19": {
+"rg": "",
+"c": []
 },
 "mark98": {
 "rg": "",
@@ -1370,13 +1370,6 @@
 "servidor"
 ]
 },
-"fin": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "zeta": {
 "rg": "",
 "c": [
@@ -1407,6 +1400,13 @@
 "rg": "",
 "c": [
 "pais",
+"servidor",
+"temporada"
+]
+},
+"fin": {
+"rg": "",
+"c": [
 "servidor",
 "temporada"
 ]
@@ -8634,8 +8634,8 @@
 "tipo": "resnoche",
 "t": "2026-12-05T08:00:00Z",
 "dia": "2026-12-04",
-"eventos": 1,
-"part": 25,
+"eventos": 2,
+"part": 38,
 "campeones": [
 {
 "ev": "DESGRACIAS EN TOKYO VOL 36 PANDILLAS",
@@ -8659,25 +8659,36 @@
 "gus"
 ]
 ]
+},
+{
+"ev": "Zamo cup",
+"sv": "FVS",
+"ll": 749,
+"quien": [
+[
+"Molusco",
+"molusco"
+]
+]
 }
 ],
 "suman": [
 {
+"n": "MCO",
+"k": "mco",
+"pts": 6750,
+"ev": 2
+},
+{
+"n": "Makmah",
+"k": "makmah",
+"pts": 6750,
+"ev": 2
+},
+{
 "n": "yinn",
 "k": "yinn",
 "pts": 6125,
-"ev": 1
-},
-{
-"n": "Keider",
-"k": "keider",
-"pts": 5500,
-"ev": 1
-},
-{
-"n": "MCO",
-"k": "mco",
-"pts": 3750,
 "ev": 1
 }
 ],
@@ -8698,7 +8709,7 @@
 "n": "Jaber",
 "k": "",
 "de": 569,
-"a": 460
+"a": 459
 }
 ],
 "sorpresas": [
@@ -8792,7 +8803,7 @@
 },
 "top10_t": {},
 "racha": {
-"makmah": 2,
+"makmah": 3,
 "oasis": 4,
 "pichulamc": 0,
 "erian": 1,
@@ -8807,7 +8818,7 @@
 "colesito": 4,
 "agus": 1,
 "mrstillballin": 5,
-"mco": 2,
+"mco": 3,
 "provenza": 1,
 "yinn": 2,
 "miniboy": 0,
@@ -8820,7 +8831,7 @@
 "velatz": 0,
 "mito": 0,
 "zignos": 0,
-"molusco": 0,
+"molusco": 1,
 "guess": 1,
 "walker": 0,
 "delux": 0,
@@ -8883,7 +8894,7 @@
 "jult": 0,
 "jeixder": 0,
 "jobaking": 0,
-"dios": 1,
+"dios": 0,
 "presagio": 4,
 "benjixo": 0,
 "mcnadie": 0,
@@ -8946,7 +8957,7 @@
 "shadow": 0,
 "sol": 3,
 "ezias": 0,
-"raizer": 1,
+"raizer": 0,
 "monet": 0,
 "deluxe": 0,
 "ikonoxx": 0,

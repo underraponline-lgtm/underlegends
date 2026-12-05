@@ -1728,6 +1728,18 @@
    "vence": "2026-10-25T20:30:10+00:00",
    "vencido": false
   },
+  "Herrera": {
+   "chat": "2026-12-04",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-04T21:15:34+00:00",
+   "did": "",
+   "evento": "Zamo cup",
+   "n": 749,
+   "sv": "FVS",
+   "vence": "2026-12-11T21:15:34+00:00",
+   "vencido": false
+  },
   "Hirex": {
    "avisado": "2026-11-01",
    "con": null,
