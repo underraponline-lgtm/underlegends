@@ -353,15 +353,16 @@
     "racha": "0/0"
    },
    "FVS": {
-    "duelos": "",
-    "ev": 1,
+    "duelos": "0/1",
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 625,
+    "pts": 3925,
     "racha": "0/0",
     "tg": {
-     "fund": true
+     "fund": true,
+     "llave": true
     }
    },
    "URBF": {
@@ -1431,7 +1432,8 @@
     "pts": 3031,
     "racha": "0/0",
     "tg": {
-     "fund": true
+     "fund": true,
+     "llave": true
     }
    }
   },
@@ -4481,15 +4483,16 @@
     }
    },
    "FVS": {
-    "duelos": "1/2",
-    "ev": 1,
+    "duelos": "1/3",
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 3500,
-    "racha": "1/1",
+    "pts": 6800,
+    "racha": "0/1",
     "tg": {
-     "fund": true
+     "fund": true,
+     "llave": true
     }
    },
    "LKR": {
@@ -6234,6 +6237,18 @@
     "racha": "1/1",
     "tg": {
      "fin": 1
+    }
+   },
+   "FVS": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 4950,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
     }
    },
    "SR": {
@@ -9166,6 +9181,20 @@
     "racha": "0/0"
    }
   },
+  "LORDVIRUS": {
+   "FVS": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3300,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "LRS": {
    "ACAD": {
     "duelos": "1/2",
@@ -9585,6 +9614,18 @@
     "racha": "0/1",
     "tg": {
      "fund": true
+    }
+   },
+   "FVS": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3300,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
     }
    },
    "UFLUC": {
@@ -11317,7 +11358,8 @@
     "racha": "0/1",
     "tg": {
      "fin": 1,
-     "fund": true
+     "fund": true,
+     "llave": true
     }
    },
    "LKR": {
@@ -12060,16 +12102,17 @@
     "racha": "0/0"
    },
    "FVS": {
-    "duelos": "5/5",
-    "ev": 3,
-    "oro": 2,
-    "ovr": 48,
-    "pod": 2,
-    "pts": 31813,
-    "racha": "2/2",
+    "duelos": "8/8",
+    "ev": 4,
+    "oro": 3,
+    "ovr": 49,
+    "pod": 3,
+    "pts": 44188,
+    "racha": "3/3",
     "tg": {
-     "fin": 2,
-     "fund": true
+     "fin": 3,
+     "fund": true,
+     "llave": true
     }
    },
    "LKR": {
@@ -14615,7 +14658,10 @@
     "ovr": 44,
     "pod": 0,
     "pts": 14156,
-    "racha": "0/0"
+    "racha": "0/0",
+    "tg": {
+     "llave": true
+    }
    }
   },
   "Ram": {
@@ -14743,7 +14789,8 @@
     "racha": "2/2",
     "tg": {
      "fin": 1,
-     "fund": true
+     "fund": true,
+     "llave": true
     }
    },
    "URBF": {
@@ -15508,6 +15555,18 @@
     "pod": 0,
     "pts": 3687,
     "racha": "0/0"
+   },
+   "FVS": {
+    "duelos": "1/2",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 6600,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    },
    "SGR": {
     "duelos": "",
@@ -17004,6 +17063,19 @@
     "pts": 23937,
     "racha": "0/0"
    },
+   "FVS": {
+    "duelos": "2/3",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 8250,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
+   },
    "UFLUC": {
     "duelos": "",
     "ev": 1,
@@ -18290,6 +18362,18 @@
     "pod": 0,
     "pts": 23250,
     "racha": "1/1"
+   },
+   "FVS": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3300,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    },
    "URBF": {
     "duelos": "3/3",

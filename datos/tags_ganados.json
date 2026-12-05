@@ -1806,6 +1806,11 @@
  },
  "astral": {
   "servidor": {
+   "🔑 LLAVE DE LA CASA": [
+    "🔑 LLAVE DE LA CASA",
+    "t1",
+    1796438152713
+   ],
    "🧱 FUNDADOR": [
     "🧱 FUNDADOR",
     "t1",
@@ -7032,6 +7037,11 @@
     "t1",
     1794765783614
    ],
+   "KILÓMETROS": [
+    "KILÓMETROS",
+    "t1",
+    1796438152713
+   ],
    "REY DEL DERBI": [
     "REY DEL DERBI",
     "t1",
@@ -9710,6 +9720,11 @@
     "🔟 DOBLE DÍGITO",
     "t1",
     1794260565889
+   ],
+   "🛫 NÓMADA": [
+    "🛫 NÓMADA",
+    "t1",
+    1796438152713
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
@@ -13011,7 +13026,7 @@
     1793939867107
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x6",
+    "👑 CAMPEÓN x7",
     "t1",
     1793029252929
    ],
@@ -17830,6 +17845,13 @@
   }
  },
  "saiko": {
+  "pais": {
+   "EMBAJADOR": [
+    "EMBAJADOR",
+    "t1",
+    1796438152713
+   ]
+  },
   "temporada": {
    "🌍 TROTAMUNDOS": [
     "🌍 TROTAMUNDOS",
@@ -17840,6 +17862,11 @@
     "📈 EN ASCENSO",
     "t1",
     1794848577430
+   ],
+   "🛫 NÓMADA": [
+    "🛫 NÓMADA",
+    "t1",
+    1796438152713
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
@@ -19839,6 +19866,16 @@
    ]
   },
   "temporada": {
+   "🌍 TROTAMUNDOS": [
+    "🌍 TROTAMUNDOS",
+    "t1",
+    1796438152713
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796438152713
+   ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
     "t1",
@@ -21835,6 +21872,11 @@
     "📋 SEMANA PERFECTA",
     "t1",
     1796230497036
+   ],
+   "🛫 NÓMADA": [
+    "🛫 NÓMADA",
+    "t1",
+    1796438152713
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",

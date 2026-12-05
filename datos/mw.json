@@ -214,10 +214,22 @@
     "nivel": "C",
     "base": 5000,
     "o": 156,
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 5000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Cuartos",
+    "valor": 5000,
+    "caza": {
+     "n": 750,
+     "evento": "(sin titulo)",
+     "sv": "FVS",
+     "t": "2026-12-05T01:06:49Z",
+     "por": [
+      {
+       "n": "Geoka",
+       "cobra": 5000
+      }
+     ]
+    }
    },
    {
     "n": "Inku",

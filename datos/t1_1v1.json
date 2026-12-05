@@ -1977,6 +1977,12 @@
   [749, "04/12", "FVS", "semifinales", "Molusco", "Refran", "Molusco", "Refran"],
   [749, "04/12", "FVS", "semifinales", "Makmah", "MCO", "Makmah", "MCO"],
   [749, "04/12", "FVS", "final", "Molusco", "Makmah", "Molusco", "Makmah"],
-  [749, "04/12", "FVS", "cuartos", "Mknoli", "Carlos", "Mknoli", "Carlos", "ganador: ✅ Decidir"]
+  [749, "04/12", "FVS", "cuartos", "Mknoli", "Carlos", "Mknoli", "Carlos", "ganador: ✅ Decidir"],
+  [750, "04/12", "FVS", "cuartos", "Thaniel", "Drexx", "Thaniel", "Drexx"],
+  [750, "04/12", "FVS", "cuartos", "Saiko", "Leyenda", "Saiko", "Leyenda"],
+  [750, "04/12", "FVS", "cuartos", "Molusco", "AGUSTÍN51K", "Molusco", "AGUSTÍN51K"],
+  [750, "04/12", "FVS", "semifinales", "Thaniel", "Saiko", "Thaniel", "Saiko"],
+  [750, "04/12", "FVS", "semifinales", "Molusco", "Geoka", "Molusco", "Geoka"],
+  [750, "04/12", "FVS", "final", "Molusco", "Thaniel", "Molusco", "Thaniel"]
  ]
 }

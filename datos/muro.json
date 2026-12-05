@@ -230,6 +230,15 @@
 "temporada"
 ]
 },
+"molusco": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "dios": {
 "rg": "B",
 "c": [
@@ -270,15 +279,6 @@
 ]
 },
 "majiztral": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"molusco": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -982,6 +982,10 @@
 "temporada"
 ]
 },
+"leyenda": {
+"rg": "",
+"c": []
+},
 "tmaxturbopn": {
 "rg": "",
 "c": [
@@ -993,10 +997,6 @@
 },
 "0223": {
 "rg": "E",
-"c": []
-},
-"leyenda": {
-"rg": "",
 "c": []
 },
 "fazer": {
@@ -1043,6 +1043,14 @@
 "temporada"
 ]
 },
+"xervoe": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
 "aldre": {
 "rg": "",
 "c": [
@@ -1055,14 +1063,6 @@
 "rg": "",
 "c": [
 "competitivo",
-"servidor",
-"temporada"
-]
-},
-"xervoe": {
-"rg": "",
-"c": [
-"pais",
 "servidor",
 "temporada"
 ]
@@ -1199,6 +1199,10 @@
 "temporada"
 ]
 },
+"agustin51k": {
+"rg": "",
+"c": []
+},
 "tho": {
 "rg": "",
 "c": [
@@ -1214,7 +1218,7 @@
 "temporada"
 ]
 },
-"agustin51k": {
+"thaniel": {
 "rg": "",
 "c": []
 },
@@ -1236,6 +1240,14 @@
 "benji": {
 "rg": "",
 "c": []
+},
+"saiko": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
 },
 "volk": {
 "rg": "",
@@ -1371,13 +1383,6 @@
 ]
 },
 "zeta": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
-"saiko": {
 "rg": "",
 "c": [
 "servidor",
@@ -2973,22 +2978,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-22T06:29:59Z",
-"quien": [
-"Ariaxer"
-],
-"carta": "pais"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-22T06:29:59Z",
-"quien": [
-"Dynoco"
-],
-"carta": "pais"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-22T06:29:59Z",
@@ -6476,6 +6465,23 @@
 11,
 8
 ]
+},
+{
+"tipo": "rango",
+"t": "2026-12-05T02:35:15Z",
+"quien": [
+"Molusco"
+],
+"rg": "B",
+"primero": false
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-05T02:35:15Z",
+"quien": [
+"Saiko"
+],
+"carta": "pais"
 }
 ],
 "noche_antes": {
@@ -8636,8 +8642,8 @@
 "tipo": "resnoche",
 "t": "2026-12-05T08:00:00Z",
 "dia": "2026-12-04",
-"eventos": 2,
-"part": 38,
+"eventos": 3,
+"part": 47,
 "campeones": [
 {
 "ev": "DESGRACIAS EN TOKYO VOL 36 PANDILLAS",
@@ -8672,9 +8678,26 @@
 "molusco"
 ]
 ]
+},
+{
+"ev": "(sin titulo)",
+"sv": "FVS",
+"ll": 750,
+"quien": [
+[
+"Molusco",
+"molusco"
+]
+]
 }
 ],
 "suman": [
+{
+"n": "Molusco",
+"k": "molusco",
+"pts": 11250,
+"ev": 2
+},
 {
 "n": "MCO",
 "k": "mco",
@@ -8686,12 +8709,6 @@
 "k": "makmah",
 "pts": 6750,
 "ev": 2
-},
-{
-"n": "yinn",
-"k": "yinn",
-"pts": 6125,
-"ev": 1
 }
 ],
 "suben": [
@@ -8705,7 +8722,7 @@
 "n": "manu🇦🇷",
 "k": "",
 "de": 918,
-"a": 708
+"a": 709
 },
 {
 "n": "Carlos",
@@ -8835,7 +8852,7 @@
 "velatz": 0,
 "mito": 0,
 "zignos": 0,
-"molusco": 1,
+"molusco": 2,
 "guess": 1,
 "walker": 0,
 "delux": 0,
@@ -9039,7 +9056,8 @@
 "keozz": 0,
 "fin": 1,
 "compare": 0,
-"matmc": 0
+"matmc": 0,
+"thaniel": 1
 },
 "sem": {
 "id": "2026-11-30",

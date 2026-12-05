@@ -69675,5 +69675,165 @@
    ]
   ],
   "v": 2
+ },
+ "750": {
+  "antes": {
+   "AGUSTÍN51K": [
+    319,
+    167,
+    true
+   ],
+   "Drexx": [
+    42,
+    47,
+    false
+   ],
+   "Geoka": [
+    24,
+    26,
+    false
+   ],
+   "Leyenda": [
+    304,
+    132,
+    true
+   ],
+   "Molusco": [
+    31,
+    34,
+    false
+   ],
+   "Saiko": [
+    137,
+    196,
+    false
+   ],
+   "Thaniel": [
+    337,
+    203,
+    true
+   ],
+   "Xervoe": [
+    107,
+    143,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Thaniel",
+    "Drexx",
+    "Thaniel"
+   ],
+   [
+    "Saiko",
+    "Leyenda",
+    "Saiko"
+   ],
+   [
+    "Molusco",
+    "AGUSTÍN51K",
+    "Molusco"
+   ],
+   [
+    "Geoka",
+    "LORDVIRUS",
+    "Geoka"
+   ],
+   [
+    "Geoka",
+    "Xervoe",
+    "Geoka"
+   ],
+   [
+    "Thaniel",
+    "Saiko",
+    "Thaniel"
+   ],
+   [
+    "Molusco",
+    "Geoka",
+    "Molusco"
+   ],
+   [
+    "Molusco",
+    "Thaniel",
+    "Molusco"
+   ],
+   [
+    "Saiko",
+    "Geoka",
+    "Saiko"
+   ]
+  ],
+  "ev_antes": {
+   "AGUSTÍN51K": 7,
+   "Drexx": 46,
+   "Geoka": 39,
+   "Leyenda": 18,
+   "Molusco": 36,
+   "Saiko": 8,
+   "Thaniel": 8,
+   "Xervoe": 7
+  },
+  "fecha": "04/12",
+  "noche": true,
+  "nombre": "(sin titulo)",
+  "num": 750,
+  "participantes": 9,
+  "sello": {
+   "Molusco": "d379cd20e183:fc80e10c1b4e"
+  },
+  "sv": "FVS",
+  "t": "2026-12-05T02:24:28Z",
+  "tabla": [
+   [
+    "Molusco",
+    "Campeón",
+    7500
+   ],
+   [
+    "Thaniel",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Saiko",
+    "Tercero",
+    4000
+   ],
+   [
+    "Geoka",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Drexx",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "AGUSTÍN51K",
+    "Cuartos",
+    2000
+   ],
+   [
+    "LORDVIRUS",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Xervoe",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

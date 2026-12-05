@@ -75648,5 +75648,155 @@
    "min": 98,
    "v": 1
   }
+ },
+ "750": {
+  "dia": "2026-12-04",
+  "escala": "8-15",
+  "fecha": "04/12",
+  "links": [
+   "https://discord.com/channels/1283205153624952975/1337126410354950195/1578578361154805765"
+  ],
+  "n": 750,
+  "nombre": "(sin titulo)",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Thaniel",
+       "Drexx"
+      ],
+      "Thaniel",
+      ""
+     ],
+     [
+      [
+       "Saiko",
+       "Leyenda"
+      ],
+      "Saiko",
+      ""
+     ],
+     [
+      [
+       "Molusco",
+       "AGUSTÍN51K"
+      ],
+      "Molusco",
+      ""
+     ],
+     [
+      [
+       "Geoka",
+       "LORDVIRUS",
+       "Xervoe"
+      ],
+      "Geoka",
+      "triple (3 bandas)"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Thaniel",
+       "Saiko"
+      ],
+      "Thaniel",
+      ""
+     ],
+     [
+      [
+       "Molusco",
+       "Geoka"
+      ],
+      "Molusco",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Saiko",
+       "Geoka"
+      ],
+      "Saiko",
+      "podio: tercer puesto sin batalla en la llave"
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "Molusco",
+       "Thaniel"
+      ],
+      "Molusco",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FVS",
+  "tabla": [
+   [
+    "Molusco",
+    "Campeón",
+    7500
+   ],
+   [
+    "Thaniel",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Saiko",
+    "Tercero",
+    4000
+   ],
+   [
+    "Geoka",
+    "Cuarto",
+    3000
+   ],
+   [
+    "AGUSTÍN51K",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Drexx",
+    "Cuartos",
+    2000
+   ],
+   [
+    "LORDVIRUS",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Xervoe",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 73,
+   "v": 1
+  }
  }
 }
