@@ -13188,101 +13188,53 @@
    "b": "RAIZER",
    "ganador": "FINAL SIN LIMITES",
    "votos": "1–0"
+  },
+  "1578579838871019583": {
+   "id": "1578579838871019583",
+   "sv": "╔═══ஜ𝕍.𝕊ஜ═══╗",
+   "g": "1283205153624952975",
+   "canal": "1439611946906157079",
+   "pub": 1796433162182,
+   "a": "THANIEL",
+   "b": "DRAAX 🇻🇪🇨🇱",
+   "ganador": "THANIEL",
+   "votos": "1–0"
+  },
+  "1578581003666980967": {
+   "id": "1578581003666980967",
+   "sv": "╔═══ஜ𝕍.𝕊ஜ═══╗",
+   "g": "1283205153624952975",
+   "canal": "1439611946906157079",
+   "pub": 1796433439891,
+   "a": "SAIKO",
+   "b": "LEYENDA 🇨🇱🇦🇷",
+   "ganador": "SAIKO",
+   "votos": "1–0"
+  },
+  "1578582791917011088": {
+   "id": "1578582791917011088",
+   "sv": "╔═══ஜ𝕍.𝕊ஜ═══╗",
+   "g": "1283205153624952975",
+   "canal": "1439611946906157079",
+   "pub": 1796433866243,
+   "a": "AGUSTÍN",
+   "b": "MOLUSCO 🇨🇱🇦🇷",
+   "ganador": "MOLUSCO 🇨🇱🇦🇷",
+   "votos": "1–0"
+  },
+  "1578589616401817751": {
+   "id": "1578589616401817751",
+   "sv": "╔═══ஜ𝕍.𝕊ஜ═══╗",
+   "g": "1283205153624952975",
+   "canal": "1439611946906157079",
+   "pub": 1796435493327,
+   "a": "GEOKA",
+   "b": "MOLSUCO 🇦🇷",
+   "ganador": "MOLSUCO 🇦🇷",
+   "votos": "1–0"
   }
  },
  "llaves": {
-  "1571146041670115331": {
-   "id": "1571146041670115331",
-   "sv": "✮ 𝑼𝒓𝒃𝒂𝒏 𝑭𝒓𝒆𝒆𝒔𝒕𝒚𝒍𝒆 ✮ | A New Era",
-   "g": "1467763447117778989",
-   "canal": "1540223675146707045",
-   "pub": 1794660806816,
-   "ed": 1794663457085,
-   "texto": "`[ CUARTOS ]`\n⌞Majiztral 🇨🇴⌝ 🆚 ⌞Teito 🇨🇴⌝\n⌞TMAX 🇪🇸⌝ 🆚 ⌞Mitosis🇦🇷⌝\n⌞Deux🇨🇱⌝ 🆚 ⌞Erian🇵🇦⌝ 🆚 ⌞RFran 🇪🇸⌝\n⌞Erian🇵🇦⌝ 🆚 ⌞RFran 🇪🇸⌝\n⌞Bloody🇨🇴⌝ 🆚 ⌞MiniBoy🇨🇱⌝\n⌞Majiztral 🇨🇴⌝ 🆚 ⌞Mitosis🇦🇷⌝\n⌞Erian🇵🇦⌝ 🆚 ⌞Bloody🇨🇴⌝\n⌞Mitosis🇦🇷⌝ 🆚 ⌞Bloody🇨🇴⌝",
-   "batallas": [
-    [
-     "CUARTOS",
-     [
-      "Majiztral 🇨🇴",
-      "Teito 🇨🇴"
-     ],
-     "Majiztral 🇨🇴",
-     "veredicto",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "TMAX 🇪🇸",
-      "Mitosis🇦🇷"
-     ],
-     "Mitosis🇦🇷",
-     "veredicto",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Deux🇨🇱",
-      "Erian🇵🇦",
-      "RFran 🇪🇸"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Erian🇵🇦",
-      "RFran 🇪🇸"
-     ],
-     "Erian🇵🇦",
-     "veredicto",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Bloody🇨🇴",
-      "MiniBoy🇨🇱"
-     ],
-     "Bloody🇨🇴",
-     "veredicto",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Majiztral 🇨🇴",
-      "Mitosis🇦🇷"
-     ],
-     "Mitosis🇦🇷",
-     "veredicto",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Erian🇵🇦",
-      "Bloody🇨🇴"
-     ],
-     "Bloody🇨🇴",
-     "veredicto",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "Mitosis🇦🇷",
-      "Bloody🇨🇴"
-     ],
-     "Bloody🇨🇴",
-     "veredicto",
-     []
-    ]
-   ]
-  },
   "1571231243092234402": {
    "id": "1571231243092234402",
    "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
