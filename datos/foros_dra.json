@@ -80,39 +80,39 @@
    "titulo": "[MTR] METRICOS"
   },
   "Rap tico": {
-   "firma": "2c628e0be64aa2c1",
+   "firma": "6c3c1af1720c2a02",
    "hilo": "1576364950174044361",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/raptico-6d80ce8eff.png",
    "img_h": "6d80ce8eff",
    "mas": [],
    "msg": "1576364950174044361",
-   "t": "2026-12-05T00:03:55Z",
+   "t": "2026-12-05T01:02:46Z",
    "tags": [
     "1576364129797546092"
    ],
    "titulo": "[CRP] Rap tico"
   },
   "VENECOMAFIA": {
-   "firma": "231ec2ecdfa6286f",
+   "firma": "62dbe9d02cba710c",
    "hilo": "1576364982151413966",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/venecomafia-7c3a4d209d.png",
    "img_h": "7c3a4d209d",
    "mas": [],
    "msg": "1576364982151413966",
-   "t": "2026-12-05T00:04:00Z",
+   "t": "2026-12-05T01:02:51Z",
    "tags": [
     "1576364129797546092"
    ],
    "titulo": "[VEN] VENECOMAFIA"
   },
   "YOUNG PROSPECTS": {
-   "firma": "28b5ec25c75f4aa3",
+   "firma": "5230ecd2ed1299e7",
    "hilo": "1576365021091340408",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/youngprospects-44cd8eac32.png",
    "img_h": "44cd8eac32",
    "mas": [],
    "msg": "1576365021091340408",
-   "t": "2026-11-30T16:55:23Z",
+   "t": "2026-12-05T01:02:49Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -130,7 +130,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "af87b128f9648d6b",
+ "info_h": "2877d740e1c6905d",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -485,13 +485,13 @@
    "titulo": "[FRZ] Freestyle Zone"
   },
   "FVS": {
-   "firma": "6c68cf560c8ff19b",
+   "firma": "bebb9e08e7f3a436",
    "hilo": "1576365482129363104",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fvs-6e5e356f28.png",
    "img_h": "6e5e356f28",
    "mas": [],
    "msg": "1576365482129363104",
-   "t": "2026-11-29T20:05:43Z",
+   "t": "2026-12-05T01:02:53Z",
    "tags": [
     "1501024637276917831"
    ],
@@ -592,5 +592,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-05T00:04:04Z"
+ "t": "2026-12-05T01:02:54Z"
 }
