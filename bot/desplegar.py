@@ -64,6 +64,8 @@ MODULOS = ('worker.js', 'avisos.js', 'llave_vivo.js', 'antiraid.js', 'crews.js',
            'premium_regalos.js',
            # 📋 `plantilla_llave.js` desde el 01/12/2026 (la plantilla de llave de `/llave` y del panel fijado): avisos.js
            'plantilla_llave.js',
+           # 🗺️ `plazas.js` desde el 04/12/2026 («Plazas cerca de ti»): lo importan worker.js y avisos.js
+           'plazas.js',
            # 🔁 `regreso.js` desde el 28/11/2026 (revancha, «tu crew te reclama» y el push de «a tu hora»): worker.js y avisos.js
            'regreso.js',
            # 🎯 `dinamicas.js` desde el 28/11/2026 (la dinámica del día en DRA): avisos.js
