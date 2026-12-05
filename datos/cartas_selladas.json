@@ -1478,7 +1478,7 @@
    "competitivo": "e6189b87b2f9:a8cac9f8e10a",
    "pais": "8ea1d30b8800:0692d60fefa4",
    "servidor": "10e6d269e147:d5821bf6a6ae:acc4a5",
-   "temporada": "6ca6b764c77c:fc80e10c1b4e"
+   "temporada": "aed7cb8e4e77:fc80e10c1b4e"
   },
   "PUBLIC ENEMY": {},
   "Panchok": {
@@ -1502,7 +1502,7 @@
    "competitivo": "a74d660010aa:a8cac9f8e10a",
    "pais": "004b754b57ac:0692d60fefa4",
    "servidor": "9c0054e467e3:d5821bf6a6ae:839be8",
-   "temporada": "fddb27c6ef96:fc80e10c1b4e"
+   "temporada": "d300b79c61af:fc80e10c1b4e"
   },
   "Pipe": {
    "competitivo": "755e3dfd4535:a8cac9f8e10a",
@@ -1614,7 +1614,7 @@
    "competitivo": "06660b3851c2:a8cac9f8e10a",
    "pais": "71194283ac04:0692d60fefa4",
    "servidor": "eadb7293cd0c:d5821bf6a6ae:2ea58b",
-   "temporada": "dd3dbe11b41b:fc80e10c1b4e"
+   "temporada": "b1f84ddd1de1:fc80e10c1b4e"
   },
   "Revo": {
    "competitivo": "bb92c666ea59:a8cac9f8e10a",
@@ -2292,5 +2292,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-05T06:33:56+00:00"
+ "cuando": "2026-12-05T07:35:27+00:00"
 }
