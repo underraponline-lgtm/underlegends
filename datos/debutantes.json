@@ -1191,17 +1191,6 @@
    "vence": "2026-11-10T03:59:09+00:00",
    "vencido": true
   },
-  "EXE": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-08T02:34:13+00:00",
-   "did": "",
-   "evento": "(sin titulo)",
-   "n": 751,
-   "sv": "LKR",
-   "vence": "2026-11-15T02:34:13+00:00",
-   "vencido": true
-  },
   "Eber": {
    "avisado": "2026-11-28",
    "avisado_cumplido": "2026-11-30",
@@ -2320,17 +2309,6 @@
    "vence": "2026-11-20T17:33:36+00:00",
    "vencido": true
   },
-  "Kmbra": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-08T02:34:13+00:00",
-   "did": "",
-   "evento": "(sin titulo)",
-   "n": 751,
-   "sv": "LKR",
-   "vence": "2026-11-15T02:34:13+00:00",
-   "vencido": true
-  },
   "Kochi2011": {
    "avisado_cumplido": "2026-11-12",
    "con": 545,
@@ -3338,16 +3316,17 @@
   },
   "PUNISHER": {
    "avisado": "2026-11-13",
+   "avisado_cumplido": "2026-12-05",
    "chat": "2026-11-13",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-13T22:23:00+00:00",
+   "con": 631,
+   "cumplido": "2026-11-13T22:23:00+00:00",
+   "debut": "2026-11-08T02:34:13+00:00",
    "did": "520115924901167107",
-   "evento": "SNAKE INSIGNIA 8 8",
-   "n": 631,
-   "sv": "SR",
-   "vence": "2026-11-20T22:23:00+00:00",
-   "vencido": true
+   "evento": "(sin titulo)",
+   "n": 751,
+   "sv": "LKR",
+   "vence": "2026-11-15T02:34:13+00:00",
+   "vencido": false
   },
   "Paja lenta": {
    "avisado": "2026-10-26",
@@ -4115,15 +4094,16 @@
   },
   "URKO": {
    "avisado": "2026-11-12",
-   "con": null,
-   "cumplido": "",
+   "avisado_cumplido": "2026-12-05",
+   "con": 751,
+   "cumplido": "2026-11-08T02:34:13+00:00",
    "debut": "2026-11-06T03:25:32+00:00",
    "did": "1317231402697363507",
    "evento": "TORNEOS",
    "n": 620,
    "sv": "LKR",
    "vence": "2026-11-13T03:25:32+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Un Pibe": {
    "con": null,
