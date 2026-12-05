@@ -1482,7 +1482,7 @@
   },
   "PUBLIC ENEMY": {},
   "Panchok": {
-   "competitivo": "a76bcd468519:a8cac9f8e10a",
+   "competitivo": "51368d42964d:a8cac9f8e10a",
    "pais": "fedf1a3a9db1:0692d60fefa4",
    "servidor": "12e4b461d44e:d5821bf6a6ae:27842c",
    "temporada": "e60425bd7e6d:fc80e10c1b4e"
@@ -1806,10 +1806,10 @@
    "temporada": "f81bb15ad944:fc80e10c1b4e"
   },
   "Soulb": {
-   "competitivo": "690eb83035a3:a8cac9f8e10a",
-   "pais": "ebf1c6f6fda3:0692d60fefa4",
+   "competitivo": "b9818845c636:a8cac9f8e10a",
+   "pais": "5040883601e3:0692d60fefa4",
    "servidor": "47fcc3272ad0:d5821bf6a6ae:c2a441",
-   "temporada": "9ca8b6a5aa37:fc80e10c1b4e"
+   "temporada": "3fd858bac82f:fc80e10c1b4e"
   },
   "Steven": {},
   "Sunazz57": {
@@ -1966,8 +1966,8 @@
    "temporada": "4c569e079a2f:fc80e10c1b4e"
   },
   "Vilca": {
-   "competitivo": "6454f8497b9f:a8cac9f8e10a",
-   "pais": "9eaaf565a0dc:0692d60fefa4",
+   "competitivo": "80021b459d1d:a8cac9f8e10a",
+   "pais": "bd9122822e21:0692d60fefa4",
    "servidor": "15d2dbfe13fa:d5821bf6a6ae:9b22bf",
    "temporada": "efe3bc68810c:fc80e10c1b4e"
   },
@@ -2292,5 +2292,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-05T05:38:57+00:00"
+ "cuando": "2026-12-05T06:04:32+00:00"
 }
