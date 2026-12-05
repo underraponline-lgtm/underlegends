@@ -238,7 +238,7 @@
   },
   "nac": {
    "evn": 11,
-   "evi": 34,
+   "evi": 35,
    "com": 10,
    "top": [
     4,
@@ -21705,13 +21705,13 @@
   "arc_sv": 0,
   "tg_c": {
    "clasico": 1,
-   "riv": 2
+   "riv": 3
   },
   "tg_p": {
    "paises": 2
   },
   "nac": {
-   "evn": 2,
+   "evn": 3,
    "evi": 2,
    "com": 0
   }
@@ -27142,13 +27142,13 @@
    "venc": 3
   },
   "tg_p": {
-   "paises": 3,
-   "paisesg": 2
+   "paises": 4,
+   "paisesg": 3
   },
   "nac": {
-   "evn": 1,
+   "evn": 2,
    "evi": 3,
-   "com": 0,
+   "com": 1,
    "top": [
     3,
     "pe"
