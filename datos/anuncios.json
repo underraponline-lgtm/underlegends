@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-05T18:55:54+00:00",
+ "cuando": "2026-12-05T19:07:31+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9657,6 +9657,24 @@
  ],
  "oficiales": [
   {
+   "servidor": "DDS",
+   "canal": "🚨〕ANUNCIOS",
+   "tit": "Proximamente mas informacion",
+   "tx": "",
+   "cuando": "2026-12-05T19:06:42",
+   "msg_id": "1578850122069049445",
+   "link": "https://discord.com/channels/1443770831598649528/1443789190012604436/1578850122069049445"
+  },
+  {
+   "servidor": "DDS",
+   "canal": "🚨〕ANUNCIOS",
+   "tit": "DISCORD STYLE - CAMPEONES 🏆💛💙",
+   "tx": "",
+   "cuando": "2026-12-05T19:06:14",
+   "msg_id": "1578850003793875015",
+   "link": "https://discord.com/channels/1443770831598649528/1443789190012604436/1578850003793875015"
+  },
+  {
    "servidor": "FFA",
    "canal": "✦⚡—novedades",
    "tit": "🔥👑 ¡FREESTYLE FOR ALL BUSCA NUEVOS ORGANIZADORES! 👑🔥",
@@ -9846,15 +9864,6 @@
    "link": "https://discord.com/channels/1443770831598649528/1443789190012604436/1575970147498328067"
   },
   {
-   "servidor": "DDS",
-   "canal": "🔥〕ANUNCIOS",
-   "tit": "EL FORMATO PARA LA DISCORD STYLE 20 DE HOY",
-   "tx": "",
-   "cuando": "2026-11-27T20:17:26",
-   "msg_id": "1575968818461802497",
-   "link": "https://discord.com/channels/1443770831598649528/1487338739033178132/1575968818461802497"
-  },
-  {
    "servidor": "WOF",
    "canal": "📢〢・Anuncios",
    "tit": "Hola! Les presentamos LaCrew|",
@@ -9880,15 +9889,6 @@
    "cuando": "2026-11-26T21:43:29",
    "msg_id": "1575628086626615337",
    "link": "https://discord.com/channels/765045834647339038/922299202904653844/1575628086626615337"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "🔥〕ANUNCIOS",
-   "tit": "🏆 DISCORD STYLE 🏆",
-   "tx": "⚡ ROSTER OFICIAL ⚡ 🔥 ¡LOS PROTAGONISTAS HAN SIDO REVELADOS! 🔥 ESTOS SON LOS PRIMEROS 14 CONFIRMADOS PARA LA ULTIMA DISCORD STYLE, DISCORD STYLE 20 🔥 ❤️ 🎤 PARTICIPANTES OFICIALES ┃ 01. ⚔️ Vilca ┃ 02. 🔥 Dios ┃ 03. ☠️ Black",
-   "cuando": "2026-11-26T21:40:53",
-   "msg_id": "1575627430604050577",
-   "link": "https://discord.com/channels/1443770831598649528/1487338739033178132/1575627430604050577"
   },
   {
    "servidor": "DW",
