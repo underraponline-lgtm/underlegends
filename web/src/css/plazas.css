@@ -1,137 +1,301 @@
-/* 🗺️ «Plazas cerca de ti» (web/src/plazas.jsx, 04/12/2026). Prefijo `plc-`, buscado: no lo usa nadie más (`.pz` es de las pestañas del Inicio, y estilo.css lo esconde).
-   Estructura y no color: el escenario negro arriba con los países como fichas (la elegida en blanco), el MAPA en un panel
-   negro con trama de puntos (el mismo negro en Clara y en Noche), y al lado, sobre el fondo del tema, la agenda con el día
-   en bloque invertido y las plazas como fichas de piel. Verde para lo que se abre, gris con candado para lo que no.
-   Radios de 4 px, sin degradés de color. */
-.plc{--plc-negro:#0B0B0D;--plc-tierra:#1B1B1F;--plc-hay:#2B2B31;--plc-on:#4A4A52;--plc-borde:#3A3A40;--eo:cubic-bezier(.23,1,.32,1);
-  container-type:inline-size;container-name:plc}
+/* 🗺️ «Plazas cerca de ti» (web/src/plazas.jsx). Prefijo `plc-`, buscado: no lo usa nadie más (`.pz` es de las pestañas del Inicio).
+   La «B · El cartel» con las entradas de la A (Dlx, 05/12/2026): el mundo IMPRESO de la plaza. Arriba, en el escenario,
+   el título en tiras de papel y lo que viene como ENTRADAS (la próxima en papel blanco con su talón, su sello y el código
+   de la plaza; las demás oscuras, en una tira que se desliza en el celular). En el medio, sobre el fondo del tema, las
+   barras de los países y un mapa de papel. Abajo, en negro, el LINE-UP: los nombres en tres tamaños, las tapadas con cinta,
+   la ficha como una credencial y la llamada del Pase como una calcomanía.
+   Sin degradés: los colores son planos y las tramas son patrones (la cinta). Radios de 4 px salvo las muescas de las
+   entradas y el corte de la credencial, que son la forma del objeto. */
+.plc{--eo:cubic-bezier(.23,1,.32,1);container-type:inline-size;container-name:plc}
 
-/* ── la portada ── */
-.plc-cab{display:grid;gap:22px;padding:22px 16px 18px}
-.plc-cab-tx{display:grid;justify-items:start;gap:10px;min-width:0}
-.plc-h1{margin:6px 0 2px;font-size:38px;overflow-wrap:anywhere}
-.plc-cab-tx .hero-p{max-width:620px;font-size:15.5px;line-height:1.5}
+/* ── la portada: el título en tiras de papel ── */
+.plc-cab{display:grid;gap:22px;padding:24px 16px 20px}
+.plc-cab-tx{display:grid;justify-items:start;gap:12px;min-width:0}
+.plc-h1{position:relative;width:fit-content;display:flex;flex-wrap:wrap;gap:8px 12px;margin:8px 0 4px;font:900 34px/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase}
+.plc-h1 span{display:inline-block;padding:7px 14px 5px;background:#F6F6F6;color:#030304;transform:rotate(-1.4deg);
+  clip-path:polygon(0 4%,3% 0,97% 3%,100% 0,99% 50%,100% 96%,96% 100%,4% 97%,0 100%,1% 50%)}
+.plc-h1 span+span{transform:rotate(.9deg)}
+.plc-h1::before,.plc-h1::after{content:"";position:absolute;z-index:1;width:54px;height:17px;background:#CFCBBB;opacity:.8}
+.plc-h1::before{top:-9px;left:16px;transform:rotate(-7deg)}
+.plc-h1::after{right:18px;bottom:-8px;transform:rotate(5deg)}
+.plc-sub{margin:0;max-width:600px;font:500 15.5px/1.5 Archivo,sans-serif;color:var(--esc-gris)}
 .plc-prev{margin:0;font:600 12.5px/1.4 Archivo,sans-serif;color:var(--esc-gris)}
 .plc-prev a{color:var(--esc-tinta);text-decoration:underline;text-underline-offset:2px}
 .plc-cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-top:2px solid var(--esc-tinta)}
 .plc-cifras div{padding:10px 12px 0 0;min-width:0}
 .plc-cifras dt{font:700 13px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--esc-gris)}
-.plc-cifras dd{margin:4px 0 0;font:900 40px/1 Archivo,sans-serif;font-stretch:125%;color:var(--esc-tinta)}
+.plc-cifras dd{margin:4px 0 0;font:900 38px/1 Archivo,sans-serif;font-stretch:125%;color:var(--esc-tinta)}
 
-/* las fichas de los países: en el celular una tira que se desliza, en la compu bajan de renglón */
-.plc-paises{display:flex;gap:8px;padding:2px 16px 18px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.plc-paises::-webkit-scrollbar{display:none}
-.plc-chip{appearance:none;flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:2px solid var(--esc-linea);
-  border-radius:4px;background:transparent;color:var(--esc-tinta);font:800 13.5px/1 Archivo,sans-serif;font-stretch:108%;cursor:pointer;
-  white-space:nowrap;transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease}
-.plc-chip span{font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;color:var(--esc-gris)}
-.plc-chip:hover{border-color:var(--esc-gris)}
-.plc-chip.on{background:#F6F6F6;border-color:#F6F6F6;color:#030304}
-.plc-chip.on span{color:#5E5E5A}
-.plc-chip:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
-.plc-chip:active{transform:translateY(1px)}
-.plc-chip-f{width:22px;height:15px;object-fit:cover;flex:none}
+/* ── lo que viene: las entradas ── */
+.plc-viene{padding:6px 16px 34px}
+.plc-viene-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:22px;padding-top:12px;border-top:2px solid var(--esc-tinta)}
+.plc-viene-cab h2{margin:0;font:900 22px/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase}
+.plc-viene-cab a{display:inline-flex;align-items:center;min-height:32px;font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;
+  text-decoration:underline;text-underline-offset:3px;color:var(--esc-tinta)}
+.plc-sinf{margin:0 0 16px;font:700 14.5px/1.45 Archivo,sans-serif;color:#C9C9C4;max-width:70ch}
 
-/* ── el cuerpo: el mapa y, al lado, lo que viene y las plazas ── */
-.plc-cuerpo{padding-bottom:28px}
-.plc-grid{display:grid;gap:22px;min-width:0}
-.plc-izq,.plc-der{min-width:0}
-.plc-der{display:grid;gap:22px;align-content:start}
-.plc-nada{font-weight:700;color:var(--gris)}
+.plc-ens{display:grid;gap:16px}
+.plc-ens-g,.plc-tira,.plc-ens-resto{list-style:none;margin:0;padding:0}
+.plc-ens-g{display:grid}
+.plc-tira{display:flex;flex-direction:column;gap:12px}
+/* en el celular, la tira se desliza de costado y deja ver la que sigue */
+@media (max-width:899px){
+.plc-tira.desliza{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:8px 16px 10px;scroll-padding:0 16px;
+  overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.plc-tira.desliza::-webkit-scrollbar{display:none}
+.plc-tira.desliza>li{flex:0 0 min(84%,340px);scroll-snap-align:start}
+}
+.plc-ens-resto{display:grid;gap:12px;margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 
-.plc-mapa{position:relative;border-radius:4px;overflow:hidden;border:1px solid #26262B;background-color:var(--plc-negro);
+/* una entrada: el talón (el día) y el cuerpo, separados por el picado, con las dos muescas */
+.plc-en{position:relative;display:grid;grid-template-columns:74px minmax(0,1fr);min-height:112px;color:#F6F6F6;transition:transform 180ms var(--eo)}
+.plc-en-talon{position:relative;display:grid;align-content:center;justify-items:center;gap:3px;padding:10px 4px;background:#F6F6F6;color:#030304}
+.plc-en-talon b{font:900 34px/1 Archivo,sans-serif;font-stretch:115%}
+.plc-en-talon span{font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.plc-en-talon .plc-en-dsem{color:#4A4A46}
+.plc-en-talon::before,.plc-en-talon::after{content:"";position:absolute;right:-8px;z-index:1;width:16px;height:16px;border-radius:50%;background:var(--escenario)}
+.plc-en-talon::before{top:-8px}.plc-en-talon::after{bottom:-8px}
+.plc-en.hoy .plc-en-talon{background:var(--magenta);color:#FFFFFF}
+.plc-en.hoy .plc-en-talon .plc-en-dsem{color:#FFFFFF}
+.plc-en.vec .plc-en-talon{background:#3A3A40;color:#F6F6F6}
+.plc-en.vec .plc-en-talon .plc-en-dsem{color:#D6D6D2}
+.plc-en-c{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding:12px 14px 10px 18px;background:#1C1C20;border-left:2px dashed #45454C}
+.plc-en-vec{display:flex;align-items:center;gap:5px;margin:0;font:700 13px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#C9C9C4}
+.plc-en-k{margin:0;font:700 14px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#C9C9C4}
+.plc-en.hoy .plc-en-k{color:#FF5FA2}
+.plc-en h3{margin:1px 0 0;font:900 16px/1.15 Archivo,sans-serif;font-stretch:110%;text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
+.plc-en-l{margin:0;font:500 13.5px/1.35 Archivo,sans-serif;color:#B4B4B4;overflow-wrap:anywhere}
+.plc-en-mas{margin:0;font:700 12.5px/1.35 Archivo,sans-serif;color:#DADAD5}
+.plc-en-pie{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;width:100%;margin-top:auto;padding-top:4px}
+.plc-en-a{display:inline-flex;align-items:center;min-height:32px;font:800 13px/1 Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;color:inherit;overflow-wrap:anywhere}
+@media (hover:hover){.plc-tira .plc-en:hover{transform:translateY(-2px)}}
+
+/* la GRANDE: papel blanco, el día enorme, la hora enorme, la cinta que la pega, el código de la plaza y el sello */
+.plc-en.grande{grid-template-columns:104px minmax(0,1fr);min-height:280px;height:100%;color:#030304}
+.plc-en.grande::before{content:"";position:absolute;top:-10px;left:46%;z-index:2;width:72px;height:20px;background:rgba(190,190,178,.62);transform:rotate(-4deg)}
+.plc-en.grande .plc-en-talon{border-right:0}
+.plc-en.grande .plc-en-talon b{font-size:56px}
+.plc-en.grande .plc-en-talon span{font-size:15px}
+.plc-en.grande .plc-en-c{padding:20px 40px 16px 20px;background:#F6F6F6;border-left:2px dashed #B4B4AC}
+.plc-en.grande .plc-en-k{color:#3A3A36}
+.plc-en.grande.hoy .plc-en-k{color:#D0106A}
+.plc-en.grande .plc-en-vec{color:#3A3A36}
+.plc-en-hora{display:flex;align-items:flex-end;gap:10px;margin:2px 0 0;font:900 46px/.92 Archivo,sans-serif;font-stretch:125%}
+.plc-en-hora small{margin-bottom:4px;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#55554F}
+.plc-en.grande h3{margin-top:14px;font-size:28px;line-height:1}
+.plc-en.grande .plc-en-l{color:#3A3A36;font-size:14px}
+.plc-en.grande .plc-en-mas{color:#030304}
+.plc-en.grande .plc-en-pie{padding-top:16px}
+.plc-cod{display:grid;justify-items:end;gap:4px;color:#030304;text-decoration:none}
+.plc-cod-b{display:block;width:118px;height:32px;fill:currentColor}
+.plc-cod span{font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.plc-en-tipo{position:absolute;top:18px;right:10px;writing-mode:vertical-rl;font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#6E6E6A}
+/* el sello de HOY: de goma, torcido, en el talón, como el que te ponen en la mano a la entrada */
+.plc-en-talon .plc-sello{margin-top:16px;padding:4px 8px 3px;border:2.5px solid #FFFFFF;outline:1.5px solid #FFFFFF;outline-offset:3px;color:#FFFFFF;
+  font:900 18px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-13deg);pointer-events:none;
+  animation:plc-sello 280ms cubic-bezier(.34,1.56,.64,1) 350ms both}
+@keyframes plc-sello{from{opacity:0;transform:rotate(-13deg) scale(1.7)}to{opacity:1;transform:rotate(-13deg) scale(1)}}
+
+.plc-en-mas-w{display:flex;padding:0 8px 8px 0}
+/* el «+N»: una PILA de entradas (sombras planas, sin difuminar) */
+.plc-en-masb{appearance:none;flex:1;width:100%;min-height:90px;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer;text-align:left;font:inherit;
+  box-shadow:4px 4px 0 #2A2A30,8px 8px 0 #1C1C20}
+.plc-en-masb .plc-en-talon{background:#3A3A40;color:#F6F6F6}
+.plc-en-masb .plc-en-talon b{font-size:28px}
+.plc-en-masb .plc-en-c{justify-content:center}
+.plc-en-masb .plc-en-k{color:#F6F6F6}
+.plc-en-masb:hover .plc-en-c{background:#26262B}
+.plc-en-masb:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+
+/* ── el país: las barras y el mapa de papel ── */
+.plc-pais{padding-bottom:30px}
+.plc-cuenta{font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--gris)}
+.plc-pais-g{display:grid;gap:20px;min-width:0}
+.plc-pais-g>*{min-width:0}
+.plc-bars{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.plc-bars button{appearance:none;width:100%;display:grid;grid-template-columns:24px minmax(0,1fr) 90px 58px;align-items:center;gap:10px;min-height:44px;padding:0 10px;
+  border:0;border-radius:0;background:transparent;color:var(--tinta);cursor:pointer;text-align:left;font:800 14px/1.1 Archivo,sans-serif;transition:background-color 150ms ease}
+.plc-bars button>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (hover:hover){.plc-bars button:hover{background:var(--caja)}}
+.plc-bars button[aria-pressed=true]{background:var(--inv);color:var(--inv-tinta)}
+.plc-bars button:focus-visible{outline:2px solid var(--verde);outline-offset:-2px}
+.plc-bars .ico{justify-self:center}
+.plc-pista{display:block;height:10px;justify-self:start;background:var(--suave)}
+.plc-pista i{display:block;height:100%;background:currentColor}
+.plc-bars button[aria-pressed=true] .plc-pista{background:#6E6E6A}
+.plc-bars em{font:700 15px/1 "Barlow Condensed",sans-serif;font-style:normal;text-align:right;white-space:nowrap}
+.plc-mas-p{margin-top:10px}
+.plc-mas-c{margin-top:6px}
+.plc-bars-ley{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 0;padding:0 10px;font:600 13px/1.3 Archivo,sans-serif;color:var(--gris)}
+.plc-bars-ley i{display:inline-block;width:14px;height:8px;background:var(--tinta)}
+.plc-bars-ley i.ta{background:var(--suave);margin-left:8px}
+.plc-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.plc-flag{width:22px;height:15px;object-fit:cover;flex:none}
+
+.plc-mapa{--m-fondo:#0B0B0D;--m-tierra:#1B1B1F;--m-hay:#2B2B31;--m-on:#4A4A52;--m-borde:#2E2E34;--m-on-borde:#F6F6F6;--m-t:#F6F6F6;--m-tb:#0B0B0D;
+  --m-cand:#2A2A2E;--m-cand-b:#5A5A62;--m-cand-i:#B9B9C0;--m-ley:#C9C9C4;
+  position:relative;overflow:hidden;border:1px solid var(--suave);background-color:var(--m-fondo);
   background-image:radial-gradient(circle at 1px 1px,rgba(246,246,246,.075) 1px,transparent 1.4px);background-size:14px 14px}
-.plc-mapa>svg{display:block;width:100%;height:auto;max-height:min(78vh,760px)}
+/* en Clara, papel: tierra gris clara y el país elegido en tinta */
+.clara .plc-mapa{--m-fondo:#F3F3F0;--m-tierra:#DCDCD6;--m-hay:#C6C6BE;--m-on:#030304;--m-borde:#F3F3F0;--m-on-borde:#030304;--m-t:#F6F6F6;--m-tb:#030304;
+  --m-cand:#F3F3F0;--m-cand-b:#6E6E6A;--m-cand-i:#55554F;--m-ley:#55554F;background-image:none}
+.plc-mapa>svg{display:block;width:100%;height:auto;max-height:min(80vh,780px)}
 .plc-z{transform-origin:0 0;transition:transform 520ms var(--eo)}
-.plc-p{fill:var(--plc-tierra);stroke:#2E2E34;stroke-width:.6}
-.plc-p.hay{fill:var(--plc-hay);stroke:#45454C}
-.plc-p.on{fill:var(--plc-on);stroke:#F6F6F6;stroke-width:1.2}
-.plc-recuadro{fill:rgba(11,11,13,.6);stroke:#45454C;stroke-width:1;stroke-dasharray:4 3}
+.plc-p{fill:var(--m-tierra);stroke:var(--m-borde);stroke-width:.6}
+.plc-p.hay{fill:var(--m-hay)}
+.plc-p.on{fill:var(--m-on);stroke:var(--m-on-borde);stroke-width:1.2}
+.plc-recuadro{fill:none;stroke:var(--m-cand-b);stroke-width:1;stroke-dasharray:4 3}
 .plc-pin{cursor:pointer;outline:none}
 .plc-pin-toque{fill:transparent}
 .plc-pin.otro{opacity:.45}
-.plc-pin-c{fill:var(--verde);stroke:#030304;stroke-width:0}
-.plc-pin.apagado .plc-pin-c{fill:#2A2A2E;stroke:#5A5A62}
-.plc-pin.sel .plc-pin-c,.plc-pin:focus-visible .plc-pin-c{fill:#F6F6F6}
+.plc-pin-c{fill:var(--verde);stroke:var(--m-tb);stroke-width:0}
+.plc-pin.apagado .plc-pin-c{fill:var(--m-cand);stroke:var(--m-cand-b);stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.plc-pin.sel .plc-pin-c,.plc-pin:focus-visible .plc-pin-c{fill:#F6F6F6;stroke:#030304;stroke-width:2px;vector-effect:non-scaling-stroke}
 .plc-pin:hover .plc-pin-c{fill:#5FD3BC}
-.plc-pin.apagado:hover .plc-pin-c{fill:#3A3A40}
+.plc-pin.apagado:hover .plc-pin-c{fill:var(--m-hay)}
 .plc-pin-n{fill:#030304;font-family:Archivo,sans-serif;font-weight:900;text-anchor:middle;pointer-events:none}
-.plc-pin-t{fill:#F6F6F6;font-family:Archivo,sans-serif;font-weight:800;paint-order:stroke;stroke:#0B0B0D;stroke-linejoin:round;pointer-events:none}
-.plc-pin-b{fill:#2A2A2E;stroke:#0B0B0D}
-.plc-pin-cand{fill:none;stroke:#B9B9C0;stroke-width:2.6;pointer-events:none}
-.plc-mapa-todo{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:0;
-  border-radius:4px;background:#F6F6F6;color:#030304;font:800 13px/1 Archivo,sans-serif;font-stretch:108%;cursor:pointer}
+.plc-pin-t{fill:var(--m-t);font-family:Archivo,sans-serif;font-weight:800;paint-order:stroke;stroke:var(--m-tb);stroke-linejoin:round;pointer-events:none}
+.plc-pin-b{fill:var(--m-cand);stroke:var(--m-cand-b);stroke-width:1px;vector-effect:non-scaling-stroke}
+.plc-pin-cand{fill:none;stroke:var(--m-cand-i);stroke-width:2.6;pointer-events:none}
+.plc-mapa-todo{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:0;
+  border-radius:0;background:var(--inv);color:var(--inv-tinta);font:800 13px/1 Archivo,sans-serif;font-stretch:108%;text-transform:uppercase;cursor:pointer}
 .plc-mapa-todo:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.plc-mapa-ley{position:absolute;left:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font:600 13px/1 Archivo,sans-serif;color:var(--m-ley);pointer-events:none}
+.plc-mapa-ley span{display:inline-flex;align-items:center;gap:6px}
+.plc-mapa-ley i{display:inline-block;width:11px;height:11px;border-radius:50%}
+.plc-mapa-ley i.ab{background:var(--verde)}
+.plc-mapa-ley i.ta{background:var(--m-cand);box-shadow:inset 0 0 0 2px var(--m-cand-b)}
 .plc-mapa-pie{margin:8px 0 0;font:500 13px/1.45 Archivo,sans-serif;color:var(--gris)}
 
-/* las ciudades del país elegido: sobre el fondo del tema */
-.plc-ciudades{display:flex;flex-wrap:wrap;gap:8px}
-.plc-chip.claro{border-color:var(--suave);color:var(--tinta);min-height:38px}
-.plc-chip.claro span{color:var(--gris)}
-.plc-chip.claro:hover{border-color:var(--linea)}
-.plc-chip.claro.on{background:var(--inv);border-color:var(--inv);color:var(--inv-tinta)}
-.plc-chip.claro.on span{color:var(--inv-tinta);opacity:.7}
-.plc-chip.claro.apagado{color:var(--gris)}
+/* ── el cartel: el line-up ── */
+.plc-cartel{padding-bottom:40px}
+.plc-cartel-g{display:grid;gap:22px;min-width:0}
+.plc-cartel-g>*{min-width:0}
+.plc-lineas{display:grid;gap:18px;align-content:start}
+.plc-linea{margin:0;line-height:1.32;overflow-wrap:anywhere}
+.plc-linea.sel{outline:2px solid var(--verde);outline-offset:8px}
+.plc-ciu{display:inline-block;margin-right:12px;padding:3px 6px;vertical-align:.25em;background:#F6F6F6;color:#030304;font:700 13px/1 "Barlow Condensed",sans-serif;
+  letter-spacing:.08em;text-transform:uppercase}
+.plc-ciu.osc{display:inline-flex;align-items:center;gap:5px;background:#26262B;color:#C9C9C4}
+.plc-ciu.boton{appearance:none;display:inline-flex;align-items:center;gap:7px;min-height:30px;border:0;border-radius:0;cursor:pointer}
+.plc-ciu.boton:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.plc-nom{display:inline;padding:0 3px;background:transparent;color:#F6F6F6;cursor:pointer;font:900 18px/1.25 Archivo,sans-serif;
+  font-stretch:112%;text-transform:uppercase;text-align:left;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.plc-nom.t1{font-size:28px;line-height:1.12}
+.plc-nom.t2{font-size:22px}
+.plc-nom.chico{font-size:16px;color:#D9D9D4}
+@media (hover:hover){.plc-nom:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}}
+.plc-nom,.plc-bars button,.plc-ver,.plc-en-masb,.plc-pin{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.plc-nom:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.plc-nom[aria-pressed=true]{background:#F6F6F6;color:#030304;text-decoration:none}
+.plc-nom small{display:inline;white-space:nowrap;margin-left:8px;padding:4px 6px 3px;background:#F6F6F6;color:#030304;vertical-align:.28em;font:700 14px/1 "Barlow Condensed",sans-serif;
+  letter-spacing:.06em;text-transform:uppercase}
+.plc-nom small.hoy{background:var(--magenta);color:#FFFFFF}
+.plc-nom[aria-pressed=true] small{background:#030304;color:#F6F6F6}
+.plc-nom[aria-pressed=true] small.hoy{background:var(--magenta);color:#FFFFFF}
+.plc-item:not(:last-child)::after{content:"/";margin:0 9px 0 8px;color:#8E8E96;font:900 18px/1 Archivo,sans-serif}
+/* las tapadas: cinta sobre el nombre que no se ve, del tamaño de un nombre */
+.plc-tapadas{display:inline;font-size:18px;color:#CFCBBB}
+.plc-tapadas .ico{vertical-align:-.1em;margin-right:6px}
+.plc-tapa1{white-space:nowrap}
+.plc-cinta,.plc-cinta-ciu{background:#CFCBBB;color:#030304;
+  clip-path:polygon(0 10%,4% 0,50% 6%,96% 0,100% 12%,98% 50%,100% 90%,95% 100%,50% 94%,4% 100%,0 88%,2% 50%)}
+.plc-cinta{display:inline-block;height:1.05em;margin-right:7px;vertical-align:middle;transform:rotate(-1.2deg)}
+.plc-cinta:nth-child(odd){transform:rotate(.8deg)}
+.plc-tapadas em{font:700 15px/1 "Barlow Condensed",sans-serif;font-style:normal;color:#C9C9C4;vertical-align:middle}
+.plc-solas{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.plc-solas .plc-ciu{margin-right:4px;vertical-align:baseline}
+.plc-cinta-ciu{display:inline-block;padding:6px 12px 5px;font:700 13.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.plc-cinta-ciu:nth-child(even){transform:rotate(-1.5deg)}
+.plc-cinta-ciu:nth-child(odd){transform:rotate(1deg)}
 
-.plc-bloque .sec-t{margin-bottom:12px}
-.plc-cuenta{font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--gris)}
+.plc-grupo{display:grid;gap:12px;padding-bottom:26px;break-inside:avoid}
+.plc-grupo-p{display:flex;align-items:center;gap:10px;margin:0;font:900 15px/1 Archivo,sans-serif;font-stretch:120%;text-transform:uppercase;color:#C9C9C4}
+.plc-ver{appearance:none;justify-self:start;display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-height:36px;padding:0;border:0;
+  border-radius:0;background:transparent;color:#F6F6F6;cursor:pointer;text-align:left;font:700 15px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;
+  text-decoration:underline;text-underline-offset:4px}
+.plc-ver span{font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;color:#B4B4B4;text-decoration:none}
+.plc-ver:hover{color:#FFFFFF;text-decoration-thickness:2px}
+.plc-ver:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.plc-cerca{display:grid;gap:14px;margin-top:8px;padding-top:16px;border-top:2px solid #2A2A30}
+.plc-cerca-t{margin:0;font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#B4B4B4}
+.plc-mas-n{display:inline-block;margin-left:8px;font:700 15px/1 "Barlow Condensed",sans-serif;color:#B4B4B4}
 
-/* ── lo que viene: el día en bloque invertido ── */
-.plc-ag{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.plc-ag-i{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 10px 8px 8px;border-radius:4px;
-  background:var(--caja)}
-.plc-ag-d{display:grid;justify-items:center;align-content:center;height:58px;border-radius:4px;background:var(--inv);color:var(--inv-tinta)}
-.plc-ag-d b{font:900 26px/1 Archivo,sans-serif;font-stretch:115%}
-.plc-ag-d span{font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
-.plc-ag-tx{min-width:0}
-.plc-ag-k{margin:0;font:700 13px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--magenta-tx)}
-.plc-ag-tx h3{margin:2px 0 1px;font:900 16px/1.15 Archivo,sans-serif;font-stretch:110%;text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
-.plc-ag-l{margin:0;font:500 13.5px/1.35 Archivo,sans-serif;color:var(--gris);overflow-wrap:anywhere}
-.plc-ag-a{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border:2px solid var(--linea);border-radius:4px;
-  font:800 12.5px/1 Archivo,sans-serif;text-transform:uppercase;white-space:nowrap}
-.plc-ag-a:hover{background:var(--inv);color:var(--inv-tinta);border-color:var(--inv)}
-.plc-mas{margin-top:10px}
+/* la ficha: una credencial colgada, con su corte arriba */
+.plc-ficha{position:relative;display:grid;gap:10px;padding:32px 18px 18px;background:#F6F6F6;color:#030304}
+.plc-ficha::before{content:"";position:absolute;top:11px;left:50%;width:46px;height:9px;margin-left:-23px;border-radius:5px;background:var(--fondo)}
+.plc-ficha-k{display:flex;flex-wrap:wrap;gap:6px}
+.plc-tipo,.plc-socia{font:700 12.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;background:#030304;color:#F6F6F6}
+.plc-socia{background:var(--magenta);color:#FFFFFF}
+.plc-ficha h3{margin:0;font:900 24px/1.05 Archivo,sans-serif;font-stretch:115%;text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
+.plc-ficha-donde{display:flex;align-items:center;gap:8px;margin:0;font:700 14px/1.25 Archivo,sans-serif;color:#3A3A36}
+.plc-ficha dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:4px 0;padding-top:10px;border-top:1.5px dashed #B4B4AC}
+.plc-ficha dt{font:700 14px/1.3 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#55554F}
+.plc-ficha dd{margin:0;font:700 14px/1.3 Archivo,sans-serif;overflow-wrap:anywhere}
+.plc-ficha dd.hoy{color:#D0106A}
+.plc-ficha-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.plc-ficha .btn{min-height:44px;padding:0 12px;white-space:normal;text-align:center;font-size:13px;line-height:1.15;overflow-wrap:anywhere}
+.plc-ficha .btn.blanco{background:#030304;color:#F6F6F6}
+.plc-ficha .btn.borde{border-color:#030304;color:#030304}
+.plc-ficha-en{margin:14px 0 6px;max-width:440px}
 
-/* ── las plazas: fichas de piel ── */
-.plc-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
-.plc-pl{display:grid;gap:5px;align-content:start;padding:12px 14px 12px;border-radius:4px;background:var(--caja);border-top:4px solid var(--verde);min-width:0}
-.plc-pl-k{display:flex;flex-wrap:wrap;gap:6px}
-.plc-tipo,.plc-socia{font:700 12.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:2px;
-  background:var(--inv);color:var(--inv-tinta)}
-.plc-socia{background:var(--magenta);color:#fff}
-.plc-pl h3{margin:2px 0 0;font:900 18px/1.1 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
-.plc-pl-donde{margin:0;font:600 13.5px/1.3 Archivo,sans-serif;color:var(--gris)}
-.plc-pl-fija,.plc-pl-prox{margin:2px 0 0;display:flex;gap:6px;align-items:flex-start;font:700 13.5px/1.35 Archivo,sans-serif}
-.plc-pl-fija .ico{margin-top:1px}
-.plc-pl-pie{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;margin-top:6px;padding-top:8px;
-  border-top:1px solid var(--suave);font:500 13px/1.3 Archivo,sans-serif;color:var(--gris)}
-.plc-pl-pie a{display:inline-flex;align-items:center;min-height:32px;color:var(--tinta);font-weight:800;text-decoration:underline;
-  text-underline-offset:2px;overflow-wrap:anywhere}
+/* la llamada del Pase: una calcomanía con la punta doblada */
+.plc-destapa{position:relative;display:grid;gap:14px;margin-top:30px;padding:20px 24px 20px 22px;background:#F6F6F6;color:#030304;transform:rotate(-.6deg);
+  box-shadow:6px 6px 0 var(--verde)}
+.plc-destapa::before,.plc-destapa::after{content:"";position:absolute;top:0;right:0;width:24px;height:24px}
+.plc-destapa::before{background:var(--fondo);clip-path:polygon(0 0,100% 0,100% 100%)}
+.plc-destapa::after{background:#C6C6BE;clip-path:polygon(0 0,100% 100%,0 100%)}
+.plc-destapa b{display:block;font:900 24px/1.05 Archivo,sans-serif;font-stretch:120%;text-transform:uppercase}
+.plc-destapa p{margin:6px 0 0;font:500 14px/1.45 Archivo,sans-serif;color:#3A3A36;max-width:62ch}
+.plc-destapa .btn{justify-self:start;white-space:normal;text-align:center;line-height:1.15}
+.plc-ya{margin:26px 0 0;font:700 14px/1.4 Archivo,sans-serif;color:#C9C9C4}
+.plc-nada{font-weight:700;color:var(--gris)}
 
-/* ── lo que se ve con el Premium: el bloque negro con la llamada ── */
-.plc-bloq{display:grid;gap:12px;margin-top:12px;padding:16px;border-radius:4px;background:var(--plc-negro);color:#EFEFEF;border-left:4px solid #5A5A62}
-.plc-bloq-cab{display:flex;gap:12px;align-items:flex-start}
-.plc-bloq-cab .ico{color:#B9B9C0;margin-top:2px}
-.plc-bloq-cab p{margin:0;font:500 14px/1.45 Archivo,sans-serif;color:#C9C9D1;max-width:62ch}
-.plc-bloq-cab b{display:block;font:900 18px/1.15 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;color:#F6F6F6;margin-bottom:2px}
-.plc-bloq-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.plc-bloq-l li{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px dashed #5A5A62;border-radius:4px;
-  font:700 13px/1.2 Archivo,sans-serif;color:#B9B9C0}
-.plc-bloq-b{justify-self:start;white-space:normal;text-align:center;line-height:1.15}
+@media (prefers-reduced-motion:reduce){.plc-z,.plc-en,.plc-bars button,.plc-en-masb,.plc-ver{transition:none}.plc-sello{animation:none;opacity:.9}}
 
-@media (prefers-reduced-motion:reduce){.plc-z,.plc-chip{transition:none}}
-
-/* la compu: la portada en dos columnas, los países bajan de renglón y el mapa acompaña a la columna de la derecha */
+/* ── la compu ── */
 @media (min-width:900px){
-  .app .plc-cab{grid-template-columns:minmax(0,1fr) minmax(0,440px);align-items:end;gap:40px;padding:36px var(--gut) 22px}
-  .app .plc-paises{flex-wrap:wrap;overflow:visible;padding:0 var(--gut) 26px}
-  .app .plc-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
-  .app .plc-izq{position:sticky;top:76px}
-  .app .plc-h1{font-size:46px}
+  .app .plc-cab{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:40px;padding:40px var(--gut) 26px}
+  .app .plc-h1{font-size:64px;gap:10px 16px}
+  .app .plc-h1 span{padding:10px 18px 8px}
+  .app .plc-cifras{grid-template-columns:repeat(4,auto);column-gap:34px}
+  .app .plc-cifras dd{font-size:46px}
+  .app .plc-viene{padding:8px var(--gut) 44px}
+  .app .plc-viene-cab h2{font-size:30px}
+  .app .plc-ens{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:stretch;gap:22px}
+  .app .plc-ens.solo{grid-template-columns:minmax(0,1fr)}
+  .app .plc-tira>li{flex:1 1 auto;display:grid}
+  .app .plc-en.grande{grid-template-columns:150px minmax(0,1fr);min-height:340px;transform:rotate(-.5deg)}
+  .app .plc-en.grande .plc-en-talon b{font-size:92px}
+  .app .plc-en.grande .plc-en-talon span{font-size:18px}
+  .app .plc-en.grande .plc-en-c{padding:28px 48px 20px 28px}
+  .app .plc-en-hora{font-size:64px}
+  .app .plc-en.grande h3{font-size:52px}
+  .app .plc-en.grande .plc-en-l{font-size:15px}
+  .app .plc-en-talon .plc-sello{font-size:26px;margin-top:22px;padding:5px 12px 4px}
+  .app .plc-cod-b{width:150px;height:38px}
+  .app .plc-ens.solo .plc-en.grande{min-height:300px}
+  .app .plc-pais-g{grid-template-columns:380px minmax(0,1fr);gap:30px;align-items:start}
+  .app .plc-bars button{min-height:34px}
+  .app .plc-cartel-g{grid-template-columns:minmax(0,1fr) 340px;gap:36px;align-items:start}
+  .app .plc-cartel-g.todos{grid-template-columns:minmax(0,1fr)}
+  .app .plc-lineas.todos{display:block;columns:3;column-gap:36px}
+  .app .plc-lineas.todos .plc-grupo{display:grid}
+  .app .plc-lineas:not(.todos) .plc-nom{font-size:22px}
+  .app .plc-lineas:not(.todos) .plc-nom.t1{font-size:46px;line-height:1.06}
+  .app .plc-lineas:not(.todos) .plc-nom.t2{font-size:31px}
+  .app .plc-lineas:not(.todos) .plc-nom.chico{font-size:18px}
+  .app .plc-lineas:not(.todos) .plc-tapadas{font-size:26px}
+  .app .plc-ficha-lado{position:sticky;top:84px}
+  .app .plc-destapa{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:26px;padding:22px 30px 22px 26px}
+  .app .plc-destapa b{font-size:28px}
 }
 @container plc (max-width:420px){
-  .plc-cifras dd{font-size:32px}
-  .plc-ag-i{grid-template-columns:52px minmax(0,1fr)}
-  .plc-ag-d{height:52px}
-  .plc-ag-a{grid-column:2;justify-self:start;min-height:36px}
+  .plc-cifras dd{font-size:30px}
+  .plc-en.grande{grid-template-columns:84px minmax(0,1fr)}
+  .plc-en.grande .plc-en-talon b{font-size:46px}
+  .plc-en.grande .plc-en-c{padding:18px 34px 14px 16px}
+  .plc-en-hora{font-size:40px}
+  .plc-en-talon .plc-sello{font-size:15px;padding:3px 6px 2px}
+  .plc-bars button{grid-template-columns:22px minmax(0,1fr) 64px 54px;gap:8px;padding:0 6px}
 }
