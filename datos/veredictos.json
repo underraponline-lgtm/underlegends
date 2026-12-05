@@ -13332,6 +13332,17 @@
    "ganador": "COLESITO",
    "votos": "1–0"
   },
+  "1578899093177106513": {
+   "id": "1578899093177106513",
+   "sv": "ＳＮＡＫＥ 🐍 ＲＡＰ",
+   "g": "492346406976356374",
+   "canal": "863208026508623883",
+   "pub": 1796509278340,
+   "a": "MCO",
+   "b": "FAZER",
+   "ganador": "MCO",
+   "votos": "2–0"
+  },
   "1578899742098854091": {
    "id": "1578899742098854091",
    "sv": "#LaCrew ||🎤ACADEMIA DE RAP 🎤",
@@ -13342,6 +13353,28 @@
    "b": "TOKIO 🇦🇷",
    "ganador": "DANCOLL 🇻🇪",
    "votos": "1–0"
+  },
+  "1578901862458064979": {
+   "id": "1578901862458064979",
+   "sv": "#LaCrew ||🎤ACADEMIA DE RAP 🎤",
+   "g": "765045834647339038",
+   "canal": "1309238412976590908",
+   "pub": 1796509938588,
+   "a": "KOURIER 🇲🇽",
+   "b": "FRENÉTICO 🇨🇺",
+   "ganador": "KOURIER 🇲🇽",
+   "votos": "1–0"
+  },
+  "1578904484845985803": {
+   "id": "1578904484845985803",
+   "sv": "ＳＮＡＫＥ 🐍 ＲＡＰ",
+   "g": "492346406976356374",
+   "canal": "863208026508623883",
+   "pub": 1796510563814,
+   "a": "AGUS",
+   "b": "COLESITO",
+   "ganador": "AGUS",
+   "votos": "2–0"
   }
  },
  "llaves": {
@@ -15757,8 +15790,8 @@
    "g": "492346406976356374",
    "canal": "863208026508623883",
    "pub": 1796508738580,
-   "ed": 1796509278340,
-   "texto": "`[ CUARTOS ]`\n⌞BAU⌝ 🆚 ⌞COLESITO⌝\n⌞COLESITO⌝ 🆚 ⌞BAU⌝\n⌞MCO⌝ 🆚 ⌞FAZER⌝",
+   "ed": 1796511114033,
+   "texto": "`[ CUARTOS ]`\n⌞BAU⌝ 🆚 ⌞COLESITO⌝\n⌞COLESITO⌝ 🆚 ⌞BAU⌝\n⌞MCO⌝ 🆚 ⌞FAZER⌝\n⌞JUANPA⌝ 🆚 ⌞ROAD⌝\n⌞AGUS⌝ 🆚 ⌞COLESITO⌝\n⌞JUANPA⌝ 🆚 ⌞MCO⌝",
    "batallas": [
     [
      "CUARTOS",
@@ -15785,6 +15818,61 @@
      [
       "MCO",
       "FAZER"
+     ],
+     "MCO",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "JUANPA",
+      "ROAD"
+     ],
+     "ROAD",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "AGUS",
+      "COLESITO"
+     ],
+     "AGUS",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "JUANPA",
+      "MCO"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ]
+   ]
+  },
+  "1578904948068847788": {
+   "id": "1578904948068847788",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796510674255,
+   "ed": 1796510924522,
+   "texto": "`[ CLASIFICATORIAS ]`\n⌞KEIDER⌝ 🆚 ⌞PICHULA MC⌝ 🆚 ⌞MITO⌝ 🆚 ⌞SNOW⌝ 🆚 ⌞MARCOS⌝ 🆚 ⌞DARNBLES⌝",
+   "batallas": [
+    [
+     "CLASIFICATORIAS",
+     [
+      "KEIDER",
+      "PICHULA MC",
+      "MITO",
+      "SNOW",
+      "MARCOS",
+      "DARNBLES"
      ],
      null,
      "última ronda y no dice campeón",

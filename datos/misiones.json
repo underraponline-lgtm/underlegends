@@ -7818,6 +7818,13 @@
      0,
      0
     ],
+    "Lizzenin🇨🇴": [
+     1,
+     0,
+     16,
+     0,
+     0
+    ],
     "Lord Viruzz": [
      2,
      0,
@@ -7945,7 +7952,7 @@
      0
     ],
     "Mito": [
-     8,
+     7,
      0,
      1,
      0,
@@ -15860,13 +15867,6 @@
      0,
      0
     ],
-    "AbrahamSRRL": [
-     1,
-     0,
-     0,
-     0,
-     0
-    ],
     "Adriagner": [
      0,
      1,
@@ -16108,7 +16108,7 @@
     "Dios": [
      1,
      4,
-     9,
+     7,
      0,
      0
     ],
@@ -16128,8 +16128,8 @@
     ],
     "Drexx": [
      1,
-     3,
-     3,
+     1,
+     1,
      0,
      0
     ],
@@ -16238,13 +16238,6 @@
      0,
      0
     ],
-    "Geremy": [
-     1,
-     0,
-     0,
-     0,
-     0
-    ],
     "Gian": [
      1,
      0,
@@ -16267,20 +16260,13 @@
      0
     ],
     "Gus": [
-     1,
-     1,
-     1,
      0,
-     0
-    ],
-    "HAT": [
-     1,
      0,
      0,
      0,
      0
     ],
-    "HJT": [
+    "HAT": [
      1,
      0,
      0,
@@ -16358,7 +16344,7 @@
      0
     ],
     "Kochi": [
-     1,
+     0,
      0,
      0,
      0,
@@ -16469,17 +16455,10 @@
      0,
      0
     ],
-    "Liberia": [
-     1,
-     1,
-     1,
-     0,
-     0
-    ],
     "Lilñaño": [
      1,
-     3,
-     3,
+     2,
+     2,
      0,
      0
     ],
@@ -16646,8 +16625,8 @@
     ],
     "Monet": [
      1,
+     2,
      3,
-     5,
      0,
      0
     ],
@@ -17307,7 +17286,6 @@
     "0223 🇧🇧": 300,
     "19 FLEIVA WACK": 600,
     "AbrahamH": 900,
-    "AbrahamSRRL": 300,
     "Agus": 300,
     "Akuseru": 300,
     "Andres": 300,
@@ -17333,7 +17311,7 @@
     "Dios": 2900,
     "Dominick": 600,
     "Drakm": 300,
-    "Drexx": 1500,
+    "Drexx": 900,
     "Dynoco": 300,
     "Dyzz": 300,
     "EIDP": 1700,
@@ -17344,13 +17322,10 @@
     "Flow real": 300,
     "Focox": 300,
     "Geoka": 300,
-    "Geremy": 300,
     "Gian": 300,
     "Gocho": 900,
     "Guess": 300,
-    "Gus": 300,
     "HAT": 300,
-    "HJT": 300,
     "Inku": 300,
     "Itohimo": 600,
     "Ivan": 300,
@@ -17359,7 +17334,6 @@
     "Julix": 300,
     "Kaizz": 300,
     "Keider": 900,
-    "Kochi": 300,
     "Konan": 300,
     "Kronos": 300,
     "Kuni": 300,
@@ -17369,8 +17343,7 @@
     "Lalox": 300,
     "Leiter": 300,
     "Leonart": 300,
-    "Liberia": 300,
-    "Lilñaño": 900,
+    "Lilñaño": 300,
     "LitKunai": 300,
     "Lobatn": 300,
     "Lord Viruzz": 300,
@@ -17388,7 +17361,7 @@
     "Miniboy": 300,
     "Minis": 300,
     "Mito": 900,
-    "Monet": 2900,
+    "Monet": 300,
     "Mr.Kude": 800,
     "NC": 300,
     "NXUZ": 300,
@@ -17737,6 +17710,15 @@
       "CH"
      ]
     },
+    "Efimero": {
+     "d": [
+      5
+     ],
+     "s": [
+      "WOF",
+      "CH"
+     ]
+    },
     "EmiZor": {
      "d": [
       6
@@ -17862,7 +17844,6 @@
     },
     "Lilñaño": {
      "d": [
-      2,
       5
      ],
      "s": [
@@ -18433,17 +18414,6 @@
      ],
      0
     ],
-    "AbrahamSRRL": [
-     "Lilñaño",
-     "revancha",
-     [
-      697,
-      "FFA",
-      "25/11",
-      "octavos"
-     ],
-     0
-    ],
     "Abyssus": [
      "Lalox",
      "revancha",
@@ -18468,7 +18438,7 @@
      0
     ],
     "Agente sombra": [
-     "Akuseru",
+     "0223 🇧🇧",
      "escena",
      null,
      0
@@ -18622,7 +18592,7 @@
      0
     ],
     "CJ": [
-     "Lilñaño",
+     "Julda",
      "escena",
      null,
      0
@@ -18684,7 +18654,7 @@
      0
     ],
     "Chop": [
-     "OKAM",
+     "Dios",
      "escena",
      null,
      0
@@ -19075,17 +19045,6 @@
      null,
      0
     ],
-    "Geremy": [
-     "Monet",
-     "revancha",
-     [
-      697,
-      "FFA",
-      "25/11",
-      "octavos"
-     ],
-     0
-    ],
     "Gian": [
      "BLITZ",
      "escena",
@@ -19110,24 +19069,13 @@
      0
     ],
     "Gus": [
-     "Dios",
-     "revancha",
-     [
-      697,
-      "FFA",
-      "25/11",
-      "cuartos"
-     ],
+     "Ariaxer",
+     "escena",
+     null,
      1
     ],
     "HAT": [
      "Sanito",
-     "escena",
-     null,
-     0
-    ],
-    "HJT": [
-     "Lalox",
      "escena",
      null,
      0
@@ -19220,7 +19168,7 @@
      0
     ],
     "Juanpa": [
-     "Kourier",
+     "Lilñaño",
      "escena",
      null,
      0
@@ -19339,14 +19287,9 @@
      0
     ],
     "Kochi": [
-     "Drexx",
-     "revancha",
-     [
-      697,
-      "FFA",
-      "25/11",
-      "octavos"
-     ],
+     "Efimero",
+     "escena",
+     null,
      0
     ],
     "Konan": [
@@ -19493,26 +19436,10 @@
      null,
      0
     ],
-    "Liberia": [
-     "Drexx",
-     "revancha",
-     [
-      697,
-      "FFA",
-      "25/11",
-      "cuartos"
-     ],
-     0
-    ],
     "Lilñaño": [
-     "Monet",
-     "revancha",
-     [
-      697,
-      "FFA",
-      "25/11",
-      "cuartos"
-     ],
+     "Kourier",
+     "escena",
+     null,
      0
     ],
     "LitKunai": [
@@ -19586,7 +19513,7 @@
      0
     ],
     "MTZ": [
-     "Tmax Turbo [PN]",
+     "1200",
      "escena",
      null,
      0
@@ -20096,7 +20023,7 @@
      0
     ],
     "Rodas": [
-     "crakero",
+     "Julda",
      "escena",
      null,
      0
@@ -21665,7 +21592,6 @@
   "AREZ": 300,
   "Abraham": 300,
   "AbrahamH": 4000,
-  "AbrahamSRRL": 300,
   "Abyssus": 6800,
   "Adriagner": 4700,
   "Agente sombra": 600,
@@ -21738,7 +21664,7 @@
   "Dominick": 6500,
   "Drakm": 300,
   "Drelain": 300,
-  "Drexx": 6100,
+  "Drexx": 5500,
   "Drezz🇵🇪": 300,
   "Drope": 600,
   "Dynoco": 3100,
@@ -21779,16 +21705,14 @@
   "GARZXI": 300,
   "Gcnehitor": 300,
   "Geoka": 6000,
-  "Geremy": 300,
   "Gero": 300,
   "Gian": 300,
   "Global Hustler": 1000,
   "Gocho": 3100,
   "Guess": 4800,
-  "Gus": 2100,
+  "Gus": 1800,
   "HAT": 300,
   "HH": 300,
-  "HJT": 300,
   "HOTU": 1000,
   "Hardcore": 300,
   "Hassan": 300,
@@ -21833,7 +21757,7 @@
   "Keozz": 1300,
   "Keplatoo🇪🇸": 600,
   "Kminant": 300,
-  "Kochi": 600,
+  "Kochi": 300,
   "Kochi2011": 2900,
   "Konan": 600,
   "Korey": 300,
@@ -21862,8 +21786,8 @@
   "Leopold sedar 🇸🇳": 300,
   "Leyenda": 1200,
   "Liam": 300,
-  "Liberia": 8300,
-  "Lilñaño": 2700,
+  "Liberia": 8000,
+  "Lilñaño": 2100,
   "LitKunai": 900,
   "Lobatn": 300,
   "Lord Viruzz": 5300,
@@ -21907,7 +21831,7 @@
   "Mito": 7200,
   "Mochi DG": 300,
   "Molusco": 6700,
-  "Monet": 4800,
+  "Monet": 2200,
   "Mosquitrap 🦟": 5000,
   "Motera": 4200,
   "Mr.Kude": 1400,

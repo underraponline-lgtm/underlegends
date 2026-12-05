@@ -85,28 +85,6 @@
 "tit": "Debe entender beat 808 audio official de filozico ",
 "de": "No soy filo",
 "img": "https://i.ytimg.com/vi/IwcqSwjSW0g/hqdefault.jpg"
-},
-{
-"id": "1568032127608430672-0",
-"t": "2026-11-05T22:39:51Z",
-"sv": "SR",
-"quien": "Jothaze",
-"url": "https://youtu.be/5pS5zNptljY?si=Vnh9yyK62Agw9mby",
-"plat": "yt",
-"vid": "5pS5zNptljY",
-"tit": "RUBIK - HIPNOSIS (Visualizer)",
-"de": "R.U.B.I.K",
-"img": "https://i.ytimg.com/vi/5pS5zNptljY/hqdefault.jpg"
-},
-{
-"id": "1568032127608430672-1",
-"t": "2026-11-05T22:39:51Z",
-"sv": "SR",
-"quien": "Jothaze",
-"url": "https://open.spotify.com/track/1U8yknIGFlrJAfyEW9yIZA?si=izCppb7wQ9mqOQRPWL03Hg&utm_source=copy-link&rowId=5daf0948546fd5c8",
-"plat": "sp",
-"tit": "HIPNOSIS",
-"de": ""
 }
 ],
 "liga": [
@@ -774,15 +752,6 @@
 "mano": [],
 "quitar": [],
 "oembed": {
-"https://youtu.be/5pS5zNptljY?si=Vnh9yyK62Agw9mby": {
-"tit": "RUBIK - HIPNOSIS (Visualizer)",
-"de": "R.U.B.I.K",
-"img": "https://i.ytimg.com/vi/5pS5zNptljY/hqdefault.jpg"
-},
-"https://open.spotify.com/track/1U8yknIGFlrJAfyEW9yIZA?si=izCppb7wQ9mqOQRPWL03Hg&utm_source=copy-link&rowId=5daf0948546fd5c8": {
-"tit": "HIPNOSIS",
-"de": ""
-},
 "https://youtu.be/IwcqSwjSW0g?si=uonFJMuoJXs24Y8A": {
 "tit": "Debe entender beat 808 audio official de filozico ",
 "de": "No soy filo",
