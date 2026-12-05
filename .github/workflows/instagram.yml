@@ -4,14 +4,19 @@
 name: instagram
 
 on:
+  # 📍 las plazas, una vez por día a las 3 AM ET (Dlx, 05/12/2026: «una vez al día… mejor a las 3am»): 08:00 UTC es 3 AM
+  # en invierno (4 AM con el horario de verano). A esa hora el ciclo duerme, así que la IA de los afiches no le quita
+  # cupo a los de Discord; y el cupo de Workers AI ya se renovó a las 8 PM ET
+  schedule:
+    - cron: '0 8 * * *'
   workflow_dispatch:
     inputs:
       que:
-        description: ver (no publica) · reel · semana · noches (publica eso ya) · cuentas · afiches (leen la lista privada; afiches deja las plazas en la página)
+        description: ver (no publica) · reel · semana · noches (publica eso ya) · cuentas · afiches · plazas (leen la lista privada; afiches y plazas dejan las plazas en la página)
         required: true
         default: ver
         type: choice
-        options: [ver, reel, semana, noches, cuentas, afiches]
+        options: [ver, reel, semana, noches, cuentas, afiches, plazas]
 
 concurrency:
   group: instagram
@@ -37,7 +42,7 @@ jobs:
       - name: instagram
         env:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
-          QUE: ${{ inputs.que }}
+          QUE: ${{ inputs.que || 'plazas' }}
           PYTHONIOENCODING: utf-8
         run: |
           export UL_RAIZ="$GITHUB_WORKSPACE"
@@ -46,6 +51,15 @@ jobs:
           if [ "$QUE" = cuentas ]; then cd m && python plazas_ig.py --lote 30 2>/dev/null | grep -E '^cuentas:' || echo "cuentas: no anduvo"; exit 0; fi
           # 🗺️ y después de leer los afiches, lo que ve la página «Plazas cerca de ti» (04/12/2026): a KV (`plazas:web`), con UN
           # pedido y sólo si cambió. También en números
+          # 🔁 «plazas» (la corrida diaria, 05/12/2026): refresca 40 cuentas (que «activa» siga siendo verdad), lee los
+          # afiches nuevos (tope 20) y arma la página. Lo programado no trae `que`: cae acá
+          if [ "$QUE" = plazas ]; then
+            cd m
+            python plazas_ig.py --refrescar 40 2>/dev/null | grep -E '^cuentas:' || echo "cuentas: no anduvo"
+            python plazas_ig.py --afiches 2>/dev/null | grep -E '^afiches:' || echo "afiches: no anduvo"
+            python plazas_ig.py --publicar 2>/dev/null | grep -E '^plazas:' || echo "plazas: no anduvo"
+            exit 0
+          fi
           if [ "$QUE" = afiches ]; then
             cd m
             python plazas_ig.py --afiches 2>/dev/null | grep -E '^afiches:' || echo "afiches: no anduvo"
