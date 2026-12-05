@@ -2879,5 +2879,31 @@
   "sv": "DDF",
   "t_pregunta": "2026-12-02T22:53:46+00:00"
  },
+ "1578520163941097523": {
+  "autor": "832733202769641554",
+  "canal": "1337126410354950195",
+  "canal_pregunta": "1337126410354950195",
+  "cuando": "2026-12-04T21:15:34.570000+00:00",
+  "donde": "llave",
+  "evento": "Zamo cup",
+  "fecha": "04/12",
+  "llave": "1578520163941097523",
+  "pregunta": "1578579466614083627",
+  "preguntada": "2026-12-04 8:11 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "Carlos",
+     "Mknoli🇨🇱"
+    ],
+    "ronda": "CUARTOS"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": false,
+  "staff_probado": false,
+  "sv": "FVS",
+  "t_pregunta": "2026-12-05T01:11:13+00:00"
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }
