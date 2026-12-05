@@ -85,7 +85,7 @@
       ],
       [
        14,
-       "Frenético 🇨🇺"
+       "Frenético"
       ]
      ]
     ],
@@ -427,11 +427,15 @@
     ],
     [
      "MaYeuTyK",
-     68,
-     17,
-     4,
-     0,
+     61,
+     18,
+     5,
+     2,
      [
+      [
+       -14,
+       "Makmah"
+      ],
       [
        -20,
        "Corvo"
@@ -439,10 +443,6 @@
       [
        -18,
        "Majiztral"
-      ],
-      [
-       17,
-       "Kuni"
       ]
      ]
     ]
@@ -552,6 +552,27 @@
       [
        6,
        "Agente sombra"
+      ]
+     ]
+    ],
+    [
+     "Makmah",
+     64,
+     20,
+     5,
+     2,
+     [
+      [
+       12,
+       "Motera"
+      ],
+      [
+       14,
+       "MaYeuTyK"
+      ],
+      [
+       -15,
+       "Kourier"
       ]
      ]
     ],
@@ -870,10 +891,14 @@
     [
      "Dominick",
      40,
-     11,
+     12,
      5,
      1,
      [
+      [
+       -14,
+       "Motera"
+      ],
       [
        15,
        "Zanti"
@@ -881,10 +906,6 @@
       [
        -19,
        "Paria"
-      ],
-      [
-       -16,
-       "19 FLEIVA WACK"
       ]
      ]
     ],
@@ -906,27 +927,6 @@
       [
        19,
        "Kaizz"
-      ]
-     ]
-    ],
-    [
-     "Makmah",
-     38,
-     18,
-     5,
-     1,
-     [
-      [
-       -15,
-       "Kourier"
-      ],
-      [
-       -18,
-       "Molusco"
-      ],
-      [
-       10,
-       "Dios"
       ]
      ]
     ],
@@ -1221,6 +1221,23 @@
      ]
     ],
     [
+     "Cinexfilo",
+     26,
+     2,
+     5,
+     1,
+     [
+      [
+       14,
+       "Mathhias"
+      ],
+      [
+       13,
+       "Leyenda"
+      ]
+     ]
+    ],
+    [
      "MTZ",
      25,
      8,
@@ -1238,6 +1255,27 @@
       [
        17,
        "MaYeuTyK"
+      ]
+     ]
+    ],
+    [
+     "Motera",
+     25,
+     3,
+     5,
+     1,
+     [
+      [
+       15,
+       "Mathhias"
+      ],
+      [
+       -12,
+       "Makmah"
+      ],
+      [
+       14,
+       "Dominick"
       ]
      ]
     ],
@@ -1803,7 +1841,7 @@
      [
       [
        -17,
-       "Frenético 🇨🇺"
+       "Frenético"
       ],
       [
        13,
@@ -1976,7 +2014,7 @@
      ]
     ],
     [
-     "Frenético 🇨🇺",
+     "Frenético",
      3,
      2,
      5,
@@ -2031,6 +2069,27 @@
       [
        -17,
        "Thaniel"
+      ]
+     ]
+    ],
+    [
+     "Mathhias",
+     0,
+     9,
+     5,
+     0,
+     [
+      [
+       -15,
+       "Motera"
+      ],
+      [
+       -14,
+       "Cinexfilo"
+      ],
+      [
+       13,
+       "Mc Glock"
       ]
      ]
     ],
@@ -2094,27 +2153,6 @@
       [
        -14,
        "Xervoe"
-      ]
-     ]
-    ],
-    [
-     "Mathhias",
-     0,
-     6,
-     5,
-     0,
-     [
-      [
-       -13,
-       "CrisZJ"
-      ],
-      [
-       -14,
-       "Monet"
-      ],
-      [
-       13,
-       "Dantemx"
       ]
      ]
     ],
@@ -2518,6 +2556,27 @@
      ]
     ],
     [
+     "Leyenda",
+     0,
+     3,
+     5,
+     0,
+     [
+      [
+       -13,
+       "Cinexfilo"
+      ],
+      [
+       -15,
+       "Saiko"
+      ],
+      [
+       -16,
+       "Colesito"
+      ]
+     ]
+    ],
+    [
      "MCNadie",
      0,
      3,
@@ -2903,23 +2962,6 @@
      ]
     ],
     [
-     "Leyenda",
-     0,
-     2,
-     5,
-     0,
-     [
-      [
-       -15,
-       "Saiko"
-      ],
-      [
-       -16,
-       "Colesito"
-      ]
-     ]
-    ],
-    [
      "Lord Viruzz",
      0,
      2,
@@ -2933,6 +2975,23 @@
       [
        -8,
        "garesentimental"
+      ]
+     ]
+    ],
+    [
+     "Mc Glock",
+     0,
+     2,
+     5,
+     0,
+     [
+      [
+       -13,
+       "Mathhias"
+      ],
+      [
+       -15,
+       "Molusco"
       ]
      ]
     ],
@@ -3583,19 +3642,6 @@
      ]
     ],
     [
-     "Mc Glock",
-     0,
-     1,
-     5,
-     0,
-     [
-      [
-       -15,
-       "Molusco"
-      ]
-     ]
-    ],
-    [
      "Millonari-O",
      0,
      1,
@@ -4170,14 +4216,6 @@
      []
     ],
     [
-     "Cinexfilo",
-     0,
-     0,
-     5,
-     0,
-     []
-    ],
-    [
      "DIANA 🇦🇷",
      0,
      0,
@@ -4585,7 +4623,8 @@
   ],
   "Dominick": [
    736,
-   753
+   753,
+   754
   ],
   "Drexx": [
    739,
@@ -4605,7 +4644,7 @@
   "Eze": [
    748
   ],
-  "Frenético 🇨🇺": [
+  "Frenético": [
    753
   ],
   "Galaby": [
@@ -4668,7 +4707,8 @@
    737
   ],
   "Leyenda": [
-   750
+   750,
+   754
   ],
   "Lilñaño": [
    753
@@ -4701,7 +4741,8 @@
    744
   ],
   "MaYeuTyK": [
-   753
+   753,
+   754
   ],
   "Magic": [
    736,
@@ -4716,7 +4757,11 @@
    753
   ],
   "Mathhias": [
-   749
+   749,
+   754
+  ],
+  "Mc Glock": [
+   754
   ],
   "Mito": [
    739,
@@ -4725,6 +4770,9 @@
   "Molusco": [
    749,
    750
+  ],
+  "Motera": [
+   754
   ],
   "Musicdum": [
    748
@@ -4966,7 +5014,7 @@
   "Choka": 988,
   "Chop": 1051,
   "Chuwin": 965,
-  "Cinexfilo": 975,
+  "Cinexfilo": 994,
   "Ciro": 988,
   "Clitax": 976,
   "Colesito": 1122,
@@ -5007,7 +5055,7 @@
   "Dm🇵🇪": 970,
   "Dobell": 990,
   "Doble J": 1010,
-  "Dominick": 876,
+  "Dominick": 873,
   "Dorado": 990,
   "Drakm": 977,
   "Drelain": 988,
@@ -5068,7 +5116,7 @@
   "Force 🇪🇸": 976,
   "Forza": 1033,
   "Foto": 970,
-  "Frenético 🇨🇺": 1003,
+  "Frenético": 1003,
   "Fritz": 976,
   "G Master": 966,
   "G meiker": 989,
@@ -5220,7 +5268,7 @@
   "Left🇺🇾": 990,
   "Leonart": 1016,
   "Leopold sedar 🇸🇳": 985,
-  "Leyenda": 825,
+  "Leyenda": 818,
   "Lhyon": 936,
   "Liam": 911,
   "Liberia": 1210,
@@ -5255,13 +5303,13 @@
   "MHS": 919,
   "MTZ": 1073,
   "MZK": 994,
-  "MaYeuTyK": 962,
+  "MaYeuTyK": 954,
   "Mad dog": 1000,
   "Magic": 984,
   "Mail O": 969,
   "Majiztral": 1010,
   "Mak Dok": 983,
-  "Makmah": 1071,
+  "Makmah": 1096,
   "Malva": 941,
   "Manolito🇨🇴": 989,
   "Marcos": 1040,
@@ -5270,12 +5318,12 @@
   "Martines": 995,
   "Marto AR": 1137,
   "Masino": 1064,
-  "Mathhias": 961,
+  "Mathhias": 956,
   "Matias": 990,
   "Mato 🇵🇪": 909,
   "Mau KC": 1020,
   "MauzzitoEmeces": 998,
-  "Mc Glock": 957,
+  "Mc Glock": 933,
   "Mc arepa": 993,
   "Mc dl": 939,
   "Medster": 992,
@@ -5292,7 +5340,7 @@
   "Monamay": 977,
   "Monet": 1006,
   "Mosquitrap 🦟": 1140,
-  "Motera": 1196,
+  "Motera": 1188,
   "Mr.Kude": 991,
   "Musicdum": 933,
   "MvA": 982,
@@ -6551,7 +6599,7 @@
    0,
    0,
    0,
-   5625,
+   8625,
    0
   ],
   "Drexx": [
@@ -6599,7 +6647,7 @@
    0,
    0
   ],
-  "Frenético 🇨🇺": [
+  "Frenético": [
    0,
    0,
    0,
@@ -6776,7 +6824,7 @@
    0,
    0,
    3300,
-   0,
+   3000,
    0
   ],
   "Lilñaño": [
@@ -6857,7 +6905,7 @@
    0,
    0,
    0,
-   2812,
+   5812,
    0
   ],
   "Magic": [
@@ -6893,7 +6941,16 @@
    0,
    0,
    3300,
+   9000,
+   0
+  ],
+  "Mc Glock": [
    0,
+   0,
+   0,
+   0,
+   0,
+   3000,
    0
   ],
   "Mito": [
@@ -6912,6 +6969,15 @@
    0,
    18563,
    0,
+   0
+  ],
+  "Motera": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   10875,
    0
   ],
   "Musicdum": [
@@ -7290,13 +7356,13 @@
   "Dantemx": 8812,
   "DarnBless": 7312,
   "Dios": 18362,
-  "Dominick": 8438,
+  "Dominick": 12938,
   "Drexx": 11425,
   "Dynoco": 10500,
   "EIDP": 5436,
   "El J": 4500,
   "Eze": 7031,
-  "Frenético 🇨🇺": 5625,
+  "Frenético": 5625,
   "Galaby": 9000,
   "Gcnehitor": 2812,
   "Geoka": 4950,
@@ -7315,7 +7381,7 @@
   "LEOZ": 2812,
   "LRS": 936,
   "Lalox": 4500,
-  "Leyenda": 3300,
+  "Leyenda": 6300,
   "Lilñaño": 10125,
   "Lord Viruzz": 2812,
   "Luz": 8906,
@@ -7324,13 +7390,15 @@
   "MCO": 62012,
   "MD": 2812,
   "MTZ": 6000,
-  "MaYeuTyK": 2812,
+  "MaYeuTyK": 5812,
   "Magic": 13219,
   "Majiztral": 3000,
   "Makmah": 17325,
-  "Mathhias": 3300,
+  "Mathhias": 12300,
+  "Mc Glock": 3000,
   "Mito": 3748,
   "Molusco": 18563,
+  "Motera": 10875,
   "Musicdum": 2812,
   "NC": 4500,
   "NXUZ": 5625,

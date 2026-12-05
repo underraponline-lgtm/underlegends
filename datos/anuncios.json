@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-05T23:10:13+00:00",
+ "cuando": "2026-12-05T23:25:57+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -2092,6 +2092,45 @@
    "categoria_id": "1076324234588082206"
   },
   {
+   "nombre": "RED BULL FINAL NACIONAL CHILE",
+   "servidor": "FRZ",
+   "canal": "➣「🏆」eventos",
+   "msg_id": "1578914675482169526",
+   "cuando": "2026-12-05T23:23:13",
+   "canal_id": "1466158091279007754",
+   "guild_id": "838593179187544064",
+   "organizador": "@ajoel",
+   "orgs": [
+    {
+     "n": "ajoel",
+     "id": "563072268830244864"
+    }
+   ],
+   "autor_h": "3f20c1c4a774043d",
+   "cupos_texto": "8/16",
+   "inscriptos": 8,
+   "cupo_total": 16,
+   "rango": "",
+   "modalidad": "",
+   "horario": "",
+   "fecha": "",
+   "premios": "",
+   "staff": {
+    "jurado": [
+     "ajoel",
+     "Olaf",
+     "Mr.kude"
+    ]
+   },
+   "autor": "ajoel",
+   "staff_cuentas": {
+    "ajoel": "563072268830244864",
+    "Olaf": "836666069569110117",
+    "Mr.kude": "832626921538846790"
+   },
+   "categoria_id": "867553625508282369"
+  },
+  {
    "nombre": "DEM BATTLES",
    "servidor": "FRZ",
    "canal": "➣「🏆」eventos",
@@ -2817,41 +2856,6 @@
    "autor": "ajoel",
    "staff_cuentas": {
     "ajoel": "563072268830244864"
-   },
-   "categoria_id": "867553625508282369"
-  },
-  {
-   "nombre": "RAP SIN GROSERIAS",
-   "servidor": "FRZ",
-   "canal": "➣「🏆」eventos",
-   "msg_id": "1505336520649740438",
-   "cuando": "2026-05-16T22:29:54",
-   "canal_id": "1466158091279007754",
-   "guild_id": "838593179187544064",
-   "organizador": "@za0r7",
-   "orgs": [
-    {
-     "n": "za0r7",
-     "id": "1398483999680237628"
-    }
-   ],
-   "autor_h": "dba44aa1a7b59e8e",
-   "cupos_texto": "8/12/16",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "",
-   "fecha": "",
-   "premios": "",
-   "staff": {
-    "jurado": [
-     "za0r7"
-    ]
-   },
-   "autor": "za0r7",
-   "staff_cuentas": {
-    "za0r7": "1398483999680237628"
    },
    "categoria_id": "867553625508282369"
   },
@@ -9596,7 +9600,7 @@
    "staff_cuentas": {},
    "categoria_id": "1344142182197497886",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-05T23:02:22"
+   "inscripciones_cuando": "2026-12-05T23:22:59"
   },
   {
    "nombre": "ALL STAR I",
@@ -9631,7 +9635,7 @@
    "staff_cuentas": {},
    "categoria_id": "1344142182197497886",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-05T23:02:22"
+   "inscripciones_cuando": "2026-12-05T23:22:59"
   },
   {
    "nombre": "EXISTENCIALIST JOURNAL: THE WAR",
@@ -9669,7 +9673,7 @@
    "staff_cuentas": {},
    "categoria_id": "1344142182197497886",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-05T23:02:22"
+   "inscripciones_cuando": "2026-12-05T23:22:59"
   },
   {
    "nombre": "EXISTENCIALIST JOURNAL: THE MULTIVERSE",
@@ -9707,10 +9711,28 @@
    "staff_cuentas": {},
    "categoria_id": "1344142182197497886",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-05T23:02:22"
+   "inscripciones_cuando": "2026-12-05T23:22:59"
   }
  ],
  "oficiales": [
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📩」anuncios",
+   "tit": "🚨 🚨 ES HOY 🚨 🚨",
+   "tx": "🇨🇱 Hoy sábado 5 de diciembre tendremos la Final Nacional de Chile donde se definirá quién representara la bandera chilena en la internacional. ⏳ | Horario del evento por paises: 🇦🇷🇨🇱🇧🇷 — 8:30 p.m. 🇻🇪🇩🇴🇵🇷 — 7:30 p.m. 🇨🇴🇪🇨",
+   "cuando": "2026-12-05T23:21:01",
+   "msg_id": "1578914123855564862",
+   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1578914123855564862"
+  },
+  {
+   "servidor": "ACAD",
+   "canal": "📢┇anuncios・",
+   "tit": "CLASIFICADOS A RBCW INTERNACIONAL",
+   "tx": "PANCHOK 🇨🇱 DELUXE 🇦🇷 CARLOS 🇪🇨 OG 🇻🇪 KOURIER 🇲🇽 DANCOLL 🇻🇪 RBCW MÉXICO 🇲🇽 RBCW COLOMBIA 🇨🇴 RBCW PERÚ 🇵🇪 RBCW CARIBE 🏴‍☠️ RBCW EUPA 🇪🇸🇵🇦 RBCW PLAZAS 🏛 VOTACIONES 🕛",
+   "cuando": "2026-12-05T23:12:50",
+   "msg_id": "1578912062640357480",
+   "link": "https://discord.com/channels/765045834647339038/922299202904653844/1578912062640357480"
+  },
   {
    "servidor": "ACAD",
    "canal": "📢┇anuncios・",
@@ -9728,15 +9750,6 @@
    "cuando": "2026-12-05T22:00:54",
    "msg_id": "1578893958262562969",
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1578893958262562969"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "tit": "🚨 🚨 ES HOY 🚨 🚨",
-   "tx": "🇨🇱 Hoy sábado 5 de diciembre tendremos la Final Nacional de Chile donde se definirá quién representara la bandera chilena en la internacional. ⏳ | Horario del evento por paises: 🇦🇷🇨🇱🇧🇷 — 8:30 p.m. 🇻🇪🇩🇴🇵🇷 — 7:30 p.m. 🇨🇴🇪🇨",
-   "cuando": "2026-12-05T21:00:07",
-   "msg_id": "1578878665289109535",
-   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1578878665289109535"
   },
   {
    "servidor": "DDS",
@@ -9946,15 +9959,6 @@
    "link": "https://discord.com/channels/765045834647339038/922299202904653844/1575628089545855090"
   },
   {
-   "servidor": "ACAD",
-   "canal": "📢┇anuncios・",
-   "tit": "TENEMOS EL PRIMER CAMPEÓN DE LA LISTA",
-   "tx": "Es el campeón de la primera edición de la O.E.P CUP Felicidades 🏆 Campeones ⚔️ Subcampeones (suplentes) ¿¿QUIEN SERA EL SIGUIENTE??",
-   "cuando": "2026-11-26T21:43:29",
-   "msg_id": "1575628086626615337",
-   "link": "https://discord.com/channels/765045834647339038/922299202904653844/1575628086626615337"
-  },
-  {
    "servidor": "DW",
    "canal": "「🔔」ANUNCIOS",
    "tit": "TABLA DE LA JORNADA 2",
@@ -9983,6 +9987,96 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "Ito colo colo 🇨🇱",
+   "quien": "itohimo",
+   "discord_id": "737528677771771925",
+   "msg_id": "1578915082811744348",
+   "cuando": "2026-12-05T23:24:50"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "CyK",
+   "quien": "fleivaboy2006",
+   "discord_id": "1410358876682981457",
+   "msg_id": "1578915063929118871",
+   "cuando": "2026-12-05T23:24:46"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "0223 🇧🇧",
+   "quien": "goksito_8",
+   "discord_id": "1325042155819106324",
+   "msg_id": "1578915025995833365",
+   "cuando": "2026-12-05T23:24:37"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "flama🇦🇷",
+   "quien": "faustoo1406",
+   "discord_id": "949795011262840832",
+   "msg_id": "1578914995553444005",
+   "cuando": "2026-12-05T23:24:29"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "marcos 🇪🇸/🇨🇱",
+   "quien": "marcosq_14",
+   "discord_id": "1294600140815990858",
+   "msg_id": "1578914924246212770",
+   "cuando": "2026-12-05T23:24:12"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "Lizeninn🇦🇷",
+   "quien": "lizeninn.",
+   "discord_id": "1493416945037611140",
+   "msg_id": "1578914911562764521",
+   "cuando": "2026-12-05T23:24:09"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "MCO 🇦🇷",
+   "quien": "mcorap",
+   "discord_id": "1048744067313451050",
+   "msg_id": "1578914878314512658",
+   "cuando": "2026-12-05T23:24:01"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Julda 🇨🇴",
+   "quien": "juldaaaa",
+   "discord_id": "1194813613786026136",
+   "msg_id": "1578914498364842075",
+   "cuando": "2026-12-05T23:22:31"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Colesito🇨🇴",
+   "quien": "colesito",
+   "discord_id": "790016013680771102",
+   "msg_id": "1578912113567596625",
+   "cuando": "2026-12-05T23:13:02"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Kibak🇦🇷",
+   "quien": "valentin.ks3",
+   "discord_id": "894017160756736091",
+   "msg_id": "1578911311432130681",
+   "cuando": "2026-12-05T23:09:51"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45892,96 +45986,6 @@
    "discord_id": "1493317254581063680",
    "msg_id": "1565915662696587346",
    "cuando": "2026-10-31T02:29:47"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Lizen🇦🇷",
-   "quien": "lizeninn.",
-   "discord_id": "1493416945037611140",
-   "msg_id": "1565915618908184617",
-   "cuando": "2026-10-31T02:29:36"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Miniboy🇨🇱",
-   "quien": "min_g16m",
-   "discord_id": "950011515434573824",
-   "msg_id": "1565915592542916780",
-   "cuando": "2026-10-31T02:29:30"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "erian 🇬🇬",
-   "quien": "deslanofthemind",
-   "discord_id": "1055474244089286706",
-   "msg_id": "1565915589598249122",
-   "cuando": "2026-10-31T02:29:29"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Number 🇻🇪",
-   "quien": "numbyng",
-   "discord_id": "1310075576991875144",
-   "msg_id": "1565915564445007994",
-   "cuando": "2026-10-31T02:29:23"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Sultán 🇧🇴",
-   "quien": "svlt4n.",
-   "discord_id": "1560477107598008355",
-   "msg_id": "1565915545381904387",
-   "cuando": "2026-10-31T02:29:19"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "texto": "okam🇨🇷",
-   "quien": "okam77_25976",
-   "discord_id": "1512148565890306153",
-   "msg_id": "1565905714394693803",
-   "cuando": "2026-10-31T01:50:15"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "texto": "Noone🇵🇪",
-   "quien": "limitz2702",
-   "discord_id": "754749179410251847",
-   "msg_id": "1565899256592859179",
-   "cuando": "2026-10-31T01:24:35"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "texto": "DarkoMC🇲🇽",
-   "quien": "alamosza_95845",
-   "discord_id": "1375578701302857738",
-   "msg_id": "1565898835421822998",
-   "cuando": "2026-10-31T01:22:55"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "texto": "Chente 🇻🇪",
-   "quien": "diegopalma0722",
-   "discord_id": "1485505764452728874",
-   "msg_id": "1565898799694610455",
-   "cuando": "2026-10-31T01:22:46"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "texto": "Leyenda.X5 🇦🇷",
-   "quien": "microcrack",
-   "discord_id": "1358539185778327612",
-   "msg_id": "1565898364783034499",
-   "cuando": "2026-10-31T01:21:03"
   }
  ]
 }

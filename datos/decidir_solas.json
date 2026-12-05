@@ -2,48 +2,6 @@
  "_leeme": "Lo que ✅ Decidir cerró o contestó solo, con la regla y la prueba (sheet/decidir.py, resolver_solo()), para «Lo que se resolvió solo» del Dashboard y su «Deshacer». «deshechas»: lo que Dlx deshizo; ninguna regla lo vuelve a tocar. Dlx, 13/10/2026. «nacidas»: el día (hora del este) que cada pregunta abierta apareció por primera vez, para los DIAS_PARECIDO de para_dlx(); «» = ya estaba abierta el 19/11/2026 y cuenta desde su evento.",
  "solas": [
   {
-   "id": "f75cec2182",
-   "tipo": "Batalla sin ganador",
-   "sec": "COMPE MAKMITA VOL2 · DW · 30/09 · #669",
-   "que": "¿Quién ganó en cuartos?\nBloody 🇨🇴 🆚 Colesito 🇨🇴",
-   "r": "Nadie siguió (cobran la ronda)",
-   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
-   "rk": "R25",
-   "por": "el ciclo",
-   "porque": "nadie dijo quién ganó en 52 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
-   "t": 1795304013149,
-   "filas": [
-    1537
-   ],
-   "variantes": [
-    "COMPE MAKMITA VOL2 · DW · 30/09 · cuartos · Bloody 🇨🇴 🆚 Colesito 🇨🇴"
-   ],
-   "escribio": {
-    "batalla": "COMPE MAKMITA VOL2 · DW · 30/09 · cuartos · Bloody 🇨🇴 🆚 Colesito 🇨🇴"
-   }
-  },
-  {
-   "id": "eb746dc234",
-   "tipo": "Bracket incompleto",
-   "sec": "VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS · DW · 27/09",
-   "que": "Esta llave no dice quién ganó y lleva más de 12 h sin cambios, así que no sumó nada. Si sabes quién salió campeón, elegilo: cobra campeón y el otro, subcampeón. Si no, ¿cuenta? A los 28 días sin campeón, el ciclo la carga solo: los dos finalistas cobran el promedio de 1.º y 2.º.",
-   "r": "Sin campeón: los dos finalistas cobran el promedio",
-   "regla": "R24 · una final sin campeón, a los 28 días: los dos finalistas cobran el promedio de 1.º y 2.º",
-   "rk": "R24",
-   "por": "el ciclo",
-   "porque": "la llave no dice el campeón y pasaron 55 días: los dos finalistas (Mau Kc 🇨🇴💀  + Gutan 🇲🇽 💀 y Bloody 🇨🇴 💀 + Volk 🇲🇽 💀) cobran el promedio de 1.º y 2.º",
-   "t": 1795304013149,
-   "filas": [
-    1538
-   ],
-   "variantes": [
-    "VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS · DW · 27/09"
-   ],
-   "escribio": {
-    "campeon": "VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS · DW · 27/09"
-   }
-  },
-  {
    "id": "1450a3470f",
    "tipo": "Nombre desconocido",
    "sec": "VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS · DW · 27/09 · #670",
@@ -35369,6 +35327,234 @@
     "MOTOR V8"
    ],
    "escribio": {}
+  },
+  {
+   "id": "f83e0790d5",
+   "tipo": "Nombre desconocido",
+   "sec": "EL ONMITRIX VOL 1 · CH · 23/09 · #568",
+   "que": "¿Quién es «JAUANAN🇦🇷»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796513709518,
+   "filas": [
+    1074
+   ],
+   "variantes": [
+    "JAUANAN🇦🇷"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "f5bc1ca4b2",
+   "tipo": "Nombre desconocido",
+   "sec": "RAP SIN GROSERIAS 4 · FDS · 08/11 · #591",
+   "que": "¿Quién es «Santiki 🇦🇷»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796513709518,
+   "filas": [
+    1172
+   ],
+   "variantes": [
+    "Santiki 🇦🇷"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "387479cb73",
+   "tipo": "Nombre desconocido",
+   "sec": "FATS BATTLES PALOOZA FECHA 7 · ACAD · 19/10 · #491",
+   "que": "¿Quién es «MHAKMA 🇻🇪»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796513709518,
+   "filas": [
+    1371
+   ],
+   "variantes": [
+    "MHAKMA 🇻🇪"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "737a22574d",
+   "tipo": "Nombre desconocido",
+   "sec": "PORNO MASCOTAS. · CEU · 29/10 · #640",
+   "que": "¿Quién es «PENESCROTO»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796513709518,
+   "filas": [
+    1405
+   ],
+   "variantes": [
+    "PENESCROTO"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "1eed3bdb4e",
+   "tipo": "Nombre desconocido",
+   "sec": "CHOP COMPE CEO V.3 · CH · 15/11 · #648",
+   "que": "¿Quién es «INGE»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796513709518,
+   "filas": [
+    1420
+   ],
+   "variantes": [
+    "INGE"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "34d7e3c000",
+   "tipo": "Nombre desconocido",
+   "sec": "CHOP COMPE CEO V.3 · CH · 15/11 · #648",
+   "que": "¿Quién es «JUKAN»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796513709518,
+   "filas": [
+    1421
+   ],
+   "variantes": [
+    "JUKAN"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "fb8814ad57",
+   "tipo": "Nombre desconocido",
+   "sec": "COMPE CHOP NUEVO CEO · CH · 13/11 · #656",
+   "que": "¿Quién es «Rizaz»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796513709518,
+   "filas": [
+    1468
+   ],
+   "variantes": [
+    "Rizaz"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "41e048fcb3",
+   "tipo": "Nombre desconocido",
+   "sec": "DISCORD STYLE ED. 15 · DDS · 07/10 · #578",
+   "que": "¿Quién es «CHSE»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796513709518,
+   "filas": [
+    1545
+   ],
+   "variantes": [
+    "CHSE"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "5866a7bc23",
+   "tipo": "Nombre desconocido",
+   "sec": "NOMBRE COMPETENCIA · UFLUC · 07/10 · #683",
+   "que": "¿Quién es «Uzi :CL:»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796513709518,
+   "filas": [
+    1586
+   ],
+   "variantes": [
+    "Uzi :CL:"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "6986988848",
+   "tipo": "Nombre desconocido",
+   "sec": "OLIMTRICA · WOF · 14/11 · #704",
+   "que": "¿Quién es «LSD»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796513709518,
+   "filas": [
+    1672
+   ],
+   "variantes": [
+    "LSD"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "1119c7b725",
+   "tipo": "Nombre desconocido",
+   "sec": "MMLO TRECEMILVECES · FFA · 29/11 · #726",
+   "que": "¿Quién es «Garesentimental 🇩🇴»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796513709518,
+   "filas": [
+    1840
+   ],
+   "variantes": [
+    "Garesentimental 🇩🇴"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "98b963f7db",
+   "tipo": "Nombre desconocido",
+   "sec": "(sin titulo) · SGR · 20/10 · #701",
+   "que": "¿Quién es «MOTOR V8»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796513709518,
+   "filas": [
+    1911
+   ],
+   "variantes": [
+    "MOTOR V8"
+   ],
+   "escribio": {}
   }
  ],
  "deshechas": [
@@ -35485,6 +35671,7 @@
   "3853a445ff": "2026-12-04",
   "ae11dc25f7": "2026-12-04",
   "ec5e98a9ca": "2026-12-05",
+  "8569ba156e": "2026-12-05",
   "30055e74a9": "",
   "9f2b381917": "",
   "25d5f269d2": "",
@@ -35818,6 +36005,7 @@
   "118354c8a2": "",
   "b2e9aa042b": "",
   "0196977941": "2026-12-03",
-  "7fd5a218ed": "2026-12-03"
+  "7fd5a218ed": "2026-12-03",
+  "414520a686": "2026-12-05"
  }
 }

@@ -9783,6 +9783,11 @@
     "t1",
     1794260565889
    ],
+   "🎖️ CURTIDO": [
+    "🎖️ CURTIDO",
+    "t1",
+    1796513719987
+   ],
    "🔟 DOBLE DÍGITO": [
     "🔟 DOBLE DÍGITO",
     "t1",
@@ -11618,6 +11623,11 @@
     "🤝 SIN MIEDO",
     "t1",
     1794265338455
+   ],
+   "🥈 A UN PASO": [
+    "🥈 A UN PASO",
+    "t1",
+    1796513719987
    ]
   },
   "servidor": {
@@ -12039,6 +12049,11 @@
     "📈 EN ASCENSO",
     "t1",
     1793637214887
+   ],
+   "🔋 INAGOTABLE": [
+    "🔋 INAGOTABLE",
+    "t1",
+    1796513719987
    ],
    "🔟 DOBLE DÍGITO": [
     "🔟 DOBLE DÍGITO",
@@ -13307,10 +13322,20 @@
     "t1",
     1795802688263
    ],
+   "EMBAJADOR": [
+    "EMBAJADOR",
+    "t1",
+    1796513719987
+   ],
    "INTERNACIONAL": [
     "INTERNACIONAL",
     "t1",
     1794765783614
+   ],
+   "MEDALLERO": [
+    "MEDALLERO",
+    "t1",
+    1796513719987
    ],
    "SIN FRONTERAS": [
     "SIN FRONTERAS",
@@ -13371,13 +13396,28 @@
     "t1",
     1794764146474
    ],
+   "🌍 TROTAMUNDOS": [
+    "🌍 TROTAMUNDOS",
+    "t1",
+    1796513719987
+   ],
+   "🌐 IMPERIO": [
+    "🌐 IMPERIO",
+    "t1",
+    1796513719987
+   ],
    "🏃 FUGITIVO": [
     "🏃 FUGITIVO",
     "t1",
     1794848577430
    ],
+   "🐦‍🔥 FÉNIX": [
+    "🐦‍🔥 FÉNIX",
+    "t1",
+    1796513719987
+   ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x6",
+    "👑 CAMPEÓN x7",
     "t1",
     1793029252929
    ],
@@ -13405,6 +13445,11 @@
     "🥉 AL PODIO",
     "t1",
     1793029252929
+   ],
+   "🧟 RESUCITADO": [
+    "🧟 RESUCITADO",
+    "t1",
+    1796513719987
    ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
@@ -16495,6 +16540,11 @@
     "EMBAJADOR",
     "t1",
     1794778788639
+   ],
+   "SIN FRONTERAS": [
+    "SIN FRONTERAS",
+    "t1",
+    1796513719987
    ]
   },
   "servidor": {
@@ -20517,6 +20567,11 @@
     "🤝 SIN MIEDO",
     "t1",
     1794541228472
+   ],
+   "🦁 TEMERARIO": [
+    "🦁 TEMERARIO",
+    "t1",
+    1796513719987
    ]
   },
   "servidor": {

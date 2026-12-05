@@ -2011,18 +2011,20 @@
     "nuevos": {
      "FFA": 10,
      "FVS": 1,
-     "FRZ": 1
+     "FRZ": 1,
+     "ACAD": 1
     },
     "gente": {
      "FFA": 69,
      "FRZ": 9,
      "FDS": 8,
-     "FVS": 20
+     "FVS": 20,
+     "ACAD": 16
     },
     "gana": "FFA"
    },
    "meta_va": {
-    "ACAD": 0,
+    "ACAD": 16,
     "CEU": 0,
     "CH": 0,
     "CHZ": 0,

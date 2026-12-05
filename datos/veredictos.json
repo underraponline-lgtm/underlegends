@@ -13386,6 +13386,28 @@
    "b": "DANCOLL 🇻🇪",
    "ganador": "KOURIER 🇲🇽",
    "votos": "1–0"
+  },
+  "1578912927820288041": {
+   "id": "1578912927820288041",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796512576776,
+   "a": "MOLUSCO",
+   "b": "MARCOS",
+   "ganador": "MOLUSCO",
+   "votos": "1–0"
+  },
+  "1578914708663312515": {
+   "id": "1578914708663312515",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796513001362,
+   "a": "CYK",
+   "b": "SNOW",
+   "ganador": "SNOW",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -15801,8 +15823,8 @@
    "g": "492346406976356374",
    "canal": "863208026508623883",
    "pub": 1796508738580,
-   "ed": 1796512104311,
-   "texto": "`[ CUARTOS ]`\n⌞BAU⌝ 🆚 ⌞COLESITO⌝\n⌞COLESITO⌝ 🆚 ⌞BAU⌝\n⌞MCO⌝ 🆚 ⌞FAZER⌝\n⌞JUANPA⌝ 🆚 ⌞ROAD⌝\n⌞AGUS⌝ 🆚 ⌞COLESITO⌝\n⌞JUANPA⌝ 🆚 ⌞MCO⌝\n⌞JUANPA⌝ 🆚 ⌞COLESITO⌝\n⌞solo yo entendi la del juanpa⌝ 🆚 ⌞todos⌝",
+   "ed": 1796512379585,
+   "texto": "`[ CUARTOS ]`\n⌞BAU⌝ 🆚 ⌞COLESITO⌝\n⌞COLESITO⌝ 🆚 ⌞BAU⌝\n⌞MCO⌝ 🆚 ⌞FAZER⌝\n⌞JUANPA⌝ 🆚 ⌞ROAD⌝\n⌞AGUS⌝ 🆚 ⌞COLESITO⌝\n⌞JUANPA⌝ 🆚 ⌞MCO⌝\n⌞JUANPA⌝ 🆚 ⌞COLESITO⌝\n⌞solo yo entendi la del juanpa⌝ 🆚 ⌞todos⌝\n⌞AGUS⌝ 🆚 ⌞MCO⌝",
    "batallas": [
     [
      "CUARTOS",
@@ -15883,6 +15905,16 @@
      null,
      "última ronda y no dice campeón",
      []
+    ],
+    [
+     "CUARTOS",
+     [
+      "AGUS",
+      "MCO"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
     ]
    ]
   },
@@ -15892,8 +15924,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1796510674255,
-   "ed": 1796511422116,
-   "texto": "`[ CLASIFICATORIAS ]`\n⌞KEIDER⌝ 🆚 ⌞PICHULA MC⌝ 🆚 ⌞MITO⌝ 🆚 ⌞SNOW⌝ 🆚 ⌞MARCOS⌝ 🆚 ⌞DARNBLES⌝\n⌞CYK⌝ 🆚 ⌞ADRIAGNER⌝ 🆚 ⌞MOLUSCO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞ARIAXER⌝",
+   "ed": 1796513024994,
+   "texto": "`[ CLASIFICATORIAS ]`\n⌞KEIDER⌝ 🆚 ⌞PICHULA MC⌝ 🆚 ⌞MITO⌝ 🆚 ⌞SNOW⌝ 🆚 ⌞MARCOS⌝ 🆚 ⌞DARNBLES⌝\n⌞CYK⌝ 🆚 ⌞ADRIAGNER⌝ 🆚 ⌞MOLUSCO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞ARIAXER⌝\n`[ OCTAVOS ]`\n⌞MOLUSCO⌝ 🆚 ⌞MARCOS⌝\n⌞CYK⌝ 🆚 ⌞SNOW⌝",
    "batallas": [
     [
      "CLASIFICATORIAS",
@@ -15906,8 +15938,11 @@
       "DARNBLES"
      ],
      null,
-     "última ronda y no dice campeón",
-     []
+     "pasan 2, no hay un ganador",
+     [
+      "SNOW",
+      "MARCOS"
+     ]
     ],
     [
      "CLASIFICATORIAS",
@@ -15919,7 +15954,30 @@
       "ARIAXER"
      ],
      null,
-     "última ronda y no dice campeón",
+     "pasan 2, no hay un ganador",
+     [
+      "CYK",
+      "MOLUSCO"
+     ]
+    ],
+    [
+     "OCTAVOS",
+     [
+      "MOLUSCO",
+      "MARCOS"
+     ],
+     "MOLUSCO",
+     "veredicto",
+     []
+    ],
+    [
+     "OCTAVOS",
+     [
+      "CYK",
+      "SNOW"
+     ],
+     "SNOW",
+     "veredicto",
      []
     ]
    ]

@@ -76040,10 +76040,10 @@
      ],
      [
       [
-       "Frenético 🇨🇺",
+       "Frenético",
        "Player"
       ],
-      "Frenético 🇨🇺",
+      "Frenético",
       ""
      ],
      [
@@ -76086,7 +76086,7 @@
      [
       [
        "Kourier",
-       "Frenético 🇨🇺"
+       "Frenético"
       ],
       "Kourier",
       ""
@@ -76183,7 +76183,7 @@
     2500
    ],
    [
-    "Frenético 🇨🇺",
+    "Frenético",
     "Cuartos",
     2500
    ],
@@ -76235,6 +76235,135 @@
   ],
   "ver": {
    "min": 122,
+   "v": 1
+  }
+ },
+ "754": {
+  "dia": "2026-12-05",
+  "escala": "8-15",
+  "fecha": "05/12",
+  "links": [
+   "https://discord.com/channels/1538596086644736041/1540440885471477832/1578889846330626212"
+  ],
+  "n": 754,
+  "nombre": "𓆩 UWC SUPRANACIONAL PERÚ T1 𓆪",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Makmah",
+       "MaYeuTyK"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Motera",
+       "Dominick"
+      ],
+      "Motera",
+      "Revivido: motera🇪🇸"
+     ],
+     [
+      [
+       "Mathhias",
+       "Mc Glock"
+      ],
+      "Mathhias",
+      "Revivido: Mathias 🇻🇪"
+     ],
+     [
+      [
+       "Cinexfilo",
+       "Leyenda"
+      ],
+      "Cinexfilo",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Makmah",
+       "Motera"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Cinexfilo",
+       "Mathhias"
+      ],
+      "Cinexfilo",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Motera",
+       "Mathhias"
+      ],
+      "Motera",
+      ""
+     ],
+     [
+      [
+       "Makma 🇻🇪",
+       "Cinexfilo 🇻🇪"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "UFLUC",
+  "tabla": [
+   [
+    "Motera",
+    "Campeón",
+    7250
+   ],
+   [
+    "Mathhias",
+    "Subcampeón",
+    6000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MaYeuTyK",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mc Glock",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 89,
    "v": 1
   }
  }

@@ -1494,11 +1494,12 @@
    "vencido": true
   },
   "Frenético": {
+   "avisado": "2026-12-05",
    "chat": "2026-12-05",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-05T20:58:54+00:00",
-   "did": "",
+   "did": "718538903472046130",
    "evento": "Red Bull Crew LATAM",
    "n": 753,
    "sv": "ACAD",
@@ -2623,6 +2624,7 @@
    "vencido": false
   },
   "Lizzenin": {
+   "avisado_cumplido": "2026-12-05",
    "con": 658,
    "cumplido": "2026-11-13T00:02:33+00:00",
    "debut": "2026-11-08T19:50:21+00:00",

@@ -383,19 +383,19 @@
 "rg": "C",
 "c": []
 },
+"mathhias": {
+"rg": "C",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "drexx": {
 "rg": "C",
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"mathhias": {
-"rg": "C",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -464,8 +464,8 @@
 "temporada"
 ]
 },
-"vilca": {
-"rg": "C",
+"motera": {
+"rg": "",
 "c": [
 "competitivo",
 "pais",
@@ -473,8 +473,8 @@
 "temporada"
 ]
 },
-"motera": {
-"rg": "",
+"vilca": {
+"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -983,6 +983,10 @@
 "temporada"
 ]
 },
+"leyenda": {
+"rg": "",
+"c": []
+},
 "kuni": {
 "rg": "",
 "c": [
@@ -990,10 +994,6 @@
 "servidor",
 "temporada"
 ]
-},
-"leyenda": {
-"rg": "",
-"c": []
 },
 "tmaxturbopn": {
 "rg": "",
@@ -8631,8 +8631,8 @@
 "tipo": "resnoche",
 "t": "2026-12-06T08:00:00Z",
 "dia": "2026-12-05",
-"eventos": 2,
-"part": 24,
+"eventos": 3,
+"part": 32,
 "campeones": [
 {
 "ev": "ALIENS CUP",
@@ -8653,6 +8653,17 @@
 [
 "Kourier",
 "kourier"
+]
+]
+},
+{
+"ev": "𓆩 UWC SUPRANACIONAL PERÚ T1 𓆪",
+"sv": "UFLUC",
+"ll": 754,
+"quien": [
+[
+"Motera",
+"motera"
 ]
 ]
 }
@@ -8682,19 +8693,19 @@
 "n": "DANCOLL",
 "k": "",
 "de": 598,
-"a": 368
+"a": 369
+},
+{
+"n": "Mc Glock",
+"k": "",
+"de": 432,
+"a": 390
 },
 {
 "n": "Corvo",
 "k": "corvo",
 "de": 350,
-"a": 333
-},
-{
-"n": "Refran",
-"k": "refran",
-"de": 147,
-"a": 133
+"a": 334
 }
 ],
 "sorpresas": []
@@ -8821,7 +8832,7 @@
 "lordviruzz": 0,
 "caliz": 0,
 "dominick": 0,
-"mathhias": 0,
+"mathhias": 1,
 "tøkiø": 0,
 "mayeutyk": 0,
 "dyzz": 0,
@@ -8852,7 +8863,7 @@
 "crk": 0,
 "cinexfilo": 0,
 "kravitz": 1,
-"motera": 0,
+"motera": 1,
 "jj": 3,
 "player": 0,
 "ariaxer": 2,

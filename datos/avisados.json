@@ -70416,5 +70416,128 @@
    ]
   ],
   "v": 2
+ },
+ "754": {
+  "antes": {
+   "Dominick": [
+    38,
+    42,
+    false
+   ],
+   "Leyenda": [
+    302,
+    131,
+    true
+   ],
+   "MaYeuTyK": [
+    35,
+    38,
+    false
+   ],
+   "Mathhias": [
+    43,
+    48,
+    false
+   ],
+   "Mc Glock": [
+    431,
+    338,
+    true
+   ],
+   "Motera": [
+    51,
+    59,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Makmah",
+    "MaYeuTyK",
+    "Makmah"
+   ],
+   [
+    "Motera",
+    "Dominick",
+    "Motera"
+   ],
+   [
+    "Mathhias",
+    "Mc Glock",
+    "Mathhias"
+   ],
+   [
+    "Cinexfilo",
+    "Leyenda",
+    "Cinexfilo"
+   ],
+   [
+    "Makmah",
+    "Motera",
+    "Makmah"
+   ],
+   [
+    "Cinexfilo",
+    "Mathhias",
+    "Cinexfilo"
+   ],
+   [
+    "Motera",
+    "Mathhias",
+    "Motera"
+   ]
+  ],
+  "ev_antes": {
+   "Dominick": 62,
+   "Leyenda": 19,
+   "MaYeuTyK": 40,
+   "Mathhias": 27,
+   "Mc Glock": 4,
+   "Motera": 12
+  },
+  "fecha": "05/12",
+  "noche": true,
+  "nombre": "𓆩 UWC SUPRANACIONAL PERÚ T1 𓆪",
+  "num": 754,
+  "participantes": 8,
+  "sello": {
+   "Motera": "68e9fc794b88:fc80e10c1b4e"
+  },
+  "sv": "UFLUC",
+  "t": "2026-12-05T23:24:57Z",
+  "tabla": [
+   [
+    "Motera",
+    "Campeón",
+    7250
+   ],
+   [
+    "Mathhias",
+    "Subcampeón",
+    6000
+   ],
+   [
+    "MaYeuTyK",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mc Glock",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

@@ -32,6 +32,7 @@
     "pts": 22650,
     "racha": "0/2",
     "tg": {
+     "dv": true,
      "fin": 1
     }
    },
@@ -793,7 +794,6 @@
     "pts": 44037,
     "racha": "1/1",
     "tg": {
-     "dv": true,
      "fin": 3
     }
    }
@@ -1363,6 +1363,7 @@
     "pts": 61981,
     "racha": "0/2",
     "tg": {
+     "dv": true,
      "fin": 1,
      "fund": true,
      "llave": true
@@ -2530,7 +2531,6 @@
     "pts": 42075,
     "racha": "0/1",
     "tg": {
-     "dv": true,
      "fin": 2
     }
    },
@@ -3014,6 +3014,7 @@
     "pts": 18250,
     "racha": "1/1",
     "tg": {
+     "dv": true,
      "fin": 1
     }
    },
@@ -3343,6 +3344,7 @@
     "pts": 36950,
     "racha": "1/2",
     "tg": {
+     "dv": true,
      "fin": 1
     }
    },
@@ -4195,6 +4197,7 @@
     "pts": 84250,
     "racha": "0/6",
     "tg": {
+     "dv": true,
      "fin": 5
     }
    },
@@ -4402,14 +4405,15 @@
    },
    "UFLUC": {
     "duelos": "",
-    "ev": 3,
+    "ev": 4,
     "oro": 0,
-    "ovr": 45,
+    "ovr": 46,
     "pod": 1,
-    "pts": 6000,
+    "pts": 9000,
     "racha": "0/1",
     "tg": {
-     "fin": 1
+     "fin": 1,
+     "llave": true
     }
    },
    "URBF": {
@@ -6038,7 +6042,7 @@
     "racha": "0/0"
    }
   },
-  "Frenético 🇨🇺": {
+  "Frenético": {
    "ACAD": {
     "duelos": "1/2",
     "ev": 1,
@@ -6763,7 +6767,6 @@
     "pts": 7750,
     "racha": "0/0",
     "tg": {
-     "dv": true,
      "fund": true
     }
    }
@@ -9689,11 +9692,11 @@
    },
    "UFLUC": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
-    "ovr": 43,
+    "ovr": 44,
     "pod": 0,
-    "pts": 4000,
+    "pts": 7000,
     "racha": "0/0",
     "tg": {
      "fund": true
@@ -10529,7 +10532,10 @@
     "ovr": 42,
     "pod": 0,
     "pts": 2438,
-    "racha": "0/0"
+    "racha": "0/0",
+    "tg": {
+     "dv": true
+    }
    },
    "SGR": {
     "duelos": "",
@@ -10795,11 +10801,11 @@
    },
    "UFLUC": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
-    "ovr": 43,
+    "ovr": 44,
     "pod": 0,
-    "pts": 9100,
+    "pts": 12100,
     "racha": "0/0"
    },
    "WOF": {
@@ -11441,7 +11447,6 @@
     "pts": 35407,
     "racha": "2/2",
     "tg": {
-     "dv": true,
      "fin": 2
     }
    },
@@ -11459,14 +11464,14 @@
    },
    "UFLUC": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 1,
-    "ovr": 44,
-    "pod": 1,
-    "pts": 4500,
-    "racha": "1/1",
+    "ovr": 46,
+    "pod": 2,
+    "pts": 13500,
+    "racha": "2/2",
     "tg": {
-     "fin": 1
+     "fin": 2
     }
    },
    "URBF": {
@@ -11628,12 +11633,12 @@
    },
    "UFLUC": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 43,
+    "ovr": 44,
     "pod": 1,
-    "pts": 2000,
-    "racha": "1/1",
+    "pts": 5000,
+    "racha": "0/1",
     "tg": {
      "fin": 1
     }
@@ -12383,6 +12388,19 @@
      "llave": true
     }
    },
+   "UFLUC": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 10875,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
+   },
    "URBF": {
     "duelos": "9/11",
     "ev": 4,
@@ -12719,6 +12737,7 @@
     "pts": 49369,
     "racha": "0/1",
     "tg": {
+     "dv": true,
      "fin": 1,
      "llave": true
     }
@@ -12739,10 +12758,7 @@
     "ovr": 43,
     "pod": 0,
     "pts": 7450,
-    "racha": "0/0",
-    "tg": {
-     "dv": true
-    }
+    "racha": "0/0"
    },
    "UFLUC": {
     "duelos": "",
@@ -13381,6 +13397,7 @@
     "pts": 37613,
     "racha": "1/2",
     "tg": {
+     "dv": true,
      "fin": 1
     }
    },
@@ -13909,10 +13926,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 688,
-    "racha": "0/0",
-    "tg": {
-     "dv": true
-    }
+    "racha": "0/0"
    },
    "SR": {
     "duelos": "0/1",
@@ -14518,7 +14532,6 @@
     "pts": 5625,
     "racha": "1/1",
     "tg": {
-     "dv": true,
      "fin": 1
     }
    }
@@ -15052,6 +15065,7 @@
     "pts": 50975,
     "racha": "0/1",
     "tg": {
+     "dv": true,
      "fin": 2,
      "fund": true
     }
@@ -15944,7 +15958,6 @@
     "pts": 2000,
     "racha": "0/0",
     "tg": {
-     "dv": true,
      "fund": true
     }
    },
@@ -16138,7 +16151,10 @@
     "ovr": 43,
     "pod": 0,
     "pts": 5250,
-    "racha": "0/0"
+    "racha": "0/0",
+    "tg": {
+     "dv": true
+    }
    },
    "FFA": {
     "duelos": "",
@@ -16239,10 +16255,7 @@
     "ovr": 43,
     "pod": 0,
     "pts": 6000,
-    "racha": "0/0",
-    "tg": {
-     "dv": true
-    }
+    "racha": "0/0"
    }
   },
   "Showsero🇬🇵": {
@@ -16702,6 +16715,7 @@
     "pts": 24000,
     "racha": "0/2",
     "tg": {
+     "dv": true,
      "fin": 2
     }
    },
@@ -16735,6 +16749,7 @@
     "pts": 40088,
     "racha": "1/1",
     "tg": {
+     "dv": true,
      "fin": 2,
      "fund": true
     }
@@ -17087,7 +17102,10 @@
     "ovr": 44,
     "pod": 0,
     "pts": 15000,
-    "racha": "1/1"
+    "racha": "1/1",
+    "tg": {
+     "dv": true
+    }
    }
   },
   "Tenor": {
@@ -17576,7 +17594,6 @@
     "pts": 7500,
     "racha": "1/1",
     "tg": {
-     "dv": true,
      "fin": 1
     }
    },
@@ -19730,6 +19747,7 @@
     "pts": 33562,
     "racha": "3/3",
     "tg": {
+     "dv": true,
      "fin": 3
     }
    }
@@ -20276,6 +20294,7 @@
     "pts": 7500,
     "racha": "1/1",
     "tg": {
+     "dv": true,
      "fin": 1
     }
    }

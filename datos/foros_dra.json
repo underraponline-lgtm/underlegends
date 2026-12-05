@@ -54,13 +54,13 @@
    "titulo": "[KWS] Knowledge Sombrío"
   },
   "Los norteños": {
-   "firma": "cf19d69f989a89a9",
+   "firma": "e1a9e92cc79432b7",
    "hilo": "1576720242493755402",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/losnortenos-f51f2279fe.png",
    "img_h": "f51f2279fe",
    "mas": [],
    "msg": "1576720242493755402",
-   "t": "2026-11-30T19:05:02Z",
+   "t": "2026-12-05T23:34:41Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -80,39 +80,39 @@
    "titulo": "[MTR] METRICOS"
   },
   "Rap tico": {
-   "firma": "6c3c1af1720c2a02",
+   "firma": "2fedf5da08514004",
    "hilo": "1576364950174044361",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/raptico-6d80ce8eff.png",
    "img_h": "6d80ce8eff",
    "mas": [],
    "msg": "1576364950174044361",
-   "t": "2026-12-05T01:02:46Z",
+   "t": "2026-12-05T23:34:36Z",
    "tags": [
     "1576364129797546092"
    ],
    "titulo": "[CRP] Rap tico"
   },
   "VENECOMAFIA": {
-   "firma": "62dbe9d02cba710c",
+   "firma": "1416057fb2194c5a",
    "hilo": "1576364982151413966",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/venecomafia-7c3a4d209d.png",
    "img_h": "7c3a4d209d",
    "mas": [],
    "msg": "1576364982151413966",
-   "t": "2026-12-05T01:02:51Z",
+   "t": "2026-12-05T23:34:39Z",
    "tags": [
     "1576364129797546092"
    ],
    "titulo": "[VEN] VENECOMAFIA"
   },
   "YOUNG PROSPECTS": {
-   "firma": "f67f9f6647781b8f",
+   "firma": "f4f84c88840557d1",
    "hilo": "1576365021091340408",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/youngprospects-44cd8eac32.png",
    "img_h": "44cd8eac32",
    "mas": [],
    "msg": "1576365021091340408",
-   "t": "2026-12-05T03:03:09Z",
+   "t": "2026-12-05T23:34:37Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -130,7 +130,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "7742b00f9b1de990",
+ "info_h": "afe1dcbe43baeada",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -339,13 +339,13 @@
  "prendido": true,
  "sv": {
   "ACAD": {
-   "firma": "886352f53519427d",
+   "firma": "c40126fb7e4b8af0",
    "hilo": "1576365303242170518",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/acad-f06234e76c.png",
    "img_h": "f06234e76c",
    "mas": [],
    "msg": "1576365303242170518",
-   "t": "2026-11-30T16:55:50Z",
+   "t": "2026-12-05T23:34:47Z",
    "tags": [
     "1501024637276917831"
    ],
@@ -446,13 +446,13 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "b1a277c756c9de73",
+   "firma": "60eec126f98a004b",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-3a17d9ac93.png",
    "img_h": "3a17d9ac93",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-12-05T22:34:54Z",
+   "t": "2026-12-05T23:34:45Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -539,13 +539,13 @@
    "titulo": "[SNK] Snake Rap"
   },
   "UFLUC": {
-   "firma": "738a8911dba63e64",
+   "firma": "30baa5417d87efe2",
    "hilo": "1576365712090472458",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ufluc-73cb968477.png",
    "img_h": "73cb968477",
    "mas": [],
    "msg": "1576365712090472458",
-   "t": "2026-12-05T22:34:59Z",
+   "t": "2026-12-05T23:34:49Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -579,18 +579,18 @@
    "titulo": "[WOF] World Of Freestyle"
   },
   "_fijo": {
-   "firma": "0d57b875c2e987b6",
+   "firma": "f60dea6420b0515b",
    "hilo": "1576365050703118548",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fijo-10672a8aa2.png",
    "img_h": "10672a8aa2",
    "mas": [],
    "msg": "1576365050703118548",
-   "t": "2026-12-03T04:01:41Z",
+   "t": "2026-12-05T23:34:43Z",
    "tags": [
     "1501625168030863500"
    ],
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-05T22:35:00Z"
+ "t": "2026-12-05T23:34:50Z"
 }
