@@ -2,11 +2,11 @@
  "hoja": "Ranking Mundial",
  "cabecera": ["#", "País", "Raperos", "Puntos", "Eventos", "🥇", "Mejor", "Pts del mejor"],
  "filas": [
-  [1, "Argentina", 170, 8046876, 1268, 126, "PichulaMc", 503448],
+  [1, "Argentina", 170, 8051876, 1268, 126, "PichulaMc", 503448],
   [2, "Chile", 99, 4371840, 720, 89, "Oasis", 733823],
   [3, "Venezuela", 59, 3920325, 630, 57, "Makmah", 966256],
   [4, "Colombia", 74, 3643300, 636, 47, "Vandu", 458633],
-  [5, "Perú", 60, 2408189, 563, 21, "NXUZ", 349484],
+  [5, "Perú", 60, 2411489, 564, 21, "NXUZ", 349484],
   [6, "México", 59, 2240870, 409, 23, "yinn", 276198],
   [7, "Uruguay", 19, 1360094, 215, 22, "Over", 335150],
   [8, "España", 40, 948143, 205, 12, "Trot", 137855],
