@@ -104,10 +104,14 @@
   "seb": {
    "servidor": "2026-12-03",
    "sv-dra": "2026-12-03"
+  },
+  "valofree": {
+   "servidor": "2026-12-05",
+   "sv-dra": "2026-12-05"
   }
  },
- "pasaban": 452,
- "cuando": "2026-12-05T08:03:26Z",
+ "pasaban": 451,
+ "cuando": "2026-12-05T17:04:29Z",
  "borradas": [
   [
    "damian",

@@ -10,7 +10,7 @@
   "esperan": 43,
   "esperan_campeon": 31
  },
- "cuando": "2026-12-05T05:56:46Z",
+ "cuando": "2026-12-05T16:57:13Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -27,12 +27,6 @@
   "FRZ": [
    "Gestionar servidor (contar quién entra por la invitación)"
   ],
-  "FVS": [
-   "Gestionar apodos (el puesto en el apodo)",
-   "Gestionar servidor (contar quién entra por la invitación)",
-   "Enviar mensajes (las preguntas al organizador, el bot en vivo)",
-   "Leer el historial (las llaves y los veredictos)"
-  ],
   "LKR": [
    "Gestionar apodos (el puesto en el apodo)",
    "Gestionar servidor (contar quién entra por la invitación)"
@@ -42,7 +36,7 @@
    "Gestionar servidor (contar quién entra por la invitación)"
   ]
  },
- "permisos_cuando": "2026-12-04T16:56:31Z",
+ "permisos_cuando": "2026-12-05T16:57:13Z",
  "semanas": [
   {
    "abierta": 5,

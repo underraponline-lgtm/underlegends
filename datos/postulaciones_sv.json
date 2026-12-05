@@ -26,6 +26,12 @@
    "motivo": "su canal"
   },
   {
+   "g": "1283205153624952975",
+   "n": "FVS",
+   "canal": "1549174521259630612",
+   "motivo": "su canal"
+  },
+  {
    "g": "492346406976356374",
    "n": "SNK",
    "canal": "863208015916957747",
@@ -39,10 +45,10 @@
   }
  ],
  "motivos": {
-  "sin canal": 9,
+  "sin canal": 8,
   "sin el bot": 4,
-  "su canal": 6,
+  "su canal": 7,
   "quieto": 3
  },
- "dia": "2026-12-04"
+ "dia": "2026-12-05"
 }
