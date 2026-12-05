@@ -3,7 +3,7 @@
  "grilla": [
   ["✅  DECIDIR", "", "", "", "", "", "", ""],
   ["Lo que el sistema no pudo resolver solo. Elige una respuesta en la columna amarilla ✍️ —si es alguien que ya está en la Lista de Raperos, escribe su nombre como figura ahí— y el ciclo la aplica en menos de media hora. La fila se pone verde cuando está contestada. Para aclarar algo, 📝 NOTA: se guarda.", "", "", "", "", "", "", ""],
-  ["211 para decidir   —   🏆 58 eventos   ·   📣 1 📣 Reporte   ·   ⚔️ 30 batallas   ·   👤 62 nombres   ·   🪪 53 de identidad   ·   🏆 7 🏆 Ligas   ·   actualizado 05/12 03:16 PM ET", "", "", "", "", "", "", ""],
+  ["211 para decidir   —   🏆 58 eventos   ·   📣 1 📣 Reporte   ·   ⚔️ 30 batallas   ·   👤 62 nombres   ·   🪪 53 de identidad   ·   🏆 7 🏆 Ligas   ·   actualizado 05/12 03:33 PM ET", "", "", "", "", "", "", ""],
   ["", "", "", "", "", "", "", ""],
   ["#", "Tipo", "Qué hay que decidir", "Pistas", "✍️ RESPUESTA", "📝 NOTA", "Estado", "id"],
   ["▸  FVS UNDER · FVS · 26/09 · #461   ·   ver la llave ↗", "", "", "", "", "", "", ""],
@@ -207,7 +207,7 @@
   ["111", "👤 Nombre", "¿Quién es «Manolito🇨🇴»?", "¿Será Mknoli?\nEn Discord hay una cuenta con ese nombre, que no está en la Lista, y esa cuenta no está en el servidor de FFA\nTerminó Octavos (1.250 pts)\nOctavos: perdió con Bocto, Makmah y 1 más", "", "", "", "c5e1f87835"],
   ["▸  (sin titulo) · DDS · 10/10 · #602   ·   ver la llave ↗", "", "", "", "", "", "", ""],
   ["", "⚡ Todo el evento", "¿Los 2 nombres de este evento que no están en la Lista son todos gente nueva?", "Si alguno ya está en la Lista, contestalo en su fila: esa respuesta manda. · MANU, PIPA", "", "", "", "todos:803acf83d1"],
-  ["112", "👤 Nombre", "¿Quién es «MANU»?", "En Discord hay 12 cuentas con ese nombre, ninguna en la Lista\n📜 En la temporada se anotó así la cuenta de alguien fuera de la Lista (1 vez/veces, en FFA)\nTerminó Octavos (625 pts)\nOctavos: perdió con Chase, MCO", "", "", "", "d84dbe78ca"],
+  ["112", "👤 Nombre", "¿Quién es «MANU»?", "En Discord hay 12 cuentas con ese nombre, ninguna en la Lista\n📜 En la temporada se anotó así la cuenta de alguien fuera de la Lista (2 vez/veces, en ACAD, FFA)\nTerminó Octavos (625 pts)\nOctavos: perdió con Chase, MCO", "", "📜 En la temporada se anotó así la cuenta de alguien fuera de la Lista (1 vez/veces, en FFA)", "", "d84dbe78ca"],
   ["113", "👤 Nombre", "¿Quién es «PIPA»?", "⚔️ No es CrisZJ: CrisZJ y este nombre van en el mismo lado en el #602\n¿Será Pipo o Pipe?\nEn Discord hay una cuenta con ese nombre, que no está en la Lista, y esa cuenta no está en el servidor de DDS\nTerminó Octavos (625 pts)\nOctavos: perdió con AbrahamH, Chop", "", "", "", "295420c9a0"],
   ["▸  no se k poner style · DDS · 28/10 · #616   ·   ver la llave ↗", "", "", "", "", "", "", ""],
   ["114", "👤 Nombre", "¿Quién es «bastty»?", "¿Será BastyRetro o Nasty?\n🔁 En la llave del #616, «BASTY» (BastyRetro, de la Lista) pasa de ronda y en la siguiente aparece con este nombre: el bot ya lo tomó por BastyRetro para decidir quién pasó\n📝 Se anotaron y no aparecen en la llave: «FISICS🇵🇪  ( ME PIDIO)» (cuenta de BTRX), «BASTYRETRO🇨🇱» (cuenta de BastyRetro), «Cris🇵🇪» (cuenta de CrisZJ), «FOTOSÍNTESIS🇫🇷» (cuenta de FOTOSÍNTESIS), «Soul B 🇨🇱» (cuenta de Soulb), «kochi🇨🇱» (cuenta de Kochi2011) y 1 más\nTerminó Subcampeón (8.750 pts)\nFinal: perdió con NC", "", "", "", "cc1cb518de"],

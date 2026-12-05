@@ -15997,6 +15997,32 @@
      "orgs": [],
      "organizador": "",
      "cuentas": {}
+    },
+    "1578867700854423676": {
+     "sv": "FFA",
+     "nombre": "ALIENS CUP",
+     "mo": "2026-12-05T20:16:33Z",
+     "staff": {
+      "jurado": [
+       "O.E.P"
+      ],
+      "host": [
+       "O.E.P"
+      ],
+      "dj": [
+       "O.E.P"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "O.E.P",
+       "id": "817432890807156756"
+      }
+     ],
+     "organizador": "@O.E.P",
+     "cuentas": {
+      "O.E.P": "817432890807156756"
+     }
     }
    },
    "ver": {

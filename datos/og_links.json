@@ -1569,7 +1569,7 @@
   "competencias": "dec3cc390dc25a39",
   "crews": "766d14de3d70ebd7",
   "cuenta": "1891feb30c93ebb5",
-  "eventos": "44e0db07a6bd35c5",
+  "eventos": "2bd1a11a6ebd2c73",
   "guia": "b6d98b7c91aa1622",
   "inicio": "8e6fc2abdff056e7",
   "inventario": "8c764a950ae1f8ad",
@@ -2008,7 +2008,7 @@
    "2026-12-05"
   ],
   "delux": [
-   "d9bbc87788",
+   "5d22375b77",
    "2026-12-05"
   ],
   "deluxe": [
@@ -2104,7 +2104,7 @@
    "2026-12-04"
   ],
   "eze": [
-   "7b3a4d818d",
+   "2411ded31e",
    "2026-12-05"
   ],
   "ezias": [
@@ -3045,12 +3045,12 @@
   ]
  },
  "ref": {
-  "dios": "8f2d7bc3fbe35fc4",
-  "dlx": "98ad0bc24f4388c5",
-  "krish": "de4a43ebee3aea87",
-  "lildrako": "a772575453212912",
-  "mito": "69e63a55292f832c",
-  "trelok": "fb36af2527077d8f"
+  "dios": "1838a62a2690cd6d",
+  "dlx": "58abadc34d0565a5",
+  "krish": "c2c9547b9b1f05b7",
+  "lildrako": "1af43d50fc3ab6e5",
+  "mito": "88feccc42aa97d8f",
+  "trelok": "92fa77780312a869"
  },
  "sv": {
   "acad": "6d2cb59b396ae701",
@@ -3412,7 +3412,7 @@
    "2026-12-03"
   ],
   "eze": [
-   "8dd6a0b490",
+   "3218abb200",
    "2026-12-05"
   ],
   "ezias": [
@@ -4252,7 +4252,7 @@
    "2026-12-05"
   ],
   "valen": [
-   "2a70aa369d",
+   "f3d4f360f5",
    "2026-12-05"
   ],
   "vandu": [
