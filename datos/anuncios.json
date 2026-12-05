@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-05T18:02:25+00:00",
+ "cuando": "2026-12-05T18:26:20+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4689,30 +4689,6 @@
    "categoria_id": "1558257515525836950"
   },
   {
-   "nombre": "RBCW LATAM 2026",
-   "servidor": "ACAD",
-   "canal": "📢┇anuncios・",
-   "msg_id": "1576730934659649539",
-   "cuando": "2026-11-29T22:45:49",
-   "canal_id": "922299202904653844",
-   "guild_id": "765045834647339038",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "33b8d394b34980ad",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "DE INSCRIPCIONES",
-   "fecha": "",
-   "premios": "",
-   "staff": {},
-   "autor": "Leonar-T",
-   "staff_cuentas": {},
-   "categoria_id": "868218509975498805"
-  },
-  {
    "nombre": "FAT BATTLES PALOOZA T.3 FECHA 4 🏆 ( DOMINGO - MAÑANA )",
    "servidor": "ACAD",
    "canal": "📢┇anuncios・",
@@ -4735,30 +4711,6 @@
    "autor": "Mosquitrap 🦟🇦🇷",
    "staff_cuentas": {},
    "categoria_id": "868218509975498805"
-  },
-  {
-   "nombre": "RBCW LATAM 2026",
-   "servidor": "ACAD",
-   "canal": "🥇┇torneos",
-   "msg_id": "1576730888811585637",
-   "cuando": "2026-11-29T22:45:38",
-   "canal_id": "1309243940448243856",
-   "guild_id": "765045834647339038",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "33b8d394b34980ad",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "DE INSCRIPCIONES",
-   "fecha": "",
-   "premios": "",
-   "staff": {},
-   "autor": "Leonar-T",
-   "staff_cuentas": {},
-   "categoria_id": "1309234419525222477"
   },
   {
    "nombre": "PASAR EL RATO x LaCrew",
@@ -9976,6 +9928,51 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "black dmon 🇪🇨🇺🇸",
+   "quien": "bidi8812",
+   "discord_id": "698611862031433779",
+   "msg_id": "1578837200165019810",
+   "cuando": "2026-12-05T18:15:21"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "MC MOÑO 🇨🇴",
+   "quien": "herrera08565",
+   "discord_id": "1443789562387365959",
+   "msg_id": "1578836630968475819",
+   "cuando": "2026-12-05T18:13:06"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Panchok 🇨🇱",
+   "quien": "panchok0103",
+   "discord_id": "1400508144920170577",
+   "msg_id": "1578836462319829003",
+   "cuando": "2026-12-05T18:12:25"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Blaxx🇨🇱",
+   "quien": "notengosalchat",
+   "discord_id": "917880206520377445",
+   "msg_id": "1578836376928129065",
+   "cuando": "2026-12-05T18:12:05"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Dios 🇲🇽",
+   "quien": "dan666._",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1578836362054995971",
+   "cuando": "2026-12-05T18:12:02"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45930,51 +45927,6 @@
    "discord_id": "1525996330042921081",
    "msg_id": "1565772623030263972",
    "cuando": "2026-10-30T17:01:23"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "quien me gane es marica🇪🇸",
-   "quien": "marcosq_14",
-   "discord_id": "1294600140815990858",
-   "msg_id": "1565772558333382898",
-   "cuando": "2026-10-30T17:01:08"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Matias 🇦🇷",
-   "quien": "matias999999999",
-   "discord_id": "896877041704644618",
-   "msg_id": "1565772451156070564",
-   "cuando": "2026-10-30T17:00:43"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Trot🇪🇸",
-   "quien": "eresmatrot",
-   "discord_id": "1347663033949880360",
-   "msg_id": "1565772380771455060",
-   "cuando": "2026-10-30T17:00:26"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Teo 🇨🇴",
-   "quien": "teitomc.",
-   "discord_id": "1503540314948898937",
-   "msg_id": "1565772382239592660",
-   "cuando": "2026-10-30T17:00:26"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "yo mc 🇨🇱",
-   "quien": "cronoxzito",
-   "discord_id": "1487658663148785734",
-   "msg_id": "1565574985232293951",
-   "cuando": "2026-10-30T03:56:03"
   }
  ]
 }
