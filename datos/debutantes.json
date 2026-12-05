@@ -92,6 +92,17 @@
    "vence": "2026-11-06T20:59:18+00:00",
    "vencido": false
   },
+  "ADESONG": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-08T02:34:13+00:00",
+   "did": "",
+   "evento": "(sin titulo)",
+   "n": 751,
+   "sv": "LKR",
+   "vence": "2026-11-15T02:34:13+00:00",
+   "vencido": true
+  },
   "ADEUXE": {
    "avisado": "2026-11-09",
    "chat": "2026-11-09",
@@ -219,12 +230,12 @@
    "avisado": "2026-11-12",
    "con": null,
    "cumplido": "",
-   "debut": "2026-11-06T02:03:35+00:00",
+   "debut": "2026-11-08T02:34:13+00:00",
    "did": "",
    "evento": "(sin titulo)",
-   "n": 619,
+   "n": 751,
    "sv": "LKR",
-   "vence": "2026-11-13T02:03:35+00:00",
+   "vence": "2026-11-15T02:34:13+00:00",
    "vencido": true
   },
   "AbrahamSRRL": {
@@ -649,6 +660,17 @@
    "n": 648,
    "sv": "CH",
    "vence": "2026-11-23T02:04:55+00:00",
+   "vencido": true
+  },
+  "CHANG": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-08T02:34:13+00:00",
+   "did": "",
+   "evento": "(sin titulo)",
+   "n": 751,
+   "sv": "LKR",
+   "vence": "2026-11-15T02:34:13+00:00",
    "vencido": true
   },
   "CHAVETO": {
@@ -1167,6 +1189,17 @@
    "n": 573,
    "sv": "CH",
    "vence": "2026-11-10T03:59:09+00:00",
+   "vencido": true
+  },
+  "EXE": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-08T02:34:13+00:00",
+   "did": "",
+   "evento": "(sin titulo)",
+   "n": 751,
+   "sv": "LKR",
+   "vence": "2026-11-15T02:34:13+00:00",
    "vencido": true
   },
   "Eber": {
@@ -1729,6 +1762,7 @@
    "vencido": false
   },
   "Herrera": {
+   "avisado": "2026-12-05",
    "chat": "2026-12-04",
    "con": null,
    "cumplido": "",
@@ -2174,15 +2208,16 @@
    "vencido": true
   },
   "KairoX": {
-   "con": null,
-   "cumplido": "",
+   "avisado_cumplido": "2026-12-05",
+   "con": 751,
+   "cumplido": "2026-11-08T02:34:13+00:00",
    "debut": "2026-11-06T03:25:32+00:00",
    "did": "1537962502283984918",
    "evento": "TORNEOS",
    "n": 620,
    "sv": "LKR",
    "vence": "2026-11-13T03:25:32+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Kaizz": {
    "avisado": "2026-11-05",
@@ -2283,6 +2318,17 @@
    "n": 703,
    "sv": "WOF",
    "vence": "2026-11-20T17:33:36+00:00",
+   "vencido": true
+  },
+  "Kmbra": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-08T02:34:13+00:00",
+   "did": "",
+   "evento": "(sin titulo)",
+   "n": 751,
+   "sv": "LKR",
+   "vence": "2026-11-15T02:34:13+00:00",
    "vencido": true
   },
   "Kochi2011": {
@@ -2618,7 +2664,7 @@
    "n": 721,
    "sv": "CH",
    "vence": "2026-12-05T05:08:31+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Lover": {
    "avisado": "2026-11-17",
@@ -3452,15 +3498,16 @@
    "vencido": true
   },
   "Rafael JR": {
-   "con": null,
-   "cumplido": "",
+   "avisado_cumplido": "2026-12-05",
+   "con": 751,
+   "cumplido": "2026-11-08T02:34:13+00:00",
    "debut": "2026-11-06T03:25:32+00:00",
    "did": "1393987541929169056",
    "evento": "TORNEOS",
    "n": 620,
    "sv": "LKR",
    "vence": "2026-11-13T03:25:32+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Raxo": {
    "avisado": "2026-11-26",
@@ -3929,7 +3976,7 @@
    "n": 721,
    "sv": "CH",
    "vence": "2026-12-05T05:08:31+00:00",
-   "vencido": false
+   "vencido": true
   },
   "TMAX TURBAO": {
    "con": null,
@@ -4389,6 +4436,17 @@
    "n": 526,
    "sv": "LKR",
    "vence": "2026-10-30T20:44:26+00:00",
+   "vencido": true
+  },
+  "ZASKO": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-08T02:34:13+00:00",
+   "did": "",
+   "evento": "(sin titulo)",
+   "n": 751,
+   "sv": "LKR",
+   "vence": "2026-11-15T02:34:13+00:00",
    "vencido": true
   },
   "Zamo": {
@@ -5209,15 +5267,16 @@
    "vencido": true
   },
   "wosito": {
-   "con": null,
-   "cumplido": "",
+   "avisado_cumplido": "2026-12-05",
+   "con": 751,
+   "cumplido": "2026-11-08T02:34:13+00:00",
    "debut": "2026-11-06T03:25:32+00:00",
    "did": "1478523469997019269",
    "evento": "TORNEOS",
    "n": 620,
    "sv": "LKR",
    "vence": "2026-11-13T03:25:32+00:00",
-   "vencido": true
+   "vencido": false
   },
   "xJuniorTime": {
    "avisado": "2026-10-31",

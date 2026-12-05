@@ -75798,5 +75798,201 @@
    "min": 73,
    "v": 1
   }
+ },
+ "751": {
+  "dia": "2026-11-07",
+  "escala": "8-15",
+  "fecha": "07/11",
+  "links": [
+   "https://discord.com/channels/1558611504046153750/1558611505040064607/1568815884129144914"
+  ],
+  "n": 751,
+  "nombre": "(sin titulo)",
+  "participantes": 14,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "AZUKI🇲🇽",
+       "wosito"
+      ],
+      "AZUKI🇲🇽",
+      ""
+     ],
+     [
+      [
+       "Soulb",
+       "Rafael JR"
+      ],
+      "Soulb",
+      ""
+     ],
+     [
+      [
+       "Kmbra 🇪🇸",
+       "Panchok"
+      ],
+      "Kmbra 🇪🇸",
+      ""
+     ],
+     [
+      [
+       "KairoX",
+       "EXE 🇦🇷"
+      ],
+      "KairoX",
+      ""
+     ],
+     [
+      [
+       "JONY B🇲🇽",
+       "PUNISHER🇲🇽"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Soulb",
+       "AZUKI🇲🇽"
+      ],
+      "Soulb",
+      ""
+     ],
+     [
+      [
+       "CHANG🇻🇪",
+       "Kmbra 🇪🇸"
+      ],
+      "CHANG🇻🇪",
+      ""
+     ],
+     [
+      [
+       "KairoX",
+       "Vilca"
+      ],
+      "KairoX",
+      "Walk-in 1: Vilca"
+     ],
+     [
+      [
+       "ZASKO 🇪🇸",
+       "ADESONG🇨🇱"
+      ],
+      "ZASKO 🇪🇸",
+      "Walk-in 1: ADESONG🇨🇱"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Soulb",
+       "CHANG🇻🇪"
+      ],
+      "Soulb",
+      ""
+     ],
+     [
+      [
+       "KairoX",
+       "ZASKO 🇪🇸"
+      ],
+      "KairoX",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Soulb",
+       "KairoX"
+      ],
+      "",
+      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "LKR",
+  "tabla": [
+   [
+    "KairoX",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Soulb",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "CHANG🇻🇪",
+    "Semifinal",
+    3500
+   ],
+   [
+    "ZASKO 🇪🇸",
+    "Semifinal",
+    3500
+   ],
+   [
+    "AZUKI🇲🇽",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Kmbra 🇪🇸",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ADESONG🇨🇱",
+    "Cuartos",
+    1000
+   ],
+   [
+    "Vilca",
+    "Cuartos",
+    1000
+   ],
+   [
+    "EXE 🇦🇷",
+    "Octavos",
+    625
+   ],
+   [
+    "Panchok",
+    "Octavos",
+    625
+   ],
+   [
+    "Rafael JR",
+    "Octavos",
+    625
+   ],
+   [
+    "wosito",
+    "Octavos",
+    625
+   ]
+  ],
+  "ver": {
+   "min": 67,
+   "v": 1
+  }
  }
 }

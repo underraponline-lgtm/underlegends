@@ -69835,5 +69835,175 @@
    ]
   ],
   "v": 2
+ },
+ "751": {
+  "antes": {
+   "KairoX": [
+    541,
+    479,
+    true
+   ],
+   "Panchok": [
+    6,
+    6,
+    false
+   ],
+   "Rafael JR": [
+    579,
+    523,
+    true
+   ],
+   "Soulb": [
+    28,
+    31,
+    false
+   ],
+   "Vilca": [
+    50,
+    58,
+    false
+   ],
+   "wosito": [
+    716,
+    689,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "AZUKI🇲🇽",
+    "wosito",
+    "AZUKI🇲🇽"
+   ],
+   [
+    "Soulb",
+    "Rafael JR",
+    "Soulb"
+   ],
+   [
+    "Kmbra 🇪🇸",
+    "Panchok",
+    "Kmbra 🇪🇸"
+   ],
+   [
+    "KairoX",
+    "EXE 🇦🇷",
+    "KairoX"
+   ],
+   [
+    "Soulb",
+    "AZUKI🇲🇽",
+    "Soulb"
+   ],
+   [
+    "CHANG🇻🇪",
+    "Kmbra 🇪🇸",
+    "CHANG🇻🇪"
+   ],
+   [
+    "KairoX",
+    "Vilca",
+    "KairoX"
+   ],
+   [
+    "ZASKO 🇪🇸",
+    "ADESONG🇨🇱",
+    "ZASKO 🇪🇸"
+   ],
+   [
+    "Soulb",
+    "CHANG🇻🇪",
+    "Soulb"
+   ],
+   [
+    "KairoX",
+    "ZASKO 🇪🇸",
+    "KairoX"
+   ],
+   [
+    "Soulb",
+    "KairoX",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "KairoX": 2,
+   "Panchok": 40,
+   "Rafael JR": 1,
+   "Soulb": 44,
+   "Vilca": 31,
+   "wosito": 1
+  },
+  "fecha": "07/11",
+  "nombre": "(sin titulo)",
+  "num": 751,
+  "participantes": 14,
+  "sello": {},
+  "sv": "LKR",
+  "t": "2026-12-05T05:24:59Z",
+  "tabla": [
+   [
+    "Soulb",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "KairoX",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "CHANG🇻🇪",
+    "Semifinal",
+    3500
+   ],
+   [
+    "ZASKO 🇪🇸",
+    "Semifinal",
+    3500
+   ],
+   [
+    "AZUKI🇲🇽",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Kmbra 🇪🇸",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vilca",
+    "Cuartos",
+    1000
+   ],
+   [
+    "ADESONG🇨🇱",
+    "Cuartos",
+    1000
+   ],
+   [
+    "wosito",
+    "Octavos",
+    625
+   ],
+   [
+    "Rafael JR",
+    "Octavos",
+    625
+   ],
+   [
+    "Panchok",
+    "Octavos",
+    625
+   ],
+   [
+    "EXE 🇦🇷",
+    "Octavos",
+    625
+   ]
+  ],
+  "v": 2
  }
 }

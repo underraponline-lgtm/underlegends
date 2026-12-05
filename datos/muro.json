@@ -247,10 +247,6 @@
 "temporada"
 ]
 },
-"criszj": {
-"rg": "C",
-"c": []
-},
 "soulb": {
 "rg": "D",
 "c": [
@@ -259,6 +255,10 @@
 "servidor",
 "temporada"
 ]
+},
+"criszj": {
+"rg": "C",
+"c": []
 },
 "bloody": {
 "rg": "B",
@@ -8716,19 +8716,19 @@
 "n": "Sanito",
 "k": "",
 "de": 658,
-"a": 411
+"a": 412
 },
 {
 "n": "manu🇦🇷",
 "k": "",
 "de": 918,
-"a": 708
+"a": 711
 },
 {
 "n": "Carlos",
 "k": "",
 "de": 701,
-"a": 561
+"a": 562
 }
 ],
 "sorpresas": [
@@ -8833,7 +8833,7 @@
 "six": 7,
 "verc": 0,
 "vandu": 0,
-"panchok": 12,
+"panchok": 9,
 "carlosss": 2,
 "liberia": 0,
 "colesito": 4,
