@@ -410,12 +410,12 @@
   "pos_sv": "6/176",
   "arc_sv": 97,
   "tg_c": {
-   "bestia": 3,
+   "bestia": 4,
    "clasico": 4,
-   "dg": 39,
+   "dg": 40,
    "fg": 6,
    "fp": 3,
-   "riv": 42,
+   "riv": 43,
    "venc": 34,
    "vengo": 2
   },
@@ -425,8 +425,8 @@
    "pionero": true
   },
   "nac": {
-   "evn": 21,
-   "evi": 23,
+   "evn": 22,
+   "evi": 24,
    "com": 21,
    "top": [
     1,
@@ -2960,23 +2960,24 @@
   "tg_c": {
    "bestia": 2,
    "clasico": 2,
-   "dg": 8,
+   "dg": 11,
    "fg": 1,
    "fp": 1,
-   "riv": 21,
-   "venc": 7
+   "mata": 1,
+   "riv": 23,
+   "venc": 9
   },
   "tg_p": {
-   "paises": 9,
-   "paisesg": 4
+   "paises": 10,
+   "paisesg": 5
   },
   "nac": {
    "evn": 4,
-   "evi": 23,
+   "evi": 24,
    "com": 1,
    "top": [
-    7,
-    "cl"
+    2,
+    "ar"
    ]
   }
  },
@@ -4387,7 +4388,7 @@
    "fg": 3,
    "fp": 3,
    "mata": 2,
-   "riv": 33,
+   "riv": 34,
    "venc": 20,
    "vengo": 1
   },
@@ -4399,7 +4400,7 @@
   },
   "nac": {
    "evn": 2,
-   "evi": 25,
+   "evi": 26,
    "com": 1,
    "top": [
     7,
@@ -6398,7 +6399,7 @@
   "arc_sv": 0,
   "tg_c": {
    "bestia": 1,
-   "clasico": 3,
+   "clasico": 4,
    "dg": 15,
    "mata": 3,
    "riv": 35,
@@ -6410,7 +6411,7 @@
    "paisesg": 6
   },
   "nac": {
-   "evn": 36,
+   "evn": 37,
    "evi": 50,
    "com": 6,
    "top": [
@@ -6805,7 +6806,7 @@
   "arc_sv": 69,
   "tg_c": {
    "bestia": 1,
-   "clasico": 1,
+   "clasico": 2,
    "dg": 7,
    "riv": 21,
    "venc": 7
@@ -6816,7 +6817,7 @@
   },
   "nac": {
    "evn": 9,
-   "evi": 27,
+   "evi": 28,
    "com": 2,
    "top": [
     1,
@@ -7102,22 +7103,22 @@
   "tg_c": {
    "bestia": 1,
    "clasico": 1,
-   "dg": 2,
+   "dg": 4,
    "fp": 2,
-   "riv": 5,
-   "venc": 2
+   "riv": 8,
+   "venc": 4
   },
   "tg_p": {
-   "paises": 4,
-   "paisesg": 2
+   "paises": 5,
+   "paisesg": 4
   },
   "nac": {
    "evn": 1,
-   "evi": 4,
+   "evi": 5,
    "com": 0,
    "top": [
-    2,
-    "ec"
+    26,
+    "ar"
    ]
   }
  },
@@ -10626,10 +10627,10 @@
   "duel_real": true,
   "dna_v": 0,
   "dna_t": 2,
-  "din_v": 0,
-  "din_t": 2,
+  "din_v": 1,
+  "din_t": 3,
   "crn_t": 20,
-  "cri_t": 14,
+  "cri_t": 15,
   "pos": 81,
   "total": 93,
   "rango": "E",
@@ -10641,15 +10642,19 @@
   "pos_sv": "80/176",
   "arc_sv": 55,
   "tg_c": {
+   "bestia": 1,
    "clasico": 1,
-   "riv": 4
+   "dg": 1,
+   "riv": 6,
+   "venc": 1
   },
   "tg_p": {
-   "paises": 2
+   "paises": 4,
+   "paisesg": 1
   },
   "nac": {
    "evn": 8,
-   "evi": 8,
+   "evi": 9,
    "com": 0
   }
  },
@@ -30491,12 +30496,12 @@
   }
  },
  {
-  "full": "El J 🇨🇱",
+  "full": "El J",
   "raw": "El J",
   "cc": "cl",
   "sv": "FFA",
   "crew": "",
-  "discord_id": "",
+  "discord_id": "861726949466308628",
   "verificado": false,
   "ev": 1,
   "score": 2.5,
@@ -30515,9 +30520,9 @@
   "dna_v": 0,
   "dna_t": 0,
   "din_v": 0,
-  "din_t": 0,
+  "din_t": 1,
   "crn_t": 0,
-  "cri_t": 0,
+  "cri_t": 1,
   "pos": 553,
   "total": 93,
   "rango": "",
@@ -30528,9 +30533,16 @@
   "arc_pais": 0,
   "pos_sv": "",
   "arc_sv": 0,
+  "tg_c": {
+   "clasico": 1,
+   "riv": 1
+  },
+  "tg_p": {
+   "paises": 1
+  },
   "nac": {
    "evn": 0,
-   "evi": 0,
+   "evi": 1,
    "com": 0
   }
  },

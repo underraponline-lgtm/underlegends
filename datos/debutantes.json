@@ -1219,11 +1219,12 @@
    "vencido": true
   },
   "El J": {
+   "avisado": "2026-12-05",
    "chat": "2026-12-05",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-05T20:37:01+00:00",
-   "did": "",
+   "did": "861726949466308628",
    "evento": "ALIENS CUP",
    "n": 752,
    "sv": "FFA",

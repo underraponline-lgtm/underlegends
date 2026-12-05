@@ -1358,6 +1358,13 @@
 "rg": "",
 "c": []
 },
+"refran": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
 "compare": {
 "rg": "",
 "c": []
@@ -1380,13 +1387,6 @@
 "rg": "",
 "c": [
 "servidor"
-]
-},
-"refran": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
 ]
 },
 "zeta": {
@@ -8656,16 +8656,16 @@
 ],
 "suben": [
 {
+"n": "Refran",
+"k": "refran",
+"de": 147,
+"a": 134
+},
+{
 "n": "Akuseru",
 "k": "akuseru",
 "de": 109,
 "a": 98
-},
-{
-"n": "Refran",
-"k": "refran",
-"de": 147,
-"a": 137
 },
 {
 "n": "Keider",
