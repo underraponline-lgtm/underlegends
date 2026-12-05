@@ -1701,6 +1701,11 @@
     "🧱 FUNDADOR",
     "t1",
     1793029252929
+   ],
+   "🪓 VERDUGO DEL DUEÑO": [
+    "🪓 VERDUGO DEL DUEÑO",
+    "t1",
+    1796512916004
    ]
   },
   "temporada": {
@@ -4403,6 +4408,15 @@
     "🧱 FUNDADOR",
     "t1",
     1794260565889
+   ]
+  }
+ },
+ "dancoll": {
+  "temporada": {
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796512916004
    ]
   }
  },
@@ -7220,6 +7234,11 @@
     "🏟️ FINALISTA DE CASA",
     "t1",
     1795661323968
+   ],
+   "🪓 VERDUGO DEL DUEÑO": [
+    "🪓 VERDUGO DEL DUEÑO",
+    "t1",
+    1796512916004
    ]
   },
   "temporada": {
@@ -9010,6 +9029,13 @@
   }
  },
  "kourier": {
+  "servidor": {
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1796512916004
+   ]
+  },
   "temporada": {
    "⚡ RELÁMPAGO": [
     "⚡ RELÁMPAGO",
@@ -9021,8 +9047,13 @@
     "t1",
     1794778788639
    ],
+   "🌐 IMPERIO": [
+    "🌐 IMPERIO",
+    "t1",
+    1796512916004
+   ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x3",
+    "👑 CAMPEÓN x4",
     "t1",
     1795589363006
    ],

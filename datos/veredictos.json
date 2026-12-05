@@ -13375,6 +13375,17 @@
    "b": "COLESITO",
    "ganador": "AGUS",
    "votos": "2–0"
+  },
+  "1578908723043111076": {
+   "id": "1578908723043111076",
+   "sv": "#LaCrew ||🎤ACADEMIA DE RAP 🎤",
+   "g": "765045834647339038",
+   "canal": "1309238412976590908",
+   "pub": 1796511574279,
+   "a": "KOURIER 🇲🇽",
+   "b": "DANCOLL 🇻🇪",
+   "ganador": "KOURIER 🇲🇽",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -15790,8 +15801,8 @@
    "g": "492346406976356374",
    "canal": "863208026508623883",
    "pub": 1796508738580,
-   "ed": 1796511114033,
-   "texto": "`[ CUARTOS ]`\n⌞BAU⌝ 🆚 ⌞COLESITO⌝\n⌞COLESITO⌝ 🆚 ⌞BAU⌝\n⌞MCO⌝ 🆚 ⌞FAZER⌝\n⌞JUANPA⌝ 🆚 ⌞ROAD⌝\n⌞AGUS⌝ 🆚 ⌞COLESITO⌝\n⌞JUANPA⌝ 🆚 ⌞MCO⌝",
+   "ed": 1796512104311,
+   "texto": "`[ CUARTOS ]`\n⌞BAU⌝ 🆚 ⌞COLESITO⌝\n⌞COLESITO⌝ 🆚 ⌞BAU⌝\n⌞MCO⌝ 🆚 ⌞FAZER⌝\n⌞JUANPA⌝ 🆚 ⌞ROAD⌝\n⌞AGUS⌝ 🆚 ⌞COLESITO⌝\n⌞JUANPA⌝ 🆚 ⌞MCO⌝\n⌞JUANPA⌝ 🆚 ⌞COLESITO⌝\n⌞solo yo entendi la del juanpa⌝ 🆚 ⌞todos⌝",
    "batallas": [
     [
      "CUARTOS",
@@ -15852,6 +15863,26 @@
      null,
      "última ronda y no dice campeón",
      []
+    ],
+    [
+     "CUARTOS",
+     [
+      "JUANPA",
+      "COLESITO"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "solo yo entendi la del juanpa",
+      "todos"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
     ]
    ]
   },
@@ -15861,8 +15892,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1796510674255,
-   "ed": 1796510924522,
-   "texto": "`[ CLASIFICATORIAS ]`\n⌞KEIDER⌝ 🆚 ⌞PICHULA MC⌝ 🆚 ⌞MITO⌝ 🆚 ⌞SNOW⌝ 🆚 ⌞MARCOS⌝ 🆚 ⌞DARNBLES⌝",
+   "ed": 1796511422116,
+   "texto": "`[ CLASIFICATORIAS ]`\n⌞KEIDER⌝ 🆚 ⌞PICHULA MC⌝ 🆚 ⌞MITO⌝ 🆚 ⌞SNOW⌝ 🆚 ⌞MARCOS⌝ 🆚 ⌞DARNBLES⌝\n⌞CYK⌝ 🆚 ⌞ADRIAGNER⌝ 🆚 ⌞MOLUSCO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞ARIAXER⌝",
    "batallas": [
     [
      "CLASIFICATORIAS",
@@ -15873,6 +15904,19 @@
       "SNOW",
       "MARCOS",
       "DARNBLES"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CLASIFICATORIAS",
+     [
+      "CYK",
+      "ADRIAGNER",
+      "MOLUSCO",
+      "PARK JI SUNG",
+      "ARIAXER"
      ],
      null,
      "última ronda y no dice campeón",

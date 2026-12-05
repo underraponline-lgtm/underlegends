@@ -447,19 +447,19 @@
 "temporada"
 ]
 },
+"tøkiø": {
+"rg": "B",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "trot": {
 "rg": "D",
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"tøkiø": {
-"rg": "B",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -491,8 +491,16 @@
 "temporada"
 ]
 },
-"keider": {
-"rg": "C",
+"kourier": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
+"lordviruzz": {
+"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -500,8 +508,8 @@
 "temporada"
 ]
 },
-"lordviruzz": {
-"rg": "D",
+"keider": {
+"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -586,14 +594,6 @@
 "rg": "C",
 "c": []
 },
-"kourier": {
-"rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "numberve": {
 "rg": "D",
 "c": [
@@ -645,9 +645,13 @@
 "temporada"
 ]
 },
-"onzass": {
-"rg": "E",
-"c": []
+"lilnano": {
+"rg": "C",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
 },
 "richard": {
 "rg": "D",
@@ -723,20 +727,16 @@
 "temporada"
 ]
 },
+"onzass": {
+"rg": "E",
+"c": []
+},
 "1200": {
 "rg": "E",
 "c": []
 },
 "cinexfilo": {
 "rg": "D",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"lilnano": {
-"rg": "",
 "c": [
 "competitivo",
 "servidor",
@@ -1267,14 +1267,6 @@
 "rg": "",
 "c": []
 },
-"rodrilp": {
-"rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
-},
 "inku": {
 "rg": "",
 "c": [
@@ -1389,6 +1381,10 @@
 "servidor"
 ]
 },
+"corvo": {
+"rg": "",
+"c": []
+},
 "zeta": {
 "rg": "",
 "c": [
@@ -1403,6 +1399,14 @@
 "matmc": {
 "rg": "",
 "c": []
+},
+"rodrilp": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
 },
 "santi": {
 "rg": "",
@@ -1436,10 +1440,6 @@
 "c": []
 },
 "agentesombra": {
-"rg": "",
-"c": []
-},
-"corvo": {
 "rg": "",
 "c": []
 },
@@ -2978,38 +2978,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-22T06:29:59Z",
-"quien": [
-"Jult"
-],
-"carta": "pais"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-22T06:29:59Z",
-"quien": [
-"Tenor"
-],
-"carta": "pais"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-22T06:29:59Z",
-"quien": [
-"Gocho"
-],
-"carta": "pais"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-22T06:29:59Z",
-"quien": [
-"Teito"
-],
-"carta": "pais"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-22T06:29:59Z",
@@ -6482,6 +6450,50 @@
 "Saiko"
 ],
 "carta": "pais"
+},
+{
+"tipo": "rango",
+"t": "2026-12-05T23:21:23Z",
+"quien": [
+"Lilñaño"
+],
+"rg": "C",
+"primero": true
+},
+{
+"tipo": "svtop",
+"t": "2026-12-05T23:21:23Z",
+"sv": "ACAD",
+"quien": [
+"TøKīØ🦠🧠"
+],
+"ks": [
+"tøkiø"
+],
+"pts": 140659
+},
+{
+"tipo": "svtop",
+"t": "2026-12-05T23:21:23Z",
+"sv": "FDS",
+"quien": [
+"Vilca"
+],
+"ks": [
+"vilca"
+],
+"pts": 131719
+},
+{
+"tipo": "racha",
+"t": "2026-12-05T23:21:23Z",
+"quien": [
+"Kourier"
+],
+"ks": [
+"kourier"
+],
+"racha": 5
 }
 ],
 "noche_antes": {
@@ -8619,8 +8631,8 @@
 "tipo": "resnoche",
 "t": "2026-12-06T08:00:00Z",
 "dia": "2026-12-05",
-"eventos": 1,
-"part": 8,
+"eventos": 2,
+"part": 24,
 "campeones": [
 {
 "ev": "ALIENS CUP",
@@ -8632,46 +8644,57 @@
 "keider"
 ]
 ]
+},
+{
+"ev": "Red Bull Crew LATAM",
+"sv": "ACAD",
+"ll": 753,
+"quien": [
+[
+"Kourier",
+"kourier"
+]
+]
 }
 ],
 "suman": [
+{
+"n": "Kourier",
+"k": "kourier",
+"pts": 10000,
+"ev": 1
+},
+{
+"n": "DANCOLL",
+"k": "",
+"pts": 7500,
+"ev": 1
+},
 {
 "n": "Keider",
 "k": "keider",
 "pts": 7500,
 "ev": 1
-},
-{
-"n": "Refran",
-"k": "refran",
-"pts": 5000,
-"ev": 1
-},
-{
-"n": "Agus",
-"k": "agus",
-"pts": 3500,
-"ev": 1
 }
 ],
 "suben": [
 {
+"n": "DANCOLL",
+"k": "",
+"de": 598,
+"a": 368
+},
+{
+"n": "Corvo",
+"k": "corvo",
+"de": 350,
+"a": 333
+},
+{
 "n": "Refran",
 "k": "refran",
 "de": 147,
-"a": 134
-},
-{
-"n": "Akuseru",
-"k": "akuseru",
-"de": 109,
-"a": 98
-},
-{
-"n": "Keider",
-"k": "keider",
-"de": 58,
-"a": 53
+"a": 133
 }
 ],
 "sorpresas": []
@@ -8681,8 +8704,8 @@
 "top": {
 "FFA": "makmah",
 "DDF": "carlosss",
-"ACAD": "kourier",
-"FDS": "tøkiø",
+"ACAD": "tøkiø",
+"FDS": "vilca",
 "URBF": "carlosmo",
 "SR": "prosu",
 "CEU": "motera",
@@ -8745,7 +8768,7 @@
 },
 "top10_t": {},
 "racha": {
-"makmah": 3,
+"makmah": 0,
 "oasis": 4,
 "pichulamc": 0,
 "erian": 1,
@@ -8760,7 +8783,7 @@
 "colesito": 4,
 "agus": 0,
 "mrstillballin": 5,
-"mco": 3,
+"mco": 4,
 "provenza": 1,
 "yinn": 2,
 "miniboy": 0,
@@ -8877,7 +8900,7 @@
 "catarsis": 0,
 "ezze": 0,
 "bastyretro": 0,
-"lilnano": 1,
+"lilnano": 2,
 "zekha": 1,
 "evangeline": 0,
 "leyenda": 0,
@@ -8915,7 +8938,7 @@
 "abrahamh": 0,
 "noxvell": 0,
 "betelguese": 1,
-"corvo": 2,
+"corvo": 0,
 "santi": 1,
 "19": 1,
 "romeo": 0,
@@ -8962,7 +8985,7 @@
 "magic": 1,
 "tho": 2,
 "mark98": 1,
-"kourier": 4,
+"kourier": 5,
 "agentesombra": 0,
 "martoar": 1,
 "liam": 0,

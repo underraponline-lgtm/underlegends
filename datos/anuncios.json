@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-05T22:55:48+00:00",
+ "cuando": "2026-12-05T23:10:13+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9594,7 +9594,9 @@
    },
    "autor": "Peluche 🧸",
    "staff_cuentas": {},
-   "categoria_id": "1344142182197497886"
+   "categoria_id": "1344142182197497886",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-05T23:02:22"
   },
   {
    "nombre": "ALL STAR I",
@@ -9627,7 +9629,9 @@
    },
    "autor": "Peluche 🧸",
    "staff_cuentas": {},
-   "categoria_id": "1344142182197497886"
+   "categoria_id": "1344142182197497886",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-05T23:02:22"
   },
   {
    "nombre": "EXISTENCIALIST JOURNAL: THE WAR",
@@ -9663,7 +9667,9 @@
    },
    "autor": "Bau",
    "staff_cuentas": {},
-   "categoria_id": "1344142182197497886"
+   "categoria_id": "1344142182197497886",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-05T23:02:22"
   },
   {
    "nombre": "EXISTENCIALIST JOURNAL: THE MULTIVERSE",
@@ -9699,10 +9705,21 @@
    },
    "autor": "Bau",
    "staff_cuentas": {},
-   "categoria_id": "1344142182197497886"
+   "categoria_id": "1344142182197497886",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-05T23:02:22"
   }
  ],
  "oficiales": [
+  {
+   "servidor": "ACAD",
+   "canal": "📢┇anuncios・",
+   "tit": "TENEMOS CAMPEÓN!!!",
+   "tx": "DESPUÉS DE UNA EMOCIONANTE RBCW LATAM, EL MEXICANO KOURIER SE IMPONE A LA FINAL ANTE DANCOLL Y ES EL FLAMANTE CAMPEÓN DE LA COMPE!!! AMBOS ESTÁN CLASIFICADOS A LA INTERNACIONAL DE LA CREW, MUCHAS FELICITACIONES A AMBOS!!",
+   "cuando": "2026-12-05T23:03:32",
+   "msg_id": "1578909722067861735",
+   "link": "https://discord.com/channels/765045834647339038/922299202904653844/1578909722067861735"
+  },
   {
    "servidor": "SGR",
    "canal": "【📌】Anuncios",
@@ -9963,18 +9980,27 @@
    "cuando": "2026-11-25T17:38:47",
    "msg_id": "1575204115926220820",
    "link": "https://discord.com/channels/1469009547971526659/1469943663332425738/1575204115926220820"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📢』Anuncios",
-   "tit": "4:30 COMENZAMOS CON LA PRIMERA BATALLA QUE ES @numbyng",
-   "tx": "",
-   "cuando": "2026-11-21T21:07:56",
-   "msg_id": "1573807199174533182",
-   "link": "https://discord.com/channels/1469009547971526659/1469943663332425738/1573807199174533182"
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Zafeyn 🇨🇱",
+   "quien": "asalvo",
+   "discord_id": "1566423995677679750",
+   "msg_id": "1578909979585413212",
+   "cuando": "2026-12-05T23:04:33"
+  },
+  {
+   "servidor": "SGR",
+   "canal": "【✍🏻】Inscripciones",
+   "texto": "Rödas🇳🇬 x Sadik🇵🇷",
+   "quien": "r.o._77_02939",
+   "discord_id": "1428556720510079168",
+   "msg_id": "1578909646385577995",
+   "cuando": "2026-12-05T23:03:14"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45956,24 +45982,6 @@
    "discord_id": "1358539185778327612",
    "msg_id": "1565898364783034499",
    "cuando": "2026-10-31T01:21:03"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "texto": "nc🇰🇷primera",
-   "quien": "nachonc_",
-   "discord_id": "1523082259870257315",
-   "msg_id": "1565898356436369552",
-   "cuando": "2026-10-31T01:21:01"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "texto": "Scot 🇦🇷",
-   "quien": "ros81",
-   "discord_id": "1498545536708382722",
-   "msg_id": "1565898338455388265",
-   "cuando": "2026-10-31T01:20:56"
   }
  ]
 }

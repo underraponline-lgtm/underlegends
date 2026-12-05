@@ -62011,7 +62011,7 @@
        "replisan"
       ],
       "Dios",
-      "Revivido: replisan"
+      "Revivido: replisan 🇦🇷"
      ],
      [
       [
@@ -75982,6 +75982,259 @@
   ],
   "ver": {
    "min": 42,
+   "v": 1
+  }
+ },
+ "753": {
+  "dia": "2026-12-05",
+  "escala": "16+",
+  "fecha": "05/12",
+  "links": [
+   "https://discord.com/channels/765045834647339038/1309234583023124531/1578878359218421865"
+  ],
+  "n": 753,
+  "nombre": "Red Bull Crew LATAM",
+  "participantes": 16,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Corvo",
+       "MaYeuTyK"
+      ],
+      "Corvo",
+      ""
+     ],
+     [
+      [
+       "Lilñaño",
+       "Lord Viruzz"
+      ],
+      "Lilñaño",
+      ""
+     ],
+     [
+      [
+       "TøKīØ🦠🧠",
+       "Drexx"
+      ],
+      "TøKīØ🦠🧠",
+      ""
+     ],
+     [
+      [
+       "DANCOLL",
+       "Adriagner"
+      ],
+      "DANCOLL",
+      ""
+     ],
+     [
+      [
+       "Kourier",
+       "Makmah"
+      ],
+      "Kourier",
+      ""
+     ],
+     [
+      [
+       "Frenético 🇨🇺",
+       "Player"
+      ],
+      "Frenético 🇨🇺",
+      ""
+     ],
+     [
+      [
+       "MCO",
+       "Dios"
+      ],
+      "MCO",
+      ""
+     ],
+     [
+      [
+       "Dominick",
+       "Zanti"
+      ],
+      "Dominick",
+      ""
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Lilñaño",
+       "Corvo"
+      ],
+      "Lilñaño",
+      ""
+     ],
+     [
+      [
+       "DANCOLL",
+       "TøKīØ🦠🧠"
+      ],
+      "DANCOLL",
+      ""
+     ],
+     [
+      [
+       "Kourier",
+       "Frenético 🇨🇺"
+      ],
+      "Kourier",
+      ""
+     ],
+     [
+      [
+       "MCO",
+       "Dominick"
+      ],
+      "MCO",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "DANCOLL",
+       "Lilñaño"
+      ],
+      "DANCOLL",
+      ""
+     ],
+     [
+      [
+       "Kourier",
+       "MCO"
+      ],
+      "Kourier",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "MCO",
+       "Lilñaño"
+      ],
+      "MCO",
+      "podio: tercer puesto sin batalla en la llave"
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "Kourier",
+       "DANCOLL"
+      ],
+      "Kourier",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "ACAD",
+  "tabla": [
+   [
+    "Kourier",
+    "Campeón",
+    10000
+   ],
+   [
+    "DANCOLL",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "MCO",
+    "Tercero",
+    6000
+   ],
+   [
+    "Lilñaño",
+    "Cuarto",
+    4500
+   ],
+   [
+    "Corvo",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Frenético 🇨🇺",
+    "Cuartos",
+    2500
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Adriagner",
+    "Octavos",
+    1250
+   ],
+   [
+    "Dios",
+    "Octavos",
+    1250
+   ],
+   [
+    "Drexx",
+    "Octavos",
+    1250
+   ],
+   [
+    "Lord Viruzz",
+    "Octavos",
+    1250
+   ],
+   [
+    "MaYeuTyK",
+    "Octavos",
+    1250
+   ],
+   [
+    "Makmah",
+    "Octavos",
+    1250
+   ],
+   [
+    "Player",
+    "Octavos",
+    1250
+   ],
+   [
+    "Zanti",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 122,
    "v": 1
   }
  }

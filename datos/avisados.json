@@ -39689,7 +39689,7 @@
    ],
    [
     "Makmah",
-    "Mito",
+    "Lizzenin🇨🇴",
     "Makmah"
    ],
    [
@@ -39751,7 +39751,7 @@
    "Shadow": 22
   },
   "fecha": "08/11",
-  "firma": "4bf8759aa32000be",
+  "firma": "f1ed3aeb9955d7d4",
   "msg": "1569508061335396465",
   "nombre": "RED BULL CARACAS REGIONAL T.5",
   "num": 590,
@@ -39833,7 +39833,7 @@
     1250
    ],
    [
-    "Mito",
+    "Lizzenin🇨🇴",
     "Octavos",
     1250
    ],
@@ -70141,6 +70141,278 @@
     "El J 🇨🇱",
     "Cuartos",
     2000
+   ]
+  ],
+  "v": 2
+ },
+ "753": {
+  "antes": {
+   "Adriagner": [
+    44,
+    49,
+    false
+   ],
+   "Corvo": [
+    350,
+    223,
+    true
+   ],
+   "DANCOLL": [
+    597,
+    546,
+    true
+   ],
+   "Dios": [
+    27,
+    29,
+    false
+   ],
+   "Dominick": [
+    38,
+    42,
+    false
+   ],
+   "Drexx": [
+    42,
+    47,
+    false
+   ],
+   "Kourier": [
+    62,
+    74,
+    false
+   ],
+   "Lilñaño": [
+    77,
+    94,
+    false
+   ],
+   "Lord Viruzz": [
+    54,
+    62,
+    false
+   ],
+   "MCO": [
+    8,
+    8,
+    false
+   ],
+   "MaYeuTyK": [
+    35,
+    38,
+    false
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Player": [
+    81,
+    98,
+    false
+   ],
+   "TøKīØ🦠🧠": [
+    49,
+    57,
+    false
+   ],
+   "Zanti": [
+    381,
+    267,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Corvo",
+    "MaYeuTyK",
+    "Corvo"
+   ],
+   [
+    "Lilñaño",
+    "Lord Viruzz",
+    "Lilñaño"
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Drexx",
+    "TøKīØ🦠🧠"
+   ],
+   [
+    "DANCOLL",
+    "Adriagner",
+    "DANCOLL"
+   ],
+   [
+    "Kourier",
+    "Makmah",
+    "Kourier"
+   ],
+   [
+    "Frenético 🇨🇺",
+    "Player",
+    "Frenético 🇨🇺"
+   ],
+   [
+    "MCO",
+    "Dios",
+    "MCO"
+   ],
+   [
+    "Dominick",
+    "Zanti",
+    "Dominick"
+   ],
+   [
+    "Lilñaño",
+    "Corvo",
+    "Lilñaño"
+   ],
+   [
+    "DANCOLL",
+    "TøKīØ🦠🧠",
+    "DANCOLL"
+   ],
+   [
+    "Kourier",
+    "Frenético 🇨🇺",
+    "Kourier"
+   ],
+   [
+    "MCO",
+    "Dominick",
+    "MCO"
+   ],
+   [
+    "DANCOLL",
+    "Lilñaño",
+    "DANCOLL"
+   ],
+   [
+    "Kourier",
+    "MCO",
+    "Kourier"
+   ],
+   [
+    "Kourier",
+    "DANCOLL",
+    "Kourier"
+   ],
+   [
+    "MCO",
+    "Lilñaño",
+    "MCO"
+   ]
+  ],
+  "ev_antes": {
+   "Adriagner": 30,
+   "Corvo": 3,
+   "DANCOLL": 2,
+   "Dios": 27,
+   "Dominick": 61,
+   "Drexx": 47,
+   "Kourier": 12,
+   "Lilñaño": 11,
+   "Lord Viruzz": 30,
+   "MCO": 63,
+   "MaYeuTyK": 39,
+   "Makmah": 137,
+   "Player": 21,
+   "TøKīØ🦠🧠": 20,
+   "Zanti": 2
+  },
+  "fecha": "05/12",
+  "noche": true,
+  "nombre": "Red Bull Crew LATAM",
+  "num": 753,
+  "participantes": 16,
+  "sello": {
+   "Kourier": "d0a22966fb08:fc80e10c1b4e"
+  },
+  "sv": "ACAD",
+  "t": "2026-12-05T23:09:11Z",
+  "tabla": [
+   [
+    "Kourier",
+    "Campeón",
+    10000
+   ],
+   [
+    "DANCOLL",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "MCO",
+    "Tercero",
+    6000
+   ],
+   [
+    "Lilñaño",
+    "Cuarto",
+    4500
+   ],
+   [
+    "Corvo",
+    "Cuartos",
+    2500
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Frenético 🇨🇺",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2500
+   ],
+   [
+    "MaYeuTyK",
+    "Octavos",
+    1250
+   ],
+   [
+    "Lord Viruzz",
+    "Octavos",
+    1250
+   ],
+   [
+    "Drexx",
+    "Octavos",
+    1250
+   ],
+   [
+    "Adriagner",
+    "Octavos",
+    1250
+   ],
+   [
+    "Makmah",
+    "Octavos",
+    1250
+   ],
+   [
+    "Player",
+    "Octavos",
+    1250
+   ],
+   [
+    "Dios",
+    "Octavos",
+    1250
+   ],
+   [
+    "Zanti",
+    "Octavos",
+    1250
    ]
   ],
   "v": 2
