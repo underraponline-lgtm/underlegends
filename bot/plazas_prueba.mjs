@@ -68,6 +68,55 @@ const pide = async (quien) => (await (await PZ.rutaObjeto(O, new Request('https:
 ok(await pide(YO) === true && await pide(OTRO) === false && await pide(VENCIDO) === false && await pide('nadie') === false,
   'el objeto: Premium con su rango vigente; sin él, vencido o sin cuenta, no');
 
+// ── 3b. el aviso al toque (05/12/2026), con el objeto de verdad ─────────────────────────────────────────────────────────
+{
+  let DatabaseSync = null;
+  try { ({ DatabaseSync } = await import('node:sqlite')); } catch (e) { DatabaseSync = null; }
+  if (!DatabaseSync) console.log('  ⓘ sin node:sqlite (Node ' + process.version + '): el aviso al toque no se prueba');
+  else {
+    const Av = await import('./avisos.js');
+    const db = new DatabaseSync(':memory:');
+    const sql = { exec(q, ...ps) {
+      const t = String(q).trim();
+      if (!ps.length && /;\s*\S/.test(t)) { db.exec(t); return { toArray: () => [], rowsWritten: 0 }; }
+      const st = db.prepare(t);
+      if (/^\s*(SELECT|WITH|PRAGMA)/i.test(t)) { const rows = st.all(...ps); return { toArray: () => rows, rowsWritten: 0 }; }
+      const r = st.run(...ps);
+      return { toArray: () => [], rowsWritten: Number(r.changes) };
+    } };
+    const relojR = Date.now;
+    Date.now = () => AHORA;
+    const o = new Av.Avisos({ storage: { sql, setAlarm() {}, getAlarm() { return null; } }, blockConcurrencyWhile: async (f) => f() }, { KV: { get: async () => null } });
+    await new Promise((r) => setTimeout(r, 5));
+    o.paseDatos = () => ({ cfg: { temp: 'T1' } });
+    o.pasePremium = (q) => (q === YO ? [AHORA - 1000, null] : null);
+    const av = async (d) => (await o.fetch(new Request('https://avisos/plazas-aviso', { method: 'POST', body: JSON.stringify(d) }))).json();
+    let r = await av({ quien: OTRO, accion: 'si', lat: -33.44, lng: -70.66 });
+    ok(r.error === 'premium' && r.on === false, 'sin el Pase no se prende', JSON.stringify(r));
+    r = await av({ quien: YO, accion: 'si', lat: -33.44871, lng: -70.66931 });
+    ok(r.ok && r.on && r.premium, 'con el Pase se prende', JSON.stringify(r));
+    const fila = sql.exec('SELECT lat, lng FROM plaza_aviso WHERE quien = ?', YO).toArray()[0];
+    ok(fila && fila.lat === -33.4 && fila.lng === -70.7, 'y se guarda el punto redondeado a 0,1° (nunca el exacto)', JSON.stringify(fila));
+    const nuevas = async (eventos) => (await o.fetch(new Request('https://avisos/plazas-nuevas', { method: 'POST', body: JSON.stringify({ eventos }) }))).json();
+    const E1 = { ig: 'c1', nombre: 'Plaza c1', fecha: '2026-12-12', hora: '18:00', ciudad: 'Santiago', cc: 'cl', lat: -33.449, lng: -70.669 };
+    const E2 = { ig: 'c2', nombre: 'Plaza c2', fecha: '2026-12-13', hora: '', ciudad: 'Valparaíso', cc: 'cl', lat: -33.047, lng: -71.612 };
+    const LEJ = { ig: 'p1', nombre: 'Plaza p1', fecha: '2026-12-12', hora: '', ciudad: 'Lima', cc: 'pe', lat: -12.046, lng: -77.043 };
+    const VIEJA = Object.assign({}, E1, { fecha: '2026-12-01' });
+    r = await nuevas([E1, E2, LEJ, VIEJA]);
+    const band = sql.exec("SELECT clave, titulo, cuerpo FROM bandeja WHERE quien = ? ORDER BY clave", YO).toArray();
+    const cola = sql.exec("SELECT titulo FROM org_cola WHERE quien = ?", YO).toArray();
+    ok(r.ok && r.personas === 1 && band.length === 2 && band[0].clave === 'plz:c1:2026-12-12' && /sáb 12 dic · 18:00 · Santiago · a \d+ km/.test(band[0].cuerpo),
+      'las dos cercanas van a su bandeja (la de Lima y la que ya pasó, no)', JSON.stringify(band));
+    ok(cola.length === 1 && cola[0].titulo === '📍 2 fechas nuevas cerca de ti', 'y UN push por persona', JSON.stringify(cola));
+    r = await nuevas([E1, E2]);
+    ok(r.personas === 0 && sql.exec('SELECT COUNT(*) AS n FROM org_cola WHERE quien = ?', YO).toArray()[0].n === 1,
+      'la misma fecha otra vez no vuelve a avisar', JSON.stringify(r));
+    r = await av({ quien: YO, accion: 'no' });
+    ok(r.ok && !r.on && sql.exec('SELECT COUNT(*) AS n FROM plaza_aviso').toArray()[0].n === 0, 'al apagarlo se borra el punto');
+    Date.now = relojR;
+  }
+}
+
 // ── 4. la ruta del Worker ────────────────────────────────────────────────────────────────────────────────────────────
 const relojReal = Date.now;
 Date.now = () => AHORA;

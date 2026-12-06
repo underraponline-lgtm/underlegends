@@ -113,10 +113,87 @@ export function recortar(d, premium, ahora = Date.now(), geo = null) {
   return out;
 }
 
-// ── el objeto: ¿es Premium? ────────────────────────────────────────────────────────────────────────────────────────────
-/** `/plazas-premium` del objeto: `{premium}` de `quien`, con la regla de los eventos grabados. */
-export async function rutaObjeto(o, req, ahora = Date.now()) {
+// ── el objeto: ¿es Premium?, y el AVISO AL TOQUE ────────────────────────────────────────────────────────────────────────
+// 🔔 Dlx, 05/12/2026, a qué da el Pase Premium en Plazas: «Aviso al toque», «Descuento en plazas socias», «Sellos de plaza»
+// (y «otros más»). Esto es el primero: con el Pase, cuando una plaza a menos de `RADIO_KM` de ti anuncia una fecha, te
+// llega a la campana (la bandeja de la página) y, si tienes los avisos prendidos en un aparato, al aparato. Sin el Pase
+// las fechas se ven igual en la página: lo que da el Pase es enterarse sin entrar.
+// DÓNDE ESTÁS, PARA AVISARTE: lo único que se guarda es el punto que tú mandas al prenderlo, redondeado a 0,1° (~11 km),
+// en la tabla `plaza_aviso` del objeto. Al apagarlo se borra. Si el Pase vence, la fila queda pero no se avisa nada.
+// Las fechas nuevas las manda el motor al publicar (`plazas_ig.py --publicar`, con la clave del ciclo): sólo las que no
+// estaban en lo publicado antes. Un push POR PERSONA por tanda (si son tres, «3 fechas nuevas cerca de ti»), y en la
+// bandeja una por fecha. Sale por la cola de los organizadores (`org_cola`), que el vigía manda cada minuto.
+const HUB_PLAZAS = 'https://underlegends.pages.dev/freestyle-rap/plazas';
+export const AVISO_MAX = 5000;
+const DIAS_C = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const MESES_C = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+/** «sáb 13 dic» de un `YYYY-MM-DD` */
+export function fechaCorta(s) {
+  const [a, m, d] = String(s).split('-').map(Number);
+  const t = new Date(Date.UTC(a, m - 1, d));
+  return DIAS_C[t.getUTCDay()] + ' ' + d + ' ' + MESES_C[m - 1];
+}
+function tablaAviso(o) {
+  o.sql.exec('CREATE TABLE IF NOT EXISTS plaza_aviso (quien TEXT PRIMARY KEY, lat REAL NOT NULL, lng REAL NOT NULL, t INTEGER NOT NULL)');
+}
+const claveAviso = (e) => 'plz:' + String(e.ig).slice(0, 40) + ':' + e.fecha;
+
+/** `/plazas-aviso` del objeto: ver si lo tienes (`ver`), prenderlo con tu punto (`si`, sólo con el Pase) o apagarlo (`no`). */
+export function avisoPlazas(o, d, ahora = Date.now()) {
+  const quien = String((d && d.quien) || '');
+  if (!/^[0-9]{5,25}$/.test(quien)) return { error: 'faltan datos' };
+  tablaAviso(o);
+  const premium = premiumObjeto(o, quien, ahora);
+  const hay = () => o.sql.exec('SELECT 1 AS x FROM plaza_aviso WHERE quien = ?', quien).toArray().length > 0;
+  if (d.accion === 'no') {
+    o.sql.exec('DELETE FROM plaza_aviso WHERE quien = ?', quien);
+    return { ok: true, premium, on: false };
+  }
+  if (d.accion !== 'si') return { ok: true, premium, on: hay() };
+  if (!premium) return { error: 'premium', premium: false, on: false };
+  const g = geoDe(String(d.lat) + ',' + String(d.lng) + ',gps', '');
+  if (!g) return { error: 'ubicacion', premium, on: hay() };
+  o.sql.exec('INSERT OR REPLACE INTO plaza_aviso (quien, lat, lng, t) VALUES (?, ?, ?, ?)', quien, g.lat, g.lng, ahora);
+  return { ok: true, premium, on: true };
+}
+
+/** `/plazas-nuevas` del objeto (el motor, con la clave): las fechas nuevas, a la bandeja y a la cola de quien las tiene cerca. */
+export function plazasNuevas(o, d, ahora = Date.now()) {
+  tablaAviso(o);
+  const hoy = hoyET(ahora);
+  const evs = (Array.isArray(d && d.eventos) ? d.eventos : []).filter((e) => e && e.ig && /^\d{4}-\d{2}-\d{2}$/.test(String(e.fecha || ''))
+    && String(e.fecha) >= hoy && Number.isFinite(Number(e.lat)) && Number.isFinite(Number(e.lng))).slice(0, 200);
+  if (!evs.length) return { ok: true, eventos: 0, personas: 0 };
+  const subs = o.sql.exec('SELECT quien, lat, lng FROM plaza_aviso LIMIT ?', AVISO_MAX).toArray();
+  let personas = 0, avisos = 0;
+  for (const s of subs) {
+    if (!premiumObjeto(o, s.quien, ahora)) continue;
+    const cerca = evs.map((e) => ({ e, k: km(s.lat, s.lng, Number(e.lat), Number(e.lng)) })).filter((x) => x.k <= RADIO_KM)
+      .sort((a, b) => (a.e.fecha < b.e.fecha ? -1 : a.e.fecha > b.e.fecha ? 1 : a.k - b.k));
+    const nuevos = cerca.filter((x) => !o.sql.exec('SELECT 1 AS x FROM bandeja WHERE quien = ? AND clave = ? LIMIT 1', s.quien, claveAviso(x.e)).toArray().length);
+    if (!nuevos.length) continue;
+    for (const { e, k } of nuevos) {
+      const nombre = String(e.nombre || '@' + e.ig).slice(0, 60);
+      const cuerpo = [fechaCorta(e.fecha) + (e.hora ? ' · ' + String(e.hora).slice(0, 5) : ''), String(e.ciudad || '').slice(0, 40), 'a ' + k + ' km'].filter(Boolean).join(' · ');
+      o.aBandeja(s.quien, claveAviso(e), 'plaza', '📍 ' + nombre + ' anunció fecha', cuerpo, HUB_PLAZAS, '', ahora);
+      avisos += 1;
+    }
+    const x0 = nuevos[0];
+    const titulo = nuevos.length === 1 ? '📍 ' + String(x0.e.nombre || '@' + x0.e.ig).slice(0, 60) + ' anunció fecha' : '📍 ' + nuevos.length + ' fechas nuevas cerca de ti';
+    const cuerpo = nuevos.length === 1 ? fechaCorta(x0.e.fecha) + ' · a ' + x0.k + ' km de ti · toca para verla'
+      : nuevos.slice(0, 3).map((x) => String(x.e.nombre || x.e.ig).slice(0, 30)).join(', ') + ' · toca para verlas';
+    o.sql.exec('INSERT INTO org_cola (quien, clave, titulo, cuerpo, url, t) VALUES (?, ?, ?, ?, ?, ?)', s.quien,
+      'plz' + hoy + ':' + nuevos.length, titulo, cuerpo, HUB_PLAZAS, ahora);
+    personas += 1;
+  }
+  return { ok: true, eventos: evs.length, personas, avisos };
+}
+
+/** Lo del objeto: `/plazas-premium` («¿es Premium?»), `/plazas-aviso` y `/plazas-nuevas`. */
+export async function rutaObjeto(o, req, ruta = '/plazas-premium', ahora = Date.now()) {
   const d = await req.json().catch(() => null);
+  if (ruta === '/plazas-aviso') return json(avisoPlazas(o, d || {}, ahora));
+  if (ruta === '/plazas-nuevas') return json(plazasNuevas(o, d || {}, ahora));
   return json({ premium: premiumObjeto(o, d && d.quien, ahora) });
 }
 
@@ -133,8 +210,29 @@ async function leer(env, ahora) {
 /** Para las pruebas: olvidar lo guardado en la instancia */
 export function olvidarMemo() { MEMO = { t: 0, d: null }; }
 
-/** `GET /plazas`: lo que ve quien mira, con su sesión (si la trae). */
-export async function ruta(req, env, sesionDe) {
+const alObjeto = (env, ruta, cuerpo) => env.AVISOS.get(env.AVISOS.idFromName('liga')).fetch('https://avisos' + ruta,
+  { method: 'POST', body: JSON.stringify(cuerpo), headers: { 'content-type': 'application/json' } });
+
+/** `GET /plazas`: lo que ve quien mira, con su sesión (si la trae). `POST /plazas/aviso`: el aviso al toque, con la sesión.
+ * `POST /plazas/nuevas`: las fechas nuevas, del motor, con la clave del ciclo. */
+export async function ruta(req, env, sesionDe, esCiclo = false) {
+  const camino = new URL(req.url).pathname;
+  if (camino === '/plazas/aviso' || camino === '/plazas/nuevas') {
+    if (req.method !== 'POST') return json({ error: 'método' }, 405);
+    if (!env.AVISOS) return json({ error: 'sin objeto' }, 503);
+    const crudo = await req.text();
+    if (crudo.length > (camino === '/plazas/nuevas' ? 200000 : 600)) return json({ error: 'demasiado grande' }, 413);
+    let d = null;
+    try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
+    if (!d || typeof d !== 'object') return json({ error: 'faltan datos' }, 400);
+    if (camino === '/plazas/nuevas') {
+      if (!esCiclo) return json({ error: 'no existe' }, 404);
+      return alObjeto(env, '/plazas-nuevas', { eventos: Array.isArray(d.eventos) ? d.eventos : [] });
+    }
+    const quien = sesionDe ? await sesionDe(env, req) : '';
+    if (!quien) return json({ error: 'sin_sesion' }, 401);
+    return alObjeto(env, '/plazas-aviso', { quien, accion: String(d.accion || '').slice(0, 4), lat: Number(d.lat), lng: Number(d.lng) });
+  }
   if (req.method !== 'GET') return json({ error: 'método' }, 405);
   if (!env.KV) return json({ error: 'sin KV' }, 503);
   const ahora = Date.now();

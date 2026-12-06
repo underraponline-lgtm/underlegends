@@ -1227,6 +1227,17 @@ export default {
       return new Response(r.body, { status: r.status, headers: { ...cab, 'cache-control': 'no-store' } });
     }
 
+    // 🔔 EL AVISO AL TOQUE DE LAS PLAZAS (05/12/2026, bot/plazas.js): prenderlo (con tu punto, sólo con el Pase), apagarlo o
+    // ver si lo tienes. Con la sesión, así que NUNCA por el borde
+    if (url.pathname === '/api/plazas/aviso') {
+      if (req.method !== 'POST') return new Response('no', { status: 405 });
+      const cab = { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' };
+      if (!sesion(req)) return new Response(JSON.stringify({ error: 'sin_sesion' }), { status: 401, headers: cab });
+      const r = await fetch(ORIGEN + '/plazas/aviso', { method: 'POST', body: (await req.text()).slice(0, 600),
+        headers: { 'content-type': 'application/json', accept: 'application/json', 'x-lg-ip': ipDe(req), 'x-lg-ses': sesion(req) } });
+      return new Response(r.body, { status: r.status, headers: cab });
+    }
+
     // 🎯 «BUSCO BATALLA» (29/11/2026, bot/busco.js): lo que ve quien mira, y entrar o salir de la cola. Con la sesión, así que
     // NUNCA por el borde. Apagado hasta los 3.000: contesta `on: false`
     if (url.pathname === '/api/busco' || url.pathname === '/api/busco/entrar' || url.pathname === '/api/busco/salir') {

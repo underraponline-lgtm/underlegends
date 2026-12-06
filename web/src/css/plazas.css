@@ -306,6 +306,33 @@
 .plc-destapa b{display:block;font:900 24px/1.05 Archivo,sans-serif;font-stretch:120%;text-transform:uppercase}
 .plc-destapa p{margin:6px 0 0;font:500 14px/1.45 Archivo,sans-serif;color:#3A3A36;max-width:62ch}
 .plc-destapa .btn{justify-self:start;white-space:normal;text-align:center;line-height:1.15}
+/* 💎 lo que da el Pase en Plazas: una calcomanía, como la de antes, con su lista */
+.plc-pase{position:relative;display:grid;gap:14px;margin-top:30px;padding:20px 22px;background:#F6F6F6;color:#030304;transform:rotate(-.5deg);
+  box-shadow:6px 6px 0 var(--verde)}
+.plc-pase::before,.plc-pase::after{content:"";position:absolute;top:0;right:0;width:24px;height:24px}
+.plc-pase::before{background:var(--fondo);clip-path:polygon(0 0,100% 0,100% 100%)}
+.plc-pase::after{background:#C6C6BE;clip-path:polygon(0 0,100% 100%,0 100%)}
+.plc-pase-cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.plc-pase-cab b{font:900 24px/1.05 Archivo,sans-serif;font-stretch:120%;text-transform:uppercase}
+.plc-pase-sello{padding:4px 8px 3px;background:#030304;color:#F6F6F6;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.plc-pase-l{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.plc-pase-l li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start}
+.plc-pase-l li .ico{margin-top:2px;color:#55554F}
+.plc-pase-l li.ya .ico{color:#1B7F6C}
+.plc-pase-l b{display:block;font:900 15px/1.2 Archivo,sans-serif;font-stretch:110%;text-transform:uppercase}
+.plc-pase-l span{display:block;font:500 14px/1.4 Archivo,sans-serif;color:#3A3A36}
+.plc-pase-l em{display:inline-block;margin-top:4px;padding:2px 6px;border:1.5px solid #6E6E6A;font:700 12px/1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.08em;
+  text-transform:uppercase;color:#55554F}
+.plc-pase-b{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.plc-pase-b .btn{white-space:normal;text-align:center;line-height:1.15}
+.plc-pase-a{appearance:none;padding:0;border:0;background:none;color:#030304;cursor:pointer;font:800 13px/1 Archivo,sans-serif;text-transform:uppercase;
+  text-decoration:underline;text-underline-offset:3px;min-height:36px;display:inline-flex;align-items:center}
+.plc-pase-t{display:inline-flex;align-items:center;gap:6px;font:700 14px/1.3 Archivo,sans-serif;color:#1B7F6C}
+.plc-pase-e{margin:0;font:700 13.5px/1.4 Archivo,sans-serif;color:#B40C58}
+.plc-pase-n{margin:0;font:500 12.5px/1.4 Archivo,sans-serif;color:#55554F}
+@media (min-width:900px){.app .plc-pase{grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:28px;padding:22px 28px}
+  .app .plc-pase-l{grid-column:1}.app .plc-pase-cab{grid-column:1/-1}.app .plc-pase-b{grid-column:2;grid-row:2;justify-content:flex-end}
+  .app .plc-pase-e,.app .plc-pase-n{grid-column:1/-1}}
 .plc-ya{margin:26px 0 0;font:700 14px/1.4 Archivo,sans-serif;color:#C9C9C4}
 .plc-nada{font-weight:700;color:var(--gris)}
 

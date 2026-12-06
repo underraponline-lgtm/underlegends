@@ -404,6 +404,56 @@ function Tapadas({ n, semilla }) {
   );
 }
 
+/** 💎 LO QUE DA EL PASE PREMIUM EN PLAZAS (Dlx, 05/12/2026: «debería ser visible para todos, pero necesitamos que el Pase
+ * Premium dé cosas aquí»; eligió «Aviso al toque», «Descuento en plazas socias» y «Sellos de plaza»). Todo se ve sin el
+ * Pase; esto es lo de más. El aviso ya anda (bot/plazas.js, `avisoPlazas`); los otros dos se anuncian como «Pronto» y se
+ * prenden cuando existan (la primera plaza socia; los sellos, cuando estén hechos). */
+function PasePlazas({ dc, foco, radio }) {
+  const [st, setSt] = useState(null);            // {premium, on} del objeto, o null mientras no se sabe
+  const [ocupado, setOcupado] = useState(false);
+  const [error, setError] = useState('');
+  const conCuenta = !!(dc && dc.id);
+  const pedir = (cuerpo) => fetch('/api/plazas/aviso', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(cuerpo) }).then((r) => r.json().catch(() => ({ error: 'red' })));
+  useEffect(() => {
+    if (!conCuenta) return undefined;
+    let vivo = true;
+    pedir({ accion: 'ver' }).then((d) => { if (vivo && d && !d.error) setSt({ premium: !!d.premium, on: !!d.on }); });
+    return () => { vivo = false; };
+  }, [conCuenta]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cambiar = (si) => {
+    if (si && !foco) { setError('Primero necesitamos saber dónde estás: toca «Usar mi ubicación».'); return; }
+    setOcupado(true);
+    setError('');
+    pedir(si ? { accion: 'si', lat: foco.lat, lng: foco.lng } : { accion: 'no' }).then((d) => {
+      setOcupado(false);
+      if (d && !d.error) setSt({ premium: !!d.premium, on: !!d.on });
+      else setError(d && d.error === 'premium' ? 'Esto es del Pase Premium.' : d && d.error === 'sin_sesion' ? 'Entra con Discord para prenderlo.' : 'No se pudo. Prueba de nuevo en un rato.');
+    });
+  };
+  const premium = st && st.premium;
+  return (
+    <div className="plc-pase">
+      <div className="plc-pase-cab"><span className="plc-pase-sello">💎 Pase Premium</span><b>En las plazas</b></div>
+      <ul className="plc-pase-l">
+        <li className="ya"><Ico n="campana" t={18} /><div><b>Aviso al toque</b><span>Cuando una plaza a menos de {radio} km de ti anuncia fecha, te llega a la campana (y al celular, si tienes los avisos prendidos).</span></div></li>
+        <li><Ico n="moneda" t={18} /><div><b>Descuento en plazas socias</b><span>En la inscripción de las plazas que se asocien a la Liga.</span><em>Pronto</em></div></li>
+        <li><Ico n="premio" t={18} /><div><b>Sellos de plaza</b><span>Marca las plazas donde compites y junta sus sellos en tu perfil, con XP del Pase.</span><em>Pronto</em></div></li>
+      </ul>
+      <div className="plc-pase-b">
+        {!conCuenta ? <><a className="btn verde chico" href={PREMIUM}>Ver el Pase Premium</a><a className="plc-pase-a" href="#/cuenta">Entrar con Discord</a></>
+          : !st ? <span className="plc-pase-t">Mirando tu Pase…</span>
+            : !premium ? <a className="btn verde chico" href={PREMIUM}>Ver el Pase Premium</a>
+              : st.on ? <><span className="plc-pase-t"><Ico n="ok" t={16} /> Te avisamos de las plazas a {radio} km de ti.</span>
+                <button type="button" className="plc-pase-a" onClick={() => cambiar(false)} disabled={ocupado}>Apagarlo</button></>
+                : <button type="button" className="btn verde chico" onClick={() => cambiar(true)} disabled={ocupado}>{ocupado ? 'Prendiendo…' : 'Avisarme de las fechas nuevas'}</button>}
+      </div>
+      {error ? <p className="plc-pase-e" role="status">{error}</p> : null}
+      {premium && !st.on ? <p className="plc-pase-n">Guardamos sólo tu zona aproximada (unos 11 km), para saber qué te queda cerca. Al apagarlo se borra.</p> : null}
+    </div>
+  );
+}
+
 /** la ubicación de este aparato, si alguna vez se tocó «Usar mi ubicación» (vale 7 días) */
 function gpsGuardado() {
   try {
@@ -786,10 +836,12 @@ export function Plazas({ liga, dc }) {
                       </div>
                     ) : null}
                     {cc ? destapar : null}
+                    {cc ? <PasePlazas dc={dc} foco={foco} radio={radio} /> : null}
                   </div>
                   {cc && pc ? <div className="plc-ficha-lado"><Ficha p={porIg[selIg]} prox={prox[selIg]} ev={evDe(selIg)} hoy={hoy} /></div> : null}
                 </div>
                 {cc ? null : destapar}
+                {cc ? null : <PasePlazas dc={dc} foco={foco} radio={radio} />}
               </section>
             </>
           )}
