@@ -1874,6 +1874,75 @@ def _con_redes(perf):
     return n
 
 
+_IG_URL = re.compile(r'instagram\.com/([A-Za-z0-9._]{2,30})', re.I)
+
+
+def ig_de_redes(rr):
+    """El @ de Instagram (en minúsculas) de una lista de redes `[[tipo, url, nombre], …]`, o `''`."""
+    for r in rr or []:
+        if not r or len(r) < 2:
+            continue
+        m = _IG_URL.search(str(r[1] or ''))
+        if m and m.group(1).lower() not in ('p', 'reel', 'reels', 'stories', 'explore'):
+            return m.group(1).lower().strip('.')
+    return ''
+
+
+def campeones_plaza(perf, pz):
+    """🏆 CAMPEÓN DE PLAZA EN TU PERFIL (Dlx, 06/12/2026, «me gusta todos»): `pz` es `plazas:web` (el motor de las plazas
+    deja `campeones` = `{@ del campeón: [{p, f, n}]}`). Va a `plz` del perfil de quien puso ese @ en «Mis redes»:
+    `[[nombre de la plaza, ciudad, cc, fecha, @ de la plaza], …]`, lo más nuevo primero, hasta 6.
+
+    ⚠️ SÓLO POR EL @, NUNCA POR EL NOMBRE: «Mikky» de una plaza de Lima no es el Mikky de la Liga, y un premio mal
+    puesto en un perfil es peor que ninguno. Quien no tiene su Instagram en «Mis redes» no lo recibe.
+    """
+    ps = (perf or {}).get('p') or {}
+    camp = (pz or {}).get('campeones') or {}
+    if not ps or not isinstance(camp, dict) or not camp:
+        return 0
+    por_ig = {x.get('ig'): x for x in (pz.get('plazas') or []) if isinstance(x, dict) and x.get('ig')}
+    n = 0
+    for cl, f in ps.items():
+        ig = ig_de_redes(f.get('redes'))
+        L = camp.get(ig) if ig else None
+        if not L:
+            continue
+        out = []
+        for x in sorted(L, key=lambda x: str(x.get('f') or ''), reverse=True):
+            pl = por_ig.get(x.get('p'))
+            if pl:
+                out.append([pl.get('nombre') or x['p'], pl.get('ciudad') or '', pl.get('cc') or '', x.get('f') or '', x['p']])
+        if out:
+            f['plz'] = out[:6]
+            n += 1
+    return n
+
+
+def _con_campeones_plaza(perf):
+    """Lee `plazas:web` de KV (por `bulk/get`: `/values/` da el valor viejo) y le pasa a `campeones_plaza()`.
+    ⚠️ Es un agregado: si KV no contesta, los perfiles salen sin el campeón de plaza y no sin perfil."""
+    if _SIN_RED[0] or not ((perf or {}).get('p')):
+        return 0
+    import requests
+    import subir_datos as SD
+    tok = _token()
+    if not tok:
+        return 0
+    try:
+        r = requests.post('%s/bulk/get' % SD.API, headers={'Authorization': 'Bearer ' + tok},
+                          json={'keys': ['plazas:web']}, timeout=30).json()
+        x = ((r.get('result') or {}).get('values') or {}).get('plazas:web')
+        x = x.get('value') if isinstance(x, dict) else x
+        pz = json.loads(x) if isinstance(x, str) else (x or {})
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ no pude leer las plazas (%s)' % str(e)[:60])
+        return 0
+    n = campeones_plaza(perf, pz)
+    if n:
+        print('   🏆 campeón de plaza en %d perfil(es)' % n)
+    return n
+
+
 def _comunidad():
     """Personas en los servidores, en la Lista, con Discord y verificadas.
 
@@ -5610,6 +5679,15 @@ def _self_check():
     ok(comp < 56000, 'y pesa poco: %.1f KB comprimido (%.1f KB de JSON)' % (comp / 1024.0, tam / 1024.0))
     ok(_compactas({'temporada': 'a1', 'pais': 'd4'}) == 'a1...d4' and _compactas({}) == '',
        'las versiones de las cartas viajan compactas, en el orden de `CARTAS`')
+    # 🏆 el campeón de plaza, por el @ de «Mis redes» y nunca por el nombre
+    _pf = {'p': {'a': {'redes': [['instagram', 'https://www.instagram.com/Ermi.SJL/', 'x']]},
+                 'b': {'redes': [['instagram', 'https://instagram.com/p/abc']]}, 'c': {'n': 'Ermi'}}}
+    _pz = {'plazas': [{'ig': 'rapstyle_sjl', 'nombre': 'Rap Style', 'ciudad': 'Lima', 'cc': 'pe'}],
+           'campeones': {'ermi.sjl': [{'p': 'rapstyle_sjl', 'f': '2026-11-21'}, {'p': 'no_esta', 'f': '2026-11-30'}],
+                         'abc': [{'p': 'rapstyle_sjl', 'f': '2026-11-01'}]}}
+    ok(campeones_plaza(_pf, _pz) == 1 and _pf['p']['a'].get('plz') == [['Rap Style', 'Lima', 'pe', '2026-11-21', 'rapstyle_sjl']]
+       and 'plz' not in _pf['p']['b'] and 'plz' not in _pf['p']['c'],
+       'el campeón de plaza va a quien tiene ese @ en sus redes (un link a un post no es un @, el nombre no cuenta)')
 
     print('\n  %s\n' % ('todo ok' if not mal else '🔴 %d problema(s)' % mal))
     return 1 if mal else 0
@@ -5634,6 +5712,8 @@ def main():
     div_det = p.pop('_divisiones', None)
     caras_det = p.pop('_caras', None)
     redes_ok = _con_redes(perf) is not None
+    if redes_ok:
+        _con_campeones_plaza(perf)
     print('\n══ LO QUE VA A LA WEB ══\n')
     print('   temporada %s · %d en el padrón del pool' % (p['temporada'],
                                                           p['gente']))

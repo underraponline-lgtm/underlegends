@@ -28,7 +28,7 @@
 // nadie); cada punto se proyecta con la MISMA cuenta (`proy` de cada cuadro). España va en un recuadro sobre el Atlántico.
 // Sin dato no hay pieza: sin fechas que vienen, las entradas no se dibujan; sin plazas tapadas, tampoco la llamada.
 // ⏳ El sello «Socia» (`p.socia`) tiene su lugar y hoy no lo tiene nadie: no hay plazas socias todavía.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { DIAS, MESES, PAIS, limpio, num } from './liga.js';
 import { Bandera, Cara, Ico } from './piezas.jsx';
 import MAPA from './plazas_mapa.json';
@@ -428,6 +428,30 @@ function Entradas({ items, hoy, cc, nombre, sinFechas, sinTx }) {
 }
 
 // ── la ficha de una plaza: una credencial, con su foto ───────────────────────────────────────────────────────────────
+// 🗂️ el archivo de las plazas (06/12/2026, «El archivo de cada plaza»): lo pone la página y lo lee la credencial
+const ArchivoCtx = createContext(null);
+function Historial({ p, hoy }) {
+  const A = useContext(ArchivoCtx);
+  if (!A || !p) return null;
+  const L = (A.archivo && A.archivo[p.ig]) || [];
+  const n = (A.archivo_n && A.archivo_n[p.ig]) || L.length;
+  if (!L.length) return null;
+  return (
+    <div className="plc-hist">
+      <p className="plc-hist-t">Su historia</p>
+      <ul>{L.map((x, i) => (
+        <li key={x.f + x.q + i}>
+          <span className="plc-hist-f">{fechaCorta(x.f, hoy)}</span>
+          {x.q === 'campeon' ? <span className="plc-hist-c">🏆 {x.gan && x.gan.n ? x.gan.n : 'Campeón'}{x.gan && x.gan.ig ? <small> @{x.gan.ig}</small> : null}</span>
+            : <span className="plc-hist-c">Hubo fecha</span>}
+          {x.link ? <a href={x.link} target="_blank" rel="noopener noreferrer" aria-label="Ver el post en Instagram">Ver</a> : null}
+        </li>
+      ))}</ul>
+      {n > L.length ? <a className="plc-hist-mas" href={PREMIUM}>Con el Pase Premium ves {n - L.length === 1 ? 'la otra' : 'las otras ' + (n - L.length)}</a> : null}
+    </div>
+  );
+}
+
 function Ficha({ p, prox, ev, hoy }) {
   if (!p) return null;
   const cuando = prox ? (prox === hoy ? 'Hoy' : prox === masDias(hoy, 1) ? 'Mañana' : fechaCorta(prox, hoy)) : '';
@@ -451,6 +475,7 @@ function Ficha({ p, prox, ev, hoy }) {
         {p.seguidores ? <><dt>Seguidores</dt><dd>{seguidores(p.seguidores)}</dd></> : null}
         {p.ultimo ? <><dt>Publicó</dt><dd>{haceTx(p.ultimo, hoy)}</dd></> : null}
       </dl>
+      <Historial p={p} hoy={hoy} />
       <div className="plc-ficha-b">
         <a className="btn blanco chico" href={igUrl(p.ig)} target="_blank" rel="noopener noreferrer">@{p.ig}</a>
         {ev && ev.link ? <a className="btn borde chico" href={ev.link} target="_blank" rel="noopener noreferrer">Ver anuncio</a> : null}
@@ -900,6 +925,7 @@ export function Plazas({ liga, dc }) {
     : 'Ninguna plaza ' + (cc ? 'de ' + nomPais(cc) + ' ' : '') + 'anunció fecha todavía; cuando una publique, aparece acá. Mientras, lo más cerca que tiene fecha:';
 
   return (
+    <ArchivoCtx.Provider value={R ? { archivo: R.archivo || {}, archivo_n: R.archivo_n || {} } : null}>
     <div className="plc">
       <div className="escena plc-esc">
         <header className="plc-cab">
@@ -976,6 +1002,18 @@ export function Plazas({ liga, dc }) {
                 </div>
               </section>
 
+              {R.del_mes && R.del_mes.length ? (
+                <section className="sec plc-mes" aria-labelledby="plc-m">
+                  <div className="sec-t"><h2 id="plc-m">Las plazas del mes</h2><span className="plc-cuenta">Las de más movimiento en 30 días</span></div>
+                  <ol className="plc-mes-l">{R.del_mes.filter((x) => porIg[x.ig]).map((x, i) => { const p = porIg[x.ig]; return (
+                    <li key={x.ig} className={i === 0 ? 'uno' : ''}>
+                      <button type="button" onClick={() => { elegir(p.cc, p.cc + '|' + p.ciudad); setElegida(p.ig); }}>
+                        <span className="plc-mes-n">{i + 1}</span><Logo p={p} cls="plc-logo mes" />
+                        <span className="plc-mes-tx"><b>{p.nombre}</b><span><Bandera cc={p.cc} cls="plc-flag" />{p.ciudad}</span>
+                          <em>{[x.fechas ? plural(x.fechas, 'fecha', 'fechas') : '', x.campeones ? plural(x.campeones, 'campeón', 'campeones') : '', x.posts ? plural(x.posts, 'post', 'posts') : ''].filter(Boolean).join(' · ')}</em></span>
+                      </button></li>); })}</ol>
+                </section>
+              ) : null}
               <section className="sec negra plc-cartel" aria-labelledby="plc-c" ref={cartelRef}>
                 <div className="sec-t"><h2 id="plc-c">El cartel{titulo}</h2>
                   <GenteLiga liga={liga} cc={ccGente} />
@@ -1009,6 +1047,7 @@ export function Plazas({ liga, dc }) {
             </>
           )}
     </div>
+    </ArchivoCtx.Provider>
   );
 }
 

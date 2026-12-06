@@ -558,6 +558,11 @@ function Cabeza({ liga, f, k, p, e, dc, esYo, onEmblemas, ems, numeros, ex }) {
             {svE ? <a href={'#/sv/' + siglaDe(svE)} title="Eligió este servidor"><img alt="" src={liga.logo(svE)} />{siglaDe(svE)}</a> : null}
             {nv ? <span title="Sube compitiendo, entrando cada día y con lo que hace en la Liga">Nivel {nv[0]}</span> : null}
             {pa ? <a href="#/pase" title={'Su nivel en el Pase de rapero de la temporada' + (pa.premium ? ', con el premium' : '')}>Pase{pa.nivel ? ' ' + pa.nivel : ''}</a> : null}
+            {/* 🏆 campeón de plaza (06/12/2026): lo arma subir_web.campeones_plaza() por el @ de «Mis redes», nunca por el nombre */}
+            {p && Array.isArray(p.plz) && p.plz.length ? (
+              <a href="#/plazas" title={'Ganó en ' + p.plz.map((x) => x[0] + (x[1] ? ' (' + x[1] + ')' : '')).join(', ')}>
+                🏆 Campeón en {p.plz[0][0]}{p.plz.length > 1 ? ' +' + (p.plz.length - 1) : ''}</a>
+            ) : null}
             {pa && pa.premium ? <span className="sp-prem-chip-w"><a className="sp-prem-chip" href="#/pase" title="Tiene el Pase de rapero premium de la T1">PREMIUM · T1{marcoPremium(pub, k) ? ' · marco ' + marcoPremium(pub, k) : ''}</a></span> : null}
             {/* 🤖 la Liga lo sigue, a la vista y aparte del número de seguidores (sugeridos.jsx, 21/11/2026) */}
             <LigaTeSigue f={f} p={p} liga={liga} yo={esYo} />

@@ -110,6 +110,18 @@ export function recortar(d, premium, ahora = Date.now(), geo = null) {
   out.pros = (Array.isArray(d && d.pros) ? d.pros.filter((p) => p && p.ig && p.cc) : []).map(conKm)
     .sort((a, b) => (Number(b.seguidores) || 0) - (Number(a.seguidores) || 0));
   out.eventos_pro = (Array.isArray(d && d.eventos_pro) ? d.eventos_pro : []).filter((e) => e && e.ig && String(e.fecha || '') >= hoy);
+  // 🗂️ el archivo de cada plaza (06/12/2026, Dlx: «El archivo de cada plaza»): la última entrada para todos y el archivo
+  // entero con el Pase (`archivo_n` dice cuántas hay); y las plazas del mes, para todos
+  const A = d && d.archivo && typeof d.archivo === 'object' ? d.archivo : {};
+  out.archivo = {};
+  out.archivo_n = {};
+  for (const ig of Object.keys(A)) {
+    const L = Array.isArray(A[ig]) ? A[ig] : [];
+    if (!L.length) continue;
+    out.archivo_n[ig] = L.length;
+    out.archivo[ig] = premium ? L : L.slice(0, 1);
+  }
+  out.del_mes = (Array.isArray(d && d.del_mes) ? d.del_mes : []).filter((x) => x && x.ig).slice(0, 5);
   for (const p of out.plazas) {
     const c = out.cupo[p.cc] || (out.cupo[p.cc] = [0, 0]);
     c[1] += 1;

@@ -432,3 +432,30 @@
 .plc-mis em.no{background:var(--magenta);color:#FFFFFF}
 .plc-mis small{flex-basis:100%;color:var(--gris)}
 @media (min-width:900px){.app .plc-envia-g{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:start}}
+
+/* 🗂️ la historia de cada plaza, en su credencial */
+.plc-hist{padding-top:10px;border-top:1.5px dashed #B4B4AC}
+.plc-hist-t{margin:0 0 6px;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#55554F}
+.plc-hist ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.plc-hist li{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:8px;align-items:baseline;font:600 13.5px/1.3 Archivo,sans-serif}
+.plc-hist-f{font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#3A3A36}
+.plc-hist-c small{color:#55554F;font-weight:500}
+.plc-hist a{color:#030304;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.plc-hist-mas{display:inline-block;margin-top:8px;font:800 12.5px/1.2 Archivo,sans-serif;text-transform:uppercase}
+
+/* 🏅 las plazas del mes */
+.plc-mes{padding-bottom:30px}
+.plc-mes-l{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.plc-mes-l button{appearance:none;width:100%;height:100%;display:grid;grid-template-columns:auto 44px minmax(0,1fr);gap:10px;align-items:center;padding:12px;
+  border:2px solid var(--suave);border-radius:0;background:var(--caja);color:var(--tinta);cursor:pointer;text-align:left;font:inherit;
+  transition:border-color 150ms ease;-webkit-tap-highlight-color:transparent}
+.plc-mes-l button:hover{border-color:var(--linea)}
+.plc-mes-l button:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.plc-mes-l li.uno button{border-color:var(--verde);box-shadow:4px 4px 0 var(--verde)}
+.plc-mes-n{font:900 24px/1 Archivo,sans-serif;font-stretch:125%;color:var(--gris);min-width:22px}
+.plc-mes-l li.uno .plc-mes-n{color:var(--verde)}
+.plc-logo.mes{width:44px;height:44px;font-size:14px}
+.plc-mes-tx{display:grid;gap:3px;min-width:0}
+.plc-mes-tx b{font:900 14.5px/1.15 Archivo,sans-serif;font-stretch:105%;text-transform:uppercase;overflow-wrap:break-word}
+.plc-mes-tx>span{display:flex;align-items:center;gap:6px;font:600 13px/1.2 Archivo,sans-serif;color:var(--gris)}
+.plc-mes-tx em{font:700 13px/1.2 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.05em;text-transform:uppercase;color:var(--tinta)}

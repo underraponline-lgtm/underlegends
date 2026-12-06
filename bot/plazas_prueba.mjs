@@ -54,6 +54,11 @@ const RPRO = PZ.recortar(Object.assign({}, D, { pros: [pl('fms', 'cl', 'Santiago
   eventos_pro: [{ ig: 'fms', fecha: '2026-12-19', hora: '', lugar: '', link: '' }, { ig: 'fms', fecha: '2026-11-01', hora: '', lugar: '', link: '' }] }), false, AHORA, STGO);
 ok(RPRO.pros.length === 1 && RPRO.pros[0].km < 10 && RPRO.eventos_pro.length === 1 && !RPRO.plazas.some((p) => p.ig === 'fms'),
   'lo pro viaja aparte, con su distancia y sus fechas de hoy en adelante, y nunca entre las plazas');
+const DA = Object.assign({}, D, { archivo: { c1: [{ f: '2026-11-30', q: 'campeon', gan: { n: 'Ana', ig: 'ana.mc' } }, { f: '2026-11-20', q: 'fecha' }] },
+  del_mes: [{ ig: 'c1', fechas: 3, posts: 6, campeones: 1 }] });
+const RA = PZ.recortar(DA, false, AHORA, STGO), RAP = PZ.recortar(DA, true, AHORA, STGO);
+ok(RA.archivo.c1.length === 1 && RA.archivo_n.c1 === 2 && RAP.archivo.c1.length === 2 && RA.del_mes[0].ig === 'c1',
+  'el archivo: la última para todos, entero con el Pase (y cuántas hay); las plazas del mes para todos');
 const RL = PZ.recortar(D, false, AHORA, PZ.geoDe('', 'pe'));
 ok(RL.plazas[0].ig === 'p1' && RL.geo.origen === 'pais', 'sin ubicación pero con país (Perú): desde Lima');
 const RN = PZ.recortar(D, false, AHORA, null);
