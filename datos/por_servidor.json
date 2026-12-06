@@ -467,10 +467,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 2000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "ANG": {
@@ -801,11 +798,11 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 6,
+    "ev": 7,
     "oro": 1,
-    "ovr": 49,
+    "ovr": 50,
     "pod": 3,
-    "pts": 44037,
+    "pts": 46237,
     "racha": "1/1",
     "tg": {
      "fin": 3
@@ -1809,14 +1806,14 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
-    "ovr": 45,
-    "pod": 1,
-    "pts": 11250,
-    "racha": "0/1",
+    "ovr": 47,
+    "pod": 2,
+    "pts": 18125,
+    "racha": "1/1",
     "tg": {
-     "fin": 1
+     "fin": 2
     }
    }
   },
@@ -2590,11 +2587,11 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 9,
+    "ev": 10,
     "oro": 1,
-    "ovr": 49,
+    "ovr": 50,
     "pod": 2,
-    "pts": 42075,
+    "pts": 44275,
     "racha": "0/1",
     "tg": {
      "fin": 2
@@ -2826,14 +2823,15 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 3,
+    "ev": 4,
     "oro": 0,
-    "ovr": 44,
-    "pod": 0,
-    "pts": 12619,
-    "racha": "0/1",
+    "ovr": 46,
+    "pod": 1,
+    "pts": 19494,
+    "racha": "0/2",
     "tg": {
-     "dv": true
+     "dv": true,
+     "fin": 1
     }
    },
    "URBF": {
@@ -3328,8 +3326,7 @@
     "pts": 2750,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    }
   },
@@ -3873,10 +3870,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 2750,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "DarnBless": {
@@ -4726,10 +4720,7 @@
     "ovr": 43,
     "pod": 0,
     "pts": 11550,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "DDF": {
     "duelos": "2/5",
@@ -4866,10 +4857,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "DDF": {
     "duelos": "4/7",
@@ -4968,8 +4956,7 @@
     "pts": 18563,
     "racha": "0/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    }
   },
@@ -5789,8 +5776,7 @@
     "pts": 2750,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    }
   },
@@ -7354,13 +7340,13 @@
   },
   "Itohimo": {
    "FRZ": {
-    "duelos": "3/4",
-    "ev": 2,
+    "duelos": "3/3",
+    "ev": 1,
     "oro": 1,
-    "ovr": 46,
+    "ovr": 45,
     "pod": 1,
-    "pts": 21375,
-    "racha": "0/1",
+    "pts": 12375,
+    "racha": "1/1",
     "tg": {
      "dv": true,
      "fin": 1
@@ -9801,6 +9787,15 @@
      "nuevo": true
     }
    },
+   "LKR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2200,
+    "racha": "0/0"
+   },
    "UFLUC": {
     "duelos": "",
     "ev": 4,
@@ -9855,11 +9850,11 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
     "ovr": 43,
     "pod": 0,
-    "pts": 2938,
+    "pts": 5138,
     "racha": "0/0"
    },
    "UFLUC": {
@@ -10051,10 +10046,7 @@
     "ovr": 43,
     "pod": 0,
     "pts": 6600,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Lord Viruzz": {
@@ -12160,11 +12152,11 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 4,
+    "ev": 5,
     "oro": 0,
     "ovr": 47,
     "pod": 1,
-    "pts": 21919,
+    "pts": 25769,
     "racha": "0/1",
     "tg": {
      "fin": 1
@@ -12442,10 +12434,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 2750,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Mosquitrap 🦟": {
@@ -13359,11 +13348,11 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 3094,
+    "pts": 6944,
     "racha": "0/0"
    },
    "SR": {
@@ -14575,10 +14564,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 938,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "DW": {
     "duelos": "",
@@ -15517,10 +15503,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 2000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "SC": {
@@ -15926,10 +15909,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Sami": {
@@ -16985,10 +16965,7 @@
     "ovr": 43,
     "pod": 0,
     "pts": 6600,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "TG": {
@@ -18639,8 +18616,7 @@
     "pts": 7500,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    }
   },
@@ -19021,8 +18997,7 @@
     "pts": 5000,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    }
   },
@@ -19070,10 +19045,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 2750,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Zaza": {

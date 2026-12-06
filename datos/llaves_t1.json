@@ -76474,19 +76474,19 @@
      ],
      [
       [
-       "Flama",
-       "Itohimo"
-      ],
-      "Flama",
-      ""
-     ],
-     [
-      [
        "MCO",
        "Geoka"
       ],
       "MCO",
       ""
+     ],
+     [
+      [
+       "Itohimo 🇵🇪",
+       "flama🇦🇷"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -76567,11 +76567,6 @@
     2000
    ],
    [
-    "Itohimo",
-    "Cuartos",
-    2000
-   ],
-   [
     "Marcos",
     "Cuartos",
     2000
@@ -76583,7 +76578,7 @@
    ]
   ],
   "ver": {
-   "min": 93,
+   "min": 328,
    "v": 1
   }
  },
@@ -76996,6 +76991,137 @@
   ],
   "ver": {
    "min": 84,
+   "v": 1
+  }
+ },
+ "760": {
+  "dia": "2026-11-08",
+  "escala": "8-15",
+  "fecha": "08/11",
+  "links": [
+   "https://discord.com/channels/1558611504046153750/1558611505040064607/1569064720411922565"
+  ],
+  "n": 760,
+  "nombre": "(sin titulo)",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Number VE",
+       "Liam"
+      ],
+      "Number VE",
+      ""
+     ],
+     [
+      [
+       "Carlosss",
+       "Calíz"
+      ],
+      "Carlosss",
+      ""
+     ],
+     [
+      [
+       "BTRX",
+       "Leyenda"
+      ],
+      "BTRX",
+      ""
+     ],
+     [
+      [
+       "Mito",
+       "Adriagner"
+      ],
+      "Mito",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Carlosss",
+       "Number VE"
+      ],
+      "Carlosss",
+      ""
+     ],
+     [
+      [
+       "BTRX",
+       "Mito"
+      ],
+      "BTRX",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Carlosss",
+       "BTRX"
+      ],
+      "",
+      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "LKR",
+  "tabla": [
+   [
+    "BTRX",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Carlosss",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Mito",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Number VE",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Adriagner",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Liam",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 32,
    "v": 1
   }
  }

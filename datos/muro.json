@@ -683,6 +683,15 @@
 "temporada"
 ]
 },
+"numberve": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "sosaatr": {
 "rg": "D",
 "c": [
@@ -747,15 +756,6 @@
 "rg": "D",
 "c": [
 "competitivo",
-"servidor",
-"temporada"
-]
-},
-"numberve": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -961,6 +961,10 @@
 "rg": "",
 "c": []
 },
+"leyenda": {
+"rg": "",
+"c": []
+},
 "akuseru": {
 "rg": "E",
 "c": [
@@ -988,10 +992,6 @@
 "servidor",
 "temporada"
 ]
-},
-"leyenda": {
-"rg": "",
-"c": []
 },
 "abrahamh": {
 "rg": "",
@@ -1322,6 +1322,13 @@
 "rg": "",
 "c": []
 },
+"liam": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
 "chase": {
 "rg": "",
 "c": [
@@ -1333,13 +1340,6 @@
 "c": []
 },
 "andy": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
-"liam": {
 "rg": "",
 "c": [
 "servidor",

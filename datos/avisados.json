@@ -48279,7 +48279,7 @@
    "Teito": 39
   },
   "fecha": "14/11",
-  "firma": "9ec8cd3b485a345e",
+  "firma": "9f8f0ab19dbabf7d",
   "msg": "1571194503703035995",
   "nombre": "COMPE DEMASIADO MAÑANERA",
   "num": 635,
@@ -51437,7 +51437,7 @@
    "crakero": 11
   },
   "fecha": "13/11",
-  "firma": "48523added203f37",
+  "firma": "500dde08eb36a38a",
   "msg": "1572055186955046984",
   "nombre": "RAP SIN GROSERIAS 6",
   "num": 653,
@@ -56776,7 +56776,7 @@
    "Xubaru": 14
   },
   "fecha": "22/11",
-  "firma": "25eb3f95a73feb52",
+  "firma": "b67668ea94e044a1",
   "msg": "1574226556270936128",
   "nombre": "INICIO DEL FIN VOL.1",
   "num": 677,
@@ -71152,6 +71152,148 @@
    ],
    [
     "Bloody",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "760": {
+  "antes": {
+   "Adriagner": [
+    44,
+    49,
+    false
+   ],
+   "BTRX": [
+    32,
+    35,
+    false
+   ],
+   "Calíz": [
+    40,
+    44,
+    false
+   ],
+   "Carlosss": [
+    15,
+    15,
+    false
+   ],
+   "Leyenda": [
+    304,
+    131,
+    true
+   ],
+   "Liam": [
+    133,
+    189,
+    false
+   ],
+   "Mito": [
+    14,
+    14,
+    false
+   ],
+   "Number VE": [
+    79,
+    96,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Number VE",
+    "Liam",
+    "Number VE"
+   ],
+   [
+    "Carlosss",
+    "Calíz",
+    "Carlosss"
+   ],
+   [
+    "BTRX",
+    "Leyenda",
+    "BTRX"
+   ],
+   [
+    "Mito",
+    "Adriagner",
+    "Mito"
+   ],
+   [
+    "Carlosss",
+    "Number VE",
+    "Carlosss"
+   ],
+   [
+    "BTRX",
+    "Mito",
+    "BTRX"
+   ],
+   [
+    "Carlosss",
+    "BTRX",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "Adriagner": 32,
+   "BTRX": 24,
+   "Calíz": 44,
+   "Carlosss": 34,
+   "Leyenda": 21,
+   "Liam": 8,
+   "Mito": 65,
+   "Number VE": 42
+  },
+  "fecha": "08/11",
+  "nombre": "(sin titulo)",
+  "num": 760,
+  "participantes": 8,
+  "sello": {},
+  "sv": "LKR",
+  "t": "2026-12-06T05:25:13Z",
+  "tabla": [
+   [
+    "Carlosss",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "BTRX",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Number VE",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Mito",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Liam",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Adriagner",
     "Cuartos",
     2000
    ]

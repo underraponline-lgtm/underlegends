@@ -7265,7 +7265,7 @@
      0
     ],
     "Adriagner": [
-     5,
+     6,
      0,
      2,
      0,
@@ -7342,7 +7342,7 @@
      0
     ],
     "BTRX": [
-     3,
+     4,
      1,
      2,
      0,
@@ -7377,7 +7377,7 @@
      0
     ],
     "Calíz": [
-     5,
+     6,
      1,
      1,
      0,
@@ -7391,7 +7391,7 @@
      0
     ],
     "Carlosss": [
-     5,
+     6,
      0,
      1,
      0,
@@ -7797,11 +7797,18 @@
      0
     ],
     "Leyenda": [
-     3,
+     4,
      0,
      8,
      0,
      1
+    ],
+    "Liam": [
+     1,
+     0,
+     8,
+     0,
+     0
     ],
     "Liberia": [
      1,
@@ -7951,7 +7958,7 @@
      0
     ],
     "Mito": [
-     7,
+     8,
      0,
      1,
      0,
@@ -8014,9 +8021,9 @@
      0
     ],
     "Number VE": [
-     7,
-     0,
      8,
+     0,
+     4,
      0,
      0
     ],
@@ -10658,11 +10665,11 @@
     ],
     [
      "caza",
-     "Gánale un duelo a Majiztral",
+     "Gánale un duelo a Number VE",
      "caza",
      1,
      800,
-     "Majiztral"
+     "Number VE"
     ],
     [
      "dorado",
@@ -12226,8 +12233,8 @@
     },
     "BTRX": {
      "d": [
-      0,
-      4
+      4,
+      6
      ],
      "s": [
       "FFA",
@@ -12519,8 +12526,8 @@
       6
      ],
      "s": [
-      "DDS",
-      "LKR"
+      "LKR",
+      "DDS"
      ]
     },
     "Lord Viruzz": {
@@ -14802,10 +14809,10 @@
      0
     ],
     "PRAISERIZA": [
-     "Colesito",
+     "Mito",
      "escena",
      null,
-     0
+     1
     ],
     "PUNISHER": [
      "Lord Viruzz",
@@ -17370,7 +17377,7 @@
     "OKAM": 300,
     "Oasis": 300,
     "Over": 2900,
-    "PRAISERIZA": 300,
+    "PRAISERIZA": 900,
     "Paria": 300,
     "Pcyka": 300,
     "PichulaMc": 300,
@@ -17566,7 +17573,7 @@
     "Calíz": {
      "d": [
       0,
-      1
+      6
      ],
      "s": [
       "FFA",
@@ -21113,13 +21120,6 @@
      0,
      0
     ],
-    "Flama": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
     "Force": [
      0,
      1,
@@ -21189,13 +21189,6 @@
      0,
      0,
      0
-    ],
-    "Itohimo": [
-     0,
-     1,
-     0,
-     0,
-     1
     ],
     "Jaber": [
      2,
@@ -21756,7 +21749,6 @@
     "Geoka": 600,
     "Gus": 900,
     "Inku": 300,
-    "Itohimo": 600,
     "Jaber": 300,
     "Julda": 300,
     "KSAI 🇪🇸": 300,
@@ -21955,7 +21947,7 @@
   "Inhuman": 300,
   "Inko": 300,
   "Inku": 600,
-  "Itohimo": 1200,
+  "Itohimo": 600,
   "Ivan": 300,
   "Izaya": 300,
   "J.r": 600,
@@ -22090,7 +22082,7 @@
   "Over": 10900,
   "PAPA DE TOALLIN": 300,
   "PIERR🇵🇪": 300,
-  "PRAISERIZA": 7700,
+  "PRAISERIZA": 8300,
   "PROMETHEUS BIB 🇨🇴": 300,
   "PUNISHER": 600,
   "Panchok": 10700,
