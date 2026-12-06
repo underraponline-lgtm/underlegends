@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-06T01:56:31+00:00",
+ "cuando": "2026-12-06T02:25:55+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9612,7 +9612,7 @@
    "staff_cuentas": {},
    "categoria_id": "1344142182197497886",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-05T23:22:59"
+   "inscripciones_cuando": "2026-12-06T02:12:01"
   },
   {
    "nombre": "EXISTENCIALIST JOURNAL: THE WAR",
@@ -9650,7 +9650,7 @@
    "staff_cuentas": {},
    "categoria_id": "1344142182197497886",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-05T23:22:59"
+   "inscripciones_cuando": "2026-12-06T02:12:01"
   },
   {
    "nombre": "EXISTENCIALIST JOURNAL: THE MULTIVERSE",
@@ -9688,10 +9688,37 @@
    "staff_cuentas": {},
    "categoria_id": "1344142182197497886",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-05T23:22:59"
+   "inscripciones_cuando": "2026-12-06T02:12:01"
   }
  ],
  "oficiales": [
+  {
+   "servidor": "LKR",
+   "canal": "🐉ANUNCIOS",
+   "tit": "URUGUAY DE NUEVO AL MUNDIAL VUELVE CON TREMENDO CAPITÁN 🇺🇾🫂",
+   "tx": "Otra estrella más para Uruguay es el indicado para ser capitán del mundial URUGUAY NO SE RINDE NUNCA 🇺🇾💪",
+   "cuando": "2026-12-06T02:25:33",
+   "msg_id": "1578960559406325852",
+   "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1578960559406325852"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "🐉ANUNCIOS",
+   "tit": "REPRESENTANDO DOS NACIONES EL CAPITÁN DE COLOMBIA ESTÁ LISTO🇨🇴🌐",
+   "tx": "La Sangre de ganar esta en sus venas representará sus dos nacionalidades en el mundial EL CAFÉ COLOMBIANO ESTA EN LA CASA 💪☕",
+   "cuando": "2026-12-06T02:22:43",
+   "msg_id": "1578959849671106571",
+   "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1578959849671106571"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "🐉ANUNCIOS",
+   "tit": "EL CAPITÁN DE LA VINOTINTO YA ESTÁ CONFIRMADO",
+   "tx": "Con la mano de la experiencia 💪💢 @makmah_g es el capitán para dirigir el team venezolano en el mundial LA VINOTINTO EN CASA🇻🇪💪",
+   "cuando": "2026-12-06T02:14:17",
+   "msg_id": "1578957724903804998",
+   "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1578957724903804998"
+  },
   {
    "servidor": "CH",
    "canal": "📢—anuncios",
@@ -9792,24 +9819,6 @@
    "link": "https://discord.com/channels/838593179187544064/850777668386291712/1578174041179557948"
   },
   {
-   "servidor": "LKR",
-   "canal": "fms-anuncios",
-   "tit": "todas las fms tendrán 5 jornada",
-   "tx": "",
-   "cuando": "2026-12-03T19:23:00",
-   "msg_id": "1578129447033245797",
-   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1578129447033245797"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "fms-anuncios",
-   "tit": "depende de la cantidad de enfrentamientos y participantes",
-   "tx": "",
-   "cuando": "2026-12-03T18:01:32",
-   "msg_id": "1578108947267854367",
-   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1578108947267854367"
-  },
-  {
    "servidor": "FRZ",
    "canal": "➣「📩」anuncios",
    "tit": "MICRO DE ORO 2026",
@@ -9817,15 +9826,6 @@
    "cuando": "2026-12-03T04:39:42",
    "msg_id": "1577907157234483210",
    "link": "https://discord.com/channels/838593179187544064/850777668386291712/1577907157234483210"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "fms-anuncios",
-   "tit": "CLASIFICACIÓN DE LA FMS INTER",
-   "tx": "FMS KRONOS 🥇clasifica 🥈clasifica 🥉 clasifica Fms caribe 🥇 califica 🥈 clasifica 🥉clasifica Compe Plaza 🥇clasifica 🥈clasifica 🥉clasifica Multiverse 🥇clasifica 🥈clasifica 🥉clasifica FMS ARGENTINA 🥇clasifica 🥈clasifica 🥉clas",
-   "cuando": "2026-12-02T19:41:46",
-   "msg_id": "1577771783656841217",
-   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1577771783656841217"
   },
   {
    "servidor": "SGR",
@@ -9964,6 +9964,114 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Xebita🇻🇪",
+   "quien": "xebita3",
+   "discord_id": "1340754703897722941",
+   "msg_id": "1578959421311029390",
+   "cuando": "2026-12-06T02:21:01"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Andy 🇵🇪 Pacheco 🇲🇽",
+   "quien": "koppakidd",
+   "discord_id": "737476296946221096",
+   "msg_id": "1578959413140525140",
+   "cuando": "2026-12-06T02:20:59"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "andy",
+   "quien": "andy._.2321",
+   "discord_id": "853130894663745549",
+   "msg_id": "1578958552892969142",
+   "cuando": "2026-12-06T02:17:34"
+  },
+  {
+   "servidor": "SGR",
+   "canal": "【✍🏻】Inscripciones",
+   "texto": "Seba 🇨🇱",
+   "quien": "lilgosuz",
+   "discord_id": "328677463624515605",
+   "msg_id": "1578957132332666981",
+   "cuando": "2026-12-06T02:11:55"
+  },
+  {
+   "servidor": "SGR",
+   "canal": "【✍🏻】Inscripciones",
+   "texto": "Volk 🇲🇽 (me pidió que lo anotará)",
+   "quien": "bloodypintor",
+   "discord_id": "692881329573986317",
+   "msg_id": "1578956922118209578",
+   "cuando": "2026-12-06T02:11:05"
+  },
+  {
+   "servidor": "SGR",
+   "canal": "【✍🏻】Inscripciones",
+   "texto": "Lil Gosu 🇵🇷",
+   "quien": "lilgosuz",
+   "discord_id": "328677463624515605",
+   "msg_id": "1578956839998062704",
+   "cuando": "2026-12-06T02:10:46"
+  },
+  {
+   "servidor": "SGR",
+   "canal": "【✍🏻】Inscripciones",
+   "texto": "Bau 🇦🇷",
+   "quien": "kinon2.forever",
+   "discord_id": "638492318701322267",
+   "msg_id": "1578956799741132811",
+   "cuando": "2026-12-06T02:10:36"
+  },
+  {
+   "servidor": "SGR",
+   "canal": "【✍🏻】Inscripciones",
+   "texto": "bishop 🇦🇷",
+   "quien": "bishop_143",
+   "discord_id": "1194757521185980436",
+   "msg_id": "1578956730694369391",
+   "cuando": "2026-12-06T02:10:20"
+  },
+  {
+   "servidor": "SGR",
+   "canal": "【✍🏻】Inscripciones",
+   "texto": "Bloody 🇨🇴",
+   "quien": "bloodypintor",
+   "discord_id": "692881329573986317",
+   "msg_id": "1578956718572830852",
+   "cuando": "2026-12-06T02:10:17"
+  },
+  {
+   "servidor": "SGR",
+   "canal": "【✍🏻】Inscripciones",
+   "texto": "Demon🇨🇱 (segunda batalla)",
+   "quien": "jcerdmal",
+   "discord_id": "1555331135540568249",
+   "msg_id": "1578956680123908247",
+   "cuando": "2026-12-06T02:10:08"
+  },
+  {
+   "servidor": "SGR",
+   "canal": "【✍🏻】Inscripciones",
+   "texto": "Rödas🇳🇬",
+   "quien": "r.o._77_02939",
+   "discord_id": "1428556720510079168",
+   "msg_id": "1578956666764796036",
+   "cuando": "2026-12-06T02:10:04"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Lambroggini 🇦🇷",
+   "quien": "lambroggini",
+   "discord_id": "285881921744142339",
+   "msg_id": "1578955180366626837",
+   "cuando": "2026-12-06T02:04:10"
+  },
   {
    "servidor": "CH",
    "canal": "📜—inscripciones",
@@ -45855,114 +45963,6 @@
    "discord_id": "1437913232407920770",
    "msg_id": "1566178343466831976",
    "cuando": "2026-10-31T19:53:35"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Lizen🇦🇷",
-   "quien": "lizeninn.",
-   "discord_id": "1493416945037611140",
-   "msg_id": "1566178344603750411",
-   "cuando": "2026-10-31T19:53:35"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "pla🇯🇵",
-   "quien": "wackmc1",
-   "discord_id": "1493013247488430202",
-   "msg_id": "1566178263464673281",
-   "cuando": "2026-10-31T19:53:16"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Roda 🇵🇦🇵🇦",
-   "quien": "rodaaa_mc",
-   "discord_id": "1492592375812587551",
-   "msg_id": "1566177693207101542",
-   "cuando": "2026-10-31T19:51:00"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Calíz 🇲🇽",
-   "quien": "caliz123_",
-   "discord_id": "1546111597343146044",
-   "msg_id": "1566176386073231482",
-   "cuando": "2026-10-31T19:45:48"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Nitrox 🇦🇷",
-   "quien": "zzzl_0o",
-   "discord_id": "1502679833665208444",
-   "msg_id": "1566175764297027605",
-   "cuando": "2026-10-31T19:43:20"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Majiztral 🇨🇴",
-   "quien": "majiztral",
-   "discord_id": "1492228152691396720",
-   "msg_id": "1566175721070796931",
-   "cuando": "2026-10-31T19:43:10"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "El viejito 🇰🇷",
-   "quien": "numbyng",
-   "discord_id": "1310075576991875144",
-   "msg_id": "1566175724254011434",
-   "cuando": "2026-10-31T19:43:10"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Agustín la reliquia 🇺🇾",
-   "quien": "fabrythenoob7n76687",
-   "discord_id": "595648807920861205",
-   "msg_id": "1566175719782883429",
-   "cuando": "2026-10-31T19:43:09"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "jugador 456🇯🇵",
-   "quien": "wackmc1",
-   "discord_id": "1493013247488430202",
-   "msg_id": "1566175715852816447",
-   "cuando": "2026-10-31T19:43:08"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "agus🇦🇷",
-   "quien": "agusdcab",
-   "discord_id": "494965289042182164",
-   "msg_id": "1566175716150739128",
-   "cuando": "2026-10-31T19:43:08"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Adriagner🇳🇮",
-   "quien": "adriagner",
-   "discord_id": "1316490165836972104",
-   "msg_id": "1566175703043543171",
-   "cuando": "2026-10-31T19:43:05"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "WALKER🇨🇴",
-   "quien": "walker2706",
-   "discord_id": "1247306019839938754",
-   "msg_id": "1566175677235859487",
-   "cuando": "2026-10-31T19:42:59"
   }
  ]
 }

@@ -10,7 +10,7 @@
   "esperan": 43,
   "esperan_campeon": 31
  },
- "cuando": "2026-12-06T01:45:12Z",
+ "cuando": "2026-12-06T02:28:01Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -951,7 +951,7 @@
    "finales": {
     "cont": 4,
     "nopub": 1,
-    "preg": 5
+    "preg": 6
    },
    "hasta": "2026-12-07",
    "no_cuenta": 0,
