@@ -537,6 +537,36 @@ def _pais(cc):
 
 
 # ── las catorce: etiqueta, título en dos líneas (blanca y magenta), bajada e ilustración ───────────────────────────
+
+def _plazas():
+    # 🗺️ Plazas cerca de ti (05/12/2026): tu radio en un mapa de puntos, «TÚ», las abiertas en verde y las tapadas con
+    # candado, y una entrada de papel con la fecha que viene y a cuántos km
+    html = '''<div class="pz">
+  <div class="mapa"><i class="r"></i><b class="tu">TÚ</b><i class="p a1">5</i><i class="p a2">2</i><i class="p a3">1</i><i class="p c c1"></i><i class="p c c2"></i><i class="p c c3"></i></div>
+  <div class="en"><div class="t"><small>SÁB</small><b>13</b><small>DIC</small></div><div class="c"><small>SÁBADO · 18:00</small><b>LA PLAZA DEL BARRIO</b><em>A 12 KM DE TI</em></div></div>
+</div>'''
+    css = '''
+.pz{position:relative;width:460px;height:400px}
+.pz .mapa{position:absolute;inset:0 0 70px 0;background:#121215;background-image:radial-gradient(circle at 1px 1px,rgba(237,237,242,.14) 1.2px,transparent 1.6px);background-size:16px 16px;border:2px solid rgba(237,237,242,.16);border-radius:8px;transform:rotate(-2deg)}
+.pz .r{position:absolute;left:150px;top:60px;width:200px;height:200px;border-radius:50%;border:3px dashed #29B298;background:rgba(41,178,152,.1)}
+.pz .tu{position:absolute;left:226px;top:146px;padding:5px 9px 3px;background:#EDEDF2;color:#030304;font:900 18px/1 Archivo,sans-serif;border:2px solid #29B298}
+.pz .p{position:absolute;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#29B298;color:#030304;font:900 17px/1 Archivo,sans-serif;font-style:normal}
+.pz .a1{left:190px;top:96px}.pz .a2{left:290px;top:120px}.pz .a3{left:250px;top:210px}
+.pz .c{width:28px;height:28px;background:#2A2A2E;border:3px solid #6E6E78}
+.pz .c1{left:60px;top:40px}.pz .c2{left:390px;top:60px}.pz .c3{left:80px;top:230px}
+.pz .en{position:absolute;left:30px;right:6px;bottom:0;display:grid;grid-template-columns:86px 1fr;height:118px;transform:rotate(2deg)}
+.pz .en::before{content:"";position:absolute;top:-10px;left:46%;width:70px;height:20px;background:rgba(207,203,187,.85);transform:rotate(-4deg)}
+.pz .t{display:grid;place-content:center;justify-items:center;gap:3px;background:#E41373;color:#fff}
+.pz .t small{font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em}
+.pz .t b{font:900 42px/1 Archivo,sans-serif}
+.pz .c{}
+.pz .en .c{display:grid;align-content:center;gap:5px;padding:0 20px;background:#F6F6F6;color:#030304;border-left:2px dashed #B4B4AC;width:auto;height:auto;border-radius:0;position:static;font-style:normal}
+.pz .en .c small{font:700 16px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;color:#D0106A}
+.pz .en .c b{font:900 26px/1 Archivo,sans-serif;letter-spacing:-.01em}
+.pz .en .c em{font:700 15px/1 'Barlow Condensed',sans-serif;font-style:normal;letter-spacing:.1em;color:#1B7F6C}
+'''
+    return html, css
+
 PAGINAS = {
     'ranking': ('Temporada 1 · Ranking', 'El ranking', 'de la temporada', 'Los mejores del freestyle online, de todos los servidores, en una sola tabla.', _ranking),
     'crews': ('Liga Global · Crews', 'Las crews', 'de la Liga', 'Arma la tuya, invita a tu gente y sube de tier cada semana.', _crews),
@@ -549,6 +579,7 @@ PAGINAS = {
     'socios': ('Liga Global · Socios', 'Los servidores', 'socios', 'Los servidores de rap online que suman al ranking mundial.', _socios),
     'guia': ('Liga Global · Guía', 'Cómo funciona', 'la Liga', 'Puntos, rangos, tarjetas y TAGs, explicados en una página.', _guia),
     'salon': ('Liga Global · Salón de la fama', 'El Salón', 'de la fama', 'Los MES AWARDS, las promos y los que hicieron historia.', _salon),
+    'plazas': ('Liga Global · Plazas', 'Plazas', 'cerca de ti', 'Las plazas y ligas de freestyle a menos de 150 km de ti, con sus fechas.', _plazas),
     'cuenta': ('Liga Global · Tu cuenta', 'Tu cuenta', 'en la Liga', 'Entra con Discord: tus tarjetas, tu Pase, tus Puntos y tus avisos, en un lugar.', _cuenta),
     'cambios': ('Liga Global · Lo nuevo', 'Lo nuevo', 'de la Liga', 'Cada cambio de la página y del bot, con su versión y su hora.', _cambios_ilus),
     'socio': ('Liga Global · Socios', 'El panel', 'de tu servidor', 'Tu puntaje, cuándo hay actividad, tus raperos y los ajustes del bot, para los dueños.', _socio),

@@ -30,7 +30,7 @@ import { FondoPropio } from './fondo_propio.jsx';
 // cuadrados, ver `Tabbar` y `TEJAS` en abajo.jsx); sigue siendo el del buscador y el de la compu. La Tienda ya no está: vive en «Tu
 // cuenta» (Dlx: «Tienda me gusta en tu cuenta… ahí nos ahorramos un espacio»), en el panel del Inicio y en el ☰
 export const MENU = [
-  ['Inicio', '#/'], ['Ranking', '#/ranking'], ['Videos', '#/videos'], ['Eventos', '#/eventos'], ['Pase rapero', '#/pase'], ['Publicaciones', '#/publicaciones'],
+  ['Inicio', '#/'], ['Ranking', '#/ranking'], ['Videos', '#/videos'], ['Eventos', '#/eventos'], ['Plazas', '#/plazas'], ['Pase rapero', '#/pase'], ['Publicaciones', '#/publicaciones'],
   ['Competencias', '#/competencias'], ['Ligas', '#/ligas'], ['Crews', '#/crews'], ['Tarjetas', '#/tarjetas'], ['Salón de la fama', '#/salon'],
   ['Socios', '#/socios'], ['Guía', '#/guia'],
 ];
@@ -63,7 +63,10 @@ export const GRUPOS = [
   // 🎬 Reels, al lado del Ranking (24/11/2026, Dlx: «ahí al costado de rankings»)
   ['Videos', '#/videos'],
   ['Eventos', '#/eventos', [['Calendario', '#/eventos', 'Todos los torneos y la campana', 'eventos'], ['Competencias', '#/competencias', 'La Copa, la Liga de 10 y la Rapid', 'competencias'],
-    ['Ligas', '#/ligas', 'Las ligas de cada servidor', 'ligas']]],
+    ['Ligas', '#/ligas', 'Las ligas de cada servidor', 'ligas'],
+    // 🗺️ Plazas cerca de ti (05/12/2026, Dlx: «1, ambos»): dentro de Eventos Y como sección propia, abajo
+    ['Plazas cerca de ti', '#/plazas', 'Las plazas y ligas a menos de 150 km de ti', 'mira']]],
+  ['Plazas', '#/plazas'],
   ['Pase rapero', '#/pase'],
   ['Publicaciones', '#/publicaciones'],
   ['Comunidad', '', [['Crews', '#/crews', 'Arma la tuya o súmate a una', 'crews'], ['Tarjetas', '#/tarjetas', 'Las de cada rapero', 'tarjetas'],
@@ -183,7 +186,7 @@ function MenuArriba({ pagina, nuevas }) {
 export const QUE_ES = {
   '#/': 'Lo que pasa ahora en la Liga', '#/eventos': 'Cuándo se compite, y la campana para enterarte',
   '#/ranking': 'Las tablas de la temporada', '#/videos': 'Los momentos de las batallas, cortos y largos', '#/competencias': 'La Copa, la Liga de 10 y la Rapid de la semana', '#/publicaciones': 'Campeones, rangos nuevos y anuncios',
-  '#/tarjetas': 'Las tarjetas de cada rapero', '#/ligas': 'Las ligas de los servidores, con su tabla',
+  '#/plazas': 'Las plazas y ligas a 150 km de ti', '#/tarjetas': 'Las tarjetas de cada rapero', '#/ligas': 'Las ligas de los servidores, con su tabla',
   '#/crews': 'Arma tu crew o súmate a una, con su tier',
   '#/salon': 'Los campeones, los récords y lo más difícil de la Liga',
   '#/pase': 'Premios por participar en la temporada',

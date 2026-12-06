@@ -752,6 +752,8 @@ const PAGINAS = {
   socios: ['Socios', 'Los servidores de rap online que suman al ranking mundial.'],
   guia: ['Guía', 'Puntos, rangos, tarjetas y TAGs, explicados en una página.'],
   salon: ['Salón de la fama', 'Los MES AWARDS, las promos y los que hicieron historia.'],
+  // 🗺️ Plazas cerca de ti (05/12/2026): en el menú desde ese día
+  plazas: ['Plazas cerca de ti', 'Las plazas, ligas y colectivos de freestyle a menos de 150 km de ti, con sus próximas fechas.'],
   // y las que no están en el menú pero se comparten (Dlx, 19/10/2026: «¿estás seguro que ésos son todos?»)
   cuenta: ['Tu cuenta', 'Entra con Discord: tus tarjetas, tu Pase, tus Puntos y tus avisos, en un lugar.'],
   cambios: ['Lo nuevo', 'Cada cambio de la página y del bot, con su versión y su hora.'],

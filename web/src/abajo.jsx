@@ -999,7 +999,7 @@ export function Tabbar({ liga, dc, pagina = '' }) {
 // nombre y para qué sirve. Arriba de la imagen, lo del momento: lo nuevo y lo que se juega, en magenta. Ranking y Pase sólo
 // donde no hay barra (de 900 px para arriba, `.en-barra`). El panel es oscuro en los dos temas, como la campana y tu menú
 const TEJAS = [
-  ['La temporada', [['#/videos', 'Videos'], ['#/publicaciones', 'Publicaciones'], ['#/eventos', 'Eventos'], ['#/competencias', 'Competencias'], ['#/ligas', 'Ligas'],
+  ['La temporada', [['#/videos', 'Videos'], ['#/publicaciones', 'Publicaciones'], ['#/eventos', 'Eventos'], ['#/competencias', 'Competencias'], ['#/ligas', 'Ligas'], ['#/plazas', 'Plazas'],
     ['#/ranking', 'Ranking', 1], ['#/pase', 'Pase rapero', 1]]],
   ['Comunidad', [['#/crews', 'Crews'], ['#/tarjetas', 'Tarjetas'], ['#/salon', 'Salón de la fama'], ['#/socios', 'Socios']]],
   ['Lo tuyo', [['#/tienda', 'Tienda'], ['#/invitar', 'Invita y gana'], ['#/guia', 'Guía']]],

@@ -1,6 +1,6 @@
 // 🗺️ «PLAZAS CERCA DE TI» (Dlx, 04/12/2026: «agreguemos esta página a la website»). Las plazas, ligas y colectivos de
-// freestyle presencial de cada país, sobre UN MAPA, con sus próximas fechas. `#/plazas`, SÓLO con la vista previa
-// (`?prev=plazas`, queda `lg:prev-plazas`; `?noprev=plazas` la saca) y fuera del menú, hasta que Dlx la vea.
+// freestyle presencial de cada país, sobre UN MAPA, con sus próximas fechas. `#/plazas`: en el menú desde el 05/12/2026
+// (dentro de Eventos y como sección propia, arriba.jsx); antes, sólo con la vista previa `?prev=plazas`.
 //
 // 🎟️ EL DISEÑO ES LA «B · EL CARTEL» DE LA MAQUETA, con las ENTRADAS de la A (Dlx, 05/12/2026: «me gusta más la B pero
 // más originalidad pongámosle, y quizás que nos llevemos los tickets de eventos para la B, y ahí tú ve»). La página es
@@ -706,7 +706,6 @@ export function Plazas({ liga, dc }) {
                   : <button type="button" className="plc-geo-b" onClick={pedirUbicacion} disabled={gpsEstado === 'pide'}>{gpsEstado === 'pide' ? 'Buscando…' : 'Usar mi ubicación'}</button>}
               </div>
             ) : null}
-            <p className="plc-prev">Vista previa: todavía no está en el menú. <a href="?noprev=plazas#/">Quitarla</a></p>
           </div>
           {R && total ? (
             <dl className="plc-cifras">
