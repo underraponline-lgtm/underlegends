@@ -671,3 +671,10 @@ img.glpv-lg{object-fit:contain;background:#F6F6F6;padding:6px}
 .gl-fi-acc{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .gl-fi-acc > .gl-seguir{margin:0}
 .gl-fi-acc > .gl-fi-perfil{display:inline-flex;align-items:center;background:var(--inv);color:var(--inv-tinta);border-color:var(--inv);box-shadow:4px 4px 0 #29B298}
+
+/* 🏆 lo que viene en lo pro (pro_fechas.jsx, 05/12/2026) */
+.gl-pro-l{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}
+.gl-pro-l li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center}
+.gl-pro-l img,.gl-pro-i{width:40px;height:40px;border-radius:4px;object-fit:cover;background:#2A2A30}
+.gl-pro-l b{display:block;font:900 14px/1.15 Archivo,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+.gl-pro-l span{display:block;font:700 13px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;opacity:.75}

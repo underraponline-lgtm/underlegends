@@ -24,6 +24,7 @@ import CSS from './css/global.css?inline';
 import { usarCss } from './css.js';
 import { bajarGlobal, bajarHistoria, globalListo, historiaLista, olvidarGlobal, slugComp } from './global_datos.js';
 import { NombreT } from './puesto.js';
+import { ProFechas } from './pro_fechas.jsx';
 
 usarCss('global', CSS);
 
@@ -645,6 +646,7 @@ function Rail({ X, liga, yo, abrir, setFiltro }) {
   const lugar = (g) => '#' + g.pos + ', ' + n1(g.p) + ' pts';
   return (
     <aside className="gl-rail">
+      <ProFechas />
       {sub.length ? (
         <section><div className="gl-sec-t"><h3>Los que más subieron</h3><small>Esta semana</small></div>
           {sub.map((g) => <Mini key={g.k} liga={liga} g={g} sub={'#' + g.pos} der={<Mov g={g} />} abrir={abrir} />)}

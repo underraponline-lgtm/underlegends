@@ -41,7 +41,7 @@ const AM = MAPA.cuadros.am, ES = MAPA.cuadros.es;
 const W = AM.proy.w, H = AM.proy.h;
 // el recuadro de España, sobre el Atlántico (al este de Nueva Escocia): dónde y a qué escala va dentro del de América
 const ES_X = 712, ES_Y = 16, ES_S = 0.9;
-const TIPO = { plaza: 'Plaza', liga: 'Liga', colectivo: 'Colectivo', torneo: 'Torneo', productora: 'Productora' };
+const TIPO = { plaza: 'Plaza', liga: 'Liga', colectivo: 'Colectivo', torneo: 'Torneo', productora: 'Productora', pro: 'Pro' };
 const PREMIUM = '#/pase/premium';
 const R2 = 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/';
 const CERCA = '@';                                   // la «selección» de la vista «Cerca de ti» (los países son dos letras)
@@ -844,6 +844,90 @@ export function Plazas({ liga, dc }) {
                 {cc ? null : <PasePlazas dc={dc} foco={foco} radio={radio} />}
               </section>
             </>
+          )}
+    </div>
+  );
+}
+
+// ── 🏆 EVENTOS PRO (Dlx, 05/12/2026: «las FMS no son plazas, son eventos oficiales o eventos pro… deberían tener su perfil
+// también y anuncios en la página»; dónde, «en los dos»: dentro de Eventos y en el Ranking Global). FMS, BDM Gold y DEM:
+// cada liga con su credencial (su perfil: logo, país, seguidores, Instagram y la próxima fecha) y lo que viene como
+// entradas. Los datos son los mismos de Plazas (`/api/plazas`: `pros` y `eventos_pro`, que el motor separa por `tipo: pro`).
+const CIRCUITOS = [['FMS', /^FMS\b/i, 'La Freestyle Master Series: las ligas oficiales de cada país'],
+  ['BDM Gold', /^(BDM|Batalla de Maestros)/i, 'La Batalla de Maestros: el circuito oficial de torneos'],
+  ['DEM', /^DEM\b/i, 'DEM Battles y sus ligas']];
+const circuitoDe = (p) => (CIRCUITOS.find(([, re]) => re.test(String(p.nombre || ''))) || ['Otros'])[0];
+
+export function EventosPro() {
+  const [R, setR] = useState(null);
+  const [error, setError] = useState(false);
+  const [gps] = useState(gpsGuardado);
+  useEffect(() => {
+    let vivo = true;
+    const q = gps ? '?lat=' + gps.lat + '&lng=' + gps.lng : '';
+    fetch('/api/plazas' + q, { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d) => { if (vivo) setR(d || {}); }).catch(() => { if (vivo) setError(true); });
+    return () => { vivo = false; };
+  }, [gps]);
+  const hoy = hoyET();
+  const pros = useMemo(() => (R && Array.isArray(R.pros) ? R.pros : []), [R]);
+  const porIg = useMemo(() => { const m = {}; for (const p of pros) m[p.ig] = p; return m; }, [pros]);
+  const nombre = (ig) => (porIg[ig] ? porIg[ig].nombre : '@' + ig);
+  const evs = useMemo(() => {
+    const it = (R && Array.isArray(R.eventos_pro) ? R.eventos_pro : []).filter((e) => e.fecha >= hoy && porIg[e.ig])
+      .map((e) => Object.assign({ p: porIg[e.ig] }, e))
+      .sort((a, b) => (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0));
+    const visto = {}, out = [];
+    for (const e of it) {
+      if (visto[e.ig]) { visto[e.ig].mas.push(e.fecha); continue; }
+      const x = Object.assign({ mas: [], cada: '' }, e);
+      visto[e.ig] = x;
+      out.push(x);
+    }
+    return out;
+  }, [R, hoy, porIg]);
+  const prox = {};
+  for (const e of evs) prox[e.ig] = e.fecha;
+  const grupos = CIRCUITOS.map(([n, , d]) => [n, d, pros.filter((p) => circuitoDe(p) === n)]).concat([['Otros', '', pros.filter((p) => circuitoDe(p) === 'Otros')]])
+    .filter((g) => g[2].length);
+  return (
+    <div className="plc plc-pro">
+      <div className="escena plc-esc">
+        <header className="plc-cab">
+          <div className="plc-cab-tx">
+            <h1 className="plc-h1"><span>Eventos</span> <span>pro</span></h1>
+            <p className="plc-sub">Las ligas y los torneos oficiales del freestyle en español (FMS, BDM Gold y DEM), con sus próximas fechas.
+              Salen de lo que publican en Instagram.</p>
+            <p className="plc-prev"><a href="#/plazas">¿Buscas dónde competir cerca? Plazas cerca de ti</a></p>
+          </div>
+          {pros.length ? (
+            <dl className="plc-cifras">
+              <div><dt>Ligas y torneos</dt><dd>{pros.length}</dd></div>
+              <div><dt>Países</dt><dd>{new Set(pros.map((p) => p.cc)).size}</dd></div>
+              <div><dt>Fechas que vienen</dt><dd>{evs.reduce((t, e) => t + 1 + e.mas.length, 0)}</dd></div>
+            </dl>
+          ) : null}
+        </header>
+        {evs.length ? (
+          <section className="plc-viene" aria-labelledby="pro-v">
+            <div className="plc-viene-cab"><h2 id="pro-v">Lo que viene en lo pro</h2></div>
+            <Entradas items={evs} hoy={hoy} cc="" nombre={nombre} sinFechas={false} sinTx="" />
+          </section>
+        ) : null}
+      </div>
+      {error ? <p className="sec plc-nada" role="status">No pude cargar los eventos pro. Prueba de nuevo en un rato.</p>
+        : !R ? <p className="sec plc-nada" role="status">Cargando los eventos pro…</p>
+          : !pros.length ? <p className="sec plc-nada">Todavía no hay ligas pro para mostrar.</p> : (
+            <section className="sec negra plc-cartel" aria-labelledby="pro-c">
+              {grupos.map(([n, d, L]) => (
+                <div key={n} className="plc-pro-g">
+                  <div className="sec-t"><h2 id={n === grupos[0][0] ? 'pro-c' : undefined}>{n}</h2><span className="plc-cuenta">{d}</span></div>
+                  <div className="plc-pro-fichas">
+                    {L.map((p) => <Ficha key={p.ig} p={p} prox={prox[p.ig]} ev={evs.find((e) => e.ig === p.ig)} hoy={hoy} />)}
+                  </div>
+                </div>
+              ))}
+            </section>
           )}
     </div>
   );

@@ -50,6 +50,10 @@ ok(R.plazas.every((p) => typeof p.km === 'number') && R.plazas[0].km < 10 && R.r
 ok(R.cupo.cl.join('/') === '2/4' && R.cupo.ar.join('/') === '0/1' && R.cupo.pe.join('/') === '0/1', 'por país: a 150 km de ti, de total', JSON.stringify(R.cupo));
 ok(R.eventos.map((e) => e.ig + e.fecha).join(',') === 'c12026-12-20,c42026-12-06,p12026-12-05', 'los eventos: todos, de hoy en adelante', JSON.stringify(R.eventos));
 ok(JSON.stringify(PZ.recortar(D, true, AHORA, STGO).plazas) === JSON.stringify(R.plazas), 'el Premium no cambia qué se ve');
+const RPRO = PZ.recortar(Object.assign({}, D, { pros: [pl('fms', 'cl', 'Santiago', -33.45, -70.67, { tipo: 'pro', seguidores: 9e5 })],
+  eventos_pro: [{ ig: 'fms', fecha: '2026-12-19', hora: '', lugar: '', link: '' }, { ig: 'fms', fecha: '2026-11-01', hora: '', lugar: '', link: '' }] }), false, AHORA, STGO);
+ok(RPRO.pros.length === 1 && RPRO.pros[0].km < 10 && RPRO.eventos_pro.length === 1 && !RPRO.plazas.some((p) => p.ig === 'fms'),
+  'lo pro viaja aparte, con su distancia y sus fechas de hoy en adelante, y nunca entre las plazas');
 const RL = PZ.recortar(D, false, AHORA, PZ.geoDe('', 'pe'));
 ok(RL.plazas[0].ig === 'p1' && RL.geo.origen === 'pais', 'sin ubicación pero con país (Perú): desde Lima');
 const RN = PZ.recortar(D, false, AHORA, null);

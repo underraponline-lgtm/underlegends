@@ -390,3 +390,8 @@
   .plc-en-talon .plc-sello{font-size:15px;padding:3px 6px 2px}
   .plc-bars button{grid-template-columns:22px minmax(0,1fr) 64px 54px;gap:8px;padding:0 6px}
 }
+
+/* 🏆 Eventos pro: las credenciales de cada liga, en grilla */
+.plc-pro-g+.plc-pro-g{margin-top:34px}
+.plc-pro-fichas{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.plc-pro .plc-ficha{align-content:start}

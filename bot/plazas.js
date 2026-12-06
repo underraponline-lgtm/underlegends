@@ -105,6 +105,11 @@ export function recortar(d, premium, ahora = Date.now(), geo = null) {
     bloqueadas: [], eventos: E };
   out.plazas = P.map((p) => (geo && Number.isFinite(Number(p.lat)) ? Object.assign({}, p, { km: km(geo.lat, geo.lng, Number(p.lat), Number(p.lng)) }) : p));
   if (geo) out.plazas.sort((a, b) => a.km - b.km || (a.ig < b.ig ? -1 : 1));
+  // 🏆 lo pro (FMS, BDM Gold, DEM: Dlx, 05/12/2026, «no son plazas»): aparte, con sus fechas, para la página «Eventos pro»
+  const conKm = (p) => (geo && Number.isFinite(Number(p.lat)) ? Object.assign({}, p, { km: km(geo.lat, geo.lng, Number(p.lat), Number(p.lng)) }) : p);
+  out.pros = (Array.isArray(d && d.pros) ? d.pros.filter((p) => p && p.ig && p.cc) : []).map(conKm)
+    .sort((a, b) => (Number(b.seguidores) || 0) - (Number(a.seguidores) || 0));
+  out.eventos_pro = (Array.isArray(d && d.eventos_pro) ? d.eventos_pro : []).filter((e) => e && e.ig && String(e.fecha || '') >= hoy);
   for (const p of out.plazas) {
     const c = out.cupo[p.cc] || (out.cupo[p.cc] = [0, 0]);
     c[1] += 1;
