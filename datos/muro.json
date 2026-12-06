@@ -873,6 +873,14 @@
 "temporada"
 ]
 },
+"rodas": {
+"rg": "E",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "thaniel": {
 "rg": "",
 "c": []
@@ -902,14 +910,6 @@
 "presagio": {
 "rg": "",
 "c": [
-"servidor",
-"temporada"
-]
-},
-"rodas": {
-"rg": "E",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -8637,8 +8637,8 @@
 "tipo": "resnoche",
 "t": "2026-12-06T08:00:00Z",
 "dia": "2026-12-05",
-"eventos": 7,
-"part": 68,
+"eventos": 8,
+"part": 76,
 "campeones": [
 {
 "ev": "ALIENS CUP",
@@ -8716,6 +8716,17 @@
 "makmah"
 ]
 ]
+},
+{
+"ev": "(sin titulo)",
+"sv": "SGR",
+"ll": 759,
+"quien": [
+[
+"Rodas",
+"rodas"
+]
+]
 }
 ],
 "suman": [
@@ -8758,7 +8769,15 @@
 "a": 338
 }
 ],
-"sorpresas": []
+"sorpresas": [
+{
+"n": "Rodas",
+"k": "rodas",
+"que": "primer",
+"ev": "(sin titulo)",
+"desde": 92
+}
+]
 }
 },
 "extra": {
@@ -8866,7 +8885,7 @@
 "sinlimites": 1,
 "majiztral": 0,
 "criszj": 0,
-"bloody": 3,
+"bloody": 0,
 "tuca": 0,
 "drexx": 0,
 "cronox": 0,
@@ -8938,7 +8957,7 @@
 "trelok": 2,
 "emizor": 0,
 "krish": 0,
-"rodas": 0,
+"rodas": 1,
 "fazer": 1,
 "vr": 0,
 "deuxs": 2,
@@ -9054,7 +9073,7 @@
 "mrkude": 0,
 "inku": 1,
 "joshu": 2,
-"volk": 1,
+"volk": 0,
 "kuni": 2,
 "xervoe": 0,
 "saiko": 0,

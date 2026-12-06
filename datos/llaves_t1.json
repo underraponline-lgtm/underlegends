@@ -76867,5 +76867,136 @@
    "min": 90,
    "v": 1
   }
+ },
+ "759": {
+  "dia": "2026-12-05",
+  "escala": "8-15",
+  "fecha": "05/12",
+  "links": [
+   "https://discord.com/channels/1343820906358771798/1344142490479104022/1578957064477212693"
+  ],
+  "n": 759,
+  "nombre": "(sin titulo)",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Rodas",
+       "Volk"
+      ],
+      "Rodas",
+      ""
+     ],
+     [
+      [
+       "Bishop",
+       "Demon 🇨🇱"
+      ],
+      "Bishop",
+      ""
+     ],
+     [
+      [
+       "Comosea 🇨🇱",
+       "Gosu Z"
+      ],
+      "Comosea 🇨🇱",
+      ""
+     ],
+     [
+      [
+       "Bau",
+       "Bloody"
+      ],
+      "Bau",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Rodas",
+       "Bishop"
+      ],
+      "Rodas",
+      ""
+     ],
+     [
+      [
+       "Bau",
+       "Comosea 🇨🇱"
+      ],
+      "Bau",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Rodas",
+       "Bau"
+      ],
+      "Rodas",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "SGR",
+  "tabla": [
+   [
+    "Rodas",
+    "Campeón",
+    7500
+   ],
+   [
+    "Bau",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Bishop",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Comosea 🇨🇱",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Bloody",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Demon 🇨🇱",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Gosu Z",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Volk",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 84,
+   "v": 1
+  }
  }
 }

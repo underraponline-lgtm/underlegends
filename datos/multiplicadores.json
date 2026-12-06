@@ -2014,19 +2014,19 @@
      "FFA": 10,
      "SR": 1,
      "ACAD": 1,
-     "FVS": 1,
+     "FVS": 4,
      "FRZ": 1
     },
     "gente": {
      "FFA": 69,
      "FRZ": 14,
      "FDS": 8,
-     "FVS": 20,
+     "FVS": 24,
      "ACAD": 16,
      "UFLUC": 12,
      "SR": 3
     },
-    "gana": "FFA"
+    "gana": "FVS"
    },
    "meta_va": {
     "ACAD": 16,
@@ -2041,7 +2041,7 @@
     "FFA": 69,
     "FFS": 0,
     "FRZ": 14,
-    "FVS": 20,
+    "FVS": 24,
     "LKR": 0,
     "SGR": 0,
     "SR": 3,

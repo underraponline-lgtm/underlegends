@@ -2148,6 +2148,15 @@
    ]
   }
  },
+ "bishop": {
+  "servidor": {
+   "🧱 FUNDADOR": [
+    "🧱 FUNDADOR",
+    "t1",
+    1796529927466
+   ]
+  }
+ },
  "blacklive": {
   "temporada": {
    "🧳 VIAJERO": [
@@ -2324,6 +2333,11 @@
     "👑 CAMPEÓN x5",
     "t1",
     1794673899934
+   ],
+   "💯 BICENTENARIO": [
+    "💯 BICENTENARIO",
+    "t1",
+    1796529927466
    ],
    "💯 CENTENARIO": [
     "💯 CENTENARIO",
@@ -17856,6 +17870,11 @@
     "t1",
     1792953978519
    ],
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1796529927466
+   ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
     "t1",
@@ -17865,6 +17884,11 @@
     "🔟 DOBLE DÍGITO",
     "t1",
     1793029252929
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796529927466
    ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",

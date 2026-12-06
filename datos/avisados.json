@@ -51437,7 +51437,7 @@
    "crakero": 11
   },
   "fecha": "13/11",
-  "firma": "c8554a09ae5f7d10",
+  "firma": "48523added203f37",
   "msg": "1572055186955046984",
   "nombre": "RAP SIN GROSERIAS 6",
   "num": 653,
@@ -71020,6 +71020,138 @@
    ],
    [
     "Blaax",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "759": {
+  "antes": {
+   "Bau": [
+    175,
+    320,
+    false
+   ],
+   "Bishop": [
+    167,
+    301,
+    false
+   ],
+   "Bloody": [
+    29,
+    32,
+    false
+   ],
+   "Gosu Z": [
+    189,
+    366,
+    false
+   ],
+   "Rodas": [
+    93,
+    119,
+    false
+   ],
+   "Volk": [
+    124,
+    174,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Rodas",
+    "Volk",
+    "Rodas"
+   ],
+   [
+    "Bishop",
+    "Demon 🇨🇱",
+    "Bishop"
+   ],
+   [
+    "Comosea 🇨🇱",
+    "Gosu Z",
+    "Comosea 🇨🇱"
+   ],
+   [
+    "Bau",
+    "Bloody",
+    "Bau"
+   ],
+   [
+    "Rodas",
+    "Bishop",
+    "Rodas"
+   ],
+   [
+    "Bau",
+    "Comosea 🇨🇱",
+    "Bau"
+   ],
+   [
+    "Rodas",
+    "Bau",
+    "Rodas"
+   ]
+  ],
+  "ev_antes": {
+   "Bau": 1,
+   "Bishop": 4,
+   "Bloody": 37,
+   "Gosu Z": 4,
+   "Rodas": 17,
+   "Volk": 8
+  },
+  "fecha": "05/12",
+  "nombre": "(sin titulo)",
+  "num": 759,
+  "participantes": 8,
+  "sello": {
+   "Rodas": "e61a1f5d5f4e:fc80e10c1b4e"
+  },
+  "sv": "SGR",
+  "t": "2026-12-06T03:55:26Z",
+  "tabla": [
+   [
+    "Rodas",
+    "Campeón",
+    7500
+   ],
+   [
+    "Bau",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Bishop",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Comosea 🇨🇱",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Volk",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Demon 🇨🇱",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Gosu Z",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Bloody",
     "Cuartos",
     2000
    ]

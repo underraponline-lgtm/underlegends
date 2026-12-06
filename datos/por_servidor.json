@@ -1900,6 +1900,19 @@
    }
   },
   "Bau": {
+   "SGR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 5000,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
+   },
    "SR": {
     "duelos": "1/2",
     "ev": 1,
@@ -2062,11 +2075,11 @@
    },
    "SGR": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 2500,
+    "pts": 6000,
     "racha": "0/0",
     "tg": {
      "fund": true
@@ -2151,12 +2164,12 @@
    },
    "SGR": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 1,
     "ovr": 46,
     "pod": 2,
-    "pts": 12500,
-    "racha": "2/2",
+    "pts": 14500,
+    "racha": "0/2",
     "tg": {
      "fin": 2,
      "fund": true
@@ -3331,6 +3344,20 @@
     "racha": "1/1"
    }
   },
+  "Comosea 🇨🇱": {
+   "SGR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3500,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "Corvo": {
    "ACAD": {
     "duelos": "2/4",
@@ -4045,6 +4072,20 @@
     "tg": {
      "bcasa": true,
      "fin": 1
+    }
+   }
+  },
+  "Demon 🇨🇱": {
+   "SGR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
     }
    }
   },
@@ -6543,12 +6584,12 @@
    },
    "SGR": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
-    "ovr": 43,
+    "ovr": 44,
     "pod": 0,
-    "pts": 7875,
-    "racha": "1/1",
+    "pts": 9875,
+    "racha": "0/1",
     "tg": {
      "fund": true
     }
@@ -15260,12 +15301,15 @@
    },
    "SGR": {
     "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 43,
-    "pod": 0,
-    "pts": 5250,
-    "racha": "1/1"
+    "ev": 2,
+    "oro": 1,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 12750,
+    "racha": "2/2",
+    "tg": {
+     "fin": 1
+    }
    },
    "SR": {
     "duelos": "",
@@ -18328,12 +18372,12 @@
    },
    "SGR": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
     "ovr": 44,
     "pod": 1,
-    "pts": 3750,
-    "racha": "1/1",
+    "pts": 5750,
+    "racha": "0/1",
     "tg": {
      "fin": 1,
      "fund": true
