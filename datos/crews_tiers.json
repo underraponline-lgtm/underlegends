@@ -1217,23 +1217,14 @@
    0,
    0
   ],
-  "yunque": [
+  "yunquelaataraxia": [
    0,
    0,
    0,
    0,
    5625,
    0,
-   0
-  ],
-  "yunquelaataraxia": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   2812
+   4219
   ],
   "zanti": [
    0,
@@ -1733,8 +1724,7 @@
   "xervoe": 3300,
   "xplicit": 7500,
   "yinn": 13781,
-  "yunque": 5625,
-  "yunquelaataraxia": 2812,
+  "yunquelaataraxia": 9844,
   "zanti": 2812,
   "zignos": 2812
  },

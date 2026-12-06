@@ -2,7 +2,7 @@
  "_leeme": "El Writing Challenge de FFA: cada fecha, quién quedó dónde y de qué cuenta. Lo arma bot/writing.py en el ciclo (paso 2b0); las reglas y los números viven ahí. Sin las rimas: el repo es público. `res`: p puesto, n nombre como lo escribió el organizador, b banderas, pts, persona (vacío: sin resolver), did (para la Tienda), como (de dónde salió), rima/cuenta (el mensaje y la cuenta que lo publicó), x (tenía ❌). Una fecha por número: la más nueva gana.",
  "canal": "1551050637280673792",
  "sv": "FFA",
- "t": "2026-12-06T16:58:18Z",
+ "t": "2026-12-06T22:44:46Z",
  "fechas": {
   "1": {
    "fecha": "1 REPRISE",
@@ -369,7 +369,7 @@
      "pts": 5,
      "rima": "1561104310773878883",
      "cuenta": "885365894606381068",
-     "cn": true,
+     "cn": false,
      "persona": "Motera",
      "como": "nombre+cuenta",
      "did": "885365894606381068"

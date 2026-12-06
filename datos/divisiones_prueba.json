@@ -127,7 +127,7 @@
       ],
       [
        5,
-       "YUNQUE 🇻🇪"
+       "Yunque la Ataraxia"
       ]
      ]
     ],
@@ -4236,7 +4236,7 @@
      ]
     ],
     [
-     "YUNQUE 🇻🇪",
+     "Yunque la Ataraxia",
      0,
      1,
      5,
@@ -4721,14 +4721,6 @@
     ],
     [
      "WAYO",
-     0,
-     0,
-     5,
-     0,
-     []
-    ],
-    [
-     "Yunque la Ataraxia",
      0,
      0,
      5,
@@ -5293,10 +5285,8 @@
    743,
    746
   ],
-  "YUNQUE 🇻🇪": [
-   748
-  ],
   "Yunque la Ataraxia": [
+   748,
    762
   ],
   "Zanti": [
@@ -5996,11 +5986,11 @@
   "Xplicit": 948,
   "Xubaru": 1050,
   "Xxxx": 986,
-  "YUNQUE 🇻🇪": 993,
   "Yeyox": 1081,
   "Yio": 1000,
   "Yor": 977,
   "Yukan": 1009,
+  "Yunque la Ataraxia": 993,
   "ZAFK": 974,
   "ZASKO 🇪🇸": 976,
   "ZBK": 988,
@@ -7964,23 +7954,14 @@
    0,
    0
   ],
-  "YUNQUE 🇻🇪": [
+  "Yunque la Ataraxia": [
    0,
    0,
    0,
    0,
    5625,
    0,
-   0
-  ],
-  "Yunque la Ataraxia": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   2812
+   4219
   ],
   "Zanti": [
    0,
@@ -8201,8 +8182,7 @@
   "Volk": 2000,
   "Xervoe": 3300,
   "Xplicit": 7500,
-  "YUNQUE 🇻🇪": 5625,
-  "Yunque la Ataraxia": 2812,
+  "Yunque la Ataraxia": 9844,
   "Zanti": 2812,
   "Zignos": 2812,
   "bruno🇦🇷": 4219,

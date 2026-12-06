@@ -4426,19 +4426,6 @@
    "vence": "2026-10-26T22:24:26+00:00",
    "vencido": true
   },
-  "YUNQUE": {
-   "avisado": "2026-12-04",
-   "chat": "2026-12-04",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-04T20:57:59+00:00",
-   "did": "",
-   "evento": "DESGRACIAS EN TOKYO VOL 36 PANDILLAS",
-   "n": 748,
-   "sv": "FFA",
-   "vence": "2026-12-11T20:57:59+00:00",
-   "vencido": false
-  },
   "Yahweh": {
    "avisado": "2026-11-11",
    "chat": "2026-11-12",
@@ -4480,15 +4467,16 @@
   },
   "Yunque la Ataraxia": {
    "avisado": "2026-12-06",
+   "avisado_cumplido": "2026-12-06",
    "chat": "2026-12-06",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-06T20:19:24+00:00",
+   "con": 762,
+   "cumplido": "2026-12-06T20:19:24+00:00",
+   "debut": "2026-12-04T20:57:59+00:00",
    "did": "1422286945593200713",
-   "evento": "HEINEKEN FREE",
-   "n": 762,
+   "evento": "DESGRACIAS EN TOKYO VOL 36 PANDILLAS",
+   "n": 748,
    "sv": "FFA",
-   "vence": "2026-12-13T20:19:24+00:00",
+   "vence": "2026-12-11T20:57:59+00:00",
    "vencido": false
   },
   "ZACK": {

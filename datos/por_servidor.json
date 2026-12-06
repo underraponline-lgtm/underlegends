@@ -18805,20 +18805,6 @@
     }
    }
   },
-  "YUNQUE 🇻🇪": {
-   "FFA": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 43,
-    "pod": 0,
-    "pts": 5625,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
   "Yahweh": {
    "FFA": {
     "duelos": "",
@@ -18930,11 +18916,11 @@
   "Yunque la Ataraxia": {
    "FFA": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 44,
     "pod": 0,
-    "pts": 2812,
+    "pts": 9844,
     "racha": "0/0",
     "tg": {
      "nuevo": true
