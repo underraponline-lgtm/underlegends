@@ -1686,11 +1686,12 @@
    "vencido": false
   },
   "Gamma": {
+   "avisado": "2026-12-06",
    "chat": "2026-12-06",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-06T20:19:24+00:00",
-   "did": "",
+   "did": "1346339170288795661",
    "evento": "HEINEKEN FREE",
    "n": 762,
    "sv": "FFA",
@@ -4478,11 +4479,12 @@
    "vencido": true
   },
   "Yunque la Ataraxia": {
+   "avisado": "2026-12-06",
    "chat": "2026-12-06",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-06T20:19:24+00:00",
-   "did": "",
+   "did": "1422286945593200713",
    "evento": "HEINEKEN FREE",
    "n": 762,
    "sv": "FFA",
@@ -4737,6 +4739,7 @@
    "vencido": true
   },
   "bruno": {
+   "avisado": "2026-12-06",
    "chat": "2026-12-06",
    "con": null,
    "cumplido": "",

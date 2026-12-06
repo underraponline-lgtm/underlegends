@@ -2,13 +2,13 @@
  "_leeme": "Las publicaciones del bot en los foros de DRA (servidores-rap, crews y ligas): de cada una, su hilo, su mensaje, su firma y su imagen en R2. Las escribe bot/foros_dra.py --aplicar (paso 2c2f del ciclo) y con esto EDITA en vez de publicar otra. `info_h`: la huella de paneles/foros/info.json (lo que leen los botones). Vacío hasta que Dlx apruebe la vista previa.",
  "crews": {
   "Desierto de Atacama": {
-   "firma": "8dd62a9d34e4fcf7",
+   "firma": "5483a8c6e47a099e",
    "hilo": "1576364869786279948",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/desiertodeatacama-93ec96a421.png",
    "img_h": "93ec96a421",
    "mas": [],
    "msg": "1576364869786279948",
-   "t": "2026-12-06T16:37:56Z",
+   "t": "2026-12-06T22:39:07Z",
    "tags": [
     "1576364129797546093"
    ],
@@ -80,13 +80,13 @@
    "titulo": "[MTR] METRICOS"
   },
   "Rap tico": {
-   "firma": "26686e3a1eb994c3",
+   "firma": "36ca7fbce5b23554",
    "hilo": "1576364950174044361",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/raptico-6d80ce8eff.png",
    "img_h": "6d80ce8eff",
    "mas": [],
    "msg": "1576364950174044361",
-   "t": "2026-12-06T03:36:01Z",
+   "t": "2026-12-06T22:39:09Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -118,6 +118,19 @@
    ],
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
+  "Zeta": {
+   "firma": "eafaae9203f48317",
+   "hilo": "1579265987377897493",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-3884c6331f.png",
+   "img_h": "3884c6331f",
+   "mas": [],
+   "msg": "1579265987377897493",
+   "t": "2026-12-06T22:39:13Z",
+   "tags": [
+    "1576364129797546091"
+   ],
+   "titulo": "[ZZZ] Zeta"
+  },
   "_fijo": {
    "firma": "e5c3d951e412d95a",
    "hilo": "1576364746096119930",
@@ -130,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "f8b7b70deb57c45b",
+ "info_h": "30d2204b5cc7d456",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -446,13 +459,13 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "00ecfe0f85f06e99",
+   "firma": "8ff25d779f1a3fdc",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-3a17d9ac93.png",
    "img_h": "3a17d9ac93",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-12-06T16:38:01Z",
+   "t": "2026-12-06T22:39:15Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -592,5 +605,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-06T21:33:35Z"
+ "t": "2026-12-06T22:39:17Z"
 }
