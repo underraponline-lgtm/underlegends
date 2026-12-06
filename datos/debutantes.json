@@ -601,6 +601,7 @@
    "vencido": true
   },
   "Benja mvp": {
+   "avisado": "2026-12-06",
    "chat": "2026-12-05",
    "con": null,
    "cumplido": "",
@@ -640,6 +641,7 @@
    "vencido": false
   },
   "Blaax": {
+   "avisado": "2026-12-06",
    "chat": "2026-12-05",
    "con": null,
    "cumplido": "",
@@ -884,6 +886,7 @@
    "vencido": true
   },
   "Comosea": {
+   "avisado": "2026-12-06",
    "chat": "2026-12-05",
    "con": null,
    "cumplido": "",
@@ -1089,6 +1092,7 @@
    "vencido": true
   },
   "Demon": {
+   "avisado": "2026-12-06",
    "chat": "2026-12-05",
    "con": null,
    "cumplido": "",
@@ -1357,6 +1361,7 @@
    "vencido": true
   },
   "Elias": {
+   "avisado": "2026-12-06",
    "chat": "2026-12-06",
    "con": null,
    "cumplido": "",
@@ -2454,18 +2459,6 @@
    "n": 731,
    "sv": "CH",
    "vence": "2026-12-06T23:23:44+00:00",
-   "vencido": false
-  },
-  "Kurai": {
-   "chat": "2026-12-06",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-05T22:37:38+00:00",
-   "did": "",
-   "evento": "HEINEKEN FREE",
-   "n": 761,
-   "sv": "FFA",
-   "vence": "2026-12-12T22:37:38+00:00",
    "vencido": false
   },
   "Kusoh": {
@@ -5213,11 +5206,12 @@
    "vencido": true
   },
   "tadeo": {
+   "avisado": "2026-12-06",
    "chat": "2026-12-06",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-05T22:37:38+00:00",
-   "did": "",
+   "did": "717528015696822292",
    "evento": "HEINEKEN FREE",
    "n": 761,
    "sv": "FFA",
@@ -5438,6 +5432,7 @@
    "vencido": false
   },
   "•••CUARTOS•••": {
+   "avisado": "2026-12-06",
    "chat": "2026-12-05",
    "con": null,
    "cumplido": "",

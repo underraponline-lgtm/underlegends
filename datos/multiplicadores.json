@@ -1964,13 +1964,13 @@
    },
    "organizadores": [
     [
-     "LEWITO",
-     25,
-     1
+     "nachonc",
+     44,
+     2
     ],
     [
-     "nachonc",
-     21,
+     "LEWITO",
+     25,
      1
     ],
     [
@@ -2011,7 +2011,7 @@
    ],
    "semillero": {
     "nuevos": {
-     "FFA": 10,
+     "FFA": 13,
      "SR": 1,
      "FVS": 4,
      "SGR": 2,
@@ -2019,7 +2019,7 @@
      "FRZ": 1
     },
     "gente": {
-     "FFA": 69,
+     "FFA": 78,
      "FRZ": 13,
      "FDS": 8,
      "FVS": 24,
@@ -2028,7 +2028,7 @@
      "SR": 3,
      "SGR": 8
     },
-    "gana": "FVS"
+    "gana": "FFA"
    },
    "meta_va": {
     "ACAD": 16,
@@ -2040,7 +2040,7 @@
     "DRA": 0,
     "DW": 0,
     "FDS": 8,
-    "FFA": 69,
+    "FFA": 78,
     "FFS": 0,
     "FRZ": 13,
     "FVS": 24,

@@ -6871,12 +6871,12 @@
   },
   "Hades": {
    "FFA": {
-    "duelos": "",
-    "ev": 1,
+    "duelos": "0/1",
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 3750,
+    "pts": 6562,
     "racha": "0/0"
    },
    "URBF": {
@@ -8985,20 +8985,6 @@
     "pod": 0,
     "pts": 7250,
     "racha": "0/1"
-   }
-  },
-  "Kurai 🇨🇴": {
-   "FFA": {
-    "duelos": "0/1",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 2812,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
    }
   },
   "Kusoh": {
@@ -15991,6 +15977,7 @@
     "pts": 30938,
     "racha": "2/2",
     "tg": {
+     "dv": true,
      "fin": 2,
      "nuevo": true
     }
@@ -20652,7 +20639,7 @@
     "racha": "0/0"
    }
   },
-  "tadeo🇮🇶": {
+  "tadeo": {
    "FFA": {
     "duelos": "1/2",
     "ev": 1,
