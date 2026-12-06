@@ -185,6 +185,10 @@
    "min": 2,
    "v": 1
   },
+  "- RED BULL CHILE -|FRZ|05/12": {
+   "min": 25,
+   "v": 1
+  },
   "- RED BULL NACIONAL PERÚ 2026 -|FDS|04/10": {
    "min": 70007,
    "org": "juega",
@@ -658,7 +662,7 @@
    "v": 1
   },
   "HEINEKEN FREE|FFA|05/12": {
-   "min": 44,
+   "min": 72,
    "v": 1
   },
   "HOOD BATTELS|UFLUC|14/11": {
@@ -1170,6 +1174,9 @@
   },
   "SNAKE INSIGNIA 8 8|SR|13/11": {
    "min": 118,
+   "v": 1
+  },
+  "SNAKE INSIGNIA|SR|05/12": {
    "v": 1
   },
   "SORTEO Y FIXTURE OFICIAL 19 CUP VOL. 1|DDF|10/10": {

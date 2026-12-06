@@ -22,13 +22,14 @@
   "a-Va_BBxx_M",
   "b1SKfOpPXrc",
   "dzFM6J5I1Vo",
-  "eMNugdu5dRk",
   "eP5utLNmkes",
   "f4LkG1wSGns",
   "fmZaylJK29U",
   "jK2_aI1BQGk",
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
+  "ymvQjtU1t3E",
+  "eMNugdu5dRk",
   "3UuGupgQ20s",
   "MKCXxPJMQfg",
   "rT41YtUiOJ4",
@@ -2335,6 +2336,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "ymvQjtU1t3E",
+    "Cronox vs Keider · Cuartos · ALIENS CUP #shorts"
+   ],
    [
     "f4LkG1wSGns",
     "LORDVIRUS vs Xervoe vs Geoka · Cuartos · CUARTOS #shorts"
@@ -4658,7 +4663,7 @@
   ],
   "Y7S-YKqzDls": [
    "2026-12-03T09:00:26Z",
-   27
+   30
   ],
   "YJpVAmGAu3w": [
    "2026-12-02T17:58:47Z",
@@ -4774,7 +4779,7 @@
   ],
   "eP5utLNmkes": [
    "2026-12-05T07:53:08Z",
-   24
+   26
   ],
   "exFg6itwxEI": [
    "2026-11-27T20:00:26Z",
@@ -4947,6 +4952,10 @@
   "ydemTAvqpCk": [
    "2026-05-18T23:00:06Z",
    96
+  ],
+  "ymvQjtU1t3E": [
+   "2026-12-05T23:54:05Z",
+   0
   ]
  },
  "por": {
@@ -5109,6 +5118,9 @@
   ],
   "Cinexfilo": [
    "akDQAeENySQ"
+  ],
+  "Cronox": [
+   "ymvQjtU1t3E"
   ],
   "Céim": [
    "LZntrBdOs1U",
@@ -10059,6 +10071,13 @@
     "Olaf"
    ]
   ],
+  "ymvQjtU1t3E": [
+   "Cronox vs Keider · Cuartos · ALIENS CUP #shorts",
+   "DRA",
+   [
+    "Cronox"
+   ]
+  ],
   "ytdl7hx5fE0": [
    "OLAF vs CEIM I FMS WORLD SERIES 2026 Jornada 1 I #FreestyleZone",
    "FRZ",
@@ -10121,5 +10140,5 @@
    ]
   ]
  },
- "visto": "2026-12-05T23:30:23+00:00"
+ "visto": "2026-12-06T00:00:40+00:00"
 }

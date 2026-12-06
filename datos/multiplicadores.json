@@ -2010,16 +2010,17 @@
    "semillero": {
     "nuevos": {
      "FFA": 10,
+     "ACAD": 1,
      "FVS": 1,
-     "FRZ": 1,
-     "ACAD": 1
+     "FRZ": 1
     },
     "gente": {
      "FFA": 69,
      "FRZ": 9,
      "FDS": 8,
      "FVS": 20,
-     "ACAD": 16
+     "ACAD": 16,
+     "UFLUC": 6
     },
     "gana": "FFA"
    },
@@ -2040,7 +2041,7 @@
     "LKR": 0,
     "SGR": 0,
     "SR": 0,
-    "UFLUC": 0,
+    "UFLUC": 6,
     "URBF": 0,
     "WOF": 0
    }

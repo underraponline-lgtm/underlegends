@@ -13330,7 +13330,7 @@
    "a": "COLESITO",
    "b": "BAU",
    "ganador": "COLESITO",
-   "votos": "1–0"
+   "votos": "2–0"
   },
   "1578899093177106513": {
    "id": "1578899093177106513",
@@ -13354,6 +13354,17 @@
    "ganador": "DANCOLL 🇻🇪",
    "votos": "1–0"
   },
+  "1578901263679103146": {
+   "id": "1578901263679103146",
+   "sv": "ＳＮＡＫＥ 🐍 ＲＡＰ",
+   "g": "492346406976356374",
+   "canal": "863208026508623883",
+   "pub": 1796509795828,
+   "a": "JUANPA",
+   "b": "ROAD",
+   "ganador": "JUANPA",
+   "votos": "2–1"
+  },
   "1578901862458064979": {
    "id": "1578901862458064979",
    "sv": "#LaCrew ||🎤ACADEMIA DE RAP 🎤",
@@ -13374,7 +13385,7 @@
    "a": "AGUS",
    "b": "COLESITO",
    "ganador": "AGUS",
-   "votos": "2–0"
+   "votos": "2–1"
   },
   "1578908723043111076": {
    "id": "1578908723043111076",
@@ -13386,6 +13397,17 @@
    "b": "DANCOLL 🇻🇪",
    "ganador": "KOURIER 🇲🇽",
    "votos": "1–0"
+  },
+  "1578912100741284021": {
+   "id": "1578912100741284021",
+   "sv": "ＳＮＡＫＥ 🐍 ＲＡＰ",
+   "g": "492346406976356374",
+   "canal": "863208026508623883",
+   "pub": 1796512379585,
+   "a": "AGUS",
+   "b": "MCO",
+   "ganador": "AGUS",
+   "votos": "2–0"
   },
   "1578912927820288041": {
    "id": "1578912927820288041",
@@ -13407,6 +13429,39 @@
    "a": "CYK",
    "b": "SNOW",
    "ganador": "SNOW",
+   "votos": "1–0"
+  },
+  "1578915624615153825": {
+   "id": "1578915624615153825",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796513219742,
+   "a": "ARIAXER",
+   "b": "PICHULAMC",
+   "ganador": "PICHULAMC",
+   "votos": "1–0"
+  },
+  "1578917380539809877": {
+   "id": "1578917380539809877",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796513638387,
+   "a": "ZAFEYN",
+   "b": "KURAI",
+   "ganador": "ZAFEYN",
+   "votos": "1–0"
+  },
+  "1578918412615286939": {
+   "id": "1578918412615286939",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796513884453,
+   "a": "DARNBLES",
+   "b": "TADEO",
+   "ganador": "TADEO",
    "votos": "1–0"
   }
  },
@@ -15823,8 +15878,8 @@
    "g": "492346406976356374",
    "canal": "863208026508623883",
    "pub": 1796508738580,
-   "ed": 1796512379585,
-   "texto": "`[ CUARTOS ]`\n⌞BAU⌝ 🆚 ⌞COLESITO⌝\n⌞COLESITO⌝ 🆚 ⌞BAU⌝\n⌞MCO⌝ 🆚 ⌞FAZER⌝\n⌞JUANPA⌝ 🆚 ⌞ROAD⌝\n⌞AGUS⌝ 🆚 ⌞COLESITO⌝\n⌞JUANPA⌝ 🆚 ⌞MCO⌝\n⌞JUANPA⌝ 🆚 ⌞COLESITO⌝\n⌞solo yo entendi la del juanpa⌝ 🆚 ⌞todos⌝\n⌞AGUS⌝ 🆚 ⌞MCO⌝",
+   "ed": 1796513710921,
+   "texto": "`[ CUARTOS ]`\n⌞BAU⌝ 🆚 ⌞COLESITO⌝\n⌞COLESITO⌝ 🆚 ⌞BAU⌝\n⌞MCO⌝ 🆚 ⌞FAZER⌝\n⌞JUANPA⌝ 🆚 ⌞ROAD⌝\n⌞AGUS⌝ 🆚 ⌞COLESITO⌝\n⌞JUANPA⌝ 🆚 ⌞MCO⌝\n⌞JUANPA⌝ 🆚 ⌞COLESITO⌝\n⌞solo yo entendi la del juanpa⌝ 🆚 ⌞todos⌝\n⌞AGUS⌝ 🆚 ⌞MCO⌝\n`[ FINAL ]`",
    "batallas": [
     [
      "CUARTOS",
@@ -15912,8 +15967,8 @@
       "AGUS",
       "MCO"
      ],
-     null,
-     "última ronda y no dice campeón",
+     "AGUS",
+     "veredicto",
      []
     ]
    ]
@@ -15924,8 +15979,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1796510674255,
-   "ed": 1796513024994,
-   "texto": "`[ CLASIFICATORIAS ]`\n⌞KEIDER⌝ 🆚 ⌞PICHULA MC⌝ 🆚 ⌞MITO⌝ 🆚 ⌞SNOW⌝ 🆚 ⌞MARCOS⌝ 🆚 ⌞DARNBLES⌝\n⌞CYK⌝ 🆚 ⌞ADRIAGNER⌝ 🆚 ⌞MOLUSCO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞ARIAXER⌝\n`[ OCTAVOS ]`\n⌞MOLUSCO⌝ 🆚 ⌞MARCOS⌝\n⌞CYK⌝ 🆚 ⌞SNOW⌝",
+   "ed": 1796514526075,
+   "texto": "`[ CLASIFICATORIAS ]`\n⌞KEIDER⌝ 🆚 ⌞PICHULA MC⌝ 🆚 ⌞MITO⌝ 🆚 ⌞SNOW⌝ 🆚 ⌞MARCOS⌝ 🆚 ⌞DARNBLES⌝\n⌞CYK⌝ 🆚 ⌞ADRIAGNER⌝ 🆚 ⌞MOLUSCO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞ARIAXER⌝\n`[ OCTAVOS ]`\n⌞MOLUSCO⌝ 🆚 ⌞MARCOS⌝\n⌞CYK⌝ 🆚 ⌞SNOW⌝\n⌞ARIAXER⌝ 🆚 ⌞PICHULAMC⌝\n⌞ZAFEYN⌝ 🆚 ⌞KURAI⌝\n⌞DARNBLES⌝ 🆚 ⌞TADEO⌝\n⌞PARIA⌝ 🆚 ⌞ZA⌝ 🆚 ⌞KIBAK⌝",
    "batallas": [
     [
      "CLASIFICATORIAS",
@@ -15938,10 +15993,12 @@
       "DARNBLES"
      ],
      null,
-     "pasan 2, no hay un ganador",
+     "pasan 4, no hay un ganador",
      [
+      "PICHULA MC",
       "SNOW",
-      "MARCOS"
+      "MARCOS",
+      "DARNBLES"
      ]
     ],
     [
@@ -15954,10 +16011,11 @@
       "ARIAXER"
      ],
      null,
-     "pasan 2, no hay un ganador",
+     "pasan 3, no hay un ganador",
      [
       "CYK",
-      "MOLUSCO"
+      "MOLUSCO",
+      "ARIAXER"
      ]
     ],
     [
@@ -15978,6 +16036,47 @@
      ],
      "SNOW",
      "veredicto",
+     []
+    ],
+    [
+     "OCTAVOS",
+     [
+      "ARIAXER",
+      "PICHULAMC"
+     ],
+     "PICHULAMC",
+     "veredicto",
+     []
+    ],
+    [
+     "OCTAVOS",
+     [
+      "ZAFEYN",
+      "KURAI"
+     ],
+     "ZAFEYN",
+     "veredicto",
+     []
+    ],
+    [
+     "OCTAVOS",
+     [
+      "DARNBLES",
+      "TADEO"
+     ],
+     "TADEO",
+     "veredicto",
+     []
+    ],
+    [
+     "OCTAVOS",
+     [
+      "PARIA",
+      "ZA",
+      "KIBAK"
+     ],
+     null,
+     "última ronda y no dice campeón",
      []
     ]
    ]

@@ -71573,7 +71573,7 @@
        "LitKunai"
       ],
       "Erian, Bloody",
-      "triple (3 bandas, pasan 2); también pasa: Bloody 🇨🇴; Revivido: erian 🇬🇬"
+      "triple (3 bandas, pasan 2); también pasa: Bloody 🇨🇴; Revivido: erian 🇫🇯"
      ],
      [
       [
@@ -76364,6 +76364,82 @@
   ],
   "ver": {
    "min": 89,
+   "v": 1
+  }
+ },
+ "755": {
+  "dia": "2026-12-05",
+  "escala": "8-15",
+  "fecha": "05/12",
+  "links": [
+   "https://discord.com/channels/492346406976356374/863208023857823785/1578920019197300801"
+  ],
+  "n": 755,
+  "nombre": "SNAKE INSIGNIA",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Agus",
+       "ARON"
+      ],
+      "Agus",
+      "cuenta nueva, con su anuncio"
+     ],
+     [
+      [
+       "Juanpa",
+       "Juanpa"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "colesito",
+       "colesito"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Agus",
+       "MCO"
+      ],
+      "Agus",
+      "ganador según #veredictos · cuenta nueva, con su anuncio"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "SR",
+  "tabla": [
+   [
+    "Agus",
+    "Campeón",
+    7500
+   ],
+   [
+    "MCO",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "ARON",
+    "Semifinal",
+    3500
+   ]
+  ],
+  "ver": {
    "v": 1
   }
  }

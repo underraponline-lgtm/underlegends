@@ -215,6 +215,18 @@
    "vence": "2026-11-03T03:32:41+00:00",
    "vencido": true
   },
+  "ARON": {
+   "chat": "2026-12-05",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-05T23:44:27+00:00",
+   "did": "",
+   "evento": "SNAKE INSIGNIA",
+   "n": 755,
+   "sv": "SR",
+   "vence": "2026-12-12T23:44:27+00:00",
+   "vencido": false
+  },
   "ASUKA": {
    "con": null,
    "cumplido": "",

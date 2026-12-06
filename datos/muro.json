@@ -142,6 +142,15 @@
 "temporada"
 ]
 },
+"agus": {
+"rg": "S",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "provenza": {
 "rg": "C",
 "c": [
@@ -162,15 +171,6 @@
 },
 "nxuz": {
 "rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"agus": {
-"rg": "S",
 "c": [
 "competitivo",
 "pais",
@@ -2978,14 +2978,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-22T06:29:59Z",
-"quien": [
-"Teo"
-],
-"carta": "pais"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-22T06:29:59Z",
@@ -6494,6 +6486,17 @@
 "kourier"
 ],
 "racha": 5
+},
+{
+"tipo": "racha",
+"t": "2026-12-06T00:05:07Z",
+"quien": [
+"MCO"
+],
+"ks": [
+"mco"
+],
+"racha": 5
 }
 ],
 "noche_antes": {
@@ -8631,8 +8634,8 @@
 "tipo": "resnoche",
 "t": "2026-12-06T08:00:00Z",
 "dia": "2026-12-05",
-"eventos": 3,
-"part": 32,
+"eventos": 4,
+"part": 40,
 "campeones": [
 {
 "ev": "ALIENS CUP",
@@ -8666,25 +8669,36 @@
 "motera"
 ]
 ]
+},
+{
+"ev": "SNAKE INSIGNIA",
+"sv": "SR",
+"ll": 755,
+"quien": [
+[
+"Agus",
+"agus"
+]
+]
 }
 ],
 "suman": [
 {
+"n": "Agus",
+"k": "agus",
+"pts": 11000,
+"ev": 2
+},
+{
+"n": "MCO",
+"k": "mco",
+"pts": 11000,
+"ev": 2
+},
+{
 "n": "Kourier",
 "k": "kourier",
 "pts": 10000,
-"ev": 1
-},
-{
-"n": "DANCOLL",
-"k": "",
-"pts": 7500,
-"ev": 1
-},
-{
-"n": "Keider",
-"k": "keider",
-"pts": 7500,
 "ev": 1
 }
 ],
@@ -8792,9 +8806,9 @@
 "carlosss": 2,
 "liberia": 1,
 "colesito": 4,
-"agus": 0,
+"agus": 1,
 "mrstillballin": 5,
-"mco": 4,
+"mco": 5,
 "provenza": 1,
 "yinn": 2,
 "miniboy": 0,
