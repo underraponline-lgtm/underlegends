@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-06T18:07:56Z",
+ "cuando": "2026-12-06T18:14:31Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 579.8,
+ "dur_s": 199.3,
  "pasos": [
   {
    "n": "2f",
@@ -15,43 +15,43 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.2
+   "s": 1.0
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.5
+   "s": 0.6
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 19.6
+   "s": 15.0
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 23.1
+   "s": 42.1
   },
   {
    "n": "5",
-   "que": "tanda 1 de 1 · 3 persona(s)",
+   "que": "tanda 1 de 1 · 1 persona(s)",
    "ok": true,
-   "s": 410.5
+   "s": 16.0
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 64.6
+   "s": 56.5
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 59.3
+   "s": 66.6
   }
  ],
  "fallas": [],
@@ -63,25 +63,25 @@
  },
  "cuotas": {
   "kv": {
-   "write": 598,
-   "read": 23722
+   "write": 606,
+   "read": 24349
   },
   "objeto": {
-   "leidas": 2754574,
-   "escritas": 47230,
-   "pedidos": 22984
+   "leidas": 2769637,
+   "escritas": 47435,
+   "pedidos": 23151
   },
   "worker": {
-   "pedidos": 28499,
+   "pedidos": 28415,
    "errores": 0,
-   "sub": 34594,
+   "sub": 34502,
    "cortados": 0,
    "p50_ms": 0.89,
-   "p99_ms": 13.4,
+   "p99_ms": 13.46,
    "cpu": {
-    "total": 62679,
+    "total": 62508,
     "objeto_10": 2679,
-    "worker_10": 618
+    "worker_10": 616
    }
   },
   "r2": {
