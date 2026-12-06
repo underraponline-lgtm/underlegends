@@ -269,7 +269,7 @@
    "competitivo": "e91235af9f15:a8cac9f8e10a",
    "pais": "153111d07489:0692d60fefa4",
    "servidor": "0233a289172b:d5821bf6a6ae:26f01b",
-   "temporada": "12847466a8e9:fc80e10c1b4e"
+   "temporada": "11ea628fe711:fc80e10c1b4e"
   },
   "Catarsis": {
    "competitivo": "ea6937e68615:a8cac9f8e10a",
@@ -431,6 +431,9 @@
   },
   "Diablo": {
    "servidor": "a9e63879d519:d5821bf6a6ae:055f77"
+  },
+  "Diego9z": {
+   "servidor": "eff54f2b3f1c:d5821bf6a6ae:055f77"
   },
   "Dios": {
    "competitivo": "90f0c6647130:a8cac9f8e10a",
@@ -1434,7 +1437,7 @@
    "competitivo": "d43afd7855f7:a8cac9f8e10a",
    "pais": "7af0d2c697e9:0692d60fefa4",
    "servidor": "2bbdcda44f95:d5821bf6a6ae:35630e",
-   "temporada": "8b3fd7bc4365:fc80e10c1b4e"
+   "temporada": "5c01cfe917e1:fc80e10c1b4e"
   },
   "OKAM": {
    "competitivo": "555e3f16df6a:a8cac9f8e10a",
@@ -2299,5 +2302,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-06T16:51:14+00:00"
+ "cuando": "2026-12-06T18:05:52+00:00"
 }
