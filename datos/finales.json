@@ -2973,6 +2973,32 @@
   "sv": "FFA",
   "t_pregunta": "2026-12-06T02:24:45+00:00"
  },
+ "1578915818861891648": {
+  "autor": "563072268830244864",
+  "canal": "838595860275003402",
+  "canal_pregunta": "",
+  "cuando": "2026-12-05T23:27:46.054000+00:00",
+  "donde": "",
+  "evento": "- RED BULL CHILE -",
+  "fecha": "05/12",
+  "llave": "1578915818861891648",
+  "pregunta": "",
+  "preguntada": "2026-12-06 1:54 AM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "Itohimo 🇵🇪",
+     "flama🇦🇷"
+    ],
+    "ronda": "CUARTOS"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": true,
+  "staff_probado": true,
+  "sv": "FRZ",
+  "t_pregunta": ""
+ },
  "1578920019197300801": {
   "autor": "841849078957473832",
   "canal": "863208023857823785",
