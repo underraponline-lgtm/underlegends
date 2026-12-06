@@ -2006,6 +2006,12 @@
   [756, "05/12", "FRZ", "tercer lugar", "Dynoco", "Pcyka", "Dynoco", "Pcyka"],
   [756, "05/12", "FRZ", "final", "MCO", "Céim", "MCO", "Céim"],
   [755, "05/12", "SR", "semifinales", "Agus", "ARON", "Agus", "ARON"],
-  [755, "05/12", "SR", "final", "Agus", "MCO", "Agus", "MCO", "ganador según #veredictos"]
+  [755, "05/12", "SR", "final", "Agus", "MCO", "Agus", "MCO", "ganador según #veredictos"],
+  [758, "05/12", "FVS", "cuartos", "Saiko", "Benja mvp", "Saiko", "Benja mvp"],
+  [758, "05/12", "FVS", "cuartos", "Makmah", "Dios", "Makmah", "Dios"],
+  [758, "05/12", "FVS", "cuartos", "Thaniel", "Blaax", "Thaniel", "Blaax"],
+  [758, "05/12", "FVS", "semifinales", "Force", "Saiko", "Force", "Saiko"],
+  [758, "05/12", "FVS", "semifinales", "Makmah", "Thaniel", "Makmah", "Thaniel"],
+  [758, "05/12", "FVS", "final", "Makmah", "Force", "Makmah", "Force", "ganador según #veredictos"]
  ]
 }

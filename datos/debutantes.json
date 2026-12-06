@@ -600,6 +600,18 @@
    "vence": "2026-11-07T22:31:17+00:00",
    "vencido": true
   },
+  "Benja mvp": {
+   "chat": "2026-12-05",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T01:13:34+00:00",
+   "did": "",
+   "evento": "FVS DEM",
+   "n": 758,
+   "sv": "FVS",
+   "vence": "2026-12-13T01:13:34+00:00",
+   "vencido": false
+  },
   "Berrun": {
    "avisado": "2026-11-05",
    "chat": "2026-11-06",
@@ -625,6 +637,18 @@
    "n": 701,
    "sv": "SGR",
    "vence": "2026-10-27T23:33:44+00:00",
+   "vencido": false
+  },
+  "Blaax": {
+   "chat": "2026-12-05",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T01:13:34+00:00",
+   "did": "",
+   "evento": "FVS DEM",
+   "n": 758,
+   "sv": "FVS",
+   "vence": "2026-12-13T01:13:34+00:00",
    "vencido": false
   },
   "Blurryface": {
@@ -5351,6 +5375,18 @@
    "n": 728,
    "sv": "FFA",
    "vence": "2026-12-06T18:19:37+00:00",
+   "vencido": false
+  },
+  "•••CUARTOS•••": {
+   "chat": "2026-12-05",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T01:13:34+00:00",
+   "did": "",
+   "evento": "FVS DEM",
+   "n": 758,
+   "sv": "FVS",
+   "vence": "2026-12-13T01:13:34+00:00",
    "vencido": false
   },
   "🏳️‍⚧️ VEPG 🏳️‍⚧️": {

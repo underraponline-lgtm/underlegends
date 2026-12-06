@@ -11139,7 +11139,7 @@
     1793138568927
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x8",
+    "👑 CAMPEÓN x9",
     "t1",
     1793029252929
    ],
@@ -18043,6 +18043,11 @@
     "t1",
     1794848577430
    ],
+   "🔟 DOBLE DÍGITO": [
+    "🔟 DOBLE DÍGITO",
+    "t1",
+    1796528201185
+   ],
    "🛫 NÓMADA": [
     "🛫 NÓMADA",
     "t1",
@@ -20053,6 +20058,13 @@
   }
  },
  "thaniel": {
+  "pais": {
+   "EMBAJADOR": [
+    "EMBAJADOR",
+    "t1",
+    1796528201185
+   ]
+  },
   "servidor": {
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
@@ -20065,6 +20077,16 @@
     "🌍 TROTAMUNDOS",
     "t1",
     1796438152713
+   ],
+   "📋 SEMANA PERFECTA": [
+    "📋 SEMANA PERFECTA",
+    "t1",
+    1796528201185
+   ],
+   "🔟 DOBLE DÍGITO": [
+    "🔟 DOBLE DÍGITO",
+    "t1",
+    1796528201185
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",

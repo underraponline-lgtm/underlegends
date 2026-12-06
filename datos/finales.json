@@ -3006,6 +3006,32 @@
   "sv": "SR",
   "t_pregunta": "2026-12-06T00:55:07+00:00"
  },
+ "1578924518469279796": {
+  "autor": "1548906948307451906",
+  "canal": "1558611505040064607",
+  "canal_pregunta": "",
+  "cuando": "2026-12-06T00:02:20.202000+00:00",
+  "donde": "",
+  "evento": "(sin titulo)",
+  "fecha": "05/12",
+  "llave": "1578924518469279796",
+  "pregunta": "",
+  "preguntada": "2026-12-05 10:25 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "Monet 🇨🇳",
+     "Tokio 🇦🇷🇬🇩"
+    ],
+    "ronda": "FINAL"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": true,
+  "staff_probado": true,
+  "sv": "LKR",
+  "t_pregunta": ""
+ },
  "1578928382924685325": {
   "autor": "1555731451180482560",
   "canal": "1540440885471477832",
@@ -3026,7 +3052,15 @@
     "ronda": "CUARTOS"
    }
   ],
-  "respondidas": {},
+  "resp": {
+   "0": {
+    "por": "org",
+    "t": 1796525756119
+   }
+  },
+  "respondidas": {
+   "0": "Matito 🇧🇴"
+  },
   "sin_permiso": false,
   "staff_probado": false,
   "sv": "UFLUC",

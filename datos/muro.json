@@ -213,12 +213,12 @@
 "temporada"
 ]
 },
-"tam": {
-"rg": "B",
-"c": []
-},
 "nc": {
 "rg": "D",
+"c": []
+},
+"tam": {
+"rg": "B",
 "c": []
 },
 "okam": {
@@ -334,15 +334,6 @@
 "temporada"
 ]
 },
-"mats": {
-"rg": "A",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "dominick": {
 "rg": "D",
 "c": [
@@ -383,10 +374,11 @@
 "rg": "C",
 "c": []
 },
-"mathhias": {
-"rg": "C",
+"mats": {
+"rg": "A",
 "c": [
 "competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -396,6 +388,14 @@
 "c": [
 "competitivo",
 "pais",
+"servidor",
+"temporada"
+]
+},
+"mathhias": {
+"rg": "C",
+"c": [
+"competitivo",
 "servidor",
 "temporada"
 ]
@@ -590,10 +590,6 @@
 "temporada"
 ]
 },
-"neo": {
-"rg": "C",
-"c": []
-},
 "paria": {
 "rg": "D",
 "c": []
@@ -620,21 +616,9 @@
 "temporada"
 ]
 },
-"lvel": {
-"rg": "E",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"sosaatr": {
-"rg": "D",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
+"neo": {
+"rg": "C",
+"c": []
 },
 "lilnano": {
 "rg": "C",
@@ -687,6 +671,22 @@
 "c": [
 "competitivo",
 "pais",
+"servidor",
+"temporada"
+]
+},
+"lvel": {
+"rg": "E",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
+"sosaatr": {
+"rg": "D",
+"c": [
+"competitivo",
 "servidor",
 "temporada"
 ]
@@ -873,6 +873,19 @@
 "temporada"
 ]
 },
+"thaniel": {
+"rg": "",
+"c": []
+},
+"saiko": {
+"rg": "",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "jobaking": {
 "rg": "E",
 "c": [
@@ -948,10 +961,6 @@
 "rg": "",
 "c": []
 },
-"leyenda": {
-"rg": "",
-"c": []
-},
 "akuseru": {
 "rg": "E",
 "c": [
@@ -979,6 +988,10 @@
 "servidor",
 "temporada"
 ]
+},
+"leyenda": {
+"rg": "",
+"c": []
 },
 "abrahamh": {
 "rg": "",
@@ -1103,14 +1116,6 @@
 "servidor"
 ]
 },
-"juasmio": {
-"rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
-},
 "erik": {
 "rg": "",
 "c": [
@@ -1184,6 +1189,10 @@
 "rg": "",
 "c": []
 },
+"agustin51k": {
+"rg": "",
+"c": []
+},
 "deko": {
 "rg": "",
 "c": [
@@ -1199,10 +1208,6 @@
 "temporada"
 ]
 },
-"agustin51k": {
-"rg": "",
-"c": []
-},
 "tho": {
 "rg": "",
 "c": [
@@ -1211,9 +1216,13 @@
 "temporada"
 ]
 },
-"thaniel": {
+"juasmio": {
 "rg": "",
-"c": []
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
 },
 "rt": {
 "rg": "",
@@ -1233,13 +1242,6 @@
 "rg": "",
 "c": []
 },
-"kochi": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "oriuz": {
 "rg": "",
 "c": []
@@ -1247,14 +1249,6 @@
 "benji": {
 "rg": "",
 "c": []
-},
-"saiko": {
-"rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
 },
 "volk": {
 "rg": "",
@@ -1304,6 +1298,13 @@
 "19": {
 "rg": "",
 "c": []
+},
+"kochi": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
 },
 "mark98": {
 "rg": "",
@@ -2978,14 +2979,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-22T06:29:59Z",
-"quien": [
-"Leonart"
-],
-"carta": "pais"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-22T06:29:59Z",
@@ -6499,6 +6492,14 @@
 12,
 12
 ]
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-06T03:35:29Z",
+"quien": [
+"Saiko"
+],
+"carta": "competitivo"
 }
 ],
 "noche_antes": {
@@ -8636,8 +8637,8 @@
 "tipo": "resnoche",
 "t": "2026-12-06T08:00:00Z",
 "dia": "2026-12-05",
-"eventos": 6,
-"part": 59,
+"eventos": 7,
+"part": 68,
 "campeones": [
 {
 "ev": "ALIENS CUP",
@@ -8704,6 +8705,17 @@
 "last"
 ]
 ]
+},
+{
+"ev": "FVS DEM",
+"sv": "FVS",
+"ll": 758,
+"quien": [
+[
+"Makmah",
+"makmah"
+]
+]
 }
 ],
 "suman": [
@@ -8714,36 +8726,36 @@
 "ev": 3
 },
 {
+"n": "Makmah",
+"k": "makmah",
+"pts": 12750,
+"ev": 3
+},
+{
 "n": "Agus",
 "k": "agus",
 "pts": 11000,
 "ev": 2
-},
-{
-"n": "Kourier",
-"k": "kourier",
-"pts": 10000,
-"ev": 1
 }
 ],
 "suben": [
 {
+"n": "Force",
+"k": "",
+"de": 756,
+"a": 428
+},
+{
 "n": "DANCOLL",
 "k": "",
 "de": 598,
-"a": 369
+"a": 368
 },
 {
 "n": "Céim",
 "k": "",
 "de": 509,
 "a": 338
-},
-{
-"n": "Pcyka",
-"k": "",
-"de": 514,
-"a": 394
 }
 ],
 "sorpresas": []
@@ -8818,7 +8830,7 @@
 },
 "top10_t": {},
 "racha": {
-"makmah": 0,
+"makmah": 1,
 "oasis": 4,
 "pichulamc": 0,
 "erian": 1,
@@ -8909,7 +8921,7 @@
 "jult": 0,
 "jeixder": 0,
 "jobaking": 0,
-"dios": 1,
+"dios": 0,
 "presagio": 4,
 "benjixo": 0,
 "mcnadie": 0,
@@ -9051,7 +9063,7 @@
 "fin": 1,
 "compare": 0,
 "matmc": 0,
-"thaniel": 1,
+"thaniel": 0,
 "refran": 2
 },
 "sem": {

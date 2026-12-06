@@ -76626,11 +76626,11 @@
      ],
      [
       [
-       "MC Glock🇲🇽",
-       "Matito 🇧🇴"
+       "MAT MC",
+       "Mc Glock"
       ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
+      "MAT MC",
+      "ganador: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -76716,6 +76716,11 @@
     2000
    ],
    [
+    "Mc Glock",
+    "Cuartos",
+    2000
+   ],
+   [
     "Shadow",
     "Cuartos",
     2000
@@ -76723,6 +76728,143 @@
   ],
   "ver": {
    "min": 79,
+   "v": 1
+  }
+ },
+ "758": {
+  "dia": "2026-12-05",
+  "escala": "8-15",
+  "fecha": "05/12",
+  "links": [
+   "https://discord.com/channels/1283205153624952975/1337126410354950195/1578942446027546736"
+  ],
+  "n": 758,
+  "nombre": "FVS DEM",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Force",
+       "•••CUARTOS•••",
+       "AGUSTÍN51K"
+      ],
+      "Force",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Saiko",
+       "Benja mvp"
+      ],
+      "Saiko",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "Dios"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Thaniel",
+       "Blaax"
+      ],
+      "Thaniel",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Force",
+       "Saiko"
+      ],
+      "Force",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "Thaniel"
+      ],
+      "Makmah",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Makmah",
+       "Force"
+      ],
+      "Makmah",
+      "ganador según #veredictos"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FVS",
+  "tabla": [
+   [
+    "Makmah",
+    "Campeón",
+    7500
+   ],
+   [
+    "Force",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Saiko",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Thaniel",
+    "Semifinal",
+    3500
+   ],
+   [
+    "AGUSTÍN51K",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Benja mvp",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Blaax",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "•••CUARTOS•••",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 90,
    "v": 1
   }
  }
