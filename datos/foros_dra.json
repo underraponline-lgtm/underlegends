@@ -67,13 +67,13 @@
    "titulo": "[LN] Los norteños"
   },
   "METRICOS": {
-   "firma": "37ed4241304a124b",
+   "firma": "c513bb61adff83a9",
    "hilo": "1576364907388211304",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-e6a5a4ea75.png",
    "img_h": "e6a5a4ea75",
    "mas": [],
    "msg": "1576364907388211304",
-   "t": "2026-12-01T20:34:04Z",
+   "t": "2026-12-06T01:35:47Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -130,7 +130,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "afe1dcbe43baeada",
+ "info_h": "dad2cb93b47a1ed0",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -259,13 +259,13 @@
    "titulo": "[URB] FMH Tricolor"
   },
   "lkr-fms-argentina": {
-   "firma": "8871913aceb76959",
+   "firma": "d9032b040100ba96",
    "hilo": "1577822576695189576",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsargentina-27a1073b62.png",
-   "img_h": "27a1073b62",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsargentina-50bde29e07.png",
+   "img_h": "50bde29e07",
    "mas": [],
    "msg": "1577822576695189576",
-   "t": "2026-12-04T22:03:43Z",
+   "t": "2026-12-06T01:35:44Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
@@ -472,13 +472,13 @@
    "titulo": "[FFS] FFS League"
   },
   "FRZ": {
-   "firma": "d1469b51bfc0ab1b",
+   "firma": "2bda97d14be07bb9",
    "hilo": "1576365430279503936",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/frz-2e25df5cad.png",
    "img_h": "2e25df5cad",
    "mas": [],
    "msg": "1576365430279503936",
-   "t": "2026-12-03T05:03:01Z",
+   "t": "2026-12-06T01:35:52Z",
    "tags": [
     "1501024637276917831"
    ],
@@ -579,18 +579,18 @@
    "titulo": "[WOF] World Of Freestyle"
   },
   "_fijo": {
-   "firma": "40c15b05f169b06f",
+   "firma": "f60dea6420b0515b",
    "hilo": "1576365050703118548",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fijo-10672a8aa2.png",
    "img_h": "10672a8aa2",
    "mas": [],
    "msg": "1576365050703118548",
-   "t": "2026-12-06T00:34:48Z",
+   "t": "2026-12-06T01:35:49Z",
    "tags": [
     "1501625168030863500"
    ],
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-06T00:34:51Z"
+ "t": "2026-12-06T01:35:53Z"
 }

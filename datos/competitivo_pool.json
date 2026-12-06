@@ -1911,19 +1911,19 @@
   "tg_c": {
    "bestia": 2,
    "clasico": 2,
-   "dg": 10,
+   "dg": 11,
    "fg": 2,
-   "riv": 23,
-   "venc": 9
+   "riv": 24,
+   "venc": 10
   },
   "tg_p": {
    "paises": 10,
-   "paisesg": 7
+   "paisesg": 8
   },
   "nac": {
    "evn": 9,
    "evi": 18,
-   "com": 2,
+   "com": 3,
    "top": [
     2,
     "ve"
@@ -19598,18 +19598,18 @@
   "tg_c": {
    "bestia": 1,
    "clasico": 1,
-   "dg": 4,
-   "riv": 7,
-   "venc": 4
+   "dg": 3,
+   "riv": 6,
+   "venc": 3
   },
   "tg_p": {
    "paises": 4,
    "paisesg": 3
   },
   "nac": {
-   "evn": 4,
+   "evn": 3,
    "evi": 5,
-   "com": 2,
+   "com": 1,
    "top": [
     4,
     "mx"
