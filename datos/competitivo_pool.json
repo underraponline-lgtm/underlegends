@@ -2646,12 +2646,12 @@
   "tg_c": {
    "bestia": 2,
    "clasico": 4,
-   "dg": 33,
+   "dg": 35,
    "fg": 2,
    "fp": 5,
    "mata": 1,
-   "riv": 59,
-   "venc": 29,
+   "riv": 61,
+   "venc": 31,
    "vengo": 3
   },
   "tg_p": {
@@ -2661,7 +2661,7 @@
   "nac": {
    "evn": 23,
    "evi": 51,
-   "com": 8,
+   "com": 9,
    "top": [
     3,
     "cl"
@@ -12499,7 +12499,7 @@
    "venc": 3
   },
   "tg_p": {
-   "paises": 4,
+   "paises": 5,
    "paisesg": 3
   },
   "nac": {

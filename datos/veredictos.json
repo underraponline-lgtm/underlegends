@@ -13606,6 +13606,72 @@
    "b": "MITO LEONAR T",
    "ganador": "MITO LEONAR T",
    "votos": "1–0"
+  },
+  "1579247516128383008": {
+   "id": "1579247516128383008",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796592348845,
+   "a": "PARK JI SUNG TAM NEO",
+   "b": "LEONART DARNBLES MITO",
+   "ganador": "PARK JI SUNG TAM NEO",
+   "votos": "1–0"
+  },
+  "1579251438843068548": {
+   "id": "1579251438843068548",
+   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
+   "g": "1469009547971526659",
+   "canal": "1498009509036163173",
+   "pub": 1796593284093,
+   "a": "LEONAR-T 🇻🇪",
+   "b": "CARLOS 🇪🇨",
+   "ganador": "CARLOS 🇪🇨",
+   "votos": "1–0"
+  },
+  "1579251863822274772": {
+   "id": "1579251863822274772",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796593385416,
+   "a": "CRK LIL ÑAÑO KIBAK",
+   "b": "BRUNO ABYSSUS SNOW",
+   "ganador": "BRUNO ABYSSUS SNOW",
+   "votos": "1–0"
+  },
+  "1579253167764279362": {
+   "id": "1579253167764279362",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796593696300,
+   "a": "LIL ÑAÑO",
+   "b": "LEONAR",
+   "ganador": "LIL ÑAÑO",
+   "votos": "1–0"
+  },
+  "1579253487236161608": {
+   "id": "1579253487236161608",
+   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
+   "g": "1469009547971526659",
+   "canal": "1498009509036163173",
+   "pub": 1796593772468,
+   "a": "DOMINICK 🇵🇪",
+   "b": "CHOP 🇭🇳",
+   "ganador": "CHOP 🇭🇳",
+   "votos": "1–0"
+  },
+  "1579253517045071903": {
+   "id": "1579253517045071903",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796593779575,
+   "a": "BRUNO",
+   "b": "NEO",
+   "ganador": "NEO",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16088,8 +16154,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1796588626249,
-   "ed": 1796591988081,
-   "texto": "`[ OCTAVOS ]`\n⌞NEO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞ABYSSUS⌝\n⌞PRAISERIZAS⌝ 🆚 ⌞TAM⌝ 🆚 ⌞SNOW⌝\n⌞MITO⌝ 🆚 ⌞LEONAR T⌝ 🆚 ⌞DAVID⌝\n⌞GHV⌝ 🆚 ⌞BRUNO⌝ 🆚 ⌞ABYSSUS⌝\n⌞KIBAK⌝ 🆚 ⌞KUNI⌝ 🆚 ⌞YUNQUE⌝\n⌞ASSUAN⌝ 🆚 ⌞SNOW⌝ 🆚 ⌞GAMMA⌝\n`[ CUARTOS ]`\n⌞RIZAS TAM⌝ 🆚 ⌞PARK JI SUNG NEO⌝\n⌞DARNBLES NEXUS⌝ 🆚 ⌞MITO LEONAR T⌝\n⌞SNOW GAMMA⌝ 🆚 ⌞ABYSSUS BRUNO⌝",
+   "ed": 1796594007656,
+   "texto": "`[ OCTAVOS ]`\n⌞NEO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞ABYSSUS⌝\n⌞PRAISERIZAS⌝ 🆚 ⌞TAM⌝ 🆚 ⌞SNOW⌝\n⌞MITO⌝ 🆚 ⌞LEONAR T⌝ 🆚 ⌞DAVID⌝\n⌞GHV⌝ 🆚 ⌞BRUNO⌝ 🆚 ⌞ABYSSUS⌝\n⌞KIBAK⌝ 🆚 ⌞KUNI⌝ 🆚 ⌞YUNQUE⌝\n⌞ASSUAN⌝ 🆚 ⌞SNOW⌝ 🆚 ⌞GAMMA⌝\n`[ CUARTOS ]`\n⌞RIZAS TAM⌝ 🆚 ⌞PARK JI SUNG NEO⌝\n⌞DARNBLES NEXUS⌝ 🆚 ⌞MITO LEONAR T⌝\n⌞SNOW GAMMA⌝ 🆚 ⌞ABYSSUS BRUNO⌝\n`[ SEMIFINALES ]`\n⌞PARK JI SUNG TAM NEO⌝ 🆚 ⌞LEONART DARNBLES MITO⌝\n⌞CRK LIL ÑAÑO KIBAK⌝ 🆚 ⌞BRUNO ABYSSUS SNOW⌝\n`[ FINAL ]`\n⌞LIL ÑAÑO⌝ 🆚 ⌞LEONAR⌝\n⌞LIL ÑAÑO⌝ 🆚 ⌞LEONAR⌝\n⌞BRUNO⌝ 🆚 ⌞NEO⌝\n⌞SNOW⌝ 🆚 ⌞NEO⌝",
    "batallas": [
     [
      "OCTAVOS",
@@ -16109,8 +16175,8 @@
       "TAM",
       "SNOW"
      ],
-     null,
-     "no aparece nadie después",
+     "SNOW",
+     "ronda siguiente",
      []
     ],
     [
@@ -16182,6 +16248,66 @@
      [
       "SNOW GAMMA",
       "ABYSSUS BRUNO"
+     ],
+     null,
+     "no aparece nadie después",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "PARK JI SUNG TAM NEO",
+      "LEONART DARNBLES MITO"
+     ],
+     "PARK JI SUNG TAM NEO",
+     "veredicto",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "CRK LIL ÑAÑO KIBAK",
+      "BRUNO ABYSSUS SNOW"
+     ],
+     "BRUNO ABYSSUS SNOW",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "LIL ÑAÑO",
+      "LEONAR"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "LIL ÑAÑO",
+      "LEONAR"
+     ],
+     "LIL ÑAÑO",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "BRUNO",
+      "NEO"
+     ],
+     "NEO",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "SNOW",
+      "NEO"
      ],
      null,
      "última ronda y no dice campeón",
