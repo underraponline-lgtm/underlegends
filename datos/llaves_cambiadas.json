@@ -31,6 +31,37 @@
    "nombre": "MUSSITO",
    "pend": false,
    "sv": "FFA"
+  },
+  "756": {
+   "cambios": [
+    {
+     "bat": [],
+     "edit": "2026-12-06T01:00:46Z",
+     "gana": [
+      [
+       "Dynoco",
+       250
+      ]
+     ],
+     "huella": "2ccae9019c48",
+     "otro_mensaje": false,
+     "pierde": [
+      [
+       "Pcyka",
+       -2250
+      ]
+     ],
+     "pub": "2026-12-05T23:27:46Z",
+     "t": "2026-12-06T01:08:03Z"
+    }
+   ],
+   "fecha": "05/12",
+   "link": "https://discord.com/channels/838593179187544064/838595860275003402/1578915818861891648",
+   "msg": "1578941059814137959",
+   "msg_t": "2026-12-06T01:08:03Z",
+   "nombre": "- RED BULL CHILE -",
+   "pend": false,
+   "sv": "FRZ"
   }
  }
 }

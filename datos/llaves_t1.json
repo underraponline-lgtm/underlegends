@@ -42770,7 +42770,7 @@
        "OMEGAX"
       ],
       "Riolu",
-      "Walk-in 1: RIOLU🇪🇸"
+      "Walk-in 1: riolu🇪🇸"
      ],
      [
       [
@@ -71573,7 +71573,7 @@
        "LitKunai"
       ],
       "Erian, Bloody",
-      "triple (3 bandas, pasan 2); también pasa: Bloody 🇨🇴; Revivido: erian 🇫🇯"
+      "triple (3 bandas, pasan 2); también pasa: Bloody 🇨🇴; Revivido: erian 🇵🇸"
      ],
      [
       [
@@ -76470,7 +76470,7 @@
        "Mito"
       ],
       "Pcyka",
-      "Revivido: Pcyka 🇦🇷"
+      ""
      ],
      [
       [
@@ -76508,17 +76508,22 @@
       ],
       "MCO",
       "Walk-in 1: Dynoco 🇦🇷"
-     ],
-     [
-      [
-       "Flama",
-       "Pcyka"
-      ],
-      "Flama",
-      ""
      ]
     ],
     "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dynoco",
+       "Pcyka"
+      ],
+      "Dynoco",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
    },
    {
     "b": [
@@ -76542,14 +76547,19 @@
     7500
    ],
    [
-    "Pcyka",
-    "Semifinal",
-    5250
-   ],
-   [
     "Céim",
     "Subcampeón",
     5000
+   ],
+   [
+    "Pcyka",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Dynoco",
+    "Tercero",
+    2000
    ],
    [
     "Geoka",
@@ -76570,15 +76580,10 @@
     "Mito",
     "Cuartos",
     2000
-   ],
-   [
-    "Dynoco",
-    "Semifinal",
-    1750
    ]
   ],
   "ver": {
-   "min": 67,
+   "min": 93,
    "v": 1
   }
  }
