@@ -2013,9 +2013,10 @@
     "nuevos": {
      "FFA": 10,
      "SR": 1,
-     "ACAD": 1,
      "FVS": 4,
-     "FRZ": 1
+     "ACAD": 1,
+     "FRZ": 1,
+     "SGR": 2
     },
     "gente": {
      "FFA": 69,
@@ -2024,7 +2025,8 @@
      "FVS": 24,
      "ACAD": 16,
      "UFLUC": 12,
-     "SR": 3
+     "SR": 3,
+     "SGR": 8
     },
     "gana": "FVS"
    },
@@ -2043,7 +2045,7 @@
     "FRZ": 14,
     "FVS": 24,
     "LKR": 0,
-    "SGR": 0,
+    "SGR": 8,
     "SR": 3,
     "UFLUC": 12,
     "URBF": 0,
