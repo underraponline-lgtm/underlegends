@@ -261,6 +261,9 @@
 .plc-solas{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .plc-solas .plc-ciu{margin-right:4px;vertical-align:baseline}
 .plc-cinta-ciu{display:inline-block;padding:6px 12px 5px;font:700 13.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.plc-cinta-ciu.boton{appearance:none;border:0;border-radius:0;cursor:pointer;font:700 13.5px/1 "Barlow Condensed",sans-serif;-webkit-tap-highlight-color:transparent}
+.plc-cinta-ciu.boton:hover{background:#F6F6F6}
+.plc-cinta-ciu.boton:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
 .plc-cinta-ciu:nth-child(even){transform:rotate(-1.5deg)}
 .plc-cinta-ciu:nth-child(odd){transform:rotate(1deg)}
 

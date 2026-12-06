@@ -463,7 +463,7 @@ export function Plazas({ liga, dc }) {
     for (const p of todas) n[p.cc] = (n[p.cc] || 0) + 1;
     const cupo = (R && R.cupo) || {};
     return Object.keys(n).sort((a, b) => n[b] - n[a] || nomPais(a).localeCompare(nomPais(b), 'es'))
-      .map((cc) => ({ cc, n: n[cc], ve: R && R.premium ? n[cc] : (cupo[cc] || [n[cc]])[0] }));
+      .map((cc) => ({ cc, n: n[cc], ve: R && (R.premium || R.v >= 3) ? n[cc] : (cupo[cc] || [n[cc]])[0] }));
   }, [todas, R]);
   // 📍 lo de tu zona: a menos del radio y, si no hay 3, las 3 más cercanas (lo mismo que abre el Worker sin el Premium)
   const cercaSet = useMemo(() => {
@@ -541,7 +541,7 @@ export function Plazas({ liga, dc }) {
     for (const x of cerca(cc, 6)) { const a = agendaDe((p) => p.cc === x.cc); if (a[0]) vecinas.push(Object.assign({}, a[0], { vecino: x })); if (vecinas.length >= 3 - agP.length) break; }
   }
   // en tu zona sin fechas: las próximas de lo que ves, de la más cercana a la más lejana
-  const lejanas = enCerca && !agP.length ? agendaDe((p) => !cercaSet.has(p.ig)).sort((a, b) => (a.p.km || 0) - (b.p.km || 0)).slice(0, 3) : [];
+  const lejanas = enCerca && !agP.length ? agendaDe((p) => !cercaSet.has(p.ig)).sort((a, b) => (a.p.km || 0) - (b.p.km || 0)).slice(0, 4) : [];
   const agenda = agP.concat(vecinas, lejanas);
 
   // el cartel: las ciudades como renglones, los nombres por la fecha más próxima
@@ -572,7 +572,7 @@ export function Plazas({ liga, dc }) {
     if (!enCerca || !R) return [];
     const g = {};
     for (const b of (R.bloqueadas || [])) { const k = b.cc + '|' + b.ciudad; const x = g[k] || (g[k] = { cc: b.cc, ciudad: b.ciudad, n: 0, km: b.km }); x.n += 1; }
-    if (R.premium) for (const p of R.plazas) if (!cercaSet.has(p.ig)) { const k = p.cc + '|' + p.ciudad; const x = g[k] || (g[k] = { cc: p.cc, ciudad: p.ciudad, n: 0, km: p.km }); x.n += 1; }
+    for (const p of R.plazas) if (!cercaSet.has(p.ig)) { const k = p.cc + '|' + p.ciudad; const x = g[k] || (g[k] = { cc: p.cc, ciudad: p.ciudad, n: 0, km: p.km }); x.n += 1; }
     return Object.values(g).sort((a, b) => (a.km || 0) - (b.km || 0));
   }, [enCerca, R, cercaSet]);
   const primera = (lineas.find((l) => l.vis.length) || { vis: [] }).vis[0];
@@ -641,9 +641,10 @@ export function Plazas({ liga, dc }) {
       <>
         {lineas.map((l) => renglon(l))}
         {lejos.length ? (
-          <div className="plc-cerca"><p className="plc-cerca-t">Más lejos de {radio} km{R.premium ? '' : ', tapadas'}</p>
+          <div className="plc-cerca"><p className="plc-cerca-t">Más lejos de {radio} km</p>
             <p className="plc-linea plc-solas">{lejos.slice(0, pc ? 12 : 8).map((x) => (
-              <span key={x.cc + x.ciudad} className="plc-cinta-ciu">{x.ciudad}{x.cc !== yoCc ? ', ' + nomPais(x.cc) : ''} · {plural(x.n, 'plaza', 'plazas')}{typeof x.km === 'number' ? ' · ' + num(Math.round(x.km / 10) * 10) + ' km' : ''}</span>
+              <button type="button" key={x.cc + x.ciudad} className="plc-cinta-ciu boton" onClick={() => elegir(x.cc, x.cc + '|' + x.ciudad)}>
+                {x.ciudad}{x.cc !== yoCc ? ', ' + nomPais(x.cc) : ''} · {plural(x.n, 'plaza', 'plazas')}{typeof x.km === 'number' ? ' · ' + num(Math.round(x.km / 10) * 10) + ' km' : ''}</button>
             ))}{lejos.length > (pc ? 12 : 8) ? <span className="plc-mas-n">+{lejos.length - (pc ? 12 : 8)} ciudades</span> : null}</p>
           </div>
         ) : null}
@@ -681,7 +682,7 @@ export function Plazas({ liga, dc }) {
         <p>Sin el Pase ves abiertas las plazas a menos de {radio} km de ti (o las 3 más cercanas). Con el Pase, todas las de todos los países, con sus fechas.</p></div>
       <a className="btn verde" href={PREMIUM}>Destápalas con el Pase Premium</a>
     </div>
-  ) : R && R.premium ? <p className="plc-ya">Con tu Pase Premium ves las {num(total)} plazas y todas sus fechas.</p> : null;
+  ) : null;
   const titulo = enCerca ? ' cerca de ti' : cc ? ' en ' + nomPais(cc) : '';
   const sinTx = enCerca ? 'Ninguna plaza a menos de ' + radio + ' km de ti anunció fecha todavía; cuando una publique, aparece acá. Mientras, lo más cerca que tiene fecha:'
     : 'Ninguna plaza ' + (cc ? 'de ' + nomPais(cc) + ' ' : '') + 'anunció fecha todavía; cuando una publique, aparece acá. Mientras, lo más cerca que tiene fecha:';
@@ -721,8 +722,7 @@ export function Plazas({ liga, dc }) {
           <section className="plc-viene" aria-labelledby="plc-v">
             <div className="plc-viene-cab"><h2 id="plc-v">Lo que viene cerca de ti</h2>
               <GenteLiga liga={liga} cc={ccGente} /></div>
-            <p className="plc-sinf">Ninguna plaza a menos de {radio} km de ti anunció fecha todavía; cuando una publique, aparece acá.
-              {R.premium ? '' : ' Con el Pase Premium ves las fechas de las plazas de todos los países.'}</p>
+            <p className="plc-sinf">Ninguna plaza anunció fecha todavía; cuando una publique, aparece acá.</p>
           </section>
         ) : null}
         {R && agenda.length ? (
@@ -767,7 +767,7 @@ export function Plazas({ liga, dc }) {
               <section className="sec negra plc-cartel" aria-labelledby="plc-c" ref={cartelRef}>
                 <div className="sec-t"><h2 id="plc-c">El cartel{titulo}</h2>
                   <GenteLiga liga={liga} cc={ccGente} />
-                  <span className="plc-cuenta">{R.premium || enCerca ? plural(de, 'plaza', 'plazas') : 'Ves ' + ve + ' de ' + de}</span></div>
+                  <span className="plc-cuenta">{R.premium || enCerca || !tapadasTot ? plural(de, 'plaza', 'plazas') : 'Ves ' + ve + ' de ' + de}</span></div>
                 <div className={'plc-cartel-g' + (cc ? '' : ' todos')}>
                   <div className={'plc-lineas' + (cc ? '' : ' todos')}>
                     {cartel}

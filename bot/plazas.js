@@ -5,15 +5,14 @@
 // afiches, y lo deja en KV (`plazas:web`): `{v, t, plazas: [{ig, nombre, cc, ciudad, tipo, seguidores, ultimo, lat, lng,
 // fija?}], eventos: [{ig, fecha, hora, lugar, link}]}`. Sólo plazas ACTIVAS (publicaron en los últimos 120 días).
 //
-// 📏 EL PREMIUM, POR DISTANCIA (Dlx, 05/12/2026: «que sepa tu ubicación aproximada… un cierto límite de kilómetros, y entre
-// más lejos, más premio, o sea, desbloqueado»; a las opciones, «150 km», «todo el mapa» y «aproximada sola + botón»). Sin el
-// Pase Premium ves ABIERTAS las plazas a menos de `RADIO_KM` de ti, de cualquier país; si ahí no hay ninguna, las
-// `MIN_ABIERTAS` más cercanas (nadie ve la página vacía). Las demás van como pin tapado: país, ciudad, el punto y a cuántos
-// km, sin nombre ni cuenta ni fechas. Con el Premium, todas.
+// 👀 TODO A LA VISTA PARA TODOS (Dlx, 05/12/2026, 8:30 PM: «tienes razón acerca de lo de premium, que debería ser visible
+// para todos, pero necesitamos que el Pase Premium dé cosas aquí»). Ya no hay plazas tapadas: cada uno ve todas, con a
+// cuántos km de él está cada una, y la página abre en lo que tiene a menos de `RADIO_KM`. Lo del Premium en Plazas va
+// aparte (no esconde datos). Duró unas horas: el 05/12 hubo un «abiertas a 150 km, el resto tapado» y antes un «5 de
+// 20 que rota por semana».
 // DÓNDE ESTÁS: lo manda el proxy de la página (`x-lg-geo: lat,lng,origen`), redondeado a 0,1° (~11 km): la ciudad
 // aproximada que Cloudflare saca de la conexión (`ip`), o la del botón «Usar mi ubicación» (`gps`). No se guarda en ningún
-// lado. Sin ubicación, la capital de tu país (`x-lg-pais`); y sin país tampoco, las plazas con la fecha más próxima.
-// (Hasta el 05/12 era otra regla: una parte de cada país, `round(n/4)` entre 3 y 8, que rotaba cada semana.)
+// lado. Sin ubicación, la capital de tu país (`x-lg-pais`); y sin país, las plazas sin distancia.
 // ⚠️ EL RECORTE ES ACÁ Y NUNCA EN EL NAVEGADOR: si la página recibiera todo y escondiera, cualquiera las vería en la
 // respuesta. Quién es Premium lo dice el objeto con `premiumObjeto()` de bot/grabados.js (el rol pago, el regalado, la
 // prueba de 14 días y el dueño): la misma regla que los eventos grabados, no otra.
@@ -93,53 +92,24 @@ function h32(s) {
 }
 
 /**
- * Lo que ve quien mira. `d`: el payload de KV; `premium`: si tiene el Pase Premium; `geo`: dónde está (`geoDe()`), o
- * `null`. Devuelve `{v, t, premium, radio, geo, cupo: {cc: [abiertas, total]}, plazas, bloqueadas, eventos}`. Cada plaza
- * lleva `km` (a cuánto de ti) si se sabe dónde estás. Los eventos son los de hoy en adelante y, sin Premium, sólo los de
- * las plazas abiertas.
+ * Lo que ve quien mira. `d`: el payload de KV; `premium`: si tiene el Pase Premium (no cambia QUÉ se ve, ver arriba);
+ * `geo`: dónde está (`geoDe()`), o `null`. Devuelve `{v, t, premium, radio, geo, cupo: {cc: [cerca, total]}, plazas,
+ * bloqueadas: [], eventos}`, las plazas de la más cerca a la más lejos con su `km` si se sabe dónde estás. `bloqueadas`
+ * queda vacío (la página vieja lo lee). Los eventos son los de hoy en adelante.
  */
 export function recortar(d, premium, ahora = Date.now(), geo = null) {
   const P = Array.isArray(d && d.plazas) ? d.plazas.filter((p) => p && p.ig && p.cc) : [];
   const hoy = hoyET(ahora);
   const E = (Array.isArray(d && d.eventos) ? d.eventos : []).filter((e) => e && e.ig && String(e.fecha || '') >= hoy);
-  const out = { v: 2, t: (d && d.t) || '', premium: !!premium, radio: RADIO_KM, geo: geo || null, cupo: {}, plazas: [],
-    bloqueadas: [], eventos: [] };
-  const conKm = P.map((p) => (geo && Number.isFinite(Number(p.lat)) ? Object.assign({}, p, { km: km(geo.lat, geo.lng, Number(p.lat), Number(p.lng)) }) : p));
-  const tot = {};
-  for (const p of conKm) tot[p.cc] = (tot[p.cc] || 0) + 1;
-  let abre;
-  if (premium) abre = new Set(conKm.map((p) => p.ig));
-  else if (geo) {
-    abre = new Set(conKm.filter((p) => p.km <= RADIO_KM).map((p) => p.ig));
-    if (abre.size < MIN_ABIERTAS) {
-      for (const p of conKm.slice().sort((a, b) => a.km - b.km || (a.ig < b.ig ? -1 : 1))) {
-        if (abre.size >= MIN_ABIERTAS) break;
-        abre.add(p.ig);
-      }
-    }
-  } else {
-    // sin saber dónde estás: las plazas con la fecha más próxima (la fija cuenta su próximo día)
-    const prox = {};
-    for (const e of E) if (!prox[e.ig] || e.fecha < prox[e.ig]) prox[e.ig] = e.fecha;
-    for (const p of conKm) {
-      const f = p.fija ? proximoDia(p.fija.dia, hoy) : '';
-      if (f && (!prox[p.ig] || f < prox[p.ig])) prox[p.ig] = f;
-    }
-    abre = new Set(conKm.filter((p) => prox[p.ig]).sort((a, b) => (prox[a.ig] < prox[b.ig] ? -1 : prox[a.ig] > prox[b.ig] ? 1 : 0)
-      || (a.ig < b.ig ? -1 : 1)).slice(0, MIN_ABIERTAS).map((p) => p.ig));
+  const out = { v: 3, t: (d && d.t) || '', premium: !!premium, radio: RADIO_KM, geo: geo || null, cupo: {}, plazas: [],
+    bloqueadas: [], eventos: E };
+  out.plazas = P.map((p) => (geo && Number.isFinite(Number(p.lat)) ? Object.assign({}, p, { km: km(geo.lat, geo.lng, Number(p.lat), Number(p.lng)) }) : p));
+  if (geo) out.plazas.sort((a, b) => a.km - b.km || (a.ig < b.ig ? -1 : 1));
+  for (const p of out.plazas) {
+    const c = out.cupo[p.cc] || (out.cupo[p.cc] = [0, 0]);
+    c[1] += 1;
+    if (p.km !== undefined && p.km <= RADIO_KM) c[0] += 1;
   }
-  const ab = {};
-  for (const p of conKm) {
-    if (abre.has(p.ig)) { out.plazas.push(p); ab[p.cc] = (ab[p.cc] || 0) + 1; } else {
-      const b = { cc: p.cc, ciudad: p.ciudad, lat: p.lat, lng: p.lng, bloqueada: true };
-      if (p.km !== undefined) b.km = p.km;
-      out.bloqueadas.push(b);
-    }
-  }
-  for (const cc of Object.keys(tot)) out.cupo[cc] = [ab[cc] || 0, tot[cc]];
-  out.plazas.sort((a, b) => (a.km !== undefined && b.km !== undefined ? a.km - b.km : 0));
-  out.bloqueadas.sort((a, b) => (a.km !== undefined && b.km !== undefined ? a.km - b.km : (a.cc + '|' + a.ciudad < b.cc + '|' + b.ciudad ? -1 : 1)));
-  out.eventos = E.filter((e) => abre.has(e.ig));
   return out;
 }
 

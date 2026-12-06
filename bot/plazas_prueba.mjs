@@ -1,8 +1,6 @@
 // 🗺️ La prueba de «Plazas cerca de ti» del lado del Worker (bot/plazas.js, 04/12/2026), sin Cloudflare y sin red:
 //   1. lo puro: la distancia, dónde estás (`geoDe`: el cuadro de 0,1°, el botón, la capital del país), el próximo lunes
-//   2. el recorte POR DISTANCIA (05/12/2026): sin Premium, abiertas las de menos de 150 km y, si no llegan a 3, las 3 más
-//      cercanas; las demás como pin tapado SIN nombre, cuenta ni fechas (nada de lo tapado viaja en la respuesta); con
-//      Premium, todo
+//   2. lo que ve cada uno: TODO, para todos (05/12/2026), de la más cerca a la más lejos con su distancia
 //   3. el objeto: «¿es Premium?» con la regla de los eventos grabados (pase_premium con su vencimiento, el dueño)
 //   4. la ruta del Worker (KV, la sesión, el objeto que no contesta, la ubicación) y el proxy de la página (sin sesión, por
 //      el borde y por cuadro; con sesión, su cookie y nunca guardado; la ubicación redondeada antes de salir)
@@ -43,26 +41,19 @@ const D = {
     { ig: 'p1', fecha: '2026-12-05', hora: '', lugar: '', link: 'https://www.instagram.com/p/7/' }],
 };
 const STGO = PZ.geoDe('-33.4,-70.7,ip', 'cl');
+// 👀 desde el 05/12 a las 8:30 PM, todo a la vista para todos (Dlx): nada tapado, con o sin Premium
 const R = PZ.recortar(D, false, AHORA, STGO);
-ok(R.plazas.map((p) => p.ig).join(',') === 'c1,c2,a1', 'desde Santiago: las dos de menos de 150 km y, para llegar a 3, Mendoza (otro país)',
-  R.plazas.map((p) => p.ig + ':' + p.km).join(','));
+ok(R.plazas.map((p) => p.ig).join(',') === 'c1,c2,a1,c3,c4,p1' && R.bloqueadas.length === 0,
+  'sin Premium: las 6, de la más cerca a la más lejos, y ninguna tapada', R.plazas.map((p) => p.ig + ':' + p.km).join(','));
 ok(R.plazas.every((p) => typeof p.km === 'number') && R.plazas[0].km < 10 && R.radio === 150 && R.geo.origen === 'ip',
   'cada plaza dice a cuántos km está, y la respuesta trae el radio y de dónde salió la ubicación');
-ok(R.cupo.cl.join('/') === '2/4' && R.cupo.ar.join('/') === '1/1' && R.cupo.pe.join('/') === '0/1', 'por país: abiertas de total', JSON.stringify(R.cupo));
-ok(R.bloqueadas.length === 3 && R.bloqueadas.every((b) => b.bloqueada && Object.keys(b).sort().join(',') === 'bloqueada,cc,ciudad,km,lat,lng')
-  && R.bloqueadas[0].km <= R.bloqueadas[2].km, 'lo tapado viaja como pin: país, ciudad, el punto y la distancia, de la más cerca a la más lejos', JSON.stringify(R.bloqueadas));
-const txt = JSON.stringify(R);
-ok(!/"c3"|"c4"|"p1"|Plaza c3|Plaza c4|Plaza p1|instagram\.com\/p\/[47]\//.test(txt),
-  'ni el nombre, ni la cuenta, ni el link de una plaza tapada aparecen en la respuesta');
-ok(R.eventos.map((e) => e.ig + e.fecha).join(',') === 'c12026-12-20', 'los eventos: sólo de las abiertas y de hoy en adelante', JSON.stringify(R.eventos));
+ok(R.cupo.cl.join('/') === '2/4' && R.cupo.ar.join('/') === '0/1' && R.cupo.pe.join('/') === '0/1', 'por país: a 150 km de ti, de total', JSON.stringify(R.cupo));
+ok(R.eventos.map((e) => e.ig + e.fecha).join(',') === 'c12026-12-20,c42026-12-06,p12026-12-05', 'los eventos: todos, de hoy en adelante', JSON.stringify(R.eventos));
+ok(JSON.stringify(PZ.recortar(D, true, AHORA, STGO).plazas) === JSON.stringify(R.plazas), 'el Premium no cambia qué se ve');
 const RL = PZ.recortar(D, false, AHORA, PZ.geoDe('', 'pe'));
-ok(RL.plazas[0].ig === 'p1' && RL.plazas.length === 3 && RL.geo.origen === 'pais', 'sin ubicación pero con país (Perú): desde Lima, y nunca menos de 3');
+ok(RL.plazas[0].ig === 'p1' && RL.geo.origen === 'pais', 'sin ubicación pero con país (Perú): desde Lima');
 const RN = PZ.recortar(D, false, AHORA, null);
-ok(RN.plazas.map((p) => p.ig).sort().join(',') === 'c3,c4,p1' && RN.plazas.every((p) => p.km === undefined),
-  'sin saber nada: las 3 con la fecha más próxima (la fija cuenta su lunes) y sin distancias', RN.plazas.map((p) => p.ig).join(','));
-const RP = PZ.recortar(D, true, AHORA, STGO);
-ok(RP.premium && RP.plazas.length === 6 && RP.bloqueadas.length === 0 && RP.cupo.cl.join('/') === '4/4' && RP.eventos.length === 3
-  && RP.plazas[RP.plazas.length - 1].ig === 'p1', 'con Premium: las 6, de la más cerca a la más lejos, y los 3 eventos que vienen', JSON.stringify(RP.cupo));
+ok(RN.plazas.length === 6 && RN.plazas.every((p) => p.km === undefined), 'sin saber nada: todas, sin distancias');
 ok(PZ.recortar(null, false, AHORA, STGO).plazas.length === 0 && PZ.recortar({ plazas: 'x' }, true, AHORA).eventos.length === 0,
   'sin payload (todavía no se publicó) no se rompe: listas vacías');
 
@@ -95,15 +86,15 @@ const conGeo = (h) => new Request('https://w/plazas', { headers: Object.assign({
 let r = await PZ.ruta(conGeo(), envDe(true), ses(''));
 let j = await r.json();
 ok(r.status === 200 && !j.premium && j.cuenta === false && alObjeto === 0 && /public/.test(r.headers.get('cache-control'))
-  && j.plazas.map((p) => p.ig).join(',') === 'c1,c2,a1',
-  'sin sesión: lo de su zona (lo dice el proxy), sin preguntarle al objeto y con caché pública', r.headers.get('cache-control'));
+  && j.plazas[0].ig === 'c1' && j.plazas[0].km < 10,
+  'sin sesión: todo, ordenado desde su zona (lo dice el proxy), sin preguntarle al objeto y con caché pública', r.headers.get('cache-control'));
 r = await PZ.ruta(conGeo(), envDe(true), ses(YO));
 j = await r.json();
 ok(j.premium && j.plazas.length === 6 && alObjeto === 1 && /no-store/.test(r.headers.get('cache-control')),
   'con sesión y Premium: todo, y nunca guardado');
 r = await PZ.ruta(conGeo(), envDe(true, true), ses(YO));
 j = await r.json();
-ok(!j.premium && j.plazas.length === 3, 'si el objeto no contesta, se ve lo de todos (nunca de más)');
+ok(!j.premium && j.plazas.length === 6, 'si el objeto no contesta, no es Premium (y ve lo mismo que todos)');
 ok(lecturas === 1, 'KV se lee una vez y el resto sale de lo guardado en la instancia', lecturas);
 r = await PZ.ruta(new Request('https://w/plazas', { method: 'POST' }), envDe(true), ses(''));
 ok(r.status === 405, 'sólo GET');
