@@ -43436,11 +43436,11 @@
      ],
      [
       [
-       "Number VE",
+       "Number",
        "Colesito",
        "Makmah"
       ],
-      "Number VE",
+      "Number",
       "triple (3 bandas)"
      ]
     ],
@@ -43474,10 +43474,10 @@
      ],
      [
       [
-       "Number VE",
+       "Number",
        "Tony"
       ],
-      "Number VE",
+      "Number",
       ""
      ]
     ],
@@ -43495,10 +43495,10 @@
      ],
      [
       [
-       "Number VE",
+       "Number",
        "Trelok"
       ],
-      "Number VE",
+      "Number",
       ""
      ]
     ],
@@ -43508,10 +43508,10 @@
     "b": [
      [
       [
-       "Number VE",
+       "Number",
        "THO"
       ],
-      "Number VE",
+      "Number",
       ""
      ]
     ],
@@ -43521,7 +43521,7 @@
   "sv": "CH",
   "tabla": [
    [
-    "Number VE",
+    "Number",
     "Campeón",
     10000
    ],
@@ -76584,6 +76584,145 @@
   ],
   "ver": {
    "min": 93,
+   "v": 1
+  }
+ },
+ "757": {
+  "dia": "2026-12-05",
+  "escala": "8-15",
+  "fecha": "05/12",
+  "links": [
+   "https://discord.com/channels/1538596086644736041/1540440885471477832/1578928382924685325"
+  ],
+  "n": 757,
+  "nombre": "NOMBRE COMPETENCIA",
+  "participantes": 10,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Monet",
+       "Adriagner"
+      ],
+      "Monet",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "Leyenda"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "Shadow"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "MC Glock🇲🇽",
+       "Matito 🇧🇴"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "LAST",
+       "Monet"
+      ],
+      "LAST",
+      "Walk-in 1: Last 🇺🇾"
+     ],
+     [
+      [
+       "Dios",
+       "Makmah"
+      ],
+      "Dios",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Makmah",
+       "Monet"
+      ],
+      "Makmah",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "LAST",
+       "Dios"
+      ],
+      "LAST",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "UFLUC",
+  "tabla": [
+   [
+    "Dios",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Makmah",
+    "Tercero",
+    4000
+   ],
+   [
+    "LAST",
+    "Campeón",
+    3750
+   ],
+   [
+    "Monet",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Adriagner",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Shadow",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 79,
    "v": 1
   }
  }

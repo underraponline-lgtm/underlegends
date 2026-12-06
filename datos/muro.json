@@ -169,15 +169,6 @@
 "temporada"
 ]
 },
-"nxuz": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "liberia": {
 "rg": "S",
 "c": [
@@ -191,6 +182,15 @@
 "rg": "S",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"nxuz": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -213,12 +213,12 @@
 "temporada"
 ]
 },
-"nc": {
-"rg": "D",
-"c": []
-},
 "tam": {
 "rg": "B",
+"c": []
+},
+"nc": {
+"rg": "D",
 "c": []
 },
 "okam": {
@@ -278,15 +278,6 @@
 "temporada"
 ]
 },
-"majiztral": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "zignos": {
 "rg": "B",
 "c": [
@@ -306,6 +297,15 @@
 },
 "lrs": {
 "rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"majiztral": {
+"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -539,6 +539,15 @@
 "rg": "C",
 "c": []
 },
+"last": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "polosport": {
 "rg": "C",
 "c": [
@@ -565,15 +574,6 @@
 "rg": "C",
 "c": []
 },
-"last": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "mcarepa": {
 "rg": "",
 "c": [
@@ -593,15 +593,6 @@
 "neo": {
 "rg": "C",
 "c": []
-},
-"numberve": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "paria": {
 "rg": "D",
@@ -661,15 +652,6 @@
 "temporada"
 ]
 },
-"trelok": {
-"rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "monet": {
 "rg": "C",
 "c": []
@@ -709,6 +691,15 @@
 "temporada"
 ]
 },
+"numberve": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "julda": {
 "rg": "D",
 "c": [
@@ -734,6 +725,15 @@
 "1200": {
 "rg": "E",
 "c": []
+},
+"trelok": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "cinexfilo": {
 "rg": "D",
@@ -935,13 +935,6 @@
 "temporada"
 ]
 },
-"yeyox": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "krish": {
 "rg": "E",
 "c": [
@@ -955,10 +948,33 @@
 "rg": "",
 "c": []
 },
+"leyenda": {
+"rg": "",
+"c": []
+},
 "akuseru": {
 "rg": "E",
 "c": [
 "competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"efimero": {
+"rg": "E",
+"c": []
+},
+"yeyox": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
+"juanpa": {
+"rg": "",
+"c": [
 "pais",
 "servidor",
 "temporada"
@@ -970,22 +986,6 @@
 "servidor",
 "temporada"
 ]
-},
-"efimero": {
-"rg": "E",
-"c": []
-},
-"juanpa": {
-"rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
-},
-"leyenda": {
-"rg": "",
-"c": []
 },
 "kuni": {
 "rg": "",
@@ -1227,6 +1227,13 @@
 "c": []
 },
 "kochi": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
+"number": {
 "rg": "",
 "c": [
 "servidor",
@@ -1476,13 +1483,6 @@
 "letrao": {
 "rg": "",
 "c": []
-},
-"number": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
 },
 "matuk": {
 "rg": "",
@@ -8634,8 +8634,8 @@
 "tipo": "resnoche",
 "t": "2026-12-06T08:00:00Z",
 "dia": "2026-12-05",
-"eventos": 5,
-"part": 49,
+"eventos": 6,
+"part": 59,
 "campeones": [
 {
 "ev": "ALIENS CUP",
@@ -8691,6 +8691,17 @@
 "agus"
 ]
 ]
+},
+{
+"ev": "NOMBRE COMPETENCIA",
+"sv": "UFLUC",
+"ll": 757,
+"quien": [
+[
+"LAST",
+"last"
+]
+]
 }
 ],
 "suman": [
@@ -8718,7 +8729,7 @@
 "n": "DANCOLL",
 "k": "",
 "de": 598,
-"a": 370
+"a": 369
 },
 {
 "n": "Céim",
@@ -8866,7 +8877,7 @@
 "soulb": 0,
 "bna": 2,
 "paria": 0,
-"last": 0,
+"last": 1,
 "masino": 2,
 "teito": 0,
 "keider": 3,
@@ -8895,7 +8906,7 @@
 "jult": 0,
 "jeixder": 0,
 "jobaking": 0,
-"dios": 0,
+"dios": 1,
 "presagio": 4,
 "benjixo": 0,
 "mcnadie": 0,

@@ -70748,5 +70748,139 @@
    ]
   ],
   "v": 2
+ },
+ "757": {
+  "antes": {
+   "Adriagner": [
+    44,
+    49,
+    false
+   ],
+   "Dios": [
+    27,
+    29,
+    false
+   ],
+   "LAST": [
+    60,
+    71,
+    false
+   ],
+   "Leyenda": [
+    303,
+    130,
+    true
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Monet": [
+    288,
+    85,
+    true
+   ],
+   "Shadow": [
+    84,
+    105,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Monet",
+    "Adriagner",
+    "Monet"
+   ],
+   [
+    "Makmah",
+    "Leyenda",
+    "Makmah"
+   ],
+   [
+    "Dios",
+    "Shadow",
+    "Dios"
+   ],
+   [
+    "LAST",
+    "Monet",
+    "LAST"
+   ],
+   [
+    "Dios",
+    "Makmah",
+    "Dios"
+   ],
+   [
+    "Makmah",
+    "Monet",
+    "Makmah"
+   ],
+   [
+    "LAST",
+    "Dios",
+    "LAST"
+   ]
+  ],
+  "ev_antes": {
+   "Adriagner": 31,
+   "Dios": 28,
+   "LAST": 32,
+   "Leyenda": 20,
+   "Makmah": 138,
+   "Monet": 16,
+   "Shadow": 35
+  },
+  "fecha": "05/12",
+  "noche": true,
+  "nombre": "NOMBRE COMPETENCIA",
+  "num": 757,
+  "participantes": 10,
+  "sello": {
+   "LAST": "2cc24c3e42b6:fc80e10c1b4e"
+  },
+  "sv": "UFLUC",
+  "t": "2026-12-06T01:41:32Z",
+  "tabla": [
+   [
+    "Dios",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Makmah",
+    "Tercero",
+    4000
+   ],
+   [
+    "LAST",
+    "Campeón",
+    3750
+   ],
+   [
+    "Monet",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Adriagner",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Shadow",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }
