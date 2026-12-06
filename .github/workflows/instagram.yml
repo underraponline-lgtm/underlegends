@@ -48,7 +48,9 @@ jobs:
           export UL_RAIZ="$GITHUB_WORKSPACE"
           # 📍 «cuentas» (03/12/2026): comprueba un lote de la lista privada del motor (plazas_ig.py) con Business
           # Discovery. Sólo lee Instagram, y el registro dice números, nunca qué cuentas
-          if [ "$QUE" = cuentas ]; then cd m && python plazas_ig.py --lote 30 2>/dev/null | grep -E '^cuentas:' || echo "cuentas: no anduvo"; exit 0; fi
+          # 150 por corrida (06/12/2026): con el directorio de organizadores la lista pasó de 292 a 975; Instagram deja ~200
+          # preguntas por hora, y la corrida corta sola si dice «tope»
+          if [ "$QUE" = cuentas ]; then cd m && python plazas_ig.py --lote 150 2>/dev/null | grep -E '^cuentas:' || echo "cuentas: no anduvo"; exit 0; fi
           # 🔎 «probar» (06/12/2026): pregunta por cuentas candidatas que NO están en la lista (plazas/probar.json del motor) y deja
           # lo que dice Instagram en R2 (motor/plazas/probadas.json). El registro, sólo números
           if [ "$QUE" = probar ]; then cd m && python plazas_ig.py --probar 2>/dev/null | grep -E '^probar:' || echo "probar: no anduvo"; exit 0; fi
