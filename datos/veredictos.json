@@ -13376,6 +13376,17 @@
    "ganador": "KOURIER 🇲🇽",
    "votos": "1–0"
   },
+  "1578903517832417291": {
+   "id": "1578903517832417291",
+   "sv": "#LaCrew ||🎤ACADEMIA DE RAP 🎤",
+   "g": "765045834647339038",
+   "canal": "1309238412976590908",
+   "pub": 1796510333260,
+   "a": "KOURIER 🇲🇽",
+   "b": "MCO 🇦🇷",
+   "ganador": "KOURIER 🇲🇽",
+   "votos": "1–0"
+  },
   "1578904484845985803": {
    "id": "1578904484845985803",
    "sv": "ＳＮＡＫＥ 🐍 ＲＡＰ",
@@ -13397,6 +13408,17 @@
    "b": "DANCOLL 🇻🇪",
    "ganador": "KOURIER 🇲🇽",
    "votos": "1–0"
+  },
+  "1578909731181830288": {
+   "id": "1578909731181830288",
+   "sv": "ＳＮＡＫＥ 🐍 ＲＡＰ",
+   "g": "492346406976356374",
+   "canal": "863208026508623883",
+   "pub": 1796511814638,
+   "a": "JUANPA",
+   "b": "COLESITO",
+   "ganador": "COLESITO",
+   "votos": "2–0"
   },
   "1578912100741284021": {
    "id": "1578912100741284021",
@@ -13539,6 +13561,17 @@
    "a": "MAKMA",
    "b": "DIOS",
    "ganador": "MAKMA",
+   "votos": "1–0"
+  },
+  "1578962362612846676": {
+   "id": "1578962362612846676",
+   "sv": "╔═══ஜ𝕍.𝕊ஜ═══╗",
+   "g": "1283205153624952975",
+   "canal": "1439611946906157079",
+   "pub": 1796524362949,
+   "a": "FORCE",
+   "b": "SAIKO",
+   "ganador": "FORCE",
    "votos": "1–0"
   },
   "1578969595510005891": {
@@ -15794,18 +15827,8 @@
    "canal": "863208026508623883",
    "pub": 1796508738580,
    "ed": 1796513710921,
-   "texto": "`[ CUARTOS ]`\n⌞BAU⌝ 🆚 ⌞COLESITO⌝\n⌞COLESITO⌝ 🆚 ⌞BAU⌝\n⌞MCO⌝ 🆚 ⌞FAZER⌝\n⌞JUANPA⌝ 🆚 ⌞ROAD⌝\n⌞AGUS⌝ 🆚 ⌞COLESITO⌝\n⌞JUANPA⌝ 🆚 ⌞MCO⌝\n⌞JUANPA⌝ 🆚 ⌞COLESITO⌝\n⌞solo yo entendi la del juanpa⌝ 🆚 ⌞todos⌝\n⌞AGUS⌝ 🆚 ⌞MCO⌝\n`[ FINAL ]`",
+   "texto": "`[ CUARTOS ]`\n⌞COLESITO⌝ 🆚 ⌞BAU⌝\n⌞MCO⌝ 🆚 ⌞FAZER⌝\n⌞JUANPA⌝ 🆚 ⌞ROAD⌝\n⌞AGUS⌝ 🆚 ⌞COLESITO⌝\n⌞JUANPA⌝ 🆚 ⌞MCO⌝\n⌞JUANPA⌝ 🆚 ⌞COLESITO⌝\n⌞AGUS⌝ 🆚 ⌞MCO⌝\n`[ FINAL ]`",
    "batallas": [
-    [
-     "CUARTOS",
-     [
-      "BAU",
-      "COLESITO"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
     [
      "CUARTOS",
      [
@@ -15862,18 +15885,8 @@
       "JUANPA",
       "COLESITO"
      ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "solo yo entendi la del juanpa",
-      "todos"
-     ],
-     null,
-     "última ronda y no dice campeón",
+     "COLESITO",
+     "veredicto",
      []
     ],
     [
