@@ -3006,5 +3006,31 @@
   "sv": "SR",
   "t_pregunta": "2026-12-06T00:55:07+00:00"
  },
+ "1578928382924685325": {
+  "autor": "1555731451180482560",
+  "canal": "1540440885471477832",
+  "canal_pregunta": "1540440885471477832",
+  "cuando": "2026-12-06T00:17:41.560000+00:00",
+  "donde": "llave",
+  "evento": "NOMBRE COMPETENCIA",
+  "fecha": "05/12",
+  "llave": "1578928382924685325",
+  "pregunta": "1578968036549984328",
+  "preguntada": "2026-12-05 9:55 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "MC Glock🇲🇽",
+     "Matito 🇧🇴"
+    ],
+    "ronda": "CUARTOS"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": false,
+  "staff_probado": false,
+  "sv": "UFLUC",
+  "t_pregunta": "2026-12-06T02:55:16+00:00"
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }

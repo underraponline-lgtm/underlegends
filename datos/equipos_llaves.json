@@ -2,6 +2,22 @@
  "_leeme": "Los equipos que una llave nombra con UN nombre (TEAM VENECIA): quiénes cobran, y por qué. Lo escribe marcar_equipos() de bot/llaves_a_entrada.py en cada corrida; lo lee Pendientes para no preguntar por ellos como si fueran personas. Dlx, 29/09/2026.",
  "equipos": [
   {
+   "evento": "CELEBRITY DEATH MATCH Vol. VI",
+   "sv": "CH",
+   "fecha": "05/12",
+   "equipo": "ALTER 🇦🇷",
+   "integrantes": [],
+   "por": "ni la llave ni una inscripción dicen quiénes son"
+  },
+  {
+   "evento": "CELEBRITY DEATH MATCH Vol. VI",
+   "sv": "CH",
+   "fecha": "05/12",
+   "equipo": "HOJA EN BLANCO 🇵🇪",
+   "integrantes": [],
+   "por": "ni la llave ni una inscripción dicen quiénes son"
+  },
+  {
    "evento": "FU BATTLE NIGHT II",
    "sv": "CEU",
    "fecha": "03/12",
