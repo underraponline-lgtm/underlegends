@@ -569,7 +569,7 @@
   "crew": "",
   "discord_id": "958103803616444528",
   "verificado": true,
-  "pts": 381599,
+  "pts": 378099,
   "ev": 35,
   "wr": "75.0%",
   "pod": 16,
@@ -593,7 +593,6 @@
   "rango": "A",
   "tg_t": {
    "busc": 4,
-   "cobro": 2,
    "dobles": 8,
    "perf": 1,
    "relampago": true,
@@ -633,7 +632,6 @@
   "rango": "A",
   "tg_t": {
    "busc": 3,
-   "cab": 2,
    "dobles": 6,
    "infalt": true,
    "perf": 2,
