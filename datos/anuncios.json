@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-06T18:27:00+00:00",
+ "cuando": "2026-12-06T18:56:40+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9623,6 +9623,15 @@
   {
    "servidor": "FRZ",
    "canal": "➣「📩」anuncios",
+   "tit": "🚨 🚨 ES HOY 🚨 🚨",
+   "tx": "🇲🇽 Hoy domingo 6 de diciembre tendremos la Final Nacional de México donde se definirá quién representara la bandera mexicana en la internacional. ⏳ | Horario del evento por paises: 🇦🇷🇨🇱🇧🇷 — 8:30 p.m. 🇻🇪🇩🇴🇵🇷 — 7:30 p.m. 🇨",
+   "cuando": "2026-12-06T18:32:01",
+   "msg_id": "1579203781399150743",
+   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1579203781399150743"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📩」anuncios",
    "tit": "FINAL NACIONAL CHILE 2026",
    "tx": "Cerramos la primera nacional rumbo a la Final Internacional 2026 y tenemos al primer clasificado. 🇦🇷 MCO venció a 🇨🇱 Ceim en la final, donde terminó coronándose, así llevándose el título de .",
    "cuando": "2026-12-06T04:49:54",
@@ -9745,15 +9754,6 @@
    "cuando": "2026-12-03T23:00:35",
    "msg_id": "1578184202313007195",
    "link": "https://discord.com/channels/841017460341604382/1578183923530207303/1578184202313007195"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "tit": "🇨🇱 El sábado 5 de diciembre tendremos la Final Nacional de Chile donde se definirá quién r",
-   "tx": "⏳ | Horario del evento por paises: 🇦🇷🇨🇱🇧🇷 — 8:30 p.m. 🇻🇪🇩🇴🇵🇷 — 7:30 p.m. 🇨🇴🇪🇨🇵🇪🇵🇦 — 6:30 p.m. 🇲🇽🇬🇹🇭🇳🇸🇻🇳🇮🇨🇷 — 5:30 p.m. ⚠️ | En caso de no clasificar en el evento en el que participes, podrás volver a intentarlo en los si",
-   "cuando": "2026-12-03T22:20:12",
-   "msg_id": "1578174041179557948",
-   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1578174041179557948"
   },
   {
    "servidor": "SGR",
