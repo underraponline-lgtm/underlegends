@@ -937,7 +937,7 @@ export function Plazas({ liga, dc }) {
     const nP = {};
     for (const p of paises) nP[p.cc] = p.n;
     for (const p of todas) {
-      if (enCerca) { if (p.bloqueada || !cercaSet.has(p.ig)) continue; } else if (cc && p.cc !== cc) continue;   // en tu zona, lo tapado va aparte («Más lejos»)
+      if (enCerca) { if (p.bloqueada || !cercaSet.has(p.ig)) continue; } else if (cc && p.cc !== cc) continue;   // en tu zona, sólo lo de tu zona
       const k = p.cc + '|' + p.ciudad;
       const x = g[k] || (g[k] = { cc: p.cc, ciudad: p.ciudad, vis: [], bloq: 0, km: p.km });
       if (p.bloqueada) x.bloq += 1; else x.vis.push(porIg[p.ig] || p);
@@ -948,14 +948,6 @@ export function Plazas({ liga, dc }) {
     if (enCerca) return L.sort((a, b) => (a.km || 0) - (b.km || 0));
     return L.sort((a, b) => nP[b.cc] - nP[a.cc] || a.cc.localeCompare(b.cc) || (b.vis.length + b.bloq) - (a.vis.length + a.bloq) || a.ciudad.localeCompare(b.ciudad, 'es'));
   }, [todas, cc, enCerca, cercaSet, paises, porIg, prox]);
-  // en tu zona, lo tapado más cerca, por ciudad (para «Más lejos»)
-  const lejos = useMemo(() => {
-    if (!enCerca || !R) return [];
-    const g = {};
-    for (const b of (R.bloqueadas || [])) { const k = b.cc + '|' + b.ciudad; const x = g[k] || (g[k] = { cc: b.cc, ciudad: b.ciudad, n: 0, km: b.km }); x.n += 1; }
-    for (const p of R.plazas) if (!cercaSet.has(p.ig)) { const k = p.cc + '|' + p.ciudad; const x = g[k] || (g[k] = { cc: p.cc, ciudad: p.ciudad, n: 0, km: p.km }); x.n += 1; }
-    return Object.values(g).sort((a, b) => (a.km || 0) - (b.km || 0));
-  }, [enCerca, R, cercaSet]);
   const primera = (lineas.find((l) => l.vis.length) || { vis: [] }).vis[0];
   // la credencial abre en la plaza de la próxima fecha de lo que se mira (si se ve); si no, en la primera del cartel
   const deFecha = agP[0] && porIg[agP[0].ig] && enVista(porIg[agP[0].ig]) ? agP[0].ig : '';
@@ -1018,19 +1010,9 @@ export function Plazas({ liga, dc }) {
   ) : null);
   let cartel;
   if (enCerca) {
-    cartel = (
-      <>
-        {lineas.map((l) => renglon(l))}
-        {lejos.length ? (
-          <div className="plc-cerca"><p className="plc-cerca-t">Más lejos de {radio} km</p>
-            <p className="plc-linea plc-solas">{lejos.slice(0, pc ? 12 : 8).map((x) => (
-              <button type="button" key={x.cc + x.ciudad} className="plc-cinta-ciu boton" onClick={() => elegir(x.cc, x.cc + '|' + x.ciudad)}>
-                {x.ciudad}{x.cc !== yoCc ? ', ' + nomPais(x.cc) : ''} · {plural(x.n, 'plaza', 'plazas')}{typeof x.km === 'number' ? ' · ' + num(Math.round(x.km / 10) * 10) + ' km' : ''}</button>
-            ))}{lejos.length > (pc ? 12 : 8) ? <span className="plc-mas-n">+{lejos.length - (pc ? 12 : 8)} ciudades</span> : null}</p>
-          </div>
-        ) : null}
-      </>
-    );
+    // 🧭 sólo lo de tu zona (Dlx, 06/12/2026: «eso de más lejos, esa categoría quitarla»): lo de más allá se ve moviendo
+    // el mapa o eligiendo un país
+    cartel = <>{lineas.map((l) => renglon(l))}</>;
   } else if (cc) {
     const abiertas = lineas.filter((l) => l.vis.length), solas = lineas.filter((l) => !l.vis.length);
     cartel = <>{abiertas.map((l) => renglon(l))}{cintaSolas(solas)}</>;
