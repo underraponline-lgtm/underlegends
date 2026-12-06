@@ -459,3 +459,55 @@
 .plc-mes-tx b{font:900 14.5px/1.15 Archivo,sans-serif;font-stretch:105%;text-transform:uppercase;overflow-wrap:break-word}
 .plc-mes-tx>span{display:flex;align-items:center;gap:6px;font:600 13px/1.2 Archivo,sans-serif;color:var(--gris)}
 .plc-mes-tx em{font:700 13px/1.2 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.05em;text-transform:uppercase;color:var(--tinta)}
+
+/* 🎨 MÁS COLOR, PERO MEDIDO (06/12/2026, «La C pero tampoco exageres con el color»). --pc el color de la plaza (ya
+   parejo: plazas.jsx `normal()`), --pt su tinta. --pa/--pb los de TU país. El color lleno va en UNA marca chica por pieza */
+.plc-en[style]:not(.hoy):not(.grande) .plc-en-talon{box-shadow:inset 0 4px 0 var(--pc)}
+.plc-en[style]:not(.hoy):not(.grande) .plc-en-talon b{color:var(--pc)}
+.plc-en.grande[style]:not(.hoy) .plc-en-talon{box-shadow:inset 0 6px 0 var(--pc)}
+.plc-en[style] .plc-logo.en{box-shadow:0 0 0 2px var(--pc)}
+.plc-en.grande[style] .plc-en-c{border-left-color:var(--pc)}
+.plc-item[style] .plc-logo.n{box-shadow:0 0 0 2px var(--pc)}
+@media (hover:hover){.plc-item[style] .plc-nom:hover{text-decoration:underline;text-decoration-color:var(--pc);text-decoration-thickness:3px;text-underline-offset:4px}}
+.plc-ficha[style]{border-top:6px solid var(--pc)}
+.plc-mes-l li[style] button{border-top:4px solid var(--pc)}
+.plc-mes-l li.uno[style] button{border-top-color:var(--pc)}
+
+/* lo TUYO: tu ciudad como sticker de papel (el mismo lenguaje del título de siempre) y las cintas con tu bandera */
+.plc-h1.esc span:first-child{padding:5px 10px 4px;font-size:15px;letter-spacing:.06em;transform:rotate(-2deg);z-index:1}
+.plc-h1.esc .plc-h1-ciu{padding:8px 16px 6px;font-size:min(88px,calc((100vw - 64px) / var(--n) / .98));line-height:.92;transform:rotate(.6deg)}
+.plc-h1.esc.col span:first-child{background:var(--pb);color:var(--pbt)}
+.plc-h1.esc.col::before{background:var(--pa);opacity:1}
+.plc-h1.esc.col::after{background:var(--pb);opacity:1}
+@media (min-width:900px){.app .plc-h1.esc .plc-h1-ciu{font-size:min(96px,calc(620px / var(--n) / .98))}}
+/* los logos de las plazas más cerca, pegados como stickers */
+.plc-stk{display:flex;flex-wrap:wrap;gap:6px 2px;align-items:center}
+.plc-stk-i{display:inline-block;padding:5px;background:#F6F6F6;border-radius:4px;transform:rotate(var(--r));box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.plc-logo.stk{display:block;width:56px;height:56px;font-size:16px}
+@media (max-width:899px){.plc-stk{flex-wrap:nowrap}.plc-stk-i:nth-child(n+5){display:none}}
+@media (min-width:900px){.plc-stk{flex-wrap:nowrap}.plc-stk-i:nth-child(n+6){display:none}}
+@media (min-width:900px){
+  .app .plc-cab{position:relative}
+  .app .plc-stk{position:absolute;right:var(--gut);top:30px;justify-content:flex-end;max-width:470px}
+  .app .plc-logo.stk{width:74px;height:74px}
+}
+
+/* 🖐️ el mapa que se mueve: arrastrar (la página sigue bajando con el dedo en vertical), pellizcar, Ctrl + rueda y botones */
+.plc-mapa{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.plc-mapa.mueve{cursor:grabbing}
+.plc-mapa.mueve .plc-z{transition:none}
+.plc-mapa-zoom{position:absolute;right:10px;top:10px;display:grid;gap:4px}
+.plc-mapa-zoom button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:var(--inv);color:var(--inv-tinta);
+  font:900 22px/1 Archivo,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.plc-mapa-zoom button:disabled{opacity:.4;cursor:default}
+.plc-mapa-zoom button:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.plc-mapa-zoom .plc-mz-tu{margin-top:6px;background:var(--verde);color:#030304}
+.plc-mapa-zoom .plc-mz-vuelve{font-size:20px}
+@media (hover:hover){.plc-mapa-zoom button:not(:disabled):not(.plc-mz-tu):hover{background:#C9C9C4}}
+.plc-mapa-ley{padding:6px 8px;background:color-mix(in srgb,var(--m-fondo) 82%,transparent)}
+.plc-mapa-aviso{position:absolute;left:50%;top:50%;margin:0;padding:10px 14px;transform:translate(-50%,-50%);background:rgba(3,3,4,.86);color:#F6F6F6;
+  font:700 14px/1.2 Archivo,sans-serif;pointer-events:none}
+.plc-tu-p{fill:var(--verde);stroke:var(--inv);stroke-width:2px;vector-effect:non-scaling-stroke}
+.plc-tu circle:not(.plc-tu-p){fill:color-mix(in srgb,var(--verde) 14%,transparent)}
+.plc-llegar{display:inline-flex;align-items:center;gap:6px}
+.clara .plc-mes-l li.uno .plc-mes-n{color:#1B7F6C}

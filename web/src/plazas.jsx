@@ -31,6 +31,7 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { DIAS, MESES, PAIS, limpio, num } from './liga.js';
 import { Bandera, Cara, Ico } from './piezas.jsx';
+import COL_PAIS from './colores_pais.json';
 import MAPA from './plazas_mapa.json';
 import CSS_PAGINA from './css/plazas.css?inline';
 import { usarCss } from './css.js';
@@ -68,6 +69,26 @@ function radioEnCuadro(g, radio) {
   const [x2] = punto(g.lat, g.lng + radio / (111.32 * Math.cos((g.lat * Math.PI) / 180)));
   return Math.abs(x2 - x);
 }
+/** 🔍 el mapa se puede acercar hasta ×60: a esa escala las ciudades de una misma región (Santiago, Valparaíso, Viña) ya
+ * quedan separadas; más no sirve, porque el mapa es de países y no de calles (las calles las da «Cómo llegar») */
+const ZOOM_MAX = 60;
+/** que el mapa no se salga del marco al moverlo */
+function encuadrar(v) {
+  const s = Math.min(ZOOM_MAX, Math.max(1, v.s));
+  return { s, tx: Math.min(0, Math.max(W - W * s, v.tx)), ty: Math.min(0, Math.max(H - H * s, v.ty)) };
+}
+/** acercar o alejar ×k alrededor de un punto del cuadro (el del dedo, el del mouse o el centro) */
+function zoomEn(v, k, cx, cy) {
+  const s = Math.min(ZOOM_MAX, Math.max(1, v.s * k)), f = s / v.s;
+  return encuadrar({ s, tx: cx - (cx - v.tx) * f, ty: cy - (cy - v.ty) * f });
+}
+/** 🧭 «Cómo llegar»: el link de Google Maps con la plaza de destino y SIN tu origen (lo pone tu teléfono: tu ubicación
+ * nunca va en una URL). Con el lugar del afiche, si lo hay; si no, el punto de su ciudad */
+function comoLlegar(p, lugar) {
+  const q = lugar ? [lugar, p.ciudad, nomPais(p.cc)].filter(Boolean).join(', ') : typeof p.lat === 'number' ? p.lat + ',' + p.lng : [p.ciudad, nomPais(p.cc)].join(', ');
+  return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q);
+}
+
 /** La transformación que acerca el mapa a una caja (con aire), sin pasar de ×7 */
 function acercar(b) {
   if (!b) return { s: 1, tx: 0, ty: 0 };
@@ -150,6 +171,50 @@ function Logo({ p, cls = 'plc-logo' }) {
   return <span className={cls + ' mono'} style={{ background: fondo, color: tinta }} aria-hidden="true">{ini}</span>;
 }
 
+// 🎨 MÁS COLOR, PERO MEDIDO (Dlx, 06/12/2026: «quizás un poco más de personalización? siento que todo es muy apagado»;
+// a la maqueta A/B/C, «La C pero tampoco exageres con el color»). Dos fuentes, las dos de un dato y ninguna a mano:
+//   · lo TUYO (tu ciudad en el título y sus cintas) va con los colores de TU país (`colores_pais.json`, de las banderas
+//     del repo: `herramientas/colores_pais.py`);
+//   · cada PLAZA lleva el color de su logo (`p.col`, lo saca el motor de las plazas al bajar el logo), o el de su país.
+// La regla para no exagerar (el «accent ladder» de Taste): el color lleno va en UNA marca chica por pieza (el talón de la
+// entrada, el borde de la credencial, la franja de las del mes); las áreas, apenas teñidas. Medido en la captura: ver
+// NOVEDADES.
+const rgbDe = (h) => [1, 3, 5].map((i) => parseInt(String(h).slice(i, i + 2), 16) / 255);
+const lumi = (h) => { const c = rgbDe(h).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+/** la tinta que se lee encima de un color: negro o blanco, el de más contraste */
+const tintaDe = (h) => ((lumi(h) + 0.05) / 0.05 >= 1.05 / (lumi(h) + 0.05) ? '#030304' : '#FFFFFF');
+const colPais = (cc) => (COL_PAIS[cc] || [])[0] || '';
+// 🎚️ todos los colores de plaza en la MISMA franja de luz y croma (OKLCH L .68–.74, C .09–.17): ninguno grita más que otro,
+// todos se leen sobre negro y llevan tinta negra encima. Y lejos del magenta y del verde de la Liga (±22°), para que el color
+// de una plaza nunca se confunda con el de la marca.
+const _lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+const _gam = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+function aOk(hex) {
+  const [r, g, b] = rgbDe(hex).map(_lin);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), q = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * q, A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * q, B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * q;
+  return [L, Math.hypot(A, B), ((Math.atan2(B, A) * 180) / Math.PI + 360) % 360];
+}
+function deOk(L, C, H) {
+  for (let c = C; c >= 0; c -= 0.01) {
+    const A = c * Math.cos((H * Math.PI) / 180), B = c * Math.sin((H * Math.PI) / 180);
+    const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3, m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3, q = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
+    const rgb = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * q, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * q, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * q].map(_gam);
+    if (rgb.every((v) => v >= -0.001 && v <= 1.001)) return '#' + rgb.map((v) => Math.round(Math.min(1, Math.max(0, v)) * 255).toString(16).padStart(2, '0')).join('');
+  }
+  return '#9A9AA0';
+}
+const MARCA_H = [aOk('#E41373')[2], aOk('#29B298')[2]];
+function normal(hex) {
+  let [L, C, H] = aOk(hex);
+  L = Math.min(0.74, Math.max(0.68, L)); C = Math.min(0.17, Math.max(0.09, C));
+  for (const h of MARCA_H) { const d = ((H - h + 540) % 360) - 180; if (Math.abs(d) < 22) H = (h + (d < 0 ? -22 : 22) + 360) % 360; }
+  return deOk(L, C, H);
+}
+/** el color de una plaza según la opción: A, el de su logo (o el de su país si el logo es gris); B, el de su país */
+const colDe = (p) => (!p ? '' : p.col || colPais(p.cc));
+const estiloDe = (c) => { if (!c) return undefined; const n = normal(c); return { '--pc': n, '--pt': tintaDe(n) }; };
+
 /** 👥 las caras de quienes compiten en la Liga desde un país, al lado de un título (hasta 6 y «+N»), con el link a su página */
 function GenteLiga({ liga, cc }) {
   const pa = liga && cc && liga.paisDe ? liga.paisDe(cc) : null;
@@ -164,13 +229,14 @@ function GenteLiga({ liga, cc }) {
 }
 
 // ── el mapa ──────────────────────────────────────────────────────────────────────────────────────────────────────────
-function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo }) {
+function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, pidiendo }) {
   const ref = useRef(null);
   const [px, setPx] = useState(0.5);             // píxeles de pantalla por unidad del cuadro: los puntos miden lo mismo siempre
+  const [alto, setAlto] = useState(0);            // el alto del mapa en pantalla: la vista de entrada se centra con él
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof ResizeObserver === 'undefined') return undefined;
-    const ro = new ResizeObserver(() => { const w = el.getBoundingClientRect().width; if (w) setPx(w / W); });
+    const ro = new ResizeObserver(() => { const b = el.getBoundingClientRect(); if (b.width) { setPx(b.width / W); setAlto(Math.round(b.height)); } });
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -182,7 +248,74 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo }) {
     const r = radioEnCuadro(foco, radio * 1.25);
     return [x - r, y - r, x + r, y + r];
   }, [cerca, cc, foco, radio]);
-  const z = useMemo(() => acercar(caja), [caja]);
+  const z0 = useMemo(() => acercar(caja), [caja]);
+  // 🖐️ EL MAPA SE MUEVE (Dlx, 06/12/2026: «haz el mapa más interactable como zoom in out, mover y ver tu aprox ubicación»):
+  // arrastrar mueve, Ctrl + rueda o pellizcar acerca, y los botones + / − / «Tú». La vista arranca en la caja de siempre
+  // (tu radio o el país) y vuelve a ella cuando cambia lo elegido. Los puntos y los nombres miden lo mismo a cualquier escala.
+  const [z, setZ] = useState(z0);
+  const [mueve, setMueve] = useState(false);
+  const [aviso, setAviso] = useState(false);
+  // en «Cerca de ti» el mapa ARRANCA en ti, con tu radio entero (crítica: la caja de antes dejaba el círculo al borde y dos
+  // tercios de mar vacío); en un país, en su caja
+  const inicial = () => {
+    if (!cerca || !ref.current) return z0;
+    const [x, y] = punto(foco.lat, foco.lng);
+    const [cx, cy] = centro();
+    const s = Math.min(ZOOM_MAX, Math.max(1, (Math.min(cx, cy) * 0.92) / radioEnCuadro(foco, radio)));
+    return encuadrar({ s, tx: cx - x * s, ty: cy - y * s });
+  };
+  useEffect(() => { setZ(inicial()); }, [z0, px, alto]); // eslint-disable-line react-hooks/exhaustive-deps
+  const gesto = useRef({ ps: new Map(), movio: false, d0: 0, z: null });
+  const enCuadro = (e) => { const b = ref.current.getBoundingClientRect(); return [(e.clientX - b.left) / px, (e.clientY - b.top) / px]; };
+  const abajo = (e) => {
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+    const g = gesto.current;
+    g.ps.set(e.pointerId, enCuadro(e)); g.movio = false; g.z = z;
+    if (g.ps.size === 2) { const [a, b] = [...g.ps.values()]; g.d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); }
+  };
+  const mover = (e) => {
+    const g = gesto.current;
+    if (!g.ps.has(e.pointerId)) return;
+    const antes = g.ps.get(e.pointerId), ahora = enCuadro(e);
+    if (g.ps.size === 1) {
+      const dx = ahora[0] - antes[0], dy = ahora[1] - antes[1];
+      if (!g.movio && Math.hypot(dx, dy) * px < 5) return;
+      if (!g.movio) { g.movio = true; setMueve(true); try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) { /* nada */ } }
+      g.ps.set(e.pointerId, ahora);
+      setZ((v) => encuadrar({ s: v.s, tx: v.tx + dx, ty: v.ty + dy }));
+    } else if (g.ps.size === 2) {
+      g.ps.set(e.pointerId, ahora);
+      const [a, b] = [...g.ps.values()];
+      const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (g.d0 > 0) { g.movio = true; setMueve(true); setZ(zoomEn(g.z, d / g.d0, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2)); }
+    }
+  };
+  const arriba = (e) => { const g = gesto.current; g.ps.delete(e.pointerId); if (!g.ps.size) setTimeout(() => setMueve(false), 0); };
+  // un arrastre no es un toque: si el dedo se movió, el punto que quedó abajo no se abre
+  const enClick = (e) => { if (gesto.current.movio) { e.stopPropagation(); e.preventDefault(); gesto.current.movio = false; } };
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const rueda = (e) => {
+      // la rueda sola sigue bajando la página (si no, el mapa la secuestra); con Ctrl o ⌘, acerca
+      if (!e.ctrlKey && !e.metaKey) { setAviso(true); clearTimeout(rueda.t); rueda.t = setTimeout(() => setAviso(false), 1400); return; }
+      e.preventDefault();
+      setMueve(true); clearTimeout(rueda.m); rueda.m = setTimeout(() => setMueve(false), 220);   // sin la transición: si no, la rueda va atrasada
+      const b = el.getBoundingClientRect(), k = px || 0.5;
+      setZ((v) => zoomEn(v, Math.exp(-e.deltaY * 0.0022), (e.clientX - b.left) / k, (e.clientY - b.top) / k));
+    };
+    el.addEventListener('wheel', rueda, { passive: false });
+    return () => el.removeEventListener('wheel', rueda);
+  }, [px]);
+  function centro() { const el = ref.current; const b = el ? el.getBoundingClientRect() : { width: W * px, height: H * px }; return [b.width / 2 / px, b.height / 2 / px]; }
+  const zoomBoton = (k) => { const [cx, cy] = centro(); setZ((v) => zoomEn(v, k, cx, cy)); };
+  const aTi = () => {
+    if (!foco) { if (onUbicar) onUbicar(); return; }
+    const [x, y] = punto(foco.lat, foco.lng);
+    const [cx, cy] = centro();
+    const s = Math.min(ZOOM_MAX, Math.max(1, (Math.min(cx, cy) * 0.92) / radioEnCuadro(foco, radio)));
+    setZ(encuadrar({ s, tx: cx - x * s, ty: cy - y * s }));
+  };
   const u = 1 / (px * z.s);                       // una unidad de pantalla, en el cuadro ya acercado
   const conPlazas = useMemo(() => new Set(grupos.map((g) => g.cc)), [grupos]);
   const enCaja = (g) => { if (!caja) return false; const [x, y] = punto(g.lat, g.lng); return x >= caja[0] && x <= caja[2] && y >= caja[1] && y <= caja[3]; };
@@ -211,7 +344,8 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo }) {
   );
   const [fx, fy] = foco ? punto(foco.lat, foco.lng) : [0, 0];
   return (
-    <div className="plc-mapa" ref={ref}>
+    <div className={'plc-mapa' + (mueve ? ' mueve' : '') + (z.s > 1.01 ? ' cerca' : '')} ref={ref}
+      onPointerDown={abajo} onPointerMove={mover} onPointerUp={arriba} onPointerCancel={arriba} onClickCapture={enClick}>
       <svg viewBox={'0 0 ' + W + ' ' + Math.round(H)} role="img"
         aria-label={cerca ? 'Mapa de las plazas a ' + radio + ' km de ti' : cc ? 'Mapa de ' + nomPais(cc) + ' con sus plazas' : 'Mapa de América y España con las plazas'}>
         <g className="plc-z" style={{ transform: 'translate(' + z.tx + 'px,' + z.ty + 'px) scale(' + z.s + ')' }}>
@@ -222,7 +356,8 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo }) {
           </g>
           {foco ? <circle className="plc-radio" cx={fx} cy={fy} r={radioEnCuadro(foco, radio)} vectorEffect="non-scaling-stroke" /> : null}
           {foco ? (
-            <g className="plc-tu" transform={'translate(' + fx + ' ' + fy + ')'} aria-hidden="true">
+            <g className={'plc-tu' + (gps ? ' gps' : '')} transform={'translate(' + fx + ' ' + fy + ')'} aria-hidden="true">
+              <circle r={7 * u} className="plc-tu-p" />
               <circle r={21 * u} />
               <rect x={-40 * u} y={20 * u} width={26 * u} height={16 * u} />
               <text x={-27 * u} y={32 * u} style={{ fontSize: 11 * u + 'px' }}>TÚ</text>
@@ -254,6 +389,13 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo }) {
         </g>
       </svg>
       {cc ? <button type="button" className="plc-mapa-todo" onClick={onTodo}><Ico n="mundo" t={16} /> Ver todo el mapa</button> : null}
+      <div className="plc-mapa-zoom" role="group" aria-label="Mover el mapa">
+        <button type="button" onClick={() => zoomBoton(1.8)} aria-label="Acercar" disabled={z.s >= ZOOM_MAX}>+</button>
+        <button type="button" onClick={() => zoomBoton(1 / 1.8)} aria-label="Alejar" disabled={z.s <= 1.001}>−</button>
+        <button type="button" className="plc-mz-tu" onClick={aTi} aria-label={foco ? 'Ir a tu ubicación aproximada' : 'Usar mi ubicación'} disabled={pidiendo}><Ico n="mira" t={18} /></button>
+        {ref.current && (Math.abs(z.s - inicial().s) > 0.01 || Math.abs(z.tx - inicial().tx) > 1) ? <button type="button" className="plc-mz-vuelve" onClick={() => setZ(inicial())} aria-label="Volver a la vista de antes">↺</button> : null}
+      </div>
+      {aviso ? <p className="plc-mapa-aviso" role="status">Ctrl + rueda para acercar · arrastra para mover</p> : null}
       <div className="plc-mapa-ley" aria-hidden="true"><span><i className="ab" />Abiertas</span>{grupos.some((g) => g.bloq) ? <span><i className="ta" />Tapadas</span> : null}
         {foco ? <span><i className="ra" />{radio} km</span> : null}</div>
     </div>
@@ -346,7 +488,7 @@ function Entrada({ e, grande, hoy, cc, nombre }) {
   const anio = e.fecha > masDias(hoy, 60) ? f.getUTCFullYear() : '';
   const dist = kmTx(e.p.km);
   return (
-    <li className={'plc-en' + (grande ? ' grande con-af' : '') + (esHoy ? ' hoy' : manana ? ' manana' : '') + (e.vecino ? ' vec' : '')}>
+    <li className={'plc-en' + (grande ? ' grande con-af' : '') + (esHoy ? ' hoy' : manana ? ' manana' : '') + (e.vecino ? ' vec' : '')} style={estiloDe(colDe(e.p))}>
       <div className="plc-en-talon" aria-hidden="true">
         <span className="plc-en-dsem">{corto(DIAS[f.getUTCDay()])}</span>
         <b>{f.getUTCDate()}</b>
@@ -366,6 +508,7 @@ function Entrada({ e, grande, hoy, cc, nombre }) {
           <div className="plc-en-pie">
             <span className="plc-en-acc">
               {e.link ? <a className="plc-en-a" href={e.link} target="_blank" rel="noopener noreferrer" aria-label={'El anuncio de ' + nombre(e.ig) + ' en Instagram'}>Ver anuncio</a> : null}
+              {lugarBueno(e.lugar) ? <a className="plc-en-a" href={comoLlegar(e.p, lugarBueno(e.lugar))} target="_blank" rel="noopener noreferrer" aria-label={'Cómo llegar a ' + nombre(e.ig)}>Cómo llegar</a> : null}
               <button type="button" className="plc-en-a plc-en-sh" onClick={() => compartirEntrada(e, nombre, hoy)} aria-label={'Compartir la entrada de ' + nombre(e.ig)}><Ico n="compartir" t={14} /> Compartir</button>
             </span>
             {grande ? (
@@ -458,7 +601,7 @@ function Ficha({ p, prox, ev, hoy }) {
   const hora = ev && ev.hora ? ev.hora : p.fija && p.fija.hora && prox === proximoDia(p.fija.dia, hoy) ? p.fija.hora : '';
   const lugar = lugarBueno(ev && ev.lugar) || (p.fija ? lugarBueno(p.fija.lugar) : '');
   return (
-    <div className="plc-ficha">
+    <div className="plc-ficha" style={estiloDe(colDe(p))}>
       <div className="plc-ficha-cab">
         <Logo p={p} cls="plc-logo ficha" />
         <div>
@@ -479,6 +622,7 @@ function Ficha({ p, prox, ev, hoy }) {
       <div className="plc-ficha-b">
         <a className="btn blanco chico" href={igUrl(p.ig)} target="_blank" rel="noopener noreferrer">@{p.ig}</a>
         {ev && ev.link ? <a className="btn borde chico" href={ev.link} target="_blank" rel="noopener noreferrer">Ver anuncio</a> : null}
+        <a className="btn borde chico plc-llegar" href={comoLlegar(p, lugar)} target="_blank" rel="noopener noreferrer"><Ico n="mira" t={14} /> Cómo llegar</a>
       </div>
     </div>
   );
@@ -854,7 +998,7 @@ export function Plazas({ liga, dc }) {
             const f = prox[p.ig];
             const t = p.seguidores >= 20000 ? ' t1' : p.seguidores >= 5000 ? ' t2' : '';
             return (
-              <span key={p.ig + i} className="plc-item">
+              <span key={p.ig + i} className="plc-item" style={estiloDe(colDe(p))}>
                 <Nom cls={'plc-nom' + t} activo={p.ig === selIg} hacer={() => setElegida(p.ig === selIg && !pc ? '' : p.ig)}>
                   <Logo p={p} cls="plc-logo n" />{p.nombre}{f ? <small className={f === hoy ? 'hoy' : ''}>{f === hoy ? 'hoy' : f === masDias(hoy, 1) ? 'mañana' : fechaCorta(f, hoy).replace(/^\S+ /, '')}</small> : null}
                 </Nom>
@@ -924,13 +1068,21 @@ export function Plazas({ liga, dc }) {
   const sinTx = enCerca ? 'Ninguna plaza a menos de ' + radio + ' km de ti anunció fecha todavía; cuando una publique, aparece acá. Mientras, lo más cerca que tiene fecha:'
     : 'Ninguna plaza ' + (cc ? 'de ' + nomPais(cc) + ' ' : '') + 'anunció fecha todavía; cuando una publique, aparece acá. Mientras, lo más cerca que tiene fecha:';
 
+  // 📍 tu escena: tu país (el de tu cuenta, o donde te ubicamos) y tu ciudad (la de la plaza más cerca)
+  const ccEsc = yoCc || ccGente || '';
+  const [pa, pb] = COL_PAIS[ccEsc] || [];
+  const estEsc = pa ? { '--pa': pa, '--pat': tintaDe(pa), '--pb': pb || pa, '--pbt': tintaDe(pb || pa) } : undefined;
+  const cercanas = R ? R.plazas.filter((p) => typeof p.km === 'number').slice(0, 7) : [];
+  const ciudadEsc = foco && ciudadMasCerca ? ciudadMasCerca.ciudad : '';
   return (
     <ArchivoCtx.Provider value={R ? { archivo: R.archivo || {}, archivo_n: R.archivo_n || {} } : null}>
-    <div className="plc">
+    <div className="plc" style={estEsc}>
       <div className="escena plc-esc">
         <header className="plc-cab">
           <div className="plc-cab-tx">
-            <h1 className="plc-h1"><span>Plazas</span> <span>cerca de ti</span></h1>
+            {ciudadEsc ? (
+              <h1 className={'plc-h1 esc' + (pa ? ' col' : '')}><span>Plazas cerca de</span> <span className="plc-h1-ciu" style={{ '--n': Math.max(6, ...ciudadEsc.split(/\s+/).map((w) => w.length)) }}>{ciudadEsc}</span></h1>
+            ) : <h1 className="plc-h1"><span>Plazas</span> <span>cerca de ti</span></h1>}
             <p className="plc-sub">Las plazas, ligas y colectivos de freestyle cerca de ti y de toda la región, con sus próximas fechas.
               Salen de lo que publican en Instagram: si una no publicó en 4 meses, no aparece.</p>
             {R ? (
@@ -946,6 +1098,10 @@ export function Plazas({ liga, dc }) {
               </div>
             ) : null}
           </div>
+          {cercanas.length > 2 ? (
+            <div className="plc-stk" aria-hidden="true">{cercanas.map((p, i) => (
+              <span key={p.ig} className="plc-stk-i" style={{ '--r': ((h32(p.ig) % 15) - 7) + 'deg', '--i': i }}><Logo p={p} cls="plc-logo stk" /></span>))}</div>
+          ) : null}
           {R && total ? (
             <dl className="plc-cifras">
               {foco ? <div><dt>A {radio} km de ti</dt><dd>{nCerca}</dd></div> : null}
@@ -996,7 +1152,8 @@ export function Plazas({ liga, dc }) {
                     {paises.length > nTop ? <button type="button" className="btn borde2 chico plc-mas-p" onClick={() => setTodosP(true)}>Ver los {paises.length} países</button> : null}
                   </div>
                   <div className="plc-mapa-w">
-                    <Mapa grupos={grupos} cc={cc} ciudad={ciudad} foco={foco} radio={radio} onPin={onPin} onTodo={() => elegir('', '')} />
+                    <Mapa grupos={grupos} cc={cc} ciudad={ciudad} foco={foco} radio={radio} onPin={onPin} onTodo={() => elegir('', '')}
+                      gps={!!gps} onUbicar={pedirUbicacion} pidiendo={gpsEstado === 'pide'} />
                     <p className="plc-mapa-pie">{cc ? 'Toca una ciudad para encontrarla en el cartel.' : 'Toca un punto para ir a ese país.'}</p>
                   </div>
                 </div>
@@ -1006,7 +1163,7 @@ export function Plazas({ liga, dc }) {
                 <section className="sec plc-mes" aria-labelledby="plc-m">
                   <div className="sec-t"><h2 id="plc-m">Las plazas del mes</h2><span className="plc-cuenta">Las de más movimiento en 30 días</span></div>
                   <ol className="plc-mes-l">{R.del_mes.filter((x) => porIg[x.ig]).map((x, i) => { const p = porIg[x.ig]; return (
-                    <li key={x.ig} className={i === 0 ? 'uno' : ''}>
+                    <li key={x.ig} className={i === 0 ? 'uno' : ''} style={estiloDe(colDe(p))}>
                       <button type="button" onClick={() => { elegir(p.cc, p.cc + '|' + p.ciudad); setElegida(p.ig); }}>
                         <span className="plc-mes-n">{i + 1}</span><Logo p={p} cls="plc-logo mes" />
                         <span className="plc-mes-tx"><b>{p.nombre}</b><span><Bandera cc={p.cc} cls="plc-flag" />{p.ciudad}</span>

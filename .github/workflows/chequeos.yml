@@ -200,6 +200,8 @@ jobs:
           node bot/pase_dc_prueba.mjs
           # 🖼️ y cada imagen de premio que pide bot/pase_dc.js está en bot/paginas/discord/pase/, de 256×256 y liviana
           python herramientas/pase_premios_png.py --auto
+          # 🎨 los colores de bandera de la página de Plazas (06/12/2026) salen de 04_Pais/banderas: que el json esté al día
+          python herramientas/colores_pais.py --auto
           # 🗂️ los botones de los foros de DRA (28/11/2026): cómo ascender, los próximos eventos de un socio, cómo entrar a una
           # crew («Pedir entrar» es /crew unirme), la tabla de una liga; sin R2 o sin el dato, un aviso. La otra punta —que lo
           # que se publica sólo usa estos botones— la mira `python bot/foros_dra.py --auto`
