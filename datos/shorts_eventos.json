@@ -516,7 +516,8 @@
    "run": 47660557354,
    "res": "mal",
    "listos": 0,
-   "falla": "salió mal dos veces: 0 shorts"
+   "falla": "salió mal dos veces: 0 shorts",
+   "avisado": true
   }
  }
 }
