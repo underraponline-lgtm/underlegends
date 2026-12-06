@@ -65,7 +65,7 @@ export const GRUPOS = [
   ['Eventos', '#/eventos', [['Calendario', '#/eventos', 'Todos los torneos y la campana', 'eventos'], ['Competencias', '#/competencias', 'La Copa, la Liga de 10 y la Rapid', 'competencias'],
     ['Ligas', '#/ligas', 'Las ligas de cada servidor', 'ligas'],
     // 🗺️ Plazas cerca de ti (05/12/2026, Dlx: «1, ambos»): dentro de Eventos Y como sección propia, abajo
-    ['Plazas cerca de ti', '#/plazas', 'Las plazas y ligas a menos de 150 km de ti', 'mira']]],
+    ['Plazas cerca de ti', '#/plazas', 'Las plazas y ligas a menos de 150 km de ti', 'plazas']]],
   ['Plazas', '#/plazas'],
   ['Pase rapero', '#/pase'],
   ['Publicaciones', '#/publicaciones'],

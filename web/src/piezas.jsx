@@ -41,6 +41,9 @@ const TRAZOS = {
   guia: <><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z" /><path d="M4 20.5A2.5 2.5 0 016.5 18H20v3H6.5" /></>,
   // 🏟️ Ligas (16/10/2026): una tabla con su encabezado, el puesto y el nombre
   ligas: <><rect x="3.5" y="4" width="17" height="16" rx="1" /><path d="M3.5 9h17M3.5 14h17M8.5 9v11" /></>,
+  // 📍 Plazas cerca de ti (06/12/2026, Dlx: «que tenga su ícono»): un pin de mapa con un micrófono adentro. Antes usaba
+  // la mira, que es la de Most Wanted
+  plazas: <><path d="M12 21.5s-7-5.8-7-11.5a7 7 0 0114 0c0 5.7-7 11.5-7 11.5z" /><rect x="10.2" y="6" width="3.6" height="5.4" rx="1.8" /><path d="M8.8 10.4a3.2 3.2 0 006.4 0M12 13.6v1.6" /></>,
   // 🏛️ el Salón de la fama (16/10/2026): un pedestal con su estrella
   salon: <><path d="M12 3.5l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z" /><path d="M6 20.5h12M8 20.5v-3h8v3" /></>,
   // los que faltaban para la tira de abajo del celular (02/10/2026): el pase es una entrada, la tienda una bolsa

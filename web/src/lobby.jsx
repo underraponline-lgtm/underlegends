@@ -29,6 +29,7 @@ function hayMesAbierto(liga) {
 }
 import { esDoble, eventoDelBoton, ganador, lados, llaveEnVivo, momentosLlave } from './arriba.jsx';
 import { AhoraMismo } from './ahora_mismo.jsx';
+import { PnPlazas } from './plazas_inicio.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
 const leer = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
@@ -604,6 +605,8 @@ export function Lobby({ liga, dc, enc }) {
         <PnEventos liga={liga} ancho />
         <PnServidor liga={liga} />
       </div>
+      {/* 📍 las plazas cerca de ti (06/12/2026, Dlx: «que las plazas sean visibles tanto desde el inicio»): plazas_inicio.jsx */}
+      <PnPlazas />
     </section>
   );
 }

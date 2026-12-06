@@ -7462,6 +7462,9 @@ a.qn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .tabbar.e .tb-tira > a:nth-child(-n+4),.tabbar.e > .tb-yo{width:calc(var(--u,68px) - 4px);padding:0 2px}
 /* 🆕 las cinco del que llega (la F): quietas, sin nada que deslizar */
 .tabbar.e.novato .tb-tira{overflow:visible;scroll-snap-type:none}
+/* 📍 y desde que se sumó Plazas (06/12/2026) son cinco: todas del mismo ancho de una unidad, con la letra un punto más chica */
+.tabbar.e.novato .tb-tira > a:not(.tb-jg){width:calc(var(--u,58px) - 4px);min-width:0;padding:0 1px;font-size:12px;letter-spacing:.02em}
+.tabbar.e.novato > .tb-yo{font-size:12px;letter-spacing:.02em}
 /* 👤 Tú (o Entrar), fijo a la derecha y del mismo ancho que las demás: como en la 6.78 */
 .tabbar.e > .tb-yo.on{background:#F6F6F6;color:#030304;box-shadow:none}
 @media (prefers-reduced-motion: no-preference){
@@ -8009,3 +8012,34 @@ a.qn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .app.calma .pfl{animation:none}
 @media (prefers-reduced-motion: reduce){.pfl{animation:none}}
 .app:has(.rc,.rc-velo,[aria-modal="true"],dialog[open],.hv-ov,.vk,.x-menu,.tv-velo,.ps-velo,.nvp-velo,.vid-fondo,.tb-globo,.tb-hoja,.tb-ev,.nvt,.promo-pago,.modt-esconder,.rk-lugar,.lk-barra,.ves-guardar,.iv9-guardar) .pfl{display:none}
+
+/* 📍 PLAZAS CERCA DE TI, EN EL INICIO (06/12/2026, plazas_inicio.jsx): tres plazas con su logo, su ciudad, la distancia y la
+   próxima fecha. Oscura en los dos temas, como el panel; el color de cada plaza, sólo en el aro del logo */
+/* vacía: de 1 px y en el flujo, sin nada que se vea: con display:none o alto cero el IntersectionObserver no la ve nunca
+   (medido en Chrome) y no pide las plazas */
+.pz-ini.vacio{height:1px;margin:0;padding:0;border:0;overflow:hidden;background:none}
+/* ⚖️ simétrica con el panel (Dlx: «que sea simétrico»): el mismo borde, el mismo fondo y el mismo aire que los cuadros de arriba */
+.pz-ini{margin-top:0;padding:12px;border:1.5px solid var(--borde2,#2A2C31);background:#0B0C0E;color:#F6F6F6}
+.pz-ini-cab{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"i t v" "i s v";column-gap:10px;align-items:center;margin-bottom:12px}
+.pz-ini-ico{grid-area:i;display:grid;place-items:center;width:40px;height:40px;background:var(--verde,#29B298);color:#030304}
+.pz-ini-cab h3{grid-area:t;margin:0;font:900 18px/1.05 Archivo,sans-serif;font-stretch:115%;text-transform:uppercase}
+.pz-ini-cab small{grid-area:s;font:700 13px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#A5A5A0}
+.pz-ini-ver{grid-area:v;display:inline-flex;align-items:center;min-height:40px;padding:0 12px;background:#F6F6F6;color:#030304;
+  font:800 13px/1 Archivo,sans-serif;text-transform:uppercase;text-decoration:none}
+.pz-ini-ver:focus-visible,.pz-ini-l a:focus-visible{outline:2px solid var(--verde,#29B298);outline-offset:2px}
+.pz-ini-l{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr}
+.pz-ini-l a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;height:100%;padding:10px 12px;background:#141518;color:#F6F6F6;
+  text-decoration:none;border-top:3px solid var(--pc);transition:background-color 150ms ease}
+@media (hover:hover){.pz-ini-l a:hover{background:#1F1F24}}
+.pz-ini-logo{display:block;width:48px;height:48px;border-radius:4px;object-fit:cover;background:#2A2A30;box-shadow:0 0 0 2px var(--pc)}
+.pz-ini-tx{display:grid;gap:3px;min-width:0}
+.pz-ini-tx b{font:900 14.5px/1.15 Archivo,sans-serif;font-stretch:108%;text-transform:uppercase;overflow-wrap:break-word}
+.pz-ini-tx>span{display:flex;align-items:center;gap:5px;min-width:0;font:600 12.5px/1.25 Archivo,sans-serif;color:#B4B4B4}
+.pz-ini-flag{width:18px;height:12px;flex:none}
+.pz-ini-tx em{font:700 13px/1.1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#F6F6F6}
+.pz-ini-tx em.hoy{color:#FF5FA2}
+.pz-ini-tx em.sin{color:#8A8A85}
+@media (max-width: 760px){
+  .pz-ini-l{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:8px}
+  .pz-ini-cab{grid-template-areas:"i t v" "i s v"}
+}

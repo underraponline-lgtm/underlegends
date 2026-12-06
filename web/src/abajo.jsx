@@ -692,7 +692,9 @@ function HojaEventos({ liga, j, cara, pagina, sale, onCerrar, x, boton }) {
 // mucho). En tu navegador la barra nunca se achica (`lg:barra-max`), aunque una temporada nueva te baje el nivel. Todo
 // sigue en el ☰: crecer es lo que está a mano, no lo que existe
 // 🎬 Reels va pegado a la E, del lado del Ranking (24/11/2026)
-const TIRA = [['inicio', 'Inicio', '#/'], ['ranking', 'Ranking', '#/ranking'], null, ['reels', 'Videos', '#/videos'], ['pase', 'Pase', '#/pase'],
+// 📍 Plazas, pegada a Videos (06/12/2026, Dlx: «que las plazas sean visibles… tanto en PC y en celular, porque en celular
+// no se ve»): estaba sólo adentro de la hoja de Eventos y en el ☰
+const TIRA = [['inicio', 'Inicio', '#/'], ['ranking', 'Ranking', '#/ranking'], null, ['reels', 'Videos', '#/videos'], ['plazas', 'Plazas', '#/plazas'], ['pase', 'Pase', '#/pase'],
   ['publicaciones', 'Publicaciones', '#/publicaciones'], ['competencias', 'Competencias', '#/competencias'], ['ligas', 'Ligas', '#/ligas'],
   ['crews', 'Crews', '#/crews'], ['tarjetas', 'Tarjetas', '#/tarjetas'], ['salon', 'Salón', '#/salon'], ['socios', 'Socios', '#/socios'],
   ['guia', 'Guía', '#/guia']];
@@ -700,7 +702,7 @@ const TIRA = [['inicio', 'Inicio', '#/'], ['ranking', 'Ranking', '#/ranking'], n
 // verlo»): sin cuenta la barra no los traía, y con cuenta llegaban con el nivel. Ahora van en las dos, sin nivel. Sin cuenta
 // ocupan el lugar de la Guía: con seis, la Guía quedaba debajo de «Entrar» y no se podía tocar (medido a 360, 390 y 430). La
 // Guía sigue en el ☰ y con cuenta vuelve a la barra
-const NOVATO = [TIRA[0], TIRA[1], null, TIRA.find((x) => x && x[0] === 'reels')];
+const NOVATO = [TIRA[0], TIRA[1], null, TIRA.find((x) => x && x[0] === 'reels'), TIRA.find((x) => x && x[0] === 'plazas')];
 export const NIVEL_SECC = { publicaciones: 1, guia: 1, competencias: 2, ligas: 2, crews: 3, tarjetas: 3, salon: 5, socios: 5 };
 const NOMBRE_SECC = Object.fromEntries(TIRA.filter(Boolean).map(([k, n]) => [k, n]));
 const ls = {
@@ -851,12 +853,15 @@ export function Tabbar({ liga, dc, pagina = '' }) {
   useLayoutEffect(() => {
     const b = nav.current;
     if (!b) return undefined;
-    const medir = () => { const w = b.getBoundingClientRect().width; if (w) b.style.setProperty('--u', (w / 5.6).toFixed(3) + 'px'); };
+    // 📍 sin cuenta son cinco casillas, EN JUEGO y Entrar (06/12/2026: se sumó Plazas): 6,6 unidades. Su barra no se desliza,
+    // así que tienen que entrar todas: con 5,6 Plazas quedaba debajo de «Entrar» y no se podía tocar (medido a 360, 390 y 430)
+    const div = novato ? 6.6 : 5.6;
+    const medir = () => { const w = b.getBoundingClientRect().width; if (w) b.style.setProperty('--u', (w / div).toFixed(3) + 'px'); };
     medir();
     let ro = null;
     try { ro = new ResizeObserver(medir); ro.observe(b); } catch (e) { window.addEventListener('resize', medir); }
     return () => { if (ro) ro.disconnect(); else window.removeEventListener('resize', medir); };
-  }, []);
+  }, [novato]);
   // 👉 la que se ve, siempre entera: al cambiar de página la tira se corre hasta ella (sin animar si apagaste las animaciones)
   useEffect(() => {
     const t = tira.current;
