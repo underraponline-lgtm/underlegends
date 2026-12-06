@@ -1,46 +1,6 @@
 {
  "_leeme": "El reloj de bot/fuera.py: desde qué día le sobra cada tarjeta a cada carpeta de R2 (`verificados.puede()`). A los 7 días seguidos se borra esa tarjeta (Dlx, 27/09/2026). No se edita a mano.",
  "desde": {
-  "agentesombra": {
-   "bloq-competitivo": "2026-11-29",
-   "bloq-pais": "2026-11-29",
-   "competitivo": "2026-11-29",
-   "pais": "2026-11-29",
-   "servidor": "2026-11-29",
-   "sv-acad": "2026-11-29",
-   "sv-ch": "2026-11-29",
-   "sv-ddf": "2026-11-29",
-   "sv-dra": "2026-11-29",
-   "sv-ffa": "2026-11-29",
-   "sv-frz": "2026-11-29",
-   "sv-fvs": "2026-11-29",
-   "sv-sr": "2026-11-29",
-   "sv-urbf": "2026-11-29",
-   "temporada": "2026-11-29"
-  },
-  "christopher": {
-   "servidor": "2026-11-29",
-   "sv-ch": "2026-11-29",
-   "sv-dra": "2026-11-29",
-   "sv-ffa": "2026-11-29",
-   "sv-frz": "2026-11-29",
-   "sv-fvs": "2026-11-29",
-   "sv-urbf": "2026-11-29",
-   "temporada": "2026-11-29"
-  },
-  "dnk": {
-   "bloq-competitivo": "2026-11-29",
-   "bloq-pais": "2026-11-29",
-   "competitivo": "2026-11-29",
-   "pais": "2026-11-29",
-   "servidor": "2026-11-29",
-   "sv-acad": "2026-11-29",
-   "sv-dra": "2026-11-29",
-   "sv-ffs": "2026-11-29",
-   "sv-frz": "2026-11-29",
-   "sv-fvs": "2026-11-29",
-   "sv-urbf": "2026-11-29"
-  },
   "flama": {
    "bloq-competitivo": "2026-11-30",
    "competitivo": "2026-11-30",
@@ -51,22 +11,6 @@
    "sv-dra": "2026-11-30",
    "sv-frz": "2026-11-30",
    "sv-sr": "2026-11-30"
-  },
-  "jeixder": {
-   "bloq-competitivo": "2026-11-29",
-   "bloq-pais": "2026-11-29",
-   "competitivo": "2026-11-29",
-   "pais": "2026-11-29",
-   "servidor": "2026-11-29",
-   "sv-acad": "2026-11-29",
-   "sv-ch": "2026-11-29",
-   "sv-ddf": "2026-11-29",
-   "sv-dra": "2026-11-29",
-   "sv-ffa": "2026-11-29",
-   "sv-frz": "2026-11-29",
-   "sv-sr": "2026-11-29",
-   "sv-urbf": "2026-11-29",
-   "temporada": "2026-11-29"
   },
   "khalil": {
    "bloq-competitivo": "2026-12-02",
@@ -111,24 +55,8 @@
   }
  },
  "pasaban": 452,
- "cuando": "2026-12-06T04:33:17Z",
+ "cuando": "2026-12-06T05:03:45Z",
  "borradas": [
-  [
-   "damian",
-   "2026-10-19"
-  ],
-  [
-   "dcet",
-   "2026-10-19"
-  ],
-  [
-   "deluxe",
-   "2026-10-19"
-  ],
-  [
-   "denik",
-   "2026-10-19"
-  ],
   [
    "didyer",
    "2026-10-19"
@@ -912,6 +840,22 @@
   [
    "deuxs",
    "2026-12-05"
+  ],
+  [
+   "agentesombra",
+   "2026-12-06"
+  ],
+  [
+   "christopher",
+   "2026-12-06"
+  ],
+  [
+   "dnk",
+   "2026-12-06"
+  ],
+  [
+   "jeixder",
+   "2026-12-06"
   ]
  ]
 }

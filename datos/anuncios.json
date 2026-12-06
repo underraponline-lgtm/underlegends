@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-06T04:26:02+00:00",
+ "cuando": "2026-12-06T04:56:20+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9693,6 +9693,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "FRZ",
+   "canal": "➣「📩」anuncios",
+   "tit": "FINAL NACIONAL CHILE 2026",
+   "tx": "Cerramos la primera nacional rumbo a la Final Internacional 2026 y tenemos al primer clasificado. 🇦🇷 MCO venció a 🇨🇱 Ceim en la final, donde terminó coronándose, así llevándose el título de .",
+   "cuando": "2026-12-06T04:49:54",
+   "msg_id": "1578996887661453442",
+   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1578996887661453442"
+  },
+  {
    "servidor": "LKR",
    "canal": "🐉ANUNCIOS",
    "tit": "YA CON ESTO TERMINAMOS A LOS CAPITÁNES EN BREVE MOSTRAREMOS LA LISTA DE LOS POSIBLES CONVO",
@@ -9817,15 +9826,6 @@
    "cuando": "2026-12-03T22:20:12",
    "msg_id": "1578174041179557948",
    "link": "https://discord.com/channels/838593179187544064/850777668386291712/1578174041179557948"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "tit": "MICRO DE ORO 2026",
-   "tx": "Estamos en el ultimo mes de la temporada 2026 y asi se encuentra el top tres de los Rookies del año; 🥇 | 🇦🇷 (6to tabla general) 🥈 | 🇦🇷 (8vo tabla general) 🥉 | 🇲🇽 (17mo tabla general)",
-   "cuando": "2026-12-03T04:39:42",
-   "msg_id": "1577907157234483210",
-   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1577907157234483210"
   },
   {
    "servidor": "SGR",
