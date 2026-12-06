@@ -5301,6 +5301,13 @@
      0,
      0
     ],
+    "ARON EL ARTE": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
     "ASUKA": [
      0,
      0,
@@ -6248,7 +6255,7 @@
     ],
     "Mito": [
      0,
-     12,
+     11,
      0,
      0,
      0
@@ -14809,10 +14816,10 @@
      0
     ],
     "PRAISERIZA": [
-     "Mito",
+     "Colesito",
      "escena",
      null,
-     1
+     0
     ],
     "PUNISHER": [
      "Lord Viruzz",
@@ -15243,14 +15250,9 @@
      0
     ],
     "Trelok": [
-     "Mito",
-     "revancha",
-     [
-      553,
-      "SR",
-      "31/10",
-      "semifinales"
-     ],
+     "BNA",
+     "escena",
+     null,
      0
     ],
     "Trot": [
@@ -17377,7 +17379,7 @@
     "OKAM": 300,
     "Oasis": 300,
     "Over": 2900,
-    "PRAISERIZA": 900,
+    "PRAISERIZA": 300,
     "Paria": 300,
     "Pcyka": 300,
     "PichulaMc": 300,
@@ -20344,14 +20346,9 @@
      0
     ],
     "Trelok": [
-     "Mito",
-     "revancha",
-     [
-      553,
-      "SR",
-      "31/10",
-      "semifinales"
-     ],
+     "Deuxs",
+     "escena",
+     null,
      0
     ],
     "Tuca": [
@@ -20394,7 +20391,7 @@
      0
     ],
     "Vandu": [
-     "Colesito",
+     "Mito",
      "escena",
      null,
      0
@@ -20890,14 +20887,14 @@
      0
     ],
     "Abyssus": [
-     2,
+     3,
      3,
      0,
      0,
      0
     ],
     "Adriagner": [
-     0,
+     1,
      4,
      0,
      0,
@@ -20925,7 +20922,7 @@
      0
     ],
     "Ariaxer": [
-     1,
+     2,
      2,
      0,
      0,
@@ -21016,7 +21013,7 @@
      0
     ],
     "Colesito": [
-     0,
+     1,
      1,
      0,
      0,
@@ -21037,7 +21034,7 @@
      0
     ],
     "Crk": [
-     0,
+     1,
      1,
      1,
      0,
@@ -21072,7 +21069,7 @@
      0
     ],
     "DarnBless": [
-     1,
+     2,
      3,
      0,
      0,
@@ -21128,7 +21125,7 @@
      0
     ],
     "Elias🇲🇽": [
-     0,
+     1,
      1,
      0,
      0,
@@ -21156,7 +21153,7 @@
      0
     ],
     "GHV": [
-     0,
+     1,
      1,
      0,
      0,
@@ -21198,7 +21195,7 @@
      0
     ],
     "Hades": [
-     0,
+     1,
      1,
      0,
      0,
@@ -21254,7 +21251,7 @@
      0
     ],
     "Keider": [
-     1,
+     2,
      3,
      1,
      0,
@@ -21352,7 +21349,7 @@
      0
     ],
     "MCO": [
-     2,
+     3,
      9,
      0,
      0,
@@ -21394,14 +21391,14 @@
      0
     ],
     "Makmah": [
-     1,
+     2,
      6,
      0,
      1,
      0
     ],
     "Marcos": [
-     0,
+     1,
      2,
      0,
      0,
@@ -21422,7 +21419,7 @@
      0
     ],
     "Mito": [
-     2,
+     3,
      4,
      0,
      0,
@@ -21436,7 +21433,7 @@
      0
     ],
     "Molusco": [
-     0,
+     1,
      3,
      0,
      0,
@@ -21506,7 +21503,7 @@
      0
     ],
     "Oasis": [
-     1,
+     2,
      3,
      0,
      0,
@@ -21527,14 +21524,14 @@
      0
     ],
     "Paria": [
-     1,
+     2,
      2,
      0,
      0,
      0
     ],
     "Pcyka": [
-     0,
+     1,
      2,
      1,
      0,
@@ -21562,7 +21559,7 @@
      0
     ],
     "Provenza": [
-     2,
+     3,
      4,
      0,
      0,
@@ -21604,7 +21601,7 @@
      0
     ],
     "Sanito": [
-     1,
+     2,
      2,
      3,
      0,
@@ -21639,7 +21636,7 @@
      0
     ],
     "Snow": [
-     1,
+     2,
      2,
      0,
      0,
@@ -21660,7 +21657,7 @@
      0
     ],
     "Valen": [
-     1,
+     2,
      2,
      0,
      0,
@@ -21737,7 +21734,7 @@
      0
     ],
     "tadeo": [
-     0,
+     1,
      1,
      0,
      0,
@@ -21769,15 +21766,16 @@
     "0223 🇧🇧": 300,
     "3279 🇧🇭": 300,
     "Abyssus": 300,
-    "Adriagner": 600,
+    "Adriagner": 900,
     "Agus": 800,
     "Ariaxer": 300,
     "BLITZ": 1300,
     "BTRX": 300,
     "Calíz": 300,
     "Chente": 300,
+    "Colesito": 300,
     "Corvo": 1000,
-    "Crk": 1000,
+    "Crk": 1300,
     "Cronox": 300,
     "Céim": 600,
     "DANCOLL": 1000,
@@ -21788,10 +21786,13 @@
     "Drexx": 300,
     "Dynoco": 600,
     "EIDP": 300,
+    "Elias🇲🇽": 300,
     "Eze": 300,
+    "GHV": 300,
     "Gcnehitor": 300,
     "Geoka": 600,
     "Gus": 900,
+    "Hades": 300,
     "Inku": 300,
     "Jaber": 300,
     "Julda": 300,
@@ -21806,8 +21807,9 @@
     "MD": 300,
     "Magic": 300,
     "Makmah": 1700,
-    "Marcos": 600,
+    "Marcos": 900,
     "Mito": 1500,
+    "Molusco": 300,
     "Musicdum": 300,
     "NXUZ": 300,
     "NZ": 1000,
@@ -21817,7 +21819,7 @@
     "Over": 300,
     "PAPA DE TOALLIN": 300,
     "Paria": 300,
-    "Pcyka": 1600,
+    "Pcyka": 1900,
     "Provenza": 900,
     "Refran": 1000,
     "Saiko": 600,
@@ -21831,6 +21833,7 @@
     "Zignos": 300,
     "kardex": 300,
     "manu🇦🇷": 300,
+    "tadeo": 300,
     "xclu🇮🇴": 300,
     "yinn": 300
    }
@@ -21855,7 +21858,7 @@
   "Abraham": 300,
   "AbrahamH": 4000,
   "Abyssus": 6800,
-  "Adriagner": 5300,
+  "Adriagner": 5600,
   "Agente sombra": 600,
   "Agus": 10400,
   "Akuseru": 1500,
@@ -21901,10 +21904,10 @@
   "Chop": 5300,
   "Cinexfilo": 1200,
   "Ciro": 300,
-  "Colesito": 8800,
+  "Colesito": 9100,
   "Corvo": 2000,
   "CrisZJ": 5700,
-  "Crk": 3800,
+  "Crk": 4100,
   "Cronox": 5100,
   "Céim": 600,
   "DANCOLL": 1000,
@@ -21941,6 +21944,7 @@
   "Eclipsito": 4200,
   "Efimero": 300,
   "El Wachin": 600,
+  "Elias🇲🇽": 300,
   "Eliot": 2900,
   "Elsoolar": 300,
   "EmiZor": 2100,
@@ -21967,6 +21971,7 @@
   "Forza": 600,
   "Fritz": 600,
   "GARZXI": 300,
+  "GHV": 300,
   "Gcnehitor": 300,
   "Geoka": 6600,
   "Gero": 300,
@@ -21978,6 +21983,7 @@
   "HAT": 300,
   "HH": 300,
   "HOTU": 1000,
+  "Hades": 300,
   "Hardcore": 300,
   "Hassan": 300,
   "Hedorah": 600,
@@ -22076,7 +22082,7 @@
   "Malva": 300,
   "Manolito🇨🇴": 300,
   "Manteca mantecosa 🇨🇾": 300,
-  "Marcos": 3400,
+  "Marcos": 3700,
   "Mark98": 1600,
   "Marley🇦🇷": 300,
   "Marto AR": 3500,
@@ -22095,7 +22101,7 @@
   "Minis": 300,
   "Mito": 8400,
   "Mochi DG": 300,
-  "Molusco": 6700,
+  "Molusco": 7000,
   "Monet": 2200,
   "Mosquitrap 🦟": 5000,
   "Motera": 4200,
@@ -22126,12 +22132,12 @@
   "Over": 10900,
   "PAPA DE TOALLIN": 300,
   "PIERR🇵🇪": 300,
-  "PRAISERIZA": 8300,
+  "PRAISERIZA": 7700,
   "PROMETHEUS BIB 🇨🇴": 300,
   "PUNISHER": 600,
   "Panchok": 10700,
   "Paria": 2400,
-  "Pcyka": 1900,
+  "Pcyka": 2200,
   "Personality": 300,
   "PichulaMc": 11000,
   "Pipe": 300,
@@ -22277,6 +22283,7 @@
   "rodrilp": 1500,
   "romeo": 1500,
   "setesfifi": 300,
+  "tadeo": 300,
   "tato": 300,
   "tierra sin atmosfera": 300,
   "tommyhilfiger1312🇾🇹": 300,

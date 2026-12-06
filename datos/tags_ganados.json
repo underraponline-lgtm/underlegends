@@ -1685,6 +1685,27 @@
    ]
   }
  },
+ "aronelarte": {
+  "servidor": {
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1796591198214
+   ]
+  },
+  "temporada": {
+   "🚪 DEBUT CON CORONA": [
+    "🚪 DEBUT CON CORONA",
+    "t1",
+    1796591198214
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796591198214
+   ]
+  }
+ },
  "artezzy": {
   "servidor": {
    "🏅 PODIOS": [
@@ -12869,6 +12890,11 @@
     "t1",
     1794261790120
    ],
+   "🥈 A UN PASO": [
+    "🥈 A UN PASO",
+    "t1",
+    1796591198214
+   ],
    "🦁 TEMERARIO": [
     "🦁 TEMERARIO",
     "t1",
@@ -12966,7 +12992,7 @@
     1794848577430
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x2",
+    "👑 CAMPEÓN x1",
     "t1",
     1793491575234
    ],
@@ -13019,6 +13045,11 @@
     "🛫 NÓMADA",
     "t1",
     1793936281420
+   ],
+   "🥈 SIEMPRE EN LA FINAL": [
+    "🥈 SIEMPRE EN LA FINAL",
+    "t1",
+    1796591198214
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",

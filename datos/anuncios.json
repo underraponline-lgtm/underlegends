@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-06T20:26:40+00:00",
+ "cuando": "2026-12-06T20:57:11+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9906,6 +9906,15 @@
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
+   "texto": "Gamma🇦🇷",
+   "quien": "elljonass__40884",
+   "discord_id": "1346339170288795661",
+   "msg_id": "1579235560768413798",
+   "cuando": "2026-12-06T20:38:18"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
    "texto": "GHV🇨🇷",
    "quien": "jeffrywoods20088161",
    "discord_id": "848995686098927677",
@@ -10662,19 +10671,19 @@
   {
    "servidor": "UFLUC",
    "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
-   "texto": "Adriagner🇳🇮",
-   "quien": "adriagner",
-   "discord_id": "1316490165836972104",
-   "msg_id": "1578926395646681159",
+   "texto": "SHADOW 🇨🇴 ÚLTIMA",
+   "quien": "tenacious_dragon_23394",
+   "discord_id": "1548906948307451906",
+   "msg_id": "1578926394736381953",
    "cuando": "2026-12-06T00:09:47"
   },
   {
    "servidor": "UFLUC",
    "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
-   "texto": "SHADOW 🇨🇴 ÚLTIMA",
-   "quien": "tenacious_dragon_23394",
-   "discord_id": "1548906948307451906",
-   "msg_id": "1578926394736381953",
+   "texto": "Adriagner🇳🇮",
+   "quien": "adriagner",
+   "discord_id": "1316490165836972104",
+   "msg_id": "1578926395646681159",
    "cuando": "2026-12-06T00:09:47"
   },
   {
@@ -45893,15 +45902,6 @@
    "discord_id": "1241407042195816459",
    "msg_id": "1566202912609407058",
    "cuando": "2026-10-31T21:31:13"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "texto": "vandu 🇨🇦",
-   "quien": "dfelipetor",
-   "discord_id": "613552853302378527",
-   "msg_id": "1566202889943261288",
-   "cuando": "2026-10-31T21:31:07"
   }
  ]
 }

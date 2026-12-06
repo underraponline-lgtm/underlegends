@@ -674,15 +674,6 @@
 "temporada"
 ]
 },
-"numberve": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "sosaatr": {
 "rg": "D",
 "c": [
@@ -756,6 +747,15 @@
 "rg": "D",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"numberve": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
