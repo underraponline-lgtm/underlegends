@@ -85,6 +85,12 @@
    "autor": "1574183742329852005",
    "cambio": "06/12 3:16 AM ET",
    "canal": "1487207377601040516",
+   "conf": {
+    "por": "org",
+    "prueba": true,
+    "quien": "1574183742329852005",
+    "t": 1796587212580
+   },
    "dia_pregunta": "2026-12-06",
    "donde": "llave",
    "huella": "d42c94e594ac",
