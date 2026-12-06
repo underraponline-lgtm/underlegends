@@ -1232,9 +1232,10 @@ export default {
     if (url.pathname === '/api/plazas/aviso') {
       if (req.method !== 'POST') return new Response('no', { status: 405 });
       const cab = { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' };
-      if (!sesion(req)) return new Response(JSON.stringify({ error: 'sin_sesion' }), { status: 401, headers: cab });
-      const r = await fetch(ORIGEN + '/plazas/aviso', { method: 'POST', body: (await req.text()).slice(0, 600),
-        headers: { 'content-type': 'application/json', accept: 'application/json', 'x-lg-ip': ipDe(req), 'x-lg-ses': sesion(req) } });
+      // sin sesión también va: el Worker contesta «sin_sesion» (como todas las de la cuenta)
+      const hs = { 'content-type': 'application/json', accept: 'application/json', 'x-lg-ip': ipDe(req) };
+      if (sesion(req)) hs['x-lg-ses'] = sesion(req);
+      const r = await fetch(ORIGEN + '/plazas/aviso', { method: 'POST', body: (await req.text()).slice(0, 600), headers: hs });
       return new Response(r.body, { status: r.status, headers: cab });
     }
 
