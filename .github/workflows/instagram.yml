@@ -12,11 +12,11 @@ on:
   workflow_dispatch:
     inputs:
       que:
-        description: ver (no publica) · reel · semana · noches (publica eso ya) · cuentas · afiches · plazas · imagenes · envios (leen la lista privada; afiches, plazas e imagenes dejan las plazas en la página)
+        description: ver (no publica) · reel · semana · noches (publica eso ya) · cuentas · afiches · plazas · imagenes · envios · probar (leen la lista privada; afiches, plazas e imagenes dejan las plazas en la página)
         required: true
         default: ver
         type: choice
-        options: [ver, reel, semana, noches, cuentas, afiches, plazas, imagenes, envios]
+        options: [ver, reel, semana, noches, cuentas, afiches, plazas, imagenes, envios, probar]
 
 concurrency:
   group: instagram
@@ -49,6 +49,9 @@ jobs:
           # 📍 «cuentas» (03/12/2026): comprueba un lote de la lista privada del motor (plazas_ig.py) con Business
           # Discovery. Sólo lee Instagram, y el registro dice números, nunca qué cuentas
           if [ "$QUE" = cuentas ]; then cd m && python plazas_ig.py --lote 30 2>/dev/null | grep -E '^cuentas:' || echo "cuentas: no anduvo"; exit 0; fi
+          # 🔎 «probar» (06/12/2026): pregunta por cuentas candidatas que NO están en la lista (plazas/probar.json del motor) y deja
+          # lo que dice Instagram en R2 (motor/plazas/probadas.json). El registro, sólo números
+          if [ "$QUE" = probar ]; then cd m && python plazas_ig.py --probar 2>/dev/null | grep -E '^probar:' || echo "probar: no anduvo"; exit 0; fi
           # 🗺️ y después de leer los afiches, lo que ve la página «Plazas cerca de ti» (04/12/2026): a KV (`plazas:web`), con UN
           # pedido y sólo si cambió. También en números
           # 🔁 «plazas» (la corrida diaria, 05/12/2026): refresca 40 cuentas (que «activa» siga siendo verdad), lee los
