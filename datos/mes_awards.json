@@ -16153,6 +16153,40 @@
      "orgs": [],
      "organizador": "",
      "cuentas": {}
+    },
+    "1579276606067712042": {
+     "sv": "FFA",
+     "nombre": "KOM VOL.14",
+     "mo": "2026-12-06T23:21:24Z",
+     "staff": {},
+     "orgs": [
+      {
+       "n": "Fuentes🎸💤 𓆩🪽𓆪",
+       "id": "1217564137383526470"
+      }
+     ],
+     "organizador": "",
+     "cuentas": {}
+    },
+    "1579276417370300479": {
+     "sv": "FRZ",
+     "nombre": "RED BULL FINAL NACIONAL MÉXICO",
+     "mo": "2026-12-06T23:20:39Z",
+     "staff": {
+      "jurado": [
+       "ajoel"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "ajoel",
+       "id": "563072268830244864"
+      }
+     ],
+     "organizador": "@ajoel",
+     "cuentas": {
+      "ajoel": "563072268830244864"
+     }
     }
    },
    "ver": {
