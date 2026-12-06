@@ -31481,19 +31481,19 @@
   "canal": "863207986264932372",
   "duelos": [
    [
-    "ARON EL ARTE",
+    "Mito",
     "Delux",
-    "ARON EL ARTE"
+    "Mito"
    ],
    [
-    "ARON EL ARTE",
+    "Mito",
     "Ivan",
-    "ARON EL ARTE"
+    "Mito"
    ],
    [
-    "ARON EL ARTE",
+    "Mito",
     "Erian",
-    "ARON EL ARTE"
+    "Mito"
    ],
    [
     "Trelok",
@@ -31541,9 +31541,9 @@
     "Bau"
    ],
    [
-    "ARON EL ARTE",
+    "Mito",
     "Trelok",
-    "ARON EL ARTE"
+    "Mito"
    ],
    [
     "Bau",
@@ -31551,9 +31551,9 @@
     "Bau"
    ],
    [
-    "ARON EL ARTE",
+    "Mito",
     "Bau",
-    "ARON EL ARTE"
+    "Mito"
    ]
   ],
   "ev_antes": {
@@ -31569,7 +31569,7 @@
    "Velatz": 41
   },
   "fecha": "31/10",
-  "firma": "b5a25d9b10d632a3",
+  "firma": "4680e2688e166e8a",
   "msg": "1566227272355020941",
   "nombre": "SNAKE INSIGNIA 7 8",
   "num": 553,
@@ -31581,7 +31581,7 @@
   "t": "2026-10-31T23:24:37Z",
   "tabla": [
    [
-    "ARON EL ARTE",
+    "Mito",
     "Campeón",
     10000
    ],
@@ -33790,7 +33790,7 @@
    "OEP": 2
   },
   "fecha": "03/11",
-  "firma": "1693409dc0442819",
+  "firma": "53fe91856e8e240d",
   "msg": "1567309579967144037",
   "nombre": "Rayos y Centellas",
   "num": 564,
@@ -36735,7 +36735,7 @@
    "Yor": 4
   },
   "fecha": "06/11",
-  "firma": "c2b64e1411ad17ed",
+  "firma": "06080ae44f4a04a3",
   "msg": "1568457450267484231",
   "nombre": "FAT BATTLES PALOOZA FECHA 10 FINALS",
   "num": 576,
@@ -38848,7 +38848,7 @@
    "NXUZ": 36
   },
   "fecha": "07/11",
-  "firma": "ca5b2bd09744f1aa",
+  "firma": "c2803f10fa5832fa",
   "msg": "1569508050510028801",
   "nombre": "MF DOOM Y MADLIB EDICION 1",
   "num": 586,
@@ -42831,7 +42831,7 @@
    "crakero": 4
   },
   "fecha": "11/11",
-  "firma": "ba4fee644831a9d4",
+  "firma": "418ef120583d759b",
   "msg": "1570271710903537776",
   "nombre": "GALACTICOS DEL FREESTYLE VOL.1",
   "num": 608,
@@ -55370,7 +55370,7 @@
    "replisan": 3
   },
   "fecha": "21/11",
-  "firma": "2711fd7241f6259f",
+  "firma": "f643331506b65fbe",
   "msg": "1573909518906298399",
   "nombre": "BOOM BAP STYLE",
   "num": 671,

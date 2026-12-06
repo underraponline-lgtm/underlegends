@@ -5301,13 +5301,6 @@
      0,
      0
     ],
-    "ARON EL ARTE": [
-     0,
-     1,
-     0,
-     0,
-     0
-    ],
     "ASUKA": [
      0,
      0,
@@ -6255,7 +6248,7 @@
     ],
     "Mito": [
      0,
-     11,
+     12,
      0,
      0,
      0
@@ -14816,10 +14809,10 @@
      0
     ],
     "PRAISERIZA": [
-     "Colesito",
+     "Mito",
      "escena",
      null,
-     0
+     1
     ],
     "PUNISHER": [
      "Lord Viruzz",
@@ -15250,9 +15243,14 @@
      0
     ],
     "Trelok": [
-     "BNA",
-     "escena",
-     null,
+     "Mito",
+     "revancha",
+     [
+      553,
+      "SR",
+      "31/10",
+      "semifinales"
+     ],
      0
     ],
     "Trot": [
@@ -17379,7 +17377,7 @@
     "OKAM": 300,
     "Oasis": 300,
     "Over": 2900,
-    "PRAISERIZA": 300,
+    "PRAISERIZA": 900,
     "Paria": 300,
     "Pcyka": 300,
     "PichulaMc": 300,
@@ -20346,9 +20344,14 @@
      0
     ],
     "Trelok": [
-     "Deuxs",
-     "escena",
-     null,
+     "Mito",
+     "revancha",
+     [
+      553,
+      "SR",
+      "31/10",
+      "semifinales"
+     ],
      0
     ],
     "Tuca": [
@@ -20391,7 +20394,7 @@
      0
     ],
     "Vandu": [
-     "Mito",
+     "Colesito",
      "escena",
      null,
      0
@@ -22132,7 +22135,7 @@
   "Over": 10900,
   "PAPA DE TOALLIN": 300,
   "PIERR🇵🇪": 300,
-  "PRAISERIZA": 7700,
+  "PRAISERIZA": 8300,
   "PROMETHEUS BIB 🇨🇴": 300,
   "PUNISHER": 600,
   "Panchok": 10700,

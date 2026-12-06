@@ -13584,6 +13584,28 @@
    "b": "FORCE",
    "ganador": "MAKMA",
    "votos": "1–0"
+  },
+  "1579241756594143283": {
+   "id": "1579241756594143283",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796590975665,
+   "a": "RIZAS TAM",
+   "b": "PARK JI SUNG NEO",
+   "ganador": "PARK JI SUNG NEO",
+   "votos": "1–0"
+  },
+  "1579242792255750317": {
+   "id": "1579242792255750317",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796591222586,
+   "a": "DARNBLES NEXUS",
+   "b": "MITO LEONAR T",
+   "ganador": "MITO LEONAR T",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16066,8 +16088,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1796588626249,
-   "ed": 1796590333951,
-   "texto": "`[ OCTAVOS ]`\n⌞NEO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞ABYSSUS⌝\n⌞PRAISERIZAS⌝ 🆚 ⌞TAM⌝ 🆚 ⌞SNOW⌝\n⌞MITO⌝ 🆚 ⌞LEONAR T⌝ 🆚 ⌞DAVID⌝\n⌞GHV⌝ 🆚 ⌞BRUNO⌝ 🆚 ⌞ABYSSUS⌝\n⌞KIBAK⌝ 🆚 ⌞KUNI⌝ 🆚 ⌞YUNQUE⌝",
+   "ed": 1796591988081,
+   "texto": "`[ OCTAVOS ]`\n⌞NEO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞ABYSSUS⌝\n⌞PRAISERIZAS⌝ 🆚 ⌞TAM⌝ 🆚 ⌞SNOW⌝\n⌞MITO⌝ 🆚 ⌞LEONAR T⌝ 🆚 ⌞DAVID⌝\n⌞GHV⌝ 🆚 ⌞BRUNO⌝ 🆚 ⌞ABYSSUS⌝\n⌞KIBAK⌝ 🆚 ⌞KUNI⌝ 🆚 ⌞YUNQUE⌝\n⌞ASSUAN⌝ 🆚 ⌞SNOW⌝ 🆚 ⌞GAMMA⌝\n`[ CUARTOS ]`\n⌞RIZAS TAM⌝ 🆚 ⌞PARK JI SUNG NEO⌝\n⌞DARNBLES NEXUS⌝ 🆚 ⌞MITO LEONAR T⌝\n⌞SNOW GAMMA⌝ 🆚 ⌞ABYSSUS BRUNO⌝",
    "batallas": [
     [
      "OCTAVOS",
@@ -16088,7 +16110,7 @@
       "SNOW"
      ],
      null,
-     "última ronda y no dice campeón",
+     "no aparece nadie después",
      []
     ],
     [
@@ -16122,6 +16144,47 @@
      ],
      "KIBAK",
      "veredicto",
+     []
+    ],
+    [
+     "OCTAVOS",
+     [
+      "ASSUAN",
+      "SNOW",
+      "GAMMA"
+     ],
+     "SNOW",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "RIZAS TAM",
+      "PARK JI SUNG NEO"
+     ],
+     "PARK JI SUNG NEO",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "DARNBLES NEXUS",
+      "MITO LEONAR T"
+     ],
+     "MITO LEONAR T",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "SNOW GAMMA",
+      "ABYSSUS BRUNO"
+     ],
+     null,
+     "última ronda y no dice campeón",
      []
     ]
    ]

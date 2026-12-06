@@ -2,9 +2,9 @@
  "hoja": "Ranking Mundial",
  "cabecera": ["#", "País", "Raperos", "Puntos", "Eventos", "🥇", "Mejor", "Pts del mejor"],
  "filas": [
-  [1, "Argentina", 170, 8230023, 1294, 127, "MCO", 542480],
+  [1, "Argentina", 170, 8245023, 1295, 128, "MCO", 542480],
   [2, "Chile", 100, 4499146, 730, 90, "Oasis", 751698],
-  [3, "Venezuela", 59, 3993011, 639, 58, "Makmah", 989074],
+  [3, "Venezuela", 59, 3993611, 639, 58, "Makmah", 989074],
   [4, "Colombia", 74, 3677460, 644, 47, "Vandu", 458633],
   [5, "Perú", 59, 2424189, 568, 21, "NXUZ", 349484],
   [6, "México", 59, 2247895, 418, 23, "yinn", 276198],

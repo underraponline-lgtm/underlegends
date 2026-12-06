@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-06T20:57:11+00:00",
+ "cuando": "2026-12-06T21:26:05+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4478,6 +4478,33 @@
    "categoria_id": "1373343272482902127"
   },
   {
+   "nombre": "19 CUP",
+   "servidor": "DDF",
+   "canal": "『📢』Eventos",
+   "msg_id": "1579244853546721333",
+   "cuando": "2026-12-06T21:15:14",
+   "canal_id": "1470097121284980736",
+   "guild_id": "1469009547971526659",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "b360fced798207fd",
+   "cupos_texto": "8",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "",
+   "fecha": "11/12/26",
+   "premios": "CUPO A LA 19 CUP UNDER",
+   "staff": {},
+   "autor": "FLORIAN WIRTZ",
+   "staff_cuentas": {},
+   "de_imagen": true,
+   "categoria_id": "1469944166137073857",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-06T21:16:30"
+  },
+  {
    "nombre": "ZONA MORTAL",
    "servidor": "DDF",
    "canal": "『📢』Eventos",
@@ -4499,7 +4526,9 @@
    "staff": {},
    "autor": "KEIDER",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857"
+   "categoria_id": "1469944166137073857",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-06T21:16:30"
   },
   {
    "nombre": "EL PARAISO DEL INFRAMUNDO",
@@ -4528,7 +4557,9 @@
    "staff": {},
    "autor": "Drexx",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857"
+   "categoria_id": "1469944166137073857",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-06T21:16:30"
   },
   {
    "nombre": "COMPE PANDILLAS",
@@ -4573,7 +4604,9 @@
     "Drexx": "1150099153238630410",
     "Lízeninn": "1474585358292222015"
    },
-   "categoria_id": "1469944166137073857"
+   "categoria_id": "1469944166137073857",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-06T21:16:30"
   },
   {
    "nombre": "RED BULL INTERNACIONAL",
@@ -4597,7 +4630,9 @@
    "staff": {},
    "autor": "Evan†geline",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857"
+   "categoria_id": "1469944166137073857",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-06T21:16:30"
   },
   {
    "nombre": "EL ULTIMO DIA DE DDF",
@@ -4638,31 +4673,9 @@
    "staff_cuentas": {
     "Rap sin consciencia": "1316490165836972104"
    },
-   "categoria_id": "1469944166137073857"
-  },
-  {
-   "nombre": "ZONA MORTAL",
-   "servidor": "DDF",
-   "canal": "『📢』Eventos",
-   "msg_id": "1568732400215654441",
-   "cuando": "2026-11-07T21:02:29",
-   "canal_id": "1470097121284980736",
-   "guild_id": "1469009547971526659",
-   "organizador": "KEIDER",
-   "orgs": [],
-   "autor_h": "20ac21df9a0694b1",
-   "cupos_texto": "8",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "1 VS 1",
-   "horario": "AHORA",
-   "fecha": "",
-   "premios": "",
-   "staff": {},
-   "autor": "KEIDER",
-   "staff_cuentas": {},
-   "categoria_id": "1469944166137073857"
+   "categoria_id": "1469944166137073857",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-06T21:16:30"
   },
   {
    "nombre": "GALACTICOS DEL FREESTYLE VOL.16",
@@ -4703,7 +4716,9 @@
    "staff_cuentas": {
     "Rap sin consciencia": "1316490165836972104"
    },
-   "categoria_id": "1558257515525836950"
+   "categoria_id": "1558257515525836950",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-06T21:16:30"
   },
   {
    "nombre": "FAT BATTLES PALOOZA T.3 FECHA 4 🏆 ( DOMINGO - MAÑANA )",
@@ -9903,6 +9918,123 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "texto": "walker",
+   "quien": "carlosss.mc23",
+   "discord_id": "958103803616444528",
+   "msg_id": "1579247245163765771",
+   "cuando": "2026-12-06T21:24:44"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "texto": "Walker",
+   "quien": "walker2706",
+   "discord_id": "1247306019839938754",
+   "msg_id": "1579247112074297426",
+   "cuando": "2026-12-06T21:24:12"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "texto": "MarTyneZz 🇺🇾",
+   "quien": "martinez4080",
+   "discord_id": "756958777126682674",
+   "msg_id": "1579246401672445963",
+   "cuando": "2026-12-06T21:21:23"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "texto": "carlos",
+   "quien": "carlosss.mc23",
+   "discord_id": "958103803616444528",
+   "msg_id": "1579246122138865735",
+   "cuando": "2026-12-06T21:20:16"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Blaxx🇨🇱",
+   "quien": "2026queseamejor",
+   "discord_id": "1152904598806335548",
+   "msg_id": "1579245803040542741",
+   "cuando": "2026-12-06T21:19:00"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "texto": "Leonar-T 🇲🇽",
+   "quien": "leonart95.",
+   "discord_id": "1440039366654165212",
+   "msg_id": "1579245713836085400",
+   "cuando": "2026-12-06T21:18:39"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "texto": "FAT NEKROOS 🇵🇪",
+   "quien": "numbyng",
+   "discord_id": "1310075576991875144",
+   "msg_id": "1579245427411386461",
+   "cuando": "2026-12-06T21:17:30"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "RFran 🇪🇸",
+   "quien": "rffran",
+   "discord_id": "1251917252664623165",
+   "msg_id": "1579244995452600403",
+   "cuando": "2026-12-06T21:15:47"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "texto": "Dominick 🇵🇪",
+   "quien": "dominick_fnf777",
+   "discord_id": "1439048698142134436",
+   "msg_id": "1579244990272634973",
+   "cuando": "2026-12-06T21:15:46"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "texto": "makmah 🇻🇪",
+   "quien": "makmah_g",
+   "discord_id": "897942226955563068",
+   "msg_id": "1579244967451303938",
+   "cuando": "2026-12-06T21:15:41"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "texto": "Evangeline🇧🇴",
+   "quien": "vibesfly7",
+   "discord_id": "552121423804628995",
+   "msg_id": "1579244966633279642",
+   "cuando": "2026-12-06T21:15:40"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "texto": "Eclipse🇨🇱",
+   "quien": "eclipseeefre",
+   "discord_id": "1547397892153671792",
+   "msg_id": "1579244955929415761",
+   "cuando": "2026-12-06T21:15:38"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Miniboy🇨🇱",
+   "quien": "min_g16m",
+   "discord_id": "950011515434573824",
+   "msg_id": "1579244518987927604",
+   "cuando": "2026-12-06T21:13:54"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45785,123 +45917,6 @@
    "discord_id": "659687894587277322",
    "msg_id": "1566207605981053102",
    "cuando": "2026-10-31T21:49:51"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "texto": "Mcdetuhermana🇨🇴",
-   "quien": "teitomc.",
-   "discord_id": "1503540314948898937",
-   "msg_id": "1566205812551196794",
-   "cuando": "2026-10-31T21:42:44"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "texto": "Baut_N 🇻🇪",
-   "quien": "noreybercuellar_94087",
-   "discord_id": "1314608320014979192",
-   "msg_id": "1566205711854207029",
-   "cuando": "2026-10-31T21:42:20"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "texto": "hermetico 🇨🇴",
-   "quien": "lucas029_sa",
-   "discord_id": "1413303023089750189",
-   "msg_id": "1566205032888533113",
-   "cuando": "2026-10-31T21:39:38"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "texto": "Majiztral 🇨🇴",
-   "quien": "majiztral",
-   "discord_id": "1492228152691396720",
-   "msg_id": "1566204972214001775",
-   "cuando": "2026-10-31T21:39:24"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "texto": "Bloody 🇨🇴",
-   "quien": "bloodypintor",
-   "discord_id": "692881329573986317",
-   "msg_id": "1566204826470055988",
-   "cuando": "2026-10-31T21:38:49"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "texto": "Joaquín la Profecia 🇦🇷",
-   "quien": "urban0223",
-   "discord_id": "665972494846394389",
-   "msg_id": "1566203988112576564",
-   "cuando": "2026-10-31T21:35:29"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "texto": "delux🇦🇷",
-   "quien": "delux.13",
-   "discord_id": "729809358627536938",
-   "msg_id": "1566203980495716504",
-   "cuando": "2026-10-31T21:35:27"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "texto": "Lenix",
-   "quien": "lenix_mc.",
-   "discord_id": "1308942447707164736",
-   "msg_id": "1566203576081191064",
-   "cuando": "2026-10-31T21:33:51"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "texto": "bay🇺🇾",
-   "quien": "ivandevil",
-   "discord_id": "206800559372632064",
-   "msg_id": "1566203337333022843",
-   "cuando": "2026-10-31T21:32:54"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "texto": "Bau 🇦🇷",
-   "quien": "kinon2.forever",
-   "discord_id": "638492318701322267",
-   "msg_id": "1566203237218914376",
-   "cuando": "2026-10-31T21:32:30"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "texto": "Number 🇰🇷",
-   "quien": "numbyng",
-   "discord_id": "1310075576991875144",
-   "msg_id": "1566203088002621663",
-   "cuando": "2026-10-31T21:31:54"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "texto": "delux🇦🇷",
-   "quien": "delux.13",
-   "discord_id": "729809358627536938",
-   "msg_id": "1566203064409657357",
-   "cuando": "2026-10-31T21:31:49"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "texto": "Lvel 🇻🇪",
-   "quien": "soycoma__42587",
-   "discord_id": "1241407042195816459",
-   "msg_id": "1566202912609407058",
-   "cuando": "2026-10-31T21:31:13"
   }
  ]
 }
