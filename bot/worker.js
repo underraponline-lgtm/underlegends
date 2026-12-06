@@ -5860,7 +5860,8 @@ export default {
     if (camino === '/grabados' || camino.startsWith('/grabados/')) return GR.ruta(req, env, ctx, esCiclo, sesionDe);
     // 🗺️ las plazas de freestyle (04/12/2026): GET, con la sesión si la hay; sin Premium, una parte por país. bot/plazas.js
     // y el aviso al toque del Premium (POST /plazas/aviso, con la sesión) y las fechas nuevas del motor (POST /plazas/nuevas, con la clave)
-    if (camino === '/plazas' || camino === '/plazas/aviso' || camino === '/plazas/nuevas') return PZ.ruta(req, env, sesionDe, esCiclo);
+    // y los envíos de la página (agrega tu plaza, sube tu fecha) con lo que el motor lee y contesta (06/12/2026)
+    if (camino === '/plazas' || camino.startsWith('/plazas/')) return PZ.ruta(req, env, sesionDe, esCiclo);
     // 🔁 los que vuelven (28/11/2026): lo de quien mira y el llamado (con la sesión), y lo del ciclo (con la clave). bot/regreso.js
     if (camino === '/regreso' || camino.startsWith('/regreso/')) return RG.ruta(req, env, ctx, esCiclo, sesionDe);
     // ✅ el panel de verificación de DRA (herramientas/verificar_dc_panel.py): publicarlo y sembrar los AKA, con la clave del ciclo

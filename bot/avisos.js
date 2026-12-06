@@ -12184,7 +12184,8 @@ export class Avisos {
       // 🎙️💎 los eventos grabados: la lista, el registro del motor, la config, el foro y la poda. Sólo del Worker: bot/grabados.js
       if (ruta.startsWith('/grabados-')) return GR.rutaObjeto(this, req, ruta);
       // 🗺️ las plazas: «¿es Premium?», el aviso al toque (prenderlo con tu punto) y las fechas nuevas del motor. bot/plazas.js
-      if (ruta === '/plazas-premium' || ruta === '/plazas-aviso' || ruta === '/plazas-nuevas') return PZ.rutaObjeto(this, req, ruta);
+      if (ruta === '/plazas-premium' || ruta === '/plazas-aviso' || ruta === '/plazas-nuevas' || ruta === '/plazas-enviar'
+        || ruta === '/plazas-mis-envios' || ruta === '/plazas-envios' || ruta === '/plazas-envios-hecho') return PZ.rutaObjeto(this, req, ruta);
       if (ruta.startsWith('/regreso-')) return RG.rutaObjeto(this, req, ruta, { empujar, cuerpoPersonal, MUERTA });
       // ⚙️ los ajustes para el ciclo, y con ellos los servidores que corrieron /setup (`setup_altas`, 19/11/2026): así
       // `bot/tiers.py` los da de alta en la misma lectura, sin otra ruta. ⚠️ `setup_altas` NO es un ajuste de Dlx: no se

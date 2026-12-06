@@ -194,11 +194,102 @@ export function plazasNuevas(o, d, ahora = Date.now()) {
   return { ok: true, eventos: evs.length, personas, avisos };
 }
 
-/** Lo del objeto: `/plazas-premium` («¿es Premium?»), `/plazas-aviso` y `/plazas-nuevas`. */
+// ── 📮 AGREGA TU PLAZA Y SUBE TU FECHA, DESDE LA PÁGINA (Dlx, 06/12/2026: «me gusta agrega tu plaza, pero tiene que ser
+// enviada desde la página web»; y «Sube tu fecha»). Cualquiera que entró con Discord manda una cuenta de Instagram que
+// falta (con su país, su ciudad y qué es) o el link del post de una fecha de una plaza que ya está. Quedan en la tabla
+// `plaza_envio` del objeto y las revisa el motor (`plazas_ig.py --envios`, en la corrida de cada madrugada): si la cuenta
+// se puede leer, publicó en 4 meses y parece de freestyle, entra; la fecha, si el post es de esa plaza y trae una fecha que
+// viene. A quien la mandó le llega a la campana si entró o por qué no. Tope: `ENVIOS_DIA` por persona por día.
+export const ENVIOS_DIA = 5;
+const IG_RE = /^[A-Za-z0-9._]{1,30}$/;
+const TIPOS_PLAZA = ['plaza', 'liga', 'colectivo', 'torneo', 'productora'];
+function tablaEnvio(o) {
+  o.sql.exec('CREATE TABLE IF NOT EXISTS plaza_envio (id INTEGER PRIMARY KEY AUTOINCREMENT, quien TEXT NOT NULL, tipo TEXT NOT NULL, ' +
+    'ig TEXT NOT NULL, datos TEXT NOT NULL, t INTEGER NOT NULL, estado TEXT NOT NULL DEFAULT \'pendiente\', motivo TEXT NOT NULL DEFAULT \'\', ' +
+    'hecho_t INTEGER NOT NULL DEFAULT 0)');
+}
+/** «@cuenta», «instagram.com/cuenta/» o «cuenta» → «cuenta» (o `''`) */
+export function igDe(x) {
+  const s = String(x || '').trim().replace(/^@/, '');
+  const m = /instagram\.com\/([A-Za-z0-9._]{1,30})\/?/i.exec(s);
+  const h = (m ? m[1] : s).toLowerCase();
+  return IG_RE.test(h) && !['p', 'reel', 'reels', 'stories', 'explore'].includes(h) ? h : '';
+}
+/** el código de un post («instagram.com/p/ABC123/» o «/reel/ABC123») → «ABC123» (o `''`) */
+export function postDe(x) {
+  const m = /instagram\.com\/(?:[A-Za-z0-9._]+\/)?(?:p|reel|reels)\/([A-Za-z0-9_-]{5,40})/i.exec(String(x || ''));
+  return m ? m[1] : '';
+}
+
+/** `/plazas-enviar` del objeto: una plaza que falta (`tipo: 'plaza'`) o la fecha de una que está (`tipo: 'fecha'`). */
+export function enviar(o, d, ahora = Date.now()) {
+  const quien = String((d && d.quien) || '');
+  if (!/^[0-9]{5,25}$/.test(quien)) return { error: 'faltan datos' };
+  tablaEnvio(o);
+  const hoy = o.sql.exec('SELECT COUNT(*) AS n FROM plaza_envio WHERE quien = ? AND t > ?', quien, ahora - 864e5).toArray()[0].n;
+  if (hoy >= ENVIOS_DIA) return { error: 'tope', tope: ENVIOS_DIA };
+  let ig = '', datos = {};
+  if (d.tipo === 'plaza') {
+    ig = igDe(d.ig);
+    const cc = String(d.cc || '').toLowerCase();
+    const ciudad = String(d.ciudad || '').replace(/[<>{}]/g, '').trim().slice(0, 60);
+    if (!ig) return { error: 'cuenta' };
+    if (!CAPITAL[cc]) return { error: 'pais' };
+    if (ciudad.length < 2) return { error: 'ciudad' };
+    datos = { cc, ciudad, tipo: TIPOS_PLAZA.includes(d.que) ? d.que : 'plaza', nombre: String(d.nombre || '').replace(/[<>{}]/g, '').trim().slice(0, 60) };
+  } else if (d.tipo === 'fecha') {
+    ig = igDe(d.ig);
+    const post = postDe(d.link);
+    if (!ig) return { error: 'cuenta' };
+    if (!post) return { error: 'link' };
+    datos = { post };
+  } else return { error: 'tipo' };
+  const ya = o.sql.exec("SELECT id FROM plaza_envio WHERE tipo = ? AND ig = ? AND datos = ? AND estado = 'pendiente' LIMIT 1", d.tipo, ig, JSON.stringify(datos)).toArray()[0];
+  if (ya) return { ok: true, id: ya.id, ya: true };
+  o.sql.exec('INSERT INTO plaza_envio (quien, tipo, ig, datos, t) VALUES (?, ?, ?, ?, ?)', quien, d.tipo, ig, JSON.stringify(datos), ahora);
+  return { ok: true, id: o.sql.exec('SELECT last_insert_rowid() AS id').toArray()[0].id };
+}
+/** `/plazas-mis-envios`: los últimos de quien pide, con cómo terminaron */
+export function misEnvios(o, d) {
+  const quien = String((d && d.quien) || '');
+  if (!/^[0-9]{5,25}$/.test(quien)) return { error: 'faltan datos' };
+  tablaEnvio(o);
+  return { ok: true, envios: o.sql.exec('SELECT id, tipo, ig, datos, t, estado, motivo FROM plaza_envio WHERE quien = ? ORDER BY id DESC LIMIT 10', quien)
+    .toArray().map((r) => ({ id: r.id, tipo: r.tipo, ig: r.ig, datos: JSON.parse(r.datos || '{}'), t: r.t, estado: r.estado, motivo: r.motivo })) };
+}
+/** `/plazas-envios` (el motor): los pendientes, SIN quién los mandó */
+export function enviosPendientes(o) {
+  tablaEnvio(o);
+  return { ok: true, envios: o.sql.exec("SELECT id, tipo, ig, datos FROM plaza_envio WHERE estado = 'pendiente' ORDER BY id LIMIT 60").toArray()
+    .map((r) => ({ id: r.id, tipo: r.tipo, ig: r.ig, datos: JSON.parse(r.datos || '{}') })) };
+}
+/** `/plazas-envios-hecho` (el motor): cómo terminó cada uno; a quien lo mandó, a su campana */
+export function enviosHecho(o, d, ahora = Date.now()) {
+  tablaEnvio(o);
+  let n = 0;
+  for (const x of (Array.isArray(d && d.hechos) ? d.hechos : []).slice(0, 60)) {
+    const f = o.sql.exec("SELECT id, quien, tipo, ig FROM plaza_envio WHERE id = ? AND estado = 'pendiente'", Number(x.id)).toArray()[0];
+    if (!f) continue;
+    const ok = x.estado === 'ok';
+    const motivo = String(x.motivo || '').slice(0, 160);
+    o.sql.exec('UPDATE plaza_envio SET estado = ?, motivo = ?, hecho_t = ? WHERE id = ?', ok ? 'ok' : 'no', motivo, ahora, f.id);
+    const titulo = f.tipo === 'plaza' ? (ok ? '📍 @' + f.ig + ' ya está en Plazas' : '📍 @' + f.ig + ' no entró a Plazas')
+      : (ok ? '📍 Tu fecha de @' + f.ig + ' ya está en Plazas' : '📍 Tu fecha de @' + f.ig + ' no entró');
+    o.aBandeja(f.quien, 'plzenv:' + f.id, 'plaza', titulo, ok ? 'Gracias por sumarla. Toca para verla.' : motivo || 'Toca para ver por qué.', HUB_PLAZAS, '', ahora);
+    n += 1;
+  }
+  return { ok: true, n };
+}
+
+/** Lo del objeto: `/plazas-premium` («¿es Premium?»), `/plazas-aviso`, `/plazas-nuevas` y los envíos. */
 export async function rutaObjeto(o, req, ruta = '/plazas-premium', ahora = Date.now()) {
   const d = await req.json().catch(() => null);
   if (ruta === '/plazas-aviso') return json(avisoPlazas(o, d || {}, ahora));
   if (ruta === '/plazas-nuevas') return json(plazasNuevas(o, d || {}, ahora));
+  if (ruta === '/plazas-enviar') return json(enviar(o, d || {}, ahora));
+  if (ruta === '/plazas-mis-envios') return json(misEnvios(o, d || {}));
+  if (ruta === '/plazas-envios') return json(enviosPendientes(o));
+  if (ruta === '/plazas-envios-hecho') return json(enviosHecho(o, d || {}, ahora));
   return json({ premium: premiumObjeto(o, d && d.quien, ahora) });
 }
 
@@ -222,21 +313,26 @@ const alObjeto = (env, ruta, cuerpo) => env.AVISOS.get(env.AVISOS.idFromName('li
  * `POST /plazas/nuevas`: las fechas nuevas, del motor, con la clave del ciclo. */
 export async function ruta(req, env, sesionDe, esCiclo = false) {
   const camino = new URL(req.url).pathname;
-  if (camino === '/plazas/aviso' || camino === '/plazas/nuevas') {
+  const DEL_CICLO = { '/plazas/nuevas': '/plazas-nuevas', '/plazas/envios': '/plazas-envios', '/plazas/envios-hecho': '/plazas-envios-hecho' };
+  const CON_SESION = { '/plazas/aviso': '/plazas-aviso', '/plazas/enviar': '/plazas-enviar', '/plazas/mis-envios': '/plazas-mis-envios' };
+  if (DEL_CICLO[camino] || CON_SESION[camino]) {
     if (req.method !== 'POST') return json({ error: 'método' }, 405);
     if (!env.AVISOS) return json({ error: 'sin objeto' }, 503);
     const crudo = await req.text();
-    if (crudo.length > (camino === '/plazas/nuevas' ? 200000 : 600)) return json({ error: 'demasiado grande' }, 413);
+    if (crudo.length > (DEL_CICLO[camino] ? 200000 : 800)) return json({ error: 'demasiado grande' }, 413);
     let d = null;
     try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
     if (!d || typeof d !== 'object') return json({ error: 'faltan datos' }, 400);
-    if (camino === '/plazas/nuevas') {
+    if (DEL_CICLO[camino]) {
       if (!esCiclo) return json({ error: 'no existe' }, 404);
-      return alObjeto(env, '/plazas-nuevas', { eventos: Array.isArray(d.eventos) ? d.eventos : [] });
+      return alObjeto(env, DEL_CICLO[camino], { eventos: Array.isArray(d.eventos) ? d.eventos : [], hechos: Array.isArray(d.hechos) ? d.hechos : [] });
     }
     const quien = sesionDe ? await sesionDe(env, req) : '';
     if (!quien) return json({ error: 'sin_sesion' }, 401);
-    return alObjeto(env, '/plazas-aviso', { quien, accion: String(d.accion || '').slice(0, 4), lat: Number(d.lat), lng: Number(d.lng) });
+    if (camino === '/plazas/aviso') return alObjeto(env, '/plazas-aviso', { quien, accion: String(d.accion || '').slice(0, 4), lat: Number(d.lat), lng: Number(d.lng) });
+    if (camino === '/plazas/mis-envios') return alObjeto(env, '/plazas-mis-envios', { quien });
+    return alObjeto(env, '/plazas-enviar', { quien, tipo: String(d.tipo || '').slice(0, 6), ig: String(d.ig || '').slice(0, 120), cc: String(d.cc || '').slice(0, 2),
+      ciudad: String(d.ciudad || '').slice(0, 80), que: String(d.que || '').slice(0, 12), nombre: String(d.nombre || '').slice(0, 80), link: String(d.link || '').slice(0, 200) });
   }
   if (req.method !== 'GET') return json({ error: 'método' }, 405);
   if (!env.KV) return json({ error: 'sin KV' }, 503);

@@ -115,6 +115,26 @@ ok(await pide(YO) === true && await pide(OTRO) === false && await pide(VENCIDO) 
     r = await nuevas([E1, E2]);
     ok(r.personas === 0 && sql.exec('SELECT COUNT(*) AS n FROM org_cola WHERE quien = ?', YO).toArray()[0].n === 1,
       'la misma fecha otra vez no vuelve a avisar', JSON.stringify(r));
+    // 📮 los envíos de la página (06/12/2026)
+    const en = async (d) => (await o.fetch(new Request('https://avisos/plazas-enviar', { method: 'POST', body: JSON.stringify(d) }))).json();
+    r = await en({ quien: OTRO, tipo: 'plaza', ig: 'https://www.instagram.com/Plaza.Nueva/', cc: 'cl', ciudad: 'Talca', que: 'plaza' });
+    ok(r.ok && r.id, 'se puede mandar una plaza que falta (el link de Instagram vale)', JSON.stringify(r));
+    ok((await en({ quien: OTRO, tipo: 'plaza', ig: 'plaza.nueva', cc: 'cl', ciudad: 'Talca', que: 'plaza' })).ya, 'la misma otra vez no se duplica');
+    ok((await en({ quien: OTRO, tipo: 'plaza', ig: 'x', cc: 'br', ciudad: 'Rio' })).error === 'pais' && (await en({ quien: OTRO, tipo: 'fecha', ig: 'c1', link: 'hola' })).error === 'link',
+      'un país que no es de la Liga o un link que no es de un post, no');
+    r = await en({ quien: OTRO, tipo: 'fecha', ig: '@c1', link: 'https://www.instagram.com/p/DgjGn7INHbd/?igsh=1' });
+    ok(r.ok, 'y la fecha de una plaza, con el link del post', JSON.stringify(r));
+    for (let i = 0; i < 4; i += 1) await en({ quien: OTRO, tipo: 'plaza', ig: 'otra' + i, cc: 'ar', ciudad: 'Rosario' });
+    ok((await en({ quien: OTRO, tipo: 'plaza', ig: 'otra9', cc: 'ar', ciudad: 'Rosario' })).error === 'tope', 'más de 5 por día, no');
+    const pend = (await (await o.fetch(new Request('https://avisos/plazas-envios', { method: 'POST', body: '{}' }))).json()).envios;
+    ok(pend.length === 5 && pend[0].ig === 'plaza.nueva' && pend[1].datos.post === 'DgjGn7INHbd' && !JSON.stringify(pend).includes(OTRO),
+      'el motor ve los pendientes, sin quién los mandó', JSON.stringify(pend.slice(0, 2)));
+    await o.fetch(new Request('https://avisos/plazas-envios-hecho', { method: 'POST', body: JSON.stringify({ hechos: [{ id: pend[0].id, estado: 'ok' },
+      { id: pend[1].id, estado: 'no', motivo: 'El post no trae una fecha que viene.' }] }) }));
+    const mis = (await (await o.fetch(new Request('https://avisos/plazas-mis-envios', { method: 'POST', body: JSON.stringify({ quien: OTRO }) }))).json()).envios;
+    const camp = sql.exec("SELECT titulo, cuerpo FROM bandeja WHERE quien = ? AND clave LIKE 'plzenv:%' ORDER BY clave", OTRO).toArray();
+    ok(mis.find((x) => x.id === pend[0].id).estado === 'ok' && mis.find((x) => x.id === pend[1].id).motivo.startsWith('El post') && camp.length === 2
+      && camp[0].titulo === '📍 @plaza.nueva ya está en Plazas', 'a quien la mandó le llega cómo terminó, en su lista y en su campana', JSON.stringify(camp));
     r = await av({ quien: YO, accion: 'no' });
     ok(r.ok && !r.on && sql.exec('SELECT COUNT(*) AS n FROM plaza_aviso').toArray()[0].n === 0, 'al apagarlo se borra el punto');
     Date.now = relojR;

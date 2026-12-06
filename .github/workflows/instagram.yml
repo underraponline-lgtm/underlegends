@@ -12,11 +12,11 @@ on:
   workflow_dispatch:
     inputs:
       que:
-        description: ver (no publica) · reel · semana · noches (publica eso ya) · cuentas · afiches · plazas · imagenes (leen la lista privada; afiches, plazas e imagenes dejan las plazas en la página)
+        description: ver (no publica) · reel · semana · noches (publica eso ya) · cuentas · afiches · plazas · imagenes · envios (leen la lista privada; afiches, plazas e imagenes dejan las plazas en la página)
         required: true
         default: ver
         type: choice
-        options: [ver, reel, semana, noches, cuentas, afiches, plazas, imagenes]
+        options: [ver, reel, semana, noches, cuentas, afiches, plazas, imagenes, envios]
 
 concurrency:
   group: instagram
@@ -55,8 +55,17 @@ jobs:
           # afiches nuevos (tope 20) y arma la página. Lo programado no trae `que`: cae acá
           if [ "$QUE" = plazas ]; then
             cd m
+            # 📮 primero lo que la gente mandó desde la página (06/12/2026): una plaza que entra se refresca y se publica hoy mismo
+            python plazas_ig.py --envios 2>/dev/null | grep -E '^envios:' || echo "envios: no anduvo"
             python plazas_ig.py --refrescar 40 2>/dev/null | grep -E '^cuentas:' || echo "cuentas: no anduvo"
             python plazas_ig.py --afiches 2>/dev/null | grep -E '^afiches:' || echo "afiches: no anduvo"
+            python plazas_ig.py --imagenes 2>/dev/null | grep -E '^imagenes:' || echo "imagenes: no anduvo"
+            python plazas_ig.py --publicar 2>/dev/null | grep -E '^plazas:' || echo "plazas: no anduvo"
+            exit 0
+          fi
+          if [ "$QUE" = envios ]; then
+            cd m
+            python plazas_ig.py --envios 2>/dev/null | grep -E '^envios:' || echo "envios: no anduvo"
             python plazas_ig.py --imagenes 2>/dev/null | grep -E '^imagenes:' || echo "imagenes: no anduvo"
             python plazas_ig.py --publicar 2>/dev/null | grep -E '^plazas:' || echo "plazas: no anduvo"
             exit 0

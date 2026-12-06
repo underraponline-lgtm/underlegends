@@ -1229,13 +1229,13 @@ export default {
 
     // 🔔 EL AVISO AL TOQUE DE LAS PLAZAS (05/12/2026, bot/plazas.js): prenderlo (con tu punto, sólo con el Pase), apagarlo o
     // ver si lo tienes. Con la sesión, así que NUNCA por el borde
-    if (url.pathname === '/api/plazas/aviso') {
+    if (url.pathname === '/api/plazas/aviso' || url.pathname === '/api/plazas/enviar' || url.pathname === '/api/plazas/mis-envios') {
       if (req.method !== 'POST') return new Response('no', { status: 405 });
       const cab = { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' };
       // sin sesión también va: el Worker contesta «sin_sesion» (como todas las de la cuenta)
       const hs = { 'content-type': 'application/json', accept: 'application/json', 'x-lg-ip': ipDe(req) };
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
-      const r = await fetch(ORIGEN + '/plazas/aviso', { method: 'POST', body: (await req.text()).slice(0, 600), headers: hs });
+      const r = await fetch(ORIGEN + url.pathname.slice(4), { method: 'POST', body: (await req.text()).slice(0, 800), headers: hs });
       return new Response(r.body, { status: r.status, headers: cab });
     }
 

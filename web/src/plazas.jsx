@@ -260,6 +260,80 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo }) {
   );
 }
 
+// ── 📤 COMPARTIR LA ENTRADA (Dlx, 06/12/2026, «me gustan todos»): la entrada como imagen (1080×1350, para el feed y las
+// historias) armada en un canvas con el afiche y el logo de la plaza (R2 manda CORS para la página, así que se pueden
+// dibujar), y se comparte con el menú del teléfono; en la compu, se descarga. Abajo lleva el link de la página.
+const cargarImg = (src) => new Promise((ok) => {
+  if (!src) { ok(null); return; }
+  const im = new Image();
+  im.crossOrigin = 'anonymous';
+  im.onload = () => ok(im);
+  im.onerror = () => ok(null);
+  im.src = src;
+});
+function renglones(ctx, txt, ancho, max) {
+  const out = [];
+  let linea = '';
+  for (const w of String(txt).split(/\s+/)) {
+    const prueba = linea ? linea + ' ' + w : w;
+    if (ctx.measureText(prueba).width > ancho && linea) { out.push(linea); linea = w; } else linea = prueba;
+  }
+  if (linea) out.push(linea);
+  return out.slice(0, max);
+}
+async function imagenEntrada(e, nombre, hoy) {
+  const W2 = 1080, H2 = 1350;
+  const c = document.createElement('canvas');
+  c.width = W2; c.height = H2;
+  const x = c.getContext('2d');
+  try { await document.fonts.ready; } catch (err) { /* sin fuentes: las del sistema */ }
+  x.fillStyle = '#0B0B0D'; x.fillRect(0, 0, W2, H2);
+  const [af, logo] = await Promise.all([cargarImg(e.img ? R2 + e.img : ''), cargarImg(e.p.logo ? R2 + e.p.logo : '')]);
+  if (af) {
+    const esc = Math.max(W2 / af.width, 760 / af.height);
+    x.drawImage(af, (W2 - af.width * esc) / 2, 0, af.width * esc, af.height * esc);
+    x.fillStyle = 'rgba(11,11,13,.55)'; x.fillRect(0, 560, W2, 260);
+  }
+  const f = fechaDe(e.fecha), esHoy = e.fecha === hoy;
+  const y0 = af ? 700 : 300, alto = 520;
+  x.save(); x.translate(W2 / 2, y0 + alto / 2); x.rotate(-0.012); x.translate(-W2 / 2, -(y0 + alto / 2));
+  x.fillStyle = esHoy ? '#E41373' : '#E2E2DE'; x.fillRect(60, y0, 230, alto);
+  x.fillStyle = '#F6F6F6'; x.fillRect(290, y0, 730, alto);
+  x.strokeStyle = '#B4B4AC'; x.setLineDash([10, 8]); x.lineWidth = 3; x.beginPath(); x.moveTo(290, y0); x.lineTo(290, y0 + alto); x.stroke(); x.setLineDash([]);
+  x.fillStyle = '#0B0B0D'; for (const yy of [y0, y0 + alto]) { x.beginPath(); x.arc(290, yy, 16, 0, Math.PI * 2); x.fill(); }
+  x.textAlign = 'center'; x.fillStyle = esHoy ? '#FFFFFF' : '#030304';
+  x.font = '700 34px "Barlow Condensed", sans-serif'; x.fillText(DIAS[f.getUTCDay()].slice(0, 3).toUpperCase(), 175, y0 + 170);
+  x.font = '900 150px Archivo, sans-serif'; x.fillText(String(f.getUTCDate()), 175, y0 + 320);
+  x.font = '700 38px "Barlow Condensed", sans-serif'; x.fillText(MESES[f.getUTCMonth()].slice(0, 3).toUpperCase(), 175, y0 + 380);
+  x.textAlign = 'left'; x.fillStyle = esHoy ? '#D0106A' : '#3A3A36';
+  x.font = '700 36px "Barlow Condensed", sans-serif';
+  x.fillText([esHoy ? 'HOY' : DIAS[f.getUTCDay()].toUpperCase(), e.hora ? e.hora + ' HORA LOCAL' : ''].filter(Boolean).join(' · '), 330, y0 + 80);
+  if (logo) x.drawImage(logo, 330, y0 + 110, 110, 110);
+  x.fillStyle = '#030304'; x.font = '900 64px Archivo, sans-serif';
+  renglones(x, nombre(e.ig).toUpperCase(), 640, 2).forEach((l, i) => x.fillText(l, 330, y0 + (logo ? 290 : 190) + i * 70));
+  x.fillStyle = '#3A3A36'; x.font = '500 34px Archivo, sans-serif';
+  x.fillText([e.p.ciudad + ', ' + nomPais(e.p.cc), lugarBueno(e.lugar)].filter(Boolean).join(' · ').slice(0, 44), 330, y0 + alto - 60);
+  x.restore();
+  x.fillStyle = '#F6F6F6'; x.font = '900 46px Archivo, sans-serif'; x.textAlign = 'left';
+  x.fillText('PLAZAS CERCA DE TI', 60, H2 - 90);
+  x.fillStyle = '#29B298'; x.font = '700 34px "Barlow Condensed", sans-serif'; x.fillText('UNDERLEGENDS.PAGES.DEV · @' + e.ig.toUpperCase(), 60, H2 - 45);
+  return new Promise((ok) => c.toBlob((b2) => ok(b2), 'image/png'));
+}
+async function compartirEntrada(e, nombre, hoy) {
+  const b2 = await imagenEntrada(e, nombre, hoy);
+  if (!b2) return;
+  const archivo = new File([b2], 'plaza-' + e.ig.replace(/[^a-z0-9]/gi, '') + '-' + e.fecha + '.png', { type: 'image/png' });
+  const texto = nombre(e.ig) + ' · ' + fechaCorta(e.fecha, hoy) + ' · Plazas cerca de ti';
+  if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+    try { await navigator.share({ files: [archivo], text: texto, url: 'https://underlegends.pages.dev/freestyle-rap/plazas' }); return; } catch (err) { if (err && err.name === 'AbortError') return; }
+  }
+  const a2 = document.createElement('a');
+  a2.href = URL.createObjectURL(b2);
+  a2.download = archivo.name;
+  document.body.appendChild(a2); a2.click(); a2.remove();
+  setTimeout(() => URL.revokeObjectURL(a2.href), 4000);
+}
+
 // ── lo que viene: las entradas ───────────────────────────────────────────────────────────────────────────────────────
 function Entrada({ e, grande, hoy, cc, nombre }) {
   const f = fechaDe(e.fecha);
@@ -290,7 +364,10 @@ function Entrada({ e, grande, hoy, cc, nombre }) {
           {dist ? <p className="plc-en-km">{dist} de ti</p> : null}
           {mas ? <p className="plc-en-mas">{mas}</p> : null}
           <div className="plc-en-pie">
-            {e.link ? <a className="plc-en-a" href={e.link} target="_blank" rel="noopener noreferrer" aria-label={'El anuncio de ' + nombre(e.ig) + ' en Instagram'}>Ver anuncio</a> : null}
+            <span className="plc-en-acc">
+              {e.link ? <a className="plc-en-a" href={e.link} target="_blank" rel="noopener noreferrer" aria-label={'El anuncio de ' + nombre(e.ig) + ' en Instagram'}>Ver anuncio</a> : null}
+              <button type="button" className="plc-en-a plc-en-sh" onClick={() => compartirEntrada(e, nombre, hoy)} aria-label={'Compartir la entrada de ' + nombre(e.ig)}><Ico n="compartir" t={14} /> Compartir</button>
+            </span>
             {grande ? (
               <a className="plc-cod" href={igUrl(e.ig)} target="_blank" rel="noopener noreferrer" aria-label={'@' + e.ig + ' en Instagram'}>
                 <Codigo ig={e.ig} /><span>@{e.ig}</span></a>
@@ -451,6 +528,91 @@ function PasePlazas({ dc, foco, radio }) {
       {error ? <p className="plc-pase-e" role="status">{error}</p> : null}
       {premium && !st.on ? <p className="plc-pase-n">Guardamos sólo tu zona aproximada (unos 11 km), para saber qué te queda cerca. Al apagarlo se borra.</p> : null}
     </div>
+  );
+}
+
+// ── 📮 ¿FALTA ALGO? AGREGA TU PLAZA Y SUBE TU FECHA (Dlx, 06/12/2026: «tiene que ser enviada desde la página web»). Con la
+// cuenta (Entrar con Discord). Lo revisa el motor cada madrugada y a quien lo mandó le llega a la campana. Ver bot/plazas.js
+const PAISES_LIGA = ['ar', 'bo', 'cl', 'co', 'cr', 'cu', 'do', 'ec', 'es', 'gt', 'hn', 'mx', 'ni', 'pa', 'pe', 'pr', 'py', 'sv', 'us', 'uy', 've'];
+const ERR_ENVIO = { tope: 'Ya mandaste 5 hoy: vuelve mañana.', cuenta: 'Esa cuenta de Instagram no parece válida.', pais: 'Elige un país de la Liga.',
+  ciudad: 'Escribe la ciudad.', link: 'Pega el link del post de Instagram (instagram.com/p/…).', sin_sesion: 'Entra con Discord para mandarla.' };
+function FaltaAlgo({ dc, plazas, ccDe }) {
+  const [modo, setModo] = useState('plaza');
+  const [f, setF] = useState({ ig: '', cc: ccDe || '', ciudad: '', que: 'plaza', nombre: '', plaza: '', link: '' });
+  const [msg, setMsg] = useState(null);
+  const [mis, setMis] = useState(null);
+  const [ocupado, setOcupado] = useState(false);
+  const conCuenta = !!(dc && dc.id);
+  const pedir = (ruta, cuerpo) => fetch('/api/plazas/' + ruta, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(cuerpo || {}) }).then((r) => r.json().catch(() => ({ error: 'red' })));
+  const verMis = () => pedir('mis-envios').then((d) => { if (d && d.ok) setMis(d.envios); });
+  useEffect(() => { if (conCuenta) verMis(); }, [conCuenta]); // eslint-disable-line react-hooks/exhaustive-deps
+  const poner = (k) => (ev) => setF(Object.assign({}, f, { [k]: ev.target.value }));
+  const mandar = (ev) => {
+    ev.preventDefault();
+    setOcupado(true);
+    setMsg(null);
+    const cuerpo = modo === 'plaza' ? { tipo: 'plaza', ig: f.ig, cc: f.cc, ciudad: f.ciudad, que: f.que, nombre: f.nombre } : { tipo: 'fecha', ig: f.plaza, link: f.link };
+    pedir('enviar', cuerpo).then((d) => {
+      setOcupado(false);
+      if (d && d.ok) {
+        setMsg({ ok: true, t: d.ya ? 'Ya la tenemos en la fila: la revisamos esta madrugada.' : '¡Gracias! La revisamos esta madrugada y te avisamos en la campana.' });
+        setF(Object.assign({}, f, { ig: '', ciudad: '', nombre: '', link: '' }));
+        verMis();
+      } else setMsg({ ok: false, t: ERR_ENVIO[d && d.error] || 'No se pudo mandar. Prueba de nuevo en un rato.' });
+    });
+  };
+  const ordenadas = plazas.slice().sort((a, b2) => nomPais(a.cc).localeCompare(nomPais(b2.cc), 'es') || a.nombre.localeCompare(b2.nombre, 'es'));
+  return (
+    <section className="sec plc-envia" aria-labelledby="plc-e">
+      <div className="sec-t"><h2 id="plc-e">¿Falta algo?</h2><span className="plc-cuenta">Lo revisamos cada madrugada</span></div>
+      <div className="plc-envia-g">
+        <div className="plc-envia-tx">
+          <p>Si conoces una plaza, liga o colectivo de freestyle que no está, o una fecha que no aparece, mándala. Si se puede leer su Instagram,
+            publicó en los últimos 4 meses y es de freestyle, entra al mapa. Te avisamos en la campana.</p>
+          <div className="plc-envia-tabs" role="tablist">
+            <button type="button" role="tab" aria-selected={modo === 'plaza'} onClick={() => { setModo('plaza'); setMsg(null); }}>Agrega una plaza</button>
+            <button type="button" role="tab" aria-selected={modo === 'fecha'} onClick={() => { setModo('fecha'); setMsg(null); }}>Sube una fecha</button>
+          </div>
+        </div>
+        {!conCuenta ? (
+          <div className="plc-envia-f"><p className="plc-envia-c">Para mandar una plaza o una fecha, entra con Discord.</p><a className="btn verde chico" href="#/cuenta">Entrar con Discord</a></div>
+        ) : (
+          <form className="plc-envia-f" onSubmit={mandar}>
+            {modo === 'plaza' ? (
+              <>
+                <label><span>Su Instagram</span><input value={f.ig} onChange={poner('ig')} placeholder="@laplazadetubarrio" required maxLength={120} autoCapitalize="none" autoCorrect="off" /></label>
+                <div className="plc-envia-2">
+                  <label><span>País</span><select value={f.cc} onChange={poner('cc')} required><option value="">Elige</option>
+                    {PAISES_LIGA.map((c) => <option key={c} value={c}>{nomPais(c)}</option>)}</select></label>
+                  <label><span>Ciudad</span><input value={f.ciudad} onChange={poner('ciudad')} required maxLength={60} placeholder="Ciudad" /></label>
+                </div>
+                <div className="plc-envia-2">
+                  <label><span>Qué es</span><select value={f.que} onChange={poner('que')}>{['plaza', 'liga', 'colectivo', 'torneo', 'productora'].map((t) => <option key={t} value={t}>{TIPO[t]}</option>)}</select></label>
+                  <label><span>Nombre (opcional)</span><input value={f.nombre} onChange={poner('nombre')} maxLength={60} placeholder="Como se llama" /></label>
+                </div>
+              </>
+            ) : (
+              <>
+                <label><span>La plaza</span><select value={f.plaza} onChange={poner('plaza')} required><option value="">Elige la plaza</option>
+                  {ordenadas.map((p) => <option key={p.ig} value={p.ig}>{p.nombre} · {p.ciudad}, {nomPais(p.cc)}</option>)}</select></label>
+                <label><span>El link del post con la fecha</span><input value={f.link} onChange={poner('link')} required maxLength={200} placeholder="https://www.instagram.com/p/…" inputMode="url" autoCapitalize="none" /></label>
+              </>
+            )}
+            <button type="submit" className="btn verde chico" disabled={ocupado}>{ocupado ? 'Mandando…' : modo === 'plaza' ? 'Mandar la plaza' : 'Mandar la fecha'}</button>
+            {msg ? <p className={'plc-envia-m' + (msg.ok ? ' ok' : '')} role="status">{msg.t}</p> : null}
+          </form>
+        )}
+      </div>
+      {mis && mis.length ? (
+        <div className="plc-mis"><p className="plc-cerca-t">Lo que mandaste</p>
+          <ul>{mis.map((x) => (
+            <li key={x.id}><b>@{x.ig}</b><span>{x.tipo === 'plaza' ? 'Plaza' : 'Fecha'}</span>
+              <em className={x.estado}>{x.estado === 'ok' ? 'Entró' : x.estado === 'no' ? 'No entró' : 'Por revisar'}</em>{x.motivo ? <small>{x.motivo}</small> : null}</li>
+          ))}</ul>
+        </div>
+      ) : null}
+    </section>
   );
 }
 
@@ -843,6 +1005,7 @@ export function Plazas({ liga, dc }) {
                 {cc ? null : destapar}
                 {cc ? null : <PasePlazas dc={dc} foco={foco} radio={radio} />}
               </section>
+              <FaltaAlgo dc={dc} plazas={R.plazas} ccDe={yoCc || (cc && cc !== CERCA ? cc : '')} />
             </>
           )}
     </div>
