@@ -1203,15 +1203,24 @@ export default {
       return new Response(req.method === 'HEAD' ? null : r.body, { status: r.status, headers: vuelta });
     }
 
-    // 🗺️ «PLAZAS CERCA DE TI» (04/12/2026, bot/plazas.js). Sin el Premium cada uno ve una parte de las plazas de su país, y
-    // el recorte lo hace el Worker: con sesión va su cookie y NUNCA por el borde (cada uno ve otra cosa); sin sesión todos
-    // ven lo mismo, así que se guarda en el borde 5 minutos (la parte que se ve rota por semana)
+    // 🗺️ «PLAZAS CERCA DE TI» (04/12/2026, bot/plazas.js). Sin el Premium cada uno ve abiertas las plazas a menos de 150 km
+    // (05/12/2026), y el recorte lo hace el Worker. DÓNDE ESTÁS sale de acá: la ubicación del botón «Usar mi ubicación»
+    // (`?lat=&lng=`) o, si no, la ciudad aproximada que Cloudflare saca de la conexión (`req.cf`), las dos redondeadas a
+    // 0,1° (~11 km) antes de salir de este archivo; no se guardan. Con sesión va su cookie y NUNCA por el borde (cada uno
+    // ve otra cosa); sin sesión se guarda en el borde 5 minutos POR CUADRO de 0,1° (los de la misma zona ven lo mismo)
     if (url.pathname === '/api/plazas') {
       if (req.method !== 'GET') return new Response('no', { status: 405 });
       const cab = { 'content-type': 'application/json; charset=utf-8', ...SEGURO };
+      const r1 = (x) => Math.round(x * 10) / 10;
+      const qla = Number(url.searchParams.get('lat')), qlo = Number(url.searchParams.get('lng'));
+      const cf = req.cf || {};
+      const gps = url.searchParams.get('lat') && url.searchParams.get('lng') && Number.isFinite(qla) && Number.isFinite(qlo);
+      const la = gps ? qla : Number(cf.latitude), lo = gps ? qlo : Number(cf.longitude);
+      const geo = Number.isFinite(la) && Number.isFinite(lo) && (gps || cf.latitude) ? r1(la) + ',' + r1(lo) + ',' + (gps ? 'gps' : 'ip') : '';
+      const pais = /^[A-Za-z]{2}$/.test(String(cf.country || '')) ? String(cf.country).toLowerCase() : '';
       const pedir = (ses) => fetch(ORIGEN + '/plazas', { method: 'GET',
-        headers: Object.assign({ accept: 'application/json', 'x-lg-ip': ipDe(req) }, ses ? { 'x-lg-ses': ses } : {}) });
-      if (!sesion(req)) return delBorde(ctx, url, 300, () => pedir(''), { ...cab, 'cache-control': 'public, max-age=60' });
+        headers: Object.assign({ accept: 'application/json', 'x-lg-ip': ipDe(req), 'x-lg-geo': geo, 'x-lg-pais': pais }, ses ? { 'x-lg-ses': ses } : {}) });
+      if (!sesion(req)) return delBorde(ctx, new URL(url.origin + '/api/plazas/' + (geo || pais || 'x')), 300, () => pedir(''), { ...cab, 'cache-control': 'public, max-age=60' });
       const r = await pedir(sesion(req));
       return new Response(r.body, { status: r.status, headers: { ...cab, 'cache-control': 'no-store' } });
     }

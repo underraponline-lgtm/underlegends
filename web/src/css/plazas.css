@@ -11,7 +11,7 @@
 /* ── la portada: el título en tiras de papel ── */
 .plc-cab{display:grid;gap:22px;padding:24px 16px 20px}
 .plc-cab-tx{display:grid;justify-items:start;gap:12px;min-width:0}
-.plc-h1{position:relative;width:fit-content;display:flex;flex-wrap:wrap;gap:8px 12px;margin:8px 0 4px;font:900 34px/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase}
+.plc-h1{position:relative;width:fit-content;max-width:100%;display:grid;justify-items:start;gap:8px;margin:8px 0 4px;font:900 34px/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase}
 .plc-h1 span{display:inline-block;padding:7px 14px 5px;background:#F6F6F6;color:#030304;transform:rotate(-1.4deg);
   clip-path:polygon(0 4%,3% 0,97% 3%,100% 0,99% 50%,100% 96%,96% 100%,4% 97%,0 100%,1% 50%)}
 .plc-h1 span+span{transform:rotate(.9deg)}
@@ -29,7 +29,7 @@
 /* ── lo que viene: las entradas ── */
 .plc-viene{padding:6px 16px 34px}
 .plc-viene-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:22px;padding-top:12px;border-top:2px solid var(--esc-tinta)}
-.plc-viene-cab h2{margin:0;font:900 22px/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase}
+.plc-viene-cab h2{margin:0;margin-right:auto;font:900 22px/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase}
 .plc-viene-cab a{display:inline-flex;align-items:center;min-height:32px;font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;
   text-decoration:underline;text-underline-offset:3px;color:var(--esc-tinta)}
 .plc-sinf{margin:0 0 16px;font:700 14.5px/1.45 Archivo,sans-serif;color:#C9C9C4;max-width:70ch}
@@ -49,17 +49,19 @@
 
 /* una entrada: el talón (el día) y el cuerpo, separados por el picado, con las dos muescas */
 .plc-en{position:relative;display:grid;grid-template-columns:74px minmax(0,1fr);min-height:112px;color:#F6F6F6;transition:transform 180ms var(--eo)}
-.plc-en-talon{position:relative;display:grid;align-content:center;justify-items:center;gap:3px;padding:10px 4px;background:#F6F6F6;color:#030304}
+.plc-en-talon{position:relative;display:grid;align-content:center;justify-items:center;gap:3px;padding:10px 4px;background:#2A2A30;color:#F6F6F6}
 .plc-en-talon b{font:900 34px/1 Archivo,sans-serif;font-stretch:115%}
 .plc-en-talon span{font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
-.plc-en-talon .plc-en-dsem{color:#4A4A46}
+.plc-en-talon .plc-en-dsem{color:#C9C9C4}
 .plc-en-talon::before,.plc-en-talon::after{content:"";position:absolute;right:-8px;z-index:1;width:16px;height:16px;border-radius:50%;background:var(--escenario)}
 .plc-en-talon::before{top:-8px}.plc-en-talon::after{bottom:-8px}
 .plc-en.hoy .plc-en-talon{background:var(--magenta);color:#FFFFFF}
 .plc-en.hoy .plc-en-talon .plc-en-dsem{color:#FFFFFF}
-.plc-en.vec .plc-en-talon{background:#3A3A40;color:#F6F6F6}
-.plc-en.vec .plc-en-talon .plc-en-dsem{color:#D6D6D2}
-.plc-en-c{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding:12px 14px 10px 18px;background:#1C1C20;border-left:2px dashed #45454C}
+.plc-en.vec .plc-en-talon{background:#2A2A30;color:#F6F6F6}
+.plc-en-c{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:12px 14px 10px 16px;background:#1C1C20;border-left:2px dashed #45454C}
+.plc-en-tx{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;flex:1;align-self:stretch}
+.plc-en-km{margin:0;font:700 13px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#29B298}
+.plc-en.grande .plc-en-km{color:#1B7F6C;font-size:14px}
 .plc-en-vec{display:flex;align-items:center;gap:5px;margin:0;font:700 13px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#C9C9C4}
 .plc-en-k{margin:0;font:700 14px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#C9C9C4}
 .plc-en.hoy .plc-en-k{color:#FF5FA2}
@@ -73,7 +75,17 @@
 /* la GRANDE: papel blanco, el día enorme, la hora enorme, la cinta que la pega, el código de la plaza y el sello */
 .plc-en.grande{grid-template-columns:104px minmax(0,1fr);min-height:280px;height:100%;color:#030304}
 .plc-en.grande::before{content:"";position:absolute;top:-10px;left:46%;z-index:2;width:72px;height:20px;background:rgba(190,190,178,.62);transform:rotate(-4deg)}
-.plc-en.grande .plc-en-talon{border-right:0}
+.plc-en.grande .plc-en-talon{border-right:0;background:#E2E2DE;color:#030304}
+.plc-en.grande .plc-en-talon .plc-en-dsem{color:#4A4A46}
+.plc-en.grande.hoy .plc-en-talon{background:var(--magenta);color:#FFFFFF}
+.plc-en.grande.hoy .plc-en-talon .plc-en-dsem{color:#FFFFFF}
+.plc-en.grande.con-af{grid-template-columns:104px minmax(0,1fr) minmax(0,38%)}
+.plc-en-af{display:block;min-height:100%;background:#030304;border-left:2px dashed #B4B4AC;overflow:hidden}
+.plc-en-af img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.plc-en-af.logo{display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;background:#E9E9E5;color:#3A3A36;text-decoration:none;
+  font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.plc-en-af.logo img.plc-logo{height:auto}
+.app .plc-en.grande .plc-logo.h{display:none}
 .plc-en.grande .plc-en-talon b{font-size:56px}
 .plc-en.grande .plc-en-talon span{font-size:15px}
 .plc-en.grande .plc-en-c{padding:20px 40px 16px 20px;background:#F6F6F6;border-left:2px dashed #B4B4AC}
@@ -131,6 +143,49 @@
 .plc-bars-ley i.ta{background:var(--suave);margin-left:8px}
 .plc-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .plc-flag{width:22px;height:15px;object-fit:cover;flex:none}
+/* 🖼️ el logo de la plaza (su foto de Instagram) o su monograma */
+.plc-logo{display:inline-grid;place-items:center;flex:none;object-fit:cover;border-radius:4px;background:#2A2A30;font:900 15px/1 Archivo,sans-serif;font-stretch:115%;letter-spacing:.02em}
+.plc-logo.en{width:52px;height:52px}
+.plc-logo.h,.plc-logo.n{font-size:inherit;display:inline-block}
+.plc-logo.h{width:.92em;height:.92em;margin-right:.24em;vertical-align:-.1em}
+.plc-logo.n{width:.84em;height:.84em;margin-right:.26em;vertical-align:-.1em;border-radius:3px}
+.plc-logo.mono.h,.plc-logo.mono.n{color:transparent}
+.plc-logo.af{width:min(150px,70%);height:auto;aspect-ratio:1;font-size:34px;box-shadow:0 0 0 4px #030304}
+.plc-logo.ficha{width:88px;height:88px;font-size:26px;box-shadow:0 0 0 3px #030304}
+/* 👥 la gente de la Liga de ese país, al lado del título */
+.plc-gente{display:inline-flex;align-items:center;gap:10px;min-height:40px;color:inherit;text-decoration:none}
+.plc-gente-c{display:inline-flex}
+.plc-gente-c>*{margin-left:-10px}
+.plc-gente-c>*:first-child{margin-left:0}
+.plc-cara{display:inline-block;width:34px;height:34px;border-radius:50%;overflow:hidden;background:#2A2A30;box-shadow:0 0 0 2.5px var(--escenario);font:900 13px/34px Archivo,sans-serif;text-align:center;color:#F6F6F6}
+.plc-cara img{display:block;width:100%;height:100%;object-fit:cover}
+.plc-gente-t{font:700 14px/1.15 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#C9C9C4}
+.plc-gente-t b{color:#F6F6F6;font-size:17px}
+.plc-gente:hover .plc-gente-t{color:#F6F6F6;text-decoration:underline;text-underline-offset:3px}
+.plc-gente:focus-visible{outline:2px solid var(--verde);outline-offset:3px}
+.plc-cartel .plc-cara{box-shadow:0 0 0 2.5px var(--fondo)}
+/* 📍 dónde te ubicamos */
+.plc-geo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:2px 0 0;font:600 14px/1.4 Archivo,sans-serif;color:var(--esc-tinta)}
+.plc-geo .ico{color:var(--verde);flex:none}
+.plc-geo>span{flex:1 1 220px;min-width:0}
+.plc-geo-b{appearance:none;min-height:40px;padding:0 14px;border:2px solid var(--verde);border-radius:0;background:transparent;color:var(--esc-tinta);cursor:pointer;
+  font:800 13px/1 Archivo,sans-serif;font-stretch:108%;text-transform:uppercase;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.plc-geo-b:hover{background:var(--verde);color:#030304}
+.plc-geo-b:disabled{opacity:.6;cursor:wait}
+.plc-geo-b:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+/* el radio y «TÚ» en el mapa */
+.plc-radio{fill:rgba(41,178,152,.08);stroke:var(--verde);stroke-width:2;stroke-dasharray:6 5;pointer-events:none}
+.plc-tu circle{fill:none;stroke:var(--inv);stroke-width:2.5px;vector-effect:non-scaling-stroke}
+.plc-tu rect{fill:var(--inv);stroke:var(--verde);stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.plc-tu text{fill:var(--inv-tinta);font-family:Archivo,sans-serif;font-weight:900;text-anchor:middle}
+.plc-mapa-ley i.ra{border-radius:50%;background:transparent;box-shadow:inset 0 0 0 2px var(--verde)}
+.plc-bars button.cerca{font-weight:900}
+.plc-bars button.cerca .ico{color:var(--verde)}
+.plc-bars button.cerca[aria-pressed=true] .ico{color:inherit}
+.plc-bars-r{font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--gris)}
+.plc-bars button[aria-pressed=true] .plc-bars-r{color:inherit;opacity:.75}
+.plc-ciu i{font-style:normal;margin-left:7px;padding-left:7px;border-left:1.5px solid #9A9A94}
+.plc-ficha-cab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
 
 .plc-mapa{--m-fondo:#0B0B0D;--m-tierra:#1B1B1F;--m-hay:#2B2B31;--m-on:#4A4A52;--m-borde:#2E2E34;--m-on-borde:#F6F6F6;--m-t:#F6F6F6;--m-tb:#0B0B0D;
   --m-cand:#2A2A2E;--m-cand-b:#5A5A62;--m-cand-i:#B9B9C0;--m-ley:#C9C9C4;
@@ -266,11 +321,14 @@
   .app .plc-ens.solo{grid-template-columns:minmax(0,1fr)}
   .app .plc-tira>li{flex:1 1 auto;display:grid}
   .app .plc-en.grande{grid-template-columns:150px minmax(0,1fr);min-height:340px;transform:rotate(-.5deg)}
+  .app .plc-en.grande.con-af{grid-template-columns:130px minmax(0,1fr) minmax(0,34%)}
   .app .plc-en.grande .plc-en-talon b{font-size:92px}
   .app .plc-en.grande .plc-en-talon span{font-size:18px}
   .app .plc-en.grande .plc-en-c{padding:28px 48px 20px 28px}
   .app .plc-en-hora{font-size:64px}
-  .app .plc-en.grande h3{font-size:52px}
+  .app .plc-en.grande h3{font-size:52px;overflow-wrap:normal;hyphens:manual}
+  .app .plc-en.grande.con-af h3{font-size:clamp(30px,3cqi,44px)}
+  .app .plc-en.grande.con-af .plc-en-c{padding:28px 26px 20px 26px}
   .app .plc-en.grande .plc-en-l{font-size:15px}
   .app .plc-en-talon .plc-sello{font-size:26px;margin-top:22px;padding:5px 12px 4px}
   .app .plc-cod-b{width:150px;height:38px}
@@ -292,7 +350,10 @@
 }
 @container plc (max-width:420px){
   .plc-cifras dd{font-size:30px}
-  .plc-en.grande{grid-template-columns:84px minmax(0,1fr)}
+  .plc-en.grande,.plc-en.grande.con-af{grid-template-columns:84px minmax(0,1fr)}
+  .plc-en-af{grid-column:1/-1;grid-row:2;max-height:240px;border-left:0;border-top:2px dashed #B4B4AC}
+  .plc-en-af.logo{display:none}
+  .plc-logo.en{width:42px;height:42px}
   .plc-en.grande .plc-en-talon b{font-size:46px}
   .plc-en.grande .plc-en-c{padding:18px 34px 14px 16px}
   .plc-en-hora{font-size:40px}

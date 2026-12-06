@@ -4,21 +4,33 @@
 //
 // 🎟️ EL DISEÑO ES LA «B · EL CARTEL» DE LA MAQUETA, con las ENTRADAS de la A (Dlx, 05/12/2026: «me gusta más la B pero
 // más originalidad pongámosle, y quizás que nos llevemos los tickets de eventos para la B, y ahí tú ve»). La página es
-// el mundo impreso de la plaza: lo que viene son ENTRADAS (la próxima grande, con su sello de HOY y el código de la
-// plaza; las demás en una tira que se desliza en el celular), el país se elige en barras al lado de un mapa de papel, y
-// las plazas son el LINE-UP de un festival (el nombre más grande cuantos más seguidores). Las que el Pase destapa están
-// TAPADAS con cinta en el mismo cartel, donde se extrañan, y no en una lista aparte.
+// el mundo impreso de la plaza: lo que viene son ENTRADAS (la próxima grande, con su sello de HOY, su afiche y el código
+// de la plaza; las demás en una tira que se desliza en el celular), el país se elige en barras al lado de un mapa de
+// papel, y las plazas son el LINE-UP de un festival (el nombre más grande cuantos más seguidores). Las que el Pase destapa
+// están TAPADAS con cinta en el mismo cartel, donde se extrañan, y no en una lista aparte.
 //
-// Los datos: `/api/plazas` (bot/plazas.js). El RECORTE DEL PREMIUM VIENE HECHO del Worker: sin el Pase Premium llegan por
-// país las plazas que te tocan esta semana y las demás como pin apagado (país, ciudad y el punto, nada más). Acá no se
-// esconde nada: lo que no te toca no está en la respuesta.
+// 📍 CERCA DE TI DE VERDAD (Dlx, 05/12/2026: «que sepa tu ubicación aproximada… un cierto límite de kilómetros, y entre
+// más lejos, más premio, o sea, desbloqueado… cada uno va a estar por su país, pero también puede ver los eventos de otros
+// países»; a las opciones, «150 km», «todo el mapa», «aproximada sola + botón»). La vista de entrada es «Cerca de ti»: lo
+// abierto a menos de 150 km, de cualquier país, con a cuántos km está cada cosa. Dónde estás lo pone el proxy de la
+// página (la ciudad aproximada de tu conexión) y el botón «Usar mi ubicación» la afina (se redondea a ~1 km acá y a ~11
+// km antes de salir de la página; la de este aparato queda en `lg:plazas-gps`, en ningún otro lado).
+// 🖼️ Y CON IMÁGENES (Dlx: «al costado de los títulos está como vacío… poner imágenes de los freestylers o algo así más
+// intuitivo»; a qué imágenes, el logo y el afiche de la plaza Y la gente de la Liga): el logo de cada plaza (su foto de
+// Instagram, copiada a R2 por el motor) en las entradas, el cartel y la credencial; el afiche real en la entrada grande; y
+// al lado de los títulos, caras de quienes compiten en la Liga desde ese país (dice «en la Liga», no que vayan a la
+// plaza). Sin logo, un monograma de color.
+//
+// Los datos: `/api/plazas` (bot/plazas.js). El RECORTE DEL PREMIUM VIENE HECHO del Worker: sin el Pase Premium llegan
+// abiertas las plazas a menos de 150 km (o las 3 más cercanas) y las demás como pin tapado (país, ciudad, el punto y la
+// distancia). Acá no se esconde nada: lo que no te toca no está en la respuesta.
 // El mapa: las formas de los países ya proyectadas (`plazas_mapa.json`, de herramientas/plazas_mapa.py, sin teselas de
 // nadie); cada punto se proyecta con la MISMA cuenta (`proy` de cada cuadro). España va en un recuadro sobre el Atlántico.
 // Sin dato no hay pieza: sin fechas que vienen, las entradas no se dibujan; sin plazas tapadas, tampoco la llamada.
 // ⏳ El sello «Socia» (`p.socia`) tiene su lugar y hoy no lo tiene nadie: no hay plazas socias todavía.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { DIAS, MESES, PAIS, num } from './liga.js';
-import { Bandera, Ico } from './piezas.jsx';
+import { DIAS, MESES, PAIS, limpio, num } from './liga.js';
+import { Bandera, Cara, Ico } from './piezas.jsx';
 import MAPA from './plazas_mapa.json';
 import CSS_PAGINA from './css/plazas.css?inline';
 import { usarCss } from './css.js';
@@ -31,6 +43,9 @@ const W = AM.proy.w, H = AM.proy.h;
 const ES_X = 712, ES_Y = 16, ES_S = 0.9;
 const TIPO = { plaza: 'Plaza', liga: 'Liga', colectivo: 'Colectivo', torneo: 'Torneo', productora: 'Productora' };
 const PREMIUM = '#/pase/premium';
+const R2 = 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/';
+const CERCA = '@';                                   // la «selección» de la vista «Cerca de ti» (los países son dos letras)
+const GPS_KEY = 'lg:plazas-gps';
 
 /** lat/lng → el punto del cuadro de América (España, a su recuadro) */
 function punto(lat, lng) {
@@ -46,6 +61,12 @@ function cajaPais(cc) {
   if (a && cc !== 'es') return a.b;
   const e = ES.paises.find((p) => p.cc === cc && p.b);
   return e ? [ES_X + e.b[0] * ES_S, ES_Y + e.b[1] * ES_S, ES_X + e.b[2] * ES_S, ES_Y + e.b[3] * ES_S] : null;
+}
+/** Los km de `radio` a la redonda de un punto, en el cuadro (para el círculo y para acercar el mapa) */
+function radioEnCuadro(g, radio) {
+  const [x] = punto(g.lat, g.lng);
+  const [x2] = punto(g.lat, g.lng + radio / (111.32 * Math.cos((g.lat * Math.PI) / 180)));
+  return Math.abs(x2 - x);
 }
 /** La transformación que acerca el mapa a una caja (con aire), sin pasar de ×7 */
 function acercar(b) {
@@ -90,6 +111,8 @@ const lugarBueno = (l) => {
   return s && s.length <= 48 && !/esperamos|inscrip|premio|cupos?\b|\d{1,2}\/\d{1,2}|https?:|@/i.test(s) ? s : '';
 };
 const igUrl = (ig) => 'https://www.instagram.com/' + encodeURIComponent(ig) + '/';
+/** «a 12 km», «a 1.300 km»; nada si no se sabe */
+const kmTx = (x) => (typeof x === 'number' ? (x < 5 ? 'a menos de 5 km' : 'a ' + num(x < 100 ? x : Math.round(x / 10) * 10) + ' km') : '');
 
 /** la distancia entre dos puntos, en km */
 function km(a, b) {
@@ -98,6 +121,7 @@ function km(a, b) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 const redondo = (d) => (d < 1000 ? Math.round(d / 50) * 50 : Math.round(d / 100) * 100);
+const h32 = (s) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i += 1) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return h >>> 0; };
 
 /** 🎟️ el CÓDIGO DE LA PLAZA: unas barras que salen de su @ (siempre las mismas para la misma plaza). Adorno de entrada;
  * el link de verdad es el @ que va debajo */
@@ -114,8 +138,33 @@ function Codigo({ ig }) {
   return <svg className="plc-cod-b" viewBox={'0 0 ' + x + ' 34'} preserveAspectRatio="none" aria-hidden="true">{barras}</svg>;
 }
 
+/** 🖼️ el logo de una plaza (su foto de Instagram, en R2); sin logo, o si no carga, sus iniciales sobre un color */
+const MONO = [['#29B298', '#030304'], ['#E41373', '#FFFFFF'], ['#F2B705', '#030304'], ['#3D7BFF', '#FFFFFF'], ['#F6F6F6', '#030304']];
+function Logo({ p, cls = 'plc-logo' }) {
+  const [mal, setMal] = useState('');
+  const src = p && p.logo ? R2 + p.logo : '';
+  if (src && mal !== src) return <img className={cls} src={src} alt="" loading="lazy" decoding="async" onError={() => setMal(src)} />;
+  const n = limpio((p && p.nombre) || '?').replace(/[^\p{L}\p{N} ]/gu, '').trim();
+  const ini = (n.split(/\s+/).filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join('') || n.slice(0, 2)).toUpperCase();
+  const [fondo, tinta] = MONO[h32(n) % MONO.length];
+  return <span className={cls + ' mono'} style={{ background: fondo, color: tinta }} aria-hidden="true">{ini}</span>;
+}
+
+/** 👥 las caras de quienes compiten en la Liga desde un país, al lado de un título (hasta 6 y «+N»), con el link a su página */
+function GenteLiga({ liga, cc }) {
+  const pa = liga && cc && liga.paisDe ? liga.paisDe(cc) : null;
+  if (!pa || !pa.gente || !pa.gente.length) return null;
+  const top = pa.gente.slice(0, 6);
+  return (
+    <a className="plc-gente" href={'#/pais/' + cc} aria-label={pa.gente.length + ' de ' + nomPais(cc) + ' compiten en la Liga'}>
+      <span className="plc-gente-c" aria-hidden="true">{top.map((f) => <Cara key={f.k} liga={liga} k={f.k} nombre={f.n} cls="plc-cara" lazy />)}</span>
+      <span className="plc-gente-t"><b>{num(pa.gente.length)}</b> de {nomPais(cc)} en la Liga</span>
+    </a>
+  );
+}
+
 // ── el mapa ──────────────────────────────────────────────────────────────────────────────────────────────────────────
-function Mapa({ grupos, cc, ciudad, onElegir }) {
+function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo }) {
   const ref = useRef(null);
   const [px, setPx] = useState(0.5);             // píxeles de pantalla por unidad del cuadro: los puntos miden lo mismo siempre
   useEffect(() => {
@@ -125,17 +174,26 @@ function Mapa({ grupos, cc, ciudad, onElegir }) {
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const z = useMemo(() => acercar(cc ? cajaPais(cc) : null), [cc]);
+  const cerca = cc === CERCA && foco;
+  // 📍 en «Cerca de ti», el mapa se acerca a tu radio (con un cuarto de aire); si no, al país elegido
+  const caja = useMemo(() => {
+    if (!cerca) return cc && cc !== CERCA ? cajaPais(cc) : null;
+    const [x, y] = punto(foco.lat, foco.lng);
+    const r = radioEnCuadro(foco, radio * 1.25);
+    return [x - r, y - r, x + r, y + r];
+  }, [cerca, cc, foco, radio]);
+  const z = useMemo(() => acercar(caja), [caja]);
   const u = 1 / (px * z.s);                       // una unidad de pantalla, en el cuadro ya acercado
   const conPlazas = useMemo(() => new Set(grupos.map((g) => g.cc)), [grupos]);
-  // 🏷️ el nombre de cada ciudad del país elegido, sin encimarse: a la derecha del punto, si choca a la izquierda, y si
-  // choca de los dos lados no va (el número y el toque siguen). En píxeles de pantalla, con el ancho estimado del texto
+  const enCaja = (g) => { if (!caja) return false; const [x, y] = punto(g.lat, g.lng); return x >= caja[0] && x <= caja[2] && y >= caja[1] && y <= caja[3]; };
+  // 🏷️ el nombre de cada ciudad del país elegido (o de tu zona), sin encimarse: a la derecha del punto, si choca a la
+  // izquierda, y si choca de los dos lados no va (el número y el toque siguen). En píxeles de pantalla
   const lados = useMemo(() => {
     const out = {};
-    if (!cc) return out;
+    if (!caja) return out;
     const k = px * z.s;
     const cajas = [];
-    const pins = grupos.filter((g) => g.cc === cc).map((g) => { const [x, y] = punto(g.lat, g.lng); return { g, x: x * k, y: y * k }; });
+    const pins = grupos.filter((g) => (cerca ? enCaja(g) : g.cc === cc)).map((g) => { const [x, y] = punto(g.lat, g.lng); return { g, x: x * k, y: y * k }; });
     for (const p of pins) cajas.push([p.x - 14, p.y - 14, p.x + 14, p.y + 14]);
     pins.sort((a, b) => b.g.vis + b.g.bloq - (a.g.vis + a.g.bloq));
     for (const p of pins) {
@@ -147,30 +205,41 @@ function Mapa({ grupos, cc, ciudad, onElegir }) {
       if (lado) { cajas.push(lado === 'der' ? der : izq); out[p.g.cc + '|' + p.g.ciudad] = lado; }
     }
     return out;
-  }, [grupos, cc, px, z.s]);
+  }, [grupos, cc, px, z.s, caja, cerca]); // eslint-disable-line react-hooks/exhaustive-deps
   const pais = (p, i, dentro) => (
     <path key={i} d={p.d} className={'plc-p' + (p.cc && p.cc === cc ? ' on' : p.cc && conPlazas.has(p.cc) ? ' hay' : '') + (dentro ? ' es' : '')} vectorEffect="non-scaling-stroke" />
   );
+  const [fx, fy] = foco ? punto(foco.lat, foco.lng) : [0, 0];
   return (
     <div className="plc-mapa" ref={ref}>
-      <svg viewBox={'0 0 ' + W + ' ' + Math.round(H)} role="img" aria-label={cc ? 'Mapa de ' + nomPais(cc) + ' con sus plazas' : 'Mapa de América y España con las plazas'}>
+      <svg viewBox={'0 0 ' + W + ' ' + Math.round(H)} role="img"
+        aria-label={cerca ? 'Mapa de las plazas a ' + radio + ' km de ti' : cc ? 'Mapa de ' + nomPais(cc) + ' con sus plazas' : 'Mapa de América y España con las plazas'}>
         <g className="plc-z" style={{ transform: 'translate(' + z.tx + 'px,' + z.ty + 'px) scale(' + z.s + ')' }}>
           {AM.paises.map((p, i) => pais(p, i))}
           <g transform={'translate(' + ES_X + ' ' + ES_Y + ') scale(' + ES_S + ')'}>
             <rect className="plc-recuadro" x="0" y="0" width={ES.proy.w} height={ES.proy.h} vectorEffect="non-scaling-stroke" />
             {ES.paises.map((p, i) => pais(p, 'e' + i, true))}
           </g>
+          {foco ? <circle className="plc-radio" cx={fx} cy={fy} r={radioEnCuadro(foco, radio)} vectorEffect="non-scaling-stroke" /> : null}
+          {foco ? (
+            <g className="plc-tu" transform={'translate(' + fx + ' ' + fy + ')'} aria-hidden="true">
+              <circle r={21 * u} />
+              <rect x={-40 * u} y={20 * u} width={26 * u} height={16 * u} />
+              <text x={-27 * u} y={32 * u} style={{ fontSize: 11 * u + 'px' }}>TÚ</text>
+            </g>
+          ) : null}
           {grupos.map((g) => {
             const [x, y] = punto(g.lat, g.lng);
             const n = g.vis + g.bloq;
             const solo = g.vis === 0;
-            const sel = g.cc === cc && g.ciudad === ciudad;
+            const sel = ciudad === g.cc + '|' + g.ciudad;
             const r = (n >= 10 ? 15 : 13) * u;
-            const elegir = () => onElegir(g.cc, sel ? '' : g.ciudad);
+            const toca = () => onPin(g, sel);
             return (
-              <g key={g.cc + g.ciudad} className={'plc-pin' + (solo ? ' apagado' : '') + (sel ? ' sel' : '') + (cc && g.cc !== cc ? ' otro' : '')} transform={'translate(' + x + ' ' + y + ')'}
-                role="button" tabIndex={0} aria-label={g.ciudad + ', ' + nomPais(g.cc) + ': ' + plural(n, 'plaza', 'plazas') + (g.bloq ? ', ' + g.bloq + ' tapadas' : '')}
-                onClick={elegir} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(); } }}>
+              <g key={g.cc + g.ciudad} className={'plc-pin' + (solo ? ' apagado' : '') + (sel ? ' sel' : '') + (!cerca && cc && cc !== CERCA && g.cc !== cc ? ' otro' : '')}
+                transform={'translate(' + x + ' ' + y + ')'} role="button" tabIndex={0}
+                aria-label={g.ciudad + ', ' + nomPais(g.cc) + ': ' + plural(n, 'plaza', 'plazas') + (g.bloq ? ', ' + g.bloq + ' tapadas' : '')}
+                onClick={toca} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toca(); } }}>
                 <circle r={r + 4 * u} className="plc-pin-toque" />
                 <circle r={r} className="plc-pin-c" />
                 {solo ? <g transform={'scale(' + (0.62 * u) + ') translate(-12 -13)'} className="plc-pin-cand"><rect x="5" y="10.5" width="14" height="10" /><path d="M8 10.5V7a4 4 0 018 0v3.5" /></g>
@@ -184,8 +253,9 @@ function Mapa({ grupos, cc, ciudad, onElegir }) {
           })}
         </g>
       </svg>
-      {cc ? <button type="button" className="plc-mapa-todo" onClick={() => onElegir('', '')}><Ico n="mundo" t={16} /> Ver todo el mapa</button> : null}
-      <div className="plc-mapa-ley" aria-hidden="true"><span><i className="ab" />Abiertas</span>{grupos.some((g) => g.bloq) ? <span><i className="ta" />Tapadas</span> : null}</div>
+      {cc ? <button type="button" className="plc-mapa-todo" onClick={onTodo}><Ico n="mundo" t={16} /> Ver todo el mapa</button> : null}
+      <div className="plc-mapa-ley" aria-hidden="true"><span><i className="ab" />Abiertas</span>{grupos.some((g) => g.bloq) ? <span><i className="ta" />Tapadas</span> : null}
+        {foco ? <span><i className="ra" />{radio} km</span> : null}</div>
     </div>
   );
 }
@@ -197,11 +267,12 @@ function Entrada({ e, grande, hoy, cc, nombre }) {
   const cuando = esHoy ? 'Hoy' : manana ? 'Mañana' : DIAS[f.getUTCDay()];
   // 🕐 la hora es la del AFICHE, o sea la del lugar: la página la dice así y no la pasa a tu zona (no sabemos la de la plaza)
   const k = [cuando, e.hora && !grande ? e.hora + ' hora local' : e.hora, e.cada ? 'cada ' + e.cada : ''].filter(Boolean).join(' · ');
-  const donde = [e.p.ciudad + (cc && !e.vecino ? '' : ', ' + nomPais(e.p.cc)), lugarBueno(e.lugar)].filter(Boolean).join(' · ');
+  const donde = [e.p.ciudad + (cc && cc !== CERCA && !e.vecino ? '' : ', ' + nomPais(e.p.cc)), lugarBueno(e.lugar)].filter(Boolean).join(' · ');
   const mas = e.mas.length ? 'Después: ' + e.mas.slice(0, 3).map((s) => fechaCorta(s, hoy)).join(' · ') + (e.mas.length > 3 ? ' y ' + (e.mas.length - 3) + ' más' : '') : '';
   const anio = e.fecha > masDias(hoy, 60) ? f.getUTCFullYear() : '';
+  const dist = kmTx(e.p.km);
   return (
-    <li className={'plc-en' + (grande ? ' grande' : '') + (esHoy ? ' hoy' : manana ? ' manana' : '') + (e.vecino ? ' vec' : '')}>
+    <li className={'plc-en' + (grande ? ' grande con-af' : '') + (esHoy ? ' hoy' : manana ? ' manana' : '') + (e.vecino ? ' vec' : '')}>
       <div className="plc-en-talon" aria-hidden="true">
         <span className="plc-en-dsem">{corto(DIAS[f.getUTCDay()])}</span>
         <b>{f.getUTCDate()}</b>
@@ -209,40 +280,53 @@ function Entrada({ e, grande, hoy, cc, nombre }) {
         {esHoy && grande ? <span className="plc-sello">Hoy</span> : null}
       </div>
       <div className="plc-en-c">
-        {e.vecino ? <p className="plc-en-vec"><Ico n="mundo" t={13} />Cerca · {nomPais(e.vecino.cc)}, a unos {num(e.vecino.d)} km</p> : null}
-        <p className="plc-en-k"><span className="plc-sr">{DIAS[f.getUTCDay()]} {f.getUTCDate()} de {MESES[f.getUTCMonth()]}{anio ? ' de ' + anio : ''}. </span>{k}</p>
-        {grande && e.hora ? <p className="plc-en-hora" aria-hidden="true">{e.hora}<small>hora local</small></p> : null}
-        <h3>{nombre(e.ig)}</h3>
-        {donde ? <p className="plc-en-l">{donde}</p> : null}
-        {mas ? <p className="plc-en-mas">{mas}</p> : null}
-        <div className="plc-en-pie">
-          {e.link ? <a className="plc-en-a" href={e.link} target="_blank" rel="noopener noreferrer" aria-label={'El anuncio de ' + nombre(e.ig) + ' en Instagram'}>Ver anuncio</a> : null}
-          {grande ? (
-            <a className="plc-cod" href={igUrl(e.ig)} target="_blank" rel="noopener noreferrer" aria-label={'@' + e.ig + ' en Instagram'}>
-              <Codigo ig={e.ig} /><span>@{e.ig}</span></a>
-          ) : !e.link ? <a className="plc-en-a" href={igUrl(e.ig)} target="_blank" rel="noopener noreferrer">@{e.ig}</a> : null}
+        {grande ? null : <Logo p={e.p} cls="plc-logo en" />}
+        <div className="plc-en-tx">
+          {e.vecino ? <p className="plc-en-vec"><Ico n="mundo" t={13} />Cerca · {nomPais(e.vecino.cc)}, a unos {num(e.vecino.d)} km</p> : null}
+          <p className="plc-en-k"><span className="plc-sr">{DIAS[f.getUTCDay()]} {f.getUTCDate()} de {MESES[f.getUTCMonth()]}{anio ? ' de ' + anio : ''}. </span>{k}</p>
+          {grande && e.hora ? <p className="plc-en-hora" aria-hidden="true">{e.hora}<small>hora local</small></p> : null}
+          <h3>{grande ? <Logo p={e.p} cls="plc-logo h" /> : null}{nombre(e.ig)}</h3>
+          {donde ? <p className="plc-en-l">{donde}</p> : null}
+          {dist ? <p className="plc-en-km">{dist} de ti</p> : null}
+          {mas ? <p className="plc-en-mas">{mas}</p> : null}
+          <div className="plc-en-pie">
+            {e.link ? <a className="plc-en-a" href={e.link} target="_blank" rel="noopener noreferrer" aria-label={'El anuncio de ' + nombre(e.ig) + ' en Instagram'}>Ver anuncio</a> : null}
+            {grande ? (
+              <a className="plc-cod" href={igUrl(e.ig)} target="_blank" rel="noopener noreferrer" aria-label={'@' + e.ig + ' en Instagram'}>
+                <Codigo ig={e.ig} /><span>@{e.ig}</span></a>
+            ) : !e.link ? <a className="plc-en-a" href={igUrl(e.ig)} target="_blank" rel="noopener noreferrer">@{e.ig}</a> : null}
+          </div>
         </div>
       </div>
-      {grande ? <span className="plc-en-tipo" aria-hidden="true">{TIPO[e.p.tipo] || 'Plaza'} · {nomPais(e.p.cc)}</span> : null}
+      {grande && e.img ? (
+        <a className="plc-en-af" href={e.link || igUrl(e.ig)} target="_blank" rel="noopener noreferrer" aria-label={'El afiche de ' + nombre(e.ig) + ' en Instagram'}>
+          <img src={R2 + e.img} alt="" loading="lazy" decoding="async" /></a>
+      ) : null}
+      {grande && !e.img ? (
+        <a className="plc-en-af logo" href={igUrl(e.ig)} target="_blank" rel="noopener noreferrer" aria-label={'@' + e.ig + ' en Instagram'}>
+          <Logo p={e.p} cls="plc-logo af" /><span aria-hidden="true">{TIPO[e.p.tipo] || 'Plaza'} · {nomPais(e.p.cc)}</span></a>
+      ) : null}
     </li>
   );
 }
 
-function Entradas({ items, hoy, cc, nombre, sinFechas }) {
+function Entradas({ items, hoy, cc, nombre, sinFechas, sinTx }) {
   const [todas, setTodas] = useState(false);
   if (!items.length) return null;
   const TOPE = 3;
-  // 🧭 si tu país no anunció nada, no hay entrada grande: la grande es «lo tuyo», y una plaza a 1.700 km no lo es
+  // 🧭 si en tu zona (o tu país) nadie anunció nada, no hay entrada grande: la grande es «lo tuyo», y una plaza a 1.700 km no lo es
   if (sinFechas) {
     return (
       <>
-        <p className="plc-sinf">Ninguna plaza {cc ? 'de ' + nomPais(cc) + ' ' : ''}anunció fecha todavía; cuando una publique, aparece acá. Mientras, lo más cerca que tiene fecha:</p>
+        <p className="plc-sinf">{sinTx}</p>
         <ol className="plc-ens-resto">{items.map((e) => <Entrada key={e.ig + e.fecha} e={e} hoy={hoy} cc={cc} nombre={nombre} />)}</ol>
       </>
     );
   }
   const [g, ...resto] = items;
-  const tira = resto.slice(0, TOPE), sobran = resto.slice(TOPE);
+  // una sola entrada chica al lado de la grande quedaba estirada y vacía: va abajo, y la grande ocupa el ancho
+  const tira = resto.length === 1 ? [] : resto.slice(0, TOPE), sobran = resto.length === 1 ? resto : resto.slice(TOPE);
+  const abajo = resto.length === 1;
   return (
     <>
       <div className={'plc-ens' + (tira.length ? '' : ' solo')}>
@@ -253,20 +337,20 @@ function Entradas({ items, hoy, cc, nombre, sinFechas }) {
             {sobran.length && !todas ? (
               <li className="plc-en-mas-w"><button type="button" className="plc-en plc-en-masb" onClick={() => setTodas(true)}>
                 <span className="plc-en-talon" aria-hidden="true"><b>+{sobran.length}</b></span>
-                <span className="plc-en-c"><span className="plc-en-k">{sobran.length === 1 ? 'Una plaza más con fecha' : sobran.length + ' plazas más con fecha'}</span>
-                  <span className="plc-en-a">Verlas todas</span></span></button></li>
+                <span className="plc-en-c"><span className="plc-en-tx"><span className="plc-en-k">{sobran.length === 1 ? 'Una plaza más con fecha' : sobran.length + ' plazas más con fecha'}</span>
+                  <span className="plc-en-a">Verlas todas</span></span></span></button></li>
             ) : null}
           </ol>
         ) : null}
       </div>
-      {todas && sobran.length ? (
+      {(todas || abajo) && sobran.length ? (
         <ol className="plc-ens-resto">{sobran.map((e) => <Entrada key={e.ig + e.fecha} e={e} hoy={hoy} cc={cc} nombre={nombre} />)}</ol>
       ) : null}
     </>
   );
 }
 
-// ── la ficha de una plaza: una credencial ────────────────────────────────────────────────────────────────────────────
+// ── la ficha de una plaza: una credencial, con su foto ───────────────────────────────────────────────────────────────
 function Ficha({ p, prox, ev, hoy }) {
   if (!p) return null;
   const cuando = prox ? (prox === hoy ? 'Hoy' : prox === masDias(hoy, 1) ? 'Mañana' : fechaCorta(prox, hoy)) : '';
@@ -274,13 +358,19 @@ function Ficha({ p, prox, ev, hoy }) {
   const lugar = lugarBueno(ev && ev.lugar) || (p.fija ? lugarBueno(p.fija.lugar) : '');
   return (
     <div className="plc-ficha">
-      <div className="plc-ficha-k"><span className="plc-tipo">{TIPO[p.tipo] || 'Plaza'}</span>{p.socia ? <span className="plc-socia">Socia</span> : null}</div>
-      <h3>{p.nombre}</h3>
-      <p className="plc-ficha-donde"><Bandera cc={p.cc} cls="plc-flag" />{p.ciudad}, {nomPais(p.cc)}</p>
+      <div className="plc-ficha-cab">
+        <Logo p={p} cls="plc-logo ficha" />
+        <div>
+          <div className="plc-ficha-k"><span className="plc-tipo">{TIPO[p.tipo] || 'Plaza'}</span>{p.socia ? <span className="plc-socia">Socia</span> : null}</div>
+          <h3>{p.nombre}</h3>
+          <p className="plc-ficha-donde"><Bandera cc={p.cc} cls="plc-flag" />{p.ciudad}, {nomPais(p.cc)}</p>
+        </div>
+      </div>
       <dl>
         {cuando ? <><dt>Próxima</dt><dd className={prox === hoy ? 'hoy' : ''}>{cuando}{hora ? ' · ' + hora : ''}</dd></> : null}
         {p.fija && !p.conFechas ? <><dt>Siempre</dt><dd>{fijaTx(p.fija)}</dd></> : null}
         {lugar ? <><dt>Dónde</dt><dd>{lugar}</dd></> : null}
+        {typeof p.km === 'number' ? <><dt>Distancia</dt><dd>{kmTx(p.km)} de ti</dd></> : null}
         {p.seguidores ? <><dt>Seguidores</dt><dd>{seguidores(p.seguidores)}</dd></> : null}
         {p.ultimo ? <><dt>Publicó</dt><dd>{haceTx(p.ultimo, hoy)}</dd></> : null}
       </dl>
@@ -314,6 +404,14 @@ function Tapadas({ n, semilla }) {
   );
 }
 
+/** la ubicación de este aparato, si alguna vez se tocó «Usar mi ubicación» (vale 7 días) */
+function gpsGuardado() {
+  try {
+    const g = JSON.parse(localStorage.getItem(GPS_KEY) || 'null');
+    return g && Date.now() - g.t < 7 * 864e5 && Number.isFinite(g.lat) && Number.isFinite(g.lng) ? { lat: g.lat, lng: g.lng } : null;
+  } catch (e) { return null; }
+}
+
 // ── la página ────────────────────────────────────────────────────────────────────────────────────────────────────────
 export function Plazas({ liga, dc }) {
   const [R, setR] = useState(null);
@@ -323,16 +421,19 @@ export function Plazas({ liga, dc }) {
   const [elegida, setElegida] = useState('');       // la plaza cuya ficha se ve
   const [todosP, setTodosP] = useState(false);      // en el celular, los países después de los 6 primeros
   const [todosC, setTodosC] = useState(false);      // en el celular, el cartel de «Todos» después de los 6 primeros países
+  const [gps, setGps] = useState(gpsGuardado);      // la del botón (redondeada a ~1 km); si no, la aproximada del proxy
+  const [gpsEstado, setGpsEstado] = useState('');   // '', 'pide', 'no' (sin permiso o sin señal)
   const [pc, setPc] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(min-width:900px)').matches);
   const quien = (dc && dc.id) || '';
   useEffect(() => {
     let vivo = true;
     setError(false);
-    fetch('/api/plazas', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    const q = gps ? '?lat=' + gps.lat + '&lng=' + gps.lng : '';
+    fetch('/api/plazas' + q, { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((d) => { if (vivo) setR(d && Array.isArray(d.plazas) ? d : { plazas: [], bloqueadas: [], eventos: [], cupo: {} }); })
       .catch(() => { if (vivo) setError(true); });
     return () => { vivo = false; };
-  }, [quien]);
+  }, [quien, gps]);
   useEffect(() => {
     if (typeof matchMedia === 'undefined') return undefined;
     const m = matchMedia('(min-width:900px)');
@@ -340,8 +441,22 @@ export function Plazas({ liga, dc }) {
     m.addEventListener('change', f);
     return () => m.removeEventListener('change', f);
   }, []);
+  const pedirUbicacion = () => {
+    if (!navigator.geolocation) { setGpsEstado('no'); return; }
+    setGpsEstado('pide');
+    navigator.geolocation.getCurrentPosition((pos) => {
+      const g = { lat: Math.round(pos.coords.latitude * 100) / 100, lng: Math.round(pos.coords.longitude * 100) / 100 };
+      try { localStorage.setItem(GPS_KEY, JSON.stringify(Object.assign({ t: Date.now() }, g))); } catch (e) { /* sin guardar: igual sirve ahora */ }
+      setGpsEstado('');
+      setSel({ cc: CERCA, ciudad: '' });
+      setGps(g);
+    }, () => setGpsEstado('no'), { enableHighAccuracy: false, timeout: 12000, maximumAge: 600000 });
+  };
+  const olvidarUbicacion = () => { try { localStorage.removeItem(GPS_KEY); } catch (e) { /* nada */ } setGps(null); };
 
   const hoy = hoyET();
+  const radio = (R && R.radio) || 150;
+  const foco = R && R.geo ? R.geo : null;
   const todas = useMemo(() => (R ? R.plazas.concat(R.bloqueadas || []) : []), [R]);
   const paises = useMemo(() => {
     const n = {};
@@ -350,17 +465,29 @@ export function Plazas({ liga, dc }) {
     return Object.keys(n).sort((a, b) => n[b] - n[a] || nomPais(a).localeCompare(nomPais(b), 'es'))
       .map((cc) => ({ cc, n: n[cc], ve: R && R.premium ? n[cc] : (cupo[cc] || [n[cc]])[0] }));
   }, [todas, R]);
-  // el país de quien mira, si tiene plazas; si no, todos
-  const cc = sel.cc !== null ? sel.cc : paises.some((p) => p.cc === yoCc) ? yoCc : '';
+  // 📍 lo de tu zona: a menos del radio y, si no hay 3, las 3 más cercanas (lo mismo que abre el Worker sin el Premium)
+  const cercaSet = useMemo(() => {
+    if (!foco || !R) return new Set();
+    const L = R.plazas.filter((p) => typeof p.km === 'number').slice().sort((a, b) => a.km - b.km);
+    const s = new Set(L.filter((p) => p.km <= radio).map((p) => p.ig));
+    for (const p of L) { if (s.size >= 3) break; s.add(p.ig); }
+    return s;
+  }, [R, foco, radio]);
+  // la vista de entrada: «Cerca de ti» si se sabe dónde estás; si no, tu país; si no, todos
+  const cc = sel.cc !== null ? sel.cc : foco ? CERCA : paises.some((p) => p.cc === yoCc) ? yoCc : '';
+  const enCerca = cc === CERCA;
   const ciudad = sel.cc !== null ? sel.ciudad : '';
   const elegir = (c, ci) => { setSel({ cc: c, ciudad: ci || '' }); if (c !== cc) setElegida(''); };
+  // el país de las caras de la Liga: el elegido, o en «Cerca de ti» el tuyo (o el de la plaza más cercana)
+  const ccGente = enCerca ? (yoCc || ((R && R.plazas[0]) || {}).cc || '') : cc;
 
   const grupos = useMemo(() => {
     const g = {};
     for (const p of todas) {
       const k = p.cc + '|' + p.ciudad;
-      const x = g[k] || (g[k] = { cc: p.cc, ciudad: p.ciudad, lat: p.lat, lng: p.lng, vis: 0, bloq: 0 });
+      const x = g[k] || (g[k] = { cc: p.cc, ciudad: p.ciudad, lat: p.lat, lng: p.lng, vis: 0, bloq: 0, km: p.km });
       if (p.bloqueada) x.bloq += 1; else x.vis += 1;
+      if (typeof p.km === 'number' && !(x.km <= p.km)) x.km = p.km;
     }
     // los apagados abajo: un pin con candado no tapa a uno que se puede abrir
     return Object.values(g).sort((a, b) => (a.vis ? 1 : 0) - (b.vis ? 1 : 0) || b.lat - a.lat);
@@ -375,13 +502,14 @@ export function Plazas({ liga, dc }) {
     return m;
   }, [R, hoy]);
   const nombre = (ig) => (porIg[ig] ? porIg[ig].nombre : '@' + ig);
+  const enVista = (p) => (enCerca ? cercaSet.has(p.ig) : !cc || p.cc === cc);
 
-  /** las fechas que vienen de un país (o de todos): UNA entrada por plaza, con sus fechas siguientes en «Después» */
-  const agendaDe = (c) => {
+  /** las fechas que vienen de lo que se mira (un país, tu zona o todo): UNA entrada por plaza, con sus fechas siguientes */
+  const agendaDe = (filtro) => {
     if (!R) return [];
-    const it = R.eventos.filter((e) => e.fecha >= hoy && porIg[e.ig] && (!c || porIg[e.ig].cc === c)).map((e) => Object.assign({ p: porIg[e.ig] }, e));
+    const it = R.eventos.filter((e) => e.fecha >= hoy && porIg[e.ig] && filtro(porIg[e.ig])).map((e) => Object.assign({ p: porIg[e.ig] }, e));
     for (const p of Object.values(porIg)) {
-      if (!p.fija || p.conFechas || (c && p.cc !== c)) continue;
+      if (!p.fija || p.conFechas || !filtro(p)) continue;
       const f = proximoDia(p.fija.dia, hoy);
       if (f) it.push({ ig: p.ig, p, fecha: f, hora: p.fija.hora, lugar: p.fija.lugar, fija: p.fija.dia, link: '' });
     }
@@ -406,15 +534,17 @@ export function Plazas({ liga, dc }) {
   const cerca = (c, n) => paises.filter((p) => p.cc !== c && centros[c]).map((p) => ({ cc: p.cc, n: p.n, d: redondo(km(centros[c], centros[p.cc])) }))
     .sort((a, b) => a.d - b.d).slice(0, n);
 
-  const agP = agendaDe(cc);
-  // 🧭 «También cerca»: si tu país tiene menos de 3 plazas con fecha, la próxima de cada país vecino (hasta completar 3)
+  const agP = agendaDe(enVista);
+  // 🧭 «También cerca» (sólo mirando un país): si tiene menos de 3 plazas con fecha, la próxima de cada país vecino
   const vecinas = [];
-  if (cc && agP.length < 3) {
-    for (const x of cerca(cc, 6)) { const a = agendaDe(x.cc); if (a[0]) vecinas.push(Object.assign({}, a[0], { vecino: x })); if (vecinas.length >= 3 - agP.length) break; }
+  if (cc && !enCerca && agP.length < 3) {
+    for (const x of cerca(cc, 6)) { const a = agendaDe((p) => p.cc === x.cc); if (a[0]) vecinas.push(Object.assign({}, a[0], { vecino: x })); if (vecinas.length >= 3 - agP.length) break; }
   }
-  const agenda = agP.concat(vecinas);
+  // en tu zona sin fechas: las próximas de lo que ves, de la más cercana a la más lejana
+  const lejanas = enCerca && !agP.length ? agendaDe((p) => !cercaSet.has(p.ig)).sort((a, b) => (a.p.km || 0) - (b.p.km || 0)).slice(0, 3) : [];
+  const agenda = agP.concat(vecinas, lejanas);
 
-  // el cartel: las ciudades como renglones (las de más plazas primero), los nombres por la fecha más próxima
+  // el cartel: las ciudades como renglones, los nombres por la fecha más próxima
   const prox = useMemo(() => {
     const m = {};
     for (const e of (R ? R.eventos : [])) if (e.fecha >= hoy && (!m[e.ig] || e.fecha < m[e.ig])) m[e.ig] = e.fecha;
@@ -426,18 +556,29 @@ export function Plazas({ liga, dc }) {
     const nP = {};
     for (const p of paises) nP[p.cc] = p.n;
     for (const p of todas) {
-      if (cc && p.cc !== cc) continue;
+      if (enCerca) { if (p.bloqueada || !cercaSet.has(p.ig)) continue; } else if (cc && p.cc !== cc) continue;   // en tu zona, lo tapado va aparte («Más lejos»)
       const k = p.cc + '|' + p.ciudad;
-      const x = g[k] || (g[k] = { cc: p.cc, ciudad: p.ciudad, vis: [], bloq: 0 });
+      const x = g[k] || (g[k] = { cc: p.cc, ciudad: p.ciudad, vis: [], bloq: 0, km: p.km });
       if (p.bloqueada) x.bloq += 1; else x.vis.push(porIg[p.ig] || p);
+      if (typeof p.km === 'number' && !(x.km <= p.km)) x.km = p.km;
     }
     for (const x of Object.values(g)) x.vis.sort((a, b) => (prox[a.ig] || '9').localeCompare(prox[b.ig] || '9') || b.seguidores - a.seguidores);
-    return Object.values(g).sort((a, b) => nP[b.cc] - nP[a.cc] || a.cc.localeCompare(b.cc) || (b.vis.length + b.bloq) - (a.vis.length + a.bloq) || a.ciudad.localeCompare(b.ciudad, 'es'));
-  }, [todas, cc, paises, porIg, prox]);
+    const L = Object.values(g);
+    if (enCerca) return L.sort((a, b) => (a.km || 0) - (b.km || 0));
+    return L.sort((a, b) => nP[b.cc] - nP[a.cc] || a.cc.localeCompare(b.cc) || (b.vis.length + b.bloq) - (a.vis.length + a.bloq) || a.ciudad.localeCompare(b.ciudad, 'es'));
+  }, [todas, cc, enCerca, cercaSet, paises, porIg, prox]);
+  // en tu zona, lo tapado más cerca, por ciudad (para «Más lejos»)
+  const lejos = useMemo(() => {
+    if (!enCerca || !R) return [];
+    const g = {};
+    for (const b of (R.bloqueadas || [])) { const k = b.cc + '|' + b.ciudad; const x = g[k] || (g[k] = { cc: b.cc, ciudad: b.ciudad, n: 0, km: b.km }); x.n += 1; }
+    if (R.premium) for (const p of R.plazas) if (!cercaSet.has(p.ig)) { const k = p.cc + '|' + p.ciudad; const x = g[k] || (g[k] = { cc: p.cc, ciudad: p.ciudad, n: 0, km: p.km }); x.n += 1; }
+    return Object.values(g).sort((a, b) => (a.km || 0) - (b.km || 0));
+  }, [enCerca, R, cercaSet]);
   const primera = (lineas.find((l) => l.vis.length) || { vis: [] }).vis[0];
-  // la credencial abre en la plaza de la próxima fecha del país (si se ve); si no, en la primera del cartel
-  const deFecha = agP[0] && porIg[agP[0].ig] && porIg[agP[0].ig].cc === cc ? agP[0].ig : '';
-  const selIg = elegida && porIg[elegida] && (!cc || porIg[elegida].cc === cc) ? elegida : cc && pc ? deFecha || (primera ? primera.ig : '') : '';
+  // la credencial abre en la plaza de la próxima fecha de lo que se mira (si se ve); si no, en la primera del cartel
+  const deFecha = agP[0] && porIg[agP[0].ig] && enVista(porIg[agP[0].ig]) ? agP[0].ig : '';
+  const selIg = elegida && porIg[elegida] && enVista(porIg[elegida]) ? elegida : cc && pc ? deFecha || (primera ? primera.ig : '') : '';
   const evDe = (ig) => (R ? R.eventos.find((e) => e.ig === ig && e.fecha === prox[ig]) : null);
 
   // 🎯 tocar una ciudad en el mapa la marca en el cartel y la trae a la vista
@@ -447,33 +588,38 @@ export function Plazas({ liga, dc }) {
     const el = cartelRef.current.querySelector('[data-ciudad="' + CSS.escape(ciudad) + '"]');
     if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
   }, [ciudad]);
-  const irPais = (ev) => { ev.preventDefault(); const el = document.querySelector('#plc-pais') || (ev.currentTarget.getRootNode && ev.currentTarget.getRootNode().querySelector('#plc-pais')); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  const irPais = (ev) => { ev.preventDefault(); const el = ev.currentTarget.getRootNode && ev.currentTarget.getRootNode().querySelector('#plc-pais'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  // un pin: en tu zona marca la ciudad sin salir de «Cerca de ti»; mirando todo o un país, va a ese país y a esa ciudad
+  const onPin = (g, sel_) => (enCerca ? elegir(CERCA, sel_ ? '' : g.cc + '|' + g.ciudad) : elegir(g.cc, sel_ ? '' : g.cc + '|' + g.ciudad));
 
   const total = todas.length;
   const nCiudades = new Set(todas.map((p) => p.cc + p.ciudad)).size;
-  const nFechas = agendaDe('').nFechas || 0;
+  const nFechas = agendaDe(() => true).nFechas || 0;
   const cupo = (R && R.cupo) || {};
-  const ve = cc ? (R && R.premium ? (paises.find((p) => p.cc === cc) || {}).n : (cupo[cc] || [0])[0]) : (R ? R.plazas.length : 0);
-  const de = cc ? (paises.find((p) => p.cc === cc) || { n: 0 }).n : total;
+  const nCerca = cercaSet.size;
+  const ve = enCerca ? nCerca : cc ? (R && R.premium ? (paises.find((p) => p.cc === cc) || {}).n : (cupo[cc] || [0])[0]) : (R ? R.plazas.length : 0);
+  const de = enCerca ? nCerca : cc ? (paises.find((p) => p.cc === cc) || { n: 0 }).n : total;
   const nTop = !pc && !todosP ? 6 : 99;
   let barras = paises.slice(0, nTop);
-  for (const k of [yoCc, cc]) if (k && !barras.some((p) => p.cc === k)) { const q = paises.find((p) => p.cc === k); if (q) barras = [q].concat(barras.slice(0, nTop - 1)); }
+  for (const k of [yoCc, enCerca ? '' : cc]) if (k && !barras.some((p) => p.cc === k)) { const q = paises.find((p) => p.cc === k); if (q) barras = [q].concat(barras.slice(0, nTop - 1)); }
   const mx = paises.length ? paises[0].n : 1;
+  const ciudadMasCerca = foco && R && R.plazas.length && typeof R.plazas[0].km === 'number' ? R.plazas[0] : null;
 
   // el renglón de una ciudad del cartel
   const renglon = (l) => {
     const tieneSel = l.vis.some((p) => p.ig === selIg);
+    const clave = l.cc + '|' + l.ciudad;
     return (
-      <div key={l.cc + l.ciudad}>
-        <p className={'plc-linea' + (l.ciudad === ciudad && l.cc === cc ? ' sel' : '')} data-ciudad={l.ciudad}>
-          <span className="plc-ciu">{l.ciudad}</span>
+      <div key={clave}>
+        <p className={'plc-linea' + (clave === ciudad ? ' sel' : '')} data-ciudad={clave}>
+          <span className="plc-ciu">{l.ciudad}{enCerca && l.cc !== yoCc ? ' · ' + nomPais(l.cc) : ''}{enCerca && typeof l.km === 'number' ? <i>{kmTx(l.km)}</i> : null}</span>
           {l.vis.map((p, i) => {
             const f = prox[p.ig];
             const t = p.seguidores >= 20000 ? ' t1' : p.seguidores >= 5000 ? ' t2' : '';
             return (
               <span key={p.ig + i} className="plc-item">
                 <Nom cls={'plc-nom' + t} activo={p.ig === selIg} hacer={() => setElegida(p.ig === selIg && !pc ? '' : p.ig)}>
-                  {p.nombre}{f ? <small className={f === hoy ? 'hoy' : ''}>{f === hoy ? 'hoy' : f === masDias(hoy, 1) ? 'mañana' : fechaCorta(f, hoy).replace(/^\S+ /, '')}</small> : null}
+                  <Logo p={p} cls="plc-logo n" />{p.nombre}{f ? <small className={f === hoy ? 'hoy' : ''}>{f === hoy ? 'hoy' : f === masDias(hoy, 1) ? 'mañana' : fechaCorta(f, hoy).replace(/^\S+ /, '')}</small> : null}
                 </Nom>
               </span>
             );
@@ -487,10 +633,23 @@ export function Plazas({ liga, dc }) {
   // las ciudades que sólo tienen plazas tapadas van juntas en una cinta por país: no ocupan un renglón cada una
   const cintaSolas = (ls) => (ls.length ? (
     <p className="plc-linea plc-solas"><span className="plc-ciu osc"><Ico n="candado" t={12} />Tapadas</span>
-      {ls.map((l) => <span key={l.ciudad} className="plc-cinta-ciu" data-ciudad={l.ciudad}>{l.ciudad} · {l.bloq}</span>)}</p>
+      {ls.map((l) => <span key={l.ciudad} className="plc-cinta-ciu" data-ciudad={l.cc + '|' + l.ciudad}>{l.ciudad} · {l.bloq}</span>)}</p>
   ) : null);
   let cartel;
-  if (cc) {
+  if (enCerca) {
+    cartel = (
+      <>
+        {lineas.map((l) => renglon(l))}
+        {lejos.length ? (
+          <div className="plc-cerca"><p className="plc-cerca-t">Más lejos de {radio} km{R.premium ? '' : ', tapadas'}</p>
+            <p className="plc-linea plc-solas">{lejos.slice(0, pc ? 12 : 8).map((x) => (
+              <span key={x.cc + x.ciudad} className="plc-cinta-ciu">{x.ciudad}{x.cc !== yoCc ? ', ' + nomPais(x.cc) : ''} · {plural(x.n, 'plaza', 'plazas')}{typeof x.km === 'number' ? ' · ' + num(Math.round(x.km / 10) * 10) + ' km' : ''}</span>
+            ))}{lejos.length > (pc ? 12 : 8) ? <span className="plc-mas-n">+{lejos.length - (pc ? 12 : 8)} ciudades</span> : null}</p>
+          </div>
+        ) : null}
+      </>
+    );
+  } else if (cc) {
     const abiertas = lineas.filter((l) => l.vis.length), solas = lineas.filter((l) => !l.vis.length);
     cartel = <>{abiertas.map((l) => renglon(l))}{cintaSolas(solas)}</>;
   } else {
@@ -512,19 +671,20 @@ export function Plazas({ liga, dc }) {
         </div>
       );
     });
+    if (!pc && !todosC && porPais.length > 6) cartel = <>{cartel}<button type="button" className="btn borde chico plc-mas-c" onClick={() => setTodosC(true)}>Ver los {porPais.length} países</button></>;
   }
-  if (!cc && !pc && !todosC) {
-    const nP = new Set(lineas.map((l) => l.cc)).size;
-    if (nP > 6) cartel = <>{cartel}<button type="button" className="btn borde chico plc-mas-c" onClick={() => setTodosC(true)}>Ver los {nP} países</button></>;
-  }
-  const nAbiertasCc = cc ? lineas.filter((l) => l.vis.length).length : 99;
-  const destapar = R && !R.premium && de > ve ? (
+  const nAbiertasCc = cc && !enCerca ? lineas.filter((l) => l.vis.length).length : 99;
+  const tapadasTot = R ? (R.bloqueadas || []).length : 0;
+  const destapar = R && !R.premium && tapadasTot && (enCerca || de > ve) ? (
     <div className="plc-destapa">
-      <div><b>+{de - ve} tapadas{cc ? ' en ' + nomPais(cc) : ''}</b>
-        <p>Esta semana ves {ve} de {de}. Sin el Pase ves una parte de cada país y cambia cada semana; con el Pase, todas y sus fechas.</p></div>
+      <div><b>+{enCerca ? tapadasTot : de - ve} tapadas{enCerca ? ' más lejos' : cc ? ' en ' + nomPais(cc) : ''}</b>
+        <p>Sin el Pase ves abiertas las plazas a menos de {radio} km de ti (o las 3 más cercanas). Con el Pase, todas las de todos los países, con sus fechas.</p></div>
       <a className="btn verde" href={PREMIUM}>Destápalas con el Pase Premium</a>
     </div>
   ) : R && R.premium ? <p className="plc-ya">Con tu Pase Premium ves las {num(total)} plazas y todas sus fechas.</p> : null;
+  const titulo = enCerca ? ' cerca de ti' : cc ? ' en ' + nomPais(cc) : '';
+  const sinTx = enCerca ? 'Ninguna plaza a menos de ' + radio + ' km de ti anunció fecha todavía; cuando una publique, aparece acá. Mientras, lo más cerca que tiene fecha:'
+    : 'Ninguna plaza ' + (cc ? 'de ' + nomPais(cc) + ' ' : '') + 'anunció fecha todavía; cuando una publique, aparece acá. Mientras, lo más cerca que tiene fecha:';
 
   return (
     <div className="plc">
@@ -532,38 +692,61 @@ export function Plazas({ liga, dc }) {
         <header className="plc-cab">
           <div className="plc-cab-tx">
             <h1 className="plc-h1"><span>Plazas</span> <span>cerca de ti</span></h1>
-            <p className="plc-sub">Las plazas, ligas y colectivos de freestyle de tu país, con sus próximas fechas.
+            <p className="plc-sub">Las plazas, ligas y colectivos de freestyle cerca de ti y de toda la región, con sus próximas fechas.
               Salen de lo que publican en Instagram: si una no publicó en 4 meses, no aparece.</p>
+            {R ? (
+              <div className="plc-geo" role="status">
+                <Ico n="mira" t={16} />
+                <span>{gps ? 'Usando tu ubicación (aproximada, sólo en este aparato).'
+                  : foco && foco.origen === 'pais' ? 'Te ubicamos por tu país.'
+                    : foco ? 'Te ubicamos por tu conexión' + (ciudadMasCerca ? ', cerca de ' + ciudadMasCerca.ciudad : '') + ' (aproximado).'
+                      : 'No sabemos dónde estás.'}
+                {gpsEstado === 'no' ? ' No se pudo usar tu ubicación: seguimos con la aproximada.' : ''}</span>
+                {gps ? <button type="button" className="plc-geo-b" onClick={olvidarUbicacion}>Olvidarla</button>
+                  : <button type="button" className="plc-geo-b" onClick={pedirUbicacion} disabled={gpsEstado === 'pide'}>{gpsEstado === 'pide' ? 'Buscando…' : 'Usar mi ubicación'}</button>}
+              </div>
+            ) : null}
             <p className="plc-prev">Vista previa: todavía no está en el menú. <a href="?noprev=plazas#/">Quitarla</a></p>
           </div>
           {R && total ? (
             <dl className="plc-cifras">
+              {foco ? <div><dt>A {radio} km de ti</dt><dd>{nCerca}</dd></div> : null}
               <div><dt>Plazas</dt><dd>{total}</dd></div>
               <div><dt>Países</dt><dd>{paises.length}</dd></div>
-              <div><dt>Ciudades</dt><dd>{nCiudades}</dd></div>
+              {!foco ? <div><dt>Ciudades</dt><dd>{nCiudades}</dd></div> : null}
               {nFechas && pc ? <div><dt>Fechas que vienen</dt><dd>{nFechas}</dd></div> : null}
             </dl>
           ) : null}
         </header>
+        {R && !agenda.length && enCerca ? (
+          <section className="plc-viene" aria-labelledby="plc-v">
+            <div className="plc-viene-cab"><h2 id="plc-v">Lo que viene cerca de ti</h2>
+              <GenteLiga liga={liga} cc={ccGente} /></div>
+            <p className="plc-sinf">Ninguna plaza a menos de {radio} km de ti anunció fecha todavía; cuando una publique, aparece acá.
+              {R.premium ? '' : ' Con el Pase Premium ves las fechas de las plazas de todos los países.'}</p>
+          </section>
+        ) : null}
         {R && agenda.length ? (
           <section className="plc-viene" aria-labelledby="plc-v">
-            <div className="plc-viene-cab"><h2 id="plc-v">Lo que viene{cc ? ' en ' + nomPais(cc) : ''}</h2>
-              <a href="#plc-pais" onClick={irPais}>{cc ? 'Cambiar país' : 'Elegir país'}</a></div>
-            <Entradas key={cc} items={agenda} hoy={hoy} cc={cc} nombre={nombre} sinFechas={!agP.length} />
+            <div className="plc-viene-cab"><h2 id="plc-v">Lo que viene{titulo}</h2>
+              <GenteLiga liga={liga} cc={ccGente} />
+              <a href="#plc-pais" onClick={irPais}>{cc ? 'Cambiar' : 'Elegir país'}</a></div>
+            <Entradas key={cc} items={agenda} hoy={hoy} cc={cc} nombre={nombre} sinFechas={!agP.length} sinTx={sinTx} />
           </section>
         ) : null}
       </div>
 
       {error ? <p className="sec plc-nada" role="status">No pude cargar las plazas. Prueba de nuevo en un rato.</p>
         : !R ? <p className="sec plc-nada" role="status">Cargando las plazas…</p>
-          : !total ? <p className="sec plc-nada">Todavía no hay plazas para mostrar. Cuando una plaza de tu país publique en Instagram, aparece acá.</p> : (
+          : !total ? <p className="sec plc-nada">Todavía no hay plazas para mostrar. Cuando una plaza de tu zona publique en Instagram, aparece acá.</p> : (
             <>
               <section className="sec plc-pais" id="plc-pais" aria-labelledby="plc-p">
-                <div className="sec-t"><h2 id="plc-p">{cc ? nomPais(cc) + ' en el mapa' : 'Elige tu país'}</h2>
-                  <span className="plc-cuenta">{cc ? plural(de, 'plaza', 'plazas') + ' en ' + plural(lineas.length, 'ciudad', 'ciudades') : plural(paises.length, 'país', 'países')}</span></div>
+                <div className="sec-t"><h2 id="plc-p">{enCerca ? 'Cerca de ti en el mapa' : cc ? nomPais(cc) + ' en el mapa' : 'Elige tu país'}</h2>
+                  <span className="plc-cuenta">{enCerca ? plural(nCerca, 'plaza', 'plazas') + ' a ' + radio + ' km' : cc ? plural(de, 'plaza', 'plazas') + ' en ' + plural(lineas.length, 'ciudad', 'ciudades') : plural(paises.length, 'país', 'países')}</span></div>
                 <div className="plc-pais-g">
                   <div>
                     <ol className="plc-bars">
+                      {foco ? <li><button type="button" className="cerca" aria-pressed={enCerca} onClick={() => elegir(CERCA, '')}><Ico n="mira" t={18} /><span>Cerca de ti</span><span className="plc-bars-r">{radio} km</span><em>{nCerca}</em></button></li> : null}
                       <li><button type="button" aria-pressed={!cc} onClick={() => elegir('', '')}><Ico n="mundo" t={18} /><span>Todos</span><span /><em>{total}</em></button></li>
                       {barras.map((p) => (
                         <li key={p.cc}><button type="button" aria-pressed={p.cc === cc} onClick={() => elegir(p.cc, '')}>
@@ -572,30 +755,31 @@ export function Plazas({ liga, dc }) {
                           <em>{p.ve === p.n ? p.n : p.ve + ' de ' + p.n}</em></button></li>
                       ))}
                     </ol>
-                    {!R.premium && R.bloqueadas && R.bloqueadas.length ? <p className="plc-bars-ley"><i className="ab" />Las que ves esta semana <i className="ta" />Tapadas, con el Pase</p> : null}
+                    {!R.premium && tapadasTot ? <p className="plc-bars-ley"><i className="ab" />Abiertas para ti ({radio} km) <i className="ta" />Tapadas, con el Pase</p> : null}
                     {paises.length > nTop ? <button type="button" className="btn borde2 chico plc-mas-p" onClick={() => setTodosP(true)}>Ver los {paises.length} países</button> : null}
                   </div>
                   <div className="plc-mapa-w">
-                    <Mapa grupos={grupos} cc={cc} ciudad={ciudad} onElegir={elegir} />
+                    <Mapa grupos={grupos} cc={cc} ciudad={ciudad} foco={foco} radio={radio} onPin={onPin} onTodo={() => elegir('', '')} />
                     <p className="plc-mapa-pie">{cc ? 'Toca una ciudad para encontrarla en el cartel.' : 'Toca un punto para ir a ese país.'}</p>
                   </div>
                 </div>
               </section>
 
               <section className="sec negra plc-cartel" aria-labelledby="plc-c" ref={cartelRef}>
-                <div className="sec-t"><h2 id="plc-c">El cartel{cc ? ' de ' + nomPais(cc) : ''}</h2>
-                  <span className="plc-cuenta">{R.premium ? plural(de, 'plaza', 'plazas') : 'Ves ' + ve + ' de ' + de}</span></div>
+                <div className="sec-t"><h2 id="plc-c">El cartel{titulo}</h2>
+                  <GenteLiga liga={liga} cc={ccGente} />
+                  <span className="plc-cuenta">{R.premium || enCerca ? plural(de, 'plaza', 'plazas') : 'Ves ' + ve + ' de ' + de}</span></div>
                 <div className={'plc-cartel-g' + (cc ? '' : ' todos')}>
                   <div className={'plc-lineas' + (cc ? '' : ' todos')}>
                     {cartel}
-                    {cc && nAbiertasCc < 3 ? (
+                    {cc && !enCerca && nAbiertasCc < 3 ? (
                       <div className="plc-cerca"><p className="plc-cerca-t">También cerca</p>
                         {cerca(cc, 3).map((x) => {
                           const L = R.plazas.filter((q) => q.cc === x.cc).slice(0, 4);
                           return (
                             <p key={x.cc} className="plc-linea">
                               <button type="button" className="plc-ciu boton" onClick={() => elegir(x.cc, '')}><Bandera cc={x.cc} cls="plc-flag" />{nomPais(x.cc)} · a unos {num(x.d)} km</button>
-                              {L.map((q) => <span key={q.ig} className="plc-item"><Nom cls="plc-nom chico" hacer={() => elegir(x.cc, '')}>{q.nombre}</Nom></span>)}
+                              {L.map((q) => <span key={q.ig} className="plc-item"><Nom cls="plc-nom chico" hacer={() => elegir(x.cc, '')}><Logo p={q} cls="plc-logo n" />{q.nombre}</Nom></span>)}
                               {x.n > L.length ? <span className="plc-mas-n">+{x.n - L.length}</span> : null}
                             </p>
                           );
