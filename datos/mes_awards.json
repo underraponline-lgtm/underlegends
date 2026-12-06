@@ -16120,6 +16120,39 @@
      "orgs": [],
      "organizador": "",
      "cuentas": {}
+    },
+    "1579225205933482139": {
+     "sv": "FFA",
+     "nombre": "HEINEKEN FREE",
+     "mo": "2026-12-06T20:27:09Z",
+     "staff": {},
+     "orgs": [
+      {
+       "n": "nachonc_",
+       "id": ""
+      }
+     ],
+     "organizador": "@nachonc_",
+     "cuentas": {}
+    },
+    "1579225056075186251": {
+     "sv": "FVS",
+     "nombre": "FVS DEM 3.0 Cupo Socopo",
+     "mo": "2026-12-06T19:56:33Z",
+     "staff": {
+      "jurado": [
+       "1- YO"
+      ],
+      "dj": [
+       "1-Yo"
+      ],
+      "host": [
+       "1-Yo"
+      ]
+     },
+     "orgs": [],
+     "organizador": "",
+     "cuentas": {}
     }
    },
    "ver": {
@@ -16133,7 +16166,7 @@
     "DDF|2026-12-02": {
      "1345454905325781012": [
       "",
-      "10y9",
+      "FLORIAN WIRTZ",
       "19_vz1"
      ]
     },
@@ -16293,6 +16326,13 @@
       "",
       "Zamo",
       "zamo1."
+     ]
+    },
+    "FFA|2026-12-06": {
+     "1574183742329852005": [
+      "",
+      "nc",
+      "nc02467"
      ]
     }
    }
