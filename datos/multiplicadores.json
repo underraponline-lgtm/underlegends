@@ -2023,7 +2023,7 @@
      "FDS": 8,
      "FVS": 20,
      "ACAD": 16,
-     "UFLUC": 6,
+     "UFLUC": 12,
      "SR": 3
     },
     "gana": "FFA"
@@ -2045,7 +2045,7 @@
     "LKR": 0,
     "SGR": 0,
     "SR": 3,
-    "UFLUC": 6,
+    "UFLUC": 12,
     "URBF": 0,
     "WOF": 0
    }

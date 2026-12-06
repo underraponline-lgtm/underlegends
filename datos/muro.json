@@ -691,15 +691,6 @@
 "temporada"
 ]
 },
-"numberve": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "julda": {
 "rg": "D",
 "c": [
@@ -756,6 +747,15 @@
 "rg": "D",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"numberve": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -1222,18 +1222,18 @@
 "temporada"
 ]
 },
-"giansito": {
-"rg": "",
-"c": []
-},
-"kochi": {
+"number": {
 "rg": "",
 "c": [
 "servidor",
 "temporada"
 ]
 },
-"number": {
+"giansito": {
+"rg": "",
+"c": []
+},
+"kochi": {
 "rg": "",
 "c": [
 "servidor",
@@ -2978,14 +2978,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-22T06:29:59Z",
-"quien": [
-"Juanpa"
-],
-"carta": "pais"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-22T06:29:59Z",
@@ -6497,6 +6489,16 @@
 "mco"
 ],
 "racha": 5
+},
+{
+"tipo": "svmeta",
+"t": "2026-12-06T02:03:21Z",
+"sv": "UFLUC",
+"sem": "2026-11-30",
+"meta": [
+12,
+12
+]
 }
 ],
 "noche_antes": {
@@ -8784,7 +8786,8 @@
 "meta": [
 "2026-11-30",
 [
-"FVS"
+"FVS",
+"UFLUC"
 ]
 ],
 "top10": {
