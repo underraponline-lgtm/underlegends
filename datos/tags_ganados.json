@@ -3266,6 +3266,20 @@
    ]
   }
  },
+ "ceim": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1796518165208
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796518165208
+   ]
+  }
+ },
  "chase": {
   "servidor": {
    "🏅 PODIOS": [
@@ -5507,6 +5521,11 @@
     "⚔️ DUELISTA",
     "t1",
     1796268781491
+   ],
+   "🎯 COMPLETO": [
+    "🎯 COMPLETO",
+    "t1",
+    1796518165208
    ],
    "🗡️ MATAGIGANTES": [
     "🗡️ MATAGIGANTES",
@@ -11366,6 +11385,11 @@
     "t1",
     1795752411302
    ],
+   "🛫 NÓMADA": [
+    "🛫 NÓMADA",
+    "t1",
+    1796518165208
+   ],
    "🥈 SIEMPRE EN LA FINAL": [
     "🥈 SIEMPRE EN LA FINAL",
     "t1",
@@ -12413,7 +12437,7 @@
     1794260565889
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x11",
+    "👑 CAMPEÓN x12",
     "t1",
     1793029252929
    ],
@@ -16129,6 +16153,15 @@
     "🧳 VIAJERO",
     "t1",
     1794473112962
+   ]
+  }
+ },
+ "pcyka": {
+  "temporada": {
+   "🧟 RESUCITADO": [
+    "🧟 RESUCITADO",
+    "t1",
+    1796518165208
    ]
   }
  },

@@ -216,6 +216,7 @@
    "vencido": true
   },
   "ARON": {
+   "avisado": "2026-12-05",
    "chat": "2026-12-05",
    "con": null,
    "cumplido": "",
@@ -886,9 +887,10 @@
   },
   "Céim": {
    "avisado": "2026-12-02",
+   "avisado_cumplido": "2026-12-05",
    "chat": "2026-12-02",
-   "con": null,
-   "cumplido": "",
+   "con": 756,
+   "cumplido": "2026-12-05T23:27:46+00:00",
    "debut": "2026-12-03T02:22:36+00:00",
    "did": "797676003224715285",
    "evento": "- DEM BATTLES -",

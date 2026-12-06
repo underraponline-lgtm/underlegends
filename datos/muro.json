@@ -54,8 +54,8 @@
 "temporada"
 ]
 },
-"snow": {
-"rg": "B",
+"mco": {
+"rg": "A",
 "c": [
 "competitivo",
 "pais",
@@ -63,8 +63,8 @@
 "temporada"
 ]
 },
-"mco": {
-"rg": "A",
+"snow": {
+"rg": "B",
 "c": [
 "competitivo",
 "pais",
@@ -8634,8 +8634,8 @@
 "tipo": "resnoche",
 "t": "2026-12-06T08:00:00Z",
 "dia": "2026-12-05",
-"eventos": 4,
-"part": 40,
+"eventos": 5,
+"part": 49,
 "campeones": [
 {
 "ev": "ALIENS CUP",
@@ -8671,6 +8671,17 @@
 ]
 },
 {
+"ev": "- RED BULL CHILE -",
+"sv": "FRZ",
+"ll": 756,
+"quien": [
+[
+"MCO",
+"mco"
+]
+]
+},
+{
 "ev": "SNAKE INSIGNIA",
 "sv": "SR",
 "ll": 755,
@@ -8684,14 +8695,14 @@
 ],
 "suman": [
 {
-"n": "Agus",
-"k": "agus",
-"pts": 11000,
-"ev": 2
-},
-{
 "n": "MCO",
 "k": "mco",
+"pts": 18500,
+"ev": 3
+},
+{
+"n": "Agus",
+"k": "agus",
 "pts": 11000,
 "ev": 2
 },
@@ -8707,19 +8718,19 @@
 "n": "DANCOLL",
 "k": "",
 "de": 598,
-"a": 369
+"a": 371
 },
 {
-"n": "Mc Glock",
+"n": "Céim",
 "k": "",
-"de": 432,
-"a": 390
+"de": 509,
+"a": 339
 },
 {
-"n": "Corvo",
-"k": "corvo",
-"de": 350,
-"a": 334
+"n": "Pcyka",
+"k": "",
+"de": 514,
+"a": 355
 }
 ],
 "sorpresas": []
@@ -8773,8 +8784,8 @@
 "pichulamc",
 "praiseriza",
 "panchok",
-"snow",
 "mco",
+"snow",
 "six",
 "colesito"
 ],
@@ -8808,7 +8819,7 @@
 "colesito": 4,
 "agus": 1,
 "mrstillballin": 5,
-"mco": 5,
+"mco": 6,
 "provenza": 1,
 "yinn": 2,
 "miniboy": 0,
@@ -8863,7 +8874,7 @@
 "leonart": 0,
 "lvel": 0,
 "dynoco": 0,
-"marcos": 3,
+"marcos": 0,
 "jupiter": 0,
 "eidp": 0,
 "gocho": 3,

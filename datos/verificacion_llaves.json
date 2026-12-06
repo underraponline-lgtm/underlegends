@@ -65,7 +65,7 @@
    "v": 1
   },
   "(sin titulo)|LKR|05/12": {
-   "min": 16,
+   "min": 23,
    "v": 1
   },
   "(sin titulo)|LKR|07/11": {
@@ -190,7 +190,7 @@
    "v": 1
   },
   "- RED BULL CHILE -|FRZ|05/12": {
-   "min": 52,
+   "min": 67,
    "v": 1
   },
   "- RED BULL NACIONAL PERÚ 2026 -|FDS|04/10": {
@@ -869,6 +869,10 @@
   },
   "NOCTURNA STYLE|DDS|25/11": {
    "min": 57,
+   "v": 1
+  },
+  "NOMBRE COMPETENCIA|UFLUC|05/12": {
+   "min": 17,
    "v": 1
   },
   "NOMBRE COMPETENCIA|UFLUC|07/10": {

@@ -2913,5 +2913,31 @@
   "sv": "FVS",
   "t_pregunta": "2026-12-05T01:11:13+00:00"
  },
+ "1578889846330626212": {
+  "autor": "1413322255047594015",
+  "canal": "1540440885471477832",
+  "canal_pregunta": "1540440885471477832",
+  "cuando": "2026-12-05T21:44:33.720000+00:00",
+  "donde": "llave",
+  "evento": "𓆩 UWC SUPRANACIONAL PERÚ T1 𓆪",
+  "fecha": "05/12",
+  "llave": "1578889846330626212",
+  "pregunta": "1578933582393647155",
+  "preguntada": "2026-12-05 7:38 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "Makma 🇻🇪",
+     "Cinexfilo 🇻🇪"
+    ],
+    "ronda": "FINAL"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": false,
+  "staff_probado": false,
+  "sv": "UFLUC",
+  "t_pregunta": "2026-12-06T00:38:21+00:00"
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }

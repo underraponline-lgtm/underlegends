@@ -76442,5 +76442,144 @@
   "ver": {
    "v": 1
   }
+ },
+ "756": {
+  "dia": "2026-12-05",
+  "escala": "8-15",
+  "fecha": "05/12",
+  "links": [
+   "https://discord.com/channels/838593179187544064/838595860275003402/1578915818861891648"
+  ],
+  "n": 756,
+  "nombre": "- RED BULL CHILE -",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Céim",
+       "Marcos"
+      ],
+      "Céim",
+      ""
+     ],
+     [
+      [
+       "Pcyka",
+       "Mito"
+      ],
+      "Pcyka",
+      "Revivido: Pcyka 🇦🇷"
+     ],
+     [
+      [
+       "Flama",
+       "Itohimo"
+      ],
+      "Flama",
+      ""
+     ],
+     [
+      [
+       "MCO",
+       "Geoka"
+      ],
+      "MCO",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Céim",
+       "Pcyka"
+      ],
+      "Céim",
+      ""
+     ],
+     [
+      [
+       "MCO",
+       "Dynoco"
+      ],
+      "MCO",
+      "Walk-in 1: Dynoco 🇦🇷"
+     ],
+     [
+      [
+       "Flama",
+       "Pcyka"
+      ],
+      "Flama",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "MCO",
+       "Céim"
+      ],
+      "MCO",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FRZ",
+  "tabla": [
+   [
+    "MCO",
+    "Campeón",
+    7500
+   ],
+   [
+    "Pcyka",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Céim",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Geoka",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Itohimo",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Marcos",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mito",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dynoco",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "ver": {
+   "min": 67,
+   "v": 1
+  }
  }
 }

@@ -70598,5 +70598,155 @@
    ]
   ],
   "v": 2
+ },
+ "756": {
+  "antes": {
+   "Céim": [
+    507,
+    440,
+    true
+   ],
+   "Dynoco": [
+    57,
+    65,
+    false
+   ],
+   "Geoka": [
+    24,
+    24,
+    false
+   ],
+   "Itohimo": [
+    172,
+    314,
+    false
+   ],
+   "MCO": [
+    8,
+    8,
+    false
+   ],
+   "Marcos": [
+    52,
+    60,
+    false
+   ],
+   "Mito": [
+    14,
+    14,
+    false
+   ],
+   "Pcyka": [
+    512,
+    445,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Céim",
+    "Marcos",
+    "Céim"
+   ],
+   [
+    "Pcyka",
+    "Mito",
+    "Pcyka"
+   ],
+   [
+    "Flama",
+    "Itohimo",
+    "Flama"
+   ],
+   [
+    "MCO",
+    "Geoka",
+    "MCO"
+   ],
+   [
+    "Céim",
+    "Pcyka",
+    "Céim"
+   ],
+   [
+    "MCO",
+    "Dynoco",
+    "MCO"
+   ],
+   [
+    "Flama",
+    "Pcyka",
+    "Flama"
+   ],
+   [
+    "MCO",
+    "Céim",
+    "MCO"
+   ]
+  ],
+  "ev_antes": {
+   "Céim": 1,
+   "Dynoco": 25,
+   "Geoka": 40,
+   "Itohimo": 1,
+   "MCO": 65,
+   "Marcos": 28,
+   "Mito": 64,
+   "Pcyka": 2
+  },
+  "fecha": "05/12",
+  "noche": true,
+  "nombre": "- RED BULL CHILE -",
+  "num": 756,
+  "participantes": 9,
+  "sello": {
+   "MCO": "d681dc87c075:fc80e10c1b4e"
+  },
+  "sv": "FRZ",
+  "t": "2026-12-06T00:38:35Z",
+  "tabla": [
+   [
+    "MCO",
+    "Campeón",
+    7500
+   ],
+   [
+    "Pcyka",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Céim",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Marcos",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mito",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Itohimo",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Geoka",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dynoco",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "v": 2
  }
 }
