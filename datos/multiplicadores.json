@@ -1871,7 +1871,9 @@
    },
    "dorado": {
     "sv": "FRZ",
-    "desde": "2026-12-04T05:00:00Z"
+    "desde": "2026-12-04T05:00:00Z",
+    "n": 756,
+    "nombre": "- RED BULL CHILE -"
    },
    "guerra": {
     "pares": [
@@ -2017,7 +2019,7 @@
     },
     "gente": {
      "FFA": 69,
-     "FRZ": 9,
+     "FRZ": 14,
      "FDS": 8,
      "FVS": 20,
      "ACAD": 16,
@@ -2038,7 +2040,7 @@
     "FDS": 8,
     "FFA": 69,
     "FFS": 0,
-    "FRZ": 9,
+    "FRZ": 14,
     "FVS": 20,
     "LKR": 0,
     "SGR": 0,

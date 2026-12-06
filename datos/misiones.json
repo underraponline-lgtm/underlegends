@@ -17470,7 +17470,7 @@
      "dorado",
      1,
      600,
-     null,
+     756,
      "FRZ"
     ]
    ],
@@ -20993,7 +20993,7 @@
      2,
      0,
      0,
-     0
+     1
     ],
     "DANCOLL": [
      0,
@@ -21042,7 +21042,7 @@
      2,
      0,
      0,
-     0
+     1
     ],
     "EIDP": [
      1,
@@ -21098,7 +21098,7 @@
      2,
      0,
      0,
-     0
+     1
     ],
     "Gus": [
      2,
@@ -21133,7 +21133,7 @@
      1,
      0,
      0,
-     0
+     1
     ],
     "Jaber": [
      2,
@@ -21259,7 +21259,7 @@
      8,
      0,
      0,
-     0
+     1
     ],
     "MD": [
      1,
@@ -21308,7 +21308,7 @@
      1,
      0,
      0,
-     0
+     1
     ],
     "Mathhias": [
      0,
@@ -21329,7 +21329,7 @@
      3,
      0,
      0,
-     0
+     1
     ],
     "Mknoli": [
      0,
@@ -21434,7 +21434,7 @@
      1,
      1,
      0,
-     0
+     1
     ],
     "Playazo12": [
      0,
@@ -21645,17 +21645,21 @@
     "Chente": 300,
     "Corvo": 1000,
     "Cronox": 300,
+    "Céim": 600,
     "DANCOLL": 1000,
     "Dantemx": 300,
     "DarnBless": 300,
     "Dios": 900,
     "Dominick": 300,
     "Drexx": 300,
+    "Dynoco": 600,
     "EIDP": 300,
     "Eze": 300,
     "Gcnehitor": 300,
+    "Geoka": 600,
     "Gus": 900,
     "Inku": 300,
+    "Itohimo": 600,
     "Jaber": 300,
     "Julda": 300,
     "KSAI 🇪🇸": 300,
@@ -21665,11 +21669,12 @@
     "Kourier": 1800,
     "LEOZ": 300,
     "LRS": 300,
-    "MCO": 900,
+    "MCO": 1500,
     "MD": 300,
     "Magic": 300,
     "Makmah": 1100,
-    "Mito": 300,
+    "Marcos": 600,
+    "Mito": 900,
     "Musicdum": 300,
     "NXUZ": 300,
     "NZ": 1000,
@@ -21679,7 +21684,7 @@
     "Over": 300,
     "PAPA DE TOALLIN": 300,
     "Paria": 300,
-    "Pcyka": 1000,
+    "Pcyka": 1600,
     "Provenza": 300,
     "Refran": 1000,
     "Saiko": 600,
@@ -21768,6 +21773,7 @@
   "CrisZJ": 5700,
   "Crk": 2800,
   "Cronox": 5100,
+  "Céim": 600,
   "DANCOLL": 1000,
   "DAVIJUAN": 300,
   "DEATH ROW": 900,
@@ -21792,7 +21798,7 @@
   "Drexx": 5500,
   "Drezz🇵🇪": 300,
   "Drope": 600,
-  "Dynoco": 3100,
+  "Dynoco": 3700,
   "Dyzz": 3700,
   "EGI": 300,
   "EIDP": 6100,
@@ -21829,7 +21835,7 @@
   "Fritz": 600,
   "GARZXI": 300,
   "Gcnehitor": 300,
-  "Geoka": 6000,
+  "Geoka": 6600,
   "Gero": 300,
   "Gian": 300,
   "Global Hustler": 1000,
@@ -21852,7 +21858,7 @@
   "Inhuman": 300,
   "Inko": 300,
   "Inku": 600,
-  "Itohimo": 600,
+  "Itohimo": 1200,
   "Ivan": 300,
   "Izaya": 300,
   "J.r": 600,
@@ -21924,7 +21930,7 @@
   "MATICERNA": 300,
   "MATUK 🇦🇷": 1300,
   "MCNadie": 2400,
-  "MCO": 13900,
+  "MCO": 14500,
   "MD": 600,
   "METRO": 300,
   "MHS": 300,
@@ -21937,7 +21943,7 @@
   "Malva": 300,
   "Manolito🇨🇴": 300,
   "Manteca mantecosa 🇨🇾": 300,
-  "Marcos": 2800,
+  "Marcos": 3400,
   "Mark98": 1600,
   "Marley🇦🇷": 300,
   "Marto AR": 3500,
@@ -21954,7 +21960,7 @@
   "Millonari-O": 600,
   "Miniboy": 11000,
   "Minis": 300,
-  "Mito": 7200,
+  "Mito": 7800,
   "Mochi DG": 300,
   "Molusco": 6700,
   "Monet": 2200,
@@ -21992,7 +21998,7 @@
   "PUNISHER": 600,
   "Panchok": 10700,
   "Paria": 2400,
-  "Pcyka": 1300,
+  "Pcyka": 1900,
   "Personality": 300,
   "PichulaMc": 11000,
   "Pipe": 300,

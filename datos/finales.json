@@ -2933,11 +2933,52 @@
     "ronda": "FINAL"
    }
   ],
-  "respondidas": {},
+  "resp": {
+   "0": {
+    "por": "otro",
+    "t": 1796517568481
+   }
+  },
+  "respondidas": {
+   "0": "Cinexfilo 🇻🇪"
+  },
   "sin_permiso": false,
   "staff_probado": false,
   "sv": "UFLUC",
   "t_pregunta": "2026-12-06T00:38:21+00:00"
+ },
+ "1578920019197300801": {
+  "autor": "841849078957473832",
+  "canal": "863208023857823785",
+  "canal_pregunta": "863208023857823785",
+  "cuando": "2026-12-05T23:44:27.492000+00:00",
+  "donde": "llave",
+  "evento": "SNAKE INSIGNIA",
+  "fecha": "05/12",
+  "llave": "1578920019197300801",
+  "pregunta": "1578937801842368655",
+  "preguntada": "2026-12-05 7:55 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "colesito",
+     "colesito"
+    ],
+    "ronda": "SEMIFINALES"
+   },
+   {
+    "lados": [
+     "Juanpa",
+     "Juanpa"
+    ],
+    "ronda": "SEMIFINALES"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": false,
+  "staff_probado": false,
+  "sv": "SR",
+  "t_pregunta": "2026-12-06T00:55:07+00:00"
  },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }

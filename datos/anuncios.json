@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-06T00:39:48+00:00",
+ "cuando": "2026-12-06T00:56:49+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -6921,7 +6921,9 @@
    "autor": ".",
    "staff_cuentas": {},
    "de_imagen": true,
-   "categoria_id": "1080379388320817233"
+   "categoria_id": "1080379388320817233",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-06T00:40:42"
   },
   {
    "nombre": "COMPE SORPRESA",
@@ -6945,7 +6947,9 @@
    "staff": {},
    "autor": "⚡ Maurolocrazy ⚡",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233"
+   "categoria_id": "1080379388320817233",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-06T00:40:42"
   },
   {
    "nombre": "win:💫 FREESTYLE ESTELAR💫:win",
@@ -6981,7 +6985,9 @@
    },
    "autor": "Lrs la sustancia💫",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233"
+   "categoria_id": "1080379388320817233",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-06T00:40:42"
   },
   {
    "nombre": "REY DEL INGENIO",
@@ -7005,7 +7011,9 @@
    "staff": {},
    "autor": "Designo",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233"
+   "categoria_id": "1080379388320817233",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-06T00:40:42"
   },
   {
    "nombre": "COMPE 1 VS 1",
@@ -7029,7 +7037,9 @@
    "staff": {},
    "autor": "⚡ Maurolocrazy ⚡",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233"
+   "categoria_id": "1080379388320817233",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-06T00:40:42"
   },
   {
    "nombre": "CHOP COMPE NOCTURNA V1",
@@ -7059,7 +7069,9 @@
    "staff_cuentas": {
     "CHOP⁴ SANITY": "1364747464170668042"
    },
-   "categoria_id": "1080379388320817233"
+   "categoria_id": "1080379388320817233",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-06T00:40:42"
   },
   {
    "nombre": "COMPE CHOP CEO V4",
@@ -7092,7 +7104,9 @@
     "CHOP⁴ SANITY": "1364747464170668042",
     "Diego🦉": "559905831932526603"
    },
-   "categoria_id": "1080379388320817233"
+   "categoria_id": "1080379388320817233",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-06T00:40:42"
   },
   {
    "nombre": "COMPE SABADEÑA",
@@ -7116,7 +7130,9 @@
    "staff": {},
    "autor": "CNC ®",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233"
+   "categoria_id": "1080379388320817233",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-06T00:40:42"
   },
   {
    "nombre": "COMPE ATERRADORA",
@@ -7140,7 +7156,9 @@
    "staff": {},
    "autor": "Designo",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233"
+   "categoria_id": "1080379388320817233",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-06T00:40:42"
   },
   {
    "nombre": "MINUTOS A SANGRE - D3ATHROWCHAMPS VOL 3",
@@ -7164,7 +7182,9 @@
    "staff": {},
    "autor": ".",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233"
+   "categoria_id": "1080379388320817233",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-06T00:40:42"
   },
   {
    "nombre": "EL ONMITRIX VOL 1.",
@@ -7188,7 +7208,9 @@
    "staff": {},
    "autor": "†JEIXDER",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233"
+   "categoria_id": "1080379388320817233",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-06T00:40:42"
   },
   {
    "nombre": "Horarios de la competencia",
@@ -9947,6 +9969,123 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "🇨🇱SOUL B Y SHADOW🇨🇴",
+   "quien": "tenacious_dragon_23394",
+   "discord_id": "1548906948307451906",
+   "msg_id": "1578937420093595719",
+   "cuando": "2026-12-06T00:53:36"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Adriagner 🇳🇮 + Number 🇻🇪",
+   "quien": "numbyng",
+   "discord_id": "1310075576991875144",
+   "msg_id": "1578937093961416817",
+   "cuando": "2026-12-06T00:52:18"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "thakhedaa y manuu🇦🇷",
+   "quien": "thakhedaa8301",
+   "discord_id": "833222501969559552",
+   "msg_id": "1578936780076482581",
+   "cuando": "2026-12-06T00:51:03"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "bri 🇦🇷",
+   "quien": "pana_bri_21335",
+   "discord_id": "1195234851503222794",
+   "msg_id": "1578936182484635772",
+   "cuando": "2026-12-06T00:48:41"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "riolu🇪🇸",
+   "quien": "alvaroriolu03",
+   "discord_id": "522777983921029162",
+   "msg_id": "1578935978238803969",
+   "cuando": "2026-12-06T00:47:52"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Leiter 🇧🇴 + Neo 🇦🇷",
+   "quien": "leitermc",
+   "discord_id": "943968207960694865",
+   "msg_id": "1578935838576869409",
+   "cuando": "2026-12-06T00:47:19"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Soul B 🇨🇱",
+   "quien": "sj.2008_",
+   "discord_id": "645308964141137952",
+   "msg_id": "1578935559542538241",
+   "cuando": "2026-12-06T00:46:12"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "G7TREEZZ🇨🇴",
+   "quien": "worldwide198r_88288",
+   "discord_id": "1495574774137753642",
+   "msg_id": "1578935236891381901",
+   "cuando": "2026-12-06T00:44:55"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Thakhedaa🇦🇷",
+   "quien": "thakhedaa8301",
+   "discord_id": "833222501969559552",
+   "msg_id": "1578935220764278865",
+   "cuando": "2026-12-06T00:44:51"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Luki 🇵🇪",
+   "quien": "luki3824",
+   "discord_id": "431243797301690369",
+   "msg_id": "1578935111628357774",
+   "cuando": "2026-12-06T00:44:25"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Molt 🇨🇱",
+   "quien": "inculiable",
+   "discord_id": "1355612971144839439",
+   "msg_id": "1578935069123547248",
+   "cuando": "2026-12-06T00:44:15"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Julda 🇨🇴 + Dios 🇲🇽",
+   "quien": "juldaaaa",
+   "discord_id": "1194813613786026136",
+   "msg_id": "1578934341512335381",
+   "cuando": "2026-12-06T00:41:22"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Og 🇻🇪 + Makmah 🇻🇪 (VENECOMAFIA 🇻🇪🏆",
+   "quien": "makmah_g",
+   "discord_id": "897942226955563068",
+   "msg_id": "1578934277746327586",
+   "cuando": "2026-12-06T00:41:06"
+  },
   {
    "servidor": "UFLUC",
    "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
@@ -45829,123 +45968,6 @@
    "discord_id": "1345962362615894027",
    "msg_id": "1565970530656321537",
    "cuando": "2026-10-31T06:07:48"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "erpi 🇵🇪",
-   "quien": "sekoboi_metalgreimon",
-   "discord_id": "1383271591231619133",
-   "msg_id": "1565968592405536799",
-   "cuando": "2026-10-31T06:00:06"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "atari 🇨🇷",
-   "quien": "_deadsid_24776",
-   "discord_id": "1557863977353093140",
-   "msg_id": "1565967713816543433",
-   "cuando": "2026-10-31T05:56:37"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Luffy 🇵🇪",
-   "quien": "luffy_0308",
-   "discord_id": "857797095804895242",
-   "msg_id": "1565966356996821046",
-   "cuando": "2026-10-31T05:51:13"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Gustavo Urrutia Perez 🇲🇽",
-   "quien": "eshiymothovsharp",
-   "discord_id": "1487658663148785734",
-   "msg_id": "1565964768471421050",
-   "cuando": "2026-10-31T05:44:55"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Nc🇰🇷",
-   "quien": "nachonc_",
-   "discord_id": "1523082259870257315",
-   "msg_id": "1565964547204980830",
-   "cuando": "2026-10-31T05:44:02"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Gustavo Urritia Perez Rap 🇲🇽",
-   "quien": "eshiymothovsharp",
-   "discord_id": "1487658663148785734",
-   "msg_id": "1565964498622488687",
-   "cuando": "2026-10-31T05:43:50"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "pichulamc 🇦🇷",
-   "quien": "dariel.ivo",
-   "discord_id": "578697503130779649",
-   "msg_id": "1565964466582061057",
-   "cuando": "2026-10-31T05:43:43"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "yinn 🇲🇦",
-   "quien": "yinnmtz",
-   "discord_id": "1538896358679908437",
-   "msg_id": "1565963844340293666",
-   "cuando": "2026-10-31T05:41:14"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "tnor🇻🇪",
-   "quien": "tenor_25499",
-   "discord_id": "1370860602972569632",
-   "msg_id": "1565960971682455615",
-   "cuando": "2026-10-31T05:29:49"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Isabella 🇦🇷 rapea en la cuenta de <@578697503130779649>",
-   "quien": "thekravitz777",
-   "discord_id": "1345962362615894027",
-   "msg_id": "1565958735816302695",
-   "cuando": "2026-10-31T05:20:56"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "erian 🇫🇯",
-   "quien": "deslanofthemind",
-   "discord_id": "1055474244089286706",
-   "msg_id": "1565956978331885600",
-   "cuando": "2026-10-31T05:13:57"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Sin límites 🇵🇪",
-   "quien": "sinlimites2026",
-   "discord_id": "1508623564285149357",
-   "msg_id": "1565955641720447038",
-   "cuando": "2026-10-31T05:08:39"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Aldre 🇦🇷",
-   "quien": "aldrebxjd",
-   "discord_id": "515712116381188097",
-   "msg_id": "1565955116379668602",
-   "cuando": "2026-10-31T05:06:33"
   }
  ]
 }

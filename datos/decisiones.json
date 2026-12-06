@@ -2153,6 +2153,13 @@
    "cuando": "2026-12-05 12:35 AM ET",
    "por": "el ciclo (R25)",
    "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "𓆩uwcsupranacionalperut1𓆪|UFLUC|05/12|final|cinexfilo|makma": {
+   "ganador": "Cinexfilo 🇻🇪",
+   "batalla": "𓆩 UWC SUPRANACIONAL PERÚ T1 𓆪 · UFLUC · 05/12 · final · Makma 🇻🇪 🆚 Cinexfilo 🇻🇪",
+   "cuando": "2026-12-05 7:53 PM ET",
+   "por": "el organizador, con el botón (<@1555331135540568249>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
   }
  },
  "anuncios_fuera": {
