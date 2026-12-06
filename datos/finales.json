@@ -3066,5 +3066,45 @@
   "sv": "UFLUC",
   "t_pregunta": "2026-12-06T02:55:16+00:00"
  },
+ "1578931285618065409": {
+  "autor": "787546596828905522",
+  "canal": "1222379620494741604",
+  "canal_pregunta": "1538678065306140684",
+  "cuando": "2026-12-06T00:29:13.616000+00:00",
+  "donde": "staff",
+  "evento": "CELEBRITY DEATH MATCH Vol. VI",
+  "fecha": "05/12",
+  "llave": "1578931285618065409",
+  "pregunta": "1579020798952214639",
+  "preguntada": "2026-12-06 1:24 AM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "NUMBER + ZAFEYN",
+     "THAKEDAA + MCO"
+    ],
+    "ronda": "FINAL"
+   },
+   {
+    "lados": [
+     "THAKEDAA 🇦🇷 + XEBITA 🇻🇪",
+     "ADRIAGNER 🇳🇮 + SHADOW 🇨🇴"
+    ],
+    "ronda": "OCTAVOS"
+   },
+   {
+    "lados": [
+     "Julda 🇨🇴 + Dios 🇲🇽",
+     "abyssus 🇨🇦 + ccru 🇨🇦"
+    ],
+    "ronda": "OCTAVOS"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": false,
+  "staff_probado": true,
+  "sv": "CH",
+  "t_pregunta": "2026-12-06T06:24:55+00:00"
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }
