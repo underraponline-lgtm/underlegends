@@ -17,6 +17,8 @@
     "/freestyle-rap/crews/*",
     "/freestyle-rap/eventos",
     "/freestyle-rap/eventos/*",
+    "/freestyle-rap/plazas",
+    "/freestyle-rap/plazas/*",
     "/freestyle-rap/tarjetas",
     "/freestyle-rap/tarjetas/*",
     "/freestyle-rap/pase",
