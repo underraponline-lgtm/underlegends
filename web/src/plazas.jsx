@@ -82,11 +82,60 @@ function zoomEn(v, k, cx, cy) {
   const s = Math.min(ZOOM_MAX, Math.max(1, v.s * k)), f = s / v.s;
   return encuadrar({ s, tx: cx - (cx - v.tx) * f, ty: cy - (cy - v.ty) * f });
 }
-/** 🧭 «Cómo llegar»: el link de Google Maps con la plaza de destino y SIN tu origen (lo pone tu teléfono: tu ubicación
- * nunca va en una URL). Con el lugar del afiche, si lo hay; si no, el punto de su ciudad */
-function comoLlegar(p, lugar) {
-  const q = lugar ? [lugar, p.ciudad, nomPais(p.cc)].filter(Boolean).join(', ') : typeof p.lat === 'number' ? p.lat + ',' + p.lng : [p.ciudad, nomPais(p.cc)].join(', ');
+/** 🧭 «CÓMO LLEGAR», CON TU APP DE MAPAS (Dlx, 06/12/2026: «agrega una opción de Google Maps para ver cómo llegar hasta
+ * allá, o que abra Apple Maps dependiendo del predeterminado del usuario»). Una página no puede leer qué app de mapas
+ * eligió cada uno, así que: en iPhone, iPad y Mac, Apple Maps; en Android, un link `geo:` (el sistema lo abre con la app
+ * de mapas que la persona tenga por defecto); en el resto, Google Maps. Al lado, «▾» para elegir otra, y se recuerda.
+ * Siempre con la plaza de DESTINO y SIN tu origen: lo pone tu teléfono, tu ubicación nunca va en una URL. Con el lugar
+ * del afiche si lo hay; si no, el punto de su ciudad. */
+const MAPAS_KEY = 'lg:mapas';
+const APPS_MAPA = [['auto', 'Tu app de mapas'], ['google', 'Google Maps'], ['apple', 'Apple Maps'], ['waze', 'Waze']];
+const esApple = () => typeof navigator !== 'undefined' && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent)));
+const esAndroid = () => typeof navigator !== 'undefined' && /Android/.test(navigator.userAgent);
+function destino(p, lugar) {
+  const conPunto = typeof p.lat === 'number' && typeof p.lng === 'number';
+  const txt = lugar ? [lugar, p.ciudad, nomPais(p.cc)].filter(Boolean).join(', ') : '';
+  return { txt, punto: conPunto ? p.lat + ',' + p.lng : '', ciudad: [p.ciudad, nomPais(p.cc)].filter(Boolean).join(', ') };
+}
+function urlMapa(app, p, lugar) {
+  const d = destino(p, lugar), q = d.txt || d.punto || d.ciudad;
+  const a = app === 'auto' ? (esApple() ? 'apple' : esAndroid() ? 'geo' : 'google') : app;
+  if (a === 'apple') return 'https://maps.apple.com/?daddr=' + encodeURIComponent(q);
+  if (a === 'waze') return d.txt || !d.punto ? 'https://waze.com/ul?q=' + encodeURIComponent(q) + '&navigate=yes' : 'https://waze.com/ul?ll=' + encodeURIComponent(d.punto) + '&navigate=yes';
+  if (a === 'geo') return 'geo:' + (d.punto || '0,0') + '?q=' + encodeURIComponent(d.txt || d.punto || d.ciudad);
   return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q);
+}
+const appGuardada = () => { try { const v = localStorage.getItem(MAPAS_KEY); return APPS_MAPA.some((x) => x[0] === v) ? v : 'auto'; } catch { return 'auto'; } };
+/** el botón (o link) «Cómo llegar» con su «▾» para elegir la app */
+function Llegar({ p, lugar, boton }) {
+  const [app, setApp] = useState(appGuardada);
+  const [abierto, setAbierto] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!abierto) return undefined;
+    const fuera = (e) => { if (ref.current && !e.composedPath().includes(ref.current)) setAbierto(false); };
+    const esc = (e) => { if (e.key === 'Escape') setAbierto(false); };
+    document.addEventListener('pointerdown', fuera); document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', fuera); document.removeEventListener('keydown', esc); };
+  }, [abierto]);
+  const elegir = (a) => { setApp(a); setAbierto(false); try { localStorage.setItem(MAPAS_KEY, a); } catch { /* sin guardar */ } };
+  const nom = APPS_MAPA.find((x) => x[0] === app)[1];
+  return (
+    <span className={'plc-llegar' + (boton ? ' boton' : '')} ref={ref}>
+      <a className={boton ? 'btn borde chico' : 'plc-en-a'} href={urlMapa(app, p, lugar)} target="_blank" rel="noopener noreferrer"
+        aria-label={'Cómo llegar a ' + (p.nombre || '@' + p.ig) + (app === 'auto' ? '' : ', con ' + nom)}>{boton ? <Ico n="mira" t={14} /> : null}{boton ? ' ' : ''}Cómo llegar</a>
+      <button type="button" className="plc-llegar-b" aria-haspopup="menu" aria-expanded={abierto} aria-label={'Elegir la app de mapas (ahora: ' + nom + ')'}
+        onClick={() => setAbierto((v) => !v)}>▾</button>
+      {abierto ? (
+        <span className="plc-llegar-m" role="menu">
+          {APPS_MAPA.map(([k, t]) => (
+            <a key={k} role="menuitemradio" aria-checked={k === app} href={urlMapa(k, p, lugar)} target="_blank" rel="noopener noreferrer" onClick={() => elegir(k)}>
+              {k === app ? '✓ ' : ''}{t}</a>
+          ))}
+        </span>
+      ) : null}
+    </span>
+  );
 }
 
 /** La transformación que acerca el mapa a una caja (con aire), sin pasar de ×7 */
@@ -508,7 +557,7 @@ function Entrada({ e, grande, hoy, cc, nombre }) {
           <div className="plc-en-pie">
             <span className="plc-en-acc">
               {e.link ? <a className="plc-en-a" href={e.link} target="_blank" rel="noopener noreferrer" aria-label={'El anuncio de ' + nombre(e.ig) + ' en Instagram'}>Ver anuncio</a> : null}
-              {lugarBueno(e.lugar) ? <a className="plc-en-a" href={comoLlegar(e.p, lugarBueno(e.lugar))} target="_blank" rel="noopener noreferrer" aria-label={'Cómo llegar a ' + nombre(e.ig)}>Cómo llegar</a> : null}
+              {lugarBueno(e.lugar) ? <Llegar p={e.p} lugar={lugarBueno(e.lugar)} /> : null}
               <button type="button" className="plc-en-a plc-en-sh" onClick={() => compartirEntrada(e, nombre, hoy)} aria-label={'Compartir la entrada de ' + nombre(e.ig)}><Ico n="compartir" t={14} /> Compartir</button>
             </span>
             {grande ? (
@@ -622,7 +671,7 @@ function Ficha({ p, prox, ev, hoy }) {
       <div className="plc-ficha-b">
         <a className="btn blanco chico" href={igUrl(p.ig)} target="_blank" rel="noopener noreferrer">@{p.ig}</a>
         {ev && ev.link ? <a className="btn borde chico" href={ev.link} target="_blank" rel="noopener noreferrer">Ver anuncio</a> : null}
-        <a className="btn borde chico plc-llegar" href={comoLlegar(p, lugar)} target="_blank" rel="noopener noreferrer"><Ico n="mira" t={14} /> Cómo llegar</a>
+        <Llegar p={p} lugar={lugar} boton />
       </div>
     </div>
   );
