@@ -12,11 +12,11 @@ on:
   workflow_dispatch:
     inputs:
       que:
-        description: ver (no publica) · reel · semana · noches (publica eso ya) · cuentas · afiches · plazas (leen la lista privada; afiches y plazas dejan las plazas en la página)
+        description: ver (no publica) · reel · semana · noches (publica eso ya) · cuentas · afiches · plazas · imagenes (leen la lista privada; afiches, plazas e imagenes dejan las plazas en la página)
         required: true
         default: ver
         type: choice
-        options: [ver, reel, semana, noches, cuentas, afiches, plazas]
+        options: [ver, reel, semana, noches, cuentas, afiches, plazas, imagenes]
 
 concurrency:
   group: instagram
@@ -57,6 +57,14 @@ jobs:
             cd m
             python plazas_ig.py --refrescar 40 2>/dev/null | grep -E '^cuentas:' || echo "cuentas: no anduvo"
             python plazas_ig.py --afiches 2>/dev/null | grep -E '^afiches:' || echo "afiches: no anduvo"
+            python plazas_ig.py --imagenes 2>/dev/null | grep -E '^imagenes:' || echo "imagenes: no anduvo"
+            python plazas_ig.py --publicar 2>/dev/null | grep -E '^plazas:' || echo "plazas: no anduvo"
+            exit 0
+          fi
+          # 🖼️ «imagenes» (05/12/2026): el logo de cada plaza y el afiche de cada fecha que viene, a R2, y la página
+          if [ "$QUE" = imagenes ]; then
+            cd m
+            python plazas_ig.py --imagenes 2>/dev/null | grep -E '^imagenes:' || echo "imagenes: no anduvo"
             python plazas_ig.py --publicar 2>/dev/null | grep -E '^plazas:' || echo "plazas: no anduvo"
             exit 0
           fi
