@@ -71666,5 +71666,319 @@
    ]
   ],
   "v": 2
+ },
+ "762": {
+  "antes": {
+   "Abyssus": [
+    20,
+    20,
+    false
+   ],
+   "Assuan": [
+    292,
+    101,
+    true
+   ],
+   "Crk": [
+    86,
+    108,
+    false
+   ],
+   "DarnBless": [
+    80,
+    97,
+    false
+   ],
+   "David": [
+    259,
+    825,
+    false
+   ],
+   "GHV": [
+    591,
+    540,
+    true
+   ],
+   "Kuni": [
+    102,
+    134,
+    false
+   ],
+   "Lalox": [
+    119,
+    167,
+    false
+   ],
+   "Leonart": [
+    73,
+    88,
+    false
+   ],
+   "Lilñaño": [
+    65,
+    79,
+    false
+   ],
+   "Mito": [
+    13,
+    13,
+    false
+   ],
+   "NXUZ": [
+    22,
+    22,
+    false
+   ],
+   "Neo": [
+    287,
+    78,
+    true
+   ],
+   "Oasis": [
+    2,
+    2,
+    false
+   ],
+   "PRAISERIZA": [
+    5,
+    5,
+    false
+   ],
+   "Snow": [
+    8,
+    8,
+    false
+   ],
+   "Tam": [
+    275,
+    27,
+    true
+   ],
+   "Teito": [
+    63,
+    75,
+    false
+   ],
+   "Valen": [
+    84,
+    106,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Mito",
+    "David",
+    "Mito"
+   ],
+   [
+    "NXUZ",
+    "Lalox",
+    "NXUZ"
+   ],
+   [
+    "Lilñaño",
+    "Teito",
+    "Lilñaño"
+   ],
+   [
+    "Valen",
+    "Kuni",
+    "Valen"
+   ],
+   [
+    "bruno🇦🇷",
+    "GHV",
+    "bruno🇦🇷"
+   ],
+   [
+    "Snow",
+    "Assuan",
+    "Snow"
+   ],
+   [
+    "Oasis, Neo",
+    "PRAISERIZA, Tam",
+    "Oasis, Neo"
+   ],
+   [
+    "Leonart, Mito",
+    "NXUZ, DarnBless",
+    "Leonart, Mito"
+   ],
+   [
+    "Crk, Lilñaño",
+    "Valen, Yunque la Ataraxia 🇻🇪",
+    "Crk, Lilñaño"
+   ],
+   [
+    "Abyssus, bruno🇦🇷",
+    "Snow, Gamma🇦🇷",
+    "Abyssus, bruno🇦🇷"
+   ],
+   [
+    "Oasis, Neo, Tam",
+    "Leonart, Mito, DarnBless",
+    "Oasis, Neo, Tam"
+   ],
+   [
+    "Abyssus, bruno🇦🇷, Snow",
+    "Crk, Lilñaño, Valen",
+    "Abyssus, bruno🇦🇷, Snow"
+   ],
+   [
+    "Oasis, Neo, Tam, Leonart",
+    "Abyssus, bruno🇦🇷, Snow, Lilñaño",
+    "Oasis, Neo, Tam, Leonart"
+   ]
+  ],
+  "ev_antes": {
+   "Abyssus": 27,
+   "Assuan": 10,
+   "Crk": 24,
+   "DarnBless": 31,
+   "David": 1,
+   "GHV": 3,
+   "Kuni": 8,
+   "Lalox": 6,
+   "Leonart": 19,
+   "Lilñaño": 12,
+   "Mito": 67,
+   "NXUZ": 69,
+   "Neo": 13,
+   "Oasis": 55,
+   "PRAISERIZA": 27,
+   "Snow": 52,
+   "Tam": 35,
+   "Teito": 48,
+   "Valen": 7
+  },
+  "fecha": "06/12",
+  "noche": true,
+  "nombre": "HEINEKEN FREE",
+  "num": 762,
+  "participantes": 25,
+  "sello": {
+   "Leonart": "ba75d9622af9:fc80e10c1b4e",
+   "Neo": "",
+   "Oasis": "0640ac9d040d:fc80e10c1b4e",
+   "Tam": ""
+  },
+  "sv": "FFA",
+  "t": "2026-12-06T22:13:05Z",
+  "tabla": [
+   [
+    "Leonart",
+    "Campeón",
+    4250
+   ],
+   [
+    "Tam",
+    "Campeón",
+    3750
+   ],
+   [
+    "Lilñaño",
+    "Subcampeón",
+    3625
+   ],
+   [
+    "Snow",
+    "Subcampeón",
+    3125
+   ],
+   [
+    "DarnBless",
+    "Semifinal",
+    3000
+   ],
+   [
+    "Valen",
+    "Semifinal",
+    3000
+   ],
+   [
+    "Oasis",
+    "Campeón",
+    2500
+   ],
+   [
+    "Neo",
+    "Campeón",
+    2500
+   ],
+   [
+    "Abyssus",
+    "Subcampeón",
+    1875
+   ],
+   [
+    "bruno🇦🇷",
+    "Subcampeón",
+    1875
+   ],
+   [
+    "Mito",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Crk",
+    "Semifinal",
+    1750
+   ],
+   [
+    "PRAISERIZA",
+    "Cuartos",
+    1250
+   ],
+   [
+    "NXUZ",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Yunque la Ataraxia 🇻🇪",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Gamma🇦🇷",
+    "Cuartos",
+    1250
+   ],
+   [
+    "David",
+    "Octavos",
+    1250
+   ],
+   [
+    "Lalox",
+    "Octavos",
+    1250
+   ],
+   [
+    "Teito",
+    "Octavos",
+    1250
+   ],
+   [
+    "Kuni",
+    "Octavos",
+    1250
+   ],
+   [
+    "GHV",
+    "Octavos",
+    1250
+   ],
+   [
+    "Assuan",
+    "Octavos",
+    1250
+   ]
+  ],
+  "v": 2
  }
 }

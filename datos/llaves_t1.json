@@ -27981,7 +27981,7 @@
        "Ruvick"
       ],
       "MCO, Ariaxer",
-      "triple (3 bandas, pasan 2); también pasa: Ariaxer 🇦🇷; Drafteado: MCO 🇦🇷"
+      "triple (3 bandas, pasan 2); también pasa: Ariaxer🇦🇷; Drafteado: MCO 🇦🇷"
      ],
      [
       [
@@ -77448,6 +77448,266 @@
   ],
   "ver": {
    "min": 548,
+   "v": 1
+  }
+ },
+ "762": {
+  "dia": "2026-12-06",
+  "escala": "16+",
+  "fecha": "06/12",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1579230802926117009"
+  ],
+  "n": 762,
+  "nombre": "HEINEKEN FREE",
+  "participantes": 25,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Mito",
+       "Leonart",
+       "David"
+      ],
+      "Mito, Leonart",
+      "triple (3 bandas, pasan 2); también pasa: Leonar-T 🇲🇽"
+     ],
+     [
+      [
+       "NXUZ",
+       "DarnBless",
+       "Lalox"
+      ],
+      "NXUZ, DarnBless",
+      "triple (3 bandas, pasan 2); también pasa: DarnBless 🇨🇴"
+     ],
+     [
+      [
+       "Lilñaño",
+       "Crk",
+       "Teito"
+      ],
+      "Lilñaño, Crk",
+      "triple (3 bandas, pasan 2); también pasa: Crk🇲🇽; Drafteado: black dmon 🇪🇨🇺🇸"
+     ],
+     [
+      [
+       "Valen",
+       "yunque la ataraxia 🇻🇪",
+       "Kuni"
+      ],
+      "Valen, yunque la ataraxia 🇻🇪",
+      "triple (3 bandas, pasan 2); también pasa: yunque la ataraxia 🇻🇪; Drafteado: Kibak🇦🇷"
+     ],
+     [
+      [
+       "bruno🇦🇷",
+       "Abyssus",
+       "GHV"
+      ],
+      "bruno🇦🇷, Abyssus",
+      "triple (3 bandas, pasan 2); también pasa: abyssus  🇨🇦"
+     ],
+     [
+      [
+       "Snow",
+       "Gamma🇦🇷",
+       "Assuan"
+      ],
+      "Snow, Gamma🇦🇷",
+      "triple (3 bandas, pasan 2); también pasa: Gamma🇦🇷; Drafteado: snow🇨🇴"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Oasis, Neo",
+       "PRAISERIZA, Tam"
+      ],
+      "Oasis, Neo",
+      "Drafteado: tam🇻🇪"
+     ],
+     [
+      [
+       "Leonart, Mito",
+       "NXUZ, DarnBless"
+      ],
+      "Leonart, Mito",
+      "Drafteado: Leonar-T 🇲🇽; Drafteado: DarnBless 🇨🇴"
+     ],
+     [
+      [
+       "Crk, Lilñaño",
+       "Valen, Yunque la Ataraxia 🇻🇪"
+      ],
+      "Crk, Lilñaño",
+      ""
+     ],
+     [
+      [
+       "Abyssus, bruno🇦🇷",
+       "Snow, Gamma🇦🇷"
+      ],
+      "Abyssus, bruno🇦🇷",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Oasis, Neo, Tam",
+       "Leonart, Mito, DarnBless"
+      ],
+      "Oasis, Neo, Tam",
+      ""
+     ],
+     [
+      [
+       "Abyssus, bruno🇦🇷, Snow",
+       "Crk, Lilñaño, Valen"
+      ],
+      "Abyssus, bruno🇦🇷, Snow",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Oasis, Neo, Tam, Leonart",
+       "Abyssus, bruno🇦🇷, Snow, Lilñaño"
+      ],
+      "Oasis, Neo, Tam, Leonart",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "Leonart",
+    "Campeón",
+    4250
+   ],
+   [
+    "Tam",
+    "Campeón",
+    3750
+   ],
+   [
+    "Lilñaño",
+    "Subcampeón",
+    3625
+   ],
+   [
+    "Snow",
+    "Subcampeón",
+    3125
+   ],
+   [
+    "DarnBless",
+    "Semifinal",
+    3000
+   ],
+   [
+    "Valen",
+    "Semifinal",
+    3000
+   ],
+   [
+    "Neo",
+    "Campeón",
+    2500
+   ],
+   [
+    "Oasis",
+    "Campeón",
+    2500
+   ],
+   [
+    "Abyssus",
+    "Subcampeón",
+    1875
+   ],
+   [
+    "bruno🇦🇷",
+    "Subcampeón",
+    1875
+   ],
+   [
+    "Crk",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Mito",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Assuan",
+    "Octavos",
+    1250
+   ],
+   [
+    "David",
+    "Octavos",
+    1250
+   ],
+   [
+    "GHV",
+    "Octavos",
+    1250
+   ],
+   [
+    "Gamma🇦🇷",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Kuni",
+    "Octavos",
+    1250
+   ],
+   [
+    "Lalox",
+    "Octavos",
+    1250
+   ],
+   [
+    "NXUZ",
+    "Cuartos",
+    1250
+   ],
+   [
+    "PRAISERIZA",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Teito",
+    "Octavos",
+    1250
+   ],
+   [
+    "Yunque la Ataraxia 🇻🇪",
+    "Cuartos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 110,
    "v": 1
   }
  }

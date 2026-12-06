@@ -1685,6 +1685,18 @@
    "vence": "2026-12-04T01:38:43+00:00",
    "vencido": false
   },
+  "Gamma": {
+   "chat": "2026-12-06",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T20:19:24+00:00",
+   "did": "",
+   "evento": "HEINEKEN FREE",
+   "n": 762,
+   "sv": "FFA",
+   "vence": "2026-12-13T20:19:24+00:00",
+   "vencido": false
+  },
   "Gcnehitor": {
    "avisado": "2026-12-02",
    "chat": "2026-12-01",
@@ -4465,6 +4477,18 @@
    "vence": "2026-11-23T02:04:55+00:00",
    "vencido": true
   },
+  "Yunque la Ataraxia": {
+   "chat": "2026-12-06",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T20:19:24+00:00",
+   "did": "",
+   "evento": "HEINEKEN FREE",
+   "n": 762,
+   "sv": "FFA",
+   "vence": "2026-12-13T20:19:24+00:00",
+   "vencido": false
+  },
   "ZACK": {
    "con": null,
    "cumplido": "",
@@ -4711,6 +4735,18 @@
    "sv": "DDS",
    "vence": "2026-11-04T01:58:48+00:00",
    "vencido": true
+  },
+  "bruno": {
+   "chat": "2026-12-06",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T20:19:24+00:00",
+   "did": "",
+   "evento": "HEINEKEN FREE",
+   "n": 762,
+   "sv": "FFA",
+   "vence": "2026-12-13T20:19:24+00:00",
+   "vencido": false
   },
   "compare": {
    "avisado": "2026-11-14",

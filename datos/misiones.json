@@ -18429,7 +18429,7 @@
       "19/11",
       "cuartos"
      ],
-     0
+     1
     ],
     "Adriagner": [
      "Calíz",
@@ -19423,7 +19423,7 @@
       "29/11",
       "octavos"
      ],
-     0
+     1
     ],
     "Leyenda": [
      "Colesito",
@@ -20890,8 +20890,8 @@
      0
     ],
     "Abyssus": [
-     3,
-     3,
+     4,
+     4,
      0,
      0,
      0
@@ -20933,6 +20933,13 @@
     ],
     "Artezzy": [
      0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Assuan": [
+     1,
      1,
      0,
      0,
@@ -21037,8 +21044,8 @@
      0
     ],
     "Crk": [
-     1,
-     1,
+     2,
+     2,
      1,
      0,
      0
@@ -21072,8 +21079,15 @@
      0
     ],
     "DarnBless": [
-     2,
      3,
+     4,
+     0,
+     0,
+     0
+    ],
+    "David": [
+     1,
+     1,
      0,
      0,
      0
@@ -21156,14 +21170,21 @@
      0
     ],
     "GHV": [
-     1,
-     1,
+     2,
+     2,
      0,
      0,
      0
     ],
     "Galaby": [
      0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Gamma🇦🇷": [
+     1,
      1,
      0,
      0,
@@ -21281,6 +21302,13 @@
      1,
      0
     ],
+    "Kuni": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
     "LAST": [
      0,
      1,
@@ -21303,7 +21331,14 @@
      0
     ],
     "Lalox": [
+     1,
+     2,
      0,
+     0,
+     0
+    ],
+    "Leonart": [
+     1,
      1,
      0,
      0,
@@ -21317,8 +21352,8 @@
      0
     ],
     "Lilñaño": [
-     0,
      1,
+     2,
      0,
      0,
      0
@@ -21422,8 +21457,8 @@
      0
     ],
     "Mito": [
-     3,
      4,
+     5,
      0,
      0,
      1
@@ -21471,8 +21506,8 @@
      0
     ],
     "NXUZ": [
-     2,
-     2,
+     3,
+     3,
      0,
      0,
      0
@@ -21486,6 +21521,13 @@
     ],
     "Nadie se va inscribir": [
      0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Neo": [
+     1,
      1,
      0,
      0,
@@ -21506,8 +21548,8 @@
      0
     ],
     "Oasis": [
-     2,
      3,
+     4,
      0,
      0,
      0
@@ -21520,6 +21562,13 @@
      0
     ],
     "PAPA DE TOALLIN": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "PRAISERIZA": [
      1,
      1,
      0,
@@ -21639,8 +21688,22 @@
      0
     ],
     "Snow": [
-     2,
-     2,
+     3,
+     3,
+     0,
+     0,
+     0
+    ],
+    "Tam": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Teito": [
+     1,
+     1,
      0,
      0,
      0
@@ -21660,8 +21723,8 @@
      0
     ],
     "Valen": [
-     2,
-     2,
+     3,
+     3,
      0,
      0,
      0
@@ -21701,6 +21764,13 @@
      0,
      0
     ],
+    "Yunque la Ataraxia 🇻🇪": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
     "Zanti": [
      0,
      1,
@@ -21709,6 +21779,13 @@
      0
     ],
     "Zignos": [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "bruno🇦🇷": [
      1,
      1,
      0,
@@ -21768,10 +21845,11 @@
    "pts": {
     "0223 🇧🇧": 300,
     "3279 🇧🇭": 300,
-    "Abyssus": 300,
+    "Abyssus": 1500,
     "Adriagner": 900,
     "Agus": 800,
     "Ariaxer": 300,
+    "Assuan": 300,
     "BLITZ": 1300,
     "BTRX": 300,
     "Calíz": 300,
@@ -21783,7 +21861,8 @@
     "Céim": 600,
     "DANCOLL": 1000,
     "Dantemx": 300,
-    "DarnBless": 900,
+    "DarnBless": 1500,
+    "David": 300,
     "Dios": 900,
     "Dominick": 300,
     "Drexx": 300,
@@ -21792,6 +21871,7 @@
     "Elias🇲🇽": 300,
     "Eze": 300,
     "GHV": 300,
+    "Gamma🇦🇷": 300,
     "Gcnehitor": 300,
     "Geoka": 600,
     "Gus": 900,
@@ -21804,8 +21884,12 @@
     "Keozz": 1300,
     "Konan": 300,
     "Kourier": 1800,
+    "Kuni": 300,
     "LEOZ": 300,
     "LRS": 300,
+    "Lalox": 300,
+    "Leonart": 900,
+    "Lilñaño": 300,
     "MCO": 1500,
     "MD": 300,
     "Magic": 300,
@@ -21816,11 +21900,13 @@
     "Musicdum": 300,
     "NXUZ": 300,
     "NZ": 1000,
+    "Neo": 300,
     "OG": 1900,
     "OKAM": 300,
-    "Oasis": 300,
+    "Oasis": 900,
     "Over": 300,
     "PAPA DE TOALLIN": 300,
+    "PRAISERIZA": 300,
     "Paria": 300,
     "Pcyka": 1900,
     "Provenza": 900,
@@ -21829,11 +21915,15 @@
     "Sanito": 1300,
     "Sankabel": 300,
     "Snow": 300,
+    "Tam": 300,
+    "Teito": 300,
     "Thaniel": 2900,
     "Valen": 300,
     "Vandu": 300,
     "YUNQUE 🇻🇪": 300,
+    "Yunque la Ataraxia 🇻🇪": 300,
     "Zignos": 300,
+    "bruno🇦🇷": 300,
     "kardex": 300,
     "manu🇦🇷": 300,
     "tadeo": 300,
@@ -21860,7 +21950,7 @@
   "AREZ": 300,
   "Abraham": 300,
   "AbrahamH": 4000,
-  "Abyssus": 6800,
+  "Abyssus": 8000,
   "Adriagner": 5600,
   "Agente sombra": 600,
   "Agus": 10400,
@@ -21875,7 +21965,7 @@
   "Aritmetico": 300,
   "Artezzy": 600,
   "Asika": 1600,
-  "Assuan": 2600,
+  "Assuan": 2900,
   "Aszecas": 600,
   "Axinu": 300,
   "B.DEMON🇪🇨": 300,
@@ -21923,7 +22013,8 @@
   "DO-C": 600,
   "Dantemx": 1200,
   "DarkoMC": 300,
-  "DarnBless": 3100,
+  "DarnBless": 3700,
+  "David": 300,
   "Deko": 900,
   "Delux": 3400,
   "Denik": 300,
@@ -21975,6 +22066,7 @@
   "Fritz": 600,
   "GARZXI": 300,
   "GHV": 300,
+  "Gamma🇦🇷": 300,
   "Gcnehitor": 300,
   "Geoka": 6600,
   "Gero": 300,
@@ -22040,7 +22132,7 @@
   "Krish": 1200,
   "Kronos": 300,
   "Kun Z": 300,
-  "Kuni": 300,
+  "Kuni": 600,
   "Kusoh": 900,
   "Kyron": 300,
   "Kyss": 3500,
@@ -22051,17 +22143,17 @@
   "LKS 🇨🇱": 300,
   "LRS": 5500,
   "LSO": 600,
-  "Lalox": 900,
+  "Lalox": 1200,
   "Launok": 300,
   "Lautaro la sinceridad 🇨🇨": 600,
   "Left🇺🇾": 300,
   "Leiter": 300,
-  "Leonart": 3400,
+  "Leonart": 4300,
   "Leopold sedar 🇸🇳": 300,
   "Leyenda": 1200,
   "Liam": 300,
   "Liberia": 8000,
-  "Lilñaño": 2100,
+  "Lilñaño": 2400,
   "LitKunai": 900,
   "Lobatn": 300,
   "Lord Viruzz": 5300,
@@ -22116,7 +22208,7 @@
   "NYCO": 300,
   "NZ": 1000,
   "Nemi": 600,
-  "Neo": 3500,
+  "Neo": 3800,
   "Nerick": 600,
   "NewCharacter🇦🇷": 300,
   "Nickinicolebana 🇦🇷": 300,
@@ -22130,12 +22222,12 @@
   "OKAM": 6100,
   "ONDADISKO": 600,
   "ONZASS": 1200,
-  "Oasis": 12700,
+  "Oasis": 13300,
   "Ortiz": 600,
   "Over": 10900,
   "PAPA DE TOALLIN": 300,
   "PIERR🇵🇪": 300,
-  "PRAISERIZA": 8300,
+  "PRAISERIZA": 8600,
   "PROMETHEUS BIB 🇨🇴": 300,
   "PUNISHER": 600,
   "Panchok": 10700,
@@ -22205,9 +22297,9 @@
   "TEGO": 300,
   "THO": 1900,
   "TOKYO": 300,
-  "Tam": 9100,
+  "Tam": 9400,
   "Tayo": 300,
-  "Teito": 2400,
+  "Teito": 2700,
   "Telmex": 600,
   "Tenor": 8500,
   "Terry": 300,
@@ -22245,6 +22337,7 @@
   "YUNQUE 🇻🇪": 300,
   "Yeyox": 900,
   "Yor": 600,
+  "Yunque la Ataraxia 🇻🇪": 300,
   "Zaik": 600,
   "Zaza": 300,
   "Zekha": 1000,
@@ -22255,6 +22348,7 @@
   "alejoz": 1000,
   "araya": 600,
   "boemico": 600,
+  "bruno🇦🇷": 300,
   "chekialo 🇧🇯": 1300,
   "compare": 300,
   "crakero": 600,

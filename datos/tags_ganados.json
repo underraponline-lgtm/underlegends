@@ -1791,6 +1791,13 @@
   }
  },
  "assuan": {
+  "competitivo": {
+   "🗡️ MATAGIGANTES": [
+    "🗡️ MATAGIGANTES",
+    "t1",
+    1796595932627
+   ]
+  },
   "pais": {
    "EMBAJADOR": [
     "EMBAJADOR",
@@ -2575,6 +2582,20 @@
     "🥉 AL PODIO",
     "t1",
     1794260565889
+   ]
+  }
+ },
+ "bruno": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1796595932627
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796595932627
    ]
   }
  },
@@ -4276,6 +4297,11 @@
    ]
   },
   "servidor": {
+   "🏛️ PILAR": [
+    "🏛️ PILAR",
+    "t1",
+    1796595932627
+   ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
     "t1",
@@ -4556,6 +4582,11 @@
    ]
   },
   "servidor": {
+   "🏛️ PILAR": [
+    "🏛️ PILAR",
+    "t1",
+    1796595932627
+   ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
     "t1",
@@ -7055,6 +7086,13 @@
     "📆 HABITUÉ",
     "t1",
     1794260565889
+   ]
+  },
+  "temporada": {
+   "👥 FUNDADOR DE CREW": [
+    "👥 FUNDADOR DE CREW",
+    "t1",
+    1796595932627
    ]
   }
  },
@@ -9728,7 +9766,7 @@
     1795983778238
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x1",
+    "👑 CAMPEÓN x2",
     "t1",
     1793029252929
    ],
@@ -9751,6 +9789,11 @@
     "🔟 DOBLE DÍGITO",
     "t1",
     1793029252929
+   ],
+   "🗺️ CONQUISTADOR": [
+    "🗺️ CONQUISTADOR",
+    "t1",
+    1796595932627
    ],
    "🛫 NÓMADA": [
     "🛫 NÓMADA",
@@ -10220,6 +10263,11 @@
     "👑 CAMPEÓN x1",
     "t1",
     1795670921980
+   ],
+   "💯 CENTENARIO": [
+    "💯 CENTENARIO",
+    "t1",
+    1796595932627
    ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
@@ -14063,8 +14111,13 @@
     "t1",
     1793329652300
    ],
+   "🎯 CAZARRECOMPENSAS": [
+    "🎯 CAZARRECOMPENSAS",
+    "t1",
+    1796595932627
+   ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x3",
+    "👑 CAMPEÓN x4",
     "t1",
     1793029252929
    ],
@@ -14897,7 +14950,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x33",
+    "👑 CAMPEÓN x34",
     "t1",
     1793029252929
    ],
@@ -19803,7 +19856,7 @@
     1793064764072
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x5",
+    "👑 CAMPEÓN x6",
     "t1",
     1793317391221
    ],

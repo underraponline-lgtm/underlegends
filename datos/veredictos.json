@@ -13672,6 +13672,83 @@
    "b": "NEO",
    "ganador": "NEO",
    "votos": "1–0"
+  },
+  "1579254036597571716": {
+   "id": "1579254036597571716",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796593903446,
+   "a": "SNOW",
+   "b": "NEO",
+   "ganador": "NEO",
+   "votos": "1–0"
+  },
+  "1579254747716657295": {
+   "id": "1579254747716657295",
+   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
+   "g": "1469009547971526659",
+   "canal": "1498009509036163173",
+   "pub": 1796594072990,
+   "a": "KUNI 🇦🇷",
+   "b": "WALKER 🇨🇴",
+   "ganador": "WALKER 🇨🇴",
+   "votos": "1–0"
+  },
+  "1579255128429695047": {
+   "id": "1579255128429695047",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796594163759,
+   "a": "ABYSSUS",
+   "b": "NEO",
+   "ganador": "ABYSSUS",
+   "votos": "1–0"
+  },
+  "1579256130108919966": {
+   "id": "1579256130108919966",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796594402578,
+   "a": "ABYSSUS",
+   "b": "TAM",
+   "ganador": "ABYSSUS",
+   "votos": "1–0"
+  },
+  "1579257035504099370": {
+   "id": "1579257035504099370",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796594618441,
+   "a": "PARK JI SUNG",
+   "b": "ABYSSUS",
+   "ganador": "PARK JI SUNG",
+   "votos": "1–0"
+  },
+  "1579258105366057083": {
+   "id": "1579258105366057083",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796594873516,
+   "a": "PARK JI SUNG",
+   "b": "ABYSSUS",
+   "ganador": "PARK JI SUNG",
+   "votos": "1–0"
+  },
+  "1579259033314005023": {
+   "id": "1579259033314005023",
+   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
+   "g": "1469009547971526659",
+   "canal": "1498009509036163173",
+   "pub": 1796595094756,
+   "a": "CARLOS 🇪🇨",
+   "b": "WALKER 🇨🇴",
+   "ganador": "WALKER 🇨🇴",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16154,8 +16231,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1796588626249,
-   "ed": 1796594007656,
-   "texto": "`[ OCTAVOS ]`\n⌞NEO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞ABYSSUS⌝\n⌞PRAISERIZAS⌝ 🆚 ⌞TAM⌝ 🆚 ⌞SNOW⌝\n⌞MITO⌝ 🆚 ⌞LEONAR T⌝ 🆚 ⌞DAVID⌝\n⌞GHV⌝ 🆚 ⌞BRUNO⌝ 🆚 ⌞ABYSSUS⌝\n⌞KIBAK⌝ 🆚 ⌞KUNI⌝ 🆚 ⌞YUNQUE⌝\n⌞ASSUAN⌝ 🆚 ⌞SNOW⌝ 🆚 ⌞GAMMA⌝\n`[ CUARTOS ]`\n⌞RIZAS TAM⌝ 🆚 ⌞PARK JI SUNG NEO⌝\n⌞DARNBLES NEXUS⌝ 🆚 ⌞MITO LEONAR T⌝\n⌞SNOW GAMMA⌝ 🆚 ⌞ABYSSUS BRUNO⌝\n`[ SEMIFINALES ]`\n⌞PARK JI SUNG TAM NEO⌝ 🆚 ⌞LEONART DARNBLES MITO⌝\n⌞CRK LIL ÑAÑO KIBAK⌝ 🆚 ⌞BRUNO ABYSSUS SNOW⌝\n`[ FINAL ]`\n⌞LIL ÑAÑO⌝ 🆚 ⌞LEONAR⌝\n⌞LIL ÑAÑO⌝ 🆚 ⌞LEONAR⌝\n⌞BRUNO⌝ 🆚 ⌞NEO⌝\n⌞SNOW⌝ 🆚 ⌞NEO⌝",
+   "ed": 1796594895928,
+   "texto": "`[ OCTAVOS ]`\n⌞NEO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞ABYSSUS⌝\n⌞PRAISERIZAS⌝ 🆚 ⌞TAM⌝ 🆚 ⌞SNOW⌝\n⌞MITO⌝ 🆚 ⌞LEONAR T⌝ 🆚 ⌞DAVID⌝\n⌞GHV⌝ 🆚 ⌞BRUNO⌝ 🆚 ⌞ABYSSUS⌝\n⌞KIBAK⌝ 🆚 ⌞KUNI⌝ 🆚 ⌞YUNQUE⌝\n⌞ASSUAN⌝ 🆚 ⌞SNOW⌝ 🆚 ⌞GAMMA⌝\n`[ CUARTOS ]`\n⌞RIZAS TAM⌝ 🆚 ⌞PARK JI SUNG NEO⌝\n⌞DARNBLES NEXUS⌝ 🆚 ⌞MITO LEONAR T⌝\n⌞SNOW GAMMA⌝ 🆚 ⌞ABYSSUS BRUNO⌝\n`[ SEMIFINALES ]`\n⌞PARK JI SUNG TAM NEO⌝ 🆚 ⌞LEONART DARNBLES MITO⌝\n⌞CRK LIL ÑAÑO KIBAK⌝ 🆚 ⌞BRUNO ABYSSUS SNOW⌝\n`[ FINAL ]`\n⌞LIL ÑAÑO⌝ 🆚 ⌞LEONAR⌝\n⌞LIL ÑAÑO⌝ 🆚 ⌞LEONAR⌝\n⌞BRUNO⌝ 🆚 ⌞NEO⌝\n⌞SNOW⌝ 🆚 ⌞NEO⌝\n⌞ABYSSUS⌝ 🆚 ⌞NEO⌝\n⌞ABYSSUS⌝ 🆚 ⌞TAM⌝\n⌞PARK JI SUNG⌝ 🆚 ⌞ABYSSUS⌝\n⌞PARK JI SUNG⌝ 🆚 ⌞ABYSSUS⌝",
    "batallas": [
     [
      "OCTAVOS",
@@ -16175,9 +16252,12 @@
       "TAM",
       "SNOW"
      ],
-     "SNOW",
-     "ronda siguiente",
-     []
+     null,
+     "pasan 2, no hay un ganador",
+     [
+      "TAM",
+      "SNOW"
+     ]
     ],
     [
      "OCTAVOS",
@@ -16308,6 +16388,67 @@
      [
       "SNOW",
       "NEO"
+     ],
+     "NEO",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "ABYSSUS",
+      "NEO"
+     ],
+     "ABYSSUS",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "ABYSSUS",
+      "TAM"
+     ],
+     "ABYSSUS",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "PARK JI SUNG",
+      "ABYSSUS"
+     ],
+     "PARK JI SUNG",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "PARK JI SUNG",
+      "ABYSSUS"
+     ],
+     "PARK JI SUNG",
+     "veredicto",
+     []
+    ]
+   ]
+  },
+  "1579258911976988853": {
+   "id": "1579258911976988853",
+   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
+   "g": "1469009547971526659",
+   "canal": "1498009509036163173",
+   "pub": 1796595065827,
+   "ed": 1796595094756,
+   "texto": "`[ FINAL ]`\n⌞CARLOS 🇪🇨⌝ 🆚 ⌞WALKER 🇨🇴⌝",
+   "batallas": [
+    [
+     "FINAL",
+     [
+      "CARLOS 🇪🇨",
+      "WALKER 🇨🇴"
      ],
      null,
      "última ronda y no dice campeón",
