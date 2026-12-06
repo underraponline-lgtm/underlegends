@@ -2967,7 +2967,15 @@
     "ronda": "FINAL"
    }
   ],
-  "respondidas": {},
+  "resp": {
+   "0": {
+    "por": "org",
+    "t": 1796543058402
+   }
+  },
+  "respondidas": {
+   "0": "Zafeyn🇨🇱"
+  },
   "sin_permiso": false,
   "staff_probado": false,
   "sv": "FFA",

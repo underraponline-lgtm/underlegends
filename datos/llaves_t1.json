@@ -77124,5 +77124,331 @@
    "min": 32,
    "v": 1
   }
+ },
+ "761": {
+  "dia": "2026-12-05",
+  "escala": "16+",
+  "fecha": "05/12",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1578903204677034125"
+  ],
+  "n": 761,
+  "nombre": "HEINEKEN FREE",
+  "participantes": 24,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Abyssus",
+       "Mito",
+       "Snow",
+       "Marcos",
+       "DarnBless",
+       "Keider"
+      ],
+      "Abyssus, Mito, Snow, Marcos, DarnBless",
+      "triple (6 bandas, pasan 5); también pasa: Mito🇦🇷 / snow🇨🇴 / marcos🇪🇸 / DarnBless 🇨🇴"
+     ],
+     [
+      [
+       "Pcyka",
+       "Molusco",
+       "Oasis",
+       "Ariaxer",
+       "Adriagner"
+      ],
+      "Pcyka, Molusco, Oasis, Ariaxer",
+      "triple (5 bandas, pasan 4); también pasa: Molusco 🇦🇷 / Park-Ji Sung🇰🇷 / Ariaxer🇦🇷"
+     ],
+     [
+      [
+       "DarnBless",
+       "Paria",
+       "tadeo🇮🇶",
+       "Kurai 🇨🇴",
+       "GHV"
+      ],
+      "DarnBless, Paria, tadeo🇮🇶, Kurai 🇨🇴",
+      "triple (5 bandas, pasan 4); también pasa: Paria🇦🇷 / tadeo🇮🇶 / Kurai 🇨🇴"
+     ],
+     [
+      [
+       "Crk",
+       "Sanito",
+       "MCO",
+       "Makmah",
+       "Elias🇲🇽"
+      ],
+      "Crk, Sanito",
+      "triple (5 bandas, pasan 2); también pasa: Zafeyn🇨🇱"
+     ]
+    ],
+    "r": "Clasificatorias"
+   },
+   {
+    "b": [
+     [
+      [
+       "Molusco",
+       "Marcos"
+      ],
+      "Molusco",
+      ""
+     ],
+     [
+      [
+       "Snow",
+       "Pcyka"
+      ],
+      "Snow",
+      ""
+     ],
+     [
+      [
+       "Abyssus",
+       "Ariaxer"
+      ],
+      "Abyssus",
+      ""
+     ],
+     [
+      [
+       "Sanito",
+       "Kurai 🇨🇴"
+      ],
+      "Sanito",
+      ""
+     ],
+     [
+      [
+       "tadeo🇮🇶",
+       "DarnBless"
+      ],
+      "tadeo🇮🇶",
+      ""
+     ],
+     [
+      [
+       "Oasis",
+       "Mito"
+      ],
+      "Oasis",
+      ""
+     ],
+     [
+      [
+       "Crk",
+       "Colesito"
+      ],
+      "Crk",
+      ""
+     ],
+     [
+      [
+       "Provenza",
+       "Valen",
+       "Paria"
+      ],
+      "Provenza",
+      "triple (3 bandas)"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Snow",
+       "Molusco"
+      ],
+      "Snow",
+      ""
+     ],
+     [
+      [
+       "Sanito",
+       "Abyssus"
+      ],
+      "Sanito",
+      ""
+     ],
+     [
+      [
+       "Oasis",
+       "tadeo🇮🇶"
+      ],
+      "Oasis",
+      ""
+     ],
+     [
+      [
+       "Provenza",
+       "Crk"
+      ],
+      "Provenza",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Sanito",
+       "Snow"
+      ],
+      "Sanito",
+      ""
+     ],
+     [
+      [
+       "Oasis",
+       "Provenza"
+      ],
+      "Oasis",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Sanito",
+       "Oasis"
+      ],
+      "Sanito",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "Sanito",
+    "Campeón",
+    10000
+   ],
+   [
+    "Oasis",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Provenza",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Snow",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Abyssus",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Crk",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Molusco",
+    "Cuartos",
+    2500
+   ],
+   [
+    "tadeo🇮🇶",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Ariaxer",
+    "Octavos",
+    1250
+   ],
+   [
+    "Colesito",
+    "Octavos",
+    1250
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1250
+   ],
+   [
+    "Kurai 🇨🇴",
+    "Octavos",
+    1250
+   ],
+   [
+    "Marcos",
+    "Octavos",
+    1250
+   ],
+   [
+    "Mito",
+    "Octavos",
+    1250
+   ],
+   [
+    "Paria",
+    "Octavos",
+    1250
+   ],
+   [
+    "Pcyka",
+    "Octavos",
+    1250
+   ],
+   [
+    "Valen",
+    "Octavos",
+    1250
+   ],
+   [
+    "Adriagner",
+    "R32",
+    625
+   ],
+   [
+    "Elias🇲🇽",
+    "R32",
+    625
+   ],
+   [
+    "GHV",
+    "R32",
+    625
+   ],
+   [
+    "Keider",
+    "R32",
+    625
+   ],
+   [
+    "MCO",
+    "R32",
+    625
+   ],
+   [
+    "Makmah",
+    "R32",
+    625
+   ]
+  ],
+  "ver": {
+   "min": 548,
+   "v": 1
+  }
  }
 }

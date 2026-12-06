@@ -1356,6 +1356,18 @@
    "vence": "2026-11-19T04:08:19+00:00",
    "vencido": true
   },
+  "Elias": {
+   "chat": "2026-12-06",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-05T22:37:38+00:00",
+   "did": "",
+   "evento": "HEINEKEN FREE",
+   "n": 761,
+   "sv": "FFA",
+   "vence": "2026-12-12T22:37:38+00:00",
+   "vencido": false
+  },
   "Emilio Alva aka mr cachondo folla mama de lord 🔥": {
    "avisado": "2026-11-11",
    "chat": "2026-11-11",
@@ -2442,6 +2454,18 @@
    "n": 731,
    "sv": "CH",
    "vence": "2026-12-06T23:23:44+00:00",
+   "vencido": false
+  },
+  "Kurai": {
+   "chat": "2026-12-06",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-05T22:37:38+00:00",
+   "did": "",
+   "evento": "HEINEKEN FREE",
+   "n": 761,
+   "sv": "FFA",
+   "vence": "2026-12-12T22:37:38+00:00",
    "vencido": false
   },
   "Kusoh": {
@@ -5187,6 +5211,18 @@
    "sv": "FFA",
    "vence": "2026-11-16T03:16:00+00:00",
    "vencido": true
+  },
+  "tadeo": {
+   "chat": "2026-12-06",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-05T22:37:38+00:00",
+   "did": "",
+   "evento": "HEINEKEN FREE",
+   "n": 761,
+   "sv": "FFA",
+   "vence": "2026-12-12T22:37:38+00:00",
+   "vencido": false
   },
   "tato": {
    "avisado": "2026-11-18",

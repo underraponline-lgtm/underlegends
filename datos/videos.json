@@ -1,11 +1,11 @@
 {
  "_leeme": "Las batallas en video de cada rapero, de los canales de YouTube de los socios (bot/videos.py). Dlx, 12/10/2026.",
  "cortos": [
-  "0lHOIit4l_A",
   "10TMZh1WcLY",
   "25Y0M6BM_0k",
   "2PJj4wKWl8k",
   "7UfimtGYHZc",
+  "8cIREqx9RMQ",
   "A2KitNwp1SM",
   "CFtLZIbrPNo",
   "DIoy66lmfes",
@@ -15,6 +15,7 @@
   "IHVjCWukSkA",
   "JoGeHpRgdtk",
   "Naj16Z5qPvU",
+  "Pt82_4XWvaQ",
   "Ruay8MNgAV4",
   "ZSubpERXNgw",
   "a-Va_BBxx_M",
@@ -24,11 +25,12 @@
   "f4LkG1wSGns",
   "fmZaylJK29U",
   "hJCWaddQgw0",
-  "jK2_aI1BQGk",
   "mPtQPCJle1M",
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
   "ymvQjtU1t3E",
+  "0lHOIit4l_A",
+  "jK2_aI1BQGk",
   "FTHOvIvplws",
   "29iGtGolm1c",
   "4W2GI4L5PvM",
@@ -2341,6 +2343,14 @@
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
    [
+    "Pt82_4XWvaQ",
+    "Céim vs Pcyka · Semifinal · - RED BULL CHILE - #shorts"
+   ],
+   [
+    "8cIREqx9RMQ",
+    "Geoka vs MCO · Cuartos · - RED BULL CHILE - #shorts"
+   ],
+   [
     "hJCWaddQgw0",
     "Lilñaño vs Lord Viruzz · Octavos · RED BULL CREW LATAM #shorts"
    ],
@@ -4455,7 +4465,7 @@
   ],
   "7UfimtGYHZc": [
    "2026-11-30T22:21:15Z",
-   20
+   19
   ],
   "7vkSBpx3Z30": [
    "2026-01-26T15:01:11Z",
@@ -4469,13 +4479,17 @@
    "2025-10-28T00:35:15Z",
    19
   ],
+  "8cIREqx9RMQ": [
+   "2026-12-06T07:24:09Z",
+   0
+  ],
   "9Ui-kVstPMk": [
    "2026-11-18T06:33:00Z",
    45
   ],
   "A2KitNwp1SM": [
    "2026-12-04T05:53:23Z",
-   3
+   4
   ],
   "AIH942iAo3Y": [
    "2026-11-19T05:41:36Z",
@@ -4608,6 +4622,10 @@
   "PFLbVAhUmLQ": [
    "2025-11-30T04:01:41Z",
    81
+  ],
+  "Pt82_4XWvaQ": [
+   "2026-12-06T07:53:56Z",
+   0
   ],
   "Qw_9VxH6Ngs": [
    "2026-11-22T23:08:30Z",
@@ -5244,6 +5262,9 @@
   ],
   "Flama": [
    "KObz2TkzQZA"
+  ],
+  "Geoka": [
+   "8cIREqx9RMQ"
   ],
   "Gian": [
    "bBDNh7mq2lA",
@@ -6392,6 +6413,13 @@
    "DRA",
    [
     "Deko"
+   ]
+  ],
+  "8cIREqx9RMQ": [
+   "Geoka vs MCO · Cuartos · - RED BULL CHILE - #shorts",
+   "DRA",
+   [
+    "Geoka"
    ]
   ],
   "8dFhairq2l4": [
@@ -10202,5 +10230,5 @@
    ]
   ]
  },
- "visto": "2026-12-06T07:29:50+00:00"
+ "visto": "2026-12-06T08:01:27+00:00"
 }

@@ -32,10 +32,22 @@
     "nivel": "A",
     "base": 12000,
     "o": 2,
-    "estado": "suelto",
-    "ev": 2,
+    "estado": "cazado",
+    "ev": 3,
     "fase": "Campeón",
-    "valor": 16750
+    "valor": 16750,
+    "caza": {
+     "n": 761,
+     "evento": "HEINEKEN FREE",
+     "sv": "FFA",
+     "t": "2026-12-05T22:37:38Z",
+     "por": [
+      {
+       "n": "Sanito",
+       "cobra": 20000
+      }
+     ]
+    }
    },
    {
     "n": "Panchok",
