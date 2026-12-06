@@ -2012,7 +2012,8 @@
      "FFA": 10,
      "ACAD": 1,
      "FVS": 1,
-     "FRZ": 1
+     "FRZ": 1,
+     "SR": 1
     },
     "gente": {
      "FFA": 69,
@@ -2020,7 +2021,8 @@
      "FDS": 8,
      "FVS": 20,
      "ACAD": 16,
-     "UFLUC": 6
+     "UFLUC": 6,
+     "SR": 3
     },
     "gana": "FFA"
    },
@@ -2040,7 +2042,7 @@
     "FVS": 20,
     "LKR": 0,
     "SGR": 0,
-    "SR": 0,
+    "SR": 3,
     "UFLUC": 6,
     "URBF": 0,
     "WOF": 0

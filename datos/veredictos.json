@@ -13463,6 +13463,50 @@
    "b": "TADEO",
    "ganador": "TADEO",
    "votos": "1–0"
+  },
+  "1578922725362376777": {
+   "id": "1578922725362376777",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796514912692,
+   "a": "SNOW",
+   "b": "MOLUSCO",
+   "ganador": "SNOW",
+   "votos": "1–0"
+  },
+  "1578923979958386900": {
+   "id": "1578923979958386900",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796515211811,
+   "a": "SAFEYN",
+   "b": "ABYSSUS",
+   "ganador": "SAFEYN",
+   "votos": "1–0"
+  },
+  "1578925843672076450": {
+   "id": "1578925843672076450",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796515656155,
+   "a": "PARK JI SUNG",
+   "b": "TADEO",
+   "ganador": "PARK JI SUNG",
+   "votos": "1–0"
+  },
+  "1578927009726201979": {
+   "id": "1578927009726201979",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796515934164,
+   "a": "ZA",
+   "b": "CRK",
+   "ganador": "ZA",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -15979,8 +16023,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1796510674255,
-   "ed": 1796514526075,
-   "texto": "`[ CLASIFICATORIAS ]`\n⌞KEIDER⌝ 🆚 ⌞PICHULA MC⌝ 🆚 ⌞MITO⌝ 🆚 ⌞SNOW⌝ 🆚 ⌞MARCOS⌝ 🆚 ⌞DARNBLES⌝\n⌞CYK⌝ 🆚 ⌞ADRIAGNER⌝ 🆚 ⌞MOLUSCO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞ARIAXER⌝\n`[ OCTAVOS ]`\n⌞MOLUSCO⌝ 🆚 ⌞MARCOS⌝\n⌞CYK⌝ 🆚 ⌞SNOW⌝\n⌞ARIAXER⌝ 🆚 ⌞PICHULAMC⌝\n⌞ZAFEYN⌝ 🆚 ⌞KURAI⌝\n⌞DARNBLES⌝ 🆚 ⌞TADEO⌝\n⌞PARIA⌝ 🆚 ⌞ZA⌝ 🆚 ⌞KIBAK⌝",
+   "ed": 1796516540187,
+   "texto": "`[ CLASIFICATORIAS ]`\n⌞KEIDER⌝ 🆚 ⌞PICHULA MC⌝ 🆚 ⌞MITO⌝ 🆚 ⌞SNOW⌝ 🆚 ⌞MARCOS⌝ 🆚 ⌞DARNBLES⌝\n⌞CYK⌝ 🆚 ⌞ADRIAGNER⌝ 🆚 ⌞MOLUSCO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞ARIAXER⌝\n`[ OCTAVOS ]`\n⌞MOLUSCO⌝ 🆚 ⌞MARCOS⌝\n⌞CYK⌝ 🆚 ⌞SNOW⌝\n⌞ARIAXER⌝ 🆚 ⌞PICHULAMC⌝\n⌞ZAFEYN⌝ 🆚 ⌞KURAI⌝\n⌞DARNBLES⌝ 🆚 ⌞TADEO⌝\n⌞PARIA⌝ 🆚 ⌞ZA⌝ 🆚 ⌞KIBAK⌝\n`[ CUARTOS ]`\n⌞SNOW⌝ 🆚 ⌞MOLUSCO⌝\n⌞SAFEYN⌝ 🆚 ⌞ABYSSUS⌝\n⌞PARK JI SUNG⌝ 🆚 ⌞TADEO⌝\n⌞ZA⌝ 🆚 ⌞CRK⌝\n`[ SEMIFINALES ]`\n`[ FINAL ]`\n⌞PARK JI SUNG (SNOW)⌝ 🆚 ⌞ZAFEYN (ABYSUS)⌝",
    "batallas": [
     [
      "CLASIFICATORIAS",
@@ -16011,10 +16055,11 @@
       "ARIAXER"
      ],
      null,
-     "pasan 3, no hay un ganador",
+     "pasan 4, no hay un ganador",
      [
       "CYK",
       "MOLUSCO",
+      "PARK JI SUNG",
       "ARIAXER"
      ]
     ],
@@ -16074,6 +16119,56 @@
       "PARIA",
       "ZA",
       "KIBAK"
+     ],
+     "ZA",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "SNOW",
+      "MOLUSCO"
+     ],
+     "SNOW",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "SAFEYN",
+      "ABYSSUS"
+     ],
+     "SAFEYN",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "PARK JI SUNG",
+      "TADEO"
+     ],
+     "PARK JI SUNG",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "ZA",
+      "CRK"
+     ],
+     "ZA",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "PARK JI SUNG (SNOW)",
+      "ZAFEYN (ABYSUS)"
      ],
      null,
      "última ronda y no dice campeón",

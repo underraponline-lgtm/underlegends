@@ -65,6 +65,12 @@
    "autor": "",
    "cambio": "05/12 5:01 PM ET",
    "canal": "1487207377601040516",
+   "conf": {
+    "por": "otro",
+    "prueba": true,
+    "quien": "1462602972197556237",
+    "t": 1796516101503
+   },
    "dia_pregunta": "2026-12-05",
    "donde": "llave",
    "huella": "22fbd6a5bcfe",
