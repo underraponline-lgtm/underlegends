@@ -326,6 +326,11 @@
   "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/artezzy/sv-sr.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/artezzy/temporada.webp"
  },
+ "arthurexe": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/arthurexe/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/arthurexe/sv-dra.webp",
+  "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/arthurexe/sv-ffa.webp"
+ },
  "ashen": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ashen/servidor.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ashen/sv-dra.webp",
@@ -3502,6 +3507,10 @@
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/omega/servidor.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/omega/sv-dra.webp",
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/omega/sv-ffa.webp"
+ },
+ "once": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/once/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/once/sv-dra.webp"
  },
  "oponente": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/oponente/servidor.webp",

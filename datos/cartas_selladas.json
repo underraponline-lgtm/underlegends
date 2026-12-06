@@ -145,6 +145,9 @@
    "servidor": "d86563eae3d1:d5821bf6a6ae:0df841",
    "temporada": "630758854037:fc80e10c1b4e"
   },
+  "Arthur.exe": {
+   "servidor": "d491ebc9c6ea:d5821bf6a6ae:980594"
+  },
   "Ashen": {
    "servidor": "4af907e5d349:d5821bf6a6ae:055f77"
   },
@@ -714,8 +717,8 @@
    "servidor": "0dad963cf309:d5821bf6a6ae:9e75da"
   },
   "Hades": {
-   "competitivo": "61b7c860697a:a8cac9f8e10a",
-   "pais": "2e32c8b3717b:0692d60fefa4",
+   "competitivo": "ced99ccf5985:a8cac9f8e10a",
+   "pais": "c21562448142:0692d60fefa4",
    "servidor": "a29e32d68685:d5821bf6a6ae:980594",
    "temporada": "2fc9eccd27e5:fc80e10c1b4e"
   },
@@ -1454,6 +1457,9 @@
   },
   "Omega": {
    "servidor": "0328cff41b46:d5821bf6a6ae:980594"
+  },
+  "Once": {
+   "servidor": "e71eb376795f:d5821bf6a6ae:055f77"
   },
   "Oponente.": {
    "servidor": "ea234510065f:d5821bf6a6ae:055f77"
@@ -2293,5 +2299,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-06T09:56:19+00:00"
+ "cuando": "2026-12-06T16:40:51+00:00"
 }
