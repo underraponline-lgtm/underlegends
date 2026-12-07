@@ -2,7 +2,7 @@
  "_leeme": "Most Wanted: lo arma bot/most_wanted.py en el ciclo (paso 2b). Los números viven en ese archivo.",
  "config": {
   "periodo": "semana",
-  "cuantos": 15,
+  "cuantos": 16,
   "rango": [
    5000,
    20000

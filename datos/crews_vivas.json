@@ -288,11 +288,6 @@
      "lalox",
      "miembro",
      1795812494825
-    ],
-    [
-     "dios",
-     "miembro",
-     1796114908078
     ]
    ],
    "vence": 0,
@@ -359,12 +354,19 @@
    "entrada": "invitacion",
    "oficial": false,
    "creada": 1796594113076,
-   "reps": [],
+   "reps": [
+    "garxzii"
+   ],
    "gente": [
     [
      "garxzii",
      "lider",
      1796594113076
+    ],
+    [
+     "dios",
+     "miembro",
+     1796607304998
     ]
    ],
    "vence": 0,

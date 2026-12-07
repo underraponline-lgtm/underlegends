@@ -354,19 +354,6 @@
    "vence": "2026-11-06T20:59:18+00:00",
    "vencido": false
   },
-  "Alefh": {
-   "avisado": "2026-12-06",
-   "chat": "2026-12-06",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-06T23:29:21+00:00",
-   "did": "",
-   "evento": "KOM VOL.14",
-   "n": 764,
-   "sv": "FFA",
-   "vence": "2026-12-13T23:29:21+00:00",
-   "vencido": false
-  },
   "Am": {
    "avisado": "2026-11-02",
    "chat": "2026-11-02",
@@ -5260,9 +5247,10 @@
   },
   "tadeo": {
    "avisado": "2026-12-06",
+   "avisado_cumplido": "2026-12-06",
    "chat": "2026-12-06",
-   "con": null,
-   "cumplido": "",
+   "con": 764,
+   "cumplido": "2026-12-06T23:29:21+00:00",
    "debut": "2026-12-05T22:37:38+00:00",
    "did": "717528015696822292",
    "evento": "HEINEKEN FREE",

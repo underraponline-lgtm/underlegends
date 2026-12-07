@@ -1120,20 +1120,6 @@
     }
    }
   },
-  "Alefh 🇲🇽": {
-   "FFA": {
-    "duelos": "0/1",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 2812,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
   "Alexi": {
    "FFA": {
     "duelos": "1/3",
@@ -20771,13 +20757,13 @@
   },
   "tadeo": {
    "FFA": {
-    "duelos": "1/2",
-    "ev": 1,
+    "duelos": "1/3",
+    "ev": 2,
     "oro": 0,
-    "ovr": 43,
+    "ovr": 44,
     "pod": 0,
-    "pts": 5625,
-    "racha": "1/1",
+    "pts": 9844,
+    "racha": "0/1",
     "tg": {
      "nuevo": true
     }
