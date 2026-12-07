@@ -40,6 +40,7 @@
    "relampago": true,
    "rev": 1,
    "solo": 4,
+   "sube": true,
    "svc": 5,
    "trios": 16
   }
@@ -125,7 +126,6 @@
    "busc": 5,
    "cab": 9,
    "dobles": 24,
-   "elite": true,
    "fenix": 1,
    "perf": 2,
    "relampago": true,
@@ -305,6 +305,7 @@
    "infalt": true,
    "perf": 3,
    "relampago": true,
+   "sube": true,
    "svc": 6,
    "trios": 11
   }
@@ -347,7 +348,6 @@
    "perf": 2,
    "relampago": true,
    "solo": 1,
-   "sube": true,
    "svc": 1,
    "trios": 14
   }
@@ -428,12 +428,10 @@
   "tg_t": {
    "busc": 3,
    "dobles": 15,
-   "elite": true,
    "perf": 1,
    "relampago": true,
    "rey": true,
    "solo": 2,
-   "sube": true,
    "svc": 3,
    "trios": 9
   }
@@ -473,7 +471,6 @@
    "cab": 1,
    "cobro": 1,
    "dobles": 15,
-   "elite": true,
    "infalt": true,
    "perf": 3,
    "svc": 2,
@@ -632,7 +629,6 @@
    "infalt": true,
    "perf": 2,
    "relampago": true,
-   "sube": true,
    "svc": 2,
    "trios": 7
   }
@@ -672,6 +668,7 @@
    "infalt": true,
    "perf": 1,
    "rey": true,
+   "sube": true,
    "svc": 1,
    "trios": 4
   }
@@ -1032,7 +1029,6 @@
    "perf": 1,
    "relampago": true,
    "solo": 2,
-   "sube": true,
    "svc": 4,
    "trios": 4
   }
@@ -1114,6 +1110,7 @@
    "infalt": true,
    "rev": 2,
    "solo": 1,
+   "sube": true,
    "svc": 1,
    "trios": 1
   }
@@ -1155,7 +1152,6 @@
    "perf": 1,
    "relampago": true,
    "rev": 1,
-   "sube": true,
    "svc": 5,
    "svtag": "llamas",
    "trios": 5
@@ -1234,7 +1230,6 @@
    "dobles": 9,
    "perf": 1,
    "relampago": true,
-   "sube": true,
    "svc": 3,
    "trios": 3
   }
@@ -1312,7 +1307,6 @@
    "busc": 3,
    "cobro": 1,
    "dobles": 9,
-   "elite": true,
    "relampago": true,
    "svc": 4,
    "svtag": "llamas"
@@ -2199,7 +2193,6 @@
    "dobles": 3,
    "perf": 1,
    "solo": 1,
-   "sube": true,
    "svc": 2,
    "trios": 2
   }
@@ -2466,6 +2459,7 @@
    "dobles": 8,
    "relampago": true,
    "rev": 1,
+   "sube": true,
    "svc": 1,
    "svtag": "campeon",
    "trios": 3
@@ -2699,6 +2693,7 @@
    "dcor": true,
    "dobles": 1,
    "relampago": true,
+   "sube": true,
    "svc": 1
   }
  },
@@ -3072,7 +3067,6 @@
    "busc": 1,
    "dobles": 2,
    "rev": 2,
-   "sube": true,
    "svtag": "llamas"
   }
  },
@@ -3183,7 +3177,6 @@
   "tg_t": {
    "busc": 1,
    "dobles": 2,
-   "sube": true,
    "svc": 1,
    "trios": 3
   }
@@ -3404,7 +3397,6 @@
    "cobro": 1,
    "dcor": true,
    "dobles": 1,
-   "elite": true,
    "perf": 1,
    "svc": 2
   }
@@ -3477,8 +3469,7 @@
   "rango": "C",
   "tg_t": {
    "busc": 1,
-   "dobles": 2,
-   "sube": true
+   "dobles": 2
   }
  },
  {
@@ -3663,6 +3654,7 @@
   "rango": "C",
   "tg_t": {
    "dobles": 5,
+   "sube": true,
    "trios": 4
   }
  },
@@ -3950,6 +3942,7 @@
   "rango": "C",
   "tg_t": {
    "dobles": 4,
+   "sube": true,
    "svc": 1,
    "trios": 3
   }
@@ -4062,7 +4055,6 @@
   "tg_t": {
    "dobles": 1,
    "perf": 1,
-   "sube": true,
    "svc": 1
   }
  },
@@ -4388,6 +4380,7 @@
   "tg_t": {
    "busc": 1,
    "dobles": 2,
+   "sube": true,
    "svc": 1,
    "trios": 1
   }
@@ -4425,7 +4418,8 @@
   "rango": "D",
   "tg_t": {
    "dobles": 2,
-   "perf": 1
+   "perf": 1,
+   "sube": true
   }
  },
  {
@@ -5469,7 +5463,6 @@
    "dobles": 1,
    "fcrew": true,
    "perf": 1,
-   "sube": true,
    "svc": 1,
    "trios": 1
   }
@@ -5831,8 +5824,7 @@
   "total": 274,
   "rango": "E",
   "tg_t": {
-   "rev": 1,
-   "sube": true
+   "rev": 1
   }
  },
  {
@@ -6120,7 +6112,6 @@
    "dcor": true,
    "perf": 1,
    "solo": 1,
-   "sube": true,
    "svc": 1,
    "svtag": "campeon",
    "trios": 1
@@ -6229,8 +6220,7 @@
   "total": 274,
   "rango": "E",
   "tg_t": {
-   "dobles": 1,
-   "sube": true
+   "dobles": 1
   }
  },
  {
@@ -6412,7 +6402,6 @@
   "tg_t": {
    "busc": 4,
    "dobles": 1,
-   "elite": true,
    "svc": 2,
    "trios": 1
   }
@@ -7021,6 +7010,7 @@
   "total": 274,
   "rango": "E",
   "tg_t": {
+   "sube": true,
    "trios": 1
   }
  },
@@ -7157,7 +7147,6 @@
   "total": 274,
   "rango": "E",
   "tg_t": {
-   "sube": true,
    "svc": 1
   }
  },
@@ -7263,6 +7252,7 @@
   "rango": "E",
   "tg_t": {
    "busc": 1,
+   "sube": true,
    "trios": 1
   }
  },
@@ -7681,7 +7671,8 @@
   "total": 274,
   "rango": "E",
   "tg_t": {
-   "reciente": true
+   "reciente": true,
+   "sube": true
   }
  },
  {
@@ -8101,6 +8092,7 @@
   "tg_t": {
    "dcor": true,
    "reciente": true,
+   "sube": true,
    "svc": 1,
    "trios": 1
   }
@@ -8306,10 +8298,7 @@
   "o": 224,
   "pos": 147,
   "total": 274,
-  "rango": "E",
-  "tg_t": {
-   "sube": true
-  }
+  "rango": "E"
  },
  {
   "full": "Yor",
@@ -8516,7 +8505,8 @@
   "total": 274,
   "rango": "E",
   "tg_t": {
-   "dobles": 1
+   "dobles": 1,
+   "sube": true
   }
  },
  {
@@ -8622,7 +8612,8 @@
   "rango": "E",
   "tg_t": {
    "dobles": 1,
-   "reciente": true
+   "reciente": true,
+   "sube": true
   }
  },
  {
@@ -9723,6 +9714,7 @@
   "total": 274,
   "rango": "E",
   "tg_t": {
+   "sube": true,
    "trios": 1
   }
  },
@@ -9902,7 +9894,6 @@
   "total": 274,
   "rango": "E",
   "tg_t": {
-   "sube": true,
    "svc": 1,
    "svtag": "campeon",
    "trios": 1
@@ -10385,7 +10376,6 @@
   "total": 274,
   "rango": "E",
   "tg_t": {
-   "elite": true,
    "trios": 1
   }
  },
@@ -10554,7 +10544,10 @@
   "o": 289,
   "pos": 166,
   "total": 274,
-  "rango": "E"
+  "rango": "E",
+  "tg_t": {
+   "sube": true
+  }
  },
  {
   "full": "replisan",
@@ -11327,7 +11320,10 @@
   "o": 312,
   "pos": 171,
   "total": 274,
-  "rango": "E"
+  "rango": "E",
+  "tg_t": {
+   "sube": true
+  }
  },
  {
   "full": "Musicdum",
@@ -15169,7 +15165,6 @@
   "rango": "E",
   "tg_t": {
    "dcor": true,
-   "elite": true,
    "svc": 1
   }
  },
@@ -18268,10 +18263,7 @@
   "o": 523,
   "pos": 219,
   "total": 274,
-  "rango": "E",
-  "tg_t": {
-   "elite": true
-  }
+  "rango": "E"
  },
  {
   "full": "3279 🇧🇭",
@@ -32156,10 +32148,7 @@
   "o": 953,
   "pos": 273,
   "total": 274,
-  "rango": "E",
-  "tg_t": {
-   "elite": true
-  }
+  "rango": "E"
  },
  {
   "full": "Warriorvid",

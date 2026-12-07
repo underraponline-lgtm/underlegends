@@ -452,6 +452,22 @@
     "sv": "FFA",
     "t": "2026-12-06T20:19:24Z"
    }
+  },
+  {
+   "id": 68,
+   "cabeza": "MCO",
+   "monto": 500,
+   "t": "2026-12-07T08:56:08Z",
+   "fin": "2026-12-07T16:00:00Z",
+   "e": "activo"
+  },
+  {
+   "id": 69,
+   "cabeza": "Oasis",
+   "monto": 5000,
+   "t": "2026-12-07T08:56:20Z",
+   "fin": "2026-12-07T16:00:00Z",
+   "e": "activo"
   }
  ],
  "suma": {
@@ -476,7 +492,122 @@
   "Oasis": 3000
  },
  "rachas": {
-  "activas": [],
+  "activas": [
+   {
+    "cabeza": "Over",
+    "racha": 9,
+    "maxima": 9,
+    "monto": 6500
+   },
+   {
+    "cabeza": "Panchok",
+    "racha": 9,
+    "maxima": 9,
+    "monto": 6500
+   },
+   {
+    "cabeza": "Oasis",
+    "racha": 6,
+    "maxima": 13,
+    "monto": 5000
+   },
+   {
+    "cabeza": "Six",
+    "racha": 7,
+    "maxima": 7,
+    "monto": 4700
+   },
+   {
+    "cabeza": "Abyssus",
+    "racha": 5,
+    "maxima": 11,
+    "monto": 3900
+   },
+   {
+    "cabeza": "Kourier",
+    "racha": 5,
+    "maxima": 5,
+    "monto": 3100
+   },
+   {
+    "cabeza": "mats",
+    "racha": 5,
+    "maxima": 5,
+    "monto": 3100
+   },
+   {
+    "cabeza": "OG",
+    "racha": 5,
+    "maxima": 5,
+    "monto": 3100
+   },
+   {
+    "cabeza": "Carlosmo",
+    "racha": 4,
+    "maxima": 4,
+    "monto": 2400
+   },
+   {
+    "cabeza": "Chase",
+    "racha": 4,
+    "maxima": 4,
+    "monto": 2400
+   },
+   {
+    "cabeza": "Juanpa",
+    "racha": 4,
+    "maxima": 4,
+    "monto": 2400
+   },
+   {
+    "cabeza": "Molusco",
+    "racha": 4,
+    "maxima": 4,
+    "monto": 2400
+   },
+   {
+    "cabeza": "Presagio",
+    "racha": 4,
+    "maxima": 4,
+    "monto": 2400
+   },
+   {
+    "cabeza": "Erik",
+    "racha": 3,
+    "maxima": 3,
+    "monto": 1700
+   },
+   {
+    "cabeza": "Gocho",
+    "racha": 3,
+    "maxima": 3,
+    "monto": 1700
+   },
+   {
+    "cabeza": "Lilñaño",
+    "racha": 3,
+    "maxima": 3,
+    "monto": 1700
+   },
+   {
+    "cabeza": "rodrilp",
+    "racha": 3,
+    "maxima": 3,
+    "monto": 1700
+   },
+   {
+    "cabeza": "SOL",
+    "racha": 3,
+    "maxima": 3,
+    "monto": 1700
+   },
+   {
+    "cabeza": "Yeyox",
+    "racha": 3,
+    "maxima": 3,
+    "monto": 1700
+   }
+  ],
   "cobradas": []
  }
 }
