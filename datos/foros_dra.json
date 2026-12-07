@@ -119,13 +119,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "48688090c037ca80",
+   "firma": "0d379366f1761c22",
    "hilo": "1579265987377897493",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-6a134d0d70.png",
-   "img_h": "6a134d0d70",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-1e94d88dda.png",
+   "img_h": "1e94d88dda",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-07T02:35:20Z",
+   "t": "2026-12-07T03:36:06Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -143,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "9a69016d13d23fa2",
+ "info_h": "f40358194ed9d9ae",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -272,13 +272,13 @@
    "titulo": "[URB] FMH Tricolor"
   },
   "lkr-fms-argentina": {
-   "firma": "d9032b040100ba96",
+   "firma": "46cbc8d3bc77dc7a",
    "hilo": "1577822576695189576",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsargentina-50bde29e07.png",
-   "img_h": "50bde29e07",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsargentina-b2d7515858.png",
+   "img_h": "b2d7515858",
    "mas": [],
    "msg": "1577822576695189576",
-   "t": "2026-12-06T01:35:44Z",
+   "t": "2026-12-07T03:36:01Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
@@ -605,5 +605,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-07T02:35:22Z"
+ "t": "2026-12-07T03:36:07Z"
 }
