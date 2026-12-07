@@ -12,11 +12,11 @@ on:
   workflow_dispatch:
     inputs:
       que:
-        description: ver (no publica) · reel · semana · noches (publica eso ya) · cuentas · afiches · plazas · imagenes · envios · probar (leen la lista privada; afiches, plazas e imagenes dejan las plazas en la página)
+        description: ver (no publica) · reel · semana · noches · fijados (publica eso ya) · cuentas · afiches · plazas · imagenes · envios · probar (leen la lista privada; afiches, plazas e imagenes dejan las plazas en la página)
         required: true
         default: ver
         type: choice
-        options: [ver, reel, semana, noches, cuentas, afiches, plazas, imagenes, envios, probar]
+        options: [ver, reel, semana, noches, fijados, cuentas, afiches, plazas, imagenes, envios, probar]
 
 concurrency:
   group: instagram
@@ -88,5 +88,8 @@ jobs:
             python plazas_ig.py --publicar 2>/dev/null | grep -E '^plazas:' || echo "plazas: no anduvo"
             exit 0
           fi
+          # 📌 «fijados» (06/12/2026, Dlx: «que los publique»): los posts para fijar de datos/ig_fijados.json, cada uno una vez
+          # (bot/ig_fijados.py). Fijarlos en el perfil se hace a mano en la app
+          if [ "$QUE" = fijados ]; then MOTOR_DIR="$GITHUB_WORKSPACE/m" python bot/ig_fijados.py 2>/dev/null | grep -E '^fijados:' || echo "fijados: no anduvo"; exit 0; fi
           if [ "$QUE" = ver ]; then A="--ver"; else A="--ya $QUE"; fi
           cd m && python instagram_calendario.py $A 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"

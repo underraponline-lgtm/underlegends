@@ -1,0 +1,21 @@
+{
+  "_leeme": "Los posts para fijar en el Instagram de Under Legends (Dlx, 06/12/2026: «¿puedes hacer esos 3 posts fijados?» · «que los publique»). Los publica bot/ig_fijados.py desde el workflow instagram.yml (que=fijados), en este orden, y cada uno UNA sola vez: lo publicado queda en R2 (motor/ig_calendario.json, `fijados`). Las imágenes viven en R2 (ig/fijados/), no en el repo: llevan tarjetas de gente real. Fijarlos se hace a mano en la app.",
+  "posts": [
+    {
+      "id": "top5-t1-2026-12-06",
+      "imagenes": ["https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ig/fijados/3_top5.jpg"],
+      "texto": "El top 5 de la Temporada 1 de la Liga Global de freestyle 🏆\n1. Makmah 🇻🇪 · 2. Oasis 🇨🇱 · 3. Erian 🇵🇦 · 4. PichulaMc 🇦🇷 · 5. PRAISERIZA 🇻🇪\nEl ranking completo, en el link de la bio. ¿Quién llega al #1 el 31/12? 👇\n#batallasderap #freestyle #freestylerap #rap #underlegends"
+    },
+    {
+      "id": "como-competir-2026-12-06",
+      "imagenes": [
+        "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ig/fijados/1_competir_1.jpg",
+        "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ig/fijados/1_competir_2.jpg",
+        "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ig/fijados/1_competir_3.jpg",
+        "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ig/fijados/1_competir_4.jpg",
+        "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ig/fijados/1_competir_5.jpg"
+      ],
+      "texto": "Cómo competir en la Liga Global de freestyle, en 3 pasos 🎤\n1. Entra a DRA, el Discord de la Liga (link en la bio)\n2. Verifícate y sale tu carta\n3. Anótate en un torneo y suma a tu ranking\nYa somos más de 1000 raperos y más de 20 socios, con más de 40 eventos por semana. ¿Te sumas? 👇\n#batallasderap #freestyle #freestylerap #rap #underlegends"
+    }
+  ]
+}
