@@ -88,6 +88,8 @@ import * as FO from './foros.js';
 // 🎫 los botones del cartel de #pase-rapero (`pse:pase|tareas|track`, 28/11/2026): tu Pase ahí mismo. Ver bot/pase_dc.js
 import * as PD from './pase_dc.js';
 import * as DIN from './dinamicas.js';
+import * as MWD from './mw_dc.js';
+import * as FAQ from './faq_dc.js';
 // 🔁 los que vuelven (28/11/2026): «Mis revanchas», «Revancha» y «Llámalo», y sus rutas. Apagado: bot/regreso.py
 import * as RG from './regreso.js';
 // 🃏 la ranura de cada pieza: un efecto va en la de SU carta (28/11/2026)
@@ -6349,6 +6351,18 @@ export default {
         const esperarR = frenado(idDe(i), 'click');
         if (esperarR) return espera(esperarR);
         return RG.boton(i, env, ctx, { aviso, alObjeto, pensandoYEditar, actualizarLuego, esEfimero, idDe });
+      }
+      // ── 💀 «Mi Most Wanted» (`mw:yo`, 06/12/2026, Dlx: «que sean interactuables los paneles»): lo tuyo, sólo a ti. bot/mw_dc.js
+      // ── 💡 las preguntas de siempre (`faq:<qué>`, 06/12/2026): los carteles de dudas y promociónate. bot/faq_dc.js
+      if (que === 'faq') {
+        const esperarFq = frenado(idDe(i), 'click');
+        if (esperarFq) return espera(esperarFq);
+        return FAQ.botonWorker(i, { aviso });
+      }
+      if (que === 'mw') {
+        const esperarMw = frenado(idDe(i), 'click');
+        if (esperarMw) return espera(esperarMw);
+        return MWD.botonWorker(i, env, { aviso });
       }
       if (que === 'pse') {
         const esperarP = frenado(idDe(i), 'click');

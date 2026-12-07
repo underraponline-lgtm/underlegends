@@ -239,8 +239,18 @@ def html_temporada(filas):
 def datos_mw():
     a = (_json('datos', 'mw.json') or {}).get('actual') or {}
     return {'fin': a.get('fin') or '', 'b': [{'n': _limpio(b['n']), 'cn': b.get('cn') or '', 'v': b.get('valor') or b.get('base') or 0,
-                                              'estado': b.get('estado') or 'suelto', 'motivo': b.get('motivo') or ''}
+                                              'estado': b.get('estado') or 'suelto', 'motivo': b.get('motivo') or '',
+                                              'por': [_limpio(x.get('n')) for x in ((b.get('caza') or {}).get('por') or [])][:2],
+                                              'ev': _limpio((b.get('caza') or {}).get('evento'))}
                                              for b in a.get('buscados') or []]}
+
+
+def mw_partes(d):
+    """💀 Se busca en DOS paneles (Dlx, 06/12/2026: «que no esté tan junto en 1, quizás hacerlo 2… ahí puedes ordenar las
+    cosas»): los que siguen sueltos, del que más vale al que menos, y los que ya cayeron esta semana. Pura."""
+    sueltos = sorted((b for b in d['b'] if b['estado'] not in ('cazado', 'escondio')), key=lambda b: -b['v'])
+    cayeron = sorted((b for b in d['b'] if b['estado'] in ('cazado', 'escondio')), key=lambda b: -b['v'])
+    return dict(d, b=sueltos), dict(d, b=cayeron)
 
 
 def columnas_mw(n):
@@ -248,15 +258,20 @@ def columnas_mw(n):
     return max(6, -(-n // 2))
 
 
-def html_mw(d):
-    """🖥️ Horizontal: el vencimiento en la cabecera y los afiches en dos filas de lado a lado."""
-    cols = columnas_mw(len(d['b']))
+def html_mw(d, titulo='SE BUSCA', sub='Most Wanted · Liga Global', vacio='Esta semana todavía no hay buscados.', cayeron=False):
+    """🖥️ Horizontal: el vencimiento en la cabecera y los afiches en dos filas de lado a lado. `cayeron`: el segundo panel
+    (06/12/2026), los que ya cazaron esta semana: la cabecera cuenta cuántos cayeron, y la foto es más baja (16:10) para que
+    dos filas de cinco entren en 1080."""
+    n = len(d['b'])
+    cols = (max(5, -(-n // 2)) if cayeron else columnas_mw(n)) if n >= 6 else max(n, 1)
+    # con menos de seis, una sola fila centrada de afiches de 300 px (no seis columnas con huecos a la derecha)
+    plantilla = ('repeat(%d,300px)' % cols) if n < 6 else ('repeat(%d,minmax(0,1fr))' % cols)
     css = """
 .cab h1{color:#F5C542}
 .vence{flex:none;background:#F5C542;color:#030304;padding:14px 24px;text-align:right;line-height:1.15}
 .vence b{display:block;font-size:40px;letter-spacing:.06em}
 .vence span{display:block;font-size:30px;letter-spacing:.08em}
-.grid{flex:1;display:grid;grid-template-columns:repeat(%d,minmax(0,1fr));align-content:center;gap:18px 18px}
+.grid{flex:1;display:grid;grid-template-columns:%s;align-content:center;justify-content:center;gap:18px 18px}
 .af{background:#F2E6C9;color:#1C140A;padding:12px 12px 14px;display:flex;flex-direction:column;gap:7px;position:relative;
   border:3px solid #1C140A;box-shadow:6px 6px 0 #F5C542;min-width:0}
 .af .t{font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:.14em;text-align:center}
@@ -267,24 +282,33 @@ def html_mw(d):
 .af.cazado img{filter:grayscale(1) brightness(.7)}
 .af .sello{position:absolute;top:30%%;left:50%%;transform:translateX(-50%%) rotate(-12deg);font-family:'Barlow Condensed';
   font-weight:700;font-size:38px;letter-spacing:.08em;color:#E41373;border:5px solid #E41373;padding:2px 12px;background:rgba(242,230,201,.88)}
-""" % cols
+%s
+""" % (plantilla, '.af img{aspect-ratio:16/10}.af{gap:5px;padding:10px 12px 12px}' if cayeron else '')
     sueltos = sum(1 for b in d['b'] if b['estado'] not in ('cazado', 'escondio'))
     tope = max([b['v'] for b in d['b']] or [0])
-    vence = ('<div class="et vence"><b>VENCE EL %s</b><span>%d %s · COBRAS HASTA %s PTS</span></div>'
-             % (_e(_cuando(d['fin']).upper()) if d['fin'] else '—', sueltos, 'SIGUE SUELTO' if sueltos == 1 else 'SIGUEN SUELTOS',
-                _num(tope))) if d['b'] else ''
+    if cayeron:
+        cazados = sum(1 for b in d['b'] if b['estado'] == 'cazado')
+        vence = ('<div class="et vence"><b>%d %s ESTA SEMANA</b><span>SE COBRARON %s PTS</span></div>'
+                 % (cazados, 'CAZADO' if cazados == 1 else 'CAZADOS', _num(sum(b['v'] for b in d['b'] if b['estado'] == 'cazado')))
+                 ) if d['b'] else ''
+    else:
+        vence = ('<div class="et vence"><b>VENCE EL %s</b><span>%d %s · COBRAS HASTA %s PTS</span></div>'
+                 % (_e(_cuando(d['fin']).upper()) if d['fin'] else '—', sueltos, 'SIGUE SUELTO' if sueltos == 1 else 'SIGUEN SUELTOS',
+                    _num(tope))) if d['b'] else ''
     cuerpo = '<div class="grid">'
     for b in d['b']:
         caz = b['estado'] == 'cazado'
         # el nombre se achica según cuántas letras tiene (el afiche es angosto: «MAYEUTYK» no entraba a 30 px)
         fs = '' if len(b['n']) <= 7 or cols <= 6 else ' style="--fs:%dpx"' % (25 if len(b['n']) <= 9 else 21)
+        quien = ('lo cazó ' + ' y '.join(b.get('por') or [])) if caz and b.get('por') else b['cn']
         cuerpo += ('<div class="af%s"><span class="t">SE BUSCA</span><img src="%s" alt=""><b%s>%s</b><span class="cn">%s</span>'
-                   '<span class="v">%s PTS</span>%s</div>' % (' cazado' if caz else '', _cara(b['n']), fs, _e(b['n']), _e(b['cn']),
-                                                           _num(b['v']), '<span class="sello">CAZADO</span>' if caz else ''))
+                   '<span class="v">%s PTS</span>%s</div>' % (' cazado' if caz else '', _cara(b['n']), fs, _e(b['n']), _e(quien),
+                                                           _num(b['v']), ('<span class="sello">%s</span>' % ('CAZADO' if caz else 'SE ESCONDIÓ'))
+                                                           if b['estado'] in ('cazado', 'escondio') else ''))
     cuerpo += '</div>'
     if not d['b']:
-        cuerpo = '<p class="et" style="font-size:44px;color:#C4C4BE;padding:40px 0">Esta semana todavía no hay buscados.</p>'
-    return _pagina(cuerpo, 'SE BUSCA', 'Most Wanted · Liga Global', css, vence)
+        cuerpo = '<p class="et" style="font-size:44px;color:#C4C4BE;padding:40px 0">%s</p>' % _e(vacio)
+    return _pagina(cuerpo, titulo, sub, css, vence)
 
 
 # ── 💀 Most Wanted, los paneles dos y tres (06/12/2026) ──────────────────────────────────────────────────────────────
@@ -293,20 +317,16 @@ def html_mw(d):
 # el mismo canal y su clave, un mensaje propio que se edita (salen en el orden de la lista la primera vez).
 def datos_cazadores(n=10):
     """Los que más cobraron cazando a los de Se busca en esta temporada del Most Wanted: `[{n, pts, cabezas}]`."""
+    # ⚠️ LA CUENTA ÚNICA (`most_wanted.suma()`): la misma de la página y de la Temporada. Sumarlo acá a mano daba otros
+    # números (sin lo que se cobra al sobrevivir)
     m = _json('datos', 'mw.json') or {}
-    act = m.get('actual') or {}
-    pts, cab = {}, {}
-    for sem in (m.get('historial') or []) + [act]:
-        if sem.get('temporada') != act.get('temporada'):
-            continue
-        for b in sem.get('buscados') or []:
-            for x in ((b.get('caza') or {}).get('por') or []):
-                k = _limpio(x.get('n'))
-                if k:
-                    pts[k] = pts.get(k, 0) + int(x.get('cobra') or 0)
-                    cab[k] = cab.get(k, 0) + 1
-    orden = sorted(pts, key=lambda k: (-pts[k], -cab[k], k.lower()))[:n]
-    return [{'n': k, 'pts': pts[k], 'cabezas': cab[k]} for k in orden]
+    if not (m.get('actual') or {}).get('buscados') and not m.get('historial'):
+        return []
+    import most_wanted as MWM
+    caz, _ = MWM.suma(m)
+    filas = [{'n': _limpio(k), 'pts': int(v.get('pts') or 0), 'cabezas': int(v.get('caz') or 0)} for k, v in caz.items()
+             if int(v.get('pts') or 0) > 0]
+    return sorted(filas, key=lambda x: (-x['pts'], -x['cabezas'], x['n'].lower()))[:n]
 
 
 def html_cazadores(filas):
@@ -524,7 +544,8 @@ CANALES_TEXTO = ('verificateaqui', 'eventonuevos', 'eventoshoy', 'tutarjeta')
 #: 🎫 los botones que ACTÚAN en Discord (`'cid:<custom_id>'`): sólo los que el Worker sabe contestar. El Pase, en
 #: `bot/pase_dc.js` (`ACCIONES`, el mismo juego: `bot/pase_dc_prueba.mjs` revisa que coincidan)
 #: 🛍️🃏 y los del buzón que dan algo (`bzn:vit`, `bzn:card`: `ACCIONES` de bot/buzon_botones.js), en la Tienda y Tu tarjeta
-ACCIONES = ('pse:pase', 'pse:tareas', 'pse:track', 'bzn:vit', 'bzn:card')
+ACCIONES = ('pse:pase', 'pse:tareas', 'pse:track', 'bzn:vit', 'bzn:card', 'mw:yo',   # 💀 mw:yo: bot/mw_dc.js (06/12)
+            'faq:puntos', 'faq:verif', 'faq:cartas', 'faq:promo')                  # 💡 bot/faq_dc.js (06/12)
 
 
 def _fuente_cartel():
@@ -674,6 +695,17 @@ CARTELES = [
      'Las ligas de los servidores socios: sus fechas, su tabla y sus campeones, al día en la página.\n'
      'Cada publicación de este foro es una liga, para seguirla y comentarla.',
      [('Ver las ligas', WEB + '/ligas')], '📌 Cómo funcionan las ligas'),
+    # 💡🚀 (06/12/2026, Dlx: «haz paneles para los que faltan… y que sean interactuables»): los botones `faq:<qué>` contestan
+    # ahí mismo, sólo a quien toca (bot/faq_dc.js), con las reglas de verdad
+    ('dudas', 'dudas', '¿Tienes una', 'Duda?', 'Pregunta acá · o toca un botón',
+     '**¿Tienes una duda?** Escríbela acá y la comunidad o el staff te responden.\n'
+     'Las de siempre tienen respuesta en los botones de abajo, al toque y sólo para ti.',
+     [('¿Cómo sumo puntos?', 'cid:faq:puntos', '🏆'), ('¿Cómo me verifico?', 'cid:faq:verif', '✅'),
+      ('¿Cómo consigo mis tarjetas?', 'cid:faq:cartas', '🃏'), ('La Guía', WEB + '/guia')], ''),
+    ('promo', 'promocionate', 'Muestra lo tuyo', 'Promociónate', 'Tu música · tus videos · tus redes',
+     '**Comparte acá tu música, tus videos y tus redes.**\n'
+     'Y para que la Liga te vea: pon tus redes en tu perfil de la página y compite en los eventos grabados.',
+     [('¿Cómo me hago ver?', 'cid:faq:promo', '🚀'), ('Mis redes', WEB + '/cuenta')], ''),
 ]
 
 
@@ -686,13 +718,19 @@ def paneles():
         ('temporada', 'ranking', html_temporada(datos_temporada()),
          [('Ver el ranking completo', WEB + '/ranking'), ('Competitivo', WEB + '/ranking/competitivo'), ('Duelos', WEB + '/ranking/duelos')],
          '', ''),
-        ('mw', '1500262299112439839', html_mw(datos_mw()),
-         [('Ver Se busca', WEB + '/ranking/mw'), ('Ponerle precio a una cabeza', WEB + '/tienda')], '', ''),
-        # 💀 Most Wanted lleva tres (06/12/2026, Dlx): Se busca, los cazadores y las cabezas con precio
+        # 💀 MOST WANTED EN CUATRO (06/12/2026, Dlx: «que no esté tan junto en 1… ahí puedes ordenar las cosas… y que sean
+        # interactuables»): los sueltos, los que cayeron, los cazadores y las cabezas con precio, en ese orden. «Mi Most
+        # Wanted» (`mw:yo`, bot/mw_dc.js) le dice a quien toca si lo buscan y cuánto lleva cazado
+        ('mw', '1500262299112439839', html_mw(mw_partes(datos_mw())[0], 'SE BUSCA', 'Most Wanted · los que siguen sueltos',
+                                              'Esta semana todavía no hay buscados.'),
+         [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Ver Se busca', WEB + '/ranking/mw')], '', ''),
+        ('mw_cay', '1500262299112439839', html_mw(mw_partes(datos_mw())[1], 'YA CAYERON', 'Most Wanted · cazados esta semana',
+                                                  'Esta semana todavía no cayó nadie.', cayeron=True),
+         [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Ver Se busca', WEB + '/ranking/mw')], '', ''),
         ('mw_caz', '1500262299112439839', html_cazadores(datos_cazadores()),
-         [('Ver Se busca', WEB + '/ranking/mw')], '', ''),
+         [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Los cazadores', WEB + '/ranking/mw')], '', ''),
         ('mw_pre', '1500262299112439839', html_precios(datos_precios()),
-         [('Ponerle precio a una cabeza', WEB + '/tienda')], '', ''),
+         [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Ponerle precio a una cabeza', WEB + '/tienda')], '', ''),
         # 📅 `esta-semana` ya no existe (el orden del 27/11 la juntó con eventos-hoy): la semana va ahí, un mensaje editado
         ('semana', 'sfx:eventoshoy', html_semana(datos_semana()),
          [('Las Misiones', WEB + '/ranking/misiones'), ('Votar el ×2 de la semana que viene', WEB), ('Los eventos', WEB + '/eventos')],
@@ -831,7 +869,7 @@ def firma_de(htm, texto='', botones=None):
 
 #: los carteles NUEVOS salen la primera vez sólo con el sí de Dlx a la vista previa (`--aplicar --prender`), igual que los
 #: paneles el 13/10: sin esto, el ciclo siguiente al push los mandaba solos. Una vez que tienen su mensaje, se editan solos
-PIDEN_SI = {x[0] for x in CARTELES} | {'mw_caz', 'mw_pre'}   # los dos de Most Wanted (06/12/2026), con el sí de Dlx
+PIDEN_SI = {x[0] for x in CARTELES} | {'mw_cay', 'mw_caz', 'mw_pre'}   # los de Most Wanted (06/12/2026), con el sí de Dlx
 
 
 def aplicar():
@@ -944,11 +982,15 @@ def _self_check():
 
     print('\n  paneles_dra.py — self-check, sin red ni navegador\n')
     ps = paneles()
-    datos_p = [p for p in ps if p[0] in ('temporada', 'mw', 'mw_caz', 'mw_pre', 'semana')]
+    datos_p = [p for p in ps if p[0] in ('temporada', 'mw', 'mw_cay', 'mw_caz', 'mw_pre', 'semana')]
     carteles = [p for p in ps if p[0] in {x[0] for x in CARTELES}]
-    ok([p[0] for p in datos_p] == ['temporada', 'mw', 'mw_caz', 'mw_pre', 'semana'], 'los paneles de datos (Most Wanted lleva tres)')
+    ok([p[0] for p in datos_p] == ['temporada', 'mw', 'mw_cay', 'mw_caz', 'mw_pre', 'semana'], 'los paneles de datos (Most Wanted lleva cuatro)')
+    _s, _c = mw_partes({'fin': '', 'b': [{'n': 'A', 'v': 5, 'estado': 'cazado'}, {'n': 'B', 'v': 9, 'estado': 'suelto'},
+                                         {'n': 'C', 'v': 7, 'estado': 'suelto'}, {'n': 'D', 'v': 1, 'estado': 'escondio'}]})
+    ok([b['n'] for b in _s['b']] == ['B', 'C'] and [b['n'] for b in _c['b']] == ['A', 'D'],
+       'Se busca en dos: los sueltos y los que cayeron, cada uno del que más vale al que menos')
     ok(len({p[1] for p in ps if p[0].startswith('mw')}) == 1, 'los tres de Most Wanted van en el mismo canal, uno debajo del otro')
-    ok(len(carteles) == len(CARTELES) == 10 and len({p[0] for p in ps}) == len(ps), 'los diez carteles, cada uno con su clave')
+    ok(len(carteles) == len(CARTELES) == 12 and len({p[0] for p in ps}) == len(ps), 'los doce carteles, cada uno con su clave')
     ok(all(1 <= len(p[3]) <= 5 and all(b[1].startswith('https://underlegends.pages.dev/') or (es_accion(b) and b[1][4:] in ACCIONES)
                                        for b in p[3]) for p in ps),
        'cada uno con 1 a 5 botones: links a la página o acciones que el Worker conoce (ACCIONES)')
