@@ -90,12 +90,28 @@ def estilo_hilo(nombre_canal, emoji='📬', texto='tus avisos'):
     return emoji + (adorno if adorno.strip() else ' ') + texto
 
 
+#: 🔍 por qué no salió cada hilo de la ronda (`paso código/código de Discord`), sin quién: siempre fallaban 3 de 10 y no
+#: quedaba rastro (07/12/2026)
+FALLOS = []
+
+
+def _por(paso, r):
+    if r is None:
+        return paso + ' sin respuesta'
+    try:
+        c = (r.json() or {}).get('code', '')
+    except (ValueError, AttributeError):
+        c = ''
+    return '%s %s%s' % (paso, r.status_code, '/%s' % c if c else '')
+
+
 def abrir(s, canal, razon, x):
     """Un hilo: crear (privado, sin invitar), sumar a la persona, el mensaje. El ID del hilo, o `None`.
     Si el hilo se creó y el mensaje no salió, se borra: un hilo vacío con la persona adentro no sirve de nada."""
     r = _pedir(s, 'POST', '%s/channels/%s/threads' % (API, canal), razon,
                {'name': x['nombre'][:90], 'type': 12, 'invitable': False, 'auto_archive_duration': 1440})
     if r is None or r.status_code not in (200, 201):
+        FALLOS.append(_por('crear', r))
         return None
     hilo = str(r.json().get('id') or '')
     if not hilo:
@@ -103,6 +119,7 @@ def abrir(s, canal, razon, x):
     sumo = _pedir(s, 'PUT', '%s/channels/%s/thread-members/%s' % (API, hilo, x['quien']), razon)
     m = _pedir(s, 'POST', '%s/channels/%s/messages' % (API, hilo), None, x['msg'])
     if sumo is None or sumo.status_code not in (200, 204) or m is None or m.status_code not in (200, 201):
+        FALLOS.append(_por('sumar', sumo) if sumo is None or sumo.status_code not in (200, 204) else _por('mensaje', m))
         _pedir(s, 'DELETE', '%s/channels/%s' % (API, hilo), razon)
         return None
     return hilo
@@ -188,6 +205,9 @@ def correr(s, w, aplicar, forzar=False):
     print('   ✅ abiertos %d · no salieron %d (vuelven en la próxima) · borrados %d%s'
           % (len(hechos['abiertos']), len(hechos['fallidos']), len(hechos['borrados']),
              '' if c.get('ok') else ' · ⚠️ el objeto no tomó la confirmación'))
+    if FALLOS:
+        from collections import Counter
+        print('      🔍 por qué: %s' % ' · '.join('%s ×%d' % kv for kv in Counter(FALLOS).most_common()))
     return {'abiertos': len(hechos['abiertos']), 'fallidos': len(hechos['fallidos']), 'borrados': len(hechos['borrados'])}
 
 
