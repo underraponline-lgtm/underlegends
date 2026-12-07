@@ -31,14 +31,14 @@
      Se llama /links y no /linktree: «Linktree» es una marca registrada, y en la bio la gente no lee la palabra.
      OJO: Pages sirve este archivo en /links (y manda /links.html a /links): esa es la dirección que va en las bios.
      OJO: la ropa abre la Tienda en «Ropa UL» con `/freestyle-rap/tienda/ropa` (web/src/tienda3.jsx).
-     OJO: sólo las redes que se usan: TikTok, X, Twitch y Kick vuelven cuando publiquen (una red vacía resta). -->
+     Abajo, TODAS las redes (Dlx las quiere todas, aunque alguna tenga poca actividad). -->
 <style>
 @font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;
   src:url(/inicio/f/archivo-latin-wdth-normal.woff2) format("woff2-variations")}
 @font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;
   src:url(/inicio/f/archivo-latin-ext-wdth-normal.woff2) format("woff2-variations");
   unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C0}
-:root{--fondo:#030304;--tinta:#F6F6F6;--gris:#B8B8B3;--borde:#F6F6F6;--magenta:#E41373;--verde:#29B298;--hueco:8px;color-scheme:dark}
+:root{--fondo:#030304;--tinta:#F6F6F6;--gris:#B8B8B3;--borde:#F6F6F6;--magenta:#E41373;--magenta-fuerte:#D0106A;--verde:#29B298;--hueco:8px;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html{background:var(--fondo)}
 body{color:var(--tinta);font:500 16px/1.3 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
@@ -56,63 +56,71 @@ main{height:100vh;height:100dvh; /* taste-skill-ignore: 100vh es el respaldo de 
 h1{font-weight:900;font-stretch:118%;font-size:clamp(20px,3vh,26px);line-height:1;letter-spacing:-.01em}
 .cab p{color:var(--gris);font-size:15px;margin-top:4px}
 
-/* las fichas: un cuadro de batalla, el nombre abajo sobre un velo plano */
+/* las fichas: un cuadro de batalla, el nombre abajo sobre un velo plano (.58: con .52 una cara clara dejaba las líneas
+   chicas justas de contraste; Impeccable, 06/12) */
 .t{position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;min-height:0;
   border:2px solid var(--borde);border-radius:4px;padding:10px 11px;background:#111;isolation:isolate;
-  transition:transform .14s cubic-bezier(.2,.8,.2,1),border-color .14s}
-.t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.t::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(3,3,4,.52)}
-.t b{display:block;font-weight:900;font-stretch:104%;text-transform:uppercase;font-size:clamp(13.5px,1.95vh,16px);line-height:1.05;letter-spacing:-.005em}
-.t span{display:block;color:var(--tinta);opacity:.86;font-size:13px;line-height:1.25;margin-top:4px}
-.t:active{transform:scale(.985)}
-@media (hover:hover){.t:hover img{transform:scale(1.04)}.t:hover{border-color:var(--magenta)}}
+  transition:transform .16s cubic-bezier(.23,1,.32,1),border-color .16s ease}
+.t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s cubic-bezier(.23,1,.32,1)}
+.t::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(3,3,4,.58)}
+.t b{display:block;font-weight:900;font-stretch:104%;text-transform:uppercase;font-size:clamp(13.5px,1.95vh,16px);line-height:1.05;letter-spacing:-.005em;text-wrap:balance}
+.t span{display:block;color:var(--tinta);font-size:13px;line-height:1.25;margin-top:4px}
+.t:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.t:hover img{transform:scale(1.04)}.t:hover{border-color:var(--magenta)}}
 .t:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+/* el ícono de cada ficha, arriba a la izquierda: las fotos dan el clima, el ícono dice adónde lleva (Impeccable) */
+.t .gi{position:absolute;top:8px;left:8px;width:28px;height:28px;display:grid;place-items:center;background:#030304;border-radius:3px}
+.t .gi svg{width:17px;height:17px;fill:var(--tinta)}
+/* Eventos de hoy, con algo hoy o en vivo: el borde magenta (lo urgente manda; Impeccable) */
+.t.hay{border-color:var(--magenta)}
 
-/* la principal: el campo magenta con la foto a la derecha */
-.prim{border-color:#D0106A;background:#D0106A;padding:12px 14px;justify-content:center}
+/* la principal: el campo magenta (el fuerte: blanco encima da ~5:1; con #E41373, 4,2) con la foto a la derecha */
+.prim{border-color:var(--magenta-fuerte);background:var(--magenta-fuerte);padding:12px 14px;justify-content:center}
 .prim::before{display:none}
 .prim img{left:auto;width:40%;z-index:0}
 .prim .tx{position:relative;z-index:1;max-width:calc(60% - 12px)}
 .prim b{font-size:clamp(22px,3.4vh,30px);line-height:.96;font-stretch:100%}
-.prim span{opacity:1;font-size:14px;font-weight:600}
+.prim span{font-size:14px;font-weight:600}
 .prim .ic{width:26px;height:26px;fill:#fff;margin-bottom:6px;display:block}
-@media (hover:hover){.prim:hover{border-color:#fff}}
+.prim:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.prim:hover{border-color:#fff}}
 
 .g{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:var(--hueco);min-height:0}
 .vivo{display:inline-block;background:var(--magenta);color:#fff;font-weight:800;font-size:13px;padding:1px 6px;border-radius:2px;margin-right:5px;vertical-align:1px}
 
-/* la ropa: la gorra sobre el verde de la marca */
-.ropa{background:var(--verde);border-color:var(--verde)}
+/* la ropa: la gorra sobre negro con el borde verde. Antes era un bloque verde lleno y gritaba más que Eventos de hoy */
+.ropa{background:#030304;border-color:var(--verde)}
 .ropa::before{display:none}
 /* la gorra ocupa lo que deja el texto, en el flujo: no puede pisarlo nunca */
 .ropa img{position:static;flex:1 1 0;min-height:0;width:100%;object-fit:contain;object-position:right center;margin-bottom:4px;z-index:0}
-.ropa b,.ropa span{position:relative;z-index:1;color:#030304}
-.ropa span{opacity:1}
-@media (hover:hover){.ropa:hover{border-color:#fff}}
+.ropa b{position:relative;z-index:1;color:var(--verde)}
+.ropa span{position:relative;z-index:1}
+@media (hover:hover) and (pointer:fine){.ropa:hover{border-color:#fff}}
 
-.redes{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px}
-.redes nav{display:flex;gap:8px}
-.redes nav a{width:44px;height:44px;border:2px solid #3A3A3F;border-radius:4px;display:grid;place-items:center;transition:border-color .14s}
-@media (hover:hover){.redes nav a:hover{border-color:var(--tinta)}}
-.redes nav a:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
-.redes svg{width:22px;height:22px;fill:currentColor}
-.redes small{color:var(--gris);font-size:13px;padding-right:2px}
+.redes{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.redes a{height:44px;border:2px solid #3A3A3F;border-radius:4px;display:grid;place-items:center;transition:border-color .16s ease,transform .16s cubic-bezier(.23,1,.32,1)}
+.redes a:active{transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){.redes a:hover{border-color:var(--tinta)}}
+.redes a:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.redes svg{width:21px;height:21px;fill:currentColor}
 
-/* con poca altura (el navegador de Instagram en un celular chico): sólo los nombres */
-@media (max-height:620px){.t span{display:none}.prim span{display:block}.cab p{display:none}}
+/* con poca altura (el navegador de Instagram en un celular chico): sólo los nombres, MENOS lo vivo de Eventos de hoy
+   (antes se escondía justo eso, en el tamaño que más importa; Impeccable) */
+@media (max-height:620px){.t span:not(.dato){display:none}.prim span{display:block}.cab p{display:none}}
 @media (max-height:540px){.prim span{display:none}}
 
-/* la entrada: las fichas suben de a una, una vez */
+/* la entrada: las fichas aparecen de a una, una vez. Sin moverse de lugar (subir 18px empujaba 8px de scroll en 375x560)
+   y corta: 300 ms y 35 ms entre ficha y ficha, así la página no queda vacía (Impeccable y Emil, 06/12) */
 @media (prefers-reduced-motion:no-preference){
-  .cab,.t,.redes{animation:entra .5s cubic-bezier(.2,.8,.2,1) both}
-  .prim{animation-delay:.05s}.g .t:nth-child(1){animation-delay:.11s}.g .t:nth-child(2){animation-delay:.17s}
-  .g .t:nth-child(3){animation-delay:.23s}.g .t:nth-child(4){animation-delay:.29s}.g .t:nth-child(5){animation-delay:.35s}
-  .g .t:nth-child(6){animation-delay:.41s}.redes{animation-delay:.47s}
+  .cab,.t,.redes{animation:entra .3s cubic-bezier(.23,1,.32,1) both}
+  .prim{animation-delay:.03s}.g .t:nth-child(1){animation-delay:.065s}.g .t:nth-child(2){animation-delay:.1s}
+  .g .t:nth-child(3){animation-delay:.135s}.g .t:nth-child(4){animation-delay:.17s}.g .t:nth-child(5){animation-delay:.205s}
+  .g .t:nth-child(6){animation-delay:.24s}.redes{animation-delay:.275s}
   .prim img{animation:deriva 14s ease-in-out infinite alternate}
 }
-@keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes entra{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 @keyframes deriva{from{transform:scale(1.02)}to{transform:scale(1.1) translateX(-2%)}}
-@media (prefers-reduced-motion:reduce){.t,.t img{transition:none}}
+@media (prefers-reduced-motion:reduce){.t,.t img,.redes a{transition:none}}
 </style>
 </head>
 <body>
@@ -121,7 +129,7 @@ h1{font-weight:900;font-stretch:118%;font-size:clamp(20px,3vh,26px);line-height:
     <img src="ul-blanco.png" alt="" width="160" height="130">
     <div>
       <h1>UNDER LEGENDS</h1>
-      <p>Batallas de rap online en español</p>
+      <p>Batallas de rap en español</p>
     </div>
   </header>
 
@@ -130,45 +138,53 @@ h1{font-weight:900;font-stretch:118%;font-size:clamp(20px,3vh,26px);line-height:
     <div class="tx">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.2A16.6 16.6 0 0 0 15.5 4l-.5 1a15.4 15.4 0 0 0-6 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C1.8 9.1 1.1 12.9 1.4 16.6a16.7 16.7 0 0 0 5 2.5l1.1-1.7c-.6-.2-1.2-.5-1.7-.8l.4-.3a11.9 11.9 0 0 0 11.6 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8-3-11.4ZM8.5 14.4c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
       <b>Compite<br>en la Liga</b>
-      <span>Entra al Discord y anótate</span>
+      <span>Anótate en el próximo evento</span>
     </div>
   </a>
 
   <div class="g">
     <a class="t web" href="/freestyle-rap/eventos" id="t-eventos">
       <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/eventos.webp" alt="" width="720" height="378" style="object-position:72% 30%">
+      <i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2Zm12 8H5v9h14v-9Z"/></svg></i>
       <b>Eventos de hoy</b><span id="hoy">Todos los servidores, a tu hora</span>
     </a>
     <a class="t web" href="/freestyle-rap/videos">
       <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/videos.webp" alt="" width="720" height="378" style="object-position:62% 25%">
+      <i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8L7 4Z"/></svg></i>
       <b>Videos de las batallas</b><span>Las mejores rondas</span>
     </a>
     <a class="t web" href="/freestyle-rap/ranking">
       <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/ranking.webp" alt="" width="720" height="378" style="object-position:50% 25%">
+      <i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h4V10H3v10Zm7 0h4V4h-4v16Zm7 0h4v-7h-4v7Z"/></svg></i>
       <b>Rankings</b><span id="rk">Temporada, global y más</span>
     </a>
     <a class="t web" href="/freestyle-rap/tarjetas">
       <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/tarjeta.webp" alt="" width="720" height="378" style="object-position:30% 30%">
-      <b>Tu tarjeta</b><span>Tu carta, con tus números</span>
+      <i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm6 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-4 11h8v-1a3 3 0 0 0-3-3h-2a3 3 0 0 0-3 3v1Z"/></svg></i>
+      <b>Tu tarjeta</b><span>Con tus números reales</span>
     </a>
     <a class="t web" href="/freestyle-rap/plazas">
       <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/plazas.webp" alt="" width="720" height="378" style="object-position:68% 40%">
+      <i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></i>
       <b>Plazas cerca de ti</b><span>Freestyle en tu ciudad</span>
     </a>
     <a class="t web ropa" href="/freestyle-rap/tienda/ropa">
       <img src="ropa/gorra-ul.webp" alt="" width="846" height="900">
-      <b>Tienda de ropa</b><span>La ropa de UL</span>
+      <b>Tienda de ropa</b><span>Ropa UL y de sus socios</span>
     </a>
   </div>
 
-  <footer class="redes">
-    <nav aria-label="Redes">
+  <!-- las redes de Under Legends, todas (Dlx, 06/12/2026: «deberían estar abajo en vez de underlegends.pages.dev»). Salen de
+       las `redes` de DRA en datos/servidores.json: si cambia una, se cambia en los dos lados -->
+  <nav class="redes" aria-label="Redes de Under Legends">
       <a href="https://www.youtube.com/@underlegendsoficial" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg></a>
       <a href="https://www.instagram.com/underlegendsoficial_/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1ZM12 6.9a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2Zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6Zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg></a>
+      <a href="https://www.tiktok.com/@.underlegendsoficial" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.2v12.7a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.9a5.9 5.9 0 1 0 5 5.8V9.3a7.4 7.4 0 0 0 4.3 1.4V7.5a4.3 4.3 0 0 1-3.3-1.7Z"/></svg></a>
+      <a href="https://x.com/UnderLegendsRap" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <a href="https://www.twitch.tv/underlegendsoficial" rel="noopener" aria-label="Twitch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.3 2 3 5.3v13.4h4.6V21h2.6l2.4-2.3h3.7l5-4.9V2H4.3Zm15.4 11-2.9 2.8h-4.6l-2.4 2.3v-2.3H5.9V3.8h13.8V13Zm-2.8-5.7h-1.8v4.9h1.8V7.3Zm-4.9 0h-1.8v4.9H12V7.3Z"/></svg></a>
+      <a href="https://kick.com/underlegends" rel="noopener" aria-label="Kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v4h2V5h2V3h8v6h-2v2h-2v2h2v2h2v6h-8v-2h-2v-2H9v4H3V3Z"/></svg></a>
       <a href="https://discord.gg/5jUM3WXDXe" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.2A16.6 16.6 0 0 0 15.5 4l-.5 1a15.4 15.4 0 0 0-6 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C1.8 9.1 1.1 12.9 1.4 16.6a16.7 16.7 0 0 0 5 2.5l1.1-1.7c-.6-.2-1.2-.5-1.7-.8l.4-.3a11.9 11.9 0 0 0 11.6 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8-3-11.4ZM8.5 14.4c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></a>
-    </nav>
-    <small>underlegends.pages.dev</small>
-  </footer>
+  </nav>
 </main>
 <script>
 (function () {
@@ -190,13 +206,15 @@ h1{font-weight:900;font-stretch:118%;font-size:clamp(20px,3vh,26px);line-height:
       .sort(function (a, b) { return a.t - b.t; });
     var vivo = evs.filter(function (x) { return !x.e.sin_hora && x.t <= ahora; });
     var deHoy = evs.filter(function (x) { return new Date(x.t).toDateString() === hoy; });
-    var el = document.getElementById('hoy');
+    var el = document.getElementById('hoy'), ficha = document.getElementById('t-eventos');
     if (vivo.length) {
       el.textContent = vivo[0].e.nombre;
       var v = document.createElement('i'); v.className = 'vivo'; v.textContent = 'EN VIVO'; v.style.fontStyle = 'normal';
       el.insertBefore(v, el.firstChild);
+      el.classList.add('dato'); ficha.classList.add('hay');
     } else if (deHoy.length) {
       el.textContent = deHoy.length === 1 ? 'Hoy: ' + deHoy[0].e.nombre : deHoy.length + ' hoy · ' + deHoy[0].e.nombre;
+      el.classList.add('dato'); ficha.classList.add('hay');
     }
   }).catch(function () {});
 })();
