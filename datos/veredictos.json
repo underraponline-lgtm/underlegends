@@ -13330,7 +13330,7 @@
    "a": "COLESITO",
    "b": "BAU",
    "ganador": "COLESITO",
-   "votos": "2–0"
+   "votos": "1–0"
   },
   "1578899093177106513": {
    "id": "1578899093177106513",
@@ -13396,7 +13396,7 @@
    "a": "AGUS",
    "b": "COLESITO",
    "ganador": "AGUS",
-   "votos": "2–1"
+   "votos": "2–0"
   },
   "1578908723043111076": {
    "id": "1578908723043111076",
@@ -13752,179 +13752,6 @@
   }
  },
  "llaves": {
-  "1571671045784469505": {
-   "id": "1571671045784469505",
-   "sv": "[FFA] Freestyle For All 👾",
-   "g": "1468472442925092958",
-   "canal": "1487206164864438513",
-   "pub": 1794785977551,
-   "ed": 1794792645120,
-   "texto": "`[ OCTAVOS ]`\n⌞BLITZ⌝ 🆚 ⌞DXG⌝ 🆚 ⌞SURYA⌝ 🆚 ⌞TROT⌝ 🆚 ⌞MINIBOY⌝\n⌞THANIEL⌝ 🆚 ⌞RIZAS⌝ 🆚 ⌞GOCHO⌝\n⌞YINN⌝ 🆚 ⌞SIX⌝ 🆚 ⌞EZEE⌝ 🆚 ⌞LVEL⌝ 🆚 ⌞LIMITZ⌝\n⌞MAJIZTRAL⌝ 🆚 ⌞TENOR⌝ 🆚 ⌞MITO MANIAK⌝ 🆚 ⌞LORDVIRUZ⌝ 🆚 ⌞COLESITO BENJIXO⌝\n⌞MOLUSCO⌝ 🆚 ⌞AGUS⌝ 🆚 ⌞YINN⌝ 🆚 ⌞COLESITO⌝\n`[ CUARTOS ]`\n⌞BLITZ⌝ 🆚 ⌞GOCHO⌝\n⌞SIX⌝ 🆚 ⌞COLESITO LORD⌝ 🆚 ⌞YINN AGUS⌝\n⌞BENJIXO TENOR⌝ 🆚 ⌞PICHULA EZEE⌝\n⌞RIZAS⌝ 🆚 ⌞SURYA⌝\n`[ SEMIFINALES ]`\n⌞PICHULA+EZEE⌝ 🆚 ⌞RIZAS⌝\n⌞SIX PICHULA⌝ 🆚 ⌞EZEE GOCHO AGUS⌝\n⌞EZZE⌝ 🆚 ⌞PICHULA⌝\n`[ FINAL ]`\n⌞RIZAS⌝ 🆚 ⌞PICHULA⌝\n⌞RIZAS⌝ 🆚 ⌞EZEE⌝",
-   "batallas": [
-    [
-     "OCTAVOS",
-     [
-      "BLITZ",
-      "DXG",
-      "SURYA",
-      "TROT",
-      "MINIBOY"
-     ],
-     null,
-     "pasan 2, no hay un ganador",
-     [
-      "BLITZ",
-      "SURYA"
-     ]
-    ],
-    [
-     "OCTAVOS",
-     [
-      "THANIEL",
-      "RIZAS",
-      "GOCHO"
-     ],
-     null,
-     "pasan 2, no hay un ganador",
-     [
-      "RIZAS",
-      "GOCHO"
-     ]
-    ],
-    [
-     "OCTAVOS",
-     [
-      "YINN",
-      "SIX",
-      "EZEE",
-      "LVEL",
-      "LIMITZ"
-     ],
-     null,
-     "pasan 2, no hay un ganador",
-     [
-      "SIX",
-      "EZEE"
-     ]
-    ],
-    [
-     "OCTAVOS",
-     [
-      "MAJIZTRAL",
-      "TENOR",
-      "MITO MANIAK",
-      "LORDVIRUZ",
-      "COLESITO BENJIXO"
-     ],
-     null,
-     "no aparece nadie después",
-     []
-    ],
-    [
-     "OCTAVOS",
-     [
-      "MOLUSCO",
-      "AGUS",
-      "YINN",
-      "COLESITO"
-     ],
-     "AGUS",
-     "veredicto",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "BLITZ",
-      "GOCHO"
-     ],
-     "GOCHO",
-     "veredicto",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "SIX",
-      "COLESITO LORD",
-      "YINN AGUS"
-     ],
-     "SIX",
-     "veredicto",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "BENJIXO TENOR",
-      "PICHULA EZEE"
-     ],
-     "PICHULA EZEE",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "RIZAS",
-      "SURYA"
-     ],
-     "RIZAS",
-     "veredicto",
-     []
-    ],
-    [
-     "SEMIFINALES",
-     [
-      "PICHULA+EZEE",
-      "RIZAS"
-     ],
-     "RIZAS",
-     "veredicto",
-     []
-    ],
-    [
-     "SEMIFINALES",
-     [
-      "SIX PICHULA",
-      "EZEE GOCHO AGUS"
-     ],
-     null,
-     "no aparece nadie después",
-     []
-    ],
-    [
-     "SEMIFINALES",
-     [
-      "EZZE",
-      "PICHULA"
-     ],
-     "PICHULA",
-     "ronda siguiente",
-     []
-    ],
-    [
-     "FINAL",
-     [
-      "RIZAS",
-      "PICHULA"
-     ],
-     "RIZAS",
-     "veredicto",
-     []
-    ],
-    [
-     "FINAL",
-     [
-      "RIZAS",
-      "EZEE"
-     ],
-     "RIZAS",
-     "veredicto",
-     []
-    ]
-   ]
-  },
   "1571710052878909531": {
    "id": "1571710052878909531",
    "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
