@@ -1,15 +1,23 @@
 // 📍 PLAZAS CERCA DE TI, EN EL INICIO (06/12/2026, Dlx: «asegúrate que las plazas sean visibles tanto desde el inicio y que
-// tenga su ícono y todo eso, y tanto en PC y en celular»). Una franja debajo del panel con las tres plazas más cerca de ti,
-// su próxima fecha y la puerta a la página. Pide `/api/plazas` recién cuando la franja se acerca a la pantalla (el Inicio
-// es la página que más se abre, y el que no baja hasta acá no gasta el pedido) y usa la ubicación del botón de Plazas si
-// la diste (`lg:plazas-gps`), igual que la página. Sin plazas, no se dibuja (sin dato no hay pieza).
+// tenga su ícono y todo eso, y tanto en PC y en celular»). Pide `/api/plazas` recién cuando la sección se acerca a la
+// pantalla (el Inicio es la página que más se abre, y el que no baja hasta acá no gasta el pedido) y usa la ubicación del
+// botón de Plazas si la diste (`lg:plazas-gps`), igual que la página. Sin plazas, no se dibuja (sin dato no hay pieza).
+// 🟦 Y DESDE LA NOCHE DEL 06/12 ES SU PROPIA SECCIÓN, arriba de «Videos de la semana» y con su misma forma (Dlx: «que sea
+// como así, cuadrados, paneles como videos de la semana, en su sección arriba»): el título de sección de siempre y una
+// fila de fichas cuadradas con el logo de cada plaza, que se desliza en el celular. Antes era una franja dentro del panel.
 // Vive aparte de plazas.jsx a propósito: así el Inicio no baja la página entera de Plazas.
 import { useEffect, useRef, useState } from 'react';
 import { Bandera, Ico } from './piezas.jsx';
 import { DIAS, MESES, num } from './liga.js';
 import COL_PAIS from './colores_pais.json';
+import CSS from './css/plazas_inicio.css?inline';
+import { usarCss } from './css.js';
+
+usarCss('plazas_inicio', CSS);
 
 const R2 = 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/';
+//: cuántas fichas: en la compu entran las que caben en una fila; en el celular se desliza
+const CUANTAS = 12;
 const hoyET = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
 const masDia = (s) => { const [a, m, d] = s.split('-').map(Number); const t = new Date(Date.UTC(a, m - 1, d + 1)); return t.toISOString().slice(0, 10); };
 function cuando(f, hoy) {
@@ -46,32 +54,36 @@ export function PnPlazas() {
     return () => { vivo = false; if (io) io.disconnect(); };
   }, []);
   const hoy = hoyET();
-  const plazas = R ? R.plazas.slice(0, 3) : [];
+  const plazas = R ? R.plazas.slice(0, CUANTAS) : [];
   const radio = (R && R.radio) || 150;
   const cerca = R ? R.plazas.filter((p) => typeof p.km === 'number' && p.km <= radio).length : 0;
   const prox = {};
   for (const e of (R ? R.eventos : [])) if (e.fecha >= hoy && (!prox[e.ig] || e.fecha < prox[e.ig])) prox[e.ig] = e.fecha;
+  // ⚠️ SIN PLAZAS QUEDA UN CENTINELA DE 1 PX, no `null` ni `display:none`: el IntersectionObserver necesita algo con alto
+  // para enterarse de que la sección llegó a la pantalla, y sin el pedido nunca habría plazas
   return (
-    <section className={'pz-ini' + (plazas.length ? '' : ' vacio')} ref={ref} aria-labelledby={plazas.length ? 'pz-ini-t' : undefined}>
+    <section className={'pzr' + (plazas.length ? '' : ' vacio')} ref={ref} aria-labelledby={plazas.length ? 'pzr-t' : undefined}>
       {plazas.length ? (
         <>
-          <div className="pz-ini-cab">
-            <span className="pz-ini-ico" aria-hidden="true"><Ico n="plazas" t={22} /></span>
-            <h3 id="pz-ini-t">Plazas cerca de ti</h3>
-            <small>{cerca ? num(cerca) + (cerca === 1 ? ' plaza' : ' plazas') + ' a ' + radio + ' km de ti' : 'Las más cerca de ti'}</small>
-            <a className="pz-ini-ver" href="#/plazas">Ver el mapa</a>
+          <div className="sec-t">
+            <h2 id="pzr-t"><span className="pzr-ico" aria-hidden="true"><Ico n="plazas" t={20} /></span>Plazas cerca de ti</h2>
+            <a href="#/plazas">Ver el mapa</a>
           </div>
-          <ol className="pz-ini-l">{plazas.map((p) => {
+          <p className="pzr-sub">{cerca ? num(cerca) + (cerca === 1 ? ' plaza' : ' plazas') + ' a ' + radio + ' km de ti' : 'Las más cerca de ti'}</p>
+          <div className="pzr-rail">{plazas.map((p) => {
             const col = p.col || (COL_PAIS[p.cc] || [])[0] || '#4A4A52';
+            const f = prox[p.ig];
             return (
-              <li key={p.ig}><a href="#/plazas" style={{ '--pc': col }}>
-                {p.logo ? <img className="pz-ini-logo" src={R2 + p.logo} alt="" loading="lazy" decoding="async" /> : <span className="pz-ini-logo" aria-hidden="true" />}
-                <span className="pz-ini-tx"><b>{p.nombre}</b>
-                  <span><Bandera cc={p.cc} cls="pz-ini-flag" />{p.ciudad}{kmTx(p.km) ? ' · ' + kmTx(p.km) : ''}</span>
-                  {prox[p.ig] ? <em className={prox[p.ig] === hoy ? 'hoy' : ''}>{cuando(prox[p.ig], hoy)}</em> : <em className="sin">Sin fecha anunciada</em>}</span>
-              </a></li>
+              <a key={p.ig} className="pzr-r" href="#/plazas" style={{ '--pc': col }} aria-label={p.nombre + (p.ciudad ? ', ' + p.ciudad : '')}>
+                <span className="pzr-img">
+                  {p.logo ? <img alt="" loading="lazy" decoding="async" src={R2 + p.logo} /> : <span className="pzr-sin" aria-hidden="true"><Ico n="plazas" t={44} /></span>}
+                  {f ? <em className={'pzr-f' + (f === hoy ? ' hoy' : '')}>{cuando(f, hoy)}</em> : null}
+                </span>
+                <b>{p.nombre}</b>
+                <small><Bandera cc={p.cc} cls="pzr-flag" />{[p.ciudad, kmTx(p.km)].filter(Boolean).join(' · ')}</small>
+              </a>
             );
-          })}</ol>
+          })}</div>
         </>
       ) : null}
     </section>

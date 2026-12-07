@@ -12,8 +12,6 @@ import { useEffect, useState } from 'react';
 import { Ico } from './piezas.jsx';
 
 const CADA_MS = 60000;
-//: en la compu, cuántas se ven antes de «Ver todas»
-const VISIBLES = 6;
 
 function prev() {
   try { return !!localStorage.getItem('lg:prev-ahora'); } catch (e) { return false; }
@@ -71,7 +69,6 @@ export function linksDe(x, s) {
 
 export function AhoraMismo({ liga }) {
   const real = useAhora();
-  const [todas, setTodas] = useState(false);
   const ahora = Date.now();
   const d = prev() ? muestra(liga, ahora) : real;
   const svs = (liga && liga.svs) || {};
@@ -79,27 +76,37 @@ export function AhoraMismo({ liga }) {
   const ll = ((d && d.ll) || []).filter((x) => x && svs[x.sv] && Number(x.p) > 0);
   if (!ll.length) return null;
   const gente = ll.reduce((a, x) => a + Number(x.p || 0), 0);
+  // 🎧 UNA POR SERVIDOR (06/12/2026, Dlx: «que sólo aparezca uno de cada sv: si Cypherhood tiene 10 pero hay otros servidores
+  // que tienen a su gente ahí, Cypherhood tendrá 1»): la suya con más gente (y si empatan, la de más micros), y los servidores
+  // de la más llena a la menos. La cabecera sigue contando todas las llamadas: es lo que de verdad está pasando
+  const porSv = {};
+  for (const x of ll) {
+    const y = porSv[x.sv];
+    if (!y || Number(x.p) > Number(y.p) || (Number(x.p) === Number(y.p) && Number(x.m || 0) > Number(y.m || 0))) porSv[x.sv] = x;
+  }
+  const una = Object.values(porSv).sort((a, b) => Number(b.p) - Number(a.p) || Number(b.m || 0) - Number(a.m || 0));
   return (
     <section className="amv" aria-label="Llamadas abiertas ahora mismo">
       <div className="amv-cab">
         <h2 className="amv-t"><i className="vivo-late" aria-hidden="true" />AHORA MISMO EN LLAMADA</h2>
         <small className="amv-n">{gente} {gente === 1 ? 'persona' : 'personas'} en {ll.length === 1 ? '1 llamada' : ll.length + ' llamadas'}</small>
       </div>
-      {/* todas en la lista: en el celular se deslizan; en la compu las de más de `VISIBLES` esperan a «Ver las N» (CSS) */}
       {/* 🎧 UNA SOLA, GRANDE (02/12/2026, Dlx: «hoy se ve un bloque y el resto del espacio vacío… si hay una, que sea
           grande; con más, bien acomodadas»): con una, la fila entera con el nombre del servidor y los números en grande; con
           dos o tres, partes iguales del ancho; con más, la grilla de siempre (vivo.css, `.amv-l.uno` y `.amv-l.pocas`) */}
-      <ul className={'amv-l' + (ll.length === 1 ? ' uno' : ll.length <= 3 ? ' pocas n' + ll.length : '')}>
-        {ll.map((x, i) => {
+      {/* ↔️ UNA SOLA FILA (06/12/2026, Dlx: «que sea una sola línea, y si hay más, que se scrollee»): con más de tres, una
+          fila que se desliza de costado, también en la compu (con su barra, así el mouse la puede mover) */}
+      <ul className={'amv-l' + (una.length === 1 ? ' uno' : una.length <= 3 ? ' pocas n' + una.length : ' rail')}>
+        {una.map((x, i) => {
           const s = svs[x.sv];
           const { inv, canal } = linksDe(x, s);
           const sigla = s.sigla || x.sv;
           const href = inv || canal;
           return (
-            <li key={x.g + ':' + x.c} className={'amv-c' + (!todas && i >= VISIBLES ? ' amv-oculta' : '')} style={{ borderLeftColor: s.color || undefined, '--amv-c': s.color || undefined }}>
+            <li key={x.g + ':' + x.c} className="amv-c" style={{ borderLeftColor: s.color || undefined, '--amv-c': s.color || undefined }}>
               <img alt="" src={liga.logo(x.sv)} loading="lazy" />
               <span className="amv-tx">
-                {ll.length === 1 && s.nombre ? <em className="amv-sv">{s.nombre}</em> : null}
+                {una.length === 1 && s.nombre ? <em className="amv-sv">{s.nombre}</em> : null}
                 <b title={x.n}>{x.n}</b>
                 {/* cada dato con su «·» delante y sin cortarse: al bajar de renglón, el punto nunca queda colgando */}
                 <small><em>{sigla}</em><span className="amv-dt">· <Ico n="yo" t={13} /> {x.p} en la llamada</span>
@@ -114,8 +121,7 @@ export function AhoraMismo({ liga }) {
           );
         })}
       </ul>
-      {ll.length > VISIBLES ? <button type="button" className="amv-mas" onClick={() => setTodas(!todas)}>
-        {todas ? 'Ver menos' : 'Ver las ' + ll.length + ' llamadas'}</button> : null}
+
     </section>
   );
 }

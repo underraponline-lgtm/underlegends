@@ -192,6 +192,7 @@ const prevPro = () => { try { return localStorage.getItem('lg:prev-pro') === '1'
 const Reels = pag(() => import('./reels.jsx').then((m) => ({ default: m.Reels })));
 // y su fila en el Inicio, «Reels de la semana» (reels_fila.jsx): aparte, para que el Inicio no baje la página entera
 const ReelsFila = pag(() => import('./reels_fila.jsx').then((m) => ({ default: m.ReelsFila })));
+const PlazasFila = pag(() => import('./plazas_inicio.jsx').then((m) => ({ default: m.PnPlazas })));
 // 🖼️ y la miniatura de un link corto, para la foto de bot/og_links.py (og_link.jsx): sin nada alrededor, como la del marco
 const OgLink = pag(() => import('./og_link.jsx').then((m) => ({ default: m.OgLink })));
 const Pase = pag(() => import('./pase.jsx').then((m) => ({ default: m.Pase })));
@@ -1153,6 +1154,8 @@ const lugar = sv ? 'sv/' + sv : pagina === 'crew' || pagina === 'pais' || (pagin
         <Aislada reinicio={reinicio} n="Lobby"><Lobby liga={liga} dc={yo.dc} enc={enc} /></Aislada>
         <Aislada reinicio={reinicio} n="Instalar"><Instalar /></Aislada>
         {/* 🎬 Reels de la semana (24/11/2026): una fila más, sin sacar nada (reels_fila.jsx) */}
+        {/* 📍 Plazas cerca de ti (06/12/2026, Dlx: «en su sección, arriba» de Videos de la semana y con su forma): plazas_inicio.jsx */}
+        <Aislada reinicio={reinicio} n="PlazasFila"><Suspense fallback={null}><PlazasFila /></Suspense></Aislada>
         <Aislada reinicio={reinicio} n="ReelsFila"><Suspense fallback={null}><ReelsFila /></Suspense></Aislada>
         {/* 🎮 con el lobby, cada dato una vez (Dlx, 13/10/2026, «3. A» y «4. A»): tu próximo evento va en el botón y la
             semana en la puerta de Eventos, y Se busca es el destacado amarillo; el tablero entero sigue en el Ranking.
