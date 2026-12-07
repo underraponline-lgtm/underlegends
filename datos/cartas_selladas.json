@@ -146,7 +146,7 @@
    "temporada": "63e7defb7de5:fc80e10c1b4e"
   },
   "Arthur.exe": {
-   "servidor": "d491ebc9c6ea:d5821bf6a6ae:980594"
+   "servidor": "d491ebc9c6ea:d5821bf6a6ae:9b3a50"
   },
   "Ashen": {
    "servidor": "4af907e5d349:d5821bf6a6ae:055f77"
@@ -533,7 +533,7 @@
    "competitivo": "eddf9180af71:a8cac9f8e10a",
    "pais": "086f35c88560:0692d60fefa4",
    "servidor": "d71bebefde01:d5821bf6a6ae:2c83f2",
-   "temporada": "75c72aba1a6a:fc80e10c1b4e"
+   "temporada": "c41f19b17608:fc80e10c1b4e"
   },
   "EricRJ": {},
   "Erik": {
@@ -1270,7 +1270,7 @@
    "competitivo": "03aa7fd46fa7:a8cac9f8e10a",
    "pais": "b0a3e81be30c:0692d60fefa4",
    "servidor": "9cbcaaa45e44:d5821bf6a6ae:26f01b",
-   "temporada": "96c2f0a9af72:fc80e10c1b4e"
+   "temporada": "fb54d9e8840f:fc80e10c1b4e"
   },
   "Minipekka505": {
    "servidor": "c3e39b4d3573:d5821bf6a6ae:4ae11a"
@@ -1500,7 +1500,7 @@
    "competitivo": "71825b80ee9e:a8cac9f8e10a",
    "pais": "2122a6989675:0692d60fefa4",
    "servidor": "9a6213718325:d5821bf6a6ae:27842c",
-   "temporada": "e60425bd7e6d:fc80e10c1b4e"
+   "temporada": "70762fbd2251:fc80e10c1b4e"
   },
   "Paria": {},
   "Partim": {
@@ -1517,7 +1517,7 @@
    "competitivo": "30e6cfe8dae4:a8cac9f8e10a",
    "pais": "a3132a59b7b1:0692d60fefa4",
    "servidor": "8a410d58cc6d:d5821bf6a6ae:839be8",
-   "temporada": "38cab677202b:fc80e10c1b4e"
+   "temporada": "f6d28e6b502a:fc80e10c1b4e"
   },
   "Pipe": {
    "competitivo": "2157a13d02d1:a8cac9f8e10a",
@@ -1824,7 +1824,7 @@
    "competitivo": "628ef63a5cf0:a8cac9f8e10a",
    "pais": "ccb5e9445193:0692d60fefa4",
    "servidor": "68c3690fd577:d5821bf6a6ae:c2a441",
-   "temporada": "2d9bd6f89280:fc80e10c1b4e"
+   "temporada": "88e7218f7e75:fc80e10c1b4e"
   },
   "Steven": {},
   "Sunazz57": {
@@ -1991,7 +1991,7 @@
    "competitivo": "8b98c3f020c9:a8cac9f8e10a",
    "pais": "dc43ce21eabb:0692d60fefa4",
    "servidor": "83319aebdae8:d5821bf6a6ae:9b22bf",
-   "temporada": "86dbde2ae70b:fc80e10c1b4e"
+   "temporada": "304d8c6c7580:fc80e10c1b4e"
   },
   "Vize": {
    "servidor": "f878da4ea385:d5821bf6a6ae:5fd551"
@@ -2314,5 +2314,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-07T04:07:50+00:00"
+ "cuando": "2026-12-07T05:14:05+00:00"
 }
