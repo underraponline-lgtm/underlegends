@@ -1,6 +1,6 @@
 {
  "_leeme": "Las ligas de los servidores: cada batalla y su resultado, y la tabla que sale de eso. Lo arma bot/ligas.py en cada corrida; las reglas viven ahí. Sin los mensajes: el repo es público. `batallas`: [id del mensaje, instante, jornada, a, b, ganador (vacío: pendiente), directa|replica, extras]. Las batallas con resultado cuentan como duelos (Ranking Duelos y Win%; el Score no). `flyer`: el último afiche de su canal de anuncios, re-alojado en R2 (`url`); `prox`: la próxima fecha que anunció (`d` el día, `t` el instante si lo dijo). Desde el 17/10/2026: `ptb` {id de la batalla: [PTB de a, de b]}, `flyers` (la galería, en R2), `staff` [[discord_id, nombre, mensajes en anuncios, en veredictos, último]] y `nov` (lo nuevo de las últimas horas, para «Seguir la liga»). Desde el 11/11/2026: `temps` [{t, c, n, msg, p, ult, desde}] (cada campeón que anunció su servidor: cierra esa temporada), `tn` (el número de la temporada que juega, si lo dice), `cerrada` {t} (sus canales ya no están) y, arriba, `nuevas` (las ligas que el bot encontró solo: `fam` vacío hasta que un lector entienda sus veredictos). Desde el 20/11/2026, `alarmas` {liga: {que, desde, n, c}}: la liga que no cierra sus batallas (`cero`) o cierra mucho menos que las de su lector (`bajo`), ya avisada a Logs.",
- "t": "2026-12-07T03:33:06Z",
+ "t": "2026-12-07T04:01:57Z",
  "ligas": {
   "fmh-albiceleste": {
    "n": "FMH Albiceleste",
@@ -12276,15 +12276,23 @@
     ]
    ],
    "flyer": {
-    "id": "1578529193787134022",
-    "t": "2026-12-04T21:51:27Z",
-    "tit": "CAMPEÓN DE BDM SUDAMÉRICA 🌐",
-    "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/lkr-fms-argentina/1578529193787134022.webp",
-    "w": 1127,
-    "h": 1396
+    "id": "1579344917090799636",
+    "t": "2026-12-07T03:52:51Z",
+    "tit": "ASI QUEDA LA TABLA TRAS LA JORNADA 1 EN BUENOS AIRES",
+    "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/lkr-fms-argentina/1579344917090799636.webp",
+    "w": 1133,
+    "h": 1388
    },
    "ptb": {},
    "flyers": [
+    {
+     "id": "1579344917090799636",
+     "t": "2026-12-07T03:52:51Z",
+     "tit": "ASI QUEDA LA TABLA TRAS LA JORNADA 1 EN BUENOS AIRES",
+     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/lkr-fms-argentina/1579344917090799636.webp",
+     "w": 1133,
+     "h": 1388
+    },
     {
      "id": "1578529193787134022",
      "t": "2026-12-04T21:51:27Z",
@@ -12380,24 +12388,15 @@
      "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/lkr-fms-argentina/1577538377660637337.webp",
      "w": 1121,
      "h": 1403
-    },
-    {
-     "id": "1577538240414490695",
-     "msg": "1577538240414490695",
-     "t": "2026-12-02T04:13:45Z",
-     "tit": "TERCERA BATALLA DE LA NOCHE",
-     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/lkr-fms-argentina/1577538240414490695.webp",
-     "w": 1122,
-     "h": 1402
     }
    ],
    "staff": [
     [
      "1577016388894064833",
      "Nobucito",
-     29,
+     30,
      21,
-     "2026-12-07T03:17:03Z"
+     "2026-12-07T03:52:51Z"
     ],
     [
      "1548906948307451906",
