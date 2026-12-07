@@ -125,8 +125,8 @@
    "temporada": "14369d8738b3:fc80e10c1b4e"
   },
   "Andy": {
-   "competitivo": "e668bca65b5f:a8cac9f8e10a",
-   "pais": "ab4ac4b86bff:0692d60fefa4",
+   "competitivo": "8e54392eb788:a8cac9f8e10a",
+   "pais": "b4e0b8a46c0a:0692d60fefa4",
    "servidor": "ab821f35f1ea:d5821bf6a6ae:c5bce7",
    "temporada": "0355b12a84b6:fc80e10c1b4e"
   },
@@ -214,7 +214,7 @@
    "competitivo": "41148b88e496:a8cac9f8e10a",
    "pais": "f72e7bf978c2:0692d60fefa4",
    "servidor": "161f3906113b:d5821bf6a6ae:132451",
-   "temporada": "dac816d9a010:fc80e10c1b4e"
+   "temporada": "41a6c4bbb09f:fc80e10c1b4e"
   },
   "Blue": {
    "competitivo": "442aa287c382:a8cac9f8e10a",
@@ -252,8 +252,8 @@
    "servidor": "4382521fe42d:d5821bf6a6ae:e4fbfa"
   },
   "Calíz": {
-   "competitivo": "0b75e6354a3c:a8cac9f8e10a",
-   "pais": "e3ce00c00a84:0692d60fefa4",
+   "competitivo": "aa1d1068341f:a8cac9f8e10a",
+   "pais": "24d5684ebf79:0692d60fefa4",
    "servidor": "f2f250c45f98:d5821bf6a6ae:26f01b",
    "temporada": "76facba66617:fc80e10c1b4e"
   },
@@ -580,10 +580,10 @@
    "temporada": "cc89651c505b:fc80e10c1b4e"
   },
   "Fin": {
-   "competitivo": "aa36e77ce3ca:a8cac9f8e10a",
-   "pais": "1e7db3eb7a46:0692d60fefa4",
+   "competitivo": "fb65bfe5d0d2:a8cac9f8e10a",
+   "pais": "3ca9006a24c1:0692d60fefa4",
    "servidor": "5edf2ed825a2:d5821bf6a6ae:82e2eb",
-   "temporada": "9dc18fa36bcd:fc80e10c1b4e"
+   "temporada": "fef81ce671a9:fc80e10c1b4e"
   },
   "Fisics": {},
   "Flama": {},
@@ -1148,7 +1148,7 @@
   },
   "Luzzano": {},
   "Lvel": {
-   "competitivo": "3fb0e8de743d:a8cac9f8e10a",
+   "competitivo": "4a516ea27ba9:a8cac9f8e10a",
    "servidor": "93112a01897a:d5821bf6a6ae:5f6472",
    "temporada": "c52708783a03:fc80e10c1b4e"
   },
@@ -1824,7 +1824,7 @@
    "competitivo": "628ef63a5cf0:a8cac9f8e10a",
    "pais": "ccb5e9445193:0692d60fefa4",
    "servidor": "68c3690fd577:d5821bf6a6ae:c2a441",
-   "temporada": "f80119b6f4fc:fc80e10c1b4e"
+   "temporada": "79e30df756a1:fc80e10c1b4e"
   },
   "Steven": {},
   "Sunazz57": {
@@ -2314,5 +2314,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-07T05:47:18+00:00"
+ "cuando": "2026-12-07T06:10:25+00:00"
 }
