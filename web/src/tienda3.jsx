@@ -1199,6 +1199,30 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
     window.addEventListener('lg:dir', mirar);
     return () => { window.removeEventListener('hashchange', mirar); window.removeEventListener('lg:dir', mirar); };
   }, [S.cat]); // eslint-disable-line react-hooks/exhaustive-deps
+  // 👕 `#/tienda/ropa` (06/12/2026, Dlx, para la página de links: «tienda de ropa y mándala al merchandising»): la Tienda
+  // bajada hasta «Ropa UL». La sección llega con el resto del catálogo, así que se la busca unas veces antes de rendirse.
+  // La dirección vuelve a `#/tienda`, como la del AKA
+  useEffect(() => {
+    let vueltas = [];
+    const mirar = () => {
+      const r = window.rutaLG ? '#/' + window.rutaLG() : window.location.hash || '';
+      if (!/^#\/tienda\/ropa\b/i.test(r)) return;
+      try { window.history.replaceState(window.history.state, '', window.urlLG ? window.urlLG('#/tienda') : '#/tienda'); } catch (e) { /* queda la dirección */ }
+      const ir = () => {
+        const h = document.getElementById('inicio-nuevo');
+        const el = h && h.shadowRoot && h.shadowRoot.getElementById('tz-x-ropa');
+        if (!el || !el.firstChild) return false;
+        el.scrollIntoView({ behavior: 'auto', block: 'start' });
+        return true;
+      };
+      vueltas.forEach(clearTimeout);
+      vueltas = [150, 600, 1500, 3000].map((ms) => setTimeout(() => { if (ir()) { vueltas.forEach(clearTimeout); } }, ms));
+    };
+    mirar();
+    window.addEventListener('hashchange', mirar);
+    window.addEventListener('lg:dir', mirar);
+    return () => { vueltas.forEach(clearTimeout); window.removeEventListener('hashchange', mirar); window.removeEventListener('lg:dir', mirar); };
+  }, []);
   useEffect(() => {
     const f = (e) => { if (e.key === 'Escape' && E.abierta) { Object.assign(E, { abierta: null, paso: null, ponerAl: false }); pinta(); } };
     window.addEventListener('keydown', f);

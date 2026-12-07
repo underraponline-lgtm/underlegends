@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030304">
+<title>Under Legends · Links</title>
+<meta name="description" content="Under Legends: la Liga Global de Freestyle. Batallas de rap online en español todas las semanas en Discord, el ranking, los videos de las batallas, tu tarjeta y las plazas cerca de ti.">
+<meta property="og:title" content="Under Legends · Liga Global de Freestyle">
+<meta property="og:description" content="Batallas de rap online en español todas las semanas: compite, mira las batallas y sigue el ranking.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Under Legends">
+<meta property="og:url" content="https://underlegends.pages.dev/links">
+<meta property="og:image" content="https://underlegends.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://underlegends.pages.dev/links">
+<link rel="icon" href="ul.png">
+<link rel="preconnect" href="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev">
+<!-- LOS LINKS DE LA BIO (06/12/2026). Dlx: «¿y si creamos un linktree personalizado desde nuestra página?», y a la
+     primera versión: «compite en la liga, eventos hoy, videos de las batallas, rankings, tu tarjeta… suma tu servidor es
+     innecesario… plazas cerca de ti también… y tienda de ropa, mándala al merchandising… tiene que verse bien SIN USAR
+     EL SCROLL… y usa las herramientas de diseño».
+       · ENTRA EN UNA PANTALLA: la página mide `100dvh` y las filas se reparten lo que haya (de 375×560 a 430×932, que
+         con las barras del navegador de Instagram es lo que queda). Con poca altura se esconden las líneas chicas
+       · CADA BOTÓN ES UN CUADRO DE UNA BATALLA: los mismos fondos de cine de las miniaturas de cada página
+         (`herramientas/fondos_og.py`), en blanco y negro, achicados a 720 px en R2 (`og/links/`). Caras de gente
+         real: van en R2, NUNCA al repo
+       · LO VIVO: «Eventos de hoy» dice qué hay hoy (o qué está en vivo) con `/api/lobby`; sin datos dice lo de siempre
+       · MEDIDO: la bio lleva `/links?de=instagram` (o youtube…) y cada botón a la web repite ese `?de=`, así el
+         Dashboard («De qué link llegaron») dice de qué red vino la gente. Sin `?de=` cuenta como «links»
+     Se llama /links y no /linktree: «Linktree» es una marca registrada, y en la bio la gente no lee la palabra.
+     OJO: Pages sirve este archivo en /links (y manda /links.html a /links): esa es la dirección que va en las bios.
+     OJO: la ropa abre la Tienda en «Ropa UL» con `/freestyle-rap/tienda/ropa` (web/src/tienda3.jsx).
+     OJO: sólo las redes que se usan: TikTok, X, Twitch y Kick vuelven cuando publiquen (una red vacía resta). -->
+<style>
+@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;
+  src:url(/inicio/f/archivo-latin-wdth-normal.woff2) format("woff2-variations")}
+@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;
+  src:url(/inicio/f/archivo-latin-ext-wdth-normal.woff2) format("woff2-variations");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C0}
+:root{--fondo:#030304;--tinta:#F6F6F6;--gris:#B8B8B3;--borde:#F6F6F6;--magenta:#E41373;--verde:#29B298;--hueco:8px;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:var(--fondo)}
+body{color:var(--tinta);font:500 16px/1.3 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  background:var(--fondo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M-8 8L8-8M0 32L32 0M24 40L40 24' stroke='%23fff' stroke-opacity='.035' stroke-width='1.2'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+main{height:100vh;height:100dvh; /* taste-skill-ignore: 100vh es el respaldo de los navegadores sin dvh */
+  max-width:480px;margin:0 auto;display:grid;gap:var(--hueco);
+  grid-template-rows:auto minmax(84px,1.15fr) minmax(0,3fr) auto;
+  padding:max(12px,env(safe-area-inset-top)) 16px max(10px,env(safe-area-inset-bottom))}
+@media (min-width:700px) and (min-height:700px){main{height:min(100dvh,880px);padding-top:28px;padding-bottom:24px}}
+
+/* la cabecera: la marca, en una línea */
+.cab{display:flex;align-items:center;gap:12px;padding:2px 2px 4px}
+.cab img{width:44px;height:auto;flex:none}
+h1{font-weight:900;font-stretch:118%;font-size:clamp(20px,3vh,26px);line-height:1;letter-spacing:-.01em}
+.cab p{color:var(--gris);font-size:15px;margin-top:4px}
+
+/* las fichas: un cuadro de batalla, el nombre abajo sobre un velo plano */
+.t{position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;min-height:0;
+  border:2px solid var(--borde);border-radius:4px;padding:10px 11px;background:#111;isolation:isolate;
+  transition:transform .14s cubic-bezier(.2,.8,.2,1),border-color .14s}
+.t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.t::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(3,3,4,.52)}
+.t b{display:block;font-weight:900;font-stretch:104%;text-transform:uppercase;font-size:clamp(13.5px,1.95vh,16px);line-height:1.05;letter-spacing:-.005em}
+.t span{display:block;color:var(--tinta);opacity:.86;font-size:13px;line-height:1.25;margin-top:4px}
+.t:active{transform:scale(.985)}
+@media (hover:hover){.t:hover img{transform:scale(1.04)}.t:hover{border-color:var(--magenta)}}
+.t:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+
+/* la principal: el campo magenta con la foto a la derecha */
+.prim{border-color:#D0106A;background:#D0106A;padding:12px 14px;justify-content:center}
+.prim::before{display:none}
+.prim img{left:auto;width:40%;z-index:0}
+.prim .tx{position:relative;z-index:1;max-width:calc(60% - 12px)}
+.prim b{font-size:clamp(22px,3.4vh,30px);line-height:.96;font-stretch:100%}
+.prim span{opacity:1;font-size:14px;font-weight:600}
+.prim .ic{width:26px;height:26px;fill:#fff;margin-bottom:6px;display:block}
+@media (hover:hover){.prim:hover{border-color:#fff}}
+
+.g{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:var(--hueco);min-height:0}
+.vivo{display:inline-block;background:var(--magenta);color:#fff;font-weight:800;font-size:13px;padding:1px 6px;border-radius:2px;margin-right:5px;vertical-align:1px}
+
+/* la ropa: la gorra sobre el verde de la marca */
+.ropa{background:var(--verde);border-color:var(--verde)}
+.ropa::before{display:none}
+/* la gorra ocupa lo que deja el texto, en el flujo: no puede pisarlo nunca */
+.ropa img{position:static;flex:1 1 0;min-height:0;width:100%;object-fit:contain;object-position:right center;margin-bottom:4px;z-index:0}
+.ropa b,.ropa span{position:relative;z-index:1;color:#030304}
+.ropa span{opacity:1}
+@media (hover:hover){.ropa:hover{border-color:#fff}}
+
+.redes{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px}
+.redes nav{display:flex;gap:8px}
+.redes nav a{width:44px;height:44px;border:2px solid #3A3A3F;border-radius:4px;display:grid;place-items:center;transition:border-color .14s}
+@media (hover:hover){.redes nav a:hover{border-color:var(--tinta)}}
+.redes nav a:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.redes svg{width:22px;height:22px;fill:currentColor}
+.redes small{color:var(--gris);font-size:13px;padding-right:2px}
+
+/* con poca altura (el navegador de Instagram en un celular chico): sólo los nombres */
+@media (max-height:620px){.t span{display:none}.prim span{display:block}.cab p{display:none}}
+@media (max-height:540px){.prim span{display:none}}
+
+/* la entrada: las fichas suben de a una, una vez */
+@media (prefers-reduced-motion:no-preference){
+  .cab,.t,.redes{animation:entra .5s cubic-bezier(.2,.8,.2,1) both}
+  .prim{animation-delay:.05s}.g .t:nth-child(1){animation-delay:.11s}.g .t:nth-child(2){animation-delay:.17s}
+  .g .t:nth-child(3){animation-delay:.23s}.g .t:nth-child(4){animation-delay:.29s}.g .t:nth-child(5){animation-delay:.35s}
+  .g .t:nth-child(6){animation-delay:.41s}.redes{animation-delay:.47s}
+  .prim img{animation:deriva 14s ease-in-out infinite alternate}
+}
+@keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes deriva{from{transform:scale(1.02)}to{transform:scale(1.1) translateX(-2%)}}
+@media (prefers-reduced-motion:reduce){.t,.t img{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <header class="cab">
+    <img src="ul-blanco.png" alt="" width="160" height="130">
+    <div>
+      <h1>UNDER LEGENDS</h1>
+      <p>Batallas de rap online en español</p>
+    </div>
+  </header>
+
+  <a class="t prim" href="https://discord.gg/5jUM3WXDXe" rel="noopener">
+    <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/compite.webp" alt="" width="720" height="378" style="object-position:70% 30%">
+    <div class="tx">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.2A16.6 16.6 0 0 0 15.5 4l-.5 1a15.4 15.4 0 0 0-6 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C1.8 9.1 1.1 12.9 1.4 16.6a16.7 16.7 0 0 0 5 2.5l1.1-1.7c-.6-.2-1.2-.5-1.7-.8l.4-.3a11.9 11.9 0 0 0 11.6 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8-3-11.4ZM8.5 14.4c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
+      <b>Compite<br>en la Liga</b>
+      <span>Entra al Discord y anótate</span>
+    </div>
+  </a>
+
+  <div class="g">
+    <a class="t web" href="/freestyle-rap/eventos" id="t-eventos">
+      <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/eventos.webp" alt="" width="720" height="378" style="object-position:72% 30%">
+      <b>Eventos de hoy</b><span id="hoy">Todos los servidores, a tu hora</span>
+    </a>
+    <a class="t web" href="/freestyle-rap/videos">
+      <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/videos.webp" alt="" width="720" height="378" style="object-position:62% 25%">
+      <b>Videos de las batallas</b><span>Las mejores rondas</span>
+    </a>
+    <a class="t web" href="/freestyle-rap/ranking">
+      <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/ranking.webp" alt="" width="720" height="378" style="object-position:50% 25%">
+      <b>Rankings</b><span id="rk">Temporada, global y más</span>
+    </a>
+    <a class="t web" href="/freestyle-rap/tarjetas">
+      <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/tarjeta.webp" alt="" width="720" height="378" style="object-position:30% 30%">
+      <b>Tu tarjeta</b><span>Tu carta, con tus números</span>
+    </a>
+    <a class="t web" href="/freestyle-rap/plazas">
+      <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/plazas.webp" alt="" width="720" height="378" style="object-position:68% 40%">
+      <b>Plazas cerca de ti</b><span>Freestyle en tu ciudad</span>
+    </a>
+    <a class="t web ropa" href="/freestyle-rap/tienda/ropa">
+      <img src="ropa/gorra-ul.webp" alt="" width="846" height="900">
+      <b>Tienda de ropa</b><span>La ropa de UL</span>
+    </a>
+  </div>
+
+  <footer class="redes">
+    <nav aria-label="Redes">
+      <a href="https://www.youtube.com/@underlegendsoficial" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg></a>
+      <a href="https://www.instagram.com/underlegendsoficial_/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1ZM12 6.9a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2Zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6Zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg></a>
+      <a href="https://discord.gg/5jUM3WXDXe" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.2A16.6 16.6 0 0 0 15.5 4l-.5 1a15.4 15.4 0 0 0-6 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C1.8 9.1 1.1 12.9 1.4 16.6a16.7 16.7 0 0 0 5 2.5l1.1-1.7c-.6-.2-1.2-.5-1.7-.8l.4-.3a11.9 11.9 0 0 0 11.6 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8-3-11.4ZM8.5 14.4c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></a>
+    </nav>
+    <small>underlegends.pages.dev</small>
+  </footer>
+</main>
+<script>
+(function () {
+  // 📏 de qué red vino: ?de=instagram (o utm_source). Mismo formato que canalDe() de web/src/App.jsx y CANAL de avisos.js
+  var q = new URLSearchParams(location.search);
+  var de = (q.get('de') || q.get('utm_source') || '').toLowerCase();
+  if (!/^[a-z0-9][a-z0-9-]{1,29}$/.test(de)) de = 'links';
+  document.querySelectorAll('a.web').forEach(function (a) { a.href = a.getAttribute('href') + '?de=' + de; });
+
+  // 🗓️ lo de hoy, del mismo /api/lobby que la página. Sin datos, la ficha dice lo de siempre
+  fetch('/api/lobby', { headers: { accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (L) {
+    if (!L) return;
+    if (L.gente) document.getElementById('rk').textContent = Number(L.gente).toLocaleString('es') + ' en el ranking';
+    var ahora = Date.now(), vivoMs = (Number(L.vivo_min) || 90) * 60000, hoy = new Date().toDateString();
+    // sin hora (`sin_hora`), `cuando` es cuándo se anunció: sigue en pie el resto del día. Ni los que un servidor
+    // nombró «RED BULL…»: en una página de la marca se leen como oficiales (la regla de los shorts desde la 8.91)
+    var evs = (L.proximos || []).map(function (e) { return { e: e, t: Date.parse(e.cuando + (/[zZ]|[+-]\d\d:?\d\d$/.test(e.cuando) ? '' : 'Z')) }; })
+      .filter(function (x) { return x.e && x.e.nombre && !/red\s*bull/i.test(x.e.nombre) && !isNaN(x.t) && x.t + (x.e.sin_hora ? 20 * 3600000 : vivoMs) > ahora; })
+      .sort(function (a, b) { return a.t - b.t; });
+    var vivo = evs.filter(function (x) { return !x.e.sin_hora && x.t <= ahora; });
+    var deHoy = evs.filter(function (x) { return new Date(x.t).toDateString() === hoy; });
+    var el = document.getElementById('hoy');
+    if (vivo.length) {
+      el.textContent = vivo[0].e.nombre;
+      var v = document.createElement('i'); v.className = 'vivo'; v.textContent = 'EN VIVO'; v.style.fontStyle = 'normal';
+      el.insertBefore(v, el.firstChild);
+    } else if (deHoy.length) {
+      el.textContent = deHoy.length === 1 ? 'Hoy: ' + deHoy[0].e.nombre : deHoy.length + ' hoy · ' + deHoy[0].e.nombre;
+    }
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
