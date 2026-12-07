@@ -474,5 +474,9 @@
   "Sanito": 5000,
   "Neo": 3000,
   "Oasis": 3000
+ },
+ "rachas": {
+  "activas": [],
+  "cobradas": []
  }
 }
