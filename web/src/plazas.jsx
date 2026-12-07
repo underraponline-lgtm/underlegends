@@ -42,6 +42,11 @@ const AM = MAPA.cuadros.am, ES = MAPA.cuadros.es;
 const W = AM.proy.w, H = AM.proy.h;
 // el recuadro de España, sobre el Atlántico (al este de Nueva Escocia): dónde y a qué escala va dentro del de América
 const ES_X = 712, ES_Y = 16, ES_S = 0.9;
+/** 🏳️ el punto central de cada país (su polo, `l` de herramientas/plazas_mapa_extra.py), en el cuadro de América: ahí va
+ * su burbuja con el mapa lejos. En la mediana de sus plazas, Argentina y Uruguay (Buenos Aires y Montevideo) se pisaban */
+const POLO = {};
+for (const p of AM.paises) if (p.cc && p.l) POLO[p.cc] = [p.l[0], p.l[1]];
+for (const p of ES.paises) if (p.cc && p.l) POLO[p.cc] = [ES_X + p.l[0] * ES_S, ES_Y + p.l[1] * ES_S];
 const TIPO = { plaza: 'Plaza', liga: 'Liga', colectivo: 'Colectivo', torneo: 'Torneo', productora: 'Productora', pro: 'Pro' };
 const PREMIUM = '#/pase/premium';
 const R2 = 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/';
@@ -162,7 +167,9 @@ function proximoDia(dia, hoy) {
 }
 const plural = (n, uno, varios) => num(n) + ' ' + (n === 1 ? uno : varios);
 const seguidores = (n) => (n >= 10000 ? Math.round(n / 1000) + ' mil' : num(n));
-const nomPais = (cc) => PAIS[cc] || String(cc || '').toUpperCase();
+const OTROS_PAISES = { br: 'Brasil', ca: 'Canadá', fr: 'Francia', pt: 'Portugal', ma: 'Marruecos', dz: 'Argelia', gy: 'Guyana',
+  sr: 'Surinam', bz: 'Belice', jm: 'Jamaica', ht: 'Haití', tt: 'Trinidad y Tobago', bs: 'Bahamas', ad: 'Andorra', cu: 'Cuba', ni: 'Nicaragua' };
+const nomPais = (cc) => PAIS[cc] || OTROS_PAISES[cc] || String(cc || '').toUpperCase();
 const fijaTx = (f) => ['Todos los ' + (/[ao]$/.test(f.dia) ? f.dia + 's' : f.dia), f.hora].filter(Boolean).join(' · ');
 const corto = (s) => s.slice(0, 3);
 /** «vie 18 dic», y con el año cuando falta más de dos meses (un «dom 4 abr» sin año confunde) */
@@ -283,6 +290,8 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
   // pero quizás también las plazas aunque no tengan evento anunciado»). Todas las plazas siguen en el mapa; la ciudad que
   // tiene una fecha en los próximos `PRONTO` días va en magenta y con su día encima. «Con fecha» deja sólo esas
   const [soloFecha, setSoloFecha] = useState(false);
+  // 🗺️ las divisiones (provincias, estados) y los lagos: un archivo aparte que se baja recién al acercarse a un país
+  const [detalle, setDetalle] = useState(null);
   const fechaDe = (g) => (fechas || {})[g.cc + '|' + g.ciudad] || '';
   const pronto = (f) => !!f && f <= masDias(hoy, PRONTO);
   // el día de la etiqueta: corto, para que entren más sin encimarse («12 DIC», no «SÁB 12 DIC»)
@@ -409,6 +418,13 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
   // vista, Colombia, Chile o España eran una pila de círculos encimados donde no se podía tocar ninguno. A la escala de ahora,
   // los que quedan a menos de `JUNTAR` px de pantalla van en un solo círculo con la suma; tocarlo acerca el mapa hasta
   // separarlos. Al máximo de zoom ya no se junta nada (si siguen encimados, es la misma ciudad dos veces)
+  const lejos = px * z.s < POR_PAIS;
+  useEffect(() => {
+    if (lejos || detalle) return undefined;
+    let vivo = true;
+    import('./plazas_mapa_detalle.json').then((m) => { if (vivo) setDetalle(m.default || m); }).catch(() => {});
+    return () => { vivo = false; };
+  }, [lejos, detalle]);
   const montones = useMemo(() => {
     const k = px * z.s;
     const vis = grupos.filter((g) => !soloFecha || pronto(fechaDe(g)))
@@ -416,29 +432,73 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
       .sort((a, b) => b.n - a.n);
     const out = [];
     const juntar = z.s >= ZOOM_MAX * 0.98 ? 0 : JUNTAR;
-    for (const p of vis) {
-      const m = juntar ? out.find((o) => Math.hypot((o.x - p.x) * k, (o.y - p.y) * k) < juntar) : null;
-      if (m) { m.gs.push(p); m.n += p.n; if (p.f && (!m.f || p.f < m.f)) m.f = p.f; }
-      else out.push({ x: p.x, y: p.y, n: p.n, f: p.f, gs: [p] });
+    if (k < POR_PAIS) {
+      // 🏳️ LEJOS, UNO POR PAÍS (07/12/2026, Dlx: «agruparlos dependiendo del zoom»; con todo el mapa, España eran 25
+      // círculos encimados en el recuadro). El punto va en la mediana de sus plazas, con la bandera adentro; los países
+      // que igual se pisan (Centroamérica) se juntan entre ellos
+      const por = {};
+      for (const p of vis) (por[p.g.cc] = por[p.g.cc] || []).push(p);
+      const med = (v) => { const o = v.slice().sort((a, b) => a - b); return o[o.length >> 1]; };
+      const paises = Object.entries(por).map(([cc, gs]) => ({ cc, gs, x: POLO[cc] ? POLO[cc][0] : med(gs.map((q) => q.x)), y: POLO[cc] ? POLO[cc][1] : med(gs.map((q) => q.y)),
+        n: gs.reduce((a, q) => a + q.n, 0), f: gs.reduce((a, q) => (q.f && (!a || q.f < a) ? q.f : a), '') })).sort((a, b) => b.n - a.n);
+      for (const q of paises) {
+        const m = out.find((o) => Math.hypot((o.x - q.x) * k, (o.y - q.y) * k) < 30);
+        if (m) { m.gs.push(...q.gs); m.n += q.n; m.cc = ''; if (q.f && (!m.f || q.f < m.f)) m.f = q.f; }
+        else out.push({ x: q.x, y: q.y, n: q.n, f: q.f, gs: q.gs, cc: q.cc });
+      }
+    } else {
+      for (const p of vis) {
+        const m = juntar ? out.find((o) => Math.hypot((o.x - p.x) * k, (o.y - p.y) * k) < juntar) : null;
+        if (m) { m.gs.push(p); m.n += p.n; if (p.f && (!m.f || p.f < m.f)) m.f = p.f; }
+        else out.push({ x: p.x, y: p.y, n: p.n, f: p.f, gs: [p] });
+      }
     }
     // 🏷️ el día arriba de cada punto con fecha (o abajo, si arriba choca), sin encimarse: primero las fechas más cercanas;
     // la que choca de los dos lados no va, y su punto sigue en magenta
-    const cajas = out.map((o) => [o.x * k - 13, o.y * k - 13, o.x * k + 13, o.y * k + 13]);
+    // el radio de cada punto en pantalla (el mismo que dibuja abajo), para que las etiquetas lo esquiven de verdad
+    const rad = (o) => (o.cc ? (o.n >= 100 ? 24 : o.n >= 20 ? 21 : 18) + 3.5 : o.gs.length > 1 ? (o.n >= 100 ? 20 : o.n >= 10 ? 18 : 16) + 4 : o.n >= 10 ? 15 : 13);
+    const caja = (o) => { const q = rad(o); return [o.x * k - q, o.y * k - q, o.x * k + q, o.y * k + q]; };
+    const cajas = out.map(caja);
+    const choca = (c, mia) => cajas.some((b) => b !== mia && c[0] < b[2] && c[2] > b[0] && c[1] < b[3] && c[3] > b[1]);
+    const ponerFechas = (lista) => {
+      for (const o of lista.sort((a, b) => (a.f < b.f ? -1 : a.f > b.f ? 1 : 0))) {
+        const tx = diaTx(o.f), w = tx.length * 6.6 + 10, cx = o.x * k, d = rad(o) + 12;
+        const mia = cajas[out.indexOf(o)];
+        const cy = o.y * k, h = d - 6;
+        // arriba, abajo, a la derecha o a la izquierda: el primero que esté libre
+        const lugares = [[0, -d, [cx - w / 2, cy - d - 9, cx + w / 2, cy - d + 9]], [0, d, [cx - w / 2, cy + d - 9, cx + w / 2, cy + d + 9]],
+          [h + w / 2, 0, [cx + h, cy - 9, cx + h + w, cy + 9]], [-h - w / 2, 0, [cx - h - w, cy - 9, cx - h, cy + 9]]];
+        const l = lugares.find((x) => !choca(x[2], mia));
+        if (l) { o.et = tx; o.etX = l[0]; o.etY = l[1]; cajas.push(l[2]); }
+      }
+    };
+    // 🏷️ primero HOY y MAÑANA (lo más urgente), después el nombre de cada país debajo de su punto (los de más plazas
+    // primero; el que choca no va, su bandera sigue) y al final las demás fechas
+    const pronto2 = masDias(hoy, 1);
+    ponerFechas(out.filter((x) => x.f && x.f <= pronto2));
+    for (const o of out.filter((x) => x.cc).sort((a, b) => b.n - a.n)) {
+      const w = nomPais(o.cc).length * 7.4 + 6, q = rad(o), c = [o.x * k - w / 2, o.y * k + q + 2, o.x * k + w / 2, o.y * k + q + 16];
+      if (!choca(c, cajas[out.indexOf(o)])) { o.nom = true; cajas.push(c); }
+    }
+    ponerFechas(out.filter((x) => x.f && x.f > pronto2));
+    // 🗺️ de cerca, el nombre de cada país en su polo, si entra y no pisa un punto, una fecha ni otro nombre
+    out.nombres = [];
+    if (k >= POR_PAIS) {
+      const lista = AM.paises.map((q) => [q, 1, 0, 0]).concat(ES.paises.map((q) => [q, ES_S, ES_X, ES_Y]));
+      const visto = new Set();
+      for (const [q, e, ox, oy] of lista.filter(([q, e2]) => q.cc && q.l && !(q.cc === 'fr' && e2 === 1)).sort((a, b) => b[0].l[2] * b[1] - a[0].l[2] * a[1])) {
+        // uno por país (Francia viene en varios pedazos), y la Guayana de América no se rotula «Francia»
+        if (visto.has(q.cc) || q.l[2] * e * k < 16) continue;
+        visto.add(q.cc);
+        const x = ox + q.l[0] * e, y = oy + q.l[1] * e, w = nomPais(q.cc).length * 7.6 + 6;
+        const c = [x * k - w / 2, y * k - 8, x * k + w / 2, y * k + 8];
+        if (!choca(c, null)) { out.nombres.push({ cc: q.cc, x, y }); cajas.push(c); }
+      }
+    }
     // y tu marca («TÚ» y su punto), que va debajo a la izquierda de donde estás
     if (foco) { const [tx0, ty0] = punto(foco.lat, foco.lng); cajas.push([tx0 * k - 42, ty0 * k - 10, tx0 * k + 10, ty0 * k + 38]); }
-    for (const o of out.filter((x) => x.f).sort((a, b) => (a.f < b.f ? -1 : a.f > b.f ? 1 : 0))) {
-      const tx = diaTx(o.f), w = tx.length * 6.6 + 10, cx = o.x * k, d = o.gs.length > 1 ? 34 : 28;
-      const mia = [o.x * k - 13, o.y * k - 13, o.x * k + 13, o.y * k + 13];
-      const libre = (c) => !cajas.some((b) => !(b[0] === mia[0] && b[1] === mia[1]) && c[0] < b[2] && c[2] > b[0] && c[1] < b[3] && c[3] > b[1]);
-      const cy = o.y * k, h = d - 6;
-      // arriba, abajo, a la derecha o a la izquierda: el primero que esté libre
-      const lugares = [[0, -d, [cx - w / 2, cy - d - 9, cx + w / 2, cy - d + 9]], [0, d, [cx - w / 2, cy + d - 9, cx + w / 2, cy + d + 9]],
-        [h + w / 2, 0, [cx + h, cy - 9, cx + h + w, cy + 9]], [-h - w / 2, 0, [cx - h - w, cy - 9, cx - h, cy + 9]]];
-      const l = lugares.find((x) => libre(x[2]));
-      if (l) { o.et = tx; o.etX = l[0]; o.etY = l[1]; cajas.push(l[2]); }
-    }
     return out;
-  }, [grupos, soloFecha, fechas, hoy, px, z.s, foco]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [grupos, soloFecha, fechas, hoy, px, z.s, foco, conPlazas]); // eslint-disable-line react-hooks/exhaustive-deps
   const juntos = useMemo(() => new Set(montones.filter((m) => m.gs.length > 1).flatMap((m) => m.gs.map((p) => p.g.cc + '|' + p.g.ciudad))), [montones]);
   // tocar un montón: el mapa se acerca hasta que entran todos sus puntos, separados
   const abrirMonton = (m) => {
@@ -448,9 +508,12 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
     const s = Math.min(ZOOM_MAX, Math.max(z.s * 2.2, Math.min((cx * 1.3) / Math.max(x1 - x0, 1e-3), (cy * 1.3) / Math.max(y1 - y0, 1e-3))));
     setZ(encuadrar({ s, tx: cx - ((x0 + x1) / 2) * s, ty: cy - ((y0 + y1) / 2) * s }));
   };
+  // 🎨 cada país con plazas, teñido con el color de su bandera (`colores_pais.json`): el color sale de un dato
   const pais = (p, i, dentro) => (
-    <path key={i} d={p.d} className={'plc-p' + (p.cc && p.cc === cc ? ' on' : p.cc && conPlazas.has(p.cc) ? ' hay' : '') + (dentro ? ' es' : '')} vectorEffect="non-scaling-stroke" />
+    <path key={i} d={p.d} className={'plc-p' + (p.cc && p.cc === cc ? ' on' : p.cc && conPlazas.has(p.cc) ? ' hay' : '') + (dentro ? ' es' : '')}
+      style={p.cc && conPlazas.has(p.cc) && (COL_PAIS[p.cc] || [])[0] ? { '--pcol': COL_PAIS[p.cc][0] } : undefined} vectorEffect="non-scaling-stroke" />
   );
+
   const [fx, fy] = foco ? punto(foco.lat, foco.lng) : [0, 0];
   return (
     <div className={'plc-mapa' + (mueve ? ' mueve' : '') + (z.s > 1.01 ? ' cerca' : '')} ref={ref}
@@ -459,9 +522,15 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
         aria-label={cerca ? 'Mapa de las plazas a ' + radio + ' km de ti' : cc ? 'Mapa de ' + nomPais(cc) + ' con sus plazas' : 'Mapa de América y España con las plazas'}>
         <g className="plc-z" style={{ transform: 'translate(' + z.tx + 'px,' + z.ty + 'px) scale(' + z.s + ')' }}>
           {AM.paises.map((p, i) => pais(p, i))}
+          {detalle && detalle.cuadros && detalle.cuadros.am ? <>
+            <path className="plc-lagos" d={detalle.cuadros.am.lagos} vectorEffect="non-scaling-stroke" />
+            <path className="plc-div" d={detalle.cuadros.am.div} vectorEffect="non-scaling-stroke" /></> : null}
           <g transform={'translate(' + ES_X + ' ' + ES_Y + ') scale(' + ES_S + ')'}>
             <rect className="plc-recuadro" x="0" y="0" width={ES.proy.w} height={ES.proy.h} vectorEffect="non-scaling-stroke" />
             {ES.paises.map((p, i) => pais(p, 'e' + i, true))}
+            {detalle && detalle.cuadros && detalle.cuadros.es ? <>
+              <path className="plc-lagos" d={detalle.cuadros.es.lagos} vectorEffect="non-scaling-stroke" />
+              <path className="plc-div" d={detalle.cuadros.es.div} vectorEffect="non-scaling-stroke" /></> : null}
           </g>
           {foco ? <circle className="plc-radio" cx={fx} cy={fy} r={radioEnCuadro(foco, radio)} vectorEffect="non-scaling-stroke" /> : null}
           {foco ? (
@@ -472,13 +541,37 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
               <text x={-27 * u} y={32 * u} style={{ fontSize: 11 * u + 'px' }}>TÚ</text>
             </g>
           ) : null}
+          {(montones.nombres || []).map((q) => (
+            <text key={'n' + q.cc} className={'plc-pais-t' + (conPlazas.has(q.cc) ? '' : ' fuera')} x={q.x} y={q.y}
+              style={{ fontSize: 11 * u + 'px', strokeWidth: 3 * u + 'px', letterSpacing: 1.2 * u + 'px' }}>{nomPais(q.cc).toUpperCase()}</text>
+          ))}
           {montones.map((m) => {
+            if (m.cc) {
+              const r = (m.n >= 100 ? 24 : m.n >= 20 ? 21 : 18) * u;
+              const abrir = () => abrirMonton(m);
+              return (
+                <g key={'p' + m.cc} className={'plc-pin pais' + (m.f ? ' fecha' : '')} transform={'translate(' + m.x + ' ' + m.y + ')'}
+                  role="button" tabIndex={0} aria-label={nomPais(m.cc) + ': ' + plural(m.n, 'plaza', 'plazas') + '. Acercar'}
+                  onClick={abrir} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } }}>
+                  <circle r={r + 6 * u} className="plc-pin-toque" />
+                  <circle r={r + 3.5 * u} className="plc-pin-anillo" style={{ strokeWidth: 3 * u + 'px' }} />
+                  <image href={'/banderas/g/' + m.cc + '.webp'} x={-r} y={-r} width={2 * r} height={2 * r} preserveAspectRatio="xMidYMid slice"
+                    className="plc-pin-band" />
+                  <circle r={r} className="plc-pin-velo" />
+                  <text className="plc-pin-n pais" dy={5 * u} style={{ fontSize: 15 * u + 'px', strokeWidth: 3.5 * u + 'px' }}>{m.n}</text>
+                  {m.nom ? <text className="plc-pin-pn" dy={r + 15 * u} style={{ fontSize: 11 * u + 'px', strokeWidth: 3 * u + 'px', letterSpacing: 0.8 * u + 'px' }}>{nomPais(m.cc).toUpperCase()}</text> : null}
+                  {m.et ? <g className="plc-pin-dia" transform={'translate(' + m.etX * u + ' ' + m.etY * u + ')'}><rect x={-(m.et.length * 6.6 + 10) * u / 2} y={-8 * u} width={(m.et.length * 6.6 + 10) * u} height={16 * u} />
+                    <text dy={4 * u} style={{ fontSize: 10.5 * u + 'px' }}>{m.et}</text></g> : null}
+                </g>
+              );
+            }
             if (m.gs.length > 1) {
               const r = (m.n >= 100 ? 20 : m.n >= 10 ? 18 : 16) * u;
               const abrir = () => abrirMonton(m);
               return (
                 <g key={'m' + m.gs[0].g.cc + m.gs[0].g.ciudad} className={'plc-pin monton' + (m.f ? ' fecha' : '')} transform={'translate(' + m.x + ' ' + m.y + ')'}
-                  role="button" tabIndex={0} aria-label={plural(m.gs.length, 'ciudad', 'ciudades') + ' juntas, ' + plural(m.n, 'plaza', 'plazas') + ': acercar'}
+                  role="button" tabIndex={0} aria-label={(new Set(m.gs.map((q) => q.g.cc)).size > 1 ? plural(new Set(m.gs.map((q) => q.g.cc)).size, 'país', 'países') + ' juntos, '
+                    : plural(m.gs.length, 'ciudad', 'ciudades') + ' juntas, ') + plural(m.n, 'plaza', 'plazas') + ': acercar'}
                   onClick={abrir} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } }}>
                   <circle r={r + 5 * u} className="plc-pin-toque" />
                   <circle r={r + 4 * u} className="plc-pin-anillo" style={{ strokeWidth: 2.5 * u + 'px' }} />
@@ -879,7 +972,9 @@ function Historial({ p, hoy }) {
  * dos medidores y lo que se hace con ella: ver su ficha, cómo llegar y su Instagram. Hasta `GLOBO_MAX`; el resto, al cartel */
 const GLOBO_MAX = 4;
 //: a cuántos píxeles de pantalla dos puntos del mapa se juntan en uno
-const JUNTAR = 26;
+const JUNTAR = 40;
+//: con el mapa lejos (menos de esto de píxeles de pantalla por unidad del cuadro), un punto por PAÍS, con su bandera
+const POR_PAIS = 1.0;
 //: cuántos días adelante cuenta una fecha para destacar su ciudad en el mapa
 const PRONTO = 14;
 function Globo({ g, plazas, bloq, prox, evDe, hoy, onFicha, onCerrar }) {
@@ -1239,7 +1334,8 @@ export function Plazas({ liga, dc }) {
   const hoy = hoyET();
   const radio = (R && R.radio) || 150;
   const foco = R && R.geo ? R.geo : null;
-  const todas = useMemo(() => (R ? R.plazas.concat(R.bloqueadas || []) : []), [R]);
+  // 🌍 sólo los países de la Liga (la lista, el mapa y las cuentas): una plaza de otro lado no tiene dónde ir
+  const todas = useMemo(() => (R ? R.plazas.concat(R.bloqueadas || []).filter((p) => PAIS[p.cc]) : []), [R]);
   const paises = useMemo(() => {
     const n = {};
     for (const p of todas) n[p.cc] = (n[p.cc] || 0) + 1;
@@ -1266,6 +1362,7 @@ export function Plazas({ liga, dc }) {
   const grupos = useMemo(() => {
     const g = {};
     for (const p of todas) {
+      if (!PAIS[p.cc]) continue;                  // 🌍 sólo los países de la Liga: una plaza de otro lado no tiene dónde ir
       const k = p.cc + '|' + p.ciudad;
       const x = g[k] || (g[k] = { cc: p.cc, ciudad: p.ciudad, lat: p.lat, lng: p.lng, vis: 0, bloq: 0, km: p.km, las: [], lngs: [] });
       if (p.bloqueada) x.bloq += 1; else x.vis += 1;
