@@ -253,9 +253,17 @@ COND_CORTA = {'final': 'sólo final o semi', 'uno': 'sólo 1 vs 1', 'fuera': 's�
 
 
 def mw_orden(d):
-    """Los 15 de Se busca en un panel: primero los sueltos y después los que cayeron, cada grupo del que más vale. Pura."""
+    """Todos los de Se busca: primero los sueltos y después los que cayeron, cada grupo del que más vale. Pura."""
     a, b = mw_partes(d)
     return dict(d, b=a['b'] + b['b'])
+
+
+def mw_mitad(d, i):
+    """💀 SE BUSCA EN DOS PANELES IGUALES (Dlx, 06/12/2026: «que haya 2 paneles de lo mismo… como van a ser 16, serán 8
+    en cada panel»): la mitad `i` (0 o 1) de `mw_orden()`, la primera con la de más si son impares. Pura."""
+    todos = mw_orden(d)['b']
+    k = -(-len(todos) // 2)
+    return dict(d, b=todos[:k] if i == 0 else todos[k:], todos=todos)   # `todos`: la cabecera cuenta la lista entera
 
 
 def mw_partes(d):
@@ -271,7 +279,8 @@ def columnas_mw(n):
     return max(6, -(-n // 2))
 
 
-def html_mw(d, titulo='SE BUSCA', sub='Most Wanted · Liga Global', vacio='Esta semana todavía no hay buscados.', cayeron=False):
+def html_mw(d, titulo='SE BUSCA', sub='Most Wanted · Liga Global', vacio='Esta semana todavía no hay buscados.', cayeron=False,
+            mitad=False):
     """🖥️ Horizontal: el vencimiento en la cabecera y los afiches en dos filas de lado a lado. `cayeron`: el segundo panel
     (06/12/2026), los que ya cazaron esta semana: la cabecera cuenta cuántos cayeron, y la foto es más baja (16:10) para que
     dos filas de cinco entren en 1080."""
@@ -279,6 +288,11 @@ def html_mw(d, titulo='SE BUSCA', sub='Most Wanted · Liga Global', vacio='Esta 
     cols = (max(5, -(-n // 2)) if cayeron else columnas_mw(n)) if n >= 6 else max(n, 1)
     # con menos de seis, una sola fila centrada de afiches de 300 px (no seis columnas con huecos a la derecha)
     plantilla = ('repeat(%d,300px)' % cols) if n < 6 else ('repeat(%d,minmax(0,1fr))' % cols)
+    if mitad:
+        # 💀 media lista (8): dos filas de cuatro afiches de 360, centradas, con la foto más baja para entrar en 1080
+        cols = min(4, max(n, 1))
+        plantilla = 'repeat(%d,360px)' % cols
+        cayeron = cayeron or False
     css = """
 .cab h1{color:#F5C542}
 .vence{flex:none;background:#F5C542;color:#030304;padding:14px 24px;text-align:right;line-height:1.15}
@@ -298,9 +312,10 @@ def html_mw(d, titulo='SE BUSCA', sub='Most Wanted · Liga Global', vacio='Esta 
 .af .sello{position:absolute;top:30%%;left:50%%;transform:translateX(-50%%) rotate(-12deg);font-family:'Barlow Condensed';
   font-weight:700;font-size:38px;letter-spacing:.08em;color:#E41373;border:5px solid #E41373;padding:2px 12px;background:rgba(242,230,201,.88)}
 %s
-""" % (plantilla, '.af img{aspect-ratio:16/10}.af{gap:5px;padding:10px 12px 12px}' if cayeron else '')
-    sueltos = sum(1 for b in d['b'] if b['estado'] not in ('cazado', 'escondio'))
-    tope = max([b['v'] for b in d['b']] or [0])
+""" % (plantilla, '.af img{aspect-ratio:16/10}.af{gap:5px;padding:10px 12px 12px}' if (cayeron or mitad) else '')
+    lista = d.get('todos') or d['b']
+    sueltos = sum(1 for b in lista if b['estado'] not in ('cazado', 'escondio'))
+    tope = max([b['v'] for b in lista] or [0])
     if cayeron:
         cazados = sum(1 for b in d['b'] if b['estado'] == 'cazado')
         vence = ('<div class="et vence"><b>%d %s ESTA SEMANA</b><span>SE COBRARON %s PTS</span></div>'
@@ -765,7 +780,10 @@ def paneles():
         # se busca de nuevo» → «Los 15 en Se busca»): Se busca con los 15 (primero los sueltos y después los que cayeron, cada
         # grupo del que más vale), los cazadores y las cabezas con precio. «Mi Most Wanted» (`mw:yo`, bot/mw_dc.js) le dice a
         # quien toca si lo buscan y cuánto lleva cazado
-        ('mw', '1500262299112439839', html_mw(mw_orden(datos_mw())),
+        ('mw', '1500262299112439839', html_mw(mw_mitad(datos_mw(), 0), sub='Most Wanted · 1 de 2', mitad=True),
+         [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Ver Se busca', WEB + '/ranking/mw')], '', ''),
+        ('mw2', '1500262299112439839', html_mw(mw_mitad(datos_mw(), 1), sub='Most Wanted · 2 de 2', mitad=True,
+                                               vacio='Esta semana no hay más buscados.'),
          [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Ver Se busca', WEB + '/ranking/mw')], '', ''),
         ('mw_caz', '1500262299112439839', html_cazadores(datos_cazadores()),
          [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Los cazadores', WEB + '/ranking/mw')], '', ''),
@@ -1022,9 +1040,13 @@ def _self_check():
 
     print('\n  paneles_dra.py — self-check, sin red ni navegador\n')
     ps = paneles()
-    datos_p = [p for p in ps if p[0] in ('temporada', 'mw', 'mw_caz', 'mw_pre', 'semana')]
+    datos_p = [p for p in ps if p[0] in ('temporada', 'mw', 'mw2', 'mw_caz', 'mw_pre', 'semana')]
     carteles = [p for p in ps if p[0] in {x[0] for x in CARTELES}]
-    ok([p[0] for p in datos_p] == ['temporada', 'mw', 'mw_caz', 'mw_pre', 'semana'], 'los paneles de datos (Most Wanted lleva tres)')
+    ok([p[0] for p in datos_p] == ['temporada', 'mw', 'mw2', 'mw_caz', 'mw_pre', 'semana'], 'los paneles de datos (Most Wanted lleva cuatro: Se busca en dos)')
+    _d16 = {'fin': '', 'b': [{'n': str(i), 'v': 20 - i, 'estado': 'suelto'} for i in range(16)]}
+    ok([len(mw_mitad(_d16, 0)['b']), len(mw_mitad(_d16, 1)['b'])] == [8, 8]
+       and [len(mw_mitad(dict(_d16, b=_d16['b'][:15]), i)['b']) for i in (0, 1)] == [8, 7],
+       'Se busca en dos: 8 y 8 con 16 (8 y 7 con 15)')
     ok([b['n'] for b in mw_orden({'fin': '', 'b': [{'n': 'A', 'v': 5, 'estado': 'cazado'}, {'n': 'B', 'v': 9, 'estado': 'suelto'},
                                                   {'n': 'C', 'v': 7, 'estado': 'suelto'}]})['b']] == ['B', 'C', 'A'],
        'Se busca: los 15, primero los sueltos y después los que cayeron')
