@@ -1218,7 +1218,9 @@ export default {
       const cf = req.cf || {};
       const gps = url.searchParams.get('lat') && url.searchParams.get('lng') && Number.isFinite(qla) && Number.isFinite(qlo);
       const la = gps ? qla : Number(cf.latitude), lo = gps ? qlo : Number(cf.longitude);
-      const geo = Number.isFinite(la) && Number.isFinite(lo) && (gps || cf.latitude) ? r1(la) + ',' + r1(lo) + ',' + (gps ? 'gps' : 'ip') : '';
+      // 🎯 la EXACTA (el botón, 06/12/2026: «la que pide permiso de tu ubicación exacta») va a 0,01° (~1 km); la aproximada sigue a 0,1°
+      const r2 = (x) => Math.round(x * 100) / 100;
+      const geo = Number.isFinite(la) && Number.isFinite(lo) && (gps || cf.latitude) ? (gps ? r2(la) + ',' + r2(lo) + ',gps' : r1(la) + ',' + r1(lo) + ',ip') : '';
       const pais = /^[A-Za-z]{2}$/.test(String(cf.country || '')) ? String(cf.country).toLowerCase() : '';
       const pedir = (ses) => fetch(ORIGEN + '/plazas', { method: 'GET',
         headers: Object.assign({ accept: 'application/json', 'x-lg-ip': ipDe(req), 'x-lg-geo': geo, 'x-lg-pais': pais }, ses ? { 'x-lg-ses': ses } : {}) });

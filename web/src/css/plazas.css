@@ -519,3 +519,61 @@
 .plc-llegar-m a{display:flex;align-items:center;min-height:40px;padding:0 10px;color:#030304;font:800 14px/1 Archivo,sans-serif;text-decoration:none}
 .plc-llegar-m a:hover,.plc-llegar-m a:focus-visible{background:#DCDCD6;outline:none}
 .clara .plc-mes-l li.uno .plc-mes-n{color:#1B7F6C}
+
+/* 📍 DOS MANERAS DE UBICARTE (06/12/2026): «Aproximada» (por la conexión, sin permiso) y «Exacta» (pide permiso), como dos
+   botones pegados; el elegido, lleno de verde */
+.plc-geo-op{display:inline-flex;flex:none;border:2px solid var(--verde)}
+.plc-geo-op button{appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:0;border-radius:0;
+  background:transparent;color:var(--esc-tinta);cursor:pointer;font:800 13px/1 Archivo,sans-serif;font-stretch:108%;text-transform:uppercase;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.plc-geo-op button + button{border-left:2px solid var(--verde)}
+.plc-geo-op button[aria-pressed="true"]{background:var(--verde);color:#030304}
+.plc-geo-op button[aria-pressed="true"] .ico{color:#030304}
+.plc-geo-op button:disabled{opacity:.6;cursor:wait}
+.plc-geo-op button:focus-visible{outline:2px solid var(--esc-tinta);outline-offset:-4px}
+@media (hover:hover){.plc-geo-op button[aria-pressed="false"]:hover{background:color-mix(in srgb,var(--verde) 22%,transparent)}}
+
+/* 📊 los dos medidores: tres rayitas y su nombre (la ficha grande es clara; el globo, oscuro) */
+.plc-meds{display:flex;flex-wrap:wrap;gap:6px 16px}
+.plc-med{display:inline-flex;align-items:center;gap:7px;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.plc-med-et{color:#55554F}
+.plc-med-b{display:inline-flex;gap:2px}
+.plc-med-b i{display:block;width:12px;height:8px;background:#C9C9C1}
+.plc-med-b i.on{background:#030304}
+.plc-med b{font:800 13px/1 Archivo,sans-serif;font-stretch:105%;text-transform:none;letter-spacing:0}
+
+/* 📍 EL GLOBO DE UN PIN (06/12/2026, Dlx: «cuando hago click en un pin, que ahí muestre la plaza y el evento»). Flota sobre el
+   mapa pegado a su punto; en el celular, abajo y a lo ancho. Un solo toque de color por plaza: la raya de arriba */
+.plc-globo-w{position:absolute;z-index:6;max-height:calc(100% - 16px);overflow:auto;overscroll-behavior:contain;cursor:auto;
+  box-shadow:6px 6px 0 #030304;animation:plc-globo .18s cubic-bezier(.23,1,.32,1) both}
+.plc-globo-w.abajo{max-height:62%}
+@keyframes plc-globo{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.plc-globo-w{animation:none}}
+.plc-globo{display:grid;gap:8px;padding:10px 10px 12px;background:#0B0C0E;color:#F6F6F6;border:1.5px solid #3A3C42}
+.plc-globo-cab{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.plc-globo-cab p{display:flex;align-items:center;gap:7px;min-width:0;margin:0;font:700 13px/1.2 Archivo,sans-serif}
+.plc-globo-cab b{font:900 16px/1.05 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plc-globo-cab span{color:#A8A8A2;white-space:nowrap}
+.plc-globo-x{appearance:none;flex:none;width:36px;height:36px;border:0;background:transparent;color:#F6F6F6;font:400 26px/1 Archivo,sans-serif;cursor:pointer}
+.plc-globo-x:focus-visible{outline:2px solid var(--verde);outline-offset:-2px}
+.plc-globo-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.plc-globo-l li{display:grid;gap:7px;padding:9px 9px 10px;background:#16171B;box-shadow:inset 0 3px 0 var(--pc,#4A4A52)}
+.plc-globo-p{display:flex;align-items:center;gap:10px;min-width:0}
+.plc-logo.globo{width:42px;height:42px}
+.plc-globo-p b{display:block;font:900 15px/1.1 Archivo,sans-serif;font-stretch:110%;text-transform:uppercase;overflow-wrap:anywhere}
+.plc-globo-p small{display:block;margin-top:2px;font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#A8A8A2}
+.plc-globo-f{display:flex;align-items:center;gap:6px;margin:0;font:700 13.5px/1.3 Archivo,sans-serif;color:#F6F6F6}
+.plc-globo-f .ico{flex:none;color:var(--verde)}
+.plc-globo-f.hoy{color:#FF5FA2}
+.plc-globo-f.sin{color:#A8A8A2;font-weight:600}
+.plc-meds.chico .plc-med-et{color:#A8A8A2}
+.plc-meds.chico .plc-med-b i{background:#3A3C42}
+.plc-meds.chico .plc-med-b i.on{background:var(--verde)}
+.plc-globo-b{display:flex;flex-wrap:wrap;gap:6px}
+.plc-globo .btn{min-height:40px;padding:0 12px;font-size:12.5px}
+.plc-globo .btn.blanco{background:#F6F6F6;color:#030304}
+.plc-globo .btn.borde{border-color:#F6F6F6;color:#F6F6F6}
+.plc-globo .plc-llegar > button,.plc-globo .plc-llegar > a{min-height:40px}
+.plc-globo-mas{appearance:none;justify-self:start;min-height:36px;padding:0 10px;border:1.5px solid #3A3C42;background:transparent;color:#F6F6F6;cursor:pointer;
+  font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.plc-globo-tap{display:flex;align-items:center;gap:6px;font:700 12.5px/1.3 Archivo,sans-serif;color:#C9C9C1;text-decoration:underline;text-underline-offset:2px}

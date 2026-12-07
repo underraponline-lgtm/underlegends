@@ -19,8 +19,9 @@ const AHORA = Date.UTC(2026, 11, 4, 19, 0);
 // ── 1. lo puro ───────────────────────────────────────────────────────────────────────────────────────────────────────
 ok(Math.abs(PZ.km(-33.45, -70.67, -33.05, -71.62) - 100) < 10, 'Santiago–Valparaíso, unos 100 km', PZ.km(-33.45, -70.67, -33.05, -71.62));
 ok(PZ.hoyET(Date.UTC(2026, 11, 5, 3, 0)) === '2026-12-04', 'el día es el de hora del este (las 10 PM del 4 siguen siendo el 4)');
-ok(JSON.stringify(PZ.geoDe('-33.44,-70.66,gps', 'cl')) === '{"lat":-33.4,"lng":-70.7,"origen":"gps"}'
-  && PZ.geoDe('-33.44,-70.66,ip', '').origen === 'ip', 'la ubicación, redondeada a 0,1°, con de dónde salió', JSON.stringify(PZ.geoDe('-33.44,-70.66,gps', 'cl')));
+ok(JSON.stringify(PZ.geoDe('-33.44871,-70.66931,gps', 'cl')) === '{"lat":-33.45,"lng":-70.67,"origen":"gps"}'
+  && JSON.stringify(PZ.geoDe('-33.44,-70.66,ip', '')) === '{"lat":-33.4,"lng":-70.7,"origen":"ip"}',
+  'la exacta (el botón) a 0,01° y la de la conexión a 0,1°, con de dónde salió (06/12/2026)', JSON.stringify(PZ.geoDe('-33.44871,-70.66931,gps', 'cl')));
 ok(JSON.stringify(PZ.geoDe('', 'PE')) === '{"lat":-12,"lng":-77,"origen":"pais"}' && PZ.geoDe('basura', 'xx') === null
   && PZ.geoDe('99,10,ip', '') === null, 'sin ubicación, la capital del país; sin país (o con una ubicación imposible), nada');
 ok(PZ.proximoDia('lunes', '2026-12-04') === '2026-12-07' && PZ.proximoDia('viernes', '2026-12-04') === '2026-12-04'
@@ -190,7 +191,7 @@ Date.now = relojReal;
     'el proxy: sin sesión va al Worker sin cookie', JSON.stringify(fue));
   fue = null;
   rp = await proxy.fetch(new Request('https://underlegends.pages.dev/api/plazas?lat=-33.44871&lng=-70.66931'), envP, { waitUntil: () => {} });
-  ok(fue && fue.h['x-lg-geo'] === '-33.4,-70.7,gps', 'la ubicación del botón sale redondeada a 0,1° (nunca la exacta)', JSON.stringify(fue && fue.h));
+  ok(fue && fue.h['x-lg-geo'] === '-33.45,-70.67,gps', 'la ubicación del botón sale a 0,01° (~1 km), nunca más fina', JSON.stringify(fue && fue.h));
   fue = null;
   rp = await proxy.fetch(new Request('https://underlegends.pages.dev/api/plazas',
     { headers: { cookie: 'lg_ses=' + 'a'.repeat(40) } }), envP, { waitUntil: () => {} });

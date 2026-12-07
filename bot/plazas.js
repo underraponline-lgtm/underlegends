@@ -49,7 +49,9 @@ export function geoDe(cab, pais) {
   const lat = Number(la), lng = Number(lo);
   const r1 = (x) => Math.round(x * 10) / 10;
   if (la && lo && Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
-    return { lat: r1(lat), lng: r1(lng), origen: org === 'gps' ? 'gps' : 'ip' };
+    // 🎯 la exacta (el botón) llega a 0,01° y se queda así (~1 km); la de la conexión, a 0,1°
+    const r2 = (x) => Math.round(x * 100) / 100;
+    return org === 'gps' ? { lat: r2(lat), lng: r2(lng), origen: 'gps' } : { lat: r1(lat), lng: r1(lng), origen: 'ip' };
   }
   const c = CAPITAL[String(pais || '').toLowerCase()];
   return c ? { lat: c[0], lng: c[1], origen: 'pais' } : null;
@@ -168,7 +170,10 @@ export function avisoPlazas(o, d, ahora = Date.now()) {
   }
   if (d.accion !== 'si') return { ok: true, premium, on: hay() };
   if (!premium) return { error: 'premium', premium: false, on: false };
-  const g = geoDe(String(d.lat) + ',' + String(d.lng) + ',gps', '');
+  // ⚠️ LO QUE SE GUARDA, a 0,1° (~11 km) aunque venga la exacta: el aviso mira 150 km a la redonda y el punto queda en el
+  // objeto mientras esté prendido. La exacta (0,01°) sólo sirve para medir y no se guarda en ningún lado
+  const g0 = geoDe(String(d.lat) + ',' + String(d.lng) + ',gps', '');
+  const g = g0 ? Object.assign({}, g0, { lat: Math.round(g0.lat * 10) / 10, lng: Math.round(g0.lng * 10) / 10 }) : null;
   if (!g) return { error: 'ubicacion', premium, on: hay() };
   o.sql.exec('INSERT OR REPLACE INTO plaza_aviso (quien, lat, lng, t) VALUES (?, ?, ?, ?)', quien, g.lat, g.lng, ahora);
   return { ok: true, premium, on: true };
