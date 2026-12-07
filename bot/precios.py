@@ -84,13 +84,24 @@ GRACIA_H = 12
 #: hasta cuántos días atrás se leen los precios (lo más viejo ya quedó resuelto)
 DIAS = 30
 #: 🔥 EL PRECIO QUE PONE LA RACHA (Dlx, 06/12/2026: «eso de precio de cabeza en la tienda, que digamos los que tengan más
-#: rachas se aumenten su bounty solo también»). Quien gana `RACHA_MIN` duelos seguidos tiene precio sin que nadie lo ponga
-#: —lo pone la Liga—, y sube con cada duelo que gana: `RACHA_POR` por duelo de la racha, hasta `RACHA_TOPE`. Lo cobra el
-#: que le rompe la racha, igual que un precio de la Tienda (Puntos de Tienda y lo mismo a su Temporada). Los duelos son
-#: los del Most Wanted (`most_wanted._stats()`): uno contra uno, una persona por lado, sin triples
+#: rachas se aumenten su bounty solo también»). La racha es LA OFICIAL, la 🔥 de la página y de la carta
+#: (`sheet/rankings._racha()`): eventos seguidos llegando a semifinal (o a la final en una llave de 8 o menos). Con
+#: `RACHA_MIN` o más, su cabeza tiene precio sin que nadie lo ponga —lo pone la Liga—: `RACHA_POR` por cada evento de la
+#: racha ACTUAL, hasta `RACHA_TOPE`. Y la racha MÁXIMA de la temporada lo multiplica (Dlx: *«la racha total debería dar
+#: un x de algo»*): +`RACHA_X_MAX` por cada evento de su mejor racha, hasta ×`RACHA_X_TOPE`. Lo cobra quien lo elimina
+#: en el evento donde la corta (`most_wanted.primera_derrota()`), como un precio de la Tienda: Puntos de Tienda y lo
+#: mismo a su Temporada.
+#: ⚠️ La primera versión (06/12) contaba DUELOS seguidos de las llaves y le daba 25 a Panchok, que tiene 9 de racha
+#: oficial: dos números distintos con el mismo nombre. La segunda la recalculaba de las llaves y a OG y Abyssus les daba 0
+#: (tienen 5): hay eventos sin horario que las llaves no traen. AHORA EL NÚMERO SALE DEL POOL (`racha_act` y `racha`,
+#: lo mismo que muestra la página) y el cobro se ve contra la FOTO de la vuelta anterior (`ESTADO_RACHAS`): en cada
+#: evento nuevo, quien tenía `RACHA_MIN` o más y no llegó, la cortó
+ESTADO_RACHAS = os.path.join(BASE, 'datos', 'rachas_precio.json')
 RACHA_MIN = 3
 RACHA_POR = 500
 RACHA_TOPE = 5000
+RACHA_X_MAX = 0.05
+RACHA_X_TOPE = 2.0
 #: desde cuándo se COBRA (la racha se cuenta desde el arranque): con la semana del Most Wanted del lunes 07/12/2026, 11 AM
 #: ET. Sin esto, la primera corrida pagaba de golpe todas las rachas rotas desde septiembre
 RACHA_DESDE = '2026-12-07T16:00:00+00:00'
@@ -220,46 +231,80 @@ def resolver(precios, evs, ahora=None):
     return out
 
 
-def monto_racha(n):
-    """Lo que vale una cabeza con `n` duelos ganados seguidos (0 si no llega a `RACHA_MIN`). Pura."""
-    return 0 if n < RACHA_MIN else min(RACHA_TOPE, RACHA_POR * n)
+def monto_racha(act, maxima=0):
+    """Lo que vale una cabeza con `act` eventos de racha actual y `maxima` de mejor racha (0 si no llega). Pura."""
+    if act < RACHA_MIN:
+        return 0
+    x = min(RACHA_X_TOPE, 1 + RACHA_X_MAX * max(maxima, act))
+    return _redondear_100(min(RACHA_TOPE, RACHA_POR * act) * x)
 
 
-def rachas(evs, validas=None, desde=None, cobra_desde=RACHA_DESDE):
-    """🔥 Las rachas con precio: `{'activas': [{cabeza, racha, monto}], 'cobradas': [{cabeza, racha, monto, por, ev}]}`.
+def _redondear_100(x):
+    return int(round(x / 100.0)) * 100
 
-    Recorre los duelos de la temporada en orden (desde `desde`). Quien le gana a alguien con racha de `RACHA_MIN` o más
-    se lleva lo que valía; la racha vuelve a cero. Sólo cabezas `validas` (en el ranking y no fuera de concurso), y se
-    cobra en un evento de 8 o más, como los demás precios. Se recalcula entero en cada corrida. Pura."""
+
+#: hasta dónde llegó, como lo cuenta la racha oficial (`sheet/rankings.LLEGO`)
+_LLEGO = {'campeon': 1, 'subcampeon': 2, 'tercero': 4, 'cuarto': 4, 'semifinal': 4, 'cuartos': 8, 'octavos': 16,
+          'r32': 32, 'dieciseisavos': 32, 'r64': 64}
+
+
+def _llego(fase):
+    import unicodedata
+    k = ''.join(c for c in unicodedata.normalize('NFKD', str(fase or '')).lower() if c.isalnum())
+    return _LLEGO.get(k, 999)
+
+
+def _umbral_de(fases):
+    """Hasta dónde hay que llegar en ese evento para que sume a la racha (`sheet/rankings._umbral()`). Pura."""
+    t = [_llego(f) for f in (fases or {}).values() if _llego(f) < 999]
+    return 2 if (max(t) if t else 0) <= 8 else 4
+
+
+def rachas(pool, evs, estado=None, validas=None, ahora=None, cobra_desde=RACHA_DESDE):
+    """🔥 Las rachas con precio. Devuelve `(resultado, estado_nuevo)`: `resultado` es `{'activas': [{cabeza, racha,
+    maxima, monto}], 'cobradas': [...]}` y `estado_nuevo` lo que se guarda en `ESTADO_RACHAS`.
+
+    Las activas salen del pool: la racha oficial de cada uno (`racha_act`) y su mejor (`racha`). Las cobradas se
+    ACUMULAN: en cada evento nuevo (que no esté en `vistos`, desde `cobra_desde`), quien en la foto de la vuelta anterior
+    tenía `RACHA_MIN` o más y no llegó a la fase de la racha, la cortó; cobra quien lo eliminó ahí
+    (`most_wanted.primera_derrota()`). Sólo cabezas `validas`, en eventos de 8 o más. Pura."""
     import most_wanted as MW
-    racha, cobradas = {}, []
+    ahora = ahora or dt.datetime.now(dt.timezone.utc)
+    desde_cobro = _de_iso(cobra_desde) if cobra_desde else None
+    est = dict(estado or {})
+    foto = {k: list(v) for k, v in (est.get('foto') or {}).items()}
+    vistos = set(int(x) for x in (est.get('vistos') or []))
+    cobradas = list(est.get('cobradas') or [])
+    primera = 'foto' not in est
     for ev in sorted(evs, key=lambda e: (e['t'], e['n'])):
-        if desde and ev['t'] < desde:
+        if ev['n'] in vistos:
             continue
-        for bs in ev['rondas']:
-            for lados, gan, nota in bs:
-                if not (len(lados) == 2 and all(len(l) == 1 for l in lados) and 'triple' not in nota) or len(gan) != 1:
-                    continue
-                g = next(iter(gan))
-                ps = [l[0] for l in lados]
-                if g not in ps:
-                    continue
-                pe = ps[1] if ps[0] == g else ps[0]
-                n = racha.get(pe, 0)
-                m = monto_racha(n)
-                if m and (validas is None or pe in validas) and ev['part'] >= MW.MIN_PARTICIPANTES \
-                        and (not cobra_desde or ev['t'] >= _de_iso(cobra_desde)):
-                    cobradas.append({'cabeza': pe, 'racha': n, 'monto': m, 'por': [[g, m]],
-                                     'ev': {'n': ev['n'], 'nombre': ev['nombre'], 'sv': ev['sv'], 't': _iso(ev['t'])}})
-                racha[pe] = 0
-                racha[g] = racha.get(g, 0) + 1
-    # antes de `cobra_desde` no se muestra ninguna: un precio que se ve y no se puede cobrar es una trampa
-    if cobra_desde and dt.datetime.now(dt.timezone.utc) < _de_iso(cobra_desde):
-        racha = {}
-    activas = [{'cabeza': k, 'racha': n, 'monto': monto_racha(n)} for k, n in racha.items()
-               if monto_racha(n) and (validas is None or k in validas)]
-    activas.sort(key=lambda x: (-x['racha'], x['cabeza'].lower()))
-    return {'activas': activas, 'cobradas': cobradas}
+        vistos.add(ev['n'])
+        # la primera vez sólo se anota qué hay (nada de cobrar lo viejo), y lo de antes de `cobra_desde` tampoco
+        if primera or (desde_cobro and ev['t'] < desde_cobro) or ev['part'] < MW.MIN_PARTICIPANTES:
+            continue
+        umbral = _umbral_de(ev.get('fase'))
+        for raw, f in (ev.get('fase') or {}).items():
+            n, mx = (foto.get(raw) or [0, 0])[:2]
+            if _llego(f) <= umbral or n < RACHA_MIN or (validas is not None and raw not in validas):
+                continue
+            foto[raw] = [0, mx]                          # cortada: otro evento nuevo de esta misma vuelta no cobra de nuevo
+            caz = MW.primera_derrota(ev, raw)
+            if caz:
+                m = monto_racha(n, mx)
+                cobradas.append({'cabeza': raw, 'racha': n, 'maxima': mx, 'monto': m, 'por': repartir(m, caz),
+                                 'ev': {'n': ev['n'], 'nombre': ev['nombre'], 'sv': ev['sv'], 't': _iso(ev['t'])}})
+    # la foto nueva: lo que dice el pool ahora (después de esos eventos)
+    nueva = {p['raw']: [int(p.get('racha_act') or 0), int(p.get('racha') or 0)] for p in pool if p.get('raw')}
+    activas = []
+    if not (desde_cobro and ahora < desde_cobro):        # antes no se muestra: un precio que no se puede cobrar es una trampa
+        activas = [{'cabeza': k, 'racha': a, 'maxima': mx, 'monto': monto_racha(a, mx)} for k, (a, mx) in nueva.items()
+                   if monto_racha(a) and (validas is None or k in validas)]
+        activas.sort(key=lambda x: (-x['monto'], -x['racha'], x['cabeza'].lower()))
+    estado_nuevo = {'_leeme': ('Las rachas con precio (bot/precios.py, Dlx 06/12/2026): la foto de la racha oficial de cada '
+                               'uno en la vuelta anterior, los eventos ya mirados y lo cobrado. Lo guarda bot/ci/guardar.sh.'),
+                    'foto': nueva, 'vistos': sorted(vistos), 'cobradas': cobradas}
+    return {'activas': activas, 'cobradas': cobradas}, estado_nuevo
 
 
 def tienda_rachas(rch, dids):
@@ -410,13 +455,20 @@ def correr(ahora=None, aplicar=False, precios=None, datos=None):
     pool, evs, _R = datos or MW.cargar_todo()
     res = resolver(precios, evs, ahora)
     a = _arranque()
-    rch = rachas(evs, set(cabezas(pool)), a)
+    try:
+        with io.open(ESTADO_RACHAS, encoding='utf-8') as f:
+            est_r = json.load(f)
+    except (OSError, ValueError):
+        est_r = None
+    rch, est_r2 = rachas(pool, evs, est_r, set(cabezas(pool)), ahora)
     out = {'_leeme': 'El precio por cabeza: lo arma bot/precios.py en el ciclo (paso 2b4). Las '
                      'reglas y los números viven en ese archivo.',
            'precios': res, 'suma': suma(res, a, rch), 'rachas': rch}
     if aplicar:
         with io.open(SALIDA, 'w', encoding='utf-8') as f:
             json.dump(out, f, ensure_ascii=False, indent=1)
+        with io.open(ESTADO_RACHAS, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(est_r2, f, ensure_ascii=False, indent=1)
         _subir(config(ahora, pool), CLAVE_KV, 'lo que valida el Worker')
         # 🔑 y lo que el Most Wanted paga en Tienda (Dlx: «b»), por el mismo camino. 🔥 Y quién jugó qué
         # días, para la racha diaria y los niveles (`bot/racha.py`)
@@ -477,27 +529,36 @@ def _prueba_rachas():
     import datetime as _dt
     malos = []
     t0 = _dt.datetime(2026, 12, 8, 1, tzinfo=_dt.timezone.utc)
-    duelo = lambda a, b, g: ([[a], [b]], {g}, '')
-    evs = [{'n': i, 't': t0 + _dt.timedelta(hours=i), 'nombre': 'E%d' % i, 'sv': 'FFA', 'part': 8,
-            'rondas': [[duelo('Ana', 'X%d' % i, 'Ana')]]} for i in range(4)]
-    evs.append({'n': 9, 't': t0 + _dt.timedelta(hours=9), 'nombre': 'E9', 'sv': 'FFA', 'part': 8,
-                'rondas': [[duelo('Ana', 'Bea', 'Bea')]]})
-    r = rachas(evs[:4], cobra_desde=None)
-    if [(x['cabeza'], x['racha'], x['monto']) for x in r['activas']] != [('Ana', 4, 2000)]:
-        malos.append('cuatro duelos ganados seguidos: precio de la Liga de 2.000 (%s)' % r['activas'])
-    r = rachas(evs, cobra_desde=None)
-    if r['activas'] or [(x['cabeza'], x['racha'], x['monto'], x['por']) for x in r['cobradas']] != [('Ana', 4, 2000, [['Bea', 2000]])]:
-        malos.append('quien le rompe la racha la cobra entera, y la racha vuelve a cero')
-    if rachas(evs, cobra_desde='2026-12-09T00:00:00+00:00')['cobradas']:
-        malos.append('lo roto antes de RACHA_DESDE no se cobra (si no, se pagaba septiembre de golpe)')
-    if rachas(evs, validas={'Bea'}, cobra_desde=None)['cobradas']:
+    ev = {'n': 900, 't': t0, 'nombre': 'E', 'sv': 'FFA', 'part': 8,
+          'fase': {'Ana': 'Cuartos', 'Bea': 'Campeón', 'Cid': 'Cuartos'},
+          'rondas': [[([['Ana'], ['Bea']], {'Bea'}, ''), ([['Cid'], ['Dan']], {'Dan'}, '')], [([['Bea'], ['Dan']], {'Bea'}, '')]]}
+    pool = [{'raw': 'Ana', 'racha_act': 0, 'racha': 7}, {'raw': 'Bea', 'racha_act': 4, 'racha': 4},
+            {'raw': 'Cid', 'racha_act': 0, 'racha': 2}]
+    est = {'foto': {'Ana': [7, 7], 'Bea': [3, 3], 'Cid': [2, 2]}, 'vistos': [], 'cobradas': []}
+    r, e2 = rachas(pool, [ev], est, ahora=t0, cobra_desde=None)
+    if [(x['cabeza'], x['racha'], x['monto'], x['por']) for x in r['cobradas']] != [('Ana', 7, 4700, [['Bea', 4700]])]:
+        malos.append('Ana tenía 7 y no llegó: la cobra quien la eliminó, con el ×1,35 de su mejor racha (%s)' % r['cobradas'])
+    if [(x['cabeza'], x['racha'], x['monto']) for x in r['activas']] != [('Bea', 4, 2400)]:
+        malos.append('las activas salen del pool: Bea con 4 (%s)' % r['activas'])
+    r2, _e3 = rachas(pool, [ev], e2, ahora=t0, cobra_desde=None)
+    if len(r2['cobradas']) != 1:
+        malos.append('un evento ya mirado no se cobra dos veces')
+    r3, e4 = rachas(pool, [ev], None, ahora=t0, cobra_desde=None)
+    if r3['cobradas'] or 900 not in e4['vistos']:
+        malos.append('la primera vuelta sólo saca la foto: no cobra lo viejo')
+    if rachas(pool, [ev], est, ahora=t0, cobra_desde='2026-12-09T00:00:00+00:00')[0]['cobradas']:
+        malos.append('lo de antes de RACHA_DESDE no se cobra (si no, se pagaba septiembre de golpe)')
+    if rachas(pool, [ev], est, ahora=t0, cobra_desde='2026-12-09T00:00:00+00:00')[0]['activas']:
+        malos.append('y antes de RACHA_DESDE tampoco se muestran')
+    if rachas(pool, [ev], est, validas={'Bea'}, ahora=t0, cobra_desde=None)[0]['cobradas']:
         malos.append('fuera de concurso (no está en las cabezas válidas): sin precio')
-    if monto_racha(2) or monto_racha(3) != 1500 or monto_racha(30) != RACHA_TOPE:
-        malos.append('el precio: desde %d duelos, %d por duelo, tope %d' % (RACHA_MIN, RACHA_POR, RACHA_TOPE))
-    tr = tienda_rachas(rachas(evs, cobra_desde=None), {'Bea': '123456789012345678'})
-    if list(tr.values()) != [['123456789012345678', 2000, int((t0 + _dt.timedelta(hours=9)).timestamp() * 1000)]]:
-        malos.append('lo cobrado va a la billetera de quien rompió la racha (%s)' % tr)
-    if suma([], None, rachas(evs, cobra_desde=None)) != {'Bea': 2000}:
+    if monto_racha(2) or monto_racha(3, 3) != 1700 or monto_racha(9, 9) != 6500 or monto_racha(40, 40) != RACHA_TOPE * RACHA_X_TOPE:
+        malos.append('el precio: desde %d, %d por evento hasta %d, ×(1 + %.2f × la mejor) hasta ×%.1f'
+                     % (RACHA_MIN, RACHA_POR, RACHA_TOPE, RACHA_X_MAX, RACHA_X_TOPE))
+    tr = tienda_rachas(r, {'Bea': '123456789012345678'})
+    if list(tr.values()) != [['123456789012345678', 4700, int(t0.timestamp() * 1000)]]:
+        malos.append('lo cobrado va a la billetera de quien la cortó (%s)' % tr)
+    if suma([], None, r) != {'Bea': 4700}:
         malos.append('y lo mismo a su Temporada')
     return malos
 
@@ -586,7 +647,7 @@ def _self_check():
     _mr = _prueba_rachas()
     for x in _mr:
         print('   🔴 ' + x)
-    ok(not _mr, '🔥 las rachas con precio: desde 3 duelos, la cobra quien la rompe (Tienda y Temporada), sólo desde el 07/12')
+    ok(not _mr, '🔥 las rachas con precio: la racha oficial, la mejor la multiplica, la cobra quien la corta, desde el 07/12')
     print('\n   %s\n' % ('todo bien' if not mal else '🔴 %d mal' % mal))
     return mal
 

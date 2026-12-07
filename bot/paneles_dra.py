@@ -393,6 +393,7 @@ def datos_precios(n=8):
         a = act.setdefault(k, {'n': k, 'monto': 0, 'puestos': 0, 'fin': ''})
         a['monto'] += int(x.get('monto') or 0)
         a['racha'] = int(x.get('racha') or 0)
+        a['maxima'] = int(x.get('maxima') or 0)
     for x in ps:
         if x.get('e') == 'activo':
             k = _limpio(x.get('cabeza'))
@@ -412,7 +413,7 @@ def pie_precio(a):
     """La línea de abajo de cada afiche de «Cabezas con precio»: quién puso y hasta cuándo, o la racha. Pura."""
     partes = []
     if a.get('racha'):
-        partes.append('🔥 racha de %d' % a['racha'])
+        partes.append('🔥 racha de %d' % a['racha'] + (' (récord %d)' % a['maxima'] if (a.get('maxima') or 0) > a['racha'] else ''))
     if a.get('puestos'):
         partes.append('%d puestos' % a['puestos'] if a['puestos'] > 1 else '1 puesto')
     vence = (' · vence ' + _e(_cuando(a['fin']).split(' · ')[0])) if a.get('fin') else ''
