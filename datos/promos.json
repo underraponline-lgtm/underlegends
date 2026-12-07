@@ -20,7 +20,7 @@
 "1344154215924371508"
 ]
 },
-"canales_t": "2026-12-06T02:59:59Z",
+"canales_t": "2026-12-07T03:06:32Z",
 "ult": {
 "1498327465251045418": "1579308112039378954",
 "937392432276992010": "1574523703692230799",
@@ -88,6 +88,25 @@
 }
 ],
 "liga": [
+{
+"id": "v-iuAwCwT3XPM",
+"o": "liga",
+"por": "socio",
+"t": "2026-12-07T02:54:37Z",
+"sv": "DRA",
+"quien": [
+"Oasis",
+"Leonart",
+"Abyssus",
+"Snow"
+],
+"url": "https://www.youtube.com/watch?v=iuAwCwT3XPM",
+"plat": "yt",
+"vid": "iuAwCwT3XPM",
+"tit": "Oasis + Neo + Tam + Leonart vs Abyssus + bruno + Snow + Lilñaño · Final #batallasderap #freestyle",
+"de": "",
+"img": "https://i.ytimg.com/vi/iuAwCwT3XPM/hqdefault.jpg"
+},
 {
 "id": "v-rEhoU8ljs8k",
 "o": "liga",
