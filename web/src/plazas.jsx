@@ -321,7 +321,14 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
     const s = Math.min(ZOOM_MAX, Math.max(1, (Math.min(cx, cy) * 0.92) / radioEnCuadro(foco, radio)));
     return encuadrar({ s, tx: cx - x * s, ty: cy - y * s });
   };
-  useEffect(() => { setZ(inicial()); }, [z0, px, alto]); // eslint-disable-line react-hooks/exhaustive-deps
+  // 🖐️ TOCAR UN PUNTO NO MUEVE EL MAPA (07/12/2026, Dlx: «te juro, presiono acá y esto se mueve, no me deja ver qué plaza
+  // hay»). Con «Todos» elegido, tocar un punto elige su país (para el cartel), y el cambio de país volvía a encuadrar el
+  // mapa en ese país: el punto se iba lejos y el globo quedaba apuntando a la nada. Si el cambio vino de un toque, la
+  // vista se queda donde la dejaste; elegir un país en la lista sí la encuadra
+  // (una VENTANA y no una marca de un solo uso: el cambio de país mueve la caja y a veces también el alto, y el segundo
+  // reencuadre se llevaba el mapa igual)
+  const quieto = useRef(0);
+  useEffect(() => { if (Date.now() < quieto.current) return; setZ(inicial()); }, [z0, px, alto]); // eslint-disable-line react-hooks/exhaustive-deps
   const gesto = useRef({ ps: new Map(), movio: false, d0: 0, z: null });
   const enCuadro = (e) => { const b = ref.current.getBoundingClientRect(); return [(e.clientX - b.left) / px, (e.clientY - b.top) / px]; };
   const abajo = (e) => {
@@ -489,7 +496,28 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
             const solo = g.vis === 0;
             const sel = ciudad === g.cc + '|' + g.ciudad;
             const r = (n >= 10 ? 15 : 13) * u;
-            const toca = () => onPin(g, sel);
+            const toca = () => {
+              quieto.current = Date.now() + 1200;
+              // ⚓ y LA PÁGINA TAMPOCO SALTA: el país elegido cambia «Lo que viene», que está arriba del mapa (con Colombia se
+              // achicaba 360 px), y todo lo de abajo subía de golpe. Se mide el mapa antes y después y se compensa
+              const el = ref.current, y0 = el ? el.getBoundingClientRect().top : 0;
+              onPin(g, sel);
+              // cuadro a cuadro durante ~medio segundo (lo de arriba puede cambiar en más de una vuelta), sin animación, y se
+              // suelta si la persona mueve la página
+              let n = 0, suelta = false;
+              const soltar = () => { suelta = true; };
+              window.addEventListener('wheel', soltar, { passive: true, once: true });
+              window.addEventListener('touchmove', soltar, { passive: true, once: true });
+              const paso = () => {
+                if (suelta || !el || !el.isConnected) return;
+                const bb = el.getBoundingClientRect(), k = bb.width / (el.offsetWidth || bb.width) || 1;
+                const d = (bb.top - y0) / k;
+                if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' });
+                if ((n += 1) < 32) requestAnimationFrame(paso);
+                else { window.removeEventListener('wheel', soltar); window.removeEventListener('touchmove', soltar); }
+              };
+              requestAnimationFrame(paso);
+            };
             return (
               <g key={g.cc + g.ciudad} className={'plc-pin' + (solo ? ' apagado' : '') + (sel ? ' sel' : '') + (conF && !solo ? ' fecha' : '') + (!cerca && cc && cc !== CERCA && g.cc !== cc ? ' otro' : '')}
                 transform={'translate(' + x + ' ' + y + ')'} role="button" tabIndex={0}
