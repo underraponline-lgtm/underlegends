@@ -4438,7 +4438,8 @@
  "sylver": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sylver/servidor.webp",
   "sv-ddf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sylver/sv-ddf.webp",
-  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sylver/sv-dra.webp"
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sylver/sv-dra.webp",
+  "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sylver/temporada.webp"
  },
  "tav": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/tav/servidor.webp",
@@ -4611,6 +4612,11 @@
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/trelok/sv-ffa.webp",
   "sv-frz": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/trelok/sv-frz.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/trelok/temporada.webp"
+ },
+ "trop": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/trop/servidor.webp",
+  "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/trop/sv-ch.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/trop/sv-dra.webp"
  },
  "trot": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/trot/bloq-competitivo.webp",
