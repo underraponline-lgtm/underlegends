@@ -127,7 +127,6 @@
    "dobles": 24,
    "elite": true,
    "fenix": 1,
-   "infalt": true,
    "perf": 2,
    "relampago": true,
    "rev": 2,
@@ -172,7 +171,6 @@
    "cab": 3,
    "dcor": true,
    "dobles": 18,
-   "infalt": true,
    "perf": 2,
    "relampago": true,
    "rev": 1,
@@ -260,9 +258,7 @@
    "cab": 1,
    "dcor": true,
    "dobles": 7,
-   "infalt": true,
    "perf": 2,
-   "podsem": true,
    "relampago": true,
    "rev": 1,
    "rey": true,
@@ -913,7 +909,6 @@
   "tg_t": {
    "busc": 1,
    "dobles": 24,
-   "infalt": true,
    "perf": 2,
    "relampago": true,
    "svc": 2,
@@ -1277,7 +1272,6 @@
   "tg_t": {
    "busc": 2,
    "dobles": 9,
-   "infalt": true,
    "perf": 1,
    "solo": 1,
    "svc": 1,
@@ -1396,7 +1390,6 @@
   "rango": "B",
   "tg_t": {
    "dobles": 13,
-   "infalt": true,
    "perf": 1,
    "solo": 1,
    "svc": 2,
@@ -2357,7 +2350,6 @@
   "rango": "B",
   "tg_t": {
    "dobles": 7,
-   "infalt": true,
    "rev": 1,
    "svc": 1,
    "trios": 1
@@ -16692,10 +16684,7 @@
   "pos": 536,
   "fc": true,
   "total": 274,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "Karumailafmasha🇹🇼",
@@ -16791,10 +16780,7 @@
   "pos": 539,
   "fc": true,
   "total": 274,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "Pulido",
@@ -18590,10 +18576,7 @@
   "pos": 587,
   "fc": true,
   "total": 274,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "FOTOSÍNTESIS",
@@ -18882,10 +18865,7 @@
   "pos": 591,
   "fc": true,
   "total": 274,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "Steven🇨🇴",
@@ -22288,10 +22268,7 @@
   "pos": 677,
   "fc": true,
   "total": 274,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "ZACK 🇺🇸",
@@ -26262,10 +26239,7 @@
   "pos": 791,
   "fc": true,
   "total": 274,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "Drexc",
@@ -26844,10 +26818,7 @@
   "pos": 809,
   "fc": true,
   "total": 274,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "Zaza B🇭🇹",

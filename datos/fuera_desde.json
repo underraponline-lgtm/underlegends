@@ -1,17 +1,6 @@
 {
  "_leeme": "El reloj de bot/fuera.py: desde qué día le sobra cada tarjeta a cada carpeta de R2 (`verificados.puede()`). A los 7 días seguidos se borra esa tarjeta (Dlx, 27/09/2026). No se edita a mano.",
  "desde": {
-  "flama": {
-   "bloq-competitivo": "2026-11-30",
-   "competitivo": "2026-11-30",
-   "pais": "2026-11-30",
-   "servidor": "2026-11-30",
-   "sv-acad": "2026-11-30",
-   "sv-ch": "2026-11-30",
-   "sv-dra": "2026-11-30",
-   "sv-frz": "2026-11-30",
-   "sv-sr": "2026-11-30"
-  },
   "khalil": {
    "bloq-competitivo": "2026-12-02",
    "bloq-pais": "2026-12-02",
@@ -32,19 +21,6 @@
    "sv-dra": "2026-12-02",
    "sv-sr": "2026-12-02"
   },
-  "noone": {
-   "bloq-competitivo": "2026-11-30",
-   "bloq-pais": "2026-11-30",
-   "competitivo": "2026-11-30",
-   "pais": "2026-11-30",
-   "servidor": "2026-11-30",
-   "sv-dra": "2026-11-30",
-   "sv-ffa": "2026-11-30",
-   "sv-frz": "2026-11-30",
-   "sv-sr": "2026-11-30",
-   "sv-urbf": "2026-11-30",
-   "temporada": "2026-11-30"
-  },
   "seb": {
    "servidor": "2026-12-03",
    "sv-dra": "2026-12-03"
@@ -55,16 +31,8 @@
   }
  },
  "pasaban": 457,
- "cuando": "2026-12-07T04:53:39Z",
+ "cuando": "2026-12-07T05:09:58Z",
  "borradas": [
-  [
-   "didyer",
-   "2026-10-19"
-  ],
-  [
-   "dios",
-   "2026-10-19"
-  ],
   [
    "dominick",
    "2026-10-19"
@@ -856,6 +824,14 @@
   [
    "jeixder",
    "2026-12-06"
+  ],
+  [
+   "flama",
+   "2026-12-07"
+  ],
+  [
+   "noone",
+   "2026-12-07"
   ]
  ]
 }
