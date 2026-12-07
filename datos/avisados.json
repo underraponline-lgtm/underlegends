@@ -6508,7 +6508,7 @@
    "Trot": 13
   },
   "fecha": "11/10",
-  "firma": "d9e73199374e11df",
+  "firma": "99a0f3b2de357bcc",
   "msg": "1558907910707224587",
   "nombre": "RED BULL NACIONAL ESPAÑA T.5",
   "num": 448,
@@ -9436,7 +9436,7 @@
    "Zignos": 19
   },
   "fecha": "12/10",
-  "firma": "47ba2bf7781ed516",
+  "firma": "ae08d2a3e0493b6c",
   "msg": "1559587802864295988",
   "nombre": "GODZ",
   "num": 460,
@@ -12549,7 +12549,7 @@
    "Vargas": 1
   },
   "fecha": "14/10",
-  "firma": "7d213c67f45081cf",
+  "firma": "8b95d6efe5c83250",
   "msg": "1560070688113688601",
   "nombre": "FF Freestyle Clasico",
   "num": 473,
@@ -18533,7 +18533,7 @@
    "Velatz": 38
   },
   "fecha": "21/10",
-  "firma": "f7327c7570da97ae",
+  "firma": "a00c4b0279cd5871",
   "msg": "1562607463755161734",
   "nombre": "SNAKE INSIGNIA 6 8",
   "num": 496,
@@ -23989,7 +23989,7 @@
    "Vilca": 1
   },
   "fecha": "14/10",
-  "firma": "7bb71b928a3e1277",
+  "firma": "f3bb8c2782068a2a",
   "msg": "1564147696351191051",
   "nombre": "GG SANGRERAP 1",
   "num": 521,
@@ -24157,7 +24157,7 @@
    "Vandu": 35
   },
   "fecha": "20/10",
-  "firma": "7322911390aa9b5c",
+  "firma": "562b36136cc2202a",
   "msg": "1564147704035151906",
   "nombre": "RAP SIN GROSERIAS 2",
   "num": 522,
@@ -24303,7 +24303,7 @@
    "Vilca": 1
   },
   "fecha": "21/10",
-  "firma": "a8c010d30daa5816",
+  "firma": "8f1a4bdfb1306aa7",
   "msg": "1564147707952758815",
   "nombre": "- RED BULL TORNEO DE PLAZAS 2026 -",
   "num": 523,
@@ -30599,7 +30599,7 @@
    "Walker": 8
   },
   "fecha": "30/10",
-  "firma": "2898f3227277b6c8",
+  "firma": "0733be668fb86179",
   "msg": "1565898869114413108",
   "nombre": "IDS V.3",
   "num": 549,
@@ -31569,7 +31569,7 @@
    "Velatz": 41
   },
   "fecha": "31/10",
-  "firma": "a6f2722a05c4e37d",
+  "firma": "7202580845d95a49",
   "msg": "1566227272355020941",
   "nombre": "SNAKE INSIGNIA 7 8",
   "num": 553,
@@ -33790,7 +33790,7 @@
    "OEP": 2
   },
   "fecha": "03/11",
-  "firma": "1693409dc0442819",
+  "firma": "c81461812264c309",
   "msg": "1567309579967144037",
   "nombre": "Rayos y Centellas",
   "num": 564,
@@ -38687,7 +38687,7 @@
    "oriuz": 7
   },
   "fecha": "03/11",
-  "firma": "fc9e932de1324ee4",
+  "firma": "b30d4def78f21966",
   "msg": "1569508038820237324",
   "nombre": "SIX SEVEN STYLE",
   "num": 585,
@@ -42513,7 +42513,7 @@
    "oriuz": 7
   },
   "fecha": "20/10",
-  "firma": "bb6e42b900378712",
+  "firma": "85542fd2126b5ad3",
   "msg": "1570247714254360748",
   "nombre": "MINI COMPE LLAVES",
   "num": 606,
@@ -45806,7 +45806,7 @@
    "crakero": 7
   },
   "fecha": "12/11",
-  "firma": "5df8f173e8fb99bc",
+  "firma": "7d3cbe08bb32066a",
   "msg": "1570578147399827479",
   "nombre": "CUPO A LA MULTIVERS",
   "num": 624,
@@ -45947,7 +45947,7 @@
    "crakero": 8
   },
   "fecha": "12/11",
-  "firma": "61c306de24d70350",
+  "firma": "3d309b4b41649786",
   "msg": "1570581400896278600",
   "nombre": "- LIGA INMORTAL -",
   "num": 625,
@@ -47419,7 +47419,7 @@
    "jazi": 2
   },
   "fecha": "13/11",
-  "firma": "93e387ce31ddd777",
+  "firma": "d146dd4e06d565ca",
   "msg": "1570957683136139355",
   "nombre": "SNAKE INSIGNIA 8 8",
   "num": 631,
@@ -50012,7 +50012,7 @@
    "compare": 1
   },
   "fecha": "15/11",
-  "firma": "35482df8e1114074",
+  "firma": "a796092bad0c39d1",
   "msg": "1571635394460516385",
   "nombre": "FU BATTLE NIGHT",
   "num": 646,
@@ -56776,7 +56776,7 @@
    "Xubaru": 14
   },
   "fecha": "22/11",
-  "firma": "eba348e410364c31",
+  "firma": "cb5fa9d41405a613",
   "msg": "1574226556270936128",
   "nombre": "INICIO DEL FIN VOL.1",
   "num": 677,
@@ -71977,6 +71977,156 @@
     "Assuan",
     "Octavos",
     1250
+   ]
+  ],
+  "v": 2
+ },
+ "763": {
+  "antes": {
+   "Assuan": [
+    292,
+    103,
+    true
+   ],
+   "Daulinov": [
+    707,
+    680,
+    true
+   ],
+   "EmiZor": [
+    296,
+    109,
+    true
+   ],
+   "Leonart": [
+    65,
+    79,
+    false
+   ],
+   "NXUZ": [
+    22,
+    22,
+    false
+   ],
+   "Noone": [
+    309,
+    138,
+    true
+   ],
+   "Raezer": [
+    175,
+    319,
+    false
+   ],
+   "Vandu": [
+    11,
+    11,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Assuan",
+    "Vandu",
+    "Assuan"
+   ],
+   [
+    "Leonart",
+    "NXUZ",
+    "Leonart"
+   ],
+   [
+    "Noone",
+    "Daulinov",
+    "Noone"
+   ],
+   [
+    "Raezer",
+    "EmiZor",
+    "Raezer"
+   ],
+   [
+    "Leonart",
+    "Assuan",
+    "Leonart"
+   ],
+   [
+    "Raezer",
+    "Noone",
+    "Raezer"
+   ],
+   [
+    "Assuan",
+    "Noone",
+    "Assuan"
+   ],
+   [
+    "Raezer",
+    "Leonart",
+    "Raezer"
+   ]
+  ],
+  "ev_antes": {
+   "Assuan": 11,
+   "Daulinov": 1,
+   "EmiZor": 20,
+   "Leonart": 20,
+   "NXUZ": 70,
+   "Noone": 13,
+   "Raezer": 1,
+   "Vandu": 61
+  },
+  "fecha": "06/12",
+  "noche": true,
+  "nombre": "- RED BULL MÉXICO -",
+  "num": 763,
+  "participantes": 8,
+  "sello": {
+   "Raezer": "f1a078ca4b9b:fc80e10c1b4e"
+  },
+  "sv": "FRZ",
+  "t": "2026-12-07T00:25:19Z",
+  "tabla": [
+   [
+    "Raezer",
+    "Campeón",
+    7500
+   ],
+   [
+    "Leonart",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Assuan",
+    "Tercero",
+    4000
+   ],
+   [
+    "Noone",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Vandu",
+    "Cuartos",
+    2000
+   ],
+   [
+    "NXUZ",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Daulinov",
+    "Cuartos",
+    2000
+   ],
+   [
+    "EmiZor",
+    "Cuartos",
+    2000
    ]
   ],
   "v": 2

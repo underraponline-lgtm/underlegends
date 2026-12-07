@@ -2025,6 +2025,14 @@
   [758, "05/12", "FVS", "cuartos", "Thaniel", "Blaax", "Thaniel", "Blaax"],
   [758, "05/12", "FVS", "semifinales", "Force", "Saiko", "Force", "Saiko"],
   [758, "05/12", "FVS", "semifinales", "Makmah", "Thaniel", "Makmah", "Thaniel"],
-  [758, "05/12", "FVS", "final", "Makmah", "Force", "Makmah", "Force", "ganador según #veredictos"]
+  [758, "05/12", "FVS", "final", "Makmah", "Force", "Makmah", "Force", "ganador según #veredictos"],
+  [763, "06/12", "FRZ", "cuartos", "Assuan", "Vandu", "Assuan", "Vandu"],
+  [763, "06/12", "FRZ", "cuartos", "Leonart", "NXUZ", "Leonart", "NXUZ"],
+  [763, "06/12", "FRZ", "cuartos", "Noone", "Daulinov", "Noone", "Daulinov"],
+  [763, "06/12", "FRZ", "cuartos", "Raezer", "EmiZor", "Raezer", "EmiZor"],
+  [763, "06/12", "FRZ", "semifinales", "Leonart", "Assuan", "Leonart", "Assuan"],
+  [763, "06/12", "FRZ", "semifinales", "Raezer", "Noone", "Raezer", "Noone"],
+  [763, "06/12", "FRZ", "tercer lugar", "Assuan", "Noone", "Assuan", "Noone"],
+  [763, "06/12", "FRZ", "final", "Raezer", "Leonart", "Raezer", "Leonart"]
  ]
 }

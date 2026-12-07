@@ -28,13 +28,13 @@
    "titulo": "[FFA] FFA CREW"
   },
   "Follombia": {
-   "firma": "0830646c52405e38",
+   "firma": "947a4154a60324d9",
    "hilo": "1576364789414895828",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-e884d0536a.png",
    "img_h": "e884d0536a",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2026-12-06T16:37:54Z",
+   "t": "2026-12-07T00:34:57Z",
    "tags": [
     "1576364129806192691"
    ],
@@ -67,13 +67,13 @@
    "titulo": "[LN] Los norteños"
   },
   "METRICOS": {
-   "firma": "789c232d50c79866",
+   "firma": "36def49d17b3cec1",
    "hilo": "1576364907388211304",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-e6a5a4ea75.png",
    "img_h": "e6a5a4ea75",
    "mas": [],
    "msg": "1576364907388211304",
-   "t": "2026-12-06T16:38:00Z",
+   "t": "2026-12-07T00:34:59Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -143,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "30d2204b5cc7d456",
+ "info_h": "63dd7e5348a68328",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -485,13 +485,13 @@
    "titulo": "[FFS] FFS League"
   },
   "FRZ": {
-   "firma": "2bda97d14be07bb9",
+   "firma": "3d52edceddd94e54",
    "hilo": "1576365430279503936",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/frz-2e25df5cad.png",
    "img_h": "2e25df5cad",
    "mas": [],
    "msg": "1576365430279503936",
-   "t": "2026-12-06T01:35:52Z",
+   "t": "2026-12-07T00:35:01Z",
    "tags": [
     "1501024637276917831"
    ],
@@ -605,5 +605,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-06T23:35:05Z"
+ "t": "2026-12-07T00:35:03Z"
 }

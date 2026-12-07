@@ -177,7 +177,7 @@
 "temporada"
 ]
 },
-"miniboy": {
+"nxuz": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -186,7 +186,7 @@
 "temporada"
 ]
 },
-"nxuz": {
+"miniboy": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -607,6 +607,15 @@
 "temporada"
 ]
 },
+"leonart": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "gocho": {
 "rg": "C",
 "c": [
@@ -619,15 +628,6 @@
 "deuxs": {
 "rg": "C",
 "c": []
-},
-"leonart": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "lilnano": {
 "rg": "C",
@@ -751,6 +751,10 @@
 "temporada"
 ]
 },
+"assuan": {
+"rg": "C",
+"c": []
+},
 "numberve": {
 "rg": "D",
 "c": [
@@ -803,10 +807,6 @@
 ]
 },
 "eclipsito": {
-"rg": "D",
-"c": []
-},
-"assuan": {
 "rg": "D",
 "c": []
 },
@@ -1021,12 +1021,12 @@
 "rg": "",
 "c": []
 },
-"vr": {
-"rg": "D",
-"c": []
-},
 "noone": {
 "rg": "E",
+"c": []
+},
+"vr": {
+"rg": "D",
 "c": []
 },
 "ardean": {
@@ -2983,14 +2983,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-22T23:31:27Z",
-"quien": [
-"Kravitz"
-],
-"carta": "pais"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-22T23:31:27Z",
@@ -6514,6 +6506,15 @@
 "abyssus"
 ],
 "racha": 5
+},
+{
+"tipo": "rango",
+"t": "2026-12-07T00:34:31Z",
+"quien": [
+"Assuan"
+],
+"rg": "C",
+"primero": false
 }
 ],
 "noche_antes": {
@@ -8698,8 +8699,8 @@
 "tipo": "resnoche",
 "t": "2026-12-07T08:00:00Z",
 "dia": "2026-12-06",
-"eventos": 1,
-"part": 25,
+"eventos": 2,
+"part": 33,
 "campeones": [
 {
 "ev": "HEINEKEN FREE",
@@ -8723,29 +8724,46 @@
 "oasis"
 ]
 ]
+},
+{
+"ev": "- RED BULL MÉXICO -",
+"sv": "FRZ",
+"ll": 763,
+"quien": [
+[
+"Raezer",
+""
+]
+]
 }
 ],
 "suman": [
 {
 "n": "Leonart",
 "k": "leonart",
-"pts": 4250,
+"pts": 9250,
+"ev": 2
+},
+{
+"n": "Raezer",
+"k": "",
+"pts": 7500,
 "ev": 1
 },
 {
-"n": "Tam",
-"k": "tam",
-"pts": 3750,
-"ev": 1
-},
-{
-"n": "Lilñaño",
-"k": "lilnano",
-"pts": 3625,
-"ev": 1
+"n": "Assuan",
+"k": "assuan",
+"pts": 5250,
+"ev": 2
 }
 ],
 "suben": [
+{
+"n": "Daulinov",
+"k": "",
+"de": 706,
+"a": 564
+},
 {
 "n": "GHV",
 "k": "",
@@ -8757,12 +8775,6 @@
 "k": "",
 "de": 259,
 "a": 225
-},
-{
-"n": "Leonart",
-"k": "leonart",
-"de": 74,
-"a": 65
 }
 ],
 "sorpresas": []
@@ -8904,7 +8916,7 @@
 "teito": 0,
 "keider": 0,
 "andres": 0,
-"leonart": 1,
+"leonart": 2,
 "lvel": 0,
 "dynoco": 0,
 "marcos": 0,

@@ -77710,5 +77710,149 @@
    "min": 110,
    "v": 1
   }
+ },
+ "763": {
+  "dia": "2026-12-06",
+  "escala": "8-15",
+  "fecha": "06/12",
+  "links": [
+   "https://discord.com/channels/838593179187544064/838595860275003402/1579279604089364534"
+  ],
+  "n": 763,
+  "nombre": "- RED BULL MÉXICO -",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Assuan",
+       "Vandu"
+      ],
+      "Assuan",
+      ""
+     ],
+     [
+      [
+       "Leonart",
+       "NXUZ"
+      ],
+      "Leonart",
+      ""
+     ],
+     [
+      [
+       "Noone",
+       "Daulinov"
+      ],
+      "Noone",
+      ""
+     ],
+     [
+      [
+       "Raezer",
+       "EmiZor"
+      ],
+      "Raezer",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Leonart",
+       "Assuan"
+      ],
+      "Leonart",
+      ""
+     ],
+     [
+      [
+       "Raezer",
+       "Noone"
+      ],
+      "Raezer",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Assuan",
+       "Noone"
+      ],
+      "Assuan",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "Raezer",
+       "Leonart"
+      ],
+      "Raezer",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FRZ",
+  "tabla": [
+   [
+    "Raezer",
+    "Campeón",
+    7500
+   ],
+   [
+    "Leonart",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Assuan",
+    "Tercero",
+    4000
+   ],
+   [
+    "Noone",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Daulinov",
+    "Cuartos",
+    2000
+   ],
+   [
+    "EmiZor",
+    "Cuartos",
+    2000
+   ],
+   [
+    "NXUZ",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vandu",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 47,
+   "v": 1
+  }
  }
 }

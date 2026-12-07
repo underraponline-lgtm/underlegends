@@ -3140,5 +3140,31 @@
   "sv": "CH",
   "t_pregunta": "2026-12-06T06:24:55+00:00"
  },
+ "1579246969690267803": {
+  "autor": "1345454905325781012",
+  "canal": "1470097588635176960",
+  "canal_pregunta": "1470097588635176960",
+  "cuando": "2026-12-06T21:23:38.564000+00:00",
+  "donde": "llave",
+  "evento": "19 CUP DISCORD",
+  "fecha": "06/12",
+  "llave": "1579246969690267803",
+  "pregunta": "1579292616661405788",
+  "preguntada": "2026-12-06 7:25 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "SF1",
+     "SF2"
+    ],
+    "ronda": "FINAL"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": false,
+  "staff_probado": false,
+  "sv": "DDF",
+  "t_pregunta": "2026-12-07T00:25:02+00:00"
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }
