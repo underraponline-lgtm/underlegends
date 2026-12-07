@@ -80,13 +80,13 @@
    "titulo": "[MTR] METRICOS"
   },
   "Rap tico": {
-   "firma": "36ca7fbce5b23554",
+   "firma": "c7a29100ff0c4255",
    "hilo": "1576364950174044361",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/raptico-6d80ce8eff.png",
-   "img_h": "6d80ce8eff",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/raptico-3ab4ca0bc2.png",
+   "img_h": "3ab4ca0bc2",
    "mas": [],
    "msg": "1576364950174044361",
-   "t": "2026-12-06T22:39:09Z",
+   "t": "2026-12-07T02:35:17Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -119,13 +119,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "eafaae9203f48317",
+   "firma": "48688090c037ca80",
    "hilo": "1579265987377897493",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-3884c6331f.png",
-   "img_h": "3884c6331f",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-6a134d0d70.png",
+   "img_h": "6a134d0d70",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-06T22:39:13Z",
+   "t": "2026-12-07T02:35:20Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -143,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "63dd7e5348a68328",
+ "info_h": "9a69016d13d23fa2",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -605,5 +605,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-07T01:36:47Z"
+ "t": "2026-12-07T02:35:22Z"
 }
