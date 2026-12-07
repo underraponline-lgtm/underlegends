@@ -175,7 +175,7 @@ h1{font-weight:900;font-stretch:118%;font-size:clamp(20px,3vh,26px);line-height:
       <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/ranking.webp?v=3" alt="" width="640" height="336" style="object-position:45% 30%">
       <video class="clip" data-src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/ranking.mp4?v=3" muted playsinline preload="none" aria-hidden="true" style="object-position:45% 30%"></video>
       <i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h4V10H3v10Zm7 0h4V4h-4v16Zm7 0h4v-7h-4v7Z"/></svg></i>
-      <b>Rankings</b><span id="rk">Temporada, global y más</span>
+      <b>Rankings</b><span id="rk">+1000 raperos</span>
     </a>
     <a class="t web" href="/freestyle-rap/plazas">
       <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/plazas.webp?v=3" alt="" width="640" height="336" style="object-position:45% 30%">
@@ -263,7 +263,7 @@ h1{font-weight:900;font-stretch:118%;font-size:clamp(20px,3vh,26px);line-height:
   // 🗓️ lo de hoy, del mismo /api/lobby que la página. Sin datos, la ficha dice lo de siempre
   fetch('/api/lobby', { headers: { accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (L) {
     if (!L) return;
-    if (L.gente) document.getElementById('rk').textContent = Number(L.gente).toLocaleString('es') + ' en el ranking';
+    // Rankings dice «+1000 raperos», fijo: el número de la marca, igual que en Instagram (Dlx, 06/12/2026: «+1000 en todo»)
     var ahora = Date.now(), vivoMs = (Number(L.vivo_min) || 90) * 60000, hoy = new Date().toDateString();
     // sin hora (`sin_hora`), `cuando` es cuándo se anunció: sigue en pie el resto del día. Ni los que un servidor
     // nombró «RED BULL…»: en una página de la marca se leen como oficiales (la regla de los shorts desde la 8.91)
