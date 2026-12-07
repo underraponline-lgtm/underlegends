@@ -297,9 +297,59 @@ def nombre_hilo(L):
     return ('👀 ¿Lo leí bien? · %s' % nombre_de(L))[:100]
 
 
-def _hilo(s, canal, msg, nom):
-    """`(id del hilo o '', código)`: el hilo sobre el mensaje de la llave, nuevo o el que ya tenía (Discord lo numera
-    igual que el mensaje). `''` si no hay permiso para crearlo; `(None, None)` si hay que probar en otra corrida."""
+def _codigo(r):
+    try:
+        return (r.json() or {}).get('code')
+    except ValueError:
+        return None
+
+
+def _barrer(s, canal, hilo=''):
+    """🧹 Borra del canal de la llave el «X started a thread: 👀 ¿Lo leí bien? · …» (tipo 18) que deja Discord al abrir un
+    hilo público (Dlx, 07/12/2026, con la captura de KOM VOL.14: «make sure to always eliminate these messages bc looks
+    ugly»). Sólo los del bot y con este nombre: nunca toca otro mensaje. Cuántos borró."""
+    try:
+        r = s.get('%s/channels/%s/messages?limit=50' % (API, canal), timeout=20)
+        ms = r.json() if r.status_code == 200 else []
+    except Exception:                                    # noqa: BLE001
+        return 0
+    n = 0
+    for m in ms if isinstance(ms, list) else []:
+        ref = (m.get('message_reference') or {}).get('channel_id')
+        if m.get('type') != 18 or not (m.get('author') or {}).get('bot') \
+                or not (str(m.get('content') or '').startswith('👀 ¿Lo leí bien?') or (hilo and ref == str(hilo))):
+            continue
+        try:
+            if s.delete('%s/channels/%s/messages/%s' % (API, canal, m['id']), timeout=20).status_code in (200, 204):
+                n += 1
+        except Exception:                                # noqa: BLE001
+            pass
+    return n
+
+
+def _hilo(s, canal, msg, nom, autor=''):
+    """`(id del hilo o '', código)`. 🔒 PRIVADO primero (Dlx, 07/12/2026: «it shouldn't do that if it is a private
+    one»): un hilo privado no deja el «X started a thread» en el canal de la llave y sólo lo ven el organizador (se lo
+    suma) y los mods. Sin permiso para hilos privados, el de antes: un hilo público sobre el mensaje de la llave
+    (Discord lo numera igual que el mensaje), y se barre el aviso que deja. `''` si no hay permiso para ninguno;
+    `(None, None)` si hay que probar en otra corrida."""
+    try:
+        r = s.post('%s/channels/%s/threads' % (API, canal), timeout=20,
+                   data=json.dumps({'name': nom[:100], 'type': 12, 'invitable': False, 'auto_archive_duration': 1440}))
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ ¿lo leí bien?: %s' % str(e)[:60])
+        return None, None
+    if r.status_code in (200, 201):
+        h = str(r.json().get('id') or '')
+        if autor:
+            try:
+                s.put('%s/channels/%s/thread-members/%s' % (API, h, autor), timeout=20)
+            except Exception:                            # noqa: BLE001
+                pass                                     # la mención de la pregunta también lo suma
+        _barrer(s, canal, h)
+        return h, r.status_code
+    if r.status_code == 429 or r.status_code >= 500:
+        return None, None
     try:
         r = s.post('%s/channels/%s/messages/%s/threads' % (API, canal, msg),
                    data=json.dumps({'name': nom[:100], 'auto_archive_duration': 1440}), timeout=20)
@@ -307,12 +357,10 @@ def _hilo(s, canal, msg, nom):
         print('   ⚠️ ¿lo leí bien?: %s' % str(e)[:60])
         return None, None
     if r.status_code in (200, 201):
-        return str(r.json().get('id') or msg), r.status_code
-    try:
-        code = (r.json() or {}).get('code')
-    except ValueError:
-        code = None
-    if code == 160004:                                    # la llave ya tiene su hilo: se pregunta en ése
+        h = str(r.json().get('id') or msg)
+        _barrer(s, canal, h)
+        return h, r.status_code
+    if _codigo(r) == 160004:                              # la llave ya tiene su hilo: se pregunta en ése
         return str(msg), 200
     if r.status_code == 429 or r.status_code >= 500:
         return None, None
@@ -337,7 +385,7 @@ def _preguntar(s, k, L, hoy):
     # 🧵 EN SU HILO, NO EN EL CANAL DE LLAVES (Dlx, 06/12/2026: «que cree eso en el hilo del organizador y le envíe eso
     # ahí, no en el canal de llaves»): un hilo sobre el mensaje de la llave, y la pregunta adentro. La mención de arriba
     # suma al organizador al hilo, así que le suena igual. Sin permiso para el hilo, el chat de staff: nunca el canal
-    hilo, cod_h = _hilo(s, canal, msg, nombre_hilo(L))
+    hilo, cod_h = _hilo(s, canal, msg, nombre_hilo(L), autor)
     if cod_h is None:
         return None
     cod, mid = (_postear(s, hilo, m) if hilo else (403, ''))
@@ -364,7 +412,7 @@ def _preguntar(s, k, L, hoy):
         return {'n': int(k), 'sv': L.get('sv'), 'sin': 'discord %s' % cod, 'dia_pregunta': hoy.isoformat()}
     print('   👀 #%s %s · %s: %s' % (k, nombre_de(L)[:30], L.get('sv'), 'le pregunté a <@%s>%s' % (autor or 'nadie', ' (en el chat de staff)'
                                                                      if donde == 'staff' else '') if mid else 'sin permiso en ningún canal'))
-    return {'n': int(k), 'sv': L.get('sv'), 'autor': autor, 'canal': canal_p, 'msg': mid, 'donde': donde, 'v': 1,
+    return {'n': int(k), 'sv': L.get('sv'), 'autor': autor, 'canal': canal_p, 'msg': mid, 'donde': donde, 'v': 1, 'barrido': True,
             'huella': huella(L), 'url': url, 'dia_pregunta': hoy.isoformat(), 'preguntada': _ahora_et(),
             **({} if mid else {'sin': 'sin permiso'})}
 
@@ -385,7 +433,7 @@ def _editar(s, k, L, f):
         # 🧹 la confirmaron y se borró (el Worker, al tocar ✅): la llave cambió después, así que se pregunta otra vez en
         # su hilo (o en uno nuevo, si se fue entero). Sin mencionar: es la misma llave
         links = [p for p in map(partes_link, L.get('links') or []) if p]
-        hilo, cod_h = _hilo(s, links[-1][1], links[-1][2], nombre_hilo(L)) if links else ('', 403)
+        hilo, cod_h = _hilo(s, links[-1][1], links[-1][2], nombre_hilo(L), f.get('autor') or '') if links else ('', 403)
         if cod_h is None:
             return False
         cod, mid = _postear(s, hilo, m) if hilo else (403, '')
@@ -425,13 +473,28 @@ def correr(aplicar_=False):
             print('   🔁 editaría la pregunta de #%s (la llave cambió)' % k)
         print('   (simulacro: no escribí nada)')
         return 0
-    if nuevas or editar:
+    # 🧹 los «started a thread» que quedaron de antes del 07/12/2026 (y de las que no pudieron barrerse al abrir el hilo):
+    # una vuelta por canal de llave, sólo las preguntas de los últimos días que no se barrieron todavía
+    barrer = {}
+    for k, f in estado.items():
+        if f.get('donde') == 'hilo' and not f.get('barrido') and k in llaves                 and (hoy - datetime.date.fromisoformat(f.get('dia_pregunta') or '2000-01-01')).days <= 3:
+            links = [p for p in map(partes_link, llaves[k].get('links') or []) if p]
+            if links:
+                barrer.setdefault(links[-1][1], []).append(k)
+    if nuevas or editar or barrer:
         import requests
         import avisar as AV
         t = AV._token()
         if t:
             s = requests.Session()
             s.headers.update({'Authorization': 'Bot ' + t, 'Content-Type': 'application/json'})
+            for c, ks in barrer.items():
+                n = _barrer(s, c)
+                if n:
+                    print('   🧹 ¿lo leí bien?: borré %d aviso(s) de «started a thread» en el canal de la llave' % n)
+                for k in ks:
+                    estado[k]['barrido'] = True
+                cambio += 1
             hechas = 0
             for k in editar:
                 if hechas >= TOPE:
@@ -510,12 +573,39 @@ def self_check():
         def __init__(self, c, d): self.status_code, self.d, self.text = c, d, ''
         def json(self): return self.d
     class _S:
-        def __init__(self, r): self.r, self.cuerpo = r, None
-        def post(self, url, data=None, timeout=0): self.cuerpo = json.loads(data); return self.r
-    sn = _S(_R(201, {'id': '77'}))
-    if _hilo(sn, '2', '3', nombre_hilo(dict(L, nombre='X' * 200))) != ('77', 201) or len(sn.cuerpo['name']) > 100             or not sn.cuerpo['name'].startswith('👀 ¿Lo leí bien? · '):
-        malos.append('el hilo nuevo: su id y un nombre de hasta 100')
-    if _hilo(_S(_R(400, {'code': 160004})), '2', '3', 'x') != ('3', 200) or _hilo(_S(_R(403, {'code': 50013})), '2', '3', 'x')[0] != ''             or _hilo(_S(_R(429, {})), '2', '3', 'x') != (None, None):
+        """Discord de mentira: `rutas[(método, final de la url)]` = respuesta (o lista de respuestas, una por pedido)."""
+        def __init__(self, rutas): self.rutas, self.pedidos, self.cuerpo = rutas, [], None
+        def _r(self, m, url, data=None):
+            self.pedidos.append((m, url.replace(API, ''), json.loads(data) if data else None))
+            for (mm, fin), r in self.rutas.items():
+                if mm == m and url.endswith(fin):
+                    return r.pop(0) if isinstance(r, list) else r
+            return _R(404, {})
+        def post(self, url, data=None, timeout=0):
+            self.cuerpo = json.loads(data)
+            return self._r('POST', url, data)
+        def put(self, url, timeout=0): return self._r('PUT', url)
+        def get(self, url, timeout=0): return self._r('GET', url.split('?')[0])
+        def delete(self, url, timeout=0): return self._r('DELETE', url)
+    sis = [{'id': '90', 'type': 18, 'author': {'bot': True}, 'content': '👀 ¿Lo leí bien? · KOM VOL.14'},
+           {'id': '91', 'type': 18, 'author': {'bot': True}, 'content': 'otro hilo', 'message_reference': {'channel_id': '77'}},
+           {'id': '92', 'type': 18, 'author': {'bot': False}, 'content': '👀 ¿Lo leí bien? · X'},
+           {'id': '93', 'type': 0, 'author': {'bot': True}, 'content': '👀 ¿Lo leí bien? · X'}]
+    sn = _S({('POST', '/channels/2/threads'): _R(201, {'id': '77'}), ('PUT', '/thread-members/5'): _R(204, {}),
+             ('GET', '/channels/2/messages'): _R(200, sis), ('DELETE', '/messages/90'): _R(204, {}), ('DELETE', '/messages/91'): _R(204, {})})
+    if _hilo(sn, '2', '3', nombre_hilo(dict(L, nombre='X' * 200)), '5') != ('77', 201) or len(sn.cuerpo['name']) > 100 \
+            or not sn.cuerpo['name'].startswith('👀 ¿Lo leí bien? · ') or sn.cuerpo.get('type') != 12 or sn.cuerpo.get('invitable') is not False \
+            or ('PUT', '/channels/77/thread-members/5', None) not in sn.pedidos:
+        malos.append('el hilo nuevo: privado, su id, el organizador adentro y un nombre de hasta 100')
+    if sorted(p[1] for p in sn.pedidos if p[0] == 'DELETE') != ['/channels/2/messages/90', '/channels/2/messages/91']:
+        malos.append('el aviso «started a thread»: se borran sólo los del bot, de tipo 18 y de esta pregunta (%s)' % sn.pedidos)
+    sp = _S({('POST', '/channels/2/threads'): _R(403, {'code': 50013}), ('POST', '/messages/3/threads'): _R(201, {'id': '3'}),
+             ('GET', '/channels/2/messages'): _R(200, sis[:1]), ('DELETE', '/messages/90'): _R(204, {})})
+    if _hilo(sp, '2', '3', 'x') != ('3', 201) or ('DELETE', '/channels/2/messages/90', None) not in sp.pedidos:
+        malos.append('sin permiso para hilos privados: el público sobre la llave, y se barre su aviso')
+    if _hilo(_S({('POST', '/channels/2/threads'): _R(403, {}), ('POST', '/messages/3/threads'): _R(400, {'code': 160004})}), '2', '3', 'x') != ('3', 200) \
+            or _hilo(_S({('POST', '/threads'): _R(403, {'code': 50013})}), '2', '3', 'x')[0] != '' \
+            or _hilo(_S({('POST', '/channels/2/threads'): _R(429, {})}), '2', '3', 'x') != (None, None):
         malos.append('el hilo: el que ya tenía la llave, sin permiso nada, y un 429 se prueba después')
     # los cambios de la llave: otra imagen, se edita; la misma, no
     est = {'740': {'msg': '9', 'huella': huella(L), 'dia_pregunta': '2026-12-01', 'v': 1, 'autor': '5'}}
