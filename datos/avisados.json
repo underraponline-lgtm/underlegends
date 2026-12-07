@@ -23989,7 +23989,7 @@
    "Vilca": 1
   },
   "fecha": "14/10",
-  "firma": "76781ca9eb82bf8c",
+  "firma": "aa88c29c2f518077",
   "msg": "1564147696351191051",
   "nombre": "GG SANGRERAP 1",
   "num": 521,
@@ -24303,7 +24303,7 @@
    "Vilca": 1
   },
   "fecha": "21/10",
-  "firma": "a8c010d30daa5816",
+  "firma": "fbd568ecd455254a",
   "msg": "1564147707952758815",
   "nombre": "- RED BULL TORNEO DE PLAZAS 2026 -",
   "num": 523,
@@ -26930,7 +26930,7 @@
    "Teo": 17
   },
   "fecha": "27/10",
-  "firma": "8a8355ca3dd317be",
+  "firma": "09c9802c25a52545",
   "msg": "1564804334967980113",
   "nombre": "PRADERAP VOL.2",
   "num": 535,
@@ -39483,7 +39483,7 @@
    "Sin Limites": 47
   },
   "fecha": "08/11",
-  "firma": "3a61a34dcc7e8c0a",
+  "firma": "40359a49bd5c9f4d",
   "msg": "1569082568027017278",
   "nombre": "EL ULTIMO DIA DE DDF",
   "num": 589,
@@ -72388,6 +72388,142 @@
     "Nitrox",
     "Octavos",
     1250
+   ]
+  ],
+  "v": 2
+ },
+ "765": {
+  "antes": {
+   "1200": [
+    292,
+    92,
+    true
+   ],
+   "Andy": [
+    133,
+    190,
+    false
+   ],
+   "Calíz": [
+    40,
+    44,
+    false
+   ],
+   "Fin": [
+    145,
+    219,
+    false
+   ],
+   "Leyenda": [
+    304,
+    127,
+    true
+   ],
+   "Monet": [
+    289,
+    82,
+    true
+   ],
+   "Under": [
+    303,
+    126,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Under",
+    "Calíz",
+    "Under"
+   ],
+   [
+    "Monet",
+    "Leyenda",
+    "Monet"
+   ],
+   [
+    "Andy",
+    "Lvel 🇻🇪",
+    "Andy"
+   ],
+   [
+    "Fin",
+    "1200",
+    "Fin"
+   ],
+   [
+    "Under",
+    "Monet",
+    "Under"
+   ],
+   [
+    "Fin",
+    "Andy",
+    "Fin"
+   ],
+   [
+    "Under",
+    "Fin",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "1200": 25,
+   "Andy": 9,
+   "Calíz": 45,
+   "Fin": 7,
+   "Leyenda": 22,
+   "Monet": 17,
+   "Under": 16
+  },
+  "fecha": "09/11",
+  "nombre": "(sin titulo)",
+  "num": 765,
+  "participantes": 8,
+  "sello": {},
+  "sv": "LKR",
+  "t": "2026-12-07T05:25:11Z",
+  "tabla": [
+   [
+    "Under",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Fin",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Monet",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Andy",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Lvel 🇻🇪",
+    "Cuartos",
+    2000
+   ],
+   [
+    "1200",
+    "Cuartos",
+    2000
    ]
   ],
   "v": 2

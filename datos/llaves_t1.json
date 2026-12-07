@@ -78094,5 +78094,136 @@
    "min": 112,
    "v": 1
   }
+ },
+ "765": {
+  "dia": "2026-11-09",
+  "escala": "8-15",
+  "fecha": "09/11",
+  "links": [
+   "https://discord.com/channels/1558611504046153750/1558611505040064607/1569376186633687223"
+  ],
+  "n": 765,
+  "nombre": "(sin titulo)",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Under",
+       "Calíz"
+      ],
+      "Under",
+      ""
+     ],
+     [
+      [
+       "Monet",
+       "Leyenda"
+      ],
+      "Monet",
+      ""
+     ],
+     [
+      [
+       "Andy",
+       "Lvel 🇻🇪"
+      ],
+      "Andy",
+      ""
+     ],
+     [
+      [
+       "Fin",
+       "1200"
+      ],
+      "Fin",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Under",
+       "Monet"
+      ],
+      "Under",
+      ""
+     ],
+     [
+      [
+       "Fin",
+       "Andy"
+      ],
+      "Fin",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Under",
+       "Fin"
+      ],
+      "",
+      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "LKR",
+  "tabla": [
+   [
+    "Fin",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Under",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Andy",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Monet",
+    "Semifinal",
+    3500
+   ],
+   [
+    "1200",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Lvel 🇻🇪",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 35,
+   "v": 1
+  }
  }
 }
