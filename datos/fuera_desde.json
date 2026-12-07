@@ -25,13 +25,18 @@
    "servidor": "2026-12-03",
    "sv-dra": "2026-12-03"
   },
+  "trop": {
+   "servidor": "2026-12-07",
+   "sv-ch": "2026-12-07",
+   "sv-dra": "2026-12-07"
+  },
   "valofree": {
    "servidor": "2026-12-05",
    "sv-dra": "2026-12-05"
   }
  },
- "pasaban": 457,
- "cuando": "2026-12-07T08:18:19Z",
+ "pasaban": 456,
+ "cuando": "2026-12-07T17:12:39Z",
  "borradas": [
   [
    "dominick",
