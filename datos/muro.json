@@ -2984,14 +2984,6 @@
 },
 "cambios": [
 {
-"tipo": "tarjeta",
-"t": "2026-10-22T23:31:27Z",
-"quien": [
-"OKAM"
-],
-"carta": "pais"
-},
-{
 "tipo": "rango",
 "t": "2026-10-23T00:00:41Z",
 "quien": [
@@ -6515,6 +6507,16 @@
 ],
 "rg": "C",
 "primero": false
+},
+{
+"tipo": "svmeta",
+"t": "2026-12-07T00:45:29Z",
+"sv": "FRZ",
+"sem": "2026-11-30",
+"meta": [
+21,
+20
+]
 }
 ],
 "noche_antes": {
@@ -8817,6 +8819,7 @@
 "meta": [
 "2026-11-30",
 [
+"FRZ",
 "FVS",
 "UFLUC"
 ]

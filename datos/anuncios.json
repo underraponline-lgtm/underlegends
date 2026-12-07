@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-07T00:26:21+00:00",
+ "cuando": "2026-12-07T00:39:01+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9863,6 +9863,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Sadik 🇵🇷",
+   "quien": "sadik_11.",
+   "discord_id": "1209640635775066182",
+   "msg_id": "1579294498918236201",
+   "cuando": "2026-12-07T00:32:30"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45853,15 +45862,6 @@
    "discord_id": "897942226955563068",
    "msg_id": "1566265961059852440",
    "cuando": "2026-11-01T01:41:44"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "mi hno nc🇧🇳",
-   "quien": "funhorlavild",
-   "discord_id": "1426686911908675628",
-   "msg_id": "1566265900871458849",
-   "cuando": "2026-11-01T01:41:30"
   }
  ]
 }

@@ -1808,6 +1808,11 @@
     "EMBAJADOR",
     "t1",
     1795732028691
+   ],
+   "INTERNACIONAL": [
+    "INTERNACIONAL",
+    "t1",
+    1796604371707
    ]
   },
   "temporada": {
@@ -9724,6 +9729,11 @@
  },
  "leonart": {
   "competitivo": {
+   "⚔️ DUELISTA": [
+    "⚔️ DUELISTA",
+    "t1",
+    1796604371707
+   ],
    "🤝 SIN MIEDO": [
     "🤝 SIN MIEDO",
     "t1",
@@ -14232,6 +14242,11 @@
     "EMBAJADOR",
     "t1",
     1794529870694
+   ],
+   "SIN FRONTERAS": [
+    "SIN FRONTERAS",
+    "t1",
+    1796604371707
    ]
   },
   "servidor": {
