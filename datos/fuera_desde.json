@@ -33,10 +33,16 @@
   "valofree": {
    "servidor": "2026-12-05",
    "sv-dra": "2026-12-05"
+  },
+  "zamy": {
+   "servidor": "2026-12-07",
+   "sv-dds": "2026-12-07",
+   "sv-dra": "2026-12-07",
+   "sv-ffa": "2026-12-07"
   }
  },
- "pasaban": 456,
- "cuando": "2026-12-07T23:03:36Z",
+ "pasaban": 455,
+ "cuando": "2026-12-07T23:35:36Z",
  "borradas": [
   [
    "dominick",
