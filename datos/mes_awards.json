@@ -16299,6 +16299,20 @@
      "orgs": [],
      "organizador": "LEWITO",
      "cuentas": {}
+    },
+    "1579632290298859624": {
+     "sv": "FDS",
+     "nombre": "RANKED",
+     "mo": "2026-12-07T22:54:46Z",
+     "staff": {},
+     "orgs": [
+      {
+       "n": "Cu?",
+       "id": "1452005860493492335"
+      }
+     ],
+     "organizador": "@Cu?",
+     "cuentas": {}
     }
    },
    "ver": {

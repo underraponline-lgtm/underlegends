@@ -143,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "5f30ea3680baed86",
+ "info_h": "79852a5f5765a64a",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -459,13 +459,13 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "d44dab539905603d",
+   "firma": "04ea8415423e20c6",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-3a17d9ac93.png",
    "img_h": "3a17d9ac93",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-12-07T17:11:33Z",
+   "t": "2026-12-07T23:03:07Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -579,13 +579,13 @@
    "titulo": "[URB] Urban Freestyle"
   },
   "WOF": {
-   "firma": "50def7b99bc4947e",
+   "firma": "31762ee4e840fc01",
    "hilo": "1576365633921359965",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/wof-f5509c7bbc.png",
    "img_h": "f5509c7bbc",
    "mas": [],
    "msg": "1576365633921359965",
-   "t": "2026-12-07T17:11:57Z",
+   "t": "2026-12-07T23:03:09Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -605,5 +605,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-07T22:07:03Z"
+ "t": "2026-12-07T23:03:10Z"
 }

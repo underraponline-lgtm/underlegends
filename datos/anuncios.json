@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-07T22:25:43+00:00",
+ "cuando": "2026-12-07T22:55:48+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -6235,6 +6235,35 @@
    "nombre": "RANKED",
    "servidor": "FDS",
    "canal": "🎉╏eventos",
+   "msg_id": "1579632290298859624",
+   "cuando": "2026-12-07T22:54:46",
+   "canal_id": "1536569364659044402",
+   "guild_id": "1489848581203689535",
+   "organizador": "@Cu?",
+   "orgs": [
+    {
+     "n": "Cu?",
+     "id": "1452005860493492335"
+    }
+   ],
+   "autor_h": "d637fa8d09166f5f",
+   "cupos_texto": "0/8-16",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "",
+   "fecha": "",
+   "premios": "",
+   "staff": {},
+   "autor": "Artezzy",
+   "staff_cuentas": {},
+   "categoria_id": "1489848582189224103"
+  },
+  {
+   "nombre": "RANKED",
+   "servidor": "FDS",
+   "canal": "🎉╏eventos",
    "msg_id": "1578178508771819722",
    "cuando": "2026-12-03T22:37:57",
    "canal_id": "1536569364659044402",
@@ -6732,39 +6761,6 @@
    "categoria_id": "1489848582189224103"
   },
   {
-   "nombre": "RAP SIN GROSERIAS (Venezuela version)",
-   "servidor": "FDS",
-   "canal": "🎉╏eventos",
-   "msg_id": "1562283432698978447",
-   "cuando": "2026-10-21T01:56:36",
-   "canal_id": "1536569364659044402",
-   "guild_id": "1489848581203689535",
-   "organizador": "artezzy",
-   "orgs": [
-    {
-     "n": "artezzy",
-     "id": ""
-    }
-   ],
-   "autor_h": "6d7af7e9ef9d76b7",
-   "cupos_texto": "0/8-16",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "",
-   "fecha": "",
-   "premios": "",
-   "staff": {
-    "jurado": [
-     "artezzy"
-    ]
-   },
-   "autor": "Abraham",
-   "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
-  },
-  {
    "nombre": "CYPherhood CHRISTMAS",
    "servidor": "CH",
    "canal": "📢—anuncios",
@@ -7078,7 +7074,9 @@
    "staff": {},
    "autor": "rodropro45",
    "staff_cuentas": {},
-   "categoria_id": "1486890147210596362"
+   "categoria_id": "1486890147210596362",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-07T22:33:15"
   },
   {
    "nombre": "¡DISCORD STYLE 20 ESTÁ AQUÍ!",
@@ -7102,7 +7100,9 @@
    "staff": {},
    "autor": "Benji Price",
    "staff_cuentas": {},
-   "categoria_id": "1457061102138425425"
+   "categoria_id": "1457061102138425425",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-07T22:33:15"
   },
   {
    "nombre": "DISCORD STYLE 19",
@@ -7126,7 +7126,9 @@
    "staff": {},
    "autor": "Benji Price",
    "staff_cuentas": {},
-   "categoria_id": "1457061102138425425"
+   "categoria_id": "1457061102138425425",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-07T22:33:15"
   },
   {
    "nombre": "¡DISCORD STYLE 18 ESTÁ AQUÍ!",
@@ -7150,7 +7152,9 @@
    "staff": {},
    "autor": "Benji Price",
    "staff_cuentas": {},
-   "categoria_id": "1457061102138425425"
+   "categoria_id": "1457061102138425425",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-07T22:33:15"
   },
   {
    "nombre": "DISCORD STYLE 17",
@@ -7174,7 +7178,9 @@
    "staff": {},
    "autor": "Benji Price",
    "staff_cuentas": {},
-   "categoria_id": "1457061102138425425"
+   "categoria_id": "1457061102138425425",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-07T22:33:15"
   },
   {
    "nombre": "¡ESTE DOMINGO SE PRENDE LA BATALLA!",
@@ -7198,7 +7204,9 @@
    "staff": {},
    "autor": "Benji Price",
    "staff_cuentas": {},
-   "categoria_id": "1457061102138425425"
+   "categoria_id": "1457061102138425425",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-07T22:33:15"
   },
   {
    "nombre": "Duo Style Vol.5",
@@ -7235,7 +7243,9 @@
    "staff": {},
    "autor": "Versekiz",
    "staff_cuentas": {},
-   "categoria_id": "1476034653457616916"
+   "categoria_id": "1476034653457616916",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-07T22:33:15"
   },
   {
    "nombre": "NOCTURNA STYLE",
@@ -7264,7 +7274,9 @@
    "staff": {},
    "autor": "Benji Price",
    "staff_cuentas": {},
-   "categoria_id": "1563697445366669393"
+   "categoria_id": "1563697445366669393",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-07T22:33:15"
   },
   {
    "nombre": "NOCTURNA STYLE",
@@ -7293,7 +7305,9 @@
    "staff": {},
    "autor": "Benji Price",
    "staff_cuentas": {},
-   "categoria_id": "1563697445366669393"
+   "categoria_id": "1563697445366669393",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-07T22:33:15"
   },
   {
    "nombre": "PRADOX STYLE",
@@ -7322,7 +7336,9 @@
    "staff": {},
    "autor": "╲⎝⧹Dark Angel⧸⎠╱",
    "staff_cuentas": {},
-   "categoria_id": "1563697445366669393"
+   "categoria_id": "1563697445366669393",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-07T22:33:15"
   },
   {
    "nombre": "VERSO STYLE",
@@ -7351,7 +7367,9 @@
    "staff": {},
    "autor": "Benji Price",
    "staff_cuentas": {},
-   "categoria_id": "1563697445366669393"
+   "categoria_id": "1563697445366669393",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-07T22:33:15"
   },
   {
    "nombre": "GRISELDA STYLE",
@@ -7380,7 +7398,9 @@
    "staff": {},
    "autor": "Benji Price",
    "staff_cuentas": {},
-   "categoria_id": "1563697445366669393"
+   "categoria_id": "1563697445366669393",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-07T22:33:15"
   },
   {
    "nombre": "BOOM BAP STYLE",
@@ -7409,7 +7429,9 @@
    "staff": {},
    "autor": "Benji Price",
    "staff_cuentas": {},
-   "categoria_id": "1563697445366669393"
+   "categoria_id": "1563697445366669393",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-07T22:33:15"
   },
   {
    "nombre": "SIX SEVEN STYLE",
@@ -7438,7 +7460,9 @@
    "staff": {},
    "autor": "Tayito",
    "staff_cuentas": {},
-   "categoria_id": "1563697445366669393"
+   "categoria_id": "1563697445366669393",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-07T22:33:15"
   },
   {
    "nombre": "COMPE SIN NOMBRE",
@@ -7467,7 +7491,9 @@
    "staff": {},
    "autor": "╲⎝⧹Dark Angel⧸⎠╱",
    "staff_cuentas": {},
-   "categoria_id": "1563697445366669393"
+   "categoria_id": "1563697445366669393",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-07T22:33:15"
   },
   {
    "nombre": "MF DOOM Y MADLIB FECHA 1",
@@ -7496,7 +7522,9 @@
    "staff": {},
    "autor": "CHESKOLOVAKIA",
    "staff_cuentas": {},
-   "categoria_id": "1563697445366669393"
+   "categoria_id": "1563697445366669393",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-07T22:33:15"
   },
   {
    "nombre": "COMPE SIN NOMBRE",
@@ -7525,7 +7553,9 @@
    "staff": {},
    "autor": "╲⎝⧹Dark Angel⧸⎠╱",
    "staff_cuentas": {},
-   "categoria_id": "1563697445366669393"
+   "categoria_id": "1563697445366669393",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-07T22:33:15"
   },
   {
    "nombre": "SIX SEVEN STYLE",
@@ -7554,7 +7584,9 @@
    "staff": {},
    "autor": "Tayito",
    "staff_cuentas": {},
-   "categoria_id": "1563697445366669393"
+   "categoria_id": "1563697445366669393",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-07T22:33:15"
   },
   {
    "nombre": "no se k poner style",
@@ -7583,7 +7615,9 @@
    "staff": {},
    "autor": "PASTEL DE PAPA",
    "staff_cuentas": {},
-   "categoria_id": "1563697445366669393"
+   "categoria_id": "1563697445366669393",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-07T22:33:15"
   },
   {
    "nombre": "FU BATTLE DAY II",
@@ -9506,6 +9540,15 @@
   {
    "servidor": "SGR",
    "canal": "【📌】Anuncios",
+   "tit": "_🇬🇹 𝐀𝐌 𝐯𝐬 🇵🇷 𝐋𝐈𝐋 𝐆𝐎𝐒𝐔 — 𝐂𝐀𝐑𝐓𝐄𝐋𝐄𝐑𝐀 𝐁𝐀𝐉𝐀_",
+   "tx": "_¡Se viene revanchaaa! 🔥 Am llega a la Jornada 4 con la seguridad de ganar y seguir sumando puntos. ⬆️ LIL Gosu viene de ganarle a Sol, la campeona de la Temporada I. Ahora irá tras el campeón de la Temporada II… 👀_ _AM ",
+   "cuando": "2026-12-07T22:39:40",
+   "msg_id": "1579628489747988611",
+   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1579628489747988611"
+  },
+  {
+   "servidor": "SGR",
+   "canal": "【📌】Anuncios",
    "tit": "_🇩🇴 𝐒𝐀𝐈𝐍𝐎𝐒 𝐯𝐬 🇻🇪 𝐌𝐀𝐊𝐌𝐀𝐇 (𝐄𝐗𝐓𝐑𝐀 𝐏𝐋𝐀𝐘𝐄𝐑) — 𝐂𝐀𝐑𝐓𝐄𝐋𝐄𝐑𝐀 𝐁𝐀𝐉𝐀_",
    "tx": "_Makmah ha retado a un freestyler del Line Up… 🫣 Sainos aceptó el reto. ⚡️ Esta batalla viene con todo. Ambos freestylers prometen regalarnos un enfrentamiento de fuego contra fuego. 🔥 Y solo uno saldrá vivo… 😈_ _SAINOS ",
    "cuando": "2026-12-06T22:35:47",
@@ -9601,15 +9644,6 @@
    "cuando": "2026-12-05T23:03:32",
    "msg_id": "1578909722067861735",
    "link": "https://discord.com/channels/765045834647339038/922299202904653844/1578909722067861735"
-  },
-  {
-   "servidor": "SGR",
-   "canal": "【📌】Anuncios",
-   "tit": "🇵🇪 𝐒𝐎𝐋 𝐯𝐬 🇵🇪 𝐌𝐀𝐘𝐍𝐔𝐍 — 𝐂𝐀𝐑𝐓𝐄𝐋𝐄𝐑𝐀 𝐁𝐀𝐉𝐀",
-   "tx": "_Una batalla nacional en la cual se juega la primera victoria de la temporada por ambas partes. 🇵🇪 Ambos han sabido demostrar el increíble nivel que poseen enfrentándose a grandes talentos. 💫 Esta vez, les toca verse las",
-   "cuando": "2026-12-05T22:00:54",
-   "msg_id": "1578893958262562969",
-   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1578893958262562969"
   },
   {
    "servidor": "DDS",
@@ -9775,6 +9809,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "Artezzy 🇵🇪",
+   "quien": "h6itam29",
+   "discord_id": "1435531540472795240",
+   "msg_id": "1579632450521534465",
+   "cuando": "2026-12-07T22:55:24"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "CrisZJ🇵🇪",
+   "quien": "criszjono",
+   "discord_id": "1462237816829513971",
+   "msg_id": "1579632409757089894",
+   "cuando": "2026-12-07T22:55:14"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "Dios 🇲🇽",
+   "quien": "dan666._",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1579632408121319565",
+   "cuando": "2026-12-07T22:55:14"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45747,33 +45808,6 @@
    "discord_id": "1310075576991875144",
    "msg_id": "1566266832178905181",
    "cuando": "2026-11-01T01:45:12"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Akuseru 🇦🇷",
-   "quien": "akuseru_dionisio",
-   "discord_id": "1564834243039731832",
-   "msg_id": "1566266234234732735",
-   "cuando": "2026-11-01T01:42:50"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "BOOTRAX HUMILDE🇵🇪",
-   "quien": "gianfraxruizescor11",
-   "discord_id": "1122273746099638354",
-   "msg_id": "1566266200927903819",
-   "cuando": "2026-11-01T01:42:42"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Mi hno el nc🇧🇳",
-   "quien": "funhorlavild",
-   "discord_id": "1426686911908675628",
-   "msg_id": "1566266171034968148",
-   "cuando": "2026-11-01T01:42:34"
   }
  ]
 }
