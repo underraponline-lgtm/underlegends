@@ -4429,6 +4429,11 @@
   "sv-urbf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/swid/sv-urbf.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/swid/temporada.webp"
  },
+ "sylver": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sylver/servidor.webp",
+  "sv-ddf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sylver/sv-ddf.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sylver/sv-dra.webp"
+ },
  "tav": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/tav/servidor.webp",
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/tav/sv-ch.webp",
