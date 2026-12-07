@@ -4587,8 +4587,15 @@ def _mw(gente, vis=None):
         return x
 
     def buscado(b):
-        x = dict(persona(b['n']), cat=b['cat'], cn=b.get('cn') or '', m=b.get('motivo') or '',
+        # 🎯 la condición (06/12/2026, `most_wanted.CONDICIONES`): pegada al motivo, que la página ya muestra en el Inicio,
+        # el panel y la llave, y aparte en `cd` (y `sl`: cuántas veces se salvó por ella)
+        m = (b.get('motivo') or '') + ((' · 🎯 ' + b['cond_t']) if b.get('cond_t') else '')
+        x = dict(persona(b['n']), cat=b['cat'], cn=b.get('cn') or '', m=m.lstrip(' ·'),
                  v=b.get('valor') or 0, e=b.get('estado') or 'suelto', ev=b.get('ev') or 0)
+        if b.get('cond_t'):
+            x['cd'] = b['cond_t']
+        if b.get('salvo'):
+            x['sl'] = b['salvo']
         if b.get('caza'):
             c = b['caza']
             _v = (vis or {}).get(str(c.get('n')))

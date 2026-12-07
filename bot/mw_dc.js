@@ -33,6 +33,7 @@ export function respuesta(mw, clave) {
       L.push('🎯 Te buscaban' + cn + (por.length > 1 ? ' y te cazaron ' + por.join(' y ') : por.length ? ' y te cazó ' + por[0] : ' y te cazaron') + ((yo.c || {}).ev ? ' en **' + limpio(yo.c.ev) + '**' : '') + '.');
     } else {
       L.push('🔥 **Estás en Se busca**' + cn + ': tu cabeza vale **' + num(yo.v) + ' pts**. Si nadie te caza esta semana y compites en 3 eventos (llegando a cuartos en alguno; el Rey, a semis), sobrevives y cobras la mitad.');
+      if (yo.cd) L.push('🎯 **Tu condición:** ' + limpio(yo.cd) + '. Si pierdes sin que se cumpla, te salvas' + (yo.sl ? ' (ya te salvaste ' + (yo.sl === 1 ? 'una vez' : yo.sl + ' veces') + ')' : '') + '.');
     }
   } else {
     L.push('No estás en Se busca esta semana.');

@@ -68,7 +68,9 @@ ARRANCA_H = 11
 #: 🔑 12 POR SEMANA (Dlx, 08/10/2026: *«pon 12 personas como most wanted cada semana»*). Eran 9
 #: 🔑 15 POR SEMANA desde la semana del 19/10/2026 (Dlx: *«en vez que sean 12 buscados sean 15»*). La Guía lo lee de
 #: acá (`subir_web._guia()`, `mw`): no se escribe en ningún texto
-CUANTOS = {'dia': 3, 'semana': 15}
+#: 🔑 16 POR SEMANA desde la semana del lunes 07/12/2026 (Dlx, 06/12: «en el próximo lunes agrega un MW más»). El de
+#: más va al nivel C, el del medio-bajo: es donde hay más categorías
+CUANTOS = {'dia': 3, 'semana': 16}
 #: cómo se reparten entre los niveles de categoría. ⚠️ Sin esto, con tres
 #: lugares salían SIEMPRE El Rey, El Imparable y El Verdugo —las tres
 #: primeras de la lista—: el Rey es casi imposible de cazar y los demás
@@ -78,7 +80,7 @@ CUANTOS = {'dia': 3, 'semana': 15}
 #: Con 15 (3-5-4-3), los tres de más van al medio y abajo: arriba hay sólo dos categorías (El Rey y El Imparable), y
 #: lo que un nivel no llena lo completa El Comodín igual
 CUPOS = {'dia': (('A', 1), ('B', 1), ('CD', 1)),
-         'semana': (('A', 3), ('B', 5), ('C', 4), ('D', 3))}
+         'semana': (('A', 3), ('B', 5), ('C', 5), ('D', 3))}
 #: 🔑 DESDE CUÁNDO ES SEMANAL, en una temporada sin corte (`comun/temporada.SIN_CORTE`). Dlx, 08/10/2026: la T1
 #: arranca el 22/09 sin reset, y el Most Wanted pasa a ser de 12 por semana. Las semanas van de lunes a lunes a las
 #: 11 AM ET: la primera entera es la del lunes 12/10, y hasta ahí siguen los diarios. El último día termina justo
@@ -117,6 +119,31 @@ MIN_PARTICIPANTES = 8
 MURO_MIN = 0.6
 #: cuántos períodos viejos se guardan (el perfil y los títulos salen de acá)
 HISTORIAL = 400
+
+#: 🎲 MÁS AL AZAR (Dlx, 06/12/2026: «asegúrate que sea más aleatorio»). Hasta ese día cada categoría ponía SIEMPRE al
+#: primero de su lista —el de más racha, el de más podios, el de más eventos— y salían los mismos de siempre. Ahora se
+#: sortea entre los `TOP_AZAR` primeros que estén libres. El motivo sigue siendo verdad (el cuarto de más podios también
+#: tiene sus podios). El Rey y El Dueño de Casa no: son «el #1» y «el mejor de su servidor» por definición
+TOP_AZAR = 4
+AZAR = ('imparable', 'verdugo', 'coleccionista', 'muro', 'oscuro', 'sigiloso', 'fantasma', 'viajero', 'veterano', 'novato')
+
+#: 🎯 LAS CONDICIONES (Dlx, 06/12/2026: «quizás algunos con condiciones para que cuenten también… hagámoslo más
+#: interactivo y divertido»). Algunos buscados sólo caen si se cumple algo: si pierde sin que se cumpla, se salva y su
+#: cabeza sigue subiendo. Como cuesta más, vale más (`mult`). `(id, cuándo cuenta, mult, qué necesita del buscado)`
+CONDICIONES = [
+    ('final', 'sólo cae en una final o una semifinal', 1.5, ''),
+    ('uno', 'sólo cae en un 1 contra 1', 1.2, ''),
+    ('fuera', 'sólo cae fuera de su servidor', 1.3, 'sv'),
+    ('casa', 'sólo cae en su propio servidor', 1.3, 'sv'),
+    ('extranjero', 'sólo lo caza alguien de otro país', 1.2, 'cc'),
+    ('paisano', 'sólo lo caza alguien de su país', 1.3, 'cc'),
+    ('abajo', 'sólo lo caza alguien fuera del top 30', 1.5, ''),
+]
+COND = {c[0]: c for c in CONDICIONES}
+#: cuántos buscados llevan condición en cada período: uno de cada tres, más o menos
+CON_CONDICION = {'dia': 1, 'semana': 5}
+#: «fuera del top 30» de la condición `abajo`
+TOP_ABAJO = 30
 
 #: el orden de las fases, de mejor a peor, como las escribe `tabla`
 FASES = ['Campeón', 'Subcampeón', 'Tercero', 'Cuarto', 'Semifinal', 'Cuartos',
@@ -403,6 +430,23 @@ def _jugo(ev, raw):
     return raw in ev['fase'] or any(raw in sum(l, []) for bs in ev['rondas'] for l, _g, _n in bs)
 
 
+def derrota(ev, raw):
+    """Como `primera_derrota()`, con dónde fue: `{'caz': [cazadores], 'ronda': i, 'rondas': n, 'lados': k,
+    'por_lado': m}`, o `None`. Para las condiciones (`cumple()`)."""
+    caz = primera_derrota(ev, raw)
+    if caz is None:
+        return None
+    rs = ev['rondas']
+    # la ronda donde cayó es la última en la que aparece (después de perder, no vuelve a salir)
+    ultimo = (0, 2, 1)
+    for i, bs in enumerate(rs):
+        for lados, _g, _n in bs:
+            if any(raw in lado for lado in lados):
+                ultimo = (i, len(lados), max([len(l) for l in lados] or [1]))
+    i, k, m = ultimo
+    return {'caz': caz, 'ronda': i, 'rondas': len(rs), 'lados': k, 'por_lado': m}
+
+
 def primera_derrota(ev, raw):
     """La primera batalla que `raw` perdió en el evento: `[cazadores]`, o `None`.
 
@@ -463,12 +507,14 @@ def cobro(valor_, n_cazadores, o_cazador, o_buscado):
     return _redondear(min(RANGO[1], valor_ / max(1, n_cazadores) * m))
 
 
-def cazar(buscados, evs, inicio, fin, pool_o):
-    """Recorre los eventos del período y deja a cada buscado con su estado."""
+def cazar(buscados, evs, inicio, fin, pool_o, pool_cc=None):
+    """Recorre los eventos del período y deja a cada buscado con su estado. 🎯 Con condición (`cond`), una derrota que
+    no la cumple no lo caza: se salva (`salvo`, cuántas veces) y su cabeza sigue subiendo."""
     for b in buscados:
         b.update({'estado': 'suelto', 'ev': 0, 'fase': '', 'valor': valor(b, 0)})
         b.pop('caza', None)
         b.pop('paga', None)
+        b.pop('salvo', None)
         sin_caer = 0
         for ev in evs:
             if not (inicio <= ev['t'] < fin) or ev['part'] < MIN_PARTICIPANTES:
@@ -479,7 +525,12 @@ def cazar(buscados, evs, inicio, fin, pool_o):
             f = ev['fase'].get(b['n'], '')
             if f and (not b['fase'] or _fase(f) < _fase(b['fase'])):
                 b['fase'] = f
+            d = derrota(ev, b['n']) if b.get('cond') else None
             caz = primera_derrota(ev, b['n'])
+            if caz and b.get('cond'):
+                caz = cumple(b, ev, d, caz, pool_o, pool_cc)
+                if not caz:
+                    b['salvo'] = (b.get('salvo') or 0) + 1      # perdió, pero la condición lo salvó
             if caz:
                 v = valor(b, sin_caer)
                 b['valor'] = v
@@ -509,7 +560,7 @@ def cerrar(buscados, tipo=None):
     return buscados
 
 
-def cerrar_periodo(act, evs, pool_o, temp):
+def cerrar_periodo(act, evs, pool_o, temp, pool_cc=None):
     """El período, cerrado y listo para el historial.
 
     Se vuelve a cazar entero, por si entró una llave tarde — salvo que el
@@ -519,7 +570,7 @@ def cerrar_periodo(act, evs, pool_o, temp):
     """
     bs = act.get('buscados') or []
     if act.get('temporada', 'prueba') == temp:
-        bs = cazar(bs, evs, _de_iso(act.get('desde') or act['inicio']), _de_iso(act['fin']), pool_o)
+        bs = cazar(bs, evs, _de_iso(act.get('desde') or act['inicio']), _de_iso(act['fin']), pool_o, pool_cc)
     return dict(act, buscados=cerrar(bs, act.get('tipo')))
 
 
@@ -597,7 +648,8 @@ def elegir(pool, evs, R, inicio, excluir=(), snap=None, tipo=None, semilla='', v
         base = BASE_NIVEL[NIVEL[cat]] * _nivel(p.get('o') or p.get('pos'))
         elegidos.append(dict({'n': raw, 'cat': cat, 'cn': NOMBRE[cat], 'motivo': motivo,
                               'nivel': NIVEL[cat], 'base': _redondear(base),
-                              'o': p.get('o') or p.get('pos')}, **(extra or {})))
+                              'o': p.get('o') or p.get('pos'), 'sv': p.get('sv') or '', 'cc': p.get('cc') or ''},
+                             **(extra or {})))
         usados.add(raw)
         return True
 
@@ -694,12 +746,65 @@ def elegir(pool, evs, R, inicio, excluir=(), snap=None, tipo=None, semilla='', v
         for c in cats:
             if puestos >= n:
                 break
-            if any(poner(c, raw, motivo) for raw, motivo in cands[c]):
+            lista = list(cands[c])
+            if c.split(':')[0] in AZAR:
+                libres = [x for x in lista if x[0] not in usados and x[0] in activo]
+                cabeza = libres[:TOP_AZAR]
+                rnd.shuffle(cabeza)
+                lista = cabeza + [x for x in lista if x not in cabeza]
+            if any(poner(c, raw, motivo) for raw, motivo in lista):
                 puestos += 1
     # lo que un nivel no llenó (nadie cumplía), lo completa el sorteo
     for raw, motivo in cands['comodin']:
         poner('comodin', raw, motivo)
+    return condiciones(elegidos, rnd, tipo)
+
+
+def condiciones(elegidos, rnd, tipo):
+    """🎯 A `CON_CONDICION` de los buscados, una condición sorteada (distinta para cada uno mientras alcancen), y su
+    recompensa por `mult`. Sólo condiciones que se pueden cumplir: `fuera` y `casa` piden saber su servidor; `extranjero`
+    y `paisano`, su país. Lo cambia en el lugar y lo devuelve."""
+    n = min(CON_CONDICION.get(tipo, 0), len(elegidos))
+    quienes = rnd.sample(range(len(elegidos)), n) if n else []
+    usadas = []
+    for i in quienes:
+        b = elegidos[i]
+        validas = [c for c in CONDICIONES if not c[3] or b.get(c[3])]
+        nuevas = [c for c in validas if c[0] not in usadas] or validas
+        if not nuevas:
+            continue
+        c = rnd.choice(nuevas)
+        usadas.append(c[0])
+        b['cond'] = c[0]
+        b['cond_t'] = c[1]
+        b['mult'] = c[2]
+        b['base'] = _redondear(min(RANGO[1], b['base'] * c[2]))
     return elegidos
+
+
+def cumple(b, ev, d, cazadores, pool_o=None, pool_cc=None):
+    """¿Esta derrota cuenta para cazar a `b`? `d` es lo de `derrota()`. Devuelve los cazadores que cobran (todos, o sólo
+    los que cumplen la condición), o `[]` si no cuenta. Pura."""
+    c = b.get('cond')
+    if not c:
+        return cazadores
+    if c == 'final':
+        return cazadores if d and d['ronda'] >= d['rondas'] - 2 else []
+    if c == 'uno':
+        return cazadores if d and d['lados'] == 2 and d['por_lado'] == 1 else []
+    if c == 'fuera':
+        return cazadores if ev.get('sv') and b.get('sv') and ev['sv'] != b['sv'] else []
+    if c == 'casa':
+        return cazadores if ev.get('sv') and ev['sv'] == b.get('sv') else []
+    if c in ('extranjero', 'paisano'):
+        cc = (pool_cc or {})
+        ok = [x for x in cazadores if cc.get(x) and b.get('cc')
+              and ((cc[x] != b['cc']) if c == 'extranjero' else (cc[x] == b['cc']))]
+        return ok
+    if c == 'abajo':
+        o = pool_o or {}
+        return [x for x in cazadores if (o.get(x) or 9999) > TOP_ABAJO]
+    return cazadores
 
 
 def cargar_todo():
@@ -749,13 +854,14 @@ def correr(ahora=None, aplicar=False, votos=None):
         viejo = {}
     pool, evs, R = cargar_todo()
     pool_o = {p['raw']: p.get('o') or p.get('pos') for p in pool if p.get('raw')}
+    pool_cc = {p['raw']: p.get('cc') or '' for p in pool if p.get('raw')}
     hist = viejo.get('historial') or []
     act = viejo.get('actual') or {}
     # 🔑 SE CAMBIÓ DE PERÍODO, o arrancó la temporada: el anterior se cierra
     # con lo que ya se jugó y va al historial. Ver `cerrar_periodo()`.
     if act.get('id') and (espera or act['id'] != pid):
         hist = [h for h in hist if h.get('id') != act['id']]
-        hist.append(cerrar_periodo(act, evs, pool_o, temp))
+        hist.append(cerrar_periodo(act, evs, pool_o, temp, pool_cc))
         hist = hist[-HISTORIAL:]
         act = {}
     if not act.get('id'):
@@ -788,7 +894,7 @@ def correr(ahora=None, aplicar=False, votos=None):
                'desde': _iso(desde), 'elegido': _iso(ahora), 'buscados': buscados,
                'snap': {p['raw']: p.get('o') or p.get('pos') for p in pool if p.get('raw')}}
     if act.get('id'):
-        act['buscados'] = cazar(act['buscados'], evs, _de_iso(act.get('desde') or act['inicio']), fin, pool_o)
+        act['buscados'] = cazar(act['buscados'], evs, _de_iso(act.get('desde') or act['inicio']), fin, pool_o, pool_cc)
     out = {'_leeme': 'Most Wanted: lo arma bot/most_wanted.py en el ciclo (paso 2b). '
                      'Los números viven en ese archivo.',
            'config': {'periodo': tipo, 'cuantos': CUANTOS.get(tipo), 'rango': list(RANGO),
@@ -1064,6 +1170,38 @@ def _self_check():
     ok(sm.get('Eli') == {'pts': 5000, 'caz': 1, 'czd': 0, 'sob': 0} and 'Ana' not in sm
        and sm['Cid']['pts'] == 2500 and list(ce) == ['7'],
        'la cuenta de la temporada: lo de la prueba no entra, y sobrevivir también paga')
+    # 🎯 las condiciones (06/12/2026)
+    evc = {'sv': 'FFA', 'rondas': [[([['A'], ['B']], {'A'}, ''), ([['C'], ['D']], {'C'}, '')],
+                                   [([['A'], ['C']], {'C'}, '')]]}
+    dA = derrota(evc, 'A')
+    ok(dA and dA['caz'] == ['C'] and dA['ronda'] == 1 and dA['rondas'] == 2 and dA['lados'] == 2 and dA['por_lado'] == 1,
+       'la derrota sabe en qué ronda fue y de qué forma (A cae en la final, 1 contra 1)')
+    dB = derrota(evc, 'B')
+    ok(cumple({'cond': 'final'}, evc, dA, ['C']) == ['C'] and cumple({'cond': 'final'}, evc, dB, ['A']) == ['A'],
+       'final o semifinal: con dos rondas, las dos cuentan')
+    ev3 = dict(evc, rondas=[[([['A'], ['B']], {'B'}, '')]] * 1 + [[([['X'], ['Y']], {'X'}, '')]] * 3)
+    ok(cumple({'cond': 'final'}, ev3, derrota(ev3, 'A'), ['B']) == [], 'final: perder en la primera de cuatro rondas no cuenta')
+    ok(cumple({'cond': 'casa', 'sv': 'FFA'}, evc, dA, ['C']) == ['C'] and cumple({'cond': 'fuera', 'sv': 'FFA'}, evc, dA, ['C']) == [],
+       'en su casa cuenta; fuera de su servidor, no')
+    ok(cumple({'cond': 'extranjero', 'cc': 'ar'}, evc, dA, ['C', 'D'], pool_cc={'C': 'cl', 'D': 'ar'}) == ['C']
+       and cumple({'cond': 'paisano', 'cc': 'ar'}, evc, dA, ['C', 'D'], pool_cc={'C': 'cl', 'D': 'ar'}) == ['D'],
+       'el país: cobra sólo el cazador que cumple')
+    ok(cumple({'cond': 'abajo'}, evc, dA, ['C', 'D'], pool_o={'C': 12, 'D': 44}) == ['D'], 'fuera del top 30: sólo el de abajo')
+    ok(cumple({}, evc, None, ['C']) == ['C'], 'sin condición, cuenta como siempre')
+    evu = dict(evc, rondas=[[([['A'], ['B'], ['E']], {'B'}, '')]])
+    ok(cumple({'cond': 'uno'}, evu, derrota(evu, 'A'), ['B']) == [], 'una triple no es un 1 contra 1')
+    bc = [{'n': 'A', 'cat': 'x', 'base': 5000, 'o': 3, 'cond': 'fuera', 'sv': 'FFA'}]
+    cazar(bc, [dict(evc, n=1, nombre='E', t=t0 + dt.timedelta(hours=1), part=8, fase={})], t0, t0 + dt.timedelta(days=1), {})
+    ok(bc[0]['estado'] == 'suelto' and bc[0].get('salvo') == 1, 'pierde sin cumplir la condición: se salva y sigue suelto')
+    import random as _r
+    els = [{'n': str(i), 'base': 5000, 'sv': 'FFA' if i % 2 else '', 'cc': 'ar'} for i in range(16)]
+    condiciones(els, _r.Random(1), 'semana')
+    cs = [e for e in els if e.get('cond')]
+    ok(len(cs) == CON_CONDICION['semana'] and len({e['cond'] for e in cs}) == len(cs)
+       and all(e['base'] == _redondear(min(RANGO[1], 5000 * e['mult'])) for e in cs)
+       and not any(e['cond'] in ('fuera', 'casa') and not e['sv'] for e in cs),
+       'condiciones: %d por semana, distintas, pagan más y sólo las que se pueden cumplir' % CON_CONDICION['semana'])
+    ok(CUANTOS['semana'] == sum(n for _c, n in CUPOS['semana']) == 16, '16 por semana desde el 07/12 (Dlx), y los cupos suman 16')
     print('\n   %s\n' % ('todo bien' if not mal else '🔴 %d mal' % mal))
     return mal
 

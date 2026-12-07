@@ -241,8 +241,15 @@ def datos_mw():
     return {'fin': a.get('fin') or '', 'b': [{'n': _limpio(b['n']), 'cn': b.get('cn') or '', 'v': b.get('valor') or b.get('base') or 0,
                                               'estado': b.get('estado') or 'suelto', 'motivo': b.get('motivo') or '',
                                               'por': [_limpio(x.get('n')) for x in ((b.get('caza') or {}).get('por') or [])][:2],
-                                              'ev': _limpio((b.get('caza') or {}).get('evento'))}
+                                              'ev': _limpio((b.get('caza') or {}).get('evento')),
+                                              'cond': b.get('cond') or ''}
                                              for b in a.get('buscados') or []]}
+
+
+#: 🎯 la condición de cada buscado, corta, para la cinta del afiche (la larga va en la página: `most_wanted.CONDICIONES`)
+COND_CORTA = {'final': 'sólo final o semi', 'uno': 'sólo 1 vs 1', 'fuera': 'sólo fuera de su server',
+              'casa': 'sólo en su server', 'extranjero': 'sólo otro país', 'paisano': 'sólo su país',
+              'abajo': 'sólo fuera del top 30'}
 
 
 def mw_orden(d):
@@ -286,6 +293,8 @@ def html_mw(d, titulo='SE BUSCA', sub='Most Wanted · Liga Global', vacio='Esta 
 .af .cn{font-family:'Barlow Condensed';font-weight:700;font-size:23px;text-align:center;color:#6B5A3A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .af .v{font-family:'Barlow Condensed';font-weight:700;font-size:34px;text-align:center;background:#1C140A;color:#F5C542;padding:2px 0}
 .af.cazado img{filter:grayscale(1) brightness(.7)}
+.af .cond{position:absolute;left:8px;right:8px;top:44px;background:#E41373;color:#F6F6F6;font-family:'Barlow Condensed';
+  font-weight:700;font-size:20px;letter-spacing:.04em;text-align:center;padding:3px 4px;line-height:1.1;text-transform:uppercase}
 .af .sello{position:absolute;top:30%%;left:50%%;transform:translateX(-50%%) rotate(-12deg);font-family:'Barlow Condensed';
   font-weight:700;font-size:38px;letter-spacing:.08em;color:#E41373;border:5px solid #E41373;padding:2px 12px;background:rgba(242,230,201,.88)}
 %s
@@ -307,10 +316,12 @@ def html_mw(d, titulo='SE BUSCA', sub='Most Wanted · Liga Global', vacio='Esta 
         # el nombre se achica según cuántas letras tiene (el afiche es angosto: «MAYEUTYK» no entraba a 30 px)
         fs = '' if len(b['n']) <= 7 or cols <= 6 else ' style="--fs:%dpx"' % (25 if len(b['n']) <= 9 else 21)
         quien = ('lo cazó ' + ' y '.join(b.get('por') or [])) if caz and b.get('por') else b['cn']
+        sello = ('<span class="sello">%s</span>' % ('CAZADO' if caz else 'SE ESCONDIÓ')) if b['estado'] in ('cazado', 'escondio') else ''
+        # 🎯 la condición, como cinta sobre la foto (06/12/2026): sólo mientras sigue suelto
+        cinta = ('<span class="cond">🎯 %s</span>' % _e(COND_CORTA.get(b.get('cond'), ''))) if b.get('cond') and not sello else ''
         cuerpo += ('<div class="af%s"><span class="t">SE BUSCA</span><img src="%s" alt=""><b%s>%s</b><span class="cn">%s</span>'
-                   '<span class="v">%s PTS</span>%s</div>' % (' cazado' if caz else '', _cara(b['n']), fs, _e(b['n']), _e(quien),
-                                                           _num(b['v']), ('<span class="sello">%s</span>' % ('CAZADO' if caz else 'SE ESCONDIÓ'))
-                                                           if b['estado'] in ('cazado', 'escondio') else ''))
+                   '<span class="v">%s PTS</span>%s%s</div>' % (' cazado' if caz else '', _cara(b['n']), fs, _e(b['n']), _e(quien),
+                                                             _num(b['v']), sello, cinta))
     cuerpo += '</div>'
     if not d['b']:
         cuerpo = '<p class="et" style="font-size:44px;color:#C4C4BE;padding:40px 0">%s</p>' % _e(vacio)
@@ -991,6 +1002,8 @@ def _self_check():
     ok([b['n'] for b in mw_orden({'fin': '', 'b': [{'n': 'A', 'v': 5, 'estado': 'cazado'}, {'n': 'B', 'v': 9, 'estado': 'suelto'},
                                                   {'n': 'C', 'v': 7, 'estado': 'suelto'}]})['b']] == ['B', 'C', 'A'],
        'Se busca: los 15, primero los sueltos y después los que cayeron')
+    import most_wanted as _MW
+    ok(set(COND_CORTA) == set(_MW.COND), 'cada condición del Most Wanted tiene su cinta corta (y ninguna de más)')
     _s, _c = mw_partes({'fin': '', 'b': [{'n': 'A', 'v': 5, 'estado': 'cazado'}, {'n': 'B', 'v': 9, 'estado': 'suelto'},
                                          {'n': 'C', 'v': 7, 'estado': 'suelto'}, {'n': 'D', 'v': 1, 'estado': 'escondio'}]})
     ok([b['n'] for b in _s['b']] == ['B', 'C'] and [b['n'] for b in _c['b']] == ['A', 'D'],
