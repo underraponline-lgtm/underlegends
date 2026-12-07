@@ -2,6 +2,12 @@
  "_leeme": "DRA como centro de la Liga (Dlx, 13/10/2026): los ids de los canales que crea herramientas/dra_hub.py y los mensajes de cada panel de bot/paneles_dra.py (paneles: canal, msg y firma). Lo guarda el ciclo para no mandar un panel nuevo en cada corrida.",
  "archivo": "1559629540874260485",
  "paneles": {
+  "dudas": {
+   "canal": "1575818681055846420",
+   "firma": "4665e8a5d11e9971",
+   "msg": "1579308095358636105",
+   "t": "2026-12-07T01:26:32Z"
+  },
   "empieza": {
    "canal": "1498326090169712812",
    "firma": "3797cddfe1d9ffbe",
@@ -29,15 +35,39 @@
   },
   "mw": {
    "canal": "1500262299112439839",
-   "firma": "f5063d4f076fcab1",
+   "firma": "1545da07cf3c5bec",
    "msg": "1559630671847358677",
-   "t": "2026-12-06T22:16:17Z"
+   "t": "2026-12-07T01:26:17Z"
+  },
+  "mw_cay": {
+   "canal": "1500262299112439839",
+   "firma": "f44ecd45647cce93",
+   "msg": "1579308047799689226",
+   "t": "2026-12-07T01:26:20Z"
+  },
+  "mw_caz": {
+   "canal": "1500262299112439839",
+   "firma": "7a8337ac537476ba",
+   "msg": "1579308064211734548",
+   "t": "2026-12-07T01:26:24Z"
+  },
+  "mw_pre": {
+   "canal": "1500262299112439839",
+   "firma": "5213a53521281146",
+   "msg": "1579308080322060369",
+   "t": "2026-12-07T01:26:28Z"
   },
   "pase": {
    "canal": "1504106780819722391",
    "firma": "b7bdf558c8d8d5fc",
    "msg": "1576290885698854972",
    "t": "2026-11-28T21:09:14Z"
+  },
+  "promo": {
+   "canal": "1498327465251045418",
+   "firma": "cb86ce5dc547fce3",
+   "msg": "1579308112039378954",
+   "t": "2026-12-07T01:26:36Z"
   },
   "publicaciones": {
    "canal": "1575818704116129872",
@@ -71,9 +101,9 @@
   },
   "temporada": {
    "canal": "1559629622612721765",
-   "firma": "84f1b0ecffe496ba",
+   "firma": "f4228d644a0dd89a",
    "msg": "1559630637042896908",
-   "t": "2026-12-07T00:28:24Z"
+   "t": "2026-12-07T01:26:13Z"
   },
   "tienda": {
    "canal": "1574674398269669387",

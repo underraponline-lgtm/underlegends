@@ -83,7 +83,7 @@ MODULOS = ('worker.js', 'avisos.js', 'llave_vivo.js', 'antiraid.js', 'crews.js',
            # 🎯 `busco.js` desde el 29/11/2026 («Busco batalla» en Discord y en la página): avisos.js y worker.js
            'busco.js',
            # 🎫 `pase_dc.js` desde el 28/11/2026 (los botones del cartel de #pase-rapero): worker.js lo importa
-           'pase_dc.js', 'foros.js',
+           'pase_dc.js', 'foros.js', 'mw_dc.js', 'faq_dc.js',
            # 🎀 `deco.js` desde el 28/11/2026 (la decoración de DRA): la importan buzon_vista.js, recibidor.js, nuevos.js y pase_dc.js
            'deco.js',
            # 🙋 `presentate.js` desde el 28/11/2026 («preséntate» en DRA): lo importan worker.js y avisos.js
