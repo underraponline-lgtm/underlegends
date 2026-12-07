@@ -28,6 +28,14 @@ import * as ESC from './escritas.js';
 export const CANAL = '1366968782416904202';
 export const GUILD = '841017460341604382';
 export const ESTADO = 'dinamica_dc';
+//: 🔔 el rol de ping de las dinámicas en DRA (Dlx, 06/12/2026: «que se anuncie con su ping (si no hay ping crea uno)»).
+//: Lo creó el bot ese día (`🎯 Dinámicas`). Lo mencionan la dinámica del día y los juegos de ULAYA al arrancar, y cada uno
+//: se lo pone o se lo saca con el botón «Avísame» (`pr:din`, en bot/worker.js)
+export const ROL_PING = '1579303994860511352';
+//: el botón para ponérselo o sacárselo
+export const botonPing = () => V.boton('Avísame de las dinámicas', 'pr:din', 2, { emoji: { name: '🔔' } });
+/** Lo de afuera de la caja que suena: la mención del rol. Para `V.mensaje({ arriba, menciones })` */
+export const ping = () => ({ arriba: ['<@&' + ROL_PING + '>'], menciones: { roles: [ROL_PING], parse: [] } });
 //: a qué hora (ET) abre la de hoy y a qué hora del día siguiente cierra
 export const ABRE = 12;
 export const CIERRA = 11;
@@ -120,7 +128,7 @@ export function deHoy(t) {
 
 // ── 🖼️ los mensajes ──────────────────────────────────────────────────────────────────────────────────────────────────
 /** La de hoy. `hilo`: el del día (con él, el botón lleva ahí). `cierra`: cuándo (unix s). Pura. */
-export function dinamicaMsg(x, hilo = '', cierra = 0, img = IMG) {
+export function dinamicaMsg(x, hilo = '', cierra = 0, img = IMG, sonar = false) {
   const ban = BV.franja('din-' + x.k, img) || BV.franja('avisos', img);
   const dentro = [
     ban ? V.galeria({ media: { url: ban }, description: 'La dinámica del día: ' + x.t }) : null,
@@ -131,8 +139,9 @@ export function dinamicaMsg(x, hilo = '', cierra = 0, img = IMG) {
       + ' se lleva un ' + D.fuerte('Dragón Drop') + '.', { g: G })
       + (cierra ? '\n-# Cierra <t:' + cierra + ':R> (11:00 AM ET). Mañana, otra.' : '')),
   ];
-  const filas = SNOW.test(String(hilo || '')) ? [[V.enlace('Escribir mi rima', 'https://discord.com/channels/' + GUILD + '/' + hilo, '✍️')]] : [];
-  return V.mensaje({ color: V.COLOR.mag, dentro, filas, sinVincular: true });
+  const filas = [[...(SNOW.test(String(hilo || '')) ? [V.enlace('Escribir mi rima', 'https://discord.com/channels/' + GUILD + '/' + hilo, '✍️')] : []), botonPing()]];
+  // 🔔 suena sólo al publicarla (`sonar`): la edición que le pone el hilo no vuelve a mencionar
+  return V.mensaje(Object.assign({ color: V.COLOR.mag, dentro, filas, sinVincular: true }, sonar ? ping() : {}));
 }
 /** El resultado: quién ganó (mencionado AFUERA de la caja) y el podio. `podio`: `[{autor, n}]`. Pura. */
 export function resultadoMsg(x, podio, hilo = '') {
@@ -187,7 +196,7 @@ export function cierreDe(t) {
 async function abrir(o, st, ahora, img) {
   const x = deHoy(ahora);
   const cierra = cierreDe(ahora);
-  const r = await pedirDc(o, `/channels/${st.canal}/messages`, 'POST', dinamicaMsg(x, '', cierra, img));
+  const r = await pedirDc(o, `/channels/${st.canal}/messages`, 'POST', dinamicaMsg(x, '', cierra, img, true));
   const j = r && r.ok ? await r.json().catch(() => ({})) : {};
   if (!j.id) return { ok: false, error: 'publicar ' + (r ? r.status : 'red') };
   const h = await pedirDc(o, `/channels/${st.canal}/messages/${j.id}/threads`, 'POST', { name: x.emoji + ' Rimas · ' + x.t, auto_archive_duration: 1440 });

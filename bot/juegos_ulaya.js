@@ -67,9 +67,9 @@ export function inicioMsg(j) {
   const como = j.k === 'adivina'
     ? RONDAS + ' rondas. En cada una, una persona de la Liga y una pista nueva por minuto. Toca **Adivinar** y escribe su AKA: el primero que acierta suma (4 puntos con una pista, 1 con cuatro).'
     : PREGUNTAS + ' preguntas, una por minuto. Toca la respuesta: si aciertas sumas hasta 1.000 puntos, más cuanto más rápido.';
-  return V.mensaje({ color: V.COLOR.mag, sinVincular: true, dentro: [V.T(titulo(j) + '\n' + como),
+  return V.mensaje(Object.assign({ color: V.COLOR.mag, sinVincular: true, filas: [[DIN.botonPing()]] }, DIN.ping(), { dentro: [V.T(titulo(j) + '\n' + como),
     V.T(D.linea(G) + '\n' + D.punto(D.fuerte('Premio') + ': al que gana, un Dragón Drop y ' + PDT + ' Puntos de Tienda. A todos los que juegan, +' + XP + ' XP del Pase.', { g: G })
-      + '\n-# Lo hostea ULAYA. Empieza en un minuto.')] });
+      + '\n-# Lo hostea ULAYA. Empieza en un minuto.')] }));
 }
 /** Una pregunta con sus cuatro botones (`jul:r:<ronda>:<n>:<op>`), o cerrada con la correcta marcada. Pura. */
 export function preguntaMsg(j, ronda, n, q, hasta, cerrada = null) {
@@ -190,7 +190,9 @@ async function paso(o, st, ahora, banco) {
 /** 🔁 La vuelta (cada minuto, con el vigía). Apagado, nada. A la hora del juego lo arranca; después, un paso por minuto */
 export async function vuelta(o, ahora = Date.now(), forzar = '') {
   const st = estadoDe(o);
-  if (!st.on) return { ok: true, apagado: true };
+  // 🧪 una PRUEBA (`probar`) corre entera aunque esté apagado, y no lo deja prendido (06/12/2026: la prueba del 29/11
+  // dejaba `on: true` y los juegos salieron solos tres semanas en DRA, que todavía no abría las dinámicas)
+  if (!st.on && !forzar && !(st.actual && st.actual.prueba)) return { ok: true, apagado: true };
   if (!o.env || !o.env.DISCORD_TOKEN || !SNOW.test(st.canal)) return { ok: false, error: 'sin token o sin canal' };
   const banco = o.leer(BANCO) || {};
   const out = { ok: true };
@@ -202,7 +204,7 @@ export async function vuelta(o, ahora = Date.now(), forzar = '') {
     const lista = elegir((banco[h.k] || []).map((_, i) => i), h.dia, h.k === 'adivina' ? RONDAS : PREGUNTAS);
     if (lista.length < 3) return Object.assign(out, { error: 'banco corto: ' + h.k });
     tablas(o.sql);
-    st.actual = { id, k: h.k, lista, n: -1, r: 0, pistas: 1, abre: {}, msg: '', t: ahora };
+    st.actual = { id, k: h.k, lista, n: -1, r: 0, pistas: 1, abre: {}, msg: '', t: ahora, ...(forzar && !st.on ? { prueba: true } : {}) };
     await publicar(o, st, inicioMsg(h));
     o.guardar(ESTADO, st);
     return Object.assign(out, { arranco: id });
@@ -284,7 +286,7 @@ export async function ruta(o, d, ahora = Date.now()) {
   if (a === 'prender') { st.on = true; o.guardar(ESTADO, st); return resumen(); }
   if (a === 'probar') {
     if (!AGENDA.some((x) => x.k === d.k)) return { ok: false, error: 'k', estado: 400 };
-    st.on = true; st.actual = null; o.guardar(ESTADO, st);
+    st.actual = null; o.guardar(ESTADO, st);
     return Object.assign(resumen(), { vuelta: await vuelta(o, ahora, d.k) });
   }
   return { ok: false, error: 'accion', estado: 400 };

@@ -287,6 +287,119 @@ def html_mw(d):
     return _pagina(cuerpo, 'SE BUSCA', 'Most Wanted · Liga Global', css, vence)
 
 
+# ── 💀 Most Wanted, los paneles dos y tres (06/12/2026) ──────────────────────────────────────────────────────────────
+# Dlx: *«hay algunos canales que quizás necesiten más de 1 panel de imagen, como ejemplo most wanted quizás necesite 3, no
+# que sea necesario solo 1»*. Un canal puede llevar los paneles que haga falta: cada uno es una entrada de `paneles()` con
+# el mismo canal y su clave, un mensaje propio que se edita (salen en el orden de la lista la primera vez).
+def datos_cazadores(n=10):
+    """Los que más cobraron cazando a los de Se busca en esta temporada del Most Wanted: `[{n, pts, cabezas}]`."""
+    m = _json('datos', 'mw.json') or {}
+    act = m.get('actual') or {}
+    pts, cab = {}, {}
+    for sem in (m.get('historial') or []) + [act]:
+        if sem.get('temporada') != act.get('temporada'):
+            continue
+        for b in sem.get('buscados') or []:
+            for x in ((b.get('caza') or {}).get('por') or []):
+                k = _limpio(x.get('n'))
+                if k:
+                    pts[k] = pts.get(k, 0) + int(x.get('cobra') or 0)
+                    cab[k] = cab.get(k, 0) + 1
+    orden = sorted(pts, key=lambda k: (-pts[k], -cab[k], k.lower()))[:n]
+    return [{'n': k, 'pts': pts[k], 'cabezas': cab[k]} for k in orden]
+
+
+def html_cazadores(filas):
+    """🖥️ Horizontal: el que más cobró grande a la izquierda y del 2 al 10 en dos columnas."""
+    css = """
+.cab h1{color:#F5C542}
+.cuerpo{flex-direction:row;gap:56px;align-items:stretch}
+.uno{flex:none;width:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+  background:#F2E6C9;color:#1C140A;border:4px solid #1C140A;box-shadow:10px 10px 0 #F5C542;padding:30px}
+.uno .t{font-family:'Barlow Condensed';font-weight:700;font-size:34px;letter-spacing:.14em}
+.uno img{width:300px;height:300px;object-fit:cover;border:3px solid #1C140A;background:#d8ccb0}
+.uno b{font-weight:900;font-size:56px;line-height:1;text-transform:uppercase;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.uno .v{font-family:'Barlow Condensed';font-weight:700;font-size:46px;background:#1C140A;color:#F5C542;padding:4px 22px}
+.uno small{font-family:'Barlow Condensed';font-weight:700;font-size:32px;color:#6B5A3A}
+.lista{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:0 40px;align-content:stretch}
+.fila{display:grid;grid-template-columns:70px 84px minmax(0,1fr);align-items:center;gap:16px;border-top:2px solid #26262B}
+.fila .n{font-family:'Barlow Condensed';font-weight:700;font-size:44px;color:#C4C4BE}
+.fila img{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#1A1A1F}
+.fila b{display:block;font-weight:900;font-size:40px;line-height:1.05;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fila small{display:block;font-family:'Barlow Condensed';font-weight:700;font-size:30px;color:#C4C4BE}
+.fila small i{font-style:normal;color:#F5C542}
+"""
+    if not filas:
+        cuerpo = '<p class="et" style="font-size:44px;color:#C4C4BE;padding:40px 0">Todavía nadie cobró una cabeza esta temporada.</p>'
+        return _pagina(cuerpo, 'LOS CAZADORES', 'Most Wanted · los que más cobraron', css)
+    a = filas[0]
+    cuerpo = ('<div class="uno"><span class="t">EL MEJOR CAZADOR</span><img src="%s" alt=""><b>%s</b>'
+              '<span class="v">%s PTS</span><small>%d %s</small></div><div class="lista">'
+              % (_cara(a['n']), _e(a['n']), _num(a['pts']), a['cabezas'], 'cabeza cobrada' if a['cabezas'] == 1 else 'cabezas cobradas'))
+    for i, x in enumerate(filas[1:], 2):
+        cuerpo += ('<div class="fila"><span class="n">#%d</span><img src="%s" alt=""><div><b>%s</b>'
+                   '<small><i>%s pts</i> · %d %s</small></div></div>'
+                   % (i, _cara(x['n']), _e(x['n']), _num(x['pts']), x['cabezas'], 'cabeza' if x['cabezas'] == 1 else 'cabezas'))
+    cuerpo += '</div>'
+    return _pagina(cuerpo, 'LOS CAZADORES', 'Most Wanted · los que más cobraron esta temporada', css)
+
+
+def datos_precios(n=8):
+    """El precio por cabeza (`datos/precios.json`): las cabezas con recompensa activa, sumadas por persona, y las últimas
+    que alguien cobró. `{'activas': [{n, monto, puestos, fin}], 'cobradas': [{n, monto, por}]}`."""
+    ps = (_json('datos', 'precios.json') or {}).get('precios') or []
+    act = {}
+    for x in ps:
+        if x.get('e') == 'activo':
+            k = _limpio(x.get('cabeza'))
+            a = act.setdefault(k, {'n': k, 'monto': 0, 'puestos': 0, 'fin': x.get('fin') or ''})
+            a['monto'] += int(x.get('monto') or 0)
+            a['puestos'] += 1
+            a['fin'] = min(a['fin'], x.get('fin') or a['fin']) if a['fin'] else (x.get('fin') or '')
+    cob = [{'n': _limpio(x.get('cabeza')), 'monto': int(x.get('monto') or 0),
+            'por': [_limpio(p[0]) for p in (x.get('por') or [])[:2]]}
+           for x in sorted((y for y in ps if y.get('e') == 'cazado'), key=lambda y: y.get('t') or '', reverse=True)[:4]]
+    return {'activas': sorted(act.values(), key=lambda a: (-a['monto'], a['n'].lower()))[:n], 'cobradas': cob}
+
+
+def html_precios(d):
+    """🖥️ Horizontal: las recompensas activas como afiches a la izquierda y las últimas cobradas a la derecha."""
+    css = """
+.cab h1{color:#F5C542}
+.cuerpo{flex-direction:row;gap:48px;align-items:stretch}
+.act{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:22px;align-content:center;justify-content:center}
+.af{width:var(--w,290px);background:#F2E6C9;color:#1C140A;padding:12px;display:flex;flex-direction:column;gap:7px;border:3px solid #1C140A;box-shadow:6px 6px 0 #F5C542;min-width:0}
+.af .t{font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:.14em;text-align:center}
+.af img{width:100%;aspect-ratio:1;object-fit:cover;border:2px solid #1C140A;background:#d8ccb0}
+.af b{font-weight:900;font-size:30px;text-transform:uppercase;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.af .v{font-family:'Barlow Condensed';font-weight:700;font-size:34px;text-align:center;background:#1C140A;color:#F5C542;padding:2px 0}
+.af small{font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-align:center;color:#6B5A3A}
+.cob{flex:none;width:560px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.cob h2{font-family:'Barlow Condensed';font-weight:700;font-size:36px;letter-spacing:.12em;color:#C4C4BE}
+.cf{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;border-top:2px solid #26262B;padding-top:12px}
+.cf img{width:84px;height:84px;border-radius:50%;object-fit:cover;filter:grayscale(1);background:#1A1A1F}
+.cf b{display:block;font-weight:900;font-size:36px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf small{display:block;font-family:'Barlow Condensed';font-weight:700;font-size:28px;color:#C4C4BE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf small i{font-style:normal;color:#E41373}
+.vacio{font-family:'Barlow Condensed';font-weight:700;font-size:40px;color:#C4C4BE;letter-spacing:.06em;align-self:center;grid-column:1/-1}
+"""
+    # con pocas, más grandes (una sola fila centrada); con más de cuatro, dos filas
+    w = 360 if len(d['activas']) <= 3 else 290
+    act = ''.join('<div class="af" style="--w:%dpx"><span class="t">RECOMPENSA</span>' % w + '<img src="%s" alt=""><b>%s</b><span class="v">%s PTS</span>'
+                  '<small>%s · vence %s</small></div>'
+                  % (_cara(a['n']), _e(a['n']), _num(a['monto']), '%d puestos' % a['puestos'] if a['puestos'] > 1 else '1 puesto',
+                     _e(_cuando(a['fin']).split(' · ')[0]) if a['fin'] else '—') for a in d['activas'])
+    if not act:
+        act = '<p class="vacio">Ahora no hay ninguna cabeza con precio. Ponle uno desde la Tienda.</p>'
+    def quien(por):
+        return ('la cobraron %s y %s' % (por[0], por[1])) if len(por) > 1 else ('la cobró %s' % por[0]) if por else 'cobrada'
+    cob = ''.join('<div class="cf"><img src="%s" alt=""><div><b>%s</b><small><i>%s pts</i> · %s</small></div></div>'
+                  % (_cara(c['n']), _e(c['n']), _num(c['monto']), _e(quien(c['por']))) for c in d['cobradas'])
+    cuerpo = '<div class="act">%s</div><div class="cob"><h2>LAS ÚLTIMAS COBRADAS</h2>%s</div>' % (
+        act, cob or '<p class="vacio" style="font-size:32px">Todavía ninguna.</p>')
+    return _pagina(cuerpo, 'CABEZAS CON PRECIO', 'Most Wanted · el precio que pone la gente', css)
+
+
 # ── 📅 la semana ───────────────────────────────────────────────────────────────────────────────────────────────────
 def datos_semana():
     m = _json('datos', 'multiplicadores.json') or {}
@@ -575,6 +688,11 @@ def paneles():
          '', ''),
         ('mw', '1500262299112439839', html_mw(datos_mw()),
          [('Ver Se busca', WEB + '/ranking/mw'), ('Ponerle precio a una cabeza', WEB + '/tienda')], '', ''),
+        # 💀 Most Wanted lleva tres (06/12/2026, Dlx): Se busca, los cazadores y las cabezas con precio
+        ('mw_caz', '1500262299112439839', html_cazadores(datos_cazadores()),
+         [('Ver Se busca', WEB + '/ranking/mw')], '', ''),
+        ('mw_pre', '1500262299112439839', html_precios(datos_precios()),
+         [('Ponerle precio a una cabeza', WEB + '/tienda')], '', ''),
         # 📅 `esta-semana` ya no existe (el orden del 27/11 la juntó con eventos-hoy): la semana va ahí, un mensaje editado
         ('semana', 'sfx:eventoshoy', html_semana(datos_semana()),
          [('Las Misiones', WEB + '/ranking/misiones'), ('Votar el ×2 de la semana que viene', WEB), ('Los eventos', WEB + '/eventos')],
@@ -713,7 +831,7 @@ def firma_de(htm, texto='', botones=None):
 
 #: los carteles NUEVOS salen la primera vez sólo con el sí de Dlx a la vista previa (`--aplicar --prender`), igual que los
 #: paneles el 13/10: sin esto, el ciclo siguiente al push los mandaba solos. Una vez que tienen su mensaje, se editan solos
-PIDEN_SI = {x[0] for x in CARTELES}
+PIDEN_SI = {x[0] for x in CARTELES} | {'mw_caz', 'mw_pre'}   # los dos de Most Wanted (06/12/2026), con el sí de Dlx
 
 
 def aplicar():
@@ -826,9 +944,10 @@ def _self_check():
 
     print('\n  paneles_dra.py — self-check, sin red ni navegador\n')
     ps = paneles()
-    datos_p = [p for p in ps if p[0] in ('temporada', 'mw', 'semana')]
-    carteles = [p for p in ps if p[0] in PIDEN_SI]
-    ok([p[0] for p in datos_p] == ['temporada', 'mw', 'semana'], 'los tres paneles de datos')
+    datos_p = [p for p in ps if p[0] in ('temporada', 'mw', 'mw_caz', 'mw_pre', 'semana')]
+    carteles = [p for p in ps if p[0] in {x[0] for x in CARTELES}]
+    ok([p[0] for p in datos_p] == ['temporada', 'mw', 'mw_caz', 'mw_pre', 'semana'], 'los paneles de datos (Most Wanted lleva tres)')
+    ok(len({p[1] for p in ps if p[0].startswith('mw')}) == 1, 'los tres de Most Wanted van en el mismo canal, uno debajo del otro')
     ok(len(carteles) == len(CARTELES) == 10 and len({p[0] for p in ps}) == len(ps), 'los diez carteles, cada uno con su clave')
     ok(all(1 <= len(p[3]) <= 5 and all(b[1].startswith('https://underlegends.pages.dev/') or (es_accion(b) and b[1][4:] in ACCIONES)
                                        for b in p[3]) for p in ps),

@@ -87,6 +87,7 @@ import * as BZ from './buzon.js';
 import * as FO from './foros.js';
 // 🎫 los botones del cartel de #pase-rapero (`pse:pase|tareas|track`, 28/11/2026): tu Pase ahí mismo. Ver bot/pase_dc.js
 import * as PD from './pase_dc.js';
+import * as DIN from './dinamicas.js';
 // 🔁 los que vuelven (28/11/2026): «Mis revanchas», «Revancha» y «Llámalo», y sus rutas. Apagado: bot/regreso.py
 import * as RG from './regreso.js';
 // 🃏 la ranura de cada pieza: un efecto va en la de SU carta (28/11/2026)
@@ -6518,6 +6519,27 @@ export default {
           type: RESPONDE.ACTUALIZAR,
           data: { content: texto.slice(0, 1990), components: quedan, allowed_mentions: { parse: [] } },
         }), { headers: { 'content-type': 'application/json' } });
+      }
+
+      // ── 🔔 «Avísame de las dinámicas» (`pr:din`, 06/12/2026, Dlx: «que se anuncie con su ping (si no hay ping crea uno)»):
+      // pone o saca el rol `🎯 Dinámicas` de DRA (DIN.ROL_PING), que mencionan la dinámica del día y los juegos de ULAYA al
+      // arrancar. Sólo en DRA y sólo ese rol: el `custom_id` no trae ningún id, así que no sirve para ponerse otro
+      if (que === 'pr') {
+        const esperarPr = frenado(idDe(i), 'click');
+        if (esperarPr) return espera(esperarPr);
+        if (quien !== 'din' || i.guild_id !== DIN.GUILD || !idDe(i)) return aviso('Este botón es de DRA.');
+        const tiene = ((i.member && i.member.roles) || []).includes(DIN.ROL_PING);
+        let ok = false;
+        try {
+          const r = await fetch(`https://discord.com/api/v10/guilds/${DIN.GUILD}/members/${idDe(i)}/roles/${DIN.ROL_PING}`, {
+            method: tiene ? 'DELETE' : 'PUT',
+            headers: { Authorization: `Bot ${env.DISCORD_TOKEN}`, 'X-Audit-Log-Reason': 'Liga Global: ping de las dinamicas' } });
+          ok = r.ok;
+        } catch (e) { ok = false; }
+        if (!ok) return aviso('No pude cambiarte el rol: prueba de nuevo en un rato.');
+        return aviso(tiene
+          ? '🔕 Listo: ya no te aviso de las dinámicas. Toca el botón otra vez si cambias de idea.'
+          : '🔔 Listo: te aviso cada vez que arranca una dinámica o un juego en <#' + DIN.CANAL + '>. Para dejar de recibirlo, toca el botón otra vez.');
       }
 
       // ── 👀 «¿Lo leí bien?» (01/12/2026): ✅ Está bien y ✏️ Algo está mal. Ver `lbPuede()` y `bot/lo_lei_bien.py` ────────

@@ -1509,6 +1509,13 @@ def _lo_barato(correr):
         paso('2b8g4', 'el banco de los juegos de ULAYA')
         if not corre(['bot/juegos_ulaya.py', '--ciclo'], callado=True, mostrar=('🎮', '⚠️')):
             print('      ⚠️ el banco de los juegos no se subió: queda el de antes')
+    # ── 2b8g4b · 🎯 las dinámicas de DRA abren solas a los 3.100 (`bot/abrir_dinamicas.py`, Dlx 06/12/2026: «lo
+    # empezaremos en 3.1k automáticamente… que se anuncie con su ping»): cuenta DRA y, al llegar, prende la dinámica del día,
+    # los juegos de ULAYA y las impoescritas y lo anuncia con el rol 🎯 Dinámicas. Una sola vez. Nunca frena
+    if correr:
+        paso('2b8g4b', 'las dinámicas de DRA, a los 3.100')
+        if not corre(['bot/abrir_dinamicas.py', '--ciclo'], callado=True, mostrar=('🎯', '⚠️', '🔴')):
+            print('      ⚠️ el paso de las dinámicas falló: se prueba en la vuelta siguiente')
     # ── 2b8g5 · 💼 a qué servidores llega una postulación «a todos» (`bot/postulaciones.py`, Dlx 29/11/2026): su canal de
     # postulaciones si está activo, el que eligieron en su panel, o ninguno. Una vez por día; el log, sólo números. Nunca frena
     if correr:
