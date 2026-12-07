@@ -1201,7 +1201,8 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
   }, [S.cat]); // eslint-disable-line react-hooks/exhaustive-deps
   // 👕 `#/tienda/ropa` (06/12/2026, Dlx, para la página de links: «tienda de ropa y mándala al merchandising»): la Tienda
   // bajada hasta «Ropa UL». La sección llega con el resto del catálogo, así que se la busca unas veces antes de rendirse.
-  // La dirección vuelve a `#/tienda`, como la del AKA
+  // La dirección vuelve a `#/tienda`, como la del AKA. Hasta 8 s: con internet lento el catálogo tarda (medido en vivo:
+  // con la pantalla de carga, a los 3 s todavía no estaba)
   useEffect(() => {
     let vueltas = [];
     const mirar = () => {
@@ -1216,7 +1217,7 @@ export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {
         return true;
       };
       vueltas.forEach(clearTimeout);
-      vueltas = [150, 600, 1500, 3000].map((ms) => setTimeout(() => { if (ir()) { vueltas.forEach(clearTimeout); } }, ms));
+      vueltas = [150, 600, 1500, 3000, 5000, 8000].map((ms) => setTimeout(() => { if (ir()) { vueltas.forEach(clearTimeout); } }, ms));
     };
     mirar();
     window.addEventListener('hashchange', mirar);
