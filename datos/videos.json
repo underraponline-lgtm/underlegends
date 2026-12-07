@@ -4,12 +4,12 @@
   "10TMZh1WcLY",
   "2PJj4wKWl8k",
   "7UfimtGYHZc",
+  "7qydqF5m5bA",
   "8cIREqx9RMQ",
   "DIoy66lmfes",
   "FheONYPQ3a8",
   "GXymA9Pj25A",
   "Heye5aNmWo0",
-  "IHVjCWukSkA",
   "JoGeHpRgdtk",
   "Naj16Z5qPvU",
   "Pt82_4XWvaQ",
@@ -18,17 +18,19 @@
   "a-Va_BBxx_M",
   "cqSkjzYlHHI",
   "dzFM6J5I1Vo",
-  "f4LkG1wSGns",
   "fmZaylJK29U",
   "hJCWaddQgw0",
   "iuAwCwT3XPM",
   "mPtQPCJle1M",
+  "paj52xLwgr8",
   "rEhoU8ljs8k",
   "vy6rTWNh8_Q",
   "w4RqP96Z6hg",
   "wBdDx8cSQaY",
   "x5h7UMW5fL4",
   "ymvQjtU1t3E",
+  "IHVjCWukSkA",
+  "f4LkG1wSGns",
   "eP5utLNmkes",
   "A2KitNwp1SM",
   "25Y0M6BM_0k",
@@ -2349,6 +2351,14 @@
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
    [
+    "paj52xLwgr8",
+    "Limitz vs Raezer · Semifinal #batallasderap #freestyle"
+   ],
+   [
+    "7qydqF5m5bA",
+    "Leonart vs Raezer · Final #batallasderap #freestyle"
+   ],
+   [
     "vy6rTWNh8_Q",
     "Assuan vs Leonart · Semifinal #batallasderap #freestyle"
    ],
@@ -4497,6 +4507,10 @@
    "2026-11-30T22:21:15Z",
    19
   ],
+  "7qydqF5m5bA": [
+   "2026-12-07T05:53:38Z",
+   1
+  ],
   "7vkSBpx3Z30": [
    "2026-01-26T15:01:11Z",
    55
@@ -4907,7 +4921,7 @@
   ],
   "iuAwCwT3XPM": [
    "2026-12-07T02:54:37Z",
-   5
+   6
   ],
   "iunwALNi7Yg": [
    "2026-11-26T10:55:08Z",
@@ -4973,6 +4987,10 @@
    "2026-11-28T19:42:07Z",
    32
   ],
+  "paj52xLwgr8": [
+   "2026-12-07T06:23:54Z",
+   0
+  ],
   "q22OQWKPU70": [
    "2026-11-28T09:00:27Z",
    387
@@ -5035,7 +5053,7 @@
   ],
   "vy6rTWNh8_Q": [
    "2026-12-07T05:24:40Z",
-   0
+   1
   ],
   "w4RqP96Z6hg": [
    "2026-03-11T02:16:57Z",
@@ -5063,7 +5081,7 @@
   ],
   "ymvQjtU1t3E": [
    "2026-12-05T23:54:05Z",
-   12
+   13
   ]
  },
  "por": {
@@ -5433,6 +5451,7 @@
    "kyID3i9F9GA"
   ],
   "Leonart": [
+   "7qydqF5m5bA",
    "iuAwCwT3XPM"
   ],
   "Liberia": [
@@ -6412,6 +6431,13 @@
    "FRZ",
    [
     "Itohimo"
+   ]
+  ],
+  "7qydqF5m5bA": [
+   "Leonart vs Raezer · Final #batallasderap #freestyle",
+   "DRA",
+   [
+    "Leonart"
    ]
   ],
   "7ukwD5aqiFM": [
@@ -10322,5 +10348,5 @@
    ]
   ]
  },
- "visto": "2026-12-07T05:59:07+00:00"
+ "visto": "2026-12-07T06:30:23+00:00"
 }
