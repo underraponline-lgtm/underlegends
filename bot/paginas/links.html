@@ -22,7 +22,7 @@
      EL SCROLL… y usa las herramientas de diseño».
        · ENTRA EN UNA PANTALLA: la página mide `100dvh` y las filas se reparten lo que haya (de 375×560 a 430×932, que
          con las barras del navegador de Instagram es lo que queda). Con poca altura se esconden las líneas chicas
-       · CADA BOTÓN ES UN CUADRO DE UNA BATALLA: los mismos fondos de cine de las miniaturas de cada página
+       · CADA BOTÓN ES UN CUADRO DE UNA BATALLA, Y SU CLIP (por turnos: ver «LOS CLIPS POR TURNOS» abajo): los mismos fondos de cine de las miniaturas de cada página
          (`herramientas/fondos_og.py`), en blanco y negro, achicados a 720 px en R2 (`og/links/`). Caras de gente
          real: van en R2, NUNCA al repo
        · LO VIVO: «Eventos de hoy» dice qué hay hoy (o qué está en vivo) con `/api/lobby`; sin datos dice lo de siempre
@@ -71,6 +71,10 @@ h1{font-weight:900;font-stretch:118%;font-size:clamp(20px,3vh,26px);line-height:
 /* el ícono de cada ficha, arriba a la izquierda: las fotos dan el clima, el ícono dice adónde lleva (Impeccable) */
 .t .gi{position:absolute;top:8px;left:8px;width:28px;height:28px;display:grid;place-items:center;background:#030304;border-radius:3px}
 .t .gi svg{width:17px;height:17px;fill:var(--tinta)}
+/* el clip de cada ficha, encima de su foto (el primer cuadro ES la foto): aparece sólo en su turno (Dlx, 06/12/2026) */
+.t video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity .35s ease;pointer-events:none}
+.prim video{left:auto;width:40%;z-index:0}
+.t video.va{opacity:1}
 /* Eventos de hoy, con algo hoy o en vivo: el borde magenta (lo urgente manda; Impeccable) */
 .t.hay{border-color:var(--magenta)}
 
@@ -136,7 +140,8 @@ h1{font-weight:900;font-stretch:118%;font-size:clamp(20px,3vh,26px);line-height:
   </header>
 
   <a class="t prim" href="https://discord.gg/5jUM3WXDXe" rel="noopener">
-    <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/compite.webp" alt="" width="720" height="378" style="object-position:70% 30%">
+    <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/compite.webp?v=2" alt="" width="640" height="336" style="object-position:70% 30%">
+      <video class="clip" data-src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/compite.mp4?v=2" muted playsinline preload="none" aria-hidden="true" style="object-position:70% 30%"></video>
     <div class="tx">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.2A16.6 16.6 0 0 0 15.5 4l-.5 1a15.4 15.4 0 0 0-6 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C1.8 9.1 1.1 12.9 1.4 16.6a16.7 16.7 0 0 0 5 2.5l1.1-1.7c-.6-.2-1.2-.5-1.7-.8l.4-.3a11.9 11.9 0 0 0 11.6 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8-3-11.4ZM8.5 14.4c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
       <b>Compite<br>en la Liga</b>
@@ -146,29 +151,34 @@ h1{font-weight:900;font-stretch:118%;font-size:clamp(20px,3vh,26px);line-height:
 
   <div class="g">
     <a class="t web" href="/freestyle-rap/eventos" id="t-eventos">
-      <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/eventos.webp" alt="" width="720" height="378" style="object-position:72% 30%">
+      <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/eventos.webp?v=2" alt="" width="640" height="336" style="object-position:40% 30%">
+      <video class="clip" data-src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/eventos.mp4?v=2" muted playsinline preload="none" aria-hidden="true" style="object-position:40% 30%"></video>
       <i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2Zm12 8H5v9h14v-9Z"/></svg></i>
       <b>Eventos de hoy</b><span id="hoy">Todos los servidores, a tu hora</span>
     </a>
     <a class="t web" href="/freestyle-rap/videos">
-      <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/videos.webp" alt="" width="720" height="378" style="object-position:62% 25%">
+      <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/videos.webp?v=2" alt="" width="640" height="336" style="object-position:30% 35%">
+      <video class="clip" data-src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/videos.mp4?v=2" muted playsinline preload="none" aria-hidden="true" style="object-position:30% 35%"></video>
       <i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8L7 4Z"/></svg></i>
       <b>Videos de las batallas</b><span>Las mejores rondas</span>
     </a>
     <a class="t web" href="/freestyle-rap/ranking">
-      <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/ranking.webp" alt="" width="720" height="378" style="object-position:50% 25%">
+      <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/ranking.webp?v=2" alt="" width="640" height="336" style="object-position:45% 30%">
+      <video class="clip" data-src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/ranking.mp4?v=2" muted playsinline preload="none" aria-hidden="true" style="object-position:45% 30%"></video>
       <i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h4V10H3v10Zm7 0h4V4h-4v16Zm7 0h4v-7h-4v7Z"/></svg></i>
       <b>Rankings</b><span id="rk">Temporada, global y más</span>
     </a>
-    <a class="t web" href="/freestyle-rap/tarjetas">
-      <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/tarjeta.webp" alt="" width="720" height="378" style="object-position:30% 30%">
-      <i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm6 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-4 11h8v-1a3 3 0 0 0-3-3h-2a3 3 0 0 0-3 3v1Z"/></svg></i>
-      <b>Tu tarjeta</b><span>Con tus números reales</span>
-    </a>
     <a class="t web" href="/freestyle-rap/plazas">
-      <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/plazas.webp" alt="" width="720" height="378" style="object-position:68% 40%">
+      <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/plazas.webp?v=2" alt="" width="640" height="336" style="object-position:45% 30%">
+      <video class="clip" data-src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/plazas.mp4?v=2" muted playsinline preload="none" aria-hidden="true" style="object-position:45% 30%"></video>
       <i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></i>
       <b>Plazas cerca de ti</b><span>Freestyle en tu ciudad</span>
+    </a>
+    <a class="t web" href="/freestyle-rap/tarjetas">
+      <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/tarjeta.webp?v=2" alt="" width="640" height="336" style="object-position:70% 30%">
+      <video class="clip" data-src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/tarjeta.mp4?v=2" muted playsinline preload="none" aria-hidden="true" style="object-position:70% 30%"></video>
+      <i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm6 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-4 11h8v-1a3 3 0 0 0-3-3h-2a3 3 0 0 0-3 3v1Z"/></svg></i>
+      <b>Tu tarjeta</b><span>Con tus números reales</span>
     </a>
     <a class="t web ropa" href="/freestyle-rap/tienda/ropa">
       <!-- las prendas de la Tienda, chicas (Dlx, 06/12: «muestra otras prendas también, en más pequeño»): la camiseta de FFA
@@ -201,6 +211,45 @@ h1{font-weight:900;font-stretch:118%;font-size:clamp(20px,3vh,26px);line-height:
   var de = (q.get('de') || q.get('utm_source') || '').toLowerCase();
   if (!/^[a-z0-9][a-z0-9-]{1,29}$/.test(de)) de = 'links';
   document.querySelectorAll('a.web').forEach(function (a) { a.href = a.getAttribute('href') + '?de=' + de; });
+
+  // LOS CLIPS POR TURNOS (Dlx, 06/12/2026: «que el clip de cada cuadrado se reproduzca pero por turnos y con un cooldown
+  // entre cada uno y otro al finalizar todas; esta última un poquito más larga»). De a uno, en el orden de la pantalla:
+  // clip (3,5 s), pausa CORTA, el siguiente; al terminar la vuelta, pausa LARGA y otra vez. El clip se baja recién en su
+  // turno (~150 KB cada uno, en R2: caras de gente real, nunca al repo). Quieto si la persona pidió menos movimiento, si
+  // tiene el ahorro de datos o si la pestaña no se ve
+  var CORTA = 1200, LARGA = 4000;
+  var clips = [].slice.call(document.querySelectorAll('video.clip'));
+  var quieto = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+    (navigator.connection && navigator.connection.saveData);
+  if (!quieto && clips.length) {
+    var i = 0, espera = null;
+    var siguiente = function (ms) { clearTimeout(espera); espera = setTimeout(turno, ms); };
+    var turno = function () {
+      if (document.hidden) { siguiente(LARGA); return; }
+      var v = clips[i], listo = false;
+      if (!v.src) v.src = v.getAttribute('data-src');
+      var fin = function () {
+        if (listo) return;
+        listo = true;
+        v.classList.remove('va');
+        v.removeEventListener('ended', fin);
+        i = (i + 1) % clips.length;
+        siguiente(i === 0 ? LARGA : CORTA);
+      };
+      v.addEventListener('ended', fin);
+      try { v.currentTime = 0; } catch (e) { /* recién cargado */ }
+      var p = v.play();
+      v.classList.add('va');
+      // si no puede reproducirse (el navegador lo bloquea o no llega), se salta sin trabar la vuelta
+      if (p && p.catch) p.catch(fin);
+      setTimeout(fin, 8000);
+      // el próximo empieza a bajar durante éste, así llega a tiempo
+      var prox = clips[(i + 1) % clips.length];
+      if (!prox.src) { prox.preload = 'auto'; prox.src = prox.getAttribute('data-src'); }
+    };
+    siguiente(900);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) siguiente(600); });
+  }
 
   // 🗓️ lo de hoy, del mismo /api/lobby que la página. Sin datos, la ficha dice lo de siempre
   fetch('/api/lobby', { headers: { accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (L) {
