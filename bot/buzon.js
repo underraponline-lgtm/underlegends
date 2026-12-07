@@ -41,6 +41,8 @@ import { GUILD_DRA, CANAL_BIENVENIDA } from './verificar_dc.js';
 // 🎨🎁 cómo se ve el mensaje del hilo (la franja, la imagen de cada aviso) y los botones que dan algo (28/11/2026)
 import * as BV from './buzon_vista.js';
 import * as BB from './buzon_botones.js';
+// 🎁 la prueba de 14 días del Pase Premium: el hilo la ofrece (Dlx, 07/12/2026). Ver bot/premium_regalos.js
+import * as PRG from './premium_regalos.js';
 
 // ═══ ✏️ LO QUE SE PRENDE Y LOS NÚMEROS ═════════════════════════════════════════════════════════════════════════════
 // ✅ PRENDIDO PARA TODOS el 28/11/2026 (Dlx: «publica los hilos para todos»), después de la prueba con él solo
@@ -66,9 +68,21 @@ export const PERSONA_MS = 24 * 3600 * 1000;      // un hilo nuevo por persona ca
 export const VIDA_MS = 48 * 3600 * 1000;         // y se borra a las 48 h
 export const VENTANA_MS = 48 * 3600 * 1000;      // un aviso de la campana de más de 48 h ya no va a Discord
 export const RONDA_MS = 55 * 60 * 1000;          // una ronda por hora (el ciclo corre cada media)
-export const TOPE_RONDA = 10;                    // hilos nuevos por ronda, para todos
+export const TOPE_RONDA = 30;                    // hilos nuevos por ronda, sumando todos los servidores
+// 🌎 EN EL SERVIDOR DE CADA UNO (Dlx, 07/12/2026: «el sistema de los hilos quizá para todos», a «un solo hilo por
+// persona, en su servidor»). Hasta ese día todo iba a DRA y la cola llegó a 407 esperando con 10 por hora.
+//   · UN HILO POR PERSONA, CON TODO LO SUYO, EN UN SOLO LUGAR (`lugares()`): su servidor más activo, calculado sólo
+//     para esto (no es «Tu servidor» ni sale en la tarjeta), y si no se puede, DRA. Nunca el mismo aviso en dos lugares.
+//   · Sólo donde el ciclo dice que se puede (`op.svs`): socio con el bot, con chat general y sin el buzón apagado en su
+//     panel (`buzon` de su `cfg:<guild>`). Sin `op.svs`, sólo DRA, como antes.
+//   · Si la persona no está en ese servidor (Discord: 10007), el ciclo lo dice (`lejos`) y por `LEJOS_MS` se prueba el
+//     siguiente lugar: así no ocupa el primer puesto de la cola cada hora.
+export const TOPE_SV = 10;                       // hilos nuevos por ronda en cada servidor
+export const VIVOS_SV = 300;                     // hilos vivos a la vez en cada servidor (Discord: 1.000 activos)
+export const LEJOS_MS = 14 * 24 * 3600 * 1000;   // «no está en ese servidor»: se prueba el siguiente por 14 días
+export const SV_DRA = 'DRA';
 export const TOPE_BORRAR = 25;                   // hilos viejos que se borran por ronda
-export const VIVOS_MAX = 300;                    // hilos vivos a la vez (Discord: 1.000 activos por servidor)
+export const VIVOS_MAX = 3000;                   // hilos vivos a la vez, sumando todos (el de cada servidor: `VIVOS_SV`)
 export const ITEMS_MAX = BV.ITEMS_MAX;           // avisos por mensaje (el resto: «y N más en la página»)
 export const HORAS = [12, 22];                   // de 12 PM a 10 PM, hora del este
 export const DROPS_RECORDAR = true;              // 🐉 los drops sin abrir, una vez por semana, a la bandeja
@@ -132,6 +146,13 @@ export const TXT = {
   atiendo_no: 'Esto es para los organizadores y el staff de DRA.',
   drops: (n) => n === 1 ? '🐉 Tienes 1 Dragón Drop sin abrir' : '🐉 Tienes ' + n + ' Dragón Drops sin abrir',
   drops_cuerpo: 'Ábrelos en tu Inventario: cada uno trae Puntos de Tienda o un premio.',
+  // 🎁 «Reclamar 14 días» de Premium, en el hilo (`bzn:prem`)
+  prem: '🎁 ¡Listo! Tienes ' + PRG.PRUEBA_DIAS + ' días de Pase Premium. Tus Tareas dan más XP mientras dure: ' + PRG.URL_PASE,
+  usada: '🎁 Ya usaste tu prueba del Pase Premium: es una por cuenta.',
+  verificar: '🎁 Primero verifícate en la página y entra a DRA: ahí se reclaman los ' + PRG.PRUEBA_DIAS + ' días.',
+  ya_premium: '💎 Ya tienes el Pase Premium.',
+  ya_tuviste: '💎 Ya tuviste el Pase Premium esta temporada: la prueba es para quien no lo tuvo.',
+  sin_temporada: '🎁 El Pase todavía no arrancó: la prueba se reclama cuando empiece.',
 };
 
 const SNOW = /^[0-9]{5,25}$/;
@@ -172,6 +193,11 @@ export function buzonTablas(sql) {
   sql.exec('CREATE INDEX IF NOT EXISTS buzon_enviado_t ON buzon_enviado (t)');
   // 🔕 quien no quiere hilos
   sql.exec('CREATE TABLE IF NOT EXISTS buzon_no (quien TEXT PRIMARY KEY, t INTEGER NOT NULL) WITHOUT ROWID');
+  // 🌎 en qué servidor va cada hilo (07/12/2026). Los de antes eran todos de DRA
+  try { sql.exec("ALTER TABLE buzon_hilo ADD COLUMN sv TEXT NOT NULL DEFAULT 'DRA'"); } catch (e) { /* ya estaba */ }
+  // 🌎 dónde NO está esa persona (Discord dijo 10007 al sumarla): se prueba el lugar siguiente hasta `LEJOS_MS`
+  sql.exec('CREATE TABLE IF NOT EXISTS buzon_lejos (quien TEXT NOT NULL, sv TEXT NOT NULL, t INTEGER NOT NULL, ' +
+    'PRIMARY KEY (quien, sv)) WITHOUT ROWID');
 }
 
 // ═══ el mensaje ════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -279,6 +305,35 @@ function fichaDe(o, quien, ahora) {
     return { clave, cs: Array.isArray(g.cs) ? g.cs : undefined, ahora };
   } catch (e) { return { ahora }; }
 }
+
+/**
+ * 🌎 Dónde va el hilo de esa persona, en orden: su servidor MÁS ACTIVO, sólo para este sistema (Dlx, 07/12/2026: «no le
+ * pongas que ellos han decidido su servidor… simplemente para este sistema averigua cuál es el servidor más activo»). Lo
+ * calcula el ciclo (bot/buzon.py `casas()`: donde compitió más veces, entre los servidores de Discord donde está; sin
+ * eventos, DRA si está, si no el primero de los suyos) y llega en `casa`. NO toca «Tu servidor» ni la tarjeta. Después,
+ * DRA si es miembro. Sólo los de `svs` (donde se puede) y no los que Discord dijo que no está (`buzon_lejos`).
+ */
+export function lugares(o, quien, svs, miembros, ahora = Date.now(), casa = {}) {
+  const out = [];
+  const add = (x) => {
+    const sv = String(x || '').toUpperCase();
+    if (!sv || out.includes(sv) || !svs.includes(sv)) return;
+    const l = fila(o, 'SELECT t FROM buzon_lejos WHERE quien = ? AND sv = ?', quien, sv);
+    if (l && ahora - Number(l.t) < LEJOS_MS) return;
+    out.push(sv);
+  };
+  for (const x of (casa && Array.isArray(casa[quien]) ? casa[quien] : [])) add(x);
+  if (miembros.has(quien)) add(SV_DRA);
+  return out;
+}
+
+/** 🎁 Qué le ofrece el hilo del Premium: 'reclamar' (puede, con el botón), 'verificar' (gente nueva) o '' (nada) */
+export function premiumDe(o, quien, ahora = Date.now()) {
+  try {
+    const e = PRG.estado(o, quien, ahora, DLX);
+    return e.puede ? 'reclamar' : e.por === 'verificar' ? 'verificar' : '';
+  } catch (e) { return ''; }
+}
 /** El nombre del hilo: sin nombre ni ID (se ve en la lista de hilos de los moderadores) */
 export const nombreHilo = (ahora = Date.now()) => '📬 Tus avisos · ' + new Intl.DateTimeFormat('es', { timeZone: 'America/New_York',
   day: 'numeric', month: 'short' }).format(new Date(ahora));
@@ -321,12 +376,16 @@ export function ronda(o, ahora = Date.now(), op = {}) {
   const { simular = false, forzar = false, encendido = est.encendido, solo = est.solo, prueba = est.prueba } = op;
   // 🎬 las portadas de los shorts (`{rid: url}`, las manda el ciclo: bot/buzon.py `portadas()`), para «tu batalla ya tiene video»
   const portadas = op.portadas && typeof op.portadas === 'object' ? op.portadas : {};
+  // 🌎 los servidores donde se puede abrir (los manda el ciclo: bot/buzon.py `donde()`); sin la lista, sólo DRA
+  const svs = Array.isArray(op.svs) && op.svs.length ? op.svs.map((x) => String(x).toUpperCase()) : [SV_DRA];
+  // 🌎 el servidor más activo de cada uno (`{discord_id: [sv, …]}`, del ciclo): sólo para elegir dónde va su hilo
+  const casa = op.casa && typeof op.casa === 'object' ? op.casa : {};
   const base = { encendido, prueba, canal: CANAL, guild: GUILD, razon: RAZON, abrir: [], borrar: [] };
   if (!encendido) return base;
   const previa = o.leer('buzon_ronda') || {};
   if (!forzar && !simular && previa.t && ahora - previa.t < RONDA_MS) return Object.assign(base, { espera: true });
   // lo viejo: hilos de más de 48 h (confirmados) se borran; reservas sin confirmar de más de 2 h se sueltan
-  base.borrar = filas(o, "SELECT rid, hilo FROM buzon_hilo WHERE borrado = 0 AND hilo != '' AND t < ? ORDER BY t LIMIT ?",
+  base.borrar = filas(o, "SELECT rid, hilo, sv FROM buzon_hilo WHERE borrado = 0 AND hilo != '' AND t < ? ORDER BY t LIMIT ?",
     ahora - VIDA_MS, TOPE_BORRAR);
   if (!simular) {
     o.sql.exec("DELETE FROM buzon_hilo WHERE hilo = '' AND t < ?", ahora - 2 * 3600 * 1000);
@@ -336,10 +395,17 @@ export function ronda(o, ahora = Date.now(), op = {}) {
   // 🧪 en la prueba no se mira el horario: tiene que poder verse a cualquier hora
   if (!prueba && !forzar && !enHorario(ahora)) return Object.assign(base, { fuera_de_hora: true });
   const miembros = miembrosDe(o);
-  if (!miembros.size) return Object.assign(base, { sin_miembros: true });
+  // (sin la lista de miembros igual se abre en los otros servidores; en DRA, sólo con ella: `lugares()`)
+  if (!miembros.size && svs.length === 1 && svs[0] === SV_DRA) return Object.assign(base, { sin_miembros: true });
   if (!simular) recordarDrops(o, ahora, miembros, solo);
   const vivos = Number((fila(o, 'SELECT COUNT(*) AS n FROM buzon_hilo WHERE borrado = 0') || {}).n) || 0;
   const cupo = Math.max(0, Math.min(TOPE_RONDA, VIVOS_MAX - vivos));
+  // 🌎 y el cupo de cada servidor: `TOPE_SV` por ronda, sin pasar `VIVOS_SV` vivos ahí
+  const cupoSv = {};
+  for (const sv of svs) cupoSv[sv] = TOPE_SV;
+  for (const f of filas(o, 'SELECT sv, COUNT(*) AS n FROM buzon_hilo WHERE borrado = 0 GROUP BY sv')) {
+    if (f.sv in cupoSv) cupoSv[f.sv] = Math.max(0, Math.min(TOPE_SV, VIVOS_SV - Number(f.n)));
+  }
   // los avisos sin ver de la campana, de las últimas 48 h, de los tipos que van, que no salieron todavía
   const tipos = Object.keys(TIPOS);
   const cand = filas(o, 'SELECT b.quien, b.clave, b.t, b.tipo, b.titulo, b.cuerpo, b.url, b.cara FROM bandeja b ' +
@@ -355,7 +421,11 @@ export function ronda(o, ahora = Date.now(), op = {}) {
   const abrir = [], en24 = [];
   for (const [q, items] of por) {
     if (abrir.length >= cupo) break;
-    if (!miembros.has(q) || (solo.length && !solo.includes(q)) || noQuiere(o, q)) continue;
+    if ((solo.length && !solo.includes(q)) || noQuiere(o, q)) continue;
+    const ficha = fichaDe(o, q, ahora);
+    // 🌎 su servidor: el primero de sus lugares que todavía tiene cupo en esta ronda (sin ninguno, espera)
+    const sv = lugares(o, q, svs, miembros, ahora, casa).find((x) => cupoSv[x] > 0);
+    if (!sv) continue;
     const ult = fila(o, 'SELECT MAX(t) AS t FROM buzon_hilo WHERE quien = ?', q);
     if (ult && ult.t && ahora - Number(ult.t) < PERSONA_MS) {
       // la regla de las 24 h: lo suyo espera y va todo junto en el próximo hilo
@@ -367,15 +437,16 @@ export function ronda(o, ahora = Date.now(), op = {}) {
     // 🧪 un hilo con avisos simulados lleva `sim:` en su rid: `limpiarSimulacion()` lo encuentra y lo borra
     const rid = (lista.some((x) => String(x.clave).startsWith(SIM)) ? SIM : '') + q + ':' + ahora;
     if (!simular) {
-      o.sql.exec('INSERT OR REPLACE INTO buzon_hilo (rid, quien, hilo, t, claves, borrado) VALUES (?, ?, \'\', ?, ?, 0)',
-        rid, q, ahora, JSON.stringify(lista.map((x) => x.clave)));
+      o.sql.exec('INSERT OR REPLACE INTO buzon_hilo (rid, quien, hilo, t, claves, borrado, sv) VALUES (?, ?, \'\', ?, ?, 0, ?)',
+        rid, q, ahora, JSON.stringify(lista.map((x) => x.clave)), sv);
       for (const x of lista) o.sql.exec('INSERT OR REPLACE INTO buzon_enviado (quien, clave, t) VALUES (?, ?, ?)', q, x.clave, Number(x.t));
     }
-    abrir.push({ rid, quien: q, nombre: nombreHilo(ahora), msg: mensajeHilo(q, lista,
-      Object.assign(fichaDe(o, q, ahora), extrasDe(o, lista.slice(0, ITEMS_MAX), ahora), { portadas })), n: lista.length });
+    cupoSv[sv]--;
+    abrir.push({ rid, quien: q, sv, nombre: nombreHilo(ahora), msg: mensajeHilo(q, lista, Object.assign(ficha,
+      extrasDe(o, lista.slice(0, ITEMS_MAX), ahora), { portadas, sv, premium: premiumDe(o, q, ahora) })), n: lista.length });
   }
   if (!simular) o.guardar('buzon_ronda', { t: ahora, abrir: abrir.length, borrar: base.borrar.length, vivos });
-  return Object.assign(base, { abrir, vivos, cupo, esperan: por.size, en24 });
+  return Object.assign(base, { abrir, vivos, cupo, esperan: por.size, en24, svs });
 }
 
 /**
@@ -387,6 +458,11 @@ export function hecho(o, d, ahora = Date.now()) {
   for (const x of (d && d.abiertos) || []) {
     if (!x || !SNOW.test(String(x.hilo || ''))) continue;
     a += o.sql.exec("UPDATE buzon_hilo SET hilo = ? WHERE rid = ? AND hilo = ''", String(x.hilo), String(x.rid || '')).rowsWritten || 0;
+  }
+  // 🌎 no está en ese servidor: se anota antes de soltar la reserva (viene también en `fallidos`)
+  for (const x of (d && d.lejos) || []) {
+    const h = x && fila(o, "SELECT quien, sv FROM buzon_hilo WHERE rid = ? AND hilo = ''", String(x.rid || x));
+    if (h) o.sql.exec('INSERT OR REPLACE INTO buzon_lejos (quien, sv, t) VALUES (?, ?, ?)', h.quien, String(h.sv || SV_DRA), ahora);
   }
   for (const rid of (d && d.fallidos) || []) {
     const h = fila(o, "SELECT quien, claves FROM buzon_hilo WHERE rid = ? AND hilo = ''", String(rid));
@@ -418,6 +494,11 @@ export function boton(o, d, ahora = Date.now()) {
     return { ok: true, accion, n: ks.length };
   }
   if (accion === 'no' || accion === 'si') return Object.assign(pagina(o, quien, accion === 'si', ahora), { accion });
+  // 🎁 «Reclamar 14 días» de Premium (07/12/2026): de quien es el hilo, una vez por cuenta (bot/premium_regalos.js)
+  if (accion === 'prem') {
+    const r = PRG.reclamar(o, quien, ahora, DLX);
+    return r.ok ? { ok: true, accion } : { error: r.error || 'fallo' };
+  }
   if (accion === 'ayuda') {
     o.sql.exec('CREATE TABLE IF NOT EXISTS buzon_ayuda (quien TEXT PRIMARY KEY, t INTEGER)');
     const ya = fila(o, 'SELECT t FROM buzon_ayuda WHERE quien = ?', quien);
@@ -524,7 +605,7 @@ export function limpiarSimulacion(o, d, ahora = Date.now()) {
 /** Lo que entra por `/buzon` del objeto: `{fase: 'ronda' | 'hecho' | 'boton' | 'simular' | 'limpiar', …}` */
 export function objeto(o, d, ahora = Date.now()) {
   const fase = String((d && d.fase) || '');
-  if (fase === 'ronda') return ronda(o, ahora, { simular: !!d.simular, forzar: !!d.forzar, portadas: d.portadas });
+  if (fase === 'ronda') return ronda(o, ahora, { simular: !!d.simular, forzar: !!d.forzar, portadas: d.portadas, svs: d.svs, casa: d.casa });
   if (fase === 'hecho') return hecho(o, d, ahora);
   if (fase === 'boton') return boton(o, d, ahora);
   if (fase === 'simular') return simular(o, d, ahora);

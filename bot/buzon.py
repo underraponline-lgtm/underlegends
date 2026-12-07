@@ -159,9 +159,134 @@ def portadas(arch=None, dias=3):
         return {}
 
 
-def correr(s, w, aplicar, forzar=False):
-    """`w(cuerpo) -> dict` le habla al objeto; `s` es la sesión de Discord. Devuelve el resumen."""
-    r = w({'fase': 'ronda', 'simular': not aplicar, 'forzar': bool(forzar), 'portadas': portadas()})
+BASE = os.path.dirname(AQUI)
+
+
+def _j(p, d):
+    try:
+        with open(p, encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return d
+
+
+def casas(de=None, filas=None, padron=None):
+    """🌎 `{discord_id: [sv, …]}`: el servidor MÁS ACTIVO de cada uno, sólo para el buzón (Dlx, 07/12/2026: «no le
+    pongas que ellos han decidido su servidor… simplemente para este sistema averigua cuál es el servidor más activo de
+    cada usuario»). NO es «Tu servidor» ni sale en ninguna tarjeta: no se guarda en ningún lado, se calcula en cada ronda.
+
+    Entre los servidores de Discord donde está (`datos/servidores_de.json`, de `herramientas/servidores_de.py`), primero
+    donde compitió en más eventos esta temporada; con empate o sin eventos, DRA y después el orden de la lista. Así todos
+    los que están en algún servidor de la Liga tienen el suyo. Hasta tres, para que haya a dónde pasar si uno no anda."""
+    if de is None:
+        de = _j(os.path.join(BASE, 'datos', 'servidores_de.json'), {})
+    if filas is None:
+        try:
+            sys.path.insert(0, BASE)
+            from comun.temporada import ACTUAL
+        except Exception:                                 # noqa: BLE001
+            ACTUAL = 't1'
+        filas = (_j(os.path.join(BASE, 'datos', '%s_resultados.json' % ACTUAL), {}) or {}).get('filas') or []
+    if padron is None:
+        padron = {}
+        try:
+            sys.path.insert(0, os.path.join(BASE, 'sheet'))
+            import construir_padron as PAD
+            for x in PAD.cargar():
+                if x.get('discord_id') and x.get('raw'):
+                    padron[PAD.norm(x['raw'])] = str(x['discord_id'])
+            norm = PAD.norm
+        except Exception:                                 # noqa: BLE001
+            norm = str.lower
+    else:
+        norm = str.lower
+    eventos = {}
+    for f in filas:
+        if len(f) < 5:
+            continue
+        did = padron.get(norm(str(f[4])))
+        if did:
+            eventos.setdefault(did, {}).setdefault(str(f[2]).upper(), set()).add(f[0])
+    out = {}
+    for did, svs in (de or {}).items():
+        svs = [str(x).upper() for x in svs or [] if x]
+        if not svs:
+            continue
+        c = eventos.get(str(did), {})
+        out[str(did)] = sorted(svs, key=lambda x: (-len(c.get(x, ())), x != 'DRA', svs.index(x)))[:3]
+    return out
+
+
+def _cfg(gid):
+    """El panel de ese servidor (`cfg:<guild>` de KV): `{}` si nunca lo tocó, `None` si no se puede saber."""
+    try:
+        import subir_datos as SD
+        r = SD.sesion().get('%s/values/cfg:%s' % (SD.API, gid), timeout=20)
+    except Exception:                                    # noqa: BLE001
+        return None
+    if r.status_code == 404:
+        return {}
+    if r.status_code != 200:
+        return None
+    try:
+        return r.json() or {}
+    except ValueError:
+        return None
+
+
+def donde(s):
+    """🌎 `{sv: {'canal', 'nombre'}}`: los servidores donde se pueden abrir hilos además de DRA (que va en su canal de
+    siempre, el de la ronda): socios con el bot, con chat general (la misma regla que el aviso de ganadores:
+    `chats.chat_general()`) y sin el buzón apagado en su panel (`buzon` de su `cfg:<guild>`). Si no se puede saber el
+    panel, ese servidor no va: es más seguro no abrir que abrir donde lo apagaron."""
+    import chats as CH
+    out = {}
+    for sv, gid in CH.servidores():
+        if sv == 'DRA':
+            continue
+        cfg = _cfg(gid)
+        if cfg is None or cfg.get('buzon') is False:
+            continue
+        r = _pedir(s, 'GET', '%s/guilds/%s/channels' % (API, gid), None)
+        cs = r.json() if r is not None and r.status_code == 200 else []
+        if not cs:
+            continue
+        try:
+            import escuchar as E
+            fuera = E.categorias_staff(cs) | E.categorias_fuera(gid)
+        except Exception:                                 # noqa: BLE001
+            fuera = set()
+        canal = CH.chat_general(cs, fuera)
+        if canal:
+            nombre = next((c.get('name') for c in cs if str(c.get('id')) == str(canal)), '')
+            out[sv] = {'canal': str(canal), 'nombre': nombre}
+    return out
+
+
+def _en_horario():
+    """De 12 PM a 10 PM ET, como `HORAS` de bot/buzon.js: fuera de eso no se mira ningún servidor (no hay ronda)."""
+    try:
+        import datetime as dt
+        from zoneinfo import ZoneInfo
+        h = dt.datetime.now(ZoneInfo('America/New_York')).hour
+    except Exception:                                     # noqa: BLE001
+        return True
+    return 12 <= h < 22
+
+
+def correr(s, w, aplicar, forzar=False, lugares=None, casa=None):
+    """`w(cuerpo) -> dict` le habla al objeto; `s` es la sesión de Discord. Devuelve el resumen.
+    🌎 `lugares` (`donde()`) y `casa` (`casas()`): dónde se puede abrir y el servidor más activo de cada uno. Sin pasarlos,
+    se calculan (sólo en horario: si no, sólo DRA)."""
+    if lugares is None:
+        lugares = donde(s) if (forzar or _en_horario()) else {}
+    svs = ['DRA'] + sorted(lugares)
+    if casa is None:
+        casa = casas() if len(svs) > 1 else {}
+    # sólo lo que sirve: los servidores de la lista (el resto no viaja)
+    casa = {k: [x for x in v if x in svs] for k, v in (casa or {}).items()}
+    casa = {k: v for k, v in casa.items() if v and v != ['DRA']}
+    r = w({'fase': 'ronda', 'simular': not aplicar, 'forzar': bool(forzar), 'portadas': portadas(), 'svs': svs, 'casa': casa})
     if not r or r.get('error'):
         print('   ⚠️ el objeto no contestó la ronda: %s' % (r or {}).get('error', 'sin respuesta'))
         return None
@@ -183,24 +308,40 @@ def correr(s, w, aplicar, forzar=False):
         for x in abrir_[:10]:
             print('      abriría uno con %d aviso(s)' % x.get('n', 0))
         return {'abrir': len(abrir_), 'borrar': len(viejos), 'simulado': True}
-    hechos = {'fase': 'hecho', 'abiertos': [], 'fallidos': [], 'borrados': []}
+    hechos = {'fase': 'hecho', 'abiertos': [], 'fallidos': [], 'borrados': [], 'lejos': []}
     for v in viejos:
         if borrar(s, r.get('razon'), v['hilo']):
             hechos['borrados'].append(v['rid'])
     nombre = None
-    if abrir_:
+    if any((x.get('sv') or 'DRA') == 'DRA' for x in abrir_):
         rc = _pedir(s, 'GET', '%s/channels/%s' % (API, r['canal']), None)
         if rc is not None and rc.status_code == 200:
             nombre = estilo_hilo(rc.json().get('name'))
+    por_sv, sin_permiso = {}, set()
     for x in abrir_:
-        if nombre:
-            x = dict(x, nombre=nombre)
-        hilo = abrir(s, r['canal'], r.get('razon'), x)
+        sv = x.get('sv') or 'DRA'
+        canal = r['canal'] if sv == 'DRA' else (lugares.get(sv) or {}).get('canal')
+        nom = nombre if sv == 'DRA' else estilo_hilo((lugares.get(sv) or {}).get('nombre'))
+        if nom:
+            x = dict(x, nombre=nom)
+        # 🌎 en un servidor donde el bot no puede crear hilos privados, los de esa ronda pasan al lugar siguiente
+        hilo = abrir(s, canal, r.get('razon'), x) if canal and sv not in sin_permiso else None
         if hilo:
             hechos['abiertos'].append({'rid': x['rid'], 'hilo': hilo})
+            por_sv[sv] = por_sv.get(sv, 0) + 1
         else:
             hechos['fallidos'].append(x['rid'])
+            por = FALLOS[-1] if FALLOS and canal and sv not in sin_permiso else ''
+            # 🌎 no está en ese servidor (10007), o el bot no puede abrir hilos ahí (403): se prueba el siguiente lugar
+            if por.startswith('sumar 404') or (sv != 'DRA' and (por.startswith('crear 403') or not canal or sv in sin_permiso)):
+                hechos['lejos'].append({'rid': x['rid']})
+            if por.startswith('crear 403'):
+                sin_permiso.add(sv)
         time.sleep(PAUSA)
+    if por_sv:
+        print('      🌎 por servidor: %s' % ' · '.join('%s %d' % kv for kv in sorted(por_sv.items(), key=lambda kv: -kv[1])))
+    if sin_permiso:
+        print('      ⚠️ el bot no puede abrir hilos privados en: %s' % ', '.join(sorted(sin_permiso)))
     c = w(hechos) or {}
     print('   ✅ abiertos %d · no salieron %d (vuelven en la próxima) · borrados %d%s'
           % (len(hechos['abiertos']), len(hechos['fallidos']), len(hechos['borrados']),
@@ -256,7 +397,7 @@ def simular_prueba(s, w, tanda=None, tipos=None):
         print('   ⚠️ no pude simular: %s' % (x or {}).get('error', 'sin respuesta'))
         return 1
     print('   🧪 %d aviso(s) simulados en la campana: %s' % (x['n'], ', '.join(c[4:] for c in x['claves'])))
-    correr(s, w, True, forzar=True)
+    correr(s, w, True, forzar=True, lugares={}, casa={})
     return 0
 
 
@@ -325,7 +466,7 @@ def _self_check():
            ('DELETE', '/channels/900000000000000001'): R(204),
            ('DELETE', '/channels/900000000000000002'): R(404),
            ('DELETE', '/channels/700000000000000002'): R(204)})
-    x = correr(s, w, True)
+    x = correr(s, w, True, lugares={}, casa={})
     h = al[-1]
     ok(x == {'abiertos': 1, 'fallidos': 1, 'borrados': 2}, 'uno abre, uno falla (el mensaje no salió) y los dos viejos se van: %s' % x)
     ok(h['abiertos'] == [{'rid': 'a:1', 'hilo': '700000000000000001'}] and h['fallidos'] == ['b:1'],
@@ -339,10 +480,10 @@ def _self_check():
     ok(not any('users/@me' in p[1] for p in s.pedidos), 'ningún pedido abre un DM')
     # apagado y simulado: no toca Discord
     s2 = S({})
-    ok(correr(s2, lambda c: {'encendido': False}, True) == {'apagado': True} and not s2.pedidos, 'apagado: no toca Discord')
+    ok(correr(s2, lambda c: {"encendido": False}, True, lugares={}, casa={}) == {'apagado': True} and not s2.pedidos, 'apagado: no toca Discord')
     s3 = S({})
     al.clear()
-    y = correr(s3, w, False)
+    y = correr(s3, w, False, lugares={}, casa={})
     ok(y['simulado'] and not s3.pedidos and al[0].get('simular') is True and len(al) == 1,
        'sin --aplicar: le pide al objeto que simule y no toca Discord')
     # 🧪 simular: primero los avisos, después la ronda FORZADA (sin esperar la hora) que abre el hilo
@@ -374,6 +515,45 @@ def _self_check():
     ok(limpiar(s4, w2) == 0 and ('DELETE', '/channels/700000000000000009', None,
                                  {'X-Audit-Log-Reason': 'Liga Global: buzón'}) in s4.pedidos,
        '--limpiar-simulacion: los saca del objeto y borra su hilo de Discord')
+    # 🌎 el servidor más activo de cada uno, sólo para el buzón (07/12/2026)
+    de = {'1': ['DRA', 'FFA', 'TWR'], '2': ['FFA', 'TWR'], '3': ['TWR'], '4': []}
+    filas = [[1, '01/12', 'FFA', '', 'Ana'], [2, '02/12', 'FFA', '', 'Ana'], [3, '03/12', 'DRA', '', 'Ana'],
+             [4, '03/12', 'TWR', '', 'Beto'], [5, '04/12', 'TWR', '', 'Beto'], [5, '04/12', 'TWR', '', 'Beto']]
+    cs = casas(de, filas, {'ana': '1', 'beto': '2'})
+    ok(cs['1'] == ['FFA', 'DRA', 'TWR'], 'donde compitió en más eventos primero (Ana: 2 en FFA, 1 en DRA): %s' % cs['1'])
+    ok(cs['2'] == ['TWR', 'FFA'], 'un evento contado una vez aunque tenga dos filas (Beto: TWR): %s' % cs['2'])
+    ok(cs['3'] == ['TWR'] and '4' not in cs, 'sin eventos, el servidor donde está; sin ninguno, nada')
+    ok(casas({'5': ['TWR', 'DRA']}, [], {})['5'] == ['DRA', 'TWR'], 'sin eventos y en varios: DRA primero')
+    # y la ronda en otro servidor: el canal de ese servidor; si la persona no está (10007), al lugar siguiente
+    ronda2 = dict(ronda, abrir=[dict(ronda['abrir'][0], sv='FFA', rid='f:1'), dict(ronda['abrir'][1], sv='FFA', rid='f:2'),
+                                dict(ronda['abrir'][0], sv='TWR', rid='t:1', quien='333333333333333333'),
+                                dict(ronda['abrir'][0], sv='TWR', rid='t:2', quien='444444444444444444')], borrar=[])
+    al.clear()
+
+    def w3(c):
+        al.append(c)
+        return ronda2 if c['fase'] == 'ronda' else {'ok': True}
+
+    s5 = S({('POST', '/channels/500/threads'): [R(201, {'id': '710000000000000001'}), R(201, {'id': '710000000000000002'})],
+            ('PUT', '/channels/710000000000000001/thread-members/'): R(204),
+            ('POST', '/channels/710000000000000001/messages'): R(200, {'id': '1'}),
+            ('PUT', '/channels/710000000000000002/thread-members/'): R(404, {'code': 10007}),
+            ('DELETE', '/channels/'): R(204),
+            ('POST', '/channels/600/threads'): R(403, {'code': 50001})})
+    del FALLOS[:]
+    x = correr(s5, w3, True, lugares={'FFA': {'canal': '500', 'nombre': '💬˚┊general'}, 'TWR': {'canal': '600', 'nombre': 'chat'}},
+               casa={'1': ['FFA', 'DRA'], '2': ['DRA']})
+    h = al[-1]
+    ok(al[0]['svs'] == ['DRA', 'FFA', 'TWR'] and al[0]['casa'] == {'1': ['FFA', 'DRA']},
+       '🌎 al objeto: dónde se puede y la casa de cada uno (la que es sólo DRA no viaja)')
+    ok(x['abiertos'] == 1 and h['abiertos'] == [{'rid': 'f:1', 'hilo': '710000000000000001'}],
+       '🌎 el hilo se abre en el chat general de SU servidor: %s' % x)
+    ok({y['rid'] for y in h['lejos']} == {'f:2', 't:1', 't:2'} and set(h['fallidos']) == {'f:2', 't:1', 't:2'},
+       '🌎 no está en ese servidor (10007) o el bot no puede abrir hilos ahí (403): se prueba el lugar siguiente')
+    ok(len([p for p in s5.pedidos if p[1] == '/channels/600/threads']) == 1,
+       '🌎 con un 403 en un servidor, el resto de esa ronda ni se intenta ahí')
+    ok(any(p[1] == '/channels/500/threads' and p[2]['name'].startswith('📬˚┊') for p in s5.pedidos),
+       '🌎 el hilo toma el estilo del canal de ESE servidor')
     print('\n  %s\n' % ('todo bien' if not mal else '🔴 %d mal' % mal))
     return mal
 

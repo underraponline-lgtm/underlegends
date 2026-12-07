@@ -44,7 +44,12 @@ export const DROP_GIF = R2 + '/drops/gif/v2/';
 //: cuántos avisos con su botón entran en un mensaje (5 componentes cada uno, de los 40 de Discord)
 export const ITEMS_MAX = 5;
 //: los botones del buzón (bot/buzon_botones.js): los que dan algo, la nota de un evento y los del hilo
-export const ID = { drop: 'bzn:drop', vitrina: 'bzn:vit', tarjeta: 'bzn:card', visto: 'bzn:visto', no: 'bzn:no', nota: 'bzn:nota', ayuda: 'bzn:ayuda' };
+export const ID = { drop: 'bzn:drop', vitrina: 'bzn:vit', tarjeta: 'bzn:card', visto: 'bzn:visto', no: 'bzn:no', nota: 'bzn:nota', ayuda: 'bzn:ayuda',
+  prem: 'bzn:prem' };
+//: 🎁 la prueba del Premium (bot/premium_regalos.js): adónde lleva «Verificarme» a quien todavía no está en DRA
+export const URL_VERIFICAR = 'https://underlegends.pages.dev/cuenta/verificar';
+//: los días de la prueba (`PRUEBA_DIAS` de bot/premium_regalos.js: la prueba mira que sean iguales)
+export const PRUEBA_DIAS = 14;
 //: los logos de los servidores que sirve Pages (`bot/paginas/logos/<sv>.webp`): la prueba mira que sean los de la carpeta
 export const LOGOS = ['acad', 'ceu', 'ch', 'chz', 'ddf', 'dds', 'dra', 'dw', 'efa', 'fds', 'ffa', 'ffs', 'frz', 'ftn', 'fvs', 'lkr', 'sgr',
   'sr', 'tfc', 'twr', 'ufluc', 'urbf', 'wof'];
@@ -69,6 +74,13 @@ export const TXT = {
   mas: (n) => '…y ' + n + (n === 1 ? ' aviso más' : ' avisos más') + ' en la campana de la página.',
   pie: '-# 🙋 ¿Algo del bot no se entiende? Toca **Pedir ayuda** y te escribe un organizador acá.\n'
     + '-# 🔒 Este hilo es privado: sólo lo ves tú (y los moderadores). Se borra solo en 48 h.',
+  // 🌎 fuera de DRA no hay «Pedir ayuda»: el staff que atiende es el de DRA y no puede entrar a un hilo de otro servidor
+  pie_fuera: '-# 🔒 Este hilo es privado: sólo lo ves tú (y los moderadores). Se borra solo en 48 h.',
+  // 🎁 la prueba del Pase Premium (Dlx, 07/12/2026: «que promocione mucho el pase premium por 14 días al entrar a DRA»)
+  prem_si: (d) => '🎁 **__' + d + ' días de Pase Premium, gratis__**\n> Más XP en tus Tareas y los premios de la fila premium del Pase. '
+    + 'Es una vez por cuenta: tócalo y ya es tuyo.',
+  prem_verificar: (d) => '🎁 **__' + d + ' días de Pase Premium, gratis__**\n> Verifícate en la página y entra a **DRA**, el Discord '
+    + 'de la Liga: ahí reclamas tus ' + d + ' días con un toque.',
 };
 const V_DRA = D.DRA;
 
@@ -343,14 +355,21 @@ function armar(quien, items, n, ctx, img) {
       if (a) dentro.push(V.fila(a));
     }
   }
-  dentro.push(V.T((items.length > n ? TXT.mas(items.length - n) + '\n' : '') + D.linea(g) + '\n' + TXT.pie));
+  // 🎁 la prueba del Premium, al final de los avisos: con el botón si puede reclamarla, o el camino si le falta verificarse
+  if (ctx.premium === 'reclamar') {
+    dentro.push(V.seccion(TXT.prem_si(PRUEBA_DIAS), V.boton('Reclamar ' + PRUEBA_DIAS + ' días', ID.prem, 3, { emoji: { name: '🎁' } })));
+  } else if (ctx.premium === 'verificar') {
+    dentro.push(V.seccion(TXT.prem_verificar(PRUEBA_DIAS), V.enlace('Verificarme', URL_VERIFICAR, '✅')));
+  }
+  const enDra = !ctx.sv || ctx.sv === 'DRA';
+  dentro.push(V.T((items.length > n ? TXT.mas(items.length - n) + '\n' : '') + D.linea(g) + '\n' + (enDra ? TXT.pie : TXT.pie_fuera)));
   const yaTarjeta = acciones.some((a) => a.custom_id === ID.tarjeta);
   return {
     flags: V.V2,
     // 🔔 la mención va AFUERA de la caja (Dlx, 28/11: «si la mención está dentro del embed, no menciona a la persona»)
     components: [V.T(TXT.ping(quien)), V.caja(V.COLOR.mag, dentro), V.fila(filaRegalos(yaTarjeta)),
-      V.fila(V.boton('Ya lo vi', ID.visto, 3, { emoji: { name: '✔️' } }), V.boton('No me avises más', ID.no, 2, { emoji: { name: '🔕' } }),
-        V.boton('Pedir ayuda', ID.ayuda, 2, { emoji: { name: '🙋' } }))]
+      V.fila(...[V.boton('Ya lo vi', ID.visto, 3, { emoji: { name: '✔️' } }), V.boton('No me avises más', ID.no, 2, { emoji: { name: '🔕' } }),
+        enDra ? V.boton('Pedir ayuda', ID.ayuda, 2, { emoji: { name: '🙋' } }) : null].filter(Boolean))]
       .filter(Boolean),
     allowed_mentions: { users: [String(quien)] },
   };

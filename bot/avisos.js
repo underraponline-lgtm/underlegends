@@ -508,7 +508,7 @@ export const CHAT_FRESCA = 30 * MIN;
 // 25/11/2026: «la idea es que publiques ahí esos shorts como archivo de las mejores rimas del evento, pero se activa en el
 // dashboard de ellos»). Los manda el armador de shorts (motor, `publicar_rimas.py`), que lee este `cfg:<guild>`
 export const CFG_BASE = { nick: true, mencion: true, canales: [], avisos: '', vivo: '', vivo_nivel: 'normal', ascenso: '', aviso_evento: '',
-  ligas: '', ligas_por: {}, resumen: '', leer_chat: true, ganadores: true, bienvenida: '', redes: '', rimas: '', postulaciones: '' };
+  ligas: '', ligas_por: {}, resumen: '', leer_chat: true, ganadores: true, bienvenida: '', redes: '', rimas: '', postulaciones: '', buzon: true };
 
 export const NIVELES_CHAT = {
   poco: ['Lo justo', 'Cuando arranca y el campeón'],
@@ -6496,8 +6496,9 @@ export function socioAjusteValido(cual, valor, canales, ligas) {
   // 🏆 `ganadores` (Discord, tanda 2, 17/11/2026, `bot/aviso_ganadores.py`): el aviso de los ganadores de cada evento en su chat general
   // 🎧 `ahora_mismo` (28/11/2026, bot/ahora.js): si sus llamadas públicas salen en «Ahora mismo» de la página
   // 📲 `redes_en_muro` (28/11/2026, bot/redes_socios.py): si lo que sube a YouTube e Instagram sale en Publicaciones
+  // 📬 `buzon` (07/12/2026, bot/buzon.py): si el buzón abre hilos privados en su chat general a quien es más activo ahí
   if (cual === 'nick' || cual === 'apuestas' || cual === 'eventos_discord' || cual === 'leer_chat' || cual === 'ganadores'
-    || cual === 'ahora_mismo' || cual === 'redes_en_muro') return typeof valor === 'boolean' ? valor : undefined;
+    || cual === 'ahora_mismo' || cual === 'redes_en_muro' || cual === 'buzon') return typeof valor === 'boolean' ? valor : undefined;
   if (cual === 'vivo_nivel') return Object.prototype.hasOwnProperty.call(NIVELES_CHAT, valor) ? valor : undefined;
   if (cual === 'aviso_evento') return (valor === '' || valor === null) ? '' : (valor === 'chat' || valor === 'no') ? valor : undefined;
   if (cual === 'avisos' || cual === 'vivo' || cual === 'ascenso') {
@@ -22073,7 +22074,8 @@ export class Avisos {
         ligas: String(cfg.ligas || ''), ligas_por: (cfg.ligas_por && typeof cfg.ligas_por === 'object') ? cfg.ligas_por : {},
         resumen: String(cfg.resumen || ''), silencio: cfg.silencio && typeof cfg.silencio === 'object' ? cfg.silencio : '',
         leer_chat: cfg.leer_chat !== false, ganadores: cfg.ganadores !== false, bienvenida: String(cfg.bienvenida || ''), redes: String(cfg.redes || ''),
-        rimas: String(cfg.rimas || ''), postulaciones: String(cfg.postulaciones || ''), ahora_mismo: cfg.ahora_mismo !== false, redes_en_muro: cfg.redes_en_muro !== false },
+        rimas: String(cfg.rimas || ''), postulaciones: String(cfg.postulaciones || ''), ahora_mismo: cfg.ahora_mismo !== false, redes_en_muro: cfg.redes_en_muro !== false,
+        buzon: cfg.buzon !== false },
       ligas, rol: x.rol,
       eventos_discord: ((aj.eventos_discord && typeof aj.eventos_discord === 'object') ? aj.eventos_discord : {})[sv] === true,
       canales, general: gen ? String(gen.id) : '',

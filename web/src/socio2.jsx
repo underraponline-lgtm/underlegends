@@ -599,6 +599,12 @@ function Ajustes({ sv, tier }) {
             ayuda="Una vez por día el bot lee tu chat general: cuenta cuánto se habla y quiénes, y si alguien denuncia un evento falso, una trampa, un raid o una estafa, se lo pasa a la Liga. Lo demás no se guarda.">
             <Interruptor t="Leer el chat general" on={c.leer_chat !== false} ocup={ocup} cambiar={(v) => cambiar('leer_chat', v)}
               si="Prendido: lo lee una vez por día" no="Apagado: no lee nada de tu chat" /></Fila>
+          {/* 📬 EL BUZÓN EN HILOS PRIVADOS (07/12/2026, bot/buzon.py): prendido de entrada; DRA, siempre */}
+          <Fila t="Avisos en hilos privados" sello={sello === 'buzon'}
+            ayuda="A quien compite más en tu servidor, el bot le abre un hilo privado en tu chat general con sus avisos de la Liga: drops, su tarjeta, su rango. Uno por persona cada 24 h y se borra solo a las 48 h. Nunca un mensaje directo.">
+            {sv === 'DRA' ? <span>Siempre: es el servidor de la Liga</span>
+              : <Interruptor t="Avisos en hilos privados" on={c.buzon !== false} ocup={ocup} cambiar={(v) => cambiar('buzon', v)}
+                si="Prendido: un hilo privado por persona" no="Apagado: los avisos quedan en la página" />}</Fila>
           {/* 🎧 «AHORA MISMO» (28/11/2026, bot/ahora.js): prendido de entrada, como leer el chat; DRA sale siempre */}
           <Fila t="Tus llamadas en «Ahora mismo»" sello={sello === 'ahora_mismo'}
             ayuda="La página muestra las llamadas de voz abiertas de tu servidor, sólo de canales públicos y con números: cuántos hay y cuántos con micro, nunca quiénes. Con un botón para unirse con tu invitación.">

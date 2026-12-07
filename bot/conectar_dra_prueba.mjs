@@ -9,6 +9,8 @@
 //
 //     node bot/conectar_dra_prueba.mjs
 import * as BZ from './buzon.js';
+import * as BV from './buzon_vista.js';
+import * as PRG from './premium_regalos.js';
 import * as VW from './verificar_web.js';
 import * as VD from './verificar_dc.js';
 import * as V from './vista.js';
@@ -217,20 +219,80 @@ if (!DatabaseSync) {
   marcar(r);
 
   // el tope por ronda y el horario
-  const muchosIds = Array.from({ length: BZ.TOPE_RONDA + 5 }, (_, i) => '4444444444444' + String(10000 + i));
+  const muchosIds = Array.from({ length: BZ.TOPE_SV + 5 }, (_, i) => '4444444444444' + String(10000 + i));
   o.guardar('pase', { miembros: muchosIds });
   o.guardar('pase_v', 'p2');
   o._pase = null;
   aLaTarde();
   for (const q of muchosIds) o.aBandeja(q, 'yo:x', 'personal', '🃏 Tarjeta', '', '', '', AHORA - H);
   r = R();
-  ok(r.abrir.length === BZ.TOPE_RONDA, 'a lo sumo ' + BZ.TOPE_RONDA + ' hilos nuevos por ronda, para todos');
+  ok(r.abrir.length === BZ.TOPE_SV, 'a lo sumo ' + BZ.TOPE_SV + ' hilos nuevos por ronda en un servidor (sólo DRA: sin la lista del ciclo)');
   marcar(r);
   AHORA += H;
   ok(R().abrir.length === 5, 'y los demás, en la ronda siguiente');
   let noche = AHORA + 2 * H;
   while (BZ.horaET(noche) !== 1) noche += H;   // 1 AM ET
   ok(BZ.ronda(o, noche, { encendido: true, solo: [] }).fuera_de_hora === true, 'de noche no se abren hilos');
+
+  // 🌎 en el servidor más activo de cada uno (Dlx, 07/12/2026), y la prueba del Premium en el hilo
+  {
+    const A = '5555555555555550001', B = '5555555555555550002', C = '5555555555555550003';
+    o.guardar('pase', { miembros: muchosIds.concat([B]) });
+    o.guardar('pase_v', 'p3');
+    o._pase = null;
+    aLaTarde();
+    for (const q of [A, B, C]) o.aBandeja(q, 'yo:sv', 'personal', '🃏 Tarjeta', '', '', '', AHORA - H);
+    const casa = { [A]: ['FFA', 'DRA'], [B]: ['TWR'], [C]: ['FFA'] };
+    const svs = ['DRA', 'FFA'];
+    ok(BZ.lugares(o, A, svs, o.paseDatos().miembros, AHORA, casa).join() === 'FFA,DRA' && BZ.lugares(o, B, svs, o.paseDatos().miembros, AHORA, casa).join() === 'DRA',
+      '🌎 su servidor más activo, sólo entre los que se puede; después DRA. B tiene TWR, que no está: DRA por ser miembro');
+    const sinLista = R({ simular: true });
+    ok(!sinLista.abrir.some((x) => x.quien === A || x.quien === C) && sinLista.abrir.some((x) => x.quien === B),
+      '🌎 sin la lista del ciclo, como antes: sólo DRA y sus miembros');
+    r = R({ svs, casa });
+    const de = (q) => r.abrir.find((x) => x.quien === q);
+    ok(de(A) && de(A).sv === 'FFA' && de(B) && de(B).sv === 'DRA' && de(C) && de(C).sv === 'FFA',
+      '🌎 cada uno en su servidor: A y C en FFA (no son de DRA), B en DRA (TWR no está en la lista)', JSON.stringify(r.abrir.map((x) => [x.quien, x.sv])));
+    ok(!V.piezas(de(A).msg, 2).some((b) => b.custom_id === 'bzn:ayuda') && V.piezas(de(B).msg, 2).some((b) => b.custom_id === 'bzn:ayuda'),
+      '🌎 «Pedir ayuda» sólo en DRA (el staff que atiende es el de DRA)');
+    ok(sql.exec('SELECT sv FROM buzon_hilo WHERE rid = ?', de(A).rid).toArray()[0].sv === 'FFA', '🌎 la reserva guarda en qué servidor va');
+    // C no está en FFA (Discord: 10007): se anota, y la próxima no se prueba ahí; sin otro lugar, espera
+    BZ.hecho(o, { abiertos: [{ rid: de(A).rid, hilo: '990000000000000001' }, { rid: de(B).rid, hilo: '990000000000000002' }],
+      fallidos: [de(C).rid], lejos: [{ rid: de(C).rid }] }, AHORA);
+    ok(sql.exec('SELECT sv FROM buzon_lejos WHERE quien = ?', C).toArray().map((x) => x.sv).join() === 'FFA',
+      '🌎 «no está en ese servidor» queda anotado');
+    AHORA += H;
+    ok(!R({ svs, casa }).abrir.some((x) => x.quien === C), '🌎 y no vuelve a ocupar un lugar en la cola cada hora');
+    ok(BZ.lugares(o, C, svs, o.paseDatos().miembros, AHORA + BZ.LEJOS_MS + 1000, casa).join() === 'FFA', '🌎 a los 14 días se vuelve a probar');
+    // el tope de cada servidor no frena a los demás
+    const muchos2 = Array.from({ length: BZ.TOPE_SV + 3 }, (_, i) => '6666666666666' + String(10000 + i));
+    aLaTarde();
+    const casa2 = {};
+    for (const q of muchos2) { o.aBandeja(q, 'yo:x2', 'personal', '🃏 Tarjeta', '', '', '', AHORA - H); casa2[q] = ['FFA']; }
+    o.aBandeja(B, 'yo:b2', 'personal', '🃏 Otra', '', '', '', AHORA - H);
+    AHORA += 25 * H;
+    while (BZ.horaET(AHORA) !== 13) AHORA += H;
+    for (const q of muchos2) o.aBandeja(q, 'yo:x3', 'personal', '🃏 Tarjeta', '', '', '', AHORA - H);
+    o.aBandeja(B, 'yo:b3', 'personal', '🃏 Otra', '', '', '', AHORA - H);
+    const r2 = R({ svs, casa: Object.assign({}, casa, casa2), simular: true });
+    ok(r2.abrir.filter((x) => x.sv === 'FFA').length === BZ.TOPE_SV && r2.abrir.some((x) => x.quien === B && x.sv === 'DRA'),
+      '🌎 ' + BZ.TOPE_SV + ' por servidor y por ronda: FFA lleno no frena a DRA', JSON.stringify(r2.abrir.map((x) => x.sv)));
+  }
+  {
+    // 🎁 la prueba del Premium en el hilo: el botón para quien puede, el camino para quien no está verificado
+    const items = [{ clave: 'k', tipo: 'personal', titulo: '🃏 Aviso', cuerpo: '', url: '', t: 1 }];
+    const si = BZ.mensajeHilo(Q, items, { premium: 'reclamar' }), ve = BZ.mensajeHilo(Q, items, { premium: 'verificar', sv: 'FFA' });
+    ok(V.piezas(si, 2).some((b) => b.custom_id === 'bzn:prem') && V.textoV2(si).includes('14 días de Pase Premium'),
+      '🎁 quien puede reclamarla: «Reclamar 14 días» en el hilo');
+    ok(V.piezas(ve, 2).some((b) => b.style === 5 && b.url === BV.URL_VERIFICAR) && /DRA/.test(V.textoV2(ve)) && !V.piezas(ve, 2).some((b) => b.custom_id === 'bzn:prem'),
+      '🎁 quien no está verificado: «Verificarme» y que entre a DRA');
+    ok(!V.piezas(BZ.mensajeHilo(Q, items, {}), 2).some((b) => b.custom_id === 'bzn:prem'), '🎁 y nada a quien ya la usó o tiene el Premium');
+    ok(!V.medir(si, { filasAdentro: true }).problemas.length && !V.medir(ve, { filasAdentro: true }).problemas.length, '🎁 y los dos entran en Discord');
+    ok(BV.PRUEBA_DIAS === PRG.PRUEBA_DIAS, '🎁 los días del hilo son los de la prueba (bot/premium_regalos.js)');
+    ok(BZ.premiumDe(o, '999999999999999999', AHORA) === '', '🎁 sin temporada del Pase, no se ofrece nada');
+    ok(BZ.boton(o, { quien: '999999999999999999', hilo: '990000000000000009', accion: 'prem' }).error === 'vencido',
+      '🎁 el botón sólo vale en tu hilo');
+  }
 
   // sólo las cuentas de prueba
   AHORA += DIA - 3 * H;
