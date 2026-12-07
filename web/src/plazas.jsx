@@ -45,6 +45,7 @@ const ES_X = 712, ES_Y = 16, ES_S = 0.9;
 /** 🏳️ el punto central de cada país (su polo, `l` de herramientas/plazas_mapa_extra.py), en el cuadro de América: ahí va
  * su burbuja con el mapa lejos. En la mediana de sus plazas, Argentina y Uruguay (Buenos Aires y Montevideo) se pisaban */
 const POLO = {};
+const CENTROAMERICA = new Set(['gt', 'sv', 'hn', 'ni', 'cr', 'pa', 'bz']);
 for (const p of AM.paises) if (p.cc && p.l) POLO[p.cc] = [p.l[0], p.l[1]];
 for (const p of ES.paises) if (p.cc && p.l) POLO[p.cc] = [ES_X + p.l[0] * ES_S, ES_Y + p.l[1] * ES_S];
 const TIPO = { plaza: 'Plaza', liga: 'Liga', colectivo: 'Colectivo', torneo: 'Torneo', productora: 'Productora', pro: 'Pro' };
@@ -285,7 +286,7 @@ function GenteLiga({ liga, cc }) {
 }
 
 // ── el mapa ──────────────────────────────────────────────────────────────────────────────────────────────────────────
-function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, pidiendo, globo, globoDe, fechas, hoy }) {
+function Mapa({ grupos, cc, ciudad, foco, radio, alcance, onPin, onTodo, gps, onUbicar, pidiendo, globo, globoDe, fechas, hoy }) {
   // 📅 LAS DOS COSAS, DISTINTAS (06/12/2026, Dlx: «este mapa es un arma de doble filo: de por sí deberíamos mostrar eventos,
   // pero quizás también las plazas aunque no tengan evento anunciado»). Todas las plazas siguen en el mapa; la ciudad que
   // tiene una fecha en los próximos `PRONTO` días va en magenta y con su día encima. «Con fecha» deja sólo esas
@@ -307,13 +308,16 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
     return () => ro.disconnect();
   }, []);
   const cerca = cc === CERCA && foco;
+  // 📍 SI NO HAY NADA EN TU RADIO, EL MAPA LLEGA HASTA LA MÁS CERCA (07/12/2026: desde Baltimore el círculo de 150 km
+  // salía vacío, con «3 plazas» en la lista y la primera a 274 km, afuera del mapa). El círculo sigue siendo tu radio
+  const vistaKm = alcance > radio ? alcance * 1.15 : radio;
   // 📍 en «Cerca de ti», el mapa se acerca a tu radio (con un cuarto de aire); si no, al país elegido
   const caja = useMemo(() => {
     if (!cerca) return cc && cc !== CERCA ? cajaPais(cc) : null;
     const [x, y] = punto(foco.lat, foco.lng);
-    const r = radioEnCuadro(foco, radio * 1.25);
+    const r = radioEnCuadro(foco, alcance > radio ? vistaKm : radio * 1.25);
     return [x - r, y - r, x + r, y + r];
-  }, [cerca, cc, foco, radio]);
+  }, [cerca, cc, foco, radio, vistaKm, alcance]);
   const z0 = useMemo(() => acercar(caja), [caja]);
   // 🖐️ EL MAPA SE MUEVE (Dlx, 06/12/2026: «haz el mapa más interactable como zoom in out, mover y ver tu aprox ubicación»):
   // arrastrar mueve, Ctrl + rueda o pellizcar acerca, y los botones + / − / «Tú». La vista arranca en la caja de siempre
@@ -327,7 +331,7 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
     if (!cerca || !ref.current) return z0;
     const [x, y] = punto(foco.lat, foco.lng);
     const [cx, cy] = centro();
-    const s = Math.min(ZOOM_MAX, Math.max(1, (Math.min(cx, cy) * 0.92) / radioEnCuadro(foco, radio)));
+    const s = Math.min(ZOOM_MAX, Math.max(1, (Math.min(cx, cy) * 0.92) / radioEnCuadro(foco, vistaKm)));
     return encuadrar({ s, tx: cx - x * s, ty: cy - y * s });
   };
   // 🖐️ TOCAR UN PUNTO NO MUEVE EL MAPA (07/12/2026, Dlx: «te juro, presiono acá y esto se mueve, no me deja ver qué plaza
@@ -388,11 +392,15 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
     if (!foco) { if (onUbicar) onUbicar(); return; }
     const [x, y] = punto(foco.lat, foco.lng);
     const [cx, cy] = centro();
-    const s = Math.min(ZOOM_MAX, Math.max(1, (Math.min(cx, cy) * 0.92) / radioEnCuadro(foco, radio)));
+    const s = Math.min(ZOOM_MAX, Math.max(1, (Math.min(cx, cy) * 0.92) / radioEnCuadro(foco, vistaKm)));
     setZ(encuadrar({ s, tx: cx - x * s, ty: cy - y * s }));
   };
   const u = 1 / (px * z.s);                       // una unidad de pantalla, en el cuadro ya acercado
   const conPlazas = useMemo(() => new Set(grupos.map((g) => g.cc)), [grupos]);
+  // 🎨 cuánto se tiñe cada país, según cuántas plazas tiene (07/12/2026: Estados Unidos, con 7, era la mancha más
+  // grande del mapa, del mismo tono que Colombia con 117): de 12 % con una a 28 % desde 100
+  const nPais = useMemo(() => { const n = {}; for (const g of grupos) n[g.cc] = (n[g.cc] || 0) + g.vis + g.bloq; return n; }, [grupos]);
+  const tinte = (c) => Math.round(12 + 16 * Math.min(1, Math.log10(Math.max(1, nPais[c] || 1)) / 2)) + '%';
   const enCaja = (g) => { if (!caja) return false; const [x, y] = punto(g.lat, g.lng); return x >= caja[0] && x <= caja[2] && y >= caja[1] && y <= caja[3]; };
   // 🏷️ el nombre de cada ciudad del país elegido (o de tu zona), sin encimarse: a la derecha del punto, si choca a la
   // izquierda, y si choca de los dos lados no va (el número y el toque siguen). En píxeles de pantalla
@@ -441,7 +449,16 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
       const med = (v) => { const o = v.slice().sort((a, b) => a - b); return o[o.length >> 1]; };
       const paises = Object.entries(por).map(([cc, gs]) => ({ cc, gs, x: POLO[cc] ? POLO[cc][0] : med(gs.map((q) => q.x)), y: POLO[cc] ? POLO[cc][1] : med(gs.map((q) => q.y)),
         n: gs.reduce((a, q) => a + q.n, 0), f: gs.reduce((a, q) => (q.f && (!a || q.f < a) ? q.f : a), '') })).sort((a, b) => b.n - a.n);
+      // 🌎 CENTROAMÉRICA, UNA SOLA (07/12/2026): de lejos sus países se pisaban y salían dos círculos sin nombre ni
+      // bandera; ahora es un punto con su nombre, en el medio, y al tocarlo se acerca a todos
+      const ca = paises.filter((q) => CENTROAMERICA.has(q.cc));
+      if (ca.length > 1) {
+        const n = ca.reduce((a, q) => a + q.n, 0);
+        out.push({ x: ca.reduce((a, q) => a + q.x * q.n, 0) / n, y: ca.reduce((a, q) => a + q.y * q.n, 0) / n, n, cc: '', region: 'Centroamérica',
+          f: ca.reduce((a, q) => (q.f && (!a || q.f < a) ? q.f : a), ''), gs: ca.flatMap((q) => q.gs) });
+      }
       for (const q of paises) {
+        if (ca.length > 1 && CENTROAMERICA.has(q.cc)) continue;
         const m = out.find((o) => Math.hypot((o.x - q.x) * k, (o.y - q.y) * k) < 30);
         if (m) { m.gs.push(...q.gs); m.n += q.n; m.cc = ''; if (q.f && (!m.f || q.f < m.f)) m.f = q.f; }
         else out.push({ x: q.x, y: q.y, n: q.n, f: q.f, gs: q.gs, cc: q.cc });
@@ -459,6 +476,8 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
     const rad = (o) => (o.cc ? (o.n >= 100 ? 24 : o.n >= 20 ? 21 : 18) + 3.5 : o.gs.length > 1 ? (o.n >= 100 ? 20 : o.n >= 10 ? 18 : 16) + 4 : o.n >= 10 ? 15 : 13);
     const caja = (o) => { const q = rad(o); return [o.x * k - q, o.y * k - q, o.x * k + q, o.y * k + q]; };
     const cajas = out.map(caja);
+    // tu marca («TÚ» y su punto, debajo a la izquierda de donde estás): desde el principio, así las etiquetas la esquivan
+    if (foco) { const [tx0, ty0] = punto(foco.lat, foco.lng); cajas.push([tx0 * k - 42, ty0 * k - 10, tx0 * k + 10, ty0 * k + 38]); }
     const choca = (c, mia) => cajas.some((b) => b !== mia && c[0] < b[2] && c[2] > b[0] && c[1] < b[3] && c[3] > b[1]);
     const ponerFechas = (lista) => {
       for (const o of lista.sort((a, b) => (a.f < b.f ? -1 : a.f > b.f ? 1 : 0))) {
@@ -476,9 +495,16 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
     // primero; el que choca no va, su bandera sigue) y al final las demás fechas
     const pronto2 = masDias(hoy, 1);
     ponerFechas(out.filter((x) => x.f && x.f <= pronto2));
-    for (const o of out.filter((x) => x.cc).sort((a, b) => b.n - a.n)) {
-      const w = nomPais(o.cc).length * 7.4 + 6, q = rad(o), c = [o.x * k - w / 2, o.y * k + q + 2, o.x * k + w / 2, o.y * k + q + 16];
-      if (!choca(c, cajas[out.indexOf(o)])) { o.nom = true; cajas.push(c); }
+    // (07/12/2026: Colombia, con 117, se quedaba sin nombre: abajo tenía a Ecuador. Ahora prueba los cuatro lados, como
+    // las fechas)
+    for (const o of out.filter((x) => x.cc || x.region).sort((a, b) => b.n - a.n)) {
+      const w = (o.region || nomPais(o.cc)).length * 7.4 + 6, q = rad(o), cx = o.x * k, cy = o.y * k;
+      const lugares = [[0, q + 11, 'middle', [cx - w / 2, cy + q + 2, cx + w / 2, cy + q + 16]],
+        [0, -q - 5, 'middle', [cx - w / 2, cy - q - 16, cx + w / 2, cy - q - 2]],
+        [q + 4, 4, 'start', [cx + q + 2, cy - 7, cx + q + 6 + w, cy + 7]],
+        [-q - 4, 4, 'end', [cx - q - 6 - w, cy - 7, cx - q - 2, cy + 7]]];
+      const l = lugares.find((x) => !choca(x[3], cajas[out.indexOf(o)]));
+      if (l) { o.nom = true; o.nomX = l[0]; o.nomY = l[1]; o.nomA = l[2]; cajas.push(l[3]); }
     }
     ponerFechas(out.filter((x) => x.f && x.f > pronto2));
     // 🗺️ de cerca, el nombre de cada país en su polo, si entra y no pisa un punto, una fecha ni otro nombre
@@ -495,8 +521,6 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
         if (!choca(c, null)) { out.nombres.push({ cc: q.cc, x, y }); cajas.push(c); }
       }
     }
-    // y tu marca («TÚ» y su punto), que va debajo a la izquierda de donde estás
-    if (foco) { const [tx0, ty0] = punto(foco.lat, foco.lng); cajas.push([tx0 * k - 42, ty0 * k - 10, tx0 * k + 10, ty0 * k + 38]); }
     return out;
   }, [grupos, soloFecha, fechas, hoy, px, z.s, foco, conPlazas]); // eslint-disable-line react-hooks/exhaustive-deps
   const juntos = useMemo(() => new Set(montones.filter((m) => m.gs.length > 1).flatMap((m) => m.gs.map((p) => p.g.cc + '|' + p.g.ciudad))), [montones]);
@@ -511,7 +535,7 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
   // 🎨 cada país con plazas, teñido con el color de su bandera (`colores_pais.json`): el color sale de un dato
   const pais = (p, i, dentro) => (
     <path key={i} d={p.d} className={'plc-p' + (p.cc && p.cc === cc ? ' on' : p.cc && conPlazas.has(p.cc) ? ' hay' : '') + (dentro ? ' es' : '')}
-      style={p.cc && conPlazas.has(p.cc) && (COL_PAIS[p.cc] || [])[0] ? { '--pcol': COL_PAIS[p.cc][0] } : undefined} vectorEffect="non-scaling-stroke" />
+      style={p.cc && conPlazas.has(p.cc) && (COL_PAIS[p.cc] || [])[0] ? { '--pcol': COL_PAIS[p.cc][0], '--pmix': tinte(p.cc) } : undefined} vectorEffect="non-scaling-stroke" />
   );
 
   const [fx, fy] = foco ? punto(foco.lat, foco.lng) : [0, 0];
@@ -559,7 +583,7 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
                     className="plc-pin-band" />
                   <circle r={r} className="plc-pin-velo" />
                   <text className="plc-pin-n pais" dy={5 * u} style={{ fontSize: 15 * u + 'px', strokeWidth: 3.5 * u + 'px' }}>{m.n}</text>
-                  {m.nom ? <text className="plc-pin-pn" dy={r + 15 * u} style={{ fontSize: 11 * u + 'px', strokeWidth: 3 * u + 'px', letterSpacing: 0.8 * u + 'px' }}>{nomPais(m.cc).toUpperCase()}</text> : null}
+                  {m.nom ? <text className="plc-pin-pn" x={m.nomX * u} y={m.nomY * u} textAnchor={m.nomA} style={{ fontSize: 11 * u + 'px', strokeWidth: 3 * u + 'px', letterSpacing: 0.8 * u + 'px' }}>{nomPais(m.cc).toUpperCase()}</text> : null}
                   {m.et ? <g className="plc-pin-dia" transform={'translate(' + m.etX * u + ' ' + m.etY * u + ')'}><rect x={-(m.et.length * 6.6 + 10) * u / 2} y={-8 * u} width={(m.et.length * 6.6 + 10) * u} height={16 * u} />
                     <text dy={4 * u} style={{ fontSize: 10.5 * u + 'px' }}>{m.et}</text></g> : null}
                 </g>
@@ -577,6 +601,7 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
                   <circle r={r + 4 * u} className="plc-pin-anillo" style={{ strokeWidth: 2.5 * u + 'px' }} />
                   <circle r={r} className="plc-pin-c" />
                   <text className="plc-pin-n" dy={4.6 * u} style={{ fontSize: 13 * u + 'px' }}>{m.n}</text>
+                  {m.nom && m.region ? <text className="plc-pin-pn" x={m.nomX * u} y={m.nomY * u} textAnchor={m.nomA} style={{ fontSize: 11 * u + 'px', strokeWidth: 3 * u + 'px', letterSpacing: 0.8 * u + 'px' }}>{m.region.toUpperCase()}</text> : null}
                   {m.et ? <g className="plc-pin-dia" transform={'translate(' + m.etX * u + ' ' + m.etY * u + ')'}><rect x={-(m.et.length * 6.6 + 10) * u / 2} y={-8 * u} width={(m.et.length * 6.6 + 10) * u} height={16 * u} />
                     <text dy={4 * u} style={{ fontSize: 10.5 * u + 'px' }}>{m.et}</text></g> : null}
                 </g>
@@ -1507,6 +1532,13 @@ export function Plazas({ liga, dc }) {
   const nFechas = agendaDe(() => true).nFechas || 0;
   const cupo = (R && R.cupo) || {};
   const nCerca = cercaSet.size;
+  // 📏 cuántas hay DE VERDAD en tu radio: «Cerca de ti» abre igual las 3 más cercanas, pero «3 plazas a 150 km» con la
+  // primera a 274 km era mentira (07/12/2026)
+  const conKm = R ? R.plazas.filter((p) => typeof p.km === 'number' && cercaSet.has(p.ig)) : [];
+  const nEnRadio = conKm.filter((p) => p.km <= radio).length;
+  const kmMax = conKm.reduce((a, p) => Math.max(a, Math.round(p.km)), 0);
+  const fueraRadio = foco && nEnRadio < nCerca;
+  const alcance = foco && !nEnRadio && conKm.length ? Math.min(...conKm.map((p) => p.km)) : 0;
   const ve = enCerca ? nCerca : cc ? (R && R.premium ? (paises.find((p) => p.cc === cc) || {}).n : (cupo[cc] || [0])[0]) : (R ? R.plazas.length : 0);
   const de = enCerca ? nCerca : cc ? (paises.find((p) => p.cc === cc) || { n: 0 }).n : total;
   const nTop = !pc && !todosP ? 6 : 99;
@@ -1592,7 +1624,8 @@ export function Plazas({ liga, dc }) {
   const [pa, pb] = COL_PAIS[ccEsc] || [];
   const estEsc = pa ? { '--pa': pa, '--pat': tintaDe(pa), '--pb': pb || pa, '--pbt': tintaDe(pb || pa) } : undefined;
   const cercanas = R ? R.plazas.filter((p) => typeof p.km === 'number').slice(0, 7) : [];
-  const ciudadEsc = foco && ciudadMasCerca ? ciudadMasCerca.ciudad : '';
+  // «Plazas cerca de Paterson» sólo si Paterson está en tu radio: desde Baltimore (a 274 km) no era cerca
+  const ciudadEsc = foco && ciudadMasCerca && ciudadMasCerca.km <= radio ? ciudadMasCerca.ciudad : '';
   return (
     <ArchivoCtx.Provider value={R ? { archivo: R.archivo || {}, archivo_n: R.archivo_n || {},
       del_mes: Object.fromEntries((R.del_mes || []).map((x) => [x.ig, x])) } : null}>
@@ -1622,7 +1655,8 @@ export function Plazas({ liga, dc }) {
                 <span role="status">{gps && gps.mano ? 'Cerca de ' + gps.nom + ', la ciudad que elegiste. Se queda sólo en este aparato, 7 días.'
                   : gps ? 'Con la ubicación de este aparato (a 1 km). Se queda sólo acá, 7 días.'
                   : foco && foco.origen === 'pais' ? 'Te ubicamos por tu país. Con «Exacta» medimos la distancia de verdad.'
-                    : foco ? 'Por tu conexión' + (ciudadMasCerca ? ', cerca de ' + ciudadMasCerca.ciudad : '') + ' (a unos 10 km). Con «Exacta», a 1 km.'
+                    : foco ? 'Por tu conexión' + (ciudadMasCerca && ciudadMasCerca.km <= 40 ? ', cerca de ' + ciudadMasCerca.ciudad : '') + ' (a unos 10 km).'
+                      + (ciudadMasCerca && ciudadMasCerca.km > 40 ? ' La plaza más cerca está en ' + ciudadMasCerca.ciudad + ', a ' + Math.round(ciudadMasCerca.km) + ' km.' : '') + ' Con «Exacta», a 1 km.'
                       : 'No sabemos dónde estás: toca «Exacta» para ver lo que tienes cerca.'}
                 {gpsEstado === 'no' ? ' ' + (MOTIVO_GPS[gpsMotivo] || MOTIVO_GPS.navegador) : ''}</span>
               </div>
@@ -1634,7 +1668,8 @@ export function Plazas({ liga, dc }) {
           ) : null}
           {R && total ? (
             <dl className="plc-cifras">
-              {foco ? <div><dt>A {radio} km de ti</dt><dd>{nCerca}</dd></div> : null}
+              {foco ? (nEnRadio || !alcance ? <div><dt>A {radio} km de ti</dt><dd>{nEnRadio}</dd></div>
+                : <div><dt>La más cerca</dt><dd>{Math.round(alcance)} km</dd></div>) : null}
               <div><dt>Plazas</dt><dd>{total}</dd></div>
               <div><dt>Países</dt><dd>{paises.length}</dd></div>
               {!foco ? <div><dt>Ciudades</dt><dd>{nCiudades}</dd></div> : null}
@@ -1665,11 +1700,11 @@ export function Plazas({ liga, dc }) {
             <>
               <section className="sec plc-pais" id="plc-pais" aria-labelledby="plc-p">
                 <div className="sec-t"><h2 id="plc-p">{enCerca ? 'Cerca de ti en el mapa' : cc ? nomPais(cc) + ' en el mapa' : 'Elige tu país'}</h2>
-                  <span className="plc-cuenta">{enCerca ? plural(nCerca, 'plaza', 'plazas') + ' a ' + radio + ' km' : cc ? plural(de, 'plaza', 'plazas') + ' en ' + plural(lineas.length, 'ciudad', 'ciudades') : plural(paises.length, 'país', 'países')}</span></div>
+                  <span className="plc-cuenta">{enCerca ? (fueraRadio ? (nEnRadio ? plural(nEnRadio, 'plaza', 'plazas') + ' a ' + radio + ' km · ' : '') + 'las ' + nCerca + ' más cerca, hasta ' + kmMax + ' km' : plural(nCerca, 'plaza', 'plazas') + ' a ' + radio + ' km') : cc ? plural(de, 'plaza', 'plazas') + ' en ' + plural(lineas.length, 'ciudad', 'ciudades') : plural(paises.length, 'país', 'países')}</span></div>
                 <div className="plc-pais-g">
                   <div>
                     <ol className="plc-bars">
-                      {foco ? <li><button type="button" className="cerca" aria-pressed={enCerca} onClick={() => elegir(CERCA, '')}><Ico n="mira" t={18} /><span>Cerca de ti</span><span className="plc-bars-r">{radio} km</span><em>{nCerca}</em></button></li> : null}
+                      {foco ? <li><button type="button" className="cerca" aria-pressed={enCerca} onClick={() => elegir(CERCA, '')}><Ico n="mira" t={18} /><span>Cerca de ti</span><span className="plc-bars-r">{fueraRadio ? 'hasta ' + kmMax : radio} km</span><em>{nCerca}</em></button></li> : null}
                       <li><button type="button" aria-pressed={!cc} onClick={() => elegir('', '')}><Ico n="mundo" t={18} /><span>Todos</span><span /><em>{total}</em></button></li>
                       {barras.map((p) => (
                         <li key={p.cc}><button type="button" aria-pressed={p.cc === cc} onClick={() => elegir(p.cc, '')}>
@@ -1682,7 +1717,7 @@ export function Plazas({ liga, dc }) {
                     {paises.length > nTop ? <button type="button" className="btn borde2 chico plc-mas-p" onClick={() => setTodosP(true)}>Ver los {paises.length} países</button> : null}
                   </div>
                   <div className="plc-mapa-w">
-                    <Mapa grupos={grupos} cc={cc} ciudad={ciudad} foco={foco} radio={radio} onPin={onPin} onTodo={() => elegir('', '')}
+                    <Mapa grupos={grupos} cc={cc} ciudad={ciudad} foco={foco} radio={radio} alcance={alcance} onPin={onPin} onTodo={() => elegir('', '')}
                       gps={!!gps} onUbicar={pedirUbicacion} pidiendo={gpsEstado === 'pide'} globo={globo} globoDe={globoDe}
                       fechas={fechasCiudad} hoy={hoy} />
                     <p className="plc-mapa-pie">Toca un punto para ver sus plazas, la próxima fecha y cómo llegar.</p>

@@ -641,8 +641,8 @@
    con su bandera */
 .plc-mapa{--m-fondo:#0A1018;--m-tierra:#1E2027;--m-hay:#2A2C34;--m-borde:#3A3D47;--m-agua:#0E1A28;--m-div:rgba(246,246,246,.24);--m-pais-t:rgba(246,246,246,.62);--m-halo:#14161C}
 .clara .plc-mapa{--m-fondo:#D9E6EF;--m-tierra:#ECECE7;--m-hay:#DEDED6;--m-borde:#B9BBB4;--m-agua:#C9DBE8;--m-div:rgba(3,3,4,.3);--m-pais-t:rgba(3,3,4,.62);--m-halo:#F4F4EF}
-.plc-p.hay{fill:color-mix(in srgb,var(--pcol,var(--m-hay)) 24%,var(--m-tierra))}
-.plc-p.hay:hover{fill:color-mix(in srgb,var(--pcol,var(--m-hay)) 32%,var(--m-tierra))}
+.plc-p.hay{fill:color-mix(in srgb,var(--pcol,var(--m-hay)) var(--pmix,24%),var(--m-tierra))}
+.plc-p.hay:hover{fill:color-mix(in srgb,var(--pcol,var(--m-hay)) calc(var(--pmix,24%) + 8%),var(--m-tierra))}
 .plc-p.on{fill:color-mix(in srgb,var(--pcol,var(--m-on)) 38%,var(--m-tierra))}
 .plc-lagos{fill:var(--m-agua);stroke:color-mix(in srgb,var(--m-borde) 60%,transparent);stroke-width:.5;pointer-events:none}
 .plc-div{fill:none;stroke:var(--m-div);stroke-width:.9;stroke-dasharray:3 2.5;stroke-linejoin:round;pointer-events:none}
@@ -655,4 +655,4 @@
 .plc-pin.pais.fecha .plc-pin-anillo{stroke:#E41373;opacity:1}
 .plc-pin.pais:hover .plc-pin-velo{fill:rgba(3,3,4,.2)}
 .plc-pin-n.pais{fill:#FFFFFF;paint-order:stroke;stroke:rgba(3,3,4,.85);stroke-linejoin:round}
-.plc-pin-pn{fill:var(--m-t);font-family:Archivo,sans-serif;font-weight:900;text-anchor:middle;paint-order:stroke;stroke:var(--m-tb);stroke-linejoin:round;pointer-events:none}
+.plc-pin-pn{fill:var(--m-t);font-family:Archivo,sans-serif;font-weight:900;paint-order:stroke;stroke:var(--m-tb);stroke-linejoin:round;pointer-events:none}
