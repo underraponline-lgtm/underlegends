@@ -245,6 +245,12 @@ def datos_mw():
                                              for b in a.get('buscados') or []]}
 
 
+def mw_orden(d):
+    """Los 15 de Se busca en un panel: primero los sueltos y después los que cayeron, cada grupo del que más vale. Pura."""
+    a, b = mw_partes(d)
+    return dict(d, b=a['b'] + b['b'])
+
+
 def mw_partes(d):
     """💀 Se busca en DOS paneles (Dlx, 06/12/2026: «que no esté tan junto en 1, quizás hacerlo 2… ahí puedes ordenar las
     cosas»): los que siguen sueltos, del que más vale al que menos, y los que ya cayeron esta semana. Pura."""
@@ -718,14 +724,11 @@ def paneles():
         ('temporada', 'ranking', html_temporada(datos_temporada()),
          [('Ver el ranking completo', WEB + '/ranking'), ('Competitivo', WEB + '/ranking/competitivo'), ('Duelos', WEB + '/ranking/duelos')],
          '', ''),
-        # 💀 MOST WANTED EN CUATRO (06/12/2026, Dlx: «que no esté tan junto en 1… ahí puedes ordenar las cosas… y que sean
-        # interactuables»): los sueltos, los que cayeron, los cazadores y las cabezas con precio, en ese orden. «Mi Most
-        # Wanted» (`mw:yo`, bot/mw_dc.js) le dice a quien toca si lo buscan y cuánto lleva cazado
-        ('mw', '1500262299112439839', html_mw(mw_partes(datos_mw())[0], 'SE BUSCA', 'Most Wanted · los que siguen sueltos',
-                                              'Esta semana todavía no hay buscados.'),
-         [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Ver Se busca', WEB + '/ranking/mw')], '', ''),
-        ('mw_cay', '1500262299112439839', html_mw(mw_partes(datos_mw())[1], 'YA CAYERON', 'Most Wanted · cazados esta semana',
-                                                  'Esta semana todavía no cayó nadie.', cayeron=True),
+        # 💀 MOST WANTED EN TRES (06/12/2026, Dlx: «que sean interactuables», y al verlo partido en sueltos y «Ya cayeron»: «pon
+        # se busca de nuevo» → «Los 15 en Se busca»): Se busca con los 15 (primero los sueltos y después los que cayeron, cada
+        # grupo del que más vale), los cazadores y las cabezas con precio. «Mi Most Wanted» (`mw:yo`, bot/mw_dc.js) le dice a
+        # quien toca si lo buscan y cuánto lleva cazado
+        ('mw', '1500262299112439839', html_mw(mw_orden(datos_mw())),
          [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Ver Se busca', WEB + '/ranking/mw')], '', ''),
         ('mw_caz', '1500262299112439839', html_cazadores(datos_cazadores()),
          [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Los cazadores', WEB + '/ranking/mw')], '', ''),
@@ -869,7 +872,7 @@ def firma_de(htm, texto='', botones=None):
 
 #: los carteles NUEVOS salen la primera vez sólo con el sí de Dlx a la vista previa (`--aplicar --prender`), igual que los
 #: paneles el 13/10: sin esto, el ciclo siguiente al push los mandaba solos. Una vez que tienen su mensaje, se editan solos
-PIDEN_SI = {x[0] for x in CARTELES} | {'mw_cay', 'mw_caz', 'mw_pre'}   # los de Most Wanted (06/12/2026), con el sí de Dlx
+PIDEN_SI = {x[0] for x in CARTELES} | {'mw_caz', 'mw_pre'}   # los de Most Wanted (06/12/2026), con el sí de Dlx
 
 
 def aplicar():
@@ -982,9 +985,12 @@ def _self_check():
 
     print('\n  paneles_dra.py — self-check, sin red ni navegador\n')
     ps = paneles()
-    datos_p = [p for p in ps if p[0] in ('temporada', 'mw', 'mw_cay', 'mw_caz', 'mw_pre', 'semana')]
+    datos_p = [p for p in ps if p[0] in ('temporada', 'mw', 'mw_caz', 'mw_pre', 'semana')]
     carteles = [p for p in ps if p[0] in {x[0] for x in CARTELES}]
-    ok([p[0] for p in datos_p] == ['temporada', 'mw', 'mw_cay', 'mw_caz', 'mw_pre', 'semana'], 'los paneles de datos (Most Wanted lleva cuatro)')
+    ok([p[0] for p in datos_p] == ['temporada', 'mw', 'mw_caz', 'mw_pre', 'semana'], 'los paneles de datos (Most Wanted lleva tres)')
+    ok([b['n'] for b in mw_orden({'fin': '', 'b': [{'n': 'A', 'v': 5, 'estado': 'cazado'}, {'n': 'B', 'v': 9, 'estado': 'suelto'},
+                                                  {'n': 'C', 'v': 7, 'estado': 'suelto'}]})['b']] == ['B', 'C', 'A'],
+       'Se busca: los 15, primero los sueltos y después los que cayeron')
     _s, _c = mw_partes({'fin': '', 'b': [{'n': 'A', 'v': 5, 'estado': 'cazado'}, {'n': 'B', 'v': 9, 'estado': 'suelto'},
                                          {'n': 'C', 'v': 7, 'estado': 'suelto'}, {'n': 'D', 'v': 1, 'estado': 'escondio'}]})
     ok([b['n'] for b in _s['b']] == ['B', 'C'] and [b['n'] for b in _c['b']] == ['A', 'D'],
