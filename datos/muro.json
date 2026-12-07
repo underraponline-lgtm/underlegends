@@ -221,6 +221,15 @@
 "rg": "D",
 "c": []
 },
+"sinlimites": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "molusco": {
 "rg": "B",
 "c": [
@@ -258,15 +267,6 @@
 },
 "bloody": {
 "rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"sinlimites": {
-"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -434,6 +434,15 @@
 "rg": "C",
 "c": []
 },
+"andres": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "tøkiø": {
 "rg": "B",
 "c": [
@@ -521,15 +530,6 @@
 "rg": "C",
 "c": []
 },
-"andres": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "last": {
 "rg": "E",
 "c": [
@@ -544,7 +544,7 @@
 "c": []
 },
 "neo": {
-"rg": "B",
+"rg": "C",
 "c": []
 },
 "lordviruzz": {
@@ -658,6 +658,10 @@
 "temporada"
 ]
 },
+"assuan": {
+"rg": "C",
+"c": []
+},
 "mtz": {
 "rg": "B",
 "c": [
@@ -704,10 +708,6 @@
 "rg": "E",
 "c": []
 },
-"1200": {
-"rg": "E",
-"c": []
-},
 "trelok": {
 "rg": "B",
 "c": [
@@ -716,6 +716,10 @@
 "servidor",
 "temporada"
 ]
+},
+"1200": {
+"rg": "E",
+"c": []
 },
 "ariaxer": {
 "rg": "E",
@@ -750,10 +754,6 @@
 "servidor",
 "temporada"
 ]
-},
-"assuan": {
-"rg": "C",
-"c": []
 },
 "numberve": {
 "rg": "D",
@@ -1321,6 +1321,10 @@
 "servidor",
 "temporada"
 ]
+},
+"lambroggini": {
+"rg": "",
+"c": []
 },
 "liam": {
 "rg": "",
@@ -2384,13 +2388,6 @@
 "maximilianocalvo": {
 "rg": "",
 "c": []
-},
-"lambroggini": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
 },
 "arez": {
 "rg": "",
@@ -6456,15 +6453,6 @@
 "tipo": "rango",
 "t": "2026-12-06T22:24:53Z",
 "quien": [
-"Neo"
-],
-"rg": "B",
-"primero": false
-},
-{
-"tipo": "rango",
-"t": "2026-12-06T22:24:53Z",
-"quien": [
 "Leonart"
 ],
 "rg": "C",
@@ -8701,8 +8689,8 @@
 "tipo": "resnoche",
 "t": "2026-12-07T08:00:00Z",
 "dia": "2026-12-06",
-"eventos": 2,
-"part": 33,
+"eventos": 3,
+"part": 51,
 "campeones": [
 {
 "ev": "HEINEKEN FREE",
@@ -8728,6 +8716,17 @@
 ]
 },
 {
+"ev": "KOM VOL.14",
+"sv": "FFA",
+"ll": 764,
+"quien": [
+[
+"lil monja",
+""
+]
+]
+},
+{
 "ev": "- RED BULL MÉXICO -",
 "sv": "FRZ",
 "ll": 763,
@@ -8743,20 +8742,20 @@
 {
 "n": "Leonart",
 "k": "leonart",
-"pts": 9250,
-"ev": 2
+"pts": 10500,
+"ev": 3
 },
 {
-"n": "Raezer",
+"n": "lil monja",
 "k": "",
-"pts": 7500,
+"pts": 10000,
 "ev": 1
 },
 {
 "n": "Assuan",
 "k": "assuan",
-"pts": 5250,
-"ev": 2
+"pts": 7750,
+"ev": 3
 }
 ],
 "suben": [
@@ -8764,22 +8763,29 @@
 "n": "Daulinov",
 "k": "",
 "de": 706,
-"a": 564
+"a": 565
 },
 {
 "n": "GHV",
 "k": "",
 "de": 595,
-"a": 471
+"a": 473
 },
 {
-"n": "David",
+"n": "Mc uchiha",
 "k": "",
-"de": 259,
-"a": 225
+"de": 534,
+"a": 448
 }
 ],
-"sorpresas": []
+"sorpresas": [
+{
+"n": "lil monja",
+"k": "",
+"que": "debut",
+"ev": "KOM VOL.14"
+}
+]
 }
 },
 "extra": {
@@ -8878,14 +8884,14 @@
 "nxuz": 0,
 "okam": 0,
 "velatz": 0,
-"mito": 1,
+"mito": 0,
 "zignos": 0,
-"molusco": 3,
+"molusco": 4,
 "guess": 1,
 "walker": 0,
 "delux": 0,
 "hassan": 0,
-"sinlimites": 1,
+"sinlimites": 2,
 "majiztral": 0,
 "criszj": 0,
 "bloody": 0,
@@ -8919,14 +8925,14 @@
 "teito": 0,
 "keider": 0,
 "andres": 0,
-"leonart": 2,
+"leonart": 1,
 "lvel": 0,
 "dynoco": 0,
 "marcos": 0,
 "jupiter": 0,
 "eidp": 0,
 "gocho": 3,
-"neo": 2,
+"neo": 0,
 "onzass": 1,
 "eclipsito": 0,
 "sosaatr": 0,
@@ -8957,7 +8963,7 @@
 "vallest": 0,
 "darnbless": 1,
 "sultan": 0,
-"trelok": 2,
+"trelok": 0,
 "emizor": 0,
 "krish": 0,
 "rodas": 1,
@@ -9087,7 +9093,8 @@
 "matmc": 0,
 "thaniel": 0,
 "refran": 2,
-"sanito": 3
+"sanito": 3,
+"lambroggini": 2
 },
 "sem": {
 "id": "2026-11-30",

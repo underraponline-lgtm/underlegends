@@ -77854,5 +77854,245 @@
    "min": 47,
    "v": 1
   }
+ },
+ "764": {
+  "dia": "2026-12-06",
+  "escala": "16+",
+  "fecha": "06/12",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1579278605429768243"
+  ],
+  "n": 764,
+  "nombre": "KOM VOL.14",
+  "participantes": 18,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Valen",
+       "NC"
+      ],
+      "Valen",
+      "ganador según #veredictos"
+     ],
+     [
+      [
+       "Andres",
+       "Alefh 🇲🇽"
+      ],
+      "Andres",
+      ""
+     ],
+     [
+      [
+       "Lambroggini",
+       "Mito"
+      ],
+      "Lambroggini",
+      ""
+     ],
+     [
+      [
+       "Neo",
+       "Xplicit"
+      ],
+      "Neo",
+      ""
+     ],
+     [
+      [
+       "Assuan",
+       "Trelok"
+      ],
+      "Assuan",
+      ""
+     ],
+     [
+      [
+       "lil monja",
+       "Leonart"
+      ],
+      "lil monja",
+      ""
+     ],
+     [
+      [
+       "Mc uchiha",
+       "Drakm"
+      ],
+      "Mc uchiha",
+      ""
+     ],
+     [
+      [
+       "Sin Limites",
+       "Nitrox"
+      ],
+      "Sin Limites",
+      ""
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Molusco",
+       "Andres"
+      ],
+      "Molusco",
+      "Walk-in 1: Molusco 🇦🇷"
+     ],
+     [
+      [
+       "Lambroggini",
+       "Neo"
+      ],
+      "Lambroggini",
+      ""
+     ],
+     [
+      [
+       "lil monja",
+       "Assuan"
+      ],
+      "lil monja",
+      ""
+     ],
+     [
+      [
+       "Sin Limites",
+       "Mc uchiha"
+      ],
+      "Sin Limites",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Lambroggini",
+       "Molusco"
+      ],
+      "Lambroggini",
+      ""
+     ],
+     [
+      [
+       "lil monja",
+       "Sin Limites"
+      ],
+      "lil monja",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "lil monja",
+       "Lambroggini"
+      ],
+      "lil monja",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "lil monja",
+    "Campeón",
+    10000
+   ],
+   [
+    "Lambroggini",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Sin Limites",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Molusco",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Andres",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Assuan",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Mc uchiha",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Neo",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Alefh 🇲🇽",
+    "Octavos",
+    1250
+   ],
+   [
+    "Drakm",
+    "Octavos",
+    1250
+   ],
+   [
+    "Leonart",
+    "Octavos",
+    1250
+   ],
+   [
+    "Mito",
+    "Octavos",
+    1250
+   ],
+   [
+    "NC",
+    "Octavos",
+    1250
+   ],
+   [
+    "Nitrox",
+    "Octavos",
+    1250
+   ],
+   [
+    "Trelok",
+    "Octavos",
+    1250
+   ],
+   [
+    "Xplicit",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 112,
+   "v": 1
+  }
  }
 }

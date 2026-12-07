@@ -354,6 +354,19 @@
    "vence": "2026-11-06T20:59:18+00:00",
    "vencido": false
   },
+  "Alefh": {
+   "avisado": "2026-12-06",
+   "chat": "2026-12-06",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T23:29:21+00:00",
+   "did": "",
+   "evento": "KOM VOL.14",
+   "n": 764,
+   "sv": "FFA",
+   "vence": "2026-12-13T23:29:21+00:00",
+   "vencido": false
+  },
   "Am": {
    "avisado": "2026-11-02",
    "chat": "2026-11-02",
@@ -4972,6 +4985,19 @@
    "n": 609,
    "sv": "FFA",
    "vence": "2026-11-19T01:06:26+00:00",
+   "vencido": false
+  },
+  "lil monja": {
+   "avisado": "2026-12-06",
+   "chat": "2026-12-06",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T23:29:21+00:00",
+   "did": "225778185369812992",
+   "evento": "KOM VOL.14",
+   "n": 764,
+   "sv": "FFA",
+   "vence": "2026-12-13T23:29:21+00:00",
    "vencido": false
   },
   "lvl": {

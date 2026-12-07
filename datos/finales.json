@@ -2883,6 +2883,13 @@
   "autor": "832733202769641554",
   "canal": "1337126410354950195",
   "canal_pregunta": "1337126410354950195",
+  "cerrada": {
+   "como": "nadie siguió",
+   "n": 0,
+   "sin": 0,
+   "t": "2026-12-06 8:23 PM ET",
+   "tot": 11
+  },
   "cuando": "2026-12-04T21:15:34.570000+00:00",
   "donde": "llave",
   "evento": "Zamo cup",
@@ -3134,7 +3141,15 @@
     "ronda": "OCTAVOS"
    }
   ],
-  "respondidas": {},
+  "resp": {
+   "1": {
+    "por": "otro",
+    "t": 1796605289423
+   }
+  },
+  "respondidas": {
+   "1": "THAKEDAA 🇦🇷 + XEBITA 🇻🇪"
+  },
   "sin_permiso": false,
   "staff_probado": true,
   "sv": "CH",

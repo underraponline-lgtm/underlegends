@@ -2516,7 +2516,7 @@
    "Zeta": 4
   },
   "fecha": "08/10",
-  "firma": "0a0d21abb1c414be",
+  "firma": "22328327592b55f3",
   "msg": "1557926456259248232",
   "nombre": "SNAKE INSIGNIA 4 8",
   "num": 430,
@@ -24303,7 +24303,7 @@
    "Vilca": 1
   },
   "fecha": "21/10",
-  "firma": "8f1a4bdfb1306aa7",
+  "firma": "26008eb2421b2989",
   "msg": "1564147707952758815",
   "nombre": "- RED BULL TORNEO DE PLAZAS 2026 -",
   "num": 523,
@@ -31569,7 +31569,7 @@
    "Velatz": 41
   },
   "fecha": "31/10",
-  "firma": "7202580845d95a49",
+  "firma": "daadffa213c96ca5",
   "msg": "1566227272355020941",
   "nombre": "SNAKE INSIGNIA 7 8",
   "num": 553,
@@ -36735,7 +36735,7 @@
    "Yor": 4
   },
   "fecha": "06/11",
-  "firma": "c2b64e1411ad17ed",
+  "firma": "400806d853e3cab4",
   "msg": "1568457450267484231",
   "nombre": "FAT BATTLES PALOOZA FECHA 10 FINALS",
   "num": 576,
@@ -38687,7 +38687,7 @@
    "oriuz": 7
   },
   "fecha": "03/11",
-  "firma": "b30d4def78f21966",
+  "firma": "94ef764c41cdc15e",
   "msg": "1569508038820237324",
   "nombre": "SIX SEVEN STYLE",
   "num": 585,
@@ -38848,7 +38848,7 @@
    "NXUZ": 36
   },
   "fecha": "07/11",
-  "firma": "ca5b2bd09744f1aa",
+  "firma": "662b2384d9c4244a",
   "msg": "1569508050510028801",
   "nombre": "MF DOOM Y MADLIB EDICION 1",
   "num": 586,
@@ -40632,7 +40632,7 @@
    "black live": 1
   },
   "fecha": "09/11",
-  "firma": "38ff1a0b832ef990",
+  "firma": "16fee9e1b63be995",
   "msg": "1569508072605618221",
   "nombre": "COMPE MAÑANERA",
   "num": 594,
@@ -42513,7 +42513,7 @@
    "oriuz": 7
   },
   "fecha": "20/10",
-  "firma": "85542fd2126b5ad3",
+  "firma": "23d1b1f538e8f62a",
   "msg": "1570247714254360748",
   "nombre": "MINI COMPE LLAVES",
   "num": 606,
@@ -45947,7 +45947,7 @@
    "crakero": 8
   },
   "fecha": "12/11",
-  "firma": "3d309b4b41649786",
+  "firma": "80c3ce50af15f9df",
   "msg": "1570581400896278600",
   "nombre": "- LIGA INMORTAL -",
   "num": 625,
@@ -54880,7 +54880,7 @@
    "Vilca": 26
   },
   "fecha": "21/11",
-  "firma": "93b7f250c549854a",
+  "firma": "1e44e64a8622fe31",
   "msg": "1573818856223539201",
   "nombre": "RED BULL REGIONAL",
   "num": 668,
@@ -55370,7 +55370,7 @@
    "replisan": 3
   },
   "fecha": "21/11",
-  "firma": "2711fd7241f6259f",
+  "firma": "b8d5bdb3f0be8c8e",
   "msg": "1573909518906298399",
   "nombre": "BOOM BAP STYLE",
   "num": 671,
@@ -72127,6 +72127,267 @@
     "EmiZor",
     "Cuartos",
     2000
+   ]
+  ],
+  "v": 2
+ },
+ "764": {
+  "antes": {
+   "Andres": [
+    56,
+    65,
+    false
+   ],
+   "Assuan": [
+    291,
+    96,
+    true
+   ],
+   "Drakm": [
+    211,
+    469,
+    false
+   ],
+   "Lambroggini": [
+    377,
+    263,
+    true
+   ],
+   "Leonart": [
+    64,
+    77,
+    false
+   ],
+   "Mc uchiha": [
+    535,
+    473,
+    true
+   ],
+   "Mito": [
+    13,
+    13,
+    false
+   ],
+   "Molusco": [
+    25,
+    27,
+    false
+   ],
+   "NC": [
+    275,
+    26,
+    true
+   ],
+   "Neo": [
+    284,
+    68,
+    true
+   ],
+   "Nitrox": [
+    227,
+    559,
+    false
+   ],
+   "Sin Limites": [
+    30,
+    32,
+    false
+   ],
+   "Trelok": [
+    74,
+    91,
+    false
+   ],
+   "Xplicit": [
+    153,
+    242,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Valen",
+    "NC",
+    "Valen"
+   ],
+   [
+    "Andres",
+    "Alefh 🇲🇽",
+    "Andres"
+   ],
+   [
+    "Lambroggini",
+    "Mito",
+    "Lambroggini"
+   ],
+   [
+    "Neo",
+    "Xplicit",
+    "Neo"
+   ],
+   [
+    "Assuan",
+    "Trelok",
+    "Assuan"
+   ],
+   [
+    "lil monja",
+    "Leonart",
+    "lil monja"
+   ],
+   [
+    "Mc uchiha",
+    "Drakm",
+    "Mc uchiha"
+   ],
+   [
+    "Sin Limites",
+    "Nitrox",
+    "Sin Limites"
+   ],
+   [
+    "Molusco",
+    "Andres",
+    "Molusco"
+   ],
+   [
+    "Lambroggini",
+    "Neo",
+    "Lambroggini"
+   ],
+   [
+    "lil monja",
+    "Assuan",
+    "lil monja"
+   ],
+   [
+    "Sin Limites",
+    "Mc uchiha",
+    "Sin Limites"
+   ],
+   [
+    "Lambroggini",
+    "Molusco",
+    "Lambroggini"
+   ],
+   [
+    "lil monja",
+    "Sin Limites",
+    "lil monja"
+   ],
+   [
+    "lil monja",
+    "Lambroggini",
+    "lil monja"
+   ]
+  ],
+  "ev_antes": {
+   "Andres": 23,
+   "Assuan": 12,
+   "Drakm": 2,
+   "Lambroggini": 3,
+   "Leonart": 21,
+   "Mc uchiha": 1,
+   "Mito": 68,
+   "Molusco": 38,
+   "NC": 68,
+   "Neo": 14,
+   "Nitrox": 2,
+   "Sin Limites": 61,
+   "Trelok": 10,
+   "Xplicit": 7
+  },
+  "fecha": "06/12",
+  "noche": true,
+  "nombre": "KOM VOL.14",
+  "num": 764,
+  "participantes": 18,
+  "sello": {
+   "lil monja": ""
+  },
+  "sv": "FFA",
+  "t": "2026-12-07T01:25:35Z",
+  "tabla": [
+   [
+    "lil monja",
+    "Campeón",
+    10000
+   ],
+   [
+    "Lambroggini",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Sin Limites",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Molusco",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Andres",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Neo",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Assuan",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Mc uchiha",
+    "Cuartos",
+    2500
+   ],
+   [
+    "NC",
+    "Octavos",
+    1250
+   ],
+   [
+    "Alefh 🇲🇽",
+    "Octavos",
+    1250
+   ],
+   [
+    "Mito",
+    "Octavos",
+    1250
+   ],
+   [
+    "Xplicit",
+    "Octavos",
+    1250
+   ],
+   [
+    "Trelok",
+    "Octavos",
+    1250
+   ],
+   [
+    "Leonart",
+    "Octavos",
+    1250
+   ],
+   [
+    "Drakm",
+    "Octavos",
+    1250
+   ],
+   [
+    "Nitrox",
+    "Octavos",
+    1250
    ]
   ],
   "v": 2
