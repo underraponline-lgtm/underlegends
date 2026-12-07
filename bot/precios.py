@@ -83,6 +83,17 @@ TOPE_CABEZA = 20000
 GRACIA_H = 12
 #: hasta cuántos días atrás se leen los precios (lo más viejo ya quedó resuelto)
 DIAS = 30
+#: 🔥 EL PRECIO QUE PONE LA RACHA (Dlx, 06/12/2026: «eso de precio de cabeza en la tienda, que digamos los que tengan más
+#: rachas se aumenten su bounty solo también»). Quien gana `RACHA_MIN` duelos seguidos tiene precio sin que nadie lo ponga
+#: —lo pone la Liga—, y sube con cada duelo que gana: `RACHA_POR` por duelo de la racha, hasta `RACHA_TOPE`. Lo cobra el
+#: que le rompe la racha, igual que un precio de la Tienda (Puntos de Tienda y lo mismo a su Temporada). Los duelos son
+#: los del Most Wanted (`most_wanted._stats()`): uno contra uno, una persona por lado, sin triples
+RACHA_MIN = 3
+RACHA_POR = 500
+RACHA_TOPE = 5000
+#: desde cuándo se COBRA (la racha se cuenta desde el arranque): con la semana del Most Wanted del lunes 07/12/2026, 11 AM
+#: ET. Sin esto, la primera corrida pagaba de golpe todas las rachas rotas desde septiembre
+RACHA_DESDE = '2026-12-07T16:00:00+00:00'
 #: las claves de KV: lo que lee el Worker, y lo que lee el objeto
 CLAVE_KV = 'precios'
 CLAVE_RES = 'precios:resolucion'
@@ -209,6 +220,58 @@ def resolver(precios, evs, ahora=None):
     return out
 
 
+def monto_racha(n):
+    """Lo que vale una cabeza con `n` duelos ganados seguidos (0 si no llega a `RACHA_MIN`). Pura."""
+    return 0 if n < RACHA_MIN else min(RACHA_TOPE, RACHA_POR * n)
+
+
+def rachas(evs, validas=None, desde=None, cobra_desde=RACHA_DESDE):
+    """🔥 Las rachas con precio: `{'activas': [{cabeza, racha, monto}], 'cobradas': [{cabeza, racha, monto, por, ev}]}`.
+
+    Recorre los duelos de la temporada en orden (desde `desde`). Quien le gana a alguien con racha de `RACHA_MIN` o más
+    se lleva lo que valía; la racha vuelve a cero. Sólo cabezas `validas` (en el ranking y no fuera de concurso), y se
+    cobra en un evento de 8 o más, como los demás precios. Se recalcula entero en cada corrida. Pura."""
+    import most_wanted as MW
+    racha, cobradas = {}, []
+    for ev in sorted(evs, key=lambda e: (e['t'], e['n'])):
+        if desde and ev['t'] < desde:
+            continue
+        for bs in ev['rondas']:
+            for lados, gan, nota in bs:
+                if not (len(lados) == 2 and all(len(l) == 1 for l in lados) and 'triple' not in nota) or len(gan) != 1:
+                    continue
+                g = next(iter(gan))
+                ps = [l[0] for l in lados]
+                if g not in ps:
+                    continue
+                pe = ps[1] if ps[0] == g else ps[0]
+                n = racha.get(pe, 0)
+                m = monto_racha(n)
+                if m and (validas is None or pe in validas) and ev['part'] >= MW.MIN_PARTICIPANTES \
+                        and (not cobra_desde or ev['t'] >= _de_iso(cobra_desde)):
+                    cobradas.append({'cabeza': pe, 'racha': n, 'monto': m, 'por': [[g, m]],
+                                     'ev': {'n': ev['n'], 'nombre': ev['nombre'], 'sv': ev['sv'], 't': _iso(ev['t'])}})
+                racha[pe] = 0
+                racha[g] = racha.get(g, 0) + 1
+    # antes de `cobra_desde` no se muestra ninguna: un precio que se ve y no se puede cobrar es una trampa
+    if cobra_desde and dt.datetime.now(dt.timezone.utc) < _de_iso(cobra_desde):
+        racha = {}
+    activas = [{'cabeza': k, 'racha': n, 'monto': monto_racha(n)} for k, n in racha.items()
+               if monto_racha(n) and (validas is None or k in validas)]
+    activas.sort(key=lambda x: (-x['racha'], x['cabeza'].lower()))
+    return {'activas': activas, 'cobradas': cobradas}
+
+
+def tienda_rachas(rch, dids):
+    """`{id: [discord_id, puntos, ms]}`: lo que pagan las rachas rotas en Puntos de Tienda (viaja con el del Most Wanted)."""
+    out = {}
+    for x in (rch or {}).get('cobradas') or []:
+        for n, m in x['por']:
+            if n in dids and m > 0:
+                out['rch:%s:%s:%s' % (x['ev']['n'], x['cabeza'], n)] = [dids[n], int(m), _ms(_de_iso(x['ev']['t']))]
+    return out
+
+
 def tienda_mw(mw, dids):
     """`{id: [discord_id, puntos, ms]}`: lo que el Most Wanted paga en Puntos de Tienda.
 
@@ -239,7 +302,7 @@ def tienda_mw(mw, dids):
     return out
 
 
-def para_objeto(res, dids, mw=None, jugo=None, rcfg=None, div=None, deb=None, wr=None, mes=None, comp=None, evg=None):
+def para_objeto(res, dids, mw=None, jugo=None, rcfg=None, div=None, deb=None, wr=None, mes=None, comp=None, evg=None, rch=None):
     """Lo que lee el objeto: `{v, r: {id: {e, t, por: [[discord_id, parte]]}}, mw: {…}, jugo, rcfg}`.
 
     Sólo lo resuelto (cazado o devuelto). Quien cazó sin Discord conocido no
@@ -263,6 +326,8 @@ def para_objeto(res, dids, mw=None, jugo=None, rcfg=None, div=None, deb=None, wr
         elif x['e'] == 'devuelto':
             r[str(x['id'])] = {'e': 'devuelto', 'por': []}
     m = tienda_mw(mw, dids) if mw is not None else {}
+    # 🔥 y las rachas rotas (`rachas()`), en el mismo mapa: el objeto las acredita como las del Most Wanted (`mw:rch:…`)
+    m.update(tienda_rachas(rch, dids))
     v = hashlib.sha1(json.dumps([r, m, jugo, rcfg, div] + ([deb] if deb is not None else [])
                                 + ([wr] if wr is not None else []) + ([mes] if mes else [])
                                 + ([comp] if comp else []) + ([evg] if evg else []), sort_keys=True,
@@ -298,7 +363,7 @@ def _de_iso(s):
     return dt.datetime.fromisoformat(str(s).replace('Z', '+00:00'))
 
 
-def suma(res, desde=None):
+def suma(res, desde=None, rch=None):
     """`{rapero: puntos}`: lo cobrado cazando, para la Temporada (Dlx: *«ambos»*).
 
     Sólo lo de la temporada en curso: con `desde` (el arranque), lo cazado
@@ -308,6 +373,12 @@ def suma(res, desde=None):
     for x in res:
         if x['e'] != 'cazado':
             continue
+        if desde and _de_iso(x['ev']['t']) < desde:
+            continue
+        for n, m in x['por']:
+            out[n] = out.get(n, 0) + m
+    # 🔥 lo cobrado rompiendo rachas, a la Temporada igual que un precio de la Tienda
+    for x in (rch or {}).get('cobradas') or []:
         if desde and _de_iso(x['ev']['t']) < desde:
             continue
         for n, m in x['por']:
@@ -339,9 +410,10 @@ def correr(ahora=None, aplicar=False, precios=None, datos=None):
     pool, evs, _R = datos or MW.cargar_todo()
     res = resolver(precios, evs, ahora)
     a = _arranque()
+    rch = rachas(evs, set(cabezas(pool)), a)
     out = {'_leeme': 'El precio por cabeza: lo arma bot/precios.py en el ciclo (paso 2b4). Las '
                      'reglas y los números viven en ese archivo.',
-           'precios': res, 'suma': suma(res, a)}
+           'precios': res, 'suma': suma(res, a, rch), 'rachas': rch}
     if aplicar:
         with io.open(SALIDA, 'w', encoding='utf-8') as f:
             json.dump(out, f, ensure_ascii=False, indent=1)
@@ -383,7 +455,7 @@ def correr(ahora=None, aplicar=False, precios=None, datos=None):
             print('   ⚠️ quién jugó cada evento no viaja esta vez: %s' % str(e)[:80])
             evg = None
         _subir(para_objeto(res, dids, MW.leer(), RA.jugo(evs, dids, o), RA.config(o, MU.temporada_actual(ahora)),
-                           DV.tienda(DV.leer(), dids), DB.tienda(DB._leer()), wr, mes, comp, evg),
+                           DV.tienda(DV.leer(), dids), DB.tienda(DB._leer()), wr, mes, comp, evg, rch),
                CLAVE_RES, 'lo cazado, lo devuelto, el MW, los días jugados, las divisiones, los debuts y el Writing')
     return out
 
@@ -400,6 +472,36 @@ def _subir(valor, clave, que):
 
 
 # ── self-check ───────────────────────────────────────────────────────────
+def _prueba_rachas():
+    """🔥 `[lo que salió mal]` de las rachas con precio. Pura."""
+    import datetime as _dt
+    malos = []
+    t0 = _dt.datetime(2026, 12, 8, 1, tzinfo=_dt.timezone.utc)
+    duelo = lambda a, b, g: ([[a], [b]], {g}, '')
+    evs = [{'n': i, 't': t0 + _dt.timedelta(hours=i), 'nombre': 'E%d' % i, 'sv': 'FFA', 'part': 8,
+            'rondas': [[duelo('Ana', 'X%d' % i, 'Ana')]]} for i in range(4)]
+    evs.append({'n': 9, 't': t0 + _dt.timedelta(hours=9), 'nombre': 'E9', 'sv': 'FFA', 'part': 8,
+                'rondas': [[duelo('Ana', 'Bea', 'Bea')]]})
+    r = rachas(evs[:4], cobra_desde=None)
+    if [(x['cabeza'], x['racha'], x['monto']) for x in r['activas']] != [('Ana', 4, 2000)]:
+        malos.append('cuatro duelos ganados seguidos: precio de la Liga de 2.000 (%s)' % r['activas'])
+    r = rachas(evs, cobra_desde=None)
+    if r['activas'] or [(x['cabeza'], x['racha'], x['monto'], x['por']) for x in r['cobradas']] != [('Ana', 4, 2000, [['Bea', 2000]])]:
+        malos.append('quien le rompe la racha la cobra entera, y la racha vuelve a cero')
+    if rachas(evs, cobra_desde='2026-12-09T00:00:00+00:00')['cobradas']:
+        malos.append('lo roto antes de RACHA_DESDE no se cobra (si no, se pagaba septiembre de golpe)')
+    if rachas(evs, validas={'Bea'}, cobra_desde=None)['cobradas']:
+        malos.append('fuera de concurso (no está en las cabezas válidas): sin precio')
+    if monto_racha(2) or monto_racha(3) != 1500 or monto_racha(30) != RACHA_TOPE:
+        malos.append('el precio: desde %d duelos, %d por duelo, tope %d' % (RACHA_MIN, RACHA_POR, RACHA_TOPE))
+    tr = tienda_rachas(rachas(evs, cobra_desde=None), {'Bea': '123456789012345678'})
+    if list(tr.values()) != [['123456789012345678', 2000, int((t0 + _dt.timedelta(hours=9)).timestamp() * 1000)]]:
+        malos.append('lo cobrado va a la billetera de quien rompió la racha (%s)' % tr)
+    if suma([], None, rachas(evs, cobra_desde=None)) != {'Bea': 2000}:
+        malos.append('y lo mismo a su Temporada')
+    return malos
+
+
 def _self_check():
     print('\n══ EL PRECIO POR CABEZA ══\n')
     mal = 0
@@ -481,6 +583,10 @@ def _self_check():
        and c['fin'] == '2026-10-19T15:00:00Z',
        'el Worker recibe los números y hasta cuándo: el lunes a las 11 AM ET  (%s)' % c['fin'])
     ok(MW.MIN_PARTICIPANTES == 8, 'la misma regla de 8 que el Most Wanted')
+    _mr = _prueba_rachas()
+    for x in _mr:
+        print('   🔴 ' + x)
+    ok(not _mr, '🔥 las rachas con precio: desde 3 duelos, la cobra quien la rompe (Tienda y Temporada), sólo desde el 07/12')
     print('\n   %s\n' % ('todo bien' if not mal else '🔴 %d mal' % mal))
     return mal
 

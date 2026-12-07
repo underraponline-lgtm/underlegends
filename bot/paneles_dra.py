@@ -384,8 +384,15 @@ def html_cazadores(filas):
 def datos_precios(n=8):
     """El precio por cabeza (`datos/precios.json`): las cabezas con recompensa activa, sumadas por persona, y las últimas
     que alguien cobró. `{'activas': [{n, monto, puestos, fin}], 'cobradas': [{n, monto, por}]}`."""
-    ps = (_json('datos', 'precios.json') or {}).get('precios') or []
+    pj = _json('datos', 'precios.json') or {}
+    ps = pj.get('precios') or []
     act = {}
+    # 🔥 lo que pone la racha (`precios.rachas()`, 06/12/2026): se suma a lo que puso la gente en la misma cabeza
+    for x in ((pj.get('rachas') or {}).get('activas') or []):
+        k = _limpio(x.get('cabeza'))
+        a = act.setdefault(k, {'n': k, 'monto': 0, 'puestos': 0, 'fin': ''})
+        a['monto'] += int(x.get('monto') or 0)
+        a['racha'] = int(x.get('racha') or 0)
     for x in ps:
         if x.get('e') == 'activo':
             k = _limpio(x.get('cabeza'))
@@ -393,10 +400,23 @@ def datos_precios(n=8):
             a['monto'] += int(x.get('monto') or 0)
             a['puestos'] += 1
             a['fin'] = min(a['fin'], x.get('fin') or a['fin']) if a['fin'] else (x.get('fin') or '')
+    rotas = [dict(x, e='cazado', t=(x.get('ev') or {}).get('t') or '', rota=True)
+             for x in ((pj.get('rachas') or {}).get('cobradas') or [])]
     cob = [{'n': _limpio(x.get('cabeza')), 'monto': int(x.get('monto') or 0),
-            'por': [_limpio(p[0]) for p in (x.get('por') or [])[:2]]}
-           for x in sorted((y for y in ps if y.get('e') == 'cazado'), key=lambda y: y.get('t') or '', reverse=True)[:4]]
+            'por': [_limpio(p[0]) for p in (x.get('por') or [])[:2]], 'racha': int(x.get('racha') or 0) if x.get('rota') else 0}
+           for x in sorted((y for y in ps + rotas if y.get('e') == 'cazado'), key=lambda y: y.get('t') or '', reverse=True)[:4]]
     return {'activas': sorted(act.values(), key=lambda a: (-a['monto'], a['n'].lower()))[:n], 'cobradas': cob}
+
+
+def pie_precio(a):
+    """La línea de abajo de cada afiche de «Cabezas con precio»: quién puso y hasta cuándo, o la racha. Pura."""
+    partes = []
+    if a.get('racha'):
+        partes.append('🔥 racha de %d' % a['racha'])
+    if a.get('puestos'):
+        partes.append('%d puestos' % a['puestos'] if a['puestos'] > 1 else '1 puesto')
+    vence = (' · vence ' + _e(_cuando(a['fin']).split(' · ')[0])) if a.get('fin') else ''
+    return (_e(' · '.join(partes)) or '—', vence)
 
 
 def html_precios(d):
@@ -410,6 +430,8 @@ def html_precios(d):
 .af img{width:100%;aspect-ratio:1;object-fit:cover;border:2px solid #1C140A;background:#d8ccb0}
 .af b{font-weight:900;font-size:30px;text-transform:uppercase;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .af .v{font-family:'Barlow Condensed';font-weight:700;font-size:34px;text-align:center;background:#1C140A;color:#F5C542;padding:2px 0}
+.act.chico .af img{aspect-ratio:4/3}
+.act.chico .af{gap:5px;padding:10px}
 .af small{font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-align:center;color:#6B5A3A}
 .cob{flex:none;width:560px;display:flex;flex-direction:column;gap:14px;justify-content:center}
 .cob h2{font-family:'Barlow Condensed';font-weight:700;font-size:36px;letter-spacing:.12em;color:#C4C4BE}
@@ -421,20 +443,23 @@ def html_precios(d):
 .vacio{font-family:'Barlow Condensed';font-weight:700;font-size:40px;color:#C4C4BE;letter-spacing:.06em;align-self:center;grid-column:1/-1}
 """
     # con pocas, más grandes (una sola fila centrada); con más de cuatro, dos filas
-    w = 360 if len(d['activas']) <= 3 else 290
+    w = 360 if len(d['activas']) <= 3 else 270
+    # con más de cuatro, dos filas de cuatro con la foto más baja (4:3): si no, ocho afiches estiraban el panel a 1.750
+    chico = len(d['activas']) > 4
     act = ''.join('<div class="af" style="--w:%dpx"><span class="t">RECOMPENSA</span>' % w + '<img src="%s" alt=""><b>%s</b><span class="v">%s PTS</span>'
-                  '<small>%s · vence %s</small></div>'
-                  % (_cara(a['n']), _e(a['n']), _num(a['monto']), '%d puestos' % a['puestos'] if a['puestos'] > 1 else '1 puesto',
-                     _e(_cuando(a['fin']).split(' · ')[0]) if a['fin'] else '—') for a in d['activas'])
+                  '<small>%s%s</small></div>'
+                  % (_cara(a['n']), _e(a['n']), _num(a['monto']), pie_precio(a)[0], pie_precio(a)[1]) for a in d['activas'])
     if not act:
-        act = '<p class="vacio">Ahora no hay ninguna cabeza con precio. Ponle uno desde la Tienda.</p>'
-    def quien(por):
+        act = '<p class="vacio">Ahora no hay ninguna cabeza con precio. Ponle uno desde la Tienda, o gana 3 duelos seguidos y la Liga te pone uno.</p>'
+    def quien(por, racha=0):
+        if racha:
+            return 'le cortó la racha de %d %s' % (racha, por[0] if por else '')
         return ('la cobraron %s y %s' % (por[0], por[1])) if len(por) > 1 else ('la cobró %s' % por[0]) if por else 'cobrada'
     cob = ''.join('<div class="cf"><img src="%s" alt=""><div><b>%s</b><small><i>%s pts</i> · %s</small></div></div>'
-                  % (_cara(c['n']), _e(c['n']), _num(c['monto']), _e(quien(c['por']))) for c in d['cobradas'])
-    cuerpo = '<div class="act">%s</div><div class="cob"><h2>LAS ÚLTIMAS COBRADAS</h2>%s</div>' % (
+                  % (_cara(c['n']), _e(c['n']), _num(c['monto']), _e(quien(c['por'], c.get('racha')))) for c in d['cobradas'])
+    cuerpo = '<div class="act%s">%s</div><div class="cob"><h2>LAS ÚLTIMAS COBRADAS</h2>%s</div>' % (' chico' if chico else '',
         act, cob or '<p class="vacio" style="font-size:32px">Todavía ninguna.</p>')
-    return _pagina(cuerpo, 'CABEZAS CON PRECIO', 'Most Wanted · el precio que pone la gente', css)
+    return _pagina(cuerpo, 'CABEZAS CON PRECIO', 'Most Wanted · el precio que ponen la gente y las rachas', css)
 
 
 # ── 📅 la semana ───────────────────────────────────────────────────────────────────────────────────────────────────
