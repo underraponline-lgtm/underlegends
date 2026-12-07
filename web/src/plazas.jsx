@@ -278,7 +278,13 @@ function GenteLiga({ liga, cc }) {
 }
 
 // ── el mapa ──────────────────────────────────────────────────────────────────────────────────────────────────────────
-function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, pidiendo, globo, globoDe }) {
+function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, pidiendo, globo, globoDe, fechas, hoy }) {
+  // 📅 LAS DOS COSAS, DISTINTAS (06/12/2026, Dlx: «este mapa es un arma de doble filo: de por sí deberíamos mostrar eventos,
+  // pero quizás también las plazas aunque no tengan evento anunciado»). Todas las plazas siguen en el mapa; la ciudad que
+  // tiene una fecha en los próximos `PRONTO` días va en magenta y con su día encima. «Con fecha» deja sólo esas
+  const [soloFecha, setSoloFecha] = useState(false);
+  const fechaDe = (g) => (fechas || {})[g.cc + '|' + g.ciudad] || '';
+  const pronto = (f) => !!f && f <= masDias(hoy, PRONTO);
   const ref = useRef(null);
   const [px, setPx] = useState(0.5);             // píxeles de pantalla por unidad del cuadro: los puntos miden lo mismo siempre
   const [alto, setAlto] = useState(0);            // el alto del mapa en pantalla: la vista de entrada se centra con él
@@ -328,7 +334,9 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
     const antes = g.ps.get(e.pointerId), ahora = enCuadro(e);
     if (g.ps.size === 1) {
       const dx = ahora[0] - antes[0], dy = ahora[1] - antes[1];
-      if (!g.movio && Math.hypot(dx, dy) * px < 5) return;
+      // 🖐️ ARRASTRE DESDE LOS 10 PX (eran 5, 06/12/2026): con un mouse o un dedo que tiembla un poco, un toque se tomaba
+      // como arrastre: el mapa se corría y el pin no abría (Dlx: «el pin se mueve y se bugea»)
+      if (!g.movio && Math.hypot(dx, dy) * px < 10) return;
       if (!g.movio) { g.movio = true; setMueve(true); try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) { /* nada */ } }
       g.ps.set(e.pointerId, ahora);
       setZ((v) => encuadrar({ s: v.s, tx: v.tx + dx, ty: v.ty + dy }));
@@ -412,15 +420,16 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
               <text x={-27 * u} y={32 * u} style={{ fontSize: 11 * u + 'px' }}>TÚ</text>
             </g>
           ) : null}
-          {grupos.map((g) => {
+          {grupos.filter((g) => !soloFecha || pronto(fechaDe(g))).map((g) => {
             const [x, y] = punto(g.lat, g.lng);
+            const f = fechaDe(g), conF = pronto(f);
             const n = g.vis + g.bloq;
             const solo = g.vis === 0;
             const sel = ciudad === g.cc + '|' + g.ciudad;
             const r = (n >= 10 ? 15 : 13) * u;
             const toca = () => onPin(g, sel);
             return (
-              <g key={g.cc + g.ciudad} className={'plc-pin' + (solo ? ' apagado' : '') + (sel ? ' sel' : '') + (!cerca && cc && cc !== CERCA && g.cc !== cc ? ' otro' : '')}
+              <g key={g.cc + g.ciudad} className={'plc-pin' + (solo ? ' apagado' : '') + (sel ? ' sel' : '') + (conF && !solo ? ' fecha' : '') + (!cerca && cc && cc !== CERCA && g.cc !== cc ? ' otro' : '')}
                 transform={'translate(' + x + ' ' + y + ')'} role="button" tabIndex={0}
                 aria-label={g.ciudad + ', ' + nomPais(g.cc) + ': ' + plural(n, 'plaza', 'plazas') + (g.bloq ? ', ' + g.bloq + ' tapadas' : '')}
                 onClick={toca} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toca(); } }}>
@@ -430,6 +439,12 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
                   : <text className="plc-pin-n" dy={4.2 * u} style={{ fontSize: 12 * u + 'px' }}>{n}</text>}
                 {g.bloq && !solo ? <g transform={'translate(' + r * 0.78 + ' ' + -r * 0.78 + ')'}><circle r={6.5 * u} className="plc-pin-b" />
                   <g transform={'scale(' + (0.36 * u) + ') translate(-12 -14)'} className="plc-pin-cand"><rect x="5" y="10.5" width="14" height="10" /><path d="M8 10.5V7a4 4 0 018 0v3.5" /></g></g> : null}
+                {conF && !solo ? (() => {
+                  const tx = f === hoy ? 'HOY' : f === masDias(hoy, 1) ? 'MAÑANA' : fechaCorta(f, hoy).toUpperCase();
+                  const w = (tx.length * 6.6 + 10) * u;
+                  return <g className="plc-pin-dia" transform={'translate(0 ' + -(r + 13 * u) + ')'}><rect x={-w / 2} y={-8 * u} width={w} height={16 * u} />
+                    <text dy={4 * u} style={{ fontSize: 10.5 * u + 'px' }}>{tx}</text></g>;
+                })() : null}
                 {lados[g.cc + '|' + g.ciudad] ? <text className="plc-pin-t" x={(lados[g.cc + '|' + g.ciudad] === 'der' ? 1 : -1) * (r + 6 * u)} dy={4 * u}
                   textAnchor={lados[g.cc + '|' + g.ciudad] === 'der' ? 'start' : 'end'} style={{ fontSize: 12.5 * u + 'px', strokeWidth: 3.5 * u + 'px' }}>{g.ciudad}</text> : null}
               </g>
@@ -437,7 +452,13 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
           })}
         </g>
       </svg>
-      {cc ? <button type="button" className="plc-mapa-todo" onClick={onTodo}><Ico n="mundo" t={16} /> Ver todo el mapa</button> : null}
+      <div className="plc-mapa-arriba">
+        {cc ? <button type="button" className="plc-mapa-todo" onClick={onTodo}><Ico n="mundo" t={16} /> Ver todo el mapa</button> : null}
+        <div className="plc-mapa-filtro" role="group" aria-label="Qué mostrar en el mapa">
+          <button type="button" aria-pressed={!soloFecha} onClick={() => setSoloFecha(false)}>Todas</button>
+          <button type="button" aria-pressed={soloFecha} onClick={() => setSoloFecha(true)}>Con fecha</button>
+        </div>
+      </div>
       <div className="plc-mapa-zoom" role="group" aria-label="Mover el mapa">
         <button type="button" onClick={() => zoomBoton(1.8)} aria-label="Acercar" disabled={z.s >= ZOOM_MAX}>+</button>
         <button type="button" onClick={() => zoomBoton(1 / 1.8)} aria-label="Alejar" disabled={z.s <= 1.001}>−</button>
@@ -460,7 +481,9 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
         const ancho = Math.min(340, b.width - 16);
         // si el pin quedó fuera de lo que se ve (se movió el mapa), el globo va centrado arriba
         const fuera = sx < 0 || sx > b.width || sy < 0 || sy > b.height;
-        const st = angosto ? { left: 8, right: 8, bottom: 8 }
+        // 📱 en el celular, una hoja que sube desde abajo de la PANTALLA (no del mapa, que es chico: ahí apenas entraba una
+        // plaza y no se veía nada), arriba de la barra de abajo y de lo que flote
+        const st = angosto ? { position: 'fixed', left: 8, right: 8, bottom: 'calc(env(safe-area-inset-bottom, 0px) + 84px)', maxHeight: '66vh', zIndex: 40 }
           : fuera ? { left: Math.max(8, (b.width - ancho) / 2), width: ancho, top: 8, maxHeight: b.height - 16 }
           : { left: Math.max(8, Math.min(b.width - ancho - 8, sx - ancho / 2)), width: ancho,
             // arriba del pin si está en la mitad de abajo; si no, abajo. Con el alto que queda hasta el borde (adentro se desliza)
@@ -468,7 +491,7 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
               : { top: Math.max(8, Math.min(b.height - 60, sy + 22)), maxHeight: Math.max(160, b.height - sy - 30) }) };
         return <div className={'plc-globo-w' + (angosto ? ' abajo' : '')} style={st} onPointerDown={(e) => e.stopPropagation()}>{globoDe(g)}</div>;
       })()}
-      <div className="plc-mapa-ley" aria-hidden="true"><span><i className="ab" />Abiertas</span>{grupos.some((g) => g.bloq) ? <span><i className="ta" />Tapadas</span> : null}
+      <div className="plc-mapa-ley" aria-hidden="true"><span><i className="fe" />Con fecha</span><span><i className="ab" />{soloFecha ? 'Abiertas' : 'Sin fecha anunciada'}</span>{grupos.some((g) => g.bloq) ? <span><i className="ta" />Tapadas</span> : null}
         {foco ? <span><i className="ra" />{radio} km</span> : null}</div>
     </div>
   );
@@ -709,6 +732,8 @@ function Historial({ p, hoy }) {
  * hacerse, nivel de actividad, nivel de calidad»). Las plazas de esa ciudad, cada una con su próxima fecha (o la fija), sus
  * dos medidores y lo que se hace con ella: ver su ficha, cómo llegar y su Instagram. Hasta `GLOBO_MAX`; el resto, al cartel */
 const GLOBO_MAX = 4;
+//: cuántos días adelante cuenta una fecha para destacar su ciudad en el mapa
+const PRONTO = 14;
 function Globo({ g, plazas, bloq, prox, evDe, hoy, onFicha, onCerrar }) {
   const A = useContext(ArchivoCtx);
   const ver = plazas.slice(0, GLOBO_MAX);
@@ -1113,6 +1138,16 @@ export function Plazas({ liga, dc }) {
   const deFecha = agP[0] && porIg[agP[0].ig] && enVista(porIg[agP[0].ig]) ? agP[0].ig : '';
   const selIg = elegida && porIg[elegida] && enVista(porIg[elegida]) ? elegida : cc && pc ? deFecha || (primera ? primera.ig : '') : '';
   const evDe = (ig) => (R ? R.eventos.find((e) => e.ig === ig && e.fecha === prox[ig]) : null);
+  // 📅 la fecha más próxima de cada ciudad (de sus plazas abiertas), para destacarla en el mapa
+  const fechasCiudad = useMemo(() => {
+    const m = {};
+    for (const p of todas) {
+      if (p.bloqueada || !prox[p.ig]) continue;
+      const k = p.cc + '|' + p.ciudad;
+      if (!m[k] || prox[p.ig] < m[k]) m[k] = prox[p.ig];
+    }
+    return m;
+  }, [todas, prox]);
 
   // 🎯 tocar una ciudad en el mapa la marca en el cartel. ⚠️ YA NO SALTA HASTA ÉL (06/12/2026): desde que el pin abre su
   // globo, el salto se llevaba la pantalla al cartel y el globo quedaba arriba, fuera de la vista. Bajar es «Ver la plaza»
@@ -1325,7 +1360,8 @@ export function Plazas({ liga, dc }) {
                   </div>
                   <div className="plc-mapa-w">
                     <Mapa grupos={grupos} cc={cc} ciudad={ciudad} foco={foco} radio={radio} onPin={onPin} onTodo={() => elegir('', '')}
-                      gps={!!gps} onUbicar={pedirUbicacion} pidiendo={gpsEstado === 'pide'} globo={globo} globoDe={globoDe} />
+                      gps={!!gps} onUbicar={pedirUbicacion} pidiendo={gpsEstado === 'pide'} globo={globo} globoDe={globoDe}
+                      fechas={fechasCiudad} hoy={hoy} />
                     <p className="plc-mapa-pie">Toca un punto para ver sus plazas, la próxima fecha y cómo llegar.</p>
                   </div>
                 </div>
