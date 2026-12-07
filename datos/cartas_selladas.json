@@ -50,8 +50,8 @@
    "servidor": "56251a1a507b:d5821bf6a6ae:9397f6"
   },
   "Adriagner": {
-   "competitivo": "f3bc8b0ac5f2:a8cac9f8e10a",
-   "pais": "dceedf61ff63:0692d60fefa4",
+   "competitivo": "24982bec1b8b:a8cac9f8e10a",
+   "pais": "7b34b28ca620:0692d60fefa4",
    "servidor": "d4d5319223d0:d5821bf6a6ae:8af57e",
    "temporada": "71f784760766:fc80e10c1b4e"
   },
@@ -1282,8 +1282,8 @@
    "temporada": "8811248af0af:fc80e10c1b4e"
   },
   "Mito": {
-   "competitivo": "6d17d27ae5f7:a8cac9f8e10a",
-   "pais": "fbd737d51866:0692d60fefa4",
+   "competitivo": "4a5ecb9ff375:a8cac9f8e10a",
+   "pais": "d4fadb1c2df0:0692d60fefa4",
    "servidor": "7729ae56a161:d5821bf6a6ae:1b39bc",
    "temporada": "08c41ee9edd6:fc80e10c1b4e"
   },
@@ -2314,5 +2314,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-07T03:52:15+00:00"
+ "cuando": "2026-12-07T04:07:50+00:00"
 }
