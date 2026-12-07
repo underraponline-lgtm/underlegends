@@ -780,15 +780,18 @@ def paneles():
         # se busca de nuevo» → «Los 15 en Se busca»): Se busca con los 15 (primero los sueltos y después los que cayeron, cada
         # grupo del que más vale), los cazadores y las cabezas con precio. «Mi Most Wanted» (`mw:yo`, bot/mw_dc.js) le dice a
         # quien toca si lo buscan y cuánto lleva cazado
+        # 📐 EL ORDEN, DE ARRIBA A ABAJO (Dlx, 06/12/2026: «¿estás seguro de ese orden?»): en Discord lo último queda abajo y
+        # es lo que se ve al entrar al canal, así que Se busca va al final —lo primero que tiene que verse—, en sus dos partes
+        # en orden de lectura, y arriba los cazadores y las cabezas con precio
+        ('mw_caz', '1500262299112439839', html_cazadores(datos_cazadores()),
+         [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Los cazadores', WEB + '/ranking/mw')], '', ''),
+        ('mw_pre', '1500262299112439839', html_precios(datos_precios()),
+         [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Ponerle precio a una cabeza', WEB + '/tienda')], '', ''),
         ('mw', '1500262299112439839', html_mw(mw_mitad(datos_mw(), 0), sub='Most Wanted · 1 de 2', mitad=True),
          [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Ver Se busca', WEB + '/ranking/mw')], '', ''),
         ('mw2', '1500262299112439839', html_mw(mw_mitad(datos_mw(), 1), sub='Most Wanted · 2 de 2', mitad=True,
                                                vacio='Esta semana no hay más buscados.'),
          [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Ver Se busca', WEB + '/ranking/mw')], '', ''),
-        ('mw_caz', '1500262299112439839', html_cazadores(datos_cazadores()),
-         [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Los cazadores', WEB + '/ranking/mw')], '', ''),
-        ('mw_pre', '1500262299112439839', html_precios(datos_precios()),
-         [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Ponerle precio a una cabeza', WEB + '/tienda')], '', ''),
         # 📅 `esta-semana` ya no existe (el orden del 27/11 la juntó con eventos-hoy): la semana va ahí, un mensaje editado
         ('semana', 'sfx:eventoshoy', html_semana(datos_semana()),
          [('Las Misiones', WEB + '/ranking/misiones'), ('Votar el ×2 de la semana que viene', WEB), ('Los eventos', WEB + '/eventos')],
@@ -1042,7 +1045,8 @@ def _self_check():
     ps = paneles()
     datos_p = [p for p in ps if p[0] in ('temporada', 'mw', 'mw2', 'mw_caz', 'mw_pre', 'semana')]
     carteles = [p for p in ps if p[0] in {x[0] for x in CARTELES}]
-    ok([p[0] for p in datos_p] == ['temporada', 'mw', 'mw2', 'mw_caz', 'mw_pre', 'semana'], 'los paneles de datos (Most Wanted lleva cuatro: Se busca en dos)')
+    ok([p[0] for p in datos_p] == ['temporada', 'mw_caz', 'mw_pre', 'mw', 'mw2', 'semana'],
+       'Most Wanted lleva cuatro, y Se busca abajo de todo, que es lo que se ve al entrar al canal')
     _d16 = {'fin': '', 'b': [{'n': str(i), 'v': 20 - i, 'estado': 'suelto'} for i in range(16)]}
     ok([len(mw_mitad(_d16, 0)['b']), len(mw_mitad(_d16, 1)['b'])] == [8, 8]
        and [len(mw_mitad(dict(_d16, b=_d16['b'][:15]), i)['b']) for i in (0, 1)] == [8, 7],
