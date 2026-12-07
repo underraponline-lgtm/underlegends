@@ -59,18 +59,18 @@ h1{font-weight:900;font-stretch:118%;font-size:clamp(20px,3vh,26px);line-height:
 /* las fichas: un cuadro de batalla, el nombre abajo sobre un velo plano (.58: con .52 una cara clara dejaba las líneas
    chicas justas de contraste; Impeccable, 06/12) */
 .t{position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;min-height:0;
-  border:2px solid var(--borde);border-radius:4px;padding:10px 11px;background:#111;isolation:isolate;
+  border:2px solid var(--borde);border-radius:4px;padding:9px 10px;background:#111;isolation:isolate;
   transition:transform .16s cubic-bezier(.23,1,.32,1),border-color .16s ease}
 .t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s cubic-bezier(.23,1,.32,1)}
 .t::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(3,3,4,.58)}
-.t b{display:block;font-weight:900;font-stretch:104%;text-transform:uppercase;font-size:clamp(13.5px,1.95vh,16px);line-height:1.05;letter-spacing:-.005em;text-wrap:balance}
-.t span{display:block;color:var(--tinta);font-size:13px;line-height:1.25;margin-top:4px}
+.t b{display:block;font-weight:900;font-stretch:104%;text-transform:uppercase;font-size:clamp(12.5px,1.8vh,14.5px);line-height:1.05;letter-spacing:-.005em;text-wrap:balance}
+.t span{display:block;color:var(--tinta);font-size:12px;line-height:1.25;margin-top:3px}
 .t:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.t:hover img{transform:scale(1.04)}.t:hover{border-color:var(--magenta)}}
 .t:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
 /* el ícono de cada ficha, arriba a la izquierda: las fotos dan el clima, el ícono dice adónde lleva (Impeccable) */
-.t .gi{position:absolute;top:8px;left:8px;width:28px;height:28px;display:grid;place-items:center;background:#030304;border-radius:3px}
-.t .gi svg{width:17px;height:17px;fill:var(--tinta)}
+.t .gi{position:absolute;top:7px;left:7px;width:25px;height:25px;display:grid;place-items:center;background:#030304;border-radius:3px}
+.t .gi svg{width:15px;height:15px;fill:var(--tinta)}
 /* el clip de cada ficha, encima de su foto (el primer cuadro ES la foto): aparece sólo en su turno (Dlx, 06/12/2026) */
 .t video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity .35s ease;pointer-events:none}
 .prim video{left:auto;width:40%;z-index:0}
@@ -90,7 +90,7 @@ h1{font-weight:900;font-stretch:118%;font-size:clamp(20px,3vh,26px);line-height:
 @media (hover:hover) and (pointer:fine){.prim:hover{border-color:#fff}}
 
 .g{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:var(--hueco);min-height:0}
-.vivo{display:inline-block;background:var(--magenta);color:#fff;font-weight:800;font-size:13px;padding:1px 6px;border-radius:2px;margin-right:5px;vertical-align:1px}
+.vivo{display:inline-block;background:var(--magenta);color:#fff;font-weight:800;font-size:11px;padding:1px 6px;border-radius:2px;margin-right:5px;vertical-align:1px}
 
 /* la ropa: la gorra sobre negro con el borde verde. Antes era un bloque verde lleno y gritaba más que Eventos de hoy */
 .ropa{background:#030304;border-color:var(--verde)}
@@ -163,31 +163,31 @@ h1{font-weight:900;font-stretch:118%;font-size:clamp(20px,3vh,26px);line-height:
       <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/eventos.webp?v=3" alt="" width="640" height="336" style="object-position:40% 30%">
       <video class="clip" data-src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/eventos.mp4?v=3" muted playsinline preload="none" aria-hidden="true" style="object-position:40% 30%"></video>
       <i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2Zm12 8H5v9h14v-9Z"/></svg></i>
-      <b>Eventos de hoy</b>
+      <b>Eventos de hoy</b><span id="hoy">Todos los servidores, a tu hora</span>
     </a>
     <a class="t web" href="/freestyle-rap/videos">
       <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/videos.webp?v=3" alt="" width="640" height="336" style="object-position:30% 35%">
       <video class="clip" data-src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/videos.mp4?v=3" muted playsinline preload="none" aria-hidden="true" style="object-position:30% 35%"></video>
       <i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8L7 4Z"/></svg></i>
-      <b>Videos de las batallas</b>
+      <b>Videos de las batallas</b><span>Las mejores rondas</span>
     </a>
     <a class="t web" href="/freestyle-rap/ranking">
       <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/ranking.webp?v=3" alt="" width="640" height="336" style="object-position:45% 30%">
       <video class="clip" data-src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/ranking.mp4?v=3" muted playsinline preload="none" aria-hidden="true" style="object-position:45% 30%"></video>
       <i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h4V10H3v10Zm7 0h4V4h-4v16Zm7 0h4v-7h-4v7Z"/></svg></i>
-      <b>Rankings</b>
+      <b>Rankings</b><span id="rk">Temporada, global y más</span>
     </a>
     <a class="t web" href="/freestyle-rap/plazas">
       <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/plazas.webp?v=3" alt="" width="640" height="336" style="object-position:45% 30%">
       <video class="clip" data-src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/plazas.mp4?v=3" muted playsinline preload="none" aria-hidden="true" style="object-position:45% 30%"></video>
       <i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></i>
-      <b>Plazas cerca de ti</b>
+      <b>Plazas cerca de ti</b><span>Freestyle en tu ciudad</span>
     </a>
     <a class="t web" href="/freestyle-rap/tarjetas">
       <img src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/tarjeta.webp?v=3" alt="" width="640" height="336" style="object-position:70% 30%">
       <video class="clip" data-src="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/og/links/tarjeta.mp4?v=3" muted playsinline preload="none" aria-hidden="true" style="object-position:70% 30%"></video>
       <i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm6 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-4 11h8v-1a3 3 0 0 0-3-3h-2a3 3 0 0 0-3 3v1Z"/></svg></i>
-      <b>Tu tarjeta</b>
+      <b>Tu tarjeta</b><span>Con tus números reales</span>
     </a>
     <a class="t web ropa" href="/freestyle-rap/tienda/ropa">
       <!-- las prendas de la Tienda, chicas (Dlx, 06/12: «muestra otras prendas también, en más pequeño»): la camiseta de FFA
@@ -197,7 +197,7 @@ h1{font-weight:900;font-stretch:118%;font-size:clamp(20px,3vh,26px);line-height:
         <svg viewBox="12 1 76 92" preserveAspectRatio="xMidYMax meet"><path d="M31 9 46 3c2 7 6 9 4 9s2-2 4-9l15 6 16 17-11 9-6-6v62H32V29l-6 6-11-9 16-17Z" fill="#141414" stroke="#4A4A50" stroke-width="2" stroke-linejoin="round"/><image href="ul-blanco.png" x="40" y="34" width="20" height="16"/></svg>
         <img src="ropa/gorra-ul.webp" alt="" width="846" height="900">
       </div>
-      <b>Tienda de ropa</b>
+      <b>Tienda de ropa</b><span>Ropa UL y de sus socios</span>
     </a>
   </div>
 
@@ -263,6 +263,7 @@ h1{font-weight:900;font-stretch:118%;font-size:clamp(20px,3vh,26px);line-height:
   // 🗓️ lo de hoy, del mismo /api/lobby que la página. Sin datos, la ficha dice lo de siempre
   fetch('/api/lobby', { headers: { accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (L) {
     if (!L) return;
+    if (L.gente) document.getElementById('rk').textContent = Number(L.gente).toLocaleString('es') + ' en el ranking';
     var ahora = Date.now(), vivoMs = (Number(L.vivo_min) || 90) * 60000, hoy = new Date().toDateString();
     // sin hora (`sin_hora`), `cuando` es cuándo se anunció: sigue en pie el resto del día. Ni los que un servidor
     // nombró «RED BULL…»: en una página de la marca se leen como oficiales (la regla de los shorts desde la 8.91)
@@ -271,8 +272,16 @@ h1{font-weight:900;font-stretch:118%;font-size:clamp(20px,3vh,26px);line-height:
       .sort(function (a, b) { return a.t - b.t; });
     var vivo = evs.filter(function (x) { return !x.e.sin_hora && x.t <= ahora; });
     var deHoy = evs.filter(function (x) { return new Date(x.t).toDateString() === hoy; });
-    // sin las líneas chicas (Dlx, 06/12/2026: «quita la descripción de esos paneles»), lo vivo se dice con el borde
-    if (vivo.length || deHoy.length) document.getElementById('t-eventos').classList.add('hay');
+    var el = document.getElementById('hoy'), ficha = document.getElementById('t-eventos');
+    if (vivo.length) {
+      el.textContent = vivo[0].e.nombre;
+      var v = document.createElement('i'); v.className = 'vivo'; v.textContent = 'EN VIVO'; v.style.fontStyle = 'normal';
+      el.insertBefore(v, el.firstChild);
+      el.classList.add('dato'); ficha.classList.add('hay');
+    } else if (deHoy.length) {
+      el.textContent = deHoy.length === 1 ? 'Hoy: ' + deHoy[0].e.nombre : deHoy.length + ' hoy · ' + deHoy[0].e.nombre;
+      el.classList.add('dato'); ficha.classList.add('hay');
+    }
   }).catch(function () {});
 })();
 </script>
