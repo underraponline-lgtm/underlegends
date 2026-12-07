@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-07T00:36:52Z",
+ "cuando": "2026-12-07T01:17:16Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 906.5,
+ "dur_s": 2368.3,
  "pasos": [
   {
    "n": "2f",
@@ -21,67 +21,67 @@
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.9
+   "s": 0.7
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 16.8
+   "s": 14.7
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 21.4
+   "s": 43.7
   },
   {
    "n": "5",
-   "que": "tanda 1 de 1 · 14 persona(s)",
+   "que": "tanda 1 de 3 · 40 persona(s)",
    "ok": true,
-   "s": 590.6
+   "s": 2080.0
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 202.6
+   "s": 160.2
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 71.9
+   "s": 66.7
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "762",
-  "nombre": "HEINEKEN FREE",
-  "sv": "FFA",
+  "n": "763",
+  "nombre": "- RED BULL MÉXICO -",
+  "sv": "FRZ",
   "dia": "2026-12-06"
  },
  "cuotas": {
   "kv": {
-   "write": 40,
-   "read": 1551
+   "write": 104,
+   "read": 3379
   },
   "objeto": {
-   "leidas": 208760,
-   "escritas": 4003,
-   "pedidos": 2401
+   "leidas": 600356,
+   "escritas": 8010,
+   "pedidos": 4287
   },
   "worker": {
-   "pedidos": 28149,
+   "pedidos": 27964,
    "errores": 0,
-   "sub": 34749,
+   "sub": 34570,
    "cortados": 0,
-   "p50_ms": 0.91,
-   "p99_ms": 13.82,
+   "p50_ms": 0.92,
+   "p99_ms": 13.93,
    "cpu": {
-    "total": 62525,
-    "objeto_10": 2710,
-    "worker_10": 703
+    "total": 62134,
+    "objeto_10": 2703,
+    "worker_10": 725
    }
   },
   "r2": {
