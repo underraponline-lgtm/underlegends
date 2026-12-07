@@ -609,8 +609,33 @@ export function objeto(o, d, ahora = Date.now()) {
   if (fase === 'hecho') return hecho(o, d, ahora);
   if (fase === 'boton') return boton(o, d, ahora);
   if (fase === 'simular') return simular(o, d, ahora);
+  if (fase === 'de') return suHilo(o, d, ahora);
+  if (fase === 'registrar') return registrar(o, d, ahora);
   if (fase === 'limpiar') return limpiarSimulacion(o, d, ahora);
   return { error: 'fase' };
+}
+
+// ═══ 👀 el hilo de cada organizador, para «¿Lo leí bien?» (bot/lo_lei_bien.py, 07/12/2026) ═══════════════════════════
+// Dlx: «mencioné por el hilo a los organizadores… en vez de cada una de las llaves»: las preguntas de sus llaves van a SU
+// hilo del buzón, no a un hilo por llave.
+//: un hilo con menos de esto de vida no se usa: se le abre otro (el viejo se borra a las 48 h con su pregunta adentro)
+export const SU_HILO_MIN_MS = 6 * 3600 * 1000;
+/** `{hilo, sv}` del hilo vivo más nuevo de esa persona (con `SU_HILO_MIN_MS` de vida por delante), o `{hilo: ''}` */
+export function suHilo(o, d, ahora = Date.now()) {
+  const quien = String((d && d.quien) || '');
+  if (!SNOW.test(quien)) return { error: 'faltan datos' };
+  const h = fila(o, "SELECT hilo, sv FROM buzon_hilo WHERE quien = ? AND borrado = 0 AND hilo != '' AND t > ? ORDER BY t DESC LIMIT 1",
+    quien, ahora - (VIDA_MS - SU_HILO_MIN_MS));
+  return h ? { hilo: String(h.hilo), sv: String(h.sv || SV_DRA) } : { hilo: '' };
+}
+/** El hilo que abrió «¿Lo leí bien?» queda como SU hilo del buzón: cuenta para «uno cada 24 h» y se borra a las 48 h */
+export function registrar(o, d, ahora = Date.now()) {
+  const quien = String((d && d.quien) || ''), hilo = String((d && d.hilo) || '');
+  if (!SNOW.test(quien) || !SNOW.test(hilo)) return { error: 'faltan datos' };
+  const sv = /^[A-Z]{2,6}$/.test(String((d && d.sv) || '')) ? String(d.sv) : SV_DRA;
+  o.sql.exec("INSERT OR IGNORE INTO buzon_hilo (rid, quien, hilo, t, claves, borrado, sv) VALUES (?, ?, ?, ?, '[]', 0, ?)",
+    'llb:' + quien + ':' + ahora, quien, hilo, ahora, sv);
+  return { ok: true };
 }
 
 // ═══ «olvidarme» y mudar la cuenta ═════════════════════════════════════════════════════════════════════════════════

@@ -279,6 +279,19 @@ if (!DatabaseSync) {
       '🌎 ' + BZ.TOPE_SV + ' por servidor y por ronda: FFA lleno no frena a DRA', JSON.stringify(r2.abrir.map((x) => x.sv)));
   }
   {
+    // 👀 el hilo de cada organizador para «¿Lo leí bien?» (bot/lo_lei_bien.py, 07/12/2026)
+    const Z = '5555555555555550009';
+    ok(BZ.suHilo(o, { quien: Z }, AHORA).hilo === '', '👀 sin hilo abierto: ninguno');
+    ok(BZ.registrar(o, { quien: Z, hilo: '990000000000000077', sv: 'FFA' }, AHORA).ok
+      && BZ.suHilo(o, { quien: Z }, AHORA + H).hilo === '990000000000000077', '👀 el que abrió «¿Lo leí bien?» queda como su hilo del buzón');
+    ok(BZ.suHilo(o, { quien: Z }, AHORA + BZ.VIDA_MS - BZ.SU_HILO_MIN_MS + 1000).hilo === '', '👀 con menos de 6 h de vida, no se usa');
+    o.aBandeja(Z, 'yo:z', 'personal', '🃏 Tarjeta', '', '', '', AHORA);
+    ok(!BZ.ronda(o, AHORA + 2 * H, { encendido: true, solo: [], forzar: true, simular: true, svs: ['DRA', 'FFA'], casa: { [Z]: ['FFA'] } })
+      .abrir.some((x) => x.quien === Z), '👀 y cuenta como su hilo del día: el buzón no le abre otro dentro de las 24 h');
+    ok(BZ.objeto(o, { fase: 'de', quien: Z }, AHORA + H).hilo === '990000000000000077' && BZ.objeto(o, { fase: 'registrar', quien: 'x' }).error,
+      '👀 por la ruta del ciclo, y con datos que no son IDs, nada');
+  }
+  {
     // 🎁 la prueba del Premium en el hilo: el botón para quien puede, el camino para quien no está verificado
     const items = [{ clave: 'k', tipo: 'personal', titulo: '🃏 Aviso', cuerpo: '', url: '', t: 1 }];
     const si = BZ.mensajeHilo(Q, items, { premium: 'reclamar' }), ve = BZ.mensajeHilo(Q, items, { premium: 'verificar', sv: 'FFA' });

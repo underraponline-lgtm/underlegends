@@ -6586,7 +6586,9 @@ export default {
         // vivía en su hilo sobre la llave (`bot/lo_lei_bien.py`), se va el hilo entero; sin permiso para eso, se archiva.
         // Lo confirmado ya quedó en el objeto. ⚠️ «Algo está mal» no se borra: ahí falta que la Liga lo revise
         if (!(j.ya && j.que === 'mal') && env.DISCORD_TOKEN && i.channel_id && i.message && i.message.id && ctx && ctx.waitUntil) {
-          const hilo = !!(i.channel && (i.channel.type === 11 || i.channel.type === 12));
+          // 📬 en el hilo del organizador (el de su buzón: «📬 Tus avisos…», 07/12/2026) se va SÓLO la pregunta: el hilo
+          // tiene sus otros avisos y otras llaves. El hilo entero, sólo si es el de esta pregunta («👀 ¿Lo leí bien? · …»)
+          const hilo = !!(i.channel && (i.channel.type === 11 || i.channel.type === 12)) && /^👀/.test(String(i.channel.name || ''));
           ctx.waitUntil((async () => {
             await new Promise((r) => setTimeout(r, BORRAR_PREGUNTA_MS));
             const h = { Authorization: `Bot ${env.DISCORD_TOKEN}`, 'X-Audit-Log-Reason': 'Liga Global: llave confirmada' };

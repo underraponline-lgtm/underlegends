@@ -14,13 +14,19 @@ al organizador LA IMAGEN QUE YA DIBUJA `/llave` (`kit.html_llave()`) con dos bot
     ✏️ Algo está mal    un formulario corto (qué está mal, hasta 300 letras, y la batalla si quiere) que llega a
                         ✅ Decidir y al Dashboard como un 📣 Reporte de ese evento (`que: 'organizador'`).
 
-DÓNDE (Dlx, 06/12/2026: «que cree eso en el hilo del organizador… no en el canal de llaves»): en un HILO sobre el
+DÓNDE (Dlx, 07/12/2026: «mencioné por el hilo a los organizadores… en vez de cada una de las llaves»): en EL HILO DEL
+ORGANIZADOR, el de su buzón (`_su_hilo()`): todas sus llaves en un solo hilo privado, no uno por llave. Si tiene uno
+abierto (bot/buzon.js, con 6 h de vida o más), ahí; si no, se le abre uno privado en el canal de la llave y se le
+anota al buzón como su hilo (cuenta para «uno cada 24 h» y se borra solo a las 48 h). Sin organizador conocido (la
+llave la publicó un bot) o sin permiso para eso, lo de antes:
+Hasta el 07/12 (Dlx, 06/12/2026: «que cree eso en el hilo del organizador… no en el canal de llaves»): en un HILO sobre el
 mensaje de la llave (`_hilo()`), con la mención afuera del recuadro (adentro no suena; y mencionarlo lo suma al hilo).
 Sin permiso para el hilo, en el chat de staff del servidor (`finales.canales_staff()`), con el link a la llave. Nunca
 suelto en el canal de llaves: eran un mensaje grande por evento, contestando a la llave. Hasta el 06/12 iba ahí.
 
 🧹 CONFIRMADA, SE BORRA (Dlx, 06/12/2026: «cuando alguien confirme, que el mensaje sea borrado porque spamea»): lo hace el
-Worker al tocar ✅ (el hilo entero, o el mensaje y el hilo archivado). Si la llave cambia después, `_editar()` no
+Worker al tocar ✅ (el hilo entero si es un hilo de la pregunta, «👀 ¿Lo leí bien? · …»; en el hilo del organizador,
+SÓLO la pregunta: el hilo tiene sus otros avisos). Si la llave cambia después, `_editar()` no
 encuentra el mensaje y pregunta de nuevo en el mismo hilo.
 
 ⚠️ NO FRENA LOS PUNTOS: la llave paga como siempre y la corrección entra como cualquier reporte. Retener hasta que
@@ -368,6 +374,76 @@ def _hilo(s, canal, msg, nom, autor=''):
     return '', r.status_code
 
 
+#: 📬 el hilo del organizador cuando no tiene uno abierto: el mismo nombre que los del buzón (bot/buzon.js `nombreHilo()`)
+NOMBRE_SU_HILO = '📬 Tus avisos'
+#: (la prueba) `cuerpo -> dict` en lugar del Worker
+OBJETO = None
+
+
+def _objeto(cuerpo):
+    """Le pregunta al buzón del objeto (`/avisos/buzon`, con la clave del ciclo). `None` si no contesta."""
+    if OBJETO:
+        return OBJETO(cuerpo)
+    try:
+        import requests
+        import avisar as AV
+        t = AV._token()
+        if not t:
+            return None
+        r = requests.post(AV.WORKER + '/avisos/buzon', data=json.dumps(cuerpo).encode('utf-8'), timeout=20,
+                          headers={'x-lg-ciclo': CC.clave(t), 'content-type': 'application/json'})
+        return r.json() if r.ok else None
+    except Exception:                                    # noqa: BLE001
+        return None
+
+
+def _su_hilo(s, autor, canal, sv, nuevo=False):
+    """📬 El hilo privado del organizador (07/12/2026): el de su buzón si tiene uno abierto, o uno nuevo en el canal de la
+    llave, que se le anota al buzón. El id; `''` si no se pudo (se cae al hilo de la llave); `None` si hay que probar en
+    otra corrida. Con `nuevo`, no pregunta por el abierto (ya no estaba)."""
+    if not nuevo:
+        x = _objeto({'fase': 'de', 'quien': autor})
+        if x is None:
+            return None
+        if x.get('hilo'):
+            return str(x['hilo'])
+    try:
+        r = s.post('%s/channels/%s/threads' % (API, canal), timeout=20,
+                   data=json.dumps({'name': NOMBRE_SU_HILO, 'type': 12, 'invitable': False, 'auto_archive_duration': 1440}))
+    except Exception:                                    # noqa: BLE001
+        return None
+    if r.status_code in (200, 201):
+        h = str(r.json().get('id') or '')
+        try:
+            s.put('%s/channels/%s/thread-members/%s' % (API, h, autor), timeout=20)
+        except Exception:                                # noqa: BLE001
+            pass                                         # la mención de la pregunta también lo suma
+        _objeto({'fase': 'registrar', 'quien': autor, 'hilo': h, 'sv': sv or ''})
+        return h
+    if r.status_code == 429 or r.status_code >= 500:
+        return None
+    return ''
+
+
+def _en_su_hilo(s, autor, canal, sv, m):
+    """📬 Pregunta en el hilo del organizador. `(hilo, id del mensaje)`; `('', '')` si no se pudo; `None` para otra corrida."""
+    h = _su_hilo(s, autor, canal, sv)
+    if h is None:
+        return None
+    if not h:
+        return '', ''
+    cod, mid = _postear(s, h, m)
+    if cod is None:
+        return None
+    if not mid and cod in (403, 404):
+        # su hilo ya no está (lo borraron o venció): uno nuevo
+        h = _su_hilo(s, autor, canal, sv, nuevo=True)
+        if h is None:
+            return None
+        cod, mid = _postear(s, h, m) if h else (cod, '')
+    return (h, mid) if mid else ('', '')
+
+
 def _preguntar(s, k, L, hoy):
     """Manda la pregunta de la llave `k`. Lo que se anota en el estado, o `None` si hay que probar en otra corrida."""
     import finales as FIN
@@ -385,11 +461,20 @@ def _preguntar(s, k, L, hoy):
     # 🧵 EN SU HILO, NO EN EL CANAL DE LLAVES (Dlx, 06/12/2026: «que cree eso en el hilo del organizador y le envíe eso
     # ahí, no en el canal de llaves»): un hilo sobre el mensaje de la llave, y la pregunta adentro. La mención de arriba
     # suma al organizador al hilo, así que le suena igual. Sin permiso para el hilo, el chat de staff: nunca el canal
-    hilo, cod_h = _hilo(s, canal, msg, nombre_hilo(L), autor)
-    if cod_h is None:
+    # 📬 primero en EL HILO DEL ORGANIZADOR (07/12/2026): todas sus llaves en uno, no un hilo por llave
+    su = _en_su_hilo(s, autor, canal, L.get('sv'), m) if autor else ('', '')
+    if su is None:
         return None
-    cod, mid = (_postear(s, hilo, m) if hilo else (403, ''))
-    donde, canal_p = 'hilo', hilo
+    if su[1]:
+        hilo, cod_h = su[0], 200
+        cod, mid = 200, su[1]
+        donde, canal_p = 'buzon', hilo
+    else:
+        hilo, cod_h = _hilo(s, canal, msg, nombre_hilo(L), autor)
+        if cod_h is None:
+            return None
+        cod, mid = (_postear(s, hilo, m) if hilo else (403, ''))
+        donde, canal_p = 'hilo', hilo
     if cod is None:
         return None
     if cod == 403:
@@ -429,7 +514,17 @@ def _editar(s, k, L, f):
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ ¿lo leí bien?: %s' % str(e)[:60])
         return False
-    if r.status_code == 404 and f.get('donde') == 'hilo':
+    if r.status_code == 404 and f.get('donde') == 'buzon':
+        # 🧹 la confirmaron y se borró la pregunta: la llave cambió después, así que se pregunta otra vez en su hilo
+        links = [p for p in map(partes_link, L.get('links') or []) if p]
+        su = _en_su_hilo(s, f.get('autor') or '', links[-1][1], L.get('sv'), m) if links and f.get('autor') else ('', '')
+        if su is None:
+            return False
+        if not su[1]:
+            f['huella'] = huella(L)      # sin dónde preguntar: no se vuelve a probar cada corrida
+            return False
+        f.update(canal=su[0], msg=su[1])
+    elif r.status_code == 404 and f.get('donde') == 'hilo':
         # 🧹 la confirmaron y se borró (el Worker, al tocar ✅): la llave cambió después, así que se pregunta otra vez en
         # su hilo (o en uno nuevo, si se fue entero). Sin mencionar: es la misma llave
         links = [p for p in map(partes_link, L.get('links') or []) if p]
@@ -607,6 +702,42 @@ def self_check():
             or _hilo(_S({('POST', '/threads'): _R(403, {'code': 50013})}), '2', '3', 'x')[0] != '' \
             or _hilo(_S({('POST', '/channels/2/threads'): _R(429, {})}), '2', '3', 'x') != (None, None):
         malos.append('el hilo: el que ya tenía la llave, sin permiso nada, y un 429 se prueba después')
+    # 📬 el hilo del organizador (07/12/2026): el abierto de su buzón, o uno nuevo que se le anota
+    global OBJETO
+    al = []
+
+    def _obj(c, hilo=''):
+        al.append(c)
+        return {'hilo': hilo} if c['fase'] == 'de' else {'ok': True}
+    try:
+        OBJETO = lambda c: _obj(c, '55')                 # noqa: E731
+        sa = _S({('POST', '/channels/55/messages'): _R(200, {'id': '501'})})
+        if _en_su_hilo(sa, '5', '2', 'FFA', m) != ('55', '501') or any(p[1].endswith('/threads') for p in sa.pedidos):
+            malos.append('con su hilo de avisos abierto, la pregunta va ahí y no se abre ningún hilo')
+        al.clear()
+        OBJETO = _obj
+        sb = _S({('POST', '/channels/2/threads'): _R(201, {'id': '66'}), ('PUT', '/thread-members/5'): _R(204, {}),
+                 ('POST', '/channels/66/messages'): _R(200, {'id': '601'})})
+        if _en_su_hilo(sb, '5', '2', 'FFA', m) != ('66', '601') \
+                or [c['fase'] for c in al] != ['de', 'registrar'] or al[1] != {'fase': 'registrar', 'quien': '5', 'hilo': '66', 'sv': 'FFA'}:
+            malos.append('sin hilo abierto: uno privado en el canal de la llave, con su nombre de buzón, y se le anota al buzón (%s)' % al)
+        crear = [p for p in sb.pedidos if p[1] == '/channels/2/threads']
+        if not crear or crear[0][2] != {'name': NOMBRE_SU_HILO, 'type': 12, 'invitable': False, 'auto_archive_duration': 1440}:
+            malos.append('el hilo nuevo del organizador: privado y llamado como los del buzón')
+        al.clear()
+        OBJETO = lambda c: _obj(c, '77')                 # noqa: E731
+        sc = _S({('POST', '/channels/77/messages'): _R(404, {'code': 10003}), ('POST', '/channels/2/threads'): _R(201, {'id': '88'}),
+                 ('POST', '/channels/88/messages'): _R(200, {'id': '801'})})
+        if _en_su_hilo(sc, '5', '2', 'FFA', m) != ('88', '801'):
+            malos.append('si su hilo ya no estaba: se abre otro')
+        OBJETO = lambda c: None                          # noqa: E731
+        if _en_su_hilo(sc, '5', '2', 'FFA', m) is not None:
+            malos.append('sin el objeto, se prueba en otra corrida')
+        OBJETO = _obj
+        if _en_su_hilo(_S({('POST', '/channels/2/threads'): _R(403, {'code': 50013})}), '5', '2', 'FFA', m) != ('', ''):
+            malos.append('sin permiso para abrirle un hilo: se cae al hilo de la llave')
+    finally:
+        OBJETO = None
     # los cambios de la llave: otra imagen, se edita; la misma, no
     est = {'740': {'msg': '9', 'huella': huella(L), 'dia_pregunta': '2026-12-01', 'v': 1, 'autor': '5'}}
     if para_editar(ll, est, hoy) or para_editar(dict(ll, **{'740': dict(L, rondas=L['rondas'][:1])}), est, hoy) != ['740'] \
