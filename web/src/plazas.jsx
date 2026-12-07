@@ -636,6 +636,44 @@ async function compartirEntrada(e, nombre, hoy) {
   setTimeout(() => URL.revokeObjectURL(a2.href), 4000);
 }
 
+/** 📅 «AGENDAR» (07/12/2026, Dlx: «otras mejoras para la página de plazas»): la fecha, a tu calendario (Google, Apple,
+ * Outlook: todos abren un .ics), con un aviso 2 horas antes. La hora es la del afiche, o sea la del lugar, y va «flotante»
+ * (sin zona): tu calendario la pone en la tuya, que es la misma si la plaza está cerca. Sin hora, va como día entero.
+ * El archivo se arma en el navegador: no pasa por ningún servidor */
+function agendarEntrada(e, nombre) {
+  const esc = (t) => String(t || '').replace(/[\\;,]/g, (c) => '\\' + c).replace(/\n/g, '\\n');
+  const d = e.fecha.replace(/-/g, '');
+  const m = /^(\d{1,2})[:.h](\d{2})/.exec(String(e.hora || '').trim());
+  let ini, fin;
+  if (m) {
+    const h = Math.min(23, +m[1]), mi = +m[2];
+    const t = new Date(Date.UTC(+e.fecha.slice(0, 4), +e.fecha.slice(5, 7) - 1, +e.fecha.slice(8, 10), h + 3, mi));
+    const p2 = (n) => String(n).padStart(2, '0');
+    ini = 'DTSTART:' + d + 'T' + p2(h) + p2(mi) + '00';
+    fin = 'DTEND:' + t.toISOString().slice(0, 10).replace(/-/g, '') + 'T' + p2(t.getUTCHours()) + p2(t.getUTCMinutes()) + '00';
+  } else {
+    const t = new Date(Date.UTC(+e.fecha.slice(0, 4), +e.fecha.slice(5, 7) - 1, +e.fecha.slice(8, 10) + 1));
+    ini = 'DTSTART;VALUE=DATE:' + d;
+    fin = 'DTEND;VALUE=DATE:' + t.toISOString().slice(0, 10).replace(/-/g, '');
+  }
+  const lugar = [lugarBueno(e.lugar), e.p.ciudad, nomPais(e.p.cc)].filter(Boolean).join(', ');
+  const url = e.link || igUrl(e.ig);
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Under Legends//Plazas//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+    'UID:' + e.ig.replace(/[^a-z0-9._-]/gi, '') + '-' + d + '@underlegends.pages.dev',
+    'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', ini, fin,
+    'SUMMARY:' + esc(nombre(e.ig) + ' · freestyle'), 'LOCATION:' + esc(lugar),
+    'DESCRIPTION:' + esc('Plaza de freestyle. El anuncio: ' + url + '\nMás plazas cerca de ti: https://underlegends.pages.dev/freestyle-rap/plazas'),
+    'URL:' + url,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(nombre(e.ig) + ' en 2 horas'), 'TRIGGER:-PT2H', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const b = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = 'plaza-' + e.ig.replace(/[^a-z0-9]/gi, '') + '-' + e.fecha + '.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
 // ── lo que viene: las entradas ───────────────────────────────────────────────────────────────────────────────────────
 function Entrada({ e, grande, hoy, cc, nombre }) {
   const f = fechaDe(e.fecha);
@@ -669,6 +707,7 @@ function Entrada({ e, grande, hoy, cc, nombre }) {
             <span className="plc-en-acc">
               {e.link ? <a className="plc-en-a" href={e.link} target="_blank" rel="noopener noreferrer" aria-label={'El anuncio de ' + nombre(e.ig) + ' en Instagram'}>Ver anuncio</a> : null}
               {lugarBueno(e.lugar) ? <Llegar p={e.p} lugar={lugarBueno(e.lugar)} /> : null}
+              <button type="button" className="plc-en-a plc-en-sh" onClick={() => agendarEntrada(e, nombre)} aria-label={'Agendar la fecha de ' + nombre(e.ig) + ' en tu calendario'}><Ico n="reloj" t={14} /> Agendar</button>
               <button type="button" className="plc-en-a plc-en-sh" onClick={() => compartirEntrada(e, nombre, hoy)} aria-label={'Compartir la entrada de ' + nombre(e.ig)}><Ico n="compartir" t={14} /> Compartir</button>
             </span>
             {grande ? (
@@ -1053,8 +1092,60 @@ function FaltaAlgo({ dc, plazas, ccDe }) {
 function gpsGuardado() {
   try {
     const g = JSON.parse(localStorage.getItem(GPS_KEY) || 'null');
-    return g && Date.now() - g.t < 7 * 864e5 && Number.isFinite(g.lat) && Number.isFinite(g.lng) ? { lat: g.lat, lng: g.lng } : null;
+    return g && Date.now() - g.t < 7 * 864e5 && Number.isFinite(g.lat) && Number.isFinite(g.lng)
+      ? { lat: g.lat, lng: g.lng, mano: !!g.mano, nom: g.nom || '' } : null;
   } catch (e) { return null; }
+}
+
+// 📍 por qué no anduvo «Exacta», en palabras y con qué hacer (siempre queda «Mi ciudad», que anda en cualquier navegador)
+const MOTIVO_GPS = {
+  permiso: 'Tu navegador no dio permiso. Actívalo en el candado de la barra de direcciones (Ubicación: Permitir), o toca «Mi ciudad».',
+  navegador: 'Tu navegador no pudo ubicarte (pasa en Opera GX, en algunas computadoras sin GPS y adentro de Instagram o Discord). Toca «Mi ciudad».',
+  tiempo: 'Tardó demasiado en encontrarte. Prueba de nuevo, o toca «Mi ciudad».',
+  inseguro: 'Esta conexión no deja pedir la ubicación. Toca «Mi ciudad».',
+};
+const sinTildes = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+/** 🏙️ «MI CIUDAD»: escribes y salen las ciudades que tienen plazas (hasta 8); tocas una y el mapa se centra ahí */
+function ElegirCiudad({ grupos, onElegir, onCerrar }) {
+  const [q, setQ] = useState('');
+  const ref = useRef(null);
+  useEffect(() => { if (ref.current) ref.current.focus(); }, []);
+  const t = sinTildes(q.trim());
+  const sale = t.length < 2 ? [] : grupos.filter((g) => sinTildes(g.ciudad).includes(t) || sinTildes(nomPais(g.cc)).startsWith(t))
+    .sort((a, b) => (sinTildes(a.ciudad).startsWith(t) ? 0 : 1) - (sinTildes(b.ciudad).startsWith(t) ? 0 : 1) || (b.vis + b.bloq) - (a.vis + a.bloq)).slice(0, 8);
+  return (
+    <div className="plc-elige">
+      <label className="plc-elige-in"><Ico n="buscar" t={16} />
+        <input ref={ref} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Escribe tu ciudad" aria-label="Escribe tu ciudad"
+          autoComplete="off" onKeyDown={(e) => { if (e.key === 'Escape') onCerrar(); if (e.key === 'Enter' && sale[0]) onElegir(sale[0]); }} />
+      </label>
+      {sale.length ? <ul className="plc-elige-l">{sale.map((g) => (
+        <li key={g.cc + g.ciudad}><button type="button" onClick={() => onElegir(g)}><Bandera cc={g.cc} cls="plc-flag" /><b>{g.ciudad}</b>
+          <span>{nomPais(g.cc)} · {plural(g.vis + g.bloq, 'plaza', 'plazas')}</span></button></li>))}</ul>
+        : t.length >= 2 ? <p className="plc-elige-no">No hay plazas en una ciudad con ese nombre. Prueba con la más grande cerca de ti.</p> : null}
+    </div>
+  );
+}
+
+/** 🔎 BUSCAR UNA PLAZA (07/12/2026): por su nombre, su @ o su ciudad, entre las que puedes ver. Tocar una abre su ficha en
+ * el cartel, como desde el mapa */
+function BuscarPlaza({ plazas, onAbrir }) {
+  const [q, setQ] = useState('');
+  const t = sinTildes(q.trim().replace(/^@/, ''));
+  const sale = t.length < 2 ? [] : plazas.filter((p) => sinTildes(p.nombre).includes(t) || sinTildes(p.ig).includes(t) || sinTildes(p.ciudad).startsWith(t))
+    .sort((a, b) => (sinTildes(a.nombre).startsWith(t) ? 0 : 1) - (sinTildes(b.nombre).startsWith(t) ? 0 : 1) || (b.seguidores || 0) - (a.seguidores || 0)).slice(0, 8);
+  return (
+    <div className="plc-busca">
+      <label className="plc-elige-in"><Ico n="buscar" t={16} />
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar una plaza, su @ o su ciudad" aria-label="Buscar una plaza"
+          autoComplete="off" onKeyDown={(e) => { if (e.key === 'Escape') setQ(''); if (e.key === 'Enter' && sale[0]) { onAbrir(sale[0]); setQ(''); } }} />
+      </label>
+      {sale.length ? <ul className="plc-elige-l">{sale.map((p) => (
+        <li key={p.ig}><button type="button" onClick={() => { onAbrir(p); setQ(''); }}><Logo p={p} cls="plc-logo busca" /><b>{p.nombre}</b>
+          <span><Bandera cc={p.cc} cls="plc-flag" />{p.ciudad}</span></button></li>))}</ul>
+        : t.length >= 2 ? <p className="plc-elige-no">Ninguna plaza con ese nombre. ¿Falta la tuya? Más abajo puedes sumarla.</p> : null}
+    </div>
+  );
 }
 
 // ── la página ────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -1068,6 +1159,8 @@ export function Plazas({ liga, dc }) {
   const [todosC, setTodosC] = useState(false);      // en el celular, el cartel de «Todos» después de los 6 primeros países
   const [gps, setGps] = useState(gpsGuardado);      // la del botón (redondeada a ~1 km); si no, la aproximada del proxy
   const [gpsEstado, setGpsEstado] = useState('');   // '', 'pide', 'no' (sin permiso o sin señal)
+  const [gpsMotivo, setGpsMotivo] = useState('');   // por qué no anduvo: 'permiso', 'navegador', 'tiempo', 'inseguro'
+  const [eligiendo, setEligiendo] = useState(false); // «Mi ciudad»: el buscador de ciudades abierto
   const [globo, setGlobo] = useState('');           // la ciudad cuyo globo se ve en el mapa (`cc|ciudad`)
   const [pc, setPc] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(min-width:900px)').matches);
   const quien = (dc && dc.id) || '';
@@ -1087,19 +1180,33 @@ export function Plazas({ liga, dc }) {
     m.addEventListener('change', f);
     return () => m.removeEventListener('change', f);
   }, []);
-  const pedirUbicacion = () => {
-    if (!navigator.geolocation) { setGpsEstado('no'); return; }
-    setGpsEstado('pide');
-    navigator.geolocation.getCurrentPosition((pos) => {
-      // 🎯 la EXACTA: a 0,01° (~1 km), lo justo para medir la distancia a cada plaza; se queda en este aparato
-      const g = { lat: Math.round(pos.coords.latitude * 100) / 100, lng: Math.round(pos.coords.longitude * 100) / 100 };
-      try { localStorage.setItem(GPS_KEY, JSON.stringify(Object.assign({ t: Date.now() }, g))); } catch (e) { /* sin guardar: igual sirve ahora */ }
-      setGpsEstado('');
-      setSel({ cc: CERCA, ciudad: '' });
-      setGps(g);
-    }, () => setGpsEstado('no'), { enableHighAccuracy: false, timeout: 12000, maximumAge: 600000 });
+  const guardarUbicacion = (g) => {
+    try { localStorage.setItem(GPS_KEY, JSON.stringify(Object.assign({ t: Date.now() }, g))); } catch (e) { /* sin guardar: igual sirve ahora */ }
+    setGpsEstado(''); setGpsMotivo(''); setEligiendo(false);
+    setSel({ cc: CERCA, ciudad: '' });
+    setGps(g);
   };
-  const olvidarUbicacion = () => { try { localStorage.removeItem(GPS_KEY); } catch (e) { /* nada */ } setGps(null); };
+  // 📍 LA EXACTA, EN TODOS LOS NAVEGADORES QUE SE PUEDA (07/12/2026, Dlx: «asegúrate que pida en todos los dispositivos y
+  // apps, porque en mi Opera GX no funciona»). Tres cosas: (1) la página la tenía APAGADA para todos —`geolocation=()` en
+  // bot/paginas/_headers, de cuando no se usaba—; (2) un segundo intento con el GPS si el primero (wifi/red, rápido) no
+  // da: Opera GX y otros Chromium sin servicio de ubicación de Google contestan «no disponible» al primero; (3) si igual
+  // no hay forma —sin permiso, adentro de Instagram o Discord, un navegador que no ubica— el motivo dicho en palabras y
+  // «Mi ciudad», que anda en cualquiera porque no le pide nada al navegador
+  const pedirUbicacion = () => {
+    if (typeof window !== 'undefined' && window.isSecureContext === false) { setGpsEstado('no'); setGpsMotivo('inseguro'); return; }
+    if (!navigator.geolocation) { setGpsEstado('no'); setGpsMotivo('navegador'); return; }
+    setGpsEstado('pide'); setGpsMotivo('');
+    // 🎯 a 0,01° (~1 km), lo justo para medir la distancia a cada plaza; se queda en este aparato
+    const bien = (pos) => guardarUbicacion({ lat: Math.round(pos.coords.latitude * 100) / 100, lng: Math.round(pos.coords.longitude * 100) / 100 });
+    const mal = (err) => { setGpsEstado('no'); setGpsMotivo(err && err.code === 1 ? 'permiso' : err && err.code === 3 ? 'tiempo' : 'navegador'); };
+    navigator.geolocation.getCurrentPosition(bien, (err) => {
+      if (err && err.code === 1) { mal(err); return; }
+      navigator.geolocation.getCurrentPosition(bien, mal, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+  };
+  // 🏙️ «Mi ciudad»: el punto de una ciudad que ya está en el mapa (la mediana de sus plazas), elegido a mano
+  const elegirCiudad = (g) => guardarUbicacion({ lat: Math.round(g.lat * 100) / 100, lng: Math.round(g.lng * 100) / 100, mano: true, nom: g.ciudad });
+  const olvidarUbicacion = () => { try { localStorage.removeItem(GPS_KEY); } catch (e) { /* nada */ } setGps(null); setEligiendo(false); };
 
   const hoy = hoyET();
   const radio = (R && R.radio) || 150;
@@ -1380,15 +1487,19 @@ export function Plazas({ liga, dc }) {
             {R ? (
               <div className="plc-geo" role="group" aria-label="Cómo te ubicamos">
                 <div className="plc-geo-op">
-                  <button type="button" aria-pressed={!gps} onClick={() => { if (gps) olvidarUbicacion(); setGpsEstado(''); }}><Ico n="mundo" t={15} />Aproximada</button>
-                  <button type="button" aria-pressed={!!gps} onClick={() => { if (!gps) pedirUbicacion(); }} disabled={gpsEstado === 'pide'}>
+                  <button type="button" aria-pressed={!gps && !eligiendo} onClick={() => { if (gps) olvidarUbicacion(); setEligiendo(false); setGpsEstado(''); setGpsMotivo(''); }}><Ico n="mundo" t={15} />Aproximada</button>
+                  <button type="button" aria-pressed={!!gps && !gps.mano} onClick={() => { if (!gps || gps.mano) pedirUbicacion(); }} disabled={gpsEstado === 'pide'}>
                     <Ico n="mira" t={15} />{gpsEstado === 'pide' ? 'Buscando…' : 'Exacta'}</button>
+                  <button type="button" aria-pressed={!!(gps && gps.mano) || eligiendo} aria-expanded={eligiendo} onClick={() => setEligiendo((v) => !v)}>
+                    <Ico n="plazas" t={15} />Mi ciudad</button>
                 </div>
-                <span role="status">{gps ? 'Con la ubicación de este aparato (a 1 km). Se queda sólo acá, 7 días.'
+                {eligiendo ? <ElegirCiudad grupos={grupos} onElegir={elegirCiudad} onCerrar={() => setEligiendo(false)} /> : null}
+                <span role="status">{gps && gps.mano ? 'Cerca de ' + gps.nom + ', la ciudad que elegiste. Se queda sólo en este aparato, 7 días.'
+                  : gps ? 'Con la ubicación de este aparato (a 1 km). Se queda sólo acá, 7 días.'
                   : foco && foco.origen === 'pais' ? 'Te ubicamos por tu país. Con «Exacta» medimos la distancia de verdad.'
                     : foco ? 'Por tu conexión' + (ciudadMasCerca ? ', cerca de ' + ciudadMasCerca.ciudad : '') + ' (a unos 10 km). Con «Exacta», a 1 km.'
                       : 'No sabemos dónde estás: toca «Exacta» para ver lo que tienes cerca.'}
-                {gpsEstado === 'no' ? ' No diste permiso o no hay señal: seguimos con la aproximada.' : ''}</span>
+                {gpsEstado === 'no' ? ' ' + (MOTIVO_GPS[gpsMotivo] || MOTIVO_GPS.navegador) : ''}</span>
               </div>
             ) : null}
           </div>
@@ -1470,6 +1581,10 @@ export function Plazas({ liga, dc }) {
                 <div className="sec-t"><h2 id="plc-c">El cartel{titulo}</h2>
                   <GenteLiga liga={liga} cc={ccGente} />
                   <span className="plc-cuenta">{R.premium || enCerca || !tapadasTot ? plural(de, 'plaza', 'plazas') : 'Ves ' + ve + ' de ' + de}</span></div>
+                <BuscarPlaza plazas={R.plazas} onAbrir={(p) => {
+                  elegir(p.cc, p.cc + '|' + p.ciudad); setElegida(p.ig);
+                  setTimeout(() => { const el = cartelRef.current; const lin = el && el.querySelector('[data-ciudad="' + CSS.escape(p.cc + '|' + p.ciudad) + '"]'); if (lin) lin.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); }, 60);
+                }} />
                 <div className={'plc-cartel-g' + (cc ? '' : ' todos')}>
                   <div className={'plc-lineas' + (cc ? '' : ' todos')}>
                     {cartel}

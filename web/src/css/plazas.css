@@ -607,3 +607,30 @@
 .plc-pin-hoy{fill:none;stroke:#E41373;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:plc-hoy 1.8s cubic-bezier(.23,1,.32,1) infinite}
 @keyframes plc-hoy{from{transform:scale(1);opacity:.9}to{transform:scale(2.1);opacity:0}}
 @media (prefers-reduced-motion: reduce){.plc-pin-hoy{animation:none;opacity:0}}
+
+/* 🏙️ «Mi ciudad» (07/12/2026): el buscador de ciudades, debajo de las tres opciones */
+.plc-geo-op{max-width:100%}
+.plc-geo{container-type:inline-size}
+.plc-geo-op{display:grid;grid-template-columns:repeat(3,auto);width:max-content}
+/* si las tres no entran con su ícono (el celular, o la columna de la compu, de ~360 px), a lo ancho y sin íconos */
+@container (max-width:440px){.plc-geo-op{width:100%}.plc-geo-op button{justify-content:center;padding:0 8px;font-size:12.5px}.plc-geo-op .ico{display:none}}
+.plc-elige{flex:1 1 100%;display:grid;gap:6px;max-width:440px}
+.plc-elige-in{display:flex;align-items:center;gap:8px;padding:0 12px;min-height:44px;border:2px solid var(--verde);background:#0B0C0E;color:#F6F6F6}
+.plc-elige-in .ico{color:var(--verde);flex:none}
+.plc-elige-in input{flex:1;min-width:0;border:0;background:transparent;color:#F6F6F6;font:600 16px/1.2 Archivo,sans-serif;outline:none}
+.plc-elige-in input::placeholder{color:#8A8A85}
+.plc-elige-in:focus-within{outline:2px solid #F6F6F6;outline-offset:2px}
+.plc-elige-l{list-style:none;margin:0;padding:0;display:grid;border:1.5px solid #3A3C42;background:#0B0C0E}
+.plc-elige-l li + li{border-top:1px solid #24252A}
+.plc-elige-l button{appearance:none;width:100%;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:0;background:transparent;
+  color:#F6F6F6;text-align:left;cursor:pointer;font:600 14px/1.2 Archivo,sans-serif;-webkit-tap-highlight-color:transparent}
+.plc-elige-l button b{font-weight:800}
+.plc-elige-l button span{margin-left:auto;color:#A8A8A2;font-size:12.5px;white-space:nowrap}
+.plc-elige-l button:hover,.plc-elige-l button:focus-visible{background:#16171B;outline:none}
+.plc-elige-no{margin:0;font:600 13.5px/1.35 Archivo,sans-serif;color:var(--esc-gris)}
+
+/* 🔎 buscar una plaza, arriba del cartel (07/12/2026): el mismo buscador que «Mi ciudad» */
+.plc-busca{display:grid;gap:6px;max-width:520px;margin:0 0 16px}
+.plc-busca .plc-elige-l{max-height:360px;overflow:auto}
+.plc-logo.busca{width:26px;height:26px;flex:none;object-fit:cover;border-radius:2px;font-size:10px;display:inline-grid;place-items:center}
+.plc-busca .plc-elige-l button span{display:inline-flex;align-items:center;gap:5px}
