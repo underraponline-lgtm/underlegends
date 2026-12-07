@@ -9822,7 +9822,9 @@ export async function rutaAvisos(req, env, ruta) {
     const k = req.headers.get('x-lg-ciclo') || '';
     if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
     const crudo = await req.text();
-    if (crudo.length > 20000) return json({ error: 'demasiado grande' }, 413);
+    // 🌎 300 KB desde el 07/12/2026: la ronda trae el servidor más activo de cada uno (`casa`, ~80 KB para 4.400). Sólo el
+    // ciclo, con su clave
+    if (crudo.length > 300000) return json({ error: 'demasiado grande' }, 413);
     return elObjeto(env).fetch('https://avisos/buzon', { method: 'POST', body: crudo, headers: { 'content-type': 'application/json' } });
   }
   // 🎟️ QUIÉN TIENE NIVEL EN EL PASE, PARA EL CICLO: trae Discord IDs, así que sin su clave «no existe»
