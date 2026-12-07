@@ -6545,6 +6545,28 @@ export default {
         const linea = j.ya && j.que === 'mal'
           ? `✏️ <@${j.quien}> ya avisó que algo está mal: la Liga lo revisa.`
           : `✅ **Está bien**: lo confirmó <@${j.ya ? j.quien : did}>. ¡Gracias! La llave queda confirmada por quien la organizó.`;
+        // 🧹 CONFIRMADA, LA PREGUNTA SE VA SOLA (Dlx, 06/12/2026: «cuando alguien confirme, que el mensaje sea borrado porque
+        // spamea»). Como las preguntas de `finales.py`: unos segundos para que se vea el «¡Gracias!», y la borra el bot. Si
+        // vivía en su hilo sobre la llave (`bot/lo_lei_bien.py`), se va el hilo entero; sin permiso para eso, se archiva.
+        // Lo confirmado ya quedó en el objeto. ⚠️ «Algo está mal» no se borra: ahí falta que la Liga lo revise
+        if (!(j.ya && j.que === 'mal') && env.DISCORD_TOKEN && i.channel_id && i.message && i.message.id && ctx && ctx.waitUntil) {
+          const hilo = !!(i.channel && (i.channel.type === 11 || i.channel.type === 12));
+          ctx.waitUntil((async () => {
+            await new Promise((r) => setTimeout(r, BORRAR_PREGUNTA_MS));
+            const h = { Authorization: `Bot ${env.DISCORD_TOKEN}`, 'X-Audit-Log-Reason': 'Liga Global: llave confirmada' };
+            try {
+              if (hilo) {
+                const r = await fetch(`https://discord.com/api/v10/channels/${i.channel_id}`, { method: 'DELETE', headers: h });
+                if (r.ok) return;
+              }
+              await fetch(`https://discord.com/api/v10/channels/${i.channel_id}/messages/${i.message.id}`, { method: 'DELETE', headers: h });
+              if (hilo) {
+                await fetch(`https://discord.com/api/v10/channels/${i.channel_id}`, { method: 'PATCH',
+                  headers: Object.assign({ 'content-type': 'application/json' }, h), body: JSON.stringify({ archived: true }) });
+              }
+            } catch (e) { /* si no se pudo, queda contestada como antes */ }
+          })());
+        }
         return new Response(JSON.stringify({ type: RESPONDE.ACTUALIZAR, data: lbContestado(i.message, linea) }),
           { headers: { 'content-type': 'application/json' } });
       }

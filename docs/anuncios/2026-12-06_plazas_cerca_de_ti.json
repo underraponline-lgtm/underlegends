@@ -1,0 +1,70 @@
+{
+ "_leeme": "Plazas cerca de ti (06/12/2026). Dlx: «anuncia en DRA y FFA que ahora la página web te dice las plazas que están cerca de tu ubicación y pasa el link de la página para que lo prueben». Componentes V2. Se publica con herramientas/anunciar.py --servidor DRA|FFA --here --publicar. Para corregirlo, --editar <id> (no vuelve a sonar).",
+ "flags": 32768,
+ "components": [
+  {
+   "type": 17,
+   "accent_color": 14947187,
+   "components": [
+    {
+     "type": 9,
+     "components": [
+      {
+       "type": 10,
+       "content": "# 📍 Plazas cerca de ti\n**La página ahora te dice qué plazas de freestyle hay cerca de tu ubicación.** Ligas, plazas y colectivos de 15 países, con sus próximas fechas. Pruébala y fíjate cuáles tienes al lado."
+      }
+     ],
+     "accessory": {
+      "type": 11,
+      "media": {
+       "url": "https://underlegends.pages.dev/ul.png"
+      }
+     }
+    },
+    {
+     "type": 14,
+     "divider": true,
+     "spacing": 1
+    },
+    {
+     "type": 10,
+     "content": "## 🗺️ Qué vas a ver\n- Las plazas a **150 km de ti**, con su logo, su ciudad y la distancia.\n- **Las fechas que vienen**: día, hora y lugar, sacados de lo que anuncia cada plaza.\n- **El mapa**: acércate, aléjate y muévelo para ver otras zonas y otros países.\n- **Cómo llegar**: te abre Google Maps, Apple Maps o Waze hasta la plaza.\n- El **archivo de cada plaza**: sus fechas pasadas y sus campeones."
+    },
+    {
+     "type": 14,
+     "divider": true,
+     "spacing": 1
+    },
+    {
+     "type": 10,
+     "content": "## 🙋 ¿Falta tu plaza?\nSi organizas una o compites en una que no aparece, agrégala desde la misma página con **¿Falta algo?**. Si ganas en una plaza y tienes tu Instagram en **Mis redes**, el título sale en tu perfil."
+    },
+    {
+     "type": 14,
+     "divider": true,
+     "spacing": 1
+    },
+    {
+     "type": 10,
+     "content": "> 📍 **283 plazas activas** · 🌎 **15 países** · 🔔 Con el **Pase Premium**, aviso al toque cuando una plaza cerca anuncia fecha\n-# La página calcula tu zona aproximada sola. Para afinarla, toca el botón de ubicación del mapa."
+    },
+    {
+     "type": 1,
+     "components": [
+      {
+       "type": 2,
+       "style": 5,
+       "label": "Ver las plazas cerca de mí",
+       "emoji": {"name": "📍"},
+       "url": "https://underlegends.pages.dev/freestyle-rap/plazas"
+      }
+     ]
+    },
+    {
+     "type": 10,
+     "content": "-# Liga Global de Freestyle en Español · Under Legends · v8.90"
+    }
+   ]
+  }
+ ]
+}

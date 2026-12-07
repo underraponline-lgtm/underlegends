@@ -14,8 +14,14 @@ al organizador LA IMAGEN QUE YA DIBUJA `/llave` (`kit.html_llave()`) con dos bot
     ✏️ Algo está mal    un formulario corto (qué está mal, hasta 300 letras, y la batalla si quiere) que llega a
                         ✅ Decidir y al Dashboard como un 📣 Reporte de ese evento (`que: 'organizador'`).
 
-DÓNDE: lo mismo que `finales.py`: contestando a la llave en su canal, con la mención afuera del recuadro (adentro no
-suena); sin permiso ahí, en el chat de staff del servidor (`finales.canales_staff()`), con el link a la llave.
+DÓNDE (Dlx, 06/12/2026: «que cree eso en el hilo del organizador… no en el canal de llaves»): en un HILO sobre el
+mensaje de la llave (`_hilo()`), con la mención afuera del recuadro (adentro no suena; y mencionarlo lo suma al hilo).
+Sin permiso para el hilo, en el chat de staff del servidor (`finales.canales_staff()`), con el link a la llave. Nunca
+suelto en el canal de llaves: eran un mensaje grande por evento, contestando a la llave. Hasta el 06/12 iba ahí.
+
+🧹 CONFIRMADA, SE BORRA (Dlx, 06/12/2026: «cuando alguien confirme, que el mensaje sea borrado porque spamea»): lo hace el
+Worker al tocar ✅ (el hilo entero, o el mensaje y el hilo archivado). Si la llave cambia después, `_editar()` no
+encuentra el mensaje y pregunta de nuevo en el mismo hilo.
 
 ⚠️ NO FRENA LOS PUNTOS: la llave paga como siempre y la corrección entra como cualquier reporte. Retener hasta que
 confirmen castigaría a los servidores donde el organizador no contesta.
@@ -286,6 +292,34 @@ def _postear(s, canal, m):
     return r.status_code, ''
 
 
+def nombre_hilo(L):
+    """El nombre del hilo de la pregunta (Discord: hasta 100)."""
+    return ('👀 ¿Lo leí bien? · %s' % nombre_de(L))[:100]
+
+
+def _hilo(s, canal, msg, nom):
+    """`(id del hilo o '', código)`: el hilo sobre el mensaje de la llave, nuevo o el que ya tenía (Discord lo numera
+    igual que el mensaje). `''` si no hay permiso para crearlo; `(None, None)` si hay que probar en otra corrida."""
+    try:
+        r = s.post('%s/channels/%s/messages/%s/threads' % (API, canal, msg),
+                   data=json.dumps({'name': nom[:100], 'auto_archive_duration': 1440}), timeout=20)
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ ¿lo leí bien?: %s' % str(e)[:60])
+        return None, None
+    if r.status_code in (200, 201):
+        return str(r.json().get('id') or msg), r.status_code
+    try:
+        code = (r.json() or {}).get('code')
+    except ValueError:
+        code = None
+    if code == 160004:                                    # la llave ya tiene su hilo: se pregunta en ése
+        return str(msg), 200
+    if r.status_code == 429 or r.status_code >= 500:
+        return None, None
+    print('   ⚠️ ¿lo leí bien?: no pude abrir el hilo (%s %s)' % (r.status_code, r.text[:80]))
+    return '', r.status_code
+
+
 def _preguntar(s, k, L, hoy):
     """Manda la pregunta de la llave `k`. Lo que se anota en el estado, o `None` si hay que probar en otra corrida."""
     import finales as FIN
@@ -300,9 +334,14 @@ def _preguntar(s, k, L, hoy):
     url = _imagen(k, L)
     color = _color(L.get('sv'))
     m = mensaje(k, L, autor, url, 1, color)
-    m['message_reference'] = {'message_id': msg, 'channel_id': canal, 'fail_if_not_exists': False}
-    cod, mid = _postear(s, canal, m)
-    donde, canal_p = 'llave', canal
+    # 🧵 EN SU HILO, NO EN EL CANAL DE LLAVES (Dlx, 06/12/2026: «que cree eso en el hilo del organizador y le envíe eso
+    # ahí, no en el canal de llaves»): un hilo sobre el mensaje de la llave, y la pregunta adentro. La mención de arriba
+    # suma al organizador al hilo, así que le suena igual. Sin permiso para el hilo, el chat de staff: nunca el canal
+    hilo, cod_h = _hilo(s, canal, msg, nombre_hilo(L))
+    if cod_h is None:
+        return None
+    cod, mid = (_postear(s, hilo, m) if hilo else (403, ''))
+    donde, canal_p = 'hilo', hilo
     if cod is None:
         return None
     if cod == 403:
@@ -342,7 +381,19 @@ def _editar(s, k, L, f):
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ ¿lo leí bien?: %s' % str(e)[:60])
         return False
-    if r.status_code != 200:
+    if r.status_code == 404 and f.get('donde') == 'hilo':
+        # 🧹 la confirmaron y se borró (el Worker, al tocar ✅): la llave cambió después, así que se pregunta otra vez en
+        # su hilo (o en uno nuevo, si se fue entero). Sin mencionar: es la misma llave
+        links = [p for p in map(partes_link, L.get('links') or []) if p]
+        hilo, cod_h = _hilo(s, links[-1][1], links[-1][2], nombre_hilo(L)) if links else ('', 403)
+        if cod_h is None:
+            return False
+        cod, mid = _postear(s, hilo, m) if hilo else (403, '')
+        if not mid:
+            f['huella'] = huella(L)      # sin dónde preguntar: no se vuelve a probar cada corrida
+            return False
+        f.update(canal=hilo, msg=mid)
+    elif r.status_code != 200:
         print('   ⚠️ #%s: no pude editar la pregunta (%s)' % (k, r.status_code))
         if r.status_code in (403, 404):
             f['huella'] = huella(L)      # el mensaje ya no está: no se vuelve a probar cada corrida
@@ -454,6 +505,18 @@ def self_check():
     if st['components'][0]['type'] != 17 or 'ver la llave](https://discord.com/channels/1/2/3)' not in json.dumps(st, ensure_ascii=False) \
             or 'lb:ok:740:0:1' not in json.dumps(st):
         malos.append('al chat de staff y sin organizador conocido: con el link y sin mención')
+    # 🧵 el hilo sobre la llave: nuevo, el que ya tenía (160004) o ninguno (sin permiso: al staff, nunca al canal)
+    class _R:
+        def __init__(self, c, d): self.status_code, self.d, self.text = c, d, ''
+        def json(self): return self.d
+    class _S:
+        def __init__(self, r): self.r, self.cuerpo = r, None
+        def post(self, url, data=None, timeout=0): self.cuerpo = json.loads(data); return self.r
+    sn = _S(_R(201, {'id': '77'}))
+    if _hilo(sn, '2', '3', nombre_hilo(dict(L, nombre='X' * 200))) != ('77', 201) or len(sn.cuerpo['name']) > 100             or not sn.cuerpo['name'].startswith('👀 ¿Lo leí bien? · '):
+        malos.append('el hilo nuevo: su id y un nombre de hasta 100')
+    if _hilo(_S(_R(400, {'code': 160004})), '2', '3', 'x') != ('3', 200) or _hilo(_S(_R(403, {'code': 50013})), '2', '3', 'x')[0] != ''             or _hilo(_S(_R(429, {})), '2', '3', 'x') != (None, None):
+        malos.append('el hilo: el que ya tenía la llave, sin permiso nada, y un 429 se prueba después')
     # los cambios de la llave: otra imagen, se edita; la misma, no
     est = {'740': {'msg': '9', 'huella': huella(L), 'dia_pregunta': '2026-12-01', 'v': 1, 'autor': '5'}}
     if para_editar(ll, est, hoy) or para_editar(dict(ll, **{'740': dict(L, rondas=L['rondas'][:1])}), est, hoy) != ['740'] \
