@@ -285,6 +285,8 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
   const [soloFecha, setSoloFecha] = useState(false);
   const fechaDe = (g) => (fechas || {})[g.cc + '|' + g.ciudad] || '';
   const pronto = (f) => !!f && f <= masDias(hoy, PRONTO);
+  // el día de la etiqueta: corto, para que entren más sin encimarse («12 DIC», no «SÁB 12 DIC»)
+  const diaTx = (f) => { if (f === hoy) return 'HOY'; if (f === masDias(hoy, 1)) return 'MAÑANA'; const d = new Date(f + 'T00:00:00Z'); return d.getUTCDate() + ' ' + corto(MESES[d.getUTCMonth()]).toUpperCase(); };
   const ref = useRef(null);
   const [px, setPx] = useState(0.5);             // píxeles de pantalla por unidad del cuadro: los puntos miden lo mismo siempre
   const [alto, setAlto] = useState(0);            // el alto del mapa en pantalla: la vista de entrada se centra con él
@@ -396,6 +398,49 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
     }
     return out;
   }, [grupos, cc, px, z.s, caja, cerca]); // eslint-disable-line react-hooks/exhaustive-deps
+  // 🫧 LOS PUNTOS QUE SE PISAN SE JUNTAN (07/12/2026, Dlx: «mira el mapa… podemos hacerlo aún mejor»). Con todo el mapa a la
+  // vista, Colombia, Chile o España eran una pila de círculos encimados donde no se podía tocar ninguno. A la escala de ahora,
+  // los que quedan a menos de `JUNTAR` px de pantalla van en un solo círculo con la suma; tocarlo acerca el mapa hasta
+  // separarlos. Al máximo de zoom ya no se junta nada (si siguen encimados, es la misma ciudad dos veces)
+  const montones = useMemo(() => {
+    const k = px * z.s;
+    const vis = grupos.filter((g) => !soloFecha || pronto(fechaDe(g)))
+      .map((g) => { const [x, y] = punto(g.lat, g.lng); const f = fechaDe(g); return { g, x, y, n: g.vis + g.bloq, f: pronto(f) && g.vis ? f : '' }; })
+      .sort((a, b) => b.n - a.n);
+    const out = [];
+    const juntar = z.s >= ZOOM_MAX * 0.98 ? 0 : JUNTAR;
+    for (const p of vis) {
+      const m = juntar ? out.find((o) => Math.hypot((o.x - p.x) * k, (o.y - p.y) * k) < juntar) : null;
+      if (m) { m.gs.push(p); m.n += p.n; if (p.f && (!m.f || p.f < m.f)) m.f = p.f; }
+      else out.push({ x: p.x, y: p.y, n: p.n, f: p.f, gs: [p] });
+    }
+    // 🏷️ el día arriba de cada punto con fecha (o abajo, si arriba choca), sin encimarse: primero las fechas más cercanas;
+    // la que choca de los dos lados no va, y su punto sigue en magenta
+    const cajas = out.map((o) => [o.x * k - 13, o.y * k - 13, o.x * k + 13, o.y * k + 13]);
+    // y tu marca («TÚ» y su punto), que va debajo a la izquierda de donde estás
+    if (foco) { const [tx0, ty0] = punto(foco.lat, foco.lng); cajas.push([tx0 * k - 42, ty0 * k - 10, tx0 * k + 10, ty0 * k + 38]); }
+    for (const o of out.filter((x) => x.f).sort((a, b) => (a.f < b.f ? -1 : a.f > b.f ? 1 : 0))) {
+      const tx = diaTx(o.f), w = tx.length * 6.6 + 10, cx = o.x * k, d = o.gs.length > 1 ? 34 : 28;
+      const mia = [o.x * k - 13, o.y * k - 13, o.x * k + 13, o.y * k + 13];
+      const libre = (c) => !cajas.some((b) => !(b[0] === mia[0] && b[1] === mia[1]) && c[0] < b[2] && c[2] > b[0] && c[1] < b[3] && c[3] > b[1]);
+      const cy = o.y * k, h = d - 6;
+      // arriba, abajo, a la derecha o a la izquierda: el primero que esté libre
+      const lugares = [[0, -d, [cx - w / 2, cy - d - 9, cx + w / 2, cy - d + 9]], [0, d, [cx - w / 2, cy + d - 9, cx + w / 2, cy + d + 9]],
+        [h + w / 2, 0, [cx + h, cy - 9, cx + h + w, cy + 9]], [-h - w / 2, 0, [cx - h - w, cy - 9, cx - h, cy + 9]]];
+      const l = lugares.find((x) => libre(x[2]));
+      if (l) { o.et = tx; o.etX = l[0]; o.etY = l[1]; cajas.push(l[2]); }
+    }
+    return out;
+  }, [grupos, soloFecha, fechas, hoy, px, z.s, foco]); // eslint-disable-line react-hooks/exhaustive-deps
+  const juntos = useMemo(() => new Set(montones.filter((m) => m.gs.length > 1).flatMap((m) => m.gs.map((p) => p.g.cc + '|' + p.g.ciudad))), [montones]);
+  // tocar un montón: el mapa se acerca hasta que entran todos sus puntos, separados
+  const abrirMonton = (m) => {
+    const xs = m.gs.map((p) => p.x), ys = m.gs.map((p) => p.y);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const [cx, cy] = centro();
+    const s = Math.min(ZOOM_MAX, Math.max(z.s * 2.2, Math.min((cx * 1.3) / Math.max(x1 - x0, 1e-3), (cy * 1.3) / Math.max(y1 - y0, 1e-3))));
+    setZ(encuadrar({ s, tx: cx - ((x0 + x1) / 2) * s, ty: cy - ((y0 + y1) / 2) * s }));
+  };
   const pais = (p, i, dentro) => (
     <path key={i} d={p.d} className={'plc-p' + (p.cc && p.cc === cc ? ' on' : p.cc && conPlazas.has(p.cc) ? ' hay' : '') + (dentro ? ' es' : '')} vectorEffect="non-scaling-stroke" />
   );
@@ -420,9 +465,26 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
               <text x={-27 * u} y={32 * u} style={{ fontSize: 11 * u + 'px' }}>TÚ</text>
             </g>
           ) : null}
-          {grupos.filter((g) => !soloFecha || pronto(fechaDe(g))).map((g) => {
-            const [x, y] = punto(g.lat, g.lng);
-            const f = fechaDe(g), conF = pronto(f);
+          {montones.map((m) => {
+            if (m.gs.length > 1) {
+              const r = (m.n >= 100 ? 20 : m.n >= 10 ? 18 : 16) * u;
+              const abrir = () => abrirMonton(m);
+              return (
+                <g key={'m' + m.gs[0].g.cc + m.gs[0].g.ciudad} className={'plc-pin monton' + (m.f ? ' fecha' : '')} transform={'translate(' + m.x + ' ' + m.y + ')'}
+                  role="button" tabIndex={0} aria-label={plural(m.gs.length, 'ciudad', 'ciudades') + ' juntas, ' + plural(m.n, 'plaza', 'plazas') + ': acercar'}
+                  onClick={abrir} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } }}>
+                  <circle r={r + 5 * u} className="plc-pin-toque" />
+                  <circle r={r + 4 * u} className="plc-pin-anillo" style={{ strokeWidth: 2.5 * u + 'px' }} />
+                  <circle r={r} className="plc-pin-c" />
+                  <text className="plc-pin-n" dy={4.6 * u} style={{ fontSize: 13 * u + 'px' }}>{m.n}</text>
+                  {m.et ? <g className="plc-pin-dia" transform={'translate(' + m.etX * u + ' ' + m.etY * u + ')'}><rect x={-(m.et.length * 6.6 + 10) * u / 2} y={-8 * u} width={(m.et.length * 6.6 + 10) * u} height={16 * u} />
+                    <text dy={4 * u} style={{ fontSize: 10.5 * u + 'px' }}>{m.et}</text></g> : null}
+                </g>
+              );
+            }
+            const g = m.gs[0].g;
+            const [x, y] = [m.x, m.y];
+            const conF = !!m.f;
             const n = g.vis + g.bloq;
             const solo = g.vis === 0;
             const sel = ciudad === g.cc + '|' + g.ciudad;
@@ -439,13 +501,13 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
                   : <text className="plc-pin-n" dy={4.2 * u} style={{ fontSize: 12 * u + 'px' }}>{n}</text>}
                 {g.bloq && !solo ? <g transform={'translate(' + r * 0.78 + ' ' + -r * 0.78 + ')'}><circle r={6.5 * u} className="plc-pin-b" />
                   <g transform={'scale(' + (0.36 * u) + ') translate(-12 -14)'} className="plc-pin-cand"><rect x="5" y="10.5" width="14" height="10" /><path d="M8 10.5V7a4 4 0 018 0v3.5" /></g></g> : null}
-                {conF && !solo ? (() => {
-                  const tx = f === hoy ? 'HOY' : f === masDias(hoy, 1) ? 'MAÑANA' : fechaCorta(f, hoy).toUpperCase();
-                  const w = (tx.length * 6.6 + 10) * u;
-                  return <g className="plc-pin-dia" transform={'translate(0 ' + -(r + 13 * u) + ')'}><rect x={-w / 2} y={-8 * u} width={w} height={16 * u} />
-                    <text dy={4 * u} style={{ fontSize: 10.5 * u + 'px' }}>{tx}</text></g>;
+                {m.f === hoy && !solo ? <circle r={r} className="plc-pin-hoy" style={{ strokeWidth: 2.5 * u + 'px' }} /> : null}
+                {m.et && !solo ? (() => {
+                  const w = (m.et.length * 6.6 + 10) * u;
+                  return <g className="plc-pin-dia" transform={'translate(' + m.etX * u + ' ' + m.etY * u + ')'}><rect x={-w / 2} y={-8 * u} width={w} height={16 * u} />
+                    <text dy={4 * u} style={{ fontSize: 10.5 * u + 'px' }}>{m.et}</text></g>;
                 })() : null}
-                {lados[g.cc + '|' + g.ciudad] ? <text className="plc-pin-t" x={(lados[g.cc + '|' + g.ciudad] === 'der' ? 1 : -1) * (r + 6 * u)} dy={4 * u}
+                {lados[g.cc + '|' + g.ciudad] && !juntos.has(g.cc + '|' + g.ciudad) ? <text className="plc-pin-t" x={(lados[g.cc + '|' + g.ciudad] === 'der' ? 1 : -1) * (r + 6 * u)} dy={4 * u}
                   textAnchor={lados[g.cc + '|' + g.ciudad] === 'der' ? 'start' : 'end'} style={{ fontSize: 12.5 * u + 'px', strokeWidth: 3.5 * u + 'px' }}>{g.ciudad}</text> : null}
               </g>
             );
@@ -483,7 +545,10 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
         const fuera = sx < 0 || sx > b.width || sy < 0 || sy > b.height;
         // 📱 en el celular, una hoja que sube desde abajo de la PANTALLA (no del mapa, que es chico: ahí apenas entraba una
         // plaza y no se veía nada), arriba de la barra de abajo y de lo que flote
-        const st = angosto ? { position: 'fixed', left: 8, right: 8, bottom: 'calc(env(safe-area-inset-bottom, 0px) + 84px)', maxHeight: '66vh', zIndex: 40 }
+        // (sólo en el TELÉFONO: en la compu el mapa también puede ser angosto, y ahí el globo se queda adentro del mapa)
+        const telefono = typeof window !== 'undefined' && window.innerWidth < 700;
+        const st = angosto && telefono ? { position: 'fixed', left: 8, right: 8, bottom: 'calc(env(safe-area-inset-bottom, 0px) + 84px)', maxHeight: '66vh', zIndex: 40 }
+          : angosto ? { left: 8, right: 8, bottom: 8, maxHeight: b.height - 16 }
           : fuera ? { left: Math.max(8, (b.width - ancho) / 2), width: ancho, top: 8, maxHeight: b.height - 16 }
           : { left: Math.max(8, Math.min(b.width - ancho - 8, sx - ancho / 2)), width: ancho,
             // arriba del pin si está en la mitad de abajo; si no, abajo. Con el alto que queda hasta el borde (adentro se desliza)
@@ -491,7 +556,7 @@ function Mapa({ grupos, cc, ciudad, foco, radio, onPin, onTodo, gps, onUbicar, p
               : { top: Math.max(8, Math.min(b.height - 60, sy + 22)), maxHeight: Math.max(160, b.height - sy - 30) }) };
         return <div className={'plc-globo-w' + (angosto ? ' abajo' : '')} style={st} onPointerDown={(e) => e.stopPropagation()}>{globoDe(g)}</div>;
       })()}
-      <div className="plc-mapa-ley" aria-hidden="true"><span><i className="fe" />Con fecha</span><span><i className="ab" />{soloFecha ? 'Abiertas' : 'Sin fecha anunciada'}</span>{grupos.some((g) => g.bloq) ? <span><i className="ta" />Tapadas</span> : null}
+      <div className="plc-mapa-ley" aria-hidden="true"><span><i className="fe" />Con fecha</span><span><i className="ab" />{soloFecha ? 'Abiertas' : 'Sin fecha anunciada'}</span>{montones.some((m) => m.gs.length > 1) ? <span><i className="plc-ley-mon" />Varias ciudades</span> : null}{grupos.some((g) => g.bloq) ? <span><i className="ta" />Tapadas</span> : null}
         {foco ? <span><i className="ra" />{radio} km</span> : null}</div>
     </div>
   );
@@ -673,9 +738,11 @@ const ArchivoCtx = createContext(null);
 // a hacerse, nivel de actividad, nivel de calidad, etc.»). Los dos salen de datos que ya están, y cada uno dice de dónde:
 //   · ACTIVIDAD: si tiene fecha que viene (o una fija semanal), cuándo publicó por última vez, cuántas fechas pasadas le
 //     conocemos (el archivo) y si está entre las del mes. Muy activa / Activa / Tranquila.
-//   · NIVEL: su alcance en Instagram (seguidores), que es lo que mide cuánta gente va y qué tan conocida es la plaza:
-//     De barrio / Conocida / Grande. ⚠️ No es una nota de lo que se rapea ahí: eso no lo sabemos, y no se inventa
-const NIVEL_T = ['', 'De barrio', 'Conocida', 'Grande'];
+//   · CALIDAD (era «Nivel» hasta el 07/12/2026, Dlx: «no lo llames nivel, quizás calidad»): qué tan sólida es la plaza
+//     COMO EVENTO, con cuatro señales y no sólo los seguidores: su alcance en Instagram, cuántas fechas le conocemos (que
+//     se sostiene en el tiempo), si publica a sus campeones y si es socia de la Liga o una de las del mes.
+//     En crecimiento / Sólida / Top. ⚠️ No es una nota de lo que se rapea ahí: eso no lo sabemos, y no se inventa
+const CAL_T = ['', 'En crecimiento', 'Sólida', 'Top'];
 const ACT_T = ['', 'Tranquila', 'Activa', 'Muy activa'];
 function actividad(p, A, prox, hoy) {
   if (!p) return { n: 0, t: '', por: '' };
@@ -690,10 +757,22 @@ function actividad(p, A, prox, hoy) {
   const k = pts >= 2.5 ? 3 : pts >= 1.25 ? 2 : 1;
   return { n: k, t: ACT_T[k], por: por.slice(0, 2).join(' · ') };
 }
-function alcance(p) {
-  const s = (p && p.seguidores) || 0;
-  const k = s >= 20000 ? 3 : s >= 5000 ? 2 : 1;
-  return { n: k, t: NIVEL_T[k], por: s ? seguidores(s) + ' seguidores' : '' };
+function calidad(p, A) {
+  if (!p) return { n: 0, t: '', por: '' };
+  const s = p.seguidores || 0;
+  // ⚖️ calibrado sobre las 463 del 07/12/2026 (la mediana tiene ~940 seguidores): 214 En crecimiento, 205 Sólida, 44 Top
+  let pts = s >= 10000 ? 2 : s >= 5000 ? 1.5 : s >= 2000 ? 1 : s >= 800 ? 0.5 : 0;
+  const por = [];
+  if (s) por.push(seguidores(s) + ' seguidores');
+  const n = (A && A.archivo_n && A.archivo_n[p.ig]) || 0;
+  if (n >= 6) { pts += 1; por.push(n + ' fechas hechas'); } else if (n >= 2) { pts += 0.5; por.push(n + ' fechas hechas'); }
+  const camp = ((A && A.archivo && A.archivo[p.ig]) || []).filter((x) => x.q === 'campeon').length;
+  if (camp) { pts += 0.5; por.push('publica a sus campeones'); }
+  if (p.socia) { pts += 0.5; por.push('socia de la Liga'); }
+  if (A && A.del_mes && A.del_mes[p.ig]) pts += 0.5;
+  if (p.fija) { pts += 0.25; por.push('va todas las semanas'); }
+  const k = pts >= 2 ? 3 : pts >= 0.5 ? 2 : 1;
+  return { n: k, t: CAL_T[k], por: por.slice(0, 3).join(' · ') };
 }
 /** Tres rayitas llenas o vacías, con su nombre: el mismo dibujo para los dos medidores */
 function Medidor({ et, m, cls = '' }) {
@@ -732,6 +811,8 @@ function Historial({ p, hoy }) {
  * hacerse, nivel de actividad, nivel de calidad»). Las plazas de esa ciudad, cada una con su próxima fecha (o la fija), sus
  * dos medidores y lo que se hace con ella: ver su ficha, cómo llegar y su Instagram. Hasta `GLOBO_MAX`; el resto, al cartel */
 const GLOBO_MAX = 4;
+//: a cuántos píxeles de pantalla dos puntos del mapa se juntan en uno
+const JUNTAR = 26;
 //: cuántos días adelante cuenta una fecha para destacar su ciudad en el mapa
 const PRONTO = 14;
 function Globo({ g, plazas, bloq, prox, evDe, hoy, onFicha, onCerrar }) {
@@ -761,7 +842,7 @@ function Globo({ g, plazas, bloq, prox, evDe, hoy, onFicha, onCerrar }) {
               {f ? <><Ico n="reloj" t={14} />{f === hoy ? 'Hoy' : f === masDias(hoy, 1) ? 'Mañana' : fechaCorta(f, hoy)}{hora ? ' · ' + hora : ''}{lugar ? ' · ' + lugar : ''}</>
                 : p.fija ? fijaTx(p.fija) : 'Sin fecha anunciada'}
             </p>
-            <div className="plc-meds chico"><Medidor et="Actividad" m={actividad(p, A, f, hoy)} /><Medidor et="Nivel" m={alcance(p)} /></div>
+            <div className="plc-meds chico"><Medidor et="Actividad" m={actividad(p, A, f, hoy)} /><Medidor et="Calidad" m={calidad(p, A)} /></div>
             <div className="plc-globo-b">
               <button type="button" className="btn blanco chico" onClick={() => onFicha(p)}>Ver la plaza</button>
               {ev && ev.link ? <a className="btn borde chico" href={ev.link} target="_blank" rel="noopener noreferrer">El afiche</a> : null}
@@ -792,7 +873,7 @@ function Ficha({ p, prox, ev, hoy }) {
           <p className="plc-ficha-donde"><Bandera cc={p.cc} cls="plc-flag" />{p.ciudad}, {nomPais(p.cc)}</p>
         </div>
       </div>
-      <div className="plc-meds"><Medidor et="Actividad" m={actividad(p, A, prox, hoy)} /><Medidor et="Nivel" m={alcance(p)} /></div>
+      <div className="plc-meds"><Medidor et="Actividad" m={actividad(p, A, prox, hoy)} /><Medidor et="Calidad" m={calidad(p, A)} /></div>
       <dl>
         {cuando ? <><dt>Próxima</dt><dd className={prox === hoy ? 'hoy' : ''}>{cuando}{hora ? ' · ' + hora : ''}</dd></> : null}
         {p.fija && !p.conFechas ? <><dt>Siempre</dt><dd>{fijaTx(p.fija)}</dd></> : null}
@@ -1051,10 +1132,16 @@ export function Plazas({ liga, dc }) {
     const g = {};
     for (const p of todas) {
       const k = p.cc + '|' + p.ciudad;
-      const x = g[k] || (g[k] = { cc: p.cc, ciudad: p.ciudad, lat: p.lat, lng: p.lng, vis: 0, bloq: 0, km: p.km });
+      const x = g[k] || (g[k] = { cc: p.cc, ciudad: p.ciudad, lat: p.lat, lng: p.lng, vis: 0, bloq: 0, km: p.km, las: [], lngs: [] });
       if (p.bloqueada) x.bloq += 1; else x.vis += 1;
       if (typeof p.km === 'number' && !(x.km <= p.km)) x.km = p.km;
+      if (Number.isFinite(p.lat) && Number.isFinite(p.lng)) { x.las.push(p.lat); x.lngs.push(p.lng); }
     }
+    // 📍 EL PUNTO DE LA CIUDAD ES LA MEDIANA DE SUS PLAZAS (07/12/2026), no el de la primera: cada plaza trae el punto de su
+    // afiche, y alguna cae en otra ciudad (una de «Bogotá» y una de «Medellín» tenían el de Cali). Con la primera, la ciudad
+    // entera se iba a 300 km; la mediana no se mueve por una que está mal
+    const med = (v) => { const o = v.slice().sort((a, b) => a - b); const i = o.length >> 1; return o.length % 2 ? o[i] : (o[i - 1] + o[i]) / 2; };
+    for (const x of Object.values(g)) { if (x.las.length) { x.lat = med(x.las); x.lng = med(x.lngs); } delete x.las; delete x.lngs; }
     // los apagados abajo: un pin con candado no tapa a uno que se puede abrir
     return Object.values(g).sort((a, b) => (a.vis ? 1 : 0) - (b.vis ? 1 : 0) || b.lat - a.lat);
   }, [todas]);

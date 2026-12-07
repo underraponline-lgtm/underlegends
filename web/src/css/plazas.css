@@ -597,3 +597,13 @@
 .plc-mapa-filtro button + button{border-left:2px solid #030304}
 .plc-mapa-filtro button[aria-pressed="true"]{background:#030304;color:#F6F6F6}
 .plc-mapa-filtro button:focus-visible{outline:2px solid var(--verde);outline-offset:-4px}
+
+/* 🫧 el montón: varias ciudades encimadas en un punto, con un anillo afuera para que se lea como «hay más adentro»; y el
+   punto de HOY late (07/12/2026) */
+.plc-pin-anillo{fill:none;stroke:var(--verde);opacity:.55}
+.plc-pin.monton.fecha .plc-pin-anillo{stroke:#E41373}
+.plc-pin.monton:hover .plc-pin-anillo{opacity:.9}
+.plc-mapa-ley i.plc-ley-mon{background:transparent;box-shadow:inset 0 0 0 2px var(--verde)}
+.plc-pin-hoy{fill:none;stroke:#E41373;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:plc-hoy 1.8s cubic-bezier(.23,1,.32,1) infinite}
+@keyframes plc-hoy{from{transform:scale(1);opacity:.9}to{transform:scale(2.1);opacity:0}}
+@media (prefers-reduced-motion: reduce){.plc-pin-hoy{animation:none;opacity:0}}
