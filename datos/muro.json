@@ -1214,7 +1214,11 @@
 },
 "agustin51k": {
 "rg": "",
-"c": []
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
 },
 "deko": {
 "rg": "",
@@ -2981,31 +2985,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-23T16:47:17Z",
-"quien": [
-"Denik"
-],
-"carta": "temporada"
-},
-{
-"tipo": "rango",
-"t": "2026-10-23T23:35:37Z",
-"quien": [
-"Carlosss"
-],
-"rg": "S",
-"primero": true
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-23T23:35:37Z",
-"quien": [
-"Carlosss"
-],
-"carta": "competitivo"
-},
 {
 "tipo": "rango",
 "t": "2026-10-23T23:35:37Z",
@@ -6541,6 +6520,30 @@
 "dios"
 ],
 "pts": 258574
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-08T03:00:35Z",
+"quien": [
+"AGUSTÍN51K"
+],
+"carta": "pais"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-08T03:00:35Z",
+"quien": [
+"AGUSTÍN51K"
+],
+"carta": "servidor"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-08T03:00:35Z",
+"quien": [
+"AGUSTÍN51K"
+],
+"carta": "temporada"
 }
 ],
 "noche_antes": {
