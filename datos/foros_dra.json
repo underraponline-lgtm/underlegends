@@ -143,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "c8f27b65a12044ec",
+ "info_h": "ec6444826b1abc5d",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -419,13 +419,13 @@
    "titulo": "[DDF] Dimensión del Freestyle"
   },
   "DDS": {
-   "firma": "174d2d02aba1f8df",
+   "firma": "f92c21478a0812a5",
    "hilo": "1576365349841010940",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/dds-944b4b678f.png",
    "img_h": "944b4b678f",
    "mas": [],
    "msg": "1576365349841010940",
-   "t": "2026-12-07T17:11:46Z",
+   "t": "2026-12-08T21:36:27Z",
    "tags": [
     "1501024637276917831"
    ],
@@ -552,13 +552,13 @@
    "titulo": "[SNK] Snake Rap"
   },
   "UFLUC": {
-   "firma": "88ac2446d2d1b696",
+   "firma": "d05f71b6f0171626",
    "hilo": "1576365712090472458",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ufluc-73cb968477.png",
    "img_h": "73cb968477",
    "mas": [],
    "msg": "1576365712090472458",
-   "t": "2026-12-06T16:38:03Z",
+   "t": "2026-12-08T21:36:30Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -605,5 +605,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-08T20:10:29Z"
+ "t": "2026-12-08T21:36:31Z"
 }

@@ -1720,9 +1720,9 @@
  "pag": {
   "cambios": "67d07d94c5172ca1",
   "competencias": "dec3cc390dc25a39",
-  "crews": "fa3986f26d198744",
+  "crews": "766d14de3d70ebd7",
   "cuenta": "1891feb30c93ebb5",
-  "eventos": "1c891cb729bf2f00",
+  "eventos": "88199a99df140e7d",
   "guia": "b6d98b7c91aa1622",
   "inicio": "8e6fc2abdff056e7",
   "inventario": "8c764a950ae1f8ad",
@@ -1731,11 +1731,11 @@
   "pase": "ef0f89f8e517280b",
   "publicaciones": "b9dfd95d345f24ce",
   "ranking": "d97be977aa13d3a2",
-  "salon": "cf11ac8323bfe62f",
+  "salon": "e1bfdba9ef47cb8c",
   "socio": "505882504df70b87",
   "socios": "bda0a195eb85958b",
   "tarjetas": "02c8e71220cae44e",
-  "tienda": "8df2267e253a21d8"
+  "tienda": "69ab0ce9f504f61d"
  },
  "pais": {
   "ar": "0a62966aada6c7f3",
@@ -1918,7 +1918,7 @@
  },
  "perfil-img": {
   "abrahamh": [
-   "dcd6d7ec66",
+   "8023975a75",
    "2026-12-08"
   ],
   "abyssus": [
@@ -3034,7 +3034,7 @@
    "2026-12-08"
   ],
   "soulb": [
-   "bb0b68dff8",
+   "2f19cc091a",
    "2026-12-08"
   ],
   "surxf": [
@@ -3054,7 +3054,7 @@
    "2026-12-08"
   ],
   "telmex": [
-   "693f2f696a",
+   "e6f613ecfd",
    "2026-12-08"
   ],
   "tenor": [
@@ -3122,7 +3122,7 @@
    "2026-12-03"
   ],
   "vilca": [
-   "19e3c15535",
+   "a7ea50e206",
    "2026-12-08"
   ],
   "vixoverso": [
@@ -4438,7 +4438,7 @@
    "2026-12-07"
   ],
   "vilca": [
-   "d706155b58",
+   "edc5715e6d",
    "2026-12-08"
   ],
   "vixoverso": [

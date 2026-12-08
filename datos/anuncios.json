@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-08T20:55:48+00:00",
+ "cuando": "2026-12-08T21:26:38+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -6286,6 +6286,35 @@
    "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
+   "nombre": "RANKED",
+   "servidor": "FDS",
+   "canal": "🎉╏eventos",
+   "msg_id": "1579969536113901641",
+   "cuando": "2026-12-08T21:14:51",
+   "canal_id": "1536569364659044402",
+   "guild_id": "1489848581203689535",
+   "organizador": "@Cu?",
+   "orgs": [
+    {
+     "n": "Cu?",
+     "id": "1452005860493492335"
+    }
+   ],
+   "autor_h": "d637fa8d09166f5f",
+   "cupos_texto": "0/8-16",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "",
+   "fecha": "",
+   "premios": "",
+   "staff": {},
+   "autor": "Artezzy",
+   "staff_cuentas": {},
+   "categoria_id": "1489848582189224103"
+  },
+  {
    "nombre": "GG SANGRERAP",
    "servidor": "FDS",
    "canal": "🎉╏eventos",
@@ -6791,35 +6820,6 @@
    "canal": "🎉╏eventos",
    "msg_id": "1563007604219715615",
    "cuando": "2026-10-23T01:54:12",
-   "canal_id": "1536569364659044402",
-   "guild_id": "1489848581203689535",
-   "organizador": "@Cu?",
-   "orgs": [
-    {
-     "n": "Cu?",
-     "id": "1452005860493492335"
-    }
-   ],
-   "autor_h": "d637fa8d09166f5f",
-   "cupos_texto": "0/8-16",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "",
-   "fecha": "",
-   "premios": "",
-   "staff": {},
-   "autor": "Artezzy",
-   "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
-  },
-  {
-   "nombre": "GG SANGRERAP",
-   "servidor": "FDS",
-   "canal": "🎉╏eventos",
-   "msg_id": "1562668298313924619",
-   "cuando": "2026-10-22T03:25:55",
    "canal_id": "1536569364659044402",
    "guild_id": "1489848581203689535",
    "organizador": "@Cu?",
@@ -8913,6 +8913,30 @@
    "categoria_id": "1558603971046940712"
   },
   {
+   "nombre": "REGIONAL ANDES • CHEPICA",
+   "servidor": "UFLUC",
+   "canal": "「🎃」ᴇᴠᴇɴᴛᴏꜱ",
+   "msg_id": "1579970012666536049",
+   "cuando": "2026-12-08T21:16:45",
+   "canal_id": "1540168801407078450",
+   "guild_id": "1538596086644736041",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "098b1ad2c38fd8b4",
+   "cupos_texto": "8",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "en 30 mim",
+   "fecha": "hoy",
+   "premios": "",
+   "staff": {},
+   "autor": "wisemindcuervo",
+   "staff_cuentas": {},
+   "categoria_id": "1540168156914655325"
+  },
+  {
    "nombre": "Competencia Rango B",
    "servidor": "UFLUC",
    "canal": "「🎃」ᴇᴠᴇɴᴛᴏꜱ",
@@ -9465,30 +9489,6 @@
    "categoria_id": "1540168156914655325"
   },
   {
-   "nombre": "Chess Battels",
-   "servidor": "UFLUC",
-   "canal": "「🎃」ᴇᴠᴇɴᴛᴏꜱ",
-   "msg_id": "1543741903173066946",
-   "cuando": "2026-08-30T21:59:11",
-   "canal_id": "1540168801407078450",
-   "guild_id": "1538596086644736041",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "317bd50868cfdc21",
-   "cupos_texto": "• Las Inscripciones se habilitarán 10 Minutos Antes de la Compe",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "4 pm (hora mex)",
-   "fecha": "ahoraa",
-   "premios": "",
-   "staff": {},
-   "autor": "MC Glock",
-   "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
-  },
-  {
    "nombre": "ALL STAR I",
    "servidor": "SGR",
    "canal": "【🗓️】Eventos",
@@ -9867,6 +9867,78 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "Dios 🇲🇽",
+   "quien": "dan666._",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1579971208424857782",
+   "cuando": "2026-12-08T21:21:30"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "MCO 🇦🇷",
+   "quien": "mcorap",
+   "discord_id": "1048744067313451050",
+   "msg_id": "1579971104855040195",
+   "cuando": "2026-12-08T21:21:05"
+  },
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "Leiter 🇧🇴",
+   "quien": "leitermc",
+   "discord_id": "943968207960694865",
+   "msg_id": "1579970269177708577",
+   "cuando": "2026-12-08T21:17:46"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "Zaamei 🇦🇷",
+   "quien": "zaamei777",
+   "discord_id": "1565760947799326802",
+   "msg_id": "1579969734869520516",
+   "cuando": "2026-12-08T21:15:39"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "ZackChess 🇵🇪",
+   "quien": "zack_159654",
+   "discord_id": "837752358812254218",
+   "msg_id": "1579969709770809486",
+   "cuando": "2026-12-08T21:15:33"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "Artezzy 🇵🇪",
+   "quien": "h6itam29",
+   "discord_id": "1435531540472795240",
+   "msg_id": "1579969683359273063",
+   "cuando": "2026-12-08T21:15:26"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "Krish 🇪🇸",
+   "quien": "krishsss11111",
+   "discord_id": "1513620494199558295",
+   "msg_id": "1579969641219100724",
+   "cuando": "2026-12-08T21:15:16"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Leyenda.X5 🇦🇷",
+   "quien": "microcrack",
+   "discord_id": "1358539185778327612",
+   "msg_id": "1579966721119359136",
+   "cuando": "2026-12-08T21:03:40"
+  },
   {
    "servidor": "FVS",
    "canal": "「📜」Inscripciones",
@@ -45794,78 +45866,6 @@
    "discord_id": "1493416945037611140",
    "msg_id": "1566633860001697895",
    "cuando": "2026-11-02T02:03:38"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Sultán 🇧🇴",
-   "quien": "svlt4n.",
-   "discord_id": "1560477107598008355",
-   "msg_id": "1566633361995337818",
-   "cuando": "2026-11-02T02:01:40"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Jeixder 🇦🇷",
-   "quien": "jeixder",
-   "discord_id": "1236088830604476526",
-   "msg_id": "1566629838008225907",
-   "cuando": "2026-11-02T01:47:39"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Akuseru🇦🇷",
-   "quien": "akuseru_dionisio",
-   "discord_id": "1564834243039731832",
-   "msg_id": "1566626430173847695",
-   "cuando": "2026-11-02T01:34:07"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "MCO 🇦🇷",
-   "quien": "mcorap",
-   "discord_id": "1048744067313451050",
-   "msg_id": "1566625865356546261",
-   "cuando": "2026-11-02T01:31:52"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Yor 🇪🇸",
-   "quien": "yor1312",
-   "discord_id": "855875724774735922",
-   "msg_id": "1566624887802433547",
-   "cuando": "2026-11-02T01:27:59"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Lvel 🇻🇪",
-   "quien": "soycoma__42587",
-   "discord_id": "1241407042195816459",
-   "msg_id": "1566624014435225672",
-   "cuando": "2026-11-02T01:24:31"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Relámpago 🇵🇪",
-   "quien": "elmichi0650",
-   "discord_id": "1196253986081210448",
-   "msg_id": "1566623304981291080",
-   "cuando": "2026-11-02T01:21:42"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Paria🇦🇷",
-   "quien": "elconocimientoeslibertad",
-   "discord_id": "1286348537499488299",
-   "msg_id": "1566623084687925380",
-   "cuando": "2026-11-02T01:20:49"
   }
  ]
 }

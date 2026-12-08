@@ -16451,6 +16451,20 @@
      "orgs": [],
      "organizador": "",
      "cuentas": {}
+    },
+    "1579969536113901641": {
+     "sv": "FDS",
+     "nombre": "RANKED",
+     "mo": "2026-12-08T21:14:51Z",
+     "staff": {},
+     "orgs": [
+      {
+       "n": "Cu?",
+       "id": "1452005860493492335"
+      }
+     ],
+     "organizador": "@Cu?",
+     "cuentas": {}
     }
    },
    "ver": {
@@ -16688,6 +16702,11 @@
       "🇻🇪 | YPS | Mathhias",
       "Mathias",
       "elthiasmathias"
+     ],
+     "1251917252664623165": [
+      "🇪🇸 | RFran",
+      "𝓕𝓻𝓪𝓷 🌹🇪🇸",
+      "rffran"
      ]
     }
    }
