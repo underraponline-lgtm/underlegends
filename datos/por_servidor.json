@@ -993,6 +993,7 @@
     "pts": 23100,
     "racha": "0/1",
     "tg": {
+     "dv": true,
      "fin": 1
     }
    }
@@ -9976,6 +9977,7 @@
     "pts": 66330,
     "racha": "0/2",
     "tg": {
+     "dv": true,
      "fin": 2
     }
    }
@@ -12560,7 +12562,6 @@
     "racha": "3/3",
     "tg": {
      "bcasa": true,
-     "dv": true,
      "fin": 3,
      "fund": true
     }
@@ -14115,6 +14116,7 @@
     "pts": 16500,
     "racha": "1/1",
     "tg": {
+     "dv": true,
      "fin": 1,
      "fund": true
     }
@@ -17591,6 +17593,7 @@
     "pts": 38875,
     "racha": "1/1",
     "tg": {
+     "dv": true,
      "fin": 1
     }
    },
@@ -19046,6 +19049,7 @@
     "pts": 5000,
     "racha": "1/1",
     "tg": {
+     "dv": true,
      "fin": 1
     }
    }
