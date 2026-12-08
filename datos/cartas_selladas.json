@@ -1073,10 +1073,10 @@
    "temporada": "ed3fb66ba420:fc80e10c1b4e"
   },
   "Leonart": {
-   "competitivo": "b6a15c6c3b0a:a8cac9f8e10a",
+   "competitivo": "021a59d59e88:a8cac9f8e10a",
    "pais": "a1ceaf6d4623:0692d60fefa4",
    "servidor": "45f31ccc8a83:d5821bf6a6ae:35ef22",
-   "temporada": "0e21f53192fb:fc80e10c1b4e"
+   "temporada": "474ac4689d49:fc80e10c1b4e"
   },
   "Leyenda": {},
   "Lhyon": {},
@@ -1220,10 +1220,10 @@
    "temporada": "0760ad1cfc39:fc80e10c1b4e"
   },
   "Masino": {
-   "competitivo": "aa41e0445bac:a8cac9f8e10a",
+   "competitivo": "8c5cb3220d52:a8cac9f8e10a",
    "pais": "29fea1c55936:0692d60fefa4",
    "servidor": "c3eda08956e0:d5821bf6a6ae:cdf054",
-   "temporada": "62b9fff0235f:fc80e10c1b4e"
+   "temporada": "667eb6047c99:fc80e10c1b4e"
   },
   "Mathhias": {
    "competitivo": "d68444bd753b:a8cac9f8e10a",
@@ -1246,10 +1246,10 @@
    "servidor": "0765fd319b27:d5821bf6a6ae:9e75da"
   },
   "Mc arepa": {
-   "competitivo": "dba084f38188:a8cac9f8e10a",
-   "pais": "06e3e7ed2262:0692d60fefa4",
-   "servidor": "e34346ced002:d5821bf6a6ae:abdb4a",
-   "temporada": "1a6586f5f26f:fc80e10c1b4e"
+   "competitivo": "9812d5bee6eb:a8cac9f8e10a",
+   "pais": "54734691e911:0692d60fefa4",
+   "servidor": "4e8f32ccfbde:d5821bf6a6ae:abdb4a",
+   "temporada": "4c5cc8fedd11:fc80e10c1b4e"
   },
   "Mcarita": {
    "servidor": "02128fc165e7:d5821bf6a6ae:67201a"
@@ -1875,10 +1875,10 @@
   "TYPHLOSION": {},
   "Tam": {},
   "Teito": {
-   "competitivo": "44821104fcff:a8cac9f8e10a",
+   "competitivo": "3051cd094138:a8cac9f8e10a",
    "pais": "d60acf75eecd:0692d60fefa4",
    "servidor": "486918ce826c:d5821bf6a6ae:de63db",
-   "temporada": "964c21174157:fc80e10c1b4e"
+   "temporada": "5001d70c741b:fc80e10c1b4e"
   },
   "Telmex": {
    "servidor": "813f7ee95271:d5821bf6a6ae:3544cb"
@@ -2043,10 +2043,10 @@
    "temporada": "d73afc4f49e6:fc80e10c1b4e"
   },
   "Xubaru": {
-   "competitivo": "b8dbd741e1ea:a8cac9f8e10a",
+   "competitivo": "ba0f94363a24:a8cac9f8e10a",
    "pais": "b08df1ea757c:0692d60fefa4",
    "servidor": "4ad1bb651c32:d5821bf6a6ae:651f4a",
-   "temporada": "46ce3ee7c08d:fc80e10c1b4e"
+   "temporada": "25dbe3cfbfa5:fc80e10c1b4e"
   },
   "YACO": {
    "servidor": "8dc17afd358c:d5821bf6a6ae:980594"
@@ -2313,5 +2313,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-08T18:41:21+00:00"
+ "cuando": "2026-12-08T19:39:55+00:00"
 }
