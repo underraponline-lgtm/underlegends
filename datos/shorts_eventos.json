@@ -561,7 +561,11 @@
   "1579671208364867606": {
    "t": "2026-12-08T01:29",
    "como": "reintento",
-   "run": 47974376218
+   "run": 47974376218,
+   "res": "mal",
+   "listos": 0,
+   "falla": "salió mal dos veces: 0 shorts",
+   "avisado": true
   }
  }
 }
