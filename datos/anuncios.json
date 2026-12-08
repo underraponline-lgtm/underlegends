@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-08T21:26:38+00:00",
+ "cuando": "2026-12-08T21:56:18+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9867,6 +9867,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "ZAMO 🇨🇱 (es mi casa y en mi casa se me respeta",
+   "quien": "elthiasmathias",
+   "discord_id": "1177916322122833933",
+   "msg_id": "1579977816919900333",
+   "cuando": "2026-12-08T21:47:46"
+  },
   {
    "servidor": "FDS",
    "canal": "✅╏inscripciones-express",
@@ -45857,15 +45866,6 @@
    "discord_id": "1141188075263905842",
    "msg_id": "1566635037921771572",
    "cuando": "2026-11-02T02:08:19"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Lizen🇮🇲",
-   "quien": "lizeninn.",
-   "discord_id": "1493416945037611140",
-   "msg_id": "1566633860001697895",
-   "cuando": "2026-11-02T02:03:38"
   }
  ]
 }

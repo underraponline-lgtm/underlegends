@@ -14046,6 +14046,39 @@
    "b": "blaxx",
    "ganador": "Equipo prosu",
    "votos": "1–0"
+  },
+  "1579973327550681199": {
+   "id": "1579973327550681199",
+   "sv": "╔═══ஜ𝕍.𝕊ஜ═══╗",
+   "g": "1283205153624952975",
+   "canal": "1439611946906157079",
+   "pub": 1796765395773,
+   "a": "ASSUAN",
+   "b": "PROSU, BLODDY, SAZ",
+   "ganador": "PROSU, BLODDY, SAZ",
+   "votos": "1–0"
+  },
+  "1579974842029973547": {
+   "id": "1579974842029973547",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796765756853,
+   "a": "KRISH",
+   "b": "ZAAMEI",
+   "ganador": "ZAAMEI",
+   "votos": "1–0"
+  },
+  "1579975320893915157": {
+   "id": "1579975320893915157",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796765871023,
+   "a": "ARTEZZY",
+   "b": "ZACK",
+   "ganador": "ARTEZZY",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16530,6 +16563,88 @@
      ],
      null,
      "última ronda y no dice campeón",
+     []
+    ]
+   ]
+  },
+  "1579973376292814891": {
+   "id": "1579973376292814891",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1500675902042931280",
+   "pub": 1796765407394,
+   "ed": 1796766235197,
+   "texto": "`[ CUARTOS ]`\n⌞Krish 🇪🇸⌝ 🆚 ⌞Zaamei 🇦🇷⌝\n⌞Artezzy 🇵🇪⌝ 🆚 ⌞ZackChess 🇵🇪⌝\n⌞MCO 🇦🇷⌝ 🆚 ⌞Alessan 🇵🇪⌝\n⌞Dios 🇲🇽⌝ 🆚 ⌞Giansito 🇵🇪⌝\n`[ SEMIFINALES ]`",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "Krish 🇪🇸",
+      "Zaamei 🇦🇷"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "Artezzy 🇵🇪",
+      "ZackChess 🇵🇪"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "MCO 🇦🇷",
+      "Alessan 🇵🇪"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "Dios 🇲🇽",
+      "Giansito 🇵🇪"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ]
+   ]
+  },
+  "1579974789626466467": {
+   "id": "1579974789626466467",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796765744359,
+   "ed": 1796766017483,
+   "texto": "`[ CUARTOS ]`\n⌞KRISH⌝ 🆚 ⌞ZAAMEI⌝\n⌞ARTEZZY⌝ 🆚 ⌞ZACK⌝",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "KRISH",
+      "ZAAMEI"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "ARTEZZY",
+      "ZACK"
+     ],
+     "ARTEZZY",
+     "veredicto",
      []
     ]
    ]
