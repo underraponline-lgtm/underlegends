@@ -195,6 +195,15 @@
 "temporada"
 ]
 },
+"geoka": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "yinn": {
 "rg": "C",
 "c": [
@@ -216,15 +225,6 @@
 "tam": {
 "rg": "B",
 "c": []
-},
-"geoka": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "soulb": {
 "rg": "D",
@@ -1035,10 +1035,6 @@
 "temporada"
 ]
 },
-"0223": {
-"rg": "E",
-"c": []
-},
 "fazer": {
 "rg": "",
 "c": []
@@ -1417,6 +1413,10 @@
 },
 "afinn": {
 "rg": "",
+"c": []
+},
+"0223": {
+"rg": "E",
 "c": []
 },
 "rodrilp": {

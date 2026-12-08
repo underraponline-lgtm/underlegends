@@ -2223,16 +2223,18 @@
    "organizadores": [
     [
      "Cu",
-     8,
-     1
+     16,
+     2
     ]
    ],
    "semillero": {
-    "nuevos": {},
-    "gente": {
-     "FDS": 8
+    "nuevos": {
+     "FDS": 3
     },
-    "gana": null
+    "gente": {
+     "FDS": 13
+    },
+    "gana": "FDS"
    },
    "meta_va": {
     "ACAD": 0,
@@ -2242,7 +2244,7 @@
     "DDS": 0,
     "DRA": 0,
     "DW": 0,
-    "FDS": 8,
+    "FDS": 13,
     "FFA": 0,
     "FFS": 0,
     "FRZ": 0,

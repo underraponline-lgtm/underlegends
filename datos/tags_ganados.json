@@ -1,18 +1,4 @@
 {
- "0223": {
-  "temporada": {
-   "🔟 DOBLE DÍGITO": [
-    "🔟 DOBLE DÍGITO",
-    "t1",
-    1796769444143
-   ],
-   "🧳 VIAJERO": [
-    "🧳 VIAJERO",
-    "t1",
-    1796769444143
-   ]
-  }
- },
  "1200": {
   "competitivo": {
    "⚔️ DUELISTA": [
@@ -1396,6 +1382,11 @@
     "🌱 PROMESA",
     "t1",
     1796769444143
+   ],
+   "🎯 CAZARRECOMPENSAS": [
+    "🎯 CAZARRECOMPENSAS",
+    "t1",
+    1796770242441
    ],
    "🐺 LOBO SOLITARIO": [
     "🐺 LOBO SOLITARIO",
@@ -7319,6 +7310,11 @@
     "📆 HABITUÉ",
     "t1",
     1792953978519
+   ],
+   "📖 HISTORIA VIVA": [
+    "📖 HISTORIA VIVA",
+    "t1",
+    1796770242441
    ]
   },
   "temporada": {
@@ -7411,6 +7407,11 @@
     "🔟 DOBLE DÍGITO",
     "t1",
     1793029252929
+   ],
+   "🔺 REY DE LOS TRÍOS": [
+    "🔺 REY DE LOS TRÍOS",
+    "t1",
+    1796770242441
    ],
    "🗺️ CONQUISTADOR": [
     "🗺️ CONQUISTADOR",
