@@ -84,6 +84,10 @@
   "t": "2026-12-08T03:01:03.855448+00:00",
   "texto": "2 corridas del ciclo se cancelaron esperando su turno de dibujar (07/12 10:01 PM ET): la anterior tardó de más. Lo que no dibujaron lo dibuja la próxima.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/47961130588"
  },
+ "ciclo:escuchar": {
+  "t": "2026-12-08T16:20:58.887777+00:00",
+  "texto": "El ciclo, en «escuchar», se cortó antes de terminar (08/12 11:20 AM ET): llegó a su tiempo máximo o alguien la canceló. Lo que alcanzó a sellar queda; el resto sigue en la próxima corrida.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/48100502286"
+ },
  "grabaciones:FRZ": {
   "t": "2026-11-26T17:28:05.519425+00:00",
   "texto": "ULAYA no grabó 2 eventos de FRZ entre el 23/11 y el 25/11:\n· 24/11 10:57 PM ET · - DEM BATTLES - — ULAYA está aislada (timeout) ahí ahora, hasta el 02/12 a las 9:32 PM ET; entrega vacía: «entró a las 11:17 PM ET y salió porque se reinició el grabador»\n· 25/11 8:54 PM ET · - SHAOLIN BATTLES - — ULAYA"
