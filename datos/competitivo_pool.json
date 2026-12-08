@@ -10258,7 +10258,7 @@
   "din_v": 2,
   "din_t": 11,
   "crn_t": 1,
-  "cri_t": 24,
+  "cri_t": 25,
   "pos": 76,
   "total": 93,
   "rango": "E",
@@ -10284,7 +10284,7 @@
   },
   "nac": {
    "evn": 1,
-   "evi": 28,
+   "evi": 29,
    "com": 0,
    "top": [
     3,
@@ -21970,7 +21970,7 @@
   "din_v": 0,
   "din_t": 1,
   "crn_t": 2,
-  "cri_t": 9,
+  "cri_t": 10,
   "pos": 385,
   "total": 93,
   "rango": "",
@@ -21989,8 +21989,8 @@
    "paises": 2
   },
   "nac": {
-   "evn": 3,
-   "evi": 2,
+   "evn": 4,
+   "evi": 3,
    "com": 0
   }
  },
@@ -43837,12 +43837,12 @@
   }
  },
  {
-  "full": "Elias🇲🇽",
+  "full": "Elias",
   "raw": "Elias",
-  "cc": "mx",
+  "cc": "",
   "sv": "FFA",
   "crew": "",
-  "discord_id": "",
+  "discord_id": "1564875105929003039",
   "verificado": false,
   "ev": 1,
   "score": 0.8,

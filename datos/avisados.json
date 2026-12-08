@@ -72677,5 +72677,346 @@
    ]
   ],
   "v": 2
+ },
+ "767": {
+  "antes": {
+   "Adriagner": [
+    44,
+    49,
+    false
+   ],
+   "Mc dl": [
+    415,
+    311,
+    true
+   ],
+   "Shadow": [
+    86,
+    107,
+    false
+   ],
+   "Soulb": [
+    29,
+    31,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Adriagner",
+    "AKAPELLA 🇻🇪",
+    "Adriagner"
+   ],
+   [
+    "Mc dl",
+    "Shadow",
+    "Mc dl"
+   ],
+   [
+    "Gazir🇪🇸",
+    "El menor🇨🇱",
+    "Gazir🇪🇸"
+   ],
+   [
+    "Soulb",
+    "Sara Socas 🇪🇸",
+    "Soulb"
+   ],
+   [
+    "Adriagner",
+    "Mc dl",
+    "Adriagner"
+   ],
+   [
+    "Soulb",
+    "Gazir🇪🇸",
+    "Soulb"
+   ],
+   [
+    "Adriagner",
+    "Soulb",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "Adriagner": 34,
+   "Mc dl": 6,
+   "Shadow": 36,
+   "Soulb": 45
+  },
+  "fecha": "10/11",
+  "nombre": "(sin titulo) 8:02 PM",
+  "num": 767,
+  "participantes": 8,
+  "sello": {},
+  "sv": "LKR",
+  "t": "2026-12-08T05:25:10Z",
+  "tabla": [
+   [
+    "Adriagner",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Soulb",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Mc dl",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Gazir🇪🇸",
+    "Semifinal",
+    3500
+   ],
+   [
+    "AKAPELLA 🇻🇪",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Shadow",
+    "Cuartos",
+    2000
+   ],
+   [
+    "El menor🇨🇱",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Sara Socas 🇪🇸",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "768": {
+  "antes": {
+   "MaYeuTyK": [
+    35,
+    38,
+    false
+   ],
+   "Shadow": [
+    86,
+    107,
+    false
+   ],
+   "luisito 🏆": [
+    484,
+    412,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "MaYeuTyK",
+    "SOPHIA🇦🇷",
+    "MaYeuTyK"
+   ],
+   [
+    "Shadow",
+    "Kodigo 🇦🇷",
+    "Shadow"
+   ],
+   [
+    "99 🇨🇱",
+    "Abel",
+    "99 🇨🇱"
+   ],
+   [
+    "MP 🇦🇷",
+    "Shadow",
+    "MP 🇦🇷"
+   ],
+   [
+    "MP 🇦🇷",
+    "luisito 🏆",
+    "MP 🇦🇷"
+   ],
+   [
+    "MaYeuTyK",
+    "Shadow",
+    "MaYeuTyK"
+   ],
+   [
+    "99 🇨🇱",
+    "MP 🇦🇷",
+    "99 🇨🇱"
+   ],
+   [
+    "MaYeuTyK",
+    "99 🇨🇱",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "MaYeuTyK": 41,
+   "Shadow": 36,
+   "luisito 🏆": 5
+  },
+  "fecha": "10/11",
+  "nombre": "(sin titulo) 8:38 PM",
+  "num": 768,
+  "participantes": 9,
+  "sello": {},
+  "sv": "LKR",
+  "t": "2026-12-08T05:25:11Z",
+  "tabla": [
+   [
+    "MaYeuTyK",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "99 🇨🇱",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Shadow",
+    "Semifinal",
+    3500
+   ],
+   [
+    "MP 🇦🇷",
+    "Semifinal",
+    3500
+   ],
+   [
+    "SOPHIA🇦🇷",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Kodigo 🇦🇷",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Abel",
+    "Cuartos",
+    2000
+   ],
+   [
+    "luisito 🏆",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "769": {
+  "antes": {
+   "MaYeuTyK": [
+    35,
+    38,
+    false
+   ],
+   "Rafael JR": [
+    554,
+    493,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Andy MC",
+    "SKONE 🇪🇸",
+    "Andy MC"
+   ],
+   [
+    "LOBO E.🇲🇽",
+    "Fat N🇨🇴",
+    "LOBO E.🇲🇽"
+   ],
+   [
+    "Rife 🇦🇷",
+    "MaYeuTyK",
+    "Rife 🇦🇷"
+   ],
+   [
+    "Rafael JR",
+    "Nekroos🇵🇪",
+    "Rafael JR"
+   ],
+   [
+    "SWEET P 🇪🇸",
+    "LOBO E.🇲🇽",
+    "SWEET P 🇪🇸"
+   ],
+   [
+    "Rife 🇦🇷",
+    "Rafael JR",
+    "Rife 🇦🇷"
+   ],
+   [
+    "SWEET P 🇪🇸",
+    "Rife 🇦🇷",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "MaYeuTyK": 41,
+   "Rafael JR": 2
+  },
+  "fecha": "10/11",
+  "nombre": "(sin titulo) 9:49 PM",
+  "num": 769,
+  "participantes": 9,
+  "sello": {},
+  "sv": "LKR",
+  "t": "2026-12-08T05:25:11Z",
+  "tabla": [
+   [
+    "SWEET P 🇪🇸",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Rife 🇦🇷",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "LOBO E.🇲🇽",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Rafael JR",
+    "Semifinal",
+    3500
+   ],
+   [
+    "SKONE 🇪🇸",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Fat N🇨🇴",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MaYeuTyK",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Nekroos🇵🇪",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

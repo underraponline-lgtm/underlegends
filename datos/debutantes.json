@@ -92,6 +92,17 @@
    "vence": "2026-11-06T20:59:18+00:00",
    "vencido": false
   },
+  "99": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-11T01:38:45+00:00",
+   "did": "",
+   "evento": "(sin titulo) 8:38 PM",
+   "n": 768,
+   "sv": "LKR",
+   "vence": "2026-11-18T01:38:45+00:00",
+   "vencido": true
+  },
   "ADESONG": {
    "con": null,
    "cumplido": "",
@@ -136,6 +147,17 @@
    "n": 640,
    "sv": "CEU",
    "vence": "2026-11-05T15:39:00+00:00",
+   "vencido": true
+  },
+  "AKAPELLA": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-11T01:02:54+00:00",
+   "did": "",
+   "evento": "(sin titulo) 8:02 PM",
+   "n": 767,
+   "sv": "LKR",
+   "vence": "2026-11-18T01:02:54+00:00",
    "vencido": true
   },
   "AKARK": {
@@ -236,6 +258,17 @@
    "n": 751,
    "sv": "LKR",
    "vence": "2026-11-15T02:34:13+00:00",
+   "vencido": true
+  },
+  "Abel": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-11T01:38:45+00:00",
+   "did": "",
+   "evento": "(sin titulo) 8:38 PM",
+   "n": 768,
+   "sv": "LKR",
+   "vence": "2026-11-18T01:38:45+00:00",
    "vencido": true
   },
   "AbrahamSRRL": {
@@ -1321,6 +1354,17 @@
    "vence": "2026-11-23T18:48:34+00:00",
    "vencido": true
   },
+  "El menor": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-11T01:02:54+00:00",
+   "did": "",
+   "evento": "(sin titulo) 8:02 PM",
+   "n": 767,
+   "sv": "LKR",
+   "vence": "2026-11-18T01:02:54+00:00",
+   "vencido": true
+  },
   "El novio de tu novia": {
    "avisado": "2026-11-02",
    "chat": "2026-11-02",
@@ -1353,7 +1397,7 @@
    "con": null,
    "cumplido": "",
    "debut": "2026-12-05T22:37:38+00:00",
-   "did": "",
+   "did": "1564875105929003039",
    "evento": "HEINEKEN FREE",
    "n": 761,
    "sv": "FFA",
@@ -1446,6 +1490,17 @@
    "n": 509,
    "sv": "DDF",
    "vence": "2026-10-31T21:01:57+00:00",
+   "vencido": true
+  },
+  "Fat N": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-11T02:49:29+00:00",
+   "did": "",
+   "evento": "(sin titulo) 9:49 PM",
+   "n": 769,
+   "sv": "LKR",
+   "vence": "2026-11-18T02:49:29+00:00",
    "vencido": true
   },
   "Fear": {
@@ -2402,6 +2457,17 @@
    "vence": "2026-11-05T00:50:11+00:00",
    "vencido": false
   },
+  "Kodigo": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-11T01:38:45+00:00",
+   "did": "",
+   "evento": "(sin titulo) 8:38 PM",
+   "n": 768,
+   "sv": "LKR",
+   "vence": "2026-11-18T01:38:45+00:00",
+   "vencido": true
+  },
   "Koffi": {
    "con": null,
    "cumplido": "",
@@ -2562,6 +2628,17 @@
    "n": 692,
    "sv": "FRZ",
    "vence": "2026-12-02T03:57:01+00:00",
+   "vencido": true
+  },
+  "LOBO E.": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-11T02:49:29+00:00",
+   "did": "",
+   "evento": "(sin titulo) 9:49 PM",
+   "n": 769,
+   "sv": "LKR",
+   "vence": "2026-11-18T02:49:29+00:00",
    "vencido": true
   },
   "LOBO ES": {
@@ -2876,6 +2953,17 @@
    "vence": "2026-10-28T21:05:52+00:00",
    "vencido": true
   },
+  "MP": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-11T01:38:45+00:00",
+   "did": "",
+   "evento": "(sin titulo) 8:38 PM",
+   "n": 768,
+   "sv": "LKR",
+   "vence": "2026-11-18T01:38:45+00:00",
+   "vencido": true
+  },
   "Mad dog": {
    "con": null,
    "cumplido": "",
@@ -3158,6 +3246,17 @@
    "n": 547,
    "sv": "FFA",
    "vence": "2026-11-06T20:59:18+00:00",
+   "vencido": true
+  },
+  "Nekroos": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-11T02:49:29+00:00",
+   "did": "",
+   "evento": "(sin titulo) 9:49 PM",
+   "n": 769,
+   "sv": "LKR",
+   "vence": "2026-11-18T02:49:29+00:00",
    "vencido": true
   },
   "Nemi": {
@@ -3610,6 +3709,17 @@
    "vence": "2026-10-26T20:40:51+00:00",
    "vencido": false
   },
+  "Rife": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-11T02:49:29+00:00",
+   "did": "",
+   "evento": "(sin titulo) 9:49 PM",
+   "n": 769,
+   "sv": "LKR",
+   "vence": "2026-11-18T02:49:29+00:00",
+   "vencido": true
+  },
   "Road": {
    "avisado": "2026-10-16",
    "avisado_cumplido": "2026-10-21",
@@ -3701,6 +3811,17 @@
    "vence": "2026-11-20T22:23:00+00:00",
    "vencido": true
   },
+  "SKONE": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-11T02:49:29+00:00",
+   "did": "",
+   "evento": "(sin titulo) 9:49 PM",
+   "n": 769,
+   "sv": "LKR",
+   "vence": "2026-11-18T02:49:29+00:00",
+   "vencido": true
+  },
   "SNE": {
    "avisado": "2026-11-09",
    "chat": "2026-11-09",
@@ -3725,6 +3846,17 @@
    "n": 700,
    "sv": "DDF",
    "vence": "2026-12-04T01:26:36+00:00",
+   "vencido": true
+  },
+  "SOPHIA": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-11T01:38:45+00:00",
+   "did": "",
+   "evento": "(sin titulo) 8:38 PM",
+   "n": 768,
+   "sv": "LKR",
+   "vence": "2026-11-18T01:38:45+00:00",
    "vencido": true
   },
   "SOUTHSIDEFLAVA": {
@@ -3753,6 +3885,17 @@
    "sv": "CH",
    "vence": "2026-10-27T22:07:15+00:00",
    "vencido": false
+  },
+  "SWEET P": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-11T02:49:29+00:00",
+   "did": "",
+   "evento": "(sin titulo) 9:49 PM",
+   "n": 769,
+   "sv": "LKR",
+   "vence": "2026-11-18T02:49:29+00:00",
+   "vencido": true
   },
   "SYEPORUTE 🏴‍☠️": {
    "con": null,
@@ -3825,6 +3968,17 @@
    "n": 690,
    "sv": "FFA",
    "vence": "2026-12-01T20:43:30+00:00",
+   "vencido": true
+  },
+  "Sara Socas": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-11T01:02:54+00:00",
+   "did": "",
+   "evento": "(sin titulo) 8:02 PM",
+   "n": 767,
+   "sv": "LKR",
+   "vence": "2026-11-18T01:02:54+00:00",
    "vencido": true
   },
   "Scritura": {

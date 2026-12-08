@@ -87,16 +87,24 @@
 "como":"fila nueva",
 "por":"se anotó así 2 vez/veces + su apodo o nombre visible",
 "pais":""
+},
+"1564875105929003039":{
+"n":"Elias",
+"cuando":"08/12/2026 12:26 AM ET",
+"como":"fila nueva",
+"por":"se anotó así 1 vez/veces + su apodo o nombre visible",
+"pais":""
 }
 },
-"ultima":"2026-12-07T21:26-05:00",
+"ultima":"2026-12-08T00:26-05:00",
 "ultimo_conteo":{
 "nada":149,
 "no":39,
-"empate":20,
+"empate":19,
 "probable":29,
 "disfraz":59,
+"seguro":1,
 "sin_id":296,
-"auto":0
+"auto":1
 }
 }

@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-08T04:56:11+00:00",
+ "cuando": "2026-12-08T05:26:24+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -6790,31 +6790,6 @@
    "categoria_id": "1489848582189224103"
   },
   {
-   "nombre": "CYPherhood CHRISTMAS",
-   "servidor": "CH",
-   "canal": "📢—anuncios",
-   "msg_id": "1578639344397451384",
-   "cuando": "2026-12-05T05:09:09",
-   "canal_id": "1081721420373041264",
-   "guild_id": "1074328197400887388",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "168136f1008004d4",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "VIERNES 18 • 9 PM • MIAMI, USA",
-   "fecha": "",
-   "premios": "PAYPAL • CASH APP • ZELLE",
-   "staff": {},
-   "autor": ".",
-   "staff_cuentas": {},
-   "de_imagen": true,
-   "categoria_id": "1080379388320817233"
-  },
-  {
    "nombre": "COMPE SORPRESA",
    "servidor": "CH",
    "canal": "📢—anuncios",
@@ -9693,6 +9668,15 @@
    "link": "https://discord.com/channels/1443770831598649528/1443789190012604436/1578850003793875015"
   },
   {
+   "servidor": "CH",
+   "canal": "📢—anuncios",
+   "tit": "# 🎄 NO TE LO PIERDAS ESTE 18 DE DICIEMBRE 🎅",
+   "tx": "",
+   "cuando": "2026-12-05T05:09:09",
+   "msg_id": "1578639344397451384",
+   "link": "https://discord.com/channels/1074328197400887388/1081721420373041264/1578639344397451384"
+  },
+  {
    "servidor": "FFA",
    "canal": "✦⚡—novedades",
    "tit": "🔥👑 ¡FREESTYLE FOR ALL BUSCA NUEVOS ORGANIZADORES! 👑🔥",
@@ -9826,15 +9810,6 @@
    "cuando": "2026-11-25T19:44:01",
    "msg_id": "1575235634258382879",
    "link": "https://discord.com/channels/1513624656538636459/1517230575369584821/1575235634258382879"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📢』Anuncios",
-   "tit": ":chekverde: 📢 : nauzet se está mandando un mega evento este 8 de diciembre, será en este s",
-   "tx": "Para inscribirse deben mandar un mensaje ala cuenta que está aki: 📷https://www.instagram.com/nauzetfernandezrd?fqnt=MWtsZDF5cmI0dXRmNw== Deben seguir la cuenta y mandarle un mensaje al dm con su: AKA+BANDERA aprovechen 📍",
-   "cuando": "2026-11-25T17:38:47",
-   "msg_id": "1575204115926220820",
-   "link": "https://discord.com/channels/1469009547971526659/1469943663332425738/1575204115926220820"
   }
  ],
  "inscripciones": [
@@ -10184,7 +10159,7 @@
    "servidor": "FDS",
    "canal": "✅╏inscripciones-express",
    "texto": "Vilca",
-   "quien": "camiiii_vg",
+   "quien": "vilca_16",
    "discord_id": "846870712950194196",
    "msg_id": "1579667941597647031",
    "cuando": "2026-12-08T01:16:26"
@@ -24233,7 +24208,7 @@
    "servidor": "DDS",
    "canal": "📝〕INSCRIPCIONES",
    "texto": "Vilca",
-   "quien": "camiiii_vg",
+   "quien": "vilca_16",
    "discord_id": "846870712950194196",
    "msg_id": "1574206274088996906",
    "cuando": "2026-11-22T23:33:43"
@@ -25052,7 +25027,7 @@
    "servidor": "DDS",
    "canal": "📝〕INSCRIPCIONES",
    "texto": "Vilca",
-   "quien": "camiiii_vg",
+   "quien": "vilca_16",
    "discord_id": "846870712950194196",
    "msg_id": "1573906886229495951",
    "cuando": "2026-11-22T03:44:03"
@@ -25502,7 +25477,7 @@
    "servidor": "DDS",
    "canal": "📝〕INSCRIPCIONES",
    "texto": "Vilca🇵🇪",
-   "quien": "camiiii_vg",
+   "quien": "vilca_16",
    "discord_id": "846870712950194196",
    "msg_id": "1573888264543273133",
    "cuando": "2026-11-22T02:30:03"
@@ -30767,7 +30742,7 @@
    "servidor": "DDS",
    "canal": "📝〕INSCRIPCION-2",
    "texto": "Vilca🇵🇪",
-   "quien": "camiiii_vg",
+   "quien": "vilca_16",
    "discord_id": "846870712950194196",
    "msg_id": "1571684604346114130",
    "cuando": "2026-11-16T00:33:30"
@@ -38534,7 +38509,7 @@
    "servidor": "DDS",
    "canal": "📝〕INSCRIPCIONES",
    "texto": "Vilca🇬🇵",
-   "quien": "camiiii_vg",
+   "quien": "vilca_16",
    "discord_id": "846870712950194196",
    "msg_id": "1569831292026101872",
    "cuando": "2026-11-10T21:49:06"
@@ -41846,7 +41821,7 @@
    "servidor": "DDS",
    "canal": "📝〕INSCRIPCIONES",
    "texto": "Vilca🇵🇪",
-   "quien": "camiiii_vg",
+   "quien": "vilca_16",
    "discord_id": "846870712950194196",
    "msg_id": "1568779803170054234",
    "cuando": "2026-11-08T00:10:51"

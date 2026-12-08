@@ -226,6 +226,15 @@
 "temporada"
 ]
 },
+"soulb": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "nc": {
 "rg": "D",
 "c": []
@@ -256,8 +265,8 @@
 "temporada"
 ]
 },
-"soulb": {
-"rg": "D",
+"bloody": {
+"rg": "B",
 "c": [
 "competitivo",
 "pais",
@@ -265,11 +274,10 @@
 "temporada"
 ]
 },
-"bloody": {
-"rg": "B",
+"mayeutyk": {
+"rg": "C",
 "c": [
 "competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -309,14 +317,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"mayeutyk": {
-"rg": "C",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -370,6 +370,14 @@
 "temporada"
 ]
 },
+"adriagner": {
+"rg": "C",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "chop": {
 "rg": "C",
 "c": []
@@ -393,14 +401,6 @@
 ]
 },
 "mathhias": {
-"rg": "C",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"adriagner": {
 "rg": "C",
 "c": [
 "competitivo",

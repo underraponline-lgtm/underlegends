@@ -284,6 +284,20 @@
     "racha": "1/1"
    }
   },
+  "99 🇨🇱": {
+   "LKR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 15469,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1
+    }
+   }
+  },
   "ACH": {
    "FFA": {
     "duelos": "",
@@ -396,6 +410,17 @@
     "tg": {
      "fin": 1
     }
+   }
+  },
+  "AKAPELLA 🇻🇪": {
+   "LKR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4950,
+    "racha": "0/0"
    }
   },
   "AKARK": {
@@ -614,6 +639,17 @@
     "racha": "0/0"
    }
   },
+  "Abel": {
+   "LKR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4950,
+    "racha": "0/0"
+   }
+  },
   "Abraham": {
    "FDS": {
     "duelos": "",
@@ -792,14 +828,14 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 7,
+    "ev": 8,
     "oro": 1,
-    "ovr": 50,
-    "pod": 3,
-    "pts": 46237,
-    "racha": "1/1",
+    "ovr": 51,
+    "pod": 4,
+    "pts": 61706,
+    "racha": "1/2",
     "tg": {
-     "fin": 3
+     "fin": 4
     }
    },
    "UFLUC": {
@@ -2597,8 +2633,7 @@
     "pts": 46475,
     "racha": "0/1",
     "tg": {
-     "fin": 2,
-     "llave": true
+     "fin": 2
     }
    },
    "URBF": {
@@ -5164,6 +5199,17 @@
     "racha": "0/0"
    }
   },
+  "El menor🇨🇱": {
+   "LKR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4950,
+    "racha": "0/0"
+   }
+  },
   "El novio de tu novia 🇧🇧": {
    "FFA": {
     "duelos": "0/1",
@@ -5826,6 +5872,17 @@
     "ovr": 43,
     "pod": 0,
     "pts": 8525,
+    "racha": "0/0"
+   }
+  },
+  "Fat N🇨🇴": {
+   "LKR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4950,
     "racha": "0/0"
    }
   },
@@ -7704,10 +7761,7 @@
     "ovr": 44,
     "pod": 0,
     "pts": 9844,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Jank": {
@@ -8534,8 +8588,7 @@
     "pts": 18000,
     "racha": "0/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    }
   },
@@ -8663,6 +8716,17 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1875,
+    "racha": "0/0"
+   }
+  },
+  "Kodigo 🇦🇷": {
+   "LKR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4950,
     "racha": "0/0"
    }
   },
@@ -9346,6 +9410,17 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3300,
+    "racha": "0/0"
+   }
+  },
+  "LOBO E.🇲🇽": {
+   "LKR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 8662,
     "racha": "0/0"
    }
   },
@@ -10794,6 +10869,17 @@
     }
    }
   },
+  "MP 🇦🇷": {
+   "LKR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 8662,
+    "racha": "0/0"
+   }
+  },
   "MR.LABURO🇨🇴": {
    "DDF": {
     "duelos": "",
@@ -10933,15 +11019,15 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 9,
+    "ev": 11,
     "oro": 0,
-    "ovr": 49,
-    "pod": 1,
-    "pts": 53349,
+    "ovr": 51,
+    "pod": 2,
+    "pts": 73768,
     "racha": "0/1",
     "tg": {
      "bcasa": true,
-     "fin": 1,
+     "fin": 2,
      "fund": true
     }
    },
@@ -11818,11 +11904,11 @@
   "Mc dl": {
    "LKR": {
     "duelos": "",
-    "ev": 5,
+    "ev": 6,
     "oro": 0,
-    "ovr": 45,
+    "ovr": 46,
     "pod": 0,
-    "pts": 12263,
+    "pts": 20925,
     "racha": "0/0"
    },
    "WOF": {
@@ -12960,10 +13046,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 4500,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Nain sdp": {
@@ -12985,6 +13068,17 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1250,
+    "racha": "0/0"
+   }
+  },
+  "Nekroos🇵🇪": {
+   "LKR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4950,
     "racha": "0/0"
    }
   },
@@ -13828,10 +13922,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1406,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "WOF": {
     "duelos": "",
@@ -14869,11 +14960,11 @@
   "Rafael JR": {
    "LKR": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
-    "ovr": 43,
+    "ovr": 44,
     "pod": 0,
-    "pts": 6806,
+    "pts": 15468,
     "racha": "0/1"
    }
   },
@@ -15234,6 +15325,20 @@
     "pod": 0,
     "pts": 1250,
     "racha": "0/0"
+   }
+  },
+  "Rife 🇦🇷": {
+   "LKR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 15469,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1
+    }
    }
   },
   "Riolu": {
@@ -15613,6 +15718,17 @@
     "racha": "0/0"
    }
   },
+  "SKONE 🇪🇸": {
+   "LKR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4950,
+    "racha": "0/0"
+   }
+  },
   "SMAFF": {
    "SR": {
     "duelos": "",
@@ -15725,6 +15841,17 @@
     "racha": "0/0"
    }
   },
+  "SOPHIA🇦🇷": {
+   "LKR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4950,
+    "racha": "0/0"
+   }
+  },
   "SOUTHSIDEFLAVA🇦🇪": {
    "FFA": {
     "duelos": "2/3",
@@ -15768,6 +15895,20 @@
     "pod": 0,
     "pts": 37062,
     "racha": "0/0"
+   }
+  },
+  "SWEET P 🇪🇸": {
+   "LKR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 15469,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1
+    }
    }
   },
   "SYEPORUTE 🏴‍☠️": {
@@ -16047,6 +16188,17 @@
     "ovr": 42,
     "pod": 0,
     "pts": 2062,
+    "racha": "0/0"
+   }
+  },
+  "Sara Socas 🇪🇸": {
+   "LKR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4950,
     "racha": "0/0"
    }
   },
@@ -16337,11 +16489,11 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 6,
+    "ev": 8,
     "oro": 0,
-    "ovr": 45,
+    "ovr": 46,
     "pod": 0,
-    "pts": 13295,
+    "pts": 26907,
     "racha": "0/0"
    },
    "UFLUC": {
@@ -16898,15 +17050,15 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 9,
+    "ev": 10,
     "oro": 0,
-    "ovr": 50,
-    "pod": 3,
-    "pts": 40088,
-    "racha": "1/1",
+    "ovr": 51,
+    "pod": 4,
+    "pts": 55557,
+    "racha": "1/2",
     "tg": {
      "dv": true,
-     "fin": 2,
+     "fin": 3,
      "fund": true
     }
    },
@@ -20146,11 +20298,11 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
-    "ovr": 43,
+    "ovr": 44,
     "pod": 0,
-    "pts": 2888,
+    "pts": 7838,
     "racha": "0/0"
    }
   },
