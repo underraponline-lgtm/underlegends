@@ -177,7 +177,7 @@
 "temporada"
 ]
 },
-"nxuz": {
+"miniboy": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -186,7 +186,7 @@
 "temporada"
 ]
 },
-"miniboy": {
+"nxuz": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -785,6 +785,7 @@
 "rg": "E",
 "c": [
 "competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -2985,15 +2986,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-10-23T23:35:37Z",
-"quien": [
-"Eclipsito"
-],
-"rg": "C",
-"primero": false
-},
 {
 "tipo": "rango",
 "t": "2026-10-23T23:47:30Z",
@@ -6544,6 +6536,14 @@
 "AGUSTÍN51K"
 ],
 "carta": "temporada"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-08T06:02:36Z",
+"quien": [
+"Crk"
+],
+"carta": "pais"
 }
 ],
 "noche_antes": {

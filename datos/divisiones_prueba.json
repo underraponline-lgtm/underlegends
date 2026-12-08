@@ -301,7 +301,7 @@
     ],
     [
      "mats",
-     92,
+     91,
      8,
      4,
      1,
@@ -595,7 +595,7 @@
     ],
     [
      "Geoka",
-     67,
+     66,
      10,
      4,
      0,
@@ -756,11 +756,11 @@
        "Dios"
       ],
       [
-       8,
+       7,
        "Miniboy"
       ],
       [
-       8,
+       7,
        "Choco"
       ]
      ]
@@ -888,8 +888,21 @@
      ]
     ],
     [
-     "TøKīØ🦠🧠",
+     "Keozz",
      54,
+     2,
+     5,
+     2,
+     [
+      [
+       22,
+       "BLITZ"
+      ]
+     ]
+    ],
+    [
+     "TøKīØ🦠🧠",
+     53,
      6,
      5,
      2,
@@ -905,19 +918,6 @@
       [
        -10,
        "mats"
-      ]
-     ]
-    ],
-    [
-     "Keozz",
-     54,
-     2,
-     5,
-     2,
-     [
-      [
-       22,
-       "BLITZ"
       ]
      ]
     ],
@@ -3608,7 +3608,7 @@
      0,
      [
       [
-       -8,
+       -7,
        "Mark98"
       ]
      ]
@@ -4613,7 +4613,7 @@
      []
     ],
     [
-     "Elias🇲🇽",
+     "Elias",
      0,
      0,
      5,
@@ -5028,7 +5028,7 @@
   "BOTRAXX": 1000,
   "BRAGEURITHER 🇦🇪": 989,
   "BROTAXX": 977,
-  "BTRX": 1117,
+  "BTRX": 1105,
   "Badterne": 1032,
   "Baltrip": 999,
   "BastyRetro": 1155,
@@ -5110,11 +5110,11 @@
   "Deuxs": 969,
   "Dev": 976,
   "Dinamight": 968,
-  "Dios": 1101,
+  "Dios": 1100,
   "Dm🇵🇪": 970,
   "Dobell": 990,
   "Doble J": 1008,
-  "Dominick": 873,
+  "Dominick": 872,
   "Dorado": 990,
   "Drakm": 955,
   "Drelain": 988,
@@ -5132,7 +5132,6 @@
   "El Wachin": 1002,
   "El felpudo 974 🇨🇫": 976,
   "El felpudo 🇨🇳": 989,
-  "El menor🇨🇱": 979,
   "El novio de tu novia 🇧🇧": 973,
   "Elbesaabuelas": 886,
   "Elinge_TIMP": 935,
@@ -5140,7 +5139,7 @@
   "Elsoolar": 969,
   "EmiZor": 898,
   "Emilio Alva": 972,
-  "Emilio Alva aka mr cachondo folla mama de lord 🔥🇧🇱": 1075,
+  "Emilio Alva aka mr cachondo folla mama de lord 🔥🇧🇱": 1074,
   "Emily Family": 967,
   "Enkil": 994,
   "Enzinho": 988,
@@ -5329,11 +5328,11 @@
   "Launok": 976,
   "Lautaro la sinceridad 🇨🇨": 1013,
   "Left🇺🇾": 990,
-  "Leonart": 1018,
+  "Leonart": 1017,
   "Leopold sedar 🇸🇳": 985,
   "Leyenda": 831,
   "Lhyon": 936,
-  "Liam": 885,
+  "Liam": 884,
   "Liberia": 1210,
   "Lilñaño": 1072,
   "LitKunai": 959,
@@ -5377,7 +5376,7 @@
   "Malva": 941,
   "Manolito🇨🇴": 989,
   "Marcos": 1018,
-  "Mark98": 1067,
+  "Mark98": 1066,
   "Marley🇦🇷": 1033,
   "Martines": 995,
   "Marto AR": 1137,
@@ -5395,7 +5394,7 @@
   "MetriOdin": 976,
   "Millonari-O": 954,
   "Milo": 1063,
-  "Miniboy": 895,
+  "Miniboy": 890,
   "Minis": 969,
   "Misterioso": 1026,
   "Mito": 975,
@@ -5421,7 +5420,6 @@
   "NZ": 1026,
   "Nain sdp": 991,
   "Nairda": 976,
-  "Nekroos🇵🇪": 976,
   "Nemi": 1022,
   "Nene": 988,
   "Neo": 1015,
@@ -5492,7 +5490,7 @@
   "RODRO": 976,
   "RT": 937,
   "Raezer": 1117,
-  "Rafael JR": 1003,
+  "Rafael JR": 1010,
   "Ragna": 1136,
   "Raizer": 928,
   "Ram": 988,
@@ -5624,7 +5622,7 @@
   "WALKER SANITY": 1077,
   "WHITE": 977,
   "WILLY": 988,
-  "Walker": 1197,
+  "Walker": 1196,
   "Warap": 985,
   "Wil": 954,
   "XMILE": 988,
@@ -5815,7 +5813,7 @@
   "Eclipsito": 0,
   "Efimero": 0,
   "El J": 0,
-  "Elias🇲🇽": 0,
+  "Elias": 0,
   "EmiZor": 0,
   "Enzinho": 0,
   "Erian": 0,
@@ -6124,7 +6122,7 @@
   "Eclipsito": 5,
   "Efimero": 5,
   "El J": 5,
-  "Elias🇲🇽": 5,
+  "Elias": 5,
   "EmiZor": 5,
   "Enzinho": 5,
   "Erian": 5,

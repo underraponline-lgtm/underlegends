@@ -77,23 +77,17 @@
   },
   "761": {
    "autor": "1574183742329852005",
-   "cambio": "06/12 3:16 AM ET",
+   "cambio": "08/12 1:00 AM ET",
    "canal": "1487207377601040516",
-   "conf": {
-    "por": "org",
-    "prueba": true,
-    "quien": "1574183742329852005",
-    "t": 1796587212580
-   },
    "dia_pregunta": "2026-12-06",
    "donde": "llave",
-   "huella": "d42c94e594ac",
+   "huella": "418684b5c356",
    "msg": "1579045681576943677",
    "n": 761,
    "preguntada": "06/12 3:03 AM ET",
    "sv": "FFA",
-   "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/kit/leida-761-2fcef5ad9f.png",
-   "v": 2
+   "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/kit/leida-761-bf9d57fd4e.png",
+   "v": 3
   },
   "762": {
    "autor": "1574183742329852005",

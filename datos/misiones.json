@@ -9197,13 +9197,6 @@
      0,
      0
     ],
-    "El menor🇨🇱": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
     "El padre de tu padre 🇻🇪": [
      0,
      0,
@@ -9921,13 +9914,6 @@
     "NXUZ": [
      1,
      1,
-     0,
-     0,
-     0
-    ],
-    "Nekroos🇵🇪": [
-     0,
-     0,
      0,
      0,
      0
@@ -13848,12 +13834,6 @@
      ],
      0
     ],
-    "El menor🇨🇱": [
-     "Shadow",
-     "escena",
-     null,
-     0
-    ],
     "El padre de tu padre 🇻🇪": [
      "crakero",
      "escena",
@@ -13932,7 +13912,7 @@
      0
     ],
     "Fat N🇨🇴": [
-     "MaYeuTyK",
+     "BTRX",
      "escena",
      null,
      0
@@ -14421,7 +14401,7 @@
      0
     ],
     "LOBO E.🇲🇽": [
-     "MaYeuTyK",
+     "BTRX",
      "escena",
      null,
      0
@@ -14897,12 +14877,6 @@
      ],
      0
     ],
-    "Nekroos🇵🇪": [
-     "MaYeuTyK",
-     "escena",
-     null,
-     0
-    ],
     "Nene": [
      "0223 🇧🇧",
      "escena",
@@ -14928,7 +14902,7 @@
      0
     ],
     "Number VE": [
-     "BTRX",
+     "Lvel",
      "escena",
      null,
      0
@@ -15094,7 +15068,7 @@
      0
     ],
     "Rafael JR": [
-     "MaYeuTyK",
+     "BTRX",
      "escena",
      null,
      0
@@ -15135,7 +15109,7 @@
      0
     ],
     "Rife 🇦🇷": [
-     "MaYeuTyK",
+     "BTRX",
      "escena",
      null,
      0
@@ -15188,7 +15162,7 @@
      0
     ],
     "SKONE 🇪🇸": [
-     "MaYeuTyK",
+     "BTRX",
      "escena",
      null,
      0
@@ -15211,7 +15185,7 @@
      0
     ],
     "SWEET P 🇪🇸": [
-     "MaYeuTyK",
+     "BTRX",
      "escena",
      null,
      0
@@ -21394,7 +21368,7 @@
      0,
      0
     ],
-    "Elias🇲🇽": [
+    "Elias": [
      1,
      1,
      0,
@@ -22169,7 +22143,7 @@
     "Drexx": 300,
     "Dynoco": 600,
     "EIDP": 300,
-    "Elias🇲🇽": 300,
+    "Elias": 300,
     "Eze": 300,
     "GHV": 300,
     "Gamma": 300,
@@ -23638,7 +23612,7 @@
      ],
      0
     ],
-    "Elias🇲🇽": [
+    "Elias": [
      "tadeo",
      "escena",
      null,
@@ -25410,7 +25384,7 @@
   "Eclipsito": 4200,
   "Efimero": 300,
   "El Wachin": 600,
-  "Elias🇲🇽": 300,
+  "Elias": 300,
   "Eliot": 2900,
   "Elsoolar": 300,
   "EmiZor": 2100,

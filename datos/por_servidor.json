@@ -1848,12 +1848,12 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 3,
+    "ev": 4,
     "oro": 0,
     "ovr": 47,
     "pod": 2,
-    "pts": 18125,
-    "racha": "1/1",
+    "pts": 23075,
+    "racha": "0/1",
     "tg": {
      "fin": 2
     }
@@ -5199,17 +5199,6 @@
     "racha": "0/0"
    }
   },
-  "El menor🇨🇱": {
-   "LKR": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 4950,
-    "racha": "0/0"
-   }
-  },
   "El novio de tu novia 🇧🇧": {
    "FFA": {
     "duelos": "0/1",
@@ -5261,7 +5250,7 @@
     "racha": "0/0"
    }
   },
-  "Elias🇲🇽": {
+  "Elias": {
    "FFA": {
     "duelos": "",
     "ev": 1,
@@ -12114,11 +12103,11 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 8,
+    "ev": 9,
     "oro": 0,
     "ovr": 47,
     "pod": 0,
-    "pts": 34000,
+    "pts": 38950,
     "racha": "0/0",
     "tg": {
      "dv": true,
@@ -13068,17 +13057,6 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1250,
-    "racha": "0/0"
-   }
-  },
-  "Nekroos🇵🇪": {
-   "LKR": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 4950,
     "racha": "0/0"
    }
   },
