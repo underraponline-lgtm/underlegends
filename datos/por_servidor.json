@@ -1507,6 +1507,19 @@
      "nuevo": true
     }
    },
+   "FVS": {
+    "duelos": "1/2",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 10000,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
+   },
    "WOF": {
     "duelos": "",
     "ev": 1,
@@ -9877,12 +9890,12 @@
     }
    },
    "FVS": {
-    "duelos": "0/1",
-    "ev": 1,
+    "duelos": "0/2",
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 3300,
+    "pts": 7300,
     "racha": "0/0",
     "tg": {
      "nuevo": true
@@ -10722,12 +10735,12 @@
    },
    "FVS": {
     "duelos": "1/2",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 4950,
-    "racha": "1/1",
+    "pts": 8950,
+    "racha": "0/1",
     "tg": {
      "nuevo": true
     }
@@ -13253,6 +13266,20 @@
     "racha": "0/0"
    }
   },
+  "Noah 🇻🇪": {
+   "FVS": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "Nobu": {
    "DDS": {
     "duelos": "",
@@ -15130,16 +15157,17 @@
     }
    },
    "FVS": {
-    "duelos": "2/4",
-    "ev": 2,
+    "duelos": "3/6",
+    "ev": 3,
     "oro": 0,
-    "ovr": 46,
+    "ovr": 47,
     "pod": 2,
-    "pts": 11600,
-    "racha": "2/2",
+    "pts": 18600,
+    "racha": "0/2",
     "tg": {
      "fin": 1,
-     "fund": true
+     "fund": true,
+     "llave": true
     }
    },
    "URBF": {
@@ -19644,6 +19672,21 @@
     "racha": "0/0"
    }
   },
+  "bloody prosu y saz": {
+   "FVS": {
+    "duelos": "1/1",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 3750,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
+   }
+  },
   "boemico": {
    "WOF": {
     "duelos": "",
@@ -21191,11 +21234,11 @@
   "•••CUARTOS•••": {
    "FVS": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 3300,
+    "pts": 9300,
     "racha": "0/0",
     "tg": {
      "nuevo": true

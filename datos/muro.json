@@ -657,6 +657,10 @@
 "temporada"
 ]
 },
+"assuan": {
+"rg": "C",
+"c": []
+},
 "mcnadie": {
 "rg": "C",
 "c": [
@@ -665,10 +669,6 @@
 "servidor",
 "temporada"
 ]
-},
-"assuan": {
-"rg": "C",
-"c": []
 },
 "mtz": {
 "rg": "B",
@@ -946,7 +946,7 @@
 ]
 },
 "leyenda": {
-"rg": "",
+"rg": "E",
 "c": []
 },
 "magic": {
@@ -1261,6 +1261,13 @@
 "rg": "",
 "c": []
 },
+"refran": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
 "benji": {
 "rg": "",
 "c": []
@@ -1368,13 +1375,6 @@
 "berrun": {
 "rg": "",
 "c": []
-},
-"refran": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
 },
 "compare": {
 "rg": "",
@@ -2988,14 +2988,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-23T23:47:30Z",
-"quien": [
-"Calíz"
-],
-"carta": "competitivo"
-},
 {
 "tipo": "rango",
 "t": "2026-10-24T00:05:09Z",
@@ -6544,6 +6536,15 @@
 "Number"
 ],
 "carta": "competitivo"
+},
+{
+"tipo": "rango",
+"t": "2026-12-08T23:17:59Z",
+"quien": [
+"Leyenda"
+],
+"rg": "E",
+"primero": true
 }
 ],
 "noche_antes": {
@@ -8654,9 +8655,20 @@
 "tipo": "resnoche",
 "t": "2026-12-09T08:00:00Z",
 "dia": "2026-12-08",
-"eventos": 1,
-"part": 8,
+"eventos": 2,
+"part": 20,
 "campeones": [
+{
+"ev": "FVS MATHIAS CUP SOCOPO",
+"sv": "FVS",
+"ll": 771,
+"quien": [
+[
+"bloody prosu y saz",
+""
+]
+]
+},
 {
 "ev": "RANKED 6",
 "sv": "FDS",
@@ -8677,20 +8689,45 @@
 "ev": 1
 },
 {
-"n": "Zaamei",
-"k": "",
+"n": "Assuan",
+"k": "assuan",
 "pts": 5000,
 "ev": 1
 },
 {
-"n": "giansito",
-"k": "giansito",
-"pts": 4000,
+"n": "Zaamei",
+"k": "",
+"pts": 5000,
 "ev": 1
 }
 ],
-"suben": [],
+"suben": [
+{
+"n": "•••CUARTOS•••",
+"k": "",
+"de": 724,
+"a": 521
+},
+{
+"n": "Refran",
+"k": "refran",
+"de": 136,
+"a": 126
+},
+{
+"n": "Noah 🇻🇪",
+"k": "",
+"de": 695,
+"a": 690
+}
+],
 "sorpresas": [
+{
+"n": "bloody prosu y saz",
+"k": "",
+"que": "debut",
+"ev": "FVS MATHIAS CUP SOCOPO"
+},
 {
 "n": "Alessan 🇵🇪",
 "k": "",
@@ -8903,7 +8940,7 @@
 "evangeline": 0,
 "leyenda": 0,
 "blitz": 3,
-"assuan": 0,
+"assuan": 1,
 "prosu": 1,
 "rt": 0,
 "juasmio": 1,
@@ -9000,7 +9037,7 @@
 "compare": 0,
 "matmc": 0,
 "thaniel": 0,
-"refran": 2,
+"refran": 0,
 "sanito": 3,
 "lambroggini": 2
 },

@@ -1840,6 +1840,11 @@
     "🤝 SIN MIEDO",
     "t1",
     1796608152309
+   ],
+   "🥈 A UN PASO": [
+    "🥈 A UN PASO",
+    "t1",
+    1796771920441
    ]
   },
   "pais": {
@@ -1872,6 +1877,11 @@
     "t1",
     1795732028691
    ],
+   "🐺 LOBO SOLITARIO": [
+    "🐺 LOBO SOLITARIO",
+    "t1",
+    1796771920441
+   ],
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x1",
     "t1",
@@ -1891,6 +1901,11 @@
     "🛫 NÓMADA",
     "t1",
     1796603737129
+   ],
+   "🥈 SIEMPRE EN LA FINAL": [
+    "🥈 SIEMPRE EN LA FINAL",
+    "t1",
+    1796771920441
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
@@ -2473,6 +2488,32 @@
     "🧳 VIAJERO",
     "t1",
     1793029252929
+   ]
+  }
+ },
+ "bloodyprosuysaz": {
+  "servidor": {
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1796771920441
+   ]
+  },
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1796771920441
+   ],
+   "🚪 DEBUT CON CORONA": [
+    "🚪 DEBUT CON CORONA",
+    "t1",
+    1796771920441
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796771920441
    ]
   }
  },
@@ -10046,6 +10087,13 @@
   }
  },
  "leyenda": {
+  "competitivo": {
+   "🤝 SIN MIEDO": [
+    "🤝 SIN MIEDO",
+    "t1",
+    1796771920441
+   ]
+  },
   "servidor": {
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
@@ -17885,6 +17933,16 @@
  },
  "refran": {
   "servidor": {
+   "🏅 PODIOS": [
+    "🏅 PODIOS",
+    "t1",
+    1796771920441
+   ],
+   "🔑 LLAVE DE LA CASA": [
+    "🔑 LLAVE DE LA CASA",
+    "t1",
+    1796771920441
+   ],
    "🧱 FUNDADOR": [
     "🧱 FUNDADOR",
     "t1",

@@ -490,15 +490,15 @@
    "e": "cazado",
    "por": [
     [
-     "Alessan",
+     "Assuan",
      1000
     ]
    ],
    "ev": {
-    "n": 770,
-    "nombre": "RANKED 6",
-    "sv": "FDS",
-    "t": "2026-12-08T21:30:07Z"
+    "n": 771,
+    "nombre": "FVS MATHIAS CUP SOCOPO",
+    "sv": "FVS",
+    "t": "2026-12-08T20:43:07Z"
    }
   },
   {
@@ -553,7 +553,7 @@
   "Sanito": 5000,
   "Neo": 3000,
   "Oasis": 3000,
-  "Alessan": 1000
+  "Assuan": 1000
  },
  "rachas": {
   "activas": [

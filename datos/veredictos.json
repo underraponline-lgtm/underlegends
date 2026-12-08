@@ -14112,6 +14112,28 @@
    "b": "ZAAMEI",
    "ganador": "ALESSAN",
    "votos": "1–0"
+  },
+  "1579986373505458188": {
+   "id": "1579986373505458188",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796768506171,
+   "a": "JORNADA 8 --> MATO",
+   "b": "TELMEX",
+   "ganador": "TELMEX",
+   "votos": "2–0"
+  },
+  "1579996232359612642": {
+   "id": "1579996232359612642",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796770856705,
+   "a": "JORNADA 8 --> REPLICA: MATO",
+   "b": "TELMEX",
+   "ganador": "TELMEX",
+   "votos": "2–0"
   }
  },
  "llaves": {
@@ -16657,8 +16679,8 @@
    "g": "1489848581203689535",
    "canal": "1536574435761332334",
    "pub": 1796765744359,
-   "ed": 1796768519450,
-   "texto": "`[ CUARTOS ]`\n⌞KRISH⌝ 🆚 ⌞ZAAMEI⌝\n⌞ARTEZZY⌝ 🆚 ⌞ZACK⌝\n⌞ARTEZZY⌝ 🆚 ⌞ZAAMEI⌝\n⌞giansito⌝ 🆚 ⌞alesan⌝\n⌞3er puesto giansito⌝ 🆚 ⌞artezzy⌝\n⌞ALESSAN⌝ 🆚 ⌞ZAAMEI⌝\n⌞JORNADA 8 --> MATO⌝ 🆚 ⌞TELMEX⌝",
+   "ed": 1796771061183,
+   "texto": "`[ CUARTOS ]`\n⌞KRISH⌝ 🆚 ⌞ZAAMEI⌝\n⌞ARTEZZY⌝ 🆚 ⌞ZACK⌝\n⌞ARTEZZY⌝ 🆚 ⌞ZAAMEI⌝\n⌞giansito⌝ 🆚 ⌞alesan⌝\n⌞3er puesto giansito⌝ 🆚 ⌞artezzy⌝\n⌞ALESSAN⌝ 🆚 ⌞ZAAMEI⌝\n⌞JORNADA 8 --> MATO⌝ 🆚 ⌞TELMEX⌝\n⌞JORNADA 8 --> REPLICA: MATO⌝ 🆚 ⌞TELMEX⌝",
    "batallas": [
     [
      "CUARTOS",
@@ -16728,6 +16750,16 @@
      ],
      null,
      "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "JORNADA 8 --> REPLICA: MATO",
+      "TELMEX"
+     ],
+     "TELMEX",
+     "veredicto",
      []
     ]
    ]

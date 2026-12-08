@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-08T22:55:52+00:00",
+ "cuando": "2026-12-08T23:09:32+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9822,6 +9822,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "SoloFreestylers🇩🇿",
+   "quien": "elg4be",
+   "discord_id": "1416455755598397634",
+   "msg_id": "1579997395825987679",
+   "cuando": "2026-12-08T23:05:34"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "santoenmilan 🇫🇷 + saiko",
+   "quien": "yatusabe_eldeuxss",
+   "discord_id": "1338567692239765617",
+   "msg_id": "1579996230287888466",
+   "cuando": "2026-12-08T23:00:56"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Luz",
+   "quien": "luzz0",
+   "discord_id": "820803699928072193",
+   "msg_id": "1579995386200858755",
+   "cuando": "2026-12-08T22:57:34"
+  },
   {
    "servidor": "UFLUC",
    "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
@@ -45794,33 +45821,6 @@
    "discord_id": "597240876573392946",
    "msg_id": "1566671908840153099",
    "cuando": "2026-11-02T04:34:50"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "gianla🇨🇦",
-   "quien": "gianlam4ld4d",
-   "discord_id": "1514844014325796977",
-   "msg_id": "1566669780696572057",
-   "cuando": "2026-11-02T04:26:23"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "gus 🇺🇾",
-   "quien": "agusdema",
-   "discord_id": "989640104765177956",
-   "msg_id": "1566669363174445077",
-   "cuando": "2026-11-02T04:24:43"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Ikonoxx 🇷🇪",
-   "quien": "_.the.goat",
-   "discord_id": "1470870791351570630",
-   "msg_id": "1566669266495742005",
-   "cuando": "2026-11-02T04:24:20"
   }
  ]
 }

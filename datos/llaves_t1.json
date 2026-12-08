@@ -78828,5 +78828,132 @@
    "org": "juega",
    "v": 1
   }
+ },
+ "771": {
+  "dia": "2026-12-08",
+  "escala": "8-15",
+  "fecha": "08/12",
+  "links": [
+   "https://discord.com/channels/1283205153624952975/1337126410354950195/1579961547751686248"
+  ],
+  "n": 771,
+  "nombre": "FVS MATHIAS CUP SOCOPO",
+  "participantes": 12,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Assuan",
+       "•••CUARTOS•••",
+       "MCO"
+      ],
+      "Assuan",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Refran",
+       "Leyenda"
+      ],
+      "Refran",
+      ""
+     ],
+     [
+      [
+       "Blaxx",
+       "Noah 🇻🇪"
+      ],
+      "Blaxx",
+      ""
+     ],
+     [
+      [
+       "Prosu y colesito y bloody",
+       "Dios 🇲🇽"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Assuan",
+       "Refran"
+      ],
+      "Assuan",
+      ""
+     ],
+     [
+      [
+       "Bloody prosu saz la conciencia",
+       "Blaxx🇨🇱"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "bloody prosu y saz",
+       "Assuan"
+      ],
+      "bloody prosu y saz",
+      "Walk-in 2: bloody prosu y saz"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FVS",
+  "tabla": [
+   [
+    "Assuan",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Refran",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MCO",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Noah 🇻🇪",
+    "Cuartos",
+    2000
+   ],
+   [
+    "•••CUARTOS•••",
+    "Cuartos",
+    2000
+   ],
+   [
+    "bloody prosu y saz",
+    "Campeón",
+    1875
+   ]
+  ],
+  "ver": {
+   "min": 139,
+   "v": 1
+  }
  }
 }

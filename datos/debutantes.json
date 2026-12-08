@@ -3336,15 +3336,16 @@
    "vencido": true
   },
   "Noah": {
+   "chat": "2026-12-08",
    "con": null,
    "cumplido": "",
-   "debut": "2026-10-24T17:26:28+00:00",
+   "debut": "2026-12-08T20:43:07+00:00",
    "did": "",
-   "evento": "19 FUTCARD EDITION - 6 COMPE GAY",
-   "n": 508,
-   "sv": "DDF",
-   "vence": "2026-10-31T17:26:28+00:00",
-   "vencido": true
+   "evento": "FVS MATHIAS CUP SOCOPO",
+   "n": 771,
+   "sv": "FVS",
+   "vence": "2026-12-15T20:43:07+00:00",
+   "vencido": false
   },
   "Number Laden": {
    "avisado": "2026-10-30",
@@ -4848,6 +4849,18 @@
    "vence": "2026-11-21T20:22:29+00:00",
    "vencido": true
   },
+  "bloody prosu y saz": {
+   "chat": "2026-12-08",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-08T20:43:07+00:00",
+   "did": "",
+   "evento": "FVS MATHIAS CUP SOCOPO",
+   "n": 771,
+   "sv": "FVS",
+   "vence": "2026-12-15T20:43:07+00:00",
+   "vencido": false
+  },
   "boemico": {
    "con": null,
    "cumplido": "",
@@ -5619,8 +5632,8 @@
   "•••CUARTOS•••": {
    "avisado": "2026-12-06",
    "chat": "2026-12-05",
-   "con": null,
-   "cumplido": "",
+   "con": 771,
+   "cumplido": "2026-12-08T20:43:07+00:00",
    "debut": "2026-12-06T01:13:34+00:00",
    "did": "",
    "evento": "FVS DEM",

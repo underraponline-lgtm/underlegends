@@ -73150,5 +73150,122 @@
    ]
   ],
   "v": 2
+ },
+ "771": {
+  "antes": {
+   "Assuan": [
+    292,
+    85,
+    true
+   ],
+   "Leyenda": [
+    304,
+    124,
+    true
+   ],
+   "MCO": [
+    7,
+    7,
+    false
+   ],
+   "Refran": [
+    136,
+    193,
+    false
+   ],
+   "•••CUARTOS•••": [
+    725,
+    698,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Assuan",
+    "•••CUARTOS•••",
+    "Assuan"
+   ],
+   [
+    "Assuan",
+    "MCO",
+    "Assuan"
+   ],
+   [
+    "Refran",
+    "Leyenda",
+    "Refran"
+   ],
+   [
+    "Blaxx",
+    "Noah 🇻🇪",
+    "Blaxx"
+   ],
+   [
+    "Assuan",
+    "Refran",
+    "Assuan"
+   ],
+   [
+    "bloody prosu y saz",
+    "Assuan",
+    "bloody prosu y saz"
+   ]
+  ],
+  "ev_antes": {
+   "Assuan": 13,
+   "Leyenda": 24,
+   "MCO": 67,
+   "Refran": 5,
+   "•••CUARTOS•••": 1
+  },
+  "fecha": "08/12",
+  "noche": true,
+  "nombre": "FVS MATHIAS CUP SOCOPO",
+  "num": 771,
+  "participantes": 12,
+  "sello": {
+   "bloody prosu y saz": ""
+  },
+  "sv": "FVS",
+  "t": "2026-12-08T23:08:19Z",
+  "tabla": [
+   [
+    "Assuan",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Refran",
+    "Semifinal",
+    3500
+   ],
+   [
+    "•••CUARTOS•••",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MCO",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Noah 🇻🇪",
+    "Cuartos",
+    2000
+   ],
+   [
+    "bloody prosu y saz",
+    "Campeón",
+    1875
+   ]
+  ],
+  "v": 2
  }
 }
