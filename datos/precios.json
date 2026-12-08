@@ -2,26 +2,6 @@
  "_leeme": "El precio por cabeza: lo arma bot/precios.py en el ciclo (paso 2b4). Las reglas y los números viven en ese archivo.",
  "precios": [
   {
-   "id": 42,
-   "cabeza": "MCO",
-   "monto": 500,
-   "t": "2026-11-08T03:36:44Z",
-   "fin": "2026-11-09T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "PRAISERIZA",
-     500
-    ]
-   ],
-   "ev": {
-    "n": 593,
-    "nombre": "QCYO RAPEEN 12",
-    "sv": "FFA",
-    "t": "2026-11-09T03:16:00Z"
-   }
-  },
-  {
    "id": 43,
    "cabeza": "araya",
    "monto": 2500,
@@ -479,7 +459,6 @@
   }
  ],
  "suma": {
-  "PRAISERIZA": 500,
   "Artezzy": 2500,
   "Fazer": 1000,
   "rodrilp": 500,
