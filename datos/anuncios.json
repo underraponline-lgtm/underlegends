@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-08T16:26:23+00:00",
+ "cuando": "2026-12-08T16:56:04+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8771,7 +8771,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "SCZ",
+   "autor": "SCZ 23",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8795,7 +8795,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "SCZ",
+   "autor": "SCZ 23",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8819,7 +8819,7 @@
    "fecha": "",
    "premios": "ROL @TUPUTAMADRE ROL",
    "staff": {},
-   "autor": "SCZ",
+   "autor": "SCZ 23",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8843,7 +8843,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "SCZ",
+   "autor": "SCZ 23",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8891,7 +8891,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "SCZ",
+   "autor": "SCZ 23",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -9603,6 +9603,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "FFA",
+   "canal": "✦📢—anuncios",
+   "tit": "🍺🔥 HEINEKEN FREE | FECHA 1 🔥🍺",
+   "tx": "¡Finalizó la primera jornada (1v1) y así arranca la lucha por el título! 🏆 PODIO Y DESTACADOS DE LA FECHA 1 🥇 Campeón: zafeyn 🇨🇱 (+11 pts) 🥈 Subcampeón: Park-Ji Sung 🇰🇷 (+8 pts) 🔥 MVP de la Fecha: Abyssus 🇺🇸 (+1 pt extra",
+   "cuando": "2026-12-08T16:32:04",
+   "msg_id": "1579898368170397738",
+   "link": "https://discord.com/channels/1468472442925092958/1468478722884501709/1579898368170397738"
+  },
+  {
    "servidor": "DW",
    "canal": "「🔔」ANUNCIOS",
    "tit": "TABLA DE LA JORNADA 4",
@@ -9781,15 +9790,6 @@
    "cuando": "2026-12-01T23:32:17",
    "msg_id": "1577467404898795541",
    "link": "https://discord.com/channels/1558593868587339868/1558598645874430013/1577467404898795541"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦⚡—novedades",
-   "tit": "TEMPORADA 1 - ASCENSO",
-   "tx": "Anunciamos que hoy a las <t:1796173200:t> finaliza la temporada 1 del ranking por ende las competencias que se realicen hoy valdrán el doble de puntos. Pero tranqui esto no significa que hoy acaban las competencias en ff",
-   "cuando": "2026-12-01T14:17:45",
-   "msg_id": "1577327854440546374",
-   "link": "https://discord.com/channels/1468472442925092958/1575472914764140554/1577327854440546374"
   },
   {
    "servidor": "WOF",
@@ -10301,7 +10301,7 @@
    "servidor": "FDS",
    "canal": "✅╏inscripciones-express",
    "texto": "Vilca",
-   "quien": "vilca_16",
+   "quien": "camiiii_vg",
    "discord_id": "846870712950194196",
    "msg_id": "1579667941597647031",
    "cuando": "2026-12-08T01:16:26"
@@ -10705,19 +10705,19 @@
   {
    "servidor": "FDS",
    "canal": "✅╏inscripciones-express",
-   "texto": "CrisZJ🇵🇪",
-   "quien": "criszjono",
-   "discord_id": "1462237816829513971",
-   "msg_id": "1579632409757089894",
+   "texto": "Dios 🇲🇽",
+   "quien": "dan666._",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1579632408121319565",
    "cuando": "2026-12-07T22:55:14"
   },
   {
    "servidor": "FDS",
    "canal": "✅╏inscripciones-express",
-   "texto": "Dios 🇲🇽",
-   "quien": "dan666._",
-   "discord_id": "1204164715350196284",
-   "msg_id": "1579632408121319565",
+   "texto": "CrisZJ🇵🇪",
+   "quien": "criszjono",
+   "discord_id": "1462237816829513971",
+   "msg_id": "1579632409757089894",
    "cuando": "2026-12-07T22:55:14"
   },
   {

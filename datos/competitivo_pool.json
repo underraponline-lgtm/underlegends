@@ -2774,8 +2774,8 @@
    "fg": 5,
    "fp": 4,
    "mata": 1,
-   "riv": 67,
-   "venc": 40,
+   "riv": 68,
+   "venc": 41,
    "vengo": 5
   },
   "tg_p": {
@@ -6823,17 +6823,17 @@
    "dg": 7,
    "fg": 1,
    "mata": 2,
-   "riv": 11,
+   "riv": 14,
    "venc": 7
   },
   "tg_p": {
-   "paises": 5,
+   "paises": 7,
    "paisesg": 3,
    "primer": true
   },
   "nac": {
-   "evn": 0,
-   "evi": 9,
+   "evn": 1,
+   "evi": 10,
    "com": 0,
    "top": [
     6,
@@ -9275,9 +9275,9 @@
    "pionero": true
   },
   "nac": {
-   "evn": 1,
+   "evn": 2,
    "evi": 26,
-   "com": 0,
+   "com": 1,
    "top": [
     1,
     "co"
@@ -9446,7 +9446,7 @@
    "bestia": 1,
    "clasico": 4,
    "dg": 6,
-   "riv": 28,
+   "riv": 26,
    "venc": 6,
    "vengo": 1
   },
@@ -9456,7 +9456,7 @@
   },
   "nac": {
    "evn": 9,
-   "evi": 37,
+   "evi": 35,
    "com": 1,
    "top": [
     1,
