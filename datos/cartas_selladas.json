@@ -24,7 +24,7 @@
    "competitivo": "f1f6c6e798d2:a8cac9f8e10a",
    "pais": "191631486fe4:0692d60fefa4",
    "servidor": "4a127a44d902:d5821bf6a6ae:c0bf45",
-   "temporada": "f468f8e3cdda:fc80e10c1b4e"
+   "temporada": "6a7015baa2b5:fc80e10c1b4e"
   },
   "ARDEAN": {
    "competitivo": "7e6fd3a14e17:a8cac9f8e10a",
@@ -74,7 +74,7 @@
   "Agus": {
    "competitivo": "ce0ab4777005:a8cac9f8e10a",
    "pais": "f0ebfeac0df8:0692d60fefa4",
-   "servidor": "33df1a88a5be:d5821bf6a6ae:35630e",
+   "servidor": "f9278bca077e:d5821bf6a6ae:35630e",
    "temporada": "84fb11ab0c44:fc80e10c1b4e"
   },
   "Aktybo": {
@@ -1089,7 +1089,7 @@
   "Liberia": {
    "competitivo": "06444b5bdf30:a8cac9f8e10a",
    "pais": "40ed34056164:0692d60fefa4",
-   "servidor": "f26ccebbd5f5:d5821bf6a6ae:c09f56",
+   "servidor": "2c41bcabb6b7:d5821bf6a6ae:c09f56",
    "temporada": "6e9f70929d72:fc80e10c1b4e"
   },
   "Lil Drako": {
@@ -1325,7 +1325,7 @@
   "Motera": {
    "competitivo": "a7a15b4f0de9:a8cac9f8e10a",
    "pais": "9d7723349db0:0692d60fefa4",
-   "servidor": "16e85434a516:d5821bf6a6ae:03b4e8",
+   "servidor": "b8ca2f962c19:d5821bf6a6ae:03b4e8",
    "temporada": "0964e4ae7bb9:fc80e10c1b4e"
   },
   "Mspedrito": {
@@ -1504,7 +1504,7 @@
   "Panchok": {
    "competitivo": "d27d0e8a6bc4:a8cac9f8e10a",
    "pais": "e5cb31dc310c:0692d60fefa4",
-   "servidor": "17e8fcbb7baa:d5821bf6a6ae:27842c",
+   "servidor": "6d2b970c3bcc:d5821bf6a6ae:27842c",
    "temporada": "776a0a190dc9:fc80e10c1b4e"
   },
   "Paria": {},
@@ -1928,7 +1928,7 @@
   "Trot": {
    "competitivo": "0206c5f71d7a:a8cac9f8e10a",
    "pais": "fdeaf973f5bb:0692d60fefa4",
-   "servidor": "3a8129558964:d5821bf6a6ae:c0bf45",
+   "servidor": "d75e01716390:d5821bf6a6ae:c0bf45",
    "temporada": "df0f1978af89:fc80e10c1b4e"
   },
   "Tuca": {},
@@ -2083,7 +2083,7 @@
   "Zamo": {
    "competitivo": "da5a0a47c37c:a8cac9f8e10a",
    "pais": "1634c8e3060b:0692d60fefa4",
-   "servidor": "500539cfe267:d5821bf6a6ae:c23663",
+   "servidor": "32dd77f6cea7:d5821bf6a6ae:c23663",
    "temporada": "923b12cc5f91:fc80e10c1b4e"
   },
   "Zanet": {},
@@ -2313,5 +2313,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-08T02:56:53+00:00"
+ "cuando": "2026-12-08T03:04:30+00:00"
 }
