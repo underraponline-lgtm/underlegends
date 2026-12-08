@@ -7,7 +7,7 @@
   "7UfimtGYHZc",
   "7jouaVJm7DY",
   "7qydqF5m5bA",
-  "8cIREqx9RMQ",
+  "AbS-Wn_C5a8",
   "FheONYPQ3a8",
   "GXymA9Pj25A",
   "Heye5aNmWo0",
@@ -29,6 +29,7 @@
   "w4RqP96Z6hg",
   "wBdDx8cSQaY",
   "x5h7UMW5fL4",
+  "8cIREqx9RMQ",
   "hJCWaddQgw0",
   "DIoy66lmfes",
   "Naj16Z5qPvU",
@@ -2356,6 +2357,10 @@
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
    [
+    "AbS-Wn_C5a8",
+    "LAST vs Marcos · Cuartos · BATALLA 1 #batallasderap #freestyle"
+   ],
+   [
     "fUuxyOIHCsg",
     "Leonart + Xervoe vs Under + DarnBless · Cuartos · DESGRACIAS EN TOKYO VOL 37 2VS2 #batallasderap"
    ],
@@ -4438,11 +4443,11 @@
   ],
   "10TMZh1WcLY": [
    "2026-12-02T16:05:40Z",
-   56
+   57
   ],
   "1uzIgdRc0pQ": [
    "2026-12-07T08:23:34Z",
-   23
+   24
   ],
   "1yWJEy1CJYk": [
    "2026-07-27T00:08:34Z",
@@ -4572,6 +4577,10 @@
    "2026-11-19T05:41:36Z",
    53
   ],
+  "AbS-Wn_C5a8": [
+   "2026-12-08T18:53:20Z",
+   0
+  ],
   "B-UJpLE2nmU": [
    "2026-11-28T04:30:32Z",
    16
@@ -4622,7 +4631,7 @@
   ],
   "FheONYPQ3a8": [
    "2026-12-06T13:24:12Z",
-   29
+   30
   ],
   "GTqWZREJx5k": [
    "2024-01-29T23:47:24Z",
@@ -4706,7 +4715,7 @@
   ],
   "Pt82_4XWvaQ": [
    "2026-12-06T07:53:56Z",
-   123
+   124
   ],
   "Qw_9VxH6Ngs": [
    "2026-11-22T23:08:30Z",
@@ -4738,7 +4747,7 @@
   ],
   "SphFIq_8hXE": [
    "2026-12-08T07:23:36Z",
-   5
+   4
   ],
   "TJNNzEhLWCQ": [
    "2026-11-16T08:59:19Z",
@@ -4794,7 +4803,7 @@
   ],
   "Y7S-YKqzDls": [
    "2026-12-03T09:00:26Z",
-   36
+   38
   ],
   "YJpVAmGAu3w": [
    "2026-12-02T17:58:47Z",
@@ -4966,7 +4975,7 @@
   ],
   "iuAwCwT3XPM": [
    "2026-12-07T02:54:37Z",
-   44
+   43
   ],
   "iunwALNi7Yg": [
    "2026-11-26T10:55:08Z",
@@ -5492,6 +5501,9 @@
   ],
   "Kyss": [
    "R3z_U0aXcdk"
+  ],
+  "LAST": [
+   "AbS-Wn_C5a8"
   ],
   "LRS": [
    "kyID3i9F9GA"
@@ -6663,6 +6675,13 @@
    [
     "Juasmio",
     "BM"
+   ]
+  ],
+  "AbS-Wn_C5a8": [
+   "LAST vs Marcos · Cuartos · BATALLA 1 #batallasderap #freestyle",
+   "DRA",
+   [
+    "LAST"
    ]
   ],
   "AldoytTlyLI": [
@@ -10423,5 +10442,5 @@
    ]
   ]
  },
- "visto": "2026-12-08T18:30:38+00:00"
+ "visto": "2026-12-08T18:59:06+00:00"
 }

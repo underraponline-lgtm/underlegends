@@ -119,13 +119,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "80ad9e6c462a0241",
+   "firma": "82d4d96bfe59f17f",
    "hilo": "1579265987377897493",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-6bbba7fd1b.png",
-   "img_h": "6bbba7fd1b",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-8bb7e84c0d.png",
+   "img_h": "8bb7e84c0d",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-08T18:03:56Z",
+   "t": "2026-12-08T19:04:54Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -143,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "4e4f8ffa29598215",
+ "info_h": "c8f27b65a12044ec",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -192,13 +192,13 @@
    "titulo": "[FDS] FDS México"
   },
   "fds-peru": {
-   "firma": "1a073c02646c806a",
+   "firma": "ef45b60d546abaf4",
    "hilo": "1576364377030787203",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fdsperu-60bf10b6fa.png",
-   "img_h": "60bf10b6fa",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fdsperu-fd5d05c006.png",
+   "img_h": "fd5d05c006",
    "mas": [],
    "msg": "1576364377030787203",
-   "t": "2026-12-04T00:02:50Z",
+   "t": "2026-12-08T19:04:50Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721726",
@@ -605,5 +605,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-08T18:03:57Z"
+ "t": "2026-12-08T19:04:55Z"
 }
