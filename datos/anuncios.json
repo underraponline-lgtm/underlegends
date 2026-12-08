@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-08T01:32:44+00:00",
+ "cuando": "2026-12-08T01:56:09+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -6011,7 +6011,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "cuervo",
+   "autor": "wisemindcuervo",
    "staff_cuentas": {},
    "categoria_id": "1283208296714600560"
   },
@@ -6035,7 +6035,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "cuervo",
+   "autor": "wisemindcuervo",
    "staff_cuentas": {},
    "categoria_id": "1283208296714600560"
   },
@@ -6059,7 +6059,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "cuervo",
+   "autor": "wisemindcuervo",
    "staff_cuentas": {},
    "categoria_id": "1283208296714600560"
   },
@@ -6083,7 +6083,7 @@
    "fecha": "OFICIAL RED BULL INTER T11",
    "premios": "",
    "staff": {},
-   "autor": "cuervo",
+   "autor": "wisemindcuervo",
    "staff_cuentas": {},
    "categoria_id": "1283208296714600560"
   },
@@ -7256,7 +7256,7 @@
      "id": "987149314591719474"
     },
     {
-     "n": "VILCA | 77",
+     "n": "BILK",
      "id": "846870712950194196"
     }
    ],
@@ -8927,7 +8927,7 @@
    "fecha": "Este Viernes",
    "premios": "",
    "staff": {},
-   "autor": "cuervo",
+   "autor": "wisemindcuervo",
    "staff_cuentas": {},
    "categoria_id": "1540168156914655325"
   },
@@ -8975,7 +8975,7 @@
    "fecha": "hoy",
    "premios": "",
    "staff": {},
-   "autor": "cuervo",
+   "autor": "wisemindcuervo",
    "staff_cuentas": {},
    "categoria_id": "1540168156914655325"
   },
@@ -9095,7 +9095,7 @@
    "fecha": "Hoy",
    "premios": "",
    "staff": {},
-   "autor": "cuervo",
+   "autor": "wisemindcuervo",
    "staff_cuentas": {},
    "categoria_id": "1540168156914655325"
   },
@@ -9359,7 +9359,7 @@
    "fecha": "Hoy",
    "premios": "",
    "staff": {},
-   "autor": "cuervo",
+   "autor": "wisemindcuervo",
    "staff_cuentas": {},
    "categoria_id": "1540168156914655325"
   },
@@ -9455,7 +9455,7 @@
    "fecha": "Hoy",
    "premios": "",
    "staff": {},
-   "autor": "cuervo",
+   "autor": "wisemindcuervo",
    "staff_cuentas": {},
    "categoria_id": "1540168156914655325"
   },
@@ -9838,6 +9838,60 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "nc🇰🇷+gocho🇰🇷 <@1574183742329852005> <@1324178951119175711>",
+   "quien": "nc02467",
+   "discord_id": "1574183742329852005",
+   "msg_id": "1579677353955696755",
+   "cuando": "2026-12-08T01:53:50"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Eze 🇦🇷",
+   "quien": "shinshakaru",
+   "discord_id": "341753322148986881",
+   "msg_id": "1579677330710995098",
+   "cuando": "2026-12-08T01:53:44"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "nc🇰🇷+ezee🇰🇷 <@1574183742329852005> <@341753322148986881>",
+   "quien": "nc02467",
+   "discord_id": "1574183742329852005",
+   "msg_id": "1579676611262025860",
+   "cuando": "2026-12-08T01:50:53"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "trelok 🇨🇴 + Lil Monja 🇦🇷",
+   "quien": "fibonacci_______________",
+   "discord_id": "597257327464284163",
+   "msg_id": "1579674969657450682",
+   "cuando": "2026-12-08T01:44:21"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "Zoro🇦🇷",
+   "quien": "luisitomr",
+   "discord_id": "534877328598237207",
+   "msg_id": "1579673234486599791",
+   "cuando": "2026-12-08T01:37:28"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "Mc arepa",
+   "quien": "abraham_e29_03496",
+   "discord_id": "1489469731168845894",
+   "msg_id": "1579672923902316595",
+   "cuando": "2026-12-08T01:36:13"
+  },
   {
    "servidor": "URBF",
    "canal": "《📑》Inscripciones",
@@ -45783,60 +45837,6 @@
    "discord_id": "792195339717312512",
    "msg_id": "1566513557208826088",
    "cuando": "2026-11-01T18:05:36"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Como descargar mods de Friday night funkin 🇵🇪",
-   "quien": "equisde_xd23",
-   "discord_id": "1439048698142134436",
-   "msg_id": "1566513500145061959",
-   "cuando": "2026-11-01T18:05:22"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Nxuz 🇵🇪",
-   "quien": "elinzano1009",
-   "discord_id": "1089661639508377630",
-   "msg_id": "1566513490427117722",
-   "cuando": "2026-11-01T18:05:20"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Number 🇻🇪 (ya creo canales)",
-   "quien": "numbyng",
-   "discord_id": "1310075576991875144",
-   "msg_id": "1566513474920521853",
-   "cuando": "2026-11-01T18:05:16"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Lso🇦🇷",
-   "quien": "mixso.1",
-   "discord_id": "1375242152518357066",
-   "msg_id": "1566513457099178217",
-   "cuando": "2026-11-01T18:05:12"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "ADRIAGNER🇳🇮",
-   "quien": "adriagner",
-   "discord_id": "1316490165836972104",
-   "msg_id": "1566513442829901966",
-   "cuando": "2026-11-01T18:05:09"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Number 🇻🇪",
-   "quien": "numbyng",
-   "discord_id": "1310075576991875144",
-   "msg_id": "1566501059596132555",
-   "cuando": "2026-11-01T17:15:56"
   }
  ]
 }
