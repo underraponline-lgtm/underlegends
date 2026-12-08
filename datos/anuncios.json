@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-08T19:59:39+00:00",
+ "cuando": "2026-12-08T20:25:45+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -5060,6 +5060,42 @@
    "categoria_id": "1309234419525222477"
   },
   {
+   "nombre": "FVS MATHIAS CUP 3.0 Cupo Socopo",
+   "servidor": "FVS",
+   "canal": "「📢」Anuncios",
+   "msg_id": "1579952696713019416",
+   "cuando": "2026-12-08T20:07:56",
+   "canal_id": "1337126096373809284",
+   "guild_id": "1283205153624952975",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "c8f035765c7a24b7",
+   "cupos_texto": "12 O MENOS",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "D",
+   "modalidad": "MULTIVERSE",
+   "horario": "",
+   "fecha": "",
+   "premios": "",
+   "staff": {
+    "jurado": [
+     "1- YO"
+    ],
+    "dj": [
+     "1-Yo"
+    ],
+    "host": [
+     "1-Yo"
+    ]
+   },
+   "autor": "Mathias",
+   "staff_cuentas": {},
+   "categoria_id": "1337125417018200166",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-08T16:12:47"
+  },
+  {
    "nombre": "RED BULL 5 VIDAS EDICION 01",
    "servidor": "FVS",
    "canal": "「📢」Anuncios",
@@ -5984,49 +6020,6 @@
    "autor": "Bloody",
    "staff_cuentas": {
     "Bloody": "692881329573986317"
-   },
-   "categoria_id": "1337125417018200166",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:12:47"
-  },
-  {
-   "nombre": "Copa Juicio Final",
-   "servidor": "FVS",
-   "canal": "「📢」Anuncios",
-   "msg_id": "1531860421122986004",
-   "cuando": "2026-07-29T03:06:24",
-   "canal_id": "1337126096373809284",
-   "guild_id": "1283205153624952975",
-   "organizador": "MC Glock",
-   "orgs": [
-    {
-     "n": "MC Glock",
-     "id": ""
-    }
-   ],
-   "autor_h": "317bd50868cfdc21",
-   "cupos_texto": "8",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "F",
-   "modalidad": "1v1",
-   "horario": "",
-   "fecha": "En 15 minutos",
-   "premios": "puntos de ascenso",
-   "staff": {
-    "jurado": [
-     "MC Glock"
-    ],
-    "dj": [
-     "MC Glock"
-    ],
-    "host": [
-     "MC Glock"
-    ]
-   },
-   "autor": "MC Glock",
-   "staff_cuentas": {
-    "MC Glock": "1520281483309224017"
    },
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
@@ -9874,6 +9867,51 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "CINEXFILO 🇻🇪",
+   "quien": "cinexfilosanity",
+   "discord_id": "781971857519804417",
+   "msg_id": "1579954664471003207",
+   "cuando": "2026-12-08T20:15:46"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "MCO 🇦🇷",
+   "quien": "mcorap",
+   "discord_id": "1048744067313451050",
+   "msg_id": "1579953383316660366",
+   "cuando": "2026-12-08T20:10:40"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Dios 🇲🇽",
+   "quien": "dan666._",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1579953341042131026",
+   "cuando": "2026-12-08T20:10:30"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "RFran 🇪🇸",
+   "quien": "rffran",
+   "discord_id": "1251917252664623165",
+   "msg_id": "1579952835825639446",
+   "cuando": "2026-12-08T20:08:30"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Assuan 🇨🇱",
+   "quien": ".assuan._08335",
+   "discord_id": "1266557884058046507",
+   "msg_id": "1579952804187869327",
+   "cuando": "2026-12-08T20:08:22"
+  },
   {
    "servidor": "FVS",
    "canal": "「📜」Inscripciones",
@@ -45828,51 +45866,6 @@
    "discord_id": "989640104765177956",
    "msg_id": "1566622551499866183",
    "cuando": "2026-11-02T01:18:42"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "AFR 🇨🇱",
-   "quien": "afr777_.",
-   "discord_id": "1378395662592512151",
-   "msg_id": "1566622480511017021",
-   "cuando": "2026-11-02T01:18:25"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "KEIDER🇧🇷",
-   "quien": "mc.luisito",
-   "discord_id": "1437913232407920770",
-   "msg_id": "1566622461527855155",
-   "cuando": "2026-11-02T01:18:21"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "No me gusta el fleiva 🇻🇪",
-   "quien": "numbyng",
-   "discord_id": "1310075576991875144",
-   "msg_id": "1566622449313775708",
-   "cuando": "2026-11-02T01:18:18"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Estroncio PY🇵🇾",
-   "quien": "pelotadel_10_68491",
-   "discord_id": "1373340031413911624",
-   "msg_id": "1566622365700325387",
-   "cuando": "2026-11-02T01:17:58"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "El novio de tu novia 🇧🇧",
-   "quien": "goksito_8",
-   "discord_id": "1325042155819106324",
-   "msg_id": "1566622347836915816",
-   "cuando": "2026-11-02T01:17:54"
   }
  ]
 }
