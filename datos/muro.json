@@ -569,14 +569,6 @@
 "temporada"
 ]
 },
-"mcarepa": {
-"rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "masino": {
 "rg": "B",
 "c": [
@@ -612,6 +604,14 @@
 "c": [
 "competitivo",
 "pais",
+"servidor",
+"temporada"
+]
+},
+"mcarepa": {
+"rg": "",
+"c": [
+"competitivo",
 "servidor",
 "temporada"
 ]
