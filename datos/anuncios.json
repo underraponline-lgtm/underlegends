@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-08T20:25:45+00:00",
+ "cuando": "2026-12-08T20:55:48+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9867,6 +9867,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "colesito🇨🇴",
+   "quien": "colesito",
+   "discord_id": "790016013680771102",
+   "msg_id": "1579964015881228360",
+   "cuando": "2026-12-08T20:52:55"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Blaxx🇨🇱",
+   "quien": "2026queseamejor",
+   "discord_id": "1152904598806335548",
+   "msg_id": "1579961623899279583",
+   "cuando": "2026-12-08T20:43:25"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Noah 🇻🇪",
+   "quien": "noah_mc1",
+   "discord_id": "1442289655239147650",
+   "msg_id": "1579957107510218943",
+   "cuando": "2026-12-08T20:25:28"
+  },
   {
    "servidor": "FVS",
    "canal": "「📜」Inscripciones",
@@ -45839,33 +45866,6 @@
    "discord_id": "1286348537499488299",
    "msg_id": "1566623084687925380",
    "cuando": "2026-11-02T01:20:49"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Ezze 🇦🇷",
-   "quien": "ezze_2003",
-   "discord_id": "1564832348766343232",
-   "msg_id": "1566622722044207106",
-   "cuando": "2026-11-02T01:19:23"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Lewito primera xfa 🇦🇷",
-   "quien": "l3wito",
-   "discord_id": "1086485696572817418",
-   "msg_id": "1566622671251316778",
-   "cuando": "2026-11-02T01:19:11"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "gus 🇺🇾 (primera)",
-   "quien": "agusdema",
-   "discord_id": "989640104765177956",
-   "msg_id": "1566622551499866183",
-   "cuando": "2026-11-02T01:18:42"
   }
  ]
 }
