@@ -2229,10 +2229,12 @@
    ],
    "semillero": {
     "nuevos": {
-     "FDS": 3
+     "FDS": 3,
+     "FVS": 1
     },
     "gente": {
-     "FDS": 13
+     "FDS": 13,
+     "FVS": 7
     },
     "gana": "FDS"
    },
@@ -2248,7 +2250,7 @@
     "FFA": 0,
     "FFS": 0,
     "FRZ": 0,
-    "FVS": 0,
+    "FVS": 7,
     "LKR": 0,
     "SGR": 0,
     "SR": 0,

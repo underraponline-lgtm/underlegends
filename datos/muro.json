@@ -560,6 +560,10 @@
 "rg": "C",
 "c": []
 },
+"assuan": {
+"rg": "C",
+"c": []
+},
 "polosport": {
 "rg": "C",
 "c": [
@@ -656,10 +660,6 @@
 "servidor",
 "temporada"
 ]
-},
-"assuan": {
-"rg": "C",
-"c": []
 },
 "mcnadie": {
 "rg": "C",
@@ -8709,16 +8709,16 @@
 "a": 521
 },
 {
+"n": "Noah",
+"k": "",
+"de": 695,
+"a": 543
+},
+{
 "n": "Refran",
 "k": "refran",
 "de": 136,
 "a": 126
-},
-{
-"n": "Noah 🇻🇪",
-"k": "",
-"de": 695,
-"a": 690
 }
 ],
 "sorpresas": [

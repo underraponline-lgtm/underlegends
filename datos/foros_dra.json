@@ -119,13 +119,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "b34064727f80712b",
+   "firma": "6b1308bb7bebc8b3",
    "hilo": "1579265987377897493",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-6bbba7fd1b.png",
-   "img_h": "6bbba7fd1b",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-8bb7e84c0d.png",
+   "img_h": "8bb7e84c0d",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-08T22:36:35Z",
+   "t": "2026-12-08T23:36:00Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -143,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "4ed7ab64f3f66d63",
+ "info_h": "157794ff536ed103",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -334,13 +334,13 @@
    "titulo": "[SNK] Snake League Generations"
   },
   "snake-new-chapter": {
-   "firma": "a06a08f04273e990",
+   "firma": "5b0ff327a1e2353f",
    "hilo": "1576364334014009395",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-c46b227a88.png",
-   "img_h": "c46b227a88",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-4106e44122.png",
+   "img_h": "4106e44122",
    "mas": [],
    "msg": "1576364334014009395",
-   "t": "2026-11-30T01:06:03Z",
+   "t": "2026-12-08T23:35:56Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193831",
@@ -498,13 +498,13 @@
    "titulo": "[FRZ] Freestyle Zone"
   },
   "FVS": {
-   "firma": "db9644a2e79ecaea",
+   "firma": "6b7c1f5deea57c10",
    "hilo": "1576365482129363104",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fvs-6e5e356f28.png",
    "img_h": "6e5e356f28",
    "mas": [],
    "msg": "1576365482129363104",
-   "t": "2026-12-07T17:11:53Z",
+   "t": "2026-12-08T23:36:04Z",
    "tags": [
     "1501024637276917831"
    ],
@@ -538,13 +538,13 @@
    "titulo": "[SGR] Salgado Records"
   },
   "SR": {
-   "firma": "fcef08f79066bdcb",
+   "firma": "fe029880866ea8dd",
    "hilo": "1576365397785968668",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/sr-65867621b7.png",
    "img_h": "65867621b7",
    "mas": [],
    "msg": "1576365397785968668",
-   "t": "2026-12-08T02:05:32Z",
+   "t": "2026-12-08T23:36:02Z",
    "tags": [
     "1501024637276917831",
     "1576364121161732117"
@@ -605,5 +605,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-08T22:36:42Z"
+ "t": "2026-12-08T23:36:05Z"
 }

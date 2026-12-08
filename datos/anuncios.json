@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-08T23:09:32+00:00",
+ "cuando": "2026-12-08T23:26:10+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -5060,35 +5060,25 @@
    "categoria_id": "1309234419525222477"
   },
   {
-   "nombre": "FVS MATHIAS CUP 4.0 Cupo Pedraza la vieja",
+   "nombre": "compe Mathias",
    "servidor": "FVS",
    "canal": "「📢」Anuncios",
-   "msg_id": "1579980230834258103",
-   "cuando": "2026-12-08T21:57:21",
+   "msg_id": "1580001967110094910",
+   "cuando": "2026-12-08T23:23:43",
    "canal_id": "1337126096373809284",
    "guild_id": "1283205153624952975",
    "organizador": "",
    "orgs": [],
    "autor_h": "c8f035765c7a24b7",
-   "cupos_texto": "16 O MENOS",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "D",
-   "modalidad": "DUPLAS",
-   "horario": "00 España",
+   "cupos_texto": "8 / 16",
+   "inscriptos": 8,
+   "cupo_total": 16,
+   "rango": "",
+   "modalidad": "",
+   "horario": "",
    "fecha": "",
    "premios": "",
-   "staff": {
-    "jurado": [
-     "1- YO"
-    ],
-    "dj": [
-     "1-Yo"
-    ],
-    "host": [
-     "1-Yo"
-    ]
-   },
+   "staff": {},
    "autor": "Mathias",
    "staff_cuentas": {},
    "categoria_id": "1337125417018200166",
@@ -9822,6 +9812,60 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Molusco 🇦🇷",
+   "quien": "moluscoanvriento_79058",
+   "discord_id": "1363285354442133778",
+   "msg_id": "1580002223461630052",
+   "cuando": "2026-12-08T23:24:45"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Vlade 🇨🇴",
+   "quien": "vladeink",
+   "discord_id": "1382511700519030824",
+   "msg_id": "1580002118704824452",
+   "cuando": "2026-12-08T23:24:20"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Blaxx🇨🇱",
+   "quien": "2026queseamejor",
+   "discord_id": "1152904598806335548",
+   "msg_id": "1580002066057924790",
+   "cuando": "2026-12-08T23:24:07"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Dyzz🇨🇱",
+   "quien": "dyzzmc",
+   "discord_id": "1525996330042921081",
+   "msg_id": "1580002049259470942",
+   "cuando": "2026-12-08T23:24:03"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "herrera 🇨🇴",
+   "quien": "eldimo.14",
+   "discord_id": "724659708128133290",
+   "msg_id": "1580002048454426729",
+   "cuando": "2026-12-08T23:24:03"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Jupiter 🇲🇽",
+   "quien": "jupiter2417tj",
+   "discord_id": "1413305434881658960",
+   "msg_id": "1580002036588482581",
+   "cuando": "2026-12-08T23:24:00"
+  },
   {
    "servidor": "FVS",
    "canal": "「📜」Inscripciones",
@@ -45767,60 +45811,6 @@
    "discord_id": "1523082259870257315",
    "msg_id": "1566695833951404086",
    "cuando": "2026-11-02T06:09:54"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "mats🇺🇾",
-   "quien": "matttt.15",
-   "discord_id": "597240876573392946",
-   "msg_id": "1566695815441813537",
-   "cuando": "2026-11-02T06:09:50"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Dyzz🇨🇱",
-   "quien": "dyzzmc",
-   "discord_id": "1525996330042921081",
-   "msg_id": "1566695772144013434",
-   "cuando": "2026-11-02T06:09:39"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "tam🇻🇪",
-   "quien": "tuabuelamuerta12",
-   "discord_id": "505444041719021569",
-   "msg_id": "1566676729123184703",
-   "cuando": "2026-11-02T04:53:59"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "erian 🇦🇫",
-   "quien": "deslanofthemind",
-   "discord_id": "1055474244089286706",
-   "msg_id": "1566674339435388939",
-   "cuando": "2026-11-02T04:44:29"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "okam🇨🇷",
-   "quien": "okam77_25976",
-   "discord_id": "1512148565890306153",
-   "msg_id": "1566671981946994760",
-   "cuando": "2026-11-02T04:35:07"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "mats🇺🇾",
-   "quien": "matttt.15",
-   "discord_id": "597240876573392946",
-   "msg_id": "1566671908840153099",
-   "cuando": "2026-11-02T04:34:50"
   }
  ]
 }

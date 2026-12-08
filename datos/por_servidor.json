@@ -1516,6 +1516,7 @@
     "pts": 10000,
     "racha": "1/1",
     "tg": {
+     "dv": true,
      "fin": 1,
      "nuevo": true
     }
@@ -11677,6 +11678,7 @@
     "pts": 10800,
     "racha": "0/1",
     "tg": {
+     "dv": true,
      "fin": 1,
      "fund": true
     }
@@ -12416,6 +12418,7 @@
     "pts": 44188,
     "racha": "3/3",
     "tg": {
+     "dv": true,
      "fin": 3,
      "fund": true,
      "llave": true
@@ -13264,9 +13267,7 @@
     "pod": 0,
     "pts": 3850,
     "racha": "0/0"
-   }
-  },
-  "Noah 🇻🇪": {
+   },
    "FVS": {
     "duelos": "0/1",
     "ev": 1,
