@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-08T19:26:10+00:00",
+ "cuando": "2026-12-08T19:46:18+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4565,7 +4565,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "Evan†geline",
+   "autor": "MINIBOY",
    "staff_cuentas": {},
    "categoria_id": "1469944166137073857"
   },
@@ -9874,6 +9874,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Molusco 🇦🇷",
+   "quien": "moluscoanvriento_79058",
+   "discord_id": "1363285354442133778",
+   "msg_id": "1579942495901450323",
+   "cuando": "2026-12-08T19:27:24"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -45864,15 +45873,6 @@
    "discord_id": "1325042155819106324",
    "msg_id": "1566622347836915816",
    "cuando": "2026-11-02T01:17:54"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Soul B 🇨🇱",
-   "quien": "sj.2008_",
-   "discord_id": "645308964141137952",
-   "msg_id": "1566622332624306287",
-   "cuando": "2026-11-02T01:17:50"
   }
  ]
 }
