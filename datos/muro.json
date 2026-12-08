@@ -204,6 +204,15 @@
 "temporada"
 ]
 },
+"sinlimites": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "tam": {
 "rg": "B",
 "c": []
@@ -220,15 +229,6 @@
 "nc": {
 "rg": "D",
 "c": []
-},
-"sinlimites": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "molusco": {
 "rg": "B",
@@ -926,12 +926,12 @@
 "rg": "",
 "c": []
 },
-"magic": {
-"rg": "E",
-"c": []
-},
 "leyenda": {
 "rg": "",
+"c": []
+},
+"magic": {
+"rg": "E",
 "c": []
 },
 "blitz": {
@@ -1011,6 +1011,10 @@
 "servidor",
 "temporada"
 ]
+},
+"giansito": {
+"rg": "",
+"c": []
 },
 "tmaxturbopn": {
 "rg": "",
@@ -1103,10 +1107,6 @@
 },
 "sultan": {
 "rg": "E",
-"c": []
-},
-"giansito": {
-"rg": "",
 "c": []
 },
 "cj": {
@@ -8759,7 +8759,7 @@
 "n": "giansito",
 "k": "giansito",
 "de": 323,
-"a": 314
+"a": 307
 },
 {
 "n": "Sankabel",

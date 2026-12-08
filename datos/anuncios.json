@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-08T00:26:06+00:00",
+ "cuando": "2026-12-08T00:56:29+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -371,40 +371,6 @@
    "autor": "LIL DRAKO RAP",
    "staff_cuentas": {},
    "categoria_id": "1497457390637809837"
-  },
-  {
-   "nombre": "DESGRACIAS EN TOKYO VOL 37 2vs2",
-   "servidor": "FFA",
-   "canal": "✦🏆—eventos",
-   "msg_id": "1579621058665775114",
-   "cuando": "2026-12-07T22:10:08",
-   "canal_id": "1487206325602484295",
-   "guild_id": "1468472442925092958",
-   "organizador": "LEWITO",
-   "orgs": [],
-   "autor_h": "211322958af20ae2",
-   "cupos_texto": "16",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "PLATA 3",
-   "modalidad": "",
-   "horario": "EN 1 HORA",
-   "fecha": "",
-   "premios": "RESPETO",
-   "staff": {
-    "jurado": [
-     "LEWITO"
-    ],
-    "host": [
-     "LEWITO"
-    ],
-    "dj": [
-     "LEWITO"
-    ]
-   },
-   "autor": "Lewito",
-   "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "KOM VOL.14",
@@ -1105,6 +1071,40 @@
    "premios": "Sexo gratis 24/7",
    "staff": {},
    "autor": "Fuentes🎸💤 𓆩🪽𓆪",
+   "staff_cuentas": {},
+   "categoria_id": "1468478330826260500"
+  },
+  {
+   "nombre": "DESGRACIAS EN TOKYO VOL 33 PANDILLAS",
+   "servidor": "FFA",
+   "canal": "✦🏆—eventos",
+   "msg_id": "1573864915259629628",
+   "cuando": "2026-11-22T00:57:16",
+   "canal_id": "1487206325602484295",
+   "guild_id": "1468472442925092958",
+   "organizador": "LEWITO",
+   "orgs": [],
+   "autor_h": "211322958af20ae2",
+   "cupos_texto": "16 / 24",
+   "inscriptos": 16,
+   "cupo_total": 24,
+   "rango": "PLATA 3",
+   "modalidad": ":  PANDILLAS",
+   "horario": "EN 1 HORA",
+   "fecha": "",
+   "premios": "RESPETO",
+   "staff": {
+    "jurado": [
+     "LEWITO"
+    ],
+    "host": [
+     "LEWITO"
+    ],
+    "dj": [
+     "LEWITO"
+    ]
+   },
+   "autor": "Lewito",
    "staff_cuentas": {},
    "categoria_id": "1468478330826260500"
   },
@@ -9809,6 +9809,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Jahno Melomaníaco 🇦🇷",
+   "quien": "jahnoesremelomaniaco",
+   "discord_id": "653011056184000513",
+   "msg_id": "1579662241895026852",
+   "cuando": "2026-12-08T00:53:47"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45799,15 +45808,6 @@
    "discord_id": "1310075576991875144",
    "msg_id": "1566313819733758005",
    "cuando": "2026-11-01T04:51:55"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "senticide🇨🇱",
-   "quien": "pakelopakelo",
-   "discord_id": "1355393300672020570",
-   "msg_id": "1566313808018931925",
-   "cuando": "2026-11-01T04:51:52"
   }
  ]
 }

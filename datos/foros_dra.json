@@ -119,13 +119,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "41df6af203f4a86c",
+   "firma": "80ad9e6c462a0241",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-6bbba7fd1b.png",
    "img_h": "6bbba7fd1b",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-07T18:36:45Z",
+   "t": "2026-12-08T01:06:07Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -143,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "5f30ea3680baed86",
+ "info_h": "4e4f8ffa29598215",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -445,13 +445,13 @@
    "titulo": "[DNW] DANGER WORLD"
   },
   "FDS": {
-   "firma": "504f67749227307e",
+   "firma": "898c27f61d7bcccf",
    "hilo": "1576365530833485934",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fds-7252be7cc0.png",
    "img_h": "7252be7cc0",
    "mas": [],
    "msg": "1576365530833485934",
-   "t": "2026-12-04T04:03:10Z",
+   "t": "2026-12-08T01:06:10Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -605,5 +605,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-08T00:06:01Z"
+ "t": "2026-12-08T01:06:11Z"
 }

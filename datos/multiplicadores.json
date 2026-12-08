@@ -2220,10 +2220,18 @@
     "org": "nachonc",
     "clave": "nachonc"
    },
-   "organizadores": [],
+   "organizadores": [
+    [
+     "Cu",
+     8,
+     1
+    ]
+   ],
    "semillero": {
     "nuevos": {},
-    "gente": {},
+    "gente": {
+     "FDS": 8
+    },
     "gana": null
    },
    "meta_va": {
@@ -2234,7 +2242,7 @@
     "DDS": 0,
     "DRA": 0,
     "DW": 0,
-    "FDS": 0,
+    "FDS": 8,
     "FFA": 0,
     "FFS": 0,
     "FRZ": 0,
