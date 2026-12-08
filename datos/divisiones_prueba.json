@@ -4605,6 +4605,14 @@
      []
     ],
     [
+     "Andy",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
      "Aritmetico",
      0,
      0,
@@ -4614,6 +4622,14 @@
     ],
     [
      "Astral",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
+     "BLACKLIST 🇵🇪",
      0,
      0,
      5,
@@ -4638,6 +4654,14 @@
     ],
     [
      "CJ",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
+     "CURTUA 🇦🇷",
      0,
      0,
      5,
@@ -4765,6 +4789,14 @@
      []
     ],
     [
+     "JUANFER 🇦🇷",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
      "Juanpa",
      0,
      0,
@@ -4821,6 +4853,14 @@
      []
     ],
     [
+     "NUMBER TDH 🇻🇪",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
      "Nadie se va inscribir",
      0,
      0,
@@ -4837,7 +4877,39 @@
      []
     ],
     [
+     "Number",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
+     "OCTUBRE 🇦🇷",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
+     "Pacheco",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
      "Respetadorde mujeres 🇨🇽",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
+     "Riolu",
      0,
      0,
      5,
@@ -4893,6 +4965,14 @@
      []
     ],
     [
+     "Thakhedaa🇦🇷",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
      "Tony",
      0,
      0,
@@ -4909,6 +4989,14 @@
      []
     ],
     [
+     "XEBITA 🇻🇪",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
      "bloody prosu y saz",
      0,
      0,
@@ -4917,7 +5005,23 @@
      []
     ],
     [
+     "bri 🇦🇷",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
      "bruno🇦🇷",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
+     "ccru 🇨🇦",
      0,
      0,
      5,
@@ -5863,12 +5967,14 @@
   "Akuseru": 0,
   "Aldre": 0,
   "Andres": 0,
+  "Andy": 0,
   "Ariaxer": 1,
   "Aritmetico": 0,
   "Artezzy": 0,
   "Arven": 0,
   "Assuan": 4,
   "Astral": 0,
+  "BLACKLIST 🇵🇪": 0,
   "BLITZ": 0,
   "BNA": 1,
   "BTRX": 0,
@@ -5880,6 +5986,7 @@
   "CHAVETO 🇩🇴": 0,
   "CJ": 0,
   "CNC": 0,
+  "CURTUA 🇦🇷": 0,
   "Cabece": 0,
   "Cajita": 0,
   "Calíz": 0,
@@ -5959,6 +6066,7 @@
   "Izaya": 0,
   "JEIXDER": 0,
   "JOSHU": 1,
+  "JUANFER 🇦🇷": 0,
   "Jaber": 0,
   "Jodnes": 0,
   "Juanpa": 0,
@@ -6030,6 +6138,7 @@
   "Mr.Kude": 0,
   "Musicdum": 0,
   "NC": 0,
+  "NUMBER TDH 🇻🇪": 0,
   "NXUZ": 0,
   "NZ": 1,
   "Nadie se va inscribir": 0,
@@ -6037,8 +6146,10 @@
   "Nickinicolebana 🇦🇷": 0,
   "Nitrox": 0,
   "Noone": 0,
+  "Number": 0,
   "Number VE": 0,
   "Nxvz 🇵🇪": 0,
+  "OCTUBRE 🇦🇷": 0,
   "OG": 7,
   "OKAM": 0,
   "ONZASS": 0,
@@ -6046,6 +6157,7 @@
   "Over": 6,
   "PAPA DE TOALLIN": 0,
   "PRAISERIZA": 1,
+  "Pacheco": 0,
   "Panchok": 3,
   "Paria": 0,
   "Pcyka": 0,
@@ -6064,6 +6176,7 @@
   "Refran": 0,
   "Respetadorde mujeres 🇨🇽": 0,
   "Revo": 3,
+  "Riolu": 0,
   "Rodas": 3,
   "Ruvick": 0,
   "Ryuk": 0,
@@ -6098,6 +6211,7 @@
   "Telmex": 0,
   "Tenor": 0,
   "Teo": 0,
+  "Thakhedaa🇦🇷": 0,
   "Thaniel": 0,
   "Tier": 0,
   "Tmax Turbo [PN]": 0,
@@ -6113,6 +6227,7 @@
   "Vlad": 0,
   "Volk": 0,
   "WAYO": 0,
+  "XEBITA 🇻🇪": 0,
   "XMILE": 0,
   "Xclusivo": 0,
   "Xervoe": 4,
@@ -6127,7 +6242,9 @@
   "_Mateo": 0,
   "araya": 0,
   "black live": 0,
+  "bri 🇦🇷": 0,
   "bruno🇦🇷": 0,
+  "ccru 🇨🇦": 0,
   "compare": 0,
   "crakero": 0,
   "doble h": 0,
@@ -6171,12 +6288,14 @@
   "Akuseru": 5,
   "Aldre": 5,
   "Andres": 5,
+  "Andy": 5,
   "Ariaxer": 5,
   "Aritmetico": 5,
   "Artezzy": 5,
   "Arven": 5,
   "Assuan": 4,
   "Astral": 5,
+  "BLACKLIST 🇵🇪": 5,
   "BLITZ": 5,
   "BNA": 5,
   "BTRX": 5,
@@ -6188,6 +6307,7 @@
   "CHAVETO 🇩🇴": 5,
   "CJ": 5,
   "CNC": 5,
+  "CURTUA 🇦🇷": 5,
   "Cabece": 5,
   "Cajita": 5,
   "Calíz": 5,
@@ -6267,6 +6387,7 @@
   "Izaya": 5,
   "JEIXDER": 5,
   "JOSHU": 5,
+  "JUANFER 🇦🇷": 5,
   "Jaber": 5,
   "Jodnes": 5,
   "Juanpa": 5,
@@ -6338,6 +6459,7 @@
   "Mr.Kude": 5,
   "Musicdum": 5,
   "NC": 5,
+  "NUMBER TDH 🇻🇪": 5,
   "NXUZ": 5,
   "NZ": 5,
   "Nadie se va inscribir": 5,
@@ -6345,8 +6467,10 @@
   "Nickinicolebana 🇦🇷": 5,
   "Nitrox": 5,
   "Noone": 5,
+  "Number": 5,
   "Number VE": 5,
   "Nxvz 🇵🇪": 5,
+  "OCTUBRE 🇦🇷": 5,
   "OG": 3,
   "OKAM": 5,
   "ONZASS": 5,
@@ -6354,6 +6478,7 @@
   "Over": 4,
   "PAPA DE TOALLIN": 5,
   "PRAISERIZA": 5,
+  "Pacheco": 5,
   "Panchok": 4,
   "Paria": 5,
   "Pcyka": 5,
@@ -6372,6 +6497,7 @@
   "Refran": 5,
   "Respetadorde mujeres 🇨🇽": 5,
   "Revo": 4,
+  "Riolu": 5,
   "Rodas": 4,
   "Ruvick": 5,
   "Ryuk": 5,
@@ -6406,6 +6532,7 @@
   "Telmex": 5,
   "Tenor": 5,
   "Teo": 5,
+  "Thakhedaa🇦🇷": 5,
   "Thaniel": 5,
   "Tier": 5,
   "Tmax Turbo [PN]": 5,
@@ -6421,6 +6548,7 @@
   "Vlad": 5,
   "Volk": 5,
   "WAYO": 5,
+  "XEBITA 🇻🇪": 5,
   "XMILE": 5,
   "Xclusivo": 5,
   "Xervoe": 4,
@@ -6435,7 +6563,9 @@
   "_Mateo": 5,
   "araya": 5,
   "black live": 5,
+  "bri 🇦🇷": 5,
   "bruno🇦🇷": 5,
+  "ccru 🇨🇦": 5,
   "compare": 5,
   "crakero": 5,
   "doble h": 5,

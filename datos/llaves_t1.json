@@ -71568,7 +71568,7 @@
        "LitKunai"
       ],
       "Erian, Bloody",
-      "triple (3 bandas, pasan 2); también pasa: Bloody 🇨🇴; Revivido: erian 🇦🇫"
+      "triple (3 bandas, pasan 2); también pasa: Bloody 🇨🇴; Revivido: Erian 🇴🇲"
      ],
      [
       [
@@ -78953,6 +78953,295 @@
   ],
   "ver": {
    "min": 139,
+   "v": 1
+  }
+ },
+ "772": {
+  "dia": "2026-12-05",
+  "escala": "16+",
+  "fecha": "05/12",
+  "links": [
+   "https://discord.com/channels/1074328197400887388/1222379620494741604/1578931285618065409"
+  ],
+  "n": 772,
+  "nombre": "CELEBRITY DEATH MATCH Vol. VI",
+  "participantes": 33,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "OG, Makmah",
+       "Adriagner, NUMBER TDH 🇻🇪"
+      ],
+      "OG, Makmah",
+      ""
+     ],
+     [
+      [
+       "Molt, Lambroggini",
+       "Riolu, lil monja"
+      ],
+      "Molt, Lambroggini",
+      "Revivido: lIL MONJA 🇦🇷"
+     ],
+     [
+      [
+       "Pacheco, Andy",
+       "Mito, BLACKLIST 🇵🇪"
+      ],
+      "Pacheco, Andy",
+      ""
+     ],
+     [
+      [
+       "Number, Sanito",
+       "JUANFER 🇦🇷, OCTUBRE 🇦🇷"
+      ],
+      "Number, Sanito",
+      ""
+     ],
+     [
+      [
+       "Thakhedaa🇦🇷, XEBITA 🇻🇪",
+       "Adriagner, Shadow"
+      ],
+      "Thakhedaa🇦🇷, XEBITA 🇻🇪",
+      "ganador: ✅ Decidir"
+     ],
+     [
+      [
+       "Julda, Dios",
+       "Abyssus, ccru 🇨🇦"
+      ],
+      "",
+      "cobra: Julda 🇨🇴 + Dios 🇲🇽; cobra: abyssus 🇨🇦 + ccru 🇨🇦; nadie siguió: ✅ Decidir"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "OG, Makmah",
+       "DarnBless, lil monja"
+      ],
+      "OG, Makmah",
+      ""
+     ],
+     [
+      [
+       "bri 🇦🇷, CURTUA 🇦🇷",
+       "Molt, Lambroggini"
+      ],
+      "bri 🇦🇷, CURTUA 🇦🇷",
+      ""
+     ],
+     [
+      [
+       "Number, Sanito",
+       "Pacheco, Andy"
+      ],
+      "Number, Sanito",
+      ""
+     ],
+     [
+      [
+       "Thakhedaa🇦🇷, MCO",
+       "Leiter, Neo"
+      ],
+      "Thakhedaa🇦🇷, MCO",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Number, Sanito",
+       "OG, Makmah"
+      ],
+      "Number, Sanito",
+      ""
+     ],
+     [
+      [
+       "Thakhedaa🇦🇷, MCO",
+       "bri 🇦🇷, CURTUA 🇦🇷"
+      ],
+      "Thakhedaa🇦🇷, MCO",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Number, Sanito",
+       "Thakhedaa🇦🇷, MCO"
+      ],
+      "Number, Sanito",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "CH",
+  "tabla": [
+   [
+    "Number",
+    "Campeón",
+    5000
+   ],
+   [
+    "Sanito",
+    "Campeón",
+    5000
+   ],
+   [
+    "MCO",
+    "Subcampeón",
+    3750
+   ],
+   [
+    "Thakhedaa🇦🇷",
+    "Subcampeón",
+    3750
+   ],
+   [
+    "CURTUA 🇦🇷",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Makmah",
+    "Semifinal",
+    2625
+   ],
+   [
+    "OG",
+    "Semifinal",
+    2625
+   ],
+   [
+    "bri 🇦🇷",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Andy",
+    "Cuartos",
+    1250
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Lambroggini",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Leiter",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Molt",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Neo",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Pacheco",
+    "Cuartos",
+    1250
+   ],
+   [
+    "lil monja",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Abyssus",
+    "Octavos",
+    625
+   ],
+   [
+    "Adriagner",
+    "Octavos",
+    625
+   ],
+   [
+    "BLACKLIST 🇵🇪",
+    "Octavos",
+    625
+   ],
+   [
+    "Dios",
+    "Octavos",
+    625
+   ],
+   [
+    "JUANFER 🇦🇷",
+    "Octavos",
+    625
+   ],
+   [
+    "Julda",
+    "Octavos",
+    625
+   ],
+   [
+    "Mito",
+    "Octavos",
+    625
+   ],
+   [
+    "NUMBER TDH 🇻🇪",
+    "Octavos",
+    625
+   ],
+   [
+    "OCTUBRE 🇦🇷",
+    "Octavos",
+    625
+   ],
+   [
+    "Riolu",
+    "Octavos",
+    625
+   ],
+   [
+    "Shadow",
+    "Octavos",
+    625
+   ],
+   [
+    "XEBITA 🇻🇪",
+    "Octavos",
+    625
+   ],
+   [
+    "ccru 🇨🇦",
+    "Octavos",
+    625
+   ]
+  ],
+  "ver": {
+   "min": 4259,
    "v": 1
   }
  }

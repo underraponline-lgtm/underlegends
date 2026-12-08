@@ -582,9 +582,9 @@
     "monto": 4700
    },
    {
-    "cabeza": "Abyssus",
-    "racha": 5,
-    "maxima": 11,
+    "cabeza": "OG",
+    "racha": 6,
+    "maxima": 6,
     "monto": 3900
    },
    {
@@ -595,12 +595,6 @@
    },
    {
     "cabeza": "mats",
-    "racha": 5,
-    "maxima": 5,
-    "monto": 3100
-   },
-   {
-    "cabeza": "OG",
     "racha": 5,
     "maxima": 5,
     "monto": 3100

@@ -2,7 +2,7 @@
  "_leeme": "El reto del debut (bot/debutantes.py): quién debutó desde el 12/10/2026 a las 6 PM ET, cuándo vence, si lo cumplió y qué ya se avisó. Dlx, 12/10/2026.",
  "chats": {
   "ACAD": "2026-11-14",
-  "CH": "2026-11-27",
+  "CH": "2026-12-08",
   "DDF": "2026-11-16",
   "DDS": "2026-11-16",
   "FDS": "2026-11-21",
@@ -547,6 +547,19 @@
    "vence": "2026-11-26T23:31:53+00:00",
    "vencido": true
   },
+  "BLACKLIST": {
+   "avisado": "2026-12-08",
+   "chat": "2026-12-08",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T00:29:13+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. VI",
+   "n": 772,
+   "sv": "CH",
+   "vence": "2026-12-13T00:29:13+00:00",
+   "vencido": false
+  },
   "BLACKMEME": {
    "avisado": "2026-11-18",
    "chat": "2026-11-19",
@@ -754,6 +767,19 @@
    "sv": "FFA",
    "vence": "2026-11-01T00:48:12+00:00",
    "vencido": true
+  },
+  "CURTUA": {
+   "avisado": "2026-12-08",
+   "chat": "2026-12-08",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T00:29:13+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. VI",
+   "n": 772,
+   "sv": "CH",
+   "vence": "2026-12-13T00:29:13+00:00",
+   "vencido": false
   },
   "Campoi": {
    "con": null,
@@ -1880,7 +1906,7 @@
    "con": null,
    "cumplido": "",
    "debut": "2026-12-04T21:15:34+00:00",
-   "did": "",
+   "did": "724659708128133290",
    "evento": "Zamo cup",
    "n": 749,
    "sv": "FVS",
@@ -2090,6 +2116,19 @@
    "sv": "LKR",
    "vence": "2026-11-08T20:39:59+00:00",
    "vencido": true
+  },
+  "JUANFER": {
+   "avisado": "2026-12-08",
+   "chat": "2026-12-08",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T00:29:13+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. VI",
+   "n": 772,
+   "sv": "CH",
+   "vence": "2026-12-13T00:29:13+00:00",
+   "vencido": false
   },
   "Jaber": {
    "avisado": "2026-11-30",
@@ -2743,16 +2782,17 @@
   },
   "Leiter": {
    "avisado": "2026-11-30",
+   "avisado_cumplido": "2026-12-08",
    "chat": "2026-11-30",
-   "con": null,
-   "cumplido": "",
+   "con": 772,
+   "cumplido": "2026-12-06T00:29:13+00:00",
    "debut": "2026-11-29T23:23:44+00:00",
    "did": "943968207960694865",
    "evento": "CELEBRITY DEATH MATCH Vol. V",
    "n": 731,
    "sv": "CH",
    "vence": "2026-12-06T23:23:44+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Leopold sedar": {
    "avisado_cumplido": "2026-11-04",
@@ -3198,6 +3238,19 @@
    "vence": "2026-11-19T22:38:21+00:00",
    "vencido": true
   },
+  "NUMBER TDH": {
+   "avisado": "2026-12-08",
+   "chat": "2026-12-08",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T00:29:13+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. VI",
+   "n": 772,
+   "sv": "CH",
+   "vence": "2026-12-13T00:29:13+00:00",
+   "vencido": false
+  },
   "NZ": {
    "avisado": "2026-12-02",
    "chat": "2026-12-02",
@@ -3373,6 +3426,19 @@
    "vence": "2026-11-29T00:47:57+00:00",
    "vencido": true
   },
+  "OCTUBRE": {
+   "avisado": "2026-12-08",
+   "chat": "2026-12-08",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T00:29:13+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. VI",
+   "n": 772,
+   "sv": "CH",
+   "vence": "2026-12-13T00:29:13+00:00",
+   "vencido": false
+  },
   "ONDADISKO": {
    "avisado": "2026-10-13",
    "chat": "2026-10-14",
@@ -3485,6 +3551,19 @@
    "n": 751,
    "sv": "LKR",
    "vence": "2026-11-15T02:34:13+00:00",
+   "vencido": false
+  },
+  "Pacheco": {
+   "avisado": "2026-12-08",
+   "chat": "2026-12-08",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T00:29:13+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. VI",
+   "n": 772,
+   "sv": "CH",
+   "vence": "2026-12-13T00:29:13+00:00",
    "vencido": false
   },
   "Paja lenta": {
@@ -4230,6 +4309,19 @@
    "vence": "2026-11-13T02:03:35+00:00",
    "vencido": false
   },
+  "Thakhedaa": {
+   "avisado": "2026-12-08",
+   "chat": "2026-12-08",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T00:29:13+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. VI",
+   "n": 772,
+   "sv": "CH",
+   "vence": "2026-12-13T00:29:13+00:00",
+   "vencido": false
+  },
   "Thaniel": {
    "avisado": "2026-11-15",
    "avisado_cumplido": "2026-11-18",
@@ -4493,6 +4585,19 @@
    "sv": "WOF",
    "vence": "2026-11-19T19:09:35+00:00",
    "vencido": true
+  },
+  "XEBITA": {
+   "avisado": "2026-12-08",
+   "chat": "2026-12-08",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T00:29:13+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. VI",
+   "n": 772,
+   "sv": "CH",
+   "vence": "2026-12-13T00:29:13+00:00",
+   "vencido": false
   },
   "XMILE": {
    "avisado": "2026-11-22",
@@ -4850,6 +4955,7 @@
    "vencido": true
   },
   "bloody prosu y saz": {
+   "avisado": "2026-12-08",
    "chat": "2026-12-08",
    "con": null,
    "cumplido": "",
@@ -4883,6 +4989,19 @@
    "vence": "2026-11-04T01:58:48+00:00",
    "vencido": true
   },
+  "bri": {
+   "avisado": "2026-12-08",
+   "chat": "2026-12-08",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T00:29:13+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. VI",
+   "n": 772,
+   "sv": "CH",
+   "vence": "2026-12-13T00:29:13+00:00",
+   "vencido": false
+  },
   "bruno": {
    "avisado": "2026-12-06",
    "chat": "2026-12-06",
@@ -4894,6 +5013,19 @@
    "n": 762,
    "sv": "FFA",
    "vence": "2026-12-13T20:19:24+00:00",
+   "vencido": false
+  },
+  "ccru": {
+   "avisado": "2026-12-08",
+   "chat": "2026-12-08",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T00:29:13+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. VI",
+   "n": 772,
+   "sv": "CH",
+   "vence": "2026-12-13T00:29:13+00:00",
    "vencido": false
   },
   "compare": {
@@ -5133,15 +5265,16 @@
   },
   "lil monja": {
    "avisado": "2026-12-06",
+   "avisado_cumplido": "2026-12-08",
    "chat": "2026-12-06",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-06T23:29:21+00:00",
+   "con": 764,
+   "cumplido": "2026-12-06T23:29:21+00:00",
+   "debut": "2026-12-06T00:29:13+00:00",
    "did": "225778185369812992",
-   "evento": "KOM VOL.14",
-   "n": 764,
-   "sv": "FFA",
-   "vence": "2026-12-13T23:29:21+00:00",
+   "evento": "CELEBRITY DEATH MATCH Vol. VI",
+   "n": 772,
+   "sv": "CH",
+   "vence": "2026-12-13T00:29:13+00:00",
    "vencido": false
   },
   "lvl": {
@@ -5631,6 +5764,7 @@
   },
   "•••CUARTOS•••": {
    "avisado": "2026-12-06",
+   "avisado_cumplido": "2026-12-08",
    "chat": "2026-12-05",
    "con": 771,
    "cumplido": "2026-12-08T20:43:07+00:00",

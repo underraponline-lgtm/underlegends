@@ -2,7 +2,7 @@
  "_leeme": "Las rachas con precio (bot/precios.py, Dlx 06/12/2026): la foto de la racha oficial de cada uno en la vuelta anterior, los eventos ya mirados y lo cobrado. Lo guarda bot/ci/guardar.sh.",
  "foto": {
   "Makmah": [
-   1,
+   2,
    6
   ],
   "Oasis": [
@@ -58,8 +58,8 @@
    5
   ],
   "OG": [
-   5,
-   5
+   6,
+   6
   ],
   "Provenza": [
    2,
@@ -78,7 +78,7 @@
    7
   ],
   "Abyssus": [
-   5,
+   1,
    11
   ],
   "Miniboy": [
@@ -121,15 +121,15 @@
    0,
    4
   ],
-  "OKAM": [
-   0,
-   2
-  ],
   "Bloody": [
    0,
    5
   ],
   "MaYeuTyK": [
+   0,
+   2
+  ],
+  "OKAM": [
    0,
    2
   ],
@@ -265,13 +265,13 @@
    1,
    1
   ],
-  "19 FLEIVA WACK": [
-   1,
-   3
-  ],
   "Neo": [
    0,
    2
+  ],
+  "19 FLEIVA WACK": [
+   1,
+   3
   ],
   "Lord Viruzz": [
    0,
@@ -349,6 +349,10 @@
    1,
    3
   ],
+  "DarnBless": [
+   1,
+   1
+  ],
   ".SosaATR": [
    0,
    2
@@ -389,9 +393,9 @@
    0,
    1
   ],
-  "DarnBless": [
-   1,
-   1
+  "Shadow": [
+   0,
+   0
   ],
   "Valen": [
    1,
@@ -413,21 +417,17 @@
    2,
    2
   ],
-  "Eclipsito": [
-   0,
-   2
-  ],
   "JEIXDER": [
    0,
    2
   ],
-  "Marto AR": [
+  "Number": [
    1,
    1
   ],
-  "Shadow": [
-   0,
-   0
+  "Marto AR": [
+   1,
+   1
   ],
   "Badterne": [
    0,
@@ -445,16 +445,16 @@
    0,
    1
   ],
+  "Eclipsito": [
+   0,
+   2
+  ],
   "Lucky": [
    0,
    1
   ],
   "Kravitz": [
    1,
-   1
-  ],
-  "Number": [
-   0,
    1
   ],
   "Rodas": [
@@ -489,10 +489,6 @@
    0,
    2
   ],
-  "Krish": [
-   0,
-   0
-  ],
   "Leyenda": [
    0,
    1
@@ -517,6 +513,14 @@
    0,
    1
   ],
+  "Krish": [
+   0,
+   0
+  ],
+  "Sanito": [
+   4,
+   4
+  ],
   "giansito": [
    0,
    3
@@ -530,10 +534,6 @@
    1
   ],
   "Yeyox": [
-   3,
-   3
-  ],
-  "Sanito": [
    3,
    3
   ],
@@ -609,10 +609,6 @@
    3,
    3
   ],
-  "Alexi": [
-   0,
-   1
-  ],
   "Mosquitrap 🦟": [
    1,
    2
@@ -685,6 +681,10 @@
    1,
    1
   ],
+  "Alexi": [
+   0,
+   1
+  ],
   "RT": [
    0,
    1
@@ -741,13 +741,13 @@
    0,
    3
   ],
-  "Mark98": [
+  "Lambroggini": [
    1,
    1
   ],
-  "Lambroggini": [
-   2,
-   2
+  "Mark98": [
+   1,
+   1
   ],
   "Zaik": [
    0,
@@ -821,6 +821,10 @@
    1,
    1
   ],
+  "lil monja": [
+   1,
+   1
+  ],
   "Agente sombra": [
    0,
    0
@@ -830,6 +834,10 @@
    1
   ],
   "Pomberito": [
+   0,
+   1
+  ],
+  "Riolu": [
    0,
    1
   ],
@@ -904,10 +912,6 @@
   "beneroo": [
    0,
    0
-  ],
-  "Riolu": [
-   0,
-   1
   ],
   "jazi": [
    0,
@@ -994,10 +998,6 @@
    1
   ],
   "DANCOLL": [
-   1,
-   1
-  ],
-  "lil monja": [
    1,
    1
   ],
@@ -1221,6 +1221,10 @@
    0,
    1
   ],
+  "Molt": [
+   0,
+   0
+  ],
   "LSO": [
    0,
    0
@@ -1277,10 +1281,6 @@
    0,
    1
   ],
-  "Molt": [
-   0,
-   0
-  ],
   "Itohimo": [
    1,
    1
@@ -1328,6 +1328,10 @@
   "AKARK": [
    2,
    2
+  ],
+  "Leiter": [
+   0,
+   1
   ],
   "Dominic": [
    0,
@@ -1613,6 +1617,10 @@
    0,
    0
   ],
+  "Thakhedaa": [
+   1,
+   1
+  ],
   "GHV": [
    0,
    0
@@ -1680,10 +1688,6 @@
   "MetriOdin": [
    0,
    0
-  ],
-  "Leiter": [
-   1,
-   1
   ],
   "Respetadorde mujeres": [
    1,
@@ -2136,6 +2140,14 @@
   "MD": [
    0,
    0
+  ],
+  "bri": [
+   1,
+   1
+  ],
+  "CURTUA": [
+   1,
+   1
   ],
   "LV": [
    0,
@@ -2849,6 +2861,10 @@
    0,
    0
   ],
+  "Pacheco": [
+   0,
+   0
+  ],
   "Clitax": [
    0,
    0
@@ -3298,6 +3314,30 @@
    0
   ],
   "SONIC_DORADITO": [
+   0,
+   0
+  ],
+  "BLACKLIST": [
+   0,
+   0
+  ],
+  "ccru": [
+   0,
+   0
+  ],
+  "JUANFER": [
+   0,
+   0
+  ],
+  "NUMBER TDH": [
+   0,
+   0
+  ],
+  "OCTUBRE": [
+   0,
+   0
+  ],
+  "XEBITA": [
    0,
    0
   ],
@@ -4280,7 +4320,8 @@
   768,
   769,
   770,
-  771
+  771,
+  772
  ],
  "cobradas": []
 }

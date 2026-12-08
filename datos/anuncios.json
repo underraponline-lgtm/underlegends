@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-08T23:26:10+00:00",
+ "cuando": "2026-12-08T23:40:18+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9812,6 +9812,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Luz",
+   "quien": "luzz0",
+   "discord_id": "820803699928072193",
+   "msg_id": "1580003115233574963",
+   "cuando": "2026-12-08T23:28:17"
+  },
   {
    "servidor": "FVS",
    "canal": "「📜」Inscripciones",
@@ -45802,15 +45811,6 @@
    "discord_id": "483070865081237505",
    "msg_id": "1566695836321321162",
    "cuando": "2026-11-02T06:09:55"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "nc🇰🇷",
-   "quien": "nachonc_",
-   "discord_id": "1523082259870257315",
-   "msg_id": "1566695833951404086",
-   "cuando": "2026-11-02T06:09:54"
   }
  ]
 }
