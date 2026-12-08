@@ -3138,6 +3138,13 @@
   "autor": "787546596828905522",
   "canal": "1222379620494741604",
   "canal_pregunta": "1538678065306140684",
+  "cerrada": {
+   "como": "nadie siguió",
+   "n": 1,
+   "sin": 0,
+   "t": "2026-12-08 1:53 AM ET",
+   "tot": 0
+  },
   "cuando": "2026-12-06T00:29:13.616000+00:00",
   "donde": "staff",
   "evento": "CELEBRITY DEATH MATCH Vol. VI",
@@ -3172,10 +3179,15 @@
    "1": {
     "por": "otro",
     "t": 1796605289423
+   },
+   "2": {
+    "por": "48h",
+    "t": 1796712793446
    }
   },
   "respondidas": {
-   "1": "THAKEDAA 🇦🇷 + XEBITA 🇻🇪"
+   "1": "THAKEDAA 🇦🇷 + XEBITA 🇻🇪",
+   "2": "(nadie siguió)"
   },
   "sin_permiso": false,
   "staff_probado": true,
