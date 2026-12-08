@@ -13958,6 +13958,39 @@
    "b": "DIOS",
    "ganador": "DIOS",
    "votos": "2–0"
+  },
+  "1579648684956586027": {
+   "id": "1579648684956586027",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796687994947,
+   "a": "GIANSITO",
+   "b": "MAJIZTRAL",
+   "ganador": "GIANSITO",
+   "votos": "2–0"
+  },
+  "1579652067805630537": {
+   "id": "1579652067805630537",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796688801481,
+   "a": "DIOS",
+   "b": "LEYENDA",
+   "ganador": "DIOS",
+   "votos": "1–0"
+  },
+  "1579654550179282977": {
+   "id": "1579654550179282977",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796689393325,
+   "a": "GIANSITO",
+   "b": "DIOS",
+   "ganador": "GIANSITO",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16346,8 +16379,8 @@
    "g": "1489848581203689535",
    "canal": "1500675902042931280",
    "pub": 1796685984035,
-   "ed": 1796687603489,
-   "texto": "`[ CUARTOS ]`\n⌞Dios 🇲🇽⌝ 🆚 ⌞CrisZJ🇵🇪⌝\n⌞Artezzy 🇵🇪⌝ 🆚 ⌞Leyenda.X5 🇦🇷⌝\n⌞Sin límites 🇵🇪⌝ 🆚 ⌞Sankabel 🇨🇴⌝\n⌞Xplicit🇨🇱⌝ 🆚 ⌞Majiztral 🇨🇴⌝\n`[ SEMIFINALES ]`",
+   "ed": 1796689053394,
+   "texto": "`[ CUARTOS ]`\n⌞Dios 🇲🇽⌝ 🆚 ⌞CrisZJ🇵🇪⌝\n⌞Artezzy 🇵🇪⌝ 🆚 ⌞Leyenda.X5 🇦🇷⌝\n⌞Sin límites 🇵🇪⌝ 🆚 ⌞Sankabel 🇨🇴⌝\n⌞Giansito 🇵🇪⌝ 🆚 ⌞Majiztral 🇨🇴⌝\n`[ SEMIFINALES ]`",
    "batallas": [
     [
      "CUARTOS",
@@ -16382,7 +16415,7 @@
     [
      "CUARTOS",
      [
-      "Xplicit🇨🇱",
+      "Giansito 🇵🇪",
       "Majiztral 🇨🇴"
      ],
      null,

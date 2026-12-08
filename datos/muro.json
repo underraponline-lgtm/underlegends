@@ -239,19 +239,19 @@
 "temporada"
 ]
 },
+"dios": {
+"rg": "B",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "okam": {
 "rg": "C",
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"dios": {
-"rg": "B",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -274,6 +274,10 @@
 "temporada"
 ]
 },
+"criszj": {
+"rg": "C",
+"c": []
+},
 "zignos": {
 "rg": "B",
 "c": [
@@ -281,10 +285,6 @@
 "servidor",
 "temporada"
 ]
-},
-"criszj": {
-"rg": "C",
-"c": []
 },
 "btrx": {
 "rg": "B",
@@ -295,8 +295,8 @@
 "temporada"
 ]
 },
-"lrs": {
-"rg": "D",
+"majiztral": {
+"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -304,8 +304,8 @@
 "temporada"
 ]
 },
-"majiztral": {
-"rg": "C",
+"lrs": {
+"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -806,6 +806,14 @@
 "temporada"
 ]
 },
+"artezzy": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "eclipsito": {
 "rg": "D",
 "c": []
@@ -848,14 +856,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"artezzy": {
-"rg": "",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -930,6 +930,10 @@
 "rg": "E",
 "c": []
 },
+"leyenda": {
+"rg": "",
+"c": []
+},
 "blitz": {
 "rg": "E",
 "c": []
@@ -968,10 +972,6 @@
 "servidor",
 "temporada"
 ]
-},
-"leyenda": {
-"rg": "",
-"c": []
 },
 "akuseru": {
 "rg": "E",
@@ -1103,6 +1103,10 @@
 },
 "sultan": {
 "rg": "E",
+"c": []
+},
+"giansito": {
+"rg": "",
 "c": []
 },
 "cj": {
@@ -1249,10 +1253,6 @@
 "servidor",
 "temporada"
 ]
-},
-"giansito": {
-"rg": "",
-"c": []
 },
 "oriuz": {
 "rg": "",
@@ -2981,14 +2981,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-23T15:38:46Z",
-"quien": [
-"J19"
-],
-"carta": "pais"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-23T16:47:17Z",
@@ -6537,6 +6529,18 @@
 "Andy"
 ],
 "carta": "competitivo"
+},
+{
+"tipo": "svtop",
+"t": "2026-12-08T00:34:05Z",
+"sv": "FDS",
+"quien": [
+"Dios"
+],
+"ks": [
+"dios"
+],
+"pts": 258574
 }
 ],
 "noche_antes": {
@@ -7495,117 +7499,6 @@
 }
 },
 "noches": {
-"2026-11-23": {
-"tipo": "resnoche",
-"t": "2026-11-24T08:00:00Z",
-"dia": "2026-11-23",
-"eventos": 4,
-"part": 55,
-"campeones": [
-{
-"ev": "qcyo rapeen 17",
-"sv": "FFA",
-"ll": 681,
-"quien": [
-[
-"Oasis",
-"oasis"
-],
-[
-"Over",
-"over"
-]
-]
-},
-{
-"ev": "- DEM BATTLES -",
-"sv": "FRZ",
-"ll": 685,
-"quien": [
-[
-"Raezer",
-""
-]
-]
-},
-{
-"ev": "PRADOX STYLE",
-"sv": "DDS",
-"ll": 687,
-"quien": [
-[
-"Dios",
-"dios"
-]
-]
-},
-{
-"ev": "PURISTAS DEL HIP HOP",
-"sv": "FFA",
-"ll": 688,
-"quien": [
-[
-"Inku",
-""
-]
-]
-}
-],
-"suman": [
-{
-"n": "Dios",
-"k": "dios",
-"pts": 11000,
-"ev": 2
-},
-{
-"n": "Inku",
-"k": "",
-"pts": 10000,
-"ev": 1
-},
-{
-"n": "LRS",
-"k": "lrs",
-"pts": 7750,
-"ev": 2
-}
-],
-"suben": [
-{
-"n": "Xervoe",
-"k": "",
-"de": 205,
-"a": 162
-},
-{
-"n": "Mr.Kude",
-"k": "mrkude",
-"de": 351,
-"a": 316
-},
-{
-"n": "romeo",
-"k": "romeo",
-"de": 120,
-"a": 98
-}
-],
-"sorpresas": [
-{
-"n": "Raezer",
-"k": "",
-"que": "debut",
-"ev": "- DEM BATTLES -"
-},
-{
-"n": "Inku",
-"k": "",
-"que": "debut",
-"ev": "PURISTAS DEL HIP HOP"
-}
-]
-},
 "2026-11-24": {
 "tipo": "resnoche",
 "t": "2026-11-25T08:00:00Z",
@@ -8821,6 +8714,61 @@
 "ev": "KOM VOL.14"
 }
 ]
+},
+"2026-12-07": {
+"tipo": "resnoche",
+"t": "2026-12-08T08:00:00Z",
+"dia": "2026-12-07",
+"eventos": 1,
+"part": 8,
+"campeones": [
+{
+"ev": "RANKED 5",
+"sv": "FDS",
+"ll": 766,
+"quien": [
+[
+"giansito",
+"giansito"
+]
+]
+}
+],
+"suman": [
+{
+"n": "giansito",
+"k": "giansito",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "Dios",
+"k": "dios",
+"pts": 5000,
+"ev": 1
+},
+{
+"n": "Leyenda",
+"k": "leyenda",
+"pts": 4000,
+"ev": 1
+}
+],
+"suben": [
+{
+"n": "giansito",
+"k": "giansito",
+"de": 323,
+"a": 314
+},
+{
+"n": "Sankabel",
+"k": "",
+"de": 197,
+"a": 191
+}
+],
+"sorpresas": []
 }
 },
 "extra": {
@@ -8828,7 +8776,7 @@
 "FFA": "makmah",
 "DDF": "carlosss",
 "ACAD": "tøkiø",
-"FDS": "vilca",
+"FDS": "dios",
 "URBF": "carlosmo",
 "SR": "prosu",
 "CEU": "motera",
@@ -8922,7 +8870,7 @@
 "walker": 0,
 "delux": 0,
 "hassan": 0,
-"sinlimites": 2,
+"sinlimites": 0,
 "majiztral": 0,
 "criszj": 0,
 "bloody": 0,
@@ -8980,7 +8928,7 @@
 "jult": 0,
 "jeixder": 0,
 "jobaking": 0,
-"dios": 0,
+"dios": 1,
 "presagio": 4,
 "benjixo": 0,
 "mcnadie": 0,
@@ -9035,7 +8983,7 @@
 "akuseru": 0,
 "agustin51k": 0,
 "kochi": 0,
-"giansito": 0,
+"giansito": 1,
 "leopoldsedar": 0,
 "oriuz": 0,
 "berrun": 2,

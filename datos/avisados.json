@@ -72527,5 +72527,155 @@
    ]
   ],
   "v": 2
+ },
+ "766": {
+  "antes": {
+   "Artezzy": [
+    88,
+    111,
+    false
+   ],
+   "CrisZJ": [
+    277,
+    34,
+    true
+   ],
+   "Dios": [
+    28,
+    30,
+    false
+   ],
+   "Leyenda": [
+    304,
+    128,
+    true
+   ],
+   "Majiztral": [
+    34,
+    37,
+    false
+   ],
+   "Sankabel": [
+    197,
+    388,
+    false
+   ],
+   "Sin Limites": [
+    25,
+    27,
+    false
+   ],
+   "giansito": [
+    323,
+    173,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Dios",
+    "CrisZJ",
+    "Dios"
+   ],
+   [
+    "Leyenda",
+    "Artezzy",
+    "Leyenda"
+   ],
+   [
+    "Sin Limites",
+    "Sankabel",
+    "Sin Limites"
+   ],
+   [
+    "giansito",
+    "Majiztral",
+    "giansito"
+   ],
+   [
+    "Dios",
+    "Leyenda",
+    "Dios"
+   ],
+   [
+    "giansito",
+    "Sin Limites",
+    "giansito"
+   ],
+   [
+    "giansito",
+    "Dios",
+    "giansito"
+   ],
+   [
+    "Leyenda",
+    "Sin Limites",
+    "Leyenda"
+   ]
+  ],
+  "ev_antes": {
+   "Artezzy": 21,
+   "CrisZJ": 47,
+   "Dios": 30,
+   "Leyenda": 23,
+   "Majiztral": 42,
+   "Sankabel": 2,
+   "Sin Limites": 62,
+   "giansito": 4
+  },
+  "fecha": "07/12",
+  "noche": true,
+  "nombre": "RANKED 5",
+  "num": 766,
+  "participantes": 8,
+  "sello": {
+   "giansito": ""
+  },
+  "sv": "FDS",
+  "t": "2026-12-08T00:25:05Z",
+  "tabla": [
+   [
+    "giansito",
+    "Campeón",
+    7500
+   ],
+   [
+    "Dios",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Leyenda",
+    "Tercero",
+    4000
+   ],
+   [
+    "Sin Limites",
+    "Cuarto",
+    3000
+   ],
+   [
+    "CrisZJ",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Artezzy",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Sankabel",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Majiztral",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

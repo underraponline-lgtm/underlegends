@@ -78225,5 +78225,150 @@
    "min": 35,
    "v": 1
   }
+ },
+ "766": {
+  "dia": "2026-12-07",
+  "escala": "8-15",
+  "fecha": "07/12",
+  "links": [
+   "https://discord.com/channels/1489848581203689535/1500675902042931280/1579640250580476017"
+  ],
+  "n": 766,
+  "nombre": "RANKED 5",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Dios",
+       "CrisZJ"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "Leyenda",
+       "Artezzy"
+      ],
+      "Leyenda",
+      ""
+     ],
+     [
+      [
+       "Sin Limites",
+       "Sankabel"
+      ],
+      "Sin Limites",
+      ""
+     ],
+     [
+      [
+       "giansito",
+       "Majiztral"
+      ],
+      "giansito",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dios",
+       "Leyenda"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "giansito",
+       "Sin Limites"
+      ],
+      "giansito",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Leyenda",
+       "Sin Limites"
+      ],
+      "Leyenda",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "giansito",
+       "Dios"
+      ],
+      "giansito",
+      "ganador según #veredictos"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FDS",
+  "tabla": [
+   [
+    "giansito",
+    "Campeón",
+    7500
+   ],
+   [
+    "Dios",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Leyenda",
+    "Tercero",
+    4000
+   ],
+   [
+    "Sin Limites",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Artezzy",
+    "Cuartos",
+    2000
+   ],
+   [
+    "CrisZJ",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Majiztral",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Sankabel",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 51,
+   "org": "juega",
+   "v": 1
+  }
  }
 }

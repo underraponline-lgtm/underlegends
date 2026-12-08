@@ -1388,11 +1388,11 @@
    },
    "FDS": {
     "duelos": "",
-    "ev": 15,
+    "ev": 16,
     "oro": 0,
     "ovr": 51,
     "pod": 2,
-    "pts": 61981,
+    "pts": 64981,
     "racha": "0/2",
     "tg": {
      "dv": true,
@@ -3436,12 +3436,12 @@
    },
    "FDS": {
     "duelos": "",
-    "ev": 8,
+    "ev": 9,
     "oro": 0,
     "ovr": 49,
     "pod": 2,
-    "pts": 36950,
-    "racha": "1/2",
+    "pts": 39950,
+    "racha": "0/2",
     "tg": {
      "dv": true,
      "fin": 1
@@ -4310,15 +4310,15 @@
    },
    "FDS": {
     "duelos": "",
-    "ev": 7,
+    "ev": 8,
     "oro": 5,
-    "ovr": 52,
-    "pod": 6,
-    "pts": 84250,
-    "racha": "0/6",
+    "ovr": 53,
+    "pod": 7,
+    "pts": 91750,
+    "racha": "1/6",
     "tg": {
      "dv": true,
-     "fin": 5
+     "fin": 6
     }
    },
    "FFA": {
@@ -9818,11 +9818,11 @@
    },
    "FDS": {
     "duelos": "",
-    "ev": 8,
+    "ev": 9,
     "oro": 0,
-    "ovr": 46,
-    "pod": 0,
-    "pts": 20388,
+    "ovr": 48,
+    "pod": 1,
+    "pts": 26388,
     "racha": "0/1",
     "tg": {
      "fund": true
@@ -11084,11 +11084,11 @@
    },
    "FDS": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 1,
-    "ovr": 46,
+    "ovr": 47,
     "pod": 1,
-    "pts": 21750,
+    "pts": 24750,
     "racha": "0/1",
     "tg": {
      "fin": 1
@@ -14926,8 +14926,7 @@
     "racha": "1/1",
     "tg": {
      "fin": 1,
-     "fund": true,
-     "llave": true
+     "fund": true
     }
    },
    "FFA": {
@@ -16029,6 +16028,18 @@
    }
   },
   "Sankabel": {
+   "FDS": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   },
    "FFA": {
     "duelos": "",
     "ev": 2,
@@ -16517,12 +16528,12 @@
    },
    "FDS": {
     "duelos": "",
-    "ev": 7,
+    "ev": 8,
     "oro": 2,
-    "ovr": 50,
+    "ovr": 51,
     "pod": 4,
-    "pts": 48850,
-    "racha": "3/3",
+    "pts": 53350,
+    "racha": "0/3",
     "tg": {
      "fin": 3
     }
@@ -19920,15 +19931,15 @@
    },
    "FDS": {
     "duelos": "",
-    "ev": 3,
-    "oro": 2,
-    "ovr": 48,
-    "pod": 3,
-    "pts": 33562,
-    "racha": "3/3",
+    "ev": 4,
+    "oro": 3,
+    "ovr": 49,
+    "pod": 4,
+    "pts": 44812,
+    "racha": "4/4",
     "tg": {
      "dv": true,
-     "fin": 3
+     "fin": 4
     }
    }
   },

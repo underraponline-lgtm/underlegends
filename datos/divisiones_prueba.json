@@ -468,23 +468,23 @@
      ]
     ],
     [
-     "Sin Limites",
+     "Dios",
      78,
-     12,
+     34,
      4,
      0,
      [
       [
-       16,
-       "Raizer"
+       -20,
+       "giansito"
       ],
       [
-       15,
-       "MAT MC"
+       12,
+       "Leyenda"
       ],
       [
-       18,
-       "Dios"
+       13,
+       "CrisZJ"
       ]
      ]
     ],
@@ -552,27 +552,6 @@
      ]
     ],
     [
-     "Dios",
-     72,
-     31,
-     4,
-     0,
-     [
-      [
-       -17,
-       "Makmah"
-      ],
-      [
-       -18,
-       "LAST"
-      ],
-      [
-       13,
-       "Makmah"
-      ]
-     ]
-    ],
-    [
      "Lilñaño",
      71,
      7,
@@ -590,6 +569,27 @@
       [
        13,
        "Lord Viruzz"
+      ]
+     ]
+    ],
+    [
+     "Sin Limites",
+     68,
+     15,
+     4,
+     0,
+     [
+      [
+       -19,
+       "giansito"
+      ],
+      [
+       16,
+       "Raizer"
+      ],
+      [
+       15,
+       "MAT MC"
       ]
      ]
     ],
@@ -618,6 +618,27 @@
   ],
   [
    [
+    [
+     "giansito",
+     70,
+     4,
+     4,
+     0,
+     [
+      [
+       20,
+       "Dios"
+      ],
+      [
+       19,
+       "Sin Limites"
+      ],
+      [
+       19,
+       "Majiztral"
+      ]
+     ]
+    ],
     [
      "Senticide",
      64,
@@ -1143,10 +1164,14 @@
     [
      "Majiztral",
      35,
-     7,
+     8,
      5,
      1,
      [
+      [
+       -19,
+       "giansito"
+      ],
       [
        -15,
        "Raizer"
@@ -1154,10 +1179,6 @@
       [
        -19,
        "Panchok"
-      ],
-      [
-       18,
-       "MaYeuTyK"
       ]
      ]
     ],
@@ -2109,6 +2130,27 @@
      ]
     ],
     [
+     "Leyenda",
+     8,
+     7,
+     5,
+     0,
+     [
+      [
+       -12,
+       "Dios"
+      ],
+      [
+       14,
+       "Artezzy"
+      ],
+      [
+       -11,
+       "Makmah"
+      ]
+     ]
+    ],
+    [
      "Zamo",
      8,
      3,
@@ -2307,6 +2349,27 @@
      ]
     ],
     [
+     "CrisZJ",
+     0,
+     9,
+     5,
+     0,
+     [
+      [
+       -13,
+       "Dios"
+      ],
+      [
+       -8,
+       "Xclusivo"
+      ],
+      [
+       -16,
+       "Marto AR"
+      ]
+     ]
+    ],
+    [
      "DarnBless",
      0,
      9,
@@ -2349,27 +2412,6 @@
      ]
     ],
     [
-     "CrisZJ",
-     0,
-     8,
-     5,
-     0,
-     [
-      [
-       -8,
-       "Xclusivo"
-      ],
-      [
-       -16,
-       "Marto AR"
-      ],
-      [
-       -15,
-       "Masino"
-      ]
-     ]
-    ],
-    [
      "Miniboy",
      0,
      8,
@@ -2408,6 +2450,27 @@
       [
        -16,
        "Thaniel"
+      ]
+     ]
+    ],
+    [
+     "Artezzy",
+     0,
+     5,
+     5,
+     0,
+     [
+      [
+       -14,
+       "Leyenda"
+      ],
+      [
+       -13,
+       "MAT MC"
+      ],
+      [
+       -15,
+       "Raizer"
       ]
      ]
     ],
@@ -2517,27 +2580,6 @@
      ]
     ],
     [
-     "Artezzy",
-     0,
-     4,
-     5,
-     0,
-     [
-      [
-       -13,
-       "MAT MC"
-      ],
-      [
-       -15,
-       "Raizer"
-      ],
-      [
-       14,
-       "Poxe"
-      ]
-     ]
-    ],
-    [
      "Calíz",
      0,
      4,
@@ -2555,27 +2597,6 @@
       [
        -7,
        "OG"
-      ]
-     ]
-    ],
-    [
-     "Leyenda",
-     0,
-     4,
-     5,
-     0,
-     [
-      [
-       -11,
-       "Makmah"
-      ],
-      [
-       -13,
-       "Cinexfilo"
-      ],
-      [
-       -15,
-       "Saiko"
       ]
      ]
     ],
@@ -2933,6 +2954,23 @@
       [
        16,
        "Venus"
+      ]
+     ]
+    ],
+    [
+     "Sankabel",
+     0,
+     3,
+     5,
+     0,
+     [
+      [
+       -8,
+       "Provenza"
+      ],
+      [
+       -10,
+       "tommyhilfiger1312🇾🇹"
       ]
      ]
     ],
@@ -3391,23 +3429,6 @@
       [
        -10,
        "Snow"
-      ]
-     ]
-    ],
-    [
-     "Sankabel",
-     0,
-     2,
-     5,
-     0,
-     [
-      [
-       -8,
-       "Provenza"
-      ],
-      [
-       -10,
-       "tommyhilfiger1312🇾🇹"
       ]
      ]
     ],
@@ -4452,19 +4473,6 @@
      ]
     ],
     [
-     "giansito",
-     0,
-     1,
-     5,
-     0,
-     [
-      [
-       -9,
-       "Soulb"
-      ]
-     ]
-    ],
-    [
      "oriuz",
      0,
      1,
@@ -4928,7 +4936,32 @@
   ]
  ],
  "escalera": "temporada",
- "ev_sem": {},
+ "ev_sem": {
+  "Artezzy": [
+   766
+  ],
+  "CrisZJ": [
+   766
+  ],
+  "Dios": [
+   766
+  ],
+  "Leyenda": [
+   766
+  ],
+  "Majiztral": [
+   766
+  ],
+  "Sankabel": [
+   766
+  ],
+  "Sin Limites": [
+   766
+  ],
+  "giansito": [
+   766
+  ]
+ },
  "fin": "2026-12-14T16:00:00Z",
  "historico": {
   ".SosaATR": 954,
@@ -4982,7 +5015,7 @@
   "Apertickz": 981,
   "Apolo": 988,
   "Ariaxer": 932,
-  "Artezzy": 919,
+  "Artezzy": 903,
   "Arven": 988,
   "Asika": 1029,
   "Assuan": 1068,
@@ -5051,7 +5084,7 @@
   "Comosea 🇨🇱": 1004,
   "Corvo": 1009,
   "Cris": 977,
-  "CrisZJ": 968,
+  "CrisZJ": 960,
   "Crizcejotas": 976,
   "Crk": 877,
   "Cronox": 879,
@@ -5083,7 +5116,7 @@
   "Deuxs": 969,
   "Dev": 976,
   "Dinamight": 968,
-  "Dios": 1099,
+  "Dios": 1100,
   "Dm🇵🇪": 970,
   "Dobell": 990,
   "Doble J": 1008,
@@ -5300,7 +5333,7 @@
   "Left🇺🇾": 990,
   "Leonart": 1018,
   "Leopold sedar 🇸🇳": 985,
-  "Leyenda": 802,
+  "Leyenda": 831,
   "Lhyon": 936,
   "Liam": 885,
   "Liberia": 1210,
@@ -5339,7 +5372,7 @@
   "Mad dog": 1000,
   "Magic": 984,
   "Mail O": 969,
-  "Majiztral": 1010,
+  "Majiztral": 1003,
   "Mak Dok": 983,
   "Makmah": 1114,
   "Malva": 941,
@@ -5505,7 +5538,7 @@
   "Salmón": 976,
   "Sami": 960,
   "Sanito": 1106,
-  "Sankabel": 978,
+  "Sankabel": 952,
   "Santi": 985,
   "Scot": 902,
   "Scritura": 923,
@@ -5518,7 +5551,7 @@
   "Showsero🇬🇵": 996,
   "SikoV": 978,
   "Simon": 976,
-  "Sin Limites": 954,
+  "Sin Limites": 945,
   "Six": 1146,
   "Skala": 943,
   "Skiller": 946,
@@ -5648,7 +5681,7 @@
   "fleivaman": 992,
   "francis": 994,
   "gary": 986,
-  "giansito": 1162,
+  "giansito": 1185,
   "ikonoxx": 908,
   "j.nibbana": 1024,
   "jazi": 1000,
@@ -6853,8 +6886,90 @@
  "premio_sub": 150,
  "prov": 0,
  "prueba": "2026-11-20",
- "pts_dia": {},
- "pts_sem": {},
+ "pts_dia": {
+  "Artezzy": [
+   3000,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "CrisZJ": [
+   3000,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Dios": [
+   7500,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Leyenda": [
+   6000,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Majiztral": [
+   3000,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Sankabel": [
+   3000,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Sin Limites": [
+   4500,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "giansito": [
+   11250,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "pts_sem": {
+  "Artezzy": 3000,
+  "CrisZJ": 3000,
+  "Dios": 7500,
+  "Leyenda": 6000,
+  "Majiztral": 3000,
+  "Sankabel": 3000,
+  "Sin Limites": 4500,
+  "giansito": 11250
+ },
  "sem": "2026-12-07",
  "subidas": [],
  "subs": [],

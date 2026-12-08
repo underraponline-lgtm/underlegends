@@ -246,10 +246,22 @@
     "o": 388,
     "sv": "FFA",
     "cc": "co",
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 5000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Cuartos",
+    "valor": 5000,
+    "caza": {
+     "n": 766,
+     "evento": "RANKED 5",
+     "sv": "FDS",
+     "t": "2026-12-07T23:26:24Z",
+     "por": [
+      {
+       "n": "Sin Limites",
+       "cobra": 5000
+      }
+     ]
+    }
    },
    {
     "n": "Majiztral",
@@ -261,10 +273,22 @@
     "o": 37,
     "sv": "FFA",
     "cc": "co",
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 5000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Cuartos",
+    "valor": 5000,
+    "caza": {
+     "n": 766,
+     "evento": "RANKED 5",
+     "sv": "FDS",
+     "t": "2026-12-07T23:26:24Z",
+     "por": [
+      {
+       "n": "giansito",
+       "cobra": 10000
+      }
+     ]
+    }
    },
    {
     "n": "OKAM",
