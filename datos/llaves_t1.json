@@ -78688,5 +78688,150 @@
    "min": 27,
    "v": 1
   }
+ },
+ "770": {
+  "dia": "2026-12-08",
+  "escala": "8-15",
+  "fecha": "08/12",
+  "links": [
+   "https://discord.com/channels/1489848581203689535/1500675902042931280/1579973376292814891"
+  ],
+  "n": 770,
+  "nombre": "RANKED 6",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Zaamei",
+       "Krish"
+      ],
+      "Zaamei",
+      ""
+     ],
+     [
+      [
+       "Artezzy",
+       "ZackChess 🇵🇪"
+      ],
+      "Artezzy",
+      ""
+     ],
+     [
+      [
+       "Alessan 🇵🇪",
+       "MCO"
+      ],
+      "Alessan 🇵🇪",
+      ""
+     ],
+     [
+      [
+       "giansito",
+       "Dios"
+      ],
+      "giansito",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Zaamei",
+       "Artezzy"
+      ],
+      "Zaamei",
+      ""
+     ],
+     [
+      [
+       "Alessan 🇵🇪",
+       "giansito"
+      ],
+      "Alessan 🇵🇪",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "giansito",
+       "Artezzy"
+      ],
+      "giansito",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "Alessan 🇵🇪",
+       "Zaamei"
+      ],
+      "Alessan 🇵🇪",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FDS",
+  "tabla": [
+   [
+    "Alessan 🇵🇪",
+    "Campeón",
+    7500
+   ],
+   [
+    "Zaamei",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "giansito",
+    "Tercero",
+    4000
+   ],
+   [
+    "Artezzy",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MCO",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ZackChess 🇵🇪",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 49,
+   "org": "juega",
+   "v": 1
+  }
  }
 }

@@ -800,16 +800,16 @@
 "temporada"
 ]
 },
-"gus": {
-"rg": "D",
+"artezzy": {
+"rg": "",
 "c": [
 "competitivo",
 "servidor",
 "temporada"
 ]
 },
-"artezzy": {
-"rg": "",
+"gus": {
+"rg": "D",
 "c": [
 "competitivo",
 "servidor",
@@ -936,6 +936,15 @@
 "rg": "",
 "c": []
 },
+"krish": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "leyenda": {
 "rg": "",
 "c": []
@@ -974,14 +983,9 @@
 "temporada"
 ]
 },
-"krish": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
+"giansito": {
+"rg": "",
+"c": []
 },
 "akuseru": {
 "rg": "E",
@@ -1021,10 +1025,6 @@
 "servidor",
 "temporada"
 ]
-},
-"giansito": {
-"rg": "",
-"c": []
 },
 "tmaxturbopn": {
 "rg": "",
@@ -7513,140 +7513,6 @@
 }
 },
 "noches": {
-"2026-11-24": {
-"tipo": "resnoche",
-"t": "2026-11-25T08:00:00Z",
-"dia": "2026-11-24",
-"eventos": 5,
-"part": 72,
-"campeones": [
-{
-"ev": "PURISTAS DEL HIP HOP",
-"sv": "FFA",
-"ll": 689,
-"quien": [
-[
-"EIDP",
-"eidp"
-]
-]
-},
-{
-"ev": "DESGRACIAS EN TOKYO VOL 35 1vs1",
-"sv": "FFA",
-"ll": 690,
-"quien": [
-[
-"Snow",
-"snow"
-]
-]
-},
-{
-"ev": "UFL BATTLES V3",
-"sv": "UFLUC",
-"ll": 691,
-"quien": [
-[
-"TøKīØ🦠🧠",
-"tøkiø"
-]
-]
-},
-{
-"ev": "- DEM BATTLES -",
-"sv": "FRZ",
-"ll": 692,
-"quien": [
-[
-"Itohimo",
-""
-]
-]
-},
-{
-"ev": "INICIO DEL FIN VOL.2",
-"sv": "DW",
-"ll": 693,
-"quien": [
-[
-"Volk",
-"volk"
-],
-[
-"CJ",
-"cj"
-],
-[
-"Kourier",
-"kourier"
-]
-]
-}
-],
-"suman": [
-{
-"n": "Snow",
-"k": "snow",
-"pts": 10000,
-"ev": 1
-},
-{
-"n": "EIDP",
-"k": "eidp",
-"pts": 7500,
-"ev": 1
-},
-{
-"n": "Itohimo",
-"k": "",
-"pts": 7500,
-"ev": 1
-}
-],
-"suben": [
-{
-"n": "METRO",
-"k": "",
-"de": 818,
-"a": 543
-},
-{
-"n": "_Mateo",
-"k": "",
-"de": 685,
-"a": 522
-},
-{
-"n": "Konan",
-"k": "",
-"de": 244,
-"a": 153
-}
-],
-"sorpresas": [
-{
-"n": "EIDP",
-"k": "eidp",
-"que": "primer",
-"ev": "PURISTAS DEL HIP HOP",
-"desde": 277
-},
-{
-"n": "Itohimo",
-"k": "",
-"que": "debut",
-"ev": "- DEM BATTLES -"
-},
-{
-"n": "Volk",
-"k": "volk",
-"que": "primer",
-"ev": "INICIO DEL FIN VOL.2",
-"desde": 139
-}
-]
-},
 "2026-11-25": {
 "tipo": "resnoche",
 "t": "2026-11-26T08:00:00Z",
@@ -8783,6 +8649,55 @@
 }
 ],
 "sorpresas": []
+},
+"2026-12-08": {
+"tipo": "resnoche",
+"t": "2026-12-09T08:00:00Z",
+"dia": "2026-12-08",
+"eventos": 1,
+"part": 8,
+"campeones": [
+{
+"ev": "RANKED 6",
+"sv": "FDS",
+"ll": 770,
+"quien": [
+[
+"Alessan 🇵🇪",
+""
+]
+]
+}
+],
+"suman": [
+{
+"n": "Alessan 🇵🇪",
+"k": "",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "Zaamei",
+"k": "",
+"pts": 5000,
+"ev": 1
+},
+{
+"n": "giansito",
+"k": "giansito",
+"pts": 4000,
+"ev": 1
+}
+],
+"suben": [],
+"sorpresas": [
+{
+"n": "Alessan 🇵🇪",
+"k": "",
+"que": "debut",
+"ev": "RANKED 6"
+}
+]
 }
 },
 "extra": {
@@ -8866,7 +8781,7 @@
 "colesito": 0,
 "agus": 0,
 "mrstillballin": 5,
-"mco": 1,
+"mco": 0,
 "provenza": 2,
 "yinn": 2,
 "miniboy": 0,
@@ -8942,7 +8857,7 @@
 "jult": 0,
 "jeixder": 0,
 "jobaking": 0,
-"dios": 1,
+"dios": 0,
 "presagio": 4,
 "benjixo": 0,
 "mcnadie": 0,
@@ -8997,7 +8912,7 @@
 "akuseru": 0,
 "agustin51k": 0,
 "kochi": 0,
-"giansito": 1,
+"giansito": 0,
 "leopoldsedar": 0,
 "oriuz": 0,
 "berrun": 2,

@@ -374,6 +374,19 @@
    "vence": "2026-11-06T20:59:18+00:00",
    "vencido": false
   },
+  "Alessan": {
+   "avisado": "2026-12-08",
+   "chat": "2026-12-08",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-08T21:30:07+00:00",
+   "did": "",
+   "evento": "RANKED 6",
+   "n": 770,
+   "sv": "FDS",
+   "vence": "2026-12-15T21:30:07+00:00",
+   "vencido": false
+  },
   "Am": {
    "avisado": "2026-11-02",
    "chat": "2026-11-02",
@@ -4631,6 +4644,32 @@
    "sv": "LKR",
    "vence": "2026-11-15T02:34:13+00:00",
    "vencido": true
+  },
+  "Zaamei": {
+   "avisado": "2026-12-08",
+   "chat": "2026-12-08",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-08T21:30:07+00:00",
+   "did": "1481019991481516253",
+   "evento": "RANKED 6",
+   "n": 770,
+   "sv": "FDS",
+   "vence": "2026-12-15T21:30:07+00:00",
+   "vencido": false
+  },
+  "ZackChess": {
+   "avisado": "2026-12-08",
+   "chat": "2026-12-08",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-08T21:30:07+00:00",
+   "did": "",
+   "evento": "RANKED 6",
+   "n": 770,
+   "sv": "FDS",
+   "vence": "2026-12-15T21:30:07+00:00",
+   "vencido": false
   },
   "Zamo": {
    "avisado": "2026-11-28",

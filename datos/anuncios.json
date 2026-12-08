@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-08T21:56:18+00:00",
+ "cuando": "2026-12-08T22:25:56+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -5060,6 +5060,42 @@
    "categoria_id": "1309234419525222477"
   },
   {
+   "nombre": "FVS MATHIAS CUP 4.0 Cupo Pedraza la vieja",
+   "servidor": "FVS",
+   "canal": "「📢」Anuncios",
+   "msg_id": "1579980230834258103",
+   "cuando": "2026-12-08T21:57:21",
+   "canal_id": "1337126096373809284",
+   "guild_id": "1283205153624952975",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "c8f035765c7a24b7",
+   "cupos_texto": "16 O MENOS",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "D",
+   "modalidad": "DUPLAS",
+   "horario": "00 España",
+   "fecha": "",
+   "premios": "",
+   "staff": {
+    "jurado": [
+     "1- YO"
+    ],
+    "dj": [
+     "1-Yo"
+    ],
+    "host": [
+     "1-Yo"
+    ]
+   },
+   "autor": "Mathias",
+   "staff_cuentas": {},
+   "categoria_id": "1337125417018200166",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-08T16:12:47"
+  },
+  {
    "nombre": "FVS MATHIAS CUP 3.0 Cupo Socopo",
    "servidor": "FVS",
    "canal": "「📢」Anuncios",
@@ -5978,49 +6014,6 @@
    },
    "autor": "Fran 🌹🇪🇸",
    "staff_cuentas": {},
-   "categoria_id": "1337125417018200166",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:12:47"
-  },
-  {
-   "nombre": "EN BUSCA DE LAS 6 LUNAS DEMONÍACAS 3/6 (HANTENGU)",
-   "servidor": "FVS",
-   "canal": "「📢」Anuncios",
-   "msg_id": "1532088165257707781",
-   "cuando": "2026-07-29T18:11:23",
-   "canal_id": "1337126096373809284",
-   "guild_id": "1283205153624952975",
-   "organizador": "Bloody",
-   "orgs": [
-    {
-     "n": "Bloody",
-     "id": ""
-    }
-   ],
-   "autor_h": "745aa43302deb894",
-   "cupos_texto": "12/24",
-   "inscriptos": 12,
-   "cupo_total": 24,
-   "rango": "D",
-   "modalidad": "Pandillas",
-   "horario": "LLENEN INSCRIPCIONES",
-   "fecha": "",
-   "premios": "puntos de ascenso",
-   "staff": {
-    "jurado": [
-     "Bloody"
-    ],
-    "dj": [
-     "Bloody"
-    ],
-    "host": [
-     "Bloody"
-    ]
-   },
-   "autor": "Bloody",
-   "staff_cuentas": {
-    "Bloody": "692881329573986317"
-   },
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
    "inscripciones_cuando": "2026-12-08T16:12:47"
@@ -8913,30 +8906,6 @@
    "categoria_id": "1558603971046940712"
   },
   {
-   "nombre": "REGIONAL ANDES • CHEPICA",
-   "servidor": "UFLUC",
-   "canal": "「🎃」ᴇᴠᴇɴᴛᴏꜱ",
-   "msg_id": "1579970012666536049",
-   "cuando": "2026-12-08T21:16:45",
-   "canal_id": "1540168801407078450",
-   "guild_id": "1538596086644736041",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "098b1ad2c38fd8b4",
-   "cupos_texto": "8",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "en 30 mim",
-   "fecha": "hoy",
-   "premios": "",
-   "staff": {},
-   "autor": "wisemindcuervo",
-   "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
-  },
-  {
    "nombre": "Competencia Rango B",
    "servidor": "UFLUC",
    "canal": "「🎃」ᴇᴠᴇɴᴛᴏꜱ",
@@ -9489,6 +9458,30 @@
    "categoria_id": "1540168156914655325"
   },
   {
+   "nombre": "Chess Battels",
+   "servidor": "UFLUC",
+   "canal": "「🎃」ᴇᴠᴇɴᴛᴏꜱ",
+   "msg_id": "1543741903173066946",
+   "cuando": "2026-08-30T21:59:11",
+   "canal_id": "1540168801407078450",
+   "guild_id": "1538596086644736041",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "317bd50868cfdc21",
+   "cupos_texto": "• Las Inscripciones se habilitarán 10 Minutos Antes de la Compe",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "4 pm (hora mex)",
+   "fecha": "ahoraa",
+   "premios": "",
+   "staff": {},
+   "autor": "MC Glock",
+   "staff_cuentas": {},
+   "categoria_id": "1540168156914655325"
+  },
+  {
    "nombre": "ALL STAR I",
    "servidor": "SGR",
    "canal": "【🗓️】Eventos",
@@ -9596,6 +9589,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "SGR",
+   "canal": "【📌】Anuncios",
+   "tit": "_🇩🇴 𝐂𝐇𝐀𝐒𝐄 𝐯𝐬 🇦🇷 𝐊𝐎𝐍𝐀𝐍 — 𝐂𝐀𝐑𝐓𝐄𝐋𝐄𝐑𝐀 𝐀𝐋𝐓𝐀_",
+   "tx": "_La Cartelera Alta abre con los campeones de ambos Discord 5 Vidas. 💙💙💙💙💙 Konan, como nuevo fichaje, tendrá que pasar la prueba de fuego contra Chase. 🇦🇷⚡️🇩🇴_ _CHASE vs KONAN es la cuarta batalla confirmada para la JORNA",
+   "cuando": "2026-12-08T22:01:03",
+   "msg_id": "1579981162942697552",
+   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1579981162942697552"
+  },
+  {
    "servidor": "FFA",
    "canal": "✦📢—anuncios",
    "tit": "🍺🔥 HEINEKEN FREE | FECHA 1 🔥🍺",
@@ -9630,15 +9632,6 @@
    "cuando": "2026-12-07T22:39:40",
    "msg_id": "1579628489747988611",
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1579628489747988611"
-  },
-  {
-   "servidor": "SGR",
-   "canal": "【📌】Anuncios",
-   "tit": "_🇩🇴 𝐒𝐀𝐈𝐍𝐎𝐒 𝐯𝐬 🇻🇪 𝐌𝐀𝐊𝐌𝐀𝐇 (𝐄𝐗𝐓𝐑𝐀 𝐏𝐋𝐀𝐘𝐄𝐑) — 𝐂𝐀𝐑𝐓𝐄𝐋𝐄𝐑𝐀 𝐁𝐀𝐉𝐀_",
-   "tx": "_Makmah ha retado a un freestyler del Line Up… 🫣 Sainos aceptó el reto. ⚡️ Esta batalla viene con todo. Ambos freestylers prometen regalarnos un enfrentamiento de fuego contra fuego. 🔥 Y solo uno saldrá vivo… 😈_ _SAINOS ",
-   "cuando": "2026-12-06T22:35:47",
-   "msg_id": "1579265127860015245",
-   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1579265127860015245"
   },
   {
    "servidor": "FRZ",
@@ -9867,6 +9860,51 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "SoulB🇨🇱",
+   "quien": "sj.2008_",
+   "discord_id": "645308964141137952",
+   "msg_id": "1579982984742699210",
+   "cuando": "2026-12-08T22:08:18"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Thaniel 🇻🇪",
+   "quien": "than1el__",
+   "discord_id": "1400122840606441603",
+   "msg_id": "1579982843294261372",
+   "cuando": "2026-12-08T22:07:44"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "ZEKROM 🇻🇪 + blaxx🇨🇱",
+   "quien": "dancito_rap",
+   "discord_id": "1496332551562858598",
+   "msg_id": "1579981836447252632",
+   "cuando": "2026-12-08T22:03:44"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "DejenDeHacerEveryone🇨🇷",
+   "quien": "elg4be",
+   "discord_id": "1416455755598397634",
+   "msg_id": "1579981111189176543",
+   "cuando": "2026-12-08T22:00:51"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "RFran 🇪🇸 + <@1525996330042921081>",
+   "quien": "rffran",
+   "discord_id": "1251917252664623165",
+   "msg_id": "1579981038644371598",
+   "cuando": "2026-12-08T22:00:34"
+  },
   {
    "servidor": "UFLUC",
    "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
@@ -45821,51 +45859,6 @@
    "discord_id": "1508623564285149357",
    "msg_id": "1566669184333643857",
    "cuando": "2026-11-02T04:24:00"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "vandu🇨🇦",
-   "quien": "dfelipetor",
-   "discord_id": "613552853302378527",
-   "msg_id": "1566669176968446005",
-   "cuando": "2026-11-02T04:23:59"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Geoka 🇧🇩",
-   "quien": "goksito_8",
-   "discord_id": "1325042155819106324",
-   "msg_id": "1566669135486656514",
-   "cuando": "2026-11-02T04:23:49"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Ezze 🇦🇷",
-   "quien": "ezze_2003",
-   "discord_id": "1564832348766343232",
-   "msg_id": "1566669130994557044",
-   "cuando": "2026-11-02T04:23:48"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Emi 🇲🇽",
-   "quien": "ventu._.x",
-   "discord_id": "913850096062439456",
-   "msg_id": "1566669105363157004",
-   "cuando": "2026-11-02T04:23:42"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Enigma🇨🇱",
-   "quien": "alikeboss567",
-   "discord_id": "1141188075263905842",
-   "msg_id": "1566635037921771572",
-   "cuando": "2026-11-02T02:08:19"
   }
  ]
 }

@@ -1036,8 +1036,8 @@
   ["", "alta", "bot /card", "cr7thebestplayer = 1368748451696742473", "sv FFA · lo buscó otra persona con /card", "Resuelto", "Ya está resuelto — no usó /card: lo buscó otra persona, y no jugó en la T1 (ni su nombre ni con lo que se anotó está en ningún resultado). Si se anota sola, entra como cualquiera", "el ciclo (R3)", "", ""],
   ["", "conflicto", "bot /card", "Hirex 🇨🇴 = 1531603367611207821", "la fila ya tiene 1478514834193645688", "Pendiente", "", "", "", ""],
   ["", "Batalla sin ganador", "llaves de Discord", "__ qcyo rapeen __ · FFA · 02/11 · cuartos · tomyhilfiger1312🇾🇹 🆚 vandu 🇨🇦", "no aparece nadie después · https://discord.com/channels/1468472442925092958/1487207377601040516/1567008051813154879", "Resuelto", "decidido: ganó vandu 🇨🇦", "el ciclo", "", ""],
-  ["", "Nombre desconocido", "evento #563", "0223 🇧🇧", "", "Pendiente", "", "", "", ""],
-  ["", "Nombre desconocido", "evento #563", "0223🇧🇧", "", "Pendiente", "", "", "", ""],
+  ["", "Nombre desconocido", "evento #563", "0223 🇧🇧", "", "Resuelto", "Es Geoka — alias de Geoka: se anotó así en inscripciones", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
+  ["", "Nombre desconocido", "evento #563", "0223🇧🇧", "", "Resuelto", "Es Geoka — alias de Geoka: se anotó así en inscripciones", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
   ["", "Nombre desconocido", "evento #563", "Dominic 🇲🇽", "Dominick, Mini, Dominick", "Resuelto", "Ya no hace falta — ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien", "el ciclo (cierre)", "", ""],
   ["", "Nombre desconocido", "evento #563", "Joven sexlong 🇵🇦", "", "Resuelto", "Es Joven shenlong (en este evento) — la cuenta @godkiller___ · en la Lista: Joven shenlong se anotó como «Joven sexlong» para ese evento, no es staff de FFA y esa noche no jugó con su nombre", "el ciclo (R21)", "", ""],
   ["", "Nombre desconocido", "evento #563", "Leopold sedar 🇸🇳", "", "Pendiente", "", "", "", ""],
@@ -2079,6 +2079,8 @@
   ["", "Evento dudoso", "llaves de Discord", "BATALLA 1 · WOF · 08/12", "la publicó widervarox_07462, que nunca había publicado una llave, y ningún anuncio de WOF la respalda: puede ser de broma. Si es de verdad, «Sí cuenta». NO se sumó nada. · https://discord.com/channels/1558593868587339868/1558623675224293536/1579884522021986358", "Pendiente", "", "", "", ""],
   ["", "Bracket incompleto", "llaves de Discord", "DESGRACIAS EN TOKYO VOL 37 2vs2 · FFA · 07/12", "sin campeón y sin tocar hace 12 h o más: la guía (Parte 1) lo descarta y NO se sumó nada. Si cuenta, completa la final en la llave | cuartos: SHULIOTT 🇦🇷 + NOTARO 🇦🇷 vs nc🇲🇿+gocho🇲🇿 | cuartos: NEO 🇦🇷 + TAM 🇻🇪 vs FAMILIAFORTUNAYEXITO 🇨🇱 + ZIGNOS 🇩🇴 | cuartos: LIL MONJA 🇦🇷 + MT 🇦🇷 vs EZE 🇦🇷 + ZOCKRET 🇨🇱 · pasó LIL MONJA 🇦🇷 + MT 🇦🇷 | cuartos: DARNBLESS 🇨🇴 + UNDER 🇨🇴 vs LEONAR T 🇲🇽 + XERVOE 🇨🇱 · pasó DARNBLESS 🇨🇴 + UNDER 🇨🇴 · https://discord.com/channels/1468472442925092958/1487207377601040516/1579678905902702723", "Pendiente", "", "", "", ""],
   ["", "Bracket incompleto", "llaves de Discord", "GG SANGRERAP 8 · FDS · 07/12", "sin campeón y sin tocar hace 12 h o más: la guía (Parte 1) lo descarta y NO se sumó nada. Si cuenta, completa la final en la llave | semifinales: Sankabel 🇨🇴 vs Sol | cuartos: Matito 🇧🇴 vs CrisZJ🇵🇪 vs Number 🇺🇾 · https://discord.com/channels/1489848581203689535/1500675902042931280/1579676424992985130", "Pendiente", "", "", "", ""],
-  ["", "alta", "bot /card", "👤 | ARODMAR18 = 1566087224900984943", "sv DRA · sin país (ni bandera en el apodo ni rol de país)", "Pendiente", "", "", "", ""]
+  ["", "alta", "bot /card", "👤 | ARODMAR18 = 1566087224900984943", "sv DRA · sin país (ni bandera en el apodo ni rol de país)", "Pendiente", "", "", "", ""],
+  ["", "Nombre desconocido", "evento #770", "Alessan 🇵🇪", "ALESS, Hassan, Assuan", "Pendiente", "", "", "", ""],
+  ["", "Nombre desconocido", "evento #770", "ZackChess 🇵🇪", "", "Resuelto", "Es alguien nuevo: alta con su cuenta 837752358812254218 — nuevo: entró a la Lista con la cuenta con que se anotó (837752358812254218)", "el ciclo (su cuenta de Discord) (Discord)", "", ""]
  ]
 }

@@ -2,9 +2,18 @@
  "_leeme": "Los tiers de las crews: el de cada una, la semana en curso (la última foto de los puntos de cada persona) y los últimos cambios. Lo escribe bot/crews_tiers.py en el paso 1c; las reglas viven en ese archivo.",
  "avisado": "2026-11-30",
  "dia": {
+  "alessan": [
+   0,
+   11250,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
   "artezzy": [
    3000,
-   0,
+   4500,
    0,
    0,
    0,
@@ -22,7 +31,7 @@
   ],
   "dios": [
    7500,
-   0,
+   3000,
    0,
    0,
    0,
@@ -31,7 +40,16 @@
   ],
   "giansito": [
    11250,
+   6000,
    0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "krish": [
+   0,
+   3000,
    0,
    0,
    0,
@@ -56,6 +74,15 @@
    0,
    0
   ],
+  "mco": [
+   0,
+   3000,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
   "sankabel": [
    3000,
    0,
@@ -68,6 +95,24 @@
   "sinlimites": [
    4500,
    0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "zaamei": [
+   0,
+   7500,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "zackchess": [
+   0,
+   3000,
    0,
    0,
    0,
@@ -156,7 +201,11 @@
  "elo_corregido": "2026-11-17",
  "ev": {
   "dios": [
-   766
+   766,
+   770
+  ],
+  "krish": [
+   770
   ]
  },
  "hist": [
@@ -386,14 +435,19 @@
   ]
  ],
  "pts": {
-  "artezzy": 3000,
+  "alessan": 11250,
+  "artezzy": 7500,
   "criszj": 3000,
-  "dios": 7500,
-  "giansito": 11250,
+  "dios": 10500,
+  "giansito": 17250,
+  "krish": 3000,
   "leyenda": 6600,
   "majiztral": 3000,
+  "mco": 3000,
   "sankabel": 3000,
-  "sinlimites": 4500
+  "sinlimites": 4500,
+  "zaamei": 7500,
+  "zackchess": 3000
  },
  "sem": "2026-12-07",
  "tier": {

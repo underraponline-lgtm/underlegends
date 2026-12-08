@@ -14079,6 +14079,39 @@
    "b": "ZACK",
    "ganador": "ARTEZZY",
    "votos": "1–0"
+  },
+  "1579979532558012580": {
+   "id": "1579979532558012580",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796766875162,
+   "a": "ARTEZZY",
+   "b": "ZAAMEI",
+   "ganador": "ZAAMEI",
+   "votos": "1–0"
+  },
+  "1579982466029195385": {
+   "id": "1579982466029195385",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796767574556,
+   "a": "giansito",
+   "b": "alesan",
+   "ganador": "alesan",
+   "votos": "1–0"
+  },
+  "1579985504798118019": {
+   "id": "1579985504798118019",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796768299055,
+   "a": "ALESSAN",
+   "b": "ZAAMEI",
+   "ganador": "ALESSAN",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16573,7 +16606,7 @@
    "g": "1489848581203689535",
    "canal": "1500675902042931280",
    "pub": 1796765407394,
-   "ed": 1796766235197,
+   "ed": 1796768370627,
    "texto": "`[ CUARTOS ]`\n⌞Krish 🇪🇸⌝ 🆚 ⌞Zaamei 🇦🇷⌝\n⌞Artezzy 🇵🇪⌝ 🆚 ⌞ZackChess 🇵🇪⌝\n⌞MCO 🇦🇷⌝ 🆚 ⌞Alessan 🇵🇪⌝\n⌞Dios 🇲🇽⌝ 🆚 ⌞Giansito 🇵🇪⌝\n`[ SEMIFINALES ]`",
    "batallas": [
     [
@@ -16624,8 +16657,8 @@
    "g": "1489848581203689535",
    "canal": "1536574435761332334",
    "pub": 1796765744359,
-   "ed": 1796766017483,
-   "texto": "`[ CUARTOS ]`\n⌞KRISH⌝ 🆚 ⌞ZAAMEI⌝\n⌞ARTEZZY⌝ 🆚 ⌞ZACK⌝",
+   "ed": 1796768519450,
+   "texto": "`[ CUARTOS ]`\n⌞KRISH⌝ 🆚 ⌞ZAAMEI⌝\n⌞ARTEZZY⌝ 🆚 ⌞ZACK⌝\n⌞ARTEZZY⌝ 🆚 ⌞ZAAMEI⌝\n⌞giansito⌝ 🆚 ⌞alesan⌝\n⌞3er puesto giansito⌝ 🆚 ⌞artezzy⌝\n⌞ALESSAN⌝ 🆚 ⌞ZAAMEI⌝\n⌞JORNADA 8 --> MATO⌝ 🆚 ⌞TELMEX⌝",
    "batallas": [
     [
      "CUARTOS",
@@ -16645,6 +16678,56 @@
      ],
      "ARTEZZY",
      "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "ARTEZZY",
+      "ZAAMEI"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "giansito",
+      "alesan"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "3er puesto giansito",
+      "artezzy"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "ALESSAN",
+      "ZAAMEI"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "JORNADA 8 --> MATO",
+      "TELMEX"
+     ],
+     null,
+     "última ronda y no dice campeón",
      []
     ]
    ]

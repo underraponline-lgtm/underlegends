@@ -73018,5 +73018,137 @@
    ]
   ],
   "v": 2
+ },
+ "770": {
+  "antes": {
+   "Artezzy": [
+    85,
+    103,
+    false
+   ],
+   "Dios": [
+    28,
+    30,
+    false
+   ],
+   "Krish": [
+    99,
+    129,
+    false
+   ],
+   "MCO": [
+    7,
+    7,
+    false
+   ],
+   "giansito": [
+    308,
+    136,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Zaamei",
+    "Krish",
+    "Zaamei"
+   ],
+   [
+    "Artezzy",
+    "ZackChess 🇵🇪",
+    "Artezzy"
+   ],
+   [
+    "Alessan 🇵🇪",
+    "MCO",
+    "Alessan 🇵🇪"
+   ],
+   [
+    "giansito",
+    "Dios",
+    "giansito"
+   ],
+   [
+    "Zaamei",
+    "Artezzy",
+    "Zaamei"
+   ],
+   [
+    "Alessan 🇵🇪",
+    "giansito",
+    "Alessan 🇵🇪"
+   ],
+   [
+    "Alessan 🇵🇪",
+    "Zaamei",
+    "Alessan 🇵🇪"
+   ],
+   [
+    "giansito",
+    "Artezzy",
+    "giansito"
+   ]
+  ],
+  "ev_antes": {
+   "Artezzy": 22,
+   "Dios": 31,
+   "Krish": 25,
+   "MCO": 66,
+   "giansito": 5
+  },
+  "fecha": "08/12",
+  "noche": true,
+  "nombre": "RANKED 6",
+  "num": 770,
+  "participantes": 8,
+  "sello": {
+   "Alessan 🇵🇪": ""
+  },
+  "sv": "FDS",
+  "t": "2026-12-08T22:24:50Z",
+  "tabla": [
+   [
+    "Alessan 🇵🇪",
+    "Campeón",
+    7500
+   ],
+   [
+    "Zaamei",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "giansito",
+    "Tercero",
+    4000
+   ],
+   [
+    "Artezzy",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ZackChess 🇵🇪",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MCO",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

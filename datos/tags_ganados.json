@@ -4,12 +4,12 @@
    "🔟 DOBLE DÍGITO": [
     "🔟 DOBLE DÍGITO",
     "t1",
-    1795970440908
+    1796769444143
    ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
     "t1",
-    1795158534564
+    1796769444143
    ]
   }
  },
@@ -1387,6 +1387,35 @@
     "🥉 AL PODIO",
     "t1",
     1795662037824
+   ]
+  }
+ },
+ "alessan": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1796769444143
+   ],
+   "🐺 LOBO SOLITARIO": [
+    "🐺 LOBO SOLITARIO",
+    "t1",
+    1796769444143
+   ],
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1796769444143
+   ],
+   "🚪 DEBUT CON CORONA": [
+    "🚪 DEBUT CON CORONA",
+    "t1",
+    1796769444143
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796769444143
    ]
   }
  },
@@ -7435,6 +7464,11 @@
     "🏰 FORTALEZA",
     "t1",
     1796690094690
+   ],
+   "📆 HABITUÉ": [
+    "📆 HABITUÉ",
+    "t1",
+    1796769444143
    ],
    "🪓 VERDUGO DEL DUEÑO": [
     "🪓 VERDUGO DEL DUEÑO",
@@ -22992,6 +23026,20 @@
     "🥉 AL PODIO",
     "t1",
     1794803808212
+   ]
+  }
+ },
+ "zaamei": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1796769444143
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796769444143
    ]
   }
  },
