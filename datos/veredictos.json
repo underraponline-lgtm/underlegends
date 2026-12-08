@@ -13914,6 +13914,50 @@
    "b": "LIL MONJA",
    "ganador": "LIL MONJA",
    "votos": "1–0"
+  },
+  "1579642686455947386": {
+   "id": "1579642686455947386",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796686564793,
+   "a": "ARTEZZY",
+   "b": "LEYENDA",
+   "ganador": "LEYENDA",
+   "votos": "1–0"
+  },
+  "1579644427796750477": {
+   "id": "1579644427796750477",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796686979961,
+   "a": "SIN LIMITES",
+   "b": "SANKABEL",
+   "ganador": "SIN LIMITES",
+   "votos": "1–0"
+  },
+  "1579645696708186174": {
+   "id": "1579645696708186174",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796687282493,
+   "a": "CRISZJ",
+   "b": "DIOS",
+   "ganador": "CRISZJ",
+   "votos": "1–0"
+  },
+  "1579646855480877128": {
+   "id": "1579646855480877128",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1796687558766,
+   "a": "CRISZJ",
+   "b": "DIOS",
+   "ganador": "DIOS",
+   "votos": "2–0"
   }
  },
  "llaves": {
@@ -16289,6 +16333,57 @@
      [
       "CARLOS 🇪🇨",
       "WALKER 🇨🇴"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ]
+   ]
+  },
+  "1579640250580476017": {
+   "id": "1579640250580476017",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1500675902042931280",
+   "pub": 1796685984035,
+   "ed": 1796687603489,
+   "texto": "`[ CUARTOS ]`\n⌞Dios 🇲🇽⌝ 🆚 ⌞CrisZJ🇵🇪⌝\n⌞Artezzy 🇵🇪⌝ 🆚 ⌞Leyenda.X5 🇦🇷⌝\n⌞Sin límites 🇵🇪⌝ 🆚 ⌞Sankabel 🇨🇴⌝\n⌞Xplicit🇨🇱⌝ 🆚 ⌞Majiztral 🇨🇴⌝\n`[ SEMIFINALES ]`",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "Dios 🇲🇽",
+      "CrisZJ🇵🇪"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "Artezzy 🇵🇪",
+      "Leyenda.X5 🇦🇷"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "Sin límites 🇵🇪",
+      "Sankabel 🇨🇴"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "Xplicit🇨🇱",
+      "Majiztral 🇨🇴"
      ],
      null,
      "última ronda y no dice campeón",

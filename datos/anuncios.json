@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-07T23:26:12+00:00",
+ "cuando": "2026-12-07T23:56:18+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9540,6 +9540,15 @@
   {
    "servidor": "SGR",
    "canal": "【📌】Anuncios",
+   "tit": "_¡𝐀𝐒𝐈́ 𝐋𝐔𝐂𝐄 𝐋𝐀 𝐂𝐀𝐑𝐓𝐄𝐋𝐄𝐑𝐀 𝐁𝐀𝐉𝐀! 🤩_",
+   "tx": "_Los primeros 3 enfrentamientos de la Jornada 4 están aquí. 😏 🇬🇹 𝐀𝐌 𝐯𝐬 🇵🇷 𝐋𝐈𝐋 𝐆𝐎𝐒𝐔 🇩🇴 𝐒𝐀𝐈𝐍𝐎𝐒 𝐯𝐬 🇻🇪 𝐌𝐀𝐊𝐌𝐀𝐇 (𝐄𝐗𝐓𝐑𝐀 𝐏𝐋𝐀𝐘𝐄𝐑) 🇵🇪 𝐒𝐎𝐋 𝐯𝐬 🇵🇪 𝐌𝐀𝐘𝐍𝐔𝐍 ¿Cuál es tu diagnóstico para esta Cartelera Baja? 🤔_",
+   "cuando": "2026-12-07T23:46:53",
+   "msg_id": "1579645407091490876",
+   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1579645407091490876"
+  },
+  {
+   "servidor": "SGR",
+   "canal": "【📌】Anuncios",
    "tit": "_🇬🇹 𝐀𝐌 𝐯𝐬 🇵🇷 𝐋𝐈𝐋 𝐆𝐎𝐒𝐔 — 𝐂𝐀𝐑𝐓𝐄𝐋𝐄𝐑𝐀 𝐁𝐀𝐉𝐀_",
    "tx": "_¡Se viene revanchaaa! 🔥 Am llega a la Jornada 4 con la seguridad de ganar y seguir sumando puntos. ⬆️ LIL Gosu viene de ganarle a Sol, la campeona de la Temporada I. Ahora irá tras el campeón de la Temporada II… 👀_ _AM ",
    "cuando": "2026-12-07T22:39:40",
@@ -9554,15 +9563,6 @@
    "cuando": "2026-12-06T22:35:47",
    "msg_id": "1579265127860015245",
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1579265127860015245"
-  },
-  {
-   "servidor": "SGR",
-   "canal": "【📌】Anuncios",
-   "tit": "_🇻🇪 𝐌𝐀𝐊𝐌𝐀𝐇 𝐒𝐄𝐑𝐀́ 𝐄𝐋 𝐄𝐗𝐓𝐑𝐀 𝐏𝐋𝐀𝐘𝐄𝐑 𝐃𝐄 𝐋𝐀 𝐉𝐎𝐑𝐍𝐀𝐃𝐀 𝟒, 𝐓𝐄𝐌𝐏𝐎𝐑𝐀𝐃𝐀 𝐈𝐈𝐈_",
-   "tx": "_Makmah ha retado a uno de los freestylers del Line Up… 🫣 Venezuela vuelve con todo, y esta vez con el primer Extra Player retador de la Temporada III. 🇻🇪_",
-   "cuando": "2026-12-06T22:07:54",
-   "msg_id": "1579258108604325899",
-   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1579258108604325899"
   },
   {
    "servidor": "FRZ",
@@ -9809,6 +9809,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "21division 🇩🇴 + Familiafortunayexito 🇫🇷",
+   "quien": "emekultra",
+   "discord_id": "1071185986366742630",
+   "msg_id": "1579641084005322903",
+   "cuando": "2026-12-07T23:29:42"
+  },
   {
    "servidor": "FDS",
    "canal": "✅╏inscripciones-express",
@@ -45799,15 +45808,6 @@
    "discord_id": "1373340031413911624",
    "msg_id": "1566313761667813417",
    "cuando": "2026-11-01T04:51:41"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "texto": "Monet 🇲🇽",
-   "quien": "monet_x.",
-   "discord_id": "1501320596485701642",
-   "msg_id": "1566309368029384815",
-   "cuando": "2026-11-01T04:34:13"
   }
  ]
 }
