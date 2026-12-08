@@ -10241,6 +10241,92 @@
    ]
   ]
  },
+ "194110586": {
+  "dia": "2026-12-07",
+  "escala": "4-7",
+  "fecha": "07/12",
+  "links": [
+   "https://discord.com/channels/1538596086644736041/1540440885471477832/1579698526194110586"
+  ],
+  "n": 194110586,
+  "nombre": "POST - ASCENSO",
+  "ns": 1,
+  "participantes": 4,
+  "personas": 4,
+  "pide": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Vince 🇪🇨",
+       "Mc Glock"
+      ],
+      "Vince 🇪🇨",
+      ""
+     ],
+     [
+      [
+       "AGUSTÍN51K",
+       "Lvel 🇻🇪"
+      ],
+      "AGUSTÍN51K",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Mc Glock",
+       "Lvel 🇻🇪"
+      ],
+      "Mc Glock",
+      "podio: tercer puesto sin batalla en la llave"
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "Vince 🇪🇨",
+       "AGUSTÍN51K"
+      ],
+      "Vince 🇪🇨",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "UFLUC",
+  "tabla": [
+   [
+    "Vince 🇪🇨",
+    "Campeón",
+    0
+   ],
+   [
+    "AGUSTÍN51K",
+    "Subcampeón",
+    0
+   ],
+   [
+    "Mc Glock",
+    "Tercero",
+    0
+   ],
+   [
+    "Lvel 🇻🇪",
+    "Cuarto",
+    0
+   ]
+  ]
+ },
  "195217675": {
   "dia": "2026-10-24",
   "escala": "8-15",

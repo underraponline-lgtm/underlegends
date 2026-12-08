@@ -2484,8 +2484,14 @@
      2,
      0
     ],
+    "Mato": [
+     1,
+     16,
+     16,
+     0
+    ],
     "Mato 🇧🇴": [
-     2,
+     1,
      16,
      16,
      0
@@ -3162,7 +3168,6 @@
     "Marcos": 900,
     "Marto AR": 2900,
     "Masino": 900,
-    "Mato 🇧🇴": 300,
     "Miniboy": 900,
     "Molusco": 2900,
     "Mosquitrap 🦟": 1600,
@@ -16590,7 +16595,7 @@
      0,
      0
     ],
-    "Mato 🇧🇴": [
+    "Mato": [
      1,
      0,
      0,
@@ -17372,7 +17377,7 @@
     "Makmah": 300,
     "Marto AR": 300,
     "Mathhias": 300,
-    "Mato 🇧🇴": 300,
+    "Mato": 300,
     "Millonari-O": 300,
     "Miniboy": 300,
     "Minis": 300,
@@ -19635,7 +19640,7 @@
      ],
      0
     ],
-    "Mato 🇧🇴": [
+    "Mato": [
      "NXUZ",
      "revancha",
      [
@@ -23998,7 +24003,7 @@
      ],
      0
     ],
-    "Mato 🇧🇴": [
+    "Mato": [
      "NXUZ",
      "revancha",
      [
@@ -25328,7 +25333,7 @@
   "Masino": 2800,
   "Mathhias": 4700,
   "Matias": 300,
-  "Mato 🇧🇴": 600,
+  "Mato": 300,
   "Mau KC": 900,
   "MauzzitoEmeces": 300,
   "Mc arepa": 2600,

@@ -3097,6 +3097,13 @@
   "autor": "1555731451180482560",
   "canal": "1540440885471477832",
   "canal_pregunta": "1540440885471477832",
+  "cerrada": {
+   "como": "nadie siguió",
+   "n": 0,
+   "sin": 0,
+   "t": "2026-12-07 10:23 PM ET",
+   "tot": 8
+  },
   "cuando": "2026-12-06T00:17:41.560000+00:00",
   "donde": "llave",
   "evento": "NOMBRE COMPETENCIA",

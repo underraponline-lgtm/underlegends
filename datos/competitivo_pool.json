@@ -2780,13 +2780,13 @@
   },
   "tg_p": {
    "paises": 14,
-   "paisesg": 10,
+   "paisesg": 9,
    "primer": true
   },
   "nac": {
-   "evn": 29,
+   "evn": 30,
    "evi": 56,
-   "com": 10,
+   "com": 11,
    "top": [
     3,
     "ar"
@@ -6039,8 +6039,8 @@
    "venc": 5
   },
   "tg_p": {
-   "paises": 5,
-   "paisesg": 4,
+   "paises": 4,
+   "paisesg": 3,
    "primer": true
   },
   "nac": {
@@ -9269,8 +9269,8 @@
    "vengo": 1
   },
   "tg_p": {
-   "paises": 7,
-   "paisesg": 4,
+   "paises": 6,
+   "paisesg": 3,
    "pionero": true
   },
   "nac": {
@@ -30044,9 +30044,9 @@
   }
  },
  {
-  "full": "Mato 🇧🇴",
-  "raw": "Mato",
-  "cc": "bo",
+  "full": "mato",
+  "raw": "mato",
+  "cc": "",
   "sv": "DDS",
   "crew": "",
   "discord_id": "",
@@ -30089,8 +30089,8 @@
    "paises": 4
   },
   "nac": {
-   "evn": 0,
-   "evi": 4,
+   "evn": 1,
+   "evi": 3,
    "com": 0
   }
  },
