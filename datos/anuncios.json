@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-08T16:10:23+00:00",
+ "cuando": "2026-12-08T16:26:23+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -5063,18 +5063,18 @@
    "nombre": "RED BULL 5 VIDAS EDICION 01",
    "servidor": "FVS",
    "canal": "「📢」Anuncios",
-   "msg_id": "1579891817967788164",
-   "cuando": "2026-12-08T16:06:02",
+   "msg_id": "1579893517868863609",
+   "cuando": "2026-12-08T16:12:47",
    "canal_id": "1337126096373809284",
    "guild_id": "1283205153624952975",
    "organizador": "",
    "orgs": [],
-   "autor_h": "acc7f16dadfd4138",
-   "cupos_texto": "5",
+   "autor_h": "31b78813447e01ef",
+   "cupos_texto": "",
    "inscriptos": null,
    "cupo_total": null,
    "rango": "C",
-   "modalidad": "1V1",
+   "modalidad": "5 vidas",
    "horario": "JUEVES 10 DE DICIEMBRE 2PM",
    "fecha": "",
    "premios": "",
@@ -5089,11 +5089,11 @@
      "1- HERRERA FAKE"
     ]
    },
-   "autor": "S",
+   "autor": "Zamo",
    "staff_cuentas": {},
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "FVS DEM 3.0 Cupo Socopo",
@@ -5129,7 +5129,7 @@
    "staff_cuentas": {},
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "FVS DEM 2.0 Cupo a mi corazón",
@@ -5165,7 +5165,7 @@
    "staff_cuentas": {},
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "FVS DEM",
@@ -5201,7 +5201,7 @@
    "staff_cuentas": {},
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "FVS DEM",
@@ -5237,7 +5237,7 @@
    "staff_cuentas": {},
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "ZAMO CUP 🍅 CLASIFICATORIA A FVS CUP × TFC CHAMPIONS UNDER",
@@ -5273,7 +5273,7 @@
    "staff_cuentas": {},
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "ASTRAL NO SIRVES PARA NADA CUP",
@@ -5316,7 +5316,7 @@
    },
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "👀👀👀",
@@ -5359,7 +5359,7 @@
    },
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "👀👀👀",
@@ -5402,7 +5402,7 @@
    },
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "Sic Seven kup",
@@ -5445,7 +5445,7 @@
    },
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "FOR FAITH",
@@ -5486,7 +5486,7 @@
    "staff_cuentas": {},
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "Copa Olimpo",
@@ -5529,7 +5529,7 @@
    },
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "Conference League",
@@ -5572,7 +5572,7 @@
    },
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "SEKA'T KATANNA",
@@ -5615,7 +5615,7 @@
    },
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "CLASIFICATORIA A ZAMO CUP MULTIVERSE (OFICIAL)",
@@ -5651,7 +5651,7 @@
    "staff_cuentas": {},
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "NO SUPE COMO SOLTAR",
@@ -5694,7 +5694,7 @@
    },
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "EN BUSCA DE LAS 6 LUNAS DEMONÍACAS 6/6 (KOKUSHIBO)",
@@ -5737,7 +5737,7 @@
    },
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "EN BUSCA DE LAS 6 LUNAS DEMONÍACAS 5/6 (DOUMA)",
@@ -5780,7 +5780,7 @@
    },
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "ALERTA FORENSE",
@@ -5823,7 +5823,7 @@
    },
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "EN BUSCA DE LAS 6 LUNAS DEMONÍACAS 4/6 (AKAZA)",
@@ -5866,7 +5866,7 @@
    },
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "Copa RHLM",
@@ -5909,7 +5909,7 @@
    },
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "PREREDBULL",
@@ -5944,7 +5944,7 @@
    "staff_cuentas": {},
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "EN BUSCA DE LAS 6 LUNAS DEMONÍACAS 3/6 (HANTENGU)",
@@ -5987,7 +5987,7 @@
    },
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "Copa Juicio Final",
@@ -6030,7 +6030,7 @@
    },
    "categoria_id": "1337125417018200166",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "El Bi-Campeón de Red Bull Nacional USA 🇺🇸 llega a la inter como jurado",
@@ -6056,7 +6056,7 @@
    "staff_cuentas": {},
    "categoria_id": "1283208296714600560",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "Este Jurado es actualmente considerado para muchos el mejor jurado de ",
@@ -6082,7 +6082,7 @@
    "staff_cuentas": {},
    "categoria_id": "1283208296714600560",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "Esta Persona , de los mas OG’S del servidor, actual Owner de Nuestro S",
@@ -6108,7 +6108,7 @@
    "staff_cuentas": {},
    "categoria_id": "1283208296714600560",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "La siguiente semana se realizará la ultima nacional Final Nacional Méx",
@@ -6134,7 +6134,7 @@
    "staff_cuentas": {},
    "categoria_id": "1283208296714600560",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "FVS INTERNACIONAL",
@@ -6160,7 +6160,7 @@
    "staff_cuentas": {},
    "categoria_id": "1369019677333917927",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "FVS INTERNACIONAL",
@@ -6186,7 +6186,7 @@
    "staff_cuentas": {},
    "categoria_id": "1369019677333917927",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "LOSER OPPORTUNITY",
@@ -6212,7 +6212,7 @@
    "staff_cuentas": {},
    "categoria_id": "1369019677333917927",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "¿COMO FUNCIONA FVS INTERNACIONAL?",
@@ -6238,7 +6238,7 @@
    "staff_cuentas": {},
    "categoria_id": "1369019677333917927",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "LA COMPETENCIA SE REALIZARÁ EL JUEVES 26 DE FEBRERO EN UN MISMO DIA",
@@ -6264,7 +6264,7 @@
    "staff_cuentas": {},
    "categoria_id": "1473458431955304498",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "VDM DELUXE 2026 COMIENZA...",
@@ -6290,7 +6290,7 @@
    "staff_cuentas": {},
    "categoria_id": "1473458431955304498",
    "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-08T16:06:02"
+   "inscripciones_cuando": "2026-12-08T16:12:47"
   },
   {
    "nombre": "GG SANGRERAP",
@@ -9874,6 +9874,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "kardex 🇨🇱  :´v",
+   "quien": "krdxskill",
+   "discord_id": "803316497526816779",
+   "msg_id": "1579896644529557525",
+   "cuando": "2026-12-08T16:25:13"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -45864,15 +45873,6 @@
    "discord_id": "645308964141137952",
    "msg_id": "1566622332624306287",
    "cuando": "2026-11-02T01:17:50"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "vandu 🇨🇦",
-   "quien": "dfelipetor",
-   "discord_id": "613552853302378527",
-   "msg_id": "1566622226059362371",
-   "cuando": "2026-11-02T01:17:25"
   }
  ]
 }

@@ -691,6 +691,7 @@
 "rg": "D",
 "c": [
 "competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -870,6 +871,14 @@
 "c": [
 "competitivo",
 "pais",
+"servidor",
+"temporada"
+]
+},
+"number": {
+"rg": "D",
+"c": [
+"competitivo",
 "servidor",
 "temporada"
 ]
@@ -1246,13 +1255,6 @@
 ]
 },
 "rt": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
-"number": {
 "rg": "",
 "c": [
 "servidor",
@@ -2986,33 +2988,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-10-23T23:47:30Z",
-"quien": [
-"MCO"
-],
-"rg": "B",
-"primero": false
-},
-{
-"tipo": "rango",
-"t": "2026-10-23T23:47:30Z",
-"quien": [
-"BNA"
-],
-"rg": "C",
-"primero": false
-},
-{
-"tipo": "rango",
-"t": "2026-10-23T23:47:30Z",
-"quien": [
-"Calíz"
-],
-"rg": "E",
-"primero": true
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-23T23:47:30Z",
@@ -6544,6 +6519,31 @@
 "Crk"
 ],
 "carta": "pais"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-08T16:41:14Z",
+"quien": [
+".SosaATR"
+],
+"carta": "pais"
+},
+{
+"tipo": "rango",
+"t": "2026-12-08T16:41:14Z",
+"quien": [
+"Number"
+],
+"rg": "D",
+"primero": true
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-08T16:41:14Z",
+"quien": [
+"Number"
+],
+"carta": "competitivo"
 }
 ],
 "noche_antes": {

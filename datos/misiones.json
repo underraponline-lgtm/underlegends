@@ -6363,6 +6363,13 @@
      0,
      0
     ],
+    "Number": [
+     0,
+     2,
+     0,
+     0,
+     0
+    ],
     "Number Laden 🇸🇦": [
      0,
      0,
@@ -6372,7 +6379,7 @@
     ],
     "Number VE": [
      1,
-     4,
+     2,
      0,
      0,
      0
@@ -7108,6 +7115,7 @@
     "NXUZ": 900,
     "Neo": 300,
     "Nerick": 600,
+    "Number": 600,
     "Number VE": 900,
     "OG": 900,
     "OKAM": 900,
@@ -8032,8 +8040,15 @@
      0,
      0
     ],
-    "Number VE": [
+    "Number": [
+     1,
+     0,
      8,
+     0,
+     0
+    ],
+    "Number VE": [
+     7,
      0,
      4,
      0,
@@ -10777,11 +10792,11 @@
     ],
     [
      "caza",
-     "Gánale un duelo a Number VE",
+     "Gánale un duelo a Majiztral",
      "caza",
      1,
      800,
-     "Number VE"
+     "Majiztral"
     ],
     [
      "dorado",
@@ -25563,7 +25578,7 @@
   "Noa": 1000,
   "Noone": 1200,
   "Nova": 300,
-  "Number": 2900,
+  "Number": 3500,
   "Number VE": 1200,
   "OG": 11800,
   "OKAM": 6100,
