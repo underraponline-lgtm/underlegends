@@ -581,20 +581,6 @@
     "racha": "0/0"
    }
   },
-  "ARON": {
-   "SR": {
-    "duelos": "0/1",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 3500,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
   "ASUKA": {
    "WOF": {
     "duelos": "",
@@ -986,15 +972,15 @@
     }
    },
    "SR": {
-    "duelos": "8/9",
-    "ev": 4,
-    "oro": 2,
-    "ovr": 49,
-    "pod": 3,
-    "pts": 49750,
-    "racha": "3/3",
+    "duelos": "6/7",
+    "ev": 3,
+    "oro": 1,
+    "ovr": 48,
+    "pod": 2,
+    "pts": 42250,
+    "racha": "2/2",
     "tg": {
-     "fin": 2,
+     "fin": 1,
      "fund": true
     }
    },
@@ -10707,18 +10693,17 @@
     }
    },
    "SR": {
-    "duelos": "3/8",
-    "ev": 6,
+    "duelos": "3/7",
+    "ev": 5,
     "oro": 1,
-    "ovr": 49,
-    "pod": 2,
-    "pts": 38750,
-    "racha": "1/1",
+    "ovr": 48,
+    "pod": 1,
+    "pts": 33750,
+    "racha": "0/1",
     "tg": {
      "bcasa": true,
-     "fin": 2,
-     "fund": true,
-     "llave": true
+     "fin": 1,
+     "fund": true
     }
    },
    "URBF": {

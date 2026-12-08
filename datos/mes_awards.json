@@ -16313,6 +16313,39 @@
      ],
      "organizador": "@Cu?",
      "cuentas": {}
+    },
+    "1579662713678995572": {
+     "sv": "FFA",
+     "nombre": "DESGRACIAS EN TOKYO VOL 37 2vs2",
+     "mo": "2026-12-08T01:55:39Z",
+     "staff": {
+      "jurado": [
+       "LEWITO"
+      ],
+      "host": [
+       "LEWITO"
+      ],
+      "dj": [
+       "LEWITO"
+      ]
+     },
+     "orgs": [],
+     "organizador": "LEWITO",
+     "cuentas": {}
+    },
+    "1579667785309487145": {
+     "sv": "FDS",
+     "nombre": "GG SANGRERAP",
+     "mo": "2026-12-08T01:15:48Z",
+     "staff": {},
+     "orgs": [
+      {
+       "n": "Cu?",
+       "id": "1452005860493492335"
+      }
+     ],
+     "organizador": "@Cu?",
+     "cuentas": {}
     }
    },
    "ver": {

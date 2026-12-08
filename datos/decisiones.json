@@ -652,6 +652,12 @@
    "cuando": "2026-12-07 12:09 AM ET",
    "por": "el ciclo (R24)",
    "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
+  },
+  "SNAKE INSIGNIA · SR · 05/12": {
+   "decision": "no cuenta",
+   "cuando": "2026-12-07 8:17 PM ET",
+   "por": "bot/finales.py (descarte a las 48 h)",
+   "nota": "2 de 4 batallas sin ganador 48 h después de preguntar (Dlx, 11/11/2026: «la mitad o más»)"
   }
  },
  "no_rankear": {
@@ -3848,7 +3854,7 @@
   "vilca": 659,
   "praiseriza": 730,
   "lvel": 680,
-  "mco": 730,
+  "mco": 755,
   "crakero": 680,
   "leandrokatana": 680,
   "akasha": 680,
@@ -3857,7 +3863,9 @@
   "deuxs": 730,
   "inhuman": 730,
   "lrs": 730,
-  "status": 730
+  "status": 730,
+  "agus": 755,
+  "aron": 755
  },
  "ligas_fin": [
   {

@@ -3025,6 +3025,12 @@
   "autor": "841849078957473832",
   "canal": "863208023857823785",
   "canal_pregunta": "863208023857823785",
+  "cerrada": {
+   "como": "no cuenta",
+   "sin": 2,
+   "t": "2026-12-07 8:17 PM ET",
+   "tot": 4
+  },
   "cuando": "2026-12-05T23:44:27.492000+00:00",
   "donde": "llave",
   "evento": "SNAKE INSIGNIA",
