@@ -170,8 +170,8 @@
   "BLITZ": {},
   "BNA": {},
   "BTRX": {
-   "competitivo": "8eb0fcb46f2e:a8cac9f8e10a",
-   "pais": "4c32413f432b:0692d60fefa4",
+   "competitivo": "0c9e9bcc15a4:a8cac9f8e10a",
+   "pais": "960b685fdc3c:0692d60fefa4",
    "servidor": "81bd814301ba:d5821bf6a6ae:42c95f",
    "temporada": "181736709835:fc80e10c1b4e"
   },
@@ -538,7 +538,7 @@
    "competitivo": "fbbe7c5f83fc:a8cac9f8e10a",
    "pais": "086f35c88560:0692d60fefa4",
    "servidor": "d71bebefde01:d5821bf6a6ae:2c83f2",
-   "temporada": "dd18d859884a:fc80e10c1b4e"
+   "temporada": "3fa5b9bb8545:fc80e10c1b4e"
   },
   "EricRJ": {},
   "Erik": {
@@ -1169,7 +1169,7 @@
    "competitivo": "1017b03fe025:a8cac9f8e10a",
    "pais": "72b203a98880:0692d60fefa4",
    "servidor": "6c9898df244e:d5821bf6a6ae:26f01b",
-   "temporada": "839ca39d964b:fc80e10c1b4e"
+   "temporada": "627d5e9481ce:fc80e10c1b4e"
   },
   "MD": {},
   "METORITO": {},
@@ -1272,7 +1272,7 @@
    "servidor": "6dc1cd6072b6:d5821bf6a6ae:7d9cf1"
   },
   "Miniboy": {
-   "competitivo": "0b0a0dcb7c12:a8cac9f8e10a",
+   "competitivo": "3ccd91bdd9f0:a8cac9f8e10a",
    "pais": "e73c0a4277f3:0692d60fefa4",
    "servidor": "568da5996480:d5821bf6a6ae:26f01b",
    "temporada": "ed7c508f8dd8:fc80e10c1b4e"
@@ -1460,7 +1460,7 @@
    "competitivo": "7cf7183f9eda:a8cac9f8e10a",
    "pais": "4015ced61683:0692d60fefa4",
    "servidor": "dfe454934299:d5821bf6a6ae:40a77e",
-   "temporada": "3f925ce0ff6e:fc80e10c1b4e"
+   "temporada": "a8375b534cb7:fc80e10c1b4e"
   },
   "Olaf": {
    "servidor": "db75c1a01e35:d5821bf6a6ae:d3b124"
@@ -1481,7 +1481,7 @@
    "competitivo": "3e3f2a10e9bc:a8cac9f8e10a",
    "pais": "50c2cdbca54f:0692d60fefa4",
    "servidor": "7c1e649e5375:d5821bf6a6ae:9b3a50",
-   "temporada": "da5cc8266efb:fc80e10c1b4e"
+   "temporada": "bacec825ce97:fc80e10c1b4e"
   },
   "PAPA DE TOALLIN": {
    "competitivo": "0ab88e3b5938:a8cac9f8e10a",
@@ -1498,14 +1498,14 @@
    "competitivo": "74da84f3be6f:a8cac9f8e10a",
    "pais": "d482b54b9aab:0692d60fefa4",
    "servidor": "77e477fed218:d5821bf6a6ae:acc4a5",
-   "temporada": "dc34070a8bfc:fc80e10c1b4e"
+   "temporada": "55697ee723d8:fc80e10c1b4e"
   },
   "PUBLIC ENEMY": {},
   "Panchok": {
    "competitivo": "d27d0e8a6bc4:a8cac9f8e10a",
    "pais": "e5cb31dc310c:0692d60fefa4",
    "servidor": "6d2b970c3bcc:d5821bf6a6ae:27842c",
-   "temporada": "776a0a190dc9:fc80e10c1b4e"
+   "temporada": "792abf7001b9:fc80e10c1b4e"
   },
   "Paria": {},
   "Partim": {
@@ -1522,7 +1522,7 @@
    "competitivo": "c7bddd403435:a8cac9f8e10a",
    "pais": "070701c18c01:0692d60fefa4",
    "servidor": "8a410d58cc6d:d5821bf6a6ae:839be8",
-   "temporada": "f6d28e6b502a:fc80e10c1b4e"
+   "temporada": "80b6857bd47b:fc80e10c1b4e"
   },
   "Pipe": {
    "competitivo": "314d0fb8e664:a8cac9f8e10a",
@@ -2313,5 +2313,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-08T06:17:35+00:00"
+ "cuando": "2026-12-08T06:50:43+00:00"
 }
