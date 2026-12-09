@@ -1115,13 +1115,6 @@
 "rg": "E",
 "c": []
 },
-"bau": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "cj": {
 "rg": "",
 "c": []
@@ -1249,6 +1242,13 @@
 "rg": "",
 "c": [
 "pais",
+"servidor",
+"temporada"
+]
+},
+"bau": {
+"rg": "",
+"c": [
 "servidor",
 "temporada"
 ]
@@ -8737,7 +8737,7 @@
 "n": "Blaxx",
 "k": "",
 "de": 272,
-"a": 215
+"a": 216
 }
 ],
 "sorpresas": [
