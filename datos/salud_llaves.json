@@ -10,7 +10,7 @@
   "esperan": 42,
   "esperan_campeon": 29
  },
- "cuando": "2026-12-09T05:26:55Z",
+ "cuando": "2026-12-09T17:29:39Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -30,13 +30,9 @@
   "LKR": [
    "Gestionar apodos (el puesto en el apodo)",
    "Gestionar servidor (contar quién entra por la invitación)"
-  ],
-  "WOF": [
-   "Gestionar apodos (el puesto en el apodo)",
-   "Gestionar servidor (contar quién entra por la invitación)"
   ]
  },
- "permisos_cuando": "2026-12-08T17:28:28Z",
+ "permisos_cuando": "2026-12-09T17:29:39Z",
  "semanas": [
   {
    "abierta": 5,
@@ -933,7 +929,7 @@
    "finales": {
     "cont": 1,
     "nopub": 0,
-    "preg": 1
+    "preg": 2
    },
    "hasta": "2026-12-14",
    "no_cuenta": 0,

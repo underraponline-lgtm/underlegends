@@ -3227,6 +3227,46 @@
   "sv": "DDF",
   "t_pregunta": "2026-12-07T00:25:02+00:00"
  },
+ "1579865584403750953": {
+  "autor": "841849078957473832",
+  "canal": "1356351080073662619",
+  "canal_pregunta": "1356351080073662619",
+  "cuando": "2026-12-08T14:21:47.805000+00:00",
+  "donde": "llave",
+  "evento": "SNAKE INSIGNIA",
+  "fecha": "08/12",
+  "llave": "1579865584403750953",
+  "pregunta": "1580274430448369704",
+  "preguntada": "2026-12-09 12:26 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "AGUS",
+     "MCO 🇦🇷"
+    ],
+    "ronda": "FINAL"
+   },
+   {
+    "lados": [
+     "colesito",
+     "Juanpa 🇨🇴"
+    ],
+    "ronda": "SEMIFINALES"
+   },
+   {
+    "lados": [
+     "BAU",
+     "ROAD"
+    ],
+    "ronda": "SEMIFINALES"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": false,
+  "staff_probado": false,
+  "sv": "SR",
+  "t_pregunta": "2026-12-09T17:26:24+00:00"
+ },
  "1579961547751686248": {
   "autor": "1177916322122833933",
   "canal": "1337126410354950195",
