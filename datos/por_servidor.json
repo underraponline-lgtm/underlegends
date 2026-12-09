@@ -2174,6 +2174,18 @@
     "pod": 0,
     "pts": 817,
     "racha": "0/0"
+   },
+   "FVS": {
+    "duelos": "1/2",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 7000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "Bloody": {
@@ -4403,14 +4415,15 @@
     "racha": "0/0"
    },
    "FVS": {
-    "duelos": "0/2",
-    "ev": 2,
+    "duelos": "0/3",
+    "ev": 3,
     "oro": 0,
-    "ovr": 43,
+    "ovr": 44,
     "pod": 0,
-    "pts": 6600,
+    "pts": 10600,
     "racha": "0/0",
     "tg": {
+     "llave": true,
      "nuevo": true
     }
    },

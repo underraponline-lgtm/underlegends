@@ -2279,6 +2279,20 @@
    "cuando": "2026-12-08 1:53 AM ET",
    "por": "bot/finales.py: nadie la marcó en 48 h",
    "nota": "el último recurso (Dlx, 11/11/2026: «48 h»): cobran la ronda y no hay duelo"
+  },
+  "fvsmathiascupsocopo|FVS|08/12|semifinales|blaxx|bloodyprosusazlaconciencia": {
+   "ganador": "Bloody prosu saz la conciencia",
+   "batalla": "FVS MATHIAS CUP SOCOPO · FVS · 08/12 · semifinales · Bloody prosu saz la conciencia 🆚 Blaxx🇨🇱",
+   "cuando": "2026-12-08 7:06 PM ET",
+   "por": "el organizador, con el menú (<@1177916322122833933>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "fvsmathiascupsocopo|FVS|08/12|cuartos|dios|prosuycolesitoybloody": {
+   "ganador": "Prosu y colesito y bloody",
+   "batalla": "FVS MATHIAS CUP SOCOPO · FVS · 08/12 · cuartos · Prosu y colesito y bloody 🆚 Dios 🇲🇽",
+   "cuando": "2026-12-08 7:06 PM ET",
+   "por": "el organizador, con el menú (<@1177916322122833933>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
   }
  },
  "anuncios_fuera": {

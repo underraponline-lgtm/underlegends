@@ -78870,10 +78870,10 @@
      [
       [
        "Prosu y colesito y bloody",
-       "Dios 🇲🇽"
+       "Dios"
       ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
+      "Prosu y colesito y bloody",
+      "ganador: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -78891,10 +78891,10 @@
      [
       [
        "Bloody prosu saz la conciencia",
-       "Blaxx🇨🇱"
+       "Blaxx"
       ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
+      "Bloody prosu saz la conciencia",
+      "ganador: ✅ Decidir; Walk-in 1: Bloody prosu saz la conciencia"
      ]
     ],
     "r": "Semifinales"
@@ -78921,9 +78921,19 @@
     5000
    ],
    [
+    "Blaxx",
+    "Semifinal",
+    3500
+   ],
+   [
     "Refran",
     "Semifinal",
     3500
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
    ],
    [
     "Leyenda",

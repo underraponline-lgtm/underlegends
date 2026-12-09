@@ -3247,7 +3247,20 @@
     "ronda": "CUARTOS"
    }
   ],
-  "respondidas": {},
+  "resp": {
+   "0": {
+    "por": "org",
+    "t": 1796774089261
+   },
+   "1": {
+    "por": "org",
+    "t": 1796774093533
+   }
+  },
+  "respondidas": {
+   "0": "Bloody prosu saz la conciencia",
+   "1": "Prosu y colesito y bloody"
+  },
   "sin_permiso": false,
   "staff_probado": false,
   "sv": "FVS",

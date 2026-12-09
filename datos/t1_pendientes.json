@@ -2082,8 +2082,8 @@
   ["", "alta", "bot /card", "👤 | ARODMAR18 = 1566087224900984943", "sv DRA · sin país (ni bandera en el apodo ni rol de país)", "Pendiente", "", "", "", ""],
   ["", "Nombre desconocido", "evento #770", "Alessan 🇵🇪", "ALESS, Hassan, Assuan", "Pendiente", "", "", "", ""],
   ["", "Nombre desconocido", "evento #770", "ZackChess 🇵🇪", "", "Resuelto", "Es alguien nuevo: alta con su cuenta 837752358812254218 — nuevo: entró a la Lista con la cuenta con que se anotó (837752358812254218)", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
-  ["", "Batalla sin ganador", "llaves de Discord", "FVS MATHIAS CUP SOCOPO · FVS · 08/12 · cuartos · Prosu y colesito y bloody 🆚 Dios 🇲🇽", "no aparece nadie después · https://discord.com/channels/1283205153624952975/1337126410354950195/1579961547751686248", "Pendiente", "", "", "", ""],
-  ["", "Batalla sin ganador", "llaves de Discord", "FVS MATHIAS CUP SOCOPO · FVS · 08/12 · semifinales · Bloody prosu saz la conciencia 🆚 Blaxx🇨🇱", "no aparece nadie después · https://discord.com/channels/1283205153624952975/1337126410354950195/1579961547751686248", "Pendiente", "", "", "", ""],
+  ["", "Batalla sin ganador", "llaves de Discord", "FVS MATHIAS CUP SOCOPO · FVS · 08/12 · cuartos · Prosu y colesito y bloody 🆚 Dios 🇲🇽", "no aparece nadie después · https://discord.com/channels/1283205153624952975/1337126410354950195/1579961547751686248", "Resuelto", "decidido: ganó Prosu y colesito y bloody", "el ciclo", "", ""],
+  ["", "Batalla sin ganador", "llaves de Discord", "FVS MATHIAS CUP SOCOPO · FVS · 08/12 · semifinales · Bloody prosu saz la conciencia 🆚 Blaxx🇨🇱", "no aparece nadie después · https://discord.com/channels/1283205153624952975/1337126410354950195/1579961547751686248", "Resuelto", "decidido: ganó Bloody prosu saz la conciencia", "el ciclo", "", ""],
   ["", "Nombre desconocido", "evento #771", "Noah 🇻🇪", "Elbesaabuelas, Noa, Nova", "Resuelto", "Es alguien nuevo: alta con su cuenta 1442289655239147650 — nuevo: entró a la Lista con la cuenta con que se anotó (hay otras 2 cuenta llamada así fuera de FVS) (1442289655239147650)", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
   ["", "Nombre desconocido", "evento #771", "bloody prosu y saz", "", "Pendiente", "", "", "", ""],
   ["", "Nombre desconocido", "evento #772", "BLACKLIST 🇵🇪", "black live, blackstar27", "Resuelto", "Es alguien nuevo: alta con su cuenta 840404424915419136 — nuevo: entró a la Lista con la cuenta con que se anotó (840404424915419136)", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
@@ -2095,6 +2095,8 @@
   ["", "Nombre desconocido", "evento #772", "XEBITA 🇻🇪", "Liberia, Liberia", "Resuelto", "Es alguien nuevo: alta con su cuenta 1340754703897722941 — nuevo: entró a la Lista con la cuenta con que se anotó (1340754703897722941)", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
   ["", "Nombre desconocido", "evento #772", "bri 🇦🇷", "Bragi", "Pendiente", "", "", "", ""],
   ["", "Nombre desconocido", "evento #772", "ccru 🇨🇦", "Cruz", "Pendiente", "", "", "", ""],
-  ["", "Alias posible", "el ciclo · una cuenta, dos nombres", "DOS NOMBRES: «Pacheco» → «Koppakidd» · cuenta 737476296946221096", "3 prueba(s) · se anotó como «Pacheco»", "Pendiente", "", "", "", ""]
+  ["", "Alias posible", "el ciclo · una cuenta, dos nombres", "DOS NOMBRES: «Pacheco» → «Koppakidd» · cuenta 737476296946221096", "3 prueba(s) · se anotó como «Pacheco»", "Pendiente", "", "", "", ""],
+  ["", "Nombre desconocido", "evento #771", "Bloody prosu saz la conciencia", "", "Resuelto", "Ya no hace falta — ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien", "el ciclo (cierre)", "", ""],
+  ["", "Nombre desconocido", "evento #771", "Prosu y colesito y bloody", "", "Resuelto", "Ya no hace falta — ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien", "el ciclo (cierre)", "", ""]
  ]
 }
