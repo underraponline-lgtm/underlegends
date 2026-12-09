@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-09T20:58:39+00:00",
+ "cuando": "2026-12-09T21:26:36+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4423,31 +4423,6 @@
    "categoria_id": "1373343272482902127"
   },
   {
-   "nombre": "19 CUP",
-   "servidor": "DDF",
-   "canal": "『📢』Eventos",
-   "msg_id": "1579244853546721333",
-   "cuando": "2026-12-06T21:15:14",
-   "canal_id": "1470097121284980736",
-   "guild_id": "1469009547971526659",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "b360fced798207fd",
-   "cupos_texto": "8",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "",
-   "fecha": "11/12/26",
-   "premios": "CUPO A LA 19 CUP UNDER",
-   "staff": {},
-   "autor": "FLORIAN WIRTZ",
-   "staff_cuentas": {},
-   "de_imagen": true,
-   "categoria_id": "1469944166137073857"
-  },
-  {
    "nombre": "ZONA MORTAL",
    "servidor": "DDF",
    "canal": "『📢』Eventos",
@@ -7188,7 +7163,7 @@
      "id": "987149314591719474"
     },
     {
-     "n": "VILKAX | 77",
+     "n": "VILKA | 77",
      "id": "846870712950194196"
     }
    ],
