@@ -72,6 +72,15 @@
 "temporada"
 ]
 },
+"agus": {
+"rg": "S",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "six": {
 "rg": "B",
 "c": [
@@ -92,15 +101,6 @@
 },
 "vandu": {
 "rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"agus": {
-"rg": "S",
 "c": [
 "competitivo",
 "pais",
@@ -930,6 +930,10 @@
 "rg": "",
 "c": []
 },
+"sanito": {
+"rg": "",
+"c": []
+},
 "presagio": {
 "rg": "",
 "c": [
@@ -986,10 +990,6 @@
 "servidor",
 "temporada"
 ]
-},
-"sanito": {
-"rg": "",
-"c": []
 },
 "krish": {
 "rg": "E",
@@ -1120,16 +1120,16 @@
 "rg": "E",
 "c": []
 },
-"bau": {
+"cj": {
+"rg": "",
+"c": []
+},
+"refran": {
 "rg": "",
 "c": [
 "servidor",
 "temporada"
 ]
-},
-"cj": {
-"rg": "",
-"c": []
 },
 "erik": {
 "rg": "",
@@ -1258,18 +1258,18 @@
 "temporada"
 ]
 },
-"alexi": {
-"rg": "",
-"c": []
-},
-"rt": {
+"bau": {
 "rg": "",
 "c": [
 "servidor",
 "temporada"
 ]
 },
-"refran": {
+"alexi": {
+"rg": "",
+"c": []
+},
+"rt": {
 "rg": "",
 "c": [
 "servidor",
@@ -3004,15 +3004,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-10-24T02:01:28Z",
-"quien": [
-"Miniboy"
-],
-"rg": "C",
-"primero": false
-},
 {
 "tipo": "rango",
 "t": "2026-10-24T03:29:28Z",
@@ -6559,6 +6550,18 @@
 "ONZASS"
 ],
 "carta": "temporada"
+},
+{
+"tipo": "top10",
+"t": "2026-12-09T20:53:32Z",
+"quien": [
+"Agus"
+],
+"ks": [
+"agus"
+],
+"rk": "temporada",
+"pos": 9
 }
 ],
 "noche_antes": {
@@ -8729,19 +8732,19 @@
 "n": "Kaizz",
 "k": "",
 "de": 451,
-"a": 399
+"a": 356
 },
 {
 "n": "Vlade",
 "k": "",
 "de": 278,
-"a": 233
+"a": 220
 },
 {
 "n": "Joaco Zeo",
 "k": "",
 "de": 253,
-"a": 221
+"a": 199
 }
 ],
 "sorpresas": []
@@ -8795,8 +8798,8 @@
 "mco",
 "snow",
 "panchok",
-"six",
-"colesito"
+"agus",
+"six"
 ],
 "competitivo": [
 "oasis",
@@ -8811,7 +8814,9 @@
 "verc"
 ]
 },
-"top10_t": {},
+"top10_t": {
+"temporada:agus": "2026-12-09T20:53:32Z"
+},
 "racha": {
 "makmah": 2,
 "oasis": 7,

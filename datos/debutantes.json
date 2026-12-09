@@ -79,6 +79,7 @@
    "vencido": false
   },
   "99": {
+   "avisado_cumplido": "2026-12-09",
    "con": 774,
    "cumplido": "2026-11-12T01:41:49+00:00",
    "debut": "2026-11-11T01:38:45+00:00",
@@ -224,6 +225,7 @@
    "vencido": true
   },
   "ARON": {
+   "avisado": "2026-12-09",
    "chat": "2026-12-09",
    "con": null,
    "cumplido": "",
@@ -1190,11 +1192,12 @@
    "vencido": false
   },
   "DiegoM": {
+   "avisado": "2026-12-09",
    "chat": "2026-12-09",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-09T19:00:47+00:00",
-   "did": "",
+   "did": "1289414741030207564",
    "evento": "HEINEKEN FREE",
    "n": 776,
    "sv": "FFA",
@@ -3144,18 +3147,6 @@
    "vence": "2026-11-26T23:53:40+00:00",
    "vencido": true
   },
-  "Messi": {
-   "chat": "2026-12-09",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-09T19:00:47+00:00",
-   "did": "",
-   "evento": "HEINEKEN FREE",
-   "n": 776,
-   "sv": "FFA",
-   "vence": "2026-12-16T19:00:47+00:00",
-   "vencido": false
-  },
   "Mexicano": {
    "avisado": "2026-11-19",
    "chat": "2026-11-19",
@@ -4111,11 +4102,12 @@
    "vencido": false
   },
   "Scroleo": {
+   "avisado": "2026-12-09",
    "chat": "2026-12-09",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-09T19:00:47+00:00",
-   "did": "",
+   "did": "816830978772697129",
    "evento": "HEINEKEN FREE",
    "n": 776,
    "sv": "FFA",

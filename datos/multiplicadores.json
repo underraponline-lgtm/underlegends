@@ -2218,9 +2218,16 @@
    },
    "copa": {
     "org": "nachonc",
-    "clave": "nachonc"
+    "clave": "nachonc",
+    "n": 776,
+    "nombre": "HEINEKEN FREE"
    },
    "organizadores": [
+    [
+     "nachonc",
+     21,
+     1
+    ],
     [
      "Cu",
      16,
@@ -2230,13 +2237,15 @@
    "semillero": {
     "nuevos": {
      "FDS": 3,
-     "FVS": 1
+     "FVS": 1,
+     "FFA": 3
     },
     "gente": {
      "FDS": 13,
      "FVS": 9,
      "SGR": 7,
-     "SR": 4
+     "SR": 4,
+     "FFA": 21
     },
     "gana": "FDS"
    },
@@ -2249,7 +2258,7 @@
     "DRA": 0,
     "DW": 0,
     "FDS": 13,
-    "FFA": 0,
+    "FFA": 21,
     "FFS": 0,
     "FRZ": 0,
     "FVS": 9,
