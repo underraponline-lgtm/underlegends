@@ -64246,7 +64246,7 @@
      [
       [
        "Crk",
-       "Ritmo🇺🇾"
+       "Ritmo"
       ],
       "",
       "cobra: CRK🇲🇽; cobra: Ritmo🇺🇾; nadie siguió: ✅ Decidir"
@@ -64327,7 +64327,7 @@
     2000
    ],
    [
-    "Ritmo🇺🇾",
+    "Ritmo",
     "Cuartos",
     2000
    ]
@@ -79501,6 +79501,96 @@
   ],
   "ver": {
    "min": 35,
+   "v": 1
+  }
+ },
+ "775": {
+  "dia": "2026-12-08",
+  "escala": "8-15",
+  "fecha": "08/12",
+  "links": [
+   "https://discord.com/channels/492346406976356374/1356351080073662619/1579865584403750953"
+  ],
+  "n": 775,
+  "nombre": "SNAKE INSIGNIA",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Agus",
+       "ARON"
+      ],
+      "Agus",
+      ""
+     ],
+     [
+      [
+       "MCO",
+       "Fazer"
+      ],
+      "MCO",
+      ""
+     ],
+     [
+      [
+       "BAU",
+       "ROAD"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "colesito",
+       "Juanpa 🇨🇴"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Agus",
+       "MCO"
+      ],
+      "Agus",
+      "ganador: ✅ Decidir"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "SR",
+  "tabla": [
+   [
+    "Agus",
+    "Campeón",
+    7500
+   ],
+   [
+    "MCO",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "ARON",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Fazer",
+    "Semifinal",
+    3500
+   ]
+  ],
+  "ver": {
+   "min": 496,
    "v": 1
   }
  }

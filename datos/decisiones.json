@@ -875,6 +875,11 @@
    "pregunta": "TONY - DARNBLESS",
    "nota": "lo contestó Trelok 🇨🇴",
    "cuando": "2026-11-30 3:04 AM ET"
+  },
+  "9a897cbe90": {
+   "pregunta": "NOCTURNA STYLE · DDS · 25/11 · semifinales · Dios 🇲🇽 🆚 MARTINEZ",
+   "nota": "lo contestó Lil Drako 🇪🇨",
+   "cuando": "2026-12-09 1:05 PM ET"
   }
  },
  "batallas": {
@@ -2310,6 +2315,19 @@
    "cuando": "2026-12-08 7:06 PM ET",
    "por": "el organizador, con el menú (<@1177916322122833933>)",
    "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "snakeinsignia|SR|08/12|final|agus|mco": {
+   "ganador": "AGUS",
+   "batalla": "SNAKE INSIGNIA · SR · 08/12 · final · AGUS 🆚 MCO 🇦🇷",
+   "cuando": "2026-12-09 12:53 PM ET",
+   "por": "el organizador, con el menú (<@847124099243180042>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "nocturnastyle|DDS|25/11|semifinales|dios|martinez": {
+   "ganador": "Dios 🇲🇽",
+   "batalla": "NOCTURNA STYLE · DDS · 25/11 · semifinales · Dios 🇲🇽 🆚 MARTINEZ",
+   "cuando": "2026-12-09 1:05 PM ET",
+   "por": "Dlx (✅ Decidir)"
   }
  },
  "anuncios_fuera": {

@@ -3261,7 +3261,15 @@
     "ronda": "SEMIFINALES"
    }
   ],
-  "respondidas": {},
+  "resp": {
+   "0": {
+    "por": "otro",
+    "t": 1796838307393
+   }
+  },
+  "respondidas": {
+   "0": "AGUS"
+  },
   "sin_permiso": false,
   "staff_probado": false,
   "sv": "SR",

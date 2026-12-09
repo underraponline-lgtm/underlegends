@@ -1117,7 +1117,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x7",
+    "👑 CAMPEÓN x8",
     "t1",
     1793029252929
    ],
@@ -7054,6 +7054,11 @@
     "📆 HABITUÉ",
     "t1",
     1794616688470
+   ],
+   "🔑 LLAVE DE LA CASA": [
+    "🔑 LLAVE DE LA CASA",
+    "t1",
+    1796839567832
    ]
   },
   "temporada": {
@@ -8777,6 +8782,11 @@
    ]
   },
   "temporada": {
+   "🐺 LOBO SOLITARIO": [
+    "🐺 LOBO SOLITARIO",
+    "t1",
+    1796839567832
+   ],
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x1",
     "t1",
@@ -12731,6 +12741,11 @@
     "AMO DEL DERBI",
     "t1",
     1795746741051
+   ],
+   "BANDERA VIVA": [
+    "BANDERA VIVA",
+    "t1",
+    1796839567832
    ],
    "CONQUISTA AFUERA": [
     "CONQUISTA AFUERA",

@@ -73854,5 +73854,80 @@
    ]
   ],
   "v": 2
+ },
+ "775": {
+  "antes": {
+   "Agus": [
+    18,
+    18,
+    false
+   ],
+   "Fazer": [
+    312,
+    138,
+    true
+   ],
+   "MCO": [
+    7,
+    7,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Agus",
+    "ARON",
+    "Agus"
+   ],
+   [
+    "MCO",
+    "Fazer",
+    "MCO"
+   ],
+   [
+    "Agus",
+    "MCO",
+    "Agus"
+   ]
+  ],
+  "ev_antes": {
+   "Agus": 29,
+   "Fazer": 5,
+   "MCO": 69
+  },
+  "fecha": "08/12",
+  "noche": true,
+  "nombre": "SNAKE INSIGNIA",
+  "num": 775,
+  "participantes": 8,
+  "sello": {
+   "Agus": "84fb11ab0c44:fc80e10c1b4e"
+  },
+  "sv": "SR",
+  "t": "2026-12-09T17:55:08Z",
+  "tabla": [
+   [
+    "Agus",
+    "Campeón",
+    7500
+   ],
+   [
+    "MCO",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "ARON",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Fazer",
+    "Semifinal",
+    3500
+   ]
+  ],
+  "v": 2
  }
 }

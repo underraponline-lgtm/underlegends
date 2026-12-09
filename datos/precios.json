@@ -490,15 +490,15 @@
    "e": "cazado",
    "por": [
     [
-     "Assuan",
+     "Agus",
      1000
     ]
    ],
    "ev": {
-    "n": 771,
-    "nombre": "FVS MATHIAS CUP SOCOPO",
-    "sv": "FVS",
-    "t": "2026-12-08T20:43:07Z"
+    "n": 775,
+    "nombre": "SNAKE INSIGNIA",
+    "sv": "SR",
+    "t": "2026-12-08T14:21:47Z"
    }
   },
   {
@@ -553,7 +553,7 @@
   "Sanito": 5000,
   "Neo": 3000,
   "Oasis": 3000,
-  "Assuan": 1000,
+  "Agus": 1000,
   "Rodas": 2400
  },
  "rachas": {

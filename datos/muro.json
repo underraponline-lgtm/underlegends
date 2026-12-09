@@ -133,6 +133,15 @@
 "temporada"
 ]
 },
+"agus": {
+"rg": "S",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "provenza": {
 "rg": "C",
 "c": [
@@ -144,15 +153,6 @@
 },
 "verc": {
 "rg": "A",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"agus": {
-"rg": "S",
 "c": [
 "competitivo",
 "pais",
@@ -1031,6 +1031,10 @@
 "temporada"
 ]
 },
+"fazer": {
+"rg": "",
+"c": []
+},
 "tmaxturbopn": {
 "rg": "",
 "c": [
@@ -1039,10 +1043,6 @@
 "servidor",
 "temporada"
 ]
-},
-"fazer": {
-"rg": "",
-"c": []
 },
 "noone": {
 "rg": "E",
@@ -1119,6 +1119,13 @@
 "sultan": {
 "rg": "E",
 "c": []
+},
+"bau": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
 },
 "cj": {
 "rg": "",
@@ -1247,13 +1254,6 @@
 "rg": "",
 "c": [
 "pais",
-"servidor",
-"temporada"
-]
-},
-"bau": {
-"rg": "",
-"c": [
 "servidor",
 "temporada"
 ]
@@ -8863,7 +8863,7 @@
 "carlosss": 2,
 "liberia": 1,
 "colesito": 0,
-"agus": 0,
+"agus": 1,
 "mrstillballin": 5,
 "mco": 0,
 "provenza": 2,
@@ -8959,7 +8959,7 @@
 "emizor": 0,
 "krish": 0,
 "rodas": 0,
-"fazer": 1,
+"fazer": 0,
 "vr": 0,
 "deuxs": 2,
 "valen": 1,
