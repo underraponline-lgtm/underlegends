@@ -919,6 +919,7 @@
  "dash": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dash/servidor.webp",
   "sv-acad": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dash/sv-acad.webp",
+  "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dash/sv-ch.webp",
   "sv-ddf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dash/sv-ddf.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dash/sv-dra.webp",
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dash/sv-ffa.webp",
@@ -1360,6 +1361,7 @@
   "sv-dds": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/evangeline/sv-dds.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/evangeline/sv-dra.webp",
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/evangeline/sv-ffa.webp",
+  "sv-frz": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/evangeline/sv-frz.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/evangeline/temporada.webp"
  },
  "ezco": {
