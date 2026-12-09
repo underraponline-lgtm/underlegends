@@ -414,6 +414,10 @@
   "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/aya1607/sv-sr.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/aya1607/temporada.webp"
  },
+ "ayurveda": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ayurveda/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ayurveda/sv-dra.webp"
+ },
  "basik": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/basik/servidor.webp",
   "sv-acad": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/basik/sv-acad.webp",
@@ -2748,6 +2752,11 @@
   "sv-urbf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/lvel/sv-urbf.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/lvel/temporada.webp"
  },
+ "lvnas": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/lvnas/servidor.webp",
+  "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/lvnas/sv-ch.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/lvnas/sv-dra.webp"
+ },
  "lvs": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/lvs/bloq-competitivo.webp",
   "bloq-pais": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/lvs/bloq-pais.webp",
@@ -3028,7 +3037,8 @@
  },
  "mierdaavi": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/mierdaavi/servidor.webp",
-  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/mierdaavi/sv-dra.webp"
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/mierdaavi/sv-dra.webp",
+  "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/mierdaavi/temporada.webp"
  },
  "milocolossj": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/milocolossj/servidor.webp",
