@@ -2234,7 +2234,8 @@
     },
     "gente": {
      "FDS": 13,
-     "FVS": 9
+     "FVS": 9,
+     "SGR": 7
     },
     "gana": "FDS"
    },
@@ -2252,7 +2253,7 @@
     "FRZ": 0,
     "FVS": 9,
     "LKR": 0,
-    "SGR": 0,
+    "SGR": 7,
     "SR": 0,
     "UFLUC": 0,
     "URBF": 0,

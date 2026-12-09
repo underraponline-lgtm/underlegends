@@ -1115,6 +1115,13 @@
 "rg": "E",
 "c": []
 },
+"bau": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
 "cj": {
 "rg": "",
 "c": []
@@ -1398,13 +1405,6 @@
 "rg": "",
 "c": [
 "servidor"
-]
-},
-"bau": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
 ]
 },
 "corvo": {

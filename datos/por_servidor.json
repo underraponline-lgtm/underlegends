@@ -15621,6 +15621,7 @@
     "pts": 18000,
     "racha": "0/2",
     "tg": {
+     "dv": true,
      "fin": 1,
      "llave": true
     }
