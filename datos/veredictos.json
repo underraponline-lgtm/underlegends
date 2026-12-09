@@ -14189,6 +14189,17 @@
    "b": "KAIZ)",
    "ganador": "KAIZ)",
    "votos": "1–0"
+  },
+  "1580314268304146624": {
+   "id": "1580314268304146624",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796846682383,
+   "a": "KAIS",
+   "b": "AGUS",
+   "ganador": "AGUS",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16682,8 +16693,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1796843033489,
-   "ed": 1796846040426,
-   "texto": "`[ OCTAVOS ]`\n⌞ZAFEYN⌝ 🆚 ⌞CINEXFILO⌝ 🆚 ⌞OKAM⌝ 🆚 ⌞XPLICIT⌝ 🆚 ⌞DIEGO M⌝\n⌞VLADE⌝ 🆚 ⌞DARNBLES⌝ 🆚 ⌞YO MC⌝ 🆚 ⌞ANDRES⌝\n⌞ADRIAGNER+KEIDER⌝ 🆚 ⌞RFRAN⌝ 🆚 ⌞JOACO ZEO⌝ 🆚 ⌞DARNBLES⌝\n⌞AGUS⌝ 🆚 ⌞SCROLEO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞GARXZI⌝ 🆚 ⌞KAIZZ⌝\n`[ CUARTOS ]`\n⌞YO MC+LAUNOK⌝ 🆚 ⌞KAIZ⌝ 🆚 ⌞RFRAN⌝\n⌞X (YO MC+LAUNOK⌝ 🆚 ⌞KAIZ)⌝\n⌞ZAFEYN⌝ 🆚 ⌞AGUS⌝ 🆚 ⌞OKAM⌝\n⌞NEMI⌝ 🆚 ⌞JOACO⌝ 🆚 ⌞ANDRES⌝",
+   "ed": 1796846948484,
+   "texto": "`[ OCTAVOS ]`\n⌞ZAFEYN⌝ 🆚 ⌞CINEXFILO⌝ 🆚 ⌞OKAM⌝ 🆚 ⌞XPLICIT⌝ 🆚 ⌞DIEGO M⌝\n⌞VLADE⌝ 🆚 ⌞DARNBLES⌝ 🆚 ⌞YO MC⌝ 🆚 ⌞ANDRES⌝\n⌞ADRIAGNER+KEIDER⌝ 🆚 ⌞RFRAN⌝ 🆚 ⌞JOACO ZEO⌝ 🆚 ⌞DARNBLES⌝\n⌞AGUS⌝ 🆚 ⌞SCROLEO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞GARXZI⌝ 🆚 ⌞KAIZZ⌝\n`[ CUARTOS ]`\n⌞YO MC+LAUNOK⌝ 🆚 ⌞KAIZ⌝ 🆚 ⌞RFRAN⌝\n⌞X (YO MC+LAUNOK⌝ 🆚 ⌞KAIZ)⌝\n⌞ZAFEYN⌝ 🆚 ⌞AGUS⌝ 🆚 ⌞OKAM⌝\n⌞NEMI⌝ 🆚 ⌞JOACO⌝ 🆚 ⌞ANDRES⌝\n⌞KEIDER ADRIAGNER⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞CINEXFILO⌝ 🆚 ⌞VLADE⌝\n`[ SEMIFINALES ]`\n⌞KAIS⌝ 🆚 ⌞AGUS⌝\n⌞PARK JI SUNG⌝ 🆚 ⌞NEMI⌝",
    "batallas": [
     [
      "OCTAVOS",
@@ -16695,9 +16706,10 @@
       "DIEGO M"
      ],
      null,
-     "pasan 2, no hay un ganador",
+     "pasan 3, no hay un ganador",
      [
       "ZAFEYN",
+      "CINEXFILO",
       "OKAM"
      ]
     ],
@@ -16709,9 +16721,12 @@
       "YO MC",
       "ANDRES"
      ],
-     "ANDRES",
-     "ronda siguiente",
-     []
+     null,
+     "pasan 2, no hay un ganador",
+     [
+      "VLADE",
+      "ANDRES"
+     ]
     ],
     [
      "OCTAVOS",
@@ -16734,9 +16749,12 @@
       "GARXZI",
       "KAIZZ"
      ],
-     "AGUS",
-     "ronda siguiente",
-     []
+     null,
+     "pasan 2, no hay un ganador",
+     [
+      "AGUS",
+      "PARK JI SUNG"
+     ]
     ],
     [
      "CUARTOS",
@@ -16746,7 +16764,7 @@
       "RFRAN"
      ],
      null,
-     "última ronda y no dice campeón",
+     "no aparece nadie después",
      []
     ],
     [
@@ -16779,6 +16797,38 @@
      ],
      "NEMI",
      "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "KEIDER ADRIAGNER",
+      "PARK JI SUNG",
+      "CINEXFILO",
+      "VLADE"
+     ],
+     "PARK JI SUNG",
+     "veredicto",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "KAIS",
+      "AGUS"
+     ],
+     "AGUS",
+     "veredicto",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "PARK JI SUNG",
+      "NEMI"
+     ],
+     null,
+     "última ronda y no dice campeón",
      []
     ]
    ]
