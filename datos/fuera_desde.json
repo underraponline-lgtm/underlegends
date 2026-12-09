@@ -1,25 +1,10 @@
 {
  "_leeme": "El reloj de bot/fuera.py: desde qué día le sobra cada tarjeta a cada carpeta de R2 (`verificados.puede()`). A los 7 días seguidos se borra esa tarjeta (Dlx, 27/09/2026). No se edita a mano.",
  "desde": {
-  "khalil": {
-   "bloq-competitivo": "2026-12-02",
-   "bloq-pais": "2026-12-02",
-   "competitivo": "2026-12-02",
-   "pais": "2026-12-02",
-   "servidor": "2026-12-02",
-   "sv-dra": "2026-12-02",
-   "sv-sr": "2026-12-02",
-   "temporada": "2026-12-02"
-  },
   "milocolossj": {
    "servidor": "2026-12-03",
    "sv-dra": "2026-12-03",
    "sv-ffa": "2026-12-03"
-  },
-  "mosy": {
-   "servidor": "2026-12-02",
-   "sv-dra": "2026-12-02",
-   "sv-sr": "2026-12-02"
   },
   "seb": {
    "servidor": "2026-12-03",
@@ -42,16 +27,8 @@
   }
  },
  "pasaban": 457,
- "cuando": "2026-12-09T04:48:29Z",
+ "cuando": "2026-12-09T05:01:47Z",
  "borradas": [
-  [
-   "dominick",
-   "2026-10-19"
-  ],
-  [
-   "dxg",
-   "2026-10-19"
-  ],
   [
    "eclipsito",
    "2026-10-19"
@@ -843,6 +820,14 @@
   [
    "noone",
    "2026-12-07"
+  ],
+  [
+   "khalil",
+   "2026-12-09"
+  ],
+  [
+   "mosy",
+   "2026-12-09"
   ]
  ]
 }
