@@ -99,6 +99,15 @@
 "temporada"
 ]
 },
+"agus": {
+"rg": "S",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "over": {
 "rg": "SS",
 "c": [
@@ -126,15 +135,6 @@
 },
 "og": {
 "rg": "A",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"agus": {
-"rg": "S",
 "c": [
 "competitivo",
 "pais",
@@ -560,10 +560,6 @@
 "rg": "C",
 "c": []
 },
-"assuan": {
-"rg": "C",
-"c": []
-},
 "polosport": {
 "rg": "C",
 "c": [
@@ -660,6 +656,10 @@
 "servidor",
 "temporada"
 ]
+},
+"assuan": {
+"rg": "C",
+"c": []
 },
 "mcnadie": {
 "rg": "C",
@@ -979,6 +979,14 @@
 "temporada"
 ]
 },
+"juanpa": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
 "krish": {
 "rg": "E",
 "c": [
@@ -1072,14 +1080,6 @@
 "temporada"
 ]
 },
-"juanpa": {
-"rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
-},
 "xervoe": {
 "rg": "",
 "c": [
@@ -1119,13 +1119,6 @@
 "sultan": {
 "rg": "E",
 "c": []
-},
-"bau": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
 },
 "cj": {
 "rg": "",
@@ -1254,6 +1247,13 @@
 "rg": "",
 "c": [
 "pais",
+"servidor",
+"temporada"
+]
+},
+"bau": {
+"rg": "",
+"c": [
 "servidor",
 "temporada"
 ]

@@ -2,15 +2,15 @@
  "_leeme": "El número semanal de cómo entran las llaves, para el Dashboard (Llaves y fondos). Lo escribe bot/salud_lector.py --tablero en cada vuelta del ciclo, sólo si cambió. Las categorías son las de la revisión de salud de las llaves del 01/12/2026 (§1): solo · reglas · org (el organizador con los botones) · persona · abierta (una pregunta en ✅ Decidir hoy), por lo más pesado que necesitó cada evento.",
  "ahora": {
   "decidir": {
-   "batalla": 31,
+   "batalla": 30,
    "evento": 58,
-   "nombre": 66
+   "nombre": 67
   },
   "duplicados": 0,
   "esperan": 42,
   "esperan_campeon": 29
  },
- "cuando": "2026-12-09T17:58:35Z",
+ "cuando": "2026-12-09T18:14:23Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -670,9 +670,9 @@
    }
   },
   {
-   "abierta": 11,
+   "abierta": 10,
    "decidir": {
-    "batalla": 9,
+    "batalla": 8,
     "evento": 9,
     "nombre": 3
    },
@@ -689,7 +689,7 @@
    "hasta": "2026-11-30",
    "no_cuenta": 0,
    "org": 3,
-   "persona": 1,
+   "persona": 2,
    "recalculados": 0,
    "reglas": 2,
    "sin_campeon": 0,
@@ -723,11 +723,11 @@
      "solo": 1
     },
     "DDS": {
-     "abierta": 1,
+     "abierta": 0,
      "eventos": 3,
      "nopub": 0,
      "org": 0,
-     "persona": 0,
+     "persona": 1,
      "reglas": 1,
      "solo": 1
     },
@@ -915,11 +915,11 @@
    }
   },
   {
-   "abierta": 0,
+   "abierta": 1,
    "decidir": {
     "batalla": 0,
     "evento": 3,
-    "nombre": 0
+    "nombre": 1
    },
    "desde": "2026-12-07",
    "en_curso": true,
@@ -934,7 +934,7 @@
    "hasta": "2026-12-14",
    "no_cuenta": 0,
    "org": 0,
-   "persona": 2,
+   "persona": 1,
    "recalculados": 0,
    "reglas": 0,
    "sin_campeon": 0,
@@ -968,11 +968,11 @@
      "solo": 1
     },
     "SR": {
-     "abierta": 0,
+     "abierta": 1,
      "eventos": 1,
      "nopub": 0,
      "org": 0,
-     "persona": 1,
+     "persona": 0,
      "reglas": 0,
      "solo": 0
     }
