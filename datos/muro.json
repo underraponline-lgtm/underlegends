@@ -720,7 +720,12 @@
 },
 "onzass": {
 "rg": "E",
-"c": []
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "trelok": {
 "rg": "B",
@@ -1115,13 +1120,6 @@
 "rg": "E",
 "c": []
 },
-"bau": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "cj": {
 "rg": "",
 "c": []
@@ -1249,6 +1247,13 @@
 "rg": "",
 "c": [
 "pais",
+"servidor",
+"temporada"
+]
+},
+"bau": {
+"rg": "",
+"c": [
 "servidor",
 "temporada"
 ]
@@ -2999,41 +3004,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-10-24T00:33:18Z",
-"quien": [
-"Molusco"
-],
-"rg": "B",
-"primero": false
-},
-{
-"tipo": "rango",
-"t": "2026-10-24T00:33:18Z",
-"quien": [
-"Leonart"
-],
-"rg": "D",
-"primero": true
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-24T00:33:18Z",
-"quien": [
-"Leonart"
-],
-"carta": "competitivo"
-},
-{
-"tipo": "rango",
-"t": "2026-10-24T00:59:04Z",
-"quien": [
-"Dominick"
-],
-"rg": "D",
-"primero": false
-},
 {
 "tipo": "rango",
 "t": "2026-10-24T02:01:28Z",
@@ -6557,6 +6527,38 @@
 ],
 "rg": "C",
 "primero": false
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-09T07:03:41Z",
+"quien": [
+"ONZASS"
+],
+"carta": "competitivo"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-09T07:03:41Z",
+"quien": [
+"ONZASS"
+],
+"carta": "pais"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-09T07:03:41Z",
+"quien": [
+"ONZASS"
+],
+"carta": "servidor"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-09T07:03:41Z",
+"quien": [
+"ONZASS"
+],
+"carta": "temporada"
 }
 ],
 "noche_antes": {
