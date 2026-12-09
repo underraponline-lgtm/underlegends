@@ -3220,5 +3220,38 @@
   "sv": "DDF",
   "t_pregunta": "2026-12-07T00:25:02+00:00"
  },
+ "1579961547751686248": {
+  "autor": "1177916322122833933",
+  "canal": "1337126410354950195",
+  "canal_pregunta": "1337126410354950195",
+  "cuando": "2026-12-08T20:43:07.250000+00:00",
+  "donde": "llave",
+  "evento": "FVS MATHIAS CUP SOCOPO",
+  "fecha": "08/12",
+  "llave": "1579961547751686248",
+  "pregunta": "1580009539217133610",
+  "preguntada": "2026-12-08 6:53 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "Bloody prosu saz la conciencia",
+     "Blaxx🇨🇱"
+    ],
+    "ronda": "SEMIFINALES"
+   },
+   {
+    "lados": [
+     "Prosu y colesito y bloody",
+     "Dios 🇲🇽"
+    ],
+    "ronda": "CUARTOS"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": false,
+  "staff_probado": false,
+  "sv": "FVS",
+  "t_pregunta": "2026-12-08T23:53:49+00:00"
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }

@@ -21110,7 +21110,7 @@
      0,
      0
     ],
-    "BLACKLIST 🇵🇪": [
+    "BLACKLIST": [
      1,
      1,
      0,
@@ -21166,7 +21166,7 @@
      0,
      0
     ],
-    "CURTUA 🇦🇷": [
+    "CURTUA": [
      1,
      1,
      0,
@@ -21789,7 +21789,7 @@
      0,
      0
     ],
-    "OCTUBRE 🇦🇷": [
+    "OCTUBRE": [
      1,
      1,
      0,
@@ -21992,7 +21992,7 @@
      0,
      0
     ],
-    "Thakhedaa🇦🇷": [
+    "Thakhedaa": [
      1,
      1,
      0,
@@ -22041,7 +22041,7 @@
      0,
      0
     ],
-    "XEBITA 🇻🇪": [
+    "XEBITA": [
      1,
      1,
      0,
@@ -22168,10 +22168,10 @@
     "Andy": 300,
     "Ariaxer": 300,
     "Assuan": 1300,
-    "BLACKLIST 🇵🇪": 300,
+    "BLACKLIST": 300,
     "BLITZ": 1300,
     "BTRX": 300,
-    "CURTUA 🇦🇷": 300,
+    "CURTUA": 300,
     "Calíz": 300,
     "Chente": 300,
     "Colesito": 300,
@@ -22227,7 +22227,7 @@
     "NZ": 1000,
     "Neo": 300,
     "Number": 300,
-    "OCTUBRE 🇦🇷": 300,
+    "OCTUBRE": 300,
     "OG": 1900,
     "OKAM": 300,
     "Oasis": 900,
@@ -22247,11 +22247,11 @@
     "Snow": 300,
     "Tam": 300,
     "Teito": 300,
-    "Thakhedaa🇦🇷": 300,
+    "Thakhedaa": 300,
     "Thaniel": 2900,
     "Valen": 300,
     "Vandu": 300,
-    "XEBITA 🇻🇪": 300,
+    "XEBITA": 300,
     "Yunque la Ataraxia": 300,
     "Zignos": 300,
     "bri 🇦🇷": 300,
@@ -23280,7 +23280,7 @@
      ],
      0
     ],
-    "BLACKLIST 🇵🇪": [
+    "BLACKLIST": [
      "Leiter",
      "escena",
      null,
@@ -23376,7 +23376,7 @@
      ],
      0
     ],
-    "CURTUA 🇦🇷": [
+    "CURTUA": [
      "Leiter",
      "escena",
      null,
@@ -24534,7 +24534,7 @@
      null,
      0
     ],
-    "OCTUBRE 🇦🇷": [
+    "OCTUBRE": [
      "Leiter",
      "escena",
      null,
@@ -24990,7 +24990,7 @@
      null,
      0
     ],
-    "Thakhedaa🇦🇷": [
+    "Thakhedaa": [
      "lil monja",
      "escena",
      null,
@@ -25100,7 +25100,7 @@
      null,
      0
     ],
-    "XEBITA 🇻🇪": [
+    "XEBITA": [
      "Leiter",
      "escena",
      null,
@@ -25601,7 +25601,7 @@
   "B.DEMON🇪🇨": 300,
   "BELIKKO": 300,
   "BENJI 🇵🇪": 2900,
-  "BLACKLIST 🇵🇪": 300,
+  "BLACKLIST": 300,
   "BLITZ": 2500,
   "BNA": 6100,
   "BTRX": 4000,
@@ -25618,7 +25618,7 @@
   "CHAVETO 🇩🇴": 300,
   "CJ": 2100,
   "CNC": 300,
-  "CURTUA 🇦🇷": 300,
+  "CURTUA": 300,
   "Cajita": 300,
   "Calíz": 5300,
   "Carlosmo": 2200,
@@ -25855,7 +25855,7 @@
   "Nova": 300,
   "Number": 3800,
   "Number VE": 1200,
-  "OCTUBRE 🇦🇷": 300,
+  "OCTUBRE": 300,
   "OG": 11800,
   "OKAM": 6100,
   "ONDADISKO": 600,
@@ -25942,7 +25942,7 @@
   "Telmex": 600,
   "Tenor": 8500,
   "Terry": 300,
-  "Thakhedaa🇦🇷": 300,
+  "Thakhedaa": 300,
   "Thaniel": 3500,
   "Tier": 600,
   "Tmax Turbo [PN]": 300,
@@ -25966,7 +25966,7 @@
   "WAYO": 300,
   "Walker": 8200,
   "Warap": 900,
-  "XEBITA 🇻🇪": 300,
+  "XEBITA": 300,
   "XXX 🇻🇪": 300,
   "XXXX 🇻🇪": 300,
   "Xclusivo": 6700,

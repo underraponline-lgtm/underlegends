@@ -5653,7 +5653,7 @@
   "din_v": 5,
   "din_t": 10,
   "crn_t": 0,
-  "cri_t": 14,
+  "cri_t": 15,
   "pos": 149,
   "total": 94,
   "rango": "",
@@ -15314,12 +15314,12 @@
   }
  },
  {
-  "full": "Thakhedaa🇦🇷",
+  "full": "Thakhedaa",
   "raw": "Thakhedaa",
   "cc": "ar",
   "sv": "CH",
   "crew": "",
-  "discord_id": "",
+  "discord_id": "833222501969559552",
   "verificado": false,
   "ev": 1,
   "score": 12.1,
@@ -17688,12 +17688,12 @@
   }
  },
  {
-  "full": "CURTUA 🇦🇷",
+  "full": "CURTUA",
   "raw": "CURTUA",
   "cc": "ar",
   "sv": "CH",
   "crew": "",
-  "discord_id": "",
+  "discord_id": "1192622254958321745",
   "verificado": false,
   "ev": 1,
   "score": 10.7,
@@ -20208,7 +20208,7 @@
   "din_v": 0,
   "din_t": 1,
   "crn_t": 1,
-  "cri_t": 3,
+  "cri_t": 4,
   "pos": 353,
   "total": 94,
   "rango": "",
@@ -43979,7 +43979,7 @@
  {
   "full": "Herrera",
   "raw": "Herrera",
-  "cc": "",
+  "cc": "co",
   "sv": "FVS",
   "crew": "",
   "discord_id": "724659708128133290",
@@ -44003,7 +44003,7 @@
   "din_v": 0,
   "din_t": 0,
   "crn_t": 0,
-  "cri_t": 0,
+  "cri_t": 2,
   "pos": 840,
   "total": 94,
   "rango": "",
@@ -44016,7 +44016,7 @@
   "arc_sv": 0,
   "nac": {
    "evn": 0,
-   "evi": 0,
+   "evi": 1,
    "com": 0
   }
  },
@@ -44109,12 +44109,12 @@
   }
  },
  {
-  "full": "BLACKLIST 🇵🇪",
+  "full": "BLACKLIST",
   "raw": "BLACKLIST",
   "cc": "pe",
   "sv": "CH",
   "crew": "",
-  "discord_id": "",
+  "discord_id": "840404424915419136",
   "verificado": false,
   "ev": 1,
   "score": 0.8,
@@ -44197,12 +44197,12 @@
   }
  },
  {
-  "full": "OCTUBRE 🇦🇷",
+  "full": "OCTUBRE",
   "raw": "OCTUBRE",
   "cc": "ar",
   "sv": "CH",
   "crew": "",
-  "discord_id": "",
+  "discord_id": "1575341716553076769",
   "verificado": false,
   "ev": 1,
   "score": 0.8,
@@ -44285,12 +44285,12 @@
   }
  },
  {
-  "full": "XEBITA 🇻🇪",
+  "full": "XEBITA",
   "raw": "XEBITA",
   "cc": "ve",
   "sv": "CH",
   "crew": "",
-  "discord_id": "",
+  "discord_id": "1340754703897722941",
   "verificado": false,
   "ev": 1,
   "score": 0.8,
