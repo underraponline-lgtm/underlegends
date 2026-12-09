@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-09T20:13:11+00:00",
+ "cuando": "2026-12-09T20:28:58+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9753,6 +9753,15 @@
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
+   "texto": "Efimero",
+   "quien": "efimero001",
+   "discord_id": "742442337028014090",
+   "msg_id": "1580320235351711847",
+   "cuando": "2026-12-09T20:28:25"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
    "texto": "Juanki 🇪🇸",
    "quien": "juankilledoloco",
    "discord_id": "910990164275384390",
@@ -10060,7 +10069,7 @@
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
    "texto": "Scroleo 🇵🇪",
-   "quien": "scroleo",
+   "quien": "leoissobored",
    "discord_id": "816830978772697129",
    "msg_id": "1580290349614764274",
    "cuando": "2026-12-09T18:29:39"
@@ -45740,15 +45749,6 @@
    "discord_id": "1470870791351570630",
    "msg_id": "1567002737919656019",
    "cuando": "2026-11-03T02:29:26"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "tam🇻🇪",
-   "quien": "tuabuelamuerta12",
-   "discord_id": "505444041719021569",
-   "msg_id": "1567002696223821917",
-   "cuando": "2026-11-03T02:29:16"
   }
  ]
 }

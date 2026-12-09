@@ -1189,6 +1189,18 @@
    "vence": "2026-11-01T20:12:41+00:00",
    "vencido": false
   },
+  "DiegoM": {
+   "chat": "2026-12-09",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-09T19:00:47+00:00",
+   "did": "",
+   "evento": "HEINEKEN FREE",
+   "n": 776,
+   "sv": "FFA",
+   "vence": "2026-12-16T19:00:47+00:00",
+   "vencido": false
+  },
   "Diz": {
    "avisado": "2026-11-13",
    "chat": "2026-11-13",
@@ -3132,6 +3144,18 @@
    "vence": "2026-11-26T23:53:40+00:00",
    "vencido": true
   },
+  "Messi": {
+   "chat": "2026-12-09",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-09T19:00:47+00:00",
+   "did": "",
+   "evento": "HEINEKEN FREE",
+   "n": 776,
+   "sv": "FFA",
+   "vence": "2026-12-16T19:00:47+00:00",
+   "vencido": false
+  },
   "Mexicano": {
    "avisado": "2026-11-19",
    "chat": "2026-11-19",
@@ -4084,6 +4108,18 @@
    "n": 460,
    "sv": "SR",
    "vence": "2026-10-19T22:01:43+00:00",
+   "vencido": false
+  },
+  "Scroleo": {
+   "chat": "2026-12-09",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-09T19:00:47+00:00",
+   "did": "",
+   "evento": "HEINEKEN FREE",
+   "n": 776,
+   "sv": "FFA",
+   "vence": "2026-12-16T19:00:47+00:00",
    "vencido": false
   },
   "Senticide": {

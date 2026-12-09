@@ -45,15 +45,6 @@
 "temporada"
 ]
 },
-"panchok": {
-"rg": "S",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "mco": {
 "rg": "A",
 "c": [
@@ -65,6 +56,15 @@
 },
 "snow": {
 "rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"panchok": {
+"rg": "S",
 "c": [
 "competitivo",
 "pais",
@@ -108,14 +108,6 @@
 "temporada"
 ]
 },
-"over": {
-"rg": "SS",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "mito": {
 "rg": "C",
 "c": [
@@ -142,8 +134,16 @@
 "temporada"
 ]
 },
-"provenza": {
-"rg": "C",
+"over": {
+"rg": "SS",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
+"verc": {
+"rg": "A",
 "c": [
 "competitivo",
 "pais",
@@ -151,8 +151,8 @@
 "temporada"
 ]
 },
-"verc": {
-"rg": "A",
+"provenza": {
+"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -256,6 +256,15 @@
 "temporada"
 ]
 },
+"okam": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "criszj": {
 "rg": "C",
 "c": []
@@ -273,15 +282,6 @@
 "rg": "C",
 "c": [
 "competitivo",
-"servidor",
-"temporada"
-]
-},
-"okam": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -543,10 +543,6 @@
 "rg": "C",
 "c": []
 },
-"19fleivawack": {
-"rg": "A",
-"c": []
-},
 "lordviruzz": {
 "rg": "D",
 "c": [
@@ -568,6 +564,10 @@
 "servidor",
 "temporada"
 ]
+},
+"19fleivawack": {
+"rg": "A",
+"c": []
 },
 "masino": {
 "rg": "B",
@@ -736,19 +736,19 @@
 "temporada"
 ]
 },
+"cinexfilo": {
+"rg": "D",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "ariaxer": {
 "rg": "E",
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"cinexfilo": {
-"rg": "D",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -845,10 +845,6 @@
 "rg": "E",
 "c": []
 },
-"badterne": {
-"rg": "",
-"c": []
-},
 "benjixo": {
 "rg": "C",
 "c": [
@@ -904,6 +900,10 @@
 "servidor",
 "temporada"
 ]
+},
+"badterne": {
+"rg": "",
+"c": []
 },
 "thaniel": {
 "rg": "",
@@ -987,6 +987,10 @@
 "temporada"
 ]
 },
+"sanito": {
+"rg": "",
+"c": []
+},
 "krish": {
 "rg": "E",
 "c": [
@@ -995,10 +999,6 @@
 "servidor",
 "temporada"
 ]
-},
-"sanito": {
-"rg": "",
-"c": []
 },
 "giansito": {
 "rg": "",
@@ -1119,6 +1119,13 @@
 "sultan": {
 "rg": "E",
 "c": []
+},
+"bau": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
 },
 "cj": {
 "rg": "",
@@ -1251,13 +1258,6 @@
 "temporada"
 ]
 },
-"bau": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "alexi": {
 "rg": "",
 "c": []
@@ -1269,16 +1269,16 @@
 "temporada"
 ]
 },
-"oriuz": {
-"rg": "",
-"c": []
-},
 "refran": {
 "rg": "",
 "c": [
 "servidor",
 "temporada"
 ]
+},
+"oriuz": {
+"rg": "",
+"c": []
 },
 "benji": {
 "rg": "",
@@ -7543,104 +7543,6 @@
 }
 },
 "noches": {
-"2026-11-25": {
-"tipo": "resnoche",
-"t": "2026-11-26T08:00:00Z",
-"dia": "2026-11-25",
-"eventos": 3,
-"part": 24,
-"campeones": [
-{
-"ev": "- SHAOLIN BATTLES -",
-"sv": "FRZ",
-"ll": 694,
-"quien": [
-[
-"Senticide",
-"senticide"
-]
-]
-},
-{
-"ev": "Backtime",
-"sv": "FFA",
-"ll": 697,
-"quien": [
-[
-"Dios",
-"dios"
-]
-]
-},
-{
-"ev": "NOCTURNA STYLE",
-"sv": "DDS",
-"ll": 696,
-"quien": [
-[
-"Lilñaño",
-"lilnano"
-]
-]
-}
-],
-"suman": [
-{
-"n": "Monet",
-"k": "monet",
-"pts": 8750,
-"ev": 2
-},
-{
-"n": "Dios",
-"k": "dios",
-"pts": 8500,
-"ev": 2
-},
-{
-"n": "Lilñaño",
-"k": "lilnano",
-"pts": 7500,
-"ev": 1
-}
-],
-"suben": [
-{
-"n": "mats",
-"k": "mats",
-"de": 272,
-"a": 36
-},
-{
-"n": "Senticide",
-"k": "senticide",
-"de": 334,
-"a": 310
-},
-{
-"n": "Dios",
-"k": "dios",
-"de": 54,
-"a": 31
-}
-],
-"sorpresas": [
-{
-"n": "Senticide",
-"k": "senticide",
-"que": "primer",
-"ev": "- SHAOLIN BATTLES -",
-"desde": 334
-},
-{
-"n": "Lilñaño",
-"k": "lilnano",
-"que": "primer",
-"ev": "NOCTURNA STYLE",
-"desde": 103
-}
-]
-},
 "2026-11-26": {
 "tipo": "resnoche",
 "t": "2026-11-27T08:00:00Z",
@@ -8782,6 +8684,67 @@
 "desde": 162
 }
 ]
+},
+"2026-12-09": {
+"tipo": "resnoche",
+"t": "2026-12-10T08:00:00Z",
+"dia": "2026-12-09",
+"eventos": 1,
+"part": 22,
+"campeones": [
+{
+"ev": "HEINEKEN FREE",
+"sv": "FFA",
+"ll": 776,
+"quien": [
+[
+"Oasis",
+"oasis"
+]
+]
+}
+],
+"suman": [
+{
+"n": "Oasis",
+"k": "oasis",
+"pts": 10000,
+"ev": 1
+},
+{
+"n": "Agus",
+"k": "agus",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "Kaizz",
+"k": "",
+"pts": 5250,
+"ev": 1
+}
+],
+"suben": [
+{
+"n": "Kaizz",
+"k": "",
+"de": 451,
+"a": 399
+},
+{
+"n": "Vlade",
+"k": "",
+"de": 278,
+"a": 233
+},
+{
+"n": "Joaco Zeo",
+"k": "",
+"de": 253,
+"a": 221
+}
+],
+"sorpresas": []
 }
 },
 "extra": {
@@ -8829,9 +8792,9 @@
 "erian",
 "pichulamc",
 "praiseriza",
-"panchok",
 "mco",
 "snow",
+"panchok",
 "six",
 "colesito"
 ],
@@ -8851,7 +8814,7 @@
 "top10_t": {},
 "racha": {
 "makmah": 2,
-"oasis": 6,
+"oasis": 7,
 "pichulamc": 0,
 "erian": 1,
 "praiseriza": 0,
@@ -8863,7 +8826,7 @@
 "carlosss": 2,
 "liberia": 1,
 "colesito": 0,
-"agus": 1,
+"agus": 2,
 "mrstillballin": 5,
 "mco": 0,
 "provenza": 2,
@@ -8953,7 +8916,7 @@
 "19fleivawack": 1,
 "artezzy": 0,
 "vallest": 0,
-"darnbless": 1,
+"darnbless": 0,
 "sultan": 0,
 "trelok": 0,
 "emizor": 0,
@@ -9085,7 +9048,7 @@
 "matmc": 0,
 "thaniel": 0,
 "refran": 0,
-"sanito": 4,
+"sanito": 0,
 "lambroggini": 1,
 "bau": 3,
 "99": 2

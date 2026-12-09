@@ -73929,5 +73929,335 @@
    ]
   ],
   "v": 2
+ },
+ "776": {
+  "antes": {
+   "Adriagner": [
+    41,
+    45,
+    false
+   ],
+   "Agus": [
+    12,
+    12,
+    false
+   ],
+   "Andres": [
+    47,
+    54,
+    false
+   ],
+   "Cinexfilo": [
+    78,
+    95,
+    false
+   ],
+   "Cronox": [
+    38,
+    42,
+    false
+   ],
+   "DarnBless": [
+    72,
+    88,
+    false
+   ],
+   "Garxzii": [
+    212,
+    438,
+    false
+   ],
+   "Joaco Zeo": [
+    253,
+    697,
+    false
+   ],
+   "Kaizz": [
+    451,
+    362,
+    true
+   ],
+   "Keider": [
+    54,
+    62,
+    false
+   ],
+   "Launok": [
+    227,
+    553,
+    false
+   ],
+   "Nemi": [
+    184,
+    344,
+    false
+   ],
+   "OKAM": [
+    31,
+    34,
+    false
+   ],
+   "Oasis": [
+    2,
+    2,
+    false
+   ],
+   "Refran": [
+    128,
+    175,
+    false
+   ],
+   "Sanito": [
+    309,
+    131,
+    true
+   ],
+   "Vlade": [
+    278,
+    983,
+    false
+   ],
+   "Xplicit": [
+    155,
+    233,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "OKAM",
+    "Xplicit",
+    "OKAM"
+   ],
+   [
+    "OKAM",
+    "DiegoM🇻🇪",
+    "OKAM"
+   ],
+   [
+    "Vlade",
+    "Messi 🇨🇳",
+    "Vlade"
+   ],
+   [
+    "Vlade",
+    "DarnBless",
+    "Vlade"
+   ],
+   [
+    "Joaco Zeo",
+    "DarnBless",
+    "Joaco Zeo"
+   ],
+   [
+    "Agus",
+    "Scroleo 🇵🇪",
+    "Agus"
+   ],
+   [
+    "Agus",
+    "Garxzii",
+    "Agus"
+   ],
+   [
+    "Kaizz",
+    "Cronox, Launok",
+    "Kaizz"
+   ],
+   [
+    "Kaizz",
+    "Refran",
+    "Kaizz"
+   ],
+   [
+    "Agus",
+    "Sanito",
+    "Agus"
+   ],
+   [
+    "Agus",
+    "OKAM",
+    "Agus"
+   ],
+   [
+    "Nemi",
+    "Andres",
+    "Nemi"
+   ],
+   [
+    "Nemi",
+    "Joaco Zeo",
+    "Nemi"
+   ],
+   [
+    "Oasis",
+    "Cinexfilo",
+    "Oasis"
+   ],
+   [
+    "Oasis",
+    "Vlade",
+    "Oasis"
+   ],
+   [
+    "Oasis",
+    "Keider, Adriagner",
+    "Oasis"
+   ],
+   [
+    "Agus",
+    "Kaizz",
+    "Agus"
+   ],
+   [
+    "Oasis",
+    "Nemi",
+    "Oasis"
+   ],
+   [
+    "Oasis",
+    "Agus",
+    "Oasis"
+   ]
+  ],
+  "ev_antes": {
+   "Adriagner": 36,
+   "Agus": 30,
+   "Andres": 25,
+   "Cinexfilo": 24,
+   "Cronox": 42,
+   "DarnBless": 33,
+   "Garxzii": 5,
+   "Joaco Zeo": 1,
+   "Kaizz": 3,
+   "Keider": 27,
+   "Launok": 3,
+   "Nemi": 1,
+   "OKAM": 40,
+   "Oasis": 56,
+   "Refran": 6,
+   "Sanito": 5,
+   "Vlade": 1,
+   "Xplicit": 8
+  },
+  "fecha": "09/12",
+  "noche": true,
+  "nombre": "HEINEKEN FREE",
+  "num": 776,
+  "participantes": 22,
+  "sello": {
+   "Oasis": "a8375b534cb7:fc80e10c1b4e"
+  },
+  "sv": "FFA",
+  "t": "2026-12-09T20:27:37Z",
+  "tabla": [
+   [
+    "Oasis",
+    "Campeón",
+    10000
+   ],
+   [
+    "Agus",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Kaizz",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Nemi",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Refran",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Sanito",
+    "Cuartos",
+    2500
+   ],
+   [
+    "OKAM",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Andres",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Joaco Zeo",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Cinexfilo",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Vlade",
+    "Cuartos",
+    2500
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1875
+   ],
+   [
+    "Cronox",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Launok",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Keider",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Adriagner",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Xplicit",
+    "Octavos",
+    1250
+   ],
+   [
+    "DiegoM🇻🇪",
+    "Octavos",
+    1250
+   ],
+   [
+    "Messi 🇨🇳",
+    "Octavos",
+    1250
+   ],
+   [
+    "Scroleo 🇵🇪",
+    "Octavos",
+    1250
+   ],
+   [
+    "Garxzii",
+    "Octavos",
+    1250
+   ]
+  ],
+  "v": 2
  }
 }

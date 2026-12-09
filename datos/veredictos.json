@@ -14200,6 +14200,50 @@
    "b": "AGUS",
    "ganador": "AGUS",
    "votos": "1–0"
+  },
+  "1580315384412643339": {
+   "id": "1580315384412643339",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796846948484,
+   "a": "PARK JI SUNG",
+   "b": "NEMI",
+   "ganador": "PARK JI SUNG",
+   "votos": "1–0"
+  },
+  "1580317394688020616": {
+   "id": "1580317394688020616",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796847427771,
+   "a": "AGUS",
+   "b": "LAMBRO",
+   "ganador": "LAMBRO",
+   "votos": "1–0"
+  },
+  "1580317545217392765": {
+   "id": "1580317545217392765",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796847463660,
+   "a": "SEBA",
+   "b": "LAMBRO",
+   "ganador": "LAMBRO",
+   "votos": "1–0"
+  },
+  "1580318466005795008": {
+   "id": "1580318466005795008",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796847683193,
+   "a": "NEMI",
+   "b": "LAMBRO",
+   "ganador": "LAMBRO",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16693,8 +16737,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1796843033489,
-   "ed": 1796846948484,
-   "texto": "`[ OCTAVOS ]`\n⌞ZAFEYN⌝ 🆚 ⌞CINEXFILO⌝ 🆚 ⌞OKAM⌝ 🆚 ⌞XPLICIT⌝ 🆚 ⌞DIEGO M⌝\n⌞VLADE⌝ 🆚 ⌞DARNBLES⌝ 🆚 ⌞YO MC⌝ 🆚 ⌞ANDRES⌝\n⌞ADRIAGNER+KEIDER⌝ 🆚 ⌞RFRAN⌝ 🆚 ⌞JOACO ZEO⌝ 🆚 ⌞DARNBLES⌝\n⌞AGUS⌝ 🆚 ⌞SCROLEO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞GARXZI⌝ 🆚 ⌞KAIZZ⌝\n`[ CUARTOS ]`\n⌞YO MC+LAUNOK⌝ 🆚 ⌞KAIZ⌝ 🆚 ⌞RFRAN⌝\n⌞X (YO MC+LAUNOK⌝ 🆚 ⌞KAIZ)⌝\n⌞ZAFEYN⌝ 🆚 ⌞AGUS⌝ 🆚 ⌞OKAM⌝\n⌞NEMI⌝ 🆚 ⌞JOACO⌝ 🆚 ⌞ANDRES⌝\n⌞KEIDER ADRIAGNER⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞CINEXFILO⌝ 🆚 ⌞VLADE⌝\n`[ SEMIFINALES ]`\n⌞KAIS⌝ 🆚 ⌞AGUS⌝\n⌞PARK JI SUNG⌝ 🆚 ⌞NEMI⌝",
+   "ed": 1796847434030,
+   "texto": "`[ OCTAVOS ]`\n⌞ZAFEYN⌝ 🆚 ⌞CINEXFILO⌝ 🆚 ⌞OKAM⌝ 🆚 ⌞XPLICIT⌝ 🆚 ⌞DIEGO M⌝\n⌞VLADE⌝ 🆚 ⌞DARNBLES⌝ 🆚 ⌞YO MC⌝ 🆚 ⌞ANDRES⌝\n⌞ADRIAGNER+KEIDER⌝ 🆚 ⌞RFRAN⌝ 🆚 ⌞JOACO ZEO⌝ 🆚 ⌞DARNBLES⌝\n⌞AGUS⌝ 🆚 ⌞SCROLEO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞GARXZI⌝ 🆚 ⌞KAIZZ⌝\n`[ CUARTOS ]`\n⌞YO MC+LAUNOK⌝ 🆚 ⌞KAIZ⌝ 🆚 ⌞RFRAN⌝\n⌞X (YO MC+LAUNOK⌝ 🆚 ⌞KAIZ)⌝\n⌞ZAFEYN⌝ 🆚 ⌞AGUS⌝ 🆚 ⌞OKAM⌝\n⌞NEMI⌝ 🆚 ⌞JOACO⌝ 🆚 ⌞ANDRES⌝\n⌞KEIDER ADRIAGNER⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞CINEXFILO⌝ 🆚 ⌞VLADE⌝\n`[ SEMIFINALES ]`\n⌞KAIS⌝ 🆚 ⌞AGUS⌝\n⌞PARK JI SUNG⌝ 🆚 ⌞NEMI⌝\n`[ FINAL ]`\n⌞AGUS⌝ 🆚 ⌞LAMBRO⌝",
    "batallas": [
     [
      "OCTAVOS",
@@ -16827,8 +16871,18 @@
       "PARK JI SUNG",
       "NEMI"
      ],
-     null,
-     "última ronda y no dice campeón",
+     "PARK JI SUNG",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "AGUS",
+      "LAMBRO"
+     ],
+     "LAMBRO",
+     "veredicto",
      []
     ]
    ]

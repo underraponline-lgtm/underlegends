@@ -79593,5 +79593,254 @@
    "min": 496,
    "v": 1
   }
+ },
+ "776": {
+  "dia": "2026-12-09",
+  "escala": "16+",
+  "fecha": "09/12",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1580298183727386856"
+  ],
+  "n": 776,
+  "nombre": "HEINEKEN FREE",
+  "participantes": 22,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "OKAM",
+       "Cinexfilo",
+       "Sanito, ✅",
+       "Xplicit",
+       "DiegoM🇻🇪"
+      ],
+      "OKAM, Cinexfilo, Sanito, ✅",
+      "triple (5 bandas, pasan 3); también pasa: Cinexfilo 🇻🇪 / Zafe🇨🇱 + ✅"
+     ],
+     [
+      [
+       "Vlade",
+       "Cronox",
+       "Andres",
+       "Messi 🇨🇳",
+       "DarnBless"
+      ],
+      "Vlade, Cronox, Andres",
+      "triple (5 bandas, pasan 3); también pasa: Cronox / andres 🇨🇱"
+     ],
+     [
+      [
+       "Joaco Zeo",
+       "Refran",
+       "Keider, Adriagner",
+       "DarnBless"
+      ],
+      "Joaco Zeo, Refran, Keider, Adriagner",
+      "triple (4 bandas, pasan 3); también pasa: RFran 🇪🇸 / KEIDER🇻🇪 + ADRIAGNER🇳🇮"
+     ],
+     [
+      [
+       "Agus",
+       "Kaizz",
+       "Oasis",
+       "Scroleo 🇵🇪",
+       "Garxzii"
+      ],
+      "Agus, Kaizz, Oasis",
+      "triple (5 bandas, pasan 3); también pasa: Kaizz🇦🇷 / Park-Ji Sung🇰🇷"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Kaizz",
+       "Cronox, Launok",
+       "Refran"
+      ],
+      "Kaizz",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Agus",
+       "Sanito",
+       "OKAM"
+      ],
+      "Agus",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Nemi",
+       "Andres",
+       "Joaco Zeo"
+      ],
+      "Nemi",
+      "triple (3 bandas); Walk-in 1: nemi 🇦🇷"
+     ],
+     [
+      [
+       "Oasis",
+       "Cinexfilo",
+       "Vlade",
+       "Keider, Adriagner"
+      ],
+      "Oasis",
+      "triple (4 bandas)"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Agus",
+       "Kaizz"
+      ],
+      "Agus",
+      ""
+     ],
+     [
+      [
+       "Oasis",
+       "Nemi"
+      ],
+      "Oasis",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Oasis",
+       "Agus"
+      ],
+      "Oasis",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "Oasis",
+    "Campeón",
+    10000
+   ],
+   [
+    "Agus",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Kaizz",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Nemi",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Andres",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Cinexfilo",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Joaco Zeo",
+    "Cuartos",
+    2500
+   ],
+   [
+    "OKAM",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Refran",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Sanito",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Vlade",
+    "Cuartos",
+    2500
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1875
+   ],
+   [
+    "Adriagner",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Cronox",
+    "Cuartos",
+    1250
+   ],
+   [
+    "DiegoM🇻🇪",
+    "Octavos",
+    1250
+   ],
+   [
+    "Garxzii",
+    "Octavos",
+    1250
+   ],
+   [
+    "Keider",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Launok",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Messi 🇨🇳",
+    "Octavos",
+    1250
+   ],
+   [
+    "Scroleo 🇵🇪",
+    "Octavos",
+    1250
+   ],
+   [
+    "Xplicit",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 83,
+   "v": 1
+  }
  }
 }

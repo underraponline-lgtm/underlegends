@@ -90,7 +90,7 @@
      "por": [
       {
        "n": "Bau",
-       "cobra": 16000
+       "cobra": 14000
       }
      ]
     }
@@ -336,10 +336,22 @@
     "o": 29,
     "sv": "FFA",
     "cc": "cr",
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 5000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Cuartos",
+    "valor": 5000,
+    "caza": {
+     "n": 776,
+     "evento": "HEINEKEN FREE",
+     "sv": "FFA",
+     "t": "2026-12-09T19:00:47Z",
+     "por": [
+      {
+       "n": "Agus",
+       "cobra": 5000
+      }
+     ]
+    }
    }
   ],
   "snap": {
