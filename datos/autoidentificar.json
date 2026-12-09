@@ -94,16 +94,24 @@
 "como":"fila nueva",
 "por":"se anotó así 1 vez/veces + su apodo o nombre visible",
 "pais":""
+},
+"1399930746918928527":{
+"n":"Alessan",
+"cuando":"08/12/2026 08:26 PM ET",
+"como":"fila nueva",
+"por":"el host lo mencionó así + su apodo o nombre visible",
+"pais":""
 }
 },
-"ultima":"2026-12-08T17:26-05:00",
+"ultima":"2026-12-08T20:26-05:00",
 "ultimo_conteo":{
-"nada":151,
+"nada":153,
 "no":39,
-"empate":19,
-"probable":31,
-"disfraz":67,
-"sin_id":307,
-"auto":0
+"empate":18,
+"probable":34,
+"disfraz":66,
+"seguro":1,
+"sin_id":311,
+"auto":1
 }
 }
