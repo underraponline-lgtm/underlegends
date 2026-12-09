@@ -14178,6 +14178,17 @@
    "b": "LUZ",
    "ganador": "VLADE",
    "votos": "1–0"
+  },
+  "1580308463408517182": {
+   "id": "1580308463408517182",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796845298388,
+   "a": "X (YO MC+LAUNOK",
+   "b": "KAIZ)",
+   "ganador": "KAIZ)",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16671,8 +16682,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1796843033489,
-   "ed": 1796844275818,
-   "texto": "`[ OCTAVOS ]`\n⌞ZAFEYN⌝ 🆚 ⌞CINEXFILO⌝ 🆚 ⌞OKAM⌝ 🆚 ⌞XPLICIT⌝ 🆚 ⌞DIEGO M⌝\n⌞VLADE⌝ 🆚 ⌞DARNBLES⌝ 🆚 ⌞YO MC⌝ 🆚 ⌞ANDRES⌝\n⌞ADRIAGNER+KEIDER⌝ 🆚 ⌞RFRAN⌝ 🆚 ⌞JOACO ZEO⌝ 🆚 ⌞DARNBLES⌝",
+   "ed": 1796846040426,
+   "texto": "`[ OCTAVOS ]`\n⌞ZAFEYN⌝ 🆚 ⌞CINEXFILO⌝ 🆚 ⌞OKAM⌝ 🆚 ⌞XPLICIT⌝ 🆚 ⌞DIEGO M⌝\n⌞VLADE⌝ 🆚 ⌞DARNBLES⌝ 🆚 ⌞YO MC⌝ 🆚 ⌞ANDRES⌝\n⌞ADRIAGNER+KEIDER⌝ 🆚 ⌞RFRAN⌝ 🆚 ⌞JOACO ZEO⌝ 🆚 ⌞DARNBLES⌝\n⌞AGUS⌝ 🆚 ⌞SCROLEO⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞GARXZI⌝ 🆚 ⌞KAIZZ⌝\n`[ CUARTOS ]`\n⌞YO MC+LAUNOK⌝ 🆚 ⌞KAIZ⌝ 🆚 ⌞RFRAN⌝\n⌞X (YO MC+LAUNOK⌝ 🆚 ⌞KAIZ)⌝\n⌞ZAFEYN⌝ 🆚 ⌞AGUS⌝ 🆚 ⌞OKAM⌝\n⌞NEMI⌝ 🆚 ⌞JOACO⌝ 🆚 ⌞ANDRES⌝",
    "batallas": [
     [
      "OCTAVOS",
@@ -16684,8 +16695,11 @@
       "DIEGO M"
      ],
      null,
-     "última ronda y no dice campeón",
-     []
+     "pasan 2, no hay un ganador",
+     [
+      "ZAFEYN",
+      "OKAM"
+     ]
     ],
     [
      "OCTAVOS",
@@ -16695,8 +16709,8 @@
       "YO MC",
       "ANDRES"
      ],
-     null,
-     "última ronda y no dice campeón",
+     "ANDRES",
+     "ronda siguiente",
      []
     ],
     [
@@ -16707,8 +16721,64 @@
       "JOACO ZEO",
       "DARNBLES"
      ],
+     "RFRAN",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "OCTAVOS",
+     [
+      "AGUS",
+      "SCROLEO",
+      "PARK JI SUNG",
+      "GARXZI",
+      "KAIZZ"
+     ],
+     "AGUS",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "YO MC+LAUNOK",
+      "KAIZ",
+      "RFRAN"
+     ],
      null,
      "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "X (YO MC+LAUNOK",
+      "KAIZ)"
+     ],
+     "KAIZ)",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "ZAFEYN",
+      "AGUS",
+      "OKAM"
+     ],
+     "AGUS",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "NEMI",
+      "JOACO",
+      "ANDRES"
+     ],
+     "NEMI",
+     "veredicto",
      []
     ]
    ]

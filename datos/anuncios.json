@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-09T19:27:32+00:00",
+ "cuando": "2026-12-09T19:57:30+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9750,6 +9750,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Leonar-T 🇲🇽",
+   "quien": "leonart95.",
+   "discord_id": "1440039366654165212",
+   "msg_id": "1580309671095304274",
+   "cuando": "2026-12-09T19:46:26"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Nemi 🇦🇷",
+   "quien": "nemmii_as_26264",
+   "discord_id": "1458311513667276830",
+   "msg_id": "1580309581228281857",
+   "cuando": "2026-12-09T19:46:04"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "okam",
+   "quien": "okam77_25976",
+   "discord_id": "1512148565890306153",
+   "msg_id": "1580307477009010829",
+   "cuando": "2026-12-09T19:37:43"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45722,33 +45749,6 @@
    "discord_id": "855875724774735922",
    "msg_id": "1567000846103875585",
    "cuando": "2026-11-03T02:21:55"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Ezze 🇦🇷",
-   "quien": "ezze_2003",
-   "discord_id": "1564832348766343232",
-   "msg_id": "1567000828546515029",
-   "cuando": "2026-11-03T02:21:50"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Joba 🇨🇱",
-   "quien": "jobains",
-   "discord_id": "1095893775383023708",
-   "msg_id": "1567000809928130592",
-   "cuando": "2026-11-03T02:21:46"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "pelota del 10 🇵🇾",
-   "quien": "pelotadel_10_68491",
-   "discord_id": "1373340031413911624",
-   "msg_id": "1567000790734733395",
-   "cuando": "2026-11-03T02:21:41"
   }
  ]
 }
