@@ -8710,7 +8710,7 @@
     "99 🇨🇱": [
      0,
      0,
-     1,
+     2,
      0,
      0
     ],
@@ -9379,6 +9379,13 @@
      0,
      0
     ],
+    "Hammer 🇺🇾": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
     "Hotaru Adeyemi 🏳️‍⚧️": [
      0,
      1,
@@ -9576,6 +9583,13 @@
      0
     ],
     "L 🇨🇴": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "LARRIX🇦🇷": [
      0,
      0,
      0,
@@ -10059,6 +10073,13 @@
      0
     ],
     "Raizer": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "Rapder 🇲🇽": [
      0,
      0,
      0,
@@ -10705,6 +10726,7 @@
    },
    "pts": {
     "19 FLEIVA WACK": 300,
+    "99 🇨🇱": 1000,
     "Adriagner": 1300,
     "B.DEMON🇪🇨": 300,
     "Bloody": 3000,
@@ -12654,16 +12676,6 @@
       "DDS"
      ]
     },
-    "MaYeuTyK": {
-     "d": [
-      1,
-      4
-     ],
-     "s": [
-      "LKR",
-      "ACAD"
-     ]
-    },
     "Magic": {
      "d": [
       2,
@@ -14045,6 +14057,12 @@
      ],
      0
     ],
+    "Hammer 🇺🇾": [
+     "Vilca",
+     "escena",
+     null,
+     0
+    ],
     "Hardcore": [
      "Tmax Turbo [PN]",
      "escena",
@@ -14346,6 +14364,12 @@
     ],
     "L 🇨🇴": [
      "Cinexfilo",
+     "escena",
+     null,
+     0
+    ],
+    "LARRIX🇦🇷": [
+     "Vilca",
      "escena",
      null,
      0
@@ -14652,7 +14676,7 @@
      0
     ],
     "Marcos": [
-     "MaYeuTyK",
+     "Geoka",
      "escena",
      null,
      0
@@ -15049,6 +15073,12 @@
     ],
     "Raizer": [
      "Valen",
+     "escena",
+     null,
+     0
+    ],
+    "Rapder 🇲🇽": [
+     "Vilca",
      "escena",
      null,
      0
@@ -17730,6 +17760,16 @@
       "CH"
      ]
     },
+    "Calíz": {
+     "d": [
+      0,
+      6
+     ],
+     "s": [
+      "LKR",
+      "FFA"
+     ]
+    },
     "Chop": {
      "d": [],
      "s": [
@@ -17995,16 +18035,6 @@
      "s": [
       "FFA",
       "CH"
-     ]
-    },
-    "LAST": {
-     "d": [
-      1,
-      6
-     ],
-     "s": [
-      "LKR",
-      "CEU"
      ]
     },
     "Lalox": {
@@ -18590,7 +18620,7 @@
      1
     ],
     "Adriagner": [
-     "OKAM",
+     "Vilca",
      "escena",
      null,
      0
@@ -18795,7 +18825,7 @@
      0
     ],
     "Calíz": [
-     "Adriagner",
+     "Guess",
      "escena",
      null,
      0
@@ -19232,7 +19262,7 @@
      0
     ],
     "Guess": [
-     "LAST",
+     "Calíz",
      "escena",
      null,
      0
@@ -25626,6 +25656,7 @@
   "19 FLEIVA WACK": 7000,
   "23": 600,
   "3279 🇧🇭": 300,
+  "99 🇨🇱": 1000,
   "AGUSTÍN51K": 1900,
   "AKARK": 600,
   "ALESS": 300,

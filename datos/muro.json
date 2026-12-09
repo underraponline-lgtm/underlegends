@@ -451,6 +451,15 @@
 "temporada"
 ]
 },
+"vilca": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "trot": {
 "rg": "D",
 "c": [
@@ -472,15 +481,6 @@
 "tuca": {
 "rg": "C",
 "c": []
-},
-"vilca": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "marcos": {
 "rg": "D",
@@ -1115,6 +1115,13 @@
 "rg": "E",
 "c": []
 },
+"bau": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
 "cj": {
 "rg": "",
 "c": []
@@ -1246,13 +1253,6 @@
 "temporada"
 ]
 },
-"bau": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "alexi": {
 "rg": "",
 "c": []
@@ -1341,6 +1341,10 @@
 "servidor",
 "temporada"
 ]
+},
+"99": {
+"rg": "",
+"c": []
 },
 "lambroggini": {
 "rg": "",
@@ -8725,13 +8729,13 @@
 "n": "•••CUARTOS•••",
 "k": "",
 "de": 724,
-"a": 523
+"a": 524
 },
 {
 "n": "Noah",
 "k": "",
 "de": 695,
-"a": 545
+"a": 547
 },
 {
 "n": "Blaxx",
@@ -9066,7 +9070,8 @@
 "refran": 0,
 "sanito": 4,
 "lambroggini": 1,
-"bau": 3
+"bau": 3,
+"99": 2
 },
 "sem": {
 "id": "2026-12-07",

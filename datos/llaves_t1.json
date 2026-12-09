@@ -79372,5 +79372,136 @@
    "min": 89,
    "v": 1
   }
+ },
+ "774": {
+  "dia": "2026-11-11",
+  "escala": "8-15",
+  "fecha": "11/11",
+  "links": [
+   "https://discord.com/channels/1558611504046153750/1558611505040064607/1570252248234201243"
+  ],
+  "n": 774,
+  "nombre": "(sin titulo)",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Hammer 🇺🇾",
+       "KairoX"
+      ],
+      "Hammer 🇺🇾",
+      ""
+     ],
+     [
+      [
+       "MaYeuTyK",
+       "Soulb"
+      ],
+      "MaYeuTyK",
+      ""
+     ],
+     [
+      [
+       "Rapder 🇲🇽",
+       "Vilca"
+      ],
+      "Rapder 🇲🇽",
+      ""
+     ],
+     [
+      [
+       "99 🇨🇱",
+       "LARRIX🇦🇷"
+      ],
+      "99 🇨🇱",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Hammer 🇺🇾",
+       "MaYeuTyK"
+      ],
+      "Hammer 🇺🇾",
+      ""
+     ],
+     [
+      [
+       "99 🇨🇱",
+       "Rapder 🇲🇽"
+      ],
+      "99 🇨🇱",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Hammer 🇺🇾",
+       "99 🇨🇱"
+      ],
+      "",
+      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "LKR",
+  "tabla": [
+   [
+    "99 🇨🇱",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Hammer 🇺🇾",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "MaYeuTyK",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Rapder 🇲🇽",
+    "Semifinal",
+    3500
+   ],
+   [
+    "KairoX",
+    "Cuartos",
+    2000
+   ],
+   [
+    "LARRIX🇦🇷",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Soulb",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vilca",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 35,
+   "v": 1
+  }
  }
 }

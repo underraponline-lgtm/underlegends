@@ -79,15 +79,15 @@
    "vencido": false
   },
   "99": {
-   "con": null,
-   "cumplido": "",
+   "con": 774,
+   "cumplido": "2026-11-12T01:41:49+00:00",
    "debut": "2026-11-11T01:38:45+00:00",
    "did": "",
    "evento": "(sin titulo) 8:38 PM",
    "n": 768,
    "sv": "LKR",
    "vence": "2026-11-18T01:38:45+00:00",
-   "vencido": true
+   "vencido": false
   },
   "ADESONG": {
    "con": null,
@@ -1852,6 +1852,17 @@
    "vence": "2026-11-15T19:50:21+00:00",
    "vencido": false
   },
+  "Hammer": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-12T01:41:49+00:00",
+   "did": "",
+   "evento": "(sin titulo)",
+   "n": 774,
+   "sv": "LKR",
+   "vence": "2026-11-19T01:41:49+00:00",
+   "vencido": true
+  },
   "Hardcore": {
    "avisado": "2026-11-12",
    "con": null,
@@ -2568,6 +2579,17 @@
    "n": 489,
    "sv": "FFA",
    "vence": "2026-10-26T16:52:32+00:00",
+   "vencido": true
+  },
+  "LARRIX": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-12T01:41:49+00:00",
+   "did": "",
+   "evento": "(sin titulo)",
+   "n": 774,
+   "sv": "LKR",
+   "vence": "2026-11-19T01:41:49+00:00",
    "vencido": true
   },
   "LEITAN": {
@@ -3714,6 +3736,17 @@
    "sv": "LKR",
    "vence": "2026-11-13T03:25:32+00:00",
    "vencido": false
+  },
+  "Rapder": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-12T01:41:49+00:00",
+   "did": "",
+   "evento": "(sin titulo)",
+   "n": 774,
+   "sv": "LKR",
+   "vence": "2026-11-19T01:41:49+00:00",
+   "vencido": true
   },
   "Raxo": {
    "avisado": "2026-11-26",

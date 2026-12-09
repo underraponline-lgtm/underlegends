@@ -73736,5 +73736,123 @@
    ]
   ],
   "v": 2
+ },
+ "774": {
+  "antes": {
+   "KairoX": [
+    378,
+    264,
+    true
+   ],
+   "MaYeuTyK": [
+    30,
+    33,
+    false
+   ],
+   "Soulb": [
+    26,
+    27,
+    false
+   ],
+   "Vilca": [
+    51,
+    59,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Hammer 🇺🇾",
+    "KairoX",
+    "Hammer 🇺🇾"
+   ],
+   [
+    "MaYeuTyK",
+    "Soulb",
+    "MaYeuTyK"
+   ],
+   [
+    "Rapder 🇲🇽",
+    "Vilca",
+    "Rapder 🇲🇽"
+   ],
+   [
+    "99 🇨🇱",
+    "LARRIX🇦🇷",
+    "99 🇨🇱"
+   ],
+   [
+    "Hammer 🇺🇾",
+    "MaYeuTyK",
+    "Hammer 🇺🇾"
+   ],
+   [
+    "99 🇨🇱",
+    "Rapder 🇲🇽",
+    "99 🇨🇱"
+   ],
+   [
+    "Hammer 🇺🇾",
+    "99 🇨🇱",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "KairoX": 3,
+   "MaYeuTyK": 43,
+   "Soulb": 46,
+   "Vilca": 32
+  },
+  "fecha": "11/11",
+  "nombre": "(sin titulo)",
+  "num": 774,
+  "participantes": 8,
+  "sello": {},
+  "sv": "LKR",
+  "t": "2026-12-09T05:04:27Z",
+  "tabla": [
+   [
+    "Hammer 🇺🇾",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "99 🇨🇱",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "MaYeuTyK",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Rapder 🇲🇽",
+    "Semifinal",
+    3500
+   ],
+   [
+    "KairoX",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Soulb",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vilca",
+    "Cuartos",
+    2000
+   ],
+   [
+    "LARRIX🇦🇷",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

@@ -7095,6 +7095,16 @@
  },
  "filozico": {
   "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1794470716773
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1794470716773
+   ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
     "t1",
@@ -7969,6 +7979,15 @@
     "🧳 VIAJERO",
     "t1",
     1795751718747
+   ]
+  }
+ },
+ "hammer": {
+  "temporada": {
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796793343572
    ]
   }
  },
@@ -9756,20 +9775,6 @@
     "🥉 AL PODIO",
     "t1",
     1794882903355
-   ]
-  }
- },
- "larrix": {
-  "temporada": {
-   "🌱 PROMESA": [
-    "🌱 PROMESA",
-    "t1",
-    1794470716773
-   ],
-   "🥉 AL PODIO": [
-    "🥉 AL PODIO",
-    "t1",
-    1794470716773
    ]
   }
  },
@@ -20051,6 +20056,11 @@
     "📋 SEMANA PERFECTA",
     "t1",
     1793029252929
+   ],
+   "🔋 INAGOTABLE": [
+    "🔋 INAGOTABLE",
+    "t1",
+    1796793343572
    ],
    "🔟 DOBLE DÍGITO": [
     "🔟 DOBLE DÍGITO",
