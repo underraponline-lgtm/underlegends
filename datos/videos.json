@@ -5,11 +5,11 @@
   "1lvqQYkvvL4",
   "1uzIgdRc0pQ",
   "2PJj4wKWl8k",
+  "2RwUQzF1UbI",
   "7UfimtGYHZc",
   "7jouaVJm7DY",
   "7qydqF5m5bA",
   "AbS-Wn_C5a8",
-  "FheONYPQ3a8",
   "GXymA9Pj25A",
   "Heye5aNmWo0",
   "JbbpEy31UYY",
@@ -29,6 +29,7 @@
   "vy6rTWNh8_Q",
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
+  "FheONYPQ3a8",
   "wBdDx8cSQaY",
   "cqSkjzYlHHI",
   "Pt82_4XWvaQ",
@@ -2360,6 +2361,10 @@
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
    [
+    "2RwUQzF1UbI",
+    "Artezzy vs giansito · Tercer · RANKED 6 #batallasderap #freestyle"
+   ],
+   [
     "UrjWMleH6pA",
     "Alessan vs giansito · Semifinal · RANKED 6 #batallasderap #freestyle"
    ],
@@ -4488,6 +4493,10 @@
    "2025-09-26T19:36:03Z",
    92
   ],
+  "2RwUQzF1UbI": [
+   "2026-12-09T02:23:42Z",
+   0
+  ],
   "2tikCWRT8Nk": [
    "2026-07-19T07:43:44Z",
    42
@@ -4690,7 +4699,7 @@
   ],
   "JbbpEy31UYY": [
    "2026-12-09T00:24:31Z",
-   1
+   2
   ],
   "JoGeHpRgdtk": [
    "2026-07-27T00:12:18Z",
@@ -4798,7 +4807,7 @@
   ],
   "UrjWMleH6pA": [
    "2026-12-09T01:54:18Z",
-   0
+   1
   ],
   "UzmUYfZGiDo": [
    "2026-11-29T09:00:35Z",
@@ -5086,7 +5095,7 @@
   ],
   "rEhoU8ljs8k": [
    "2026-12-06T13:53:37Z",
-   61
+   62
   ],
   "rORYLmdh8Vs": [
    "2026-11-21T10:37:30Z",
@@ -5224,6 +5233,7 @@
    "Cr1HAzRAecI"
   ],
   "Artezzy": [
+   "2RwUQzF1UbI",
    "SphFIq_8hXE",
    "A2KitNwp1SM"
   ],
@@ -6194,6 +6204,13 @@
    "SR",
    [
     "Rubik"
+   ]
+  ],
+  "2RwUQzF1UbI": [
+   "Artezzy vs giansito · Tercer · RANKED 6 #batallasderap #freestyle",
+   "DRA",
+   [
+    "Artezzy"
    ]
   ],
   "2g7fvlg6Bdc": [
@@ -10517,5 +10534,5 @@
    ]
   ]
  },
- "visto": "2026-12-09T01:59:42+00:00"
+ "visto": "2026-12-09T02:30:08+00:00"
 }
