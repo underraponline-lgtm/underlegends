@@ -78,10 +78,22 @@
     "o": 114,
     "sv": "FFA",
     "cc": "pr",
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 8000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Semifinal",
+    "valor": 8000,
+    "caza": {
+     "n": 773,
+     "evento": "(sin titulo)",
+     "sv": "SGR",
+     "t": "2026-12-09T02:11:02Z",
+     "por": [
+      {
+       "n": "Bau",
+       "cobra": 16000
+      }
+     ]
+    }
    },
    {
     "n": "Gus",
@@ -229,9 +241,9 @@
     "sv": "FFA",
     "cc": "cl",
     "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 5000
+    "ev": 1,
+    "fase": "Semifinal",
+    "valor": 6000
    },
    {
     "n": "yinn",

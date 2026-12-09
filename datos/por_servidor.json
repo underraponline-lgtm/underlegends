@@ -1229,6 +1229,18 @@
     "tg": {
      "fin": 3
     }
+   },
+   "SGR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "Andresito": {
@@ -1967,14 +1979,15 @@
   "Bau": {
    "SGR": {
     "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 44,
-    "pod": 1,
-    "pts": 5000,
-    "racha": "1/1",
+    "ev": 2,
+    "oro": 1,
+    "ovr": 46,
+    "pod": 2,
+    "pts": 16250,
+    "racha": "2/2",
     "tg": {
-     "fin": 1,
+     "fin": 2,
+     "llave": true,
      "nuevo": true
     }
    },
@@ -2147,7 +2160,8 @@
     "pts": 6000,
     "racha": "0/0",
     "tg": {
-     "fund": true
+     "fund": true,
+     "llave": true
     }
    }
   },
@@ -2249,7 +2263,8 @@
     "racha": "0/2",
     "tg": {
      "fin": 2,
-     "fund": true
+     "fund": true,
+     "llave": true
     }
    },
    "SR": {
@@ -3534,14 +3549,15 @@
    },
    "SGR": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 2500,
+    "pts": 5500,
     "racha": "0/0",
     "tg": {
-     "fund": true
+     "fund": true,
+     "llave": true
     }
    },
    "WOF": {
@@ -4992,8 +5008,9 @@
     "pts": 5000,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "fund": true
+     "fin": 2,
+     "fund": true,
+     "llave": true
     }
    }
   },
@@ -5183,6 +5200,22 @@
     "racha": "0/0",
     "tg": {
      "nuevo": true
+    }
+   }
+  },
+  "El Motor V8 🇫🇷": {
+   "SGR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 7500,
+    "racha": "1/1",
+    "tg": {
+     "fin": 2,
+     "fund": true,
+     "llave": true
     }
    }
   },
@@ -5598,7 +5631,8 @@
     "pts": 3875,
     "racha": "0/0",
     "tg": {
-     "fund": true
+     "fund": true,
+     "llave": true
     }
    },
    "SR": {
@@ -6714,7 +6748,8 @@
     "pts": 9875,
     "racha": "0/1",
     "tg": {
-     "fund": true
+     "fund": true,
+     "llave": true
     }
    }
   },
@@ -10834,7 +10869,8 @@
     "pts": 4000,
     "racha": "0/0",
     "tg": {
-     "fund": true
+     "fund": true,
+     "llave": true
     }
    },
    "SR": {
@@ -11377,7 +11413,8 @@
     "pts": 3750,
     "racha": "0/0",
     "tg": {
-     "fund": true
+     "fund": true,
+     "llave": true
     }
    },
    "SR": {
@@ -12501,6 +12538,18 @@
     "racha": "1/1",
     "tg": {
      "fin": 1
+    }
+   },
+   "SGR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
     }
    },
    "UFLUC": {
@@ -15565,14 +15614,15 @@
    },
    "SGR": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 1,
-    "ovr": 45,
+    "ovr": 46,
     "pod": 1,
-    "pts": 12750,
-    "racha": "2/2",
+    "pts": 18000,
+    "racha": "0/2",
     "tg": {
-     "fin": 1
+     "fin": 1,
+     "llave": true
     }
    },
    "SR": {
@@ -16117,14 +16167,15 @@
    },
    "SGR": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 2625,
+    "pts": 7875,
     "racha": "0/0",
     "tg": {
-     "fund": true
+     "fund": true,
+     "llave": true
     }
    },
    "UFLUC": {
@@ -18723,7 +18774,8 @@
     "racha": "0/1",
     "tg": {
      "fin": 1,
-     "fund": true
+     "fund": true,
+     "llave": true
     }
    }
   },

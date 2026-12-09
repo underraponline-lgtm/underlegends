@@ -79254,5 +79254,123 @@
    "min": 4259,
    "v": 1
   }
+ },
+ "773": {
+  "dia": "2026-12-08",
+  "escala": "8-15",
+  "fecha": "08/12",
+  "links": [
+   "https://discord.com/channels/1343820906358771798/1344142490479104022/1580044073727696987"
+  ],
+  "n": 773,
+  "nombre": "(sin titulo)",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "El Motor V8 🇫🇷",
+       "Andres"
+      ],
+      "El Motor V8 🇫🇷",
+      ""
+     ],
+     [
+      [
+       "Saiko",
+       "CrisZJ"
+      ],
+      "Saiko",
+      ""
+     ],
+     [
+      [
+       "Rodas",
+       "Molusco"
+      ],
+      "Rodas",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "El Motor V8 🇫🇷",
+       "Saiko"
+      ],
+      "El Motor V8 🇫🇷",
+      ""
+     ],
+     [
+      [
+       "Bau",
+       "Rodas"
+      ],
+      "Bau",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Bau",
+       "El Motor V8 🇫🇷"
+      ],
+      "Bau",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "SGR",
+  "tabla": [
+   [
+    "Bau",
+    "Campeón",
+    7500
+   ],
+   [
+    "El Motor V8 🇫🇷",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Rodas",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Saiko",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Andres",
+    "Cuartos",
+    2000
+   ],
+   [
+    "CrisZJ",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Molusco",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 89,
+   "v": 1
+  }
  }
 }

@@ -73614,5 +73614,127 @@
    ]
   ],
   "v": 2
+ },
+ "773": {
+  "antes": {
+   "Andres": [
+    47,
+    54,
+    false
+   ],
+   "Bau": [
+    162,
+    265,
+    false
+   ],
+   "CrisZJ": [
+    279,
+    34,
+    true
+   ],
+   "Molusco": [
+    27,
+    29,
+    false
+   ],
+   "Rodas": [
+    91,
+    115,
+    false
+   ],
+   "Saiko": [
+    93,
+    118,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "El Motor V8 🇫🇷",
+    "Andres",
+    "El Motor V8 🇫🇷"
+   ],
+   [
+    "Saiko",
+    "CrisZJ",
+    "Saiko"
+   ],
+   [
+    "Rodas",
+    "Molusco",
+    "Rodas"
+   ],
+   [
+    "El Motor V8 🇫🇷",
+    "Saiko",
+    "El Motor V8 🇫🇷"
+   ],
+   [
+    "Bau",
+    "Rodas",
+    "Bau"
+   ],
+   [
+    "Bau",
+    "El Motor V8 🇫🇷",
+    "Bau"
+   ]
+  ],
+  "ev_antes": {
+   "Andres": 24,
+   "Bau": 2,
+   "CrisZJ": 48,
+   "Molusco": 39,
+   "Rodas": 18,
+   "Saiko": 10
+  },
+  "fecha": "08/12",
+  "nombre": "(sin titulo)",
+  "num": 773,
+  "participantes": 8,
+  "sello": {
+   "Bau": "7b0a3ab347ee:fc80e10c1b4e"
+  },
+  "sv": "SGR",
+  "t": "2026-12-09T03:48:02Z",
+  "tabla": [
+   [
+    "Bau",
+    "Campeón",
+    7500
+   ],
+   [
+    "El Motor V8 🇫🇷",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Saiko",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Rodas",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Andres",
+    "Cuartos",
+    2000
+   ],
+   [
+    "CrisZJ",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Molusco",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

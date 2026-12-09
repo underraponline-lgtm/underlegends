@@ -256,6 +256,10 @@
 "temporada"
 ]
 },
+"criszj": {
+"rg": "C",
+"c": []
+},
 "bloody": {
 "rg": "B",
 "c": [
@@ -281,10 +285,6 @@
 "servidor",
 "temporada"
 ]
-},
-"criszj": {
-"rg": "C",
-"c": []
 },
 "zignos": {
 "rg": "B",
@@ -857,6 +857,14 @@
 "rg": "D",
 "c": []
 },
+"rodas": {
+"rg": "E",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "crakero": {
 "rg": "E",
 "c": [
@@ -883,10 +891,11 @@
 "temporada"
 ]
 },
-"rodas": {
-"rg": "E",
+"saiko": {
+"rg": "",
 "c": [
 "competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -899,15 +908,6 @@
 "rg": "",
 "c": [
 "competitivo",
-"servidor",
-"temporada"
-]
-},
-"saiko": {
-"rg": "",
-"c": [
-"competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -1398,6 +1398,13 @@
 "rg": "",
 "c": [
 "servidor"
+]
+},
+"bau": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
 ]
 },
 "corvo": {
@@ -8656,8 +8663,8 @@
 "tipo": "resnoche",
 "t": "2026-12-09T08:00:00Z",
 "dia": "2026-12-08",
-"eventos": 2,
-"part": 20,
+"eventos": 3,
+"part": 28,
 "campeones": [
 {
 "ev": "FVS MATHIAS CUP SOCOPO",
@@ -8680,6 +8687,17 @@
 ""
 ]
 ]
+},
+{
+"ev": "(sin titulo)",
+"sv": "SGR",
+"ll": 773,
+"quien": [
+[
+"Bau",
+"bau"
+]
+]
 }
 ],
 "suman": [
@@ -8690,14 +8708,14 @@
 "ev": 1
 },
 {
-"n": "Assuan",
-"k": "assuan",
-"pts": 5000,
+"n": "Bau",
+"k": "bau",
+"pts": 7500,
 "ev": 1
 },
 {
-"n": "Zaamei",
-"k": "",
+"n": "Assuan",
+"k": "assuan",
 "pts": 5000,
 "ev": 1
 }
@@ -8707,13 +8725,13 @@
 "n": "•••CUARTOS•••",
 "k": "",
 "de": 724,
-"a": 522
+"a": 523
 },
 {
 "n": "Noah",
 "k": "",
 "de": 695,
-"a": 544
+"a": 545
 },
 {
 "n": "Blaxx",
@@ -8734,6 +8752,13 @@
 "k": "",
 "que": "debut",
 "ev": "RANKED 6"
+},
+{
+"n": "Bau",
+"k": "bau",
+"que": "primer",
+"ev": "(sin titulo)",
+"desde": 162
 }
 ]
 }
@@ -8832,7 +8857,7 @@
 "velatz": 0,
 "mito": 0,
 "zignos": 0,
-"molusco": 4,
+"molusco": 0,
 "guess": 1,
 "walker": 0,
 "delux": 0,
@@ -8912,7 +8937,7 @@
 "trelok": 0,
 "emizor": 0,
 "krish": 0,
-"rodas": 1,
+"rodas": 0,
 "fazer": 1,
 "vr": 0,
 "deuxs": 2,
@@ -9040,7 +9065,8 @@
 "thaniel": 0,
 "refran": 0,
 "sanito": 4,
-"lambroggini": 1
+"lambroggini": 1,
+"bau": 3
 },
 "sem": {
 "id": "2026-12-07",
