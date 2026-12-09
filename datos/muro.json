@@ -451,15 +451,6 @@
 "temporada"
 ]
 },
-"vilca": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "trot": {
 "rg": "D",
 "c": [
@@ -481,6 +472,15 @@
 "tuca": {
 "rg": "C",
 "c": []
+},
+"vilca": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "marcos": {
 "rg": "D",
@@ -720,7 +720,12 @@
 },
 "onzass": {
 "rg": "E",
-"c": []
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "trelok": {
 "rg": "B",
@@ -1322,10 +1327,6 @@
 "servidor",
 "temporada"
 ]
-},
-"99": {
-"rg": "",
-"c": []
 },
 "deluxe": {
 "rg": "",
@@ -2999,41 +3000,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-10-24T00:33:18Z",
-"quien": [
-"Molusco"
-],
-"rg": "B",
-"primero": false
-},
-{
-"tipo": "rango",
-"t": "2026-10-24T00:33:18Z",
-"quien": [
-"Leonart"
-],
-"rg": "D",
-"primero": true
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-24T00:33:18Z",
-"quien": [
-"Leonart"
-],
-"carta": "competitivo"
-},
-{
-"tipo": "rango",
-"t": "2026-10-24T00:59:04Z",
-"quien": [
-"Dominick"
-],
-"rg": "D",
-"primero": false
-},
 {
 "tipo": "rango",
 "t": "2026-10-24T02:01:28Z",
@@ -6557,6 +6523,38 @@
 ],
 "rg": "C",
 "primero": false
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-09T06:33:50Z",
+"quien": [
+"ONZASS"
+],
+"carta": "competitivo"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-09T06:33:50Z",
+"quien": [
+"ONZASS"
+],
+"carta": "pais"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-09T06:33:50Z",
+"quien": [
+"ONZASS"
+],
+"carta": "servidor"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-09T06:33:50Z",
+"quien": [
+"ONZASS"
+],
+"carta": "temporada"
 }
 ],
 "noche_antes": {
@@ -8729,19 +8727,19 @@
 "n": "•••CUARTOS•••",
 "k": "",
 "de": 724,
-"a": 524
+"a": 523
 },
 {
 "n": "Noah",
 "k": "",
 "de": 695,
-"a": 547
+"a": 545
 },
 {
 "n": "Blaxx",
 "k": "",
 "de": 272,
-"a": 217
+"a": 216
 }
 ],
 "sorpresas": [
@@ -9070,8 +9068,7 @@
 "refran": 0,
 "sanito": 4,
 "lambroggini": 1,
-"bau": 3,
-"99": 2
+"bau": 3
 },
 "sem": {
 "id": "2026-12-07",
