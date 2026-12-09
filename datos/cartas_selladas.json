@@ -207,7 +207,7 @@
    "temporada": "24a62f76b8c1:fc80e10c1b4e"
   },
   "Blaxx": {
-   "competitivo": "b84abe5f2fda:a8cac9f8e10a",
+   "competitivo": "99936461ec66:a8cac9f8e10a",
    "pais": "9db08b3e1de5:0692d60fefa4",
    "servidor": "ee7d5a2f8c1a:d5821bf6a6ae:d6a988",
    "temporada": "9ef662e61aa1:fc80e10c1b4e"
@@ -442,7 +442,7 @@
    "servidor": "c13ecf1b0a0f:d5821bf6a6ae:9e75da"
   },
   "Dios": {
-   "competitivo": "0a272fca9426:a8cac9f8e10a",
+   "competitivo": "7bb89a536b60:a8cac9f8e10a",
    "pais": "d3fefdc08c9a:0692d60fefa4",
    "servidor": "d48a6313588f:d5821bf6a6ae:26f01b",
    "temporada": "01e8ac9919b6:fc80e10c1b4e"
@@ -1855,8 +1855,8 @@
    "temporada": "f263a957adc1:fc80e10c1b4e"
   },
   "Sylver": {
-   "servidor": "8c56cebcdd03:d5821bf6a6ae:ff13f5",
-   "temporada": "e8b97f776a9b:fc80e10c1b4e"
+   "servidor": "6105c30f44e2:d5821bf6a6ae:ff13f5",
+   "temporada": "633d768c9694:fc80e10c1b4e"
   },
   "T.A.V": {
    "servidor": "c6f62dd0bc72:d5821bf6a6ae:9e75da"
@@ -2316,5 +2316,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-09T01:59:34+00:00"
+ "cuando": "2026-12-09T02:09:56+00:00"
 }
