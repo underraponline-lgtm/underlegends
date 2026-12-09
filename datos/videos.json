@@ -2,6 +2,7 @@
  "_leeme": "Las batallas en video de cada rapero, de los canales de YouTube de los socios (bot/videos.py). Dlx, 12/10/2026.",
  "cortos": [
   "10TMZh1WcLY",
+  "1lvqQYkvvL4",
   "1uzIgdRc0pQ",
   "2PJj4wKWl8k",
   "7UfimtGYHZc",
@@ -18,7 +19,6 @@
   "ZSubpERXNgw",
   "_aZh5csRGqM",
   "a-Va_BBxx_M",
-  "cqSkjzYlHHI",
   "dzFM6J5I1Vo",
   "fUuxyOIHCsg",
   "fmZaylJK29U",
@@ -29,6 +29,7 @@
   "w4RqP96Z6hg",
   "wBdDx8cSQaY",
   "x5h7UMW5fL4",
+  "cqSkjzYlHHI",
   "Pt82_4XWvaQ",
   "8cIREqx9RMQ",
   "hJCWaddQgw0",
@@ -2358,6 +2359,10 @@
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
    [
+    "1lvqQYkvvL4",
+    "Assuan vs Refran · Semifinal · FVS MATHIAS CUP SOCOPO #batallasderap #freestyle"
+   ],
+   [
     "JbbpEy31UYY",
     "Refran vs Leyenda · Cuartos · FVS MATHIAS CUP SOCOPO #batallasderap #freestyle"
    ],
@@ -4450,6 +4455,10 @@
    "2026-12-02T16:05:40Z",
    57
   ],
+  "1lvqQYkvvL4": [
+   "2026-12-09T00:53:41Z",
+   0
+  ],
   "1uzIgdRc0pQ": [
    "2026-12-07T08:23:34Z",
    26
@@ -4584,7 +4593,7 @@
   ],
   "AbS-Wn_C5a8": [
    "2026-12-08T18:53:20Z",
-   5
+   6
   ],
   "B-UJpLE2nmU": [
    "2026-11-28T04:30:32Z",
@@ -4676,7 +4685,7 @@
   ],
   "JbbpEy31UYY": [
    "2026-12-09T00:24:31Z",
-   0
+   1
   ],
   "JoGeHpRgdtk": [
    "2026-07-27T00:12:18Z",
@@ -4756,7 +4765,7 @@
   ],
   "SphFIq_8hXE": [
    "2026-12-08T07:23:36Z",
-   9
+   10
   ],
   "TJNNzEhLWCQ": [
    "2026-11-16T08:59:19Z",
@@ -4864,7 +4873,7 @@
   ],
   "_aZh5csRGqM": [
    "2026-12-07T07:53:34Z",
-   32
+   34
   ],
   "a-Va_BBxx_M": [
    "2026-11-27T13:37:47Z",
@@ -5116,7 +5125,7 @@
   ],
   "vy6rTWNh8_Q": [
    "2026-12-07T05:24:40Z",
-   9
+   10
   ],
   "w4RqP96Z6hg": [
    "2026-03-11T02:16:57Z",
@@ -10499,5 +10508,5 @@
    ]
   ]
  },
- "visto": "2026-12-09T00:31:06+00:00"
+ "visto": "2026-12-09T01:00:51+00:00"
 }
