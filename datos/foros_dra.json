@@ -2,13 +2,13 @@
  "_leeme": "Las publicaciones del bot en los foros de DRA (servidores-rap, crews y ligas): de cada una, su hilo, su mensaje, su firma y su imagen en R2. Las escribe bot/foros_dra.py --aplicar (paso 2c2f del ciclo) y con esto EDITA en vez de publicar otra. `info_h`: la huella de paneles/foros/info.json (lo que leen los botones). Vacío hasta que Dlx apruebe la vista previa.",
  "crews": {
   "Desierto de Atacama": {
-   "firma": "6a41a2314f1418e8",
+   "firma": "d130148421f62bc8",
    "hilo": "1576364869786279948",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/desiertodeatacama-c4f03b4cf2.png",
    "img_h": "c4f03b4cf2",
    "mas": [],
    "msg": "1576364869786279948",
-   "t": "2026-12-07T17:11:03Z",
+   "t": "2026-12-09T21:07:30Z",
    "tags": [
     "1576364129806192690"
    ],
@@ -28,13 +28,13 @@
    "titulo": "[FFA] FFA CREW"
   },
   "Follombia": {
-   "firma": "973b3d55fb232ad4",
+   "firma": "d6dc25c11fb230e7",
    "hilo": "1576364789414895828",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-ff96162994.png",
    "img_h": "ff96162994",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2026-12-07T17:10:58Z",
+   "t": "2026-12-09T21:07:27Z",
    "tags": [
     "1576364129806192690"
    ],
@@ -67,26 +67,26 @@
    "titulo": "[LN] Los norteños"
   },
   "METRICOS": {
-   "firma": "9fdf66d491ad6411",
+   "firma": "f863b446b5041cf9",
    "hilo": "1576364907388211304",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-e6a5a4ea75.png",
-   "img_h": "e6a5a4ea75",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-202a4fe02b.png",
+   "img_h": "202a4fe02b",
    "mas": [],
    "msg": "1576364907388211304",
-   "t": "2026-12-08T22:36:37Z",
+   "t": "2026-12-09T21:07:38Z",
    "tags": [
     "1576364129797546091"
    ],
    "titulo": "[MTR] METRICOS"
   },
   "Rap tico": {
-   "firma": "626504aa4dc77a63",
+   "firma": "13d776d18f0ae7fd",
    "hilo": "1576364950174044361",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/raptico-3ab4ca0bc2.png",
    "img_h": "3ab4ca0bc2",
    "mas": [],
    "msg": "1576364950174044361",
-   "t": "2026-12-07T17:11:12Z",
+   "t": "2026-12-09T21:07:34Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -119,13 +119,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "43e843e3cb7d5c1e",
+   "firma": "077d63234545b970",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-ab3e553966.png",
    "img_h": "ab3e553966",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-09T19:06:59Z",
+   "t": "2026-12-09T21:07:32Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -143,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "9649015eaebe9515",
+ "info_h": "cde16e828a99bcab",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -319,13 +319,13 @@
    "titulo": "[LKR] FMS Plaza Underground"
   },
   "snake-generations": {
-   "firma": "69b6275ad2155ec5",
+   "firma": "fa71db50ea262745",
    "hilo": "1576364251445075999",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakegenerations-356763fe3d.png",
-   "img_h": "356763fe3d",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakegenerations-6d93b2c48b.png",
+   "img_h": "6d93b2c48b",
    "mas": [],
    "msg": "1576364251445075999",
-   "t": "2026-12-03T23:03:33Z",
+   "t": "2026-12-09T21:07:21Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193831",
@@ -334,13 +334,13 @@
    "titulo": "[SNK] Snake League Generations"
   },
   "snake-new-chapter": {
-   "firma": "a3472c88e218661d",
+   "firma": "3f4d9956f1715774",
    "hilo": "1576364334014009395",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-4fd3443340.png",
-   "img_h": "4fd3443340",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-db6d06dd1b.png",
+   "img_h": "db6d06dd1b",
    "mas": [],
    "msg": "1576364334014009395",
-   "t": "2026-12-09T00:37:11Z",
+   "t": "2026-12-09T21:07:25Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193831",
@@ -459,13 +459,13 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "d44dab539905603d",
+   "firma": "ecf0a3aed5971d77",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-3a17d9ac93.png",
    "img_h": "3a17d9ac93",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-12-09T04:36:31Z",
+   "t": "2026-12-09T21:07:40Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -538,13 +538,13 @@
    "titulo": "[SGR] Salgado Records"
   },
   "SR": {
-   "firma": "c037d154ab12c661",
+   "firma": "1ccbe924b948895c",
    "hilo": "1576365397785968668",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/sr-65867621b7.png",
    "img_h": "65867621b7",
    "mas": [],
    "msg": "1576365397785968668",
-   "t": "2026-12-09T18:05:39Z",
+   "t": "2026-12-09T21:07:42Z",
    "tags": [
     "1501024637276917831",
     "1576364121161732117"
@@ -605,5 +605,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-09T20:08:12Z"
+ "t": "2026-12-09T21:07:44Z"
 }
