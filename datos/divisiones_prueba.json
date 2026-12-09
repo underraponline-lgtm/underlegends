@@ -964,7 +964,7 @@
      ]
     ],
     [
-     "Alessan 🇵🇪",
+     "Alessan",
      48,
      3,
      5,
@@ -1958,7 +1958,7 @@
      [
       [
        -19,
-       "Alessan 🇵🇪"
+       "Alessan"
       ],
       [
        18,
@@ -5105,7 +5105,7 @@
  ],
  "escalera": "temporada",
  "ev_sem": {
-  "Alessan 🇵🇪": [
+  "Alessan": [
    770
   ],
   "Artezzy": [
@@ -5211,7 +5211,7 @@
   "Aktybo": 992,
   "Akuseru": 910,
   "Aldre": 1043,
-  "Alessan 🇵🇪": 1091,
+  "Alessan": 1091,
   "Alexi": 969,
   "Alonso": 967,
   "Am": 1001,
@@ -7130,7 +7130,7 @@
  "prov": 0,
  "prueba": "2026-11-20",
  "pts_dia": {
-  "Alessan 🇵🇪": [
+  "Alessan": [
    0,
    11250,
    0,
@@ -7303,7 +7303,7 @@
   ]
  },
  "pts_sem": {
-  "Alessan 🇵🇪": 11250,
+  "Alessan": 11250,
   "Artezzy": 7500,
   "Assuan": 10000,
   "Blaxx": 7000,

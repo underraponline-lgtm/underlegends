@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-09T01:26:21+00:00",
+ "cuando": "2026-12-09T01:56:26+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9982,6 +9982,15 @@
    "discord_id": "1177916322122833933",
    "msg_id": "1579977816919900333",
    "cuando": "2026-12-08T21:47:46"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "Alessan",
+   "quien": "alessan_39150",
+   "discord_id": "1399930746918928527",
+   "msg_id": "1579972877070114939",
+   "cuando": "2026-12-08T21:28:08"
   },
   {
    "servidor": "FDS",
@@ -45802,15 +45811,6 @@
    "discord_id": "1364747464170668042",
    "msg_id": "1566695850158071880",
    "cuando": "2026-11-02T06:09:58"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Last🇺🇾🇪🇸",
-   "quien": "last5724",
-   "discord_id": "483070865081237505",
-   "msg_id": "1566695836321321162",
-   "cuando": "2026-11-02T06:09:55"
   }
  ]
 }

@@ -251,7 +251,7 @@
      [
       [
        -23,
-       "Alessan 🇵🇪"
+       "Alessan"
       ],
       [
        10,
@@ -322,7 +322,7 @@
       ],
       [
        -22,
-       "Alessan 🇵🇪"
+       "Alessan"
       ],
       [
        13,
@@ -4664,7 +4664,7 @@
      ]
     ],
     [
-     "Alessan 🇵🇪",
+     "Alessan",
      1061,
      3,
      5,
@@ -5640,7 +5640,7 @@
      [
       [
        -15,
-       "Alessan 🇵🇪"
+       "Alessan"
       ],
       [
        13,
@@ -11489,7 +11489,7 @@
   ]
  ],
  "ev_sem": {
-  "Alessan 🇵🇪": [
+  "Alessan": [
    770
   ],
   "Artezzy": [
@@ -13017,7 +13017,7 @@
  "premio_sub": 150,
  "prov": 5,
  "pts_dia": {
-  "Alessan 🇵🇪": [
+  "Alessan": [
    0,
    11250,
    0,
@@ -13190,7 +13190,7 @@
   ]
  },
  "pts_sem": {
-  "Alessan 🇵🇪": 11250,
+  "Alessan": 11250,
   "Artezzy": 7500,
   "Assuan": 10000,
   "Blaxx": 7000,
