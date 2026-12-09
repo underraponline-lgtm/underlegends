@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-09T09:37:42Z",
+ "cuando": "2026-12-09T20:33:32Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 3726.4,
+ "dur_s": 4975.5,
  "pasos": [
   {
    "n": "2f",
@@ -15,73 +15,73 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.2
+   "s": 1.3
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.6
+   "s": 1.0
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 15.1
+   "s": 15.4
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 44.4
+   "s": 46.7
   },
   {
    "n": "5",
-   "que": "tanda 1 de 4 · 40 persona(s)",
+   "que": "tanda 1 de 6 · 40 persona(s)",
    "ok": true,
-   "s": 3450.0
+   "s": 4644.6
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 150.3
+   "s": 191.4
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 63.2
+   "s": 73.5
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "774",
-  "nombre": "(sin titulo)",
-  "sv": "LKR",
-  "dia": "2026-11-11"
+  "n": "775",
+  "nombre": "SNAKE INSIGNIA",
+  "sv": "SR",
+  "dia": "2026-12-08"
  },
  "cuotas": {
   "kv": {
-   "write": 426,
-   "read": 16621
+   "write": 613,
+   "read": 23989
   },
   "objeto": {
-   "leidas": 1625298,
-   "escritas": 30324,
-   "pedidos": 15411
+   "leidas": 2843148,
+   "escritas": 54318,
+   "pedidos": 26496
   },
   "worker": {
-   "pedidos": 25133,
+   "pedidos": 26358,
    "errores": 0,
-   "sub": 32323,
+   "sub": 33909,
    "cortados": 0,
-   "p50_ms": 1.13,
-   "p99_ms": 18.3,
+   "p50_ms": 1.19,
+   "p99_ms": 19.48,
    "cpu": {
-    "total": 57019,
-    "objeto_10": 2641,
-    "worker_10": 1308
+    "total": 59879,
+    "objeto_10": 2465,
+    "worker_10": 1467
    }
   },
   "r2": {
