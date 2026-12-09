@@ -22,7 +22,7 @@
 },
 "canales_t": "2026-12-09T03:29:38Z",
 "ult": {
-"1498327465251045418": "1579510150962880712",
+"1498327465251045418": "1580090957595152384",
 "937392432276992010": "1579868369379659799",
 "1511963131880931338": "1576553188528750754",
 "1445948805710352514": "1530074145402912861",
@@ -30,6 +30,18 @@
 "1344154215924371508": "1510087018569404436"
 },
 "items": [
+{
+"id": "1580090957595152384-0",
+"t": "2026-12-09T05:17:20Z",
+"sv": "DRA",
+"quien": "Mosaic",
+"url": "https://youtu.be/pF-QzI4P_O4?si=aXWS6vDSwezp1Ucb",
+"plat": "yt",
+"vid": "pF-QzI4P_O4",
+"tit": "Frageelato - Flor marchita",
+"de": "Frageelato",
+"img": "https://i.ytimg.com/vi/pF-QzI4P_O4/hqdefault.jpg"
+},
 {
 "id": "1578371916656541756-0",
 "t": "2026-12-04T11:26:29Z",
@@ -1000,6 +1012,11 @@
 "tit": "X SI NO HAY MAÑANA - INFLOX & SANTAKALAS",
 "de": "Inflox",
 "img": "https://i.ytimg.com/vi/LK0Ekz2ta_w/hqdefault.jpg"
+},
+"https://youtu.be/pF-QzI4P_O4?si=aXWS6vDSwezp1Ucb": {
+"tit": "Frageelato - Flor marchita",
+"de": "Frageelato",
+"img": "https://i.ytimg.com/vi/pF-QzI4P_O4/hqdefault.jpg"
 },
 "https://www.youtube.com/playlist?list=PLJuSY6CKY1sI": {
 "tit": "ACHIMEGA 21 - DJ BOOTRAX",
