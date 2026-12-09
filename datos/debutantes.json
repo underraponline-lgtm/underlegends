@@ -3250,6 +3250,17 @@
    "vence": "2026-11-19T22:38:21+00:00",
    "vencido": true
   },
+  "NONE": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-01T23:44:14+00:00",
+   "did": "",
+   "evento": "LLAVES PARA LA DISCORD STYLE 19",
+   "n": 584,
+   "sv": "DDS",
+   "vence": "2026-11-08T23:44:14+00:00",
+   "vencido": true
+  },
   "NUMBER TDH": {
    "avisado": "2026-12-08",
    "chat": "2026-12-08",

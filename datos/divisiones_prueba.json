@@ -108,7 +108,7 @@
     ],
     [
      "Raezer",
-     143,
+     144,
      7,
      3,
      0,
@@ -363,6 +363,27 @@
      ]
     ],
     [
+     "Xervoe",
+     88,
+     14,
+     4,
+     0,
+     [
+      [
+       -8,
+       "Geoka"
+      ],
+      [
+       -18,
+       "OG"
+      ],
+      [
+       15,
+       "Mito"
+      ]
+     ]
+    ],
+    [
      "Revo",
      88,
      3,
@@ -380,27 +401,6 @@
       [
        18,
        "Dios"
-      ]
-     ]
-    ],
-    [
-     "Xervoe",
-     87,
-     14,
-     4,
-     0,
-     [
-      [
-       -8,
-       "Geoka"
-      ],
-      [
-       -18,
-       "OG"
-      ],
-      [
-       15,
-       "Mito"
       ]
      ]
     ],
@@ -1779,7 +1779,7 @@
      0,
      [
       [
-       -16,
+       -17,
        "Andres"
       ],
       [
@@ -1872,7 +1872,7 @@
        "EL MOTOR V8"
       ],
       [
-       16,
+       17,
        "tadeo"
       ],
       [
@@ -5294,7 +5294,7 @@
   "Artezzy": 905,
   "Arven": 988,
   "Asika": 1029,
-  "Assuan": 1090,
+  "Assuan": 1091,
   "Astral": 976,
   "Aszecas": 989,
   "B.DEMON🇪🇨": 987,
@@ -5380,7 +5380,7 @@
   "Dantemx": 917,
   "DarkoMC": 965,
   "DarnBless": 859,
-  "Daulinov": 960,
+  "Daulinov": 962,
   "David": 987,
   "David CM": 976,
   "Dcet": 981,
@@ -5543,7 +5543,7 @@
   "Johao": 976,
   "Joshema": 914,
   "Jotap": 1000,
-  "Juanpa": 1098,
+  "Juanpa": 1099,
   "Juasmio": 1113,
   "Julda": 996,
   "Julix🇧🇴": 1007,
@@ -5699,6 +5699,7 @@
   "NC": 943,
   "NEXOR": 1029,
   "NITO NANEL 🇵🇪": 961,
+  "NONE": 976,
   "NOON🇵🇪": 981,
   "NXUZ": 961,
   "NYCO": 1012,
@@ -5716,7 +5717,7 @@
   "Noa": 1079,
   "Noah": 953,
   "Nobu": 976,
-  "Noone": 922,
+  "Noone": 950,
   "Nova": 988,
   "Noxvell": 1008,
   "Number": 1082,
@@ -5744,7 +5745,7 @@
   "PRAISERIZA": 1231,
   "PROMETHEUS BIB 🇨🇴": 975,
   "PRV": 995,
-  "PUNISHER": 971,
+  "PUNISHER": 972,
   "Paja lenta🇬🇩": 972,
   "Panchok": 1315,
   "Paria": 990,
@@ -5774,7 +5775,7 @@
   "RIQUEZA": 988,
   "RODRO": 976,
   "RT": 937,
-  "Raezer": 1116,
+  "Raezer": 1118,
   "Rafael JR": 1010,
   "Ragna": 1136,
   "Raizer": 928,
