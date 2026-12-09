@@ -16484,6 +16484,20 @@
      "orgs": [],
      "organizador": "",
      "cuentas": {}
+    },
+    "1580062059071012977": {
+     "sv": "FFA",
+     "nombre": "HEINEKEN FREE",
+     "mo": "2026-12-09T03:52:31Z",
+     "staff": {},
+     "orgs": [
+      {
+       "n": "nachonc_",
+       "id": ""
+      }
+     ],
+     "organizador": "@nachonc_",
+     "cuentas": {}
     }
    },
    "ver": {
