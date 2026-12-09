@@ -1403,7 +1403,7 @@
   "arc_pais": 100,
   "pos_sv": "1/6",
   "arc_sv": 100,
-  "pos_crew": "1/3",
+  "pos_crew": "1/4",
   "tg_c": {
    "bestia": 5,
    "clasico": 5,
@@ -7224,7 +7224,7 @@
   "arc_pais": 65,
   "pos_sv": "59/177",
   "arc_sv": 67,
-  "pos_crew": "2/3",
+  "pos_crew": "2/4",
   "tg_c": {
    "bestia": 1,
    "clasico": 2,
@@ -9706,7 +9706,7 @@
   "raw": "Cinexfilo",
   "cc": "ve",
   "sv": "FFA",
-  "crew": "",
+  "crew": "Zeta",
   "discord_id": "781971857519804417",
   "verificado": true,
   "ev": 17,
@@ -9739,6 +9739,7 @@
   "arc_pais": 58,
   "pos_sv": "71/177",
   "arc_sv": 60,
+  "pos_crew": "3/4",
   "tg_c": {
    "bestia": 2,
    "clasico": 2,
@@ -24808,7 +24809,7 @@
   "arc_pais": 24,
   "pos_sv": "141/177",
   "arc_sv": 21,
-  "pos_crew": "3/3",
+  "pos_crew": "4/4",
   "tg_c": {
    "clasico": 1,
    "riv": 2
