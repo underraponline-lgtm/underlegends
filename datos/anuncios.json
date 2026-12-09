@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-09T02:25:48+00:00",
+ "cuando": "2026-12-09T02:56:13+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9818,6 +9818,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "SGR",
+   "canal": "【✍🏻】Inscripciones",
+   "texto": "Molusco 🇦🇷",
+   "quien": "moluscoanvriento_79058",
+   "discord_id": "1363285354442133778",
+   "msg_id": "1580052283415072911",
+   "cuando": "2026-12-09T02:43:40"
+  },
   {
    "servidor": "SGR",
    "canal": "【✍🏻】Inscripciones",
@@ -45808,15 +45817,6 @@
    "discord_id": "1439048698142134436",
    "msg_id": "1566884235111829525",
    "cuando": "2026-11-02T18:38:32"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Volg 🇵🇦",
-   "quien": "rodaaa_mc",
-   "discord_id": "1492592375812587551",
-   "msg_id": "1566884176433647767",
-   "cuando": "2026-11-02T18:38:18"
   }
  ]
 }

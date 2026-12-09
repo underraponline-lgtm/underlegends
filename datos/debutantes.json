@@ -49,7 +49,7 @@
    "n": 739,
    "sv": "FFA",
    "vence": "2026-12-09T02:56:28+00:00",
-   "vencido": false
+   "vencido": true
   },
   "4'C": {
    "avisado": "2026-11-13",
@@ -1765,7 +1765,7 @@
    "n": 739,
    "sv": "FFA",
    "vence": "2026-12-09T02:56:28+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Ghost": {
    "con": null,
@@ -5236,7 +5236,7 @@
    "n": 739,
    "sv": "FFA",
    "vence": "2026-12-09T02:56:28+00:00",
-   "vencido": false
+   "vencido": true
   },
   "kata lyrical": {
    "con": null,
@@ -5696,7 +5696,7 @@
    "n": 739,
    "sv": "FFA",
    "vence": "2026-12-09T02:56:28+00:00",
-   "vencido": false
+   "vencido": true
   },
   "xr": {
    "avisado": "2026-11-15",
