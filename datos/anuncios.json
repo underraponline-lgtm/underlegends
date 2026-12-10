@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-10T16:55:47+00:00",
+ "cuando": "2026-12-10T17:26:47+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -2005,30 +2005,6 @@
    "rango": "",
    "modalidad": "",
    "horario": "🇦🇷🇧🇷 — 9:30 p.m.",
-   "fecha": "",
-   "premios": "",
-   "staff": {},
-   "autor": "ajoel",
-   "staff_cuentas": {},
-   "categoria_id": "1076324234588082206"
-  },
-  {
-   "nombre": "BDM GOLD ARGENTINA",
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "msg_id": "1522023208084312065",
-   "cuando": "2026-07-01T23:36:50",
-   "canal_id": "850777668386291712",
-   "guild_id": "838593179187544064",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "3f20c1c4a774043d",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "🇦🇷🇧🇷 — 8:40 p.m.",
    "fecha": "",
    "premios": "",
    "staff": {},
@@ -9448,6 +9424,24 @@
  ],
  "oficiales": [
   {
+   "servidor": "FRZ",
+   "canal": "➣「📩」anuncios",
+   "tit": "FINAL NACIONAL MÉXICO 2026",
+   "tx": "Cerramos la segunda nacional rumbo a la Final Internacional 2026 y tenemos al segundo clasificado. 🇻🇪 venció a 🇲🇽 Leonar-T en la final, donde terminó coronándose, así llevándose el título de .",
+   "cuando": "2026-12-10T17:06:55",
+   "msg_id": "1580631914249982065",
+   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1580631914249982065"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📩」anuncios",
+   "tit": "RED BULL BATALLA 2026",
+   "tx": "🚨 RECORDATORIO 🚨 📍 Calendario completo: ✅ 5 de Diciembre | 🇨🇱 Final Nacional Chile ✅ 6 de Diciembre | 🇲🇽 Final Nacional México 11 de Diciembre | 🇦🇷 Final Nacional Argentina 12 de Diciembre | 🇵🇪 Final Nacional Perú 15 de ",
+   "cuando": "2026-12-10T16:56:11",
+   "msg_id": "1580629216183980132",
+   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1580629216183980132"
+  },
+  {
    "servidor": "LKR",
    "canal": "fms-anuncios",
    "tit": "CLASIFICACIÓN DE LA FMS INTER",
@@ -9529,15 +9523,6 @@
    "link": "https://discord.com/channels/838593179187544064/850777668386291712/1579203781399150743"
   },
   {
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "tit": "FINAL NACIONAL CHILE 2026",
-   "tx": "Cerramos la primera nacional rumbo a la Final Internacional 2026 y tenemos al primer clasificado. 🇦🇷 MCO venció a 🇨🇱 Ceim en la final, donde terminó coronándose, así llevándose el título de .",
-   "cuando": "2026-12-06T04:49:54",
-   "msg_id": "1578996887661453442",
-   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1578996887661453442"
-  },
-  {
    "servidor": "LKR",
    "canal": "🐉ANUNCIOS",
    "tit": "YA CON ESTO TERMINAMOS A LOS CAPITÁNES EN BREVE MOSTRAREMOS LA LISTA DE LOS POSIBLES CONVO",
@@ -9554,15 +9539,6 @@
    "cuando": "2026-12-06T00:34:57",
    "msg_id": "1578932726944370689",
    "link": "https://discord.com/channels/1074328197400887388/1081721420373041264/1578932726944370689"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "tit": "🚨 🚨 ES HOY 🚨 🚨",
-   "tx": "🇨🇱 Hoy sábado 5 de diciembre tendremos la Final Nacional de Chile donde se definirá quién representara la bandera chilena en la internacional. ⏳ | Horario del evento por paises: 🇦🇷🇨🇱🇧🇷 — 8:30 p.m. 🇻🇪🇩🇴🇵🇷 — 7:30 p.m. 🇨🇴🇪🇨",
-   "cuando": "2026-12-05T23:21:01",
-   "msg_id": "1578914123855564862",
-   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1578914123855564862"
   },
   {
    "servidor": "ACAD",
