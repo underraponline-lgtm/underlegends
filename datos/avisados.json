@@ -74259,5 +74259,149 @@
    ]
   ],
   "v": 2
+ },
+ "777": {
+  "antes": {
+   "Cinexfilo": [
+    77,
+    94,
+    false
+   ],
+   "Dios": [
+    28,
+    30,
+    false
+   ],
+   "Leiter": [
+    182,
+    334,
+    false
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Thaniel": [
+    305,
+    117,
+    true
+   ],
+   "TøKīØ🦠🧠": [
+    48,
+    55,
+    false
+   ],
+   "Vilca": [
+    49,
+    56,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Leiter",
+    "Thaniel",
+    "Leiter"
+   ],
+   [
+    "Vilca",
+    "Cinexfilo",
+    "Vilca"
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Dios",
+    "TøKīØ🦠🧠"
+   ],
+   [
+    "Makmah",
+    "﻿ DARBLEES 🇨🇴",
+    "Makmah"
+   ],
+   [
+    "Leiter",
+    "Vilca",
+    "Leiter"
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Makmah",
+    "TøKīØ🦠🧠"
+   ],
+   [
+    "Makmah",
+    "Vilca",
+    "Makmah"
+   ],
+   [
+    "Leiter",
+    "TøKīØ🦠🧠",
+    "Leiter"
+   ]
+  ],
+  "ev_antes": {
+   "Cinexfilo": 25,
+   "Dios": 34,
+   "Leiter": 2,
+   "Makmah": 142,
+   "Thaniel": 10,
+   "TøKīØ🦠🧠": 21,
+   "Vilca": 33
+  },
+  "fecha": "09/12",
+  "noche": true,
+  "nombre": "Matito Under",
+  "num": 777,
+  "participantes": 8,
+  "sello": {
+   "Leiter": "47a7d2b58f6a:fc80e10c1b4e"
+  },
+  "sv": "UFLUC",
+  "t": "2026-12-10T02:55:23Z",
+  "tabla": [
+   [
+    "Leiter",
+    "Campeón",
+    7500
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Makmah",
+    "Tercero",
+    4000
+   ],
+   [
+    "Vilca",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Thaniel",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Cinexfilo",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "﻿ DARBLEES 🇨🇴",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

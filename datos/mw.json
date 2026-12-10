@@ -63,10 +63,22 @@
     "o": 1,
     "sv": "FFA",
     "cc": "ve",
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 12000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Tercero",
+    "valor": 12000,
+    "caza": {
+     "n": 777,
+     "evento": "Matito Under",
+     "sv": "UFLUC",
+     "t": "2026-12-10T01:29:06Z",
+     "por": [
+      {
+       "n": "TøKīØ🦠🧠",
+       "cobra": 20000
+      }
+     ]
+    }
    },
    {
     "n": "Rodas",
@@ -90,7 +102,7 @@
      "por": [
       {
        "n": "Bau",
-       "cobra": 16000
+       "cobra": 14000
       }
      ]
     }
@@ -201,10 +213,22 @@
     "cond": "extranjero",
     "cond_t": "sólo lo caza alguien de otro país",
     "mult": 1.2,
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 6000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Subcampeón",
+    "valor": 6000,
+    "caza": {
+     "n": 777,
+     "evento": "Matito Under",
+     "sv": "UFLUC",
+     "t": "2026-12-10T01:29:06Z",
+     "por": [
+      {
+       "n": "Leiter",
+       "cobra": 12000
+      }
+     ]
+    }
    },
    {
     "n": "Leonart",
