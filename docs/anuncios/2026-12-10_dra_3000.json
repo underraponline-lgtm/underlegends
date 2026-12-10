@@ -1,0 +1,81 @@
+{
+ "_leeme": "El anuncio de los 3.000 miembros de DRA (Dlx, 10/12/2026). Componentes V2 (flags 32768): la mención afuera y arriba (el texto vacío del principio: ahí la pone anunciar.py), la caja, y el flyer debajo de todo, afuera de la caja. Se publica con herramientas/anunciar.py --everyone.",
+ "flags": 32768,
+ "components": [
+  {
+   "type": 10,
+   "content": ""
+  },
+  {
+   "type": 17,
+   "accent_color": 14947187,
+   "components": [
+    {
+     "type": 10,
+     "content": "# 🎉 ¡Ya somos 3.000!\nHace dos años perdimos cerca de **1.500 personas**. Este año, **desde junio**, las recuperamos en solo **6 meses**, mucho más rápido de lo que yo mismo había calculado.\n\nEs increíble la fuerza que está tomando este nuevo proyecto. **Gracias por confiar en nosotros.**"
+    },
+    {
+     "type": 14,
+     "divider": true,
+     "spacing": 1
+    },
+    {
+     "type": 10,
+     "content": "## 🎯 La nueva meta: 5.000\nLes prometo que vamos a seguir mejorando y que vamos a ofrecer muchísimas cosas. Si los 3.000 llegaron así de rápido, los 5.000 están más cerca de lo que parecen."
+    },
+    {
+     "type": 14,
+     "divider": true,
+     "spacing": 1
+    },
+    {
+     "type": 10,
+     "content": "## 🔓 La próxima semana abrimos todo\nTodavía no, porque además de dueño y jefe del staff soy estudiante universitario, y ahora mismo estoy en **exámenes finales**. Perdón por la demora.\n\nLa próxima semana van a ver muchísima actividad. **La espera valdrá la pena.**"
+    },
+    {
+     "type": 14,
+     "divider": true,
+     "spacing": 1
+    },
+    {
+     "type": 10,
+     "content": "## 🍀 ¡Deséenme suerte en mis finales!\n-# Dlx · dueño y jefe del staff de Discord Rap Español"
+    },
+    {
+     "type": 1,
+     "components": [
+      {
+       "type": 2,
+       "style": 5,
+       "label": "Invita a alguien",
+       "url": "https://discord.gg/5jUM3WXDXe",
+       "emoji": {
+        "name": "🎤"
+       }
+      },
+      {
+       "type": 2,
+       "style": 5,
+       "label": "La Liga",
+       "url": "https://underlegends.pages.dev",
+       "emoji": {
+        "name": "🌎"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": 12,
+   "items": [
+    {
+     "media": {
+      "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/dra-3000-a7c486886e.jpg"
+     },
+     "description": "Discord Rap Español: ya somos 3.000. La próxima semana abrimos todo. Nueva meta: 5.000"
+    }
+   ]
+  }
+ ]
+}
