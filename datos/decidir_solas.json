@@ -2,136 +2,6 @@
  "_leeme": "Lo que ✅ Decidir cerró o contestó solo, con la regla y la prueba (sheet/decidir.py, resolver_solo()), para «Lo que se resolvió solo» del Dashboard y su «Deshacer». «deshechas»: lo que Dlx deshizo; ninguna regla lo vuelve a tocar. Dlx, 13/10/2026. «nacidas»: el día (hora del este) que cada pregunta abierta apareció por primera vez, para los DIAS_PARECIDO de para_dlx(); «» = ya estaba abierta el 19/11/2026 y cuenta desde su evento.",
  "solas": [
   {
-   "id": "ba57d576ba",
-   "tipo": "Nombre desconocido",
-   "sec": "REY DEL INGENIO VOL 7 · CH · 24/11 · #698",
-   "que": "¿Quién es «MR STILL BALIN 🇳🇴»? (también escrito «mr still balin 🇳🇴»)",
-   "r": "Es Over",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "alias de Over: el podio de la llave lo menciona",
-   "t": 1795728865918,
-   "filas": [
-    1618,
-    1621
-   ],
-   "variantes": [
-    "MR STILL BALIN 🇳🇴",
-    "mr still balin 🇳🇴"
-   ],
-   "escribio": {
-    "alias": [
-     "MR STILL BALIN",
-     "Over"
-    ],
-    "filas": [
-     388
-    ]
-   }
-  },
-  {
-   "id": "b85f45297f",
-   "tipo": "Nombre desconocido",
-   "sec": "REY DEL INGENIO VOL 7 · CH · 24/11 · #698",
-   "que": "¿Quién es «DEATH ROW 🇵🇦»? (también escrito «DEATHROW 🇵🇦»)",
-   "r": "Es alguien nuevo: alta con su cuenta 1480746396675211334",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con la cuenta que menciona el podio (1480746396675211334)",
-   "t": 1795728865918,
-   "filas": [
-    1615,
-    1616
-   ],
-   "variantes": [
-    "DEATH ROW 🇵🇦",
-    "DEATHROW 🇵🇦"
-   ],
-   "escribio": {
-    "alta": [
-     "DEATH ROW",
-     "1480746396675211334"
-    ]
-   }
-  },
-  {
-   "id": "afbcaa95cc",
-   "tipo": "Nombre desconocido",
-   "sec": "REY DEL INGENIO VOL 7 · CH · 24/11 · #698",
-   "que": "¿Quién es «DELIRANTE 🇨🇱»?",
-   "r": "Es alguien nuevo: alta con su cuenta 798401233710612531",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con su Discord (798401233710612531)",
-   "t": 1795728865918,
-   "filas": [
-    1617
-   ],
-   "variantes": [
-    "DELIRANTE 🇨🇱"
-   ],
-   "escribio": {
-    "alta": [
-     "DELIRANTE",
-     "798401233710612531"
-    ]
-   }
-  },
-  {
-   "id": "3dbf9a1d94",
-   "tipo": "Nombre desconocido",
-   "sec": "REY DEL INGENIO VOL 7 · CH · 24/11 · #698",
-   "que": "¿Quién es «Skala 🇲🇽»?",
-   "r": "Es alguien nuevo: alta con su cuenta 610840969579069461",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con su Discord (610840969579069461)",
-   "t": 1795728865918,
-   "filas": [
-    1619
-   ],
-   "variantes": [
-    "Skala 🇲🇽"
-   ],
-   "escribio": {
-    "alta": [
-     "Skala",
-     "610840969579069461"
-    ]
-   }
-  },
-  {
-   "id": "ad20563a29",
-   "tipo": "Nombre desconocido",
-   "sec": "REY DEL INGENIO VOL 7 · CH · 24/11 · #698",
-   "que": "¿Quién es «asuuan 🇨🇱»?",
-   "r": "Es Assuan",
-   "regla": "tipeo · el nombre de alguien de la Lista con una letra de diferencia",
-   "rk": "tipeo",
-   "por": "el ciclo (una letra de diferencia)",
-   "porque": "alias de Assuan: «asuuan» con una letra de diferencia, del mismo país, y Assuan juega en CH",
-   "t": 1795728865918,
-   "filas": [
-    1620
-   ],
-   "variantes": [
-    "asuuan 🇨🇱"
-   ],
-   "escribio": {
-    "alias": [
-     "asuuan",
-     "Assuan"
-    ],
-    "filas": [
-     389
-    ]
-   }
-  },
-  {
    "id": "418d753c12",
    "tipo": "Nombre desconocido",
    "sec": "👤 Nombre",
@@ -81139,6 +81009,253 @@
    "por": "el ciclo",
    "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
    "t": 1796938456326,
+   "filas": [
+    2097
+   ],
+   "variantes": [
+    "Prosu y colesito y bloody"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "f83e0790d5",
+   "tipo": "Nombre desconocido",
+   "sec": "EL ONMITRIX VOL 1 · CH · 23/09 · #568",
+   "que": "¿Quién es «JAUANAN🇦🇷»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796940310182,
+   "filas": [
+    1074
+   ],
+   "variantes": [
+    "JAUANAN🇦🇷"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "f5bc1ca4b2",
+   "tipo": "Nombre desconocido",
+   "sec": "RAP SIN GROSERIAS 4 · FDS · 08/11 · #591",
+   "que": "¿Quién es «Santiki 🇦🇷»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796940310182,
+   "filas": [
+    1172
+   ],
+   "variantes": [
+    "Santiki 🇦🇷"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "387479cb73",
+   "tipo": "Nombre desconocido",
+   "sec": "FATS BATTLES PALOOZA FECHA 7 · ACAD · 19/10 · #491",
+   "que": "¿Quién es «MHAKMA 🇻🇪»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796940310182,
+   "filas": [
+    1371
+   ],
+   "variantes": [
+    "MHAKMA 🇻🇪"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "737a22574d",
+   "tipo": "Nombre desconocido",
+   "sec": "PORNO MASCOTAS. · CEU · 29/10 · #640",
+   "que": "¿Quién es «PENESCROTO»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796940310182,
+   "filas": [
+    1405
+   ],
+   "variantes": [
+    "PENESCROTO"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "1eed3bdb4e",
+   "tipo": "Nombre desconocido",
+   "sec": "CHOP COMPE CEO V.3 · CH · 15/11 · #648",
+   "que": "¿Quién es «INGE»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796940310182,
+   "filas": [
+    1420
+   ],
+   "variantes": [
+    "INGE"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "34d7e3c000",
+   "tipo": "Nombre desconocido",
+   "sec": "CHOP COMPE CEO V.3 · CH · 15/11 · #648",
+   "que": "¿Quién es «JUKAN»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796940310182,
+   "filas": [
+    1421
+   ],
+   "variantes": [
+    "JUKAN"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "fb8814ad57",
+   "tipo": "Nombre desconocido",
+   "sec": "COMPE CHOP NUEVO CEO · CH · 13/11 · #656",
+   "que": "¿Quién es «Rizaz»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796940310182,
+   "filas": [
+    1468
+   ],
+   "variantes": [
+    "Rizaz"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "41e048fcb3",
+   "tipo": "Nombre desconocido",
+   "sec": "DISCORD STYLE ED. 15 · DDS · 07/10 · #578",
+   "que": "¿Quién es «CHSE»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796940310182,
+   "filas": [
+    1545
+   ],
+   "variantes": [
+    "CHSE"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "5866a7bc23",
+   "tipo": "Nombre desconocido",
+   "sec": "NOMBRE COMPETENCIA · UFLUC · 07/10 · #683",
+   "que": "¿Quién es «Uzi :CL:»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796940310182,
+   "filas": [
+    1586
+   ],
+   "variantes": [
+    "Uzi :CL:"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "1119c7b725",
+   "tipo": "Nombre desconocido",
+   "sec": "MMLO TRECEMILVECES · FFA · 29/11 · #726",
+   "que": "¿Quién es «Garesentimental 🇩🇴»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796940310182,
+   "filas": [
+    1840
+   ],
+   "variantes": [
+    "Garesentimental 🇩🇴"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "98b963f7db",
+   "tipo": "Nombre desconocido",
+   "sec": "(sin titulo) · SGR · 20/10 · #701",
+   "que": "¿Quién es «MOTOR V8»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796940310182,
+   "filas": [
+    1911
+   ],
+   "variantes": [
+    "MOTOR V8"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "04da7a14cc",
+   "tipo": "Nombre desconocido",
+   "sec": "FVS MATHIAS CUP SOCOPO · FVS · 08/12 · #771",
+   "que": "¿Quién es «Bloody prosu saz la conciencia»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796940310182,
+   "filas": [
+    2096
+   ],
+   "variantes": [
+    "Bloody prosu saz la conciencia"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "ac6c15bed4",
+   "tipo": "Nombre desconocido",
+   "sec": "FVS MATHIAS CUP SOCOPO · FVS · 08/12 · #771",
+   "que": "¿Quién es «Prosu y colesito y bloody»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796940310182,
    "filas": [
     2097
    ],
