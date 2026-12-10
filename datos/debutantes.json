@@ -879,6 +879,17 @@
    "vence": "2026-11-22T22:20:04+00:00",
    "vencido": true
   },
+  "Charzy": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-07T03:31:49+00:00",
+   "did": "",
+   "evento": "Dylan no quiere laburar",
+   "n": 779,
+   "sv": "CHZ",
+   "vence": "2026-12-14T03:31:49+00:00",
+   "vencido": false
+  },
   "Choco": {
    "avisado": "2026-11-09",
    "chat": "2026-11-09",
@@ -1303,6 +1314,39 @@
    "n": 740,
    "sv": "WOF",
    "vence": "2026-10-20T23:17:15+00:00",
+   "vencido": false
+  },
+  "Dynx": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-07T03:31:49+00:00",
+   "did": "",
+   "evento": "Dylan no quiere laburar",
+   "n": 779,
+   "sv": "CHZ",
+   "vence": "2026-12-14T03:31:49+00:00",
+   "vencido": false
+  },
+  "Dynx reemplazo de garzi": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-07T03:31:49+00:00",
+   "did": "",
+   "evento": "Dylan no quiere laburar",
+   "n": 779,
+   "sv": "CHZ",
+   "vence": "2026-12-14T03:31:49+00:00",
+   "vencido": false
+  },
+  "DynxR": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-07T03:31:49+00:00",
+   "did": "",
+   "evento": "Dylan no quiere laburar",
+   "n": 779,
+   "sv": "CHZ",
+   "vence": "2026-12-14T03:31:49+00:00",
    "vencido": false
   },
   "EL PIBE": {
@@ -3082,6 +3126,17 @@
    "sv": "FFA",
    "vence": "2026-11-05T03:04:48+00:00",
    "vencido": true
+  },
+  "Marcus": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-07T03:31:49+00:00",
+   "did": "",
+   "evento": "Dylan no quiere laburar",
+   "n": 779,
+   "sv": "CHZ",
+   "vence": "2026-12-14T03:31:49+00:00",
+   "vencido": false
   },
   "Martines": {
    "avisado_cumplido": "2026-12-02",

@@ -80122,5 +80122,144 @@
    "min": 38,
    "v": 1
   }
+ },
+ "779": {
+  "dia": "2026-12-06",
+  "escala": "8-15",
+  "fecha": "06/12",
+  "links": [
+   "https://discord.com/channels/1408218254803075203/1574221074244313158/1579339627070754927"
+  ],
+  "n": 779,
+  "nombre": "Dylan no quiere laburar",
+  "participantes": 11,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Dios",
+       "Marcus🇪🇨"
+      ],
+      "Dios",
+      "Revivido: Marcus🇪🇨"
+     ],
+     [
+      [
+       "Julda",
+       "Dynx🇨🇴"
+      ],
+      "Julda",
+      ""
+     ],
+     [
+      [
+       "Charzy🇨🇴",
+       "Garxzii"
+      ],
+      "Charzy🇨🇴",
+      ""
+     ],
+     [
+      [
+       "Charzy🇨🇴R",
+       "Drakm",
+       "Dynx🇨🇴R",
+       "Marcus🇪🇨"
+      ],
+      "Charzy🇨🇴R",
+      "triple (4 bandas)"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dios",
+       "Dynx🇨🇴 reemplazo de garzi"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "Julda",
+       "Charzy🇨🇴"
+      ],
+      "Julda",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Julda",
+       "Dios"
+      ],
+      "Julda",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "CHZ",
+  "tabla": [
+   [
+    "Julda",
+    "Campeón",
+    7500
+   ],
+   [
+    "Dios",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Charzy🇨🇴",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Dynx🇨🇴 reemplazo de garzi",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Marcus🇪🇨",
+    "Cuartos",
+    3000
+   ],
+   [
+    "Drakm",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dynx🇨🇴",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dynx🇨🇴R",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Garxzii",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 37,
+   "org": "juega",
+   "v": 1
+  }
  }
 }

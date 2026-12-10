@@ -154,7 +154,7 @@
    [
     [
      "Oasis",
-     163,
+     162,
      14,
      3,
      1,
@@ -301,7 +301,7 @@
     ],
     [
      "Agus",
-     100,
+     99,
      15,
      4,
      1,
@@ -468,6 +468,27 @@
      ]
     ],
     [
+     "Julda",
+     80,
+     14,
+     4,
+     0,
+     [
+      [
+       22,
+       "Dios"
+      ],
+      [
+       17,
+       "Charzy🇨🇴"
+      ],
+      [
+       16,
+       "Dynx🇨🇴"
+      ]
+     ]
+    ],
+    [
      "Geoka",
      79,
      12,
@@ -595,10 +616,10 @@
     ],
     [
      "Dios",
-     63,
-     37,
-     5,
-     2,
+     66,
+     40,
+     4,
+     0,
      [
       [
        -16,
@@ -620,7 +641,7 @@
    [
     [
      "giansito",
-     89,
+     90,
      7,
      4,
      1,
@@ -2379,27 +2400,6 @@
      ]
     ],
     [
-     "Julda",
-     1,
-     11,
-     5,
-     0,
-     [
-      [
-       -14,
-       "PichulaMc"
-      ],
-      [
-       -15,
-       "Yeyox"
-      ],
-      [
-       16,
-       "CNC"
-      ]
-     ]
-    ],
-    [
      "Agente sombra",
      1,
      5,
@@ -2694,6 +2694,27 @@
      ]
     ],
     [
+     "Drakm",
+     0,
+     4,
+     5,
+     0,
+     [
+      [
+       -8,
+       "charzyr"
+      ],
+      [
+       -16,
+       "Mc uchiha"
+      ],
+      [
+       -8,
+       "garesentimental"
+      ]
+     ]
+    ],
+    [
      "Luz",
      0,
      4,
@@ -2858,27 +2879,6 @@
       [
        10,
        "Julda"
-      ]
-     ]
-    ],
-    [
-     "Drakm",
-     0,
-     3,
-     5,
-     0,
-     [
-      [
-       -16,
-       "Mc uchiha"
-      ],
-      [
-       -8,
-       "garesentimental"
-      ],
-      [
-       -7,
-       "Adriagner"
       ]
      ]
     ],
@@ -3224,6 +3224,23 @@
      ]
     ],
     [
+     "Charzy🇨🇴",
+     0,
+     2,
+     5,
+     0,
+     [
+      [
+       -17,
+       "Julda"
+      ],
+      [
+       16,
+       "Garxzii"
+      ]
+     ]
+    ],
+    [
      "Chente",
      0,
      2,
@@ -3437,6 +3454,23 @@
       [
        -16,
        "Céim"
+      ]
+     ]
+    ],
+    [
+     "Marcus🇪🇨",
+     0,
+     2,
+     5,
+     0,
+     [
+      [
+       -8,
+       "charzyr"
+      ],
+      [
+       -12,
+       "Dios"
       ]
      ]
     ],
@@ -3806,6 +3840,45 @@
      ]
     ],
     [
+     "Dynx🇨🇴",
+     0,
+     1,
+     5,
+     0,
+     [
+      [
+       -16,
+       "Julda"
+      ]
+     ]
+    ],
+    [
+     "Dynx🇨🇴 reemplazo de garzi",
+     0,
+     1,
+     5,
+     0,
+     [
+      [
+       -14,
+       "Dios"
+      ]
+     ]
+    ],
+    [
+     "Dynx🇨🇴R",
+     0,
+     1,
+     5,
+     0,
+     [
+      [
+       -8,
+       "charzyr"
+      ]
+     ]
+    ],
+    [
      "Eclipsito",
      0,
      1,
@@ -3888,6 +3961,19 @@
       [
        -8,
        "Yeyox"
+      ]
+     ]
+    ],
+    [
+     "Garxzii",
+     0,
+     1,
+     5,
+     0,
+     [
+      [
+       -16,
+       "Charzy🇨🇴"
       ]
      ]
     ],
@@ -4844,14 +4930,6 @@
      []
     ],
     [
-     "Garxzii",
-     0,
-     0,
-     5,
-     0,
-     []
-    ],
-    [
      "Gcnehitor",
      0,
      0,
@@ -5497,6 +5575,7 @@
   "Carlosss": 1202,
   "Carpediem 🇨🇴": 976,
   "Catarsis": 1089,
+  "Charzy🇨🇴": 996,
   "Chase": 1172,
   "Chente": 911,
   "Choco": 947,
@@ -5542,17 +5621,20 @@
   "Deuxs": 972,
   "Dev": 976,
   "Dinamight": 968,
-  "Dios": 1065,
+  "Dios": 1067,
   "Dm🇵🇪": 970,
   "Dobell": 990,
   "Doble J": 1009,
   "Dominick": 873,
   "Dorado": 990,
-  "Drakm": 955,
+  "Drakm": 944,
   "Drelain": 988,
   "Drexx": 963,
   "Drope": 1021,
   "Dynoco": 1013,
+  "Dynx🇨🇴": 976,
+  "Dynx🇨🇴 reemplazo de garzi": 983,
+  "Dynx🇨🇴R": 988,
   "Dyzz": 935,
   "EIDP": 1049,
   "EL MOTOR V8": 1024,
@@ -5621,7 +5703,7 @@
   "GS🇦🇷": 982,
   "Gal_Mc": 976,
   "Galaby": 979,
-  "Garxzii": 962,
+  "Garxzii": 941,
   "Geoka": 1034,
   "Gero": 994,
   "Gerox": 982,
@@ -5694,7 +5776,7 @@
   "Jotap": 1000,
   "Juanpa": 1099,
   "Juasmio": 1113,
-  "Julda": 996,
+  "Julda": 1036,
   "Julix🇧🇴": 1007,
   "Jult": 928,
   "Jupiter": 956,
@@ -5811,6 +5893,7 @@
   "Malva": 941,
   "Manolito🇨🇴": 989,
   "Marcos": 1018,
+  "Marcus🇪🇨": 972,
   "Mark98": 1076,
   "Marley🇦🇷": 1033,
   "Martines": 995,
@@ -6216,6 +6299,7 @@
   "Cajita": 0,
   "Calíz": 0,
   "Carlos": 0,
+  "Charzy🇨🇴": 0,
   "Chente": 0,
   "Choco": 0,
   "Chop": 0,
@@ -6248,6 +6332,9 @@
   "Drakm": 0,
   "Drexx": 0,
   "Dynoco": 1,
+  "Dynx🇨🇴": 0,
+  "Dynx🇨🇴 reemplazo de garzi": 0,
+  "Dynx🇨🇴R": 0,
   "Dyzz": 0,
   "EIDP": 4,
   "Eber": 1,
@@ -6272,6 +6359,7 @@
   "GHV": 0,
   "Galaby": 0,
   "Gamma": 0,
+  "Garxzii": 0,
   "Gcnehitor": 0,
   "Geoka": 3,
   "Gian": 0,
@@ -6295,7 +6383,7 @@
   "Jaber": 0,
   "Jodnes": 0,
   "Juanpa": 0,
-  "Julda": 0,
+  "Julda": 3,
   "Julix🇧🇴": 0,
   "Jupiter": 0,
   "KSAI 🇪🇸": 0,
@@ -6343,6 +6431,7 @@
   "Majiztral": 1,
   "Makmah": 5,
   "Marcos": 0,
+  "Marcus🇪🇨": 0,
   "Mark98": 2,
   "Marto AR": 4,
   "Masino": 0,
@@ -6537,6 +6626,7 @@
   "Cajita": 5,
   "Calíz": 5,
   "Carlos": 5,
+  "Charzy🇨🇴": 5,
   "Chente": 5,
   "Choco": 5,
   "Chop": 5,
@@ -6569,6 +6659,9 @@
   "Drakm": 5,
   "Drexx": 5,
   "Dynoco": 5,
+  "Dynx🇨🇴": 5,
+  "Dynx🇨🇴 reemplazo de garzi": 5,
+  "Dynx🇨🇴R": 5,
   "Dyzz": 5,
   "EIDP": 4,
   "Eber": 5,
@@ -6593,6 +6686,7 @@
   "GHV": 5,
   "Galaby": 5,
   "Gamma": 5,
+  "Garxzii": 5,
   "Gcnehitor": 5,
   "Geoka": 4,
   "Gian": 5,
@@ -6616,7 +6710,7 @@
   "Jaber": 5,
   "Jodnes": 5,
   "Juanpa": 5,
-  "Julda": 5,
+  "Julda": 4,
   "Julix🇧🇴": 5,
   "Jupiter": 5,
   "KSAI 🇪🇸": 5,
@@ -6664,6 +6758,7 @@
   "Majiztral": 5,
   "Makmah": 4,
   "Marcos": 5,
+  "Marcus🇪🇨": 5,
   "Mark98": 5,
   "Marto AR": 4,
   "Masino": 5,
@@ -6866,6 +6961,11 @@
    [
     "2026-11-30",
     "Geoka",
+    4
+   ],
+   [
+    "2026-11-30",
+    "Julda",
     4
    ],
    [
@@ -7143,6 +7243,18 @@
    [
     "2026-11-30",
     "Gus",
+    5,
+    2
+   ],
+   [
+    "2026-11-30",
+    "Julda",
+    5,
+    1
+   ],
+   [
+    "2026-11-30",
+    "Julda",
     5,
     2
    ],
@@ -7883,6 +7995,7 @@
   "sube": [
    "Agus",
    "Geoka",
+   "Julda",
    "Keider",
    "Kourier",
    "Lilñaño",

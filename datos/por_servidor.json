@@ -3052,6 +3052,21 @@
     "racha": "0/0"
    }
   },
+  "Charzy🇨🇴": {
+   "CHZ": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 7700,
+    "racha": "0/0",
+    "tg": {
+     "fund": true,
+     "nuevo": true
+    }
+   }
+  },
   "Chase": {
    "DDS": {
     "duelos": "6/7",
@@ -4414,6 +4429,20 @@
     "pts": 5531,
     "racha": "0/0"
    },
+   "CHZ": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 11000,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "fund": true,
+     "nuevo": true
+    }
+   },
    "DDF": {
     "duelos": "",
     "ev": 1,
@@ -4703,6 +4732,19 @@
    }
   },
   "Drakm": {
+   "CHZ": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4400,
+    "racha": "0/0",
+    "tg": {
+     "fund": true,
+     "nuevo": true
+    }
+   },
    "DDF": {
     "duelos": "",
     "ev": 1,
@@ -4926,6 +4968,51 @@
     "pod": 0,
     "pts": 9500,
     "racha": "0/1"
+   }
+  },
+  "Dynx🇨🇴": {
+   "CHZ": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4400,
+    "racha": "0/0",
+    "tg": {
+     "fund": true,
+     "nuevo": true
+    }
+   }
+  },
+  "Dynx🇨🇴 reemplazo de garzi": {
+   "CHZ": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 7700,
+    "racha": "0/0",
+    "tg": {
+     "fund": true,
+     "nuevo": true
+    }
+   }
+  },
+  "Dynx🇨🇴R": {
+   "CHZ": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4400,
+    "racha": "0/0",
+    "tg": {
+     "fund": true,
+     "nuevo": true
+    }
    }
   },
   "Dyzz": {
@@ -6551,6 +6638,19 @@
    }
   },
   "Garxzii": {
+   "CHZ": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4400,
+    "racha": "0/0",
+    "tg": {
+     "fund": true,
+     "nuevo": true
+    }
+   },
    "FFA": {
     "duelos": "0/2",
     "ev": 6,
@@ -8218,6 +8318,20 @@
     "pod": 1,
     "pts": 50081,
     "racha": "0/2"
+   },
+   "CHZ": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 16500,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "fund": true,
+     "nuevo": true
+    }
    },
    "DW": {
     "duelos": "",
@@ -11653,6 +11767,21 @@
     "racha": "2/2",
     "tg": {
      "fin": 1
+    }
+   }
+  },
+  "Marcus🇪🇨": {
+   "CHZ": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 6600,
+    "racha": "0/0",
+    "tg": {
+     "fund": true,
+     "nuevo": true
     }
    }
   },

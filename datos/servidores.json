@@ -985,7 +985,12 @@
     ]
    },
    "suma_aprobada": "2026-11-23T22:27Z",
-   "suma_avisada": "2026-11-23"
+   "suma_avisada": "2026-11-23",
+   "categorias_fuera": {
+    "ids": [
+     "1540443060591403069"
+    ]
+   }
   },
   "SGR": {
    "nombre": "Salgado Records",

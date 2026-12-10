@@ -74523,5 +74523,140 @@
    ]
   ],
   "v": 2
+ },
+ "779": {
+  "antes": {
+   "Dios": [
+    27,
+    29,
+    false
+   ],
+   "Drakm": [
+    201,
+    391,
+    false
+   ],
+   "Garxzii": [
+    207,
+    408,
+    false
+   ],
+   "Julda": [
+    73,
+    89,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Dios",
+    "Marcus🇪🇨",
+    "Dios"
+   ],
+   [
+    "Julda",
+    "Dynx🇨🇴",
+    "Julda"
+   ],
+   [
+    "Charzy🇨🇴",
+    "Garxzii",
+    "Charzy🇨🇴"
+   ],
+   [
+    "Charzy🇨🇴R",
+    "Drakm",
+    "Charzy🇨🇴R"
+   ],
+   [
+    "Charzy🇨🇴R",
+    "Dynx🇨🇴R",
+    "Charzy🇨🇴R"
+   ],
+   [
+    "Charzy🇨🇴R",
+    "Marcus🇪🇨",
+    "Charzy🇨🇴R"
+   ],
+   [
+    "Dios",
+    "Dynx🇨🇴 reemplazo de garzi",
+    "Dios"
+   ],
+   [
+    "Julda",
+    "Charzy🇨🇴",
+    "Julda"
+   ],
+   [
+    "Julda",
+    "Dios",
+    "Julda"
+   ]
+  ],
+  "ev_antes": {
+   "Dios": 35,
+   "Drakm": 3,
+   "Garxzii": 6,
+   "Julda": 15
+  },
+  "fecha": "06/12",
+  "nombre": "Dylan no quiere laburar",
+  "num": 779,
+  "participantes": 11,
+  "sello": {
+   "Julda": "d5a951c3f000:fc80e10c1b4e"
+  },
+  "sv": "CHZ",
+  "t": "2026-12-10T23:00:35Z",
+  "tabla": [
+   [
+    "Julda",
+    "Campeón",
+    7500
+   ],
+   [
+    "Dios",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Dynx🇨🇴 reemplazo de garzi",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Charzy🇨🇴",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Marcus🇪🇨",
+    "Cuartos",
+    3000
+   ],
+   [
+    "Dynx🇨🇴",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Garxzii",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Drakm",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dynx🇨🇴R",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

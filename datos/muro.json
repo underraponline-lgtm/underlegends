@@ -222,6 +222,14 @@
 "temporada"
 ]
 },
+"dios": {
+"rg": "B",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "tam": {
 "rg": "B",
 "c": []
@@ -238,14 +246,6 @@
 "nc": {
 "rg": "D",
 "c": []
-},
-"dios": {
-"rg": "B",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
 },
 "molusco": {
 "rg": "B",
@@ -624,6 +624,15 @@
 "temporada"
 ]
 },
+"julda": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "deuxs": {
 "rg": "C",
 "c": []
@@ -689,15 +698,6 @@
 ]
 },
 "sosaatr": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"julda": {
 "rg": "D",
 "c": [
 "competitivo",
@@ -1120,6 +1120,13 @@
 "rg": "E",
 "c": []
 },
+"bau": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
 "cj": {
 "rg": "",
 "c": []
@@ -1254,13 +1261,6 @@
 "rg": "",
 "c": [
 "pais",
-"servidor",
-"temporada"
-]
-},
-"bau": {
-"rg": "",
-"c": [
 "servidor",
 "temporada"
 ]
@@ -9059,7 +9059,7 @@
 "sintext": 0,
 "rodrilp": 3,
 "flash": 3,
-"julda": 0,
+"julda": 1,
 "lalox": 0,
 "beneroo": 0,
 "yeyox": 3,

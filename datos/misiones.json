@@ -21225,6 +21225,13 @@
      0,
      0
     ],
+    "Charzy🇨🇴": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
     "Chente": [
      1,
      1,
@@ -21318,7 +21325,7 @@
     ],
     "Dios": [
      2,
-     7,
+     8,
      0,
      0,
      0
@@ -21332,7 +21339,7 @@
     ],
     "Drakm": [
      0,
-     1,
+     2,
      0,
      0,
      0
@@ -21350,6 +21357,27 @@
      0,
      0,
      1
+    ],
+    "Dynx🇨🇴": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Dynx🇨🇴 reemplazo de garzi": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Dynx🇨🇴R": [
+     0,
+     1,
+     0,
+     0,
+     0
     ],
     "EIDP": [
      1,
@@ -21416,6 +21444,13 @@
     ],
     "Gamma": [
      1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Garxzii": [
+     0,
      1,
      0,
      0,
@@ -21493,7 +21528,7 @@
     ],
     "Julda": [
      2,
-     2,
+     3,
      0,
      0,
      0
@@ -21693,6 +21728,13 @@
      0,
      0,
      1
+    ],
+    "Marcus🇪🇨": [
+     0,
+     1,
+     0,
+     0,
+     0
     ],
     "Mathhias": [
      0,
@@ -22315,11 +22357,11 @@
     ],
     [
      "chico",
-     "Compite en un evento de Dimensión del Freestyle",
+     "Compite en un evento de Chezztyle",
      "media",
      1,
      600,
-     "DDF"
+     "CHZ"
     ],
     [
      "podios2",
@@ -22330,11 +22372,11 @@
     ],
     [
      "caza",
-     "Gánale un duelo a MCO",
+     "Gánale un duelo a Dios",
      "caza",
      1,
      800,
-     "MCO"
+     "Dios"
     ],
     [
      "dorado",
@@ -22507,7 +22549,7 @@
      ],
      "s": [
       "FFA",
-      "DDF"
+      "CHZ"
      ]
     },
     "Drexx": {
@@ -22528,16 +22570,6 @@
      "s": [
       "FRZ",
       "CH"
-     ]
-    },
-    "EIDP": {
-     "d": [
-      0,
-      1
-     ],
-     "s": [
-      "FFA",
-      "ACAD"
      ]
     },
     "EmiZor": {
@@ -22588,8 +22620,8 @@
     },
     "Julda": {
      "d": [
-      0,
-      1
+      1,
+      6
      ],
      "s": [
       "FFA",
@@ -22926,16 +22958,6 @@
       "CH"
      ]
     },
-    "Player": {
-     "d": [
-      0,
-      5
-     ],
-     "s": [
-      "FFA",
-      "ACAD"
-     ]
-    },
     "Provenza": {
      "d": [
       0,
@@ -23251,7 +23273,7 @@
      0
     ],
     "Andy": [
-     "Julda",
+     "Neo",
      "escena",
      null,
      0
@@ -23297,14 +23319,9 @@
      0
     ],
     "Astral": [
-     "Drexx",
-     "revancha",
-     [
-      461,
-      "FVS",
-      "26/09",
-      "cuartos"
-     ],
+     "Luz",
+     "escena",
+     null,
      0
     ],
     "BLACKLIST": [
@@ -23387,7 +23404,7 @@
      0
     ],
     "CJ": [
-     "Julda",
+     "Lilñaño",
      "escena",
      null,
      0
@@ -23429,6 +23446,12 @@
     ],
     "Carlos": [
      "Luz",
+     "escena",
+     null,
+     0
+    ],
+    "Charzy🇨🇴": [
+     "Drakm",
      "escena",
      null,
      0
@@ -23691,6 +23714,24 @@
      ],
      0
     ],
+    "Dynx🇨🇴": [
+     "Drakm",
+     "escena",
+     null,
+     0
+    ],
+    "Dynx🇨🇴 reemplazo de garzi": [
+     "Drakm",
+     "escena",
+     null,
+     0
+    ],
+    "Dynx🇨🇴R": [
+     "Drakm",
+     "escena",
+     null,
+     0
+    ],
     "Dyzz": [
      "Julda",
      "revancha",
@@ -23861,6 +23902,17 @@
      null,
      0
     ],
+    "Garxzii": [
+     "Vandu",
+     "revancha",
+     [
+      595,
+      "FFA",
+      "09/11",
+      "octavos"
+     ],
+     0
+    ],
     "Gcnehitor": [
      "MD",
      "escena",
@@ -24009,13 +24061,13 @@
      0
     ],
     "Juanpa": [
-     "Julda",
+     "Lilñaño",
      "escena",
      null,
      0
     ],
     "Julda": [
-     "BLITZ",
+     "Kourier",
      "escena",
      null,
      0
@@ -24073,7 +24125,7 @@
      0
     ],
     "Kourier": [
-     "Player",
+     "Julda",
      "escena",
      null,
      0
@@ -24280,7 +24332,7 @@
      0
     ],
     "MaYeuTyK": [
-     "Dominick",
+     "Dios",
      "escena",
      null,
      0
@@ -24317,6 +24369,12 @@
       "05/12",
       "cuartos"
      ],
+     0
+    ],
+    "Marcus🇪🇨": [
+     "Drakm",
+     "escena",
+     null,
      0
     ],
     "Marto AR": [
@@ -24550,7 +24608,7 @@
      0
     ],
     "Number": [
-     "Julda",
+     "Neo",
      "escena",
      null,
      0
@@ -24686,7 +24744,7 @@
      0
     ],
     "Player": [
-     "Kourier",
+     "Julda",
      "escena",
      null,
      0
@@ -24799,7 +24857,7 @@
      0
     ],
     "Rodas": [
-     "EIDP",
+     "Julda",
      "escena",
      null,
      0
@@ -24834,7 +24892,7 @@
      0
     ],
     "SOUTHSIDEFLAVA🇦🇪": [
-     "Julda",
+     "Drakm",
      "escena",
      null,
      0
@@ -25116,7 +25174,7 @@
      0
     ],
     "Volk": [
-     "Julda",
+     "Lilñaño",
      "escena",
      null,
      0
@@ -25473,7 +25531,7 @@
      0,
      0,
      2,
-     1,
+     0,
      0
     ],
     "Alessan": [
@@ -25697,7 +25755,7 @@
      0,
      0,
      0,
-     0,
+     1,
      0
     ],
     "Refran": [
@@ -25821,10 +25879,11 @@
     ]
    },
    "pts": {
-    "Agus": 2400,
+    "Agus": 1600,
     "Assuan": 300,
     "Blaxx": 300,
     "Oasis": 900,
+    "Prosu y colesito y bloody": 800,
     "Refran": 300,
     "giansito": 1000
    }
@@ -25851,7 +25910,7 @@
   "Abyssus": 8000,
   "Adriagner": 6600,
   "Agente sombra": 600,
-  "Agus": 12000,
+  "Agus": 11200,
   "Akuseru": 1500,
   "Akutagawa🇹🇼": 300,
   "Aldre": 3900,
@@ -26150,6 +26209,7 @@
   "Presagio": 5100,
   "Prodigy": 300,
   "Prosu": 4100,
+  "Prosu y colesito y bloody": 800,
   "Provenza": 7500,
   "Pulido": 300,
   "Puppy": 1000,

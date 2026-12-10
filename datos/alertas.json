@@ -1,8 +1,4 @@
 {
- "acceso:CHZ": {
-  "t": "2026-12-01T17:25:27.007818+00:00",
-  "texto": "sin acceso a CHZ"
- },
  "acceso_visto": [
   "ACAD",
   "CEU",
@@ -79,6 +75,10 @@
  "ciclo:cola": {
   "t": "2026-12-10T07:47:36.332903+00:00",
   "texto": "4 corridas del ciclo se cancelaron esperando su turno de dibujar (10/12 2:47 AM ET): la anterior tardó de más. Lo que no dibujaron lo dibuja la próxima.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/48486823831"
+ },
+ "ciclo:escuchar": {
+  "t": "2026-12-10T23:12:58.490223+00:00",
+  "texto": "El ciclo, en «escuchar», se cortó antes de terminar (10/12 6:12 PM ET): llegó a su tiempo máximo o alguien la canceló. Lo que alcanzó a sellar queda; el resto sigue en la próxima corrida.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/48666796194"
  },
  "grabaciones:FRZ": {
   "t": "2026-11-26T17:28:05.519425+00:00",

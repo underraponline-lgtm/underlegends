@@ -1,6 +1,6 @@
 {
  "_leeme": "Las ligas de los servidores: cada batalla y su resultado, y la tabla que sale de eso. Lo arma bot/ligas.py en cada corrida; las reglas viven ahí. Sin los mensajes: el repo es público. `batallas`: [id del mensaje, instante, jornada, a, b, ganador (vacío: pendiente), directa|replica, extras]. Las batallas con resultado cuentan como duelos (Ranking Duelos y Win%; el Score no). `flyer`: el último afiche de su canal de anuncios, re-alojado en R2 (`url`); `prox`: la próxima fecha que anunció (`d` el día, `t` el instante si lo dijo). Desde el 17/10/2026: `ptb` {id de la batalla: [PTB de a, de b]}, `flyers` (la galería, en R2), `staff` [[discord_id, nombre, mensajes en anuncios, en veredictos, último]] y `nov` (lo nuevo de las últimas horas, para «Seguir la liga»). Desde el 11/11/2026: `temps` [{t, c, n, msg, p, ult, desde}] (cada campeón que anunció su servidor: cierra esa temporada), `tn` (el número de la temporada que juega, si lo dice), `cerrada` {t} (sus canales ya no están) y, arriba, `nuevas` (las ligas que el bot encontró solo: `fam` vacío hasta que un lector entienda sus veredictos). Desde el 20/11/2026, `alarmas` {liga: {que, desde, n, c}}: la liga que no cierra sus batallas (`cero`) o cierra mucho menos que las de su lector (`bajo`), ya avisada a Logs.",
- "t": "2026-12-10T22:31:44Z",
+ "t": "2026-12-10T23:09:43Z",
  "ligas": {
   "fmh-albiceleste": {
    "n": "FMH Albiceleste",
@@ -12526,6 +12526,307 @@
      "2026-12-06T01:27:09Z"
     ]
    ]
+  },
+  "ufluc-ufl-premier": {
+   "n": "UFL Premier",
+   "sv": "UFLUC",
+   "jornada": null,
+   "batallas": [
+    [
+     "1580654762154524673",
+     "2026-12-10T18:37:42Z",
+     null,
+     "MONET",
+     "XERVOE",
+     "XERVOE",
+     "directa",
+     ""
+    ]
+   ],
+   "tabla": [
+    [
+     "XERVOE",
+     1,
+     1,
+     3
+    ],
+    [
+     "MONET",
+     1,
+     0,
+     0
+    ]
+   ],
+   "flyer": {
+    "id": "1580465284681048105",
+    "t": "2026-12-10T06:04:47Z",
+    "tit": "LINE UP COMPLETO DE UFL CARIMEX",
+    "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/ufluc-ufl-premier/1580465284681048105.webp",
+    "w": 896,
+    "h": 1119
+   },
+   "ptb": {},
+   "flyers": [
+    {
+     "id": "1580465284681048105",
+     "t": "2026-12-10T06:04:47Z",
+     "tit": "LINE UP COMPLETO DE UFL CARIMEX",
+     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/ufluc-ufl-premier/1580465284681048105.webp",
+     "w": 896,
+     "h": 1119
+    },
+    {
+     "id": "1579604685545799680",
+     "msg": "1579604685545799680",
+     "t": "2026-12-07T21:05:04Z",
+     "tit": "LINE UP UFL ANDES",
+     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/ufluc-ufl-premier/1579604685545799680.webp",
+     "w": 1122,
+     "h": 1402
+    },
+    {
+     "id": "1579216143179325571",
+     "msg": "1579216143179325571",
+     "t": "2026-12-06T19:21:08Z",
+     "tit": "ISMEL 🇻🇪",
+     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/ufluc-ufl-premier/1579216143179325571.webp",
+     "w": 1200,
+     "h": 1500
+    },
+    {
+     "id": "1579215661983473785",
+     "msg": "1579215661983473785",
+     "t": "2026-12-06T19:19:14Z",
+     "tit": "MAJIZTRAL 🇨🇴",
+     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/ufluc-ufl-premier/1579215661983473785.webp",
+     "w": 1200,
+     "h": 1500
+    },
+    {
+     "id": "1579214325158121472",
+     "msg": "1579214325158121472",
+     "t": "2026-12-06T19:13:55Z",
+     "tit": "Player 🇻🇪",
+     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/ufluc-ufl-premier/1579214325158121472.webp",
+     "w": 1200,
+     "h": 1500
+    }
+   ],
+   "staff": [
+    [
+     "1413322255047594015",
+     "wisemindcuervo",
+     31,
+     32,
+     "2026-12-10T18:37:42Z"
+    ],
+    [
+     "1520281483309224017",
+     "MC Glock",
+     21,
+     41,
+     "2026-12-10T18:38:05Z"
+    ],
+    [
+     "1555731451180482560",
+     "Matito",
+     0,
+     7,
+     "2026-10-10T23:04:43Z"
+    ],
+    [
+     "1177916322122833933",
+     "Mathias",
+     4,
+     0,
+     "2026-12-06T19:21:08Z"
+    ],
+    [
+     "1546111597343146044",
+     "Calíz",
+     0,
+     2,
+     "2026-10-10T03:43:31Z"
+    ],
+    [
+     "913850096062439456",
+     "! ⊹ ࣪ ˖ 𝓔𝓶𝓲 𝓜𝓮𝓬𝓱𝓲𝓽𝓪𝓼",
+     0,
+     1,
+     "2026-10-10T04:21:13Z"
+    ]
+   ]
+  },
+  "lkr-champions-league": {
+   "n": "Champions League",
+   "sv": "LKR",
+   "jornada": null,
+   "batallas": [
+    [
+     "1579618082186461285",
+     "2026-12-07T21:58:18Z",
+     null,
+     "NUMBER",
+     "NOBU",
+     "NOBU",
+     "directa",
+     ""
+    ],
+    [
+     "1580661786078613588",
+     "2026-12-10T19:05:37Z",
+     null,
+     "NOBU",
+     "LEONAR T",
+     "LEONAR T",
+     "directa",
+     ""
+    ],
+    [
+     "1580669125540454483",
+     "2026-12-10T19:34:46Z",
+     null,
+     "MARTÍNEZ",
+     "KEIDER",
+     "MARTÍNEZ",
+     "directa",
+     ""
+    ],
+    [
+     "1580669583155527791",
+     "2026-12-10T19:36:36Z",
+     null,
+     "DARNBLESS",
+     "MOSQUI",
+     "MOSQUI",
+     "directa",
+     ""
+    ],
+    [
+     "1580679162706923571",
+     "2026-12-10T20:14:39Z",
+     null,
+     "KEIDER",
+     "ADRIAGNER",
+     "ADRIAGNER",
+     "directa",
+     ""
+    ]
+   ],
+   "tabla": [
+    [
+     "ADRIAGNER",
+     1,
+     1,
+     3
+    ],
+    [
+     "LEONAR T",
+     1,
+     1,
+     3
+    ],
+    [
+     "MARTÍNEZ",
+     1,
+     1,
+     3
+    ],
+    [
+     "MOSQUI",
+     1,
+     1,
+     3
+    ],
+    [
+     "NOBU",
+     2,
+     1,
+     3
+    ],
+    [
+     "DARNBLESS",
+     1,
+     0,
+     0
+    ],
+    [
+     "NUMBER",
+     1,
+     0,
+     0
+    ],
+    [
+     "KEIDER",
+     2,
+     0,
+     0
+    ]
+   ],
+   "flyer": {
+    "id": "1579246761820684319",
+    "t": "2026-12-06T21:22:49Z",
+    "tit": "DECIMO CONFIRMADO DESDE MONGOLIA 🇲🇳",
+    "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/lkr-champions-league/1579246761820684319.webp",
+    "w": 1179,
+    "h": 1449
+   },
+   "ptb": {},
+   "flyers": [
+    {
+     "id": "1579246761820684319",
+     "t": "2026-12-06T21:22:49Z",
+     "tit": "DECIMO CONFIRMADO DESDE MONGOLIA 🇲🇳",
+     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/lkr-champions-league/1579246761820684319.webp",
+     "w": 1179,
+     "h": 1449
+    },
+    {
+     "id": "1579235238067044354",
+     "msg": "1579235238067044354",
+     "t": "2026-12-06T20:37:01Z",
+     "tit": "NOVENO CONFIRMADO DESDE COLOMBIA 🇨🇴",
+     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/lkr-champions-league/1579235238067044354.webp",
+     "w": 1179,
+     "h": 1440
+    },
+    {
+     "id": "1579233935483732048",
+     "msg": "1579233935483732048",
+     "t": "2026-12-06T20:31:50Z",
+     "tit": "OCTAVO CONFIRMADO DESDE COLOMBIA 🇨🇴",
+     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/lkr-champions-league/1579233935483732048.webp",
+     "w": 1179,
+     "h": 1492
+    },
+    {
+     "id": "1579231879180193814",
+     "msg": "1579231879180193814",
+     "t": "2026-12-06T20:23:40Z",
+     "tit": "SÉPTIMO CONFIRMADO DESDE ARGENTINA 🇦🇷",
+     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/lkr-champions-league/1579231879180193814.webp",
+     "w": 1179,
+     "h": 1434
+    },
+    {
+     "id": "1579231131725860894",
+     "msg": "1579231131725860894",
+     "t": "2026-12-06T20:20:42Z",
+     "tit": "SEXTO CONFIRMADO DESDE URUGUAY 🇺🇾",
+     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/lkr-champions-league/1579231131725860894.webp",
+     "w": 1179,
+     "h": 1488
+    }
+   ],
+   "staff": [
+    [
+     "1548906948307451906",
+     "#99 |ALEXXXOL🇨🇴🔥🐉",
+     13,
+     25,
+     "2026-12-10T20:31:48Z"
+    ]
+   ]
   }
  },
  "alarmas": {
@@ -12597,7 +12898,7 @@
     "K": 41,
     "FF": 48
    },
-   "probado": "2026-12-10T16:32:13Z",
+   "probado": "2026-12-10T23:09:43Z",
    "quieta": true
   },
   "ffs-ffs-league-argentina": {
@@ -12620,7 +12921,7 @@
     "K": 81,
     "FF": 78
    },
-   "probado": "2026-12-10T16:32:13Z",
+   "probado": "2026-12-10T23:09:43Z",
    "quieta": true
   },
   "ffs-ffs-league-chile": {
@@ -12643,7 +12944,7 @@
     "K": 78,
     "FF": 64
    },
-   "probado": "2026-12-10T16:32:13Z",
+   "probado": "2026-12-10T23:09:43Z",
    "quieta": true
   },
   "ffs-ffs-league-caribe": {
@@ -12666,7 +12967,7 @@
     "K": 89,
     "FF": 87
    },
-   "probado": "2026-12-10T16:32:13Z",
+   "probado": "2026-12-10T23:09:43Z",
    "quieta": true
   },
   "ffs-ffs-league-sur-america": {
@@ -12689,7 +12990,7 @@
     "K": 44,
     "FF": 42
    },
-   "probado": "2026-12-10T16:32:13Z",
+   "probado": "2026-12-10T23:09:43Z",
    "quieta": true
   },
   "lkr-fms-coliseo": {
@@ -12735,7 +13036,7 @@
     "K": 0,
     "FF": 0
    },
-   "probado": "2026-12-10T16:32:13Z",
+   "probado": "2026-12-10T23:09:43Z",
    "quieta": false
   },
   "ufluc-ufl-premier": {
@@ -12747,7 +13048,7 @@
    "cc": "",
    "setup": true,
    "sv": "UFLUC",
-   "fam": "",
+   "fam": "K",
    "vre": "UFL\\s+PREMIER",
    "auto": true,
    "visto": "2026-11-23T22:11:50Z",
@@ -12756,11 +13057,11 @@
     "D1": 4,
     "D2": 2,
     "FD": 5,
-    "K": 19,
+    "K": 20,
     "FF": 0
    },
-   "probado": "2026-12-10T16:32:13Z",
-   "quieta": true
+   "probado": "2026-12-10T23:09:43Z",
+   "desde": "2026-12-10T23:09:43Z"
   },
   "ufluc-ufl-expansion": {
    "cat": "1540454934191804417",
@@ -12783,7 +13084,7 @@
     "K": 0,
     "FF": 0
    },
-   "probado": "2026-12-10T16:32:13Z",
+   "probado": "2026-12-10T23:09:43Z",
    "quieta": false
   },
   "lkr-champions-league": {
@@ -12794,7 +13095,7 @@
    "tabla": "1577467131153612902",
    "cc": "ES",
    "sv": "LKR",
-   "fam": "",
+   "fam": "K",
    "vre": "CHAMPIONS\\s+LEAGUE",
    "auto": true,
    "visto": "2026-12-02T00:02:04Z",
@@ -12803,11 +13104,11 @@
     "D1": 0,
     "D2": 0,
     "FD": 0,
-    "K": 1,
+    "K": 5,
     "FF": 0
    },
-   "probado": "2026-12-10T16:32:13Z",
-   "quieta": false
+   "probado": "2026-12-10T23:09:43Z",
+   "desde": "2026-12-10T23:09:43Z"
   },
   "lkr-fms-argentina": {
    "cat": "1577478641112059955",
@@ -12852,7 +13153,7 @@
     "K": 0,
     "FF": 0
    },
-   "probado": "2026-12-10T16:32:13Z",
+   "probado": "2026-12-10T23:09:43Z",
    "quieta": false
   },
   "fvs-fvs-primera-division": {
@@ -12875,7 +13176,7 @@
     "K": 0,
     "FF": 0
    },
-   "probado": "2026-12-10T16:32:13Z",
+   "probado": "2026-12-10T23:09:43Z",
    "quieta": false
   },
   "ffa-a-super-league": {
@@ -12898,7 +13199,7 @@
     "K": 0,
     "FF": 0
    },
-   "probado": "2026-12-10T16:32:13Z",
+   "probado": "2026-12-10T23:09:43Z",
    "quieta": false
   },
   "fds-liga-fds-argentina-t1": {
@@ -12921,7 +13222,7 @@
     "K": 0,
     "FF": 0
    },
-   "probado": "2026-12-10T16:32:13Z",
+   "probado": "2026-12-10T23:09:43Z",
    "quieta": false
   }
  },
@@ -13046,6 +13347,28 @@
    "vis": "1577481240909713539",
    "beat": "",
    "voz": "1577481342071865404"
+  },
+  {
+   "id": "ufluc-ufl-premier",
+   "n": "UFL Premier",
+   "sv": "UFLUC",
+   "g": "1538596086644736041",
+   "fam": "K",
+   "ver": "1540456567155982336",
+   "vis": "1540456674639224892",
+   "beat": "",
+   "voz": "1540516425641230336"
+  },
+  {
+   "id": "lkr-champions-league",
+   "n": "Champions League",
+   "sv": "LKR",
+   "g": "1558611504046153750",
+   "fam": "K",
+   "ver": "1577467235738587197",
+   "vis": "1577467289626746930",
+   "beat": "",
+   "voz": "1559772931289124934"
   }
  ],
  "todas": [
@@ -13184,6 +13507,22 @@
    "ver": "1577480726662877194",
    "an": "1577479087281144029",
    "tabla": "1577480584912044103"
+  },
+  {
+   "n": "UFL Premier",
+   "sv": "UFLUC",
+   "g": "1538596086644736041",
+   "ver": "1540456567155982336",
+   "an": "1540456184828399626",
+   "tabla": "1540456888309784787"
+  },
+  {
+   "n": "Champions League",
+   "sv": "LKR",
+   "g": "1558611504046153750",
+   "ver": "1577467235738587197",
+   "an": "1577467080075382834",
+   "tabla": "1577467131153612902"
   }
  ],
  "faltan": {

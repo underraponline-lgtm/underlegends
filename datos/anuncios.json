@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-10T22:25:51+00:00",
+ "cuando": "2026-12-10T23:01:56+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9514,6 +9514,24 @@
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1579645407091490876"
   },
   {
+   "servidor": "CHZ",
+   "canal": "Anuncios-📢",
+   "tit": "SOMOS 100 MIEMBROS, PARA CELEBRARLO QUIERO HACER UNA COMPE ESPECIAL CON ROL INCLUIDO, DE Q",
+   "tx": "",
+   "cuando": "2026-12-06T21:13:28",
+   "msg_id": "1579244410007199838",
+   "link": "https://discord.com/channels/1408218254803075203/1408218255537209390/1579244410007199838"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "Anuncios-📢",
+   "tit": "📢 COMUNICADO OFICIAL | CHEZZTYLE",
+   "tx": "¡Estamos en búsqueda de nuevos integrantes para nuestro STAFF! Abrimos postulaciones para los siguientes cargos: ♟️ AJEDREZ: Organización y gestión de actividades de ajedrez. 🎙️ VC: Administración y moderación de los can",
+   "cuando": "2026-12-06T21:12:15",
+   "msg_id": "1579244103810556046",
+   "link": "https://discord.com/channels/1408218254803075203/1408218255537209390/1579244103810556046"
+  },
+  {
    "servidor": "FRZ",
    "canal": "➣「📩」anuncios",
    "tit": "🚨 🚨 ES HOY 🚨 🚨",
@@ -9557,6 +9575,15 @@
    "cuando": "2026-12-05T23:03:32",
    "msg_id": "1578909722067861735",
    "link": "https://discord.com/channels/765045834647339038/922299202904653844/1578909722067861735"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "Anuncios-📢",
+   "tit": "📢 COMUNICADO OFICIAL | CHEZZTYLE",
+   "tx": "¡Estamos en búsqueda de nuevos integrantes para nuestro STAFF! Abrimos postulaciones para los siguientes cargos: ♟️ AJEDREZ: Organización y gestión de actividades de ajedrez. 🎙️ VC: Administración y moderación de los can",
+   "cuando": "2026-12-05T19:41:00",
+   "msg_id": "1578858751455395921",
+   "link": "https://discord.com/channels/1408218254803075203/1408218255537209390/1578858751455395921"
   },
   {
    "servidor": "DDS",
@@ -9665,36 +9692,99 @@
    "cuando": "2026-11-27T20:22:43",
    "msg_id": "1575970147498328067",
    "link": "https://discord.com/channels/1443770831598649528/1443789190012604436/1575970147498328067"
-  },
-  {
-   "servidor": "WOF",
-   "canal": "📢〢・Anuncios",
-   "tit": "Hola! Les presentamos LaCrew|",
-   "tx": "[] Acá podrás rapear ya sea por diversión, entrenar el freestyle o inscribirte en torneos [] Contamos con roles de skills, títulos, nominaciones, extras [] Organizamos juegos, ya sea tipo freestyle; impostor, torres, adi",
-   "cuando": "2026-11-27T15:29:09",
-   "msg_id": "1575896271896715395",
-   "link": "https://discord.com/channels/1558593868587339868/1566961462872899694/1575896271896715395"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📢┇anuncios・",
-   "tit": "GG , you just advanced to level 4!",
-   "tx": "",
-   "cuando": "2026-11-26T21:43:30",
-   "msg_id": "1575628089545855090",
-   "link": "https://discord.com/channels/765045834647339038/922299202904653844/1575628089545855090"
-  },
-  {
-   "servidor": "DW",
-   "canal": "「🔔」ANUNCIOS",
-   "tit": "TABLA DE LA JORNADA 2",
-   "tx": "¡NO OLVIDEN SEGUIRNOS EN INSTAGRAM!",
-   "cuando": "2026-11-26T16:17:39",
-   "msg_id": "1575546088809693344",
-   "link": "https://discord.com/channels/1300152346189496330/1394902437990629437/1575546088809693344"
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "CINEXFILO 🇻🇪",
+   "quien": "cinexfilosanity",
+   "discord_id": "781971857519804417",
+   "msg_id": "1580717498595151933",
+   "cuando": "2026-12-10T22:46:59"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "CIRH 11 🇲🇽",
+   "quien": "cirh11rap",
+   "discord_id": "1576856591087706124",
+   "msg_id": "1580677932399988929",
+   "cuando": "2026-12-10T20:09:46"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "Sylver 🇪🇨",
+   "quien": "yexiu2993",
+   "discord_id": "428715676979429386",
+   "msg_id": "1580675217074823279",
+   "cuando": "2026-12-10T19:58:59"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "antropomorfo 🇨🇱 (me pidio que lo inscribieran)",
+   "quien": "curtirelmambonuncafueunaopcion",
+   "discord_id": "1487658663148785734",
+   "msg_id": "1580675108329234451",
+   "cuando": "2026-12-10T19:58:33"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "yo mc🇨🇱",
+   "quien": "curtirelmambonuncafueunaopcion",
+   "discord_id": "1487658663148785734",
+   "msg_id": "1580675041471762553",
+   "cuando": "2026-12-10T19:58:17"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "okam",
+   "quien": "okam77_25976",
+   "discord_id": "1512148565890306153",
+   "msg_id": "1580674303773384755",
+   "cuando": "2026-12-10T19:55:21"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "ola",
+   "quien": "okam77_25976",
+   "discord_id": "1512148565890306153",
+   "msg_id": "1580674294541979790",
+   "cuando": "2026-12-10T19:55:19"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "Dios 🇲🇽",
+   "quien": "dan666._",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1580673699940667513",
+   "cuando": "2026-12-10T19:52:57"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "Garxzii 🇲🇽🎸🇦🇿",
+   "quien": "sebs._.fs",
+   "discord_id": "1217564137383526470",
+   "msg_id": "1580673368720416879",
+   "cuando": "2026-12-10T19:51:38"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "Yunque la Ataraxia 🇻🇪",
+   "quien": "yunquemc_09434",
+   "discord_id": "1422286945593200713",
+   "msg_id": "1580672826996818063",
+   "cuando": "2026-12-10T19:49:29"
+  },
   {
    "servidor": "FVS",
    "canal": "「📜」Inscripciones",
@@ -17941,7 +18031,7 @@
   },
   {
    "servidor": "CHZ",
-   "canal": "inscripciones-rap-impo-📝",
+   "canal": "⍣📝┋inscripciones-rap-impo",
    "texto": "RED BULL CHILE 🇨🇱🐂",
    "quien": "juldaaaa",
    "discord_id": "1194813613786026136",
@@ -24817,7 +24907,7 @@
   },
   {
    "servidor": "CHZ",
-   "canal": "inscripciones-rap-impo-📝",
+   "canal": "⍣📝┋inscripciones-rap-impo",
    "texto": "RED BULL ARGENTINA 🇦🇷",
    "quien": "juldaaaa",
    "discord_id": "1194813613786026136",
@@ -29146,7 +29236,7 @@
   },
   {
    "servidor": "CHZ",
-   "canal": "inscripciones-rap-impo-📝",
+   "canal": "⍣📝┋inscripciones-rap-impo",
    "texto": "RED BULL COLOMBIA 🇨🇴",
    "quien": "juldaaaa",
    "discord_id": "1194813613786026136",
@@ -45604,96 +45694,6 @@
    "discord_id": "1564832348766343232",
    "msg_id": "1567010940510146701",
    "cuando": "2026-11-03T03:02:01"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "texto": "berrun 🇨🇱",
-   "quien": "berrun",
-   "discord_id": "473006535690158131",
-   "msg_id": "1567010578428338290",
-   "cuando": "2026-11-03T03:00:35"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "texto": "DarnBless 🇨🇴",
-   "quien": "juanclaudio0959",
-   "discord_id": "1508771760709963930",
-   "msg_id": "1567009991993466883",
-   "cuando": "2026-11-03T02:58:15"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "texto": "vandu 🇨🇦",
-   "quien": "dfelipetor",
-   "discord_id": "613552853302378527",
-   "msg_id": "1567009961462993068",
-   "cuando": "2026-11-03T02:58:08"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Six 🇦🇷 + pichulamc 🇦🇷",
-   "quien": "dariel.ivo",
-   "discord_id": "578697503130779649",
-   "msg_id": "1567009836149903462",
-   "cuando": "2026-11-03T02:57:38"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "texto": "Lrs🇦🇷",
-   "quien": "lrs0378",
-   "discord_id": "1385452830684614697",
-   "msg_id": "1567009812921716939",
-   "cuando": "2026-11-03T02:57:33"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "texto": "mats🇺🇾",
-   "quien": "matttt.15",
-   "discord_id": "597240876573392946",
-   "msg_id": "1567009704994152519",
-   "cuando": "2026-11-03T02:57:07"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "texto": "Xamako 🇨🇱",
-   "quien": "xamako_free_",
-   "discord_id": "713584406530621581",
-   "msg_id": "1567009686291480617",
-   "cuando": "2026-11-03T02:57:02"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "texto": "Lvel 🇻🇪",
-   "quien": "soycoma__42587",
-   "discord_id": "1241407042195816459",
-   "msg_id": "1567009618050162751",
-   "cuando": "2026-11-03T02:56:46"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "texto": "erian",
-   "quien": "deslanofthemind",
-   "discord_id": "1055474244089286706",
-   "msg_id": "1567009589105397911",
-   "cuando": "2026-11-03T02:56:39"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "texto": "XMILE🇺🇸",
-   "quien": "xmile4320",
-   "discord_id": "442904380056797195",
-   "msg_id": "1567009579508703363",
-   "cuando": "2026-11-03T02:56:37"
   }
  ]
 }

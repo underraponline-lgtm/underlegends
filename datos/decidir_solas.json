@@ -81510,6 +81510,56 @@
     "Prosu y colesito y bloody"
    ],
    "escribio": {}
+  },
+  {
+   "id": "5104e687d1",
+   "tipo": "Nombre desconocido",
+   "sec": "Dylan no quiere laburar · CHZ · 06/12 · #779",
+   "que": "¿Quién es «Dynx🇨🇴»?",
+   "r": "Es alguien nuevo: alta con su cuenta 1453762615355379898",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con su Discord (1453762615355379898)",
+   "t": 1796944384891,
+   "filas": [
+    2124
+   ],
+   "variantes": [
+    "Dynx🇨🇴"
+   ],
+   "escribio": {
+    "alta": [
+     "Dynx",
+     "1453762615355379898"
+    ]
+   },
+   "pendiente": true
+  },
+  {
+   "id": "dce4c9e5b8",
+   "tipo": "Nombre desconocido",
+   "sec": "Dylan no quiere laburar · CHZ · 06/12 · #779",
+   "que": "¿Quién es «Marcus🇪🇨»?",
+   "r": "Es alguien nuevo: alta con su cuenta 1567397101841813564",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con su Discord (1567397101841813564)",
+   "t": 1796944384891,
+   "filas": [
+    2127
+   ],
+   "variantes": [
+    "Marcus🇪🇨"
+   ],
+   "escribio": {
+    "alta": [
+     "Marcus",
+     "1567397101841813564"
+    ]
+   },
+   "pendiente": true
   }
  ],
  "deshechas": [

@@ -1409,7 +1409,7 @@
    "clasico": 5,
    "dg": 39,
    "fg": 8,
-   "fp": 4,
+   "fp": 5,
    "riv": 45,
    "venc": 30
   },
@@ -7145,7 +7145,7 @@
   "T": 23,
   "V": 22,
   "wr": "46.2%",
-  "rch_act": 0,
+  "rch_act": 1,
   "rch_max": 2,
   "duel_v": 6,
   "duel_t": 13,
@@ -7171,6 +7171,7 @@
    "bestia": 1,
    "clasico": 2,
    "dg": 6,
+   "fg": 1,
    "riv": 12,
    "venc": 6
   },
@@ -8072,7 +8073,7 @@
   "arc_pais": 69,
   "pos_sv": "",
   "arc_sv": 0,
-  "pos_crew": "1/5",
+  "pos_crew": "1/6",
   "tg_c": {
    "bestia": 2,
    "clasico": 4,
@@ -19883,7 +19884,7 @@
   "arc_pais": 38,
   "pos_sv": "114/182",
   "arc_sv": 38,
-  "pos_crew": "2/5",
+  "pos_crew": "2/6",
   "tg_c": {
    "bestia": 1,
    "clasico": 2,
@@ -21777,7 +21778,7 @@
   "arc_pais": 31,
   "pos_sv": "",
   "arc_sv": 0,
-  "pos_crew": "3/5",
+  "pos_crew": "3/6",
   "tg_c": {
    "bestia": 1,
    "clasico": 3,
@@ -23835,7 +23836,7 @@
   },
   "nac": {
    "evn": 0,
-   "evi": 2,
+   "evi": 3,
    "com": 0
   }
  },
@@ -24303,7 +24304,7 @@
   "arc_pais": 29,
   "pos_sv": "139/182",
   "arc_sv": 24,
-  "pos_crew": "4/5",
+  "pos_crew": "4/6",
   "tg_c": {
    "clasico": 1,
    "riv": 2
@@ -25007,7 +25008,7 @@
   "raw": "Bishop",
   "cc": "ar",
   "sv": "SGR",
-  "crew": "",
+  "crew": "METRICOS",
   "discord_id": "1194757521185980436",
   "verificado": true,
   "ev": 2,
@@ -25040,6 +25041,7 @@
   "arc_pais": 13,
   "pos_sv": "3/3",
   "arc_sv": 0,
+  "pos_crew": "5/6",
   "tg_c": {
    "bestia": 1,
    "clasico": 1,
@@ -42434,7 +42436,7 @@
   "arc_pais": 20,
   "pos_sv": "180/182",
   "arc_sv": 2,
-  "pos_crew": "5/5",
+  "pos_crew": "6/6",
   "nac": {
    "evn": 0,
    "evi": 1,
