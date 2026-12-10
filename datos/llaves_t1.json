@@ -79986,5 +79986,131 @@
    "min": 76,
    "v": 1
   }
+ },
+ "778": {
+  "dia": "2026-11-12",
+  "escala": "8-15",
+  "fecha": "12/11",
+  "links": [
+   "https://discord.com/channels/1558611504046153750/1558611505040064607/1570644564551671840"
+  ],
+  "n": 778,
+  "nombre": "COMPETENCIA 1 VS 1",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Miniboy",
+       "Chop"
+      ],
+      "Miniboy",
+      ""
+     ],
+     [
+      [
+       "LAST",
+       "Mathhias"
+      ],
+      "LAST",
+      ""
+     ],
+     [
+      [
+       "TøKīØ🦠🧠",
+       "Lvel 🇻🇪"
+      ],
+      "TøKīØ🦠🧠",
+      ""
+     ],
+     [
+      [
+       "SHADOW🇨🇴",
+       "Vilca🇵🇪"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Calíz",
+       "Miniboy"
+      ],
+      "Calíz",
+      "Walk-in 1: Calíz 🇲🇽"
+     ],
+     [
+      [
+       "TøKīØ🦠🧠",
+       "LAST"
+      ],
+      "TøKīØ🦠🧠",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Calíz",
+       "TøKīØ🦠🧠"
+      ],
+      "",
+      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "LKR",
+  "tabla": [
+   [
+    "TøKīØ🦠🧠",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "LAST",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Miniboy",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Calíz",
+    "Subcampeón",
+    3125
+   ],
+   [
+    "Chop",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Lvel 🇻🇪",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mathhias",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 38,
+   "v": 1
+  }
  }
 }

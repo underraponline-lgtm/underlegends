@@ -8962,7 +8962,7 @@
     "Calíz": [
      0,
      1,
-     1,
+     2,
      0,
      0
     ],
@@ -10376,7 +10376,7 @@
     "TøKīØ🦠🧠": [
      0,
      2,
-     1,
+     2,
      0,
      0
     ],
@@ -10737,6 +10737,7 @@
     "Adriagner": 1300,
     "B.DEMON🇪🇨": 300,
     "Bloody": 3000,
+    "Calíz": 1000,
     "Carlosss": 2900,
     "Colesito": 2200,
     "Desio": 300,
@@ -10773,6 +10774,7 @@
     "Richard": 1000,
     "SC": 600,
     "Soulb": 1000,
+    "TøKīØ🦠🧠": 1000,
     "Walker": 300,
     "Zignos": 600,
     "jazi": 600,
@@ -12253,11 +12255,11 @@
     ],
     [
      "caza",
-     "Gánale un duelo a Mito",
+     "Gánale un duelo a Miniboy",
      "caza",
      1,
      800,
-     "Mito"
+     "Miniboy"
     ],
     [
      "dorado",
@@ -12629,7 +12631,7 @@
     },
     "LAST": {
      "d": [
-      1,
+      3,
       6
      ],
      "s": [
@@ -12665,7 +12667,7 @@
     },
     "Lvel": {
      "d": [
-      0,
+      3,
       6
      ],
      "s": [
@@ -13412,7 +13414,7 @@
      0
     ],
     "BTRX": [
-     "Calíz",
+     "Drexx",
      "escena",
      null,
      0
@@ -13561,7 +13563,7 @@
      0
     ],
     "Chop": [
-     "Drexx",
+     "Calíz",
      "escena",
      null,
      0
@@ -13579,7 +13581,7 @@
      0
     ],
     "Cinexfilo": [
-     "Mathhias",
+     "Shadow",
      "escena",
      null,
      0
@@ -13749,7 +13751,7 @@
      0
     ],
     "Drexx": [
-     "Tam",
+     "BTRX",
      "escena",
      null,
      0
@@ -14382,7 +14384,7 @@
      0
     ],
     "LAST": [
-     "Shadow",
+     "Lvel",
      "escena",
      null,
      0
@@ -14570,7 +14572,7 @@
      0
     ],
     "Lvel": [
-     "Dios",
+     "LAST",
      "escena",
      null,
      0
@@ -14683,7 +14685,7 @@
      0
     ],
     "Marcos": [
-     "Geoka",
+     "Calíz",
      "escena",
      null,
      0
@@ -14907,7 +14909,7 @@
      0
     ],
     "Number VE": [
-     "Lvel",
+     "Mathhias",
      "escena",
      null,
      0
@@ -15254,7 +15256,7 @@
      0
     ],
     "Shadow": [
-     "LAST",
+     "Mathhias",
      "escena",
      null,
      0
@@ -15463,7 +15465,7 @@
      0
     ],
     "TøKīØ🦠🧠": [
-     "Paria",
+     "Dyzz",
      "escena",
      null,
      0
@@ -15887,7 +15889,7 @@
      0
     ],
     "mats": [
-     "LAST",
+     "Walker",
      "escena",
      null,
      0
@@ -16364,7 +16366,7 @@
      1,
      3,
      4,
-     1,
+     0,
      0
     ],
     "Eber": [
@@ -16532,7 +16534,7 @@
      1,
      3,
      4,
-     1,
+     0,
      0
     ],
     "Julix": [
@@ -16714,7 +16716,7 @@
      1,
      0,
      2,
-     1,
+     0,
      0
     ],
     "MD": [
@@ -16847,7 +16849,7 @@
      0,
      1,
      2,
-     1,
+     0,
      0
     ],
     "NC": [
@@ -17526,7 +17528,7 @@
     "Drexx": 300,
     "Dynoco": 300,
     "Dyzz": 300,
-    "EIDP": 1700,
+    "EIDP": 900,
     "Eber": 300,
     "EmiZor": 300,
     "Erian": 900,
@@ -17542,7 +17544,7 @@
     "Itohimo": 600,
     "Ivan": 300,
     "JOSHU": 300,
-    "Julda": 1700,
+    "Julda": 900,
     "Julix": 300,
     "Kaizz": 300,
     "Keider": 900,
@@ -17560,7 +17562,7 @@
     "Lobatn": 300,
     "Lord Viruzz": 300,
     "Luzzano": 300,
-    "MCO": 1100,
+    "MCO": 300,
     "MD": 300,
     "METRO": 300,
     "MaYeuTyK": 900,
@@ -17574,7 +17576,6 @@
     "Minis": 300,
     "Mito": 900,
     "Monet": 300,
-    "Mr.Kude": 800,
     "NC": 300,
     "NXUZ": 300,
     "Nickinicolebana 🇦🇷": 300,
@@ -18044,6 +18045,16 @@
       "CH"
      ]
     },
+    "LAST": {
+     "d": [
+      1,
+      6
+     ],
+     "s": [
+      "LKR",
+      "CEU"
+     ]
+    },
     "Lalox": {
      "d": [
       3,
@@ -18149,7 +18160,7 @@
      ],
      "s": [
       "FFA",
-      "DDS"
+      "LKR"
      ]
     },
     "Minis": {
@@ -18627,7 +18638,7 @@
      1
     ],
     "Adriagner": [
-     "Vilca",
+     "Calíz",
      "escena",
      null,
      0
@@ -18832,7 +18843,7 @@
      0
     ],
     "Calíz": [
-     "Guess",
+     "Adriagner",
      "escena",
      null,
      0
@@ -19269,7 +19280,7 @@
      0
     ],
     "Guess": [
-     "Calíz",
+     "LAST",
      "escena",
      null,
      0
@@ -19556,7 +19567,7 @@
      0
     ],
     "LAST": [
-     "Mathhias",
+     "Guess",
      "escena",
      null,
      0
@@ -20481,7 +20492,7 @@
      0
     ],
     "Teito": [
-     "Adriagner",
+     "Dynoco",
      "escena",
      null,
      0
@@ -20674,7 +20685,7 @@
      0
     ],
     "Xclusivo": [
-     "Adriagner",
+     "Dynoco",
      "escena",
      null,
      0
@@ -22709,16 +22720,6 @@
       "DDS"
      ]
     },
-    "Lord Viruzz": {
-     "d": [
-      4,
-      6
-     ],
-     "s": [
-      "ACAD",
-      "FFA"
-     ]
-    },
     "Luz": {
      "d": [],
      "s": [
@@ -23003,16 +23004,6 @@
       "FFA"
      ]
     },
-    "Shadow": {
-     "d": [
-      0,
-      5
-     ],
-     "s": [
-      "LKR",
-      "UFLUC"
-     ]
-    },
     "Sin Limites": {
      "d": [
       0,
@@ -23115,6 +23106,15 @@
      "d": [],
      "s": [
       "FFA"
+     ]
+    },
+    "Zignos": {
+     "d": [
+      4
+     ],
+     "s": [
+      "FFA",
+      "CH"
      ]
     },
     "compare": {
@@ -23432,7 +23432,7 @@
      0
     ],
     "Calíz": [
-     "Mathhias",
+     "Zignos",
      "escena",
      null,
      0
@@ -23455,7 +23455,7 @@
      0
     ],
     "Chop": [
-     "Marcos",
+     "OKAM",
      "escena",
      null,
      0
@@ -24118,7 +24118,7 @@
      0
     ],
     "LAST": [
-     "Shadow",
+     "Marcos",
      "escena",
      null,
      0
@@ -25080,7 +25080,7 @@
      0
     ],
     "TøKīØ🦠🧠": [
-     "Lord Viruzz",
+     "Drexx",
      "escena",
      null,
      0
@@ -25898,7 +25898,7 @@
   "CNC": 300,
   "CURTUA": 300,
   "Cajita": 300,
-  "Calíz": 5300,
+  "Calíz": 6300,
   "Carlosmo": 2200,
   "Carlosss": 9400,
   "Catarsis": 900,
@@ -25942,7 +25942,7 @@
   "Dynoco": 3700,
   "Dyzz": 3700,
   "EGI": 300,
-  "EIDP": 6100,
+  "EIDP": 5300,
   "EL MOTOR V8": 1000,
   "EL PIBE 🇦🇷": 600,
   "Eber": 300,
@@ -26020,7 +26020,7 @@
   "Joven shenlong": 300,
   "Juanpa": 600,
   "Juasmio": 1900,
-  "Julda": 2300,
+  "Julda": 1500,
   "Julix": 900,
   "Julix🇧🇴": 1000,
   "Jult": 600,
@@ -26077,7 +26077,7 @@
   "MATICERNA": 300,
   "MATUK 🇦🇷": 1300,
   "MCNadie": 2400,
-  "MCO": 15100,
+  "MCO": 14300,
   "MD": 600,
   "METRO": 300,
   "MHS": 300,
@@ -26114,7 +26114,7 @@
   "Monet": 2500,
   "Mosquitrap 🦟": 5000,
   "Motera": 4200,
-  "Mr.Kude": 1400,
+  "Mr.Kude": 600,
   "Musicdum": 600,
   "N1k": 300,
   "NC": 8300,
@@ -26229,7 +26229,7 @@
   "Trot": 2100,
   "Tuca": 5400,
   "Tusicario": 300,
-  "TøKīØ🦠🧠": 6400,
+  "TøKīØ🦠🧠": 7400,
   "URKO": 300,
   "Under": 900,
   "VR": 300,

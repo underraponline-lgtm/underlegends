@@ -2,15 +2,15 @@
  "_leeme": "El número semanal de cómo entran las llaves, para el Dashboard (Llaves y fondos). Lo escribe bot/salud_lector.py --tablero en cada vuelta del ciclo, sólo si cambió. Las categorías son las de la revisión de salud de las llaves del 01/12/2026 (§1): solo · reglas · org (el organizador con los botones) · persona · abierta (una pregunta en ✅ Decidir hoy), por lo más pesado que necesitó cada evento.",
  "ahora": {
   "decidir": {
-   "batalla": 30,
+   "batalla": 32,
    "evento": 59,
-   "nombre": 68
+   "nombre": 66
   },
   "duplicados": 0,
   "esperan": 43,
   "esperan_campeon": 29
  },
- "cuando": "2026-12-10T02:59:39Z",
+ "cuando": "2026-12-10T05:28:53Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -162,11 +162,11 @@
    }
   },
   {
-   "abierta": 9,
+   "abierta": 8,
    "decidir": {
     "batalla": 0,
     "evento": 4,
-    "nombre": 8
+    "nombre": 7
    },
    "desde": "2026-10-26",
    "en_curso": false,
@@ -181,7 +181,7 @@
    "hasta": "2026-11-02",
    "no_cuenta": 0,
    "org": 0,
-   "persona": 25,
+   "persona": 26,
    "recalculados": 6,
    "reglas": 4,
    "sin_campeon": 5,
@@ -296,11 +296,11 @@
      "solo": 0
     },
     "WOF": {
-     "abierta": 2,
+     "abierta": 1,
      "eventos": 3,
      "nopub": 0,
      "org": 0,
-     "persona": 0,
+     "persona": 1,
      "reglas": 1,
      "solo": 0
     }
@@ -428,14 +428,14 @@
    "abierta": 15,
    "decidir": {
     "batalla": 8,
-    "evento": 12,
+    "evento": 11,
     "nombre": 11
    },
    "desde": "2026-11-09",
    "en_curso": false,
-   "esperan": 8,
-   "esperan_campeon": 5,
-   "eventos": 47,
+   "esperan": 7,
+   "esperan_campeon": 4,
+   "eventos": 48,
    "finales": {
     "cont": 8,
     "nopub": 10,
@@ -444,10 +444,10 @@
    "hasta": "2026-11-16",
    "no_cuenta": 2,
    "org": 2,
-   "persona": 9,
+   "persona": 10,
    "recalculados": 4,
    "reglas": 4,
-   "sin_campeon": 5,
+   "sin_campeon": 6,
    "solo": 17,
    "sv": {
     "ACAD": {
@@ -524,10 +524,10 @@
     },
     "LKR": {
      "abierta": 4,
-     "eventos": 11,
+     "eventos": 12,
      "nopub": 7,
      "org": 1,
-     "persona": 2,
+     "persona": 3,
      "reglas": 1,
      "solo": 3
     },
@@ -917,14 +917,14 @@
   {
    "abierta": 1,
    "decidir": {
-    "batalla": 0,
-    "evento": 4,
+    "batalla": 2,
+    "evento": 5,
     "nombre": 1
    },
    "desde": "2026-12-07",
    "en_curso": true,
-   "esperan": 4,
-   "esperan_campeon": 2,
+   "esperan": 5,
+   "esperan_campeon": 3,
    "eventos": 7,
    "finales": {
     "cont": 1,

@@ -74403,5 +74403,125 @@
    ]
   ],
   "v": 2
+ },
+ "778": {
+  "antes": {
+   "Calíz": [
+    39,
+    43,
+    false
+   ],
+   "Chop": [
+    286,
+    46,
+    true
+   ],
+   "LAST": [
+    57,
+    66,
+    false
+   ],
+   "Mathhias": [
+    45,
+    50,
+    false
+   ],
+   "Miniboy": [
+    21,
+    21,
+    false
+   ],
+   "TøKīØ🦠🧠": [
+    43,
+    48,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Miniboy",
+    "Chop",
+    "Miniboy"
+   ],
+   [
+    "LAST",
+    "Mathhias",
+    "LAST"
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Lvel 🇻🇪",
+    "TøKīØ🦠🧠"
+   ],
+   [
+    "Calíz",
+    "Miniboy",
+    "Calíz"
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "LAST",
+    "TøKīØ🦠🧠"
+   ],
+   [
+    "Calíz",
+    "TøKīØ🦠🧠",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "Calíz": 46,
+   "Chop": 34,
+   "LAST": 33,
+   "Mathhias": 28,
+   "Miniboy": 82,
+   "TøKīØ🦠🧠": 22
+  },
+  "fecha": "12/11",
+  "nombre": "COMPETENCIA 1 VS 1",
+  "num": 778,
+  "participantes": 9,
+  "sello": {},
+  "sv": "LKR",
+  "t": "2026-12-10T05:25:14Z",
+  "tabla": [
+   [
+    "TøKīØ🦠🧠",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Miniboy",
+    "Semifinal",
+    3500
+   ],
+   [
+    "LAST",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Calíz",
+    "Subcampeón",
+    3125
+   ],
+   [
+    "Chop",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mathhias",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Lvel 🇻🇪",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }
