@@ -80026,11 +80026,11 @@
      ],
      [
       [
-       "SHADOW🇨🇴",
-       "Vilca🇵🇪"
+       "Shadow",
+       "Vilca"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: SHADOW🇨🇴; cobra: Vilca🇵🇪; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -80104,6 +80104,16 @@
    ],
    [
     "Mathhias",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Shadow",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vilca",
     "Cuartos",
     2000
    ]
