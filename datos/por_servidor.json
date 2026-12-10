@@ -4040,6 +4040,18 @@
     "pts": 68750,
     "racha": "0/1"
    },
+   "UFLUC": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   },
    "WOF": {
     "duelos": "",
     "ev": 9,
@@ -21623,20 +21635,6 @@
     "ovr": 43,
     "pod": 0,
     "pts": 9300,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
-  "﻿ DARBLEES 🇨🇴": {
-   "UFLUC": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 3000,
     "racha": "0/0",
     "tg": {
      "nuevo": true

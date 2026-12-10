@@ -391,6 +391,14 @@
 "temporada"
 ]
 },
+"tøkiø": {
+"rg": "B",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "drexx": {
 "rg": "C",
 "c": [
@@ -413,14 +421,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"tøkiø": {
-"rg": "B",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -1120,13 +1120,6 @@
 "rg": "E",
 "c": []
 },
-"bau": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "cj": {
 "rg": "",
 "c": []
@@ -1265,6 +1258,13 @@
 "temporada"
 ]
 },
+"bau": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
 "alexi": {
 "rg": "",
 "c": []
@@ -1279,6 +1279,13 @@
 "oriuz": {
 "rg": "",
 "c": []
+},
+"leiter": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
 },
 "benji": {
 "rg": "",
@@ -8713,7 +8720,7 @@
 "quien": [
 [
 "Leiter",
-""
+"leiter"
 ]
 ]
 }
@@ -8733,7 +8740,7 @@
 },
 {
 "n": "Leiter",
-"k": "",
+"k": "leiter",
 "pts": 7500,
 "ev": 1
 }
@@ -8761,7 +8768,7 @@
 "sorpresas": [
 {
 "n": "Leiter",
-"k": "",
+"k": "leiter",
 "que": "primer",
 "ev": "Matito Under",
 "desde": 181
@@ -8779,7 +8786,8 @@
 "SR": "prosu",
 "CEU": "motera",
 "DDS": "nxuz",
-"LKR": "mayeutyk"
+"LKR": "mayeutyk",
+"CH": "yeyox"
 },
 "tier": {
 "FFA": 1,
@@ -9075,7 +9083,8 @@
 "sanito": 0,
 "lambroggini": 1,
 "bau": 3,
-"99": 2
+"99": 2,
+"leiter": 1
 },
 "sem": {
 "id": "2026-12-07",

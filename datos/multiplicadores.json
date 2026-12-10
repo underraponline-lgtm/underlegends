@@ -2245,7 +2245,8 @@
      "FVS": 9,
      "SGR": 7,
      "SR": 4,
-     "FFA": 21
+     "FFA": 21,
+     "UFLUC": 8
     },
     "gana": "FDS"
    },
@@ -2265,7 +2266,7 @@
     "LKR": 0,
     "SGR": 7,
     "SR": 4,
-    "UFLUC": 0,
+    "UFLUC": 8,
     "URBF": 0,
     "WOF": 0
    }

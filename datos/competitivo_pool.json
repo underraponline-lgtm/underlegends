@@ -1419,7 +1419,7 @@
   },
   "nac": {
    "evn": 4,
-   "evi": 30,
+   "evi": 31,
    "com": 3,
    "top": [
     7,
@@ -1529,12 +1529,12 @@
   "tg_c": {
    "bestia": 3,
    "clasico": 8,
-   "dg": 93,
+   "dg": 95,
    "fg": 6,
    "fp": 17,
    "mata": 7,
-   "riv": 113,
-   "venc": 71,
+   "riv": 115,
+   "venc": 73,
    "vengo": 11
   },
   "tg_p": {
@@ -1544,7 +1544,7 @@
   },
   "nac": {
    "evn": 32,
-   "evi": 120,
+   "evi": 121,
    "com": 10,
    "top": [
     1,
@@ -2275,11 +2275,12 @@
   "tg_c": {
    "bestia": 2,
    "clasico": 2,
-   "dg": 18,
+   "dg": 20,
    "fg": 2,
    "fp": 3,
-   "riv": 30,
-   "venc": 16
+   "riv": 31,
+   "venc": 17,
+   "vengo": 1
   },
   "tg_p": {
    "paises": 11,
@@ -2287,10 +2288,10 @@
   },
   "nac": {
    "evn": 1,
-   "evi": 17,
+   "evi": 18,
    "com": 1,
    "top": [
-    4,
+    2,
     "ve"
    ]
   }
@@ -4257,21 +4258,21 @@
   "tg_c": {
    "bestia": 1,
    "clasico": 4,
-   "dg": 18,
+   "dg": 19,
    "fg": 1,
    "fp": 4,
    "mata": 1,
-   "riv": 30,
-   "venc": 14,
+   "riv": 33,
+   "venc": 15,
    "vengo": 1
   },
   "tg_p": {
    "paises": 12,
-   "paisesg": 8
+   "paisesg": 9
   },
   "nac": {
    "evn": 15,
-   "evi": 27,
+   "evi": 28,
    "com": 6,
    "top": [
     1,
@@ -9746,7 +9747,7 @@
    "dg": 11,
    "fg": 1,
    "mata": 1,
-   "riv": 23,
+   "riv": 24,
    "venc": 10
   },
   "tg_p": {
@@ -9756,7 +9757,7 @@
   },
   "nac": {
    "evn": 3,
-   "evi": 23,
+   "evi": 24,
    "com": 3,
    "top": [
     1,
@@ -10335,7 +10336,7 @@
    "clasico": 1,
    "dg": 4,
    "fp": 1,
-   "riv": 8,
+   "riv": 9,
    "venc": 4
   },
   "tg_p": {
@@ -10344,7 +10345,7 @@
   },
   "nac": {
    "evn": 3,
-   "evi": 9,
+   "evi": 10,
    "com": 0,
    "top": [
     2,
@@ -20655,12 +20656,25 @@
   "pos_sv": "6/14",
   "arc_sv": 64,
   "tg_c": {
-   "fg": 1
+   "bestia": 1,
+   "clasico": 1,
+   "dg": 3,
+   "fg": 1,
+   "riv": 3,
+   "venc": 3
+  },
+  "tg_p": {
+   "paises": 3,
+   "paisesg": 3
   },
   "nac": {
    "evn": 1,
-   "evi": 1,
-   "com": 0
+   "evi": 2,
+   "com": 0,
+   "top": [
+    1,
+    "us"
+   ]
   }
  },
  {
