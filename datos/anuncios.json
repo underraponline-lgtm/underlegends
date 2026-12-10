@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-10T07:55:56+00:00",
+ "cuando": "2026-12-10T16:09:35+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9449,6 +9449,15 @@
  "oficiales": [
   {
    "servidor": "LKR",
+   "canal": "fms-anuncios",
+   "tit": "CLASIFICACIÓN DE LA FMS INTER",
+   "tx": "FMS KRONOS 🥇clasifica 🥈clasifica 🥉 clasifica Fms caribe 🥇 califica 🥈 clasifica 🥉clasifica Compe Plaza 🥇clasifica 🥈clasifica 🥉clasifica Multiverse 🥇clasifica 🥈clasifica 🥉clasifica FMS ARGENTINA 🥇clasifica 🥈clasifica 🥉clas",
+   "cuando": "2026-12-10T15:44:16",
+   "msg_id": "1580611117791580173",
+   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1580611117791580173"
+  },
+  {
+   "servidor": "LKR",
    "canal": "🐉ANUNCIOS",
    "tit": "COMENZAMOS EL VIERNES",
    "tx": "🔥 si ⚔️ no",
@@ -9536,15 +9545,6 @@
    "cuando": "2026-12-06T03:51:42",
    "msg_id": "1578982243815137303",
    "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1578982243815137303"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "🐉ANUNCIOS",
-   "tit": "ECUADOR NO PODIA FALTAR💪🇪🇨",
-   "tx": "SERA EL ENCARGADO DE LA SELECCIÓN DE ECUADOR SI SE PUEDEEE🇪🇨💪",
-   "cuando": "2026-12-06T03:50:49",
-   "msg_id": "1578982019025731635",
-   "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1578982019025731635"
   },
   {
    "servidor": "CH",
