@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-10T06:26:12+00:00",
+ "cuando": "2026-12-10T06:55:57+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9448,6 +9448,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "LKR",
+   "canal": "🐉ANUNCIOS",
+   "tit": "COMENZAMOS EL VIERNES",
+   "tx": "🔥 si ⚔️ no",
+   "cuando": "2026-12-10T06:33:46",
+   "msg_id": "1580472580433780867",
+   "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1580472580433780867"
+  },
+  {
    "servidor": "FFA",
    "canal": "✦📢—anuncios",
    "tit": "🍺🔥 HEINEKEN FREE | FECHA 2 🔥🍺",
@@ -9536,15 +9545,6 @@
    "cuando": "2026-12-06T03:50:49",
    "msg_id": "1578982019025731635",
    "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1578982019025731635"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "🐉ANUNCIOS",
-   "tit": "LA PALOMA MECÁNICA SE HACE PRESENTE 🇵🇪💢",
-   "tx": "JEIXDER ES EL ENCARGADO DEL TEAM PERÚ 🇵🇪💢 VAMOS A LOS CAUSAS",
-   "cuando": "2026-12-06T03:47:04",
-   "msg_id": "1578981077299634288",
-   "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1578981077299634288"
   },
   {
    "servidor": "CH",
