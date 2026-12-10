@@ -1977,7 +1977,7 @@
    "n": 744,
    "sv": "FRZ",
    "vence": "2026-12-10T02:22:36+00:00",
-   "vencido": false
+   "vencido": true
   },
   "IAN": {
    "avisado": "2026-11-12",
@@ -3300,7 +3300,7 @@
    "n": 744,
    "sv": "FRZ",
    "vence": "2026-12-10T02:22:36+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Nadie se va inscribir": {
    "avisado": "2026-12-01",

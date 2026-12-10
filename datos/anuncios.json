@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-10T01:56:08+00:00",
+ "cuando": "2026-12-10T02:26:08+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4555,7 +4555,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "Adriagner cursos",
+     "n": "Rap consistente",
      "id": "1316490165836972104"
     }
    ],
@@ -4570,18 +4570,18 @@
    "premios": "SALON DE LA FAMA DE GDF",
    "staff": {
     "jurado": [
-     "Adriagner cursos"
+     "Rap consistente"
     ],
     "host": [
-     "Adriagner cursos"
+     "Rap consistente"
     ],
     "dj": [
-     "Adriagner cursos"
+     "Rap consistente"
     ]
    },
-   "autor": "Adriagner cursos",
+   "autor": "Rap consistente",
    "staff_cuentas": {
-    "Adriagner cursos": "1316490165836972104"
+    "Rap consistente": "1316490165836972104"
    },
    "categoria_id": "1469944166137073857"
   },
@@ -4596,7 +4596,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "Adriagner cursos",
+     "n": "Rap consistente",
      "id": "1316490165836972104"
     }
    ],
@@ -4611,18 +4611,18 @@
    "premios": "",
    "staff": {
     "jurado": [
-     "Adriagner cursos"
+     "Rap consistente"
     ],
     "host": [
-     "Adriagner cursos"
+     "Rap consistente"
     ],
     "dj": [
-     "Adriagner cursos"
+     "Rap consistente"
     ]
    },
-   "autor": "Adriagner cursos",
+   "autor": "Rap consistente",
    "staff_cuentas": {
-    "Adriagner cursos": "1316490165836972104"
+    "Rap consistente": "1316490165836972104"
    },
    "categoria_id": "1558257515525836950"
   },
@@ -4860,7 +4860,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "Adriagner cursos",
+     "n": "Rap consistente",
      "id": "1316490165836972104"
     }
    ],
@@ -4875,18 +4875,18 @@
    "premios": "AURA",
    "staff": {
     "jurado": [
-     "Adriagner cursos"
+     "Rap consistente"
     ],
     "host": [
-     "Adriagner cursos"
+     "Rap consistente"
     ],
     "dj": [
-     "Adriagner cursos"
+     "Rap consistente"
     ]
    },
-   "autor": "Adriagner cursos",
+   "autor": "Rap consistente",
    "staff_cuentas": {
-    "Adriagner cursos": "1316490165836972104"
+    "Rap consistente": "1316490165836972104"
    },
    "categoria_id": "1309234419525222477"
   },
@@ -9371,9 +9371,7 @@
    },
    "autor": "Peluche 🧸",
    "staff_cuentas": {},
-   "categoria_id": "1344142182197497886",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-09T02:22:38"
+   "categoria_id": "1344142182197497886"
   },
   {
    "nombre": "EXISTENCIALIST JOURNAL: THE WAR",
@@ -9409,9 +9407,7 @@
    },
    "autor": "Bau",
    "staff_cuentas": {},
-   "categoria_id": "1344142182197497886",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-09T02:22:38"
+   "categoria_id": "1344142182197497886"
   },
   {
    "nombre": "EXISTENCIALIST JOURNAL: THE MULTIVERSE",
@@ -9447,9 +9443,7 @@
    },
    "autor": "Bau",
    "staff_cuentas": {},
-   "categoria_id": "1344142182197497886",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-09T02:22:38"
+   "categoria_id": "1344142182197497886"
   }
  ],
  "oficiales": [
@@ -9725,6 +9719,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "emi 🇲🇽",
+   "quien": "ventu._.x",
+   "discord_id": "913850096062439456",
+   "msg_id": "1580402708827996251",
+   "cuando": "2026-12-10T01:56:08"
+  },
   {
    "servidor": "UFLUC",
    "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
@@ -45715,15 +45718,6 @@
    "discord_id": "299278379197399051",
    "msg_id": "1567009569417338881",
    "cuando": "2026-11-03T02:56:34"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "texto": "Zanz🇲🇽",
-   "quien": "zanzlq3",
-   "discord_id": "353682361784860682",
-   "msg_id": "1567009555722805281",
-   "cuando": "2026-11-03T02:56:31"
   }
  ]
 }

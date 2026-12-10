@@ -1120,13 +1120,6 @@
 "rg": "E",
 "c": []
 },
-"bau": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "cj": {
 "rg": "",
 "c": []
@@ -1261,6 +1254,13 @@
 "rg": "",
 "c": [
 "pais",
+"servidor",
+"temporada"
+]
+},
+"bau": {
+"rg": "",
+"c": [
 "servidor",
 "temporada"
 ]
@@ -8732,7 +8732,7 @@
 "n": "Kaizz",
 "k": "",
 "de": 451,
-"a": 356
+"a": 357
 },
 {
 "n": "Vlade",
