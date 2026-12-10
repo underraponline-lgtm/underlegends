@@ -4916,7 +4916,7 @@ const ok = (cond, que, det) => {
     && A.socioAjusteValido('aviso_evento', 'chat', cs) === 'chat' && A.socioAjusteValido('aviso_evento', null, cs) === ''
     && A.socioAjusteValido('aviso_evento', 'si', cs) === undefined
     && A.socioAjusteValido('ganadores', false, cs) === false && A.socioAjusteValido('ganadores', 'no', cs) === undefined
-    && A.socioAjusteValido('multiplicador', 2, cs) === undefined && JSON.stringify(A.CFG_BASE) === '{"nick":true,"mencion":true,"canales":[],"avisos":"","vivo":"","vivo_nivel":"normal","ascenso":"","aviso_evento":"","ligas":"","ligas_por":{},"resumen":"","leer_chat":true,"ganadores":true,"bienvenida":"","redes":"","rimas":"","postulaciones":""}'
+    && A.socioAjusteValido('multiplicador', 2, cs) === undefined && JSON.stringify(A.CFG_BASE) === '{"nick":true,"mencion":true,"canales":[],"avisos":"","vivo":"","vivo_nivel":"normal","ascenso":"","aviso_evento":"","ligas":"","ligas_por":{},"resumen":"","leer_chat":true,"ganadores":true,"bienvenida":"","redes":"","rimas":"","postulaciones":"","buzon":true}' && A.socioAjusteValido('buzon', false, cs) === false
     && A.socioAjusteValido('bienvenida', '22', cs) === '22' && A.socioAjusteValido('bienvenida', '', cs) === '' && A.socioAjusteValido('bienvenida', '99', cs) === undefined
     && A.socioAjusteValido('rimas', '22', cs) === '22' && A.socioAjusteValido('rimas', '', cs) === '' && A.socioAjusteValido('rimas', '99', cs) === undefined
     && A.socioAjusteValido('postulaciones', '22', cs) === '22' && A.socioAjusteValido('postulaciones', 'no', cs) === 'no'

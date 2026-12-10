@@ -135,6 +135,23 @@ if (!DatabaseSync) {
   r = await pedir('regreso-llamar', { quien: YO, a: YO, tipo: 'rev' });
   ok(r.error === 'yo' || r.error === 'activo' || r.error === 'no_es', 'a uno mismo, no');
 
+  // 📬 a un Miembro de DRA, a su hilo privado (la campana → el buzón) y NADA en el canal (Dlx, 09/12/2026)
+  {
+    AHORA += 9 * DIA;
+    o.guardar('pase', { miembros: [ANA] });
+    o.guardar('pase_v', 'rg1');
+    o._pase = null;
+    const antes = publicados.length;
+    const rp = await pedir('regreso-llamar', { quien: YO, a: ANA, tipo: 'rev' });
+    const f = sql.exec("SELECT * FROM bandeja WHERE quien = ? AND tipo = 'llamado'", ANA).toArray()[0] || {};
+    ok(rp.ok && rp.privado && publicados.length === antes && f.clave === 'rg:rev:' + YO && /te pide la revancha/.test(f.titulo) && /LA COPA/.test(f.cuerpo),
+      '📬 la revancha a un Miembro: a su hilo privado, sin publicar nada', JSON.stringify([rp, f]));
+    ok(/hilo privado/.test(RG.respuestaTxt(rp)), '📬 y a quien la pidió se lo dice');
+    ok((await pedir('regreso-llamar', { quien: YO, a: ANA, tipo: 'rev' })).error === 'semana', '📬 con el mismo tope: una vez por semana');
+    o.guardar('pase', { miembros: [] });
+    o.guardar('pase_v', 'rg2');
+    o._pase = null;
+  }
   AHORA += DIA + H;
   hiloOk = false;
   const OTRO2 = '100000000000000010';

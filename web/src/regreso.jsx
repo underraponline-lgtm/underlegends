@@ -1,7 +1,7 @@
 // 🔁 LOS QUE VUELVEN, EN LA PÁGINA (28/11/2026): «¿Revancha?» en tu perfil y «Tu crew te reclama» en la página de tu crew.
 // Dlx: «Me gustan todas las ideas». Quien juega ve a los rivales que le ganaron y hace 45 días o más que no juegan, y a la
-// gente de su crew en la misma; con un toque, el bot los menciona UNA vez en Discord («✦🔁・de-regreso» de DRA, o el hilo de
-// la crew). Nunca un mensaje privado.
+// gente de su crew en la misma; con un toque, el bot les avisa UNA vez en su hilo privado de Discord (el del buzón, desde el
+// 09/12/2026; antes, en el canal de-regreso). Nunca un mensaje directo.
 //
 // La regla vive en el Worker (bot/regreso.js): la página pide `/api/regreso` con su sesión y recibe sólo lo suyo; llamar es
 // `POST /api/regreso/llamar`, y los topes (2 por día, a la misma persona una vez por semana) los cuenta el objeto.
@@ -59,7 +59,7 @@ function useLlamar(R, setR) {
     if (!R || yendo) return;
     const marcar = (x) => (x.a === a ? Object.assign({}, x, { ya: true }) : x);
     if (R.previa) {
-      setNota('Así se vería: le avisamos en Discord, en de-regreso. (Es la vista previa: no se mandó nada.)');
+      setNota('Así se vería: le avisamos en su hilo privado de Discord. (Es la vista previa: no se mandó nada.)');
       setR(Object.assign({}, R, { rev: R.rev.map(marcar), crew: R.crew && Object.assign({}, R.crew, { gente: R.crew.gente.map(marcar) }) }));
       return;
     }
@@ -104,7 +104,7 @@ function Fila({ liga, x, tipo, sin, yendo, llamar }) {
 function pie(R, nota) {
   if (nota) return nota;
   if ((R.quedan || 0) <= 0) return 'Ya llamaste a 2 hoy: mañana puedes de nuevo.';
-  return 'El bot le avisa en Discord, en de-regreso, y le suena sólo a esa persona. Puedes llamar a ' + R.quedan + ' más hoy.';
+  return 'El bot le avisa en su hilo privado de Discord: sólo lo ve esa persona. Puedes llamar a ' + R.quedan + ' más hoy.';
 }
 
 /** ⚔️ En tu perfil: los rivales que te ganaron y hoy son inactivos. */

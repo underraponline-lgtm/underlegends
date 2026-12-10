@@ -208,13 +208,20 @@ export function piezas(m, tipos) {
 export function medir(m, o = {}) {
   const problemas = [];
   let componentes = 0, letras = 0, idMax = 0, imagenes = 0;
+  // 🔴 dos botones con el mismo `custom_id` son un 400 (50035) y el mensaje no sale: el buzón lo hacía en 5 de cada 30
+  // hilos (dos avisos del Pase, dos «Mi tarjeta») y esos volvían primeros a la cola cada hora (09/12/2026)
+  const ids = new Set();
   const ver = (c, adentro) => {
     if (!c || typeof c !== 'object') return;
     componentes += 1;
     if (c.type === 10) letras += String(c.content || '').length;
     if (c.type === 12) imagenes += (c.items || []).length;
     if (c.type === 11) imagenes += 1;
-    if (c.custom_id) idMax = Math.max(idMax, String(c.custom_id).length);
+    if (c.custom_id) {
+      idMax = Math.max(idMax, String(c.custom_id).length);
+      if (ids.has(String(c.custom_id))) problemas.push('el custom_id «' + c.custom_id + '» repetido');
+      ids.add(String(c.custom_id));
+    }
     if (c.type === 1) {
       // (`o.filasAdentro`: el buzón pone el botón de cada aviso debajo de ese aviso, a pedido de Dlx: bot/buzon_vista.js)
       if (adentro && !o.filasAdentro) problemas.push('una fila de botones adentro del recuadro');

@@ -29,6 +29,12 @@ QUÉ AVISA
   mucho (el id lleva el día), y a quien no tiene puesto (fuera de concurso)
   nada.
 
+· 💰 TU CABEZA TIENE PRECIO (Dlx, 09/12/2026: «que este tipo de cosas
+  aparezcan en tus avisos… y mira qué otras cosas pueden ir ahí»): cuánto vale
+  hoy (por tu racha o porque alguien la puso), si estás en el Most Wanted de
+  la semana y 🏹 si cazaste a alguien. Antes nadie te lo decía: había que
+  entrar a «Se busca». `cabezas()`; va con `tipo: 'cabeza'`.
+
 ⚠️ BAJAR DE RANGO NO SE AVISA. Es un dato público —está en la página— pero un
 aviso al celular para decirte que bajaste no suma. Si Dlx lo quiere, es una
 línea: `AVISA_BAJADA`.
@@ -147,6 +153,102 @@ def eventos(antes, hoy):
     # recorta por fecha (`encolar()`), porque ya no se borra al leerla
     for e in out:
         e['t'] = t
+    return out
+
+
+#: 💰 dónde se ven los precios y el Most Wanted
+URL_CABEZAS = 'https://underlegends.pages.dev/freestyle-rap/ranking/mw'
+#: una caza de hace más de esto ya no se avisa (el objeto tampoco repite: la clave lleva el evento y la cabeza)
+CAZA_HORAS = 48
+
+
+def _pts(n):
+    return '{:,}'.format(int(n)).replace(',', '.')
+
+
+def cabezas(hoy, precios=None, mw=None, ahora=None, clave=None):
+    """💰 Los avisos del precio por cabeza, de lo que dejó el ciclo (`datos/precios.json` y `datos/mw.json`). Sin estado: la
+    clave de cada aviso lleva el monto, la semana o el evento, y el objeto no manda dos veces la misma. Nunca dice quién
+    puso un precio (`Tu cabeza…`), como la página. A quien no está en `hoy` (sin cuenta), nada."""
+    import datetime as _dt
+
+    def j(n):
+        try:
+            with io.open(os.path.join(BASE, 'datos', n), encoding='utf-8') as f:
+                return json.load(f) or {}
+        except (OSError, ValueError):
+            return {}
+    precios = j('precios.json') if precios is None else precios
+    mw = j('mw.json') if mw is None else mw
+    ahora = ahora or _dt.datetime.now(_dt.timezone.utc)
+    if clave is None:
+        from comun.claves import clave
+    t = ahora.strftime('%Y-%m-%dT%H:%M:%SZ')
+    de = {}
+    for did, h in (hoy or {}).items():
+        if h.get('k'):
+            de.setdefault(h['k'], did)
+    quien = lambda n: de.get(clave(str(n or '')))          # noqa: E731
+
+    def fresco(x):
+        try:
+            d = _dt.datetime.strptime(str(x), '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=_dt.timezone.utc)
+        except ValueError:
+            return False
+        return ahora - _dt.timedelta(hours=CAZA_HORAS) <= d <= ahora + _dt.timedelta(hours=1)
+    out = []
+
+    def poner(did, ident, titulo, cuerpo):
+        out.append({'id': ident, 'quien': did, 'tipo': 'cabeza', 'titulo': titulo, 'cuerpo': cuerpo, 'url': URL_CABEZAS, 't': t})
+    ra = (precios.get('rachas') or {}) if isinstance(precios, dict) else {}
+    # 💰 lo que vale cada cabeza hoy: lo de su racha más lo que le pusieron
+    vale, racha = {}, {}
+    for x in ra.get('activas') or []:
+        did = quien(x.get('cabeza'))
+        if did:
+            vale[did] = vale.get(did, 0) + int(x.get('monto') or 0)
+            racha[did] = int(x.get('racha') or 0)
+    gente = set()
+    for x in precios.get('precios') or []:
+        did = quien(x.get('cabeza')) if x.get('e') == 'activo' else None
+        if did:
+            vale[did] = vale.get(did, 0) + int(x.get('monto') or 0)
+            gente.add(did)
+    for did, n in sorted(vale.items()):
+        if n <= 0:
+            continue
+        if did in gente and did in racha:
+            por = 'Llevas %d duelos ganados seguidos y además le pusieron precio a tu cabeza' % racha[did]
+        elif did in racha:
+            por = 'Llevas %d duelos ganados seguidos' % racha[did]
+        else:
+            por = 'Alguien le puso precio a tu cabeza'
+        poner(did, _id(did, 'cabeza', str(n)), '💰 Tu cabeza vale %s Puntos' % _pts(n), por + ': quien te gane en un evento se los lleva.')
+    # 🎯 el Most Wanted de la semana
+    act = mw.get('actual') or {}
+    if act.get('id') and str(act.get('fin') or '') > t:
+        for x in act.get('buscados') or []:
+            did = quien(x.get('n')) if x.get('estado') == 'suelto' else None
+            if did:
+                poner(did, _id(did, 'mw', str(act['id'])), '🎯 Estás en el Most Wanted de la semana',
+                      'Vales %s puntos: te van a buscar. Aguanta hasta el lunes.' % _pts(x.get('valor') or 0))
+    # 🏹 a quién cazaste en estos dos días
+    cazas = [(x.get('cabeza'), x.get('ev') or {}, [(p[0], p[1]) for p in x.get('por') or [] if len(p) > 1], 'Puntos de Tienda')
+             for x in list(precios.get('precios') or []) + list(ra.get('cobradas') or []) if x.get('e', 'cazado') == 'cazado']
+    for x in act.get('buscados') or []:
+        c = x.get('caza') or {}
+        if x.get('estado') == 'cazado':
+            cazas.append((x.get('n'), {'n': c.get('n'), 'nombre': c.get('evento'), 't': c.get('t')},
+                          [(p.get('n'), p.get('cobra')) for p in c.get('por') or []], 'puntos'))
+    for cabeza, ev, por, unidad in cazas:
+        if not cabeza or not fresco(ev.get('t')):
+            continue
+        nom = str(ev.get('nombre') or '').strip()
+        for n, monto in por:
+            did = quien(n)
+            if did and monto:
+                poner(did, _id(did, 'caza', '%s-%s-%s' % (ev.get('n'), clave(str(cabeza)), unidad[0])), '🏹 Cazaste a %s' % cabeza,
+                      'Te llevas %s %s%s.' % (_pts(monto), unidad, ' por ganarle en ' + nom if nom and 'titulo' not in nom else ''))
     return out
 
 
@@ -451,6 +553,11 @@ def main():
         return 0
     hoy = sin_dibujar(antes, hoy, frescas())
     evs = eventos(antes, hoy)
+    # 💰 lo del precio por cabeza: nunca frena los demás
+    try:
+        evs += cabezas(hoy)
+    except Exception as e:                                # noqa: BLE001
+        print('   💰 el precio por cabeza: ⚠️ %s' % str(e)[:80])
     for e in evs[:20]:
         print('   %-20s %s' % (hoy[e['quien']]['n'][:20], e['titulo']))
     if len(evs) > 20:
@@ -529,6 +636,23 @@ def _self_check():
        'el índice: la Lista y los alias; sin Discord ID no entra, y un nombre de dos personas tampoco  %s' % idx)
     ok(donde_estan(idx, {'2': ['SR', 'FFA', 'FFA'], '3': ['DRA'], '9': ['FFA'], '1': []}) == {'2': ['FFA', 'SR']},
        'dónde está cada cuenta del índice (para mencionarla en el chat de ese servidor): sólo las del índice, sin repetir')
+    # 💰 el precio por cabeza
+    import datetime as _dt
+    ah = _dt.datetime(2026, 12, 9, 20, tzinfo=_dt.timezone.utc)
+    g = {'1': {'k': 'ana'}, '2': {'k': 'bea'}, '3': {'k': 'cami'}}
+    pr = {'precios': [{'cabeza': 'Ana', 'monto': 500, 'e': 'activo'}, {'cabeza': 'Bea', 'monto': 700, 'e': 'devuelto'},
+                      {'cabeza': 'Zeta', 'monto': 900, 'e': 'cazado', 'por': [['Cami', 900]], 'ev': {'n': 5, 'nombre': 'COPA', 't': '2026-12-09T02:00:00Z'}},
+                      {'cabeza': 'Vieja', 'monto': 900, 'e': 'cazado', 'por': [['Cami', 900]], 'ev': {'n': 4, 'nombre': 'COPA', 't': '2026-12-01T02:00:00Z'}}],
+          'rachas': {'activas': [{'cabeza': 'Ana', 'racha': 4, 'monto': 2400}, {'cabeza': 'SinCuenta', 'racha': 9, 'monto': 6500}], 'cobradas': []}}
+    mw = {'actual': {'id': '2026-12-07', 'fin': '2026-12-14T16:00:00Z', 'buscados': [{'n': 'Bea', 'estado': 'suelto', 'valor': 5000},
+                                                                                     {'n': 'Ana', 'estado': 'cazado', 'valor': 1}]}}
+    xs = cabezas(g, pr, mw, ah, clave=lambda n: n.lower())
+    ok([(x['quien'], x['titulo']) for x in xs] == [('1', '💰 Tu cabeza vale 2.900 Puntos'), ('2', '🎯 Estás en el Most Wanted de la semana'),
+                                                  ('3', '🏹 Cazaste a Zeta')] and all(x['tipo'] == 'cabeza' for x in xs),
+       'tu cabeza: la racha más lo que le pusieron, el Most Wanted y a quién cazaste (sólo lo de 48 h y con cuenta)  %s' % [x['titulo'] for x in xs])
+    ok(cabezas(g, pr, mw, ah, clave=lambda n: n.lower())[0]['id'] == xs[0]['id'] and 'por ganarle en COPA' in xs[2]['cuerpo']
+       and cabezas({}, pr, mw, ah, clave=str.lower) == [] and cabezas(g, {}, {}, ah, clave=str.lower) == [],
+       'el mismo monto, el mismo aviso; sin datos o sin cuenta, nada')
     print('')
     print('   %s' % ('todo bien' if not mal else '🔴 %d mal' % mal))
     return 1 if mal else 0

@@ -122,6 +122,13 @@ export const TIPOS = {
   busco: ['Ir a la batalla', '🎙️'],
   // 🎯 tu presa de la semana (bot/misiones.py, los lunes): «Tus misiones»
   mision: ['Tus misiones', '🎯'],
+  // ⚔️ te piden la revancha o tu crew te reclama (bot/regreso.js `aSuHilo()`, 09/12/2026, Dlx: «que este tipo de cosas
+  // aparezcan en tus avisos, hilos privados»): antes salía en el canal de-regreso, a la vista de todos
+  llamado: ['Anotarme', '⚔️'],
+  // 💰 tu cabeza tiene precio, estás en el Most Wanted, o cazaste a alguien (bot/avisos_personales.py `cabezas()`)
+  cabeza: ['Se busca', '💰'],
+  // 📍 una plaza que sigues anunció fecha, o tu plaza ya está en el mapa (bot/plazas.js)
+  plaza: ['Ver la plaza', '📍'],
 };
 export const HUB = 'https://underlegends.pages.dev';
 export const URL_EVENTOS = HUB + '/freestyle-rap/eventos';
@@ -283,7 +290,7 @@ export function extrasDe(o, lista, ahora = Date.now()) {
       } else if (x.tipo === 'fondo' && /fondo/i.test(String(x.titulo || '')) && !/no se|quit/i.test(String(x.titulo || ''))) {
         const f = fila(o, "SELECT url FROM fondos WHERE quien = ? AND estado = 'ok'", String(x.quien || ''));
         if (f && https(f.url)) imgs[k] = f.url;
-      } else if (x.tipo === 'libre' && x.cara) {
+      } else if ((x.tipo === 'libre' || x.tipo === 'llamado') && x.cara) {
         const c = cartaDePerfil(o, String(x.cara), ahora);
         if (c) imgs[k] = c;
       } else if (x.tipo === 'ref') {
@@ -558,6 +565,10 @@ export const SIMULACION = [
   // 💼 te aceptaron en un servidor al que te postulaste (bot/postulaciones.js `avisoDe()`): «Elegir dónde tomo el rol»
   ['nuevo-fb:512', 'nuevofb', '🐣 ¿Cómo te fue en tu primer evento?', 'Cuéntanos con un toque: nos ayuda a que el próximo sea mejor.', '/freestyle-rap/llave/512'],
   ['swp:1', 'staffweb', '🐉 ULAYA te pregunta algo', 'Oye, ¿me ayudas? No me acuerdo: ¿quién ganó **Nube** vs **Zurdo** en COPA (#512)?', ''],
+  ['rg:rev:demo', 'llamado', '⚔️ Molusco te pide la revancha', 'Por LA REDENCION (los octavos, 10 oct). Anótate a un evento y que se vuelvan a cruzar.',
+    '/freestyle-rap/eventos'],
+  ['yo:cabeza-demo', 'cabeza', '💰 Tu cabeza vale 3.100 Puntos', 'Llevas 5 duelos ganados seguidos: quien te gane se los lleva.', '/freestyle-rap/ranking/mw'],
+  ['plz:demo', 'plaza', '📍 Una plaza que sigues anunció fecha', 'Este sábado a las 6 PM. Toca para verla.', '/freestyle-rap/plazas'],
   ['presa:2026-11-30', 'mision', '🎯 Tu presa de la semana: Zurdo', 'Te ganó un duelo en COPA: es tu revancha. Suele jugar los martes y jueves, en FFA. Quedar por encima de Zurdo en un evento: +600.', 'https://underlegends.pages.dev/freestyle-rap/misiones'],
   ['busco:1', 'busco', '🎙️ Te encontramos rival', 'Contra **Zurdo**, de nivel parecido. Vayan al cypher y batallen.', 'https://discord.com/channels/841017460341604382/1516367700648136814'],
   ['ecr-busca:1', 'escrita', '✍️ Alguien busca una impoescrita', 'Nube quiere batirse escribiendo. Toca «Busco escrita» y el bot los junta.', ''],

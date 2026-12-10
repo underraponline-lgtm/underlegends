@@ -10,7 +10,10 @@
 // QUÉ HACE
 //   · ⚔️ REVANCHA (`rev`): quien juega ve, por cada rival que le ganó y hoy es inactivo, «X te ganó en <evento>, ¿revancha?»
 //     (en su perfil de la página: web/src/regreso.jsx; en Discord: «🔁 Mis revanchas», `rg:ver`, en el post de nostalgia).
-//     Tocarlo publica UN mensaje en «✦🔁・de-regreso» (lo ven el rol Inactivo y el staff) que menciona SÓLO al inactivo.
+//     📬 DESDE EL 09/12/2026 LE LLEGA A SU HILO PRIVADO (Dlx: «que este tipo de cosas aparezcan en tus avisos, hilos
+//     privados»): `aSuHilo()` lo deja en la campana (tipo `llamado`) y el buzón lo lleva, con la carta de quien lo llama,
+//     «Anotarme» y los eventos de hoy. Sólo a quien el buzón no llega (no es Miembro de DRA) se publica como antes: UN
+//     mensaje en «✦🔁・de-regreso» (lo ven el rol Inactivo y el staff) que menciona SÓLO al inactivo.
 //   · 🛡️ CREW (`crew`): lo mismo con la gente de tu crew que hace 45 días no juega, «Llámalo». Va al hilo de la crew en el
 //     foro de DRA si existe (bot/foros_dra.py) y si no, a de-regreso.
 //   · 🔔 PUSH: la lista de bot/regreso.py (`/regreso/push`) a los dispositivos que cada inactivo YA vinculó en la página,
@@ -166,12 +169,13 @@ export function panelMsg(op, g = GUILD_DRA) {
     }
   }
   if (dentro.length === 1) dentro.push(V.T('Por ahora nadie para llamar: ninguno de tus rivales ni de tu crew está inactivo.'));
-  dentro.push(V.T(`-# ${sin ? 'Ya llamaste a ' + POR_DIA + ' hoy: mañana puedes de nuevo.' : 'Puedes llamar a ' + op.quedan + ' más hoy.'} El mensaje sale en de-regreso y le suena sólo a esa persona.`));
+  dentro.push(V.T(`-# ${sin ? 'Ya llamaste a ' + POR_DIA + ' hoy: mañana puedes de nuevo.' : 'Puedes llamar a ' + op.quedan + ' más hoy.'} Le llega a su hilo privado: sólo lo ve esa persona.`));
   return V.mensaje({ color: MAGENTA, dentro, efimero: true, sinVincular: true });
 }
 
 /** La respuesta a un llamado (`llamar()`), sólo para quien tocó. */
 export function respuestaTxt(r) {
+  if (r && r.ok && r.privado) return '✅ Listo: le llega a su hilo privado, con sus avisos. Ahora que vuelva a una llave.';
   if (r && r.ok) return `✅ Listo: le avisamos en ${r.canal ? '<#' + r.canal + '>' : 'de-regreso'}. Ahora que vuelva a una llave.`;
   const no = (r && r.error) || '';
   return ({ apagado: '🔁 Esto todavía no está prendido.', semana: '⏳ A esa persona ya la llamaron esta semana. Prueba en unos días.',
@@ -228,6 +232,26 @@ export function opciones(o, d, ahora = Date.now()) {
   return out;
 }
 
+/**
+ * 📬 El llamado, a la campana de esa persona (y de ahí a su hilo privado: bot/buzon.js). `false` si el buzón no le llega
+ * —no es Miembro de DRA—: entonces va al canal. Si apagó los hilos, queda en la campana de la página y nada más.
+ */
+export function aSuHilo(o, x, ahora = Date.now()) {
+  try {
+    if (!o.paseDatos().miembros.has(String(x.a))) return false;
+    const k = o.claveDe(x.de) || '';
+    const n = limpio((jp(k ? o.persona('p:' + k) : '', {}) || {}).n, 40);
+    const rev = x.tipo !== 'crew', crew = limpio(x.crew, 40) || 'Tu crew';
+    const cuando = [x.ronda ? rondaTxt(x.ronda) : '', diaCorto(x.dia)].filter(Boolean).join(', ');
+    o.aBandeja(String(x.a), 'rg:' + (rev ? 'rev' : 'crw') + ':' + x.de, 'llamado',
+      rev ? '⚔️ ' + (n || 'Un rival') + ' te pide la revancha' : '🛡️ ' + crew + ' te reclama',
+      rev ? 'Por ' + (limpio(x.evento) || 'su batalla') + (cuando ? ' (' + cuando + ')' : '') + '. Anótate a un evento y que se vuelvan a cruzar.'
+        : (n ? n + ' y tu gente te esperan' : 'Tu gente te espera') + (x.dias ? ': hace ' + x.dias + ' días que no compites' : '') + '. Vuelve a una llave con ellos.',
+      WEB_LG + '/eventos', k, ahora);
+    return true;
+  } catch (e) { return false; }
+}
+
 /** 📣 El llamado: revisa todo, anota primero (dos clics no son dos mensajes), publica y, si Discord no quiso, lo desanota. */
 export async function llamar(o, d, ahora = Date.now(), mandar = enviar) {
   const tipo = d && d.tipo === 'crew' ? 'crew' : d && d.tipo === 'rev' ? 'rev' : '';
@@ -251,6 +275,7 @@ export async function llamar(o, d, ahora = Date.now(), mandar = enviar) {
   const cu = cupo(tiemposDe(o, quien, a, ahora), ahora);
   if (!cu.ok) return { error: cu.no };
   o.sql.exec('INSERT INTO rg_llamado (de, a, tipo, t) VALUES (?, ?, ?, ?)', quien, a, tipo, ahora);
+  if (aSuHilo(o, x, ahora)) return { ok: true, privado: true, quedan: cu.quedan };
   const msg = msgLlamado(x);
   let canal = SNOW.test(hilo) ? hilo : CANAL_REGRESO;
   let ok = await mandar(o.env || {}, canal, msg);

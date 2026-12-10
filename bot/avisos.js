@@ -22705,7 +22705,8 @@ export class Avisos {
       // dos veces— y se desanota si falló por el otro lado (0, 429, 5xx).
       this.sql.exec('INSERT OR IGNORE INTO hechos (id, t) VALUES (?, ?)', id, ahora);
       // 🔔 y a su bandeja, tenga o no la campana (ver `aBandeja()`)
-      this.aBandeja(a.quien, id, 'personal', a.titulo, a.cuerpo, a.url, '', Date.parse(a.t || '') || ahora);
+      // (💰 `cabeza`: lo del precio por cabeza, que en el hilo lleva su banner y su botón. Ver bot/buzon_vista.js)
+      this.aBandeja(a.quien, id, a.tipo === 'cabeza' ? 'cabeza' : 'personal', a.titulo, a.cuerpo, a.url, '', Date.parse(a.t || '') || ahora);
       if (!subs.length) { sinVinculo++; continue; }
       pedidos += subs.length;
       const cuerpo = cuerpoPersonal(a);

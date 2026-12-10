@@ -14,6 +14,7 @@ import * as V from './vista.js';
 import * as BV from './buzon_vista.js';
 import * as BB from './buzon_botones.js';
 import * as BZ from './buzon.js';
+import * as BAN from './buzon_banners.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -47,7 +48,7 @@ export async function probar(ok) {
   ok(md.azules === 1 && V.piezas(m, 2).find((b) => b.style === 1).custom_id === 'bzn:drop', 'un solo azul: «Reclama tu drop diario»');
   const ids = V.piezas(m, 2).map((b) => b.custom_id).filter(Boolean);
   ok(['bzn:drop', 'bzn:vit', 'bzn:visto', 'bzn:no'].every((x) => ids.includes(x)), 'lo que da algo (drop y vitrina), «Ya lo vi» y «No me avises más»');
-  ok(V.piezas(m, 12)[0].items[0].media.url === IMG.FRANJAS.avisos, 'arriba de todo, la franja de DRA');
+  ok(/\/paneles\/buzon-ban-/.test(V.piezas(m, 12)[0].items[0].media.url), 'arriba de todo, el banner (bot/buzon_banners.js)');
   // 🔘 el botón de CADA aviso, debajo de ese aviso (adentro del recuadro): sección, y después su fila
   const caja = m.components.find((c) => c.type === 17).components;   // (la línea de la mención va afuera, arriba)
   const visibles = items.slice(0, BV.ITEMS_MAX);
@@ -57,13 +58,35 @@ export async function probar(ok) {
     if (j < 0) return null;
     if (caja[j].accessory && caja[j].accessory.type === 2) return caja[j].accessory;
     return caja[j + 1] && caja[j + 1].type === 1 ? caja[j + 1].components[0] : null; };
-  ok(visibles.length === BV.ITEMS_MAX && visibles.every((_, k) => debajo(k)), 'los ' + BV.ITEMS_MAX + ' avisos que entran, cada uno con SU botón (debajo, o al costado si no hay imagen)');
+  ok(visibles.length === BV.ITEMS_MAX && visibles.every((it, k) => debajo(k) || visibles.slice(0, k).some((x) => [].concat(BV.accionDe(x) || []).some((b) => b.custom_id && b.custom_id === (BV.accionDe(it) || {}).custom_id))),
+    'los ' + BV.ITEMS_MAX + ' avisos que entran, cada uno con SU botón (debajo, o al costado si no hay imagen; el repetido, una vez)');
   ok(caja.filter((c) => c.type === 9).every((c) => c.accessory && c.accessory.type === 11),
     'cada aviso con una imagen al costado (la de eso, o el ícono de su clase) y su botón debajo');
   ok(BV.iconoDe({ tipo: 'libre' }) === 'https://underlegends.pages.dev/discord/buzon/libre.png?v=1' && BV.iconoDe({ tipo: 'personal', titulo: '📈 Subiste a rango A' }) === 'https://underlegends.pages.dev/discord/buzon/rango.png?v=1'
     && Object.values(BV.ICONOS).every((k) => fs.existsSync(path.join(AQUI, 'paginas', 'discord', 'buzon', k + '.png'))) && fs.existsSync(path.join(AQUI, 'paginas', 'discord', 'buzon', 'rango.png')),
   '🔣 el ícono de cada clase (la corona para el rango) está en bot/paginas/discord/buzon/ (lo sirve Pages)');
-  ok(debajo(0).custom_id === 'bzn:card' && debajo(1).custom_id === 'bzn:card', 'la tarjeta y el rango: «Mi tarjeta» (la de /card)');
+  ok(debajo(0).custom_id === 'bzn:card' && BV.accionDe(items[1]).custom_id === 'bzn:card', 'la tarjeta y el rango: «Mi tarjeta» (la de /card)');
+  ok(V.piezas(m, 2).filter((b) => b.custom_id === 'bzn:card').length === 1, '🔴 pero el mismo botón una sola vez: repetido, Discord rechaza el mensaje entero (50035)');
+  {
+    const rep = [1, 2, 3].map((n) => ({ clave: 'pase:' + n, tipo: 'pase', titulo: '🎟️ Nivel ' + n, cuerpo: '', url: '', t: T0 - n }));
+    const mr = BV.mensajeHilo('739338101603696681', rep, { ahora: T0 });
+    ok(!V.medir(mr, { filasAdentro: true }).problemas.length && V.piezas(mr, 2).filter((b) => b.custom_id === 'pse:pase').length === 1,
+      '🔴 tres avisos del Pase: un solo «Mi Pase», y el mensaje entra', V.medir(mr, { filasAdentro: true }).problemas.join(' · '));
+    ok(V.medir({ components: [V.fila(V.boton('a', 'x:1'), V.boton('b', 'x:1'))] }).problemas.some((p) => /repetido/.test(p)), 'y `medir()` lo ve');
+    // 🎨 el banner de arriba (Dlx, 09/12: «usar siempre el mismo aburre también»)
+    const ban = { TEMAS: { revancha: ['R0', 'R1'], pase: ['P0'] }, GENERALES: { dra: ['D0', 'D1', 'D2'], ffa: ['F0'] } };
+    const ll = { clave: 'rg:rev:1', tipo: 'llamado', titulo: '⚔️ Molusco te pide la revancha' }, ps = rep[0], cr = { clave: 'x', tipo: 'crew', titulo: 'x' };
+    ok(/^R/.test(BV.bannerDe('1', [ps, ll], {}, ban)) && BV.bannerDe('1', rep, {}, ban) === 'P0' && BV.bannerDe('1', [ps, cr], { sv: 'FFA' }, ban) === 'F0'
+      && /^D/.test(BV.bannerDe('1', [cr], { sv: 'ZZZ' }, ban)), '🎨 el banner: el del aviso fuerte; el de todo el hilo; si no, el de SU servidor');
+    const dias = [0, 1, 2, 3].map((d) => BV.bannerDe('1', [cr], { sv: 'DRA', ahora: T0 + d * 86400e3 }, ban));
+    ok(dias.every((x, i) => !i || x !== dias[i - 1]), '🎨 y uno distinto cada día', dias.join());
+    ok(BV.bannerDe('1', [cr], {}, {}) === '', '🎨 sin banners dibujados, la franja de siempre');
+    const real = Object.values(BAN.TEMAS).concat(Object.values(BAN.GENERALES)).flat();
+    ok(real.length >= 40 && real.every((u) => /^https:\/\/pub-.*\.r2\.dev\/paneles\/buzon-ban-/.test(u)) && BV.TEMAS_FUERTES.every((t) => (BAN.TEMAS[t] || []).length),
+      '🎨 los banners de verdad están en R2, y cada tema fuerte tiene el suyo', String(real.length));
+    const a2 = BV.accionDe(ll);
+    ok(a2.length === 2 && a2[0].custom_id === 'evn:v-comp' && a2[1].style === 5, '⚔️ te piden la revancha: «Anotarme» y los eventos de hoy');
+  }
   ok(debajo(2).custom_id === 'dd:mis', 'los drops: «Abrir mis drops» (el de /drops)');
   ok(debajo(3).custom_id === 'pse:pase', 'el Pase: «Mi Pase» (el de #pase-rapero)');
   ok(debajo(4).url === 'https://underlegends.pages.dev/freestyle-rap/' && /reto/.test(debajo(4).label), 'el reto de una batalla libre: «Ver el reto», a tu Inicio');
@@ -121,9 +144,9 @@ export async function probar(ok) {
   ok(!/[—–]/.test(JSON.stringify(m)), 'ni una raya larga');
   // sin las imágenes en R2: ninguna pieza rota, nada vacío
   const m0 = BV.mensajeHilo(Q, items, { ahora: T0 }, VACIO);
-  ok(!V.medir(m0, FA).problemas.length && !V.piezas(m0, 12).length && urls(m0).every((u) => u.length > 12)
+  ok(!V.medir(m0, FA).problemas.length && V.piezas(m0, 12).every((g) => /buzon-ban-/.test(g.items[0].media.url)) && urls(m0).every((u) => u.length > 12)
     && V.piezas(m0, 11).every((x) => !/r2\.dev\/paneles\//.test(x.media.url)),
-  'sin bot/buzon_img.js publicado: sin franja ni cuadritos (sólo lo que ya existe: el Drop, las pegatinas del Pase), nada roto');
+  'sin bot/buzon_img.js publicado: el banner y nada más, sin cuadritos (sólo lo que ya existe: el Drop, las pegatinas del Pase), nada roto');
   // el peor caso: títulos y cuerpos larguísimos
   const largos = Array.from({ length: 6 }, (_, i) => ({ tipo: 'personal', titulo: 'W'.repeat(400), cuerpo: 'x'.repeat(5000), t: T0, url: '/x' + i }));
   const ml = BV.mensajeHilo(Q, largos, { clave: 'k', ahora: T0 }, IMG);
