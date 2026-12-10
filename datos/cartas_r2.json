@@ -1958,6 +1958,10 @@
   "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/itohimo/sv-sr.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/itohimo/temporada.webp"
  },
+ "ivareldeshuesado": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ivareldeshuesado/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ivareldeshuesado/sv-dra.webp"
+ },
  "ixed": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ixed/servidor.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ixed/sv-dra.webp"
@@ -4804,7 +4808,8 @@
  },
  "vcba": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/vcba/servidor.webp",
-  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/vcba/sv-dra.webp"
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/vcba/sv-dra.webp",
+  "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/vcba/temporada.webp"
  },
  "veco02": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/veco02/servidor.webp",

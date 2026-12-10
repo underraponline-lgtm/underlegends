@@ -791,6 +791,9 @@
    "servidor": "0af865040b41:d5821bf6a6ae:15af16"
   },
   "ISAIAS": {},
+  "IVAR EL DESHUESADO": {
+   "servidor": "d4ed50bea86f:d5821bf6a6ae:055f77"
+  },
   "Iguana": {
    "competitivo": "fb55e4015eb3:a8cac9f8e10a",
    "pais": "148031a25dc2:0692d60fefa4",
@@ -1488,7 +1491,7 @@
   },
   "ONZASS": {
    "competitivo": "2a7adf3985b6:a8cac9f8e10a",
-   "pais": "439259080610:0692d60fefa4",
+   "pais": "e47d7d5ad51c:0692d60fefa4",
    "servidor": "e87e65b5dc2a:d5821bf6a6ae:ed8290",
    "temporada": "591ce1a95950:fc80e10c1b4e"
   },
@@ -2337,7 +2340,8 @@
    "servidor": "7bcdf2150a17:d5821bf6a6ae:94d46a"
   },
   "v.c.b.a_": {
-   "servidor": "ad21809e9ed9:d5821bf6a6ae:055f77"
+   "servidor": "ad21809e9ed9:d5821bf6a6ae:055f77",
+   "temporada": "175a94f7c950:fc80e10c1b4e"
   },
   "wodoz": {
    "servidor": "7291937a1a93:d5821bf6a6ae:980594"
@@ -2356,5 +2360,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-10T08:07:17+00:00"
+ "cuando": "2026-12-10T16:37:41+00:00"
 }
