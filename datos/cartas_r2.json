@@ -3403,6 +3403,10 @@
   "sv-fvs": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/nn/sv-fvs.webp",
   "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/nn/sv-sr.webp"
  },
+ "nobucito": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/nobucito/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/nobucito/sv-dra.webp"
+ },
  "nonno": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/nonno/servidor.webp",
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/nonno/sv-ch.webp",
