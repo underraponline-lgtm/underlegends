@@ -18,17 +18,18 @@
   "Ruay8MNgAV4",
   "SphFIq_8hXE",
   "UrjWMleH6pA",
+  "YCGpNpr7yX8",
   "ZSubpERXNgw",
   "_aZh5csRGqM",
   "a-Va_BBxx_M",
   "dzFM6J5I1Vo",
   "fUuxyOIHCsg",
   "fmZaylJK29U",
-  "iuAwCwT3XPM",
   "paj52xLwgr8",
   "vy6rTWNh8_Q",
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
+  "iuAwCwT3XPM",
   "rEhoU8ljs8k",
   "FheONYPQ3a8",
   "wBdDx8cSQaY",
@@ -2361,6 +2362,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "YCGpNpr7yX8",
+    "Andres vs Joaco Zeo vs nemmii_as · Cuartos · HEINEKEN FREE #batallasderap #freestyle"
+   ],
    [
     "6y1UlcVZY-g",
     "CrisZJ vs Saiko · Cuartos #batallasderap #freestyle"
@@ -4816,7 +4821,7 @@
   ],
   "UrjWMleH6pA": [
    "2026-12-09T01:54:18Z",
-   23
+   24
   ],
   "UzmUYfZGiDo": [
    "2026-11-29T09:00:35Z",
@@ -4849,6 +4854,10 @@
   "Y7S-YKqzDls": [
    "2026-12-03T09:00:26Z",
    40
+  ],
+  "YCGpNpr7yX8": [
+   "2026-12-10T00:24:10Z",
+   0
   ],
   "YJpVAmGAu3w": [
    "2026-12-02T17:58:47Z",
@@ -4932,7 +4941,7 @@
   ],
   "bX3kHOUnZFs": [
    "2025-11-12T23:44:54Z",
-   1227
+   1229
   ],
   "cGFmn_00kS0": [
    "2026-11-20T03:42:25Z",
@@ -5233,6 +5242,9 @@
    "MtxTIHAaqUg",
    "uZMcNqSKpn0"
   ],
+  "Andres": [
+   "YCGpNpr7yX8"
+  ],
   "Andy": [
    "dB159shFw3c",
    "zLVwho9il6A"
@@ -5497,6 +5509,9 @@
   "Jmb": [
    "3fGoAlhIlII",
    "hE1U9hMexiY"
+  ],
+  "Joaco Zeo": [
+   "YCGpNpr7yX8"
   ],
   "Joshema": [
    "xB_N7bPh4g0"
@@ -8399,6 +8414,14 @@
     "Humildad"
    ]
   ],
+  "YCGpNpr7yX8": [
+   "Andres vs Joaco Zeo vs nemmii_as · Cuartos · HEINEKEN FREE #batallasderap #freestyle",
+   "DRA",
+   [
+    "Andres",
+    "Joaco Zeo"
+   ]
+  ],
   "YGHeL29INuY": [
    "RHONNY vs OLAF | #FMSDISCORD 2025/26 | Jornada 4 | #freestylezone",
    "FRZ",
@@ -10555,5 +10578,5 @@
    ]
   ]
  },
- "visto": "2026-12-10T00:00:52+00:00"
+ "visto": "2026-12-10T00:30:55+00:00"
 }

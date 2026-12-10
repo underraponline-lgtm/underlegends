@@ -1,15 +1,15 @@
 {
  "v": 1,
- "cuando": "2026-12-10T00:07:06Z",
+ "cuando": "2026-12-10T00:36:52Z",
  "trabajo": "escuchar",
  "codigo": 0,
- "dur_s": 839.6,
+ "dur_s": 827.2,
  "pasos": [
   {
    "n": "0a",
    "que": "los nombres de Discord de la Lista, de KV",
    "ok": true,
-   "s": 0.9
+   "s": 0.6
   },
   {
    "n": "0a2",
@@ -21,31 +21,31 @@
    "n": "0b",
    "que": "los multiplicadores de la semana",
    "ok": true,
-   "s": 1.0
+   "s": 0.7
   },
   {
    "n": "0c",
    "que": "lo corregido desde los reportes",
    "ok": true,
-   "s": 2.2
+   "s": 1.4
   },
   {
    "n": "1",
    "que": "las llaves cargadas, al buzón (datos/entrada_buzon.json)",
    "ok": true,
-   "s": 132.0
+   "s": 105.0
   },
   {
    "n": "1c",
    "que": "las vitrinas del Oficial",
    "ok": true,
-   "s": 79.2
+   "s": 65.5
   },
   {
    "n": "1a",
    "que": "la cola del bot (`/card` de quien no está), al Sheet",
    "ok": true,
-   "s": 0.5
+   "s": 0.6
   },
   {
    "n": "1a1",
@@ -57,31 +57,31 @@
    "n": "1a2",
    "que": "el país y el Miembro de DRA, solos",
    "ok": true,
-   "s": 24.7
+   "s": 19.7
   },
   {
    "n": "1b",
    "que": "quién está verificado y en qué servidores, desde Discord",
    "ok": true,
-   "s": 82.7
+   "s": 79.1
   },
   {
    "n": "1b2",
    "que": "quién está en la llamada (sólo con un evento en vivo)",
    "ok": true,
-   "s": 0.4
+   "s": 0.3
   },
   {
    "n": "2",
    "que": "el padrón y los pools, desde el Sheet",
    "ok": true,
-   "s": 1.7
+   "s": 1.2
   },
   {
    "n": "2b0",
    "que": "el Writing Challenge de FFA",
    "ok": true,
-   "s": 1.1
+   "s": 0.6
   },
   {
    "n": "2b",
@@ -93,19 +93,19 @@
    "n": "2b2",
    "que": "las insignias",
    "ok": true,
-   "s": 1.0
+   "s": 0.8
   },
   {
    "n": "2b3",
    "que": "el Lunes de la Liga",
    "ok": true,
-   "s": 0.2
+   "s": 0.1
   },
   {
    "n": "2b3d",
    "que": "los paneles de DRA",
    "ok": true,
-   "s": 1.3
+   "s": 0.6
   },
   {
    "n": "2b3b",
@@ -123,73 +123,73 @@
    "n": "2b4",
    "que": "el precio por cabeza",
    "ok": true,
-   "s": 1.8
+   "s": 1.0
   },
   {
    "n": "2b4b",
    "que": "el Pase de rapero",
    "ok": true,
-   "s": 2.2
+   "s": 0.7
   },
   {
    "n": "2b4b2",
    "que": "los roles del Pase y de las crews",
    "ok": true,
-   "s": 5.5
+   "s": 4.2
   },
   {
    "n": "2b4b3",
    "que": "el buzón en hilos privados de DRA",
    "ok": true,
-   "s": 9.8
+   "s": 95.4
   },
   {
    "n": "2b5",
    "que": "las invitaciones de la Liga",
    "ok": true,
-   "s": 6.7
+   "s": 5.2
   },
   {
    "n": "2b5b",
    "que": "los pedidos de la gente",
    "ok": true,
-   "s": 0.3
+   "s": 0.2
   },
   {
    "n": "2b6",
    "que": "los apodos (/apodo)",
    "ok": true,
-   "s": 96.2
+   "s": 79.1
   },
   {
    "n": "2b7",
    "que": "el rol de rango en DRA",
    "ok": true,
-   "s": 10.7
+   "s": 5.1
   },
   {
    "n": "2b8",
    "que": "las batallas en video",
    "ok": true,
-   "s": 11.4
+   "s": 5.7
   },
   {
    "n": "2b8b",
    "que": "los chats generales",
    "ok": true,
-   "s": 0.4
+   "s": 0.2
   },
   {
    "n": "2b8c",
    "que": "las promociones",
    "ok": true,
-   "s": 5.3
+   "s": 4.7
   },
   {
    "n": "2b8d",
    "que": "los MES AWARDS",
    "ok": true,
-   "s": 102.7
+   "s": 96.5
   },
   {
    "n": "2b8e",
@@ -201,37 +201,37 @@
    "n": "2b8f",
    "que": "los tiers",
    "ok": true,
-   "s": 19.3
+   "s": 12.9
   },
   {
    "n": "2b8g",
    "que": "los primerizos",
    "ok": true,
-   "s": 0.9
+   "s": 0.6
   },
   {
    "n": "2b8g2",
    "que": "los inactivos",
    "ok": true,
-   "s": 5.8
+   "s": 13.1
   },
   {
    "n": "2b8g2b",
    "que": "fuera el Invitado a los verificados",
    "ok": true,
-   "s": 4.2
+   "s": 6.8
   },
   {
    "n": "2b8g3",
    "que": "los que vuelven",
    "ok": true,
-   "s": 6.2
+   "s": 5.1
   },
   {
    "n": "2b8g4",
    "que": "el banco de los juegos de ULAYA",
    "ok": true,
-   "s": 0.4
+   "s": 0.3
   },
   {
    "n": "2b8g4b",
@@ -261,37 +261,37 @@
    "n": "2b8h",
    "que": "las notas y el MVP",
    "ok": true,
-   "s": 0.4
+   "s": 0.3
   },
   {
    "n": "2b8h2",
    "que": "la gente de cada evento",
    "ok": true,
-   "s": 3.6
+   "s": 2.5
   },
   {
    "n": "2b4c",
    "que": "el aviso de los ganadores",
    "ok": true,
-   "s": 0.2
+   "s": 0.1
   },
   {
    "n": "2b4c2",
    "que": "¿lo leí bien?",
    "ok": true,
-   "s": 0.4
+   "s": 0.2
   },
   {
    "n": "2b4d",
    "que": "las imágenes de la semana para redes",
    "ok": true,
-   "s": 0.2
+   "s": 0.1
   },
   {
    "n": "2b8i",
    "que": "las competencias de la semana",
    "ok": true,
-   "s": 3.4
+   "s": 2.2
   },
   {
    "n": "2b8k",
@@ -303,25 +303,25 @@
    "n": "2b9",
    "que": "las ligas",
    "ok": true,
-   "s": 51.1
+   "s": 45.3
   },
   {
    "n": "2b9b",
    "que": "el ascenso de cada servidor",
    "ok": true,
-   "s": 3.0
+   "s": 2.0
   },
   {
    "n": "2b9c",
    "que": "las cartas de liga",
    "ok": true,
-   "s": 0.8
+   "s": 33.9
   },
   {
    "n": "2b10",
    "que": "los roles de la página",
    "ok": true,
-   "s": 0.5
+   "s": 0.4
   },
   {
    "n": "2b11",
@@ -333,7 +333,7 @@
    "n": "2c",
    "que": "la web",
    "ok": true,
-   "s": 65.9
+   "s": 62.2
   },
   {
    "n": "2c2",
@@ -345,19 +345,19 @@
    "n": "2c2f",
    "que": "los foros de DRA",
    "ok": true,
-   "s": 19.4
+   "s": 0.1
   },
   {
    "n": "2c3",
    "que": "el anuncio que sale solo a su hora",
    "ok": true,
-   "s": 0.1
+   "s": 12.1
   },
   {
    "n": "2d",
    "que": "lo contestado en ✅ Decidir, y los alias de la hoja AKAs",
    "ok": true,
-   "s": 25.4
+   "s": 18.3
   },
   {
    "n": "2e",
@@ -375,25 +375,25 @@
    "n": "2f",
    "que": "las fotos que faltan, de Discord a R2",
    "ok": true,
-   "s": 7.2
+   "s": 3.9
   },
   {
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.0
+   "s": 0.7
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.6
+   "s": 0.4
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 22.3
+   "s": 14.3
   }
  ],
  "fallas": [],
@@ -406,7 +406,7 @@
  },
  "retencion": {
   "v": 1,
-  "cuando": "2026-12-09T23:55:27Z",
+  "cuando": "2026-12-10T00:24:56Z",
   "definicion": "jugó otro evento, otro día, dentro de los 14 días de su primero",
   "jugadores": 993,
   "un_evento": 522,
@@ -488,25 +488,25 @@
  },
  "cuotas": {
   "kv": {
-   "write": 4,
-   "read": 276
+   "write": 14,
+   "read": 797
   },
   "objeto": {
-   "leidas": 17906,
-   "escritas": 466,
-   "pedidos": 110
+   "leidas": 109972,
+   "escritas": 2006,
+   "pedidos": 983
   },
   "worker": {
-   "pedidos": 25465,
+   "pedidos": 25219,
    "errores": 0,
-   "sub": 32594,
+   "sub": 32363,
    "cortados": 0,
-   "p50_ms": 1.19,
-   "p99_ms": 19.31,
+   "p50_ms": 1.2,
+   "p99_ms": 19.61,
    "cpu": {
-    "total": 57737,
-    "objeto_10": 2423,
-    "worker_10": 1461
+    "total": 57301,
+    "objeto_10": 2411,
+    "worker_10": 1501
    }
   },
   "r2": {

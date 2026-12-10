@@ -135,6 +135,12 @@
    "barrido": true,
    "cambio": "09/12 3:51 PM ET",
    "canal": "1579927666323361813",
+   "conf": {
+    "por": "org",
+    "prueba": true,
+    "quien": "1574183742329852005",
+    "t": 1796862599562
+   },
    "dia_pregunta": "2026-12-09",
    "donde": "buzon",
    "huella": "4f45d0bcc527",
