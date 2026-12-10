@@ -9,7 +9,6 @@
   "6y1UlcVZY-g",
   "7UfimtGYHZc",
   "7jouaVJm7DY",
-  "7qydqF5m5bA",
   "AbS-Wn_C5a8",
   "GXymA9Pj25A",
   "Heye5aNmWo0",
@@ -22,13 +21,16 @@
   "ZSubpERXNgw",
   "_aZh5csRGqM",
   "a-Va_BBxx_M",
+  "ctHCAT3rYcg",
   "dzFM6J5I1Vo",
   "fUuxyOIHCsg",
   "fmZaylJK29U",
+  "iBROqAL8_oo",
   "paj52xLwgr8",
-  "vy6rTWNh8_Q",
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
+  "7qydqF5m5bA",
+  "vy6rTWNh8_Q",
   "iuAwCwT3XPM",
   "rEhoU8ljs8k",
   "FheONYPQ3a8",
@@ -2362,6 +2364,14 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "iBROqAL8_oo",
+    "Agus vs Scroleo vs Garxzii vs Kaizz vs Oasis · Octavos · HEINEKEN FREE #batallasderap #freestyle"
+   ],
+   [
+    "ctHCAT3rYcg",
+    "nemmii_as vs Oasis · Semifinal · HEINEKEN FREE #batallasderap #freestyle"
+   ],
    [
     "YCGpNpr7yX8",
     "Andres vs Joaco Zeo vs nemmii_as · Cuartos · HEINEKEN FREE #batallasderap #freestyle"
@@ -4959,6 +4969,10 @@
    "2026-12-06T08:23:51Z",
    46
   ],
+  "ctHCAT3rYcg": [
+   "2026-12-10T00:53:34Z",
+   0
+  ],
   "duiUJ6joXQ4": [
    "2025-06-30T17:53:49Z",
    271
@@ -5026,6 +5040,10 @@
   "hzD9tdt_hWg": [
    "2026-11-29T19:02:57Z",
    104
+  ],
+  "iBROqAL8_oo": [
+   "2026-12-10T01:23:37Z",
+   0
   ],
   "iuAwCwT3XPM": [
    "2026-12-07T02:54:37Z",
@@ -5215,6 +5233,7 @@
    "exFg6itwxEI"
   ],
   "Agus": [
+   "iBROqAL8_oo",
    "LJ_xbGuNCzM",
    "E_n1r9L0L10",
    "aX6TD2JjWjA",
@@ -5452,6 +5471,9 @@
   ],
   "Flama": [
    "KObz2TkzQZA"
+  ],
+  "Garxzii": [
+   "iBROqAL8_oo"
   ],
   "Geoka": [
    "8cIREqx9RMQ"
@@ -5945,6 +5967,9 @@
   ],
   "leteletras": [
    "_QPRwTIuhuE"
+  ],
+  "nemmii_as": [
+   "ctHCAT3rYcg"
   ],
   "wosito": [
    "CwXKlQnFYZU"
@@ -8925,6 +8950,13 @@
     "TøKīØ🦠🧠"
    ]
   ],
+  "ctHCAT3rYcg": [
+   "nemmii_as vs Oasis · Semifinal · HEINEKEN FREE #batallasderap #freestyle",
+   "DRA",
+   [
+    "nemmii_as"
+   ]
+  ],
   "cvQZwjOAbWs": [
    "ICEWOLF vs RAEZER | PLAYOFFS FMS DISCORD 2024 Jornada 6 | #freestylezone",
    "FRZ",
@@ -9320,6 +9352,14 @@
    [
     "Mr.Kude",
     "Ceko"
+   ]
+  ],
+  "iBROqAL8_oo": [
+   "Agus vs Scroleo vs Garxzii vs Kaizz vs Oasis · Octavos · HEINEKEN FREE #batallasderap #freestyle",
+   "DRA",
+   [
+    "Agus",
+    "Garxzii"
    ]
   ],
   "iCwO4xrEFOI": [
@@ -10578,5 +10618,5 @@
    ]
   ]
  },
- "visto": "2026-12-10T01:00:26+00:00"
+ "visto": "2026-12-10T01:31:36+00:00"
 }
