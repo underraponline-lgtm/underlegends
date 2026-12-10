@@ -143,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "cde16e828a99bcab",
+ "info_h": "ff51fcbd6c332c33",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "dfc0bad12e54b828",
@@ -192,13 +192,13 @@
    "titulo": "[FDS] FDS México"
   },
   "fds-peru": {
-   "firma": "ef45b60d546abaf4",
+   "firma": "021b32b94946f38d",
    "hilo": "1576364377030787203",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fdsperu-fd5d05c006.png",
-   "img_h": "fd5d05c006",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fdsperu-8adea7c284.png",
+   "img_h": "8adea7c284",
    "mas": [],
    "msg": "1576364377030787203",
-   "t": "2026-12-08T19:04:50Z",
+   "t": "2026-12-10T01:05:47Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721726",
@@ -605,5 +605,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-10T00:06:09Z"
+ "t": "2026-12-10T01:05:49Z"
 }
