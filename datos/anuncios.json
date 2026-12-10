@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-10T01:26:44+00:00",
+ "cuando": "2026-12-10T01:56:08+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9725,6 +9725,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "Leiter 🇧🇴",
+   "quien": "leitermc",
+   "discord_id": "943968207960694865",
+   "msg_id": "1580395582244131010",
+   "cuando": "2026-12-10T01:27:49"
+  },
   {
    "servidor": "UFLUC",
    "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
@@ -45715,15 +45724,6 @@
    "discord_id": "353682361784860682",
    "msg_id": "1567009555722805281",
    "cuando": "2026-11-03T02:56:31"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "MCO 🇮🇱",
-   "quien": "mcorap",
-   "discord_id": "1048744067313451050",
-   "msg_id": "1567008142485880936",
-   "cuando": "2026-11-03T02:50:54"
   }
  ]
 }
