@@ -9500,7 +9500,7 @@ def _self_check():
     # Soulb en `datos/akas.json` y «Park ji sunk» es Oasis (Dlx, 21/11). Con el alias, los dos ya son alguien y la regla
     # de la grafía no se mira —el resultado es el mismo: cobran Soulb y Oasis—. Estos casos prueban la regla, así que
     # los dos nombres van como el día del evento: sin dueño
-    _sin_aka = {'ojitos', 'parkjisunk'}
+    _sin_aka = {'ojitos', 'parkjisunk', 'larrix'}     # («larrix», de Filozico en los AKAs desde el 09/12)
     _pers_antes, _epers_antes = _PERS[0], E._PERSONAS[0]
     _ib, _lb = _personas_base()
     _PERS[0] = ({k: v for k, v in _ib.items() if k not in _sin_aka}, _lb)
