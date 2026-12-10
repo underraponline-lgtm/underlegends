@@ -880,6 +880,7 @@
    "vencido": true
   },
   "Charzy": {
+   "avisado": "2026-12-10",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-07T03:31:49+00:00",
@@ -1317,10 +1318,11 @@
    "vencido": false
   },
   "Dynx": {
+   "avisado": "2026-12-10",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-07T03:31:49+00:00",
-   "did": "",
+   "did": "1453762615355379898",
    "evento": "Dylan no quiere laburar",
    "n": 779,
    "sv": "CHZ",
@@ -1328,6 +1330,7 @@
    "vencido": false
   },
   "Dynx reemplazo de garzi": {
+   "avisado": "2026-12-10",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-07T03:31:49+00:00",
@@ -1339,6 +1342,7 @@
    "vencido": false
   },
   "DynxR": {
+   "avisado": "2026-12-10",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-07T03:31:49+00:00",
@@ -3128,10 +3132,11 @@
    "vencido": true
   },
   "Marcus": {
+   "avisado": "2026-12-10",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-07T03:31:49+00:00",
-   "did": "",
+   "did": "1567397101841813564",
    "evento": "Dylan no quiere laburar",
    "n": 779,
    "sv": "CHZ",

@@ -5620,6 +5620,15 @@
    ]
   }
  },
+ "drakm": {
+  "temporada": {
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1796945826539
+   ]
+  }
+ },
  "drexx": {
   "competitivo": {
    "⚔️ DUELISTA": [
@@ -8893,6 +8902,11 @@
     "🗡️ MATAGIGANTES",
     "t1",
     1795761311378
+   ],
+   "🤝 SIN MIEDO": [
+    "🤝 SIN MIEDO",
+    "t1",
+    1796945826539
    ]
   },
   "pais": {
@@ -8900,6 +8914,11 @@
     "DA LA CARA",
     "t1",
     1795847563932
+   ],
+   "EMBAJADOR": [
+    "EMBAJADOR",
+    "t1",
+    1796945826539
    ]
   },
   "servidor": {
@@ -8910,10 +8929,20 @@
    ]
   },
   "temporada": {
+   "🌍 TROTAMUNDOS": [
+    "🌍 TROTAMUNDOS",
+    "t1",
+    1796945826539
+   ],
    "🌱 PROMESA": [
     "🌱 PROMESA",
     "t1",
     1795151460346
+   ],
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1796945826539
    ],
    "💯 CENTENARIO": [
     "💯 CENTENARIO",
@@ -11891,6 +11920,15 @@
     "🧳 VIAJERO",
     "t1",
     1794596923427
+   ]
+  }
+ },
+ "marcus": {
+  "temporada": {
+   "🧟 RESUCITADO": [
+    "🧟 RESUCITADO",
+    "t1",
+    1796945826539
    ]
   }
  },

@@ -67,13 +67,13 @@
    "titulo": "[LN] Los norteños"
   },
   "METRICOS": {
-   "firma": "f863b446b5041cf9",
+   "firma": "4387d1a73a9eb3a7",
    "hilo": "1576364907388211304",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-202a4fe02b.png",
-   "img_h": "202a4fe02b",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-bda603b308.png",
+   "img_h": "bda603b308",
    "mas": [],
    "msg": "1576364907388211304",
-   "t": "2026-12-09T21:07:38Z",
+   "t": "2026-12-10T23:36:24Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -143,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "81028079f055a0a4",
+ "info_h": "59812d93f1624081",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "834f14773054c155",
@@ -271,6 +271,21 @@
    ],
    "titulo": "[URB] FMH Tricolor"
   },
+  "lkr-champions-league": {
+   "firma": "9028a131a6e176af",
+   "hilo": "1580729889902825548",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrchampionsleague-60f09d58fb.png",
+   "img_h": "60f09d58fb",
+   "mas": [],
+   "msg": "1580729889902825548",
+   "t": "2026-12-10T23:36:15Z",
+   "tags": [
+    "1576364134860193827",
+    "1576364134860193830",
+    "1576364134868721729"
+   ],
+   "titulo": "[LKR] Champions League"
+  },
   "lkr-fms-argentina": {
    "firma": "df4134a3860bb76e",
    "hilo": "1577822576695189576",
@@ -347,6 +362,20 @@
     "1576364134868721729"
    ],
    "titulo": "[SNK] Snake New Chapter"
+  },
+  "ufluc-ufl-premier": {
+   "firma": "befcf7b992524ef7",
+   "hilo": "1580729909524041861",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/uflucuflpremier-f518aa1d90.png",
+   "img_h": "f518aa1d90",
+   "mas": [],
+   "msg": "1580729909524041861",
+   "t": "2026-12-10T23:36:19Z",
+   "tags": [
+    "1576364134860193827",
+    "1576364134868721729"
+   ],
+   "titulo": "[UFL] UFL Premier"
   }
  },
  "prendido": true,
@@ -392,13 +421,13 @@
    "titulo": "[CYH] Cypherhood"
   },
   "CHZ": {
-   "firma": "0c0d1d689fa03746",
+   "firma": "20e42ff1817b41bc",
    "hilo": "1576365835658731723",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/chz-3afb1c564b.png",
    "img_h": "3afb1c564b",
    "mas": [],
    "msg": "1576365835658731723",
-   "t": "2026-12-10T22:33:55Z",
+   "t": "2026-12-10T23:36:32Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -498,26 +527,26 @@
    "titulo": "[FRZ] Freestyle Zone"
   },
   "FVS": {
-   "firma": "7723ae80971f0d71",
+   "firma": "3c256ae412cc65a2",
    "hilo": "1576365482129363104",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fvs-6e5e356f28.png",
    "img_h": "6e5e356f28",
    "mas": [],
    "msg": "1576365482129363104",
-   "t": "2026-12-09T00:37:19Z",
+   "t": "2026-12-10T23:36:26Z",
    "tags": [
     "1501024637276917831"
    ],
    "titulo": "[FVS] Freestyle Versus"
   },
   "LKR": {
-   "firma": "59a4b033ff080c12",
+   "firma": "8ee9cec3f72d4b53",
    "hilo": "1576365597137182881",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/lkr-0b1f17777a.png",
    "img_h": "0b1f17777a",
    "mas": [],
    "msg": "1576365597137182881",
-   "t": "2026-12-10T06:04:45Z",
+   "t": "2026-12-10T23:36:28Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -552,15 +581,16 @@
    "titulo": "[SNK] Snake Rap"
   },
   "UFLUC": {
-   "firma": "149b9dbcc68f737b",
+   "firma": "4fc8b701d5c9ec27",
    "hilo": "1576365712090472458",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ufluc-73cb968477.png",
    "img_h": "73cb968477",
    "mas": [],
    "msg": "1576365712090472458",
-   "t": "2026-12-10T03:07:14Z",
+   "t": "2026-12-10T23:36:30Z",
    "tags": [
-    "1501024646202523679"
+    "1501024646202523679",
+    "1576364121161732117"
    ],
    "titulo": "[UFL] Under Freestyle Legion"
   },
@@ -605,5 +635,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-10T22:33:57Z"
+ "t": "2026-12-10T23:36:33Z"
 }
