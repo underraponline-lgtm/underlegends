@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-11T02:09:46+00:00",
+ "cuando": "2026-12-11T02:25:50+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9695,6 +9695,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "OKAM🇨🇷",
+   "quien": "okam77_25976",
+   "discord_id": "1512148565890306153",
+   "msg_id": "1580771625903853569",
+   "cuando": "2026-12-11T02:22:04"
+  },
   {
    "servidor": "CHZ",
    "canal": "⍣🎙️┋inscripciónvc",
@@ -45685,15 +45694,6 @@
    "discord_id": "732777259244453938",
    "msg_id": "1567020821367754843",
    "cuando": "2026-11-03T03:41:17"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "makmah 🇻🇪",
-   "quien": "makmah_g",
-   "discord_id": "897942226955563068",
-   "msg_id": "1567018073956032523",
-   "cuando": "2026-11-03T03:30:22"
   }
  ]
 }
