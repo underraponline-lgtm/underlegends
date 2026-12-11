@@ -3309,6 +3309,23 @@
      ]
     ],
     [
+     "Dynx",
+     0,
+     2,
+     5,
+     0,
+     [
+      [
+       -8,
+       "charzyr"
+      ],
+      [
+       -16,
+       "Julda"
+      ]
+     ]
+    ],
+    [
      "Dyzz",
      0,
      2,
@@ -3840,19 +3857,6 @@
      ]
     ],
     [
-     "Dynx",
-     0,
-     1,
-     5,
-     0,
-     [
-      [
-       -16,
-       "Julda"
-      ]
-     ]
-    ],
-    [
      "Dynx🇨🇴 reemplazo de garzi",
      0,
      1,
@@ -3862,19 +3866,6 @@
       [
        -14,
        "Dios"
-      ]
-     ]
-    ],
-    [
-     "Dynx🇨🇴R",
-     0,
-     1,
-     5,
-     0,
-     [
-      [
-       -8,
-       "charzyr"
       ]
      ]
     ],
@@ -5632,9 +5623,8 @@
   "Drexx": 963,
   "Drope": 1021,
   "Dynoco": 1013,
-  "Dynx": 976,
+  "Dynx": 965,
   "Dynx🇨🇴 reemplazo de garzi": 983,
-  "Dynx🇨🇴R": 988,
   "Dyzz": 935,
   "EIDP": 1049,
   "EL MOTOR V8": 1024,
@@ -6334,7 +6324,6 @@
   "Dynoco": 1,
   "Dynx": 0,
   "Dynx🇨🇴 reemplazo de garzi": 0,
-  "Dynx🇨🇴R": 0,
   "Dyzz": 0,
   "EIDP": 4,
   "Eber": 1,
@@ -6661,7 +6650,6 @@
   "Dynoco": 5,
   "Dynx": 5,
   "Dynx🇨🇴 reemplazo de garzi": 5,
-  "Dynx🇨🇴R": 5,
   "Dyzz": 5,
   "EIDP": 4,
   "Eber": 5,

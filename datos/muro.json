@@ -390,6 +390,14 @@
 "rg": "C",
 "c": []
 },
+"mathhias": {
+"rg": "C",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "mats": {
 "rg": "A",
 "c": [
@@ -404,14 +412,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"mathhias": {
-"rg": "C",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -608,6 +608,10 @@
 "temporada"
 ]
 },
+"monet": {
+"rg": "C",
+"c": []
+},
 "mcarepa": {
 "rg": "",
 "c": [
@@ -644,10 +648,6 @@
 "servidor",
 "temporada"
 ]
-},
-"monet": {
-"rg": "C",
-"c": []
 },
 "assuan": {
 "rg": "C",
@@ -1120,6 +1120,13 @@
 "rg": "E",
 "c": []
 },
+"bau": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
 "cj": {
 "rg": "",
 "c": []
@@ -1254,13 +1261,6 @@
 "rg": "",
 "c": [
 "pais",
-"servidor",
-"temporada"
-]
-},
-"bau": {
-"rg": "",
-"c": [
 "servidor",
 "temporada"
 ]
