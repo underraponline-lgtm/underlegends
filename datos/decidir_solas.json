@@ -2,419 +2,6 @@
  "_leeme": "Lo que ✅ Decidir cerró o contestó solo, con la regla y la prueba (sheet/decidir.py, resolver_solo()), para «Lo que se resolvió solo» del Dashboard y su «Deshacer». «deshechas»: lo que Dlx deshizo; ninguna regla lo vuelve a tocar. Dlx, 13/10/2026. «nacidas»: el día (hora del este) que cada pregunta abierta apareció por primera vez, para los DIAS_PARECIDO de para_dlx(); «» = ya estaba abierta el 19/11/2026 y cuenta desde su evento.",
  "solas": [
   {
-   "id": "9adac3892c",
-   "tipo": "Nombre desconocido",
-   "sec": "qcyo rapeen 7 · FFA · 29/10 · #545",
-   "que": "¿Quién es «Guaicurús🇰🇷»?",
-   "r": "Es Neo",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "alias de Neo: se anotó así en inscripciones",
-   "t": 1795750501521,
-   "filas": [
-    947
-   ],
-   "variantes": [
-    "Guaicurús🇰🇷"
-   ],
-   "escribio": {
-    "alias": [
-     "Guaicurús",
-     "Neo"
-    ],
-    "filas": [
-     390
-    ]
-   }
-  },
-  {
-   "id": "1e02e84d3e",
-   "tipo": "Batalla sin ganador",
-   "sec": "(sin titulo) · SGR · 14/11 · #705",
-   "que": "¿Quién ganó en semifinales?\nLIL GOSU 🇵🇷 🆚 Rödas🇵🇷",
-   "r": "No se jugó",
-   "regla": "R23 · el tercer puesto que la llave escribe como otra semifinal, sin ganador: los dos quedan semifinalistas",
-   "rk": "R23",
-   "por": "el ciclo",
-   "porque": "es el tercer puesto (LIL GOSU 🇵🇷 y Rödas🇵🇷 perdieron las semis) y la llave no dice quién lo ganó: los dos quedan como semifinalistas, el promedio de 3.º y 4.º",
-   "t": 1795751100926,
-   "filas": [
-    1632
-   ],
-   "variantes": [
-    "(sin titulo) · SGR · 14/11 · semifinales · LIL GOSU 🇵🇷 🆚 Rödas🇵🇷"
-   ],
-   "escribio": {
-    "batalla": "(sin titulo) · SGR · 14/11 · semifinales · LIL GOSU 🇵🇷 🆚 Rödas🇵🇷"
-   }
-  },
-  {
-   "id": "a689b83c8a",
-   "tipo": "Batalla sin ganador",
-   "sec": "DUPLAZO · WOF · 13/11 · #703",
-   "que": "¿Quién ganó en cuartos?\nR-flow & Panchok 🆚 Nebu & Kixxy",
-   "r": "Nadie siguió (cobran la ronda)",
-   "regla": "R22 · una batalla de equipos: cualquier respuesta paga lo mismo, porque quien gana y no sigue cobra su parte",
-   "rk": "R22",
-   "por": "el ciclo",
-   "porque": "es de equipos (R-flow & Panchok vs Nebu & Kixxy): quien gana y no sigue cobra su parte, así que cualquier respuesta paga lo mismo, y en equipos no hay duelo",
-   "t": 1795751100926,
-   "filas": [
-    1639
-   ],
-   "variantes": [
-    "DUPLAZO · WOF · 13/11 · cuartos · R-flow & Panchok 🆚 Nebu & Kixxy"
-   ],
-   "escribio": {
-    "batalla": "DUPLAZO · WOF · 13/11 · cuartos · R-flow & Panchok 🆚 Nebu & Kixxy"
-   }
-  },
-  {
-   "id": "3e1f458e00",
-   "tipo": "Nombre desconocido",
-   "sec": "ROBO DE IMAGEN · WOF · 19/11 · #706",
-   "que": "¿Quién es «CAQUIÑÑA🇵🇪»?",
-   "r": "Es CrisZJ",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "alias de CrisZJ: el podio de la llave lo menciona",
-   "t": 1795751100926,
-   "filas": [
-    1680
-   ],
-   "variantes": [
-    "CAQUIÑÑA🇵🇪"
-   ],
-   "escribio": {
-    "alias": [
-     "CAQUIÑÑA",
-     "CrisZJ"
-    ],
-    "filas": [
-     391
-    ]
-   }
-  },
-  {
-   "id": "499e53edad",
-   "tipo": "Nombre desconocido",
-   "sec": "ROBO DE IMAGEN · WOF · 19/11 · #706",
-   "que": "¿Quién es «Fusok🇨🇱»?",
-   "r": "Es Panchok",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "alias de Panchok: el podio de la llave lo menciona",
-   "t": 1795751100926,
-   "filas": [
-    1683
-   ],
-   "variantes": [
-    "Fusok🇨🇱"
-   ],
-   "escribio": {
-    "alias": [
-     "Fusok",
-     "Panchok"
-    ],
-    "filas": [
-     392
-    ]
-   }
-  },
-  {
-   "id": "8b4501abad",
-   "tipo": "Nombre desconocido",
-   "sec": "OLIMTRICA · WOF · 12/11 · #702",
-   "que": "¿Quién es «R-Flow 🇪🇸»?",
-   "r": "Es alguien nuevo: alta con su cuenta 1199411927902859437",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (1199411927902859437)",
-   "t": 1795751100926,
-   "filas": [
-    1659
-   ],
-   "variantes": [
-    "R-Flow 🇪🇸"
-   ],
-   "escribio": {
-    "alta": [
-     "R-Flow",
-     "1199411927902859437"
-    ]
-   }
-  },
-  {
-   "id": "de829c3922",
-   "tipo": "Nombre desconocido",
-   "sec": "(sin titulo) · SGR · 14/11 · #705",
-   "que": "¿Quién es «Apertickz 🇨🇱»?",
-   "r": "Es alguien nuevo: alta con su cuenta 1202744972017668156",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (1202744972017668156)",
-   "t": 1795751100926,
-   "filas": [
-    1675
-   ],
-   "variantes": [
-    "Apertickz 🇨🇱"
-   ],
-   "escribio": {
-    "alta": [
-     "Apertickz",
-     "1202744972017668156"
-    ]
-   }
-  },
-  {
-   "id": "d535b3efb0",
-   "tipo": "Nombre desconocido",
-   "sec": "OLIMTRICA · WOF · 12/11 · #702",
-   "que": "¿Quién es «El Pache»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1795751100926,
-   "filas": [
-    1654
-   ],
-   "variantes": [
-    "El Pache"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "3fd1c3db7b",
-   "tipo": "Nombre desconocido",
-   "sec": "OLIMTRICA · WOF · 12/11 · #702",
-   "que": "¿Quién es «LowenSR»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1795751100926,
-   "filas": [
-    1657
-   ],
-   "variantes": [
-    "LowenSR"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "279ade48d0",
-   "tipo": "Nombre desconocido",
-   "sec": "DUPLAZO · WOF · 13/11 · #703",
-   "que": "¿Quién es «Afinn & respiracion»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1795751100926,
-   "filas": [
-    1662
-   ],
-   "variantes": [
-    "Afinn & respiracion"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "1b8a165df3",
-   "tipo": "Nombre desconocido",
-   "sec": "DUPLAZO · WOF · 13/11 · #703",
-   "que": "¿Quién es «Carda & Daikka»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1795751100926,
-   "filas": [
-    1664
-   ],
-   "variantes": [
-    "Carda & Daikka"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "1179bd6f9c",
-   "tipo": "Nombre desconocido",
-   "sec": "DUPLAZO · WOF · 13/11 · #703",
-   "que": "¿Quién es «Cardan & Deika»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1795751100926,
-   "filas": [
-    1665
-   ],
-   "variantes": [
-    "Cardan & Deika"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "dba7751480",
-   "tipo": "Nombre desconocido",
-   "sec": "DUPLAZO · WOF · 13/11 · #703",
-   "que": "¿Quién es «Panchock & R-fran»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1795751100926,
-   "filas": [
-    1667
-   ],
-   "variantes": [
-    "Panchock & R-fran"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "e5042af092",
-   "tipo": "Nombre desconocido",
-   "sec": "DUPLAZO · WOF · 13/11 · #703",
-   "que": "¿Quién es «Player & Calis»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1795751100926,
-   "filas": [
-    1669
-   ],
-   "variantes": [
-    "Player & Calis"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "6986988848",
-   "tipo": "Nombre desconocido",
-   "sec": "OLIMTRICA · WOF · 14/11 · #704",
-   "que": "¿Quién es «LSD»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1795751100926,
-   "filas": [
-    1672
-   ],
-   "variantes": [
-    "LSD"
-   ],
-   "escribio": {}
-  },
-  {
-   "id": "f891f1fbc4",
-   "tipo": "Batalla sin ganador",
-   "sec": "OLIMTRICA · WOF · 15/11 · #710",
-   "que": "¿Quién ganó en semifinales?\n1200 + cajita 🆚 liam + dominick",
-   "r": "No se jugó",
-   "regla": "R4 · una batalla que es copia de otra ya cargada",
-   "rk": "R4",
-   "por": "el ciclo",
-   "porque": "es la misma batalla que «Liam, Dominick vs 1200, Cajita» (ganó Liam, Dominick), ya cargada en el #710: contestar «Ganó» la contaría dos veces",
-   "t": 1795751711026,
-   "filas": [
-    1694
-   ],
-   "variantes": [
-    "OLIMTRICA · WOF · 15/11 · semifinales · 1200 + cajita 🆚 liam + dominick"
-   ],
-   "escribio": {
-    "batalla": "OLIMTRICA · WOF · 15/11 · semifinales · 1200 + cajita 🆚 liam + dominick"
-   }
-  },
-  {
-   "id": "d4e1ceae56",
-   "tipo": "Nombre desconocido",
-   "sec": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 9:28 PM · WOF · 25/11 · #712",
-   "que": "¿Quién es «Skalaboy 🇲🇽»?",
-   "r": "Es Skala (en este evento)",
-   "regla": "R21 · la cuenta que se anotó así para ese evento es de alguien de la Lista que esa noche no jugó con su nombre",
-   "rk": "R21",
-   "por": "el ciclo",
-   "porque": "la cuenta @skala_mc (en Discord: «STARBOY 🌟») · en la Lista: Skala se anotó como «Skalaboy» para ese evento, no es staff de WOF y esa noche no jugó con su nombre",
-   "t": 1795751711026,
-   "filas": [
-    1721
-   ],
-   "variantes": [
-    "Skalaboy 🇲🇽"
-   ],
-   "escribio": {
-    "quien": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 9:28 PM · WOF · 25/11 · Skalaboy 🇲🇽"
-   }
-  },
-  {
-   "id": "53cb3772be",
-   "tipo": "Nombre desconocido",
-   "sec": "ESPECIAL HALLOWEEN · WOF · 11/11 · #709",
-   "que": "¿Quién es «Tmax Turbo»? (también escrito «Tmax turbo»)",
-   "r": "Es Tmax Turbo [PN]",
-   "regla": "R2 · una cuenta de la Lista que se anota con otro nombre donde su dueño no jugó",
-   "rk": "R2",
-   "por": "el ciclo",
-   "porque": "«Tmax turbo» se anotó 3 vez/veces sola desde la cuenta de Tmax Turbo [PN] («TMAX Turbo», «Tmax Turbo», «tmax turbo», en ACAD, DDF) y Tmax Turbo [PN] no jugó esos eventos con su nombre; nadie más usa ese nombre y Tmax Turbo [PN] no es organizador, staff, host ni socio ahí",
-   "t": 1795751711026,
-   "filas": [
-    1705,
-    1706
-   ],
-   "variantes": [
-    "Tmax Turbo",
-    "Tmax turbo"
-   ],
-   "escribio": {
-    "alias": [
-     "Tmax turbo",
-     "Tmax Turbo [PN]"
-    ],
-    "filas": [
-     393
-    ]
-   }
-  },
-  {
-   "id": "9a2aaf9d68",
-   "tipo": "Nombre desconocido",
-   "sec": "DUPLAZO · WOF · 13/11 · #703",
-   "que": "¿Quién es «Panchok & R-flow»?",
-   "r": "Ya no hace falta",
-   "regla": "cierre · ya no hacía falta preguntarlo",
-   "rk": "cierre",
-   "por": "el ciclo",
-   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
-   "t": 1795751711026,
-   "filas": [
-    1668
-   ],
-   "variantes": [
-    "Panchok & R-flow"
-   ],
-   "escribio": {}
-  },
-  {
    "id": "2ec59f1339",
    "tipo": "Alias posible",
    "sec": "🪪 Identidad",
@@ -84104,6 +83691,272 @@
    "por": "el ciclo",
    "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
    "t": 1796960047624,
+   "filas": [
+    2123
+   ],
+   "variantes": [
+    "Charzy🇨🇴R"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "f83e0790d5",
+   "tipo": "Nombre desconocido",
+   "sec": "EL ONMITRIX VOL 1 · CH · 23/09 · #568",
+   "que": "¿Quién es «JAUANAN🇦🇷»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796961771976,
+   "filas": [
+    1074
+   ],
+   "variantes": [
+    "JAUANAN🇦🇷"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "f5bc1ca4b2",
+   "tipo": "Nombre desconocido",
+   "sec": "RAP SIN GROSERIAS 4 · FDS · 08/11 · #591",
+   "que": "¿Quién es «Santiki 🇦🇷»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796961771976,
+   "filas": [
+    1172
+   ],
+   "variantes": [
+    "Santiki 🇦🇷"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "387479cb73",
+   "tipo": "Nombre desconocido",
+   "sec": "FATS BATTLES PALOOZA FECHA 7 · ACAD · 19/10 · #491",
+   "que": "¿Quién es «MHAKMA 🇻🇪»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796961771976,
+   "filas": [
+    1371
+   ],
+   "variantes": [
+    "MHAKMA 🇻🇪"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "737a22574d",
+   "tipo": "Nombre desconocido",
+   "sec": "PORNO MASCOTAS. · CEU · 29/10 · #640",
+   "que": "¿Quién es «PENESCROTO»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796961771976,
+   "filas": [
+    1405
+   ],
+   "variantes": [
+    "PENESCROTO"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "1eed3bdb4e",
+   "tipo": "Nombre desconocido",
+   "sec": "CHOP COMPE CEO V.3 · CH · 15/11 · #648",
+   "que": "¿Quién es «INGE»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796961771976,
+   "filas": [
+    1420
+   ],
+   "variantes": [
+    "INGE"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "34d7e3c000",
+   "tipo": "Nombre desconocido",
+   "sec": "CHOP COMPE CEO V.3 · CH · 15/11 · #648",
+   "que": "¿Quién es «JUKAN»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796961771976,
+   "filas": [
+    1421
+   ],
+   "variantes": [
+    "JUKAN"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "fb8814ad57",
+   "tipo": "Nombre desconocido",
+   "sec": "COMPE CHOP NUEVO CEO · CH · 13/11 · #656",
+   "que": "¿Quién es «Rizaz»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796961771976,
+   "filas": [
+    1468
+   ],
+   "variantes": [
+    "Rizaz"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "41e048fcb3",
+   "tipo": "Nombre desconocido",
+   "sec": "DISCORD STYLE ED. 15 · DDS · 07/10 · #578",
+   "que": "¿Quién es «CHSE»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796961771976,
+   "filas": [
+    1545
+   ],
+   "variantes": [
+    "CHSE"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "5866a7bc23",
+   "tipo": "Nombre desconocido",
+   "sec": "NOMBRE COMPETENCIA · UFLUC · 07/10 · #683",
+   "que": "¿Quién es «Uzi :CL:»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796961771976,
+   "filas": [
+    1586
+   ],
+   "variantes": [
+    "Uzi :CL:"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "1119c7b725",
+   "tipo": "Nombre desconocido",
+   "sec": "MMLO TRECEMILVECES · FFA · 29/11 · #726",
+   "que": "¿Quién es «Garesentimental 🇩🇴»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796961771976,
+   "filas": [
+    1840
+   ],
+   "variantes": [
+    "Garesentimental 🇩🇴"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "98b963f7db",
+   "tipo": "Nombre desconocido",
+   "sec": "(sin titulo) · SGR · 20/10 · #701",
+   "que": "¿Quién es «MOTOR V8»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796961771976,
+   "filas": [
+    1911
+   ],
+   "variantes": [
+    "MOTOR V8"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "04da7a14cc",
+   "tipo": "Nombre desconocido",
+   "sec": "FVS MATHIAS CUP SOCOPO · FVS · 08/12 · #771",
+   "que": "¿Quién es «Bloody prosu saz la conciencia»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796961771976,
+   "filas": [
+    2096
+   ],
+   "variantes": [
+    "Bloody prosu saz la conciencia"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "ac6c15bed4",
+   "tipo": "Nombre desconocido",
+   "sec": "FVS MATHIAS CUP SOCOPO · FVS · 08/12 · #771",
+   "que": "¿Quién es «Prosu y colesito y bloody»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796961771976,
+   "filas": [
+    2097
+   ],
+   "variantes": [
+    "Prosu y colesito y bloody"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "67903569af",
+   "tipo": "Nombre desconocido",
+   "sec": "Dylan no quiere laburar · CHZ · 06/12 · #779",
+   "que": "¿Quién es «Charzy🇨🇴R»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1796961771976,
    "filas": [
     2123
    ],
