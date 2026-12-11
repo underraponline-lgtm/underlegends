@@ -34,8 +34,6 @@
   "RED BULL REGIONAL · FDS · 21/11 · octavos · DARKO 🆚 MCO 🇦🇷",
   "RED BULL REGIONAL · FDS · 21/11 · octavos · Mito🇦🇷 🆚 Miniboy🇨🇱",
   "ROBO DE IMAGEN · WOF · 19/11 · cuartos · SweetPain 🇪🇸 🆚 Dalia🇪🇸 🆚 Marithea🇨🇴",
-  "SNAKE INSIGNIA · SR · 08/12 · semifinales · BAU 🆚 ROAD",
-  "SNAKE INSIGNIA · SR · 08/12 · semifinales · colesito 🆚 Juanpa 🇨🇴",
   "STREET BARS V1 · WOF · 21/11 · octavos · Nemi 🆚 Miniboy🇨🇱",
   "TORNEO · WOF · 18/11 · octavos · Fin🏆 🆚 SHIKAMARU",
   "TORNEO · WOF · 18/11 · octavos · K-OZ🇨🇱 🆚 Ziarki 🏆",
@@ -59,8 +57,6 @@
   "RED BULL REGIONAL · FDS · 21/11 · octavos · DARKO 🆚 MCO 🇦🇷": "2026-11-21T22:05:15.613270+00:00",
   "RED BULL REGIONAL · FDS · 21/11 · octavos · Mito🇦🇷 🆚 Miniboy🇨🇱": "2026-11-21T22:05:15.613270+00:00",
   "ROBO DE IMAGEN · WOF · 19/11 · cuartos · SweetPain 🇪🇸 🆚 Dalia🇪🇸 🆚 Marithea🇨🇴": "2026-11-27T03:45:26.341711+00:00",
-  "SNAKE INSIGNIA · SR · 08/12 · semifinales · BAU 🆚 ROAD": "2026-12-09T20:54:49.179454+00:00",
-  "SNAKE INSIGNIA · SR · 08/12 · semifinales · colesito 🆚 Juanpa 🇨🇴": "2026-12-09T20:54:49.179454+00:00",
   "STREET BARS V1 · WOF · 21/11 · octavos · Nemi 🆚 Miniboy🇨🇱": "2026-11-27T03:45:26.341711+00:00",
   "TORNEO · WOF · 18/11 · octavos · Fin🏆 🆚 SHIKAMARU": "2026-11-27T04:07:10.533127+00:00",
   "TORNEO · WOF · 18/11 · octavos · K-OZ🇨🇱 🆚 Ziarki 🏆": "2026-11-27T21:35:23.238380+00:00",
@@ -73,10 +69,6 @@
  "ciclo:cola": {
   "t": "2026-12-10T07:47:36.332903+00:00",
   "texto": "4 corridas del ciclo se cancelaron esperando su turno de dibujar (10/12 2:47 AM ET): la anterior tardó de más. Lo que no dibujaron lo dibuja la próxima.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/48486823831"
- },
- "ciclo:escuchar": {
-  "t": "2026-12-11T08:04:33.202152+00:00",
-  "texto": "El ciclo, en «escuchar», falló (11/12 3:04 AM ET).\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/48739923856"
  },
  "grabaciones:FRZ": {
   "t": "2026-11-26T17:28:05.519425+00:00",
