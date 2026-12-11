@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-11T21:26:41+00:00",
+ "cuando": "2026-12-11T21:56:31+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8832,6 +8832,32 @@
    "inscripciones_cuando": "2026-12-11T19:07:52"
   },
   {
+   "nombre": "HIPNOSIS BATTELS",
+   "servidor": "UFLUC",
+   "canal": "「🎃」ᴇᴠᴇɴᴛᴏꜱ",
+   "msg_id": "1581061507922526251",
+   "cuando": "2026-12-11T21:33:58",
+   "canal_id": "1540168801407078450",
+   "guild_id": "1538596086644736041",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "317bd50868cfdc21",
+   "cupos_texto": "/8- 16 /",
+   "inscriptos": 8,
+   "cupo_total": 16,
+   "rango": "",
+   "modalidad": "",
+   "horario": "",
+   "fecha": "11/12/2026",
+   "premios": "",
+   "staff": {},
+   "autor": "MC Glock",
+   "staff_cuentas": {},
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
+  },
+  {
    "nombre": "HOOD BATTELS",
    "servidor": "UFLUC",
    "canal": "「🎃」ᴇᴠᴇɴᴛᴏꜱ",
@@ -8853,7 +8879,9 @@
    "staff": {},
    "autor": "Matito",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "Competencia Rango B",
@@ -8877,7 +8905,9 @@
    "staff": {},
    "autor": "wisemindcuervo",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "HOOD BATTELS",
@@ -8901,7 +8931,9 @@
    "staff": {},
    "autor": "Matito",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "CIERRE ASCENSO T1",
@@ -8925,7 +8957,9 @@
    "staff": {},
    "autor": "wisemindcuervo",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "UFL BATTLES V3",
@@ -8949,7 +8983,9 @@
    "staff": {},
    "autor": "Mathias",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "GRAND THEFT AUTO",
@@ -8973,7 +9009,9 @@
    "staff": {},
    "autor": "wisemindcuervo",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "HOOD BATTELS",
@@ -8997,7 +9035,9 @@
    "staff": {},
    "autor": "Matito",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "Voz VS Voz",
@@ -9021,7 +9061,9 @@
    "staff": {},
    "autor": "MC Glock",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "UWC 5 vidas",
@@ -9045,7 +9087,9 @@
    "staff": {},
    "autor": "Matito",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "Hood Battels",
@@ -9069,7 +9113,9 @@
    "staff": {},
    "autor": "Matito",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "UFL BATTLES V2",
@@ -9093,7 +9139,9 @@
    "staff": {},
    "autor": "wisemindcuervo",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "Olympo Battels",
@@ -9117,7 +9165,9 @@
    "staff": {},
    "autor": "MC Glock",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "Distrito 4x4",
@@ -9141,7 +9191,9 @@
    "staff": {},
    "autor": "M4QU1A",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "Zona de guerra",
@@ -9165,7 +9217,9 @@
    "staff": {},
    "autor": "M4QU1A",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "Flow Master",
@@ -9189,7 +9243,9 @@
    "staff": {},
    "autor": "MC Glock",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "Fat Under Palooza",
@@ -9213,7 +9269,9 @@
    "staff": {},
    "autor": "MC Glock",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "Distrito 4x4",
@@ -9237,7 +9295,9 @@
    "staff": {},
    "autor": "M4QU1A",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "Ultimo cupo UWC 5 vidas",
@@ -9261,7 +9321,9 @@
    "staff": {},
    "autor": "MC Glock",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "Hood Battels",
@@ -9285,7 +9347,9 @@
    "staff": {},
    "autor": "MC Glock",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "New God Battels",
@@ -9309,7 +9373,9 @@
    "staff": {},
    "autor": "MC Glock",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "Shaolin Battels",
@@ -9333,7 +9399,9 @@
    "staff": {},
    "autor": "MC Glock",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "UFL BATTLES V1",
@@ -9357,7 +9425,9 @@
    "staff": {},
    "autor": "wisemindcuervo",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "FIVE TO PUNCH",
@@ -9381,31 +9451,9 @@
    "staff": {},
    "autor": "LvS",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
-  },
-  {
-   "nombre": "Shaolin Battels",
-   "servidor": "UFLUC",
-   "canal": "「🎃」ᴇᴠᴇɴᴛᴏꜱ",
-   "msg_id": "1543794004741586994",
-   "cuando": "2026-08-31T01:26:13",
-   "canal_id": "1540168801407078450",
-   "guild_id": "1538596086644736041",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "317bd50868cfdc21",
-   "cupos_texto": "• Las Inscripciones se habilitarán 10 Minutos Antes de la Compe",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "7:26 (hora mex)",
-   "fecha": "ahoraa",
-   "premios": "",
-   "staff": {},
-   "autor": "MC Glock",
-   "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
+   "categoria_id": "1540168156914655325",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-11T21:34:45"
   },
   {
    "nombre": "ALL STAR I",
@@ -9786,6 +9834,123 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "makmah 🇻🇪",
+   "quien": "makmah_g",
+   "discord_id": "897942226955563068",
+   "msg_id": "1581065365365067870",
+   "cuando": "2026-12-11T21:49:17"
+  },
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "onzas.s 🇻🇪",
+   "quien": "onzas.s",
+   "discord_id": "345317656288559125",
+   "msg_id": "1581064934870229023",
+   "cuando": "2026-12-11T21:47:35"
+  },
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "Dominick 🇵🇪",
+   "quien": "dominick_fnf777",
+   "discord_id": "1439048698142134436",
+   "msg_id": "1581064865764737066",
+   "cuando": "2026-12-11T21:47:18"
+  },
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "NUMBER  🇭🇹",
+   "quien": "numbyng",
+   "discord_id": "1310075576991875144",
+   "msg_id": "1581063754471313583",
+   "cuando": "2026-12-11T21:42:53"
+  },
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "MC Glock🇲🇽  (aprovechando que hay jurado)",
+   "quien": "mc_glock_",
+   "discord_id": "1520281483309224017",
+   "msg_id": "1581062967602970766",
+   "cuando": "2026-12-11T21:39:46"
+  },
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "El papucho de mcglock🇪🇸",
+   "quien": "marcosq_14",
+   "discord_id": "1294600140815990858",
+   "msg_id": "1581062753987334155",
+   "cuando": "2026-12-11T21:38:55"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Pichulamc 🇺🇸",
+   "quien": "dariel.ivo",
+   "discord_id": "578697503130779649",
+   "msg_id": "1581062593391501313",
+   "cuando": "2026-12-11T21:38:16"
+  },
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "Snx 🇻🇪",
+   "quien": "ismel_0555",
+   "discord_id": "1458603256292053037",
+   "msg_id": "1581061819923959911",
+   "cuando": "2026-12-11T21:35:12"
+  },
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "Dios 🇲🇽",
+   "quien": "dan666._",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1581061788588314697",
+   "cuando": "2026-12-11T21:35:05"
+  },
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "OG🇻🇪",
+   "quien": "the0g.",
+   "discord_id": "425356695309516810",
+   "msg_id": "1581061777238794465",
+   "cuando": "2026-12-11T21:35:02"
+  },
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "RFran 🇪🇸",
+   "quien": "rffran",
+   "discord_id": "1251917252664623165",
+   "msg_id": "1581061775548223489",
+   "cuando": "2026-12-11T21:35:01"
+  },
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "Drakm 🇭🇳",
+   "quien": "liamxdddxddd_95590",
+   "discord_id": "1531514653593567424",
+   "msg_id": "1581061743705063467",
+   "cuando": "2026-12-11T21:34:54"
+  },
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "Vince🇪🇨",
+   "quien": "vince_mc",
+   "discord_id": "727641517312966716",
+   "msg_id": "1581061613056819293",
+   "cuando": "2026-12-11T21:34:23"
+  },
   {
    "servidor": "FVS",
    "canal": "「📜」Inscripciones",
@@ -45668,123 +45833,6 @@
    "discord_id": "1324178951119175711",
    "msg_id": "1567331382709977210",
    "cuando": "2026-11-04T00:15:21"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Calíz 🇲🇽",
-   "quien": "caliz123_",
-   "discord_id": "1546111597343146044",
-   "msg_id": "1567330898972647537",
-   "cuando": "2026-11-04T00:13:25"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Drexx🇵🇪",
-   "quien": "manuxxx0789_78781",
-   "discord_id": "1150099153238630410",
-   "msg_id": "1567330549406629909",
-   "cuando": "2026-11-04T00:12:02"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Nxuz 🇵🇪",
-   "quien": "n_x_u_z_",
-   "discord_id": "1089661639508377630",
-   "msg_id": "1567330466325860375",
-   "cuando": "2026-11-04T00:11:42"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Infected🇨🇴",
-   "quien": "jake_osuna",
-   "discord_id": "1451400270264274944",
-   "msg_id": "1567330362873614437",
-   "cuando": "2026-11-04T00:11:18"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Ezze 🇦🇷",
-   "quien": "ezze_2003",
-   "discord_id": "1564832348766343232",
-   "msg_id": "1567330125861748847",
-   "cuando": "2026-11-04T00:10:21"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Pichulamc 🇦🇷",
-   "quien": "dariel.ivo",
-   "discord_id": "578697503130779649",
-   "msg_id": "1567330119448531025",
-   "cuando": "2026-11-04T00:10:20"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "vandu 🇨🇦",
-   "quien": "dfelipetor",
-   "discord_id": "613552853302378527",
-   "msg_id": "1567330100314251406",
-   "cuando": "2026-11-04T00:10:15"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "EddyLaSombra🇱🇷",
-   "quien": "malasiafighter",
-   "discord_id": "1357796427191029932",
-   "msg_id": "1567330090470346793",
-   "cuando": "2026-11-04T00:10:13"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Infected",
-   "quien": "jake_osuna",
-   "discord_id": "1451400270264274944",
-   "msg_id": "1567330082479935562",
-   "cuando": "2026-11-04T00:10:11"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Mco 🇦🇷",
-   "quien": "mcorap",
-   "discord_id": "1048744067313451050",
-   "msg_id": "1567330073160458272",
-   "cuando": "2026-11-04T00:10:09"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Roda🇵🇦",
-   "quien": "rodaaa_mc",
-   "discord_id": "1492592375812587551",
-   "msg_id": "1567330070844936207",
-   "cuando": "2026-11-04T00:10:08"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📜〕INSCRIPCIONES",
-   "texto": "Choco🇵🇪",
-   "quien": "_capitanperro",
-   "discord_id": "875841712575098920",
-   "msg_id": "1567305509399437545",
-   "cuando": "2026-11-03T22:32:32"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Lvel 🇻🇪",
-   "quien": "soycoma__42587",
-   "discord_id": "1241407042195816459",
-   "msg_id": "1567301574118608972",
-   "cuando": "2026-11-03T22:16:54"
   }
  ]
 }
