@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-11T17:25:57+00:00",
+ "cuando": "2026-12-11T17:56:10+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9695,6 +9695,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "JZ🇸🇻",
+   "quien": "jazkar287_62880",
+   "discord_id": "1261709260081856597",
+   "msg_id": "1581000213093679197",
+   "cuando": "2026-12-11T17:30:24"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -45685,15 +45694,6 @@
    "discord_id": "1241407042195816459",
    "msg_id": "1567296002258509858",
    "cuando": "2026-11-03T21:54:45"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "makmah 🇻🇪",
-   "quien": "makmah_g",
-   "discord_id": "897942226955563068",
-   "msg_id": "1567295957417197610",
-   "cuando": "2026-11-03T21:54:35"
   }
  ]
 }
