@@ -74839,5 +74839,149 @@
    ]
   ],
   "v": 2
+ },
+ "781": {
+  "antes": {
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Marcos": [
+    52,
+    60,
+    false
+   ],
+   "Mc Glock": [
+    359,
+    230,
+    true
+   ],
+   "Number": [
+    87,
+    106,
+    false
+   ],
+   "OG": [
+    15,
+    15,
+    false
+   ],
+   "ONZASS": [
+    75,
+    93,
+    false
+   ],
+   "Rbk": [
+    141,
+    200,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Vince 🇪🇨",
+    "Number",
+    "Vince 🇪🇨"
+   ],
+   [
+    "Makmah",
+    "ONZASS",
+    "Makmah"
+   ],
+   [
+    "OG",
+    "Marcos",
+    "OG"
+   ],
+   [
+    "Mc Glock",
+    "Rbk",
+    "Mc Glock"
+   ],
+   [
+    "Makmah",
+    "Vince 🇪🇨",
+    "Makmah"
+   ],
+   [
+    "OG",
+    "Mc Glock",
+    "OG"
+   ],
+   [
+    "OG",
+    "Makmah",
+    "OG"
+   ],
+   [
+    "Mc Glock",
+    "Vince 🇪🇨",
+    "Mc Glock"
+   ]
+  ],
+  "ev_antes": {
+   "Makmah": 143,
+   "Marcos": 30,
+   "Mc Glock": 7,
+   "Number": 12,
+   "OG": 32,
+   "ONZASS": 20,
+   "Rbk": 9
+  },
+  "fecha": "11/12",
+  "noche": true,
+  "nombre": "HIPNOSIS BATTELS",
+  "num": 781,
+  "participantes": 8,
+  "sello": {
+   "OG": "c42c350b7285:fc80e10c1b4e"
+  },
+  "sv": "UFLUC",
+  "t": "2026-12-11T22:46:04Z",
+  "tabla": [
+   [
+    "OG",
+    "Campeón",
+    7500
+   ],
+   [
+    "Makmah",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Mc Glock",
+    "Tercero",
+    4000
+   ],
+   [
+    "Vince 🇪🇨",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Number",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ONZASS",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Marcos",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Rbk",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

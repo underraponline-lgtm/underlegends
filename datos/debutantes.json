@@ -2205,6 +2205,7 @@
    "vencido": false
   },
   "JZ": {
+   "avisado": "2026-12-11",
    "chat": "2026-12-11",
    "con": null,
    "cumplido": "",
@@ -4668,6 +4669,18 @@
    "vence": "2026-11-21T22:30:33+00:00",
    "vencido": true
   },
+  "Vince": {
+   "avisado": "2026-12-11",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-11T21:47:07+00:00",
+   "did": "",
+   "evento": "HIPNOSIS BATTELS",
+   "n": 781,
+   "sv": "UFLUC",
+   "vence": "2026-12-18T21:47:07+00:00",
+   "vencido": false
+  },
   "Vlad": {
    "avisado": "2026-11-26",
    "chat": "2026-11-26",
@@ -4882,11 +4895,12 @@
    "vencido": true
   },
   "ZEKROM": {
+   "avisado": "2026-12-11",
    "chat": "2026-12-11",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-11T21:12:01+00:00",
-   "did": "",
+   "did": "1496332551562858598",
    "evento": "El torneo de Carlos",
    "n": 780,
    "sv": "FVS",

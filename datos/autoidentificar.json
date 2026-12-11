@@ -101,16 +101,24 @@
 "como":"fila nueva",
 "por":"el host lo mencionó así + su apodo o nombre visible",
 "pais":""
+},
+"1496332551562858598":{
+"n":"ZEKROM",
+"cuando":"11/12/2026 05:47 PM ET",
+"como":"fila nueva",
+"por":"se anotó así 1 vez/veces + su apodo o nombre visible",
+"pais":""
 }
 },
-"ultima":"2026-12-11T14:30-05:00",
+"ultima":"2026-12-11T17:47-05:00",
 "ultimo_conteo":{
 "nada":156,
 "no":42,
 "empate":18,
-"probable":33,
+"probable":34,
 "disfraz":67,
-"sin_id":316,
-"auto":0
+"seguro":1,
+"sin_id":318,
+"auto":1
 }
 }

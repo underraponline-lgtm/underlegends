@@ -2237,12 +2237,12 @@
    "semillero": {
     "nuevos": {
      "FDS": 3,
-     "FVS": 1,
+     "FVS": 3,
      "FFA": 3
     },
     "gente": {
      "FDS": 13,
-     "FVS": 9,
+     "FVS": 17,
      "SGR": 7,
      "SR": 4,
      "FFA": 21,
@@ -2262,7 +2262,7 @@
     "FFA": 21,
     "FFS": 0,
     "FRZ": 0,
-    "FVS": 9,
+    "FVS": 17,
     "LKR": 0,
     "SGR": 7,
     "SR": 4,
