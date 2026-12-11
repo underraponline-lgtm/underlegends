@@ -1297,6 +1297,9 @@
   "Megara": {
    "servidor": "bd7795317a0e:d5821bf6a6ae:afbca9"
   },
+  "Meta": {
+   "servidor": "24abd19d75e1:d5821bf6a6ae:9e75da"
+  },
   "Meteoro": {
    "servidor": "9c7ea13f6285:d5821bf6a6ae:9397f6"
   },
@@ -1321,7 +1324,7 @@
    "temporada": "8cacf9b6c1d4:fc80e10c1b4e"
   },
   "Mito": {
-   "competitivo": "78a45db64c32:a8cac9f8e10a",
+   "competitivo": "3ca3ec59da39:a8cac9f8e10a",
    "pais": "8d93e30ac2a3:0692d60fefa4",
    "servidor": "4f0d8d33ee10:d5821bf6a6ae:1b39bc",
    "temporada": "35123adb78c1:fc80e10c1b4e"
@@ -1850,6 +1853,9 @@
    "servidor": "f410d5f576dc:d5821bf6a6ae:43d041"
   },
   "Slasher": {},
+  "Smallizal": {
+   "servidor": "962ab41c4d50:d5821bf6a6ae:980594"
+  },
   "Snow": {
    "competitivo": "3bf419e5b72d:a8cac9f8e10a",
    "pais": "2a5ae7c51600:0692d60fefa4",
@@ -2290,6 +2296,9 @@
    "servidor": "292ac13780d9:d5821bf6a6ae:055f77",
    "temporada": "61b7462ce7e5:fc80e10c1b4e"
   },
+  "miky": {
+   "servidor": "cee30b8b3d7f:d5821bf6a6ae:9e75da"
+  },
   "nemmii_as": {
    "competitivo": "a9a528c305ba:a8cac9f8e10a",
    "pais": "cd3efaa87e7f:0692d60fefa4",
@@ -2375,5 +2384,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-11T20:13:39+00:00"
+ "cuando": "2026-12-11T20:25:14+00:00"
 }

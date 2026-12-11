@@ -3043,6 +3043,11 @@
   "sv-urbf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/melomaniaco/sv-urbf.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/melomaniaco/temporada.webp"
  },
+ "meta": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/meta/servidor.webp",
+  "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/meta/sv-ch.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/meta/sv-dra.webp"
+ },
  "meteoro": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/meteoro/servidor.webp",
   "sv-acad": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/meteoro/sv-acad.webp",
@@ -3076,6 +3081,11 @@
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/mierdaavi/servidor.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/mierdaavi/sv-dra.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/mierdaavi/temporada.webp"
+ },
+ "miky": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/miky/servidor.webp",
+  "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/miky/sv-ch.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/miky/sv-dra.webp"
  },
  "milocolossj": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/milocolossj/servidor.webp",
@@ -4342,6 +4352,11 @@
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sm0n/sv-ch.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sm0n/sv-dra.webp",
   "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sm0n/sv-sr.webp"
+ },
+ "smallizal": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/smallizal/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/smallizal/sv-dra.webp",
+  "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/smallizal/sv-ffa.webp"
  },
  "sne": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sne/bloq-competitivo.webp",
