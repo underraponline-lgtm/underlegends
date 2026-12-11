@@ -67,13 +67,13 @@
    "titulo": "[LN] Los norteños"
   },
   "METRICOS": {
-   "firma": "4387d1a73a9eb3a7",
+   "firma": "64145c2adf8aa187",
    "hilo": "1576364907388211304",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-bda603b308.png",
    "img_h": "bda603b308",
    "mas": [],
    "msg": "1576364907388211304",
-   "t": "2026-12-10T23:36:24Z",
+   "t": "2026-12-11T23:10:40Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -93,13 +93,13 @@
    "titulo": "[CRP] Rap tico"
   },
   "VENECOMAFIA": {
-   "firma": "43a6dc67708932be",
+   "firma": "9a37ef1eda18b9bb",
    "hilo": "1576364982151413966",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/venecomafia-7c3a4d209d.png",
    "img_h": "7c3a4d209d",
    "mas": [],
    "msg": "1576364982151413966",
-   "t": "2026-12-10T03:07:12Z",
+   "t": "2026-12-11T23:10:37Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -119,13 +119,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "1c33531f854a19c6",
+   "firma": "8841f84558585c90",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-6f0559a486.png",
    "img_h": "6f0559a486",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-10T17:37:39Z",
+   "t": "2026-12-11T23:10:35Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -143,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "748919d50c7e8051",
+ "info_h": "2d312c945ae13aa0",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "834f14773054c155",
@@ -364,13 +364,13 @@
    "titulo": "[SNK] Snake New Chapter"
   },
   "ufluc-ufl-premier": {
-   "firma": "befcf7b992524ef7",
+   "firma": "8a48a69c37189f77",
    "hilo": "1580729909524041861",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/uflucuflpremier-f518aa1d90.png",
    "img_h": "f518aa1d90",
    "mas": [],
    "msg": "1580729909524041861",
-   "t": "2026-12-10T23:36:19Z",
+   "t": "2026-12-11T23:10:33Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721729"
@@ -527,13 +527,13 @@
    "titulo": "[FRZ] Freestyle Zone"
   },
   "FVS": {
-   "firma": "3c256ae412cc65a2",
+   "firma": "3c064f2a74f14893",
    "hilo": "1576365482129363104",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fvs-6e5e356f28.png",
    "img_h": "6e5e356f28",
    "mas": [],
    "msg": "1576365482129363104",
-   "t": "2026-12-10T23:36:26Z",
+   "t": "2026-12-11T23:10:44Z",
    "tags": [
     "1501024637276917831"
    ],
@@ -581,13 +581,13 @@
    "titulo": "[SNK] Snake Rap"
   },
   "UFLUC": {
-   "firma": "4fc8b701d5c9ec27",
+   "firma": "0893f6d109b33ba3",
    "hilo": "1576365712090472458",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ufluc-73cb968477.png",
    "img_h": "73cb968477",
    "mas": [],
    "msg": "1576365712090472458",
-   "t": "2026-12-10T23:36:30Z",
+   "t": "2026-12-11T23:10:45Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -622,18 +622,18 @@
    "titulo": "[WOF] World Of Freestyle"
   },
   "_fijo": {
-   "firma": "4349ba679f5f5091",
+   "firma": "77e1ca61d9c91e44",
    "hilo": "1576365050703118548",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fijo-10672a8aa2.png",
    "img_h": "10672a8aa2",
    "mas": [],
    "msg": "1576365050703118548",
-   "t": "2026-12-08T06:03:04Z",
+   "t": "2026-12-11T23:10:41Z",
    "tags": [
     "1501625168030863500"
    ],
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-11T22:05:43Z"
+ "t": "2026-12-11T23:10:47Z"
 }

@@ -1258,17 +1258,17 @@
 "temporada"
 ]
 },
-"juasmio": {
+"bau": {
 "rg": "",
 "c": [
-"pais",
 "servidor",
 "temporada"
 ]
 },
-"bau": {
+"juasmio": {
 "rg": "",
 "c": [
+"pais",
 "servidor",
 "temporada"
 ]
@@ -3012,14 +3012,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-24T04:03:22Z",
-"quien": [
-"Rodas"
-],
-"carta": "competitivo"
-},
 {
 "tipo": "rango",
 "t": "2026-10-24T21:45:08Z",
@@ -6569,6 +6561,16 @@
 "Rbk"
 ],
 "carta": "competitivo"
+},
+{
+"tipo": "svmeta",
+"t": "2026-12-11T23:10:06Z",
+"sv": "UFLUC",
+"sem": "2026-12-07",
+"meta": [
+15,
+13
+]
 }
 ],
 "noche_antes": {
@@ -8792,7 +8794,9 @@
 },
 "meta": [
 "2026-12-07",
-[]
+[
+"UFLUC"
+]
 ],
 "top10": {
 "temporada": [
