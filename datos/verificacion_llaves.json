@@ -4,6 +4,7 @@
   "- LIGA INMORTAL -|FRZ|12/11": "2026-11-13T02:24:35Z",
   "- RED BULL REGIONAL CARABAYLLO 2026 -|FDS|22/11": "2026-11-22T16:23:57Z",
   "- THE IMPACT -|FRZ|26/11": "2026-11-27T02:43:08Z",
+  "Dylan no quiere laburar|CHZ|10/12": "2026-12-11T03:24:54Z",
   "ME QUISIERA MORIR PERO NO MULTIVERSE VOL.1|CEU|26/10": "2026-11-15T17:28:00Z",
   "ME QUISIERA MORIR PERO NO MULTIVERSE VOL.1|CEU|27/10": "2026-11-15T17:28:00Z",
   "YYY891|CEU|24/09": "2026-11-15T17:28:00Z",
@@ -476,6 +477,10 @@
   "Dylan no quiere laburar|CHZ|06/12": {
    "min": 37,
    "org": "juega",
+   "v": 1
+  },
+  "Dylan no quiere laburar|CHZ|10/12": {
+   "org": "gana",
    "v": 1
   },
   "EL CAMINO DEL MONJE V.2|DDF|28/10": {
