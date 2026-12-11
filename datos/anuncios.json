@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-11T01:26:06+00:00",
+ "cuando": "2026-12-11T01:56:04+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9425,30 +9425,30 @@
  "oficiales": [
   {
    "servidor": "LKR",
+   "canal": "🐉ANUNCIOS",
+   "tit": "SOLO PASAN LOS DOS PRIMEROS DE CADA GRUPO Y LOS 2 QUE FALTARÍAN SE ELIGEN POR VOTACIÓN",
+   "tx": "",
+   "cuando": "2026-12-11T01:31:19",
+   "msg_id": "1580758851840376853",
+   "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1580758851840376853"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "🐉ANUNCIOS",
+   "tit": "ASI QUEDAN LAS FASES DE GRUPO DE LA FWC 🌐",
+   "tx": "",
+   "cuando": "2026-12-11T01:29:31",
+   "msg_id": "1580758401279860740",
+   "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1580758401279860740"
+  },
+  {
+   "servidor": "LKR",
    "canal": "『🔔』Anuncios",
    "tit": "SE HIZO ESPERAR PERO YA TENEMOS LA TABLA OFICIAL GENTE DE LA JORNADA 2 Y CÓMO SIEMPRE ♾️ E",
    "tx": "",
    "cuando": "2026-12-11T00:49:55",
    "msg_id": "1580748434472833084",
    "link": "https://discord.com/channels/1558611504046153750/1567688556460244992/1580748434472833084"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "🐉ANUNCIOS",
-   "tit": "CAMBIO DE CAPITÁN DE COLOMBIA QUEDA A MAJIZTRAL",
-   "tx": "",
-   "cuando": "2026-12-11T00:29:44",
-   "msg_id": "1580743356491890749",
-   "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1580743356491890749"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "🐉ANUNCIOS",
-   "tit": "EL EQUIPO DE LATAM, ESPECIAL Y OG'S ME MANDAN FOTOS PAL FLAYER",
-   "tx": "",
-   "cuando": "2026-12-11T00:22:34",
-   "msg_id": "1580741552005849131",
-   "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1580741552005849131"
   },
   {
    "servidor": "SGR",
@@ -9695,6 +9695,69 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "Monet 🇨🇳",
+   "quien": "monet_x.",
+   "discord_id": "1501320596485701642",
+   "msg_id": "1580764821983330316",
+   "cuando": "2026-12-11T01:55:02"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "Alright 🇦🇷",
+   "quien": "juanceee_az",
+   "discord_id": "1022290127105564706",
+   "msg_id": "1580763778646016081",
+   "cuando": "2026-12-11T01:50:54"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "SANKABEL",
+   "quien": "sankabelmegaremake6683",
+   "discord_id": "938525117296812052",
+   "msg_id": "1580759541707055205",
+   "cuando": "2026-12-11T01:34:03"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "CINEXFILO 🇻🇪",
+   "quien": "cinexfilosanity",
+   "discord_id": "781971857519804417",
+   "msg_id": "1580758562353848341",
+   "cuando": "2026-12-11T01:30:10"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "Garxzii🇲🇽 última",
+   "quien": "sebs._.fs",
+   "discord_id": "1217564137383526470",
+   "msg_id": "1580758561569636444",
+   "cuando": "2026-12-11T01:30:10"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "yunque la ataraxia 🇻🇪",
+   "quien": "yunquemc_09434",
+   "discord_id": "1422286945593200713",
+   "msg_id": "1580758552228921577",
+   "cuando": "2026-12-11T01:30:07"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "CIRH 11 🇲🇽",
+   "quien": "cirh11rap",
+   "discord_id": "1576856591087706124",
+   "msg_id": "1580758531785629791",
+   "cuando": "2026-12-11T01:30:03"
+  },
   {
    "servidor": "CHZ",
    "canal": "⍣🎙️┋inscripciónvc",
@@ -45631,69 +45694,6 @@
    "discord_id": "897942226955563068",
    "msg_id": "1567018073956032523",
    "cuando": "2026-11-03T03:30:22"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "texto": "global hustler 🇦🇷",
-   "quien": "kaled7370",
-   "discord_id": "949110039426261033",
-   "msg_id": "1567018001482645535",
-   "cuando": "2026-11-03T03:30:05"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "texto": "makmah 🇻🇪",
-   "quien": "makmah_g",
-   "discord_id": "897942226955563068",
-   "msg_id": "1567017241277366342",
-   "cuando": "2026-11-03T03:27:04"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Dominick la tentación 🗣️🇵🇪",
-   "quien": "equisde_xd23",
-   "discord_id": "1439048698142134436",
-   "msg_id": "1567014721268228107",
-   "cuando": "2026-11-03T03:17:03"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "familiafortunayexito 🇫🇷",
-   "quien": "yatusabe_eldeuxss",
-   "discord_id": "1338567692239765617",
-   "msg_id": "1567014525369196605",
-   "cuando": "2026-11-03T03:16:16"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "71🇺🇸 + Tnor🇻🇪",
-   "quien": "provenzaaznevorp",
-   "discord_id": "711076230857752627",
-   "msg_id": "1567011509429731389",
-   "cuando": "2026-11-03T03:04:17"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "texto": "Akuseru 🇦🇷",
-   "quien": "akuseru_dionisio",
-   "discord_id": "1564834243039731832",
-   "msg_id": "1567011084475310112",
-   "cuando": "2026-11-03T03:02:36"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "texto": "Ezze 🇦🇷",
-   "quien": "ezze_2003",
-   "discord_id": "1564832348766343232",
-   "msg_id": "1567010940510146701",
-   "cuando": "2026-11-03T03:02:01"
   }
  ]
 }
