@@ -3046,7 +3046,10 @@
  "meta": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/meta/servidor.webp",
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/meta/sv-ch.webp",
-  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/meta/sv-dra.webp"
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/meta/sv-dra.webp",
+  "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/meta/sv-ffa.webp",
+  "sv-frz": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/meta/sv-frz.webp",
+  "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/meta/sv-sr.webp"
  },
  "meteoro": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/meteoro/servidor.webp",
@@ -3085,7 +3088,8 @@
  "miky": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/miky/servidor.webp",
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/miky/sv-ch.webp",
-  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/miky/sv-dra.webp"
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/miky/sv-dra.webp",
+  "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/miky/sv-ffa.webp"
  },
  "milocolossj": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/milocolossj/servidor.webp",
