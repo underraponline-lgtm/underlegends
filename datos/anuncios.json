@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-11T16:55:54+00:00",
+ "cuando": "2026-12-11T17:25:57+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9695,6 +9695,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Molusco 🇦🇷",
+   "quien": "moluscoanvriento_79058",
+   "discord_id": "1363285354442133778",
+   "msg_id": "1580995837415264328",
+   "cuando": "2026-12-11T17:13:01"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -45685,15 +45694,6 @@
    "discord_id": "897942226955563068",
    "msg_id": "1567295957417197610",
    "cuando": "2026-11-03T21:54:35"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "Dominick el disonantico🇵🇪",
-   "quien": "equisde_xd23",
-   "discord_id": "1439048698142134436",
-   "msg_id": "1567295810813563073",
-   "cuando": "2026-11-03T21:54:00"
   }
  ]
 }
