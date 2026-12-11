@@ -1,22 +1,6 @@
 {
  "_leeme": "El texto de los anuncios que son una imagen, leído por la IA de Cloudflare (/avisos/ocr del Worker), por id del mensaje: así cada afiche se lee una sola vez. Lo escribe bot/anuncios.py. Dlx, 05/10/2026. Se borra a los 30 días.",
  "msgs": {
-  "1569762410963669012": {
-   "texto": "Red Bull\nteito\nCONTRA\nTODOS\n\n1 MC, VARIAS BATALLAS, 1 LOGRO\n\nDDF, | DISCORD\n\n10 DE NOVIEMBRE 2026",
-   "t": "2026-11-10T17:25:20"
-  },
-  "1569763532411764899": {
-   "texto": "",
-   "t": "2026-11-10T17:25:18"
-  },
-  "1569841503675752579": {
-   "texto": "Red Bull\nLEONAR-T\nVERSUS\nTODOS\n\n1 MC. 200 BATALLAS. 1 RETO\n\nLEONAR-T | VERSUS TODOS\nLABORAL CIUDAD DE LA CULTURA\nCREW DISCO\nREDBULL.COM/LEONAR-TCONTRATODOS\n\nlaboral\nciudad de la cultura",
-   "t": "2026-11-10T22:55:33"
-  },
-  "1569927138017157151": {
-   "texto": "Red Bull\nCALÍZ\nCONTRA\nTODOS\nLKR | CALÍZ\nCUPOS ILIMITADOS",
-   "t": "2026-11-11T04:25:30"
-  },
   "1569944996474388481": {
    "texto": "EL ULTIMO DIA DE DDF\nDIMENSIÓN DEL FREESTYLE - LIGA GLOBAL\n\nCUARTOS\nAdriagner - \nTormen -\nTeito - \nSourlate -\nEvangeline -\nMiniboy\nGoblin -\nCJ -\n\nSEMIFINALES\nAdriagner -\nSourlate -\nMiniboy -\nGoblin -\n\nFINAL\nAdriagner -\nGoblin -\n\nCAMPEÓN ADRIAGNER",
    "t": "2026-11-11T05:25:12"
@@ -328,6 +312,10 @@
   "1580482603138547714": {
    "texto": "FREESTYLE WORLDCUP\nFASE DE GRUPOS\n\nGRUPO A\nCHILE\nMÉXICO\nURUGUAY\nPERÚ\n\nGRUPO B\nECUADOR\nARGENTINA\nVENEZUELA\nCOLOMBIA",
    "t": "2026-12-10T07:25:39"
+  },
+  "1580758401279860740": {
+   "texto": "FREESTYLE WORLDCUP 2026 BY URGOL BOOSTER\nPREDICCIONES\nFASE DE GRUPOS\nGRUPO A\nESPAÑA\nVENEZUELA\nCOLOMBIA\nLATAM\nGRUPO B\nURUGUAY\nCHILE\nESPECIAL\nARGENTINA\nGRUPO C\nCARIBE\nMÉXICO\nECUADOR\nPERÚ",
+   "t": "2026-12-11T04:55:26"
   }
  }
 }
