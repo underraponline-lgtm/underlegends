@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-10T22:40:37Z",
+ "cuando": "2026-12-11T00:11:18Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 315.1,
+ "dur_s": 1976.3,
  "pasos": [
   {
    "n": "2f",
@@ -21,67 +21,67 @@
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.6
+   "s": 0.5
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 16.4
+   "s": 15.7
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 57.9
+   "s": 35.5
   },
   {
    "n": "5",
-   "que": "tanda 1 de 1 · 15 persona(s)",
+   "que": "tanda 1 de 2 · 40 persona(s)",
    "ok": true,
-   "s": 106.5
+   "s": 1690.9
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 69.4
+   "s": 162.8
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 61.3
+   "s": 69.0
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "778",
-  "nombre": "COMPETENCIA 1 VS 1",
-  "sv": "LKR",
-  "dia": "2026-11-12"
+  "n": "779",
+  "nombre": "Dylan no quiere laburar",
+  "sv": "CHZ",
+  "dia": "2026-12-06"
  },
  "cuotas": {
   "kv": {
-   "write": 536,
-   "read": 31327
+   "write": 16,
+   "read": 193
   },
   "objeto": {
-   "leidas": 2552975,
-   "escritas": 51269,
-   "pedidos": 27813
+   "leidas": 32676,
+   "escritas": 1058,
+   "pedidos": 259
   },
   "worker": {
-   "pedidos": 22185,
+   "pedidos": 22121,
    "errores": 0,
-   "sub": 29959,
+   "sub": 30107,
    "cortados": 0,
-   "p50_ms": 1.2,
-   "p99_ms": 19.34,
+   "p50_ms": 1.21,
+   "p99_ms": 19.32,
    "cpu": {
-    "total": 51949,
-    "objeto_10": 2261,
-    "worker_10": 1456
+    "total": 51940,
+    "objeto_10": 2257,
+    "worker_10": 1464
    }
   },
   "r2": {
