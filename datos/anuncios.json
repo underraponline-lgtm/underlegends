@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-11T16:26:20+00:00",
+ "cuando": "2026-12-11T16:55:54+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9695,6 +9695,42 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Efimero",
+   "quien": "efimero001",
+   "discord_id": "742442337028014090",
+   "msg_id": "1580990642195144857",
+   "cuando": "2026-12-11T16:52:22"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "yo🇪🇸",
+   "quien": "marcosq_14",
+   "discord_id": "1294600140815990858",
+   "msg_id": "1580987838701506582",
+   "cuando": "2026-12-11T16:41:14"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Cast🇪🇸",
+   "quien": "castinstreal",
+   "discord_id": "1242363767057027092",
+   "msg_id": "1580985963079803041",
+   "cuando": "2026-12-11T16:33:46"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "saz🇨🇴",
+   "quien": "sazlaconsistencia",
+   "discord_id": "558872103554646017",
+   "msg_id": "1580985132955734239",
+   "cuando": "2026-12-11T16:30:28"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -45658,42 +45694,6 @@
    "discord_id": "1439048698142134436",
    "msg_id": "1567295810813563073",
    "cuando": "2026-11-03T21:54:00"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "erian",
-   "quien": "deslanofthemind",
-   "discord_id": "1055474244089286706",
-   "msg_id": "1567295689778528368",
-   "cuando": "2026-11-03T21:53:31"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "Sebita🇱🇷",
-   "quien": "malasiafighter",
-   "discord_id": "1357796427191029932",
-   "msg_id": "1567295662540849205",
-   "cuando": "2026-11-03T21:53:24"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "Teo 🇨🇴",
-   "quien": "teitomc.",
-   "discord_id": "1503540314948898937",
-   "msg_id": "1567295592701366313",
-   "cuando": "2026-11-03T21:53:08"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "La matraca traca traca 🇲🇽🇦🇿🎸",
-   "quien": "sebs._.fs",
-   "discord_id": "1217564137383526470",
-   "msg_id": "1567295594832207935",
-   "cuando": "2026-11-03T21:53:08"
   }
  ]
 }
