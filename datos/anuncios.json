@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-10T23:56:15+00:00",
+ "cuando": "2026-12-11T00:26:32+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9424,6 +9424,24 @@
  ],
  "oficiales": [
   {
+   "servidor": "LKR",
+   "canal": "🐉ANUNCIOS",
+   "tit": "EL EQUIPO DE LATAM, ESPECIAL Y OG'S ME MANDAN FOTOS PAL FLAYER",
+   "tx": "",
+   "cuando": "2026-12-11T00:22:34",
+   "msg_id": "1580741552005849131",
+   "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1580741552005849131"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "🐉ANUNCIOS",
+   "tit": "MÁS EQUIPOS PLUS+",
+   "tx": "ESPAÑA 🇪🇦 KRIZ🇪🇦 (C) LATAM🌐 ESPECIAL💢 🇲🇽 (C) @dan666._ 🇲🇽 @last5724 🇺🇾 OG'S☠️",
+   "cuando": "2026-12-11T00:15:44",
+   "msg_id": "1580739831888093366",
+   "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1580739831888093366"
+  },
+  {
    "servidor": "SGR",
    "canal": "【📌】Anuncios",
    "tit": "_🇦🇷 𝐌𝐂𝐎 & 🇦🇷 𝐋𝐎𝐆𝐀𝐍 𝐯𝐬 🇵🇷 𝐉𝐄𝐑𝐄 & 🇵🇷 𝐒𝐎𝐌𝐁𝐑𝐀 — 𝐄𝐗𝐇𝐈𝐁𝐈𝐂𝐈𝐎́𝐍_",
@@ -9458,15 +9476,6 @@
    "cuando": "2026-12-10T15:44:16",
    "msg_id": "1580611117791580173",
    "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1580611117791580173"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "🐉ANUNCIOS",
-   "tit": "COMENZAMOS EL VIERNES",
-   "tx": "🔥 si ⚔️ no",
-   "cuando": "2026-12-10T06:33:46",
-   "msg_id": "1580472580433780867",
-   "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1580472580433780867"
   },
   {
    "servidor": "FFA",
@@ -9539,15 +9548,6 @@
    "cuando": "2026-12-06T18:32:01",
    "msg_id": "1579203781399150743",
    "link": "https://discord.com/channels/838593179187544064/850777668386291712/1579203781399150743"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "🐉ANUNCIOS",
-   "tit": "YA CON ESTO TERMINAMOS A LOS CAPITÁNES EN BREVE MOSTRAREMOS LA LISTA DE LOS POSIBLES CONVO",
-   "tx": "",
-   "cuando": "2026-12-06T03:51:42",
-   "msg_id": "1578982243815137303",
-   "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1578982243815137303"
   },
   {
    "servidor": "CH",
