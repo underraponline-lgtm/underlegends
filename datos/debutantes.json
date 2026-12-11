@@ -2418,7 +2418,7 @@
    "n": 748,
    "sv": "FFA",
    "vence": "2026-12-11T20:57:59+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Kain": {
    "avisado": "2026-10-16",
@@ -2677,7 +2677,7 @@
    "n": 748,
    "sv": "FFA",
    "vence": "2026-12-11T20:57:59+00:00",
-   "vencido": false
+   "vencido": true
   },
   "LGBD": {
    "avisado": "2026-10-29",
@@ -5442,7 +5442,7 @@
    "n": 748,
    "sv": "FFA",
    "vence": "2026-12-11T20:57:59+00:00",
-   "vencido": false
+   "vencido": true
   },
   "masterx": {
    "avisado": "2026-11-18",
