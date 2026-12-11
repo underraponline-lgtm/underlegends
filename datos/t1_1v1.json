@@ -1913,7 +1913,7 @@
   [726, "29/11", "FFA", "cuartos", "mito del coito 🇵🇦", "LRS", "mito del coito 🇵🇦", "LRS"],
   [726, "29/11", "FFA", "cuartos", "Deuxs", "PichulaMc", "Deuxs", "PichulaMc"],
   [726, "29/11", "FFA", "cuartos", "SOUTHSIDEFLAVA🇦🇪", "Guess", "SOUTHSIDEFLAVA🇦🇪", "Guess"],
-  [726, "29/11", "FFA", "cuartos", "OG", "MCO", "OG", "MCO", "Walk-in 1: Mco 🇦🇷"],
+  [726, "29/11", "FFA", "cuartos", "OG", "MCO", "OG", "MCO", "Walk-in 1: MCO 🇦🇷"],
   [726, "29/11", "FFA", "semifinales", "mito del coito 🇵🇦", "SOUTHSIDEFLAVA🇦🇪", "mito del coito 🇵🇦", "SOUTHSIDEFLAVA🇦🇪"],
   [726, "29/11", "FFA", "semifinales", "OG", "Deuxs", "OG", "Deuxs"],
   [726, "29/11", "FFA", "final", "OG", "mito del coito 🇵🇦", "OG", "mito del coito 🇵🇦"],
@@ -2058,6 +2058,10 @@
   [771, "08/12", "FVS", "semifinales", "Bloody prosu saz la conciencia", "Blaxx", "Bloody prosu saz la conciencia", "Blaxx", "ganador: ✅ Decidir; Walk-in 1: Bloody prosu saz la conciencia"],
   [776, "09/12", "FFA", "semifinales", "Agus", "Kaizz", "Agus", "Kaizz"],
   [776, "09/12", "FFA", "semifinales", "Oasis", "Nemi", "Oasis", "Nemi"],
-  [776, "09/12", "FFA", "final", "Oasis", "Agus", "Oasis", "Agus"]
+  [776, "09/12", "FFA", "final", "Oasis", "Agus", "Oasis", "Agus"],
+  [780, "11/12", "FVS", "cuartos", "29 🇦🇷", "ZEKROM 🇻🇪", "29 🇦🇷", "ZEKROM 🇻🇪", "ganador según #veredictos"],
+  [780, "11/12", "FVS", "semifinales", "PichulaMc", "Kusoh", "PichulaMc", "Kusoh", "Walk-in 1: Pichulita mc"],
+  [780, "11/12", "FVS", "semifinales", "Campoy", "Refran", "Campoy", "Refran"],
+  [780, "11/12", "FVS", "final", "PichulaMc", "Campoy", "PichulaMc", "Campoy", "ganador según #veredictos"]
  ]
 }

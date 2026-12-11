@@ -74658,5 +74658,186 @@
    ]
   ],
   "v": 2
+ },
+ "780": {
+  "antes": {
+   "Assuan": [
+    298,
+    83,
+    true
+   ],
+   "Calíz": [
+    40,
+    44,
+    false
+   ],
+   "Campoy": [
+    368,
+    242,
+    true
+   ],
+   "Dios": [
+    26,
+    26,
+    false
+   ],
+   "JJ": [
+    307,
+    120,
+    true
+   ],
+   "Kusoh": [
+    404,
+    291,
+    true
+   ],
+   "Mc Glock": [
+    399,
+    283,
+    true
+   ],
+   "PichulaMc": [
+    4,
+    4,
+    false
+   ],
+   "Refran": [
+    113,
+    152,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "29 🇦🇷",
+    "ZEKROM 🇻🇪",
+    "29 🇦🇷"
+   ],
+   [
+    "Kusoh",
+    "Calíz",
+    "Kusoh"
+   ],
+   [
+    "Kusoh",
+    "JJ",
+    "Kusoh"
+   ],
+   [
+    "Refran",
+    "JZ🇸🇻",
+    "Refran"
+   ],
+   [
+    "Refran",
+    "Mc Glock",
+    "Refran"
+   ],
+   [
+    "Campoy",
+    "Dios",
+    "Campoy"
+   ],
+   [
+    "Campoy",
+    "Assuan",
+    "Campoy"
+   ],
+   [
+    "PichulaMc",
+    "Kusoh",
+    "PichulaMc"
+   ],
+   [
+    "Campoy",
+    "Refran",
+    "Campoy"
+   ],
+   [
+    "PichulaMc",
+    "Campoy",
+    "PichulaMc"
+   ]
+  ],
+  "ev_antes": {
+   "Assuan": 14,
+   "Calíz": 47,
+   "Campoy": 2,
+   "Dios": 36,
+   "JJ": 9,
+   "Kusoh": 4,
+   "Mc Glock": 6,
+   "PichulaMc": 65,
+   "Refran": 7
+  },
+  "fecha": "11/12",
+  "noche": true,
+  "nombre": "El torneo de Carlos",
+  "num": 780,
+  "participantes": 13,
+  "sello": {
+   "PichulaMc": "80b6857bd47b:fc80e10c1b4e"
+  },
+  "sv": "FVS",
+  "t": "2026-12-11T22:25:07Z",
+  "tabla": [
+   [
+    "Campoy",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "PichulaMc",
+    "Campeón",
+    3750
+   ],
+   [
+    "Kusoh",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Refran",
+    "Semifinal",
+    3500
+   ],
+   [
+    "ZEKROM 🇻🇪",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "JJ",
+    "Cuartos",
+    2000
+   ],
+   [
+    "JZ🇸🇻",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mc Glock",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Assuan",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

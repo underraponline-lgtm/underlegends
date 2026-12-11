@@ -612,6 +612,10 @@
 "rg": "C",
 "c": []
 },
+"assuan": {
+"rg": "C",
+"c": []
+},
 "mcarepa": {
 "rg": "",
 "c": [
@@ -649,7 +653,7 @@
 "temporada"
 ]
 },
-"assuan": {
+"jj": {
 "rg": "C",
 "c": []
 },
@@ -926,10 +930,6 @@
 "temporada"
 ]
 },
-"jj": {
-"rg": "",
-"c": []
-},
 "sanito": {
 "rg": "",
 "c": []
@@ -1116,20 +1116,27 @@
 "temporada"
 ]
 },
-"sultan": {
-"rg": "E",
-"c": []
-},
-"cj": {
-"rg": "",
-"c": []
-},
 "refran": {
 "rg": "",
 "c": [
 "servidor",
 "temporada"
 ]
+},
+"sultan": {
+"rg": "E",
+"c": []
+},
+"bau": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
+"cj": {
+"rg": "",
+"c": []
 },
 "erik": {
 "rg": "",
@@ -1258,13 +1265,6 @@
 "temporada"
 ]
 },
-"bau": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "alexi": {
 "rg": "",
 "c": []
@@ -1359,6 +1359,10 @@
 ]
 },
 "lambroggini": {
+"rg": "",
+"c": []
+},
+"campoy": {
 "rg": "",
 "c": []
 },
@@ -1513,10 +1517,6 @@
 "c": []
 },
 "emilioalva": {
-"rg": "",
-"c": []
-},
-"campoy": {
 "rg": "",
 "c": []
 },
@@ -3011,15 +3011,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-10-24T03:29:28Z",
-"quien": [
-"BTRX"
-],
-"rg": "C",
-"primero": true
-},
 {
 "tipo": "rango",
 "t": "2026-10-24T04:03:22Z",
@@ -6569,6 +6560,15 @@
 ],
 "rk": "temporada",
 "pos": 9
+},
+{
+"tipo": "rango",
+"t": "2026-12-11T22:36:17Z",
+"quien": [
+"JJ"
+],
+"rg": "C",
+"primero": true
 }
 ],
 "noche_antes": {
@@ -7562,108 +7562,6 @@
 }
 },
 "noches": {
-"2026-11-26": {
-"tipo": "resnoche",
-"t": "2026-11-27T08:00:00Z",
-"dia": "2026-11-26",
-"eventos": 4,
-"part": 43,
-"campeones": [
-{
-"ev": "EL PARAISO DEL INFRAMUNDO",
-"sv": "DDF",
-"ll": 700,
-"quien": [
-[
-"Sakro",
-""
-]
-]
-},
-{
-"ev": "- THE IMPACT -",
-"sv": "FRZ",
-"ll": 699,
-"quien": [
-[
-"Geoka",
-"geoka"
-]
-]
-},
-{
-"ev": "NOCTURNA STYLE 2 everyone",
-"sv": "DDS",
-"ll": 714,
-"quien": [
-[
-"MaYeuTyK",
-"mayeutyk"
-]
-]
-},
-{
-"ev": "mesi",
-"sv": "FFA",
-"ll": 715,
-"quien": [
-[
-"Oasis",
-"oasis"
-]
-]
-}
-],
-"suman": [
-{
-"n": "Sakro",
-"k": "",
-"pts": 10000,
-"ev": 1
-},
-{
-"n": "Kuni",
-"k": "kuni",
-"pts": 8750,
-"ev": 2
-},
-{
-"n": "Geoka",
-"k": "geoka",
-"pts": 7500,
-"ev": 1
-}
-],
-"suben": [
-{
-"n": "Sakro",
-"k": "",
-"de": 706,
-"a": 362
-},
-{
-"n": "Tayo",
-"k": "",
-"de": 785,
-"a": 509
-},
-{
-"n": "Mato  🇧🇴",
-"k": "",
-"de": 573,
-"a": 442
-}
-],
-"sorpresas": [
-{
-"n": "Sakro",
-"k": "",
-"que": "primer",
-"ev": "EL PARAISO DEL INFRAMUNDO",
-"desde": 706
-}
-]
-},
 "2026-11-27": {
 "tipo": "resnoche",
 "t": "2026-11-28T08:00:00Z",
@@ -8783,6 +8681,67 @@
 "desde": 181
 }
 ]
+},
+"2026-12-11": {
+"tipo": "resnoche",
+"t": "2026-12-12T08:00:00Z",
+"dia": "2026-12-11",
+"eventos": 1,
+"part": 13,
+"campeones": [
+{
+"ev": "El torneo de Carlos",
+"sv": "FVS",
+"ll": 780,
+"quien": [
+[
+"PichulaMc",
+"pichulamc"
+]
+]
+}
+],
+"suman": [
+{
+"n": "Campoy",
+"k": "campoy",
+"pts": 5000,
+"ev": 1
+},
+{
+"n": "PichulaMc",
+"k": "pichulamc",
+"pts": 3750,
+"ev": 1
+},
+{
+"n": "Kusoh",
+"k": "",
+"pts": 3500,
+"ev": 1
+}
+],
+"suben": [
+{
+"n": "Mc Glock",
+"k": "",
+"de": 399,
+"a": 359
+},
+{
+"n": "Kusoh",
+"k": "",
+"de": 404,
+"a": 365
+},
+{
+"n": "Campoy",
+"k": "campoy",
+"de": 368,
+"a": 336
+}
+],
+"sorpresas": []
 }
 },
 "extra": {
@@ -8856,7 +8815,7 @@
 "racha": {
 "makmah": 0,
 "oasis": 7,
-"pichulamc": 0,
+"pichulamc": 1,
 "erian": 1,
 "praiseriza": 0,
 "snow": 2,
@@ -8939,7 +8898,7 @@
 "cinexfilo": 0,
 "kravitz": 1,
 "motera": 1,
-"jj": 3,
+"jj": 0,
 "player": 0,
 "ariaxer": 0,
 "jult": 0,
@@ -8991,7 +8950,7 @@
 "evangeline": 0,
 "leyenda": 0,
 "blitz": 3,
-"assuan": 1,
+"assuan": 0,
 "prosu": 1,
 "rt": 0,
 "juasmio": 1,
@@ -9038,7 +8997,7 @@
 "dantemx": 0,
 "yor": 0,
 "eze": 2,
-"campoy": 1,
+"campoy": 2,
 "doc": 0,
 "letrao": 2,
 "number": 1,

@@ -363,8 +363,7 @@
     "pts": 7225,
     "racha": "0/0",
     "tg": {
-     "fund": true,
-     "llave": true
+     "fund": true
     }
    },
    "URBF": {
@@ -1556,12 +1555,12 @@
    },
    "FVS": {
     "duelos": "1/2",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
     "ovr": 45,
     "pod": 1,
-    "pts": 10000,
-    "racha": "1/1",
+    "pts": 14000,
+    "racha": "0/1",
     "tg": {
      "fin": 1,
      "nuevo": true
@@ -2703,11 +2702,11 @@
    },
    "FVS": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 1031,
+    "pts": 5031,
     "racha": "0/0",
     "tg": {
      "nuevo": true
@@ -2794,6 +2793,19 @@
    }
   },
   "Campoy": {
+   "FVS": {
+    "duelos": "1/2",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 10000,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
+   },
    "URBF": {
     "duelos": "4/5",
     "ev": 2,
@@ -4508,11 +4520,11 @@
    },
    "FVS": {
     "duelos": "0/3",
-    "ev": 3,
+    "ev": 4,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 45,
     "pod": 0,
-    "pts": 10600,
+    "pts": 14600,
     "racha": "0/0",
     "tg": {
      "llave": true,
@@ -7896,6 +7908,18 @@
      "fin": 2
     }
    },
+   "FVS": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   },
    "URBF": {
     "duelos": "4/4",
     "ev": 1,
@@ -7994,6 +8018,20 @@
     "pod": 0,
     "pts": 11250,
     "racha": "0/1"
+   }
+  },
+  "JZ🇸🇻": {
+   "FVS": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "Jaber": {
@@ -9351,12 +9389,12 @@
   },
   "Kusoh": {
    "FVS": {
-    "duelos": "",
-    "ev": 1,
+    "duelos": "0/1",
+    "ev": 2,
     "oro": 0,
-    "ovr": 43,
+    "ovr": 44,
     "pod": 0,
-    "pts": 13125,
+    "pts": 20125,
     "racha": "0/0"
    },
    "LKR": {
@@ -12177,6 +12215,18 @@
     "pts": 2000,
     "racha": "0/0"
    },
+   "FVS": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   },
    "LKR": {
     "duelos": "",
     "ev": 1,
@@ -14798,6 +14848,19 @@
      "fund": true
     }
    },
+   "FVS": {
+    "duelos": "2/2",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 7500,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
+   },
    "LKR": {
     "duelos": "",
     "ev": 1,
@@ -15560,12 +15623,12 @@
     }
    },
    "FVS": {
-    "duelos": "3/6",
-    "ev": 3,
+    "duelos": "3/7",
+    "ev": 4,
     "oro": 0,
     "ovr": 47,
     "pod": 2,
-    "pts": 18600,
+    "pts": 25600,
     "racha": "0/2",
     "tg": {
      "fin": 1,
@@ -19612,6 +19675,20 @@
     "racha": "0/0",
     "tg": {
      "fund": true
+    }
+   }
+  },
+  "ZEKROM 🇻🇪": {
+   "FVS": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
     }
    }
   },

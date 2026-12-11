@@ -528,7 +528,7 @@
    "v": 1
   },
   "El torneo de Carlos|FVS|11/12": {
-   "min": 29,
+   "min": 50,
    "v": 1
   },
   "Enfrentamiento|LKR|22/11": {
@@ -742,6 +742,11 @@
   },
   "HEINEKEN FREE|FFA|09/12": {
    "min": 83,
+   "v": 1
+  },
+  "HIPNOSIS BATTELS|UFLUC|11/12": {
+   "min": 33,
+   "org": "juega",
    "v": 1
   },
   "HOOD BATTELS|UFLUC|14/11": {

@@ -71421,7 +71421,7 @@
        "MCO"
       ],
       "OG",
-      "Walk-in 1: Mco 🇦🇷"
+      "Walk-in 1: MCO 🇦🇷"
      ]
     ],
     "r": "Cuartos"
@@ -72974,7 +72974,7 @@
        "Vilca"
       ],
       "MCO, Millonari-O, Snow",
-      "triple (7 bandas, pasan 3); también pasa: Millonari-O / Snow🇨🇴; Drafteado: Mco 🇦🇷"
+      "triple (7 bandas, pasan 3); también pasa: Millonari-O / Snow🇨🇴; Drafteado: MCO 🇦🇷"
      ],
      [
       [
@@ -75077,7 +75077,7 @@
        "Yunque la Ataraxia"
       ],
       "MCO",
-      "triple (3 bandas); Drafteado: Mco 🇦🇷"
+      "triple (3 bandas); Drafteado: MCO 🇦🇷"
      ],
      [
       [
@@ -80264,6 +80264,155 @@
   "ver": {
    "min": 37,
    "org": "juega",
+   "v": 1
+  }
+ },
+ "780": {
+  "dia": "2026-12-11",
+  "escala": "8-15",
+  "fecha": "11/12",
+  "links": [
+   "https://discord.com/channels/1283205153624952975/1337126410354950195/1581055986280435756"
+  ],
+  "n": 780,
+  "nombre": "El torneo de Carlos",
+  "participantes": 13,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "29 🇦🇷",
+       "ZEKROM 🇻🇪"
+      ],
+      "29 🇦🇷",
+      "ganador según #veredictos"
+     ],
+     [
+      [
+       "Kusoh",
+       "Calíz",
+       "JJ"
+      ],
+      "Kusoh",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Refran",
+       "JZ🇸🇻",
+       "Mc Glock"
+      ],
+      "Refran",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Campoy",
+       "Dios",
+       "Assuan"
+      ],
+      "Campoy",
+      "triple (3 bandas)"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "PichulaMc",
+       "Kusoh"
+      ],
+      "PichulaMc",
+      "Walk-in 1: Pichulita mc"
+     ],
+     [
+      [
+       "Campoy",
+       "Refran"
+      ],
+      "Campoy",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "PichulaMc",
+       "Campoy"
+      ],
+      "PichulaMc",
+      "ganador según #veredictos"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FVS",
+  "tabla": [
+   [
+    "Campoy",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "PichulaMc",
+    "Campeón",
+    3750
+   ],
+   [
+    "Kusoh",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Refran",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Assuan",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "JJ",
+    "Cuartos",
+    2000
+   ],
+   [
+    "JZ🇸🇻",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mc Glock",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ZEKROM 🇻🇪",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 50,
    "v": 1
   }
  }
