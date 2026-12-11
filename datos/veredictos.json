@@ -16658,6 +16658,47 @@
      []
     ]
    ]
+  },
+  "1580314228110270696": {
+   "id": "1580314228110270696",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796846672800,
+   "ed": 1796847434030,
+   "texto": "`[ SEMIFINALES ]`\n⌞KAIS⌝ 🆚 ⌞AGUS⌝\n⌞PARK JI SUNG⌝ 🆚 ⌞NEMI⌝\n`[ FINAL ]`\n⌞AGUS⌝ 🆚 ⌞LAMBRO⌝",
+   "batallas": [
+    [
+     "SEMIFINALES",
+     [
+      "KAIS",
+      "AGUS"
+     ],
+     "AGUS",
+     "veredicto",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "PARK JI SUNG",
+      "NEMI"
+     ],
+     "PARK JI SUNG",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "AGUS",
+      "LAMBRO"
+     ],
+     "LAMBRO",
+     "veredicto",
+     []
+    ]
+   ]
   }
  }
 }
