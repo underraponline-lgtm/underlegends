@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-11T19:52:31Z",
+ "cuando": "2026-12-11T20:06:32Z",
  "trabajo": "escuchar",
  "codigo": 0,
- "dur_s": 669.5,
+ "dur_s": 783.5,
  "pasos": [
   {
    "n": "0a",
@@ -27,25 +27,25 @@
    "n": "0c",
    "que": "lo corregido desde los reportes",
    "ok": true,
-   "s": 1.7
+   "s": 1.5
   },
   {
    "n": "1",
    "que": "las llaves cargadas, al buzón (datos/entrada_buzon.json)",
    "ok": true,
-   "s": 101.3
+   "s": 102.9
   },
   {
    "n": "1c",
    "que": "las vitrinas del Oficial",
    "ok": true,
-   "s": 66.6
+   "s": 73.0
   },
   {
    "n": "1a",
    "que": "la cola del bot (`/card` de quien no está), al Sheet",
    "ok": true,
-   "s": 0.4
+   "s": 14.4
   },
   {
    "n": "1a1",
@@ -57,43 +57,43 @@
    "n": "1a2",
    "que": "el país y el Miembro de DRA, solos",
    "ok": true,
-   "s": 17.9
+   "s": 21.9
   },
   {
    "n": "1b",
    "que": "quién está verificado y en qué servidores, desde Discord",
-   "ok": false,
-   "s": 72.1
+   "ok": true,
+   "s": 78.5
   },
   {
    "n": "1b2",
    "que": "quién está en la llamada (sólo con un evento en vivo)",
    "ok": true,
-   "s": 1.4
+   "s": 2.1
   },
   {
    "n": "2",
    "que": "el padrón y los pools, desde el Sheet",
    "ok": true,
-   "s": 1.3
+   "s": 6.0
   },
   {
    "n": "2b0",
    "que": "el Writing Challenge de FFA",
    "ok": true,
-   "s": 0.6
+   "s": 0.7
   },
   {
    "n": "2b",
    "que": "Most Wanted",
    "ok": true,
-   "s": 0.2
+   "s": 0.1
   },
   {
    "n": "2b2",
    "que": "las insignias",
    "ok": true,
-   "s": 0.9
+   "s": 0.8
   },
   {
    "n": "2b3",
@@ -105,7 +105,7 @@
    "n": "2b3d",
    "que": "los paneles de DRA",
    "ok": true,
-   "s": 0.6
+   "s": 0.7
   },
   {
    "n": "2b3b",
@@ -117,31 +117,31 @@
    "n": "2b3c",
    "que": "el reto del debut",
    "ok": true,
-   "s": 2.7
+   "s": 2.4
   },
   {
    "n": "2b4",
    "que": "el precio por cabeza",
    "ok": true,
-   "s": 0.9
+   "s": 1.2
   },
   {
    "n": "2b4b",
    "que": "el Pase de rapero",
    "ok": true,
-   "s": 0.9
+   "s": 2.5
   },
   {
    "n": "2b4b2",
    "que": "los roles del Pase y de las crews",
    "ok": true,
-   "s": 6.6
+   "s": 9.1
   },
   {
    "n": "2b4b3",
    "que": "el buzón en hilos privados de DRA",
    "ok": true,
-   "s": 6.3
+   "s": 7.9
   },
   {
    "n": "2b5",
@@ -159,19 +159,19 @@
    "n": "2b6",
    "que": "los apodos (/apodo)",
    "ok": true,
-   "s": 77.8
+   "s": 89.3
   },
   {
    "n": "2b7",
    "que": "el rol de rango en DRA",
    "ok": true,
-   "s": 5.4
+   "s": 6.7
   },
   {
    "n": "2b8",
    "que": "las batallas en video",
    "ok": true,
-   "s": 4.7
+   "s": 10.3
   },
   {
    "n": "2b8b",
@@ -183,13 +183,13 @@
    "n": "2b8c",
    "que": "las promociones",
    "ok": true,
-   "s": 2.8
+   "s": 8.2
   },
   {
    "n": "2b8d",
    "que": "los MES AWARDS",
    "ok": true,
-   "s": 84.8
+   "s": 98.9
   },
   {
    "n": "2b8e",
@@ -201,43 +201,43 @@
    "n": "2b8f",
    "que": "los tiers",
    "ok": true,
-   "s": 11.9
+   "s": 14.1
   },
   {
    "n": "2b8g",
    "que": "los primerizos",
    "ok": true,
-   "s": 0.6
+   "s": 0.7
   },
   {
    "n": "2b8g2",
    "que": "los inactivos",
    "ok": true,
-   "s": 5.3
+   "s": 6.2
   },
   {
    "n": "2b8g2b",
    "que": "fuera el Invitado a los verificados",
    "ok": true,
-   "s": 5.5
+   "s": 6.4
   },
   {
    "n": "2b8g3",
    "que": "los que vuelven",
    "ok": true,
-   "s": 4.8
+   "s": 6.1
   },
   {
    "n": "2b8g4",
    "que": "el banco de los juegos de ULAYA",
    "ok": true,
-   "s": 0.2
+   "s": 0.3
   },
   {
    "n": "2b8g4b",
    "que": "las dinámicas de DRA, a los 3.100",
    "ok": true,
-   "s": 0.3
+   "s": 0.4
   },
   {
    "n": "2b8g5",
@@ -255,7 +255,7 @@
    "n": "2b8g7",
    "que": "el muro de campeones",
    "ok": true,
-   "s": 0.5
+   "s": 0.4
   },
   {
    "n": "2b8h",
@@ -303,13 +303,13 @@
    "n": "2b9",
    "que": "las ligas",
    "ok": true,
-   "s": 48.6
+   "s": 49.5
   },
   {
    "n": "2b9b",
    "que": "el ascenso de cada servidor",
    "ok": true,
-   "s": 2.2
+   "s": 2.7
   },
   {
    "n": "2b9c",
@@ -327,13 +327,13 @@
    "n": "2b11",
    "que": "el kit de cada servidor",
    "ok": true,
-   "s": 8.8
+   "s": 10.1
   },
   {
    "n": "2c",
    "que": "la web",
    "ok": true,
-   "s": 62.2
+   "s": 62.3
   },
   {
    "n": "2c2",
@@ -345,7 +345,7 @@
    "n": "2c2f",
    "que": "los foros de DRA",
    "ok": true,
-   "s": 0.1
+   "s": 25.1
   },
   {
    "n": "2c3",
@@ -357,7 +357,7 @@
    "n": "2d",
    "que": "lo contestado en ✅ Decidir, y los alias de la hoja AKAs",
    "ok": true,
-   "s": 19.1
+   "s": 18.7
   },
   {
    "n": "2e",
@@ -375,13 +375,13 @@
    "n": "2f",
    "que": "las fotos que faltan, de Discord a R2",
    "ok": true,
-   "s": 5.8
+   "s": 6.1
   },
   {
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 0.9
+   "s": 0.8
   },
   {
    "n": "2f3",
@@ -393,15 +393,10 @@
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 16.1
+   "s": 15.7
   }
  ],
- "fallas": [
-  {
-   "paso": "1b",
-   "que": "bot/apodos_sheet.py --guardar"
-  }
- ],
+ "fallas": [],
  "decidir": 480,
  "ultimo_evento": {
   "n": "779",
@@ -411,7 +406,7 @@
  },
  "retencion": {
   "v": 1,
-  "cuando": "2026-12-11T19:43:09Z",
+  "cuando": "2026-12-11T19:58:27Z",
   "definicion": "jugó otro evento, otro día, dentro de los 14 días de su primero",
   "jugadores": 999,
   "un_evento": 528,
@@ -493,31 +488,31 @@
  },
  "cuotas": {
   "kv": {
-   "write": 492,
-   "read": 24691
+   "write": 506,
+   "read": 25195
   },
   "objeto": {
-   "leidas": 1773669,
-   "escritas": 36048,
-   "pedidos": 18555
+   "leidas": 1880026,
+   "escritas": 37632,
+   "pedidos": 19425
   },
   "worker": {
-   "pedidos": 19014,
+   "pedidos": 19302,
    "errores": 0,
-   "sub": 25781,
+   "sub": 26157,
    "cortados": 0,
-   "p50_ms": 1.36,
-   "p99_ms": 21.55,
+   "p50_ms": 1.34,
+   "p99_ms": 21.47,
    "cpu": {
-    "total": 44944,
-    "objeto_10": 1973,
-    "worker_10": 1617
+    "total": 45574,
+    "objeto_10": 1976,
+    "worker_10": 1592
    }
   },
   "r2": {
-   "objetos": 20743,
-   "gb": 3.039,
-   "ts": 1796976272
+   "objetos": 20767,
+   "gb": 3.045,
+   "ts": 1797019610
   }
  }
 }

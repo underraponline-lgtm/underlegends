@@ -408,13 +408,13 @@
    "titulo": "[CEU] FMS Ceuta"
   },
   "CH": {
-   "firma": "d2f939b2a5406a2c",
+   "firma": "d8a36952b96917ba",
    "hilo": "1576365198757859348",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ch-1c4c60e7d5.png",
    "img_h": "1c4c60e7d5",
    "mas": [],
    "msg": "1576365198757859348",
-   "t": "2026-12-09T00:37:17Z",
+   "t": "2026-12-11T20:05:46Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -595,13 +595,13 @@
    "titulo": "[UFL] Under Freestyle Legion"
   },
   "URBF": {
-   "firma": "d3e331507e2d99a4",
+   "firma": "4715d291bb613e4e",
    "hilo": "1576365251329401042",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/urbf-9e2395aeeb.png",
    "img_h": "9e2395aeeb",
    "mas": [],
    "msg": "1576365251329401042",
-   "t": "2026-12-03T18:04:48Z",
+   "t": "2026-12-11T20:05:48Z",
    "tags": [
     "1501024626937954375",
     "1576364121161732117"
@@ -635,5 +635,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-11T19:04:07Z"
+ "t": "2026-12-11T20:05:49Z"
 }
