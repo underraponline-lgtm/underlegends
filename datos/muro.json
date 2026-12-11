@@ -804,16 +804,16 @@
 "temporada"
 ]
 },
-"artezzy": {
-"rg": "",
+"gus": {
+"rg": "D",
 "c": [
 "competitivo",
 "servidor",
 "temporada"
 ]
 },
-"gus": {
-"rg": "D",
+"artezzy": {
+"rg": "",
 "c": [
 "competitivo",
 "servidor",
@@ -1120,13 +1120,6 @@
 "rg": "E",
 "c": []
 },
-"bau": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "cj": {
 "rg": "",
 "c": []
@@ -1261,6 +1254,13 @@
 "rg": "",
 "c": [
 "pais",
+"servidor",
+"temporada"
+]
+},
+"bau": {
+"rg": "",
+"c": [
 "servidor",
 "temporada"
 ]
