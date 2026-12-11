@@ -16562,6 +16562,102 @@
      []
     ]
    ]
+  },
+  "1580307917117333617": {
+   "id": "1580307917117333617",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1796845168142,
+   "ed": 1796847434030,
+   "texto": "`[ CUARTOS ]`\n⌞YO MC+LAUNOK⌝ 🆚 ⌞KAIZ⌝ 🆚 ⌞RFRAN⌝\n⌞X (YO MC+LAUNOK⌝ 🆚 ⌞KAIZ)⌝\n⌞ZAFEYN⌝ 🆚 ⌞AGUS⌝ 🆚 ⌞OKAM⌝\n⌞NEMI⌝ 🆚 ⌞JOACO⌝ 🆚 ⌞ANDRES⌝\n⌞KEIDER ADRIAGNER⌝ 🆚 ⌞PARK JI SUNG⌝ 🆚 ⌞CINEXFILO⌝ 🆚 ⌞VLADE⌝\n`[ SEMIFINALES ]`\n⌞KAIS⌝ 🆚 ⌞AGUS⌝\n⌞PARK JI SUNG⌝ 🆚 ⌞NEMI⌝\n`[ FINAL ]`\n⌞AGUS⌝ 🆚 ⌞LAMBRO⌝",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "YO MC+LAUNOK",
+      "KAIZ",
+      "RFRAN"
+     ],
+     null,
+     "no aparece nadie después",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "X (YO MC+LAUNOK",
+      "KAIZ)"
+     ],
+     "KAIZ)",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "ZAFEYN",
+      "AGUS",
+      "OKAM"
+     ],
+     "AGUS",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "NEMI",
+      "JOACO",
+      "ANDRES"
+     ],
+     "NEMI",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "KEIDER ADRIAGNER",
+      "PARK JI SUNG",
+      "CINEXFILO",
+      "VLADE"
+     ],
+     "PARK JI SUNG",
+     "veredicto",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "KAIS",
+      "AGUS"
+     ],
+     "AGUS",
+     "veredicto",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "PARK JI SUNG",
+      "NEMI"
+     ],
+     "PARK JI SUNG",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "AGUS",
+      "LAMBRO"
+     ],
+     "LAMBRO",
+     "veredicto",
+     []
+    ]
+   ]
   }
  }
 }
