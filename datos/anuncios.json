@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-11T02:25:50+00:00",
+ "cuando": "2026-12-11T02:56:21+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9695,6 +9695,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "Sylver 🇪🇨",
+   "quien": "yexiu2993",
+   "discord_id": "428715676979429386",
+   "msg_id": "1580774669370531871",
+   "cuando": "2026-12-11T02:34:10"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "MTS🇨🇴",
+   "quien": "matias_0017",
+   "discord_id": "1252819416647729187",
+   "msg_id": "1580774379325759519",
+   "cuando": "2026-12-11T02:33:01"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "Ikigai 🇨🇴",
+   "quien": "steven011667",
+   "discord_id": "1534739844897574923",
+   "msg_id": "1580773693511049256",
+   "cuando": "2026-12-11T02:30:17"
+  },
   {
    "servidor": "CHZ",
    "canal": "⍣🎙️┋inscripciónvc",
@@ -45667,33 +45694,6 @@
    "discord_id": "1237192883535216715",
    "msg_id": "1567026917205614723",
    "cuando": "2026-11-03T04:05:31"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "texto": "Kaizz🇦🇷",
-   "quien": "renzoschmunk76",
-   "discord_id": "432983360932020224",
-   "msg_id": "1567026670886588618",
-   "cuando": "2026-11-03T04:04:32"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "texto": "Lucho🇦🇷",
-   "quien": "luuchoooo",
-   "discord_id": "883943680304635954",
-   "msg_id": "1567020847061799044",
-   "cuando": "2026-11-03T03:41:23"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📜—inscripciones",
-   "texto": "Pipe🇨🇱",
-   "quien": "x.pipe.x2.09590",
-   "discord_id": "732777259244453938",
-   "msg_id": "1567020821367754843",
-   "cuando": "2026-11-03T03:41:17"
   }
  ]
 }
