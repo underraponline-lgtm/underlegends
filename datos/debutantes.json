@@ -3131,6 +3131,17 @@
    "vence": "2026-12-14T03:31:49+00:00",
    "vencido": false
   },
+  "Mark": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-14T04:32:52+00:00",
+   "did": "1471344428064178248",
+   "evento": "COMPE CHOP NUEVO CEO",
+   "n": 656,
+   "sv": "CH",
+   "vence": "2026-11-21T04:32:52+00:00",
+   "vencido": true
+  },
   "Martines": {
    "avisado_cumplido": "2026-12-02",
    "con": 732,

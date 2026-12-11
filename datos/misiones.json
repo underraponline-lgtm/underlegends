@@ -9820,6 +9820,13 @@
      0,
      0
     ],
+    "Mark": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
     "Masino": [
      1,
      1,
@@ -12255,11 +12262,11 @@
     ],
     [
      "caza",
-     "Gánale un duelo a Miniboy",
+     "Gánale un duelo a Mito",
      "caza",
      1,
      800,
-     "Miniboy"
+     "Mito"
     ],
     [
      "dorado",
@@ -14690,6 +14697,12 @@
      null,
      0
     ],
+    "Mark": [
+     "K1NGT0",
+     "escena",
+     null,
+     0
+    ],
     "Mark98": [
      "MCO",
      "revancha",
@@ -16366,7 +16379,7 @@
      1,
      3,
      4,
-     0,
+     1,
      0
     ],
     "Eber": [
@@ -16534,7 +16547,7 @@
      1,
      3,
      4,
-     0,
+     1,
      0
     ],
     "Julix": [
@@ -16716,7 +16729,7 @@
      1,
      0,
      2,
-     0,
+     1,
      0
     ],
     "MD": [
@@ -16849,7 +16862,7 @@
      0,
      1,
      2,
-     0,
+     1,
      0
     ],
     "NC": [
@@ -17528,7 +17541,7 @@
     "Drexx": 300,
     "Dynoco": 300,
     "Dyzz": 300,
-    "EIDP": 900,
+    "EIDP": 1700,
     "Eber": 300,
     "EmiZor": 300,
     "Erian": 900,
@@ -17544,7 +17557,7 @@
     "Itohimo": 600,
     "Ivan": 300,
     "JOSHU": 300,
-    "Julda": 900,
+    "Julda": 1700,
     "Julix": 300,
     "Kaizz": 300,
     "Keider": 900,
@@ -17562,7 +17575,7 @@
     "Lobatn": 300,
     "Lord Viruzz": 300,
     "Luzzano": 300,
-    "MCO": 300,
+    "MCO": 1100,
     "MD": 300,
     "METRO": 300,
     "MaYeuTyK": 900,
@@ -17576,6 +17589,7 @@
     "Minis": 300,
     "Mito": 900,
     "Monet": 300,
+    "Mr.Kude": 800,
     "NC": 300,
     "NXUZ": 300,
     "Nickinicolebana 🇦🇷": 300,
@@ -22843,7 +22857,7 @@
      ],
      "s": [
       "FFA",
-      "DDS"
+      "CH"
      ]
     },
     "Molt": {
@@ -25978,7 +25992,7 @@
   "Dynoco": 3700,
   "Dyzz": 3700,
   "EGI": 300,
-  "EIDP": 5300,
+  "EIDP": 6100,
   "EL MOTOR V8": 1000,
   "EL PIBE 🇦🇷": 600,
   "Eber": 300,
@@ -26056,7 +26070,7 @@
   "Joven shenlong": 300,
   "Juanpa": 600,
   "Juasmio": 1900,
-  "Julda": 1500,
+  "Julda": 2300,
   "Julix": 900,
   "Julix🇧🇴": 1000,
   "Jult": 600,
@@ -26113,7 +26127,7 @@
   "MATICERNA": 300,
   "MATUK 🇦🇷": 1300,
   "MCNadie": 2400,
-  "MCO": 14300,
+  "MCO": 15100,
   "MD": 600,
   "METRO": 300,
   "MHS": 300,
@@ -26150,7 +26164,7 @@
   "Monet": 2500,
   "Mosquitrap 🦟": 5000,
   "Motera": 4200,
-  "Mr.Kude": 600,
+  "Mr.Kude": 1400,
   "Musicdum": 600,
   "N1k": 300,
   "NC": 8300,
