@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-11T00:26:32+00:00",
+ "cuando": "2026-12-11T00:56:08+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9425,21 +9425,30 @@
  "oficiales": [
   {
    "servidor": "LKR",
+   "canal": "『🔔』Anuncios",
+   "tit": "SE HIZO ESPERAR PERO YA TENEMOS LA TABLA OFICIAL GENTE DE LA JORNADA 2 Y CÓMO SIEMPRE ♾️ E",
+   "tx": "",
+   "cuando": "2026-12-11T00:49:55",
+   "msg_id": "1580748434472833084",
+   "link": "https://discord.com/channels/1558611504046153750/1567688556460244992/1580748434472833084"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "🐉ANUNCIOS",
+   "tit": "CAMBIO DE CAPITÁN DE COLOMBIA QUEDA A MAJIZTRAL",
+   "tx": "",
+   "cuando": "2026-12-11T00:29:44",
+   "msg_id": "1580743356491890749",
+   "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1580743356491890749"
+  },
+  {
+   "servidor": "LKR",
    "canal": "🐉ANUNCIOS",
    "tit": "EL EQUIPO DE LATAM, ESPECIAL Y OG'S ME MANDAN FOTOS PAL FLAYER",
    "tx": "",
    "cuando": "2026-12-11T00:22:34",
    "msg_id": "1580741552005849131",
    "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1580741552005849131"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "🐉ANUNCIOS",
-   "tit": "MÁS EQUIPOS PLUS+",
-   "tx": "ESPAÑA 🇪🇦 KRIZ🇪🇦 (C) LATAM🌐 ESPECIAL💢 🇲🇽 (C) @dan666._ 🇲🇽 @last5724 🇺🇾 OG'S☠️",
-   "cuando": "2026-12-11T00:15:44",
-   "msg_id": "1580739831888093366",
-   "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1580739831888093366"
   },
   {
    "servidor": "SGR",
@@ -9467,15 +9476,6 @@
    "cuando": "2026-12-10T16:56:11",
    "msg_id": "1580629216183980132",
    "link": "https://discord.com/channels/838593179187544064/850777668386291712/1580629216183980132"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "fms-anuncios",
-   "tit": "CLASIFICACIÓN DE LA FMS INTER",
-   "tx": "FMS KRONOS 🥇clasifica 🥈clasifica 🥉 clasifica Fms caribe 🥇 califica 🥈 clasifica 🥉clasifica Compe Plaza 🥇clasifica 🥈clasifica 🥉clasifica Multiverse 🥇clasifica 🥈clasifica 🥉clasifica FMS ARGENTINA 🥇clasifica 🥈clasifica 🥉clas",
-   "cuando": "2026-12-10T15:44:16",
-   "msg_id": "1580611117791580173",
-   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1580611117791580173"
   },
   {
    "servidor": "FFA",
