@@ -16676,6 +16676,26 @@
      ],
      "organizador": "@nachonc_",
      "cuentas": {}
+    },
+    "1581119532565794899": {
+     "sv": "FRZ",
+     "nombre": "RED BULL FINAL NACIONAL ARGENTINA",
+     "mo": "2026-12-12T01:24:32Z",
+     "staff": {
+      "jurado": [
+       "ajoel"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "ajoel",
+       "id": "563072268830244864"
+      }
+     ],
+     "organizador": "@ajoel",
+     "cuentas": {
+      "ajoel": "563072268830244864"
+     }
     }
    },
    "ver": {

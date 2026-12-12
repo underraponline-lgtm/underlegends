@@ -6508,7 +6508,7 @@
    "Trot": 13
   },
   "fecha": "11/10",
-  "firma": "2688fd641b42c787",
+  "firma": "2e264fb4a966442d",
   "msg": "1558907910707224587",
   "nombre": "RED BULL NACIONAL ESPAÑA T.5",
   "num": 448,
@@ -9436,7 +9436,7 @@
    "Zignos": 19
   },
   "fecha": "12/10",
-  "firma": "72a5ba95e3c355e8",
+  "firma": "b8dd1c4a2d7879c9",
   "msg": "1559587802864295988",
   "nombre": "GODZ",
   "num": 460,
@@ -23404,7 +23404,7 @@
    "Vandu": 34
   },
   "fecha": "25/10",
-  "firma": "c8335320c12890a9",
+  "firma": "f65b467b7bdd0dec",
   "msg": "1564145050185891903",
   "nombre": "CHILL",
   "num": 518,
@@ -23989,7 +23989,7 @@
    "Vilca": 1
   },
   "fecha": "14/10",
-  "firma": "7bd777a1fcc320dd",
+  "firma": "0504d9c535bcc4bd",
   "msg": "1564147696351191051",
   "nombre": "GG SANGRERAP 1",
   "num": 521,
@@ -24157,7 +24157,7 @@
    "Vandu": 35
   },
   "fecha": "20/10",
-  "firma": "325d83234fe743c9",
+  "firma": "5f0e3a9aee169a02",
   "msg": "1564147704035151906",
   "nombre": "RAP SIN GROSERIAS 2",
   "num": 522,
@@ -24303,7 +24303,7 @@
    "Vilca": 1
   },
   "fecha": "21/10",
-  "firma": "bfb41a6a94631a1d",
+  "firma": "ae444d7a1f767586",
   "msg": "1564147707952758815",
   "nombre": "- RED BULL TORNEO DE PLAZAS 2026 -",
   "num": 523,
@@ -33790,7 +33790,7 @@
    "OEP": 2
   },
   "fecha": "03/11",
-  "firma": "a18296756f4a3138",
+  "firma": "d7a48ef111bcac33",
   "msg": "1567309579967144037",
   "nombre": "Rayos y Centellas",
   "num": 564,
@@ -38138,9 +38138,9 @@
   "canal": "1443793172013776997",
   "duelos": [
    [
-    "Benji 🇵🇪",
+    "BENJI",
     "Scot",
-    "Benji 🇵🇪"
+    "BENJI"
    ],
    [
     "MCO",
@@ -38178,9 +38178,9 @@
     "BOTRAXX"
    ],
    [
-    "Benji 🇵🇪",
+    "BENJI",
     "MCO",
-    "Benji 🇵🇪"
+    "BENJI"
    ],
    [
     "Mark98",
@@ -38198,9 +38198,9 @@
     "oriuz"
    ],
    [
-    "Benji 🇵🇪",
+    "BENJI",
     "Mark98",
-    "Benji 🇵🇪"
+    "BENJI"
    ],
    [
     "oriuz",
@@ -38209,7 +38209,7 @@
    ],
    [
     "oriuz",
-    "Benji 🇵🇪",
+    "BENJI",
     "oriuz"
    ]
   ],
@@ -38231,7 +38231,7 @@
    "replisan": 3
   },
   "fecha": "30/10",
-  "firma": "c27546f8397e7970",
+  "firma": "a56e330990564256",
   "msg": "1569508021242175499",
   "nombre": "LLAVES PARA LA DISCORD STYLE 18",
   "num": 583,
@@ -38248,7 +38248,7 @@
     10000
    ],
    [
-    "Benji 🇵🇪",
+    "BENJI",
     "Subcampeón",
     7500
    ],
@@ -38638,9 +38638,9 @@
   "canal": "1443793172013776997",
   "duelos": [
    [
-    "Benji 🇵🇪",
+    "benji",
     "Crizcejotas",
-    "Benji 🇵🇪"
+    "benji"
    ],
    [
     "NXUZ",
@@ -38654,7 +38654,7 @@
    ],
    [
     "NXUZ",
-    "Benji 🇵🇪",
+    "benji",
     "NXUZ"
    ],
    [
@@ -38664,18 +38664,13 @@
    ],
    [
     "oriuz",
-    "Benji 🇵🇪",
+    "benji",
     "oriuz"
    ],
    [
     "NXUZ",
     "MCO",
     "NXUZ"
-   ],
-   [
-    "Adriagner",
-    "Sakro",
-    ""
    ]
   ],
   "ev_antes": {
@@ -38687,7 +38682,7 @@
    "oriuz": 7
   },
   "fecha": "03/11",
-  "firma": "470f0ba14c94f647",
+  "firma": "b659e8bd8e68bc6b",
   "msg": "1569508038820237324",
   "nombre": "SIX SEVEN STYLE",
   "num": 585,
@@ -38709,7 +38704,7 @@
     4000
    ],
    [
-    "Benji 🇵🇪",
+    "benji",
     "Cuarto",
     3000
    ],
@@ -38730,16 +38725,6 @@
    ],
    [
     "Miniboy",
-    "Cuartos",
-    2000
-   ],
-   [
-    "Adriagner",
-    "Cuartos",
-    2000
-   ],
-   [
-    "Sakro",
     "Cuartos",
     2000
    ]
@@ -39964,7 +39949,7 @@
    "Vilca": 15
   },
   "fecha": "08/11",
-  "firma": "22453ee9bf648e76",
+  "firma": "04faed37f6866aed",
   "msg": "1569508065508593856",
   "nombre": "RAP SIN GROSERIAS 4",
   "num": 591,
@@ -40632,7 +40617,7 @@
    "black live": 1
   },
   "fecha": "09/11",
-  "firma": "c56fc8e5d824609e",
+  "firma": "02b6e7a9baf941bc",
   "msg": "1569508072605618221",
   "nombre": "COMPE MAÑANERA",
   "num": 594,
@@ -42198,7 +42183,7 @@
    ],
    [
     "Vilca",
-    "Benji 🇵🇪",
+    "BENJI",
     "Vilca"
    ],
    [
@@ -42234,7 +42219,7 @@
    "Vilca": 16
   },
   "fecha": "10/11",
-  "firma": "b67efdb277855a94",
+  "firma": "463a63cefff3b15c",
   "msg": "1569848635271680124",
   "nombre": "MF DOOM Y MADLIB EDICION 1",
   "num": 604,
@@ -42291,7 +42276,7 @@
     2000
    ],
    [
-    "Benji 🇵🇪",
+    "BENJI",
     "Cuartos",
     2000
    ]
@@ -42475,9 +42460,9 @@
     "Vilca"
    ],
    [
-    "Benji 🇵🇪",
+    "benji🇵🇪",
     "Adriagner",
-    "Benji 🇵🇪"
+    "benji🇵🇪"
    ],
    [
     "NXUZ",
@@ -42485,13 +42470,13 @@
     "NXUZ"
    ],
    [
-    "Benji 🇵🇪",
+    "benji🇵🇪",
     "oriuz",
-    "Benji 🇵🇪"
+    "benji🇵🇪"
    ],
    [
     "NXUZ",
-    "Benji 🇵🇪",
+    "benji🇵🇪",
     "NXUZ"
    ],
    [
@@ -42513,7 +42498,7 @@
    "oriuz": 7
   },
   "fecha": "20/10",
-  "firma": "64f647191e75a24e",
+  "firma": "1dfa011992d38b68",
   "msg": "1570247714254360748",
   "nombre": "MINI COMPE LLAVES",
   "num": 606,
@@ -42530,7 +42515,7 @@
     7500
    ],
    [
-    "Benji 🇵🇪",
+    "benji🇵🇪",
     "Subcampeón",
     5000
    ],
@@ -45806,7 +45791,7 @@
    "crakero": 7
   },
   "fecha": "12/11",
-  "firma": "e1ad62d787e16263",
+  "firma": "1ff46df2a5e36831",
   "msg": "1570578147399827479",
   "nombre": "CUPO A LA MULTIVERS",
   "num": 624,
@@ -45947,7 +45932,7 @@
    "crakero": 8
   },
   "fecha": "12/11",
-  "firma": "12404bf7244ab3f4",
+  "firma": "dff8a56367204729",
   "msg": "1570581400896278600",
   "nombre": "- LIGA INMORTAL -",
   "num": 625,
@@ -46087,7 +46072,7 @@
    "TøKīØ🦠🧠": 13
   },
   "fecha": "12/11",
-  "firma": "462f14d4f3a49672",
+  "firma": "fcaee8d64c52900d",
   "msg": "1570602754639007937",
   "nombre": "RAP SIN GROSERIAS 5",
   "num": 626,
@@ -51285,7 +51270,7 @@
    "Mito": 41
   },
   "fecha": "16/11",
-  "firma": "715b9cc028072f91",
+  "firma": "58837e0f12c21ffc",
   "msg": "1571969969833517087",
   "nombre": "SIX SEVEN STYLE 3",
   "num": 652,
