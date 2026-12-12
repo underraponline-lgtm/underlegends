@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-12T03:55:55+00:00",
+ "cuando": "2026-12-12T04:26:35+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9831,6 +9831,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Julda",
+   "quien": "juldaaaa",
+   "discord_id": "1194813613786026136",
+   "msg_id": "1581164870739566605",
+   "cuando": "2026-12-12T04:24:41"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Monet 🇨🇳",
+   "quien": "monet_x.",
+   "discord_id": "1501320596485701642",
+   "msg_id": "1581162706335961292",
+   "cuando": "2026-12-12T04:16:05"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "🇪🇸Profeta🇪🇸",
+   "quien": "dotakuwu",
+   "discord_id": "1468009142189817939",
+   "msg_id": "1581158443660611705",
+   "cuando": "2026-12-12T03:59:09"
+  },
   {
    "servidor": "CH",
    "canal": "📜—inscripciones",
@@ -45803,33 +45830,6 @@
    "discord_id": "1086485696572817418",
    "msg_id": "1567935372053455060",
    "cuando": "2026-11-05T16:15:23"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "SikoV 🇲🇽",
-   "quien": "gabiv.com",
-   "discord_id": "855279570953437195",
-   "msg_id": "1567935076421996665",
-   "cuando": "2026-11-05T16:14:13"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "makmah 🇻🇪",
-   "quien": "makmah_g",
-   "discord_id": "897942226955563068",
-   "msg_id": "1567935049398091797",
-   "cuando": "2026-11-05T16:14:06"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Sebita🇱🇷",
-   "quien": "malasiafighter",
-   "discord_id": "1357796427191029932",
-   "msg_id": "1567933845896962319",
-   "cuando": "2026-11-05T16:09:19"
   }
  ]
 }

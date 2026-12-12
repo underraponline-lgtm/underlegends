@@ -7,7 +7,6 @@
   "2RwUQzF1UbI",
   "6y1UlcVZY-g",
   "7UfimtGYHZc",
-  "7jouaVJm7DY",
   "AbS-Wn_C5a8",
   "GXymA9Pj25A",
   "Heye5aNmWo0",
@@ -27,8 +26,10 @@
   "fUuxyOIHCsg",
   "fmZaylJK29U",
   "iBROqAL8_oo",
+  "lxC_AjDVBR4",
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
+  "7jouaVJm7DY",
   "1uzIgdRc0pQ",
   "_aZh5csRGqM",
   "paj52xLwgr8",
@@ -2367,6 +2368,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "lxC_AjDVBR4",
+    "OG vs Mc Glock · Semifinal · HIPNOSIS BATTELS #batallasderap #freestyle"
+   ],
    [
     "K5oDQFn31kg",
     "Makmah vs OG · Final · HIPNOSIS BATTELS #batallasderap #freestyle"
@@ -4742,7 +4747,7 @@
   ],
   "J2gR-3JX2Cw": [
    "2026-12-11T14:40:31Z",
-   56
+   59
   ],
   "JbbpEy31UYY": [
    "2026-12-09T00:24:31Z",
@@ -4762,7 +4767,7 @@
   ],
   "K5oDQFn31kg": [
    "2026-12-12T03:54:21Z",
-   0
+   13
   ],
   "LZntrBdOs1U": [
    "2026-11-27T11:47:34Z",
@@ -4858,7 +4863,7 @@
   ],
   "UqX2nyPHAaw": [
    "2026-12-11T23:53:51Z",
-   687
+   690
   ],
   "UrjWMleH6pA": [
    "2026-12-09T01:54:18Z",
@@ -5078,7 +5083,7 @@
   ],
   "iBROqAL8_oo": [
    "2026-12-10T01:23:37Z",
-   226
+   224
   ],
   "iuAwCwT3XPM": [
    "2026-12-07T02:54:37Z",
@@ -5119,6 +5124,10 @@
   "kgleOE0bdiY": [
    "2026-11-20T07:16:11Z",
    69
+  ],
+  "lxC_AjDVBR4": [
+   "2026-12-12T04:23:36Z",
+   0
   ],
   "mPtQPCJle1M": [
    "2026-12-06T05:24:01Z",
@@ -5741,6 +5750,9 @@
   ],
   "OEP": [
    "cmdUltDn1L8"
+  ],
+  "OG": [
+   "lxC_AjDVBR4"
   ],
   "ONZASS": [
    "d-abhagTPg0"
@@ -9771,6 +9783,13 @@
     "Charro"
    ]
   ],
+  "lxC_AjDVBR4": [
+   "OG vs Mc Glock · Semifinal · HIPNOSIS BATTELS #batallasderap #freestyle",
+   "DRA",
+   [
+    "OG"
+   ]
+  ],
   "lzsHHrsJf2s": [
    "OLAF vs KUDE | FMS DISCORD 2024 Jornada 3 | #freestylezone",
    "FRZ",
@@ -10681,5 +10700,5 @@
    ]
   ]
  },
- "visto": "2026-12-12T03:59:48+00:00"
+ "visto": "2026-12-12T04:30:05+00:00"
 }

@@ -80874,10 +80874,10 @@
     "b": [
      [
       [
-       "Sainos",
-       "Zignos"
+       "Zignos",
+       "Sainos"
       ],
-      "Sainos",
+      "Zignos",
       ""
      ]
     ],
@@ -80887,12 +80887,12 @@
   "sv": "SGR",
   "tabla": [
    [
-    "Sainos",
+    "Zignos",
     "Campeón",
     7500
    ],
    [
-    "Zignos",
+    "Sainos",
     "Subcampeón",
     5000
    ],
@@ -80928,7 +80928,7 @@
    ]
   ],
   "ver": {
-   "min": 67,
+   "min": 103,
    "v": 1
   }
  }

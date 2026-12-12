@@ -84,6 +84,44 @@
    "nombre": "- RED BULL CHILE -",
    "pend": false,
    "sv": "FRZ"
+  },
+  "783": {
+   "cambios": [
+    {
+     "bat": [
+      [
+       "Final",
+       "Zignos vs Sainos",
+       "Sainos",
+       "Zignos"
+      ]
+     ],
+     "edit": "2026-12-12T03:56:16Z",
+     "gana": [
+      [
+       "Zignos",
+       2500
+      ]
+     ],
+     "huella": "9ddf9ae6d117",
+     "otro_mensaje": false,
+     "pierde": [
+      [
+       "Sainos",
+       -2500
+      ]
+     ],
+     "pub": "2026-12-12T02:13:16Z",
+     "t": "2026-12-12T04:25:21Z"
+    }
+   ],
+   "fecha": "11/12",
+   "link": "https://discord.com/channels/1343820906358771798/1344142490479104022/1581131797889294430",
+   "msg": "1581165038440554529",
+   "msg_t": "2026-12-12T04:25:21Z",
+   "nombre": "(sin titulo)",
+   "pend": false,
+   "sv": "SGR"
   }
  }
 }
