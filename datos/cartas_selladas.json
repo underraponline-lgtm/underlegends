@@ -2220,7 +2220,8 @@
    "temporada": "04091cd4ac3e:fc80e10c1b4e"
   },
   "bigbangvh": {
-   "servidor": "456db2e046c0:d5821bf6a6ae:15af16"
+   "servidor": "456db2e046c0:d5821bf6a6ae:15af16",
+   "temporada": "5fd33903947c:fc80e10c1b4e"
   },
   "black live": {
    "competitivo": "19b6e0630c5f:a8cac9f8e10a",
@@ -2403,5 +2404,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-12T09:52:57+00:00"
+ "cuando": "2026-12-12T16:38:30+00:00"
 }
