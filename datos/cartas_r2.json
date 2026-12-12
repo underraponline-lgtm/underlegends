@@ -473,7 +473,8 @@
  },
  "bigbangvh": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/bigbangvh/servidor.webp",
-  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/bigbangvh/sv-dra.webp"
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/bigbangvh/sv-dra.webp",
+  "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/bigbangvh/sv-sr.webp"
  },
  "bishop": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/bishop/bloq-competitivo.webp",
