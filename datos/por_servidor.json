@@ -6826,6 +6826,15 @@
    }
   },
   "Global Hustler": {
+   "CH": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 8250,
+    "racha": "0/0"
+   },
    "SR": {
     "duelos": "2/3",
     "ev": 1,
@@ -8757,17 +8766,6 @@
     "pod": 0,
     "pts": 20250,
     "racha": "1/1"
-   }
-  },
-  "Kaled": {
-   "CH": {
-    "duelos": "0/1",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 43,
-    "pod": 0,
-    "pts": 8250,
-    "racha": "0/0"
    }
   },
   "Kaotico": {

@@ -11217,6 +11217,13 @@
      0,
      0
     ],
+    "Global Hustler": [
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
     "Gus": [
      0,
      0,
@@ -11305,13 +11312,6 @@
      0,
      0,
      16,
-     0,
-     0
-    ],
-    "Kaled": [
-     0,
-     0,
-     8,
      0,
      0
     ],
@@ -14031,6 +14031,17 @@
      ],
      0
     ],
+    "Global Hustler": [
+     "Mito",
+     "revancha",
+     [
+      674,
+      "CH",
+      "21/11",
+      "cuartos"
+     ],
+     0
+    ],
     "Gocho": [
      "CNC",
      "revancha",
@@ -14276,17 +14287,6 @@
      "Jupiter",
      "escena",
      null,
-     0
-    ],
-    "Kaled": [
-     "Mito",
-     "revancha",
-     [
-      674,
-      "CH",
-      "21/11",
-      "cuartos"
-     ],
      0
     ],
     "Kaotico": [
@@ -19286,6 +19286,17 @@
      null,
      0
     ],
+    "Global Hustler": [
+     "Mito",
+     "revancha",
+     [
+      674,
+      "CH",
+      "21/11",
+      "cuartos"
+     ],
+     0
+    ],
     "Gocho": [
      "Inku",
      "revancha",
@@ -19463,17 +19474,6 @@
      "Skala",
      "escena",
      null,
-     0
-    ],
-    "Kaled": [
-     "Mito",
-     "revancha",
-     [
-      674,
-      "CH",
-      "21/11",
-      "cuartos"
-     ],
      0
     ],
     "Kaotico": [

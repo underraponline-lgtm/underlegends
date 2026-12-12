@@ -24,7 +24,7 @@
    [
     [
      "OG",
-     207,
+     208,
      24,
      3,
      2,
@@ -1434,7 +1434,7 @@
        "Mito"
       ],
       [
-       18,
+       19,
        "Paria"
       ],
       [
@@ -3022,14 +3022,14 @@
      ]
     ],
     [
-     "Kaled",
+     "Global Hustler",
      0,
      3,
      5,
      0,
      [
       [
-       -18,
+       -19,
        "Mito"
       ],
       [
@@ -3721,7 +3721,7 @@
      [
       [
        -8,
-       "Kaled"
+       "Global Hustler"
       ]
      ]
     ],
@@ -5597,7 +5597,7 @@
   "123 🇦🇲": 989,
   "19": 1026,
   "19 FLEIVA WACK": 1141,
-  "23": 985,
+  "23": 986,
   "4'C 🇲🇽": 992,
   "71": 990,
   "99 🇨🇱": 1086,
@@ -5836,7 +5836,7 @@
   "Gero": 994,
   "Gerox": 982,
   "Gian": 999,
-  "Global Hustler": 1029,
+  "Global Hustler": 1023,
   "Gocho": 1046,
   "Gonorrea": 980,
   "Goohan MVP": 976,
@@ -5925,7 +5925,6 @@
   "Kain": 975,
   "KairoX": 997,
   "Kaizz": 983,
-  "Kaled": 998,
   "Kaotico": 953,
   "Karma": 990,
   "Karumailafmasha🇹🇼": 976,
@@ -6044,7 +6043,7 @@
   "Miniboy": 902,
   "Minis": 969,
   "Misterioso": 1026,
-  "Mito": 976,
+  "Mito": 977,
   "Mochi DG": 932,
   "Molt": 922,
   "Molusco": 1102,
@@ -6224,7 +6223,7 @@
   "Swid": 996,
   "TEGO": 981,
   "TG": 949,
-  "THO": 1040,
+  "THO": 1041,
   "TMAX TURBAO": 973,
   "TYPHLOSION": 1000,
   "Tam": 1111,
@@ -6493,6 +6492,7 @@
   "Gcnehitor": 0,
   "Geoka": 3,
   "Gian": 0,
+  "Global Hustler": 0,
   "Gocho": 1,
   "Gosu Z": 0,
   "Guess": 0,
@@ -6518,7 +6518,6 @@
   "Jupiter": 0,
   "KSAI 🇪🇸": 0,
   "Kaizz": 0,
-  "Kaled": 0,
   "Keider": 5,
   "Keozz": 2,
   "King": 0,
@@ -6819,6 +6818,7 @@
   "Gcnehitor": 5,
   "Geoka": 4,
   "Gian": 5,
+  "Global Hustler": 5,
   "Gocho": 5,
   "Gosu Z": 5,
   "Guess": 5,
@@ -6844,7 +6844,6 @@
   "Jupiter": 5,
   "KSAI 🇪🇸": 5,
   "Kaizz": 5,
-  "Kaled": 5,
   "Keider": 4,
   "Keozz": 5,
   "King": 5,

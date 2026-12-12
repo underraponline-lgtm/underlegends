@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-12T01:53:54+00:00",
+ "cuando": "2026-12-12T02:08:21+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9831,6 +9831,42 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "DarnBless 🇨🇴",
+   "quien": "juanclaudio0959",
+   "discord_id": "1508771760709963930",
+   "msg_id": "1581129940810858649",
+   "cuando": "2026-12-12T02:05:53"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Jodnes 🇨🇴",
+   "quien": "jodnes",
+   "discord_id": "1095358950548983839",
+   "msg_id": "1581128821644726326",
+   "cuando": "2026-12-12T02:01:27"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "HH 🇲🇽",
+   "quien": "hhhomes",
+   "discord_id": "771817602657288192",
+   "msg_id": "1581128442307416145",
+   "cuando": "2026-12-12T01:59:56"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "wan🇵🇪",
+   "quien": "limitz2702",
+   "discord_id": "754749179410251847",
+   "msg_id": "1581128043681026049",
+   "cuando": "2026-12-12T01:58:21"
+  },
   {
    "servidor": "FRZ",
    "canal": "➣「📝」inscripciones",
@@ -45794,42 +45830,6 @@
    "discord_id": "711076230857752627",
    "msg_id": "1567732783072411781",
    "cuando": "2026-11-05T02:50:22"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "yo mc 🇨🇱",
-   "quien": "eshiymothovsharp",
-   "discord_id": "1487658663148785734",
-   "msg_id": "1567732568957128798",
-   "cuando": "2026-11-05T02:49:31"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "bloody",
-   "quien": "bloodypintor",
-   "discord_id": "692881329573986317",
-   "msg_id": "1567680618123497636",
-   "cuando": "2026-11-04T23:23:05"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Launok 🇵🇸",
-   "quien": "kulthrafild",
-   "discord_id": "1318011300994875516",
-   "msg_id": "1567678488947728395",
-   "cuando": "2026-11-04T23:14:37"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Trelok 🇨🇴",
-   "quien": "fibonacci_______________",
-   "discord_id": "597257327464284163",
-   "msg_id": "1567678261255864474",
-   "cuando": "2026-11-04T23:13:43"
   }
  ]
 }
