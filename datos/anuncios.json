@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-12T03:26:24+00:00",
+ "cuando": "2026-12-12T03:55:55+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9832,6 +9832,15 @@
  ],
  "inscripciones": [
   {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Enzinho 🇦🇷",
+   "quien": "maranattavem",
+   "discord_id": "1514303597574361089",
+   "msg_id": "1581152481226924172",
+   "cuando": "2026-12-12T03:35:27"
+  },
+  {
    "servidor": "LKR",
    "canal": "⟡・INSCRIPCIONES",
    "texto": "MarTyneZz 🇺🇾",
@@ -9956,6 +9965,15 @@
    "discord_id": "1555331135540568249",
    "msg_id": "1581131286553034767",
    "cuando": "2026-12-12T02:11:14"
+  },
+  {
+   "servidor": "SGR",
+   "canal": "【✍🏻】Inscripciones",
+   "texto": "JUANCIN",
+   "quien": "sadik_11.",
+   "discord_id": "1209640635775066182",
+   "msg_id": "1581131243066761379",
+   "cuando": "2026-12-12T02:11:04"
   },
   {
    "servidor": "SGR",
@@ -45812,24 +45830,6 @@
    "discord_id": "1357796427191029932",
    "msg_id": "1567933845896962319",
    "cuando": "2026-11-05T16:09:19"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Sultán 🇧🇴",
-   "quien": "svlt4n.",
-   "discord_id": "1560477107598008355",
-   "msg_id": "1567932856972615761",
-   "cuando": "2026-11-05T16:05:23"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Park-Ji Sung🇰🇷",
-   "quien": "fullylo4ded",
-   "discord_id": "979878316846768139",
-   "msg_id": "1567932603380662283",
-   "cuando": "2026-11-05T16:04:23"
   }
  ]
 }

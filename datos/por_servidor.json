@@ -8031,20 +8031,6 @@
     }
    }
   },
-  "JUANCÍN 🇦🇷": {
-   "SGR": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 3000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
   "JUANFER 🇦🇷": {
    "CH": {
     "duelos": "",
@@ -16559,11 +16545,11 @@
    },
    "SGR": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 2500,
+    "pts": 5500,
     "racha": "0/0"
    }
   },
@@ -16664,6 +16650,7 @@
     "pts": 11250,
     "racha": "1/1",
     "tg": {
+     "dv": true,
      "fin": 1,
      "nuevo": true
     }

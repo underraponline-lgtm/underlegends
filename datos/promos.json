@@ -20,7 +20,7 @@
 "1344154215924371508"
 ]
 },
-"canales_t": "2026-12-11T03:58:41Z",
+"canales_t": "2026-12-12T03:59:53Z",
 "ult": {
 "1498327465251045418": "1580090957595152384",
 "937392432276992010": "1579868369379659799",
@@ -88,6 +88,22 @@
 }
 ],
 "liga": [
+{
+"id": "v-K5oDQFn31kg",
+"o": "liga",
+"por": "socio",
+"t": "2026-12-12T03:54:21Z",
+"sv": "DRA",
+"quien": [
+"Makmah"
+],
+"url": "https://www.youtube.com/watch?v=K5oDQFn31kg",
+"plat": "yt",
+"vid": "K5oDQFn31kg",
+"tit": "Makmah vs OG · Final · HIPNOSIS BATTELS #batallasderap #freestyle",
+"de": "",
+"img": "https://i.ytimg.com/vi/K5oDQFn31kg/hqdefault.jpg"
+},
 {
 "id": "v-UqX2nyPHAaw",
 "o": "liga",

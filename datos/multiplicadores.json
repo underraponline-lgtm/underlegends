@@ -2240,12 +2240,13 @@
      "FRZ": 5,
      "FVS": 3,
      "FFA": 3,
-     "UFLUC": 1
+     "UFLUC": 1,
+     "SGR": 1
     },
     "gente": {
      "FDS": 13,
      "FVS": 17,
-     "SGR": 7,
+     "SGR": 13,
      "SR": 4,
      "FFA": 21,
      "UFLUC": 15,
@@ -2267,7 +2268,7 @@
     "FRZ": 15,
     "FVS": 17,
     "LKR": 0,
-    "SGR": 7,
+    "SGR": 13,
     "SR": 4,
     "UFLUC": 15,
     "URBF": 0,

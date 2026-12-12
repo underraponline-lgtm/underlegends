@@ -41,13 +41,13 @@
    "titulo": "[FLB] Follombia"
   },
   "KS": {
-   "firma": "eb94c8ab7df78338",
+   "firma": "b3a17f37ef535631",
    "hilo": "1576364832473751742",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/ks-cd132579ad.png",
    "img_h": "cd132579ad",
    "mas": [],
    "msg": "1576364832473751742",
-   "t": "2026-12-07T17:11:27Z",
+   "t": "2026-12-12T04:04:46Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -67,13 +67,13 @@
    "titulo": "[LN] Los norteños"
   },
   "METRICOS": {
-   "firma": "64145c2adf8aa187",
+   "firma": "e60710b371d1a46e",
    "hilo": "1576364907388211304",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-bda603b308.png",
    "img_h": "bda603b308",
    "mas": [],
    "msg": "1576364907388211304",
-   "t": "2026-12-11T23:10:40Z",
+   "t": "2026-12-12T04:04:44Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -93,13 +93,13 @@
    "titulo": "[CRP] Rap tico"
   },
   "VENECOMAFIA": {
-   "firma": "9a37ef1eda18b9bb",
+   "firma": "55991f213a9d4138",
    "hilo": "1576364982151413966",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/venecomafia-7c3a4d209d.png",
    "img_h": "7c3a4d209d",
    "mas": [],
    "msg": "1576364982151413966",
-   "t": "2026-12-11T23:10:37Z",
+   "t": "2026-12-12T04:04:42Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -119,13 +119,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "8841f84558585c90",
+   "firma": "7b45e3dd6c0c1281",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-6f0559a486.png",
    "img_h": "6f0559a486",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-11T23:10:35Z",
+   "t": "2026-12-12T04:04:40Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -143,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "2d312c945ae13aa0",
+ "info_h": "82dd58d96a890ea1",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "834f14773054c155",
@@ -514,13 +514,13 @@
    "titulo": "[FFS] FFS League"
   },
   "FRZ": {
-   "firma": "f5293f6c09d57a1b",
+   "firma": "2a7b4ed4975d1121",
    "hilo": "1576365430279503936",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/frz-2e25df5cad.png",
    "img_h": "2e25df5cad",
    "mas": [],
    "msg": "1576365430279503936",
-   "t": "2026-12-07T17:11:48Z",
+   "t": "2026-12-12T04:04:51Z",
    "tags": [
     "1501024637276917831"
    ],
@@ -554,13 +554,13 @@
    "titulo": "[LKR] LATÍN KING RAP"
   },
   "SGR": {
-   "firma": "737f55b512ae6893",
+   "firma": "4f76f264e55294b3",
    "hilo": "1576365793300582561",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/sgr-38f8fb4178.png",
    "img_h": "38f8fb4178",
    "mas": [],
    "msg": "1576365793300582561",
-   "t": "2026-12-09T04:36:33Z",
+   "t": "2026-12-12T04:04:53Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -622,18 +622,18 @@
    "titulo": "[WOF] World Of Freestyle"
   },
   "_fijo": {
-   "firma": "77e1ca61d9c91e44",
+   "firma": "5c92da99a3996edd",
    "hilo": "1576365050703118548",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fijo-10672a8aa2.png",
    "img_h": "10672a8aa2",
    "mas": [],
    "msg": "1576365050703118548",
-   "t": "2026-12-11T23:10:41Z",
+   "t": "2026-12-12T04:04:48Z",
    "tags": [
     "1501625168030863500"
    ],
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-12T02:41:36Z"
+ "t": "2026-12-12T04:04:55Z"
 }
