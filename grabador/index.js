@@ -54,7 +54,8 @@ import { MedidorVoz, VENTANA_S, TEXTOS, NOMBRE_PROBLEMA } from './calidad.js';
 import { PruebaMicro } from './microfono.js';
 import { LlamadasVivo, claveCiclo } from './vivo.js';
 import { VIGIA_CAIDO_MIN, ANUNCIO_HORAS, FOTO_S, caidoDesde, anunciosDeAhora, largoRecuperada, decidirFin, CAMPEON } from './reserva.js';
-import { Habla, ubicarTodas, guion, resumenGuion, nombreClip, lineaBatalla, MIN_CLIP_S, completarIds, sinUbicar } from './batallas.js';
+import { Habla, resumenGuion, lineaBatalla, MIN_CLIP_S, armarBatallas, filaBatalla, conEnergia, relojDe } from './batallas.js';
+import { clipDeBatalla } from './clip.js';
 import { Menciones } from './mencion.js';
 import { AhoraMismo } from './ahora.js';
 import { Recibidor, GUILD_DRA as GUILD_RECIBIDOR } from './recibidor.js';
@@ -127,6 +128,11 @@ export const PAUSA_MAX_MIN = num(E.PAUSA_MAX_MIN, 20);
 export const PAUSAS_MAX = num(E.PAUSAS_MAX, 3);
 export const ESPERA_VOLVER = num(E.ESPERA_VOLVER_S, 60) * 1000;
 export const MAX_H = num(E.MAX_H, 6);
+//: ⚔️🎚️ el clip de cada batalla, mezclado de SUS pistas (clip.js, 06/12/2026): `CLIP_PISTAS=0` en Railway vuelve al corte de
+//: la mezcla de todos, como hasta el 12/12
+export const CLIP_PISTAS = E.CLIP_PISTAS !== '0';
+//: ⏱️ cuánto puede tardar, en total, mezclar los clips de sus pistas en una entrega (lo normal son segundos por batalla)
+export const CLIP_PISTAS_TOPE_S = num(E.CLIP_PISTAS_TOPE_S, 900);
 //: los segundos que se dejan después de que se vació la llamada (la espera de `ESPERA_SALIR` no va al archivo)
 export const COLA_S = num(E.COLA_S, 15);
 //: cuántos avisos de «se te escucha mal» como mucho por evento: con más, el chat de la llamada sería sólo eso
@@ -359,6 +365,7 @@ class Grabacion {
     this.mudanzas = 0;
     this.pausa = null;           // ⏸️ afuera: { t (performance.now), d (Date.now), ms (lo grabado), razon }
     this.afuera = 0;             // ⏸️ los ms que estuvo afuera, que `ms()` descuenta
+    this.cortes = [];            // 🕰️ cada pausa: [ms de la grabación donde se cortó, ms afuera] (la hora de reloj de cada batalla)
     this.pausas = 0;
     this.volviendo = false;
     this.finReloj = null;        // 💾 en una recuperada: el instante (reloj) en que terminó lo grabado
@@ -375,6 +382,7 @@ class Grabacion {
     try {
       fs.writeFileSync(path.join(this.dir, 'estado.json'), JSON.stringify({ v: 1, g: this.guild.id, canal: this.canal.id,
         motivo: this.motivo, inicio: this.inicio.toISOString(), seg: this.ms() / 1000, afuera: this.afuera, pausas: this.pausas,
+        cortes: this.cortes,
         quien: Object.fromEntries(this.quien), voces: [...this.pistas.keys()], habla: Object.fromEntries(this.habla.t),
         musica: Object.fromEntries(this.musica.t), ...extra }));
     } catch (e) { /* una foto menos */ }
@@ -552,7 +560,9 @@ class Grabacion {
     this.canal = canal;
     try {
       await this.conectar();
-      this.afuera += performance.now() - this.pausa.t;
+      const fuera = performance.now() - this.pausa.t;
+      this.afuera += fuera;
+      this.cortes.push([Math.round(this.pausa.ms), Math.round(fuera)]);
       anotar(`↩️ ${this.guild.name}: volvió a ${canal.name} después de ${largo((Date.now() - this.pausa.d) / 1000)} afuera; sigue la misma grabación`);
       this.pausa = null;
       this.vacia = null;
@@ -819,8 +829,17 @@ class Grabacion {
         // después (vive sólo en la memoria de esta grabación). Son IDs y milisegundos desde el inicio, sin audio
         try {
           const hj = path.join(this.trabajo, 'habla.json');
+          // 📛🕰️ (12/12/2026) y el nombre de cada uno en la llamada y las pausas: sin eso, bot/rearmar_batallas.mjs no podía
+          // buscar por nombre al lado sin cuenta ni dar la hora de reloj de una batalla después de una pausa
+          const nombres = {};
+          for (const id of [...this.habla.t.keys(), ...this.musica.t.keys()]) {
+            const m = this.guild?.members?.cache?.get(id);
+            const ns = [...new Set([m?.displayName, m?.nickname, m?.user?.globalName, m?.user?.username, this.quien.get(id)?.nombre].filter(Boolean))];
+            if (ns.length) nombres[id] = ns;
+          }
           fs.writeFileSync(hj, JSON.stringify({ v: 1, servidor: this.guild?.id || '', inicio: this.inicio.toISOString(),
-            seg: Math.round(seg), habla: Object.fromEntries(this.habla.t), musica: Object.fromEntries(this.musica.t) }));
+            seg: Math.round(seg), habla: Object.fromEntries(this.habla.t), musica: Object.fromEntries(this.musica.t), nombres,
+            ...(this.cortes.length ? { cortes: this.cortes } : {}) }));
           await canal.send({ files: [{ attachment: hj, name: 'habla.json' }], allowedMentions: { parse: [] } });
         } catch (e) { anotar('⚠️ habla.json:', String(e.message || e).slice(0, 120)); }
         // ⚔️ y cada batalla por separado, si se puede: nunca frena la entrega de la grabación entera
@@ -859,47 +878,82 @@ class Grabacion {
     const d = r.ok ? await r.json() : {};
     const total = (d.llaves || []).reduce((s, L) => s + (L.rondas || []).reduce((t, R) => t + (R.b || []).length, 0), 0);
     // 🔎 el lado que la llave no supo de quién era, buscado entre quienes hablaron en ESTA llamada (batallas.js `completarIds()`)
+    // (y el nombre que se guardó al escucharlo: en una recuperada el caché de miembros puede no tenerlo)
     const voces = new Map();
     for (const id of this.habla.t.keys()) {
       const m = this.guild?.members?.cache?.get(id);
-      voces.set(id, [m?.displayName, m?.nickname, m?.user?.globalName, m?.user?.username].filter(Boolean));
+      voces.set(id, [...new Set([m?.displayName, m?.nickname, m?.user?.globalName, m?.user?.username, this.quien.get(id)?.nombre]
+        .filter(Boolean))]);
     }
-    const completos = completarIds(d.llaves, voces);
+    // 🧰 TODO LO QUE VA AL batallas.json MENOS EL AUDIO, IGUAL QUE AL REARMAR (12/12/2026; batallas.js `armarBatallas()`, el
+    // mismo que usa bot/rearmar_batallas.mjs): las cuentas de la llave que no hablaron (`id_llave`), los nombres de la llamada,
+    // la ubicación con el suplente, el guion, quién ganó como lado y los que rapean sin estar en la llave. El staff son los
+    // que publicaron el anuncio del evento (`organizadores()`): ni suplentes ni «detectados», y pueden ser el presentador
+    const staff = new Set([...(anun.g.get(String(this.guild?.id)) || [])].map(String));
+    const { bs, faltan, completos, soltados, fijos } = armarBatallas({ llaves: d.llaves, habla: this.habla.t, musica: this.musica.t,
+      seg, aSeg: (ts) => this.enGrabacion(ts) / 1000, voces, staff,
+      reloj: (s) => relojDe(s, this.inicio.getTime(), this.cortes) });
     if (completos.length) anotar(`🔎 de la llamada: ${completos.map(([n]) => n).join(', ')}`);
-    // ⚓ las anclas del evento (`ancla` de cada batalla, ms de reloj) pasadas a segundos de esta grabación (sin lo de afuera)
-    const bs = ubicarTodas(d.llaves, this.habla.t, seg, (ts) => this.enGrabacion(ts) / 1000);
-    // 🔁 el suplente, con el nombre que tenía en la llamada
-    for (const b of bs) {
-      if (!b.suplente) continue;
-      const n = (voces.get(b.suplente.id) || [])[0] || 'alguien de la llamada';
-      const p = (b.personas[b.suplente.lado] || [])[0];
-      if (p) p.n = n;
-      b.nota = `entró ${n} por ${b.nombres[b.suplente.lado] || 'el de la llave'}`;
-    }
-    const faltan = sinUbicar(d.llaves, bs, this.habla.t);
+    if (soltados.length) anotar(`🔇 ${soltados.length} cuentas de la llave no hablaron en la grabación: se buscan por nombre`);
     anotar(`⚔️ batallas: ${bs.length} ubicadas de ${total} en la llave`);
     // 🔇 SE CALLABA (24/11/2026, DESGRACIAS EN TOKYO VOL 35: 1 h 44 entregada sin batallas y sin decir por qué; el armador
     // de shorts se quedó esperando). Ahora devuelve cuántas y por qué no, y `entregar()` lo dice en Logs y reintenta
     if (!bs.length) return { ubicadas: 0, total, motivo: !r.ok ? `el Worker contestó ${r.status}` : !total ? 'no hay llave tocada mientras grababa' : `0 de ${total} batallas de la llave ubicadas por quién habló` };
-    // 🎭 quién es quién en cada una (el foco del short): por ahora al log, para comprobarlo en un evento de verdad
-    for (const b of bs) {
-      try { b.guion = guion(b, this.habla.t, this.musica.t); anotar(`🎭 ${b.nombres.join(' vs ')}: ${resumenGuion(b.guion)}`); } catch (e) {
-        anotar('⚠️ guion:', String(e.message || e).slice(0, 100));
-      }
-    }
+    // 🎭 quién es quién en cada una (el foco del short): al log, para comprobarlo en un evento de verdad
+    for (const b of bs) anotar(b.guion ? `🎭 ${b.nombres.join(' vs ')}: ${resumenGuion(b.guion)}` : `⚠️ guion: ${b.guionError || '?'}`);
     const tope = topeDe(this.guild?.id === canal.guildId ? this.guild : canal.guild);
+    // ⚔️🎚️ EL AUDIO DE CADA BATALLA, DE SUS PISTAS (clip.js): sus MCs, el presentador y el beat, con el volumen tocado sólo
+    // si hace falta. Las pistas todavía están (se borran en `limpiar()`, después de esto). ⚠️ Si algo falla, el clip sale
+    // como hasta el 12/12 —cortado de la mezcla de todos— y la fila del batallas.json dice por qué (`mezcla_por`)
+    const candidatosHost = new Set([...fijos, ...staff].map(String));
+    const nombreDe = (id) => (voces.get(String(id)) || [])[0] || this.quien.get(String(id))?.nombre || '';
+    const rutaDe = (id) => this.pistas.get(String(id))?.ruta;
     const clips = [];
+    let porPistas = 0;
+    const tClips = performance.now();
     for (const [i, b] of bs.entries()) {
       if (b.corta) continue;
       const ruta = path.join(this.trabajo || this.dir, `batalla-${i}.ogg`);
-      await cortar(mezcla, b.desde, b.hasta, ruta);
+      let hecho = false;
+      // ⏱️ y con tope para el evento entero: pasado `CLIP_PISTAS_TOPE_S`, las que quedan salen de la mezcla de todos (la
+      // entrega no espera; las pistas se borran después de esto)
+      const pasado = (performance.now() - tClips) / 1000;
+      if (CLIP_PISTAS && pasado > CLIP_PISTAS_TOPE_S) {
+        b.mezcla_por = `se pasó el tope de ${CLIP_PISTAS_TOPE_S} s para mezclar clips de sus pistas`;
+        b.notaAudio = '🎚️ audio de la mezcla de todos: se acabó el tiempo';
+      } else if (CLIP_PISTAS) {
+        try {
+          const x = await clipDeBatalla({ b, habla: this.habla.t, musica: this.musica.t, ruta: rutaDe, nombreDe, candidatosHost,
+            salida: ruta });
+          // ⚠️ a la fila recién cuando el clip salió: si algo falla antes, la fila no puede decir «ya balanceado» (`pistas`,
+          // `niveles`) sobre un clip cortado de la mezcla de todos. Y la voz por energía es un extra: si falla, el clip queda
+          b.pistas = x.pistas;
+          b.niveles = x.niveles;
+          b.mezcla = 'pistas';
+          if (x.nota) b.notaAudio = x.nota;
+          hecho = true;
+          porPistas++;
+          try { if (b.guion) conEnergia(b.guion, x.energia); } catch (e) { anotar('⚠️ voz por energía:', String(e.message || e).slice(0, 100)); }
+        } catch (e) {
+          delete b.pistas; delete b.niveles;
+          b.mezcla_por = String(e.message || e).slice(0, 160);
+          b.notaAudio = '🎚️ audio de la mezcla de todos: ' + b.mezcla_por.slice(0, 80);
+          anotar(`⚠️ ${b.nombres.join(' vs ')}: el clip sale de la mezcla de todos (${b.mezcla_por})`);
+          fs.rmSync(ruta, { force: true });
+        }
+      }
+      if (!hecho) {
+        await cortar(mezcla, b.desde, b.hasta, ruta);
+        b.mezcla = 'todas';
+      }
       // ✂️ el archivo también se mide: un corte sin volver a codificar puede salir más corto que el tramo
       if (duracion(ruta) < MIN_CLIP_S) { b.corta = true; continue; }
       const pesa = fs.statSync(ruta).size;
       // 📦 y uno que no entra en un mensaje tampoco se manda: se saltaba callado (FFA, 23/11 2:24 AM: 5 en la lista, 3 audios)
       if (pesa > tope) { b.sinAudio = `pesa ${(pesa / 1e6).toFixed(1)} MB y el canal acepta ${(tope / 1e6).toFixed(0)}`; continue; }
-      clips.push({ attachment: ruta, name: nombreClip(b), peso: pesa });
+      clips.push({ attachment: ruta, name: b.clip, peso: pesa });
     }
+    if (CLIP_PISTAS) anotar(`🎚️ clips de sus pistas: ${porPistas} de ${bs.filter((b) => !b.corta).length}, ${((performance.now() - tClips) / 1000).toFixed(0)} s`);
     const sinAudio = bs.filter((b) => b.corta || b.sinAudio).length;
     if (sinAudio) anotar(`✂️ ${sinAudio} batallas sin audio (muy cortas o muy pesadas)`);
     let texto = `⚔️ **Las batallas**, en minutos desde que empezó la grabación (aprox.: salen de quién habló cuándo)`
@@ -914,14 +968,12 @@ class Grabacion {
     }
     // 🎭 EL GUION DE CADA BATALLA, ADJUNTO (Dlx, 23/11/2026: «haz eso y mejóralo»): quién rapea cuándo —y en un 2vs2, cuál de la
     // pareja—, el público y el presentador, en segundos desde el principio de SU clip. Lo lee el armador de shorts en GitHub
-    // Actions: sin esto no sabe qué carta hacer brillar ni dónde cambia de rival la letra. Va en el primer mensaje, con la lista
+    // Actions: sin esto no sabe qué carta hacer brillar ni dónde cambia de rival la letra. Va en el primer mensaje, con la lista.
+    // La fila de cada batalla es `filaBatalla()`, la misma que arma el rearmado
     const guiones = path.join(this.trabajo || this.dir, 'batallas.json');
     fs.writeFileSync(guiones, JSON.stringify({
-      v: 1, servidor: this.guild?.id || '', inicio: this.inicio.toISOString(),
-      batallas: bs.map((b) => ({ clip: (b.corta || b.sinAudio) ? null : nombreClip(b), r: b.r, llave: b.llave, evento: b.evento,
-        nombres: b.nombres, gano: b.gano, desde: Math.round(b.desde * 10) / 10, hasta: Math.round(b.hasta * 10) / 10, guion: b.guion || null,
-        personas: b.personas, ...(b.nota ? { nota: b.nota } : {}), ...(b.anclada ? { anclada: true } : {}) })),
-      sin_ubicar: faltan, de_la_llamada: completos.length,
+      v: 1, servidor: this.guild?.id || '', inicio: this.inicio.toISOString(), ...(this.cortes.length ? { cortes: this.cortes } : {}),
+      batallas: bs.map(filaBatalla), sin_ubicar: faltan, de_la_llamada: completos.length,
     }));
     let lote = [], peso = 0, primero = true;
     const mandar = async () => {
@@ -1035,6 +1087,7 @@ async function recuperar(client) {
     r.inicio = new Date(e.inicio);
     r.afuera = Number(e.afuera) || 0;
     r.pausas = Number(e.pausas) || 0;
+    r.cortes = Array.isArray(e.cortes) ? e.cortes : [];
     r.cerrando = true;
     r.quien = new Map(Object.entries(e.quien || {}));
     for (const [id, l] of Object.entries(e.habla || {})) r.habla.t.set(id, l);
@@ -1280,7 +1333,10 @@ client.once(Events.ClientReady, async () => {
     // 🕵️ y lo que se rapea en la grabación en curso de ese servidor, para las pistas en vivo (`rapeoReciente()` de vivo.js)
     const hablaDe = (gid) => {
       const g = grabando.get(gid);
-      return g && !g.cerrando && !g.pausa && g.t0 !== undefined ? { habla: g.habla.t, musica: g.musica.t, ms: g.ms() } : null;
+      if (!(g && !g.cerrando && !g.pausa && g.t0 !== undefined)) return null;
+      // 🔊 (12/12/2026) con cuánto de lo que mandó cada uno era voz (calidad.js): un micrófono abierto con ruido no «rapea»
+      const voz = new Map([...g.medidores].map(([id, m]) => [id, m.ventanas]));
+      return { habla: g.habla.t, musica: g.musica.t, ms: g.ms(), voz };
     };
     llamadas = new LlamadasVivo({ client, token: E.DISCORD_TOKEN, canalesDe: (gid) => CANALES_DE[gid] || null, hablaDe, anotar });
     llamadas.arrancar();

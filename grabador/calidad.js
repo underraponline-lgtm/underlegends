@@ -38,6 +38,17 @@ export const TELEFONO_FRAC = 0.5;    // más de la mitad de los paquetes en band
 // 10 % de sus ventanas juzgadas, y «se corta» o «satura» es 🔴 desde el 25 %
 export const PARTE_AMARILLO = 0.10;
 export const PARTE_ROJO = 0.25;
+// 🔊 CUÁNTO DE LO QUE MANDA ES VOZ, POR VENTANA (12/12/2026; Dlx: «que el bot detecte bien quién está rapeando», P1). Discord
+// manda paquetes mientras el micrófono transmite, y un micrófono abierto con ruido manda igual que alguien rapeando: en vivo
+// `rapeoReciente()` (vivo.js) daba por «rapeando» al que esperaba con el micrófono abierto. Cada ventana ya se decodifica
+// para el volumen; de paso se cuenta `voz_s`: los tramos de 20 ms que pasan max(piso + `VOZ_SOBRE_PISO_DB`, p90 −
+// `VOZ_BAJO_P90_DB`, −60). Es la regla de `vozEnergia()` de batallas.js (la de la entrega), con el piso de ESA persona: el p10
+// más bajo de sus últimas `PISOS_N` ventanas (en una ventana de rap sin pausas el p10 es la voz misma)
+export const VOZ_SOBRE_PISO_DB = 10;
+export const VOZ_BAJO_P90_DB = 18;
+export const PISOS_N = 18;
+//: lo que se guarda de cada persona: sus últimas ventanas (`{desde, hasta, paq_s, voz_s}`, ms de la grabación)
+export const VENTANAS_GUARDA = 30;
 
 /** La banda de audio que dice el primer byte de un paquete Opus (RFC 6716 §3.1). */
 export function bandaDe(p) {
@@ -71,10 +82,12 @@ function ffmpegPcm(ruta) {
   });
 }
 
-/** El nivel de un PCM de 16 kHz: RMS de los tramos de 20 ms con voz (> −50 dB) y la fracción de muestras al tope. */
+/** El nivel de un PCM de 16 kHz: RMS de los tramos de 20 ms con voz (> −50 dB) y la fracción de muestras al tope.
+ *  `dbs`: el RMS (dBFS) de cada tramo de 20 ms, todos (para `vozDe()`). */
 export function nivelDe(pcm) {
   const n = Math.floor(pcm.length / 2), tramo = 320;
   let suma = 0, conVoz = 0, tope = 0;
+  const dbs = [];
   for (let i = 0; i + tramo <= n; i += tramo) {
     let s = 0, t = 0;
     for (let j = 0; j < tramo; j++) {
@@ -82,10 +95,21 @@ export function nivelDe(pcm) {
       s += x * x;
       if (x >= 29205 || x <= -29205) t++;       // ≥ −1 dB del tope
     }
+    dbs.push(s > 0 ? 10 * Math.log10(s / tramo / 1073741824) : -120);
     if (Math.sqrt(s / tramo) / 32768 > 0.00316) { suma += s; conVoz += tramo; tope += t; }   // −50 dB
   }
-  if (!conVoz) return { db: null, tope: 0, voz_s: 0 };
-  return { db: 20 * Math.log10(Math.sqrt(suma / conVoz) / 32768), tope: tope / conVoz, voz_s: conVoz / 16000 };
+  if (!conVoz) return { db: null, tope: 0, voz_s: 0, dbs };
+  return { db: 20 * Math.log10(Math.sqrt(suma / conVoz) / 32768), tope: tope / conVoz, voz_s: conVoz / 16000, dbs };
+}
+
+/** 🔊 Los segundos de voz de una ventana (tramos de 20 ms en `dbs`) y su p10, con `piso` = el más bajo de las anteriores. */
+export function vozDe(dbs, piso = Infinity) {
+  if (!dbs || dbs.length < 20) return { voz_s: null, p10: null };
+  const v = [...dbs].sort((a, b) => a - b);
+  const q = (p) => v[Math.min(v.length - 1, Math.floor(p * v.length))];
+  const p10 = q(0.1);
+  const umbral = Math.max(Math.min(piso, p10) + VOZ_SOBRE_PISO_DB, q(0.9) - VOZ_BAJO_P90_DB, -60);
+  return { voz_s: dbs.filter((x) => x >= umbral).length * 0.02, p10 };
 }
 
 export class MedidorVoz {
@@ -98,9 +122,11 @@ export class MedidorVoz {
     this.total = { voz_s: 0, rec: 0, esp: 0, angosta: 0, paq: 0, dbs: [], tope: 0, ventanas: 0, problemas: {} };
     this.racha = { problema: null, n: 0 };
     this.avisado = false;
+    this.pisos = [];             // 🔊 el p10 de sus últimas ventanas (ver `vozDe()`)
+    this.ventanas = [];          // 🔊 `{desde, hasta, paq_s, voz_s}` de sus últimas ventanas, para `rapeoReciente()` de vivo.js
   }
 
-  _cero() { return { rec: 0, esp: 0, angosta: 0, paq: 0 }; }
+  _cero() { return { rec: 0, esp: 0, angosta: 0, paq: 0, desde: null, hasta: null }; }
 
   // ⚠️ LA PÉRDIDA SE MIDE POR TRAMO, NO PAQUETE A PAQUETE. Un corte de red de 200 ms entrega después los paquetes
   // atrasados todos juntos: mirando el hueco entre dos llegadas eso parece medio segundo perdido, y no se perdió nada.
@@ -126,6 +152,8 @@ export class MedidorVoz {
     this.tramo.ultM = m;
     this.ultimo = ms;
     this.v.paq++;
+    if (this.v.desde == null) this.v.desde = ms;
+    this.v.hasta = ms + 20;
     if (angosta(bandaDe(p))) this.v.angosta++;
     this.anillo.push(p);
   }
@@ -140,6 +168,9 @@ export class MedidorVoz {
     this.v = this._cero();
     this.anillo = [];
     const voz_s = paquetes.reduce((s, p) => s + muestrasDe(p), 0) / HZ;
+    // 🔊 lo que mandó (y abajo, cuánto de eso era voz); una ventana corta no se decodifica: queda sin `voz_s`
+    const fila = { desde: v.desde, hasta: v.hasta, paq_s: Math.round(voz_s * 10) / 10, voz_s: null };
+    if (v.desde != null) { this.ventanas.push(fila); if (this.ventanas.length > VENTANAS_GUARDA) this.ventanas.shift(); }
     if (voz_s < VOZ_MIN_S) return { problema: null, avisar: false };
     let nivel = { db: null, tope: 0 };
     const f = path.join(dir, `.medir-${this.id}.ogg`);
@@ -148,6 +179,12 @@ export class MedidorVoz {
       paquetes.forEach((p, i) => pista.agregar(p, i * 20));
       pista.cerrar();
       nivel = nivelDe(await ffmpegPcm(f));
+      const e = vozDe(nivel.dbs, this.pisos.length ? Math.min(...this.pisos) : Infinity);
+      if (e.voz_s != null) {
+        fila.voz_s = Math.round(Math.min(e.voz_s, fila.paq_s) * 10) / 10;
+        this.pisos.push(e.p10);
+        if (this.pisos.length > PISOS_N) this.pisos.shift();
+      }
       // ⚠️ un clic o una risa de 50 ms no es «tu voz»: medida sobre la prueba del 21/11, dos ventanas con sólo un ruido
       // así salían «bajito» (−37,8 dB). El volumen se juzga con `NIVEL_MIN_S` de voz de verdad, o no se juzga
       if (nivel.voz_s < NIVEL_MIN_S) nivel = { db: null, tope: 0 };

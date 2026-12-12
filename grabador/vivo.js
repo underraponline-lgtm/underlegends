@@ -97,10 +97,28 @@ export function enJuego(llaves, ahora, horas) {
 export const RAPEO_VENTANA_S = 150;
 //: los apodos que se mandan, como mucho (los que rapean son dos, tres o cuatro)
 export const APODOS_MAX = 12;
+// 🔊 Y QUE LO QUE MANDA SEA VOZ (12/12/2026; Dlx: «que el bot detecte bien quién está rapeando», P1). `rapeaVentana()` mira
+// paquetes, y un micrófono abierto con ruido manda paquetes sin parar: el que esperaba su turno con el micrófono abierto
+// salía «rapeando». Ahora, si `MedidorVoz` (calidad.js) decodificó `RAPEO_MEDIDO_S` o más de lo que mandó en la ventana, la
+// voz tiene que ser `RAPEO_VOZ_MIN` o más de eso. Sin medición (ventanas cortas, o sin medidor), como antes
+export const RAPEO_VOZ_MIN = 0.5;
+export const RAPEO_MEDIDO_S = 8;
+
+/** La parte de lo que mandó que era voz, en `[desdeMs, hastaMs]`, de las ventanas de `MedidorVoz`; `null` si no alcanza. */
+export function parteVoz(ventanas, desdeMs, hastaMs) {
+  let paq = 0, voz = 0;
+  for (const w of ventanas || []) {
+    if (!w || w.voz_s == null || !(w.hasta > desdeMs && w.desde < hastaMs)) continue;
+    paq += w.paq_s;
+    voz += w.voz_s;
+  }
+  return paq >= RAPEO_MEDIDO_S ? voz / paq : null;
+}
 
 /**
  * `{ha, mu, mv}` de una grabación en curso: `habla` y `musica` son los `Habla.t` (id → tramos en ms de la grabación) y
- * `ms` el instante actual de la grabación. Sin grabación (`null`), `null`.
+ * `ms` el instante actual de la grabación; `voz`, si está, `Map(id → ventanas de MedidorVoz)` (ver `parteVoz()`). Sin
+ * grabación (`null`), `null`.
  */
 export function rapeoReciente(g, ventanaS = RAPEO_VENTANA_S) {
   if (!g || !g.habla || !(Number(g.ms) > 0)) return null;
@@ -109,7 +127,11 @@ export function rapeoReciente(g, ventanaS = RAPEO_VENTANA_S) {
   for (const [id, tr] of g.habla) {
     if (!/^\d{5,25}$/.test(String(id))) continue;
     const s = rapeaVentana(tr, desde, hasta);
-    if (s) ha[String(id)] = s;
+    if (!s) continue;
+    // 🔊 un micrófono abierto que manda ruido no rapea
+    const pv = g.voz && g.voz.get ? parteVoz(g.voz.get(id) || g.voz.get(String(id)), desde, hasta) : null;
+    if (pv != null && pv < RAPEO_VOZ_MIN) continue;
+    ha[String(id)] = s;
   }
   let mv = false;
   for (const tr of (g.musica && g.musica.values ? g.musica.values() : [])) if (tr && tr.length) { mv = true; break; }

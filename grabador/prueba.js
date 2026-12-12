@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { PistaOpus, muestrasDe, crcOgg, SILENCIO } from './ogg.js';
 import { mezclar, partir, sonoridad, ganancia, VOZ_LUFS } from './mezcla.js';
 import { MedidorVoz, bandaDe } from './calidad.js';
@@ -380,6 +381,35 @@ console.log('\n🎙️👀 las llamadas en vivo: micrófonos y público\n');
   const r2 = V.rapeoReciente({ habla: h.t, musica: mu.t, ms: 1300 * 1000 });
   ok(r2 && !Object.keys(r2.ha).length && r2.mu === 0 && r2.mv === true, 'tres minutos después ya no rapea nadie, y no suena el beat (pero sonó en la noche)');
   ok(V.rapeoReciente(null) === null && V.apodoLimpio('  Ana\n\t🇦🇷 ') === 'Ana 🇦🇷', 'sin grabación, nada; el apodo, en una línea');
+  // 🔊 (12/12/2026, P1) un micrófono abierto con ruido NO rapea: MedidorVoz cuenta cuánto de lo que manda es voz
+  {
+    const FR = ['hola', 'bajo', 'corta', 'noteoigo', 'satura', 'telefono', 'escucha', 'otravez', 'deauno', 'bien'];
+    const fv = path.join(dir, 'frases.ogg'), fr = path.join(dir, 'ruido45.ogg');
+    execFileSync('ffmpeg', ['-v', 'error', '-y', ...FR.flatMap((f) => ['-i', path.join(path.dirname(fileURLToPath(import.meta.url)), 'voz', f + '.ogg')]),
+      '-filter_complex', FR.map((_, i) => `[${i}:a]`).join('') + `concat=n=${FR.length}:v=0:a=1,aloop=loop=-1:size=2e6,atrim=0:20`,
+      '-ar', '48000', '-ac', '2', '-c:a', 'libopus', '-b:a', '64k', '-frame_duration', '20', fv]);
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'anoisesrc=c=pink:a=0.05:d=20:r=48000',
+      '-ac', '2', '-c:a', 'libopus', '-b:a', '64k', '-frame_duration', '20', fr]);
+    // dos ventanas de 10 s de cada uno, a partir del segundo 1000 de la grabación
+    const dosVentanas = async (paq) => {
+      const m = new MedidorVoz('v');
+      for (let w = 0; w < 2; w++) {
+        paq.slice(w * 500, (w + 1) * 500).forEach((p, i) => m.agregar(p, 1000e3 + (w * 500 + i) * 20));
+        await m.ventana(dir);
+      }
+      return m.ventanas;
+    };
+    const vV = await dosVentanas(paquetesDe(fv).slice(1)), vR = await dosVentanas(paquetesDe(fr).slice(1));
+    const pV = V.parteVoz(vV, 990e3, 1030e3), pR = V.parteVoz(vR, 990e3, 1030e3);
+    ok(pV >= 0.5 && pR < 0.2, `de lo que manda, voz: la voz grabada ${(pV * 100).toFixed(0)} %, el micrófono abierto con ruido rosa a −44 dB ${(pR * 100).toFixed(0)} %`);
+    // los dos «rapean» por paquetes (20 s seguidos); con la medición, sólo la voz
+    const h3 = new B.Habla();
+    hablar(h3, '720000000000000001', 1000, 1020); hablar(h3, '720000000000000002', 1000, 1020);
+    const voz3 = new Map([['720000000000000001', vV], ['720000000000000002', vR]]);
+    const sin = V.rapeoReciente({ habla: h3.t, musica: mu.t, ms: 1025e3 }), con = V.rapeoReciente({ habla: h3.t, musica: mu.t, ms: 1025e3, voz: voz3 });
+    ok(Object.keys(sin.ha).length === 2 && Object.keys(con.ha).join() === '720000000000000001',
+      `por paquetes «rapean» los dos; con la voz medida, sólo el que habla (${Object.keys(con.ha).join()})`);
+  }
   // y viaja con la foto de los micrófonos, con el apodo de quien rapea
   const gm = new Map([['710000000000000001', { displayName: '#3 | Ana' }], ['710000000000000002', { displayName: 'Bea' }]]);
   const client2 = { on() {}, guilds: { cache: new Map([['111111', { id: '111111', afkChannelId: 'afk', voiceStates: { cache: voz },
@@ -631,6 +661,196 @@ console.log('\n⚔️ cada batalla en la grabación\n');
   const sin = path.join(dir, 'sin_cola.ogg');
   await cortar(src, 0, 9, sin);
   ok(Math.abs(duracion(sin) - 9) < 0.3, `sin la espera del final: de 12 s quedan ${duracion(sin).toFixed(2)}`);
+}
+
+// ── 🔁 lo del 06/12/2026 (Dlx, P1/P3/P6/P10): la palabra que vuelve, todos los nombres, el suplente que no era, los que
+// rapean sin estar en la llave, la voz por energía ──
+console.log('\n🔁 turnos, nombres y suplentes (06/12/2026)\n');
+{
+  const B = await import('./batallas.js');
+  const H = () => { const h = new B.Habla(); return { h, ag: (id, a, z, f = () => true) => { for (let ms = a * 1000; ms < z * 1000; ms += 20) if (f(ms / 1000)) h.agregar(id, ms); } }; };
+  const respira = (a) => (t) => (t - a) % 4 < 3.4;       // rapea 3,4 s y respira 0,6 (huecos de más de 300 ms)
+  const tt = (g) => g.turnos.map((t) => `${t.lado}:${Math.round(t.i)}-${Math.round(t.f)}`).join(' ');
+  // los turnos contra lo esperado («lado:i-f …»), con 1 s de tolerancia (la última respiración corre el final)
+  const como = (g, esp) => { const e = esp.split(' ').map((x) => x.split(/[:-]/).map(Number)); return g.turnos.length === e.length
+    && g.turnos.every((t, k) => t.lado === e[k][0] && Math.abs(t.i - e[k][1]) <= 1 && Math.abs(t.f - e[k][2]) <= 1); };
+  // la palabra vuelve: el bloque de A (0-120) cortado por un turno de B (30-60) recupera 60-120
+  {
+    const { h, ag } = H();
+    ag('a', 0, 120, respira(0)); ag('b', 30, 60, respira(30));
+    const g = B.guion({ desde: 0, hasta: 120, lados: [['a'], ['b']], nombres: ['A', 'B'] }, h.t);
+    ok(como(g, '0:0-30 1:30-60 0:60-120'), `un turno de B adentro del de A: A vuelve a tener la palabra de 60 a 120 (${tt(g)})`);
+  }
+  // una interrupción corta del rival (7 s a ráfagas, 1 s sí y 0,8 no) adentro de un turno denso no le roba la palabra
+  {
+    const { h, ag } = H();
+    ag('ana', 0, 60, respira(0)); ag('bea', 20, 27, (t) => (t - 20) % 1.8 < 1.0); ag('bea', 62, 120, respira(62));
+    const g = B.guion({ desde: 0, hasta: 125, lados: [['ana'], ['bea']], nombres: ['Ana', 'Bea'] }, h.t);
+    ok(como(g, '0:0-60 1:62-120'), `Bea contesta 7 s a ráfagas en el turno de Ana: Ana 0-60 entero, Bea 62-120 (${tt(g)})`);
+  }
+  // el micrófono abierto (Kourier, ACADEMIA DE RAP 05/12): B transmite 0-120 sin parar y A rapea 20-40 y 60-80 → se alternan
+  {
+    const { h, ag } = H();
+    ag('b', 0, 120); ag('a', 20, 40, respira(20)); ag('a', 60, 80, respira(60));
+    const g = B.guion({ desde: 0, hasta: 120, lados: [['a'], ['b']], nombres: ['A', 'B'] }, h.t);
+    ok(como(g, '1:0-20 0:20-40 1:40-60 0:60-80 1:80-120') && g.lados[1].abierto === true && !g.lados[0].abierto
+      && g.personas[1][0].abierto === true, `con el micrófono de B abierto, los turnos se alternan y su lado va «abierto» (${tt(g)})`);
+  }
+  // el cambio de turno de siempre (el que sale sigue hablando un poco): el corte, donde arranca el que entra
+  {
+    const { h, ag } = H();
+    ag('a', 0, 60, respira(0)); ag('b', 55, 120, respira(55));
+    const g = B.guion({ desde: 0, hasta: 120, lados: [['a'], ['b']], nombres: ['A', 'B'] }, h.t);
+    ok(como(g, '0:0-55 1:55-120'), `dos turnos que se pisan al cambiar: A hasta que entra B, como antes (${tt(g)})`);
+  }
+  // 👥 todos los nombres: «Gus + BTRX + xclu» con xclu sin cuenta queda entero, en el orden de la llave, con id ''
+  {
+    const { h, ag } = H();
+    ag('ana', 100, 160, respira(100)); ag('gus', 165, 225, respira(165)); ag('ana', 228, 285, respira(228)); ag('btrx', 288, 340, respira(288));
+    const ll = [{ id: '1', nombre: 'COPA', rondas: [{ r: 'Final', b: [{ gano: 'gus 🇺🇾, Bootrax🇵🇪, xclu🇮🇴',
+      lados: [[{ n: 'Ana', id: 'ana' }], [{ n: 'Gus', id: 'gus' }, { n: 'BTRX', id: 'btrx' }, { n: 'xclu', id: '' }]] }] }] }];
+    const r = B.armarBatallas({ llaves: ll, habla: h.t, seg: 400, voces: new Map([['btrx', ['#28 | Bootrax Humilde']]]) });
+    const b = r.bs[0];
+    ok(b && b.personas[1].map((p) => p.n + ':' + p.id).join(',') === 'Gus:gus,BTRX:btrx,xclu:' && b.guion.lados[1].ids.join(',') === 'gus,btrx,'
+      && b.guion.personas[1].length === 3 && b.guion.personas[1][2].n === 'xclu',
+    `el lado de tres con uno sin cuenta llega entero a personas y al guion (${b && JSON.stringify(b.personas[1])})`);
+    ok(b && JSON.stringify(b.gano_lados) === '[1]', `quién ganó, como lado: «gus, Bootrax, xclu» es el lado 1 (Bootrax, por su nombre en la llamada) (${b && JSON.stringify(b.gano_lados)})`);
+  }
+  // 🏆 el ganador con los nombres de Discord (FFA, 01/12 y 05/12): Park-Ji Sung es la cuenta de Oasis, Soul es MAGIC SOUL LIL
+  {
+    const voces = new Map([['oa', ['#1 | DDA | Park-Ji Sung', 'fullylo4ded']], ['ma', ['MAGIC SOUL LIL', 'soul011294']], ['pr', ['#31 | za', 'hypp']]]);
+    const b1 = { gano: 'Park-Ji Sung🇰🇷, abyssus  🇨🇦', nombres: ['Oasis + Abyssus', 'Geoka'], personas: [[{ n: 'Oasis', id: 'oa' }, { n: 'Abyssus', id: 'ab' }], [{ n: 'Geoka', id: 'ge' }]] };
+    const b2 = { gano: 'Soul🇲🇽', nombres: ['Drexx + NXUZ', 'Magic'], personas: [[{ n: 'Drexx', id: 'dr' }, { n: 'NXUZ', id: 'nx' }], [{ n: 'Magic', id: 'ma' }]] };
+    const b3 = { gano: 'za🇺🇸', nombres: ['Valen', 'Paria', 'Provenza'], personas: [[{ n: 'Valen', id: 'va' }], [{ n: 'Paria', id: 'pa' }], [{ n: 'Provenza', id: 'pr' }]] };
+    const b4 = { gano: 'BLACK DMON 🇪🇨', nombres: ['Lilñaño', 'Lord Viruzz'], personas: [[{ n: 'Lilñaño', id: 'li' }], [{ n: 'Lord Viruzz', id: 'lo' }]] };
+    const b5 = { gano: '<@ge>', nombres: ['Oasis', 'Geoka'], personas: [[{ n: 'Oasis', id: 'oa' }], [{ n: 'Geoka', id: 'ge' }]] };
+    const r = [b1, b2, b3, b4].map((b) => JSON.stringify(B.ganoLados(b, voces))).join(' ');
+    ok(r === '[0] [1] [2] null', `«gano» al lado: Park-Ji Sung → Oasis, Soul → Magic, za → Provenza; «BLACK DMON» no se sabe (${r})`);
+    ok(B.ganoLados({ ...b5, gano: '<@123456>' }, voces) === null && JSON.stringify(B.ganoLados({ ...b5, personas: [[{ n: 'Oasis', id: '111111' }], [{ n: 'Geoka', id: '222222' }]], gano: 'gana <@222222>' }, voces)) === '[1]',
+      'una mención de Discord en «gano» va por la cuenta');
+  }
+  // 🔇 la cuenta de la llave que no habló: se suelta y se busca por nombre en la llamada (Snow, HEINEKEN FREE 05/12)
+  {
+    const { h, ag } = H();
+    ag('cyk', 100, 160, respira(100)); ag('snow2', 165, 225, respira(165)); ag('cyk', 228, 285, respira(228)); ag('snow2', 288, 340, respira(288));
+    const ll = [{ id: '2', rondas: [{ r: 'Octavos', b: [{ lados: [[{ n: 'CyK', id: 'cyk' }], [{ n: 'Snow', id: 'padron-snow' }]] },
+      { lados: [[{ n: 'Marcos', id: 'padron-marcos' }], [{ n: 'CyK', id: 'cyk' }]] }] }] }];
+    const voces = new Map([['cyk', ['CyK']], ['snow2', ['Snow', 'akasnowwgz']]]);
+    const r = B.armarBatallas({ llaves: ll, habla: h.t, seg: 400, voces });
+    const b = r.bs[0];
+    ok(r.soltados.length === 2 && b && b.personas[1][0].id === 'snow2' && b.personas[1][0].id_llave === 'padron-snow'
+      && /cuenta de Snow en la llave no habló: es Snow/.test(B.filaBatalla(b).nota || ''),
+    `la cuenta callada de Snow se suelta y se encuentra a Snow en la llamada, con la nota (${b && JSON.stringify(b.personas[1])})`);
+    ok(r.faltan.length === 1 && r.faltan[0].por === 'no habló en la grabación: Marcos',
+      `la que no encuentra a nadie sigue diciendo «no habló en la grabación» (${JSON.stringify(r.faltan)})`);
+  }
+  // 🔁🚫 el suplente que no era
+  {
+    const T0 = Date.parse('2026-12-05T20:00:00Z');
+    const aS = (ts) => (ts - T0) / 1000;
+    const mus = new B.Habla();
+    for (let ms = 1500e3; ms < 2600e3; ms += 20) mus.agregar('bot', ms);
+    const ancla = (a, z) => ({ ini: T0 + a * 1000, fin: T0 + z * 1000 });
+    // Ana pelea con quien entre por Cata; el que rapea con ella es «juli», con turnos encima del beat
+    const base = () => { const { h, ag } = H(); ag('ana', 1600, 1660, respira(1600)); ag('juli', 1665, 1725, respira(1665)); ag('ana', 1728, 1785, respira(1728)); ag('juli', 1788, 1840, respira(1788)); return { h, ag }; };
+    const sup = (h, ll, op = {}) => B.ubicarTodas(ll, h.t, 2600, aS, { musica: mus.t, ...op });
+    const una = (lados, a = 1650, z = 1870) => [{ id: '9', rondas: [{ r: 'Final', b: [{ ancla: ancla(a, z), lados }] }] }];
+    const lados = [[{ n: 'Ana', id: 'ana' }], [{ n: 'Cata', id: '' }]];
+    {
+      const { h } = base();
+      const u = sup(h, una(lados));
+      ok(u.length === 1 && u[0].suplente && u[0].suplente.id === 'juli', 'el suplente de verdad (rapea turnándose y encima del beat) sigue entrando');
+    }
+    {
+      // el micrófono abierto de «jesus» (venía de la batalla anterior) cubre toda la ventana: no es suplente (ACADEMIA, 05/12)
+      const { h, ag } = H();
+      ag('ana', 1600, 1660, respira(1600)); ag('ana', 1728, 1785, respira(1728)); ag('jesus', 1500, 1900);
+      const u = sup(h, una(lados));
+      ok(!u.length, 'un micrófono abierto que «se turna» con Ana no es suplente: la batalla no sale');
+    }
+    {
+      // sin un solo turno encima del beat (habla con Ana antes de que suene): no es suplente
+      const { h, ag } = H();
+      ag('ana', 1300, 1360, respira(1300)); ag('juli', 1365, 1425, respira(1365)); ag('ana', 1428, 1485, respira(1428)); ag('juli', 1488, 1540, respira(1488));
+      const u = sup(h, una(lados, 1350, 1560));
+      ok(!u.length, 'sin turnos encima del beat (en una grabación con bot de música) no hay suplente');
+    }
+    {
+      // la misma cuenta no entra por dos lados distintos de la misma llave (Colesito por Oasis y por Snow, 05/12)
+      const { h, ag } = base();
+      ag('beto', 2100, 2160, respira(2100)); ag('juli', 2165, 2225, respira(2165)); ag('beto', 2228, 2285, respira(2228)); ag('juli', 2288, 2340, respira(2288));
+      const ll = [{ id: '9', rondas: [{ r: 'Octavos', b: [{ ancla: ancla(1650, 1870), lados }, { ancla: ancla(2150, 2370), lados: [[{ n: 'Beto', id: 'beto' }], [{ n: 'Dani', id: '' }]] }] }] }];
+      const u = sup(h, ll);
+      ok(u.length === 1 && u[0].nombres[1] === 'Cata' && u[0].suplente.id === 'juli', `juli entra por Cata; por Dani, en la misma llave, ya no (${u.map((b) => b.nombres.join(' vs ')).join(', ')})`);
+    }
+    {
+      // la cuenta que la llave le da a OTRO (Makmah rapeando por «Dios» en ACADEMIA, 05/12): no es suplente
+      const { h } = base();
+      const ll = [{ id: '9', rondas: [{ r: 'Octavos', b: [{ ancla: ancla(1650, 1870), lados }, { lados: [[{ n: 'Juli', id: 'juli' }], [{ n: 'Zoe', id: 'zoe' }]] }] }] }];
+      ok(!sup(h, ll).some((b) => b.suplente), 'la cuenta que en la llave es de otro nombre no entra como suplente');
+    }
+    {
+      // una batalla con suplente de menos de SUPLENTE_MIN_S (53 s en HEINEKEN FREE) no sale
+      const { h, ag } = H();
+      ag('ana', 1600, 1630, respira(1600)); ag('juli', 1632, 1662, respira(1632));
+      ok(B.SUPLENTE_MIN_S === 90 && !sup(h, una(lados, 1620, 1680)).length, 'un «suplente» de una batalla de menos de 90 s no sale');
+    }
+  }
+  // 🕵️ los que rapean sin estar en la llave: la final de HEINEKEN FREE, «zafeyn vs Oasis», era una rueda de cuatro
+  {
+    const { h, ag } = H();
+    const mus = new B.Habla();
+    for (let ms = 30e3; ms < 290e3; ms += 20) mus.agregar('bot', ms);
+    const orden = ['zaf', 'oas', 'aby', 'sno'];
+    for (let v = 0; v < 4; v++) orden.forEach((id, k) => ag(id, 50 + v * 56 + k * 14, 50 + v * 56 + k * 14 + 12, respira(50 + v * 56 + k * 14)));
+    ag('host', 10, 40); ag('host', 280, 300);
+    for (let t = 60; t < 280; t += 23) ag('publico', t, t + 1.5);
+    const b = { desde: 0, hasta: 300, ids: ['zaf', 'oas'], lados: [['zaf'], ['oas']], nombres: ['zafeyn', 'Oasis'], personas: [[{ n: 'zafeyn', id: 'zaf' }], [{ n: 'Oasis', id: 'oas' }]] };
+    const g = B.guion(b, h.t, mus.t);
+    const d = B.detectados(b, g, h.t, new Set(['host']), new Map([['aby', ['#8 | DDA | Abyssus']], ['sno', ['Snow']]]));
+    ok(d.map((x) => x.n).sort().join(',') === '#8 | DDA | Abyssus,Snow' && d.every((x) => x.turnos.length === 4),
+      `en la rueda de cuatro salen Abyssus y Snow, con sus cuatro turnos; el presentador y el público no (${d.map((x) => x.n + ' ' + x.turnos.length).join(', ')})`);
+    const g2 = B.guion({ ...b }, h.t, null);
+    ok(!B.detectados(b, g2, h.t).length, 'sin beat no se detecta a nadie (no hay con qué separar un rapero de una charla)');
+  }
+  // 📛 dos clips con el mismo nombre (las dos finales de DESGRACIAS EN TOKYO VOL 36)
+  {
+    const f = { r: 'Final', nombres: ['Eze + Abyssus', 'Gus + Zafeyn'] };
+    const n = B.nombresClips([f, { r: 'Cuartos', nombres: ['A', 'B'] }, f, f]);
+    ok(n[0] === 'final-eze-abyssus-vs-gus-zafeyn.ogg' && n[2] === 'final-eze-abyssus-vs-gus-zafeyn-2.ogg' && n[3] === 'final-eze-abyssus-vs-gus-zafeyn-3.ogg',
+      `el nombre que se repite lleva -2, -3 (${n.join(', ')})`);
+  }
+  // 🕰️ la hora de reloj, con una pausa de 10 min a los 30 min de grabación
+  {
+    const ini = Date.parse('2026-12-05T21:00:00Z');
+    ok(B.relojDe(600, ini, [[1800e3, 600e3]]) === ini + 600e3 && B.relojDe(2400, ini, [[1800e3, 600e3]]) === ini + 3000e3,
+      'antes de la pausa, inicio + segundos; después, más lo que estuvo afuera');
+  }
+  // 🎤 los fijos por batallas: la mitad, y en dos como mínimo
+  {
+    const { h, ag } = H();
+    const bs = [0, 1, 2, 3].map((k) => ({ desde: k * 400, hasta: k * 400 + 300, ids: ['a' + k, 'b' + k] }));
+    for (const b of bs) ag('host', b.desde + 5, b.desde + 20);
+    ag('charla', 10, 30);
+    const f = B.fijosEnBatallas(bs, h.t);
+    ok(f.has('host') && !f.has('charla') && !B.fijosEnBatallas(bs.slice(0, 2), (() => { const x = H(); x.ag('uno', 5, 20); return x.h.t; })()).size,
+      'fijo es quien habla en la mitad de las batallas (y en dos como mínimo)');
+  }
+  // 🔊 la voz por energía, sobre el RMS: ruido a −45 dB todo el tiempo y rap a −20 dB de 60 a 120 → sólo 60-120
+  {
+    const paso = B.ENERGIA_PASO_S, n = Math.round(180 / paso);
+    const rms = new Float32Array(n);
+    for (let j = 0; j < n; j++) { const t = j * paso; rms[j] = t >= 60 && t < 120 ? (t % 4 < 3.4 ? -20 + 4 * Math.sin(j) : -45) : -45 + Math.sin(j * 7); }
+    const e = B.vozEnergia(rms, [[0, 180]]);
+    const s = e.tramos.reduce((x, [a, z]) => x + z - a, 0);
+    ok(e.tramos.length && e.tramos[0][0] >= 59.5 && e.tramos[e.tramos.length - 1][1] <= 120.5 && s > 45,
+      `con ruido de fondo, la voz por energía es sólo el rap (${e.tramos.length} tramos, ${s.toFixed(1)} s, piso ${e.piso} dB, umbral ${e.umbral} dB)`);
+    const ruido = new Float32Array(n).map((_, j) => -45 + Math.sin(j * 7));
+    ok(!B.vozEnergia(ruido, [[0, 180]]).tramos.length, 'un micrófono abierto con sólo ruido no tiene voz por energía');
+    const g = { personas: [[{ id: 'a', voz: [] }], [{ id: 'b', voz: [] }]] };
+    B.conEnergia(g, new Map([['a', [[1, 2]]]]));
+    ok(JSON.stringify(g.voz_e) === '[[[1,2]],[]]' && JSON.stringify(g.personas[0][0].voz_e) === '[[1,2]]', 'la voz por energía va por lado y por persona (voz_e)');
+  }
 }
 
 fs.rmSync(dir, { recursive: true, force: true });

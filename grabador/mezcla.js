@@ -21,14 +21,28 @@ import { spawn, execFileSync } from 'node:child_process';
 //: la calidad de la mezcla: Opus estéreo a 64 kbps ≈ 29 MB por hora
 export const KBPS = 64;
 
-function ffmpeg(args) {
+function ffmpeg(args, ms = 0) {
   return new Promise((ok, mal) => {
     const p = spawn('ffmpeg', ['-v', 'error', '-y', ...args], { stdio: ['ignore', 'ignore', 'pipe'] });
     let err = '';
-    p.stderr.on('data', (d) => { err += d; });
-    p.on('error', mal);
-    p.on('close', (c) => (c === 0 ? ok() : mal(new Error('ffmpeg ' + c + ': ' + err.slice(-400)))));
+    const reloj = ms > 0 ? colgado(p, ms, mal) : null;
+    p.stderr.on('data', (d) => { err += d; if (err.length > 8000) err = err.slice(-4000); });
+    p.on('error', (e) => { clearTimeout(reloj); mal(e); });
+    p.on('close', (c) => { clearTimeout(reloj); c === 0 ? ok() : mal(new Error('ffmpeg ' + c + ': ' + err.slice(-400))); });
   });
+}
+
+// ⏱️ UN ffmpeg COLGADO NO PUEDE FRENAR LA ENTREGA (12/12/2026). La mezcla de una batalla corre ANTES de `limpiar()` y de
+// mandar la lista a Logs: si un ffmpeg se queda esperando (una pista truncada, un disco lleno), el evento entero se
+// quedaba sin entrega. Los de una batalla (`medirTramo()`, `mezclarTramo()`) llevan tope: lo matan y tiran un error, y
+// index.js corta ese clip de la mezcla de todos, como antes. El tope es holgado a propósito (decodificar 600 s cuesta
+// ~3 s): sólo tiene que separar «lento» de «colgado»
+export const TRAMO_TOPE_S = (dur) => 60 + 0.5 * Math.max(0, Number(dur) || 0);
+function colgado(p, ms, mal) {
+  return setTimeout(() => {
+    try { p.kill('SIGKILL'); } catch (e) { /* ya terminó */ }
+    mal(new Error(`ffmpeg colgado: ${Math.round(ms / 1000)} s sin terminar`));
+  }, ms);
 }
 
 /** ⚔️ Un pedazo de un audio, de `desde` a `hasta` segundos, sin volver a codificar (`batallas.js`). */
@@ -92,6 +106,137 @@ export async function mezclar(rutas, salida, cada = []) {
     // y 4 muestras al tope en 2 horas: Opus pasa un poco el límite que le llega. Inaudible, pero el margen va antes del códec
     + 'alimiter=limit=0.79:level=false';
   await ffmpeg([...ins, '-filter_complex', filtro, '-ac', '2', '-c:a', 'libopus', '-b:a', KBPS + 'k', salida]);
+  return salida;
+}
+
+// ⚔️🎚️ UNA BATALLA, DE SUS PISTAS (06/12/2026; Dlx: «que en el audio de la batalla SÓLO se oiga al host y a los raperos (y
+// el beat)», P5, y «el beat a su volumen normal», P2). Lo que decide qué pistas y con qué ganancia vive en clip.js; acá,
+// las dos cosas que hacen falta de ffmpeg:
+//   · `medirTramo()`: decodifica UNA pista en la ventana de la batalla y devuelve su RMS cada 50 ms (la voz por energía,
+//     `vozEnergia()` de batallas.js) y su energía ponderada K cada 100 ms (BS.1770: la sonoridad, en JS, porque el filtro
+//     ebur128 de ffmpeg cuesta 4 veces la decodificación: 13 s de CPU contra 3,3 por 600 s, medido el 06/12)
+//   · `mezclarTramo()`: la mezcla de esas pistas con `-ss`/`-t` POR ENTRADA, recodificada una vez. El corte de hoy
+//     (`cortar()`, `-c copy`) arranca en la página Ogg anterior: hasta 0,99 s antes que `desde` en 12 de 59 clips del 06/12.
+//     Decodificando desde `desde` el corrimiento medido es 0,000 s
+//: los cuadros del RMS y los bloques de la sonoridad (BS.1770 integra bloques de 400 ms que avanzan de a 100)
+export const CUADRO_S = 0.05;
+export const BLOQUE_S = 0.1;
+// ⚡ A 16 kHz Y NO A 48 (06/12/2026): un tercio de las muestras en JS. El filtro K se recalcula para esa frecuencia (las
+// fórmulas de libebur128, que dan los coeficientes de la norma a 48 kHz) y, medido contra ebur128 de ffmpeg, la voz da lo
+// mismo (±0,05 LU) y los beats ±0,3 LU: lo que se pierde arriba de 8 kHz casi no suma sonoridad. Para una banda de 3 a 7
+// LU alcanza de sobra. Y es la misma frecuencia que mide calidad.js
+const HZ_MEDIR = 16000;
+/** El filtro K de BS.1770 a `fs` Hz: el estante de +4 dB arriba de 1,7 kHz y el pasa-altos de 38 Hz (libebur128). */
+export function filtroK(fs) {
+  let f0 = 1681.974450955533, Q = 0.7071752369554196, K = Math.tan(Math.PI * f0 / fs);
+  const Vh = 10 ** (3.999843853973347 / 20), Vb = Vh ** 0.4996667741545416, a0 = 1 + K / Q + K * K;
+  const k1 = [(Vh + Vb * K / Q + K * K) / a0, 2 * (K * K - Vh) / a0, (Vh - Vb * K / Q + K * K) / a0, 2 * (K * K - 1) / a0, (1 - K / Q + K * K) / a0];
+  f0 = 38.13547087602444; Q = 0.5003270373238773; K = Math.tan(Math.PI * f0 / fs);
+  const k2 = [1, -2, 1, 2 * (K * K - 1) / (1 + K / Q + K * K), (1 - K / Q + K * K) / (1 + K / Q + K * K)];
+  return [k1, k2];
+}
+const [K1, K2] = filtroK(HZ_MEDIR);
+
+/**
+ * Decodifica `dur` segundos de `ruta` desde `desde`, en mono a `HZ_MEDIR`, y devuelve `{rms, k}`: el RMS en dBFS de cada
+ * `CUADRO_S` y la energía ponderada K de cada `BLOQUE_S` duplicada (BS.1770 suma los dos canales, y una voz de Discord es
+ * la misma en los dos: así da lo mismo que ebur128 sobre la pista estéreo). ⚠️ En mono también la música de un bot:
+ * medido el 06/12 con los beats de voz/beats, −18,3 LUFS en mono contra −18,5 en estéreo (0,2 LU), y en estéreo cuesta el
+ * doble. Procesa a medida que llega: no guarda el audio.
+ */
+export function medirTramo(ruta, desde, dur) {
+  return new Promise((ok, mal) => {
+    const p = spawn('ffmpeg', ['-v', 'error', '-ss', String(Math.max(0, desde)), '-t', String(Math.max(0.1, dur)), '-i', ruta,
+      '-ac', '1', '-ar', String(HZ_MEDIR), '-f', 's16le', '-'], { stdio: ['ignore', 'pipe', 'pipe'] });
+    const reloj = colgado(p, TRAMO_TOPE_S(dur) * 1000, mal);
+    const porCuadro = Math.round(HZ_MEDIR * CUADRO_S), porBloque = Math.round(HZ_MEDIR * BLOQUE_S);
+    const rms = [], k = [];
+    const [a0, a1, a2, a3, a4] = K1, [b0, b1, b2, b3, b4] = K2;
+    // el estado de los dos filtros (forma directa I) y las sumas, entre un pedazo y el siguiente
+    const e = { x1: 0, x2: 0, y1: 0, y2: 0, w1: 0, w2: 0, z1: 0, z2: 0, sC: 0, nC: 0, sB: 0, nB: 0 };
+    let resto = null, err = '';
+    p.stdout.on('data', (d) => {
+      let b = resto ? Buffer.concat([resto, d]) : d;
+      const n = b.length >> 1;
+      resto = b.length & 1 ? Buffer.from(b.subarray(b.length - 1)) : null;
+      if (b.byteOffset & 1) b = Buffer.from(b.subarray(0, n * 2));
+      const s16 = new Int16Array(b.buffer, b.byteOffset, n);
+      // ⚡ todo en variables locales: leer y escribir las de afuera en cada muestra era 3 veces más lento (medido)
+      let { x1, x2, y1, y2, w1, w2, z1, z2, sC, nC, sB, nB } = e;
+      for (let i = 0; i < n; i++) {
+        const x = s16[i] / 32768;
+        const y = a0 * x + a1 * x1 + a2 * x2 - a3 * y1 - a4 * y2;
+        x2 = x1; x1 = x; y2 = y1; y1 = y;
+        const z = b0 * y + b1 * w1 + b2 * w2 - b3 * z1 - b4 * z2;
+        w2 = w1; w1 = y; z2 = z1; z1 = z;
+        sB += z * z;
+        sC += x * x;
+        if (++nC === porCuadro) { rms.push(sC > 0 ? 10 * Math.log10(sC / nC) : -120); sC = 0; nC = 0; }
+        if (++nB === porBloque) { k.push(2 * sB / nB); sB = 0; nB = 0; }
+      }
+      Object.assign(e, { x1, x2, y1, y2, w1, w2, z1, z2, sC, nC, sB, nB });
+    });
+    p.stderr.on('data', (d) => { err += d; if (err.length > 4000) err = err.slice(-2000); });
+    p.on('error', (e) => { clearTimeout(reloj); mal(e); });
+    p.on('close', (c) => {
+      clearTimeout(reloj);
+      c === 0 ? ok({ rms: Float32Array.from(rms), k: Float64Array.from(k) }) : mal(new Error('ffmpeg ' + c + ': ' + err.slice(-300)));
+    });
+  });
+}
+
+/**
+ * La sonoridad integrada (LUFS, BS.1770) de la energía ponderada K de `medirTramo()` (`k`, un valor cada `BLOQUE_S`;
+ * con varias pistas, la suma), sólo en los bloques de 400 ms que caen adentro de `adentro(t0, t1)` (segundos del clip),
+ * con las dos compuertas: −70 LUFS y 10 LU debajo de lo que quedó. `null` si no hay qué medir.
+ */
+export function sonoridadDe(k, adentro = () => true) {
+  const ms = [];
+  for (let j = 0; j + 4 <= (k ? k.length : 0); j++) {
+    if (!adentro(j * BLOQUE_S, (j + 4) * BLOQUE_S)) continue;
+    ms.push((k[j] + k[j + 1] + k[j + 2] + k[j + 3]) / 4);
+  }
+  const lufs = (x) => -0.691 + 10 * Math.log10(x);
+  const abs = ms.filter((x) => x > 0 && lufs(x) > -70);
+  if (!abs.length) return null;
+  const rel = lufs(abs.reduce((s, x) => s + x, 0) / abs.length) - 10;
+  const queda = abs.filter((x) => lufs(x) > rel);
+  return queda.length ? Math.round(lufs(queda.reduce((s, x) => s + x, 0) / queda.length) * 10) / 10 : null;
+}
+
+/**
+ * La mezcla de una batalla: `entradas` = `[{ruta, db, musica, comp}]` (la ganancia de cada pista, si es música, y el
+ * compresor `{umbral_db, makeup_db}` o nada), de `desde` a `desde + dur`, a `salida` (Opus estéreo a `KBPS`). Las voces
+ * se suman primero y llevan UN pasa-altos a 80 Hz (el de `mezclar()`, uno solo y no uno por voz: medido, cada uno
+ * cuesta como decodificar otra pista); la música no. Al final el mismo limitador que la grabación entera.
+ */
+export async function mezclarTramo(entradas, desde, dur, salida) {
+  if (!entradas.length) throw new Error('no hay pistas');
+  const ins = entradas.flatMap((e) => ['-ss', String(Math.max(0, desde)), '-t', String(dur), '-i', e.ruta]);
+  const cad = (e, i) => {
+    const f = [];
+    if (e.db) f.push(`volume=${e.db.toFixed(1)}dB`);
+    if (e.comp) {
+      f.push(`acompressor=threshold=${Math.min(1, Math.max(0.001, 10 ** (e.comp.umbral_db / 20))).toFixed(4)}:ratio=3:attack=15`
+        + `:release=250:makeup=${Math.min(64, Math.max(1, 10 ** (e.comp.makeup_db / 20))).toFixed(3)}`);
+    }
+    return `[${i}:a]${f.length ? f.join(',') : 'anull'}`;
+  };
+  const voces = entradas.map((e, i) => [e, i]).filter(([e]) => !e.musica);
+  const musica = entradas.map((e, i) => [e, i]).filter(([e]) => e.musica);
+  const partes = [];
+  voces.forEach(([e, i]) => partes.push(`${cad(e, i)}[v${i}]`));
+  musica.forEach(([e, i]) => partes.push(`${cad(e, i)}[m${i}]`));
+  const sumar = (ls, n) => (n > 1 ? `amix=inputs=${n}:duration=longest:normalize=0` : 'anull');
+  const todas = [];
+  if (voces.length) {
+    partes.push(voces.map(([, i]) => `[v${i}]`).join('') + sumar(null, voces.length) + ',highpass=f=80[voz]');
+    todas.push('[voz]');
+  }
+  musica.forEach(([, i]) => todas.push(`[m${i}]`));
+  partes.push(todas.join('') + sumar(null, todas.length) + ',alimiter=limit=0.79:level=false[o]');
+  await ffmpeg(['-filter_complex_threads', '1', ...ins, '-filter_complex', partes.join(';'), '-map', '[o]', '-ac', '2',
+    '-c:a', 'libopus', '-b:a', KBPS + 'k', '-t', String(dur), salida], TRAMO_TOPE_S(dur) * 1000);
   return salida;
 }
 
