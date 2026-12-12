@@ -1018,6 +1018,14 @@
 "temporada"
 ]
 },
+"rbk": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "yeyox": {
 "rg": "",
 "c": [
@@ -1062,14 +1070,6 @@
 "c": []
 },
 "ardean": {
-"rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"rbk": {
 "rg": "",
 "c": [
 "competitivo",
