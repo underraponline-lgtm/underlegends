@@ -43050,7 +43050,7 @@
        "KATALIEN"
       ],
       "",
-      "cobra: HH 🇲🇽; cobra: Khat alien 🇬🇹; cobra: Higtme🇨🇴; cobra: Ruvi 🇨🇱; nadie siguió: ✅ Decidir"
+      "cobra: HH 🇲🇽; cobra: KHAT ALIEN 🇬🇹; cobra: Higtme🇨🇴; cobra: Ruvi 🇨🇱; nadie siguió: ✅ Decidir"
      ],
      [
       [
@@ -43058,7 +43058,7 @@
        "Higtme🇨🇴"
       ],
       "",
-      "cobra: HH 🇲🇽; cobra: Khat alien 🇬🇹; cobra: Higtme🇨🇴; cobra: Ruvi 🇨🇱; nadie siguió: ✅ Decidir"
+      "cobra: HH 🇲🇽; cobra: KHAT ALIEN 🇬🇹; cobra: Higtme🇨🇴; cobra: Ruvi 🇨🇱; nadie siguió: ✅ Decidir"
      ],
      [
       [
@@ -43066,7 +43066,7 @@
        "Ruvi"
       ],
       "",
-      "cobra: HH 🇲🇽; cobra: Khat alien 🇬🇹; cobra: Higtme🇨🇴; cobra: Ruvi 🇨🇱; nadie siguió: ✅ Decidir"
+      "cobra: HH 🇲🇽; cobra: KHAT ALIEN 🇬🇹; cobra: Higtme🇨🇴; cobra: Ruvi 🇨🇱; nadie siguió: ✅ Decidir"
      ],
      [
       [
@@ -43143,7 +43143,7 @@
        "Number"
       ],
       "Makmah",
-      "Walk-in 1: Makma 🇻🇪"
+      "Walk-in 1: MAKMA 🇻🇪"
      ],
      [
       [
@@ -43995,7 +43995,7 @@
        "Makmah"
       ],
       "",
-      "cobra: vandu 🇨🇦; cobra: makma🇻🇪; cobra: Number VE; nadie siguió: ✅ Decidir"
+      "cobra: vandu 🇨🇦; cobra: MAKMA 🇻🇪; cobra: Number VE; nadie siguió: ✅ Decidir"
      ],
      [
       [
@@ -44003,7 +44003,7 @@
        "Number VE"
       ],
       "",
-      "cobra: vandu 🇨🇦; cobra: makma🇻🇪; cobra: Number VE; nadie siguió: ✅ Decidir"
+      "cobra: vandu 🇨🇦; cobra: MAKMA 🇻🇪; cobra: Number VE; nadie siguió: ✅ Decidir"
      ],
      [
       [
@@ -46603,11 +46603,11 @@
      ],
      [
       [
-       "Adriagner🇳🇮",
-       "sackro"
+       "Adriagner",
+       "Sakro"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Adriagner🇳🇮; cobra: Sakro; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -46628,7 +46628,7 @@
        "oriuz"
       ],
       "MCO",
-      "Walk-in 1: MCO 🇦🇷"
+      "Walk-in 1: Mco🇦🇷"
      ]
     ],
     "r": "Semifinales"
@@ -46683,6 +46683,11 @@
     2500
    ],
    [
+    "Adriagner",
+    "Cuartos",
+    2000
+   ],
+   [
     "Crizcejotas",
     "Cuartos",
     2000
@@ -46694,6 +46699,11 @@
    ],
    [
     "Number",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Sakro",
     "Cuartos",
     2000
    ]
@@ -50539,7 +50549,7 @@
        "oriuz"
       ],
       "benji🇵🇪",
-      "Walk-in 1: 🇲🇰 🇦🇷 oriuz 🇦🇷 🇲🇰"
+      "Walk-in 1: oriuz 🇺🇦"
      ]
     ],
     "r": "Semifinales"

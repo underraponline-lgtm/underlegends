@@ -134,6 +134,10 @@
    "min": 89,
    "v": 1
   },
+  "(sin titulo)|SGR|11/12": {
+   "min": 30,
+   "v": 1
+  },
   "(sin titulo)|SGR|14/11": {
    "min": 229,
    "v": 1
@@ -196,6 +200,10 @@
   },
   "- LIGA INMORTAL -|FRZ|12/11": {
    "min": 2,
+   "v": 1
+  },
+  "- RED BULL ARGENTINA -|FRZ|11/12": {
+   "min": 20,
    "v": 1
   },
   "- RED BULL CHILE -|FRZ|05/12": {
