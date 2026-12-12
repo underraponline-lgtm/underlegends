@@ -80800,5 +80800,136 @@
    "min": 69,
    "v": 1
   }
+ },
+ "783": {
+  "dia": "2026-12-11",
+  "escala": "8-15",
+  "fecha": "11/12",
+  "links": [
+   "https://discord.com/channels/1343820906358771798/1344142490479104022/1581131797889294430"
+  ],
+  "n": 783,
+  "nombre": "(sin titulo)",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Zignos",
+       "JUANCÍN 🇦🇷"
+      ],
+      "Zignos",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "Rodas"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Sainos",
+       "DEMON 🇨🇱"
+      ],
+      "Sainos",
+      ""
+     ],
+     [
+      [
+       "Bau",
+       "Bishop"
+      ],
+      "Bau",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Zignos",
+       "Makmah"
+      ],
+      "Zignos",
+      ""
+     ],
+     [
+      [
+       "Sainos",
+       "Bau"
+      ],
+      "Sainos",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Sainos",
+       "Zignos"
+      ],
+      "Sainos",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "SGR",
+  "tabla": [
+   [
+    "Sainos",
+    "Campeón",
+    7500
+   ],
+   [
+    "Zignos",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Bau",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Makmah",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Bishop",
+    "Cuartos",
+    2000
+   ],
+   [
+    "DEMON 🇨🇱",
+    "Cuartos",
+    2000
+   ],
+   [
+    "JUANCÍN 🇦🇷",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Rodas",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 67,
+   "v": 1
+  }
  }
 }

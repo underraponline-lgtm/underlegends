@@ -25591,6 +25591,13 @@
      0,
      0
     ],
+    "Bishop": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
     "Blaxx": [
      1,
      0,
@@ -25641,6 +25648,13 @@
      0
     ],
     "DarnBless": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "Demon 🇨🇱": [
      0,
      0,
      0,
@@ -25704,6 +25718,13 @@
      0
     ],
     "JJ": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "JUANCÍN 🇦🇷": [
      0,
      0,
      0,
@@ -25958,7 +25979,7 @@
     "Sainos": [
      3,
      0,
-     1,
+     2,
      0,
      0
     ],
@@ -25984,14 +26005,14 @@
      0
     ],
     "Senticide": [
-     0,
+     1,
      0,
      0,
      0,
      0
     ],
     "Sin Limites": [
-     0,
+     1,
      0,
      0,
      0,
@@ -26060,6 +26081,13 @@
      0,
      0
     ],
+    "Zignos": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
     "Zoro": [
      0,
      0,
@@ -26103,7 +26131,9 @@
     "Prosu y colesito y bloody": 800,
     "Ragna": 300,
     "Refran": 300,
-    "Sainos": 300,
+    "Sainos": 1300,
+    "Senticide": 300,
+    "Sin Limites": 300,
     "giansito": 1000
    }
   }
@@ -26463,7 +26493,7 @@
   "SULTAN": 1900,
   "Sadik": 2600,
   "Saiko": 900,
-  "Sainos": 300,
+  "Sainos": 1300,
   "Sami": 300,
   "Sanito": 1600,
   "Sankabel": 600,
@@ -26473,9 +26503,9 @@
   "Scot": 1200,
   "Scritura": 1200,
   "Selek": 600,
-  "Senticide": 600,
+  "Senticide": 900,
   "Shadow": 900,
-  "Sin Limites": 4300,
+  "Sin Limites": 4600,
   "Six": 8900,
   "Skala": 300,
   "Snow": 8300,

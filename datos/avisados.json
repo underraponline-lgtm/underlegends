@@ -75215,5 +75215,137 @@
    ]
   ],
   "v": 2
+ },
+ "783": {
+  "antes": {
+   "Bau": [
+    127,
+    172,
+    false
+   ],
+   "Bishop": [
+    172,
+    297,
+    false
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Rodas": [
+    90,
+    110,
+    false
+   ],
+   "Sainos": [
+    377,
+    250,
+    true
+   ],
+   "Zignos": [
+    35,
+    39,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Zignos",
+    "JUANCÍN 🇦🇷",
+    "Zignos"
+   ],
+   [
+    "Makmah",
+    "Rodas",
+    "Makmah"
+   ],
+   [
+    "Sainos",
+    "DEMON 🇨🇱",
+    "Sainos"
+   ],
+   [
+    "Bau",
+    "Bishop",
+    "Bau"
+   ],
+   [
+    "Zignos",
+    "Makmah",
+    "Zignos"
+   ],
+   [
+    "Sainos",
+    "Bau",
+    "Sainos"
+   ],
+   [
+    "Sainos",
+    "Zignos",
+    "Sainos"
+   ]
+  ],
+  "ev_antes": {
+   "Bau": 3,
+   "Bishop": 5,
+   "Makmah": 144,
+   "Rodas": 19,
+   "Sainos": 2,
+   "Zignos": 37
+  },
+  "fecha": "11/12",
+  "nombre": "(sin titulo)",
+  "num": 783,
+  "participantes": 8,
+  "sello": {
+   "Sainos": ""
+  },
+  "sv": "SGR",
+  "t": "2026-12-12T03:25:14Z",
+  "tabla": [
+   [
+    "Sainos",
+    "Campeón",
+    7500
+   ],
+   [
+    "Zignos",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Makmah",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Bau",
+    "Semifinal",
+    3500
+   ],
+   [
+    "JUANCÍN 🇦🇷",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Rodas",
+    "Cuartos",
+    2000
+   ],
+   [
+    "DEMON 🇨🇱",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Bishop",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

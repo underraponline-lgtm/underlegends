@@ -1503,7 +1503,7 @@
     "duelos": "",
     "ev": 1,
     "oro": 1,
-    "ovr": 45,
+    "ovr": 44,
     "pod": 1,
     "pts": 10000,
     "racha": "1/1",
@@ -1584,7 +1584,7 @@
     "duelos": "",
     "ev": 1,
     "oro": 1,
-    "ovr": 45,
+    "ovr": 44,
     "pod": 1,
     "pts": 10000,
     "racha": "1/1",
@@ -2028,12 +2028,12 @@
   "Bau": {
    "SGR": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 1,
-    "ovr": 46,
+    "ovr": 47,
     "pod": 2,
-    "pts": 16250,
-    "racha": "2/2",
+    "pts": 21500,
+    "racha": "0/2",
     "tg": {
      "fin": 2,
      "llave": true,
@@ -2202,11 +2202,11 @@
    },
    "SGR": {
     "duelos": "",
-    "ev": 3,
+    "ev": 4,
     "oro": 0,
-    "ovr": 43,
+    "ovr": 44,
     "pod": 0,
-    "pts": 6000,
+    "pts": 9000,
     "racha": "0/0",
     "tg": {
      "fund": true,
@@ -2825,7 +2825,7 @@
     "duelos": "1/2",
     "ev": 1,
     "oro": 0,
-    "ovr": 45,
+    "ovr": 44,
     "pod": 1,
     "pts": 10000,
     "racha": "1/1",
@@ -3125,7 +3125,7 @@
     "duelos": "",
     "ev": 1,
     "oro": 1,
-    "ovr": 45,
+    "ovr": 44,
     "pod": 1,
     "pts": 10000,
     "racha": "1/1",
@@ -4277,11 +4277,11 @@
   "Demon 🇨🇱": {
    "SGR": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 2000,
+    "pts": 6500,
     "racha": "0/0",
     "tg": {
      "nuevo": true
@@ -5179,8 +5179,7 @@
     "racha": "1/1",
     "tg": {
      "fin": 2,
-     "fund": true,
-     "llave": true
+     "fund": true
     }
    }
   },
@@ -5384,8 +5383,7 @@
     "racha": "1/1",
     "tg": {
      "fin": 2,
-     "fund": true,
-     "llave": true
+     "fund": true
     }
    }
   },
@@ -5801,8 +5799,7 @@
     "pts": 3875,
     "racha": "0/0",
     "tg": {
-     "fund": true,
-     "llave": true
+     "fund": true
     }
    },
    "SR": {
@@ -5946,7 +5943,7 @@
     "duelos": "",
     "ev": 3,
     "oro": 0,
-    "ovr": 45,
+    "ovr": 44,
     "pod": 0,
     "pts": 17563,
     "racha": "0/0"
@@ -6867,7 +6864,7 @@
     "duelos": "4/6",
     "ev": 2,
     "oro": 0,
-    "ovr": 46,
+    "ovr": 45,
     "pod": 1,
     "pts": 16500,
     "racha": "1/1",
@@ -8034,6 +8031,20 @@
     }
    }
   },
+  "JUANCÍN 🇦🇷": {
+   "SGR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "JUANFER 🇦🇷": {
    "CH": {
     "duelos": "",
@@ -8667,7 +8678,7 @@
     "duelos": "0/1",
     "ev": 2,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 43,
     "pod": 0,
     "pts": 10000,
     "racha": "0/0"
@@ -11162,8 +11173,7 @@
     "pts": 4000,
     "racha": "0/0",
     "tg": {
-     "fund": true,
-     "llave": true
+     "fund": true
     }
    },
    "SR": {
@@ -11689,7 +11699,7 @@
     "duelos": "",
     "ev": 3,
     "oro": 0,
-    "ovr": 47,
+    "ovr": 46,
     "pod": 1,
     "pts": 25793,
     "racha": "3/3",
@@ -11700,11 +11710,11 @@
    },
    "SGR": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
-    "ovr": 43,
+    "ovr": 44,
     "pod": 0,
-    "pts": 3750,
+    "pts": 9000,
     "racha": "0/0",
     "tg": {
      "fund": true,
@@ -13316,7 +13326,7 @@
     "duelos": "1/2",
     "ev": 2,
     "oro": 1,
-    "ovr": 46,
+    "ovr": 45,
     "pod": 1,
     "pts": 16500,
     "racha": "0/1",
@@ -15304,7 +15314,7 @@
     "duelos": "",
     "ev": 2,
     "oro": 0,
-    "ovr": 46,
+    "ovr": 45,
     "pod": 2,
     "pts": 10125,
     "racha": "2/2",
@@ -16039,11 +16049,11 @@
    },
    "SGR": {
     "duelos": "",
-    "ev": 3,
+    "ev": 4,
     "oro": 1,
     "ovr": 46,
     "pod": 1,
-    "pts": 18000,
+    "pts": 21000,
     "racha": "0/2",
     "tg": {
      "dv": true,
@@ -16600,8 +16610,7 @@
     "pts": 7875,
     "racha": "0/0",
     "tg": {
-     "fund": true,
-     "llave": true
+     "fund": true
     }
    },
    "UFLUC": {
@@ -16640,6 +16649,19 @@
     "ovr": 46,
     "pod": 1,
     "pts": 22500,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
+   },
+   "SGR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 11250,
     "racha": "1/1",
     "tg": {
      "fin": 1,
@@ -17004,7 +17026,7 @@
     "duelos": "",
     "ev": 1,
     "oro": 0,
-    "ovr": 45,
+    "ovr": 44,
     "pod": 1,
     "pts": 10000,
     "racha": "1/1",
@@ -19262,8 +19284,7 @@
     "racha": "0/1",
     "tg": {
      "fin": 1,
-     "fund": true,
-     "llave": true
+     "fund": true
     }
    }
   },
@@ -20149,13 +20170,14 @@
    },
    "SGR": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 2625,
-    "racha": "0/0",
+    "ovr": 45,
+    "pod": 1,
+    "pts": 10125,
+    "racha": "1/1",
     "tg": {
+     "fin": 1,
      "fund": true
     }
    },

@@ -90,8 +90,8 @@
 "temporada"
 ]
 },
-"colesito": {
-"rg": "B",
+"mito": {
+"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -99,8 +99,8 @@
 "temporada"
 ]
 },
-"mito": {
-"rg": "C",
+"colesito": {
+"rg": "B",
 "c": [
 "competitivo",
 "pais",
@@ -113,14 +113,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"carlosss": {
-"rg": "S",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -147,6 +139,14 @@
 "c": [
 "competitivo",
 "pais",
+"servidor",
+"temporada"
+]
+},
+"carlosss": {
+"rg": "S",
+"c": [
+"competitivo",
 "servidor",
 "temporada"
 ]
@@ -265,17 +265,16 @@
 "temporada"
 ]
 },
-"bloody": {
-"rg": "B",
+"mayeutyk": {
+"rg": "C",
 "c": [
 "competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
 },
-"mayeutyk": {
-"rg": "C",
+"zignos": {
+"rg": "B",
 "c": [
 "competitivo",
 "servidor",
@@ -285,6 +284,15 @@
 "criszj": {
 "rg": "C",
 "c": []
+},
+"bloody": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "btrx": {
 "rg": "B",
@@ -309,18 +317,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"velatz": {
-"rg": "C",
-"c": []
-},
-"zignos": {
-"rg": "B",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -351,14 +347,9 @@
 "temporada"
 ]
 },
-"cronox": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
+"velatz": {
+"rg": "C",
+"c": []
 },
 "caliz": {
 "rg": "D",
@@ -400,6 +391,15 @@
 },
 "mats": {
 "rg": "A",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"cronox": {
+"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -612,10 +612,6 @@
 "rg": "C",
 "c": []
 },
-"assuan": {
-"rg": "C",
-"c": []
-},
 "mcarepa": {
 "rg": "",
 "c": [
@@ -672,6 +668,10 @@
 ]
 },
 "jj": {
+"rg": "C",
+"c": []
+},
+"assuan": {
 "rg": "C",
 "c": []
 },
@@ -855,10 +855,6 @@
 "temporada"
 ]
 },
-"emizor": {
-"rg": "D",
-"c": []
-},
 "rodas": {
 "rg": "E",
 "c": [
@@ -866,6 +862,10 @@
 "servidor",
 "temporada"
 ]
+},
+"emizor": {
+"rg": "D",
+"c": []
 },
 "crakero": {
 "rg": "E",
@@ -1136,6 +1136,13 @@
 "rg": "E",
 "c": []
 },
+"bau": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
 "cj": {
 "rg": "",
 "c": []
@@ -1259,13 +1266,6 @@
 "temporada"
 ]
 },
-"bau": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "juasmio": {
 "rg": "",
 "c": [
@@ -1294,13 +1294,6 @@
 "c": []
 },
 "leiter": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
-"fin": {
 "rg": "",
 "c": [
 "servidor",
@@ -1367,6 +1360,10 @@
 "rg": "",
 "c": []
 },
+"sainos": {
+"rg": "",
+"c": []
+},
 "campoy": {
 "rg": "",
 "c": []
@@ -1394,6 +1391,13 @@
 "rg": "",
 "c": [
 "servidor"
+]
+},
+"fin": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
 ]
 },
 "mrkude": {
@@ -8688,8 +8692,8 @@
 "tipo": "resnoche",
 "t": "2026-12-12T08:00:00Z",
 "dia": "2026-12-11",
-"eventos": 3,
-"part": 37,
+"eventos": 4,
+"part": 45,
 "campeones": [
 {
 "ev": "El torneo de Carlos",
@@ -8720,7 +8724,18 @@
 "quien": [
 [
 "Sainos",
-""
+"sainos"
+]
+]
+},
+{
+"ev": "(sin titulo)",
+"sv": "SGR",
+"ll": 783,
+"quien": [
+[
+"Sainos",
+"sainos"
 ]
 ]
 }
@@ -8728,19 +8743,19 @@
 "suman": [
 {
 "n": "Sainos",
-"k": "",
-"pts": 10000,
-"ev": 1
+"k": "sainos",
+"pts": 17500,
+"ev": 2
+},
+{
+"n": "Makmah",
+"k": "makmah",
+"pts": 8500,
+"ev": 2
 },
 {
 "n": "OG",
 "k": "og",
-"pts": 7500,
-"ev": 1
-},
-{
-"n": "Player",
-"k": "player",
 "pts": 7500,
 "ev": 1
 }
@@ -8748,27 +8763,27 @@
 "suben": [
 {
 "n": "Sainos",
-"k": "",
+"k": "sainos",
 "de": 784,
-"a": 377
+"a": 337
+},
+{
+"n": "DEMON 🇨🇱",
+"k": "",
+"de": 817,
+"a": 591
 },
 {
 "n": "Mc Glock",
 "k": "",
 "de": 399,
-"a": 343
-},
-{
-"n": "Kusoh",
-"k": "",
-"de": 404,
-"a": 368
+"a": 344
 }
 ],
 "sorpresas": [
 {
 "n": "Sainos",
-"k": "",
+"k": "sainos",
 "que": "primer",
 "ev": "- RED BULL ARGENTINA -",
 "desde": 784
@@ -8847,7 +8862,7 @@
 "temporada:agus": "2026-12-09T20:53:32Z"
 },
 "racha": {
-"makmah": 1,
+"makmah": 0,
 "oasis": 7,
 "pichulamc": 1,
 "erian": 1,
@@ -8874,7 +8889,7 @@
 "okam": 0,
 "velatz": 0,
 "mito": 1,
-"zignos": 0,
+"zignos": 1,
 "molusco": 0,
 "guess": 1,
 "walker": 0,
@@ -9084,9 +9099,10 @@
 "refran": 0,
 "sanito": 0,
 "lambroggini": 1,
-"bau": 3,
+"bau": 0,
 "99": 2,
-"leiter": 1
+"leiter": 1,
+"sainos": 2
 },
 "sem": {
 "id": "2026-12-07",

@@ -18573,6 +18573,11 @@
     "t1",
     1792953978519
    ],
+   "🎖️ CURTIDO": [
+    "🎖️ CURTIDO",
+    "t1",
+    1797046544032
+   ],
    "🏃 FUGITIVO": [
     "🏃 FUGITIVO",
     "t1",
@@ -18816,15 +18821,30 @@
    ]
   },
   "temporada": {
+   "⚡ RELÁMPAGO": [
+    "⚡ RELÁMPAGO",
+    "t1",
+    1797046544032
+   ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x1",
+    "👑 CAMPEÓN x2",
     "t1",
     1797044246391
+   ],
+   "🗺️ CONQUISTADOR": [
+    "🗺️ CONQUISTADOR",
+    "t1",
+    1797046544032
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
     "t1",
     1797044246391
+   ],
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1797046544032
    ]
   }
  },
@@ -23763,6 +23783,11 @@
     "🤝 SIN MIEDO",
     "t1",
     1793029252929
+   ],
+   "🥈 A UN PASO": [
+    "🥈 A UN PASO",
+    "t1",
+    1797046544032
    ]
   },
   "servidor": {

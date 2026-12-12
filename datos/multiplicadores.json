@@ -2237,10 +2237,10 @@
    "semillero": {
     "nuevos": {
      "FDS": 3,
+     "FRZ": 5,
      "FVS": 3,
      "FFA": 3,
-     "UFLUC": 1,
-     "FRZ": 5
+     "UFLUC": 1
     },
     "gente": {
      "FDS": 13,

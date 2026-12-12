@@ -546,7 +546,8 @@
   "Oasis": 3000,
   "TøKīØ🦠🧠": 5000,
   "Agus": 1000,
-  "Rodas": 2400
+  "Rodas": 2400,
+  "Sainos": 1700
  },
  "rachas": {
   "activas": [
@@ -617,12 +618,6 @@
     "monto": 2400
    },
    {
-    "cabeza": "Bau",
-    "racha": 3,
-    "maxima": 3,
-    "monto": 1700
-   },
-   {
     "cabeza": "Erik",
     "racha": 3,
     "maxima": 3,
@@ -676,6 +671,24 @@
      "nombre": "(sin titulo)",
      "sv": "SGR",
      "t": "2026-12-09T02:11:02Z"
+    }
+   },
+   {
+    "cabeza": "Bau",
+    "racha": 3,
+    "maxima": 3,
+    "monto": 1700,
+    "por": [
+     [
+      "Sainos",
+      1700
+     ]
+    ],
+    "ev": {
+     "n": 783,
+     "nombre": "(sin titulo)",
+     "sv": "SGR",
+     "t": "2026-12-12T02:13:16Z"
     }
    }
   ]
