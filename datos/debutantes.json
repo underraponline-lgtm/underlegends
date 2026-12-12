@@ -881,6 +881,18 @@
    "vence": "2026-10-25T21:59:50+00:00",
    "vencido": true
   },
+  "Cesar": {
+   "chat": "2026-12-12",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-12T00:36:23+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. VII",
+   "n": 784,
+   "sv": "CH",
+   "vence": "2026-12-19T00:36:23+00:00",
+   "vencido": false
+  },
   "Chale": {
    "con": null,
    "cumplido": "",
@@ -1073,6 +1085,18 @@
    "sv": "CH",
    "vence": "2026-12-06T23:23:44+00:00",
    "vencido": true
+  },
+  "DIRE": {
+   "chat": "2026-12-12",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-12T00:36:23+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. VII",
+   "n": 784,
+   "sv": "CH",
+   "vence": "2026-12-19T00:36:23+00:00",
+   "vencido": false
   },
   "DOOM": {
    "avisado_cumplido": "2026-12-01",
@@ -1905,13 +1929,13 @@
    "chat": "2026-11-30",
    "con": null,
    "cumplido": "",
-   "debut": "2026-11-29T23:23:44+00:00",
+   "debut": "2026-12-12T00:36:23+00:00",
    "did": "",
-   "evento": "CELEBRITY DEATH MATCH Vol. V",
-   "n": 731,
+   "evento": "CELEBRITY DEATH MATCH Vol. VII",
+   "n": 784,
    "sv": "CH",
-   "vence": "2026-12-06T23:23:44+00:00",
-   "vencido": true
+   "vence": "2026-12-19T00:36:23+00:00",
+   "vencido": false
   },
   "HOTU": {
    "avisado": "2026-10-26",
@@ -2217,6 +2241,18 @@
    "vence": "2026-11-08T20:39:59+00:00",
    "vencido": true
   },
+  "JORDYN": {
+   "chat": "2026-12-12",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-12T00:36:23+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. VII",
+   "n": 784,
+   "sv": "CH",
+   "vence": "2026-12-19T00:36:23+00:00",
+   "vencido": false
+  },
   "JUANFER": {
    "avisado": "2026-12-08",
    "chat": "2026-12-08",
@@ -2319,6 +2355,18 @@
    "vence": "2026-10-25T20:57:26+00:00",
    "vencido": false
   },
+  "Jose": {
+   "chat": "2026-12-12",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-12T00:36:23+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. VII",
+   "n": 784,
+   "sv": "CH",
+   "vence": "2026-12-19T00:36:23+00:00",
+   "vencido": false
+  },
   "Joshema": {
    "avisado": "2026-10-13",
    "avisado_cumplido": "2026-10-16",
@@ -2384,6 +2432,18 @@
    "n": 656,
    "sv": "CH",
    "vence": "2026-11-21T04:32:52+00:00",
+   "vencido": false
+  },
+  "KAIZ 2": {
+   "chat": "2026-12-12",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-12T00:36:23+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. VII",
+   "n": 784,
+   "sv": "CH",
+   "vence": "2026-12-19T00:36:23+00:00",
    "vencido": false
   },
   "KARDIOLOGO": {
@@ -3057,6 +3117,30 @@
    "vence": "2026-10-26T04:19:55+00:00",
    "vencido": true
   },
+  "MANEL": {
+   "chat": "2026-12-12",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-12T00:36:23+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. VII",
+   "n": 784,
+   "sv": "CH",
+   "vence": "2026-12-19T00:36:23+00:00",
+   "vencido": false
+  },
+  "MANEL 2": {
+   "chat": "2026-12-12",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-12T00:36:23+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. VII",
+   "n": 784,
+   "sv": "CH",
+   "vence": "2026-12-19T00:36:23+00:00",
+   "vencido": false
+  },
   "MAT MC": {
    "con": null,
    "cumplido": "",
@@ -3612,6 +3696,18 @@
    "sv": "URBF",
    "vence": "2026-10-20T01:56:58+00:00",
    "vencido": true
+  },
+  "ORIGI": {
+   "chat": "2026-12-12",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-12T00:36:23+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. VII",
+   "n": 784,
+   "sv": "CH",
+   "vence": "2026-12-19T00:36:23+00:00",
+   "vencido": false
   },
   "Olga de Kiev": {
    "avisado": "2026-10-26",
@@ -4846,6 +4942,18 @@
    "sv": "FFA",
    "vence": "2026-11-26T23:53:40+00:00",
    "vencido": true
+  },
+  "Y DREXX": {
+   "chat": "2026-12-12",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-12T00:36:23+00:00",
+   "did": "",
+   "evento": "CELEBRITY DEATH MATCH Vol. VII",
+   "n": 784,
+   "sv": "CH",
+   "vence": "2026-12-19T00:36:23+00:00",
+   "vencido": false
   },
   "YIN-SON": {
    "avisado": "2026-10-19",

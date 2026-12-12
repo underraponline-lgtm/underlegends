@@ -743,6 +743,27 @@
    "cuando": "2026-12-10 12:02 AM ET",
    "por": "el ciclo (R24)",
    "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
+  },
+  "HOOD BATTELS · UFLUC · 14/11": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "sin_final": true,
+    "ronda": "semifinal",
+    "batallas": [
+     [
+      "Martinez 🇺🇾",
+      "Matito 🇧🇴"
+     ],
+     [
+      "Caliz 🇲🇽",
+      "Miniboy🇨🇱"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-12 12:10 AM ET",
+   "por": "el ciclo (R26)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin final. La llave llegaba sólo a las semis: los de las semis cobran la semifinal (`llaves_a_entrada.con_campeon()`)"
   }
  },
  "no_rankear": {
@@ -2366,6 +2387,48 @@
    "cuando": "2026-12-11 8:36 PM ET",
    "por": "el ciclo (R25)",
    "nota": "nadie dijo quién ganó en 38 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "chopcompeceov2|CH|14/11|octavos|dyzz|makmah": {
+   "ganador": "(nadie siguió)",
+   "batalla": "CHOP COMPE CEO V.2 · CH · 14/11 · octavos · Dyzz 🆚 Makmah",
+   "cuando": "2026-12-12 12:10 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "chopcompeceov2|CH|14/11|cuartos|jeixder|xmile": {
+   "ganador": "(nadie siguió)",
+   "batalla": "CHOP COMPE CEO V.2 · CH · 14/11 · cuartos · XMILE🇺🇸 🆚 Jeixder 🇦🇷",
+   "cuando": "2026-12-12 12:10 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "olimtrica|WOF|14/11|octavos|1200|xmile": {
+   "ganador": "(nadie siguió)",
+   "batalla": "OLIMTRICA · WOF · 14/11 · octavos · 1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪 🆚 Xmile",
+   "cuando": "2026-12-12 12:10 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "olimtrica|WOF|14/11|octavos|akuseru|marto": {
+   "ganador": "(nadie siguió)",
+   "batalla": "OLIMTRICA · WOF · 14/11 · octavos · Akuseru 🆚 marto 🇦🇷",
+   "cuando": "2026-12-12 12:10 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "olimtrica|WOF|14/11|octavos|feliposo|ziarki": {
+   "ganador": "(nadie siguió)",
+   "batalla": "OLIMTRICA · WOF · 14/11 · octavos · Feliposo 🆚 Ziarki",
+   "cuando": "2026-12-12 12:10 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "olimtrica|WOF|14/11|cuartos|dyzz|lsd": {
+   "ganador": "(nadie siguió)",
+   "batalla": "OLIMTRICA · WOF · 14/11 · cuartos · Dyzz🇨🇱 🆚 LSD",
+   "cuando": "2026-12-12 12:10 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
   }
  },
  "anuncios_fuera": {

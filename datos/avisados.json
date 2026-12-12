@@ -75347,5 +75347,354 @@
    ]
   ],
   "v": 2
+ },
+ "784": {
+  "antes": {
+   "Cinexfilo": [
+    67,
+    82,
+    false
+   ],
+   "Dios": [
+    26,
+    26,
+    false
+   ],
+   "Dynoco": [
+    56,
+    64,
+    false
+   ],
+   "Eber": [
+    389,
+    269,
+    true
+   ],
+   "Gocho": [
+    70,
+    87,
+    false
+   ],
+   "Guess": [
+    40,
+    44,
+    false
+   ],
+   "JEIXDER": [
+    303,
+    106,
+    true
+   ],
+   "Julda": [
+    66,
+    80,
+    false
+   ],
+   "Kaizz": [
+    364,
+    233,
+    true
+   ],
+   "Kminant": [
+    404,
+    288,
+    true
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Mito": [
+    11,
+    11,
+    false
+   ],
+   "NC": [
+    286,
+    29,
+    true
+   ],
+   "Number": [
+    87,
+    105,
+    false
+   ],
+   "OG": [
+    14,
+    14,
+    false
+   ],
+   "THO": [
+    127,
+    172,
+    false
+   ],
+   "Yor": [
+    154,
+    234,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Eber",
+    "Cinexfilo, Julda, Dios",
+    "Eber"
+   ],
+   [
+    "MANEL 2 🇪🇸",
+    "DIRE 🇨🇱",
+    "MANEL 2 🇪🇸"
+   ],
+   [
+    "MANEL 2 🇪🇸",
+    "KAIZ 2 🇦🇷",
+    "MANEL 2 🇪🇸"
+   ],
+   [
+    "Yor",
+    "Jose",
+    "Yor"
+   ],
+   [
+    "Kaled, OG, Guess",
+    "Cesar, ORIGI 🇦🇷",
+    "Kaled, OG, Guess"
+   ],
+   [
+    "Mito, JEIXDER, Y DREXX🇵🇪",
+    "DIRE 🇨🇱",
+    "Mito, JEIXDER, Y DREXX🇵🇪"
+   ],
+   [
+    "NC, Gocho, Kminant",
+    "JORDYN 🇪🇨",
+    "NC, Gocho, Kminant"
+   ],
+   [
+    "Dynoco, HAT 🇦🇷",
+    "Number",
+    "Dynoco, HAT 🇦🇷"
+   ],
+   [
+    "Dynoco, HAT 🇦🇷",
+    "MANEL 🇪🇸, THO",
+    "Dynoco, HAT 🇦🇷"
+   ],
+   [
+    "Makmah",
+    "Kaizz",
+    "Makmah"
+   ],
+   [
+    "NC, Gocho, Kminant",
+    "Eber",
+    "NC, Gocho, Kminant"
+   ],
+   [
+    "Kaled, OG, Guess",
+    "Dynoco, HAT 🇦🇷",
+    "Kaled, OG, Guess"
+   ],
+   [
+    "Makmah",
+    "Yor",
+    "Makmah"
+   ],
+   [
+    "Mito, JEIXDER, Y DREXX🇵🇪",
+    "MANEL 2 🇪🇸",
+    "Mito, JEIXDER, Y DREXX🇵🇪"
+   ],
+   [
+    "Makmah",
+    "NC, Gocho, Kminant",
+    "Makmah"
+   ],
+   [
+    "Kaled, OG, Guess",
+    "Mito, JEIXDER, Y DREXX🇵🇪",
+    "Kaled, OG, Guess"
+   ],
+   [
+    "Makmah",
+    "Kaled, OG, Guess",
+    "Makmah"
+   ]
+  ],
+  "ev_antes": {
+   "Cinexfilo": 27,
+   "Dios": 37,
+   "Dynoco": 26,
+   "Eber": 2,
+   "Gocho": 16,
+   "Guess": 27,
+   "JEIXDER": 12,
+   "Julda": 16,
+   "Kaizz": 4,
+   "Kminant": 4,
+   "Makmah": 145,
+   "Mito": 72,
+   "NC": 69,
+   "Number": 13,
+   "OG": 33,
+   "THO": 5,
+   "Yor": 7
+  },
+  "fecha": "11/12",
+  "noche": true,
+  "nombre": "CELEBRITY DEATH MATCH Vol. VII",
+  "num": 784,
+  "participantes": 29,
+  "sello": {
+   "Makmah": "ae9f4a423ba3:fc80e10c1b4e"
+  },
+  "sv": "CH",
+  "t": "2026-12-12T04:55:04Z",
+  "tabla": [
+   [
+    "Makmah",
+    "Campeón",
+    10000
+   ],
+   [
+    "Kaled",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "OG",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "Guess",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "Eber",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Yor",
+    "Cuartos",
+    2500
+   ],
+   [
+    "MANEL 2 🇪🇸",
+    "Cuartos",
+    2500
+   ],
+   [
+    "DIRE 🇨🇱",
+    "Octavos",
+    1875
+   ],
+   [
+    "NC",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Gocho",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Kminant",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Mito",
+    "Semifinal",
+    1750
+   ],
+   [
+    "JEIXDER",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Y DREXX🇵🇪",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Dynoco",
+    "Cuartos",
+    1250
+   ],
+   [
+    "HAT 🇦🇷",
+    "Cuartos",
+    1250
+   ],
+   [
+    "KAIZ 2 🇦🇷",
+    "Octavos",
+    1250
+   ],
+   [
+    "Jose",
+    "Octavos",
+    1250
+   ],
+   [
+    "JORDYN 🇪🇨",
+    "Octavos",
+    1250
+   ],
+   [
+    "Number",
+    "Octavos",
+    1250
+   ],
+   [
+    "Kaizz",
+    "Octavos",
+    1250
+   ],
+   [
+    "Cesar",
+    "Octavos",
+    625
+   ],
+   [
+    "ORIGI 🇦🇷",
+    "Octavos",
+    625
+   ],
+   [
+    "MANEL 🇪🇸",
+    "Octavos",
+    625
+   ],
+   [
+    "THO",
+    "Octavos",
+    625
+   ],
+   [
+    "Cinexfilo",
+    "Octavos",
+    416
+   ],
+   [
+    "Julda",
+    "Octavos",
+    416
+   ],
+   [
+    "Dios",
+    "Octavos",
+    416
+   ]
+  ],
+  "v": 2
  }
 }

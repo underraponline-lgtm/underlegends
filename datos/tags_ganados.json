@@ -5429,6 +5429,15 @@
    ]
   }
  },
+ "dire": {
+  "temporada": {
+   "🧟 RESUCITADO": [
+    "🧟 RESUCITADO",
+    "t1",
+    1797052276003
+   ]
+  }
+ },
  "dlx": {
   "temporada": {
    "👥 FUNDADOR DE CREW": [
@@ -11650,6 +11659,11 @@
     "t1",
     1793029252929
    ],
+   "⭐ DECACAMPEÓN": [
+    "⭐ DECACAMPEÓN",
+    "t1",
+    1797052276003
+   ],
    "⭐ PENTACAMPEÓN": [
     "⭐ PENTACAMPEÓN",
     "t1",
@@ -11701,7 +11715,7 @@
     1793138568927
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x9",
+    "👑 CAMPEÓN x10",
     "t1",
     1793029252929
    ],

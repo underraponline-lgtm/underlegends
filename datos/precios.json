@@ -571,9 +571,9 @@
    },
    {
     "cabeza": "OG",
-    "racha": 7,
-    "maxima": 7,
-    "monto": 4700
+    "racha": 8,
+    "maxima": 8,
+    "monto": 5600
    },
    {
     "cabeza": "Six",
@@ -606,6 +606,12 @@
     "monto": 2400
    },
    {
+    "cabeza": "Gocho",
+    "racha": 4,
+    "maxima": 4,
+    "monto": 2400
+   },
+   {
     "cabeza": "Juanpa",
     "racha": 4,
     "maxima": 4,
@@ -619,12 +625,6 @@
    },
    {
     "cabeza": "Erik",
-    "racha": 3,
-    "maxima": 3,
-    "monto": 1700
-   },
-   {
-    "cabeza": "Gocho",
     "racha": 3,
     "maxima": 3,
     "monto": 1700

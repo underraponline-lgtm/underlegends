@@ -41,13 +41,13 @@
    "titulo": "[FLB] Follombia"
   },
   "KS": {
-   "firma": "b3a17f37ef535631",
+   "firma": "9c8b77c8bbf02c74",
    "hilo": "1576364832473751742",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/ks-cd132579ad.png",
    "img_h": "cd132579ad",
    "mas": [],
    "msg": "1576364832473751742",
-   "t": "2026-12-12T04:04:46Z",
+   "t": "2026-12-12T05:10:28Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -93,13 +93,13 @@
    "titulo": "[CRP] Rap tico"
   },
   "VENECOMAFIA": {
-   "firma": "55991f213a9d4138",
+   "firma": "185658b37fbd6dc3",
    "hilo": "1576364982151413966",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/venecomafia-7c3a4d209d.png",
    "img_h": "7c3a4d209d",
    "mas": [],
    "msg": "1576364982151413966",
-   "t": "2026-12-12T04:04:42Z",
+   "t": "2026-12-12T05:10:26Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -119,13 +119,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "7b45e3dd6c0c1281",
+   "firma": "f4bda7b1ff75fe93",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-6f0559a486.png",
    "img_h": "6f0559a486",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-12T04:04:40Z",
+   "t": "2026-12-12T05:10:24Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -143,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "82dd58d96a890ea1",
+ "info_h": "adeb4b4ca39bed10",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "834f14773054c155",
@@ -408,13 +408,13 @@
    "titulo": "[CEU] FMS Ceuta"
   },
   "CH": {
-   "firma": "d8a36952b96917ba",
+   "firma": "30e57d539c142ce5",
    "hilo": "1576365198757859348",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ch-1c4c60e7d5.png",
    "img_h": "1c4c60e7d5",
    "mas": [],
    "msg": "1576365198757859348",
-   "t": "2026-12-11T20:05:46Z",
+   "t": "2026-12-12T05:10:32Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -635,5 +635,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-12T04:04:55Z"
+ "t": "2026-12-12T05:10:33Z"
 }

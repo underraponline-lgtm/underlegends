@@ -80931,5 +80931,307 @@
    "min": 103,
    "v": 1
   }
+ },
+ "784": {
+  "dia": "2026-12-11",
+  "escala": "16+",
+  "fecha": "11/12",
+  "links": [
+   "https://discord.com/channels/1074328197400887388/1222379620494741604/1581107415921729719"
+  ],
+  "n": 784,
+  "nombre": "CELEBRITY DEATH MATCH Vol. VII",
+  "participantes": 29,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Eber",
+       "Cinexfilo, Julda, Dios"
+      ],
+      "Eber",
+      ""
+     ],
+     [
+      [
+       "MANEL 2 🇪🇸",
+       "DIRE 🇨🇱",
+       "KAIZ 2 🇦🇷"
+      ],
+      "MANEL 2 🇪🇸",
+      "triple (3 bandas); Revivido: DIRE 🇨🇱"
+     ],
+     [
+      [
+       "Yor",
+       "Jose"
+      ],
+      "Yor",
+      ""
+     ],
+     [
+      [
+       "Kaled, OG, Guess",
+       "Cesar, ORIGI 🇦🇷"
+      ],
+      "Kaled, OG, Guess",
+      ""
+     ],
+     [
+      [
+       "Mito, JEIXDER, Y DREXX🇵🇪",
+       "DIRE 🇨🇱"
+      ],
+      "Mito, JEIXDER, Y DREXX🇵🇪",
+      ""
+     ],
+     [
+      [
+       "NC, Gocho, Kminant",
+       "JORDYN 🇪🇨"
+      ],
+      "NC, Gocho, Kminant",
+      ""
+     ],
+     [
+      [
+       "Dynoco, HAT 🇦🇷",
+       "Number",
+       "MANEL 🇪🇸, THO"
+      ],
+      "Dynoco, HAT 🇦🇷",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Makmah",
+       "Kaizz"
+      ],
+      "Makmah",
+      ""
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "NC, Gocho, Kminant",
+       "Eber"
+      ],
+      "NC, Gocho, Kminant",
+      ""
+     ],
+     [
+      [
+       "Kaled, OG, Guess",
+       "Dynoco, HAT 🇦🇷"
+      ],
+      "Kaled, OG, Guess",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "Yor"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Mito, JEIXDER, Y DREXX🇵🇪",
+       "MANEL 2 🇪🇸"
+      ],
+      "Mito, JEIXDER, Y DREXX🇵🇪",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Makmah",
+       "NC, Gocho, Kminant"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Kaled, OG, Guess",
+       "Mito, JEIXDER, Y DREXX🇵🇪"
+      ],
+      "Kaled, OG, Guess",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Makmah",
+       "Kaled, OG, Guess"
+      ],
+      "Makmah",
+      "ganador según #veredictos"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "CH",
+  "tabla": [
+   [
+    "Makmah",
+    "Campeón",
+    10000
+   ],
+   [
+    "Eber",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Guess",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "Kaled",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "MANEL 2 🇪🇸",
+    "Cuartos",
+    2500
+   ],
+   [
+    "OG",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "Yor",
+    "Cuartos",
+    2500
+   ],
+   [
+    "DIRE 🇨🇱",
+    "Octavos",
+    1875
+   ],
+   [
+    "Gocho",
+    "Semifinal",
+    1750
+   ],
+   [
+    "JEIXDER",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Kminant",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Mito",
+    "Semifinal",
+    1750
+   ],
+   [
+    "NC",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Y DREXX🇵🇪",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Dynoco",
+    "Cuartos",
+    1250
+   ],
+   [
+    "HAT 🇦🇷",
+    "Cuartos",
+    1250
+   ],
+   [
+    "JORDYN 🇪🇨",
+    "Octavos",
+    1250
+   ],
+   [
+    "Jose",
+    "Octavos",
+    1250
+   ],
+   [
+    "KAIZ 2 🇦🇷",
+    "Octavos",
+    1250
+   ],
+   [
+    "Kaizz",
+    "Octavos",
+    1250
+   ],
+   [
+    "Number",
+    "Octavos",
+    1250
+   ],
+   [
+    "Cesar",
+    "Octavos",
+    625
+   ],
+   [
+    "MANEL 🇪🇸",
+    "Octavos",
+    625
+   ],
+   [
+    "ORIGI 🇦🇷",
+    "Octavos",
+    625
+   ],
+   [
+    "THO",
+    "Octavos",
+    625
+   ],
+   [
+    "Cinexfilo",
+    "Octavos",
+    416
+   ],
+   [
+    "Dios",
+    "Octavos",
+    416
+   ],
+   [
+    "Julda",
+    "Octavos",
+    416
+   ]
+  ],
+  "ver": {
+   "min": 255,
+   "v": 1
+  }
  }
 }
