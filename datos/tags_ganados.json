@@ -3751,6 +3751,33 @@
     1794261790120
    ]
   },
+  "pais": {
+   "DA LA CARA": [
+    "DA LA CARA",
+    "t1",
+    1797044246391
+   ],
+   "EMBAJADOR": [
+    "EMBAJADOR",
+    "t1",
+    1797044246391
+   ],
+   "INTERNACIONAL": [
+    "INTERNACIONAL",
+    "t1",
+    1797044246391
+   ],
+   "PIONERO": [
+    "PIONERO",
+    "t1",
+    1797044246391
+   ],
+   "SIN FRONTERAS": [
+    "SIN FRONTERAS",
+    "t1",
+    1797044246391
+   ]
+  },
   "servidor": {
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
@@ -8775,6 +8802,11 @@
  },
  "joshema": {
   "temporada": {
+   "🌍 TROTAMUNDOS": [
+    "🌍 TROTAMUNDOS",
+    "t1",
+    1797044246391
+   ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
     "t1",
@@ -17249,6 +17281,11 @@
     "t1",
     1793029252929
    ],
+   "💯 CENTENARIO": [
+    "💯 CENTENARIO",
+    "t1",
+    1797044246391
+   ],
    "📅 INFALTABLE": [
     "📅 INFALTABLE",
     "t1",
@@ -18046,6 +18083,11 @@
  },
  "ragna": {
   "servidor": {
+   "⚔️ DUELISTA": [
+    "⚔️ DUELISTA",
+    "t1",
+    1797044246391
+   ],
    "🏅 PODIOS": [
     "🏅 PODIOS",
     "t1",
@@ -18755,6 +18797,27 @@
    ]
   }
  },
+ "sainos": {
+  "servidor": {
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1797044246391
+   ]
+  },
+  "temporada": {
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1797044246391
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1797044246391
+   ]
+  }
+ },
  "sakro": {
   "servidor": {
    "🏆 CAMPEÓN": [
@@ -18971,6 +19034,13 @@
   }
  },
  "senticide": {
+  "servidor": {
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1797044246391
+   ]
+  },
   "temporada": {
    "🌍 TROTAMUNDOS": [
     "🌍 TROTAMUNDOS",

@@ -186,6 +186,19 @@
    "vence": "2026-11-03T02:05:05+00:00",
    "vencido": true
   },
+  "ALEXXX": {
+   "avisado": "2026-12-11",
+   "chat": "2026-12-11",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-12T01:31:01+00:00",
+   "did": "",
+   "evento": "- RED BULL ARGENTINA -",
+   "n": 782,
+   "sv": "FRZ",
+   "vence": "2026-12-19T01:31:01+00:00",
+   "vencido": false
+  },
   "ALFINPAPA": {
    "avisado": "2026-11-16",
    "con": null,
@@ -1962,6 +1975,19 @@
    "vence": "2026-11-26T19:39:40+00:00",
    "vencido": true
   },
+  "Hayabusa": {
+   "avisado": "2026-12-11",
+   "chat": "2026-12-11",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-12T01:31:01+00:00",
+   "did": "",
+   "evento": "- RED BULL ARGENTINA -",
+   "n": 782,
+   "sv": "FRZ",
+   "vence": "2026-12-19T01:31:01+00:00",
+   "vencido": false
+  },
   "Hedorah": {
    "avisado_cumplido": "2026-11-12",
    "con": 614,
@@ -2882,6 +2908,19 @@
    "vence": "2026-11-10T02:50:33+00:00",
    "vencido": false
   },
+  "Lil zana": {
+   "avisado": "2026-12-11",
+   "chat": "2026-12-11",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-12T01:31:01+00:00",
+   "did": "",
+   "evento": "- RED BULL ARGENTINA -",
+   "n": 782,
+   "sv": "FRZ",
+   "vence": "2026-12-19T01:31:01+00:00",
+   "vencido": false
+  },
   "Lizzenin": {
    "avisado_cumplido": "2026-12-05",
    "con": 658,
@@ -3217,6 +3256,19 @@
    "sv": "FFA",
    "vence": "2026-11-26T23:53:40+00:00",
    "vencido": true
+  },
+  "Meta": {
+   "avisado": "2026-12-11",
+   "chat": "2026-12-11",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-12T01:31:01+00:00",
+   "did": "1472087651816571022",
+   "evento": "- RED BULL ARGENTINA -",
+   "n": 782,
+   "sv": "FRZ",
+   "vence": "2026-12-19T01:31:01+00:00",
+   "vencido": false
   },
   "Mexicano": {
    "avisado": "2026-11-19",
@@ -3833,6 +3885,19 @@
    "n": 620,
    "sv": "LKR",
    "vence": "2026-11-13T03:25:32+00:00",
+   "vencido": false
+  },
+  "Ragna": {
+   "avisado": "2026-12-11",
+   "chat": "2026-12-11",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-12T01:31:01+00:00",
+   "did": "877285342158397500",
+   "evento": "- RED BULL ARGENTINA -",
+   "n": 782,
+   "sv": "FRZ",
+   "vence": "2026-12-19T01:31:01+00:00",
    "vencido": false
   },
   "Rapder": {
@@ -4969,6 +5034,19 @@
    "sv": "FDS",
    "vence": "2026-10-28T02:04:09+00:00",
    "vencido": true
+  },
+  "Zoro": {
+   "avisado": "2026-12-11",
+   "chat": "2026-12-11",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-12T01:31:01+00:00",
+   "did": "534877328598237207",
+   "evento": "- RED BULL ARGENTINA -",
+   "n": 782,
+   "sv": "FRZ",
+   "vence": "2026-12-19T01:31:01+00:00",
+   "vencido": false
   },
   "_Mateo": {
    "avisado": "2026-11-22",

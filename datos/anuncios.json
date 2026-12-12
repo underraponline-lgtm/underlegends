@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-12T02:31:51+00:00",
+ "cuando": "2026-12-12T02:46:14+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4444,7 +4444,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "Drexx LA DOBLE X",
+   "autor": "Drexx",
    "staff_cuentas": {},
    "categoria_id": "1469944166137073857"
   },
@@ -4479,7 +4479,7 @@
     "host": [
      "Lizeninn 7 de oro",
      "Y",
-     "Drexx LA DOBLE X"
+     "Drexx"
     ],
     "dj": [
      "Lízeninn"
@@ -4488,7 +4488,7 @@
    "autor": "Lizeninn 7 de oro",
    "staff_cuentas": {
     "Lizeninn 7 de oro": "1493416945037611140",
-    "Drexx LA DOBLE X": "1150099153238630410",
+    "Drexx": "1150099153238630410",
     "Lízeninn": "1474585358292222015"
    },
    "categoria_id": "1469944166137073857"
@@ -9831,6 +9831,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Hat🇦🇷",
+   "quien": "hatshepsut_neo",
+   "discord_id": "1562255292358725828",
+   "msg_id": "1581139715711574137",
+   "cuando": "2026-12-12T02:44:44"
+  },
   {
    "servidor": "SGR",
    "canal": "【✍🏻】Inscripciones",
@@ -45821,15 +45830,6 @@
    "discord_id": "712512566215180320",
    "msg_id": "1567932247665811538",
    "cuando": "2026-11-05T16:02:58"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Lvel 🇻🇪",
-   "quien": "soycoma__42587",
-   "discord_id": "1241407042195816459",
-   "msg_id": "1567932197393010911",
-   "cuando": "2026-11-05T16:02:46"
   }
  ]
 }

@@ -99,7 +99,7 @@
 "temporada"
 ]
 },
-"vandu": {
+"mito": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -108,7 +108,7 @@
 "temporada"
 ]
 },
-"mito": {
+"vandu": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -213,6 +213,15 @@
 "temporada"
 ]
 },
+"sinlimites": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "dios": {
 "rg": "B",
 "c": [
@@ -237,15 +246,6 @@
 "nc": {
 "rg": "D",
 "c": []
-},
-"sinlimites": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "molusco": {
 "rg": "B",
@@ -645,6 +645,24 @@
 "rg": "C",
 "c": []
 },
+"cinexfilo": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"player": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "lilnano": {
 "rg": "C",
 "c": [
@@ -706,14 +724,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"cinexfilo": {
-"rg": "D",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -794,15 +804,6 @@
 "valen": {
 "rg": "",
 "c": [
-"pais",
-"servidor",
-"temporada"
-]
-},
-"player": {
-"rg": "D",
-"c": [
-"competitivo",
 "pais",
 "servidor",
 "temporada"
@@ -1284,6 +1285,10 @@
 "temporada"
 ]
 },
+"senticide": {
+"rg": "",
+"c": []
+},
 "oriuz": {
 "rg": "",
 "c": []
@@ -1390,10 +1395,6 @@
 "c": [
 "servidor"
 ]
-},
-"senticide": {
-"rg": "",
-"c": []
 },
 "mrkude": {
 "rg": "",
@@ -3012,15 +3013,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-10-24T21:45:08Z",
-"quien": [
-"Makmah"
-],
-"rg": "B",
-"primero": false
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-25T16:21:51Z",
@@ -6571,6 +6563,14 @@
 15,
 13
 ]
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-12T02:56:43Z",
+"quien": [
+"Cinexfilo"
+],
+"carta": "pais"
 }
 ],
 "noche_antes": {
@@ -8688,8 +8688,8 @@
 "tipo": "resnoche",
 "t": "2026-12-12T08:00:00Z",
 "dia": "2026-12-11",
-"eventos": 2,
-"part": 21,
+"eventos": 3,
+"part": 37,
 "campeones": [
 {
 "ev": "El torneo de Carlos",
@@ -8712,9 +8712,26 @@
 "og"
 ]
 ]
+},
+{
+"ev": "- RED BULL ARGENTINA -",
+"sv": "FRZ",
+"ll": 782,
+"quien": [
+[
+"Sainos",
+""
+]
+]
 }
 ],
 "suman": [
+{
+"n": "Sainos",
+"k": "",
+"pts": 10000,
+"ev": 1
+},
 {
 "n": "OG",
 "k": "og",
@@ -8722,39 +8739,41 @@
 "ev": 1
 },
 {
-"n": "Mc Glock",
-"k": "",
-"pts": 6000,
-"ev": 2
-},
-{
-"n": "Campoy",
-"k": "campoy",
-"pts": 5000,
+"n": "Player",
+"k": "player",
+"pts": 7500,
 "ev": 1
 }
 ],
 "suben": [
 {
+"n": "Sainos",
+"k": "",
+"de": 784,
+"a": 377
+},
+{
 "n": "Mc Glock",
 "k": "",
 "de": 399,
-"a": 341
+"a": 343
 },
 {
 "n": "Kusoh",
 "k": "",
 "de": 404,
-"a": 365
-},
-{
-"n": "Campoy",
-"k": "campoy",
-"de": 368,
-"a": 334
+"a": 368
 }
 ],
-"sorpresas": []
+"sorpresas": [
+{
+"n": "Sainos",
+"k": "",
+"que": "primer",
+"ev": "- RED BULL ARGENTINA -",
+"desde": 784
+}
+]
 }
 },
 "extra": {
@@ -8854,7 +8873,7 @@
 "nxuz": 0,
 "okam": 0,
 "velatz": 0,
-"mito": 0,
+"mito": 1,
 "zignos": 0,
 "molusco": 0,
 "guess": 1,
@@ -8910,11 +8929,11 @@
 "vilca": 0,
 "crakero": 0,
 "crk": 2,
-"cinexfilo": 0,
+"cinexfilo": 1,
 "kravitz": 1,
 "motera": 1,
 "jj": 0,
-"player": 0,
+"player": 1,
 "ariaxer": 0,
 "jult": 0,
 "jeixder": 0,
@@ -9032,7 +9051,7 @@
 "simonhenriksson": 1,
 "bootraxx": 1,
 "araya": 0,
-"senticide": 2,
+"senticide": 0,
 "over": 9,
 "deko": 0,
 "sintext": 0,

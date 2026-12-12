@@ -80560,5 +80560,245 @@
    "org": "juega",
    "v": 1
   }
+ },
+ "782": {
+  "dia": "2026-12-11",
+  "escala": "16+",
+  "fecha": "11/12",
+  "links": [
+   "https://discord.com/channels/838593179187544064/838595860275003402/1581121164590457044"
+  ],
+  "n": 782,
+  "nombre": "- RED BULL ARGENTINA -",
+  "participantes": 16,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Sin Limites",
+       "Lil zana🇨🇱"
+      ],
+      "Sin Limites",
+      ""
+     ],
+     [
+      [
+       "Player",
+       "ALEXXX 🇦🇷"
+      ],
+      "Player",
+      ""
+     ],
+     [
+      [
+       "Meta",
+       "NXUZ"
+      ],
+      "Meta",
+      ""
+     ],
+     [
+      [
+       "Cinexfilo",
+       "Galaby"
+      ],
+      "Cinexfilo",
+      ""
+     ],
+     [
+      [
+       "Senticide",
+       "Hayabusa 🇦🇷"
+      ],
+      "Senticide",
+      ""
+     ],
+     [
+      [
+       "Mito",
+       "Joshema"
+      ],
+      "Mito",
+      ""
+     ],
+     [
+      [
+       "Ragna",
+       "Zoro"
+      ],
+      "Ragna",
+      ""
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Player",
+       "Sin Limites"
+      ],
+      "Player",
+      ""
+     ],
+     [
+      [
+       "Cinexfilo",
+       "Meta"
+      ],
+      "Cinexfilo",
+      ""
+     ],
+     [
+      [
+       "Mito",
+       "Senticide"
+      ],
+      "Mito",
+      ""
+     ],
+     [
+      [
+       "Sainos",
+       "Ragna"
+      ],
+      "Sainos",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Player",
+       "Cinexfilo"
+      ],
+      "Player",
+      ""
+     ],
+     [
+      [
+       "Sainos",
+       "Mito"
+      ],
+      "Sainos",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Mito",
+       "Cinexfilo"
+      ],
+      "Mito",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "Sainos",
+       "Player"
+      ],
+      "Sainos",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FRZ",
+  "tabla": [
+   [
+    "Sainos",
+    "Campeón",
+    10000
+   ],
+   [
+    "Player",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Mito",
+    "Tercero",
+    6000
+   ],
+   [
+    "Cinexfilo",
+    "Cuarto",
+    4500
+   ],
+   [
+    "Meta",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Ragna",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Senticide",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    2500
+   ],
+   [
+    "ALEXXX 🇦🇷",
+    "Octavos",
+    1250
+   ],
+   [
+    "Galaby",
+    "Octavos",
+    1250
+   ],
+   [
+    "Hayabusa 🇦🇷",
+    "Octavos",
+    1250
+   ],
+   [
+    "Joshema",
+    "Octavos",
+    1250
+   ],
+   [
+    "Lil zana🇨🇱",
+    "Octavos",
+    1250
+   ],
+   [
+    "NXUZ",
+    "Octavos",
+    1250
+   ],
+   [
+    "Zoro",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 69,
+   "v": 1
+  }
  }
 }

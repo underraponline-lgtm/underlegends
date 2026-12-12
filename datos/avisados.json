@@ -74983,5 +74983,237 @@
    ]
   ],
   "v": 2
+ },
+ "782": {
+  "antes": {
+   "Cinexfilo": [
+    74,
+    91,
+    false
+   ],
+   "Galaby": [
+    460,
+    372,
+    true
+   ],
+   "Joshema": [
+    171,
+    295,
+    false
+   ],
+   "Mito": [
+    13,
+    13,
+    false
+   ],
+   "NXUZ": [
+    21,
+    21,
+    false
+   ],
+   "Player": [
+    84,
+    102,
+    false
+   ],
+   "Ragna": [
+    391,
+    274,
+    true
+   ],
+   "Sainos": [
+    788,
+    765,
+    true
+   ],
+   "Senticide": [
+    336,
+    194,
+    true
+   ],
+   "Sin Limites": [
+    27,
+    29,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Sin Limites",
+    "Lil zana🇨🇱",
+    "Sin Limites"
+   ],
+   [
+    "Player",
+    "ALEXXX 🇦🇷",
+    "Player"
+   ],
+   [
+    "Meta",
+    "NXUZ",
+    "Meta"
+   ],
+   [
+    "Cinexfilo",
+    "Galaby",
+    "Cinexfilo"
+   ],
+   [
+    "Senticide",
+    "Hayabusa 🇦🇷",
+    "Senticide"
+   ],
+   [
+    "Mito",
+    "Joshema",
+    "Mito"
+   ],
+   [
+    "Ragna",
+    "Zoro",
+    "Ragna"
+   ],
+   [
+    "Player",
+    "Sin Limites",
+    "Player"
+   ],
+   [
+    "Cinexfilo",
+    "Meta",
+    "Cinexfilo"
+   ],
+   [
+    "Mito",
+    "Senticide",
+    "Mito"
+   ],
+   [
+    "Sainos",
+    "Ragna",
+    "Sainos"
+   ],
+   [
+    "Player",
+    "Cinexfilo",
+    "Player"
+   ],
+   [
+    "Sainos",
+    "Mito",
+    "Sainos"
+   ],
+   [
+    "Mito",
+    "Cinexfilo",
+    "Mito"
+   ],
+   [
+    "Sainos",
+    "Player",
+    "Sainos"
+   ]
+  ],
+  "ev_antes": {
+   "Cinexfilo": 26,
+   "Galaby": 2,
+   "Joshema": 5,
+   "Mito": 71,
+   "NXUZ": 71,
+   "Player": 22,
+   "Ragna": 2,
+   "Sainos": 1,
+   "Senticide": 4,
+   "Sin Limites": 63
+  },
+  "fecha": "11/12",
+  "noche": true,
+  "nombre": "- RED BULL ARGENTINA -",
+  "num": 782,
+  "participantes": 16,
+  "sello": {
+   "Sainos": ""
+  },
+  "sv": "FRZ",
+  "t": "2026-12-12T02:44:59Z",
+  "tabla": [
+   [
+    "Sainos",
+    "Campeón",
+    10000
+   ],
+   [
+    "Player",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Mito",
+    "Tercero",
+    6000
+   ],
+   [
+    "Cinexfilo",
+    "Cuarto",
+    4500
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Meta",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Senticide",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Ragna",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Lil zana🇨🇱",
+    "Octavos",
+    1250
+   ],
+   [
+    "ALEXXX 🇦🇷",
+    "Octavos",
+    1250
+   ],
+   [
+    "NXUZ",
+    "Octavos",
+    1250
+   ],
+   [
+    "Galaby",
+    "Octavos",
+    1250
+   ],
+   [
+    "Hayabusa 🇦🇷",
+    "Octavos",
+    1250
+   ],
+   [
+    "Joshema",
+    "Octavos",
+    1250
+   ],
+   [
+    "Zoro",
+    "Octavos",
+    1250
+   ]
+  ],
+  "v": 2
  }
 }
