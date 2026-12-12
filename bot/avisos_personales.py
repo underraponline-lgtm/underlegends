@@ -25,9 +25,9 @@ QUÉ AVISA
 · 📉 TE PASARON EN EL RANKING (Dlx, 13/10/2026: «hacer todo», del research
   de enganche: en las ligas de Duolingo, que te pasen es lo que te hace
   volver). Tu puesto oficial de la Temporada bajó desde la última corrida:
-  quién es el de arriba ahora y cuánto OVR te lleva. Una vez por día como
-  mucho (el id lleva el día), y a quien no tiene puesto (fuera de concurso)
-  nada.
+  quién es el de arriba ahora y cuánto OVR te lleva. Una vez por SEMANA como
+  mucho (el id lleva la semana; hasta el 12/12/2026 era por día), y a quien
+  no tiene puesto (fuera de concurso) nada.
 
 · 💰 TU CABEZA TIENE PRECIO (Dlx, 09/12/2026: «que este tipo de cosas
   aparezcan en tus avisos… y mira qué otras cosas pueden ir ahí»): cuánto vale
@@ -162,7 +162,11 @@ def eventos(antes, hoy):
             d = arr[1]
             cuerpo = ('%s es el #%d y te lleva %s de OVR.' % (arr[0], ph - 1, _num(d)) if d > 0
                       else '%s es el #%d, con tu mismo OVR: el próximo evento los separa.' % (arr[0], ph - 1))
-            out.append({'id': _id(did, 'pasado', t[:10]), 'quien': did,
+            # 📅 UNA VEZ POR SEMANA (Dlx, 12/12/2026, «dale»): era uno por día y fue el 61 % de lo que llegó a los hilos
+            # del buzón, visto sólo el 6 %. La semana ISO en el id: el objeto no manda dos con el mismo
+            import datetime as _dt
+            sem = '%d-W%02d' % _dt.datetime.strptime(t[:10], '%Y-%m-%d').isocalendar()[:2]
+            out.append({'id': _id(did, 'pasado', sem), 'quien': did,
                         'titulo': '📉 Te pasaron: ahora eres #%d de la Temporada' % ph,
                         'cuerpo': cuerpo, 'url': url})
     # ⚠️ CON FECHA: el objeto no manda lo de más de una semana, y la cola se
@@ -856,7 +860,7 @@ def _self_check():
        'sin puesto la vez anterior (recién llegado o la primera corrida con esto), nada')
     a1 = eventos({'1': dict(base, pos=5)}, {'1': dict(base, pos=6, arriba=['Bea', 2])})
     a2 = eventos({'1': dict(base, pos=6)}, {'1': dict(base, pos=8, arriba=['Cid', 1])})
-    ok(a1[0]['id'] == a2[0]['id'], 'una vez por día: el segundo del mismo día tiene el mismo id y el objeto no lo repite')
+    ok(a1[0]['id'] == a2[0]['id'], 'una vez por semana: el segundo de la misma semana tiene el mismo id y el objeto no lo repite')
     a = eventos({'1': base}, {'1': dict(base, rg='S')})
     b = eventos({'1': base}, {'1': dict(base, rg='S')})
     ok(a[0]['id'] == b[0]['id'], 'el mismo aviso tiene el mismo id (el objeto no lo repite)')
