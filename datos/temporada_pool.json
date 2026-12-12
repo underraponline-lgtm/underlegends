@@ -6635,7 +6635,8 @@
   "total": 284,
   "rango": "E",
   "tg_t": {
-   "svc": 1
+   "svc": 1,
+   "svtag": "campeon"
   }
  },
  {
@@ -25263,12 +25264,12 @@
   }
  },
  {
-  "full": "Hayabusa 🇦🇷",
+  "full": "Hayabusa",
   "raw": "Hayabusa",
   "cc": "ar",
   "sv": "FRZ",
   "crew": "",
-  "discord_id": "",
+  "discord_id": "1555088133861675035",
   "verificado": false,
   "pts": 2812,
   "ev": 1,
@@ -25298,12 +25299,12 @@
   }
  },
  {
-  "full": "Lil zana🇨🇱",
+  "full": "Lil zana",
   "raw": "Lil zana",
   "cc": "cl",
   "sv": "FRZ",
   "crew": "",
-  "discord_id": "",
+  "discord_id": "1411499067107835994",
   "verificado": false,
   "pts": 2812,
   "ev": 1,

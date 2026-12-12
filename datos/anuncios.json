@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-12T02:46:14+00:00",
+ "cuando": "2026-12-12T03:01:34+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9831,6 +9831,42 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Sin límites 🇵🇪",
+   "quien": "sinlimites2026",
+   "discord_id": "1508623564285149357",
+   "msg_id": "1581143611192516689",
+   "cuando": "2026-12-12T03:00:13"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Bootrax amor de lizennin🇵🇪 ❤️ 🇦🇷",
+   "quien": "gianfraxruizescor11",
+   "discord_id": "1122273746099638354",
+   "msg_id": "1581143231478108321",
+   "cuando": "2026-12-12T02:58:42"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Leyenda.X5 🇦🇷",
+   "quien": "microcrack",
+   "discord_id": "1358539185778327612",
+   "msg_id": "1581143051374698538",
+   "cuando": "2026-12-12T02:57:59"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "lizeninn🇦🇷",
+   "quien": "lizeninn.",
+   "discord_id": "1493416945037611140",
+   "msg_id": "1581142949511696515",
+   "cuando": "2026-12-12T02:57:35"
+  },
   {
    "servidor": "CH",
    "canal": "📜—inscripciones",
@@ -45794,42 +45830,6 @@
    "discord_id": "1276857675316989962",
    "msg_id": "1567932418239762493",
    "cuando": "2026-11-05T16:03:39"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Leopold sedar 🇸🇳",
-   "quien": "jovenvesta",
-   "discord_id": "913652602208649226",
-   "msg_id": "1567932385020874914",
-   "cuando": "2026-11-05T16:03:31"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Lord 🇨🇴",
-   "quien": "kidbuu02124",
-   "discord_id": "1323444294534828104",
-   "msg_id": "1567932330276814889",
-   "cuando": "2026-11-05T16:03:18"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Penescrotopene 🇨🇱🇯🇵🇰🇷🇨🇱🇰🇷🇯🇵🇰🇷🇯🇵",
-   "quien": "dreamero",
-   "discord_id": "1395903355909570633",
-   "msg_id": "1567932296445567027",
-   "cuando": "2026-11-05T16:03:10"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Skratch 🇨🇱",
-   "quien": "66skratch",
-   "discord_id": "712512566215180320",
-   "msg_id": "1567932247665811538",
-   "cuando": "2026-11-05T16:02:58"
   }
  ]
 }
