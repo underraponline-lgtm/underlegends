@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-12T23:09:33+00:00",
+ "cuando": "2026-12-12T23:26:53+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9764,6 +9764,24 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Espermatozoide 🇦🇶",
+   "quien": "metaforac",
+   "discord_id": "663433653845622794",
+   "msg_id": "1581449971423780956",
+   "cuando": "2026-12-12T23:17:35"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "emi 🇲🇽",
+   "quien": "ventu._.x",
+   "discord_id": "913850096062439456",
+   "msg_id": "1581449360867070015",
+   "cuando": "2026-12-12T23:15:09"
+  },
   {
    "servidor": "FVS",
    "canal": "「📜」Inscripciones",
@@ -45745,24 +45763,6 @@
    "discord_id": "950011515434573824",
    "msg_id": "1568096207060860971",
    "cuando": "2026-11-06T02:54:29"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "DTOKE 🇦🇷",
-   "quien": "mcdl.",
-   "discord_id": "1542676805826125926",
-   "msg_id": "1568096208000393228",
-   "cuando": "2026-11-06T02:54:29"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Akus🇦🇷",
-   "quien": "agxshsito",
-   "discord_id": "1065844469762641960",
-   "msg_id": "1568095973572345879",
-   "cuando": "2026-11-06T02:53:33"
   }
  ]
 }

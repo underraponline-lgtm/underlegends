@@ -2,6 +2,7 @@
  "_leeme": "Las batallas en video de cada rapero, de los canales de YouTube de los socios (bot/videos.py). Dlx, 12/10/2026.",
  "cortos": [
   "10TMZh1WcLY",
+  "20xCTJfTUfA",
   "2PJj4wKWl8k",
   "3w7wcVL4Sd8",
   "4RRMQHjkJpU",
@@ -18,7 +19,6 @@
   "ZSubpERXNgw",
   "a-Va_BBxx_M",
   "a8C2t7gZK_k",
-  "ctHCAT3rYcg",
   "d-abhagTPg0",
   "dzFM6J5I1Vo",
   "fmZaylJK29U",
@@ -29,6 +29,7 @@
   "ocdW-Xpf7TM",
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
+  "ctHCAT3rYcg",
   "YCGpNpr7yX8",
   "6y1UlcVZY-g",
   "2RwUQzF1UbI",
@@ -2378,6 +2379,10 @@
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
    [
+    "20xCTJfTUfA",
+    "LA RESPUESTA 😳 | Dyzz vs Luz #batallasderap #freestyle"
+   ],
+   [
     "I9f8DGQHUbM",
     "Ragna vs Sainos · Cuartos #batallasderap #freestyle"
    ],
@@ -4566,6 +4571,10 @@
    "2026-07-27T00:08:34Z",
    71
   ],
+  "20xCTJfTUfA": [
+   "2026-12-12T23:23:48Z",
+   0
+  ],
   "25Y0M6BM_0k": [
    "2026-12-04T03:54:02Z",
    7
@@ -4612,7 +4621,7 @@
   ],
   "3w7wcVL4Sd8": [
    "2026-12-12T11:23:21Z",
-   47
+   49
   ],
   "43x5WAkY_0o": [
    "2026-11-29T07:05:50Z",
@@ -4624,7 +4633,7 @@
   ],
   "4RRMQHjkJpU": [
    "2026-12-12T04:53:26Z",
-   138
+   137
   ],
   "4W2GI4L5PvM": [
    "2026-12-02T17:58:47Z",
@@ -4740,7 +4749,7 @@
   ],
   "EbWZ-3787h8": [
    "2026-12-12T20:24:05Z",
-   3
+   16
   ],
   "EpLD5UifqbE": [
    "2025-11-25T00:31:49Z",
@@ -4828,7 +4837,7 @@
   ],
   "K5oDQFn31kg": [
    "2026-12-12T03:54:21Z",
-   215
+   212
   ],
   "LZntrBdOs1U": [
    "2026-11-27T11:47:34Z",
@@ -4928,7 +4937,7 @@
   ],
   "UqX2nyPHAaw": [
    "2026-12-11T23:53:51Z",
-   695
+   696
   ],
   "UrjWMleH6pA": [
    "2026-12-09T01:54:18Z",
@@ -5200,7 +5209,7 @@
   ],
   "lxC_AjDVBR4": [
    "2026-12-12T04:23:36Z",
-   364
+   363
   ],
   "mPtQPCJle1M": [
    "2026-12-06T05:24:01Z",
@@ -5208,7 +5217,7 @@
   ],
   "mT-Q9d5Yf1U": [
    "2026-12-12T20:53:49Z",
-   3
+   0
   ],
   "mlzM1dL4ER0": [
    "2025-08-31T17:27:53Z",
@@ -5232,7 +5241,7 @@
   ],
   "ocdW-Xpf7TM": [
    "2026-12-12T10:53:31Z",
-   20
+   19
   ],
   "pXUfYlkpEqs": [
    "2026-11-28T19:42:07Z",
@@ -5576,6 +5585,7 @@
    "Apo9kfVllfU"
   ],
   "Dyzz": [
+   "20xCTJfTUfA",
    "YJpVAmGAu3w"
   ],
   "Edu": [
@@ -5746,6 +5756,7 @@
    "f-KnOjHufLA"
   ],
   "Luz": [
+   "20xCTJfTUfA",
    "38suLG1mwHI",
    "SVs79GG7XPE"
   ],
@@ -6356,6 +6367,14 @@
    "FRZ",
    [
     "David CM"
+   ]
+  ],
+  "20xCTJfTUfA": [
+   "LA RESPUESTA 😳 | Dyzz vs Luz #batallasderap #freestyle",
+   "DRA",
+   [
+    "Dyzz",
+    "Luz"
    ]
   ],
   "25Y0M6BM_0k": [
@@ -10837,5 +10856,5 @@
    ]
   ]
  },
- "visto": "2026-12-12T23:12:47+00:00"
+ "visto": "2026-12-12T23:31:57+00:00"
 }
