@@ -2,108 +2,6 @@
  "_leeme": "Lo que ✅ Decidir cerró o contestó solo, con la regla y la prueba (sheet/decidir.py, resolver_solo()), para «Lo que se resolvió solo» del Dashboard y su «Deshacer». «deshechas»: lo que Dlx deshizo; ninguna regla lo vuelve a tocar. Dlx, 13/10/2026. «nacidas»: el día (hora del este) que cada pregunta abierta apareció por primera vez, para los DIAS_PARECIDO de para_dlx(); «» = ya estaba abierta el 19/11/2026 y cuenta desde su evento.",
  "solas": [
   {
-   "id": "339b8e0190",
-   "tipo": "Nombre desconocido",
-   "sec": "FREESTYLE ESTELAR · CH · 28/11 · #721",
-   "que": "¿Quién es «DYNOKO»?",
-   "r": "Es Dynoco",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "alias de Dynoco: estaba en la llamada del evento con un nombre parecido",
-   "t": 1795847556509,
-   "filas": [
-    1809
-   ],
-   "variantes": [
-    "DYNOKO"
-   ],
-   "escribio": {
-    "alias": [
-     "DYNOKO",
-     "Dynoco"
-    ],
-    "filas": [
-     394
-    ]
-   }
-  },
-  {
-   "id": "5d8ff12543",
-   "tipo": "Nombre desconocido",
-   "sec": "FREESTYLE ESTELAR · CH · 28/11 · #721",
-   "que": "¿Quién es «YEYOY»?",
-   "r": "Es Yeyox",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "alias de Yeyox: estaba en la llamada del evento con un nombre parecido",
-   "t": 1795847556509,
-   "filas": [
-    1812
-   ],
-   "variantes": [
-    "YEYOY"
-   ],
-   "escribio": {
-    "alias": [
-     "YEYOY",
-     "Yeyox"
-    ],
-    "filas": [
-     395
-    ]
-   }
-  },
-  {
-   "id": "99321c0421",
-   "tipo": "Nombre desconocido",
-   "sec": "FREESTYLE ESTELAR · CH · 28/11 · #721",
-   "que": "¿Quién es «Eber 🇲🇽»?",
-   "r": "Es alguien nuevo: alta con su cuenta 1303908637219225702",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (1303908637219225702)",
-   "t": 1795847556509,
-   "filas": [
-    1810
-   ],
-   "variantes": [
-    "Eber 🇲🇽"
-   ],
-   "escribio": {
-    "alta": [
-     "Eber",
-     "1303908637219225702"
-    ]
-   }
-  },
-  {
-   "id": "d9cfad4eca",
-   "tipo": "Nombre desconocido",
-   "sec": "FREESTYLE ESTELAR · CH · 28/11 · #721",
-   "que": "¿Quién es «TEGO 🇦🇷»?",
-   "r": "Es alguien nuevo: alta con su cuenta 1241918803051282456",
-   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
-   "rk": "Discord",
-   "por": "el ciclo (su cuenta de Discord)",
-   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (1241918803051282456)",
-   "t": 1795847556509,
-   "filas": [
-    1811
-   ],
-   "variantes": [
-    "TEGO 🇦🇷"
-   ],
-   "escribio": {
-    "alta": [
-     "TEGO",
-     "1241918803051282456"
-    ]
-   }
-  },
-  {
    "id": "72b5d5096b",
    "tipo": "Nombre desconocido",
    "sec": "ME QUISIERA MORIR PERO NO MULTIVERSE VOL.1 · WOF · 25/10 · #718",
@@ -96471,6 +96369,272 @@
    "por": "el ciclo",
    "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
    "t": 1797055483527,
+   "filas": [
+    2123
+   ],
+   "variantes": [
+    "Charzy🇨🇴R"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "f83e0790d5",
+   "tipo": "Nombre desconocido",
+   "sec": "EL ONMITRIX VOL 1 · CH · 23/09 · #568",
+   "que": "¿Quién es «JAUANAN🇦🇷»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1797057237782,
+   "filas": [
+    1074
+   ],
+   "variantes": [
+    "JAUANAN🇦🇷"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "f5bc1ca4b2",
+   "tipo": "Nombre desconocido",
+   "sec": "RAP SIN GROSERIAS 4 · FDS · 08/11 · #591",
+   "que": "¿Quién es «Santiki 🇦🇷»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1797057237782,
+   "filas": [
+    1172
+   ],
+   "variantes": [
+    "Santiki 🇦🇷"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "387479cb73",
+   "tipo": "Nombre desconocido",
+   "sec": "FATS BATTLES PALOOZA FECHA 7 · ACAD · 19/10 · #491",
+   "que": "¿Quién es «MHAKMA 🇻🇪»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1797057237782,
+   "filas": [
+    1371
+   ],
+   "variantes": [
+    "MHAKMA 🇻🇪"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "737a22574d",
+   "tipo": "Nombre desconocido",
+   "sec": "PORNO MASCOTAS. · CEU · 29/10 · #640",
+   "que": "¿Quién es «PENESCROTO»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1797057237782,
+   "filas": [
+    1405
+   ],
+   "variantes": [
+    "PENESCROTO"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "1eed3bdb4e",
+   "tipo": "Nombre desconocido",
+   "sec": "CHOP COMPE CEO V.3 · CH · 15/11 · #648",
+   "que": "¿Quién es «INGE»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1797057237782,
+   "filas": [
+    1420
+   ],
+   "variantes": [
+    "INGE"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "34d7e3c000",
+   "tipo": "Nombre desconocido",
+   "sec": "CHOP COMPE CEO V.3 · CH · 15/11 · #648",
+   "que": "¿Quién es «JUKAN»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1797057237782,
+   "filas": [
+    1421
+   ],
+   "variantes": [
+    "JUKAN"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "fb8814ad57",
+   "tipo": "Nombre desconocido",
+   "sec": "COMPE CHOP NUEVO CEO · CH · 13/11 · #656",
+   "que": "¿Quién es «Rizaz»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1797057237782,
+   "filas": [
+    1468
+   ],
+   "variantes": [
+    "Rizaz"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "41e048fcb3",
+   "tipo": "Nombre desconocido",
+   "sec": "DISCORD STYLE ED. 15 · DDS · 07/10 · #578",
+   "que": "¿Quién es «CHSE»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1797057237782,
+   "filas": [
+    1545
+   ],
+   "variantes": [
+    "CHSE"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "5866a7bc23",
+   "tipo": "Nombre desconocido",
+   "sec": "NOMBRE COMPETENCIA · UFLUC · 07/10 · #683",
+   "que": "¿Quién es «Uzi :CL:»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1797057237782,
+   "filas": [
+    1586
+   ],
+   "variantes": [
+    "Uzi :CL:"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "1119c7b725",
+   "tipo": "Nombre desconocido",
+   "sec": "MMLO TRECEMILVECES · FFA · 29/11 · #726",
+   "que": "¿Quién es «Garesentimental 🇩🇴»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1797057237782,
+   "filas": [
+    1840
+   ],
+   "variantes": [
+    "Garesentimental 🇩🇴"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "98b963f7db",
+   "tipo": "Nombre desconocido",
+   "sec": "(sin titulo) · SGR · 20/10 · #701",
+   "que": "¿Quién es «MOTOR V8»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1797057237782,
+   "filas": [
+    1911
+   ],
+   "variantes": [
+    "MOTOR V8"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "04da7a14cc",
+   "tipo": "Nombre desconocido",
+   "sec": "FVS MATHIAS CUP SOCOPO · FVS · 08/12 · #771",
+   "que": "¿Quién es «Bloody prosu saz la conciencia»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1797057237782,
+   "filas": [
+    2096
+   ],
+   "variantes": [
+    "Bloody prosu saz la conciencia"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "ac6c15bed4",
+   "tipo": "Nombre desconocido",
+   "sec": "FVS MATHIAS CUP SOCOPO · FVS · 08/12 · #771",
+   "que": "¿Quién es «Prosu y colesito y bloody»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1797057237782,
+   "filas": [
+    2097
+   ],
+   "variantes": [
+    "Prosu y colesito y bloody"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "67903569af",
+   "tipo": "Nombre desconocido",
+   "sec": "Dylan no quiere laburar · CHZ · 06/12 · #779",
+   "que": "¿Quién es «Charzy🇨🇴R»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1797057237782,
    "filas": [
     2123
    ],
