@@ -1734,7 +1734,7 @@
   "competencias": "dec3cc390dc25a39",
   "crews": "766d14de3d70ebd7",
   "cuenta": "1891feb30c93ebb5",
-  "eventos": "7112ea79048fa462",
+  "eventos": "59d8f7c586d1e715",
   "guia": "b6d98b7c91aa1622",
   "inicio": "8e6fc2abdff056e7",
   "inventario": "8c764a950ae1f8ad",
@@ -1762,7 +1762,7 @@
   "gt": "98d32face1178c07",
   "hn": "7211a349e092444a",
   "mx": "14325133cb8efae0",
-  "ni": "06c39ed23359dda1",
+  "ni": "8310a97ff4b2dd2d",
   "pa": "019f5e4dfc02ca63",
   "pe": "7c2a5ddbb4884254",
   "pr": "b28279fee5e42220",
@@ -1797,17 +1797,17 @@
   "carlosmo": "ba8c9381f1fe7480",
   "carlosss": "792b6dbf1b343206",
   "catarsis": "fb25708f9de4f15c",
-  "chase": "7e6fedd6092ec06f",
+  "chase": "946572e33f379f52",
   "cinexfilo": "d0c9ca9a1513f26e",
   "colesito": "0d5a2e8349218b20",
   "crakero": "0ee001b94f64a50e",
   "crk": "e79a192c9855287c",
   "cronox": "05128b7ea186fb51",
-  "dantemx": "821bc4fb85619d16",
+  "dantemx": "e046fa57dca52974",
   "darnbless": "74db58f9df22289f",
   "deko": "d92a6ed71c984ac5",
   "delux": "361142a2babc9797",
-  "deluxe": "9c5bce28a06af660",
+  "deluxe": "8019a21f7ea72703",
   "deuxs": "80047e5269243969",
   "dios": "bacfbb856ad5a254",
   "dominick": "63e7980a47f6910f",
@@ -1819,13 +1819,13 @@
   "erik": "8c6f10e5230f4975",
   "evangeline": "7a38ea2bb9d3ce1e",
   "eze": "222d165316c9d75d",
-  "ezias": "bdd3bc213713513f",
+  "ezias": "a74eb70a62e33605",
   "fin": "93840f587d9d035b",
   "geoka": "072dd5a874dce533",
   "gocho": "a7f04aa895146166",
   "guess": "9709eb89a0033ced",
   "gus": "01b932f44beda49c",
-  "inku": "a0e01c2ccd60341f",
+  "inku": "26b4d141303d6de9",
   "jeixder": "216b204720728bc0",
   "jobaking": "e58d093b4c5da1ab",
   "juanpa": "48374074480ec654",
@@ -1834,7 +1834,7 @@
   "jult": "ec15a7edf6365bf2",
   "jupiter": "0d52c4061f76ec5c",
   "keider": "72f1da1dd9ef2fd0",
-  "kochi": "aba14f6f1ba93375",
+  "kochi": "61862952d8be0fe3",
   "kourier": "c7f3f5d69fed1a4f",
   "kravitz": "db7eb09edc7b19c1",
   "krish": "06d90f13f87ced95",
@@ -1845,8 +1845,8 @@
   "last": "9138107726bb1fca",
   "leiter": "fb4451f778bea205",
   "leonart": "4565b4c15b3c2c68",
-  "lewito": "f45c7ce633189c87",
-  "liam": "ac6f0e35a50563ea",
+  "lewito": "8939940d34a564ff",
+  "liam": "b505fdc71be3d49d",
   "liberia": "ac6b0d3f03f0ad15",
   "lilnano": "da2d760202390103",
   "lordviruzz": "13cbaeeeb7c2f3fa",
@@ -1918,14 +1918,14 @@
   "vandu": "ccb2631dae4cb960",
   "verc": "86f870e2f7ba7f5c",
   "vilca": "54f7ffdd0624ede0",
-  "volk": "4199c5ac755fa627",
+  "volk": "8e861910da8f2765",
   "walker": "d77b74f51f4d62c6",
   "xervoe": "9d92005dec714847",
   "xubaru": "b391071574c7ab95",
   "yeyox": "01a58d18621bb3e2",
   "yinn": "05e5ee5ca434ef49",
   "yor": "92853d3507a9611b",
-  "zaik": "b9c21dfd2c730490",
+  "zaik": "7cc18239cef7b6cd",
   "zekha": "1140edd74f809069",
   "zeta": "755a44dd7ca1ae47",
   "zetryko": "79000e9d04e697b0",
@@ -1933,7 +1933,7 @@
  },
  "perfil-img": {
   "abrahamh": [
-   "54b575fa9b",
+   "b6878e3cf9",
    "2026-12-11"
   ],
   "abyssus": [
@@ -1945,7 +1945,7 @@
    "2026-12-10"
   ],
   "adriagner": [
-   "c2e81899c0",
+   "1a2153fb02",
    "2026-12-11"
   ],
   "adrianex": [
@@ -2105,7 +2105,7 @@
    "2026-12-11"
   ],
   "caliz": [
-   "0ab8f1be7d",
+   "0aaecb0ef8",
    "2026-12-11"
   ],
   "carlosmo": [
@@ -2589,7 +2589,7 @@
    "2026-12-10"
   ],
   "leiter": [
-   "8a7f4eb97d",
+   "82489c5a32",
    "2026-12-11"
   ],
   "leonart": [
@@ -3081,7 +3081,7 @@
    "2026-12-11"
   ],
   "soulb": [
-   "c68feb189d",
+   "725fcbf6a7",
    "2026-12-11"
   ],
   "surxf": [
@@ -3101,7 +3101,7 @@
    "2026-12-08"
   ],
   "telmex": [
-   "575fbd35bd",
+   "fbac8df6d5",
    "2026-12-11"
   ],
   "tenor": [
@@ -3169,7 +3169,7 @@
    "2026-12-10"
   ],
   "vilca": [
-   "dcc96841b8",
+   "439e34db7a",
    "2026-12-11"
   ],
   "vixoverso": [
@@ -3458,7 +3458,7 @@
    "2026-12-06"
   ],
   "caliz": [
-   "ab3c15f5b8",
+   "786a372ae8",
    "2026-12-11"
   ],
   "carlosmo": [
@@ -4522,7 +4522,7 @@
    "2026-12-07"
   ],
   "vilca": [
-   "e8cd7b7c33",
+   "ff638a184c",
    "2026-12-11"
   ],
   "vixoverso": [

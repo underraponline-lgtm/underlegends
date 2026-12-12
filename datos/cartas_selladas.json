@@ -55,10 +55,10 @@
    "servidor": "70fe9452b162:d5821bf6a6ae:9397f6"
   },
   "Adriagner": {
-   "competitivo": "a5c0128f29e7:a8cac9f8e10a",
-   "pais": "083897cb7430:0692d60fefa4",
-   "servidor": "56fe3cebb684:d5821bf6a6ae:8af57e",
-   "temporada": "4522ac77478f:fc80e10c1b4e"
+   "competitivo": "821d1df99ce3:a8cac9f8e10a",
+   "pais": "84c3f9d03911:0692d60fefa4",
+   "servidor": "55bccd79beda:d5821bf6a6ae:8af57e",
+   "temporada": "8723f46ef689:fc80e10c1b4e"
   },
   "Adrianex": {
    "competitivo": "27982f335bfb:a8cac9f8e10a",
@@ -828,10 +828,10 @@
    "servidor": "83df33eb5efc:d5821bf6a6ae:15af16"
   },
   "Itohimo": {
-   "competitivo": "a20f966a581b:a8cac9f8e10a",
+   "competitivo": "a3d151ba0969:a8cac9f8e10a",
    "pais": "f5c05723fa32:0692d60fefa4",
    "servidor": "a04902bfecfb:d5821bf6a6ae:a87446",
-   "temporada": "897d34de9673:fc80e10c1b4e"
+   "temporada": "562aa98ed9b0:fc80e10c1b4e"
   },
   "Ivaynex": {},
   "Ixed": {
@@ -1449,7 +1449,7 @@
   "Noa": {},
   "Nobu": {},
   "Nobucito": {
-   "servidor": "911a647296c2:d5821bf6a6ae:055f77"
+   "servidor": "5acf19331c51:d5821bf6a6ae:d3b124"
   },
   "Nonno": {
    "servidor": "0ba68011a29f:d5821bf6a6ae:e4fbfa"
@@ -2113,10 +2113,10 @@
    "servidor": "8dc17afd358c:d5821bf6a6ae:980594"
   },
   "Yeyox": {
-   "competitivo": "69d124b39065:a8cac9f8e10a",
+   "competitivo": "fa9d3b7944af:a8cac9f8e10a",
    "pais": "391cde9125d1:0692d60fefa4",
    "servidor": "b3760d8ff3da:d5821bf6a6ae:ab8bbc",
-   "temporada": "c83eba227a8f:fc80e10c1b4e"
+   "temporada": "430f5ce401f0:fc80e10c1b4e"
   },
   "Yio": {},
   "Yor": {
@@ -2207,6 +2207,9 @@
    "servidor": "3eaa27c5699b:d5821bf6a6ae:a159cb",
    "temporada": "04091cd4ac3e:fc80e10c1b4e"
   },
+  "bigbangvh": {
+   "servidor": "69c9b4f06bfe:d5821bf6a6ae:055f77"
+  },
   "black live": {
    "competitivo": "319065f4934a:a8cac9f8e10a",
    "pais": "ce5d9fe97d27:0692d60fefa4",
@@ -2273,10 +2276,10 @@
   },
   "leteletras": {},
   "lil monja": {
-   "competitivo": "ad87ec85a7a2:a8cac9f8e10a",
+   "competitivo": "a999ffe18eeb:a8cac9f8e10a",
    "pais": "0ef476bbf4fd:0692d60fefa4",
    "servidor": "eed55bfc60cf:d5821bf6a6ae:9b3a50",
-   "temporada": "1261358368e7:fc80e10c1b4e"
+   "temporada": "b7a5a323b3aa:fc80e10c1b4e"
   },
   "luisito 🏆": {},
   "maldita enfermedad": {},
@@ -2388,5 +2391,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-12T01:55:35+00:00"
+ "cuando": "2026-12-12T02:07:09+00:00"
 }

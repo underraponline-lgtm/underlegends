@@ -471,6 +471,10 @@
   "sv-urbf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/benjixo/sv-urbf.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/benjixo/temporada.webp"
  },
+ "bigbangvh": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/bigbangvh/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/bigbangvh/sv-dra.webp"
+ },
  "bishop": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/bishop/bloq-competitivo.webp",
   "bloq-pais": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/bishop/bloq-pais.webp",
@@ -3429,7 +3433,8 @@
  },
  "nobucito": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/nobucito/servidor.webp",
-  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/nobucito/sv-dra.webp"
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/nobucito/sv-dra.webp",
+  "sv-frz": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/nobucito/sv-frz.webp"
  },
  "nonno": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/nonno/servidor.webp",
