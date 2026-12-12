@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-12T19:56:07+00:00",
+ "cuando": "2026-12-12T20:30:56+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9869,6 +9869,42 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Elvi olador 🇲🇽",
+   "quien": "mcdl.",
+   "discord_id": "1542676805826125926",
+   "msg_id": "1581405819747041351",
+   "cuando": "2026-12-12T20:22:08"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Camila 🇻🇪",
+   "quien": "elthiasmathias",
+   "discord_id": "1177916322122833933",
+   "msg_id": "1581405636556751041",
+   "cuando": "2026-12-12T20:21:24"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Drakm 🇭🇳",
+   "quien": "liamxdddxddd_95590",
+   "discord_id": "1531514653593567424",
+   "msg_id": "1581405614473609238",
+   "cuando": "2026-12-12T20:21:19"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Snx 🇻🇪",
+   "quien": "ismel_0555",
+   "discord_id": "1458603256292053037",
+   "msg_id": "1581405552074952976",
+   "cuando": "2026-12-12T20:21:04"
+  },
   {
    "servidor": "LKR",
    "canal": "⟡・INSCRIPCIONES",
@@ -45832,42 +45868,6 @@
    "discord_id": "1032753509776490566",
    "msg_id": "1568088368494153881",
    "cuando": "2026-11-06T02:23:20"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Calíz 🇲🇽",
-   "quien": "caliz123_",
-   "discord_id": "1546111597343146044",
-   "msg_id": "1568088122653278281",
-   "cuando": "2026-11-06T02:22:22"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Dyzz 🇨🇱",
-   "quien": "dyzzmc",
-   "discord_id": "1525996330042921081",
-   "msg_id": "1568087921020371055",
-   "cuando": "2026-11-06T02:21:34"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Park-Ji Sung🇰🇷",
-   "quien": "fullylo4ded",
-   "discord_id": "979878316846768139",
-   "msg_id": "1568087920441692163",
-   "cuando": "2026-11-06T02:21:33"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "gus 🇺🇾",
-   "quien": "agusdema",
-   "discord_id": "989640104765177956",
-   "msg_id": "1568087870042800179",
-   "cuando": "2026-11-06T02:21:21"
   }
  ]
 }

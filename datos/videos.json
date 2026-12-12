@@ -3,11 +3,11 @@
  "cortos": [
   "10TMZh1WcLY",
   "2PJj4wKWl8k",
-  "2RwUQzF1UbI",
   "3w7wcVL4Sd8",
   "4RRMQHjkJpU",
   "6y1UlcVZY-g",
   "7UfimtGYHZc",
+  "EbWZ-3787h8",
   "GXymA9Pj25A",
   "Heye5aNmWo0",
   "JoGeHpRgdtk",
@@ -29,6 +29,7 @@
   "ocdW-Xpf7TM",
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
+  "2RwUQzF1UbI",
   "UrjWMleH6pA",
   "1lvqQYkvvL4",
   "AbS-Wn_C5a8",
@@ -2375,6 +2376,10 @@
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
    [
+    "EbWZ-3787h8",
+    "Refran vs Campoy · Semifinal · EL TORNEO DE CARLOS #batallasderap #freestyle"
+   ],
+   [
     "a8C2t7gZK_k",
     "Campoy vs Dios vs ASSUSAN · Cuartos · EL TORNEO DE CARLOS #batallasderap #freestyle"
    ],
@@ -4597,7 +4602,7 @@
   ],
   "3w7wcVL4Sd8": [
    "2026-12-12T11:23:21Z",
-   42
+   47
   ],
   "43x5WAkY_0o": [
    "2026-11-29T07:05:50Z",
@@ -4605,7 +4610,7 @@
   ],
   "4BgAaw-tnIA": [
    "2025-11-18T05:26:16Z",
-   252
+   253
   ],
   "4RRMQHjkJpU": [
    "2026-12-12T04:53:26Z",
@@ -4722,6 +4727,10 @@
   "EArxcMi3PUs": [
    "2025-11-26T03:26:54Z",
    162
+  ],
+  "EbWZ-3787h8": [
+   "2026-12-12T20:24:05Z",
+   0
   ],
   "EpLD5UifqbE": [
    "2025-11-25T00:31:49Z",
@@ -4849,7 +4858,7 @@
   ],
   "Qw_9VxH6Ngs": [
    "2026-11-22T23:08:30Z",
-   13
+   15
   ],
   "REToScEsI8E": [
    "2026-11-20T07:19:35Z",
@@ -4905,7 +4914,7 @@
   ],
   "UqX2nyPHAaw": [
    "2026-12-11T23:53:51Z",
-   692
+   695
   ],
   "UrjWMleH6pA": [
    "2026-12-09T01:54:18Z",
@@ -5153,7 +5162,7 @@
   ],
   "jlrB11-Fi4c": [
    "2026-12-12T05:23:54Z",
-   163
+   168
   ],
   "jlselD6ExZY": [
    "2025-10-27T23:37:46Z",
@@ -5906,6 +5915,7 @@
    "Epo8qNN9Czo"
   ],
   "Refran": [
+   "EbWZ-3787h8",
    "JbbpEy31UYY"
   ],
   "Richard": [
@@ -7207,6 +7217,13 @@
    "DRA",
    [
     "Agus"
+   ]
+  ],
+  "EbWZ-3787h8": [
+   "Refran vs Campoy · Semifinal · EL TORNEO DE CARLOS #batallasderap #freestyle",
+   "DRA",
+   [
+    "Refran"
    ]
   ],
   "EiYTlDojvXs": [
@@ -10792,5 +10809,5 @@
    ]
   ]
  },
- "visto": "2026-12-12T19:59:34+00:00"
+ "visto": "2026-12-12T20:35:47+00:00"
 }
