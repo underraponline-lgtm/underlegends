@@ -553,6 +553,72 @@
     9
    ]
   },
+  "fms-fms-arg": {
+   "dlx": [
+    "a7535cc104",
+    0,
+    0
+   ],
+   "itohimo": [
+    "fe7e8d95f3",
+    77,
+    1
+   ],
+   "marcos": [
+    "e980f5c1be",
+    66,
+    3
+   ],
+   "mito": [
+    "101819eb4e",
+    66,
+    4
+   ],
+   "rbk": [
+    "57f2b9df2e",
+    66,
+    5
+   ]
+  },
+  "fms-fms-chile": {
+   "dlx": [
+    "a1c3a62e7a",
+    0,
+    0
+   ],
+   "makmah": [
+    "2cbde7677b",
+    78,
+    1
+   ],
+   "medster": [
+    "d48c9a0a71",
+    64,
+    3
+   ]
+  },
+  "fms-fms-espana": {
+   "dlx": [
+    "8a9829d524",
+    0,
+    0
+   ],
+   "sankabel": [
+    "b2a9a9034e",
+    58,
+    3
+   ],
+   "thiflow": [
+    "ea8ee3e488",
+    58,
+    4
+   ],
+   "tøkiø": [
+    "69df1468b8",
+    78,
+    1
+   ]
+  },
   "fms-peru": {
    "btrx": [
     "d2bfdb3196",

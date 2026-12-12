@@ -1011,6 +1011,38 @@
    },
    "alta_t": "2026-11-26T22:00:01Z",
    "leer_hondo_hasta": "2026-12-03"
+  },
+  "FMS": {
+   "nombre": "FMS Arena",
+   "guild_id": "1576312192322773173",
+   "en_el_sheet": false,
+   "confirmado": true,
+   "sigla": "FMS",
+   "tier": 3,
+   "alta": "setup",
+   "nota": "entró solo con /setup el 12/12/2026 (bot/tiers.py `altas_setup()`): sus puntos de Temporada esperan la aprobación de Dlx (`setup_suma`)",
+   "setup": {
+    "plantilla": "basico",
+    "aviso": "1576312192914034932",
+    "desde": "2026-12-12"
+   },
+   "invitacion": "https://discord.gg/NQvAKUrPmU",
+   "invitacion_liga": {
+    "codigo": "NQvAKUrPmU",
+    "canal": "👋・bienvenidos",
+    "canal_id": "1576319225692430387",
+    "creada": "2026-12-12"
+   },
+   "canales_setup": {
+    "ge": "1576312192914034932"
+   },
+   "categorias_fuera": {
+    "ids": [
+     "1576344587323310110",
+     "1576997525989105785",
+     "1577397481615139000"
+    ]
+   }
   }
  },
  "_fuera_de_la_tabla": [
