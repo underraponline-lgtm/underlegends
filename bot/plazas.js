@@ -274,9 +274,17 @@ export function misEnvios(o, d) {
   return { ok: true, envios: o.sql.exec('SELECT id, tipo, ig, datos, t, estado, motivo FROM plaza_envio WHERE quien = ? ORDER BY id DESC LIMIT 10', quien)
     .toArray().map((r) => ({ id: r.id, tipo: r.tipo, ig: r.ig, datos: JSON.parse(r.datos || '{}'), t: r.t, estado: r.estado, motivo: r.motivo })) };
 }
+// 🔴 «YA ESTÁ EN PLAZAS» SIN ESTAR (Lil Drako, 12/12/2026: «puse dos plazas y sale que ya está en plazas, pero veo y no
+// están»). Hasta el 12/12 el motor contestaba eso a toda cuenta que estuviera en SU LISTA, y la lista son ~990 cuentas: unas
+// 450 salen en el mapa y el resto no (personales que no se pueden leer, dormidas, pro, de un país fuera del mapa). Quien
+// mandaba una de esas leía «No entró: Ya está en Plazas.» y no la encontraba. El motor ya no lo dice así (sólo si de verdad
+// sale en el mapa, y entonces cuenta como «Entró»); lo que se contestó con ese motivo vuelve a la fila para revisarse con la
+// regla nueva. El motivo es el texto exacto del motor viejo: el nuevo no lo produce, así que esto no reabre nada dos veces.
+export const MOTIVO_YA_VIEJO = 'Ya está en Plazas.';
 /** `/plazas-envios` (el motor): los pendientes, SIN quién los mandó */
 export function enviosPendientes(o) {
   tablaEnvio(o);
+  o.sql.exec("UPDATE plaza_envio SET estado = 'pendiente', motivo = '', hecho_t = 0 WHERE tipo = 'plaza' AND estado = 'no' AND motivo = ?", MOTIVO_YA_VIEJO);
   return { ok: true, envios: o.sql.exec("SELECT id, tipo, ig, datos FROM plaza_envio WHERE estado = 'pendiente' ORDER BY id LIMIT 60").toArray()
     .map((r) => ({ id: r.id, tipo: r.tipo, ig: r.ig, datos: JSON.parse(r.datos || '{}') })) };
 }
@@ -292,7 +300,9 @@ export function enviosHecho(o, d, ahora = Date.now()) {
     o.sql.exec('UPDATE plaza_envio SET estado = ?, motivo = ?, hecho_t = ? WHERE id = ?', ok ? 'ok' : 'no', motivo, ahora, f.id);
     const titulo = f.tipo === 'plaza' ? (ok ? '📍 @' + f.ig + ' ya está en Plazas' : '📍 @' + f.ig + ' no entró a Plazas')
       : (ok ? '📍 Tu fecha de @' + f.ig + ' ya está en Plazas' : '📍 Tu fecha de @' + f.ig + ' no entró');
-    o.aBandeja(f.quien, 'plzenv:' + f.id, 'plaza', titulo, ok ? 'Gracias por sumarla. Toca para verla.' : motivo || 'Toca para ver por qué.', HUB_PLAZAS, '', ahora);
+    // con «ok», el motivo dice si ya estaba en el mapa («Ya estaba en el mapa.»): entró, pero no la sumó esta persona
+    o.aBandeja(f.quien, 'plzenv:' + f.id, 'plaza', titulo, ok ? (motivo ? motivo + ' Toca para verla.' : 'Gracias por sumarla. Toca para verla.')
+      : motivo || 'Toca para ver por qué.', HUB_PLAZAS, '', ahora);
     n += 1;
   }
   return { ok: true, n };

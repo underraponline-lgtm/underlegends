@@ -141,6 +141,19 @@ ok(await pide(YO) === true && await pide(OTRO) === false && await pide(VENCIDO) 
     const camp = sql.exec("SELECT titulo, cuerpo FROM bandeja WHERE quien = ? AND clave LIKE 'plzenv:%' ORDER BY clave", OTRO).toArray();
     ok(mis.find((x) => x.id === pend[0].id).estado === 'ok' && mis.find((x) => x.id === pend[1].id).motivo.startsWith('El post') && camp.length === 2
       && camp[0].titulo === '📍 @plaza.nueva ya está en Plazas', 'a quien la mandó le llega cómo terminó, en su lista y en su campana', JSON.stringify(camp));
+    // 🔴 12/12/2026 (Lil Drako: «sale que ya está en plazas, pero veo y no están»): lo que el motor viejo rechazó con «Ya está
+    // en Plazas.» (estaba en su lista, no en el mapa) vuelve a la fila UNA vez; otro «no» cualquiera, no
+    await o.fetch(new Request('https://avisos/plazas-envios-hecho', { method: 'POST', body: JSON.stringify({ hechos: [
+      { id: pend[2].id, estado: 'no', motivo: PZ.MOTIVO_YA_VIEJO }, { id: pend[3].id, estado: 'no', motivo: 'No publicó nada en los últimos 4 meses.' }] }) }));
+    const pend2 = (await (await o.fetch(new Request('https://avisos/plazas-envios', { method: 'POST', body: '{}' }))).json()).envios;
+    ok(pend2.some((x) => x.id === pend[2].id) && !pend2.some((x) => x.id === pend[3].id) && !pend2.some((x) => x.id === pend[0].id),
+      'lo rechazado con «Ya está en Plazas.» vuelve a revisarse; lo demás que ya terminó, no', JSON.stringify(pend2.map((x) => x.id)));
+    await o.fetch(new Request('https://avisos/plazas-envios-hecho', { method: 'POST', body: JSON.stringify({ hechos: [
+      { id: pend[2].id, estado: 'ok', motivo: 'Ya estaba en el mapa.' }] }) }));
+    const pend3 = (await (await o.fetch(new Request('https://avisos/plazas-envios', { method: 'POST', body: '{}' }))).json()).envios;
+    const c3 = sql.exec('SELECT titulo, cuerpo FROM bandeja WHERE quien = ? AND clave = ?', OTRO, 'plzenv:' + pend[2].id).toArray()[0];
+    ok(!pend3.some((x) => x.id === pend[2].id) && c3 && /ya está en Plazas$/.test(c3.titulo) && c3.cuerpo === 'Ya estaba en el mapa. Toca para verla.',
+      'y si ya salía en el mapa, «Entró» con «Ya estaba en el mapa.» (y no se reabre de nuevo)', JSON.stringify(c3));
     r = await av({ quien: YO, accion: 'no' });
     ok(r.ok && !r.on && sql.exec('SELECT COUNT(*) AS n FROM plaza_aviso').toArray()[0].n === 0, 'al apagarlo se borra el punto');
     Date.now = relojR;
