@@ -817,14 +817,6 @@
 "temporada"
 ]
 },
-"artezzy": {
-"rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "jeixder": {
 "rg": "D",
 "c": []
@@ -872,18 +864,17 @@
 "temporada"
 ]
 },
-"eclipsito": {
-"rg": "D",
-"c": []
-},
-"kravitz": {
-"rg": "E",
+"artezzy": {
+"rg": "",
 "c": [
 "competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
+},
+"eclipsito": {
+"rg": "D",
+"c": []
 },
 "martoar": {
 "rg": "E",
@@ -909,6 +900,15 @@
 "lucky": {
 "rg": "",
 "c": []
+},
+"kravitz": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "thaniel": {
 "rg": "",
@@ -941,6 +941,14 @@
 "leyenda": {
 "rg": "E",
 "c": []
+},
+"evangeline": {
+"rg": "E",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
 },
 "jult": {
 "rg": "E",
@@ -993,14 +1001,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"evangeline": {
-"rg": "E",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -1224,10 +1224,6 @@
 "temporada"
 ]
 },
-"ezze": {
-"rg": "",
-"c": []
-},
 "lalox": {
 "rg": "",
 "c": [
@@ -1250,7 +1246,7 @@
 "temporada"
 ]
 },
-"deko": {
+"tho": {
 "rg": "",
 "c": [
 "pais",
@@ -1258,7 +1254,7 @@
 "temporada"
 ]
 },
-"tho": {
+"deko": {
 "rg": "",
 "c": [
 "pais",
@@ -1278,13 +1274,6 @@
 "rg": "",
 "c": []
 },
-"rt": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "senticide": {
 "rg": "",
 "c": []
@@ -1300,14 +1289,11 @@
 "temporada"
 ]
 },
-"ezias": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "millonario": {
+"rg": "",
+"c": []
+},
+"ezze": {
 "rg": "",
 "c": []
 },
@@ -1320,6 +1306,13 @@
 ]
 },
 "dantemx": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
+"rt": {
 "rg": "",
 "c": [
 "servidor",
@@ -1381,15 +1374,11 @@
 "temporada"
 ]
 },
-"mrkude": {
-"rg": "",
-"c": []
-},
 "berrun": {
 "rg": "",
 "c": []
 },
-"compare": {
+"mrkude": {
 "rg": "",
 "c": []
 },
@@ -1422,6 +1411,17 @@
 "c": []
 },
 "mcglock": {
+"rg": "",
+"c": []
+},
+"ezias": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
+"compare": {
 "rg": "",
 "c": []
 },
@@ -8791,9 +8791,9 @@
 },
 {
 "n": "Mc Glock",
-"k": "",
+"k": "mcglock",
 "de": 399,
-"a": 344
+"a": 343
 }
 ],
 "sorpresas": [

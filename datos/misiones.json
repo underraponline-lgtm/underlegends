@@ -9267,6 +9267,13 @@
      0,
      0
     ],
+    "Evangeline": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
     "Eze": [
      0,
      0,
@@ -13952,6 +13959,17 @@
      null,
      0
     ],
+    "Evangeline": [
+     "Panchok",
+     "revancha",
+     [
+      589,
+      "DDF",
+      "08/11",
+      "cuartos"
+     ],
+     0
+    ],
     "Eze": [
      "BLITZ",
      "escena",
@@ -18210,7 +18228,7 @@
     },
     "Makmah": {
      "d": [
-      0,
+      5,
       6
      ],
      "s": [
@@ -23906,7 +23924,7 @@
      0
     ],
     "Evangeline": [
-     "MAT MC",
+     "Dynoco",
      "escena",
      null,
      0
