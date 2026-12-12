@@ -3342,6 +3342,16 @@ const ok = (cond, que, det) => {
       ok(nada.llaves && !nada.llaves.length && (await o.batallasGrabacion({ g: 'x', desde: 1 })).error === 'datos',
         'una llave de otro rato no entra; sin servidor, nada');
     }
+    // 👥 los equipos con guion (Cypherhood, 30/11: «TONY - DARNBLESS»): cada uno con su cuenta, no una persona sin cuenta
+    {
+      const { o, llave } = await nuevo();
+      llave('# COPA V\n`[ CUARTOS ]`\n⌞Ana - Bea 🇦🇷⌝ 🆚 ⌞Cami 🇻🇪⌝\n⌞Dora 🇲🇽⌝ 🆚 ⌞Eva 🇵🇪⌝\n', T);
+      const r = await o.batallasGrabacion({ g: G, desde: T - 60000, hasta: T + 60000 }, T + 60000);
+      const b0 = r.llaves && r.llaves[0] && r.llaves[0].rondas[0].b[0];
+      ok(b0 && b0.lados[0].length === 2 && b0.lados[0][0].id === ID.ana && b0.lados[0][1].id === ID.bea && b0.lados[1][0].id === ID.cami,
+        '«Ana - Bea» es un equipo de dos, cada una con su cuenta', JSON.stringify(b0));
+      ok(A.equiposConGuion('Park-Ji Sung + THO - LZZ') === 'Park-Ji Sung + THO + LZZ', '«Park-Ji Sung» sigue siendo un nombre');
+    }
 
     // 5 · la final que espera sus micrófonos sale UNA vez (21/11/2026, DESGRACIAS EN TOKYO VOL 32 en FFA): el cruce
     // retenido no estaba en la cuenta de «la final ya va a salir», y el «🔥 La final de…» salía aparte

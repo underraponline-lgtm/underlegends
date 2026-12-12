@@ -689,6 +689,16 @@ export function genteChat(lado, buscar, tabla, ids, enSv) {
   }
   return out;
 }
+/**
+ * 👥 «TONY - DARNBLESS» ES UN EQUIPO (12/12/2026). Cypherhood escribe los equipos con guiones entre espacios, y `genteChat()`
+ * sólo parte en `,`, `+` y `&`: el lado quedaba como UNA persona llamada «TONY - DARNBLESS», sin cuenta, y la batalla no se
+ * ubicaba en la grabación. Medido en la del 30/11 (Plaza Bronx, 15 batallas): las 4 que faltaron eran todas de equipos con
+ * guion («NC - ASUAN», «MAKMAH - LEITER - ZAFE»…); partiendo también ahí salen las 15. Sólo el guion con espacios a los dos
+ * lados: «Park-Ji Sung» es un nombre. Lo usa `batallasGrabacion()` (el grabador); el chat en vivo no cambia.
+ */
+export function equiposConGuion(l) {
+  return String(l || '').replace(/\s+[-–—]\s+/g, ' + ');
+}
 /** «A, B y C». */
 const conY = (xs) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1]);
 /**
@@ -14150,7 +14160,7 @@ export class Avisos {
             const ancla = anc[String(R.r || '') + ':' + i];
             return Object.assign({ gano: String(x[1] || ''),
               lados: (x[0] || []).filter(Boolean).map((l) => {
-                const gs = genteChat(l, buscar, dc.tabla, ids).map((y) => ({ n: y.n, id: y.id }));
+                const gs = genteChat(equiposConGuion(l), buscar, dc.tabla, ids).map((y) => ({ n: y.n, id: y.id }));
                 const did = mic[String(l).slice(0, 80)];
                 if (did && gs.length === 1 && !gs[0].id) return [{ n: gs[0].n, id: did, mic: true }];
                 return gs;
