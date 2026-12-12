@@ -81383,5 +81383,329 @@
    "min": 49,
    "v": 1
   }
+ },
+ "786": {
+  "dia": "2026-12-12",
+  "escala": "16+",
+  "fecha": "12/12",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1581379057831121058"
+  ],
+  "n": 786,
+  "nombre": "HEINEKEN FREE",
+  "participantes": 31,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Oasis",
+       "Lambrogini🇦🇷",
+       "tommyhilfiger1312🇾🇹"
+      ],
+      "Oasis, Lambrogini🇦🇷",
+      "triple (3 bandas, pasan 2); también pasa: Lambrogini🇦🇷"
+     ],
+     [
+      [
+       "Paria",
+       "Six",
+       "Cinexfilo",
+       "Gocho"
+      ],
+      "Paria, Six",
+      "triple (4 bandas, pasan 2); también pasa: six 🇦🇷"
+     ],
+     [
+      [
+       "Akus",
+       "PichulaMc",
+       "Yunque la Ataraxia",
+       "Bloody La Limerencia 🇪🇸",
+       "Garxzii"
+      ],
+      "Akus, PichulaMc",
+      "triple (5 bandas, pasan 2); también pasa: pichula🇦🇷"
+     ],
+     [
+      [
+       "Agus",
+       "Gus",
+       "Luzzano",
+       "Smallizal"
+      ],
+      "Agus, Gus, Luzzano",
+      "triple (4 bandas, pasan 3); también pasa: gus 🇺🇾 / lzz 🇦🇷; Drafteado: agus🇦🇷"
+     ],
+     [
+      [
+       "hvnzo🇨🇱",
+       "Keider",
+       "Cancer 🇨🇫"
+      ],
+      "hvnzo🇨🇱, Keider",
+      "triple (3 bandas, pasan 2); también pasa: KEIDER🇻🇪"
+     ],
+     [
+      [
+       "Julda",
+       "Gus",
+       "oriuz",
+       "ONZASS"
+      ],
+      "Julda, Gus",
+      "triple (4 bandas, pasan 2); también pasa: gus 🇺🇾"
+     ],
+     [
+      [
+       "Majiztral",
+       "Marcos",
+       "OKAM"
+      ],
+      "Majiztral, Marcos",
+      "triple (3 bandas, pasan 2); también pasa: marcos🇪🇸; Drafteado: Majiztral 🇨🇴"
+     ],
+     [
+      [
+       "Meta",
+       "Mosquitrap 🦟",
+       "Showsero🇦🇶",
+       "Cast🇪🇸"
+      ],
+      "Meta, Mosquitrap 🦟",
+      "triple (4 bandas, pasan 2); también pasa: Mosquitrap 🦟🇦🇷; Drafteado: meta 🇲🇽"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Lambrogini🇦🇷, Oasis",
+       "Akus, PichulaMc"
+      ],
+      "Lambrogini🇦🇷, Oasis",
+      "Drafteado: pichula🇦🇷"
+     ],
+     [
+      [
+       "Luzzano, Agus",
+       "Six, Paria"
+      ],
+      "Luzzano, Agus",
+      "Drafteado: lzz 🇦🇷; Drafteado: six 🇦🇷"
+     ],
+     [
+      [
+       "hvnzo🇨🇱, Keider",
+       "Gus, Julda"
+      ],
+      "hvnzo🇨🇱, Keider",
+      "Drafteado: gus 🇺🇾"
+     ],
+     [
+      [
+       "Marcos, Majiztral",
+       "Meta, Mosquitrap 🦟"
+      ],
+      "Marcos, Majiztral",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Lambrogini🇦🇷, Oasis, PichulaMc",
+       "Luzzano, Agus, Six"
+      ],
+      "Lambrogini🇦🇷, Oasis, PichulaMc",
+      ""
+     ],
+     [
+      [
+       "hvnzo🇨🇱, Keider, Gus",
+       "Marcos, Majiztral, Meta"
+      ],
+      "hvnzo🇨🇱, Keider, Gus",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Lambrogini🇦🇷, Oasis, Six, Luzzano, Agus",
+       "hvnzo🇨🇱, Keider, Gus, Majiztral, OG"
+      ],
+      "Lambrogini🇦🇷, Oasis, Six, Luzzano, Agus",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "Six",
+    "Campeón",
+    5000
+   ],
+   [
+    "Agus",
+    "Campeón",
+    3750
+   ],
+   [
+    "Luzzano",
+    "Campeón",
+    3750
+   ],
+   [
+    "Majiztral",
+    "Subcampeón",
+    3250
+   ],
+   [
+    "Meta",
+    "Semifinal",
+    3000
+   ],
+   [
+    "Gus",
+    "Subcampeón",
+    2750
+   ],
+   [
+    "Lambrogini🇦🇷",
+    "Campeón",
+    2000
+   ],
+   [
+    "Oasis",
+    "Campeón",
+    2000
+   ],
+   [
+    "Marcos",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Keider",
+    "Subcampeón",
+    1500
+   ],
+   [
+    "OG",
+    "Subcampeón",
+    1500
+   ],
+   [
+    "hvnzo🇨🇱",
+    "Subcampeón",
+    1500
+   ],
+   [
+    "Akus",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Bloody La Limerencia 🇪🇸",
+    "Octavos",
+    1250
+   ],
+   [
+    "Cancer 🇨🇫",
+    "Octavos",
+    1250
+   ],
+   [
+    "Cast🇪🇸",
+    "Octavos",
+    1250
+   ],
+   [
+    "Cinexfilo",
+    "Octavos",
+    1250
+   ],
+   [
+    "Garxzii",
+    "Octavos",
+    1250
+   ],
+   [
+    "Gocho",
+    "Octavos",
+    1250
+   ],
+   [
+    "Julda",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Mosquitrap 🦟",
+    "Cuartos",
+    1250
+   ],
+   [
+    "OKAM",
+    "Octavos",
+    1250
+   ],
+   [
+    "ONZASS",
+    "Octavos",
+    1250
+   ],
+   [
+    "Paria",
+    "Cuartos",
+    1250
+   ],
+   [
+    "PichulaMc",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Showsero🇦🇶",
+    "Octavos",
+    1250
+   ],
+   [
+    "Smallizal",
+    "Octavos",
+    1250
+   ],
+   [
+    "Yunque la Ataraxia",
+    "Octavos",
+    1250
+   ],
+   [
+    "oriuz",
+    "Octavos",
+    1250
+   ],
+   [
+    "tommyhilfiger1312🇾🇹",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 170,
+   "v": 1
+  }
  }
 }

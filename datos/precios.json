@@ -547,10 +547,24 @@
   "TøKīØ🦠🧠": 5000,
   "Agus": 1000,
   "Rodas": 2400,
-  "Sainos": 1700
+  "Sainos": 1700,
+  "Paria": 1200,
+  "Six": 1200
  },
  "rachas": {
   "activas": [
+   {
+    "cabeza": "Oasis",
+    "racha": 8,
+    "maxima": 13,
+    "monto": 6600
+   },
+   {
+    "cabeza": "OG",
+    "racha": 9,
+    "maxima": 9,
+    "monto": 6500
+   },
    {
     "cabeza": "Over",
     "racha": 9,
@@ -564,22 +578,10 @@
     "monto": 6500
    },
    {
-    "cabeza": "Oasis",
-    "racha": 7,
-    "maxima": 13,
-    "monto": 5800
-   },
-   {
-    "cabeza": "OG",
+    "cabeza": "Six",
     "racha": 8,
     "maxima": 8,
     "monto": 5600
-   },
-   {
-    "cabeza": "Six",
-    "racha": 7,
-    "maxima": 7,
-    "monto": 4700
    },
    {
     "cabeza": "Kourier",
@@ -606,12 +608,6 @@
     "monto": 2400
    },
    {
-    "cabeza": "Gocho",
-    "racha": 4,
-    "maxima": 4,
-    "monto": 2400
-   },
-   {
     "cabeza": "Juanpa",
     "racha": 4,
     "maxima": 4,
@@ -624,7 +620,19 @@
     "monto": 2400
    },
    {
+    "cabeza": "Agus",
+    "racha": 3,
+    "maxima": 7,
+    "monto": 2000
+   },
+   {
     "cabeza": "Erik",
+    "racha": 3,
+    "maxima": 3,
+    "monto": 1700
+   },
+   {
+    "cabeza": "Gus",
     "racha": 3,
     "maxima": 3,
     "monto": 1700
@@ -689,6 +697,28 @@
      "nombre": "(sin titulo)",
      "sv": "SGR",
      "t": "2026-12-12T02:13:16Z"
+    }
+   },
+   {
+    "cabeza": "Gocho",
+    "racha": 4,
+    "maxima": 4,
+    "monto": 2400,
+    "por": [
+     [
+      "Paria",
+      1200
+     ],
+     [
+      "Six",
+      1200
+     ]
+    ],
+    "ev": {
+     "n": 786,
+     "nombre": "HEINEKEN FREE",
+     "sv": "FFA",
+     "t": "2026-12-12T18:35:47Z"
     }
    }
   ]

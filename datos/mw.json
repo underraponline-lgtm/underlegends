@@ -117,10 +117,38 @@
     "o": 102,
     "sv": "FFA",
     "cc": "uy",
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 6000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Subcampeón",
+    "valor": 6000,
+    "caza": {
+     "n": 786,
+     "evento": "HEINEKEN FREE",
+     "sv": "FFA",
+     "t": "2026-12-12T18:35:47Z",
+     "por": [
+      {
+       "n": "Agus",
+       "cobra": 1250
+      },
+      {
+       "n": "Lambrogini",
+       "cobra": 2500
+      },
+      {
+       "n": "Luzzano",
+       "cobra": 2500
+      },
+      {
+       "n": "Oasis",
+       "cobra": 1250
+      },
+      {
+       "n": "Six",
+       "cobra": 1250
+      }
+     ]
+    }
    },
    {
     "n": "MTZ",
