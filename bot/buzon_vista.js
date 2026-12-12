@@ -174,7 +174,9 @@ export const ICONOS = { personal: 'tarjeta', pase: 'pase', tienda: 'tienda', lib
   // 🙋 tu presentación (bot/presentate.js): su imagen es tu carta; sin carta, el de la tarjeta
   presento: 'tarjeta',
   // ⚔️ te piden la revancha o tu crew te reclama (bot/regreso.js); 💰 tu cabeza tiene precio; 📍 una plaza que sigues
-  llamado: 'libre', cabeza: 'racha', plaza: 'cupo' };
+  llamado: 'libre', cabeza: 'racha', plaza: 'cupo',
+  // 🏁 tu resultado (el logo del servidor del evento, si se sabe), 📊 tu semana (tu carta) y 🎤 un evento a tu hora
+  resultado: 'llave', semana: 'rango', tuhora: 'cupo' };
 export const ICONO_V = '1';
 /** El ícono de la clase de un aviso (el del rango, una corona); `''` si la clase no tiene */
 export function iconoDe(it) {
@@ -214,7 +216,9 @@ export function imagenPropia(it, ctx = {}, img = IMG) {
   // 🙋 te presentaste: tu carta, la de `/card` (la misma que iba en la respuesta del canal)
   if (tipo === 'presento') return tuCarta(it, ctx);
   // 💰 lo que vale tu cabeza: tu carta (la de quien te pide la revancha llega en `ctx.imgs`, como la de quien te retó)
-  if (tipo === 'cabeza') return tuCarta(it, ctx);
+  if (tipo === 'cabeza' || tipo === 'semana') return tuCarta(it, ctx);
+  // 🏁 tu resultado: el logo del servidor donde fue (`extrasDe()` lo busca por la llave), si no tu carta
+  if (tipo === 'resultado') return logoSv(sv) || tuCarta(it, ctx);
   if (tipo === 'personal' || (tipo === 'fondo' && /tarjeta|carta/i.test(String(it.titulo || '')))) return tuCarta(it, ctx);
   if (tipo === 'drops') return gifDrop('drop', 'entra', 0);
   if (tipo === 'tuvideo') {
@@ -243,10 +247,10 @@ export function temaDe(it) {
   if (tipo === 'cabeza') return /cazaste/i.test(t) ? 'caza' : 'cabeza';
   if (tipo === 'personal') return /tarjeta|rango|carta/i.test(t) ? 'carta' : '';
   return { libre: 'libre', busco: 'busco', nostalgia: 'nostalgia', tuvideo: 'tuvideo', mision: 'mision', plaza: 'plaza', drops: 'drops',
-    pase: 'pase', calificar: 'nota' }[tipo] || '';
+    pase: 'pase', calificar: 'nota', resultado: 'resultado', semana: 'semana', tuhora: 'tuhora' }[tipo] || '';
 }
 //: los que mandan aunque el hilo traiga otras cosas, del más fuerte al menos; los demás, sólo si todo el hilo es de eso
-export const TEMAS_FUERTES = ['revancha', 'crew', 'cabeza', 'caza', 'libre', 'busco', 'nostalgia', 'tuvideo'];
+export const TEMAS_FUERTES = ['revancha', 'crew', 'cabeza', 'caza', 'libre', 'busco', 'tuhora', 'resultado', 'nostalgia', 'tuvideo', 'semana'];
 /**
  * El banner del hilo: el de su aviso más fuerte; si no trae ninguno, el de lo que sea todo el hilo; y si es de varias cosas,
  * el de la escena del servidor donde está (`ctx.sv`). Entre las versiones, una distinta cada día para cada persona. `''` si
@@ -269,7 +273,7 @@ export function bannerDe(quien, lista, ctx = {}, ban = BAN) {
 const LINK = {
   personal: ['Ver en la página', '🃏'], busco: ['Ir a la batalla', '🎙️'], mision: ['Tus misiones', '🎯'], tienda: ['La Tienda', '🛍️'], libre: ['Ver el reto', '⚔️'], suplente: ['Ver el anuncio', '📣'],
   reporte: ['Ver la llave', '🛠️'], fondo: ['Mi perfil', '🖼️'], pedido: ['Mi perfil', '🙋'], ref: ['Invita y gana', '🎁'],
-  cabeza: ['Se busca', '💰'], plaza: ['Ver la plaza', '📍'],
+  cabeza: ['Se busca', '💰'], plaza: ['Ver la plaza', '📍'], resultado: ['Ver la llave', '🏁'], semana: ['Mi perfil', '📊'],
   crew: ['Mi crew', '👥'], racha: ['Mi racha', '🔥'], tuvideo: ['Ver video', '▶️'], pase: ['Mi Pase', '🎫'],
 };
 /** El menú «⭐ Ponle nota» de un evento: 1 a 5, y califica ahí mismo (`bzn:nota:<ev>`, bot/buzon_botones.js) */
@@ -297,6 +301,10 @@ export function accionDe(it) {
   // ⚔️ te piden la revancha, o tu crew te reclama (bot/regreso.js): anotarte a una competencia, y lo que hay hoy
   if (tipo === 'llamado') {
     return [V.boton('Anotarme', 'evn:v-comp', 3, { emoji: { name: '⚔️' } }), V.enlace('Los eventos de hoy', HUB + '/freestyle-rap/eventos', '📅')];
+  }
+  // 🎤 mañana hay un evento a tu hora (bot/regreso.js): anotarte, y el calendario
+  if (tipo === 'tuhora') {
+    return [V.boton('Anotarme', 'evn:v-comp', 3, { emoji: { name: '⚔️' } }), V.enlace('Los eventos', HUB + '/freestyle-rap/eventos', '📅')];
   }
   // 🌐 una pregunta de ULAYA al Staff de la página (bot/staff_web.js): los dos nombres salen del texto, y «No sé»
   if (tipo === 'staffweb') {

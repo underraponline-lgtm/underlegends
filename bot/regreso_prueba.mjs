@@ -173,14 +173,17 @@ if (!DatabaseSync) {
   const ay = { empujar: async (s, c) => { empujados.push([s.id, c]); return 201; }, cuerpoPersonal: (x) => JSON.stringify(x), MUERTA: (e) => e === 404 || e === 410 };
   const lista = [[ANA, '🎤 Mañana hay un evento a tu hora', 'LA COPA · sábado 9 PM ET en FFA', RG.WEB_LG + '/eventos', 'rg1205'], [BETO, 't', 'c', '', 'rg1205']];
   r = await RG.push(o, { lista }, ay, AHORA);
-  ok(r.ok && r.enviados === 1 && r.sin_sub === 1 && empujados.length === 1, 'el push: sólo a quien tiene dispositivo', JSON.stringify(r));
+  ok(r.ok && r.enviados === 1 && r.sin_sub === 1 && empujados.length === 1, 'el push: al celular, sólo a quien tiene dispositivo', JSON.stringify(r));
+  const hb = sql.exec("SELECT quien, tipo, titulo FROM bandeja WHERE tipo = 'tuhora' ORDER BY quien").toArray();
+  ok(r.en_bandeja === 2 && hb.length === 2 && hb.every((x) => x.tipo === 'tuhora'),
+    '🎤 y a la campana (y al hilo del buzón) de los dos, tengan o no el celular', JSON.stringify(hb));
   r = await RG.push(o, { lista }, ay, AHORA + 3 * DIA);
-  ok(r.enviados === 0 && r.tope === 1 && empujados.length === 1, 'y una vez por semana', JSON.stringify(r));
+  ok(r.enviados === 0 && r.tope === 2 && empujados.length === 1, 'y una vez por semana', JSON.stringify(r));
   r = await RG.push(o, { lista }, ay, AHORA + 8 * DIA);
   ok(r.enviados === 1, 'a la semana siguiente, otra vez');
 
   // ── 📼 «¿Te acuerdas?» a la campana ──────────────────────────────────────────────────────────────────────────────
-  const NOS = { items: [[ANA, 'nos:abc123:i', '📼 ¿Te acuerdas? Tu batalla contra Yo', 'LA COPA · la final · 12 de octubre. Hace 60 días que no juegas: ¿te animas a otra?', 'https://www.youtube.com/watch?v=abcdefghijk'],
+  const NOS = { items: [[ANA, 'nos:abc123:i', '📼 ¿Te acuerdas? Tu batalla contra Yo', 'LA COPA · la final · 12 de octubre. Hace 60 días que no compites: ¿te animas a otra?', 'https://www.youtube.com/watch?v=abcdefghijk'],
     [YO, 'nos:abc123:ar', '📼 ¿Te acuerdas? Tu batalla contra Ana', 'LA COPA <@1> · la final', 'https://www.youtube.com/watch?v=abcdefghijk'],
     [BETO, 'nos:abc123:x', 't', 'c', 'https://www.youtube.com/watch?v=abcdefghijk'], [CARO, 'nos:abc123:a', 't', 'c', 'https://malo.example/x']] };
   r = await pedir('regreso-nostalgia', NOS);

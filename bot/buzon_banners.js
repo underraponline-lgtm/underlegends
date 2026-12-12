@@ -46,10 +46,22 @@ export const TEMAS = {
  "plaza": [
   "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-ban-t-plaza-0-5a8c4ed2c8.jpg"
  ],
+ "resultado": [
+  "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-ban-t-resultado-0-c016e1da8d.jpg",
+  "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-ban-t-resultado-1-8fb6f9dc9d.jpg"
+ ],
  "revancha": [
   "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-ban-t-revancha-0-b2603a6533.jpg",
   "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-ban-t-revancha-1-6fc572bbd8.jpg",
   "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-ban-t-revancha-2-1b25544714.jpg"
+ ],
+ "semana": [
+  "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-ban-t-semana-0-d6cec2c94e.jpg",
+  "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-ban-t-semana-1-493c8adc3c.jpg"
+ ],
+ "tuhora": [
+  "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-ban-t-tuhora-0-63e9853988.jpg",
+  "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-ban-t-tuhora-1-ae387600b8.jpg"
  ],
  "tuvideo": [
   "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-ban-t-tuvideo-0-540fc0318a.jpg",

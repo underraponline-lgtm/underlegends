@@ -24,7 +24,7 @@ LAS SEIS (cada una con su interruptor en `ENCENDIDO`, todas en False):
   2 · ⚔️ REVANCHA (`revancha`): quien juega ve «X te ganó en <evento>, ¿revancha?» por cada rival que hoy es inactivo, en su
       perfil de la página y en Discord («🔁 Mis revanchas» del post de nostalgia). Tocarlo menciona UNA vez al inactivo en
       de-regreso. Topes en el objeto (bot/regreso.js): 2 llamados por persona por día, y a la misma persona una vez por semana.
-  3 · 🛡️ «TU CREW TE RECLAMA» (`crew`): en la página de la crew, «N de tu crew no juegan hace 45 días» con «Llámalo»: lo
+  3 · 🛡️ «TU CREW TE RECLAMA» (`crew`): en la página de la crew, «N de tu crew no compiten hace 45 días» con «Llámalo»: lo
       mismo que la revancha, en el hilo de la crew del foro de DRA si existe (datos/foros_dra.json) y si no en de-regreso.
   4 · 📼 NOSTALGIA (`nostalgia`, la que más le importa a Dlx): «¿Te acuerdas?» con una batalla de verdad, una por día como
       mucho, a una buena hora (`NOSTALGIA_HORAS`, ET). Dlx, 28/11: «muy buena idea, demasiado», y que vaya a «tus avisos»:
@@ -38,7 +38,8 @@ LAS SEIS (cada una con su interruptor en `ENCENDIDO`, todas en False):
   5 · 🗓️ LA T2 (`t2`): «Temporada nueva, todos desde 0», el 1/1 después de las 11 AM ET y DESPUÉS de que se nominó la gala
       (`t1-sin-corte`, `mes-awards`), mencionando al rol Inactivo. Una vez.
   6 · 🔔 PUSH (`push`): «mañana hay un evento a tu hora» a los inactivos que ya prendieron los avisos en la página, como
-      mucho una vez por semana por persona (lo cuenta el objeto). Nunca por Discord.
+      mucho una vez por semana por persona (lo cuenta el objeto). Nunca por DM. 🎤 Desde el 12/12/2026 va también a la campana
+      de cada uno y de ahí a su hilo privado del buzón (`tuhora`, bot/regreso.js `push()`), tenga o no el celular vinculado.
 
 ⚠️ NUNCA UN DM (herramientas/sin_dm.py lo vigila en CI). Las menciones van en canales, con `allowed_mentions` que nombra
 EXACTAMENTE a quien tiene que sonar: el rol Inactivo, o los dos de la batalla, o el inactivo llamado.
@@ -397,7 +398,7 @@ def msg_evento(cuando, sv, proximos=(), g=GUILD):
     D = _D()
     t = '<t:%d:t>' % int(cuando.timestamp())
     lineas = [
-        'Hace más de 45 días que no juegas en la Liga, y armamos un evento %s.' % D.fuerte('sólo para los que vuelven'),
+        'Hace más de 45 días que no compites en la Liga, y armamos un evento %s.' % D.fuerte('sólo para los que vuelven'),
         '📅 %s · %s ET en %s (%s en tu hora). Lo pusimos el día y a la hora en que más jugabas.' % (
             D.fuerte(dia_txt(cuando)), hora_txt(cuando.astimezone(_et()).hour, cuando.astimezone(_et()).minute),
             D.fuerte(sv), t),
@@ -488,9 +489,9 @@ def avisos_nostalgia(c, revancha=None):
         ina = did == c.get('inactivo')
         rol = 'i' if ina else ('ar' if revancha and c.get('inactivo') else 'a')
         if ina:
-            extra = ' Hace %d días que no juegas: ¿te animas a otra?' % c['dias_inactivo']
+            extra = ' Hace %d días que no compites: ¿te animas a otra?' % c['dias_inactivo']
         elif c.get('inactivo'):
-            extra = ' %s hace %d días que no juega: %s' % (_limpio(otro), c['dias_inactivo'],
+            extra = ' %s hace %d días que no compite: %s' % (_limpio(otro), c['dias_inactivo'],
                                                          '¿le pides la revancha?' if revancha else '¿lo llamas a otra?')
         else:
             extra = ''
@@ -829,7 +830,7 @@ def push_lista(D, proximos, ahora=None):
         ok.sort(key=lambda e: (e[1] != tu[2], abs(e[0].hour - tu[1]), e[0]))
         t, sv, nombre = ok[0]
         out.append([d, '🎤 Mañana hay un evento a tu hora',
-                    ('%s · %s %s ET en %s. Hace %d días que no juegas: ¿te anotas?' % (
+                    ('%s · %s %s ET en %s. Hace %d días que no compites: ¿te anotas?' % (
                         _limpio(nombre)[:60], DIAS[t.weekday()], hora_txt(t.hour, t.minute), sv, D['inact_ids'][d][0]))[:240],
                     WEB_LG + '/eventos', 'rg' + manana.strftime('%m%d')])
     return out
@@ -1269,7 +1270,7 @@ def _self_check():
     ok(len(av) == 2 and av[0][1].endswith(':i') and av[1][1].endswith(':ar') and av[0][1].split(':')[1] == av[1][1].split(':')[1],
        'a la campana de los dos: el inactivo con «Anotarme» (`:i`), el que juega con «Mis revanchas» (`:ar`)')
     ok(all(x[2].startswith('📼 ¿Te acuerdas?') and '<@' not in x[3] and len(x[2]) <= 120 and len(x[3]) <= 240 for x in av)
-       and 'Hace 50 días que no juegas' in av[0][3] and '¿le pides la revancha?' in av[1][3], 'cada uno con su texto, sin menciones')
+       and 'Hace 50 días que no compites' in av[0][3] and '¿le pides la revancha?' in av[1][3], 'cada uno con su texto, sin menciones')
     ok(avisos_nostalgia(cn, revancha=False)[1][1].endswith(':a'), 'sin la revancha prendida, el que juega no lleva «Mis revanchas»')
     ok(BOTON_REVANCHAS not in json.dumps(mn) and BOTON_REVANCHAS in json.dumps(msg_nostalgia(cn, con_revanchas=True)),
        '«Mis revanchas» sólo con la revancha prendida')

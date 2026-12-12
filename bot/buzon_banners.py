@@ -89,6 +89,13 @@ TEMAS = {
     'nota': [('cine', 'dds', 'Tu voto cuenta', '¿Qué tal|estuvo?')],
     'plaza': [('cine', 'ch', 'Una plaza que sigues', 'Hay fecha|en la plaza')],
     'mision': [('sello', 'chz', 'Esta semana tienes una presa', 'Sal a|cazar')],
+    # 🏁 tu resultado de cada evento, 📊 tu semana en la Liga y 🎤 mañana hay un evento a tu hora (12/12/2026)
+    'resultado': [('cine', 'vs-frz', 'Ya está la llave', 'Así te|fue'),
+                  ('corte', 'li-arena', 'Lo que hiciste en la tarima', 'Tu|resultado')],
+    'semana': [('cine', 'li-sol', 'Lo que hiciste estos días', 'Tu|semana'),
+               ('sello', 'vs-urbf', 'Resumen de la Liga', 'Tu semana|en la Liga')],
+    'tuhora': [('cine', 'vs-dra', 'Mañana, a tu hora', 'Hay evento|mañana'),
+               ('corte', 'ffa', 'La tarima te espera', '¿Vuelves|a competir?')],
 }
 #: 🌎 los de siempre, uno o más por servidor (la escena es la suya): `sv: [(diagramación, línea chica, 'arriba|abajo'[, escena])]`
 GENERALES = {

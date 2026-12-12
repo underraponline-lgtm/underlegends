@@ -9913,12 +9913,14 @@ export function colaPersonal(crudo, ahora) {
   // `personales()`) y `hechos` se olvida a los 30 días
   const desde = (ahora || Date.now()) - 7 * 24 * HORA;
   return c.filter((a) => a && typeof a.id === 'string' && /^[0-9]{5,25}$/.test(String(a.quien || '')) &&
-    typeof a.titulo === 'string' && a.titulo && Date.parse(a.t || '') >= desde).slice(0, 200);
+    typeof a.titulo === 'string' && a.titulo && Date.parse(a.t || '') >= desde).slice(-600);
 }
 
 /** Cuántos avisos personales salen por minuto como mucho: el vigía comparte
  * el tope de 50 pedidos por invocación con la lectura de los canales. */
 export const TOPE_PERSONALES = 15;
+/** Los tipos de la cola personal que van a la bandeja con el suyo (los demás, `personal`). Ver bot/avisos_personales.py */
+export const TIPOS_PERSONALES = ['cabeza', 'resultado', 'semana'];
 
 /** Lo que viaja al teléfono: lo lee `armar()` de `paginas/sw.js`. */
 export function cuerpoPersonal(a) {
@@ -22705,8 +22707,11 @@ export class Avisos {
       // dos veces— y se desanota si falló por el otro lado (0, 429, 5xx).
       this.sql.exec('INSERT OR IGNORE INTO hechos (id, t) VALUES (?, ?)', id, ahora);
       // 🔔 y a su bandeja, tenga o no la campana (ver `aBandeja()`)
-      // (💰 `cabeza`: lo del precio por cabeza, que en el hilo lleva su banner y su botón. Ver bot/buzon_vista.js)
-      this.aBandeja(a.quien, id, a.tipo === 'cabeza' ? 'cabeza' : 'personal', a.titulo, a.cuerpo, a.url, '', Date.parse(a.t || '') || ahora);
+      // (💰 `cabeza`: lo del precio por cabeza, que en el hilo lleva su banner y su botón; 🏁 `resultado` y 📊 `semana`:
+      // tu resultado de cada evento y tu semana en la Liga. Ver bot/buzon_vista.js)
+      this.aBandeja(a.quien, id, TIPOS_PERSONALES.includes(a.tipo) ? a.tipo : 'personal', a.titulo, a.cuerpo, a.url, '', Date.parse(a.t || '') || ahora);
+      // 🔕 `sin_push`: sólo la campana y el hilo del buzón (tu resultado y tu semana: al celular serían uno por evento)
+      if (a.sin_push) continue;
       if (!subs.length) { sinVinculo++; continue; }
       pedidos += subs.length;
       const cuerpo = cuerpoPersonal(a);

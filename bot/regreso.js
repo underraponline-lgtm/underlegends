@@ -17,7 +17,9 @@
 //   · 🛡️ CREW (`crew`): lo mismo con la gente de tu crew que hace 45 días no juega, «Llámalo». Va al hilo de la crew en el
 //     foro de DRA si existe (bot/foros_dra.py) y si no, a de-regreso.
 //   · 🔔 PUSH: la lista de bot/regreso.py (`/regreso/push`) a los dispositivos que cada inactivo YA vinculó en la página,
-//     una vez cada `PUSH_DIAS` por persona. Nunca por Discord.
+//     una vez cada `PUSH_DIAS` por persona. Nunca por DM. 🎤 Desde el 12/12/2026 (Dlx, 09/12: «el sábado haremos todo») va
+//     también a la CAMPANA de cada uno (tipo `tuhora`), y desde ahí a su hilo privado del buzón: así le llega también a
+//     quien nunca prendió los avisos del celular, que es casi todo el que dejó de competir.
 //   · 📼 «¿TE ACUERDAS?» (Dlx, 28/11/2026: «muy buena idea, demasiado», a «tus avisos»): la batalla que eligió bot/regreso.py
 //     (`/regreso/nostalgia`) a la CAMPANA de cada uno de los dos (la bandeja, tipo `nostalgia`); el buzón la lleva a su hilo
 //     privado de DRA con la portada y sus botones (bot/buzon.js, bot/buzon_vista.js). Una cada `NOSTALGIA_DIAS` por persona.
@@ -134,7 +136,7 @@ export function msgLlamado(x, g = GUILD_DRA) {
   const lineas = rev
     ? [`${de} quiere la ${D.fuerte('revancha')} de ${D.fuerte(limpio(x.evento) || 'su batalla')}${x.ronda ? ' (' + rondaTxt(x.ronda) + (x.dia ? ', ' + diaCorto(x.dia) : '') + ')' : x.dia ? ' (' + diaCorto(x.dia) + ')' : ''}.`,
       'Hay eventos todos los días en la Liga: anótate a uno y que se vuelvan a cruzar.']
-    : [`${de} y la gente de ${D.fuerte(limpio(x.crew, 40) || 'tu crew')} te están esperando${x.dias ? ': hace ' + x.dias + ' días que no juegas' : ''}.`,
+    : [`${de} y la gente de ${D.fuerte(limpio(x.crew, 40) || 'tu crew')} te están esperando${x.dias ? ': hace ' + x.dias + ' días que no compites' : ''}.`,
       'Vuelve a una llave con ellos: hay eventos todos los días en la Liga.'];
   const dentro = [
     V.galeria({ media: { url: IMG(rev ? 'revancha' : 'crew') }, description: rev ? 'Under Legends · Revancha' : 'Under Legends · Tu crew te reclama' }),
@@ -152,7 +154,7 @@ export function msgLlamado(x, g = GUILD_DRA) {
 export function panelMsg(op, g = GUILD_DRA) {
   if (!op || op.error) return V.avisoMsg('No pude ver tus revanchas ahora. Prueba en un rato.');
   if (!op.on || (!op.on.revancha && !op.on.crew)) return V.avisoMsg('🔁 Esto todavía no está prendido.');
-  const dentro = [V.T(D.titulo('Tus revanchas', { g, emoji: '🔁' }) + '\n' + D.suave('Llama a quien hace 45 días o más que no juega'))];
+  const dentro = [V.T(D.titulo('Tus revanchas', { g, emoji: '🔁' }) + '\n' + D.suave('Llama a quien hace 45 días o más que no compite'))];
   const sin = op.quedan <= 0;
   const btn = (tipo, x) => V.boton(x.ya ? 'Ya lo llamaron' : tipo === 'rev' ? 'Revancha' : 'Llámalo', `rg:${tipo === 'rev' ? 'rev' : 'crw'}:${x.a}`,
     x.ya || sin ? 2 : 1, Object.assign({ emoji: { name: tipo === 'rev' ? '⚔️' : '📣' } }, x.ya || sin ? { disabled: true } : {}));
@@ -163,7 +165,7 @@ export function panelMsg(op, g = GUILD_DRA) {
     }
   }
   if (op.on.crew && op.crew && (op.crew.gente || []).length) {
-    dentro.push(V.sep(), V.T(`### 🛡️ __${op.crew.gente.length} de ${limpio(op.crew.nombre, 40)} no juegan hace 45 días__`));
+    dentro.push(V.sep(), V.T(`### 🛡️ __${op.crew.gente.length} de ${limpio(op.crew.nombre, 40)} no compiten hace 45 días__`));
     for (const x of op.crew.gente) {
       dentro.push({ type: 9, components: [V.T(`${D.e('punto', g)} ${D.fuerte(limpio(x.nombre, 40))} · ${x.dias} días sin jugar`)], accessory: btn('crew', x) });
     }
@@ -287,12 +289,13 @@ export async function llamar(o, d, ahora = Date.now(), mandar = enviar) {
   return { ok: true, canal, quedan: cu.quedan };
 }
 
-/** 🔔 La cola de «mañana hay un evento a tu hora»: `[[did, título, cuerpo, url, etiqueta]]`. Sólo a quien tiene un
- *  dispositivo vinculado, una vez cada `PUSH_DIAS`. `ay`: `{empujar, cuerpoPersonal, MUERTA}` de bot/avisos.js. */
+/** 🔔 La cola de «mañana hay un evento a tu hora»: `[[did, título, cuerpo, url, etiqueta]]`. A la campana (y de ahí al
+ *  hilo del buzón) de todos los de la lista; al celular, a quien tiene un dispositivo vinculado. Una vez cada `PUSH_DIAS`.
+ *  `ay`: `{empujar, cuerpoPersonal, MUERTA}` de bot/avisos.js. */
 export async function push(o, d, ay, ahora = Date.now()) {
   if (!cfgDe(o).push) return { error: 'apagado' };
   const L = (Array.isArray(d && d.lista) ? d.lista : []).filter((x) => Array.isArray(x) && SNOW.test(String(x[0])));
-  let enviados = 0, sinSub = 0, tope = 0, n = 0;
+  let enviados = 0, sinSub = 0, tope = 0, n = 0, enBandeja = 0;
   for (const x of L) {
     if (n >= PUSH_TOPE) break;
     const did = String(x[0]);
@@ -300,9 +303,15 @@ export async function push(o, d, ay, ahora = Date.now()) {
     if (ya && ahora - ya.t < PUSH_DIAS * DIA) { tope++; continue; }
     let subs = [];
     try { subs = o.sql.exec('SELECT id, endpoint, p256dh, auth FROM subs WHERE quien = ?', did).toArray(); } catch (e) { subs = []; }
-    if (!subs.length) { sinSub++; continue; }
     n++;
     const tag = String(x[4] || 'rg').replace(/[^\w-]/g, '').slice(0, 24);
+    // 🎤 a su campana y a su hilo del buzón, tenga o no el celular vinculado
+    try {
+      o.aBandeja(did, 'rg:hora:' + tag, 'tuhora', limpio(x[1], 120), limpio(x[2], 240), String(x[3] || WEB_LG + '/eventos').slice(0, 200), '', ahora);
+      enBandeja++;
+    } catch (e) { /* sin bandeja: el celular igual */ }
+    o.sql.exec('INSERT OR REPLACE INTO rg_push (quien, t) VALUES (?, ?)', did, ahora);
+    if (!subs.length) { sinSub++; continue; }
     const cuerpo = ay.cuerpoPersonal({ id: tag + did.slice(-6), titulo: limpio(x[1], 120), cuerpo: limpio(x[2], 240), url: String(x[3] || WEB_LG + '/eventos').slice(0, 200) });
     const estados = await Promise.all(subs.map((s) => ay.empujar(s, cuerpo, { ttl: 20 * 3600, topic: tag.slice(0, 32) }, o.env, new Map())));
     let alguno = false;
@@ -310,13 +319,10 @@ export async function push(o, d, ay, ahora = Date.now()) {
       if (e >= 200 && e < 300) alguno = true;
       else if (ay.MUERTA(e)) o.sql.exec('DELETE FROM subs WHERE id = ?', subs[i].id);
     });
-    if (alguno) {
-      enviados++;
-      o.sql.exec('INSERT OR REPLACE INTO rg_push (quien, t) VALUES (?, ?)', did, ahora);
-    }
+    if (alguno) enviados++;
   }
   o.sql.exec('DELETE FROM rg_push WHERE t < ?', ahora - 60 * DIA);
-  return { ok: true, enviados, sin_sub: sinSub, tope, quedan: Math.max(0, L.length - n - sinSub - tope) };
+  return { ok: true, enviados, en_bandeja: enBandeja, sin_sub: sinSub, tope, quedan: Math.max(0, L.length - n - tope) };
 }
 
 /** 📼 «¿Te acuerdas?» a la campana: `{items: [[did, clave, título, cuerpo, url]]}` (bot/regreso.py `avisos_nostalgia()`).

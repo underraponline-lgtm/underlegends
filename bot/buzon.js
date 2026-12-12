@@ -129,6 +129,11 @@ export const TIPOS = {
   cabeza: ['Se busca', '💰'],
   // 📍 una plaza que sigues anunció fecha, o tu plaza ya está en el mapa (bot/plazas.js)
   plaza: ['Ver la plaza', '📍'],
+  // 🏁 tu resultado de cada evento y 📊 tu semana en la Liga, los lunes (bot/avisos_personales.py; Dlx, 09/12/2026: «el
+  // sábado haremos todo»); 🎤 «mañana hay un evento a tu hora», a quien no compite hace tiempo (bot/regreso.js `push()`)
+  resultado: ['Ver la llave', '🏁'],
+  semana: ['Mi perfil', '📊'],
+  tuhora: ['Los eventos', '🎤'],
 };
 export const HUB = 'https://underlegends.pages.dev';
 export const URL_EVENTOS = HUB + '/freestyle-rap/eventos';
@@ -262,7 +267,7 @@ export function extrasDe(o, lista, ahora = Date.now()) {
   for (const x of lista || []) {
     const k = String((x && x.clave) || ''), r = k.replace(/^sim:/, '');
     try {
-      if (x.tipo === 'calificar' || x.tipo === 'reporte') {
+      if (x.tipo === 'calificar' || x.tipo === 'reporte' || x.tipo === 'resultado') {
         const ev = BV.eventoDe(x);
         const f = ev ? fila(o, 'SELECT sv FROM ev_gente WHERE ev = ?', ev) : null;
         if (f && f.sv) svs[k] = String(f.sv);
@@ -569,6 +574,9 @@ export const SIMULACION = [
     '/freestyle-rap/eventos'],
   ['yo:cabeza-demo', 'cabeza', '💰 Tu cabeza vale 3.100 Puntos', 'Llevas 5 duelos ganados seguidos: quien te gane se los lleva.', '/freestyle-rap/ranking/mw'],
   ['plz:demo', 'plaza', '📍 Una plaza que sigues anunció fecha', 'Este sábado a las 6 PM. Toca para verla.', '/freestyle-rap/plazas'],
+  ['yo:resultado-demo', 'resultado', '🥈 Subcampeón en RED BULL ARGENTINA', 'Sumaste 7.500 puntos · ganaste 3 de 4 duelos. Mira la llave y prepárate para el próximo.', '/freestyle-rap/llave/782'],
+  ['yo:semana-demo', 'semana', '📊 Tu semana en la Liga', '3 eventos · 9.000 puntos · ganaste 5 de 7 duelos. Lo mejor: Subcampeón en RED BULL ARGENTINA. Subiste 4 puestos: eres #12 de la Temporada.', '/freestyle-rap/'],
+  ['rg:hora-demo', 'tuhora', '🎤 Mañana hay un evento a tu hora', 'DESGRACIAS EN TOKYO · jueves 9 PM ET en FFA. Hace 40 días que no compites: ¿te anotas?', '/freestyle-rap/eventos'],
   ['presa:2026-11-30', 'mision', '🎯 Tu presa de la semana: Zurdo', 'Te ganó un duelo en COPA: es tu revancha. Suele jugar los martes y jueves, en FFA. Quedar por encima de Zurdo en un evento: +600.', 'https://underlegends.pages.dev/freestyle-rap/misiones'],
   ['busco:1', 'busco', '🎙️ Te encontramos rival', 'Contra **Zurdo**, de nivel parecido. Vayan al cypher y batallen.', 'https://discord.com/channels/841017460341604382/1516367700648136814'],
   ['ecr-busca:1', 'escrita', '✍️ Alguien busca una impoescrita', 'Nube quiere batirse escribiendo. Toca «Busco escrita» y el bot los junta.', ''],

@@ -35,6 +35,20 @@ QUÉ AVISA
   la semana y 🏹 si cazaste a alguien. Antes nadie te lo decía: había que
   entrar a «Se busca». `cabezas()`; va con `tipo: 'cabeza'`.
 
+· 🏁 TU RESULTADO DE CADA EVENTO (Dlx, 09/12/2026, «el sábado haremos todo»):
+  a cada uno que compitió, cómo le fue (campeón, semis, octavos…), cuántos
+  puntos sumó y cuántos duelos ganó, con el link a la llave. `resultados()`;
+  va con `tipo: 'resultado'`. Sólo los eventos NUEVOS (número mayor al último
+  visto, `ult_ev` del estado) y de los últimos `RESULTADO_DIAS`: un recálculo
+  de algo viejo no vuelve a avisar.
+· 📊 TU SEMANA EN LA LIGA, los lunes desde las 11 AM ET (la misma tanda): los
+  eventos de la semana pasada, los puntos, los duelos, lo mejor que hiciste y
+  cuántos puestos subiste en la Temporada. `semana()`; va con `tipo: 'semana'`.
+  El puesto de la semana anterior se guarda cada lunes (`pos_lunes`).
+
+  ⚠️ Los dos van SÓLO a la campana y al hilo del buzón (`sin_push`): al celular
+  sería un aviso por evento, y eso ya lo hace «te toca».
+
 ⚠️ BAJAR DE RANGO NO SE AVISA. Es un dato público —está en la página— pero un
 aviso al celular para decirte que bajaste no suma. Si Dlx lo quiere, es una
 línea: `AVISA_BAJADA`.
@@ -65,6 +79,8 @@ COLA = 'avisos:personales'
 #: el perfil, en la dirección de la Liga (01/10/2026: /freestyle-rap). Los `/#/r/…` viejos siguen andando
 WEB = 'https://underlegends.pages.dev/freestyle-rap/r/'
 AVISA_BAJADA = False
+#: lo que guarda la cola como mucho: el lunes «Tu semana» suma uno por cada uno que compitió (la misma de `colaPersonal()`)
+COLA_MAX = 600
 #: cómo se nombra cada carta en un aviso: «tu tarjeta Competitiva»
 NOMBRE = {'temporada': 'de Temporada', 'competitivo': 'Competitiva',
           'pais': 'de País', 'servidor': 'de Servidor'}
@@ -252,6 +268,188 @@ def cabezas(hoy, precios=None, mw=None, ahora=None, clave=None):
     return out
 
 
+#: 🏁 la llave de un evento (la página traduce `/freestyle-rap/llave/<n>`, como los links que ya circulan)
+URL_LLAVE = 'https://underlegends.pages.dev/freestyle-rap/llave/'
+#: 🏁 un evento de hace más días que esto ya no se avisa: un número nuevo con fecha vieja es un recálculo
+RESULTADO_DIAS = 3
+#: 🏁 cómo se dice cada puesto, del mejor al peor (el orden decide «lo mejor de tu semana»)
+PUESTOS = [('Campeón', '🏆', '¡Campeón de %s!', 'Campeón en %s'),
+           ('Subcampeón', '🥈', 'Subcampeón en %s', 'Subcampeón en %s'),
+           ('Tercero', '🥉', 'Tercer lugar en %s', 'tercer lugar en %s'),
+           ('Cuarto', '🎖️', 'Cuarto lugar en %s', 'cuarto lugar en %s'),
+           ('Semifinal', '🏁', 'Llegaste a la semifinal en %s', 'semifinal en %s'),
+           ('Cuartos', '🏁', 'Llegaste a cuartos en %s', 'cuartos en %s'),
+           ('Octavos', '🎤', 'Llegaste a octavos en %s', 'octavos en %s'),
+           ('R32', '🎤', 'Compitiste en %s', '')]
+#: 📊 el resumen de la semana sale el lunes desde esta hora (ET): las llaves del domingo de noche ya están cargadas
+SEMANA_DESDE_H = 11
+
+
+def _et(ahora):
+    from zoneinfo import ZoneInfo
+    return ahora.astimezone(ZoneInfo('America/New_York'))
+
+
+def _fecha_ev(ddmm, hoy_d):
+    """`'11/12'` → la fecha, con el año que corresponde (un 28/12 visto el 2/1 es del año anterior). `None` si no se lee."""
+    import datetime as _dt
+    try:
+        d, m = (int(x) for x in str(ddmm).split('/')[:2])
+        y = hoy_d.year - (1 if m > hoy_d.month + 1 else 0)
+        return _dt.date(y, m, d)
+    except (ValueError, TypeError):
+        return None
+
+
+def _nombre_ev(nombre, sv, ddmm):
+    """El nombre del evento como se lee: «- RED BULL ARGENTINA -» → «RED BULL ARGENTINA»; sin título, «el evento de SGR del 11/12»."""
+    import re
+    n = re.sub(r'^[\s\-–—_*~|•]+|[\s\-–—_*~|•]+$', '', str(nombre or ''))
+    if not n or n.lower().strip('()') in ('sin titulo', 'sin título'):
+        return 'el evento de %s del %s' % (sv or 'un servidor', ddmm)
+    return n[:60]
+
+
+def _leer_t1(n):
+    """Las filas de una hoja de la temporada en curso (`datos/<t>_<n>.json`), por `sheet/espejo_t1.py`. `[]` si no hay."""
+    try:
+        from comun import temporada as _TMP
+        with io.open(os.path.join(BASE, 'datos', '%s_%s.json' % (_TMP.ACTUAL, n)), encoding='utf-8') as f:
+            return (json.load(f) or {}).get('filas') or []
+    except (OSError, ValueError, AttributeError, ImportError):
+        return []
+
+
+def _duelos(filas, clave):
+    """`{(evento, clave): [ganados, jugados]}` de la hoja 1v1."""
+    out = {}
+    for f in filas or []:
+        if len(f) < 8 or not f[6]:
+            continue
+        for nombre, gano in ((f[4], f[6] == f[4]), (f[5], f[6] == f[5])):
+            x = out.setdefault((f[0], clave(str(nombre))), [0, 0])
+            x[0] += bool(gano)
+            x[1] += 1
+    return out
+
+
+def _duelos_txt(g, j):
+    """«ganaste 2 de 3 duelos»; sin ninguno ganado, «jugaste 1 duelo» (un «0 de 1» no le dice nada bueno a nadie)."""
+    return ('ganaste %d de %d duelo%s' % (g, j, '' if j == 1 else 's')) if g else ('jugaste %d duelo%s' % (j, '' if j == 1 else 's'))
+
+
+def _quien_de(hoy):
+    de = {}
+    for did, h in (hoy or {}).items():
+        if h.get('k'):
+            de.setdefault(h['k'], did)
+    return de
+
+
+def resultados(hoy, res=None, evs=None, duelos=None, desde=0, ahora=None, clave=None):
+    """🏁 Tu resultado de cada evento nuevo: `(avisos, último número visto)`. Sólo los eventos con número mayor a `desde` y
+    de los últimos `RESULTADO_DIAS`; a quien no tiene cuenta (no está en `hoy`), nada. Uno por persona y evento (un equipo
+    son varias filas del mismo evento)."""
+    import datetime as _dt
+    res = _leer_t1('resultados') if res is None else res
+    evs = _leer_t1('eventos') if evs is None else evs
+    duelos = _leer_t1('1v1') if duelos is None else duelos
+    ahora = ahora or _dt.datetime.now(_dt.timezone.utc)
+    if clave is None:
+        from comun.claves import clave
+    t = ahora.strftime('%Y-%m-%dT%H:%M:%SZ')
+    hoy_d = _et(ahora).date()
+    de = _quien_de(hoy)
+    nom = {f[0]: f for f in evs or [] if f}
+    dl = _duelos(duelos, clave)
+    como = {p[0]: p for p in PUESTOS}
+    mx = max([int(f[0]) for f in res or [] if f and str(f[0]).isdigit()] or [int(desde or 0)])
+    out, ya = [], set()
+    for f in res or []:
+        if len(f) < 8 or not str(f[0]).isdigit() or int(f[0]) <= int(desde or 0):
+            continue
+        n = int(f[0])
+        d = _fecha_ev(f[1], hoy_d)
+        if not d or not (hoy_d - _dt.timedelta(days=RESULTADO_DIAS) <= d <= hoy_d + _dt.timedelta(days=1)):
+            continue
+        k = clave(str(f[4]))
+        did = de.get(k)
+        if not did or (did, n) in ya:
+            continue
+        ya.add((did, n))
+        e = nom.get(n) or [n, '', f[2], f[1]]
+        nombre = _nombre_ev(e[1] if len(e) > 1 else '', f[2], f[1])
+        _, emo, titulo, _x = como.get(f[6], PUESTOS[-1])
+        g, j = dl.get((n, k), [0, 0])
+        partes = ['Sumaste %s puntos' % _pts(f[7])] if _num(f[7]) != '0' else []
+        if j:
+            partes.append(_duelos_txt(g, j))
+        cuerpo = ' · '.join(partes) + ('. ' if partes else '') + (
+            'Mira la llave.' if f[6] == 'Campeón' else 'Mira la llave y prepárate para el próximo.')
+        out.append({'id': _id(did, 'resultado', str(n)), 'quien': did, 'tipo': 'resultado', 'sin_push': True,
+                    'titulo': (emo + ' ' + titulo % nombre)[:120], 'cuerpo': cuerpo[:240], 'url': URL_LLAVE + str(n), 't': t})
+    return out, mx
+
+
+def semana(hoy, pos_antes=None, res=None, duelos=None, ahora=None, clave=None, evs=None):
+    """📊 Tu semana en la Liga (lunes a domingo, la semana que terminó): `(avisos, lunes de ESTA semana en ISO)`. A cada uno que
+    compitió esa semana: eventos, puntos, duelos, lo mejor y cuánto se movió su puesto de la Temporada desde `pos_antes`
+    (`{did: puesto}` del lunes anterior). Fuera del lunes desde `SEMANA_DESDE_H`, `([], '')`."""
+    import datetime as _dt
+    ahora = ahora or _dt.datetime.now(_dt.timezone.utc)
+    et = _et(ahora)
+    if et.weekday() != 0 or et.hour < SEMANA_DESDE_H:
+        return [], ''
+    res = _leer_t1('resultados') if res is None else res
+    duelos = _leer_t1('1v1') if duelos is None else duelos
+    if clave is None:
+        from comun.claves import clave
+    lunes = et.date()
+    desde, hasta = lunes - _dt.timedelta(days=7), lunes - _dt.timedelta(days=1)
+    t = ahora.strftime('%Y-%m-%dT%H:%M:%SZ')
+    de = _quien_de(hoy)
+    dl = _duelos(duelos, clave)
+    orden = [p[0] for p in PUESTOS]
+    suyo = {}
+    for f in res or []:
+        if len(f) < 8 or not str(f[0]).isdigit():
+            continue
+        d = _fecha_ev(f[1], et.date())
+        k = clave(str(f[4]))
+        did = de.get(k)
+        if not did or not d or not (desde <= d <= hasta):
+            continue
+        x = suyo.setdefault(did, {'evs': {}, 'k': k})
+        if int(f[0]) not in x['evs']:
+            x['evs'][int(f[0])] = (f[6], float(f[7] or 0), f[2], f[1])
+    nombres = {f[0]: f for f in (_leer_t1('eventos') if evs is None else evs) if f}
+    out = []
+    for did, x in sorted(suyo.items()):
+        evs = x['evs']
+        pts = sum(v[1] for v in evs.values())
+        g = j = 0
+        for n in evs:
+            a, b = dl.get((n, x['k']), [0, 0])
+            g, j = g + a, j + b
+        mejor_n, mejor = min(evs.items(), key=lambda kv: (orden.index(kv[1][0]) if kv[1][0] in orden else 99, -kv[0]))
+        partes = ['%d evento%s' % (len(evs), '' if len(evs) == 1 else 's'), '%s puntos' % _pts(pts)]
+        if j:
+            partes.append(_duelos_txt(g, j))
+        cuerpo = ' · '.join(partes) + '.'
+        frase = dict((p[0], p[3]) for p in PUESTOS).get(mejor[0], '')
+        if frase:
+            e = nombres.get(mejor_n)
+            cuerpo += ' Lo mejor: ' + frase % _nombre_ev(e[1] if e and len(e) > 1 else '', mejor[2], mejor[3]) + '.'
+        ph, pa = (hoy.get(did) or {}).get('pos'), (pos_antes or {}).get(did)
+        if ph and pa and ph < pa:
+            cuerpo += ' Subiste %d puesto%s: eres #%d de la Temporada.' % (pa - ph, '' if pa - ph == 1 else 's', ph)
+        elif ph:
+            cuerpo += ' Eres #%d de la Temporada.' % ph
+        out.append({'id': _id(did, 'semana', lunes.isoformat()), 'quien': did, 'tipo': 'semana', 'sin_push': True,
+                    'titulo': '📊 Tu semana en la Liga', 'cuerpo': cuerpo[:240], 'url': WEB + x['k'], 't': t})
+    return out, lunes.isoformat()
+
+
 def estado_de_hoy():
     """`{discord_id: {'k': clave, 'n': nombre, 'rg': letra, 'cs': [cartas]}}`.
 
@@ -369,16 +567,31 @@ def _leer_estado():
         return None
 
 
-def _guardar_estado(hoy):
-    """Sólo lo que hace falta comparar: la letra, las cartas y el puesto de la Temporada."""
+def _leer_extra():
+    """🏁📊 Lo demás del estado: `ult_ev` (el último evento avisado), `pos_lunes` y `semana` (el último resumen)."""
+    try:
+        with io.open(ESTADO, encoding='utf-8') as f:
+            d = json.load(f) or {}
+        return {k: d[k] for k in ('ult_ev', 'pos_lunes', 'semana') if k in d}
+    except (OSError, ValueError):
+        return {}
+
+
+def _guardar_estado(hoy, extra=None):
+    """Sólo lo que hace falta comparar: la letra, las cartas y el puesto de la Temporada. Y `extra` (`_leer_extra()`):
+    si no se pasa, se conserva lo que había."""
+    if extra is None:
+        extra = _leer_extra()
     gente = {did: dict({'rg': h['rg'], 'cs': h['cs']}, **({'pos': h['pos']} if h.get('pos') else {}))
              for did, h in sorted(hoy.items())}
     with io.open(ESTADO, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump({'_leeme': 'Cómo estaba cada uno la última vez que se miró: la letra de rango y '
-                             'las tarjetas que tiene, y su puesto de la Temporada. Lo escribe '
-                             'bot/avisos_personales.py para saber qué avisar (subiste de rango, '
-                             'desbloqueaste una tarjeta, te pasaron).',
-                   'gente': gente}, f, ensure_ascii=False, indent=0, sort_keys=True)
+        json.dump(dict({'_leeme': 'Cómo estaba cada uno la última vez que se miró: la letra de rango y '
+                                  'las tarjetas que tiene, y su puesto de la Temporada. Lo escribe '
+                                  'bot/avisos_personales.py para saber qué avisar (subiste de rango, '
+                                  'desbloqueaste una tarjeta, te pasaron). `ult_ev`: el último evento '
+                                  'cuyo resultado se avisó; `pos_lunes`: el puesto de cada uno el último '
+                                  'lunes, para «Tu semana en la Liga».',
+                        'gente': gente}, **(extra or {})), f, ensure_ascii=False, indent=0, sort_keys=True)
 
 
 # ── 🎤 «TE TOCA»: de los nombres de una llave al Discord ID ──────────────────
@@ -529,7 +742,7 @@ def encolar(nuevos):
     ya = {a.get('id') for a in previa}
     cola = previa + [a for a in nuevos if a['id'] not in ya]
     r = s.put('%s/values/%s' % (SD.API, COLA),
-              files={'value': (None, json.dumps(cola[-200:], ensure_ascii=False)),
+              files={'value': (None, json.dumps(cola[-COLA_MAX:], ensure_ascii=False)),
                      'metadata': (None, '{}')}, timeout=30)
     return r.status_code == 200
 
@@ -545,10 +758,11 @@ def main():
         subir_turnos(aplicar)
     except Exception as e:                                # noqa: BLE001
         print('   🎤 te toca: ⚠️ %s' % str(e)[:80])
+    extra = _leer_extra()
     if antes is None:
         print('   primera vez: anoto cómo está cada uno y no aviso nada')
         if aplicar:
-            _guardar_estado(hoy)
+            _guardar_estado(hoy, dict(extra, ult_ev=resultados(hoy)[1]))
             print('   ✅ %s' % os.path.relpath(ESTADO, BASE))
         return 0
     hoy = sin_dibujar(antes, hoy, frescas())
@@ -558,6 +772,29 @@ def main():
         evs += cabezas(hoy)
     except Exception as e:                                # noqa: BLE001
         print('   💰 el precio por cabeza: ⚠️ %s' % str(e)[:80])
+    # 🏁 tu resultado de cada evento nuevo. La primera vez sólo se anota el último evento: lo de antes no es novedad
+    try:
+        rs, mx = resultados(hoy, desde=extra.get('ult_ev') or 0)
+        if extra.get('ult_ev') is None:
+            rs = []
+        evs += rs
+        extra['ult_ev'] = mx
+        print('   🏁 tu resultado: %d aviso(s) · último evento %s' % (len(rs), mx))
+    except Exception as e:                                # noqa: BLE001
+        print('   🏁 tu resultado: ⚠️ %s' % str(e)[:80])
+    # 📊 tu semana, los lunes. El puesto de hoy queda como el «antes» del lunes que viene
+    try:
+        pos_hoy = {did: h['pos'] for did, h in hoy.items() if h.get('pos')}
+        if not extra.get('pos_lunes'):
+            extra['pos_lunes'] = {'dia': '', 'pos': pos_hoy}
+        sem, lunes = semana(hoy, (extra.get('pos_lunes') or {}).get('pos') or {})
+        if lunes and extra.get('semana') != lunes:
+            evs += sem
+            extra['semana'] = lunes
+            extra['pos_lunes'] = {'dia': lunes, 'pos': pos_hoy}
+            print('   📊 tu semana: %d resumen(es)' % len(sem))
+    except Exception as e:                                # noqa: BLE001
+        print('   📊 tu semana: ⚠️ %s' % str(e)[:80])
     for e in evs[:20]:
         print('   %-20s %s' % (hoy[e['quien']]['n'][:20], e['titulo']))
     if len(evs) > 20:
@@ -572,7 +809,7 @@ def main():
         # próxima corrida vuelve a encontrar los mismos cambios y los manda.
         print('   ⚠️ no pude dejar la cola en KV: lo intento en la próxima corrida')
         return 0
-    _guardar_estado(hoy)
+    _guardar_estado(hoy, extra)
     print('   ✅ %d aviso(s) en la cola · estado guardado' % len(evs))
     return 0
 
@@ -653,6 +890,34 @@ def _self_check():
     ok(cabezas(g, pr, mw, ah, clave=lambda n: n.lower())[0]['id'] == xs[0]['id'] and 'por ganarle en COPA' in xs[2]['cuerpo']
        and cabezas({}, pr, mw, ah, clave=str.lower) == [] and cabezas(g, {}, {}, ah, clave=str.lower) == [],
        'el mismo monto, el mismo aviso; sin datos o sin cuenta, nada')
+    # 🏁 tu resultado y 📊 tu semana
+    lun = _dt.datetime(2026, 12, 14, 17, tzinfo=_dt.timezone.utc)        # lunes 14/12, 12 PM ET
+    gg = {'1': {'k': 'ana', 'pos': 7}, '2': {'k': 'bea'}}
+    R = [[780, '12/12', 'FRZ', '16+', 'Ana', 'ar', 'Campeón', 3333, '', 3333],
+         [780, '12/12', 'FRZ', '16+', 'Bea', 'cl', 'Cuartos', 2000, '', 2000],
+         [781, '13/12', 'SGR', '8-15', 'Ana', 'ar', 'Octavos', 625, '', 625],
+         [779, '01/12', 'FFA', '8-15', 'Ana', 'ar', 'Campeón', 3333, '', 3333],
+         [782, '13/12', 'FFA', '8-15', 'Cid', 'ar', 'Campeón', 3333, '', 3333]]
+    EV = [[780, '- RED BULL CHILE -', 'FRZ', '12/12'], [781, '(sin titulo)', 'SGR', '13/12']]
+    D1 = [[780, '12/12', 'FRZ', 'final', 'Ana', 'Zeta', 'Ana', 'Zeta'], [780, '12/12', 'FRZ', 'cuartos', 'Ana', 'Bea', 'Ana', 'Bea'],
+          [781, '13/12', 'SGR', 'octavos', 'Ana', 'Yuri', 'Yuri', 'Ana']]
+    xs, mx = resultados(gg, R, EV, D1, desde=779, ahora=lun, clave=str.lower)
+    ok(mx == 782 and [(x['quien'], x['titulo']) for x in xs] == [('1', '🏆 ¡Campeón de RED BULL CHILE!'), ('2', '🏁 Llegaste a cuartos en RED BULL CHILE'),
+                                                                ('1', '🎤 Llegaste a octavos en el evento de SGR del 13/12')],
+       'tu resultado: sólo eventos nuevos, con nombre limpio, sin título dice de dónde; sin cuenta, nada  %s' % [x['titulo'] for x in xs])
+    ok(xs[0]['cuerpo'] == 'Sumaste 3.333 puntos · ganaste 2 de 2 duelos. Mira la llave.' and xs[0]['url'].endswith('/llave/780')
+       and all(x['tipo'] == 'resultado' and x['sin_push'] for x in xs), 'tu resultado: los puntos, los duelos y la llave; sólo campana e hilo  %s' % xs[0]['cuerpo'])
+    ok(resultados(gg, R, EV, D1, desde=782, ahora=lun, clave=str.lower)[0] == [], 'lo ya avisado no vuelve')
+    ok(resultados(gg, R, EV, D1, desde=0, ahora=lun, clave=str.lower)[0][0]['id'] == xs[0]['id']
+       and not any('/llave/779' in x['url'] for x in resultados(gg, R, EV, D1, desde=0, ahora=lun, clave=str.lower)[0]),
+       'un número nuevo con fecha vieja (un recálculo) no se avisa')
+    sm, lu = semana(gg, {'1': 11}, R + [[790, '14/12', 'FFA', '8-15', 'Ana', 'ar', 'Campeón', 3333, '', 3333]], D1, ahora=lun, clave=str.lower, evs=EV)
+    ok(lu == '2026-12-14' and [x['quien'] for x in sm] == ['1', '2'] and sm[0]['cuerpo'].startswith('2 eventos · 3.958 puntos · ganaste 2 de 3 duelos. Lo mejor: Campeón en')
+       and sm[0]['cuerpo'].endswith('Subiste 4 puestos: eres #7 de la Temporada.') and sm[1]['cuerpo'] == '1 evento · 2.000 puntos · jugaste 1 duelo. Lo mejor: cuartos en RED BULL CHILE.',
+       'tu semana: la semana que terminó (no la de hoy), lo mejor y cuánto subiste  %s' % [x['cuerpo'] for x in sm])
+    ok(semana(gg, {}, R, D1, ahora=lun - _dt.timedelta(days=1), clave=str.lower, evs=EV) == ([], '')
+       and semana(gg, {}, R, D1, ahora=lun - _dt.timedelta(hours=3), clave=str.lower, evs=EV) == ([], ''),
+       'tu semana: sólo el lunes desde las 11 AM ET')
     print('')
     print('   %s' % ('todo bien' if not mal else '🔴 %d mal' % mal))
     return 1 if mal else 0
