@@ -122,6 +122,10 @@ export const NUKE = ['masivo', 'borra', 'crea', 'creaRol', 'webhooks', 'aisla', 
 export const COPIA_MS = 6 * 3600e3;
 export const RESTAURA_VUELTA = 8;
 export const CONFIANZA_MAX = 25;
+//: 🤝 A QUIENES EL ANTI-RAID IGNORA EN TODOS LOS SERVIDORES (Dlx, 12/12/2026: «asegúrate que el bot de antiraid y todo eso
+//: ignore a Lil Drako, porque tiene problemas con eso, además que es mi cofundador»). Lo que hacen no cuenta para el
+//: anti-nuke ni para AUTOMÁTICO, y para el anti-bot son de confianza: no se castiga, no se avisa y no se deshace nada
+export const IGNORAR = new Set(['1581368130352054345']);
 //: cuánto dura una persona aceptada por el staff («Ya lo vimos» en un aviso de rol, «Devolver los roles»)
 export const ACEPTADO_MS = 90 * 24 * 3600e3;
 //: los botones «Borrar los canales / roles que creó»: hasta cuántos y de hace cuánto
@@ -563,7 +567,8 @@ export function riesgos(entradas, usuarios, peligrosos, yo, ventana = VENTANA_MS
   // 🧹 y banear o aislar una cuenta de días tampoco: un nuke va contra miembros y staff de siempre
   const nueva = (id) => { try { return /^\d{5,25}$/.test(String(id || '')) && ahora - instante(String(id)) < CUENTA_NUEVA_MS; } catch (er) { return false; } };
   for (const e of entradas || []) {
-    if (!e || String(e.user_id) === String(yo)) continue;
+    // 🤝 lo que hace alguien de `IGNORAR` (Lil Drako) no cuenta, en ningún servidor
+    if (!e || String(e.user_id) === String(yo) || IGNORAR.has(String(e.user_id))) continue;
     const t = instante(e.id);
     const q = String(e.user_id || '');
     // ⏱️ lo de esa persona de antes de su corte (ya se la castigó por eso), o de antes de `minT`, no se cuenta

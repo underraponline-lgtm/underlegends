@@ -841,6 +841,25 @@ export function paso7(v) {
   ]));
 }
 
+/** 🔎 Lo que Dlx quiere saber de un servidor nuevo (12/12/2026: «que me pase el link de invitación para ver qué servidor es y
+ *  su info, como quién es el dueño»): el dueño, desde cuándo existe y su descripción. `v.dueno` (ID), `v.desc`. */
+export function infoServidor(v) {
+  const id = String((v && v.gid) || '');
+  let creado = '';
+  try {
+    if (/^\d{15,22}$/.test(id)) {
+      creado = new Date(Number((BigInt(id) >> 22n) + 1420070400000n)).toLocaleDateString('es-AR', { timeZone: 'America/New_York', day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+  } catch (e) { creado = ''; }
+  const dueno = /^\d{15,22}$/.test(String((v && v.dueno) || '')) ? `dueño <@${v.dueno}>` : '';
+  const desc = String((v && v.desc) || '').replace(/[`*_~|<>@#]/g, '').replace(/\s+/g, ' ').trim().slice(0, 160);
+  return [[dueno, creado ? 'creado el ' + creado : ''].filter(Boolean).join(' · '), desc ? '> ' + desc : ''].filter(Boolean).join('\n');
+}
+/** 🔗 El botón para entrar al servidor (la invitación que ya hay, o la que se pudo crear), o `null` */
+export function botonEntrar(url) {
+  return /^https:\/\/discord\.gg\/[A-Za-z0-9-]{2,32}$/.test(String(url || '')) ? enlace('Entrar al servidor', url) : null;
+}
+
 /** El DM a Dlx (sólo a él): lo necesario para decidir y los botones. `v` = `{gid, nombre, icono, miembros, perm, pl,
  *  por, sigla, fuera, dec}`. Con `dec`, lo que ya decidió y el botón para cambiarlo. */
 export function dmDlx(v) {
@@ -852,10 +871,13 @@ export function dmDlx(v) {
       : r.falta.length ? 'al bot le falta: ' + r.falta.join(', ').toLowerCase() : 'el bot tiene lo que necesita',
     'plantilla ' + pl.et].filter(Boolean).join(' · '),
     `Lo corrió ${/^\d{15,22}$/.test(String(v.por || '')) ? `<@${v.por}>` : 'un admin'} · sigla propuesta **${v.sigla || '—'}**`,
+    infoServidor(v),
     v.fuera ? '-# Estaba registrado **fuera de la Liga**: no entra solo. Si lo quieres adentro, súmalo desde el Dashboard.'
       : '-# Ya entró a la Liga. Falta tu respuesta: ¿sus eventos suman a la Temporada?'].join('\n');
   const dash = enlace('Verlo en el Dashboard', HUB + '/freestyle-rap/dashboard');
-  const comps = [seccion(datos, mini(v.icono))];
+  const entrar = botonEntrar(v.inv && v.inv.codigo ? 'https://discord.gg/' + v.inv.codigo : v.invUrl);
+  const comps = [seccion(datos.replace(/\n\n+/g, '\n'), mini(v.icono))];
+  if (entrar) comps.push(fila(entrar));
   if (v.fuera) {
     comps.push(fila(dash));
   } else if (v.dec && typeof v.dec.si === 'boolean') {
@@ -878,10 +900,12 @@ export function dmLlego(v) {
   const quien = /^\d{15,22}$/.test(String(v.por || '')) ? `<@${v.por}>` : 'alguien';
   const datos = [`### 🤖 Agregaron el bot a ${n}`,
     [v.miembros ? `${Number(v.miembros).toLocaleString('es-AR')} miembros` : '', `lo agregó ${quien}`].filter(Boolean).join(' · '),
+    infoServidor(v),
     e.es === 'socio' ? `-# Ya es socio de la Liga (**${e.sv}**): volvieron a poner el bot.`
       : e.es === 'fuera' ? `-# Está registrado **fuera de la Liga** (**${e.sv}**): no entra solo.`
         : '-# Todavía no es socio. Cuando un admin escriba /setup, te llega acá para que decidas si sus eventos suman.'].join('\n');
-  return mensaje(caja(COLOR.verde, [seccion(datos, mini(v.icono)), fila(enlace('Verlo en el Dashboard', HUB + '/freestyle-rap/dashboard'))]));
+  return mensaje(caja(COLOR.verde, [seccion(datos.replace(/\n\n+/g, '\n'), mini(v.icono)),
+    fila(...[botonEntrar(v.invUrl), enlace('Verlo en el Dashboard', HUB + '/freestyle-rap/dashboard')].filter(Boolean))]));
 }
 
 /** Cuántos componentes, cuántas letras de texto y el id más largo de un mensaje: lo que Discord rechaza si se pasa. */
@@ -1050,7 +1074,7 @@ async function decidir(i, env, s) {
   if (!r.ok) return editar(i, avisoV2(r.error === 'no existe' ? 'Ese servidor ya no está en la lista del /setup.' : 'No pude anotarlo: prueba de nuevo en un minuto.'));
   const x = r.hecho || {};
   return editar(i, dmDlx({ gid, nombre: x.nombre, icono: x.icono, miembros: x.miembros, perm: x.perm, pl: x.pl, por: x.por,
-    sigla: x.sigla, fuera: x.es === 'fuera', dec: r.dec }));
+    sigla: x.sigla, fuera: x.es === 'fuera', dec: r.dec, inv: x.inv, dueno: x.dueno, desc: x.desc }));
 }
 
 /** Una vuelta: lee el estado, aplica el clic sobre el borrador, lo guarda y dibuja la pantalla que toca. */
@@ -1273,6 +1297,7 @@ async function aplicar(i, env, h, cx, borr, hecho, dec) {
     const rr = resumenPermisos(perm, pl);
     const nuevoHecho = { t: Date.now(), por: uid, pl, c: elegidos, ov: borr.ov || {}, cfg, nombre: cortar(nombre, 100),
       icono: iconoDe(g), miembros: (g && g.approximate_member_count) || 0, sigla, aviso, pruebas, inv,
+      dueno: String((g && g.owner_id) || ''), desc: cortar(String((g && g.description) || ''), 200),
       perm: { admin: rr.admin, faltan: rr.falta, arriba: (perm && perm.arriba) || 0 }, es: estado.es,
       alta: estado.es === 'socio' ? undefined : { t: Date.now() } };
     // el borrador se borra sólo si todo salió: si no, «Reintentar» lo necesita (y no repite lo que ya está en `hecho`)
@@ -1287,7 +1312,7 @@ async function aplicar(i, env, h, cx, borr, hecho, dec) {
       const cl = await objeto(env, { op: 'dm', g: gid });
       if (cl.ok) {
         const ok = await mandarDlx(env, dmDlx({ gid, nombre, icono: iconoDe(g), miembros: nuevoHecho.miembros, perm: nuevoHecho.perm,
-          pl, por: uid, sigla, fuera: estado.es === 'fuera', dec: null }));
+          pl, por: uid, sigla, fuera: estado.es === 'fuera', dec: null, inv, dueno: nuevoHecho.dueno, desc: nuevoHecho.desc }));
         await objeto(env, { op: 'dm-fin', g: gid, ok });
       }
     }
@@ -1361,6 +1386,30 @@ async function mandarDlx(env, msg) {
   }
 }
 
+/** 🔗 Una invitación para que Dlx entre a mirar un servidor que acaba de sumar el bot (12/12/2026). En orden: la URL propia
+ *  del servidor (vanity), una que ya exista y no venza (pide «Administrar servidor»), o una nueva de 7 días en el canal de
+ *  sistema o de reglas (pide «Crear invitación», que el link del bot da). `''` si nada anduvo: el DM sale igual. */
+export async function invitacionPara(env, gid, info = {}) {
+  const url = (c) => 'https://discord.gg/' + c;
+  try {
+    if (info && /^[A-Za-z0-9-]{2,32}$/.test(String(info.vanity_url_code || ''))) return url(info.vanity_url_code);
+    const r = await dc(env, `/guilds/${gid}/invites`);
+    if (r.ok) {
+      const xs = ((await r.json()) || []).filter((x) => x && x.code && !x.temporary);
+      const fija = xs.find((x) => !x.max_age && !x.max_uses) || xs[0];
+      if (fija) return url(fija.code);
+    }
+    const canales = [info.system_channel_id, info.rules_channel_id].filter((x) => /^\d{15,22}$/.test(String(x || '')));
+    for (const c of canales) {
+      const n = await dc(env, `/channels/${c}/invites`, { method: 'POST',
+        headers: { 'X-Audit-Log-Reason': 'Liga Global: el equipo de la Liga mira el servidor' },
+        body: JSON.stringify({ max_age: 7 * 86400, max_uses: 0, unique: false }) });
+      if (n.ok) { const j = await n.json(); if (j && j.code) return url(j.code); }
+    }
+  } catch (e) { /* sin invitación: el DM sale igual */ }
+  return '';
+}
+
 /** 🤖 AGREGARON EL BOT A UN SERVIDOR (19/11/2026): el `APPLICATION_AUTHORIZED` que Discord le manda a
  *  `/eventos-discord` (ver `eventosDiscord()` en worker.js), con `data` = `{integration_type, user, guild}`.
  *  ⚠️ UNA VEZ POR SERVIDOR CADA 6 HORAS (`llego:<gid>` en KV): quien saca y vuelve a poner el bot probando permisos no
@@ -1374,15 +1423,17 @@ export async function llego(env, d, h) {
   if (await env.KV.get(clave)) return false;
   await env.KV.put(clave, '1', { expirationTtl: 6 * 3600 });
   // el bot ya está adentro, así que puede preguntar cuántos son (el evento no lo trae)
-  let miembros = g.approximate_member_count;
+  let miembros = g.approximate_member_count, info = {};
   try {
     const r = await dc(env, `/guilds/${gid}?with_counts=true`);
-    if (r.ok) miembros = (await r.json()).approximate_member_count || miembros;
+    if (r.ok) { info = (await r.json()) || {}; miembros = info.approximate_member_count || miembros; }
   } catch (e) { /* sin el número, el DM sale igual */ }
+  const invUrl = await invitacionPara(env, gid, info);
   let meta = {};
   try { meta = JSON.parse((await env.KV.get('meta', { cacheTtl: 60 })) || '{}') || {}; } catch (e) { meta = {}; }
   const ok = await mandarDlx(env, dmLlego({ gid, nombre: g.name, icono: iconoDe(g), miembros,
-    por: d.user && d.user.id, estado: estadoLiga(gid, meta, (h && h.SERVIDORES) || []) }));
+    por: d.user && d.user.id, estado: estadoLiga(gid, meta, (h && h.SERVIDORES) || []),
+    dueno: info.owner_id, desc: info.description, invUrl }));
   if (!ok) await env.KV.delete(clave).catch(() => null);
   return ok;
 }

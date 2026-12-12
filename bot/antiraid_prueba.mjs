@@ -38,6 +38,8 @@ const echa = (n, quien, cada = 6e3, tipo = 20) => Array.from({ length: n }, (_, 
 ok(AR.riesgos(echa(5, '9'), U, PELIG, '1').map((r) => r.tipo + r.n).join() === 'masivo5', 'cinco expulsiones en medio minuto: en masa');
 ok(AR.riesgos(echa(5, '9', 60e3), U, PELIG, '1').length === 0, 'cinco en cinco minutos: no (la ventana es de 3)');
 ok(AR.riesgos(echa(5, '1'), U, PELIG, '1').length === 0, 'lo que hace el propio bot no cuenta');
+ok(AR.riesgos(echa(5, '1581368130352054345'), U, PELIG, '1').length === 0 && AR.IGNORAR.has('1581368130352054345'),
+  'lo que hace Lil Drako (`IGNORAR`) no cuenta, en ningún servidor');
 ok(AR.riesgos(echa(3, '8', 10e3, 12), U, PELIG, '1').map((r) => r.tipo).join() === 'borra', 'tres canales borrados seguidos: aviso');
 ok(AR.riesgos([{ id: sf(T), user_id: '8', action_type: 21, options: { members_removed: '40' } }], U, PELIG, '1')
   .map((r) => r.tipo + r.n).join() === 'masivo40', 'una purga de 40: en masa, en una sola entrada');

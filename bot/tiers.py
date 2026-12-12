@@ -1746,7 +1746,7 @@ def _self_check():
     viejos = [sv for sv in rnv if not de_setup(rsv.get(sv))]
     pend_g = {str(rsv[s].get('guild_id')) for s in pendientes_setup(rsv)}
     ok(viejos and all(con[sv] == antes[sv] for sv in viejos)
-       and guilds_sin('suma', rsv, rn) - pend_g == {str(rsv[s].get('guild_id')) for s in sb('suma', rn) if rsv.get(s, {}).get('guild_id')},
+       and guilds_sin('suma', rsv, rn) - pend_g == {str(rsv[s].get('guild_id')) for s in sb('suma', rn) if rsv.get(s, {}).get('guild_id') and s not in pendientes_setup(rsv)},
        'con los datos de verdad: los %d servidores de antes del /setup tienen los mismos beneficios y los mismos «no suman»' % len(viejos))
     hoy = dt.date(2026, 10, 18)
     tb = lambda *ns: [[n, 'x', 1] for n in ns]  # noqa: E731

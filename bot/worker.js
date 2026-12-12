@@ -286,6 +286,7 @@ export const SERVIDORES = [
   { sv: 'WOF', nombre: 'World Of Freestyle', guild: '1558593868587339868', invita: 'https://discord.gg/qV7MKZM6sQ', sigla: 'WOF', sinCarta: true },
   { sv: 'UFLUC', nombre: 'Under Freestyle Legion', guild: '1538596086644736041', invita: 'https://discord.gg/WXbMDp64u6', sigla: 'UFL', sinCarta: true },
   { sv: 'SGR', nombre: 'Salgado Records', guild: '1343820906358771798', invita: 'https://discord.gg/7ECfEuYumQ', sigla: 'SGR', sinCarta: true },
+  { sv: 'FMS', nombre: 'FMS Arena', guild: '1576312192322773173', invita: 'https://discord.gg/NQvAKUrPmU', sigla: 'FMS', sinCarta: true },
 ];
 
 const SV_DE = (sv) => SERVIDORES.find(s => s.sv === String(sv || '').toUpperCase());

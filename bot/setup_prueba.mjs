@@ -528,5 +528,18 @@ if (!DatabaseSync) {
   globalThis.fetch = f0;
 }
 
+// 🔎 lo que Dlx quiere saber de un servidor nuevo (12/12/2026): el dueño, desde cuándo existe y el botón para entrar
+{
+  const v = { gid: '1576312192322773173', nombre: 'FMS Arena', miembros: 430, por: '123456789012345678', dueno: '987654321098765432',
+    desc: 'Competencias **online** <@1>', invUrl: 'https://discord.gg/NQvAKUrPmU', estado: { es: 'nuevo' } };
+  const t = JSON.stringify(SU.dmLlego(v));
+  ok(t.includes('dueño <@987654321098765432>') && t.includes('creado el ') && t.includes('Entrar al servidor') && !t.includes('<@1>')
+    && SU.medir(SU.dmLlego(v)).cabe, 'el DM de «agregaron el bot»: el dueño, cuándo se creó, la descripción limpia y «Entrar al servidor»');
+  const d = JSON.stringify(SU.dmDlx(Object.assign({}, v, { invUrl: '', inv: { codigo: 'NQvAKUrPmU' }, pl: 'basico', sigla: 'FMS', perm: { admin: true, faltan: [] } })));
+  ok(d.includes('https://discord.gg/NQvAKUrPmU') && d.includes('dueño <@'), 'y el del /setup, con la invitación que creó el setup');
+  ok(SU.botonEntrar('https://evil.example/x') === null && !JSON.stringify(SU.dmLlego(Object.assign({}, v, { invUrl: '', dueno: '' }))).includes('Entrar al servidor'),
+    'sin invitación (o una que no es de Discord), sin botón; sin dueño, sin la línea');
+}
+
 console.log(`\n  🧭 /setup: ${bien} bien${mal ? ' · ' + mal + ' mal' : ''}\n`);
 process.exit(mal ? 1 : 0);
