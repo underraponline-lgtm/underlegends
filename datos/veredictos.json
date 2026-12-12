@@ -14212,6 +14212,17 @@
    "b": "MAKMA 🇻🇪",
    "ganador": "MAKMA 🇻🇪",
    "votos": "4–0"
+  },
+  "1581390682793447695": {
+   "id": "1581390682793447695",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1797103319596,
+   "a": "PARK JI SUNG+LAMBRO",
+   "b": "AKUS+PICHULA",
+   "ganador": "PARK JI SUNG+LAMBRO",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16805,8 +16816,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1797100869369,
-   "ed": 1797101493940,
-   "texto": "`[ OCTAVOS ]`\n⌞PARK JI SUNG⌝ 🆚 ⌞TOMY HILFIGHER⌝ 🆚 ⌞LAMBROGINI⌝\n⌞PARIA⌝ 🆚 ⌞CINEXFILO⌝ 🆚 ⌞SIX⌝ 🆚 ⌞AZZILMOYTA⌝",
+   "ed": 1797103341743,
+   "texto": "`[ OCTAVOS ]`\n⌞PARK JI SUNG⌝ 🆚 ⌞TOMY HILFIGHER⌝ 🆚 ⌞LAMBROGINI⌝\n⌞PARIA⌝ 🆚 ⌞CINEXFILO⌝ 🆚 ⌞SIX⌝ 🆚 ⌞AZZILMOYTA⌝\n⌞SMALLIZAL⌝ 🆚 ⌞AGUS⌝ 🆚 ⌞GUS⌝ 🆚 ⌞LZZ⌝\n⌞OKAM⌝ 🆚 ⌞MARCOS⌝ 🆚 ⌞MAJIZTRAL⌝\n`[ CUARTOS ]`\n⌞PARK JI SUNG+LAMBRO⌝ 🆚 ⌞AKUS+PICHULA⌝",
    "batallas": [
     [
      "OCTAVOS",
@@ -16828,6 +16839,39 @@
       "AZZILMOYTA"
      ],
      "SIX",
+     "veredicto",
+     []
+    ],
+    [
+     "OCTAVOS",
+     [
+      "SMALLIZAL",
+      "AGUS",
+      "GUS",
+      "LZZ"
+     ],
+     null,
+     "no aparece nadie después",
+     []
+    ],
+    [
+     "OCTAVOS",
+     [
+      "OKAM",
+      "MARCOS",
+      "MAJIZTRAL"
+     ],
+     "MARCOS",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "PARK JI SUNG+LAMBRO",
+      "AKUS+PICHULA"
+     ],
+     "PARK JI SUNG+LAMBRO",
      "veredicto",
      []
     ]

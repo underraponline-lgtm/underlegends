@@ -2,7 +2,6 @@
  "_leeme": "Las batallas en video de cada rapero, de los canales de YouTube de los socios (bot/videos.py). Dlx, 12/10/2026.",
  "cortos": [
   "10TMZh1WcLY",
-  "1lvqQYkvvL4",
   "2PJj4wKWl8k",
   "2RwUQzF1UbI",
   "3w7wcVL4Sd8",
@@ -13,6 +12,7 @@
   "Heye5aNmWo0",
   "JoGeHpRgdtk",
   "K5oDQFn31kg",
+  "Prmrtn9yxqg",
   "Ruay8MNgAV4",
   "UqX2nyPHAaw",
   "UrjWMleH6pA",
@@ -29,6 +29,7 @@
   "ocdW-Xpf7TM",
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
+  "1lvqQYkvvL4",
   "AbS-Wn_C5a8",
   "JbbpEy31UYY",
   "fUuxyOIHCsg",
@@ -2372,6 +2373,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "Prmrtn9yxqg",
+    "PichulaMc vs Kusoh · Semifinal · EL TORNEO DE CARLOS #batallasderap #freestyle"
+   ],
    [
     "3w7wcVL4Sd8",
     "Makmah vs Rodas · Cuartos #batallasderap #freestyle"
@@ -4829,6 +4834,10 @@
    "2025-11-30T04:01:41Z",
    84
   ],
+  "Prmrtn9yxqg": [
+   "2026-12-12T19:24:14Z",
+   0
+  ],
   "Pt82_4XWvaQ": [
    "2026-12-06T07:53:56Z",
    123
@@ -4879,7 +4888,7 @@
   ],
   "U6fX5Ml3kIc": [
    "2025-12-06T17:35:54Z",
-   31
+   30
   ],
   "UY_trT8ZZgo": [
    "2025-12-21T04:21:39Z",
@@ -4895,7 +4904,7 @@
   ],
   "UrjWMleH6pA": [
    "2026-12-09T01:54:18Z",
-   36
+   37
   ],
   "UzmUYfZGiDo": [
    "2026-11-29T09:00:35Z",
@@ -5027,7 +5036,7 @@
   ],
   "cmg3xBCxxCA": [
    "2025-12-08T16:57:46Z",
-   51
+   50
   ],
   "cqSkjzYlHHI": [
    "2026-12-06T08:23:51Z",
@@ -5039,7 +5048,7 @@
   ],
   "d-abhagTPg0": [
    "2026-12-11T23:23:37Z",
-   703
+   695
   ],
   "duiUJ6joXQ4": [
    "2025-06-30T17:53:49Z",
@@ -5845,6 +5854,9 @@
   ],
   "Phano": [
    "gSzF_8TVdzo"
+  ],
+  "PichulaMc": [
+   "Prmrtn9yxqg"
   ],
   "Pomberito": [
    "38suLG1mwHI",
@@ -7964,6 +7976,13 @@
    "FRZ",
    [
     "Mr.Kude"
+   ]
+  ],
+  "Prmrtn9yxqg": [
+   "PichulaMc vs Kusoh · Semifinal · EL TORNEO DE CARLOS #batallasderap #freestyle",
+   "DRA",
+   [
+    "PichulaMc"
    ]
   ],
   "Pwz0YWGpUO4": [
@@ -10754,5 +10773,5 @@
    ]
   ]
  },
- "visto": "2026-12-12T19:00:19+00:00"
+ "visto": "2026-12-12T19:32:50+00:00"
 }

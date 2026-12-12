@@ -2953,27 +2953,6 @@
      ]
     ],
     [
-     "Volk",
-     997,
-     4,
-     4,
-     2,
-     [
-      [
-       -18,
-       "Rodas"
-      ],
-      [
-       -17,
-       "Tenor"
-      ],
-      [
-       16,
-       "CJ"
-      ]
-     ]
-    ],
-    [
      "Leonart",
      996,
      20,
@@ -3568,19 +3547,6 @@
       [
        -18,
        "Gus"
-      ]
-     ]
-    ],
-    [
-     "PeneEscrotoPene",
-     982,
-     1,
-     4,
-     1,
-     [
-      [
-       -18,
-       "afinn"
       ]
      ]
     ],
@@ -6777,6 +6743,27 @@
      ]
     ],
     [
+     "Volk",
+     997,
+     4,
+     5,
+     2,
+     [
+      [
+       -18,
+       "Rodas"
+      ],
+      [
+       -17,
+       "Tenor"
+      ],
+      [
+       16,
+       "CJ"
+      ]
+     ]
+    ],
+    [
      "beneroo",
      997,
      3,
@@ -9666,6 +9653,19 @@
       [
        -18,
        "Makmah"
+      ]
+     ]
+    ],
+    [
+     "PeneEscrotoPene",
+     982,
+     1,
+     5,
+     2,
+     [
+      [
+       -18,
+       "afinn"
       ]
      ]
     ],
@@ -12616,7 +12616,7 @@
   "Paria": 5,
   "Partim": 0,
   "Pcyka": 4,
-  "PeneEscrotoPene": 3,
+  "PeneEscrotoPene": 0,
   "Perrin": 0,
   "Personality": 0,
   "PichulaMc": 13,
@@ -12759,7 +12759,7 @@
   "Verc": 10,
   "Vilca": 6,
   "Vlade": 0,
-  "Volk": 3,
+  "Volk": 0,
   "WALKER SANITY": 0,
   "WHITE": 0,
   "WILLY": 0,
@@ -13344,7 +13344,7 @@
   "Paria": 4,
   "Partim": 5,
   "Pcyka": 4,
-  "PeneEscrotoPene": 4,
+  "PeneEscrotoPene": 5,
   "Perrin": 5,
   "Personality": 5,
   "PichulaMc": 1,
@@ -13487,7 +13487,7 @@
   "Verc": 2,
   "Vilca": 5,
   "Vlade": 5,
-  "Volk": 4,
+  "Volk": 5,
   "WALKER SANITY": 5,
   "WHITE": 5,
   "WILLY": 5,
@@ -15578,12 +15578,12 @@
   ],
   [
    "2026-10-19",
-   "Neo",
+   "TøKīØ🦠🧠",
    4
   ],
   [
    "2026-10-19",
-   "Volk",
+   "Neo",
    4
   ],
   [
@@ -15608,7 +15608,7 @@
   ],
   [
    "2026-10-19",
-   "TøKīØ🦠🧠",
+   "Crk",
    4
   ],
   [
@@ -15884,11 +15884,6 @@
   [
    "2026-10-26",
    "ikonoxx",
-   4
-  ],
-  [
-   "2026-10-26",
-   "PeneEscrotoPene",
    4
   ],
   [

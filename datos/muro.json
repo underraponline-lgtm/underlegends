@@ -282,7 +282,7 @@
 ]
 },
 "criszj": {
-"rg": "B",
+"rg": "C",
 "c": []
 },
 "bloody": {
@@ -646,15 +646,6 @@
 "rg": "C",
 "c": []
 },
-"cinexfilo": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "player": {
 "rg": "D",
 "c": [
@@ -680,6 +671,14 @@
 "rg": "C",
 "c": []
 },
+"richard": {
+"rg": "D",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "assuan": {
 "rg": "C",
 "c": []
@@ -694,6 +693,15 @@
 ]
 },
 "sosaatr": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"cinexfilo": {
 "rg": "D",
 "c": [
 "competitivo",
@@ -720,14 +728,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"richard": {
-"rg": "D",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -855,6 +855,10 @@
 "temporada"
 ]
 },
+"emizor": {
+"rg": "D",
+"c": []
+},
 "crakero": {
 "rg": "E",
 "c": [
@@ -891,10 +895,6 @@
 },
 "badterne": {
 "rg": "",
-"c": []
-},
-"emizor": {
-"rg": "D",
 "c": []
 },
 "lucky": {
@@ -6569,15 +6569,6 @@
 "t": "2026-12-12T16:34:31Z",
 "sv": "FMS",
 "tier": 3
-},
-{
-"tipo": "rango",
-"t": "2026-12-12T19:06:25Z",
-"quien": [
-"CrisZJ"
-],
-"rg": "B",
-"primero": false
 }
 ],
 "noche_antes": {
