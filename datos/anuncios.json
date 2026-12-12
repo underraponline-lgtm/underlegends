@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-12T16:26:23+00:00",
+ "cuando": "2026-12-12T17:02:08+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4444,7 +4444,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "Drexx",
+   "autor": "Drexx LA DOBLE X",
    "staff_cuentas": {},
    "categoria_id": "1469944166137073857"
   },
@@ -4479,7 +4479,7 @@
     "host": [
      "Lizeninn 7 de oro",
      "Y",
-     "Drexx"
+     "Drexx LA DOBLE X"
     ],
     "dj": [
      "Lízeninn"
@@ -4488,7 +4488,7 @@
    "autor": "Lizeninn 7 de oro",
    "staff_cuentas": {
     "Lizeninn 7 de oro": "1493416945037611140",
-    "Drexx": "1150099153238630410",
+    "Drexx LA DOBLE X": "1150099153238630410",
     "Lízeninn": "1474585358292222015"
    },
    "categoria_id": "1469944166137073857"
@@ -9542,6 +9542,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "FFA",
+   "canal": "✦📢—anuncios",
+   "tit": "🍺🔥 HEINEKEN FREE | FECHA 3 🔥🍺",
+   "tx": "¡Finalizó la tercera jornada (Multiverse) y Park-Ji Sung se dispara en el liderato! 🏆 PODIO Y DESTACADOS DE LA FECHA 3 🥇 Campeón: Park-Ji Sung 🇰🇷 (+11 pts) 🥈 Subcampeón: agus 🇦🇷 (+8 pts) ⭐ MVP de la Fecha: Nemi 🇦🇷 (+1 pt",
+   "cuando": "2026-12-12T16:35:46",
+   "msg_id": "1581348852487815201",
+   "link": "https://discord.com/channels/1468472442925092958/1468478722884501709/1581348852487815201"
+  },
+  {
    "servidor": "LKR",
    "canal": "🐉ANUNCIOS",
    "tit": "GRUPO DE OG'S⭐",
@@ -9756,15 +9765,6 @@
    "cuando": "2026-12-05T05:09:09",
    "msg_id": "1578639344397451384",
    "link": "https://discord.com/channels/1074328197400887388/1081721420373041264/1578639344397451384"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦⚡—novedades",
-   "tit": "🔥👑 ¡FREESTYLE FOR ALL BUSCA NUEVOS ORGANIZADORES! 👑🔥",
-   "tx": "💜 ¿Te apasiona el freestyle? ¿Te gusta estar detrás de los grandes eventos y quieres formar parte del equipo que hace todo posible? ¡Esta es tu oportunidad! 🎤 Estamos buscando personas comprometidas, responsables y con g",
-   "cuando": "2026-12-04T18:14:21",
-   "msg_id": "1578474560284655646",
-   "link": "https://discord.com/channels/1468472442925092958/1575472914764140554/1578474560284655646"
   },
   {
    "servidor": "DRA",
