@@ -882,6 +882,7 @@
    "vencido": true
   },
   "Cesar": {
+   "avisado": "2026-12-12",
    "chat": "2026-12-12",
    "con": null,
    "cumplido": "",
@@ -1087,11 +1088,12 @@
    "vencido": true
   },
   "DIRE": {
+   "avisado": "2026-12-12",
    "chat": "2026-12-12",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-12T00:36:23+00:00",
-   "did": "",
+   "did": "899132563988307968",
    "evento": "CELEBRITY DEATH MATCH Vol. VII",
    "n": 784,
    "sv": "CH",
@@ -1201,6 +1203,7 @@
   },
   "Demon": {
    "avisado": "2026-12-06",
+   "avisado_cumplido": "2026-12-12",
    "chat": "2026-12-05",
    "con": 783,
    "cumplido": "2026-12-12T02:13:16+00:00",
@@ -1639,6 +1642,17 @@
    "n": 584,
    "sv": "DDS",
    "vence": "2026-11-08T23:44:14+00:00",
+   "vencido": true
+  },
+  "Feliposo": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-14T22:30:33+00:00",
+   "did": "",
+   "evento": "OLIMTRICA",
+   "n": 704,
+   "sv": "WOF",
+   "vence": "2026-11-21T22:30:33+00:00",
    "vencido": true
   },
   "Fix": {
@@ -2242,11 +2256,12 @@
    "vencido": true
   },
   "JORDYN": {
+   "avisado": "2026-12-12",
    "chat": "2026-12-12",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-12T00:36:23+00:00",
-   "did": "",
+   "did": "783665630855168012",
    "evento": "CELEBRITY DEATH MATCH Vol. VII",
    "n": 784,
    "sv": "CH",
@@ -2356,6 +2371,7 @@
    "vencido": false
   },
   "Jose": {
+   "avisado": "2026-12-12",
    "chat": "2026-12-12",
    "con": null,
    "cumplido": "",
@@ -2435,6 +2451,7 @@
    "vencido": false
   },
   "KAIZ 2": {
+   "avisado": "2026-12-12",
    "chat": "2026-12-12",
    "con": null,
    "cumplido": "",
@@ -2841,6 +2858,17 @@
    "vence": "2026-11-13T03:25:32+00:00",
    "vencido": true
   },
+  "LSD": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-14T22:30:33+00:00",
+   "did": "",
+   "evento": "OLIMTRICA",
+   "n": 704,
+   "sv": "WOF",
+   "vence": "2026-11-21T22:30:33+00:00",
+   "vencido": true
+  },
   "LSO": {
    "avisado": "2026-10-25",
    "avisado_cumplido": "2026-10-27",
@@ -3118,6 +3146,7 @@
    "vencido": true
   },
   "MANEL": {
+   "avisado": "2026-12-12",
    "chat": "2026-12-12",
    "con": null,
    "cumplido": "",
@@ -3130,6 +3159,7 @@
    "vencido": false
   },
   "MANEL 2": {
+   "avisado": "2026-12-12",
    "chat": "2026-12-12",
    "con": null,
    "cumplido": "",
@@ -3698,6 +3728,7 @@
    "vencido": true
   },
   "ORIGI": {
+   "avisado": "2026-12-12",
    "chat": "2026-12-12",
    "con": null,
    "cumplido": "",
@@ -4909,12 +4940,12 @@
    "avisado": "2026-11-22",
    "con": null,
    "cumplido": "",
-   "debut": "2026-11-22T00:47:24+00:00",
+   "debut": "2026-11-14T22:30:33+00:00",
    "did": "442904380056797195",
-   "evento": "CELEBRITY DEATH MATCH Vol. IV",
-   "n": 674,
-   "sv": "CH",
-   "vence": "2026-11-29T00:47:24+00:00",
+   "evento": "OLIMTRICA",
+   "n": 704,
+   "sv": "WOF",
+   "vence": "2026-11-21T22:30:33+00:00",
    "vencido": true
   },
   "XXX": {
@@ -4944,6 +4975,7 @@
    "vencido": true
   },
   "Y DREXX": {
+   "avisado": "2026-12-12",
    "chat": "2026-12-12",
    "con": null,
    "cumplido": "",

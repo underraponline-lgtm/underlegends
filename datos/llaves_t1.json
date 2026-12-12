@@ -67623,27 +67623,27 @@
      ],
      [
       [
-       "1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪",
-       "Xmile"
+       "1200",
+       "XMILE"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: 1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪; cobra: Xmile; nadie siguió: ✅ Decidir"
      ],
      [
       [
        "Akuseru",
-       "marto 🇦🇷"
+       "Marto AR"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Akuseru; cobra: Marto AR; nadie siguió: ✅ Decidir"
      ],
      [
       [
        "Feliposo",
-       "Ziarki"
+       "ZiarKI"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Feliposo; cobra: Ziarki; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -67676,11 +67676,11 @@
      ],
      [
       [
-       "Dyzz🇨🇱",
+       "Dyzz",
        "LSD"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Dyzz🇨🇱; cobra: LSD; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -67738,6 +67738,16 @@
     2625
    ],
    [
+    "Dyzz",
+    "Cuartos",
+    2500
+   ],
+   [
+    "LSD",
+    "Cuartos",
+    2500
+   ],
+   [
     "yinn",
     "Cuartos",
     2500
@@ -67746,6 +67756,21 @@
     "Jesus",
     "Subcampeón",
     1875
+   ],
+   [
+    "1200",
+    "Octavos",
+    1250
+   ],
+   [
+    "Akuseru",
+    "Octavos",
+    1250
+   ],
+   [
+    "Feliposo",
+    "Octavos",
+    1250
    ],
    [
     "Gustabine",
@@ -67763,6 +67788,11 @@
     1250
    ],
    [
+    "Marto AR",
+    "Octavos",
+    1250
+   ],
+   [
     "Sosa",
     "Cuartos",
     1250
@@ -67774,6 +67804,16 @@
    ],
    [
     "Verranca",
+    "Octavos",
+    1250
+   ],
+   [
+    "XMILE",
+    "Octavos",
+    1250
+   ],
+   [
+    "ZiarKI",
     "Octavos",
     1250
    ],
@@ -80956,7 +80996,7 @@
      [
       [
        "MANEL 2 🇪🇸",
-       "DIRE 🇨🇱",
+       "DIRE",
        "KAIZ 2 🇦🇷"
       ],
       "MANEL 2 🇪🇸",
@@ -80981,7 +81021,7 @@
      [
       [
        "Mito, JEIXDER, Y DREXX🇵🇪",
-       "DIRE 🇨🇱"
+       "DIRE"
       ],
       "Mito, JEIXDER, Y DREXX🇵🇪",
       ""
@@ -80989,7 +81029,7 @@
      [
       [
        "NC, Gocho, Kminant",
-       "JORDYN 🇪🇨"
+       "JORDYN"
       ],
       "NC, Gocho, Kminant",
       ""
@@ -81080,7 +81120,7 @@
        "Kaled, OG, Guess"
       ],
       "Makmah",
-      "ganador según #veredictos"
+      ""
      ]
     ],
     "r": "Final"
@@ -81124,7 +81164,7 @@
     2500
    ],
    [
-    "DIRE 🇨🇱",
+    "DIRE",
     "Octavos",
     1875
    ],
@@ -81169,7 +81209,7 @@
     1250
    ],
    [
-    "JORDYN 🇪🇨",
+    "JORDYN",
     "Octavos",
     1250
    ],
@@ -81230,7 +81270,107 @@
    ]
   ],
   "ver": {
-   "min": 255,
+   "min": 275,
+   "v": 1
+  }
+ },
+ "785": {
+  "dia": "2026-11-14",
+  "escala": "8-15",
+  "fecha": "14/11",
+  "links": [
+   "https://discord.com/channels/1538596086644736041/1540440885471477832/1571237118607368334"
+  ],
+  "n": 785,
+  "nombre": "HOOD BATTELS",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "MaYeuTyK",
+       "Leyenda"
+      ],
+      "MaYeuTyK",
+      ""
+     ],
+     [
+      [
+       "MAT MC",
+       "Liam"
+      ],
+      "MAT MC",
+      ""
+     ],
+     [
+      [
+       "Geronimo 🇻🇪",
+       "Evangeline 🇧🇴"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "MaYeuTyK",
+       "MAT MC"
+      ],
+      "",
+      "cobra: Martinez 🇺🇾; cobra: Matito 🇧🇴; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+     ],
+     [
+      [
+       "Calíz",
+       "Miniboy"
+      ],
+      "",
+      "cobra: Caliz 🇲🇽; cobra: Miniboy🇨🇱; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+     ]
+    ],
+    "r": "Semifinales"
+   }
+  ],
+  "sv": "UFLUC",
+  "tabla": [
+   [
+    "Calíz",
+    "Semifinal",
+    3500
+   ],
+   [
+    "MAT MC",
+    "Semifinal",
+    3500
+   ],
+   [
+    "MaYeuTyK",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Miniboy",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Liam",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 49,
    "v": 1
   }
  }

@@ -2128,7 +2128,9 @@
    },
    "dorado": {
     "sv": "CH",
-    "desde": "2026-12-09T05:00:00Z"
+    "desde": "2026-12-09T05:00:00Z",
+    "n": 784,
+    "nombre": "CELEBRITY DEATH MATCH Vol. VII"
    },
    "guerra": {
     "pares": [
@@ -2241,7 +2243,8 @@
      "FVS": 3,
      "FFA": 3,
      "SGR": 1,
-     "UFLUC": 1
+     "UFLUC": 1,
+     "CH": 7
     },
     "gente": {
      "FDS": 13,
@@ -2250,14 +2253,15 @@
      "SR": 4,
      "FFA": 21,
      "UFLUC": 15,
-     "FRZ": 15
+     "FRZ": 15,
+     "CH": 28
     },
     "gana": "FRZ"
    },
    "meta_va": {
     "ACAD": 0,
     "CEU": 0,
-    "CH": 0,
+    "CH": 28,
     "DDF": 0,
     "DDS": 0,
     "DRA": 0,

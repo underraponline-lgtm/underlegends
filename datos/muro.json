@@ -312,19 +312,19 @@
 "temporada"
 ]
 },
+"tøkiø": {
+"rg": "B",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "lrs": {
 "rg": "D",
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"tøkiø": {
-"rg": "B",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -496,6 +496,15 @@
 "temporada"
 ]
 },
+"dyzz": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "dynoco": {
 "rg": "B",
 "c": [
@@ -535,15 +544,6 @@
 ]
 },
 "lordviruzz": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"dyzz": {
 "rg": "D",
 "c": [
 "competitivo",
@@ -1345,6 +1345,14 @@
 "rg": "",
 "c": []
 },
+"liam": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "mark98": {
 "rg": "",
 "c": []
@@ -1354,13 +1362,6 @@
 "c": []
 },
 "leiter": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
-"liam": {
 "rg": "",
 "c": [
 "servidor",
@@ -1416,6 +1417,10 @@
 "temporada"
 ]
 },
+"matmc": {
+"rg": "",
+"c": []
+},
 "mcglock": {
 "rg": "",
 "c": []
@@ -1469,10 +1474,6 @@
 "c": []
 },
 "keozz": {
-"rg": "",
-"c": []
-},
-"matmc": {
 "rg": "",
 "c": []
 },
@@ -3021,14 +3022,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-25T16:21:51Z",
-"quien": [
-"BastyRetro"
-],
-"carta": "temporada"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-25T21:40:59Z",
@@ -6579,6 +6572,14 @@
 "Cinexfilo"
 ],
 "carta": "pais"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-12T05:23:38Z",
+"quien": [
+"Liam"
+],
+"carta": "competitivo"
 }
 ],
 "noche_antes": {
@@ -8790,9 +8791,9 @@
 },
 {
 "n": "Mc Glock",
-"k": "mcglock",
+"k": "",
 "de": 399,
-"a": 343
+"a": 344
 }
 ],
 "sorpresas": [

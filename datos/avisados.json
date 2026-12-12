@@ -6508,7 +6508,7 @@
    "Trot": 13
   },
   "fecha": "11/10",
-  "firma": "2e264fb4a966442d",
+  "firma": "7f4442ed0b826542",
   "msg": "1558907910707224587",
   "nombre": "RED BULL NACIONAL ESPAÑA T.5",
   "num": 448,
@@ -31569,7 +31569,7 @@
    "Velatz": 41
   },
   "fecha": "31/10",
-  "firma": "c563ceb5c3d80ca1",
+  "firma": "2e4dc1a489f89fee",
   "msg": "1566227272355020941",
   "nombre": "SNAKE INSIGNIA 7 8",
   "num": 553,
@@ -39964,7 +39964,7 @@
    "Vilca": 15
   },
   "fecha": "08/11",
-  "firma": "04faed37f6866aed",
+  "firma": "0acebe516702eb31",
   "msg": "1569508065508593856",
   "nombre": "RAP SIN GROSERIAS 4",
   "num": 591,
@@ -42234,7 +42234,7 @@
    "Vilca": 16
   },
   "fecha": "10/11",
-  "firma": "fc2d72281ea9e53f",
+  "firma": "19704e45bd05f633",
   "msg": "1569848635271680124",
   "nombre": "MF DOOM Y MADLIB EDICION 1",
   "num": 604,
@@ -45947,7 +45947,7 @@
    "crakero": 8
   },
   "fecha": "12/11",
-  "firma": "dff8a56367204729",
+  "firma": "ae9ca5a735fef3b3",
   "msg": "1570581400896278600",
   "nombre": "- LIGA INMORTAL -",
   "num": 625,
@@ -46087,7 +46087,7 @@
    "TøKīØ🦠🧠": 13
   },
   "fecha": "12/11",
-  "firma": "fcaee8d64c52900d",
+  "firma": "a594d15f0858d63d",
   "msg": "1570602754639007937",
   "nombre": "RAP SIN GROSERIAS 5",
   "num": 626,
@@ -46321,7 +46321,7 @@
    "Vilca": 22
   },
   "fecha": "12/11",
-  "firma": "5b9bc3a22f84d1b2",
+  "firma": "4d32d3f7cc6dc140",
   "msg": "1570602758506151978",
   "nombre": "RANKED 1",
   "num": 627,
@@ -75693,6 +75693,111 @@
     "Dios",
     "Octavos",
     416
+   ]
+  ],
+  "v": 2
+ },
+ "785": {
+  "antes": {
+   "Calíz": [
+    37,
+    41,
+    false
+   ],
+   "Leyenda": [
+    310,
+    122,
+    true
+   ],
+   "Liam": [
+    136,
+    190,
+    false
+   ],
+   "MAT MC": [
+    361,
+    231,
+    true
+   ],
+   "MaYeuTyK": [
+    29,
+    31,
+    false
+   ],
+   "Miniboy": [
+    19,
+    19,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "MaYeuTyK",
+    "Leyenda",
+    "MaYeuTyK"
+   ],
+   [
+    "MAT MC",
+    "Liam",
+    "MAT MC"
+   ],
+   [
+    "MaYeuTyK",
+    "MAT MC",
+    ""
+   ],
+   [
+    "Calíz",
+    "Miniboy",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "Calíz": 48,
+   "Leyenda": 25,
+   "Liam": 9,
+   "MAT MC": 6,
+   "MaYeuTyK": 44,
+   "Miniboy": 83
+  },
+  "fecha": "14/11",
+  "nombre": "HOOD BATTELS",
+  "num": 785,
+  "participantes": 8,
+  "sello": {},
+  "sv": "UFLUC",
+  "t": "2026-12-12T05:15:23Z",
+  "tabla": [
+   [
+    "MaYeuTyK",
+    "Semifinal",
+    3500
+   ],
+   [
+    "MAT MC",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Calíz",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Miniboy",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Liam",
+    "Cuartos",
+    2000
    ]
   ],
   "v": 2
