@@ -2,13 +2,13 @@
  "_leeme": "Las publicaciones del bot en los foros de DRA (servidores-rap, crews y ligas): de cada una, su hilo, su mensaje, su firma y su imagen en R2. Las escribe bot/foros_dra.py --aplicar (paso 2c2f del ciclo) y con esto EDITA en vez de publicar otra. `info_h`: la huella de paneles/foros/info.json (lo que leen los botones). Vacío hasta que Dlx apruebe la vista previa.",
  "crews": {
   "Desierto de Atacama": {
-   "firma": "d130148421f62bc8",
+   "firma": "57a027b03dd05512",
    "hilo": "1576364869786279948",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/desiertodeatacama-c4f03b4cf2.png",
    "img_h": "c4f03b4cf2",
    "mas": [],
    "msg": "1576364869786279948",
-   "t": "2026-12-09T21:07:30Z",
+   "t": "2026-12-12T22:38:36Z",
    "tags": [
     "1576364129806192690"
    ],
@@ -67,26 +67,26 @@
    "titulo": "[LN] Los norteños"
   },
   "METRICOS": {
-   "firma": "e60710b371d1a46e",
+   "firma": "90e4a58448088420",
    "hilo": "1576364907388211304",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-bda603b308.png",
    "img_h": "bda603b308",
    "mas": [],
    "msg": "1576364907388211304",
-   "t": "2026-12-12T04:04:44Z",
+   "t": "2026-12-12T22:38:43Z",
    "tags": [
     "1576364129797546091"
    ],
    "titulo": "[MTR] METRICOS"
   },
   "Rap tico": {
-   "firma": "13d776d18f0ae7fd",
+   "firma": "d4367254141ac3b5",
    "hilo": "1576364950174044361",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/raptico-3ab4ca0bc2.png",
    "img_h": "3ab4ca0bc2",
    "mas": [],
    "msg": "1576364950174044361",
-   "t": "2026-12-09T21:07:34Z",
+   "t": "2026-12-12T22:38:40Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -119,13 +119,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "f4bda7b1ff75fe93",
+   "firma": "b8187e6a4ab0b63e",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-6f0559a486.png",
    "img_h": "6f0559a486",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-12T05:10:24Z",
+   "t": "2026-12-12T22:38:38Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -143,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "e59691aa42ab4cc6",
+ "info_h": "a2068f91ba9eae8b",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "834f14773054c155",
@@ -531,13 +531,13 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "12393abc2a799303",
+   "firma": "6dbb19397cec53eb",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-3a17d9ac93.png",
    "img_h": "3a17d9ac93",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-12-12T19:38:39Z",
+   "t": "2026-12-12T22:38:46Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -692,5 +692,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-12T21:36:26Z"
+ "t": "2026-12-12T22:38:47Z"
 }
