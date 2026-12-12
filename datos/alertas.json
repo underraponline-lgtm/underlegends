@@ -11,6 +11,7 @@
   "FDS",
   "FFA",
   "FFS",
+  "FMS",
   "FRZ",
   "FVS",
   "LKR",
@@ -69,10 +70,6 @@
  "ciclo:cola": {
   "t": "2026-12-12T08:26:29.209061+00:00",
   "texto": "3 corridas del ciclo se cancelaron esperando su turno de dibujar (12/12 3:26 AM ET): la anterior tardó de más. Lo que no dibujaron lo dibuja la próxima.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/48938533384"
- },
- "ciclo:escuchar": {
-  "t": "2026-12-12T16:20:53.429968+00:00",
-  "texto": "El ciclo, en «escuchar», se cortó antes de terminar (12/12 11:20 AM ET): llegó a su tiempo máximo o alguien la canceló. Lo que alcanzó a sellar queda; el resto sigue en la próxima corrida.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/48994834166"
  },
  "grabaciones:FRZ": {
   "t": "2026-11-26T17:28:05.519425+00:00",

@@ -143,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "adeb4b4ca39bed10",
+ "info_h": "0c3e5e6e1f626bc8",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "834f14773054c155",
@@ -270,6 +270,49 @@
     "1576364134868721733"
    ],
    "titulo": "[URB] FMH Tricolor"
+  },
+  "fms-fms-arg": {
+   "firma": "f239f68d0120a5a6",
+   "hilo": "1581348838973644981",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmsfmsarg-ed464955f7.png",
+   "img_h": "ed464955f7",
+   "mas": [],
+   "msg": "1581348838973644981",
+   "t": "2026-12-12T16:35:44Z",
+   "tags": [
+    "1576364134860193827",
+    "1576364134868721729"
+   ],
+   "titulo": "[FMS] FMS ARG"
+  },
+  "fms-fms-chile": {
+   "firma": "3870ad01770989c5",
+   "hilo": "1581348855230763111",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmsfmschile-8cde22ccdf.png",
+   "img_h": "8cde22ccdf",
+   "mas": [],
+   "msg": "1581348855230763111",
+   "t": "2026-12-12T16:35:47Z",
+   "tags": [
+    "1576364134860193827",
+    "1576364134868721729",
+    "1576364134868721734"
+   ],
+   "titulo": "[FMS] FMS Chile"
+  },
+  "fms-fms-espana": {
+   "firma": "6877fe3965c7fa96",
+   "hilo": "1581348871144218685",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmsfmsespana-f78d7d692d.png",
+   "img_h": "f78d7d692d",
+   "mas": [],
+   "msg": "1581348871144218685",
+   "t": "2026-12-12T16:35:51Z",
+   "tags": [
+    "1576364134860193827",
+    "1576364134868721729"
+   ],
+   "titulo": "[FMS] FMS España"
   },
   "lkr-champions-league": {
    "firma": "874ade184e8ac840",
@@ -513,6 +556,20 @@
    ],
    "titulo": "[FFS] FFS League"
   },
+  "FMS": {
+   "firma": "48b47d458db9d5f8",
+   "hilo": "1581348896603513052",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fms-8e89da2c05.png",
+   "img_h": "8e89da2c05",
+   "mas": [],
+   "msg": "1581348896603513052",
+   "t": "2026-12-12T16:35:57Z",
+   "tags": [
+    "1501024646202523679",
+    "1576364121161732117"
+   ],
+   "titulo": "[FMS] FMS Arena"
+  },
   "FRZ": {
    "firma": "2a7b4ed4975d1121",
    "hilo": "1576365430279503936",
@@ -622,18 +679,18 @@
    "titulo": "[WOF] World Of Freestyle"
   },
   "_fijo": {
-   "firma": "5c92da99a3996edd",
+   "firma": "85c64cbe9d2ecd4b",
    "hilo": "1576365050703118548",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fijo-10672a8aa2.png",
    "img_h": "10672a8aa2",
    "mas": [],
    "msg": "1576365050703118548",
-   "t": "2026-12-12T04:04:48Z",
+   "t": "2026-12-12T16:35:54Z",
    "tags": [
     "1501625168030863500"
    ],
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-12T07:32:59Z"
+ "t": "2026-12-12T16:35:58Z"
 }
