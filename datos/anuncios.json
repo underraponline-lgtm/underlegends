@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-12T19:26:34+00:00",
+ "cuando": "2026-12-12T19:56:07+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9598,6 +9598,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "SGR",
+   "canal": "【📌】Anuncios",
+   "tit": "_🇲🇽 𝐄𝐋𝐈𝐎𝐓 𝐒𝐀𝐍𝐈𝐓𝐘 𝐯𝐬 🇪🇸 𝐉𝐎𝐒𝐄𝐋𝐈𝐘𝐎 — 𝐂𝐎-𝐄𝐒𝐓𝐄𝐋𝐀𝐑_",
+   "tx": "_La primera batalla Co-Estelar de la FASE II es fácilmente una final anticipada. 😤 Una batalla soñada por muchos, y nuestra liga lo hace posible. 🤩 Eliot & Joseliyo vienen con hambre de victoria, y sobretodo, con ganas d",
+   "cuando": "2026-12-12T19:48:03",
+   "msg_id": "1581397241803964578",
+   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1581397241803964578"
+  },
+  {
    "servidor": "FFA",
    "canal": "✦📢—anuncios",
    "tit": "🍺🔥 HEINEKEN FREE | FECHA 3 🔥🍺",
@@ -9668,15 +9677,6 @@
    "cuando": "2026-12-11T19:00:24",
    "msg_id": "1581022861512937494",
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1581022861512937494"
-  },
-  {
-   "servidor": "SGR",
-   "canal": "【📌】Anuncios",
-   "tit": "_🇦🇷 𝐌𝐂𝐎 & 🇦🇷 𝐋𝐎𝐆𝐀𝐍 𝐯𝐬 🇵🇷 𝐉𝐄𝐑𝐄 & 🇵🇷 𝐒𝐎𝐌𝐁𝐑𝐀 — 𝐄𝐗𝐇𝐈𝐁𝐈𝐂𝐈𝐎́𝐍_",
-   "tx": "_La primera batalla de duplas de la Temporada III llega en la Fase II. 👥 Cuatro freestylers, dos banderas, y un enfrentamiento lleno de Rap y agresividad. 🇦🇷⚡️🇵🇷_ _MCO & LOGAN vs JERE & SOMBRA es la quinta batalla confir",
-   "cuando": "2026-12-10T19:00:41",
-   "msg_id": "1580660546049417336",
-   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1580660546049417336"
   },
   {
    "servidor": "FRZ",
@@ -9869,6 +9869,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Adriagner🇳🇮",
+   "quien": "adriagner",
+   "discord_id": "1316490165836972104",
+   "msg_id": "1581393544629719102",
+   "cuando": "2026-12-12T19:33:21"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "KEIDER🇧🇷",
+   "quien": "mc.luisito",
+   "discord_id": "1437913232407920770",
+   "msg_id": "1581393452468535367",
+   "cuando": "2026-12-12T19:32:59"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Carlos🇪🇨",
+   "quien": "carlosss.mc23",
+   "discord_id": "958103803616444528",
+   "msg_id": "1581393379873529959",
+   "cuando": "2026-12-12T19:32:42"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45841,33 +45868,6 @@
    "discord_id": "989640104765177956",
    "msg_id": "1568087870042800179",
    "cuando": "2026-11-06T02:21:21"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Alek🇪🇸",
-   "quien": "adriagner",
-   "discord_id": "1316490165836972104",
-   "msg_id": "1568082503334494272",
-   "cuando": "2026-11-06T02:00:02"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Trueno🇦🇷",
-   "quien": "btrece_",
-   "discord_id": "1490902626970239088",
-   "msg_id": "1568079763770450064",
-   "cuando": "2026-11-06T01:49:09"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "MATHIAS",
-   "quien": "elthiasmathias",
-   "discord_id": "1177916322122833933",
-   "msg_id": "1568079212160618610",
-   "cuando": "2026-11-06T01:46:57"
   }
  ]
 }

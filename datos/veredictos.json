@@ -14223,6 +14223,28 @@
    "b": "AKUS+PICHULA",
    "ganador": "PARK JI SUNG+LAMBRO",
    "votos": "1–0"
+  },
+  "1581393425050108025": {
+   "id": "1581393425050108025",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1797103973401,
+   "a": "LZZ+AGUS",
+   "b": "SIX+PARIA",
+   "ganador": "LZZ+AGUS",
+   "votos": "1–0"
+  },
+  "1581396771203190784": {
+   "id": "1581396771203190784",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1797104771186,
+   "a": "KEIDER+HANZO",
+   "b": "JULDA+GUS",
+   "ganador": "KEIDER+HANZO",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16816,8 +16838,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1797100869369,
-   "ed": 1797103341743,
-   "texto": "`[ OCTAVOS ]`\n⌞PARK JI SUNG⌝ 🆚 ⌞TOMY HILFIGHER⌝ 🆚 ⌞LAMBROGINI⌝\n⌞PARIA⌝ 🆚 ⌞CINEXFILO⌝ 🆚 ⌞SIX⌝ 🆚 ⌞AZZILMOYTA⌝\n⌞SMALLIZAL⌝ 🆚 ⌞AGUS⌝ 🆚 ⌞GUS⌝ 🆚 ⌞LZZ⌝\n⌞OKAM⌝ 🆚 ⌞MARCOS⌝ 🆚 ⌞MAJIZTRAL⌝\n`[ CUARTOS ]`\n⌞PARK JI SUNG+LAMBRO⌝ 🆚 ⌞AKUS+PICHULA⌝",
+   "ed": 1797104808227,
+   "texto": "`[ OCTAVOS ]`\n⌞PARK JI SUNG⌝ 🆚 ⌞TOMY HILFIGHER⌝ 🆚 ⌞LAMBROGINI⌝\n⌞PARIA⌝ 🆚 ⌞CINEXFILO⌝ 🆚 ⌞SIX⌝ 🆚 ⌞AZZILMOYTA⌝\n⌞SMALLIZAL⌝ 🆚 ⌞AGUS⌝ 🆚 ⌞GUS⌝ 🆚 ⌞LZZ⌝\n⌞OKAM⌝ 🆚 ⌞MARCOS⌝ 🆚 ⌞MAJIZTRAL⌝\n`[ CUARTOS ]`\n⌞PARK JI SUNG+LAMBRO⌝ 🆚 ⌞AKUS+PICHULA⌝\n⌞LZZ+AGUS⌝ 🆚 ⌞SIX+PARIA⌝\n⌞KEIDER+HANZO⌝ 🆚 ⌞JULDA+GUS⌝\n`[ SEMIFINALES ]`",
    "batallas": [
     [
      "OCTAVOS",
@@ -16872,6 +16894,26 @@
       "AKUS+PICHULA"
      ],
      "PARK JI SUNG+LAMBRO",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "LZZ+AGUS",
+      "SIX+PARIA"
+     ],
+     "LZZ+AGUS",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "KEIDER+HANZO",
+      "JULDA+GUS"
+     ],
+     "KEIDER+HANZO",
      "veredicto",
      []
     ]

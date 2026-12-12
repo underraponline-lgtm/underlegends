@@ -15,10 +15,10 @@
   "Prmrtn9yxqg",
   "Ruay8MNgAV4",
   "UqX2nyPHAaw",
-  "UrjWMleH6pA",
   "YCGpNpr7yX8",
   "ZSubpERXNgw",
   "a-Va_BBxx_M",
+  "a8C2t7gZK_k",
   "ctHCAT3rYcg",
   "d-abhagTPg0",
   "dzFM6J5I1Vo",
@@ -29,6 +29,7 @@
   "ocdW-Xpf7TM",
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
+  "UrjWMleH6pA",
   "1lvqQYkvvL4",
   "AbS-Wn_C5a8",
   "JbbpEy31UYY",
@@ -2373,6 +2374,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "a8C2t7gZK_k",
+    "Campoy vs Dios vs ASSUSAN · Cuartos · EL TORNEO DE CARLOS #batallasderap #freestyle"
+   ],
    [
     "Prmrtn9yxqg",
     "PichulaMc vs Kusoh · Semifinal · EL TORNEO DE CARLOS #batallasderap #freestyle"
@@ -4800,7 +4805,7 @@
   ],
   "K5oDQFn31kg": [
    "2026-12-12T03:54:21Z",
-   207
+   212
   ],
   "LZntrBdOs1U": [
    "2026-11-27T11:47:34Z",
@@ -4888,7 +4893,7 @@
   ],
   "U6fX5Ml3kIc": [
    "2025-12-06T17:35:54Z",
-   30
+   31
   ],
   "UY_trT8ZZgo": [
    "2025-12-21T04:21:39Z",
@@ -4988,7 +4993,7 @@
   ],
   "_VonEwGWJ48": [
    "2025-11-23T04:01:01Z",
-   94
+   95
   ],
   "_aZh5csRGqM": [
    "2026-12-07T07:53:34Z",
@@ -4997,6 +5002,10 @@
   "a-Va_BBxx_M": [
    "2026-11-27T13:37:47Z",
    36
+  ],
+  "a8C2t7gZK_k": [
+   "2026-12-12T19:53:46Z",
+   0
   ],
   "aJg8zbpgHxc": [
    "2026-11-16T08:38:03Z",
@@ -5036,7 +5045,7 @@
   ],
   "cmg3xBCxxCA": [
    "2025-12-08T16:57:46Z",
-   50
+   51
   ],
   "cqSkjzYlHHI": [
    "2026-12-06T08:23:51Z",
@@ -5523,6 +5532,9 @@
   ],
   "Dev": [
    "ijDq37s-TmM"
+  ],
+  "Dios": [
+   "a8C2t7gZK_k"
   ],
   "Drexx": [
    "RR40sCEWDWU",
@@ -8847,6 +8859,13 @@
     "BM"
    ]
   ],
+  "a8C2t7gZK_k": [
+   "Campoy vs Dios vs ASSUSAN · Cuartos · EL TORNEO DE CARLOS #batallasderap #freestyle",
+   "DRA",
+   [
+    "Dios"
+   ]
+  ],
   "aAPgAlRteE8": [
    "ONEK EA Vs CHARRO │Octavos│La Copa Underap T1J5",
    "DRA",
@@ -10773,5 +10792,5 @@
    ]
   ]
  },
- "visto": "2026-12-12T19:32:50+00:00"
+ "visto": "2026-12-12T19:59:34+00:00"
 }
