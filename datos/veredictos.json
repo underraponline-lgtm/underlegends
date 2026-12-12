@@ -16798,6 +16798,40 @@
      []
     ]
    ]
+  },
+  "1581380405796540547": {
+   "id": "1581380405796540547",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1797100869369,
+   "ed": 1797101493940,
+   "texto": "`[ OCTAVOS ]`\n⌞PARK JI SUNG⌝ 🆚 ⌞TOMY HILFIGHER⌝ 🆚 ⌞LAMBROGINI⌝\n⌞PARIA⌝ 🆚 ⌞CINEXFILO⌝ 🆚 ⌞SIX⌝ 🆚 ⌞AZZILMOYTA⌝",
+   "batallas": [
+    [
+     "OCTAVOS",
+     [
+      "PARK JI SUNG",
+      "TOMY HILFIGHER",
+      "LAMBROGINI"
+     ],
+     "LAMBROGINI",
+     "veredicto",
+     []
+    ],
+    [
+     "OCTAVOS",
+     [
+      "PARIA",
+      "CINEXFILO",
+      "SIX",
+      "AZZILMOYTA"
+     ],
+     "SIX",
+     "veredicto",
+     []
+    ]
+   ]
   }
  }
 }
