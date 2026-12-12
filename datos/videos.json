@@ -1,34 +1,35 @@
 {
  "_leeme": "Las batallas en video de cada rapero, de los canales de YouTube de los socios (bot/videos.py). Dlx, 12/10/2026.",
  "cortos": [
-  "JoGeHpRgdtk",
   "10TMZh1WcLY",
-  "7UfimtGYHZc",
-  "ZSubpERXNgw",
-  "a-Va_BBxx_M",
-  "dzFM6J5I1Vo",
-  "fmZaylJK29U",
-  "x5h7UMW5fL4",
   "1lvqQYkvvL4",
   "2PJj4wKWl8k",
   "2RwUQzF1UbI",
   "4RRMQHjkJpU",
   "6y1UlcVZY-g",
+  "7UfimtGYHZc",
   "AbS-Wn_C5a8",
   "GXymA9Pj25A",
   "Heye5aNmWo0",
   "JbbpEy31UYY",
+  "JoGeHpRgdtk",
   "K5oDQFn31kg",
   "Ruay8MNgAV4",
   "UqX2nyPHAaw",
   "UrjWMleH6pA",
   "YCGpNpr7yX8",
+  "ZSubpERXNgw",
+  "a-Va_BBxx_M",
   "ctHCAT3rYcg",
   "d-abhagTPg0",
-  "fUuxyOIHCsg",
+  "dzFM6J5I1Vo",
+  "fmZaylJK29U",
   "iBROqAL8_oo",
+  "jlrB11-Fi4c",
   "lxC_AjDVBR4",
   "w4RqP96Z6hg",
+  "x5h7UMW5fL4",
+  "fUuxyOIHCsg",
   "SphFIq_8hXE",
   "7jouaVJm7DY",
   "1uzIgdRc0pQ",
@@ -2370,6 +2371,10 @@
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
    [
+    "jlrB11-Fi4c",
+    "Vince vs Makmah · Semifinal · HIPNOSIS BATTELS #batallasderap #freestyle"
+   ],
+   [
     "4RRMQHjkJpU",
     "Mc Glock vs Rbk · Cuartos · HIPNOSIS BATTELS #batallasderap #freestyle"
    ],
@@ -4544,7 +4549,7 @@
   ],
   "2RwUQzF1UbI": [
    "2026-12-09T02:23:42Z",
-   63
+   64
   ],
   "2tikCWRT8Nk": [
    "2026-07-19T07:43:44Z",
@@ -4580,7 +4585,7 @@
   ],
   "4RRMQHjkJpU": [
    "2026-12-12T04:53:26Z",
-   3
+   108
   ],
   "4W2GI4L5PvM": [
    "2026-12-02T17:58:47Z",
@@ -4608,7 +4613,7 @@
   ],
   "6y1UlcVZY-g": [
    "2026-12-09T08:23:37Z",
-   9
+   11
   ],
   "6ziJAA3Jp1k": [
    "2026-11-26T07:09:00Z",
@@ -4760,7 +4765,7 @@
   ],
   "JbbpEy31UYY": [
    "2026-12-09T00:24:31Z",
-   31
+   33
   ],
   "JoGeHpRgdtk": [
    "2026-07-27T00:12:18Z",
@@ -4776,7 +4781,7 @@
   ],
   "K5oDQFn31kg": [
    "2026-12-12T03:54:21Z",
-   192
+   13
   ],
   "LZntrBdOs1U": [
    "2026-11-27T11:47:34Z",
@@ -4872,11 +4877,11 @@
   ],
   "UqX2nyPHAaw": [
    "2026-12-11T23:53:51Z",
-   690
+   696
   ],
   "UrjWMleH6pA": [
    "2026-12-09T01:54:18Z",
-   35
+   36
   ],
   "UzmUYfZGiDo": [
    "2026-11-29T09:00:35Z",
@@ -5016,11 +5021,11 @@
   ],
   "ctHCAT3rYcg": [
    "2026-12-10T00:53:34Z",
-   62
+   63
   ],
   "d-abhagTPg0": [
    "2026-12-11T23:23:37Z",
-   674
+   699
   ],
   "duiUJ6joXQ4": [
    "2025-06-30T17:53:49Z",
@@ -5092,7 +5097,7 @@
   ],
   "iBROqAL8_oo": [
    "2026-12-10T01:23:37Z",
-   224
+   229
   ],
   "iuAwCwT3XPM": [
    "2026-12-07T02:54:37Z",
@@ -5113,6 +5118,10 @@
   "jUr6wYE_Amw": [
    "2025-11-21T21:23:46Z",
    716
+  ],
+  "jlrB11-Fi4c": [
+   "2026-12-12T05:23:54Z",
+   149
   ],
   "jlselD6ExZY": [
    "2025-10-27T23:37:46Z",
@@ -5136,7 +5145,7 @@
   ],
   "lxC_AjDVBR4": [
    "2026-12-12T04:23:36Z",
-   31
+   317
   ],
   "mPtQPCJle1M": [
    "2026-12-06T05:24:01Z",
@@ -10709,5 +10718,5 @@
    ]
   ]
  },
- "visto": "2026-12-12T07:28:52+00:00"
+ "visto": "2026-12-12T08:01:08+00:00"
 }
