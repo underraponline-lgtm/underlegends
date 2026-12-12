@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-12T20:30:56+00:00",
+ "cuando": "2026-12-12T20:56:56+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9869,6 +9869,42 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "G meiker 🇨🇱",
+   "quien": "gmeiker",
+   "discord_id": "333716770210840586",
+   "msg_id": "1581414235387338805",
+   "cuando": "2026-12-12T20:55:34"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Dios 🇲🇽",
+   "quien": "dan666._",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1581413156146909306",
+   "cuando": "2026-12-12T20:51:17"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "DarnBless 🇨🇴",
+   "quien": "juanclaudio0959",
+   "discord_id": "1508771760709963930",
+   "msg_id": "1581411576400060567",
+   "cuando": "2026-12-12T20:45:01"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "DarnBless 🇨🇴",
+   "quien": "juanclaudio0959",
+   "discord_id": "1508771760709963930",
+   "msg_id": "1581408735065280677",
+   "cuando": "2026-12-12T20:33:43"
+  },
   {
    "servidor": "LKR",
    "canal": "⟡・INSCRIPCIONES",
@@ -45832,42 +45868,6 @@
    "discord_id": "1286348537499488299",
    "msg_id": "1568089575669243925",
    "cuando": "2026-11-06T02:28:08"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Lvel 🇻🇪",
-   "quien": "soycoma__42587",
-   "discord_id": "1241407042195816459",
-   "msg_id": "1568089405141287034",
-   "cuando": "2026-11-06T02:27:27"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Lrs🇦🇷",
-   "quien": "lrs0378",
-   "discord_id": "1385452830684614697",
-   "msg_id": "1568089159841620041",
-   "cuando": "2026-11-06T02:26:29"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Dyzz🇨🇱",
-   "quien": "dyzzmc",
-   "discord_id": "1525996330042921081",
-   "msg_id": "1568088660468047976",
-   "cuando": "2026-11-06T02:24:30"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Inko 🇨🇴",
-   "quien": "inkbluegout",
-   "discord_id": "1032753509776490566",
-   "msg_id": "1568088368494153881",
-   "cuando": "2026-11-06T02:23:20"
   }
  ]
 }
