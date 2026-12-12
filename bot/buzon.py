@@ -4,6 +4,7 @@
     python bot/buzon.py              qué haría esta ronda (no anota nada, no toca Discord)
     python bot/buzon.py --aplicar    la ronda: borra los hilos de más de 48 h y abre los nuevos
     python bot/buzon.py --auto       el self-check (sin red): el freno de 429, lo que se confirma y lo que se suelta
+    python bot/buzon.py --numeros [días]   📊 cómo le va: hilos por día, cuánto se ve y qué botones se tocan (sin nombres)
 
 🧪 LA PRUEBA CON DLX (28/11/2026, «solo conmigo por hoy día y por horas, y simulemos como si fuese activo»): mientras
 dure `PRUEBA` de bot/buzon.js (hasta las 11:59 PM ET del 28/11; después se apaga solo), el buzón corre sólo para Dlx.
@@ -373,11 +374,43 @@ def main():
         except (OSError, ValueError) as e:
             return {'error': str(e)[:80]}
 
+    if '--numeros' in sys.argv:
+        return mostrar_numeros(w(dict(fase='numeros', dias=int(_valor('--numeros')) if _valor('--numeros').isdigit() else 14)))
     if '--limpiar-simulacion' in sys.argv:
         return limpiar(s, w)
     if '--simular' in sys.argv:
         return simular_prueba(s, w)
     correr(s, w, '--aplicar' in sys.argv)
+    return 0
+
+
+#: 📊 cómo se llama cada botón del hilo en `--numeros`
+BOTONES = {'visto': '✔️ Ya lo vi', 'no': '🔕 No me avises más', 'si': '🔔 Volver a avisarme', 'ayuda': '🙋 Pedir ayuda',
+           'drop': '🎁 Reclama tu drop diario', 'vitrina': '🛍️ La vitrina de hoy', 'tarjeta': '🃏 Mi tarjeta', 'prem': '🎁 14 días de Premium',
+           'nota': '⭐ Ponle nota', 'atiendo': '🙋 Lo atiendo yo (staff)'}
+
+
+def mostrar_numeros(j):
+    """📊 Lo que devuelve la fase `numeros` del objeto, en palabras (sin nombres)."""
+    if not j or not j.get('ok'):
+        print('   ⚠️ el objeto no contestó: %s' % (j or {}).get('error'))
+        return 1
+    d = j['dias']
+    print('\n══ 📬 EL BUZÓN, LOS ÚLTIMOS %d DÍAS ══\n' % d)
+    print('   %d hilos abiertos, a %d personas distintas' % (j['hilos'], j['gente']))
+    for dia in sorted(j.get('porDia') or {}):
+        print('     %s  %s %d' % (dia, '█' * min(60, j['porDia'][dia] // 2), j['porDia'][dia]))
+    print('   por servidor: %s' % ' · '.join('%s %d' % kv for kv in sorted((j.get('porSv') or {}).items(), key=lambda kv: -kv[1])))
+    a, v = j.get('avisos') or 0, j.get('vistos') or 0
+    print('   %d avisos fueron a hilos · %d vistos (%d %%), en la página o con «Ya lo vi»' % (a, v, round(100 * v / a) if a else 0))
+    for t, (n, vv) in sorted((j.get('porTipo') or {}).items(), key=lambda kv: -kv[1][0]):
+        print('     %-12s %4d avisos · %3d %% vistos' % (t, n, round(100 * vv / n) if n else 0))
+    print('   🔕 «No me avises más»: %d en total (%d en estos %d días)' % (j.get('no') or 0, j.get('noNuevos') or 0, d))
+    c = j.get('clics') or {}
+    print('   👆 toques de botones del hilo (desde el 12/12; los de link no se cuentan): %s' % (sum(c.values()) if c else 'todavía ninguno'))
+    for k, n in sorted(c.items(), key=lambda kv: -kv[1]):
+        print('     %-28s %d' % (BOTONES.get(k, k), n))
+    print('')
     return 0
 
 

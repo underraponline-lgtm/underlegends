@@ -68,7 +68,7 @@ for _p in (SCR, BASE, os.path.join(BASE, 'sheet')):
 #: cada idea se prende sola, con el sí de Dlx a su vista previa. Las tres del objeto (revancha, crew, push) viajan con
 #: los datos (`--ciclo` → `/regreso/ciclo`): el objeto no hace nada que no diga esto
 ENCENDIDO = {'evento': False, 'revancha': True, 'crew': False, 'nostalgia': True, 'nostalgia_publica': False, 't2': False,
-             'push': False}
+             'push': True}
 
 GUILD = '841017460341604382'                 # DRA
 CANAL_REGRESO = '1576340209916838039'        # ✦🔁・de-regreso (lo ven el rol Inactivo y el staff)

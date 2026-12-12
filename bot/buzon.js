@@ -631,7 +631,45 @@ export function objeto(o, d, ahora = Date.now()) {
   if (fase === 'de') return suHilo(o, d, ahora);
   if (fase === 'registrar') return registrar(o, d, ahora);
   if (fase === 'limpiar') return limpiarSimulacion(o, d, ahora);
+  if (fase === 'numeros') return numeros(o, ahora, Number(d && d.dias) || 14);
   return { error: 'fase' };
+}
+
+/**
+ * 📊 CÓMO LE VA AL BUZÓN (Dlx, 12/12/2026: «fijémonos en la cantidad de hilos… ¿está mucha gente clickeando esas cosas o
+ * no?»). Sin nombres ni IDs: cuántos hilos por día, a cuánta gente, dónde, cuántos avisos llevaron y cuántos de esos se
+ * vieron (en la página o con «Ya lo vi»), quién dijo «No me avises más», y los toques de cada botón del hilo (`clics`,
+ * `buzon:<acción>`, que cuenta `botonWorker()` desde el 12/12). ⚠️ Los botones de link (Ver la llave, Mi perfil…) no pasan
+ * por el bot: ésos no se pueden contar.
+ */
+export function numeros(o, ahora = Date.now(), dias = 14) {
+  const desde = ahora - dias * DIA_MS;
+  const diaDe = (t) => new Date(Number(t) - 5 * 3600e3).toISOString().slice(0, 10);
+  const porDia = {};
+  for (const f of filas(o, "SELECT t FROM buzon_hilo WHERE hilo != '' AND t >= ?", desde)) {
+    const k = diaDe(f.t);
+    porDia[k] = (porDia[k] || 0) + 1;
+  }
+  const gente = Number((fila(o, "SELECT COUNT(DISTINCT quien) AS n FROM buzon_hilo WHERE hilo != '' AND t >= ?", desde) || {}).n) || 0;
+  const porSv = {};
+  for (const f of filas(o, "SELECT sv, COUNT(*) AS n FROM buzon_hilo WHERE hilo != '' AND t >= ? GROUP BY sv", desde)) porSv[f.sv] = f.n;
+  const env = fila(o, 'SELECT COUNT(*) AS n, SUM(CASE WHEN b.visto = 1 THEN 1 ELSE 0 END) AS v FROM buzon_enviado e ' +
+    'JOIN bandeja b ON b.quien = e.quien AND b.clave = e.clave WHERE e.t >= ?', desde) || {};
+  const porTipo = {};
+  for (const f of filas(o, 'SELECT b.tipo AS tipo, COUNT(*) AS n, SUM(CASE WHEN b.visto = 1 THEN 1 ELSE 0 END) AS v FROM buzon_enviado e ' +
+    'JOIN bandeja b ON b.quien = e.quien AND b.clave = e.clave WHERE e.t >= ? GROUP BY b.tipo', desde)) porTipo[f.tipo] = [f.n, f.v || 0];
+  const no = Number((fila(o, 'SELECT COUNT(*) AS n FROM buzon_no') || {}).n) || 0;
+  const noNuevos = Number((fila(o, 'SELECT COUNT(*) AS n FROM buzon_no WHERE t >= ?', desde) || {}).n) || 0;
+  try { if (typeof o.clicsVolcar === 'function') o.clicsVolcar(); } catch (e) { /* los del último minuto, en la próxima */ }
+  const clics = {};
+  try {
+    for (const f of filas(o, "SELECT dia, k, n FROM clics WHERE k LIKE 'buzon:%' AND dia >= ?", diaDe(desde))) {
+      const a = f.k.slice(6);
+      clics[a] = (clics[a] || 0) + f.n;
+    }
+  } catch (e) { /* sin la tabla, sin clics */ }
+  return { ok: true, dias, hilos: Object.values(porDia).reduce((a, b) => a + b, 0), gente, porDia, porSv,
+    avisos: Number(env.n) || 0, vistos: Number(env.v) || 0, porTipo, no, noNuevos, clics };
 }
 
 // ═══ 👀 el hilo de cada organizador, para «¿Lo leí bien?» (bot/lo_lei_bien.py, 07/12/2026) ═══════════════════════════
@@ -737,6 +775,12 @@ export function atiendo(i, env, ctx, org, pedir = fetch) {
 export function botonWorker(i, env, ctx, H = {}) {
   // 🎁 los que dan algo (el drop del día, la vitrina, tu tarjeta, bot/buzon_botones.js): de quien toca, sea o no su hilo
   const acc = String(((i.data && i.data.custom_id) || '').split(':')[1] || '');
+  // 📊 cada toque se cuenta (`buzon:<acción>` en `clics`, sin quién): para saber si la gente usa el hilo (`numeros()`)
+  if (/^[a-z]{1,20}$/.test(acc)) {
+    const c = env.AVISOS.get(env.AVISOS.idFromName('liga')).fetch('https://avisos/clics', { method: 'POST',
+      headers: { 'content-type': 'application/json' }, body: JSON.stringify({ c: { ['buzon:' + acc]: 1 } }) }).catch(() => null);
+    if (ctx && ctx.waitUntil) ctx.waitUntil(c);
+  }
   if (BB.ACCIONES.includes(acc)) return BB.botonWorker(i, env, ctx, H);
   const id = (i.member && i.member.user && i.member.user.id) || (i.user && i.user.id) || '';
   const accion = String(((i.data && i.data.custom_id) || '').split(':')[1] || '');
