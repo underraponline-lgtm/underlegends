@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-12T06:55:51+00:00",
+ "cuando": "2026-12-12T07:25:40+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -6787,9 +6787,7 @@
    "staff": {},
    "autor": "⚡ Maurolocrazy ⚡",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-12T01:27:15"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "win:💫 FREESTYLE ESTELAR💫:win",
@@ -6825,9 +6823,7 @@
    },
    "autor": "Lrs la sustancia💫",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-12T01:27:15"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "REY DEL INGENIO",
@@ -6851,9 +6847,7 @@
    "staff": {},
    "autor": "Designo",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-12T01:27:15"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "COMPE 1 VS 1",
@@ -6877,9 +6871,7 @@
    "staff": {},
    "autor": "⚡ Maurolocrazy ⚡",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-12T01:27:15"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "CHOP COMPE NOCTURNA V1",
@@ -6909,9 +6901,7 @@
    "staff_cuentas": {
     "CHOP⁴ SANITY": "1364747464170668042"
    },
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-12T01:27:15"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "COMPE CHOP CEO V4",
@@ -6944,9 +6934,7 @@
     "CHOP⁴ SANITY": "1364747464170668042",
     "Diego🦉": "559905831932526603"
    },
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-12T01:27:15"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "COMPE SABADEÑA",
@@ -6970,9 +6958,7 @@
    "staff": {},
    "autor": "CNC ®",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-12T01:27:15"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "COMPE ATERRADORA",
@@ -6996,9 +6982,7 @@
    "staff": {},
    "autor": "Designo",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-12T01:27:15"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "MINUTOS A SANGRE - D3ATHROWCHAMPS VOL 3",
@@ -7022,9 +7006,7 @@
    "staff": {},
    "autor": ".",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-12T01:27:15"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "Horarios de la competencia",
@@ -10626,19 +10608,19 @@
   {
    "servidor": "CH",
    "canal": "📜—inscripciones",
-   "texto": "CNC  🇲🇽 MUELAS DE GALLO 🇲🇽",
-   "quien": "cnc06",
-   "discord_id": "536857764782407681",
-   "msg_id": "1581111153013170329",
+   "texto": "Monet 🇨🇳",
+   "quien": "monet_x.",
+   "discord_id": "1501320596485701642",
+   "msg_id": "1581111152639877291",
    "cuando": "2026-12-12T00:51:14"
   },
   {
    "servidor": "CH",
    "canal": "📜—inscripciones",
-   "texto": "Monet 🇨🇳",
-   "quien": "monet_x.",
-   "discord_id": "1501320596485701642",
-   "msg_id": "1581111152639877291",
+   "texto": "CNC  🇲🇽 MUELAS DE GALLO 🇲🇽",
+   "quien": "cnc06",
+   "discord_id": "536857764782407681",
+   "msg_id": "1581111153013170329",
    "cuando": "2026-12-12T00:51:14"
   },
   {
