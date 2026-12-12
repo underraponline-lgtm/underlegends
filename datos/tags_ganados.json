@@ -8037,11 +8037,6 @@
     "t1",
     1796231510307
    ],
-   "🎯 CAZADOR CAZADO": [
-    "🎯 CAZADOR CAZADO",
-    "t1",
-    1797113179017
-   ],
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x1",
     "t1",
@@ -9936,18 +9931,6 @@
   }
  },
  "lambroggini": {
-  "servidor": {
-   "🏅 PODIOS": [
-    "🏅 PODIOS",
-    "t1",
-    1797113179017
-   ],
-   "🏆 CAMPEÓN": [
-    "🏆 CAMPEÓN",
-    "t1",
-    1797113179017
-   ]
-  },
   "temporada": {
    "🌱 PROMESA": [
     "🌱 PROMESA",
@@ -9973,6 +9956,30 @@
     "🥉 AL PODIO",
     "t1",
     1794803808212
+   ]
+  }
+ },
+ "lambrogini": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1797112487318
+   ],
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1797112487318
+   ],
+   "🚪 DEBUT CON CORONA": [
+    "🚪 DEBUT CON CORONA",
+    "t1",
+    1797112487318
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1797112487318
    ]
   }
  },
