@@ -294,15 +294,6 @@
 "temporada"
 ]
 },
-"btrx": {
-"rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "majiztral": {
 "rg": "C",
 "c": [
@@ -316,6 +307,15 @@
 "rg": "B",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"btrx": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -609,14 +609,6 @@
 "temporada"
 ]
 },
-"mcarepa": {
-"rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "masino": {
 "rg": "B",
 "c": [
@@ -691,6 +683,14 @@
 "assuan": {
 "rg": "C",
 "c": []
+},
+"mcarepa": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
 },
 "prosu": {
 "rg": "",
@@ -801,14 +801,6 @@
 "temporada"
 ]
 },
-"valen": {
-"rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
-},
 "gus": {
 "rg": "D",
 "c": [
@@ -825,6 +817,14 @@
 "rg": "C",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"valen": {
+"rg": "",
+"c": [
+"pais",
 "servidor",
 "temporada"
 ]
@@ -1139,13 +1139,9 @@
 "rg": "",
 "c": []
 },
-"erik": {
+"lambroggini": {
 "rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
+"c": []
 },
 "mosquitrap": {
 "rg": "",
@@ -1266,11 +1262,23 @@
 "temporada"
 ]
 },
+"erik": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
 "alexi": {
 "rg": "",
 "c": []
 },
 "senticide": {
+"rg": "",
+"c": []
+},
+"luzzano": {
 "rg": "",
 "c": []
 },
@@ -1330,10 +1338,6 @@
 "temporada"
 ]
 },
-"lambroggini": {
-"rg": "",
-"c": []
-},
 "campoy": {
 "rg": "",
 "c": []
@@ -1366,10 +1370,6 @@
 "c": [
 "servidor"
 ]
-},
-"luzzano": {
-"rg": "",
-"c": []
 },
 "fin": {
 "rg": "",
@@ -8781,8 +8781,8 @@
 "luzzano"
 ],
 [
-"Lambrogini🇦🇷",
-""
+"Lambroggini",
+"lambroggini"
 ],
 [
 "Oasis",
@@ -8816,19 +8816,19 @@
 "n": "Luzzano",
 "k": "luzzano",
 "de": 373,
-"a": 341
-},
-{
-"n": "tommyhilfiger1312🇾🇹",
-"k": "",
-"de": 565,
-"a": 533
+"a": 337
 },
 {
 "n": "Meta",
 "k": "",
 "de": 229,
 "a": 198
+},
+{
+"n": "tommyhilfiger1312🇾🇹",
+"k": "",
+"de": 565,
+"a": 535
 }
 ],
 "sorpresas": [
@@ -8840,10 +8840,11 @@
 "desde": 373
 },
 {
-"n": "Lambrogini🇦🇷",
-"k": "",
-"que": "debut",
-"ev": "HEINEKEN FREE"
+"n": "Lambroggini",
+"k": "lambroggini",
+"que": "primer",
+"ev": "HEINEKEN FREE",
+"desde": 336
 }
 ]
 }
@@ -9156,7 +9157,7 @@
 "thaniel": 0,
 "refran": 0,
 "sanito": 0,
-"lambroggini": 1,
+"lambroggini": 2,
 "bau": 0,
 "99": 2,
 "leiter": 1,
