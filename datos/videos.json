@@ -16,10 +16,10 @@
   "JoGeHpRgdtk",
   "Ruay8MNgAV4",
   "SphFIq_8hXE",
+  "UqX2nyPHAaw",
   "UrjWMleH6pA",
   "YCGpNpr7yX8",
   "ZSubpERXNgw",
-  "_aZh5csRGqM",
   "a-Va_BBxx_M",
   "ctHCAT3rYcg",
   "d-abhagTPg0",
@@ -29,6 +29,7 @@
   "iBROqAL8_oo",
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
+  "_aZh5csRGqM",
   "paj52xLwgr8",
   "7qydqF5m5bA",
   "vy6rTWNh8_Q",
@@ -2365,6 +2366,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "UqX2nyPHAaw",
+    "Marcos vs Saz · Final · BATALLA 1 #batallasderap #freestyle"
+   ],
    [
     "d-abhagTPg0",
     "ONZASS vs Marcos · Cuartos · BATALLA 1 #batallasderap #freestyle"
@@ -4732,11 +4737,11 @@
   ],
   "J2gR-3JX2Cw": [
    "2026-12-11T14:40:31Z",
-   51
+   55
   ],
   "JbbpEy31UYY": [
    "2026-12-09T00:24:31Z",
-   30
+   31
   ],
   "JoGeHpRgdtk": [
    "2026-07-27T00:12:18Z",
@@ -4841,6 +4846,10 @@
   "UdpBJo6T9g8": [
    "2025-10-28T00:11:34Z",
    37
+  ],
+  "UqX2nyPHAaw": [
+   "2026-12-11T23:53:51Z",
+   4
   ],
   "UrjWMleH6pA": [
    "2026-12-09T01:54:18Z",
@@ -4984,11 +4993,11 @@
   ],
   "ctHCAT3rYcg": [
    "2026-12-10T00:53:34Z",
-   60
+   61
   ],
   "d-abhagTPg0": [
    "2026-12-11T23:23:37Z",
-   6
+   229
   ],
   "duiUJ6joXQ4": [
    "2025-06-30T17:53:49Z",
@@ -5060,7 +5069,7 @@
   ],
   "iBROqAL8_oo": [
    "2026-12-10T01:23:37Z",
-   219
+   220
   ],
   "iuAwCwT3XPM": [
    "2026-12-07T02:54:37Z",
@@ -5665,6 +5674,9 @@
    "kiyYaiFqTzw",
    "M0RI52mqiQc",
    "DO5xAFFmYZg"
+  ],
+  "Marcos": [
+   "UqX2nyPHAaw"
   ],
   "Marxx": [
    "26JFWV0672Q",
@@ -8245,6 +8257,13 @@
     "Six"
    ]
   ],
+  "UqX2nyPHAaw": [
+   "Marcos vs Saz · Final · BATALLA 1 #batallasderap #freestyle",
+   "DRA",
+   [
+    "Marcos"
+   ]
+  ],
   "UrjWMleH6pA": [
    "Alessan vs giansito · Semifinal · RANKED 6 #batallasderap #freestyle",
    "DRA",
@@ -10645,5 +10664,5 @@
    ]
   ]
  },
- "visto": "2026-12-11T23:30:31+00:00"
+ "visto": "2026-12-11T23:59:53+00:00"
 }
