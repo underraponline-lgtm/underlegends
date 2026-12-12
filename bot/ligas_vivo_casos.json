@@ -209,6 +209,41 @@
    "res": [["ANA", "BETO", "ANA", "directa"]]},
   {"n": "FDS: la plantilla sin llenar «MC 1 vs MC 2» no es una batalla (FDS Perú, jornada 5, 10/11/2026)", "fam": "U", "msgs": [
     "# <:FDSPERU:1> MC 1 <:vs:2> MC 2 | Jornada 5 <:FDSPERU:1>"],
-   "res": []}
+   "res": []},
+  {"n": "FMS Arena: «JORNADA 1:» adelante no es parte del nombre, y «Ganador:» con la negrita afuera cierra (12/12/2026)", "fam": "K", "msgs": [
+    "# JORNADA 1: ANA🇪🇸  vs BETO 🇪🇸 \n\nJurado uno: ANA \nJurado dos: ANA \n\nGanador: **ANA🇪🇸 **"],
+   "res": [["ANA", "BETO", "ANA", "directa"]]},
+  {"n": "FMS Arena: «**Replica**» en su renglón y el «Ganador:» abajo, con el PTB empatado después", "fam": "K", "msgs": [
+    "# JORNADA 2:   ANA🇲🇽 vs BETO🇵🇪 \n\n**Replica**\n\n**Ganador: BETO🇵🇪 **\n\nANA🇲🇽 : 132,5 PTB\nBETO🇵🇪 : 132,5 PTB"],
+   "res": [["ANA", "BETO", "BETO", "replica"]]},
+  {"n": "FMS Arena: «Aun no se disputa» queda pendiente", "fam": "K", "msgs": [
+    "# JORNADA 3: ANA🇵🇪 vs BETO🇪🇨 \n\n**Aun no se disputa**"],
+   "res": [["ANA", "BETO", "", ""]]},
+  {"n": "LKR: un +1 para cada uno no es un ganador ni una pendiente (FMS Argentina, J1, 07/12/2026)", "fam": "K", "msgs": [
+    "# ANA🇻🇪 VS BETO🇨🇱\n\n# ANA +1 \n\n# BETO + 1"],
+   "res": []},
+  {"n": "LKR: «+2 AMBOS» tampoco (UFL Premier, 28/10/2026)", "fam": "K", "msgs": [
+    "# ANA VS BETO \n\n# +2 AMBOS (FALTA DE JURADOS)"],
+   "res": []},
+  {"n": "LKR: los dos +1 en un renglón, tampoco", "fam": "K", "msgs": [
+    "# ANA VS BETO",
+    "# ANA +1 BETO +1"],
+   "res": []},
+  {"n": "LKR: un +1 solo es del que perdió, y el +2 del otro cierra en réplica", "fam": "K", "msgs": [
+    "# ANA VS BETO",
+    "# ANA +1",
+    "# BETO +2"],
+   "res": [["ANA", "BETO", "BETO", "replica"]]},
+  {"n": "LKR: el mismo título otra vez sobre la de arriba con puntajes y sin cerrar es su réplica (UFL Premier, 04/10/2026)", "fam": "K", "msgs": [
+    "# ANA 🇲🇽 <:VS:1> 🇲🇽 BETO",
+    "**ANA 🇲🇽 10.5 PTB \nBETO 🇲🇽 11 PTB**",
+    "# ANA 🇲🇽 <:VS:1> 🇲🇽 BETO",
+    "## BETO 🇲🇽 5 PTB \n** ANA 🇲🇽 4.5 PTB **"],
+   "res": [["ANA", "BETO", "BETO", "replica"]]},
+  {"n": "LKR: el mismo título dos veces seguidas, sin puntajes en el medio, es el mismo y no una réplica (FMS Ceuta, 08/10/2026)", "fam": "K", "msgs": [
+    "# ANA VS BETO",
+    "# ANA VS BETO \nBis most \nA :1+0,75+0,5= 2,25",
+    "ANA:57\n\nBETO: 23.25\n\n# GANADOR: ANA"],
+   "res": [["ANA", "BETO", "ANA", "directa"]]}
  ]
 }

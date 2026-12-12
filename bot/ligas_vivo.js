@@ -39,6 +39,8 @@ const EXHIBICION = /\bEXHIBICION\b/i;
 //: 🗓️ «… - JORNADA 4», «…| Jornada 2» y sin nada, «… jornada 1»: no es del nombre (`COLA_JORNADA` de ligas.py, punto 42 de
 //: la auditoría del 19/11/2026). 🧾 «SUMATORIA TOTAL DEL BNA vs EIDP» y 🪧 «MC 1 vs MC 2» no son batallas (`no_es_batalla()`)
 const COLA_JORNADA = /(?:\s*[-|]\s*|\s+)JORNADA\s*\d+.*$/i;
+//: 🏷️ y la jornada ADELANTE con sus dos puntos: «# JORNADA 1: marcos vs Krish» (FMS Arena, `ETIQUETA_RONDA` de ligas.py)
+const ETIQUETA_RONDA = /^\s*(?:JORNADA|FECHA)\s*-?\s*\d{1,2}\s*[:.|-]\s*/i;
 const SUMATORIA = /\bSUMATORIA\b/i;
 const CUPO = /^(.*?[a-z])(\d{1,2})$/;
 const NO_PAL = '[^\\p{L}\\p{N}_]*';
@@ -75,7 +77,7 @@ export function lados(linea, primera = false) {
   if (partes.length !== 2) return null;
   // 🏛️ el número romano de la batalla adelante («V. LAST»: FMS Coliseo), con su punto y un espacio
   const [a00, b00] = partes;
-  const a0 = a00.replace(/^\s*[IVXLC]{1,6}\.\s+/, '');
+  const a0 = a00.replace(/^\s*[IVXLC]{1,6}\.\s+/, '').replace(ETIQUETA_RONDA, '');
   // 💥 «KUSOH VS RICARDFLEX 💥 MAIN EVENT»: no es parte del nombre (el mismo que `lados()` de ligas.py)
   // 🗓️ y la jornada del final también sin raya ni barra: «MOCHI vs PROSU jornada 1» (FMH Tricolor, 06/09; `COLA_JORNADA`)
   const b0 = b00.replace(COLA_JORNADA, '').replace(/\s*[-|]\s*RECUPERATIVA\b.*$/i, '').replace(/\s*[-|]?\s*\b(?:CO-?)?MAIN\s+EVENT\b.*$/i, '');
@@ -177,7 +179,7 @@ function cierreU(texto, bats, tm) {
 
 /** Un PTB o un «por N puntos» claros, sin réplica de por medio, una vez que pasó `PROVISORIO` sin que nadie dijera otra cosa. */
 export function resolverU(b, ahora) {
-  if (b.gana || !b.tp || ahora - b.tp < PROVISORIO) return;
+  if (b.gana || b.nulo || !b.tp || ahora - b.tp < PROVISORIO) return;
   if (!b.gana && b.ptb && !b.rep) {
     const [pa, pb, x3] = b.ptb;
     if (Math.abs(pa - pb) >= (x3 ? 6 : 2)) { b.gana = pa > pb ? b.a : b.b; b.como = 'directa'; }
@@ -204,6 +206,10 @@ const PUNTOS_ANTES = /^#*\s*\+?\s*([0-3])\s*(?:PUNTOS?|PTOS?|PTS?|PT)(?![\p{L}\p
 const DF_LINEA = /\bDF(?:\W?S)?\b|NINGUNO\s+VINO/i;
 const TIT_REP = /^(?:R[EÉ]PLICA|REPETIMIENTO\s+DE\s+JORNADA\s*\d*)\s+|\s+R[EÉ]PLICA(?:\s*\d+)?$/i;
 const REPLICA_K = /\bR[EÉ]PLICA\b/i;
+// 🤝 un punto para cada uno no es un ganador: «# A +1 / # B + 1», «# +2 AMBOS» (`UNO_K` y `AMBOS_K` de ligas.py). Python lo
+// marca `nulo`; acá también, y además `df`, que el vigía ya sabe cerrar sin resultado
+const UNO_K = /^#*\s*(.+?)\s*\+\s*1\s*(?:PTOS?|PTS?|PUNTOS?)?\s*$/i;
+const AMBOS_K = /^#*\s*\+\s*[0-3]\s*(?:PTOS?|PTS?|PUNTOS?)?\s*(?:A\s+)?AMBOS\b|^#*\s*AMBOS\s*\+\s*[0-3]\b/i;
 
 /** `quien()` y, si no alcanza, por el principio de una palabra o dos: `_lado_k()` de ligas.py. */
 export function ladoK(texto, a, b) {
@@ -258,6 +264,7 @@ function lineaK(l, b, corrige = false, vistos = new Set(), tm = 0) {
     b.df = true;
     return;
   }
+  if (AMBOS_K.test(pl)) { b.nulo = b.df = true; return; }
   const pa = PUNTOS_ANTES.exec(pl);
   if (pa) {
     const lado = (pa[1] === '2' || pa[1] === '3') && pa[2] ? ladoK(pa[2], b.a, b.b) : null;
@@ -284,6 +291,19 @@ function lineaK(l, b, corrige = false, vistos = new Set(), tm = 0) {
       const gan = pares.filter((p) => p[2] === '2' || p[2] === '3');
       const lado = gan.length === 1 ? ladoK(gan[0][1], b.a, b.b) : null;
       if (lado) { b.gana = b[lado]; b.como = gan[0][2] === '3' ? 'directa' : 'replica'; return; }
+      // «# A +1 B +1» en un renglón: un punto para cada uno
+      if (pares.length === 2 && pares.every((p) => p[2] === '1') && new Set(pares.map((p) => ladoK(p[1], b.a, b.b))).size === 2
+          && pares.every((p) => ladoK(p[1], b.a, b.b))) { b.nulo = b.df = true; return; }
+    }
+    const uno = UNO_K.exec(pt);
+    if (uno) {
+      const lado = ladoK(uno[1], b.a, b.b);
+      if (lado) {
+        b.uno = b.uno || [];
+        if (!b.uno.includes(lado)) b.uno.push(lado);
+        if (b.uno.length === 2) b.nulo = b.df = true;
+      }
+      return;
     }
     const mas = MAS_PUNTOS.exec(pt);
     if (mas) {
@@ -380,6 +400,9 @@ export function leerMensajes(fam, msgs, bats, dosHoras = 2 * 3600 * 1000) {
         }
         const pr = par(ls[0], ls[1]);
         const hay = bats.find((b) => par(b.a, b.b) === pr && Math.abs(tm - (Date.parse(b.t) || 0)) <= dosHoras);
+        // 🔁 el mismo título sobre la de arriba sin cerrar y ya con puntajes: es su réplica («# EMI VS MC GLOCK» dos veces,
+        // UFL Premier; el mismo que `_lk()` de ligas.py)
+        if (hay && fam === 'K' && hay === bats[bats.length - 1] && !hay.gana && !hay.nulo && hay.pt && (hay.pt[0] !== null || hay.pt[1] !== null)) hay.rep = true;
         // 🪧 la plantilla o el rótulo (`noEsBatalla()`): entra a `bats` para que su mensaje no cierre a la de arriba, pero no a
         // `nuevas`, así el vigía no la da de alta ni la anuncia en el chat. ⚠️ El vigía la guarda quieta, como 'vieja'
         // (`ligasVuelta()` en bot/avisos.js): si no, en la pasada siguiente ya no estaba y la réplica caía en la de arriba
@@ -394,7 +417,7 @@ export function leerMensajes(fam, msgs, bats, dosHoras = 2 * 3600 * 1000) {
       }
       if (fam === 'K' && bats.length) {
         const ult = bats[bats.length - 1];
-        if (!ult.gana) lineaK(l, ult, corrige, vistos, tm);
+        if (!ult.gana && !ult.nulo) lineaK(l, ult, corrige, vistos, tm);
       }
     }
     if (fam === 'U' && bats.length) cierreU(texto, bats, tm);

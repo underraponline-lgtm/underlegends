@@ -4,6 +4,7 @@
     python bot/ligas.py            qué leyó de Discord, sin escribir nada
     python bot/ligas.py --aplicar  y lo deja en datos/ligas.json (lo corre el ciclo)
     python bot/ligas.py --auto     el self-check, sin red ni archivos
+    python bot/ligas.py --tablas   la tabla que publica cada liga (en texto) contra la leída: sólo comprueba
 
 Dlx, 12/10/2026, a «¿qué hacemos con tantas ligas?»: *«1. A»* —las batallas de liga cuentan como DUELOS: el Ranking
 Duelos y el Win%, y el Score no— y *«2. Me gusta»* —la pestaña «Ligas» del Ranking, con la tabla de cada una—. Y a la
@@ -218,6 +219,12 @@ REPLICA = re.compile(r'\bR[EÉ]PLICA\b', re.I)
 #: pudo pegar y la batalla sigue «Sin veredicto todavía» en la página. Punto 42 de la auditoría del 19/11/2026. ⚠️ El
 #: mismo en `lados()` de bot/ligas_vivo.js
 COLA_JORNADA = re.compile(r'(?:\s*[-|]\s*|\s+)JORNADA\s*\d+.*$', re.I)
+#: 🏷️ y la jornada ADELANTE, con sus dos puntos: «# JORNADA 1: marcos🇪🇸 vs Krish 🇪🇸» (FMS Arena, sus tres ligas, desde el
+#: 01/12/2026). Se leía «JORNADA 1 marcos» como el nombre: cada persona salía en la tabla una vez por jornada y el
+#: «Ganador: marcos» de abajo no se le podía pegar a nadie (de 39 batallas cerraban 15). Sólo con el separador después
+#: del número: «REPETIMIENTO DE JORNADA 2 LAST» (FMS Ceuta) no empieza así y lo sigue leyendo `TIT_REP`. ⚠️ El mismo en
+#: `lados()` de bot/ligas_vivo.js
+ETIQUETA_RONDA = re.compile(r'^\s*(?:JORNADA|FECHA)\s*-?\s*\d{1,2}\s*[:.|-]\s*', re.I)
 #: 🧾 «SUMATORIA TOTAL DEL BNA vs EIDP» (FMH Albiceleste, 29/08/2026, msg 1543067862237974548): el rótulo de una suma de
 #: puntos, no una batalla, como el `PTB TOTAL` que `lados()` ya descarta. ⚠️ No se lee como el cierre de EIDP vs BNA:
 #: el texto ya no está para ver qué decía (auditoría del 19/11, punto 42)
@@ -275,6 +282,8 @@ def lados(linea, primera=False):
     a, b = partes
     # 🏛️ el número romano de la batalla adelante («V. LAST», «IV. TOKIO»: FMS Coliseo), con su punto y un espacio
     a = re.sub(r'^\s*[IVXLC]{1,6}\.\s+', '', a)
+    # 🏷️ «JORNADA 1: marcos» (FMS Arena): la jornada adelante tampoco es del nombre (`ETIQUETA_RONDA`)
+    a = ETIQUETA_RONDA.sub('', a)
     # «… - JORNADA 4» al final del título de FMH Under, «…| Jornada 2» en el de FDS y «… jornada 1» sin nada (`COLA_JORNADA`)
     # 🔁 y «- RECUPERATIVA» (FMH España, 05/11/2026): «EFE - RECUPERATIVA» salía como si fuera su nombre, también en el chat
     b = COLA_JORNADA.sub('', b)
@@ -701,6 +710,19 @@ MARCADOR_FD = re.compile(r'^\W*GANA\s*:?\s*(.+?)\s+(\d+(?:[.,]\d+)?)\s*-\s*(.+?)
 PTB_FD = re.compile(r'^\W*(.+?)\s*:?\s*\(?\s*([+-])\s*(\d+)\s*\)?\s*$')
 #: el total de un lado, sólo debajo de «Total:»: «SOL: (44.5)», «SOUL B : (36.5) -> +3 PTS»
 TOTAL_FD = re.compile(r'^\W*(.+?)\s*:\s*\(\s*(\d+(?:[.,]\d+)?)\s*\)')
+# 🏟️ FMS ARENA (Tier 3, 12/12/2026) escribe como FDS, un mensaje por batalla, con tres cosas más:
+#:     «**Ganador: marcos🇪🇸 **» o «Ganador: **SNX🇻🇪 **»    el cierre (`GANADOR`, ya estaba), con «**Replica**» arriba si la hubo
+#:     «Richard🇪🇨 : 122,5 PTB» / «MC Dl🇲🇽 ; 132,5 PTB»    el PTB de cada lado, sin el «Total:» de FDS
+#:     «**No se disputo, perdieron los dos**»            nadie se presentó: no es una batalla (como el DF), y no queda
+#:                                                       «Sin veredicto todavía» para siempre
+#: «**Aun no se disputa**» es la batalla anunciada: sigue pendiente, y cuando la juegan editan ese mismo mensaje.
+#: ⚠️ El PTB solo NO cierra: «Leonar-T 132,5 / Itohimo 132,5» y «Shadow 109,5 / Xplicittt 110» se decidieron en la
+#: réplica, y en Medster vs Adriagner (FMS Chile, J1) no hay «Ganador» y los 247,5 son el doble de lo de siempre: puede
+#: ser la suma con la réplica, y entonces serían 2 puntos y no 3. Queda pendiente
+NO_JUGADA_FD = re.compile(r'\bNO\s+SE\s+(?:DISPUT[OÓ]|JUG[OÓ]|PRESENTARON)\b|\bPERDIERON\s+(?:LOS\s+)?(?:DOS|AMBOS)\b', re.I)
+#: «## SE LA LLEVA MATO» (FDS Perú, J7): el mismo cierre que «## GANA MATO»
+LLEVA_FD = re.compile(r'^\W*SE\s+LA\s+LLEVA\s*:?\s*(.+?)\s*$', re.I)
+PTB_LADO_FD = re.compile(r'^\W*(.+?)\s*[:;]\s*(\d+(?:[.,]\d+)?)\s*(?:PTB|PBT)\b', re.I)
 
 
 def _cual(texto, a, b):
@@ -759,13 +781,20 @@ def _fd(msgs):
             continue
         # el cierre habla de la última batalla: FDS cierra cada una en su mensaje o en el siguiente (la réplica)
         b = bats[-1]
-        if b['gana'] or b['df']:
+        if b['gana'] or b['df'] or b.get('nulo'):
             continue
         if any(marca_replica(l) for l in lineas):
             b['rep'] = True
-        pares, totales, en_total = [], [], False
+        pares, totales, en_total, ptb_lado = [], [], False, []
         for l in lineas:
             pl = EMOJI.sub(' ', _plano(l)).replace('*', '').strip()
+            # «No se disputo, perdieron los dos» (FMS Arena): no se jugó. «Aun no se disputa» no: es presente
+            if NO_JUGADA_FD.search(pl) and not lados(l) and not b['gana']:
+                b['nulo'] = True
+                break
+            ml = PTB_LADO_FD.match(pl)
+            if ml and not lados(l):
+                ptb_lado.append((ml.group(1), _num(ml.group(2))))
             if re.match(r'^\W*TOTAL\b', pl, re.I):
                 en_total = True
                 continue
@@ -784,13 +813,18 @@ def _fd(msgs):
                 b['df'] = True
                 break
             gd = GANADOR.match(pl)
-            quien = gd.group(2) if gd else (g.group(1) if g and not MARCADOR_FD.match(pl) else '')
+            ll = LLEVA_FD.match(pl)
+            quien = gd.group(2) if gd else (g.group(1) if g and not MARCADOR_FD.match(pl) else
+                                            ll.group(1) if ll else '')
             if quien and not b['gana']:
                 lado = _cual(quien, b['a'], b['b'])
                 if lado:
                     b['gana'], b['como'] = b[lado], 'replica' if b['rep'] else 'directa'
-        if b['df']:
+        if b['df'] or b.get('nulo'):
             continue
+        # el PTB de cada lado sin «Total:» (FMS Arena): sólo para mostrarlo, nunca decide quién ganó
+        if not totales and len(ptb_lado) == 2:
+            totales = ptb_lado
         if len(totales) == 2 and not b.get('ptbv'):
             la, lb = _cual(totales[0][0], b['a'], b['b']), _cual(totales[1][0], b['a'], b['b'])
             if la and lb and la != lb:
@@ -843,6 +877,12 @@ DF_LINEA = re.compile(r'\bDF(?:\W?S)?\b|NINGUNO\s+VINO', re.I)
 #: «# REPLICA LAST VS SANTZ», «# LAST VS MARCOS REPLICA 1»: la réplica de la batalla de arriba, no otra. «REPETIMIENTO DE
 #: JORNADA 2» es una revancha: la batalla es la misma gente
 TIT_REP = re.compile(r'^(?:R[EÉ]PLICA|REPETIMIENTO\s+DE\s+JORNADA\s*\d*)\s+|\s+R[EÉ]PLICA(?:\s*\d+)?$', re.I)
+#: 🤝 UN PUNTO PARA CADA UNO NO ES UN GANADOR (12/12/2026). «# MATTHIAS +1 / # SOUL B + 1» (FMS Argentina de LKR, J1, tres
+#: así) y «# +2 AMBOS (FALTA DE JURADOS)» (UFL Premier, 28/10): la liga repartió puntos sin batalla. Quedaban «Sin
+#: veredicto todavía» para siempre; ahora son `nulo`, como «perdieron los dos»: ni batalla ni pendiente. Un +1 solo es
+#: el del que perdió y no cierra nada (sigue esperando el +2 o el +3 del otro). ⚠️ El mismo en `lineaK()` de ligas_vivo.js
+UNO_K = re.compile(r'^#*\s*(.+?)\s*\+\s*1\s*(?:PTOS?|PTS?|PUNTOS?)?\s*$', re.I)
+AMBOS_K = re.compile(r'^#*\s*\+\s*[0-3]\s*(?:PTOS?|PTS?|PUNTOS?)?\s*(?:A\s+)?AMBOS\b|^#*\s*AMBOS\s*\+\s*[0-3]\b', re.I)
 
 
 def _horas(t1, t2):
@@ -990,12 +1030,25 @@ def _lk(msgs):
                             REPLICA.search(_plano(l)) and _horas(u['t'], m['t']) <= 12:
                         u['rep'] = True
                         continue
+                    # 🔁 EL MISMO TÍTULO OTRA VEZ, SIN CERRAR LA DE ARRIBA Y EN MENOS DE DOS HORAS, ES SU RÉPLICA (UFL
+                    # Premier, 12/12/2026): «# EMI VS MC GLOCK», «Emi 10.5 / MC Glock 11», y el mismo título 13 minutos
+                    # después con «GLOCK 5 / Emi 4.5». Se leían DOS batallas —una directa por los números y la réplica—
+                    # y Glock sumaba 3 + 2 de una sola. El vigía ya lo tomaba como la misma (`dosHoras` de ligas_vivo.js).
+                    # ⚠️ Sólo si la de arriba YA TIENE PUNTAJES: «# MARCOS VS TEITO» dos veces en 3 minutos (FMS Ceuta,
+                    # 08/10), la segunda con la planilla del jurado, es el mismo título otra vez y fue directa
+                    if u and not u['gana'] and not u.get('nulo') and any(x is not None for x in u['pt']) and \
+                            {clave(u['a']), clave(u['b'])} == {clave(ls[0]), clave(ls[1])} and _horas(u['t'], m['t']) <= 2:
+                        u['rep'] = True
+                        # lo guardado de antes la tiene como otra batalla, con este mensaje: `correr()` la saca
+                        u.setdefault('absorbe', []).append(m['id'])
+                        vistos = set()
+                        continue
                     bats.append({'id': m['id'], 't': m['t'], 'a': ls[0], 'b': ls[1], 'ea': ls[2], 'eb': ls[3], 'j': None,
                                  'gana': '', 'como': '', 'rep': False, 'pt': [None, None], 'pt_rep': False,
                                  'df': bool(DF_K.search(_plano(l)))})
                     vistos = set()
                     continue
-                if not bats or bats[-1]['gana']:
+                if not bats or bats[-1]['gana'] or bats[-1].get('nulo'):
                     continue
                 b = bats[-1]
                 pl = EMOJI.sub(' ', _plano(l)).replace('*', '').strip()
@@ -1016,6 +1069,9 @@ def _lk(msgs):
                         nd = re.search(r'\b([2-9])\s*DF', pl, re.I)
                         if nd:
                             b['dfn'] = int(nd.group(1))
+                    continue
+                if AMBOS_K.match(pl):
+                    b['nulo'] = True
                     continue
                 pa_ = PUNTOS_ANTES.match(pl)
                 if pa_:
@@ -1054,6 +1110,19 @@ def _lk(msgs):
                         if lado:
                             b['gana'], b['como'] = b[lado], 'directa' if gan[0][1] == 3 else 'replica'
                             continue
+                        # «# A +1 B +1» en un renglón: un punto para cada uno (`UNO_K`)
+                        if len(pares) == 2 and all(x == '1' for _n, x in pares) and \
+                                {_lado_k(n, b['a'], b['b']) for n, _x in pares} == {'a', 'b'}:
+                            b['nulo'] = True
+                            continue
+                    uno = UNO_K.match(pt)
+                    if uno:
+                        lado = _lado_k(uno.group(1), b['a'], b['b'])
+                        if lado:
+                            b.setdefault('uno', set()).add(lado)
+                            if len(b['uno']) == 2:
+                                b['nulo'] = True
+                        continue
                     mas = MAS_PUNTOS.match(pt)
                     if mas:
                         lado = _quien(mas.group(1), b['a'], b['b'])
@@ -1081,7 +1150,8 @@ def _lk(msgs):
                 _anota_k(b, puntajes_k(l), corrige, vistos)
     for b in bats:
         pa, pb = b['pt']
-        if not b['gana'] and pa is not None and pb is not None and pa != pb and (b['pt_rep'] or not b['rep']):
+        if not b['gana'] and not b.get('nulo') and pa is not None and pb is not None and pa != pb and \
+                (b['pt_rep'] or not b['rep']):
             b['gana'], b['como'] = (b['a'] if pa > pb else b['b']), 'replica' if b['pt_rep'] else 'directa'
     _unificar_k(bats)
     return bats
@@ -1241,14 +1311,17 @@ def con_alias(msgs, alias):
     return [dict(m, content=cambia(m.get('content') or '')) for m in msgs]
 
 
-def leer_liga(lid, msgs, ptb=None, dfs=None):
+def leer_liga(lid, msgs, ptb=None, dfs=None, nulas=None):
     """Las batallas de una liga, de sus mensajes en orden: `[[id, iso, jornada, a, b, gana, como, extras]]`.
 
     `msgs`: `[{id, t (iso), content}]`, del más viejo al más nuevo. `extras`: `''`, `'a'`, `'b'` o `'ab'`.
     `ptb`: un dict donde dejar el PTB de cada batalla que lo dijo, `{id: [a, b]}` (17/10/2026). Va aparte y no en la
     batalla: varias partes la desarman por posición (`tabla()`, `duelos()`), y un campo más las rompía.
     `dfs`: una lista donde dejar los puntos por DF de una liga que los suma (`df_cuenta`), `[[id, iso, jornada, nombre,
-    puntos]]` (`puntos_df()`). Un DF nunca es una batalla: suma en la tabla y en nada más."""
+    puntos]]` (`puntos_df()`). Un DF nunca es una batalla: suma en la tabla y en nada más.
+    `nulas`: un set donde dejar el mensaje de cada batalla que el canal dice que NO SE JUGÓ (`nulo`: «perdieron los dos»,
+    «+1» a cada uno) y el de cada título que resultó ser la réplica de la de arriba (`absorbe`, K): `correr()` los saca
+    de lo guardado, que los tenía como batallas."""
     L = LIGAS[lid]
     f = L['fam']
     msgs = con_alias(msgs, L.get('alias'))
@@ -1263,6 +1336,10 @@ def leer_liga(lid, msgs, ptb=None, dfs=None):
         df_suma = L.get('df_cuenta') and not b.get('nulo') and (b.get('df') or (b.get('dfg') and not b.get('gana')))
         if df_suma and dfs is not None:
             dfs.extend(puntos_df(b))
+        if nulas is not None:
+            if b.get('nulo'):
+                nulas.add(str(b.get('id')))
+            nulas.update(str(x) for x in b.get('absorbe') or ())
         if b.get('df') or b.get('nulo') or df_suma or b.get('exh'):
             continue
         # 🪧 un rótulo o una plantilla sin llenar («SUMATORIA TOTAL DEL BNA vs EIDP», «MC 1 vs MC 2»): se leyó para que lo
@@ -1319,6 +1396,10 @@ def repasar(bats, cs=None):
         nb = COLA_JORNADA.sub('', str(b[4] or '')).strip()
         if nb != b[4] and re.search(r'[A-Za-z]', nb):
             b = [b[0], b[1], b[2], b[3], nb, nb if b[5] and clave(b[5]) == clave(b[4]) else b[5]] + list(b[6:])
+        # 🏷️ y «JORNADA 1 marcos» pasa a «marcos» (`ETIQUETA_RONDA`, FMS Arena): lo guardado antes del arreglo
+        na = ETIQUETA_RONDA.sub('', re.sub(r'^\s*(JORNADA|FECHA)\s*(\d{1,2})\s+', r'\1 \2: ', str(b[3] or ''), flags=re.I)).strip()
+        if na != b[3] and re.search(r'[A-Za-z]', na):
+            b = [b[0], b[1], b[2], na, b[4], na if b[5] and clave(b[5]) == clave(b[3]) else b[5]] + list(b[6:])
         out.append(b)
     fuera = set()
     for i, b in enumerate(out):
@@ -2536,6 +2617,70 @@ def _mensajes(s, canal, paginas, limite=100):
     return sorted(out, key=lambda m: int(m['id']))
 
 
+# ── 📊 LA TABLA QUE PUBLICA LA LIGA, PARA COMPROBAR (12/12/2026) ────────────────────────────────────────────────────
+# Dlx, a «¿por qué la tabla está mal?» de FMS Arena: «hay que mejorar bastante el sistema de reconocimiento de ligas».
+# Varias ligas publican su propia tabla en texto («**Mathias** 🇻🇪 | 7 PTS • 155 PTB», UFL): sirve para COMPROBAR lo
+# leído, nunca para reemplazarlo —una tabla publicada trae puntos por DF, por falta de jurado o a mano, que no son
+# batallas—. `python bot/ligas.py --tablas` las lee y dice dónde no coincide. ⚠️ No corre en el ciclo: son pedidos a
+# Discord por liga, y lo que dice es para una persona. Las que publican su tabla como IMAGEN (FMS Arena, FMH, FDS) no
+# se pueden leer así
+TABLA_PTS = re.compile(r'^\W*(?:\d{1,2}\s*[.)º°-]\s*)?(.*?[A-Za-z].*?)[\s|•:=\-–]*(\d{1,3})\s*(?:PTS?|PTOS?|PUNTOS?)\b', re.I)
+
+
+def tabla_publicada(msgs):
+    """📊 La última tabla en texto de un canal: `{'id', 't', 'filas': [(nombre, puntos)]}` o `None`. Una tabla es un
+    mensaje con 3 renglones o más de «nombre … N PTS»."""
+    for m in reversed(msgs or []):
+        filas = []
+        for l in (m.get('content') or '').splitlines():
+            t = BANDERA.sub(' ', EMOJI.sub(' ', MENCION.sub(' ', _letras(l)))).replace('*', ' ').replace('_', ' ')
+            x = TABLA_PTS.match(t)
+            if x and limpio(x.group(1)) and len(limpio(x.group(1))) <= 30:
+                filas.append((limpio(x.group(1)), int(x.group(2))))
+        if len(filas) >= 3:
+            return {'id': str(m.get('id')), 't': m.get('t') or '', 'filas': filas}
+    return None
+
+
+def contrastar(nuestra, publicada):
+    """📊 Dónde no coincide la tabla leída con la que publicó la liga: `[(nombre, sus puntos, los nuestros o None)]`.
+    El nombre se busca por `clave()` y, si no está, por el principio (4 letras o más) de uno de los dos."""
+    nos = {clave(f[0]): f for f in nuestra or []}
+    out = []
+    for nom, pts in (publicada or {}).get('filas') or []:
+        k = clave(nom)
+        f = nos.get(k) or next((v for kk, v in nos.items() if len(k) >= 4 and len(kk) >= 4 and
+                                (kk.startswith(k) or k.startswith(kk))), None)
+        if not f or f[3] != pts:
+            out.append((nom, pts, f[3] if f else None))
+    return out
+
+
+def comprobar_tablas():
+    """`python bot/ligas.py --tablas`: cada liga con tabla en texto contra lo guardado en `datos/ligas.json`, con las
+    batallas hasta el día en que la publicó."""
+    import escuchar as E
+    s = E.sesion()
+    d = leer()
+    for lid, L in LIGAS.items():
+        if not L.get('tabla'):
+            continue
+        pub = tabla_publicada(_mensajes(s, L['tabla'], 1, limite=30))
+        time.sleep(0.3)
+        if not pub:
+            print('   · %s: sin tabla en texto (imagen o nada)' % L['n'])
+            continue
+        # la nuestra HASTA el día de la suya: lo que se compitió después no está en su tabla
+        v = (d.get('ligas') or {}).get(lid) or {}
+        nuestra = tabla([b for b in v.get('batallas') or [] if str(b[1]) <= pub['t']], None,
+                        [e for e in v.get('df') or [] if str(e[1]) <= pub['t']])
+        dif = contrastar(nuestra, pub)
+        print('   %s %s: su tabla del %s, %d filas, %d distintas' % ('✅' if not dif else '⚠️', L['n'], pub['t'][:10],
+                                                                 len(pub['filas']), len(dif)))
+        for nom, suyo, nos in dif:
+            print('        %-20s suya %3d · la nuestra %s' % (nom, suyo, '—' if nos is None else nos))
+
+
 def leer(ruta=None):
     try:
         with io.open(ruta or SALIDA, encoding='utf-8') as f:
@@ -2633,7 +2778,8 @@ def correr(aplicar=False):
         antes = dict(guardadas) if lid in viejo else None
         ptb = dict(v.get('ptb') or {})
         dfn = []
-        nuevas = leer_liga(lid, por_canal[L['ver']], ptb, dfn)
+        nulas = set()
+        nuevas = leer_liga(lid, por_canal[L['ver']], ptb, dfn, nulas)
         # 🏳️ los puntos por DF (`df_cuenta`): lo releído reemplaza a lo guardado de esos mensajes, como las batallas
         leidos = {str(m.get('id')) for m in por_canal[L['ver']]}
         dfs = sorted([e for e in v.get('df_leidos') or v.get('df') or [] if str(e[0]) not in leidos
@@ -2648,7 +2794,9 @@ def correr(aplicar=False):
             nuevas = nuevas + resultados_sueltos(lid, por_canal.get(L['res']), por_canal.get(L.get('enf')),
                                                  nuevas + list(guardadas.values()))
         # y la que se guardó PENDIENTE y ahora se lee como DF («3 pt ANDY» sin puntajes) deja de ser una batalla
-        for k in {str(e[0]) for e in dfn} | set(L.get('anular') or {}):
+        # 🚫 y la que el canal dice que no se jugó («No se disputo, perdieron los dos»; `nulo`, 12/12/2026), o que era la
+        # réplica de la de arriba con el título repetido (`absorbe`)
+        for k in {str(e[0]) for e in dfn} | set(L.get('anular') or {}) | nulas:
             guardadas.pop(k, None)
         # 🆕 la primera lectura de una liga que se encontró sola: sólo la temporada que se juega (`_desde_el_hueco()`)
         if L.get('auto') and not guardadas:
@@ -3907,6 +4055,40 @@ def _self_check():
        'los apodos del cierre: el principio del nombre o un parecido claro, nunca con los dos lados parecidos')
     ok(lados('# <:FDSPERU:1> SIN LIMITES <:vs:2> SOL| Jornada 2 <:FDSPERU:1>')[:2] == ('SIN LIMITES', 'SOL'),
        'el «| Jornada 2» del título de FDS no es parte del nombre')
+    # 🏟️ FMS ARENA (12/12/2026, Marcosq14: «¿por qué la tabla está mal?»): la jornada adelante del título, «Ganador:» con
+    # la negrita en cualquier lado, la réplica en su renglón, el PTB de cada lado, «perdieron los dos» y «aún no»
+    LIGAS['_fms'] = {'fam': 'FD', 'n': 'FMS', 'sv': ''}
+    pfm, nul = {}, set()
+    fm = leer_liga('_fms', ms(
+        '# JORNADA 1: marcos🇪🇸  vs Krish 🇪🇸 \n\nJurado cartier: marcos \nJurado nxz: marcos \n\nGanador: **marcos🇪🇸 **',
+        '# JORNADA 1: CINEXFILO🇻🇪  vs Kurai🇨🇴 \n\n**No se disputo, perdieron los dos**',
+        '# JORNADA 1: Drakm🇭🇳  vs itohimo🇵🇪 \n\n**Ganador: itoshimo🇵🇪 **',
+        '# JORNADA 2:   Leonar-T🇲🇽 vs itohimo🇵🇪 \n\n**Replica**\n\n**Ganador: Itohimo🇵🇪 **\n\nLeonar-T🇲🇽 : 132,5 PTB\n'
+        'Itohimo🇵🇪 : 132,5 PTB',
+        '# JORNADA 2: MC Dl🇲🇽 vs Hirex🇨🇴 \n\n**Ganador: MC Dl🇲🇽 **\n\nMC Dl🇲🇽 ; 132,5 PTB \nHirex🇨🇴 : 97,5 PTB',
+        '# JORNADA 3: Itohimo🇵🇪 vs Richard🇪🇨 \n\n**Aun no se disputa**',
+        '# JORNADA 1: Adriagner🇳🇮  vs Medster🇪🇸  \n\n**Medster🇪🇸 : 247,5 PTB**\n**Adriagner🇳🇮: 192,5 ptb**'), pfm, None, nul)
+    del LIGAS['_fms']
+    ok([x[2:7] for x in fm] == [[1, 'marcos', 'Krish', 'marcos', 'directa'], [1, 'Drakm', 'itohimo', 'itohimo', 'directa'],
+                                [2, 'Leonar-T', 'itohimo', 'itohimo', 'replica'], [2, 'MC Dl', 'Hirex', 'MC Dl', 'directa'],
+                                [3, 'Itohimo', 'Richard', '', ''], [1, 'Adriagner', 'Medster', '', '']]
+       and nul == {'1001'},
+       'FMS Arena: «JORNADA 1:» no es del nombre, «Ganador:» cierra (aunque escriban «itoshimo»), la réplica da 2 y 1, '
+       '«perdieron los dos» no es batalla, «aún no se disputa» espera, y el PTB solo no cierra', str([x[2:7] for x in fm]))
+    ok(pfm.get('1003') == [132.5, 132.5] and pfm.get('1004') == [132.5, 97.5] and pfm.get('1006') == [192.5, 247.5],
+       'FMS Arena: el PTB de cada lado («: 122,5 PTB», también con «;»), en el orden del título', str(pfm))
+    tp = tabla_publicada([{'id': '1', 't': 't', 'content': '# UFL TRICOLOR J3\n-# 🏆 CAMPEÓN 🏆\n<:UFL:1> **Mathias** 🇻🇪 | 7 PTS • 155 PTB\n'
+                           '<:A:2> **Lvel** 🇻🇪 | 7 PTS • 107.5 PTB\n5. **Ismel** 🇻🇪 | 2 PTS • 110 PTB\nMVP: N/A'}])
+    ok(tp and tp['filas'] == [('Mathias', 7), ('Lvel', 7), ('Ismel', 2)]
+       and contrastar([['MATHIAS', 3, 2, 7], ['Lvel', 3, 2, 6]], tp) == [('Lvel', 7, 6), ('Ismel', 2, None)],
+       'la tabla que publica la liga, en texto, y dónde no coincide con la leída (sólo para comprobar)', str(tp))
+    ok(repasar([['9', 't', 1, 'JORNADA 1 marcos', 'Krish', 'JORNADA 1 marcos', 'directa', '']])[0][3:6] ==
+       ['marcos', 'Krish', 'marcos'], 'lo guardado como «JORNADA 1 marcos» vuelve a ser «marcos»')
+    # «## SE LA LLEVA MATO» (FDS Perú, J7): el mismo cierre que «## GANA MATO»
+    sl = leer_liga('fds-peru', ms('# <:FDSPERU:1> PEPE MUJICA <:vs:2> MATO <:FDSPERU:1> | JORNADA 7\n\nLRS:36\nMATO: 41\n\n'
+                                  'REPLICA:\nLRS: 5\nMATO: 6\n\n## SE LA LLEVA MATO'))
+    ok([x[3:7] for x in sl] == [['PEPE MUJICA', 'MATO', 'MATO', 'replica']], 'FDS: «SE LA LLEVA X» cierra, con su réplica',
+       str(sl))
     # 🏔️ FMH Andes, 29/10/2026 (Zetryko: «que no me detecta… y aparte los puntos»): tres cierres que no se leían
     ok(lados('# MARTÍNEZ🇺🇾VS DEUX🇨🇱')[:2] == ('MARTÍNEZ', 'DEUX'), 'el VS pegado a la bandera abre la batalla')
     _an = _u([{'id': '1', 't': 't1', 'content': '# OEP 🇨🇴 VS ZETRYKO 🇨🇱'},
@@ -4719,6 +4901,10 @@ def main():
         pass
     if '--auto' in sys.argv:
         return _self_check()
+    if '--tablas' in sys.argv:
+        print('\n══ LAS TABLAS QUE PUBLICA CADA LIGA, CONTRA LO LEÍDO ══\n')
+        comprobar_tablas()
+        return 0
     print('\n══ LAS LIGAS ══\n')
     correr(aplicar='--aplicar' in sys.argv)
     return 0
