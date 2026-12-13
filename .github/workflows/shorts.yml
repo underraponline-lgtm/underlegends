@@ -63,6 +63,20 @@ jobs:
           repository: underraponline-lgtm/motor
           ssh-key: ${{ secrets.MOTOR_KEY }}
           path: m
+      # 📊 LOS NÚMEROS DE INSTAGRAM, SOLOS, UNA VEZ POR SEMANA (Dlx, 13/12/2026: «Me gusta todo», sobre «que el robot lea solo
+      # los números de Instagram y diga si elige bien»): bot/ig_estadisticas.py --semanal lee sólo si toca —el domingo desde
+      # las 11 AM ET, o cualquier día si la última lectura tiene 7 días— y nunca de madrugada; las demás vueltas dicen «no
+      # toca» y siguen. Sólo lee (a R2); el resumen de los lunes lo cruza con lo que el robot sabía de cada short. Con su
+      # propio tope de tiempo y sin poder frenar lo que publica, que va después
+      - name: los números de Instagram, si toca
+        timeout-minutes: 6
+        continue-on-error: true
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          [ -n "$INSTAGRAM_TOKEN" ] || { echo "estadisticas: sin permiso"; exit 0; }
+          MOTOR_DIR="$GITHUB_WORKSPACE/m" python bot/ig_estadisticas.py --semanal 2>/dev/null | grep -E '^estadisticas:' || echo "estadisticas: no anduvo"
       - name: un short a YouTube
         env:
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
@@ -84,3 +98,17 @@ jobs:
           [ -n "$INSTAGRAM_TOKEN" ] || { echo "instagram: sin permiso"; exit 0; }
           export UL_RAIZ="$GITHUB_WORKSPACE"
           cd m && python instagram_calendario.py --turno 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"
+      # 🚨 Y SI UNA DE LAS DOS SE TRABÓ, UN DM A DLX (Dlx, 13/12/2026: «Me gusta todo», sobre «una alarma si YouTube o
+      # Instagram dejan de publicar»): los dos pasos de arriba no fallan a propósito, así que un permiso vencido dejaba el
+      # trabajo en verde y sin publicar, sin que nadie se enterara. Una vez por día, de tarde (nunca de madrugada): si hay un
+      # short esperando hace 24 h y en 24 h no salió ninguno, UN mensaje por red, que se EDITA si sigue trabada en vez de
+      # mandarse otro. No gasta cuota ni créditos: compara la fila con lo ya publicado. Nunca hace fallar el trabajo
+      - name: ¿se trabó alguna red?
+        if: success() || failure()
+        timeout-minutes: 3
+        continue-on-error: true
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          export UL_RAIZ="$GITHUB_WORKSPACE"
+          cd m && python vigia_redes.py 2>/dev/null | grep -E '^vigia:' || echo "vigia: no anduvo"
