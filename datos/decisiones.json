@@ -2481,6 +2481,20 @@
    "cuando": "2026-12-13 12:53 AM ET",
    "por": "el organizador, con el botón (<@958103803616444528>)",
    "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "snakeinsignia|SR|08/12|semifinales|colesito|juanpa": {
+   "ganador": "colesito",
+   "batalla": "SNAKE INSIGNIA · SR · 08/12 · semifinales · colesito 🆚 Juanpa 🇨🇴",
+   "cuando": "2026-12-13 3:53 PM ET",
+   "por": "el organizador, con el menú (<@694719521461764126>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "snakeinsignia|SR|08/12|semifinales|bau|road": {
+   "ganador": "ROAD",
+   "batalla": "SNAKE INSIGNIA · SR · 08/12 · semifinales · BAU 🆚 ROAD",
+   "cuando": "2026-12-13 3:53 PM ET",
+   "por": "el organizador, con el menú (<@694719521461764126>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
   }
  },
  "anuncios_fuera": {
