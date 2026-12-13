@@ -98,6 +98,22 @@ jobs:
           [ -n "$INSTAGRAM_TOKEN" ] || { echo "instagram: sin permiso"; exit 0; }
           export UL_RAIZ="$GITHUB_WORKSPACE"
           cd m && python instagram_calendario.py --turno 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"
+      # 🔗 MEJORES RIMAS CON EL LINK DE YOUTUBE (Dlx, 13/12/2026: «en mejores rimas, no quiero que el bot publique el video
+      # en sí, sino el link de YouTube del canal de la misma batalla; así el bot se ahorra duplicar un video y hacemos más
+      # visibilidad»). Al armar un evento, sus shorts quedan esperando en R2 (m/publicar_rimas.py); esta vuelta publica en
+      # cada canal de mejores rimas los que ya subieron a YouTube —el paso «un short a YouTube», de arriba— con su link
+      # (youtube.com/shorts/<id>: Discord le pone el reproductor). El que en 24 h no llegó a YouTube sale como video; el que
+      # YouTube borra por Content ID después del link se EDITA con el video. Los del socio no pasan por acá: salen como
+      # video al armar. De 3 a 11 AM ET no publica. Nunca hace fallar el trabajo; el registro dice sólo cuentas
+      - name: mejores rimas, con su link de YouTube
+        if: success() || failure()
+        timeout-minutes: 4
+        continue-on-error: true
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          export UL_RAIZ="$GITHUB_WORKSPACE"
+          cd m && python publicar_rimas.py --pendientes 2>/dev/null | grep -E '^rimas:' || echo "rimas: no anduvo"
       # 🚨 Y SI UNA DE LAS DOS SE TRABÓ, UN DM A DLX (Dlx, 13/12/2026: «Me gusta todo», sobre «una alarma si YouTube o
       # Instagram dejan de publicar»): los dos pasos de arriba no fallan a propósito, así que un permiso vencido dejaba el
       # trabajo en verde y sin publicar, sin que nadie se enterara. Una vez por día, de tarde (nunca de madrugada): si hay un
