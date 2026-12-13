@@ -81707,5 +81707,142 @@
    "min": 170,
    "v": 1
   }
+ },
+ "787": {
+  "dia": "2026-12-12",
+  "escala": "8-15",
+  "fecha": "12/12",
+  "links": [
+   "https://discord.com/channels/1283205153624952975/1337126410354950195/1581440679463100447"
+  ],
+  "n": 787,
+  "nombre": "RED BULL MINUTOS",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Salmón",
+       "CUARTOS•••",
+       "Molusco"
+      ],
+      "Salmón",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Mknoli",
+       "Dios"
+      ],
+      "Mknoli",
+      ""
+     ],
+     [
+      [
+       "Bledox",
+       "KZAONE"
+      ],
+      "Bledox",
+      ""
+     ],
+     [
+      [
+       "Saiko",
+       "VR"
+      ],
+      "Saiko",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Mknoli",
+       "Salmón"
+      ],
+      "Mknoli",
+      ""
+     ],
+     [
+      [
+       "Saiko",
+       "Bledox"
+      ],
+      "Saiko",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Saiko",
+       "Mknoli"
+      ],
+      "Saiko",
+      "ganador según #veredictos"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FVS",
+  "tabla": [
+   [
+    "Saiko",
+    "Campeón",
+    7500
+   ],
+   [
+    "Mknoli",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Bledox",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Salmón",
+    "Semifinal",
+    3500
+   ],
+   [
+    "CUARTOS•••",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "KZAONE",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Molusco",
+    "Cuartos",
+    2000
+   ],
+   [
+    "VR",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 61,
+   "v": 1
+  }
  }
 }

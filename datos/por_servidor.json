@@ -2249,6 +2249,20 @@
     }
    }
   },
+  "Bledox": {
+   "FVS": {
+    "duelos": "1/2",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 7000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "Bloody": {
    "ACAD": {
     "duelos": "3/5",
@@ -4630,12 +4644,12 @@
     "racha": "0/0"
    },
    "FVS": {
-    "duelos": "0/3",
-    "ev": 4,
+    "duelos": "0/4",
+    "ev": 5,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 45,
     "pod": 0,
-    "pts": 14600,
+    "pts": 18600,
     "racha": "0/0",
     "tg": {
      "llave": true
@@ -8894,6 +8908,20 @@
     "racha": "0/0"
    }
   },
+  "KZAONE": {
+   "FVS": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "Kain": {
    "SR": {
     "duelos": "0/1",
@@ -12977,6 +13005,21 @@
     "racha": "0/1"
    }
   },
+  "Mknoli": {
+   "FVS": {
+    "duelos": "3/4",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 10000,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
+   }
+  },
   "Mochi DG": {
    "ACAD": {
     "duelos": "0/2",
@@ -13065,12 +13108,12 @@
    },
    "FVS": {
     "duelos": "8/8",
-    "ev": 4,
+    "ev": 5,
     "oro": 3,
     "ovr": 49,
     "pod": 3,
-    "pts": 44188,
-    "racha": "3/3",
+    "pts": 48188,
+    "racha": "0/3",
     "tg": {
      "fin": 3,
      "fund": true,
@@ -16787,13 +16830,16 @@
     "racha": "0/0"
    },
    "FVS": {
-    "duelos": "2/4",
-    "ev": 2,
-    "oro": 0,
-    "ovr": 45,
-    "pod": 1,
-    "pts": 12375,
-    "racha": "0/0"
+    "duelos": "5/7",
+    "ev": 3,
+    "oro": 1,
+    "ovr": 47,
+    "pod": 2,
+    "pts": 27375,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1
+    }
    },
    "SGR": {
     "duelos": "",
@@ -16920,6 +16966,18 @@
     "pod": 0,
     "pts": 5775,
     "racha": "0/0"
+   },
+   "FVS": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 7000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    },
    "URBF": {
     "duelos": "0/1",
@@ -18993,6 +19051,18 @@
     "racha": "1/1",
     "tg": {
      "fin": 1
+    }
+   },
+   "FVS": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
     }
    },
    "URBF": {
@@ -22279,11 +22349,11 @@
   "•••CUARTOS•••": {
    "FVS": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
-    "ovr": 43,
+    "ovr": 44,
     "pod": 0,
-    "pts": 9300,
+    "pts": 13300,
     "racha": "0/0",
     "tg": {
      "nuevo": true

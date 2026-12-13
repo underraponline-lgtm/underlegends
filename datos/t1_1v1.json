@@ -2080,6 +2080,12 @@
   [782, "11/12", "FRZ", "semifinales", "Player", "Cinexfilo", "Player", "Cinexfilo"],
   [782, "11/12", "FRZ", "semifinales", "Sainos", "Mito", "Sainos", "Mito"],
   [782, "11/12", "FRZ", "tercer lugar", "Mito", "Cinexfilo", "Mito", "Cinexfilo"],
-  [782, "11/12", "FRZ", "final", "Sainos", "Player", "Sainos", "Player"]
+  [782, "11/12", "FRZ", "final", "Sainos", "Player", "Sainos", "Player"],
+  [787, "12/12", "FVS", "cuartos", "Mknoli", "Dios", "Mknoli", "Dios"],
+  [787, "12/12", "FVS", "cuartos", "Bledox", "KZAONE", "Bledox", "KZAONE"],
+  [787, "12/12", "FVS", "cuartos", "Saiko", "VR", "Saiko", "VR"],
+  [787, "12/12", "FVS", "semifinales", "Mknoli", "Salmón", "Mknoli", "Salmón"],
+  [787, "12/12", "FVS", "semifinales", "Saiko", "Bledox", "Saiko", "Bledox"],
+  [787, "12/12", "FVS", "final", "Saiko", "Mknoli", "Saiko", "Mknoli", "ganador según #veredictos"]
  ]
 }

@@ -775,6 +775,15 @@
 "temporada"
 ]
 },
+"saiko": {
+"rg": "",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "numberve": {
 "rg": "D",
 "c": [
@@ -904,15 +913,6 @@
 "thaniel": {
 "rg": "",
 "c": []
-},
-"saiko": {
-"rg": "",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "oriuz": {
 "rg": "D",
@@ -1065,12 +1065,12 @@
 "temporada"
 ]
 },
-"noone": {
-"rg": "E",
-"c": []
-},
 "vr": {
 "rg": "D",
+"c": []
+},
+"noone": {
+"rg": "E",
 "c": []
 },
 "ardean": {
@@ -8760,8 +8760,8 @@
 "tipo": "resnoche",
 "t": "2026-12-13T08:00:00Z",
 "dia": "2026-12-12",
-"eventos": 1,
-"part": 31,
+"eventos": 2,
+"part": 40,
 "campeones": [
 {
 "ev": "HEINEKEN FREE",
@@ -8789,46 +8789,57 @@
 "oasis"
 ]
 ]
+},
+{
+"ev": "RED BULL MINUTOS",
+"sv": "FVS",
+"ll": 787,
+"quien": [
+[
+"Saiko",
+"saiko"
+]
+]
 }
 ],
 "suman": [
+{
+"n": "Saiko",
+"k": "saiko",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "Mknoli",
+"k": "",
+"pts": 5000,
+"ev": 1
+},
 {
 "n": "Six",
 "k": "six",
 "pts": 5000,
 "ev": 1
-},
-{
-"n": "Agus",
-"k": "agus",
-"pts": 3750,
-"ev": 1
-},
-{
-"n": "Luzzano",
-"k": "luzzano",
-"pts": 3750,
-"ev": 1
 }
 ],
 "suben": [
 {
+"n": "Salmón",
+"k": "",
+"de": 536,
+"a": 462
+},
+{
+"n": "CUARTOS•••",
+"k": "",
+"de": 533,
+"a": 469
+},
+{
 "n": "Luzzano",
 "k": "luzzano",
 "de": 373,
-"a": 337
-},
-{
-"n": "Meta",
-"k": "",
-"de": 229,
-"a": 198
-},
-{
-"n": "tommyhilfiger1312🇾🇹",
-"k": "",
-"de": 565,
-"a": 535
+"a": 339
 }
 ],
 "sorpresas": [
@@ -8845,6 +8856,13 @@
 "que": "primer",
 "ev": "HEINEKEN FREE",
 "desde": 336
+},
+{
+"n": "Saiko",
+"k": "saiko",
+"que": "primer",
+"ev": "RED BULL MINUTOS",
+"desde": 92
 }
 ]
 }
@@ -9148,7 +9166,7 @@
 "volk": 0,
 "kuni": 0,
 "xervoe": 0,
-"saiko": 0,
+"saiko": 1,
 "afinn": 0,
 "keozz": 0,
 "fin": 1,

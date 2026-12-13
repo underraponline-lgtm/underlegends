@@ -712,6 +712,19 @@
    "vence": "2026-12-13T01:13:34+00:00",
    "vencido": false
   },
+  "Bledox": {
+   "avisado": "2026-12-12",
+   "chat": "2026-12-12",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-12T22:40:39+00:00",
+   "did": "",
+   "evento": "RED BULL MINUTOS",
+   "n": 787,
+   "sv": "FVS",
+   "vence": "2026-12-19T22:40:39+00:00",
+   "vencido": false
+  },
   "Bloody La Limerencia": {
    "avisado": "2026-12-12",
    "chat": "2026-12-12",
@@ -2575,6 +2588,19 @@
    "vence": "2026-12-11T20:57:59+00:00",
    "vencido": true
   },
+  "KZAONE": {
+   "avisado": "2026-12-12",
+   "chat": "2026-12-12",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-12T22:40:39+00:00",
+   "did": "800272272753033246",
+   "evento": "RED BULL MINUTOS",
+   "n": 787,
+   "sv": "FVS",
+   "vence": "2026-12-19T22:40:39+00:00",
+   "vencido": false
+  },
   "Kain": {
    "avisado": "2026-10-16",
    "chat": "2026-10-16",
@@ -3476,6 +3502,19 @@
    "sv": "DDF",
    "vence": "2026-10-26T01:35:44+00:00",
    "vencido": true
+  },
+  "Mknoli": {
+   "avisado": "2026-12-12",
+   "chat": "2026-12-12",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-12T22:40:39+00:00",
+   "did": "881053563554504704",
+   "evento": "RED BULL MINUTOS",
+   "n": 787,
+   "sv": "FVS",
+   "vence": "2026-12-19T22:40:39+00:00",
+   "vencido": false
   },
   "Mochi DG": {
    "avisado": "2026-11-09",
