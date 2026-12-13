@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-13T17:56:14+00:00",
+ "cuando": "2026-12-13T18:26:31+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9501,6 +9501,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "FMS",
+   "canal": "📢・anuncios",
+   "tit": "Hay cupos para reemplazar a un frestyler en a Leonar, hablenmen al md, sean activos por fa",
+   "tx": "",
+   "cuando": "2026-12-13T18:03:02",
+   "msg_id": "1581733201158869004",
+   "link": "https://discord.com/channels/1576312192322773173/1576320758165016587/1581733201158869004"
+  },
+  {
    "servidor": "SGR",
    "canal": "【📌】Anuncios",
    "tit": "VAMOOOO ARGENTINAAAAA 🇦🇷🇦🇷🇦🇷🇦🇷🇦🇷 🥹🥹🥹",
@@ -9760,15 +9769,6 @@
    "cuando": "2026-11-29T19:09:03",
    "msg_id": "1576676383306809406",
    "link": "https://discord.com/channels/1513624656538636459/1517230575369584821/1576676383306809406"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "⋆📢│🐔⋅Anuncios⋅📢",
-   "tit": "CLASIFICADOS RED BULL CABRANA INTERNACIONAL T.5",
-   "tx": "🇦🇷 BNA 🇦🇷 🇨🇴 JUASMIO 🇨🇴 🇦🇷 EPIK 🇦🇷 🇪🇸 CARLOSMO 🇪🇸 🇪🇸 MOTERA 🇪🇸 🇲🇽 JUPITER 🇲🇽 🇺🇾 MARTYNEZ 🇺🇾 🇦🇷 CATARSIS 🇦🇷 🇦🇷 PICHULA MC 🇦🇷 🇨🇱 XERVOE 🇨🇱 🇨🇱 ZAMO 🇨🇱 🇻🇪 CAMPEON RB TRICOLOR 🇨🇴 🇻🇪 SUBCAMPEON RB TRICOLOR 🇨🇴 🇪🇸 CAMPOY 🇪🇸 CAMP",
-   "cuando": "2026-11-28T22:58:29",
-   "msg_id": "1576371736738406630",
-   "link": "https://discord.com/channels/1467763447117778989/1553080521096044584/1576371736738406630"
   }
  ],
  "inscripciones": [
