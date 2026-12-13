@@ -89,7 +89,9 @@ MODULOS = ('worker.js', 'avisos.js', 'llave_vivo.js', 'antiraid.js', 'crews.js',
            # 🙋 `presentate.js` desde el 28/11/2026 («preséntate» en DRA): lo importan worker.js y avisos.js
            'presentate.js',
            # 🛍️ `tienda_dc.js` desde el 28/11/2026 (la Tienda en el canal de DRA): la importan avisos.js y buzon_botones.js
-           'tienda_dc.js')
+           'tienda_dc.js',
+           # ⚖️ `jurado.js` desde el 13/12/2026 (El Jurado en vivo: su opinión de cada batalla): avisos.js y worker.js
+           'jurado.js')
 #: de dónde sale cada módulo, si no está en `bot/` con su nombre. 🔑 `llave_vivo.js` es EL lector de la página
 #: (`bot/paginas/llave_vivo.js`): el vigía lo usa para «te toca» (`turnos()` en avisos.js). Un solo archivo para
 #: los dos —si fueran dos copias, la página y el aviso leerían distinto la misma llave—

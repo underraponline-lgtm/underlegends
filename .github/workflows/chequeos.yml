@@ -108,6 +108,8 @@ jobs:
         run: |
           node bot/avisos_prueba.mjs
           node bot/probar_local.mjs
+          # ⚖️ El Jurado en vivo (13/12/2026): la opinión, los botones, el modal y el cierre. Con Node 20 sólo lo puro
+          node bot/jurado_prueba.mjs
           # 🛡️ el anti-raid: lo de DDF se avisa, una vez, y nunca actúa solo
           node bot/antiraid_prueba.mjs
           # 🏟️ el lector de las batallas de liga en vivo: los mismos casos que el `--auto` de bot/ligas.py

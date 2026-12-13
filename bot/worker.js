@@ -94,6 +94,8 @@ import * as FAQ from './faq_dc.js';
 import * as RG from './regreso.js';
 // 🃏 la ranura de cada pieza: un efecto va en la de SU carta (28/11/2026)
 import { ranuraDe as ranuraPieza } from './tienda.js';
+// ⚖️ El Jurado en vivo (13/12/2026): el largo del comentario de su modal. Ver bot/jurado.js
+import { JU_COM_MAX } from './jurado.js';
 const ayudaVD =(env, ctx) => ({ frenado, espera, aviso, pensandoYEditar, enMadrugada,
   anotar: (id, nick, user, glob) => anotar(env, ctx, id, nick, user, glob, VD.GUILD_DRA, 'yo') });
 export { Avisos };
@@ -1111,7 +1113,9 @@ async function votoChat(env, did, id, lado) {
     return '🗳️ ' + (j.cambio ? 'Cambiaste tu voto: ahora vas con' : 'Votaste por') + ' **' + j.nombre + '**, que tiene el '
       + pct + ' % de ' + n + (n === 1 ? ' voto' : ' votos') + '. En el mensaje se ve en un minuto.';
   }
-  return '🗳️ ' + ({ cerrada: 'Ese voto ya cerró: la batalla se jugó.', 'no existe': 'Ese voto ya no existe.' }[j.error]
+  return '🗳️ ' + ({ cerrada: 'Ese voto ya cerró: la batalla se jugó.', 'no existe': 'Ese voto ya no existe.',
+    // ⚖️ ya opinó El Jurado de esta batalla (13/12/2026): desde ahí se le contesta a él
+    jurado: 'Ese voto ya cerró: El Jurado dio su opinión. Dile si estás de acuerdo con sus botones.' }[j.error]
     || 'No pude anotar tu voto: prueba de nuevo.');
 }
 
@@ -6092,6 +6096,25 @@ export default {
         }
         return aviso('✏️ ¡Gracias! Le llegó a la Liga: lo revisa y lo corrige.');
       }
+      // ⚖️ 💬 el comentario a El Jurado (`jm:<id>`, 13/12/2026): privado, va al Dashboard de Dlx. «Un momento» primero
+      if (que === 'jm') {
+        const esperarJc = frenado(idDe(i), 'click');
+        if (esperarJc) return espera(esperarJc);
+        const did = idDe(i);
+        if (!did) return aviso('No pude saber quién eres: prueba de nuevo.');
+        const campo = (cid) => {
+          for (const f of (i.data.components || [])) {
+            for (const c of (f.components || [f.component]).filter(Boolean)) if (c.custom_id === cid) return String(c.value || '');
+          }
+          return '';
+        };
+        const texto = campo('txt').replace(/\s+/g, ' ').trim().slice(0, JU_COM_MAX);
+        if (texto.length < 3) return aviso('Cuéntanos qué viste: con unas palabras alcanza.');
+        return pensandoYEditar(i, ctx, async () => {
+          const r = await alObjeto(env, 'ju-comentar', { quien: did, id: String(qg || ''), texto });
+          return V.avisoMsg((r && r.txt) || 'No pude anotarlo: prueba de nuevo.');
+        });
+      }
       if (que !== 'vm') return aviso('Ya no pude leer eso: prueba de nuevo.');
       const esperarVm = frenado(idDe(i), 'click');
       if (esperarVm) return espera(esperarVm);
@@ -6404,6 +6427,29 @@ export default {
         // 🎁 y los que dan algo (el drop del día, la vitrina, tu tarjeta: bot/buzon_botones.js), con «un momento» primero
         return BZ.botonWorker(i, env, ctx, { pensando: (t) => pensandoYEditar(i, ctx, t),
           tarjeta: (id) => tarjetaBuzon(env, id, i.guild_id) });
+      }
+
+      // ── ⚖️ El Jurado (13/12/2026): `ju:<id>:s|n|c` (ver bot/jurado.js) ───────────────────────────────────────────────
+      // ✅/❌ anotan el voto con «un momento» primero —el objeto dormido tarda ~4 s y Discord da 3— y la respuesta la ve
+      // sólo quien vota. 💬 abre el modal directo, sin preguntarle nada al objeto: sale a tiempo aunque esté dormido
+      if (que === 'ju') {
+        const esperarJu = frenado(idDe(i), 'click');
+        if (esperarJu) return espera(esperarJu);
+        const did = idDe(i);
+        if (!did) return aviso('No pude saber quién eres: prueba de nuevo.');
+        if (!/^[0-9a-f]{12}$/.test(quien || '')) return aviso('Ese botón ya no anda.');
+        if (extra === 'c') {
+          return new Response(JSON.stringify({ type: 9, data: { custom_id: `jm:${quien}`, title: '💬 ¿Qué viste tú?',
+            components: [{ type: 1, components: [{ type: 4, custom_id: 'txt', style: 2, required: true, min_length: 3,
+              max_length: JU_COM_MAX, label: 'Tu opinión (sólo la lee la Liga)',
+              placeholder: 'Ej.: la segunda ronda la ganó Bea por los remates' }] }] } }),
+          { headers: { 'content-type': 'application/json' } });
+        }
+        if (extra !== 's' && extra !== 'n') return aviso('Ese botón ya no anda.');
+        return pensandoYEditar(i, ctx, async () => {
+          const r = await alObjeto(env, 'ju-votar', { quien: did, id: quien, v: extra });
+          return V.avisoMsg((r && r.txt) || 'No pude anotar tu voto: prueba de nuevo.');
+        });
       }
 
       if (que === 'qg') {
