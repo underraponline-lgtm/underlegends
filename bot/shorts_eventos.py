@@ -51,6 +51,16 @@ quien haya entregado en el medio. `entregas()` lo anotaba en el último encabeza
 nueva que todavía espera sus batallas. Medido sobre las 40 entregas del 04 al 13/12 no había pasado con un batallas.json
 —todos llegaron a menos de 17 s de su encabezado—, pero sí con un «No pude separar» (CYPHERHOOD del 09/12, anotado en la
 entrega de las 00:53). En el motor, el guion se busca por su hora de inicio y los clips por su nombre.
+🔁 LO QUE NO ENTRA EN UNA CORRIDA SIGUE EN OTRA (Dlx, 13/12/2026: «que no haya un mínimo pero tampoco un máximo en los
+shorts que generen los eventos: si hay rimas buenas, que genere todo lo que tenga que generar»). Sin tope por evento, una
+noche buena puede pedir más shorts de los que entran en los 340 min de `procesar` (~20–25 min cada uno). El motor los arma
+en el orden del puntaje, para de arrancar a los 240 min y deja anotado lo que falta (seguir.py del motor), y su registro
+dice sólo «  quedan: N shorts para la próxima corrida». Con eso esta grabación queda `sigue` y se lanza OTRA corrida de la
+misma entrega, que arma sólo lo que faltaba, con su propio id («<evento>-p2»): nada se sube dos veces. No es una segunda
+vuelta: la que sigue no gasta la única repetición que tiene cada grabación si sale mal, y si se cae, se repite como
+cualquiera. Las nuevas pasan primero (como con las segundas vueltas), y como mucho `SIGUE_MAX` corridas por grabación:
+si todavía quedan, va al parte de la noche. Si el motor ve que el evento ya se armó entero (una corrida de más), termina
+enseguida con «causa: completo», que acá es una corrida bien.
 Uso: python bot/shorts_eventos.py [--aplicar]   (sin --aplicar dice qué haría)   ·   --auto: el self-check, sin red"""
 import json
 import os
@@ -156,7 +166,9 @@ def esperando(xs, ts):
 # cuando cambia el código del motor. El texto es lo que lee Dlx, en palabras y sin nombres
 CAUSAS = {
     'red': ('si', 'se cortó la red o la máquina de GitHub'),
-    'tiempo': ('codigo', 'se pasó del tiempo máximo de la corrida'),
+    # ⏱️ 'si' desde el 13/12/2026 (antes 'codigo'): el motor anota lo que falta DESPUÉS de subir (seguir.py), así que
+    # repetirla no repite lo subido: sigue desde ahí, o rehace la parte que no llegó a subirse, con el mismo id
+    'tiempo': ('si', 'se pasó del tiempo máximo de la corrida'),
     'sin-entrega': ('no', 'no llegaron sus batallas: la entrega no está en Logs'),
     'sin-batallas': ('no', 'no llegaron sus batallas: ULAYA no pudo separarlas y acá tampoco'),
     # ⚠️ 'codigo' y no 'no': de 5 grabaciones con todo frenado, UNA salió en la segunda vuelta con el MISMO commit del
@@ -222,6 +234,22 @@ def causa(log, conclusion='', fallo='', minutos=0):
     return c('otra')
 
 
+SIGUE_MAX = 6          # corridas por grabación, contando la primera: ~9 shorts cada una, de sobra para una llave de 32
+
+
+def quedan_de(log):
+    """🔁 Cuántos shorts dejó el motor para la próxima corrida («quedan: N shorts para la próxima corrida»), o 0."""
+    import re
+    q = re.findall(r'quedan: (\d+) shorts para la próxima corrida', log or '')
+    return int(q[-1]) if q else 0
+
+
+def completo_de(log):
+    """🔁 ¿El motor vio que el evento ya se había armado entero en corridas anteriores («causa: completo»)?"""
+    import re
+    return bool(re.search(r'causa: completo\b', log or ''))
+
+
 def frenados(n):
     """«los 4 frenados por los revisores» / «el único short, frenado por los revisores»"""
     n = int(n or 0)
@@ -245,8 +273,9 @@ def _gh(*a):
 def resultado(run):
     """('corriendo', None) · ('bien', n listos) · ('mal', n listos o None). Deja en `ULTIMO_AUDIOS` cuántas batallas
     subió en audio (`archivo_reels.audios()` lo imprime), o None si la corrida no lo dijo"""
-    global ULTIMO_AUDIOS, ULTIMO_CAUSA, ULTIMO_MOTOR
+    global ULTIMO_AUDIOS, ULTIMO_CAUSA, ULTIMO_MOTOR, ULTIMO_QUEDAN
     ULTIMO_AUDIOS = ULTIMO_CAUSA = ULTIMO_MOTOR = None
+    ULTIMO_QUEDAN = 0
     j = _gh('run', 'view', str(run), '-R', REPO, '--json', 'status,conclusion,jobs,startedAt,updatedAt')
     if not j:
         return 'corriendo', None
@@ -260,6 +289,7 @@ def resultado(run):
     au = [int(x) for x in re.findall(r'(\d+) batallas en audio', log)]
     ULTIMO_AUDIOS = au[-1] if au else None
     ULTIMO_MOTOR = motor_de(log)
+    ULTIMO_QUEDAN = quedan_de(log)
     fallo = next((st.get('name') or '' for jb in j.get('jobs') or [] for st in jb.get('steps') or []
                   if st.get('conclusion') == 'failure'), '')
     try:
@@ -272,6 +302,9 @@ def resultado(run):
     # 🧱 una noche floja da 0 shorts A PROPÓSITO (el piso de calidad del motor, Dlx 01/12/2026: «sí, eso de los shorts es muy
     # buena idea»): «piso: 0 de N batallas llegan» es una corrida bien, no una falla que se reintenta y avisa por DM
     if j.get('conclusion') == 'success' and not n and re.search(r'piso: 0 de \d+ batallas llegan', log):
+        return 'bien', 0
+    # 🔁 el evento ya estaba armado entero (seguir.py del motor): una corrida de más que no hizo nada, a propósito
+    if j.get('conclusion') == 'success' and completo_de(log):
         return 'bien', 0
     return ('bien' if j.get('conclusion') == 'success' and n else 'mal'), n
 
@@ -316,6 +349,7 @@ def _hora_et(t):
 
 
 ULTIMO_AUDIOS = ULTIMO_CAUSA = ULTIMO_MOTOR = None
+ULTIMO_QUEDAN = 0
 
 
 def noche(ahora=None):
@@ -363,20 +397,29 @@ def avisar_partes(E, mandar=None):
     return hechos
 
 
-def terminar(E, i, v, est, n, audios=None, cau=None, motor=None, ahora=None):
+def terminar(E, i, v, est, n, audios=None, cau=None, motor=None, ahora=None, quedan=0):
     """♻️ Anota cómo salió la corrida de la grabación `i` y decide qué sigue (ver el docstring). Sin red. Devuelve la
-    línea nueva del parte, o ''."""
+    línea nueva del parte, o ''. `quedan`: los shorts que el motor dejó para la próxima corrida (seguir.py)."""
     v['res'], v['listos'] = est, n
     if audios is not None:
         v['audios'] = audios
     if motor and int(v.get('run') or 0) >= int((E.get('motor') or {}).get('run') or 0):
         E['motor'] = {'run': v.get('run'), 'sha': motor}
     falla = ''
+    # 🔁 lo que no entró sigue en otra corrida, salga bien o mal ésta (lo que falta son OTRAS batallas), hasta SIGUE_MAX
+    tramo = int(v.get('tramo') or 1)
+    sigue = bool(quedan) and tramo < SIGUE_MAX
+    if quedan:
+        v['quedan'] = quedan
+    if sigue:
+        v['sigue'] = True
     if est == 'mal':
         k, txt = cau or ('otra', CAUSAS['otra'][1])
         v['causa'] = k
         repetir = CAUSAS.get(k, CAUSAS['otra'])[0]
-        if v['como'] == 'pedido':
+        if sigue:
+            falla = txt + ': lo que faltaba sigue en otra corrida'
+        elif v['como'] in ('pedido', 'sigue'):
             if repetir == 'si' or (repetir == 'codigo' and not motor):
                 v['rehacer'] = True            # queda anotada: si hay otra corriendo, la segunda vuelta espera su turno
             elif repetir == 'codigo':
@@ -390,6 +433,9 @@ def terminar(E, i, v, est, n, audios=None, cau=None, motor=None, ahora=None):
         falla = 'salieron %d shorts pero ninguna batalla en audio' % n
     elif est == 'bien' and v['como'] == 'reintento' and v.get('falla'):
         falla = '✅ en la segunda vuelta salió: %d shorts' % (n or 0)
+    if quedan and not sigue:
+        falla = (falla + ' · ' if falla else '') + 'quedaron %d shorts sin armar: ya van %d corridas de este evento' % (
+            quedan, tramo)
     if falla and falla != v.get('falla'):
         v['falla'], v['avisado'] = falla, False
         # la noche de la GRABACIÓN (su entrega, en UTC), no la de cuando se vio cómo salió: una segunda vuelta que
@@ -400,6 +446,16 @@ def terminar(E, i, v, est, n, audios=None, cau=None, motor=None, ahora=None):
         except (KeyError, ValueError):
             v.setdefault('dia', noche(ahora))
     return falla
+
+
+def lanzada(antes, t, como, run):
+    """La fila de una grabación recién lanzada: lo que hay que recordar de antes (el parte, la causa, la corrida
+    anterior) y, si es una que sigue, en qué corrida va (`tramo`). Sin `sigue`, `rehacer` ni `espera`: ya se lanzó."""
+    tramo = int(antes.get('tramo') or 1) + (1 if como == 'sigue' else 0)
+    return dict({'t': t, 'como': como, 'run': run},
+                **{k: antes[k] for k in ('falla', 'dia', 'avisado', 'causa') if k in antes},
+                **({'run1': antes['run']} if antes.get('run') else {}),
+                **({'tramo': tramo} if tramo > 1 else {}))
 
 
 def main():
@@ -413,14 +469,15 @@ def main():
     else:
         # ♻️ cómo salieron las que se lanzaron
         for i, v in E['vistos'].items():
-            if v.get('como') not in ('pedido', 'reintento') or not v.get('run') or v.get('res'):
+            if v.get('como') not in ('pedido', 'reintento', 'sigue') or not v.get('run') or v.get('res'):
                 continue
             est, n = resultado(v['run'])
             if est == 'corriendo':
                 continue
-            falla = terminar(E, i, v, est, n, ULTIMO_AUDIOS, ULTIMO_CAUSA, ULTIMO_MOTOR)
-            print('🎬 la corrida de una grabación terminó: %s (%s shorts)%s' % (
-                est, n if n is not None else '?', (' · ' + ULTIMO_CAUSA[0]) if est == 'mal' and ULTIMO_CAUSA else ''))
+            falla = terminar(E, i, v, est, n, ULTIMO_AUDIOS, ULTIMO_CAUSA, ULTIMO_MOTOR, quedan=ULTIMO_QUEDAN)
+            print('🎬 la corrida de una grabación terminó: %s (%s shorts)%s%s' % (
+                est, n if n is not None else '?', (' · ' + ULTIMO_CAUSA[0]) if est == 'mal' and ULTIMO_CAUSA else '',
+                (' · quedan %d para otra corrida' % ULTIMO_QUEDAN) if ULTIMO_QUEDAN else ''))
             if falla:
                 print('🚨 al parte de la noche: %s' % falla)
         # 🛠️ las que se rompieron esperan código nuevo: si una corrida posterior trae otro commit del motor, segunda vuelta
@@ -443,7 +500,10 @@ def main():
         import datetime as dt
         hace2h = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=2)).isoformat()[:16]
         llegando = sum(1 for i, t, lista in xs if not lista and i not in E['vistos'] and t >= hace2h)
-        fila = [(i, t, 'pedido') for i, t in nuevas] + [(i, t, 'reintento') for i, t in rehacer]
+        # 🔁 las que siguen (lo que no entró en su corrida) van después de las nuevas y antes de las segundas vueltas
+        siguen = [(i, v['t']) for i, v in E['vistos'].items() if v.get('sigue')]
+        fila = [(i, t, 'pedido') for i, t in nuevas] + [(i, t, 'sigue') for i, t in siguen] + \
+            [(i, t, 'reintento') for i, t in rehacer]
         if not fila:
             print('🎬 ninguna grabación nueva' + (' (%d llegando)' % llegando if llegando else ''))
         elif ocupado():
@@ -457,11 +517,10 @@ def main():
                 print('⚠️ no se pudo lanzar procesar: queda para la próxima corrida')
             elif APLICAR:
                 antes = E['vistos'].get(i) or {}
-                E['vistos'][i] = dict({'t': t, 'como': como, 'run': run},
-                                      **{k: antes[k] for k in ('falla', 'dia', 'avisado', 'causa') if k in antes},
-                                      **({'run1': antes['run']} if antes.get('run') else {}))
+                E['vistos'][i] = lanzada(antes, t, como, run)
             if run is not None:
                 print('🎬 procesar lanzado para 1 grabación' + (' (segunda vuelta)' if como == 'reintento' else '')
+                      + (' (sigue: lo que no entró en la corrida anterior)' if como == 'sigue' else '')
                       + (' (sin --aplicar: no se lanzó)' if not APLICAR else '')
                       + (' · %d más en la fila' % (len(fila) - 1) if len(fila) > 1 else ''))
     if APLICAR:
@@ -563,6 +622,29 @@ def _auto():
     f = E['vistos']['f'] = {'t': '2026-12-12T08:00', 'como': 'reintento', 'run': 16}
     terminar(E, 'f', f, 'mal', 0, cau=k['frenados'], motor='m2', ahora=ahora)
     mira(f['falla'] == 'salió mal dos veces: los 4 frenados por los revisores', 'dos veces mal: la causa en palabras')
+    # 🔁 lo que no entró en una corrida (sin tope de shorts por evento, 13/12/2026)
+    reg = ('· fabricar (03:10 UTC)\n· subir (06:50 UTC)\n4 listos · 1 frenados\n'
+           '  quedan: 3 shorts para la próxima corrida (parte 2)\n')
+    gh = ''.join('procesar\tUNKNOWN STEP\t2026-12-14T05:2%d:07.1Z %s\n' % (j, x) for j, x in enumerate(reg.splitlines()))
+    mira(quedan_de(gh) == 3 and quedan_de('4 listos · 0 frenados\n') == 0, 'cuántos quedan, también con el prefijo de gh')
+    mira(completo_de('procesar\tX\t2026Z   causa: completo\n') and not completo_de(reg), 'el evento ya armado entero')
+    S = {'vistos': {}}
+    s1 = S['vistos']['s'] = {'t': '2026-12-14T02:00', 'como': 'pedido', 'run': 20}
+    mira(terminar(S, 's', s1, 'bien', 4, quedan=3, ahora=ahora) == '' and s1.get('sigue') and not s1.get('rehacer'),
+         'salió bien y quedan 3: sigue en otra corrida, sin parte')
+    s2 = S['vistos']['s'] = lanzada(s1, s1['t'], 'sigue', 21)
+    mira(s2['tramo'] == 2 and s2['run1'] == 20 and not s2.get('sigue'), 'la que sigue: corrida 2, sin la marca')
+    mira(terminar(S, 's', s2, 'mal', 0, cau=k['frenados'], motor='m1', quedan=2, ahora=ahora).endswith('sigue en otra corrida')
+         and s2.get('sigue') and not s2.get('espera') and not s2.get('rehacer'),
+         'frenados y todavía quedan: sigue igual (lo que falta son otras batallas)')
+    s3 = lanzada(s2, s2['t'], 'sigue', 22)
+    terminar(S, 's', s3, 'mal', None, cau=k['red-bajar'], motor='m1', ahora=ahora)
+    mira(s3['tramo'] == 3 and s3.get('rehacer') and not s3.get('falla', '').startswith('salió mal dos veces'),
+         'la que sigue y se cae: tiene su segunda vuelta, como una nueva')
+    s4 = dict(lanzada(s3, s3['t'], 'reintento', 23), tramo=SIGUE_MAX)
+    f4 = terminar(S, 's', s4, 'bien', 2, quedan=5, ahora=ahora)
+    mira(not s4.get('sigue') and 'quedaron 5 shorts sin armar' in f4, 'con SIGUE_MAX corridas no se lanza otra: va al parte')
+    mira(CAUSAS['tiempo'][0] == 'si', 'cortada por el tiempo: se repite (sigue desde lo que ya subió)')
     # 🧩 lo que ULAYA manda tarde, a la entrega que lo espera
     m = lambda i, t, txt='', *adj: {'id': i, 'timestamp': t, 'author': {'id': ULAYA}, 'content': txt,
                                     'attachments': [{'filename': x} for x in adj]}
