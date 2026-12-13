@@ -2,7 +2,10 @@
 """🎬 AUTORIZAR UNA VEZ PARA SUBIR VIDEOS AL CANAL DE YOUTUBE (Dlx, 25/11/2026: «dale x youtube»).
 
     python herramientas/youtube_autorizar.py          abre el navegador, entras con la cuenta DUEÑA del canal y aceptas
-    python herramientas/youtube_autorizar.py --ver    dice a qué canal sube el permiso guardado, sin pedir nada
+    python herramientas/youtube_autorizar.py --ver    dice a qué canal sube el permiso guardado, sin pedir nada, y qué
+                                                     permisos tiene
+    python herramientas/youtube_autorizar.py --secreto    autoriza (si al token le falta un permiso) y carga el token en
+                                                     el secreto YOUTUBE_TOKEN de underlegends con `gh`, sin mostrarlo
     python herramientas/youtube_autorizar.py --solo-mirar   abre la pantalla de consentimiento para sacarle captura (la
                                                      auditoría de YouTube la pide, 26/11/2026) y NO guarda nada: el
                                                      token que ya anda —el del secreto YOUTUBE_TOKEN— no se toca
@@ -17,8 +20,15 @@ token en `youtube_token.json`; la contraseña nunca pasa por acá.
      VENCE A LOS 7 DÍAS y la subida se cae sola una semana después. Sin verificar está bien para uso propio: Google
      muestra «Google hasn't verified this app» → Advanced → Go to liga-global (unsafe). Es la app del proyecto.
 
-⚠️ POR QUÉ DOS PERMISOS Y NO MÁS: `youtube.upload` deja subir videos (y nada más: no borra, no edita lo que ya está) y
-`youtube.readonly` deja comprobar a QUÉ canal sube (`--ver`). No se pide `youtube` entero: ese permiso borra videos.
+⚠️ LOS PERMISOS: `youtube.upload` deja subir videos y `youtube.readonly` comprobar a QUÉ canal sube (`--ver`) y preguntar
+cómo está un video. 🗑️ DESDE EL 13/12/2026 TAMBIÉN `youtube.force-ssl`, el que deja BORRAR (Dlx: «Creo que el #1 lo
+deberíamos quitar, debido a que mejor solución sería sólo borrarlo»): un short de más de 1 minuto con un reclamo de
+Content ID queda bloqueado en todo el mundo, y el motor (shorts_youtube.seguir_contentid) lo borra del canal. Hasta el
+13/12 esta línea decía «no se pide `youtube` entero: ese permiso borra videos»; ahora borrar es justo lo que se pide.
+Sigue sin pedirse `youtube` entero: `force-ssl` alcanza para videos.delete y es el que nombra la documentación.
+⚠️ El token de antes NO tiene el permiso nuevo: hay que volver a correr esto (sin `--ver`) y cargar el token nuevo en el
+secreto YOUTUBE_TOKEN de GitHub (`--secreto` lo hace, sin mostrarlo). Mientras tanto el motor sigue subiendo igual y,
+si un short queda bloqueado, lo anota «sin permiso» y no lo intenta.
 
 ⚠️ `youtube_token.json` ES UN SECRETO: está en `.gitignore` y lo busca `herramientas/secretos_en_git.py`. Si entra al
 historial no alcanza con borrarlo: se revoca en myaccount.google.com/permissions y se vuelve a autorizar.
@@ -39,7 +49,9 @@ BASE = os.path.dirname(SCR)
 CLIENTE = next((p for p in (os.path.join(BASE, 'youtube_client.json'), os.path.join(BASE, 'oauth_client.json')) if os.path.exists(p)),
                os.path.join(BASE, 'youtube_client.json'))
 TOKEN = os.path.join(BASE, 'youtube_token.json')
-SCOPES = ['https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube.readonly']
+SCOPES = ['https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube.readonly',
+          'https://www.googleapis.com/auth/youtube.force-ssl']           # 🗑️ borrar (13/12/2026): ver arriba
+REPO = 'underraponline-lgtm/underlegends'                              # donde vive el secreto YOUTUBE_TOKEN
 
 
 def _guardar(cred):
@@ -57,8 +69,10 @@ def credencial(interactivo=False):
     from google.auth.transport.requests import Request
     cred = None
     if os.path.exists(TOKEN) and '--solo-mirar' not in sys.argv:     # mirar: siempre la pantalla, sin leer el guardado
-        cred = Credentials.from_authorized_user_file(TOKEN, SCOPES)
-        # (como en sheet/autorizar.py: los permisos se leen del archivo, no de lo que se pide)
+        # (como en sheet/autorizar.py: los permisos se leen del archivo, no de lo que se pide). ⚠️ Sin pasarle SCOPES: con
+        # ellos el refresh pide también los que el token no tiene y Google contesta invalid_scope (13/12/2026: al sumar
+        # force-ssl, `--ver` con el token viejo habría dicho «ya no sirve» sobre un token que sube bien)
+        cred = Credentials.from_authorized_user_file(TOKEN)
         dados = set(json.load(io.open(TOKEN, encoding='utf-8')).get('scopes') or ())
         if set(SCOPES) - dados:
             cred = None if interactivo else cred
@@ -102,6 +116,28 @@ def canales(cred):
     return [(x['id'], x['snippet']['title']) for x in r.json().get('items') or []]
 
 
+def faltan(cred):
+    """Los permisos de SCOPES que el token no tiene, por su nombre corto (lo dice el token mismo)."""
+    return sorted(s.rsplit('/', 1)[-1] for s in set(SCOPES) - set(getattr(cred, 'scopes', None) or ()))
+
+
+def al_secreto():
+    """🔑 El token, al secreto YOUTUBE_TOKEN de GitHub con `gh secret set` por la entrada estándar: nunca pasa por la
+    pantalla ni por la línea de comandos. True si `gh` dijo que sí."""
+    import subprocess
+    try:
+        with io.open(TOKEN, 'rb') as f:
+            r = subprocess.run(['gh', 'secret', 'set', 'YOUTUBE_TOKEN', '-R', REPO], stdin=f, capture_output=True, timeout=60)
+    except (OSError, subprocess.SubprocessError) as e:
+        print('   ❌ no pude correr `gh` (%s): ¿está instalado y con sesión? (`gh auth status`)' % type(e).__name__)
+        return False
+    if r.returncode:
+        print('   ❌ `gh` no pudo cargar el secreto (código %d)' % r.returncode)
+        return False
+    print('   🔑 cargado en el secreto YOUTUBE_TOKEN de %s' % REPO)
+    return True
+
+
 def main():
     try:
         sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -118,7 +154,15 @@ def main():
         return 1
     for cid, t in cs:
         print('   ✅ sube a: %s (%s)' % (t, cid))
+    f = faltan(cred)
+    print('   permisos: %s' % ', '.join(s.rsplit('/', 1)[-1] for s in sorted(cred.scopes or ())) +
+          ('   ⚠️ le falta: %s (corre esto sin --ver)' % ', '.join(f) if f else ''))
     print('   🔑 guardado en youtube_token.json (ignorado por git)' if not ver else '   (sin pedir nada)')
+    if '--secreto' in sys.argv and not ver:
+        if f:
+            print('   ❌ no se carga al secreto: al token le falta %s' % ', '.join(f))
+            return 1
+        return 0 if al_secreto() else 1
     return 0
 
 
