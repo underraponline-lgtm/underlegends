@@ -9,6 +9,13 @@ on:
         description: desde cuándo (UTC, 2026-11-23T21:00)
         required: true
         type: string
+      # 🔁 a mano: si el evento ya se armó (entero o en partes, seguir.py del motor), la corrida termina sin hacer nada
+      # para no subir dos veces lo mismo. Marcado, empieza de cero como antes (vuelve a elegir y a subir)
+      de_cero:
+        description: empezar de cero aunque el evento ya se haya armado
+        required: false
+        type: boolean
+        default: false
 
 concurrency:
   group: procesar
@@ -54,6 +61,7 @@ jobs:
       - name: procesar
         env:
           DESDE: ${{ inputs.desde }}
+          SEGUIR: ${{ inputs.de_cero && '0' || '1' }}
           # 📺 el permiso para subir el evento completo al canal (privado): se escribe en un archivo de la máquina y nunca se imprime
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
         run: |
