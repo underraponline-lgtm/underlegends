@@ -1,0 +1,72 @@
+{
+ "_leeme": "La apertura oficial de DRA, el lunes 21/12/2026 (Dlx, 13/12/2026: «anuncia que el lunes oficialmente se abre DRA para todos y va a haber actividad, el próximo lunes no mañana»). Mismo formato que el de los 3.000: componentes V2, la mención afuera y arriba, el flyer debajo de todo. Sólo promete lo que ya corre solo (13/12: dinámica del día, juegos de ULAYA, busco batalla, impoescritas, eventos): las actividades en voz del flyer «Actividades» todavía no tienen quién las lleve.",
+ "flags": 32768,
+ "components": [
+  {
+   "type": 10,
+   "content": ""
+  },
+  {
+   "type": 17,
+   "accent_color": 14947187,
+   "components": [
+    {
+     "type": 10,
+     "content": "# 🔓 El lunes 21/12 abrimos DRA para todos\nYa tenemos fecha. **El lunes 21 de diciembre** abrimos oficialmente Discord Rap Español, y desde ese día va a haber **actividad todos los días**.\n\nLes dije que la espera iba a valer la pena. Ya casi."
+    },
+    {
+     "type": 14,
+     "divider": true,
+     "spacing": 1
+    },
+    {
+     "type": 10,
+     "content": "## 🎯 Lo que vas a encontrar\n🎲 **Una dinámica distinta cada día**, en dinámicas y retos\n🧠 **Retos en vivo con ULAYA**: Kahoot de la Liga, Adivina el freestyler y ¿Recuerdas cuando…?, con premio para quien gana\n⚔️ **Busco batalla**: encuentra rival al toque, en voz o por escrito\n✍️ **Impoescritas**: batallas escritas, con su propia tabla\n🏆 **Eventos de DRA** durante la semana"
+    },
+    {
+     "type": 14,
+     "divider": true,
+     "spacing": 1
+    },
+    {
+     "type": 10,
+     "content": "## 📣 Trae a tu gente\nMientras más seamos, mejores las batallas. Invita a quien rapee contigo y nos vemos el lunes.\n-# Dlx · dueño y jefe del staff de Discord Rap Español"
+    },
+    {
+     "type": 1,
+     "components": [
+      {
+       "type": 2,
+       "style": 5,
+       "label": "Invita a alguien",
+       "url": "https://discord.gg/5jUM3WXDXe",
+       "emoji": {
+        "name": "🎤"
+       }
+      },
+      {
+       "type": 2,
+       "style": 5,
+       "label": "La Liga",
+       "url": "https://underlegends.pages.dev",
+       "emoji": {
+        "name": "🌎"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": 12,
+   "items": [
+    {
+     "media": {
+      "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/dra-apertura-48632522cc.jpg"
+     },
+     "description": "Discord Rap Español: el lunes 21/12 abrimos DRA para todos. Actividad todos los días"
+    }
+   ]
+  }
+ ]
+}
