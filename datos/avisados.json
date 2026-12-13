@@ -76346,5 +76346,179 @@
    ]
   ],
   "v": 2
+ },
+ "788": {
+  "antes": {
+   "1200": [
+    308,
+    92,
+    true
+   ],
+   "Akuseru": [
+    101,
+    133,
+    false
+   ],
+   "Calíz": [
+    37,
+    41,
+    false
+   ],
+   "DarnBless": [
+    83,
+    101,
+    false
+   ],
+   "Krish": [
+    100,
+    129,
+    false
+   ],
+   "Marcos": [
+    52,
+    59,
+    false
+   ],
+   "Panchok": [
+    7,
+    7,
+    false
+   ],
+   "Player": [
+    68,
+    82,
+    false
+   ],
+   "compare": [
+    359,
+    220,
+    true
+   ],
+   "mats": [
+    41,
+    46,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "compare",
+    "DarnBless",
+    "compare"
+   ],
+   [
+    "compare",
+    "Calíz",
+    "compare"
+   ],
+   [
+    "1200",
+    "Marcos",
+    "1200"
+   ],
+   [
+    "1200",
+    "Player",
+    "1200"
+   ],
+   [
+    "mats",
+    "Krish",
+    "mats"
+   ],
+   [
+    "mats",
+    "Akuseru",
+    "mats"
+   ],
+   [
+    "Panchok",
+    "compare",
+    "Panchok"
+   ],
+   [
+    "mats",
+    "1200",
+    "mats"
+   ],
+   [
+    "Panchok",
+    "mats",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "1200": 27,
+   "Akuseru": 13,
+   "Calíz": 49,
+   "DarnBless": 35,
+   "Krish": 26,
+   "Marcos": 32,
+   "Panchok": 41,
+   "Player": 23,
+   "compare": 7,
+   "mats": 19
+  },
+  "fecha": "15/11",
+  "nombre": "HUEVOVERSE YUPILAND 2",
+  "num": 788,
+  "participantes": 13,
+  "sello": {},
+  "sv": "WOF",
+  "t": "2026-12-13T05:24:49Z",
+  "tabla": [
+   [
+    "mats",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "compare",
+    "Semifinal",
+    3500
+   ],
+   [
+    "1200",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Panchok",
+    "Subcampeón",
+    3125
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Marcos",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Player",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Akuseru",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

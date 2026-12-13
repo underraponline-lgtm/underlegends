@@ -1,10 +1,6 @@
 {
  "_leeme": "El texto de los anuncios que son una imagen, leído por la IA de Cloudflare (/avisos/ocr del Worker), por id del mensaje: así cada afiche se lee una sola vez. Lo escribe bot/anuncios.py. Dlx, 05/10/2026. Se borra a los 30 días.",
  "msgs": {
-  "1570242786576306206": {
-   "texto": "Red Bull\nBATALLA\nCOLOMBIA\nMARTÍNEZ \nEDICIÓN 5 VIDAS COLOMBIA 2026\nMUCHOS HABLAN, POCOS RIMAN.\nSOLO LOS MEJORES IMPROVISAN.\nEL RIMO ES FREESTYLE",
-   "t": "2026-11-12T01:25:11"
-  },
   "1570932803862790164": {
    "texto": "Red Bull\nCALÍZ\nCONTRA\nTODOS\nLKR | CALÍZ\nCUPOS ILIMITADOS",
    "t": "2026-11-13T22:55:29"
@@ -316,6 +312,10 @@
   "1581105012996579509": {
    "texto": "DOS FREESTYLERS\nUN RESULTADO\nSAINO\nMYSTIC FLOW PRODUCCIONS\nAKMAH\nEXTRA PLAYER\nGADORECORDS-SALGADORECORDS-SALGADORECORDS-SALGADORECORDS-SALGADORECORDS-SALGADORECO\nCARTELERA BAJA\nCUARTA JORNADA",
    "t": "2026-12-12T00:27:15"
+  },
+  "1581539464709144707": {
+   "texto": "",
+   "t": "2026-12-13T05:25:51"
   }
  }
 }

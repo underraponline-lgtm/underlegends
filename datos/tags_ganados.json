@@ -23,10 +23,30 @@
    ]
   },
   "servidor": {
+   "🏅 PODIOS": [
+    "🏅 PODIOS",
+    "t1",
+    1797140090882
+   ],
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1797140090882
+   ],
+   "🏟️ FINALISTA DE CASA": [
+    "🏟️ FINALISTA DE CASA",
+    "t1",
+    1797140090882
+   ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
     "t1",
     1792953978519
+   ],
+   "🔑 LLAVE DE LA CASA": [
+    "🔑 LLAVE DE LA CASA",
+    "t1",
+    1797140090882
    ]
   },
   "temporada": {
@@ -44,6 +64,11 @@
     "🎯 CAZARRECOMPENSAS",
     "t1",
     1792953978519
+   ],
+   "🏁 SEMIFINALISTA SERIAL": [
+    "🏁 SEMIFINALISTA SERIAL",
+    "t1",
+    1797140090882
    ],
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x2",
@@ -4194,6 +4219,11 @@
  },
  "compare": {
   "temporada": {
+   "🌍 TROTAMUNDOS": [
+    "🌍 TROTAMUNDOS",
+    "t1",
+    1797140090882
+   ],
    "🌱 PROMESA": [
     "🌱 PROMESA",
     "t1",
@@ -12582,6 +12612,11 @@
     "🌱 PROMESA",
     "t1",
     1793599452998
+   ],
+   "🎖️ CURTIDO": [
+    "🎖️ CURTIDO",
+    "t1",
+    1797140090882
    ],
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x7",

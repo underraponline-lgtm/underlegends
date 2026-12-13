@@ -59350,11 +59350,11 @@
      ],
      [
       [
-       "vandu 🇨🇦",
-       "Soul🇲🇽"
+       "Vandu",
+       "Magic"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: vandu 🇨🇦; cobra: Soul🇲🇽; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -59492,12 +59492,22 @@
     1250
    ],
    [
+    "Magic",
+    "Octavos",
+    1250
+   ],
+   [
     "SULTAN",
     "Octavos",
     1250
    ],
    [
     "THO",
+    "Octavos",
+    1250
+   ],
+   [
+    "Vandu",
     "Octavos",
     1250
    ],
@@ -81842,6 +81852,152 @@
   ],
   "ver": {
    "min": 310,
+   "v": 1
+  }
+ },
+ "788": {
+  "dia": "2026-11-15",
+  "escala": "8-15",
+  "fecha": "15/11",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1571574024637784249",
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1571587705857376318"
+  ],
+  "n": 788,
+  "nombre": "HUEVOVERSE YUPILAND 2",
+  "participantes": 13,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "compare",
+       "DarnBless",
+       "Calíz"
+      ],
+      "compare",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "1200",
+       "Marcos",
+       "Player"
+      ],
+      "1200",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "mats",
+       "Krish",
+       "Akuseru"
+      ],
+      "mats",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "AFINN",
+       "Under🇨🇴",
+       "SOUL OG"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Panchok",
+       "compare"
+      ],
+      "Panchok",
+      "Walk-in 1: Panchok 🇨🇱"
+     ],
+     [
+      [
+       "mats",
+       "1200"
+      ],
+      "mats",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Panchok",
+       "mats"
+      ],
+      "",
+      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "mats",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "1200",
+    "Semifinal",
+    3500
+   ],
+   [
+    "compare",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Panchok",
+    "Subcampeón",
+    3125
+   ],
+   [
+    "Akuseru",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Marcos",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Player",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 13,
    "v": 1
   }
  }

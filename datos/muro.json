@@ -407,6 +407,15 @@
 "temporada"
 ]
 },
+"marcos": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "hassan": {
 "rg": "A",
 "c": []
@@ -471,15 +480,6 @@
 },
 "delux": {
 "rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"marcos": {
-"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -701,6 +701,15 @@
 "temporada"
 ]
 },
+"darnbless": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "sosaatr": {
 "rg": "D",
 "c": [
@@ -786,15 +795,6 @@
 },
 "numberve": {
 "rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"darnbless": {
-"rg": "E",
 "c": [
 "competitivo",
 "pais",
@@ -975,10 +975,6 @@
 "rg": "",
 "c": []
 },
-"under": {
-"rg": "",
-"c": []
-},
 "krish": {
 "rg": "E",
 "c": [
@@ -987,6 +983,10 @@
 "servidor",
 "temporada"
 ]
+},
+"under": {
+"rg": "",
+"c": []
 },
 "magic": {
 "rg": "E",
@@ -1365,6 +1365,10 @@
 "temporada"
 ]
 },
+"compare": {
+"rg": "",
+"c": []
+},
 "chase": {
 "rg": "",
 "c": [
@@ -1424,10 +1428,6 @@
 "servidor",
 "temporada"
 ]
-},
-"compare": {
-"rg": "",
-"c": []
 },
 "99": {
 "rg": "",
@@ -3022,14 +3022,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-25T23:32:21Z",
-"quien": [
-"Eze"
-],
-"carta": "pais"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-26T00:01:06Z",
@@ -6579,6 +6571,17 @@
 ],
 "rg": "D",
 "primero": true
+},
+{
+"tipo": "racha",
+"t": "2026-12-13T05:33:56Z",
+"quien": [
+"Panchok"
+],
+"ks": [
+"panchok"
+],
+"racha": 10
 }
 ],
 "noche_antes": {
@@ -8948,7 +8951,7 @@
 "six": 8,
 "verc": 0,
 "vandu": 0,
-"panchok": 9,
+"panchok": 10,
 "carlosss": 2,
 "liberia": 1,
 "colesito": 0,
@@ -8996,7 +8999,7 @@
 "tøkiø": 1,
 "mayeutyk": 0,
 "dyzz": 0,
-"mats": 5,
+"mats": 6,
 "numberve": 0,
 "soulb": 0,
 "bna": 2,

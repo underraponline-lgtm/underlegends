@@ -10061,7 +10061,7 @@
     "Panchok": [
      0,
      0,
-     4,
+     5,
      0,
      0
     ],
@@ -10719,7 +10719,7 @@
     "mats": [
      0,
      2,
-     2,
+     3,
      0,
      0
     ],
@@ -12432,7 +12432,7 @@
     "Calíz": {
      "d": [
       0,
-      1
+      6
      ],
      "s": [
       "FFA",
@@ -12481,15 +12481,6 @@
      "s": [
       "DDS",
       "FDS"
-     ]
-    },
-    "Cronox": {
-     "d": [
-      2
-     ],
-     "s": [
-      "FFA",
-      "CH"
      ]
     },
     "DarnBless": {
@@ -12935,11 +12926,11 @@
     "Player": {
      "d": [
       0,
-      5
+      6
      ],
      "s": [
       "FFA",
-      "ACAD"
+      "WOF"
      ]
     },
     "Provenza": {
@@ -13151,6 +13142,16 @@
      "d": [],
      "s": [
       "CH"
+     ]
+    },
+    "compare": {
+     "d": [
+      5,
+      6
+     ],
+     "s": [
+      "CH",
+      "CEU"
      ]
     },
     "crakero": {
@@ -13370,7 +13371,7 @@
      0
     ],
     "Andy MC": [
-     "Kourier",
+     "compare",
      "escena",
      null,
      0
@@ -13611,7 +13612,7 @@
      0
     ],
     "Chente": [
-     "Deko",
+     "compare",
      "escena",
      null,
      0
@@ -13703,10 +13704,10 @@
      0
     ],
     "DarnBless": [
-     "BNA",
+     "Paria",
      "escena",
      null,
-     0
+     1
     ],
     "Deikka": [
      "Efimero",
@@ -13833,7 +13834,7 @@
      0
     ],
     "Dyzz": [
-     "Cronox",
+     "1200",
      "escena",
      null,
      0
@@ -14431,7 +14432,7 @@
      0
     ],
     "Krish": [
-     "Player",
+     "Tmax Turbo [PN]",
      "escena",
      null,
      0
@@ -14466,7 +14467,7 @@
      0
     ],
     "LAST": [
-     "Lvel",
+     "mats",
      "escena",
      null,
      0
@@ -14513,14 +14514,9 @@
      0
     ],
     "LSO": [
-     "NXUZ",
-     "revancha",
-     [
-      589,
-      "DDF",
-      "08/11",
-      "octavos"
-     ],
+     "Status",
+     "escena",
+     null,
      0
     ],
     "LVS": [
@@ -15134,7 +15130,7 @@
      0
     ],
     "Player": [
-     "Tmax Turbo [PN]",
+     "BNA",
      "escena",
      null,
      0
@@ -15565,7 +15561,7 @@
      0
     ],
     "TøKīØ🦠🧠": [
-     "mats",
+     "Dyzz",
      "escena",
      null,
      0
@@ -15847,7 +15843,7 @@
      0
     ],
     "compare": [
-     "CNC",
+     "Chente",
      "escena",
      null,
      0
@@ -15989,7 +15985,7 @@
      0
     ],
     "mats": [
-     "Walker",
+     "LAST",
      "escena",
      null,
      0
@@ -17619,7 +17615,7 @@
     "DEATH ROW": 900,
     "DELIRANTE": 300,
     "DIANA 🇦🇷": 300,
-    "DarnBless": 300,
+    "DarnBless": 900,
     "Deko": 300,
     "Deuxs": 300,
     "Dios": 2900,
@@ -17833,7 +17829,7 @@
      ],
      "s": [
       "FFA",
-      "CH"
+      "WOF"
      ]
     },
     "Ariaxer": {
@@ -17866,16 +17862,6 @@
      ],
      "s": [
       "CH"
-     ]
-    },
-    "Calíz": {
-     "d": [
-      0,
-      6
-     ],
-     "s": [
-      "LKR",
-      "FFA"
      ]
     },
     "Chop": {
@@ -18253,16 +18239,6 @@
       "URBF"
      ]
     },
-    "Miniboy": {
-     "d": [
-      1,
-      6
-     ],
-     "s": [
-      "FFA",
-      "LKR"
-     ]
-    },
     "Minis": {
      "d": [],
      "s": [
@@ -18417,11 +18393,11 @@
     "Player": {
      "d": [
       0,
-      5
+      6
      ],
      "s": [
       "FFA",
-      "ACAD"
+      "WOF"
      ]
     },
     "R-Flow": {
@@ -18627,7 +18603,7 @@
     "mats": {
      "d": [
       0,
-      2
+      6
      ],
      "s": [
       "CH",
@@ -18738,7 +18714,7 @@
      1
     ],
     "Adriagner": [
-     "Calíz",
+     "Vilca",
      "escena",
      null,
      0
@@ -18750,7 +18726,7 @@
      0
     ],
     "Agente sombra": [
-     "Akuseru",
+     "THO",
      "escena",
      null,
      0
@@ -18943,7 +18919,7 @@
      0
     ],
     "Calíz": [
-     "Adriagner",
+     "Geoka",
      "escena",
      null,
      0
@@ -19708,7 +19684,7 @@
      0
     ],
     "Lalox": [
-     "Yeyox",
+     "compare",
      "escena",
      null,
      0
@@ -19988,7 +19964,7 @@
      0
     ],
     "Millonari-O": [
-     "Gian",
+     "BLITZ",
      "escena",
      null,
      0
@@ -20305,7 +20281,7 @@
      0
     ],
     "Raizer": [
-     "Deko",
+     "Akuseru",
      "escena",
      null,
      0
@@ -20352,14 +20328,9 @@
      0
     ],
     "Ryuk": [
-     "Miniboy",
-     "revancha",
-     [
-      535,
-      "ACAD",
-      "27/10",
-      "cuartos"
-     ],
+     "Lalox",
+     "escena",
+     null,
      0
     ],
     "SAIDEM": [
@@ -20592,7 +20563,7 @@
      0
     ],
     "Teito": [
-     "Dynoco",
+     "Adriagner",
      "escena",
      null,
      0
@@ -20785,7 +20756,7 @@
      0
     ],
     "Xclusivo": [
-     "Dynoco",
+     "Adriagner",
      "escena",
      null,
      0
@@ -20973,7 +20944,7 @@
      0
     ],
     "jazi": [
-     "Yeyox",
+     "compare",
      "escena",
      null,
      0
@@ -22928,12 +22899,12 @@
     },
     "Marcos": {
      "d": [
-      2,
-      5
+      5,
+      6
      ],
      "s": [
       "CEU",
-      "FFA"
+      "WOF"
      ]
     },
     "Mathhias": {
@@ -23086,15 +23057,6 @@
       "FFA"
      ]
     },
-    "Rbk": {
-     "d": [
-      0
-     ],
-     "s": [
-      "ACAD",
-      "FFA"
-     ]
-    },
     "Refran": {
      "d": [
       5
@@ -23194,8 +23156,8 @@
     },
     "Vandu": {
      "d": [
-      0,
-      1
+      1,
+      6
      ],
      "s": [
       "FFA",
@@ -23330,7 +23292,7 @@
      0
     ],
     "Adriagner": [
-     "Drexx",
+     "Marcos",
      "escena",
      null,
      0
@@ -23862,7 +23824,7 @@
      0
     ],
     "Eber": [
-     "compare",
+     "Xplicit",
      "escena",
      null,
      0
@@ -24192,10 +24154,10 @@
      0
     ],
     "Kaizz": [
-     "compare",
+     "Xplicit",
      "escena",
      null,
-     0
+     1
     ],
     "Keider": [
      "Ariaxer",
@@ -24851,7 +24813,7 @@
      0
     ],
     "Player": [
-     "Julda",
+     "Kourier",
      "escena",
      null,
      0
@@ -24907,7 +24869,7 @@
      0
     ],
     "Raezer": [
-     "Rbk",
+     "Molt",
      "escena",
      null,
      0
@@ -26510,7 +26472,7 @@
     "Jose": 600,
     "Julda": 600,
     "KAIZ 2 🇦🇷": 600,
-    "Kaizz": 600,
+    "Kaizz": 1200,
     "Kminant": 600,
     "MANEL 2 🇪🇸": 600,
     "MANEL 🇪🇸": 600,
@@ -26626,7 +26588,7 @@
   "DO-C": 600,
   "Dantemx": 1200,
   "DarkoMC": 300,
-  "DarnBless": 3700,
+  "DarnBless": 4300,
   "David": 300,
   "Deko": 1700,
   "Delux": 3400,
@@ -26734,7 +26696,7 @@
   "KIRITO": 300,
   "KSAI 🇪🇸": 300,
   "KairoX": 300,
-  "Kaizz": 900,
+  "Kaizz": 1500,
   "Karumailafmasha🇹🇼": 300,
   "Keider": 5200,
   "Keozz": 1300,
