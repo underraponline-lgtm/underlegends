@@ -4379,7 +4379,7 @@
    "clasico": 2,
    "dg": 10,
    "fp": 3,
-   "riv": 20,
+   "riv": 21,
    "venc": 9
   },
   "tg_p": {
@@ -20302,10 +20302,18 @@
    "riv": 1,
    "venc": 1
   },
+  "tg_p": {
+   "paises": 1,
+   "paisesg": 1
+  },
   "nac": {
    "evn": 0,
    "evi": 0,
-   "com": 0
+   "com": 0,
+   "top": [
+    2,
+    "mx"
+   ]
   }
  },
  {
