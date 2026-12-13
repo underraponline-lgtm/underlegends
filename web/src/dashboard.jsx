@@ -3240,6 +3240,76 @@ const pctJ = (a, b) => (b ? Math.round((100 * a) / b) + ' %' : '—');
 const ESTADO_J = { pub: 'esperando el resultado', cerrada: 'cerrada', sin_res: 'sin resultado en la llave', tarde: 'llegó tarde', apagado: 'apagado ahí',
   vencida: 'no llegó a salir', borrada: 'borraron el mensaje', pre: 'por salir', anulada: 'volvió el rap', enviando: 'saliendo' };
 const MARCA_J = { propia: 'compite en esa batalla', org: 'organiza el evento', despues: 'después del resultado' };
+// 🧠 ULAYA APRENDE (13/12/2026): cada señal en palabras. ⚠️ Las mismas que `PALABRAS` de bot/ulaya_aprende.py (su --auto
+// lo comprueba): el DM a Dlx y esta pantalla tienen que decir lo mismo
+const ULAYA_SENAL = {
+  reac: 'cuánta gente reacciona',
+  reac_host: 'lo que reacciona el host',
+  reac_rival: 'lo que reacciona el rival',
+  reac_fieles: 'los que reaccionan sólo a ese lado',
+  reac_neutros: 'los que reaccionan a los dos',
+  rap_s: 'los segundos que rapea',
+  turnos: 'los turnos que rapea',
+  sobre_beat: 'cuánto rapea sobre el beat',
+  energia: 'la energía de la voz',
+};
+/** 🧠 Con qué vota ULAYA, cómo le fue en el examen y qué le pesa más; o cuánto falta para la primera versión. */
+function UlayaAprende({ a }) {
+  if (!a) return null;
+  const v = a.vigente;
+  const ex = (v && v.examen) || {};
+  const pesan = v ? v.pesos.filter((x) => Math.abs(x[1]) >= 0.05).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1])).slice(0, 4) : [];
+  return (
+    <div className="db-aj">
+      <h3 className="db-sub">🧠 Cómo aprende</h3>
+      {v ? (
+        <>
+          <p className="db-tx">Vota con la versión <b>{v.version}</b> (desde el {corto(diaISO(new Date(v.t)))}). En el examen —las {num(ex.n || 0)} batallas
+            más nuevas, que no vio al aprender— acertó <b>{pctJ(Math.round((ex.acierto || 0) * (ex.n || 0)), ex.n || 0)}</b>
+            {' '}contra {pctJ(Math.round((ex.base_acierto || 0) * (ex.n || 0)), ex.n || 0)} de {ex.base === 'formula' ? 'la fórmula' : 'la ' + ex.base}.
+            {' '}Aprendió de {num(v.n_entreno || 0)} batallas.</p>
+          {pesan.length ? (
+            <p className="db-tx">Lo que más le pesa: {pesan.map(([f, w], i) => (
+              <span key={f}>{i ? (i === pesan.length - 1 ? ' y ' : ', ') : ''}{ULAYA_SENAL[f] || f} <small>({w > 0 ? 'a favor' : 'en contra'})</small></span>
+            ))}.</p>
+          ) : null}
+        </>
+      ) : (
+        <p className="db-tx">Todavía vota con la fórmula (más reacciones de la llamada). Lleva <b>{num(a.con_resultado || 0)}</b> de {num(a.minimo || 100)} batallas
+          con el resultado del organizador para aprender la primera versión ({num(a.con_senales || 0)} con todas las señales).</p>
+      )}
+      {v ? <p className="db-tx">Batallas para aprender: {num(a.con_resultado || 0)} ({num(a.con_senales || 0)} con todas las señales). Cada lunes reentrena y, si acierta más, cambia sola y te avisa.</p> : null}
+      {(a.historia || []).length > 1 ? (
+        <p className="db-tx"><small>Versiones: {a.historia.map((h) => h.version + (h.version === 'formula' ? '' : ' (' + pctJ(Math.round((h.acierto || 0) * (h.n || 0)), h.n || 0) + ')')).join(' · ')}</small></p>
+      ) : null}
+    </div>
+  );
+}
+/** 🎙️ ULAYA opina, prendida o apagada en cada servidor (sin tocar, prendida: sale en Cada batalla, Con datos y A full). */
+function AjUlaya({ aj, hacer, ocup, svs }) {
+  const ju = aj.jurado || {};
+  const cambiar = (sv, apagar) => {
+    const n = Object.assign({}, ju);
+    if (apagar) n[sv] = false; else delete n[sv];
+    return hacer('jurado', Object.keys(n).length ? n : null, 'Guardado: vale desde la próxima batalla.');
+  };
+  return (
+    <>
+      {svs.length ? (
+        <div className="db-tabla"><table>
+          <thead><tr><th>Servidor</th><th>ULAYA opina</th></tr></thead>
+          <tbody>{svs.map((sv) => (
+            <tr key={sv}><td><b>{siglaDe(sv)}</b></td><td>
+              <select aria-label={'ULAYA opina en ' + siglaDe(sv)} value={ju[sv] === false ? 'no' : ''} disabled={ocup}
+                onChange={(e) => cambiar(sv, e.target.value === 'no')}>
+                <option value="">Prendida</option><option value="no">Apagada</option></select></td></tr>
+          ))}</tbody>
+        </table></div>
+      ) : null}
+      <ElJurado />
+    </>
+  );
+}
 function ElJurado() {
   const [d, setD] = useState(null);
   const [va, setVa] = useState(false);
@@ -3285,6 +3355,7 @@ function ElJurado() {
           <tr key={k}><td>{TONO[k] || k}</td><td>{num(x.acerto)} de {num(x.cerradas)} ({pctJ(x.acerto, x.cerradas)})</td><td>{num(x.si)} / {num(x.no)}</td></tr>
         ))}</tbody>
       </table></div>
+      <UlayaAprende a={d.aprende} />
       <h3 className="db-sub">Los comentarios</h3>
       {(d.comentarios || []).length ? (
         <ul className="db-logs">{d.comentarios.map((c) => (
@@ -4795,7 +4866,7 @@ const BUSCABLES = [
   ['A mano: dar Puntos, una insignia, cambiar país o nombre, Puntos de Temporada', 'amano', 'am-nuevo'],
   ['La campana (pausar los avisos)', 'web', 'aj-campana'], ['El sorteo del premium', 'web', 'aj-sorteo'], ['Eventos de estilo (marcar un evento de DRA)', 'web', 'aj-estilos'],
   ['Aviso arriba de la página', 'web', 'aj-aviso'], ['El bot en vivo', 'web', 'aj-vivo'], ['Cada cuánto habla el bot en vivo', 'web', 'aj-ritmo'],
-  ['Horario de silencio', 'web', 'aj-silencio'], ['Las apuestas', 'web', 'aj-apuestas'], ['El aviso de cada evento', 'web', 'aj-avisos'],
+  ['Horario de silencio', 'web', 'aj-silencio'], ['Las apuestas', 'web', 'aj-apuestas'], ['ULAYA opina: quién gana cada batalla y cómo aprende', 'web', 'aj-ulaya'], ['El aviso de cada evento', 'web', 'aj-avisos'],
   ['Las crews: precios, ranking y tiers', 'web', 'aj-crews'], ['MES AWARDS: sacar un nominado', 'web', 'aj-mes'], ['Promos a mano', 'web', 'aj-promos'],
   ['Comentarios simulados: a quién le preguntaste', 'web', 'aj-comentarios'],
   ['El multiplicador de la semana', 'servidores', 'sv-cada'], ['Bot en vivo, apuestas y aviso de cada servidor', 'servidores', 'sv-cada'],
@@ -6067,6 +6138,12 @@ function AjustesFilas({ liga, aj, hacer, ocup, chat, ir, abrir, pedido, sis }) {
         <Fila {...f('aj-silencio')} t="Horario de silencio" que="Horas (en hora del este) en que el bot en vivo no habla en ningún chat."
           val={s ? '🌙 De ' + s.desde + ' a ' + s.hasta : 'Sin silencio'} tono={s ? 'ojo' : ''}>
           <AjSilencio aj={aj} hacer={hacer} ocup={ocup} /></Fila>
+        {/* 🎙️ ULAYA opina (13/12/2026): el interruptor por servidor, cómo le va y cómo aprende. ⚠️ Vivía sólo en `Ajustes` y
+            `AjServidores`, que ya no se dibujan desde el remake del Dashboard por áreas: no se veía en ningún lado */}
+        <Fila {...f('aj-ulaya')} t="ULAYA opina" que="Dice quién gana cada batalla antes del «✅ pasa», y aprende de lo que deciden los organizadores."
+          val={(svs.length - svs.filter((sv) => (aj.jurado || {})[sv] === false).length) + ' de ' + svs.length + ' servidores'}
+          tono={svs.some((sv) => (aj.jurado || {})[sv] !== false) ? 'ok' : ''}>
+          <AjUlaya aj={aj} hacer={hacer} ocup={ocup} svs={svs} /></Fila>
         <Fila {...f('aj-apuestas')} t="Las apuestas" que="Los botones y cuánto quedan abiertas. Salen siempre y sin tope."
           val={(a || defA).montos.map(num).join(' · ') + ' · ' + ((a || defA).minutos || 3) + ' min' + (a ? ' · ✍' : '')} tono={a ? 'ojo' : ''}>
           <AjApuestas liga={liga} aj={aj} hacer={hacer} ocup={ocup} chat={chat} general /></Fila>

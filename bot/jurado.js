@@ -26,6 +26,14 @@
 //   · Sale en los niveles del vivo que ya hablan de cada batalla (Cada batalla · Con datos · A full) y el Dashboard lo
 //     apaga por servidor (ajuste `jurado`, `{SV: false}`; sin tocar, prendido).
 //
+// 🧠 ULAYA APRENDE (Dlx, 13/12/2026: «la idea es que ULAYA eventualmente aprenda a votar por sí misma, que sea como un
+// machine learning»). Desde ya, cada opinión puede traer `senales` (TODO lo que el grabador midió de la batalla) y `modelo`
+// (con qué opinó: 'formula' o 'v<N>'); se guardan en la fila y, cuando el organizador marca quién pasó, también lo que
+// dijo él (`real`) —aunque la opinión no se haya publicado—. Una vez por semana `bot/ulaya_aprende.py` las baja
+// (`GET /avisos/jurado-datos`), entrena, y si la versión nueva acierta más en un examen con batallas que no vio, la sube
+// (`POST /avisos/jurado-pesos`) y ULAYA la toma sola (`GET /avisos/jurado-pesos`, cada hora). La respuesta correcta es la
+// del ORGANIZADOR; los votos de la gente se guardan como segunda opinión y no entrenan.
+//
 // ⚠️ ESTE MÓDULO NO IMPORTA bot/avisos.js (sería un ciclo): lo que necesita de allá llega en `H` (`JU_H` de avisos.js) y
 // el objeto le presta `juContexto()` y `juCanal()`.
 
@@ -53,6 +61,18 @@ export const JU_IMG = 'https://underlegends.pages.dev/pj/ulaya.webp';
 //: «está parejo, me inclino por». Con una reacción de diferencia o menos, parejo siempre
 export const JU_CLARO = 0.75;
 export const JU_PAREJO = 0.6;
+//: 🧠 las batallas con resultado del organizador son lo que ULAYA aprende: se guardan un año (las otras, `JU_DIAS`)
+export const JU_DATOS_DIAS = 365;
+//: 🧠 cuánto después de su última novedad se sigue buscando el resultado de una opinión que no se publicó (tardía,
+//: apagada, vencida): lo que el organizador marca, lo marca en minutos
+export const JU_RES_HORAS = 3;
+//: 🧠 las señales de cada lado que manda el grabador (el contrato, `senales.v = 1`) y las que puede usar un modelo: la
+//: DIFERENCIA de cada una entre los dos lados, normalizada. `[min, max]` de cada una
+export const JU_SENALES = { reac: [0, 1e5], reac_host: [0, 1e5], reac_rival: [0, 1e5], reac_fieles: [0, 1e5], reac_neutros: [0, 1e5],
+  rap_s: [0, 86400], turnos: [0, 999], sobre_beat: [0, 1], energia: [-1e6, 1e6] };
+export const JU_FEATURES = Object.keys(JU_SENALES);
+//: 🧠 cuántas versiones viejas se recuerdan para el Dashboard
+export const JU_HIST = 20;
 //: las tablas que llevan el Discord ID de alguien (para `olvidar()` y `mudarCuenta()` del objeto)
 export const TABLAS_QUIEN = ['jurado_voto', 'jurado_com'];
 
@@ -76,6 +96,12 @@ export function juradoTablas(sql) {
     "real TEXT NOT NULL DEFAULT '[]', acerto INTEGER NOT NULL DEFAULT -1, si INTEGER NOT NULL DEFAULT 0, no INTEGER NOT NULL DEFAULT 0, " +
     "com INTEGER NOT NULL DEFAULT 0, motivo TEXT NOT NULL DEFAULT '', t_cierre INTEGER NOT NULL DEFAULT 0, t INTEGER NOT NULL) WITHOUT ROWID");
   sql.exec('CREATE INDEX IF NOT EXISTS jurado_vivo ON jurado (llave) WHERE vivo = 1');
+  // 🧠 lo que ULAYA aprende (13/12/2026): las señales de la batalla y con qué opinó. ⚠️ LA TABLA YA EXISTE EN PRODUCCIÓN:
+  // se agregan las columnas (si ya están, el ALTER falla y no pasa nada), nunca se rehace
+  try { sql.exec("ALTER TABLE jurado ADD COLUMN senales TEXT NOT NULL DEFAULT ''"); } catch (e) { /* ya estaba */ }
+  try { sql.exec("ALTER TABLE jurado ADD COLUMN modelo TEXT NOT NULL DEFAULT ''"); } catch (e) { /* ya estaba */ }
+  // las que todavía no tienen el resultado del organizador y ya no están vivas: la vuelta las busca por la hora
+  sql.exec("CREATE INDEX IF NOT EXISTS jurado_sinres ON jurado (t) WHERE vivo = 0 AND real = '[]'");
   // `marca`: '' cuenta; 'propia' (compite en esa batalla), 'org' (organiza el evento) o 'despues' (votó con el resultado)
   sql.exec("CREATE TABLE IF NOT EXISTS jurado_voto (id TEXT NOT NULL, quien TEXT NOT NULL, v TEXT NOT NULL, " +
     "marca TEXT NOT NULL DEFAULT '', t INTEGER NOT NULL, PRIMARY KEY (id, quien)) WITHOUT ROWID");
@@ -103,7 +129,41 @@ export function validar(d) {
   if (d.llave != null && ID_RE.test(String(d.llave))) out.llave = String(d.llave);
   if (d.ronda != null && String(d.ronda).trim()) out.ronda = String(d.ronda).trim().slice(0, 60);
   if (d.i != null && Number.isInteger(Number(d.i)) && Number(d.i) >= 0 && Number(d.i) < 100) out.i = Number(d.i);
+  // 🧠 lo que aprende ULAYA: opcionales. Sin ellos (un grabador viejo) todo sigue igual
+  const sen = senalesDe(d.senales, n);
+  if (sen) out.senales = sen;
+  if (d.modelo != null && /^(formula|v\d{1,6})$/.test(String(d.modelo))) out.modelo = String(d.modelo);
   return out;
+}
+
+/** Un número del contrato, dentro de `[lo, hi]`, o `null` si no vino (un `null` es «no se sabe», no un cero). */
+const numSen = (x, lo, hi) => (x == null || x === '' || !Number.isFinite(Number(x)) ? null
+  : Math.max(lo, Math.min(hi, Math.round(Number(x) * 1000) / 1000)));
+
+/**
+ * 🧠 LAS SEÑALES DE UNA BATALLA (el contrato con el grabador, `v: 1`), limpias: `{v, dur_s, oyentes, lados: [{reac, reac_host,
+ * reac_rival, reac_fieles, reac_neutros, rap_s, turnos, sobre_beat, energia, quienes}]}` con un lado por lado de `lados`.
+ * Lo que no vino queda `null`; `quienes` ({idOyente: cuántas}) sólo con IDs de verdad y hasta 60 por lado. `null` si no
+ * tiene la forma (y entonces la opinión se guarda sin señales, como hasta hoy).
+ */
+export function senalesDe(s, n) {
+  if (!s || typeof s !== 'object' || !Array.isArray(s.lados) || s.lados.length !== n) return null;
+  const lados = s.lados.map((l0) => {
+    const l = l0 && typeof l0 === 'object' ? l0 : {};
+    const o = {};
+    for (const k of JU_FEATURES) o[k] = numSen(l[k], JU_SENALES[k][0], JU_SENALES[k][1]);
+    const q = {};
+    if (l.quienes && typeof l.quienes === 'object' && !Array.isArray(l.quienes)) {
+      for (const [id, c] of Object.entries(l.quienes).slice(0, 200)) {
+        if (Object.keys(q).length >= 60) break;
+        const v = numSen(c, 0, 999);
+        if (ID_RE.test(String(id)) && v != null) q[String(id)] = Math.round(v);
+      }
+    }
+    o.quienes = q;
+    return o;
+  });
+  return { v: Math.max(1, Math.round(Number(s.v) || 1)), dur_s: numSen(s.dur_s, 0, 86400), oyentes: numSen(s.oyentes, 0, 1e4), lados };
 }
 
 /**
@@ -337,6 +397,10 @@ export async function recibir(o, d, ahora, H) {
   const gente = u.lados.map((l) => ctx.gente(L, l));
   const op = { elige: elige < 0 ? 0 : elige, conf: v.conf, por: JSON.stringify(pide(v.por)), turnos: JSON.stringify(pide(v.turnos)),
     t_fin: v.t_fin, t: ahora };
+  // 🧠 las señales, también en el orden de la llave (el lado `j` de la batalla es el `map[j]` del grabador). Sólo si
+  // vinieron: una opinión sin señales no borra las que ya trajo otra
+  if (v.senales) op.senales = JSON.stringify(Object.assign({}, v.senales, { lados: u.map.map((p) => v.senales.lados[p]) }));
+  if (v.modelo) op.modelo = v.modelo;
   if (j0 && !['pre', 'anulada'].includes(j0.estado)) {
     // ya publicada, cerrada, tardía o apagada: no se toca lo publicado. Lo que llega tarde sí se anota, para el Dashboard
     if (j0.estado === 'tarde' && v.tipo === 'fin') poner(o, id, op);
@@ -449,6 +513,28 @@ export async function revisar(o, ahora, llaves, H) {
         t_cierre: ahora });
     }
   }
+  try { anotarResultados(o, ahora, llaves, H); } catch (e) { /* lo de aprender no frena lo publicado */ }
+  return n;
+}
+
+/**
+ * 🧠 EL RESULTADO DE LAS QUE NO SE PUBLICARON (tardías, apagadas, vencidas, sin resultado a tiempo). ULAYA aprende de
+ * TODAS las batallas en que opinó, no sólo de las que salieron en el chat: lo que necesita es qué dijo el organizador.
+ * Las busca por su índice (`jurado_sinres`) y sólo las de las últimas `JU_RES_HORAS` horas cuya llave está en juego;
+ * anota `real` y `acerto` sin tocar el estado (el Dashboard sigue contando como hasta hoy). Hasta 30 por vuelta.
+ */
+export function anotarResultados(o, ahora, llaves, H) {
+  if (!llaves || !llaves.size) return 0;
+  const fs = o.sql.exec("SELECT id, llave, bat, ronda, lados, elige FROM jurado WHERE vivo = 0 AND real = '[]' AND t > ? LIMIT 30",
+    ahora - JU_RES_HORAS * 60 * 60 * 1000).toArray();
+  let n = 0;
+  for (const j of fs) {
+    const L = llaves.get(String(j.llave));
+    const real = L ? ganadores(L, j, H) : null;
+    if (!real) continue;
+    poner(o, j.id, { real: JSON.stringify(real), acerto: real.includes(Number(j.elige)) ? 1 : 0 });
+    n++;
+  }
   return n;
 }
 
@@ -498,7 +584,9 @@ export function comentar(o, d, ahora = Date.now()) {
 export function limpiar(o, ahora, dia) {
   if (o.leer('jurado_limpio') === dia) return;
   o.guardar('jurado_limpio', dia);
-  o.sql.exec('DELETE FROM jurado WHERE t < ?', ahora - JU_DIAS * DIA);
+  // 🧠 las que tienen el resultado del organizador son lo que ULAYA aprende: un año; las otras, `JU_DIAS`
+  o.sql.exec("DELETE FROM jurado WHERE t < ? AND real = '[]'", ahora - JU_DIAS * DIA);
+  o.sql.exec('DELETE FROM jurado WHERE t < ?', ahora - JU_DATOS_DIAS * DIA);
   o.sql.exec('DELETE FROM jurado_voto WHERE t < ?', ahora - JU_VOTOS_DIAS * DIA);
   o.sql.exec('DELETE FROM jurado_com WHERE t < ?', ahora - JU_VOTOS_DIAS * DIA);
 }
@@ -507,6 +595,15 @@ export function limpiar(o, ahora, dia) {
 export function olvidar(o, quien) {
   o.sql.exec('DELETE FROM jurado_voto WHERE quien = ?', String(quien));
   o.sql.exec('DELETE FROM jurado_com WHERE quien = ?', String(quien));
+  // 🧠 y de las señales: quién reaccionó a quién lleva su Discord ID (los números de cada lado quedan, sin su nombre)
+  const q = String(quien);
+  if (!ID_RE.test(q)) return;
+  for (const f of o.sql.exec('SELECT id, senales FROM jurado WHERE senales LIKE ?', '%"' + q + '"%').toArray()) {
+    const s = js(f.senales, null);
+    if (!s || !Array.isArray(s.lados)) continue;
+    for (const l of s.lados) if (l && l.quienes) delete l.quienes[q];
+    o.sql.exec('UPDATE jurado SET senales = ? WHERE id = ?', JSON.stringify(s), f.id);
+  }
 }
 
 /**
@@ -549,5 +646,97 @@ export function panel(o, ahora = Date.now(), dias = 30) {
       return { quien: c.quien, texto: c.texto, marca: c.marca, t: c.t, voto, bat: f ? resumen(f) : null };
     });
   return { t: ahora, dias, total: tot, sv: porSv, tono: porTono, ultimas: fs.slice(0, 40).map(resumen), comentarios: coms,
-    reglas: { retiene_s: JU_RETIENE / 1000, claro: JU_CLARO, parejo: JU_PAREJO } };
+    reglas: { retiene_s: JU_RETIENE / 1000, claro: JU_CLARO, parejo: JU_PAREJO }, aprende: aprendePanel(o) };
+}
+
+// ── 🧠 ULAYA APRENDE ─────────────────────────────────────────────────────────────────────────────────────────────────
+
+/** Los pesos vigentes (`GET /avisos/jurado-pesos`), o `null`: sin pesos, ULAYA opina con la fórmula. */
+export function pesosLeer(o) {
+  const p = o.leer('jurado_pesos');
+  return p && typeof p === 'object' && p.version ? p : null;
+}
+
+const finito = (x) => typeof x === 'number' && Number.isFinite(x);
+const featureOk = (f) => JU_FEATURES.includes(f) || (/^falta_/.test(f) && JU_FEATURES.includes(f.slice(6)));
+
+/**
+ * 🧠 UNA VERSIÓN NUEVA (`POST /avisos/jurado-pesos`, con la clave del ciclo: la sube `bot/ulaya_aprende.py` sólo si acertó
+ * más en el examen). `{features, pesos, b, normal: {media, desv}, examen, n_entreno}`; el número de versión lo pone el
+ * objeto (`v<N>`, nunca se repite aunque se vuelva a la fórmula). `{formula: true}` vuelve a la fórmula.
+ */
+export function pesosSubir(o, d, ahora = Date.now()) {
+  if (!d || typeof d !== 'object') return { error: 'datos' };
+  const hist = Array.isArray(o.leer('jurado_pesos_hist')) ? o.leer('jurado_pesos_hist') : [];
+  if (d.formula === true) {
+    o.guardar('jurado_pesos', null);
+    o.guardar('jurado_pesos_hist', hist.concat([{ version: 'formula', t: ahora }]).slice(-JU_HIST));
+    return { ok: true, version: 'formula' };
+  }
+  const fs = Array.isArray(d.features) ? d.features.map(String) : [];
+  const n = fs.length;
+  if (!n || n > 24 || new Set(fs).size !== n || !fs.every(featureOk)) return { error: 'features' };
+  const lista = (xs) => (Array.isArray(xs) && xs.length === n && xs.every(finito) ? xs.map(Number) : null);
+  const pesos = lista(d.pesos);
+  if (!pesos || pesos.some((x) => Math.abs(x) > 1000)) return { error: 'pesos' };
+  const b = Number(d.b || 0);
+  if (!Number.isFinite(b) || Math.abs(b) > 1000) return { error: 'b' };
+  const nm = d.normal || {};
+  const media = lista(nm.media), desv = lista(nm.desv);
+  if (!media || !desv || desv.some((x) => !(x > 0))) return { error: 'normal' };
+  const e = d.examen && typeof d.examen === 'object' ? d.examen : {};
+  const frac = (x) => Math.max(0, Math.min(1, Number(x) || 0));
+  const examen = { acierto: frac(e.acierto), n: Math.max(0, Math.round(Number(e.n) || 0)), base: /^(formula|v\d{1,6})$/.test(String(e.base)) ? String(e.base) : 'formula',
+    base_acierto: frac(e.base_acierto), formula_acierto: frac(e.formula_acierto) };
+  const num = (Number(o.leer('jurado_pesos_n')) || 0) + 1;
+  const version = 'v' + num;
+  const p = { version, features: fs, pesos, b, normal: { media, desv }, examen, n_entreno: Math.max(0, Math.round(Number(d.n_entreno) || 0)),
+    lambda: Number.isFinite(Number(d.lambda)) ? Number(d.lambda) : null, t: ahora };
+  o.guardar('jurado_pesos_n', num);
+  o.guardar('jurado_pesos', p);
+  o.guardar('jurado_pesos_hist', hist.concat([{ version, acierto: examen.acierto, n: examen.n, base: examen.base, base_acierto: examen.base_acierto,
+    n_entreno: p.n_entreno, t: ahora }]).slice(-JU_HIST));
+  return { ok: true, version };
+}
+
+/**
+ * 🧠 LO QUE ULAYA APRENDE (`GET /avisos/jurado-datos`, con la clave del ciclo): las batallas con el resultado del
+ * organizador, de la más vieja a la más nueva (por la hora en que llegó la opinión: el examen son las más nuevas), con sus
+ * señales, lo que eligió, con qué modelo y lo que dijo la gente (segunda opinión: no entrena). ⚠️ Sin nombres y sin
+ * `quienes` (los Discord IDs de quién reaccionó): esto pasa por un runner de un repo público; va sólo cuántos fueron.
+ */
+export function datos(o) {
+  const fs = o.sql.exec("SELECT id, sv, lados, elige, conf, modelo, senales, por, turnos, real, estado, si, no, com, t_pre, t FROM jurado " +
+    "WHERE real != '[]' ORDER BY t_pre, t LIMIT 20000").toArray();
+  const filas = fs.map((f) => {
+    const s = js(f.senales, null);
+    let senales = null;
+    if (s && Array.isArray(s.lados)) {
+      senales = Object.assign({}, s, { lados: s.lados.map((l) => {
+        const c = Object.assign({}, l || {});
+        c.quienes_n = Object.keys((l && l.quienes) || {}).length;
+        delete c.quienes;
+        return c;
+      }) });
+    }
+    return { id: f.id, sv: f.sv, n: js(f.lados, []).length, elige: Number(f.elige) || 0, conf: Number(f.conf) || 0, modelo: f.modelo || '',
+      senales, por: js(f.por, []), turnos: js(f.turnos, []), real: js(f.real, []), estado: f.estado,
+      gente: { si: Number(f.si) || 0, no: Number(f.no) || 0, com: Number(f.com) || 0 }, t: Number(f.t_pre) || Number(f.t) || 0 };
+  });
+  return { ok: true, n: filas.length, features: JU_FEATURES, filas };
+}
+
+/** 🧠 Para el Dashboard: la versión vigente, su examen, con cuántas se entrenó, qué pesa, y cuánto falta para la primera. */
+export function aprendePanel(o) {
+  const p = pesosLeer(o);
+  let con = 0, conSen = 0;
+  try {
+    const r = o.sql.exec("SELECT COUNT(*) AS n, SUM(CASE WHEN senales != '' THEN 1 ELSE 0 END) AS s FROM jurado WHERE real != '[]'").toArray()[0] || {};
+    con = Number(r.n) || 0;
+    conSen = Number(r.s) || 0;
+  } catch (e) { /* sin la tabla */ }
+  const hist = Array.isArray(o.leer('jurado_pesos_hist')) ? o.leer('jurado_pesos_hist') : [];
+  return { vigente: p ? { version: p.version, examen: p.examen, n_entreno: p.n_entreno, t: p.t,
+    pesos: p.features.map((f, i) => [f, Math.round(p.pesos[i] * 1000) / 1000]) } : null,
+  con_resultado: con, con_senales: conSen, minimo: 100, historia: hist.slice(-6).reverse() };
 }

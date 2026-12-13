@@ -67,6 +67,21 @@ console.log('\n⚖️ El Jurado: lo puro');
   'el mensaje: V2, sin mencionar a nadie, con la cara de El Jurado y los tres botones (cerrado, sólo Comentar)', JSON.stringify(bs));
   ok(A.ajusteValido('jurado', { FFA: false, DRA: true }).FFA === false && A.ajusteValido('jurado', { ffa: false }) === undefined
     && A.ajusteValido('jurado', null) === null, 'el interruptor del Dashboard: siglas y sí o no');
+  // 🧠 ULAYA aprende: las señales del contrato (v: 1), limpias
+  const sv0 = JUR.validar({ tipo: 'fin', g: '111000000', lados: [['100200000'], ['100100000']], elige: 0, modelo: 'v3',
+    senales: { v: 1, dur_s: 95.4, oyentes: 14, lados: [
+      { reac: 9, reac_host: 1, reac_rival: -3, reac_fieles: 6, reac_neutros: 3, rap_s: 61.25, turnos: 3, sobre_beat: 1.7, energia: -21.5,
+        quienes: { '200100000': 3, 'no-es-id': 4, '200200000': 'x' } },
+      { reac: 2, reac_host: null, rap_s: 55, turnos: 3, sobre_beat: 0.4, quienes: [] }] } });
+  const L0 = sv0.senales && sv0.senales.lados[0], L1 = sv0.senales && sv0.senales.lados[1];
+  ok(sv0.modelo === 'v3' && L0 && L0.reac === 9 && L0.reac_rival === 0 && L0.sobre_beat === 1 && L0.energia === -21.5 && L0.rap_s === 61.25
+    && JSON.stringify(L0.quienes) === '{"200100000":3}' && L1.reac_host === null && L1.energia === null && L1.reac_fieles === null
+    && JSON.stringify(L1.quienes) === '{}' && sv0.senales.oyentes === 14,
+  '🧠 las señales: números dentro de su rango, lo que no vino queda null (no cero), quienes sólo con IDs', JSON.stringify(sv0.senales));
+  const sv1 = JUR.validar({ tipo: 'fin', g: '111000000', lados: [['100200000'], ['100100000']], elige: 0, modelo: 'v3; DROP',
+    senales: { v: 1, lados: [{ reac: 1 }] } });
+  ok(!sv1.error && !sv1.senales && !sv1.modelo && !JUR.validar({ tipo: 'fin', g: '111000000', lados: [['100200000'], ['100100000']], elige: 0 }).senales,
+    '🧠 señales con otra cantidad de lados, o un modelo raro: la opinión entra igual, sin eso (como un grabador viejo)', JSON.stringify(sv1));
   const ms = [{ m: 'b:Cuartos:0:bea', bi: 'Cuartos:0' }, { m: 'u:Cuartos:0:zoe', de: 'b:Cuartos:0:bea' }, { m: 'b:Cuartos:1:dora', bi: 'Cuartos:1' }];
   ok(JUR.sinRetenidos(ms, new Set(['Cuartos:0'])).map((x) => x.m).join() === 'b:Cuartos:1:dora',
     'lo que espera a El Jurado: su «✅ pasa» y el «suma a» que cuelga de él, nada más');
@@ -355,10 +370,100 @@ if (!DatabaseSync) {
   await o.olvidar({ quien: '200200000' });
   ok(!sql.exec("SELECT 1 FROM jurado_voto WHERE quien = '200200000'").toArray().length && !sql.exec("SELECT 1 FROM jurado_com WHERE quien = '200200000'").toArray().length,
     '«olvidarme» se lleva sus votos y su comentario');
+  // 🧠 lo que no se publicó también aprende: la tardía de Dora y la anulada de Gil tienen el resultado del organizador
+  const fD = fila(r2.id), fG = fila(r4.id);
+  ok(fD.estado === 'tarde' && fD.real === '[1]' && fD.acerto === 1 && fG.estado === 'vencida' && fG.real !== '[]',
+    '🧠 la tardía y la vencida guardan lo que dijo el organizador, sin cambiar su estado', JSON.stringify([fD.estado, fD.real, fG.estado, fG.real]));
   JUR.limpiar(o, RELOJ + 200 * 86400e3, 'otro-dia');
-  ok(!sql.exec('SELECT 1 FROM jurado').toArray().length && !sql.exec('SELECT 1 FROM jurado_voto').toArray().length,
-    'la limpieza (una vez por día) se lleva lo de más de 120 días');
+  const quedan = sql.exec('SELECT real FROM jurado').toArray();
+  ok(quedan.length >= 3 && quedan.every((x) => x.real !== '[]') && !sql.exec('SELECT 1 FROM jurado_voto').toArray().length,
+    'la limpieza (una vez por día) se lleva lo de más de 120 días, menos las batallas con resultado (lo que ULAYA aprende)', quedan.length);
+
+  // ── 7 · 🧠 ULAYA APRENDE: las señales, los pesos y los datos ─────────────────────────────────────────────────────────
+  console.log('\n🧠 ULAYA aprende: sobre el objeto');
+  // 7a · una 'fin' tardía con señales (Dora primero): se guardan en el orden de la llave (Cami, Dora), con el modelo
+  const rS = await opinion('fin', [[IDS.dora], [IDS.cami]], 0, { modelo: 'v2', senales: { v: 1, dur_s: 120, oyentes: 11, lados: [
+    { reac: 9, reac_host: 1, reac_rival: 0, reac_fieles: 5, reac_neutros: 4, rap_s: 70, turnos: 3, sobre_beat: 0.8, energia: 0.31, quienes: { '200100000': 4, '200300000': 2 } },
+    { reac: 2, reac_host: 0, reac_rival: 1, reac_fieles: 1, reac_neutros: 1, rap_s: 66, turnos: 3, sobre_beat: null, energia: null, quienes: { '200300000': 1 } }] } });
+  const fS = fila(rS.id);
+  const sS = JSON.parse(fS.senales || 'null');
+  ok(rS.id === r2.id && fS.modelo === 'v2' && sS && sS.lados[0].reac === 2 && sS.lados[1].reac === 9 && sS.lados[0].sobre_beat === null
+    && fS.real === '[1]' && JSON.parse(fS.por).join() === '1,13',
+  "🧠 las señales y el modelo se guardan en la fila, en el orden de la llave (como `por`), sin perder el resultado", JSON.stringify([rS, fS.senales]));
+  // 7b · la ruta de los pesos: con la clave del ciclo y nada más
+  const CLAVE = await A.claveCiclo('x');
+  const ruta = async (r, metodo = 'GET', cuerpo = null, clave = CLAVE) => {
+    const h = clave ? { 'x-lg-ciclo': clave } : {};
+    const res = await A.rutaAvisos(new Request('https://x' + r, { method: metodo, headers: h, body: cuerpo ? JSON.stringify(cuerpo) : undefined }), env, r);
+    return { st: res.status, j: await res.json() };
+  };
+  const p0 = await ruta('/avisos/jurado-pesos', 'GET', null, 'mala');
+  const p1 = await ruta('/avisos/jurado-pesos');
+  const pPut = await ruta('/avisos/jurado-pesos', 'PUT');
+  ok(p0.st === 404 && p0.j.error === 'no existe' && p1.st === 404 && p1.j.version === 'formula' && pPut.st === 405,
+    '🧠 GET /avisos/jurado-pesos: sin la clave no existe; sin pesos, 404 (ULAYA usa la fórmula); otro método, 405', JSON.stringify([p0, p1, pPut.st]));
+  const F = JUR.JU_FEATURES;
+  const buena = { features: F, pesos: F.map((_, i) => (i === 0 ? 1.2 : i === 5 ? -0.4 : 0.1)), b: 0, normal: { media: F.map(() => 0), desv: F.map(() => 2) },
+    examen: { acierto: 0.75, n: 20, base: 'formula', base_acierto: 0.65, formula_acierto: 0.65 }, n_entreno: 96, lambda: 1 };
+  const malas = await Promise.all([
+    ruta('/avisos/jurado-pesos', 'POST', Object.assign({}, buena, { features: ['reac', 'gritos'], pesos: [1, 1], normal: { media: [0, 0], desv: [1, 1] } })),
+    ruta('/avisos/jurado-pesos', 'POST', Object.assign({}, buena, { pesos: [1] })),
+    ruta('/avisos/jurado-pesos', 'POST', Object.assign({}, buena, { normal: { media: F.map(() => 0), desv: F.map(() => 0) } })),
+    ruta('/avisos/jurado-pesos', 'POST', buena, 'mala')]);
+  ok(malas[0].j.error === 'features' && malas[1].j.error === 'pesos' && malas[2].j.error === 'normal' && malas[3].st === 404,
+    '🧠 POST: una señal que no es del contrato, pesos de otro largo o un desvío cero no entran; sin la clave, tampoco', JSON.stringify(malas.map((x) => x.j)));
+  const s1 = await ruta('/avisos/jurado-pesos', 'POST', buena);
+  const g1 = await ruta('/avisos/jurado-pesos');
+  ok(s1.j.ok && s1.j.version === 'v1' && g1.st === 200 && g1.j.version === 'v1' && g1.j.features.join() === F.join() && g1.j.pesos[0] === 1.2
+    && g1.j.b === 0 && g1.j.normal.desv[0] === 2 && g1.j.examen.acierto === 0.75,
+  '🧠 POST sube la versión (el número lo pone el objeto) y GET la devuelve con el contrato: version, features, pesos, b, normal', JSON.stringify(g1.j).slice(0, 300));
+  const s2 = await ruta('/avisos/jurado-pesos', 'POST', Object.assign({}, buena, { version: 'v1' }));
+  const sF = await ruta('/avisos/jurado-pesos', 'POST', { formula: true });
+  const gF = await ruta('/avisos/jurado-pesos');
+  const s3 = await ruta('/avisos/jurado-pesos', 'POST', buena);
+  ok(s2.j.version === 'v2' && sF.j.version === 'formula' && gF.st === 404 && s3.j.version === 'v3',
+    '🧠 cada versión tiene su número y no se repite, ni después de volver a la fórmula', JSON.stringify([s2.j, sF.j, gF.st, s3.j]));
+  // 7c · los datos para entrenar: con resultado, de la más vieja a la más nueva, sin nombres ni quién reaccionó
+  const dt = await ruta('/avisos/jurado-datos');
+  const dS = (dt.j.filas || []).find((x) => x.id === r2.id) || {};
+  const crudoD = JSON.stringify(dt.j);
+  ok(dt.st === 200 && dt.j.n >= 3 && dt.j.filas.every((x) => x.real.length) && dS.senales && dS.senales.lados[1].reac === 9
+    && dS.senales.lados[1].quienes_n === 2 && dS.modelo === 'v2' && dS.n === 2 && !/200100000|Dora|Cami/.test(crudoD)
+    && dt.j.filas.every((x, i, xs) => !i || xs[i - 1].t <= x.t) && (await ruta('/avisos/jurado-datos', 'GET', null, 'mala')).st === 404,
+  '🧠 GET /avisos/jurado-datos: las batallas con resultado, en orden, con señales y modelo; sin nombres ni Discord IDs', crudoD.slice(0, 400));
+  // 7d · el Dashboard: la versión vigente, su examen, qué pesa y cuántas hay
+  const pa = (await alObjeto('dueno-jurado', {})).aprende || {};
+  ok(pa.vigente && pa.vigente.version === 'v3' && pa.vigente.examen.acierto === 0.75 && pa.vigente.n_entreno === 96
+    && pa.vigente.pesos[0][0] === 'reac' && pa.con_resultado >= 3 && pa.con_senales === 1 && pa.historia[0].version === 'v3' && pa.minimo === 100,
+  '🧠 el Dashboard: la versión, su examen, con cuántas se entrenó, los pesos y cuántas batallas hay para aprender', JSON.stringify(pa).slice(0, 300));
+  // 7e · «olvidarme» también lo saca de quién reaccionó a quién
+  await o.olvidar({ quien: '200100000' });
+  const sO = JSON.parse(fila(r2.id).senales);
+  ok(!JSON.stringify(sO).includes('200100000') && sO.lados[1].quienes['200300000'] === 2 && sO.lados[1].reac === 9,
+    '🧠 «olvidarme» saca su Discord ID de las señales (los números quedan)', fila(r2.id).senales);
+  JUR.limpiar(o, RELOJ + 400 * 86400e3, 'otro-dia-mas');
+  ok(!sql.exec('SELECT 1 FROM jurado').toArray().length, 'y al año, se va todo');
   Date.now = ahoraReal;
+
+  // 7f · LA MIGRACIÓN: la tabla de producción no tiene las columnas nuevas; se agregan sin perder nada
+  {
+    const db2 = new DatabaseSync(':memory:');
+    const sql2 = { exec(q, ...ps) { const st = db2.prepare(String(q)); if (/^\s*SELECT|^\s*PRAGMA/i.test(q)) { const r = st.all(...ps); return { toArray: () => r }; } st.run(...ps); return { toArray: () => [] }; } };
+    sql2.exec("CREATE TABLE jurado (id TEXT PRIMARY KEY, llave TEXT NOT NULL, bat TEXT NOT NULL, g TEXT NOT NULL, sv TEXT NOT NULL DEFAULT '', " +
+      "ronda TEXT NOT NULL, lados TEXT NOT NULL DEFAULT '[]', nombres TEXT NOT NULL DEFAULT '[]', ids TEXT NOT NULL DEFAULT '[]', org TEXT NOT NULL DEFAULT '', " +
+      "elige INTEGER NOT NULL DEFAULT 0, conf REAL NOT NULL DEFAULT 0, por TEXT NOT NULL DEFAULT '[]', turnos TEXT NOT NULL DEFAULT '[]', " +
+      "t_fin INTEGER NOT NULL DEFAULT 0, estado TEXT NOT NULL, vivo INTEGER NOT NULL DEFAULT 1, canal TEXT NOT NULL DEFAULT '', ref TEXT NOT NULL DEFAULT '', " +
+      "msg TEXT NOT NULL DEFAULT '', t_pre INTEGER NOT NULL DEFAULT 0, marca INTEGER NOT NULL DEFAULT 0, t_pub INTEGER NOT NULL DEFAULT 0, " +
+      "real TEXT NOT NULL DEFAULT '[]', acerto INTEGER NOT NULL DEFAULT -1, si INTEGER NOT NULL DEFAULT 0, no INTEGER NOT NULL DEFAULT 0, " +
+      "com INTEGER NOT NULL DEFAULT 0, motivo TEXT NOT NULL DEFAULT '', t_cierre INTEGER NOT NULL DEFAULT 0, t INTEGER NOT NULL) WITHOUT ROWID");
+    sql2.exec("INSERT INTO jurado (id, llave, bat, g, ronda, estado, real, t) VALUES ('abcdef012345', '9', 'Cuartos:0', '1', 'Cuartos', 'cerrada', '[0]', 5)");
+    JUR.juradoTablas(sql2);
+    JUR.juradoTablas(sql2);
+    const cols = sql2.exec('PRAGMA table_info(jurado)').toArray().map((c) => c.name);
+    const vieja = sql2.exec('SELECT senales, modelo, real FROM jurado').toArray()[0] || {};
+    ok(cols.includes('senales') && cols.includes('modelo') && vieja.real === '[0]' && vieja.senales === '' && vieja.modelo === '',
+      '🧠 la migración sobre la tabla que ya existe: agrega senales y modelo, dos veces sin romperse, y la fila vieja sigue', JSON.stringify([cols.slice(-3), vieja]));
+  }
 }
 
 console.log('\n' + (fallas ? '❌ ' + fallas + ' fallas' : '✅ todo bien') + ' · ' + pasan + ' pasan');
