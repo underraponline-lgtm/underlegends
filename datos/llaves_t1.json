@@ -81860,7 +81860,6 @@
   "escala": "8-15",
   "fecha": "15/11",
   "links": [
-   "https://discord.com/channels/1558593868587339868/1558623675224293536/1571574024637784249",
    "https://discord.com/channels/1558593868587339868/1558623675224293536/1571587705857376318"
   ],
   "n": 788,
@@ -81899,11 +81898,18 @@
      [
       [
        "AFINN",
-       "Under🇨🇴",
-       "SOUL OG"
+       "Under"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: AFINN; cobra: Under🇨🇴; cobra: SOUL OG; nadie siguió: ✅ Decidir"
+     ],
+     [
+      [
+       "AFINN",
+       "Magic"
+      ],
+      "",
+      "cobra: AFINN; cobra: Under🇨🇴; cobra: SOUL OG; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -81966,6 +81972,11 @@
     3125
    ],
    [
+    "AFINN",
+    "Cuartos",
+    2000
+   ],
+   [
     "Akuseru",
     "Cuartos",
     2000
@@ -81986,6 +81997,11 @@
     2000
    ],
    [
+    "Magic",
+    "Cuartos",
+    2000
+   ],
+   [
     "Marcos",
     "Cuartos",
     2000
@@ -81994,10 +82010,168 @@
     "Player",
     "Cuartos",
     2000
+   ],
+   [
+    "Under",
+    "Cuartos",
+    2000
    ]
   ],
   "ver": {
    "min": 13,
+   "v": 1
+  }
+ },
+ "789": {
+  "dia": "2026-12-06",
+  "escala": "8-15",
+  "fecha": "06/12",
+  "links": [
+   "https://discord.com/channels/1469009547971526659/1470097588635176960/1579246969690267803"
+  ],
+  "n": 789,
+  "nombre": "19 CUP DISCORD",
+  "participantes": 13,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "1",
+       "KUNI  ➔ Ganador: KUNI"
+      ],
+      "1",
+      ""
+     ],
+     [
+      [
+       "2",
+       "Number VE",
+       "WALKER   ➔ WALKER",
+       "Dominick"
+      ],
+      "2",
+      "triple (4 bandas)"
+     ],
+     [
+      [
+       "3",
+       "LEONAR-T  ➔ Ganador: CARLOS"
+      ],
+      "3",
+      ""
+     ],
+     [
+      [
+       "4",
+       "DOMINICK➔ Ganador: CHOP"
+      ],
+      "4",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "SF1, 1",
+       "2"
+      ],
+      "SF1, 1",
+      ""
+     ],
+     [
+      [
+       "SF2, 3",
+       "4"
+      ],
+      "SF2, 3",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "SF2",
+       "SF1"
+      ],
+      "SF2",
+      "ganador: ✅ Decidir"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "DDF",
+  "tabla": [
+   [
+    "SF2",
+    "Campeón",
+    7500
+   ],
+   [
+    "SF1",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "2",
+    "Semifinal",
+    3500
+   ],
+   [
+    "4",
+    "Semifinal",
+    3500
+   ],
+   [
+    "DOMINICK➔ Ganador: CHOP",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "KUNI  ➔ Ganador: KUNI",
+    "Cuartos",
+    2000
+   ],
+   [
+    "LEONAR-T  ➔ Ganador: CARLOS",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Number VE",
+    "Cuartos",
+    2000
+   ],
+   [
+    "WALKER   ➔ WALKER",
+    "Cuartos",
+    2000
+   ],
+   [
+    "1",
+    "Semifinal",
+    1750
+   ],
+   [
+    "3",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "ver": {
+   "min": 48,
    "v": 1
   }
  }

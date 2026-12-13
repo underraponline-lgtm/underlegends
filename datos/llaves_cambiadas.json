@@ -122,6 +122,40 @@
    "nombre": "(sin titulo)",
    "pend": false,
    "sv": "SGR"
+  },
+  "788": {
+   "cambios": [
+    {
+     "bat": [],
+     "edit": "2026-11-15T18:21:27Z",
+     "gana": [
+      [
+       "AFINN",
+       2000
+      ],
+      [
+       "Magic",
+       2000
+      ],
+      [
+       "Under",
+       2000
+      ]
+     ],
+     "huella": "105287eb4f01",
+     "otro_mensaje": false,
+     "pierde": [],
+     "pub": "2026-11-15T18:08:27Z",
+     "t": "2026-12-13T05:55:04Z"
+    }
+   ],
+   "fecha": "15/11",
+   "link": "https://discord.com/channels/1558593868587339868/1558623675224293536/1571587705857376318",
+   "msg": "1581550004395581581",
+   "msg_t": "2026-12-13T05:55:04Z",
+   "nombre": "HUEVOVERSE YUPILAND 2",
+   "pend": false,
+   "sv": "WOF"
   }
  }
 }

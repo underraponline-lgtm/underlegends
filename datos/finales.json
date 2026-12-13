@@ -3221,7 +3221,15 @@
     "ronda": "FINAL"
    }
   ],
-  "respondidas": {},
+  "resp": {
+   "0": {
+    "por": "otro",
+    "t": 1797139696157
+   }
+  },
+  "respondidas": {
+   "0": "SF2"
+  },
   "sin_permiso": false,
   "staff_probado": false,
   "sv": "DDF",

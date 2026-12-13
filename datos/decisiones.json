@@ -2474,6 +2474,13 @@
    "cuando": "2026-12-13 12:34 AM ET",
    "por": "el ciclo (R25)",
    "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "19cupdiscord|DDF|06/12|final|sf1|sf2": {
+   "ganador": "SF2",
+   "batalla": "19 CUP DISCORD · DDF · 06/12 · final · SF1 🆚 SF2",
+   "cuando": "2026-12-13 12:53 AM ET",
+   "por": "el organizador, con el botón (<@958103803616444528>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
   }
  },
  "anuncios_fuera": {

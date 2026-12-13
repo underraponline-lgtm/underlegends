@@ -3,7 +3,7 @@
  "chats": {
   "ACAD": "2026-11-14",
   "CH": "2026-12-08",
-  "DDF": "2026-11-16",
+  "DDF": "2026-12-13",
   "DDS": "2026-11-16",
   "FDS": "2026-11-21",
   "FFA": "2026-11-22",
@@ -14,6 +14,18 @@
   "WOF": "2026-11-26"
  },
  "retos": {
+  "1": {
+   "chat": "2026-12-13",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T21:23:38+00:00",
+   "did": "",
+   "evento": "19 CUP DISCORD",
+   "n": 789,
+   "sv": "DDF",
+   "vence": "2026-12-13T21:23:38+00:00",
+   "vencido": false
+  },
   "123": {
    "avisado": "2026-11-18",
    "chat": "2026-11-18",
@@ -27,6 +39,18 @@
    "vence": "2026-11-25T04:56:25+00:00",
    "vencido": true
   },
+  "2": {
+   "chat": "2026-12-13",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T21:23:38+00:00",
+   "did": "",
+   "evento": "19 CUP DISCORD",
+   "n": 789,
+   "sv": "DDF",
+   "vence": "2026-12-13T21:23:38+00:00",
+   "vencido": false
+  },
   "23": {
    "con": null,
    "cumplido": "",
@@ -37,6 +61,18 @@
    "sv": "CH",
    "vence": "2026-10-27T22:07:15+00:00",
    "vencido": true
+  },
+  "3": {
+   "chat": "2026-12-13",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T21:23:38+00:00",
+   "did": "",
+   "evento": "19 CUP DISCORD",
+   "n": 789,
+   "sv": "DDF",
+   "vence": "2026-12-13T21:23:38+00:00",
+   "vencido": false
   },
   "3279": {
    "avisado": "2026-12-02",
@@ -50,6 +86,18 @@
    "sv": "FFA",
    "vence": "2026-12-09T02:56:28+00:00",
    "vencido": true
+  },
+  "4": {
+   "chat": "2026-12-13",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T21:23:38+00:00",
+   "did": "",
+   "evento": "19 CUP DISCORD",
+   "n": 789,
+   "sv": "DDF",
+   "vence": "2026-12-13T21:23:38+00:00",
+   "vencido": false
   },
   "4'C": {
    "avisado": "2026-11-13",
@@ -1150,6 +1198,18 @@
    "n": 784,
    "sv": "CH",
    "vence": "2026-12-19T00:36:23+00:00",
+   "vencido": false
+  },
+  "DOMINICK➔ Ganador: CHOP": {
+   "chat": "2026-12-13",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T21:23:38+00:00",
+   "did": "",
+   "evento": "19 CUP DISCORD",
+   "n": 789,
+   "sv": "DDF",
+   "vence": "2026-12-13T21:23:38+00:00",
    "vencido": false
   },
   "DOOM": {
@@ -2588,6 +2648,18 @@
    "vence": "2026-12-11T20:57:59+00:00",
    "vencido": true
   },
+  "KUNI  ➔ Ganador: KUNI": {
+   "chat": "2026-12-13",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T21:23:38+00:00",
+   "did": "",
+   "evento": "19 CUP DISCORD",
+   "n": 789,
+   "sv": "DDF",
+   "vence": "2026-12-13T21:23:38+00:00",
+   "vencido": false
+  },
   "KZAONE": {
    "avisado": "2026-12-12",
    "chat": "2026-12-12",
@@ -2834,6 +2906,18 @@
    "sv": "CH",
    "vence": "2026-10-27T22:07:15+00:00",
    "vencido": true
+  },
+  "LEONAR-T  ➔ Ganador: CARLOS": {
+   "chat": "2026-12-13",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T21:23:38+00:00",
+   "did": "",
+   "evento": "19 CUP DISCORD",
+   "n": 789,
+   "sv": "DDF",
+   "vence": "2026-12-13T21:23:38+00:00",
+   "vencido": false
   },
   "LEOZ": {
    "avisado": "2026-12-04",
@@ -4259,6 +4343,30 @@
    "vence": "2026-11-20T22:23:00+00:00",
    "vencido": true
   },
+  "SF1": {
+   "chat": "2026-12-13",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T21:23:38+00:00",
+   "did": "",
+   "evento": "19 CUP DISCORD",
+   "n": 789,
+   "sv": "DDF",
+   "vence": "2026-12-13T21:23:38+00:00",
+   "vencido": false
+  },
+  "SF2": {
+   "chat": "2026-12-13",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T21:23:38+00:00",
+   "did": "",
+   "evento": "19 CUP DISCORD",
+   "n": 789,
+   "sv": "DDF",
+   "vence": "2026-12-13T21:23:38+00:00",
+   "vencido": false
+  },
   "SKONE": {
    "con": null,
    "cumplido": "",
@@ -4965,6 +5073,18 @@
    "sv": "WOF",
    "vence": "2026-11-29T00:47:57+00:00",
    "vencido": true
+  },
+  "WALKER   ➔ WALKER": {
+   "chat": "2026-12-13",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-06T21:23:38+00:00",
+   "did": "",
+   "evento": "19 CUP DISCORD",
+   "n": 789,
+   "sv": "DDF",
+   "vence": "2026-12-13T21:23:38+00:00",
+   "vencido": false
   },
   "WAYO": {
    "avisado": "2026-11-30",

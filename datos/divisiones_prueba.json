@@ -1240,10 +1240,14 @@
     [
      "Dominick",
      40,
-     12,
+     13,
      5,
      1,
      [
+      [
+       -8,
+       "2"
+      ],
       [
        -14,
        "Motera"
@@ -1251,10 +1255,6 @@
       [
        15,
        "Zanti"
-      ],
-      [
-       -19,
-       "Paria"
       ]
      ]
     ],
@@ -1318,6 +1318,19 @@
       [
        -15,
        "OG"
+      ]
+     ]
+    ],
+    [
+     "SF2",
+     37,
+     1,
+     5,
+     1,
+     [
+      [
+       17,
+       "SF1"
       ]
      ]
     ],
@@ -1671,6 +1684,27 @@
       [
        18,
        "Agus"
+      ]
+     ]
+    ],
+    [
+     "2",
+     23,
+     3,
+     5,
+     1,
+     [
+      [
+       8,
+       "Dominick"
+      ],
+      [
+       7,
+       "WALKER   ➔ WALKER"
+      ],
+      [
+       7,
+       "Number VE"
       ]
      ]
     ],
@@ -2346,6 +2380,45 @@
       [
        15,
        "Paria"
+      ]
+     ]
+    ],
+    [
+     "1",
+     14,
+     1,
+     5,
+     0,
+     [
+      [
+       15,
+       "KUNI  ➔ Ganador: KUNI"
+      ]
+     ]
+    ],
+    [
+     "3",
+     14,
+     1,
+     5,
+     0,
+     [
+      [
+       15,
+       "LEONAR-T  ➔ Ganador: CARLOS"
+      ]
+     ]
+    ],
+    [
+     "4",
+     14,
+     1,
+     5,
+     0,
+     [
+      [
+       15,
+       "DOMINICK➔ Ganador: CHOP"
       ]
      ]
     ],
@@ -3751,6 +3824,23 @@
      ]
     ],
     [
+     "Number VE",
+     0,
+     2,
+     5,
+     0,
+     [
+      [
+       -7,
+       "2"
+      ],
+      [
+       -13,
+       "19 FLEIVA WACK"
+      ]
+     ]
+    ],
+    [
      "Pulido",
      0,
      2,
@@ -4069,6 +4159,19 @@
       [
        -9,
        "MANEL 2 🇪🇸"
+      ]
+     ]
+    ],
+    [
+     "DOMINICK➔ Ganador: CHOP",
+     0,
+     1,
+     5,
+     0,
+     [
+      [
+       -15,
+       "4"
       ]
      ]
     ],
@@ -4401,6 +4504,19 @@
      ]
     ],
     [
+     "KUNI  ➔ Ganador: KUNI",
+     0,
+     1,
+     5,
+     0,
+     [
+      [
+       -15,
+       "1"
+      ]
+     ]
+    ],
+    [
      "KZAONE",
      0,
      1,
@@ -4431,6 +4547,19 @@
       [
        -8,
        "Colesito"
+      ]
+     ]
+    ],
+    [
+     "LEONAR-T  ➔ Ganador: CARLOS",
+     0,
+     1,
+     5,
+     0,
+     [
+      [
+       -15,
+       "3"
       ]
      ]
     ],
@@ -4651,19 +4780,6 @@
      ]
     ],
     [
-     "Number VE",
-     0,
-     1,
-     5,
-     0,
-     [
-      [
-       -13,
-       "19 FLEIVA WACK"
-      ]
-     ]
-    ],
-    [
      "Nxvz 🇵🇪",
      0,
      1,
@@ -4772,6 +4888,19 @@
       [
        -15,
        "AGUSTÍN51K"
+      ]
+     ]
+    ],
+    [
+     "SF1",
+     0,
+     1,
+     5,
+     0,
+     [
+      [
+       -17,
+       "SF2"
       ]
      ]
     ],
@@ -4915,6 +5044,19 @@
       [
        -15,
        "Rodas"
+      ]
+     ]
+    ],
+    [
+     "WALKER   ➔ WALKER",
+     0,
+     1,
+     5,
+     0,
+     [
+      [
+       -7,
+       "2"
       ]
      ]
     ],
@@ -6179,11 +6321,15 @@
  "fin": "2026-12-14T16:00:00Z",
  "historico": {
   ".SosaATR": 960,
+  "1": 1024,
   "1200": 1042,
   "123 🇦🇲": 989,
   "19": 1026,
   "19 FLEIVA WACK": 1141,
+  "2": 1026,
   "23": 986,
+  "3": 1024,
+  "4": 1024,
   "4'C 🇲🇽": 992,
   "71": 990,
   "99 🇨🇱": 1086,
@@ -6321,6 +6467,7 @@
   "DNK": 988,
   "DO-C": 919,
   "DOMINICK DE CHOP": 982,
+  "DOMINICK➔ Ganador: CHOP": 976,
   "DOOM": 978,
   "Dantemx": 916,
   "DarkoMC": 965,
@@ -6342,7 +6489,7 @@
   "Dm🇵🇪": 970,
   "Dobell": 991,
   "Doble J": 1009,
-  "Dominick": 876,
+  "Dominick": 872,
   "Dominik el disonantico 🇵🇪": 988,
   "Dorado": 990,
   "Drakm": 944,
@@ -6514,6 +6661,7 @@
   "KOJIRO": 979,
   "KRS": 976,
   "KSAI 🇪🇸": 988,
+  "KUNI  ➔ Ganador: KUNI": 976,
   "KZAONE": 976,
   "Kain": 975,
   "KairoX": 997,
@@ -6546,6 +6694,7 @@
   "Kyss": 1039,
   "L 🇨🇴": 1015,
   "LAST": 1013,
+  "LEONAR-T  ➔ Ganador: CARLOS": 976,
   "LEOZ": 993,
   "LEWITO": 950,
   "LGBD": 993,
@@ -6681,7 +6830,7 @@
   "Noxvell": 1008,
   "Number": 1067,
   "Number Laden 🇸🇦": 990,
-  "Number VE": 847,
+  "Number VE": 844,
   "Nxvz 🇵🇪": 974,
   "OEP": 927,
   "OG": 1225,
@@ -6765,6 +6914,8 @@
   "SART🇵🇪": 977,
   "SC": 975,
   "SDK": 991,
+  "SF1": 976,
+  "SF2": 1024,
   "SGB": 1051,
   "SHULIOT": 1000,
   "SINTEXT": 954,
@@ -6866,6 +7017,7 @@
   "Vince": 1012,
   "Vlad": 968,
   "Volk": 980,
+  "WALKER   ➔ WALKER": 988,
   "WALKER SANITY": 1077,
   "WHITE": 977,
   "WILLY": 988,
@@ -6990,10 +7142,14 @@
   "🏳️‍⚧️ VEPG 🏳️‍⚧️": 987
  },
  "mejor": {
+  "1": 0,
   "1200": 0,
   "19 FLEIVA WACK": 2,
+  "2": 1,
   "23": 0,
+  "3": 0,
   "3279 🇧🇭": 0,
+  "4": 0,
   "AGUSTÍN51K": 0,
   "ALUVION🇨🇱": 0,
   "AbrahamH": 1,
@@ -7045,6 +7201,7 @@
   "DEATH ROW": 1,
   "DELIRANTE": 0,
   "DIANA 🇦🇷": 0,
+  "DOMINICK➔ Ganador: CHOP": 0,
   "DOOM": 0,
   "Dantemx": 0,
   "DarkoMC": 0,
@@ -7116,6 +7273,7 @@
   "Julix🇧🇴": 0,
   "Jupiter": 0,
   "KSAI 🇪🇸": 0,
+  "KUNI  ➔ Ganador: KUNI": 0,
   "Kaizz": 0,
   "Keider": 5,
   "Keozz": 2,
@@ -7129,6 +7287,7 @@
   "Kusoh": 0,
   "Kyss": 0,
   "LAST": 2,
+  "LEONAR-T  ➔ Ganador: CARLOS": 0,
   "LEOZ": 0,
   "LEWITO": 0,
   "LIZE🇦🇷": 0,
@@ -7225,6 +7384,8 @@
   "Ryuk": 0,
   "SAIDEM": 0,
   "SART🇵🇪": 0,
+  "SF1": 0,
+  "SF2": 1,
   "SNK🇻🇪": 0,
   "SOUTHSIDEFLAVA🇦🇪": 0,
   "SULTAN": 0,
@@ -7269,6 +7430,7 @@
   "Vilca": 0,
   "Vlad": 0,
   "Volk": 0,
+  "WALKER   ➔ WALKER": 0,
   "WAYO": 0,
   "XEBITA": 0,
   "XMILE": 0,
@@ -7317,10 +7479,14 @@
  },
  "modo": "elo",
  "nivel": {
+  "1": 5,
   "1200": 5,
   "19 FLEIVA WACK": 5,
+  "2": 5,
   "23": 5,
+  "3": 5,
   "3279 🇧🇭": 5,
+  "4": 5,
   "AGUSTÍN51K": 5,
   "ALUVION🇨🇱": 5,
   "AbrahamH": 5,
@@ -7372,6 +7538,7 @@
   "DEATH ROW": 5,
   "DELIRANTE": 5,
   "DIANA 🇦🇷": 5,
+  "DOMINICK➔ Ganador: CHOP": 5,
   "DOOM": 5,
   "Dantemx": 5,
   "DarkoMC": 5,
@@ -7443,6 +7610,7 @@
   "Julix🇧🇴": 5,
   "Jupiter": 5,
   "KSAI 🇪🇸": 5,
+  "KUNI  ➔ Ganador: KUNI": 5,
   "Kaizz": 5,
   "Keider": 4,
   "Keozz": 5,
@@ -7456,6 +7624,7 @@
   "Kusoh": 5,
   "Kyss": 5,
   "LAST": 5,
+  "LEONAR-T  ➔ Ganador: CARLOS": 5,
   "LEOZ": 5,
   "LEWITO": 5,
   "LIZE🇦🇷": 5,
@@ -7552,6 +7721,8 @@
   "Ryuk": 5,
   "SAIDEM": 5,
   "SART🇵🇪": 5,
+  "SF1": 5,
+  "SF2": 5,
   "SNK🇻🇪": 5,
   "SOUTHSIDEFLAVA🇦🇪": 5,
   "SULTAN": 5,
@@ -7596,6 +7767,7 @@
   "Vilca": 5,
   "Vlad": 5,
   "Volk": 5,
+  "WALKER   ➔ WALKER": 5,
   "WAYO": 5,
   "XEBITA": 5,
   "XMILE": 5,

@@ -9436,7 +9436,7 @@
    "Zignos": 19
   },
   "fecha": "12/10",
-  "firma": "72a5ba95e3c355e8",
+  "firma": "8b7a3bec811215c0",
   "msg": "1559587802864295988",
   "nombre": "GODZ",
   "num": 460,
@@ -12549,7 +12549,7 @@
    "Vargas": 1
   },
   "fecha": "14/10",
-  "firma": "008d23e1f8f8b188",
+  "firma": "3de4c8b4cf2048b6",
   "msg": "1560070688113688601",
   "nombre": "FF Freestyle Clasico",
   "num": 473,
@@ -24157,7 +24157,7 @@
    "Vandu": 35
   },
   "fecha": "20/10",
-  "firma": "01b69d084b0fcc84",
+  "firma": "59d48ff165f303c3",
   "msg": "1564147704035151906",
   "nombre": "RAP SIN GROSERIAS 2",
   "num": 522,
@@ -24303,7 +24303,7 @@
    "Vilca": 1
   },
   "fecha": "21/10",
-  "firma": "c7ec3d77cd0aabe8",
+  "firma": "ae444d7a1f767586",
   "msg": "1564147707952758815",
   "nombre": "- RED BULL TORNEO DE PLAZAS 2026 -",
   "num": 523,
@@ -45806,7 +45806,7 @@
    "crakero": 7
   },
   "fecha": "12/11",
-  "firma": "6c4e74befb1ff655",
+  "firma": "e7f9077991a30cbf",
   "msg": "1570578147399827479",
   "nombre": "CUPO A LA MULTIVERS",
   "num": 624,
@@ -50012,7 +50012,7 @@
    "compare": 1
   },
   "fecha": "15/11",
-  "firma": "3f9d1e962ca6527c",
+  "firma": "486e921e6ab8495e",
   "msg": "1571635394460516385",
   "nombre": "FU BATTLE NIGHT",
   "num": 646,
@@ -56776,7 +56776,7 @@
    "Xubaru": 14
   },
   "fecha": "22/11",
-  "firma": "4cc04b27509c94df",
+  "firma": "4981eadb23bb8ffa",
   "msg": "1574226556270936128",
   "nombre": "INICIO DEL FIN VOL.1",
   "num": 677,
@@ -76517,6 +76517,144 @@
     "Akuseru",
     "Cuartos",
     2000
+   ]
+  ],
+  "v": 2
+ },
+ "789": {
+  "antes": {
+   "Dominick": [
+    42,
+    47,
+    false
+   ],
+   "Number VE": [
+    83,
+    101,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "1",
+    "KUNI  ➔ Ganador: KUNI",
+    "1"
+   ],
+   [
+    "2",
+    "Number VE",
+    "2"
+   ],
+   [
+    "2",
+    "WALKER   ➔ WALKER",
+    "2"
+   ],
+   [
+    "2",
+    "Dominick",
+    "2"
+   ],
+   [
+    "3",
+    "LEONAR-T  ➔ Ganador: CARLOS",
+    "3"
+   ],
+   [
+    "4",
+    "DOMINICK➔ Ganador: CHOP",
+    "4"
+   ],
+   [
+    "SF1, 1",
+    "2",
+    "SF1, 1"
+   ],
+   [
+    "SF2, 3",
+    "4",
+    "SF2, 3"
+   ],
+   [
+    "SF2",
+    "SF1",
+    "SF2"
+   ]
+  ],
+  "ev_antes": {
+   "Dominick": 62,
+   "Number VE": 38
+  },
+  "fecha": "06/12",
+  "nombre": "19 CUP DISCORD",
+  "num": 789,
+  "participantes": 13,
+  "sello": {
+   "SF2": ""
+  },
+  "sv": "DDF",
+  "t": "2026-12-13T05:55:02Z",
+  "tabla": [
+   [
+    "SF2",
+    "Campeón",
+    7500
+   ],
+   [
+    "SF1",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "2",
+    "Semifinal",
+    3500
+   ],
+   [
+    "4",
+    "Semifinal",
+    3500
+   ],
+   [
+    "KUNI  ➔ Ganador: KUNI",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Number VE",
+    "Cuartos",
+    2000
+   ],
+   [
+    "WALKER   ➔ WALKER",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "LEONAR-T  ➔ Ganador: CARLOS",
+    "Cuartos",
+    2000
+   ],
+   [
+    "DOMINICK➔ Ganador: CHOP",
+    "Cuartos",
+    2000
+   ],
+   [
+    "1",
+    "Semifinal",
+    1750
+   ],
+   [
+    "3",
+    "Semifinal",
+    1750
    ]
   ],
   "v": 2

@@ -69,6 +69,20 @@
     "racha": "0/1"
    }
   },
+  "1": {
+   "DDF": {
+    "duelos": "1/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3500,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "1200": {
    "ACAD": {
     "duelos": "0/1",
@@ -184,6 +198,20 @@
     "racha": "1/1"
    }
   },
+  "2": {
+   "DDF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 7000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "23": {
    "CH": {
     "duelos": "1/2",
@@ -209,6 +237,20 @@
     }
    }
   },
+  "3": {
+   "DDF": {
+    "duelos": "1/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3500,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "3279 🇧🇭": {
    "FFA": {
     "duelos": "",
@@ -218,6 +260,20 @@
     "pod": 0,
     "pts": 5625,
     "racha": "0/0"
+   }
+  },
+  "4": {
+   "DDF": {
+    "duelos": "1/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 7000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "4'C 🇲🇽": {
@@ -4037,6 +4093,20 @@
     }
    }
   },
+  "DOMINICK➔ Ganador: CHOP": {
+   "DDF": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "DOOM": {
    "WOF": {
     "duelos": "",
@@ -4737,12 +4807,12 @@
    },
    "DDF": {
     "duelos": "8/24",
-    "ev": 21,
+    "ev": 22,
     "oro": 0,
     "ovr": 56,
     "pod": 3,
-    "pts": 85137,
-    "racha": "1/1",
+    "pts": 89137,
+    "racha": "0/1",
     "tg": {
      "bcasa": true,
      "dv": true,
@@ -8869,6 +8939,20 @@
     "racha": "0/0"
    }
   },
+  "KUNI  ➔ Ganador: KUNI": {
+   "DDF": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "KZAONE": {
    "FVS": {
     "duelos": "0/1",
@@ -9811,6 +9895,20 @@
     "racha": "1/1",
     "tg": {
      "fin": 1
+    }
+   }
+  },
+  "LEONAR-T  ➔ Ganador: CARLOS": {
+   "DDF": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
     }
    }
   },
@@ -11661,11 +11759,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 3,
+    "ev": 4,
     "oro": 0,
-    "ovr": 45,
+    "ovr": 46,
     "pod": 1,
-    "pts": 12000,
+    "pts": 14000,
     "racha": "1/1",
     "tg": {
      "fin": 1
@@ -14189,11 +14287,11 @@
    },
    "DDF": {
     "duelos": "1/17",
-    "ev": 19,
+    "ev": 20,
     "oro": 0,
     "ovr": 50,
     "pod": 0,
-    "pts": 61763,
+    "pts": 65763,
     "racha": "0/0",
     "tg": {
      "fund": true
@@ -16470,6 +16568,36 @@
     "pod": 0,
     "pts": 625,
     "racha": "0/0"
+   }
+  },
+  "SF1": {
+   "DDF": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 10000,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
+   }
+  },
+  "SF2": {
+   "DDF": {
+    "duelos": "1/1",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 15000,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
    }
   },
   "SGB": {
@@ -18901,12 +19029,12 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 4,
+    "ev": 5,
     "oro": 0,
     "ovr": 46,
     "pod": 1,
-    "pts": 14125,
-    "racha": "1/1",
+    "pts": 16125,
+    "racha": "0/1",
     "tg": {
      "fin": 1,
      "fund": true
@@ -19513,6 +19641,20 @@
     "tg": {
      "fin": 1,
      "fund": true
+    }
+   }
+  },
+  "WALKER   ➔ WALKER": {
+   "DDF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
     }
    }
   },
@@ -20488,11 +20630,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 5,
+    "ev": 6,
     "oro": 1,
     "ovr": 47,
     "pod": 2,
-    "pts": 17687,
+    "pts": 19687,
     "racha": "0/3",
     "tg": {
      "fin": 2
