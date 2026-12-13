@@ -420,6 +420,7 @@
   "lambrogini": "Lambroggini",
   "leonartganadorcarlos": "Leonart",
   "walkerwalker": "Walker",
+  "doom": "Rbk",
   "zetryco": "Zetryko",
   "martynez": "MaYeuTyK",
   "basty": "BastyRetro",
@@ -2186,6 +2187,10 @@
   [
    "WALKER ➔ WALKER",
    "Walker"
+  ],
+  [
+   "DOOM",
+   "Rbk"
   ],
   [
    "Zetryco",
