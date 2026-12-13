@@ -2167,7 +2167,7 @@
    "competitivo": "aca872298eed:a8cac9f8e10a",
    "pais": "c6443346f65a:0692d60fefa4",
    "servidor": "64ced391f4db:d5821bf6a6ae:c23663",
-   "temporada": "4f45a1f2ac50:fc80e10c1b4e"
+   "temporada": "bd425ff66823:fc80e10c1b4e"
   },
   "Zanet": {},
   "Zekha": {
@@ -2288,6 +2288,9 @@
   },
   "glad": {
    "servidor": "d78f40189421:d5821bf6a6ae:9e75da"
+  },
+  "gnote_2_33307": {
+   "servidor": "b8854e5e54bb:d5821bf6a6ae:055f77"
   },
   "hvnzo": {
    "competitivo": "8850b8e19ff1:a8cac9f8e10a",
@@ -2426,5 +2429,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-13T05:19:56+00:00"
+ "cuando": "2026-12-13T05:26:14+00:00"
 }
