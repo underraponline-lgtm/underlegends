@@ -138,6 +138,41 @@ def dm(texto):
         return False
 
 
+def dm_parte(texto, ref=None):
+    """📝 UN DM QUE SE EDITA (13/12/2026, el parte de los shorts que no salieron: bot/shorts_eventos.py). La primera vez se
+    manda —y suena—; después se edita el mismo mensaje, y Discord no notifica un PATCH: *«avisar una vez, y editar»*.
+    `ref` es lo que devolvió la vez anterior ({'c': canal, 'm': mensaje}); si ese mensaje ya no está (404), se manda otro.
+    Devuelve la ref nueva, o None si no salió."""
+    s = _discord()
+    if not s:
+        print('   ⚠️ sin DISCORD_TOKEN: no puedo mandar el DM')
+        return None
+    try:
+        if ref and ref.get('c') and ref.get('m'):
+            r = s.patch('%s/channels/%s/messages/%s' % (API, ref['c'], ref['m']), timeout=20,
+                        data=json.dumps({'content': texto[:1900], 'allowed_mentions': {'parse': []}}))
+            if r.status_code == 200:
+                return {'c': ref['c'], 'm': ref['m']}
+            if r.status_code != 404:
+                print('   ⚠️ no pude editar el DM (%d)' % r.status_code)
+                return None
+        r = s.post('%s/users/@me/channels' % API, timeout=20,
+                   data=json.dumps({'recipient_id': dueno()}))
+        if r.status_code != 200:
+            print('   ⚠️ no pude abrir el DM con Dlx (%d)' % r.status_code)
+            return None
+        canal = r.json()['id']
+        r = s.post('%s/channels/%s/messages' % (API, canal), timeout=20,
+                   data=json.dumps({'content': texto[:1900], 'allowed_mentions': {'parse': []}}))
+        if r.status_code != 200:
+            print('   ⚠️ el DM no salió (%d)' % r.status_code)
+            return None
+        return {'c': canal, 'm': r.json()['id']}
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ el DM no salió (%s)' % str(e)[:80])
+        return None
+
+
 def normal(texto):
     s = _discord()
     if not s:
