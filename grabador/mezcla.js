@@ -143,6 +143,9 @@ const [K1, K2] = filtroK(HZ_MEDIR);
  * la misma en los dos: así da lo mismo que ebur128 sobre la pista estéreo). ⚠️ En mono también la música de un bot:
  * medido el 06/12 con los beats de voz/beats, −18,3 LUFS en mono contra −18,5 en estéreo (0,2 LU), y en estéreo cuesta el
  * doble. Procesa a medida que llega: no guarda el audio.
+ * 😂 (13/12/2026) Y `zcr`: en cada `CUADRO_S`, qué fracción de las muestras cambia de signo. Cuesta una comparación por
+ * muestra y es lo que separa el «h» soplado de una risa («ja-ja-ja» es aire entre golpes de voz) de una vocal sostenida:
+ * lo lee oyentes.js para las pistas de los que no rapean, y el motor marca ahí las risas.
  */
 export function medirTramo(ruta, desde, dur) {
   return new Promise((ok, mal) => {
@@ -150,10 +153,11 @@ export function medirTramo(ruta, desde, dur) {
       '-ac', '1', '-ar', String(HZ_MEDIR), '-f', 's16le', '-'], { stdio: ['ignore', 'pipe', 'pipe'] });
     const reloj = colgado(p, TRAMO_TOPE_S(dur) * 1000, mal);
     const porCuadro = Math.round(HZ_MEDIR * CUADRO_S), porBloque = Math.round(HZ_MEDIR * BLOQUE_S);
-    const rms = [], k = [];
+    const rms = [], k = [], zcr = [];
     const [a0, a1, a2, a3, a4] = K1, [b0, b1, b2, b3, b4] = K2;
-    // el estado de los dos filtros (forma directa I) y las sumas, entre un pedazo y el siguiente
-    const e = { x1: 0, x2: 0, y1: 0, y2: 0, w1: 0, w2: 0, z1: 0, z2: 0, sC: 0, nC: 0, sB: 0, nB: 0 };
+    // el estado de los dos filtros (forma directa I) y las sumas, entre un pedazo y el siguiente (`xs`: el signo de la
+    // muestra anterior, `cC`: los cruces del cuadro)
+    const e = { x1: 0, x2: 0, y1: 0, y2: 0, w1: 0, w2: 0, z1: 0, z2: 0, sC: 0, nC: 0, sB: 0, nB: 0, xs: 0, cC: 0 };
     let resto = null, err = '';
     p.stdout.on('data', (d) => {
       let b = resto ? Buffer.concat([resto, d]) : d;
@@ -162,7 +166,7 @@ export function medirTramo(ruta, desde, dur) {
       if (b.byteOffset & 1) b = Buffer.from(b.subarray(0, n * 2));
       const s16 = new Int16Array(b.buffer, b.byteOffset, n);
       // ⚡ todo en variables locales: leer y escribir las de afuera en cada muestra era 3 veces más lento (medido)
-      let { x1, x2, y1, y2, w1, w2, z1, z2, sC, nC, sB, nB } = e;
+      let { x1, x2, y1, y2, w1, w2, z1, z2, sC, nC, sB, nB, xs, cC } = e;
       for (let i = 0; i < n; i++) {
         const x = s16[i] / 32768;
         const y = a0 * x + a1 * x1 + a2 * x2 - a3 * y1 - a4 * y2;
@@ -171,16 +175,18 @@ export function medirTramo(ruta, desde, dur) {
         w2 = w1; w1 = y; z2 = z1; z1 = z;
         sB += z * z;
         sC += x * x;
-        if (++nC === porCuadro) { rms.push(sC > 0 ? 10 * Math.log10(sC / nC) : -120); sC = 0; nC = 0; }
+        // el cero exacto (el relleno de silencio) no es un cruce: sin esto el silencio sería «ruido»
+        if (x !== 0) { const sg = x > 0 ? 1 : -1; if (xs && sg !== xs) cC++; xs = sg; }
+        if (++nC === porCuadro) { rms.push(sC > 0 ? 10 * Math.log10(sC / nC) : -120); zcr.push(cC / nC); sC = 0; nC = 0; cC = 0; }
         if (++nB === porBloque) { k.push(2 * sB / nB); sB = 0; nB = 0; }
       }
-      Object.assign(e, { x1, x2, y1, y2, w1, w2, z1, z2, sC, nC, sB, nB });
+      Object.assign(e, { x1, x2, y1, y2, w1, w2, z1, z2, sC, nC, sB, nB, xs, cC });
     });
     p.stderr.on('data', (d) => { err += d; if (err.length > 4000) err = err.slice(-2000); });
     p.on('error', (e) => { clearTimeout(reloj); mal(e); });
     p.on('close', (c) => {
       clearTimeout(reloj);
-      c === 0 ? ok({ rms: Float32Array.from(rms), k: Float64Array.from(k) }) : mal(new Error('ffmpeg ' + c + ': ' + err.slice(-300)));
+      c === 0 ? ok({ rms: Float32Array.from(rms), k: Float64Array.from(k), zcr: Float32Array.from(zcr) }) : mal(new Error('ffmpeg ' + c + ': ' + err.slice(-300)));
     });
   });
 }

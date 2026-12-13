@@ -147,6 +147,9 @@ jobs:
           node bot/drop_discord_prueba.mjs
           # 💬 @ULAYA card (23/11/2026): qué lee el grabador de cada mención, qué manda al Worker y qué publica (sin red)
           node grabador/mencion_prueba.js
+          # 😂 los que no rapean, en su pista (13/12/2026): dónde escucha cada uno, el byte del nivel, lo que no se vuelve a
+          # decodificar y los topes de tiempo y tamaño de oyentes.json (sin red; los cruces por cero, sólo si hay ffmpeg)
+          node grabador/oyentes_prueba.js
           # 👋 la bienvenida de DRA (28/11/2026): el texto de Dlx palabra por palabra, a quién suena, los botones, las sueltas, la
           # de varios y la oleada (la regla del anti-raid), y la memoria de discord.js (paquetes tirados y caché con tope)
           # (usa el discord.js de verdad, sin conectarse: 47 paquetes, sin nada que compilar)

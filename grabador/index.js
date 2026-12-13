@@ -56,6 +56,7 @@ import { LlamadasVivo, claveCiclo } from './vivo.js';
 import { VIGIA_CAIDO_MIN, ANUNCIO_HORAS, FOTO_S, caidoDesde, anunciosDeAhora, largoRecuperada, decidirFin, CAMPEON } from './reserva.js';
 import { Habla, resumenGuion, lineaBatalla, MIN_CLIP_S, armarBatallas, filaBatalla, conEnergia, relojDe } from './batallas.js';
 import { clipDeBatalla } from './clip.js';
+import { armarOyentes, resumenOyentes } from './oyentes.js';
 import { Menciones } from './mencion.js';
 import { AhoraMismo } from './ahora.js';
 import { Recibidor, GUILD_DRA as GUILD_RECIBIDOR } from './recibidor.js';
@@ -133,6 +134,13 @@ export const MAX_H = num(E.MAX_H, 6);
 export const CLIP_PISTAS = E.CLIP_PISTAS !== '0';
 //: ⏱️ cuánto puede tardar, en total, mezclar los clips de sus pistas en una entrega (lo normal son segundos por batalla)
 export const CLIP_PISTAS_TOPE_S = num(E.CLIP_PISTAS_TOPE_S, 900);
+//: 😂 los que no rapean, oídos en su pista (oyentes.js, 13/12/2026): su nivel y sus cruces por cero de cada 50 ms, en
+//: oyentes.json, para que el motor marque las risas. `OYENTES=0` en Railway lo apaga; `OYENTES_TOPE_S` es lo que puede
+//: tardar decodificar al público en toda la entrega (los MCs y el presentador salen gratis del clip) y
+//: `OYENTES_BYTES_MAX` lo que puede pesar el archivo
+export const OYENTES = E.OYENTES !== '0';
+export const OYENTES_TOPE_S = num(E.OYENTES_TOPE_S, 90);
+export const OYENTES_BYTES_MAX = num(E.OYENTES_BYTES_MAX, 4e6);
 //: los segundos que se dejan después de que se vació la llamada (la espera de `ESPERA_SALIR` no va al archivo)
 export const COLA_S = num(E.COLA_S, 15);
 //: cuántos avisos de «se te escucha mal» como mucho por evento: con más, el chat de la llamada sería sólo eso
@@ -930,6 +938,8 @@ class Grabacion {
           b.pistas = x.pistas;
           b.niveles = x.niveles;
           b.mezcla = 'pistas';
+          // 😂 lo que ya se decodificó, para los oyentes (abajo); se suelta antes de terminar
+          if (OYENTES) b._medidas = x.medidas;
           if (x.nota) b.notaAudio = x.nota;
           hecho = true;
           porPistas++;
@@ -954,6 +964,26 @@ class Grabacion {
       clips.push({ attachment: ruta, name: b.clip, peso: pesa });
     }
     if (CLIP_PISTAS) anotar(`🎚️ clips de sus pistas: ${porPistas} de ${bs.filter((b) => !b.corta).length}, ${((performance.now() - tClips) / 1000).toFixed(0)} s`);
+    // 😂 LOS QUE NO RAPEAN, EN SU PISTA (oyentes.js, 13/12/2026; Dlx: «Me gustan todas»): el nivel y los cruces por cero
+    // del rival fuera de sus turnos, del presentador y del público, para que el motor oiga las risas que el clip no trae.
+    // En su propio mensaje y ANTES de la lista (el motor arranca cuando ve el batallas.json). Si algo falla o no entra, la
+    // entrega sigue igual: nada de esto toca batallas.json ni los clips
+    if (OYENTES) {
+      try {
+        const tO = performance.now();
+        const doc = await armarOyentes({ bs, habla: this.habla.t, ruta: rutaDe, medidasDe: (b) => b._medidas || null,
+          candidatosHost, nombreDe, sigue: () => (performance.now() - tO) / 1000 < OYENTES_TOPE_S,
+          bytesMax: Math.max(100000, Math.min(OYENTES_BYTES_MAX, tope - 200000)),
+          servidor: this.guild?.id || '', inicio: this.inicio.toISOString() });
+        if (doc.batallas.length) {
+          const fo = path.join(this.trabajo || this.dir, 'oyentes.json');
+          fs.writeFileSync(fo, JSON.stringify(doc));
+          if (fs.statSync(fo).size <= tope) await canal.send({ files: [{ attachment: fo, name: 'oyentes.json' }], allowedMentions: { parse: [] } });
+        }
+        anotar(resumenOyentes(doc, (performance.now() - tO) / 1000));
+      } catch (e) { anotar('⚠️ oyentes.json:', String(e.message || e).slice(0, 120)); }
+    }
+    for (const b of bs) delete b._medidas;
     const sinAudio = bs.filter((b) => b.corta || b.sinAudio).length;
     if (sinAudio) anotar(`✂️ ${sinAudio} batallas sin audio (muy cortas o muy pesadas)`);
     let texto = `⚔️ **Las batallas**, en minutos desde que empezó la grabación (aprox.: salen de quién habló cuándo)`

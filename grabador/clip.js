@@ -66,8 +66,8 @@ function segEn(tramos, desde, hasta) {
   for (const [a, z] of tramos || []) s += Math.max(0, Math.min(z / 1000, hasta) - Math.max(a / 1000, desde));
   return s;
 }
-/** `tramos` (ms de la grabación) en segundos del clip `[desde, hasta]`, unidos. */
-function enClip(tramos, desde, hasta) {
+/** `tramos` (ms de la grabación) en segundos del clip `[desde, hasta]`, unidos. (También lo usa oyentes.js.) */
+export function enClip(tramos, desde, hasta) {
   const out = [];
   for (const [a, z] of [...(tramos || [])].sort((x, y) => x[0] - y[0])) {
     const A = Math.max(a / 1000, desde) - desde, Z = Math.min(z / 1000, hasta) - desde;
@@ -210,7 +210,9 @@ export function elegirPistas({ b, habla, musica, ruta, candidatosHost = new Set(
 /**
  * ⚔️🎚️ El clip de una batalla de `ubicarTodas()` (con su `guion`), mezclado de sus pistas en `salida`. `ruta(id)`: la
  * pista de esa cuenta; `nombreDe(id)`: su nombre en la llamada. Devuelve `{pistas, niveles, energia: Map(id → voz_e),
- * nota}`. Si algo no se puede, TIRA un error (index.js corta entonces de la mezcla de todos, como antes).
+ * nota, medidas}`. Si algo no se puede, TIRA un error (index.js corta entonces de la mezcla de todos, como antes).
+ * 😂 `medidas` (13/12/2026): lo que ya se decodificó de cada pista en la ventana (`Map(id → {rms, k, zcr})`), para que
+ * oyentes.js no vuelva a decodificar a los MCs ni al presentador.
  */
 export async function clipDeBatalla({ b, habla, musica, ruta, nombreDe = () => '', candidatosHost = new Set(), salida,
   medir = medirTramo, mezclar = mezclarTramo }) {
@@ -268,5 +270,5 @@ export async function clipDeBatalla({ b, habla, musica, ruta, nombreDe = () => '
   const notas = [];
   if (porMic) notas.push(`🎵 beat por el micrófono de ${nombreDe(porMic.id) || 'alguien de la llamada'}`);
   if (!beats.length) notas.push('🎵 sin beat en la ventana');
-  return { pistas, niveles, energia, nota: notas.join(' · '), sinVoz };
+  return { pistas, niveles, energia, nota: notas.join(' · '), sinVoz, medidas: med };
 }
