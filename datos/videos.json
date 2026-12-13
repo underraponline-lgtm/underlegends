@@ -19,7 +19,7 @@
   "ZSubpERXNgw",
   "a-Va_BBxx_M",
   "a8C2t7gZK_k",
-  "d-abhagTPg0",
+  "cwYSaukj44k",
   "dzFM6J5I1Vo",
   "fmZaylJK29U",
   "g4dtKpKuzIA",
@@ -29,6 +29,7 @@
   "ocdW-Xpf7TM",
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
+  "d-abhagTPg0",
   "iBROqAL8_oo",
   "ctHCAT3rYcg",
   "YCGpNpr7yX8",
@@ -2380,6 +2381,10 @@
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
    [
+    "cwYSaukj44k",
+    "3 CONTRA 3 🔥 | hvnzo, Keider y Gus vs Marcos, Majiztral y Meta #batallasderap #freestyle"
+   ],
+   [
     "g4dtKpKuzIA",
     "2 CONTRA 2 🔥 | Six y Paria vs Luzzano y Agus #batallasderap #freestyle"
    ],
@@ -4638,7 +4643,7 @@
   ],
   "4RRMQHjkJpU": [
    "2026-12-12T04:53:26Z",
-   149
+   158
   ],
   "4W2GI4L5PvM": [
    "2026-12-02T17:58:47Z",
@@ -4942,7 +4947,7 @@
   ],
   "UqX2nyPHAaw": [
    "2026-12-11T23:53:51Z",
-   697
+   698
   ],
   "UrjWMleH6pA": [
    "2026-12-09T01:54:18Z",
@@ -5042,7 +5047,7 @@
   ],
   "a8C2t7gZK_k": [
    "2026-12-12T19:53:46Z",
-   3
+   5
   ],
   "aJg8zbpgHxc": [
    "2026-11-16T08:38:03Z",
@@ -5091,6 +5096,10 @@
   "ctHCAT3rYcg": [
    "2026-12-10T00:53:34Z",
    65
+  ],
+  "cwYSaukj44k": [
+   "2026-12-13T03:20:40Z",
+   0
   ],
   "d-abhagTPg0": [
    "2026-12-11T23:23:37Z",
@@ -5632,6 +5641,9 @@
    "XGtSByX4hu8",
    "wVZRIm-HhDo"
   ],
+  "Gus": [
+   "cwYSaukj44k"
+  ],
   "Henry": [
    "D_l4rMToMH4",
    "jVy0FOAw28w",
@@ -5716,6 +5728,9 @@
    "D_l4rMToMH4",
    "jVy0FOAw28w"
   ],
+  "Keider": [
+   "cwYSaukj44k"
+  ],
   "Kminant": [
    "YYTNvgLKcB4"
   ],
@@ -5792,6 +5807,9 @@
   "MaYeuTyK": [
    "rEhoU8ljs8k"
   ],
+  "Majiztral": [
+   "cwYSaukj44k"
+  ],
   "Makmah": [
    "3w7wcVL4Sd8",
    "K5oDQFn31kg",
@@ -5801,6 +5819,7 @@
    "DO5xAFFmYZg"
   ],
   "Marcos": [
+   "cwYSaukj44k",
    "UqX2nyPHAaw"
   ],
   "Marxx": [
@@ -5816,6 +5835,9 @@
   ],
   "Megara": [
    "d4nayNOleEk"
+  ],
+  "Meta": [
+   "cwYSaukj44k"
   ],
   "Miniboy": [
    "b1SKfOpPXrc"
@@ -6135,6 +6157,9 @@
   ],
   "Zignos": [
    "ocdW-Xpf7TM"
+  ],
+  "hvnzo": [
+   "cwYSaukj44k"
   ],
   "leteletras": [
    "_QPRwTIuhuE"
@@ -9185,6 +9210,18 @@
     "Raezer"
    ]
   ],
+  "cwYSaukj44k": [
+   "3 CONTRA 3 🔥 | hvnzo, Keider y Gus vs Marcos, Majiztral y Meta #batallasderap #freestyle",
+   "DRA",
+   [
+    "hvnzo",
+    "Keider",
+    "Gus",
+    "Marcos",
+    "Majiztral",
+    "Meta"
+   ]
+  ],
   "d-abhagTPg0": [
    "ONZASS vs Marcos · Cuartos · BATALLA 1 #batallasderap #freestyle",
    "DRA",
@@ -10875,5 +10912,5 @@
    ]
   ]
  },
- "visto": "2026-12-13T03:00:11+00:00"
+ "visto": "2026-12-13T03:29:11+00:00"
 }
