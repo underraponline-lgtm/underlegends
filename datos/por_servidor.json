@@ -6509,6 +6509,7 @@
     "pts": 8875,
     "racha": "1/1",
     "tg": {
+     "dv": true,
      "fin": 1,
      "fund": true
     }
@@ -18460,6 +18461,7 @@
     "pts": 14025,
     "racha": "0/1",
     "tg": {
+     "dv": true,
      "fin": 1
     }
    },
@@ -19837,7 +19839,10 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3300,
-    "racha": "0/0"
+    "racha": "0/0",
+    "tg": {
+     "dv": true
+    }
    },
    "URBF": {
     "duelos": "3/3",
