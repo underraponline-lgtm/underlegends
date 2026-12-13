@@ -1252,7 +1252,7 @@
    "competitivo": "8dff01b543ab:a8cac9f8e10a",
    "pais": "eedca6729c5c:0692d60fefa4",
    "servidor": "42fb01a00fa0:d5821bf6a6ae:839be8",
-   "temporada": "75cbc307ad00:fc80e10c1b4e"
+   "temporada": "88cdd2ae1a63:fc80e10c1b4e"
   },
   "Malova": {
    "servidor": "671a7c56b92d:d5821bf6a6ae:aa8232"
@@ -1719,8 +1719,8 @@
    "temporada": "36994bef1766:fc80e10c1b4e"
   },
   "Richard": {
-   "competitivo": "d782f4050a7b:a8cac9f8e10a",
-   "pais": "4c23dc2b7a32:0692d60fefa4",
+   "competitivo": "dc0ff8197a93:a8cac9f8e10a",
+   "pais": "4ea0125c49b2:0692d60fefa4",
    "servidor": "17c2f895cfb8:d5821bf6a6ae:839be8",
    "temporada": "f497b70fc051:fc80e10c1b4e"
   },
@@ -2430,5 +2430,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-13T17:27:14+00:00"
+ "cuando": "2026-12-13T19:14:45+00:00"
 }
