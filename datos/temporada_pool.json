@@ -8123,7 +8123,6 @@
   "rango": "E",
   "tg_t": {
    "dcor": true,
-   "reciente": true,
    "svc": 1,
    "svtag": "campeon"
   }
@@ -15464,10 +15463,7 @@
   "o": 436,
   "pos": 213,
   "total": 290,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "JD",
@@ -18321,10 +18317,7 @@
   "pos": 589,
   "fc": true,
   "total": 290,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "PROMETHEUS BIB 🇨🇴",
@@ -18420,10 +18413,7 @@
   "pos": 592,
   "fc": true,
   "total": 290,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "GP",
@@ -20995,10 +20985,7 @@
   "pos": 654,
   "fc": true,
   "total": 290,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "Rubik",
@@ -25961,10 +25948,7 @@
   "pos": 786,
   "fc": true,
   "total": 290,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "DLX",
@@ -27811,10 +27795,7 @@
   "pos": 839,
   "fc": true,
   "total": 290,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "BABI",
@@ -28517,10 +28498,7 @@
   "pos": 860,
   "fc": true,
   "total": 290,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "Shikamarus",

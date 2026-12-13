@@ -764,6 +764,23 @@
    "cuando": "2026-12-12 12:10 AM ET",
    "por": "el ciclo (R26)",
    "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin final. La llave llegaba sólo a las semis: los de las semis cobran la semifinal (`llaves_a_entrada.con_campeon()`)"
+  },
+  "HUEVOVERSE YUPILAND 2 · WOF · 15/11": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "promedio": true,
+    "ronda": "final",
+    "batallas": [
+     [
+      "panchok",
+      "mats 🇺🇾"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-13 12:09 AM ET",
+   "por": "el ciclo (R24)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
   }
  },
  "no_rankear": {
@@ -2443,6 +2460,13 @@
    "cuando": "2026-12-12 2:06 PM ET",
    "por": "el ciclo (R25)",
    "nota": "nadie dijo quién ganó en 53 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "versoelitevol1|CH|15/11|octavos|soul|vandu": {
+   "ganador": "(nadie siguió)",
+   "batalla": "VERSO ELITE VOL.1 · CH · 15/11 · octavos · vandu 🇨🇦 🆚 Soul🇲🇽",
+   "cuando": "2026-12-13 12:09 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
   }
  },
  "anuncios_fuera": {
