@@ -1399,7 +1399,13 @@ client.once(Events.ClientReady, async () => {
             const m = g.guild?.members?.cache?.get(id);
             return [id, [...new Set([m?.displayName, m?.user?.globalName, m?.user?.username, g.quien.get(id)?.nombre].filter(Boolean))]];
           }));
-          out.push({ g: gid, sv: g.guild?.name || '', habla: g.habla.t, musica: g.musica.t, ms: g.ms(), inicio: g.inicio.getTime(), voces });
+          // 🧠 para las señales de cada batalla (jurado.js `senalesDe()`): las ventanas de calidad.js (la energía de la voz) y
+          // quién está en la llamada ahora (los `oyentes`, sin bots). Las dos como función: `voz` se junta en cada vuelta (calidad.js
+          // guarda sólo 5 min) y `oyentes` se lee sólo cuando ULAYA opina
+          const voz = () => new Map([...g.medidores].map(([id, m]) => [id, m.ventanas]));
+          const oyentes = () => [...(g.canal?.members?.values?.() || [])].filter((m) => !m?.user?.bot).map((m) => String(m.id));
+          out.push({ g: gid, sv: g.guild?.name || '', habla: g.habla.t, musica: g.musica.t, ms: g.ms(), inicio: g.inicio.getTime(), voces,
+            voz, oyentes });
         }
         return out;
       };

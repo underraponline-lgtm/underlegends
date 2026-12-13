@@ -47,7 +47,9 @@ export const PARTE_ROJO = 0.25;
 export const VOZ_SOBRE_PISO_DB = 10;
 export const VOZ_BAJO_P90_DB = 18;
 export const PISOS_N = 18;
-//: lo que se guarda de cada persona: sus últimas ventanas (`{desde, hasta, paq_s, voz_s}`, ms de la grabación)
+//: lo que se guarda de cada persona: sus últimas ventanas (`{desde, hasta, paq_s, voz_s, db}`, ms de la grabación). 🧠 `db`
+//: (13/12/2026) es el volumen de su voz en esa ventana (el mismo de «bajito»/«satura»), o `null` si no se midió: ULAYA lo
+//: usa como la ENERGÍA de cada lado en una batalla (jurado.js), una señal más para que aprenda a votar
 export const VENTANAS_GUARDA = 30;
 
 /** La banda de audio que dice el primer byte de un paquete Opus (RFC 6716 §3.1). */
@@ -169,7 +171,7 @@ export class MedidorVoz {
     this.anillo = [];
     const voz_s = paquetes.reduce((s, p) => s + muestrasDe(p), 0) / HZ;
     // 🔊 lo que mandó (y abajo, cuánto de eso era voz); una ventana corta no se decodifica: queda sin `voz_s`
-    const fila = { desde: v.desde, hasta: v.hasta, paq_s: Math.round(voz_s * 10) / 10, voz_s: null };
+    const fila = { desde: v.desde, hasta: v.hasta, paq_s: Math.round(voz_s * 10) / 10, voz_s: null, db: null };
     if (v.desde != null) { this.ventanas.push(fila); if (this.ventanas.length > VENTANAS_GUARDA) this.ventanas.shift(); }
     if (voz_s < VOZ_MIN_S) return { problema: null, avisar: false };
     let nivel = { db: null, tope: 0 };
@@ -188,6 +190,7 @@ export class MedidorVoz {
       // ⚠️ un clic o una risa de 50 ms no es «tu voz»: medida sobre la prueba del 21/11, dos ventanas con sólo un ruido
       // así salían «bajito» (−37,8 dB). El volumen se juzga con `NIVEL_MIN_S` de voz de verdad, o no se juzga
       if (nivel.voz_s < NIVEL_MIN_S) nivel = { db: null, tope: 0 };
+      if (Number.isFinite(nivel.db)) fila.db = Math.round(nivel.db * 10) / 10;
     } catch (e) { /* sin nivel esta vez: se juzga con lo demás */ } finally { fs.rmSync(f, { force: true }); }
     const medida = {
       perdida: v.esp > 0 ? Math.max(0, 1 - v.rec / v.esp) : 0,

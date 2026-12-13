@@ -13,6 +13,10 @@
 // como si fuera en vivo —la llave muestra cada batalla cuando se sabe quién la pelea y la marca 20 s después de que
 // termina— y se imprime, por batalla, cuándo saldría 'pre' y 'fin', a quién elige y si acierta contra el ganador real.
 // Falla si un 'fin' sale a mitad de batalla.
+// 🧠 Que aprenda sola (13/12/2026): las `senales` de cada envío (completas y coherentes con la cuenta de hoy), los pesos de
+// mentira (el modelo elige como se espera, y con pesos rotos opina la fórmula), `/avisos/jurado-pesos` al arrancar y cada
+// hora sin tirar nada para afuera, y que SIN pesos los 130 envíos de las 28 batallas grabadas den EXACTAMENTE lo de antes
+// (jurado_formula_esperado.json, sacado con el código viejo).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -171,6 +175,150 @@ function recorte(todo) {
   ok(J.batallasDe(ll2.llaves).length === 0, 'un lado sin cuenta: la batalla no entra');
 }
 
+// ── 🧠 las señales de una batalla de mentira ──
+const CLAVES = ['reac', 'reac_host', 'reac_rival', 'reac_fieles', 'reac_neutros', 'rap_s', 'turnos', 'sobre_beat', 'energia', 'quienes'];
+{
+  const o = J.opinar(LADOS, base(), 0, 126000, { host: new Set([ID.host]) });
+  const S = o.senales;
+  ok(S && S.v === 1 && S.lados.length === 2 && S.lados.every((l) => CLAVES.every((k) => k in l)), 'senales v1, con las diez claves del contrato por lado');
+  ok(S.lados.map((l) => l.reac).join() === o.por.join() && S.lados.map((l) => l.turnos).join() === '2,2', `reac es la cuenta de hoy: ${S.lados.map((l) => l.reac)}`);
+  ok(S.lados.map((l) => l.reac_host).join() === '2,0', `las del host van aparte: ${S.lados.map((l) => l.reac_host)}`);
+  ok(JSON.stringify(S.lados[0].quienes) === JSON.stringify({ [ID.host]: 2 }) && S.lados[1].quienes[ID.eva] === 2 && S.lados[1].quienes[ID.fede] === 2,
+    'quienes: quién reaccionó a quién, y cuántas veces');
+  ok(S.lados.map((l) => `${l.reac_fieles}+${l.reac_neutros}`).join() === '2+0,4+0', 'cada uno reaccionó a un solo lado: todos fieles');
+  ok(S.lados.every((l) => l.sobre_beat === null && l.energia === null && l.reac_rival === 0), 'sin beat ni ventanas medidas: sobre_beat y energia en null');
+  ok(S.oyentes === 3 && S.dur_s === 125.8, `oyentes = los que se oyeron sin competir (${S.oyentes}), dur_s = ${S.dur_s}`);
+  ok(J.opinar(LADOS, base(), 0, 126000).senales.lados.every((l) => l.reac_host === null), 'sin saber quién es el host: reac_host en null');
+  ok(J.opinar(LADOS, base(), 0, 126000, { oyentes: [ID.host, ID.eva, ID.fede, ID.ana, ID.otro, 'bot'] }).senales.oyentes === 4,
+    'con la llamada: los que están y no compiten (4)');
+  // el host reacciona también a bea: pasa a neutro en los dos lados
+  const h = base();
+  h.set(ID.host, ms([[10, 10.5], [11, 11.4], [12, 12.3], [70, 70.5], [100, 100.4]]));
+  const Sn = J.opinar(LADOS, h, 0, 126000).senales;
+  ok(Sn.lados.map((l) => `${l.reac_fieles}+${l.reac_neutros}`).join() === '0+2,4+1', `el que reacciona a los dos es neutro: ${Sn.lados.map((l) => `${l.reac_fieles}+${l.reac_neutros}`)}`);
+  // el rival dice «uff» en el turno de ana: no cuenta en reac, sí en reac_rival
+  const h3 = base();
+  h3.get(ID.bea).push(...ms([[15, 15.5]]));
+  h3.get(ID.bea).sort((x, y) => x[0] - y[0]);
+  const Sr = J.opinar(LADOS, h3, 0, 126000).senales;
+  ok(Sr.lados.map((l) => l.reac).join() === '2,4' && Sr.lados.map((l) => l.reac_rival).join() === '1,0', `el rival va aparte (reac_rival ${Sr.lados.map((l) => l.reac_rival)})`);
+  // con beat: lo rapeado encima del beat
+  const Sb = J.opinar(LADOS, base(), 0, 126000, { beat: [[0, 126000]] }).senales;
+  ok(Sb.lados.every((l) => l.sobre_beat === 1), 'beat en toda la batalla: sobre_beat 1');
+  // el beat se para justo en el primer turno de bea (rapea a capela) y vuelve: la mitad de lo suyo fue sin beat
+  const Sb2 = J.opinar(LADOS, base(), 0, 126000, { beat: [[0, 31000], [63000, 126000]] }).senales;
+  ok(Sb2.lados[0].sobre_beat === 1 && Sb2.lados[1].sobre_beat > 0.4 && Sb2.lados[1].sobre_beat < 0.6,
+    `bea rapeó un turno sin beat: sobre_beat ${Sb2.lados.map((l) => l.sobre_beat)}`);
+  // la energía: las ventanas de calidad.js que caen en sus turnos, pesadas por lo que pisan
+  const vent = new Map([[ID.ana, [{ desde: 0, hasta: 10000, db: -20 }, { desde: 64000, hasta: 74000, db: -10 }]],
+    [ID.bea, [{ desde: 32000, hasta: 42000, db: -30 }, { desde: 200000, hasta: 210000, db: 0 }, { desde: 96000, hasta: 106000, db: null }]]]);
+  const Se = J.opinar(LADOS, base(), 0, 126000, { ventanas: vent }).senales;
+  ok(Se.lados.map((l) => l.energia).join() === '-15,-30', `energía media de su voz en sus turnos: ${Se.lados.map((l) => l.energia)}`);
+  // el seguidor junta las ventanas mientras pasa (calidad.js guarda sólo 5 min) y las manda en el cuerpo
+  const s = new J.Seguidor('100000000000000777');
+  const bs = J.batallasDe([{ id: '1', hosts: [ID.host], rondas: [{ r: 'C', b: [{ gano: '', lados: [[{ id: ID.ana }], [{ id: ID.bea }]] }] }] }]);
+  ok(bs[0].host && bs[0].host.has(ID.host) && J.batallasDe(llaves().llaves)[0].host === null, 'el host sale de la llave si el Worker lo dice; si no, null');
+  const verH = recorte(base());
+  let cs = [];
+  for (let t = 1; t <= 200; t++) {
+    const voz = new Map([[ID.ana, vent.get(ID.ana).filter((w) => w.hasta <= t * 1000)], [ID.bea, vent.get(ID.bea).filter((w) => w.hasta <= t * 1000).slice(-1)]]);
+    cs = cs.concat(s.paso({ ms: t * 1000, reloj: 1.8e12 + t * 1000, habla: verH(t * 1000), musica: new Map(), bs, voz: () => voz, oyentes: () => [ID.host, ID.eva] }));
+  }
+  const f = cs.find((c) => c.tipo === 'fin');
+  ok(f && f.modelo === 'formula' && f.senales.lados.map((l) => l.energia).join() === '-15,-30' && f.senales.lados[0].reac_host === 2 && f.senales.oyentes === 2,
+    `en vivo: el cuerpo lleva senales (energía ${f && f.senales.lados.map((l) => l.energia)}, host, oyentes) y modelo 'formula'`);
+  // un cuerpo que no entraría en el Worker (8.000): se achica `quienes`, lo demás queda
+  const big = { v: 1, dur_s: 1, oyentes: 1, lados: [0, 1].map(() => ({ reac: 30, quienes: Object.fromEntries(Array.from({ length: 30 }, (_, i) => ['1000000000000000' + String(i).padStart(2, '0'), 1])) })) };
+  const chico = J.achicar(big, { relleno: 'x'.repeat(5500) });
+  ok(JSON.stringify({ relleno: 'x'.repeat(5500), senales: chico, modelo: 'v000000' }).length <= J.CUERPO_MAX && Object.keys(chico.lados[0].quienes).length < 30
+    && Object.keys(big.lados[0].quienes).length === 30 && chico.lados[0].reac === 30, `muy grande: quienes baja a ${Object.keys(chico.lados[0].quienes).length} y el resto queda`);
+}
+
+// ── 🧠 los pesos: el modelo elige como se espera, y sin pesos (o rotos) la fórmula ──
+{
+  const P = (features, pesos, b = 0, normal) => J.leerPesos({ version: 'v7', features, pesos, b, normal });
+  const M1 = P(['reac'], [-2]);   // al revés: gana el de MENOS reacciones
+  const o1 = J.opinar(LADOS, base(), 0, 126000, { modelo: M1 });
+  ok(o1.elige === 0 && o1.conf === 0.982 && o1.modelo === 'v7' && o1.formula.elige === 1 && o1.por.join() === '2,4',
+    `un peso negativo en reac: elige ana con conf ${o1.conf} = σ(4) (la fórmula habría dicho bea); por queda ${o1.por}`);
+  const M2 = P(['reac', 'rap_s'], [1, 0], 0, { media: [1, 0], desv: [3, 1] });
+  const o2 = J.opinar(LADOS, base(), 0, 126000, { modelo: M2 });
+  ok(o2.elige === 1 && o2.conf === Math.round((1 - 1 / (1 + Math.exp(1))) * 1000) / 1000, `normalizado ((−2 − 1) / 3 = −1): elige bea con ${o2.conf}`);
+  const M3 = P(['falta_energia'], [3], -3);
+  const o3 = J.opinar(LADOS, base(), 0, 126000, { modelo: M3 });
+  ok(o3.elige === 1 && o3.conf === 0.5 && o3.modelo === 'v7', 'falta_energia vale 1 sin ventanas; empate exacto (0,5): queda el de la fórmula');
+  const M4 = P(['energia'], [0.5]);
+  const vent = new Map([[ID.ana, [{ desde: 0, hasta: 10000, db: -10 }]], [ID.bea, [{ desde: 32000, hasta: 42000, db: -20 }]]]);
+  const o4 = J.opinar(LADOS, base(), 0, 126000, { modelo: M4, ventanas: vent });
+  ok(o4.elige === 0 && o4.conf === 0.993, `energía: ana grita 10 dB más → σ(5) = ${o4.conf}`);
+  ok(J.opinar(LADOS, base(), 0, 126000, { modelo: M4 }).conf === 0.5, 'sin energía medida (null) la diferencia vale 0');
+  // tres lados: cada uno contra el mejor de los otros
+  const ls = [{ reac: 5 }, { reac: 3 }, { reac: 9 }];
+  const e3 = J.elegirConModelo(ls, P(['reac'], [1]));
+  ok(e3.elige === 2 && e3.conf === 0.982, `tres lados: el de 9 contra el de 5 (σ(4) = ${e3.conf})`);
+  ok(J.elegirConModelo(ls, P(['reac'], [-1])).elige === 1, 'con el peso al revés, el de 3');
+  // pesos que no sirven: la fórmula
+  const malos = [{}, null, { version: 'formula', features: ['reac'], pesos: [1] }, { version: 'v1', features: ['letra'], pesos: [1] },
+    { version: 'v1', features: ['reac', 'turnos'], pesos: [1] }, { version: 'v1', features: ['reac'], pesos: [NaN] },
+    { version: 'v1', features: ['reac'], pesos: [1], normal: { media: [0, 0], desv: [1] } }];
+  ok(malos.every((d) => J.leerPesos(d) === null), `${malos.length} pesos inválidos (vacío, 'formula', una señal que no existe, largos distintos, NaN): null`);
+  ok(J.leerPesos({ version: 'v2', features: ['reac'], pesos: [1], normal: { media: [0], desv: [0] } }).desv[0] === 1, 'una desviación 0 no divide por cero');
+  const o5 = J.opinar(LADOS, base(), 0, 126000, { modelo: { version: 'v9' } });
+  ok(o5.elige === 1 && o5.modelo === 'formula', 'un modelo roto que se cuela: opina la fórmula');
+  // el seguidor con pesos: lo manda con su versión
+  const { out } = correr(base(), 200, llaves(), new Map(), 1, { modelo: M1 });
+  ok(out.length === 2 && out.every(([, c]) => c.elige === 0 && c.modelo === 'v7' && c.conf === 0.982 && c.por.join() === '2,4'),
+    `en vivo con pesos: ${out.map(([, c]) => `${c.tipo} elige ${c.elige} (${c.modelo})`).join(', ')}`);
+}
+
+// ── 🧠 JuradoVivo pide los pesos al arrancar y cada hora, y nada de eso se escapa ──
+{
+  const verH = recorte(base());
+  let t = 0, pesos = 0, resp = () => ({ version: 'v3', features: ['reac'], pesos: [-2], b: 0, normal: { media: [0], desv: [1] } });
+  const enviados = [];
+  const log = [];
+  const jv = new J.JuradoVivo({
+    grabaciones: () => [{ g: '100000000000000777', habla: verH(t * 1000), musica: new Map(), ms: t * 1000, voces: new Map(), inicio: 1 }],
+    pedir: async (ruta, cuerpo) => {
+      if (ruta.startsWith('/avisos/batallas')) return llaves();
+      if (ruta === '/avisos/jurado-pesos') { pesos++; return resp(); }
+      enviados.push(cuerpo);
+      return { ok: true };
+    },
+    anotar: (...x) => log.push(x.join(' ')),
+  });
+  const T0 = 1.8e12;
+  for (t = 1; t <= 200; t++) { await jv.vuelta(T0 + t * 1000); await new Promise((r) => setImmediate(r)); }
+  await jv.vaciar('100000000000000777');
+  ok(pesos === 1 && jv.op.modelo && jv.op.modelo.version === 'v3', `al arrancar pide los pesos una vez (${pesos}) y los usa: ${jv.op.modelo && jv.op.modelo.version}`);
+  ok(enviados.length === 2 && enviados.every((c) => c.modelo === 'v3' && c.elige === 0 && c.senales && c.senales.v === 1),
+    `lo que manda lleva modelo ${enviados.map((c) => c.modelo)} y senales`);
+  ok(log.some((l) => /opina con los pesos v3/.test(l)), 'el log dice con qué opina, una vez');
+  // una hora después: los vuelve a pedir; un 503 no cambia nada, un 404 vuelve a la fórmula, un vacío también
+  resp = () => { throw new Error('/avisos/jurado-pesos 503'); };
+  await jv.vuelta(T0 + 200000 + 1000); await new Promise((r) => setImmediate(r));
+  ok(pesos === 1, 'antes de la hora no los vuelve a pedir');
+  pesos = 0;
+  resp = () => { pesos++; throw new Error('/avisos/jurado-pesos 503'); };
+  const pedirViejo = jv.pedir;
+  jv.pedir = async (ruta, c) => (ruta === '/avisos/jurado-pesos' ? resp() : pedirViejo(ruta, c));
+  await jv.vuelta(T0 + 3600e3 + 2000); await new Promise((r) => setImmediate(r));
+  ok(pesos === 1 && jv.op.modelo.version === 'v3', 'a la hora los vuelve a pedir; el Worker caído (503) no le saca los pesos');
+  resp = () => { throw new Error('/avisos/jurado-pesos 404'); };
+  await jv.vuelta(T0 + 2 * 3600e3 + 3000); await new Promise((r) => setImmediate(r));
+  ok(jv.op.modelo === null, 'sin pesos en el Worker (404): la fórmula');
+  resp = () => ({ version: 'v4', features: ['reac'], pesos: [1] });
+  await jv.vuelta(T0 + 3 * 3600e3 + 4000); await new Promise((r) => setImmediate(r));
+  const v4 = jv.op.modelo && jv.op.modelo.version;
+  resp = () => ({});
+  await jv.vuelta(T0 + 4 * 3600e3 + 5000); await new Promise((r) => setImmediate(r));
+  ok(v4 === 'v4' && jv.op.modelo === null, 'una versión nueva entra sola a la hora; una respuesta vacía vuelve a la fórmula');
+  let reventó = false;
+  const jv4 = new J.JuradoVivo({ grabaciones: () => [], pedir: () => { throw new Error('sync'); }, anotar: () => {} });
+  try { await jv4.vuelta(); await jv4.pedirPesos(); } catch (e) { reventó = true; }
+  ok(!reventó && jv4.op.modelo == null, 'un pedir que revienta de una (sin promesa) tampoco tira nada');
+}
+
 // ── JuradoVivo: el Worker falla o no existe, y nada se escapa ──
 {
   const h = base();
@@ -182,6 +330,7 @@ function recorte(todo) {
     grabaciones: () => [{ g: '100000000000000777', habla: verH(t * 1000), musica: new Map(), ms: t * 1000, voces: new Map(), inicio: 1 }],
     pedir: async (ruta, cuerpo) => {
       if (ruta.startsWith('/avisos/batallas')) return llaves();
+      if (ruta === '/avisos/jurado-pesos') throw new Error('/avisos/jurado-pesos 404');
       if (falla-- > 0) throw new Error('/avisos/jurado 503');
       pedidos.push(cuerpo);
       return { ok: true };
@@ -211,7 +360,7 @@ function recorte(todo) {
 
 // ── las grabaciones de verdad ──
 /** Reproduce un evento grabado como si fuera en vivo. Devuelve una fila por batalla. */
-function reproducir(e, op = {}) {
+function reproducir(e, op = {}, sal = null) {
   const habla = new Map(Object.entries(e.habla));
   const musica = new Map(Object.entries(e.musica || {}));
   const verH = recorte(habla), verM = recorte(musica);
@@ -234,7 +383,8 @@ function reproducir(e, op = {}) {
     const lista = J.batallasDe([{ id: '1590000000000000001', rondas }]);
     for (const x of lista) if (!clave.has(x.clave)) clave.set(x.clave, bs.findIndex((b) => b.lados.map((l) => [...l].sort().join('+')).join(' vs ') === x.clave.split('|')[2]));
     const n0 = s.log.length;
-    s.paso({ ms: t * 1000, reloj: t * 1000, habla: verH(t * 1000), musica: verM(t * 1000), bs: lista });
+    const cs = s.paso({ ms: t * 1000, reloj: t * 1000, habla: verH(t * 1000), musica: verM(t * 1000), bs: lista });
+    if (sal) for (const c of cs) sal.push(c);
     for (const l of s.log.slice(n0)) {
       const k = s.actual ? clave.get(s.actual.b.clave) : filas.findIndex((f) => f.abierta);
       const kk = l.que === 'elige' ? clave.get(s.actual.b.clave) : k;
@@ -306,9 +456,52 @@ function informe(set, nombre, op = {}) {
 }
 
 const ARCH = path.join(AQUI, 'jurado_grabadas.json');
+// 📸 lo que mandaba la fórmula ANTES de que ULAYA aprendiera (13/12/2026): cada cuerpo de las 28 batallas grabadas, sin
+// `senales` ni `modelo`. Sin pesos, lo de hoy tiene que dar EXACTAMENTE esto. `JURADO_FOTO=1` lo vuelve a sacar (sólo si
+// la fórmula cambia a propósito)
+const FOTO = path.join(AQUI, 'jurado_formula_esperado.json');
+const VIEJAS = ['tipo', 'g', 'lados', 'elige', 'conf', 'por', 'turnos', 't_fin', 't', 'llave', 'ronda'];
+const soloViejo = (c) => Object.fromEntries(VIEJAS.filter((k) => k in c).map((k) => [k, c[k]]));
+if (process.env.JURADO_FOTO && fs.existsSync(ARCH)) {
+  const set = JSON.parse(fs.readFileSync(ARCH, 'utf8'));
+  const foto = set.eventos.map((e) => { const sal = []; reproducir(e, {}, sal); return { ev: e.ev, cuerpos: sal.map(soloViejo) }; });
+  fs.writeFileSync(FOTO, JSON.stringify({ v: 1, nota: 'lo que mandaba la fórmula de jurado.js antes de los pesos (13/12/2026)', eventos: foto }) + '\n');
+  console.log(`📸 ${FOTO}: ${foto.reduce((s, x) => s + x.cuerpos.length, 0)} cuerpos`);
+}
 if (fs.existsSync(ARCH)) {
   const set = JSON.parse(fs.readFileSync(ARCH, 'utf8'));
   const r = informe(set, 'grabaciones de verdad (jurado_grabadas.json)');
+  // 🧠 sin pesos, EXACTAMENTE lo de antes; y cada envío con sus señales completas y coherentes
+  const foto = fs.existsSync(FOTO) ? JSON.parse(fs.readFileSync(FOTO, 'utf8')) : null;
+  ok(!!foto, 'está jurado_formula_esperado.json (lo de la fórmula antes de los pesos)');
+  let iguales = 0, total = 0, distintos = 0, malas = [], conBeat = 0, bats = new Set(), maxLargo = 0;
+  set.eventos.forEach((e, i) => {
+    const sal = [];
+    reproducir(e, {}, sal);
+    const antes = foto ? foto.eventos[i].cuerpos : [];
+    total += Math.max(sal.length, antes.length);
+    for (let k = 0; k < Math.max(sal.length, antes.length); k++) {
+      if (sal[k] && antes[k] && JSON.stringify(soloViejo(sal[k])) === JSON.stringify(antes[k])) iguales++; else distintos++;
+    }
+    for (const c of sal) {
+      const S = c.senales;
+      bats.add(e.ev + '|' + JSON.stringify(c.lados));
+      maxLargo = Math.max(maxLargo, JSON.stringify(c).length);
+      const q = S && S.lados.map((l) => Object.values(l.quienes).reduce((a, b) => a + b, 0));
+      const bien = S && S.v === 1 && c.modelo === 'formula' && S.lados.length === c.lados.length && S.dur_s > 0
+        && S.lados.every((l, k) => CLAVES.every((x) => x in l) && l.reac === c.por[k] && l.turnos === c.turnos[k]
+          && l.reac_fieles + l.reac_neutros === l.reac && (Object.keys(l.quienes).length >= J.QUIENES_MAX || q[k] === l.reac)
+          && l.reac_host === null && l.energia === null && l.rap_s > 0 && Number.isInteger(l.reac_rival) && l.reac_rival >= 0
+          && (l.sobre_beat === null || (l.sobre_beat >= 0 && l.sobre_beat <= 1)))
+        && S.oyentes >= new Set(S.lados.flatMap((l) => Object.keys(l.quienes))).size;
+      if (!bien) malas.push(`${e.ev} ${c.tipo}`);
+      if (S && S.lados.some((l) => l.sobre_beat !== null)) conBeat++;
+    }
+  });
+  ok(foto && distintos === 0 && iguales === foto.eventos.reduce((s2, x) => s2 + x.cuerpos.length, 0),
+    `sin pesos, EXACTAMENTE lo de antes: ${iguales} de ${total} envíos idénticos (tipo, a quién elige, conf, por, turnos, t_fin)`);
+  ok(malas.length === 0, `senales completas y coherentes en los ${total} envíos de ${bats.size} batallas (reac = la cuenta de hoy, fieles + neutros = reac, quienes suma reac)${malas.length ? ': mal en ' + malas.slice(0, 5).join(', ') : ''}`);
+  ok(maxLargo <= 8000, `el cuerpo más grande: ${maxLargo} caracteres (el Worker acepta 8.000); ${conBeat} envíos con beat (sobre_beat)`);
   ok(r.mitad === 0, `ningún 'fin' a mitad de batalla (${r.mitad})`);
   ok(r.conOp >= 10, `opina en al menos 10 batallas (${r.conOp} de ${r.n})`);
   ok(r.conGana >= 3, `al menos 3 con ganador conocido para comparar (${r.conGana})`);
