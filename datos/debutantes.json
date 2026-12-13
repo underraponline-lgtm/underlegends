@@ -585,7 +585,7 @@
    "n": 772,
    "sv": "CH",
    "vence": "2026-12-13T00:29:13+00:00",
-   "vencido": false
+   "vencido": true
   },
   "BLACKMEME": {
    "avisado": "2026-11-18",
@@ -832,7 +832,7 @@
    "n": 772,
    "sv": "CH",
    "vence": "2026-12-13T00:29:13+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Campoi": {
    "con": null,
@@ -2331,7 +2331,7 @@
    "n": 772,
    "sv": "CH",
    "vence": "2026-12-13T00:29:13+00:00",
-   "vencido": false
+   "vencido": true
   },
   "JZ": {
    "avisado": "2026-12-11",
@@ -3603,7 +3603,7 @@
    "n": 772,
    "sv": "CH",
    "vence": "2026-12-13T00:29:13+00:00",
-   "vencido": false
+   "vencido": true
   },
   "NZ": {
    "avisado": "2026-12-02",
@@ -3791,7 +3791,7 @@
    "n": 772,
    "sv": "CH",
    "vence": "2026-12-13T00:29:13+00:00",
-   "vencido": false
+   "vencido": true
   },
   "ONDADISKO": {
    "avisado": "2026-10-13",
@@ -3931,7 +3931,7 @@
    "n": 772,
    "sv": "CH",
    "vence": "2026-12-13T00:29:13+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Paja lenta": {
    "avisado": "2026-10-26",
@@ -4737,7 +4737,7 @@
    "n": 772,
    "sv": "CH",
    "vence": "2026-12-13T00:29:13+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Thaniel": {
    "avisado": "2026-11-15",
@@ -5026,7 +5026,7 @@
    "n": 772,
    "sv": "CH",
    "vence": "2026-12-13T00:29:13+00:00",
-   "vencido": false
+   "vencido": true
   },
   "XMILE": {
    "avisado": "2026-11-22",
@@ -5468,7 +5468,7 @@
    "n": 772,
    "sv": "CH",
    "vence": "2026-12-13T00:29:13+00:00",
-   "vencido": false
+   "vencido": true
   },
   "bruno": {
    "avisado": "2026-12-06",
@@ -5494,7 +5494,7 @@
    "n": 772,
    "sv": "CH",
    "vence": "2026-12-13T00:29:13+00:00",
-   "vencido": false
+   "vencido": true
   },
   "compare": {
    "avisado": "2026-11-14",
