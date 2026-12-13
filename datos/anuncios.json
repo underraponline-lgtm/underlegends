@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-13T17:29:07+00:00",
+ "cuando": "2026-12-13T17:56:14+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4417,9 +4417,7 @@
    "staff": {},
    "autor": "Drexx LA DOBLE X",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-12T17:39:57"
+   "categoria_id": "1469944166137073857"
   },
   {
    "nombre": "ZONA MORTAL",
@@ -4443,9 +4441,7 @@
    "staff": {},
    "autor": "KEIDER",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-12T17:39:57"
+   "categoria_id": "1469944166137073857"
   },
   {
    "nombre": "EL PARAISO DEL INFRAMUNDO",
@@ -4474,9 +4470,7 @@
    "staff": {},
    "autor": "Drexx LA DOBLE X",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-12T17:39:57"
+   "categoria_id": "1469944166137073857"
   },
   {
    "nombre": "COMPE PANDILLAS",
@@ -4521,9 +4515,7 @@
     "Drexx LA DOBLE X": "1150099153238630410",
     "Lízeninn": "1474585358292222015"
    },
-   "categoria_id": "1469944166137073857",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-12T17:39:57"
+   "categoria_id": "1469944166137073857"
   },
   {
    "nombre": "RED BULL INTERNACIONAL",
@@ -4547,9 +4539,7 @@
    "staff": {},
    "autor": "Evan†geline",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-12T17:39:57"
+   "categoria_id": "1469944166137073857"
   },
   {
    "nombre": "EL ULTIMO DIA DE DDF",
@@ -4590,9 +4580,7 @@
    "staff_cuentas": {
     "Rap consistente": "1316490165836972104"
    },
-   "categoria_id": "1469944166137073857",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-12T17:39:57"
+   "categoria_id": "1469944166137073857"
   },
   {
    "nombre": "GALACTICOS DEL FREESTYLE VOL.16",
@@ -4633,9 +4621,7 @@
    "staff_cuentas": {
     "Rap consistente": "1316490165836972104"
    },
-   "categoria_id": "1558257515525836950",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-12T17:39:57"
+   "categoria_id": "1558257515525836950"
   },
   {
    "nombre": "FAT BATTLES PALOOZA T.3 FECHA 4 🏆 ( DOMINGO - MAÑANA )",
@@ -9786,6 +9772,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "texto": "Majiztral 🇨🇴",
+   "quien": "majiztral",
+   "discord_id": "1492228152691396720",
+   "msg_id": "1581725112867098778",
+   "cuando": "2026-12-13T17:30:53"
+  },
   {
    "servidor": "ACAD",
    "canal": "📝┇inscripciones-1",
@@ -45776,15 +45771,6 @@
    "discord_id": "1547397892153671792",
    "msg_id": "1568347393638797473",
    "cuando": "2026-11-06T19:32:37"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Kodigo🇦🇷",
-   "quien": "paratimiringuicaro",
-   "discord_id": "1249980492951060561",
-   "msg_id": "1568114279289192456",
-   "cuando": "2026-11-06T04:06:18"
   }
  ]
 }
