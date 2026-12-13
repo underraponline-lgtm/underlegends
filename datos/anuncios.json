@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-13T00:56:33+00:00",
+ "cuando": "2026-12-13T01:26:27+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9764,6 +9764,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Sylver 🇪🇨",
+   "quien": "yexiu2993",
+   "discord_id": "428715676979429386",
+   "msg_id": "1581479927625154572",
+   "cuando": "2026-12-13T01:16:37"
+  },
   {
    "servidor": "FVS",
    "canal": "「📜」Inscripciones",
@@ -45754,15 +45763,6 @@
    "discord_id": "1122273746099638354",
    "msg_id": "1568096221074030626",
    "cuando": "2026-11-06T02:54:32"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Miniboy🇨🇱",
-   "quien": "min_g16m",
-   "discord_id": "950011515434573824",
-   "msg_id": "1568096207060860971",
-   "cuando": "2026-11-06T02:54:29"
   }
  ]
 }
