@@ -703,10 +703,10 @@ CARTELES = [
      '**¿Recién llegas?** En la Guía están los puntos, los rangos, las tarjetas y los TAGs, explicados en una página.\n'
      'Ahí también tienes el tutorial completo de la página.',
      [('Abrir la Guía', WEB + '/guia'), ('Los eventos de hoy', WEB + '/eventos')], ''),
-    ('empieza', 'empiezaaqui', 'Tus primeros pasos', 'Empieza aquí', 'Verifícate · juega · sube',
+    ('empieza', 'empiezaaqui', 'Tus primeros pasos', 'Empieza aquí', 'Verifícate · compite · sube',
      '**1.** Verifícate en {#verificateaqui}: eliges tu país y tu AKA.\n'
      '**2.** Anótate a tu primer evento en {#eventonuevos}, sólo para los que empiezan.\n'
-     '**3.** Mira qué se juega hoy en toda la Liga en {#eventoshoy}.',
+     '**3.** Mira qué se compite hoy en toda la Liga en {#eventoshoy}.',
      [('Entrar a la página', WEB), ('La Guía', WEB + '/guia'), ('Eventos de hoy', WEB + '/eventos')], ''),
     ('somos', 'quienessomos', 'Quiénes', 'Somos', 'La Liga Global de freestyle',
      '**Under Legends** arma la **Liga Global de Freestyle en Español**: los eventos de todos los servidores socios suman a '
