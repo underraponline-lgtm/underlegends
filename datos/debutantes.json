@@ -24,7 +24,7 @@
    "n": 789,
    "sv": "DDF",
    "vence": "2026-12-13T21:23:38+00:00",
-   "vencido": false
+   "vencido": true
   },
   "123": {
    "avisado": "2026-11-18",
@@ -49,7 +49,7 @@
    "n": 789,
    "sv": "DDF",
    "vence": "2026-12-13T21:23:38+00:00",
-   "vencido": false
+   "vencido": true
   },
   "23": {
    "con": null,
@@ -72,7 +72,7 @@
    "n": 789,
    "sv": "DDF",
    "vence": "2026-12-13T21:23:38+00:00",
-   "vencido": false
+   "vencido": true
   },
   "3279": {
    "avisado": "2026-12-02",
@@ -97,7 +97,7 @@
    "n": 789,
    "sv": "DDF",
    "vence": "2026-12-13T21:23:38+00:00",
-   "vencido": false
+   "vencido": true
   },
   "4'C": {
    "avisado": "2026-11-13",
@@ -1210,7 +1210,7 @@
    "n": 789,
    "sv": "DDF",
    "vence": "2026-12-13T21:23:38+00:00",
-   "vencido": false
+   "vencido": true
   },
   "DSM": {
    "con": null,
@@ -1966,7 +1966,7 @@
    "n": 762,
    "sv": "FFA",
    "vence": "2026-12-13T20:19:24+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Gcnehitor": {
    "avisado": "2026-12-02",
@@ -2646,13 +2646,14 @@
    "n": 789,
    "sv": "DDF",
    "vence": "2026-12-13T21:23:38+00:00",
-   "vencido": false
+   "vencido": true
   },
   "KZAONE": {
    "avisado": "2026-12-12",
+   "avisado_cumplido": "2026-12-13",
    "chat": "2026-12-12",
-   "con": null,
-   "cumplido": "",
+   "con": 790,
+   "cumplido": "2026-12-13T17:41:05+00:00",
    "debut": "2026-12-12T22:40:39+00:00",
    "did": "800272272753033246",
    "evento": "RED BULL MINUTOS",
@@ -3565,9 +3566,10 @@
   },
   "Mknoli": {
    "avisado": "2026-12-12",
+   "avisado_cumplido": "2026-12-13",
    "chat": "2026-12-12",
-   "con": null,
-   "cumplido": "",
+   "con": 790,
+   "cumplido": "2026-12-13T17:41:05+00:00",
    "debut": "2026-12-12T22:40:39+00:00",
    "did": "881053563554504704",
    "evento": "RED BULL MINUTOS",
@@ -4329,7 +4331,7 @@
    "n": 789,
    "sv": "DDF",
    "vence": "2026-12-13T21:23:38+00:00",
-   "vencido": false
+   "vencido": true
   },
   "SF2": {
    "chat": "2026-12-13",
@@ -4341,7 +4343,7 @@
    "n": 789,
    "sv": "DDF",
    "vence": "2026-12-13T21:23:38+00:00",
-   "vencido": false
+   "vencido": true
   },
   "SKONE": {
    "con": null,
@@ -5088,6 +5090,19 @@
    "vence": "2026-10-20T23:50:48+00:00",
    "vencido": false
   },
+  "West": {
+   "avisado": "2026-12-13",
+   "chat": "2026-12-13",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-13T17:41:05+00:00",
+   "did": "1554981136847872064",
+   "evento": "VS CUP INTERNACIONAL",
+   "n": 790,
+   "sv": "FVS",
+   "vence": "2026-12-20T17:41:05+00:00",
+   "vencido": false
+  },
   "Wil": {
    "con": null,
    "cumplido": "",
@@ -5565,7 +5580,7 @@
    "n": 762,
    "sv": "FFA",
    "vence": "2026-12-13T20:19:24+00:00",
-   "vencido": false
+   "vencido": true
   },
   "ccru": {
    "avisado": "2026-12-08",

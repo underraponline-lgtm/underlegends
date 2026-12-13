@@ -2107,8 +2107,8 @@
   ["", "Bracket incompleto", "llaves de Discord", "SNAKE INSIGNIA · SR · 08/12", "sin campeón y sin tocar hace 12 h o más: la guía (Parte 1) lo descarta y NO se sumó nada. Si cuenta, completa la final en la llave | final: AGUS vs MCO 🇦🇷 | semifinales: colesito vs Juanpa 🇨🇴 | semifinales: BAU vs ROAD · https://discord.com/channels/492346406976356374/1356351080073662619/1579865584403750953", "Resuelto", "la final ya está ganada en el #775 cargado, que es esta misma llave (su link)", "el ciclo", "", ""],
   ["", "Bracket incompleto", "llaves de Discord", "FVS MATHIAS CUP Pedraza · FVS · 08/12", "sin campeón y sin tocar hace 12 h o más: la guía (Parte 1) lo descarta y NO se sumó nada. Si cuenta, completa la final en la llave | semifinales: Blaxx🇨🇱 vs Molusco 🇦🇷 | semifinales: Vlade 🇨🇴 vs Luz · pasó Vlade 🇨🇴 | cuartos: Dyzz🇨🇱 vs Saiko 🇮🇱 · https://discord.com/channels/1283205153624952975/1337126410354950195/1580003980560433276", "Pendiente", "", "", "", ""],
   ["", "alta", "bot /card", "👤 | Alessan = 1399930746918928527", "sv DRA · ¿es ALESS?", "Resuelto", "su Discord ya está en la Lista, como «Alessan»", "el ciclo", "", ""],
-  ["", "Batalla sin ganador", "llaves de Discord", "SNAKE INSIGNIA · SR · 08/12 · semifinales · colesito 🆚 Juanpa 🇨🇴", "no aparece nadie después · https://discord.com/channels/492346406976356374/1356351080073662619/1579865584403750953", "Pendiente", "", "", "", ""],
-  ["", "Batalla sin ganador", "llaves de Discord", "SNAKE INSIGNIA · SR · 08/12 · semifinales · BAU 🆚 ROAD", "no aparece nadie después · https://discord.com/channels/492346406976356374/1356351080073662619/1579865584403750953", "Pendiente", "", "", "", ""],
+  ["", "Batalla sin ganador", "llaves de Discord", "SNAKE INSIGNIA · SR · 08/12 · semifinales · colesito 🆚 Juanpa 🇨🇴", "no aparece nadie después · https://discord.com/channels/492346406976356374/1356351080073662619/1579865584403750953", "Resuelto", "decidido: ganó colesito", "el ciclo", "", ""],
+  ["", "Batalla sin ganador", "llaves de Discord", "SNAKE INSIGNIA · SR · 08/12 · semifinales · BAU 🆚 ROAD", "no aparece nadie después · https://discord.com/channels/492346406976356374/1356351080073662619/1579865584403750953", "Resuelto", "decidido: ganó ROAD", "el ciclo", "", ""],
   ["", "Nombre desconocido", "evento #775", "ARON", "DarnBless, Arko", "Pendiente", "", "", "", ""],
   ["", "alta", "bot /card", "MAXITO = 1551065270230192148", "sv ? · ¿es Mito?", "Pendiente", "", "", "", ""],
   ["", "Nombre desconocido", "evento #584", "NONE", "Noone, Noone, Once", "Pendiente", "", "", "", ""],
@@ -2183,6 +2183,9 @@
   ["", "Nombre desconocido", "evento #789", "SF2", "", "Pendiente", "", "", "", ""],
   ["", "Nombre desconocido", "evento #789", "WALKER   ➔ WALKER", "", "Resuelto", "Es Walker — alias de Walker: estaba en la llamada del evento con un nombre parecido", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
   ["", "Nombre desconocido", "evento #789", "WALKER   ➔ WALKER (EN REPLICA", "", "Resuelto", "el nombre ya resuelve", "el ciclo", "", ""],
-  ["", "Liga terminada", "liga FMS Coliseo", "LIGA TERMINADA: lkr-fms-coliseo · FMS Coliseo · sin batallas desde el 2026-11-22", "Mito · TøKīØ🦠🧠 · LAST · https://discord.com/channels/1558611504046153750/1571678690084134953", "Pendiente", "", "", "", ""]
+  ["", "Liga terminada", "liga FMS Coliseo", "LIGA TERMINADA: lkr-fms-coliseo · FMS Coliseo · sin batallas desde el 2026-11-22", "Mito · TøKīØ🦠🧠 · LAST · https://discord.com/channels/1558611504046153750/1571678690084134953", "Pendiente", "", "", "", ""],
+  ["", "Nombre desconocido", "evento #790", "El Pomberito🇦🇷", "Pomberito", "Resuelto", "Es Pomberito — alias de Pomberito: estaba en la llamada del evento con un nombre parecido", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
+  ["", "Nombre desconocido", "evento #790", "Force🇲🇽", "ForceGP, Florez, Flores", "Pendiente", "", "", "", ""],
+  ["", "Nombre desconocido", "evento #790", "West🇨🇴", "", "Resuelto", "Es alguien nuevo: alta con su cuenta 1554981136847872064 — nuevo: entró a la Lista con la cuenta que estaba en la llamada con ese nombre (1554981136847872064)", "el ciclo (su cuenta de Discord) (Discord)", "", ""]
  ]
 }

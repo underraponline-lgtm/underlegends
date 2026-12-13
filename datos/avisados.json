@@ -76658,5 +76658,260 @@
    ]
   ],
   "v": 2
+ },
+ "790": {
+  "antes": {
+   "Campoy": [
+    343,
+    186,
+    true
+   ],
+   "Carlosmo": [
+    109,
+    146,
+    false
+   ],
+   "Guess": [
+    39,
+    43,
+    false
+   ],
+   "JJ": [
+    305,
+    84,
+    true
+   ],
+   "KZAONE": [
+    254,
+    691,
+    false
+   ],
+   "MCO": [
+    5,
+    5,
+    false
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Mathhias": [
+    44,
+    49,
+    false
+   ],
+   "Mknoli": [
+    183,
+    338,
+    false
+   ],
+   "OG": [
+    14,
+    14,
+    false
+   ],
+   "Prosu": [
+    72,
+    89,
+    false
+   ],
+   "Saiko": [
+    82,
+    100,
+    false
+   ],
+   "dxg": [
+    117,
+    159,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Campoy",
+    "Force🇲🇽",
+    "Campoy"
+   ],
+   [
+    "El Pomberito🇦🇷",
+    "West🇨🇴",
+    "El Pomberito🇦🇷"
+   ],
+   [
+    "Makmah",
+    "Guess",
+    "Makmah"
+   ],
+   [
+    "KZAONE",
+    "JJ",
+    "KZAONE"
+   ],
+   [
+    "OG",
+    "dxg",
+    "OG"
+   ],
+   [
+    "Prosu",
+    "Mathhias",
+    "Prosu"
+   ],
+   [
+    "MCO",
+    "Mknoli",
+    "MCO"
+   ],
+   [
+    "Carlosmo",
+    "Saiko",
+    "Carlosmo"
+   ],
+   [
+    "El Pomberito🇦🇷",
+    "Campoy",
+    "El Pomberito🇦🇷"
+   ],
+   [
+    "Makmah",
+    "KZAONE",
+    "Makmah"
+   ],
+   [
+    "Prosu",
+    "OG",
+    "Prosu"
+   ],
+   [
+    "Carlosmo",
+    "MCO",
+    "Carlosmo"
+   ],
+   [
+    "El Pomberito🇦🇷",
+    "Makmah",
+    "El Pomberito🇦🇷"
+   ],
+   [
+    "Carlosmo",
+    "Prosu",
+    "Carlosmo"
+   ],
+   [
+    "Carlosmo",
+    "El Pomberito🇦🇷",
+    "Carlosmo"
+   ]
+  ],
+  "ev_antes": {
+   "Campoy": 3,
+   "Carlosmo": 4,
+   "Guess": 28,
+   "JJ": 10,
+   "KZAONE": 1,
+   "MCO": 70,
+   "Makmah": 147,
+   "Mathhias": 29,
+   "Mknoli": 1,
+   "OG": 35,
+   "Prosu": 11,
+   "Saiko": 12,
+   "dxg": 14
+  },
+  "fecha": "13/12",
+  "noche": true,
+  "nombre": "VS CUP INTERNACIONAL",
+  "num": 790,
+  "participantes": 16,
+  "sello": {
+   "Carlosmo": "3323011a95d0:fc80e10c1b4e"
+  },
+  "sv": "FVS",
+  "t": "2026-12-13T21:25:40Z",
+  "tabla": [
+   [
+    "Carlosmo",
+    "Campeón",
+    10000
+   ],
+   [
+    "El Pomberito🇦🇷",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Makmah",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Prosu",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Campoy",
+    "Cuartos",
+    2500
+   ],
+   [
+    "KZAONE",
+    "Cuartos",
+    2500
+   ],
+   [
+    "OG",
+    "Cuartos",
+    2500
+   ],
+   [
+    "MCO",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Force🇲🇽",
+    "Octavos",
+    1250
+   ],
+   [
+    "West🇨🇴",
+    "Octavos",
+    1250
+   ],
+   [
+    "Guess",
+    "Octavos",
+    1250
+   ],
+   [
+    "JJ",
+    "Octavos",
+    1250
+   ],
+   [
+    "dxg",
+    "Octavos",
+    1250
+   ],
+   [
+    "Mathhias",
+    "Octavos",
+    1250
+   ],
+   [
+    "Mknoli",
+    "Octavos",
+    1250
+   ],
+   [
+    "Saiko",
+    "Octavos",
+    1250
+   ]
+  ],
+  "v": 2
  }
 }

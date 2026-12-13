@@ -3249,6 +3249,11 @@
     "INTERNACIONAL",
     "t1",
     1795476947957
+   ],
+   "SIN FRONTERAS": [
+    "SIN FRONTERAS",
+    "t1",
+    1797199718135
    ]
   },
   "servidor": {
@@ -3274,10 +3279,25 @@
     "t1",
     1795475239555
    ],
+   "🌐 IMPERIO": [
+    "🌐 IMPERIO",
+    "t1",
+    1797198048868
+   ],
+   "🐺 LOBO SOLITARIO": [
+    "🐺 LOBO SOLITARIO",
+    "t1",
+    1797198048868
+   ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x2",
+    "👑 CAMPEÓN x3",
     "t1",
     1793029252929
+   ],
+   "💯 CENTENARIO": [
+    "💯 CENTENARIO",
+    "t1",
+    1797199718135
    ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
@@ -8010,6 +8030,11 @@
     "🔟 DOBLE DÍGITO",
     "t1",
     1793029252929
+   ],
+   "🛫 NÓMADA": [
+    "🛫 NÓMADA",
+    "t1",
+    1797198048868
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
@@ -15950,6 +15975,11 @@
     "t1",
     1794962387538
    ],
+   "🛫 NÓMADA": [
+    "🛫 NÓMADA",
+    "t1",
+    1797198048868
+   ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
     "t1",
@@ -17597,6 +17627,13 @@
   }
  },
  "pomberito": {
+  "pais": {
+   "INTERNACIONAL": [
+    "INTERNACIONAL",
+    "t1",
+    1797201368442
+   ]
+  },
   "servidor": {
    "🏆 CAMPEÓN": [
     "🏆 CAMPEÓN",
@@ -17605,6 +17642,11 @@
    ]
   },
   "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1797198048868
+   ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
     "t1",
@@ -17914,7 +17956,24 @@
   }
  },
  "prosu": {
+  "competitivo": {
+   "⚔️ DUELISTA": [
+    "⚔️ DUELISTA",
+    "t1",
+    1797198048868
+   ],
+   "🤝 SIN MIEDO": [
+    "🤝 SIN MIEDO",
+    "t1",
+    1797198048868
+   ]
+  },
   "pais": {
+   "DA LA CARA": [
+    "DA LA CARA",
+    "t1",
+    1797198048868
+   ],
    "EMBAJADOR": [
     "EMBAJADOR",
     "t1",
@@ -18940,6 +18999,23 @@
   }
  },
  "saiko": {
+  "competitivo": {
+   "⚔️ DUELISTA": [
+    "⚔️ DUELISTA",
+    "t1",
+    1797198048868
+   ],
+   "🎯 COMPLETO": [
+    "🎯 COMPLETO",
+    "t1",
+    1797198048868
+   ],
+   "🤝 SIN MIEDO": [
+    "🤝 SIN MIEDO",
+    "t1",
+    1797198048868
+   ]
+  },
   "pais": {
    "DA LA CARA": [
     "DA LA CARA",
@@ -18950,6 +19026,11 @@
     "EMBAJADOR",
     "t1",
     1796438152713
+   ],
+   "SIN FRONTERAS": [
+    "SIN FRONTERAS",
+    "t1",
+    1797199718135
    ]
   },
   "servidor": {
