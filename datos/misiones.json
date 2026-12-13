@@ -11084,13 +11084,6 @@
      0,
      0
     ],
-    "DOOM": [
-     0,
-     0,
-     8,
-     0,
-     0
-    ],
     "DarnBless": [
      0,
      0,
@@ -11776,6 +11769,13 @@
      8,
      0,
      1
+    ],
+    "Rbk": [
+     0,
+     0,
+     8,
+     0,
+     0
     ],
     "Revo": [
      0,
@@ -13705,12 +13705,6 @@
       "28/10",
       "cuartos"
      ],
-     0
-    ],
-    "DOOM": [
-     "Afinnpapa",
-     "escena",
-     null,
      0
     ],
     "DarnBless": [
@@ -16370,13 +16364,6 @@
      0,
      0
     ],
-    "DOOM": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
     "Dantemx": [
      0,
      0,
@@ -17921,12 +17908,6 @@
       "DDF"
      ]
     },
-    "DOOM": {
-     "d": [],
-     "s": [
-      "WOF"
-     ]
-    },
     "DarnBless": {
      "d": [
       5,
@@ -18417,6 +18398,16 @@
       "DDF"
      ]
     },
+    "Rbk": {
+     "d": [
+      0,
+      4
+     ],
+     "s": [
+      "WOF",
+      "ACAD"
+     ]
+    },
     "Saiko": {
      "d": [
       6
@@ -18730,7 +18721,7 @@
      0
     ],
     "Afinnpapa": [
-     "ONZASS",
+     "Rbk",
      "escena",
      null,
      0
@@ -19032,12 +19023,6 @@
     ],
     "DIANA 🇦🇷": [
      "Sanito",
-     "escena",
-     null,
-     0
-    ],
-    "DOOM": [
-     "Kourier",
      "escena",
      null,
      0
@@ -19516,7 +19501,7 @@
      0
     ],
     "K-Oz": [
-     "DOOM",
+     "Rbk",
      "escena",
      null,
      0
@@ -19545,7 +19530,7 @@
      0
     ],
     "Kaotico": [
-     "ONZASS",
+     "Rbk",
      "escena",
      null,
      0
@@ -20167,7 +20152,7 @@
      0
     ],
     "PAPA DE TOALLIN": [
-     "DOOM",
+     "Rbk",
      "escena",
      null,
      0
@@ -20308,7 +20293,7 @@
      0
     ],
     "Rbk": [
-     "Mr.Kude",
+     "Kourier",
      "escena",
      null,
      0
@@ -23774,12 +23759,6 @@
      null,
      0
     ],
-    "DOOM": [
-     "Kourier",
-     "escena",
-     null,
-     0
-    ],
     "Dantemx": [
      "Magic",
      "escena",
@@ -25023,7 +25002,7 @@
      0
     ],
     "Rbk": [
-     "Lalox",
+     "Gus",
      "escena",
      null,
      0
