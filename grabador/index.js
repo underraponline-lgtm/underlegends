@@ -53,6 +53,7 @@ import { mezclar, partir, duracion, sonoridad, ganancia, cortar } from './mezcla
 import { MedidorVoz, VENTANA_S, TEXTOS, NOMBRE_PROBLEMA } from './calidad.js';
 import { PruebaMicro } from './microfono.js';
 import { LlamadasVivo, claveCiclo } from './vivo.js';
+import { JuradoVivo } from './jurado.js';
 import { VIGIA_CAIDO_MIN, ANUNCIO_HORAS, FOTO_S, caidoDesde, anunciosDeAhora, largoRecuperada, decidirFin, CAMPEON } from './reserva.js';
 import { Habla, resumenGuion, lineaBatalla, MIN_CLIP_S, armarBatallas, filaBatalla, conEnergia, relojDe } from './batallas.js';
 import { clipDeBatalla } from './clip.js';
@@ -141,6 +142,11 @@ export const CLIP_PISTAS_TOPE_S = num(E.CLIP_PISTAS_TOPE_S, 900);
 export const OYENTES = E.OYENTES !== '0';
 export const OYENTES_TOPE_S = num(E.OYENTES_TOPE_S, 90);
 export const OYENTES_BYTES_MAX = num(E.OYENTES_BYTES_MAX, 4e6);
+//: ⚖️ EL JURADO (jurado.js, 13/12/2026): en cada batalla de la llamada que se graba, quién parece ganar por la reacción de
+//: la llamada y cuándo terminó, al Worker (`/avisos/jurado`), que publica la opinión antes del «✅ pasa». Sólo LEE lo que
+//: la grabación ya junta (`habla`, `musica`): no toca pistas ni archivos. `JURADO=0` en Railway lo apaga
+export const JURADO = E.JURADO !== '0';
+let jurado = null;
 //: los segundos que se dejan después de que se vació la llamada (la espera de `ESPERA_SALIR` no va al archivo)
 export const COLA_S = num(E.COLA_S, 15);
 //: cuántos avisos de «se te escucha mal» como mucho por evento: con más, el chat de la llamada sería sólo eso
@@ -1371,6 +1377,38 @@ client.once(Events.ClientReady, async () => {
     llamadas = new LlamadasVivo({ client, token: E.DISCORD_TOKEN, canalesDe: (gid) => CANALES_DE[gid] || null, hablaDe, anotar });
     llamadas.arrancar();
     anotar('🎙️👀 micrófonos y público de las llamadas en vivo: prendido');
+  }
+  // ⚖️ El Jurado: aislado. Si algo de acá revienta, se anota y la grabación sigue (jurado.js no escribe nada de ella)
+  if (JURADO) {
+    try {
+      const clave = claveCiclo(E.DISCORD_TOKEN);
+      const pedir = async (ruta, cuerpo) => {
+        const r = await fetch(VIGIA + ruta, cuerpo === undefined
+          ? { headers: { 'x-lg-ciclo': clave }, signal: AbortSignal.timeout(15000) }
+          : { method: 'POST', headers: { 'content-type': 'application/json', 'x-lg-ciclo': clave }, body: JSON.stringify(cuerpo),
+            signal: AbortSignal.timeout(10000) });
+        if (!r.ok) throw new Error(ruta.split('?')[0] + ' ' + r.status);
+        return r.json().catch(() => ({}));
+      };
+      const grabaciones = () => {
+        const out = [];
+        for (const [gid, g] of grabando) {
+          if (!(g && !g.cerrando && !g.pausa && g.t0 !== undefined)) continue;
+          // los nombres en la llamada, para el lado sin cuenta de la llave (`completarIds()`): sólo cuando se piden las llaves
+          const voces = () => new Map([...g.habla.t.keys()].map((id) => {
+            const m = g.guild?.members?.cache?.get(id);
+            return [id, [...new Set([m?.displayName, m?.user?.globalName, m?.user?.username, g.quien.get(id)?.nombre].filter(Boolean))]];
+          }));
+          out.push({ g: gid, sv: g.guild?.name || '', habla: g.habla.t, musica: g.musica.t, ms: g.ms(), inicio: g.inicio.getTime(), voces });
+        }
+        return out;
+      };
+      jurado = new JuradoVivo({ grabaciones, pedir, anotar });
+      jurado.arrancar();
+      anotar('⚖️ el Jurado: prendido (JURADO=0 lo apaga)');
+    } catch (e) {
+      anotar('⚠️ el Jurado no arrancó (la grabación sigue):', String(e.message || e).slice(0, 150));
+    }
   }
   // 🎧 «Ahora mismo» (ahora.js): las llamadas públicas de los socios, con números, a la página. `AHORA=0` lo apaga
   if (E.AHORA !== '0') {

@@ -150,6 +150,10 @@ jobs:
           # 😂 los que no rapean, en su pista (13/12/2026): dónde escucha cada uno, el byte del nivel, lo que no se vuelve a
           # decodificar y los topes de tiempo y tamaño de oyentes.json (sin red; los cruces por cero, sólo si hay ffmpeg)
           node grabador/oyentes_prueba.js
+          # ⚖️ El Jurado del grabador (13/12/2026): a quién elige por la reacción de la llamada, cuándo manda 'pre', 'anula'
+          # y 'fin', el cuerpo del contrato con el Worker, que un Worker caído no tira nada, y 28 batallas grabadas en vivo
+          # (jurado_grabadas.json, ids de mentira): ningún 'fin' a mitad de batalla (sin red)
+          node grabador/jurado_prueba.js
           # 👋 la bienvenida de DRA (28/11/2026): el texto de Dlx palabra por palabra, a quién suena, los botones, las sueltas, la
           # de varios y la oleada (la regla del anti-raid), y la memoria de discord.js (paquetes tirados y caché con tope)
           # (usa el discord.js de verdad, sin conectarse: 47 paquetes, sin nada que compilar)
