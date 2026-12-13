@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-13T18:26:31+00:00",
+ "cuando": "2026-12-13T18:56:46+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9772,6 +9772,42 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "texto": "NEXO 🇨🇴",
+   "quien": "nexorap",
+   "discord_id": "1496335454138798190",
+   "msg_id": "1581743741264339040",
+   "cuando": "2026-12-13T18:44:55"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Bloody 🇨🇴 🇨🇴",
+   "quien": "bloodypintor",
+   "discord_id": "692881329573986317",
+   "msg_id": "1581741458258526380",
+   "cuando": "2026-12-13T18:35:50"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Colesito🇨🇴",
+   "quien": "colesito",
+   "discord_id": "790016013680771102",
+   "msg_id": "1581740827313569986",
+   "cuando": "2026-12-13T18:33:20"
+  },
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Eze 🇦🇷",
+   "quien": "shinshakaru",
+   "discord_id": "341753322148986881",
+   "msg_id": "1581740340686094477",
+   "cuando": "2026-12-13T18:31:24"
+  },
   {
    "servidor": "ACAD",
    "canal": "📝┇inscripciones-1",
@@ -45735,42 +45771,6 @@
    "discord_id": "1470870791351570630",
    "msg_id": "1568347655929724929",
    "cuando": "2026-11-06T19:33:39"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "KEIDER🇲🇽",
-   "quien": "mc.luisito",
-   "discord_id": "1437913232407920770",
-   "msg_id": "1568347545783107634",
-   "cuando": "2026-11-06T19:33:13"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Andy🇵🇪",
-   "quien": "equisde_xd23",
-   "discord_id": "1439048698142134436",
-   "msg_id": "1568347530423443467",
-   "cuando": "2026-11-06T19:33:09"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Agustín la reliquia 🇺🇾",
-   "quien": "fabrythenoob7n76687",
-   "discord_id": "595648807920861205",
-   "msg_id": "1568347466825334887",
-   "cuando": "2026-11-06T19:32:54"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Eclipse🇨🇱",
-   "quien": "eclipseeefre",
-   "discord_id": "1547397892153671792",
-   "msg_id": "1568347393638797473",
-   "cuando": "2026-11-06T19:32:37"
   }
  ]
 }

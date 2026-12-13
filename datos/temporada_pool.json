@@ -31,7 +31,7 @@
   "rango": "SSS",
   "tg_t": {
    "busc": 8,
-   "cab": 3,
+   "cab": 4,
    "dobles": 40,
    "fcrew": true,
    "infalt": true,
@@ -3344,7 +3344,7 @@
   "verificado": true,
   "pts": 96850,
   "ev": 27,
-  "wr": "38.9%",
+  "wr": "42.1%",
   "pod": 4,
   "oro": 1,
   "sem": 1,
