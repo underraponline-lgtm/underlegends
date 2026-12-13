@@ -1,3 +1,6 @@
 {
- "_leeme": "Cuándo abrieron las dinámicas de DRA (bot/abrir_dinamicas.py). Vacío hasta que DRA llegue a la meta: existe desde el principio porque guardar.sh lo lista y chequeos.yml pide que cada archivo de ARCHIVOS exista."
+ "_leeme": "Cuándo abrieron las dinámicas de DRA (bot/abrir_dinamicas.py, Dlx 06/12/2026: «lo empezaremos en 3.1k automáticamente»). Con `abiertas`, el paso del ciclo no hace nada más.",
+ "abiertas": "13/12/2026 12:40 AM ET",
+ "miembros": 3027,
+ "anuncio": "1581546347742363670"
 }
