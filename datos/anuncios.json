@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-13T19:56:34+00:00",
+ "cuando": "2026-12-13T20:26:25+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9501,6 +9501,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "SGR",
+   "canal": "【📌】Anuncios",
+   "tit": "_🇩🇴 𝐙𝐈𝐆𝐍𝐎𝐒 𝐯𝐬 🇦🇷 𝐏𝐂𝐘𝐊𝐀 — 𝐄𝐒𝐓𝐄𝐋𝐀𝐑_",
+   "tx": "_¡La Batalla Estelar de la Jornada 4 está aquí! 🤩 Zignos & Pcyka se han ganado su puesto para estar en esta batalla Estelar. ✨ Pcyka llegó a la Temporada III con un estilo renovado, venciendo a pesos pesados de la liga. ",
+   "cuando": "2026-12-13T20:03:42",
+   "msg_id": "1581763568775200921",
+   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1581763568775200921"
+  },
+  {
    "servidor": "FMS",
    "canal": "📢・anuncios",
    "tit": "Hay cupos para reemplazar a un frestyler en a Leonar, hablenmen al md, sean activos por fa",
@@ -9580,15 +9589,6 @@
    "cuando": "2026-12-12T00:42:18",
    "msg_id": "1581108903591153735",
    "link": "https://discord.com/channels/1074328197400887388/1081721420373041264/1581108903591153735"
-  },
-  {
-   "servidor": "SGR",
-   "canal": "【📌】Anuncios",
-   "tit": "_🔴 𝐄𝐍 𝐕𝐈𝐕𝐎",
-   "tx": "🇩🇴 𝐒𝐀𝐈𝐍𝐎𝐒 𝐯𝐬 🇻🇪 𝐌𝐀𝐊𝐌𝐀𝐇 (𝐄𝐗𝐓𝐑𝐀 𝐏𝐋𝐀𝐘𝐄𝐑) — 𝐂𝐀𝐑𝐓𝐄𝐋𝐄𝐑𝐀 𝐁𝐀𝐉𝐀_",
-   "cuando": "2026-12-12T00:26:35",
-   "msg_id": "1581104951382253601",
-   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1581104951382253601"
   },
   {
    "servidor": "FRZ",
@@ -9772,6 +9772,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "onzas.s 🇻🇪 🇻🇪",
+   "quien": "onzas.s",
+   "discord_id": "345317656288559125",
+   "msg_id": "1581762031575375946",
+   "cuando": "2026-12-13T19:57:36"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -45762,15 +45771,6 @@
    "discord_id": "1345454905325781012",
    "msg_id": "1568347819985608725",
    "cuando": "2026-11-06T19:34:18"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "SAIDEM 🇦🇷",
-   "quien": "gastonete.",
-   "discord_id": "723968697798099057",
-   "msg_id": "1568347768110448772",
-   "cuando": "2026-11-06T19:34:06"
   }
  ]
 }

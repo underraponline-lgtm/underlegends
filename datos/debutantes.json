@@ -1966,7 +1966,7 @@
    "n": 762,
    "sv": "FFA",
    "vence": "2026-12-13T20:19:24+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Gcnehitor": {
    "avisado": "2026-12-02",
@@ -5565,7 +5565,7 @@
    "n": 762,
    "sv": "FFA",
    "vence": "2026-12-13T20:19:24+00:00",
-   "vencido": false
+   "vencido": true
   },
   "ccru": {
    "avisado": "2026-12-08",
