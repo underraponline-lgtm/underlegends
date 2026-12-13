@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-13T01:56:32+00:00",
+ "cuando": "2026-12-13T02:26:15+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9410,9 +9410,7 @@
    },
    "autor": "Peluche 🧸",
    "staff_cuentas": {},
-   "categoria_id": "1344142182197497886",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-12T02:12:30"
+   "categoria_id": "1344142182197497886"
   },
   {
    "nombre": "EXISTENCIALIST JOURNAL: THE WAR",
@@ -9448,9 +9446,7 @@
    },
    "autor": "Bau",
    "staff_cuentas": {},
-   "categoria_id": "1344142182197497886",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-12T02:12:30"
+   "categoria_id": "1344142182197497886"
   },
   {
    "nombre": "EXISTENCIALIST JOURNAL: THE MULTIVERSE",
@@ -9486,9 +9482,7 @@
    },
    "autor": "Bau",
    "staff_cuentas": {},
-   "categoria_id": "1344142182197497886",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-12T02:12:30"
+   "categoria_id": "1344142182197497886"
   }
  ],
  "oficiales": [
@@ -9764,6 +9758,42 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "LITkunai 🇨🇴",
+   "quien": "litkunai",
+   "discord_id": "528573847339925524",
+   "msg_id": "1581490977774903389",
+   "cuando": "2026-12-13T02:00:31"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Garxzii🇲🇽",
+   "quien": "sebs._.fs",
+   "discord_id": "1217564137383526470",
+   "msg_id": "1581490960981041214",
+   "cuando": "2026-12-13T02:00:27"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "DarnBless 🇨🇴",
+   "quien": "juanclaudio0959",
+   "discord_id": "1508771760709963930",
+   "msg_id": "1581490949807153193",
+   "cuando": "2026-12-13T02:00:25"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Neo🇦🇷",
+   "quien": "hatshepsut_neo",
+   "discord_id": "1562255292358725828",
+   "msg_id": "1581490945524891760",
+   "cuando": "2026-12-13T02:00:24"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -45727,42 +45757,6 @@
    "discord_id": "1555067257376346122",
    "msg_id": "1568096973595213875",
    "cuando": "2026-11-06T02:57:32"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Letra 🇻🇪",
-   "quien": "martinez4080",
-   "discord_id": "756958777126682674",
-   "msg_id": "1568096377890938881",
-   "cuando": "2026-11-06T02:55:10"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Teorema 🇨🇱",
-   "quien": "ricardflex",
-   "discord_id": "750718442050551858",
-   "msg_id": "1568096345313640574",
-   "cuando": "2026-11-06T02:55:02"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Kodigo 🇦🇷",
-   "quien": "mc_glock_",
-   "discord_id": "1520281483309224017",
-   "msg_id": "1568096275096928317",
-   "cuando": "2026-11-06T02:54:45"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Jony Beltran🇲🇽",
-   "quien": "carlosss.mc23",
-   "discord_id": "958103803616444528",
-   "msg_id": "1568096241710268417",
-   "cuando": "2026-11-06T02:54:37"
   }
  ]
 }

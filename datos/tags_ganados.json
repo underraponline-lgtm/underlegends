@@ -7364,6 +7364,11 @@
     "🧱 FUNDADOR",
     "t1",
     1792953978519
+   ],
+   "🪓 VERDUGO DEL DUEÑO": [
+    "🪓 VERDUGO DEL DUEÑO",
+    "t1",
+    1797129267378
    ]
   }
  },
@@ -13707,6 +13712,20 @@
    ]
   }
  },
+ "mknoli": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1797129267378
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1797129267378
+   ]
+  }
+ },
  "molt": {
   "servidor": {
    "🔑 LLAVE DE LA CASA": [
@@ -18887,10 +18906,27 @@
  },
  "saiko": {
   "pais": {
+   "DA LA CARA": [
+    "DA LA CARA",
+    "t1",
+    1797129267378
+   ],
    "EMBAJADOR": [
     "EMBAJADOR",
     "t1",
     1796438152713
+   ]
+  },
+  "servidor": {
+   "🏅 PODIOS": [
+    "🏅 PODIOS",
+    "t1",
+    1797129267378
+   ],
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1797129267378
    ]
   },
   "temporada": {
@@ -18903,6 +18939,11 @@
     "🏁 SEMIFINALISTA SERIAL",
     "t1",
     1796788638382
+   ],
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1797129267378
    ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
@@ -18990,6 +19031,15 @@
     "🥉 AL PODIO",
     "t1",
     1795748043123
+   ]
+  }
+ },
+ "salmon": {
+  "temporada": {
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1797129267378
    ]
   }
  },
@@ -22675,6 +22725,11 @@
  },
  "vr": {
   "temporada": {
+   "🌍 TROTAMUNDOS": [
+    "🌍 TROTAMUNDOS",
+    "t1",
+    1797129267378
+   ],
    "🔟 DOBLE DÍGITO": [
     "🔟 DOBLE DÍGITO",
     "t1",
