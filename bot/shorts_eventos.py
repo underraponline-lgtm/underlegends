@@ -30,14 +30,15 @@ mismo camino: se repetía igual, fallaba igual y llegaba «salió mal dos veces:
 mismo archivo: 37 grabaciones avisadas así, y de 38 segundas vueltas salió bien UNA (la de un día que cambió el código).
 Leídas las 75 corridas públicas del 01 al 13/12, las causas eran siempre las mismas y casi ninguna se arregla repitiendo:
   · no llegaron sus batallas (ULAYA no pudo separarlas, y el motor con la misma llave tampoco): 8 grabaciones
-  · los revisores frenaron todos los shorts: 3 (las dos vueltas, los mismos frenados)
-  · se rompió el programa: la segunda vuelta se rompía en la misma línea
+  · los revisores frenaron todos los shorts: 5 (en 4, las dos vueltas igual)
+  · se rompió el programa: 6, y la segunda vuelta se rompía igual (el mismo commit del motor)
   · el resto de «0 shorts» eran noches flojas (el piso), que ya no se repiten desde el 01/12
 Ahora `causa()` lee la corrida —el paso que falló en GitHub y la línea «causa:» que deja el motor al final— y decide:
   · la red o la máquina de GitHub → se repite, como antes
-  · no llegaron sus batallas, los frenaron los revisores, no se eligió ninguna → NO se repite: se avisa la causa
-  · se rompió → no se repite con el mismo código: se repite SOLA cuando una corrida posterior muestra otro commit del
-    motor (`motor` en el estado, leído del registro de cada corrida). Sin commit a la vista, como antes
+  · no llegaron sus batallas, no se eligió ninguna → NO se repite: se avisa la causa
+  · se rompió, o los revisores frenaron todo → no se repite con el mismo código: se repite SOLA cuando una corrida
+    posterior muestra otro commit del motor (`motor` en el estado, leído del registro de cada corrida). Sin commit a la
+    vista, como antes. (Frenados no es «no»: 1 de 5 salió en la segunda vuelta con el mismo código, ver `CAUSAS`)
 Y las nuevas pasan antes que las segundas vueltas: «hay un procesar en marcha: queda para la próxima corrida» salió más de
 12 veces en 4 días, casi siempre con una repetición inútil ocupando el lugar.
 📝 UN SOLO PARTE POR NOCHE, QUE SE EDITA (la regla de la casa: avisar una vez, y editar). Lo que salió mal va a UN DM a
@@ -158,7 +159,10 @@ CAUSAS = {
     'tiempo': ('codigo', 'se pasó del tiempo máximo de la corrida'),
     'sin-entrega': ('no', 'no llegaron sus batallas: la entrega no está en Logs'),
     'sin-batallas': ('no', 'no llegaron sus batallas: ULAYA no pudo separarlas y acá tampoco'),
-    'frenados': ('no', 'los revisores frenaron todos los shorts'),
+    # ⚠️ 'codigo' y no 'no': de 5 grabaciones con todo frenado, UNA salió en la segunda vuelta con el MISMO commit del
+    # motor (01/12 00:43, 0 listos · 2 frenados y después 2 listos): la letra no sale igual dos veces. Las otras cuatro,
+    # idénticas. Repetirla cuando cambia el código le da esa chance sin pagar la vuelta inútil cada vez
+    'frenados': ('codigo', 'los revisores frenaron todos los shorts'),
     'sin-plan': ('no', 'llegaban batallas al piso pero no se eligió ninguna para short'),
     'se-rompio': ('codigo', 'se rompió el programa'),
     'subida': ('si', 'la subida no terminó'),
@@ -504,7 +508,7 @@ def _auto():
     mira(causa('✗ se cayó: TypeError (línea 57)\n', 'failure', 'procesar')[1] == 'se rompió el programa (TypeError)'
          and frenados(1) == 'el único short, frenado por los revisores', 'el tipo de error y el singular')
     mira(k['vacia'][0] == 'sin-batallas' and CAUSAS['sin-batallas'][0] == 'no', 'no llegaron sus batallas → no se repite')
-    mira(k['frenados'] == ('frenados', 'los 4 frenados por los revisores'), 'los 4 frenados → no se repite, y dice cuántos')
+    mira(k['frenados'] == ('frenados', 'los 4 frenados por los revisores'), 'los 4 frenados: dice cuántos')
     mira(k['nada'][0] == 'se-rompio', 'llegaba al piso y no salió ninguno → se rompió')
     gh = ''.join('procesar\tUNKNOWN STEP\t2026-12-10T05:2%d:07.1234567Z %s\n' % (j, x)
                  for j, x in enumerate(C['frenados'][0].splitlines()))
@@ -522,8 +526,12 @@ def _auto():
     E = {'vistos': {}}
     a = E['vistos']['a'] = {'t': '2026-12-12T03:07', 'como': 'pedido', 'run': 10}
     terminar(E, 'a', a, 'mal', 0, cau=k['frenados'], motor='m1', ahora=ahora)
-    mira(not a.get('rehacer') and a['falla'] == 'los 4 frenados por los revisores' and a['dia'] == '2026-12-11',
-         'frenados: no se repite y va al parte de la noche del 11 (entregó a las 10:07 PM ET)')
+    mira(not a.get('rehacer') and a.get('espera') == 'm1' and a['falla'].startswith('los 4 frenados por los revisores: vuelve')
+         and a['dia'] == '2026-12-11', 'frenados: espera código nuevo y va al parte de la noche del 11 (entregó a las 10:07 PM ET)')
+    g = E['vistos']['g'] = {'t': '2026-12-12T06:00', 'como': 'pedido', 'run': 9}
+    terminar(E, 'g', g, 'mal', 0, cau=k['vacia'], motor='m1', ahora=ahora)
+    mira(not g.get('rehacer') and not g.get('espera') and g['falla'].startswith('no llegaron sus batallas'),
+         'sin batallas: no se repite nunca, y lo dice')
     b = E['vistos']['b'] = {'t': '2026-12-12T00:40', 'como': 'pedido', 'run': 11}
     terminar(E, 'b', b, 'mal', None, cau=k['rompio'], motor='m1', ahora=ahora)
     mira(b.get('espera') == 'm1' and not b.get('rehacer') and 'cuando cambie el código' in b['falla'],
@@ -541,7 +549,7 @@ def _auto():
         mandados.append((txt, ref))
         return {'c': 'dm', 'm': 'p1'}
     mira(avisar_partes(E, mandar) == 1 and mandados[0][1] is None and a['avisado'] and b['avisado']
-         and mandados[0][0].count('\n• ') == 2, 'un parte con dos líneas, mandado (suena)')
+         and mandados[0][0].count('\n• ') == 3, 'un parte con tres líneas, mandado (suena)')
     mira(avisar_partes(E, mandar) == 0, 'sin novedades no se toca')
     # una corrida posterior con otro commit del motor: la que se rompió va a la segunda vuelta, y si sale edita su línea
     e = E['vistos']['e'] = {'t': '2026-12-12T09:00', 'como': 'pedido', 'run': 14}
