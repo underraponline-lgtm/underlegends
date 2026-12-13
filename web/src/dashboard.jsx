@@ -2720,6 +2720,13 @@ function AjServidores({ liga, aj, hacer, ocup, chat }) {
                 <option value="">{'Lo que eligió su admin: ' + ((niveles[nivelAdmin(sv)] || ['normal'])[0]).toLowerCase()}</option>
                 {Object.keys(niveles).map((k) => <option key={k} value={k}>{niveles[k][0]}</option>)}
               </select></label>
+            {/* ⚖️ El Jurado en vivo (13/12/2026): opina quién gana cada batalla antes del «✅ pasa». Prendido sin tocar */}
+            <label><span>El Jurado</span>
+              <select value={(aj.jurado || {})[sv] === false ? 'no' : ''} disabled={ocup}
+                onChange={(e) => cambiar('jurado', aj.jurado || {}, sv, e.target.value === 'no' ? false : '')}>
+                <option value="">Prendido: opina en Cada batalla, Con datos y A full</option>
+                <option value="no">Apagado</option>
+              </select></label>
             {/* 📅 los eventos de Discord (19/10/2026): cada anuncio, un evento del servidor con «Me interesa» */}
             <label><span>Eventos de Discord</span>
               <select value={(aj.eventos_discord || {})[sv] === true ? 'si' : ''} disabled={ocup}
@@ -2752,6 +2759,7 @@ function AjServidores({ liga, aj, hacer, ocup, chat }) {
 // lo que había antes. «Deshacer» sólo en el último cambio de cada ajuste: deshacer uno más viejo pisaría los de después
 const NOMBRE_AJ = { siglas: 'Las siglas de los servidores', campana_pausada: 'La campana', pase_sorteo: 'El sorteo del premium', multiplicadores: 'El multiplicador de la semana', aviso_web: 'El aviso en la página',
   en_vivo: 'El bot en vivo', en_vivo_nivel: 'Cuánto habla el bot en vivo', ritmo: 'El ritmo del bot en vivo', silencio: 'El horario de silencio',
+  jurado: 'El Jurado en vivo',
   apuestas: 'Las apuestas', aviso_evento: 'Dónde va el aviso de cada evento', avisos_nivel: 'Cuánto dice el aviso de cada evento',
   // 🏷️ y los que salían con el código crudo (25/10/2026)
   eventos_discord: 'Los eventos de Discord', tiers: 'El tier de los servidores', beneficios: 'Lo que recibe cada servidor', altas: 'Sumar un servidor',
@@ -3225,12 +3233,92 @@ function QuienTieneRol({ roles, P, alElegir }) {
   );
 }
 
+// ── ⚖️ EL JURADO EN VIVO (13/12/2026, ver bot/jurado.js): cuántas opinó, cuántas acertó contra el organizador, lo que
+// dijo la gente, las que llegaron tarde y los comentarios (privados: sólo los ve esta pantalla). Se pide al tocar «Ver»,
+// no al abrir el Dashboard: así no suma filas del objeto a cada carga
+const pctJ = (a, b) => (b ? Math.round((100 * a) / b) + ' %' : '—');
+const ESTADO_J = { pub: 'esperando el resultado', cerrada: 'cerrada', sin_res: 'sin resultado en la llave', tarde: 'llegó tarde', apagado: 'apagado ahí',
+  vencida: 'no llegó a salir', borrada: 'borraron el mensaje', pre: 'por salir', anulada: 'volvió el rap', enviando: 'saliendo' };
+const MARCA_J = { propia: 'compite en esa batalla', org: 'organiza el evento', despues: 'después del resultado' };
+function ElJurado() {
+  const [d, setD] = useState(null);
+  const [va, setVa] = useState(false);
+  const ver = () => {
+    setVa(true); setD(null);
+    fetch('/api/avisos/dueno-jurado', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })
+      .then(async (r) => (r.ok ? r.json() : { error: r.status }))
+      .then((j) => setD(j || { error: 'vacío' }))
+      .catch(() => setD({ error: 'red' }));
+  };
+  if (!va) {
+    return (
+      <div className="db-aj">
+        <p className="db-tx">Opina quién gana cada batalla antes del «✅ pasa», con lo que reaccionó la llamada. Se apaga por servidor arriba, en cada tarjeta.</p>
+        <button type="button" className="btn borde2 chico" onClick={ver}>Ver cómo le va (30 días)</button>
+      </div>
+    );
+  }
+  if (!d) return <p className="pronto-p">Leyendo a El Jurado…</p>;
+  if (d.error) return <p className="pronto-p">No pude leer a El Jurado ({String(d.error)}).</p>;
+  const t = d.total || {};
+  const svs = Object.entries(d.sv || {}).sort((a, b) => b[1].opino - a[1].opino);
+  const TONO = { claro: 'Claro', medio: 'Para mí', parejo: 'Parejo' };
+  return (
+    <div className="db-aj">
+      {!t.opino && !t.tardias ? <p className="db-tx">Todavía no opinó en ninguna batalla: sale cuando ULAYA graba la llamada de un evento.</p> : null}
+      <p className="db-tx"><b>{num(t.opino || 0)}</b> opiniones · acertó <b>{num(t.acerto || 0)}</b> de {num(t.cerradas || 0)} con resultado ({pctJ(t.acerto || 0, t.cerradas || 0)})
+        {' · '}la gente: {num(t.si || 0)} de acuerdo, {num(t.no || 0)} en desacuerdo, {num(t.com || 0)} comentarios</p>
+      <p className="db-tx">{num(t.tardias || 0)} llegaron tarde (el «✅ pasa» salió antes) · {num(t.sin_res || 0)} sin resultado en la llave
+        {' · '}{num(t.vencidas || 0)} no llegaron a salir · {num(t.apagadas || 0)} en un servidor apagado · {num(t.sin_batalla || 0)} que no se pudieron ubicar en una llave</p>
+      {svs.length ? (
+        <div className="db-tabla"><table>
+          <thead><tr><th>Servidor</th><th>Opinó</th><th>Acertó</th><th>De acuerdo</th><th>En desacuerdo</th><th>Comentarios</th><th>Tarde</th></tr></thead>
+          <tbody>{svs.map(([sv, x]) => (
+            <tr key={sv}><td><b>{siglaDe(sv)}</b></td><td>{num(x.opino)}</td><td>{num(x.acerto)} de {num(x.cerradas)} ({pctJ(x.acerto, x.cerradas)})</td>
+              <td>{num(x.si)}</td><td>{num(x.no)}</td><td>{num(x.com)}</td><td>{num(x.tardias)}</td></tr>
+          ))}</tbody>
+        </table></div>
+      ) : null}
+      <div className="db-tabla"><table>
+        <thead><tr><th>Cómo lo dijo</th><th>Acertó</th><th>De acuerdo / en desacuerdo</th></tr></thead>
+        <tbody>{Object.entries(d.tono || {}).map(([k, x]) => (
+          <tr key={k}><td>{TONO[k] || k}</td><td>{num(x.acerto)} de {num(x.cerradas)} ({pctJ(x.acerto, x.cerradas)})</td><td>{num(x.si)} / {num(x.no)}</td></tr>
+        ))}</tbody>
+      </table></div>
+      <h3 className="db-sub">Los comentarios</h3>
+      {(d.comentarios || []).length ? (
+        <ul className="db-logs">{d.comentarios.map((c) => (
+          <li key={c.bat ? c.bat.id + c.quien : c.quien + c.t} className="db-log">
+            <div><b>«{c.texto}»</b>
+              <small>{c.bat ? siglaDe(c.bat.sv) + ' · ' + c.bat.ronda + ' · ' + c.bat.lados.join(' vs ') + ' · dije ' + c.bat.dijo
+                + (c.bat.real.length ? ' · pasó ' + c.bat.real.join(' y ') : '') : 'una batalla que ya no está'}
+              {' · '}{c.voto === 's' ? 'estuvo de acuerdo' : c.voto === 'n' ? 'estuvo en desacuerdo' : 'no votó'}
+              {c.marca ? ' · ' + (MARCA_J[c.marca] || c.marca) : ''}{' · '}{corto(diaISO(new Date(c.t)))} · {hora(c.t)} · <code>{c.quien}</code></small></div>
+          </li>
+        ))}</ul>
+      ) : <p className="db-tx">Nadie comentó todavía.</p>}
+      <h3 className="db-sub">Las últimas batallas</h3>
+      <div className="db-tabla"><table>
+        <thead><tr><th>Batalla</th><th>Dijo</th><th>Pasó</th><th>Reacciones</th><th>Gente</th><th>Cómo quedó</th></tr></thead>
+        <tbody>{(d.ultimas || []).map((x) => (
+          <tr key={x.id}><td>{siglaDe(x.sv)} · {x.ronda} · {x.lados.join(' vs ')}</td><td>{x.dijo}</td>
+            <td>{x.real.length ? x.real.join(' y ') + (x.acerto === 1 ? ' ✅' : ' ✗') : '—'}</td><td>{(x.por || []).join(' · ')}</td>
+            <td>{x.si} / {x.no} · {x.com} 💬</td><td>{ESTADO_J[x.estado] || x.estado}{x.motivo ? ' (' + x.motivo + ')' : ''}</td></tr>
+        ))}</tbody>
+      </table></div>
+      <button type="button" className="btn borde2 chico" onClick={ver}>Volver a leer</button>
+    </div>
+  );
+}
+
 function Ajustes({ liga, aj, chat, hist, hacer, msg, ocup, roles, alRoles, conRoles = true }) {
   return (
     <>
       <h2 className="db-h">Cada servidor</h2>
       <AjServidores liga={liga} aj={aj} hacer={hacer} ocup={ocup} chat={chat} />
       {msg ? <p className="db-msg" role="status">{msg}</p> : null}
+      <h2 className="db-h">⚖️ El Jurado</h2>
+      <ElJurado />
       <h2 className="db-h">Para todos</h2>
       <div className="db-ajs">
         <AjCampana aj={aj} hacer={hacer} ocup={ocup} />

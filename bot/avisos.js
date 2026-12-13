@@ -52,6 +52,8 @@ import * as CW from './crews.js';
 import * as TI from './tienda.js';
 // 🐣 el Evento de Nuevos (28/11/2026): la inscripción y su panel en DRA
 import * as NU from './nuevos.js';
+// ⚖️ El Jurado en vivo (13/12/2026): su opinión de cada batalla, los votos y los comentarios. bot/jurado.js
+import * as JUR from './jurado.js';
 // 🎁 la prueba del Pase Premium y la temporada por jugar un evento de nuevos (28/11/2026): bot/premium_regalos.js
 import * as PRG from './premium_regalos.js';
 import * as RC from './recibidor.js';
@@ -2425,6 +2427,8 @@ export const QG_FAV_MIN = 3;
 //: las letras de cada lado del voto: dos en un mano a mano, hasta cinco (un renglón de botones de Discord) en un
 //: «todos contra todos» —1v1v1, 1v1v1v1— (19/10/2026, Dlx: «¿qué sucede cuando son 3 personas distintas batallando?»)
 export const LADOS_VOTO = ['A', 'B', 'C', 'D', 'E'];
+// ⚖️ lo que bot/jurado.js necesita de acá (sin importar avisos.js desde allá, que daría un ciclo)
+const JUR_H = { codigoDe, claveTurno, escMd, pasaronChat, jugadaChat, DC, UA };
 
 /** Los botones del voto, uno por lado con su nombre: `a`, `b` y los de `mas` (los lados C, D, E). `gente`: la de cada lado,
  *  para el nombre del ranking (`etiquetaLado()`); sin ella, lo crudo de la llave */
@@ -4416,6 +4420,10 @@ const RUTAS = {
   '/avisos/veredictos-vivo': 'POST',
   // 🎙️ y quién tiene el micrófono abierto en la llamada (`bot/en_llamada.py --seguir`, con su clave): ver `vozVivo()`
   '/avisos/voz-vivo': 'POST',
+  // ⚖️ y la opinión de El Jurado de cada batalla (`grabador/` en Railway, con la misma clave): ver bot/jurado.js
+  '/avisos/jurado': 'POST',
+  // ⚖️ y cómo le va a El Jurado, para el Dashboard (sólo quien puede los ajustes)
+  '/avisos/dueno-jurado': 'POST',
   // 👀 y el público de cada evento (`grabador/vivo.js` en Railway, con su clave): ver `publico()`
   '/avisos/publico': 'POST',
   // ⚔️ y las batallas de las llaves de un servidor con los IDs de cada lado, para cortar la grabación (`batallasGrabacion()`)
@@ -6457,6 +6465,7 @@ const TI_H = { DUENO, diaET, rangoDiaET, semanaDeDia, claveValida };
 //                     que la página ya pide al abrir y cada pocos minutos: no suma ningún pedido
 //   en_vivo           {SV: bool}: el bot en el chat de cada servidor durante un evento (llega con esa función)
 //   en_vivo_nivel     {SV: poco|normal|todo}: cuánto habla ahí (`NIVELES_CHAT`); gana sobre el que eligió su admin
+//   jurado            {SV: bool}: El Jurado en vivo (bot/jurado.js); sin tocar, prendido. `false` lo apaga en ese servidor
 //   eventos_discord   {SV: bool}: en qué servidores cada anuncio pasa a ser un EVENTO de Discord (`eventosDiscord()`,
 //                     19/10/2026). Sin elegir, apagado: se crea en el servidor de otro y se ve allá
 //   avisos_nivel      poco|normal|todo: cuánto dice el aviso de cada evento en el canal de la Liga (`NIVELES_AVISO`,
@@ -6899,6 +6908,17 @@ export function ajusteValido(cual, valor) {
       valor.sorteo === true ? { sorteo: true } : {});
   }
   if (cual === 'en_vivo') {
+    if (valor === null) return null;
+    if (!valor || typeof valor !== 'object') return undefined;
+    const out = {};
+    for (const [k, v] of Object.entries(valor)) {
+      if (!/^[A-Z]{2,6}$/.test(k) || typeof v !== 'boolean') return undefined;
+      out[k] = v;
+    }
+    return out;
+  }
+  // ⚖️ El Jurado por servidor (13/12/2026): `{SV: false}` lo apaga ahí; sin tocar, prendido
+  if (cual === 'jurado') {
     if (valor === null) return null;
     if (!valor || typeof valor !== 'object') return undefined;
     const out = {};
@@ -9285,6 +9305,28 @@ export async function rutaAvisos(req, env, ruta) {
     if (crudo.length > 60000) return json({ error: 'demasiado grande' }, 413);
     return elObjeto(env).fetch('https://avisos/voz-vivo', { method: 'POST', body: crudo, headers: { 'content-type': 'application/json' } });
   }
+  // ⚖️ LA OPINIÓN DE EL JURADO (13/12/2026, ver bot/jurado.js): del grabador de Railway, con la misma clave que `/voz-vivo`
+  if (ruta === '/avisos/jurado') {
+    const k = req.headers.get('x-lg-ciclo') || '';
+    if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    const crudo = await req.text();
+    if (crudo.length > 8000) return json({ error: 'demasiado grande' }, 413);
+    return elObjeto(env).fetch('https://avisos/jurado', { method: 'POST', body: crudo, headers: { 'content-type': 'application/json' } });
+  }
+  // ⚖️ cómo le va a El Jurado, con los comentarios (privados): sólo quien puede los ajustes, como Logs
+  if (ruta === '/avisos/dueno-jurado') {
+    const crudo = await req.text();
+    let d = null;
+    try { d = crudo.length <= 1024 ? JSON.parse(crudo || '{}') : null; } catch (e) { d = null; }
+    if (!d || typeof d !== 'object' || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token)))) {
+      return json({ error: 'faltan datos' }, 400);
+    }
+    const q = await quienPide(req, env, d);
+    if (!q.id) return json({ error: q.error }, q.estado);
+    if (!(await puede(q.id, 'ajustes'))) return json({ error: 'no' }, 403);
+    return elObjeto(env).fetch('https://avisos/dueno-jurado', { method: 'POST', body: JSON.stringify({ dias: d.dias }),
+      headers: { 'content-type': 'application/json' } });
+  }
   // ⚔️ las batallas de una grabación (`grabador/batallas.js`, ver `batallasGrabacion()`): con la clave del ciclo
   if (ruta === '/avisos/batallas') {
     const k = req.headers.get('x-lg-ciclo') || '';
@@ -10628,6 +10670,8 @@ export class Avisos {
       // 🗳️ para la página (12/11/2026): el nombre del evento y el lado que ganó, al cerrarse. Ver `qgFinales()`
       try { this.sql.exec("ALTER TABLE qg ADD COLUMN ev TEXT NOT NULL DEFAULT ''"); } catch (e) { /* ya estaba */ }
       try { this.sql.exec("ALTER TABLE qg ADD COLUMN g TEXT NOT NULL DEFAULT ''"); } catch (e) { /* ya estaba */ }
+      // ⚖️ cerrado porque ya opinó El Jurado (13/12/2026): no acepta votos; la llave lo cierra con el resultado igual
+      try { this.sql.exec('ALTER TABLE qg ADD COLUMN jc INTEGER NOT NULL DEFAULT 0'); } catch (e) { /* ya estaba */ }
       try { this.sql.exec("ALTER TABLE apuestas ADD COLUMN gente TEXT NOT NULL DEFAULT '[]'"); } catch (e) { /* ya estaba */ }
       // 🗳️ a quién votó el público en cada cruce cerrado (19/10/2026): `qg` se borra a la semana y el TAG 🗳️ FAVORITO
       // DEL PÚBLICO cuenta la temporada entera. Uno por cruce; ver `favoritoDe()` y `favoritos()`
@@ -10874,6 +10918,8 @@ export class Avisos {
       TI.tiendaTablas(this.sql);
       // 🐣 EL EVENTO DE NUEVOS (28/11/2026): quién se anotó, en bot/nuevos.js
       NU.nuevosTablas(this.sql);
+      // ⚖️ EL JURADO EN VIVO (13/12/2026): sus opiniones, los votos y los comentarios, en bot/jurado.js
+      JUR.juradoTablas(this.sql);
       // 🚪 EL RECIBIDOR DE DRA (28/11/2026): las preguntas (sin el texto) y quién recibió a quién, en bot/recibidor.js
       RC.recibidorTablas(this.sql);
       // 🙋 «PRESÉNTATE» EN DRA (28/11/2026): quién se presentó y si cobró su drop, en bot/presentate.js
@@ -12402,6 +12448,11 @@ export class Avisos {
       if (ruta === '/dueno-nota') return json(this.duenoNota(d));
       if (ruta === '/veredictos-vivo') return json(this.veredictosVivo(d));
       if (ruta === '/voz-vivo') return json(this.vozVivo(d));
+      // ⚖️ El Jurado (13/12/2026): la opinión del grabador, un voto, un comentario y el Dashboard. Ver bot/jurado.js
+      if (ruta === '/jurado') return json(await JUR.recibir(this, d, Date.now(), JUR_H));
+      if (ruta === '/ju-votar') return json(JUR.votar(this, d));
+      if (ruta === '/ju-comentar') return json(JUR.comentar(this, d));
+      if (ruta === '/dueno-jurado') return json(JUR.panel(this, Date.now(), Math.max(1, Math.min(120, Number(d.dias) || 30))));
       if (ruta === '/publico') return json(this.publico(d));
       if (ruta === '/batallas') return json(await this.batallasGrabacion(d));
       if (ruta === '/grabador-falla') return json(await this.grabadorFalla(d));
@@ -13200,6 +13251,8 @@ export class Avisos {
       // estadísticas» de más de dos (`vsDespachar()`). Una hora de más guardados no le cambia nada a nadie
       this.sql.exec("DELETE FROM qg_voto WHERE id IN (SELECT id FROM qg WHERE estado != 'abierta' AND abre < ?)", ahora - 7 * DIA_MS);
       this.sql.exec("DELETE FROM qg WHERE estado != 'abierta' AND abre < ?", ahora - 7 * DIA_MS);
+      // ⚖️ y lo viejo de El Jurado, una vez por día (sus votos son muchos: recorrerlos cada hora sería 24 veces)
+      try { JUR.limpiar(this, ahora, diaET(ahora)); } catch (e) { /* mañana */ }
       this.sql.exec('DELETE FROM vs_cola WHERE t < ?', ahora - DIA_MS);
       this.sql.exec('DELETE FROM vs_ficha WHERE t < ?', ahora - 2 * DIA_MS);
       // 👥 y de las crews, lo vencido: invitaciones y pedidos de más de una semana, esperas cumplidas
@@ -13408,6 +13461,8 @@ export class Avisos {
       await this.apuestasRevisar(ahora, new Map());
       // 🗳️ y los votos que quedaron abiertos se cierran solos a los `QG_VENCE`
       try { await this.qgRevisar(ahora, new Map()); } catch (e) { this.guardar('qg', { t: ahora, error: String(e).slice(0, 160) }); }
+      // ⚖️ y las opiniones de El Jurado que quedaron colgadas, también (bot/jurado.js)
+      try { await JUR.revisar(this, ahora, new Map(), JUR_H); } catch (e) { this.guardar('jurado', { t: ahora, error: String(e).slice(0, 160) }); }
       return 0;
     }
     if (!globalThis.LlaveVivo) await import('./llave_vivo.js');
@@ -13416,6 +13471,8 @@ export class Avisos {
     const generales = (this.leer('canales') || {}).generales || [];
     const cfgs = new Map();
     let pedidos = 0, mandados = 0, editados = 0, esperando = 0, esperanMic = 0, lobby = null;
+    // ⚖️ las opiniones de El Jurado que todavía pueden hacer algo (bot/jurado.js): una lectura, por su índice
+    const juVivas = JUR.vivos(this);
     // 🎙️ los cruces que esperan sus micrófonos en la llave de esta vuelta (`ponerCruce()`): no salen todavía, pero cuentan
     // como «ya va a salir» para no anunciar la final dos veces
     let retenidos = [];
@@ -13600,6 +13657,21 @@ export class Avisos {
         this.sql.exec('INSERT OR IGNORE INTO chat_vivo (llave, canal, m, msg, texto, t) VALUES (?, ?, ?, ?, ?, ?)',
           L.id, canal, m, '', '', ahora);
         hechos[m] = { m, msg: '', texto: '' };
+      }
+      // ⚖️ EL JURADO ANTES DEL «✅ PASA» (Dlx, 13/12/2026: «Antes del ✅ del chat»). Si el organizador ya marcó quién pasó en
+      // una batalla con la opinión del grabador guardada ('pre'), El Jurado sale AHORA —responde al cruce— y el «✅ pasa»
+      // sale después. Va acá, antes de armar el cruce de la batalla que sigue: si no, ése salía primero. Si Discord falla,
+      // el «✅ pasa» espera hasta `JU_RETIENE` desde la marca y después sale igual (la opinión queda «tardía»). Sólo en
+      // los niveles por batalla y con El Jurado prendido ahí
+      const juL = juVivas.filter((j) => String(j.llave) === String(L.id));
+      if (juL.length) {
+        if (porBatalla(nivel) && ((aj.jurado && typeof aj.jurado === 'object') ? aj.jurado : {})[b.sv] !== false) {
+          try { ms = JUR.sinRetenidos(ms, await JUR.vigiaLlave(this, L, canal, juL, ms, hechos, ahora, JUR_H)); } catch (e) {
+            this.guardar('jurado', { t: ahora, error: String(e).slice(0, 160) });
+          }
+        } else {
+          for (const j of juL) if (j.estado === 'pre' || j.estado === 'anulada') this.sql.exec("UPDATE jurado SET estado = 'apagado', vivo = 0 WHERE id = ?", j.id);
+        }
       }
       // 🎙️ LA BATALLA QUE SE ESTÁ JUGANDO, por los micrófonos de la llamada (`batallaVivo()`, 19/11/2026): la del orden
       // de la llave sólo si nadie dice otra cosa. `probada`: en esta llave los micrófonos ya acertaron una vez
@@ -13994,6 +14066,8 @@ export class Avisos {
     // 🗳️ y la final de cada llave en vivo tiene su voto para la página, aunque su servidor no tenga al bot en el chat
     try { this.qgFinales(ahora, llaves, nombreDe); } catch (e) { this.guardar('qg_finales', { t: ahora, error: String(e).slice(0, 160) }); }
     try { await this.qgRevisar(ahora, llaves); } catch (e) { this.guardar('qg', { t: ahora, error: String(e).slice(0, 160) }); }
+    // ⚖️ y las opiniones de El Jurado ya publicadas: con el resultado, se edita el mensaje (ver bot/jurado.js)
+    try { await JUR.revisar(this, ahora, llaves, JUR_H); } catch (e) { this.guardar('jurado', { t: ahora, error: String(e).slice(0, 160) }); }
     if (cambio) {
       for (const [k, v] of Object.entries(nombres)) if (ahora - (v.t || 0) > 12 * HORA) delete nombres[k];
       this.guardar('nombres_vivo', nombres);
@@ -14191,6 +14265,74 @@ export class Avisos {
     const v = this.leer('voz_vivo');
     const x = v && v.g && v.g[String(g || '')];
     return x && ahora - (Number(x.t) || 0) <= VOZ_FRESCA ? x : null;
+  }
+
+  /**
+   * ⚖️ Las llaves en juego de un servidor para El Jurado (`JUR.recibir()`), con la gente de cada lado como la ve el
+   * grabador (`batallasGrabacion()`: los equipos con guion y el micrófono del lado sin cuenta), la más nueva primero.
+   */
+  async juContexto(g, ahora = Date.now()) {
+    const filas = this.sql.exec('SELECT id, canal, sv, g, autor, pub, ed, texto FROM vivo WHERE g = ? AND ed > ?',
+      String(g), ahora - 3 * HORA).toArray();
+    const vacio = { llaves: [], idsDe: () => [], gente: () => [], sv: '' };
+    if (!filas.length) return vacio;
+    if (!globalThis.LlaveVivo) await import('./llave_vivo.js');
+    const LV = globalThis.LlaveVivo;
+    if (!LV) return vacio;
+    const dc = await this.datosCruce(ahora);
+    const ids = await this.indiceNombres(ahora);
+    const quien = (this.leer('quien') || {}).svs || {};
+    const llaves = [], porL = new Map();
+    for (const b of LV.unirPartidas(filas)) {
+      let L = null;
+      try { L = LV.aLlave(b); } catch (e) { L = null; }
+      if (!L || !L.id) continue;
+      const sv = String(L.sv || b.sv || '');
+      const qsv = quien[sv] || {};
+      const buscar = (n) => {
+        const q = qsv[normPagina(n)];
+        return (q && (dc.tabla[q] || dc.perf[q]) ? q : '') || dc.buscar(n);
+      };
+      const mic = micDeLados(this.sql.exec('SELECT lado, did FROM mic_pista WHERE sv = ? AND llave = ?', sv, String(L.id)).toArray());
+      porL.set(L, { buscar, mic });
+      llaves.push({ L, autor: String(b.autor || ''), ed: Number(b.ed) || 0 });
+    }
+    llaves.sort((x, y) => y.ed - x.ed);
+    const gente = (L, l) => {
+      const c = porL.get(L);
+      if (!c) return [];
+      const gs = genteChat(equiposConGuion(l), c.buscar, dc.tabla, ids);
+      const did = c.mic[String(l).slice(0, 80)];
+      if (did && gs.length === 1 && !gs[0].id) return [Object.assign({}, gs[0], { id: did })];
+      return gs;
+    };
+    return { llaves, idsDe: (L, l) => gente(L, l).map((y) => y.id).filter(Boolean), gente, sv: llaves.length ? String(llaves[0].L.sv || '') : '' };
+  }
+
+  /**
+   * ⚖️ Dónde habla El Jurado en un servidor: el mismo canal que el bot en vivo (`chatVivo()`), sólo en los niveles por
+   * batalla, con El Jurado prendido ahí (ajuste `jurado`), fuera del silencio y sin la pausa de un canal que no deja
+   * escribir. `{canal}` o `{motivo}`.
+   */
+  async juCanal(g, sv, ahora = Date.now()) {
+    const aj = this.ajustes();
+    const dash = (aj.en_vivo && typeof aj.en_vivo === 'object') ? aj.en_vivo : {};
+    const dashNivel = (aj.en_vivo_nivel && typeof aj.en_vivo_nivel === 'object') ? aj.en_vivo_nivel : {};
+    if (dash[sv] === false) return { motivo: 'bot en vivo apagado' };
+    if (((aj.jurado && typeof aj.jurado === 'object') ? aj.jurado : {})[sv] === false) return { motivo: 'El Jurado apagado' };
+    const m = (this.cfgChat = this.cfgChat || new Map()).get(String(g));
+    let c = m && ahora - m.t < 5 * MIN ? m.c : null;
+    if (!c) {
+      try { c = JSON.parse((await this.env.KV.get('cfg:' + g, { cacheTtl: 60 })) || '{}') || {}; } catch (e) { c = {}; }
+      this.cfgChat.set(String(g), { c, t: ahora });
+    }
+    if (!porBatalla(nivelChat(dashNivel[sv], c.vivo_nivel))) return { motivo: 'nivel' };
+    const generales = (this.leer('canales') || {}).generales || [];
+    const canal = String(c.vivo || '') || (dash[sv] === true ? String((generales.find((x) => x.g === String(g)) || {}).id || '') : '');
+    if (!/^\d{5,25}$/.test(canal)) return { motivo: 'sin canal' };
+    if (enSilencio(aj, ahora) || enSilencio({ silencio: c.silencio }, ahora)) return { motivo: 'silencio' };
+    if (ahora < (this.leer('chat_pausa:' + canal) || 0)) return { motivo: 'canal en pausa' };
+    return { canal };
   }
 
   /**
@@ -14559,6 +14701,8 @@ export class Avisos {
     if (!/^[0-9]{5,25}$/.test(quien) || !lado) return { error: 'datos' };
     if (!q) return { error: 'no existe' };
     if (q.estado !== 'abierta') return { error: 'cerrada' };
+    // ⚖️ ya opinó El Jurado de esta batalla (Dlx, 13/12/2026: cuando sale, se cierra el «¿Quién gana?» del público)
+    if (q.jc) return { error: 'jurado' };
     const antes = this.sql.exec('SELECT lado FROM qg_voto WHERE id = ? AND quien = ?', q.id, quien).toArray()[0];
     this.sql.exec('INSERT OR REPLACE INTO qg_voto (id, quien, lado, t) VALUES (?, ?, ?, ?)', q.id, quien, lado, ahora);
     this.xpVio(quien, 'qg', q.id, ahora);
@@ -17176,6 +17320,8 @@ export class Avisos {
     // 🐣 y su anotación al Evento de Nuevos (28/11/2026): lleva su Discord ID y su nombre
     // 🔁 y las del panel «De regreso» y su fila de inactivo (28/11/2026): `olvidar()` de bot/nuevos.js
     try { NU.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
+    // ⚖️ y sus votos y comentarios a El Jurado (13/12/2026)
+    try { JUR.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     // 🎁 y su prueba del Pase Premium (28/11/2026)
     try { PRG.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     // 🚪 y lo del recibidor (28/11/2026): sus preguntas, sus saludos y a quién recibió (ver `olvidar()` en bot/recibidor.js)
@@ -19320,6 +19466,8 @@ export class Avisos {
       ...TI.TABLAS_QUIEN,
       // 🐣 y su anotación al Evento de Nuevos
       ...NU.TABLAS_QUIEN,
+      // ⚖️ y sus votos y comentarios a El Jurado
+      ...JUR.TABLAS_QUIEN,
       // 🎁 y su prueba del Pase Premium: una por cuenta, también después de mudarse
       ...PRG.TABLAS_QUIEN];
     const movidas = {}, fallas = [];

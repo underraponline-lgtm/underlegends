@@ -149,6 +149,8 @@ const AVISOS = {
   '/api/avisos/promo-vio': 'POST',
   '/api/avisos/promo-extender': 'POST',
   '/api/avisos/dueno-logs': 'POST',
+  // ⚖️ cómo le va a El Jurado en vivo, con los comentarios (privados): `panel()` de bot/jurado.js (13/12/2026)
+  '/api/avisos/dueno-jurado': 'POST',
   '/api/avisos/pedido': 'POST',
   '/api/avisos/liga-seguir': 'POST',
   '/api/avisos/mis-ligas': 'POST',
