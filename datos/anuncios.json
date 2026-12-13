@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-13T21:27:03+00:00",
+ "cuando": "2026-12-13T21:56:09+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9772,6 +9772,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FVS",
+   "canal": "「📜」Inscripciones",
+   "texto": "Parentesis 🇨🇱",
+   "quien": "mike_contreras97",
+   "discord_id": "829047173353570334",
+   "msg_id": "1581788222386868346",
+   "cuando": "2026-12-13T21:41:40"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -45762,15 +45771,6 @@
    "discord_id": "1294600140815990858",
    "msg_id": "1568347895877341207",
    "cuando": "2026-11-06T19:34:36"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "19 🇦🇷",
-   "quien": "19_vz1",
-   "discord_id": "1345454905325781012",
-   "msg_id": "1568347819985608725",
-   "cuando": "2026-11-06T19:34:18"
   }
  ]
 }

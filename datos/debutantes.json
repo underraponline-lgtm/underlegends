@@ -1556,19 +1556,6 @@
    "vence": "2026-11-19T19:09:35+00:00",
    "vencido": true
   },
-  "El Pomberito": {
-   "avisado": "2026-12-13",
-   "chat": "2026-12-13",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-13T17:41:05+00:00",
-   "did": "",
-   "evento": "VS CUP INTERNACIONAL",
-   "n": 790,
-   "sv": "FVS",
-   "vence": "2026-12-20T17:41:05+00:00",
-   "vencido": false
-  },
   "El felpudo": {
    "avisado": "2026-11-17",
    "chat": "2026-11-18",
@@ -5109,7 +5096,7 @@
    "con": null,
    "cumplido": "",
    "debut": "2026-12-13T17:41:05+00:00",
-   "did": "",
+   "did": "1554981136847872064",
    "evento": "VS CUP INTERNACIONAL",
    "n": 790,
    "sv": "FVS",

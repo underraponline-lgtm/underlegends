@@ -4602,11 +4602,11 @@
   ],
   "1yWJEy1CJYk": [
    "2026-07-27T00:08:34Z",
-   71
+   72
   ],
   "20xCTJfTUfA": [
    "2026-12-12T23:23:48Z",
-   9
+   11
   ],
   "25Y0M6BM_0k": [
    "2026-12-04T03:54:02Z",
@@ -4654,7 +4654,7 @@
   ],
   "3w7wcVL4Sd8": [
    "2026-12-12T11:23:21Z",
-   62
+   64
   ],
   "43x5WAkY_0o": [
    "2026-11-29T07:05:50Z",
@@ -4662,11 +4662,11 @@
   ],
   "4BgAaw-tnIA": [
    "2025-11-18T05:26:16Z",
-   253
+   254
   ],
   "4RRMQHjkJpU": [
    "2026-12-12T04:53:26Z",
-   168
+   170
   ],
   "4W2GI4L5PvM": [
    "2026-12-02T17:58:47Z",
@@ -4786,7 +4786,7 @@
   ],
   "EbWZ-3787h8": [
    "2026-12-12T20:24:05Z",
-   50
+   57
   ],
   "EpLD5UifqbE": [
    "2025-11-25T00:31:49Z",
@@ -4830,7 +4830,7 @@
   ],
   "I9f8DGQHUbM": [
    "2026-12-12T21:24:33Z",
-   6
+   7
   ],
   "IDNHPivHQaM": [
    "2026-05-31T02:23:20Z",
@@ -4910,7 +4910,7 @@
   ],
   "Prmrtn9yxqg": [
    "2026-12-12T19:24:14Z",
-   59
+   64
   ],
   "Pt82_4XWvaQ": [
    "2026-12-06T07:53:56Z",
@@ -5130,7 +5130,7 @@
   ],
   "cwYSaukj44k": [
    "2026-12-13T03:20:40Z",
-   18
+   14
   ],
   "d-abhagTPg0": [
    "2026-12-11T23:23:37Z",
@@ -5190,7 +5190,7 @@
   ],
   "g4dtKpKuzIA": [
    "2026-12-13T01:24:02Z",
-   89
+   75
   ],
   "glZlmKqHNW4": [
    "2025-11-30T05:21:20Z",
@@ -5386,7 +5386,7 @@
   ],
   "ydemTAvqpCk": [
    "2026-05-18T23:00:06Z",
-   100
+   101
   ],
   "ymvQjtU1t3E": [
    "2026-12-05T23:54:05Z",
@@ -5986,6 +5986,8 @@
   "Pomberito": [
    "38suLG1mwHI",
    "Hm6CZUJAXns",
+   "vXRrVI-vn70",
+   "fnDEuDTwHZI",
    "jUr6wYE_Amw",
    "qz4AZbYhYIY"
   ],
@@ -6166,6 +6168,9 @@
    "3Pzfb84kPCI",
    "LJ_xbGuNCzM",
    "F5g0vyvxwFA"
+  ],
+  "West": [
+   "PFLbVAhUmLQ"
   ],
   "XEBITA": [
    "TCGIfL-9_qI"
@@ -8086,6 +8091,13 @@
     "Céim"
    ]
   ],
+  "PFLbVAhUmLQ": [
+   "West Vs Taro | Cuartos De Final - Red Bull Nacional Colombia ",
+   "FVS",
+   [
+    "West"
+   ]
+  ],
   "PFQnQpCHssU": [
    "ElektroMc 🇻🇪 Vs Charro 🇲🇽│Final│La Copa Underap T2J1",
    "DRA",
@@ -9533,6 +9545,7 @@
    "EL POMBERITO VS ASTRAL | Final nacional Red Bull batallas argentina",
    "FVS",
    [
+    "Pomberito",
     "Astral"
    ]
   ],
@@ -10710,6 +10723,13 @@
     "Mr.Kude"
    ]
   ],
+  "vXRrVI-vn70": [
+   "Jave vs el pomberito | Octavos de final FVS internacional",
+   "FVS",
+   [
+    "Pomberito"
+   ]
+  ],
   "vbwvelx2OUA": [
    "CEKO vs RAEZER | #FMSDISCORD 2025/26 | Jornada 4 | #freestylezone",
    "FRZ",
@@ -10980,5 +11000,5 @@
    ]
   ]
  },
- "visto": "2026-12-13T21:34:16+00:00"
+ "visto": "2026-12-13T22:04:08+00:00"
 }

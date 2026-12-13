@@ -962,6 +962,14 @@
 "temporada"
 ]
 },
+"carlosmo": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
 "jobaking": {
 "rg": "E",
 "c": [
@@ -1033,14 +1041,6 @@
 "yeyox": {
 "rg": "",
 "c": [
-"servidor",
-"temporada"
-]
-},
-"carlosmo": {
-"rg": "",
-"c": [
-"pais",
 "servidor",
 "temporada"
 ]
@@ -1230,6 +1230,10 @@
 "servidor",
 "temporada"
 ]
+},
+"pomberito": {
+"rg": "",
+"c": []
 },
 "zekha": {
 "rg": "",
@@ -1500,10 +1504,6 @@
 "servidor",
 "temporada"
 ]
-},
-"pomberito": {
-"rg": "",
-"c": []
 },
 "agentesombra": {
 "rg": "",
@@ -3022,14 +3022,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-26T00:17:49Z",
-"quien": [
-"Eze"
-],
-"carta": "temporada"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-26T01:47:09Z",
@@ -6587,6 +6579,16 @@
 "carlosmo"
 ],
 "racha": 5
+},
+{
+"tipo": "svmeta",
+"t": "2026-12-13T22:08:04Z",
+"sv": "FVS",
+"sem": "2026-12-07",
+"meta": [
+34,
+27
+]
 }
 ],
 "noche_antes": {
@@ -8820,8 +8822,8 @@
 "ev": 1
 },
 {
-"n": "El Pomberito🇦🇷",
-"k": "",
+"n": "Pomberito",
+"k": "pomberito",
 "pts": 7500,
 "ev": 1
 },
@@ -8837,13 +8839,19 @@
 "n": "KZAONE",
 "k": "",
 "de": 254,
-"a": 200
+"a": 199
 },
 {
-"n": "Mknoli",
-"k": "",
-"de": 183,
-"a": 174
+"n": "Pomberito",
+"k": "pomberito",
+"de": 358,
+"a": 337
+},
+{
+"n": "Carlosmo",
+"k": "carlosmo",
+"de": 109,
+"a": 98
 }
 ],
 "sorpresas": []
@@ -8888,6 +8896,7 @@
 "meta": [
 "2026-12-07",
 [
+"FVS",
 "UFLUC"
 ]
 ],
@@ -9081,7 +9090,7 @@
 "ikonoxx": 0,
 "efimero": 0,
 "zaik": 0,
-"pomberito": 0,
+"pomberito": 1,
 "andy": 0,
 "emilioalva": 0,
 "cj": 3,

@@ -25924,13 +25924,6 @@
      0,
      0
     ],
-    "El Pomberito🇦🇷": [
-     0,
-     0,
-     1,
-     0,
-     0
-    ],
     "Fazer": [
      0,
      0,
@@ -26330,6 +26323,13 @@
      0,
      0
     ],
+    "Pomberito": [
+     2,
+     0,
+     1,
+     0,
+     0
+    ],
     "Prosu": [
      1,
      0,
@@ -26505,7 +26505,7 @@
      0,
      0
     ],
-    "West🇨🇴": [
+    "West": [
      0,
      0,
      0,
@@ -26662,6 +26662,7 @@
     "Oasis": 1900,
     "PichulaMc": 300,
     "Player": 300,
+    "Pomberito": 300,
     "Prosu": 300,
     "Prosu y colesito y bloody": 800,
     "Ragna": 300,
@@ -27005,7 +27006,7 @@
   "Pipe": 300,
   "Player": 4100,
   "Polosport": 3100,
-  "Pomberito": 2900,
+  "Pomberito": 3200,
   "Poxe": 300,
   "Presagio": 5100,
   "Prodigy": 300,

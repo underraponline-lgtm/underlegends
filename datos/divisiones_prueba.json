@@ -24,7 +24,7 @@
    [
     [
      "OG",
-     195,
+     194,
      26,
      3,
      2,
@@ -787,23 +787,6 @@
      ]
     ],
     [
-     "Carlosmo",
-     66,
-     4,
-     4,
-     0,
-     [
-      [
-       24,
-       "El Pomberito🇦🇷"
-      ],
-      [
-       22,
-       "Prosu"
-      ]
-     ]
-    ],
-    [
      "Senticide",
      64,
      5,
@@ -821,6 +804,23 @@
       [
        15,
        "Monet"
+      ]
+     ]
+    ],
+    [
+     "Carlosmo",
+     63,
+     4,
+     5,
+     2,
+     [
+      [
+       19,
+       "Pomberito"
+      ],
+      [
+       22,
+       "Prosu"
       ]
      ]
     ],
@@ -1234,6 +1234,27 @@
      ]
     ],
     [
+     "Prosu",
+     43,
+     4,
+     5,
+     1,
+     [
+      [
+       -22,
+       "Carlosmo"
+      ],
+      [
+       37,
+       "OG"
+      ],
+      [
+       22,
+       "Mathhias"
+      ]
+     ]
+    ],
+    [
      "BNA",
      42,
      5,
@@ -1251,27 +1272,6 @@
       [
        19,
        "OG"
-      ]
-     ]
-    ],
-    [
-     "Prosu",
-     42,
-     4,
-     5,
-     1,
-     [
-      [
-       -22,
-       "Carlosmo"
-      ],
-      [
-       37,
-       "OG"
-      ],
-      [
-       22,
-       "Mathhias"
       ]
      ]
     ],
@@ -2118,6 +2118,27 @@
      ]
     ],
     [
+     "Pomberito",
+     17,
+     4,
+     5,
+     0,
+     [
+      [
+       -19,
+       "Carlosmo"
+      ],
+      [
+       21,
+       "Campoy"
+      ],
+      [
+       15,
+       "West"
+      ]
+     ]
+    ],
+    [
      "MANU",
      17,
      2,
@@ -2331,27 +2352,6 @@
      ]
     ],
     [
-     "El Pomberito🇦🇷",
-     15,
-     4,
-     5,
-     0,
-     [
-      [
-       -24,
-       "Carlosmo"
-      ],
-      [
-       21,
-       "Campoy"
-      ],
-      [
-       18,
-       "West🇨🇴"
-      ]
-     ]
-    ],
-    [
      "Lambroggini",
      15,
      4,
@@ -2528,7 +2528,7 @@
      [
       [
        -21,
-       "El Pomberito🇦🇷"
+       "Pomberito"
       ],
       [
        19,
@@ -5119,15 +5119,15 @@
      ]
     ],
     [
-     "West🇨🇴",
+     "West",
      0,
      1,
      5,
      0,
      [
       [
-       -18,
-       "El Pomberito🇦🇷"
+       -15,
+       "Pomberito"
       ]
      ]
     ],
@@ -6060,9 +6060,6 @@
   "El Motor V8 🇫🇷": [
    773
   ],
-  "El Pomberito🇦🇷": [
-   790
-  ],
   "Fazer": [
    775
   ],
@@ -6265,6 +6262,9 @@
   "Player": [
    782
   ],
+  "Pomberito": [
+   790
+  ],
   "Prosu": [
    790
   ],
@@ -6344,7 +6344,7 @@
   "Vlade": [
    776
   ],
-  "West🇨🇴": [
+  "West": [
    790
   ],
   "Xplicit": [
@@ -6510,10 +6510,10 @@
   "Cajita": 996,
   "Calíz": 865,
   "Camila": 1011,
-  "Campoy": 1084,
+  "Campoy": 1088,
   "Cannox": 1008,
   "Carlos": 976,
-  "Carlosmo": 1180,
+  "Carlosmo": 1182,
   "Carlosss": 1202,
   "Carpediem 🇨🇴": 976,
   "Catarsis": 1089,
@@ -6587,7 +6587,6 @@
   "Efimero": 944,
   "El Cuicho🇪🇨": 973,
   "El J": 969,
-  "El Pomberito🇦🇷": 1066,
   "El Wachin": 1002,
   "El felpudo 974 🇨🇫": 976,
   "El felpudo 🇨🇳": 989,
@@ -6841,7 +6840,7 @@
   "Mail O": 969,
   "Majiztral": 1003,
   "Mak Dok": 984,
-  "Makmah": 1131,
+  "Makmah": 1133,
   "Malva": 941,
   "Manolito🇨🇴": 989,
   "Marcos": 1007,
@@ -6947,7 +6946,7 @@
   "Playazo12": 994,
   "Player": 984,
   "Polosport": 1031,
-  "Pomberito": 1064,
+  "Pomberito": 1115,
   "Poxe": 935,
   "Presagio": 1064,
   "Prodigy": 1018,
@@ -7101,7 +7100,7 @@
   "WILLY": 988,
   "Walker": 1188,
   "Warap": 985,
-  "West🇨🇴": 976,
+  "West": 980,
   "Wil": 954,
   "XMILE": 988,
   "Xclusivo": 1044,
@@ -8727,15 +8726,6 @@
    0,
    0
   ],
-  "El Pomberito🇦🇷": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   16500
-  ],
   "Fazer": [
    7875,
    0,
@@ -9249,6 +9239,15 @@
    0,
    0
   ],
+  "Pomberito": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   16500
+  ],
   "Prosu": [
    0,
    0,
@@ -9465,7 +9464,7 @@
    0,
    0
   ],
-  "West🇨🇴": [
+  "West": [
    0,
    0,
    0,
@@ -9652,7 +9651,6 @@
   "Dynoco": 5625,
   "Eber": 11250,
   "El Motor V8 🇫🇷": 7500,
-  "El Pomberito🇦🇷": 16500,
   "Fazer": 7875,
   "Force🇲🇽": 2750,
   "Galaby": 2812,
@@ -9710,6 +9708,7 @@
   "Paria": 1875,
   "PichulaMc": 10125,
   "Player": 16875,
+  "Pomberito": 16500,
   "Prosu": 11550,
   "Ragna": 5625,
   "Rbk": 3300,
@@ -9734,7 +9733,7 @@
   "Vilca": 4950,
   "Vince": 4950,
   "Vlade": 7500,
-  "West🇨🇴": 2750,
+  "West": 2750,
   "Xplicit": 3750,
   "Y DREXX🇵🇪": 7875,
   "Yor": 11250,

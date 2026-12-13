@@ -1093,7 +1093,6 @@
     "pts": 23100,
     "racha": "0/1",
     "tg": {
-     "dv": true,
      "fin": 1
     }
    }
@@ -3003,6 +3002,7 @@
     "pts": 22000,
     "racha": "1/1",
     "tg": {
+     "dv": true,
      "fin": 1,
      "nuevo": true
     }
@@ -5533,21 +5533,6 @@
     "pod": 0,
     "pts": 2500,
     "racha": "0/0"
-   }
-  },
-  "El Pomberito🇦🇷": {
-   "FVS": {
-    "duelos": "3/4",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 45,
-    "pod": 1,
-    "pts": 16500,
-    "racha": "1/1",
-    "tg": {
-     "fin": 1,
-     "nuevo": true
-    }
    }
   },
   "El Wachin": {
@@ -10708,7 +10693,6 @@
     "pts": 66330,
     "racha": "0/2",
     "tg": {
-     "dv": true,
      "fin": 2
     }
    }
@@ -13435,6 +13419,7 @@
     "racha": "3/3",
     "tg": {
      "bcasa": true,
+     "dv": true,
      "fin": 3,
      "fund": true
     }
@@ -15107,7 +15092,6 @@
     "pts": 16500,
     "racha": "1/1",
     "tg": {
-     "dv": true,
      "fin": 1,
      "fund": true
     }
@@ -15562,6 +15546,19 @@
     "racha": "0/1",
     "tg": {
      "fin": 1
+    }
+   },
+   "FVS": {
+    "duelos": "3/4",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 16500,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
     }
    }
   },
@@ -18828,7 +18825,6 @@
     "pts": 38875,
     "racha": "1/1",
     "tg": {
-     "dv": true,
      "fin": 1
     }
    },
@@ -19822,7 +19818,7 @@
     "racha": "0/0"
    }
   },
-  "West🇨🇴": {
+  "West": {
    "FVS": {
     "duelos": "0/1",
     "ev": 1,
@@ -20419,7 +20415,6 @@
     "pts": 5000,
     "racha": "1/1",
     "tg": {
-     "dv": true,
      "fin": 1
     }
    }
