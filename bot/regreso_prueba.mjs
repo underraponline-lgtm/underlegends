@@ -252,11 +252,12 @@ const src = readFileSync(new URL('./regreso.js', import.meta.url), 'utf-8');
 ok(!src.includes('@me/' + 'channels'), 'regreso.js no sabe mandar DMs');
 const py = readFileSync(new URL('./regreso.py', import.meta.url), 'utf-8');
 ok(py.includes("CANAL_REGRESO = '" + RG.CANAL_REGRESO + "'") && py.includes("IMG_V = '" + RG.IMG_V + "'"), 'regreso.py y regreso.js dicen lo mismo');
-// (28/11/2026, Dlx: «1. sí»: la nostalgia, a tus avisos, y la revancha; lo demás sigue apagado)
+// (28/11/2026, Dlx: «1. sí»: la nostalgia, a tus avisos, y la revancha; y el 12/12/2026, «dale»: el push de «mañana hay un
+// evento a tu hora», que ahora va también al hilo del buzón. Lo demás sigue apagado)
 {
   const enc = (/ENCENDIDO = \{([^}]*)\}/.exec(py) || [])[1] || '';
   const prendidas = [...enc.matchAll(/'(\w+)': True/g)].map((m) => m[1]).sort().join();
-  ok(prendidas === 'nostalgia,revancha', 'en regreso.py, prendidas sólo la nostalgia y la revancha', prendidas);
+  ok(prendidas === 'nostalgia,push,revancha', 'en regreso.py, prendidas sólo la nostalgia, la revancha y «a tu hora»', prendidas);
 }
 
 Date.now = relojReal;
