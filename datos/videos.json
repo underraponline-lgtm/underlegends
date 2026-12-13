@@ -6,7 +6,6 @@
   "20xCTJfTUfA",
   "2PJj4wKWl8k",
   "3w7wcVL4Sd8",
-  "4RRMQHjkJpU",
   "7UfimtGYHZc",
   "7wjsm5mfdU4",
   "EbWZ-3787h8",
@@ -26,9 +25,11 @@
   "jlrB11-Fi4c",
   "mT-Q9d5Yf1U",
   "ocdW-Xpf7TM",
+  "p9jdHZzfD4Q",
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
   "zjrXqcYY5cg",
+  "4RRMQHjkJpU",
   "lxC_AjDVBR4",
   "K5oDQFn31kg",
   "UqX2nyPHAaw",
@@ -2383,6 +2384,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "p9jdHZzfD4Q",
+    "DOBLE TEMPO 🥵 | Leonart vs lil monja #batallasderap #freestyle"
+   ],
    [
     "zjrXqcYY5cg",
     "TÉCNICA PURA 🧠 | Noone vs Raezer #batallasderap #freestyle"
@@ -4786,7 +4791,7 @@
   ],
   "EbWZ-3787h8": [
    "2026-12-12T20:24:05Z",
-   57
+   65
   ],
   "EpLD5UifqbE": [
    "2025-11-25T00:31:49Z",
@@ -5190,7 +5195,7 @@
   ],
   "g4dtKpKuzIA": [
    "2026-12-13T01:24:02Z",
-   75
+   91
   ],
   "glZlmKqHNW4": [
    "2025-11-30T05:21:20Z",
@@ -5291,6 +5296,10 @@
   "ocdW-Xpf7TM": [
    "2026-12-12T10:53:31Z",
    24
+  ],
+  "p9jdHZzfD4Q": [
+   "2026-12-13T22:23:51Z",
+   0
   ],
   "pXUfYlkpEqs": [
    "2026-11-28T19:42:07Z",
@@ -5803,6 +5812,7 @@
    "kyID3i9F9GA"
   ],
   "Leonart": [
+   "p9jdHZzfD4Q",
    "7wjsm5mfdU4",
    "fUuxyOIHCsg",
    "7qydqF5m5bA",
@@ -6212,6 +6222,9 @@
   ],
   "leteletras": [
    "_QPRwTIuhuE"
+  ],
+  "lil monja": [
+   "p9jdHZzfD4Q"
   ],
   "nemmii_as": [
    "ctHCAT3rYcg"
@@ -10277,6 +10290,14 @@
     "David CM"
    ]
   ],
+  "p9jdHZzfD4Q": [
+   "DOBLE TEMPO 🥵 | Leonart vs lil monja #batallasderap #freestyle",
+   "DRA",
+   [
+    "Leonart",
+    "lil monja"
+   ]
+  ],
   "pAhrjIaZsSQ": [
    "TOKIO vs CEKO | #FMSDISCORD 2026 | Jornada 6 | #freestylezone",
    "FRZ",
@@ -11000,5 +11021,5 @@
    ]
   ]
  },
- "visto": "2026-12-13T22:04:08+00:00"
+ "visto": "2026-12-13T22:30:58+00:00"
 }
