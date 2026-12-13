@@ -82174,5 +82174,246 @@
    "min": 48,
    "v": 1
   }
+ },
+ "790": {
+  "dia": "2026-12-13",
+  "escala": "16+",
+  "fecha": "13/12",
+  "links": [
+   "https://discord.com/channels/1283205153624952975/1447780066556776518/1581727678338437275"
+  ],
+  "n": 790,
+  "nombre": "VS CUP INTERNACIONAL",
+  "participantes": 16,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Campoy",
+       "Force🇲🇽"
+      ],
+      "Campoy",
+      ""
+     ],
+     [
+      [
+       "El Pomberito🇦🇷",
+       "West🇨🇴"
+      ],
+      "El Pomberito🇦🇷",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "Guess"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "KZAONE",
+       "JJ"
+      ],
+      "KZAONE",
+      ""
+     ],
+     [
+      [
+       "OG",
+       "dxg"
+      ],
+      "OG",
+      ""
+     ],
+     [
+      [
+       "Prosu",
+       "Mathhias"
+      ],
+      "Prosu",
+      ""
+     ],
+     [
+      [
+       "MCO",
+       "Mknoli"
+      ],
+      "MCO",
+      ""
+     ],
+     [
+      [
+       "Carlosmo",
+       "Saiko"
+      ],
+      "Carlosmo",
+      ""
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "El Pomberito🇦🇷",
+       "Campoy"
+      ],
+      "El Pomberito🇦🇷",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "KZAONE"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Prosu",
+       "OG"
+      ],
+      "Prosu",
+      ""
+     ],
+     [
+      [
+       "Carlosmo",
+       "MCO"
+      ],
+      "Carlosmo",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "El Pomberito🇦🇷",
+       "Makmah"
+      ],
+      "El Pomberito🇦🇷",
+      ""
+     ],
+     [
+      [
+       "Carlosmo",
+       "Prosu"
+      ],
+      "Carlosmo",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Carlosmo",
+       "El Pomberito🇦🇷"
+      ],
+      "Carlosmo",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FVS",
+  "tabla": [
+   [
+    "Carlosmo",
+    "Campeón",
+    10000
+   ],
+   [
+    "El Pomberito🇦🇷",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Makmah",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Prosu",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Campoy",
+    "Cuartos",
+    2500
+   ],
+   [
+    "KZAONE",
+    "Cuartos",
+    2500
+   ],
+   [
+    "MCO",
+    "Cuartos",
+    2500
+   ],
+   [
+    "OG",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Force🇲🇽",
+    "Octavos",
+    1250
+   ],
+   [
+    "Guess",
+    "Octavos",
+    1250
+   ],
+   [
+    "JJ",
+    "Octavos",
+    1250
+   ],
+   [
+    "Mathhias",
+    "Octavos",
+    1250
+   ],
+   [
+    "Mknoli",
+    "Octavos",
+    1250
+   ],
+   [
+    "Saiko",
+    "Octavos",
+    1250
+   ],
+   [
+    "West🇨🇴",
+    "Octavos",
+    1250
+   ],
+   [
+    "dxg",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 212,
+   "org": "juega",
+   "v": 1
+  }
  }
 }

@@ -25826,6 +25826,13 @@
      0,
      0
     ],
+    "Carlosmo": [
+     3,
+     0,
+     1,
+     0,
+     0
+    ],
     "Cast": [
      0,
      0,
@@ -25917,7 +25924,21 @@
      0,
      0
     ],
+    "El Pomberito🇦🇷": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
     "Fazer": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "Force🇲🇽": [
      0,
      0,
      0,
@@ -26044,7 +26065,7 @@
      1
     ],
     "KZAONE": [
-     0,
+     1,
      0,
      0,
      0,
@@ -26142,7 +26163,7 @@
      1
     ],
     "MCO": [
-     0,
+     1,
      0,
      1,
      0,
@@ -26156,13 +26177,20 @@
      0
     ],
     "Makmah": [
-     2,
+     3,
      0,
      3,
      0,
      1
     ],
     "Marcos": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "Mathhias": [
      0,
      0,
      0,
@@ -26247,7 +26275,7 @@
      1
     ],
     "OG": [
-     0,
+     1,
      0,
      3,
      0,
@@ -26299,6 +26327,13 @@
      1,
      0,
      1,
+     0,
+     0
+    ],
+    "Prosu": [
+     1,
+     0,
+     0,
      0,
      0
     ],
@@ -26470,6 +26505,13 @@
      0,
      0
     ],
+    "West🇨🇴": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
     "Xplicit": [
      0,
      0,
@@ -26540,6 +26582,13 @@
      0,
      0
     ],
+    "dxg": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
     "giansito": [
      0,
      0,
@@ -26580,6 +26629,7 @@
     "Agus": 1600,
     "Assuan": 300,
     "Blaxx": 300,
+    "Carlosmo": 300,
     "Cesar": 600,
     "Cinexfilo": 900,
     "DIRE": 600,
@@ -26595,21 +26645,24 @@
     "Jose": 600,
     "Julda": 600,
     "KAIZ 2 🇦🇷": 600,
+    "KZAONE": 300,
     "Kaizz": 1200,
     "Kminant": 600,
     "MANEL 2 🇪🇸": 600,
     "MANEL 🇪🇸": 600,
+    "MCO": 300,
     "Makmah": 1900,
     "Meta": 300,
     "Mito": 900,
     "Mknoli": 1100,
     "NC": 600,
     "Number": 600,
-    "OG": 1600,
+    "OG": 1900,
     "ORIGI 🇦🇷": 600,
     "Oasis": 1900,
     "PichulaMc": 300,
     "Player": 300,
+    "Prosu": 300,
     "Prosu y colesito y bloody": 800,
     "Ragna": 300,
     "Refran": 300,
@@ -26684,7 +26737,7 @@
   "CURTUA": 300,
   "Cajita": 300,
   "Calíz": 6300,
-  "Carlosmo": 2200,
+  "Carlosmo": 2500,
   "Carlosss": 9400,
   "Catarsis": 900,
   "Cazafla anti cazanova🇧🇦": 300,
@@ -26818,6 +26871,7 @@
   "KAIZ 2 🇦🇷": 600,
   "KIRITO": 300,
   "KSAI 🇪🇸": 300,
+  "KZAONE": 300,
   "KairoX": 300,
   "Kaizz": 1500,
   "Karumailafmasha🇹🇼": 300,
@@ -26870,7 +26924,7 @@
   "MATICERNA": 300,
   "MATUK 🇦🇷": 1300,
   "MCNadie": 2400,
-  "MCO": 14300,
+  "MCO": 14600,
   "MD": 600,
   "METRO": 300,
   "MHS": 300,
@@ -26929,7 +26983,7 @@
   "Number": 4400,
   "Number VE": 1200,
   "OCTUBRE": 300,
-  "OG": 13400,
+  "OG": 13700,
   "OKAM": 6100,
   "ONDADISKO": 600,
   "ONZASS": 1200,
@@ -26955,7 +27009,7 @@
   "Poxe": 300,
   "Presagio": 5100,
   "Prodigy": 300,
-  "Prosu": 4100,
+  "Prosu": 4400,
   "Prosu y colesito y bloody": 800,
   "Provenza": 7500,
   "Pulido": 300,

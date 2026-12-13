@@ -526,7 +526,7 @@
   "Yeyox": 20000,
   "Bloody": 1667,
   "Ivan": 1667,
-  "Prosu": 1666,
+  "Prosu": 8166,
   "Xervoe": 500,
   "Sanito": 5000,
   "Neo": 3000,
@@ -553,12 +553,6 @@
     "monto": 6600
    },
    {
-    "cabeza": "OG",
-    "racha": 9,
-    "maxima": 9,
-    "monto": 6500
-   },
-   {
     "cabeza": "Over",
     "racha": 9,
     "maxima": 9,
@@ -577,16 +571,16 @@
     "monto": 3900
    },
    {
-    "cabeza": "Kourier",
+    "cabeza": "Carlosmo",
     "racha": 5,
     "maxima": 5,
     "monto": 3100
    },
    {
-    "cabeza": "Carlosmo",
-    "racha": 4,
-    "maxima": 4,
-    "monto": 2400
+    "cabeza": "Kourier",
+    "racha": 5,
+    "maxima": 5,
+    "monto": 3100
    },
    {
     "cabeza": "Chase",
@@ -706,6 +700,24 @@
      "nombre": "HEINEKEN FREE",
      "sv": "FFA",
      "t": "2026-12-12T18:35:47Z"
+    }
+   },
+   {
+    "cabeza": "OG",
+    "racha": 9,
+    "maxima": 9,
+    "monto": 6500,
+    "por": [
+     [
+      "Prosu",
+      6500
+     ]
+    ],
+    "ev": {
+     "n": 790,
+     "nombre": "VS CUP INTERNACIONAL",
+     "sv": "FVS",
+     "t": "2026-12-13T17:41:05Z"
     }
    }
   ]

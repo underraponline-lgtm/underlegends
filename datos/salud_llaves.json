@@ -2,7 +2,7 @@
  "_leeme": "El número semanal de cómo entran las llaves, para el Dashboard (Llaves y fondos). Lo escribe bot/salud_lector.py --tablero en cada vuelta del ciclo, sólo si cambió. Las categorías son las de la revisión de salud de las llaves del 01/12/2026 (§1): solo · reglas · org (el organizador con los botones) · persona · abierta (una pregunta en ✅ Decidir hoy), por lo más pesado que necesitó cada evento.",
  "ahora": {
   "decidir": {
-   "batalla": 24,
+   "batalla": 22,
    "evento": 59,
    "nombre": 73
   },
@@ -10,7 +10,7 @@
   "esperan": 43,
   "esperan_campeon": 26
  },
- "cuando": "2026-12-13T20:57:41Z",
+ "cuando": "2026-12-13T21:29:20Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -944,7 +944,7 @@
   {
    "abierta": 5,
    "decidir": {
-    "batalla": 2,
+    "batalla": 0,
     "evento": 8,
     "nombre": 9
    },
@@ -952,7 +952,7 @@
    "en_curso": true,
    "esperan": 8,
    "esperan_campeon": 3,
-   "eventos": 14,
+   "eventos": 15,
    "finales": {
     "cont": 2,
     "nopub": 0,
@@ -965,7 +965,7 @@
    "recalculados": 0,
    "reglas": 1,
    "sin_campeon": 0,
-   "solo": 7,
+   "solo": 8,
    "sv": {
     "CH": {
      "abierta": 1,
@@ -1005,12 +1005,12 @@
     },
     "FVS": {
      "abierta": 1,
-     "eventos": 3,
+     "eventos": 4,
      "nopub": 0,
      "org": 0,
      "persona": 1,
      "reglas": 0,
-     "solo": 1
+     "solo": 2
     },
     "SGR": {
      "abierta": 0,

@@ -304,10 +304,22 @@
     "o": 117,
     "sv": "FFA",
     "cc": "cl",
-    "estado": "suelto",
-    "ev": 2,
+    "estado": "cazado",
+    "ev": 3,
     "fase": "Campeón",
-    "valor": 7000
+    "valor": 7000,
+    "caza": {
+     "n": 790,
+     "evento": "VS CUP INTERNACIONAL",
+     "sv": "FVS",
+     "t": "2026-12-13T17:41:05Z",
+     "por": [
+      {
+       "n": "Carlosmo",
+       "cobra": 10000
+      }
+     ]
+    }
    },
    {
     "n": "yinn",
