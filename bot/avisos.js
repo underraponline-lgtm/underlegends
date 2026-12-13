@@ -4424,6 +4424,9 @@ const RUTAS = {
   '/avisos/jurado': 'POST',
   // ⚖️ y cómo le va a El Jurado, para el Dashboard (sólo quien puede los ajustes)
   '/avisos/dueno-jurado': 'POST',
+  // 🧠 ULAYA aprende (13/12/2026), con la clave del ciclo: los pesos vigentes (los pide ULAYA cada hora; los sube
+  // `bot/ulaya_aprende.py` cuando una versión acierta más) y las batallas con resultado, para entrenar. Ver bot/jurado.js
+  '/avisos/jurado-pesos': 'GET|POST', '/avisos/jurado-datos': 'GET',
   // 👀 y el público de cada evento (`grabador/vivo.js` en Railway, con su clave): ver `publico()`
   '/avisos/publico': 'POST',
   // ⚔️ y las batallas de las llaves de un servidor con los IDs de cada lado, para cortar la grabación (`batallasGrabacion()`)
@@ -7648,7 +7651,8 @@ export function claveDeNombre(n, k) {
 export async function rutaAvisos(req, env, ruta) {
   const metodo = RUTAS[ruta];
   if (!metodo) return json({ error: 'no existe' }, 404);
-  if (req.method !== metodo) return json({ error: 'método no permitido' }, 405);
+  // una ruta puede aceptar dos (`'GET|POST'`): leer y escribir lo mismo, con la misma clave
+  if (!String(metodo).split('|').includes(req.method)) return json({ error: 'método no permitido' }, 405);
   if (ruta === '/avisos/clave') {
     return env.VAPID_PUBLICA ? json({ clave: env.VAPID_PUBLICA }, 200, 3600)
       : json({ error: 'los avisos todavía no tienen clave' }, 503);
@@ -9310,8 +9314,20 @@ export async function rutaAvisos(req, env, ruta) {
     const k = req.headers.get('x-lg-ciclo') || '';
     if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
     const crudo = await req.text();
-    if (crudo.length > 8000) return json({ error: 'demasiado grande' }, 413);
+    // 🧠 16 KB: con `senales` (quién reaccionó a quién, hasta 60 por lado) una opinión pesa más que las 8 de antes
+    if (crudo.length > 16000) return json({ error: 'demasiado grande' }, 413);
     return elObjeto(env).fetch('https://avisos/jurado', { method: 'POST', body: crudo, headers: { 'content-type': 'application/json' } });
+  }
+  // 🧠 ULAYA APRENDE (13/12/2026, ver bot/jurado.js): los pesos (leer y subir) y las batallas con resultado. Con la clave del
+  // ciclo: los pesos los pide el grabador de Railway y los sube `bot/ulaya_aprende.py`; nadie de afuera los toca
+  if (ruta === '/avisos/jurado-pesos' || ruta === '/avisos/jurado-datos') {
+    const k = req.headers.get('x-lg-ciclo') || '';
+    if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    if (ruta === '/avisos/jurado-datos') return elObjeto(env).fetch('https://avisos/jurado-datos');
+    if (req.method === 'GET') return elObjeto(env).fetch('https://avisos/jurado-pesos');
+    const crudo = await req.text();
+    if (crudo.length > 8000) return json({ error: 'demasiado grande' }, 413);
+    return elObjeto(env).fetch('https://avisos/jurado-pesos-subir', { method: 'POST', body: crudo, headers: { 'content-type': 'application/json' } });
   }
   // ⚖️ cómo le va a El Jurado, con los comentarios (privados): sólo quien puede los ajustes, como Logs
   if (ruta === '/avisos/dueno-jurado') {
@@ -12402,6 +12418,12 @@ export class Avisos {
         pistas: pistasCiclo(this.sql.exec('SELECT sv, llave, bat, tipo, did, lados, dato, n, t FROM vivo_pista ' +
           'ORDER BY t DESC LIMIT 4000').toArray()) }, 200, 0);
       }
+      // 🧠 ULAYA aprende (bot/jurado.js): los pesos vigentes —sin pesos, 404 y ULAYA usa la fórmula— y lo que se entrena
+      if (ruta === '/jurado-pesos') {
+        const p = JUR.pesosLeer(this);
+        return p ? json(p, 200, 0) : json({ error: 'sin pesos', version: 'formula' }, 404);
+      }
+      if (ruta === '/jurado-datos') return json(JUR.datos(this), 200, 0);
       if (ruta === '/veredictos-canales') return json({ lista: (this.leer('canales') || {}).veredictos || [] }, 200, 0);
       // 🗳️ CADA VERSIÓN de cada mensaje de #veredictos de las últimas 12 h (Dlx, 26/10/2026: «pensé que ya habías
       // añadido una función para que el bot detecte esos veredictos»): la escucha en vivo las guardaba, pero el ciclo leía
@@ -12453,6 +12475,7 @@ export class Avisos {
       if (ruta === '/ju-votar') return json(JUR.votar(this, d));
       if (ruta === '/ju-comentar') return json(JUR.comentar(this, d));
       if (ruta === '/dueno-jurado') return json(JUR.panel(this, Date.now(), Math.max(1, Math.min(120, Number(d.dias) || 30))));
+      if (ruta === '/jurado-pesos-subir') return json(JUR.pesosSubir(this, d, Date.now()));
       if (ruta === '/publico') return json(this.publico(d));
       if (ruta === '/batallas') return json(await this.batallasGrabacion(d));
       if (ruta === '/grabador-falla') return json(await this.grabadorFalla(d));

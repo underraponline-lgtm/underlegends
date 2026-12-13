@@ -1,0 +1,76 @@
+# 🧠 ULAYA APRENDE A VOTAR, UNA VEZ POR SEMANA.
+#
+# Dlx, 13/12/2026: «la idea es que ULAYA eventualmente aprenda a votar por sí
+# misma, que sea como un machine learning». `bot/ulaya_aprende.py` baja las
+# batallas que el organizador ya decidió, entrena con las más viejas, se
+# examina con las más nuevas (las que no vio) y, SÓLO si acierta más que la
+# versión vigente, la sube al Worker y le avisa a Dlx por DM. ULAYA (el
+# grabador de Railway) toma los pesos sola, cada hora.
+#
+# ⚠️ No escribe nada en el repo: los pesos viven en el objeto del Worker. Por
+# eso no necesita permiso de escritura ni `guardar.sh`.
+#
+# ⚠️ El log es público (el repo lo es): el script imprime sólo cuentas, nunca
+# nombres ni Discord IDs, y la ruta ni siquiera los manda.
+name: ulaya_aprende
+
+on:
+  workflow_dispatch:
+    inputs:
+      seco:
+        description: 'Sólo mirar: entrena y examina, pero no sube ni avisa'
+        type: boolean
+        default: false
+  schedule:
+    # 🔴 El cron de GitHub es SIEMPRE UTC (ver auditoria.yml).
+    #
+    # LUNES 17:15 UTC  =  12:15 EST (noviembre–marzo)
+    #                  =  13:15 EDT (marzo–noviembre)
+    #
+    # ⚠️ Nunca de madrugada (de 3 a 11 AM ET no corre nada): a esta hora el
+    # DM le llega a Dlx despierto, y no choca con el ciclo (:22 y :52).
+    - cron: '15 17 * * 1'
+
+concurrency:
+  group: ulaya_aprende
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  aprende:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/preparar
+        with:
+          creds_json: ${{ secrets.CREDS_JSON }}
+          env_file: ${{ secrets.ENV_FILE }}
+
+      - name: la hora
+        run: |
+          python - <<'PY'
+          import datetime, sys, zoneinfo
+          h = datetime.datetime.now(zoneinfo.ZoneInfo('America/New_York')).hour
+          if 3 <= h < 11:
+              sys.exit('🌙 de 3 a 11 AM ET no corre nada (como el ciclo). Pídelo después')
+          PY
+
+      - name: el chequeo, antes de tocar nada
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python bot/ulaya_aprende.py --auto
+
+      - name: entrenar, examinar y —si mejora— subir
+        env:
+          PYTHONIOENCODING: utf-8
+          SECO: ${{ inputs.seco }}
+        run: |
+          if [ "$SECO" = "true" ]; then
+            python bot/ulaya_aprende.py --seco
+          else
+            python bot/ulaya_aprende.py
+          fi
