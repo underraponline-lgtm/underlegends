@@ -124,7 +124,7 @@
   "rango": "S",
   "tg_t": {
    "busc": 5,
-   "cab": 10,
+   "cab": 9,
    "dobles": 24,
    "fenix": 1,
    "perf": 2,
@@ -5312,7 +5312,7 @@
   "crew": "",
   "discord_id": "936079604207202365",
   "verificado": false,
-  "pts": 60875,
+  "pts": 59875,
   "ev": 6,
   "wr": "",
   "pod": 4,
@@ -5336,7 +5336,6 @@
   "total": 290,
   "rango": "E",
   "tg_t": {
-   "cobro": 1,
    "solo": 1,
    "trios": 1
   }
