@@ -570,7 +570,7 @@
    "competitivo": "f2032260b6f8:a8cac9f8e10a",
    "pais": "163ef6d9bd93:0692d60fefa4",
    "servidor": "fdf8a0be72bc:d5821bf6a6ae:2c83f2",
-   "temporada": "b9a7f3e4b1d1:fc80e10c1b4e"
+   "temporada": "3364a437b99f:fc80e10c1b4e"
   },
   "EricRJ": {},
   "Erik": {
@@ -1057,8 +1057,8 @@
   },
   "L": {},
   "LAST": {
-   "competitivo": "5715b9e6fee2:a8cac9f8e10a",
-   "pais": "bfb65993f06b:0692d60fefa4",
+   "competitivo": "4dc377c4b060:a8cac9f8e10a",
+   "pais": "9b3effa72cce:0692d60fefa4",
    "servidor": "4a54cd6f7ac4:d5821bf6a6ae:42c95f",
    "temporada": "8b5eef31eb39:fc80e10c1b4e"
   },
@@ -2069,7 +2069,8 @@
    "temporada": "4c569e079a2f:fc80e10c1b4e"
   },
   "Vicshow": {
-   "servidor": "7c5f58a44298:d5821bf6a6ae:055f77"
+   "servidor": "7c5f58a44298:d5821bf6a6ae:055f77",
+   "temporada": "bfd637f63a5d:fc80e10c1b4e"
   },
   "Vilca": {
    "competitivo": "d24277fc9662:a8cac9f8e10a",
@@ -2429,5 +2430,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-13T07:44:32+00:00"
+ "cuando": "2026-12-13T17:27:14+00:00"
 }
