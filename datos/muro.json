@@ -311,6 +311,15 @@
 "temporada"
 ]
 },
+"walker": {
+"rg": "A",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "btrx": {
 "rg": "B",
 "c": [
@@ -362,15 +371,6 @@
 "chop": {
 "rg": "C",
 "c": []
-},
-"walker": {
-"rg": "A",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "mats": {
 "rg": "A",

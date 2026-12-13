@@ -2182,6 +2182,6 @@
   ["", "Nombre desconocido", "evento #789", "SF1", "", "Pendiente", "", "", "", ""],
   ["", "Nombre desconocido", "evento #789", "SF2", "", "Pendiente", "", "", "", ""],
   ["", "Nombre desconocido", "evento #789", "WALKER   ➔ WALKER", "", "Resuelto", "Es Walker — alias de Walker: estaba en la llamada del evento con un nombre parecido", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
-  ["", "Nombre desconocido", "evento #789", "WALKER   ➔ WALKER (EN REPLICA", "", "Resuelto", "Ya no hace falta — ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien", "el ciclo (cierre)", "", ""]
+  ["", "Nombre desconocido", "evento #789", "WALKER   ➔ WALKER (EN REPLICA", "", "Resuelto", "el nombre ya resuelve", "el ciclo", "", ""]
  ]
 }

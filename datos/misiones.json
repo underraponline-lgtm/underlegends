@@ -21715,13 +21715,6 @@
      0,
      0
     ],
-    "LEONAR-T  ➔ Ganador: CARLOS": [
-     0,
-     1,
-     0,
-     0,
-     0
-    ],
     "LEOZ": [
      1,
      1,
@@ -21759,7 +21752,7 @@
     ],
     "Leonart": [
      1,
-     3,
+     4,
      0,
      0,
      0
@@ -22275,7 +22268,7 @@
      0,
      0
     ],
-    "WALKER   ➔ WALKER": [
+    "Walker": [
      0,
      1,
      0,
@@ -22452,7 +22445,7 @@
     "Lalox": 300,
     "Lambroggini": 1300,
     "Leiter": 300,
-    "Leonart": 900,
+    "Leonart": 1500,
     "Lilñaño": 300,
     "MCO": 2100,
     "MD": 300,
@@ -23327,7 +23320,7 @@
    },
    "presas": {
     "1": [
-     "Number VE",
+     "Leonart",
      "escena",
      null,
      0
@@ -23345,13 +23338,13 @@
      0
     ],
     "2": [
-     "Number VE",
+     "Leonart",
      "escena",
      null,
      0
     ],
     "3": [
-     "Number VE",
+     "Leonart",
      "escena",
      null,
      0
@@ -23363,7 +23356,7 @@
      0
     ],
     "4": [
-     "Number VE",
+     "Leonart",
      "escena",
      null,
      0
@@ -23776,7 +23769,7 @@
      0
     ],
     "DOMINICK➔ Ganador: CHOP": [
-     "Number VE",
+     "Leonart",
      "escena",
      null,
      0
@@ -24281,7 +24274,7 @@
      0
     ],
     "KUNI  ➔ Ganador: KUNI": [
-     "Number VE",
+     "Leonart",
      "escena",
      null,
      0
@@ -24363,12 +24356,6 @@
     ],
     "LAST": [
      "Marcos",
-     "escena",
-     null,
-     0
-    ],
-    "LEONAR-T  ➔ Ganador: CARLOS": [
-     "Number VE",
      "escena",
      null,
      0
@@ -25094,13 +25081,13 @@
      0
     ],
     "SF1": [
-     "Number VE",
+     "Leonart",
      "escena",
      null,
      0
     ],
     "SF2": [
-     "Number VE",
+     "Leonart",
      "escena",
      null,
      0
@@ -25394,14 +25381,14 @@
      null,
      0
     ],
-    "WALKER   ➔ WALKER": [
-     "Number VE",
+    "WAYO": [
+     "Leiter",
      "escena",
      null,
      0
     ],
-    "WAYO": [
-     "Leiter",
+    "Walker": [
+     "Leonart",
      "escena",
      null,
      0
@@ -26886,7 +26873,7 @@
   "Lautaro la sinceridad 🇨🇨": 600,
   "Left🇺🇾": 300,
   "Leiter": 600,
-  "Leonart": 4300,
+  "Leonart": 4900,
   "Leopold sedar 🇸🇳": 300,
   "Leyenda": 1200,
   "Liam": 300,

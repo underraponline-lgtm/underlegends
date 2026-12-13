@@ -149,6 +149,10 @@
    1,
    3
   ],
+  "Walker": [
+   0,
+   3
+  ],
   "BTRX": [
    2,
    3
@@ -176,10 +180,6 @@
   "Chop": [
    0,
    2
-  ],
-  "Walker": [
-   0,
-   3
   ],
   "mats": [
    6,
@@ -2753,15 +2753,7 @@
    0,
    0
   ],
-  "LEONAR-T  ➔ Ganador: CARLOS": [
-   0,
-   0
-  ],
   "Nito nanel": [
-   0,
-   0
-  ],
-  "WALKER   ➔ WALKER": [
    0,
    0
   ],
