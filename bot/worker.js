@@ -1115,7 +1115,7 @@ async function votoChat(env, did, id, lado) {
   }
   return '🗳️ ' + ({ cerrada: 'Ese voto ya cerró: la batalla se jugó.', 'no existe': 'Ese voto ya no existe.',
     // ⚖️ ya opinó El Jurado de esta batalla (13/12/2026): desde ahí se le contesta a él
-    jurado: 'Ese voto ya cerró: El Jurado dio su opinión. Dile si estás de acuerdo con sus botones.' }[j.error]
+    jurado: 'Ese voto ya cerró: ULAYA dio su opinión. Dile si estás de acuerdo con sus botones.' }[j.error]
     || 'No pude anotar tu voto: prueba de nuevo.');
 }
 

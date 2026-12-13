@@ -47,8 +47,8 @@ export const JU_COM_VENCE = 24 * 60 * 60 * 1000;
 export const JU_DIAS = 120;
 export const JU_VOTOS_DIAS = 60;
 //: el color del recuadro (el dorado de El Jurado) y su cara, que ya está en la página
-export const JU_COLOR = 0xFFD24A;
-export const JU_IMG = 'https://underlegends.pages.dev/pj/jurado.webp';
+export const JU_COLOR = 0xE41373;   // el magenta de ULAYA: la opinión es suya (Dlx, 13/12: «la idea es que ULAYA lo haga»)
+export const JU_IMG = 'https://underlegends.pages.dev/pj/ulaya.webp';
 //: el tono de la opinión según la confianza que manda el grabador (0..1): «me inclino claro por», «para mí pasa» o
 //: «está parejo, me inclino por». Con una reacción de diferencia o menos, parejo siempre
 export const JU_CLARO = 0.75;
@@ -217,7 +217,7 @@ export function textoOpinion(j) {
   const porque = mio > 0
     ? ' — la llamada le reaccionó a ' + mio + ' contra ' + conY(otros.map((x) => x[1] + ' de ' + negrita(x[0]))) + '.'
     : ': la llamada casi no reaccionó.';
-  return ['⚖️ El Jurado · ' + String(j.ronda || ''), arranque + porque, '¿Estás de acuerdo?'].join('\n');
+  return ['🎙️ ULAYA · ' + String(j.ronda || ''), arranque + porque, '¿Estás de acuerdo?'].join('\n');
 }
 
 /** 🏁 El cierre, con el resultado: lo que dije, lo que dijo el organizador y lo que dijo la gente. */
@@ -229,7 +229,7 @@ export function textoFinal(j, real, c) {
   const linea = 'Dije ' + negrita(nombres[e]) + ' · El organizador: ' + (pasa.length > 1 ? 'pasan ' : 'pasa ') + conY(pasa) + ' · '
     + (acerto ? '✅ Coincidimos' : 'Esta vez no, lo anoto para afinar');
   const gente = c.si + ' de acuerdo · ' + c.no + ' en desacuerdo · ' + c.com + (c.com === 1 ? ' comentario' : ' comentarios');
-  return ['⚖️ El Jurado · ' + String(j.ronda || ''), linea, gente].join('\n');
+  return ['🎙️ ULAYA · ' + String(j.ronda || ''), linea, gente].join('\n');
 }
 
 /** Los botones: ✅ De acuerdo · ❌ En desacuerdo · 💬 Comentar; cerrada, sólo Comentar (votar ya no cambia nada). */
@@ -468,16 +468,16 @@ export function votar(o, d, ahora = Date.now()) {
   const quien = String((d && d.quien) || ''), id = String((d && d.id) || ''), v = String((d && d.v) || '');
   if (!ID_RE.test(quien) || !/^[0-9a-f]{12}$/.test(id) || !['s', 'n'].includes(v)) return { error: 'datos', txt: 'Ese botón ya no anda.' };
   const j = o.sql.exec('SELECT id, estado, ids, org, t_pub FROM jurado WHERE id = ?', id).toArray()[0];
-  if (!j || !j.t_pub) return { error: 'no existe', txt: 'Esa opinión de El Jurado ya no existe.' };
+  if (!j || !j.t_pub) return { error: 'no existe', txt: 'Esa opinión de ULAYA ya no existe.' };
   const marca = marcaDe(j, quien);
   const antes = o.sql.exec('SELECT v FROM jurado_voto WHERE id = ? AND quien = ?', id, quien).toArray()[0];
   const que = v === 's' ? 'de acuerdo' : 'en desacuerdo';
   const cola = marca ? ' ' + NOTA[marca] : ' Puedes cambiarlo hasta que el organizador diga quién pasa; lo que dijo la gente se ve con el resultado.';
-  if (antes && antes.v === v) return { ok: true, igual: true, v, marca, txt: 'Ya lo tenías así: estás **' + que + '** con El Jurado.' + cola };
+  if (antes && antes.v === v) return { ok: true, igual: true, v, marca, txt: 'Ya lo tenías así: estás **' + que + '** con ULAYA.' + cola };
   o.sql.exec('INSERT OR REPLACE INTO jurado_voto (id, quien, v, marca, t) VALUES (?, ?, ?, ?, ?)', id, quien, v, marca, ahora);
   const pre = antes ? '🔁 Cambiaste tu voto: ahora estás **' + que + '**' : (v === 's' ? '✅' : '❌') + ' Anotado: estás **' + que + '**';
   const com = v === 'n' && !marca ? ' Si quieres, cuéntanos por qué con 💬 Comentar: sólo lo lee la Liga.' : '';
-  return { ok: true, v, marca, cambio: !!antes, txt: pre + ' con El Jurado.' + cola + com };
+  return { ok: true, v, marca, cambio: !!antes, txt: pre + ' con ULAYA.' + cola + com };
 }
 
 /** 💬 UN COMENTARIO (el modal `jm:<id>`): privado, uno por persona y batalla (el último reemplaza), hasta un día después. */
@@ -487,11 +487,11 @@ export function comentar(o, d, ahora = Date.now()) {
   if (!ID_RE.test(quien) || !/^[0-9a-f]{12}$/.test(id)) return { error: 'datos', txt: 'Ya no pude leer eso: prueba de nuevo.' };
   if (texto.length < 3) return { error: 'corto', txt: 'Cuéntanos qué viste: con unas palabras alcanza.' };
   const j = o.sql.exec('SELECT id, estado, ids, org, t_pub FROM jurado WHERE id = ?', id).toArray()[0];
-  if (!j || !j.t_pub) return { error: 'no existe', txt: 'Esa opinión de El Jurado ya no existe.' };
+  if (!j || !j.t_pub) return { error: 'no existe', txt: 'Esa opinión de ULAYA ya no existe.' };
   if (ahora - j.t_pub > JU_COM_VENCE) return { error: 'vencido', txt: 'Ya pasó mucho desde esa batalla: no pude anotarlo.' };
   const antes = o.sql.exec('SELECT 1 AS x FROM jurado_com WHERE id = ? AND quien = ?', id, quien).toArray().length > 0;
   o.sql.exec('INSERT OR REPLACE INTO jurado_com (id, quien, texto, marca, t) VALUES (?, ?, ?, ?, ?)', id, quien, texto, marcaDe(j, quien), ahora);
-  return { ok: true, cambio: antes, txt: '💬 ¡Gracias! ' + (antes ? 'Cambié tu comentario. ' : '') + 'Lo lee la Liga para afinar a El Jurado: nadie más lo ve.' };
+  return { ok: true, cambio: antes, txt: '💬 ¡Gracias! ' + (antes ? 'Cambié tu comentario. ' : '') + 'Lo lee la Liga para afinar a ULAYA: nadie más lo ve.' };
 }
 
 /** 🧹 Una vez por día (la limpieza de cada hora lo pide): lo viejo de las tres tablas. */

@@ -2721,7 +2721,7 @@ function AjServidores({ liga, aj, hacer, ocup, chat }) {
                 {Object.keys(niveles).map((k) => <option key={k} value={k}>{niveles[k][0]}</option>)}
               </select></label>
             {/* ⚖️ El Jurado en vivo (13/12/2026): opina quién gana cada batalla antes del «✅ pasa». Prendido sin tocar */}
-            <label><span>El Jurado</span>
+            <label><span>ULAYA opina</span>
               <select value={(aj.jurado || {})[sv] === false ? 'no' : ''} disabled={ocup}
                 onChange={(e) => cambiar('jurado', aj.jurado || {}, sv, e.target.value === 'no' ? false : '')}>
                 <option value="">Prendido: opina en Cada batalla, Con datos y A full</option>
@@ -2759,7 +2759,7 @@ function AjServidores({ liga, aj, hacer, ocup, chat }) {
 // lo que había antes. «Deshacer» sólo en el último cambio de cada ajuste: deshacer uno más viejo pisaría los de después
 const NOMBRE_AJ = { siglas: 'Las siglas de los servidores', campana_pausada: 'La campana', pase_sorteo: 'El sorteo del premium', multiplicadores: 'El multiplicador de la semana', aviso_web: 'El aviso en la página',
   en_vivo: 'El bot en vivo', en_vivo_nivel: 'Cuánto habla el bot en vivo', ritmo: 'El ritmo del bot en vivo', silencio: 'El horario de silencio',
-  jurado: 'El Jurado en vivo',
+  jurado: 'ULAYA opina en vivo',
   apuestas: 'Las apuestas', aviso_evento: 'Dónde va el aviso de cada evento', avisos_nivel: 'Cuánto dice el aviso de cada evento',
   // 🏷️ y los que salían con el código crudo (25/10/2026)
   eventos_discord: 'Los eventos de Discord', tiers: 'El tier de los servidores', beneficios: 'Lo que recibe cada servidor', altas: 'Sumar un servidor',
@@ -3258,8 +3258,8 @@ function ElJurado() {
       </div>
     );
   }
-  if (!d) return <p className="pronto-p">Leyendo a El Jurado…</p>;
-  if (d.error) return <p className="pronto-p">No pude leer a El Jurado ({String(d.error)}).</p>;
+  if (!d) return <p className="pronto-p">Leyendo las opiniones de ULAYA…</p>;
+  if (d.error) return <p className="pronto-p">No pude leer las opiniones de ULAYA ({String(d.error)}).</p>;
   const t = d.total || {};
   const svs = Object.entries(d.sv || {}).sort((a, b) => b[1].opino - a[1].opino);
   const TONO = { claro: 'Claro', medio: 'Para mí', parejo: 'Parejo' };
@@ -3317,7 +3317,7 @@ function Ajustes({ liga, aj, chat, hist, hacer, msg, ocup, roles, alRoles, conRo
       <h2 className="db-h">Cada servidor</h2>
       <AjServidores liga={liga} aj={aj} hacer={hacer} ocup={ocup} chat={chat} />
       {msg ? <p className="db-msg" role="status">{msg}</p> : null}
-      <h2 className="db-h">⚖️ El Jurado</h2>
+      <h2 className="db-h">🎙️ ULAYA opina</h2>
       <ElJurado />
       <h2 className="db-h">Para todos</h2>
       <div className="db-ajs">

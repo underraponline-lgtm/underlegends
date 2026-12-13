@@ -49,7 +49,7 @@ console.log('\n⚖️ El Jurado: lo puro');
   'emparejar: cada lado de la batalla con su lado del pedido; uno sin cuenta se queda con el que sobra', JSON.stringify([e1, e2]));
   const j = { ronda: 'Cuartos', nombres: JSON.stringify(['Gocho 🇦🇷', 'Cronox 🇨🇱']), elige: 0, conf: 0.7, por: JSON.stringify([13, 1]) };
   const t = JUR.textoOpinion(j).split('\n');
-  ok(t[0] === '⚖️ El Jurado · Cuartos' && t[1] === 'Para mí pasa **Gocho 🇦🇷** — la llamada le reaccionó a 13 contra 1 de **Cronox 🇨🇱**.'
+  ok(t[0] === '🎙️ ULAYA · Cuartos' && t[1] === 'Para mí pasa **Gocho 🇦🇷** — la llamada le reaccionó a 13 contra 1 de **Cronox 🇨🇱**.'
     && t[2] === '¿Estás de acuerdo?', 'la opinión, como la escribió Dlx', t.join(' | '));
   ok(/^Me inclino claro por \*\*Gocho/.test(JUR.textoOpinion(Object.assign({}, j, { conf: 0.9 })).split('\n')[1])
     && /^Está parejo, me inclino por \*\*Gocho/.test(JUR.textoOpinion(Object.assign({}, j, { por: '[5,4]' })).split('\n')[1])
@@ -109,7 +109,7 @@ if (!DatabaseSync) {
   globalThis.fetch = async (u, op = {}) => {
     const b = op.body ? JSON.parse(op.body) : null;
     const texto = b ? JSON.stringify(b) : '';
-    const esJ = /El Jurado/.test(texto);
+    const esJ = /🎙️ ULAYA · /.test(texto);   // la firma de la opinión (era «El Jurado» hasta que Dlx pidió que la diga ULAYA)
     pedidos.push({ u: String(u), m: op.method || 'GET', b, texto, jurado: esJ });
     if (esJ && mal) return new Response('{"message":"falla"}', { status: 500 });
     return new Response(JSON.stringify({ id: 'm' + (++sig) }), { status: 200 });
