@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-13T01:39:56+00:00",
+ "cuando": "2026-12-13T01:56:32+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9764,6 +9764,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Smallizal🇸🇻",
+   "quien": "elmejorgk_qpuede",
+   "discord_id": "1576297050314641510",
+   "msg_id": "1581486515496947825",
+   "cuando": "2026-12-13T01:42:47"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -45754,15 +45763,6 @@
    "discord_id": "958103803616444528",
    "msg_id": "1568096241710268417",
    "cuando": "2026-11-06T02:54:37"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Almendrades🇵🇪",
-   "quien": "gianfraxruizescor11",
-   "discord_id": "1122273746099638354",
-   "msg_id": "1568096221074030626",
-   "cuando": "2026-11-06T02:54:32"
   }
  ]
 }
