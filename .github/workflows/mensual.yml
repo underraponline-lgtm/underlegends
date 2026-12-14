@@ -1,0 +1,83 @@
+# 🏆 «Lo mejor del mes»: el video horizontal con las mejores barras del mes anterior (Dlx, 14/12/2026). Son tres pasos y
+# sólo el primero es automático:
+#   · juntar  — el día 1, las ~40 candidatas del mes anterior, ordenadas por el puntaje, a R2 (nombre firmado: la letra
+#               no queda a la vista). Se puede correr antes, a mano, para ir adelantando: lo ya juntado no se repite
+#   · (en el medio, a mano) se tacha con motivo y Dlx decide. Su OK es el permiso: sin él el video no se arma
+#   · publicar — arma el video con lo elegido y lo sube al canal. Se niega solo sin el OK de Dlx, de 3 a 11 AM ET o
+#               si ya está publicado
+# El registro dice pasos y cuentas, nada más: la letra y los nombres van al documento privado.
+name: mensual
+
+on:
+  schedule:
+    - cron: '30 16 1 * *'      # el día 1 a las 16:30 UTC: 11:30 AM ET en invierno, 12:30 PM en verano
+  workflow_dispatch:
+    inputs:
+      paso:
+        description: juntar o publicar
+        required: true
+        default: juntar
+        type: choice
+        options: [juntar, publicar]
+      mes:
+        description: el mes (2026-12). Vacío = el mes anterior
+        required: false
+        type: string
+
+concurrency:
+  group: mensual
+  cancel-in-progress: false
+
+jobs:
+  mensual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/preparar
+        with:
+          creds_json: ${{ secrets.CREDS_JSON }}
+          env_file: ${{ secrets.ENV_FILE }}
+      - uses: actions/checkout@v4
+        with:
+          repository: underraponline-lgtm/motor
+          ssh-key: ${{ secrets.MOTOR_KEY }}
+          path: m
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-v1
+      - name: preparar la máquina
+        run: |
+          sudo apt-get update -qq > /dev/null 2>&1
+          sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1
+          ffmpeg -version > /dev/null && echo "ffmpeg listo"
+          pip install -q -r m/requirements.txt > /dev/null 2>&1 && echo "librerías listas"
+          python -c "import sys; sys.path.insert(0, 'bot'); import navegador; navegador.hace_falta()" > /dev/null 2>&1 && echo "navegador listo"
+      - name: el paso
+        env:
+          PASO: ${{ inputs.paso || 'juntar' }}
+          MES: ${{ inputs.mes }}
+          YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
+        run: |
+          [ -n "$MES" ] || MES=$(TZ=America/New_York date -d "$(TZ=America/New_York date +%Y-%m-01) -1 day" +%Y-%m)
+          case "$MES" in [0-9][0-9][0-9][0-9]-[0-9][0-9]) ;; *) echo "✗ el mes tiene que ser como 2026-12"; exit 1;; esac
+          export UL_RAIZ="$GITHUB_WORKSPACE" PYTHONIOENCODING=utf-8
+          cd m
+          R="$RUNNER_TEMP/registro.txt"
+          if [ "$PASO" = juntar ]; then
+            echo "· juntar $MES ($(date -u +%H:%M) UTC)"
+            python mensual.py juntar "$MES" >> "$R" 2>&1 || { echo "✗ no se juntó: $(grep -oE '^[A-Za-z_.]*(Error|Exception)' "$R" | tail -1)"; exit 1; }
+            grep -E '^(candidatas|top|eventos)' "$R" | tail -5 || true
+            exit 0
+          fi
+          [ -n "$YOUTUBE_TOKEN" ] || { echo "✗ falta el secreto YOUTUBE_TOKEN"; exit 1; }
+          printf '%s' "$YOUTUBE_TOKEN" > "$RUNNER_TEMP/yt.json"
+          export YT_TOKEN="$RUNNER_TEMP/yt.json"
+          echo "· armar $MES ($(date -u +%H:%M) UTC)"
+          python mensual.py video "$MES" --sal "$RUNNER_TEMP/mes" >> "$R" 2>&1 || { echo "✗ el video no se armó (¿falta el OK de Dlx?): $(grep -oE '^[A-Za-z_.]*(Error|Exception)|✗.*' "$R" | tail -1)"; exit 1; }
+          echo "· subir ($(date -u +%H:%M) UTC)"
+          python mensual.py publicar "$MES" "$RUNNER_TEMP/mes/lo-mejor-$MES.json" >> "$R" 2>&1 || { echo "✗ no se subió: $(grep -oE '^[A-Za-z_.]*(Error|Exception)|✗.*|[0-9]{3} [A-Za-z ]{3,40}' "$R" | tail -1)"; exit 1; }
+          echo "  youtube: $(grep -oE '^publicado: .*' "$R" | tail -1 || echo 'no subido')"
