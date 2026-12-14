@@ -3035,7 +3035,7 @@ console.log('\n/borrar-mis-datos\n');
     head: async (k) => (r2.has(k) ? { key: k } : null),
     delete: async (ks) => { for (const k of [].concat(ks)) r2.delete(k); },
   };
-  env.AVISOS = { idFromName: () => 'liga', get: () => ({ fetch: async (url, opc) => { if (/\/(uso|medir|drops-aviso)$/.test(String(url))) return new Response('{"ok":true}');
+  env.AVISOS = { idFromName: () => 'liga', get: () => ({ fetch: async (url, opc) => { if (/\/(uso|clics|medir|drops-aviso)$/.test(String(url))) return new Response('{"ok":true}');
     soltados.push([String(url), JSON.parse(opc.body).quien]);
     return new Response('{"ok":true,"soltados":2}', { status: 200 });
   } }) };
