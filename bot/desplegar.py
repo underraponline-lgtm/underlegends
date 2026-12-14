@@ -62,6 +62,8 @@ MODULOS = ('worker.js', 'avisos.js', 'llave_vivo.js', 'antiraid.js', 'crews.js',
            'buzon_vista.js', 'buzon_botones.js', 'buzon_img.js', 'buzon_banners.js',
            # 🎨 los banners de DRA (14/12/2026): dinámicas, juegos de ULAYA, Drop y Vitrina
            'banners_dra.js',
+           # 🔔 los recordatorios que cada uno pide por privado (14/12/2026): nuevos.js y worker.js los importan
+           'recordatorios.js',
            # 🎁 `premium_regalos.js` desde el 28/11/2026 (la prueba del Premium y la temporada de los eventos de nuevos): avisos.js
            'premium_regalos.js',
            # 📋 `plantilla_llave.js` desde el 01/12/2026 (la plantilla de llave de `/llave` y del panel fijado): avisos.js

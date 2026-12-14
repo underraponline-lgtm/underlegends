@@ -54,6 +54,7 @@ import * as SU from './setup.js';
 import * as V from './vista.js';
 // 🐣 «Para los nuevos» (28/11/2026): los botones del panel de DRA (`evn:<actividad>` / `evn:no`) y lo que contestan
 import * as NU from './nuevos.js';
+import * as REC from './recordatorios.js';
 // 🚪 el recibidor de DRA (28/11/2026): la ruta del grabador y el botón «Lo recibo yo». Todo vive en bot/recibidor.js
 import * as RC from './recibidor.js';
 // 🙋 «preséntate» en DRA (28/11/2026): la ruta del grabador y «Cobrar mi drop». Todo vive en bot/presentate.js
@@ -6354,6 +6355,10 @@ export default {
           const hacer = enEfimero ? actualizarLuego : pensandoYEditar;
           return hacer(i, ctx, async () => ((await alObjeto(env, 'nuevos-sub', Object.assign(dS, { roles: rolesN, dueno: yo === DUENO }))) || {}).m
             || V.avisoMsg('No pude: prueba de nuevo.'));
+        }
+        // 🔔 «Avísame» (14/12/2026): un privado 30 minutos antes, sólo a quien lo toca. Ver bot/recordatorios.js
+        if (/^av-/.test(quien)) {
+          return pensandoYEditar(i, ctx, async () => V.avisoMsg(REC.avisameTxt(await alObjeto(env, 'nuevos-avisame', { id: Number(quien.slice(3)), quien: yo }))));
         }
         if (/^ed-/.test(quien)) {
           if (!NU.puedeTablero(rolesN, yo === DUENO)) return aviso('🔒 Esto es del equipo de nuevos.');

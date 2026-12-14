@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""EL BOT NO LE MANDA DMs A NADIE MÁS QUE A DLX.
+"""EL BOT NO LE MANDA DMs A NADIE MÁS QUE A DLX… SALVO A QUIEN LOS PIDE CON UN BOTÓN.
 
     python herramientas/sin_dm.py          dónde se abre un DM y a quién
     python herramientas/sin_dm.py --auto   lo mismo, y sale con 1 si hay uno a otra persona
@@ -21,6 +21,11 @@ que arranca— sale **sólo** como notificación de la página (Web Push, ver
 - `bot/avisos.js` `avisarDueno()`: el resultado de SU «probando», a
   `this.dueno`, que es la misma `DUENO` pasada por el cron del vigía.
 
+🔔 LA ÚNICA EXCEPCIÓN, DESDE EL 14/12/2026 (Dlx: *«me gusta más eso de los privados porque es una opción… así funcionan los
+bots: el único requisito es que el usuario tiene que haber presionado eso»*): `bot/recordatorios.js`, los recordatorios
+que cada uno pide con «🔔 Avísame». Sólo ESE archivo puede abrir un DM a otra persona, y el destinatario tiene que llamarse
+`pidio` (sale de las filas que crea el botón). Cualquier otro DM a otra persona, en cualquier otro lado, sigue en rojo.
+
 🔴 ES UNA REGLA, NO UNA LISTA: se busca en todo el código cada lugar que abre
 un DM —`users/@me/channels`, el único endpoint de Discord que lo hace— y el
 destinatario tiene que ser el dueño. Un DM nuevo a cualquier otra persona
@@ -34,6 +39,9 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SALTAR = ('.git', 'node_modules', '__pycache__', 'docs', 'salida', 'disenos')
 #: lo único que puede ir como destinatario de un DM: el dueño
 DUENO_OK = re.compile(r"recipient_id['\"]?\s*[:=]\s*(dueno\(\)|this\.dueno\b|DUENO\b)")
+#: 🔔 la excepción: el recordatorio pedido, sólo en este archivo y sólo a `pidio`
+PEDIDO_ARCHIVO = 'bot/recordatorios.js'
+PEDIDO_OK = re.compile(r"recipient_id['\"]?\s*:\s*pidio\b")
 YO = os.path.abspath(__file__)
 
 
@@ -58,8 +66,9 @@ def lugares():
                     continue
                 # el destinatario va en esa línea o en las dos de abajo
                 cerca = ' '.join(ls[i:i + 3])
-                out.append((os.path.relpath(p, BASE).replace('\\', '/'), i + 1,
-                            l.strip()[:90], bool(DUENO_OK.search(cerca))))
+                ruta = os.path.relpath(p, BASE).replace('\\', '/')
+                bien = bool(DUENO_OK.search(cerca)) or (ruta == PEDIDO_ARCHIVO and bool(PEDIDO_OK.search(cerca)))
+                out.append((ruta, i + 1, l.strip()[:90], bien))
     return out
 
 
@@ -77,11 +86,13 @@ def _self_check():
     ok(DUENO_OK.search('body: JSON.stringify({ recipient_id: this.dueno }) });'), 'a `this.dueno` vale')
     ok(not DUENO_OK.search("json={'recipient_id': did}"), 'a cualquier otro ID, no')
     ok(not DUENO_OK.search('recipient_id: a.quien'), 'tampoco al de un aviso personal')
+    ok(PEDIDO_OK.search('body: JSON.stringify({ recipient_id: pidio }) });') and not PEDIDO_OK.search('recipient_id: quien'),
+       'el recordatorio pedido: sólo a `pidio` (y sólo en %s)' % PEDIDO_ARCHIVO)
     # y sobre el código de verdad
     ls = lugares()
     for ruta, n, _t, bien in ls:
-        ok(bien, '%s:%d abre un DM %s' % (ruta, n, 'al dueño' if bien else 'A OTRA PERSONA'))
-    ok(len(ls) >= 2, 'encontró los dos de hoy (alertar.py y avisos.js): %d' % len(ls))
+        ok(bien, '%s:%d abre un DM %s' % (ruta, n, ('a quien lo pidió' if ruta == PEDIDO_ARCHIVO else 'al dueño') if bien else 'A OTRA PERSONA'))
+    ok(len(ls) >= 3, 'encontró los tres de hoy (alertar.py, avisos.js y el recordatorio pedido): %d' % len(ls))
     print('\n  %s\n' % ('todo bien' if not mal else '🔴 %d mal' % mal))
     return mal
 

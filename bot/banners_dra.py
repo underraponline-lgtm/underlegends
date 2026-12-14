@@ -43,6 +43,9 @@ import buzon_banners as BB  # noqa: E402  (las fuentes, el logo y el b64: un sol
 
 JS = os.path.join(SCR, 'banners_dra.js')
 ANCHO, ALTO = 1500, 500
+#: los que van más altos (Dlx, 14/12/2026, del panel de nuevos: «hazlo un poco más grande de altura porque no se aprecia mucho;
+#: tampoco gigantesco»)
+ALTOS = {'tablero-nuevos': 760}
 #: k (el de bot/dinamicas.js `DIAS`) → (día, título, bajada)
 #: k → (lo de arriba, título, bajada). Las siete dinámicas usan la `k` de bot/dinamicas.js `DIAS`; su segunda versión es
 #: `<k>-2` (se alternan por semana: `bannerDinamica()` de bot/dinamicas.js)
@@ -73,7 +76,7 @@ DATOS.update({
     'nuevos-din': ('Evento de nuevos', 'Dinámica', 'Juegos de rima para soltarte'),
     'nuevos-entr': ('Evento de nuevos', 'Entrenamiento', 'Aprende de los que ya compiten'),
     # 📋 el tablero del equipo (privado): una «sala de control»
-    'tablero-nuevos': ('Equipo de nuevos · en línea', 'Tablero de nuevos', 'Agendar · avisar · recordar'),
+    'tablero-nuevos': ('Equipo de nuevos · en línea', 'Panel de nuevos', 'Agendar · avisar · recordar'),
 })
 
 
@@ -81,20 +84,20 @@ def _esc(ruta):
     return BB._b64(os.path.join(SCR, ruta), 'image/jpeg')
 
 
-def _base_css():
+def _base_css(alto=ALTO):
     return """*{box-sizing:border-box;margin:0;padding:0}body{background:#000}
 #c{position:relative;width:%dpx;height:%dpx;overflow:hidden;color:#fff;text-transform:uppercase}
 #c>*{position:absolute}.logo{height:92px;z-index:20;filter:drop-shadow(0 4px 14px rgba(0,0,0,.7))}
 .din{font:800 22px/1 Cartel,sans-serif;font-stretch:125%%;letter-spacing:.16em;z-index:20}
 .grano{inset:0;z-index:19;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%%23n)'/></svg>")}
-""" % (ANCHO, ALTO)
+""" % (ANCHO, alto)
 
 
 def html_de(k):
     """El HTML de un banner. Cada `k` es su propio diseño."""
     dia, titulo, bajada = DATOS[k]
     fuentes, logo = BB._fuentes()
-    css, cuerpo = _base_css(), ''
+    css, cuerpo = _base_css(ALTOS.get(k, ALTO)), ''
     e = BB._e
     if k == 'pluma':
         css += """#c{background:#F1E9D8}
@@ -521,23 +524,23 @@ def html_de(k):
     elif k == 'tablero-nuevos':
         css += """#c{background:#0A0F14}
 .red{inset:0;background:linear-gradient(rgba(24,211,184,.07) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(24,211,184,.07) 1px,transparent 1px) 0 0/30px 30px}
-.pantallas{left:740px;top:70px;display:grid;grid-template-columns:repeat(2,300px);gap:18px}
-.p{height:172px;border-radius:12px;background:#111A22;border:2px solid #1E3442;padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.5);text-transform:none}
+.pantallas{left:760px;top:110px;display:grid;grid-template-columns:repeat(2,330px);gap:22px}
+.p{height:250px;border-radius:14px;background:#111A22;border:2px solid #1E3442;padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.5);text-transform:none}
 .p b{display:block;font:800 18px/1 Cartel,sans-serif;font-stretch:120%%;letter-spacing:.12em;text-transform:uppercase;color:#7FA6B8}
-.p span{display:block;font:400 64px/1.1 'Segoe UI Emoji','Noto Color Emoji',sans-serif;margin-top:10px}
+.p span{display:block;font:400 96px/1.2 'Segoe UI Emoji','Noto Color Emoji',sans-serif;margin-top:16px}
 .p i{display:block;height:8px;border-radius:4px;background:#1E3442;margin-top:10px;overflow:hidden}
 .p i:after{content:'';display:block;height:100%%;width:var(--w);background:var(--c)}
-.t{left:70px;top:104px;font:400 128px/.95 Anton,sans-serif;color:#fff}
+.t{left:70px;top:190px;font:400 158px/.95 Anton,sans-serif;color:#fff}
 .t b{display:block;font-weight:400;color:#18D3B8}
-.dia{left:74px;top:46px;font:700 30px/1 Barlow,sans-serif;letter-spacing:.26em;color:#18D3B8;display:flex;align-items:center;gap:14px}
+.dia{left:74px;top:110px;font:700 32px/1 Barlow,sans-serif;letter-spacing:.26em;color:#18D3B8;display:flex;align-items:center;gap:14px}
 .dia:before{content:'';width:14px;height:14px;border-radius:50%%;background:#2EE67A;box-shadow:0 0 12px #2EE67A}
-.baj{left:76px;bottom:44px;font:800 22px/1 Cartel,sans-serif;font-stretch:125%%;letter-spacing:.12em;color:#9FB6C2}
-.logo{right:30px;top:12px;height:58px}.din{display:none}
+.baj{left:76px;bottom:110px;font:800 26px/1 Cartel,sans-serif;font-stretch:125%%;letter-spacing:.12em;color:#9FB6C2}
+.logo{right:40px;top:24px;height:72px}.din{display:none}
 """
         # ⚠️ íconos y no números: la imagen es fija, y un número inventado se leería como un dato de hoy
         datos_p = (('Anotados', '👥', '#18D3B8', '80%'), ('Con grupo', '✅', '#FFD21F', '60%'), ('Agendados', '📅', '#F01C8A', '40%'), ('Hechos', '🏁', '#9B7BFF', '70%'))
         pant = ''.join('<div class="p"><b>%s</b><span style="color:%s">%s</span><i style="--w:%s;--c:%s"></i></div>' % (a, c, n, w, c) for a, n, c, w in datos_p)
-        cuerpo = ('<div class="red"></div><div class="pantallas">%s</div><div class="dia">%s</div><div class="t">Tablero<b>de nuevos</b></div>'
+        cuerpo = ('<div class="red"></div><div class="pantallas">%s</div><div class="dia">%s</div><div class="t">Panel<b>de nuevos</b></div>'
                   '<div class="baj">%s</div>' % (pant, e(dia), e(bajada)))
     else:
         raise ValueError(k)
@@ -555,7 +558,7 @@ def dibujar(carpeta, solo=None):
     out = {}
     with sync_playwright() as p:
         b = p.chromium.launch()
-        pg = b.new_page(viewport={'width': ANCHO, 'height': ALTO})
+        pg = b.new_page(viewport={'width': ANCHO, 'height': max([ALTO] + list(ALTOS.values()))})
         for k in DATOS:
             if solo and k not in solo:
                 continue
@@ -572,9 +575,11 @@ def dibujar(carpeta, solo=None):
 def hoja(rutas, destino):
     from PIL import Image
     ims = [Image.open(r).convert('RGB') for r in rutas.values()]
-    c = Image.new('RGB', (ANCHO, (ALTO + 16) * len(ims)), (20, 20, 24))
-    for i, im in enumerate(ims):
-        c.paste(im, (0, i * (ALTO + 16)))
+    c = Image.new('RGB', (ANCHO, sum(im.height + 16 for im in ims)), (20, 20, 24))
+    y = 0
+    for im in ims:
+        c.paste(im, (0, y))
+        y += im.height + 16
     c.thumbnail((1500, 4000))
     c.save(destino, quality=88)
     return destino

@@ -12536,6 +12536,7 @@ export class Avisos {
       if (ruta === '/nuevos-recordar') return json({ ok: true, n: await NU.recordar(this, Date.now()) });
       if (ruta === '/nuevos-info') return json(await NU.info(this, d, Date.now()));
       if (ruta === '/nuevos-sub') return json(await NU.sub(this, d, Date.now()));
+      if (ruta === '/nuevos-avisame') return json(NU.avisame(this, d, Date.now()));
       if (ruta === '/nuevos-reprogramar') return json(await NU.reprogramar(this, d, Date.now()));
       // 🚪 el recibidor: una pregunta y «Lo recibo yo» (sólo del Worker: no están en `RUTAS`). Ver bot/recibidor.js
       if (ruta === '/recibidor-pedir') return json(RC.pedir(this, d, Date.now()));

@@ -104,9 +104,16 @@ else {
   const t21 = r.cuando;
   r = await NU.agendar(o, { act: 'cypher', dia: '20/12', hora: '9 PM', quien: B, roles: ['123'] }, AHORA);
   ok(r.estado === 'sin_rol', 'alguien sin rol no agenda');
+  // 🔔 «Avísame» por privado: sólo a quien lo pidió, una vez
+  ok(NU.avisame(o, { id: 1, quien: C }, AHORA).estado === 'puesto' && NU.avisame(o, { id: 1, quien: B }, AHORA).estado === 'puesto'
+    && NU.avisame(o, { id: 1, quien: B }, AHORA).estado === 'quitado', '«Avísame»: se pone y, tocándolo otra vez, se saca');
+  ok(NU.avisame(o, { id: 99, quien: C }, AHORA).estado === 'no_esta', 'de un evento que no está, no');
+  ok(JSON.stringify(NU.panelMsg({ cypher: 3 }, NU.proximos(o, AHORA))).includes('evn:av-1'), 'el panel lleva «Avísame» al costado del próximo');
   posts.length = 0;
   ok((await NU.recordar(o, t21 - 60 * 60000)) === 0 && (await NU.recordar(o, t21 - 20 * 60000)) === 1 && (await NU.recordar(o, t21 - 10 * 60000)) === 0,
     'el recordatorio: no a la hora antes, sí a los 20 minutos, y una sola vez');
+  const dms = posts.filter((x) => x.cuerpo && x.cuerpo.recipient_id);
+  ok(dms.length === 1 && dms[0].cuerpo.recipient_id === C, 'y el privado le llega sólo a quien tocó «Avísame» (una vez)', JSON.stringify(dms.map((x) => x.cuerpo)));
   ok(V.textoV2(NU.panelMsg({ cypher: 3 }, NU.proximos(o, AHORA))).includes('Próximo:') && JSON.stringify(NU.panelMsg({ cypher: 3 })).includes('evn:menu'),
     'el panel público muestra el próximo, y el menú «Más opciones…»');
   r = await NU.cerrarAgenda(o, { accion: 'hecho', id: 1, roles: [HOST] });
