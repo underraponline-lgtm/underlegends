@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-14T02:56:05+00:00",
+ "cuando": "2026-12-14T03:25:54+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9754,6 +9754,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "SHADOW 🇨🇴",
+   "quien": "tenacious_dragon_23394",
+   "discord_id": "1548906948307451906",
+   "msg_id": "1581869276426412123",
+   "cuando": "2026-12-14T03:03:45"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45744,15 +45753,6 @@
    "discord_id": "698611862031433779",
    "msg_id": "1568778450687369297",
    "cuando": "2026-11-08T00:05:29"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "texto": "v-zir",
-   "quien": "vzir0781",
-   "discord_id": "1498032158537678981",
-   "msg_id": "1568760040309919897",
-   "cuando": "2026-11-07T22:52:19"
   }
  ]
 }
