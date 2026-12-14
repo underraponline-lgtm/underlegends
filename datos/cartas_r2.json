@@ -184,6 +184,12 @@
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/akuseru/sv-ffa.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/akuseru/temporada.webp"
  },
+ "alberion": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/alberion/servidor.webp",
+  "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/alberion/sv-ch.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/alberion/sv-dra.webp",
+  "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/alberion/sv-ffa.webp"
+ },
  "aldre": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/aldre/bloq-competitivo.webp",
   "bloq-pais": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/aldre/bloq-pais.webp",
@@ -4416,6 +4422,16 @@
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/skratch/sv-dra.webp",
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/skratch/sv-ffa.webp",
   "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/skratch/sv-sr.webp"
+ },
+ "slv": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/slv/servidor.webp",
+  "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/slv/sv-ch.webp",
+  "sv-ddf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/slv/sv-ddf.webp",
+  "sv-dds": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/slv/sv-dds.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/slv/sv-dra.webp",
+  "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/slv/sv-ffa.webp",
+  "sv-frz": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/slv/sv-frz.webp",
+  "sv-urbf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/slv/sv-urbf.webp"
  },
  "sm0n": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sm0n/servidor.webp",
