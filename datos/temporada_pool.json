@@ -40,7 +40,6 @@
    "relampago": true,
    "rev": 1,
    "solo": 4,
-   "sube": true,
    "svc": 5,
    "trios": 16
   }
@@ -548,6 +547,7 @@
    "dobles": 18,
    "perf": 1,
    "rev": 2,
+   "sube": true,
    "svc": 2,
    "trios": 6
   }
@@ -704,7 +704,6 @@
    "dobles": 10,
    "perf": 1,
    "rey": true,
-   "sube": true,
    "svc": 1,
    "trios": 4
   }
@@ -1104,7 +1103,6 @@
    "infalt": true,
    "rev": 2,
    "solo": 2,
-   "sube": true,
    "svc": 1,
    "trios": 1
   }
@@ -1340,6 +1338,7 @@
    "dobles": 7,
    "perf": 2,
    "relampago": true,
+   "sube": true,
    "svc": 2,
    "trios": 4
   }
@@ -2377,7 +2376,6 @@
    "dobles": 8,
    "relampago": true,
    "rev": 1,
-   "sube": true,
    "svc": 1,
    "svtag": "campeon",
    "trios": 3
@@ -2572,7 +2570,6 @@
    "dobles": 6,
    "perf": 1,
    "rev": 1,
-   "sube": true,
    "svc": 3,
    "trios": 3
   }
@@ -2613,7 +2610,6 @@
    "dcor": true,
    "dobles": 1,
    "relampago": true,
-   "sube": true,
    "svc": 1
   }
  },
@@ -2651,7 +2647,6 @@
    "busc": 1,
    "dobles": 2,
    "relampago": true,
-   "sube": true,
    "svc": 3
   }
  },
@@ -3169,7 +3164,6 @@
   "tg_t": {
    "busc": 1,
    "dobles": 2,
-   "sube": true,
    "svc": 1
   }
  },
@@ -3246,6 +3240,7 @@
   "tg_t": {
    "dobles": 4,
    "perf": 1,
+   "sube": true,
    "svc": 1
   }
  },
@@ -3575,7 +3570,6 @@
   "rango": "C",
   "tg_t": {
    "dobles": 7,
-   "sube": true,
    "trios": 4
   }
  },
@@ -3976,7 +3970,6 @@
   "tg_t": {
    "busc": 1,
    "dobles": 4,
-   "sube": true,
    "svc": 1,
    "svtag": "llamas",
    "trios": 3
@@ -4237,7 +4230,6 @@
   "tg_t": {
    "busc": 2,
    "dobles": 2,
-   "sube": true,
    "svc": 1,
    "trios": 1
   }
@@ -4564,8 +4556,7 @@
   "rango": "D",
   "tg_t": {
    "dobles": 2,
-   "perf": 1,
-   "sube": true
+   "perf": 1
   }
  },
  {
@@ -4889,6 +4880,7 @@
    "dcor": true,
    "relampago": true,
    "solo": 1,
+   "sube": true,
    "svc": 3,
    "trios": 1
   }
@@ -5721,7 +5713,6 @@
   "rango": "E",
   "tg_t": {
    "busc": 1,
-   "sube": true,
    "trios": 2
   }
  },
@@ -5901,7 +5892,6 @@
   "total": 289,
   "rango": "E",
   "tg_t": {
-   "sube": true,
    "svc": 1,
    "svtag": "campeon",
    "trios": 1
@@ -7165,6 +7155,7 @@
   "rango": "E",
   "tg_t": {
    "dobles": 1,
+   "sube": true,
    "svc": 1
   }
  },
@@ -7551,7 +7542,8 @@
   "total": 289,
   "rango": "E",
   "tg_t": {
-   "dobles": 3
+   "dobles": 3,
+   "sube": true
   }
  },
  {
@@ -7729,7 +7721,8 @@
   "rango": "E",
   "tg_t": {
    "busc": 1,
-   "dobles": 1
+   "dobles": 1,
+   "sube": true
   }
  },
  {
@@ -7902,8 +7895,7 @@
   "total": 289,
   "rango": "E",
   "tg_t": {
-   "reciente": true,
-   "sube": true
+   "reciente": true
   }
  },
  {
@@ -8076,8 +8068,7 @@
   "total": 289,
   "rango": "E",
   "tg_t": {
-   "dobles": 1,
-   "sube": true
+   "dobles": 1
   }
  },
  {
@@ -8461,7 +8452,6 @@
   "rango": "E",
   "tg_t": {
    "dcor": true,
-   "sube": true,
    "svc": 1,
    "trios": 1
   }
@@ -8702,6 +8692,7 @@
   "total": 289,
   "rango": "E",
   "tg_t": {
+   "sube": true,
    "trios": 1
   }
  },
@@ -10313,8 +10304,7 @@
   "total": 289,
   "rango": "E",
   "tg_t": {
-   "dobles": 1,
-   "sube": true
+   "dobles": 1
   }
  },
  {
@@ -10549,10 +10539,7 @@
   "o": 289,
   "pos": 168,
   "total": 289,
-  "rango": "E",
-  "tg_t": {
-   "sube": true
-  }
+  "rango": "E"
  },
  {
   "full": "mito del coito 🇵🇦",
@@ -11302,7 +11289,8 @@
   "total": 289,
   "rango": "E",
   "tg_t": {
-   "reciente": true
+   "reciente": true,
+   "sube": true
   }
  },
  {
@@ -11699,10 +11687,7 @@
   "o": 323,
   "pos": 177,
   "total": 289,
-  "rango": "E",
-  "tg_t": {
-   "sube": true
-  }
+  "rango": "E"
  },
  {
   "full": "Musicdum",

@@ -10,7 +10,7 @@
   "esperan": 41,
   "esperan_campeon": 24
  },
- "cuando": "2026-12-14T05:28:37Z",
+ "cuando": "2026-12-14T16:37:31Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -34,133 +34,6 @@
  },
  "permisos_cuando": "2026-12-13T18:58:38Z",
  "semanas": [
-  {
-   "abierta": 5,
-   "decidir": {
-    "batalla": 0,
-    "evento": 3,
-    "nombre": 7
-   },
-   "desde": "2026-10-19",
-   "en_curso": false,
-   "esperan": 1,
-   "esperan_campeon": 1,
-   "eventos": 47,
-   "finales": {
-    "cont": 9,
-    "nopub": 1,
-    "preg": 11
-   },
-   "hasta": "2026-10-26",
-   "no_cuenta": 0,
-   "org": 0,
-   "persona": 26,
-   "recalculados": 14,
-   "reglas": 6,
-   "sin_campeon": 2,
-   "solo": 10,
-   "sv": {
-    "ACAD": {
-     "abierta": 0,
-     "eventos": 3,
-     "nopub": 1,
-     "org": 0,
-     "persona": 2,
-     "reglas": 0,
-     "solo": 1
-    },
-    "CH": {
-     "abierta": 0,
-     "eventos": 1,
-     "nopub": 0,
-     "org": 0,
-     "persona": 1,
-     "reglas": 0,
-     "solo": 0
-    },
-    "DDF": {
-     "abierta": 1,
-     "eventos": 12,
-     "nopub": 0,
-     "org": 0,
-     "persona": 7,
-     "reglas": 1,
-     "solo": 3
-    },
-    "DDS": {
-     "abierta": 1,
-     "eventos": 2,
-     "nopub": 0,
-     "org": 0,
-     "persona": 1,
-     "reglas": 0,
-     "solo": 0
-    },
-    "FDS": {
-     "abierta": 1,
-     "eventos": 5,
-     "nopub": 0,
-     "org": 0,
-     "persona": 0,
-     "reglas": 1,
-     "solo": 3
-    },
-    "FFA": {
-     "abierta": 1,
-     "eventos": 15,
-     "nopub": 0,
-     "org": 0,
-     "persona": 11,
-     "reglas": 2,
-     "solo": 1
-    },
-    "LKR": {
-     "abierta": 0,
-     "eventos": 4,
-     "nopub": 0,
-     "org": 0,
-     "persona": 2,
-     "reglas": 2,
-     "solo": 0
-    },
-    "SGR": {
-     "abierta": 0,
-     "eventos": 1,
-     "nopub": 0,
-     "org": 0,
-     "persona": 0,
-     "reglas": 0,
-     "solo": 1
-    },
-    "SR": {
-     "abierta": 1,
-     "eventos": 1,
-     "nopub": 0,
-     "org": 0,
-     "persona": 0,
-     "reglas": 0,
-     "solo": 0
-    },
-    "URBF": {
-     "abierta": 0,
-     "eventos": 1,
-     "nopub": 0,
-     "org": 0,
-     "persona": 1,
-     "reglas": 0,
-     "solo": 0
-    },
-    "WOF": {
-     "abierta": 0,
-     "eventos": 2,
-     "nopub": 0,
-     "org": 0,
-     "persona": 1,
-     "reglas": 0,
-     "solo": 1
-    }
-   }
-  },
   {
    "abierta": 9,
    "decidir": {
@@ -958,7 +831,7 @@
     "nombre": 10
    },
    "desde": "2026-12-07",
-   "en_curso": true,
+   "en_curso": false,
    "esperan": 8,
    "esperan_campeon": 3,
    "eventos": 15,
@@ -1049,6 +922,33 @@
      "solo": 2
     }
    }
+  },
+  {
+   "abierta": 0,
+   "decidir": {
+    "batalla": 0,
+    "evento": 0,
+    "nombre": 0
+   },
+   "desde": "2026-12-14",
+   "en_curso": true,
+   "esperan": 0,
+   "esperan_campeon": 0,
+   "eventos": 0,
+   "finales": {
+    "cont": 0,
+    "nopub": 0,
+    "preg": 0
+   },
+   "hasta": "2026-12-21",
+   "no_cuenta": 0,
+   "org": 0,
+   "persona": 0,
+   "recalculados": 0,
+   "reglas": 0,
+   "sin_campeon": 0,
+   "solo": 0,
+   "sv": {}
   }
  ]
 }
