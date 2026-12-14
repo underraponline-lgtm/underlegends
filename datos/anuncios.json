@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-14T22:17:06+00:00",
+ "cuando": "2026-12-14T22:29:18+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9717,6 +9717,24 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "texto": "juanpa",
+   "quien": "juxnpaa",
+   "discord_id": "918750979724288040",
+   "msg_id": "1582160351569518673",
+   "cuando": "2026-12-14T22:20:22"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "texto": "colesito🇨🇴",
+   "quien": "colesito",
+   "discord_id": "790016013680771102",
+   "msg_id": "1582159627640905860",
+   "cuando": "2026-12-14T22:17:30"
+  },
   {
    "servidor": "DW",
    "canal": "「📜」INSCRIPCIONES",
@@ -45698,24 +45716,6 @@
    "discord_id": "1241407042195816459",
    "msg_id": "1568823458836779190",
    "cuando": "2026-11-08T03:04:19"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Romeo🇲🇽",
-   "quien": "jadiel_official",
-   "discord_id": "1283642314517909517",
-   "msg_id": "1568823268864036995",
-   "cuando": "2026-11-08T03:03:34"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "nc🇰🇷",
-   "quien": "nachonc_",
-   "discord_id": "1523082259870257315",
-   "msg_id": "1568823136013783101",
-   "cuando": "2026-11-08T03:03:02"
   }
  ]
 }
