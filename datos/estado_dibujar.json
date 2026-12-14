@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-14T17:58:31Z",
+ "cuando": "2026-12-14T18:11:32Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 133.1,
+ "dur_s": 127.2,
  "pasos": [
   {
    "n": "2f",
@@ -15,25 +15,25 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.1
+   "s": 1.0
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.7
+   "s": 0.5
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 17.0
+   "s": 16.9
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 112.9
+   "s": 107.6
   }
  ],
  "fallas": [],
@@ -45,25 +45,25 @@
  },
  "cuotas": {
   "kv": {
-   "write": 268,
-   "read": 17431
+   "write": 295,
+   "read": 19645
   },
   "objeto": {
-   "leidas": 2320679,
-   "escritas": 32344,
-   "pedidos": 17086
+   "leidas": 2380570,
+   "escritas": 33424,
+   "pedidos": 17635
   },
   "worker": {
-   "pedidos": 21464,
+   "pedidos": 21190,
    "errores": 0,
-   "sub": 28131,
+   "sub": 27722,
    "cortados": 0,
    "p50_ms": 1.2,
-   "p99_ms": 19.21,
+   "p99_ms": 19.35,
    "cpu": {
-    "total": 49328,
-    "objeto_10": 2380,
-    "worker_10": 1389
+    "total": 48674,
+    "objeto_10": 2382,
+    "worker_10": 1396
    }
   },
   "r2": {
