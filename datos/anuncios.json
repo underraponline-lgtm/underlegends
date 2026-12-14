@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-14T20:26:20+00:00",
+ "cuando": "2026-12-14T20:56:50+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -7120,7 +7120,7 @@
      "id": "987149314591719474"
     },
     {
-     "n": "VILCA_77",
+     "n": "VILCA",
      "id": "846870712950194196"
     }
    ],
@@ -9676,6 +9676,69 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Apotheosis 🇵🇦",
+   "quien": "godkiller___",
+   "discord_id": "926257282667413564",
+   "msg_id": "1582137611013853300",
+   "cuando": "2026-12-14T20:50:01"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "8Ball pool🇨🇨",
+   "quien": "adriagner",
+   "discord_id": "1316490165836972104",
+   "msg_id": "1582137262387363982",
+   "cuando": "2026-12-14T20:48:38"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "SHADOW 🇨🇴",
+   "quien": "tenacious_dragon_23394",
+   "discord_id": "1548906948307451906",
+   "msg_id": "1582136576379461653",
+   "cuando": "2026-12-14T20:45:54"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Dios 🇲🇽",
+   "quien": "dan666._",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1582134716038119556",
+   "cuando": "2026-12-14T20:38:30"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "MCO 🇦🇷",
+   "quien": "mcorap",
+   "discord_id": "1048744067313451050",
+   "msg_id": "1582132506835025933",
+   "cuando": "2026-12-14T20:29:44"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "RanaMexica🇲🇽",
+   "quien": "ventu._.x",
+   "discord_id": "913850096062439456",
+   "msg_id": "1582132212101292135",
+   "cuando": "2026-12-14T20:28:33"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "meta 🇲🇽",
+   "quien": "1hlis",
+   "discord_id": "1472087651816571022",
+   "msg_id": "1582132146292654271",
+   "cuando": "2026-12-14T20:28:18"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45612,69 +45675,6 @@
    "discord_id": "1358539185778327612",
    "msg_id": "1568778562012582120",
    "cuando": "2026-11-08T00:05:55"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCIONES",
-   "texto": "oriuz 🇺🇦",
-   "quien": "oriuz",
-   "discord_id": "764617398602039371",
-   "msg_id": "1568778546514497563",
-   "cuando": "2026-11-08T00:05:51"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCIONES",
-   "texto": "Choco🇵🇪",
-   "quien": "_capitanperro",
-   "discord_id": "875841712575098920",
-   "msg_id": "1568778510477037569",
-   "cuando": "2026-11-08T00:05:43"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCIONES",
-   "texto": "Number 🇫🇷",
-   "quien": "numbyng",
-   "discord_id": "1310075576991875144",
-   "msg_id": "1568778497390936228",
-   "cuando": "2026-11-08T00:05:40"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCIONES",
-   "texto": "KEIDER🇻🇪",
-   "quien": "mc.luisito",
-   "discord_id": "1437913232407920770",
-   "msg_id": "1568778495822266429",
-   "cuando": "2026-11-08T00:05:39"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCIONES",
-   "texto": "nxuz🇵🇪",
-   "quien": "n_x_u_z_",
-   "discord_id": "1089661639508377630",
-   "msg_id": "1568778489274834998",
-   "cuando": "2026-11-08T00:05:38"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCIONES",
-   "texto": "Mco🇦🇷",
-   "quien": "mcorap",
-   "discord_id": "1048744067313451050",
-   "msg_id": "1568778474209017978",
-   "cuando": "2026-11-08T00:05:34"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCIONES",
-   "texto": "Black D-mon 🇪🇨🇺🇸",
-   "quien": "bidi8812",
-   "discord_id": "698611862031433779",
-   "msg_id": "1568778450687369297",
-   "cuando": "2026-11-08T00:05:29"
   }
  ]
 }

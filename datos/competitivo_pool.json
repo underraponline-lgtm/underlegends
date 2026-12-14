@@ -11359,7 +11359,7 @@
   "raw": "Ariaxer",
   "cc": "ar",
   "sv": "FFA",
-  "crew": "",
+  "crew": "CFM",
   "discord_id": "659687894587277322",
   "verificado": true,
   "ev": 22,
@@ -11392,6 +11392,7 @@
   "arc_pais": 48,
   "pos_sv": "81/184",
   "arc_sv": 57,
+  "pos_crew": "",
   "tg_c": {
    "bestia": 1,
    "clasico": 1,

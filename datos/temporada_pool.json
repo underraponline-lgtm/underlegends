@@ -3686,6 +3686,7 @@
   "rango": "C",
   "tg_t": {
    "dobles": 3,
+   "fcrew": true,
    "rev": 1,
    "trios": 1
   }

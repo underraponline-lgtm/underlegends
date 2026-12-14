@@ -402,6 +402,30 @@
     "ev": 0
    },
    "fund": "garxzii"
+  },
+  {
+   "id": "CFM",
+   "nombre": "CFM",
+   "sigla": "CFM",
+   "entrada": "invitacion",
+   "oficial": false,
+   "creada": 1797280879772,
+   "reps": [],
+   "gente": [
+    [
+     "ariaxer",
+     "lider",
+     1797280879772
+    ]
+   ],
+   "vence": 0,
+   "logo": "",
+   "desc": "La familia es lo primero",
+   "req": {
+    "rg": "",
+    "ev": 0
+   },
+   "fund": "ariaxer"
   }
  ]
 }
