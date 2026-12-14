@@ -6033,6 +6033,13 @@ export default {
       if (que === 'vdc') return VD.formulario(i, env, ctx, ayudaVD(env, ctx));
       // 📋 «Agendar» del tablero de nuevos (`evn:agm-<actividad>`, 14/12/2026): el objeto mira el rol, publica el anuncio y
       // pone al día el tablero y el panel. Ver bot/nuevos.js
+      // ✏️ «Cambiar día u hora» de un agendado (`evn:edm-<id>`, 14/12/2026)
+      if (que === 'evn' && /^edm-/.test(qg || '')) {
+        const f = POS.leerModal(i);
+        const yo = idDe(i);
+        return pensandoYEditar(i, ctx, async () => V.avisoMsg(NU.agendarTxt(await alObjeto(env, 'nuevos-reprogramar', { id: Number(qg.slice(4)),
+          dia: f.dia, hora: f.hora, donde: f.donde, roles: (i.member && i.member.roles) || [], dueno: yo === DUENO }))));
+      }
       if (que === 'evn' && /^agm-/.test(qg || '')) {
         const esperarAg = frenado(idDe(i), 'click');
         if (esperarAg) return espera(esperarAg);
@@ -6322,10 +6329,40 @@ export default {
           if (!NU.puedeTablero((i.member && i.member.roles) || [], yo === DUENO)) return aviso('🔒 El tablero es del equipo de nuevos, la directiva y los hosts.');
           return new Response(JSON.stringify(NU.modalAgendar(quien.slice(3), NU.nombreDe(i))), { headers: { 'content-type': 'application/json' } });
         }
+        // 🙋📊 lo que sólo se mira (14/12/2026): la respuesta es sólo para quien toca
+        if (/^i-/.test(quien)) {
+          return pensandoYEditar(i, ctx, async () => V.avisoMsg(((await alObjeto(env, 'nuevos-info', { accion: quien.slice(2), quien: yo,
+            roles: (i.member && i.member.roles) || [], dueno: yo === DUENO })) || {}).texto || 'No pude: prueba de nuevo.'));
+        }
+        // 🎛️ EL PANEL DE CONTROL (14/12/2026, Dlx: «un panel interactuable con botones que abran otros paneles… dropdown menus»).
+        // Lo que se toca adentro de un subpanel (efímero) lo reemplaza en el mismo lugar; desde el tablero, abre uno nuevo
+        const rolesN = (i.member && i.member.roles) || [];
+        const valsN = (i.data && i.data.values) || [];
+        const enEfimero = !!(((i.message && i.message.flags) || 0) & 64);
+        if (quien === 'menu') {
+          const v = String(valsN[0] || '');
+          if (v === 'no') {
+            return pensandoYEditar(i, ctx, async () => V.avisoMsg(NU.respuestaTxt(await alObjeto(env, 'nuevos-anotar', { quien: yo, nombre: NU.nombreDe(i), accion: 'no' }))));
+          }
+          if (!/^(mias|prox|que)$/.test(v)) return aviso('Esa opción ya no anda.');
+          return pensandoYEditar(i, ctx, async () => V.avisoMsg(((await alObjeto(env, 'nuevos-info', { accion: v, quien: yo, roles: rolesN,
+            dueno: yo === DUENO })) || {}).texto || 'No pude: prueba de nuevo.'));
+        }
+        if (quien === 'sel-ag' || /^p-/.test(quien) || /^rec-/.test(quien)) {
+          const dS = quien === 'sel-ag' ? { accion: 'ag', id: Number(valsN[0]) } : /^p-/.test(quien) ? { accion: 'act', act: quien.slice(2) }
+            : { accion: 'rec', id: Number(quien.slice(4)) };
+          const hacer = enEfimero ? actualizarLuego : pensandoYEditar;
+          return hacer(i, ctx, async () => ((await alObjeto(env, 'nuevos-sub', Object.assign(dS, { roles: rolesN, dueno: yo === DUENO }))) || {}).m
+            || V.avisoMsg('No pude: prueba de nuevo.'));
+        }
+        if (/^ed-/.test(quien)) {
+          if (!NU.puedeTablero(rolesN, yo === DUENO)) return aviso('🔒 Esto es del equipo de nuevos.');
+          return new Response(JSON.stringify(NU.modalEditar(quien.slice(3))), { headers: { 'content-type': 'application/json' } });
+        }
         if (/^(ok|x)-/.test(quien)) {
-          return pensandoYEditar(i, ctx, async () => V.avisoMsg(NU.agendarTxt(await alObjeto(env, 'nuevos-agenda', {
-            accion: quien.startsWith('ok-') ? 'hecho' : 'cancelar', id: Number(quien.split('-')[1]),
-            roles: (i.member && i.member.roles) || [], dueno: yo === DUENO }))));
+          const dA = { accion: quien.startsWith('ok-') ? 'hecho' : 'cancelar', id: Number(quien.split('-')[1]), roles: rolesN, dueno: yo === DUENO };
+          if (enEfimero) return actualizarLuego(i, ctx, async () => { const r = await alObjeto(env, 'nuevos-agenda', dA); return (r && r.m) || V.avisoMsg(NU.agendarTxt(r)); });
+          return pensandoYEditar(i, ctx, async () => V.avisoMsg(NU.agendarTxt(await alObjeto(env, 'nuevos-agenda', dA))));
         }
         if (quien === 'host' || /^conduzco-/.test(quien)) {
           return pensandoYEditar(i, ctx, async () => V.avisoMsg(NU.hostTxt(await alObjeto(env, 'nuevos-host', { quien: yo, nombre: NU.nombreDe(i),

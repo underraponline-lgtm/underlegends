@@ -21,11 +21,11 @@ const H = 3600000;
 // ── la rotación ──────────────────────────────────────────────────────────────────────────────────────────────────
 ok(DIN.DIAS.map((d) => d.k).join() === 'doble,pluma,rima,completa,tema,punch,contesta', 'las siete, de domingo a sábado (la rotación de Dlx)');
 ok(DIN.enET(SAB).dia === '2026-11-28' && DIN.enET(SAB).hora === 12 && DIN.enET(SAB).semana === 6, 'la hora y el día, en hora del este');
-ok(DIN.deHoy(SAB).k === 'contesta' && DIN.deHoy(SAB + 2 * 24 * H).k === 'pluma', 'sábado Contéstale, lunes Pluma y Versos');
+ok(DIN.deHoy(SAB).k === 'contesta' && DIN.deHoy(SAB + 2 * 24 * H).k === 'pluma', 'sábado Contéstale, lunes Lápiz y Flow');
 ok(DIN.deHoy(SAB).consigna === DIN.deHoy(SAB + 3 * H).consigna, 'el mismo día, la misma consigna');
 const lun = DIN.deHoy(SAB + 2 * 24 * H);
 const pal = lun.consigna.split('**').filter((x, i) => i % 2);
-ok(pal.length === 4 && new Set(pal).size === 4, 'Pluma y Versos: cuatro palabras distintas', lun.consigna);
+ok(pal.length === 4 && new Set(pal).size === 4, 'Lápiz y Flow: cuatro palabras distintas', lun.consigna);
 const semanas = new Set(Array.from({ length: 5 }, (_, i) => DIN.deHoy(SAB + 2 * 24 * H + i * 7 * 24 * H).consigna));
 ok(semanas.size >= 4, 'y cambian de una semana a otra', [...semanas].join(' | '));
 

@@ -90,14 +90,25 @@ else {
   const an = posts.find((x) => x.u.endsWith('/channels/700000000000000001/messages'));
   ok(r.ok && r.avisados === 3 && an && an.cuerpo.allowed_mentions.users.length === 3 && V.textoV2(an.cuerpo).includes('<t:' + t20 / 1000 + ':F>'),
     'agendar: el anuncio en el canal público menciona a los 3 anotados y lleva la hora en la zona de cada uno', JSON.stringify(r));
-  ok(posts.some((x) => x.u.endsWith('/messages/700000000000000004')) && JSON.stringify(posts.find((x) => x.u.endsWith('/messages/700000000000000004')).cuerpo).includes('evn:ok-'),
-    'y el tablero se edita con «Se hizo» y «Cancelar» del agendado');
+  ok(posts.some((x) => x.u.endsWith('/messages/700000000000000004')) && JSON.stringify(posts.find((x) => x.u.endsWith('/messages/700000000000000004')).cuerpo).includes('"value":"1"'),
+    'y el tablero se edita: el agendado aparece en el menú «Abrir un agendado…»');
+  let sp = await NU.sub(o, { accion: 'ag', id: 1, roles: [HOST] }, AHORA);
+  ok(JSON.stringify(sp.m).includes('evn:ok-1') && JSON.stringify(sp.m).includes('evn:ed-1') && JSON.stringify(sp.m).includes('evn:rec-1') && (sp.m.flags & 64),
+    'el panel del agendado (efímero): Se hizo, Cancelar, Cambiar día u hora y Recordar ahora');
+  sp = await NU.sub(o, { accion: 'act', act: 'cypher', roles: [HOST] }, AHORA);
+  ok(JSON.stringify(sp.m).includes('evn:ag-cypher') && V.textoV2(sp.m).includes('3 anotados') && !entra(sp.m) && sp.m.components.every((c) => typeof c === 'object'),
+    'el panel de una actividad: quiénes están y «Agendar» (y es un mensaje válido)', entra(sp.m));
+  ok(V.textoV2((await NU.sub(o, { accion: 'act', act: 'cypher', roles: ['123'] }, AHORA)).m).includes('🔒'), 'y sin el rol, no se abre');
+  r = await NU.reprogramar(o, { id: 1, dia: '21/12', hora: '8 PM', roles: [HOST] }, AHORA);
+  ok(r.estado === 'reprogramado' && r.cuando === NU.aUnixET('21/12', '8 PM', AHORA), 'cambiar el día y la hora', JSON.stringify(r));
+  const t21 = r.cuando;
   r = await NU.agendar(o, { act: 'cypher', dia: '20/12', hora: '9 PM', quien: B, roles: ['123'] }, AHORA);
   ok(r.estado === 'sin_rol', 'alguien sin rol no agenda');
   posts.length = 0;
-  ok((await NU.recordar(o, t20 - 60 * 60000)) === 0 && (await NU.recordar(o, t20 - 20 * 60000)) === 1 && (await NU.recordar(o, t20 - 10 * 60000)) === 0,
+  ok((await NU.recordar(o, t21 - 60 * 60000)) === 0 && (await NU.recordar(o, t21 - 20 * 60000)) === 1 && (await NU.recordar(o, t21 - 10 * 60000)) === 0,
     'el recordatorio: no a la hora antes, sí a los 20 minutos, y una sola vez');
-  ok(V.textoV2(NU.panelMsg({ cypher: 3 }, NU.proximos(o, AHORA))).includes('Próximos'), 'el panel público muestra los próximos');
+  ok(V.textoV2(NU.panelMsg({ cypher: 3 }, NU.proximos(o, AHORA))).includes('Próximo:') && JSON.stringify(NU.panelMsg({ cypher: 3 })).includes('evn:menu'),
+    'el panel público muestra el próximo, y el menú «Más opciones…»');
   r = await NU.cerrarAgenda(o, { accion: 'hecho', id: 1, roles: [HOST] });
   ok(r.estado === 'hecho' && !sql.exec("SELECT 1 FROM nuevos_anot WHERE act = 'cypher'").toArray().length,
     '«Se hizo»: los que tuvieron su evento salen de la lista');

@@ -10,7 +10,7 @@ necesitan ser muy especiales y diferentes entre uno y el otro»*. Hasta ese día
 (bot/buzon_img.py, `din-*`): negro, letras verdes con eco magenta y las líneas de los costados; sólo cambiaba la palabra.
 
 CADA UNA TIENE SU IDEA, SUS COLORES Y SU DIAGRAMACIÓN (y ninguna repite la de otra):
-    lun  Pluma y Versos     EL CUADERNO     papel con renglones y margen rojo, tinta, la escena por un papel rasgado
+    lun  Lápiz y Flow       EL CUADERNO     papel con renglones y margen rojo, tinta, la escena por un papel rasgado
     mar  Rima con…          LA DIANA        anillos de tiro y la mira, rojo sobre negro
     mié  Completa la barra  EL HUECO        amarillo, trama, la barra cortada con su línea en blanco
     jue  Tema del día       EL ESCENARIO    el foco desde arriba sobre la tarima vacía, ámbar
@@ -47,7 +47,7 @@ ANCHO, ALTO = 1500, 500
 #: k → (lo de arriba, título, bajada). Las siete dinámicas usan la `k` de bot/dinamicas.js `DIAS`; su segunda versión es
 #: `<k>-2` (se alternan por semana: `bannerDinamica()` de bot/dinamicas.js)
 DINAMICAS = {
-    'pluma': ('Lunes', 'Pluma y Versos', 'Cuatro palabras, una rima'),
+    'pluma': ('Lunes', 'Lápiz y Flow', 'Cuatro palabras, una rima'),
     'rima': ('Martes', 'Rima con', 'Una palabra, tu barra'),
     'completa': ('Miércoles', 'Completa la barra', 'La mitad es tuya'),
     'tema': ('Jueves', 'Tema del día', 'Cuatro barras'),
@@ -72,6 +72,8 @@ DATOS.update({
     'nuevos-cypher': ('Evento de nuevos', 'Cypher', 'Rapear en ronda, sin presión'),
     'nuevos-din': ('Evento de nuevos', 'Dinámica', 'Juegos de rima para soltarte'),
     'nuevos-entr': ('Evento de nuevos', 'Entrenamiento', 'Aprende de los que ya compiten'),
+    # 📋 el tablero del equipo (privado): una «sala de control»
+    'tablero-nuevos': ('Equipo de nuevos · en línea', 'Tablero de nuevos', 'Agendar · avisar · recordar'),
 })
 
 
@@ -104,7 +106,7 @@ def html_de(k):
 .mancha{border-radius:50%%;background:#13203A}
 .m1{left:860px;top:330px;width:70px;height:58px;border-radius:52%% 48%% 60%% 40%%;opacity:.9}.m2{left:935px;top:385px;width:16px;height:16px}.m3{left:822px;top:300px;width:9px;height:9px}
 .dia{left:160px;top:44px;font:700 40px/1 Barlow,sans-serif;letter-spacing:.2em;color:#D9363E}
-.t{left:152px;top:96px;font:400 150px/.98 Anton,sans-serif;color:#13203A;transform:rotate(-2deg);transform-origin:left;width:760px}
+.t{left:152px;top:112px;font:400 140px/.98 Anton,sans-serif;color:#13203A;transform:rotate(-2deg);transform-origin:left;width:760px}
 .t span{display:block}.t span+span{color:#2A4C8C;margin-left:60px}
 .baj{left:164px;bottom:40px;font:800 30px/1 Cartel,sans-serif;font-stretch:115%%;color:#13203A;letter-spacing:.06em;text-transform:none;font-style:italic}
 .baj:before{content:'✎ ';color:#D9363E}
@@ -231,14 +233,14 @@ def html_de(k):
 .card b{position:relative;z-index:2;display:block;font:400 76px/1 Anton,sans-serif;color:#13203A;margin-top:28px;text-align:center}
 .cinta{position:absolute;left:70px;top:-14px;width:70px;height:26px;background:rgba(255,240,180,.75);transform:rotate(-6deg);z-index:3}
 .c1{left:720px;top:46px;transform:rotate(-6deg)}.c2{left:950px;top:70px;transform:rotate(4deg)}.c3{left:760px;top:270px;transform:rotate(3deg)}.c4{left:990px;top:290px;transform:rotate(-4deg)}
-.t{left:70px;top:104px;font:400 150px/.95 Anton,sans-serif;color:#1A1208;width:620px}
+.t{left:70px;top:118px;font:400 140px/.95 Anton,sans-serif;color:#1A1208;width:620px}
 .dia{left:74px;top:44px;font:700 36px/1 Barlow,sans-serif;letter-spacing:.24em;color:#FBF8F0;background:#1A1208;padding:8px 16px 6px}
 .baj{left:76px;bottom:42px;font:800 26px/1 Cartel,sans-serif;font-stretch:125%%;letter-spacing:.12em;color:#1A1208}
 .logo{right:50px;bottom:36px;height:84px}.din{right:56px;top:40px;color:#1A1208}
 """
         cartas = ''.join('<div class="card c%d"><i class="cinta"></i><b>%d</b></div>' % (i, i) for i in range(1, 5))
-        cuerpo = ('<div class="fibra"></div>%s<div class="dia">%s</div><div class="t">Pluma y versos</div><div class="baj">%s</div>'
-                  % (cartas, e(dia), e(bajada)))
+        cuerpo = ('<div class="fibra"></div>%s<div class="dia">%s</div><div class="t">%s</div><div class="baj">%s</div>'
+                  % (cartas, e(dia), e(titulo), e(bajada)))
     elif k == 'rima-2':
         css += """#c{background:linear-gradient(180deg,#12002B 0%%,#3B0764 55%%,#12002B 56%%)}
 .sol{left:880px;top:40px;width:300px;height:300px;border-radius:50%%;background:linear-gradient(180deg,#FFE66D,#FF2E88 70%%);-webkit-mask:repeating-linear-gradient(180deg,#000 0 22px,transparent 22px 30px);mask:repeating-linear-gradient(180deg,#000 0 22px,transparent 22px 30px)}
@@ -516,6 +518,27 @@ def html_de(k):
                   '<span class="check">✔</span> <b>2.</b> Encuentra la rima<br><span class="check">✔</span> <b>3.</b> Cuenta una historia<br>'
                   '<span class="check">✔</span> <b>4.</b> Remata fuerte</div><div class="dia">%s</div><div class="t">Entrena<b>con nosotros</b></div><div class="baj">%s</div>'
                   % (e(dia), e(bajada)))
+    elif k == 'tablero-nuevos':
+        css += """#c{background:#0A0F14}
+.red{inset:0;background:linear-gradient(rgba(24,211,184,.07) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(24,211,184,.07) 1px,transparent 1px) 0 0/30px 30px}
+.pantallas{left:740px;top:70px;display:grid;grid-template-columns:repeat(2,300px);gap:18px}
+.p{height:172px;border-radius:12px;background:#111A22;border:2px solid #1E3442;padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.5);text-transform:none}
+.p b{display:block;font:800 18px/1 Cartel,sans-serif;font-stretch:120%%;letter-spacing:.12em;text-transform:uppercase;color:#7FA6B8}
+.p span{display:block;font:400 64px/1.1 'Segoe UI Emoji','Noto Color Emoji',sans-serif;margin-top:10px}
+.p i{display:block;height:8px;border-radius:4px;background:#1E3442;margin-top:10px;overflow:hidden}
+.p i:after{content:'';display:block;height:100%%;width:var(--w);background:var(--c)}
+.t{left:70px;top:104px;font:400 128px/.95 Anton,sans-serif;color:#fff}
+.t b{display:block;font-weight:400;color:#18D3B8}
+.dia{left:74px;top:46px;font:700 30px/1 Barlow,sans-serif;letter-spacing:.26em;color:#18D3B8;display:flex;align-items:center;gap:14px}
+.dia:before{content:'';width:14px;height:14px;border-radius:50%%;background:#2EE67A;box-shadow:0 0 12px #2EE67A}
+.baj{left:76px;bottom:44px;font:800 22px/1 Cartel,sans-serif;font-stretch:125%%;letter-spacing:.12em;color:#9FB6C2}
+.logo{right:30px;top:12px;height:58px}.din{display:none}
+"""
+        # ⚠️ íconos y no números: la imagen es fija, y un número inventado se leería como un dato de hoy
+        datos_p = (('Anotados', '👥', '#18D3B8', '80%'), ('Con grupo', '✅', '#FFD21F', '60%'), ('Agendados', '📅', '#F01C8A', '40%'), ('Hechos', '🏁', '#9B7BFF', '70%'))
+        pant = ''.join('<div class="p"><b>%s</b><span style="color:%s">%s</span><i style="--w:%s;--c:%s"></i></div>' % (a, c, n, w, c) for a, n, c, w in datos_p)
+        cuerpo = ('<div class="red"></div><div class="pantallas">%s</div><div class="dia">%s</div><div class="t">Tablero<b>de nuevos</b></div>'
+                  '<div class="baj">%s</div>' % (pant, e(dia), e(bajada)))
     else:
         raise ValueError(k)
     etiqueta = 'Lo hostea ULAYA' if k.startswith('jul-') else 'Dinámica del día'

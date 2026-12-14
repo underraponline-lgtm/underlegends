@@ -3,7 +3,7 @@
 // de contenido rap a dinámicas y retos, eso que te dije, y muévelo a comunidad» (🎯˚┊dinamicas-y-retos).
 //
 // LO DECIDIDO (Dlx, 28/11/2026, en el chat):
-//   · UNA POR DÍA, con la rotación aprobada: lun Pluma y Versos · mar Rima con… · mié Completa la barra · jue Tema del día
+//   · UNA POR DÍA, con la rotación aprobada: lun Lápiz y Flow (era «Pluma y Versos») · mar Rima con… · mié Completa la barra · jue Tema del día
 //     · vie Punchline · sáb Contéstale · dom Doble sentido. La base es «Pluma y Versos» de The Cosmic Rap (una imagen con
 //     palabras, la rima debajo).
 //   · GANA EL PÚBLICO: 🔥 a las rimas (las tuyas no cuentan, ni las de los bots).
@@ -87,7 +87,9 @@ const DOBLE = ['banco', 'cola', 'gato', 'carta', 'llama', 'vela', 'nota', 'plant
 export const DIAS = [
   { k: 'doble', t: 'Doble sentido', emoji: '🎭', que: 'Una barra donde la palabra tenga DOS sentidos a la vez.',
     consigna: (r) => 'La palabra: **' + r(DOBLE) + '**' },
-  { k: 'pluma', t: 'Pluma y Versos', emoji: '🖋️', que: 'Una rima que use las cuatro palabras, en el orden que quieras.',
+  // ✏️ «Lápiz y Flow» se llamó «Pluma y Versos» hasta el 14/12/2026 (Dlx: «que esta dinámica tenga un nombre mejor»; el nombre
+  // lo eligió él). La `k` queda: está en el estado, los banners y los drops ya dados
+  { k: 'pluma', t: 'Lápiz y Flow', emoji: '✏️', que: 'Una rima que use las cuatro palabras, en el orden que quieras.',
     consigna: (r) => 'Las palabras: **' + r(PALABRAS, 4).join('** · **') + '**' },
   { k: 'rima', t: 'Rima con…', emoji: '🎯', que: 'Una barra que termine rimando con la palabra del día.',
     consigna: (r) => 'Rima con: **' + r(RIMAS) + '**' },
