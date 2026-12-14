@@ -10172,6 +10172,8 @@ export async function vigilar(env, servidores, dueno, dormido) {
     dormido || new Date().getUTCMinutes() % 5 !== 2 ? null : pedir('/dinamica-dc-vuelta', {}),
     // 🎮 y los juegos de ULAYA, cada minuto (apagados, leen una fila y se van). Ver bot/juegos_ulaya.js
     dormido ? null : pedir('/juegos-vuelta', {}),
+    // ⏰ el recordatorio de los eventos de nuevos agendados, 30 min antes (bot/nuevos.js `recordar()`); también de madrugada
+    new Date().getUTCMinutes() % 5 !== 3 ? null : pedir('/nuevos-recordar', {}),
     // ✍️ las impoescritas: armar con la cola, los turnos vencidos y las votaciones que cierran (apagadas, no hacen nada)
     dormido ? null : pedir('/escrita-vuelta', {}),
     // 🎯 «Busco batalla»: juntar a los de la cola de voz y avisar a los interesados (apagado, no hace nada)
@@ -12527,7 +12529,11 @@ export class Avisos {
       // 🐣 «¿cómo te fue?» y 🎙️ la rueda de los que conducen (sólo del Worker). Ver bot/nuevos.js
       if (ruta === '/nuevos-fb') return json(await NU.opinion(this, d, Date.now()));
       if (ruta === '/nuevos-host') return json(NU.host(this, d, Date.now()));
-      if (ruta === '/nuevos-panel') return json(await NU.panel(this, d));
+      if (ruta === '/nuevos-panel') return json(d && d.tablero ? await NU.publicarTablero(this, d) : await NU.panel(this, d));
+      // 📋 el tablero del equipo de nuevos (14/12/2026): agendar, y cerrar un agendado. Sólo del Worker, que pone quién y sus roles
+      if (ruta === '/nuevos-agendar') return json(await NU.agendar(this, d, Date.now()));
+      if (ruta === '/nuevos-agenda') return json(await NU.cerrarAgenda(this, d));
+      if (ruta === '/nuevos-recordar') return json({ ok: true, n: await NU.recordar(this, Date.now()) });
       // 🚪 el recibidor: una pregunta y «Lo recibo yo» (sólo del Worker: no están en `RUTAS`). Ver bot/recibidor.js
       if (ruta === '/recibidor-pedir') return json(RC.pedir(this, d, Date.now()));
       // 📬 el buzón: la ronda y lo que salió (el ciclo, por `/avisos/buzon` con su clave) y los botones del hilo (el Worker)

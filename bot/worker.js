@@ -6031,6 +6031,17 @@ export default {
       const [que, qg, lado, ap] = String((i.data && i.data.custom_id) || '').split(':');
       // ✅ el formulario de la verificación (`vdc:m:<país>[:e]`): ver bot/verificar_dc.js
       if (que === 'vdc') return VD.formulario(i, env, ctx, ayudaVD(env, ctx));
+      // 📋 «Agendar» del tablero de nuevos (`evn:agm-<actividad>`, 14/12/2026): el objeto mira el rol, publica el anuncio y
+      // pone al día el tablero y el panel. Ver bot/nuevos.js
+      if (que === 'evn' && /^agm-/.test(qg || '')) {
+        const esperarAg = frenado(idDe(i), 'click');
+        if (esperarAg) return espera(esperarAg);
+        const f = POS.leerModal(i);
+        const yo = idDe(i);
+        return pensandoYEditar(i, ctx, async () => V.avisoMsg(NU.agendarTxt(await alObjeto(env, 'nuevos-agendar', { act: qg.slice(4),
+          dia: f.dia, hora: f.hora, donde: f.donde, host: f.host, quien: yo, nombre: NU.nombreDe(i),
+          roles: (i.member && i.member.roles) || [], dueno: yo === DUENO }))));
+      }
       // 🙋📝 el formulario de «Presentarme» (`prs:m`): la presentación la publica el Worker. Ver bot/presentate.js
       if (que === 'prs') {
         const esperarPm = frenado(idDe(i), 'click');
@@ -6305,6 +6316,16 @@ export default {
         if (/^fb-/.test(quien)) {
           const [, ll, n] = quien.split('-');
           return pensandoYEditar(i, ctx, async () => V.avisoMsg(NU.opinionTxt(await alObjeto(env, 'nuevos-fb', { quien: yo, ll, n: Number(n) }))));
+        }
+        // 📋 el tablero del equipo (14/12/2026): «Agendar» abre el formulario; «Se hizo» y «Cancelar» cierran un agendado
+        if (/^ag-/.test(quien)) {
+          if (!NU.puedeTablero((i.member && i.member.roles) || [], yo === DUENO)) return aviso('🔒 El tablero es del equipo de nuevos, la directiva y los hosts.');
+          return new Response(JSON.stringify(NU.modalAgendar(quien.slice(3), NU.nombreDe(i))), { headers: { 'content-type': 'application/json' } });
+        }
+        if (/^(ok|x)-/.test(quien)) {
+          return pensandoYEditar(i, ctx, async () => V.avisoMsg(NU.agendarTxt(await alObjeto(env, 'nuevos-agenda', {
+            accion: quien.startsWith('ok-') ? 'hecho' : 'cancelar', id: Number(quien.split('-')[1]),
+            roles: (i.member && i.member.roles) || [], dueno: yo === DUENO }))));
         }
         if (quien === 'host' || /^conduzco-/.test(quien)) {
           return pensandoYEditar(i, ctx, async () => V.avisoMsg(NU.hostTxt(await alObjeto(env, 'nuevos-host', { quien: yo, nombre: NU.nombreDe(i),

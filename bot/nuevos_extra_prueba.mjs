@@ -66,6 +66,43 @@ else {
     'lo que contesta: los próximos (con los canales), y con «mal» que le van a escribir');
   NU.olvidar(o, C);
   ok(!sql.exec('SELECT 1 FROM nuevos_fb WHERE quien = ?', C).toArray().length, '«olvidarme» se lleva su opinión');
+
+  // ── 📋 el tablero del equipo (14/12/2026) ─────────────────────────────────────────────────────────────────────
+  const AHORA = Date.UTC(2026, 11, 14, 20);   // 14/12, 3 PM ET
+  const t20 = NU.aUnixET('20/12', '9 PM', AHORA);
+  ok(t20 === Date.UTC(2026, 11, 21, 2), '«20/12» y «9 PM» en hora del este son las 02:00 UTC del 21/12', new Date(t20).toISOString());
+  ok(NU.aUnixET('20/12', '21:30', AHORA) === Date.UTC(2026, 11, 21, 2, 30) && NU.aUnixET('5/7', '9 pm', AHORA) === Date.UTC(2027, 6, 6, 1),
+    'también «21:30», y en julio (horario de verano, UTC-4)');
+  ok(NU.aUnixET('2/1', '8 PM', AHORA) === Date.UTC(2027, 0, 3, 1) && NU.aUnixET('hoy', 'tarde', AHORA) === 0,
+    'una fecha que ya pasó es del año que viene; lo que no se entiende da 0');
+  ok(NU.accionValida('ag-comp') && NU.accionValida('ok-12') && NU.accionValida('x-3') && !NU.accionValida('ag-raro'),
+    'los botones del tablero son acciones válidas (y una actividad que no existe no)');
+  ok(NU.puedeTablero([HOST], false) && NU.puedeTablero(['858495852610715679'], false) && !NU.puedeTablero(['123'], false) && NU.puedeTablero([], true),
+    'el tablero lo tocan los hosts, la directiva y Dlx; otro rol no');
+  const md = NU.modalAgendar('cypher', 'Dash');
+  ok(md.type === 9 && md.data.custom_id === 'evn:agm-cypher' && md.data.components.length === 4 && md.data.components[3].component.value === 'Dash',
+    'el formulario: día, hora, dónde y quién conduce (con su nombre puesto)');
+  for (const q of [A, B, C]) sql.exec("INSERT OR REPLACE INTO nuevos_anot (quien, act, nombre, t) VALUES (?, 'cypher', ?, ?)", q, 'N' + q.slice(-1), AHORA);
+  est.set('nuevos_tablero', { canal: '700000000000000003', msg: '700000000000000004' });
+  posts.length = 0;
+  r = await NU.agendar(o, { act: 'cypher', dia: '20/12', hora: '9 PM', donde: 'cypher primeros pasos', host: 'Dash', nombre: 'Dash', quien: A,
+    roles: [HOST] }, AHORA);
+  const an = posts.find((x) => x.u.endsWith('/channels/700000000000000001/messages'));
+  ok(r.ok && r.avisados === 3 && an && an.cuerpo.allowed_mentions.users.length === 3 && V.textoV2(an.cuerpo).includes('<t:' + t20 / 1000 + ':F>'),
+    'agendar: el anuncio en el canal público menciona a los 3 anotados y lleva la hora en la zona de cada uno', JSON.stringify(r));
+  ok(posts.some((x) => x.u.endsWith('/messages/700000000000000004')) && JSON.stringify(posts.find((x) => x.u.endsWith('/messages/700000000000000004')).cuerpo).includes('evn:ok-'),
+    'y el tablero se edita con «Se hizo» y «Cancelar» del agendado');
+  r = await NU.agendar(o, { act: 'cypher', dia: '20/12', hora: '9 PM', quien: B, roles: ['123'] }, AHORA);
+  ok(r.estado === 'sin_rol', 'alguien sin rol no agenda');
+  posts.length = 0;
+  ok((await NU.recordar(o, t20 - 60 * 60000)) === 0 && (await NU.recordar(o, t20 - 20 * 60000)) === 1 && (await NU.recordar(o, t20 - 10 * 60000)) === 0,
+    'el recordatorio: no a la hora antes, sí a los 20 minutos, y una sola vez');
+  ok(V.textoV2(NU.panelMsg({ cypher: 3 }, NU.proximos(o, AHORA))).includes('Próximos'), 'el panel público muestra los próximos');
+  r = await NU.cerrarAgenda(o, { accion: 'hecho', id: 1, roles: [HOST] });
+  ok(r.estado === 'hecho' && !sql.exec("SELECT 1 FROM nuevos_anot WHERE act = 'cypher'").toArray().length,
+    '«Se hizo»: los que tuvieron su evento salen de la lista');
+  ok((await NU.cerrarAgenda(o, { accion: 'hecho', id: 1, roles: [HOST] })).estado === 'no_esta', 'cerrarlo dos veces no hace nada');
+  ok(!entra(NU.tableroMsg(NU.lista(o, AHORA), [])), 'el tablero entra en los topes de Discord');
 }
 
 console.log(fallas ? `\n  🔴 nuevos (extra): ${fallas} mal, ${bien} bien\n` : `\n  ✅ nuevos (extra): ${bien} bien\n`);
