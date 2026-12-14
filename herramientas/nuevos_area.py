@@ -11,8 +11,10 @@ QUÉ HACE:
   1. El rol de los recibidores (`ROL_RECIBIDOR` de bot/recibidor.js) pasa a llamarse «🐣﹒Equipo Nuevos»: el mismo rol, el
      mismo ID (el bot ya lo usa para «Lo recibo yo» y para la rueda de los que conducen), y se le suma a Dash.
   2. La categoría «🐣 ╣ EQUIPO NUEVOS», privada: la ven ese rol y la Directiva.
-  3. Adentro: el canal de avisos del recibidor que ya existía (se MUEVE, no se crea otro: conserva su historia y el bot lo
-     sigue encontrando por el nombre), «📋 tablero-nuevos» (sólo el bot escribe), «💬 chat-nuevos» y la voz «🔊 Reunión nuevos».
+  3. Adentro: «📋 tablero-nuevos» (sólo el bot escribe), «🔔 avisos-nuevos» (lo que el bot avisa: quién llegó, quién
+     pregunta, grupos completos; ver `aviso` en grabador/bienvenida.js), «💬 chat-nuevos» y la voz «🔊 Reunión nuevos».
+     ⚠️ EL RECIBIDOR NO SE MUEVE (Dlx, 14/12/2026): es público, arriba del LOBBY, para que el equipo salude a los nuevos;
+     el bot ya no escribe ahí.
   4. Publica el tablero (bot/nuevos.js `tableroMsg()`) y pone al día el panel público con «📅 Próximos».
 ⚠️ No borra nada ni le saca un rol a nadie.
 """
@@ -38,7 +40,7 @@ DIRECTIVA = '858495852610715679'
 DASH = 'crisdash30'
 ROL_NOMBRE = '🐣﹒Equipo Nuevos'
 CATEGORIA = '🐣 ╣ EQUIPO NUEVOS ════════'
-TABLERO, CHAT, VOZ = '╏📋╏tablero-nuevos', '╏💬╏chat-nuevos', '🔊 Reunión nuevos'
+TABLERO, AVISOS, CHAT, VOZ = '╏📋╏tablero-nuevos', '╏🔔╏avisos-nuevos', '╏💬╏chat-nuevos', '🔊 Reunión nuevos'
 VER, ESCRIBIR, HISTORIAL, CONECTAR, HABLAR = 1 << 10, 1 << 11, 1 << 16, 1 << 20, 1 << 21
 EQUIPO = VER | ESCRIBIR | HISTORIAL | CONECTAR | HABLAR
 
@@ -97,13 +99,8 @@ def main(argv):
             {'name': CATEGORIA, 'type': 4, 'permission_overwrites': priv, 'position': (central or {}).get('position', 0) + 1}), timeout=30))
         cat = r.json() if r is not None else {'id': '(nueva)'}
     # 3 · los canales
-    rec = next((c for c in canales if c['type'] == 0 and 'recibidor' in _n(c['name'])), None)
-    if rec and rec.get('parent_id') != cat['id']:
-        ow = [o for o in rec.get('permission_overwrites', []) if o['id'] != DIRECTIVA] + [{'id': DIRECTIVA, 'type': 0, 'allow': str(EQUIPO), 'deny': '0'}]
-        paso('«%s» se muda a la categoría (y la Directiva lo ve)' % rec['name'], lambda: s.patch('%s/channels/%s' % (API, rec['id']),
-                                                                                     data=json.dumps({'parent_id': cat['id'], 'permission_overwrites': ow}), timeout=30))
     tablero = None
-    for nombre, tipo, solo_bot in ((TABLERO, 0, True), (CHAT, 0, False), (VOZ, 2, False)):
+    for nombre, tipo, solo_bot in ((TABLERO, 0, True), (AVISOS, 0, False), (CHAT, 0, False), (VOZ, 2, False)):
         ya = next((c for c in canales if c['type'] == tipo and _n(c['name']) == _n(nombre)), None)
         if ya:
             tablero = ya if nombre == TABLERO else tablero

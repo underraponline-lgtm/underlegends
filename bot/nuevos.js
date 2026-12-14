@@ -41,6 +41,9 @@ import * as V from './vista.js';
 // 🎀 la decoración de DRA (28/11/2026): el título, el punto blanco de cada actividad, la línea (bot/deco.js). Los dos
 // paneles viven en DRA
 import * as D from './deco.js';
+// 🎨 las imágenes de abajo (14/12/2026, Dlx: «tiene que haber una imagen bonita ahí abajo… todo tiene que ser visualizado,
+// bonito»): `nuevos` para el panel y `nuevos-<actividad>` para el anuncio de cada evento agendado. Ver bot/banners_dra.py
+import { BANNERS } from './banners_dra.js';
 
 /**
  * 🎛️ LAS ACTIVIDADES: `id` (va en el botón y en la tabla: corto y para siempre), `emoji`, `nombre` y `grupo` (cada cuántos
@@ -174,7 +177,7 @@ function panelDe(k, cuentas, intro, pie, prox = []) {
   const filas = [];
   for (let j = 0; j < botones.length; j += 5) filas.push(botones.slice(j, j + 5));
   const g = GUILD_DRA;
-  return V.mensaje({ color: V.COLOR.verde, efimero: false, filas, dentro: [
+  return conImagen(V.mensaje({ color: V.COLOR.verde, efimero: false, filas, dentro: [
     V.T(D.titulo(k.nombre, { g, emoji: k.emoji, alt: true }) + '\n' + D.punto(intro, { g, emoji: D.e('mic', g) })),
     V.T(D.linea(g) + '\n' + D.puntos(lineas, { g }) + '\n' + D.linea(g) + '\n-# ' + pie),
     // 📅 los agendados (14/12/2026, Dlx: «debería parecerse a eventos hoy»): la hora en la zona de quien mira
@@ -183,7 +186,13 @@ function panelDe(k, cuentas, intro, pie, prox = []) {
       const s2 = Math.floor(Number(x.cuando) / 1000);
       return a.emoji + ' **' + a.nombre + '** · <t:' + s2 + ':F> · <t:' + s2 + ':R>' + (x.donde ? ' · ' + esc(x.donde) : '');
     }).join('\n'))] : []),
-  ] });
+  ] }), k.tipo === 'nuevos' ? BANNERS.nuevos : '', k.nombre);
+}
+
+/** 🎨 La imagen abajo de todo (después de los botones), como el anuncio de los 3.000. Sin imagen, el mensaje igual. Pura. */
+export function conImagen(m, url, que) {
+  if (url) m.components.push({ type: 12, items: [{ media: { url }, description: String(que || '').slice(0, 200) }] });
+  return m;
 }
 
 /** 🐣 El panel del canal, en V2 y público: `cuentas` es `{actividad: anotados}`. Lo arma el objeto al publicarlo y en cada cambio. */
@@ -764,10 +773,10 @@ export function anuncioMsg(x, estado = 'agendado') {
       : '📅 <t:' + s + ':F> · <t:' + s + ':R>\n' + (x.donde ? '📍 ' + esc(x.donde) + '\n' : '')
         + (x.host || x.hostn ? '🎙️ Conduce ' + (x.host ? '<@' + x.host + '>' : esc(x.hostn)) + '\n' : '')
         + '\n¿No puedes ir? Toca **Ya no puedo** en el panel y le dejas el lugar a otro.';
-  return V.mensaje({ color: estado === 'cancelado' ? V.COLOR.rojo : V.COLOR.verde, efimero: false,
+  return conImagen(V.mensaje({ color: estado === 'cancelado' ? V.COLOR.rojo : V.COLOR.verde, efimero: false,
     arriba: sonar && ids.length ? [ids.map((q) => '<@' + q + '>').join(' ')] : [],
     menciones: sonar ? { parse: [], users: ids.slice(0, 100) } : { parse: [] },
-    dentro: [V.T('### ' + titulo + '\n' + cuerpo)] });
+    dentro: [V.T('### ' + titulo + '\n' + cuerpo)] }), BANNERS['nuevos-' + x.act], a.nombre + ' para nuevos');
 }
 
 /** ✏️ Edita el tablero, si hay. Devuelve el estado de Discord (0 = nada). */

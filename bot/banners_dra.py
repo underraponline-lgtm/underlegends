@@ -65,6 +65,13 @@ DATOS.update({
     # 🐉 el Drop del día y 🛍️ la vitrina de la Tienda en Discord (las franjas `drop` y `vitrina` de antes)
     'drop': ('El drop del día', 'Dragón Drop', 'Ábrelo y mira qué te toca'),
     'vitrina': ('La Tienda', 'La vitrina', 'Cambia todos los días'),
+    # 🐣 «Para los nuevos» (14/12/2026, Dlx: «tiene que haber una imagen bonita ahí abajo… todo tiene que ser visualizado,
+    # bonito»): el del panel público y uno por actividad para el anuncio de cada evento agendado (bot/nuevos.js)
+    'nuevos': ('Sólo para los que empiezan', 'Para los nuevos', 'Anótate y te avisamos el día'),
+    'nuevos-comp': ('Evento de nuevos', 'Competencia', 'Tu primera llave'),
+    'nuevos-cypher': ('Evento de nuevos', 'Cypher', 'Rapear en ronda, sin presión'),
+    'nuevos-din': ('Evento de nuevos', 'Dinámica', 'Juegos de rima para soltarte'),
+    'nuevos-entr': ('Evento de nuevos', 'Entrenamiento', 'Aprende de los que ya compiten'),
 })
 
 
@@ -413,6 +420,102 @@ def html_de(k):
 """
         cuerpo = ('<div class="pared"></div><div class="estante"></div><i class="disco d1"></i><i class="disco d2"></i><i class="disco d3"></i><i class="disco d4"></i>'
                   '<div class="dia">%s</div><div class="neon">La vitrina</div><div class="sub">de hoy</div><div class="baj">%s</div>' % (e(dia), e(bajada)))
+    elif k == 'nuevos':
+        css += """#c{background:linear-gradient(180deg,#0B1B2B 0%%,#123A4A 45%%,#F2A65A 100%%)}
+.sol{left:980px;top:250px;width:420px;height:420px;border-radius:50%%;background:radial-gradient(circle,#FFE3A3 0%%,#F2A65A 55%%,transparent 72%%);opacity:.9}
+.estrellas{inset:0;background:radial-gradient(circle,#fff 0 1.2px,transparent 2px) 0 0/90px 70px,radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.6px) 40px 30px/130px 90px;-webkit-mask:linear-gradient(180deg,#000,transparent 55%%);mask:linear-gradient(180deg,#000,transparent 55%%)}
+.esc{display:flex;align-items:flex-end;gap:0;left:830px;bottom:0}
+.esc div{width:150px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:18px;font:400 58px/1 Anton,sans-serif;color:#0B1B2B;box-shadow:inset 0 6px 0 rgba(255,255,255,.35)}
+.esc div span{font:800 17px/1 Cartel,sans-serif;font-stretch:115%%;letter-spacing:.1em;margin-top:10px}
+.s1{height:110px;background:#18D3B8}.s2{height:180px;background:#FFD21F}.s3{height:250px;background:#F01C8A;color:#fff!important}.s4{height:320px;background:#9B7BFF;color:#fff!important}
+.brote{left:1285px;top:92px;width:90px;height:90px}
+.t{left:70px;top:110px;font:400 150px/.95 Anton,sans-serif;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+.t b{display:block;font-weight:400;color:#FFD21F}
+.dia{left:74px;top:46px;font:700 32px/1 Barlow,sans-serif;letter-spacing:.24em;color:#9BF2E4}
+.baj{left:76px;bottom:44px;font:800 24px/1 Cartel,sans-serif;font-stretch:125%%;letter-spacing:.1em;color:#0B1B2B;background:rgba(255,255,255,.85);padding:10px 16px}
+.logo{right:44px;top:30px;height:84px}.din{display:none}
+"""
+        cuerpo = ('<div class="sol"></div><div class="estrellas"></div>'
+                  '<div class="esc"><div class="s1">1<span>ENTRENA</span></div><div class="s2">2<span>DINÁMICA</span></div>'
+                  '<div class="s3">3<span>CYPHER</span></div><div class="s4">4<span>COMPITE</span></div></div>'
+                  '<svg class="brote" viewBox="0 0 90 90"><path d="M45 88V40" stroke="#1E9E4A" stroke-width="7" stroke-linecap="round"/>'
+                  '<path d="M45 52C20 50 12 30 14 14c22 0 32 16 31 38z" fill="#2EE67A"/><path d="M45 44c4-22 22-32 38-30 0 22-16 32-38 30z" fill="#1EC266"/></svg>'
+                  '<div class="dia">%s</div><div class="t">Para los<b>nuevos</b></div><div class="baj">%s</div>' % (e(dia), e(bajada)))
+    elif k == 'nuevos-comp':
+        css += """#c{background:#0C0A05}
+.oro{inset:0;background:radial-gradient(circle at 78%% 50%%,rgba(242,193,78,.35),transparent 55%%)}
+.llave{left:760px;top:40px;width:700px;height:420px}
+.copa{left:1270px;top:170px;width:150px;height:170px}
+.t{left:70px;top:100px;font:400 140px/.95 Anton,sans-serif;color:#fff}
+.t b{display:block;font-weight:400;color:#F2C14E}
+.dia{left:74px;top:44px;font:700 32px/1 Barlow,sans-serif;letter-spacing:.24em;color:#F2C14E}
+.baj{left:76px;bottom:44px;font:800 24px/1 Cartel,sans-serif;font-stretch:125%%;letter-spacing:.12em;color:#E8D9B0}
+.logo{right:44px;top:30px;height:76px}.din{display:none}
+"""
+        ys = [40, 120, 200, 280, 360, 440]
+        lineas = ''.join('<path d="M0 %d H120 V%d H240" />' % (a, (a + b) // 2) + '<path d="M0 %d H120" />' % b for a, b in ((60, 140), (220, 300)))
+        lineas += '<path d="M240 100 H330 V180 H420"/><path d="M240 260 H330 V180"/>'
+        nombres = ''.join('<rect x="0" y="%d" width="110" height="34" rx="4" fill="#1C1708" stroke="#F2C14E" stroke-width="2"/>' % (y - 17) for y in (60, 140, 220, 300))
+        llave = ('<svg class="llave" viewBox="0 0 520 360" fill="none" stroke="#F2C14E" stroke-width="4">%s%s'
+                 '<rect x="420" y="160" width="90" height="40" rx="6" fill="#F2C14E"/></svg>' % (nombres, lineas))
+        copa = ('<svg class="copa" viewBox="0 0 150 170"><path d="M30 10h90v40c0 35-20 55-45 55S30 85 30 50z" fill="#F2C14E"/>'
+                '<path d="M30 25H8c0 30 14 40 26 42M120 25h22c0 30-14 40-26 42" stroke="#F2C14E" stroke-width="8" fill="none"/>'
+                '<rect x="62" y="105" width="26" height="30" fill="#C89A2E"/><rect x="38" y="135" width="74" height="22" rx="4" fill="#F2C14E"/></svg>')
+        cuerpo = '<div class="oro"></div>%s%s<div class="dia">%s</div><div class="t">Competencia<b>para nuevos</b></div><div class="baj">%s</div>' % (
+            llave, copa, e(dia), e(bajada))
+    elif k == 'nuevos-cypher':
+        css += """#c{background:radial-gradient(circle at 75%% 50%%,#3A1366,#12061F 65%%)}
+.ronda{left:870px;top:30px;width:440px;height:440px}
+.t{left:70px;top:110px;font:400 150px/.95 Anton,sans-serif;color:#fff}
+.t b{display:block;font-weight:400;color:#C9A7FF}
+.dia{left:74px;top:46px;font:700 32px/1 Barlow,sans-serif;letter-spacing:.24em;color:#C9A7FF}
+.baj{left:76px;bottom:44px;font:800 24px/1 Cartel,sans-serif;font-stretch:125%%;letter-spacing:.12em;color:#fff}
+.logo{right:44px;top:30px;height:76px}.din{display:none}
+"""
+        import math
+        gente = ''
+        for i in range(8):
+            a = i * math.pi / 4
+            x, y = 220 + 170 * math.cos(a), 220 + 170 * math.sin(a)
+            gente += '<circle cx="%.0f" cy="%.0f" r="26" fill="#9B7BFF"/><path d="M%.0f %.0f q30 -36 60 0" fill="#9B7BFF"/>' % (x, y - 18, x - 30, y + 30)
+        ronda = ('<svg class="ronda" viewBox="0 0 440 440"><circle cx="220" cy="220" r="120" fill="none" stroke="#C9A7FF" stroke-width="3" stroke-dasharray="6 10"/>%s'
+                 '<rect x="204" y="160" width="32" height="70" rx="16" fill="#fff"/><rect x="217" y="230" width="6" height="60" fill="#fff"/>'
+                 '<path d="M190 205c0 26 60 26 60 0" stroke="#fff" stroke-width="5" fill="none"/></svg>' % gente)
+        cuerpo = '%s<div class="dia">%s</div><div class="t">Cypher<b>para nuevos</b></div><div class="baj">%s</div>' % (ronda, e(dia), e(bajada))
+    elif k == 'nuevos-din':
+        css += """#c{background:#062B1C}
+.puntos{inset:0;background:radial-gradient(circle,rgba(46,230,122,.25) 0 3px,transparent 4px) 0 0/34px 34px}
+.dado{width:170px;height:170px;border-radius:26px;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.dado i{position:absolute;width:30px;height:30px;border-radius:50%%;background:#0B0B0E}
+.d1{left:930px;top:80px;transform:rotate(-14deg)}.d2{left:1150px;top:220px;transform:rotate(12deg);background:#2EE67A}
+.carta{left:1210px;top:40px;width:150px;height:200px;border-radius:14px;background:#FFD21F;transform:rotate(16deg);box-shadow:0 14px 30px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font:400 90px/1 Anton,sans-serif;color:#0B0B0E}
+.t{left:70px;top:110px;font:400 150px/.95 Anton,sans-serif;color:#fff}
+.t b{display:block;font-weight:400;color:#2EE67A}
+.dia{left:74px;top:46px;font:700 32px/1 Barlow,sans-serif;letter-spacing:.24em;color:#2EE67A}
+.baj{left:76px;bottom:44px;font:800 24px/1 Cartel,sans-serif;font-stretch:125%%;letter-spacing:.12em;color:#D6FBE6}
+.logo{right:44px;bottom:30px;height:76px}.din{display:none}
+"""
+        cara = lambda ps: ''.join('<i style="left:%dpx;top:%dpx"></i>' % p for p in ps)  # noqa: E731
+        cuerpo = ('<div class="puntos"></div><div class="dado d1">%s</div><div class="dado d2">%s</div><div class="carta">?</div>'
+                  '<div class="dia">%s</div><div class="t">Dinámica<b>para nuevos</b></div><div class="baj">%s</div>'
+                  % (cara([(30, 30), (110, 30), (70, 70), (30, 110), (110, 110)]), cara([(30, 30), (110, 110), (70, 70)]), e(dia), e(bajada)))
+    elif k == 'nuevos-entr':
+        css += """#c{background:#EAF2FF;color:#0B1E3A}
+.cuad{inset:0;background:linear-gradient(rgba(31,111,224,.12) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(31,111,224,.12) 1px,transparent 1px) 0 0/40px 40px}
+.pizarra{left:820px;top:50px;width:600px;height:380px;background:#fff;border:6px solid #0B1E3A;border-radius:10px;box-shadow:10px 10px 0 #1F6FE0}
+.pasos{left:860px;top:90px;width:520px;font:800 30px/1.7 Cartel,sans-serif;font-stretch:110%%;text-transform:none;color:#0B1E3A}
+.pasos b{color:#1F6FE0}
+.check{color:#1E9E4A}
+.t{left:70px;top:110px;font:400 140px/.95 Anton,sans-serif;color:#0B1E3A}
+.t b{display:block;font-weight:400;color:#1F6FE0}
+.dia{left:74px;top:46px;font:700 32px/1 Barlow,sans-serif;letter-spacing:.24em;color:#1F6FE0}
+.baj{left:76px;bottom:44px;font:800 24px/1 Cartel,sans-serif;font-stretch:125%%;letter-spacing:.12em;color:#0B1E3A}
+.logo{right:24px;top:10px;height:60px;filter:invert(1) drop-shadow(0 2px 4px rgba(0,0,0,.3))}.din{display:none}
+"""
+        cuerpo = ('<div class="cuad"></div><div class="pizarra"></div><div class="pasos"><span class="check">✔</span> <b>1.</b> Escucha el beat<br>'
+                  '<span class="check">✔</span> <b>2.</b> Encuentra la rima<br><span class="check">✔</span> <b>3.</b> Cuenta una historia<br>'
+                  '<span class="check">✔</span> <b>4.</b> Remata fuerte</div><div class="dia">%s</div><div class="t">Entrena<b>con nosotros</b></div><div class="baj">%s</div>'
+                  % (e(dia), e(bajada)))
     else:
         raise ValueError(k)
     etiqueta = 'Lo hostea ULAYA' if k.startswith('jul-') else 'Dinámica del día'
