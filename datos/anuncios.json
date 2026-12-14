@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-14T22:56:42+00:00",
+ "cuando": "2026-12-14T23:19:36+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9717,6 +9717,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "meta 🇲🇽",
+   "quien": "1hlis",
+   "discord_id": "1472087651816571022",
+   "msg_id": "1582173066245705931",
+   "cuando": "2026-12-14T23:10:54"
+  },
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "Thaniel 🇻🇪",
+   "quien": "than1el__",
+   "discord_id": "1400122840606441603",
+   "msg_id": "1582172249106939987",
+   "cuando": "2026-12-14T23:07:39"
+  },
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "NUMBER 🇻🇪",
+   "quien": "numbyng",
+   "discord_id": "1310075576991875144",
+   "msg_id": "1582172092609208421",
+   "cuando": "2026-12-14T23:07:02"
+  },
   {
    "servidor": "DW",
    "canal": "「📜」INSCRIPCIONES",
@@ -45689,33 +45716,6 @@
    "discord_id": "1564834243039731832",
    "msg_id": "1568825008422125620",
    "cuando": "2026-11-08T03:10:29"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Guess 🇦🇷",
-   "quien": "sinergiabreak",
-   "discord_id": "1515482513106272366",
-   "msg_id": "1568824016683139105",
-   "cuando": "2026-11-08T03:06:32"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "gus 🇺🇾",
-   "quien": "agusdema",
-   "discord_id": "989640104765177956",
-   "msg_id": "1568823964640354316",
-   "cuando": "2026-11-08T03:06:20"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Park-Ji Sung🇰🇷",
-   "quien": "fullylo4ded",
-   "discord_id": "979878316846768139",
-   "msg_id": "1568823512616144981",
-   "cuando": "2026-11-08T03:04:32"
   }
  ]
 }

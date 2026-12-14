@@ -1,6 +1,6 @@
 {
  "_leeme": "Las ligas de los servidores: cada batalla y su resultado, y la tabla que sale de eso. Lo arma bot/ligas.py en cada corrida; las reglas viven ahí. Sin los mensajes: el repo es público. `batallas`: [id del mensaje, instante, jornada, a, b, ganador (vacío: pendiente), directa|replica, extras]. Las batallas con resultado cuentan como duelos (Ranking Duelos y Win%; el Score no). `flyer`: el último afiche de su canal de anuncios, re-alojado en R2 (`url`); `prox`: la próxima fecha que anunció (`d` el día, `t` el instante si lo dijo). Desde el 17/10/2026: `ptb` {id de la batalla: [PTB de a, de b]}, `flyers` (la galería, en R2), `staff` [[discord_id, nombre, mensajes en anuncios, en veredictos, último]] y `nov` (lo nuevo de las últimas horas, para «Seguir la liga»). Desde el 11/11/2026: `temps` [{t, c, n, msg, p, ult, desde}] (cada campeón que anunció su servidor: cierra esa temporada), `tn` (el número de la temporada que juega, si lo dice), `cerrada` {t} (sus canales ya no están) y, arriba, `nuevas` (las ligas que el bot encontró solo: `fam` vacío hasta que un lector entienda sus veredictos). Desde el 20/11/2026, `alarmas` {liga: {que, desde, n, c}}: la liga que no cierra sus batallas (`cero`) o cierra mucho menos que las de su lector (`bajo`), ya avisada a Logs.",
- "t": "2026-12-14T23:05:56Z",
+ "t": "2026-12-14T23:25:51Z",
  "ligas": {
   "fmh-albiceleste": {
    "n": "FMH Albiceleste",
@@ -6672,6 +6672,16 @@
      "ZETA",
      "replica",
      ""
+    ],
+    [
+     "1582175408827142167",
+     "2026-12-14T23:20:12Z",
+     null,
+     "FAZER",
+     "PARTIM",
+     "PARTIM",
+     "directa",
+     ""
     ]
    ],
    "tabla": [
@@ -6689,9 +6699,9 @@
     ],
     [
      "PARTIM",
-     7,
-     5,
-     15
+     8,
+     6,
+     18
     ],
     [
      "ZETA",
@@ -6725,7 +6735,7 @@
     ],
     [
      "FAZER",
-     8,
+     9,
      1,
      6
     ],
@@ -6914,6 +6924,10 @@
     "1582169636248616970": [
      122.0,
      121.5
+    ],
+    "1582175408827142167": [
+     126.0,
+     138.0
     ]
    },
    "flyers": [
@@ -7035,8 +7049,8 @@
      "847124099243180042",
      "gxbrrlaljndrr",
      0,
-     12,
-     "2026-12-14T22:57:16Z"
+     14,
+     "2026-12-14T23:20:12Z"
     ],
     [
      "694719521461764126",
@@ -7074,6 +7088,14 @@
      "que": "res",
      "ids": [
       "1582169636248616970"
+     ]
+    },
+    {
+     "id": "r:snake-generations:1582175408827142167",
+     "t": "2026-12-14T23:26:26Z",
+     "que": "res",
+     "ids": [
+      "1582175408827142167"
      ]
     }
    ]
@@ -7551,14 +7573,14 @@
      "847124099243180042",
      "gxbrrlaljndrr",
      0,
-     20,
+     18,
      "2026-12-09T18:31:31Z"
     ],
     [
      "694719521461764126",
      "Jothazé",
      0,
-     13,
+     12,
      "2026-11-30T02:49:19Z"
     ],
     [
@@ -13148,6 +13170,16 @@
      null,
      "SHADOW",
      "ISMEL",
+     "SHADOW",
+     "directa",
+     ""
+    ],
+    [
+     "1582172411313524757",
+     "2026-12-14T23:08:18Z",
+     null,
+     "NOBU",
+     "ISMEL",
      "",
      "",
      ""
@@ -13157,6 +13189,12 @@
     [
      "MAKMA",
      2,
+     2,
+     6
+    ],
+    [
+     "SHADOW",
+     3,
      2,
      6
     ],
@@ -13185,12 +13223,6 @@
      3
     ],
     [
-     "SHADOW",
-     2,
-     1,
-     3
-    ],
-    [
      "LIZENNIN",
      1,
      1,
@@ -13207,6 +13239,12 @@
      1,
      0,
      1
+    ],
+    [
+     "ISMEL",
+     1,
+     0,
+     0
     ],
     [
      "MARTÍNEZ",
@@ -13347,8 +13385,8 @@
      "1577016388894064833",
      "Nobucito",
      32,
-     5,
-     "2026-12-14T22:54:03Z"
+     7,
+     "2026-12-14T23:08:18Z"
     ],
     [
      "1548906948307451906",
@@ -13372,6 +13410,14 @@
      "que": "res",
      "ids": [
       "1581861918178545818"
+     ]
+    },
+    {
+     "id": "r:lkr-fms-argentina:1582168827150602243",
+     "t": "2026-12-14T23:26:45Z",
+     "que": "res",
+     "ids": [
+      "1582168827150602243"
      ]
     }
    ]
