@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-14T17:40:31+00:00",
+ "cuando": "2026-12-14T17:56:52+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9405,6 +9405,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "FMS",
+   "canal": "📢・anuncios",
+   "tit": "Gente, Hay nuevo jurado para fms chile, es , a partir de ahora, para las batallas de su jo",
+   "tx": "",
+   "cuando": "2026-12-14T17:40:51",
+   "msg_id": "1582090005008875561",
+   "link": "https://discord.com/channels/1576312192322773173/1576320758165016587/1582090005008875561"
+  },
+  {
    "servidor": "SGR",
    "canal": "【📌】Anuncios",
    "tit": "_🔴 𝐄𝐍 𝐕𝐈𝐕𝐎",
@@ -9466,15 +9475,6 @@
    "cuando": "2026-12-13T23:28:52",
    "msg_id": "1581815200607244400",
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1581815200607244400"
-  },
-  {
-   "servidor": "FMS",
-   "canal": "📢・anuncios",
-   "tit": "Hay cupos para reemplazar a un frestyler en a Leonar, hablenmen al md, sean activos por fa",
-   "tx": "",
-   "cuando": "2026-12-13T18:03:02",
-   "msg_id": "1581733201158869004",
-   "link": "https://discord.com/channels/1576312192322773173/1576320758165016587/1581733201158869004"
   },
   {
    "servidor": "FFA",
