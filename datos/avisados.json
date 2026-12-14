@@ -6508,7 +6508,7 @@
    "Trot": 13
   },
   "fecha": "11/10",
-  "firma": "3ba5378ad55ca6b5",
+  "firma": "1e413182d7eadc67",
   "msg": "1558907910707224587",
   "nombre": "RED BULL NACIONAL ESPAÑA T.5",
   "num": 448,
@@ -24581,7 +24581,7 @@
    "Vilca": 1
   },
   "fecha": "22/10",
-  "firma": "a7a9aa6dbec62043",
+  "firma": "f998bafb6057dfcf",
   "msg": "1564147714000953499",
   "nombre": "GG SANGRERAP 4",
   "num": 525,
@@ -45947,7 +45947,7 @@
    "crakero": 8
   },
   "fecha": "12/11",
-  "firma": "01ac49e54d1b44b6",
+  "firma": "826b406499a1f40e",
   "msg": "1570581400896278600",
   "nombre": "- LIGA INMORTAL -",
   "num": 625,
@@ -47419,7 +47419,7 @@
    "jazi": 2
   },
   "fecha": "13/11",
-  "firma": "19f786286534f043",
+  "firma": "0fdaf8ecfb9c4210",
   "msg": "1570957683136139355",
   "nombre": "SNAKE INSIGNIA 8 8",
   "num": 631,
@@ -76910,6 +76910,278 @@
     "Saiko",
     "Octavos",
     1250
+   ]
+  ],
+  "v": 2
+ },
+ "791": {
+  "antes": {
+   "Fin": [
+    136,
+    194,
+    false
+   ],
+   "Geoka": [
+    23,
+    23,
+    false
+   ],
+   "K-Oz": [
+    940,
+    933,
+    true
+   ],
+   "LAST": [
+    56,
+    65,
+    false
+   ],
+   "Liam": [
+    133,
+    188,
+    false
+   ],
+   "Monet": [
+    306,
+    84,
+    true
+   ],
+   "Sosa": [
+    164,
+    268,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Geoka",
+    "LAST",
+    "Geoka"
+   ],
+   [
+    "Monet",
+    "K-Oz",
+    "Monet"
+   ],
+   [
+    "Fin",
+    "Liam",
+    "Fin"
+   ],
+   [
+    "Sosa",
+    "Dominic 🇲🇽",
+    "Sosa"
+   ],
+   [
+    "Geoka",
+    "Monet",
+    "Geoka"
+   ],
+   [
+    "Fin",
+    "Sosa",
+    "Fin"
+   ],
+   [
+    "Geoka",
+    "Fin",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "Fin": 8,
+   "Geoka": 52,
+   "K-Oz": 1,
+   "LAST": 34,
+   "Liam": 10,
+   "Monet": 18,
+   "Sosa": 6
+  },
+  "fecha": "16/11",
+  "nombre": "SUPREMACIA 1",
+  "num": 791,
+  "participantes": 8,
+  "sello": {},
+  "sv": "CEU",
+  "t": "2026-12-14T05:25:22Z",
+  "tabla": [
+   [
+    "Geoka",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Fin",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Monet",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Sosa",
+    "Semifinal",
+    3500
+   ],
+   [
+    "LAST",
+    "Cuartos",
+    2000
+   ],
+   [
+    "K-Oz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Liam",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominic 🇲🇽",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "792": {
+  "antes": {
+   "Adriagner": [
+    39,
+    43,
+    false
+   ],
+   "Calíz": [
+    37,
+    41,
+    false
+   ],
+   "LAST": [
+    56,
+    65,
+    false
+   ],
+   "Mosquitrap 🦟": [
+    331,
+    155,
+    true
+   ],
+   "Player": [
+    66,
+    81,
+    false
+   ],
+   "TøKīØ🦠🧠": [
+    34,
+    37,
+    false
+   ],
+   "Under": [
+    317,
+    122,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "TøKīØ🦠🧠",
+    "Calíz",
+    "TøKīØ🦠🧠"
+   ],
+   [
+    "Under",
+    "LAST",
+    "Under"
+   ],
+   [
+    "Player",
+    "Adriagner",
+    "Player"
+   ],
+   [
+    "Mosquitrap 🦟",
+    "L 🇨🇴",
+    "Mosquitrap 🦟"
+   ],
+   [
+    "Under",
+    "TøKīØ🦠🧠",
+    "Under"
+   ],
+   [
+    "Mosquitrap 🦟",
+    "Player",
+    "Mosquitrap 🦟"
+   ],
+   [
+    "Under",
+    "Mosquitrap 🦟",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "Adriagner": 37,
+   "Calíz": 50,
+   "LAST": 34,
+   "Mosquitrap 🦟": 9,
+   "Player": 24,
+   "TøKīØ🦠🧠": 23,
+   "Under": 18
+  },
+  "fecha": "16/11",
+  "nombre": "(sin titulo) 9:34 PM",
+  "num": 792,
+  "participantes": 8,
+  "sello": {},
+  "sv": "LKR",
+  "t": "2026-12-14T05:25:23Z",
+  "tabla": [
+   [
+    "Under",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Mosquitrap 🦟",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Player",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "LAST",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Adriagner",
+    "Cuartos",
+    2000
+   ],
+   [
+    "L 🇨🇴",
+    "Cuartos",
+    2000
    ]
   ],
   "v": 2

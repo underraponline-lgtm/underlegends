@@ -82415,5 +82415,267 @@
    "org": "juega",
    "v": 1
   }
+ },
+ "791": {
+  "dia": "2026-11-16",
+  "escala": "8-15",
+  "fecha": "16/11",
+  "links": [
+   "https://discord.com/channels/1513624656538636459/1518202754294612028/1571995008217911299"
+  ],
+  "n": 791,
+  "nombre": "SUPREMACIA 1",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Geoka",
+       "LAST"
+      ],
+      "Geoka",
+      ""
+     ],
+     [
+      [
+       "Monet",
+       "K-Oz"
+      ],
+      "Monet",
+      ""
+     ],
+     [
+      [
+       "Fin",
+       "Liam"
+      ],
+      "Fin",
+      ""
+     ],
+     [
+      [
+       "Sosa",
+       "Dominic 🇲🇽"
+      ],
+      "Sosa",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Geoka",
+       "Monet"
+      ],
+      "Geoka",
+      ""
+     ],
+     [
+      [
+       "Fin",
+       "Sosa"
+      ],
+      "Fin",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Geoka",
+       "Fin"
+      ],
+      "",
+      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "CEU",
+  "tabla": [
+   [
+    "Fin",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Geoka",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Monet",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Sosa",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Dominic 🇲🇽",
+    "Cuartos",
+    2000
+   ],
+   [
+    "K-Oz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "LAST",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Liam",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 30,
+   "v": 1
+  }
+ },
+ "792": {
+  "dia": "2026-11-16",
+  "escala": "8-15",
+  "fecha": "16/11",
+  "links": [
+   "https://discord.com/channels/1558611504046153750/1558611505040064607/1572077418926047346"
+  ],
+  "n": 792,
+  "nombre": "(sin titulo) 9:34 PM",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "TøKīØ🦠🧠",
+       "Calíz"
+      ],
+      "TøKīØ🦠🧠",
+      ""
+     ],
+     [
+      [
+       "Under",
+       "LAST"
+      ],
+      "Under",
+      ""
+     ],
+     [
+      [
+       "Player",
+       "Adriagner"
+      ],
+      "Player",
+      ""
+     ],
+     [
+      [
+       "Mosquitrap 🦟",
+       "L 🇨🇴"
+      ],
+      "Mosquitrap 🦟",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Under",
+       "TøKīØ🦠🧠"
+      ],
+      "Under",
+      ""
+     ],
+     [
+      [
+       "Mosquitrap 🦟",
+       "Player"
+      ],
+      "Mosquitrap 🦟",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Under",
+       "Mosquitrap 🦟"
+      ],
+      "",
+      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "LKR",
+  "tabla": [
+   [
+    "Mosquitrap 🦟",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Under",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Player",
+    "Semifinal",
+    3500
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Adriagner",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "L 🇨🇴",
+    "Cuartos",
+    2000
+   ],
+   [
+    "LAST",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 7,
+   "v": 1
+  }
  }
 }

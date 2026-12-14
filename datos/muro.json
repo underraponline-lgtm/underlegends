@@ -591,6 +591,10 @@
 "rg": "C",
 "c": []
 },
+"monet": {
+"rg": "C",
+"c": []
+},
 "gocho": {
 "rg": "C",
 "c": []
@@ -602,6 +606,10 @@
 "servidor",
 "temporada"
 ]
+},
+"mosquitrap": {
+"rg": "",
+"c": []
 },
 "lvel": {
 "rg": "E",
@@ -651,10 +659,6 @@
 ]
 },
 "jj": {
-"rg": "C",
-"c": []
-},
-"monet": {
 "rg": "C",
 "c": []
 },
@@ -909,10 +913,6 @@
 "rg": "",
 "c": []
 },
-"oriuz": {
-"rg": "D",
-"c": []
-},
 "andy": {
 "rg": "",
 "c": [
@@ -921,16 +921,20 @@
 "temporada"
 ]
 },
+"oriuz": {
+"rg": "D",
+"c": []
+},
+"under": {
+"rg": "",
+"c": []
+},
 "presagio": {
 "rg": "",
 "c": [
 "servidor",
 "temporada"
 ]
-},
-"under": {
-"rg": "",
-"c": []
 },
 "leyenda": {
 "rg": "E",
@@ -1134,11 +1138,14 @@
 "rg": "",
 "c": []
 },
-"lambroggini": {
+"fin": {
 "rg": "",
-"c": []
+"c": [
+"servidor",
+"temporada"
+]
 },
-"mosquitrap": {
+"lambroggini": {
 "rg": "",
 "c": []
 },
@@ -1273,6 +1280,14 @@
 "rg": "",
 "c": []
 },
+"liam": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "senticide": {
 "rg": "",
 "c": []
@@ -1341,14 +1356,6 @@
 "temporada"
 ]
 },
-"liam": {
-"rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "mark98": {
 "rg": "",
 "c": []
@@ -1372,13 +1379,6 @@
 "rg": "",
 "c": [
 "servidor"
-]
-},
-"fin": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
 ]
 },
 "berrun": {
@@ -9125,7 +9125,7 @@
 "melomaniaco": 0,
 "0223": 1,
 "riolu": 0,
-"under": 0,
+"under": 1,
 "valdoza": 0,
 "ortiz": 0,
 "dantemx": 0,
@@ -9177,7 +9177,7 @@
 "saiko": 0,
 "afinn": 0,
 "keozz": 0,
-"fin": 1,
+"fin": 2,
 "compare": 0,
 "matmc": 0,
 "thaniel": 0,

@@ -11241,7 +11241,7 @@
     "Geoka": [
      1,
      0,
-     8,
+     2,
      0,
      0
     ],
@@ -11325,7 +11325,7 @@
     "K-Oz": [
      0,
      0,
-     16,
+     8,
      0,
      0
     ],
@@ -11403,6 +11403,13 @@
      1,
      0,
      1,
+     0,
+     0
+    ],
+    "L 🇨🇴": [
+     0,
+     0,
+     8,
      0,
      0
     ],
@@ -11620,6 +11627,13 @@
      1,
      0,
      1,
+     0,
+     0
+    ],
+    "Monet": [
+     0,
+     0,
+     4,
      0,
      0
     ],
@@ -11854,6 +11868,13 @@
      0,
      0
     ],
+    "Sosa": [
+     0,
+     0,
+     4,
+     0,
+     0
+    ],
     "Soulb": [
      1,
      0,
@@ -11928,6 +11949,20 @@
      1,
      0,
      1,
+     0,
+     0
+    ],
+    "TøKīØ🦠🧠": [
+     0,
+     0,
+     4,
+     0,
+     0
+    ],
+    "Under": [
+     0,
+     0,
+     2,
      0,
      0
     ],
@@ -12429,16 +12464,6 @@
       "CH"
      ]
     },
-    "Calíz": {
-     "d": [
-      0,
-      6
-     ],
-     "s": [
-      "FFA",
-      "LKR"
-     ]
-    },
     "Chente": {
      "d": [
       5
@@ -12446,12 +12471,6 @@
      "s": [
       "FDS",
       "FFA"
-     ]
-    },
-    "Choco": {
-     "d": [],
-     "s": [
-      "DDS"
      ]
     },
     "Cinexfilo": {
@@ -12512,6 +12531,15 @@
       "DDS"
      ]
     },
+    "Dominic 🇲🇽": {
+     "d": [
+      0
+     ],
+     "s": [
+      "CEU",
+      "DDS"
+     ]
+    },
     "Dominick": {
      "d": [
       0,
@@ -12567,7 +12595,7 @@
      ],
      "s": [
       "LKR",
-      "URBF"
+      "CEU"
      ]
     },
     "Fisics": {
@@ -12638,6 +12666,13 @@
       "FFA"
      ]
     },
+    "K-Oz": {
+     "d": [],
+     "s": [
+      "CEU",
+      "WOF"
+     ]
+    },
     "K1NGT0": {
      "d": [],
      "s": [
@@ -12686,9 +12721,17 @@
       "CH"
      ]
     },
+    "L 🇨🇴": {
+     "d": [
+      0
+     ],
+     "s": [
+      "LKR"
+     ]
+    },
     "LAST": {
      "d": [
-      3,
+      0,
       6
      ],
      "s": [
@@ -12705,11 +12748,12 @@
     },
     "Liam": {
      "d": [
+      0,
       6
      ],
      "s": [
       "LKR",
-      "DDS"
+      "CEU"
      ]
     },
     "Lord Viruzz": {
@@ -12836,11 +12880,21 @@
       "DDF"
      ]
     },
+    "Monet": {
+     "d": [
+      0,
+      1
+     ],
+     "s": [
+      "LKR",
+      "CEU"
+     ]
+    },
     "Mosquitrap 🦟": {
      "d": [],
      "s": [
-      "FFA",
-      "LKR"
+      "LKR",
+      "FFA"
      ]
     },
     "NC": {
@@ -12940,7 +12994,7 @@
      ],
      "s": [
       "FFA",
-      "WOF"
+      "LKR"
      ]
     },
     "Provenza": {
@@ -13014,6 +13068,13 @@
       "FFA"
      ]
     },
+    "Sosa": {
+     "d": [],
+     "s": [
+      "WOF",
+      "CEU"
+     ]
+    },
     "Soulb": {
      "d": [
       3,
@@ -13075,6 +13136,16 @@
      "s": [
       "WOF",
       "CEU"
+     ]
+    },
+    "Under": {
+     "d": [
+      0,
+      6
+     ],
+     "s": [
+      "LKR",
+      "WOF"
      ]
     },
     "Valen": {
@@ -13306,7 +13377,7 @@
      0
     ],
     "Abyssus": [
-     "Zignos",
+     "Geoka",
      "escena",
      null,
      0
@@ -13450,7 +13521,7 @@
      0
     ],
     "BENJI": [
-     "Dios",
+     "Monet",
      "escena",
      null,
      0
@@ -13559,14 +13630,9 @@
      0
     ],
     "Cajita": [
-     "ONZASS",
-     "revancha",
-     [
-      454,
-      "FFA",
-      "12/10",
-      "cuartos"
-     ],
+     "Sosa",
+     "escena",
+     null,
      0
     ],
     "Calíz": [
@@ -13581,7 +13647,7 @@
      0
     ],
     "Campoi": [
-     "Liam",
+     "Sosa",
      "escena",
      null,
      0
@@ -13610,7 +13676,7 @@
      0
     ],
     "Chale": [
-     "Liam",
+     "Sosa",
      "escena",
      null,
      0
@@ -13657,7 +13723,7 @@
      0
     ],
     "Cinexfilo": [
-     "Mathhias",
+     "Under",
      "escena",
      null,
      0
@@ -13787,7 +13853,7 @@
      0
     ],
     "Dominic": [
-     "Liam",
+     "Sosa",
      "escena",
      null,
      0
@@ -13883,9 +13949,14 @@
      0
     ],
     "El felpudo 974 🇨🇫": [
-     "Choco",
-     "escena",
-     null,
+     "Dominic 🇲🇽",
+     "revancha",
+     [
+      652,
+      "DDS",
+      "16/11",
+      "cuartos"
+     ],
      0
     ],
     "El felpudo 🇨🇳": [
@@ -13941,7 +14012,7 @@
      0
     ],
     "Enkidu": [
-     "Liam",
+     "Sosa",
      "escena",
      null,
      0
@@ -13965,14 +14036,9 @@
      0
     ],
     "Evangeline": [
-     "Panchok",
-     "revancha",
-     [
-      589,
-      "DDF",
-      "08/11",
-      "cuartos"
-     ],
+     "Liam",
+     "escena",
+     null,
      0
     ],
     "Eze": [
@@ -14023,7 +14089,7 @@
      0
     ],
     "Fin": [
-     "1200",
+     "Liam",
      "escena",
      null,
      0
@@ -14240,13 +14306,13 @@
      0
     ],
     "JEIXDER": [
-     "Jupiter",
+     "Gus",
      "escena",
      null,
      0
     ],
     "Jank": [
-     "Liam",
+     "Sosa",
      "escena",
      null,
      0
@@ -14304,7 +14370,7 @@
      0
     ],
     "K-Oz": [
-     "Afinnpapa",
+     "Dominic 🇲🇽",
      "escena",
      null,
      0
@@ -14333,7 +14399,7 @@
      0
     ],
     "KOJIRO": [
-     "Cinexfilo",
+     "L 🇨🇴",
      "escena",
      null,
      0
@@ -14419,7 +14485,7 @@
      0
     ],
     "Kourier": [
-     "Tmax Turbo [PN]",
+     "Liam",
      "escena",
      null,
      0
@@ -14465,13 +14531,13 @@
      0
     ],
     "L 🇨🇴": [
-     "Cinexfilo",
+     "Mosquitrap 🦟",
      "escena",
      null,
      0
     ],
     "LAST": [
-     "mats",
+     "Lvel",
      "escena",
      null,
      0
@@ -14614,7 +14680,7 @@
      0
     ],
     "Lord Viruzz": [
-     "Paria",
+     "Lvel",
      "escena",
      null,
      0
@@ -14666,13 +14732,13 @@
      0
     ],
     "MAT MC": [
-     "Liam",
+     "Raizer",
      "escena",
      null,
      0
     ],
     "MCNadie": [
-     "Mosquitrap 🦟",
+     "Ariaxer",
      "escena",
      null,
      0
@@ -14773,7 +14839,7 @@
      0
     ],
     "Marcos": [
-     "Calíz",
+     "Majiztral",
      "escena",
      null,
      0
@@ -14853,7 +14919,7 @@
      0
     ],
     "Mc dl": [
-     "Shadow",
+     "Monet",
      "escena",
      null,
      0
@@ -14888,7 +14954,7 @@
      0
     ],
     "Minis": [
-     "Inhuman",
+     "XMILE",
      "escena",
      null,
      0
@@ -14927,13 +14993,13 @@
      0
     ],
     "Mosquitrap 🦟": [
-     "Ariaxer",
+     "Jupiter",
      "escena",
      null,
      0
     ],
     "Motera": [
-     "1200",
+     "Under",
      "escena",
      null,
      0
@@ -14956,7 +15022,7 @@
      0
     ],
     "NEXOR": [
-     "Cinexfilo",
+     "L 🇨🇴",
      "escena",
      null,
      0
@@ -15060,7 +15126,7 @@
      0
     ],
     "PAPA DE TOALLIN": [
-     "Afinnpapa",
+     "K-Oz",
      "escena",
      null,
      0
@@ -15368,7 +15434,7 @@
      0
     ],
     "Showsero🇬🇵": [
-     "Calíz",
+     "Monet",
      "escena",
      null,
      0
@@ -15577,7 +15643,7 @@
      0
     ],
     "Under": [
-     "Player",
+     "Cinexfilo",
      "escena",
      null,
      0
@@ -15767,7 +15833,7 @@
      0
     ],
     "ZiarKI": [
-     "Akuseru",
+     "Sosa",
      "escena",
      null,
      0
@@ -15909,7 +15975,7 @@
      0
     ],
     "fosa": [
-     "Liam",
+     "Sosa",
      "escena",
      null,
      0
@@ -16042,9 +16108,14 @@
      0
     ],
     "pibe": [
-     "Status",
-     "escena",
-     null,
+     "Mathhias",
+     "revancha",
+     [
+      664,
+      "CH",
+      "19/11",
+      "octavos"
+     ],
      0
     ],
     "replisan": [
@@ -17861,6 +17932,16 @@
       "CH"
      ]
     },
+    "Calíz": {
+     "d": [
+      0,
+      6
+     ],
+     "s": [
+      "LKR",
+      "FFA"
+     ]
+    },
     "Chop": {
      "d": [],
      "s": [
@@ -17973,15 +18054,6 @@
      "s": [
       "FFA",
       "ACAD"
-     ]
-    },
-    "Dynoco": {
-     "d": [
-      3
-     ],
-     "s": [
-      "CH",
-      "DDF"
      ]
     },
     "EIDP": {
@@ -18264,7 +18336,7 @@
      ],
      "s": [
       "LKR",
-      "FFA"
+      "CEU"
      ]
     },
     "Mr.Kude": {
@@ -18388,7 +18460,7 @@
      ],
      "s": [
       "FFA",
-      "WOF"
+      "LKR"
      ]
     },
     "R-Flow": {
@@ -18465,6 +18537,13 @@
       "FFA"
      ]
     },
+    "Sosa": {
+     "d": [],
+     "s": [
+      "WOF",
+      "CEU"
+     ]
+    },
     "Soulb": {
      "d": [
       3,
@@ -18520,6 +18599,15 @@
      "s": [
       "WOF",
       "CEU"
+     ]
+    },
+    "TøKīØ🦠🧠": {
+     "d": [
+      3
+     ],
+     "s": [
+      "LKR",
+      "ACAD"
      ]
     },
     "Vandu": {
@@ -18715,7 +18803,7 @@
      1
     ],
     "Adriagner": [
-     "Vilca",
+     "Calíz",
      "escena",
      null,
      0
@@ -18920,7 +19008,7 @@
      0
     ],
     "Calíz": [
-     "Geoka",
+     "Adriagner",
      "escena",
      null,
      0
@@ -19112,7 +19200,7 @@
      0
     ],
     "Dominick": [
-     "yinn",
+     "Geoka",
      "escena",
      null,
      0
@@ -19124,7 +19212,7 @@
      0
     ],
     "Drakm": [
-     "Julda",
+     "Sosa",
      "escena",
      null,
      0
@@ -19260,7 +19348,7 @@
      0
     ],
     "Fin": [
-     "1200",
+     "Monet",
      "escena",
      null,
      0
@@ -19501,7 +19589,7 @@
      0
     ],
     "K-Oz": [
-     "Rbk",
+     "Sosa",
      "escena",
      null,
      0
@@ -19637,6 +19725,12 @@
      ],
      0
     ],
+    "L 🇨🇴": [
+     "Player",
+     "escena",
+     null,
+     0
+    ],
     "LAST": [
      "Guess",
      "escena",
@@ -19662,7 +19756,7 @@
      0
     ],
     "LRS": [
-     "Geoka",
+     "yinn",
      "escena",
      null,
      0
@@ -19719,7 +19813,7 @@
      0
     ],
     "Liam": [
-     "Keider",
+     "Monet",
      "escena",
      null,
      0
@@ -19772,7 +19866,7 @@
      0
     ],
     "MAT MC": [
-     "Masino",
+     "Sosa",
      "escena",
      null,
      0
@@ -19890,9 +19984,14 @@
      0
     ],
     "Masino": [
-     "Dynoco",
-     "escena",
-     null,
+     "Sosa",
+     "revancha",
+     [
+      700,
+      "DDF",
+      "26/11",
+      "semifinales"
+     ],
      0
     ],
     "Mathhias": [
@@ -20021,14 +20120,9 @@
      0
     ],
     "Mosquitrap 🦟": [
-     "Makmah",
-     "revancha",
-     [
-      506,
-      "DDF",
-      "23/10",
-      "semifinales"
-     ],
+     "Player",
+     "escena",
+     null,
      0
     ],
     "Mr.Kude": [
@@ -20236,10 +20330,10 @@
      0
     ],
     "Provenza": [
-     "yinn",
+     "Geoka",
      "escena",
      null,
-     0
+     1
     ],
     "Pulido": [
      "Ariaxer",
@@ -20386,7 +20480,7 @@
      1
     ],
     "Sakro": [
-     "Masino",
+     "Sosa",
      "escena",
      null,
      0
@@ -20480,7 +20574,7 @@
      0
     ],
     "Sosa": [
-     "Masino",
+     "Monet",
      "escena",
      null,
      0
@@ -20558,9 +20652,14 @@
      0
     ],
     "Teito": [
-     "Adriagner",
-     "escena",
-     null,
+     "Sosa",
+     "revancha",
+     [
+      700,
+      "DDF",
+      "26/11",
+      "octavos"
+     ],
      0
     ],
     "Telmex": [
@@ -20643,7 +20742,13 @@
      0
     ],
     "TøKīØ🦠🧠": [
-     "mats",
+     "LAST",
+     "escena",
+     null,
+     0
+    ],
+    "Under": [
+     "TøKīØ🦠🧠",
      "escena",
      null,
      0
@@ -22456,7 +22561,7 @@
     "Pacheco": 300,
     "Paria": 300,
     "Pcyka": 1900,
-    "Provenza": 900,
+    "Provenza": 1500,
     "Refran": 1000,
     "Riolu": 300,
     "Saiko": 600,
@@ -22709,6 +22814,16 @@
      "s": [
       "FRZ",
       "CH"
+     ]
+    },
+    "EIDP": {
+     "d": [
+      0,
+      1
+     ],
+     "s": [
+      "FFA",
+      "ACAD"
      ]
     },
     "EmiZor": {
@@ -23015,8 +23130,8 @@
       2
      ],
      "s": [
-      "LKR",
-      "ACAD"
+      "CEU",
+      "LKR"
      ]
     },
     "NXUZ": {
@@ -23045,16 +23160,6 @@
      "s": [
       "FRZ",
       "DDS"
-     ]
-    },
-    "Number VE": {
-     "d": [
-      0,
-      6
-     ],
-     "s": [
-      "ACAD",
-      "DDF"
      ]
     },
     "OG": {
@@ -23191,16 +23296,6 @@
       "FFA"
      ]
     },
-    "Tam": {
-     "d": [
-      0,
-      6
-     ],
-     "s": [
-      "FFA",
-      "CH"
-     ]
-    },
     "Thaniel": {
      "d": [
       1,
@@ -23218,7 +23313,7 @@
      ],
      "s": [
       "ACAD",
-      "DDS"
+      "LKR"
      ]
     },
     "Valen": {
@@ -23317,7 +23412,7 @@
      0
     ],
     "19 FLEIVA WACK": [
-     "Number VE",
+     "Crk",
      "escena",
      null,
      0
@@ -24518,7 +24613,7 @@
      0
     ],
     "Majiztral": [
-     "Tam",
+     "Bloody",
      "escena",
      null,
      0
@@ -24918,7 +25013,7 @@
      0
     ],
     "Player": [
-     "Kourier",
+     "EIDP",
      "escena",
      null,
      0
@@ -25251,7 +25346,7 @@
      0
     ],
     "Tenor": [
-     "Andres",
+     "EIDP",
      "escena",
      null,
      0
@@ -25303,7 +25398,7 @@
      0
     ],
     "Tuca": [
-     "Andres",
+     "EIDP",
      "escena",
      null,
      0
@@ -27012,7 +27107,7 @@
   "Prodigy": 300,
   "Prosu": 4400,
   "Prosu y colesito y bloody": 800,
-  "Provenza": 7500,
+  "Provenza": 8100,
   "Pulido": 300,
   "Puppy": 1000,
   "ROSMEL 🇻🇪": 300,

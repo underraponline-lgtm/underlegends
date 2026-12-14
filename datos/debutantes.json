@@ -1397,16 +1397,17 @@
   },
   "Dominic": {
    "avisado": "2026-11-17",
+   "avisado_cumplido": "2026-12-14",
    "chat": "2026-11-16",
-   "con": null,
-   "cumplido": "",
+   "con": 791,
+   "cumplido": "2026-11-16T21:06:56+00:00",
    "debut": "2026-11-16T18:48:34+00:00",
    "did": "",
    "evento": "SIX SEVEN STYLE 3",
    "n": 652,
    "sv": "DDS",
    "vence": "2026-11-23T18:48:34+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Dominik el disonantico": {
    "con": null,
@@ -2526,15 +2527,16 @@
    "vencido": false
   },
   "K-Oz": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-18T18:39:54+00:00",
+   "avisado_cumplido": "2026-12-14",
+   "con": 713,
+   "cumplido": "2026-11-18T18:39:54+00:00",
+   "debut": "2026-11-16T21:06:56+00:00",
    "did": "1542693407275614271",
-   "evento": "TORNEO",
-   "n": 713,
-   "sv": "WOF",
-   "vence": "2026-11-25T18:39:54+00:00",
-   "vencido": true
+   "evento": "SUPREMACIA 1",
+   "n": 791,
+   "sv": "CEU",
+   "vence": "2026-11-23T21:06:56+00:00",
+   "vencido": false
   },
   "K1NGT0": {
    "avisado": "2026-11-18",
