@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-14T20:56:50+00:00",
+ "cuando": "2026-12-14T21:12:36+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9676,6 +9676,24 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Dominick 🇵🇪",
+   "quien": "dominick_fnf777",
+   "discord_id": "1439048698142134436",
+   "msg_id": "1582141953791754251",
+   "cuando": "2026-12-14T21:07:16"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "DarnBless 🇨🇴",
+   "quien": "juanclaudio0959",
+   "discord_id": "1508771760709963930",
+   "msg_id": "1582139502950875147",
+   "cuando": "2026-12-14T20:57:32"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -45657,24 +45675,6 @@
    "discord_id": "846870712950194196",
    "msg_id": "1568779803170054234",
    "cuando": "2026-11-08T00:10:51"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCIONES",
-   "texto": "Dios 🇲🇽",
-   "quien": "dan666._",
-   "discord_id": "1204164715350196284",
-   "msg_id": "1568779508012683265",
-   "cuando": "2026-11-08T00:09:41"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCIONES",
-   "texto": "Leyenda.X5 🇦🇷",
-   "quien": "microcrack",
-   "discord_id": "1358539185778327612",
-   "msg_id": "1568778562012582120",
-   "cuando": "2026-11-08T00:05:55"
   }
  ]
 }

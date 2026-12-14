@@ -45809,7 +45809,7 @@
      [
       [
        ".SosaATR",
-       "Number"
+       "Number VE"
       ],
       ".SosaATR",
       ""
@@ -45912,7 +45912,7 @@
     2000
    ],
    [
-    "Number",
+    "Number VE",
     "Cuartos",
     2000
    ],
@@ -45977,10 +45977,10 @@
      [
       [
        "Drexc",
-       "Number"
+       "Number VE"
       ],
       "",
-      "cobra: Drexc; cobra: Number 🇫🇷; nadie siguió: ✅ Decidir"
+      "cobra: Drexc; cobra: Number VE; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -46058,7 +46058,7 @@
     2000
    ],
    [
-    "Number",
+    "Number VE",
     "Cuartos",
     2000
    ],
@@ -46105,7 +46105,7 @@
      [
       [
        "Mark98",
-       "Number"
+       "Number VE"
       ],
       "Mark98",
       ""
@@ -46293,7 +46293,7 @@
     1250
    ],
    [
-    "Number",
+    "Number VE",
     "Octavos",
     1250
    ],
@@ -46588,7 +46588,7 @@
      [
       [
        "NXUZ",
-       "Number"
+       "Number VE"
       ],
       "NXUZ",
       ""
@@ -46628,7 +46628,7 @@
        "oriuz"
       ],
       "MCO",
-      "Walk-in 1: Mco🇦🇷"
+      "Walk-in 1: MCO 🇦🇷"
      ]
     ],
     "r": "Semifinales"
@@ -46698,7 +46698,7 @@
     2000
    ],
    [
-    "Number",
+    "Number VE",
     "Cuartos",
     2000
    ],
@@ -50549,7 +50549,7 @@
        "oriuz"
       ],
       "benji🇵🇪",
-      "Walk-in 1: oriuz 🇺🇦"
+      "Walk-in 1: oriuz 🇦🇷🇺🇦"
      ]
     ],
     "r": "Semifinales"
@@ -68699,7 +68699,6 @@
   "escala": "16+",
   "fecha": "15/11",
   "links": [
-   "https://discord.com/channels/1558593868587339868/1558623675224293536/1571651027881426947",
    "https://discord.com/channels/1558593868587339868/1558623675224293536/1571659482688397333"
   ],
   "n": 710,
@@ -68862,8 +68861,6 @@
    ]
   ],
   "ver": {
-   "min": 34,
-   "org": "juega",
    "v": 1
   }
  },

@@ -704,7 +704,6 @@
 "rg": "D",
 "c": [
 "competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -822,7 +821,7 @@
 "c": []
 },
 "number": {
-"rg": "C",
+"rg": "",
 "c": [
 "competitivo",
 "servidor",

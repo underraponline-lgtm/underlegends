@@ -885,12 +885,12 @@
   "Campoi": {
    "con": null,
    "cumplido": "",
-   "debut": "2026-11-15T22:20:04+00:00",
+   "debut": "2026-11-15T22:53:40+00:00",
    "did": "",
    "evento": "OLIMTRICA",
    "n": 710,
    "sv": "WOF",
-   "vence": "2026-11-22T22:20:04+00:00",
+   "vence": "2026-11-22T22:53:40+00:00",
    "vencido": true
   },
   "Cancer": {
@@ -997,12 +997,12 @@
   "Chale": {
    "con": null,
    "cumplido": "",
-   "debut": "2026-11-15T22:20:04+00:00",
+   "debut": "2026-11-15T22:53:40+00:00",
    "did": "",
    "evento": "OLIMTRICA",
    "n": 710,
    "sv": "WOF",
-   "vence": "2026-11-22T22:20:04+00:00",
+   "vence": "2026-11-22T22:53:40+00:00",
    "vencido": true
   },
   "Charzy": {
@@ -1638,12 +1638,12 @@
   "Enkidu": {
    "con": null,
    "cumplido": "",
-   "debut": "2026-11-15T22:20:04+00:00",
+   "debut": "2026-11-15T22:53:40+00:00",
    "did": "",
    "evento": "OLIMTRICA",
    "n": 710,
    "sv": "WOF",
-   "vence": "2026-11-22T22:20:04+00:00",
+   "vence": "2026-11-22T22:53:40+00:00",
    "vencido": true
   },
   "Enzinho": {
@@ -2412,12 +2412,12 @@
   "Jank": {
    "con": null,
    "cumplido": "",
-   "debut": "2026-11-15T22:20:04+00:00",
+   "debut": "2026-11-15T22:53:40+00:00",
    "did": "",
    "evento": "OLIMTRICA",
    "n": 710,
    "sv": "WOF",
-   "vence": "2026-11-22T22:20:04+00:00",
+   "vence": "2026-11-22T22:53:40+00:00",
    "vencido": true
   },
   "Jeisy": {
@@ -5697,7 +5697,7 @@
   "finn": {
    "avisado_cumplido": "2026-11-26",
    "con": 710,
-   "cumplido": "2026-11-15T22:20:04+00:00",
+   "cumplido": "2026-11-15T22:53:40+00:00",
    "debut": "2026-11-14T22:30:33+00:00",
    "did": "",
    "evento": "OLIMTRICA",
@@ -5722,12 +5722,12 @@
   "fosa": {
    "con": null,
    "cumplido": "",
-   "debut": "2026-11-15T22:20:04+00:00",
+   "debut": "2026-11-15T22:53:40+00:00",
    "did": "",
    "evento": "OLIMTRICA",
    "n": 710,
    "sv": "WOF",
-   "vence": "2026-11-22T22:20:04+00:00",
+   "vence": "2026-11-22T22:53:40+00:00",
    "vencido": true
   },
   "gary": {

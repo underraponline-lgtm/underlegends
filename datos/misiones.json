@@ -6370,13 +6370,6 @@
      0,
      0
     ],
-    "Number": [
-     0,
-     2,
-     0,
-     0,
-     0
-    ],
     "Number Laden 🇸🇦": [
      0,
      0,
@@ -6386,7 +6379,7 @@
     ],
     "Number VE": [
      1,
-     2,
+     4,
      0,
      0,
      0
@@ -7122,7 +7115,6 @@
     "NXUZ": 900,
     "Neo": 300,
     "Nerick": 600,
-    "Number": 600,
     "Number VE": 900,
     "OG": 900,
     "OKAM": 900,
@@ -8054,15 +8046,8 @@
      0,
      0
     ],
-    "Number": [
-     1,
-     0,
-     8,
-     0,
-     0
-    ],
     "Number VE": [
-     7,
+     8,
      0,
      4,
      0,
@@ -10864,11 +10849,11 @@
     ],
     [
      "caza",
-     "Gánale un duelo a Geoka",
+     "Gánale un duelo a Number VE",
      "caza",
      1,
      800,
-     "Geoka"
+     "Number VE"
     ],
     [
      "dorado",
@@ -11095,7 +11080,7 @@
      0,
      1,
      4,
-     1,
+     0,
      0
     ],
     "Deuxs": [
@@ -12246,7 +12231,7 @@
     "Chente": 600,
     "Colesito": 900,
     "Cronox": 1300,
-    "Deko": 1400,
+    "Deko": 600,
     "Deuxs": 1300,
     "Dios": 1200,
     "Dominic 🇲🇽": 600,
@@ -15075,7 +15060,7 @@
      0
     ],
     "Number VE": [
-     "Shadow",
+     "BTRX",
      "escena",
      null,
      0
@@ -26975,16 +26960,6 @@
       "FVS"
      ]
     },
-    "Julda": {
-     "d": [
-      1,
-      5
-     ],
-     "s": [
-      "FFA",
-      "CH"
-     ]
-    },
     "KZAONE": {
      "d": [],
      "s": [
@@ -28651,7 +28626,7 @@
      0
     ],
     "ONZASS": [
-     "Julda",
+     "Gus",
      "escena",
      null,
      0
@@ -28805,7 +28780,7 @@
      0
     ],
     "Rbk": [
-     "Gus",
+     "Number",
      "escena",
      null,
      0
@@ -28857,7 +28832,7 @@
      0
     ],
     "Saiko": [
-     "JJ",
+     "Leyenda",
      "escena",
      null,
      0
@@ -29378,7 +29353,7 @@
   "DarkoMC": 300,
   "DarnBless": 4300,
   "David": 300,
-  "Deko": 1700,
+  "Deko": 900,
   "Delux": 3400,
   "Denik": 300,
   "Desio": 600,
@@ -29592,7 +29567,7 @@
   "Noa": 1000,
   "Noone": 1200,
   "Nova": 300,
-  "Number": 4400,
+  "Number": 3800,
   "Number VE": 1200,
   "OCTUBRE": 300,
   "OG": 13700,
