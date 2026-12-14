@@ -271,7 +271,7 @@
   },
   "CJ": {},
   "CULT": {
-   "competitivo": "2c5c30ec7646:a8cac9f8e10a",
+   "competitivo": "c60eef8e6469:a8cac9f8e10a",
    "pais": "e21a088f1154:0692d60fefa4",
    "servidor": "45b937997baf:d5821bf6a6ae:e4fbfa"
   },
@@ -794,7 +794,7 @@
    "servidor": "9a9a33205037:d5821bf6a6ae:ca38c9"
   },
   "ICON": {
-   "competitivo": "3f6c11f5ae32:a8cac9f8e10a",
+   "competitivo": "9a1e515f87ac:a8cac9f8e10a",
    "pais": "b5ec0ee71317:0692d60fefa4",
    "servidor": "1d2c0cce068c:d5821bf6a6ae:10a60f"
   },
@@ -1445,10 +1445,10 @@
    "servidor": "d3eee5e6daa9:d5821bf6a6ae:9e75da"
   },
   "Nestor": {
-   "competitivo": "f0e53d1ed591:a8cac9f8e10a",
+   "competitivo": "21150956825c:a8cac9f8e10a",
    "pais": "5fc29d298f77:0692d60fefa4",
    "servidor": "905e9a035f78:d5821bf6a6ae:e4fbfa",
-   "temporada": "67e765810b29:fc80e10c1b4e"
+   "temporada": "02b1f31a3fab:fc80e10c1b4e"
   },
   "Nevon": {
    "servidor": "12592edff6fa:d5821bf6a6ae:aa8232"
@@ -1761,7 +1761,7 @@
   "SGB": {},
   "SHULIOT": {},
   "SK8": {
-   "competitivo": "71d9231afd27:a8cac9f8e10a",
+   "competitivo": "b206b7bceaf5:a8cac9f8e10a",
    "pais": "65f9b27d0081:0692d60fefa4",
    "servidor": "56ef23843f11:d5821bf6a6ae:afbca9"
   },
@@ -1770,10 +1770,10 @@
   },
   "SMAFF": {},
   "SNE": {
-   "competitivo": "f157f29ac2a1:a8cac9f8e10a",
+   "competitivo": "7c03d0a1ab6b:a8cac9f8e10a",
    "pais": "eab3dcdaed2d:0692d60fefa4",
    "servidor": "b29d92a4acfa:d5821bf6a6ae:3eef23",
-   "temporada": "f0a86e955d1f:fc80e10c1b4e"
+   "temporada": "d6fa4bdc93bc:fc80e10c1b4e"
   },
   "SOL": {
    "competitivo": "ea3c4bb54ab6:a8cac9f8e10a",
@@ -2111,10 +2111,10 @@
   },
   "Warriorvid": {},
   "XMILE": {
-   "competitivo": "b5d41b90a50d:a8cac9f8e10a",
+   "competitivo": "cf53e3ca7182:a8cac9f8e10a",
    "pais": "a99fc82b6c4b:0692d60fefa4",
    "servidor": "203444a1b9d0:d5821bf6a6ae:aa8232",
-   "temporada": "bddb2d0e5b93:fc80e10c1b4e"
+   "temporada": "37faf64a1bbd:fc80e10c1b4e"
   },
   "Xclusivo": {},
   "Xervoe": {
@@ -2364,7 +2364,7 @@
    "temporada": "9d1da1fbe26e:fc80e10c1b4e"
   },
   "nueve7": {
-   "competitivo": "e2ebf39ad8ba:a8cac9f8e10a",
+   "competitivo": "89ae5dffa632:a8cac9f8e10a",
    "pais": "e242cf0ad8d6:0692d60fefa4",
    "servidor": "8a65eceff607:d5821bf6a6ae:62e67f"
   },
@@ -2436,5 +2436,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-14T02:16:13+00:00"
+ "cuando": "2026-12-14T02:38:08+00:00"
 }
