@@ -23,6 +23,8 @@ import * as IMG from './buzon_img.js';
 import * as D from './deco.js';
 // ✍️ la tabla de la pluma (29/11/2026): la dinámica suma puntos de la temporada (bot/escritas.js)
 import * as ESC from './escritas.js';
+// 🎨 el banner de cada una, distinto para cada día (14/12/2026; lo escribe bot/dinamicas_banners.py --publicar)
+import { BANNERS } from './dinamicas_banners.js';
 
 //: 🎯˚┊dinamicas-y-retos de DRA (el que era contenido-rap)
 export const CANAL = '1366968782416904202';
@@ -134,7 +136,8 @@ export function deHoy(t) {
 // ── 🖼️ los mensajes ──────────────────────────────────────────────────────────────────────────────────────────────────
 /** La de hoy. `hilo`: el del día (con él, el botón lleva ahí). `cierra`: cuándo (unix s). Pura. */
 export function dinamicaMsg(x, hilo = '', cierra = 0, img = IMG, sonar = false) {
-  const ban = BV.franja('din-' + x.k, img) || BV.franja('avisos', img);
+  // 🎨 el propio de cada una (Dlx, 14/12: «muy especiales y diferentes entre uno y el otro»); la franja vieja, de respaldo
+  const ban = (img === IMG && BANNERS[x.k]) || BV.franja('din-' + x.k, img) || BV.franja('avisos', img);
   const dentro = [
     ban ? V.galeria({ media: { url: ban }, description: 'La dinámica del día: ' + x.t }) : null,
     V.T(D.titulo('Dinámica del día', { g: G, emoji: '🎯' }) + '\n## ' + x.emoji + ' ' + x.t + '\n' + x.que),
