@@ -1015,7 +1015,7 @@
    "n": 779,
    "sv": "CHZ",
    "vence": "2026-12-14T03:31:49+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Choco": {
    "avisado": "2026-11-09",
@@ -1478,7 +1478,7 @@
    "n": 779,
    "sv": "CHZ",
    "vence": "2026-12-14T03:31:49+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Dynx reemplazo de garzi": {
    "avisado": "2026-12-10",
@@ -1490,7 +1490,7 @@
    "n": 779,
    "sv": "CHZ",
    "vence": "2026-12-14T03:31:49+00:00",
-   "vencido": false
+   "vencido": true
   },
   "EL PIBE": {
    "avisado": "2026-11-05",
@@ -3420,7 +3420,7 @@
    "n": 779,
    "sv": "CHZ",
    "vence": "2026-12-14T03:31:49+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Mark": {
    "con": null,
