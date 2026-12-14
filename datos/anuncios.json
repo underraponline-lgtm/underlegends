@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-14T21:56:52+00:00",
+ "cuando": "2026-12-14T22:17:06+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4552,7 +4552,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "Rap consistente",
+     "n": "8ball pool",
      "id": "1316490165836972104"
     }
    ],
@@ -4567,18 +4567,18 @@
    "premios": "SALON DE LA FAMA DE GDF",
    "staff": {
     "jurado": [
-     "Rap consistente"
+     "8ball pool"
     ],
     "host": [
-     "Rap consistente"
+     "8ball pool"
     ],
     "dj": [
-     "Rap consistente"
+     "8ball pool"
     ]
    },
-   "autor": "Rap consistente",
+   "autor": "8ball pool",
    "staff_cuentas": {
-    "Rap consistente": "1316490165836972104"
+    "8ball pool": "1316490165836972104"
    },
    "categoria_id": "1469944166137073857"
   },
@@ -4593,7 +4593,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "Rap consistente",
+     "n": "8ball pool",
      "id": "1316490165836972104"
     }
    ],
@@ -4608,18 +4608,18 @@
    "premios": "",
    "staff": {
     "jurado": [
-     "Rap consistente"
+     "8ball pool"
     ],
     "host": [
-     "Rap consistente"
+     "8ball pool"
     ],
     "dj": [
-     "Rap consistente"
+     "8ball pool"
     ]
    },
-   "autor": "Rap consistente",
+   "autor": "8ball pool",
    "staff_cuentas": {
-    "Rap consistente": "1316490165836972104"
+    "8ball pool": "1316490165836972104"
    },
    "categoria_id": "1558257515525836950"
   },
@@ -4857,7 +4857,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "Rap consistente",
+     "n": "8ball pool",
      "id": "1316490165836972104"
     }
    ],
@@ -4872,18 +4872,18 @@
    "premios": "AURA",
    "staff": {
     "jurado": [
-     "Rap consistente"
+     "8ball pool"
     ],
     "host": [
-     "Rap consistente"
+     "8ball pool"
     ],
     "dj": [
-     "Rap consistente"
+     "8ball pool"
     ]
    },
-   "autor": "Rap consistente",
+   "autor": "8ball pool",
    "staff_cuentas": {
-    "Rap consistente": "1316490165836972104"
+    "8ball pool": "1316490165836972104"
    },
    "categoria_id": "1309234419525222477"
   },
@@ -9717,6 +9717,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "texto": "gus 🇺🇾",
+   "quien": "agusdema",
+   "discord_id": "989640104765177956",
+   "msg_id": "1582159200103170229",
+   "cuando": "2026-12-14T22:15:48"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "texto": "Last🇺🇾",
+   "quien": "last5724",
+   "discord_id": "483070865081237505",
+   "msg_id": "1582159024713900143",
+   "cuando": "2026-12-14T22:15:06"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "texto": "kyss",
+   "quien": "ominouspoetry",
+   "discord_id": "1190746928774922311",
+   "msg_id": "1582154528428531766",
+   "cuando": "2026-12-14T21:57:14"
+  },
   {
    "servidor": "DW",
    "canal": "「📜」INSCRIPCIONES",
@@ -45689,33 +45716,6 @@
    "discord_id": "1523082259870257315",
    "msg_id": "1568823136013783101",
    "cuando": "2026-11-08T03:03:02"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "agus🇦🇷",
-   "quien": "agusdcab",
-   "discord_id": "494965289042182164",
-   "msg_id": "1568823014617784502",
-   "cuando": "2026-11-08T03:02:34"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "0223 🇧🇧",
-   "quien": "goksito_8",
-   "discord_id": "1325042155819106324",
-   "msg_id": "1568822989942693999",
-   "cuando": "2026-11-08T03:02:28"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Dyzzcord🇨🇱",
-   "quien": "dyzzmc",
-   "discord_id": "1525996330042921081",
-   "msg_id": "1568822991024824444",
-   "cuando": "2026-11-08T03:02:28"
   }
  ]
 }
