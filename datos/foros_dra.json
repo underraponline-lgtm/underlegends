@@ -2,13 +2,13 @@
  "_leeme": "Las publicaciones del bot en los foros de DRA (servidores-rap, crews y ligas): de cada una, su hilo, su mensaje, su firma y su imagen en R2. Las escribe bot/foros_dra.py --aplicar (paso 2c2f del ciclo) y con esto EDITA en vez de publicar otra. `info_h`: la huella de paneles/foros/info.json (lo que leen los botones). Vacío hasta que Dlx apruebe la vista previa.",
  "crews": {
   "CFM": {
-   "firma": "8d9560b249808040",
+   "firma": "2b8bda6c32c88400",
    "hilo": "1582142140316647547",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/cfm-87ce02b6c7.png",
-   "img_h": "87ce02b6c7",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/cfm-8aaf1a7f32.png",
+   "img_h": "8aaf1a7f32",
    "mas": [],
    "msg": "1582142140316647547",
-   "t": "2026-12-14T22:08:19Z",
+   "t": "2026-12-14T23:09:54Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -156,7 +156,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "c000c3281e7ab72e",
+ "info_h": "f670ed73ce10dc62",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "d57d32e0d8918924",
@@ -299,13 +299,13 @@
    "titulo": "[FMS] FMS ARG"
   },
   "fms-fms-chile": {
-   "firma": "357a07ebe4912af2",
+   "firma": "6d82daae25cd5b0a",
    "hilo": "1581348855230763111",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmsfmschile-5830255828.png",
-   "img_h": "5830255828",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmsfmschile-c0cb593eb7.png",
+   "img_h": "c0cb593eb7",
    "mas": [],
    "msg": "1581348855230763111",
-   "t": "2026-12-14T02:34:40Z",
+   "t": "2026-12-14T23:09:47Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721729",
@@ -343,13 +343,13 @@
    "titulo": "[LKR] Champions League"
   },
   "lkr-fms-argentina": {
-   "firma": "839de45758e0d00a",
+   "firma": "640b1690e57d8e45",
    "hilo": "1577822576695189576",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsargentina-a8d5ecbf78.png",
    "img_h": "a8d5ecbf78",
    "mas": [],
    "msg": "1577822576695189576",
-   "t": "2026-12-14T03:35:23Z",
+   "t": "2026-12-14T23:09:49Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
@@ -390,13 +390,13 @@
    "titulo": "[LKR] FMS Plaza Underground"
   },
   "snake-generations": {
-   "firma": "f0147b26adc52dcc",
+   "firma": "0b3887e62b3df4e5",
    "hilo": "1576364251445075999",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakegenerations-6c1daa729a.png",
-   "img_h": "6c1daa729a",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakegenerations-aa4ae55d1f.png",
+   "img_h": "aa4ae55d1f",
    "mas": [],
    "msg": "1576364251445075999",
-   "t": "2026-12-14T16:56:11Z",
+   "t": "2026-12-14T23:09:43Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193831",
@@ -477,13 +477,13 @@
    "titulo": "[CYH] Cypherhood"
   },
   "CHZ": {
-   "firma": "20e42ff1817b41bc",
+   "firma": "9dfda94766372c74",
    "hilo": "1576365835658731723",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/chz-3afb1c564b.png",
    "img_h": "3afb1c564b",
    "mas": [],
    "msg": "1576365835658731723",
-   "t": "2026-12-14T00:36:12Z",
+   "t": "2026-12-14T23:10:01Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -570,13 +570,13 @@
    "titulo": "[FFS] FFS League"
   },
   "FMS": {
-   "firma": "6b5d8571b6091d40",
+   "firma": "0601b99d6ad45a8a",
    "hilo": "1581348896603513052",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fms-8e89da2c05.png",
    "img_h": "8e89da2c05",
    "mas": [],
    "msg": "1581348896603513052",
-   "t": "2026-12-14T16:57:04Z",
+   "t": "2026-12-14T23:10:03Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -637,13 +637,13 @@
    "titulo": "[SGR] Salgado Records"
   },
   "SR": {
-   "firma": "3db8cd2b095dafd8",
+   "firma": "8ff4090ef54c4682",
    "hilo": "1576365397785968668",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/sr-65867621b7.png",
    "img_h": "65867621b7",
    "mas": [],
    "msg": "1576365397785968668",
-   "t": "2026-12-14T16:56:49Z",
+   "t": "2026-12-14T23:09:56Z",
    "tags": [
     "1501024637276917831",
     "1576364121161732117"
@@ -679,13 +679,13 @@
    "titulo": "[URB] Urban Freestyle"
   },
   "WOF": {
-   "firma": "9d3fa462c370f97e",
+   "firma": "aa04e630a99b8903",
    "hilo": "1576365633921359965",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/wof-f5509c7bbc.png",
    "img_h": "f5509c7bbc",
    "mas": [],
    "msg": "1576365633921359965",
-   "t": "2026-12-14T22:08:22Z",
+   "t": "2026-12-14T23:09:58Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -705,5 +705,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-14T22:08:26Z"
+ "t": "2026-12-14T23:10:04Z"
 }
