@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-14T06:12:28Z",
+ "cuando": "2026-12-14T07:11:50Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 3772.1,
+ "dur_s": 3492.5,
  "pasos": [
   {
    "n": "2f",
@@ -15,7 +15,7 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.0
+   "s": 0.9
   },
   {
    "n": "2f3",
@@ -27,61 +27,61 @@
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 17.2
+   "s": 17.1
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 42.2
+   "s": 40.5
   },
   {
    "n": "5",
-   "que": "tanda 1 de 4 · 40 persona(s)",
+   "que": "tanda 1 de 2 · 40 persona(s)",
    "ok": true,
-   "s": 3463.7
+   "s": 3223.1
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 167.1
+   "s": 145.2
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 78.9
+   "s": 63.6
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "790",
-  "nombre": "VS CUP INTERNACIONAL",
-  "sv": "FVS",
-  "dia": "2026-12-13"
+  "n": "792",
+  "nombre": "(sin titulo) 9:34 PM",
+  "sv": "LKR",
+  "dia": "2026-11-16"
  },
  "cuotas": {
   "kv": {
-   "write": 175,
-   "read": 10249
+   "write": 213,
+   "read": 11822
   },
   "objeto": {
-   "leidas": 1647105,
-   "escritas": 18413,
-   "pedidos": 9750
+   "leidas": 1776555,
+   "escritas": 20033,
+   "pedidos": 10909
   },
   "worker": {
-   "pedidos": 22573,
+   "pedidos": 22293,
    "errores": 0,
-   "sub": 29345,
+   "sub": 28919,
    "cortados": 0,
    "p50_ms": 1.17,
-   "p99_ms": 16.58,
+   "p99_ms": 16.62,
    "cpu": {
-    "total": 51665,
-    "objeto_10": 2131,
-    "worker_10": 1037
+    "total": 50950,
+    "objeto_10": 2147,
+    "worker_10": 1030
    }
   },
   "r2": {
