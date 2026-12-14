@@ -14387,9 +14387,14 @@ export class Avisos {
       try { c = JSON.parse((await this.env.KV.get('cfg:' + g, { cacheTtl: 60 })) || '{}') || {}; } catch (e) { c = {}; }
       this.cfgChat.set(String(g), { c, t: ahora });
     }
-    if (!porBatalla(nivelChat(dashNivel[sv], c.vivo_nivel))) return { motivo: 'nivel' };
+    // 🎙️ «En el chat general», «Directo en todos» (Dlx, 13/12/2026): la opinión de ULAYA NO depende del nivel del bot en
+    // vivo (eso es cuánto habla él) ni de que el servidor lo haya prendido a mano. Hasta el 14/12 pedía el nivel «por
+    // batalla» y el chat del bot o el interruptor del Dashboard, y con lo de fábrica (nivel normal, sin canal) se apagaba
+    // sola: en FFA del 13/12 ULAYA grabó toda la noche y no opinó ni una vez. Se apaga con su interruptor (arriba) o
+    // con el bot en vivo apagado en ese servidor
+    void dashNivel;
     const generales = (this.leer('canales') || {}).generales || [];
-    const canal = String(c.vivo || '') || (dash[sv] === true ? String((generales.find((x) => x.g === String(g)) || {}).id || '') : '');
+    const canal = String(c.vivo || '') || String((generales.find((x) => x.g === String(g)) || {}).id || '');
     if (!/^\d{5,25}$/.test(canal)) return { motivo: 'sin canal' };
     if (enSilencio(aj, ahora) || enSilencio({ silencio: c.silencio }, ahora)) return { motivo: 'silencio' };
     if (ahora < (this.leer('chat_pausa:' + canal) || 0)) return { motivo: 'canal en pausa' };

@@ -323,7 +323,9 @@ if (!DatabaseSync) {
   o.cfgChat = new Map();
   sql.exec('DELETE FROM jurado WHERE id = ?', r6.id);
   const r7 = await opinion('pre', [[IDS.eva], [IDS.gil]], 0);
-  ok(r7.estado === 'apagado' && r7.motivo === 'nivel', 'en «Normal» (un nivel que no habla de cada batalla) tampoco', JSON.stringify(r7));
+  // 🎙️ desde el 14/12/2026 el nivel del bot en vivo NO apaga a ULAYA («Directo en todos»: en FFA del 13/12 no opinó nunca)
+  ok(r7.estado === 'pre' && !r7.motivo, 'en «Normal» ULAYA opina igual: el nivel es cuánto habla el bot, no ella', JSON.stringify(r7));
+  sql.exec('DELETE FROM jurado WHERE id = ?', r7.id);
   kv.set('cfg:' + G, JSON.stringify({ vivo: CANAL, vivo_nivel: 'todo' }));
   o.cfgChat = new Map();
   const r8 = await alObjeto('jurado', { tipo: 'fin', g: G, lados: [['9999991'], ['9999992']], elige: 0, t: RELOJ });
