@@ -420,6 +420,7 @@
     "pts": 35412,
     "racha": "0/1",
     "tg": {
+     "bcasa": true,
      "fin": 1
     }
    }
@@ -850,6 +851,7 @@
     "pts": 79450,
     "racha": "0/3",
     "tg": {
+     "bcasa": true,
      "dv": true,
      "fin": 5
     }
@@ -10391,6 +10393,7 @@
     "pts": 10407,
     "racha": "0/1",
     "tg": {
+     "bcasa": true,
      "fin": 1
     }
    },

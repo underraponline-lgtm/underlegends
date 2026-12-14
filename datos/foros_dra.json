@@ -2,132 +2,132 @@
  "_leeme": "Las publicaciones del bot en los foros de DRA (servidores-rap, crews y ligas): de cada una, su hilo, su mensaje, su firma y su imagen en R2. Las escribe bot/foros_dra.py --aplicar (paso 2c2f del ciclo) y con esto EDITA en vez de publicar otra. `info_h`: la huella de paneles/foros/info.json (lo que leen los botones). Vacío hasta que Dlx apruebe la vista previa.",
  "crews": {
   "Desierto de Atacama": {
-   "firma": "57a027b03dd05512",
+   "firma": "198a5c817754baf7",
    "hilo": "1576364869786279948",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/desiertodeatacama-c4f03b4cf2.png",
    "img_h": "c4f03b4cf2",
    "mas": [],
    "msg": "1576364869786279948",
-   "t": "2026-12-12T22:38:36Z",
+   "t": "2026-12-14T16:56:14Z",
    "tags": [
     "1576364129806192690"
    ],
    "titulo": "[DDA] Desierto de Atacama"
   },
   "FFA CREW": {
-   "firma": "c797214e62120f03",
+   "firma": "21bf3377e397ee5c",
    "hilo": "1576735570032328895",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/ffacrew-bfe7fd949b.png",
    "img_h": "bfe7fd949b",
    "mas": [],
    "msg": "1576735570032328895",
-   "t": "2026-12-07T17:11:30Z",
+   "t": "2026-12-14T16:56:34Z",
    "tags": [
     "1576364129797546091"
    ],
    "titulo": "[FFA] FFA CREW"
   },
   "Follombia": {
-   "firma": "41169d2de756f9ba",
+   "firma": "f1c3182c1f11ce06",
    "hilo": "1576364789414895828",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-ff96162994.png",
-   "img_h": "ff96162994",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-dcbdab896a.png",
+   "img_h": "dcbdab896a",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2026-12-13T21:39:50Z",
+   "t": "2026-12-14T16:56:18Z",
    "tags": [
-    "1576364129806192690"
+    "1576364129797546093"
    ],
    "titulo": "[FLB] Follombia"
   },
   "KS": {
-   "firma": "9c8b77c8bbf02c74",
+   "firma": "ecf6b36062e0d7d0",
    "hilo": "1576364832473751742",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/ks-cd132579ad.png",
    "img_h": "cd132579ad",
    "mas": [],
    "msg": "1576364832473751742",
-   "t": "2026-12-12T05:10:28Z",
+   "t": "2026-12-14T16:56:32Z",
    "tags": [
     "1576364129797546091"
    ],
    "titulo": "[KWS] Knowledge Sombrío"
   },
   "Los norteños": {
-   "firma": "e1579a1c2a122bb4",
+   "firma": "ea617a6c3f134982",
    "hilo": "1576720242493755402",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/losnortenos-f51f2279fe.png",
-   "img_h": "f51f2279fe",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/losnortenos-f7cfaf2334.png",
+   "img_h": "f7cfaf2334",
    "mas": [],
    "msg": "1576720242493755402",
-   "t": "2026-12-07T17:11:20Z",
+   "t": "2026-12-14T16:56:37Z",
    "tags": [
-    "1576364129797546092"
+    "1576364129797546091"
    ],
    "titulo": "[LN] Los norteños"
   },
   "METRICOS": {
-   "firma": "90e4a58448088420",
+   "firma": "e787d4e0156009ec",
    "hilo": "1576364907388211304",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-bda603b308.png",
    "img_h": "bda603b308",
    "mas": [],
    "msg": "1576364907388211304",
-   "t": "2026-12-12T22:38:43Z",
+   "t": "2026-12-14T16:56:30Z",
    "tags": [
     "1576364129797546091"
    ],
    "titulo": "[MTR] METRICOS"
   },
   "Rap tico": {
-   "firma": "d4367254141ac3b5",
+   "firma": "eb3dfcbddcbb053d",
    "hilo": "1576364950174044361",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/raptico-3ab4ca0bc2.png",
    "img_h": "3ab4ca0bc2",
    "mas": [],
    "msg": "1576364950174044361",
-   "t": "2026-12-12T22:38:40Z",
+   "t": "2026-12-14T16:56:23Z",
    "tags": [
     "1576364129797546092"
    ],
    "titulo": "[CRP] Rap tico"
   },
   "VENECOMAFIA": {
-   "firma": "fb67b91827959792",
+   "firma": "c83f8cf9e4974b5f",
    "hilo": "1576364982151413966",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/venecomafia-7c3a4d209d.png",
    "img_h": "7c3a4d209d",
    "mas": [],
    "msg": "1576364982151413966",
-   "t": "2026-12-13T21:39:57Z",
+   "t": "2026-12-14T16:56:27Z",
    "tags": [
     "1576364129797546092"
    ],
    "titulo": "[VEN] VENECOMAFIA"
   },
   "YOUNG PROSPECTS": {
-   "firma": "a2a6ecdfd1c5904a",
+   "firma": "c78c67e6d20da69a",
    "hilo": "1576365021091340408",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/youngprospects-44cd8eac32.png",
    "img_h": "44cd8eac32",
    "mas": [],
    "msg": "1576365021091340408",
-   "t": "2026-12-13T21:39:55Z",
+   "t": "2026-12-14T16:56:25Z",
    "tags": [
     "1576364129797546092"
    ],
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "d3622d308ef61f0c",
+   "firma": "4ad2eac0c98e46c8",
    "hilo": "1579265987377897493",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-6f0559a486.png",
-   "img_h": "6f0559a486",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-069b707cba.png",
+   "img_h": "069b707cba",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-13T21:39:53Z",
+   "t": "2026-12-14T16:56:21Z",
    "tags": [
-    "1576364129797546092"
+    "1576364129797546093"
    ],
    "titulo": "[ZZZ] Zeta"
   },
@@ -143,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "539bc04ffa328f1c",
+ "info_h": "ab2e1f0823face53",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "d57d32e0d8918924",
@@ -377,13 +377,13 @@
    "titulo": "[LKR] FMS Plaza Underground"
   },
   "snake-generations": {
-   "firma": "fa71db50ea262745",
+   "firma": "f0147b26adc52dcc",
    "hilo": "1576364251445075999",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakegenerations-6d93b2c48b.png",
-   "img_h": "6d93b2c48b",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakegenerations-6c1daa729a.png",
+   "img_h": "6c1daa729a",
    "mas": [],
    "msg": "1576364251445075999",
-   "t": "2026-12-09T21:07:21Z",
+   "t": "2026-12-14T16:56:11Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193831",
@@ -392,13 +392,13 @@
    "titulo": "[SNK] Snake League Generations"
   },
   "snake-new-chapter": {
-   "firma": "3f4d9956f1715774",
+   "firma": "74e6f9df1fd2bf13",
    "hilo": "1576364334014009395",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-db6d06dd1b.png",
-   "img_h": "db6d06dd1b",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-2693a21b1b.png",
+   "img_h": "2693a21b1b",
    "mas": [],
    "msg": "1576364334014009395",
-   "t": "2026-12-09T21:07:25Z",
+   "t": "2026-12-14T16:56:07Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193831",
@@ -424,26 +424,26 @@
  "prendido": true,
  "sv": {
   "ACAD": {
-   "firma": "ce72adda1e46a89c",
+   "firma": "3ec6cfb87b69b801",
    "hilo": "1576365303242170518",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/acad-f06234e76c.png",
    "img_h": "f06234e76c",
    "mas": [],
    "msg": "1576365303242170518",
-   "t": "2026-12-07T17:11:42Z",
+   "t": "2026-12-14T16:56:45Z",
    "tags": [
     "1501024637276917831"
    ],
    "titulo": "[LCW] Academia de Rap"
   },
   "CEU": {
-   "firma": "c4ff11c273837e12",
+   "firma": "2f146adc0939bdd7",
    "hilo": "1576365677235798016",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ceu-32b993a308.png",
    "img_h": "32b993a308",
    "mas": [],
    "msg": "1576365677235798016",
-   "t": "2026-12-14T05:35:26Z",
+   "t": "2026-12-14T16:56:57Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -477,13 +477,13 @@
    "titulo": "[CHZ] Chezztyle"
   },
   "DDF": {
-   "firma": "a5f148de8a43b3e1",
+   "firma": "de9aa049d65cd5f1",
    "hilo": "1576365158119379016",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ddf-6e8ec1404d.png",
    "img_h": "6e8ec1404d",
    "mas": [],
    "msg": "1576365158119379016",
-   "t": "2026-12-13T06:35:55Z",
+   "t": "2026-12-14T16:56:41Z",
    "tags": [
     "1501024626937954375",
     "1576364121161732117"
@@ -504,13 +504,13 @@
    "titulo": "[DDS] Discord Style"
   },
   "DW": {
-   "firma": "f295c40eeef7cc0c",
+   "firma": "f5374be68f2900c2",
    "hilo": "1576365746517311569",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/dw-9db9050283.png",
    "img_h": "9db9050283",
    "mas": [],
    "msg": "1576365746517311569",
-   "t": "2026-12-07T17:12:02Z",
+   "t": "2026-12-14T16:57:00Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -531,39 +531,39 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "6dbb19397cec53eb",
+   "firma": "9a74049039ba0948",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-3a17d9ac93.png",
    "img_h": "3a17d9ac93",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-12-14T02:34:46Z",
+   "t": "2026-12-14T16:56:39Z",
    "tags": [
     "1501024626937954375"
    ],
    "titulo": "[FFA] Freestyle For All"
   },
   "FFS": {
-   "firma": "a5f6278c564255c7",
+   "firma": "45675dd7ef9e3f66",
    "hilo": "1576365888280731798",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffs-3038b8932f.png",
    "img_h": "3038b8932f",
    "mas": [],
    "msg": "1576365888280731798",
-   "t": "2026-11-29T20:06:13Z",
+   "t": "2026-12-14T16:57:02Z",
    "tags": [
     "1501024646202523679"
    ],
    "titulo": "[FFS] FFS League"
   },
   "FMS": {
-   "firma": "6346e23b8302a60e",
+   "firma": "6b5d8571b6091d40",
    "hilo": "1581348896603513052",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fms-8e89da2c05.png",
    "img_h": "8e89da2c05",
    "mas": [],
    "msg": "1581348896603513052",
-   "t": "2026-12-12T18:39:06Z",
+   "t": "2026-12-14T16:57:04Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -571,39 +571,39 @@
    "titulo": "[FMS] FMS Arena"
   },
   "FRZ": {
-   "firma": "2a7b4ed4975d1121",
+   "firma": "3ab11d9816c4873e",
    "hilo": "1576365430279503936",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/frz-2e25df5cad.png",
    "img_h": "2e25df5cad",
    "mas": [],
    "msg": "1576365430279503936",
-   "t": "2026-12-12T04:04:51Z",
+   "t": "2026-12-14T16:56:47Z",
    "tags": [
     "1501024637276917831"
    ],
    "titulo": "[FRZ] Freestyle Zone"
   },
   "FVS": {
-   "firma": "f652506314da4a94",
+   "firma": "a34676fc451734e4",
    "hilo": "1576365482129363104",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fvs-6e5e356f28.png",
    "img_h": "6e5e356f28",
    "mas": [],
    "msg": "1576365482129363104",
-   "t": "2026-12-13T21:40:00Z",
+   "t": "2026-12-14T16:56:51Z",
    "tags": [
     "1501024637276917831"
    ],
    "titulo": "[FVS] Freestyle Versus"
   },
   "LKR": {
-   "firma": "55a2c9a88a02126f",
+   "firma": "5c9f8e2bd8cab795",
    "hilo": "1576365597137182881",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/lkr-0b1f17777a.png",
    "img_h": "0b1f17777a",
    "mas": [],
    "msg": "1576365597137182881",
-   "t": "2026-12-14T05:35:24Z",
+   "t": "2026-12-14T16:56:53Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -624,13 +624,13 @@
    "titulo": "[SGR] Salgado Records"
   },
   "SR": {
-   "firma": "1ccbe924b948895c",
+   "firma": "3db8cd2b095dafd8",
    "hilo": "1576365397785968668",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/sr-65867621b7.png",
    "img_h": "65867621b7",
    "mas": [],
    "msg": "1576365397785968668",
-   "t": "2026-12-09T21:07:42Z",
+   "t": "2026-12-14T16:56:49Z",
    "tags": [
     "1501024637276917831",
     "1576364121161732117"
@@ -652,13 +652,13 @@
    "titulo": "[UFL] Under Freestyle Legion"
   },
   "URBF": {
-   "firma": "4715d291bb613e4e",
+   "firma": "b6a2038ff1db247e",
    "hilo": "1576365251329401042",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/urbf-9e2395aeeb.png",
    "img_h": "9e2395aeeb",
    "mas": [],
    "msg": "1576365251329401042",
-   "t": "2026-12-11T20:05:48Z",
+   "t": "2026-12-14T16:56:43Z",
    "tags": [
     "1501024626937954375",
     "1576364121161732117"
@@ -666,13 +666,13 @@
    "titulo": "[URB] Urban Freestyle"
   },
   "WOF": {
-   "firma": "9c58bd645c63dc58",
+   "firma": "aa04e630a99b8903",
    "hilo": "1576365633921359965",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/wof-f5509c7bbc.png",
    "img_h": "f5509c7bbc",
    "mas": [],
    "msg": "1576365633921359965",
-   "t": "2026-12-14T00:36:09Z",
+   "t": "2026-12-14T16:56:55Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -692,5 +692,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-14T07:33:14Z"
+ "t": "2026-12-14T16:57:06Z"
 }
