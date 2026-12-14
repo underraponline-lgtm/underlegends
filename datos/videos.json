@@ -1,23 +1,22 @@
 {
  "_leeme": "Las batallas en video de cada rapero, de los canales de YouTube de los socios (bot/videos.py). Dlx, 12/10/2026.",
  "cortos": [
-  "JoGeHpRgdtk",
-  "2PJj4wKWl8k",
-  "GXymA9Pj25A",
-  "Heye5aNmWo0",
-  "Ruay8MNgAV4",
-  "w4RqP96Z6hg",
   "-V3vLqKToPI",
   "10TMZh1WcLY",
   "20xCTJfTUfA",
+  "2PJj4wKWl8k",
   "3w7wcVL4Sd8",
   "7UfimtGYHZc",
   "7wjsm5mfdU4",
   "EbWZ-3787h8",
   "EpY9MEvFIL0",
+  "GXymA9Pj25A",
+  "Heye5aNmWo0",
   "I9f8DGQHUbM",
   "JOLP0eccRbk",
+  "JoGeHpRgdtk",
   "Prmrtn9yxqg",
+  "Ruay8MNgAV4",
   "ZSubpERXNgw",
   "a-Va_BBxx_M",
   "a8C2t7gZK_k",
@@ -27,6 +26,7 @@
   "g4dtKpKuzIA",
   "mT-Q9d5Yf1U",
   "p9jdHZzfD4Q",
+  "w4RqP96Z6hg",
   "x5h7UMW5fL4",
   "zjrXqcYY5cg",
   "ocdW-Xpf7TM",
@@ -4569,7 +4569,7 @@
  "meta": {
   "-V3vLqKToPI": [
    "2026-12-13T16:23:43Z",
-   7
+   8
   ],
   "-YCRBw-To6s": [
    "2026-10-19T16:47:22Z",
@@ -4577,7 +4577,7 @@
   ],
   "-e9JuQTfq8k": [
    "2026-07-24T03:30:34Z",
-   212
+   213
   ],
   "-qpIuxVuiiA": [
    "2026-11-27T09:00:26Z",
@@ -4621,7 +4621,7 @@
   ],
   "20xCTJfTUfA": [
    "2026-12-12T23:23:48Z",
-   14
+   16
   ],
   "25Y0M6BM_0k": [
    "2026-12-04T03:54:02Z",
@@ -4669,7 +4669,7 @@
   ],
   "3w7wcVL4Sd8": [
    "2026-12-12T11:23:21Z",
-   68
+   70
   ],
   "43x5WAkY_0o": [
    "2026-11-29T07:05:50Z",
@@ -4745,7 +4745,7 @@
   ],
   "7wjsm5mfdU4": [
    "2026-12-13T18:23:43Z",
-   5
+   6
   ],
   "87uV6RRvgEs": [
    "2025-10-28T00:35:15Z",
@@ -4801,7 +4801,7 @@
   ],
   "EbWZ-3787h8": [
    "2026-12-12T20:24:05Z",
-   80
+   85
   ],
   "EpLD5UifqbE": [
    "2025-11-25T00:31:49Z",
@@ -4809,7 +4809,7 @@
   ],
   "EpY9MEvFIL0": [
    "2026-12-14T02:23:40Z",
-   3
+   12
   ],
   "Epo8qNN9Czo": [
    "2026-12-04T04:53:16Z",
@@ -4933,7 +4933,7 @@
   ],
   "Prmrtn9yxqg": [
    "2026-12-12T19:24:14Z",
-   68
+   73
   ],
   "Pt82_4XWvaQ": [
    "2026-12-06T07:53:56Z",
@@ -5129,7 +5129,7 @@
   ],
   "bX3kHOUnZFs": [
    "2025-11-12T23:44:54Z",
-   1240
+   1241
   ],
   "cGFmn_00kS0": [
    "2026-11-20T03:42:25Z",
@@ -5153,7 +5153,7 @@
   ],
   "cwYSaukj44k": [
    "2026-12-13T03:20:40Z",
-   20
+   22
   ],
   "d-abhagTPg0": [
    "2026-12-11T23:23:37Z",
@@ -5213,7 +5213,7 @@
   ],
   "g4dtKpKuzIA": [
    "2026-12-13T01:24:02Z",
-   122
+   139
   ],
   "glZlmKqHNW4": [
    "2025-11-30T05:21:20Z",
@@ -5289,7 +5289,7 @@
   ],
   "mT-Q9d5Yf1U": [
    "2026-12-12T20:53:49Z",
-   28
+   31
   ],
   "mlzM1dL4ER0": [
    "2025-08-31T17:27:53Z",
@@ -5317,7 +5317,7 @@
   ],
   "p9jdHZzfD4Q": [
    "2026-12-13T22:23:51Z",
-   5
+   8
   ],
   "pXUfYlkpEqs": [
    "2026-11-28T19:42:07Z",
@@ -5413,7 +5413,7 @@
   ],
   "ydemTAvqpCk": [
    "2026-05-18T23:00:06Z",
-   102
+   103
   ],
   "ymvQjtU1t3E": [
    "2026-12-05T23:54:05Z",
@@ -11071,5 +11071,5 @@
    ]
   ]
  },
- "visto": "2026-12-14T07:29:10+00:00"
+ "visto": "2026-12-14T08:00:44+00:00"
 }
