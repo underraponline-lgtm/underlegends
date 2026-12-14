@@ -10,12 +10,12 @@
   "7wjsm5mfdU4",
   "EbWZ-3787h8",
   "EpY9MEvFIL0",
+  "G25RLbfG_dk",
   "GXymA9Pj25A",
   "Heye5aNmWo0",
   "I9f8DGQHUbM",
   "JOLP0eccRbk",
   "JoGeHpRgdtk",
-  "Prmrtn9yxqg",
   "Ruay8MNgAV4",
   "ZSubpERXNgw",
   "a-Va_BBxx_M",
@@ -29,6 +29,7 @@
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
   "zjrXqcYY5cg",
+  "Prmrtn9yxqg",
   "3w7wcVL4Sd8",
   "ocdW-Xpf7TM",
   "jlrB11-Fi4c",
@@ -2388,6 +2389,10 @@
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
    [
+    "G25RLbfG_dk",
+    "QUÉ ESTRUCTURA 🧠 | JJ vs KZAONE #batallasderap #freestyle"
+   ],
+   [
     "7N2aSTCfDnc",
     "SE LA DEVOLVIÓ 🔥 | Prosu vs Mathhias #batallasderap #freestyle"
    ],
@@ -4574,7 +4579,7 @@
  "meta": {
   "-V3vLqKToPI": [
    "2026-12-13T16:23:43Z",
-   8
+   9
   ],
   "-YCRBw-To6s": [
    "2026-10-19T16:47:22Z",
@@ -4726,7 +4731,7 @@
   ],
   "7N2aSTCfDnc": [
    "2026-12-14T16:24:05Z",
-   2
+   1
   ],
   "7TCUuFBYgec": [
    "2026-02-06T22:00:06Z",
@@ -4754,7 +4759,7 @@
   ],
   "7wjsm5mfdU4": [
    "2026-12-13T18:23:43Z",
-   8
+   11
   ],
   "87uV6RRvgEs": [
    "2025-10-28T00:35:15Z",
@@ -4810,7 +4815,7 @@
   ],
   "EbWZ-3787h8": [
    "2026-12-12T20:24:05Z",
-   87
+   88
   ],
   "EpLD5UifqbE": [
    "2025-11-25T00:31:49Z",
@@ -4818,7 +4823,7 @@
   ],
   "EpY9MEvFIL0": [
    "2026-12-14T02:23:40Z",
-   25
+   23
   ],
   "Epo8qNN9Czo": [
    "2026-12-04T04:53:16Z",
@@ -4839,6 +4844,10 @@
   "FheONYPQ3a8": [
    "2026-12-06T13:24:12Z",
    31
+  ],
+  "G25RLbfG_dk": [
+   "2026-12-14T18:23:50Z",
+   0
   ],
   "GTqWZREJx5k": [
    "2024-01-29T23:47:24Z",
@@ -5326,7 +5335,7 @@
   ],
   "p9jdHZzfD4Q": [
    "2026-12-13T22:23:51Z",
-   14
+   17
   ],
   "pXUfYlkpEqs": [
    "2026-11-28T19:42:07Z",
@@ -5793,6 +5802,7 @@
    "3UuGupgQ20s"
   ],
   "KZAONE": [
+   "G25RLbfG_dk",
    "3nzgwyhpcMo",
    "7ukwD5aqiFM",
    "BZgJenPhqRs"
@@ -7564,6 +7574,13 @@
    "DRA",
    [
     "MATICERNA"
+   ]
+  ],
+  "G25RLbfG_dk": [
+   "QUÉ ESTRUCTURA 🧠 | JJ vs KZAONE #batallasderap #freestyle",
+   "DRA",
+   [
+    "KZAONE"
    ]
   ],
   "GI49PeMANY8": [
@@ -11090,5 +11107,5 @@
    ]
   ]
  },
- "visto": "2026-12-14T18:02:12+00:00"
+ "visto": "2026-12-14T18:30:43+00:00"
 }
