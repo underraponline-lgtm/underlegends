@@ -1,0 +1,1439 @@
+{
+ "_leeme": "Banco de preguntas de trivia sobre batallas de freestyle en español (Red Bull Batalla, FMS y la escena), generado y verificado el 14/12/2026; la fuente de cada pregunta está en su campo 'fuente'.",
+ "preguntas": [
+  {
+   "p": "¿Quién ganó la primera final internacional de Red Bull Batalla, en 2005?",
+   "ok": "Frescolate",
+   "mal": [
+    "Rayden",
+    "Link One",
+    "Hadrián"
+   ],
+   "nivel": "medio",
+   "tema": "red bull",
+   "fuente": "https://depor.com/off-side/batalla-de-los-gallos-todos-los-ganadores-de-la-final-internacional-a-lo-largo-de-los-anos-nnda-nnlt-noticia/"
+  },
+  {
+   "p": "¿En qué país se jugó la primera final internacional de Red Bull Batalla, en 2005?",
+   "ok": "Puerto Rico",
+   "mal": [
+    "México",
+    "España",
+    "Argentina"
+   ],
+   "nivel": "medio",
+   "tema": "sede",
+   "fuente": "https://www.sopitas.com/deportes/quienes-son-13-freestylers-coronado-red-bull-batalla-internacional/amp/"
+  },
+  {
+   "p": "¿De qué país es Frescolate, el primer campeón internacional de Red Bull Batalla?",
+   "ok": "Argentina",
+   "mal": [
+    "Puerto Rico",
+    "México",
+    "España"
+   ],
+   "nivel": "dificil",
+   "tema": "pais",
+   "fuente": "https://www.sopitas.com/deportes/quienes-son-13-freestylers-coronado-red-bull-batalla-internacional/amp/"
+  },
+  {
+   "p": "¿Quién ganó la final internacional de Red Bull Batalla 2006, jugada en Bogotá?",
+   "ok": "Rayden",
+   "mal": [
+    "Noult",
+    "Link One",
+    "Frescolate"
+   ],
+   "nivel": "dificil",
+   "tema": "red bull",
+   "fuente": "https://depor.com/off-side/batalla-de-los-gallos-todos-los-ganadores-de-la-final-internacional-a-lo-largo-de-los-anos-nnda-nnlt-noticia/"
+  },
+  {
+   "p": "¿Quién fue campeón internacional de Red Bull Batalla en 2007, en Caracas?",
+   "ok": "Link One",
+   "mal": [
+    "Rayden",
+    "Hadrián",
+    "Noult"
+   ],
+   "nivel": "dificil",
+   "tema": "red bull",
+   "fuente": "https://depor.com/off-side/batalla-de-los-gallos-todos-los-ganadores-de-la-final-internacional-a-lo-largo-de-los-anos-nnda-nnlt-noticia/"
+  },
+  {
+   "p": "¿Qué mexicano ganó la final internacional de Red Bull Batalla 2008?",
+   "ok": "Hadrián",
+   "mal": [
+    "Aczino",
+    "Rapder",
+    "Jony Beltrán"
+   ],
+   "nivel": "medio",
+   "tema": "red bull",
+   "fuente": "https://www.sopitas.com/deportes/quienes-son-13-freestylers-coronado-red-bull-batalla-internacional/amp/"
+  },
+  {
+   "p": "¿Quién ganó la final internacional de Red Bull Batalla 2009, en Madrid?",
+   "ok": "Noult",
+   "mal": [
+    "Rayden",
+    "Arkano",
+    "Invert"
+   ],
+   "nivel": "dificil",
+   "tema": "red bull",
+   "fuente": "https://depor.com/off-side/batalla-de-los-gallos-todos-los-ganadores-de-la-final-internacional-a-lo-largo-de-los-anos-nnda-nnlt-noticia/"
+  },
+  {
+   "p": "¿Qué venezolano perdió la final internacional de 2009 ante Noult?",
+   "ok": "McKlopedia",
+   "mal": [
+    "Letra",
+    "Chang",
+    "Lancer Lirical"
+   ],
+   "nivel": "dificil",
+   "tema": "red bull",
+   "fuente": "https://www.sopitas.com/deportes/quienes-son-13-freestylers-coronado-red-bull-batalla-internacional/amp/"
+  },
+  {
+   "p": "Tras la edición de 2009, ¿en qué año volvió a jugarse la final internacional de Red Bull Batalla?",
+   "ok": "2013",
+   "mal": [
+    "2010",
+    "2011",
+    "2015"
+   ],
+   "nivel": "medio",
+   "tema": "historia",
+   "fuente": "https://www.sopitas.com/deportes/quienes-son-13-freestylers-coronado-red-bull-batalla-internacional/amp/"
+  },
+  {
+   "p": "¿Quién ganó la final internacional de Red Bull Batalla 2013, jugada en Argentina?",
+   "ok": "Dtoke",
+   "mal": [
+    "Jony Beltrán",
+    "Chuty",
+    "Invert"
+   ],
+   "nivel": "medio",
+   "tema": "red bull",
+   "fuente": "https://www.sopitas.com/deportes/quienes-son-13-freestylers-coronado-red-bull-batalla-internacional/amp/"
+  },
+  {
+   "p": "¿Contra quién ganó Dtoke la final internacional de Red Bull Batalla 2013?",
+   "ok": "Jony Beltrán",
+   "mal": [
+    "Aczino",
+    "Kaiser",
+    "Chuty"
+   ],
+   "nivel": "dificil",
+   "tema": "red bull",
+   "fuente": "https://www.sopitas.com/deportes/quienes-son-13-freestylers-coronado-red-bull-batalla-internacional/amp/"
+  },
+  {
+   "p": "¿Quién ganó la final internacional de Red Bull Batalla 2015, jugada en Chile?",
+   "ok": "Arkano",
+   "mal": [
+    "Skone",
+    "Invert",
+    "Aczino"
+   ],
+   "nivel": "facil",
+   "tema": "red bull",
+   "fuente": "https://es.wikipedia.org/wiki/Arkano"
+  },
+  {
+   "p": "¿A quién venció Arkano en la final internacional de 2015?",
+   "ok": "Tom Crowley",
+   "mal": [
+    "Kaiser",
+    "Dtoke",
+    "Jota"
+   ],
+   "nivel": "dificil",
+   "tema": "red bull",
+   "fuente": "https://www.sopitas.com/deportes/quienes-son-13-freestylers-coronado-red-bull-batalla-internacional/amp/"
+  },
+  {
+   "p": "En la internacional de 2015, ¿a qué rival besó Arkano en plena batalla de cuartos de final?",
+   "ok": "Dtoke",
+   "mal": [
+    "Aczino",
+    "Tom Crowley",
+    "Kaiser"
+   ],
+   "nivel": "medio",
+   "tema": "momentos",
+   "fuente": "https://es.wikipedia.org/wiki/Arkano"
+  },
+  {
+   "p": "¿Quién ganó la final internacional de Red Bull Batalla 2016?",
+   "ok": "Skone",
+   "mal": [
+    "Arkano",
+    "Chuty",
+    "Aczino"
+   ],
+   "nivel": "facil",
+   "tema": "red bull",
+   "fuente": "https://depor.com/off-side/batalla-de-los-gallos-todos-los-ganadores-de-la-final-internacional-a-lo-largo-de-los-anos-nnda-nnlt-noticia/"
+  },
+  {
+   "p": "¿Contra qué peruano ganó Skone la final internacional de 2016?",
+   "ok": "Jota",
+   "mal": [
+    "Jaze",
+    "Stick",
+    "Nekroos"
+   ],
+   "nivel": "dificil",
+   "tema": "red bull",
+   "fuente": "https://www.sopitas.com/deportes/quienes-son-13-freestylers-coronado-red-bull-batalla-internacional/amp/"
+  },
+  {
+   "p": "¿En qué ciudad se jugó la final internacional de Red Bull Batalla 2016?",
+   "ok": "Lima",
+   "mal": [
+    "Santiago de Chile",
+    "Bogotá",
+    "Ciudad de México"
+   ],
+   "nivel": "medio",
+   "tema": "sede",
+   "fuente": "https://depor.com/off-side/batalla-de-los-gallos-todos-los-ganadores-de-la-final-internacional-a-lo-largo-de-los-anos-nnda-nnlt-noticia/"
+  },
+  {
+   "p": "¿Quién ganó la final internacional de Red Bull Batalla 2017, jugada en México?",
+   "ok": "Aczino",
+   "mal": [
+    "Wos",
+    "Rapder",
+    "Skone"
+   ],
+   "nivel": "facil",
+   "tema": "red bull",
+   "fuente": "https://www.sopitas.com/deportes/quienes-son-13-freestylers-coronado-red-bull-batalla-internacional/amp/"
+  },
+  {
+   "p": "¿Quién ganó la final internacional de Red Bull Batalla 2018, en Buenos Aires?",
+   "ok": "Wos",
+   "mal": [
+    "Aczino",
+    "Dtoke",
+    "Papo"
+   ],
+   "nivel": "facil",
+   "tema": "red bull",
+   "fuente": "https://es.wikipedia.org/wiki/Wos_(rapero)"
+  },
+  {
+   "p": "¿Qué dos freestylers jugaron la final internacional de Red Bull tanto en 2017 como en 2018?",
+   "ok": "Aczino y Wos",
+   "mal": [
+    "Aczino y Skone",
+    "Wos y Bnet",
+    "Rapder y Skone"
+   ],
+   "nivel": "medio",
+   "tema": "red bull",
+   "fuente": "https://www.sopitas.com/deportes/quienes-son-13-freestylers-coronado-red-bull-batalla-internacional/amp/"
+  },
+  {
+   "p": "¿Quién ganó la final internacional de Red Bull Batalla 2019, en Madrid?",
+   "ok": "Bnet",
+   "mal": [
+    "Valles-T",
+    "Aczino",
+    "Skone"
+   ],
+   "nivel": "facil",
+   "tema": "red bull",
+   "fuente": "https://www.diariodecuyo.com.ar/noticias/bnet-es-el-nuevo-campeon-de-la-batalla-de-los-gallos-342582.html"
+  },
+  {
+   "p": "¿Cómo entró Bnet a la final internacional de 2019 que terminó ganando?",
+   "ok": "Como reserva",
+   "mal": [
+    "Como campeón defensor",
+    "Por votación del público",
+    "Como campeón de FMS"
+   ],
+   "nivel": "medio",
+   "tema": "momentos",
+   "fuente": "https://www.diariodecuyo.com.ar/noticias/bnet-es-el-nuevo-campeon-de-la-batalla-de-los-gallos-342582.html"
+  },
+  {
+   "p": "¿Qué colombiano perdió la final internacional de Red Bull Batalla 2019 ante Bnet?",
+   "ok": "Valles-T",
+   "mal": [
+    "Fat N",
+    "Carpediem",
+    "Lokillo"
+   ],
+   "nivel": "medio",
+   "tema": "red bull",
+   "fuente": "https://www.diariodecuyo.com.ar/noticias/bnet-es-el-nuevo-campeon-de-la-batalla-de-los-gallos-342582.html"
+  },
+  {
+   "p": "¿Quién ganó la final internacional de Red Bull Batalla 2020?",
+   "ok": "Rapder",
+   "mal": [
+    "Skone",
+    "Aczino",
+    "Éxodo Lirical"
+   ],
+   "nivel": "facil",
+   "tema": "red bull",
+   "fuente": "https://www.diariolibre.com/actualidad/internacional/rapder-entra-en-el-olimpo-de-los-campeones-internacionales-de-red-bull-BF23264317"
+  },
+  {
+   "p": "¿En qué país se jugó la final internacional de Red Bull Batalla 2020?",
+   "ok": "República Dominicana",
+   "mal": [
+    "Puerto Rico",
+    "México",
+    "Chile"
+   ],
+   "nivel": "medio",
+   "tema": "sede",
+   "fuente": "https://www.diariolibre.com/actualidad/internacional/rapder-entra-en-el-olimpo-de-los-campeones-internacionales-de-red-bull-BF23264317"
+  },
+  {
+   "p": "¿Qué español perdió las finales internacionales de Red Bull de 2020 y 2021?",
+   "ok": "Skone",
+   "mal": [
+    "Gazir",
+    "Bnet",
+    "Chuty"
+   ],
+   "nivel": "medio",
+   "tema": "record",
+   "fuente": "https://www.elheraldo.co/entretenimiento/2022/12/10/red-bull-batalla-aczino-buscara-su-tercer-cinturon-961849/"
+  },
+  {
+   "p": "¿Quién fue el primer bicampeón de la final internacional de Red Bull Batalla?",
+   "ok": "Aczino",
+   "mal": [
+    "Chuty",
+    "Skone",
+    "Rapder"
+   ],
+   "nivel": "facil",
+   "tema": "record",
+   "fuente": "https://www.elheraldo.co/entretenimiento/2022/12/10/red-bull-batalla-aczino-buscara-su-tercer-cinturon-961849/"
+  },
+  {
+   "p": "¿A quién venció Aczino en la final internacional de 2022 para ser tricampeón?",
+   "ok": "Gazir",
+   "mal": [
+    "Skone",
+    "Mecha",
+    "Blon"
+   ],
+   "nivel": "medio",
+   "tema": "red bull",
+   "fuente": "https://es.wikipedia.org/wiki/Aczino"
+  },
+  {
+   "p": "¿Cuántas finales internacionales de Red Bull Batalla ganó Aczino entre 2017 y 2022?",
+   "ok": "3",
+   "mal": [
+    "2",
+    "4",
+    "1"
+   ],
+   "nivel": "facil",
+   "tema": "record",
+   "fuente": "https://es.wikipedia.org/wiki/Aczino"
+  },
+  {
+   "p": "¿Quién ganó la final internacional de Red Bull Batalla 2023, en Bogotá?",
+   "ok": "Chuty",
+   "mal": [
+    "Fat N",
+    "Aczino",
+    "Mecha"
+   ],
+   "nivel": "facil",
+   "tema": "red bull",
+   "fuente": "https://es.wikipedia.org/wiki/Chuty"
+  },
+  {
+   "p": "En la internacional de Red Bull 2023, ¿a quién eliminó Chuty en cuartos de final?",
+   "ok": "Aczino",
+   "mal": [
+    "Skone",
+    "Gazir",
+    "Rapder"
+   ],
+   "nivel": "medio",
+   "tema": "momentos",
+   "fuente": "https://es.wikipedia.org/wiki/Chuty"
+  },
+  {
+   "p": "¿Quiénes fueron declarados campeones de la final internacional de Red Bull 2024?",
+   "ok": "Chuty y Gazir",
+   "mal": [
+    "Chuty y Rapder",
+    "Gazir y El Menor",
+    "Chuty y Skone"
+   ],
+   "nivel": "medio",
+   "tema": "red bull",
+   "fuente": "https://rpp.pe/cultura/mas-cultura/red-bull-final-internacional-2024-organizacion-nombra-a-chuty-y-gazir-como-campeones-tras-polemica-con-el-jurado-y-host-noticia-1601764"
+  },
+  {
+   "p": "¿Por qué la final internacional de Red Bull 2024 terminó con dos campeones?",
+   "ok": "No se contó un voto de réplica",
+   "mal": [
+    "Empate tras tres réplicas",
+    "Lesión de un finalista",
+    "Lo decidió el público"
+   ],
+   "nivel": "medio",
+   "tema": "momentos",
+   "fuente": "https://rpp.pe/cultura/mas-cultura/red-bull-final-internacional-2024-organizacion-nombra-a-chuty-y-gazir-como-campeones-tras-polemica-con-el-jurado-y-host-noticia-1601764"
+  },
+  {
+   "p": "¿En qué recinto de Madrid se jugó la final internacional de Red Bull Batalla 2024?",
+   "ok": "WiZink Center",
+   "mal": [
+    "Palacio Vistalegre",
+    "Santiago Bernabéu",
+    "Plaza de Las Ventas"
+   ],
+   "nivel": "dificil",
+   "tema": "sede",
+   "fuente": "https://www.redbull.com/es-es/events/final-internacional-red-bull-batalla/final-internacional-red-bull-batalla-2024-historico"
+  },
+  {
+   "p": "¿Quién ganó la final internacional de Red Bull Batalla 2025, en Buenos Aires?",
+   "ok": "Fat N",
+   "mal": [
+    "Bnet",
+    "Chuty",
+    "Valles-T"
+   ],
+   "nivel": "facil",
+   "tema": "red bull",
+   "fuente": "https://www.portafolio.co/tendencias/entretenimiento/el-colombiano-fat-n-se-corono-campeon-de-la-final-internacional-de-red-bull-batalla-realizada-en-argentina-484007"
+  },
+  {
+   "p": "¿En qué recinto de Buenos Aires se jugó la final internacional de Red Bull 2025?",
+   "ok": "Tecnópolis",
+   "mal": [
+    "Luna Park",
+    "Estadio Obras",
+    "Club Hípico"
+   ],
+   "nivel": "dificil",
+   "tema": "sede",
+   "fuente": "https://www.portafolio.co/tendencias/entretenimiento/el-colombiano-fat-n-se-corono-campeon-de-la-final-internacional-de-red-bull-batalla-realizada-en-argentina-484007"
+  },
+  {
+   "p": "¿A quién venció Fat N en la final internacional de Red Bull 2025?",
+   "ok": "Bnet",
+   "mal": [
+    "Chuty",
+    "Gazir",
+    "Rapder"
+   ],
+   "nivel": "medio",
+   "tema": "red bull",
+   "fuente": "https://www.portafolio.co/tendencias/entretenimiento/el-colombiano-fat-n-se-corono-campeon-de-la-final-internacional-de-red-bull-batalla-realizada-en-argentina-484007"
+  },
+  {
+   "p": "¿Quién ganó la final internacional de Red Bull Batalla 2026, en Santiago de Chile?",
+   "ok": "El Menor",
+   "mal": [
+    "Almendrades",
+    "Valles-T",
+    "Teorema"
+   ],
+   "nivel": "facil",
+   "tema": "red bull",
+   "fuente": "https://www.cnnchile.com/cultura/el-menor-campeon-final-internacional-red-bull-batalla-2026-chile-almendrades_20260413/"
+  },
+  {
+   "p": "¿De qué país es Almendrades, finalista de la internacional de Red Bull 2026?",
+   "ok": "Perú",
+   "mal": [
+    "Chile",
+    "Bolivia",
+    "Colombia"
+   ],
+   "nivel": "medio",
+   "tema": "pais",
+   "fuente": "https://www.cnnchile.com/cultura/el-menor-campeon-final-internacional-red-bull-batalla-2026-chile-almendrades_20260413/"
+  },
+  {
+   "p": "¿Qué país celebró su primer campeón internacional de Red Bull Batalla en 2026?",
+   "ok": "Chile",
+   "mal": [
+    "Perú",
+    "Colombia",
+    "Uruguay"
+   ],
+   "nivel": "medio",
+   "tema": "record",
+   "fuente": "https://www.cnnchile.com/cultura/el-menor-campeon-final-internacional-red-bull-batalla-2026-chile-almendrades_20260413/"
+  },
+  {
+   "p": "¿En qué recinto de Santiago se jugó la final internacional de Red Bull 2026?",
+   "ok": "Movistar Arena",
+   "mal": [
+    "Teatro Caupolicán",
+    "Estadio Nacional",
+    "Teatro Municipal"
+   ],
+   "nivel": "dificil",
+   "tema": "sede",
+   "fuente": "https://www.cnnchile.com/cultura/el-menor-campeon-final-internacional-red-bull-batalla-2026-chile-almendrades_20260413/"
+  },
+  {
+   "p": "¿Qué país suma más títulos en la final internacional de Red Bull Batalla?",
+   "ok": "España",
+   "mal": [
+    "México",
+    "Argentina",
+    "Chile"
+   ],
+   "nivel": "facil",
+   "tema": "record",
+   "fuente": "https://www.sopitas.com/deportes/quienes-son-13-freestylers-coronado-red-bull-batalla-internacional/amp/"
+  },
+  {
+   "p": "¿Quién fue la primera mujer en competir en una final internacional de Red Bull Batalla, en 2007?",
+   "ok": "MC Kim",
+   "mal": [
+    "Marithea",
+    "Sara Socas",
+    "Dalia Castella"
+   ],
+   "nivel": "dificil",
+   "tema": "historia",
+   "fuente": "https://www.elheraldo.co/sociedad/2021/09/12/mujer-gana-la-batalla-de-gallos-849481/"
+  },
+  {
+   "p": "¿Quién fue la primera mujer en ganar la final nacional de Red Bull Batalla Colombia, en 2021?",
+   "ok": "Marithea",
+   "mal": [
+    "Sara Socas",
+    "Dalia Castella",
+    "Sophia"
+   ],
+   "nivel": "medio",
+   "tema": "historia",
+   "fuente": "https://www.elheraldo.co/sociedad/2021/09/12/mujer-gana-la-batalla-de-gallos-849481/"
+  },
+  {
+   "p": "¿De qué ciudad colombiana es Marithea?",
+   "ok": "Cali",
+   "mal": [
+    "Medellín",
+    "Bogotá",
+    "Barranquilla"
+   ],
+   "nivel": "medio",
+   "tema": "pais",
+   "fuente": "https://www.elheraldo.co/sociedad/2021/09/12/mujer-gana-la-batalla-de-gallos-849481/"
+  },
+  {
+   "p": "¿En qué estadio porteño ganó Wos la final nacional de Red Bull Argentina 2017?",
+   "ok": "Luna Park",
+   "mal": [
+    "Tecnópolis",
+    "Club Hípico",
+    "Estadio Obras"
+   ],
+   "nivel": "dificil",
+   "tema": "nacional",
+   "fuente": "https://es.wikipedia.org/wiki/Wos_(rapero)"
+  },
+  {
+   "p": "¿A quién venció Trueno en la final de Red Bull Argentina 2019?",
+   "ok": "Wolf",
+   "mal": [
+    "Stuart",
+    "Papo",
+    "Dozer"
+   ],
+   "nivel": "dificil",
+   "tema": "nacional",
+   "fuente": "https://es.wikipedia.org/wiki/Trueno_(rapero)"
+  },
+  {
+   "p": "¿Quién le ganó a Stuart la final nacional de Red Bull Argentina 2018?",
+   "ok": "Dozer",
+   "mal": [
+    "Trueno",
+    "Wos",
+    "Papo"
+   ],
+   "nivel": "dificil",
+   "tema": "nacional",
+   "fuente": "https://es.wikipedia.org/wiki/Stuart"
+  },
+  {
+   "p": "¿Quién ganó la final nacional de Red Bull México en 2014, 2015 y 2017?",
+   "ok": "Aczino",
+   "mal": [
+    "Rapder",
+    "Yoiker",
+    "Jony Beltrán"
+   ],
+   "nivel": "medio",
+   "tema": "nacional",
+   "fuente": "https://www.clarosports.com/tendencias/musica/rapder-es-tricampeon-de-batalla-de-gallos-mexico-2024-asi-fue-la-gran-final-de-red-bull/"
+  },
+  {
+   "p": "En 2024, ¿quién se unió a Aczino como tricampeón nacional de Red Bull México?",
+   "ok": "Rapder",
+   "mal": [
+    "Yoiker",
+    "Jony Beltrán",
+    "Lobo Estepario"
+   ],
+   "nivel": "medio",
+   "tema": "nacional",
+   "fuente": "https://www.clarosports.com/tendencias/musica/rapder-es-tricampeon-de-batalla-de-gallos-mexico-2024-asi-fue-la-gran-final-de-red-bull/"
+  },
+  {
+   "p": "¿Qué apodo tiene Rapder?",
+   "ok": "La Bestia del Occidente",
+   "mal": [
+    "El Rey del Norte",
+    "El Lobo de Jalisco",
+    "El Profeta"
+   ],
+   "nivel": "dificil",
+   "tema": "apodos",
+   "fuente": "https://www.clarosports.com/tendencias/musica/rapder-es-tricampeon-de-batalla-de-gallos-mexico-2024-asi-fue-la-gran-final-de-red-bull/"
+  },
+  {
+   "p": "¿Cuántas finales nacionales de Red Bull Colombia había ganado Valles-T hasta 2025?",
+   "ok": "4",
+   "mal": [
+    "2",
+    "3",
+    "5"
+   ],
+   "nivel": "medio",
+   "tema": "record",
+   "fuente": "https://www.noticiasrcn.com/tendencias/valles-t-gano-red-bull-batalla-colombia-por-cuarta-vez-942986"
+  },
+  {
+   "p": "¿Quién ganó la final nacional de Red Bull Colombia en 2019, 2022 y 2023?",
+   "ok": "Carpediem",
+   "mal": [
+    "Valles-T",
+    "Fat N",
+    "Marithea"
+   ],
+   "nivel": "dificil",
+   "tema": "nacional",
+   "fuente": "https://www.clarosports.com/tendencias/musica/valles-t-es-tricampeon-de-batalla-de-gallos-colombia-2024-asi-fue-la-gran-final-de-red-bull/"
+  },
+  {
+   "p": "¿En qué ciudad ganó Chuty la final nacional de Red Bull España 2013?",
+   "ok": "Sevilla",
+   "mal": [
+    "Madrid",
+    "Valencia",
+    "Barcelona"
+   ],
+   "nivel": "dificil",
+   "tema": "nacional",
+   "fuente": "https://es.wikipedia.org/wiki/Chuty"
+  },
+  {
+   "p": "¿Quién le ganó a Chuty la final nacional de Red Bull España 2016?",
+   "ok": "Skone",
+   "mal": [
+    "Arkano",
+    "Bnet",
+    "Invert"
+   ],
+   "nivel": "medio",
+   "tema": "nacional",
+   "fuente": "https://es.wikipedia.org/wiki/Chuty"
+  },
+  {
+   "p": "¿En qué año se jugó la primera temporada de la FMS?",
+   "ok": "2017",
+   "mal": [
+    "2015",
+    "2018",
+    "2019"
+   ],
+   "nivel": "facil",
+   "tema": "fms",
+   "fuente": "https://es.wikipedia.org/wiki/Freestyle_Master_Series"
+  },
+  {
+   "p": "¿En qué país nació la FMS (Freestyle Master Series)?",
+   "ok": "España",
+   "mal": [
+    "Argentina",
+    "México",
+    "Chile"
+   ],
+   "nivel": "facil",
+   "tema": "fms",
+   "fuente": "https://es.wikipedia.org/wiki/Freestyle_Master_Series"
+  },
+  {
+   "p": "¿Qué organización creó la FMS?",
+   "ok": "Urban Roosters",
+   "mal": [
+    "Red Bull",
+    "God Level",
+    "Batalla de Maestros"
+   ],
+   "nivel": "facil",
+   "tema": "fms",
+   "fuente": "https://es.wikipedia.org/wiki/Freestyle_Master_Series"
+  },
+  {
+   "p": "¿Cuál fue la segunda liga FMS en arrancar, en 2018?",
+   "ok": "FMS Argentina",
+   "mal": [
+    "FMS México",
+    "FMS Chile",
+    "FMS Perú"
+   ],
+   "nivel": "medio",
+   "tema": "fms",
+   "fuente": "https://es.wikipedia.org/wiki/Freestyle_Master_Series"
+  },
+  {
+   "p": "¿Cuál fue la primera liga FMS en un país no hispanohablante?",
+   "ok": "FMS Brasil",
+   "mal": [
+    "FMS Caribe",
+    "FMS Colombia",
+    "FMS Perú"
+   ],
+   "nivel": "medio",
+   "tema": "fms",
+   "fuente": "https://es.wikipedia.org/wiki/Freestyle_Master_Series"
+  },
+  {
+   "p": "En FMS, ¿cuántos puntos da una victoria sin réplica?",
+   "ok": "3",
+   "mal": [
+    "2",
+    "1",
+    "4"
+   ],
+   "nivel": "facil",
+   "tema": "formato",
+   "fuente": "https://es.wikipedia.org/wiki/Freestyle_Master_Series"
+  },
+  {
+   "p": "En FMS, ¿cuántos puntos se lleva quien pierde después de una réplica?",
+   "ok": "1",
+   "mal": [
+    "0",
+    "2",
+    "3"
+   ],
+   "nivel": "medio",
+   "tema": "formato",
+   "fuente": "https://es.wikipedia.org/wiki/Freestyle_Master_Series"
+  },
+  {
+   "p": "¿Cuántos freestylers tiene cada liga FMS en su formato original?",
+   "ok": "10",
+   "mal": [
+    "8",
+    "12",
+    "16"
+   ],
+   "nivel": "medio",
+   "tema": "formato",
+   "fuente": "https://es.wikipedia.org/wiki/Freestyle_Master_Series"
+  },
+  {
+   "p": "¿Cómo se llama la ronda extra que se juega cuando el jurado no da un ganador claro?",
+   "ok": "Réplica",
+   "mal": [
+    "Deluxe",
+    "Easy mode",
+    "Minuto a sangre"
+   ],
+   "nivel": "facil",
+   "tema": "formato",
+   "fuente": "https://es.wikipedia.org/wiki/Freestyle_Master_Series"
+  },
+  {
+   "p": "En el formato FMS de 2023, ¿qué dos modos combina el 'incremental mode'?",
+   "ok": "Easy mode y hard mode",
+   "mal": [
+    "Temáticas y sangre",
+    "Deluxe y 4x4",
+    "Random y kickback"
+   ],
+   "nivel": "medio",
+   "tema": "formato",
+   "fuente": "https://www.infobae.com/fire/2023/03/30/la-regenesis-de-freestyle-master-series/"
+  },
+  {
+   "p": "¿Cuántos segundos dura el deluxe del formato clásico de FMS?",
+   "ok": "120",
+   "mal": [
+    "60",
+    "90",
+    "180"
+   ],
+   "nivel": "dificil",
+   "tema": "formato",
+   "fuente": "https://www.infobae.com/fire/2023/03/30/la-regenesis-de-freestyle-master-series/"
+  },
+  {
+   "p": "Con el formato de FMS de 2023, ¿cuántas jornadas tiene cada temporada?",
+   "ok": "9",
+   "mal": [
+    "7",
+    "11",
+    "12"
+   ],
+   "nivel": "dificil",
+   "tema": "formato",
+   "fuente": "https://www.infobae.com/fire/2023/03/30/la-regenesis-de-freestyle-master-series/"
+  },
+  {
+   "p": "¿Quién ganó las tres primeras temporadas de FMS España (2017, 2018 y 2019)?",
+   "ok": "Chuty",
+   "mal": [
+    "Bnet",
+    "Gazir",
+    "Skone"
+   ],
+   "nivel": "facil",
+   "tema": "fms",
+   "fuente": "https://es.wikipedia.org/wiki/Freestyle_Master_Series"
+  },
+  {
+   "p": "¿Quién ganó la temporada 2020/21 de FMS España?",
+   "ok": "Bnet",
+   "mal": [
+    "Chuty",
+    "Gazir",
+    "Mnak"
+   ],
+   "nivel": "medio",
+   "tema": "fms",
+   "fuente": "https://es.wikipedia.org/wiki/Freestyle_Master_Series"
+  },
+  {
+   "p": "¿A quién le ganó Gazir la final de FMS España a inicios de 2023?",
+   "ok": "Chuty",
+   "mal": [
+    "Bnet",
+    "Mnak",
+    "Skone"
+   ],
+   "nivel": "medio",
+   "tema": "fms",
+   "fuente": "https://www.marca.com/tiramillas/musica/2023/02/12/63e81e90ca4741b31e8b45ae.html"
+  },
+  {
+   "p": "¿Quién fue el primer campeón de FMS Argentina, en 2018?",
+   "ok": "Wos",
+   "mal": [
+    "Trueno",
+    "Papo",
+    "Stuart"
+   ],
+   "nivel": "facil",
+   "tema": "fms",
+   "fuente": "https://es.wikipedia.org/wiki/Wos_(rapero)"
+  },
+  {
+   "p": "¿Quién ganó FMS Argentina en 2019?",
+   "ok": "Trueno",
+   "mal": [
+    "Wos",
+    "Stuart",
+    "Papo"
+   ],
+   "nivel": "medio",
+   "tema": "fms",
+   "fuente": "https://es.wikipedia.org/wiki/Trueno_(rapero)"
+  },
+  {
+   "p": "¿Quién fue el primer campeón de FMS Chile, en 2019?",
+   "ok": "Teorema",
+   "mal": [
+    "Nitro",
+    "Kaiser",
+    "El Menor"
+   ],
+   "nivel": "medio",
+   "tema": "fms",
+   "fuente": "https://es.wikipedia.org/wiki/Freestyle_Master_Series"
+  },
+  {
+   "p": "¿Quién fue el primer bicampeón de FMS Chile?",
+   "ok": "Nitro",
+   "mal": [
+    "Teorema",
+    "Kaiser",
+    "El Menor"
+   ],
+   "nivel": "dificil",
+   "tema": "fms",
+   "fuente": "https://es.wikipedia.org/wiki/Freestyle_Master_Series"
+  },
+  {
+   "p": "¿Qué chileno ganó FMS Chile tres temporadas seguidas, algo que antes solo había hecho Chuty?",
+   "ok": "El Menor",
+   "mal": [
+    "Nitro",
+    "Teorema",
+    "Kaiser"
+   ],
+   "nivel": "medio",
+   "tema": "record",
+   "fuente": "https://es.wikipedia.org/wiki/El_Menor"
+  },
+  {
+   "p": "¿Con qué puntaje ganó Aczino FMS México 2019, invicto?",
+   "ok": "27 de 27",
+   "mal": [
+    "30 de 33",
+    "26 de 27",
+    "24 de 27"
+   ],
+   "nivel": "dificil",
+   "tema": "record",
+   "fuente": "https://es.wikipedia.org/wiki/Aczino"
+  },
+  {
+   "p": "¿Quién ganó FMS México en la temporada 2020/21?",
+   "ok": "Rapder",
+   "mal": [
+    "Aczino",
+    "Jony Beltrán",
+    "Lobo Estepario"
+   ],
+   "nivel": "medio",
+   "tema": "fms",
+   "fuente": "https://es.wikipedia.org/wiki/Freestyle_Master_Series"
+  },
+  {
+   "p": "¿Quién fue el primer campeón de FMS Perú?",
+   "ok": "Jaze",
+   "mal": [
+    "Stick",
+    "Nekroos",
+    "KG"
+   ],
+   "nivel": "medio",
+   "tema": "fms",
+   "fuente": "https://es.wikipedia.org/wiki/Freestyle_Master_Series"
+  },
+  {
+   "p": "¿Quién ganó la primera final de FMS Internacional, en 2020?",
+   "ok": "Aczino",
+   "mal": [
+    "Chuty",
+    "Gazir",
+    "Larrix"
+   ],
+   "nivel": "facil",
+   "tema": "fms",
+   "fuente": "https://elpopular.pe/espectaculos/2020/03/14/mexicano-aczino-es-1r-campeon-fms-internacional-3690"
+  },
+  {
+   "p": "¿En qué recinto de Lima se jugó la primera final de FMS Internacional, en 2020?",
+   "ok": "Plaza de Toros de Acho",
+   "mal": [
+    "Estadio Nacional",
+    "Costa Verde",
+    "Coliseo Amauta"
+   ],
+   "nivel": "dificil",
+   "tema": "sede",
+   "fuente": "https://elpopular.pe/espectaculos/2020/03/14/mexicano-aczino-es-1r-campeon-fms-internacional-3690"
+  },
+  {
+   "p": "¿A quién venció Aczino en la final de la primera FMS Internacional?",
+   "ok": "Chuty",
+   "mal": [
+    "Skone",
+    "Gazir",
+    "Bnet"
+   ],
+   "nivel": "medio",
+   "tema": "fms",
+   "fuente": "https://elpopular.pe/espectaculos/2020/03/14/mexicano-aczino-es-1r-campeon-fms-internacional-3690"
+  },
+  {
+   "p": "¿Quién ganó FMS Internacional en 2021, como el campeón más joven del freestyle?",
+   "ok": "Gazir",
+   "mal": [
+    "Chuty",
+    "Mecha",
+    "Tirpa"
+   ],
+   "nivel": "medio",
+   "tema": "fms",
+   "fuente": "https://los40.com/los40/2021/09/14/musica/1631605679_412818.html"
+  },
+  {
+   "p": "¿Quién ganó FMS Internacional 2024 en la Ciudad de México, ante El Menor?",
+   "ok": "Larrix",
+   "mal": [
+    "Chuty",
+    "Gazir",
+    "Mecha"
+   ],
+   "nivel": "medio",
+   "tema": "fms",
+   "fuente": "https://www.elheraldo.co/sociedad/2024/02/25/larrix-da-la-sorpresa-en-mexico-y-se-corona-campeon-de-fms-internacional-1073467/"
+  },
+  {
+   "p": "¿A quién reemplazó Larrix para entrar a FMS Internacional 2024, que terminó ganando?",
+   "ok": "Sweet Pain",
+   "mal": [
+    "Bnet",
+    "Skone",
+    "Mnak"
+   ],
+   "nivel": "dificil",
+   "tema": "momentos",
+   "fuente": "https://www.elheraldo.co/sociedad/2024/02/25/larrix-da-la-sorpresa-en-mexico-y-se-corona-campeon-de-fms-internacional-1073467/"
+  },
+  {
+   "p": "¿Quién fue el primer tricampeón de FMS Internacional, en 2026?",
+   "ok": "Aczino",
+   "mal": [
+    "Chuty",
+    "Gazir",
+    "Larrix"
+   ],
+   "nivel": "medio",
+   "tema": "record",
+   "fuente": "https://www.record.com.mx/historia/aczino-hace-historia-se-convierte-en-tricampeon-de-la-fms-internacional-2026042613414045562"
+  },
+  {
+   "p": "¿A quién venció Aczino en la final de FMS Internacional 2026?",
+   "ok": "Éxodo Lirical",
+   "mal": [
+    "Chuty",
+    "El Menor",
+    "Rapder"
+   ],
+   "nivel": "dificil",
+   "tema": "fms",
+   "fuente": "https://www.record.com.mx/historia/aczino-hace-historia-se-convierte-en-tricampeon-de-la-fms-internacional-2026042613414045562"
+  },
+  {
+   "p": "¿Quién fue la primera mujer en ascender como freestyler a FMS España, en 2021?",
+   "ok": "Sara Socas",
+   "mal": [
+    "Marithea",
+    "Dalia Castella",
+    "Sophia"
+   ],
+   "nivel": "medio",
+   "tema": "historia",
+   "fuente": "https://es.wikipedia.org/wiki/Sara_Socas"
+  },
+  {
+   "p": "¿De qué país es Aczino?",
+   "ok": "México",
+   "mal": [
+    "Argentina",
+    "España",
+    "Chile"
+   ],
+   "nivel": "facil",
+   "tema": "pais",
+   "fuente": "https://es.wikipedia.org/wiki/Aczino"
+  },
+  {
+   "p": "¿De qué municipio del Estado de México es Aczino?",
+   "ok": "Nezahualcóyotl",
+   "mal": [
+    "Ecatepec",
+    "Toluca",
+    "Naucalpan"
+   ],
+   "nivel": "dificil",
+   "tema": "pais",
+   "fuente": "https://es.wikipedia.org/wiki/Aczino"
+  },
+  {
+   "p": "¿De qué barrio de Madrid es Chuty?",
+   "ok": "Vallecas",
+   "mal": [
+    "Lavapiés",
+    "Carabanchel",
+    "Malasaña"
+   ],
+   "nivel": "medio",
+   "tema": "pais",
+   "fuente": "https://es.wikipedia.org/wiki/Chuty"
+  },
+  {
+   "p": "¿De qué ciudad española es Arkano?",
+   "ok": "Alicante",
+   "mal": [
+    "Valencia",
+    "Murcia",
+    "Málaga"
+   ],
+   "nivel": "medio",
+   "tema": "pais",
+   "fuente": "https://es.wikipedia.org/wiki/Arkano"
+  },
+  {
+   "p": "¿De qué ciudad española es Skone?",
+   "ok": "Málaga",
+   "mal": [
+    "Sevilla",
+    "Alicante",
+    "Granada"
+   ],
+   "nivel": "medio",
+   "tema": "pais",
+   "fuente": "https://www.diariolibre.com/actualidad/internacional/rapder-entra-en-el-olimpo-de-los-campeones-internacionales-de-red-bull-BF23264317"
+  },
+  {
+   "p": "¿De qué estado mexicano es Rapder?",
+   "ok": "Jalisco",
+   "mal": [
+    "Nuevo León",
+    "Estado de México",
+    "Puebla"
+   ],
+   "nivel": "medio",
+   "tema": "pais",
+   "fuente": "https://www.diariolibre.com/actualidad/internacional/rapder-entra-en-el-olimpo-de-los-campeones-internacionales-de-red-bull-BF23264317"
+  },
+  {
+   "p": "¿En qué barrio de Buenos Aires nació Trueno?",
+   "ok": "La Boca",
+   "mal": [
+    "Palermo",
+    "Caballito",
+    "Flores"
+   ],
+   "nivel": "medio",
+   "tema": "pais",
+   "fuente": "https://es.wikipedia.org/wiki/Trueno_(rapero)"
+  },
+  {
+   "p": "¿De qué provincia argentina es Larrix?",
+   "ok": "Córdoba",
+   "mal": [
+    "Santa Fe",
+    "Mendoza",
+    "Tucumán"
+   ],
+   "nivel": "dificil",
+   "tema": "pais",
+   "fuente": "https://www.elheraldo.co/sociedad/2024/02/25/larrix-da-la-sorpresa-en-mexico-y-se-corona-campeon-de-fms-internacional-1073467/"
+  },
+  {
+   "p": "¿De qué ciudad chilena es El Menor?",
+   "ok": "Coquimbo",
+   "mal": [
+    "Valparaíso",
+    "Concepción",
+    "Antofagasta"
+   ],
+   "nivel": "dificil",
+   "tema": "pais",
+   "fuente": "https://es.wikipedia.org/wiki/El_Menor"
+  },
+  {
+   "p": "¿De qué país es Valles-T?",
+   "ok": "Colombia",
+   "mal": [
+    "Venezuela",
+    "Perú",
+    "Ecuador"
+   ],
+   "nivel": "facil",
+   "tema": "pais",
+   "fuente": "https://www.clarosports.com/tendencias/musica/valles-t-es-tricampeon-de-batalla-de-gallos-colombia-2024-asi-fue-la-gran-final-de-red-bull/"
+  },
+  {
+   "p": "¿De qué país es Dtoke?",
+   "ok": "Argentina",
+   "mal": [
+    "Uruguay",
+    "Chile",
+    "España"
+   ],
+   "nivel": "facil",
+   "tema": "pais",
+   "fuente": "https://www.sopitas.com/deportes/quienes-son-13-freestylers-coronado-red-bull-batalla-internacional/amp/"
+  },
+  {
+   "p": "¿De qué país es Kaiser?",
+   "ok": "Chile",
+   "mal": [
+    "Argentina",
+    "Perú",
+    "España"
+   ],
+   "nivel": "medio",
+   "tema": "pais",
+   "fuente": "https://www.sopitas.com/deportes/quienes-son-13-freestylers-coronado-red-bull-batalla-internacional/amp/"
+  },
+  {
+   "p": "¿De qué país es Éxodo Lirical?",
+   "ok": "República Dominicana",
+   "mal": [
+    "Puerto Rico",
+    "Cuba",
+    "Venezuela"
+   ],
+   "nivel": "medio",
+   "tema": "pais",
+   "fuente": "https://www.diariolibre.com/actualidad/internacional/rapder-entra-en-el-olimpo-de-los-campeones-internacionales-de-red-bull-BF23264317"
+  },
+  {
+   "p": "¿De qué país es Yartzi?",
+   "ok": "Puerto Rico",
+   "mal": [
+    "República Dominicana",
+    "Cuba",
+    "Panamá"
+   ],
+   "nivel": "dificil",
+   "tema": "pais",
+   "fuente": "https://www.diariolibre.com/actualidad/internacional/rapder-entra-en-el-olimpo-de-los-campeones-internacionales-de-red-bull-BF23264317"
+  },
+  {
+   "p": "¿De qué país es Spektro?",
+   "ok": "Uruguay",
+   "mal": [
+    "Paraguay",
+    "Argentina",
+    "Bolivia"
+   ],
+   "nivel": "dificil",
+   "tema": "pais",
+   "fuente": "https://es.wikipedia.org/wiki/Aczino"
+  },
+  {
+   "p": "¿De qué país es McKlopedia?",
+   "ok": "Venezuela",
+   "mal": [
+    "Colombia",
+    "Puerto Rico",
+    "Cuba"
+   ],
+   "nivel": "dificil",
+   "tema": "pais",
+   "fuente": "https://eldesconcierto.cl/2017/01/14/fotos-y-resena-i-god-level-fest-2017-hizo-vibrar-al-caupolican"
+  },
+  {
+   "p": "¿De qué país es Fat N?",
+   "ok": "Colombia",
+   "mal": [
+    "Venezuela",
+    "Perú",
+    "Ecuador"
+   ],
+   "nivel": "facil",
+   "tema": "pais",
+   "fuente": "https://www.portafolio.co/tendencias/entretenimiento/el-colombiano-fat-n-se-corono-campeon-de-la-final-internacional-de-red-bull-batalla-realizada-en-argentina-484007"
+  },
+  {
+   "p": "¿En qué parque de Buenos Aires se hacía El Quinto Escalón?",
+   "ok": "Parque Rivadavia",
+   "mal": [
+    "Parque Centenario",
+    "Parque Lezama",
+    "Plaza Serrano"
+   ],
+   "nivel": "medio",
+   "tema": "escena",
+   "fuente": "https://es.wikipedia.org/wiki/El_Quinto_Escal%C3%B3n"
+  },
+  {
+   "p": "¿Quién ganó 'El Quinto Escalón: El Final', la última fecha del torneo, en 2017?",
+   "ok": "Dtoke",
+   "mal": [
+    "Wos",
+    "Klan",
+    "Trueno"
+   ],
+   "nivel": "dificil",
+   "tema": "escena",
+   "fuente": "https://es.wikipedia.org/wiki/El_Quinto_Escal%C3%B3n"
+  },
+  {
+   "p": "¿Qué productor se hizo conocido subiendo compilados de El Quinto Escalón?",
+   "ok": "Bizarrap",
+   "mal": [
+    "Ovy on the Drums",
+    "Tainy",
+    "Big One"
+   ],
+   "nivel": "medio",
+   "tema": "escena",
+   "fuente": "https://es.wikipedia.org/wiki/El_Quinto_Escal%C3%B3n"
+  },
+  {
+   "p": "¿Qué número de BZRP Music Sessions grabó Trueno en 2019?",
+   "ok": "16",
+   "mal": [
+    "23",
+    "30",
+    "52"
+   ],
+   "nivel": "medio",
+   "tema": "escena",
+   "fuente": "https://es.wikipedia.org/wiki/Trueno_(rapero)"
+  },
+  {
+   "p": "¿En qué teatro de Santiago se jugó la God Level Fest de enero de 2017?",
+   "ok": "Teatro Caupolicán",
+   "mal": [
+    "Movistar Arena",
+    "Teatro Municipal",
+    "Estadio Nacional"
+   ],
+   "nivel": "dificil",
+   "tema": "sede",
+   "fuente": "https://eldesconcierto.cl/2017/01/14/fotos-y-resena-i-god-level-fest-2017-hizo-vibrar-al-caupolican"
+  },
+  {
+   "p": "¿Quién ganó la God Level Fest 2017, ante McKlopedia en la final?",
+   "ok": "Aczino",
+   "mal": [
+    "Kaiser",
+    "Skone",
+    "Papo"
+   ],
+   "nivel": "medio",
+   "tema": "escena",
+   "fuente": "https://eldesconcierto.cl/2017/01/14/fotos-y-resena-i-god-level-fest-2017-hizo-vibrar-al-caupolican"
+  },
+  {
+   "p": "¿En qué país se juega la Supremacía MC?",
+   "ok": "Perú",
+   "mal": [
+    "Chile",
+    "México",
+    "Colombia"
+   ],
+   "nivel": "medio",
+   "tema": "escena",
+   "fuente": "https://rpp.pe/cultura/mas-cultura/supremacia-mc-aczino-vencio-a-chuty-y-se-corono-campeon-en-el-torneo-internacional-de-freestyle-noticia-1216481"
+  },
+  {
+   "p": "¿A quién venció Aczino en la final de la Supremacía MC 2019 para ser tricampeón?",
+   "ok": "Chuty",
+   "mal": [
+    "Skone",
+    "Jaze",
+    "Rapder"
+   ],
+   "nivel": "dificil",
+   "tema": "escena",
+   "fuente": "https://rpp.pe/cultura/mas-cultura/supremacia-mc-aczino-vencio-a-chuty-y-se-corono-campeon-en-el-torneo-internacional-de-freestyle-noticia-1216481"
+  },
+  {
+   "p": "¿Cómo se llama el grupo que formaron Chuty, Invert, Skone y DJ Hazhe?",
+   "ok": "Freenetiks",
+   "mal": [
+    "Rapsoul",
+    "Soporte Alterno",
+    "Sur Capital"
+   ],
+   "nivel": "medio",
+   "tema": "escena",
+   "fuente": "https://es.wikipedia.org/wiki/Chuty"
+  },
+  {
+   "p": "¿Con qué rapero estadounidense hizo Aczino una batalla escrita en 2022?",
+   "ok": "Dizaster",
+   "mal": [
+    "Loaded Lux",
+    "Charlie Clips",
+    "Murda Mook"
+   ],
+   "nivel": "medio",
+   "tema": "escena",
+   "fuente": "https://es.wikipedia.org/wiki/Aczino"
+  },
+  {
+   "p": "¿Qué comediante colombiano ganó Red Bull Batalla 5 Vidas en Santiago de Chile, en 2024?",
+   "ok": "Lokillo",
+   "mal": [
+    "Marithea",
+    "Fat N",
+    "Valles-T"
+   ],
+   "nivel": "medio",
+   "tema": "escena",
+   "fuente": "https://lakalle.bluradio.com/entretenimiento/farandula/el-comediante-lokillo-brilla-en-la-red-bull-batalla-5-vidas-y-se-corona-campeon-en-chile-rs15"
+  },
+  {
+   "p": "¿Cuánto duró el récord Guinness de improvisación de Arkano, en 2016?",
+   "ok": "24 horas y 34 minutos",
+   "mal": [
+    "12 horas y 10 minutos",
+    "36 horas y 5 minutos",
+    "48 horas exactas"
+   ],
+   "nivel": "medio",
+   "tema": "record",
+   "fuente": "https://es.wikipedia.org/wiki/Arkano"
+  },
+  {
+   "p": "¿En qué plaza de Madrid hizo Arkano su récord Guinness de improvisación?",
+   "ok": "Puerta del Sol",
+   "mal": [
+    "Plaza Mayor",
+    "Plaza de España",
+    "Plaza de Cibeles"
+   ],
+   "nivel": "dificil",
+   "tema": "record",
+   "fuente": "https://es.wikipedia.org/wiki/Arkano"
+  }
+ ],
+ "_quitadas": [
+  {
+   "p": "¿Quién ganó la final internacional de Red Bull Batalla 2014, en Barcelona?",
+   "por": "fuentes que no coinciden (2014, sede 2022) o edad de alguien (Dlx: nada de menores)"
+  },
+  {
+   "p": "¿Qué chileno perdió la final internacional de 2014 ante Invert?",
+   "por": "fuentes que no coinciden (2014, sede 2022) o edad de alguien (Dlx: nada de menores)"
+  },
+  {
+   "p": "¿En qué recinto de la Ciudad de México se jugó la final internacional de Red Bull 2022?",
+   "por": "fuentes que no coinciden (2014, sede 2022) o edad de alguien (Dlx: nada de menores)"
+  },
+  {
+   "p": "¿Qué edad tenía Fat N cuando perdió la final internacional de 2023 ante Chuty?",
+   "por": "fuentes que no coinciden (2014, sede 2022) o edad de alguien (Dlx: nada de menores)"
+  },
+  {
+   "p": "¿Qué aniversario de Red Bull Batalla se celebró en la final internacional de 2025?",
+   "por": "fuentes que no coinciden (2014, sede 2022) o edad de alguien (Dlx: nada de menores)"
+  },
+  {
+   "p": "¿Qué edad tenía Trueno cuando ganó Red Bull Argentina en 2019?",
+   "por": "fuentes que no coinciden (2014, sede 2022) o edad de alguien (Dlx: nada de menores)"
+  },
+  {
+   "p": "¿Con qué edad ganó Arkano la final nacional de Red Bull España en 2009?",
+   "por": "fuentes que no coinciden (2014, sede 2022) o edad de alguien (Dlx: nada de menores)"
+  }
+ ]
+}

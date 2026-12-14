@@ -204,13 +204,44 @@ def adivina(pool, paises, vitrinas=None, pros=None):
     return out
 
 
+def trivia(preguntas, rnd=None):
+    """🎤 Las preguntas del freestyle EN GENERAL (`datos/trivia_freestyle.json`: Red Bull, FMS, los famosos, cada una con su
+    fuente). Dlx, 14/12/2026: *«Kahoot de la Liga que no sea sólo de la Liga Global… hay muchos eventos… incluye también
+    preguntas de los famosos raperos»*. `[{p, ops, ok}]`, con las cuatro opciones mezcladas. Pura."""
+    rnd = rnd or random.Random(7)
+    out = []
+    for x in preguntas or []:
+        mal = [m for m in dict.fromkeys(x.get('mal') or []) if m and m != x.get('ok')]
+        if not x.get('p') or not x.get('ok') or len(mal) < 3:
+            continue
+        ops = mal[:3] + [x['ok']]
+        rnd.shuffle(ops)
+        out.append({'p': x['p'], 'ops': ops, 'ok': ops.index(x['ok'])})
+    return out
+
+
+#: de cada tres preguntas del Kahoot, cuántas son del freestyle en general (el resto, de la Liga): «gran parte»
+GENERAL_DE_3 = 2
+
+
+def mezclar(general, liga, rnd=None):
+    """El banco del Kahoot: todas las generales y de la Liga sólo las que mantienen la proporción (`GENERAL_DE_3`), así al
+    sacar ocho al azar dos de cada tres son del freestyle en general. Pura."""
+    rnd = rnd or random.Random(3)
+    tope = len(general) * (3 - GENERAL_DE_3) // GENERAL_DE_3 if general else len(liga)
+    liga = list(liga)
+    rnd.shuffle(liga)
+    return list(general) + liga[:tope]
+
+
 def banco():
     pool = _json('datos', 'temporada_pool.json', defecto=[]) or []
     paises = _json('bot', 'paginas', 'og', 'pais', 'nombres.json', defecto={}) or {}
     llaves = _json('datos', 'llaves_t1.json', defecto={}) or {}
     vitrinas = {k: _json('datos', 't1_vitrina_%s.json' % k, defecto={}) for k, _ in VITRINAS}
     pros = (_json('datos', 'freestylers_pro.json', defecto={}) or {}).get('pros') or []
-    return {'kahoot': kahoot(pool, paises), 'recuerdas': recuerdas(llaves), 'adivina': adivina(pool, paises, vitrinas, pros)}
+    general = trivia((_json('datos', 'trivia_freestyle.json', defecto={}) or {}).get('preguntas'))
+    return {'kahoot': mezclar(general, kahoot(pool, paises)), 'recuerdas': recuerdas(llaves), 'adivina': adivina(pool, paises, vitrinas, pros)}
 
 
 def _pedir(cuerpo):
@@ -257,6 +288,12 @@ def _self_check():
     ok(q1 and q1['ops'][q1['ok']] == 'Uno', 'el #1 es el de pos 1, y sin la bandera en el nombre')
     qp = next((q for q in k if q['p'] == '¿De qué país es Dos?'), None)
     ok(qp and qp['ops'][qp['ok']] == 'Chile', '«¿De qué país es…?», con el país de verdad')
+    tv = trivia([{'p': '¿Quién?', 'ok': 'A', 'mal': ['B', 'C', 'D']}, {'p': 'corta', 'ok': 'A', 'mal': ['A', 'B']}])
+    ok(len(tv) == 1 and tv[0]['ops'][tv[0]['ok']] == 'A' and len(set(tv[0]['ops'])) == 4, 'el freestyle en general: cuatro opciones, y la que no tiene tres malas no entra')
+    mz = mezclar([{'g': i} for i in range(60)], [{'l': i} for i in range(100)])
+    ok(len(mz) == 90 and sum('g' in x for x in mz) == 60, 'el Kahoot: dos de cada tres del freestyle en general', len(mz))
+    real = trivia((_json('datos', 'trivia_freestyle.json', defecto={}) or {}).get('preguntas'))
+    ok(len(real) >= 60, 'datos/trivia_freestyle.json trae al menos 60 preguntas que entran', len(real))
     ll = {'1': {'nombre': 'COPA X', 'fecha': '01/10', 'rondas': [
         {'r': 'Semifinales', 'b': [[['Uno', 'Tres'], 'Uno', ''], [['Dos', 'Cuatro'], 'Dos', '']]},
         {'r': 'Cuartos', 'b': [[['Cinco', 'Seis'], 'Cinco', '']]},
