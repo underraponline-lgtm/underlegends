@@ -38,6 +38,11 @@ export const botonPing = () => V.boton('Avísame de las dinámicas', 'pr:din', 2
 export const ping = () => ({ arriba: ['<@&' + ROL_PING + '>'], menciones: { roles: [ROL_PING], parse: [] } });
 //: a qué hora (ET) abre la de hoy y a qué hora del día siguiente cierra
 export const ABRE = 12;
+//: 📅 EL DÍA QUE ABRE TODO DRA (Dlx, 14/12/2026: «todo se abre el día 21 de diciembre»). Antes de esa fecha ni la dinámica
+//: del día ni los juegos de ULAYA (`bot/juegos_ulaya.js` la lee de acá) arrancan solos; lo que estaba abierto cierra igual
+export const APERTURA = '2026-12-21';
+//: lo que se mira de verdad (las pruebas lo mueven: `DIN.ABRIR.desde = ''`)
+export const ABRIR = { desde: APERTURA };
 export const CIERRA = 11;
 //: una rima de verdad: al menos esto de letras (un «🔥» suelto o «jaja» no participan)
 export const MIN_LETRAS = 12;
@@ -134,17 +139,20 @@ export function dinamicaMsg(x, hilo = '', cierra = 0, img = IMG, sonar = false) 
     ban ? V.galeria({ media: { url: ban }, description: 'La dinámica del día: ' + x.t }) : null,
     V.T(D.titulo('Dinámica del día', { g: G, emoji: '🎯' }) + '\n## ' + x.emoji + ' ' + x.t + '\n' + x.que),
     V.T('> ' + x.consigna),
-    V.T(D.linea(G) + '\n' + D.punto(D.fuerte('Cómo se juega') + ': escribe tu rima en el hilo de abajo, un mensaje por rima.', { g: G })
+    V.T(D.linea(G) + '\n' + D.punto(D.fuerte('Cómo se compite') + ': escribe tu rima ' + (SNOW.test(String(hilo || '')) ? 'en el hilo de abajo'
+      : 'acá en el chat, abajo de este mensaje') + ', un mensaje por rima.', { g: G })
       + '\n' + D.punto(D.fuerte('Cómo se gana') + ': el público vota con ' + FUEGO + ' (las tuyas no cuentan). La de más ' + FUEGO
       + ' se lleva un ' + D.fuerte('Dragón Drop') + '.', { g: G })
       + (cierra ? '\n-# Cierra <t:' + cierra + ':R> (11:00 AM ET). Mañana, otra.' : '')),
   ];
+  // 💬 SIN HILO desde el 14/12/2026 (Dlx: «nada de hilos, la idea es que escriban en el chat en dinámicas y retos»): `hilo`
+  // queda sólo para la que se abrió antes con uno
   const filas = [[...(SNOW.test(String(hilo || '')) ? [V.enlace('Escribir mi rima', 'https://discord.com/channels/' + GUILD + '/' + hilo, '✍️')] : []), botonPing()]];
   // 🔔 suena sólo al publicarla (`sonar`): la edición que le pone el hilo no vuelve a mencionar
   return V.mensaje(Object.assign({ color: V.COLOR.mag, dentro, filas, sinVincular: true }, sonar ? ping() : {}));
 }
 /** El resultado: quién ganó (mencionado AFUERA de la caja) y el podio. `podio`: `[{autor, n}]`. Pura. */
-export function resultadoMsg(x, podio, hilo = '') {
+export function resultadoMsg(x, podio, hilo = '', msg = '') {
   const top = (podio || []).filter((p) => SNOW.test(String(p.autor)));
   if (!top.length) {
     return V.mensaje({ color: V.COLOR.amar, sinVincular: true,
@@ -157,7 +165,8 @@ export function resultadoMsg(x, podio, hilo = '') {
     dentro: [V.T('### 🏆 ' + x.emoji + ' ' + x.t + ' · ganó <@' + g.autor + '>\n' + lineas.join('\n')
       + '\n🐉 Se lleva un ' + D.fuerte('Dragón Drop') + ': ya está en su Inventario.'
       + '\n✍️ Tabla de la pluma: 🥇 +5 · 🥈 +3 · 🥉 +2, y +1 a cada uno que participó.')],
-    filas: SNOW.test(String(hilo || '')) ? [[V.enlace('Ver las rimas', 'https://discord.com/channels/' + GUILD + '/' + hilo, '🔥')]] : [] });
+    filas: SNOW.test(String(hilo || '')) ? [[V.enlace('Ver las rimas', 'https://discord.com/channels/' + GUILD + '/' + hilo, '🔥')]]
+      : SNOW.test(String(msg || '')) ? [[V.enlace('Ver las rimas', 'https://discord.com/channels/' + GUILD + '/' + CANAL + '/' + msg, '🔥')]] : [] });
 }
 /**
  * Las rimas que cuentan y sus 🔥, de los mensajes del hilo (`[{id, author, content, reactions}]`) y los votantes de cada
@@ -199,25 +208,44 @@ async function abrir(o, st, ahora, img) {
   const r = await pedirDc(o, `/channels/${st.canal}/messages`, 'POST', dinamicaMsg(x, '', cierra, img, true));
   const j = r && r.ok ? await r.json().catch(() => ({})) : {};
   if (!j.id) return { ok: false, error: 'publicar ' + (r ? r.status : 'red') };
-  const h = await pedirDc(o, `/channels/${st.canal}/messages/${j.id}/threads`, 'POST', { name: x.emoji + ' Rimas · ' + x.t, auto_archive_duration: 1440 });
-  const hj = h && h.ok ? await h.json().catch(() => ({})) : {};
-  st.actual = { dia: x.dia, k: x.k, msg: String(j.id), hilo: hj.id ? String(hj.id) : '', t: ahora, cerrada: false };
-  if (hj.id) await pedirDc(o, `/channels/${st.canal}/messages/${j.id}`, 'PATCH', dinamicaMsg(x, hj.id, cierra, img));
-  return { ok: true, abierta: x.dia, hilo: !!hj.id };
+  // 💬 sin hilo: las rimas son los mensajes del canal que vienen después de éste (ver `rimasDelCanal()`)
+  st.actual = { dia: x.dia, k: x.k, msg: String(j.id), hilo: '', t: ahora, cerrada: false };
+  return { ok: true, abierta: x.dia };
 }
 
-/** Cuenta, publica quién ganó, le paga y cierra el hilo */
+/** 💬 Los mensajes del canal que vinieron DESPUÉS de la dinámica (`desde`), hasta `PAGINAS` páginas de 100: ahí están las
+ *  rimas desde que no hay hilo. Los de los bots y los cortos los descarta `contar()` */
+export const PAGINAS = 5;
+async function rimasDelCanal(o, canal, desde) {
+  const todos = [];
+  let tras = String(desde);
+  for (let i = 0; i < PAGINAS; i++) {
+    const r = await pedirDc(o, `/channels/${canal}/messages?after=${tras}&limit=100`);
+    const ms = r && r.ok ? await r.json().catch(() => []) : [];
+    if (!Array.isArray(ms) || !ms.length) break;
+    todos.push(...ms);
+    // Discord los da del más nuevo al más viejo: el siguiente pedido sigue desde el más nuevo
+    tras = ms.reduce((m, x) => (BigInt(x.id) > BigInt(m) ? x.id : m), tras);
+    if (ms.length < 100) break;
+  }
+  // `contar()` los quiere del más nuevo al más viejo, como vienen de un hilo
+  return todos.sort((x, y) => (BigInt(y.id) > BigInt(x.id) ? 1 : -1));
+}
+
+/** Cuenta, publica quién ganó, le paga y cierra el hilo (si tenía) */
 async function cerrar(o, st, ahora) {
   const a = st.actual;
   const x = deHoy(a.t);
   let podio = [];
-  if (a.hilo) {
-    const r = await pedirDc(o, `/channels/${a.hilo}/messages?limit=100`);
-    const ms = r && r.ok ? await r.json().catch(() => []) : [];
+  // las de antes del 14/12 tenían hilo; las nuevas viven en el canal, después del mensaje de la dinámica
+  const donde = a.hilo || (SNOW.test(String(a.msg || '')) ? st.canal : '');
+  if (donde) {
+    const ms = a.hilo ? await (async () => { const r = await pedirDc(o, `/channels/${a.hilo}/messages?limit=100`);
+      return r && r.ok ? await r.json().catch(() => []) : []; })() : await rimasDelCanal(o, st.canal, a.msg);
     const pre = contar(ms);
     const votos = {};
     for (const p of pre.slice(0, MIRAR)) {
-      const rv = await pedirDc(o, `/channels/${a.hilo}/messages/${p.msg}/reactions/${encodeURIComponent(FUEGO)}?limit=100`);
+      const rv = await pedirDc(o, `/channels/${donde}/messages/${p.msg}/reactions/${encodeURIComponent(FUEGO)}?limit=100`);
       const us = rv && rv.ok ? await rv.json().catch(() => []) : null;
       if (Array.isArray(us)) votos[p.msg] = us.filter((u) => !u.bot).map((u) => String(u.id));
     }
@@ -231,7 +259,7 @@ async function cerrar(o, st, ahora) {
   if (g && g.n > 0) {
     try { o.dropDar(g.autor, 'dinamica:' + a.dia, 0, ahora); pago = 'drop'; } catch (e) { pago = 'fallo'; }
   }
-  await pedirDc(o, `/channels/${st.canal}/messages`, 'POST', resultadoMsg(x, g && g.n > 0 ? podio : [], a.hilo));
+  await pedirDc(o, `/channels/${st.canal}/messages`, 'POST', resultadoMsg(x, g && g.n > 0 ? podio : [], a.hilo, a.msg));
   if (a.hilo) await pedirDc(o, `/channels/${a.hilo}`, 'PATCH', { locked: true, archived: true });
   // sólo números e ids: ni una rima en el estado
   st.ult = { dia: a.dia, k: a.k, rimas: podio.length, ganador: g && g.n > 0 ? g.autor : '', fuegos: g ? g.n : 0, pago };
@@ -250,7 +278,8 @@ export async function vuelta(o, ahora = Date.now(), img = IMG, forzar = false) {
     out.cierre = await cerrar(o, st, ahora);
     o.guardar(ESTADO, st);
   }
-  if ((!st.actual || st.actual.dia !== e.dia) && (e.hora >= ABRE || forzar) && (!st.actual || st.actual.cerrada)) {
+  if ((!st.actual || st.actual.dia !== e.dia) && (e.hora >= ABRE || forzar) && (!st.actual || st.actual.cerrada)
+      && (e.dia >= ABRIR.desde || forzar)) {
     out.abre = await abrir(o, st, ahora, img);
     o.guardar(ESTADO, st);
   }

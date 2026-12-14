@@ -1,6 +1,9 @@
 {
- "_leeme": "Cuándo abrieron las dinámicas de DRA (bot/abrir_dinamicas.py, Dlx 06/12/2026: «lo empezaremos en 3.1k automáticamente»). Con `abiertas`, el paso del ciclo no hace nada más.",
- "abiertas": "13/12/2026 12:40 AM ET",
- "miembros": 3027,
- "anuncio": "1581546347742363670"
+ "_leeme": "Cuándo abrió todo lo de DRA (bot/abrir_dinamicas.py). Dlx, 14/12/2026: «todo se abre el día 21 de diciembre»: el paso del ciclo lo abre ese día y anota `abiertas` acá; con eso no hace nada más.",
+ "antes": {
+  "que": "el 13/12 se prendieron a mano a los 3.027 (Dlx: «abre todo»); el 14/12 se movió todo al 21/12",
+  "abiertas": "13/12/2026 12:40 AM ET",
+  "miembros": 3027,
+  "anuncio": "1581546347742363670"
+ }
 }

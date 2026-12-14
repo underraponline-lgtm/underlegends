@@ -1,8 +1,9 @@
 // 🎯 La prueba de la dinámica del día (bot/dinamicas.js, 28/11/2026): la rotación de las siete, el azar repetible por día,
 // cómo se cuentan los 🔥 (los propios y los de bots no, una rima por persona, «jaja» no participa), los mensajes dentro
 // de los topes de Discord con la mención AFUERA de la caja, y la vuelta entera con un Discord de mentira: apagada no hace
-// nada; a las 12 PM ET publica la de hoy y le abre su hilo; al otro día a las 11 AM ET cuenta, da el Dragón Drop una vez y
-// cierra el hilo; y a las 12 PM abre la siguiente.
+// nada; antes de la apertura de DRA (21/12) no abre; a las 12 PM ET publica la de hoy SIN HILO (desde el 14/12 las rimas van
+// en el chat del canal); al otro día a las 11 AM ET cuenta los mensajes del canal, da el Dragón Drop una vez; y a las 12 PM
+// abre la siguiente.
 import * as DIN from './dinamicas.js';
 import * as V from './vista.js';
 
@@ -73,6 +74,8 @@ ok(texto(DIN.resultadoMsg(DIN.deHoy(SAB), [])).includes('nadie mandó'), 'sin ri
     if (r.endsWith('/threads')) return new Response(JSON.stringify({ id: HILO }));
     if (op.method === 'POST' && r === '/channels/' + DIN.CANAL + '/messages') return new Response(JSON.stringify({ id: MSG }));
     if (r.startsWith('/channels/' + HILO + '/messages?')) return new Response(JSON.stringify(ms));
+    // 💬 las rimas en el canal, después del mensaje de la dinámica
+    if (r === '/channels/' + DIN.CANAL + '/messages?after=' + MSG + '&limit=100') return new Response(JSON.stringify(ms));
     if (r.includes('/reactions/')) {
       const id = r.split('/messages/')[1].split('/')[0];
       const votos = { '900000000000000002': [{ id: A }, { id: B }, { id: C }], '900000000000000003': [{ id: B }, { id: C }] };
@@ -85,11 +88,14 @@ ok(texto(DIN.resultadoMsg(DIN.deHoy(SAB), [])).includes('nadie mandó'), 'sin ri
   r = await DIN.ruta(o, { accion: 'vista' }, SAB, IMG);
   ok(r.ok && r.semana.length === 7 && !pedidos.length && !r.medida.problemas.length, 'vista: la de hoy y la semana, sin publicar');
   est.set(DIN.ESTADO, { on: true, canal: DIN.CANAL });
+  r = await DIN.vuelta(o, SAB, IMG);
+  ok(!r.abre && !pedidos.length && DIN.ABRIR.desde === '2026-12-21', 'prendida, pero antes de la apertura de DRA (21/12): no abre', JSON.stringify(r));
+  DIN.ABRIR.desde = '';
   r = await DIN.vuelta(o, SAB - H, IMG);
   ok(!r.abre && !pedidos.length, 'prendida, antes de las 12 PM ET: espera');
   r = await DIN.vuelta(o, SAB, IMG);
-  ok(r.abre && r.abre.ok && pedidos[0] === 'POST /channels/' + DIN.CANAL + '/messages' && pedidos[1] === 'POST /channels/' + DIN.CANAL + '/messages/' + MSG + '/threads'
-    && pedidos[2] === 'PATCH /channels/' + DIN.CANAL + '/messages/' + MSG, 'a las 12 PM ET: publica la de hoy, le abre su hilo y le pone el botón', pedidos.join(' · '));
+  ok(r.abre && r.abre.ok && pedidos.length === 1 && pedidos[0] === 'POST /channels/' + DIN.CANAL + '/messages',
+    'a las 12 PM ET: publica la de hoy y NO abre hilo', pedidos.join(' · '));
   pedidos.length = 0;
   r = await DIN.vuelta(o, SAB + 2 * H, IMG);
   ok(!r.abre && !r.cierre && !pedidos.length, 'la misma tarde: nada más (una por día)');
@@ -98,8 +104,9 @@ ok(texto(DIN.resultadoMsg(DIN.deHoy(SAB), [])).includes('nadie mandó'), 'sin ri
   r = await DIN.vuelta(o, SAB + 23 * H, IMG); // domingo 11:30 AM ET
   const st = est.get(DIN.ESTADO);
   ok(r.cierre && r.cierre.ok && drops.length === 1 && drops[0][0] === A && drops[0][1] === 'dinamica:2026-11-28'
-    && st.ult.ganador === A && st.ult.fuegos === 2 && pedidos.includes('PATCH /channels/' + HILO),
-  'a las 11 AM ET: cuenta sin los 🔥 propios, gana A, su Dragón Drop (una vez) y se cierra el hilo', JSON.stringify(st.ult) + ' ' + pedidos.join(' · '));
+    && st.ult.ganador === A && st.ult.fuegos === 2 && !pedidos.some((x) => x.startsWith('PATCH'))
+    && pedidos.includes('GET /channels/' + DIN.CANAL + '/messages?after=' + MSG + '&limit=100'),
+  'a las 11 AM ET: cuenta las rimas del canal sin los 🔥 propios, gana A y su Dragón Drop (una vez); no hay hilo que cerrar', JSON.stringify(st.ult) + ' ' + pedidos.join(' · '));
   ok(!ms.some((x) => JSON.stringify(st).includes(x.content)), 'el estado guarda ids y números: ni una rima', JSON.stringify(st));
   ok(!r.abre, 'y la de hoy espera a las 12');
   pedidos.length = 0;
