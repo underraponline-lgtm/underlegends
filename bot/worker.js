@@ -37,7 +37,7 @@
 // Object— y porque Node los prueba sin levantar el Worker entero. Ver
 // `bot/avisos.js`. La clase TIENE que exportarse desde el módulo principal:
 // Cloudflare busca ahí las clases de los Durable Objects.
-import { anotarUso, accionDiscord, DUENO, NIVELES_CHAT, CFG_BASE, claveMedida, claveFoto, claveCiclo, APP_ID, claveValida, quienPide } from './avisos.js';
+import { anotarUso, accionDiscord, contarDiscord, DUENO, NIVELES_CHAT, CFG_BASE, claveMedida, claveFoto, claveCiclo, APP_ID, claveValida, quienPide } from './avisos.js';
 // 🎨 el color de cada servidor y su ícono, los mismos del bot en vivo y de `eventos-hoy` (nunca escritos acá)
 import { colorChat, visualRed, DROP_TITULOS, pedirDibujo, conNuevos } from './avisos.js';
 import { Avisos, CRON_VIGIA, rutaAvisos, vigilar, marcarDisparo, olvidarAvisos, discordDe, sesionNueva, guardarServidores,
@@ -6010,6 +6010,8 @@ export default {
     const usa = idDe(i);
     // 🧾 y con QUÉ tocó (23/11/2026): el comando, o el botón o menú por el prefijo de su custom_id (`accionDiscord()`)
     if (usa && ctx && ctx.waitUntil) ctx.waitUntil(anotarUso(env, usa, 'bot', accionDiscord(i)));
+    // 📊 y cuántas veces, con el detalle: el subcomando o el botón exacto (`detalleDiscord()`, 13/12/2026)
+    if (ctx && ctx.waitUntil && i.type !== RECIBE.PING) ctx.waitUntil(contarDiscord(env, i, usa));
 
     if (i.type === RECIBE.COMANDO) {
       // ⚠️ EL FRENO VA DESPUÉS DE LA FIRMA Y ANTES DE KV. Después, porque una

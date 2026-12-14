@@ -33,7 +33,7 @@ import { FichaHover } from './ficha.jsx';
 import { pedirPrueba, prevElo } from './prueba_elo.js';
 // 📊 las secciones que se cuentan: la misma lista que `SECC_EV` de bot/avisos.js
 const SECC = new Set(['inicio', 'eventos', 'ranking', 'reels', 'competencias', 'inventario', 'publicaciones', 'tarjetas', 'ligas', 'salon', 'pase', 'tienda', 'invitar', 'socios', 'guia',
-  'perfil', 'servidor', 'crew', 'crews', 'pais', 'cuenta', 'cambios',
+  'perfil', 'servidor', 'crew', 'crews', 'pais', 'cuenta', 'cambios', 'plazas', 'llave', 'kit', 'pro', 'socio', 'mods', 'og', 'ajustes', 'bienvenida', 'verificar', 'marco',
   'i-historias', 'i-reels', 'i-envivo', 'i-semana', 'i-ira', 'i-fechas', 'i-sebusca', 'i-noticias', 'i-encuestas', 'i-raperos',
   'i-panel', 'i-merch', 'i-numeros', 'p-eventos', 'p-ranking', 'p-mw', 'p-tarjetas', 'p-pase', 'p-tienda']);
 // 👆 qué bloque del Inicio es cada toque: la puerta por su dirección, lo demás por el bloque que lo contiene

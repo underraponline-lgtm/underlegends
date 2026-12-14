@@ -136,6 +136,16 @@ self.addEventListener('push', function (e) {
 self.addEventListener('notificationclick', function (e) {
   e.notification.close();
   var url = (e.notification.data && e.notification.data.url) || '/';
+  // 📊 cuántas notificaciones se tocan (13/12/2026, Dlx: «que cualquier cosa de la Liga sea trackeable»): a la tabla de
+  // los toques, por adónde llevan (`push:eventos`, `push:discord`), nunca quién. Si falla, el clic abre igual
+  try {
+    var dest = url.indexOf('discord.com') >= 0 ? 'discord'
+      : (String(url).replace(/^https?:\/\/[^/]+/, '').replace(/^\/(freestyle-rap\/)?#?\/?/, '').split(/[/?#]/)[0] || 'inicio');
+    dest = dest.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30) || 'inicio';
+    var c = {}; c['push:' + dest] = 1;
+    fetch('/api/avisos/clics', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ c: c }), keepalive: true }).catch(function () {});
+  } catch (x) { /* nada */ }
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true })
     .then(function (ventanas) {
       // lo del hub se abre en la pestaña del hub, si hay una. ⚠️ Con red

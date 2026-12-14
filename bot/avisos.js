@@ -2735,7 +2735,7 @@ export const TUTO_EV = new Set(['tour', 'tour_fin', 'salta0', 'salta1', 'salta2'
  * para ordenar la tira de abajo por uso de verdad y no por intuición
  */
 export const SECC_EV = new Set(['inicio', 'eventos', 'ranking', 'reels', 'competencias', 'inventario', 'publicaciones', 'tarjetas', 'ligas', 'salon', 'pase', 'tienda', 'invitar', 'socios',
-  'guia', 'perfil', 'servidor', 'crew', 'crews', 'pais', 'cuenta', 'cambios',
+  'guia', 'perfil', 'servidor', 'crew', 'crews', 'pais', 'cuenta', 'cambios', 'plazas', 'llave', 'kit', 'pro', 'socio', 'mods', 'og', 'ajustes', 'bienvenida', 'verificar', 'marco',
   // 👆 y QUÉ SE TOCA EN EL INICIO (Dlx, 13/10/2026: «añadir eso de saber qué clickea la gente, y después tomar
   // decisiones así de drásticas»): `i-` cada bloque, `p-` cada puerta. Mismo trato: una vez por navegador y por día
   'i-historias', 'i-envivo', 'i-semana', 'i-ira', 'i-fechas', 'i-sebusca', 'i-noticias', 'i-encuestas', 'i-raperos',
@@ -3458,6 +3458,44 @@ export function accionDiscord(i) {
   if (t === 3) return i.data && i.data.custom_id ? 'btn:' + pre(i.data.custom_id) : '';
   if (t === 5) return i.data && i.data.custom_id ? 'mod:' + pre(i.data.custom_id) : '';
   return '';
+}
+/**
+ * 📊 EL DETALLE DE CADA TOQUE EN DISCORD, CUÁNTAS VECES (13/12/2026, Dlx: «asegúrate que cualquier cosa relacionada a la
+ * liga global sea trackeable para nosotros, para sacar datos de qué cosas son usadas y cuáles no»). `accionDiscord()`
+ * anota personas distintas por día y por PREFIJO: los cinco botones del buzón o los subcomandos de /crew eran una sola
+ * fila. Esto va a la tabla de los toques de la página (`clics`, «discord:<etiqueta>»): veces por día, nunca quién.
+ * La etiqueta: `/crew ver` para un comando con su subcomando, `btn bzn res` / `mod tk abrir` para un botón o un
+ * formulario, con el prefijo y hasta dos pedazos más del custom_id que sean SÓLO letras: los IDs y números se caen, así
+ * un botón por persona o por evento no abre una etiqueta por cada uno (el tope es `CLICS_MAX_K` por día). Pura
+ */
+const PRE_PERSONA = new Set(['c', 'l', 's', 'v', 'jm']);
+export function detalleDiscord(i) {
+  const t = i && i.type;
+  const d = (i && i.data) || {};
+  let s = '';
+  if (t === 2 && d.name) {
+    const p = [String(d.name)];
+    let o = d.options;
+    for (let n = 0; n < 2 && Array.isArray(o) && o[0] && (o[0].type === 1 || o[0].type === 2); n++) { p.push(String(o[0].name)); o = o[0].options; }
+    s = '/' + p.join(' ');
+  } else if ((t === 3 || t === 5) && d.custom_id) {
+    const seg = String(d.custom_id).toLowerCase().split(/[:|]/);
+    const pre = seg[0].replace(/[^a-z0-9_-]/g, '').slice(0, 12);
+    if (!pre) return '';
+    // ⚠️ en `c:`, `l:`, `s:`, `v:` y `jm:` lo que sigue es la CLAVE DE UNA PERSONA (sólo letras): ahí va el prefijo solo
+    s = (t === 3 ? 'btn ' : 'mod ') + [pre].concat(PRE_PERSONA.has(pre) ? [] : seg.slice(1).filter((x) => /^[a-z_-]{1,14}$/.test(x)).slice(0, 2)).join(' ');
+  }
+  return claveClic('discord:' + s.toLowerCase().slice(0, 40));
+}
+/** 📊 Suma ese toque a `clics` (ver `detalleDiscord()`). Dlx y los bots no cuentan, como en `anotarUso()` */
+export async function contarDiscord(env, i, quien) {
+  const k = detalleDiscord(i);
+  if (!k || !env || !env.AVISOS || FUERA_DE_NUMEROS.has(String(quien || ''))) return;
+  try {
+    await env.AVISOS.get(env.AVISOS.idFromName('liga')).fetch('https://avisos/clics', {
+      method: 'POST', body: JSON.stringify({ c: { [k]: 1 } }), headers: { 'content-type': 'application/json' },
+    });
+  } catch (e) { /* un toque sin contar no frena nada */ }
 }
 /** 🧾 Lo que se anota de un pedido de la página: `web:<ruta sin /avisos/>`. Lo del Dashboard (`dueno…`) no: es el staff */
 export function accionWeb(req) {
@@ -26372,7 +26410,26 @@ export class Avisos {
       // 🧾🐉 y lo mismo que ve el Dashboard de las acciones y los drops, para `herramientas/uso.py` (sólo números)
       acciones: this.accionesResumen(ahora), drops: this.dropsResumen(ahora), historico: this.historico(ahora),
       // 🐞 lo que se le rompió a la gente, 7 días: dónde y qué, nunca de quién (una pasada de bugs no ve esto recorriendo)
-      errores: this.erroresResumen() };
+      errores: this.erroresResumen(),
+      // 📊 y TODO lo de 30 días, sin el corte de las 80 ni de las 120 (13/12/2026, Dlx: «sacar datos de qué cosas son
+      // usadas y cuáles no»): lo lee `herramientas/que_se_usa.py`, que lo cruza con todo lo que existe
+      todo: this.usoTodo(ahora) };
+  }
+
+  /** 📊 30 días enteros: cada acción con sus personas distintas y sus días, y cada toque (`clics`) con sus veces. Sólo
+   *  números. Guardado 10 min, como los otros resúmenes: lo pide una herramienta a mano, no el ciclo */
+  usoTodo(ahora = Date.now()) {
+    return this.delMinuto('resumen:todo30', 600, () => {
+      this.clicsVolcar();
+      const d30 = diaET(ahora - 30 * DIA_MS);
+      const acciones = this.sql.exec('SELECT que, COUNT(DISTINCT quien) AS p, COUNT(DISTINCT dia) AS d FROM acciones WHERE dia > ? GROUP BY que',
+        d30).toArray().map((f) => [f.que, f.p, f.d]);
+      const clics = this.sql.exec('SELECT k, SUM(n) AS n, COUNT(*) AS d FROM clics WHERE dia > ? GROUP BY k', d30).toArray()
+        .map((f) => [f.k, f.n, f.d]);
+      const secc = this.sql.exec('SELECT s, SUM(n) AS n FROM secciones WHERE dia > ? GROUP BY s', d30).toArray().map((f) => [f.s, f.n]);
+      const desde = (t) => (this.sql.exec('SELECT MIN(dia) AS d FROM ' + t).toArray()[0] || {}).d || null;
+      return { d30, acciones, clics, secc, desde: { acciones: desde('acciones'), clics: desde('clics'), secciones: desde('secciones') } };
+    });
   }
 
   /** ⚙️ Los ajustes del dueño, como están (ver `ajusteValido()`) */
