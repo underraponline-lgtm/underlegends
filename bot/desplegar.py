@@ -60,6 +60,8 @@ MODULOS = ('worker.js', 'avisos.js', 'llave_vivo.js', 'antiraid.js', 'crews.js',
            'buzon.js', 'verificar_web.js',
            # 🎨🎁 el buzón rehecho (28/11/2026): cómo se ve, los botones que dan algo y sus imágenes de R2. buzon.js los importa
            'buzon_vista.js', 'buzon_botones.js', 'buzon_img.js', 'buzon_banners.js',
+           # 🎨 los siete banners de la dinámica del día (14/12/2026): dinamicas.js los importa
+           'dinamicas_banners.js',
            # 🎁 `premium_regalos.js` desde el 28/11/2026 (la prueba del Premium y la temporada de los eventos de nuevos): avisos.js
            'premium_regalos.js',
            # 📋 `plantilla_llave.js` desde el 01/12/2026 (la plantilla de llave de `/llave` y del panel fijado): avisos.js
