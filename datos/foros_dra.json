@@ -143,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "b1d5592c8a4d4d21",
+ "info_h": "9f3152987ba66961",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "d57d32e0d8918924",
@@ -272,13 +272,13 @@
    "titulo": "[URB] FMH Tricolor"
   },
   "fms-fms-arg": {
-   "firma": "1e443a407921d369",
+   "firma": "999debdc577eb045",
    "hilo": "1581348838973644981",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmsfmsarg-1fc783214c.png",
-   "img_h": "1fc783214c",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmsfmsarg-abfe7ec7d8.png",
+   "img_h": "abfe7ec7d8",
    "mas": [],
    "msg": "1581348838973644981",
-   "t": "2026-12-13T23:36:59Z",
+   "t": "2026-12-14T00:36:01Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721729"
@@ -286,13 +286,13 @@
    "titulo": "[FMS] FMS ARG"
   },
   "fms-fms-chile": {
-   "firma": "02acb3eb7032ce90",
+   "firma": "a501f92d2d541d59",
    "hilo": "1581348855230763111",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmsfmschile-45a5ab06d3.png",
    "img_h": "45a5ab06d3",
    "mas": [],
    "msg": "1581348855230763111",
-   "t": "2026-12-13T23:37:02Z",
+   "t": "2026-12-14T00:36:03Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721729",
@@ -301,13 +301,13 @@
    "titulo": "[FMS] FMS Chile"
   },
   "fms-fms-espana": {
-   "firma": "5bbe0b3dec964238",
+   "firma": "f9be196a5744416e",
    "hilo": "1581348871144218685",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmsfmsespana-05097d92fd.png",
-   "img_h": "05097d92fd",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmsfmsespana-7bbde505d6.png",
+   "img_h": "7bbde505d6",
    "mas": [],
    "msg": "1581348871144218685",
-   "t": "2026-12-12T19:38:29Z",
+   "t": "2026-12-14T00:36:06Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721729"
@@ -464,13 +464,13 @@
    "titulo": "[CYH] Cypherhood"
   },
   "CHZ": {
-   "firma": "9dfda94766372c74",
+   "firma": "20e42ff1817b41bc",
    "hilo": "1576365835658731723",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/chz-3afb1c564b.png",
    "img_h": "3afb1c564b",
    "mas": [],
    "msg": "1576365835658731723",
-   "t": "2026-12-11T02:34:50Z",
+   "t": "2026-12-14T00:36:12Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -666,13 +666,13 @@
    "titulo": "[URB] Urban Freestyle"
   },
   "WOF": {
-   "firma": "f366e7653a34bda8",
+   "firma": "9c58bd645c63dc58",
    "hilo": "1576365633921359965",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/wof-f5509c7bbc.png",
    "img_h": "f5509c7bbc",
    "mas": [],
    "msg": "1576365633921359965",
-   "t": "2026-12-13T23:37:05Z",
+   "t": "2026-12-14T00:36:09Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -692,5 +692,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-13T23:37:06Z"
+ "t": "2026-12-14T00:36:13Z"
 }
