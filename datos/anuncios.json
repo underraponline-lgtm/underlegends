@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-14T21:12:36+00:00",
+ "cuando": "2026-12-14T21:29:31+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8190,6 +8190,37 @@
    "categoria_id": "1518542367907647498"
   },
   {
+   "nombre": "COMPE 1V1 CON FILTROS",
+   "servidor": "DW",
+   "canal": "「🗓️」EVENTOS",
+   "msg_id": "1582146592281075925",
+   "cuando": "2026-12-14T21:25:42",
+   "canal_id": "1394905727729930241",
+   "guild_id": "1300152346189496330",
+   "organizador": "",
+   "orgs": [
+    {
+     "n": "Makmah",
+     "id": "897942226955563068"
+    }
+   ],
+   "autor_h": "9dbbad01fab207c3",
+   "cupos_texto": "8-12-16",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "1v1 Con filtros",
+   "horario": "EN LO QUE LLENEMOS 8 CUPOS",
+   "fecha": "",
+   "premios": "PUNTOS AL ASCENSO",
+   "staff": {},
+   "autor": "Makmah",
+   "staff_cuentas": {},
+   "categoria_id": "1300152346537496623",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-14T21:26:13"
+  },
+  {
    "nombre": "COMPE PANDILLAS",
    "servidor": "DW",
    "canal": "「🗓️」EVENTOS",
@@ -8216,7 +8247,9 @@
    "staff": {},
    "autor": "Makmah",
    "staff_cuentas": {},
-   "categoria_id": "1300152346537496623"
+   "categoria_id": "1300152346537496623",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-14T21:26:13"
   },
   {
    "nombre": "COMPE 1V1",
@@ -8245,7 +8278,9 @@
    "staff": {},
    "autor": "Makmah",
    "staff_cuentas": {},
-   "categoria_id": "1300152346537496623"
+   "categoria_id": "1300152346537496623",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-14T21:26:13"
   },
   {
    "nombre": "VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS VOL 2",
@@ -8274,7 +8309,9 @@
    "staff": {},
    "autor": "Makmah",
    "staff_cuentas": {},
-   "categoria_id": "1300152346537496623"
+   "categoria_id": "1300152346537496623",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-14T21:26:13"
   },
   {
    "nombre": "DANGER WORLD CUP",
@@ -8298,7 +8335,9 @@
    "staff": {},
    "autor": "DANGER WORLD",
    "staff_cuentas": {},
-   "categoria_id": "1300152346537496623"
+   "categoria_id": "1300152346537496623",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-14T21:26:13"
   },
   {
    "nombre": "VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS",
@@ -8335,7 +8374,9 @@
    "staff": {},
    "autor": "Makmah",
    "staff_cuentas": {},
-   "categoria_id": "1300152346537496623"
+   "categoria_id": "1300152346537496623",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-14T21:26:13"
   },
   {
    "nombre": "¡LLEGA RANDOM BATTLES 2!",
@@ -9676,6 +9717,51 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "texto": "Bloody 🇨🇴",
+   "quien": "volky_jr",
+   "discord_id": "1527221541404676197",
+   "msg_id": "1582147295225319485",
+   "cuando": "2026-12-14T21:28:30"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "texto": "Volk 🇲🇽",
+   "quien": "volky_jr",
+   "discord_id": "1527221541404676197",
+   "msg_id": "1582146986230948002",
+   "cuando": "2026-12-14T21:27:16"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "texto": "vandu",
+   "quien": "dfelipetor",
+   "discord_id": "613552853302378527",
+   "msg_id": "1582146940974403585",
+   "cuando": "2026-12-14T21:27:05"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "texto": "Number 🇻🇪",
+   "quien": "numbyng",
+   "discord_id": "1310075576991875144",
+   "msg_id": "1582146843339399210",
+   "cuando": "2026-12-14T21:26:42"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "texto": "🇨🇴 £KIA",
+   "quien": "tenacious_dragon_23394",
+   "discord_id": "1548906948307451906",
+   "msg_id": "1582146831817900143",
+   "cuando": "2026-12-14T21:26:39"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -45630,51 +45716,6 @@
    "discord_id": "645308964141137952",
    "msg_id": "1568811100114391172",
    "cuando": "2026-11-08T02:15:13"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Trueno🇦🇷",
-   "quien": "last5724",
-   "discord_id": "483070865081237505",
-   "msg_id": "1568811072725586023",
-   "cuando": "2026-11-08T02:15:06"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "andy",
-   "quien": "andy._.2321",
-   "discord_id": "853130894663745549",
-   "msg_id": "1568792059178131571",
-   "cuando": "2026-11-08T00:59:33"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCIONES",
-   "texto": "CrisZJ",
-   "quien": "criszjono",
-   "discord_id": "1462237816829513971",
-   "msg_id": "1568782457753305160",
-   "cuando": "2026-11-08T00:21:24"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCIONES",
-   "texto": "Limitz z🇵🇪",
-   "quien": "limitz2702",
-   "discord_id": "754749179410251847",
-   "msg_id": "1568780588499083355",
-   "cuando": "2026-11-08T00:13:58"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCIONES",
-   "texto": "Vilca🇵🇪",
-   "quien": "vilca_16",
-   "discord_id": "846870712950194196",
-   "msg_id": "1568779803170054234",
-   "cuando": "2026-11-08T00:10:51"
   }
  ]
 }
