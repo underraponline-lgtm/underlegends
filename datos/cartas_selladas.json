@@ -95,7 +95,8 @@
    "temporada": "9b0951f4c206:fc80e10c1b4e"
   },
   "Alberion": {
-   "servidor": "fe4a03a00f01:d5821bf6a6ae:e4fbfa"
+   "servidor": "fe4a03a00f01:d5821bf6a6ae:e4fbfa",
+   "temporada": "e2e668de836c:fc80e10c1b4e"
   },
   "Aldre": {
    "competitivo": "578de81bbb04:a8cac9f8e10a",
@@ -1426,7 +1427,7 @@
   },
   "Nairda": {},
   "NeisMC (Uma Cryu)": {
-   "servidor": "b5a93583916a:d5821bf6a6ae:055f77",
+   "servidor": "bae5582b88e6:d5821bf6a6ae:b49e39",
    "temporada": "b970237b52ec:fc80e10c1b4e"
   },
   "Nemi": {
@@ -2434,5 +2435,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-14T17:47:03+00:00"
+ "cuando": "2026-12-14T17:52:00+00:00"
 }
