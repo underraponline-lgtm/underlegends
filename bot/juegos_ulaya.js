@@ -199,6 +199,8 @@ export async function vuelta(o, ahora = Date.now(), forzar = '') {
   if (!st.actual || st.actual.fin) {
     const h = forzar ? Object.assign({}, AGENDA.find((x) => x.k === forzar), { dia: DIN.enET(ahora).dia, inicio: ahora }) : deHoy(ahora);
     const id = h ? h.k + ':' + h.dia : '';
+    // 📅 nada antes de la apertura de DRA (`DIN.ABRIR`, el 21/12/2026), salvo una prueba a mano
+    if (!forzar && h && h.dia < DIN.ABRIR.desde) return out;
     // a su hora, una vez por día, y sólo si el banco trae con qué jugar
     if (!h || !(forzar || (ahora >= h.inicio && ahora < h.inicio + 15 * MIN)) || (!forzar && st.ult && st.ult.id === id)) return out;
     const lista = elegir((banco[h.k] || []).map((_, i) => i), h.dia, h.k === 'adivina' ? RONDAS : PREGUNTAS);

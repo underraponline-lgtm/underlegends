@@ -4,6 +4,7 @@
 // por minuto, el primero que acierta, la ronda se cierra), y al final la tabla, el Drop + los Puntos al que gana y la XP.
 import * as JU from './juegos_ulaya.js';
 import * as V from './vista.js';
+import * as DIN from './dinamicas.js';
 
 let bien = 0, fallas = 0;
 const ok = (c, t, extra) => {
@@ -55,7 +56,11 @@ else {
     return new Response(JSON.stringify(op.method === 'POST' ? { id: String(++nid) } : {}));
   };
   const A = '400000000000000001', B = '400000000000000002';
-  let r = await JU.vuelta(o, MAR - 2 * MIN);
+  // 📅 antes de la apertura de DRA (21/12/2026) no arranca nada solo
+  let r = await JU.vuelta(o, MAR);
+  ok(!r.arranco && !pedidos.length && DIN.ABRIR.desde === '2026-12-21', 'antes de la apertura de DRA (21/12): no arranca', JSON.stringify(r));
+  DIN.ABRIR.desde = '';
+  r = await JU.vuelta(o, MAR - 2 * MIN);
   ok(!r.arranco && !pedidos.length, 'antes de las 9 PM ET: espera');
   r = await JU.vuelta(o, MAR);
   ok(r.arranco === 'kahoot:2026-12-01' && pedidos.length === 1, 'a las 9 PM ET arranca: el mensaje de qué es y el premio', JSON.stringify(r));
