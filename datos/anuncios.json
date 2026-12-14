@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-14T02:25:57+00:00",
+ "cuando": "2026-12-14T02:56:05+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9485,6 +9485,15 @@
   {
    "servidor": "FMS",
    "canal": "📢・anuncios",
+   "tit": "Gente, Hay nuevo jurado para fms chile, es , a partir de ahora, para las batallas de su jo",
+   "tx": "",
+   "cuando": "2026-12-14T02:46:53",
+   "msg_id": "1581865034726899835",
+   "link": "https://discord.com/channels/1576312192322773173/1576320758165016587/1581865034726899835"
+  },
+  {
+   "servidor": "FMS",
+   "canal": "📢・anuncios",
    "tit": "Algún jurado para juresr una liga?? que esté para ayudarme si yo no estoyz hablenmen al md",
    "tx": "",
    "cuando": "2026-12-14T01:45:27",
@@ -9627,15 +9636,6 @@
    "link": "https://discord.com/channels/1300152346189496330/1394902437990629437/1579859120553463961"
   },
   {
-   "servidor": "FMS",
-   "canal": "📢・anuncios",
-   "tit": "Algún jurado que esté para ayudarme si yo no estoyz hablenmen al md",
-   "tx": "",
-   "cuando": "2026-12-07T23:16:34",
-   "msg_id": "1579637779649011903",
-   "link": "https://discord.com/channels/1576312192322773173/1576320758165016587/1579637779649011903"
-  },
-  {
    "servidor": "CHZ",
    "canal": "Anuncios-📢",
    "tit": "SOMOS 100 MIEMBROS, PARA CELEBRARLO QUIERO HACER UNA COMPE ESPECIAL CON ROL INCLUIDO, DE Q",
@@ -9754,6 +9754,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "DarnBless 🇨🇴",
+   "quien": "juanclaudio0959",
+   "discord_id": "1508771760709963930",
+   "msg_id": "1581864379123761373",
+   "cuando": "2026-12-14T02:44:17"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45744,15 +45753,6 @@
    "discord_id": "1498032158537678981",
    "msg_id": "1568760040309919897",
    "cuando": "2026-11-07T22:52:19"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "texto": "trelok",
-   "quien": "fibonacci_______________",
-   "discord_id": "597257327464284163",
-   "msg_id": "1568751104257302639",
-   "cuando": "2026-11-07T22:16:49"
   }
  ]
 }

@@ -593,12 +593,7 @@
 },
 "gocho": {
 "rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
+"c": []
 },
 "masino": {
 "rg": "B",
@@ -8839,7 +8834,7 @@
 "n": "KZAONE",
 "k": "",
 "de": 254,
-"a": 199
+"a": 198
 },
 {
 "n": "Pomberito",
@@ -8851,7 +8846,7 @@
 "n": "Carlosmo",
 "k": "carlosmo",
 "de": 109,
-"a": 98
+"a": 97
 }
 ],
 "sorpresas": []

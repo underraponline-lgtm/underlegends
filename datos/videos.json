@@ -9,6 +9,7 @@
   "7UfimtGYHZc",
   "7wjsm5mfdU4",
   "EbWZ-3787h8",
+  "EpY9MEvFIL0",
   "GXymA9Pj25A",
   "Heye5aNmWo0",
   "I9f8DGQHUbM",
@@ -24,11 +25,11 @@
   "fmZaylJK29U",
   "g4dtKpKuzIA",
   "mT-Q9d5Yf1U",
-  "ocdW-Xpf7TM",
   "p9jdHZzfD4Q",
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
   "zjrXqcYY5cg",
+  "ocdW-Xpf7TM",
   "jlrB11-Fi4c",
   "4RRMQHjkJpU",
   "lxC_AjDVBR4",
@@ -2386,6 +2387,10 @@
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
    [
+    "EpY9MEvFIL0",
+    "FINAL: 5 CONTRA 5 🔥 | hvnzo, Keider, Gus, Majiztral y OG vs Lambroggini, Oasis, Six, Luzzano y Agus"
+   ],
+   [
     "JOLP0eccRbk",
     "TRES EN UNA SOLA RONDA 🔥 | Agente sombra vs Xervoe vs Geoka #batallasderap #freestyle"
    ],
@@ -4740,7 +4745,7 @@
   ],
   "7wjsm5mfdU4": [
    "2026-12-13T18:23:43Z",
-   4
+   5
   ],
   "87uV6RRvgEs": [
    "2025-10-28T00:35:15Z",
@@ -4801,6 +4806,10 @@
   "EpLD5UifqbE": [
    "2025-11-25T00:31:49Z",
    65
+  ],
+  "EpY9MEvFIL0": [
+   "2026-12-14T02:23:40Z",
+   3
   ],
   "Epo8qNN9Czo": [
    "2026-12-04T04:53:16Z",
@@ -4960,7 +4969,7 @@
   ],
   "SgL3h2F4oh0": [
    "2026-12-13T18:07:29Z",
-   21
+   22
   ],
   "SphFIq_8hXE": [
    "2026-12-08T07:23:36Z",
@@ -5144,7 +5153,7 @@
   ],
   "cwYSaukj44k": [
    "2026-12-13T03:20:40Z",
-   18
+   20
   ],
   "d-abhagTPg0": [
    "2026-12-11T23:23:37Z",
@@ -5308,7 +5317,7 @@
   ],
   "p9jdHZzfD4Q": [
    "2026-12-13T22:23:51Z",
-   1
+   5
   ],
   "pXUfYlkpEqs": [
    "2026-11-28T19:42:07Z",
@@ -5438,6 +5447,7 @@
    "exFg6itwxEI"
   ],
   "Agus": [
+   "EpY9MEvFIL0",
    "g4dtKpKuzIA",
    "LJ_xbGuNCzM",
    "E_n1r9L0L10",
@@ -5699,6 +5709,7 @@
    "wVZRIm-HhDo"
   ],
   "Gus": [
+   "EpY9MEvFIL0",
    "cwYSaukj44k"
   ],
   "Henry": [
@@ -5786,6 +5797,7 @@
    "jVy0FOAw28w"
   ],
   "Keider": [
+   "EpY9MEvFIL0",
    "cwYSaukj44k"
   ],
   "Kminant": [
@@ -5868,6 +5880,7 @@
    "rEhoU8ljs8k"
   ],
   "Majiztral": [
+   "EpY9MEvFIL0",
    "cwYSaukj44k"
   ],
   "Makmah": [
@@ -5943,12 +5956,14 @@
    "cmdUltDn1L8"
   ],
   "OG": [
+   "EpY9MEvFIL0",
    "lxC_AjDVBR4"
   ],
   "ONZASS": [
    "d-abhagTPg0"
   ],
   "Oasis": [
+   "EpY9MEvFIL0",
    "iuAwCwT3XPM"
   ],
   "Olaf": [
@@ -6109,6 +6124,7 @@
    "FTHOvIvplws"
   ],
   "Six": [
+   "EpY9MEvFIL0",
    "g4dtKpKuzIA",
    "UdpBJo6T9g8",
    "WWjRVL1-Eno",
@@ -6229,6 +6245,7 @@
    "ocdW-Xpf7TM"
   ],
   "hvnzo": [
+   "EpY9MEvFIL0",
    "cwYSaukj44k"
   ],
   "leteletras": [
@@ -7405,6 +7422,20 @@
    "FRZ",
    [
     "Ceko"
+   ]
+  ],
+  "EpY9MEvFIL0": [
+   "FINAL: 5 CONTRA 5 🔥 | hvnzo, Keider, Gus, Majiztral y OG vs Lambroggini, Oasis, Six, Luzzano y Agus",
+   "DRA",
+   [
+    "hvnzo",
+    "Keider",
+    "Gus",
+    "Majiztral",
+    "OG",
+    "Oasis",
+    "Six",
+    "Agus"
    ]
   ],
   "Epo8qNN9Czo": [
@@ -11040,5 +11071,5 @@
    ]
   ]
  },
- "visto": "2026-12-14T02:29:05+00:00"
+ "visto": "2026-12-14T03:02:28+00:00"
 }
