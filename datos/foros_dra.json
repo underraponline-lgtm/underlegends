@@ -2,13 +2,13 @@
  "_leeme": "Las publicaciones del bot en los foros de DRA (servidores-rap, crews y ligas): de cada una, su hilo, su mensaje, su firma y su imagen en R2. Las escribe bot/foros_dra.py --aplicar (paso 2c2f del ciclo) y con esto EDITA en vez de publicar otra. `info_h`: la huella de paneles/foros/info.json (lo que leen los botones). Vacío hasta que Dlx apruebe la vista previa.",
  "crews": {
   "CFM": {
-   "firma": "c28eb41aed479151",
+   "firma": "8d9560b249808040",
    "hilo": "1582142140316647547",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/cfm-b1397f086c.png",
-   "img_h": "b1397f086c",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/cfm-87ce02b6c7.png",
+   "img_h": "87ce02b6c7",
    "mas": [],
    "msg": "1582142140316647547",
-   "t": "2026-12-14T21:08:02Z",
+   "t": "2026-12-14T22:08:19Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -517,13 +517,13 @@
    "titulo": "[DDS] Discord Style"
   },
   "DW": {
-   "firma": "f5374be68f2900c2",
+   "firma": "ac8459dd0ef70bbb",
    "hilo": "1576365746517311569",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/dw-9db9050283.png",
    "img_h": "9db9050283",
    "mas": [],
    "msg": "1576365746517311569",
-   "t": "2026-12-14T16:57:00Z",
+   "t": "2026-12-14T22:08:25Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -679,13 +679,13 @@
    "titulo": "[URB] Urban Freestyle"
   },
   "WOF": {
-   "firma": "aa04e630a99b8903",
+   "firma": "9d3fa462c370f97e",
    "hilo": "1576365633921359965",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/wof-f5509c7bbc.png",
    "img_h": "f5509c7bbc",
    "mas": [],
    "msg": "1576365633921359965",
-   "t": "2026-12-14T19:08:01Z",
+   "t": "2026-12-14T22:08:22Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -705,5 +705,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-14T21:08:04Z"
+ "t": "2026-12-14T22:08:26Z"
 }
