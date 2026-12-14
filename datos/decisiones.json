@@ -781,6 +781,40 @@
    "cuando": "2026-12-13 12:09 AM ET",
    "por": "el ciclo (R24)",
    "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
+  },
+  "SUPREMACIA 1 · CEU · 16/11": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "promedio": true,
+    "ronda": "final",
+    "batallas": [
+     [
+      "Geoka🇦🇷 👑",
+      "Fin🏳️‍⚧"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-14 12:07 AM ET",
+   "por": "el ciclo (R24)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
+  },
+  "(sin titulo) 9:34 PM · LKR · 16/11": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "promedio": true,
+    "ronda": "final",
+    "batallas": [
+     [
+      "Under🇨🇴",
+      "MOSQUI🇦🇷"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-14 12:07 AM ET",
+   "por": "el ciclo (R24)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
   }
  },
  "no_rankear": {
