@@ -143,7 +143,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "1aa4670b61eba0a4",
+ "info_h": "7e39da793c25abef",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "d57d32e0d8918924",
@@ -272,13 +272,13 @@
    "titulo": "[URB] FMH Tricolor"
   },
   "fms-fms-arg": {
-   "firma": "999debdc577eb045",
+   "firma": "f86665222f169339",
    "hilo": "1581348838973644981",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmsfmsarg-abfe7ec7d8.png",
-   "img_h": "abfe7ec7d8",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmsfmsarg-e18007c8af.png",
+   "img_h": "e18007c8af",
    "mas": [],
    "msg": "1581348838973644981",
-   "t": "2026-12-14T00:36:01Z",
+   "t": "2026-12-14T02:34:33Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721729"
@@ -286,13 +286,13 @@
    "titulo": "[FMS] FMS ARG"
   },
   "fms-fms-chile": {
-   "firma": "a501f92d2d541d59",
+   "firma": "357a07ebe4912af2",
    "hilo": "1581348855230763111",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmsfmschile-45a5ab06d3.png",
-   "img_h": "45a5ab06d3",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmsfmschile-5830255828.png",
+   "img_h": "5830255828",
    "mas": [],
    "msg": "1581348855230763111",
-   "t": "2026-12-14T00:36:03Z",
+   "t": "2026-12-14T02:34:40Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721729",
@@ -301,13 +301,13 @@
    "titulo": "[FMS] FMS Chile"
   },
   "fms-fms-espana": {
-   "firma": "f9be196a5744416e",
+   "firma": "a2e0ba80023f9baf",
    "hilo": "1581348871144218685",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmsfmsespana-7bbde505d6.png",
-   "img_h": "7bbde505d6",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmsfmsespana-9633218dba.png",
+   "img_h": "9633218dba",
    "mas": [],
    "msg": "1581348871144218685",
-   "t": "2026-12-14T00:36:06Z",
+   "t": "2026-12-14T02:34:44Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721729"
@@ -315,13 +315,13 @@
    "titulo": "[FMS] FMS España"
   },
   "lkr-champions-league": {
-   "firma": "874ade184e8ac840",
+   "firma": "557d67348aa8666f",
    "hilo": "1580729889902825548",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrchampionsleague-a5e2b46fd9.png",
    "img_h": "a5e2b46fd9",
    "mas": [],
    "msg": "1580729889902825548",
-   "t": "2026-12-11T02:34:47Z",
+   "t": "2026-12-14T02:34:36Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
@@ -531,13 +531,13 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "3cfa132128378bdc",
+   "firma": "6dbb19397cec53eb",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-3a17d9ac93.png",
    "img_h": "3a17d9ac93",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-12-14T01:33:15Z",
+   "t": "2026-12-14T02:34:46Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -692,5 +692,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-14T01:33:16Z"
+ "t": "2026-12-14T02:34:47Z"
 }

@@ -1,6 +1,6 @@
 {
  "_leeme": "Las ligas de los servidores: cada batalla y su resultado, y la tabla que sale de eso. Lo arma bot/ligas.py en cada corrida; las reglas viven ahí. Sin los mensajes: el repo es público. `batallas`: [id del mensaje, instante, jornada, a, b, ganador (vacío: pendiente), directa|replica, extras]. Las batallas con resultado cuentan como duelos (Ranking Duelos y Win%; el Score no). `flyer`: el último afiche de su canal de anuncios, re-alojado en R2 (`url`); `prox`: la próxima fecha que anunció (`d` el día, `t` el instante si lo dijo). Desde el 17/10/2026: `ptb` {id de la batalla: [PTB de a, de b]}, `flyers` (la galería, en R2), `staff` [[discord_id, nombre, mensajes en anuncios, en veredictos, último]] y `nov` (lo nuevo de las últimas horas, para «Seguir la liga»). Desde el 11/11/2026: `temps` [{t, c, n, msg, p, ult, desde}] (cada campeón que anunció su servidor: cierra esa temporada), `tn` (el número de la temporada que juega, si lo dice), `cerrada` {t} (sus canales ya no están) y, arriba, `nuevas` (las ligas que el bot encontró solo: `fam` vacío hasta que un lector entienda sus veredictos). Desde el 20/11/2026, `alarmas` {liga: {que, desde, n, c}}: la liga que no cierra sus batallas (`cero`) o cierra mucho menos que las de su lector (`bajo`), ya avisada a Logs.",
- "t": "2026-12-14T02:04:24Z",
+ "t": "2026-12-14T02:31:09Z",
  "ligas": {
   "fmh-albiceleste": {
    "n": "FMH Albiceleste",
@@ -12797,6 +12797,26 @@
      "MOSQUI",
      "directa",
      ""
+    ],
+    [
+     "1581858158064828458",
+     "2026-12-14T02:19:34Z",
+     null,
+     "LEONAR T",
+     "LAST",
+     "",
+     "",
+     ""
+    ],
+    [
+     "1581859788562763809",
+     "2026-12-14T02:26:03Z",
+     null,
+     "MAJIZTRAL",
+     "ADRIAGNER",
+     "",
+     "",
+     ""
     ]
    ],
    "tabla": [
@@ -12966,8 +12986,8 @@
      "1548906948307451906",
      "#99 |ALEXXXOL🇨🇴🔥🐉",
      13,
-     40,
-     "2026-12-11T01:38:48Z"
+     46,
+     "2026-12-14T02:26:10Z"
     ]
    ]
   },
@@ -13824,8 +13844,8 @@
      3,
      "Hirex",
      "Majiztral",
-     "",
-     "",
+     "Majiztral",
+     "directa",
      ""
     ],
     [
@@ -13871,6 +13891,12 @@
      6
     ],
     [
+     "Majiztral",
+     3,
+     1,
+     3
+    ],
+    [
      "Sankabel",
      3,
      1,
@@ -13890,13 +13916,7 @@
     ],
     [
      "Hirex",
-     2,
-     0,
-     0
-    ],
-    [
-     "Majiztral",
-     2,
+     3,
      0,
      0
     ]
@@ -13941,6 +13961,10 @@
     "1578112176554639501": [
      82.5,
      105.0
+    ],
+    "1580263632682360986": [
+     67.5,
+     92.5
     ]
    },
    "flyers": [
@@ -14008,6 +14032,14 @@
      "que": "res",
      "ids": [
       "1578112176554639501"
+     ]
+    },
+    {
+     "id": "r:fms-fms-espana:1580263632682360986",
+     "t": "2026-12-14T02:31:58Z",
+     "que": "res",
+     "ids": [
+      "1580263632682360986"
      ]
     }
    ]
@@ -14169,12 +14201,12 @@
     ]
    ],
    "flyer": {
-    "id": "1580023606480478308",
-    "t": "2026-12-09T00:49:43Z",
-    "tit": "🔥 JORNADA 2 — FMS Chile(FMS ARENA) 🇨🇱 🎤",
-    "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fms-fms-chile/1580023606480478308.webp",
-    "w": 1080,
-    "h": 1446
+    "id": "1581859737073487965",
+    "t": "2026-12-14T02:25:50Z",
+    "tit": "🔥 JORNADA 3 — FMS Chile(FMS ARENA) 🇨🇱 🎤",
+    "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fms-fms-chile/1581859737073487965.webp",
+    "w": 640,
+    "h": 640
    },
    "ptb": {
     "1578587367231590421": [
@@ -14204,6 +14236,14 @@
    },
    "flyers": [
     {
+     "id": "1581859737073487965",
+     "t": "2026-12-14T02:25:50Z",
+     "tit": "🔥 JORNADA 3 — FMS Chile(FMS ARENA) 🇨🇱 🎤",
+     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fms-fms-chile/1581859737073487965.webp",
+     "w": 640,
+     "h": 640
+    },
+    {
      "id": "1580023606480478308",
      "t": "2026-12-09T00:49:43Z",
      "tit": "🔥 JORNADA 2 — FMS Chile(FMS ARENA) 🇨🇱 🎤",
@@ -14225,9 +14265,9 @@
     [
      "534877328598237207",
      "Zoro",
-     2,
+     3,
      10,
-     "2026-12-11T01:38:26Z"
+     "2026-12-14T02:25:50Z"
     ]
    ],
    "nov": [
