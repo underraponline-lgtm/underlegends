@@ -638,15 +638,6 @@
 "rg": "C",
 "c": []
 },
-"cinexfilo": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "player": {
 "rg": "D",
 "c": [
@@ -711,6 +702,15 @@
 ]
 },
 "sosaatr": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"cinexfilo": {
 "rg": "D",
 "c": [
 "competitivo",
