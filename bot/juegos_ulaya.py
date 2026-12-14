@@ -121,6 +121,22 @@ def _uno(lado):
     return '' if ',' in s or ' y ' in s.lower() or not _limpio(s) else _limpio(s)
 
 
+def evento_lindo(nombre):
+    """El nombre de un evento para leerlo en voz alta (Dlx, 14/12/2026, sobre «FAT BATTLES PALOOZA T.3 FECHA 4 🏆 ( DOMINGO -
+    HOY )»): sin emojis ni lo de entre paréntesis o corchetes, y en Tipo Título si venía todo en mayúsculas (lo que lleva
+    números, como «T.3» o «V.1», queda como está). `''` si no queda nada o es una tira de letras sin sentido. Pura."""
+    t = re.sub(r'[\(\[][^\)\]]*[\)\]]?', ' ', str(nombre or ''))
+    t = ''.join(ch for ch in t if ch.isalnum() or ch in " .,-:#/'&+!¡?¿")
+    t = re.sub(r'\s+', ' ', t).strip(' -:.,/#')
+    # una tira de letras sin sentido: una palabra larga casi sin vocales («JKWODJAKB»)
+    raro = any(len(w) >= 7 and sum(c in 'aeiouáéíóú' for c in w) / len(w) < .25 for w in re.findall(r'[^\W\d_]+', t.lower()))
+    if not t or raro or re.search(r'[bcdfghjklmnñpqrstvwxyz]{5,}', t.lower()):
+        return ''
+    if t.upper() == t:
+        t = ' '.join(w if any(c.isdigit() for c in w) or len(w) <= 1 else w[:1] + w[1:].lower() for w in t.split(' '))
+    return t[:60]
+
+
 def recuerdas(llaves, rnd=None):
     """Las finales de verdad de la T1 (`datos/llaves_t1.json`): quién la ganó y a quién le ganó. `[{p, ops, ok}]`. Pura."""
     rnd = rnd or random.Random(2)
@@ -139,7 +155,10 @@ def recuerdas(llaves, rnd=None):
         perdio = b if g == a else a
         otros = [_uno(x) for r in rondas[:-1] for bat in (r.get('b') or []) for x in (bat[0] or [])]
         otros = [o for o in otros if o and o not in (a, b)]
-        ev = '%s (%s)' % (str(ll.get('nombre') or 'un evento').strip()[:60], ll.get('fecha') or ll.get('dia') or '')
+        lindo = evento_lindo(ll.get('nombre'))
+        if not lindo:
+            continue
+        ev = '%s, el %s' % (lindo, ll.get('fecha') or ll.get('dia') or '')
         c = _cuatro(g, [perdio] + otros, rnd)
         if c:
             out.append({'p': '¿Quién ganó la final de %s?' % ev, 'ops': c[0], 'ok': c[1]})
@@ -224,11 +243,15 @@ def trivia(preguntas, rnd=None):
 GENERAL_DE_3 = 2
 
 
-def mezclar(general, liga, rnd=None):
-    """El banco del Kahoot: todas las generales y de la Liga sólo las que mantienen la proporción (`GENERAL_DE_3`), así al
-    sacar ocho al azar dos de cada tres son del freestyle en general. Pura."""
+#: en «¿Recuerdas cuando…?», la mitad de la historia del freestyle y la mitad de la Liga (Dlx: «incluye de todo»)
+RECUERDAS_GENERAL = 0.5
+
+
+def mezclar(general, liga, rnd=None, parte=GENERAL_DE_3 / 3):
+    """Un banco: todas las generales y de la Liga sólo las que mantienen la proporción (`parte` del banco es general), así
+    al sacar al azar sale esa parte del freestyle en general. Pura."""
     rnd = rnd or random.Random(3)
-    tope = len(general) * (3 - GENERAL_DE_3) // GENERAL_DE_3 if general else len(liga)
+    tope = int(len(general) * (1 - parte) / parte) if general and parte else len(liga)
     liga = list(liga)
     rnd.shuffle(liga)
     return list(general) + liga[:tope]
@@ -241,7 +264,10 @@ def banco():
     vitrinas = {k: _json('datos', 't1_vitrina_%s.json' % k, defecto={}) for k, _ in VITRINAS}
     pros = (_json('datos', 'freestylers_pro.json', defecto={}) or {}).get('pros') or []
     general = trivia((_json('datos', 'trivia_freestyle.json', defecto={}) or {}).get('preguntas'))
-    return {'kahoot': mezclar(general, kahoot(pool, paises)), 'recuerdas': recuerdas(llaves), 'adivina': adivina(pool, paises, vitrinas, pros)}
+    historia = trivia((_json('datos', 'recuerdas_freestyle.json', defecto={}) or {}).get('preguntas'))
+    return {'kahoot': mezclar(general, kahoot(pool, paises)),
+            'recuerdas': mezclar(historia, recuerdas(llaves), parte=RECUERDAS_GENERAL),
+            'adivina': adivina(pool, paises, vitrinas, pros)}
 
 
 def _pedir(cuerpo):
@@ -288,19 +314,26 @@ def _self_check():
     ok(q1 and q1['ops'][q1['ok']] == 'Uno', 'el #1 es el de pos 1, y sin la bandera en el nombre')
     qp = next((q for q in k if q['p'] == '¿De qué país es Dos?'), None)
     ok(qp and qp['ops'][qp['ok']] == 'Chile', '«¿De qué país es…?», con el país de verdad')
+    ok(evento_lindo('FAT BATTLES PALOOZA T.3 FECHA 4 🏆 ( DOMINGO - HOY )') == 'Fat Battles Palooza T.3 Fecha 4', 'el nombre del evento, limpio',
+       evento_lindo('FAT BATTLES PALOOZA T.3 FECHA 4 🏆 ( DOMINGO - HOY )'))
+    ok(evento_lindo('JKWODJAKB V.1') == '' and evento_lindo('Copa Soolar 3') == 'Copa Soolar 3', 'las letras al azar no entran; lo escrito normal queda igual')
     tv = trivia([{'p': '¿Quién?', 'ok': 'A', 'mal': ['B', 'C', 'D']}, {'p': 'corta', 'ok': 'A', 'mal': ['A', 'B']}])
     ok(len(tv) == 1 and tv[0]['ops'][tv[0]['ok']] == 'A' and len(set(tv[0]['ops'])) == 4, 'el freestyle en general: cuatro opciones, y la que no tiene tres malas no entra')
     mz = mezclar([{'g': i} for i in range(60)], [{'l': i} for i in range(100)])
     ok(len(mz) == 90 and sum('g' in x for x in mz) == 60, 'el Kahoot: dos de cada tres del freestyle en general', len(mz))
     real = trivia((_json('datos', 'trivia_freestyle.json', defecto={}) or {}).get('preguntas'))
     ok(len(real) >= 60, 'datos/trivia_freestyle.json trae al menos 60 preguntas que entran', len(real))
+    hist = trivia((_json('datos', 'recuerdas_freestyle.json', defecto={}) or {}).get('preguntas'))
+    ok(len(hist) >= 40, 'datos/recuerdas_freestyle.json trae al menos 40 momentos que entran', len(hist))
+    mr = mezclar([{'g': i} for i in range(40)], [{'l': i} for i in range(300)], parte=RECUERDAS_GENERAL)
+    ok(len(mr) == 80, '¿Recuerdas?: mitad historia del freestyle, mitad la Liga', len(mr))
     ll = {'1': {'nombre': 'COPA X', 'fecha': '01/10', 'rondas': [
         {'r': 'Semifinales', 'b': [[['Uno', 'Tres'], 'Uno', ''], [['Dos', 'Cuatro'], 'Dos', '']]},
         {'r': 'Cuartos', 'b': [[['Cinco', 'Seis'], 'Cinco', '']]},
         {'r': 'Final', 'b': [[['Uno', 'Dos'], 'Uno', '']]}]},
         '2': {'nombre': 'DUO', 'rondas': [{'r': 'Final', 'b': [[['A, B', 'C, D'], 'A, B', '']]}]}}
     r = recuerdas(ll)
-    ok(len(r) == 2 and r[0]['ops'][r[0]['ok']] == 'Uno' and r[1]['ops'][r[1]['ok']] == 'Dos' and 'COPA X (01/10)' in r[0]['p'],
+    ok(len(r) == 2 and r[0]['ops'][r[0]['ok']] == 'Uno' and r[1]['ops'][r[1]['ok']] == 'Dos' and 'Copa X, el 01/10' in r[0]['p'],
        '¿Recuerdas cuando…?: quién ganó la final y a quién le ganó; las de equipos no')
     vit = {'competitivo': {'cabecera': ['#', 'Rapero', 'Sv'], 'filas': [[1, 'Tres', 'SR'], [2, 'Uno 🇦🇷', 'FFA']]},
            'temporada': {'cabecera': ['#', 'Rapero'], 'filas': [[1, 'Uno 🇦🇷']]}}
