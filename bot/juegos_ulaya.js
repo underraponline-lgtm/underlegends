@@ -19,6 +19,8 @@
 import * as V from './vista.js';
 import * as D from './deco.js';
 import * as DIN from './dinamicas.js';
+// 🎨 el banner de cada juego (14/12/2026, Dlx: «haz más banners, más variedad»): `jul-<k>` de bot/banners_dra.py
+import { BANNERS } from './banners_dra.js';
 
 export const CANAL = DIN.CANAL;
 export const GUILD = DIN.GUILD;
@@ -67,8 +69,10 @@ export function inicioMsg(j) {
   const como = j.k === 'adivina'
     ? RONDAS + ' rondas. En cada una, una persona de la Liga y una pista nueva por minuto. Toca **Adivinar** y escribe su AKA: el primero que acierta suma (4 puntos con una pista, 1 con cuatro).'
     : PREGUNTAS + ' preguntas, una por minuto. Toca la respuesta: si aciertas sumas hasta 1.000 puntos, más cuanto más rápido.';
-  return V.mensaje(Object.assign({ color: V.COLOR.mag, sinVincular: true, filas: [[DIN.botonPing()]] }, DIN.ping(), { dentro: [V.T(titulo(j) + '\n' + como),
-    V.T(D.linea(G) + '\n' + D.punto(D.fuerte('Premio') + ': al que gana, un Dragón Drop y ' + PDT + ' Puntos de Tienda. A todos los que juegan, +' + XP + ' XP del Pase.', { g: G })
+  const ban = BANNERS['jul-' + j.k];
+  return V.mensaje(Object.assign({ color: V.COLOR.mag, sinVincular: true, filas: [[DIN.botonPing()]] }, DIN.ping(), { dentro: [
+    ...(ban ? [V.galeria({ media: { url: ban }, description: j.t })] : []), V.T(titulo(j) + '\n' + como),
+    V.T(D.linea(G) + '\n' + D.punto(D.fuerte('Premio') + ': al que gana, un Dragón Drop y ' + PDT + ' Puntos de Tienda. A todos los que participan, +' + XP + ' XP del Pase.', { g: G })
       + '\n-# Lo hostea ULAYA. Empieza en un minuto.')] }));
 }
 /** Una pregunta con sus cuatro botones (`jul:r:<ronda>:<n>:<op>`), o cerrada con la correcta marcada. Pura. */

@@ -38,6 +38,8 @@ import * as D from './deco.js';
 import { urlImg as urlPase } from './pase_dc.js';
 // 🎨 los banners de arriba, que cambian según el aviso, el servidor y el día (bot/buzon_banners.py)
 import * as BAN from './buzon_banners.js';
+// 🎨 los banners propios de DRA (bot/banners_dra.py): acá, el del Drop y el de la Vitrina
+import { BANNERS } from './banners_dra.js';
 
 export const R2 = 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev';
 export const HUB = 'https://underlegends.pages.dev';
@@ -237,7 +239,9 @@ export function imagenPropia(it, ctx = {}, img = IMG) {
 }
 /** (el nombre de antes: lo usan las pruebas viejas y bot/buzon.js) */
 export const miniDe = imagenDe;
-export const franja = (k, img = IMG) => String(((img && img.FRANJAS) || {})[k] || '');
+// 🎨 el Drop y la Vitrina tienen su banner propio desde el 14/12/2026 (bot/banners_dra.py); el resto, la franja de siempre
+const PROPIAS = new Set(['drop', 'vitrina']);
+export const franja = (k, img = IMG) => String((img === IMG && PROPIAS.has(k) && BANNERS[k]) || ((img && img.FRANJAS) || {})[k] || '');
 
 // ── 🎨 el banner de arriba (09/12/2026, Dlx: «usar siempre el mismo aburre también») ──────────────────────────────────
 /** El tema del banner que pide un aviso (`TEMAS` de bot/buzon_banners.js), o `''` */
