@@ -61,6 +61,16 @@ export const JU_IMG = 'https://underlegends.pages.dev/pj/ulaya.webp';
 //: «está parejo, me inclino por». Con una reacción de diferencia o menos, parejo siempre
 export const JU_CLARO = 0.75;
 export const JU_PAREJO = 0.6;
+//: 🔁 NUNCA ELIGE AL AZAR (Dlx, 15/12/2026: «nunca debería elegir al azar, el bot puede votar réplica si es que ambos
+//: están dándose duro y está empatado»). La primera noche real (14/12) dos batallas quedaron 4 a 4 y 6 a 6 y ULAYA eligió
+//: igual. Ahora, con los dos de arriba empatados —a lo sumo `JU_EMPATE` de diferencia, y nunca menos de una reacción—:
+//:   · si los dos se están dando duro (cada uno con `JU_REPLICA_MIN` reacciones o más y, si se sabe quiénes, de
+//:     `JU_REPLICA_GENTE` personas o más), dice «réplica»;
+//:   · si no (la llamada casi no reaccionó), NO opina: la fila queda «calla» y no se publica nada.
+//: ⚠️ Una «réplica» no cuenta como acierto ni como error (`acerto = 2`): el Dashboard las cuenta aparte.
+export const JU_EMPATE = 0.15;
+export const JU_REPLICA_MIN = 3;
+export const JU_REPLICA_GENTE = 2;
 //: 🧠 las batallas con resultado del organizador son lo que ULAYA aprende: se guardan un año (las otras, `JU_DIAS`)
 export const JU_DATOS_DIAS = 365;
 //: 🧠 cuánto después de su última novedad se sigue buscando el resultado de una opinión que no se publicó (tardía,
@@ -249,6 +259,30 @@ export function ganadores(L, j, H) {
   return real.length ? real : null;
 }
 
+/**
+ * 🔁 QUÉ DICE ULAYA DE UNA FILA: 'elige' (pasa uno), 'replica' (empate entre dos que se dieron duro) o 'calla' (empate
+ * sin reacciones que lo sostengan: no se publica). Pura: sale de `por` y, si vinieron, de las señales (`quienes`).
+ */
+export function veredicto(j) {
+  const por = js(j.por, []).map((x) => Number(x) || 0);
+  if (por.length < 2) return 'elige';
+  const orden = por.map((x, k) => [x, k]).sort((a, b) => b[0] - a[0]);
+  const [a, b] = [orden[0], orden[1]];
+  const tope = Math.max(1, Math.round(JU_EMPATE * a[0]));
+  if (a[0] - b[0] > tope) return 'elige';
+  if (b[0] < JU_REPLICA_MIN) return 'calla';
+  const sen = typeof j.senales === 'string' ? js(j.senales, null) : j.senales;
+  const lados = sen && Array.isArray(sen.lados) ? sen.lados : null;
+  const gente = (k) => {
+    const l = lados && lados[k];
+    if (!l) return null;
+    if (l.quienes && typeof l.quienes === 'object') return Object.keys(l.quienes).length;
+    return l.quienes_n == null ? null : Number(l.quienes_n);
+  };
+  for (const k of [a[1], b[1]]) { const g = gente(k); if (g != null && g < JU_REPLICA_GENTE) return 'calla'; }
+  return 'replica';
+}
+
 /** «**Gocho 🇦🇷**», con los de un equipo juntos. */
 const negrita = (n) => '**' + String(n || '?') + '**';
 
@@ -270,6 +304,12 @@ export function textoOpinion(j) {
   const e = Number(j.elige) || 0;
   const mio = Number(por[e]) || 0;
   const otros = nombres.map((n, k) => [n, Number(por[k]) || 0, k]).filter((x) => x[2] !== e);
+  if (veredicto(j) === 'replica') {
+    const orden = nombres.map((n, k) => [n, Number(por[k]) || 0]).sort((x, y) => y[1] - x[1]).slice(0, 2);
+    return ['🎙️ ULAYA · ' + String(j.ronda || ''),
+      'Para mí va a **réplica** — ' + conY(orden.map((x) => negrita(x[0]))) + ' se están dando duro: la llamada les reaccionó '
+      + orden[0][1] + ' a ' + orden[1][1] + '.', '¿Estás de acuerdo?'].join('\n');
+  }
   const tono = tonoDe(j);
   const quien = negrita(nombres[e]);
   const arranque = tono === 'claro' ? 'Me inclino claro por ' + quien : tono === 'parejo' ? 'Está parejo, me inclino por ' + quien
@@ -285,6 +325,11 @@ export function textoFinal(j, real, c) {
   const nombres = js(j.nombres, []);
   const e = Number(j.elige) || 0;
   const pasa = real.map((k) => negrita(nombres[k]));
+  if (veredicto(j) === 'replica') {
+    const linea = 'Dije **réplica** · El organizador: ' + (pasa.length > 1 ? 'pasan ' : 'pasa ') + conY(pasa);
+    const gente = c.si + ' de acuerdo · ' + c.no + ' en desacuerdo · ' + c.com + (c.com === 1 ? ' comentario' : ' comentarios');
+    return ['🎙️ ULAYA · ' + String(j.ronda || ''), linea, gente].join('\n');
+  }
   const acerto = real.includes(e);
   const linea = 'Dije ' + negrita(nombres[e]) + ' · El organizador: ' + (pasa.length > 1 ? 'pasan ' : 'pasa ') + conY(pasa) + ' · '
     + (acerto ? '✅ Coincidimos' : 'Esta vez no, lo anoto para afinar');
@@ -335,6 +380,11 @@ export async function publicar(o, j, canal, ahora, H) {
   // ⚠️ primero se marca: dos caminos a la vez (el 'fin' del grabador y la vuelta del vigía) no publican dos veces
   const antes = o.sql.exec("SELECT estado FROM jurado WHERE id = ?", j.id).toArray()[0];
   if (!antes || antes.estado !== 'pre') return { error: 'ya' };
+  // 🔁 empate sin reacciones que lo sostengan: no opina (nunca al azar). El «✅ pasa» deja de esperar
+  if (veredicto(j) === 'calla') {
+    poner(o, j.id, { estado: 'calla', vivo: 0, motivo: 'empate sin reacciones', t: ahora });
+    return { ok: true, calla: true };
+  }
   poner(o, j.id, { estado: 'enviando', t: ahora });
   const r0 = o.sql.exec("SELECT msg FROM chat_vivo WHERE llave = ? AND canal = ? AND m = ?", String(j.llave), String(canal), 'v:' + j.bat)
     .toArray()[0];
@@ -425,6 +475,7 @@ export async function recibir(o, d, ahora, H) {
   if (v.tipo === 'pre') return { ok: true, id, estado: 'pre' };
   if (j.marca && ahora - j.marca > JU_RETIENE) { tarde(o, j, 'venció la espera'); return { ok: true, id, estado: 'tarde' }; }
   const r = await publicar(o, j, c.canal, ahora, H);
+  if (r.calla) return { ok: true, id, estado: 'calla' };
   return r.ok ? { ok: true, id, estado: 'pub' } : { ok: false, id, estado: 'pre', error: r.error };
 }
 
@@ -501,7 +552,7 @@ export async function revisar(o, ahora, llaves, H) {
     if (n >= JU_TOPE) break;
     n++;
     const c = cuentas(o, j.id);
-    const acerto = real.includes(Number(j.elige)) ? 1 : 0;
+    const acerto = veredicto(j) === 'replica' ? 2 : real.includes(Number(j.elige)) ? 1 : 0;
     let r = null;
     try {
       r = await fetch(H.DC + '/channels/' + j.canal + '/messages/' + j.msg, { method: 'PATCH',
@@ -525,14 +576,14 @@ export async function revisar(o, ahora, llaves, H) {
  */
 export function anotarResultados(o, ahora, llaves, H) {
   if (!llaves || !llaves.size) return 0;
-  const fs = o.sql.exec("SELECT id, llave, bat, ronda, lados, elige FROM jurado WHERE vivo = 0 AND real = '[]' AND t > ? LIMIT 30",
+  const fs = o.sql.exec("SELECT id, llave, bat, ronda, lados, elige, por, senales FROM jurado WHERE vivo = 0 AND real = '[]' AND t > ? LIMIT 30",
     ahora - JU_RES_HORAS * 60 * 60 * 1000).toArray();
   let n = 0;
   for (const j of fs) {
     const L = llaves.get(String(j.llave));
     const real = L ? ganadores(L, j, H) : null;
     if (!real) continue;
-    poner(o, j.id, { real: JSON.stringify(real), acerto: real.includes(Number(j.elige)) ? 1 : 0 });
+    poner(o, j.id, { real: JSON.stringify(real), acerto: veredicto(j) === 'replica' ? 2 : real.includes(Number(j.elige)) ? 1 : 0 });
     n++;
   }
   return n;
@@ -612,31 +663,35 @@ export function olvidar(o, quien) {
  * batalla. Lee las filas de `dias` días una vez; nada se calcula en cada voto.
  */
 export function panel(o, ahora = Date.now(), dias = 30) {
-  const fs = o.sql.exec('SELECT id, sv, ronda, nombres, elige, conf, por, estado, real, acerto, si, no, com, motivo, t, t_pub FROM jurado ' +
+  const fs = o.sql.exec('SELECT id, sv, ronda, nombres, elige, conf, por, senales, estado, real, acerto, si, no, com, motivo, t, t_pub FROM jurado ' +
     'WHERE t > ? ORDER BY t DESC LIMIT 1500', ahora - dias * DIA).toArray();
-  const vacio = () => ({ opino: 0, cerradas: 0, acerto: 0, tardias: 0, si: 0, no: 0, com: 0 });
-  const tot = Object.assign(vacio(), { sin_res: 0, apagadas: 0, vencidas: 0, sin_batalla: (o.leer('jurado_sin') || {}).n || 0 });
-  const porSv = {}, porTono = { claro: vacio(), medio: vacio(), parejo: vacio() };
+  const vacio = () => ({ opino: 0, cerradas: 0, acerto: 0, replicas: 0, tardias: 0, si: 0, no: 0, com: 0 });
+  const tot = Object.assign(vacio(), { sin_res: 0, apagadas: 0, vencidas: 0, calladas: 0, sin_batalla: (o.leer('jurado_sin') || {}).n || 0 });
+  const porSv = {}, porTono = { claro: vacio(), medio: vacio(), parejo: vacio(), replica: vacio() };
   const por = new Map();
   for (const f of fs) {
     por.set(f.id, f);
     const s = (porSv[f.sv || '?'] = porSv[f.sv || '?'] || vacio());
-    const tono = tonoDe(f);
+    const rep = veredicto(f) === 'replica';
+    const tono = rep ? 'replica' : tonoDe(f);
     const suma = (x, k, v = 1) => { x[k] += v; };
     for (const x of [tot, s, porTono[tono]]) {
       if (['pub', 'cerrada', 'sin_res', 'borrada'].includes(f.estado)) suma(x, 'opino');
-      if (f.estado === 'cerrada') { suma(x, 'cerradas'); if (f.acerto === 1) suma(x, 'acerto'); suma(x, 'si', f.si); suma(x, 'no', f.no); suma(x, 'com', f.com); }
+      // 🔁 una «réplica» no es acierto ni error: se cuenta aparte y no entra en «acertó X de Y»
+      if (f.estado === 'cerrada' && rep) { suma(x, 'replicas'); suma(x, 'si', f.si); suma(x, 'no', f.no); suma(x, 'com', f.com); }
+      else if (f.estado === 'cerrada') { suma(x, 'cerradas'); if (f.acerto === 1) suma(x, 'acerto'); suma(x, 'si', f.si); suma(x, 'no', f.no); suma(x, 'com', f.com); }
       if (f.estado === 'tarde') suma(x, 'tardias');
     }
     if (f.estado === 'sin_res') tot.sin_res++;
     if (f.estado === 'apagado') tot.apagadas++;
     if (f.estado === 'vencida') tot.vencidas++;
+    if (f.estado === 'calla') tot.calladas++;
   }
   // los nombres sin el escape de Markdown del chat («Ana\_X» → «Ana_X»): esto lo lee una página
   const resumen = (f) => {
     const n = js(f.nombres, []).map((x) => String(x).replace(/\\([\\*_~|`>])/g, '$1'));
     return { id: f.id, sv: f.sv, ronda: f.ronda, lados: n, dijo: n[Number(f.elige) || 0] || '', real: js(f.real, []).map((k) => n[k] || ''),
-      acerto: f.acerto, estado: f.estado, conf: Math.round((Number(f.conf) || 0) * 100) / 100, por: js(f.por, []),
+      acerto: f.acerto, replica: veredicto(f) === 'replica', estado: f.estado, conf: Math.round((Number(f.conf) || 0) * 100) / 100, por: js(f.por, []),
       si: f.si, no: f.no, com: f.com, motivo: f.motivo, t: f.t_pub || f.t };
   };
   const coms = o.sql.exec('SELECT id, quien, texto, marca, t FROM jurado_com WHERE t > ? ORDER BY t DESC LIMIT 80', ahora - dias * DIA).toArray()

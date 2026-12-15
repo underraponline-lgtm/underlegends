@@ -3332,14 +3332,16 @@ function ElJurado() {
   if (d.error) return <p className="pronto-p">No pude leer las opiniones de ULAYA ({String(d.error)}).</p>;
   const t = d.total || {};
   const svs = Object.entries(d.sv || {}).sort((a, b) => b[1].opino - a[1].opino);
-  const TONO = { claro: 'Claro', medio: 'Para mí', parejo: 'Parejo' };
+  const TONO = { claro: 'Claro', medio: 'Para mí', parejo: 'Parejo', replica: 'Réplica' };
   return (
     <div className="db-aj">
       {!t.opino && !t.tardias ? <p className="db-tx">Todavía no opinó en ninguna batalla: sale cuando ULAYA graba la llamada de un evento.</p> : null}
       <p className="db-tx"><b>{num(t.opino || 0)}</b> opiniones · acertó <b>{num(t.acerto || 0)}</b> de {num(t.cerradas || 0)} con resultado ({pctJ(t.acerto || 0, t.cerradas || 0)})
+        {t.replicas ? <> · <b>{num(t.replicas)}</b> réplicas (no cuentan)</> : null}
         {' · '}la gente: {num(t.si || 0)} de acuerdo, {num(t.no || 0)} en desacuerdo, {num(t.com || 0)} comentarios</p>
       <p className="db-tx">{num(t.tardias || 0)} llegaron tarde (el «✅ pasa» salió antes) · {num(t.sin_res || 0)} sin resultado en la llave
-        {' · '}{num(t.vencidas || 0)} no llegaron a salir · {num(t.apagadas || 0)} en un servidor apagado · {num(t.sin_batalla || 0)} que no se pudieron ubicar en una llave</p>
+        {' · '}{num(t.vencidas || 0)} no llegaron a salir · {num(t.apagadas || 0)} en un servidor apagado · {num(t.sin_batalla || 0)} que no se pudieron ubicar en una llave
+        {' · '}{num(t.calladas || 0)} empates sin reacciones (no opinó)</p>
       {svs.length ? (
         <div className="db-tabla"><table>
           <thead><tr><th>Servidor</th><th>Opinó</th><th>Acertó</th><th>De acuerdo</th><th>En desacuerdo</th><th>Comentarios</th><th>Tarde</th></tr></thead>

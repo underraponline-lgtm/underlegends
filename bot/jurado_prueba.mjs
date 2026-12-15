@@ -52,9 +52,19 @@ console.log('\n⚖️ El Jurado: lo puro');
   ok(t[0] === '🎙️ ULAYA · Cuartos' && t[1] === 'Para mí pasa **Gocho 🇦🇷** — la llamada le reaccionó a 13 contra 1 de **Cronox 🇨🇱**.'
     && t[2] === '¿Estás de acuerdo?', 'la opinión, como la escribió Dlx', t.join(' | '));
   ok(/^Me inclino claro por \*\*Gocho/.test(JUR.textoOpinion(Object.assign({}, j, { conf: 0.9 })).split('\n')[1])
-    && /^Está parejo, me inclino por \*\*Gocho/.test(JUR.textoOpinion(Object.assign({}, j, { por: '[5,4]' })).split('\n')[1])
     && /^Está parejo, me inclino por \*\*Gocho/.test(JUR.textoOpinion(Object.assign({}, j, { conf: 0.5 })).split('\n')[1]),
-  'el tono: claro con mucha confianza, parejo con poca o con una reacción de diferencia');
+  'el tono: claro con mucha confianza, parejo con poca');
+  // 🔁 nunca al azar (Dlx, 15/12/2026): empate con los dos dándose duro → réplica; empate flojo → no opina
+  const ver = (por, q) => JUR.veredicto({ por: JSON.stringify(por), senales: q ? JSON.stringify({ lados: q.map((n) => ({ quienes_n: n })) }) : '' });
+  ok(ver([5, 4]) === 'replica' && ver([11, 10], [4, 4]) === 'replica' && ver([4, 4], [2, 2]) === 'replica'
+    && ver([6, 6], [1, 1]) === 'calla' && ver([2, 2]) === 'calla' && ver([0, 0]) === 'calla' && ver([3, 2]) === 'calla'
+    && ver([23, 18]) === 'elige' && ver([2, 0]) === 'elige' && ver([26, 7]) === 'elige' && ver([20, 17]) === 'replica',
+  'réplica con los dos dándose duro y empatados; empate flojo, no opina; con diferencia, elige', JSON.stringify([ver([5, 4]), ver([6, 6], [1, 1]), ver([23, 18])]));
+  const tr = JUR.textoOpinion(Object.assign({}, j, { por: '[5,4]' })).split('\n');
+  const tf = JUR.textoFinal(Object.assign({}, j, { por: '[5,4]' }), [1], { si: 1, no: 0, com: 0 }).split('\n');
+  ok(tr[1] === 'Para mí va a **réplica** — **Gocho 🇦🇷** y **Cronox 🇨🇱** se están dando duro: la llamada les reaccionó 5 a 4.'
+    && tf[1] === 'Dije **réplica** · El organizador: pasa **Cronox 🇨🇱**' && !/Coincidimos|afinar/.test(tf[1]),
+  'la réplica se dice con los dos nombres, y el cierre no la cuenta como acierto ni error', tr[1] + ' | ' + tf[1]);
   const f = JUR.textoFinal(j, [1], { si: 3, no: 5, com: 1 });
   ok(/Dije \*\*Gocho 🇦🇷\*\* · El organizador: pasa \*\*Cronox 🇨🇱\*\* · Esta vez no, lo anoto para afinar/.test(f)
     && /3 de acuerdo · 5 en desacuerdo · 1 comentario$/.test(f) && !/equivoc/i.test(f) && /✅ Coincidimos/.test(JUR.textoFinal(j, [0], { si: 0, no: 0, com: 2 })),
@@ -294,6 +304,13 @@ if (!DatabaseSync) {
     "'anula': no sale El Jurado y el «✅ pasa» de Gil no espera", JSON.stringify([r4b, fila(r4.id).estado]));
   for (let k = 0; k < 11; k++) await vuelta(60);
   ok(fila(r4.id).estado === 'vencida' && fila(r4.id).vivo === 0, 'y la anulada que nadie rehízo se olvida a los diez minutos', fila(r4.id).estado);
+
+  // 6a2 · 🔁 empate flojo (2 a 2): ULAYA no opina —nunca al azar—, no sale nada y la fila queda «calla»
+  n0 = pedidos.length;
+  const rC = await opinion('fin', [[IDS.eva], [IDS.gil]], 0, { por: [2, 2], conf: 0.5 });
+  ok(rC.estado === 'calla' && fila(rC.id).estado === 'calla' && fila(rC.id).vivo === 0 && !pedidos.slice(n0).some((p) => p.jurado),
+    '🔁 empate sin reacciones: no opina ni publica nada', JSON.stringify(rC));
+  sql.exec('DELETE FROM jurado WHERE id = ?', rC.id);
 
   // 6b · 'fin' ANTES de la marca: se publica en el momento; cuando el organizador marca, se edita
   const SEMI2 = SEMI('Bea 🇨🇱', 'Dora 🇲🇽') + '⌞Eva 🇨🇴⌝ 🆚 ⌞Gil 🇺🇾⌝\n';
