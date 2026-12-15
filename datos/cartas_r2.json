@@ -1339,7 +1339,8 @@
  },
  "edu": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/edu/servidor.webp",
-  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/edu/sv-dra.webp"
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/edu/sv-dra.webp",
+  "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/edu/sv-ffa.webp"
  },
  "eduxhill": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/eduxhill/servidor.webp",

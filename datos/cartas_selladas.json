@@ -478,8 +478,8 @@
    "temporada": "c95cf2412cc3:fc80e10c1b4e"
   },
   "Dios": {
-   "competitivo": "566a9cfefe0e:a8cac9f8e10a",
-   "pais": "d18e32062d87:0692d60fefa4",
+   "competitivo": "9679147e23d0:a8cac9f8e10a",
+   "pais": "9b45c741d20d:0692d60fefa4",
    "servidor": "4c2589cbf817:d5821bf6a6ae:26f01b",
    "temporada": "0fbf9063f851:fc80e10c1b4e"
   },
@@ -539,7 +539,7 @@
   },
   "Eclipsito": {},
   "Edu": {
-   "servidor": "99f2c5dde957:d5821bf6a6ae:055f77"
+   "servidor": "5dd28005a5e3:d5821bf6a6ae:980594"
   },
   "Edu_xhill": {
    "servidor": "321128045ec4:d5821bf6a6ae:980594",
@@ -1062,8 +1062,8 @@
   },
   "L": {},
   "LAST": {
-   "competitivo": "18f9d4aaad39:a8cac9f8e10a",
-   "pais": "67f9dd90b01a:0692d60fefa4",
+   "competitivo": "86a8281c0f2d:a8cac9f8e10a",
+   "pais": "2a8f2190f3e1:0692d60fefa4",
    "servidor": "e7407b4c7f97:d5821bf6a6ae:42c95f",
    "temporada": "fa886ee1f4cc:fc80e10c1b4e"
   },
@@ -1367,8 +1367,8 @@
    "temporada": "56e2e49d2167:fc80e10c1b4e"
   },
   "Molusco": {
-   "competitivo": "5600f619b53c:a8cac9f8e10a",
-   "pais": "78a84fbe8d4d:0692d60fefa4",
+   "competitivo": "98bbd1c80b46:a8cac9f8e10a",
+   "pais": "0c2ab174136c:0692d60fefa4",
    "servidor": "e628150cef9e:d5821bf6a6ae:9b22bf",
    "temporada": "cf0573338aa7:fc80e10c1b4e"
   },
@@ -1504,7 +1504,7 @@
   "OEP": {
    "competitivo": "2e2354b5df53:a8cac9f8e10a",
    "pais": "c46f28dad599:0692d60fefa4",
-   "servidor": "24055db375b0:d5821bf6a6ae:27842c",
+   "servidor": "24055db375b0:d5821bf6a6ae:1e792d",
    "temporada": "7ca547ed3819:fc80e10c1b4e"
   },
   "OG": {
@@ -1620,8 +1620,8 @@
    "temporada": "1a71913f9fcd:fc80e10c1b4e"
   },
   "Player": {
-   "competitivo": "2870ee585d2b:a8cac9f8e10a",
-   "pais": "e543f3d1eadd:0692d60fefa4",
+   "competitivo": "afab21aebbaa:a8cac9f8e10a",
+   "pais": "c9631edc4a72:0692d60fefa4",
    "servidor": "1aa73a5906be:d5821bf6a6ae:1b39bc",
    "temporada": "b50ec12271d9:fc80e10c1b4e"
   },
@@ -1847,7 +1847,7 @@
   "Sexo": {},
   "Shadow": {
    "competitivo": "4be7b7a9bfac:a8cac9f8e10a",
-   "pais": "a2ee4351c94e:0692d60fefa4",
+   "pais": "4c7d20249fa7:0692d60fefa4",
    "servidor": "bbea44ff5d37:d5821bf6a6ae:82e2eb",
    "temporada": "eb959b383a7e:fc80e10c1b4e"
   },
@@ -2032,10 +2032,10 @@
    "temporada": "3926bfef23da:fc80e10c1b4e"
   },
   "TøKīØ🦠🧠": {
-   "competitivo": "3e822f7e3513:a8cac9f8e10a",
-   "pais": "05e7a6162772:0692d60fefa4",
-   "servidor": "61fb53240f1d:d5821bf6a6ae:318ba8",
-   "temporada": "fa2421cf3642:fc80e10c1b4e"
+   "competitivo": "6db56e93889e:a8cac9f8e10a",
+   "pais": "9e8149413f95:0692d60fefa4",
+   "servidor": "288393097866:d5821bf6a6ae:318ba8",
+   "temporada": "25ddabac53c3:fc80e10c1b4e"
   },
   "UDDIZIM": {},
   "UL OFICIA": {
@@ -2087,8 +2087,8 @@
    "temporada": "bfd637f63a5d:fc80e10c1b4e"
   },
   "Vilca": {
-   "competitivo": "509b3970c509:a8cac9f8e10a",
-   "pais": "3456f138a40f:0692d60fefa4",
+   "competitivo": "e4f26bf109fe:a8cac9f8e10a",
+   "pais": "39b30329eedd:0692d60fefa4",
    "servidor": "32204b72312e:d5821bf6a6ae:9b22bf",
    "temporada": "b3504853d6d6:fc80e10c1b4e"
   },
@@ -2444,5 +2444,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-15T04:56:40+00:00"
+ "cuando": "2026-12-15T05:33:30+00:00"
 }
