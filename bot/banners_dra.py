@@ -77,6 +77,8 @@ DATOS.update({
     'nuevos-entr': ('Evento de nuevos', 'Entrenamiento', 'Aprende de los que ya compiten'),
     # 📋 el tablero del equipo (privado): una «sala de control»
     'tablero-nuevos': ('Equipo de nuevos · en línea', 'Panel de nuevos', 'Agendar · avisar · recordar'),
+    # 🎤 la sala de cypher: el panel de cada canal de voz (bot/salas.js)
+    'sala-cypher': ('Turnos · límite · votos', 'Sala de cypher', 'Rapea tranquilo: la sala se cuida sola'),
 })
 
 
@@ -542,6 +544,26 @@ def html_de(k):
         pant = ''.join('<div class="p"><b>%s</b><span style="color:%s">%s</span><i style="--w:%s;--c:%s"></i></div>' % (a, c, n, w, c) for a, n, c, w in datos_p)
         cuerpo = ('<div class="red"></div><div class="pantallas">%s</div><div class="dia">%s</div><div class="t">Panel<b>de nuevos</b></div>'
                   '<div class="baj">%s</div>' % (pant, e(dia), e(bajada)))
+    elif k == 'sala-cypher':
+        css += """#c{background:linear-gradient(120deg,#1A0610 0%%,#3A0B26 55%%,#0D0D14 100%%)}
+.ondas{inset:0;background:repeating-radial-gradient(circle at 82%% 50%%,rgba(240,28,138,.10) 0 2px,transparent 2px 26px)}
+.fila{left:760px;top:150px;display:flex;gap:18px;align-items:center}
+.ficha{width:130px;height:170px;border-radius:18px;background:#14141C;border:3px solid #2A2A38;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#8A8AA0}
+.ficha b{font:400 72px/1 Anton,sans-serif;color:#fff}
+.ficha span{font:800 16px/1 Cartel,sans-serif;font-stretch:120%%;letter-spacing:.14em}
+.ficha.ya{background:#F01C8A;border-color:#FF7BC0;box-shadow:0 0 40px rgba(240,28,138,.6);transform:translateY(-14px)}
+.ficha.ya b,.ficha.ya span{color:#fff}
+.flecha{left:826px;top:350px;font:400 46px/1 Anton,sans-serif;color:#FF7BC0}
+.t{left:70px;top:120px;font:400 150px/.95 Anton,sans-serif;color:#fff}
+.t b{display:block;font-weight:400;color:#FF7BC0}
+.dia{left:74px;top:56px;font:700 30px/1 Barlow,sans-serif;letter-spacing:.26em;color:#FF7BC0}
+.baj{left:76px;bottom:44px;font:800 24px/1 Cartel,sans-serif;font-stretch:125%%;letter-spacing:.12em;color:#E8C6D8}
+.logo{right:40px;top:28px;height:76px}.din{display:none}
+"""
+        fichas = ''.join('<div class="ficha%s"><b>%d</b><span>%s</span></div>' % (' ya' if i == 1 else '', i, 'TE TOCA' if i == 1 else 'ESPERA')
+                         for i in range(1, 5))
+        cuerpo = ('<div class="ondas"></div><div class="fila">%s</div><div class="flecha">▲ 👑 líder</div><div class="dia">%s</div>'
+                  '<div class="t">Sala de<b>cypher</b></div><div class="baj">%s</div>' % (fichas, e(dia), e(bajada)))
     else:
         raise ValueError(k)
     etiqueta = 'Lo hostea ULAYA' if k.startswith('jul-') else 'Dinámica del día'

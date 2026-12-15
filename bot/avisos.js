@@ -52,6 +52,8 @@ import * as CW from './crews.js';
 import * as TI from './tienda.js';
 // 🐣 el Evento de Nuevos (28/11/2026): la inscripción y su panel en DRA
 import * as NU from './nuevos.js';
+// 🎤 las salas de cypher: el panel de cada canal de voz (14/12/2026). Ver bot/salas.js
+import * as SA from './salas.js';
 // ⚖️ El Jurado en vivo (13/12/2026): su opinión de cada batalla, los votos y los comentarios. bot/jurado.js
 import * as JUR from './jurado.js';
 // 🎁 la prueba del Pase Premium y la temporada por jugar un evento de nuevos (28/11/2026): bot/premium_regalos.js
@@ -10174,6 +10176,8 @@ export async function vigilar(env, servidores, dueno, dormido) {
     dormido ? null : pedir('/juegos-vuelta', {}),
     // ⏰ el recordatorio de los eventos de nuevos agendados, 30 min antes (bot/nuevos.js `recordar()`); también de madrugada
     new Date().getUTCMinutes() % 5 !== 3 ? null : pedir('/nuevos-recordar', {}),
+    // 🎤 y los que salieron de una sala por votos vuelven a poder entrar (bot/salas.js `vuelta()`)
+    new Date().getUTCMinutes() % 5 !== 4 ? null : pedir('/salas-vuelta', {}),
     // ✍️ las impoescritas: armar con la cola, los turnos vencidos y las votaciones que cierran (apagadas, no hacen nada)
     dormido ? null : pedir('/escrita-vuelta', {}),
     // 🎯 «Busco batalla»: juntar a los de la cola de voz y avisar a los interesados (apagado, no hace nada)
@@ -12537,6 +12541,10 @@ export class Avisos {
       if (ruta === '/nuevos-info') return json(await NU.info(this, d, Date.now()));
       if (ruta === '/nuevos-sub') return json(await NU.sub(this, d, Date.now()));
       if (ruta === '/nuevos-avisame') return json(NU.avisame(this, d, Date.now()));
+      // 🎤 las salas de cypher: lo que manda el grabador, lo que tocan en el panel y los que vuelven a poder entrar
+      if (ruta === '/sala-ciclo') return json(await SA.ciclo(this, d, Date.now()));
+      if (ruta === '/sala-accion') return json(await SA.accion(this, d, Date.now()));
+      if (ruta === '/salas-vuelta') return json({ ok: true, n: await SA.vuelta(this, Date.now()) });
       if (ruta === '/nuevos-reprogramar') return json(await NU.reprogramar(this, d, Date.now()));
       // 🚪 el recibidor: una pregunta y «Lo recibo yo» (sólo del Worker: no están en `RUTAS`). Ver bot/recibidor.js
       if (ruta === '/recibidor-pedir') return json(RC.pedir(this, d, Date.now()));

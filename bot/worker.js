@@ -55,6 +55,8 @@ import * as V from './vista.js';
 // 🐣 «Para los nuevos» (28/11/2026): los botones del panel de DRA (`evn:<actividad>` / `evn:no`) y lo que contestan
 import * as NU from './nuevos.js';
 import * as REC from './recordatorios.js';
+// 🎤 las salas de cypher: el panel de cada canal de voz (14/12/2026). Ver bot/salas.js
+import * as SA from './salas.js';
 // 🚪 el recibidor de DRA (28/11/2026): la ruta del grabador y el botón «Lo recibo yo». Todo vive en bot/recibidor.js
 import * as RC from './recibidor.js';
 // 🙋 «preséntate» en DRA (28/11/2026): la ruta del grabador y «Cobrar mi drop». Todo vive en bot/presentate.js
@@ -5863,6 +5865,12 @@ export default {
       const de = await req.json().catch(() => ({}));
       return elObjetoEsc(env, de);
     }
+    // 🎤 las salas de cypher (14/12/2026): quién está en cada una y en qué orden llegó, del grabador (grabador/salas.js)
+    if (camino === '/sala' && req.method === 'POST') {
+      if (!esCiclo) return new Response('', { status: 403 });
+      const dS = await req.json().catch(() => ({}));
+      return new Response(JSON.stringify(await alObjeto(env, 'sala-ciclo', dS)), { headers: { 'content-type': 'application/json' } });
+    }
     // 🎧 «Ahora mismo» (28/11/2026): GET público (la página, por el borde) y POST del grabador con la clave. bot/ahora.js
     if (camino === '/ahora') return AH.ruta(req, env, esCiclo);
     // 🎙️💎 los eventos grabados (28/11/2026): la lista sellada (con la sesión), el audio con Range y lo del motor (clave del ciclo)
@@ -6313,6 +6321,16 @@ export default {
       // Sin dueño: el panel es de todos y quién toca lo firma Discord. No pide estar verificado (es para quien recién llega):
       // el objeto mira sólo cuántos eventos jugó en la temporada. La respuesta, efímera; el contador del panel lo edita el
       // objeto. «Un momento» primero, porque el objeto puede estar dormido (~4 s) y Discord corta a los 3
+      // 🎤 el panel de una sala de cypher (`cyp:<acción>`, 14/12/2026): el canal es el del mensaje (el chat del canal de voz).
+      // El objeto edita el panel; a quien toca le contesta una línea que sólo ve él. Ver bot/salas.js
+      if (que === 'cyp') {
+        const esperarC = frenado(idDe(i), 'click');
+        if (esperarC) return espera(esperarC);
+        const yoC = idDe(i);
+        if (!/^(sig|mez|sal|lim|vot|ayu)$/.test(quien || '')) return aviso('Ese botón ya no anda.');
+        return pensandoYEditar(i, ctx, async () => V.avisoMsg(((await alObjeto(env, 'sala-accion', { accion: quien, canal: i.channel_id, quien: yoC,
+          roles: (i.member && i.member.roles) || [], valor: ((i.data && i.data.values) || [])[0], dueno: yoC === DUENO })) || {}).texto || 'No pude: prueba de nuevo.'));
+      }
       if (que === 'evn') {
         const yo = idDe(i);
         const esperarN = frenado(yo, 'click');
