@@ -6843,6 +6843,50 @@
     "racha": "0/0"
    }
   },
+  "Ganador batalla 4": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 1750,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
+  "Ganador semifinal 1": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 43,
+    "pod": 1,
+    "pts": 1875,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
+   }
+  },
+  "Ganador semifinal 2": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 1,
+    "pts": 1250,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
+   }
+  },
   "Garxzii": {
    "CHZ": {
     "duelos": "",
@@ -7463,6 +7507,20 @@
     "racha": "1/1",
     "tg": {
      "fin": 1
+    }
+   }
+  },
+  "Hanzo": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
     }
    }
   },
@@ -9948,11 +10006,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
     "ovr": 43,
     "pod": 0,
-    "pts": 4138,
+    "pts": 5888,
     "racha": "0/0"
    }
   },
@@ -16012,6 +16070,20 @@
     "racha": "1/1"
    }
   },
+  "RanaMexica🇲🇽": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "Rapder 🇲🇽": {
    "LKR": {
     "duelos": "",
@@ -17610,11 +17682,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
     "ovr": 42,
     "pod": 0,
-    "pts": 688,
+    "pts": 2688,
     "racha": "0/0"
    }
   },
@@ -18747,8 +18819,7 @@
     "racha": "1/2",
     "tg": {
      "bcasa": true,
-     "fin": 1,
-     "llave": true
+     "fin": 1
     }
    }
   },

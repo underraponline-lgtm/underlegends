@@ -422,6 +422,8 @@
   "walkerwalker": "Walker",
   "doom": "Rbk",
   "elpomberito": "Pomberito",
+  "hanzo": "hvnzo",
+  "semifinal1meta": "Meta",
   "zetryco": "Zetryko",
   "martynez": "MaYeuTyK",
   "basty": "BastyRetro",
@@ -2196,6 +2198,14 @@
   [
    "El Pomberito",
    "Pomberito"
+  ],
+  [
+   "Hanzo",
+   "hvnzo"
+  ],
+  [
+   "Semifinal 1. Meta",
+   "Meta"
   ],
   [
    "Zetryco",

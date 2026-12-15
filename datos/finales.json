@@ -3394,7 +3394,30 @@
     "ronda": "CUARTOS"
    }
   ],
-  "respondidas": {},
+  "resp": {
+   "0": {
+    "por": "otro",
+    "t": 1797298002171
+   },
+   "1": {
+    "por": "otro",
+    "t": 1797298020418
+   },
+   "2": {
+    "por": "otro",
+    "t": 1797298023746
+   },
+   "3": {
+    "por": "otro",
+    "t": 1797298014826
+   }
+  },
+  "respondidas": {
+   "0": "Ganador semifinal 1",
+   "1": "Semifinal 1. Meta 🇲🇽",
+   "2": "DarnBless 🇨🇴",
+   "3": "MCO 🇦🇷"
+  },
   "sin_permiso": false,
   "staff_probado": true,
   "sv": "WOF",

@@ -130,7 +130,7 @@
     [
      "MCO",
      144,
-     40,
+     41,
      3,
      0,
      [
@@ -2436,6 +2436,27 @@
      ]
     ],
     [
+     "DarnBless",
+     14,
+     12,
+     5,
+     0,
+     [
+      [
+       14,
+       "Hanzo"
+      ],
+      [
+       -5,
+       "Soulb"
+      ],
+      [
+       -18,
+       "tadeo"
+      ]
+     ]
+    ],
+    [
      "Bloody",
      14,
      6,
@@ -2882,27 +2903,6 @@
      ]
     ],
     [
-     "DarnBless",
-     0,
-     11,
-     5,
-     0,
-     [
-      [
-       -5,
-       "Soulb"
-      ],
-      [
-       -18,
-       "tadeo"
-      ],
-      [
-       -8,
-       "Provenza"
-      ]
-     ]
-    ],
-    [
      "CrisZJ",
      0,
      10,
@@ -2987,6 +2987,27 @@
      ]
     ],
     [
+     "Shadow",
+     0,
+     7,
+     5,
+     0,
+     [
+      [
+       -14,
+       "semifinal1meta"
+      ],
+      [
+       -10,
+       "LAST"
+      ],
+      [
+       -10,
+       "Dios"
+      ]
+     ]
+    ],
+    [
      "Vilca",
      0,
      7,
@@ -3004,27 +3025,6 @@
       [
        -16,
        "Leiter"
-      ]
-     ]
-    ],
-    [
-     "Shadow",
-     0,
-     6,
-     5,
-     0,
-     [
-      [
-       -10,
-       "LAST"
-      ],
-      [
-       -10,
-       "Dios"
-      ],
-      [
-       -15,
-       "Céim"
       ]
      ]
     ],
@@ -4508,6 +4508,19 @@
      ]
     ],
     [
+     "Hanzo",
+     0,
+     1,
+     5,
+     0,
+     [
+      [
+       -14,
+       "DarnBless"
+      ]
+     ]
+    ],
+    [
      "Hayabusa",
      0,
      1,
@@ -5003,6 +5016,14 @@
        "Artezzy"
       ]
      ]
+    ],
+    [
+     "RanaMexica🇲🇽",
+     0,
+     1,
+     5,
+     0,
+     []
     ],
     [
      "Raxo",
@@ -5606,6 +5627,30 @@
      []
     ],
     [
+     "Ganador batalla 4",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
+     "Ganador semifinal 1",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
+     "Ganador semifinal 2",
+     0,
+     0,
+     5,
+     0,
+     []
+    ],
+    [
      "Gcnehitor",
      0,
      0,
@@ -6037,8 +6082,20 @@
    793,
    794
   ],
+  "Ganador batalla 4": [
+   795
+  ],
+  "Ganador semifinal 1": [
+   795
+  ],
+  "Ganador semifinal 2": [
+   795
+  ],
   "Gus": [
    793
+  ],
+  "Hanzo": [
+   795
   ],
   "Juanpa": [
    793
@@ -6051,7 +6108,8 @@
   ],
   "LAST": [
    793,
-   794
+   794,
+   795
   ],
   "Mito": [
    794
@@ -6065,11 +6123,15 @@
   "Prosu": [
    793
   ],
+  "RanaMexica🇲🇽": [
+   795
+  ],
   "Sami": [
    793
   ],
   "Shadow": [
-   794
+   794,
+   795
   ],
   "Soulb": [
    794
@@ -6242,7 +6304,7 @@
   "DOMINICK➔ Ganador: CHOP": 976,
   "Dantemx": 916,
   "DarkoMC": 964,
-  "DarnBless": 847,
+  "DarnBless": 864,
   "Daulinov": 962,
   "David": 987,
   "David CM": 976,
@@ -6361,6 +6423,7 @@
   "Habraham 🇭🇳": 998,
   "Hades": 922,
   "Hammer 🇺🇾": 1048,
+  "Hanzo": 966,
   "Hardcore": 957,
   "Hassan": 1197,
   "HatshepsuT": 984,
@@ -6518,7 +6581,7 @@
   "MAWS🇻🇪": 1004,
   "MAXIMILIANO CALVO": 1000,
   "MCNadie": 1066,
-  "MCO": 1145,
+  "MCO": 1152,
   "MD": 991,
   "METRA": 989,
   "METRO": 977,
@@ -6658,6 +6721,7 @@
   "Ragna": 1118,
   "Raizer": 928,
   "Ram": 988,
+  "RanaMexica🇲🇽": 985,
   "Rapder 🇲🇽": 1003,
   "Raxo": 985,
   "Rayo": 979,
@@ -6715,7 +6779,7 @@
   "Senticide": 1044,
   "Sentpa": 976,
   "Sexo": 1000,
-  "Shadow": 794,
+  "Shadow": 789,
   "Shikamarus": 976,
   "Shitka": 975,
   "Showsero🇬🇵": 996,
@@ -8449,8 +8513,44 @@
    0,
    0
   ],
+  "Ganador batalla 4": [
+   1750,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Ganador semifinal 1": [
+   1875,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Ganador semifinal 2": [
+   1250,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
   "Gus": [
    1031,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Hanzo": [
+   2000,
    0,
    0,
    0,
@@ -8486,7 +8586,7 @@
    0
   ],
   "LAST": [
-   8531,
+   10281,
    0,
    0,
    0,
@@ -8530,6 +8630,15 @@
    0,
    0
   ],
+  "RanaMexica🇲🇽": [
+   2000,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
   "Sami": [
    12375,
    0,
@@ -8540,7 +8649,7 @@
    0
   ],
   "Shadow": [
-   3000,
+   5000,
    0,
    0,
    0,
@@ -8610,17 +8719,22 @@
   "Colesito": 4125,
   "DarnBless": 3000,
   "Dios": 6281,
+  "Ganador batalla 4": 1750,
+  "Ganador semifinal 1": 1875,
+  "Ganador semifinal 2": 1250,
   "Gus": 1031,
+  "Hanzo": 2000,
   "Juanpa": 4125,
   "Juasmio": 1031,
   "Kyss": 4125,
-  "LAST": 8531,
+  "LAST": 11781,
   "Mito": 3000,
   "Number VE": 1031,
   "Player": 3000,
   "Prosu": 1031,
+  "RanaMexica🇲🇽": 2000,
   "Sami": 12375,
-  "Shadow": 3000,
+  "Shadow": 5000,
   "Soulb": 12375,
   "Thaniel": 1031,
   "Vandu": 4125,

@@ -8782,9 +8782,20 @@
 "tipo": "resnoche",
 "t": "2026-12-15T08:00:00Z",
 "dia": "2026-12-14",
-"eventos": 2,
-"part": 25,
+"eventos": 3,
+"part": 39,
 "campeones": [
+{
+"ev": "CUADRO DEL TORNEO",
+"sv": "WOF",
+"ll": 795,
+"quien": [
+[
+"Ganador semifinal 1",
+""
+]
+]
+},
 {
 "ev": "El inicio del fin",
 "sv": "DW",
@@ -8848,7 +8859,14 @@
 "a": 63
 }
 ],
-"sorpresas": []
+"sorpresas": [
+{
+"n": "Ganador semifinal 1",
+"k": "",
+"que": "debut",
+"ev": "CUADRO DEL TORNEO"
+}
+]
 }
 },
 "extra": {

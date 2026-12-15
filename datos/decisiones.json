@@ -2536,6 +2536,34 @@
    "cuando": "2026-12-14 5:08 PM ET",
    "por": "el ciclo (R25)",
    "nota": "nadie dijo quién ganó en 42 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "cuadrodeltorneo|WOF|14/12|final|ganadorsemifinal1|ganadorsemifinal2": {
+   "ganador": "Ganador semifinal 1",
+   "batalla": "CUADRO DEL TORNEO · WOF · 14/12 · final · Ganador semifinal 1 🆚 Ganador semifinal 2",
+   "cuando": "2026-12-14 8:53 PM ET",
+   "por": "el organizador, con el menú (<@1533933094673973260>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "cuadrodeltorneo|WOF|14/12|semifinales|last|semifinal1meta": {
+   "ganador": "Semifinal 1. Meta 🇲🇽",
+   "batalla": "CUADRO DEL TORNEO · WOF · 14/12 · semifinales · Semifinal 1. Meta 🇲🇽 🆚 Last🇺🇾",
+   "cuando": "2026-12-14 8:53 PM ET",
+   "por": "el organizador, con el menú (<@1533933094673973260>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "cuadrodeltorneo|WOF|14/12|semifinales|darnbless|ganadorbatalla4": {
+   "ganador": "DarnBless 🇨🇴",
+   "batalla": "CUADRO DEL TORNEO · WOF · 14/12 · semifinales · DarnBless 🇨🇴 🆚 Ganador batalla 4",
+   "cuando": "2026-12-14 8:53 PM ET",
+   "por": "el organizador, con el menú (<@1533933094673973260>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "cuadrodeltorneo|WOF|14/12|cuartos|mco|ranamexica": {
+   "ganador": "MCO 🇦🇷",
+   "batalla": "CUADRO DEL TORNEO · WOF · 14/12 · cuartos · RanaMexica🇲🇽 🆚 MCO 🇦🇷",
+   "cuando": "2026-12-14 8:53 PM ET",
+   "por": "el organizador, con el menú (<@1533933094673973260>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
   }
  },
  "anuncios_fuera": {
@@ -4145,6 +4173,13 @@
    "cuando": "2026-12-11 5:36 PM ET",
    "por": "el ciclo (R21)",
    "nota": "la cuenta @sinergiabreak (en Discord: «#42 | Guess», «29») · en la Lista: Guess se anotó como «29» para ese evento, no es staff de FVS y esa noche no jugó con su nombre"
+  },
+  "CUADRO DEL TORNEO · WOF · 14/12 · RanaMexica🇲🇽": {
+   "es": "EmiZor",
+   "antes": "RanaMexica",
+   "cuando": "2026-12-14 9:06 PM ET",
+   "por": "el ciclo (R21)",
+   "nota": "la cuenta @ventu._.x (en Discord: «! ⊹ ࣪ ˖ 𝓔𝓶𝓲 𝓜𝓮𝓬𝓱𝓲𝓽𝓪𝓼», «BURZUM») · en la Lista: EmiZor se anotó como «RanaMexica» para ese evento, no es staff de WOF y esa noche no jugó con su nombre"
   }
  },
  "sacados_quien": {

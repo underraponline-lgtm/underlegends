@@ -1969,6 +1969,42 @@
    "vence": "2026-12-13T20:19:24+00:00",
    "vencido": true
   },
+  "Ganador batalla 4": {
+   "chat": "2026-12-14",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-14T21:42:22+00:00",
+   "did": "",
+   "evento": "CUADRO DEL TORNEO",
+   "n": 795,
+   "sv": "WOF",
+   "vence": "2026-12-21T21:42:22+00:00",
+   "vencido": false
+  },
+  "Ganador semifinal 1": {
+   "chat": "2026-12-14",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-14T21:42:22+00:00",
+   "did": "",
+   "evento": "CUADRO DEL TORNEO",
+   "n": 795,
+   "sv": "WOF",
+   "vence": "2026-12-21T21:42:22+00:00",
+   "vencido": false
+  },
+  "Ganador semifinal 2": {
+   "chat": "2026-12-14",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-14T21:42:22+00:00",
+   "did": "",
+   "evento": "CUADRO DEL TORNEO",
+   "n": 795,
+   "sv": "WOF",
+   "vence": "2026-12-21T21:42:22+00:00",
+   "vencido": false
+  },
   "Gcnehitor": {
    "avisado": "2026-12-02",
    "chat": "2026-12-01",
@@ -2088,6 +2124,18 @@
    "sv": "LKR",
    "vence": "2026-11-19T01:41:49+00:00",
    "vencido": true
+  },
+  "Hanzo": {
+   "chat": "2026-12-14",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-14T21:42:22+00:00",
+   "did": "",
+   "evento": "CUADRO DEL TORNEO",
+   "n": 795,
+   "sv": "WOF",
+   "vence": "2026-12-21T21:42:22+00:00",
+   "vencido": false
   },
   "Hardcore": {
    "avisado": "2026-11-12",
@@ -4168,6 +4216,18 @@
    "n": 782,
    "sv": "FRZ",
    "vence": "2026-12-19T01:31:01+00:00",
+   "vencido": false
+  },
+  "RanaMexica": {
+   "chat": "2026-12-14",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-14T21:42:22+00:00",
+   "did": "",
+   "evento": "CUADRO DEL TORNEO",
+   "n": 795,
+   "sv": "WOF",
+   "vence": "2026-12-21T21:42:22+00:00",
    "vencido": false
   },
   "Rapder": {

@@ -29600,10 +29600,38 @@
      0,
      0
     ],
+    "Ganador batalla 4": [
+     0,
+     0,
+     4,
+     0,
+     0
+    ],
+    "Ganador semifinal 1": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "Ganador semifinal 2": [
+     0,
+     0,
+     2,
+     0,
+     0
+    ],
     "Gus": [
      0,
      0,
      32,
+     0,
+     0
+    ],
+    "Hanzo": [
+     0,
+     0,
+     8,
      0,
      0
     ],
@@ -29660,6 +29688,13 @@
      0,
      0,
      32,
+     0,
+     0
+    ],
+    "RanaMexica🇲🇽": [
+     0,
+     0,
+     8,
      0,
      0
     ],
@@ -29722,6 +29757,7 @@
    },
    "pts": {
     "CJ": 1000,
+    "Ganador semifinal 1": 1000,
     "Soulb": 1000
    }
   }
@@ -29868,6 +29904,7 @@
   "GARZXI": 300,
   "GHV": 300,
   "Gamma": 300,
+  "Ganador semifinal 1": 1000,
   "Gcnehitor": 300,
   "Geoka": 7500,
   "Gero": 300,

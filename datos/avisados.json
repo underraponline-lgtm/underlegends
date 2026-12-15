@@ -6508,7 +6508,7 @@
    "Trot": 13
   },
   "fecha": "11/10",
-  "firma": "98fddffdec3a163f",
+  "firma": "cd6037a42988d92f",
   "msg": "1558907910707224587",
   "nombre": "RED BULL NACIONAL ESPAÑA T.5",
   "num": 448,
@@ -22549,7 +22549,7 @@
    "Zekha": 4
   },
   "fecha": "25/10",
-  "firma": "3d78389904af2f8c",
+  "firma": "7a0f549973150a11",
   "msg": "1564056930748469309",
   "nombre": "REDBULL CREW ARGENTINA 2026",
   "num": 515,
@@ -47419,7 +47419,7 @@
    "jazi": 2
   },
   "fecha": "13/11",
-  "firma": "0fdaf8ecfb9c4210",
+  "firma": "19f786286534f043",
   "msg": "1570957683136139355",
   "nombre": "SNAKE INSIGNIA 8 8",
   "num": 631,
@@ -48279,7 +48279,7 @@
    "Teito": 39
   },
   "fecha": "14/11",
-  "firma": "f48cf85c0da46283",
+  "firma": "cbe6701c562b176f",
   "msg": "1571194503703035995",
   "nombre": "COMPE DEMASIADO MAÑANERA",
   "num": 635,
@@ -51285,7 +51285,7 @@
    "Mito": 41
   },
   "fecha": "16/11",
-  "firma": "d186f36a4910e13c",
+  "firma": "88de822f889c713e",
   "msg": "1571969969833517087",
   "nombre": "SIX SEVEN STYLE 3",
   "num": 652,
@@ -77609,6 +77609,105 @@
     "Mito",
     "Cuartos",
     2000
+   ]
+  ],
+  "v": 2
+ },
+ "795": {
+  "antes": {
+   "LAST": [
+    50,
+    55,
+    false
+   ],
+   "Shadow": [
+    83,
+    102,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Semifinal 1. Meta 🇲🇽",
+    "Shadow",
+    "Semifinal 1. Meta 🇲🇽"
+   ],
+   [
+    "DarnBless",
+    "Hanzo",
+    "DarnBless"
+   ],
+   [
+    "MCO",
+    "RanaMexica🇲🇽",
+    "MCO"
+   ],
+   [
+    "Semifinal 1. Meta 🇲🇽",
+    "LAST",
+    "Semifinal 1. Meta 🇲🇽"
+   ],
+   [
+    "DarnBless",
+    "Ganador batalla 4",
+    "DarnBless"
+   ],
+   [
+    "Ganador semifinal 1",
+    "Ganador semifinal 2",
+    "Ganador semifinal 1"
+   ]
+  ],
+  "ev_antes": {
+   "LAST": 38,
+   "Shadow": 41
+  },
+  "fecha": "14/12",
+  "noche": true,
+  "nombre": "CUADRO DEL TORNEO",
+  "num": 795,
+  "participantes": 14,
+  "sello": {
+   "Ganador semifinal 1": ""
+  },
+  "sv": "WOF",
+  "t": "2026-12-15T01:55:04Z",
+  "tabla": [
+   [
+    "Shadow",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Hanzo",
+    "Cuartos",
+    2000
+   ],
+   [
+    "RanaMexica🇲🇽",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Ganador semifinal 1",
+    "Campeón",
+    1875
+   ],
+   [
+    "LAST",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Ganador batalla 4",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Ganador semifinal 2",
+    "Subcampeón",
+    1250
    ]
   ],
   "v": 2

@@ -83027,5 +83027,131 @@
    "min": 49,
    "v": 1
   }
+ },
+ "795": {
+  "dia": "2026-12-14",
+  "escala": "8-15",
+  "fecha": "14/12",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1582150788212330538"
+  ],
+  "n": 795,
+  "nombre": "CUADRO DEL TORNEO",
+  "participantes": 14,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Semifinal 1. Meta 🇲🇽",
+       "Shadow"
+      ],
+      "Semifinal 1. Meta 🇲🇽",
+      ""
+     ],
+     [
+      [
+       "DarnBless",
+       "Hanzo"
+      ],
+      "DarnBless",
+      ""
+     ],
+     [
+      [
+       "MCO",
+       "RanaMexica🇲🇽"
+      ],
+      "MCO",
+      "ganador: ✅ Decidir"
+     ],
+     [
+      [
+       "8Ball pool🇨🇨",
+       "Apotheosis 🇵🇦"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Semifinal 1. Meta 🇲🇽",
+       "LAST"
+      ],
+      "Semifinal 1. Meta 🇲🇽",
+      "ganador: ✅ Decidir; Walk-in 1: Last🇺🇾"
+     ],
+     [
+      [
+       "DarnBless",
+       "Ganador batalla 4"
+      ],
+      "DarnBless",
+      "ganador: ✅ Decidir; Walk-in 1: Ganador batalla 4"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Ganador semifinal 1",
+       "Ganador semifinal 2"
+      ],
+      "Ganador semifinal 1",
+      "ganador: ✅ Decidir; Walk-in 2: Ganador semifinal 1; Walk-in 2: Ganador semifinal 2"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "Hanzo",
+    "Cuartos",
+    2000
+   ],
+   [
+    "RanaMexica🇲🇽",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Shadow",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Ganador semifinal 1",
+    "Campeón",
+    1875
+   ],
+   [
+    "Ganador batalla 4",
+    "Semifinal",
+    1750
+   ],
+   [
+    "LAST",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Ganador semifinal 2",
+    "Subcampeón",
+    1250
+   ]
+  ],
+  "ver": {
+   "org": "juega",
+   "v": 1
+  }
  }
 }

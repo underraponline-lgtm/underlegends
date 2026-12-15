@@ -5199,6 +5199,36 @@
 "prueba"
 ]
 },
+"Ganador batalla 4": {
+"debut": [
+"2026-12-15T01:59:02Z",
+"prueba"
+]
+},
+"Ganador semifinal 1": {
+"campeon": [
+"2026-12-15T01:59:02Z",
+"prueba"
+],
+"debut": [
+"2026-12-15T01:59:02Z",
+"prueba"
+],
+"podio": [
+"2026-12-15T01:59:02Z",
+"prueba"
+]
+},
+"Ganador semifinal 2": {
+"debut": [
+"2026-12-15T01:59:02Z",
+"prueba"
+],
+"podio": [
+"2026-12-15T01:59:02Z",
+"prueba"
+]
+},
 "Garxzii": {
 "debut": [
 "2026-10-05T04:25:04Z",
@@ -5652,6 +5682,12 @@
 ],
 "podio": [
 "2026-12-09T05:06:54Z",
+"prueba"
+]
+},
+"Hanzo": {
+"debut": [
+"2026-12-15T01:59:02Z",
 "prueba"
 ]
 },
@@ -11920,6 +11956,12 @@
 "Ram": {
 "debut": [
 "2026-10-09T05:25:26Z",
+"prueba"
+]
+},
+"RanaMexica": {
+"debut": [
+"2026-12-15T01:59:02Z",
 "prueba"
 ]
 },

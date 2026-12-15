@@ -14674,6 +14674,17 @@
    "b": "LAST 🇺🇾",
    "ganador": "SOUL 🇨🇱",
    "votos": "1–0"
+  },
+  "1582210381894520935": {
+   "id": "1582210381894520935",
+   "sv": "🔥LKR (Champios Legue)🐉",
+   "g": "1558611504046153750",
+   "canal": "1560448027490001067",
+   "pub": 1797298751091,
+   "a": "MOLUSCO 🇦🇷",
+   "b": "LAST🇺🇾",
+   "ganador": "MOLUSCO 🇦🇷",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -17233,6 +17244,37 @@
      ],
      "SAIKO",
      "veredicto",
+     []
+    ]
+   ]
+  },
+  "1582210328979054664": {
+   "id": "1582210328979054664",
+   "sv": "🔥LKR (Champios Legue)🐉",
+   "g": "1558611504046153750",
+   "canal": "1560448027490001067",
+   "pub": 1797298738475,
+   "ed": 1797299099578,
+   "texto": "`[ CUARTOS ]`\n⌞MOLUSCO 🇦🇷⌝ 🆚 ⌞LAST🇺🇾⌝\n⌞DIOS🇲🇽⌝ 🆚 ⌞MATITO🇲🇽⌝",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "MOLUSCO 🇦🇷",
+      "LAST🇺🇾"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "DIOS🇲🇽",
+      "MATITO🇲🇽"
+     ],
+     null,
+     "última ronda y no dice campeón",
      []
     ]
    ]
