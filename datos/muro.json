@@ -232,7 +232,12 @@
 },
 "nc": {
 "rg": "D",
-"c": []
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "sinlimites": {
 "rg": "D",
@@ -3019,42 +3024,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-10-27T20:02:56Z",
-"quien": [
-"EmiZor"
-],
-"rg": "E",
-"primero": true
-},
-{
-"tipo": "rango",
-"t": "2026-10-27T20:32:55Z",
-"quien": [
-"Makmah"
-],
-"rg": "B",
-"primero": false
-},
-{
-"tipo": "rango",
-"t": "2026-10-27T20:32:55Z",
-"quien": [
-"Verc"
-],
-"rg": "S",
-"primero": false
-},
-{
-"tipo": "rango",
-"t": "2026-10-27T22:02:13Z",
-"quien": [
-"Miniboy"
-],
-"rg": "C",
-"primero": false
-},
 {
 "tipo": "rango",
 "t": "2026-10-27T23:16:15Z",
@@ -6612,6 +6581,38 @@
 16,
 14
 ]
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-15T04:03:23Z",
+"quien": [
+"NC"
+],
+"carta": "competitivo"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-15T04:03:23Z",
+"quien": [
+"NC"
+],
+"carta": "pais"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-15T04:03:23Z",
+"quien": [
+"NC"
+],
+"carta": "servidor"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-15T04:03:23Z",
+"quien": [
+"NC"
+],
+"carta": "temporada"
 }
 ],
 "noche_antes": {
