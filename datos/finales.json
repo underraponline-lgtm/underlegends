@@ -3353,5 +3353,52 @@
   "sv": "FVS",
   "t_pregunta": "2026-12-08T23:53:49+00:00"
  },
+ "1582150788212330538": {
+  "autor": "1508771760709963930",
+  "canal": "1558623675224293536",
+  "canal_pregunta": "1567205822239350945",
+  "cuando": "2026-12-14T21:42:22.850000+00:00",
+  "donde": "staff",
+  "evento": "CUADRO DEL TORNEO",
+  "fecha": "14/12",
+  "llave": "1582150788212330538",
+  "pregunta": "1582183037586907338",
+  "preguntada": "2026-12-14 6:50 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "Ganador semifinal 1",
+     "Ganador semifinal 2"
+    ],
+    "ronda": "FINAL"
+   },
+   {
+    "lados": [
+     "Semifinal 1. Meta 🇲🇽",
+     "Last🇺🇾"
+    ],
+    "ronda": "SEMIFINALES"
+   },
+   {
+    "lados": [
+     "DarnBless 🇨🇴",
+     "Ganador batalla 4"
+    ],
+    "ronda": "SEMIFINALES"
+   },
+   {
+    "lados": [
+     "RanaMexica🇲🇽",
+     "MCO 🇦🇷"
+    ],
+    "ronda": "CUARTOS"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": false,
+  "staff_probado": true,
+  "sv": "WOF",
+  "t_pregunta": "2026-12-14T23:50:31+00:00"
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }

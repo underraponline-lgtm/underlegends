@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-14T23:33:35+00:00",
+ "cuando": "2026-12-14T23:51:53+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9717,6 +9717,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "Soul B 🇨🇱",
+   "quien": "sj.2008_",
+   "discord_id": "645308964141137952",
+   "msg_id": "1582182305152372757",
+   "cuando": "2026-12-14T23:47:37"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "texto": "onzas.s 🇻🇪",
+   "quien": "onzas.s",
+   "discord_id": "345317656288559125",
+   "msg_id": "1582182019398635667",
+   "cuando": "2026-12-14T23:46:28"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "⟡・INSCRIPCIONES",
+   "texto": "onzas.s 🇻🇪",
+   "quien": "onzas.s",
+   "discord_id": "345317656288559125",
+   "msg_id": "1582181925458546700",
+   "cuando": "2026-12-14T23:46:06"
+  },
   {
    "servidor": "LKR",
    "canal": "⟡・INSCRIPCIONES",
@@ -45689,33 +45716,6 @@
    "discord_id": "1055474244089286706",
    "msg_id": "1568829936171483148",
    "cuando": "2026-11-08T03:30:04"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "MCO 🇦🇷",
-   "quien": "mcorap",
-   "discord_id": "1048744067313451050",
-   "msg_id": "1568829884959301673",
-   "cuando": "2026-11-08T03:29:52"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "kurl",
-   "quien": "kulrw",
-   "discord_id": "1445635276478353468",
-   "msg_id": "1568829854642601995",
-   "cuando": "2026-11-08T03:29:44"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Andy🇵🇪",
-   "quien": "equisde_xd23",
-   "discord_id": "1439048698142134436",
-   "msg_id": "1568829667656339478",
-   "cuando": "2026-11-08T03:29:00"
   }
  ]
 }
