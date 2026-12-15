@@ -37,7 +37,7 @@ G = '841017460341604382'
 DIRECTIVA = '858495852610715679'
 #: Dlx, 14/12/2026: Dlx, Lil Drako, Dash y ZKN (Valen, cuando se confirme su cuenta, por argumento)
 EQUIPO = ['itsdlx', 'lil_drakito', 'crisdash30', 'zkn.0']
-ROL_NOMBRE = '🎤﹒Equipo Cyphers'
+ROL_NOMBRE = '「🎧」Equipo Cyphers'  # desde el remake de roles (14/12/2026)
 CATEGORIA = '🎤 ╣ EQUIPO CYPHERS ════════'
 AYUDA, CHAT, VOZ = '╏🆘╏ayuda-salas', '╏💬╏chat-cyphers', '🔊 Reunión cyphers'
 VER, ESCRIBIR, HISTORIAL, CONECTAR, HABLAR = 1 << 10, 1 << 11, 1 << 16, 1 << 20, 1 << 21

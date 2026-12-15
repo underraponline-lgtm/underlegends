@@ -127,7 +127,10 @@ def correr(aplicar):
     if not humanos or abs(todos - int(g.get('approximate_member_count') or 0)) > 25:
         print('   ⚠️ generaciones: la lista trajo %d y Discord dice %s: no numero a nadie' % (todos, g.get('approximate_member_count')))
         return 1
-    roles = {r['name']: r['id'] for r in s.get('%s/guilds/%s/roles' % (API, G), timeout=30).json()}
+    # por el nombre NORMALIZADO: desde el remake (14/12/2026) se llaman «「🧬」G0», no «G0»
+    import unicodedata
+    _n = lambda x: ''.join(c for c in unicodedata.normalize('NFKD', x).upper() if c.isalnum())
+    roles = {_n(r['name']): r['id'] for r in s.get('%s/guilds/%s/roles' % (API, G), timeout=30).json()}
     antes = _leer()
     nuevos, estado = numerar(humanos, antes)
     if not nuevos:

@@ -9,7 +9,7 @@ crew (`bot/roles_crew.py`).
 
 🔑 DLX, 28/11/2026: «Crea 50 roles por el pase». UN ROL POR NIVEL, del 1 al 50 (`pase.NIVELES`), y cada uno lleva SÓLO
 el de su nivel de hoy: subir es cambiar uno por otro (se saca el viejo y se pone el nuevo). Se llaman como los demás de
-DRA, en negrita matemática: «◢◤🎟️◥◣ 𝐏𝐚𝐬𝐞 𝟏𝟕 ◢◤🎟️◥◣» (`nombre_nivel()`; los números van en U+1D7CE…).
+DRA: «「🎟️」Pase 17» (`nombre_nivel()`; hasta el remake del 14/12/2026, en negrita matemática).
 
 LOS IDS NO SE ESCRIBEN A MANO: los crea `herramientas/crear_roles_liga.py --pase --aplicar` (con el OK de Dlx) y los
 deja en `datos/roles_pase.json`, que es lo que lee esto (`tabla()`). Con uno solo de los 50 faltando, no corre: a esa
@@ -73,8 +73,9 @@ def negrita(t):
 
 
 def nombre_nivel(n):
-    """«◢◤🎟️◥◣ 𝐏𝐚𝐬𝐞 𝟏𝟕 ◢◤🎟️◥◣»: el molde de los roles de DRA."""
-    return '◢◤%s◥◣ %s ◢◤%s◥◣' % (EMOJI, negrita('Pase %d' % n), EMOJI)
+    """«「🎟️」Pase 17»: el molde de los roles de DRA desde el remake del 14/12/2026 (las letras limpias, el emoji en el marco;
+    hasta ese día era «◢◤🎟️◥◣ 𝐏𝐚𝐬𝐞 𝟏𝟕 ◢◤🎟️◥◣», en negrita matemática). Ver herramientas/roles_remake.py."""
+    return '「%s」Pase %d' % (EMOJI, n)
 
 
 def tabla(ruta=None):
@@ -254,7 +255,7 @@ def _self_check():
     import pase as PA
     ok(ROL_MIEMBRO == VER.ROL_MIEMBRO and GUILD_DRA == VER.GUILD_DRA, 'el Miembro y DRA son los de bot/verificados.py')
     ok(NIVELES == PA.NIVELES, 'un rol por cada nivel del Pase: %d' % PA.NIVELES)
-    ok(nombre_nivel(17) == '◢◤🎟️◥◣ 𝐏𝐚𝐬𝐞 𝟏𝟕 ◢◤🎟️◥◣', 'el nombre, en negrita matemática también los números: %s' % nombre_nivel(17))
+    ok(nombre_nivel(17) == '「🎟️」Pase 17', 'el nombre, al estilo del remake de roles (14/12/2026): %s' % nombre_nivel(17))
     import unicodedata
     ok(all(''.join(c for c in unicodedata.normalize('NFKD', nombre_nivel(n)) if c.isalnum() or c == ' ').strip() == 'Pase %d' % n
            for n in range(1, NIVELES + 1)), 'normalizado (NFKD) cada nombre es «Pase N»: así se encuentran los que ya existen')

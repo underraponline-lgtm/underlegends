@@ -1502,6 +1502,12 @@ def _lo_barato(correr):
         paso('2b8g2c', 'las generaciones')
         if not corre(['bot/generaciones.py', '--ciclo'], callado=True, mostrar=('🧬', '⚠️')):
             print('      ⚠️ las generaciones fallaron: los nuevos esperan a la vuelta siguiente')
+    # ── 2b8g2d · 📈 los roles de ELO (`bot/roles_elo.py`, Dlx 14/12/2026): el escalón de 100 de cada uno en DRA, al lado
+    # de la letra del rango. Sólo con `elo.PROVISIONAL` batallas o más, de a `TOPE`. Nunca frena el ciclo
+    if correr:
+        paso('2b8g2d', 'los roles de ELO')
+        if not corre(['bot/roles_elo.py', '--ciclo'], callado=True, mostrar=('📈', '⚠️')):
+            print('      ⚠️ los roles de ELO fallaron: quedan como estaban')
     # ── 2b8g3 · 🔁 los que vuelven (`bot/regreso.py`, Dlx 28/11/2026): revancha y crew al objeto, la nostalgia del día en
     # #conversacion, el anuncio de la T2 y el push de «a tu hora». SÓLO lo prendido en `ENCENDIDO` (todo apagado: no lee
     # ni escribe nada). El log no lleva nombres ni IDs. Nunca frena el ciclo

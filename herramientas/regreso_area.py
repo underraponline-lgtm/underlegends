@@ -37,7 +37,7 @@ G = '841017460341604382'
 DIRECTIVA = '858495852610715679'
 #: Dlx, 14/12/2026: quiénes, todavía no; arranca con Dlx y se suman por argumento
 EQUIPO = ['itsdlx']
-ROL_NOMBRE = '🔁﹒Equipo Regreso'
+ROL_NOMBRE = '「🔁」Equipo Regreso'  # desde el remake de roles (14/12/2026)
 CATEGORIA = '🔁 ╣ EQUIPO REGRESO ════════'
 TABLERO, CHAT, VOZ = '╏📋╏tablero-regreso', '╏💬╏chat-regreso', '🔊 Reunión regreso'
 VER, ESCRIBIR, HISTORIAL, CONECTAR, HABLAR = 1 << 10, 1 << 11, 1 << 16, 1 << 20, 1 << 21
