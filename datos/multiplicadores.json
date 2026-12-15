@@ -2459,13 +2459,15 @@
    "organizadores": [],
    "semillero": {
     "nuevos": {
-     "DW": 1
+     "DW": 1,
+     "WOF": 4
     },
     "gente": {
      "DW": 16,
-     "LKR": 9
+     "LKR": 9,
+     "WOF": 7
     },
-    "gana": null
+    "gana": "WOF"
    },
    "meta_va": {
     "ACAD": 0,
@@ -2487,7 +2489,7 @@
     "SR": 0,
     "UFLUC": 0,
     "URBF": 0,
-    "WOF": 0
+    "WOF": 7
    }
   }
  ]

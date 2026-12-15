@@ -14685,6 +14685,28 @@
    "b": "LAST🇺🇾",
    "ganador": "MOLUSCO 🇦🇷",
    "votos": "1–0"
+  },
+  "1582211843554808024": {
+   "id": "1582211843554808024",
+   "sv": "🔥LKR (Champios Legue)🐉",
+   "g": "1558611504046153750",
+   "canal": "1560448027490001067",
+   "pub": 1797299099578,
+   "a": "DIOS🇲🇽",
+   "b": "MATITO🇲🇽",
+   "ganador": "DIOS🇲🇽",
+   "votos": "1–0"
+  },
+  "1582216485818867713": {
+   "id": "1582216485818867713",
+   "sv": "🔥LKR (Champios Legue)🐉",
+   "g": "1558611504046153750",
+   "canal": "1560448027490001067",
+   "pub": 1797300206380,
+   "a": "TOKIO🇦🇷",
+   "b": "VILCA🇵🇪",
+   "ganador": "TOKIO🇦🇷",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -17254,8 +17276,8 @@
    "g": "1558611504046153750",
    "canal": "1560448027490001067",
    "pub": 1797298738475,
-   "ed": 1797299099578,
-   "texto": "`[ CUARTOS ]`\n⌞MOLUSCO 🇦🇷⌝ 🆚 ⌞LAST🇺🇾⌝\n⌞DIOS🇲🇽⌝ 🆚 ⌞MATITO🇲🇽⌝",
+   "ed": 1797300956866,
+   "texto": "`[ CUARTOS ]`\n⌞MOLUSCO 🇦🇷⌝ 🆚 ⌞LAST🇺🇾⌝\n⌞DIOS🇲🇽⌝ 🆚 ⌞MATITO🇲🇽⌝\n⌞PLAYER🇻🇪⌝ 🆚 ⌞SHADOW🇨🇴⌝\n⌞TOKIO🇦🇷⌝ 🆚 ⌞VILCA🇵🇪⌝\n`[ SEMIFINALES ]`\n⌞MOLUSCO🇦🇷⌝ 🆚 ⌞DIOS 🇲🇽⌝",
    "batallas": [
     [
      "CUARTOS",
@@ -17263,8 +17285,8 @@
       "MOLUSCO 🇦🇷",
       "LAST🇺🇾"
      ],
-     null,
-     "última ronda y no dice campeón",
+     "MOLUSCO 🇦🇷",
+     "ronda siguiente",
      []
     ],
     [
@@ -17272,6 +17294,36 @@
      [
       "DIOS🇲🇽",
       "MATITO🇲🇽"
+     ],
+     "DIOS🇲🇽",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "PLAYER🇻🇪",
+      "SHADOW🇨🇴"
+     ],
+     "SHADOW🇨🇴",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "TOKIO🇦🇷",
+      "VILCA🇵🇪"
+     ],
+     null,
+     "no aparece nadie después",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "MOLUSCO🇦🇷",
+      "DIOS 🇲🇽"
      ],
      null,
      "última ronda y no dice campeón",

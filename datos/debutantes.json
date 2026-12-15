@@ -1970,6 +1970,7 @@
    "vencido": true
   },
   "Ganador batalla 4": {
+   "avisado": "2026-12-14",
    "chat": "2026-12-14",
    "con": null,
    "cumplido": "",
@@ -1982,6 +1983,7 @@
    "vencido": false
   },
   "Ganador semifinal 1": {
+   "avisado": "2026-12-14",
    "chat": "2026-12-14",
    "con": null,
    "cumplido": "",
@@ -1994,6 +1996,7 @@
    "vencido": false
   },
   "Ganador semifinal 2": {
+   "avisado": "2026-12-14",
    "chat": "2026-12-14",
    "con": null,
    "cumplido": "",
@@ -2124,18 +2127,6 @@
    "sv": "LKR",
    "vence": "2026-11-19T01:41:49+00:00",
    "vencido": true
-  },
-  "Hanzo": {
-   "chat": "2026-12-14",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-14T21:42:22+00:00",
-   "did": "",
-   "evento": "CUADRO DEL TORNEO",
-   "n": 795,
-   "sv": "WOF",
-   "vence": "2026-12-21T21:42:22+00:00",
-   "vencido": false
   },
   "Hardcore": {
    "avisado": "2026-11-12",
@@ -4218,18 +4209,6 @@
    "vence": "2026-12-19T01:31:01+00:00",
    "vencido": false
   },
-  "RanaMexica": {
-   "chat": "2026-12-14",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-14T21:42:22+00:00",
-   "did": "",
-   "evento": "CUADRO DEL TORNEO",
-   "n": 795,
-   "sv": "WOF",
-   "vence": "2026-12-21T21:42:22+00:00",
-   "vencido": false
-  },
   "Rapder": {
    "con": null,
    "cumplido": "",
@@ -5806,9 +5785,10 @@
   },
   "hvnzo": {
    "avisado": "2026-12-12",
+   "avisado_cumplido": "2026-12-14",
    "chat": "2026-12-12",
-   "con": null,
-   "cumplido": "",
+   "con": 795,
+   "cumplido": "2026-12-14T21:42:22+00:00",
    "debut": "2026-12-12T18:35:47+00:00",
    "did": "1577706142665015471",
    "evento": "HEINEKEN FREE",
@@ -5818,6 +5798,7 @@
    "vencido": false
   },
   "ihan": {
+   "avisado": "2026-12-14",
    "chat": "2026-12-14",
    "con": null,
    "cumplido": "",

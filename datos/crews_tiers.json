@@ -56,6 +56,15 @@
    0,
    0
   ],
+  "emizor": [
+   2000,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
   "ganadorbatalla4": [
    1750,
    0,
@@ -92,8 +101,8 @@
    0,
    0
   ],
-  "hanzo": [
-   2000,
+  "hvnzo": [
+   3000,
    0,
    0,
    0,
@@ -175,15 +184,6 @@
   ],
   "prosu": [
    1031,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "ranamexica": [
-   2000,
    0,
    0,
    0,
@@ -622,11 +622,12 @@
   "colesito": 4125,
   "darnbless": 3000,
   "dios": 6281,
+  "emizor": 2000,
   "ganadorbatalla4": 1750,
   "ganadorsemifinal1": 1875,
   "ganadorsemifinal2": 1250,
   "gus": 1031,
-  "hanzo": 2000,
+  "hvnzo": 3000,
   "ihan": 1031,
   "juanpa": 4125,
   "juasmio": 1031,
@@ -636,7 +637,6 @@
   "numberve": 1031,
   "player": 3000,
   "prosu": 1031,
-  "ranamexica": 2000,
   "sami": 12375,
   "shadow": 5000,
   "soulb": 12375,

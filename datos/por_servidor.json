@@ -5762,11 +5762,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 1250,
+    "pts": 3250,
     "racha": "0/0"
    }
   },
@@ -7507,20 +7507,6 @@
     "racha": "1/1",
     "tg": {
      "fin": 1
-    }
-   }
-  },
-  "Hanzo": {
-   "WOF": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 2000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
     }
    }
   },
@@ -16070,20 +16056,6 @@
     "racha": "1/1"
    }
   },
-  "RanaMexica🇲🇽": {
-   "WOF": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 2000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
   "Rapder 🇲🇽": {
    "LKR": {
     "duelos": "",
@@ -21504,6 +21476,18 @@
     "racha": "1/1",
     "tg": {
      "fin": 1,
+     "nuevo": true
+    }
+   },
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3000,
+    "racha": "0/0",
+    "tg": {
      "nuevo": true
     }
    }
