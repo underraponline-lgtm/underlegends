@@ -2,13 +2,13 @@
  "_leeme": "Las publicaciones del bot en los foros de DRA (servidores-rap, crews y ligas): de cada una, su hilo, su mensaje, su firma y su imagen en R2. Las escribe bot/foros_dra.py --aplicar (paso 2c2f del ciclo) y con esto EDITA en vez de publicar otra. `info_h`: la huella de paneles/foros/info.json (lo que leen los botones). Vacío hasta que Dlx apruebe la vista previa.",
  "crews": {
   "CFM": {
-   "firma": "8d9560b249808040",
+   "firma": "2b8bda6c32c88400",
    "hilo": "1582142140316647547",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/cfm-87ce02b6c7.png",
-   "img_h": "87ce02b6c7",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/cfm-8aaf1a7f32.png",
+   "img_h": "8aaf1a7f32",
    "mas": [],
    "msg": "1582142140316647547",
-   "t": "2026-12-15T00:17:36Z",
+   "t": "2026-12-15T20:08:41Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -41,13 +41,13 @@
    "titulo": "[FFA] FFA CREW"
   },
   "Follombia": {
-   "firma": "9da177b5e6eaf9f2",
+   "firma": "79bf644173d4461d",
    "hilo": "1576364789414895828",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-dcbdab896a.png",
    "img_h": "dcbdab896a",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2026-12-15T00:17:29Z",
+   "t": "2026-12-15T20:08:37Z",
    "tags": [
     "1576364129797546093"
    ],
@@ -67,13 +67,13 @@
    "titulo": "[KWS] Knowledge Sombrío"
   },
   "Los norteños": {
-   "firma": "ea617a6c3f134982",
+   "firma": "b506b2add2c2ca39",
    "hilo": "1576720242493755402",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/losnortenos-f7cfaf2334.png",
    "img_h": "f7cfaf2334",
    "mas": [],
    "msg": "1576720242493755402",
-   "t": "2026-12-14T16:56:37Z",
+   "t": "2026-12-15T20:08:44Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -156,7 +156,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "9ea953dbfc377dd1",
+ "info_h": "185c0ebbacb5fc9f",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "d57d32e0d8918924",
@@ -437,13 +437,13 @@
  "prendido": true,
  "sv": {
   "ACAD": {
-   "firma": "3ec6cfb87b69b801",
+   "firma": "00624ef67cfa6d40",
    "hilo": "1576365303242170518",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/acad-f06234e76c.png",
    "img_h": "f06234e76c",
    "mas": [],
    "msg": "1576365303242170518",
-   "t": "2026-12-14T16:56:45Z",
+   "t": "2026-12-15T20:08:47Z",
    "tags": [
     "1501024637276917831"
    ],
@@ -705,5 +705,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-15T18:51:55Z"
+ "t": "2026-12-15T20:08:48Z"
 }

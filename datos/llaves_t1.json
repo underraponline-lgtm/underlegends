@@ -66853,7 +66853,7 @@
        "Soulb"
       ],
       "Sakro",
-      "Walk-in 1: Soul B 🇨🇱"
+      "Walk-in 1: Soul b 🇨🇱"
      ],
      [
       [
@@ -83408,6 +83408,132 @@
   ],
   "ver": {
    "min": 382,
+   "v": 1
+  }
+ },
+ "798": {
+  "dia": "2026-12-15",
+  "escala": "8-15",
+  "fecha": "15/12",
+  "links": [
+   "https://discord.com/channels/765045834647339038/1309234583023124531/1582470254037180459"
+  ],
+  "n": 798,
+  "nombre": "Opening Especial Pashion 2",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Leonart",
+       "Dominick"
+      ],
+      "Leonart",
+      ""
+     ],
+     [
+      [
+       "Vandu",
+       "Javier Milei 🇦🇷"
+      ],
+      "Vandu",
+      "Revivido: Javier Milei 🇦🇷"
+     ],
+     [
+      [
+       "Jobaking",
+       "EIDP"
+      ],
+      "Jobaking",
+      ""
+     ],
+     [
+      [
+       "Javier Milei 🇦🇷",
+       "Keider"
+      ],
+      "Javier Milei 🇦🇷",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Vandu",
+       "Leonart"
+      ],
+      "Vandu",
+      ""
+     ],
+     [
+      [
+       "Javier Milei 🇦🇷",
+       "Jobaking"
+      ],
+      "Javier Milei 🇦🇷",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Vandu",
+       "Javier Milei 🇦🇷"
+      ],
+      "Vandu",
+      "ganador según #veredictos"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "ACAD",
+  "tabla": [
+   [
+    "Vandu",
+    "Campeón",
+    7500
+   ],
+   [
+    "Javier Milei 🇦🇷",
+    "Subcampeón",
+    4500
+   ],
+   [
+    "Jobaking",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Leonart",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "EIDP",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Keider",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 42,
    "v": 1
   }
  }

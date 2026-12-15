@@ -77993,5 +77993,133 @@
    ]
   ],
   "v": 2
+ },
+ "798": {
+  "antes": {
+   "Dominick": [
+    43,
+    46,
+    false
+   ],
+   "EIDP": [
+    302,
+    74,
+    true
+   ],
+   "Jobaking": [
+    100,
+    130,
+    false
+   ],
+   "Keider": [
+    55,
+    61,
+    false
+   ],
+   "Leonart": [
+    62,
+    73,
+    false
+   ],
+   "Vandu": [
+    12,
+    12,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Leonart",
+    "Dominick",
+    "Leonart"
+   ],
+   [
+    "Vandu",
+    "Javier Milei 🇦🇷",
+    "Vandu"
+   ],
+   [
+    "Jobaking",
+    "EIDP",
+    "Jobaking"
+   ],
+   [
+    "Javier Milei 🇦🇷",
+    "Keider",
+    "Javier Milei 🇦🇷"
+   ],
+   [
+    "Vandu",
+    "Leonart",
+    "Vandu"
+   ],
+   [
+    "Javier Milei 🇦🇷",
+    "Jobaking",
+    "Javier Milei 🇦🇷"
+   ],
+   [
+    "Vandu",
+    "Javier Milei 🇦🇷",
+    "Vandu"
+   ]
+  ],
+  "ev_antes": {
+   "Dominick": 64,
+   "EIDP": 18,
+   "Jobaking": 18,
+   "Keider": 29,
+   "Leonart": 23,
+   "Vandu": 64
+  },
+  "fecha": "15/12",
+  "noche": true,
+  "nombre": "Opening Especial Pashion 2",
+  "num": 798,
+  "participantes": 8,
+  "sello": {
+   "Vandu": "abc71d6f9239:fc80e10c1b4e"
+  },
+  "sv": "ACAD",
+  "t": "2026-12-15T19:55:41Z",
+  "tabla": [
+   [
+    "Vandu",
+    "Campeón",
+    7500
+   ],
+   [
+    "Javier Milei 🇦🇷",
+    "Subcampeón",
+    4500
+   ],
+   [
+    "Leonart",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Jobaking",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "EIDP",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Keider",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

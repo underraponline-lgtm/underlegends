@@ -195,27 +195,6 @@
      ]
     ],
     [
-     "Keider",
-     124,
-     10,
-     4,
-     2,
-     [
-      [
-       15,
-       "Refran"
-      ],
-      [
-       17,
-       "Agus"
-      ],
-      [
-       13,
-       "Cronox"
-      ]
-     ]
-    ],
-    [
      "Sanito",
      122,
      6,
@@ -233,6 +212,27 @@
       [
        25,
        "Abyssus"
+      ]
+     ]
+    ],
+    [
+     "Keider",
+     115,
+     11,
+     4,
+     2,
+     [
+      [
+       -18,
+       "Javier Milei 🇦🇷"
+      ],
+      [
+       15,
+       "Refran"
+      ],
+      [
+       17,
+       "Agus"
       ]
      ]
     ],
@@ -380,27 +380,6 @@
       [
        14,
        "Cajita"
-      ]
-     ]
-    ],
-    [
-     "EIDP",
-     90,
-     12,
-     4,
-     1,
-     [
-      [
-       -21,
-       "Oasis"
-      ],
-      [
-       -22,
-       "Colesito"
-      ],
-      [
-       15,
-       "Mito"
       ]
      ]
     ],
@@ -569,6 +548,27 @@
       [
        -21,
        "Sainos"
+      ]
+     ]
+    ],
+    [
+     "EIDP",
+     81,
+     13,
+     4,
+     0,
+     [
+      [
+       -17,
+       "Jobaking"
+      ],
+      [
+       -21,
+       "Oasis"
+      ],
+      [
+       -22,
+       "Colesito"
       ]
      ]
     ],
@@ -867,6 +867,27 @@
       [
        13,
        "Dios"
+      ]
+     ]
+    ],
+    [
+     "Vandu",
+     64,
+     9,
+     5,
+     2,
+     [
+      [
+       16,
+       "Javier Milei 🇦🇷"
+      ],
+      [
+       16,
+       "Leonart"
+      ],
+      [
+       14,
+       "Javier Milei 🇦🇷"
       ]
      ]
     ],
@@ -1206,10 +1227,14 @@
     [
      "Dominick",
      46,
-     15,
+     16,
      5,
      2,
      [
+      [
+       -15,
+       "Leonart"
+      ],
       [
        -18,
        "4"
@@ -1217,10 +1242,6 @@
       [
        -14,
        "Motera"
-      ],
-      [
-       15,
-       "Zanti"
       ]
      ]
     ],
@@ -1871,21 +1892,21 @@
     [
      "Leonart",
      22,
-     7,
+     9,
      5,
      1,
      [
       [
+       -16,
+       "Vandu"
+      ],
+      [
+       15,
+       "Dominick"
+      ],
+      [
        -17,
        "3"
-      ],
-      [
-       -17,
-       "lil monja"
-      ],
-      [
-       -14,
-       "Raezer"
       ]
      ]
     ],
@@ -2798,6 +2819,27 @@
      ]
     ],
     [
+     "Javier Milei 🇦🇷",
+     4,
+     4,
+     5,
+     0,
+     [
+      [
+       -16,
+       "Vandu"
+      ],
+      [
+       15,
+       "Jobaking"
+      ],
+      [
+       18,
+       "Keider"
+      ]
+     ]
+    ],
+    [
      "Frenético",
      3,
      2,
@@ -2853,6 +2895,23 @@
       [
        -13,
        "Dominick"
+      ]
+     ]
+    ],
+    [
+     "Jobaking",
+     2,
+     2,
+     5,
+     0,
+     [
+      [
+       -15,
+       "Javier Milei 🇦🇷"
+      ],
+      [
+       17,
+       "EIDP"
       ]
      ]
     ],
@@ -3021,27 +3080,6 @@
       [
        -9,
        "Makmah"
-      ]
-     ]
-    ],
-    [
-     "Vandu",
-     0,
-     6,
-     5,
-     0,
-     [
-      [
-       -18,
-       "Bloody"
-      ],
-      [
-       -12,
-       "Assuan"
-      ],
-      [
-       -18,
-       "Kaizz"
       ]
      ]
     ],
@@ -6045,6 +6083,12 @@
    794,
    796
   ],
+  "Dominick": [
+   798
+  ],
+  "EIDP": [
+   798
+  ],
   "EmiZor": [
    795
   ],
@@ -6060,11 +6104,20 @@
   "Gus": [
    793
   ],
+  "Javier Milei 🇦🇷": [
+   798
+  ],
+  "Jobaking": [
+   798
+  ],
   "Juanpa": [
    793
   ],
   "Juasmio": [
    793
+  ],
+  "Keider": [
+   798
   ],
   "Kyss": [
    793
@@ -6074,6 +6127,9 @@
    794,
    795,
    796
+  ],
+  "Leonart": [
+   798
   ],
   "MAT MC": [
    796
@@ -6112,7 +6168,8 @@
    796
   ],
   "Vandu": [
-   793
+   793,
+   798
   ],
   "Vilca": [
    794,
@@ -6297,7 +6354,7 @@
   "Dm🇵🇪": 970,
   "Dobell": 991,
   "Doble J": 1008,
-  "Dominick": 875,
+  "Dominick": 868,
   "Dominik el disonantico 🇵🇪": 988,
   "Dorado": 990,
   "Drakm": 916,
@@ -6308,7 +6365,7 @@
   "Dynx": 965,
   "Dynx🇨🇴 reemplazo de garzi": 983,
   "Dyzz": 935,
-  "EIDP": 1049,
+  "EIDP": 1032,
   "EL MOTOR V8": 1024,
   "EL PIBE 🇦🇷": 1004,
   "Eber": 1030,
@@ -6439,11 +6496,12 @@
   "JUANAN🇦🇷": 978,
   "JZ🇸🇻": 988,
   "Jaber": 976,
+  "Javier Milei 🇦🇷": 1002,
   "Jayden": 982,
   "Jesus": 992,
   "Joaco Zeo": 1000,
   "Joaquín La Profecia 👨🏻‍🍳": 1001,
-  "Jobaking": 895,
+  "Jobaking": 903,
   "Jodnes": 988,
   "Johao": 976,
   "Jose": 974,
@@ -6477,7 +6535,7 @@
   "Karma": 990,
   "Karumailafmasha🇹🇼": 976,
   "Kastigoz": 964,
-  "Keider": 978,
+  "Keider": 966,
   "Kenny": 965,
   "Keozz": 1055,
   "Keplatoo🇪🇸": 979,
@@ -6522,7 +6580,7 @@
   "Lautaro la sinceridad 🇨🇨": 1013,
   "Left🇺🇾": 990,
   "Leiter": 1068,
-  "Leonart": 1005,
+  "Leonart": 1003,
   "Leopold sedar 🇸🇳": 985,
   "Leyenda": 820,
   "Lhyon": 936,
@@ -6813,7 +6871,7 @@
   "Valdoza": 914,
   "Valdrax": 989,
   "Valen": 1172,
-  "Vandu": 1059,
+  "Vandu": 1089,
   "Vargas": 989,
   "Velatz": 997,
   "Venus": 976,
@@ -8498,6 +8556,24 @@
    0,
    0
   ],
+  "Dominick": [
+   0,
+   3000,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "EIDP": [
+   0,
+   3000,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
   "EmiZor": [
    2000,
    0,
@@ -8543,6 +8619,24 @@
    0,
    0
   ],
+  "Javier Milei 🇦🇷": [
+   0,
+   6750,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Jobaking": [
+   0,
+   5250,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
   "Juanpa": [
    4125,
    0,
@@ -8561,6 +8655,15 @@
    0,
    0
   ],
+  "Keider": [
+   0,
+   3000,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
   "Kyss": [
    4125,
    0,
@@ -8573,6 +8676,15 @@
   "LAST": [
    13281,
    0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Leonart": [
+   0,
+   5250,
    0,
    0,
    0,
@@ -8680,7 +8792,7 @@
   ],
   "Vandu": [
    4125,
-   0,
+   11250,
    0,
    0,
    0,
@@ -8731,15 +8843,21 @@
   "Colesito": 4125,
   "DarnBless": 3000,
   "Dios": 13781,
+  "Dominick": 3000,
+  "EIDP": 3000,
   "EmiZor": 2000,
   "Ganador batalla 4": 1750,
   "Ganador semifinal 1": 1875,
   "Ganador semifinal 2": 1250,
   "Gus": 1031,
+  "Javier Milei 🇦🇷": 6750,
+  "Jobaking": 5250,
   "Juanpa": 4125,
   "Juasmio": 1031,
+  "Keider": 3000,
   "Kyss": 4125,
   "LAST": 14781,
+  "Leonart": 5250,
   "MAT MC": 3000,
   "Mito": 3000,
   "Molusco": 5250,
@@ -8751,7 +8869,7 @@
   "Soulb": 12375,
   "Thaniel": 1031,
   "TøKīØ🦠🧠": 12375,
-  "Vandu": 4125,
+  "Vandu": 15375,
   "Vilca": 6000,
   "Volk": 8662,
   "hvnzo": 3000,

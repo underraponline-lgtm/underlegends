@@ -190,10 +190,22 @@
     "o": 60,
     "sv": "FFA",
     "cc": "ve",
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 5000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Cuartos",
+    "valor": 5000,
+    "caza": {
+     "n": 798,
+     "evento": "Opening Especial Pashion 2",
+     "sv": "ACAD",
+     "t": "2026-12-15T18:51:49Z",
+     "por": [
+      {
+       "n": "Javier Milei",
+       "cobra": 10000
+      }
+     ]
+    }
    },
    {
     "n": "Number",
