@@ -1033,9 +1033,6 @@
    "servidor": "eeedd884350f:d5821bf6a6ae:2ea58b",
    "temporada": "a499500fe710:fc80e10c1b4e"
   },
-  "KropSito": {
-   "servidor": "9f3230a6eda4:d5821bf6a6ae:055f77"
-  },
   "Krozakeo": {
    "servidor": "2de415aac9b8:d5821bf6a6ae:055f77"
   },
@@ -1141,8 +1138,8 @@
    "temporada": "dae26e6dbdfc:fc80e10c1b4e"
   },
   "Liberia": {
-   "competitivo": "58154c2177fb:a8cac9f8e10a",
-   "pais": "fc26356625ec:0692d60fefa4",
+   "competitivo": "ad7c23f90410:a8cac9f8e10a",
+   "pais": "4013f510dd19:0692d60fefa4",
    "servidor": "d4e3dd5530f7:d5821bf6a6ae:c09f56",
    "temporada": "90d1b69e50ba:fc80e10c1b4e"
   },
@@ -1223,7 +1220,7 @@
    "competitivo": "a4c6e18e6824:a8cac9f8e10a",
    "pais": "7c3541a8c063:0692d60fefa4",
    "servidor": "10d4c1e0d3db:d5821bf6a6ae:26f01b",
-   "temporada": "74518c36f2d1:fc80e10c1b4e"
+   "temporada": "cef450832006:fc80e10c1b4e"
   },
   "MD": {},
   "METORITO": {},
@@ -1261,7 +1258,7 @@
    "competitivo": "4b52c43c7692:a8cac9f8e10a",
    "pais": "832d8f936859:0692d60fefa4",
    "servidor": "00539c9318df:d5821bf6a6ae:839be8",
-   "temporada": "535018f60fe6:fc80e10c1b4e"
+   "temporada": "7f8f79e6e0db:fc80e10c1b4e"
   },
   "Malova": {
    "servidor": "671a7c56b92d:d5821bf6a6ae:aa8232"
@@ -1588,7 +1585,7 @@
    "competitivo": "696c530ff26a:a8cac9f8e10a",
    "pais": "0fa75d0d5ce4:0692d60fefa4",
    "servidor": "a05dc0538163:d5821bf6a6ae:27842c",
-   "temporada": "943dcab1c1ba:fc80e10c1b4e"
+   "temporada": "a01968a14e67:fc80e10c1b4e"
   },
   "Paria": {},
   "Partim": {
@@ -2451,5 +2448,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-15T22:00:41+00:00"
+ "cuando": "2026-12-15T22:50:18+00:00"
 }
