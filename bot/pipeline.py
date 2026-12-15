@@ -1496,6 +1496,12 @@ def _lo_barato(correr):
         paso('2b8g2b', 'fuera el Invitado a los verificados')
         if not corre(['herramientas/invitados_conocidos.py', '--ciclo'], callado=True, mostrar=('🆕', '⚠️')):
             print('      ⚠️ no pude sacar el Invitado: queda para la vuelta siguiente')
+    # ── 2b8g2c · 🧬 las generaciones (`bot/generaciones.py`, Dlx 14/12/2026): desde la persona #3000, cada una que entra a
+    # DRA recibe su número para siempre y el rol de su generación (G0 de la 3000 a la 3999, G1…). Nunca frena el ciclo
+    if correr:
+        paso('2b8g2c', 'las generaciones')
+        if not corre(['bot/generaciones.py', '--ciclo'], callado=True, mostrar=('🧬', '⚠️')):
+            print('      ⚠️ las generaciones fallaron: los nuevos esperan a la vuelta siguiente')
     # ── 2b8g3 · 🔁 los que vuelven (`bot/regreso.py`, Dlx 28/11/2026): revancha y crew al objeto, la nostalgia del día en
     # #conversacion, el anuncio de la T2 y el push de «a tu hora». SÓLO lo prendido en `ENCENDIDO` (todo apagado: no lee
     # ni escribe nada). El log no lleva nombres ni IDs. Nunca frena el ciclo
