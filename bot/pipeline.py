@@ -1514,6 +1514,12 @@ def _lo_barato(correr):
         paso('2b8g2e', 'los niveles de oficio')
         if not corre(['bot/roles_niveles.py', '--ciclo'], callado=True, mostrar=('✦', '⚠️')):
             print('      ⚠️ los niveles de oficio fallaron: quedan como estaban')
+    # ── 2b8g2f · 🎙️ ULAYA convoca cyphers en DRA (`bot/cypher_convoca.py`, Dlx 14/12/2026): sólo los días que DRA no tiene
+    # evento, desde la apertura: «hoy hay cypher» desde las 6 PM ET y «arrancó» a las 9. Nunca frena el ciclo
+    if correr:
+        paso('2b8g2f', 'ULAYA convoca cyphers')
+        if not corre(['bot/cypher_convoca.py', '--ciclo'], callado=True, mostrar=('🎙️', '⚠️')):
+            print('      ⚠️ la convocatoria de cyphers falló: queda para la vuelta siguiente')
     # ── 2b8g3 · 🔁 los que vuelven (`bot/regreso.py`, Dlx 28/11/2026): revancha y crew al objeto, la nostalgia del día en
     # #conversacion, el anuncio de la T2 y el push de «a tu hora». SÓLO lo prendido en `ENCENDIDO` (todo apagado: no lee
     # ni escribe nada). El log no lleva nombres ni IDs. Nunca frena el ciclo
