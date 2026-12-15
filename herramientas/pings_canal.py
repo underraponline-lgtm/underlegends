@@ -27,7 +27,7 @@ API = 'https://discord.com/api/v10'
 G = '841017460341604382'
 DIRECTIVA = '858495852610715679'
 ROL_ELEGIR = '1582279602288726116'
-NOMBRE = '╏🔔╏elige-tus-avisos'
+NOMBRE = '•「🔔」elige-tus-avisos'  # el estilo del LOBBY (Dlx, 15/12/2026)
 VER, ESCRIBIR, HISTORIA, REACCION = 1 << 10, 1 << 11, 1 << 16, 1 << 6
 
 

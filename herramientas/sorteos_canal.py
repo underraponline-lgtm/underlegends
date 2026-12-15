@@ -24,7 +24,7 @@ except AttributeError:
 
 API = 'https://discord.com/api/v10'
 G = '841017460341604382'
-NOMBRE = '╏🎟️╏sorteos-y-encuestas'
+NOMBRE = '•「🎟️」sorteos-y-encuestas'  # el estilo del LOBBY (Dlx, 15/12/2026)
 ESCRIBIR, REACCION, HILOS = 1 << 11, 1 << 6, (1 << 35) | (1 << 36)
 
 
