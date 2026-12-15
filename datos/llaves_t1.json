@@ -83153,5 +83153,136 @@
    "org": "juega",
    "v": 1
   }
+ },
+ "796": {
+  "dia": "2026-12-14",
+  "escala": "8-15",
+  "fecha": "14/12",
+  "links": [
+   "https://discord.com/channels/1558611504046153750/1578162959438446744/1582210847927967899"
+  ],
+  "n": 796,
+  "nombre": "BDM TRICOLOR",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Molusco",
+       "LAST"
+      ],
+      "Molusco",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "MAT MC"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "Player",
+       "Shadow"
+      ],
+      "Player",
+      ""
+     ],
+     [
+      [
+       "TøKīØ🦠🧠",
+       "Vilca"
+      ],
+      "TøKīØ🦠🧠",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dios",
+       "Molusco"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "TøKīØ🦠🧠",
+       "Player"
+      ],
+      "TøKīØ🦠🧠",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "TøKīØ🦠🧠",
+       "Dios"
+      ],
+      "TøKīØ🦠🧠",
+      "ganador según #veredictos"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "LKR",
+  "tabla": [
+   [
+    "TøKīØ🦠🧠",
+    "Campeón",
+    7500
+   ],
+   [
+    "Dios",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Molusco",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Player",
+    "Semifinal",
+    3500
+   ],
+   [
+    "LAST",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MAT MC",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Shadow",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vilca",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 67,
+   "v": 1
+  }
  }
 }
