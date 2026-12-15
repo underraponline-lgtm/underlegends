@@ -56,6 +56,8 @@ import * as NU from './nuevos.js';
 import * as SA from './salas.js';
 // ⏰ la cuenta atrás de la temporada en el canal «dias restantes» de DRA (14/12/2026). Ver bot/cuenta_atras.js
 import * as CA from './cuenta_atras.js';
+// 🔁 el equipo de regreso: los inactivos repartidos entre el equipo, sus textos y su ranking (14/12/2026). Ver bot/regreso_equipo.js
+import * as RQ from './regreso_equipo.js';
 // ⚖️ El Jurado en vivo (13/12/2026): su opinión de cada batalla, los votos y los comentarios. bot/jurado.js
 import * as JUR from './jurado.js';
 // 🎁 la prueba del Pase Premium y la temporada por jugar un evento de nuevos (28/11/2026): bot/premium_regalos.js
@@ -12547,6 +12549,8 @@ export class Avisos {
       if (ruta === '/sala-ciclo') return json(await SA.ciclo(this, d, Date.now()));
       if (ruta === '/sala-accion') return json(await SA.accion(this, d, Date.now()));
       // ⏰ y, en la misma vuelta (cada 5 min), el nombre del canal de la cuenta atrás: un pedido menos que uno aparte
+      // 🔁 los botones del panel de regreso (bot/regreso_equipo.js): el mensaje para quien tocó
+      if (ruta === '/regreso-equipo') return json(RQ.accion(this, d, Date.now()));
       if (ruta === '/salas-vuelta') return json({ ok: true, n: await SA.vuelta(this, Date.now()), cuenta: await CA.vuelta(this, Date.now()) });
       if (ruta === '/nuevos-reprogramar') return json(await NU.reprogramar(this, d, Date.now()));
       // 🚪 el recibidor: una pregunta y «Lo recibo yo» (sólo del Worker: no están en `RUTAS`). Ver bot/recibidor.js
@@ -12584,6 +12588,8 @@ export class Avisos {
         this.sql.exec('DELETE FROM vuelve_control WHERE t < ?', ahora - 90 * DIA_MS);
         // 🔁 los inactivos de hoy (`inact`, de bot/inactivos.py): a su tabla (`regresoCiclo()` de bot/nuevos.js), no al estado
         const ina = Array.isArray(d.inact) ? NU.regresoCiclo(this, d.inact, ahora) : null;
+        // 🔁 y para el equipo de regreso: la ficha de cada uno (para sus textos) y quién volvió después de que le escribieron
+        if (ina) { try { ina.fichas = RQ.fichas(this, d.inact, ahora); ina.volvieron = RQ.volvieron(this, ahora); } catch (e) { /* no frena la lista */ } }
         this.guardar('primerizos', Object.assign({}, d, { control: ctl, inact: undefined }));
         return json(ina ? { ok: true, inact: ina } : { ok: true });
       }
@@ -17407,6 +17413,8 @@ export class Avisos {
     // 🐣 y su anotación al Evento de Nuevos (28/11/2026): lleva su Discord ID y su nombre
     // 🔁 y las del panel «De regreso» y su fila de inactivo (28/11/2026): `olvidar()` de bot/nuevos.js
     try { NU.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
+    // 🔁 y su ficha y su fila del equipo de regreso (14/12/2026)
+    for (const t of RQ.TABLAS_QUIEN) { try { this.sql.exec(`DELETE FROM ${t} WHERE quien = ?`, String(d.quien)); } catch (e) { /* sin la tabla */ } }
     // ⚖️ y sus votos y comentarios a El Jurado (13/12/2026)
     try { JUR.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     // 🎁 y su prueba del Pase Premium (28/11/2026)
@@ -19553,6 +19561,8 @@ export class Avisos {
       ...TI.TABLAS_QUIEN,
       // 🐣 y su anotación al Evento de Nuevos
       ...NU.TABLAS_QUIEN,
+      // 🔁 y su fila del equipo de regreso (como inactivo: a quién le tocó y si volvió)
+      ...RQ.TABLAS_QUIEN,
       // ⚖️ y sus votos y comentarios a El Jurado
       ...JUR.TABLAS_QUIEN,
       // 🎁 y su prueba del Pase Premium: una por cuenta, también después de mudarse

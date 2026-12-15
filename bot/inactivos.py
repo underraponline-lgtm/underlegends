@@ -178,13 +178,36 @@ def nuevos_de_hoy(antes, ahora_ids, dias=DIAS, margen=AVISO_DIAS):
     return sorted((d for d, (n, _u) in ahora_ids.items() if d not in (antes or {}) and n <= dias + margen), key=int)
 
 
+def fichas(fs, ina, ids):
+    """🔁 Para el equipo de regreso (bot/regreso_equipo.js, 14/12/2026): `{discord_id: {n, ev, sv}}` de los inactivos, con el
+    nombre, los eventos de la temporada y el servidor del último. Sólo viaja al objeto: NO va a `datos/inactivos.json` (ahí
+    van IDs sin nombres). Si un ID tiene dos nombres, el del último evento. Pura."""
+    por = {}
+    for _num, sv, t, q in fs:
+        did = ids(q)
+        if not did or did not in ina:
+            continue
+        x = por.setdefault(did, {'ev': set(), 't': None, 'n': q, 'sv': ''})
+        x['ev'].add(_num)
+        if x['t'] is None or t > x['t']:
+            x['t'], x['n'], x['sv'] = t, q, sv or ''
+    try:
+        import siglas as SG
+        lee = SG.sigla
+    except Exception:  # sin la tabla, el código
+        lee = lambda sv: sv
+    # 🏷️ la SIGLA (CYH, UFL…), no el código interno (CH, UFLUC): es lo que se lee en el texto (Dlx, 26/11/2026)
+    return {d: {'n': x['n'], 'ev': len(x['ev']), 'sv': lee(x['sv']) if x['sv'] else ''} for d, x in por.items()}
+
+
 def para_objeto(estado):
     """Lo que viaja al objeto con los primerizos (`inact`): `[[discord_id, días sin jugar, 'YYYY-MM-DD' del último
     evento]]` (el día y no los días: así el objeto escribe sólo cuando alguien entra o sale, no cada vez que pasa un día).
     `None` si no se pudo medir (sin filas): el objeto no borra su tabla por un dato que falta."""
     if not estado or not estado.get('jugadores'):
         return None
-    return [[d, v[0], v[1]] for d, v in sorted(estado['inactivos'].items(), key=lambda x: int(x[0]))]
+    fi = estado.get('fichas') or {}
+    return [[d, v[0], v[1]] + ([fi[d]] if d in fi else []) for d, v in sorted(estado['inactivos'].items(), key=lambda x: int(x[0]))]
 
 
 # ── los datos de hoy ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -223,7 +246,7 @@ def medir(ahora=None, fs=None):
             s = t.astimezone(et).date().isoformat()
             ult_ids[d] = max(s, ult_ids.get(d, ''))
     return {'dia': ahora.astimezone(et).date().isoformat(), 'jugadores': len(ult), 'n_inact': len(inact),
-            'sin_id': sum(1 for q in inact if not ids(q)), 'inactivos': ina, 'ult': ult_ids}
+            'sin_id': sum(1 for q in inact if not ids(q)), 'inactivos': ina, 'ult': ult_ids, 'fichas': fichas(fs, ina, ids)}
 
 
 def _sesion(tok):

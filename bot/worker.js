@@ -57,6 +57,8 @@ import * as NU from './nuevos.js';
 import * as REC from './recordatorios.js';
 // 🎤 las salas de cypher: el panel de cada canal de voz (14/12/2026). Ver bot/salas.js
 import * as SA from './salas.js';
+// 🔁 el panel del equipo de regreso (14/12/2026). Ver bot/regreso_equipo.js
+import * as RQ from './regreso_equipo.js';
 // 🚪 el recibidor de DRA (28/11/2026): la ruta del grabador y el botón «Lo recibo yo». Todo vive en bot/recibidor.js
 import * as RC from './recibidor.js';
 // 🙋 «preséntate» en DRA (28/11/2026): la ruta del grabador y «Cobrar mi drop». Todo vive en bot/presentate.js
@@ -6323,6 +6325,21 @@ export default {
       // objeto. «Un momento» primero, porque el objeto puede estar dormido (~4 s) y Discord corta a los 3
       // 🎤 el panel de una sala de cypher (`cyp:<acción>`, 14/12/2026): el canal es el del mensaje (el chat del canal de voz).
       // El objeto edita el panel; a quien toca le contesta una línea que sólo ve él. Ver bot/salas.js
+      // 🔁 el panel del equipo de regreso (`rq:<acción>`, 14/12/2026): desde el tablero abre su panel aparte; adentro de ese
+      // panel, «Le escribí» y «No quiere» lo editan en el lugar, y «Copiar textos» manda otro aparte. Ver bot/regreso_equipo.js
+      if (que === 'rq') {
+        const esperarQ = frenado(idDe(i), 'click');
+        if (esperarQ) return espera(esperarQ);
+        const yoQ = idDe(i);
+        const accQ = String(quien || '');
+        const [accion, valorB] = accQ.startsWith('ok-') ? ['ok', accQ.slice(3)] : [accQ, ''];
+        if (!/^(dame|txt|ok|no|rank|ayuda)$/.test(accion)) return aviso('Ese botón ya no anda.');
+        const mQ = (i.member && i.member) || {};
+        const cuerpoQ = { accion, quien: yoQ, roles: mQ.roles || [], dueno: yoQ === DUENO, valor: valorB || ((i.data && i.data.values) || [])[0],
+          yo: String(mQ.nick || (mQ.user && (mQ.user.global_name || mQ.user.username)) || '').slice(0, 32) };
+        const trabajoQ = async () => { const r = await alObjeto(env, 'regreso-equipo', cuerpoQ); return r && r.components ? r : V.avisoMsg('No pude: prueba de nuevo.'); };
+        return (accion === 'ok' || accion === 'no') && esEfimero(i) ? actualizarLuego(i, ctx, trabajoQ) : pensandoYEditar(i, ctx, trabajoQ);
+      }
       if (que === 'cyp') {
         const esperarC = frenado(idDe(i), 'click');
         if (esperarC) return espera(esperarC);
