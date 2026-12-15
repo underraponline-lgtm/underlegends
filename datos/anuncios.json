@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-15T17:32:42+00:00",
+ "cuando": "2026-12-15T17:56:46+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4552,7 +4552,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "8ball pool",
+     "n": "adriagner",
      "id": "1316490165836972104"
     }
    ],
@@ -4567,18 +4567,18 @@
    "premios": "SALON DE LA FAMA DE GDF",
    "staff": {
     "jurado": [
-     "8ball pool"
+     "adriagner"
     ],
     "host": [
-     "8ball pool"
+     "adriagner"
     ],
     "dj": [
-     "8ball pool"
+     "adriagner"
     ]
    },
-   "autor": "8ball pool",
+   "autor": "adriagner",
    "staff_cuentas": {
-    "8ball pool": "1316490165836972104"
+    "adriagner": "1316490165836972104"
    },
    "categoria_id": "1469944166137073857"
   },
@@ -4593,7 +4593,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "8ball pool",
+     "n": "adriagner",
      "id": "1316490165836972104"
     }
    ],
@@ -4608,18 +4608,18 @@
    "premios": "",
    "staff": {
     "jurado": [
-     "8ball pool"
+     "adriagner"
     ],
     "host": [
-     "8ball pool"
+     "adriagner"
     ],
     "dj": [
-     "8ball pool"
+     "adriagner"
     ]
    },
-   "autor": "8ball pool",
+   "autor": "adriagner",
    "staff_cuentas": {
-    "8ball pool": "1316490165836972104"
+    "adriagner": "1316490165836972104"
    },
    "categoria_id": "1558257515525836950"
   },
@@ -4857,7 +4857,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "8ball pool",
+     "n": "adriagner",
      "id": "1316490165836972104"
     }
    ],
@@ -4872,18 +4872,18 @@
    "premios": "AURA",
    "staff": {
     "jurado": [
-     "8ball pool"
+     "adriagner"
     ],
     "host": [
-     "8ball pool"
+     "adriagner"
     ],
     "dj": [
-     "8ball pool"
+     "adriagner"
     ]
    },
-   "autor": "8ball pool",
+   "autor": "adriagner",
    "staff_cuentas": {
-    "8ball pool": "1316490165836972104"
+    "adriagner": "1316490165836972104"
    },
    "categoria_id": "1309234419525222477"
   },
@@ -6713,6 +6713,31 @@
    "autor": "Artezzy",
    "staff_cuentas": {},
    "categoria_id": "1489848582189224103"
+  },
+  {
+   "nombre": "Red Bull NOBU",
+   "servidor": "LKR",
+   "canal": "║📢Anuncios-Generales",
+   "msg_id": "1581392382954573937",
+   "cuando": "2026-12-12T19:28:44",
+   "canal_id": "1558611505040064604",
+   "guild_id": "1558611504046153750",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "9b8ac3f3f3f2d8e5",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "",
+   "fecha": "15 DE DICIEMBRE 2026",
+   "premios": "",
+   "staff": {},
+   "autor": "99 | ΣΚΙΑ🇨🇴🔥🐉",
+   "staff_cuentas": {},
+   "de_imagen": true,
+   "categoria_id": "1558611505040064602"
   },
   {
    "nombre": "COMPE SORPRESA",
