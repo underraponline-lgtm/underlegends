@@ -83278,5 +83278,136 @@
    "min": 67,
    "v": 1
   }
+ },
+ "797": {
+  "dia": "2026-12-03",
+  "escala": "8-15",
+  "fecha": "03/12",
+  "links": [
+   "https://discord.com/channels/1558611504046153750/1578162959438446744/1578163481675440300"
+  ],
+  "n": 797,
+  "nombre": "(sin titulo)",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Makmah",
+       "ONZASS"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Rbk",
+       "Lvel 🇻🇪"
+      ],
+      "Rbk",
+      ""
+     ],
+     [
+      [
+       "Dominick",
+       "Drakm"
+      ],
+      "Dominick",
+      ""
+     ],
+     [
+      [
+       "Adriagner",
+       "Lilñaño"
+      ],
+      "Adriagner",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Makmah",
+       "Rbk"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Adriagner",
+       "Dominick"
+      ],
+      "Adriagner",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Makmah",
+       "Adriagner"
+      ],
+      "Makmah",
+      "ganador según #veredictos"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "LKR",
+  "tabla": [
+   [
+    "Makmah",
+    "Campeón",
+    7500
+   ],
+   [
+    "Adriagner",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Dominick",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Rbk",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Drakm",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Lilñaño",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Lvel 🇻🇪",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ONZASS",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 382,
+   "v": 1
+  }
  }
 }

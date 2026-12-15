@@ -77855,5 +77855,143 @@
    ]
   ],
   "v": 2
+ },
+ "797": {
+  "antes": {
+   "Adriagner": [
+    40,
+    43,
+    false
+   ],
+   "Dominick": [
+    43,
+    47,
+    false
+   ],
+   "Drakm": [
+    194,
+    371,
+    false
+   ],
+   "Lilñaño": [
+    69,
+    85,
+    false
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "ONZASS": [
+    75,
+    93,
+    false
+   ],
+   "Rbk": [
+    104,
+    138,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Makmah",
+    "ONZASS",
+    "Makmah"
+   ],
+   [
+    "Rbk",
+    "Lvel 🇻🇪",
+    "Rbk"
+   ],
+   [
+    "Dominick",
+    "Drakm",
+    "Dominick"
+   ],
+   [
+    "Adriagner",
+    "Lilñaño",
+    "Adriagner"
+   ],
+   [
+    "Makmah",
+    "Rbk",
+    "Makmah"
+   ],
+   [
+    "Adriagner",
+    "Dominick",
+    "Adriagner"
+   ],
+   [
+    "Makmah",
+    "Adriagner",
+    "Makmah"
+   ]
+  ],
+  "ev_antes": {
+   "Adriagner": 38,
+   "Dominick": 63,
+   "Drakm": 4,
+   "Lilñaño": 13,
+   "Makmah": 148,
+   "ONZASS": 22,
+   "Rbk": 12
+  },
+  "fecha": "03/12",
+  "nombre": "(sin titulo)",
+  "num": 797,
+  "participantes": 8,
+  "sello": {
+   "Makmah": "71d73b8369ea:fc80e10c1b4e"
+  },
+  "sv": "LKR",
+  "t": "2026-12-15T06:55:34Z",
+  "tabla": [
+   [
+    "Makmah",
+    "Campeón",
+    7500
+   ],
+   [
+    "Adriagner",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Rbk",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Dominick",
+    "Semifinal",
+    3500
+   ],
+   [
+    "ONZASS",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Lvel 🇻🇪",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Drakm",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Lilñaño",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

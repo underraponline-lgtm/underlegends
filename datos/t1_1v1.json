@@ -1244,6 +1244,10 @@
   [726, "29/11", "FFA", "semifinales", "mito del coito 🇵🇦", "SOUTHSIDEFLAVA🇦🇪", "mito del coito 🇵🇦", "SOUTHSIDEFLAVA🇦🇪"],
   [726, "29/11", "FFA", "semifinales", "OG", "Deuxs", "OG", "Deuxs"],
   [726, "29/11", "FFA", "final", "OG", "mito del coito 🇵🇦", "OG", "mito del coito 🇵🇦"],
+  [789, "06/12", "DDF", "cuartos", "1", "Kuni", "1", "Kuni"],
+  [789, "06/12", "DDF", "cuartos", "3", "Leonart", "3", "Leonart"],
+  [789, "06/12", "DDF", "cuartos", "4", "Dominick", "4", "Dominick"],
+  [789, "06/12", "DDF", "final", "SF2", "SF1", "SF2", "SF1", "ganador: ✅ Decidir"],
   [363, "22/09", "SR", "cuartos", "Six", "MCO", "Six", "MCO"],
   [363, "22/09", "SR", "cuartos", "Polosport", "Juanpa", "Polosport", "Juanpa"],
   [363, "22/09", "SR", "cuartos", "Luzzano", "MAXIMILIANO CALVO", "Luzzano", "MAXIMILIANO CALVO"],
@@ -2101,10 +2105,6 @@
   [790, "13/12", "FVS", "cuartos", "Carlosmo", "MCO", "Carlosmo", "MCO"],
   [790, "13/12", "FVS", "semifinales", "Pomberito", "Makmah", "Pomberito", "Makmah"],
   [790, "13/12", "FVS", "semifinales", "Carlosmo", "Prosu", "Carlosmo", "Prosu"],
-  [790, "13/12", "FVS", "final", "Carlosmo", "Pomberito", "Carlosmo", "Pomberito"],
-  [789, "06/12", "DDF", "cuartos", "1", "Kuni", "1", "Kuni"],
-  [789, "06/12", "DDF", "cuartos", "3", "Leonart", "3", "Leonart"],
-  [789, "06/12", "DDF", "cuartos", "4", "Dominick", "4", "Dominick"],
-  [789, "06/12", "DDF", "final", "SF2", "SF1", "SF2", "SF1", "ganador: ✅ Decidir"]
+  [790, "13/12", "FVS", "final", "Carlosmo", "Pomberito", "Carlosmo", "Pomberito"]
  ]
 }

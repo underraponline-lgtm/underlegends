@@ -1200,18 +1200,6 @@
    "vence": "2026-12-19T00:36:23+00:00",
    "vencido": false
   },
-  "DOMINICK➔ Ganador: CHOP": {
-   "chat": "2026-12-13",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-06T21:23:38+00:00",
-   "did": "",
-   "evento": "19 CUP DISCORD",
-   "n": 789,
-   "sv": "DDF",
-   "vence": "2026-12-13T21:23:38+00:00",
-   "vencido": true
-  },
   "DSM": {
    "con": null,
    "cumplido": "",
@@ -2675,18 +2663,6 @@
    "n": 748,
    "sv": "FFA",
    "vence": "2026-12-11T20:57:59+00:00",
-   "vencido": true
-  },
-  "KUNI  ➔ Ganador: KUNI": {
-   "chat": "2026-12-13",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-06T21:23:38+00:00",
-   "did": "",
-   "evento": "19 CUP DISCORD",
-   "n": 789,
-   "sv": "DDF",
-   "vence": "2026-12-13T21:23:38+00:00",
    "vencido": true
   },
   "KZAONE": {

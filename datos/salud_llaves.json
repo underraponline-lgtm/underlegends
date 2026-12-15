@@ -10,7 +10,7 @@
   "esperan": 41,
   "esperan_campeon": 24
  },
- "cuando": "2026-12-15T05:28:22Z",
+ "cuando": "2026-12-15T06:58:33Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -698,7 +698,7 @@
    "en_curso": false,
    "esperan": 9,
    "esperan_campeon": 7,
-   "eventos": 23,
+   "eventos": 24,
    "finales": {
     "cont": 7,
     "nopub": 3,
@@ -708,10 +708,10 @@
    "no_cuenta": 1,
    "org": 4,
    "persona": 1,
-   "recalculados": 0,
+   "recalculados": 1,
    "reglas": 1,
    "sin_campeon": 0,
-   "solo": 9,
+   "solo": 10,
    "sv": {
     "ACAD": {
      "abierta": 0,
@@ -787,12 +787,12 @@
     },
     "LKR": {
      "abierta": 0,
-     "eventos": 0,
+     "eventos": 1,
      "nopub": 1,
      "org": 0,
      "persona": 0,
      "reglas": 0,
-     "solo": 0
+     "solo": 1
     },
     "SGR": {
      "abierta": 1,

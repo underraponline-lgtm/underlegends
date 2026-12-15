@@ -21291,7 +21291,7 @@
     ],
     "Adriagner": [
      2,
-     5,
+     6,
      0,
      0,
      0,
@@ -21553,14 +21553,6 @@
      0,
      1
     ],
-    "DOMINICK➔ Ganador: CHOP": [
-     0,
-     1,
-     0,
-     0,
-     0,
-     0
-    ],
     "Dantemx": [
      1,
      2,
@@ -21611,7 +21603,7 @@
     ],
     "Dominick": [
      1,
-     4,
+     5,
      0,
      0,
      0,
@@ -21619,7 +21611,7 @@
     ],
     "Drakm": [
      0,
-     2,
+     3,
      0,
      0,
      0,
@@ -21849,14 +21841,6 @@
      0,
      0
     ],
-    "KUNI  ➔ Ganador: KUNI": [
-     0,
-     1,
-     0,
-     0,
-     0,
-     0
-    ],
     "Kaizz": [
      0,
      1,
@@ -21907,7 +21891,7 @@
     ],
     "Kuni": [
      1,
-     1,
+     2,
      0,
      0,
      0,
@@ -21987,7 +21971,7 @@
     ],
     "Lilñaño": [
      1,
-     2,
+     3,
      0,
      0,
      0,
@@ -22011,7 +21995,7 @@
     ],
     "Lvel": [
      0,
-     0,
+     1,
      0,
      0,
      0,
@@ -22083,7 +22067,7 @@
     ],
     "Makmah": [
      3,
-     7,
+     8,
      0,
      1,
      0,
@@ -22313,6 +22297,14 @@
      0,
      0
     ],
+    "ONZASS": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "Oasis": [
      3,
      4,
@@ -22419,7 +22411,7 @@
     ],
     "Rbk": [
      0,
-     1,
+     2,
      0,
      0,
      0,
@@ -22898,11 +22890,11 @@
     ],
     [
      "caza",
-     "Gánale un duelo a Dios",
+     "Gánale un duelo a Makmah",
      "caza",
      1,
      800,
-     "Dios"
+     "Makmah"
     ],
     [
      "dorado",
@@ -23071,6 +23063,7 @@
     },
     "Drakm": {
      "d": [
+      3,
       6
      ],
      "s": [
@@ -23464,6 +23457,16 @@
       "DDS"
      ]
     },
+    "ONZASS": {
+     "d": [
+      1,
+      2
+     ],
+     "s": [
+      "WOF",
+      "CH"
+     ]
+    },
     "Oasis": {
      "d": [
       1,
@@ -23578,6 +23581,16 @@
       "FFA"
      ]
     },
+    "Tam": {
+     "d": [
+      0,
+      6
+     ],
+     "s": [
+      "FFA",
+      "CH"
+     ]
+    },
     "Thaniel": {
      "d": [
       1,
@@ -23682,7 +23695,7 @@
    },
    "presas": {
     "1": [
-     "Leonart",
+     "Kuni",
      "escena",
      null,
      0
@@ -23700,13 +23713,13 @@
      0
     ],
     "2": [
-     "Leonart",
+     "Kuni",
      "escena",
      null,
      0
     ],
     "3": [
-     "Leonart",
+     "Kuni",
      "escena",
      null,
      0
@@ -23718,7 +23731,7 @@
      0
     ],
     "4": [
-     "Leonart",
+     "Kuni",
      "escena",
      null,
      0
@@ -23768,7 +23781,7 @@
      0
     ],
     "Adriagner": [
-     "Marcos",
+     "Abyssus",
      "escena",
      null,
      0
@@ -23984,9 +23997,14 @@
      0
     ],
     "Cajita": [
-     "Gus",
-     "escena",
-     null,
+     "ONZASS",
+     "revancha",
+     [
+      454,
+      "FFA",
+      "12/10",
+      "cuartos"
+     ],
      0
     ],
     "Calíz": [
@@ -24130,12 +24148,6 @@
      null,
      0
     ],
-    "DOMINICK➔ Ganador: CHOP": [
-     "Leonart",
-     "escena",
-     null,
-     0
-    ],
     "Dantemx": [
      "Magic",
      "escena",
@@ -24227,14 +24239,9 @@
      0
     ],
     "Dominick": [
-     "MCO",
-     "revancha",
-     [
-      753,
-      "ACAD",
-      "05/12",
-      "cuartos"
-     ],
+     "Dios",
+     "escena",
+     null,
      0
     ],
     "Drakm": [
@@ -24448,14 +24455,9 @@
      0
     ],
     "Garxzii": [
-     "Vandu",
-     "revancha",
-     [
-      595,
-      "FFA",
-      "09/11",
-      "octavos"
-     ],
+     "Drakm",
+     "escena",
+     null,
      0
     ],
     "Gcnehitor": [
@@ -24629,12 +24631,6 @@
      null,
      0
     ],
-    "KUNI  ➔ Ganador: KUNI": [
-     "Leonart",
-     "escena",
-     null,
-     0
-    ],
     "Kaizz": [
      "Xplicit",
      "escena",
@@ -24694,14 +24690,9 @@
      0
     ],
     "Kuni": [
-     "Oasis",
-     "revancha",
-     [
-      715,
-      "FFA",
-      "27/11",
-      "final"
-     ],
+     "Valen",
+     "escena",
+     null,
      0
     ],
     "Kyss": [
@@ -24791,7 +24782,7 @@
      0
     ],
     "Lilñaño": [
-     "Assuan",
+     "Julda",
      "escena",
      null,
      0
@@ -24832,6 +24823,12 @@
     ],
     "Luzzano": [
      "Xplicit",
+     "escena",
+     null,
+     0
+    ],
+    "Lvel": [
+     "Adriagner",
      "escena",
      null,
      0
@@ -24883,7 +24880,7 @@
      0
     ],
     "MaYeuTyK": [
-     "Dios",
+     "Dominick",
      "escena",
      null,
      0
@@ -24895,7 +24892,7 @@
      0
     ],
     "Majiztral": [
-     "Bloody",
+     "Tam",
      "escena",
      null,
      0
@@ -25199,7 +25196,7 @@
      0
     ],
     "ONZASS": [
-     "MTZ",
+     "Lilñaño",
      "escena",
      null,
      0
@@ -25437,13 +25434,13 @@
      0
     ],
     "SF1": [
-     "Leonart",
+     "Kuni",
      "escena",
      null,
      0
     ],
     "SF2": [
-     "Leonart",
+     "Kuni",
      "escena",
      null,
      0
@@ -26592,7 +26589,7 @@
      1,
      0,
      1,
-     1,
+     0,
      0
     ],
     "Molusco": [
@@ -26704,7 +26701,7 @@
      3,
      0,
      1,
-     0,
+     1,
      0
     ],
     "Prosu": [
@@ -26718,7 +26715,7 @@
      0,
      0,
      0,
-     1,
+     0,
      0
     ],
     "Ragna": [
@@ -27031,7 +27028,7 @@
     "Makmah": 1900,
     "Meta": 300,
     "Mito": 900,
-    "Mknoli": 1100,
+    "Mknoli": 300,
     "NC": 600,
     "Number": 600,
     "OG": 1900,
@@ -27039,9 +27036,8 @@
     "Oasis": 1900,
     "PichulaMc": 300,
     "Player": 300,
-    "Pomberito": 300,
+    "Pomberito": 1100,
     "Prosu": 300,
-    "Prosu y colesito y bloody": 800,
     "Ragna": 300,
     "Refran": 300,
     "Saiko": 300,
@@ -27099,11 +27095,12 @@
    "pistas": {
     "Adriagner": {
      "d": [
+      3,
       5
      ],
      "s": [
       "FFA",
-      "DDF"
+      "LKR"
      ]
     },
     "Agus": {
@@ -27998,12 +27995,6 @@
      null,
      0
     ],
-    "DOMINICK➔ Ganador: CHOP": [
-     "Demon 🇨🇱",
-     "cerca",
-     null,
-     0
-    ],
     "Dantemx": [
      "Gus",
      "escena",
@@ -28052,14 +28043,9 @@
      0
     ],
     "Dominick": [
-     "MCO",
-     "revancha",
-     [
-      753,
-      "ACAD",
-      "05/12",
-      "cuartos"
-     ],
+     "Dios",
+     "escena",
+     null,
      0
     ],
     "Drakm": [
@@ -28422,12 +28408,6 @@
      null,
      0
     ],
-    "KUNI  ➔ Ganador: KUNI": [
-     "Demon 🇨🇱",
-     "cerca",
-     null,
-     0
-    ],
     "KZAONE": [
      "Makmah",
      "revancha",
@@ -28487,14 +28467,9 @@
      0
     ],
     "Kuni": [
-     "Oasis",
-     "revancha",
-     [
-      715,
-      "FFA",
-      "27/11",
-      "final"
-     ],
+     "Assuan",
+     "escena",
+     null,
      0
     ],
     "Kusoh": [
@@ -28579,7 +28554,7 @@
      0
     ],
     "Lilñaño": [
-     "Assuan",
+     "ONZASS",
      "escena",
      null,
      0
@@ -28603,6 +28578,12 @@
     ],
     "Luzzano": [
      "Lambroggini",
+     "escena",
+     null,
+     0
+    ],
+    "Lvel": [
+     "Adriagner",
      "escena",
      null,
      0
@@ -28888,7 +28869,7 @@
      0
     ],
     "Number": [
-     "ONZASS",
+     "Rbk",
      "escena",
      null,
      0
@@ -29152,7 +29133,7 @@
      0
     ],
     "Sanito": [
-     "Thaniel",
+     "Refran",
      "escena",
      null,
      0
@@ -30065,7 +30046,7 @@
   "Miniboy": 11000,
   "Minis": 300,
   "Mito": 9300,
-  "Mknoli": 1100,
+  "Mknoli": 300,
   "Mochi DG": 600,
   "Molt": 900,
   "Molusco": 7600,
@@ -30115,12 +30096,11 @@
   "Pipe": 300,
   "Player": 4100,
   "Polosport": 3100,
-  "Pomberito": 3200,
+  "Pomberito": 4000,
   "Poxe": 300,
   "Presagio": 5100,
   "Prodigy": 300,
   "Prosu": 4400,
-  "Prosu y colesito y bloody": 800,
   "Provenza": 8100,
   "Pulido": 300,
   "Puppy": 1000,
