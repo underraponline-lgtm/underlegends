@@ -1,4 +1,5 @@
-// 🎟️ EL SORTEO, TAMBIÉN DESDE DISCORD: el mismo de la página (15/12/2026).
+// 🎟️ EL SORTEO Y LAS ENCUESTAS, TAMBIÉN DESDE DISCORD: los mismos de la página (15/12/2026). El canal es de encuestas; el
+// sorteo sale como SORPRESA en dinámicas y retos cuando hay uno abierto (Dlx, 15/12: «como algo especial»).
 //
 // Dlx, 14/12/2026: *«en DRA necesitamos también el canal de sorteos… la idea es mezclar la página y el Discord: las personas
 // que se inscriben en el sorteo en Discord, que se sincronice con la página web, y los de la página web en Discord»*.
@@ -13,15 +14,43 @@ import { BANNERS } from './banners_dra.js';
 const URL = 'https://underlegends.pages.dev/freestyle-rap/pase';
 const fecha = (ms) => '<t:' + Math.floor(Number(ms) / 1000) + ':f>';
 
-/** 🎛️ El panel del canal de sorteos (V2, público, fijo). Pura. */
+/** 🗳️ El panel del canal de encuestas (V2, público, fijo). Pura. Dlx, 15/12/2026: «sorteos y encuestas deberían ser
+ *  simplemente encuestas, y que los sorteos estén dentro de dinámicas y retos como algo sorprendente». */
 export function panelMsg() {
-  const dentro = [V.T('## 🎟️ Sorteos y 🗳️ encuestas\nSon los mismos de la página: si entras o votas acá, ya está allá, y al revés.\n'
-    + '-# El sorteo es gratis, para quien todavía no tiene el Pase Premium; las semanas que completas tus Tareas semanales te dan boletos extra.')];
-  if (BANNERS.vitrina) dentro.push(V.galeria({ media: { url: BANNERS.vitrina }, description: 'Sorteo' }));
+  const dentro = [V.T('## 🗳️ Encuestas de Under Legends\nSon las mismas de la página: si votas acá, tu voto ya está allá, y al revés.\n'
+    + '-# ⚡ El ×2 de la semana y 🎯 El Elegido se votan una sola vez.')];
+  if (BANNERS.vitrina) dentro.push(V.galeria({ media: { url: BANNERS.vitrina }, description: 'Encuestas' }));
+  return V.mensaje({ color: V.COLOR.mag, efimero: false, menciones: { parse: [] }, sinVincular: true, dentro, filas: [
+    [V.boton('Votar encuestas', 'enc:ver', 1, { emoji: { name: '🗳️' } }), V.enlace('En la página', URL, '🌐')],
+  ] });
+}
+
+/** 🎁 El sorteo SORPRESA, en dinámicas y retos (V2, público): sale una vez por sorteo, cuando hay uno abierto. Pura. */
+export function sorpresaMsg(S) {
+  const cierra = S && S.cierra ? Date.parse(S.cierra) : 0;
+  const dentro = [V.T('## 🎁 ¡Sorteo sorpresa!\nSe abrió un sorteo del **Pase Premium**. Entra gratis: es el mismo de la página.\n'
+    + (cierra ? '-# Se cierra ' + '<t:' + Math.floor(cierra / 1000) + ':R>' + '. Las semanas que completas tus Tareas semanales te dan boletos extra.' : ''))];
+  if (BANNERS.drop) dentro.push(V.galeria({ media: { url: BANNERS.drop }, description: 'Sorteo sorpresa' }));
   return V.mensaje({ color: V.COLOR.mag, efimero: false, menciones: { parse: [] }, sinVincular: true, dentro, filas: [
     [V.boton('Participar', 'st:entrar', 3, { emoji: { name: '🎟️' } }), V.boton('Cómo va', 'st:ver', 2, { emoji: { name: '📊' } }),
-      V.boton('Votar encuestas', 'enc:ver', 1, { emoji: { name: '🗳️' } }), V.enlace('En la página', URL, '🌐')],
+      V.enlace('En la página', URL, '🌐')],
   ] });
+}
+
+/**
+ * ⏰ Desde el vigía (cada 5 min): si hay un sorteo abierto que todavía no se anunció, lo anuncia como sorpresa en el canal de
+ * dinámicas y retos. Una vez por sorteo (`sorteo_sorpresa` guarda el id). Sólo desde la apertura de las dinámicas.
+ */
+export async function anunciarSorpresa(o, canal, desde, ahora = Date.now()) {
+  const S = o.ajustes && o.ajustes().pase_sorteo;
+  if (!S || !canal || !o.env || !o.env.DISCORD_TOKEN) return false;
+  if (!(ahora < Date.parse(S.cierra)) || o.leer('sorteo_sorpresa') === S.id) return false;
+  if (desde && new Date(ahora - 5 * 3600000).toISOString().slice(0, 10) < desde) return false;
+  const r = await fetch('https://discord.com/api/v10/channels/' + canal + '/messages', { method: 'POST',
+    headers: { Authorization: 'Bot ' + o.env.DISCORD_TOKEN, 'User-Agent': 'DiscordBot (https://underlegends.pages.dev, 1)', 'Content-Type': 'application/json' },
+    body: JSON.stringify(sorpresaMsg(S)) });
+  if (r.ok) o.guardar('sorteo_sorpresa', S.id);
+  return r.ok;
 }
 
 /** La respuesta a «Participar», con lo que contestó el objeto. Pura. */

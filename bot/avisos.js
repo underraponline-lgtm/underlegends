@@ -64,6 +64,8 @@ import * as DCH from './drops_chat.js';
 import * as DIR from './directiva.js';
 // 🔔 quién usó el panel de avisos (15/12/2026). Ver bot/pings.js y bot/avisos_diario.py
 import * as PG from './pings.js';
+// 🎁 el sorteo sorpresa en dinámicas y retos (15/12/2026). Ver bot/sorteos_dc.js
+import * as STD from './sorteos_dc.js';
 // ⚖️ El Jurado en vivo (13/12/2026): su opinión de cada batalla, los votos y los comentarios. bot/jurado.js
 import * as JUR from './jurado.js';
 // 🎁 la prueba del Pase Premium y la temporada por jugar un evento de nuevos (28/11/2026): bot/premium_regalos.js
@@ -12565,7 +12567,8 @@ export class Avisos {
       if (ruta === '/drop-chat-aparece') return json(await DCH.aparecer(this, d, Date.now()));
       if (ruta === '/drop-chat-reclama') return json(await DCH.reclamar(this, d, Date.now()));
       if (ruta === '/salas-vuelta') return json({ ok: true, n: await SA.vuelta(this, Date.now()), cuenta: await CA.vuelta(this, Date.now()),
-        drops: await DCH.vuelta(this, Date.now()), lunes: await DIR.lunes(this, Date.now()) });
+        drops: await DCH.vuelta(this, Date.now()), lunes: await DIR.lunes(this, Date.now()),
+        sorpresa: await STD.anunciarSorpresa(this, DIN.CANAL, DIN.ABRIR.desde, Date.now()) });
       if (ruta === '/nuevos-reprogramar') return json(await NU.reprogramar(this, d, Date.now()));
       // 🚪 el recibidor: una pregunta y «Lo recibo yo» (sólo del Worker: no están en `RUTAS`). Ver bot/recibidor.js
       if (ruta === '/recibidor-pedir') return json(RC.pedir(this, d, Date.now()));
