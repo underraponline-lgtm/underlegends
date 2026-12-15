@@ -2458,8 +2458,12 @@
    },
    "organizadores": [],
    "semillero": {
-    "nuevos": {},
-    "gente": {},
+    "nuevos": {
+     "DW": 1
+    },
+    "gente": {
+     "DW": 16
+    },
     "gana": null
    },
    "meta_va": {
@@ -2470,7 +2474,7 @@
     "DDF": 0,
     "DDS": 0,
     "DRA": 0,
-    "DW": 0,
+    "DW": 16,
     "FDS": 0,
     "FFA": 0,
     "FFS": 0,

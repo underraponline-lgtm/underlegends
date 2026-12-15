@@ -256,6 +256,15 @@
 "temporada"
 ]
 },
+"bloody": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "mayeutyk": {
 "rg": "C",
 "c": [
@@ -284,15 +293,6 @@
 "criszj": {
 "rg": "C",
 "c": []
-},
-"bloody": {
-"rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "majiztral": {
 "rg": "C",
@@ -1044,6 +1044,10 @@
 "temporada"
 ]
 },
+"cj": {
+"rg": "",
+"c": []
+},
 "abrahamh": {
 "rg": "",
 "c": [
@@ -1058,10 +1062,6 @@
 "servidor",
 "temporada"
 ]
-},
-"cj": {
-"rg": "",
-"c": []
 },
 "fazer": {
 "rg": "",
@@ -1148,6 +1148,14 @@
 "lambroggini": {
 "rg": "",
 "c": []
+},
+"volk": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
 },
 "scot": {
 "rg": "",
@@ -1281,14 +1289,6 @@
 "c": []
 },
 "liam": {
-"rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"volk": {
 "rg": "",
 "c": [
 "competitivo",
@@ -3019,14 +3019,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-27T05:32:44Z",
-"quien": [
-"Kyss"
-],
-"carta": "competitivo"
-},
 {
 "tipo": "rango",
 "t": "2026-10-27T20:02:56Z",
@@ -6610,6 +6602,16 @@
 "juanpa"
 ],
 "racha": 5
+},
+{
+"tipo": "svmeta",
+"t": "2026-12-15T00:31:46Z",
+"sv": "DW",
+"sem": "2026-12-14",
+"meta": [
+16,
+14
+]
 }
 ],
 "noche_antes": {
@@ -8823,16 +8825,16 @@
 "a": 137
 },
 {
+"n": "Volk",
+"k": "volk",
+"de": 129,
+"a": 116
+},
+{
 "n": "Prosu",
 "k": "prosu",
 "de": 70,
 "a": 63
-},
-{
-"n": "Kyss",
-"k": "kyss",
-"de": 84,
-"a": 77
 }
 ],
 "sorpresas": []
@@ -8876,7 +8878,9 @@
 },
 "meta": [
 "2026-12-14",
-[]
+[
+"DW"
+]
 ],
 "top10": {
 "temporada": [
