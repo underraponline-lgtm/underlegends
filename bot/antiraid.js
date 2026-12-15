@@ -125,7 +125,10 @@ export const CONFIANZA_MAX = 25;
 //: 🤝 A QUIENES EL ANTI-RAID IGNORA EN TODOS LOS SERVIDORES (Dlx, 12/12/2026: «asegúrate que el bot de antiraid y todo eso
 //: ignore a Lil Drako, porque tiene problemas con eso, además que es mi cofundador»). Lo que hacen no cuenta para el
 //: anti-nuke ni para AUTOMÁTICO, y para el anti-bot son de confianza: no se castiga, no se avisa y no se deshace nada
-export const IGNORAR = new Set(['1581368130352054345']);
+//: 🔴 EL ID ESTUVO MAL DEL 12 AL 15/12/2026: decía 1581368130352054345, que no es ninguna cuenta (Discord no la encuentra), y
+//: el 15/12 AUTOMÁTICO le sacó los roles a Drako en FFA por crear 5 roles mientras rediseñaba el servidor. Su cuenta es
+//: `lil_drakito`, la que figura en los avisos. Verificado con /users/<id> antes de escribirlo
+export const IGNORAR = new Set(['1462602972197556237']);
 //: cuánto dura una persona aceptada por el staff («Ya lo vimos» en un aviso de rol, «Devolver los roles»)
 export const ACEPTADO_MS = 90 * 24 * 3600e3;
 //: los botones «Borrar los canales / roles que creó»: hasta cuántos y de hace cuánto
@@ -614,7 +617,15 @@ export function riesgos(entradas, usuarios, peligrosos, yo, ventana = VENTANA_MS
     if (e.action_type === 10) x.crea.push(t);
     // 🔴 el rol que trae un bot al agregarlo no es «un rol creado en masa» (auditoría del 29/11/2026: cinco bots en dos
     // minutos castigaban a quien los agregaba)
-    if (e.action_type === 30 && !alta30) x.creaRol.push(t);
+    // 🎯 ROLES CREADOS EN MASA, SÓLO CON PERMISOS GRAVES (Lil Drako, 15/12/2026: «que sólo detecte si los roles tienen
+    // permisos y ahí sí advertirle, es que ya jode»). Rediseñar un servidor es crear roles de a montones; un rol sin
+    // permisos no destruye nada, y uno que GANA permisos después ya avisa solo (el 'permiso' de arriba)
+    if (e.action_type === 30 && !alta30) {
+      const c30 = (e.changes || []).find((y) => y.key === 'permissions');
+      let bits = 0n;
+      try { bits = BigInt((c30 && c30.new_value) || '0'); } catch (er) { bits = 0n; }
+      if ((bits & GRAVES) !== 0n) x.creaRol.push(t);
+    }
     if (e.action_type === 50) x.hooks.push(t);
     if (e.action_type === 62 || e.action_type === 92) x.emojis.push(t);
     // 🔧 el servidor: robarse la URL personalizada, bajar la seguridad, cambiarle el nombre o el ícono

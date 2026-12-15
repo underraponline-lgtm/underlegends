@@ -38,7 +38,7 @@ const echa = (n, quien, cada = 6e3, tipo = 20) => Array.from({ length: n }, (_, 
 ok(AR.riesgos(echa(5, '9'), U, PELIG, '1').map((r) => r.tipo + r.n).join() === 'masivo5', 'cinco expulsiones en medio minuto: en masa');
 ok(AR.riesgos(echa(5, '9', 60e3), U, PELIG, '1').length === 0, 'cinco en cinco minutos: no (la ventana es de 3)');
 ok(AR.riesgos(echa(5, '1'), U, PELIG, '1').length === 0, 'lo que hace el propio bot no cuenta');
-ok(AR.riesgos(echa(5, '1581368130352054345'), U, PELIG, '1').length === 0 && AR.IGNORAR.has('1581368130352054345'),
+ok(AR.riesgos(echa(5, '1462602972197556237'), U, PELIG, '1').length === 0 && AR.IGNORAR.has('1462602972197556237'),
   'lo que hace Lil Drako (`IGNORAR`) no cuenta, en ningún servidor');
 ok(AR.riesgos(echa(3, '8', 10e3, 12), U, PELIG, '1').map((r) => r.tipo).join() === 'borra', 'tres canales borrados seguidos: aviso');
 ok(AR.riesgos([{ id: sf(T), user_id: '8', action_type: 21, options: { members_removed: '40' } }], U, PELIG, '1')
@@ -118,7 +118,14 @@ ok(tipoN(AR.riesgos(echa(4, '9', 150e3, 12), U, PELIG, '1')) === 'borra4' && AR.
 'despacito no se escapa: 4 canales borrados en 8 minutos avisan; 3 en 8 minutos o 2 seguidos (un accidente), no');
 ok(tipoN(AR.riesgos(echa(8, '9', 70e3, 22), U, PELIG, '1')) === 'masivo8' && AR.riesgos(echa(7, '9', 80e3, 22), U, PELIG, '1').length === 0,
   '8 baneos en 10 minutos avisan aunque nunca haya 5 en 3; 7, no');
-ok(tipoN(AR.riesgos(echa(5, '9', 10e3, 30), U, PELIG, '1')) === 'creaRol5', 'cinco roles creados seguidos: aviso');
+ok(AR.riesgos(echa(5, '9', 10e3, 30), U, PELIG, '1').length === 0, '🎨 cinco roles creados sin permisos (rediseñar el servidor): nada');
+{
+  const conPerm = echa(5, '9', 10e3, 30).map((e) => ({ ...e, changes: [{ key: 'permissions', new_value: String(1n << 28n) }] }));
+  ok(AR.riesgos(conPerm, U, PELIG, '1').some((r) => r.tipo === 'creaRol' && r.n === 5), 'cinco roles creados con un permiso grave (gestionar roles): aviso');
+  const soloHooks = echa(5, '9', 10e3, 30).map((e) => ({ ...e, changes: [{ key: 'permissions', new_value: String(1n << 29n) }] }));
+  ok(!AR.riesgos(soloHooks, U, PELIG, '1').some((r) => r.tipo === 'creaRol'), 'con sólo webhooks no es grave: nada');
+  ok(AR.IGNORAR.has("1462602972197556237") && AR.IGNORAR.size === 1, '🤝 Lil Drako con su cuenta de verdad (lil_drakito)');
+}
 const saca = (k, rol = '77', a = '9') => ({ id: sf(T + k * 30e3), user_id: a, target_id: String(700 + k), action_type: 25,
   changes: [{ key: '$remove', new_value: [{ id: rol, name: 'Mod' }] }] });
 ok(tipoN(AR.riesgos([saca(0), saca(1), saca(2)], U, PELIG, '1')) === 'quita3'
@@ -419,7 +426,9 @@ if (!DatabaseSync) {
   const envO = { AVISOS: { idFromName: () => 'liga', get: () => ({ fetch: (u, op) => { rutas.push(new URL(u).pathname); return o.fetch(new Request(u, op)); } }) } };
   await A.vigilar(envO, [], '', true);
   ok(pedidos.slice(n4).some((p) => p.u.includes('with_counts')), 'de madrugada el vigía duerme, pero el anti-raid mira igual');
-  ok(rutas.sort().join() === '/antiraid-vuelta,/vigilar' && (o.medidasVer().antiraid || {}).vueltas >= 1,
+  // (lo que el cron pide cada 5 minutos —«/nuevos-recordar» en el minuto 3, «/salas-vuelta» en el 4…— no es de esta prueba:
+  // con eso adentro, el resultado dependía del minuto en que se corría)
+  ok(rutas.filter((r) => !['/nuevos-recordar', '/salas-vuelta'].includes(r)).sort().join() === '/antiraid-vuelta,/vigilar' && (o.medidasVer().antiraid || {}).vueltas >= 1,
     'el cron llama al vigía y al anti-raid por separado (cada uno con su presupuesto y su candado), y las vueltas se cuentan', rutas.join());
 
   // ── 🤖 AUTOMÁTICO (Dlx, 18/10/2026: «el bot toma decisiones si nadie está») ──
