@@ -547,7 +547,8 @@
   },
   "Efimero": {},
   "El Feo": {
-   "servidor": "2b8242429fdb:d5821bf6a6ae:aa8232"
+   "servidor": "2b8242429fdb:d5821bf6a6ae:aa8232",
+   "temporada": "325a1c16ed20:fc80e10c1b4e"
   },
   "El Hombre Eyau": {},
   "El Monarca": {
@@ -2444,5 +2445,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-15T10:59:51+00:00"
+ "cuando": "2026-12-15T16:39:26+00:00"
 }
