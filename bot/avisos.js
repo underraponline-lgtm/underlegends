@@ -19571,7 +19571,9 @@ export class Avisos {
         const r = this.sql.exec(`UPDATE OR IGNORE ${t} SET quien = ? WHERE quien = ?`, nuevo, viejo);
         this.sql.exec(`DELETE FROM ${t} WHERE quien = ?`, viejo);
         if (r.rowsWritten) movidas[t] = r.rowsWritten;
-      } catch (e) { fallas.push(t); }
+        // 🔔 una tabla que todavía no existe (se crea con su primer uso: `rec_pedido` nace con el primer «Avísame») no
+        // tiene nada que mover: no es una falla (14/12/2026: con eso, pasar la cuenta decía «ok: false» sin motivo)
+      } catch (e) { if (!/no such table/i.test(String((e && e.message) || e))) fallas.push(t); }
     }
     try { this.sql.exec('UPDATE OR IGNORE idk SET id = ? WHERE id = ?', nuevo, viejo); } catch (e) { fallas.push('idk'); }
     try { this.sql.exec('UPDATE referidos SET de = ? WHERE de = ?', nuevo, viejo); } catch (e) { fallas.push('referidos-de'); }
