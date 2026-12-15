@@ -40,7 +40,8 @@ else {
   };
   const apodosDe = () => Object.fromEntries(pedidos.filter((p) => p[0] === 'PATCH' && p[1].includes('/members/') && p[2] && 'nick' in p[2])
     .map((p) => [p[1].split('/').pop(), p[2].nick]));
-  ok((await SA.ciclo(o, { c: CANAL, gente: [] })).apagado === true, 'apagado: no toca nada hasta el OK');
+  SA.PRENDIDO.si = false;
+  ok((await SA.ciclo(o, { c: CANAL, gente: [] })).apagado === true, 'con el interruptor apagado no toca nada');
   SA.PRENDIDO.si = true;
   const T = Date.UTC(2026, 11, 20, 2);
   const gente = [{ q: A, n: 'Uno', k: '', t: 1 }, { q: B, n: 'Dos', k: 'Doscito', t: 2 }, { q: C, n: 'Tres', k: '🎤7 · Trecito', t: 3 }, { q: D, n: 'Cuatro', t: 4 }];

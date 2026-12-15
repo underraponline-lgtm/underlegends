@@ -27,8 +27,8 @@ export const GUILD = '841017460341604382';
 export const STAFF = ['858495852610715679', '1335780136099774555', '1517215992772694166', '1504250934195388526'];
 //: adónde llegan «Pedir ayuda» y los que salen por votos (╏🪽╏chat-staff de DRA, hasta que exista el control del equipo de cyphers)
 export const AYUDA = '1170905321850540073';
-//: ⏸️ apagado hasta el OK de Dlx (14/12/2026): el grabador puede mandar, pero no se toca ningún apodo ni se publica panel
-export const PRENDIDO = { si: false };
+//: ⏸️ el interruptor: con `false` el grabador puede mandar, pero no se toca ningún apodo ni se publica panel. Prendido con el «Sí» de Dlx, 14/12/2026
+export const PRENDIDO = { si: true };
 export const BAN_MIN = 15;
 export const VOTOS_MIN = 3;
 export const LIMITES = [0, 4, 6, 8, 10];
@@ -72,12 +72,7 @@ export function reordenar(antes, gente) {
 export function panelMsg(s) {
   const dentro = [
     V.T('## 🎤 ' + esc(limpio(s.nombre)) + '\n-# ' + (s.limite ? '👥 Hasta ' + s.limite + ' personas' : '👥 Sin límite de gente')),
-    V.sep(),
-    // ⚖️ cuatro líneas parejas y cortas: en el teléfono no se parten (Dlx: «que sea más simétrico, eso lo hace bonito»)
-    V.T(['🎤 **Turnos** · en tu apodo',
-      '👑 **Líder** · el 🎤1 de la sala',
-      '🗳️ **Votos** · la mayoría decide',
-      '🆘 **Ayuda** · el staff, al toque'].join('\n')),
+    // Dlx, 14/12: las líneas de ayuda se sacan; abajo, directo los botones y los menús
   ];
   if (BANNERS['sala-cypher']) dentro.push(V.galeria({ media: { url: BANNERS['sala-cypher'] }, description: 'Sala de cypher' }));
   const filas = [
