@@ -12568,7 +12568,8 @@ export class Avisos {
       if (ruta === '/drop-chat-reclama') return json(await DCH.reclamar(this, d, Date.now()));
       if (ruta === '/salas-vuelta') return json({ ok: true, n: await SA.vuelta(this, Date.now()), cuenta: await CA.vuelta(this, Date.now()),
         drops: await DCH.vuelta(this, Date.now()), lunes: await DIR.lunes(this, Date.now()),
-        sorpresa: await STD.anunciarSorpresa(this, DIN.CANAL, DIN.ABRIR.desde, Date.now()) });
+        sorpresa: await STD.anunciarSorpresa(this, DIN.CANAL, DIN.ABRIR.desde, Date.now()),
+        encuestas: (await STD.aBandejaEncuestas(this, Date.now())).puestas });
       if (ruta === '/nuevos-reprogramar') return json(await NU.reprogramar(this, d, Date.now()));
       // 🚪 el recibidor: una pregunta y «Lo recibo yo» (sólo del Worker: no están en `RUTAS`). Ver bot/recibidor.js
       if (ruta === '/recibidor-pedir') return json(RC.pedir(this, d, Date.now()));

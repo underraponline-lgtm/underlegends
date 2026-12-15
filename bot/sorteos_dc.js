@@ -113,3 +113,42 @@ export function votoTxt(r, op) {
   if (e === 'ya_votaste' || e === 'ya') return '✅ Ya votaste en esta: el ×2 y El Elegido se votan una sola vez.';
   return 'No pude guardar tu voto: prueba de nuevo.';
 }
+
+// ── 🗳️ LAS ENCUESTAS, A LA CAMPANA DE CADA UNO (15/12/2026) ──────────────────────────────────────────────────────────
+// Dlx, 15/12/2026: *«que [las encuestas] sean en tus avisos, y que de esta forma llega a todos. Mira cómo están haciendo los
+// hilos hasta ahora»*. Cuando se abre una encuesta, un aviso en la bandeja de CADA miembro de DRA (la misma campana de la
+// página, de donde el buzón la lleva a su hilo privado, con «🗳️ Votar»): el ×2, El Elegido y la de la página, a todos; los
+// MES AWARDS de un servidor, sólo a quien puede votarlos (`defs.solo`). Una vez por encuesta (`enc_bandeja` en `estado`).
+
+const TITULO_AVISO = { x2: '⚡ Vota el ×2 de la semana', elegido: '🎯 Vota a El Elegido', pagina: '🌐 ¿Qué te parece la página?' };
+/** El aviso de una encuesta para la campana: `[titulo, cuerpo]`. Pura. */
+export function avisoEncuesta(e, sigla) {
+  const t = TITULO_AVISO[e.tipo] || (e.sv ? '🏟️ Vota los MES AWARDS de ' + opNombre(e.sv, sigla) : '🗳️ Hay una encuesta abierta');
+  const cierra = Date.parse(e.hasta);
+  return [t, 'Ya puedes votar: toca **Votar** acá o hazlo en la página, es el mismo voto.'
+    + (cierra ? ' Cierra el ' + new Date(cierra - 5 * 3600000).toISOString().slice(8, 10) + '/' + new Date(cierra - 5 * 3600000).toISOString().slice(5, 7) + '.' : '')];
+}
+
+/** ⏰ Desde el vigía (cada 5 min): las encuestas abiertas que todavía no llegaron, a la bandeja de cada uno. `{puestas}`. */
+export async function aBandejaEncuestas(o, ahora = Date.now(), sigla) {
+  if (!o.env || !o.env.KV || !o.aBandeja || !o.paseDatos) return { puestas: 0 };
+  let defs = null;
+  try { defs = JSON.parse((await o.env.KV.get('encuestas', { cacheTtl: 300 })) || 'null'); } catch (e) { defs = null; }
+  const ya = new Set(String(o.leer('enc_bandeja') || '').split(',').filter(Boolean));
+  const nuevas = abiertas(defs, ahora).filter((e) => !ya.has(String(e.id)));
+  if (!nuevas.length) return { puestas: 0 };
+  let miembros = [];
+  try { miembros = [...(o.paseDatos().miembros || [])].map(String); } catch (e) { miembros = []; }
+  if (!miembros.length) return { puestas: 0, sin: 'miembros' };
+  let puestas = 0;
+  for (const e of nuevas) {
+    const quienes = e.sv ? ((defs.solo || {})[e.id] || []).map(String).filter((q) => miembros.includes(q)) : miembros;
+    const [titulo, cuerpo] = avisoEncuesta(e, sigla);
+    for (const q of quienes.slice(0, 5000)) { o.aBandeja(q, ('enc:' + e.id).slice(0, 80), 'encuesta', titulo, cuerpo, '/freestyle-rap/', '', ahora); puestas++; }
+    ya.add(String(e.id));
+  }
+  // sólo las que siguen abiertas: la lista no crece sin fin
+  const abiertasIds = new Set(abiertas(defs, ahora).map((e) => String(e.id)));
+  o.guardar('enc_bandeja', [...ya].filter((x) => abiertasIds.has(x)).join(','));
+  return { puestas };
+}

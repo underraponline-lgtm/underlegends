@@ -177,6 +177,8 @@ export const ICONOS = { personal: 'tarjeta', pase: 'pase', tienda: 'tienda', lib
   presento: 'tarjeta',
   // ⚔️ te piden la revancha o tu crew te reclama (bot/regreso.js); 💰 tu cabeza tiene precio; 📍 una plaza que sigues
   llamado: 'libre', cabeza: 'racha', plaza: 'cupo',
+  // 🗳️ una encuesta abierta (bot/sorteos_dc.js `aBandejaEncuestas()`): el ícono del pedido
+  encuesta: 'pedido',
   // 🏁 tu resultado (el logo del servidor del evento, si se sabe), 📊 tu semana (tu carta) y 🎤 un evento a tu hora
   resultado: 'llave', semana: 'rango', tuhora: 'cupo' };
 export const ICONO_V = '1';
@@ -331,6 +333,9 @@ export function accionDe(it) {
   // ✍️ alguien busca una impoescrita (bot/escritas.js): entrar a la cola desde el buzón, el mismo botón de la tabla
   if (tipo === 'escrita') return V.boton('Busco escrita', 'ecr:busco', 3, { emoji: { name: '✍️' } });
   if (tipo === 'pase') return V.boton('Mi Pase', 'pse:pase', 2, { emoji: { name: '🎫' } });
+  // 🗳️ una encuesta abierta (Dlx, 15/12/2026: «que sea en tus avisos, y que de esta forma llega a todos»): «Votar» abre las
+  // encuestas abiertas con su menú (`enc:ver`, el mismo voto que la página)
+  if (tipo === 'encuesta') return [V.boton('Votar', 'enc:ver', 1, { emoji: { name: '🗳️' } }), V.enlace('En la página', HUB + '/freestyle-rap/', '🌐')];
   if (tipo === 'calificar') { const ev = eventoDe(it); return ev ? menuNota(ev) : null; }
   // 📼 «¿Te acuerdas?» (bot/regreso.py): «Ver la batalla» y, según quién la recibe (la clave `nos:<id>:<i|a|ar>`), «Anotarme»
   // al que no juega hace 45 días (el botón del panel De regreso) o «Mis revanchas» al que juega (con la revancha prendida)
