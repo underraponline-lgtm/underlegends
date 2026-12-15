@@ -983,6 +983,10 @@
 "esc_10": [
 "2026-12-03T17:00:00Z",
 "t1"
+],
+"clasico": [
+"2026-12-15T07:28:24Z",
+"prueba"
 ]
 },
 "Adrianex": {
@@ -3320,12 +3324,6 @@
 "DOMINICK DE CHOP": {
 "debut": [
 "2026-11-09T23:27:09Z",
-"prueba"
-]
-},
-"DOMINICK➔ Ganador: CHOP": {
-"debut": [
-"2026-12-13T05:57:43Z",
 "prueba"
 ]
 },
