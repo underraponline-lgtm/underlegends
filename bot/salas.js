@@ -23,10 +23,10 @@ import * as V from './vista.js';
 import { BANNERS } from './banners_dra.js';
 
 export const GUILD = '841017460341604382';
-//: quién puede todo en una sala: Directiva, Admins, Jefe de Área y Host (el equipo de cyphers, cuando exista, se suma acá)
-export const STAFF = ['858495852610715679', '1335780136099774555', '1517215992772694166', '1504250934195388526'];
-//: adónde llegan «Pedir ayuda» y los que salen por votos (╏🪽╏chat-staff de DRA, hasta que exista el control del equipo de cyphers)
-export const AYUDA = '1170905321850540073';
+//: quién puede todo en una sala: Directiva, Admins, Jefe de Área, Host y el equipo de cyphers (el último, de cyphers_area.py)
+export const STAFF = ['858495852610715679', '1335780136099774555', '1517215992772694166', '1504250934195388526', '1582196652779897014'];
+//: adónde llegan «Pedir ayuda» y los que salen por votos: ╏🆘╏ayuda-salas, del equipo de cyphers (herramientas/cyphers_area.py)
+export const AYUDA = '1582196666641944616';
 //: ⏸️ el interruptor: con `false` el grabador puede mandar, pero no se toca ningún apodo ni se publica panel. Prendido con el «Sí» de Dlx, 14/12/2026
 export const PRENDIDO = { si: true };
 export const BAN_MIN = 15;

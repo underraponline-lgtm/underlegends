@@ -66,6 +66,8 @@ MODULOS = ('worker.js', 'avisos.js', 'llave_vivo.js', 'antiraid.js', 'crews.js',
            'recordatorios.js',
            # 🎤 las salas de cypher (14/12/2026): worker.js y avisos.js las importan
            'salas.js',
+           # ⏰ la cuenta atrás de DRA (14/12/2026): la importa avisos.js
+           'cuenta_atras.js',
            # 🎁 `premium_regalos.js` desde el 28/11/2026 (la prueba del Premium y la temporada de los eventos de nuevos): avisos.js
            'premium_regalos.js',
            # 📋 `plantilla_llave.js` desde el 01/12/2026 (la plantilla de llave de `/llave` y del panel fijado): avisos.js

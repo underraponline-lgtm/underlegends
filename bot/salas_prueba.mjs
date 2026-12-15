@@ -84,5 +84,20 @@ else {
   ok((await SA.accion(o, { accion: 'ayu', canal: CANAL, quien: B }, T)).texto.includes('staff'), '«Pedir ayuda» avisa al staff');
 }
 
+// ── ⏰ la cuenta atrás de DRA (bot/cuenta_atras.js) ─────────────────────────────────────────────────────────────────
+const CA = await import('./cuenta_atras.js');
+const fs = await import('node:fs');
+const dia = 86400000, hora = 3600000;
+ok(CA.nombreCuenta(CA.FIN - 17.4 * dia) === '〢⏰〉dias restantes 17' && CA.nombreCuenta(CA.FIN - 1.2 * dia) === '〢⏰〉dias restantes 1',
+  'la cuenta atrás: días mientras falte más de uno');
+ok(CA.nombreCuenta(CA.FIN - 5.5 * hora) === '〢⏰〉horas restantes 5' && CA.nombreCuenta(CA.FIN - 23 * 60000) === '〢⏰〉minutos restantes 25'
+  && CA.nombreCuenta(CA.FIN - 1000) === '〢⏰〉minutos restantes 5' && CA.nombreCuenta(CA.FIN + 1) === '〢⏰〉temporada terminada',
+  'después horas, la última hora de a 5 minutos, y al final «temporada terminada»');
+const fin = /FECHAS = \{'t1': \('[0-9-]+', '([0-9-]+)'\)\}/.exec(fs.readFileSync(new URL('../comun/temporada.py', import.meta.url), 'utf8'));
+ok(fin && new Date(CA.FIN - 5 * hora - 1).toISOString().slice(0, 10) === fin[1], 'el fin es el de comun/temporada.py (la medianoche ET de ese día)', fin && fin[1]);
+let mins = new Set();
+for (let t = CA.FIN - hora + 60000; t < CA.FIN; t += 60000) mins.add(CA.nombreCuenta(t));
+ok(mins.size <= 12, 'la última hora cambia como mucho cada 5 minutos (Discord deja 2 cada 10)', mins.size);
+
 console.log(fallas ? `\n  🔴 salas: ${fallas} mal, ${bien} bien\n` : `\n  ✅ salas: ${bien} bien\n`);
 process.exit(fallas ? 1 : 0);
