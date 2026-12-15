@@ -160,7 +160,7 @@
   "Kuni": 0,
   "Kusoh": 0,
   "Kyss": 1,
-  "LAST": 2,
+  "LAST": 3,
   "LEITAN": 0,
   "LEWITO": 0,
   "LICENCIADO": 0,
@@ -361,5 +361,5 @@
   "yinn": 4
  },
  "tabla": "1576543570645745675",
- "ult": 793
+ "ult": 794
 }

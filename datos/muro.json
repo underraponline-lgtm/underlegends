@@ -90,6 +90,15 @@
 "temporada"
 ]
 },
+"mito": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "colesito": {
 "rg": "B",
 "c": [
@@ -100,15 +109,6 @@
 ]
 },
 "vandu": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"mito": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -329,10 +329,6 @@
 "temporada"
 ]
 },
-"velatz": {
-"rg": "C",
-"c": []
-},
 "caliz": {
 "rg": "D",
 "c": [
@@ -341,6 +337,10 @@
 "servidor",
 "temporada"
 ]
+},
+"velatz": {
+"rg": "C",
+"c": []
 },
 "guess": {
 "rg": "C",
@@ -447,6 +447,15 @@
 "temporada"
 ]
 },
+"last": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "trot": {
 "rg": "D",
 "c": [
@@ -521,15 +530,6 @@
 "xclusivo": {
 "rg": "C",
 "c": []
-},
-"last": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "neo": {
 "rg": "C",
@@ -8782,8 +8782,8 @@
 "tipo": "resnoche",
 "t": "2026-12-15T08:00:00Z",
 "dia": "2026-12-14",
-"eventos": 1,
-"part": 16,
+"eventos": 2,
+"part": 25,
 "campeones": [
 {
 "ev": "El inicio del fin",
@@ -8793,6 +8793,17 @@
 [
 "CJ",
 "cj"
+]
+]
+},
+{
+"ev": "COMPE DE MUERTE",
+"sv": "LKR",
+"ll": 794,
+"quien": [
+[
+"Soulb",
+"soulb"
 ]
 ]
 }
@@ -8811,9 +8822,9 @@
 "ev": 1
 },
 {
-"n": "Bloody",
-"k": "bloody",
-"pts": 5250,
+"n": "Soulb",
+"k": "soulb",
+"pts": 7500,
 "ev": 1
 }
 ],
@@ -8938,7 +8949,7 @@
 "nxuz": 0,
 "okam": 0,
 "velatz": 0,
-"mito": 2,
+"mito": 0,
 "zignos": 1,
 "molusco": 0,
 "guess": 0,
@@ -8971,10 +8982,10 @@
 "dyzz": 0,
 "mats": 6,
 "numberve": 0,
-"soulb": 0,
+"soulb": 1,
 "bna": 2,
 "paria": 0,
-"last": 0,
+"last": 1,
 "masino": 2,
 "teito": 0,
 "keider": 1,
@@ -8998,7 +9009,7 @@
 "kravitz": 1,
 "motera": 1,
 "jj": 0,
-"player": 1,
+"player": 0,
 "ariaxer": 0,
 "jult": 0,
 "jeixder": 1,

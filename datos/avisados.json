@@ -77452,5 +77452,165 @@
    ]
   ],
   "v": 2
+ },
+ "794": {
+  "antes": {
+   "Calíz": [
+    38,
+    41,
+    false
+   ],
+   "DarnBless": [
+    72,
+    90,
+    false
+   ],
+   "Dios": [
+    25,
+    25,
+    false
+   ],
+   "LAST": [
+    57,
+    65,
+    false
+   ],
+   "Mito": [
+    13,
+    13,
+    false
+   ],
+   "Player": [
+    68,
+    84,
+    false
+   ],
+   "Shadow": [
+    83,
+    102,
+    false
+   ],
+   "Soulb": [
+    29,
+    30,
+    false
+   ],
+   "Vilca": [
+    49,
+    54,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "LAST",
+    "Shadow",
+    "LAST"
+   ],
+   [
+    "Dios",
+    "Player",
+    "Dios"
+   ],
+   [
+    "Calíz",
+    "Vilca",
+    "Calíz"
+   ],
+   [
+    "Soulb",
+    "DarnBless",
+    "Soulb"
+   ],
+   [
+    "Soulb",
+    "Mito",
+    "Soulb"
+   ],
+   [
+    "LAST",
+    "Dios",
+    "LAST"
+   ],
+   [
+    "Soulb",
+    "Calíz",
+    "Soulb"
+   ],
+   [
+    "Soulb",
+    "LAST",
+    "Soulb"
+   ]
+  ],
+  "ev_antes": {
+   "Calíz": 51,
+   "DarnBless": 36,
+   "Dios": 40,
+   "LAST": 37,
+   "Mito": 73,
+   "Player": 25,
+   "Shadow": 40,
+   "Soulb": 47,
+   "Vilca": 35
+  },
+  "fecha": "14/12",
+  "nombre": "COMPE DE MUERTE",
+  "num": 794,
+  "participantes": 9,
+  "sello": {
+   "Soulb": "30c01b9ae016:fc80e10c1b4e"
+  },
+  "sv": "LKR",
+  "t": "2026-12-15T00:35:30Z",
+  "tabla": [
+   [
+    "Soulb",
+    "Campeón",
+    7500
+   ],
+   [
+    "LAST",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Dios",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Calíz",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Shadow",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Player",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vilca",
+    "Cuartos",
+    2000
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mito",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

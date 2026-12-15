@@ -82890,5 +82890,142 @@
    "min": 121,
    "v": 1
   }
+ },
+ "794": {
+  "dia": "2026-12-14",
+  "escala": "8-15",
+  "fecha": "14/12",
+  "links": [
+   "https://discord.com/channels/1558611504046153750/1558611505040064607/1582178278423265373"
+  ],
+  "n": 794,
+  "nombre": "COMPE DE MUERTE",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "LAST",
+       "Shadow"
+      ],
+      "LAST",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "Player"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "Calíz",
+       "Vilca"
+      ],
+      "Calíz",
+      ""
+     ],
+     [
+      [
+       "Soulb",
+       "DarnBless",
+       "Mito"
+      ],
+      "Soulb",
+      "triple (3 bandas)"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "LAST",
+       "Dios"
+      ],
+      "LAST",
+      ""
+     ],
+     [
+      [
+       "Soulb",
+       "Calíz"
+      ],
+      "Soulb",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Soulb",
+       "LAST"
+      ],
+      "Soulb",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "LKR",
+  "tabla": [
+   [
+    "Soulb",
+    "Campeón",
+    7500
+   ],
+   [
+    "LAST",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Calíz",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Dios",
+    "Semifinal",
+    3500
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mito",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Player",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Shadow",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vilca",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 49,
+   "v": 1
+  }
  }
 }

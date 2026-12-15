@@ -2781,11 +2781,11 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 13,
+    "ev": 14,
     "oro": 1,
     "ovr": 51,
     "pod": 3,
-    "pts": 56783,
+    "pts": 62033,
     "racha": "0/2",
     "tg": {
      "fin": 3
@@ -4217,6 +4217,18 @@
     "pts": 68750,
     "racha": "0/1"
    },
+   "LKR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   },
    "UFLUC": {
     "duelos": "",
     "ev": 1,
@@ -4672,6 +4684,18 @@
     "racha": "0/0",
     "tg": {
      "llave": true
+    }
+   },
+   "LKR": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 5250,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
     }
    },
    "UFLUC": {
@@ -9898,14 +9922,15 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 11,
+    "ev": 12,
     "oro": 0,
-    "ovr": 47,
-    "pod": 0,
-    "pts": 39116,
-    "racha": "0/0",
+    "ovr": 49,
+    "pod": 1,
+    "pts": 46616,
+    "racha": "1/1",
     "tg": {
      "dv": true,
+     "fin": 1,
      "fund": true
     }
    },
@@ -13048,11 +13073,11 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 5,
+    "ev": 6,
     "oro": 0,
     "ovr": 47,
     "pod": 1,
-    "pts": 25919,
+    "pts": 28919,
     "racha": "0/1",
     "tg": {
      "fin": 1
@@ -15483,11 +15508,11 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 45,
     "pod": 1,
-    "pts": 7013,
+    "pts": 10013,
     "racha": "0/1",
     "tg": {
      "fin": 1
@@ -17558,11 +17583,11 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 9,
+    "ev": 10,
     "oro": 0,
     "ovr": 47,
     "pod": 0,
-    "pts": 32388,
+    "pts": 35388,
     "racha": "0/0"
    },
    "UFLUC": {
@@ -18156,15 +18181,15 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 11,
-    "oro": 0,
-    "ovr": 51,
-    "pod": 4,
-    "pts": 61275,
-    "racha": "1/2",
+    "ev": 12,
+    "oro": 1,
+    "ovr": 52,
+    "pod": 5,
+    "pts": 72525,
+    "racha": "2/2",
     "tg": {
      "dv": true,
-     "fin": 3,
+     "fin": 4,
      "fund": true
     }
    },
@@ -19630,11 +19655,11 @@
    },
    "LKR": {
     "duelos": "",
-    "ev": 4,
+    "ev": 5,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 45,
     "pod": 0,
-    "pts": 12650,
+    "pts": 15650,
     "racha": "0/0"
    },
    "UFLUC": {
