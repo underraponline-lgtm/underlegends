@@ -78,7 +78,7 @@ DATOS.update({
     # 📋 el tablero del equipo (privado): una «sala de control»
     'tablero-nuevos': ('Equipo de nuevos · en línea', 'Panel de nuevos', 'Agendar · avisar · recordar'),
     # 🔁 el tablero del equipo de regreso (bot/regreso_equipo.js)
-    'tablero-regreso': ('Equipo de regreso · los que extrañamos', 'Panel de regreso', 'Dame 5 · textos · volvió'),
+    'tablero-regreso': ('Equipo de regreso · los que extrañamos', 'Panel de regreso', 'Dame 3 · textos · volvió'),
     # 🎤 la sala de cypher: el panel de cada canal de voz (bot/salas.js)
     'sala-cypher': ('Turnos · límite · votos', 'Sala de cypher', 'Rapea tranquilo: la sala se cuida sola'),
 })
@@ -579,7 +579,7 @@ def html_de(k):
  font:800 26px/1 Cartel,sans-serif;font-stretch:120%%;letter-spacing:.08em;color:#E6FBF8}
 .logo{right:44px;top:36px;height:84px}.din,.baj{display:none}
 """
-        pasos = ''.join('<div>%s</div>' % e(x) for x in ('🎯 DAME 5', '📋 TEXTOS', '✅ LE ESCRIBÍ', '🔁 VOLVIÓ'))
+        pasos = ''.join('<div>%s</div>' % e(x) for x in ('🎯 DAME 3', '📋 TEXTOS', '✅ LE ESCRIBÍ', '🔁 VOLVIÓ'))
         cuerpo = ('<div class="arco"></div><div class="arco2"></div><div class="flecha">↺</div><div class="dia">%s</div>'
                   '<div class="t">Panel de<b>regreso</b></div><div class="pasos">%s</div>' % (e(dia), pasos))
     else:

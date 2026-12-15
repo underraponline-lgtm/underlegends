@@ -163,7 +163,8 @@ export async function ciclo(o, d, ahora = Date.now()) {
   guardar(o, s, ahora);
   const cambiados = await apodos(o, s, salieron);
   guardar(o, s, ahora);
-  const panel = s.orden.length && !s.msg ? await pintar(o, s) : 0;
+  // `panel: true` (herramientas/salas_canales.py): se publica aunque la sala esté vacía, para que se vea desde el primer día
+  const panel = (s.orden.length || d.panel) && !s.msg ? await pintar(o, s) : 0;
   return { ok: true, gente: s.orden.length, apodos: cambiados, panel };
 }
 

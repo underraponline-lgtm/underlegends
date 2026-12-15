@@ -44,25 +44,28 @@ else {
   ok(RQ.fichas(o, lista, T) === 22 && RQ.fichas(o, lista, T) === 0, 'las fichas: se escriben una vez y no se reescriben si no cambiaron');
   const a1 = RQ.dame(o, ANA, T);
   const b1 = RQ.dame(o, BEA, T);
-  ok(a1.tanda.length === 5 && b1.tanda.length === 5 && !a1.tanda.some((x) => b1.tanda.some((y) => y.q === x.q)),
-    '«Dame 5»: cinco para cada una, y nunca la misma persona a dos', JSON.stringify([a1.tanda.map((x) => x.q), b1.tanda.map((x) => x.q)]));
+  ok(a1.tanda.length === RQ.TANDA && b1.tanda.length === RQ.TANDA && !a1.tanda.some((x) => b1.tanda.some((y) => y.q === x.q)),
+    '«Dame 3»: tres para cada una, y nunca la misma persona a dos', JSON.stringify([a1.tanda.map((x) => x.q), b1.tanda.map((x) => x.q)]));
   ok(a1.tanda[0].n.startsWith('MC ') && a1.tanda[0].sv === 'FFA', 'la tanda trae la ficha de cada uno');
   ok(RQ.dame(o, ANA, T + 1000).ya === true, 'si tiene pendientes, «Dame 5» le devuelve los suyos (no le da más)');
   ok(RQ.marcar(o, ANA, a1.tanda[0].q, 'escrito', T) && !RQ.marcar(o, ANA, b1.tanda[0].q, 'escrito', T), '«Le escribí» sólo sobre los suyos');
   RQ.marcar(o, ANA, a1.tanda[1].q, 'no', T);
   for (const x of a1.tanda.slice(2)) RQ.marcar(o, ANA, x.q, 'escrito', T);
   const a2 = RQ.dame(o, ANA, T + 2000);
-  ok(a2.nueva && a2.tanda.length === 5 && !a2.tanda.some((x) => a1.tanda.some((y) => y.q === x.q)), 'tanda nueva sin repetir a los de antes');
+  ok(a2.nueva && a2.tanda.length === RQ.TANDA && !a2.tanda.some((x) => a1.tanda.some((y) => y.q === x.q)), 'tanda nueva sin repetir a los de antes');
   for (const x of a2.tanda) RQ.marcar(o, ANA, x.q, 'escrito', T);
-  const a3 = RQ.dame(o, ANA, T + 3000);
-  for (const x of a3.tanda) RQ.marcar(o, ANA, x.q, 'escrito', T);
-  ok(RQ.dame(o, ANA, T + 4000).tope === true, 'a los ' + RQ.TOPE_DIA + ' del día, no le da más');
+  // «Les escribí a todos» marca la tanda entera de un toque; tandas hasta el tope del día
+  let vueltas = 0, todos = '';
+  while (!RQ.dame(o, ANA, T + 3000 + vueltas).tope && vueltas < 20) { todos = JSON.stringify(RQ.accion(o, { accion: 'todos', quien: ANA, roles: DIR }, T)); vueltas++; }
+  ok(/marcados/.test(todos) && RQ.pendientes(o, ANA, T + 3000).length === 0, '«Les escribí a todos»: la tanda entera de un toque');
+  ok(RQ.dame(o, ANA, T + 4000).tope === true && Number(db.prepare('SELECT COUNT(*) AS n FROM rq_asig WHERE de = ?').get(ANA).n) === RQ.TOPE_DIA,
+    'a los ' + RQ.TOPE_DIA + ' del día, no le da más');
   ok(RQ.dame(o, '700000000000000003', T + RQ.SUELTA_H * 3600000 + 1).tanda.some((x) => b1.tanda.some((y) => y.q === x.q)), 'lo que no se marcó en ' + RQ.SUELTA_H + ' h vuelve a la bolsa (le toca a otra)');
   // vuelve a competir uno a quien le escribieron, y otro a quien no
   sql.exec('DELETE FROM regreso_inact WHERE quien IN (?, ?)', a1.tanda[0].q, a1.tanda[1].q);
   ok(RQ.volvieron(o, T + 86400000) === 1, '«volvió» se marca solo: sólo a quien le escribieron (al que dijo que no, no)');
   const rk = RQ.ranking(o);
-  ok(rk[0] && rk[0].de === ANA && rk[0].volvieron === 1 && rk[0].escritos === 14, 'el ranking: quién hizo volver a más', JSON.stringify(rk));
+  ok(rk[0] && rk[0].de === ANA && rk[0].volvieron === 1 && rk[0].escritos === RQ.TOPE_DIA - 1, 'el ranking: quién hizo volver a más', JSON.stringify(rk));
   const ac = RQ.accion(o, { accion: 'dame', quien: '799999999999999999', roles: ['1'] }, T);
   ok(/del equipo de regreso/.test(JSON.stringify(ac)), 'quien no es del equipo no puede usarlo');
 }

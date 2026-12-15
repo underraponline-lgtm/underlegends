@@ -6333,12 +6333,12 @@ export default {
         const yoQ = idDe(i);
         const accQ = String(quien || '');
         const [accion, valorB] = accQ.startsWith('ok-') ? ['ok', accQ.slice(3)] : [accQ, ''];
-        if (!/^(dame|txt|ok|no|rank|ayuda)$/.test(accion)) return aviso('Ese botón ya no anda.');
+        if (!/^(dame|txt|ok|todos|no|rank|ayuda)$/.test(accion)) return aviso('Ese botón ya no anda.');
         const mQ = (i.member && i.member) || {};
         const cuerpoQ = { accion, quien: yoQ, roles: mQ.roles || [], dueno: yoQ === DUENO, valor: valorB || ((i.data && i.data.values) || [])[0],
           yo: String(mQ.nick || (mQ.user && (mQ.user.global_name || mQ.user.username)) || '').slice(0, 32) };
         const trabajoQ = async () => { const r = await alObjeto(env, 'regreso-equipo', cuerpoQ); return r && r.components ? r : V.avisoMsg('No pude: prueba de nuevo.'); };
-        return (accion === 'ok' || accion === 'no') && esEfimero(i) ? actualizarLuego(i, ctx, trabajoQ) : pensandoYEditar(i, ctx, trabajoQ);
+        return (accion === 'ok' || accion === 'no' || accion === 'todos') && esEfimero(i) ? actualizarLuego(i, ctx, trabajoQ) : pensandoYEditar(i, ctx, trabajoQ);
       }
       if (que === 'cyp') {
         const esperarC = frenado(idDe(i), 'click');

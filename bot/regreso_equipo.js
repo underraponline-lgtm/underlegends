@@ -10,11 +10,11 @@
 //   · LOS INACTIVOS son los de `regreso_inact` (bot/nuevos.js `regresoCiclo()`, desde bot/inactivos.py: 45 días o más sin
 //     competir). Con ellos llega una ficha corta (`fichas()`: nombre, eventos de la temporada, último servidor) para que el
 //     texto no sea igual para todos.
-//   · 📋 EL TABLERO (`tableroMsg()`) es FIJO, en el canal del equipo: «Dame 5», «Mis pendientes», «Ranking» y «Cómo se usa».
-//   · 🎯 «DAME 5» le reparte a quien toca 5 inactivos que nadie tiene (`dame()`): nadie le escribe dos veces a la misma
+//   · 📋 EL TABLERO (`tableroMsg()`) es FIJO, en el canal del equipo: «Dame 3», «Ranking» y «Cómo se usa».
+//   · 🎯 «DAME 3» le reparte a quien toca 3 inactivos que nadie tiene (`dame()`): nadie le escribe dos veces a la misma
 //     persona, a quien ya le escribieron no se le vuelve a escribir por `REPITE_DIAS`, y a quien «no quiere», nunca más en la
 //     temporada. Como mucho `TOPE_DIA` por persona del equipo cada 24 h. Lo que no se marcó en `SUELTA_H` horas se suelta.
-//   · 📋 «COPIAR TEXTOS» le manda a quien toca (sólo lo ve él) un texto DISTINTO para cada uno de sus 5 (`textos()`), con su
+//   · 📋 «COPIAR TEXTOS» le manda a quien toca (sólo lo ve él) un texto DISTINTO para cada uno de sus 3 (`textos()`), con su
 //     nombre y su caso, en bloques fáciles de copiar en el celular. ✉️ LOS MANDA LA PERSONA DEL EQUIPO: el bot no manda
 //     privados (bot/recordatorios.js es la única excepción, y es a pedido).
 //   · ✅ «LE ESCRIBÍ» y 🚫 «NO QUIERE». 🔁 «VOLVIÓ» se marca solo (`volvieron()`): a quien le escribieron y en los
@@ -25,7 +25,8 @@ import { BANNERS } from './banners_dra.js';
 
 //: quién puede usar el tablero: Directiva, Admins, Jefe de Área y el rol del equipo (lo agrega herramientas/regreso_area.py)
 export const EQUIPO = ['858495852610715679', '1335780136099774555', '1517215992772694166', '1582200983180542104'];
-export const TANDA = 5;
+//: Dlx, 14/12/2026: de 5 a 3 («para otros quizás sea tedioso… quizás que sea 3»)
+export const TANDA = 3;
 export const TOPE_DIA = 15;
 export const SUELTA_H = 48;
 export const REPITE_DIAS = 30;
@@ -109,7 +110,7 @@ export function pendientes(o, de, ahora = Date.now()) {
 }
 
 /**
- * 🎯 «Dame 5»: si ya tiene pendientes, se los devuelve; si no, le reparte hasta `TANDA` que nadie tiene. `{tanda, tope}`.
+ * 🎯 «Dame 3»: si ya tiene pendientes, se los devuelve; si no, le reparte hasta `TANDA` que nadie tiene. `{tanda, tope}`.
  * Primero los que se fueron hace menos (están más cerca de volver).
  */
 export function dame(o, de, ahora = Date.now()) {
@@ -152,7 +153,7 @@ export function tableroMsg() {
   const dentro = [V.T('## 🔁 Panel de regreso\n-# Los inactivos de la Liga, repartidos entre el equipo. Tú les escribes; ULAYA cuenta quién vuelve.')];
   if (BANNERS['tablero-regreso']) dentro.push(V.galeria({ media: { url: BANNERS['tablero-regreso'] }, description: 'Panel de regreso' }));
   return V.mensaje({ color: V.COLOR.mag, efimero: false, menciones: { parse: [] }, sinVincular: true, dentro, filas: [
-    [V.boton('Dame 5', 'rq:dame', 1, { emoji: { name: '🎯' } }), V.boton('Ranking', 'rq:rank', 2, { emoji: { name: '🏆' } }),
+    [V.boton('Dame 3', 'rq:dame', 1, { emoji: { name: '🎯' } }), V.boton('Ranking', 'rq:rank', 2, { emoji: { name: '🏆' } }),
       V.boton('Cómo se usa', 'rq:ayuda', 2, { emoji: { name: '❔' } })],
   ] });
 }
@@ -166,7 +167,8 @@ export function tandaMsg(r) {
   t.forEach((x, k) => dentro.push(V.seccion('**' + (k + 1) + '. ' + esc(x.n) + '** · <@' + x.q + '>\n-# ' + dias(x.d) + ' sin competir · '
     + x.ev + (x.ev === 1 ? ' evento' : ' eventos') + (x.sv ? ' · último en ' + esc(x.sv) : ''), V.boton('Le escribí', 'rq:ok-' + x.q, 3, { emoji: { name: '✅' } }))));
   return V.mensaje({ color: V.COLOR.mag, efimero: true, menciones: { parse: [] }, dentro, filas: [
-    [V.boton('Copiar textos', 'rq:txt', 1, { emoji: { name: '📋' } })],
+    // ✅ de un toque toda la tanda (Dlx, 14/12: que no se sienta a tarea)
+    [V.boton('Copiar textos', 'rq:txt', 1, { emoji: { name: '📋' } }), V.boton('Les escribí a todos', 'rq:todos', 3, { emoji: { name: '✅' } })],
     { type: 1, components: [{ type: 3, custom_id: 'rq:no', placeholder: '🚫 Marcar a alguien que no quiere volver', min_values: 1, max_values: 1,
       options: t.map((x) => ({ label: String(x.n).slice(0, 100), value: x.q })) }] },
   ] });
@@ -175,7 +177,7 @@ export function tandaMsg(r) {
 /** 📋 Los textos, uno por bloque (en el celular se copian tocando y manteniendo). Pura. */
 export function textosMsg(tanda, yo) {
   const ts = textos(tanda, yo);
-  if (!ts.length) return V.avisoMsg('No tienes a nadie en tu tanda: toca «🎯 Dame 5».');
+  if (!ts.length) return V.avisoMsg('No tienes a nadie en tu tanda: toca «🎯 Dame 3».');
   return V.mensaje({ color: V.COLOR.mag, efimero: true, menciones: { parse: [] }, dentro: [
     V.T('### 📋 Tus textos\n-# Uno distinto para cada uno. Cópialo, pégalo en su privado y cámbiale lo que quieras.'),
     ...ts.map((x, k) => V.T('**' + (k + 1) + '. ' + esc(x.n) + '** · <@' + x.q + '>\n```\n' + x.texto.replace(/```/g, '') + '\n```')),
@@ -184,7 +186,7 @@ export function textosMsg(tanda, yo) {
 
 /** 🏆 El ranking (efímero). Pura. */
 export function rankingMsg(filas) {
-  if (!filas.length) return V.avisoMsg('🏆 Todavía nadie escribió. La primera tanda está en «🎯 Dame 5».');
+  if (!filas.length) return V.avisoMsg('🏆 Todavía nadie escribió. La primera tanda está en «🎯 Dame 3».');
   return V.mensaje({ color: V.COLOR.mag, efimero: true, menciones: { parse: [] }, dentro: [
     V.T('### 🏆 Ranking del equipo de regreso'),
     V.T(filas.map((f, k) => (['🥇', '🥈', '🥉'][k] || '**' + (k + 1) + '.**') + ' <@' + f.de + '> · **' + f.volvieron + '** volvieron · '
@@ -192,14 +194,14 @@ export function rankingMsg(filas) {
   ] });
 }
 
-export const AYUDA = V.avisoMsg('❔ **Cómo se usa**\n1. 🎯 **Dame 5**: te tocan 5 inactivos que nadie más tiene.\n2. 📋 **Copiar textos**: '
+export const AYUDA = V.avisoMsg('❔ **Cómo se usa**\n1. 🎯 **Dame 3**: te tocan 3 inactivos que nadie más tiene.\n2. 📋 **Copiar textos**: '
   + 'un mensaje distinto para cada uno. Mándaselo por privado, desde tu cuenta.\n3. ✅ **Le escribí** cuando lo mandes (o 🚫 si no quiere volver).\n'
   + '4. Si vuelve a competir en ' + VOLVIO_DIAS + ' días, ULAYA lo cuenta para ti en el 🏆 Ranking.\n-# Como mucho ' + TOPE_DIA
   + ' por día. Lo que no marques en ' + SUELTA_H + ' horas vuelve a la lista.');
 
 /**
  * 🎛️ `/regreso-equipo`, del Worker: `{accion, quien, roles, dueno, valor, yo}` → el mensaje (efímero) para quien tocó.
- * Acciones: `dame` · `txt` · `ok` (valor: a quién) · `no` (valor) · `rank` · `ayuda`.
+ * Acciones: `dame` · `txt` · `ok` (valor: a quién) · `todos` · `no` (valor) · `rank` · `ayuda`.
  */
 export function accion(o, d, ahora = Date.now()) {
   if (!puede(d.roles, d.dueno)) return V.avisoMsg('🔒 El panel de regreso es del equipo de regreso.');
@@ -209,11 +211,17 @@ export function accion(o, d, ahora = Date.now()) {
   if (a === 'rank') return rankingMsg(ranking(o));
   if (a === 'dame') return tandaMsg(dame(o, de, ahora));
   if (a === 'txt') return textosMsg(pendientes(o, de, ahora), d.yo);
+  if (a === 'todos') {
+    const t = pendientes(o, de, ahora);
+    for (const x of t) marcar(o, de, x.q, 'escrito', ahora);
+    return V.avisoMsg(t.length ? '🙌 ¡Listo, ' + t.length + ' marcados! Si vuelven a competir, cuentan para ti. Cuando quieras, «🎯 Dame 3» otra vez.'
+      : 'No tienes a nadie en tu tanda: toca «🎯 Dame 3».');
+  }
   if (a === 'ok' || a === 'no') {
     const hecho = marcar(o, de, String(d.valor || ''), a === 'ok' ? 'escrito' : 'no', ahora);
     const quedan = pendientes(o, de, ahora);
     if (!hecho) return tandaMsg({ tanda: quedan, ya: true });
-    if (!quedan.length) return V.avisoMsg('🙌 ¡Tanda lista! Si vuelven a competir, cuentan para ti. Cuando quieras, «🎯 Dame 5» otra vez.');
+    if (!quedan.length) return V.avisoMsg('🙌 ¡Tanda lista! Si vuelven a competir, cuentan para ti. Cuando quieras, «🎯 Dame 3» otra vez.');
     return tandaMsg({ tanda: quedan, ya: true });
   }
   return V.avisoMsg('Ese botón ya no anda.');
