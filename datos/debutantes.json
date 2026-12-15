@@ -446,7 +446,7 @@
    "n": 770,
    "sv": "FDS",
    "vence": "2026-12-15T21:30:07+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Am": {
    "avisado": "2026-11-02",
@@ -5319,7 +5319,7 @@
    "n": 770,
    "sv": "FDS",
    "vence": "2026-12-15T21:30:07+00:00",
-   "vencido": false
+   "vencido": true
   },
   "ZackChess": {
    "avisado": "2026-12-08",
@@ -5332,7 +5332,7 @@
    "n": 770,
    "sv": "FDS",
    "vence": "2026-12-15T21:30:07+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Zamo": {
    "avisado": "2026-11-28",
