@@ -43,7 +43,10 @@ export function resolver(canales) {
     // 🚪 y •「🚪」recibidor, que es para que los nuevos hablen con los recibidores (Dlx, 28/11: «es para que la gente nueva
     // interactúe con los recibidores, aparte de conversación»): ahí también se contesta, pero sin aviso (ya están ahí)
     if (n.endsWith('chatgeneral') || n.endsWith('conversacion') || n.endsWith('dudas') || n.endsWith('recibidor')) r.escucha.add(String(c.id));
-    if (!r.aviso && n.includes('recibidor')) r.aviso = String(c.id);
+    // 🔔 los avisos del bot van al canal privado del equipo (14/12/2026, Dlx: el recibidor es público y para que el staff
+    // salude, «no que el bot spamee mensajes ahí»); el recibidor queda sólo si todavía no existe «avisos-nuevos»
+    if (n.includes('avisosnuevos')) r.aviso = String(c.id);
+    else if (!r.aviso && n.includes('recibidor')) r.aviso = String(c.id);
     if (!eventosHoy && n.endsWith('eventoshoy')) eventosHoy = String(c.id);
     if (!r.eventos && n.endsWith('eventos')) r.eventos = String(c.id);
     if (!r.nuevos && (n.endsWith('eventonuevos') || n.endsWith('eventosnuevos'))) r.nuevos = String(c.id);

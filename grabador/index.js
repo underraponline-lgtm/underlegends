@@ -60,6 +60,8 @@ import { clipDeBatalla } from './clip.js';
 import { armarOyentes, resumenOyentes } from './oyentes.js';
 import { Menciones } from './mencion.js';
 import { AhoraMismo } from './ahora.js';
+// 🎤 las salas de cypher (14/12/2026): quién está en cada una y en qué orden llegó, al Worker (el panel vive allá)
+import { Salas } from './salas.js';
 import { Recibidor, GUILD_DRA as GUILD_RECIBIDOR } from './recibidor.js';
 import { Fallas, motivoDe, textoFalla } from './entrada.js';
 import { Bienvenida, cacheMiembros, filtrarPaquetes } from './bienvenida.js';
@@ -1420,6 +1422,11 @@ client.once(Events.ClientReady, async () => {
   if (E.AHORA !== '0') {
     new AhoraMismo({ client, vigia: VIGIA, clave: claveCiclo(E.DISCORD_TOKEN), anotar }).arrancar();
     anotar('🎧 ahora mismo: prendido (AHORA=0 lo apaga)');
+  }
+  // 🎤 las salas de cypher de DRA (salas.js): el orden de llegada de cada una, para el panel de turnos. `SALAS=0` lo apaga
+  if (E.SALAS !== '0') {
+    new Salas({ client, vigia: VIGIA, clave: claveCiclo(E.DISCORD_TOKEN), anotar }).arrancar();
+    anotar('🎤 salas de cypher: prendido (SALAS=0 lo apaga)');
   }
   if (MENCION) {
     const menciones = new Menciones({ client, token: E.DISCORD_TOKEN, vigia: VIGIA, clave: claveCiclo(E.DISCORD_TOKEN), anotar });

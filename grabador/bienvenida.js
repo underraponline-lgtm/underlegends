@@ -98,7 +98,10 @@ export function resolver(canales) {
     if (c.type === 15) { if (!r.ligas && n.endsWith('ligas')) r.ligas = String(c.id); continue; }
     if (c.type !== 0 && c.type !== 5) continue;
     if (!r.bienvenida && n.endsWith('empiezaaqui')) r.bienvenida = String(c.id);
-    if (!r.aviso && n.includes('recibidor')) r.aviso = String(c.id);
+    // 🔔 los avisos del bot van al canal privado del equipo (14/12/2026, Dlx: el recibidor es público y para que el staff
+    // salude, «no que el bot spamee mensajes ahí»); el recibidor queda sólo si todavía no existe «avisos-nuevos»
+    if (n.includes('avisosnuevos')) r.aviso = String(c.id);
+    else if (!r.aviso && n.includes('recibidor')) r.aviso = String(c.id);
     if (!r.verificar && n.endsWith('verificateaqui')) r.verificar = String(c.id);
     if (!r.nuevos && (n.endsWith('eventonuevos') || n.endsWith('eventosnuevos'))) r.nuevos = String(c.id);
     if (!r.guia && n.endsWith('tutorialguia')) r.guia = String(c.id);
