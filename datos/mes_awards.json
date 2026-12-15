@@ -16892,6 +16892,27 @@
      ],
      "organizador": "",
      "cuentas": {}
+    },
+    "1582466682859950143": {
+     "sv": "ACAD",
+     "nombre": "COMPETENCIA #2 DE LA O.E.P CUP",
+     "mo": "2026-12-15T18:37:38Z",
+     "staff": {
+      "jurado": [
+       "O.E.P"
+      ],
+      "host": [
+       "O.E.P"
+      ],
+      "dj": [
+       "O.E.P"
+      ]
+     },
+     "orgs": [],
+     "organizador": "",
+     "cuentas": {
+      "O.E.P": "817432890807156756"
+     }
     }
    },
    "ver": {
