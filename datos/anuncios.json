@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-15T18:56:58+00:00",
+ "cuando": "2026-12-15T19:28:14+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9808,6 +9808,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "texto": "Ruvick 🇨🇴",
+   "quien": "soy_rubick_96712",
+   "discord_id": "1399489326701871164",
+   "msg_id": "1582477578768224532",
+   "cuando": "2026-12-15T19:20:55"
+  },
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "texto": "Mc Tiago 🇨🇴",
+   "quien": "mctiago_",
+   "discord_id": "1581752998982590500",
+   "msg_id": "1582472083135266917",
+   "cuando": "2026-12-15T18:59:05"
+  },
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "texto": "Dios 🇲🇽",
+   "quien": "dan666._",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1582471981125861499",
+   "cuando": "2026-12-15T18:58:41"
+  },
   {
    "servidor": "ACAD",
    "canal": "📝┇inscripciones-1",
@@ -45780,33 +45807,6 @@
    "discord_id": "1546111597343146044",
    "msg_id": "1569050636031369411",
    "cuando": "2026-11-08T18:07:03"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Number 🇸🇦",
-   "quien": "numbyng",
-   "discord_id": "1310075576991875144",
-   "msg_id": "1569048733574762618",
-   "cuando": "2026-11-08T17:59:29"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Nxuz",
-   "quien": "n_x_u_z_",
-   "discord_id": "1089661639508377630",
-   "msg_id": "1569047237525246155",
-   "cuando": "2026-11-08T17:53:32"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Soul B 🇨🇱",
-   "quien": "sj.2008_",
-   "discord_id": "645308964141137952",
-   "msg_id": "1569046111195373579",
-   "cuando": "2026-11-08T17:49:04"
   }
  ]
 }
