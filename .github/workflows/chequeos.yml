@@ -213,6 +213,7 @@ jobs:
           python herramientas/colores_pais.py --auto
           python bot/generaciones.py --auto
           python bot/roles_elo.py --auto
+          python bot/roles_niveles.py --auto
           # 🗂️ los botones de los foros de DRA (28/11/2026): cómo ascender, los próximos eventos de un socio, cómo entrar a una
           # crew («Pedir entrar» es /crew unirme), la tabla de una liga; sin R2 o sin el dato, un aviso. La otra punta —que lo
           # que se publica sólo usa estos botones— la mira `python bot/foros_dra.py --auto`

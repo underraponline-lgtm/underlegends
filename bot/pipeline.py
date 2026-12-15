@@ -1508,6 +1508,12 @@ def _lo_barato(correr):
         paso('2b8g2d', 'los roles de ELO')
         if not corre(['bot/roles_elo.py', '--ciclo'], callado=True, mostrar=('📈', '⚠️')):
             print('      ⚠️ los roles de ELO fallaron: quedan como estaban')
+    # ── 2b8g2e · ✦ los niveles de oficio (`bot/roles_niveles.py`, Dlx 14/12/2026): Jurado Novato · Intermedio · Pro por
+    # las batallas que juzgó en #veredictos. Nunca frena el ciclo
+    if correr:
+        paso('2b8g2e', 'los niveles de oficio')
+        if not corre(['bot/roles_niveles.py', '--ciclo'], callado=True, mostrar=('✦', '⚠️')):
+            print('      ⚠️ los niveles de oficio fallaron: quedan como estaban')
     # ── 2b8g3 · 🔁 los que vuelven (`bot/regreso.py`, Dlx 28/11/2026): revancha y crew al objeto, la nostalgia del día en
     # #conversacion, el anuncio de la T2 y el push de «a tu hora». SÓLO lo prendido en `ENCENDIDO` (todo apagado: no lee
     # ni escribe nada). El log no lleva nombres ni IDs. Nunca frena el ciclo
