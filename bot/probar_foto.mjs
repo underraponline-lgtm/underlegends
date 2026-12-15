@@ -40,7 +40,8 @@ try {
 const UNO = Object.keys(volcado).find((k) => k.startsWith('d:')).slice(2);
 const CLAVE_UNO = volcado['d:' + UNO];
 const NADIE = '222222222222222222';
-const ROL_PASE = '1531136241171697807';
+// desde el 14/12/2026, el Pase Premium («Pase Premium»; «Pase T» vale igual)
+const ROL_PASE = '1563941336531607575';
 
 let kv, r2, enviados, cdnFalla;
 const nuevoEntorno = () => {

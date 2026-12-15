@@ -2712,7 +2712,7 @@ async function cuentaFoto(req, env) {
   if (usado) {
     const dra = SV_DE('DRA');
     const { miembro } = dra ? await miembroDra(env, dra.guild, u.id) : { miembro: null };
-    pase = !!(miembro && (miembro.roles || []).indexOf(ROL_PASE) >= 0);
+    pase = !!(miembro && conPase(miembro.roles));
   }
   const temporada = temporadaDe(env).toUpperCase();
   const puede = !usado || pase;
@@ -3510,10 +3510,12 @@ const urlAvatar = (id, hash) =>
 // objeto, y la clave tiene que salir del mismo lugar para los dos
 const claveUso = (env, quien) => `foto:${temporadaDe(env)}:${quien}`;
 
-// El rol de DRA que deja cambiarla cuando quiera. Dlx, 20/09/2026.
-const ROL_PASE = '1531136241171697807';
-const tienePase = (i) =>
-  !!(i.member && i.member.roles && i.member.roles.indexOf(ROL_PASE) >= 0);
+// Los roles de DRA que dejan cambiarla cuando quiera: los del Pase Premium (los mismos que `ROLES_PREMIUM` de bot/pase.py).
+// Hasta el 14/12/2026 era el rol «✨ PREMIUM» (1531136241171697807, Dlx 20/09); Dlx: «Pase T y Pase Premium deberían ser lo
+// mismo… ese premium quítalo». «Pase T» lo da Discord a quien paga la suscripción; «Pase Premium», nosotros
+const ROLES_PASE = ['1054496803548049463', '1563941336531607575'];
+const conPase = (roles) => (roles || []).some((r) => ROLES_PASE.includes(String(r)));
+const tienePase = (i) => !!(i.member && conPase(i.member.roles));
 
 /**
  * Bajar la cara de Discord, guardarla en R2 y anotar el uso de la temporada.

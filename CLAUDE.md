@@ -1867,7 +1867,7 @@ son solo de la Competitiva y se quedan en `02_Competitivo/v2/estilos/`.
 
   ⚠️ **Y `/foto` deja que cada uno la cambie, una vez por temporada.** El
   Worker **no necesita el token** para eso: el hash del avatar **viene en el
-  payload que Discord firmó**. Con el rol `1531136241171697807` de DRA se
+  payload que Discord firmó**. Con el Pase Premium («Pase T» o «Pase Premium» de DRA, desde el 14/12/2026) se
   puede cambiar cuando se quiera.
 
   🔴 **EL CDN NO AGRANDA, Y ESTO DECÍA LO CONTRARIO.** La versión anterior de
