@@ -57,6 +57,21 @@ export function panelMsg() {
 }
 
 /** Lo que cambia para quedar con `elegidos`: `{poner, sacar}` (sólo roles de la lista). Pura. */
+/** 🗒️ Quién usó el panel (para que el @everyone diario no le vuelva a sonar: bot/avisos_diario.py le saca el rol temporal
+ *  antes de cada uno). Una fila por persona, en el objeto. */
+export function usoTablas(sql) {
+  sql.exec('CREATE TABLE IF NOT EXISTS pings_uso (quien TEXT PRIMARY KEY, t INTEGER NOT NULL) WITHOUT ROWID');
+}
+export function anotarUso(o, quien, ahora = Date.now()) {
+  if (!/^[0-9]{15,22}$/.test(String(quien || ''))) return false;
+  usoTablas(o.sql);
+  o.sql.exec('INSERT OR IGNORE INTO pings_uso (quien, t) VALUES (?, ?)', String(quien), ahora);
+  return true;
+}
+export const usaron = (o) => { usoTablas(o.sql); return o.sql.exec('SELECT quien FROM pings_uso').toArray().map((f) => f.quien); };
+//: para «olvidarme»
+export const TABLAS_QUIEN = ['pings_uso'];
+
 export function cambios(tiene, elegidos, lista = PINGS) {
   const ids = new Set(lista.map((p) => p.id));
   const t = new Set((tiene || []).filter((r) => ids.has(String(r))));

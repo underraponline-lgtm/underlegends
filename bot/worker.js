@@ -5879,6 +5879,11 @@ export default {
     }
     // 🎤 las salas de cypher (14/12/2026): quién está en cada una y en qué orden llegó, del grabador (grabador/salas.js)
     // 🐉 un chat de un socio se prendió (grabador/drops_chat.js): el objeto decide si suelta un drop salvaje
+    // 🔔 quién usó el panel de avisos (bot/avisos_diario.py, con la clave del ciclo): a ésos se les saca el rol temporal
+    if (camino === '/pings-usaron' && req.method === 'POST') {
+      if (!esCiclo) return new Response('', { status: 403 });
+      return new Response(JSON.stringify(await alObjeto(env, 'pings-usaron', {})), { headers: { 'content-type': 'application/json' } });
+    }
     if (camino === '/drop-chat' && req.method === 'POST') {
       if (!esCiclo) return new Response('', { status: 403 });
       const dD = await req.json().catch(() => ({}));
@@ -6422,6 +6427,8 @@ export default {
         const esperarP = frenado(idDe(i), 'click');
         if (esperarP) return espera(esperarP);
         if (!/^(sel|ok|ver|perfil|genero)$/.test(quien || '')) return aviso('Ese botón ya no anda.');
+        // 🗒️ quien marcó algo queda anotado: el @everyone diario no le vuelve a sonar (bot/avisos_diario.py)
+        if (quien === 'sel' || quien === 'perfil' || quien === 'genero') luego(ctx, alObjeto(env, 'pings-uso', { quien: idDe(i) }));
         return pensandoYEditar(i, ctx, async () => V.avisoMsg(await PG.accion(env, i, quien)));
       }
       if (que === 'rq') {

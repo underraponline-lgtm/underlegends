@@ -1520,6 +1520,12 @@ def _lo_barato(correr):
         paso('2b8g2f', 'ULAYA convoca cyphers')
         if not corre(['bot/cypher_convoca.py', '--ciclo'], callado=True, mostrar=('🎙️', '⚠️')):
             print('      ⚠️ la convocatoria de cyphers falló: queda para la vuelta siguiente')
+    # ── 2b8g2g · 🔔 el @everyone diario de •「🔔」elige-tus-avisos (`bot/avisos_diario.py`, Dlx 15/12/2026): antes, a
+    # quien ya usó el panel le saca el rol temporal; y una vez por día desde las 7 PM ET, hasta la apertura. Nunca frena
+    if correr:
+        paso('2b8g2g', 'el aviso diario de elegir avisos')
+        if not corre(['bot/avisos_diario.py', '--ciclo'], callado=True, mostrar=('🔔', '⚠️')):
+            print('      ⚠️ el aviso diario falló: queda para la vuelta siguiente')
     # ── 2b8g3 · 🔁 los que vuelven (`bot/regreso.py`, Dlx 28/11/2026): revancha y crew al objeto, la nostalgia del día en
     # #conversacion, el anuncio de la T2 y el push de «a tu hora». SÓLO lo prendido en `ENCENDIDO` (todo apagado: no lee
     # ni escribe nada). El log no lleva nombres ni IDs. Nunca frena el ciclo
