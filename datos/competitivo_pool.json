@@ -1848,11 +1848,11 @@
   "tg_c": {
    "bestia": 5,
    "clasico": 5,
-   "dg": 41,
+   "dg": 42,
    "fg": 8,
    "fp": 5,
-   "riv": 49,
-   "venc": 32
+   "riv": 50,
+   "venc": 33
   },
   "tg_p": {
    "paises": 11,
@@ -1860,7 +1860,7 @@
   },
   "nac": {
    "evn": 4,
-   "evi": 35,
+   "evi": 36,
    "com": 3,
    "top": [
     7,
@@ -4564,7 +4564,7 @@
    "fg": 1,
    "fp": 4,
    "mata": 1,
-   "riv": 33,
+   "riv": 34,
    "venc": 15,
    "vengo": 1
   },
@@ -4574,7 +4574,7 @@
   },
   "nac": {
    "evn": 15,
-   "evi": 28,
+   "evi": 29,
    "com": 6,
    "top": [
     1,
@@ -6764,8 +6764,8 @@
   "arc_sv": 72,
   "tg_c": {
    "bestia": 2,
-   "clasico": 3,
-   "dg": 33,
+   "clasico": 4,
+   "dg": 35,
    "fg": 2,
    "fp": 4,
    "mata": 3,
@@ -7598,16 +7598,16 @@
    "dg": 11,
    "fg": 1,
    "fp": 2,
-   "riv": 21,
+   "riv": 22,
    "venc": 11
   },
   "tg_p": {
-   "paises": 10,
+   "paises": 11,
    "paisesg": 6
   },
   "nac": {
    "evn": 4,
-   "evi": 19,
+   "evi": 20,
    "com": 1,
    "top": [
     1,
@@ -10048,21 +10048,21 @@
   "tg_c": {
    "bestia": 2,
    "clasico": 3,
-   "dg": 12,
+   "dg": 13,
    "fg": 1,
    "fp": 2,
    "mata": 1,
-   "riv": 30,
-   "venc": 10,
+   "riv": 31,
+   "venc": 11,
    "vengo": 1
   },
   "tg_p": {
    "paises": 13,
-   "paisesg": 7
+   "paisesg": 8
   },
   "nac": {
    "evn": 7,
-   "evi": 40,
+   "evi": 41,
    "com": 1,
    "top": [
     7,
@@ -10397,7 +10397,7 @@
    "bestia": 1,
    "clasico": 3,
    "dg": 6,
-   "riv": 28,
+   "riv": 29,
    "venc": 6,
    "vengo": 1
   },
@@ -10407,7 +10407,7 @@
   },
   "nac": {
    "evn": 1,
-   "evi": 30,
+   "evi": 31,
    "com": 0,
    "top": [
     3,
@@ -11636,22 +11636,22 @@
   "arc_sv": 67,
   "tg_c": {
    "bestia": 2,
-   "clasico": 3,
-   "dg": 15,
+   "clasico": 4,
+   "dg": 17,
    "fg": 3,
    "fp": 3,
-   "mata": 9,
-   "riv": 27,
-   "venc": 13,
+   "mata": 10,
+   "riv": 28,
+   "venc": 14,
    "vengo": 2
   },
   "tg_p": {
    "paises": 12,
-   "paisesg": 8
+   "paisesg": 9
   },
   "nac": {
    "evn": 2,
-   "evi": 28,
+   "evi": 29,
    "com": 0,
    "top": [
     7,
