@@ -15,12 +15,12 @@
   "GXymA9Pj25A",
   "GhdTIOp-rhc",
   "Heye5aNmWo0",
+  "HhlIbbuwYvM",
   "JOLP0eccRbk",
   "JoGeHpRgdtk",
   "Ruay8MNgAV4",
   "ZSubpERXNgw",
   "a-Va_BBxx_M",
-  "cwYSaukj44k",
   "dzFM6J5I1Vo",
   "fmZaylJK29U",
   "j-AEY6TfCHM",
@@ -29,6 +29,7 @@
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
   "zjrXqcYY5cg",
+  "cwYSaukj44k",
   "g4dtKpKuzIA",
   "20xCTJfTUfA",
   "I9f8DGQHUbM",
@@ -2394,6 +2395,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "HhlIbbuwYvM",
+    "QUÉ ESTRUCTURA 🧠 | Kyss vs CJ #batallasderap #freestyle"
+   ],
    [
     "oIDCezL54RQ",
     "LA FIGURA PERFECTA 🎯 | Bloody vs Vandu #batallasderap #freestyle"
@@ -4861,7 +4866,7 @@
   ],
   "EpY9MEvFIL0": [
    "2026-12-14T02:23:40Z",
-   127
+   128
   ],
   "Epo8qNN9Czo": [
    "2026-12-04T04:53:16Z",
@@ -4885,7 +4890,7 @@
   ],
   "G25RLbfG_dk": [
    "2026-12-14T18:23:50Z",
-   82
+   99
   ],
   "GPNFQE43-Fo": [
    "2026-12-15T02:25:01Z",
@@ -4906,6 +4911,10 @@
   "Heye5aNmWo0": [
    "2026-03-09T18:09:54Z",
    432
+  ],
+  "HhlIbbuwYvM": [
+   "2026-12-15T20:23:40Z",
+   0
   ],
   "Hm6CZUJAXns": [
    "2025-10-18T19:55:47Z",
@@ -5033,7 +5042,7 @@
   ],
   "SgL3h2F4oh0": [
    "2026-12-14T09:24:56Z",
-   30
+   31
   ],
   "SphFIq_8hXE": [
    "2026-12-08T07:23:36Z",
@@ -5381,7 +5390,7 @@
   ],
   "oIDCezL54RQ": [
    "2026-12-15T18:24:26Z",
-   0
+   1
   ],
   "ocdW-Xpf7TM": [
    "2026-12-12T10:53:31Z",
@@ -5906,6 +5915,7 @@
    "MubucqqdKE8"
   ],
   "Kyss": [
+   "HhlIbbuwYvM",
    "R3z_U0aXcdk"
   ],
   "LAST": [
@@ -7768,6 +7778,13 @@
    "DRA",
    [
     "Wachiwa"
+   ]
+  ],
+  "HhlIbbuwYvM": [
+   "QUÉ ESTRUCTURA 🧠 | Kyss vs CJ #batallasderap #freestyle",
+   "DRA",
+   [
+    "Kyss"
    ]
   ],
   "Hm6CZUJAXns": [
@@ -11221,5 +11238,5 @@
    ]
   ]
  },
- "visto": "2026-12-15T20:03:09+00:00"
+ "visto": "2026-12-15T20:33:20+00:00"
 }

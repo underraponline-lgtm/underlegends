@@ -2,7 +2,7 @@
  "hoja": "Ranking Mundial",
  "cabecera": ["#", "País", "Raperos", "Puntos", "Eventos", "🥇", "Mejor", "Pts del mejor"],
  "filas": [
-  [1, "Argentina", 181, 8910275, 1387, 138, "MCO", 577536],
+  [1, "Argentina", 181, 8917025, 1388, 138, "MCO", 577536],
   [2, "Chile", 103, 4808467, 774, 96, "Oasis", 801573],
   [3, "Venezuela", 63, 4321406, 692, 64, "Makmah", 1086530],
   [4, "Colombia", 78, 3948302, 693, 49, "Vandu", 480370],

@@ -8365,21 +8365,6 @@
     "racha": "0/0"
    }
   },
-  "Javier Milei 🇦🇷": {
-   "ACAD": {
-    "duelos": "2/4",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 44,
-    "pod": 1,
-    "pts": 6750,
-    "racha": "1/1",
-    "tg": {
-     "fin": 1,
-     "nuevo": true
-    }
-   }
-  },
   "Jayden": {
    "ACAD": {
     "duelos": "0/1",
@@ -20581,15 +20566,15 @@
   },
   "Zanti": {
    "ACAD": {
-    "duelos": "0/1",
-    "ev": 3,
+    "duelos": "2/5",
+    "ev": 4,
     "oro": 1,
-    "ovr": 46,
-    "pod": 1,
-    "pts": 18183,
-    "racha": "0/1",
+    "ovr": 47,
+    "pod": 2,
+    "pts": 24933,
+    "racha": "1/1",
     "tg": {
-     "fin": 1
+     "fin": 2
     }
    }
   },

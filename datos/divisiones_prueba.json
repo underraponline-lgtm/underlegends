@@ -224,7 +224,7 @@
      [
       [
        -18,
-       "Javier Milei 🇦🇷"
+       "Zanti"
       ],
       [
        15,
@@ -871,27 +871,6 @@
      ]
     ],
     [
-     "Vandu",
-     64,
-     9,
-     5,
-     2,
-     [
-      [
-       16,
-       "Javier Milei 🇦🇷"
-      ],
-      [
-       16,
-       "Leonart"
-      ],
-      [
-       14,
-       "Javier Milei 🇦🇷"
-      ]
-     ]
-    ],
-    [
      "Senticide",
      64,
      5,
@@ -968,6 +947,27 @@
       [
        -18,
        "Majiztral"
+      ]
+     ]
+    ],
+    [
+     "Vandu",
+     62,
+     9,
+     5,
+     2,
+     [
+      [
+       16,
+       "Zanti"
+      ],
+      [
+       16,
+       "Leonart"
+      ],
+      [
+       13,
+       "Zanti"
       ]
      ]
     ],
@@ -1232,7 +1232,7 @@
      2,
      [
       [
-       -15,
+       -14,
        "Leonart"
       ],
       [
@@ -1901,7 +1901,7 @@
        "Vandu"
       ],
       [
-       15,
+       14,
        "Dominick"
       ],
       [
@@ -2819,9 +2819,9 @@
      ]
     ],
     [
-     "Javier Milei 🇦🇷",
-     4,
-     4,
+     "Zanti",
+     3,
+     5,
      5,
      0,
      [
@@ -2907,7 +2907,7 @@
      [
       [
        -15,
-       "Javier Milei 🇦🇷"
+       "Zanti"
       ],
       [
        17,
@@ -5289,19 +5289,6 @@
      ]
     ],
     [
-     "Zanti",
-     0,
-     1,
-     5,
-     0,
-     [
-      [
-       -15,
-       "Dominick"
-      ]
-     ]
-    ],
-    [
      "Zaphyro",
      0,
      1,
@@ -6104,9 +6091,6 @@
   "Gus": [
    793
   ],
-  "Javier Milei 🇦🇷": [
-   798
-  ],
   "Jobaking": [
    798
   ],
@@ -6177,6 +6161,9 @@
   ],
   "Volk": [
    793
+  ],
+  "Zanti": [
+   798
   ],
   "hvnzo": [
    795
@@ -6496,12 +6483,11 @@
   "JUANAN🇦🇷": 978,
   "JZ🇸🇻": 988,
   "Jaber": 976,
-  "Javier Milei 🇦🇷": 1002,
   "Jayden": 982,
   "Jesus": 992,
   "Joaco Zeo": 1000,
   "Joaquín La Profecia 👨🏻‍🍳": 1001,
-  "Jobaking": 903,
+  "Jobaking": 902,
   "Jodnes": 988,
   "Johao": 976,
   "Jose": 974,
@@ -6535,7 +6521,7 @@
   "Karma": 990,
   "Karumailafmasha🇹🇼": 976,
   "Kastigoz": 964,
-  "Keider": 966,
+  "Keider": 965,
   "Kenny": 965,
   "Keozz": 1055,
   "Keplatoo🇪🇸": 979,
@@ -6871,7 +6857,7 @@
   "Valdoza": 914,
   "Valdrax": 989,
   "Valen": 1172,
-  "Vandu": 1089,
+  "Vandu": 1087,
   "Vargas": 989,
   "Velatz": 997,
   "Venus": 976,
@@ -6910,7 +6896,7 @@
   "Zaik": 868,
   "Zamo": 1027,
   "Zanet": 992,
-  "Zanti": 968,
+  "Zanti": 977,
   "Zanz": 977,
   "Zaphyro": 988,
   "Zaza": 1038,
@@ -8619,15 +8605,6 @@
    0,
    0
   ],
-  "Javier Milei 🇦🇷": [
-   0,
-   6750,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
   "Jobaking": [
    0,
    5250,
@@ -8817,6 +8794,15 @@
    0,
    0
   ],
+  "Zanti": [
+   0,
+   6750,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
   "hvnzo": [
    3000,
    0,
@@ -8850,7 +8836,6 @@
   "Ganador semifinal 1": 1875,
   "Ganador semifinal 2": 1250,
   "Gus": 1031,
-  "Javier Milei 🇦🇷": 6750,
   "Jobaking": 5250,
   "Juanpa": 4125,
   "Juasmio": 1031,
@@ -8872,6 +8857,7 @@
   "Vandu": 15375,
   "Vilca": 6000,
   "Volk": 8662,
+  "Zanti": 6750,
   "hvnzo": 3000,
   "ihan 🇲🇽": 1031
  },
