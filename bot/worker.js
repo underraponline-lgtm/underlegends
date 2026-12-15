@@ -59,6 +59,8 @@ import * as REC from './recordatorios.js';
 import * as SA from './salas.js';
 // 🔁 el panel del equipo de regreso (14/12/2026). Ver bot/regreso_equipo.js
 import * as RQ from './regreso_equipo.js';
+// 🔔 el panel de avisos de DRA: cada uno elige sus pings (15/12/2026). Ver bot/pings.js
+import * as PG from './pings.js';
 // 🚪 el recibidor de DRA (28/11/2026): la ruta del grabador y el botón «Lo recibo yo». Todo vive en bot/recibidor.js
 import * as RC from './recibidor.js';
 // 🙋 «preséntate» en DRA (28/11/2026): la ruta del grabador y «Cobrar mi drop». Todo vive en bot/presentate.js
@@ -6329,6 +6331,13 @@ export default {
       // El objeto edita el panel; a quien toca le contesta una línea que sólo ve él. Ver bot/salas.js
       // 🔁 el panel del equipo de regreso (`rq:<acción>`, 14/12/2026): desde el tablero abre su panel aparte; adentro de ese
       // panel, «Le escribí» y «No quiere» lo editan en el lugar, y «Copiar textos» manda otro aparte. Ver bot/regreso_equipo.js
+      // 🔔 el panel de avisos (`pg:<sel|ok|ver>`, 15/12/2026): pone y saca los roles de aviso, y «Listo» saca el temporal
+      if (que === 'pg') {
+        const esperarP = frenado(idDe(i), 'click');
+        if (esperarP) return espera(esperarP);
+        if (!/^(sel|ok|ver)$/.test(quien || '')) return aviso('Ese botón ya no anda.');
+        return pensandoYEditar(i, ctx, async () => V.avisoMsg(await PG.accion(env, i, quien)));
+      }
       if (que === 'rq') {
         const esperarQ = frenado(idDe(i), 'click');
         if (esperarQ) return espera(esperarQ);

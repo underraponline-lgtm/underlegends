@@ -8,6 +8,7 @@ export const BANNERS = {
  "doble": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/b-doble-78ad8aa734.png",
  "doble-2": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/b-doble-2-9977754803.png",
  "drop": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/b-drop-79c5e06953.png",
+ "elegir-avisos": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/b-elegir-avisos-e668baac2b.png",
  "jul-adivina": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/b-jul-adivina-0c673ee688.png",
  "jul-kahoot": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/b-jul-kahoot-6b627ca346.png",
  "jul-recuerdas": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/b-jul-recuerdas-a2f32e1a11.png",

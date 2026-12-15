@@ -79,6 +79,8 @@ DATOS.update({
     'tablero-nuevos': ('Equipo de nuevos · en línea', 'Panel de nuevos', 'Agendar · avisar · recordar'),
     # 🔁 el tablero del equipo de regreso (bot/regreso_equipo.js)
     'tablero-regreso': ('Equipo de regreso · los que extrañamos', 'Panel de regreso', 'Dame 3 · textos · volvió'),
+    # 🔔 el panel de avisos de DRA (bot/pings.js)
+    'elegir-avisos': ('Tú decides qué te suena', 'Elige tus avisos', ''),
     # 🎤 la sala de cypher: el panel de cada canal de voz (bot/salas.js)
     'sala-cypher': ('Turnos · límite · votos', 'Sala de cypher', 'Rapea tranquilo: la sala se cuida sola'),
 })
@@ -582,6 +584,20 @@ def html_de(k):
         pasos = ''.join('<div>%s</div>' % e(x) for x in ('🎯 DAME 3', '📋 TEXTOS', '✅ LE ESCRIBÍ', '🔁 VOLVIÓ'))
         cuerpo = ('<div class="arco"></div><div class="arco2"></div><div class="flecha">↺</div><div class="dia">%s</div>'
                   '<div class="t">Panel de<b>regreso</b></div><div class="pasos">%s</div>' % (e(dia), pasos))
+    elif k == 'elegir-avisos':
+        css += """#c{background:linear-gradient(135deg,#120A1E 0%%,#2A0F3A 55%%,#0B0B12 100%%)}
+.camp{right:120px;top:70px;font:400 300px/1 Anton,sans-serif;color:#F01C8A;opacity:.95;text-shadow:0 0 60px rgba(240,28,138,.55)}
+.ondas{inset:0;background:radial-gradient(circle at 80%% 45%%,rgba(240,28,138,.18) 0 120px,transparent 121px),radial-gradient(circle at 80%% 45%%,transparent 0 190px,rgba(240,28,138,.10) 191px 196px,transparent 197px),radial-gradient(circle at 80%% 45%%,transparent 0 270px,rgba(240,28,138,.07) 271px 276px,transparent 277px)}
+.t{left:76px;top:110px;font:400 118px/.92 Anton,sans-serif;color:#fff}
+.t b{display:block;font-weight:400;color:#FF7BC0}
+.dia{left:80px;top:56px;font:700 28px/1 Barlow,sans-serif;letter-spacing:.26em;color:#FF7BC0}
+.chips{left:80px;bottom:38px;display:flex;gap:10px;flex-wrap:wrap;width:860px}
+.chips div{padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.07);border:2px solid rgba(255,123,192,.35);font:800 17px/1 Cartel,sans-serif;font-stretch:115%%;letter-spacing:.06em;color:#FFE3F1}
+.logo{right:40px;top:28px;height:76px}.din,.baj{display:none}
+"""
+        chips = ''.join('<div>%s</div>' % e(x) for x in ('📢 ANUNCIOS', '⚔️ EVENTOS', '🎯 DINÁMICAS', '🎙️ CYPHERS', '🎮 JUEGOS', '✍️ ESCRITAS', '🎁 DROPS', '🗳️ ENCUESTAS'))
+        cuerpo = ('<div class="ondas"></div><div class="camp">🔔</div><div class="dia">%s</div>'
+                  '<div class="t">Elige tus<b>avisos</b></div><div class="chips">%s</div>' % (e(dia), chips))
     else:
         raise ValueError(k)
     etiqueta = 'Lo hostea ULAYA' if k.startswith('jul-') else 'Dinámica del día'

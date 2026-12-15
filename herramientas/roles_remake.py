@@ -130,7 +130,14 @@ blq(rol('freestyler', '1054571965781921834', R('🎤', 'Freestyler'), 0xFF8C42),
     rol('mas18', '1519722855363772476', '+18'), rol('menos18', '1519722662333517985', '-18'))
 blq('pases')
 blq(rol('d_avisos', '847499147115757578', D('♪', 'AVISOS')))
-blq(rol('ea', '1502542837168734228', 'EA', 0x5865F2), rol('dinamicas', '1579303994860511352', R('🎯', 'Dinámicas'), 0xE41373))
+#: 🔔 los avisos que cada uno elige en el panel de avisos (bot/pings.js), sin color (no pintan el nombre). Y el rol temporal
+#: que Dlx da con Dyno para ver el canal de elegirlos (Dlx, 15/12/2026)
+blq(rol('elegir', None, R('🔔', 'Elegir avisos')),
+    rol('p_anuncios', None, R('📢', 'Anuncios')), rol('p_eventos', None, R('⚔️', 'Eventos')),
+    rol('dinamicas', '1579303994860511352', R('🎯', 'Dinámicas')), rol('p_cyphers', None, R('🎙️', 'Cyphers')),
+    rol('p_juegos', None, R('🎮', 'Juegos de ULAYA')), rol('p_escritas', None, R('✍️', 'Escritas')),
+    rol('p_drops', None, R('🎁', 'Drops y sorteos')), rol('p_encuestas', None, R('🗳️', 'Encuestas')),
+    rol('ea', '1502542837168734228', 'EA'))
 
 #: arriba de todo, en este orden: los bots y los personales (Dlx: «los roles personales van a seguir bastante arriba»)
 ARRIBA = ['1225600073585393764', '1266501645064343575', '1218988520279117874', '1265655444588986483', '1506021592495554753',
