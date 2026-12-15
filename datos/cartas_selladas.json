@@ -903,7 +903,7 @@
   },
   "Jobaking": {
    "competitivo": "121e8c2173f1:a8cac9f8e10a",
-   "pais": "60a249e99375:0692d60fefa4",
+   "pais": "275af95c6463:0692d60fefa4",
    "servidor": "9fa94441b6e3:d5821bf6a6ae:afeeb3",
    "temporada": "37df6f732024:fc80e10c1b4e"
   },
@@ -985,7 +985,7 @@
   },
   "Keider": {
    "competitivo": "a76984362b29:a8cac9f8e10a",
-   "pais": "f94980226dcc:0692d60fefa4",
+   "pais": "b83657d40ef5:0692d60fefa4",
    "servidor": "4f096600f534:d5821bf6a6ae:de63db",
    "temporada": "7c22ac539f16:fc80e10c1b4e"
   },
@@ -2448,5 +2448,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-15T21:41:01+00:00"
+ "cuando": "2026-12-15T21:47:09+00:00"
 }
