@@ -2542,6 +2542,11 @@
     "t1",
     1793029252929
    ],
+   "🐺 LOBO SOLITARIO": [
+    "🐺 LOBO SOLITARIO",
+    "t1",
+    1797293891558
+   ],
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x5",
     "t1",
@@ -3899,6 +3904,13 @@
   }
  },
  "cj": {
+  "pais": {
+   "PRIMER CAMPEÓN": [
+    "PRIMER CAMPEÓN",
+    "t1",
+    1797293891558
+   ]
+  },
   "servidor": {
    "🏅 PODIOS": [
     "🏅 PODIOS",
@@ -3912,8 +3924,13 @@
    ]
   },
   "temporada": {
+   "⭐ PENTACAMPEÓN": [
+    "⭐ PENTACAMPEÓN",
+    "t1",
+    1797293891558
+   ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x4",
+    "👑 CAMPEÓN x5",
     "t1",
     1793029252929
    ],
@@ -8132,6 +8149,11 @@
     "t1",
     1793588669220
    ],
+   "🛫 NÓMADA": [
+    "🛫 NÓMADA",
+    "t1",
+    1797293891558
+   ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
     "t1",
@@ -9955,6 +9977,18 @@
   }
  },
  "kyss": {
+  "pais": {
+   "DA LA CARA": [
+    "DA LA CARA",
+    "t1",
+    1797293891558
+   ],
+   "EMBAJADOR": [
+    "EMBAJADOR",
+    "t1",
+    1797293891558
+   ]
+  },
   "servidor": {
    "🏅 PODIOS": [
     "🏅 PODIOS",
@@ -9973,6 +10007,11 @@
    ]
   },
   "temporada": {
+   "🌍 TROTAMUNDOS": [
+    "🌍 TROTAMUNDOS",
+    "t1",
+    1797293891558
+   ],
    "📅 INFALTABLE": [
     "📅 INFALTABLE",
     "t1",
@@ -19225,6 +19264,11 @@
  },
  "sami": {
   "temporada": {
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1797293891558
+   ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
     "t1",
@@ -21321,6 +21365,11 @@
  },
  "thaniel": {
   "pais": {
+   "DA LA CARA": [
+    "DA LA CARA",
+    "t1",
+    1797293891558
+   ],
    "EMBAJADOR": [
     "EMBAJADOR",
     "t1",
@@ -22925,6 +22974,28 @@
   }
  },
  "volk": {
+  "servidor": {
+   "🏅 PODIOS": [
+    "🏅 PODIOS",
+    "t1",
+    1797293891558
+   ],
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1797293891558
+   ],
+   "🔑 LLAVE DE LA CASA": [
+    "🔑 LLAVE DE LA CASA",
+    "t1",
+    1797293891558
+   ],
+   "🧱 FUNDADOR": [
+    "🧱 FUNDADOR",
+    "t1",
+    1797293891558
+   ]
+  },
   "temporada": {
    "🌍 TROTAMUNDOS": [
     "🌍 TROTAMUNDOS",
@@ -22935,6 +23006,11 @@
     "👑 CAMPEÓN x1",
     "t1",
     1795589363006
+   ],
+   "🔟 DOBLE DÍGITO": [
+    "🔟 DOBLE DÍGITO",
+    "t1",
+    1797293891558
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",

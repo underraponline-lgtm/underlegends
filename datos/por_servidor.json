@@ -961,10 +961,7 @@
     "ovr": 43,
     "pod": 0,
     "pts": 5500,
-    "racha": "0/0",
-    "tg": {
-     "llave": true
-    }
+    "racha": "0/0"
    },
    "FFA": {
     "duelos": "",
@@ -1187,8 +1184,7 @@
     "pts": 3125,
     "racha": "0/0",
     "tg": {
-     "fund": true,
-     "llave": true
+     "fund": true
     }
    },
    "FFA": {
@@ -2313,12 +2309,12 @@
    },
    "DW": {
     "duelos": "",
-    "ev": 3,
+    "ev": 4,
     "oro": 0,
-    "ovr": 45,
+    "ovr": 46,
     "pod": 1,
-    "pts": 8125,
-    "racha": "0/1",
+    "pts": 16787,
+    "racha": "1/1",
     "tg": {
      "fin": 1,
      "fund": true,
@@ -2569,14 +2565,14 @@
   "CJ": {
    "DW": {
     "duelos": "",
-    "ev": 3,
-    "oro": 2,
-    "ovr": 46,
-    "pod": 2,
-    "pts": 14333,
-    "racha": "3/3",
+    "ev": 4,
+    "oro": 3,
+    "ovr": 48,
+    "pod": 3,
+    "pts": 30833,
+    "racha": "4/4",
     "tg": {
-     "fin": 2,
+     "fin": 3,
      "fund": true,
      "llave": true
     }
@@ -3585,12 +3581,12 @@
    },
    "DW": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 2000,
-    "racha": "0/0"
+    "pts": 6125,
+    "racha": "1/1"
    },
    "FFA": {
     "duelos": "11/23",
@@ -4626,11 +4622,11 @@
    },
    "DW": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
     "ovr": 42,
     "pod": 0,
-    "pts": 2000,
+    "pts": 3031,
     "racha": "0/0"
    },
    "FDS": {
@@ -7190,6 +7186,18 @@
     "pts": 4125,
     "racha": "0/0"
    },
+   "DW": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 1031,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   },
    "FFA": {
     "duelos": "2/6",
     "ev": 16,
@@ -8523,12 +8531,12 @@
   "Juanpa": {
    "DW": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 43,
+    "ovr": 44,
     "pod": 1,
-    "pts": 2500,
-    "racha": "1/1",
+    "pts": 6625,
+    "racha": "2/2",
     "tg": {
      "fin": 1
     }
@@ -8552,11 +8560,11 @@
   "Juasmio": {
    "DW": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 3500,
+    "pts": 4531,
     "racha": "0/0"
    },
    "FFA": {
@@ -9450,8 +9458,7 @@
     "pts": 8333,
     "racha": "2/2",
     "tg": {
-     "fin": 2,
-     "llave": true
+     "fin": 2
     }
    },
    "FFA": {
@@ -9768,6 +9775,18 @@
      "fin": 1
     }
    },
+   "DW": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4125,
+    "racha": "1/1",
+    "tg": {
+     "nuevo": true
+    }
+   },
    "FFA": {
     "duelos": "0/1",
     "ev": 10,
@@ -9844,11 +9863,11 @@
    },
    "DW": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 2500,
+    "pts": 3531,
     "racha": "0/0"
    },
    "FDS": {
@@ -14313,6 +14332,18 @@
     "pts": 9750,
     "racha": "0/0"
    },
+   "DW": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 1031,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   },
    "FFA": {
     "duelos": "0/2",
     "ev": 4,
@@ -15622,12 +15653,12 @@
    },
    "DW": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
-    "ovr": 45,
+    "ovr": 46,
     "pod": 2,
-    "pts": 10125,
-    "racha": "2/2",
+    "pts": 11156,
+    "racha": "0/2",
     "tg": {
      "fin": 2,
      "llave": true
@@ -17037,8 +17068,7 @@
     "pts": 2625,
     "racha": "0/0",
     "tg": {
-     "fund": true,
-     "llave": true
+     "fund": true
     }
    },
    "FFA": {
@@ -17118,12 +17148,15 @@
    },
    "DW": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 5250,
-    "racha": "0/0"
+    "ovr": 45,
+    "pod": 1,
+    "pts": 17625,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1
+    }
    },
    "FFA": {
     "duelos": "0/1",
@@ -18557,11 +18590,11 @@
   "Thaniel": {
    "DW": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 3500,
+    "pts": 4531,
     "racha": "0/0"
    },
    "FFA": {
@@ -19288,6 +19321,18 @@
     "pts": 15312,
     "racha": "0/0"
    },
+   "DW": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4125,
+    "racha": "1/1",
+    "tg": {
+     "nuevo": true
+    }
+   },
    "FDS": {
     "duelos": "",
     "ev": 2,
@@ -19665,12 +19710,12 @@
    },
    "DW": {
     "duelos": "",
-    "ev": 3,
+    "ev": 4,
     "oro": 1,
-    "ovr": 46,
+    "ovr": 47,
     "pod": 2,
-    "pts": 11458,
-    "racha": "1/1",
+    "pts": 20120,
+    "racha": "2/2",
     "tg": {
      "fin": 2,
      "fund": true,
@@ -20667,10 +20712,7 @@
     "ovr": 43,
     "pod": 0,
     "pts": 5750,
-    "racha": "0/0",
-    "tg": {
-     "llave": true
-    }
+    "racha": "0/0"
    }
   },
   "afinn": {
@@ -21366,6 +21408,20 @@
     "racha": "1/1",
     "tg": {
      "fin": 1,
+     "nuevo": true
+    }
+   }
+  },
+  "ihan 🇲🇽": {
+   "DW": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 1031,
+    "racha": "0/0",
+    "tg": {
      "nuevo": true
     }
    }

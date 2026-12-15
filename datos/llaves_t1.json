@@ -82674,5 +82674,221 @@
    "min": 7,
    "v": 1
   }
+ },
+ "793": {
+  "dia": "2026-12-14",
+  "escala": "16+",
+  "fecha": "14/12",
+  "links": [
+   "https://discord.com/channels/1300152346189496330/1394905025230147584/1582152635484475505"
+  ],
+  "n": 793,
+  "nombre": "El inicio del fin",
+  "participantes": 16,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Sami",
+       "Prosu",
+       "Juasmio",
+       "LAST"
+      ],
+      "Sami",
+      "triple (4 bandas)"
+     ],
+     [
+      [
+       "Bloody",
+       "Juanpa",
+       "Colesito",
+       "Number VE"
+      ],
+      "Bloody, Juanpa, Colesito",
+      "triple (4 bandas, pasan 3); también pasa: Juanpa / colesito🇨🇴"
+     ],
+     [
+      [
+       "Vandu",
+       "Volk",
+       "Kyss",
+       "ihan 🇲🇽"
+      ],
+      "Vandu, Volk, Kyss",
+      "triple (4 bandas, pasan 3); también pasa: Volk 🇲🇽 / KYSS"
+     ],
+     [
+      [
+       "CJ",
+       "Dios",
+       "Thaniel",
+       "Gus"
+      ],
+      "CJ",
+      "triple (4 bandas)"
+     ]
+    ],
+    "r": "Filtros"
+   },
+   {
+    "b": [
+     [
+      [
+       "Sami",
+       "Colesito"
+      ],
+      "Sami",
+      ""
+     ],
+     [
+      [
+       "CJ",
+       "Kyss"
+      ],
+      "CJ",
+      ""
+     ],
+     [
+      [
+       "Bloody",
+       "Vandu"
+      ],
+      "Bloody",
+      ""
+     ],
+     [
+      [
+       "Volk",
+       "Juanpa"
+      ],
+      "Volk",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Sami",
+       "Bloody"
+      ],
+      "Sami",
+      ""
+     ],
+     [
+      [
+       "CJ",
+       "Volk"
+      ],
+      "CJ",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "CJ",
+       "Sami"
+      ],
+      "CJ",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "DW",
+  "tabla": [
+   [
+    "CJ",
+    "Campeón",
+    10000
+   ],
+   [
+    "Sami",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Bloody",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Volk",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Colesito",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Juanpa",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Kyss",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Vandu",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Dios",
+    "R32",
+    625
+   ],
+   [
+    "Gus",
+    "R32",
+    625
+   ],
+   [
+    "Juasmio",
+    "R32",
+    625
+   ],
+   [
+    "LAST",
+    "R32",
+    625
+   ],
+   [
+    "Number VE",
+    "R32",
+    625
+   ],
+   [
+    "Prosu",
+    "R32",
+    625
+   ],
+   [
+    "Thaniel",
+    "R32",
+    625
+   ],
+   [
+    "ihan 🇲🇽",
+    "R32",
+    625
+   ]
+  ],
+  "ver": {
+   "min": 121,
+   "v": 1
+  }
  }
 }

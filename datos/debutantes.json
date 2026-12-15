@@ -5757,6 +5757,18 @@
    "vence": "2026-12-19T18:35:47+00:00",
    "vencido": false
   },
+  "ihan": {
+   "chat": "2026-12-14",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-14T21:49:43+00:00",
+   "did": "",
+   "evento": "El inicio del fin",
+   "n": 793,
+   "sv": "DW",
+   "vence": "2026-12-21T21:49:43+00:00",
+   "vencido": false
+  },
   "j.nibbana": {
    "avisado": "2026-11-17",
    "chat": "2026-11-17",

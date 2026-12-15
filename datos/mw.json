@@ -148,10 +148,22 @@
     "cond": "paisano",
     "cond_t": "sólo lo caza alguien de su país",
     "mult": 1.3,
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 7750
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Cuartos",
+    "valor": 7750,
+    "caza": {
+     "n": 793,
+     "evento": "El inicio del fin",
+     "sv": "DW",
+     "t": "2026-12-14T21:49:43Z",
+     "por": [
+      {
+       "n": "Bloody",
+       "cobra": 11250
+      }
+     ]
+    }
    },
    {
     "n": "Sin Limites",

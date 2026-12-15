@@ -599,6 +599,15 @@
 "rg": "C",
 "c": []
 },
+"prosu": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "masino": {
 "rg": "B",
 "c": [
@@ -682,15 +691,6 @@
 "temporada"
 ]
 },
-"prosu": {
-"rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "darnbless": {
 "rg": "E",
 "c": [
@@ -732,6 +732,15 @@
 },
 "ariaxer": {
 "rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"kyss": {
+"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -801,14 +810,6 @@
 ]
 },
 "gus": {
-"rg": "D",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"kyss": {
 "rg": "D",
 "c": [
 "competitivo",
@@ -1058,6 +1059,10 @@
 "temporada"
 ]
 },
+"cj": {
+"rg": "",
+"c": []
+},
 "fazer": {
 "rg": "",
 "c": []
@@ -1132,10 +1137,6 @@
 "servidor",
 "temporada"
 ]
-},
-"cj": {
-"rg": "",
-"c": []
 },
 "fin": {
 "rg": "",
@@ -1287,6 +1288,14 @@
 "temporada"
 ]
 },
+"volk": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "senticide": {
 "rg": "",
 "c": []
@@ -1294,13 +1303,6 @@
 "luzzano": {
 "rg": "",
 "c": []
-},
-"volk": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
 },
 "millonario": {
 "rg": "",
@@ -1366,6 +1368,14 @@
 "leiter": {
 "rg": "",
 "c": [
+"servidor",
+"temporada"
+]
+},
+"sami": {
+"rg": "",
+"c": [
+"pais",
 "servidor",
 "temporada"
 ]
@@ -1820,13 +1830,6 @@
 "c": [
 "pais",
 "servidor"
-]
-},
-"sami": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
 ]
 },
 "malva": {
@@ -3016,39 +3019,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-26T06:24:49Z",
-"quien": [
-"OKAM"
-],
-"carta": "competitivo"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-26T06:24:49Z",
-"quien": [
-"LAST"
-],
-"carta": "competitivo"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-27T02:26:49Z",
-"quien": [
-"melomaniaco"
-],
-"carta": "temporada"
-},
-{
-"tipo": "rango",
-"t": "2026-10-27T05:32:44Z",
-"quien": [
-"Kyss"
-],
-"rg": "E",
-"primero": true
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-27T05:32:44Z",
@@ -6605,6 +6575,41 @@
 "de": 83,
 "a": 66,
 "sem": "2026-12-07"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-15T00:16:50Z",
+"quien": [
+"Kyss"
+],
+"carta": "pais"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-15T00:16:50Z",
+"quien": [
+"Volk"
+],
+"carta": "competitivo"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-15T00:16:50Z",
+"quien": [
+"Sami"
+],
+"carta": "pais"
+},
+{
+"tipo": "racha",
+"t": "2026-12-15T00:16:50Z",
+"quien": [
+"Juanpa"
+],
+"ks": [
+"juanpa"
+],
+"racha": 5
 }
 ],
 "noche_antes": {
@@ -7633,107 +7638,6 @@
 }
 },
 "noches": {
-"2026-11-29": {
-"tipo": "resnoche",
-"t": "2026-11-30T08:00:00Z",
-"dia": "2026-11-29",
-"eventos": 4,
-"part": 77,
-"campeones": [
-{
-"ev": "DISCORD TIENE LETRA BORN AGAIN II",
-"sv": "FFA",
-"ll": 728,
-"quien": [
-[
-"OG",
-"og"
-]
-]
-},
-{
-"ev": "ZONA MORTAL",
-"sv": "DDF",
-"ll": 729,
-"quien": [
-[
-"19 FLEIVA WACK",
-"19fleivawack"
-]
-]
-},
-{
-"ev": "CELEBRITY DEATH MATCH Vol. V",
-"sv": "CH",
-"ll": 731,
-"quien": [
-[
-"TONY - DARNBLESS - THO",
-""
-]
-]
-},
-{
-"ev": "qcyo rapeen",
-"sv": "FFA",
-"ll": 735,
-"quien": [
-[
-"Oasis",
-"oasis"
-]
-]
-}
-],
-"suman": [
-{
-"n": "OG",
-"k": "og",
-"pts": 10000,
-"ev": 1
-},
-{
-"n": "Oasis",
-"k": "oasis",
-"pts": 10000,
-"ev": 1
-},
-{
-"n": "Colesito",
-"k": "colesito",
-"pts": 7625,
-"ev": 1
-}
-],
-"suben": [
-{
-"n": "Pcyka",
-"k": "",
-"de": 863,
-"a": 456
-},
-{
-"n": "MD",
-"k": "",
-"de": 917,
-"a": 607
-},
-{
-"n": "Sanito",
-"k": "",
-"de": 637,
-"a": 508
-}
-],
-"sorpresas": [
-{
-"n": "TONY - DARNBLESS - THO",
-"k": "",
-"que": "debut",
-"ev": "CELEBRITY DEATH MATCH Vol. V"
-}
-]
-},
 "2026-11-30": {
 "tipo": "resnoche",
 "t": "2026-12-01T08:00:00Z",
@@ -8871,6 +8775,67 @@
 }
 ],
 "sorpresas": []
+},
+"2026-12-14": {
+"tipo": "resnoche",
+"t": "2026-12-15T08:00:00Z",
+"dia": "2026-12-14",
+"eventos": 1,
+"part": 16,
+"campeones": [
+{
+"ev": "El inicio del fin",
+"sv": "DW",
+"ll": 793,
+"quien": [
+[
+"CJ",
+"cj"
+]
+]
+}
+],
+"suman": [
+{
+"n": "CJ",
+"k": "cj",
+"pts": 10000,
+"ev": 1
+},
+{
+"n": "Sami",
+"k": "sami",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "Bloody",
+"k": "bloody",
+"pts": 5250,
+"ev": 1
+}
+],
+"suben": [
+{
+"n": "Sami",
+"k": "sami",
+"de": 169,
+"a": 137
+},
+{
+"n": "Prosu",
+"k": "prosu",
+"de": 70,
+"a": 63
+},
+{
+"n": "Kyss",
+"k": "kyss",
+"de": 84,
+"a": 77
+}
+],
+"sorpresas": []
 }
 },
 "extra": {
@@ -8951,11 +8916,11 @@
 "snow": 2,
 "six": 8,
 "verc": 0,
-"vandu": 0,
+"vandu": 1,
 "panchok": 10,
 "carlosss": 2,
 "liberia": 1,
-"colesito": 0,
+"colesito": 1,
 "agus": 3,
 "mrstillballin": 5,
 "mco": 0,
@@ -8979,7 +8944,7 @@
 "sinlimites": 0,
 "majiztral": 1,
 "criszj": 0,
-"bloody": 0,
+"bloody": 1,
 "tuca": 0,
 "drexx": 0,
 "cronox": 0,
@@ -9005,7 +8970,7 @@
 "soulb": 0,
 "bna": 2,
 "paria": 0,
-"last": 1,
+"last": 0,
 "masino": 2,
 "teito": 0,
 "keider": 1,
@@ -9042,7 +9007,7 @@
 "richard": 0,
 "1200": 0,
 "nemmiias": 0,
-"kyss": 0,
+"kyss": 1,
 "19fleivawack": 1,
 "artezzy": 0,
 "vallest": 0,
@@ -9060,10 +9025,10 @@
 "noone": 0,
 "soneto": 0,
 "dxg": 0,
-"juanpa": 4,
+"juanpa": 5,
 "aldre": 0,
 "lucky": 0,
-"gus": 3,
+"gus": 0,
 "zetryko": 2,
 "mtz": 0,
 "julix-x": 0,
@@ -9081,9 +9046,9 @@
 "leyenda": 0,
 "blitz": 3,
 "assuan": 0,
-"prosu": 2,
+"prosu": 0,
 "rt": 0,
-"juasmio": 1,
+"juasmio": 0,
 "mosquitrap": 0,
 "scot": 1,
 "akuseru": 0,
@@ -9106,7 +9071,7 @@
 "pomberito": 1,
 "andy": 0,
 "emilioalva": 0,
-"cj": 3,
+"cj": 4,
 "lewito": 0,
 "chase": 4,
 "zeta": 0,
@@ -9167,7 +9132,7 @@
 "mrkude": 0,
 "inku": 1,
 "joshu": 2,
-"volk": 0,
+"volk": 1,
 "kuni": 0,
 "xervoe": 0,
 "saiko": 0,
@@ -9185,7 +9150,8 @@
 "leiter": 1,
 "sainos": 2,
 "mcglock": 0,
-"luzzano": 1
+"luzzano": 1,
+"sami": 1
 },
 "sem": {
 "id": "2026-12-14",

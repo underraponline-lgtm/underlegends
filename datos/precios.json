@@ -536,7 +536,9 @@
   "Rodas": 2400,
   "Sainos": 1700,
   "Paria": 1200,
-  "Six": 1200
+  "Six": 1200,
+  "Volk": 2400,
+  "CJ": 1700
  },
  "rachas": {
   "activas": [
@@ -577,6 +579,12 @@
     "monto": 3100
    },
    {
+    "cabeza": "Juanpa",
+    "racha": 5,
+    "maxima": 5,
+    "monto": 3100
+   },
+   {
     "cabeza": "Kourier",
     "racha": 5,
     "maxima": 5,
@@ -584,12 +592,6 @@
    },
    {
     "cabeza": "Chase",
-    "racha": 4,
-    "maxima": 4,
-    "monto": 2400
-   },
-   {
-    "cabeza": "Juanpa",
     "racha": 4,
     "maxima": 4,
     "monto": 2400
@@ -608,12 +610,6 @@
    },
    {
     "cabeza": "Erik",
-    "racha": 3,
-    "maxima": 3,
-    "monto": 1700
-   },
-   {
-    "cabeza": "Gus",
     "racha": 3,
     "maxima": 3,
     "monto": 1700
@@ -718,6 +714,42 @@
      "nombre": "VS CUP INTERNACIONAL",
      "sv": "FVS",
      "t": "2026-12-13T17:41:05Z"
+    }
+   },
+   {
+    "cabeza": "Juanpa",
+    "racha": 4,
+    "maxima": 4,
+    "monto": 2400,
+    "por": [
+     [
+      "Volk",
+      2400
+     ]
+    ],
+    "ev": {
+     "n": 793,
+     "nombre": "El inicio del fin",
+     "sv": "DW",
+     "t": "2026-12-14T21:49:43Z"
+    }
+   },
+   {
+    "cabeza": "Gus",
+    "racha": 3,
+    "maxima": 3,
+    "monto": 1700,
+    "por": [
+     [
+      "CJ",
+      1700
+     ]
+    ],
+    "ev": {
+     "n": 793,
+     "nombre": "El inicio del fin",
+     "sv": "DW",
+     "t": "2026-12-14T21:49:43Z"
     }
    }
   ]

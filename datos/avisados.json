@@ -77185,5 +77185,272 @@
    ]
   ],
   "v": 2
+ },
+ "793": {
+  "antes": {
+   "Bloody": [
+    33,
+    35,
+    false
+   ],
+   "CJ": [
+    330,
+    154,
+    true
+   ],
+   "Colesito": [
+    11,
+    11,
+    false
+   ],
+   "Dios": [
+    25,
+    25,
+    false
+   ],
+   "Gus": [
+    84,
+    103,
+    false
+   ],
+   "Juanpa": [
+    100,
+    130,
+    false
+   ],
+   "Juasmio": [
+    127,
+    174,
+    false
+   ],
+   "Kyss": [
+    85,
+    104,
+    false
+   ],
+   "LAST": [
+    57,
+    65,
+    false
+   ],
+   "Number VE": [
+    81,
+    100,
+    false
+   ],
+   "Prosu": [
+    71,
+    89,
+    false
+   ],
+   "Sami": [
+    170,
+    292,
+    false
+   ],
+   "Thaniel": [
+    316,
+    119,
+    true
+   ],
+   "Vandu": [
+    12,
+    12,
+    false
+   ],
+   "Volk": [
+    130,
+    180,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Sami",
+    "Prosu",
+    "Sami"
+   ],
+   [
+    "Sami",
+    "Juasmio",
+    "Sami"
+   ],
+   [
+    "Sami",
+    "LAST",
+    "Sami"
+   ],
+   [
+    "Bloody",
+    "Number VE",
+    "Bloody"
+   ],
+   [
+    "Vandu",
+    "ihan 🇲🇽",
+    "Vandu"
+   ],
+   [
+    "CJ",
+    "Dios",
+    "CJ"
+   ],
+   [
+    "CJ",
+    "Thaniel",
+    "CJ"
+   ],
+   [
+    "CJ",
+    "Gus",
+    "CJ"
+   ],
+   [
+    "Sami",
+    "Colesito",
+    "Sami"
+   ],
+   [
+    "CJ",
+    "Kyss",
+    "CJ"
+   ],
+   [
+    "Bloody",
+    "Vandu",
+    "Bloody"
+   ],
+   [
+    "Volk",
+    "Juanpa",
+    "Volk"
+   ],
+   [
+    "Sami",
+    "Bloody",
+    "Sami"
+   ],
+   [
+    "CJ",
+    "Volk",
+    "CJ"
+   ],
+   [
+    "CJ",
+    "Sami",
+    "CJ"
+   ]
+  ],
+  "ev_antes": {
+   "Bloody": 38,
+   "CJ": 8,
+   "Colesito": 55,
+   "Dios": 39,
+   "Gus": 21,
+   "Juanpa": 5,
+   "Juasmio": 6,
+   "Kyss": 13,
+   "LAST": 36,
+   "Number VE": 43,
+   "Prosu": 12,
+   "Sami": 5,
+   "Thaniel": 11,
+   "Vandu": 63,
+   "Volk": 9
+  },
+  "fecha": "14/12",
+  "noche": true,
+  "nombre": "El inicio del fin",
+  "num": 793,
+  "participantes": 16,
+  "sello": {
+   "CJ": ""
+  },
+  "sv": "DW",
+  "t": "2026-12-15T00:04:22Z",
+  "tabla": [
+   [
+    "CJ",
+    "Campeón",
+    10000
+   ],
+   [
+    "Sami",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Bloody",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Volk",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Colesito",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Kyss",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Vandu",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Juanpa",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Prosu",
+    "R32",
+    625
+   ],
+   [
+    "Juasmio",
+    "R32",
+    625
+   ],
+   [
+    "LAST",
+    "R32",
+    625
+   ],
+   [
+    "Number VE",
+    "R32",
+    625
+   ],
+   [
+    "ihan 🇲🇽",
+    "R32",
+    625
+   ],
+   [
+    "Dios",
+    "R32",
+    625
+   ],
+   [
+    "Thaniel",
+    "R32",
+    625
+   ],
+   [
+    "Gus",
+    "R32",
+    625
+   ]
+  ],
+  "v": 2
  }
 }

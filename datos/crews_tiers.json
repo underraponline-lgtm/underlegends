@@ -1,7 +1,152 @@
 {
  "_leeme": "Los tiers de las crews: el de cada una, la semana en curso (la última foto de los puntos de cada persona) y los últimos cambios. Lo escribe bot/crews_tiers.py en el paso 1c; las reglas viven en ese archivo.",
  "avisado": "2026-12-07",
- "dia": {},
+ "dia": {
+  "bloody": [
+   8662,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "cj": [
+   16500,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "colesito": [
+   4125,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "dios": [
+   1031,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "gus": [
+   1031,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "ihan": [
+   1031,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "juanpa": [
+   4125,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "juasmio": [
+   1031,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "kyss": [
+   4125,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "last": [
+   1031,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "numberve": [
+   1031,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "prosu": [
+   1031,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sami": [
+   12375,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "thaniel": [
+   1031,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "vandu": [
+   4125,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "volk": [
+   8662,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
  "duos": {
   "CFM": [
    [
@@ -91,7 +236,29 @@
   ]
  },
  "elo_corregido": "2026-11-17",
- "ev": {},
+ "ev": {
+  "bloody": [
+   793
+  ],
+  "colesito": [
+   793
+  ],
+  "dios": [
+   793
+  ],
+  "juasmio": [
+   793
+  ],
+  "prosu": [
+   793
+  ],
+  "sami": [
+   793
+  ],
+  "vandu": [
+   793
+  ]
+ },
  "hist": [
   [
    "2026-12-07",
@@ -339,7 +506,24 @@
    23625
   ]
  ],
- "pts": {},
+ "pts": {
+  "bloody": 8662,
+  "cj": 16500,
+  "colesito": 4125,
+  "dios": 1031,
+  "gus": 1031,
+  "ihan": 1031,
+  "juanpa": 4125,
+  "juasmio": 1031,
+  "kyss": 4125,
+  "last": 1031,
+  "numberve": 1031,
+  "prosu": 1031,
+  "sami": 12375,
+  "thaniel": 1031,
+  "vandu": 4125,
+  "volk": 8662
+ },
  "sem": "2026-12-14",
  "tier": {
   "Desierto de Atacama": 3,

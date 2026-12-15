@@ -2,13 +2,13 @@
  "_leeme": "Las publicaciones del bot en los foros de DRA (servidores-rap, crews y ligas): de cada una, su hilo, su mensaje, su firma y su imagen en R2. Las escribe bot/foros_dra.py --aplicar (paso 2c2f del ciclo) y con esto EDITA en vez de publicar otra. `info_h`: la huella de paneles/foros/info.json (lo que leen los botones). Vacío hasta que Dlx apruebe la vista previa.",
  "crews": {
   "CFM": {
-   "firma": "2b8bda6c32c88400",
+   "firma": "8d9560b249808040",
    "hilo": "1582142140316647547",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/cfm-8aaf1a7f32.png",
-   "img_h": "8aaf1a7f32",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/cfm-87ce02b6c7.png",
+   "img_h": "87ce02b6c7",
    "mas": [],
    "msg": "1582142140316647547",
-   "t": "2026-12-14T23:09:54Z",
+   "t": "2026-12-15T00:17:36Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -41,13 +41,13 @@
    "titulo": "[FFA] FFA CREW"
   },
   "Follombia": {
-   "firma": "f1c3182c1f11ce06",
+   "firma": "9da177b5e6eaf9f2",
    "hilo": "1576364789414895828",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-dcbdab896a.png",
    "img_h": "dcbdab896a",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2026-12-14T16:56:18Z",
+   "t": "2026-12-15T00:17:29Z",
    "tags": [
     "1576364129797546093"
    ],
@@ -132,13 +132,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "4ad2eac0c98e46c8",
+   "firma": "9e73d91562d17b37",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-069b707cba.png",
    "img_h": "069b707cba",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-14T16:56:21Z",
+   "t": "2026-12-15T00:17:32Z",
    "tags": [
     "1576364129797546093"
    ],
@@ -156,7 +156,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "f670ed73ce10dc62",
+ "info_h": "1bd26cdf66de7e44",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "d57d32e0d8918924",
@@ -343,13 +343,13 @@
    "titulo": "[LKR] Champions League"
   },
   "lkr-fms-argentina": {
-   "firma": "640b1690e57d8e45",
+   "firma": "f99555e69b2dfb64",
    "hilo": "1577822576695189576",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsargentina-a8d5ecbf78.png",
-   "img_h": "a8d5ecbf78",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsargentina-9488c1ba66.png",
+   "img_h": "9488c1ba66",
    "mas": [],
    "msg": "1577822576695189576",
-   "t": "2026-12-14T23:09:49Z",
+   "t": "2026-12-15T00:17:27Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
@@ -390,13 +390,13 @@
    "titulo": "[LKR] FMS Plaza Underground"
   },
   "snake-generations": {
-   "firma": "0b3887e62b3df4e5",
+   "firma": "27ff2f3bd1d7a7d8",
    "hilo": "1576364251445075999",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakegenerations-aa4ae55d1f.png",
-   "img_h": "aa4ae55d1f",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakegenerations-e4e66c10eb.png",
+   "img_h": "e4e66c10eb",
    "mas": [],
    "msg": "1576364251445075999",
-   "t": "2026-12-14T23:09:43Z",
+   "t": "2026-12-15T00:17:23Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193831",
@@ -504,26 +504,26 @@
    "titulo": "[DDF] Dimensión del Freestyle"
   },
   "DDS": {
-   "firma": "f92c21478a0812a5",
+   "firma": "174d2d02aba1f8df",
    "hilo": "1576365349841010940",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/dds-944b4b678f.png",
    "img_h": "944b4b678f",
    "mas": [],
    "msg": "1576365349841010940",
-   "t": "2026-12-09T23:05:09Z",
+   "t": "2026-12-15T00:17:40Z",
    "tags": [
     "1501024637276917831"
    ],
    "titulo": "[DDS] Discord Style"
   },
   "DW": {
-   "firma": "ac8459dd0ef70bbb",
+   "firma": "b2e2ca983384b0a0",
    "hilo": "1576365746517311569",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/dw-9db9050283.png",
    "img_h": "9db9050283",
    "mas": [],
    "msg": "1576365746517311569",
-   "t": "2026-12-14T22:08:25Z",
+   "t": "2026-12-15T00:17:43Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -692,18 +692,18 @@
    "titulo": "[WOF] World Of Freestyle"
   },
   "_fijo": {
-   "firma": "85c64cbe9d2ecd4b",
+   "firma": "3547648a0ecf393d",
    "hilo": "1576365050703118548",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fijo-10672a8aa2.png",
    "img_h": "10672a8aa2",
    "mas": [],
    "msg": "1576365050703118548",
-   "t": "2026-12-12T16:35:54Z",
+   "t": "2026-12-15T00:17:38Z",
    "tags": [
     "1501625168030863500"
    ],
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-14T23:10:04Z"
+ "t": "2026-12-15T00:17:44Z"
 }
