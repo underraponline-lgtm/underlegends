@@ -1,6 +1,7 @@
-// 🎤 La prueba de las salas de cypher (bot/salas.js, 14/12/2026): el orden de llegada y el turno, el panel (dentro de los
-// topes de Discord, sin que suene nadie), lo que puede el líder y lo que no, la votación por mayoría (sale y no puede volver
-// por un rato) y que el permiso se saque solo. Con una base de verdad (node:sqlite) y un Discord de mentira.
+// 🎤 La prueba de las salas de cypher (bot/salas.js, 14/12/2026): el turno en el apodo («🎤1 · Valen», sólo a quien le cambia
+// y de vuelta al suyo al salir), el panel fijo (dentro de los topes de Discord, sin que suene nadie, publicado una vez), lo que
+// puede el líder y lo que no, la votación por mayoría (sale y no puede volver por un rato) y que el permiso se saque solo.
+// Con una base de verdad (node:sqlite) y un Discord de mentira.
 import * as SA from './salas.js';
 import * as V from './vista.js';
 
@@ -13,17 +14,15 @@ const entra = (m) => { const r = V.medir(m); return r.problemas.length ? r.probl
 const [A, B, C, D] = ['700000000000000001', '700000000000000002', '700000000000000003', '700000000000000004'];
 const CANAL = '710000000000000001';
 
-// ── el orden ──────────────────────────────────────────────────────────────────────────────────────────────────────
-let r = SA.reordenar([], 0, [{ q: B, t: 2 }, { q: A, t: 1 }]);
-ok(r.orden.join() === [A, B].join() && r.turno === 0, 'el orden es el de llegada: el primero es el líder');
-r = SA.reordenar([A, B, C], 1, [{ q: A, t: 1 }, { q: C, t: 3 }, { q: D, t: 9 }]);
-ok(r.orden.join() === [A, C, D].join() && r.orden[r.turno] === C, 'si se va al que le tocaba, le toca al que seguía; el nuevo, al final', JSON.stringify(r));
-ok(SA.limpio('【🎧】cypher intermedio') === 'cypher intermedio', 'el nombre del canal sin la decoración');
-const vacio = SA.panelMsg({ nombre: 'cypher general', orden: [], nombres: {} });
-ok(!entra(vacio) && V.textoV2(vacio).includes('Nadie en la sala'), 'la sala vacía: lo dice, sin botones');
-const lleno = SA.panelMsg({ nombre: '【🎙️】cypher general', orden: [A, B, C], nombres: { [A]: 'Uno', [B]: 'Dos', [C]: 'Tres' }, turno: 1, limite: 6 });
-ok(!entra(lleno) && V.textoV2(lleno).includes('Le toca a **Dos**') && JSON.stringify(lleno).includes('cyp:vot')
-  && JSON.stringify(lleno.allowed_mentions) === '{"parse":[]}', 'el panel: a quién le toca, el líder, los botones y nadie suena', entra(lleno));
+// ── lo puro ───────────────────────────────────────────────────────────────────────────────────────────────────────
+ok(SA.reordenar([], [{ q: B, t: 2 }, { q: A, t: 1 }]).join() === [A, B].join(), 'el orden es el de llegada: el primero es el líder');
+ok(SA.reordenar([A, B, C], [{ q: A, t: 1 }, { q: C, t: 3 }, { q: D, t: 9 }]).join() === [A, C, D].join(), 'si alguien se va, los de atrás suben; el nuevo, al final');
+ok(SA.APODO(1, 'Valen') === '🎤1 · Valen' && [...SA.APODO(12, 'x'.repeat(60))].length <= 32, 'el apodo «🎤1 · Valen», nunca más de 32');
+ok(SA.sinTurno('🎤3 · Dash') === 'Dash' && SA.sinTurno('Dash') === 'Dash', 'el apodo sin el turno');
+ok(SA.limpio('【🎧】cypher intermedio') === 'Cypher intermedio', 'el nombre del canal sin la decoración');
+const panel = SA.panelMsg({ nombre: '【🎙️】cypher general', limite: 6 });
+ok(!entra(panel) && JSON.stringify(panel).includes('cyp:vot') && JSON.stringify(panel.allowed_mentions) === '{"parse":[]}'
+  && V.textoV2(panel).includes('Hasta 6'), 'el panel fijo: entra en Discord, con el límite, y nadie suena', entra(panel));
 
 let DatabaseSync = null;
 try { ({ DatabaseSync } = await import('node:sqlite')); } catch (e) { DatabaseSync = null; }
@@ -36,25 +35,39 @@ else {
   globalThis.fetch = async (u, op = {}) => {
     const ruta = String(u).replace('https://discord.com/api/v10', '');
     pedidos.push([(op.method || 'GET'), ruta, op.body ? JSON.parse(op.body) : null]);
-    if (ruta.startsWith('/guilds/') && ruta.includes('/members/') && (op.method || 'GET') === 'GET') return new Response(JSON.stringify({ roles: [] }));
+    if (ruta.includes('/members/') && (op.method || 'GET') === 'GET') return new Response(JSON.stringify({ roles: [] }));
     return new Response(JSON.stringify({ id: '720000000000000001' }));
   };
-  ok((await SA.ciclo(o, { c: CANAL, gente: [] })).apagado === true, 'apagado: no publica nada hasta el OK');
+  const apodosDe = () => Object.fromEntries(pedidos.filter((p) => p[0] === 'PATCH' && p[1].includes('/members/') && p[2] && 'nick' in p[2])
+    .map((p) => [p[1].split('/').pop(), p[2].nick]));
+  ok((await SA.ciclo(o, { c: CANAL, gente: [] })).apagado === true, 'apagado: no toca nada hasta el OK');
   SA.PRENDIDO.si = true;
   const T = Date.UTC(2026, 11, 20, 2);
-  const gente = [{ q: A, n: 'Uno', t: 1 }, { q: B, n: 'Dos', t: 2 }, { q: C, n: 'Tres', t: 3 }, { q: D, n: 'Cuatro', t: 4 }];
-  r = await SA.ciclo(o, { c: CANAL, n: 'cypher general', gente }, T);
-  ok(r.ok && r.gente === 4 && pedidos.some((p) => p[0] === 'POST' && p[1] === '/channels/' + CANAL + '/messages'), 'llega gente: el panel se publica en el chat del canal de voz');
+  const gente = [{ q: A, n: 'Uno', k: '', t: 1 }, { q: B, n: 'Dos', k: 'Doscito', t: 2 }, { q: C, n: 'Tres', k: '🎤7 · Trecito', t: 3 }, { q: D, n: 'Cuatro', t: 4 }];
+  const r = await SA.ciclo(o, { c: CANAL, n: 'cypher general', gente }, T);
+  let ap = apodosDe();
+  ok(r.ok && ap[A] === '🎤1 · Uno' && ap[B] === '🎤2 · Doscito' && ap[C] === '🎤3 · Trecito' && ap[D] === '🎤4 · Cuatro',
+    'al entrar: cada uno con su número en el apodo (sobre su apodo de siempre)', JSON.stringify(ap));
+  ok(pedidos.filter((p) => p[0] === 'POST' && p[1] === '/channels/' + CANAL + '/messages').length === 1, 'el panel se publica una vez');
   pedidos.length = 0;
   await SA.ciclo(o, { c: CANAL, n: 'cypher general', gente }, T + 1000);
-  ok(pedidos.length === 1 && pedidos[0][0] === 'PATCH', 'el siguiente cambio EDITA el panel (no publica otro)');
+  ok(pedidos.length === 0, 'si nada cambió, no se toca nada (ni apodos ni panel)', JSON.stringify(pedidos.map((p) => p.slice(0, 2))));
+  pedidos.length = 0;
+  await SA.ciclo(o, { c: CANAL, n: 'cypher general', gente: gente.filter((g) => g.q !== B) }, T + 2000);
+  ap = apodosDe();
+  ok(ap[B] === 'Doscito' && ap[C] === '🎤2 · Trecito' && ap[D] === '🎤3 · Cuatro' && !(A in ap),
+    'se va el 2: recupera su apodo, los de atrás suben y al 1 no se lo toca', JSON.stringify(ap));
+  ok(!pedidos.some((p) => p[0] !== 'PATCH' || !p[1].includes('/members/')), 'el panel no se edita con las entradas y salidas');
+  await SA.ciclo(o, { c: CANAL, n: 'cypher general', gente }, T + 3000);   // vuelve el 2: al final
   ok((await SA.accion(o, { accion: 'mez', canal: CANAL, quien: B }, T)).texto.includes('líder'), 'mezclar es del líder: otro no puede');
-  ok((await SA.accion(o, { accion: 'sig', canal: CANAL, quien: A }, T)).texto.includes('Dos'), '«Siguiente» del líder: le toca a Dos');
   ok((await SA.accion(o, { accion: 'lim', canal: CANAL, quien: C, valor: '6' }, T)).texto.includes('líder'), 'el límite lo elige el líder');
   pedidos.length = 0;
   ok((await SA.accion(o, { accion: 'lim', canal: CANAL, quien: A, valor: '6' }, T)).texto.includes('6')
     && pedidos.some((p) => p[0] === 'PATCH' && p[1] === '/channels/' + CANAL && p[2].user_limit === 6), 'el líder pone el límite y el canal cambia');
-  ok((await SA.accion(o, { accion: 'sig', canal: CANAL, quien: '799999999999999999' }, T)).texto.includes('Entra al canal'), 'quien no está en la sala no toca nada');
+  pedidos.length = 0;
+  ok((await SA.accion(o, { accion: 'sal', canal: CANAL, quien: A }, T)).texto.includes('🎤4') && apodosDe()[A] === '🎤4 · Uno',
+    '«Saltar mi turno»: pasa al final y su apodo lo dice', JSON.stringify(apodosDe()));
+  ok((await SA.accion(o, { accion: 'sal', canal: CANAL, quien: '799999999999999999' }, T)).texto.includes('Entra al canal'), 'quien no está en la sala no toca nada');
   // la votación: 4 en la sala, para sacar a D hacen falta 3 (la mayoría de los otros 3, y al menos 3)
   ok((await SA.accion(o, { accion: 'vot', canal: CANAL, quien: A, valor: D }, T)).texto.includes('1 de 3'), 'un voto: 1 de 3');
   ok((await SA.accion(o, { accion: 'vot', canal: CANAL, quien: A, valor: D }, T)).texto.includes('1 de 3'), 'votar dos veces no suma');
@@ -63,7 +76,7 @@ else {
   pedidos.length = 0;
   const fin = await SA.accion(o, { accion: 'vot', canal: CANAL, quien: C, valor: D }, T);
   ok(fin.texto.includes('sale') && pedidos.some((p) => p[0] === 'PATCH' && p[1].endsWith('/members/' + D) && p[2].channel_id === null)
-    && pedidos.some((p) => p[0] === 'PUT' && p[1] === '/channels/' + CANAL + '/permissions/' + D), 'con la mayoría: lo desconecta y no puede volver a la sala', JSON.stringify(pedidos.map((p) => p.slice(0, 2))));
+    && pedidos.some((p) => p[0] === 'PUT' && p[1] === '/channels/' + CANAL + '/permissions/' + D), 'con la mayoría: lo desconecta y no puede volver a la sala');
   pedidos.length = 0;
   ok((await SA.vuelta(o, T + 5 * 60000)) === 0 && (await SA.vuelta(o, T + (SA.BAN_MIN + 1) * 60000)) === 1
     && pedidos.some((p) => p[0] === 'DELETE' && p[1] === '/channels/' + CANAL + '/permissions/' + D), 'a los ' + SA.BAN_MIN + ' minutos vuelve a poder entrar (y no antes)');

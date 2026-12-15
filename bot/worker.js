@@ -6327,7 +6327,7 @@ export default {
         const esperarC = frenado(idDe(i), 'click');
         if (esperarC) return espera(esperarC);
         const yoC = idDe(i);
-        if (!/^(sig|mez|sal|lim|vot|ayu)$/.test(quien || '')) return aviso('Ese botón ya no anda.');
+        if (!/^(mez|sal|lim|vot|ayu)$/.test(quien || '')) return aviso('Ese botón ya no anda.');
         return pensandoYEditar(i, ctx, async () => V.avisoMsg(((await alObjeto(env, 'sala-accion', { accion: quien, canal: i.channel_id, quien: yoC,
           roles: (i.member && i.member.roles) || [], valor: ((i.data && i.data.values) || [])[0], dueno: yoC === DUENO })) || {}).texto || 'No pude: prueba de nuevo.'));
       }

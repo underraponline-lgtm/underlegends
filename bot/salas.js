@@ -1,23 +1,23 @@
-// 🎤 LAS SALAS DE CYPHER: CADA CANAL DE VOZ CON SU PANEL (14/12/2026).
+// 🎤 LAS SALAS DE CYPHER: EL TURNO EN EL APODO Y UN PANEL FIJO POR SALA (14/12/2026).
 //
 // Dlx, 14/12/2026: *«que cada canal de voz tenga su panel… como si el canal fuese tuyo… si la mayoría vota que quiere sacar a
-// alguien del canal temporalmente, lo hace… en el cypher, si alguien se une, que se muestre su turno al rapear: el líder es el
-// número 1, el segundo que se une es el 2… un botón de randomizar turnos… limitar el canal… para que la misma gente modere sus
-// canales sin la necesidad de un mod… la opción de reportar, ayuda»*. El objetivo: que la gente se una y se sienta segura de
-// rapear tranquila.
+// alguien del canal temporalmente, lo hace… el líder es el número 1, el segundo que se une es el 2… un botón de randomizar
+// turnos… limitar el canal… para que la misma gente modere sus canales sin la necesidad de un mod… reportar, ayuda»*. Y al ver
+// el primer panel: *«que detecte en vivo quién es el siguiente, eso va a ocupar bastante. No hace eso. Me refería en el apodo…
+// dentro del canal de voz»* → el turno va en el APODO, «🎤1 · Valen», y el panel no se edita con cada entrada.
 //
 // CÓMO ANDA:
-//   · EL GRABADOR (grabador/salas.js, que ya ve los estados de voz) manda quién está en cada sala y en qué orden llegó
-//     (`/sala` → `ciclo()`). Acá se guarda el orden, el turno y el panel: UN mensaje por sala, en el chat del canal de voz,
-//     que se EDITA (nunca uno por cambio).
-//   · LOS BOTONES (`cyp:<acción>`, en bot/worker.js) llegan a `accion()`: el panel lo edita el objeto y a quien toca le
-//     contesta una línea que sólo ve él.
-//   · 👑 EL LÍDER ES EL PRIMERO QUE ENTRÓ: elige el límite y mezcla los turnos. «Siguiente» lo toca el líder o a quien le toca.
-//     El staff (`STAFF`) puede todo.
+//   · EL GRABADOR (grabador/salas.js) manda, cuando cambia quién está, la gente de cada sala con su hora de llegada y su apodo
+//     (`/sala` → `ciclo()`). Acá se guarda el orden y se le pone a cada uno su número en el apodo (`APODO`), sólo a quien le
+//     cambió. Quien sale recupera el apodo que tenía al entrar (`b`). Si alguien se va, los de atrás suben un número.
+//   · 👑 EL 🎤1 ES EL LÍDER: elige el límite y mezcla los turnos. El staff (`STAFF`) puede todo.
+//   · EL PANEL es UN mensaje fijo por sala, en el chat del canal de voz: se publica la primera vez y sólo se edita si cambia el
+//     límite. Los botones (`cyp:<acción>`, en bot/worker.js) llegan a `accion()`.
 //   · 🗳️ VOTAR PARA SACAR: cada uno de la sala vota una vez por persona; con la mayoría de los demás (y al menos `VOTOS_MIN`),
 //     ULAYA la desconecta y no puede volver a ESA sala por `BAN_MIN` minutos (un permiso del canal que `vuelta()` saca solo).
 //     Queda anotado en el canal de ayuda. Al staff no se lo saca por votos.
 //   · 🆘 PEDIR AYUDA: avisa en el canal del staff (`AYUDA`) quién pide y quién está en la sala.
+// ⚠️ A quien tiene un rol más alto que ULAYA (o al dueño del servidor) Discord no deja cambiarle el apodo: se sigue sin él.
 // ⚠️ Nada por DM. ⚠️ Los nombres y los IDs de la sala viven sólo acá (no van a la página ni al repo).
 import * as V from './vista.js';
 import { BANNERS } from './banners_dra.js';
@@ -27,7 +27,7 @@ export const GUILD = '841017460341604382';
 export const STAFF = ['858495852610715679', '1335780136099774555', '1517215992772694166', '1504250934195388526'];
 //: adónde llegan «Pedir ayuda» y los que salen por votos (╏🪽╏chat-staff de DRA, hasta que exista el control del equipo de cyphers)
 export const AYUDA = '1170905321850540073';
-//: ⏸️ apagado hasta el OK de Dlx (14/12/2026): el grabador ya manda, pero ningún panel se publica. Se prende acá y se despliega el Worker
+//: ⏸️ apagado hasta el OK de Dlx (14/12/2026): el grabador puede mandar, pero no se toca ningún apodo ni se publica panel
 export const PRENDIDO = { si: false };
 export const BAN_MIN = 15;
 export const VOTOS_MIN = 3;
@@ -38,6 +38,11 @@ const SNOW = /^[0-9]{15,22}$/;
 const CONECTAR = 1 << 20;
 const esc = (s) => String(s || '').replace(/([\\*_~|`>])/g, '\\$1');
 
+/** 🎤 El apodo con el turno (Dlx eligió «🎤1 · Valen»), dentro de los 32 de Discord. Pura. */
+export const APODO = (n, nombre) => { const p = '🎤' + n + ' · '; return p + [...String(nombre || 'MC')].slice(0, 32 - [...p].length).join('').trim(); };
+/** El apodo sin el turno, por si ya lo traía (un reinicio, o el que puso ULAYA). Pura. */
+export const sinTurno = (k) => String(k || '').replace(/^🎤\d+ · /u, '').trim();
+
 export function tablas(sql) {
   sql.exec("CREATE TABLE IF NOT EXISTS sala (canal TEXT PRIMARY KEY, nombre TEXT NOT NULL DEFAULT '', msg TEXT NOT NULL DEFAULT '', "
     + "orden TEXT NOT NULL DEFAULT '[]', nombres TEXT NOT NULL DEFAULT '{}', turno INTEGER NOT NULL DEFAULT 0, limite INTEGER NOT NULL DEFAULT 0, t INTEGER NOT NULL)");
@@ -45,63 +50,42 @@ export function tablas(sql) {
     + 'PRIMARY KEY (canal, contra, quien)) WITHOUT ROWID');
   sql.exec('CREATE TABLE IF NOT EXISTS sala_ban (canal TEXT NOT NULL, quien TEXT NOT NULL, hasta INTEGER NOT NULL, PRIMARY KEY (canal, quien)) WITHOUT ROWID');
 }
-//: para «olvidarme» (las tres tienen `quien`)
+//: para «olvidarme»
 export const TABLAS_QUIEN = ['sala_voto', 'sala_ban'];
 
 const leerJ = (s, d) => { try { return JSON.parse(s); } catch (e) { return d; } };
 const pedir = (o, ruta, metodo = 'GET', cuerpo) => fetch(DC + ruta, { method: metodo,
   headers: { Authorization: 'Bot ' + o.env.DISCORD_TOKEN, 'User-Agent': UA, 'Content-Type': 'application/json' },
   body: cuerpo ? JSON.stringify(cuerpo) : undefined });
-/** El nombre del canal sin la decoración («【🎧】cypher intermedio» → «cypher intermedio»). Pura. */
-export const limpio = (n) => String(n || 'sala').replace(/^[^\p{L}\p{N}]+/u, '').trim() || 'sala';
+/** El nombre del canal sin la decoración («【🎧】cypher intermedio» → «Cypher intermedio»). Pura. */
+export const limpio = (n) => { const x = String(n || 'sala').replace(/^[^\p{L}\p{N}]+/u, '').trim() || 'sala'; return x[0].toUpperCase() + x.slice(1); };
 
-/**
- * 🔢 El orden nuevo: los que siguen, en el orden que tenían; los que llegaron, al final, por hora de llegada. Y el turno sigue
- * con la misma persona si todavía está (si se fue, le toca al que estaba después). Pura.
- */
-export function reordenar(antes, turno, gente) {
+/** 🔢 El orden nuevo: los que siguen, en el orden que tenían; los que llegaron, al final, por hora de llegada. Pura. */
+export function reordenar(antes, gente) {
   const hay = new Set(gente.map((g) => String(g.q)));
   const quedan = (antes || []).filter((q) => hay.has(String(q)));
   const nuevos = gente.slice().sort((a, b) => Number(a.t) - Number(b.t)).map((g) => String(g.q)).filter((q) => !quedan.includes(q));
-  const orden = quedan.concat(nuevos);
-  let t = 0;
-  const actual = (antes || [])[turno];
-  if (actual && orden.includes(actual)) t = orden.indexOf(actual);
-  else {
-    // el que tenía el turno se fue: el siguiente de los de antes que siga acá
-    for (let k = 1; k <= (antes || []).length; k++) {
-      const x = antes[(turno + k) % antes.length];
-      if (orden.includes(x)) { t = orden.indexOf(x); break; }
-    }
-  }
-  return { orden, turno: orden.length ? Math.min(t, orden.length - 1) : 0 };
+  return quedan.concat(nuevos);
 }
 
-/** 🎛️ El panel de una sala (V2). `s`: la fila (`orden` y `nombres` ya leídos). Pura. */
+/** 🎛️ El panel FIJO de una sala (V2): no dice quién está, eso lo dicen los apodos. Pura. */
 export function panelMsg(s) {
-  const orden = s.orden || [];
-  const nom = (q) => esc((s.nombres || {})[q] || 'alguien');
-  const dentro = [V.T('## 🎤 ' + esc(limpio(s.nombre)) + '\n-# ' + (s.limite ? '👥 Hasta ' + s.limite + ' en la sala' : '👥 Sin límite') + ' · ' + (s.orden || []).length + ' adentro')];
-  if (!orden.length) {
-    dentro.push(V.T('-# Nadie en la sala. Entra y arranca el cypher: el primero que entra es el 👑 líder.'));
-  } else {
-    const t = Math.min(Number(s.turno) || 0, orden.length - 1);
-    const sig = orden.length > 1 ? orden[(t + 1) % orden.length] : '';
-    dentro.push(V.T('### 🎙️ Le toca a **' + nom(orden[t]) + '**' + (sig ? '\n-# Después: ' + nom(sig) : '')));
-    dentro.push(V.sep());
-    dentro.push(V.T(orden.slice(0, 20).map((q, k) => (k === t ? '▶️ ' : '') + '**' + (k + 1) + '.** ' + (k === 0 ? '👑 ' : '') + nom(q)).join('\n')
-      + (orden.length > 20 ? '\n-# y ' + (orden.length - 20) + ' más' : '')));
-    dentro.push(V.T('-# 👑 El líder (el primero que entró) elige el límite y mezcla los turnos. Si alguien molesta, voten: con la mayoría sale '
-      + BAN_MIN + ' minutos de la sala.'));
-  }
+  const dentro = [
+    V.T('## 🎤 ' + esc(limpio(s.nombre)) + '\n-# ' + (s.limite ? '👥 Hasta ' + s.limite + ' personas' : '👥 Sin límite de gente')),
+    V.sep(),
+    // ⚖️ cuatro líneas parejas y cortas: en el teléfono no se parten (Dlx: «que sea más simétrico, eso lo hace bonito»)
+    V.T(['🎤 **Turnos** · en tu apodo',
+      '👑 **Líder** · el 🎤1 de la sala',
+      '🗳️ **Votos** · la mayoría decide',
+      '🆘 **Ayuda** · el staff, al toque'].join('\n')),
+  ];
   if (BANNERS['sala-cypher']) dentro.push(V.galeria({ media: { url: BANNERS['sala-cypher'] }, description: 'Sala de cypher' }));
-  const filas = !orden.length ? [] : [
-    [V.boton('Siguiente', 'cyp:sig', 1, { emoji: { name: '⏭️' } }), V.boton('Aleatorio', 'cyp:mez', 2, { emoji: { name: '🔀' } }),
-      V.boton('Saltar mi turno', 'cyp:sal', 2, { emoji: { name: '✋' } }), V.boton('Pedir ayuda', 'cyp:ayu', 4, { emoji: { name: '🆘' } })],
-    { type: 1, components: [{ type: 3, custom_id: 'cyp:lim', placeholder: '👥 Límite de la sala (el líder)', min_values: 1, max_values: 1,
-      options: LIMITES.map((n) => ({ label: n ? 'Hasta ' + n : 'Sin límite', value: String(n), default: Number(s.limite) === n })) }] },
-    { type: 1, components: [{ type: 3, custom_id: 'cyp:vot', placeholder: '🗳️ Votar para sacar a…', min_values: 1, max_values: 1,
-      options: orden.slice(0, 25).map((q) => ({ label: String((s.nombres || {})[q] || 'alguien').slice(0, 100), value: q })) }] },
+  const filas = [
+    [V.boton('Mezclar', 'cyp:mez', 2, { emoji: { name: '🔀' } }), V.boton('Saltar', 'cyp:sal', 2, { emoji: { name: '✋' } }),
+      V.boton('Ayuda', 'cyp:ayu', 4, { emoji: { name: '🆘' } })],
+    { type: 1, components: [{ type: 3, custom_id: 'cyp:lim', placeholder: '👥 Límite de la sala (lo elige el líder)', min_values: 1, max_values: 1,
+      options: LIMITES.map((n) => ({ label: n ? 'Hasta ' + n + ' personas' : 'Sin límite', value: String(n), default: Number(s.limite) === n })) }] },
+    { type: 1, components: [{ type: 5, custom_id: 'cyp:vot', placeholder: '🗳️ Votar para sacar a alguien de la sala', min_values: 1, max_values: 1 }] },
   ];
   return V.mensaje({ color: V.COLOR.mag, efimero: false, menciones: { parse: [] }, sinVincular: true, dentro, filas });
 }
@@ -112,112 +96,134 @@ function leer(o, canal) {
   return f ? Object.assign({}, f, { orden: leerJ(f.orden, []), nombres: leerJ(f.nombres, {}) }) : null;
 }
 function guardar(o, s, ahora = Date.now()) {
-  o.sql.exec('INSERT INTO sala (canal, nombre, msg, orden, nombres, turno, limite, t) VALUES (?, ?, ?, ?, ?, ?, ?, ?) '
+  o.sql.exec('INSERT INTO sala (canal, nombre, msg, orden, nombres, turno, limite, t) VALUES (?, ?, ?, ?, ?, 0, ?, ?) '
     + 'ON CONFLICT(canal) DO UPDATE SET nombre = excluded.nombre, msg = excluded.msg, orden = excluded.orden, nombres = excluded.nombres, '
-    + 'turno = excluded.turno, limite = excluded.limite, t = excluded.t', String(s.canal), String(s.nombre || ''), String(s.msg || ''),
-  JSON.stringify(s.orden || []), JSON.stringify(s.nombres || {}), Number(s.turno) || 0, Number(s.limite) || 0, ahora);
+    + 'limite = excluded.limite, t = excluded.t', String(s.canal), String(s.nombre || ''), String(s.msg || ''),
+  JSON.stringify(s.orden || []), JSON.stringify(s.nombres || {}), Number(s.limite) || 0, ahora);
 }
 
-/** ✏️ Pone el panel al día: lo edita, o lo publica si no hay (o si lo borraron). */
-async function pintar(o, s) {
+/** ✏️ El panel: lo publica si no hay (o lo borraron) y lo edita si se le pide (el límite). */
+async function pintar(o, s, editar = false) {
   if (!o.env || !o.env.DISCORD_TOKEN) return 0;
   const m = panelMsg(s);
   if (s.msg) {
+    if (!editar) return 0;
     const r = await pedir(o, `/channels/${s.canal}/messages/${s.msg}`, 'PATCH', m);
     if (r.status !== 404) return r.status;
   }
-  if (!(s.orden || []).length) return 0;            // una sala vacía sin panel no publica uno
   const r = await pedir(o, `/channels/${s.canal}/messages`, 'POST', m);
   const j = r.ok ? await r.json().catch(() => ({})) : {};
   if (j.id) { s.msg = String(j.id); guardar(o, s); }
   return r.status;
 }
 
+/** ¿Está en otra sala ahora? (entonces su apodo lo maneja esa, no se le devuelve el de antes) */
+const enOtra = (o, canal, q) => o.sql.exec('SELECT orden FROM sala WHERE canal != ?', String(canal)).toArray()
+  .some((f) => leerJ(f.orden, []).includes(q));
+
 /**
- * 🔁 `/sala-ciclo`, del grabador: `{c, n, gente: [{q, n, t}]}` (sin bots, con la hora de llegada). Guarda el orden y el turno,
- * borra los votos de los que ya no están y pone el panel al día.
+ * 🏷️ Los apodos: a cada uno su número (sólo si le cambió: `p` es el último que se le puso) y a los que salieron, el apodo que
+ * tenían al entrar. `nombres[q] = {n, b, p}`: nombre para mostrar, apodo base (null: no tenía) y número puesto. Devuelve cuántos.
+ */
+async function apodos(o, s, salieron = []) {
+  let n = 0;
+  for (const [k, q] of s.orden.entries()) {
+    const x = s.nombres[q];
+    if (!x || Math.abs(x.p) === k + 1) continue;
+    const r = await pedir(o, `/guilds/${GUILD}/members/${q}`, 'PATCH', { nick: APODO(k + 1, x.b || x.n) });
+    x.p = r.ok ? k + 1 : -(k + 1);      // negativo: Discord no deja (rol más alto o dueño): no se reintenta hasta que cambie el número
+    if (r.ok) n++;
+  }
+  for (const [q, x] of salieron) {
+    if (!x || !(x.p > 0) || enOtra(o, s.canal, q)) continue;
+    const r = await pedir(o, `/guilds/${GUILD}/members/${q}`, 'PATCH', { nick: x.b || null });
+    if (r.ok) n++;
+  }
+  return n;
+}
+
+/**
+ * 🔁 `/sala-ciclo`, del grabador: `{c, n, gente: [{q, n, k, t}]}` (sin bots; `k` el apodo de hoy, `t` la hora de llegada).
+ * Guarda el orden, pone los números en los apodos, devuelve el suyo a los que salieron y publica el panel si no hay.
  */
 export async function ciclo(o, d, ahora = Date.now()) {
   const c = String((d && d.c) || '');
   if (!SNOW.test(c)) return { error: 'faltan datos' };
   if (!PRENDIDO.si) return { ok: true, apagado: true };
   const gente = (Array.isArray(d.gente) ? d.gente : []).filter((g) => g && SNOW.test(String(g.q))).slice(0, 99);
-  const s = leer(o, c) || { canal: c, nombre: '', msg: '', orden: [], nombres: {}, turno: 0, limite: 0 };
+  const s = leer(o, c) || { canal: c, nombre: '', msg: '', orden: [], nombres: {}, limite: 0 };
   s.nombre = String(d.n || s.nombre || '').slice(0, 100);
-  const r = reordenar(s.orden, Number(s.turno) || 0, gente);
-  s.orden = r.orden;
-  s.turno = r.turno;
-  s.nombres = Object.fromEntries(gente.map((g) => [String(g.q), String(g.n || 'alguien').replace(/\s+/g, ' ').slice(0, 40)]));
-  if (!s.orden.length) s.limite = s.limite || 0;
+  const antes = s.nombres || {};
+  s.orden = reordenar(s.orden, gente);
+  const nombres = {};
+  for (const g of gente) {
+    const q = String(g.q);
+    nombres[q] = { n: String(g.n || 'alguien').replace(/\s+/g, ' ').slice(0, 40),
+      b: antes[q] ? antes[q].b : (sinTurno(g.k) || null), p: antes[q] ? antes[q].p : 0 };
+  }
+  const salieron = Object.entries(antes).filter(([q]) => !nombres[q]);
+  s.nombres = nombres;
   o.sql.exec('DELETE FROM sala_voto WHERE canal = ? AND (contra NOT IN (SELECT value FROM json_each(?)) OR quien NOT IN (SELECT value FROM json_each(?)))',
     c, JSON.stringify(s.orden), JSON.stringify(s.orden));
   guardar(o, s, ahora);
-  const st = await pintar(o, s);
-  return { ok: true, gente: s.orden.length, panel: st };
+  const cambiados = await apodos(o, s, salieron);
+  guardar(o, s, ahora);
+  const panel = s.orden.length && !s.msg ? await pintar(o, s) : 0;
+  return { ok: true, gente: s.orden.length, apodos: cambiados, panel };
 }
 
 const esStaff = (roles, dueno) => !!dueno || (roles || []).some((r) => STAFF.includes(String(r)));
 
 /**
- * 🎛️ `/sala-accion`, del Worker: `{accion, canal, quien, roles, valor, dueno}` → `{texto}` para quien tocó (el panel lo edita
- * esto). Acciones: `sig` · `mez` · `sal` · `lim` (valor) · `vot` (valor: a quién) · `ayu`.
+ * 🎛️ `/sala-accion`, del Worker: `{accion, canal, quien, roles, valor, dueno}` → `{texto}` para quien tocó.
+ * Acciones: `mez` · `sal` · `lim` (valor) · `vot` (valor: a quién) · `ayu`.
  */
 export async function accion(o, d, ahora = Date.now()) {
   const s = leer(o, String((d && d.canal) || ''));
   const quien = String((d && d.quien) || '');
-  if (!s || !(s.orden || []).length) return { texto: 'Esta sala está vacía: entra al canal de voz y el panel se arma solo.' };
+  if (!s || !(s.orden || []).length) return { texto: 'Esta sala está vacía: entra al canal de voz y te toca el 🎤1.' };
   const staff = esStaff(d.roles, d.dueno);
   const adentro = s.orden.includes(quien);
   const lider = s.orden[0] === quien;
-  const nom = (q) => (s.nombres || {})[q] || 'alguien';
+  const nom = (q) => ((s.nombres || {})[q] || {}).n || 'alguien';
   const a = String(d.accion || '');
   if (!adentro && !staff) return { texto: '🎤 Entra al canal de voz para usar el panel de esta sala.' };
-  if (a === 'sig') {
-    if (!lider && !staff && s.orden[s.turno] !== quien) return { texto: '⏭️ «Siguiente» lo toca el 👑 líder o a quien le toca.' };
-    s.turno = (Number(s.turno) + 1) % s.orden.length;
-    guardar(o, s, ahora); await pintar(o, s);
-    return { texto: '⏭️ Ahora le toca a **' + nom(s.orden[s.turno]) + '**.' };
-  }
   if (a === 'mez') {
-    if (!lider && !staff) return { texto: '🔀 Mezclar los turnos es del 👑 líder de la sala.' };
+    if (!lider && !staff) return { texto: '🔀 Mezclar los turnos es del 👑 líder (el 🎤1).' };
     const ord = s.orden.slice();
     for (let k = ord.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [ord[k], ord[j]] = [ord[j], ord[k]]; }
-    s.orden = ord; s.turno = 0;
-    guardar(o, s, ahora); await pintar(o, s);
-    return { texto: '🔀 Turnos mezclados: arranca **' + nom(s.orden[0]) + '**.' };
+    s.orden = ord;
+    await apodos(o, s); guardar(o, s, ahora);
+    return { texto: '🔀 Turnos mezclados: ahora el 🎤1 es **' + esc(nom(s.orden[0])) + '**.' };
   }
   if (a === 'sal') {
     if (!adentro) return { texto: 'No estás en la sala.' };
-    const era = s.orden[s.turno] === quien;
-    const k = s.orden.indexOf(quien);
-    s.orden.splice(k, 1); s.orden.push(quien);
-    if (k < s.turno) s.turno -= 1;
-    if (era) s.turno = s.turno % s.orden.length;
-    guardar(o, s, ahora); await pintar(o, s);
-    return { texto: '✋ Listo: pasaste al final de la fila.' };
+    s.orden.splice(s.orden.indexOf(quien), 1); s.orden.push(quien);
+    await apodos(o, s); guardar(o, s, ahora);
+    return { texto: '✋ Listo: pasaste al final, ahora eres el 🎤' + s.orden.length + '.' };
   }
   if (a === 'lim') {
     const n = Number(d.valor);
     if (!LIMITES.includes(n)) return { texto: 'Ese límite no existe.' };
-    if (!lider && !staff) return { texto: '👥 El límite lo elige el 👑 líder de la sala.' };
+    if (!lider && !staff) return { texto: '👥 El límite lo elige el 👑 líder (el 🎤1).' };
     const r = await pedir(o, `/channels/${s.canal}`, 'PATCH', { user_limit: n });
     if (!r.ok) return { texto: '⚠️ No pude cambiar el límite (' + r.status + ').' };
-    s.limite = n; guardar(o, s, ahora); await pintar(o, s);
+    s.limite = n; guardar(o, s, ahora); await pintar(o, s, true);
     return { texto: n ? '👥 La sala queda para ' + n + ' como mucho.' : '👥 La sala queda sin límite.' };
   }
   if (a === 'vot') {
     const contra = String(d.valor || '');
     if (!adentro) return { texto: '🗳️ Para votar tienes que estar en la sala.' };
     if (contra === quien) return { texto: 'No puedes votarte a ti.' };
-    if (!s.orden.includes(contra)) return { texto: 'Esa persona ya no está en la sala.' };
+    if (!s.orden.includes(contra)) return { texto: 'Esa persona no está en esta sala.' };
     // 🛡️ al staff no se lo saca por votos: sus roles, de Discord (el Worker sólo sabe los de quien toca)
     const mc = await pedir(o, `/guilds/${GUILD}/members/${contra}`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
     if (esStaff(mc.roles || [], false)) return { texto: '🛡️ Al staff no se lo saca por votos: toca «Pedir ayuda».' };
     o.sql.exec('INSERT OR IGNORE INTO sala_voto (canal, contra, quien, t) VALUES (?, ?, ?, ?)', s.canal, contra, quien, ahora);
     const votos = Number((o.sql.exec('SELECT COUNT(*) AS n FROM sala_voto WHERE canal = ? AND contra = ?', s.canal, contra).toArray()[0] || {}).n) || 0;
     const hace = Math.max(VOTOS_MIN, Math.floor((s.orden.length - 1) / 2) + 1);
-    if (votos < hace) return { texto: '🗳️ Tu voto cuenta: **' + votos + ' de ' + hace + '** para sacar a ' + nom(contra) + '.' };
-    // la mayoría: afuera por BAN_MIN minutos
+    if (votos < hace) return { texto: '🗳️ Tu voto cuenta: **' + votos + ' de ' + hace + '** para sacar a ' + esc(nom(contra)) + '.' };
+    // la mayoría: afuera por BAN_MIN minutos (su apodo vuelve solo cuando el grabador avise que salió)
     await pedir(o, `/guilds/${GUILD}/members/${contra}`, 'PATCH', { channel_id: null });
     await pedir(o, `/channels/${s.canal}/permissions/${contra}`, 'PUT', { type: 1, allow: '0', deny: String(CONECTAR) });
     o.sql.exec('INSERT OR REPLACE INTO sala_ban (canal, quien, hasta) VALUES (?, ?, ?)', s.canal, contra, ahora + BAN_MIN * 60000);
@@ -227,7 +233,7 @@ export async function accion(o, d, ahora = Date.now()) {
         V.T('### 🗳️ Salió por votos de una sala\n<@' + contra + '> salió de <#' + s.canal + '> por ' + BAN_MIN + ' minutos: lo votaron '
           + votos + ' de ' + (s.orden.length - 1) + '.')] }));
     } catch (e) { /* sigue */ }
-    return { texto: '🗳️ Con tu voto se llegó a la mayoría: ' + nom(contra) + ' sale de la sala ' + BAN_MIN + ' minutos.' };
+    return { texto: '🗳️ Con tu voto se llegó a la mayoría: ' + esc(nom(contra)) + ' sale de la sala ' + BAN_MIN + ' minutos.' };
   }
   if (a === 'ayu') {
     const gente = s.orden.map((q) => '<@' + q + '>').join(' ');
