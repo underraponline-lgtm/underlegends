@@ -1,11 +1,11 @@
 {
  "_leeme": "Las batallas en video de cada rapero, de los canales de YouTube de los socios (bot/videos.py). Dlx, 12/10/2026.",
  "cortos": [
-  "-V3vLqKToPI",
   "10TMZh1WcLY",
   "1DjOqF7m7jA",
   "2PJj4wKWl8k",
   "4rn7Jy6TSVc",
+  "79nyrY1qg4o",
   "7N2aSTCfDnc",
   "7UfimtGYHZc",
   "7wjsm5mfdU4",
@@ -29,6 +29,7 @@
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
   "zjrXqcYY5cg",
+  "-V3vLqKToPI",
   "cwYSaukj44k",
   "g4dtKpKuzIA",
   "20xCTJfTUfA",
@@ -2396,6 +2397,10 @@
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
    [
+    "79nyrY1qg4o",
+    "TODOS CONTRA TODOS 🔥 | Vandu vs Volk vs ihan vs Kyss #batallasderap #freestyle"
+   ],
+   [
     "HhlIbbuwYvM",
     "QUÉ ESTRUCTURA 🧠 | Kyss vs CJ #batallasderap #freestyle"
    ],
@@ -4742,7 +4747,7 @@
   ],
   "4rn7Jy6TSVc": [
    "2026-12-15T00:23:47Z",
-   3
+   1
   ],
   "5S8aayW6nsE": [
    "2025-10-18T19:45:45Z",
@@ -4772,9 +4777,13 @@
    "2026-11-27T12:30:46Z",
    55
   ],
+  "79nyrY1qg4o": [
+   "2026-12-15T22:24:21Z",
+   0
+  ],
   "7N2aSTCfDnc": [
    "2026-12-14T16:24:05Z",
-   31
+   29
   ],
   "7TCUuFBYgec": [
    "2026-02-06T22:00:06Z",
@@ -4890,11 +4899,11 @@
   ],
   "G25RLbfG_dk": [
    "2026-12-14T18:23:50Z",
-   100
+   99
   ],
   "GPNFQE43-Fo": [
    "2026-12-15T02:25:01Z",
-   10
+   8
   ],
   "GTqWZREJx5k": [
    "2024-01-29T23:47:24Z",
@@ -4906,7 +4915,7 @@
   ],
   "GhdTIOp-rhc": [
    "2026-12-14T22:24:01Z",
-   9
+   7
   ],
   "Heye5aNmWo0": [
    "2026-03-09T18:09:54Z",
@@ -4914,7 +4923,7 @@
   ],
   "HhlIbbuwYvM": [
    "2026-12-15T20:23:40Z",
-   0
+   2
   ],
   "Hm6CZUJAXns": [
    "2025-10-18T19:55:47Z",
@@ -5322,7 +5331,7 @@
   ],
   "j-AEY6TfCHM": [
    "2026-12-14T20:28:44Z",
-   48
+   45
   ],
   "jK2_aI1BQGk": [
    "2026-12-03T01:23:06Z",
@@ -5390,7 +5399,7 @@
   ],
   "oIDCezL54RQ": [
    "2026-12-15T18:24:26Z",
-   3
+   2
   ],
   "ocdW-Xpf7TM": [
    "2026-12-12T10:53:31Z",
@@ -5502,7 +5511,7 @@
   ],
   "zjrXqcYY5cg": [
    "2026-12-13T20:23:44Z",
-   10
+   7
   ]
  },
  "por": {
@@ -5915,6 +5924,7 @@
    "MubucqqdKE8"
   ],
   "Kyss": [
+   "79nyrY1qg4o",
    "HhlIbbuwYvM",
    "R3z_U0aXcdk"
   ],
@@ -6267,6 +6277,7 @@
    "hnoXlKNthGM"
   ],
   "Vandu": [
+   "79nyrY1qg4o",
    "oIDCezL54RQ"
   ],
   "Venus": [
@@ -6292,6 +6303,9 @@
   ],
   "Vlade": [
    "-V3vLqKToPI"
+  ],
+  "Volk": [
+   "79nyrY1qg4o"
   ],
   "Wachiwa": [
    "MOjeuhsIa-4",
@@ -6967,6 +6981,15 @@
    "FRZ",
    [
     "Raezer"
+   ]
+  ],
+  "79nyrY1qg4o": [
+   "TODOS CONTRA TODOS 🔥 | Vandu vs Volk vs ihan vs Kyss #batallasderap #freestyle",
+   "DRA",
+   [
+    "Vandu",
+    "Volk",
+    "Kyss"
    ]
   ],
   "7AZ60YBIr8c": [
@@ -11238,5 +11261,5 @@
    ]
   ]
  },
- "visto": "2026-12-15T22:06:52+00:00"
+ "visto": "2026-12-15T22:32:17+00:00"
 }

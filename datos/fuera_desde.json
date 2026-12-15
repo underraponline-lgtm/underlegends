@@ -24,6 +24,10 @@
    "sv-sr": "2026-12-09",
    "temporada": "2026-12-09"
   },
+  "kropsito": {
+   "servidor": "2026-12-15",
+   "sv-dra": "2026-12-15"
+  },
   "milocolossj": {
    "servidor": "2026-12-10",
    "sv-dra": "2026-12-10",
@@ -65,7 +69,7 @@
   }
  },
  "pasaban": 486,
- "cuando": "2026-12-15T22:13:30Z",
+ "cuando": "2026-12-15T22:37:20Z",
  "borradas": [
   [
    "elpibeosiris",

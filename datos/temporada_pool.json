@@ -31,7 +31,7 @@
   "rango": "SSS",
   "tg_t": {
    "busc": 8,
-   "cab": 4,
+   "cab": 5,
    "dobles": 40,
    "fcrew": true,
    "infalt": true,
@@ -254,7 +254,7 @@
   "rango": "S",
   "tg_t": {
    "busc": 3,
-   "cab": 3,
+   "cab": 4,
    "dcor": true,
    "dobles": 7,
    "perf": 2,
@@ -298,7 +298,7 @@
   "rango": "S",
   "tg_t": {
    "busc": 4,
-   "cab": 3,
+   "cab": 4,
    "dobles": 21,
    "infalt": true,
    "perf": 3,
@@ -840,7 +840,7 @@
   "verificado": true,
   "pts": 325331,
   "ev": 27,
-  "wr": "77.8%",
+  "wr": "76.1%",
   "pod": 13,
   "oro": 8,
   "sem": 11,
