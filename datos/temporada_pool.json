@@ -8259,7 +8259,6 @@
   "tg_t": {
    "dcor": true,
    "dobles": 1,
-   "reciente": true,
    "solo": 1,
    "svc": 1
   }
@@ -16280,7 +16279,6 @@
   "total": 290,
   "rango": "E",
   "tg_t": {
-   "reciente": true,
    "trios": 1
   }
  },
@@ -21950,10 +21948,7 @@
   "pos": 681,
   "fc": true,
   "total": 290,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "Playazo12",
