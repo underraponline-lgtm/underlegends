@@ -1,0 +1,86 @@
+// 🎟️ EL SORTEO, TAMBIÉN DESDE DISCORD: el mismo de la página (15/12/2026).
+//
+// Dlx, 14/12/2026: *«en DRA necesitamos también el canal de sorteos… la idea es mezclar la página y el Discord: las personas
+// que se inscriben en el sorteo en Discord, que se sincronice con la página web, y los de la página web en Discord»*.
+// No hay un sorteo aparte: el panel del canal ╏🎁╏sorteos entra al MISMO del objeto (`sorteoEntrar()`, `sorteoDe()`), así
+// que entrar por un lado se ve en el otro. Las reglas son las de siempre (gratis, para quien no tiene el Premium, con
+// boletos extra por las semanales) y viven allá, no acá.
+// ⚠️ El panel es fijo: no se edita con cada persona que entra (Dlx: lo que se edita en vivo «ocupa bastante»). «Cómo va»
+// lo cuenta a quien lo pide.
+import * as V from './vista.js';
+import { BANNERS } from './banners_dra.js';
+
+const URL = 'https://underlegends.pages.dev/freestyle-rap/pase';
+const fecha = (ms) => '<t:' + Math.floor(Number(ms) / 1000) + ':f>';
+
+/** 🎛️ El panel del canal de sorteos (V2, público, fijo). Pura. */
+export function panelMsg() {
+  const dentro = [V.T('## 🎟️ Sorteos y 🗳️ encuestas\nSon los mismos de la página: si entras o votas acá, ya está allá, y al revés.\n'
+    + '-# El sorteo es gratis, para quien todavía no tiene el Pase Premium; las semanas que completas tus Tareas semanales te dan boletos extra.')];
+  if (BANNERS.vitrina) dentro.push(V.galeria({ media: { url: BANNERS.vitrina }, description: 'Sorteo' }));
+  return V.mensaje({ color: V.COLOR.mag, efimero: false, menciones: { parse: [] }, sinVincular: true, dentro, filas: [
+    [V.boton('Participar', 'st:entrar', 3, { emoji: { name: '🎟️' } }), V.boton('Cómo va', 'st:ver', 2, { emoji: { name: '📊' } }),
+      V.boton('Votar encuestas', 'enc:ver', 1, { emoji: { name: '🗳️' } }), V.enlace('En la página', URL, '🌐')],
+  ] });
+}
+
+/** La respuesta a «Participar», con lo que contestó el objeto. Pura. */
+export function entrarTxt(r) {
+  r = r || {};
+  if (r.ok) return '🎟️ **¡Estás adentro!** Con **' + (r.mio || 1) + '** boleto' + ((r.mio || 1) === 1 ? '' : 's') + '.'
+    + (r.sorteo && r.sorteo.cuando ? '\n-# Se sortea el ' + fecha(r.sorteo.cuando) + '. Lo ves también en la página.' : '');
+  if (r.error === 'premium') return '💎 ' + (r.mensaje || 'Ya tienes el Pase Premium: el sorteo es para quien todavía no lo tiene.');
+  if (r.error === 'miembro') return '🔒 Para entrar tienes que estar verificado en DRA (el rol Miembro). Toca **/verificar**.';
+  if (r.error === 'cerrado') return '⏳ Ahora no hay un sorteo abierto. Cuando haya uno nuevo, lo vas a ver acá y en la página.';
+  return 'No pude: prueba de nuevo en un minuto.';
+}
+
+/** La respuesta a «Cómo va». Pura. */
+export function verTxt(r) {
+  const s = r && r.sorteo;
+  if (!s) return r && r.premium ? '💎 Ya tienes el Pase Premium: este sorteo es para quien todavía no lo tiene.'
+    : '⏳ Ahora no hay un sorteo abierto.';
+  const lineas = ['### 📊 El sorteo', '👥 **' + s.personas + '** persona' + (s.personas === 1 ? '' : 's') + ' · 🎟️ **' + s.boletos + '** boletos'];
+  if (r.resultado) lineas.push(r.resultado.yo ? '🏆 **¡Ganaste tú!**' : '🏆 Ya se sorteó: el ganador está en la página.');
+  else {
+    lineas.push('⏰ Se cierra el ' + fecha(s.cierra) + ' · se sortea el ' + fecha(s.cuando));
+    lineas.push(r.mio ? '✅ Estás adentro con **' + r.mio + '** boleto' + (r.mio === 1 ? '' : 's') + '.' : '-# Todavía no entraste: toca **🎟️ Participar**.');
+  }
+  return lineas.join('\n');
+}
+
+// ── 🗳️ LAS ENCUESTAS, TAMBIÉN DESDE DISCORD (15/12/2026) ─────────────────────────────────────────────────────────────
+// Dlx, 14/12/2026: *«lo mismo quizás con las encuestas»*. El MISMO voto que la página: la ruta del Worker valida con
+// `validarVoto()` (las mismas reglas: una vez el ×2 y El Elegido, la edad de la cuenta, los MES AWARDS sólo de quien
+// compitió ahí) y se lo pasa al objeto igual que la página (`/votar`). Votar en un lado es votar en el otro.
+
+const TITULO_ENC = { x2: '⚡ El ×2 de la semana: ¿qué servidor?', elegido: '🎯 El Elegido del Most Wanted', pagina: '🌐 ¿Qué te parece la página?' };
+/** Las encuestas abiertas de `defs` (la clave `encuestas` de KV), en orden estable. Pura. */
+export const abiertas = (defs, ahora) => ((defs && Array.isArray(defs.lista)) ? defs.lista : [])
+  .filter((e) => e && Array.isArray(e.op) && e.op.length && ahora < Date.parse(e.hasta)).slice(0, 4);
+/** El nombre que se lee de una opción (los servidores, por su sigla). `sigla`: código → sigla. Pura. */
+const opNombre = (op, sigla) => String((sigla && sigla(op)) || op).slice(0, 100);
+
+/** 🗳️ Las encuestas abiertas, cada una con su menú (efímero). Pura. */
+export function encuestasMsg(lista, sigla) {
+  if (!lista.length) return V.avisoMsg('🗳️ Ahora no hay encuestas abiertas. Cuando haya, las vas a ver acá y en la página.');
+  return V.mensaje({ color: V.COLOR.mag, efimero: true, menciones: { parse: [] }, dentro: [
+    V.T('### 🗳️ Encuestas abiertas\n-# Es el mismo voto que en la página. ⚡ El ×2 y 🎯 El Elegido se votan una sola vez.'),
+    ...lista.map((e) => V.T('**' + (TITULO_ENC[e.tipo] || (e.sv ? '🏟️ MES AWARDS de ' + opNombre(e.sv, sigla) : '🗳️ Encuesta')) + '**\n-# Cierra <t:'
+      + Math.floor(Date.parse(e.hasta) / 1000) + ':R>')),
+  ], filas: lista.map((e, k) => ({ type: 1, components: [{ type: 3, custom_id: 'enc:v-' + k, placeholder: (TITULO_ENC[e.tipo] || 'Tu voto').slice(0, 100),
+    min_values: 1, max_values: 1, options: e.op.slice(0, 25).map((op) => ({ label: opNombre(op, sigla), value: String(op).slice(0, 100) })) }] })) });
+}
+
+/** La respuesta a un voto (lo que contestó la validación o el objeto). Pura. */
+export function votoTxt(r, op) {
+  r = r || {};
+  if (r.ok || r.voto || r.votos) return '🗳️ **¡Listo!** Tu voto: **' + op + '**. Lo ves igual en la página.';
+  const e = r.error;
+  if (e === 'nueva') return '⏳ Tu cuenta de Discord es muy nueva para votar: espera unos días.';
+  if (e === 'tú') return '🙅 No puedes votarte a ti.';
+  if (e === 'no_jugo') return '🏟️ Esta la votan quienes compitieron en ese servidor este mes (o lo eligieron como «tu servidor»).';
+  if (e === 'cerrada') return '⏰ Esa encuesta ya cerró.';
+  if (e === 'ya_votaste' || e === 'ya') return '✅ Ya votaste en esta: el ×2 y El Elegido se votan una sola vez.';
+  return 'No pude guardar tu voto: prueba de nuevo.';
+}

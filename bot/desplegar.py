@@ -76,6 +76,8 @@ MODULOS = ('worker.js', 'avisos.js', 'llave_vivo.js', 'antiraid.js', 'crews.js',
            'drops_chat.js',
            # 📋 el tablero de la Directiva (15/12/2026)
            'directiva.js',
+           # 🎟️ el sorteo desde Discord (15/12/2026)
+           'sorteos_dc.js',
            # 🎁 `premium_regalos.js` desde el 28/11/2026 (la prueba del Premium y la temporada de los eventos de nuevos): avisos.js
            'premium_regalos.js',
            # 📋 `plantilla_llave.js` desde el 01/12/2026 (la plantilla de llave de `/llave` y del panel fijado): avisos.js

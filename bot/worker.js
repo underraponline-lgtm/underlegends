@@ -40,6 +40,8 @@
 import { anotarUso, accionDiscord, contarDiscord, DUENO, NIVELES_CHAT, CFG_BASE, claveMedida, claveFoto, claveCiclo, APP_ID, claveValida, quienPide } from './avisos.js';
 // 🎨 el color de cada servidor y su ícono, los mismos del bot en vivo y de `eventos-hoy` (nunca escritos acá)
 import { colorChat, visualRed, DROP_TITULOS, pedirDibujo, conNuevos } from './avisos.js';
+// 🗳️ votar las encuestas desde Discord con las mismas reglas que la página (15/12/2026). Ver bot/sorteos_dc.js
+import { validarVoto, encuestasMesSv } from './avisos.js';
 import { Avisos, CRON_VIGIA, rutaAvisos, vigilar, marcarDisparo, olvidarAvisos, discordDe, sesionNueva, guardarServidores,
   sesionFin, sesionDe, cookieSesion, SESION_DIAS } from './avisos.js';
 // 🛡️ el anti-raid (18/10/2026): `/antiraid` y sus botones. La vuelta de cada minuto vive en el objeto (avisos.js)
@@ -63,6 +65,8 @@ import * as RQ from './regreso_equipo.js';
 import * as PG from './pings.js';
 // 📋 el tablero de la Directiva: tareas de la semana y ranking del staff (15/12/2026). Ver bot/directiva.js
 import * as DIR from './directiva.js';
+// 🎟️ el sorteo, también desde Discord: el mismo de la página (15/12/2026). Ver bot/sorteos_dc.js
+import * as STD from './sorteos_dc.js';
 // 🚪 el recibidor de DRA (28/11/2026): la ruta del grabador y el botón «Lo recibo yo». Todo vive en bot/recibidor.js
 import * as RC from './recibidor.js';
 // 🙋 «preséntate» en DRA (28/11/2026): la ruta del grabador y «Cobrar mi drop». Todo vive en bot/presentate.js
@@ -6351,6 +6355,46 @@ export default {
       // 🔔 el panel de avisos (`pg:<sel|ok|ver>`, 15/12/2026): pone y saca los roles de aviso, y «Listo» saca el temporal
       // 🐉 reclamar un drop salvaje (`dc:<id>`): el primero se lo lleva; a quien toca, una línea que sólo ve él
       // 📋 el tablero de la Directiva (`dr:<mias|nueva|semana|rank|ok-<id>|para>`, 15/12/2026). Ver bot/directiva.js
+      // 🎟️ el panel del sorteo (`st:<entrar|ver>`): entra al MISMO sorteo que la página, con la cuenta de Discord
+      // 🗳️ las encuestas desde Discord (`enc:ver`, `enc:v-<i>`): el mismo voto que la página. Ver bot/sorteos_dc.js
+      if (que === 'enc') {
+        const esperarE = frenado(idDe(i), 'click');
+        if (esperarE) return espera(esperarE);
+        const yoE = idDe(i);
+        const sigla = (c) => { const x = SV_DE(c); return x ? (x.sigla || x.sv) : ''; };
+        const defsE = async () => { try { return JSON.parse((await env.KV.get('encuestas', { cacheTtl: 60 })) || 'null'); } catch (e) { return null; } };
+        if (quien === 'ver') return pensandoYEditar(i, ctx, async () => STD.encuestasMsg(STD.abiertas(await defsE(), Date.now()), sigla));
+        if (/^v-\d$/.test(quien || '')) {
+          return pensandoYEditar(i, ctx, async () => {
+            const defs = await defsE(), ahoraV = Date.now();
+            const e = STD.abiertas(defs, ahoraV)[Number(quien.slice(2))];
+            const op = String(((i.data && i.data.values) || [])[0] || '');
+            if (!e) return V.avisoMsg(STD.votoTxt({ error: 'cerrada' }, op));
+            let elegido = '';
+            if (e.sv && !(((defs.solo || {})[e.id] || []).indexOf(yoE) >= 0)) {
+              try { elegido = String(((await alObjeto(env, 'sv-elegido', { quien: yoE })) || {}).sv || ''); } catch (er) { elegido = ''; }
+            }
+            const v = validarVoto(defs, { enc: e.id, op }, yoE, ahoraV, elegido);
+            if (v.error) return V.avisoMsg(STD.votoTxt(v, op));
+            const sem = ((defs && Array.isArray(defs.lista)) ? defs.lista : [])
+              .filter((x) => x && (x.tipo === 'x2' || x.tipo === 'elegido') && ahoraV < Date.parse(x.hasta)).slice(0, 6);
+            const mesSv = encuestasMesSv(defs, v.enc, ahoraV);
+            const r = await alObjeto(env, 'votar', { enc: v.enc, op: v.op, quien: yoE, fijo: v.fijo === true,
+              semana: sem.map((x) => String(x.id).slice(0, 40)), hasta: sem.map((x) => String(x.hasta).slice(0, 10)).sort().pop() || '',
+              mes_sv: mesSv.ids, mes_clave: mesSv.clave });
+            return V.avisoMsg(STD.votoTxt(r, sigla(op) || op));
+          });
+        }
+        return aviso('Ese botón ya no anda.');
+      }
+      if (que === 'st') {
+        const esperarS = frenado(idDe(i), 'click');
+        if (esperarS) return espera(esperarS);
+        const yoS = idDe(i);
+        if (quien === 'entrar') return pensandoYEditar(i, ctx, async () => V.avisoMsg(STD.entrarTxt(await alObjeto(env, 'sorteo-entrar', { quien: yoS }))));
+        if (quien === 'ver') return pensandoYEditar(i, ctx, async () => V.avisoMsg(STD.verTxt(await alObjeto(env, 'sorteo', { quien: yoS }))));
+        return aviso('Ese botón ya no anda.');
+      }
       if (que === 'dr') {
         const esperarR = frenado(idDe(i), 'click');
         if (esperarR) return espera(esperarR);
