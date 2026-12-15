@@ -55,6 +55,11 @@
    "guild": "1300152346189496330",
    "servidor": "𝗗𝗔𝗡𝗚𝗘𝗥 𝗪𝗢𝗥𝗟𝗗"
   },
+  "1394905666061078578": {
+   "canal": "「🗳️」𝗩𝗢𝗧𝗢𝗦",
+   "guild": "1300152346189496330",
+   "servidor": "𝗗𝗔𝗡𝗚𝗘𝗥 𝗪𝗢𝗥𝗟𝗗"
+  },
   "1404618509861912666": {
    "canal": "「🌴」𝖭𝗈𝗍𝗂𝖼𝗂𝖺𝗌",
    "guild": "1283205153624952975",
@@ -251,7 +256,7 @@
    "servidor": "🔥 𝐃𝐈𝐒𝐂𝐎𝐑𝐃 𝐒𝐓𝐘𝐋𝐄 🎤"
   },
   "1558611505040064607": {
-   "canal": "✦・𝗘𝗩𝗘𝗡𝗧𝗢𝗦",
+   "canal": "║🎤𝓔𝓿𝓮𝓷𝓽𝓸𝓼",
    "guild": "1558611504046153750",
    "servidor": "🔥LKR (Champios Legue)🐉"
   },
@@ -264,6 +269,11 @@
    "canal": "✦🤖︱consola",
    "guild": "1468472442925092958",
    "servidor": "[FFA] Freestyle For All 👾"
+  },
+  "1558893974780117012": {
+   "canal": "║✅𝓘𝓷𝓼𝓬𝓻𝓲𝓹𝓬𝓲𝓸𝓷𝓮𝓼",
+   "guild": "1558611504046153750",
+   "servidor": "🔥LKR (Champios Legue)🐉"
   },
   "1560645507095728278": {
    "canal": "llaves",
@@ -367,7 +377,7 @@
    "servidor": "╔═══ஜ𝕍.𝕊ஜ═══╗"
   }
  },
- "ultimo_completo": "2026-12-14T16:28:38+00:00",
+ "ultimo_completo": "2026-12-15T16:08:27+00:00",
  "veredictos": {
   "1222380923048296459": {
    "canal": "📥—veredictos",
@@ -575,7 +585,7 @@
    "servidor": "[FFA] Freestyle For All 👾"
   },
   "1560448027490001067": {
-   "canal": "veredicto",
+   "canal": "║⚖️Veredicto",
    "guild": "1558611504046153750",
    "servidor": "🔥LKR (Champios Legue)🐉"
   },

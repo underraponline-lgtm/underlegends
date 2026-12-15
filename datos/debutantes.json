@@ -296,7 +296,7 @@
    "n": 775,
    "sv": "SR",
    "vence": "2026-12-15T14:21:47+00:00",
-   "vencido": false
+   "vencido": true
   },
   "ASUKA": {
    "con": null,

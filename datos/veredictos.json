@@ -14697,6 +14697,17 @@
    "ganador": "DIOS🇲🇽",
    "votos": "1–0"
   },
+  "1582215338995748966": {
+   "id": "1582215338995748966",
+   "sv": "🔥LKR (Champios Legue)🐉",
+   "g": "1558611504046153750",
+   "canal": "1560448027490001067",
+   "pub": 1797299932956,
+   "a": "PLAYER🇻🇪",
+   "b": "SHADOW🇨🇴",
+   "ganador": "PLAYER🇻🇪",
+   "votos": "1–0"
+  },
   "1582216485818867713": {
    "id": "1582216485818867713",
    "sv": "🔥LKR (Champios Legue)🐉",
@@ -17144,8 +17155,8 @@
       "PLAYER🇻🇪",
       "SHADOW🇨🇴"
      ],
-     "SHADOW🇨🇴",
-     "veredicto",
+     "PLAYER🇻🇪",
+     "ronda siguiente",
      []
     ],
     [

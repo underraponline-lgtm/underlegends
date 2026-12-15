@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-15T07:56:16+00:00",
+ "cuando": "2026-12-15T16:11:59+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9446,6 +9446,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "CEU",
+   "canal": "anuncios",
+   "tit": "fms ceuta 2 abre sus puertas",
+   "tx": "Interesados al dm",
+   "cuando": "2026-12-15T13:54:55",
+   "msg_id": "1582395537708163225",
+   "link": "https://discord.com/channels/1513624656538636459/1582395446763069460/1582395537708163225"
+  },
+  {
    "servidor": "FMS",
    "canal": "📢・anuncios",
    "tit": "Gente, Hay nuevo jurado para fms chile, es , a partir de ahora, para las batallas de su jo",
@@ -9491,6 +9500,24 @@
    "link": "https://discord.com/channels/1576312192322773173/1576320758165016587/1581865034726899835"
   },
   {
+   "servidor": "LKR",
+   "canal": "║📢Anuncios-Generales",
+   "tit": "🔥 ━━━━━━━━━━━━━━━━ 𝐔𝐍𝐃𝐄𝐑 𝐋𝐄𝐀𝐆𝐔𝐄 ━━━━━━━━━━━━━━━━ 🔥",
+   "tx": "🎙️ ¡BIENVENIDO A UNDER LEAGUE! 🎙️ El espacio definitivo para quienes buscan competencia real, nivel constante y una comunidad que respira cultura competitiva. Si tienes talento, hambre de victoria y ganas de ponerte a pr",
+   "cuando": "2026-12-14T01:53:35",
+   "msg_id": "1581851620440801434",
+   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1581851620440801434"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "║📢Anuncios-Generales",
+   "tit": "🎤 ¡BIENVENIDOS A MULTIVERSO DOOMSDAYS ! 🎤",
+   "tx": "¿Tienes barras pesadas? ¿Quieres demostrar quién manda en el micrófono? 🚀 Este es tu espacio. multiverso doomsdays es una comunidad dedicada al freestyle rap donde la competición nunca duerme. ¡Ven a rapear, competir y m",
+   "cuando": "2026-12-14T01:48:53",
+   "msg_id": "1581850438251188407",
+   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1581850438251188407"
+  },
+  {
    "servidor": "FMS",
    "canal": "📢・anuncios",
    "tit": "Algún jurado para juresr una liga?? que esté para ayudarme si yo no estoyz hablenmen al md",
@@ -9518,6 +9545,15 @@
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1581815200607244400"
   },
   {
+   "servidor": "LKR",
+   "canal": "║📢Anuncios-Generales",
+   "tit": "LISTA",
+   "tx": "MOSQUI 🇦🇷 MARCOS 🇪🇸 SHADOW 🇨🇴 CINEXFILO 🇻🇪 CARLOS 🇪🇨 KEIDER 🇻🇪 ADRIAGNER 🇳🇮 SNX 🇻🇪 LIAM 🇭🇳 MC DL 🇲🇽 DIOS 🇲🇽 KING 🇨🇴 CHOP 🇭🇳",
+   "cuando": "2026-12-12T19:30:25",
+   "msg_id": "1581392805358473247",
+   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1581392805358473247"
+  },
+  {
    "servidor": "FFA",
    "canal": "✦📢—anuncios",
    "tit": "🍺🔥 HEINEKEN FREE | FECHA 3 🔥🍺",
@@ -9525,33 +9561,6 @@
    "cuando": "2026-12-12T16:35:46",
    "msg_id": "1581348852487815201",
    "link": "https://discord.com/channels/1468472442925092958/1468478722884501709/1581348852487815201"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "🐉ANUNCIOS",
-   "tit": "GRUPO DE OG'S⭐",
-   "tx": "CAMILA🇻🇪 SOULDIER🇦🇷 CATARSIS 🇦🇷",
-   "cuando": "2026-12-12T01:29:29",
-   "msg_id": "1581120777254600705",
-   "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1581120777254600705"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "🐉ANUNCIOS",
-   "tit": "GRUPO DE LA MUERTE 🌐💢",
-   "tx": "SHADOW🇨🇴 BTRECE🇺🇾 DOMINICK🇵🇪",
-   "cuando": "2026-12-12T01:28:24",
-   "msg_id": "1581120505996509225",
-   "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1581120505996509225"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "🐉ANUNCIOS",
-   "tit": "GRUPO SORPRESA 🌐💢",
-   "tx": "ISMEL🇻🇪 NUMBER🇻🇪 LVEL🇻🇪",
-   "cuando": "2026-12-12T01:26:59",
-   "msg_id": "1581120149422084117",
-   "link": "https://discord.com/channels/1558611504046153750/1578919916076269661/1581120149422084117"
   },
   {
    "servidor": "FRZ",
@@ -9705,21 +9714,12 @@
    "cuando": "2026-11-30T16:39:37",
    "msg_id": "1577001167156813897",
    "link": "https://discord.com/channels/1558593868587339868/1558598645874430013/1577001167156813897"
-  },
-  {
-   "servidor": "CEU",
-   "canal": "anuncios",
-   "tit": "la web de fms ceuta tras 1 dia de sudor y lagrimas llega la web con : registro de 5 vidas ",
-   "tx": "",
-   "cuando": "2026-11-29T19:09:03",
-   "msg_id": "1576676383306809406",
-   "link": "https://discord.com/channels/1513624656538636459/1517230575369584821/1576676383306809406"
   }
  ],
  "inscripciones": [
   {
    "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
+   "canal": "║✅Inscripciones",
    "texto": "Adriagner🇳🇮",
    "quien": "adriagner",
    "discord_id": "1316490165836972104",
@@ -9728,7 +9728,7 @@
   },
   {
    "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
+   "canal": "║✅Inscripciones",
    "texto": "Matito 🇲🇽",
    "quien": "4456540222",
    "discord_id": "1555731451180482560",
@@ -9737,7 +9737,7 @@
   },
   {
    "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
+   "canal": "║✅Inscripciones",
    "texto": "Red ranger  🇨🇴",
    "quien": "moluscoanvriento_79058",
    "discord_id": "1363285354442133778",
@@ -9746,7 +9746,7 @@
   },
   {
    "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
+   "canal": "║✅Inscripciones",
    "texto": "DarnBless 🇨🇴",
    "quien": "juanclaudio0959",
    "discord_id": "1508771760709963930",
@@ -9755,7 +9755,7 @@
   },
   {
    "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
+   "canal": "║✅Inscripciones",
    "texto": "Dios 🇲🇽",
    "quien": "dan666._",
    "discord_id": "1204164715350196284",
@@ -9764,7 +9764,7 @@
   },
   {
    "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
+   "canal": "║✅Inscripciones",
    "texto": "Showsero🇻🇪",
    "quien": "vilca_16",
    "discord_id": "846870712950194196",
@@ -9773,7 +9773,7 @@
   },
   {
    "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
+   "canal": "║✅Inscripciones",
    "texto": "molusco",
    "quien": "nsdljn",
    "discord_id": "1546607179220385835",
@@ -9782,7 +9782,7 @@
   },
   {
    "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
+   "canal": "║✅Inscripciones",
    "texto": "player🇻🇪",
    "quien": "jesuslgamer31",
    "discord_id": "817387658656874536",
