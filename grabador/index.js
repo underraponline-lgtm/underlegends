@@ -62,6 +62,8 @@ import { Menciones } from './mencion.js';
 import { AhoraMismo } from './ahora.js';
 // 🎤 las salas de cypher (14/12/2026): quién está en cada una y en qué orden llegó, al Worker (el panel vive allá)
 import { Salas } from './salas.js';
+// 🐉 los drops salvajes (15/12/2026): cuándo se prende el chat general de un socio (el drop vive en el Worker)
+import { DropsChat } from './drops_chat.js';
 import { Recibidor, GUILD_DRA as GUILD_RECIBIDOR } from './recibidor.js';
 import { Fallas, motivoDe, textoFalla } from './entrada.js';
 import { Bienvenida, cacheMiembros, filtrarPaquetes } from './bienvenida.js';
@@ -1329,6 +1331,8 @@ const BIENVENIDA = E.BIENVENIDA === '1';
 // 🙋 «preséntate» en DRA (presentate.js): APAGADO salvo `PRESENTATE=1`. Lee el texto de •「🙋」preséntate, así que pide
 // Message Content como el recibidor
 const PRESENTATE = E.PRESENTATE === '1';
+// 🐉 los drops salvajes de los chats (drops_chat.js): `DROPS_CHAT=0` los apaga. Sólo cuentan mensajes: GuildMessages, sin el texto
+const DROPS_CHAT = E.DROPS_CHAT !== '0';
 let bienvenidas = null;
 const tirados = { n: 0 };
 // 🧠 los miembros, usuarios y presencias en memoria, con tope (antes, los miembros sin tope): ver `cacheMiembros()`.
@@ -1336,7 +1340,7 @@ const tirados = { n: 0 };
 const recordado = (gid, id) => { const g = grabando.get(gid); return !!(g && g.quien && g.quien.has(id)); };
 const client = new Client({
   intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates]
-    .concat(MENCION || RECIBIDOR || PRESENTATE ? [GatewayIntentBits.GuildMessages] : [])
+    .concat(MENCION || RECIBIDOR || PRESENTATE || DROPS_CHAT ? [GatewayIntentBits.GuildMessages] : [])
     .concat(RECIBIDOR || PRESENTATE ? [GatewayIntentBits.MessageContent] : [])
     .concat(BIENVENIDA ? [GatewayIntentBits.GuildMembers] : []),
   makeCache: Options.cacheWithLimits({ ...Options.DefaultMakeCacheSettings, MessageManager: 0,
@@ -1427,6 +1431,11 @@ client.once(Events.ClientReady, async () => {
   if (E.SALAS !== '0') {
     new Salas({ client, vigia: VIGIA, clave: claveCiclo(E.DISCORD_TOKEN), anotar }).arrancar();
     anotar('🎤 salas de cypher: prendido (SALAS=0 lo apaga)');
+  }
+  // 🐉 los drops salvajes: el chat general de cada socio que se prende avisa al Worker. `DROPS_CHAT=0` lo apaga
+  if (DROPS_CHAT) {
+    new DropsChat({ client, vigia: VIGIA, clave: claveCiclo(E.DISCORD_TOKEN), anotar }).arrancar();
+    anotar('🐉 drops del chat: prendido (DROPS_CHAT=0 lo apaga)');
   }
   if (MENCION) {
     const menciones = new Menciones({ client, token: E.DISCORD_TOKEN, vigia: VIGIA, clave: claveCiclo(E.DISCORD_TOKEN), anotar });
