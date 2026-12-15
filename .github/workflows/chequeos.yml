@@ -229,6 +229,7 @@ jobs:
           node bot/salas_prueba.mjs
           node bot/regreso_equipo_prueba.mjs
           node bot/pings_prueba.mjs
+          node bot/drops_chat_prueba.mjs
           # 💼 las postulaciones al staff (29/11/2026): el panel, el formulario y la ficha en los topes, quién decide, y el
           # camino entero (DRA y «a todos», una abierta por puesto, aceptar, el aviso, tomar el rol en DRA, olvidarme)
           node bot/postulaciones_prueba.mjs

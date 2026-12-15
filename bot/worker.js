@@ -5872,6 +5872,14 @@ export default {
       return elObjetoEsc(env, de);
     }
     // 🎤 las salas de cypher (14/12/2026): quién está en cada una y en qué orden llegó, del grabador (grabador/salas.js)
+    // 🐉 un chat de un socio se prendió (grabador/drops_chat.js): el objeto decide si suelta un drop salvaje
+    if (camino === '/drop-chat' && req.method === 'POST') {
+      if (!esCiclo) return new Response('', { status: 403 });
+      const dD = await req.json().catch(() => ({}));
+      const svD = SERVIDORES.find((x) => x.guild === String(dD.g || ''));
+      if (!svD || svD.fuera) return new Response(JSON.stringify({ ok: true, no: 'no es socio' }), { headers: { 'content-type': 'application/json' } });
+      return new Response(JSON.stringify(await alObjeto(env, 'drop-chat-aparece', { g: dD.g, c: dD.c, sv: svD.sv })), { headers: { 'content-type': 'application/json' } });
+    }
     if (camino === '/sala' && req.method === 'POST') {
       if (!esCiclo) return new Response('', { status: 403 });
       const dS = await req.json().catch(() => ({}));
@@ -6332,6 +6340,13 @@ export default {
       // 🔁 el panel del equipo de regreso (`rq:<acción>`, 14/12/2026): desde el tablero abre su panel aparte; adentro de ese
       // panel, «Le escribí» y «No quiere» lo editan en el lugar, y «Copiar textos» manda otro aparte. Ver bot/regreso_equipo.js
       // 🔔 el panel de avisos (`pg:<sel|ok|ver>`, 15/12/2026): pone y saca los roles de aviso, y «Listo» saca el temporal
+      // 🐉 reclamar un drop salvaje (`dc:<id>`): el primero se lo lleva; a quien toca, una línea que sólo ve él
+      if (que === 'dc') {
+        const esperarD = frenado(idDe(i), 'click');
+        if (esperarD) return espera(esperarD);
+        return pensandoYEditar(i, ctx, async () => V.avisoMsg(((await alObjeto(env, 'drop-chat-reclama', { id: Number(quien), quien: idDe(i) })) || {}).texto
+          || 'No pude: prueba de nuevo.'));
+      }
       if (que === 'pg') {
         const esperarP = frenado(idDe(i), 'click');
         if (esperarP) return espera(esperarP);

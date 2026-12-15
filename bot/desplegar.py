@@ -72,6 +72,8 @@ MODULOS = ('worker.js', 'avisos.js', 'llave_vivo.js', 'antiraid.js', 'crews.js',
            'regreso_equipo.js',
            # 🔔 el panel de avisos de DRA (15/12/2026)
            'pings.js',
+           # 🐉 los drops salvajes de los chats (15/12/2026)
+           'drops_chat.js',
            # 🎁 `premium_regalos.js` desde el 28/11/2026 (la prueba del Premium y la temporada de los eventos de nuevos): avisos.js
            'premium_regalos.js',
            # 📋 `plantilla_llave.js` desde el 01/12/2026 (la plantilla de llave de `/llave` y del panel fijado): avisos.js
