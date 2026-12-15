@@ -61,6 +61,8 @@ import * as SA from './salas.js';
 import * as RQ from './regreso_equipo.js';
 // 🔔 el panel de avisos de DRA: cada uno elige sus pings (15/12/2026). Ver bot/pings.js
 import * as PG from './pings.js';
+// 📋 el tablero de la Directiva: tareas de la semana y ranking del staff (15/12/2026). Ver bot/directiva.js
+import * as DIR from './directiva.js';
 // 🚪 el recibidor de DRA (28/11/2026): la ruta del grabador y el botón «Lo recibo yo». Todo vive en bot/recibidor.js
 import * as RC from './recibidor.js';
 // 🙋 «preséntate» en DRA (28/11/2026): la ruta del grabador y «Cobrar mi drop». Todo vive en bot/presentate.js
@@ -6057,6 +6059,13 @@ export default {
       // 📋 «Agendar» del tablero de nuevos (`evn:agm-<actividad>`, 14/12/2026): el objeto mira el rol, publica el anuncio y
       // pone al día el tablero y el panel. Ver bot/nuevos.js
       // ✏️ «Cambiar día u hora» de un agendado (`evn:edm-<id>`, 14/12/2026)
+      // 📋 una tarea nueva del tablero de la Directiva (`dr:mod-<para quién>`): ver bot/directiva.js
+      if (que === 'dr' && /^mod-[0-9]{15,22}$/.test(qg || '')) {
+        const f = POS.leerModal(i);
+        const yo = idDe(i);
+        return pensandoYEditar(i, ctx, async () => (await alObjeto(env, 'directiva', { accion: 'crear', para: qg.slice(4), titulo: f.titulo, quien: yo,
+          roles: (i.member && i.member.roles) || [], dueno: yo === DUENO })) || V.avisoMsg('No pude: prueba de nuevo.'));
+      }
       if (que === 'evn' && /^edm-/.test(qg || '')) {
         const f = POS.leerModal(i);
         const yo = idDe(i);
@@ -6341,6 +6350,24 @@ export default {
       // panel, «Le escribí» y «No quiere» lo editan en el lugar, y «Copiar textos» manda otro aparte. Ver bot/regreso_equipo.js
       // 🔔 el panel de avisos (`pg:<sel|ok|ver>`, 15/12/2026): pone y saca los roles de aviso, y «Listo» saca el temporal
       // 🐉 reclamar un drop salvaje (`dc:<id>`): el primero se lo lleva; a quien toca, una línea que sólo ve él
+      // 📋 el tablero de la Directiva (`dr:<mias|nueva|semana|rank|ok-<id>|para>`, 15/12/2026). Ver bot/directiva.js
+      if (que === 'dr') {
+        const esperarR = frenado(idDe(i), 'click');
+        if (esperarR) return espera(esperarR);
+        const yoR = idDe(i), rolesR = (i.member && i.member.roles) || [];
+        if (!DIR.puede(rolesR, yoR === DUENO)) return aviso('🔒 Este tablero es de la Directiva.');
+        const acc = String(quien || '');
+        if (acc === 'nueva') return pensandoYEditar(i, ctx, async () => DIR.paraQuienMsg());
+        if (acc === 'para') {
+          const para = String(((i.data && i.data.values) || [])[0] || '');
+          return new Response(JSON.stringify(DIR.modalTarea(para)), { headers: { 'content-type': 'application/json' } });
+        }
+        const [accion, valorR] = acc.startsWith('ok-') ? ['ok', acc.slice(3)] : [acc, ''];
+        if (!/^(mias|semana|rank|ok)$/.test(accion)) return aviso('Ese botón ya no anda.');
+        const trabajoR = async () => { const r = await alObjeto(env, 'directiva', { accion, valor: valorR, quien: yoR, roles: rolesR, dueno: yoR === DUENO });
+          return r && r.components ? r : V.avisoMsg('No pude: prueba de nuevo.'); };
+        return accion === 'ok' && esEfimero(i) ? actualizarLuego(i, ctx, trabajoR) : pensandoYEditar(i, ctx, trabajoR);
+      }
       if (que === 'dc') {
         const esperarD = frenado(idDe(i), 'click');
         if (esperarD) return espera(esperarD);

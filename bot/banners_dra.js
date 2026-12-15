@@ -24,6 +24,7 @@ export const BANNERS = {
  "rima": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/b-rima-acfe6d3953.png",
  "rima-2": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/b-rima-2-b3b7c03bee.png",
  "sala-cypher": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/b-sala-cypher-a1797f9b22.png",
+ "tablero-directiva": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/b-tablero-directiva-4ec6ac257d.png",
  "tablero-nuevos": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/b-tablero-nuevos-5694dcea58.png",
  "tablero-regreso": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/b-tablero-regreso-cf06d228a8.png",
  "tema": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/b-tema-1be02e6722.png",

@@ -45,7 +45,7 @@ JS = os.path.join(SCR, 'banners_dra.js')
 ANCHO, ALTO = 1500, 500
 #: los que van más altos (Dlx, 14/12/2026, del panel de nuevos: «hazlo un poco más grande de altura porque no se aprecia mucho;
 #: tampoco gigantesco»)
-ALTOS = {'tablero-nuevos': 760, 'tablero-regreso': 760}
+ALTOS = {'tablero-nuevos': 760, 'tablero-regreso': 760, 'tablero-directiva': 760}
 #: k (el de bot/dinamicas.js `DIAS`) → (día, título, bajada)
 #: k → (lo de arriba, título, bajada). Las siete dinámicas usan la `k` de bot/dinamicas.js `DIAS`; su segunda versión es
 #: `<k>-2` (se alternan por semana: `bannerDinamica()` de bot/dinamicas.js)
@@ -81,6 +81,8 @@ DATOS.update({
     'tablero-regreso': ('Equipo de regreso · los que extrañamos', 'Panel de regreso', 'Dame 3 · textos · volvió'),
     # 🔔 el panel de avisos de DRA (bot/pings.js)
     'elegir-avisos': ('Tú decides qué te suena', 'Elige tus avisos', ''),
+    # 📋 el tablero de la Directiva (bot/directiva.js)
+    'tablero-directiva': ('La semana de cada uno', 'Tablero de la Directiva', ''),
     # 🎤 la sala de cypher: el panel de cada canal de voz (bot/salas.js)
     'sala-cypher': ('Turnos · límite · votos', 'Sala de cypher', 'Rapea tranquilo: la sala se cuida sola'),
 })
@@ -598,6 +600,20 @@ def html_de(k):
         chips = ''.join('<div>%s</div>' % e(x) for x in ('📢 ANUNCIOS', '⚔️ EVENTOS', '🎯 DINÁMICAS', '🎙️ CYPHERS', '🎮 JUEGOS', '✍️ ESCRITAS', '🎁 DROPS', '🗳️ ENCUESTAS'))
         cuerpo = ('<div class="ondas"></div><div class="camp">🔔</div><div class="dia">%s</div>'
                   '<div class="t">Elige tus<b>avisos</b></div><div class="chips">%s</div>' % (e(dia), chips))
+    elif k == 'tablero-directiva':
+        css += """#c{background:linear-gradient(150deg,#1A1405 0%%,#2B2108 45%%,#0E0D0B 100%%)}
+.rejilla{inset:0;background:linear-gradient(rgba(245,197,66,.06) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,rgba(245,197,66,.06) 1px,transparent 1px) 0 0/60px 60px}
+.corona{right:170px;top:150px;font:400 270px/1 Anton,sans-serif;color:#F5C542;text-shadow:0 0 70px rgba(245,197,66,.45)}
+.t{left:80px;top:200px;font:400 160px/.92 Anton,sans-serif;color:#fff}
+.t b{display:block;font-weight:400;color:#F5C542}
+.dia{left:84px;top:120px;font:700 32px/1 Barlow,sans-serif;letter-spacing:.26em;color:#F5C542}
+.pasos{left:84px;bottom:90px;display:flex;gap:16px}
+.pasos div{padding:16px 26px;border-radius:14px;background:rgba(245,197,66,.08);border:2px solid rgba(245,197,66,.4);font:800 26px/1 Cartel,sans-serif;font-stretch:120%%;letter-spacing:.08em;color:#FFF3CF}
+.logo{right:44px;top:36px;height:84px}.din,.baj{display:none}
+"""
+        pasos = ''.join('<div>%s</div>' % e(x) for x in ('📝 TAREAS', '📊 LA SEMANA', '🏆 RANKING'))
+        cuerpo = ('<div class="rejilla"></div><div class="corona">♛</div><div class="dia">%s</div>'
+                  '<div class="t">Tablero de la<b>Directiva</b></div><div class="pasos">%s</div>' % (e(dia), pasos))
     else:
         raise ValueError(k)
     etiqueta = 'Lo hostea ULAYA' if k.startswith('jul-') else 'Dinámica del día'

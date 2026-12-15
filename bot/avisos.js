@@ -60,6 +60,8 @@ import * as CA from './cuenta_atras.js';
 import * as RQ from './regreso_equipo.js';
 // 🐉 los drops salvajes de los chats activos de los socios (15/12/2026). Ver bot/drops_chat.js
 import * as DCH from './drops_chat.js';
+// 📋 el tablero de la Directiva (15/12/2026). Ver bot/directiva.js
+import * as DIR from './directiva.js';
 // ⚖️ El Jurado en vivo (13/12/2026): su opinión de cada batalla, los votos y los comentarios. bot/jurado.js
 import * as JUR from './jurado.js';
 // 🎁 la prueba del Pase Premium y la temporada por jugar un evento de nuevos (28/11/2026): bot/premium_regalos.js
@@ -12554,10 +12556,12 @@ export class Avisos {
       // 🔁 los botones del panel de regreso (bot/regreso_equipo.js): el mensaje para quien tocó
       if (ruta === '/regreso-equipo') return json(RQ.accion(this, d, Date.now()));
       // 🐉 los drops salvajes: el grabador avisa que un chat se prendió, y el primero que toca se lo lleva
+      // 📋 el tablero de la Directiva: tareas y ranking del staff
+      if (ruta === '/directiva') return json(DIR.accion(this, d, Date.now()));
       if (ruta === '/drop-chat-aparece') return json(await DCH.aparecer(this, d, Date.now()));
       if (ruta === '/drop-chat-reclama') return json(await DCH.reclamar(this, d, Date.now()));
       if (ruta === '/salas-vuelta') return json({ ok: true, n: await SA.vuelta(this, Date.now()), cuenta: await CA.vuelta(this, Date.now()),
-        drops: await DCH.vuelta(this, Date.now()) });
+        drops: await DCH.vuelta(this, Date.now()), lunes: await DIR.lunes(this, Date.now()) });
       if (ruta === '/nuevos-reprogramar') return json(await NU.reprogramar(this, d, Date.now()));
       // 🚪 el recibidor: una pregunta y «Lo recibo yo» (sólo del Worker: no están en `RUTAS`). Ver bot/recibidor.js
       if (ruta === '/recibidor-pedir') return json(RC.pedir(this, d, Date.now()));
@@ -19571,6 +19575,8 @@ export class Avisos {
       ...RQ.TABLAS_QUIEN,
       // 🐉 y el drop salvaje que reclamó
       ...DCH.TABLAS_QUIEN,
+      // 📋 y sus tareas de la Directiva
+      ...DIR.TABLAS_QUIEN,
       // ⚖️ y sus votos y comentarios a El Jurado
       ...JUR.TABLAS_QUIEN,
       // 🎁 y su prueba del Pase Premium: una por cuenta, también después de mudarse

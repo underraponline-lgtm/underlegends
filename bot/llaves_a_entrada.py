@@ -2278,6 +2278,124 @@ def codigo_servidor(guild_id):
     return None, 'desconocido'
 
 
+# ── 🧩 LOS CASILLEROS SIN LLENAR (15/12/2026) ────────────────────────────────────────────────────────────────────────
+# Lil Drako, en el Salón de la fama de DRA: «bugsito». El #795 de WOF (CUADRO DEL TORNEO, 14/12) publicó el cuadro antes
+# de jugarse y nunca lo actualizó: la final decía «Ganador semifinal 1 vs Ganador semifinal 2» y una semi «DarnBless vs
+# Ganador batalla 4». El lector los tomó como PERSONAS: «Ganador semifinal 1» salió campeón en el Salón de la fama, con
+# 1.875 puntos, y los que sí jugaron (Meta, DarnBless, MCO) se quedaron sin lo suyo. Y una etiqueta pegada al nombre,
+# «- Semifinal 1. Meta», hizo que Meta se llamara «Semifinal 1. Meta» en toda la llave.
+# La regla: UN CASILLERO NUNCA ES UNA PERSONA. Si apunta a una batalla que ya tiene ganador, es ese ganador (o el que
+# perdió, si dice «perdedor»); si no, la llave está incompleta y se espera (va a Pendientes), en vez de inventar gente.
+
+#: la etiqueta de cruce pegada adelante del primer nombre: «Semifinal 1. Meta», «Cuartos 2) Ana», «Final - X».
+#: ⚠️ Sólo con número y «.» o «)» (o la palabra Final y un guion): «Semifinal 2: DarnBless» ya lo resolvía el lector
+_ETIQ_CRUCE = re.compile(r'^(?P<pre>[ \t]*(?:[-•*·▪▸►]|\d{1,2}[.)])?[ \t]*)'
+                         r'(?:semi[ \t]*final(?:es)?|semis?|cuartos?(?:[ \t]+de[ \t]+final)?|octavos?(?:[ \t]+de[ \t]+final)?|batalla|cruce)'
+                         r'[ \t]*#?[ \t]*\d{1,2}[ \t]*[.)][ \t]+(?=\S)', re.I | re.M)
+#: «Ganador semifinal 1», «Ganador de la batalla 4», «Perdedor semi 2», «Winner match 3»
+_CASILLERO = re.compile(r'^(?:el |la )?(?P<q>ganadora?|winner|perdedora?|loser) (?:de )?(?:la |el )?'
+                        r'(?P<r>batalla|bat|semi ?final(?:es)?|semis?|cuartos?|octavos?|final|llave|match|cruce|duelo|ronda)? ?'
+                        r'(?:n[o ]? ?|# ?)?(?P<n>\d{1,2})$')
+_POR_DEFINIR = re.compile(r'^(?:por definir|a definir|tbd|tba|pendiente|rival|\?+)$')
+#: «A vs B ➔ Ganador: B» (el #789 de DDF, 06/12/2026: «KUNI ➔ Ganador: KUNI» y «DOMINICK➔ Ganador: CHOP» entraron como
+#: dos personas; y «➔ WALKER (EN REPLICA VS DOMINICK)»): desde la flecha hasta el final del renglón es una anotación, no un
+#: nombre. Se saca, y el ganador sale de la ronda siguiente, como en cualquier llave. ⚠️ Sólo en renglones con «vs»
+_FLECHA = re.compile(r'[ \t]*(?:➔|➜|➡️?|→|=>|⇒)')
+_VS_LINEA = re.compile(r'\bvs\.?(?=\s|$)|🆚', re.I)
+
+
+def _plano(s):
+    """El lado sin banderas, emojis, tildes ni puntuación, en minúsculas y con espacios simples. Pura."""
+    import unicodedata
+    t = unicodedata.normalize('NFKD', str(s or '')).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9#? ]', ' ', t)).strip()
+
+
+def es_casillero(lado):
+    """¿Es un casillero sin llenar y no una persona? «Ganador semifinal 1», «Perdedor batalla 2», «Por definir». Pura."""
+    p = _plano(lado)
+    return bool(p) and bool(_CASILLERO.match(p) or _POR_DEFINIR.match(p))
+
+
+def sin_etiquetas_de_cruce(texto):
+    """El texto sin la etiqueta de cruce pegada al primer nombre («- Semifinal 1. Meta vs Last» → «- Meta vs Last») ni la
+    anotación del ganador pegada al último («B ➔ Ganador: B»), sólo en los renglones que tienen un «vs». Pura."""
+    out = []
+    for l in str(texto or '').split('\n'):
+        if re.search(r'\bvs\.?\b|🆚', l, re.I):
+            l = _ETIQ_CRUCE.sub(lambda m: m.group('pre'), l, count=1)
+            # la flecha es anotación sólo DESPUÉS del primer «vs»: «Fin ➡ vs dark» (DEBUT) es alguien llamado «Fin ➡»
+            v = _VS_LINEA.search(l)
+            f = _FLECHA.search(l, v.end()) if v else None
+            if f and l[v.end():f.start()].strip():
+                l = l[:f.start()].rstrip()
+        out.append(l)
+    return '\n'.join(out)
+
+
+def _apunta_a(p, ronda_actual, rondas, bats_por_ronda):
+    """La batalla a la que apunta un casillero (`(ronda, índice)`) o None. Pura."""
+    m = _CASILLERO.match(p)
+    if not m:
+        return None
+    r, n = (m.group('r') or ''), int(m.group('n'))
+    i = rondas.index(ronda_actual) if ronda_actual in rondas else len(rondas)
+    antes = rondas[:i]
+    clave = ('semi' if r.startswith('semi') else 'cuart' if r.startswith('cuart') else 'octav' if r.startswith('octav')
+             else 'final' if r == 'final' else '')
+    if clave:
+        cand = [x for x in antes if clave in _plano(x) and not (clave == 'final' and 'semi' in _plano(x))]
+        ronda = cand[-1] if cand else None
+    else:
+        ronda = antes[-1] if antes else None
+    if ronda is None or n < 1 or n > len(bats_por_ronda.get(ronda, [])):
+        return None
+    return ronda, n - 1, m.group('q').startswith(('perd', 'los'))
+
+
+def sin_casilleros(texto, resolver):
+    """`(texto, pendientes)`: el texto con cada casillero reemplazado por el nombre al que apunta, en las vueltas que haga
+    falta (resolver la semi deja resolver la final), y los casilleros que quedaron sin resolver. `resolver(texto)` es
+    `escuchar.resolver` con lo de esa llave."""
+    t = sin_etiquetas_de_cruce(texto)
+    for _ in range(4):
+        res = resolver(t)
+        rondas, por = [], {}
+        for b in res:
+            if b[0] not in por:
+                rondas.append(b[0])
+                por[b[0]] = []
+            por[b[0]].append(b)
+        cambios = {}
+        for b in res:
+            for lado in b[1]:
+                p = _plano(lado)
+                if not es_casillero(lado) or lado in cambios:
+                    continue
+                a = _apunta_a(p, b[0], rondas, por)
+                if not a:
+                    continue
+                ronda, k, perdedor = a
+                ob = por[ronda][k]
+                gan = ob[2]
+                if not gan or es_casillero(gan):
+                    continue
+                if perdedor:
+                    otros = [x for x in ob[1] if x != gan]
+                    if len(otros) != 1:
+                        continue
+                    gan = otros[0]
+                cambios[lado] = gan
+        if not cambios:
+            break
+        for viejo, nuevo in cambios.items():
+            t = t.replace(viejo, nuevo)
+    pend = []
+    for b in resolver(t):
+        pend += [l for l in b[1] if es_casillero(l) and l not in pend]
+    return t, pend
+
+
 def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None, formato='', hist=None, conocidos=None):
     """(filas para `Entrada`, dudas, sabidas) de UNA llave. `formato`: lo que dice su anuncio (`formato_de()`).
     `hist` y `conocidos` —opcionales, para el self-check— reemplazan a `datos/inscritos_hist.json` y a las
@@ -2385,6 +2503,15 @@ def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None, formato='', hi
     # pero `hallazgo_de_veredicto()` deja a esos dos con su bandera, y acá reciben su nombre de la Lista y su pregunta
     homs = homonimos_de_ronda(txt, sv, formato=formato)
     # 🔑 la llave como se jugó, de #veredictos, ya viene resuelta: ver `hallazgo_de_veredicto()`
+    # 🧩 los casilleros sin llenar («Ganador semifinal 1»): se resuelven o la llave espera. Ver `sin_casilleros()`
+    if hallazgo.get('res') is None:
+        _res = lambda t: E.resolver(t, conocidos=inscriptos_de(sv) if conocidos is None else conocidos, ids=ids, quien=_q,
+                                    separar={k for k, d in homs.items() if d['es'] != 'uno'})
+        txt, _pend = sin_casilleros(txt, _res)
+        if _pend:
+            dudas.append((ev, '(llave incompleta)', ', '.join(_pend[:4]),
+                          'la llave tiene casilleros sin llenar: hasta que el organizador la complete, no suma'))
+            return filas, dudas, sabidas
     res = _con_su_nombre(hallazgo['res'], homs) if hallazgo.get('res') is not None else _con_su_nombre(
         E.resolver(txt, conocidos=inscriptos_de(sv) if conocidos is None else conocidos, ids=ids, quien=_q,
                    separar={k for k, d in homs.items() if d['es'] != 'uno'}), homs)
@@ -6814,6 +6941,22 @@ def _self_check():
     ok = [h['guild'] for h in si] == ['1'] and len(no) == 2 and not _s2 and len(_n2) == 1
     mal += not ok
     print('\n  %s las llaves de los servidores que no suman se leen y no entran al ranking' % ('✅' if ok else '🔴'))
+    # 🧩 los casilleros sin llenar (15/12/2026, el #795 de WOF)
+    _w = ('🏆 CUADRO DEL TORNEO\n🔥 CUARTOS DE FINAL\n1. Meta 🇲🇽 vs Shadow 🇨🇴\n2. RanaMexica 🇲🇽 vs MCO 🇦🇷\n3. Hanzo vs DarnBless 🇨🇴\n'
+          '4. 8Ball Pool 🇨🇨 vs Apotheosis 🇵🇦\n⚔️ SEMIFINALES\n- Semifinal 1. Meta 🇲🇽  vs Last\n- Semifinal 2: DarnBless 🇨🇴 vs Ganador batalla 4\n'
+          '👑 FINAL\n- Ganador semifinal 1 vs Ganador semifinal 2')
+    _t, _p = sin_casilleros(_w, E.resolver)
+    ok = ('Semifinal 1.' not in _t and set(_p) >= {'Ganador semifinal 1', 'Ganador batalla 4'}
+          and es_casillero('Ganador semifinal 1') and es_casillero('Perdedor de la batalla 2') and es_casillero('Por definir')
+          and not es_casillero('Ganador') and not es_casillero('Meta') and not es_casillero('MC Ganador 2'))
+    mal += not ok
+    print('\n  %s un casillero sin llenar («Ganador semifinal 1») nunca es una persona: la llave del #795 espera' % ('✅' if ok else '🔴'))
+    _t2 = sin_etiquetas_de_cruce('CUARTOS\n[1] JULIX  🆚 KUNI  ➔ Ganador: KUNI\n[2] DOMINICK  🆚  NUMBER 🆚 WALKER   ➔ WALKER (EN REPLICA VS DOMINICK)\n'
+                                  '[4] CHOP 🆚  DOMINICK➔ Ganador: CHOP\nSEMIS\n[SF1] KUNI [1]  🆚  WALKER [2]  ➔ Ganador: WALKER')
+    ok = ('Ganador' not in _t2 and 'REPLICA' not in _t2 and '[1] JULIX  🆚 KUNI' in _t2 and '[4] CHOP 🆚  DOMINICK' in _t2
+          and sin_etiquetas_de_cruce('Juan → Pedro') == 'Juan → Pedro' and sin_etiquetas_de_cruce('Fin ➡ vs dark') == 'Fin ➡ vs dark')
+    mal += not ok
+    print('   %s y la anotación «➔ Ganador: X» no queda pegada al nombre (el #789 de DDF)' % ('✅' if ok else '🔴'))
     print('\n  la huella del plantel')
     casos = [('una republicada se reconoce', a, b, True),
              ('un evento distinto NO', a, c, False)]
