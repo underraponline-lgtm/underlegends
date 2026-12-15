@@ -63,7 +63,11 @@ else {
   ok(RQ.dame(o, '700000000000000003', T + RQ.SUELTA_H * 3600000 + 1).tanda.some((x) => b1.tanda.some((y) => y.q === x.q)), 'lo que no se marcó en ' + RQ.SUELTA_H + ' h vuelve a la bolsa (le toca a otra)');
   // vuelve a competir uno a quien le escribieron, y otro a quien no
   sql.exec('DELETE FROM regreso_inact WHERE quien IN (?, ?)', a1.tanda[0].q, a1.tanda[1].q);
+  const regalos = [];
+  o.dropDar = (q, origen, min) => { regalos.push([q, origen, min]); return true; };
   ok(RQ.volvieron(o, T + 86400000) === 1, '«volvió» se marca solo: sólo a quien le escribieron (al que dijo que no, no)');
+  ok(regalos.length === 1 && regalos[0][0] === a1.tanda[0].q && regalos[0][2] === RQ.REGALO_MIN, 'y recibe su Dragón Drop de regalo', JSON.stringify(regalos));
+  ok(RQ.textos(cinco, 'Ana').every((x) => x.texto.includes('Dragón Drop')), 'los textos le cuentan del regalo');
   const rk = RQ.ranking(o);
   ok(rk[0] && rk[0].de === ANA && rk[0].volvieron === 1 && rk[0].escritos === RQ.TOPE_DIA - 1, 'el ranking: quién hizo volver a más', JSON.stringify(rk));
   const ac = RQ.accion(o, { accion: 'dame', quien: '799999999999999999', roles: ['1'] }, T);

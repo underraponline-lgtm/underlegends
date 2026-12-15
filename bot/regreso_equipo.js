@@ -31,6 +31,8 @@ export const TOPE_DIA = 15;
 export const SUELTA_H = 48;
 export const REPITE_DIAS = 30;
 export const VOLVIO_DIAS = 21;
+//: la rareza mínima del Dragón Drop de regalo al volver (0 común … 4 legendario): 2, épico
+export const REGALO_MIN = 2;
 const SNOW = /^[0-9]{15,22}$/;
 const LINK = 'https://underlegends.pages.dev/freestyle-rap/eventos';
 const esc = (s) => String(s || '').replace(/([\\*_~|`>])/g, '\\$1');
@@ -69,9 +71,15 @@ export function fichas(o, lista, ahora = Date.now()) {
 /** 🔁 Los que volvieron: a quien le escribieron y ya no está entre los inactivos. Cuenta para quien le escribió. */
 export function volvieron(o, ahora = Date.now()) {
   tablas(o.sql);
-  const r = o.sql.exec("UPDATE rq_asig SET estado = 'volvio', tv = ? WHERE estado = 'escrito' AND te > ? "
-    + 'AND quien NOT IN (SELECT quien FROM regreso_inact)', ahora, ahora - VOLVIO_DIAS * 86400000);
-  return r.rowsWritten || 0;
+  const vuelven = o.sql.exec("SELECT quien FROM rq_asig WHERE estado = 'escrito' AND te > ? AND quien NOT IN (SELECT quien FROM regreso_inact)",
+    ahora - VOLVIO_DIAS * 86400000).toArray().map((f) => f.quien);
+  for (const q of vuelven) {
+    const r = o.sql.exec("UPDATE rq_asig SET estado = 'volvio', tv = ? WHERE quien = ? AND estado = 'escrito'", ahora, q);
+    // 🎁 EL REGALO DE REGRESO (Dlx, 14/12: «te extrañamos, acá tienes un regalo»): un Dragón Drop de rareza `REGALO_MIN` o
+    // más, una vez por cada vez que vuelve (el origen lleva el día: `dropDar()` no repite)
+    if ((r.rowsWritten || 0) > 0 && o.dropDar) { try { o.dropDar(q, 'regreso:' + new Date(ahora).toISOString().slice(0, 10), REGALO_MIN, ahora); } catch (e) { /* sigue */ } }
+  }
+  return vuelven.length;
 }
 
 // ✍️ LOS TEXTOS: uno distinto para cada uno de la tanda (la plantilla va rotando). Tú, sin rayas largas, «competir».
@@ -83,6 +91,8 @@ const PLANTILLAS = [
   (x, yo) => `${x.n}! Hace ${dias(x.d)} que no rapeas con nosotros. Tenemos un evento «De regreso» pensado para los que vuelven, sin presión. ¿Te anoto? Soy ${yo}, de DRA.`,
   (x, yo) => `Qué tal ${x.n}. Te escribo de DRA (soy ${yo}). La temporada termina el 31/12 y nos faltas en la tabla. Si te animas a un evento esta semana, acá los tienes: ${LINK}`,
 ];
+//: 🎁 la línea del regalo, al final de cada texto: lo que hace que «te extrañamos» no quede en palabras
+export const REGALO_TXT = ' Si vuelves a competir, te espera un Dragón Drop épico de regalo 🐉';
 /** Los textos de una tanda: `[{q, n, texto}]`, todos con plantilla distinta. Pura. */
 export function textos(tanda, yo) {
   // cada uno arranca en la suya (la que le tocó al repartir) y, si ya la usó otro de la tanda, la siguiente libre
@@ -91,7 +101,7 @@ export function textos(tanda, yo) {
     let p = (Number(x.plantilla) || 0) % PLANTILLAS.length;
     for (let k = 0; k < PLANTILLAS.length && usadas.has(p); k++) p = (p + 1) % PLANTILLAS.length;
     usadas.add(p);
-    return { q: x.q, n: x.n, texto: PLANTILLAS[p](x, yo || 'alguien del staff') };
+    return { q: x.q, n: x.n, texto: PLANTILLAS[p](x, yo || 'alguien del staff') + REGALO_TXT };
   });
 }
 
@@ -196,7 +206,7 @@ export function rankingMsg(filas) {
 
 export const AYUDA = V.avisoMsg('❔ **Cómo se usa**\n1. 🎯 **Dame 3**: te tocan 3 inactivos que nadie más tiene.\n2. 📋 **Copiar textos**: '
   + 'un mensaje distinto para cada uno. Mándaselo por privado, desde tu cuenta.\n3. ✅ **Le escribí** cuando lo mandes (o 🚫 si no quiere volver).\n'
-  + '4. Si vuelve a competir en ' + VOLVIO_DIAS + ' días, ULAYA lo cuenta para ti en el 🏆 Ranking.\n-# Como mucho ' + TOPE_DIA
+  + '4. Si vuelve a competir en ' + VOLVIO_DIAS + ' días, ULAYA lo cuenta para ti en el 🏆 Ranking y le da su 🐉 drop de regalo.\n-# Como mucho ' + TOPE_DIA
   + ' por día. Lo que no marques en ' + SUELTA_H + ' horas vuelve a la lista.');
 
 /**
