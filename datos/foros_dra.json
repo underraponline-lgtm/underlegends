@@ -132,13 +132,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "9e73d91562d17b37",
+   "firma": "9cb946098c64e468",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-069b707cba.png",
    "img_h": "069b707cba",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-15T00:17:32Z",
+   "t": "2026-12-15T01:35:58Z",
    "tags": [
     "1576364129797546093"
    ],
@@ -156,7 +156,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "1bd26cdf66de7e44",
+ "info_h": "be2b78755962f3b0",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "d57d32e0d8918924",
@@ -610,13 +610,13 @@
    "titulo": "[FVS] Freestyle Versus"
   },
   "LKR": {
-   "firma": "5c9f8e2bd8cab795",
+   "firma": "6a7715a2383ea66b",
    "hilo": "1576365597137182881",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/lkr-0b1f17777a.png",
    "img_h": "0b1f17777a",
    "mas": [],
    "msg": "1576365597137182881",
-   "t": "2026-12-14T16:56:53Z",
+   "t": "2026-12-15T01:35:59Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -679,13 +679,13 @@
    "titulo": "[URB] Urban Freestyle"
   },
   "WOF": {
-   "firma": "aa04e630a99b8903",
+   "firma": "7cb3d559143a9fc5",
    "hilo": "1576365633921359965",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/wof-f5509c7bbc.png",
    "img_h": "f5509c7bbc",
    "mas": [],
    "msg": "1576365633921359965",
-   "t": "2026-12-14T23:09:58Z",
+   "t": "2026-12-15T01:36:02Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -705,5 +705,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-15T00:17:44Z"
+ "t": "2026-12-15T01:36:03Z"
 }
