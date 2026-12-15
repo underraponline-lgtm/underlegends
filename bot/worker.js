@@ -6421,7 +6421,7 @@ export default {
       if (que === 'pg') {
         const esperarP = frenado(idDe(i), 'click');
         if (esperarP) return espera(esperarP);
-        if (!/^(sel|ok|ver)$/.test(quien || '')) return aviso('Ese botón ya no anda.');
+        if (!/^(sel|ok|ver|perfil|genero)$/.test(quien || '')) return aviso('Ese botón ya no anda.');
         return pensandoYEditar(i, ctx, async () => V.avisoMsg(await PG.accion(env, i, quien)));
       }
       if (que === 'rq') {

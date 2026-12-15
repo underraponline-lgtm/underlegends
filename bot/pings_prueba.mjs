@@ -27,5 +27,17 @@ pedidos.length = 0;
 const t2 = await PG.accion({ DISCORD_TOKEN: 'x' }, yo, 'ok');
 ok(pedidos.length === 1 && pedidos[0][0] === 'DELETE' && pedidos[0][1].endsWith(PG.ROL_ELEGIR) && /Listo/.test(t2), '«Listo» saca sólo el rol temporal');
 ok((await PG.accion({ DISCORD_TOKEN: 'x' }, Object.assign({}, yo, { guild_id: '1' }), 'sel')).includes('DRA'), 'fuera de DRA no hace nada');
+const [H, M] = PG.GENERO.map((g) => g.id);
+pedidos.length = 0;
+const g1 = await PG.accion({ DISCORD_TOKEN: 'x' }, { guild_id: PG.GUILD, member: { user: { id: '700000000000000001' }, roles: [] }, data: { values: [M] } }, 'genero');
+ok(/Mujer/.test(g1) && pedidos.length === 1 && pedidos[0][0] === 'PUT', 'hombre o mujer: quien no tiene ninguno lo elige');
+pedidos.length = 0;
+const g2 = await PG.accion({ DISCORD_TOKEN: 'x' }, { guild_id: PG.GUILD, member: { user: { id: '700000000000000001' }, roles: [M] }, data: { values: [H] } }, 'genero');
+ok(/una sola vez/.test(g2) && pedidos.length === 0, 'y quien ya tiene uno no lo puede cambiar');
+const [F1, F2] = PG.PERFIL.map((p) => p.id);
+pedidos.length = 0;
+await PG.accion({ DISCORD_TOKEN: 'x' }, { guild_id: PG.GUILD, member: { user: { id: '700000000000000001' }, roles: [F1, A] }, data: { values: [F2] } }, 'perfil');
+ok(pedidos.some((x) => x[0] === 'PUT' && x[1].endsWith(F2)) && pedidos.some((x) => x[0] === 'DELETE' && x[1].endsWith(F1)) && !pedidos.some((x) => x[1].endsWith(A)),
+  'el perfil se marca y se cambia, sin tocar los avisos', JSON.stringify(pedidos));
 console.log(fallas ? `\n  🔴 avisos: ${fallas} mal, ${bien} bien\n` : `\n  ✅ avisos: ${bien} bien\n`);
 process.exit(fallas ? 1 : 0);
