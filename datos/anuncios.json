@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-16T01:26:46+00:00",
+ "cuando": "2026-12-16T01:46:50+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9525,6 +9525,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "LKR",
+   "canal": "╔📢FMS-Anuncios",
+   "tit": "METANSE A ESTE SERVER",
+   "tx": "AL CANAL CONOCER GENTE 15, VAMOS A HACER COMPE",
+   "cuando": "2026-12-16T01:37:06",
+   "msg_id": "1582572248865181870",
+   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1582572248865181870"
+  },
+  {
    "servidor": "CEU",
    "canal": "anuncios",
    "tit": "ya tenemos las dos liga avilitadas",
@@ -9640,15 +9649,6 @@
    "cuando": "2026-12-13T23:28:52",
    "msg_id": "1581815200607244400",
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1581815200607244400"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "║📢Anuncios-Generales",
-   "tit": "LISTA",
-   "tx": "MOSQUI 🇦🇷 MARCOS 🇪🇸 SHADOW 🇨🇴 CINEXFILO 🇻🇪 CARLOS 🇪🇨 KEIDER 🇻🇪 ADRIAGNER 🇳🇮 SNX 🇻🇪 LIAM 🇭🇳 MC DL 🇲🇽 DIOS 🇲🇽 KING 🇨🇴 CHOP 🇭🇳",
-   "cuando": "2026-12-12T19:30:25",
-   "msg_id": "1581392805358473247",
-   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1581392805358473247"
   },
   {
    "servidor": "FFA",
