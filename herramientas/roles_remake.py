@@ -45,7 +45,12 @@ API = 'https://discord.com/api/v10'
 G = '841017460341604382'
 RAZON = 'Remake de roles de DRA (Dlx, 14/12/2026)'
 R = lambda e, n: '「%s」%s' % (e, n)
-D = lambda s, t: '─────── %s %s %s ───────' % (s, t, s)
+#: ➖ los separadores, centrados y DEL MISMO ANCHO (Dlx, 15/12/2026: «quizás C»): la palabra más larga lleva menos rayas.
+#: Medido con las capturas de Dlx: en el celular «RANGO» con 7+7 rayas mide 191 pt, ~7,3 pt por letra y ~6,6 por raya, y
+#: Discord corta cualquier rol a 2/3 de la fila (~237 pt en un iPhone, ~218 en un Android de 360): todos quedan en ~210 pt,
+#: sin «…». En la PC (ventanita del perfil, ~298 px) entran enteros. Que ocupen la fila entera en el celular no se puede.
+RAYAS = {'MANDO': 8, 'EQUIPO UL': 6, 'LIGA GLOBAL': 5, 'OFICIOS': 7, 'RANGO': 8, 'COMUNIDAD': 6, 'QUIÉN ERES': 6, 'AVISOS': 8}
+D = lambda s, t: '%s %s %s %s %s' % ('─' * RAYAS[t], s, t, s, '─' * RAYAS[t])
 
 # ═══ EL PLAN: (clave, ID o None si es nuevo, nombre, color, mostrar aparte) ═══════════════════════════════════════════
 P = {}
