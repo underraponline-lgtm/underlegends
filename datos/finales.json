@@ -3423,5 +3423,31 @@
   "sv": "WOF",
   "t_pregunta": "2026-12-14T23:50:31+00:00"
  },
+ "1582831410949922858": {
+  "autor": "817432890807156756",
+  "canal": "1309234583023124531",
+  "canal_pregunta": "",
+  "cuando": "2026-12-16T18:46:55.956000+00:00",
+  "donde": "",
+  "evento": "Opening Especial Pashion 3",
+  "fecha": "16/12",
+  "llave": "1582831410949922858",
+  "pregunta": "",
+  "preguntada": "2026-12-16 5:55 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "Majiztral 🇨🇴",
+     "player🇻🇪"
+    ],
+    "ronda": "FINAL"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": true,
+  "staff_probado": true,
+  "sv": "ACAD",
+  "t_pregunta": ""
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }
