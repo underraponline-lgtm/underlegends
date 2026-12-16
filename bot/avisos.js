@@ -15596,8 +15596,13 @@ export class Avisos {
       if (r.sv) vivos.add(r.sv);
     }
     vivos.delete(SV_PRUEBA);
-    if (!vivos.size) return;
     const prev = this.leer('llamada') || {};
+    // 🔴 SIN NADA EN VIVO, LA LISTA SE VACÍA (16/12/2026): salía sin escribir, y `/avisos/estado` seguía diciendo «FRZ en
+    // vivo» 11 horas después del evento. Quien mira eso para saber si puede reiniciar el grabador esperaba para siempre
+    if (!vivos.size) {
+      if ((prev.vivos || []).length) this.guardar('llamada', Object.assign({}, prev, { vivos: [], mirado: ahora }));
+      return;
+    }
     if (ahora - (prev.mirado || 0) < 10 * MIN) return;
     const gh = (ruta, opc) => this.gh(ruta, opc);
     let anda = false;
