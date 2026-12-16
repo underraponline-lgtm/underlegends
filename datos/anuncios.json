@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-16T20:56:28+00:00",
+ "cuando": "2026-12-16T21:25:31+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9802,6 +9802,24 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "mats🇺🇾",
+   "quien": "matttt.15",
+   "discord_id": "597240876573392946",
+   "msg_id": "1582865064531066901",
+   "cuando": "2026-12-16T21:00:39"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Lizeninn🇦🇷",
+   "quien": "lizeninn.",
+   "discord_id": "1493416945037611140",
+   "msg_id": "1582864334210596865",
+   "cuando": "2026-12-16T20:57:45"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -45783,24 +45801,6 @@
    "discord_id": "1089661639508377630",
    "msg_id": "1569083695158001727",
    "cuando": "2026-11-08T20:18:25"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "texto": "Cinexfilo 🇻🇪",
-   "quien": "cinexfilosanity",
-   "discord_id": "781971857519804417",
-   "msg_id": "1569083293784350862",
-   "cuando": "2026-11-08T20:16:49"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "texto": "Sin límites 🇵🇪",
-   "quien": "sinlimites2026",
-   "discord_id": "1508623564285149357",
-   "msg_id": "1569082667348271205",
-   "cuando": "2026-11-08T20:14:20"
   }
  ]
 }
