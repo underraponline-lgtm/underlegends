@@ -69208,19 +69208,19 @@
      ],
      [
       [
-       "Fin🏆",
-       "SHIKAMARU"
+       "Fin",
+       "PAPA DE TOALLIN"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Fin🏆; cobra: SHIKAMARU; nadie siguió: ✅ Decidir"
      ],
      [
       [
-       "K-OZ🇨🇱",
-       "Ziarki 🏆"
+       "K-Oz",
+       "ZiarKI"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: K-OZ🇨🇱; cobra: Ziarki 🏆; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -69350,12 +69350,22 @@
     1875
    ],
    [
+    "Fin",
+    "Octavos",
+    1250
+   ],
+   [
     "K-Oz",
     "Octavos",
     1250
    ],
    [
     "PAPA DE TOALLIN",
+    "Octavos",
+    1250
+   ],
+   [
+    "ZiarKI",
     "Octavos",
     1250
    ]
@@ -83827,6 +83837,281 @@
   ],
   "ver": {
    "min": 54,
+   "v": 1
+  }
+ },
+ "801": {
+  "dia": "2026-11-18",
+  "escala": "8-15",
+  "fecha": "18/11",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1572680346724728954"
+  ],
+  "n": 801,
+  "nombre": "𓆩⚡𓆪 HUEVOVERSE YUPILAND 3",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "jazi",
+       "Krish"
+      ],
+      "jazi",
+      "Revivido: Krish 🇪🇸"
+     ],
+     [
+      [
+       "1200",
+       "MaYeuTyK"
+      ],
+      "1200",
+      ""
+     ],
+     [
+      [
+       "Sosa",
+       "Siaek"
+      ],
+      "Sosa",
+      ""
+     ],
+     [
+      [
+       "Lord Viruzz",
+       "Krish"
+      ],
+      "Lord Viruzz",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "1200",
+       "jazi"
+      ],
+      "1200",
+      ""
+     ],
+     [
+      [
+       "Lord Viruzz",
+       "Sosa"
+      ],
+      "Lord Viruzz",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "1200",
+       "Lord Viruzz"
+      ],
+      "",
+      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "1200",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Lord Viruzz",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Sosa",
+    "Semifinal",
+    3500
+   ],
+   [
+    "jazi",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    3000
+   ],
+   [
+    "MaYeuTyK",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Siaek",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "v": 1
+  }
+ },
+ "802": {
+  "dia": "2026-11-18",
+  "escala": "8-15",
+  "fecha": "18/11",
+  "links": [
+   "https://discord.com/channels/1558611504046153750/1558611505040064607/1572765832969453710"
+  ],
+  "n": 802,
+  "nombre": "(sin titulo)",
+  "participantes": 12,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "MCO",
+       "Chop",
+       "Mito"
+      ],
+      "MCO",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Xubaru",
+       "romeo",
+       "Calíz"
+      ],
+      "Xubaru",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Miniboy",
+       "Calíz",
+       "Shadow"
+      ],
+      "Miniboy",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Under",
+       "Vilca",
+       "NXUZ"
+      ],
+      "Under",
+      "triple (3 bandas)"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "MCO",
+       "Xubaru"
+      ],
+      "MCO",
+      ""
+     ],
+     [
+      [
+       "Miniboy",
+       "Under"
+      ],
+      "Miniboy",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "MCO",
+       "Miniboy"
+      ],
+      "",
+      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "LKR",
+  "tabla": [
+   [
+    "MCO",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Miniboy",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Under",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Xubaru",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    3000
+   ],
+   [
+    "Chop",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mito",
+    "Cuartos",
+    2000
+   ],
+   [
+    "NXUZ",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Shadow",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vilca",
+    "Cuartos",
+    2000
+   ],
+   [
+    "romeo",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 34,
    "v": 1
   }
  }

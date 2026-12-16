@@ -6508,7 +6508,7 @@
    "Trot": 13
   },
   "fecha": "11/10",
-  "firma": "9e16e143b7ab7f1d",
+  "firma": "8b93e000da6d30eb",
   "msg": "1558907910707224587",
   "nombre": "RED BULL NACIONAL ESPAÑA T.5",
   "num": 448,
@@ -24157,7 +24157,7 @@
    "Vandu": 35
   },
   "fecha": "20/10",
-  "firma": "2385390b349e4f13",
+  "firma": "002011ca14d0ec96",
   "msg": "1564147704035151906",
   "nombre": "RAP SIN GROSERIAS 2",
   "num": 522,
@@ -24303,7 +24303,7 @@
    "Vilca": 1
   },
   "fecha": "21/10",
-  "firma": "e69d8f86e650bbe7",
+  "firma": "cea6bde5a47cb423",
   "msg": "1564147707952758815",
   "nombre": "- RED BULL TORNEO DE PLAZAS 2026 -",
   "num": 523,
@@ -39964,7 +39964,7 @@
    "Vilca": 15
   },
   "fecha": "08/11",
-  "firma": "8ed33a4d9e5cedde",
+  "firma": "3b3d9459af29c89b",
   "msg": "1569508065508593856",
   "nombre": "RAP SIN GROSERIAS 4",
   "num": 591,
@@ -42234,7 +42234,7 @@
    "Vilca": 16
   },
   "fecha": "10/11",
-  "firma": "72270d4c4a4e2078",
+  "firma": "5293421e979fb617",
   "msg": "1569848635271680124",
   "nombre": "MF DOOM Y MADLIB EDICION 1",
   "num": 604,
@@ -45806,7 +45806,7 @@
    "crakero": 7
   },
   "fecha": "12/11",
-  "firma": "ec100e9734387fe1",
+  "firma": "ac0c356c2186fbc1",
   "msg": "1570578147399827479",
   "nombre": "CUPO A LA MULTIVERS",
   "num": 624,
@@ -47419,7 +47419,7 @@
    "jazi": 2
   },
   "fecha": "13/11",
-  "firma": "600272a30ed1ce46",
+  "firma": "86965ebd57d3978c",
   "msg": "1570957683136139355",
   "nombre": "SNAKE INSIGNIA 8 8",
   "num": 631,
@@ -51437,7 +51437,7 @@
    "crakero": 11
   },
   "fecha": "13/11",
-  "firma": "7e0d0a222f714236",
+  "firma": "3bd3f88ab672303d",
   "msg": "1572055186955046984",
   "nombre": "RAP SIN GROSERIAS 6",
   "num": 653,
@@ -56776,7 +56776,7 @@
    "Xubaru": 14
   },
   "fecha": "22/11",
-  "firma": "92ad65bfb8b91da4",
+  "firma": "9cf98910fc52fcf6",
   "msg": "1574226556270936128",
   "nombre": "INICIO DEL FIN VOL.1",
   "num": 677,
@@ -78447,6 +78447,326 @@
    ],
    [
     "Sin Limites",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "801": {
+  "antes": {
+   "1200": [
+    311,
+    94,
+    true
+   ],
+   "Krish": [
+    103,
+    134,
+    false
+   ],
+   "Lord Viruzz": [
+    58,
+    66,
+    false
+   ],
+   "MaYeuTyK": [
+    33,
+    35,
+    false
+   ],
+   "Sosa": [
+    156,
+    231,
+    false
+   ],
+   "jazi": [
+    407,
+    283,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "jazi",
+    "Krish",
+    "jazi"
+   ],
+   [
+    "1200",
+    "MaYeuTyK",
+    "1200"
+   ],
+   [
+    "Sosa",
+    "Siaek",
+    "Sosa"
+   ],
+   [
+    "Lord Viruzz",
+    "Krish",
+    "Lord Viruzz"
+   ],
+   [
+    "1200",
+    "jazi",
+    "1200"
+   ],
+   [
+    "Lord Viruzz",
+    "Sosa",
+    "Lord Viruzz"
+   ],
+   [
+    "1200",
+    "Lord Viruzz",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "1200": 28,
+   "Krish": 27,
+   "Lord Viruzz": 31,
+   "MaYeuTyK": 45,
+   "Sosa": 7,
+   "jazi": 4
+  },
+  "fecha": "18/11",
+  "nombre": "𓆩⚡𓆪 HUEVOVERSE YUPILAND 3",
+  "num": 801,
+  "participantes": 8,
+  "sello": {},
+  "sv": "WOF",
+  "t": "2026-12-16T05:55:41Z",
+  "tabla": [
+   [
+    "1200",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Lord Viruzz",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "jazi",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Sosa",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    3000
+   ],
+   [
+    "MaYeuTyK",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Siaek",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "802": {
+  "antes": {
+   "Calíz": [
+    38,
+    40,
+    false
+   ],
+   "Chop": [
+    296,
+    50,
+    true
+   ],
+   "MCO": [
+    7,
+    7,
+    false
+   ],
+   "Miniboy": [
+    19,
+    19,
+    false
+   ],
+   "Mito": [
+    14,
+    14,
+    false
+   ],
+   "NXUZ": [
+    20,
+    20,
+    false
+   ],
+   "Shadow": [
+    83,
+    102,
+    false
+   ],
+   "Under": [
+    320,
+    124,
+    true
+   ],
+   "Vilca": [
+    43,
+    46,
+    false
+   ],
+   "Xubaru": [
+    61,
+    71,
+    false
+   ],
+   "romeo": [
+    121,
+    165,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "MCO",
+    "Chop",
+    "MCO"
+   ],
+   [
+    "MCO",
+    "Mito",
+    "MCO"
+   ],
+   [
+    "Xubaru",
+    "romeo",
+    "Xubaru"
+   ],
+   [
+    "Xubaru",
+    "Calíz",
+    "Xubaru"
+   ],
+   [
+    "Miniboy",
+    "Calíz",
+    "Miniboy"
+   ],
+   [
+    "Miniboy",
+    "Shadow",
+    "Miniboy"
+   ],
+   [
+    "Under",
+    "Vilca",
+    "Under"
+   ],
+   [
+    "Under",
+    "NXUZ",
+    "Under"
+   ],
+   [
+    "MCO",
+    "Xubaru",
+    "MCO"
+   ],
+   [
+    "Miniboy",
+    "Under",
+    "Miniboy"
+   ],
+   [
+    "MCO",
+    "Miniboy",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "Calíz": 52,
+   "Chop": 35,
+   "MCO": 71,
+   "Miniboy": 84,
+   "Mito": 74,
+   "NXUZ": 72,
+   "Shadow": 43,
+   "Under": 19,
+   "Vilca": 39,
+   "Xubaru": 15,
+   "romeo": 8
+  },
+  "fecha": "18/11",
+  "nombre": "(sin titulo)",
+  "num": 802,
+  "participantes": 12,
+  "sello": {},
+  "sv": "LKR",
+  "t": "2026-12-16T05:55:43Z",
+  "tabla": [
+   [
+    "MCO",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Miniboy",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Xubaru",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Under",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    3000
+   ],
+   [
+    "Chop",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mito",
+    "Cuartos",
+    2000
+   ],
+   [
+    "romeo",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Shadow",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vilca",
+    "Cuartos",
+    2000
+   ],
+   [
+    "NXUZ",
     "Cuartos",
     2000
    ]

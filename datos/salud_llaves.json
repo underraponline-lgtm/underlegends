@@ -2,15 +2,15 @@
  "_leeme": "El número semanal de cómo entran las llaves, para el Dashboard (Llaves y fondos). Lo escribe bot/salud_lector.py --tablero en cada vuelta del ciclo, sólo si cambió. Las categorías son las de la revisión de salud de las llaves del 01/12/2026 (§1): solo · reglas · org (el organizador con los botones) · persona · abierta (una pregunta en ✅ Decidir hoy), por lo más pesado que necesitó cada evento.",
  "ahora": {
   "decidir": {
-   "batalla": 22,
-   "evento": 58,
-   "nombre": 73
+   "batalla": 21,
+   "evento": 56,
+   "nombre": 71
   },
   "duplicados": 0,
-  "esperan": 41,
-  "esperan_campeon": 23
+  "esperan": 39,
+  "esperan_campeon": 21
  },
- "cuando": "2026-12-16T04:12:27Z",
+ "cuando": "2026-12-16T05:58:47Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -302,7 +302,7 @@
    "decidir": {
     "batalla": 0,
     "evento": 9,
-    "nombre": 13
+    "nombre": 12
    },
    "desde": "2026-11-09",
    "en_curso": false,
@@ -452,17 +452,17 @@
    }
   },
   {
-   "abierta": 8,
+   "abierta": 7,
    "decidir": {
-    "batalla": 12,
-    "evento": 6,
+    "batalla": 10,
+    "evento": 4,
     "nombre": 4
    },
    "desde": "2026-11-16",
    "en_curso": false,
-   "esperan": 6,
-   "esperan_campeon": 4,
-   "eventos": 25,
+   "esperan": 4,
+   "esperan_campeon": 2,
+   "eventos": 27,
    "finales": {
     "cont": 3,
     "nopub": 5,
@@ -471,10 +471,10 @@
    "hasta": "2026-11-23",
    "no_cuenta": 2,
    "org": 3,
-   "persona": 3,
+   "persona": 5,
    "recalculados": 1,
-   "reglas": 1,
-   "sin_campeon": 2,
+   "reglas": 2,
+   "sin_campeon": 4,
    "solo": 10,
    "sv": {
     "CEU": {
@@ -533,10 +533,10 @@
     },
     "LKR": {
      "abierta": 1,
-     "eventos": 4,
+     "eventos": 5,
      "nopub": 4,
      "org": 0,
-     "persona": 2,
+     "persona": 3,
      "reglas": 0,
      "solo": 1
     },
@@ -550,12 +550,12 @@
      "solo": 0
     },
     "WOF": {
-     "abierta": 4,
-     "eventos": 4,
+     "abierta": 3,
+     "eventos": 5,
      "nopub": 0,
      "org": 0,
-     "persona": 0,
-     "reglas": 0,
+     "persona": 1,
+     "reglas": 1,
      "solo": 0
     }
    }
@@ -692,7 +692,7 @@
    "decidir": {
     "batalla": 1,
     "evento": 9,
-    "nombre": 9
+    "nombre": 8
    },
    "desde": "2026-11-30",
    "en_curso": false,
@@ -926,7 +926,7 @@
   {
    "abierta": 2,
    "decidir": {
-    "batalla": 0,
+    "batalla": 1,
     "evento": 2,
     "nombre": 1
    },

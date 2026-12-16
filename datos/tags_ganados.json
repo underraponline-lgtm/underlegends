@@ -50,6 +50,11 @@
    ]
   },
   "temporada": {
+   "⚡ MARATONISTA": [
+    "⚡ MARATONISTA",
+    "t1",
+    1797401161034
+   ],
    "🌍 TROTAMUNDOS": [
     "🌍 TROTAMUNDOS",
     "t1",
@@ -7319,11 +7324,23 @@
   }
  },
  "fin": {
+  "servidor": {
+   "🪓 VERDUGO DEL DUEÑO": [
+    "🪓 VERDUGO DEL DUEÑO",
+    "t1",
+    1797401161034
+   ]
+  },
   "temporada": {
    "🌍 TROTAMUNDOS": [
     "🌍 TROTAMUNDOS",
     "t1",
     1794335521998
+   ],
+   "🔟 DOBLE DÍGITO": [
+    "🔟 DOBLE DÍGITO",
+    "t1",
+    1797401161034
    ],
    "🛫 NÓMADA": [
     "🛫 NÓMADA",
@@ -8791,6 +8808,11 @@
  },
  "jazi": {
   "temporada": {
+   "🌍 TROTAMUNDOS": [
+    "🌍 TROTAMUNDOS",
+    "t1",
+    1797401161034
+   ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
     "t1",
@@ -11216,6 +11238,11 @@
     "t1",
     1793029252929
    ],
+   "🛫 NÓMADA": [
+    "🛫 NÓMADA",
+    "t1",
+    1797401161034
+   ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
     "t1",
@@ -13618,6 +13645,11 @@
     "KILÓMETROS",
     "t1",
     1794260565889
+   ],
+   "MEDALLERO": [
+    "MEDALLERO",
+    "t1",
+    1797401161034
    ],
    "SIN FRONTERAS": [
     "SIN FRONTERAS",
@@ -19147,6 +19179,11 @@
     "🐺 LOBO SOLITARIO",
     "t1",
     1795496802808
+   ],
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1797401161034
    ]
   }
  },
@@ -22290,6 +22327,11 @@
     "t1",
     1795751107837
    ],
+   "🎖️ CURTIDO": [
+    "🎖️ CURTIDO",
+    "t1",
+    1797401161034
+   ],
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x1",
     "t1",
@@ -23067,6 +23109,11 @@
     "INTERNACIONAL",
     "t1",
     1795323779536
+   ],
+   "KILÓMETROS": [
+    "KILÓMETROS",
+    "t1",
+    1797401161034
    ],
    "SIN FRONTERAS": [
     "SIN FRONTERAS",
