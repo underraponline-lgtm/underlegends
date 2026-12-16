@@ -1081,6 +1081,10 @@
 "rg": "",
 "c": []
 },
+"mrkude": {
+"rg": "",
+"c": []
+},
 "tmaxturbopn": {
 "rg": "",
 "c": [
@@ -1281,10 +1285,6 @@
 "servidor",
 "temporada"
 ]
-},
-"mrkude": {
-"rg": "",
-"c": []
 },
 "senticide": {
 "rg": "",
@@ -8917,7 +8917,7 @@
 "n": "Zanti",
 "k": "zanti",
 "de": 393,
-"a": 348
+"a": 349
 },
 {
 "n": "Juasmio",

@@ -41,13 +41,13 @@
    "titulo": "[FFA] FFA CREW"
   },
   "Follombia": {
-   "firma": "79bf644173d4461d",
+   "firma": "bef0c8c0eb4bc296",
    "hilo": "1576364789414895828",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-dcbdab896a.png",
    "img_h": "dcbdab896a",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2026-12-15T20:08:37Z",
+   "t": "2026-12-16T04:32:54Z",
    "tags": [
     "1576364129797546093"
    ],
@@ -132,13 +132,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "6a61ebc3f7bb0f80",
+   "firma": "cdb59624d030495c",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-069b707cba.png",
    "img_h": "069b707cba",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-15T04:03:45Z",
+   "t": "2026-12-16T04:32:56Z",
    "tags": [
     "1576364129797546093"
    ],
@@ -156,7 +156,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "fd493828bb3ffc34",
+ "info_h": "c4df6041000e8d37",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "d57d32e0d8918924",
@@ -584,13 +584,13 @@
    "titulo": "[FMS] FMS Arena"
   },
   "FRZ": {
-   "firma": "3ab11d9816c4873e",
+   "firma": "e67ac7c7388898e9",
    "hilo": "1576365430279503936",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/frz-2e25df5cad.png",
    "img_h": "2e25df5cad",
    "mas": [],
    "msg": "1576365430279503936",
-   "t": "2026-12-14T16:56:47Z",
+   "t": "2026-12-16T04:32:58Z",
    "tags": [
     "1501024637276917831"
    ],
@@ -705,5 +705,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-16T03:37:30Z"
+ "t": "2026-12-16T04:32:59Z"
 }

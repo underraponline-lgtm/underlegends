@@ -2461,14 +2461,16 @@
     "nuevos": {
      "WOF": 4,
      "DW": 1,
-     "ACAD": 1
+     "ACAD": 1,
+     "FRZ": 2
     },
     "gente": {
      "DW": 16,
      "LKR": 12,
      "WOF": 7,
      "ACAD": 7,
-     "UFLUC": 8
+     "UFLUC": 8,
+     "FRZ": 11
     },
     "gana": "WOF"
    },
@@ -2485,7 +2487,7 @@
     "FFA": 0,
     "FFS": 0,
     "FMS": 0,
-    "FRZ": 0,
+    "FRZ": 11,
     "FVS": 0,
     "LKR": 12,
     "SGR": 0,

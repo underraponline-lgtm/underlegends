@@ -9176,6 +9176,11 @@
     "INTERNACIONAL",
     "t1",
     1792953978519
+   ],
+   "SIN FRONTERAS": [
+    "SIN FRONTERAS",
+    "t1",
+    1797395613049
    ]
   },
   "temporada": {
@@ -14524,6 +14529,13 @@
   }
  },
  "mrkude": {
+  "pais": {
+   "SIN FRONTERAS": [
+    "SIN FRONTERAS",
+    "t1",
+    1797395613049
+   ]
+  },
   "servidor": {
    "🏅 PODIOS": [
     "🏅 PODIOS",
