@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-16T19:28:27+00:00",
+ "cuando": "2026-12-16T19:56:43+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4508,7 +4508,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "SieT",
+     "n": "HarukiYamada",
      "id": "1493416945037611140"
     }
    ],
@@ -4523,10 +4523,10 @@
    "premios": "RESPETO Y PUNTOS RANKING",
    "staff": {
     "jurado": [
-     "SieT"
+     "HarukiYamada"
     ],
     "host": [
-     "SieT",
+     "HarukiYamada",
      "Y",
      "Drexx la doble X"
     ],
@@ -4534,9 +4534,9 @@
      "Lízeninn"
     ]
    },
-   "autor": "SieT",
+   "autor": "HarukiYamada",
    "staff_cuentas": {
-    "SieT": "1493416945037611140",
+    "HarukiYamada": "1493416945037611140",
     "Drexx la doble X": "1150099153238630410",
     "Lízeninn": "1474585358292222015"
    },
