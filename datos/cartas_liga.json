@@ -1024,19 +1024,19 @@
   },
   "lkr-champions-league": {
    "adriagner": [
-    "ace8f9a70a",
-    63,
+    "9d20e6301d",
+    60,
     2
    ],
    "caliz": [
-    "60ceadfda8",
-    62,
+    "3b4b2ce439",
+    58,
     5
    ],
    "darnbless": [
-    "9793a7dd3a",
+    "d5548b4983",
     47,
-    9
+    10
    ],
    "dlx": [
     "b512b9d135",
@@ -1044,39 +1044,44 @@
     0
    ],
    "keider": [
-    "1095015dfb",
+    "260c11f3f5",
     47,
-    10
+    11
+   ],
+   "last": [
+    "4b67c724b6",
+    48,
+    8
    ],
    "leonart": [
-    "e7335bae32",
-    64,
+    "a9472ddb5c",
+    60,
     3
    ],
    "majiztral": [
-    "e2beb5502b",
-    63,
+    "4f481babd6",
+    60,
     4
    ],
    "mayeutyk": [
-    "e0e0310db4",
-    62,
+    "d7713f912a",
+    59,
     6
    ],
    "mosquitrap": [
-    "502ddf5e09",
-    77,
+    "623eca175b",
+    81,
     1
    ],
    "nobu": [
-    "343feb1ac7",
-    62,
+    "9dee74d672",
+    59,
     7
    ],
    "number": [
-    "5c461b608c",
+    "3d7bfe3add",
     48,
-    8
+    9
    ]
   },
   "lkr-fms-argentina": {
