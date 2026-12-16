@@ -12,13 +12,15 @@ Miembro, el top 5, los niveles de jurado); éstos estaban calculados para la pá
 
 | lo que se sabe                                                | rol en DRA         |
 |---------------------------------------------------------------|--------------------|
-| dueño de un servidor socio (`socio`, de Discord)              | 「🏳️」Representante  |
 | Admin, Moderador o Asistente de la página (los pone Dlx)      | 「🌐」Staff Web      |
 | organizador, jurado o host en un servidor de la Liga          | 「🎯」Organizador · 「💣」Jurado · 「🎤」Host |
 | compitió en la temporada (`datos/temporada_pool.json`)        | 「⚔️」Competidor     |
 
 ⚠️ SÓLO AGREGA, NUNCA SACA. Esos roles los repartieron también Dlx y el staff a mano (Representante era «Aliados», el
 Staff Web sale de las postulaciones), y una lista que se calcula no sabe por qué alguien lo tiene. Sacar es de una persona.
+⚠️ «Representante» NO SE DA DESDE ACÁ (Dlx, 16/12/2026: *«los representantes no son necesariamente los dueños de
+servidores, sino los que representan su servidor, quizás éste sí lo tenga que dar yo»*). La primera versión lo daba a los
+dueños de los socios; los 6 que lo recibieron así se lo sacaron (por el registro de auditoría, con la razón de este paso).
 ⚠️ «Staff» de un servidor NO da el 「⚙️」Staff de DRA: ése es el staff de la Liga, con permisos.
 ⚠️ Los IDs no van al log: dice cuántos.
 """
@@ -42,9 +44,9 @@ API = 'https://discord.com/api/v10'
 G = '841017460341604382'
 WORKER = 'https://liga-global-bot.liga-global-ul.workers.dev'
 #: lo que se sabe → el rol de DRA (por ID: los nombres cambian)
-ROL = {'socio': '1483943208882016398', 'web': '1576498304693440562', 'organizador': '1504250873566597303',
+ROL = {'web': '1576498304693440562', 'organizador': '1504250873566597303',
        'jurado': '1504250938871906496', 'host': '1504250934195388526', 'competidor': '1562354307121020999'}
-NOMBRE = {'socio': 'Representante', 'web': 'Staff Web', 'organizador': 'Organizador', 'jurado': 'Jurado', 'host': 'Host',
+NOMBRE = {'web': 'Staff Web', 'organizador': 'Organizador', 'jurado': 'Jurado', 'host': 'Host',
           'competidor': 'Competidor'}
 #: los roles de la página que pone Dlx y son el staff de la web
 WEB = ('admin', 'moderador', 'asistente')
@@ -150,12 +152,12 @@ def _self_check():
     dirr = [{'k': 'ana', 'id': '1', 'a': {'socio': ['FFA'], 'competidor': []}}, {'k': 'beto', 'id': '2', 'a': {'staff': ['X'], 'jurado': ['Y']}},
             {'k': 'caro', 'id': '', 'a': {'competidor': []}}]
     d = quienes(dirr, {'beto': [['moderador']], 'ana': [['competidor']], 'nadie': [['admin']]})
-    ok(d['socio'] == {'1'} and d['competidor'] == {'1'} and d['jurado'] == {'2'} and d['web'] == {'2'} and not d['host'],
+    ok('socio' not in d and d['competidor'] == {'1'} and d['jurado'] == {'2'} and d['web'] == {'2'} and not d['host'],
        'quienes(): socio, competidor, jurado y el staff de la web; «staff» de un servidor no da nada; sin ID, nada: %s' % d)
-    p = plan(d, {'1': [ROL['socio']], '2': []})
+    p = plan(d, {'1': [], '2': []})
     ok(sorted(p) == sorted([('1', ROL['competidor']), ('2', ROL['jurado']), ('2', ROL['web'])]),
        'plan(): sólo lo que falta, sólo a quien está en DRA, nunca saca: %s' % p)
-    ok('staff' not in ROL, 'el Staff de DRA no se da desde acá')
+    ok('staff' not in ROL and '1483943208882016398' not in ROL.values(), 'el Staff y el Representante de DRA no se dan desde acá')
     if mal:
         print('  🔴 roles de la Liga en DRA: ' + ', '.join(mal))
         return 1

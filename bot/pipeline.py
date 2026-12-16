@@ -1526,8 +1526,8 @@ def _lo_barato(correr):
         paso('2b8g2g', 'el aviso diario de elegir avisos')
         if not corre(['bot/avisos_diario.py', '--ciclo'], callado=True, mostrar=('🔔', '⚠️')):
             print('      ⚠️ el aviso diario falló: queda para la vuelta siguiente')
-    # ── 2b8g2j · 🏷️ lo que la Liga ya sabe, con su rol en DRA (`bot/roles_liga_dra.py`, Dlx 16/12/2026): socio →
-    # Representante, staff de la página → Staff Web, organizador/jurado/host en su servidor → el de DRA, compitió →
+    # ── 2b8g2j · 🏷️ lo que la Liga ya sabe, con su rol en DRA (`bot/roles_liga_dra.py`, Dlx 16/12/2026):
+    # staff de la página → Staff Web, organizador/jurado/host en su servidor → el de DRA, compitió →
     # Competidor. SÓLO AGREGA. Antes de los separadores, que así le dan OFICIOS en la misma vuelta. Nunca frena
     if correr:
         paso('2b8g2j', 'los roles de la Liga en DRA')
