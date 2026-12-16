@@ -17,6 +17,7 @@ LA REGLA
   · Quien sale del top 5, lo pierde en la vuelta siguiente.
   · Los dos van ARRIBA DEL BLOQUE RANGO (debajo de su separador) y `hoist`: aparte en la lista de miembros.
 """
+import io
 import os
 import sys
 import time
@@ -38,6 +39,12 @@ TOP = 5
 #: (vitrina, nombre del rol, color)
 ROLES = (('temporada', '「🌟」Top 5 Temporada', 0xFFD700), ('competitivo', '「💎」Top 5 Competitivo', 0x00E5FF))
 D_RANGO = '1221986101703741440'
+#: 📣 dónde se anuncia quien entra (Dlx, 16/12/2026: «todas»): 〢🏆〉rankings, el canal de sólo lectura de DRA
+CANAL = '1559629622612721765'
+ESTADO = os.path.join(BASE, 'datos', 'top5.json')
+WEB = 'https://underlegends.pages.dev/freestyle-rap/ranking'
+TITULO = {'temporada': 'Top 5 de la Temporada', 'competitivo': 'Top 5 del Competitivo'}
+COLOR = {'temporada': 0xFFD700, 'competitivo': 0x00E5FF}
 RAZON = 'Top 5 del ranking (Dlx, 15/12/2026)'
 
 
@@ -57,6 +64,40 @@ def plan(deberia, roles_de, rid):
     out = [(q, 'sacar') for q, rs in roles_de.items() if rid in rs and q not in deberia]
     out += [(q, 'poner') for q in sorted(deberia) if q in roles_de and rid not in roles_de[q]]
     return out
+
+
+def novedades(antes, ahora):
+    """`(entraron, salieron)` en el orden del top de hoy. `antes` None = primera vez: nada (no se anuncia a los cinco de
+    golpe). Cambiar de lugar adentro del top no es novedad. Pura."""
+    if antes is None:
+        return [], []
+    return [x for x in ahora if x not in antes], [x for x in antes if x not in ahora]
+
+
+def mensaje(cual, entraron, salieron, puesto, ment):
+    """El anuncio (Componentes V2). `puesto`: {nombre: #}; `ment`: {nombre: discord id}. La mención va AFUERA del recuadro
+    (adentro no suena) y sólo a quien entró. Pura."""
+    esc = lambda x: ''.join('\\' + c if c in '\\*_~|`>#' else c for c in str(x))
+    lineas = ['🌟 **%s** entra al %s · **#%s**' % (esc(n), TITULO[cual], puesto.get(n, '?')) for n in entraron]
+    if salieron:
+        lineas.append('-# Deja el top 5: ' + ', '.join(esc(n) for n in salieron))
+    ids = [ment[n] for n in entraron if ment.get(n)]
+    comps = []
+    if ids:
+        comps.append({'type': 10, 'content': ' '.join('<@%s>' % i for i in ids)})
+    comps.append({'type': 17, 'accent_color': COLOR[cual], 'components': [
+        {'type': 10, 'content': '## %s %s\n%s' % ('🌟' if cual == 'temporada' else '💎', TITULO[cual], '\n'.join(lineas))},
+        {'type': 1, 'components': [{'type': 2, 'style': 5, 'label': 'Ver el ranking', 'url': WEB + ('' if cual == 'temporada' else '/competitivo')}]}]})
+    return {'flags': 32768, 'components': comps, 'allowed_mentions': {'users': ids}}
+
+
+def _estado():
+    import json
+    try:
+        with io.open(ESTADO, encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
 
 
 def _vitrina(cual):
@@ -137,6 +178,8 @@ def correr(aplicar):
         after = ms[-1]['user']['id']
         if len(ms) < 1000:
             break
+    import json
+    est = _estado()
     hechos = []
     for cual, nombre, _ in ROLES:
         filas = _vitrina(cual)
@@ -152,6 +195,21 @@ def correr(aplicar):
             for q, que in p:
                 _pedir(s, 'PUT' if que == 'poner' else 'DELETE', '/guilds/%s/members/%s/roles/%s' % (G, q, rid[cual]))
                 time.sleep(0.3)
+        # 📣 quien entró, al canal de rankings (sin una vitrina vacía de por medio: una temporada recién arrancada no anuncia)
+        antes = est.get(cual)
+        entraron, salieron = novedades(antes, quienes)
+        if entraron and aplicar:
+            puesto = {str(f[1]).strip(): f[0] for f in filas if isinstance(f, list) and len(f) > 1}
+            ment = {n: ids(n) for n in entraron if ids(n) and ids(n) in roles_de}
+            r = _pedir(s, 'POST', '/channels/%s/messages' % CANAL, data=json.dumps(mensaje(cual, entraron, salieron, puesto, ment)))
+            hechos.append('📣 %d al canal%s' % (len(entraron), '' if r.ok else ' (Discord dijo %s)' % r.status_code))
+            if not r.ok:
+                continue
+        if aplicar and quienes:
+            est[cual] = quienes
+    if aplicar:
+        with io.open(ESTADO, 'w', encoding='utf-8') as f:
+            json.dump(est, f, ensure_ascii=False, indent=1)
     print('   🌟 top 5: ' + ' · '.join(hechos))
     return 0
 
@@ -165,6 +223,13 @@ def _self_check():
     p = plan({'a', 'b', 'fuera'}, {'a': ['r'], 'b': [], 'c': ['r', 'x']}, 'r')
     ok(p == [('c', 'sacar'), ('b', 'poner')], 'plan(): saca al que salió, pone al que entró, ignora a quien no está en DRA: %s' % p)
     ok(len(ROLES) == 2 and all(n.startswith('「') for _, n, _ in ROLES), 'los dos roles, con su marco')
+    ok(novedades(None, ['A']) == ([], []) and novedades(['A', 'B', 'C'], ['B', 'A', 'D']) == (['D'], ['C'])
+       and novedades(['A', 'B'], ['B', 'A']) == ([], []), 'novedades(): la primera vez nada; entra D, sale C; moverse adentro no')
+    m = mensaje('competitivo', ['D_x'], ['C'], {'D_x': 4}, {'D_x': '123'})
+    t = m['components'][1]['components'][0]['content']
+    ok(m['components'][0] == {'type': 10, 'content': '<@123>'} and m['allowed_mentions'] == {'users': ['123']}
+       and 'D\\_x' in t and '#4' in t and 'Deja el top 5: C' in t and m['flags'] == 32768,
+       'mensaje(): la mención afuera del recuadro y sólo a quien entra; el puesto, quién sale y el nombre escapado: %s' % t[:300])
     if mal:
         print('  🔴 top 5: ' + ', '.join(mal))
         return 1
