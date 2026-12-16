@@ -641,10 +641,7 @@
     "ovr": 43,
     "pod": 0,
     "pts": 7875,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "ASUKA": {
@@ -1210,8 +1207,7 @@
     "pts": 11250,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    }
   },
@@ -1303,10 +1299,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Andresito": {
@@ -1603,8 +1596,7 @@
     "pts": 15400,
     "racha": "0/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    },
    "WOF": {
@@ -2262,10 +2254,7 @@
     "ovr": 43,
     "pod": 0,
     "pts": 7700,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Bledox": {
@@ -9625,10 +9614,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "FFA": {
     "duelos": "0/4",
@@ -13335,10 +13321,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "UFLUC": {
     "duelos": "",
@@ -14202,10 +14185,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 4400,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Nobu": {
@@ -20511,8 +20491,7 @@
     "pts": 7500,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    }
   },
@@ -20524,10 +20503,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Zafka": {
@@ -21057,8 +21033,7 @@
     "pts": 4125,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    }
   },

@@ -31,7 +31,7 @@
    "por": "R24",
    "ronda": "FILTROS",
    "sv": "DW",
-   "vistas": 956
+   "vistas": 957
   },
   "1558965596106793002": {
    "canal": "1500675902042931280",
@@ -58,7 +58,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "FDS",
-   "vistas": 1913
+   "vistas": 1914
   },
   "1563384237233676330": {
    "canal": "1500675902042931280",
@@ -82,7 +82,7 @@
    "por": "batalla",
    "ronda": "CUARTOS",
    "sv": "FDS",
-   "vistas": 537
+   "vistas": 538
   },
   "1570143117074763839": {
    "canal": "1518202754294612028",
@@ -105,110 +105,34 @@
    ],
    "ronda": "CUARTOS",
    "sv": "CEU",
-   "vistas": 1164
+   "vistas": 1165
   },
   "1572680346724728954": {
    "canal": "1558623675224293536",
-   "desde": "2026-12-03T17:29:46+00:00",
+   "desde": "2026-12-16T05:41:28+00:00",
    "evento": "𓆩⚡𓆪 HUEVOVERSE YUPILAND 3",
    "fecha": "18/11",
-   "pares": [
-    [
-     "1200",
-     "mayeutyk"
-    ],
-    [
-     "jazi",
-     "krish"
-    ],
-    [
-     "kris",
-     "lord"
-    ],
-    [
-     "siaek",
-     "sosa"
-    ]
-   ],
-   "ronda": "CUARTOS",
+   "por": "R24",
    "sv": "WOF",
-   "vistas": 498
+   "vistas": 0
   },
   "1572682783296594022": {
    "canal": "1558623675224293536",
-   "desde": "2026-11-27T03:57:11+00:00",
+   "desde": "2026-12-16T05:41:28+00:00",
    "evento": "TORNEO",
    "fecha": "18/11",
-   "pares": [
-    [
-     "1200",
-     "marcos"
-    ],
-    [
-     "darnbless",
-     "koz",
-     "mfdoom"
-    ],
-    [
-     "darnbless",
-     "panchok"
-    ],
-    [
-     "doom",
-     "onzas"
-    ],
-    [
-     "fin",
-     "shikamaru"
-    ],
-    [
-     "koz",
-     "ziarki"
-    ],
-    [
-     "marcos",
-     "okam",
-     "shikamaru"
-    ],
-    [
-     "okam",
-     "tmax"
-    ]
-   ],
-   "ronda": "OCTAVOS",
+   "por": "batalla",
    "sv": "WOF",
-   "vistas": 749
+   "vistas": 0
   },
   "1572765832969453710": {
    "canal": "1558611505040064607",
-   "desde": "2026-11-19T01:54:06+00:00",
+   "desde": "2026-12-16T05:41:28+00:00",
    "evento": "(sin titulo)",
    "fecha": "18/11",
-   "pares": [
-    [
-     "caliz",
-     "miniboy",
-     "shadow"
-    ],
-    [
-     "caliz",
-     "romeo",
-     "xubaru"
-    ],
-    [
-     "chop",
-     "lizeninn",
-     "mco"
-    ],
-    [
-     "nexus",
-     "under",
-     "vilca"
-    ]
-   ],
-   "ronda": "CUARTOS",
+   "por": "R24",
    "sv": "LKR",
-   "vistas": 1070
+   "vistas": 0
   },
   "1573015399572705374": {
    "canal": "1558623675224293536",
@@ -235,7 +159,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 750
+   "vistas": 751
   },
   "1573118651232682066": {
    "canal": "1558623675224293536",
@@ -265,7 +189,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 751
+   "vistas": 752
   },
   "1573428440936357919": {
    "canal": "1560645507095728278",
@@ -308,7 +232,7 @@
    ],
    "ronda": "OCTAVOS",
    "sv": "LKR",
-   "vistas": 995
+   "vistas": 996
   },
   "1573795087161229394": {
    "canal": "1500675902042931280",
@@ -331,7 +255,7 @@
    ],
    "ronda": "OCTAVOS",
    "sv": "FDS",
-   "vistas": 960
+   "vistas": 961
   },
   "1573862570366996482": {
    "canal": "1558623675224293536",
@@ -374,7 +298,7 @@
    ],
    "ronda": "OCTAVOS",
    "sv": "WOF",
-   "vistas": 751
+   "vistas": 752
   },
   "1574217678510362707": {
    "canal": "1560645507095728278",
@@ -417,7 +341,7 @@
    ],
    "ronda": "OCTAVOS",
    "sv": "LKR",
-   "vistas": 892
+   "vistas": 893
   },
   "1574528533953388605": {
    "canal": "1558623675224293536",
@@ -444,7 +368,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 572
+   "vistas": 573
   },
   "1575277187521712159": {
    "canal": "1558623675224293536",
@@ -483,7 +407,7 @@
    ],
    "ronda": "OCTAVOS",
    "sv": "WOF",
-   "vistas": 625
+   "vistas": 626
   },
   "1575337444847652926": {
    "canal": "1558623675224293536",
@@ -518,7 +442,7 @@
    ],
    "ronda": "OCTAVOS",
    "sv": "WOF",
-   "vistas": 750
+   "vistas": 751
   },
   "1575604793529999501": {
    "canal": "1309234583023124531",
@@ -545,7 +469,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "ACAD",
-   "vistas": 750
+   "vistas": 751
   },
   "1575897308980318239": {
    "canal": "1558623675224293536",
@@ -572,7 +496,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 734
+   "vistas": 735
   },
   "1575944427229421670": {
    "canal": "1309234583023124531",
@@ -599,7 +523,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "ACAD",
-   "vistas": 730
+   "vistas": 731
   },
   "1576320662232891554": {
    "canal": "1309234583023124531",
@@ -638,7 +562,7 @@
    ],
    "ronda": "OCTAVOS",
    "sv": "ACAD",
-   "vistas": 686
+   "vistas": 687
   },
   "1576343469255958791": {
    "canal": "1558623675224293536",
@@ -669,7 +593,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 683
+   "vistas": 684
   },
   "1576372495840182325": {
    "canal": "1309234583023124531",
@@ -698,7 +622,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "ACAD",
-   "vistas": 677
+   "vistas": 678
   },
   "1577424591503237152": {
    "canal": "1558623675224293536",
@@ -721,7 +645,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 559
+   "vistas": 560
   },
   "1578915818861891648": {
    "canal": "838595860275003402",
@@ -748,7 +672,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "FRZ",
-   "vistas": 395
+   "vistas": 396
   },
   "1578924518469279796": {
    "canal": "1558611505040064607",
@@ -775,7 +699,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 402
+   "vistas": 403
   }
  }
 }

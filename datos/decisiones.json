@@ -815,6 +815,40 @@
    "cuando": "2026-12-14 12:07 AM ET",
    "por": "el ciclo (R24)",
    "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
+  },
+  "(sin titulo) · LKR · 18/11": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "promedio": true,
+    "ronda": "final",
+    "batallas": [
+     [
+      "MCO 🇦🇷",
+      "Miniboy🇨🇱"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-16 12:41 AM ET",
+   "por": "el ciclo (R24)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
+  },
+  "𓆩⚡𓆪 HUEVOVERSE YUPILAND 3 · WOF · 18/11": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "promedio": true,
+    "ronda": "final",
+    "batallas": [
+     [
+      "1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪",
+      "Lord"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-16 12:41 AM ET",
+   "por": "el ciclo (R24)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
   }
  },
  "no_rankear": {
@@ -2564,6 +2598,20 @@
    "cuando": "2026-12-14 8:53 PM ET",
    "por": "el organizador, con el menú (<@1533933094673973260>)",
    "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "torneo|WOF|18/11|octavos|fin|shikamaru": {
+   "ganador": "(nadie siguió)",
+   "batalla": "TORNEO · WOF · 18/11 · octavos · Fin🏆 🆚 SHIKAMARU",
+   "cuando": "2026-12-16 12:41 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "torneo|WOF|18/11|octavos|koz|ziarki": {
+   "ganador": "(nadie siguió)",
+   "batalla": "TORNEO · WOF · 18/11 · octavos · K-OZ🇨🇱 🆚 Ziarki 🏆",
+   "cuando": "2026-12-16 12:41 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
   }
  },
  "anuncios_fuera": {
