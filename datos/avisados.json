@@ -78121,5 +78121,150 @@
    ]
   ],
   "v": 2
+ },
+ "799": {
+  "antes": {
+   "Adriagner": [
+    40,
+    43,
+    false
+   ],
+   "DarnBless": [
+    72,
+    90,
+    false
+   ],
+   "Leyenda": [
+    320,
+    126,
+    true
+   ],
+   "MAT MC": [
+    141,
+    200,
+    false
+   ],
+   "Mathhias": [
+    45,
+    48,
+    false
+   ],
+   "OG": [
+    14,
+    14,
+    false
+   ],
+   "Thaniel": [
+    317,
+    121,
+    true
+   ],
+   "Vilca": [
+    48,
+    53,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Thaniel",
+    "MAT MC",
+    "Thaniel"
+   ],
+   [
+    "Vilca",
+    "Adriagner",
+    "Vilca"
+   ],
+   [
+    "OG",
+    "Mathhias",
+    "OG"
+   ],
+   [
+    "Leyenda",
+    "DarnBless",
+    "Leyenda"
+   ],
+   [
+    "OG",
+    "Thaniel",
+    "OG"
+   ],
+   [
+    "Vilca",
+    "Leyenda",
+    "Vilca"
+   ],
+   [
+    "OG",
+    "Vilca",
+    "OG"
+   ]
+  ],
+  "ev_antes": {
+   "Adriagner": 39,
+   "DarnBless": 37,
+   "Leyenda": 26,
+   "MAT MC": 8,
+   "Mathhias": 30,
+   "OG": 36,
+   "Thaniel": 12,
+   "Vilca": 37
+  },
+  "fecha": "15/12",
+  "noche": true,
+  "nombre": "HIPNOSIS BATTELS",
+  "num": 799,
+  "participantes": 9,
+  "sello": {
+   "OG": "8ef780403efd:fc80e10c1b4e"
+  },
+  "sv": "UFLUC",
+  "t": "2026-12-16T00:40:53Z",
+  "tabla": [
+   [
+    "OG",
+    "Campeón",
+    7500
+   ],
+   [
+    "Vilca",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Thaniel",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Leyenda",
+    "Semifinal",
+    3500
+   ],
+   [
+    "MAT MC",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Adriagner",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mathhias",
+    "Cuartos",
+    2000
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

@@ -99,6 +99,15 @@
 "temporada"
 ]
 },
+"og": {
+"rg": "A",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "colesito": {
 "rg": "B",
 "c": [
@@ -110,15 +119,6 @@
 },
 "mito": {
 "rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"og": {
-"rg": "A",
 "c": [
 "competitivo",
 "pais",
@@ -425,7 +425,7 @@
 "temporada"
 ]
 },
-"andres": {
+"vilca": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -434,7 +434,7 @@
 "temporada"
 ]
 },
-"vilca": {
+"andres": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -885,6 +885,10 @@
 "rg": "D",
 "c": []
 },
+"thaniel": {
+"rg": "",
+"c": []
+},
 "martoar": {
 "rg": "E",
 "c": []
@@ -932,10 +936,6 @@
 "temporada"
 ]
 },
-"thaniel": {
-"rg": "",
-"c": []
-},
 "andy": {
 "rg": "",
 "c": [
@@ -952,16 +952,16 @@
 "rg": "",
 "c": []
 },
+"leyenda": {
+"rg": "E",
+"c": []
+},
 "presagio": {
 "rg": "",
 "c": [
 "servidor",
 "temporada"
 ]
-},
-"leyenda": {
-"rg": "E",
-"c": []
 },
 "magic": {
 "rg": "E",
@@ -1400,6 +1400,10 @@
 "rg": "",
 "c": []
 },
+"matmc": {
+"rg": "",
+"c": []
+},
 "lewito": {
 "rg": "",
 "c": [
@@ -1416,10 +1420,6 @@
 "c": [
 "servidor"
 ]
-},
-"matmc": {
-"rg": "",
-"c": []
 },
 "zeta": {
 "rg": "",
@@ -8848,8 +8848,8 @@
 "tipo": "resnoche",
 "t": "2026-12-16T08:00:00Z",
 "dia": "2026-12-15",
-"eventos": 1,
-"part": 8,
+"eventos": 2,
+"part": 17,
 "campeones": [
 {
 "ev": "Opening Especial Pashion 2",
@@ -8861,9 +8861,26 @@
 "vandu"
 ]
 ]
+},
+{
+"ev": "HIPNOSIS BATTELS",
+"sv": "UFLUC",
+"ll": 799,
+"quien": [
+[
+"OG",
+"og"
+]
+]
 }
 ],
 "suman": [
+{
+"n": "OG",
+"k": "og",
+"pts": 7500,
+"ev": 1
+},
 {
 "n": "Vandu",
 "k": "vandu",
@@ -8871,19 +8888,19 @@
 "ev": 1
 },
 {
-"n": "Zanti",
-"k": "zanti",
-"pts": 4500,
-"ev": 1
-},
-{
-"n": "Jobaking",
-"k": "jobaking",
-"pts": 3500,
+"n": "Vilca",
+"k": "vilca",
+"pts": 5000,
 "ev": 1
 }
 ],
 "suben": [
+{
+"n": "MAT MC",
+"k": "matmc",
+"de": 349,
+"a": 139
+},
 {
 "n": "Zanti",
 "k": "zanti",
@@ -8992,7 +9009,7 @@
 "yinn": 2,
 "miniboy": 0,
 "tam": 1,
-"og": 0,
+"og": 1,
 "abyssus": 1,
 "nc": 1,
 "nxuz": 0,
@@ -9051,7 +9068,7 @@
 "eclipsito": 0,
 "sosaatr": 0,
 "badterne": 0,
-"vilca": 0,
+"vilca": 1,
 "crakero": 0,
 "crk": 2,
 "cinexfilo": 0,

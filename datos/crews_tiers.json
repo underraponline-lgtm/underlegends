@@ -2,6 +2,15 @@
  "_leeme": "Los tiers de las crews: el de cada una, la semana en curso (la última foto de los puntos de cada persona) y los últimos cambios. Lo escribe bot/crews_tiers.py en el paso 1c; las reglas viven en ese archivo.",
  "avisado": "2026-12-07",
  "dia": {
+  "adriagner": [
+   0,
+   3000,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
   "bloody": [
    8662,
    0,
@@ -40,7 +49,7 @@
   ],
   "darnbless": [
    3000,
-   0,
+   3000,
    0,
    0,
    0,
@@ -200,9 +209,27 @@
    0,
    0
   ],
-  "matmc": [
+  "leyenda": [
+   0,
+   5250,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mathhias": [
+   0,
    3000,
    0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "matmc": [
+   3000,
+   3000,
    0,
    0,
    0,
@@ -230,6 +257,15 @@
   "numberve": [
    1031,
    0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "og": [
+   0,
+   11250,
    0,
    0,
    0,
@@ -283,7 +319,7 @@
   ],
   "thaniel": [
    1031,
-   0,
+   5250,
    0,
    0,
    0,
@@ -310,7 +346,7 @@
   ],
   "vilca": [
    6000,
-   0,
+   7500,
    0,
    0,
    0,
@@ -442,6 +478,9 @@
   ],
   "juasmio": [
    793
+  ],
+  "mathhias": [
+   799
   ],
   "prosu": [
    793
@@ -702,11 +741,12 @@
   ]
  ],
  "pts": {
+  "adriagner": 3000,
   "bloody": 8662,
   "caliz": 5250,
   "cj": 16500,
   "colesito": 4125,
-  "darnbless": 3000,
+  "darnbless": 6000,
   "dios": 13781,
   "dominick": 3000,
   "eidp": 3000,
@@ -724,19 +764,22 @@
   "kyss": 4125,
   "last": 14781,
   "leonart": 5250,
-  "matmc": 3000,
+  "leyenda": 5250,
+  "mathhias": 3000,
+  "matmc": 6000,
   "mito": 3000,
   "molusco": 5250,
   "numberve": 1031,
+  "og": 11250,
   "player": 8250,
   "prosu": 1031,
   "sami": 12375,
   "shadow": 8000,
   "soulb": 12375,
-  "thaniel": 1031,
+  "thaniel": 6281,
   "tøkiø": 12375,
   "vandu": 15375,
-  "vilca": 6000,
+  "vilca": 13500,
   "volk": 8662,
   "zanti": 6750
  },

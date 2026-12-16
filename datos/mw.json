@@ -97,10 +97,22 @@
     "o": 43,
     "sv": "DDF",
     "cc": "ni",
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 6000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Cuartos",
+    "valor": 6000,
+    "caza": {
+     "n": 799,
+     "evento": "HIPNOSIS BATTELS",
+     "sv": "UFLUC",
+     "t": "2026-12-15T23:44:04Z",
+     "por": [
+      {
+       "n": "Vilca",
+       "cobra": 7000
+      }
+     ]
+    }
    },
    {
     "n": "NXUZ",
