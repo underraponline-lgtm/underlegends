@@ -16933,6 +16933,26 @@
      "cuentas": {
       "O.E.P": "817432890807156756"
      }
+    },
+    "1582590858442580110": {
+     "sv": "FRZ",
+     "nombre": "RED BULL FINAL NACIONAL PERU",
+     "mo": "2026-12-16T02:51:03Z",
+     "staff": {
+      "jurado": [
+       "ajoel"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "ajoel",
+       "id": "563072268830244864"
+      }
+     ],
+     "organizador": "@ajoel",
+     "cuentas": {
+      "ajoel": "563072268830244864"
+     }
     }
    },
    "ver": {

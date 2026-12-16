@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-16T02:27:01+00:00",
+ "cuando": "2026-12-16T02:56:45+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -2008,6 +2008,41 @@
    "categoria_id": "1076324234588082206"
   },
   {
+   "nombre": "RED BULL FINAL NACIONAL PERU",
+   "servidor": "FRZ",
+   "canal": "➣「🏆」eventos",
+   "msg_id": "1582590858442580110",
+   "cuando": "2026-12-16T02:51:03",
+   "canal_id": "1466158091279007754",
+   "guild_id": "838593179187544064",
+   "organizador": "@ajoel",
+   "orgs": [
+    {
+     "n": "ajoel",
+     "id": "563072268830244864"
+    }
+   ],
+   "autor_h": "3f20c1c4a774043d",
+   "cupos_texto": "8/16",
+   "inscriptos": 8,
+   "cupo_total": 16,
+   "rango": "",
+   "modalidad": "",
+   "horario": "",
+   "fecha": "",
+   "premios": "",
+   "staff": {
+    "jurado": [
+     "ajoel"
+    ]
+   },
+   "autor": "ajoel",
+   "staff_cuentas": {
+    "ajoel": "563072268830244864"
+   },
+   "categoria_id": "867553625508282369"
+  },
+  {
    "nombre": "RED BULL FINAL NACIONAL ARGENTINA",
    "servidor": "FRZ",
    "canal": "➣「🏆」eventos",
@@ -2740,41 +2775,6 @@
    "staff": {},
    "autor": "ajoel",
    "staff_cuentas": {},
-   "categoria_id": "867553625508282369"
-  },
-  {
-   "nombre": "RAP SIN GROSERIAS",
-   "servidor": "FRZ",
-   "canal": "➣「🏆」eventos",
-   "msg_id": "1508985404634955836",
-   "cuando": "2026-05-27T00:09:16",
-   "canal_id": "1466158091279007754",
-   "guild_id": "838593179187544064",
-   "organizador": "@za0r7",
-   "orgs": [
-    {
-     "n": "za0r7",
-     "id": "1398483999680237628"
-    }
-   ],
-   "autor_h": "dba44aa1a7b59e8e",
-   "cupos_texto": "8/12",
-   "inscriptos": 8,
-   "cupo_total": 12,
-   "rango": "",
-   "modalidad": "",
-   "horario": "",
-   "fecha": "",
-   "premios": "",
-   "staff": {
-    "jurado": [
-     "za0r7"
-    ]
-   },
-   "autor": "za0r7",
-   "staff_cuentas": {
-    "za0r7": "1398483999680237628"
-   },
    "categoria_id": "867553625508282369"
   },
   {
@@ -9525,6 +9525,24 @@
  ],
  "oficiales": [
   {
+   "servidor": "FRZ",
+   "canal": "➣「📩」anuncios",
+   "tit": "🚨 🚨 ES HOY 🚨 🚨",
+   "tx": "🇵🇪 Hoy tendremos la Final Nacional de Perú donde se definirá quién representara la bandera peruana en la internacional. ⏳ | Horario del evento por paises: 🇦🇷🇨🇱🇧🇷 — 12:20 p.m. 🇻🇪🇩🇴🇵🇷 — 11:20 p.m. 🇨🇴🇪🇨🇵🇪🇵🇦 — 10:20 p.m. 🇲🇽🇬",
+   "cuando": "2026-12-16T02:50:29",
+   "msg_id": "1582590715744100457",
+   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1582590715744100457"
+  },
+  {
+   "servidor": "SGR",
+   "canal": "【📌】Anuncios",
+   "tit": "_🔴 𝐄𝐍 𝐕𝐈𝐕𝐎",
+   "tx": "🇵🇪 𝐒𝐎𝐋 𝐯𝐬 🇵🇪 𝐌𝐀𝐘𝐍𝐔𝐍_",
+   "cuando": "2026-12-16T02:48:26",
+   "msg_id": "1582590200440168548",
+   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1582590200440168548"
+  },
+  {
    "servidor": "LKR",
    "canal": "╔📢FMS-Anuncios",
    "tit": "METANSE A ESTE SERVER",
@@ -9581,15 +9599,6 @@
   {
    "servidor": "FRZ",
    "canal": "➣「📩」anuncios",
-   "tit": "🚨 🚨 ES HOY 🚨 🚨",
-   "tx": "🇵🇪 Hoy lunes 14 de diciembre tendremos la Final Nacional de Perú donde se definirá quién representara la bandera peruana en la internacional. ⏳ | Horario del evento por paises: 🇦🇷🇨🇱🇧🇷 — 11:30 p.m. 🇻🇪🇩🇴🇵🇷 — 10:30 p.m. 🇨🇴🇪",
-   "cuando": "2026-12-14T07:08:19",
-   "msg_id": "1581930823773462579",
-   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1581930823773462579"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
    "tit": "FINAL NACIONAL ARGENTINA 2026",
    "tx": "Cerramos la tercera nacional rumbo a la Final Internacional 2026 y tenemos al tercer clasificado. 🇩🇴 venció a 🇻🇪 Player en la final, donde terminó coronándose, así llevándose el título de .",
    "cuando": "2026-12-14T07:05:14",
@@ -9640,15 +9649,6 @@
    "cuando": "2026-12-14T01:22:45",
    "msg_id": "1581843859103817728",
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1581843859103817728"
-  },
-  {
-   "servidor": "SGR",
-   "canal": "【📌】Anuncios",
-   "tit": "_🔴 𝐄𝐍 𝐕𝐈𝐕𝐎",
-   "tx": "🇬🇹 𝐀𝐌 𝐯𝐬 🇵🇷 𝐋𝐈𝐋 𝐆𝐎𝐒𝐔_",
-   "cuando": "2026-12-13T23:28:52",
-   "msg_id": "1581815200607244400",
-   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1581815200607244400"
   },
   {
    "servidor": "FFA",
@@ -9796,6 +9796,105 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "Tokio🇺🇸🇦🇷",
+   "quien": "paratimiringuicaro",
+   "discord_id": "1249980492951060561",
+   "msg_id": "1582591883211702435",
+   "cuando": "2026-12-16T02:55:08"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "CINEXFILO 🇻🇪",
+   "quien": "cinexfilosanity",
+   "discord_id": "781971857519804417",
+   "msg_id": "1582591529837400108",
+   "cuando": "2026-12-16T02:53:43"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "EzzeMC🇵🇪",
+   "quien": "el_ezzepe",
+   "discord_id": "755220313876332676",
+   "msg_id": "1582591398568530011",
+   "cuando": "2026-12-16T02:53:12"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "Snx 🇻🇪",
+   "quien": "ismel_0555",
+   "discord_id": "1458603256292053037",
+   "msg_id": "1582591357816672440",
+   "cuando": "2026-12-16T02:53:02"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "Dios 🇲🇽",
+   "quien": "dan666._",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1582591355115274291",
+   "cuando": "2026-12-16T02:53:02"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "Showsero🇵🇪",
+   "quien": "vilca_16",
+   "discord_id": "846870712950194196",
+   "msg_id": "1582591354578669602",
+   "cuando": "2026-12-16T02:53:02"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "Sin límites 🇵🇪",
+   "quien": "sinlimites2026",
+   "discord_id": "1508623564285149357",
+   "msg_id": "1582591339764260875",
+   "cuando": "2026-12-16T02:52:58"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "juasmio",
+   "quien": "jmiopa",
+   "discord_id": "729439360545587291",
+   "msg_id": "1582591173472821290",
+   "cuando": "2026-12-16T02:52:18"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "Mrkude 🇦🇷",
+   "quien": "mr.kude",
+   "discord_id": "832626921538846790",
+   "msg_id": "1582591156036960320",
+   "cuando": "2026-12-16T02:52:14"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "Sol 🇵🇪",
+   "quien": "sol_0624",
+   "discord_id": "753104364347850772",
+   "msg_id": "1582591117621334179",
+   "cuando": "2026-12-16T02:52:05"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "Twenty 🇵🇪",
+   "quien": "nics09010",
+   "discord_id": "766148636898885652",
+   "msg_id": "1582591035501187123",
+   "cuando": "2026-12-16T02:51:45"
+  },
   {
    "servidor": "UFLUC",
    "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
@@ -45696,105 +45795,6 @@
    "discord_id": "645308964141137952",
    "msg_id": "1569061241022840844",
    "cuando": "2026-11-08T18:49:11"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Bootrax🇵🇪",
-   "quien": "gianfraxruizescor11",
-   "discord_id": "1122273746099638354",
-   "msg_id": "1569061234790105119",
-   "cuando": "2026-11-08T18:49:10"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Leyenda.X5 🇦🇷",
-   "quien": "microcrack",
-   "discord_id": "1358539185778327612",
-   "msg_id": "1569061209700048988",
-   "cuando": "2026-11-08T18:49:04"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Adriagner🇳🇮",
-   "quien": "adriagner",
-   "discord_id": "1316490165836972104",
-   "msg_id": "1569061167941288047",
-   "cuando": "2026-11-08T18:48:54"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Lizeninn🇦🇷",
-   "quien": "lizeninn.",
-   "discord_id": "1493416945037611140",
-   "msg_id": "1569061157761712220",
-   "cuando": "2026-11-08T18:48:51"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Numberger 🇸🇦",
-   "quien": "numbyng",
-   "discord_id": "1310075576991875144",
-   "msg_id": "1569060277260124221",
-   "cuando": "2026-11-08T18:45:21"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Bootrax Humilde🇵🇪 🇵🇪",
-   "quien": "gianfraxruizescor11",
-   "discord_id": "1122273746099638354",
-   "msg_id": "1569060062712954931",
-   "cuando": "2026-11-08T18:44:30"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Panchok 🇨🇱",
-   "quien": "panchok0103",
-   "discord_id": "1400508144920170577",
-   "msg_id": "1569059796110540853",
-   "cuando": "2026-11-08T18:43:27"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Soul b 🇨🇱",
-   "quien": "sj.2008_",
-   "discord_id": "645308964141137952",
-   "msg_id": "1569059672952934442",
-   "cuando": "2026-11-08T18:42:57"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "KEIDER🇧🇴",
-   "quien": "mc.luisito",
-   "discord_id": "1437913232407920770",
-   "msg_id": "1569058949276246048",
-   "cuando": "2026-11-08T18:40:05"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Leonar-T 🇲🇽",
-   "quien": "leonart95.",
-   "discord_id": "1440039366654165212",
-   "msg_id": "1569058894527856863",
-   "cuando": "2026-11-08T18:39:52"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "sin límites 🇵🇪",
-   "quien": "sinlimites2026",
-   "discord_id": "1508623564285149357",
-   "msg_id": "1569058722662064261",
-   "cuando": "2026-11-08T18:39:11"
   }
  ]
 }
