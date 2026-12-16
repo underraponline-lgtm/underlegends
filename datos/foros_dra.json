@@ -156,7 +156,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "14c442dc51c0ea1d",
+ "info_h": "fd493828bb3ffc34",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "d57d32e0d8918924",
@@ -328,13 +328,13 @@
    "titulo": "[FMS] FMS España"
   },
   "lkr-champions-league": {
-   "firma": "09f588f314a6198c",
+   "firma": "4d07a0b8f302a7c1",
    "hilo": "1580729889902825548",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrchampionsleague-06adda8917.png",
-   "img_h": "06adda8917",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrchampionsleague-3f8e581af8.png",
+   "img_h": "3f8e581af8",
    "mas": [],
    "msg": "1580729889902825548",
-   "t": "2026-12-16T02:36:11Z",
+   "t": "2026-12-16T03:37:29Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
@@ -705,5 +705,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-16T02:36:14Z"
+ "t": "2026-12-16T03:37:30Z"
 }
