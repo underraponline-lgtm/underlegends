@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-16T19:56:43+00:00",
+ "cuando": "2026-12-16T20:14:03+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9531,6 +9531,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "FMS",
+   "canal": "📢・anuncios",
+   "tit": "📢 CAMBIO DE SERVIDOR — NOS MUDAMOS A FREESTYLE MASTER 🎤🔥",
+   "tx": "Gente, debido a la inactividad que hubo últimamente por acá, decidí cerrar esta etapa y arrancar un nuevo servidor desde cero: FREESTYLE MASTER. La idea es volver a empezar de a poco, bien organizados y con gente que rea",
+   "cuando": "2026-12-16T20:11:06",
+   "msg_id": "1582852596190683153",
+   "link": "https://discord.com/channels/1576312192322773173/1576320758165016587/1582852596190683153"
+  },
+  {
    "servidor": "ACAD",
    "canal": "📢┇anuncios・",
    "tit": "TENEMOS EL SEGUNDO CAMPEÓN DE LA LISTA",
@@ -9664,15 +9673,6 @@
    "cuando": "2026-12-14T01:48:53",
    "msg_id": "1581850438251188407",
    "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1581850438251188407"
-  },
-  {
-   "servidor": "FMS",
-   "canal": "📢・anuncios",
-   "tit": "Algún jurado para juresr una liga?? que esté para ayudarme si yo no estoyz hablenmen al md",
-   "tx": "",
-   "cuando": "2026-12-14T01:45:27",
-   "msg_id": "1581849572270018662",
-   "link": "https://discord.com/channels/1576312192322773173/1576320758165016587/1581849572270018662"
   },
   {
    "servidor": "SGR",
