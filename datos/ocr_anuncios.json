@@ -1,10 +1,6 @@
 {
  "_leeme": "El texto de los anuncios que son una imagen, leído por la IA de Cloudflare (/avisos/ocr del Worker), por id del mensaje: así cada afiche se lee una sola vez. Lo escribe bot/anuncios.py. Dlx, 05/10/2026. Se borra a los 30 días.",
  "msgs": {
-  "1571615314238771422": {
-   "texto": "321\nRed Bull\nBATALA\nFINAL INTERNACIONAL\n\nFINAL INTERNACIONAL\nDOMINGO 15 DE NOVIEMBRE\n\nDISCORD\nDIMENSION DEL FREESTYLE\n\nMUCHOS HABLAN, \nPOCOS RIMAN, \nSOLO LOS MEJORES \nIMPROVISAN.",
-   "t": "2026-11-15T20:21:02"
-  },
   "1571722740983930900": {
    "texto": "Red Bull\nBATALLA\nCOLOMBIA\nTOKIO \nEDICIÓN 5 VIDAS ARGENTINA 2026\nMUCHOS HABLAN, POCOS RIMAN.\nSOLO LOS MEJORES IMPROVISAN.\nEL RITMO DEL \nFREESTYLE",
    "t": "2026-11-16T03:25:51"
@@ -340,6 +336,10 @@
   "1582480459059961988": {
    "texto": "FMS\nCEUTA\nFREESTYLE!\nMASTER SERIES\n\nFMS\nMELILLA\nFREESTYLE\nMASTER SERIES",
    "t": "2026-12-15T19:56:45"
+  },
+  "1582549545412337855": {
+   "texto": "19 CUP\nUNDER\n\n15/12/2026 | 8 PM\n\nHORARIOS PARA OTROS PAÍSES\n\n6:00 PM     9:00 PM \n7:00 PM     1:00 AM\n\nPREMIOS\n\n1000 \nMONEDAS \n(monedas de TikTok)\n\nX1 CUPO \na la 19 CUP \nTemporada 2\n\nX1 CUPO \na la Internacional \nGF \npor $100 dólares\n\nINSCRIPCIÓN: COMPARTIR ESTE FLYER CON +10 PERSONAS\n\nMÁS QUE UNA COMPETENCIA • FREESTYLE ES CULTURA",
+   "t": "2026-12-16T00:25:46"
   }
  }
 }
