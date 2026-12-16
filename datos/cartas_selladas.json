@@ -277,8 +277,8 @@
    "servidor": "c693437b0bfb:d5821bf6a6ae:e4fbfa"
   },
   "Calíz": {
-   "competitivo": "6485e8e9055c:a8cac9f8e10a",
-   "pais": "4e71f9d087a5:0692d60fefa4",
+   "competitivo": "8a50951a7188:a8cac9f8e10a",
+   "pais": "af70dd7e6b38:0692d60fefa4",
    "servidor": "1180944bc1ba:d5821bf6a6ae:26f01b",
    "temporada": "c11c7d63d9ac:fc80e10c1b4e"
   },
@@ -352,10 +352,10 @@
    "temporada": "232196b87769:fc80e10c1b4e"
   },
   "Cronox": {
-   "competitivo": "9615b1756800:a8cac9f8e10a",
+   "competitivo": "eb5a4e375a8f:a8cac9f8e10a",
    "pais": "4813f92025c2:0692d60fefa4",
    "servidor": "02a9dbaa4811:d5821bf6a6ae:e4fbfa",
-   "temporada": "2affe6090a96:fc80e10c1b4e"
+   "temporada": "e82a886492a2:fc80e10c1b4e"
   },
   "Cydnar": {
    "servidor": "277b051e0f2a:d5821bf6a6ae:948362"
@@ -485,10 +485,10 @@
   },
   "Dobell": {},
   "Dominick": {
-   "competitivo": "ad550adbaa94:a8cac9f8e10a",
+   "competitivo": "a220ab2bf6a7:a8cac9f8e10a",
    "pais": "4fad7fa30f30:0692d60fefa4",
    "servidor": "90af98078766:d5821bf6a6ae:5f6472",
-   "temporada": "a98a7065b21b:fc80e10c1b4e"
+   "temporada": "c8154f7354b4:fc80e10c1b4e"
   },
   "Dr.Machine": {
    "servidor": "20f068cd9aac:d5821bf6a6ae:8f9835"
@@ -1283,10 +1283,10 @@
    "temporada": "13f46cac95b6:fc80e10c1b4e"
   },
   "Mathhias": {
-   "competitivo": "93d17ebacda8:a8cac9f8e10a",
-   "pais": "b53c916f7864:0692d60fefa4",
-   "servidor": "d89308364adb:d5821bf6a6ae:132451",
-   "temporada": "1c50781594e0:fc80e10c1b4e"
+   "competitivo": "49138efa040c:a8cac9f8e10a",
+   "pais": "7d395d48578b:0692d60fefa4",
+   "servidor": "72ba7a4032d7:d5821bf6a6ae:132451",
+   "temporada": "f1787fd3f36e:fc80e10c1b4e"
   },
   "MathiasMC": {
    "servidor": "d0bfb45e3b88:d5821bf6a6ae:edd6d7"
@@ -2103,10 +2103,10 @@
    "temporada": "bfd637f63a5d:fc80e10c1b4e"
   },
   "Vilca": {
-   "competitivo": "2c28d092a1bb:a8cac9f8e10a",
+   "competitivo": "f54bc5ae35b8:a8cac9f8e10a",
    "pais": "e654252c07bc:0692d60fefa4",
    "servidor": "d79135fe10ff:d5821bf6a6ae:9b22bf",
-   "temporada": "87cc35313cc0:fc80e10c1b4e"
+   "temporada": "6c51ed8f9f8e:fc80e10c1b4e"
   },
   "Vize": {
    "servidor": "f878da4ea385:d5821bf6a6ae:5fd551"
@@ -2128,10 +2128,10 @@
    "servidor": "272f38d5acf6:d5821bf6a6ae:055f77"
   },
   "Walker": {
-   "competitivo": "35d637477217:a8cac9f8e10a",
+   "competitivo": "eac25944003a:a8cac9f8e10a",
    "pais": "bd73a5cb0753:0692d60fefa4",
    "servidor": "bb27dabdeae6:d5821bf6a6ae:62e67f",
-   "temporada": "11fe80e8ef17:fc80e10c1b4e"
+   "temporada": "967222654604:fc80e10c1b4e"
   },
   "Warriorvid": {},
   "XMILE": {
@@ -2356,10 +2356,10 @@
    "servidor": "1cf1697ea285:d5821bf6a6ae:055f77"
   },
   "mats": {
-   "competitivo": "d2567a275eb0:a8cac9f8e10a",
+   "competitivo": "ca3659c89c84:a8cac9f8e10a",
    "pais": "e3ff379965d6:0692d60fefa4",
    "servidor": "ad8ced20f51f:d5821bf6a6ae:54835f",
-   "temporada": "bbfca9aab3c1:fc80e10c1b4e"
+   "temporada": "cc797ae614b7:fc80e10c1b4e"
   },
   "melomaniaco": {
    "competitivo": "0d7e4ccdb748:a8cac9f8e10a",
@@ -2461,5 +2461,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-16T21:15:05+00:00"
+ "cuando": "2026-12-16T21:48:33+00:00"
 }
