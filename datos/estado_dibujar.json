@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-16T05:46:01Z",
+ "cuando": "2026-12-16T17:13:47Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 5100.4,
+ "dur_s": 305.0,
  "pasos": [
   {
    "n": "2f",
@@ -15,79 +15,79 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.1
+   "s": 1.4
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.5
+   "s": 0.9
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 16.9
+   "s": 13.6
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 43.3
+   "s": 17.1
   },
   {
    "n": "5",
-   "que": "tanda 1 de 6 · 40 persona(s)",
+   "que": "tanda 1 de 1 · 2 persona(s)",
    "ok": true,
-   "s": 4804.5
+   "s": 13.2
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 160.8
+   "s": 183.2
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 72.0
+   "s": 74.4
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "800",
-  "nombre": "- RED BULL PERÚ -",
-  "sv": "FRZ",
-  "dia": "2026-12-15"
+  "n": "802",
+  "nombre": "(sin titulo)",
+  "sv": "LKR",
+  "dia": "2026-11-18"
  },
  "cuotas": {
   "kv": {
-   "write": 249,
-   "read": 11601
+   "write": 324,
+   "read": 17771
   },
   "objeto": {
-   "leidas": 1336214,
-   "escritas": 19427,
-   "pedidos": 9828
+   "leidas": 2100424,
+   "escritas": 31822,
+   "pedidos": 17583
   },
   "worker": {
-   "pedidos": 22554,
+   "pedidos": 21748,
    "errores": 0,
-   "sub": 29199,
+   "sub": 28036,
    "cortados": 0,
-   "p50_ms": 1.31,
-   "p99_ms": 22.56,
+   "p50_ms": 1.27,
+   "p99_ms": 22.04,
    "cpu": {
-    "total": 51634,
-    "objeto_10": 2182,
-    "worker_10": 2108
+    "total": 49539,
+    "objeto_10": 2190,
+    "worker_10": 1781
    }
   },
   "r2": {
-   "objetos": 22456,
-   "gb": 4.501,
-   "ts": 1797394052
+   "objetos": 22509,
+   "gb": 4.386,
+   "ts": 1797441248
   }
  }
 }

@@ -1209,10 +1209,10 @@
    "temporada": "5ec2714806e5:fc80e10c1b4e"
   },
   "MAT MC": {
-   "competitivo": "997e04054e19:a8cac9f8e10a",
-   "pais": "2dde500e17d1:0692d60fefa4",
+   "competitivo": "95ec80dafc34:a8cac9f8e10a",
+   "pais": "03b545186c3c:0692d60fefa4",
    "servidor": "94a925d1f8b1:d5821bf6a6ae:24719e",
-   "temporada": "897e3fd659bb:fc80e10c1b4e"
+   "temporada": "9ef2c2bb63e6:fc80e10c1b4e"
   },
   "MATICERNA": {},
   "MAXIMILIANO CALVO": {},
@@ -2431,7 +2431,8 @@
   "tito calderon": {
    "competitivo": "3a102c9c3718:a8cac9f8e10a",
    "pais": "ed34c8b61153:0692d60fefa4",
-   "servidor": "f4d16229cba0:d5821bf6a6ae:e4fbfa"
+   "servidor": "f4d16229cba0:d5821bf6a6ae:e4fbfa",
+   "temporada": "c355c6041b02:fc80e10c1b4e"
   },
   "tkl": {},
   "tormen": {
@@ -2460,5 +2461,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-16T11:44:04+00:00"
+ "cuando": "2026-12-16T17:09:30+00:00"
 }
