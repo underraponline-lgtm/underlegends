@@ -119,13 +119,13 @@
    "titulo": "[VEN] VENECOMAFIA"
   },
   "YOUNG PROSPECTS": {
-   "firma": "c78c67e6d20da69a",
+   "firma": "5520f6a37c7bdc74",
    "hilo": "1576365021091340408",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/youngprospects-44cd8eac32.png",
    "img_h": "44cd8eac32",
    "mas": [],
    "msg": "1576365021091340408",
-   "t": "2026-12-14T16:56:25Z",
+   "t": "2026-12-16T01:36:31Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -156,7 +156,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "3f4a15787ed456f5",
+ "info_h": "6e2b5e5268577a81",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "d57d32e0d8918924",
@@ -390,13 +390,13 @@
    "titulo": "[LKR] FMS Plaza Underground"
   },
   "snake-generations": {
-   "firma": "0539ae405998a016",
+   "firma": "71fd8fa414d93652",
    "hilo": "1576364251445075999",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakegenerations-2f9d977d28.png",
-   "img_h": "2f9d977d28",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakegenerations-f27989c444.png",
+   "img_h": "f27989c444",
    "mas": [],
    "msg": "1576364251445075999",
-   "t": "2026-12-15T22:13:02Z",
+   "t": "2026-12-16T01:36:29Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193831",
@@ -651,13 +651,13 @@
    "titulo": "[SNK] Snake Rap"
   },
   "UFLUC": {
-   "firma": "7b0fbf01bf4cd8fe",
+   "firma": "14281024f3a66f65",
    "hilo": "1576365712090472458",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ufluc-73cb968477.png",
    "img_h": "73cb968477",
    "mas": [],
    "msg": "1576365712090472458",
-   "t": "2026-12-12T06:33:31Z",
+   "t": "2026-12-16T01:36:34Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -705,5 +705,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-16T00:36:43Z"
+ "t": "2026-12-16T01:36:35Z"
 }
