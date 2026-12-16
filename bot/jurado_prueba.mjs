@@ -65,6 +65,19 @@ console.log('\n⚖️ El Jurado: lo puro');
   ok(tr[1] === 'Para mí va a **réplica** — **Gocho 🇦🇷** y **Cronox 🇨🇱** se están dando duro: la llamada les reaccionó 5 a 4.'
     && tf[1] === 'Dije **réplica** · El organizador: pasa **Cronox 🇨🇱**' && !/Coincidimos|afinar/.test(tf[1]),
   'la réplica se dice con los dos nombres, y el cierre no la cuenta como acierto ni error', tr[1] + ' | ' + tf[1]);
+  // 🔁 la réplica también acierta (Dlx, 16/12/2026): dijo réplica y hubo → 1; dijo réplica y no se vio → 2; dijo a alguien → como siempre
+  const jr = Object.assign({}, j, { por: '[5,4]' });
+  ok(JUR.acertoDe(Object.assign({}, jr, { rep: 1 }), [1]) === 1 && JUR.acertoDe(jr, [1]) === 2
+    && JUR.acertoDe(Object.assign({}, j, { rep: 1 }), [0]) === 1 && JUR.acertoDe(Object.assign({}, j, { rep: 1 }), [1]) === 0
+    && JUR.acertoDe(Object.assign({}, j, { rep: 1, rep_dijo: 1 }), [1]) === 1,
+  '🔁 acertoDe(): réplica dicha y vista acierta; no vista no cuenta; a alguien, por quién pasó; la dicha antes de una «anula» también');
+  const tfr = JUR.textoFinal(Object.assign({}, jr, { rep: 1 }), [1], { si: 0, no: 0, com: 0 }).split('\n')[1];
+  const tor = JUR.textoOpinion(Object.assign({}, jr, { rep: 1 })).split('\n')[2];
+  const tfe = JUR.textoFinal(Object.assign({}, j, { rep: 1 }), [0], { si: 0, no: 0, com: 0 }).split('\n')[1];
+  ok(/✅ Fue a réplica, coincidimos/.test(tfr) && tor === '🔁 Se fue a réplica · ✅ Lo dije' && /🔁 hubo réplica.*✅ Coincidimos/.test(tfe),
+  '🔁 los textos con réplica: «coincidimos» en el cierre, «lo dije» en la opinión, y «hubo réplica» si había dicho a alguien', [tfr, tor, tfe].join(' | '));
+  ok(JUR.validar({ tipo: 'replica', g: '111000000', lados: [['100200000'], ['100100000']], t: 1 }).tipo === 'replica',
+  '🔁 el grabador puede mandar «replica» (sin elige)');
   const f = JUR.textoFinal(j, [1], { si: 3, no: 5, com: 1 });
   ok(/Dije \*\*Gocho 🇦🇷\*\* · El organizador: pasa \*\*Cronox 🇨🇱\*\* · Esta vez no, lo anoto para afinar/.test(f)
     && /3 de acuerdo · 5 en desacuerdo · 1 comentario$/.test(f) && !/equivoc/i.test(f) && /✅ Coincidimos/.test(JUR.textoFinal(j, [0], { si: 0, no: 0, com: 2 })),

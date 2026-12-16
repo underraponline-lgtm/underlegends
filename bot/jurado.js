@@ -71,6 +71,12 @@ export const JU_PAREJO = 0.6;
 export const JU_EMPATE = 0.15;
 export const JU_REPLICA_MIN = 3;
 export const JU_REPLICA_GENTE = 2;
+//: 🔁 LA RÉPLICA TAMBIÉN ACIERTA (Dlx, 16/12/2026: «todas», la 4). Se sabe que hubo réplica por dos caminos: la 'anula' del
+//: grabador sobre una 'pre' (volvió el rap enseguida) y su 'replica' (volvieron a rapear los mismos hasta 4 min después del
+//: 'fin', sin que arrancara otra batalla). Si ULAYA había dicho «réplica» (`rep_dijo`), es un ACIERTO (`acerto = 1`) y el
+//: mensaje lo dice; si dijo a alguien, se cierra como siempre, con el que pasó después de la réplica. Una «réplica» que
+//: no llegó a verse sigue sin contar (`acerto = 2`): el grabador puede no verla, y eso no es que ULAYA se equivocó.
+export const JU_REPLICA_ACIERTO = true;
 //: 🧠 las batallas con resultado del organizador son lo que ULAYA aprende: se guardan un año (las otras, `JU_DIAS`)
 export const JU_DATOS_DIAS = 365;
 //: 🧠 cuánto después de su última novedad se sigue buscando el resultado de una opinión que no se publicó (tardía,
@@ -110,6 +116,9 @@ export function juradoTablas(sql) {
   // se agregan las columnas (si ya están, el ALTER falla y no pasa nada), nunca se rehace
   try { sql.exec("ALTER TABLE jurado ADD COLUMN senales TEXT NOT NULL DEFAULT ''"); } catch (e) { /* ya estaba */ }
   try { sql.exec("ALTER TABLE jurado ADD COLUMN modelo TEXT NOT NULL DEFAULT ''"); } catch (e) { /* ya estaba */ }
+  // 🔁 ¿hubo réplica de verdad? (`rep`) y ¿ULAYA la había dicho? (`rep_dijo`): ver `JU_REPLICA_ACIERTO`
+  try { sql.exec('ALTER TABLE jurado ADD COLUMN rep INTEGER NOT NULL DEFAULT 0'); } catch (e) { /* ya estaba */ }
+  try { sql.exec('ALTER TABLE jurado ADD COLUMN rep_dijo INTEGER NOT NULL DEFAULT 0'); } catch (e) { /* ya estaba */ }
   // las que todavía no tienen el resultado del organizador y ya no están vivas: la vuelta las busca por la hora
   sql.exec("CREATE INDEX IF NOT EXISTS jurado_sinres ON jurado (t) WHERE vivo = 0 AND real = '[]'");
   // `marca`: '' cuenta; 'propia' (compite en esa batalla), 'org' (organiza el evento) o 'despues' (votó con el resultado)
@@ -123,7 +132,7 @@ export function juradoTablas(sql) {
 export function validar(d) {
   if (!d || typeof d !== 'object') return { error: 'datos' };
   const tipo = String(d.tipo || '');
-  if (!['pre', 'anula', 'fin'].includes(tipo)) return { error: 'tipo' };
+  if (!['pre', 'anula', 'fin', 'replica'].includes(tipo)) return { error: 'tipo' };
   const g = String(d.g || '');
   if (!ID_RE.test(g)) return { error: 'g' };
   if (!Array.isArray(d.lados) || d.lados.length < 2 || d.lados.length > 5) return { error: 'lados' };
@@ -131,7 +140,7 @@ export function validar(d) {
   if (lados.some((l) => !l.length)) return { error: 'lados' };
   const n = lados.length;
   const elige = Number(d.elige);
-  if (tipo !== 'anula' && !(Number.isInteger(elige) && elige >= 0 && elige < n)) return { error: 'elige' };
+  if (!['anula', 'replica'].includes(tipo) && !(Number.isInteger(elige) && elige >= 0 && elige < n)) return { error: 'elige' };
   const nums = (xs) => Array.from({ length: n }, (_, j) => Math.max(0, Math.min(999, Math.round(Number((xs || [])[j]) || 0))));
   const conf = Math.max(0, Math.min(1, Number(d.conf) || 0));
   const out = { tipo, g, lados, elige: Number.isInteger(elige) ? elige : -1, conf, por: nums(d.por), turnos: nums(d.turnos),
@@ -308,7 +317,7 @@ export function textoOpinion(j) {
     const orden = nombres.map((n, k) => [n, Number(por[k]) || 0]).sort((x, y) => y[1] - x[1]).slice(0, 2);
     return ['🎙️ ULAYA · ' + String(j.ronda || ''),
       'Para mí va a **réplica** — ' + conY(orden.map((x) => negrita(x[0]))) + ' se están dando duro: la llamada les reaccionó '
-      + orden[0][1] + ' a ' + orden[1][1] + '.', '¿Estás de acuerdo?'].join('\n');
+      + orden[0][1] + ' a ' + orden[1][1] + '.', Number(j.rep) ? '🔁 Se fue a réplica · ✅ Lo dije' : '¿Estás de acuerdo?'].join('\n');
   }
   const tono = tonoDe(j);
   const quien = negrita(nombres[e]);
@@ -317,7 +326,14 @@ export function textoOpinion(j) {
   const porque = mio > 0
     ? ' — la llamada le reaccionó a ' + mio + ' contra ' + conY(otros.map((x) => x[1] + ' de ' + negrita(x[0]))) + '.'
     : ': la llamada casi no reaccionó.';
-  return ['🎙️ ULAYA · ' + String(j.ronda || ''), arranque + porque, '¿Estás de acuerdo?'].join('\n');
+  return ['🎙️ ULAYA · ' + String(j.ronda || ''), arranque + porque, Number(j.rep) ? '🔁 Se fue a réplica' : '¿Estás de acuerdo?'].join('\n');
+}
+
+/** 🔁 El acierto con la réplica en cuenta (ver `JU_REPLICA_ACIERTO`): 1 acertó, 0 no, 2 no cuenta. Pura. */
+export function acertoDe(j, real) {
+  const dijoRep = Number(j.rep_dijo) === 1 || veredicto(j) === 'replica';
+  if (dijoRep) return Number(j.rep) === 1 ? 1 : 2;
+  return real.includes(Number(j.elige)) ? 1 : 0;
 }
 
 /** 🏁 El cierre, con el resultado: lo que dije, lo que dijo el organizador y lo que dijo la gente. */
@@ -325,13 +341,14 @@ export function textoFinal(j, real, c) {
   const nombres = js(j.nombres, []);
   const e = Number(j.elige) || 0;
   const pasa = real.map((k) => negrita(nombres[k]));
-  if (veredicto(j) === 'replica') {
-    const linea = 'Dije **réplica** · El organizador: ' + (pasa.length > 1 ? 'pasan ' : 'pasa ') + conY(pasa);
+  if (veredicto(j) === 'replica' || Number(j.rep_dijo) === 1) {
+    const linea = 'Dije **réplica**' + (Number(j.rep) ? ' · ✅ Fue a réplica, coincidimos' : '') + ' · El organizador: '
+      + (pasa.length > 1 ? 'pasan ' : 'pasa ') + conY(pasa);
     const gente = c.si + ' de acuerdo · ' + c.no + ' en desacuerdo · ' + c.com + (c.com === 1 ? ' comentario' : ' comentarios');
     return ['🎙️ ULAYA · ' + String(j.ronda || ''), linea, gente].join('\n');
   }
   const acerto = real.includes(e);
-  const linea = 'Dije ' + negrita(nombres[e]) + ' · El organizador: ' + (pasa.length > 1 ? 'pasan ' : 'pasa ') + conY(pasa) + ' · '
+  const linea = 'Dije ' + negrita(nombres[e]) + (Number(j.rep) ? ' · 🔁 hubo réplica' : '') + ' · El organizador: ' + (pasa.length > 1 ? 'pasan ' : 'pasa ') + conY(pasa) + ' · '
     + (acerto ? '✅ Coincidimos' : 'Esta vez no, lo anoto para afinar');
   const gente = c.si + ' de acuerdo · ' + c.no + ' en desacuerdo · ' + c.com + (c.com === 1 ? ' comentario' : ' comentarios');
   return ['🎙️ ULAYA · ' + String(j.ronda || ''), linea, gente].join('\n');
@@ -437,8 +454,26 @@ export async function recibir(o, d, ahora, H) {
   const bat = u.R.r + ':' + u.i;
   const id = H.codigoDe(L.id + ':' + bat + ':ju').slice(0, 12);
   const j0 = o.sql.exec('SELECT * FROM jurado WHERE id = ?', id).toArray()[0];
+  // 🔁 la réplica que llega después del 'fin' (el grabador vio rapear otra vez a los mismos): se anota, y si la opinión
+  // está publicada se edita para decirlo (una edición no suena)
+  if (v.tipo === 'replica') {
+    if (!j0 || Number(j0.rep)) return { ok: true, id, estado: j0 ? j0.estado : 'nada', ya: !!j0 };
+    const dijo = veredicto(j0) === 'replica' ? 1 : 0;
+    poner(o, id, { rep: 1, rep_dijo: Math.max(dijo, Number(j0.rep_dijo) || 0) });
+    if (j0.estado === 'pub' && j0.msg && j0.canal) {
+      const j1 = Object.assign({}, j0, { rep: 1 });
+      try {
+        await fetch(H.DC + '/channels/' + j0.canal + '/messages/' + j0.msg, { method: 'PATCH',
+          headers: { Authorization: 'Bot ' + o.env.DISCORD_TOKEN, 'User-Agent': H.UA, 'content-type': 'application/json' },
+          body: JSON.stringify(cuerpo(textoOpinion(j1), id)) });
+      } catch (e) { /* queda anotado igual: el cierre lo dice */ }
+    }
+    return { ok: true, id, estado: j0.estado, replica: true, dijo: !!dijo };
+  }
   if (v.tipo === 'anula') {
-    if (j0 && j0.estado === 'pre') poner(o, id, { estado: 'anulada', t: ahora });
+    // 🔁 volvió el rap enseguida: hubo réplica. Si la opinión que se descarta decía «réplica», se anota el acierto
+    if (j0 && j0.estado === 'pre') poner(o, id, { estado: 'anulada', t: ahora, rep: 1,
+      rep_dijo: Math.max(veredicto(j0) === 'replica' ? 1 : 0, Number(j0.rep_dijo) || 0) });
     return { ok: true, id, estado: j0 ? (j0.estado === 'pre' ? 'anulada' : j0.estado) : 'nada' };
   }
   // del orden del grabador al de la llave
@@ -552,7 +587,7 @@ export async function revisar(o, ahora, llaves, H) {
     if (n >= JU_TOPE) break;
     n++;
     const c = cuentas(o, j.id);
-    const acerto = veredicto(j) === 'replica' ? 2 : real.includes(Number(j.elige)) ? 1 : 0;
+    const acerto = acertoDe(j, real);
     let r = null;
     try {
       r = await fetch(H.DC + '/channels/' + j.canal + '/messages/' + j.msg, { method: 'PATCH',
@@ -576,14 +611,14 @@ export async function revisar(o, ahora, llaves, H) {
  */
 export function anotarResultados(o, ahora, llaves, H) {
   if (!llaves || !llaves.size) return 0;
-  const fs = o.sql.exec("SELECT id, llave, bat, ronda, lados, elige, por, senales FROM jurado WHERE vivo = 0 AND real = '[]' AND t > ? LIMIT 30",
+  const fs = o.sql.exec("SELECT id, llave, bat, ronda, lados, elige, por, senales, rep, rep_dijo FROM jurado WHERE vivo = 0 AND real = '[]' AND t > ? LIMIT 30",
     ahora - JU_RES_HORAS * 60 * 60 * 1000).toArray();
   let n = 0;
   for (const j of fs) {
     const L = llaves.get(String(j.llave));
     const real = L ? ganadores(L, j, H) : null;
     if (!real) continue;
-    poner(o, j.id, { real: JSON.stringify(real), acerto: veredicto(j) === 'replica' ? 2 : real.includes(Number(j.elige)) ? 1 : 0 });
+    poner(o, j.id, { real: JSON.stringify(real), acerto: acertoDe(j, real) });
     n++;
   }
   return n;
@@ -672,8 +707,10 @@ export function panel(o, ahora = Date.now(), dias = 30) {
   for (const f of fs) {
     por.set(f.id, f);
     const s = (porSv[f.sv || '?'] = porSv[f.sv || '?'] || vacio());
-    const rep = veredicto(f) === 'replica';
-    const tono = rep ? 'replica' : tonoDe(f);
+    // 🔁 una «réplica» que se vio (acerto 1) cuenta como acierto; la que no se vio, aparte
+    const esRep = veredicto(f) === 'replica';
+    const rep = esRep && f.acerto !== 1;
+    const tono = esRep ? 'replica' : tonoDe(f);
     const suma = (x, k, v = 1) => { x[k] += v; };
     for (const x of [tot, s, porTono[tono]]) {
       if (['pub', 'cerrada', 'sin_res', 'borrada'].includes(f.estado)) suma(x, 'opino');
@@ -761,7 +798,7 @@ export function pesosSubir(o, d, ahora = Date.now()) {
  * `quienes` (los Discord IDs de quién reaccionó): esto pasa por un runner de un repo público; va sólo cuántos fueron.
  */
 export function datos(o) {
-  const fs = o.sql.exec("SELECT id, sv, lados, elige, conf, modelo, senales, por, turnos, real, estado, si, no, com, t_pre, t FROM jurado " +
+  const fs = o.sql.exec("SELECT id, sv, lados, elige, conf, modelo, senales, por, turnos, real, estado, si, no, com, rep, rep_dijo, t_pre, t FROM jurado " +
     "WHERE real != '[]' ORDER BY t_pre, t LIMIT 20000").toArray();
   const filas = fs.map((f) => {
     const s = js(f.senales, null);
@@ -776,7 +813,8 @@ export function datos(o) {
     }
     return { id: f.id, sv: f.sv, n: js(f.lados, []).length, elige: Number(f.elige) || 0, conf: Number(f.conf) || 0, modelo: f.modelo || '',
       senales, por: js(f.por, []), turnos: js(f.turnos, []), real: js(f.real, []), estado: f.estado,
-      gente: { si: Number(f.si) || 0, no: Number(f.no) || 0, com: Number(f.com) || 0 }, t: Number(f.t_pre) || Number(f.t) || 0 };
+      gente: { si: Number(f.si) || 0, no: Number(f.no) || 0, com: Number(f.com) || 0 },
+      rep: Number(f.rep) || 0, rep_dijo: Number(f.rep_dijo) || 0, t: Number(f.t_pre) || Number(f.t) || 0 };
   });
   return { ok: true, n: filas.length, features: JU_FEATURES, filas };
 }
