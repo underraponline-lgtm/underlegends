@@ -413,7 +413,7 @@
    "temporada": "ac1b898f9d07:fc80e10c1b4e"
   },
   "DarnBless": {
-   "competitivo": "39f5365830dc:a8cac9f8e10a",
+   "competitivo": "7c7d401ae776:a8cac9f8e10a",
    "pais": "86ad3a483087:0692d60fefa4",
    "servidor": "c016ce515a98:d5821bf6a6ae:43ab01",
    "temporada": "92ab1f3d0a9f:fc80e10c1b4e"
@@ -1444,6 +1444,9 @@
    "temporada": "302234504214:fc80e10c1b4e"
   },
   "Nairda": {},
+  "Nanssu": {
+   "servidor": "69ee8cb056f6:d5821bf6a6ae:ed8290"
+  },
   "NeisMC (Uma Cryu)": {
    "servidor": "bae5582b88e6:d5821bf6a6ae:b49e39",
    "temporada": "b970237b52ec:fc80e10c1b4e"
@@ -2461,5 +2464,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-16T21:48:33+00:00"
+ "cuando": "2026-12-16T23:15:54+00:00"
 }
