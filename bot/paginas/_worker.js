@@ -136,6 +136,7 @@ const AVISOS = {
   '/api/avisos/socio-ajustes': 'POST',
   '/api/avisos/socio-final': 'POST',
   '/api/avisos/socio-equipo': 'POST',
+  '/api/avisos/socio-repre': 'POST',
   // 🛡️ el staff de cada servidor (16/11/2026): sus roles, sus llaves y sus ligas
   '/api/avisos/socio-roles': 'POST',
   '/api/avisos/mods': 'POST',

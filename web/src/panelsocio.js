@@ -32,6 +32,12 @@ export function contestarFinal(sv, k, v) {
   return W.conCuenta('/api/avisos/socio-final', { sv, k, v }).then((j) => j || { error: 'red' }).catch(() => ({ error: 'red' }));
 }
 
+/** 🏳️ Los representantes de un socio (dueño, admins y Dlx): `ver`, `buscar` (`{q}`), `sumar` o `sacar` (`{id}`). */
+export function pedirRepre(sv, accion, extra) {
+  if (!W.conCuenta) return Promise.resolve({ error: 'sin cuenta' });
+  return W.conCuenta('/api/avisos/socio-repre', Object.assign({ sv, accion }, extra || {})).then((j) => j || { error: 'red' }).catch(() => ({ error: 'red' }));
+}
+
 /** 👥 El equipo de un socio (sólo su dueño): `ver`, `buscar` (`{q}`), `sumar` o `sacar` (`{id}`). */
 export function pedirEquipo(sv, accion, extra) {
   if (!W.conCuenta) return Promise.resolve({ error: 'red' });

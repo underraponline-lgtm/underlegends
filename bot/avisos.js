@@ -4412,6 +4412,7 @@ const RUTAS = {
   '/avisos/socio-staff': 'POST', '/avisos/sv-nombres': 'GET',
   // 👥 el equipo de cada socio: los admins que suma su dueño (11/11/2026). Ver `socioEquipo()` del objeto
   '/avisos/socio-equipo': 'POST',
+  '/avisos/socio-repre': 'POST',
   // 🏠 la página de un socio, a su gusto: el texto, las redes y el banner (11/11/2026). Ver `socioPagina()` del objeto;
   // lo publicado, para el ciclo (`bot/subir_web.py`): público, como la página
   '/avisos/socio-pagina': 'POST', '/avisos/socio-paginas': 'GET',
@@ -5678,7 +5679,7 @@ export const SOCIO_ROLES = ['admin', 'moderador', 'asistente'];
 // 📅 `eventos` (anunciar uno desde el panel) y 🙈 `muro` (ocultar una publicación de su servidor), del 16/11/2026: Dlx,
 // «me gustan todas las ideas»
 export const SOCIO_PERMISOS = {
-  admin: ['ver', 'ajustes', 'pagina', 'final', 'llaves', 'ligas', 'sugerir', 'eventos', 'muro'],
+  admin: ['ver', 'ajustes', 'pagina', 'final', 'llaves', 'ligas', 'sugerir', 'eventos', 'muro', 'repre'],
   moderador: ['ver', 'final', 'llaves', 'ligas', 'sugerir', 'eventos', 'muro'],
   asistente: ['ver', 'sugerir'],
 };
@@ -5892,9 +5893,17 @@ function decisionReporte0(d) {
 // esos nombres», y a quién le pasa: «cada uno conserva sus permisos». O sea que se cambiaron los NOMBRES: quien era
 // Asistente (y podía decidir y corregir) ahora se llama Moderador, y al revés. Lo guardado se dio vuelta una vez
 // (`rolesV2()` del objeto)
-export const ORDEN_ROLES = ['owner', 'admin', 'moderador', 'asistente', 'socio', 'staff', 'organizador', 'jurado', 'host', 'competidor'];
-//: los que Dlx puede poner o sacar a mano (todos menos owner)
-export const ROLES_A_MANO = ORDEN_ROLES.filter((r) => r !== 'owner');
+export const ORDEN_ROLES = ['owner', 'admin', 'moderador', 'asistente', 'top_temp', 'top_comp', 'socio', 'repre', 'staff', 'organizador',
+  'jurado', 'host', 'competidor'];
+//: los que Dlx puede poner o sacar a mano (todos menos owner). 🌟 El top 5 sale del ranking y el Representante de la
+//: sección «Representantes» del panel de cada socio (16/12/2026): tampoco van a mano
+export const ROLES_A_MANO = ORDEN_ROLES.filter((r) => !['owner', 'top_temp', 'top_comp', 'repre'].includes(r));
+//: 🏳️ LOS REPRESENTANTES DE CADA SOCIO (Dlx, 16/12/2026: «los representantes no son necesariamente los dueños de servidores,
+//: sino los que representan su servidor»; «que lo puedan hacer los encargados de servidor en su propio dashboard»). Los
+//: maneja el dueño, sus admins y Dlx, desde el panel del socio (`socioRepre()`); el bot les da el rol de DRA
+//: 「🏳️」Representante, y su perfil dice a quién representan. Hasta `REPRE_MAX` por servidor
+export const ROL_REPRE_DRA = '1483943208882016398';
+export const REPRE_MAX = 5;
 
 // 🔐 QUÉ PUEDE CADA ROL EN EL DASHBOARD (13/10/2026). Dlx, a la tabla de qué hace cada uno: el de arriba *«directo, con
 // historial»*; el de abajo, lo que no mueve puntos; Admin, todo el Dashboard menos los Roles; Owner (Dlx), todo. Cada acción
@@ -9725,6 +9734,25 @@ export async function rutaAvisos(req, env, ruta) {
         rol: SOCIO_ROLES.includes(d.rol) ? d.rol : '' }),
     });
   }
+  // 🏳️ LOS REPRESENTANTES DE UN SOCIO (Dlx, 16/12/2026): quién pide lo dice Discord; si puede (dueño, admin o Dlx), el
+  // objeto (`socioRepre()`). El cuerpo: `{sv, accion: 'ver' | 'buscar' | 'sumar' | 'sacar', id?, q?}`
+  if (ruta === '/avisos/socio-repre') {
+    const crudo = await req.text();
+    if (crudo.length > 2048) return json({ error: 'demasiado grande' }, 413);
+    let d = null;
+    try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
+    if (!d || typeof d !== 'object' || !/^[A-Z0-9]{2,6}$/.test(String(d.sv || '')) || !['ver', 'sumar', 'sacar', 'buscar'].includes(d.accion)
+        || (d.id !== undefined && !/^\d{5,25}$/.test(String(d.id))) || (d.q !== undefined && String(d.q).length > 32)
+        || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token)))) {
+      return json({ error: 'faltan datos' }, 400);
+    }
+    const q = await quienPide(req, env, d);
+    if (!q.id) return json({ error: q.error }, q.estado);
+    return elObjeto(env).fetch('https://avisos/socio-repre', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ quien: q.id, sv: String(d.sv), accion: d.accion, id: d.id ? String(d.id) : '', q: d.q ? String(d.q) : '' }),
+    });
+  }
   // 🏠 LA PÁGINA DE UN SOCIO, A SU GUSTO (Dlx, 11/11/2026): quién pide lo dice Discord; si es del equipo y qué vale, el
   // objeto (`socioPagina()`). El cuerpo: `{sv, desc?, redes?, img?, quitar_banner?}`; sin nada, sólo lee
   if (ruta === '/avisos/socio-pagina') {
@@ -12877,6 +12905,7 @@ export class Avisos {
       if (ruta === '/socio-staff') return json(await this.socioStaff(d));
       if (ruta === '/socio-ajustes') return this.socioAjustes(d);
       if (ruta === '/socio-equipo') return this.socioEquipo(d);
+      if (ruta === '/socio-repre') return this.socioRepre(d);
       if (ruta === '/dueno-socios') { if (d && d.accion) await this.socioPaginaDlx(d); return json(this.socioRegistro()); }
       if (ruta === '/socio-pagina') return json(await this.socioPagina(d));
       if (ruta === '/socio-perfil') return json(await this.socioPerfil(d));
@@ -18399,7 +18428,13 @@ export class Avisos {
     for (const [sv, ids] of Object.entries(mano && typeof mano === 'object' ? mano : {})) {
       for (const id of Array.isArray(ids) ? ids : []) (svDe[String(id)] = svDe[String(id)] || []).push(String(sv).slice(0, 8));
     }
-    for (const p of x.dir || []) {
+    // 🏳️ a quién representa cada uno (la sección «Representantes» del panel de cada socio, 16/12/2026)
+    const repDe = {};
+    for (const [sv, xs] of Object.entries(this.leer('socio_repre') || {})) {
+      for (const y of Array.isArray(xs) ? xs : []) (repDe[String(y.id)] = repDe[String(y.id)] || []).push(String(sv).slice(0, 8));
+    }
+    for (const p0 of x.dir || []) {
+      const p = repDe[p0.id] ? Object.assign({}, p0, { a: Object.assign({}, p0.a, { repre: repDe[p0.id] }) }) : p0;
       const extra = svDe[p.id];
       const q = extra && !((man[p.id] || {}).socio === 0)
         ? Object.assign({}, p, { a: Object.assign({}, p.a, { socio: [...new Set([...((p.a || {}).socio || []), ...extra])] }) }) : p;
@@ -21157,6 +21192,68 @@ export class Avisos {
       ok: true, equipo: mios.map((a) => ({ id: a.id, n: a.n, t: a.t, rol: SOCIO_ROLES.includes(a.rol) ? a.rol : 'admin' })),
       sugeridos: adm === null ? null : adm.filter((a) => !tengo.has(a.id) && !fuera.has(a.id)),
     });
+  }
+
+  /**
+   * 🏳️ LOS REPRESENTANTES DE UN SOCIO (16/12/2026, ver `ROL_REPRE_DRA`). `ver` la lista, `buscar` en su servidor por nombre,
+   * `sumar` (tiene que estar en ese servidor Y en DRA: se le da el rol) y `sacar` (se le saca el rol, salvo que represente a
+   * otro servidor). Cada cambio, al registro del socio. La lista vive en `socio_repre` ({sv: [{id, n, por, t}]}).
+   */
+  async socioRepre(d) {
+    const quien = String((d && d.quien) || ''), sv = String((d && d.sv) || '').toUpperCase();
+    const accion = String((d && d.accion) || ''), id = String((d && d.id) || '');
+    const x = this.sociosDe(quien).lista.find((s) => s.sv === sv);
+    if (!x) return json({ error: 'no' }, 403);
+    if (!socioPuede(x.rol, 'repre')) return json({ error: 'no' }, 403);
+    const g = this.guildDe(sv);
+    if (!g) return json({ error: 'sin_guild' }, 404);
+    const todos = this.leer('socio_repre') || {};
+    let mios = (todos[sv] || []).slice();
+    const H = { Authorization: 'Bot ' + this.env.DISCORD_TOKEN, 'User-Agent': UA, 'X-Audit-Log-Reason': encodeURIComponent('Representante de ' + sv) };
+    if (accion === 'buscar') {
+      const q = String((d && d.q) || '').trim();
+      if (q.length < 2) return json({ ok: true, hallados: [] });
+      try {
+        const r = await fetch(`${DC}/guilds/${g}/members/search?query=${encodeURIComponent(q)}&limit=10`, { headers: H });
+        if (r.status !== 200) return json({ error: 'discord' }, 503);
+        const ms = await r.json();
+        const tengo = new Set(mios.map((a) => a.id));
+        return json({ ok: true, hallados: (ms || []).filter((m) => m && m.user && !m.user.bot && !tengo.has(String(m.user.id)))
+          .map((m) => ({ id: String(m.user.id), n: String(m.nick || m.user.global_name || m.user.username || '').slice(0, 40),
+            u: String(m.user.username || '').slice(0, 32) })) });
+      } catch (e) { return json({ error: 'discord' }, 503); }
+    }
+    if (accion === 'sumar') {
+      if (!/^\d{5,25}$/.test(id)) return json({ error: 'datos' }, 400);
+      if (mios.some((a) => a.id === id)) return json({ error: 'ya_esta' }, 400);
+      if (mios.length >= REPRE_MAX) return json({ error: 'tope' }, 400);
+      const m = await this.miembroDe(g, id);
+      if (!m) return json({ error: 'no_esta' }, 400);
+      if (!(await this.miembroDe(GUILD_LOGS, id))) return json({ error: 'no_dra' }, 400);
+      const r = await fetch(`${DC}/guilds/${GUILD_LOGS}/members/${id}/roles/${ROL_REPRE_DRA}`, { method: 'PUT', headers: H });
+      if (!r.ok) return json({ error: 'discord' }, 503);
+      const antes = mios.map((a) => a.n || a.id);
+      mios.push({ id, n: m.n, por: quien, t: Date.now() });
+      this.socioAnotar(sv, quien, x.rol, 'representante: suma a ' + (m.n || id) + ' (' + id + ')', antes, mios.map((a) => a.n || a.id));
+    }
+    if (accion === 'sacar') {
+      const a = mios.find((y) => y.id === id);
+      if (!a) return json({ error: 'no_esta' }, 400);
+      const otro = Object.entries(todos).some(([s2, xs]) => s2 !== sv && (xs || []).some((y) => y.id === id));
+      if (!otro) {
+        const r = await fetch(`${DC}/guilds/${GUILD_LOGS}/members/${id}/roles/${ROL_REPRE_DRA}`, { method: 'DELETE', headers: H });
+        if (!r.ok && r.status !== 404) return json({ error: 'discord' }, 503);
+      }
+      const antes = mios.map((y) => y.n || y.id);
+      mios = mios.filter((y) => y.id !== id);
+      this.socioAnotar(sv, quien, x.rol, 'representante: saca a ' + (a.n || id) + ' (' + id + ')', antes, mios.map((y) => y.n || y.id));
+    }
+    if (accion === 'sumar' || accion === 'sacar') {
+      if (mios.length) todos[sv] = mios; else delete todos[sv];
+      this.guardar('socio_repre', todos);
+      this._roles = null;
+    }
+    return json({ ok: true, max: REPRE_MAX, repre: mios.map((a) => ({ id: a.id, n: a.n, t: a.t })) });
   }
 
   /**

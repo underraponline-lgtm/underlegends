@@ -19,7 +19,7 @@
 // aprieta «Entrar con Discord».
 // ⚠️ SIN EMOJIS (13/10/2026: cada celular los dibuja distinto): los títulos de cada rapero llevan el ícono de la copa.
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { contestarFinal, pedirAjustes, pedirEquipo, pedirLiga, pedirLlave, pedirPagina, pedirPanel, pedirPerfil, pedirRoles, pedirStaff, probarCanal, puede } from './panelsocio.js';
+import { contestarFinal, pedirAjustes, pedirEquipo, pedirLiga, pedirLlave, pedirPagina, pedirPanel, pedirPerfil, pedirRepre, pedirRoles, pedirStaff, probarCanal, puede } from './panelsocio.js';
 import { aBase64, achicar } from './imagen.js';
 import { claveDe, diaISO, limpio, msDeLocal, nombreEv, num, siglaDe, utc } from './liga.js';
 import { Cara, DosToques, Ico, Sec, diaET, enlace, masDias, usePerfiles } from './piezas.jsx';
@@ -792,11 +792,12 @@ const PAGS2 = [
     ['actividad', 'Actividad', ['cuando', 'semanas']], ['raperos', 'Raperos', ['gente']]]],
   ['Página y redes', 'servidor', [['pagina', 'Tu página', ['pagina', 'visitas']], ['muro', 'Publicaciones', ['muro']], ['redes', 'Imágenes', ['redes']], ['vs', 'Fondo del VS', ['vs']]]],
   ['Premios', 'premios', [['pases', 'Pases', ['pases']], ['consejo', 'Consejo de socios', ['consejo']]]],
-  ['Tu bot', 'ajustes', [['ajustes', 'Ajustes', ['ajustes']], ['perfil', 'Perfil del bot', ['bot']], ['equipo', 'Tu equipo', ['equipo']]]],
+  ['Tu bot', 'ajustes', [['ajustes', 'Ajustes', ['ajustes']], ['perfil', 'Perfil del bot', ['bot']], ['equipo', 'Tu equipo', ['equipo']],
+    ['repre', 'Representantes', ['repre']]]],
 ];
 // las pestañas de hoy, con las mismas secciones (así las dos vistas no se separan)
 const TABS1 = { cola: ['preg', 'quien', 'llaves'], setlist: ['agenda', 'estilo', 'pasados', 'ligas'],
-  gente: ['sug', 'sincarta', 'vuelven', 'ret', 'cuando', 'semanas', 'gente', 'visitas'], servidor: ['redes', 'pases', 'consejo', 'pagina', 'muro', 'vs'], ajustes: ['ajustes', 'bot', 'equipo'] };
+  gente: ['sug', 'sincarta', 'vuelven', 'ret', 'cuando', 'semanas', 'gente', 'visitas'], servidor: ['redes', 'pases', 'consejo', 'pagina', 'muro', 'vs'], ajustes: ['ajustes', 'bot', 'equipo', 'repre'] };
 // lo de hoy que lleva a una pestaña, en el panel nuevo lleva a su página
 const A_PAG2 = { setlist: 'agenda', gente: 'raperos', servidor: 'pagina' };
 // a qué página lleva cada sugerencia (`sug_ir`): en el nuevo cada sección vive en otra página, no más abajo
@@ -1097,6 +1098,8 @@ function Servidor({ liga, x, svs, onSel, t, permisos, v2 }) {
     bot: () => <PerfilBot sv={x.sv} puedeCambiar={p_('ajustes')} />,
     // 👥 TU EQUIPO (Dlx, 11/11/2026): sólo el dueño lo ve y lo maneja; cada uno entra con su propia cuenta y con su rol
     equipo: () => (dueno ? <Sec id="sp-equipo" titulo="Tu equipo" bajada="Los de tu servidor que pueden usar este panel, cada uno con su rol. Entran con su propia cuenta de Discord."><Equipo sv={x.sv} /></Sec> : null),
+    // 🏳️ LOS QUE REPRESENTAN A TU SERVIDOR (Dlx, 16/12/2026): el dueño, sus admins y Dlx; reciben el rol de DRA
+    repre: () => (p_('repre') ? <Sec id="sp-repre" titulo="Tus representantes" bajada="Quienes hablan por tu servidor en la Liga. Reciben el rol Representante en DRA y su perfil dice a quién representan."><Representantes sv={x.sv} /></Sec> : null),
   };
   const armar = (ks) => ks.map((k) => <Fragment key={k}>{SECC[k]()}</Fragment>);
   // 🗂️ las páginas del panel nuevo que tienen algo, en sus grupos
@@ -1491,6 +1494,62 @@ function Equipo({ sv }) {
         <input type="search" value={q} maxLength={32} placeholder="Su nombre en tu Discord" onChange={(e) => setQ(e.target.value)} /></label>
       {hall ? (hall.length ? <ul className="sp-eq-l">{hall.filter((p) => !tengo.has(p.id)).map((p) => fila(p,
         <button type="button" className="btn verde chico" disabled={!!ocup || eq.length >= 10} onClick={() => hacer('sumar', p)}>Sumar</button>))}</ul>
+        : <p className="sp-vacio">No encontré a nadie con ese nombre en tu servidor.</p>) : null}
+      {msg ? <p className="sp-preg-msg" role="status">{msg}</p> : null}
+    </div>
+  );
+}
+
+// 🏳️ LOS REPRESENTANTES (16/12/2026): como «Tu equipo», sin roles: buscar en tu servidor, sumar y sacar. Tiene que estar en
+// tu servidor y en DRA (ahí recibe el rol). Hasta `max` (lo dice el Worker)
+const REP_ERR = { no_dra: 'Esa persona no está en DRA: tiene que entrar al servidor de la Liga para recibir el rol.',
+  no_esta: 'Esa persona no está en tu servidor.', ya_esta: 'Ya es representante.', tope: 'Llegaste al máximo de representantes.' };
+function Representantes({ sv }) {
+  const [j, setJ] = useState(null);
+  const [ocup, setOcup] = useState('');
+  const [msg, setMsg] = useState('');
+  const [q, setQ] = useState('');
+  const [hall, setHall] = useState(null);
+  useEffect(() => {
+    let vivo = true;
+    setJ(null); setMsg(''); setQ(''); setHall(null);
+    pedirRepre(sv, 'ver').then((r) => { if (vivo) setJ(r || { error: 'red' }); });
+    return () => { vivo = false; };
+  }, [sv]);
+  useEffect(() => {
+    if (q.trim().length < 2) { setHall(null); return undefined; }
+    let vivo = true;
+    const t = setTimeout(() => pedirRepre(sv, 'buscar', { q: q.trim() }).then((r) => { if (vivo) setHall(r && r.ok ? r.hallados || [] : []); }), 400);
+    return () => { vivo = false; clearTimeout(t); };
+  }, [q, sv]);
+  const hacer = (accion, p) => {
+    setOcup(p.id); setMsg('');
+    pedirRepre(sv, accion, { id: p.id }).then((r) => {
+      setOcup('');
+      if (r && r.ok) {
+        setJ(r);
+        setMsg(accion === 'sumar' ? limpio(p.n) + ' ya representa a tu servidor.' : limpio(p.n) + ' ya no es representante.');
+        if (accion === 'sumar') { setQ(''); setHall(null); }
+      } else setMsg(REP_ERR[r && r.error] || AJ_ERR[r && r.error] || 'No se pudo: prueba de nuevo en un rato.');
+    });
+  };
+  if (!j) return <p className="pronto-p">Buscando a tus representantes…</p>;
+  if (!j.ok) return <p className="pronto-p">{AJ_ERR[j.error] || 'No pude traerlos. Prueba de nuevo en un rato.'}</p>;
+  const rs = j.repre || [], max = j.max || 5, tengo = new Set(rs.map((a) => a.id));
+  const fila = (p, boton) => (
+    <li key={p.id}><span><b>{limpio(p.n) || p.id}</b>{p.u && p.u !== p.n ? <small>@{p.u}</small> : null}</span>{boton}</li>
+  );
+  return (
+    <div className="sp-eq">
+      <h3 className="sp-h">Representan a tu servidor <small>{rs.length} de {max}</small></h3>
+      {rs.length ? <ul className="sp-eq-l">{rs.map((p) => fila(p,
+        <DosToques className="btn borde2 chico" disabled={!!ocup} confirmar={'Toca de nuevo: ' + (limpio(p.n) || 'esta persona') + ' deja de representarte'}
+          onClick={() => hacer('sacar', p)}>Sacar</DosToques>))}</ul>
+        : <p className="sp-vacio">Todavía no tienes representantes.</p>}
+      <label className="sp-eq-q"><span>Sumar a alguien de tu servidor</span>
+        <input type="search" value={q} maxLength={32} placeholder="Su nombre en tu Discord" onChange={(e) => setQ(e.target.value)} /></label>
+      {hall ? (hall.length ? <ul className="sp-eq-l">{hall.filter((p) => !tengo.has(p.id)).map((p) => fila(p,
+        <button type="button" className="btn verde chico" disabled={!!ocup || rs.length >= max} onClick={() => hacer('sumar', p)}>Sumar</button>))}</ul>
         : <p className="sp-vacio">No encontré a nadie con ese nombre en tu servidor.</p>) : null}
       {msg ? <p className="sp-preg-msg" role="status">{msg}</p> : null}
     </div>

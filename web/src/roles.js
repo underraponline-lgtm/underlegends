@@ -25,7 +25,9 @@ export function useRoles() {
 export const ROL = {
   // de más a menos (11/11/2026: Moderador va arriba de Asistente)
   owner: ['Owner', true], admin: ['Admin', true], moderador: ['Moderador de la página', true], asistente: ['Asistente', true],
-  socio: ['Socio', false], staff: ['Staff', false], organizador: ['Organizador', false], jurado: ['Jurado', false],
+  // 🌟 las insignias (Dlx, 16/12/2026: «lo necesario como insignias»): el top 5 del ranking y a quién representa
+  top_temp: ['🌟 Top 5 Temporada', false], top_comp: ['💎 Top 5 Competitivo', false],
+  socio: ['Socio', false], repre: ['Representante', false], staff: ['Staff', false], organizador: ['Organizador', false], jurado: ['Jurado', false],
   host: ['Host', false], competidor: ['Competidor', false],
 };
 
