@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-16T08:08:26+00:00",
+ "cuando": "2026-12-16T16:32:30+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -8669,7 +8669,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "otomisauq ®",
+   "autor": "Jacobo Grinbert ®",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -9525,6 +9525,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "FDS",
+   "canal": "📢・anuncios-generales",
+   "tit": "GENTE LOS QUE QUIERAN FREE ESTOY HACIENDO COMPE 2 vs 2 EN UN SERVER SI LES DA INTERES ESCR",
+   "tx": "",
+   "cuando": "2026-12-16T14:04:02",
+   "msg_id": "1582760219551731917",
+   "link": "https://discord.com/channels/1489848581203689535/1489852871188152461/1582760219551731917"
+  },
+  {
    "servidor": "FRZ",
    "canal": "➣「📩」anuncios",
    "tit": "MICRO DE ORO 2026 - GANADORES POR MES",
@@ -9563,7 +9572,7 @@
   {
    "servidor": "CEU",
    "canal": "anuncios",
-   "tit": "ya tenemos las dos liga avilitadas",
+   "tit": "ya tenemos las dos liga abilitadas",
    "tx": "Fms ceuta primera división Fms melilla segunda division Atencion necesito jornadas , batallas",
    "cuando": "2026-12-15T19:32:22",
    "msg_id": "1582480459059961988",
@@ -9784,15 +9793,6 @@
    "cuando": "2026-12-03T23:00:35",
    "msg_id": "1578184202313007195",
    "link": "https://discord.com/channels/841017460341604382/1578183923530207303/1578184202313007195"
-  },
-  {
-   "servidor": "WOF",
-   "canal": "🔔・vs・Anuncios-de-eventos",
-   "tit": "🏆 FREESTYLE GENERATIONS-(FORMATO RED BULL 20 AÑOS)",
-   "tx": "Different generations. One champion. ¡Comienza el camino hacia la primera edición de FREESTYLE GENERATIONS! Una competición que reunirá a distintas generaciones del freestyle para descubrir quién consigue hacerse con el ",
-   "cuando": "2026-12-01T23:32:17",
-   "msg_id": "1577467404898795541",
-   "link": "https://discord.com/channels/1558593868587339868/1558598645874430013/1577467404898795541"
   }
  ],
  "inscripciones": [

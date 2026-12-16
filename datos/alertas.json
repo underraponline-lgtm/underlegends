@@ -36,8 +36,6 @@
   "RED BULL REGIONAL · FDS · 21/11 · octavos · Mito🇦🇷 🆚 Miniboy🇨🇱",
   "ROBO DE IMAGEN · WOF · 19/11 · cuartos · SweetPain 🇪🇸 🆚 Dalia🇪🇸 🆚 Marithea🇨🇴",
   "STREET BARS V1 · WOF · 21/11 · octavos · Nemi 🆚 Miniboy🇨🇱",
-  "TORNEO · WOF · 18/11 · octavos · Fin🏆 🆚 SHIKAMARU",
-  "TORNEO · WOF · 18/11 · octavos · K-OZ🇨🇱 🆚 Ziarki 🏆",
   "VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS · DW · 27/09 · semifinales · Zignos 🇩🇴 🆚 Usagi 🇨🇴",
   "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 9:28 PM · WOF · 25/11 · cuartos · Mayeuti 🆚 player🇻🇪",
   "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 · WOF · 25/11 · cuartos · Molusco 🇦🇷 🆚 gus 🇺🇾",
@@ -58,8 +56,6 @@
   "RED BULL REGIONAL · FDS · 21/11 · octavos · Mito🇦🇷 🆚 Miniboy🇨🇱": "2026-11-21T22:05:15.613270+00:00",
   "ROBO DE IMAGEN · WOF · 19/11 · cuartos · SweetPain 🇪🇸 🆚 Dalia🇪🇸 🆚 Marithea🇨🇴": "2026-11-27T03:45:26.341711+00:00",
   "STREET BARS V1 · WOF · 21/11 · octavos · Nemi 🆚 Miniboy🇨🇱": "2026-11-27T03:45:26.341711+00:00",
-  "TORNEO · WOF · 18/11 · octavos · Fin🏆 🆚 SHIKAMARU": "2026-11-27T04:07:10.533127+00:00",
-  "TORNEO · WOF · 18/11 · octavos · K-OZ🇨🇱 🆚 Ziarki 🏆": "2026-11-27T21:35:23.238380+00:00",
   "VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS · DW · 27/09 · semifinales · Zignos 🇩🇴 🆚 Usagi 🇨🇴": "2026-11-21T23:54:39.110571+00:00",
   "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 9:28 PM · WOF · 25/11 · cuartos · Mayeuti 🆚 player🇻🇪": "2026-11-27T03:55:38.588714+00:00",
   "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 · WOF · 25/11 · cuartos · Molusco 🇦🇷 🆚 gus 🇺🇾": "2026-11-30T05:37:43.337711+00:00",
@@ -72,6 +68,10 @@
  "ciclo:dibujar": {
   "t": "2026-12-16T07:46:33.947185+00:00",
   "texto": "El ciclo, en «dibujar», se cortó antes de terminar (16/12 2:46 AM ET): llegó a su tiempo máximo o alguien la canceló. Lo que alcanzó a sellar queda; el resto sigue en la próxima corrida.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/49725938929"
+ },
+ "ciclo:escuchar": {
+  "t": "2026-12-16T16:42:42.959885+00:00",
+  "texto": "El ciclo, en «escuchar», se cortó antes de terminar (16/12 11:42 AM ET): llegó a su tiempo máximo o alguien la canceló. Lo que alcanzó a sellar queda; el resto sigue en la próxima corrida.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/49845066913"
  },
  "grabaciones:FRZ": {
   "t": "2026-11-26T17:28:05.519425+00:00",
