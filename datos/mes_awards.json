@@ -16953,6 +16953,27 @@
      "cuentas": {
       "ajoel": "563072268830244864"
      }
+    },
+    "1582827076606763161": {
+     "sv": "ACAD",
+     "nombre": "COMPETENCIA #3 DE LA O.E.P CUP",
+     "mo": "2026-12-16T18:29:42Z",
+     "staff": {
+      "jurado": [
+       "O.E.P"
+      ],
+      "host": [
+       "O.E.P"
+      ],
+      "dj": [
+       "O.E.P"
+      ]
+     },
+     "orgs": [],
+     "organizador": "",
+     "cuentas": {
+      "O.E.P": "817432890807156756"
+     }
     }
    },
    "ver": {
@@ -17354,6 +17375,13 @@
       "",
       "Ardean",
       "ardean_rap373"
+     ]
+    },
+    "ACAD|2026-12-16": {
+     "817432890807156756": [
+      "",
+      "O.E.P",
+      "puto_si_me_mencionas."
      ]
     }
    }
