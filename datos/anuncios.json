@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-16T04:37:54+00:00",
+ "cuando": "2026-12-16T04:57:25+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9527,6 +9527,15 @@
   {
    "servidor": "FRZ",
    "canal": "➣「📩」anuncios",
+   "tit": "MICRO DE ORO 2026 - GANADORES POR MES",
+   "tx": "TRAS FINALIZAR NOVIEMBRE, 🇲🇽 AL GANAR LA LIGA INMORTAL Y TERMINAR CON 5 VICTORIAS Y 1 DERROTA, SE LLEVA EL PREMIO A MEJOR MC DEL MES 🏅",
+   "cuando": "2026-12-16T04:52:40",
+   "msg_id": "1582621464363008031",
+   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1582621464363008031"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📩」anuncios",
    "tit": "🚨 🚨 ES HOY 🚨 🚨",
    "tx": "🇵🇪 Hoy tendremos la Final Nacional de Perú donde se definirá quién representara la bandera peruana en la internacional. ⏳ | Horario del evento por paises: 🇦🇷🇨🇱🇧🇷 — 12:20 p.m. 🇻🇪🇩🇴🇵🇷 — 11:20 p.m. 🇨🇴🇪🇨🇵🇪🇵🇦 — 10:20 p.m. 🇲🇽🇬",
    "cuando": "2026-12-16T02:50:29",
@@ -9658,15 +9667,6 @@
    "cuando": "2026-12-12T16:35:46",
    "msg_id": "1581348852487815201",
    "link": "https://discord.com/channels/1468472442925092958/1468478722884501709/1581348852487815201"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "tit": "🚨 🚨 ES HOY 🚨 🚨",
-   "tx": "🇦🇷 Hoy viernes 11 de diciembre tendremos la Final Nacional de Argentina donde se definirá quién representara la bandera argentina en la internacional. ⏳ | Horario del evento por paises: 🇦🇷🇨🇱🇧🇷 — 11:00 p.m. 🇻🇪🇩🇴🇵🇷 — 10:00",
-   "cuando": "2026-12-12T01:24:08",
-   "msg_id": "1581119433680752752",
-   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1581119433680752752"
   },
   {
    "servidor": "CH",

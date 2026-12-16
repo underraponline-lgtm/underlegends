@@ -1,32 +1,32 @@
 {
  "_leeme": "Las batallas en video de cada rapero, de los canales de YouTube de los socios (bot/videos.py). Dlx, 12/10/2026.",
  "cortos": [
-  "10TMZh1WcLY",
   "1DjOqF7m7jA",
-  "2PJj4wKWl8k",
   "4rn7Jy6TSVc",
   "5kTjIS3fgEc",
   "79nyrY1qg4o",
   "7N2aSTCfDnc",
-  "7UfimtGYHZc",
   "EpY9MEvFIL0",
   "G25RLbfG_dk",
   "GPNFQE43-Fo",
-  "GXymA9Pj25A",
   "GhdTIOp-rhc",
-  "Heye5aNmWo0",
   "HhlIbbuwYvM",
   "IlQp20nHneU",
   "JOLP0eccRbk",
+  "j-AEY6TfCHM",
+  "oIDCezL54RQ",
+  "p9jdHZzfD4Q",
+  "10TMZh1WcLY",
+  "2PJj4wKWl8k",
+  "7UfimtGYHZc",
+  "GXymA9Pj25A",
+  "Heye5aNmWo0",
   "JoGeHpRgdtk",
   "Ruay8MNgAV4",
   "ZSubpERXNgw",
   "a-Va_BBxx_M",
   "dzFM6J5I1Vo",
   "fmZaylJK29U",
-  "j-AEY6TfCHM",
-  "oIDCezL54RQ",
-  "p9jdHZzfD4Q",
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
   "zjrXqcYY5cg",
@@ -4793,11 +4793,11 @@
   ],
   "79nyrY1qg4o": [
    "2026-12-15T22:24:21Z",
-   10
+   14
   ],
   "7N2aSTCfDnc": [
    "2026-12-14T16:24:05Z",
-   34
+   35
   ],
   "7TCUuFBYgec": [
    "2026-02-06T22:00:06Z",
@@ -4913,7 +4913,7 @@
   ],
   "G25RLbfG_dk": [
    "2026-12-14T18:23:50Z",
-   121
+   122
   ],
   "GPNFQE43-Fo": [
    "2026-12-15T02:25:01Z",
@@ -4929,7 +4929,7 @@
   ],
   "GhdTIOp-rhc": [
    "2026-12-14T22:24:01Z",
-   11
+   12
   ],
   "Heye5aNmWo0": [
    "2026-03-09T18:09:54Z",
@@ -4937,7 +4937,7 @@
   ],
   "HhlIbbuwYvM": [
    "2026-12-15T20:23:40Z",
-   26
+   24
   ],
   "Hm6CZUJAXns": [
    "2025-10-18T19:55:47Z",
@@ -5349,7 +5349,7 @@
   ],
   "j-AEY6TfCHM": [
    "2026-12-14T20:28:44Z",
-   53
+   57
   ],
   "jK2_aI1BQGk": [
    "2026-12-03T01:23:06Z",
@@ -5425,7 +5425,7 @@
   ],
   "p9jdHZzfD4Q": [
    "2026-12-13T22:23:51Z",
-   50
+   51
   ],
   "pXUfYlkpEqs": [
    "2026-11-28T19:42:07Z",
@@ -11299,5 +11299,5 @@
    ]
   ]
  },
- "visto": "2026-12-16T04:41:10+00:00"
+ "visto": "2026-12-16T05:01:00+00:00"
 }
