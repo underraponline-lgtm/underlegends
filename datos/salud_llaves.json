@@ -3,14 +3,14 @@
  "ahora": {
   "decidir": {
    "batalla": 21,
-   "evento": 57,
+   "evento": 58,
    "nombre": 71
   },
   "duplicados": 0,
-  "esperan": 41,
+  "esperan": 42,
   "esperan_campeon": 21
  },
- "cuando": "2026-12-16T21:58:25Z",
+ "cuando": "2026-12-16T22:28:11Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -927,12 +927,12 @@
    "abierta": 2,
    "decidir": {
     "batalla": 1,
-    "evento": 4,
+    "evento": 5,
     "nombre": 1
    },
    "desde": "2026-12-14",
    "en_curso": true,
-   "esperan": 3,
+   "esperan": 4,
    "esperan_campeon": 0,
    "eventos": 7,
    "finales": {
