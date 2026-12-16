@@ -1342,7 +1342,7 @@
    "n": 776,
    "sv": "FFA",
    "vence": "2026-12-16T19:00:47+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Diz": {
    "avisado": "2026-11-13",
@@ -4570,7 +4570,7 @@
    "n": 776,
    "sv": "FFA",
    "vence": "2026-12-16T19:00:47+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Senticide": {
    "avisado": "2026-10-19",
