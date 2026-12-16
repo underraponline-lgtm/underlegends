@@ -83667,5 +83667,167 @@
    "min": 45,
    "v": 1
   }
+ },
+ "800": {
+  "dia": "2026-12-15",
+  "escala": "8-15",
+  "fecha": "15/12",
+  "links": [
+   "https://discord.com/channels/838593179187544064/838595860275003402/1582595984100429966"
+  ],
+  "n": 800,
+  "nombre": "- RED BULL PERÚ -",
+  "participantes": 11,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "SOL",
+       "Rbk",
+       "Joshema"
+      ],
+      "SOL",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Juasmio",
+       "Eskerry 🇨🇴"
+      ],
+      "Juasmio",
+      ""
+     ],
+     [
+      [
+       "Twenty 🇵🇪",
+       "Senticide",
+       "Dios"
+      ],
+      "Twenty 🇵🇪",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Mr.Kude",
+       "Vilca",
+       "Sin Limites"
+      ],
+      "Mr.Kude",
+      "triple (3 bandas)"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Juasmio",
+       "SOL"
+      ],
+      "Juasmio",
+      ""
+     ],
+     [
+      [
+       "Mr.Kude",
+       "Twenty 🇵🇪"
+      ],
+      "Mr.Kude",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "SOL",
+       "Twenty 🇵🇪"
+      ],
+      "SOL",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "Juasmio",
+       "Mr.Kude"
+      ],
+      "Juasmio",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FRZ",
+  "tabla": [
+   [
+    "Juasmio",
+    "Campeón",
+    7500
+   ],
+   [
+    "Mr.Kude",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "SOL",
+    "Tercero",
+    4000
+   ],
+   [
+    "Twenty 🇵🇪",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Eskerry 🇨🇴",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Joshema",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Rbk",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Senticide",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vilca",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 54,
+   "v": 1
+  }
  }
 }

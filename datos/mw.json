@@ -109,7 +109,7 @@
      "por": [
       {
        "n": "Vilca",
-       "cobra": 6750
+       "cobra": 6250
       }
      ]
     }
@@ -187,10 +187,22 @@
     "o": 27,
     "sv": "FFA",
     "cc": "pe",
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 6000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Cuartos",
+    "valor": 6000,
+    "caza": {
+     "n": 800,
+     "evento": "- RED BULL PERÚ -",
+     "sv": "FRZ",
+     "t": "2026-12-16T03:11:25Z",
+     "por": [
+      {
+       "n": "Mr.Kude",
+       "cobra": 12000
+      }
+     ]
+    }
    },
    {
     "n": "Keider",

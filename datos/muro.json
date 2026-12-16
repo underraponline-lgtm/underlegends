@@ -221,7 +221,7 @@
 "temporada"
 ]
 },
-"nc": {
+"sinlimites": {
 "rg": "D",
 "c": [
 "competitivo",
@@ -230,7 +230,7 @@
 "temporada"
 ]
 },
-"sinlimites": {
+"nc": {
 "rg": "D",
 "c": [
 "competitivo",
@@ -382,6 +382,15 @@
 "temporada"
 ]
 },
+"vilca": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "dominick": {
 "rg": "D",
 "c": [
@@ -411,15 +420,6 @@
 "chop": {
 "rg": "C",
 "c": []
-},
-"vilca": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "hassan": {
 "rg": "A",
@@ -984,6 +984,14 @@
 "temporada"
 ]
 },
+"rbk": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "carlosmo": {
 "rg": "",
 "c": [
@@ -1043,17 +1051,17 @@
 "temporada"
 ]
 },
-"rbk": {
+"yeyox": {
 "rg": "",
 "c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
 },
-"yeyox": {
+"juasmio": {
 "rg": "",
 "c": [
+"pais",
 "servidor",
 "temporada"
 ]
@@ -1274,13 +1282,13 @@
 "temporada"
 ]
 },
-"juasmio": {
+"mrkude": {
 "rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
+"c": []
+},
+"senticide": {
+"rg": "",
+"c": []
 },
 "erik": {
 "rg": "",
@@ -1294,6 +1302,12 @@
 "rg": "",
 "c": []
 },
+"sol": {
+"rg": "",
+"c": [
+"servidor"
+]
+},
 "liam": {
 "rg": "",
 "c": [
@@ -1301,10 +1315,6 @@
 "servidor",
 "temporada"
 ]
-},
-"senticide": {
-"rg": "",
-"c": []
 },
 "luzzano": {
 "rg": "",
@@ -1412,16 +1422,6 @@
 "c": [
 "servidor",
 "temporada"
-]
-},
-"mrkude": {
-"rg": "",
-"c": []
-},
-"sol": {
-"rg": "",
-"c": [
-"servidor"
 ]
 },
 "zeta": {
@@ -6605,7 +6605,7 @@
 },
 {
 "tipo": "tarjeta",
-"t": "2026-12-16T04:07:07Z",
+"t": "2026-12-16T03:05:17Z",
 "quien": [
 "MAT MC"
 ],
@@ -6613,7 +6613,7 @@
 },
 {
 "tipo": "tarjeta",
-"t": "2026-12-16T04:07:07Z",
+"t": "2026-12-16T03:05:17Z",
 "quien": [
 "MAT MC"
 ],
@@ -8849,8 +8849,8 @@
 "tipo": "resnoche",
 "t": "2026-12-16T08:00:00Z",
 "dia": "2026-12-15",
-"eventos": 2,
-"part": 17,
+"eventos": 3,
+"part": 28,
 "campeones": [
 {
 "ev": "Opening Especial Pashion 2",
@@ -8873,9 +8873,26 @@
 "og"
 ]
 ]
+},
+{
+"ev": "- RED BULL PERÚ -",
+"sv": "FRZ",
+"ll": 800,
+"quien": [
+[
+"Juasmio",
+"juasmio"
+]
+]
 }
 ],
 "suman": [
+{
+"n": "Juasmio",
+"k": "juasmio",
+"pts": 7500,
+"ev": 1
+},
 {
 "n": "OG",
 "k": "og",
@@ -8887,12 +8904,6 @@
 "k": "vandu",
 "pts": 7500,
 "ev": 1
-},
-{
-"n": "Vilca",
-"k": "vilca",
-"pts": 5000,
-"ev": 1
 }
 ],
 "suben": [
@@ -8900,19 +8911,19 @@
 "n": "MAT MC",
 "k": "matmc",
 "de": 349,
-"a": 139
+"a": 140
 },
 {
 "n": "Zanti",
 "k": "zanti",
 "de": 393,
-"a": 347
+"a": 348
 },
 {
-"n": "Jobaking",
-"k": "jobaking",
-"de": 100,
-"a": 92
+"n": "Juasmio",
+"k": "juasmio",
+"de": 128,
+"a": 107
 }
 ],
 "sorpresas": []
@@ -9069,7 +9080,7 @@
 "eclipsito": 0,
 "sosaatr": 0,
 "badterne": 0,
-"vilca": 1,
+"vilca": 0,
 "crakero": 0,
 "crk": 2,
 "cinexfilo": 0,
@@ -9081,7 +9092,7 @@
 "jult": 0,
 "jeixder": 1,
 "jobaking": 0,
-"dios": 1,
+"dios": 0,
 "presagio": 4,
 "benjixo": 0,
 "mcnadie": 0,
@@ -9130,7 +9141,7 @@
 "assuan": 0,
 "prosu": 0,
 "rt": 0,
-"juasmio": 0,
+"juasmio": 1,
 "mosquitrap": 0,
 "scot": 1,
 "akuseru": 0,
@@ -9142,7 +9153,7 @@
 "berrun": 2,
 "benji": 0,
 "shadow": 0,
-"sol": 3,
+"sol": 0,
 "ezias": 0,
 "raizer": 0,
 "monet": 0,
@@ -9211,7 +9222,7 @@
 "agentesombra": 0,
 "martoar": 1,
 "liam": 0,
-"mrkude": 0,
+"mrkude": 1,
 "inku": 1,
 "joshu": 2,
 "volk": 1,

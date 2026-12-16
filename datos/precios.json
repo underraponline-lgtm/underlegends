@@ -602,7 +602,8 @@
   "Paria": 1200,
   "Six": 1200,
   "Volk": 2400,
-  "CJ": 1700
+  "CJ": 1700,
+  "Juasmio": 1700
  },
  "rachas": {
   "activas": [
@@ -680,12 +681,6 @@
    },
    {
     "cabeza": "rodrilp",
-    "racha": 3,
-    "maxima": 3,
-    "monto": 1700
-   },
-   {
-    "cabeza": "SOL",
     "racha": 3,
     "maxima": 3,
     "monto": 1700
@@ -808,6 +803,24 @@
      "nombre": "El inicio del fin",
      "sv": "DW",
      "t": "2026-12-14T21:49:43Z"
+    }
+   },
+   {
+    "cabeza": "SOL",
+    "racha": 3,
+    "maxima": 3,
+    "monto": 1700,
+    "por": [
+     [
+      "Juasmio",
+      1700
+     ]
+    ],
+    "ev": {
+     "n": 800,
+     "nombre": "- RED BULL PERÚ -",
+     "sv": "FRZ",
+     "t": "2026-12-16T03:11:25Z"
     }
    }
   ]

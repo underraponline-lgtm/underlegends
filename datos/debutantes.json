@@ -1646,6 +1646,18 @@
    "vence": "2026-11-29T00:47:24+00:00",
    "vencido": true
   },
+  "Eskerry": {
+   "chat": "2026-12-15",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-16T03:11:25+00:00",
+   "did": "",
+   "evento": "- RED BULL PERÚ -",
+   "n": 800,
+   "sv": "FRZ",
+   "vence": "2026-12-23T03:11:25+00:00",
+   "vencido": false
+  },
   "Ezze": {
    "avisado": "2026-10-29",
    "avisado_cumplido": "2026-10-30",
@@ -4917,6 +4929,18 @@
    "sv": "CH",
    "vence": "2026-10-27T22:07:15+00:00",
    "vencido": true
+  },
+  "Twenty": {
+   "chat": "2026-12-15",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-16T03:11:25+00:00",
+   "did": "",
+   "evento": "- RED BULL PERÚ -",
+   "n": 800,
+   "sv": "FRZ",
+   "vence": "2026-12-23T03:11:25+00:00",
+   "vencido": false
   },
   "URKO": {
    "avisado": "2026-11-12",

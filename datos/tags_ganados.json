@@ -9190,7 +9190,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x2",
+    "👑 CAMPEÓN x3",
     "t1",
     1793029252929
    ],
@@ -14525,6 +14525,16 @@
  },
  "mrkude": {
   "servidor": {
+   "🏅 PODIOS": [
+    "🏅 PODIOS",
+    "t1",
+    1797394782104
+   ],
+   "📆 HABITUÉ": [
+    "📆 HABITUÉ",
+    "t1",
+    1797394782104
+   ],
    "🔑 LLAVE DE LA CASA": [
     "🔑 LLAVE DE LA CASA",
     "t1",
@@ -14532,6 +14542,11 @@
    ]
   },
   "temporada": {
+   "🐺 LOBO SOLITARIO": [
+    "🐺 LOBO SOLITARIO",
+    "t1",
+    1797394782104
+   ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
     "t1",
@@ -23124,6 +23139,11 @@
     "📈 EN ASCENSO",
     "t1",
     1793029252929
+   ],
+   "🔋 INAGOTABLE": [
+    "🔋 INAGOTABLE",
+    "t1",
+    1797394782104
    ],
    "🔟 DOBLE DÍGITO": [
     "🔟 DOBLE DÍGITO",

@@ -78266,5 +78266,191 @@
    ]
   ],
   "v": 2
+ },
+ "800": {
+  "antes": {
+   "Dios": [
+    25,
+    25,
+    false
+   ],
+   "Joshema": [
+    159,
+    250,
+    false
+   ],
+   "Juasmio": [
+    128,
+    175,
+    false
+   ],
+   "Mr.Kude": [
+    350,
+    199,
+    true
+   ],
+   "Rbk": [
+    105,
+    139,
+    false
+   ],
+   "SOL": [
+    141,
+    200,
+    false
+   ],
+   "Senticide": [
+    340,
+    179,
+    true
+   ],
+   "Sin Limites": [
+    27,
+    27,
+    false
+   ],
+   "Vilca": [
+    46,
+    50,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "SOL",
+    "Rbk",
+    "SOL"
+   ],
+   [
+    "SOL",
+    "Joshema",
+    "SOL"
+   ],
+   [
+    "Juasmio",
+    "Eskerry 🇨🇴",
+    "Juasmio"
+   ],
+   [
+    "Twenty 🇵🇪",
+    "Senticide",
+    "Twenty 🇵🇪"
+   ],
+   [
+    "Twenty 🇵🇪",
+    "Dios",
+    "Twenty 🇵🇪"
+   ],
+   [
+    "Mr.Kude",
+    "Vilca",
+    "Mr.Kude"
+   ],
+   [
+    "Mr.Kude",
+    "Sin Limites",
+    "Mr.Kude"
+   ],
+   [
+    "Juasmio",
+    "SOL",
+    "Juasmio"
+   ],
+   [
+    "Mr.Kude",
+    "Twenty 🇵🇪",
+    "Mr.Kude"
+   ],
+   [
+    "SOL",
+    "Twenty 🇵🇪",
+    "SOL"
+   ],
+   [
+    "Juasmio",
+    "Mr.Kude",
+    "Juasmio"
+   ]
+  ],
+  "ev_antes": {
+   "Dios": 42,
+   "Joshema": 6,
+   "Juasmio": 7,
+   "Mr.Kude": 8,
+   "Rbk": 13,
+   "SOL": 7,
+   "Senticide": 5,
+   "Sin Limites": 64,
+   "Vilca": 38
+  },
+  "fecha": "15/12",
+  "noche": true,
+  "nombre": "- RED BULL PERÚ -",
+  "num": 800,
+  "participantes": 11,
+  "sello": {
+   "Juasmio": "c6d9916ab102:fc80e10c1b4e"
+  },
+  "sv": "FRZ",
+  "t": "2026-12-16T04:09:22Z",
+  "tabla": [
+   [
+    "Juasmio",
+    "Campeón",
+    7500
+   ],
+   [
+    "Mr.Kude",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "SOL",
+    "Tercero",
+    4000
+   ],
+   [
+    "Twenty 🇵🇪",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Rbk",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Joshema",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Eskerry 🇨🇴",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Senticide",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vilca",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }
