@@ -1526,6 +1526,13 @@ def _lo_barato(correr):
         paso('2b8g2g', 'el aviso diario de elegir avisos')
         if not corre(['bot/avisos_diario.py', '--ciclo'], callado=True, mostrar=('🔔', '⚠️')):
             print('      ⚠️ el aviso diario falló: queda para la vuelta siguiente')
+    # ── 2b8g2j · 🏷️ lo que la Liga ya sabe, con su rol en DRA (`bot/roles_liga_dra.py`, Dlx 16/12/2026): socio →
+    # Representante, staff de la página → Staff Web, organizador/jurado/host en su servidor → el de DRA, compitió →
+    # Competidor. SÓLO AGREGA. Antes de los separadores, que así le dan OFICIOS en la misma vuelta. Nunca frena
+    if correr:
+        paso('2b8g2j', 'los roles de la Liga en DRA')
+        if not corre(['bot/roles_liga_dra.py', '--ciclo'], callado=True, mostrar=('🏷️', '⚠️')):
+            print('      ⚠️ los roles de la Liga en DRA fallaron: quedan como estaban')
     # ── 2b8g2h · ➖ los separadores de DRA (`bot/roles_divisores.py`, Dlx 15/12/2026): a quien tiene algún rol de un bloque,
     # su separador; a quien no tiene ninguno, se lo saca. Después del aviso diario (que saca el rol temporal de AVISOS)
     # y de los de ELO, niveles y generaciones (que cambian RANGO y OFICIOS). De a `TOPE`. Nunca frena el ciclo
