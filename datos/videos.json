@@ -17,7 +17,6 @@
   "Heye5aNmWo0",
   "HhlIbbuwYvM",
   "IlQp20nHneU",
-  "JOLP0eccRbk",
   "JoGeHpRgdtk",
   "Ruay8MNgAV4",
   "ZSubpERXNgw",
@@ -26,9 +25,11 @@
   "fmZaylJK29U",
   "j-AEY6TfCHM",
   "oIDCezL54RQ",
+  "qfZP45XsPfM",
   "w4RqP96Z6hg",
   "x5MMGliOdnA",
   "x5h7UMW5fL4",
+  "JOLP0eccRbk",
   "p9jdHZzfD4Q",
   "zjrXqcYY5cg",
   "7wjsm5mfdU4",
@@ -2399,6 +2400,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "qfZP45XsPfM",
+    "LA FIGURA PERFECTA 🎯 | Six vs Oasis #batallasderap #freestyle"
+   ],
    [
     "x5MMGliOdnA",
     "FINAL: QUÉ ESTRUCTURA 🧠 | OG vs Vilca #batallasderap #freestyle"
@@ -4798,7 +4803,7 @@
   ],
   "79nyrY1qg4o": [
    "2026-12-15T22:24:21Z",
-   34
+   33
   ],
   "7N2aSTCfDnc": [
    "2026-12-14T16:24:05Z",
@@ -5298,7 +5303,7 @@
   ],
   "fBRpbzPIzVo": [
    "2026-05-18T23:00:17Z",
-   101
+   102
   ],
   "fUuxyOIHCsg": [
    "2026-12-08T09:23:37Z",
@@ -5444,6 +5449,10 @@
    "2026-11-28T09:00:27Z",
    387
   ],
+  "qfZP45XsPfM": [
+   "2026-12-16T18:23:26Z",
+   0
+  ],
   "qz4AZbYhYIY": [
    "2025-11-09T01:35:46Z",
    76
@@ -5514,7 +5523,7 @@
   ],
   "x5MMGliOdnA": [
    "2026-12-16T16:23:54Z",
-   2
+   4
   ],
   "x5h7UMW5fL4": [
    "2026-12-02T12:40:04Z",
@@ -6100,6 +6109,7 @@
    "d-abhagTPg0"
   ],
   "Oasis": [
+   "qfZP45XsPfM",
    "4rn7Jy6TSVc",
    "EpY9MEvFIL0",
    "iuAwCwT3XPM"
@@ -6263,6 +6273,7 @@
    "FTHOvIvplws"
   ],
   "Six": [
+   "qfZP45XsPfM",
    "EpY9MEvFIL0",
    "g4dtKpKuzIA",
    "UdpBJo6T9g8",
@@ -10677,6 +10688,14 @@
     "Ceko"
    ]
   ],
+  "qfZP45XsPfM": [
+   "LA FIGURA PERFECTA 🎯 | Six vs Oasis #batallasderap #freestyle",
+   "DRA",
+   [
+    "Six",
+    "Oasis"
+   ]
+  ],
   "qsdkw56FFas": [
    "CEKO vs VENUS | #FMSDISCORD 2026 | Jornada 4 | #freestylezone",
    "FRZ",
@@ -11318,5 +11337,5 @@
    ]
   ]
  },
- "visto": "2026-12-16T18:11:30+00:00"
+ "visto": "2026-12-16T18:30:35+00:00"
 }

@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-16T18:07:46+00:00",
+ "cuando": "2026-12-16T18:26:43+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9525,6 +9525,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "ACAD",
+   "canal": "📢┇anuncios・",
+   "tit": "TENEMOS EL SEGUNDO CAMPEÓN DE LA LISTA",
+   "tx": "Es el campeón de la segunda edición de la O.E.P CUP Felicidades 🏆 Campeones ⚔️ Subcampeones (suplentes) @chuwin_ ¿¿QUIEN SERA EL SIGUIENTE??",
+   "cuando": "2026-12-16T18:08:32",
+   "msg_id": "1582821748234133685",
+   "link": "https://discord.com/channels/765045834647339038/922299202904653844/1582821748234133685"
+  },
+  {
    "servidor": "FDS",
    "canal": "📢・anuncios-generales",
    "tit": "GENTE LOS QUE QUIERAN FREE ESTOY HACIENDO COMPE 2 vs 2 EN UN SERVER SI LES DA INTERES ESCR",
@@ -9784,15 +9793,6 @@
    "cuando": "2026-12-05T05:09:09",
    "msg_id": "1578639344397451384",
    "link": "https://discord.com/channels/1074328197400887388/1081721420373041264/1578639344397451384"
-  },
-  {
-   "servidor": "DRA",
-   "canal": "🛩️ ̊┊anuncios",
-   "tit": "Hola muchas gracias por la recepcion que estamos teniendo, el servidor no esta al 100% en ",
-   "tx": "",
-   "cuando": "2026-12-03T23:00:35",
-   "msg_id": "1578184202313007195",
-   "link": "https://discord.com/channels/841017460341604382/1578183923530207303/1578184202313007195"
   }
  ],
  "inscripciones": [
