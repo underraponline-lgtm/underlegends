@@ -213,6 +213,8 @@ jobs:
           python herramientas/colores_pais.py --auto
           python bot/generaciones.py --auto
           python bot/roles_elo.py --auto
+          python bot/roles_divisores.py --auto
+          python bot/roles_top.py --auto
           python bot/roles_niveles.py --auto
           python bot/cypher_convoca.py --auto
           python bot/avisos_diario.py --auto

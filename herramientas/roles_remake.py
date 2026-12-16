@@ -92,6 +92,9 @@ blq(rol('djv', '1504250936368038019', R('🎚️', 'DJ Virtual'), 0x5865F2),
     rol('eq_cyphers', '1582196652779897014', R('🎧', 'Equipo Cyphers'), 0xEF476F),
     rol('eq_regreso', '1582200983180542104', R('🔁', 'Equipo Regreso'), 0x06D6A0))
 blq(rol('d_rango', '1221986101703741440', D('✪', 'RANGO')))
+#: 🌟 el top 5 de cada vitrina (bot/roles_top.py, Dlx 15/12/2026): arriba del bloque, y aparte en la lista
+blq(rol('top_temp', '1582619853766922361', R('🌟', 'Top 5 Temporada'), 0xFFD700, True),
+    rol('top_comp', '1582619854991532112', R('💎', 'Top 5 Competitivo'), 0x00E5FF, True))
 for k, rid, e, c in (('SSS', '1550996501868584990', '👑', 0xC77DFF), ('SS', '1550996520067928106', '⚡', 0x8FE8FF),
                      ('S', '1502241224910700574', '🐉', 0xFFD24A), ('A', '1502241261493682207', '🏆', 0xFF6B7A),
                      ('B', '1502241301066678362', '🗡️', 0x5CE6A5), ('C', '1502241353663250472', '🔥', 0x6B8FE8),
@@ -126,7 +129,7 @@ blq(rol('freestyler', '1054571965781921834', R('🎤', 'Freestyler'), 0xFF8C42),
     rol('beatmaker', '858485142981181440', R('🎹', 'Beatmaker'), 0x9D4EDD),
     rol('artista', '1091123112562667642', R('🎧', 'Artista'), 0xC77DFF),
     rol('fanatico', '841054967443357708', R('💞', 'Fanático'), 0xFF8FAB),
-    rol('hombre', '1519722462986899507', 'Hombre'), rol('mujer', '1519722533841145956', 'Mujer'),
+    rol('hombre', '1519722462986899507', R('👨', 'Hombre')), rol('mujer', '1519722533841145956', R('👩', 'Mujer')),
     rol('mas18', '1519722855363772476', '+18'), rol('menos18', '1519722662333517985', '-18'))
 blq('pases')
 blq(rol('d_avisos', '847499147115757578', D('♪', 'AVISOS')))

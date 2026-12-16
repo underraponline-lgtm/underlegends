@@ -1526,6 +1526,19 @@ def _lo_barato(correr):
         paso('2b8g2g', 'el aviso diario de elegir avisos')
         if not corre(['bot/avisos_diario.py', '--ciclo'], callado=True, mostrar=('🔔', '⚠️')):
             print('      ⚠️ el aviso diario falló: queda para la vuelta siguiente')
+    # ── 2b8g2h · ➖ los separadores de DRA (`bot/roles_divisores.py`, Dlx 15/12/2026): a quien tiene algún rol de un bloque,
+    # su separador; a quien no tiene ninguno, se lo saca. Después del aviso diario (que saca el rol temporal de AVISOS)
+    # y de los de ELO, niveles y generaciones (que cambian RANGO y OFICIOS). De a `TOPE`. Nunca frena el ciclo
+    if correr:
+        paso('2b8g2h', 'los separadores de DRA')
+        if not corre(['bot/roles_divisores.py', '--ciclo'], callado=True, mostrar=('➖', '⚠️')):
+            print('      ⚠️ los separadores fallaron: quedan como estaban')
+    # ── 2b8g2i · 🌟 el top 5 del ranking (`bot/roles_top.py`, Dlx 15/12/2026): «Top 5 Temporada» y «Top 5 Competitivo»
+    # a los cinco primeros de cada vitrina; quien sale, lo pierde. Antes de los separadores no hace falta: van en RANGO
+    if correr:
+        paso('2b8g2i', 'el top 5 del ranking')
+        if not corre(['bot/roles_top.py', '--ciclo'], callado=True, mostrar=('🌟', '⚠️')):
+            print('      ⚠️ el top 5 falló: queda como estaba')
     # ── 2b8g3 · 🔁 los que vuelven (`bot/regreso.py`, Dlx 28/11/2026): revancha y crew al objeto, la nostalgia del día en
     # #conversacion, el anuncio de la T2 y el push de «a tu hora». SÓLO lo prendido en `ENCENDIDO` (todo apagado: no lee
     # ni escribe nada). El log no lleva nombres ni IDs. Nunca frena el ciclo
