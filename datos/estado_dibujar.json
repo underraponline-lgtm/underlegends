@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-15T22:52:30Z",
+ "cuando": "2026-12-16T04:07:15Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 832.7,
+ "dur_s": 5290.8,
  "pasos": [
   {
    "n": "2f",
@@ -15,7 +15,7 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.1
+   "s": 1.3
   },
   {
    "n": "2f3",
@@ -27,67 +27,67 @@
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 17.0
+   "s": 17.2
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 41.0
+   "s": 33.1
   },
   {
    "n": "5",
-   "que": "tanda 1 de 1 · 4 persona(s)",
+   "que": "tanda 1 de 4 · 40 persona(s)",
    "ok": true,
-   "s": 639.7
+   "s": 5035.7
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 61.7
+   "s": 130.4
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 70.1
+   "s": 71.0
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "798",
-  "nombre": "Opening Especial Pashion 2",
-  "sv": "ACAD",
+  "n": "799",
+  "nombre": "HIPNOSIS BATTELS",
+  "sv": "UFLUC",
   "dia": "2026-12-15"
  },
  "cuotas": {
   "kv": {
-   "write": 542,
-   "read": 33201
+   "write": 149,
+   "read": 7692
   },
   "objeto": {
-   "leidas": 3776665,
-   "escritas": 79228,
-   "pedidos": 29739
+   "leidas": 918245,
+   "escritas": 13201,
+   "pedidos": 7046
   },
   "worker": {
-   "pedidos": 25366,
+   "pedidos": 22286,
    "errores": 0,
-   "sub": 32968,
+   "sub": 29054,
    "cortados": 0,
    "p50_ms": 1.32,
-   "p99_ms": 22.29,
+   "p99_ms": 22.35,
    "cpu": {
-    "total": 58154,
-    "objeto_10": 2502,
-    "worker_10": 2471
+    "total": 51212,
+    "objeto_10": 2171,
+    "worker_10": 2095
    }
   },
   "r2": {
-   "objetos": 22285,
-   "gb": 4.45,
-   "ts": 1797332621
+   "objetos": 22456,
+   "gb": 4.501,
+   "ts": 1797394052
   }
  }
 }
