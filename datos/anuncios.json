@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-17T17:01:03+00:00",
+ "cuando": "2026-12-17T17:26:48+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9544,6 +9544,15 @@
   {
    "servidor": "FRZ",
    "canal": "➣「📩」anuncios",
+   "tit": "Finales Historicas de la Final Internacional en Freestyle Zone 🏆",
+   "tx": "🔜 ¿Quién se sumará a la lista mañana?",
+   "cuando": "2026-12-17T17:25:42",
+   "msg_id": "1583173358592331939",
+   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1583173358592331939"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📩」anuncios",
    "tit": "El finalista de la anterior edición estará presente 🇲🇽",
    "tx": "🇲🇽 quien quedo subcampeón la anterior Final Internacional aseguro su cupo y competirá en la Final Internacional de Red Bull Batalla 2026 en Freestyle Zone el viernes 18 de diciembre",
    "cuando": "2026-12-17T12:40:59",
@@ -9558,15 +9567,6 @@
    "cuando": "2026-12-17T12:24:40",
    "msg_id": "1583097602210005022",
    "link": "https://discord.com/channels/838593179187544064/850777668386291712/1583097602210005022"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "tit": "RED BULL BATALLA 2026",
-   "tx": "🚨 RECORDATORIO 🚨 📍 Calendario completo: ✅ 5 de Diciembre | 🇨🇱 Final Nacional Chile ✅ 6 de Diciembre | 🇲🇽 Final Nacional México ✅ 11 de Diciembre | 🇦🇷 Final Nacional Argentina ✅ 15 de Diciembre | 🇵🇪 Final Nacional Perú 17",
-   "cuando": "2026-12-17T12:17:24",
-   "msg_id": "1583095771602092125",
-   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1583095771602092125"
   },
   {
    "servidor": "LKR",
@@ -9813,6 +9813,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CEU",
+   "canal": "inscripciones🖊️",
+   "texto": "DarnBless 🇨🇴",
+   "quien": "juanclaudio0959",
+   "discord_id": "1508771760709963930",
+   "msg_id": "1583171735295893706",
+   "cuando": "2026-12-17T17:19:15"
+  },
   {
    "servidor": "CEU",
    "canal": "inscripciones🖊️",
@@ -45803,15 +45812,6 @@
    "discord_id": "897942226955563068",
    "msg_id": "1569422301496082496",
    "cuando": "2026-11-09T18:43:55"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "okam🇨🇷 🇨🇷",
-   "quien": "okam77_25976",
-   "discord_id": "1512148565890306153",
-   "msg_id": "1569379652194271514",
-   "cuando": "2026-11-09T15:54:26"
   }
  ]
 }
