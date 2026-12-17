@@ -195,6 +195,14 @@
 "temporada"
 ]
 },
+"dios": {
+"rg": "B",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "geoka": {
 "rg": "C",
 "c": [
@@ -209,14 +217,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"dios": {
-"rg": "B",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -667,6 +667,15 @@
 "temporada"
 ]
 },
+"ariaxer": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "jj": {
 "rg": "C",
 "c": []
@@ -722,15 +731,6 @@
 "c": []
 },
 "onzass": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"ariaxer": {
 "rg": "E",
 "c": [
 "competitivo",
@@ -962,19 +962,19 @@
 "rg": "E",
 "c": []
 },
-"evangeline": {
-"rg": "E",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "jult": {
 "rg": "E",
 "c": [
 "competitivo",
 "pais",
+"servidor",
+"temporada"
+]
+},
+"evangeline": {
+"rg": "E",
+"c": [
+"competitivo",
 "servidor",
 "temporada"
 ]
@@ -7646,71 +7646,6 @@
 }
 },
 "noches": {
-"2026-12-01": {
-"tipo": "resnoche",
-"t": "2026-12-02T08:00:00Z",
-"dia": "2026-12-01",
-"eventos": 1,
-"part": 21,
-"campeones": [
-{
-"ev": "qcyo rapeen",
-"sv": "FFA",
-"ll": 739,
-"quien": [
-[
-"Abyssus",
-"abyssus"
-],
-[
-"Oasis",
-"oasis"
-]
-]
-}
-],
-"suman": [
-{
-"n": "0223 🇧🇧",
-"k": "0223",
-"pts": 5250,
-"ev": 1
-},
-{
-"n": "Magic",
-"k": "magic",
-"pts": 5250,
-"ev": 1
-},
-{
-"n": "Abyssus",
-"k": "abyssus",
-"pts": 5000,
-"ev": 1
-}
-],
-"suben": [
-{
-"n": "MD",
-"k": "",
-"de": 609,
-"a": 563
-},
-{
-"n": "Magic",
-"k": "magic",
-"de": 316,
-"a": 295
-},
-{
-"n": "0223 🇧🇧",
-"k": "0223",
-"de": 320,
-"a": 302
-}
-],
-"sorpresas": []
-},
 "2026-12-02": {
 "tipo": "resnoche",
 "t": "2026-12-03T08:00:00Z",
@@ -8925,6 +8860,61 @@
 }
 ],
 "sorpresas": []
+},
+"2026-12-16": {
+"tipo": "resnoche",
+"t": "2026-12-17T08:00:00Z",
+"dia": "2026-12-16",
+"eventos": 1,
+"part": 22,
+"campeones": [
+{
+"ev": "DISCORD TIENE LETRA BORN AGAIN IV",
+"sv": "FFA",
+"ll": 803,
+"quien": [
+[
+"PRAISERIZA",
+"praiseriza"
+]
+]
+}
+],
+"suman": [
+{
+"n": "OG",
+"k": "og",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "Ariaxer",
+"k": "ariaxer",
+"pts": 5250,
+"ev": 1
+},
+{
+"n": "PRAISERIZA",
+"k": "praiseriza",
+"pts": 5000,
+"ev": 1
+}
+],
+"suben": [
+{
+"n": "Ram",
+"k": "",
+"de": 596,
+"a": 533
+},
+{
+"n": "Ariaxer",
+"k": "ariaxer",
+"de": 76,
+"a": 69
+}
+],
+"sorpresas": []
 }
 },
 "extra": {
@@ -9001,7 +8991,7 @@
 "oasis": 8,
 "pichulamc": 0,
 "erian": 1,
-"praiseriza": 0,
+"praiseriza": 1,
 "snow": 2,
 "six": 8,
 "verc": 0,
@@ -9017,7 +9007,7 @@
 "yinn": 2,
 "miniboy": 0,
 "tam": 1,
-"og": 1,
+"og": 2,
 "abyssus": 1,
 "nc": 1,
 "nxuz": 0,
@@ -9084,8 +9074,8 @@
 "motera": 1,
 "jj": 0,
 "player": 0,
-"ariaxer": 0,
-"jult": 0,
+"ariaxer": 1,
+"jult": 1,
 "jeixder": 1,
 "jobaking": 0,
 "dios": 0,
@@ -9108,7 +9098,7 @@
 "rodas": 0,
 "fazer": 0,
 "vr": 0,
-"deuxs": 2,
+"deuxs": 0,
 "valen": 1,
 "ardean": 0,
 "noone": 0,
@@ -9129,7 +9119,7 @@
 "catarsis": 0,
 "ezze": 0,
 "bastyretro": 0,
-"lilnano": 2,
+"lilnano": 0,
 "zekha": 1,
 "evangeline": 0,
 "leyenda": 0,
@@ -9202,7 +9192,7 @@
 "bootraxx": 1,
 "araya": 0,
 "senticide": 0,
-"over": 9,
+"over": 0,
 "deko": 0,
 "sintext": 0,
 "rodrilp": 3,

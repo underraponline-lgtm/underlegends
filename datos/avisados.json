@@ -78772,5 +78772,218 @@
    ]
   ],
   "v": 2
+ },
+ "803": {
+  "antes": {
+   "Ariaxer": [
+    75,
+    95,
+    false
+   ],
+   "Deuxs": [
+    308,
+    83,
+    true
+   ],
+   "Dios": [
+    25,
+    25,
+    false
+   ],
+   "Jult": [
+    98,
+    129,
+    false
+   ],
+   "Lilñaño": [
+    68,
+    85,
+    false
+   ],
+   "Monet": [
+    305,
+    75,
+    true
+   ],
+   "OG": [
+    13,
+    13,
+    false
+   ],
+   "Over": [
+    16,
+    16,
+    false
+   ],
+   "PRAISERIZA": [
+    6,
+    6,
+    false
+   ],
+   "Ram": [
+    596,
+    532,
+    true
+   ],
+   "Sin Limites": [
+    26,
+    26,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "OG",
+    "Deuxs",
+    "OG"
+   ],
+   [
+    "Sin Limites",
+    "LALETRAMALIGNA 🇲🇽",
+    "Sin Limites"
+   ],
+   [
+    "Ariaxer",
+    "Monet",
+    "Ariaxer"
+   ],
+   [
+    "Dios",
+    "Ram",
+    "Dios"
+   ],
+   [
+    "Dios",
+    "REKE 🇲🇽",
+    "Dios"
+   ],
+   [
+    "Jult",
+    "Sin Limites",
+    "Jult"
+   ],
+   [
+    "Ariaxer",
+    "Dios",
+    "Ariaxer"
+   ],
+   [
+    "OG",
+    "Over",
+    "OG"
+   ],
+   [
+    "PRAISERIZA",
+    "Lilñaño",
+    "PRAISERIZA"
+   ],
+   [
+    "PRAISERIZA",
+    "Jult",
+    "PRAISERIZA"
+   ],
+   [
+    "OG",
+    "Ariaxer",
+    "OG"
+   ],
+   [
+    "PRAISERIZA",
+    "OG",
+    "PRAISERIZA"
+   ]
+  ],
+  "ev_antes": {
+   "Ariaxer": 22,
+   "Deuxs": 17,
+   "Dios": 43,
+   "Jult": 18,
+   "Lilñaño": 14,
+   "Monet": 19,
+   "OG": 37,
+   "Over": 16,
+   "PRAISERIZA": 28,
+   "Ram": 1,
+   "Sin Limites": 65
+  },
+  "fecha": "16/12",
+  "noche": true,
+  "nombre": "DISCORD TIENE LETRA BORN AGAIN IV",
+  "num": 803,
+  "participantes": 22,
+  "sello": {
+   "PRAISERIZA": "f78f8d28af31:fc80e10c1b4e"
+  },
+  "sv": "FFA",
+  "t": "2026-12-17T04:25:13Z",
+  "tabla": [
+   [
+    "OG",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Ariaxer",
+    "Semifinal",
+    5250
+   ],
+   [
+    "PRAISERIZA",
+    "Campeón",
+    5000
+   ],
+   [
+    "Jult",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Over",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Lilñaño",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Deuxs",
+    "Octavos",
+    1250
+   ],
+   [
+    "LALETRAMALIGNA 🇲🇽",
+    "Octavos",
+    1250
+   ],
+   [
+    "Monet",
+    "Octavos",
+    1250
+   ],
+   [
+    "Ram",
+    "Octavos",
+    1250
+   ],
+   [
+    "REKE 🇲🇽",
+    "Octavos",
+    1250
+   ]
+  ],
+  "v": 2
  }
 }

@@ -635,7 +635,8 @@
   "Six": 1200,
   "Volk": 2400,
   "CJ": 1700,
-  "Juasmio": 1700
+  "Juasmio": 1700,
+  "OG": 6500
  },
  "rachas": {
   "activas": [
@@ -650,12 +651,6 @@
     "racha": 8,
     "maxima": 13,
     "monto": 6600
-   },
-   {
-    "cabeza": "Over",
-    "racha": 9,
-    "maxima": 9,
-    "monto": 6500
    },
    {
     "cabeza": "Six",
@@ -853,6 +848,24 @@
      "nombre": "- RED BULL PERÚ -",
      "sv": "FRZ",
      "t": "2026-12-16T03:11:25Z"
+    }
+   },
+   {
+    "cabeza": "Over",
+    "racha": 9,
+    "maxima": 9,
+    "monto": 6500,
+    "por": [
+     [
+      "OG",
+      6500
+     ]
+    ],
+    "ev": {
+     "n": 803,
+     "nombre": "DISCORD TIENE LETRA BORN AGAIN IV",
+     "sv": "FFA",
+     "t": "2026-12-17T02:05:28Z"
     }
    }
   ]

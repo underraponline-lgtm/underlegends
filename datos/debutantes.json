@@ -2915,6 +2915,18 @@
    "vence": "2026-10-26T16:52:32+00:00",
    "vencido": true
   },
+  "LALETRAMALIGNA": {
+   "chat": "2026-12-16",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-17T02:05:28+00:00",
+   "did": "",
+   "evento": "DISCORD TIENE LETRA BORN AGAIN IV",
+   "n": 803,
+   "sv": "FFA",
+   "vence": "2026-12-24T02:05:28+00:00",
+   "vencido": false
+  },
   "LEITAN": {
    "con": null,
    "cumplido": "",
@@ -4159,6 +4171,18 @@
    "sv": "DDF",
    "vence": "2026-10-26T01:35:44+00:00",
    "vencido": true
+  },
+  "REKE": {
+   "chat": "2026-12-16",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-17T02:05:28+00:00",
+   "did": "",
+   "evento": "DISCORD TIENE LETRA BORN AGAIN IV",
+   "n": 803,
+   "sv": "FFA",
+   "vence": "2026-12-24T02:05:28+00:00",
+   "vencido": false
   },
   "Raezer": {
    "avisado": "2026-11-23",

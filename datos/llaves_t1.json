@@ -84113,5 +84113,231 @@
    "min": 34,
    "v": 1
   }
+ },
+ "803": {
+  "dia": "2026-12-16",
+  "escala": "16+",
+  "fecha": "16/12",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1582941774731542563"
+  ],
+  "n": 803,
+  "nombre": "DISCORD TIENE LETRA BORN AGAIN IV",
+  "participantes": 22,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "OG",
+       "Deuxs"
+      ],
+      "OG",
+      ""
+     ],
+     [
+      [
+       "Sin Limites",
+       "LALETRAMALIGNA 🇲🇽"
+      ],
+      "Sin Limites",
+      ""
+     ],
+     [
+      [
+       "Ariaxer",
+       "Monet"
+      ],
+      "Ariaxer",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "Ram",
+       "REKE 🇲🇽"
+      ],
+      "Dios",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Guess 🇦🇷",
+       "tam🇻🇪"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Julda🇨🇴",
+       "Nc🇰🇷"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Zafeyn🇨🇱",
+       "Molusco 🇦🇷"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "trapmaloy 🇷🇺",
+       "Alefh 🇲🇽"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Jult",
+       "Sin Limites"
+      ],
+      "Jult",
+      "Walk-in 1: jult 🇦🇷"
+     ],
+     [
+      [
+       "Ariaxer",
+       "Dios"
+      ],
+      "Ariaxer",
+      ""
+     ],
+     [
+      [
+       "OG",
+       "Over"
+      ],
+      "OG",
+      "Walk-in 1: mr still"
+     ],
+     [
+      [
+       "PRAISERIZA",
+       "Lilñaño"
+      ],
+      "PRAISERIZA",
+      "Walk-in 1: praiseriza; Walk-in 1: lil ñaño"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "PRAISERIZA",
+       "Jult"
+      ],
+      "PRAISERIZA",
+      ""
+     ],
+     [
+      [
+       "OG",
+       "Ariaxer"
+      ],
+      "OG",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "PRAISERIZA",
+       "OG"
+      ],
+      "PRAISERIZA",
+      "ganador según #veredictos"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "OG",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Ariaxer",
+    "Semifinal",
+    5250
+   ],
+   [
+    "PRAISERIZA",
+    "Campeón",
+    5000
+   ],
+   [
+    "Jult",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Deuxs",
+    "Octavos",
+    1250
+   ],
+   [
+    "LALETRAMALIGNA 🇲🇽",
+    "Octavos",
+    1250
+   ],
+   [
+    "Lilñaño",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Monet",
+    "Octavos",
+    1250
+   ],
+   [
+    "Over",
+    "Cuartos",
+    1250
+   ],
+   [
+    "REKE 🇲🇽",
+    "Octavos",
+    1250
+   ],
+   [
+    "Ram",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 95,
+   "v": 1
+  }
  }
 }
