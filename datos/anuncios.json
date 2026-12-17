@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-17T03:09:18+00:00",
+ "cuando": "2026-12-17T03:25:44+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9533,6 +9533,15 @@
  "oficiales": [
   {
    "servidor": "LKR",
+   "canal": "║📢Anuncios-Generales",
+   "tit": "ÚNANSE A ESTE SERVER HAY FMS Y COMPETENCIAS",
+   "tx": "",
+   "cuando": "2026-12-17T03:09:17",
+   "msg_id": "1582957834365177979",
+   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1582957834365177979"
+  },
+  {
+   "servidor": "LKR",
    "canal": "『🔔』Anuncios",
    "tit": "AHORA SÍ GENTE 😃",
    "tx": "DESPUÉS DE UNA CORRECCIÓN YA TENEMOS LA TABLA BIEN HECHA POR AHORA SE MANTIENE MAS O MENOS LOS MISMOS LUGARES AHORA ESTÁ JORNADA 4 SE VERÁ QUIEN GANARÁ Y QUIENES CLASIFICAN A LA INTER, FELICIDADES A YA Q SALIÓ MVP 🎖️ DE ",
@@ -9667,15 +9676,6 @@
    "link": "https://discord.com/channels/1576312192322773173/1576320758165016587/1581865034726899835"
   },
   {
-   "servidor": "LKR",
-   "canal": "║📢Anuncios-Generales",
-   "tit": "🔥 ━━━━━━━━━━━━━━━━ 𝐔𝐍𝐃𝐄𝐑 𝐋𝐄𝐀𝐆𝐔𝐄 ━━━━━━━━━━━━━━━━ 🔥",
-   "tx": "🎙️ ¡BIENVENIDO A UNDER LEAGUE! 🎙️ El espacio definitivo para quienes buscan competencia real, nivel constante y una comunidad que respira cultura competitiva. Si tienes talento, hambre de victoria y ganas de ponerte a pr",
-   "cuando": "2026-12-14T01:53:35",
-   "msg_id": "1581851620440801434",
-   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1581851620440801434"
-  },
-  {
    "servidor": "SGR",
    "canal": "【📌】Anuncios",
    "tit": "_🔴 𝐄𝐍 𝐕𝐈𝐕𝐎",
@@ -9803,6 +9803,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "MCO 🇦🇷",
+   "quien": "mcorap",
+   "discord_id": "1048744067313451050",
+   "msg_id": "1582959050956472552",
+   "cuando": "2026-12-17T03:14:07"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45793,15 +45802,6 @@
    "discord_id": "896609871460442142",
    "msg_id": "1569360580555579393",
    "cuando": "2026-11-09T14:38:39"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "black live 🇨🇴",
-   "quien": "fastidia0772_38348",
-   "discord_id": "1523008096660885505",
-   "msg_id": "1569359578297139301",
-   "cuando": "2026-11-09T14:34:40"
   }
  ]
 }

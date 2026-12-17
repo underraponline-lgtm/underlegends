@@ -156,7 +156,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "87824afc0c6b8df2",
+ "info_h": "aea825be77381ad6",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "d57d32e0d8918924",
@@ -420,13 +420,13 @@
    "titulo": "[SNK] Snake New Chapter"
   },
   "ufluc-ufl-premier": {
-   "firma": "b10a8246e1c2ff38",
+   "firma": "67b4f83fb6b9ca22",
    "hilo": "1580729909524041861",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/uflucuflpremier-8487e5f52d.png",
-   "img_h": "8487e5f52d",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/uflucuflpremier-7a00cfa349.png",
+   "img_h": "7a00cfa349",
    "mas": [],
    "msg": "1580729909524041861",
-   "t": "2026-12-12T19:38:22Z",
+   "t": "2026-12-17T03:34:27Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721729"
@@ -651,16 +651,15 @@
    "titulo": "[SNK] Snake Rap"
   },
   "UFLUC": {
-   "firma": "a553d97196f4bb2d",
+   "firma": "fe7c2398238642a0",
    "hilo": "1576365712090472458",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ufluc-73cb968477.png",
    "img_h": "73cb968477",
    "mas": [],
    "msg": "1576365712090472458",
-   "t": "2026-12-16T23:39:26Z",
+   "t": "2026-12-17T03:34:29Z",
    "tags": [
-    "1501024646202523679",
-    "1576364121161732117"
+    "1501024646202523679"
    ],
    "titulo": "[UFL] Under Freestyle Legion"
   },
@@ -705,5 +704,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-17T02:35:38Z"
+ "t": "2026-12-17T03:34:30Z"
 }
