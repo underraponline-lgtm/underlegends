@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-17T17:26:48+00:00",
+ "cuando": "2026-12-17T17:55:50+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -376,8 +376,8 @@
    "nombre": "HEINEKEN FREE",
    "servidor": "FFA",
    "canal": "✦🏆—eventos",
-   "msg_id": "1583149206359777403",
-   "cuando": "2026-12-17T15:49:44",
+   "msg_id": "1583180194443956497",
+   "cuando": "2026-12-17T17:52:52",
    "canal_id": "1487206325602484295",
    "guild_id": "1468472442925092958",
    "organizador": "@nachonc_",
@@ -393,7 +393,7 @@
    "cupo_total": null,
    "rango": "bronce",
    "modalidad": "DUPLAS",
-   "horario": "en 14:30 🇦🇷",
+   "horario": "en 1 hora",
    "fecha": "5",
    "premios": "aura",
    "staff": {},
@@ -3832,7 +3832,7 @@
    "organizador": "- 4 Clasificatorias 12-16 Cupos",
    "orgs": [
     {
-     "n": "No hay lugar donde ir, salvenme",
+     "n": "Femme Soule (Valen)",
      "id": "554330098812059679"
     }
    ],
@@ -3846,7 +3846,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "No hay lugar donde ir, salvenme",
+   "autor": "Femme Soule (Valen)",
    "staff_cuentas": {},
    "categoria_id": "1511964043647123527"
   },
@@ -9813,6 +9813,60 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Panchok 🇨🇱  exhalación 🇨🇱",
+   "quien": "panchok0103",
+   "discord_id": "1400508144920170577",
+   "msg_id": "1583180575496474797",
+   "cuando": "2026-12-17T17:54:23"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Adriagner🇳🇮+Keider🇻🇪",
+   "quien": "adriagner",
+   "discord_id": "1316490165836972104",
+   "msg_id": "1583180551156932609",
+   "cuando": "2026-12-17T17:54:17"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Xesco 🇪🇸  + Alberion 🇲🇽",
+   "quien": "xesco28yt",
+   "discord_id": "1158471183939940452",
+   "msg_id": "1583180508798521545",
+   "cuando": "2026-12-17T17:54:07"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Krish 🇪🇸 + teito 🇨🇴",
+   "quien": "krishsss11111",
+   "discord_id": "1513620494199558295",
+   "msg_id": "1583180493783044167",
+   "cuando": "2026-12-17T17:54:03"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Ariaxer🇦🇷  + Reyes🇻🇪",
+   "quien": "ariaxer",
+   "discord_id": "659687894587277322",
+   "msg_id": "1583180386060607641",
+   "cuando": "2026-12-17T17:53:38"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Gus 🇺🇾 + Makmah 🇻🇪",
+   "quien": "agusdema",
+   "discord_id": "989640104765177956",
+   "msg_id": "1583180304086999234",
+   "cuando": "2026-12-17T17:53:18"
+  },
   {
    "servidor": "CEU",
    "canal": "inscripciones🖊️",
@@ -45758,60 +45812,6 @@
    "discord_id": "1294600140815990858",
    "msg_id": "1569422466604994621",
    "cuando": "2026-11-09T18:44:34"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Kibak🇦🇷",
-   "quien": "valentin.ks3",
-   "discord_id": "894017160756736091",
-   "msg_id": "1569422349793497224",
-   "cuando": "2026-11-09T18:44:06"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Krish 🇪🇸",
-   "quien": "krishsss11111",
-   "discord_id": "1513620494199558295",
-   "msg_id": "1569422339626500207",
-   "cuando": "2026-11-09T18:44:04"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "vandu 🇨🇦",
-   "quien": "dfelipetor",
-   "discord_id": "613552853302378527",
-   "msg_id": "1569422332894912574",
-   "cuando": "2026-11-09T18:44:02"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "kminant🇦🇷",
-   "quien": "tetsuo.kuroichi",
-   "discord_id": "448199548012199947",
-   "msg_id": "1569422334425833657",
-   "cuando": "2026-11-09T18:44:02"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "xxxxxclusivo🇻🇪",
-   "quien": "tequieromami",
-   "discord_id": "1493013247488430202",
-   "msg_id": "1569422315400339577",
-   "cuando": "2026-11-09T18:43:58"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "makmah 🇻🇪",
-   "quien": "makmah_g",
-   "discord_id": "897942226955563068",
-   "msg_id": "1569422301496082496",
-   "cuando": "2026-11-09T18:43:55"
   }
  ]
 }
