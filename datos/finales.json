@@ -3578,5 +3578,31 @@
   "sv": "LKR",
   "t_pregunta": ""
  },
+ "1583194540460744735": {
+  "autor": "817432890807156756",
+  "canal": "1309234583023124531",
+  "canal_pregunta": "",
+  "cuando": "2026-12-17T18:49:52.778000+00:00",
+  "donde": "",
+  "evento": "Opening Especial Pashion 4",
+  "fecha": "17/12",
+  "llave": "1583194540460744735",
+  "pregunta": "",
+  "preguntada": "2026-12-17 5:55 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "Panchok 🇨🇱",
+     "OG🇻🇪"
+    ],
+    "ronda": "FINAL"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": true,
+  "staff_probado": true,
+  "sv": "ACAD",
+  "t_pregunta": ""
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }
