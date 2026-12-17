@@ -27,17 +27,17 @@
    "temporada": "71cec7bd3324:fc80e10c1b4e"
   },
   "ARDEAN": {
-   "competitivo": "57272f77080c:a8cac9f8e10a",
+   "competitivo": "89a936f71dd3:a8cac9f8e10a",
    "pais": "7e9d1e039f09:0692d60fefa4",
    "servidor": "915cb72b068a:d5821bf6a6ae:baabdf",
-   "temporada": "a1c2ddadee01:fc80e10c1b4e"
+   "temporada": "74c65920eb0a:fc80e10c1b4e"
   },
   "AREZ": {},
   "AbrahamH": {
-   "competitivo": "185a84d9428e:a8cac9f8e10a",
+   "competitivo": "cc4889d45c95:a8cac9f8e10a",
    "pais": "9ebb6817e3f9:0692d60fefa4",
    "servidor": "ed305c5446ca:d5821bf6a6ae:54835f",
-   "temporada": "c86b0e30a3bb:fc80e10c1b4e"
+   "temporada": "19fce9f8a7d3:fc80e10c1b4e"
   },
   "Aby": {},
   "Abyssus": {
@@ -576,7 +576,7 @@
    "competitivo": "a7bbabf869a2:a8cac9f8e10a",
    "pais": "e858e17ac05b:0692d60fefa4",
    "servidor": "a075a96f9632:d5821bf6a6ae:2c83f2",
-   "temporada": "3364a437b99f:fc80e10c1b4e"
+   "temporada": "7fa57f5ec6d1:fc80e10c1b4e"
   },
   "EricRJ": {},
   "Erik": {
@@ -925,10 +925,10 @@
    "temporada": "45aba86ceae2:fc80e10c1b4e"
   },
   "Juasmio": {
-   "competitivo": "bfa41b328e3c:a8cac9f8e10a",
+   "competitivo": "1e8ac6cc1f01:a8cac9f8e10a",
    "pais": "c85e2611294b:0692d60fefa4",
    "servidor": "b65e938dd2dd:d5821bf6a6ae:132451",
-   "temporada": "68c0544e90df:fc80e10c1b4e"
+   "temporada": "f88251eed384:fc80e10c1b4e"
   },
   "Julda": {
    "competitivo": "647a1d111e5e:a8cac9f8e10a",
@@ -1999,10 +1999,10 @@
    "servidor": "46f3d0a2d16c:d5821bf6a6ae:980594"
   },
   "Tmax Turbo [PN]": {
-   "competitivo": "92d035aa3016:a8cac9f8e10a",
+   "competitivo": "9106237be09a:a8cac9f8e10a",
    "pais": "f682e7e8599e:0692d60fefa4",
    "servidor": "8e5d6071ccd1:d5821bf6a6ae:1b39bc",
-   "temporada": "f061b88d1c01:fc80e10c1b4e"
+   "temporada": "a9980c107e0a:fc80e10c1b4e"
   },
   "Tole Lirica": {
    "servidor": "efd66fcc7bef:d5821bf6a6ae:055f77"
@@ -2155,10 +2155,10 @@
    "servidor": "8dc17afd358c:d5821bf6a6ae:980594"
   },
   "Yeyox": {
-   "competitivo": "784b10cccce7:a8cac9f8e10a",
+   "competitivo": "1bb3d7d63eef:a8cac9f8e10a",
    "pais": "3516582f09c7:0692d60fefa4",
-   "servidor": "ab98a1ef0978:d5821bf6a6ae:ab8bbc",
-   "temporada": "dac1abbc3dc9:fc80e10c1b4e"
+   "servidor": "7008fffc5c7c:d5821bf6a6ae:ab8bbc",
+   "temporada": "a7a1e61c74d9:fc80e10c1b4e"
   },
   "Yio": {},
   "Yor": {
@@ -2450,5 +2450,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-17T08:56:24+00:00"
+ "cuando": "2026-12-17T09:05:34+00:00"
 }
