@@ -1,6 +1,7 @@
 {
  "_leeme": "Las batallas en video de cada rapero, de los canales de YouTube de los socios (bot/videos.py). Dlx, 12/10/2026.",
  "cortos": [
+  "-19bOPsQS6w",
   "10TMZh1WcLY",
   "1DjOqF7m7jA",
   "2PJj4wKWl8k",
@@ -21,7 +22,6 @@
   "a-Va_BBxx_M",
   "dzFM6J5I1Vo",
   "fmZaylJK29U",
-  "j-AEY6TfCHM",
   "mU_3Ki9ah7A",
   "oIDCezL54RQ",
   "pU6527iVFqU",
@@ -29,6 +29,7 @@
   "w4RqP96Z6hg",
   "x5MMGliOdnA",
   "x5h7UMW5fL4",
+  "j-AEY6TfCHM",
   "G25RLbfG_dk",
   "7N2aSTCfDnc",
   "EpY9MEvFIL0",
@@ -2404,6 +2405,10 @@
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
    [
+    "-19bOPsQS6w",
+    "«Pero quisiera vivir en la misma ciudad o se te olvida, sí, sí, porque» | Dios vs TøKīØ · FINAL"
+   ],
+   [
     "VeDQF_rYTu4",
     "«Literalmente se nota que este rapper nos ve en el mucho nivel» | Player vs TøKīØ #batallasderap"
    ],
@@ -4652,6 +4657,10 @@
   ]
  },
  "meta": {
+  "-19bOPsQS6w": [
+   "2026-12-17T02:23:53Z",
+   0
+  ],
   "-V3vLqKToPI": [
    "2026-12-13T16:23:43Z",
    21
@@ -4954,7 +4963,7 @@
   ],
   "GhdTIOp-rhc": [
    "2026-12-14T22:24:01Z",
-   13
+   15
   ],
   "Heye5aNmWo0": [
    "2026-03-09T18:09:54Z",
@@ -5814,6 +5823,7 @@
    "ijDq37s-TmM"
   ],
   "Dios": [
+   "-19bOPsQS6w",
    "a8C2t7gZK_k"
   ],
   "Drexx": [
@@ -6458,6 +6468,13 @@
  },
  "todo": "2026-12-16T16:40:15+00:00",
  "videos": {
+  "-19bOPsQS6w": [
+   "«Pero quisiera vivir en la misma ciudad o se te olvida, sí, sí, porque» | Dios vs TøKīØ · FINAL",
+   "DRA",
+   [
+    "Dios"
+   ]
+  ],
   "-63YUSuYs1A": [
    "RAEZER vs KONAN - Cuartos | Red Bull Batalla Internacional 2025",
    "FRZ",
@@ -11392,5 +11409,5 @@
    ]
   ]
  },
- "visto": "2026-12-17T02:01:15+00:00"
+ "visto": "2026-12-17T02:30:28+00:00"
 }

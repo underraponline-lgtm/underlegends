@@ -4,13 +4,13 @@
   "decidir": {
    "batalla": 21,
    "evento": 58,
-   "nombre": 72
+   "nombre": 71
   },
   "duplicados": 0,
   "esperan": 42,
   "esperan_campeon": 21
  },
- "cuando": "2026-12-17T01:59:20Z",
+ "cuando": "2026-12-17T02:28:31Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -561,11 +561,11 @@
    }
   },
   {
-   "abierta": 11,
+   "abierta": 10,
    "decidir": {
     "batalla": 8,
     "evento": 9,
-    "nombre": 4
+    "nombre": 3
    },
    "desde": "2026-11-23",
    "en_curso": false,
@@ -582,7 +582,7 @@
    "org": 3,
    "persona": 2,
    "recalculados": 0,
-   "reglas": 1,
+   "reglas": 2,
    "sin_campeon": 0,
    "solo": 13,
    "sv": {
@@ -632,12 +632,12 @@
      "solo": 1
     },
     "FFA": {
-     "abierta": 3,
+     "abierta": 2,
      "eventos": 10,
      "nopub": 0,
      "org": 2,
      "persona": 1,
-     "reglas": 0,
+     "reglas": 1,
      "solo": 4
     },
     "FRZ": {
