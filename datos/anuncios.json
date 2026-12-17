@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-17T02:56:17+00:00",
+ "cuando": "2026-12-17T03:09:18+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9803,6 +9803,24 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "six 🇦🇪",
+   "quien": "ivanjajaa",
+   "discord_id": "639232575461654538",
+   "msg_id": "1582956140700901449",
+   "cuando": "2026-12-17T03:02:33"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Lambroggini 🇦🇷",
+   "quien": "lambroggini",
+   "discord_id": "285881921744142339",
+   "msg_id": "1582955225063497949",
+   "cuando": "2026-12-17T02:58:55"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45784,24 +45802,6 @@
    "discord_id": "1523008096660885505",
    "msg_id": "1569359578297139301",
    "cuando": "2026-11-09T14:34:40"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "Arez 🇪🇨",
-   "quien": "_.dxvidxc4_",
-   "discord_id": "960929883532435456",
-   "msg_id": "1569359568373293107",
-   "cuando": "2026-11-09T14:34:38"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "Majiztral 🇨🇴",
-   "quien": "majiztral",
-   "discord_id": "1492228152691396720",
-   "msg_id": "1569359537096360062",
-   "cuando": "2026-11-09T14:34:30"
   }
  ]
 }
