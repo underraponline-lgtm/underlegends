@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-17T22:56:48+00:00",
+ "cuando": "2026-12-17T23:12:51+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9873,6 +9873,42 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "Cinexfilo 🇻🇪",
+   "quien": "cinexfilosanity",
+   "discord_id": "781971857519804417",
+   "msg_id": "1583260345563222048",
+   "cuando": "2026-12-17T23:11:21"
+  },
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "Makmah 🇻🇪",
+   "quien": "geronimo_mkh",
+   "discord_id": "897942226955563068",
+   "msg_id": "1583259952930230486",
+   "cuando": "2026-12-17T23:09:48"
+  },
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "Soul B  🇨🇱",
+   "quien": "sj.2008_",
+   "discord_id": "645308964141137952",
+   "msg_id": "1583257358874968208",
+   "cuando": "2026-12-17T22:59:29"
+  },
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "MarTyneZz 🇺🇾",
+   "quien": "martinez4080",
+   "discord_id": "756958777126682674",
+   "msg_id": "1583257350100221953",
+   "cuando": "2026-12-17T22:59:27"
+  },
   {
    "servidor": "UFLUC",
    "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
@@ -45836,42 +45872,6 @@
    "discord_id": "330866571297685505",
    "msg_id": "1569526038180929607",
    "cuando": "2026-11-10T01:36:07"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Soneto 🇪🇨",
-   "quien": "pllsuax",
-   "discord_id": "745324578347286528",
-   "msg_id": "1569526015284346984",
-   "cuando": "2026-11-10T01:36:02"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "yinn 🇲🇦",
-   "quien": "yinnmtz",
-   "discord_id": "1538896358679908437",
-   "msg_id": "1569526006639759442",
-   "cuando": "2026-11-10T01:36:00"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Jupiter 🇲🇽",
-   "quien": "jupiter2417tj",
-   "discord_id": "1413305434881658960",
-   "msg_id": "1569525979267993633",
-   "cuando": "2026-11-10T01:35:53"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "deko",
-   "quien": "deko0705",
-   "discord_id": "408059509420851200",
-   "msg_id": "1569525968635175063",
-   "cuando": "2026-11-10T01:35:51"
   }
  ]
 }
