@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-17T20:27:01+00:00",
+ "cuando": "2026-12-17T20:44:12+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9825,6 +9825,42 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "guanche🇮🇨(🇪🇸 )",
+   "quien": "widervarox_07462",
+   "discord_id": "1400844754308042812",
+   "msg_id": "1583221886614110250",
+   "cuando": "2026-12-17T20:38:32"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Kyron 🇻🇪",
+   "quien": "jack088796_51938",
+   "discord_id": "1476071368150880286",
+   "msg_id": "1583221759153541151",
+   "cuando": "2026-12-17T20:38:02"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "O.E.P 🇨🇴",
+   "quien": "puto_si_me_mencionas.",
+   "discord_id": "817432890807156756",
+   "msg_id": "1583220142966579262",
+   "cuando": "2026-12-17T20:31:36"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Ruvick 🇨🇴",
+   "quien": "soy_rubick_96712",
+   "discord_id": "1399489326701871164",
+   "msg_id": "1583219047334416517",
+   "cuando": "2026-12-17T20:27:15"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -45788,42 +45824,6 @@
    "discord_id": "1458603256292053037",
    "msg_id": "1569497162855747629",
    "cuando": "2026-11-09T23:41:23"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Leyenda.X5 🇦🇷",
-   "quien": "microcrack",
-   "discord_id": "1358539185778327612",
-   "msg_id": "1569497034514370662",
-   "cuando": "2026-11-09T23:40:52"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Lktro🇨🇱",
-   "quien": "lktro._.",
-   "discord_id": "1499180026715701310",
-   "msg_id": "1569496944320188508",
-   "cuando": "2026-11-09T23:40:31"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Vilca🇵🇪",
-   "quien": "vilca_16",
-   "discord_id": "846870712950194196",
-   "msg_id": "1569496932924264710",
-   "cuando": "2026-11-09T23:40:28"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Miniboy🇨🇱",
-   "quien": "min_g16m",
-   "discord_id": "950011515434573824",
-   "msg_id": "1569496914288836700",
-   "cuando": "2026-11-09T23:40:24"
   }
  ]
 }
