@@ -156,7 +156,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "a3a861bc2ef28376",
+ "info_h": "96cb3f54c4a02dc2",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "d57d32e0d8918924",
@@ -570,18 +570,31 @@
    "titulo": "[FFS] FFS League"
   },
   "FMS": {
-   "firma": "0601b99d6ad45a8a",
+   "firma": "53f707c2aba1e37e",
    "hilo": "1581348896603513052",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fms-8e89da2c05.png",
    "img_h": "8e89da2c05",
    "mas": [],
    "msg": "1581348896603513052",
-   "t": "2026-12-14T23:10:03Z",
+   "t": "2026-12-17T20:06:01Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
    ],
    "titulo": "[FMS] FMS Arena"
+  },
+  "FRE": {
+   "firma": "ba360f9a1864a373",
+   "hilo": "1583213802118455377",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fre-819a17af2a.png",
+   "img_h": "819a17af2a",
+   "mas": [],
+   "msg": "1583213802118455377",
+   "t": "2026-12-17T20:06:25Z",
+   "tags": [
+    "1501024646202523679"
+   ],
+   "titulo": "[FRE] Freestyle Master"
   },
   "FRZ": {
    "firma": "e67ac7c7388898e9",
@@ -651,13 +664,13 @@
    "titulo": "[SNK] Snake Rap"
   },
   "UFLUC": {
-   "firma": "fe7c2398238642a0",
+   "firma": "0aca974e9cedff76",
    "hilo": "1576365712090472458",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ufluc-73cb968477.png",
    "img_h": "73cb968477",
    "mas": [],
    "msg": "1576365712090472458",
-   "t": "2026-12-17T03:34:29Z",
+   "t": "2026-12-17T20:05:59Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -691,18 +704,18 @@
    "titulo": "[WOF] World Of Freestyle"
   },
   "_fijo": {
-   "firma": "3547648a0ecf393d",
+   "firma": "426d6f966282b677",
    "hilo": "1576365050703118548",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fijo-10672a8aa2.png",
    "img_h": "10672a8aa2",
    "mas": [],
    "msg": "1576365050703118548",
-   "t": "2026-12-15T00:17:38Z",
+   "t": "2026-12-17T20:05:56Z",
    "tags": [
     "1501625168030863500"
    ],
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-17T19:06:05Z"
+ "t": "2026-12-17T20:06:26Z"
 }

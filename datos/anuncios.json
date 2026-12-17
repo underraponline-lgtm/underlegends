@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-17T19:34:03+00:00",
+ "cuando": "2026-12-17T19:56:02+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9554,6 +9554,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "FRE",
+   "canal": "📢・anuncios",
+   "tit": "📢 ANUNCIO OFICIAL — FMS ARGENTINA | FREESTYLE MASTER 🇦🇷🔥",
+   "tx": "¡Arranca una nueva etapa! Dejamos atrás la inactividad y ya tenemos confirmados a los 10 competidores que van a pelear por el título en la primera liga de Freestyle Master. 🎤 ROSTER OFICIAL: MC DL 🇲🇽 Sankabel 🇨🇴 Thiflow ",
+   "cuando": "2026-12-17T19:15:50",
+   "msg_id": "1583201072837558293",
+   "link": "https://discord.com/channels/1582837639525048483/1582843736218542212/1583201072837558293"
+  },
+  {
    "servidor": "FRZ",
    "canal": "➣「📩」anuncios",
    "tit": "Finales Historicas de la Final Internacional en Freestyle Zone 🏆",
@@ -9606,6 +9615,15 @@
    "cuando": "2026-12-16T23:54:58",
    "msg_id": "1582908932060479530",
    "link": "https://discord.com/channels/1558611504046153750/1567688556460244992/1582908932060479530"
+  },
+  {
+   "servidor": "FRE",
+   "canal": "📢・anuncios",
+   "tit": "Como esta nueva liga quiero ir de a poco, sin apresurarme y metiendo gente por que si, cua",
+   "tx": "",
+   "cuando": "2026-12-16T20:27:58",
+   "msg_id": "1582856840734056499",
+   "link": "https://discord.com/channels/1582837639525048483/1582843736218542212/1582856840734056499"
   },
   {
    "servidor": "ACAD",
@@ -9804,27 +9822,54 @@
    "cuando": "2026-12-03T23:00:35",
    "msg_id": "1578184202313007195",
    "link": "https://discord.com/channels/841017460341604382/1578183923530207303/1578184202313007195"
-  },
-  {
-   "servidor": "WOF",
-   "canal": "🔔・vs・Anuncios-de-eventos",
-   "tit": "🏆 FREESTYLE GENERATIONS-(FORMATO RED BULL 20 AÑOS)",
-   "tx": "Different generations. One champion. ¡Comienza el camino hacia la primera edición de FREESTYLE GENERATIONS! Una competición que reunirá a distintas generaciones del freestyle para descubrir quién consigue hacerse con el ",
-   "cuando": "2026-12-01T23:32:17",
-   "msg_id": "1577467404898795541",
-   "link": "https://discord.com/channels/1558593868587339868/1558598645874430013/1577467404898795541"
-  },
-  {
-   "servidor": "WOF",
-   "canal": "🔔・vs・Anuncios-de-eventos",
-   "tit": "Estoy pensando en organizar un torneo inspirado en el formato de Red Bull 20 años y quería",
-   "tx": "La idea es contar con 16 participantes divididos en 4 categorías según su trayectoria y experiencia en el freestyle: Leyendas del servidor: 4 participantes con mayor trayectoria y reconocimiento. Experimentados: 4 partic",
-   "cuando": "2026-11-30T16:39:37",
-   "msg_id": "1577001167156813897",
-   "link": "https://discord.com/channels/1558593868587339868/1558598645874430013/1577001167156813897"
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "hvnzo 🇨🇱",
+   "quien": "hanzo_29256",
+   "discord_id": "1577706142665015471",
+   "msg_id": "1583211029544960013",
+   "cuando": "2026-12-17T19:55:24"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "marcos🇪🇸",
+   "quien": "marcosq_14",
+   "discord_id": "1294600140815990858",
+   "msg_id": "1583210996200243304",
+   "cuando": "2026-12-17T19:55:16"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Gabrixx🇻🇪",
+   "quien": "em1l1an0_riquelme",
+   "discord_id": "1533953802917384238",
+   "msg_id": "1583210973651669093",
+   "cuando": "2026-12-17T19:55:10"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Last🇺🇾",
+   "quien": "last5724",
+   "discord_id": "483070865081237505",
+   "msg_id": "1583210731468230777",
+   "cuando": "2026-12-17T19:54:13"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Ojitos canábicos 🇨🇱",
+   "quien": "sj.2008_",
+   "discord_id": "645308964141137952",
+   "msg_id": "1583210682877222975",
+   "cuando": "2026-12-17T19:54:01"
+  },
   {
    "servidor": "ACAD",
    "canal": "📝┇inscripciones-1",
@@ -45779,51 +45824,6 @@
    "discord_id": "756958777126682674",
    "msg_id": "1569496862078275666",
    "cuando": "2026-11-09T23:40:11"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Adriagner🇳🇮 (Final Final boss)",
-   "quien": "adriagner",
-   "discord_id": "1316490165836972104",
-   "msg_id": "1569496862376075425",
-   "cuando": "2026-11-09T23:40:11"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "Lrs🇦🇷",
-   "quien": "lrs0378",
-   "discord_id": "1385452830684614697",
-   "msg_id": "1569496420816392354",
-   "cuando": "2026-11-09T23:38:26"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "Limitsz🇵🇪",
-   "quien": "limitz2702",
-   "discord_id": "754749179410251847",
-   "msg_id": "1569494542707720273",
-   "cuando": "2026-11-09T23:30:58"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "Mito🇦🇷",
-   "quien": "lizeninn.",
-   "discord_id": "1493416945037611140",
-   "msg_id": "1569493972705878129",
-   "cuando": "2026-11-09T23:28:42"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "Majiztral 🇨🇴",
-   "quien": "majiztral",
-   "discord_id": "1492228152691396720",
-   "msg_id": "1569493969052893285",
-   "cuando": "2026-11-09T23:28:42"
   }
  ]
 }
