@@ -3028,15 +3028,6 @@
 },
 "cambios": [
 {
-"tipo": "rango",
-"t": "2026-10-28T19:04:13Z",
-"quien": [
-"Jobaking"
-],
-"rg": "E",
-"primero": true
-},
-{
 "tipo": "tarjeta",
 "t": "2026-10-28T19:04:13Z",
 "quien": [
@@ -6610,6 +6601,12 @@
 "MAT MC"
 ],
 "carta": "competitivo"
+},
+{
+"tipo": "svnuevo",
+"t": "2026-12-17T19:44:40Z",
+"sv": "FRE",
+"tier": 3
 }
 ],
 "noche_antes": {
@@ -8957,7 +8954,8 @@
 "UFLUC": 3,
 "SGR": 3,
 "CYH": 1,
-"FMS": 3
+"FMS": 3,
+"FRE": 3
 },
 "meta": [
 "2026-12-14",

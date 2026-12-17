@@ -1050,6 +1050,34 @@
    },
    "suma_aprobada": "2026-12-12T18:02Z",
    "suma_avisada": "2026-12-12"
+  },
+  "FRE": {
+   "nombre": "Freestyle Master",
+   "guild_id": "1582837639525048483",
+   "en_el_sheet": false,
+   "confirmado": true,
+   "sigla": "FRE",
+   "tier": 3,
+   "alta": "setup",
+   "nota": "entró solo con /setup el 17/12/2026 (bot/tiers.py `altas_setup()`): sus puntos de Temporada esperan la aprobación de Dlx (`setup_suma`)",
+   "setup": {
+    "plantilla": "completa",
+    "aviso": "1582844644281155685",
+    "desde": "2026-12-17"
+   },
+   "invitacion": "https://discord.gg/xfkPZTb8Py",
+   "invitacion_liga": {
+    "codigo": "xfkPZTb8Py",
+    "canal": "👋・bienvenidos",
+    "canal_id": "1582843155613745283",
+    "creada": "2026-12-17"
+   },
+   "canales_setup": {
+    "ge": "1582844644281155685",
+    "lg": [
+     "1582845241361436822"
+    ]
+   }
   }
  },
  "_fuera_de_la_tabla": [

@@ -13,6 +13,7 @@
   "FFA": 1,
   "FFS": 3,
   "FMS": 3,
+  "FRE": 3,
   "FRZ": 2,
   "FVS": 2,
   "LKR": 3,
@@ -143,6 +144,16 @@
    "duelos": true,
    "perfil": false
   },
+  "FRE": {
+   "pagina": true,
+   "calendario": true,
+   "ligas": true,
+   "panel": true,
+   "suma": false,
+   "competitivo": false,
+   "duelos": false,
+   "perfil": false
+  },
   "FRZ": {
    "pagina": true,
    "calendario": true,
@@ -238,6 +249,7 @@
   "FFA": "2026-09-22",
   "FFS": "2026-09-28",
   "FMS": "2026-12-12",
+  "FRE": "2026-12-17",
   "FRZ": "2026-10-14",
   "FVS": "2026-10-12",
   "LKR": "2026-10-21",

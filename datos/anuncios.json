@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-17T19:18:12+00:00",
+ "cuando": "2026-12-17T19:34:03+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9608,15 +9608,6 @@
    "link": "https://discord.com/channels/1558611504046153750/1567688556460244992/1582908932060479530"
   },
   {
-   "servidor": "FMS",
-   "canal": "📢・anuncios",
-   "tit": "📢 CAMBIO DE SERVIDOR — NOS MUDAMOS A FREESTYLE MASTER 🎤🔥",
-   "tx": "Gente, debido a la inactividad que hubo últimamente por acá, decidí cerrar esta etapa y arrancar un nuevo servidor desde cero: FREESTYLE MASTER. La idea es volver a empezar de a poco, bien organizados y con gente que rea",
-   "cuando": "2026-12-16T20:11:06",
-   "msg_id": "1582852596190683153",
-   "link": "https://discord.com/channels/1576312192322773173/1576320758165016587/1582852596190683153"
-  },
-  {
    "servidor": "ACAD",
    "canal": "📢┇anuncios・",
    "tit": "TENEMOS EL SEGUNDO CAMPEÓN DE LA LISTA",
@@ -9671,15 +9662,6 @@
    "link": "https://discord.com/channels/1513624656538636459/1582395446763069460/1582395537708163225"
   },
   {
-   "servidor": "FMS",
-   "canal": "📢・anuncios",
-   "tit": "Gente, Hay nuevo jurado para fms chile, es , a partir de ahora, para las batallas de su jo",
-   "tx": "",
-   "cuando": "2026-12-14T17:40:51",
-   "msg_id": "1582090005008875561",
-   "link": "https://discord.com/channels/1576312192322773173/1576320758165016587/1582090005008875561"
-  },
-  {
    "servidor": "SGR",
    "canal": "【📌】Anuncios",
    "tit": "_🔴 𝐄𝐍 𝐕𝐈𝐕𝐎",
@@ -9687,15 +9669,6 @@
    "cuando": "2026-12-14T17:26:16",
    "msg_id": "1582086337530437662",
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1582086337530437662"
-  },
-  {
-   "servidor": "FMS",
-   "canal": "📢・anuncios",
-   "tit": "Gente, Hay nuevo jurado para fms chile, es , a partir de ahora, para las batallas de su jo",
-   "tx": "",
-   "cuando": "2026-12-14T02:46:53",
-   "msg_id": "1581865034726899835",
-   "link": "https://discord.com/channels/1576312192322773173/1576320758165016587/1581865034726899835"
   },
   {
    "servidor": "SGR",
@@ -9822,9 +9795,63 @@
    "cuando": "2026-12-05T05:09:09",
    "msg_id": "1578639344397451384",
    "link": "https://discord.com/channels/1074328197400887388/1081721420373041264/1578639344397451384"
+  },
+  {
+   "servidor": "DRA",
+   "canal": "🛩️ ̊┊anuncios",
+   "tit": "Hola muchas gracias por la recepcion que estamos teniendo, el servidor no esta al 100% en ",
+   "tx": "",
+   "cuando": "2026-12-03T23:00:35",
+   "msg_id": "1578184202313007195",
+   "link": "https://discord.com/channels/841017460341604382/1578183923530207303/1578184202313007195"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "🔔・vs・Anuncios-de-eventos",
+   "tit": "🏆 FREESTYLE GENERATIONS-(FORMATO RED BULL 20 AÑOS)",
+   "tx": "Different generations. One champion. ¡Comienza el camino hacia la primera edición de FREESTYLE GENERATIONS! Una competición que reunirá a distintas generaciones del freestyle para descubrir quién consigue hacerse con el ",
+   "cuando": "2026-12-01T23:32:17",
+   "msg_id": "1577467404898795541",
+   "link": "https://discord.com/channels/1558593868587339868/1558598645874430013/1577467404898795541"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "🔔・vs・Anuncios-de-eventos",
+   "tit": "Estoy pensando en organizar un torneo inspirado en el formato de Red Bull 20 años y quería",
+   "tx": "La idea es contar con 16 participantes divididos en 4 categorías según su trayectoria y experiencia en el freestyle: Leyendas del servidor: 4 participantes con mayor trayectoria y reconocimiento. Experimentados: 4 partic",
+   "cuando": "2026-11-30T16:39:37",
+   "msg_id": "1577001167156813897",
+   "link": "https://discord.com/channels/1558593868587339868/1558598645874430013/1577001167156813897"
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "texto": "MCO 🇦🇷",
+   "quien": "mcorap",
+   "discord_id": "1048744067313451050",
+   "msg_id": "1583205477104230503",
+   "cuando": "2026-12-17T19:33:20"
+  },
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "texto": "OG🇻🇪",
+   "quien": "the0g.",
+   "discord_id": "425356695309516810",
+   "msg_id": "1583204346148167822",
+   "cuando": "2026-12-17T19:28:50"
+  },
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "texto": "joseliyo 🇪🇸",
+   "quien": "heavenintheirarms",
+   "discord_id": "237607111973011466",
+   "msg_id": "1583201512740360243",
+   "cuando": "2026-12-17T19:17:35"
+  },
   {
    "servidor": "ACAD",
    "canal": "📝┇inscripciones-1",
@@ -45797,33 +45824,6 @@
    "discord_id": "1492228152691396720",
    "msg_id": "1569493969052893285",
    "cuando": "2026-11-09T23:28:42"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "VR🇨🇴",
-   "quien": "1mrvargas",
-   "discord_id": "1456416455405863038",
-   "msg_id": "1569493962828292209",
-   "cuando": "2026-11-09T23:28:40"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "Agusthegay🇦🇿🎸🇲🇽",
-   "quien": "sebs._.fs",
-   "discord_id": "1217564137383526470",
-   "msg_id": "1569493944692379649",
-   "cuando": "2026-11-09T23:28:36"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "Verso🇦🇷",
-   "quien": "benja03259",
-   "discord_id": "1190533574772920391",
-   "msg_id": "1569493893966471209",
-   "cuando": "2026-11-09T23:28:24"
   }
  ]
 }
