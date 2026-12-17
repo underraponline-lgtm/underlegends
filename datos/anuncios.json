@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-17T07:56:11+00:00",
+ "cuando": "2026-12-17T16:26:10+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -371,6 +371,35 @@
    "autor": "LIL DRAKO RAP",
    "staff_cuentas": {},
    "categoria_id": "1497457390637809837"
+  },
+  {
+   "nombre": "HEINEKEN FREE",
+   "servidor": "FFA",
+   "canal": "✦🏆—eventos",
+   "msg_id": "1583149206359777403",
+   "cuando": "2026-12-17T15:49:44",
+   "canal_id": "1487206325602484295",
+   "guild_id": "1468472442925092958",
+   "organizador": "@nachonc_",
+   "orgs": [
+    {
+     "n": "nachonc_",
+     "id": ""
+    }
+   ],
+   "autor_h": "46b9d2f4c4b6ec95",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "bronce",
+   "modalidad": "DUPLAS",
+   "horario": "en 14:30 🇦🇷",
+   "fecha": "5",
+   "premios": "aura",
+   "staff": {},
+   "autor": "nc",
+   "staff_cuentas": {},
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "DISCORD TIENE LETRA BORN AGAIN III",
@@ -1071,35 +1100,6 @@
    "premios": "RESPETO",
    "staff": {},
    "autor": "Crakero_1312",
-   "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
-  },
-  {
-   "nombre": "qcyo rapeen 18",
-   "servidor": "FFA",
-   "canal": "✦🏆—eventos",
-   "msg_id": "1574490316067700878",
-   "cuando": "2026-11-23T18:22:23",
-   "canal_id": "1487206325602484295",
-   "guild_id": "1468472442925092958",
-   "organizador": "@nachonc_",
-   "orgs": [
-    {
-     "n": "nachonc_",
-     "id": ""
-    }
-   ],
-   "autor_h": "46b9d2f4c4b6ec95",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "bronce",
-   "modalidad": "MULTIVERSE",
-   "horario": "en 30",
-   "fecha": "",
-   "premios": "aura",
-   "staff": {},
-   "autor": "nc",
    "staff_cuentas": {},
    "categoria_id": "1468478330826260500"
   },
@@ -1958,54 +1958,6 @@
    "autor": "Velatz",
    "staff_cuentas": {},
    "categoria_id": "863207988739309600"
-  },
-  {
-   "nombre": "FMS PERU",
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "msg_id": "1550692245554991145",
-   "cuando": "2026-09-19T02:17:21",
-   "canal_id": "850777668386291712",
-   "guild_id": "838593179187544064",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "3f20c1c4a774043d",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "🇦🇷🇧🇷 — 12:10 a.m.",
-   "fecha": "",
-   "premios": "",
-   "staff": {},
-   "autor": "ajoel",
-   "staff_cuentas": {},
-   "categoria_id": "1076324234588082206"
-  },
-  {
-   "nombre": "FMS MEXICO",
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "msg_id": "1548453059993010239",
-   "cuando": "2026-09-12T21:59:38",
-   "canal_id": "850777668386291712",
-   "guild_id": "838593179187544064",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "3f20c1c4a774043d",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "🇦🇷🇧🇷 — 9:30 p.m.",
-   "fecha": "",
-   "premios": "",
-   "staff": {},
-   "autor": "ajoel",
-   "staff_cuentas": {},
-   "categoria_id": "1076324234588082206"
   },
   {
    "nombre": "RED BULL FINAL NACIONAL PERU",
@@ -9532,6 +9484,33 @@
  ],
  "oficiales": [
   {
+   "servidor": "FRZ",
+   "canal": "➣「📩」anuncios",
+   "tit": "El finalista de la anterior edición estará presente 🇲🇽",
+   "tx": "🇲🇽 quien quedo subcampeón la anterior Final Internacional aseguro su cupo y competirá en la Final Internacional de Red Bull Batalla 2026 en Freestyle Zone el viernes 18 de diciembre",
+   "cuando": "2026-12-17T12:40:59",
+   "msg_id": "1583101708299403325",
+   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1583101708299403325"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📩」anuncios",
+   "tit": "FINAL INTERNACIONAL 2026",
+   "tx": "🇦🇷 ESTARA PRESENTE EN LA FINAL INTERNACIONAL 2026 DE DICIEMBRE, LUEGO DE HABER QUEDADO EN EL TERCER LUGAR LO QUE LE ASEGURO SU PARTICIPACION PARA LA SIGUIENTE EDICION 🥉.",
+   "cuando": "2026-12-17T12:24:40",
+   "msg_id": "1583097602210005022",
+   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1583097602210005022"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📩」anuncios",
+   "tit": "RED BULL BATALLA 2026",
+   "tx": "🚨 RECORDATORIO 🚨 📍 Calendario completo: ✅ 5 de Diciembre | 🇨🇱 Final Nacional Chile ✅ 6 de Diciembre | 🇲🇽 Final Nacional México ✅ 11 de Diciembre | 🇦🇷 Final Nacional Argentina ✅ 15 de Diciembre | 🇵🇪 Final Nacional Perú 17",
+   "cuando": "2026-12-17T12:17:24",
+   "msg_id": "1583095771602092125",
+   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1583095771602092125"
+  },
+  {
    "servidor": "LKR",
    "canal": "╔📢FMS-Anuncios",
    "tit": "HOLAP CHICOS ACA LES DEJO EL LINK PARA LA PELÍCULA DE AVENGERS DOOMSDAY",
@@ -9586,24 +9565,6 @@
    "link": "https://discord.com/channels/1489848581203689535/1489852871188152461/1582760219551731917"
   },
   {
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "tit": "MICRO DE ORO 2026 - GANADORES POR MES",
-   "tx": "TRAS FINALIZAR NOVIEMBRE, 🇲🇽 AL GANAR LA LIGA INMORTAL Y TERMINAR CON 5 VICTORIAS Y 1 DERROTA, SE LLEVA EL PREMIO A MEJOR MC DEL MES 🏅",
-   "cuando": "2026-12-16T04:52:40",
-   "msg_id": "1582621464363008031",
-   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1582621464363008031"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "tit": "🚨 🚨 ES HOY 🚨 🚨",
-   "tx": "🇵🇪 Hoy tendremos la Final Nacional de Perú donde se definirá quién representara la bandera peruana en la internacional. ⏳ | Horario del evento por paises: 🇦🇷🇨🇱🇧🇷 — 12:20 p.m. 🇻🇪🇩🇴🇵🇷 — 11:20 p.m. 🇨🇴🇪🇨🇵🇪🇵🇦 — 10:20 p.m. 🇲🇽🇬",
-   "cuando": "2026-12-16T02:50:29",
-   "msg_id": "1582590715744100457",
-   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1582590715744100457"
-  },
-  {
    "servidor": "SGR",
    "canal": "【📌】Anuncios",
    "tit": "_🔴 𝐄𝐍 𝐕𝐈𝐕𝐎",
@@ -9656,15 +9617,6 @@
    "cuando": "2026-12-14T17:26:16",
    "msg_id": "1582086337530437662",
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1582086337530437662"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "tit": "FINAL NACIONAL ARGENTINA 2026",
-   "tx": "Cerramos la tercera nacional rumbo a la Final Internacional 2026 y tenemos al tercer clasificado. 🇩🇴 venció a 🇻🇪 Player en la final, donde terminó coronándose, así llevándose el título de .",
-   "cuando": "2026-12-14T07:05:14",
-   "msg_id": "1581930049316192298",
-   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1581930049316192298"
   },
   {
    "servidor": "FMS",

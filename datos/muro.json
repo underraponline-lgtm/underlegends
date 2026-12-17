@@ -8899,22 +8899,22 @@
 ],
 "suben": [
 {
+"n": "tadeo",
+"k": "",
+"de": 536,
+"a": 471
+},
+{
 "n": "Ram",
 "k": "",
 "de": 596,
-"a": 534
+"a": 535
 },
 {
 "n": "Ariaxer",
 "k": "ariaxer",
 "de": 76,
 "a": 69
-},
-{
-"n": "OEP",
-"k": "",
-"de": 178,
-"a": 172
 }
 ],
 "sorpresas": []
@@ -9009,7 +9009,7 @@
 "provenza": 2,
 "yinn": 2,
 "miniboy": 0,
-"tam": 1,
+"tam": 0,
 "og": 2,
 "abyssus": 1,
 "nc": 1,

@@ -3524,13 +3524,28 @@
    }
   ],
   "resp": {
+   "0": {
+    "por": "otro",
+    "t": 1797522809534
+   },
    "1": {
     "por": "otro",
     "t": 1797488626534
+   },
+   "2": {
+    "por": "otro",
+    "t": 1797522823371
+   },
+   "3": {
+    "por": "otro",
+    "t": 1797522829689
    }
   },
   "respondidas": {
-   "1": "Molusco 🇦🇷"
+   "0": "trapmaloy 🇷🇺",
+   "1": "Molusco 🇦🇷",
+   "2": "(nadie siguió)",
+   "3": "Nc🇰🇷"
   },
   "sin_permiso": false,
   "staff_probado": false,
