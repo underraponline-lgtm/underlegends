@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-16T23:26:30+00:00",
+ "cuando": "2026-12-16T23:56:19+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9532,6 +9532,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "LKR",
+   "canal": "『🔔』Anuncios",
+   "tit": "AHORA SÍ GENTE 😃",
+   "tx": "DESPUÉS DE UNA CORRECCIÓN YA TENEMOS LA TABLA BIEN HECHA POR AHORA SE MANTIENE MAS O MENOS LOS MISMOS LUGARES AHORA ESTÁ JORNADA 4 SE VERÁ QUIEN GANARÁ Y QUIENES CLASIFICAN A LA INTER, FELICIDADES A YA Q SALIÓ MVP 🎖️ DE ",
+   "cuando": "2026-12-16T23:54:58",
+   "msg_id": "1582908932060479530",
+   "link": "https://discord.com/channels/1558611504046153750/1567688556460244992/1582908932060479530"
+  },
+  {
    "servidor": "FMS",
    "canal": "📢・anuncios",
    "tit": "📢 CAMBIO DE SERVIDOR — NOS MUDAMOS A FREESTYLE MASTER 🎤🔥",
@@ -9665,15 +9674,6 @@
    "cuando": "2026-12-14T01:53:35",
    "msg_id": "1581851620440801434",
    "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1581851620440801434"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "║📢Anuncios-Generales",
-   "tit": "🎤 ¡BIENVENIDOS A MULTIVERSO DOOMSDAYS ! 🎤",
-   "tx": "¿Tienes barras pesadas? ¿Quieres demostrar quién manda en el micrófono? 🚀 Este es tu espacio. multiverso doomsdays es una comunidad dedicada al freestyle rap donde la competición nunca duerme. ¡Ven a rapear, competir y m",
-   "cuando": "2026-12-14T01:48:53",
-   "msg_id": "1581850438251188407",
-   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1581850438251188407"
   },
   {
    "servidor": "SGR",

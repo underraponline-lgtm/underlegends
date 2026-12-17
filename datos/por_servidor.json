@@ -17742,7 +17742,18 @@
     "racha": "0/0"
    }
   },
-  "Showsero🇦🇶": {
+  "Showsero🇧🇮": {
+   "FDS": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 6000,
+    "racha": "0/0"
+   }
+  },
+  "Showsero🇧🇸": {
    "FFA": {
     "duelos": "",
     "ev": 1,
@@ -17754,17 +17765,6 @@
     "tg": {
      "nuevo": true
     }
-   }
-  },
-  "Showsero🇧🇮": {
-   "FDS": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 43,
-    "pod": 0,
-    "pts": 6000,
-    "racha": "0/0"
    }
   },
   "Showsero🇬🇵": {

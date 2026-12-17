@@ -3357,6 +3357,13 @@
   "autor": "1508771760709963930",
   "canal": "1558623675224293536",
   "canal_pregunta": "1567205822239350945",
+  "cerrada": {
+   "como": "nadie siguió",
+   "n": 0,
+   "sin": 1,
+   "t": "2026-12-16 6:52 PM ET",
+   "tot": 7
+  },
   "cuando": "2026-12-14T21:42:22.850000+00:00",
   "donde": "staff",
   "evento": "CUADRO DEL TORNEO",
