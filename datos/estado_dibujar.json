@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-16T23:17:25Z",
+ "cuando": "2026-12-17T09:00:55Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 538.1,
+ "dur_s": 4684.8,
  "pasos": [
   {
    "n": "2f",
@@ -15,79 +15,79 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.2
+   "s": 0.9
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 1.1
+   "s": 0.5
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 16.7
+   "s": 16.8
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 21.6
+   "s": 24.0
   },
   {
    "n": "5",
-   "que": "tanda 1 de 1 · 2 persona(s)",
+   "que": "tanda 1 de 4 · 40 persona(s)",
    "ok": true,
-   "s": 405.6
+   "s": 4370.7
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 21.7
+   "s": 204.8
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 69.0
+   "s": 66.2
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "802",
-  "nombre": "(sin titulo)",
-  "sv": "LKR",
-  "dia": "2026-11-18"
+  "n": "803",
+  "nombre": "DISCORD TIENE LETRA BORN AGAIN IV",
+  "sv": "FFA",
+  "dia": "2026-12-16"
  },
  "cuotas": {
   "kv": {
-   "write": 488,
-   "read": 35247
+   "write": 228,
+   "read": 12183
   },
   "objeto": {
-   "leidas": 3187460,
-   "escritas": 51052,
-   "pedidos": 27986
+   "leidas": 1964702,
+   "escritas": 27814,
+   "pedidos": 15066
   },
   "worker": {
-   "pedidos": 22862,
+   "pedidos": 24113,
    "errores": 0,
-   "sub": 29244,
+   "sub": 31771,
    "cortados": 0,
-   "p50_ms": 1.29,
-   "p99_ms": 21.33,
+   "p50_ms": 1.27,
+   "p99_ms": 20.64,
    "cpu": {
-    "total": 51578,
-    "objeto_10": 2327,
-    "worker_10": 1634
+    "total": 55366,
+    "objeto_10": 2500,
+    "worker_10": 1468
    }
   },
   "r2": {
-   "objetos": 22509,
-   "gb": 4.386,
-   "ts": 1797441248
+   "objetos": 22656,
+   "gb": 4.18,
+   "ts": 1797498082
   }
  }
 }
