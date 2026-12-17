@@ -2456,13 +2456,20 @@
     "org": "nachonc",
     "clave": "nachonc"
    },
-   "organizadores": [],
+   "organizadores": [
+    [
+     "Mark",
+     13,
+     1
+    ]
+   ],
    "semillero": {
     "nuevos": {
      "FRZ": 2,
      "WOF": 4,
      "DW": 1,
-     "ACAD": 1
+     "ACAD": 1,
+     "FFA": 2
     },
     "gente": {
      "DW": 16,
@@ -2470,7 +2477,8 @@
      "WOF": 7,
      "ACAD": 7,
      "UFLUC": 8,
-     "FRZ": 11
+     "FRZ": 11,
+     "FFA": 13
     },
     "gana": "WOF"
    },
@@ -2484,7 +2492,7 @@
     "DRA": 0,
     "DW": 16,
     "FDS": 0,
-    "FFA": 0,
+    "FFA": 13,
     "FFS": 0,
     "FMS": 0,
     "FRZ": 11,

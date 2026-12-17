@@ -9896,20 +9896,6 @@
     "racha": "0/1"
    }
   },
-  "LALETRAMALIGNA 🇲🇽": {
-   "FFA": {
-    "duelos": "0/1",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 3750,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
   "LAST": {
    "ACAD": {
     "duelos": "",
@@ -14508,12 +14494,12 @@
   },
   "OEP": {
    "FFA": {
-    "duelos": "",
-    "ev": 2,
+    "duelos": "0/1",
+    "ev": 3,
     "oro": 0,
-    "ovr": 43,
+    "ovr": 44,
     "pod": 0,
-    "pts": 4375,
+    "pts": 8125,
     "racha": "0/0"
    },
    "URBF": {
@@ -14578,7 +14564,7 @@
     "oro": 6,
     "ovr": 68,
     "pod": 13,
-    "pts": 284812,
+    "pts": 287062,
     "racha": "5/5",
     "tg": {
      "fin": 12
