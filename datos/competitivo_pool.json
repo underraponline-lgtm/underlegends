@@ -1594,16 +1594,16 @@
    "clasico": 1,
    "dg": 4,
    "fg": 1,
-   "riv": 4,
+   "riv": 5,
    "venc": 4
   },
   "tg_p": {
-   "paises": 3,
+   "paises": 4,
    "paisesg": 3
   },
   "nac": {
    "evn": 2,
-   "evi": 5,
+   "evi": 6,
    "com": 1,
    "top": [
     1,
@@ -1971,11 +1971,11 @@
   "tg_c": {
    "bestia": 2,
    "clasico": 3,
-   "dg": 32,
+   "dg": 33,
    "fg": 5,
    "fp": 2,
-   "riv": 42,
-   "venc": 27,
+   "riv": 43,
+   "venc": 28,
    "vengo": 1
   },
   "tg_p": {
@@ -1984,7 +1984,7 @@
   },
   "nac": {
    "evn": 18,
-   "evi": 35,
+   "evi": 36,
    "com": 9,
    "top": [
     2,
