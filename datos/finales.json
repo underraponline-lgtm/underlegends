@@ -3456,5 +3456,31 @@
   "sv": "ACAD",
   "t_pregunta": ""
  },
+ "1582897119692333198": {
+  "autor": "1249980492951060561",
+  "canal": "1558611505040064607",
+  "canal_pregunta": "",
+  "cuando": "2026-12-16T23:08:02.141000+00:00",
+  "donde": "",
+  "evento": "DOOMSDAY",
+  "fecha": "16/12",
+  "llave": "1582897119692333198",
+  "pregunta": "",
+  "preguntada": "2026-12-16 8:55 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "Loki🇧🇱",
+     "GAMBITO"
+    ],
+    "ronda": "FINAL"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": true,
+  "staff_probado": true,
+  "sv": "LKR",
+  "t_pregunta": ""
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }
