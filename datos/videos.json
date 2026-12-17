@@ -5,7 +5,6 @@
   "10TMZh1WcLY",
   "1DjOqF7m7jA",
   "2PJj4wKWl8k",
-  "4rn7Jy6TSVc",
   "5kTjIS3fgEc",
   "79nyrY1qg4o",
   "7UfimtGYHZc",
@@ -16,6 +15,7 @@
   "HhlIbbuwYvM",
   "IlQp20nHneU",
   "JoGeHpRgdtk",
+  "N3FEUlrEb9o",
   "Ruay8MNgAV4",
   "VeDQF_rYTu4",
   "ZSubpERXNgw",
@@ -29,6 +29,7 @@
   "w4RqP96Z6hg",
   "x5MMGliOdnA",
   "x5h7UMW5fL4",
+  "4rn7Jy6TSVc",
   "GhdTIOp-rhc",
   "j-AEY6TfCHM",
   "G25RLbfG_dk",
@@ -2409,6 +2410,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "N3FEUlrEb9o",
+    "«No me hables de las escrituras. Yo estuve ahí cuando fueron escritas» | CJ vs Volk #batallasderap"
+   ],
    [
     "CVa50tzmpfI",
     "«Combinado con un horno cáliz tienes nombre de un equipo de quinta división» | Calíz vs Vilca"
@@ -5062,6 +5067,10 @@
    "2026-12-02T17:58:04Z",
    12
   ],
+  "N3FEUlrEb9o": [
+   "2026-12-17T18:23:52Z",
+   0
+  ],
   "NXaqIr4dx0A": [
    "2025-04-30T14:21:25Z",
    74
@@ -5452,7 +5461,7 @@
   ],
   "mU_3Ki9ah7A": [
    "2026-12-16T20:23:14Z",
-   62
+   59
   ],
   "mlzM1dL4ER0": [
    "2025-08-31T17:27:53Z",
@@ -5488,7 +5497,7 @@
   ],
   "pU6527iVFqU": [
    "2026-12-16T22:24:13Z",
-   16
+   13
   ],
   "pXUfYlkpEqs": [
    "2026-11-28T19:42:07Z",
@@ -5576,7 +5585,7 @@
   ],
   "x5MMGliOdnA": [
    "2026-12-16T16:23:54Z",
-   37
+   35
   ],
   "x5h7UMW5fL4": [
    "2026-12-02T12:40:04Z",
@@ -6414,6 +6423,7 @@
    "-V3vLqKToPI"
   ],
   "Volk": [
+   "N3FEUlrEb9o",
    "79nyrY1qg4o"
   ],
   "Wachiwa": [
@@ -8346,6 +8356,13 @@
    "CH",
    [
     "Kronos"
+   ]
+  ],
+  "N3FEUlrEb9o": [
+   "«No me hables de las escrituras. Yo estuve ahí cuando fueron escritas» | CJ vs Volk #batallasderap",
+   "DRA",
+   [
+    "Volk"
    ]
   ],
   "N89_7QZ7BnU": [
@@ -11438,5 +11455,5 @@
    ]
   ]
  },
- "visto": "2026-12-17T17:59:22+00:00"
+ "visto": "2026-12-17T18:29:53+00:00"
 }
