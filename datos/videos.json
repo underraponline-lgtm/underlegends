@@ -1,19 +1,14 @@
 {
  "_leeme": "Las batallas en video de cada rapero, de los canales de YouTube de los socios (bot/videos.py). Dlx, 12/10/2026.",
  "cortos": [
-  "10TMZh1WcLY",
-  "7UfimtGYHZc",
-  "ZSubpERXNgw",
-  "a-Va_BBxx_M",
-  "dzFM6J5I1Vo",
-  "fmZaylJK29U",
-  "x5h7UMW5fL4",
   "-19bOPsQS6w",
+  "10TMZh1WcLY",
   "1DjOqF7m7jA",
   "2PJj4wKWl8k",
   "4rn7Jy6TSVc",
   "5kTjIS3fgEc",
   "79nyrY1qg4o",
+  "7UfimtGYHZc",
   "GPNFQE43-Fo",
   "GXymA9Pj25A",
   "GhdTIOp-rhc",
@@ -23,12 +18,17 @@
   "JoGeHpRgdtk",
   "Ruay8MNgAV4",
   "VeDQF_rYTu4",
+  "ZSubpERXNgw",
+  "a-Va_BBxx_M",
+  "dzFM6J5I1Vo",
+  "fmZaylJK29U",
   "mU_3Ki9ah7A",
   "oIDCezL54RQ",
   "pU6527iVFqU",
   "qfZP45XsPfM",
   "w4RqP96Z6hg",
   "x5MMGliOdnA",
+  "x5h7UMW5fL4",
   "j-AEY6TfCHM",
   "G25RLbfG_dk",
   "7N2aSTCfDnc",
@@ -4659,7 +4659,7 @@
  "meta": {
   "-19bOPsQS6w": [
    "2026-12-17T02:23:53Z",
-   2
+   7
   ],
   "-V3vLqKToPI": [
    "2026-12-13T16:23:43Z",
@@ -4703,7 +4703,7 @@
   ],
   "1DjOqF7m7jA": [
    "2026-12-15T16:25:12Z",
-   17
+   18
   ],
   "1lvqQYkvvL4": [
    "2026-12-09T00:53:41Z",
@@ -4799,7 +4799,7 @@
   ],
   "5kTjIS3fgEc": [
    "2026-12-16T02:23:45Z",
-   14
+   18
   ],
   "6EPImwszyDs": [
    "2025-10-18T19:06:56Z",
@@ -4827,7 +4827,7 @@
   ],
   "79nyrY1qg4o": [
    "2026-12-15T22:24:21Z",
-   79
+   85
   ],
   "7N2aSTCfDnc": [
    "2026-12-14T16:24:05Z",
@@ -4963,7 +4963,7 @@
   ],
   "GhdTIOp-rhc": [
    "2026-12-14T22:24:01Z",
-   15
+   16
   ],
   "Heye5aNmWo0": [
    "2026-03-09T18:09:54Z",
@@ -4971,7 +4971,7 @@
   ],
   "HhlIbbuwYvM": [
    "2026-12-15T20:23:40Z",
-   45
+   48
   ],
   "Hm6CZUJAXns": [
    "2025-10-18T19:55:47Z",
@@ -4995,7 +4995,7 @@
   ],
   "IlQp20nHneU": [
    "2026-12-16T00:24:05Z",
-   16
+   18
   ],
   "IlbdqMaNpoA": [
    "2026-11-28T09:00:37Z",
@@ -5175,7 +5175,7 @@
   ],
   "Y7S-YKqzDls": [
    "2026-12-03T09:00:26Z",
-   44
+   43
   ],
   "YCGpNpr7yX8": [
    "2026-12-10T00:24:10Z",
@@ -5435,7 +5435,7 @@
   ],
   "mU_3Ki9ah7A": [
    "2026-12-16T20:23:14Z",
-   19
+   32
   ],
   "mlzM1dL4ER0": [
    "2025-08-31T17:27:53Z",
@@ -5487,7 +5487,7 @@
   ],
   "qfZP45XsPfM": [
    "2026-12-16T18:23:26Z",
-   11
+   16
   ],
   "qz4AZbYhYIY": [
    "2025-11-09T01:35:46Z",
@@ -5559,7 +5559,7 @@
   ],
   "x5MMGliOdnA": [
    "2026-12-16T16:23:54Z",
-   22
+   28
   ],
   "x5h7UMW5fL4": [
    "2026-12-02T12:40:04Z",
@@ -11409,5 +11409,5 @@
    ]
   ]
  },
- "visto": "2026-12-17T05:01:05+00:00"
+ "visto": "2026-12-17T05:30:36+00:00"
 }

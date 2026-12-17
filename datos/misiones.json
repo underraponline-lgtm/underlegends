@@ -10950,6 +10950,13 @@
      0,
      0
     ],
+    "Andy MC": [
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
     "Ariaxer": [
      0,
      0,
@@ -11073,6 +11080,13 @@
      2,
      0,
      1,
+     0,
+     0
+    ],
+    "Dalia🇪🇸": [
+     0,
+     0,
+     8,
      0,
      0
     ],
@@ -11289,7 +11303,7 @@
     "JEIXDER": [
      0,
      0,
-     16,
+     8,
      0,
      0
     ],
@@ -11496,6 +11510,13 @@
      0,
      0
     ],
+    "MAT MC": [
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
     "MCO": [
      1,
      1,
@@ -11542,6 +11563,13 @@
      0,
      0,
      4,
+     0,
+     0
+    ],
+    "Marithea🇨🇴": [
+     0,
+     0,
+     8,
      0,
      0
     ],
@@ -12435,6 +12463,15 @@
       "WOF"
      ]
     },
+    "Andy MC": {
+     "d": [
+      3
+     ],
+     "s": [
+      "CEU",
+      "LKR"
+     ]
+    },
     "Ariaxer": {
      "d": [
       5
@@ -12679,6 +12716,15 @@
       "FFA"
      ]
     },
+    "JEIXDER": {
+     "d": [
+      3
+     ],
+     "s": [
+      "FFA",
+      "CH"
+     ]
+    },
     "Julda": {
      "d": [],
      "s": [
@@ -12699,8 +12745,8 @@
     "K-Oz": {
      "d": [],
      "s": [
-      "CEU",
-      "WOF"
+      "WOF",
+      "CEU"
      ]
     },
     "K1NGT0": {
@@ -13026,8 +13072,8 @@
       6
      ],
      "s": [
-      "FFA",
-      "LKR"
+      "WOF",
+      "FFA"
      ]
     },
     "Provenza": {
@@ -13070,7 +13116,7 @@
     "Shadow": {
      "d": [
       0,
-      6
+      3
      ],
      "s": [
       "LKR",
@@ -13159,16 +13205,6 @@
      "s": [
       "FFA",
       "DW"
-     ]
-    },
-    "Tmax Turbo [PN]": {
-     "d": [
-      2,
-      3
-     ],
-     "s": [
-      "WOF",
-      "CEU"
      ]
     },
     "TøKīØ🦠🧠": {
@@ -13350,7 +13386,7 @@
      0
     ],
     "1200": [
-     "mats",
+     "Shadow",
      "escena",
      null,
      0
@@ -13478,7 +13514,7 @@
      0
     ],
     "Akapellah 🇻🇪": [
-     "Tmax Turbo [PN]",
+     "Andy MC",
      "escena",
      null,
      0
@@ -13513,7 +13549,7 @@
      0
     ],
     "Andy MC": [
-     "ZiarKI",
+     "compare",
      "escena",
      null,
      0
@@ -13588,7 +13624,7 @@
      0
     ],
     "BENJIXSO 🇺🇾": [
-     "Tmax Turbo [PN]",
+     "Andy MC",
      "escena",
      null,
      0
@@ -13844,11 +13880,22 @@
      ],
      0
     ],
-    "DarnBless": [
-     "Paria",
+    "Dalia🇪🇸": [
+     "Andy MC",
      "escena",
      null,
-     1
+     0
+    ],
+    "DarnBless": [
+     "JEIXDER",
+     "revancha",
+     [
+      636,
+      "CH",
+      "14/11",
+      "octavos"
+     ],
+     0
     ],
     "Deikka": [
      "Efimero",
@@ -14160,7 +14207,7 @@
      0
     ],
     "Fin": [
-     "ONZASS",
+     "JEIXDER",
      "escena",
      null,
      0
@@ -14314,7 +14361,7 @@
      0
     ],
     "Hardcore": [
-     "Tmax Turbo [PN]",
+     "Andy MC",
      "escena",
      null,
      0
@@ -14382,7 +14429,7 @@
      0
     ],
     "JEIXDER": [
-     "Gus",
+     "Jupiter",
      "escena",
      null,
      0
@@ -14925,6 +14972,12 @@
      null,
      0
     ],
+    "Marithea🇨🇴": [
+     "Andy MC",
+     "escena",
+     null,
+     0
+    ],
     "Mark": [
      "K1NGT0",
      "escena",
@@ -15035,7 +15088,7 @@
      0
     ],
     "Minis": [
-     "XMILE",
+     "Inhuman",
      "escena",
      null,
      0
@@ -15086,7 +15139,7 @@
      0
     ],
     "NAVAS 🇪🇸": [
-     "Tmax Turbo [PN]",
+     "Andy MC",
      "escena",
      null,
      0
@@ -15503,7 +15556,7 @@
      0
     ],
     "Shadow": [
-     "Mathhias",
+     "1200",
      "escena",
      null,
      0
@@ -15995,7 +16048,7 @@
      0
     ],
     "compare": [
-     "Chente",
+     "Andy MC",
      "escena",
      null,
      0
@@ -16012,7 +16065,7 @@
      0
     ],
     "dark": [
-     "Fin",
+     "K-Oz",
      "escena",
      null,
      0
@@ -16137,7 +16190,7 @@
      0
     ],
     "mats": [
-     "1200",
+     "LAST",
      "escena",
      null,
      0
@@ -16161,7 +16214,7 @@
      0
     ],
     "nasir catriel🇦🇷": [
-     "Tmax Turbo [PN]",
+     "Andy MC",
      "escena",
      null,
      0
@@ -16235,7 +16288,7 @@
      0
     ],
     "teito: arrow_right:": [
-     "Fin",
+     "K-Oz",
      "escena",
      null,
      0
@@ -17765,7 +17818,7 @@
     "DEATH ROW": 900,
     "DELIRANTE": 300,
     "DIANA 🇦🇷": 300,
-    "DarnBless": 900,
+    "DarnBless": 300,
     "Deko": 300,
     "Deuxs": 300,
     "Dios": 2900,
@@ -18150,6 +18203,15 @@
       "ACAD"
      ]
     },
+    "Dynoco": {
+     "d": [
+      3
+     ],
+     "s": [
+      "CH",
+      "DDF"
+     ]
+    },
     "EIDP": {
      "d": [
       0,
@@ -18222,16 +18284,6 @@
      ],
      "s": [
       "FFA"
-     ]
-    },
-    "Gus": {
-     "d": [
-      2,
-      5
-     ],
-     "s": [
-      "FFA",
-      "ACAD"
      ]
     },
     "Inku": {
@@ -18342,6 +18394,15 @@
       "FFA"
      ]
     },
+    "MAT MC": {
+     "d": [
+      3
+     ],
+     "s": [
+      "DDF",
+      "FDS"
+     ]
+    },
     "MCO": {
      "d": [
       5,
@@ -18387,16 +18448,6 @@
      "s": [
       "FFA",
       "CH"
-     ]
-    },
-    "Marcos": {
-     "d": [
-      0,
-      6
-     ],
-     "s": [
-      "WOF",
-      "CEU"
      ]
     },
     "Masino": {
@@ -18574,7 +18625,7 @@
      ],
      "s": [
       "FFA",
-      "LKR"
+      "WOF"
      ]
     },
     "R-Flow": {
@@ -18619,7 +18670,7 @@
     "Shadow": {
      "d": [
       0,
-      6
+      3
      ],
      "s": [
       "LKR",
@@ -18842,7 +18893,7 @@
    },
    "presas": {
     "1200": [
-     "Marcos",
+     "Shadow",
      "escena",
      null,
      0
@@ -18974,6 +19025,12 @@
     ],
     "Andy": [
      "Player",
+     "escena",
+     null,
+     0
+    ],
+    "Andy MC": [
+     "Tmax Turbo [PN]",
      "escena",
      null,
      0
@@ -19222,6 +19279,12 @@
      null,
      0
     ],
+    "Dalia🇪🇸": [
+     "Tmax Turbo [PN]",
+     "escena",
+     null,
+     0
+    ],
     "Dantemx": [
      "Mathhias",
      "revancha",
@@ -19319,7 +19382,7 @@
      0
     ],
     "Drakm": [
-     "Sosa",
+     "MAT MC",
      "escena",
      null,
      0
@@ -19634,7 +19697,7 @@
      0
     ],
     "JEIXDER": [
-     "Gus",
+     "Deuxs",
      "escena",
      null,
      0
@@ -19696,7 +19759,7 @@
      0
     ],
     "K-Oz": [
-     "Sosa",
+     "MAT MC",
      "escena",
      null,
      0
@@ -20068,6 +20131,12 @@
      null,
      0
     ],
+    "Marithea🇨🇴": [
+     "Tmax Turbo [PN]",
+     "escena",
+     null,
+     0
+    ],
     "Mark98": [
      "MCO",
      "revancha",
@@ -20227,9 +20296,14 @@
      0
     ],
     "Mosquitrap 🦟": [
-     "Player",
-     "escena",
-     null,
+     "Makmah",
+     "revancha",
+     [
+      506,
+      "DDF",
+      "23/10",
+      "semifinales"
+     ],
      0
     ],
     "Mr.Kude": [
@@ -20587,7 +20661,7 @@
      1
     ],
     "Sakro": [
-     "Sosa",
+     "MAT MC",
      "escena",
      null,
      0
@@ -20969,7 +21043,7 @@
      0
     ],
     "Xclusivo": [
-     "Adriagner",
+     "Dynoco",
      "escena",
      null,
      0
@@ -21117,7 +21191,7 @@
      0
     ],
     "dark": [
-     "1200",
+     "MAT MC",
      "escena",
      null,
      0
@@ -21288,7 +21362,7 @@
      0
     ],
     "teito: arrow_right:": [
-     "1200",
+     "MAT MC",
      "escena",
      null,
      0
@@ -23571,6 +23645,16 @@
       "DDS"
      ]
     },
+    "Number VE": {
+     "d": [
+      0,
+      6
+     ],
+     "s": [
+      "ACAD",
+      "DDF"
+     ]
+    },
     "OG": {
      "d": [
       5,
@@ -23629,6 +23713,16 @@
      "s": [
       "FFA",
       "CH"
+     ]
+    },
+    "Player": {
+     "d": [
+      0,
+      3
+     ],
+     "s": [
+      "WOF",
+      "FFA"
      ]
     },
     "Provenza": {
@@ -23841,7 +23935,7 @@
      0
     ],
     "19 FLEIVA WACK": [
-     "Crk",
+     "Number VE",
      "escena",
      null,
      0
@@ -25759,7 +25853,7 @@
      0
     ],
     "Tenor": [
-     "EIDP",
+     "Player",
      "escena",
      null,
      0
@@ -25811,7 +25905,7 @@
      0
     ],
     "Tuca": [
-     "EIDP",
+     "Player",
      "escena",
      null,
      0
@@ -27599,7 +27693,7 @@
     "Player": {
      "d": [
       0,
-      5
+      3
      ],
      "s": [
       "FFA",
@@ -28735,7 +28829,7 @@
      0
     ],
     "MAT MC": [
-     "Xplicit",
+     "Artezzy",
      "escena",
      null,
      0
@@ -30187,7 +30281,7 @@
   "DO-C": 600,
   "Dantemx": 1200,
   "DarkoMC": 300,
-  "DarnBless": 4300,
+  "DarnBless": 3700,
   "David": 300,
   "Deko": 900,
   "Delux": 3400,

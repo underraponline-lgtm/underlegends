@@ -1211,6 +1211,17 @@
    "vence": "2026-10-21T02:09:40+00:00",
    "vencido": true
   },
+  "Dalia": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-19T23:31:53+00:00",
+   "did": "",
+   "evento": "ROBO DE IMAGEN",
+   "n": 706,
+   "sv": "WOF",
+   "vence": "2026-11-26T23:31:53+00:00",
+   "vencido": true
+  },
   "Dantemx": {
    "avisado": "2026-10-29",
    "avisado_cumplido": "2026-11-12",
@@ -3450,6 +3461,17 @@
    "n": 779,
    "sv": "CHZ",
    "vence": "2026-12-14T03:31:49+00:00",
+   "vencido": true
+  },
+  "Marithea": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-19T23:31:53+00:00",
+   "did": "",
+   "evento": "ROBO DE IMAGEN",
+   "n": 706,
+   "sv": "WOF",
+   "vence": "2026-11-26T23:31:53+00:00",
    "vencido": true
   },
   "Mark": {

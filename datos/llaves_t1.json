@@ -68119,12 +68119,19 @@
      ],
      [
       [
-       "SweetPain 🇪🇸",
-       "Dalia🇪🇸",
+       "Andy MC",
+       "Dalia🇪🇸"
+      ],
+      "",
+      "cobra: SweetPain 🇪🇸; cobra: Dalia🇪🇸; cobra: Marithea🇨🇴; nadie siguió: ✅ Decidir"
+     ],
+     [
+      [
+       "Andy MC",
        "Marithea🇨🇴"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: SweetPain 🇪🇸; cobra: Dalia🇪🇸; cobra: Marithea🇨🇴; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -68192,7 +68199,22 @@
     2000
    ],
    [
+    "Andy MC",
+    "Cuartos",
+    2000
+   ],
+   [
     "BENJIXSO 🇺🇾",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dalia🇪🇸",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Marithea🇨🇴",
     "Cuartos",
     2000
    ],
@@ -68879,27 +68901,27 @@
     "b": [
      [
       [
+       "Shadow",
+       "MAT MC"
+      ],
+      "",
+      "cobra: SHADOW 🇨🇴; cobra: # MAtito 🇧🇴; nadie siguió: ✅ Decidir"
+     ],
+     [
+      [
        "JEIXDER",
-       "TEO"
+       "Teo"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: JEIXDER; cobra: TEO; nadie siguió: ✅ Decidir"
      ],
      [
       [
-       "K-OZ🇨🇱",
-       "player🇻🇪"
+       "K-Oz",
+       "Player"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
-     ],
-     [
-      [
-       "SHADOW 🇨🇴",
-       "# MAtito 🇧🇴"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: K-OZ🇨🇱; cobra: player🇻🇪; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -68956,6 +68978,36 @@
     "dark",
     "Semifinal",
     3500
+   ],
+   [
+    "JEIXDER",
+    "Cuartos",
+    2000
+   ],
+   [
+    "K-Oz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MAT MC",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Player",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Shadow",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Teo",
+    "Cuartos",
+    2000
    ],
    [
     "teito: arrow_right:",

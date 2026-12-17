@@ -1317,6 +1317,14 @@
 "rg": "",
 "c": []
 },
+"matmc": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "millonario": {
 "rg": "",
 "c": []
@@ -1325,7 +1333,7 @@
 "rg": "",
 "c": []
 },
-"deko": {
+"inku": {
 "rg": "",
 "c": [
 "pais",
@@ -1333,7 +1341,7 @@
 "temporada"
 ]
 },
-"inku": {
+"deko": {
 "rg": "",
 "c": [
 "pais",
@@ -1354,10 +1362,7 @@
 },
 "rt": {
 "rg": "",
-"c": [
-"servidor",
-"temporada"
-]
+"c": []
 },
 "19": {
 "rg": "",
@@ -1406,13 +1411,6 @@
 "berrun": {
 "rg": "",
 "c": []
-},
-"matmc": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
 },
 "lewito": {
 "rg": "",
@@ -3029,15 +3027,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-10-28T19:04:13Z",
-"quien": [
-"Tuca"
-],
-"rg": "C",
-"primero": true
-},
 {
 "tipo": "rango",
 "t": "2026-10-28T19:04:13Z",
@@ -6613,6 +6602,14 @@
 "SOL"
 ],
 "carta": "temporada"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-17T05:35:56Z",
+"quien": [
+"MAT MC"
+],
+"carta": "competitivo"
 }
 ],
 "noche_antes": {
@@ -8905,7 +8902,7 @@
 "n": "Ram",
 "k": "",
 "de": 596,
-"a": 533
+"a": 534
 },
 {
 "n": "Ariaxer",
@@ -8917,7 +8914,7 @@
 "n": "OEP",
 "k": "",
 "de": 178,
-"a": 173
+"a": 172
 }
 ],
 "sorpresas": []
