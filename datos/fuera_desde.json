@@ -62,6 +62,11 @@
    "servidor": "2026-12-12",
    "sv-dra": "2026-12-12"
   },
+  "vicshow": {
+   "servidor": "2026-12-16",
+   "sv-dra": "2026-12-16",
+   "temporada": "2026-12-16"
+  },
   "zamy": {
    "servidor": "2026-12-14",
    "sv-dds": "2026-12-14",
@@ -69,8 +74,8 @@
    "sv-ffa": "2026-12-14"
   }
  },
- "pasaban": 488,
- "cuando": "2026-12-17T00:07:18Z",
+ "pasaban": 487,
+ "cuando": "2026-12-17T00:35:42Z",
  "borradas": [
   [
    "elwachin",

@@ -17145,8 +17145,8 @@
    "g": "1558611504046153750",
    "canal": "1560448027490001067",
    "pub": 1797462844670,
-   "ed": 1797465109351,
-   "texto": "`[ CUARTOS ]`\n⌞GAMBITO ( MAKMA )⌝ 🆚 ⌞PANTERA NEGRA ( LIL ÑAÑO )⌝\n⌞WAR MACHINE ( MC GLOCK )⌝ 🆚 ⌞REED RICHARDS ( LAST )⌝\n⌞LOKI ( DREXX )⌝ 🆚 ⌞SPIDERMAN ( KEIDER )⌝\n⌞CYCLOPS ( MATITO )⌝ 🆚 ⌞THANOS ( DIOS )⌝\n`[ SEMIFINALES ]`\n⌞REED RICHARDS ( LAST )⌝ 🆚 ⌞LOKI ( DREXX )⌝\n⌞THANOS ( DIOS )⌝ 🆚 ⌞GAMBITO ( MAKMAH )⌝\n⌞REED RICHARDS ( LAST )⌝ 🆚 ⌞THANOS ( DIOS )⌝",
+   "ed": 1797465350750,
+   "texto": "`[ CUARTOS ]`\n⌞GAMBITO ( MAKMA )⌝ 🆚 ⌞PANTERA NEGRA ( LIL ÑAÑO )⌝\n⌞WAR MACHINE ( MC GLOCK )⌝ 🆚 ⌞REED RICHARDS ( LAST )⌝\n⌞LOKI ( DREXX )⌝ 🆚 ⌞SPIDERMAN ( KEIDER )⌝\n⌞CYCLOPS ( MATITO )⌝ 🆚 ⌞THANOS ( DIOS )⌝\n`[ SEMIFINALES ]`\n⌞REED RICHARDS ( LAST )⌝ 🆚 ⌞LOKI ( DREXX )⌝\n⌞THANOS ( DIOS )⌝ 🆚 ⌞GAMBITO ( MAKMAH )⌝\n⌞REED RICHARDS ( LAST )⌝ 🆚 ⌞THANOS ( DIOS )⌝\n`[ FINAL ]`\n⌞GAMBITO ( MAKMAH )⌝ 🆚 ⌞LOKI ( DREXX )⌝",
    "batallas": [
     [
      "CUARTOS",
@@ -17194,8 +17194,8 @@
       "REED RICHARDS ( LAST )",
       "LOKI ( DREXX )"
      ],
-     null,
-     "última ronda y no dice campeón",
+     "LOKI ( DREXX )",
+     "ronda siguiente",
      []
     ],
     [
@@ -17204,15 +17204,25 @@
       "THANOS ( DIOS )",
       "GAMBITO ( MAKMAH )"
      ],
-     null,
-     "última ronda y no dice campeón",
+     "GAMBITO ( MAKMAH )",
+     "ronda siguiente",
      []
     ],
     [
-     "SEMIFINALES",
+     "TERCER LUGAR",
      [
       "REED RICHARDS ( LAST )",
       "THANOS ( DIOS )"
+     ],
+     null,
+     "no aparece nadie después",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "GAMBITO ( MAKMAH )",
+      "LOKI ( DREXX )"
      ],
      null,
      "última ronda y no dice campeón",
