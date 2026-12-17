@@ -9,13 +9,13 @@
   "79nyrY1qg4o",
   "7UfimtGYHZc",
   "CVa50tzmpfI",
-  "GPNFQE43-Fo",
   "GXymA9Pj25A",
   "Heye5aNmWo0",
   "HhlIbbuwYvM",
   "IlQp20nHneU",
   "JoGeHpRgdtk",
   "N3FEUlrEb9o",
+  "PCS_Ir0IBNY",
   "Ruay8MNgAV4",
   "VeDQF_rYTu4",
   "ZSubpERXNgw",
@@ -29,6 +29,7 @@
   "w4RqP96Z6hg",
   "x5MMGliOdnA",
   "x5h7UMW5fL4",
+  "GPNFQE43-Fo",
   "4rn7Jy6TSVc",
   "GhdTIOp-rhc",
   "j-AEY6TfCHM",
@@ -2410,6 +2411,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "PCS_Ir0IBNY",
+    "«Pana? y tú, en coincidencia tienes una pijama de raya» | Pomberito vs Makmah #batallasderap"
+   ],
    [
     "N3FEUlrEb9o",
     "«No me hables de las escrituras. Yo estuve ahí cuando fueron escritas» | CJ vs Volk #batallasderap"
@@ -4905,7 +4910,7 @@
   ],
   "BHKKJbVnXyQ": [
    "2026-11-29T09:00:01Z",
-   100
+   101
   ],
   "BZgJenPhqRs": [
    "2025-11-20T21:13:27Z",
@@ -4921,7 +4926,7 @@
   ],
   "CVa50tzmpfI": [
    "2026-12-17T16:23:47Z",
-   0
+   3
   ],
   "DIoy66lmfes": [
    "2026-12-06T06:23:48Z",
@@ -5086,6 +5091,10 @@
   "OaLecf0BaRU": [
    "2025-11-25T00:42:55Z",
    27
+  ],
+  "PCS_Ir0IBNY": [
+   "2026-12-17T20:23:12Z",
+   0
   ],
   "PFLbVAhUmLQ": [
    "2025-11-30T04:01:41Z",
@@ -6091,6 +6100,7 @@
    "cwYSaukj44k"
   ],
   "Makmah": [
+   "PCS_Ir0IBNY",
    "wrUPeUkH3-g",
    "kiyYaiFqTzw",
    "M0RI52mqiQc",
@@ -8489,6 +8499,13 @@
    "FRZ",
    [
     "Céim"
+   ]
+  ],
+  "PCS_Ir0IBNY": [
+   "«Pana? y tú, en coincidencia tienes una pijama de raya» | Pomberito vs Makmah #batallasderap",
+   "DRA",
+   [
+    "Makmah"
    ]
   ],
   "PFLbVAhUmLQ": [
@@ -11455,5 +11472,5 @@
    ]
   ]
  },
- "visto": "2026-12-17T19:59:34+00:00"
+ "visto": "2026-12-17T20:31:00+00:00"
 }

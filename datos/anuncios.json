@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-17T19:56:02+00:00",
+ "cuando": "2026-12-17T20:27:01+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9825,6 +9825,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Aritmetico 🇲🇽",
+   "quien": "ismegam",
+   "discord_id": "925564434745819208",
+   "msg_id": "1583213204102848523",
+   "cuando": "2026-12-17T20:04:02"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "nc🇮🇶",
+   "quien": "nc02467",
+   "discord_id": "1574183742329852005",
+   "msg_id": "1583211835056726108",
+   "cuando": "2026-12-17T19:58:36"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Dios 🇲🇽",
+   "quien": "dan666._",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1583211361893097495",
+   "cuando": "2026-12-17T19:56:43"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -45797,33 +45824,6 @@
    "discord_id": "950011515434573824",
    "msg_id": "1569496914288836700",
    "cuando": "2026-11-09T23:40:24"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "Nexor 🇨🇱",
-   "quien": "outrageous_star_43123",
-   "discord_id": "1527529167355252796",
-   "msg_id": "1569496911373930567",
-   "cuando": "2026-11-09T23:40:23"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Majiztral 🇨🇴 (Final Boss)",
-   "quien": "majiztral",
-   "discord_id": "1492228152691396720",
-   "msg_id": "1569496867501244498",
-   "cuando": "2026-11-09T23:40:13"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "MaYeuTyK 🇺🇾",
-   "quien": "martinez4080",
-   "discord_id": "756958777126682674",
-   "msg_id": "1569496862078275666",
-   "cuando": "2026-11-09T23:40:11"
   }
  ]
 }
