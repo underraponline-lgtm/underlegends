@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-17T20:44:12+00:00",
+ "cuando": "2026-12-17T21:00:26+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9825,6 +9825,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Lizeninn 🇦🇷",
+   "quien": "lizeninn.",
+   "discord_id": "1493416945037611140",
+   "msg_id": "1583225736855298200",
+   "cuando": "2026-12-17T20:53:50"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Kyron 🇻🇪",
+   "quien": "jack088796_51938",
+   "discord_id": "1476071368150880286",
+   "msg_id": "1583224005824086087",
+   "cuando": "2026-12-17T20:46:57"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "xesco 🇪🇸",
+   "quien": "xesco28yt",
+   "discord_id": "1158471183939940452",
+   "msg_id": "1583223971631992866",
+   "cuando": "2026-12-17T20:46:49"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -45797,33 +45824,6 @@
    "discord_id": "429348374379233280",
    "msg_id": "1569497809172828291",
    "cuando": "2026-11-09T23:43:57"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Richard 🇪🇨",
-   "quien": "ricardflex",
-   "discord_id": "750718442050551858",
-   "msg_id": "1569497474606043330",
-   "cuando": "2026-11-09T23:42:37"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Nxuz 🇵🇪",
-   "quien": "n_x_u_z_",
-   "discord_id": "1089661639508377630",
-   "msg_id": "1569497217205543013",
-   "cuando": "2026-11-09T23:41:36"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Snx🇻🇪",
-   "quien": "ismel_0555",
-   "discord_id": "1458603256292053037",
-   "msg_id": "1569497162855747629",
-   "cuando": "2026-11-09T23:41:23"
   }
  ]
 }
