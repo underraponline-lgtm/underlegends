@@ -2,86 +2,6 @@
  "_leeme": "El precio por cabeza: lo arma bot/precios.py en el ciclo (paso 2b4). Las reglas y los números viven en ese archivo.",
  "precios": [
   {
-   "id": 54,
-   "cabeza": "Erian",
-   "monto": 5000,
-   "t": "2026-11-17T07:20:11Z",
-   "fin": "2026-11-23T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "Yeyox",
-     5000
-    ]
-   ],
-   "ev": {
-    "n": 666,
-    "nombre": "CHOP COMPE NOCTURNA V.1",
-    "sv": "CH",
-    "t": "2026-11-20T02:47:21Z"
-   }
-  },
-  {
-   "id": 55,
-   "cabeza": "Erian",
-   "monto": 5000,
-   "t": "2026-11-17T07:20:14Z",
-   "fin": "2026-11-23T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "Yeyox",
-     5000
-    ]
-   ],
-   "ev": {
-    "n": 666,
-    "nombre": "CHOP COMPE NOCTURNA V.1",
-    "sv": "CH",
-    "t": "2026-11-20T02:47:21Z"
-   }
-  },
-  {
-   "id": 56,
-   "cabeza": "Erian",
-   "monto": 5000,
-   "t": "2026-11-17T07:20:15Z",
-   "fin": "2026-11-23T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "Yeyox",
-     5000
-    ]
-   ],
-   "ev": {
-    "n": 666,
-    "nombre": "CHOP COMPE NOCTURNA V.1",
-    "sv": "CH",
-    "t": "2026-11-20T02:47:21Z"
-   }
-  },
-  {
-   "id": 57,
-   "cabeza": "Erian",
-   "monto": 2500,
-   "t": "2026-11-17T07:20:16Z",
-   "fin": "2026-11-23T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "Yeyox",
-     2500
-    ]
-   ],
-   "ev": {
-    "n": 666,
-    "nombre": "CHOP COMPE NOCTURNA V.1",
-    "sv": "CH",
-    "t": "2026-11-20T02:47:21Z"
-   }
-  },
-  {
    "id": 58,
    "cabeza": "Erian",
    "monto": 5000,
@@ -455,7 +375,6 @@
   }
  ],
  "suma": {
-  "Yeyox": 17500,
   "Bloody": 1667,
   "Ivan": 1667,
   "Prosu": 8166,
