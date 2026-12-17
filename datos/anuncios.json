@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-17T16:26:10+00:00",
+ "cuando": "2026-12-17T17:01:03+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -7536,6 +7536,46 @@
    "categoria_id": "1563697445366669393"
   },
   {
+   "nombre": "5 VIDAS III",
+   "servidor": "CEU",
+   "canal": "competencia🏆",
+   "msg_id": "1583163989096136824",
+   "cuando": "2026-12-17T16:48:28",
+   "canal_id": "1514721002070741052",
+   "guild_id": "1513624656538636459",
+   "organizador": "KRISH",
+   "orgs": [
+    {
+     "n": "KRISH",
+     "id": ""
+    }
+   ],
+   "autor_h": "6203481d8d5b4e07",
+   "cupos_texto": "5",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "5 vidas",
+   "horario": "Ahora",
+   "fecha": "",
+   "premios": "Cupo 5 vidas de campeones junta a majiztral y trot",
+   "staff": {
+    "jurado": [
+     "alguien"
+    ],
+    "dj": [
+     "Krish el adivino (la revolucion)"
+    ]
+   },
+   "autor": "Krish el adivino (la revolucion)",
+   "staff_cuentas": {
+    "Krish el adivino (la revolucion)": "1513620494199558295"
+   },
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
+  },
+  {
    "nombre": "FU BATTLE DAY II",
    "servidor": "CEU",
    "canal": "competencia🏆",
@@ -7571,7 +7611,9 @@
    "staff_cuentas": {
     "Krish el adivino (la revolucion)": "1513620494199558295"
    },
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "SUPREMACIA CUP 2",
@@ -7609,7 +7651,9 @@
    "staff_cuentas": {
     "Krish el adivino (la revolucion)": "1513620494199558295"
    },
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "SUPREMACIA CUP 1",
@@ -7647,7 +7691,9 @@
    "staff_cuentas": {
     "Krish el adivino (la revolucion)": "1513620494199558295"
    },
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "FU BATTLE NIGHT I",
@@ -7685,7 +7731,9 @@
    "staff_cuentas": {
     "Krish el adivino (la revolucion)": "1513620494199558295"
    },
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "COPA RAPERA VOL.1",
@@ -7723,7 +7771,9 @@
    "staff_cuentas": {
     "Krish el adivino (la revolucion)": "1513620494199558295"
    },
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "RED BULL BATALLA",
@@ -7747,7 +7797,9 @@
    "staff": {},
    "autor": "Krish el adivino (la revolucion)",
    "staff_cuentas": {},
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "NUEVA TEMPORADA",
@@ -7785,7 +7837,9 @@
    "staff_cuentas": {
     "Krish el adivino (la revolucion)": "1513620494199558295"
    },
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "NUEVA TEMPORADA",
@@ -7820,7 +7874,9 @@
    "staff_cuentas": {
     "Krish el adivino (la revolucion)": "1513620494199558295"
    },
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "ESPECIAL HALLOWEEN",
@@ -7855,7 +7911,9 @@
    "staff_cuentas": {
     "テオ🐈": "1503540314948898937"
    },
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "HALOWEEN",
@@ -7893,7 +7951,9 @@
    "staff_cuentas": {
     "Krish el adivino (la revolucion)": "1513620494199558295"
    },
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "ESPECIAL HALLOWEEN",
@@ -7928,7 +7988,9 @@
    "staff_cuentas": {
     "テオ🐈": "1503540314948898937"
    },
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "ESPECIAL HALLOWEEN",
@@ -7963,7 +8025,9 @@
    "staff_cuentas": {
     "テオ🐈": "1503540314948898937"
    },
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "ESPECIAL HALLOWEEN",
@@ -7998,7 +8062,9 @@
    "staff_cuentas": {
     "テオ🐈": "1503540314948898937"
    },
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "ESTACION FANTASMAL",
@@ -8033,7 +8099,9 @@
    "staff_cuentas": {
     "Krish el adivino (la revolucion)": "1513620494199558295"
    },
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "DUPLAS DE MIEDO",
@@ -8068,7 +8136,9 @@
    "staff_cuentas": {
     "Krish el adivino (la revolucion)": "1513620494199558295"
    },
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "RAPEROS UNDERDOGS",
@@ -8092,7 +8162,9 @@
    "staff": {},
    "autor": "テオ🐈",
    "staff_cuentas": {},
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "RAPEROS UNDERDOGS",
@@ -8116,7 +8188,9 @@
    "staff": {},
    "autor": "Krish el adivino (la revolucion)",
    "staff_cuentas": {},
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "RAPEROS UNDERDOGS",
@@ -8140,7 +8214,9 @@
    "staff": {},
    "autor": "TROT",
    "staff_cuentas": {},
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "NUEVA COMPETENCIA | \"COMPE CHILL",
@@ -8164,7 +8240,9 @@
    "staff": {},
    "autor": "テオ🐈",
    "staff_cuentas": {},
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "NUEVA COMPETENCIA | \"COMPE CHILL",
@@ -8188,7 +8266,9 @@
    "staff": {},
    "autor": "テオ🐈",
    "staff_cuentas": {},
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "NUEVA COMPETENCIA | \"COMPE CHILL",
@@ -8212,31 +8292,9 @@
    "staff": {},
    "autor": "テオ🐈",
    "staff_cuentas": {},
-   "categoria_id": "1518542367907647498"
-  },
-  {
-   "nombre": "NUEVA COMPETENCIA | (NOMBRE DE COMPETICIÓN)",
-   "servidor": "CEU",
-   "canal": "competencia🏆",
-   "msg_id": "1537843719368081428",
-   "cuando": "2026-08-14T15:21:54",
-   "canal_id": "1514721002070741052",
-   "guild_id": "1513624656538636459",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "6203481d8d5b4e07",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "(2vs2)",
-   "horario": "(16:30🇪🇸 )",
-   "fecha": "(15/8/2026)",
-   "premios": "🥇 3 pt",
-   "staff": {},
-   "autor": "Krish el adivino (la revolucion)",
-   "staff_cuentas": {},
-   "categoria_id": "1518542367907647498"
+   "categoria_id": "1518542367907647498",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-17T16:55:40"
   },
   {
    "nombre": "COMPE 1V1 CON FILTROS",
@@ -9755,6 +9813,123 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CEU",
+   "canal": "inscripciones🖊️",
+   "texto": "Efimero 🇨🇱",
+   "quien": "efimero001",
+   "discord_id": "742442337028014090",
+   "msg_id": "1583167018016841903",
+   "cuando": "2026-12-17T17:00:30"
+  },
+  {
+   "servidor": "CEU",
+   "canal": "inscripciones🖊️",
+   "texto": "Monet 🇨🇳",
+   "quien": "monet_x.",
+   "discord_id": "1501320596485701642",
+   "msg_id": "1583165865288007703",
+   "cuando": "2026-12-17T16:55:56"
+  },
+  {
+   "servidor": "CEU",
+   "canal": "inscripciones🖊️",
+   "texto": "R-Flow 🇪🇸",
+   "quien": "wilder0201",
+   "discord_id": "1199411927902859437",
+   "msg_id": "1583165848192024627",
+   "cuando": "2026-12-17T16:55:52"
+  },
+  {
+   "servidor": "CEU",
+   "canal": "inscripciones🖊️",
+   "texto": "onzas.s 🇻🇪",
+   "quien": "onzas.s",
+   "discord_id": "345317656288559125",
+   "msg_id": "1583165841250320520",
+   "cuando": "2026-12-17T16:55:50"
+  },
+  {
+   "servidor": "CEU",
+   "canal": "inscripciones🖊️",
+   "texto": "Efe",
+   "quien": "chikaotaku_03124",
+   "discord_id": "1320135304916762695",
+   "msg_id": "1583165820689842368",
+   "cuando": "2026-12-17T16:55:45"
+  },
+  {
+   "servidor": "CEU",
+   "canal": "inscripciones🖊️",
+   "texto": "Trot",
+   "quien": "eresmatrot",
+   "discord_id": "1347663033949880360",
+   "msg_id": "1583165818470924432",
+   "cuando": "2026-12-17T16:55:44"
+  },
+  {
+   "servidor": "CEU",
+   "canal": "inscripciones🖊️",
+   "texto": "onzas.s 🇻🇪",
+   "quien": "onzas.s",
+   "discord_id": "345317656288559125",
+   "msg_id": "1583165379042082837",
+   "cuando": "2026-12-17T16:54:00"
+  },
+  {
+   "servidor": "CEU",
+   "canal": "inscripciones🖊️",
+   "texto": "O.e.p 🇨🇴",
+   "quien": "puto_si_me_mencionas.",
+   "discord_id": "817432890807156756",
+   "msg_id": "1583164304453017685",
+   "cuando": "2026-12-17T16:49:43"
+  },
+  {
+   "servidor": "CEU",
+   "canal": "inscripciones🖊️",
+   "texto": "R-Flow 🇪🇸",
+   "quien": "wilder0201",
+   "discord_id": "1199411927902859437",
+   "msg_id": "1583164264888406148",
+   "cuando": "2026-12-17T16:49:34"
+  },
+  {
+   "servidor": "CEU",
+   "canal": "inscripciones🖊️",
+   "texto": "efe",
+   "quien": "chikaotaku_03124",
+   "discord_id": "1320135304916762695",
+   "msg_id": "1583164242893217854",
+   "cuando": "2026-12-17T16:49:29"
+  },
+  {
+   "servidor": "CEU",
+   "canal": "inscripciones🖊️",
+   "texto": "SHADOW 🇨🇴",
+   "quien": "tenacious_dragon_23394",
+   "discord_id": "1548906948307451906",
+   "msg_id": "1583164245489492180",
+   "cuando": "2026-12-17T16:49:29"
+  },
+  {
+   "servidor": "CEU",
+   "canal": "inscripciones🖊️",
+   "texto": "Trot 🇪🇸",
+   "quien": "eresmatrot",
+   "discord_id": "1347663033949880360",
+   "msg_id": "1583164239965585551",
+   "cuando": "2026-12-17T16:49:28"
+  },
+  {
+   "servidor": "CEU",
+   "canal": "inscripciones🖊️",
+   "texto": "Teito 🇨🇴",
+   "quien": "teitomc.",
+   "discord_id": "1503540314948898937",
+   "msg_id": "1583164241647636612",
+   "cuando": "2026-12-17T16:49:28"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45637,123 +45812,6 @@
    "discord_id": "1512148565890306153",
    "msg_id": "1569379652194271514",
    "cuando": "2026-11-09T15:54:26"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Lrs🇦🇷",
-   "quien": "lrs0378",
-   "discord_id": "1385452830684614697",
-   "msg_id": "1569377533101604865",
-   "cuando": "2026-11-09T15:46:01"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "1200 📨🇨🇱",
-   "quien": "dreamero",
-   "discord_id": "1395903355909570633",
-   "msg_id": "1569375980127260714",
-   "cuando": "2026-11-09T15:39:51"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Fin 🇦🇷",
-   "quien": "finallnme",
-   "discord_id": "1247102577573625856",
-   "msg_id": "1569375945872384091",
-   "cuando": "2026-11-09T15:39:43"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "SHADOW🇨🇴",
-   "quien": "tenacious_dragon_23394",
-   "discord_id": "1548906948307451906",
-   "msg_id": "1569374692492579028",
-   "cuando": "2026-11-09T15:34:44"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Lvel 🇻🇪",
-   "quien": "soycoma__42587",
-   "discord_id": "1241407042195816459",
-   "msg_id": "1569374669704790127",
-   "cuando": "2026-11-09T15:34:38"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Sweet pain🇻🇪",
-   "quien": "a.ssamu",
-   "discord_id": "1550194237549838531",
-   "msg_id": "1569374663690428437",
-   "cuando": "2026-11-09T15:34:37"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Leyenda.X5 🇦🇷",
-   "quien": "microcrack",
-   "discord_id": "1358539185778327612",
-   "msg_id": "1569374655473647689",
-   "cuando": "2026-11-09T15:34:35"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Monet 🇲🇽",
-   "quien": "monet_x.",
-   "discord_id": "1501320596485701642",
-   "msg_id": "1569374634850394243",
-   "cuando": "2026-11-09T15:34:30"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Under🇨🇴",
-   "quien": "ander074883",
-   "discord_id": "1026746712779395113",
-   "msg_id": "1569374622271414314",
-   "cuando": "2026-11-09T15:34:27"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Calíz 🇲🇽 🇲🇽",
-   "quien": "caliz123_",
-   "discord_id": "1546111597343146044",
-   "msg_id": "1569374619314692189",
-   "cuando": "2026-11-09T15:34:26"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "Lrs🇦🇷",
-   "quien": "lrs0378",
-   "discord_id": "1385452830684614697",
-   "msg_id": "1569365310195367977",
-   "cuando": "2026-11-09T14:57:27"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "Calíz 🇲🇽",
-   "quien": "caliz123_",
-   "discord_id": "1546111597343146044",
-   "msg_id": "1569361150162898958",
-   "cuando": "2026-11-09T14:40:55"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "Yeyox",
-   "quien": "yeyox07",
-   "discord_id": "896609871460442142",
-   "msg_id": "1569360580555579393",
-   "cuando": "2026-11-09T14:38:39"
   }
  ]
 }

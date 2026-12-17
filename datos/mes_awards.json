@@ -17018,6 +17018,29 @@
      ],
      "organizador": "@nachonc_",
      "cuentas": {}
+    },
+    "1583163989096136824": {
+     "sv": "CEU",
+     "nombre": "5 VIDAS III",
+     "mo": "2026-12-17T16:48:28Z",
+     "staff": {
+      "jurado": [
+       "alguien"
+      ],
+      "dj": [
+       "Krish el adivino (la revolucion)"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "KRISH",
+       "id": ""
+      }
+     ],
+     "organizador": "KRISH",
+     "cuentas": {
+      "Krish el adivino (la revolucion)": "1513620494199558295"
+     }
     }
    },
    "ver": {
