@@ -3,7 +3,6 @@
  "cortos": [
   "-19bOPsQS6w",
   "10TMZh1WcLY",
-  "1DjOqF7m7jA",
   "2PJj4wKWl8k",
   "5kTjIS3fgEc",
   "79nyrY1qg4o",
@@ -18,6 +17,7 @@
   "PCS_Ir0IBNY",
   "Ruay8MNgAV4",
   "VeDQF_rYTu4",
+  "X_le8Er8a98",
   "ZSubpERXNgw",
   "a-Va_BBxx_M",
   "dzFM6J5I1Vo",
@@ -29,6 +29,7 @@
   "w4RqP96Z6hg",
   "x5MMGliOdnA",
   "x5h7UMW5fL4",
+  "1DjOqF7m7jA",
   "GPNFQE43-Fo",
   "4rn7Jy6TSVc",
   "GhdTIOp-rhc",
@@ -2411,6 +2412,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "X_le8Er8a98",
+    "«Mano, de conocer es venezolano, no le pidamos lo mismo muy» | Makmah vs KZAONE #batallasderap"
+   ],
    [
     "PCS_Ir0IBNY",
     "«Pana? y tú, en coincidencia tienes una pijama de raya» | Pomberito vs Makmah #batallasderap"
@@ -5094,7 +5099,7 @@
   ],
   "PCS_Ir0IBNY": [
    "2026-12-17T20:23:12Z",
-   2
+   6
   ],
   "PFLbVAhUmLQ": [
    "2025-11-30T04:01:41Z",
@@ -5186,7 +5191,7 @@
   ],
   "VeDQF_rYTu4": [
    "2026-12-17T00:24:06Z",
-   10
+   12
   ],
   "WWjRVL1-Eno": [
    "2025-10-18T19:15:54Z",
@@ -5199,6 +5204,10 @@
   "XMdjDkPSQCA": [
    "2026-12-02T17:58:09Z",
    29
+  ],
+  "X_le8Er8a98": [
+   "2026-12-17T22:23:24Z",
+   0
   ],
   "Xl8bE_rbaFU": [
    "2026-12-02T17:58:04Z",
@@ -5522,7 +5531,7 @@
   ],
   "qfZP45XsPfM": [
    "2026-12-16T18:23:26Z",
-   26
+   28
   ],
   "qz4AZbYhYIY": [
    "2025-11-09T01:35:46Z",
@@ -5995,6 +6004,7 @@
    "3UuGupgQ20s"
   ],
   "KZAONE": [
+   "X_le8Er8a98",
    "G25RLbfG_dk",
    "3nzgwyhpcMo",
    "7ukwD5aqiFM",
@@ -6100,6 +6110,7 @@
    "cwYSaukj44k"
   ],
   "Makmah": [
+   "X_le8Er8a98",
    "PCS_Ir0IBNY",
    "wrUPeUkH3-g",
    "kiyYaiFqTzw",
@@ -9140,6 +9151,14 @@
     "Sombra"
    ]
   ],
+  "X_le8Er8a98": [
+   "«Mano, de conocer es venezolano, no le pidamos lo mismo muy» | Makmah vs KZAONE #batallasderap",
+   "DRA",
+   [
+    "Makmah",
+    "KZAONE"
+   ]
+  ],
   "Xa8zpL8uW2I": [
    "CEIM vs RHONNY I FMS WORLD SERIES 2025 Jornada 1 I #FreestyleZone",
    "FRZ",
@@ -11472,5 +11491,5 @@
    ]
   ]
  },
- "visto": "2026-12-17T21:59:05+00:00"
+ "visto": "2026-12-17T22:29:11+00:00"
 }
