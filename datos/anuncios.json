@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-17T00:26:13+00:00",
+ "cuando": "2026-12-17T00:56:11+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4440,7 +4440,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "Drexx la doble X",
+   "autor": "Drexx",
    "staff_cuentas": {},
    "categoria_id": "1469944166137073857"
   },
@@ -4493,7 +4493,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "Drexx la doble X",
+   "autor": "Drexx",
    "staff_cuentas": {},
    "categoria_id": "1469944166137073857"
   },
@@ -4528,7 +4528,7 @@
     "host": [
      "HarukiYamada",
      "Y",
-     "Drexx la doble X"
+     "Drexx"
     ],
     "dj": [
      "Lízeninn"
@@ -4537,7 +4537,7 @@
    "autor": "HarukiYamada",
    "staff_cuentas": {
     "HarukiYamada": "1493416945037611140",
-    "Drexx la doble X": "1150099153238630410",
+    "Drexx": "1150099153238630410",
     "Lízeninn": "1474585358292222015"
    },
    "categoria_id": "1469944166137073857"
