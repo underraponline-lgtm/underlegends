@@ -3523,7 +3523,15 @@
     "ronda": "OCTAVOS"
    }
   ],
-  "respondidas": {},
+  "resp": {
+   "1": {
+    "por": "otro",
+    "t": 1797488626534
+   }
+  },
+  "respondidas": {
+   "1": "Molusco 🇦🇷"
+  },
   "sin_permiso": false,
   "staff_probado": false,
   "sv": "FFA",

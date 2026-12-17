@@ -2640,6 +2640,13 @@
    "cuando": "2026-12-17 12:08 AM ET",
    "por": "el ciclo (R25)",
    "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "discordtieneletrabornagainiv|FFA|16/12|octavos|molusco|zafeyn": {
+   "ganador": "Molusco 🇦🇷",
+   "batalla": "DISCORD TIENE LETRA BORN AGAIN IV · FFA · 16/12 · octavos · Zafeyn🇨🇱 🆚 Molusco 🇦🇷",
+   "cuando": "2026-12-17 1:53 AM ET",
+   "por": "el organizador, con el menú (<@852667585593868288>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
   }
  },
  "anuncios_fuera": {
