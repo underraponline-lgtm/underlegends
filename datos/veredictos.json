@@ -17205,8 +17205,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1797532966550,
-   "ed": 1797532985514,
-   "texto": "`[ OCTAVOS ]`\n⌞GUS+MAKMAH⌝ 🆚 ⌞PCYKA+KEOZZ⌝",
+   "ed": 1797533997330,
+   "texto": "`[ OCTAVOS ]`\n⌞GUS+MAKMAH⌝ 🆚 ⌞PCYKA+KEOZZ⌝\n⌞ARIAXER REYES⌝ 🆚 ⌞DARNBLES METRIODIN⌝ 🆚 ⌞CANAV PREDI⌝",
    "batallas": [
     [
      "OCTAVOS",
@@ -17216,6 +17216,17 @@
      ],
      null,
      "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "OCTAVOS",
+     [
+      "ARIAXER REYES",
+      "DARNBLES METRIODIN",
+      "CANAV PREDI"
+     ],
+     "ARIAXER REYES",
+     "veredicto",
      []
     ]
    ]

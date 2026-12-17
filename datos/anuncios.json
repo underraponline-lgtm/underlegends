@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-17T18:56:38+00:00",
+ "cuando": "2026-12-17T19:18:12+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9250,7 +9250,7 @@
    "fecha": "Hoy",
    "premios": "",
    "staff": {},
-   "autor": "MCDL",
+   "autor": "M4QU1A",
    "staff_cuentas": {},
    "categoria_id": "1540168156914655325"
   },
@@ -9274,7 +9274,7 @@
    "fecha": "Hoy",
    "premios": "",
    "staff": {},
-   "autor": "MCDL",
+   "autor": "M4QU1A",
    "staff_cuentas": {},
    "categoria_id": "1540168156914655325"
   },
@@ -9346,7 +9346,7 @@
    "fecha": "Hoy",
    "premios": "",
    "staff": {},
-   "autor": "MCDL",
+   "autor": "M4QU1A",
    "staff_cuentas": {},
    "categoria_id": "1540168156914655325"
   },
@@ -9825,6 +9825,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "texto": "KEIDER🇻🇪",
+   "quien": "mc.luisito",
+   "discord_id": "1437913232407920770",
+   "msg_id": "1583197555624247438",
+   "cuando": "2026-12-17T19:01:51"
+  },
   {
    "servidor": "ACAD",
    "canal": "📝┇inscripciones-1",
@@ -45815,15 +45824,6 @@
    "discord_id": "1190533574772920391",
    "msg_id": "1569493893966471209",
    "cuando": "2026-11-09T23:28:24"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "《📑》Inscripciones",
-   "texto": "O.E.P 🇨🇴",
-   "quien": "puto_si_me_mencionas.",
-   "discord_id": "817432890807156756",
-   "msg_id": "1569493883946274928",
-   "cuando": "2026-11-09T23:28:21"
   }
  ]
 }
