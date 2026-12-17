@@ -810,12 +810,24 @@
   "1582898880834576514": {
    "t": "2026-12-16T23:15",
    "como": "pedido",
-   "run": 49940734641
+   "run": 49940734641,
+   "res": "mal",
+   "listos": 0,
+   "causa": "frenados",
+   "espera": "610a13d7b10e88fd322c34bc23735553fd4dac9e",
+   "falla": "el único short, frenado por los revisores (0 por la letra, 1 por el video): vuelve a probar sola cuando cambie el código",
+   "avisado": true,
+   "dia": "2026-12-16"
   }
  },
- "partes": {},
+ "partes": {
+  "2026-12-16": {
+   "c": "1550799370641875045",
+   "m": "1582923442200780871"
+  }
+ },
  "motor": {
-  "run": 49930865227,
+  "run": 49940734641,
   "sha": "610a13d7b10e88fd322c34bc23735553fd4dac9e"
  }
 }
