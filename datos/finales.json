@@ -3482,5 +3482,78 @@
   "sv": "LKR",
   "t_pregunta": ""
  },
+ "1582941774731542563": {
+  "autor": "1471344428064178248",
+  "canal": "1487207377601040516",
+  "canal_pregunta": "1487207377601040516",
+  "cuando": "2026-12-17T02:05:28.732000+00:00",
+  "donde": "llave",
+  "evento": "DISCORD TIENE LETRA BORN AGAIN IV",
+  "fecha": "16/12",
+  "llave": "1582941774731542563",
+  "pregunta": "1582999526036340917",
+  "preguntada": "2026-12-17 12:54 AM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "trapmaloy 🇷🇺",
+     "Alefh 🇲🇽"
+    ],
+    "ronda": "OCTAVOS"
+   },
+   {
+    "lados": [
+     "Zafeyn🇨🇱",
+     "Molusco 🇦🇷"
+    ],
+    "ronda": "OCTAVOS"
+   },
+   {
+    "lados": [
+     "Guess 🇦🇷",
+     "tam🇻🇪"
+    ],
+    "ronda": "OCTAVOS"
+   },
+   {
+    "lados": [
+     "Julda🇨🇴",
+     "Nc🇰🇷"
+    ],
+    "ronda": "OCTAVOS"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": false,
+  "staff_probado": false,
+  "sv": "FFA",
+  "t_pregunta": "2026-12-17T05:54:58+00:00"
+ },
+ "1582951558998528042": {
+  "autor": "1548906948307451906",
+  "canal": "1558611505040064607",
+  "canal_pregunta": "",
+  "cuando": "2026-12-17T02:44:21.483000+00:00",
+  "donde": "",
+  "evento": "(sin titulo)",
+  "fecha": "16/12",
+  "llave": "1582951558998528042",
+  "pregunta": "",
+  "preguntada": "2026-12-17 12:54 AM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "Monet 🇲🇽",
+     "Last🇺🇾🇪🇸"
+    ],
+    "ronda": "FINAL"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": true,
+  "staff_probado": true,
+  "sv": "LKR",
+  "t_pregunta": ""
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }
