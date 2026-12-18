@@ -5886,6 +5886,110 @@
    ]
   ]
  },
+ "158312028": {
+  "dia": "2026-12-18",
+  "escala": "4-7",
+  "fecha": "18/12",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1583601501958312028"
+  ],
+  "n": 158312028,
+  "nombre": "Batalla 1",
+  "ns": 1,
+  "participantes": 7,
+  "personas": 6,
+  "pide": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Monet",
+       "Player"
+      ],
+      "Monet",
+      ""
+     ],
+     [
+      [
+       "hvnzo",
+       "Julda"
+      ],
+      "hvnzo",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Monet",
+       "Dios"
+      ],
+      "Monet",
+      ""
+     ],
+     [
+      [
+       "Fin",
+       "hvnzo"
+      ],
+      "Fin",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Monet",
+       "Fin"
+      ],
+      "Monet",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "Monet",
+    "Campeón",
+    0
+   ],
+   [
+    "Fin",
+    "Subcampeón",
+    0
+   ],
+   [
+    "Dios",
+    "Semifinal",
+    0
+   ],
+   [
+    "hvnzo",
+    "Semifinal",
+    0
+   ],
+   [
+    "Julda",
+    "Cuartos",
+    0
+   ],
+   [
+    "Player",
+    "Cuartos",
+    0
+   ]
+  ]
+ },
  "158585405": {
   "dia": "2026-10-22",
   "escala": "8-15",
