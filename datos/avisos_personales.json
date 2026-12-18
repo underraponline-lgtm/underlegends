@@ -565,7 +565,8 @@
 },
 "1260397451148394587": {
 "cs": [
-"servidor"
+"servidor",
+"temporada"
 ],
 "rg": ""
 },
@@ -621,6 +622,7 @@
 },
 "1283642314517909517": {
 "cs": [
+"competitivo",
 "pais",
 "servidor",
 "temporada"

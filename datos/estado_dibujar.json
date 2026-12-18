@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-18T05:40:22Z",
+ "cuando": "2026-12-18T19:24:53Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 1778.8,
+ "dur_s": 720.2,
  "pasos": [
   {
    "n": "2f",
@@ -15,79 +15,79 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.1
+   "s": 1.0
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.5
+   "s": 0.6
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 17.2
+   "s": 15.3
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 39.0
+   "s": 18.3
   },
   {
    "n": "5",
-   "que": "tanda 1 de 1 · 18 persona(s)",
+   "que": "tanda 1 de 1 · 9 persona(s)",
    "ok": true,
-   "s": 1479.0
+   "s": 417.3
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 158.8
+   "s": 197.5
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 81.6
+   "s": 68.8
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "806",
-  "nombre": "LIGA FENIX",
-  "sv": "UFLUC",
-  "dia": "2026-12-17"
+  "n": "807",
+  "nombre": "(sin titulo)",
+  "sv": "LKR",
+  "dia": "2026-11-20"
  },
  "cuotas": {
   "kv": {
-   "write": 299,
-   "read": 12443
+   "write": 447,
+   "read": 20862
   },
   "objeto": {
-   "leidas": 1672098,
-   "escritas": 21164,
-   "pedidos": 11177
+   "leidas": 2921242,
+   "escritas": 40689,
+   "pedidos": 22511
   },
   "worker": {
-   "pedidos": 25913,
+   "pedidos": 26009,
    "errores": 0,
-   "sub": 33597,
+   "sub": 33433,
    "cortados": 0,
-   "p50_ms": 1.26,
-   "p99_ms": 19.71,
+   "p50_ms": 1.24,
+   "p99_ms": 19.31,
    "cpu": {
-    "total": 59153,
-    "objeto_10": 2649,
-    "worker_10": 1507
+    "total": 59030,
+    "objeto_10": 2569,
+    "worker_10": 1404
    }
   },
   "r2": {
-   "objetos": 22796,
-   "gb": 4.211,
-   "ts": 1797553452
+   "objetos": 23024,
+   "gb": 4.592,
+   "ts": 1797621916
   }
  }
 }
