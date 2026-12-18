@@ -3650,5 +3650,31 @@
   "sv": "UFLUC",
   "t_pregunta": "2026-12-18T01:53:49+00:00"
  },
+ "1583556200208007191": {
+  "autor": "817432890807156756",
+  "canal": "1309234583023124531",
+  "canal_pregunta": "",
+  "cuando": "2026-12-18T18:46:59.181000+00:00",
+  "donde": "",
+  "evento": "Opening Especial Pashion 5",
+  "fecha": "18/12",
+  "llave": "1583556200208007191",
+  "pregunta": "",
+  "preguntada": "2026-12-18 5:25 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "FIN 🏳️‍⚧",
+     "Julda 🇨🇴"
+    ],
+    "ronda": "FINAL"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": true,
+  "staff_probado": true,
+  "sv": "ACAD",
+  "t_pregunta": ""
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }
