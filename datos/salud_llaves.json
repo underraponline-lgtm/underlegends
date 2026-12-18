@@ -10,7 +10,7 @@
   "esperan": 44,
   "esperan_campeon": 23
  },
- "cuando": "2026-12-18T05:28:47Z",
+ "cuando": "2026-12-18T20:58:50Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -32,7 +32,7 @@
    "Gestionar servidor (contar quién entra por la invitación)"
   ]
  },
- "permisos_cuando": "2026-12-17T20:28:48Z",
+ "permisos_cuando": "2026-12-18T20:58:50Z",
  "semanas": [
   {
    "abierta": 8,
