@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-18T18:42:01+00:00",
+ "cuando": "2026-12-18T18:57:03+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9881,6 +9881,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "texto": "wil",
+   "quien": "wily8583",
+   "discord_id": "524743091165462557",
+   "msg_id": "1583557096056684785",
+   "cuando": "2026-12-18T18:50:32"
+  },
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "texto": "MarTyneZz 🇺🇾",
+   "quien": "martinez4080",
+   "discord_id": "756958777126682674",
+   "msg_id": "1583556267228536837",
+   "cuando": "2026-12-18T18:47:15"
+  },
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "texto": "nc🇮🇶",
+   "quien": "nc02467",
+   "discord_id": "1574183742329852005",
+   "msg_id": "1583555677878485064",
+   "cuando": "2026-12-18T18:44:54"
+  },
   {
    "servidor": "ACAD",
    "canal": "📝┇inscripciones-1",
@@ -45853,33 +45880,6 @@
    "discord_id": "1538896358679908437",
    "msg_id": "1569586095362940950",
    "cuando": "2026-11-10T05:34:46"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Trelok 🇨🇴",
-   "quien": "fibonacci_______________",
-   "discord_id": "597257327464284163",
-   "msg_id": "1569585859093725285",
-   "cuando": "2026-11-10T05:33:50"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "romeo🇲🇽",
-   "quien": "jadiel_official",
-   "discord_id": "1283642314517909517",
-   "msg_id": "1569585520462270597",
-   "cuando": "2026-11-10T05:32:29"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Phobia 🇲🇽",
-   "quien": "fobosrap17",
-   "discord_id": "721593404726968451",
-   "msg_id": "1569585440284090439",
-   "cuando": "2026-11-10T05:32:10"
   }
  ]
 }
