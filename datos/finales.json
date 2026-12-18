@@ -3604,5 +3604,38 @@
   "sv": "ACAD",
   "t_pregunta": ""
  },
+ "1583256648636694700": {
+  "autor": "1520281483309224017",
+  "canal": "1540440885471477832",
+  "canal_pregunta": "1540440885471477832",
+  "cuando": "2026-12-17T22:56:40.521000+00:00",
+  "donde": "llave",
+  "evento": "LIGA FENIX",
+  "fecha": "17/12",
+  "llave": "1583256648636694700",
+  "pregunta": "1583301228459196447",
+  "preguntada": "2026-12-17 8:53 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "Thaniel🇻🇪",
+     "MaYeuTyK 🇺🇾"
+    ],
+    "ronda": "FINAL"
+   },
+   {
+    "lados": [
+     "Makmah 🇻🇪",
+     "Cinexfilo🇻🇪 + Last🇺🇾"
+    ],
+    "ronda": "CUARTOS"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": false,
+  "staff_probado": false,
+  "sv": "UFLUC",
+  "t_pregunta": "2026-12-18T01:53:49+00:00"
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }

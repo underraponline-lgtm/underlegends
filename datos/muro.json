@@ -385,8 +385,8 @@
 "temporada"
 ]
 },
-"mats": {
-"rg": "A",
+"vilca": {
+"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -394,8 +394,8 @@
 "temporada"
 ]
 },
-"vilca": {
-"rg": "C",
+"mats": {
+"rg": "A",
 "c": [
 "competitivo",
 "pais",
@@ -1212,11 +1212,11 @@
 "temporada"
 ]
 },
-"hotaruadeyemi": {
+"ceim": {
 "rg": "",
 "c": []
 },
-"ceim": {
+"hotaruadeyemi": {
 "rg": "",
 "c": []
 },
@@ -8917,10 +8917,10 @@
 "a": 390
 },
 {
-"n": "Showsero🇵🇪",
-"k": "",
-"de": 625,
-"a": 604
+"n": "Céim",
+"k": "ceim",
+"de": 356,
+"a": 337
 }
 ],
 "sorpresas": [

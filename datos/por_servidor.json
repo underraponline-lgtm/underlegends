@@ -3929,6 +3929,7 @@
     "pts": 61862,
     "racha": "2/2",
     "tg": {
+     "dv": true,
      "fin": 2
     }
    }
@@ -17887,20 +17888,6 @@
     "racha": "0/0"
    }
   },
-  "Showsero🇵🇪": {
-   "FRZ": {
-    "duelos": "0/1",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 43,
-    "pod": 0,
-    "pts": 6750,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
   "Siaek": {
    "WOF": {
     "duelos": "",
@@ -19898,12 +19885,12 @@
     "racha": "0/0"
    },
    "FRZ": {
-    "duelos": "0/2",
-    "ev": 2,
+    "duelos": "0/3",
+    "ev": 3,
     "oro": 0,
-    "ovr": 43,
+    "ovr": 44,
     "pod": 0,
-    "pts": 10050,
+    "pts": 16800,
     "racha": "0/0"
    },
    "LKR": {

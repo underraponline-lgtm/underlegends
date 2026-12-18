@@ -287,7 +287,7 @@
    "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
    "g": "1489848581203689535",
    "pub": 1797553105321,
-   "ed": 1797557633766,
+   "ed": 1797558373474,
    "n": 7,
    "vidas": 5,
    "ronda": "5 vidas",
@@ -441,9 +441,18 @@
       "ARTEZZY",
       "VILCA"
      ],
-     "",
-     "",
+     "VILCA",
+     "votos 1–0",
      "1583296214533935198"
+    ],
+    [
+     [
+      "VILCA",
+      "DIOS"
+     ],
+     "VILCA",
+     "votos 1–0",
+     "1583297612314976430"
     ]
    ],
    "terminada": false
@@ -15301,6 +15310,28 @@
    "pub": 1797557357891,
    "a": "VILCA",
    "b": "SIN LIMITES",
+   "ganador": "VILCA",
+   "votos": "1–0"
+  },
+  "1583296214533935198": {
+   "id": "1583296214533935198",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1797557633766,
+   "a": "ARTEZZY",
+   "b": "VILCA",
+   "ganador": "VILCA",
+   "votos": "1–0"
+  },
+  "1583297612314976430": {
+   "id": "1583297612314976430",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1797557967023,
+   "a": "VILCA",
+   "b": "DIOS",
    "ganador": "VILCA",
    "votos": "1–0"
   }

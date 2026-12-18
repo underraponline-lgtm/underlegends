@@ -2248,11 +2248,19 @@
      ],
      [
       [
-       "Artezzy",
-       "Vilca"
+       "Vilca",
+       "Artezzy"
       ],
-      "",
-      "batalla 17 · sin ganador: ningún juez votó con texto"
+      "Vilca",
+      "batalla 17 · votos 1–0"
+     ],
+     [
+      [
+       "Vilca",
+       "Dios"
+      ],
+      "Vilca",
+      "batalla 18 · votos 1–0"
      ]
     ],
     "r": "5 vidas"
@@ -2272,17 +2280,17 @@
     0
    ],
    [
+    "Vilca",
+    "En pie",
+    0
+   ],
+   [
     "Artezzy",
     "En pie",
     0
    ],
    [
     "Dios",
-    "En pie",
-    0
-   ],
-   [
-    "Vilca",
     "En pie",
     0
    ],
