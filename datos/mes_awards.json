@@ -17090,6 +17090,26 @@
      ],
      "organizador": "@Cu?",
      "cuentas": {}
+    },
+    "1583280228841693269": {
+     "sv": "FRZ",
+     "nombre": "RED BULL FINAL NACIONAL SUDAMERICA",
+     "mo": "2026-12-18T00:30:22Z",
+     "staff": {
+      "jurado": [
+       "ajoel"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "ajoel",
+       "id": "563072268830244864"
+      }
+     ],
+     "organizador": "@ajoel",
+     "cuentas": {
+      "ajoel": "563072268830244864"
+     }
     }
    },
    "ver": {
@@ -17533,6 +17553,11 @@
       "",
       "Artezzy",
       "h6itam29"
+     ],
+     "1508623564285149357": [
+      "🇵🇪 | Sin Limites",
+      "SIN LIMITES",
+      "sinlimites2026"
      ]
     }
    }
