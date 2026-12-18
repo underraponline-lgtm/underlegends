@@ -287,7 +287,7 @@
    "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
    "g": "1489848581203689535",
    "pub": 1797553105321,
-   "ed": 1797556877461,
+   "ed": 1797557633766,
    "n": 7,
    "vidas": 5,
    "ronda": "5 vidas",
@@ -417,6 +417,33 @@
      "DIOS",
      "votos 1–0",
      "1583292865247711364"
+    ],
+    [
+     [
+      "VILCA",
+      "DIOS"
+     ],
+     "VILCA",
+     "votos 1–0",
+     "1583294575961964627"
+    ],
+    [
+     [
+      "VILCA",
+      "SIN LIMITES"
+     ],
+     "VILCA",
+     "votos 1–0",
+     "1583295057430188033"
+    ],
+    [
+     [
+      "ARTEZZY",
+      "VILCA"
+     ],
+     "",
+     "",
+     "1583296214533935198"
     ]
    ],
    "terminada": false
@@ -15254,80 +15281,31 @@
    "b": "DIOS",
    "ganador": "DIOS",
    "votos": "1–0"
+  },
+  "1583294575961964627": {
+   "id": "1583294575961964627",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1797557243100,
+   "a": "VILCA",
+   "b": "DIOS",
+   "ganador": "VILCA",
+   "votos": "1–0"
+  },
+  "1583295057430188033": {
+   "id": "1583295057430188033",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1797557357891,
+   "a": "VILCA",
+   "b": "SIN LIMITES",
+   "ganador": "VILCA",
+   "votos": "1–0"
   }
  },
  "llaves": {
-  "1575684970842685583": {
-   "id": "1575684970842685583",
-   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
-   "g": "1469009547971526659",
-   "canal": "1498009509036163173",
-   "pub": 1795742971860,
-   "ed": 1795746966191,
-   "texto": "`[ OCTAVOS ]`\n`[ CUARTOS ]`\n⌞XCLUSIVO🇻🇪⌝ 🆚 ⌞EVANGELINE🇧🇴⌝\n⌞SOUL B🇨🇱⌝ 🆚 ⌞SAKRO🇨🇱⌝\n⌞SOSA🇦🇷⌝ 🆚 ⌞ADRIAGNER 🇳🇮⌝\n`[ SEMIFINALES ]`\n⌞SAKRO🇨🇱⌝ 🆚 ⌞XCLUSIVO🇻🇪⌝\n⌞SOSA🇦🇷⌝ 🆚 ⌞MASINO🇨🇱⌝\n`[ FINAL ]`\n⌞SAKRO🇨🇱⌝ 🆚 ⌞SOSA🇦🇷⌝",
-   "batallas": [
-    [
-     "CUARTOS",
-     [
-      "XCLUSIVO🇻🇪",
-      "EVANGELINE🇧🇴"
-     ],
-     "XCLUSIVO🇻🇪",
-     "veredicto",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "SOUL B🇨🇱",
-      "SAKRO🇨🇱"
-     ],
-     "SAKRO🇨🇱",
-     "veredicto",
-     []
-    ],
-    [
-     "CUARTOS",
-     [
-      "SOSA🇦🇷",
-      "ADRIAGNER 🇳🇮"
-     ],
-     "SOSA🇦🇷",
-     "veredicto",
-     []
-    ],
-    [
-     "SEMIFINALES",
-     [
-      "SAKRO🇨🇱",
-      "XCLUSIVO🇻🇪"
-     ],
-     "SAKRO🇨🇱",
-     "veredicto",
-     []
-    ],
-    [
-     "SEMIFINALES",
-     [
-      "SOSA🇦🇷",
-      "MASINO🇨🇱"
-     ],
-     "SOSA🇦🇷",
-     "veredicto",
-     []
-    ],
-    [
-     "FINAL",
-     [
-      "SAKRO🇨🇱",
-      "SOSA🇦🇷"
-     ],
-     "SAKRO🇨🇱",
-     "veredicto",
-     []
-    ]
-   ]
-  },
   "1575751986316312597": {
    "id": "1575751986316312597",
    "sv": "[FFA] Freestyle For All 👾",

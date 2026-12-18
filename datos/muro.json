@@ -692,6 +692,14 @@
 "rg": "C",
 "c": []
 },
+"mtz": {
+"rg": "B",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "mcarepa": {
 "rg": "",
 "c": [
@@ -762,14 +770,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"mtz": {
-"rg": "B",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -878,6 +878,10 @@
 },
 "eclipsito": {
 "rg": "D",
+"c": []
+},
+"mrkude": {
+"rg": "",
 "c": []
 },
 "thaniel": {
@@ -1069,10 +1073,6 @@
 "rg": "",
 "c": []
 },
-"mrkude": {
-"rg": "",
-"c": []
-},
 "tmaxturbopn": {
 "rg": "",
 "c": [
@@ -1213,6 +1213,10 @@
 ]
 },
 "hotaruadeyemi": {
+"rg": "",
+"c": []
+},
+"ceim": {
 "rg": "",
 "c": []
 },
@@ -8853,8 +8857,8 @@
 "tipo": "resnoche",
 "t": "2026-12-18T08:00:00Z",
 "dia": "2026-12-17",
-"eventos": 1,
-"part": 8,
+"eventos": 2,
+"part": 16,
 "campeones": [
 {
 "ev": "REGIONAL LA HABANA CARIMEX T2",
@@ -8864,6 +8868,17 @@
 [
 "> Force 🇲🇽",
 ""
+]
+]
+},
+{
+"ev": "- RED BULL SUDAMÉRICA -",
+"sv": "FRZ",
+"ll": 805,
+"quien": [
+[
+"Céim",
+"ceim"
 ]
 ]
 }
@@ -8876,24 +8891,36 @@
 "ev": 1
 },
 {
-"n": "> Shaggy 🇵🇷",
-"k": "",
-"pts": 5000,
+"n": "Céim",
+"k": "ceim",
+"pts": 7500,
 "ev": 1
 },
 {
-"n": "Monet",
-"k": "monet",
-"pts": 4000,
+"n": "> Shaggy 🇵🇷",
+"k": "",
+"pts": 5000,
 "ev": 1
 }
 ],
 "suben": [
 {
+"n": "Howlz",
+"k": "",
+"de": 229,
+"a": 160
+},
+{
 "n": "> Force 🇲🇽",
 "k": "",
 "de": 450,
 "a": 390
+},
+{
+"n": "Showsero🇵🇪",
+"k": "",
+"de": 625,
+"a": 604
 }
 ],
 "sorpresas": [
@@ -8903,6 +8930,13 @@
 "que": "primer",
 "ev": "REGIONAL LA HABANA CARIMEX T2",
 "desde": 450
+},
+{
+"n": "Céim",
+"k": "ceim",
+"que": "primer",
+"ev": "- RED BULL SUDAMÉRICA -",
+"desde": 356
 }
 ]
 }
@@ -9033,7 +9067,7 @@
 "caliz": 0,
 "dominick": 0,
 "mathhias": 0,
-"tøkiø": 2,
+"tøkiø": 0,
 "mayeutyk": 0,
 "dyzz": 0,
 "mats": 6,
@@ -9200,7 +9234,7 @@
 "agentesombra": 0,
 "martoar": 1,
 "liam": 0,
-"mrkude": 1,
+"mrkude": 0,
 "inku": 1,
 "joshu": 2,
 "volk": 1,
@@ -9223,7 +9257,8 @@
 "mcglock": 0,
 "luzzano": 1,
 "sami": 1,
-"zanti": 1
+"zanti": 1,
+"ceim": 2
 },
 "sem": {
 "id": "2026-12-14",

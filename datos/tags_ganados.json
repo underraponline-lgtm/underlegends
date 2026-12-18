@@ -3634,11 +3634,33 @@
   }
  },
  "ceim": {
+  "servidor": {
+   "⚔️ DUELISTA": [
+    "⚔️ DUELISTA",
+    "t1",
+    1797558661221
+   ],
+   "🏅 PODIOS": [
+    "🏅 PODIOS",
+    "t1",
+    1797558661221
+   ],
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1797558661221
+   ]
+  },
   "temporada": {
    "🌱 PROMESA": [
     "🌱 PROMESA",
     "t1",
     1796518165208
+   ],
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1797558661221
    ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
@@ -8578,6 +8600,15 @@
     "🥉 AL PODIO",
     "t1",
     1793029252929
+   ]
+  }
+ },
+ "howlz": {
+  "temporada": {
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1797558661221
    ]
   }
  },
@@ -14640,6 +14671,11 @@
     "📈 EN ASCENSO",
     "t1",
     1794470716773
+   ],
+   "🔟 DOBLE DÍGITO": [
+    "🔟 DOBLE DÍGITO",
+    "t1",
+    1797558661221
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",

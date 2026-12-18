@@ -84559,5 +84559,149 @@
   "ver": {
    "v": 1
   }
+ },
+ "805": {
+  "dia": "2026-12-17",
+  "escala": "8-15",
+  "fecha": "17/12",
+  "links": [
+   "https://discord.com/channels/838593179187544064/838595860275003402/1583280748419350661"
+  ],
+  "n": 805,
+  "nombre": "- RED BULL SUDAMÉRICA -",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Molt",
+       "TøKīØ🦠🧠"
+      ],
+      "Molt",
+      ""
+     ],
+     [
+      [
+       "Howlz",
+       "Showsero🇵🇪"
+      ],
+      "Howlz",
+      ""
+     ],
+     [
+      [
+       "MTZ",
+       "Sin Limites"
+      ],
+      "MTZ",
+      ""
+     ],
+     [
+      [
+       "Céim",
+       "Mr.Kude"
+      ],
+      "Céim",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Howlz",
+       "Molt"
+      ],
+      "Howlz",
+      ""
+     ],
+     [
+      [
+       "Céim",
+       "MTZ"
+      ],
+      "Céim",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "MTZ",
+       "Molt"
+      ],
+      "MTZ",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "Céim",
+       "Howlz"
+      ],
+      "Céim",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FRZ",
+  "tabla": [
+   [
+    "Céim",
+    "Campeón",
+    7500
+   ],
+   [
+    "Howlz",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "MTZ",
+    "Tercero",
+    4000
+   ],
+   [
+    "Molt",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Mr.Kude",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Showsero🇵🇪",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    2000
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 52,
+   "v": 1
+  }
  }
 }

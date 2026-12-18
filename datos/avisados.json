@@ -79105,5 +79105,149 @@
    ]
   ],
   "v": 2
+ },
+ "805": {
+  "antes": {
+   "Céim": [
+    357,
+    213,
+    true
+   ],
+   "Howlz": [
+    229,
+    546,
+    false
+   ],
+   "MTZ": [
+    79,
+    99,
+    false
+   ],
+   "Molt": [
+    174,
+    312,
+    false
+   ],
+   "Mr.Kude": [
+    329,
+    144,
+    true
+   ],
+   "Sin Limites": [
+    26,
+    26,
+    false
+   ],
+   "TøKīØ🦠🧠": [
+    35,
+    37,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Molt",
+    "TøKīØ🦠🧠",
+    "Molt"
+   ],
+   [
+    "Howlz",
+    "Showsero🇵🇪",
+    "Howlz"
+   ],
+   [
+    "MTZ",
+    "Sin Limites",
+    "MTZ"
+   ],
+   [
+    "Céim",
+    "Mr.Kude",
+    "Céim"
+   ],
+   [
+    "Howlz",
+    "Molt",
+    "Howlz"
+   ],
+   [
+    "Céim",
+    "MTZ",
+    "Céim"
+   ],
+   [
+    "MTZ",
+    "Molt",
+    "MTZ"
+   ],
+   [
+    "Céim",
+    "Howlz",
+    "Céim"
+   ]
+  ],
+  "ev_antes": {
+   "Céim": 2,
+   "Howlz": 1,
+   "MTZ": 12,
+   "Molt": 8,
+   "Mr.Kude": 9,
+   "Sin Limites": 66,
+   "TøKīØ🦠🧠": 25
+  },
+  "fecha": "17/12",
+  "noche": true,
+  "nombre": "- RED BULL SUDAMÉRICA -",
+  "num": 805,
+  "participantes": 8,
+  "sello": {
+   "Céim": ""
+  },
+  "sv": "FRZ",
+  "t": "2026-12-18T01:39:22Z",
+  "tabla": [
+   [
+    "Céim",
+    "Campeón",
+    7500
+   ],
+   [
+    "Howlz",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "MTZ",
+    "Tercero",
+    4000
+   ],
+   [
+    "Molt",
+    "Cuarto",
+    3000
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Showsero🇵🇪",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mr.Kude",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }
