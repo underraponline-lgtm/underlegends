@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-18T18:57:03+00:00",
+ "cuando": "2026-12-18T19:26:46+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9610,6 +9610,24 @@
  ],
  "oficiales": [
   {
+   "servidor": "FFA",
+   "canal": "✦⚡—novedades",
+   "tit": "🎤🔥 ¡FREESTYLE FOR ALL BUSCA NUEVOS HOSTS! 🔥🎤",
+   "tx": "👑 ¿Tienes buena voz, carisma y facilidad para conectar con el público? ¿Te gustaría ser quien le dé vida y emoción a cada competencia? ¡Esta oportunidad es para ti! 💜 Estamos buscando personas con actitud, energía y comp",
+   "cuando": "2026-12-18T19:06:02",
+   "msg_id": "1583560996423864470",
+   "link": "https://discord.com/channels/1468472442925092958/1575472914764140554/1583560996423864470"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「🔔」ANUNCIOS",
+   "tit": "TABLA DE LA JORNADA 5",
+   "tx": "¡NO OLVIDEN SEGUIRNOS EN INSTAGRAM!",
+   "cuando": "2026-12-18T19:05:02",
+   "msg_id": "1583560742911869020",
+   "link": "https://discord.com/channels/1300152346189496330/1394902437990629437/1583560742911869020"
+  },
+  {
    "servidor": "LKR",
    "canal": "╔📢FMS-Anuncios",
    "tit": "con tongos y todo no le sacaron el campeonato",
@@ -9790,15 +9808,6 @@
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1581843859103817728"
   },
   {
-   "servidor": "FFA",
-   "canal": "✦📢—anuncios",
-   "tit": "🍺🔥 HEINEKEN FREE | FECHA 3 🔥🍺",
-   "tx": "¡Finalizó la tercera jornada (Multiverse) y Park-Ji Sung se dispara en el liderato! 🏆 PODIO Y DESTACADOS DE LA FECHA 3 🥇 Campeón: Park-Ji Sung 🇰🇷 (+11 pts) 🥈 Subcampeón: agus 🇦🇷 (+8 pts) ⭐ MVP de la Fecha: Nemi 🇦🇷 (+1 pt",
-   "cuando": "2026-12-12T16:35:46",
-   "msg_id": "1581348852487815201",
-   "link": "https://discord.com/channels/1468472442925092958/1468478722884501709/1581348852487815201"
-  },
-  {
    "servidor": "CH",
    "canal": "📢—anuncios",
    "tit": "MULTIVERSE inscripción individual, duos, o tríos , abro en 20 minutos",
@@ -9869,18 +9878,36 @@
    "cuando": "2026-12-05T05:09:09",
    "msg_id": "1578639344397451384",
    "link": "https://discord.com/channels/1074328197400887388/1081721420373041264/1578639344397451384"
-  },
-  {
-   "servidor": "DRA",
-   "canal": "🛩️ ̊┊anuncios",
-   "tit": "Hola muchas gracias por la recepcion que estamos teniendo, el servidor no esta al 100% en ",
-   "tx": "",
-   "cuando": "2026-12-03T23:00:35",
-   "msg_id": "1578184202313007195",
-   "link": "https://discord.com/channels/841017460341604382/1578183923530207303/1578184202313007195"
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "texto": "Liberia🇱🇷",
+   "quien": "malasiafighter",
+   "discord_id": "1357796427191029932",
+   "msg_id": "1583565469976231979",
+   "cuando": "2026-12-18T19:23:49"
+  },
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "texto": "onzas.s 🇻🇪",
+   "quien": "onzas.s",
+   "discord_id": "345317656288559125",
+   "msg_id": "1583562570223190118",
+   "cuando": "2026-12-18T19:12:17"
+  },
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "texto": "Ruvick 🇨🇴",
+   "quien": "soy_rubick_96712",
+   "discord_id": "1399489326701871164",
+   "msg_id": "1583560309677756467",
+   "cuando": "2026-12-18T19:03:18"
+  },
   {
    "servidor": "ACAD",
    "canal": "📝┇inscripciones-1",
@@ -45853,33 +45880,6 @@
    "discord_id": "921617312728109167",
    "msg_id": "1569586627024523275",
    "cuando": "2026-11-10T05:36:53"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "ghostface killa🇾🇹",
-   "quien": "crakero_crew_1312",
-   "discord_id": "1374555884868337738",
-   "msg_id": "1569586351509078087",
-   "cuando": "2026-11-10T05:35:47"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "mr still ballin 🇳🇴",
-   "quien": "imstillplayin",
-   "discord_id": "794200141023412244",
-   "msg_id": "1569586277118906459",
-   "cuando": "2026-11-10T05:35:29"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "yinn 🇲🇦",
-   "quien": "yinnmtz",
-   "discord_id": "1538896358679908437",
-   "msg_id": "1569586095362940950",
-   "cuando": "2026-11-10T05:34:46"
   }
  ]
 }
