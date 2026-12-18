@@ -156,7 +156,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "01ca0979e73b2423",
+ "info_h": "0da1a6d56abb2174",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "d57d32e0d8918924",
@@ -343,13 +343,13 @@
    "titulo": "[FRE] FMS Argentina"
   },
   "lkr-champions-league": {
-   "firma": "4d07a0b8f302a7c1",
+   "firma": "2a681398209d1049",
    "hilo": "1580729889902825548",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrchampionsleague-3f8e581af8.png",
-   "img_h": "3f8e581af8",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrchampionsleague-6d035d13d0.png",
+   "img_h": "6d035d13d0",
    "mas": [],
    "msg": "1580729889902825548",
-   "t": "2026-12-16T03:37:29Z",
+   "t": "2026-12-18T20:36:06Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
@@ -639,13 +639,13 @@
    "titulo": "[FVS] Freestyle Versus"
   },
   "LKR": {
-   "firma": "0050bb2e0c204b04",
+   "firma": "25f99de59abc67ee",
    "hilo": "1576365597137182881",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/lkr-0b1f17777a.png",
    "img_h": "0b1f17777a",
    "mas": [],
    "msg": "1576365597137182881",
-   "t": "2026-12-18T06:03:50Z",
+   "t": "2026-12-18T20:36:08Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -734,5 +734,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-18T19:36:43Z"
+ "t": "2026-12-18T20:36:09Z"
 }

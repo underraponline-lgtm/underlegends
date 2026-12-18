@@ -4,7 +4,6 @@
   "-19bOPsQS6w",
   "10TMZh1WcLY",
   "2PJj4wKWl8k",
-  "5kTjIS3fgEc",
   "7UfimtGYHZc",
   "BSuwmPz1ugo",
   "CVa50tzmpfI",
@@ -23,12 +22,14 @@
   "a-Va_BBxx_M",
   "dzFM6J5I1Vo",
   "fmZaylJK29U",
+  "jWDSCsGIZik",
   "mU_3Ki9ah7A",
   "pU6527iVFqU",
   "qfZP45XsPfM",
   "w4RqP96Z6hg",
   "x5MMGliOdnA",
   "x5h7UMW5fL4",
+  "5kTjIS3fgEc",
   "IlQp20nHneU",
   "79nyrY1qg4o",
   "HhlIbbuwYvM",
@@ -2416,6 +2417,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "jWDSCsGIZik",
+    "«Galería de fotos es que yo tengo en este recinto» | Howlz vs Vilca #batallasderap #freestyle"
+   ],
    [
     "Q53g1HzZZOc",
     "«No es verdad porque yo vengo de la plaza donde hay» | Molt vs TøKīØ #batallasderap #freestyle"
@@ -5111,7 +5116,7 @@
   ],
   "N3FEUlrEb9o": [
    "2026-12-17T18:23:52Z",
-   40
+   47
   ],
   "NXaqIr4dx0A": [
    "2025-04-30T14:21:25Z",
@@ -5243,7 +5248,7 @@
   ],
   "X_le8Er8a98": [
    "2026-12-17T22:23:24Z",
-   16
+   20
   ],
   "Xl8bE_rbaFU": [
    "2026-12-02T17:58:04Z",
@@ -5476,6 +5481,10 @@
   "jUr6wYE_Amw": [
    "2025-11-21T21:23:46Z",
    719
+  ],
+  "jWDSCsGIZik": [
+   "2026-12-18T20:23:31Z",
+   0
   ],
   "jlrB11-Fi4c": [
    "2026-12-12T05:23:54Z",
@@ -5981,6 +5990,9 @@
    "ydemTAvqpCk",
    "F_biRjArw3I"
   ],
+  "Howlz": [
+   "jWDSCsGIZik"
+  ],
   "Humildad": [
    "XuH6Rf6SCHc",
    "0ZRrxKhS0c8",
@@ -6482,6 +6494,7 @@
    "lB2DD9dxtIg"
   ],
   "Vilca": [
+   "jWDSCsGIZik",
    "CVa50tzmpfI",
    "x5MMGliOdnA",
    "1DjOqF7m7jA",
@@ -10380,6 +10393,14 @@
     "Kamui"
    ]
   ],
+  "jWDSCsGIZik": [
+   "«Galería de fotos es que yo tengo en este recinto» | Howlz vs Vilca #batallasderap #freestyle",
+   "DRA",
+   [
+    "Howlz",
+    "Vilca"
+   ]
+  ],
   "jiZSyVBWjVw": [
    "ROAD vs HEAT || FPC VII - MINUTOS LIBRES",
    "SR",
@@ -11569,5 +11590,5 @@
    ]
   ]
  },
- "visto": "2026-12-18T20:04:59+00:00"
+ "visto": "2026-12-18T20:29:51+00:00"
 }
