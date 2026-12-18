@@ -3,14 +3,14 @@
  "ahora": {
   "decidir": {
    "batalla": 17,
-   "evento": 58,
-   "nombre": 72
+   "evento": 60,
+   "nombre": 71
   },
   "duplicados": 0,
-  "esperan": 42,
-  "esperan_campeon": 21
+  "esperan": 44,
+  "esperan_campeon": 23
  },
- "cuando": "2026-12-18T04:58:33Z",
+ "cuando": "2026-12-18T05:28:47Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -455,14 +455,14 @@
    "abierta": 7,
    "decidir": {
     "batalla": 6,
-    "evento": 4,
+    "evento": 3,
     "nombre": 6
    },
    "desde": "2026-11-16",
    "en_curso": false,
-   "esperan": 4,
-   "esperan_campeon": 2,
-   "eventos": 27,
+   "esperan": 3,
+   "esperan_campeon": 1,
+   "eventos": 28,
    "finales": {
     "cont": 3,
     "nopub": 5,
@@ -471,10 +471,10 @@
    "hasta": "2026-11-23",
    "no_cuenta": 2,
    "org": 3,
-   "persona": 5,
+   "persona": 6,
    "recalculados": 1,
    "reglas": 2,
-   "sin_campeon": 4,
+   "sin_campeon": 5,
    "solo": 10,
    "sv": {
     "CEU": {
@@ -533,10 +533,10 @@
     },
     "LKR": {
      "abierta": 1,
-     "eventos": 5,
+     "eventos": 6,
      "nopub": 4,
      "org": 0,
-     "persona": 3,
+     "persona": 4,
      "reglas": 0,
      "solo": 1
     },
@@ -688,11 +688,11 @@
    }
   },
   {
-   "abierta": 7,
+   "abierta": 6,
    "decidir": {
     "batalla": 1,
     "evento": 9,
-    "nombre": 8
+    "nombre": 7
    },
    "desde": "2026-11-30",
    "en_curso": false,
@@ -711,7 +711,7 @@
    "recalculados": 1,
    "reglas": 1,
    "sin_campeon": 0,
-   "solo": 10,
+   "solo": 11,
    "sv": {
     "ACAD": {
      "abierta": 0,
@@ -732,13 +732,13 @@
      "solo": 0
     },
     "CHZ": {
-     "abierta": 1,
+     "abierta": 0,
      "eventos": 1,
      "nopub": 0,
      "org": 0,
      "persona": 0,
      "reglas": 0,
-     "solo": 0
+     "solo": 1
     },
     "DDF": {
      "abierta": 0,
@@ -927,13 +927,13 @@
    "abierta": 4,
    "decidir": {
     "batalla": 1,
-    "evento": 5,
+    "evento": 8,
     "nombre": 3
    },
    "desde": "2026-12-14",
    "en_curso": true,
-   "esperan": 4,
-   "esperan_campeon": 0,
+   "esperan": 7,
+   "esperan_campeon": 3,
    "eventos": 11,
    "finales": {
     "cont": 3,

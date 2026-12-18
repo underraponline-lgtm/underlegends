@@ -334,6 +334,15 @@
 "temporada"
 ]
 },
+"dominick": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "caliz": {
 "rg": "D",
 "c": [
@@ -403,7 +412,7 @@
 "temporada"
 ]
 },
-"dominick": {
+"cronox": {
 "rg": "D",
 "c": [
 "competitivo",
@@ -412,8 +421,8 @@
 "temporada"
 ]
 },
-"cronox": {
-"rg": "D",
+"last": {
+"rg": "E",
 "c": [
 "competitivo",
 "pais",
@@ -428,15 +437,6 @@
 "drexx": {
 "rg": "C",
 "c": []
-},
-"last": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "andres": {
 "rg": "C",
@@ -574,6 +574,10 @@
 "temporada"
 ]
 },
+"mosquitrap": {
+"rg": "",
+"c": []
+},
 "paria": {
 "rg": "D",
 "c": []
@@ -590,6 +594,15 @@
 "eidp": {
 "rg": "C",
 "c": []
+},
+"player": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "monet": {
 "rg": "C",
@@ -615,10 +628,6 @@
 "servidor",
 "temporada"
 ]
-},
-"mosquitrap": {
-"rg": "",
-"c": []
 },
 "lvel": {
 "rg": "E",
@@ -650,7 +659,7 @@
 "rg": "C",
 "c": []
 },
-"player": {
+"cinexfilo": {
 "rg": "D",
 "c": [
 "competitivo",
@@ -663,6 +672,15 @@
 "rg": "C",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"onzass": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -717,15 +735,6 @@
 "temporada"
 ]
 },
-"cinexfilo": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "sosaatr": {
 "rg": "D",
 "c": [
@@ -738,15 +747,6 @@
 "rg": "E",
 "c": []
 },
-"onzass": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "kyss": {
 "rg": "D",
 "c": [
@@ -755,6 +755,10 @@
 "servidor",
 "temporada"
 ]
+},
+"thaniel": {
+"rg": "",
+"c": []
 },
 "mcnadie": {
 "rg": "C",
@@ -816,10 +820,6 @@
 "servidor",
 "temporada"
 ]
-},
-"thaniel": {
-"rg": "",
-"c": []
 },
 "jeixder": {
 "rg": "D",
@@ -909,6 +909,15 @@
 "rg": "E",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"romeo": {
+"rg": "",
+"c": [
+"competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -1144,17 +1153,17 @@
 "rg": "E",
 "c": []
 },
-"bau": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "fin": {
 "rg": "",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"bau": {
+"rg": "",
+"c": [
 "servidor",
 "temporada"
 ]
@@ -1203,14 +1212,6 @@
 "eliot": {
 "rg": "",
 "c": []
-},
-"romeo": {
-"rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
 },
 "ceim": {
 "rg": "",
@@ -3030,23 +3031,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-28T19:48:42Z",
-"quien": [
-"VR"
-],
-"carta": "temporada"
-},
-{
-"tipo": "rango",
-"t": "2026-10-29T03:34:12Z",
-"quien": [
-"Tuca"
-],
-"rg": "B",
-"primero": false
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-29T23:42:38Z",
@@ -6612,6 +6596,26 @@
 15,
 14
 ]
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-18T05:35:01Z",
+"quien": [
+"romeo"
+],
+"carta": "competitivo"
+},
+{
+"tipo": "svtop",
+"t": "2026-12-18T05:35:01Z",
+"sv": "ACAD",
+"quien": [
+"Kourier"
+],
+"ks": [
+"kourier"
+],
+"pts": 64609
 }
 ],
 "noche_antes": {
@@ -8962,7 +8966,7 @@
 "top": {
 "FFA": "makmah",
 "DDF": "carlosss",
-"ACAD": "tøkiø",
+"ACAD": "kourier",
 "FDS": "dios",
 "URBF": "carlosmo",
 "SR": "prosu",
@@ -9261,7 +9265,7 @@
 "saiko": 0,
 "afinn": 0,
 "keozz": 0,
-"fin": 1,
+"fin": 0,
 "compare": 0,
 "matmc": 0,
 "thaniel": 1,

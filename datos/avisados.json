@@ -46087,7 +46087,7 @@
    "TøKīØ🦠🧠": 13
   },
   "fecha": "12/11",
-  "firma": "051fbb3a3cd458e8",
+  "firma": "cc93f80d9035c300",
   "msg": "1570602754639007937",
   "nombre": "RAP SIN GROSERIAS 5",
   "num": 626,
@@ -46321,7 +46321,7 @@
    "Vilca": 22
   },
   "fecha": "12/11",
-  "firma": "8915261a77529384",
+  "firma": "b4bf7b4ba98ccd0e",
   "msg": "1570602758506151978",
   "nombre": "RANKED 1",
   "num": 627,
@@ -51437,7 +51437,7 @@
    "crakero": 11
   },
   "fecha": "13/11",
-  "firma": "187cef7af7b53cdf",
+  "firma": "4aa423717057642c",
   "msg": "1572055186955046984",
   "nombre": "RAP SIN GROSERIAS 6",
   "num": 653,
@@ -79391,6 +79391,265 @@
     "Cinexfilo",
     "Cuartos",
     1000
+   ]
+  ],
+  "v": 2
+ },
+ "807": {
+  "antes": {
+   "Agus": [
+    9,
+    9,
+    false
+   ],
+   "Calíz": [
+    38,
+    40,
+    false
+   ],
+   "Dominick": [
+    45,
+    49,
+    false
+   ],
+   "Fin": [
+    115,
+    157,
+    false
+   ],
+   "King": [
+    916,
+    899,
+    true
+   ],
+   "Kusoh": [
+    376,
+    241,
+    true
+   ],
+   "LAST": [
+    47,
+    53,
+    false
+   ],
+   "MaYeuTyK": [
+    31,
+    32,
+    false
+   ],
+   "Mito": [
+    12,
+    12,
+    false
+   ],
+   "Mosquitrap 🦟": [
+    307,
+    79,
+    true
+   ],
+   "ONZASS": [
+    76,
+    96,
+    false
+   ],
+   "Player": [
+    67,
+    84,
+    false
+   ],
+   "Rbk": [
+    99,
+    131,
+    false
+   ],
+   "TøKīØ🦠🧠": [
+    35,
+    37,
+    false
+   ],
+   "romeo": [
+    120,
+    165,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Mito",
+    "Calíz",
+    "Mito"
+   ],
+   [
+    "Kuzoh 🇲🇽",
+    "Player",
+    "Kuzoh 🇲🇽"
+   ],
+   [
+    "Dominick",
+    "Fin",
+    "Dominick"
+   ],
+   [
+    "LAST",
+    "Rbk",
+    "LAST"
+   ],
+   [
+    "Mosquitrap 🦟",
+    "MaYeuTyK",
+    "Mosquitrap 🦟"
+   ],
+   [
+    "romeo",
+    "King",
+    "romeo"
+   ],
+   [
+    "Agus",
+    "TøKīØ🦠🧠",
+    "Agus"
+   ],
+   [
+    "ONZASS",
+    "Player",
+    "ONZASS"
+   ],
+   [
+    "Mito",
+    "Kusoh",
+    "Mito"
+   ],
+   [
+    "LAST",
+    "Dominick",
+    "LAST"
+   ],
+   [
+    "Mosquitrap 🦟",
+    "romeo",
+    "Mosquitrap 🦟"
+   ],
+   [
+    "Agus",
+    "ONZASS",
+    "Agus"
+   ],
+   [
+    "LAST",
+    "Mito",
+    "LAST"
+   ],
+   [
+    "Agus",
+    "Mosquitrap 🦟",
+    "Agus"
+   ],
+   [
+    "LAST",
+    "Agus",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "Agus": 32,
+   "Calíz": 53,
+   "Dominick": 65,
+   "Fin": 10,
+   "King": 2,
+   "Kusoh": 5,
+   "LAST": 41,
+   "MaYeuTyK": 47,
+   "Mito": 75,
+   "Mosquitrap 🦟": 10,
+   "ONZASS": 23,
+   "Player": 28,
+   "Rbk": 14,
+   "TøKīØ🦠🧠": 26,
+   "romeo": 9
+  },
+  "fecha": "20/11",
+  "nombre": "(sin titulo)",
+  "num": 807,
+  "participantes": 17,
+  "sello": {},
+  "sv": "LKR",
+  "t": "2026-12-18T05:24:43Z",
+  "tabla": [
+   [
+    "LAST",
+    "Subcampeón",
+    8750
+   ],
+   [
+    "Agus",
+    "Subcampeón",
+    8750
+   ],
+   [
+    "Mito",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Mosquitrap 🦟",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Kusoh",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2500
+   ],
+   [
+    "romeo",
+    "Cuartos",
+    2500
+   ],
+   [
+    "ONZASS",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Player",
+    "Octavos",
+    1875
+   ],
+   [
+    "Calíz",
+    "Octavos",
+    1250
+   ],
+   [
+    "Fin",
+    "Octavos",
+    1250
+   ],
+   [
+    "Rbk",
+    "Octavos",
+    1250
+   ],
+   [
+    "MaYeuTyK",
+    "Octavos",
+    1250
+   ],
+   [
+    "King",
+    "Octavos",
+    1250
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Octavos",
+    1250
    ]
   ],
   "v": 2

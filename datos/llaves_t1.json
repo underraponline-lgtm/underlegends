@@ -84834,5 +84834,240 @@
    "min": 43,
    "v": 1
   }
+ },
+ "807": {
+  "dia": "2026-11-20",
+  "escala": "16+",
+  "fecha": "20/11",
+  "links": [
+   "https://discord.com/channels/1558611504046153750/1560645507095728278/1573428440936357919"
+  ],
+  "n": 807,
+  "nombre": "(sin titulo)",
+  "participantes": 17,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Mito",
+       "Calíz"
+      ],
+      "Mito",
+      ""
+     ],
+     [
+      [
+       "Kuzoh 🇲🇽",
+       "Player"
+      ],
+      "Kuzoh 🇲🇽",
+      "Revivido: Player 🇻🇪"
+     ],
+     [
+      [
+       "Dominick",
+       "Fin"
+      ],
+      "Dominick",
+      ""
+     ],
+     [
+      [
+       "LAST",
+       "Rbk"
+      ],
+      "LAST",
+      ""
+     ],
+     [
+      [
+       "Mosquitrap 🦟",
+       "MaYeuTyK"
+      ],
+      "Mosquitrap 🦟",
+      ""
+     ],
+     [
+      [
+       "romeo",
+       "King"
+      ],
+      "romeo",
+      ""
+     ],
+     [
+      [
+       "Agus",
+       "TøKīØ🦠🧠"
+      ],
+      "Agus",
+      ""
+     ],
+     [
+      [
+       "ONZASS",
+       "Player"
+      ],
+      "ONZASS",
+      ""
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Mito",
+       "Kusoh"
+      ],
+      "Mito",
+      ""
+     ],
+     [
+      [
+       "LAST",
+       "Dominick"
+      ],
+      "LAST",
+      ""
+     ],
+     [
+      [
+       "Mosquitrap 🦟",
+       "romeo"
+      ],
+      "Mosquitrap 🦟",
+      ""
+     ],
+     [
+      [
+       "Agus",
+       "ONZASS"
+      ],
+      "Agus",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "LAST",
+       "Mito"
+      ],
+      "LAST",
+      ""
+     ],
+     [
+      [
+       "Agus",
+       "Mosquitrap 🦟"
+      ],
+      "Agus",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "LAST",
+       "Agus"
+      ],
+      "",
+      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "LKR",
+  "tabla": [
+   [
+    "Agus",
+    "Subcampeón",
+    8750
+   ],
+   [
+    "LAST",
+    "Subcampeón",
+    8750
+   ],
+   [
+    "Mito",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Mosquitrap 🦟",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Kusoh",
+    "Cuartos",
+    2500
+   ],
+   [
+    "ONZASS",
+    "Cuartos",
+    2500
+   ],
+   [
+    "romeo",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Player",
+    "Octavos",
+    1875
+   ],
+   [
+    "Calíz",
+    "Octavos",
+    1250
+   ],
+   [
+    "Fin",
+    "Octavos",
+    1250
+   ],
+   [
+    "King",
+    "Octavos",
+    1250
+   ],
+   [
+    "MaYeuTyK",
+    "Octavos",
+    1250
+   ],
+   [
+    "Rbk",
+    "Octavos",
+    1250
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 109,
+   "v": 1
+  }
  }
 }
