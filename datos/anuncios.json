@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-18T00:37:35+00:00",
+ "cuando": "2026-12-18T00:56:31+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9642,6 +9642,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "LKR",
+   "canal": "╔📢FMS-Anuncios",
+   "tit": "UN ANUNCIO PEQUEÑO SI ERES DE VENEZUELA 🇻🇪",
+   "tx": "APARTIR DEL AÑO QUE VIENE NO SE SABE EXACTAMENTE QUE FECHA PERO JUNTO A UNA AMIGA Y UN PATROCINADOR ABRIREMOS LA LIGA UNDER DE VENEZUELA NO VA A SER VIRTUAL SERÁ PRESENCIAL CON PREMIO MONETARIO Y UNA COPA SI ERES UN RAPE",
+   "cuando": "2026-12-18T00:50:05",
+   "msg_id": "1583285189302288647",
+   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1583285189302288647"
+  },
+  {
    "servidor": "FRZ",
    "canal": "➣「📩」anuncios",
    "tit": "🚨 🚨 ES HOY 🚨 🚨",
@@ -9712,15 +9721,6 @@
    "cuando": "2026-12-17T03:09:17",
    "msg_id": "1582957834365177979",
    "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1582957834365177979"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "『🔔』Anuncios",
-   "tit": "AHORA SÍ GENTE 😃",
-   "tx": "DESPUÉS DE UNA CORRECCIÓN YA TENEMOS LA TABLA BIEN HECHA POR AHORA SE MANTIENE MAS O MENOS LOS MISMOS LUGARES AHORA ESTÁ JORNADA 4 SE VERÁ QUIEN GANARÁ Y QUIENES CLASIFICAN A LA INTER, FELICIDADES A YA Q SALIÓ MVP 🎖️ DE ",
-   "cuando": "2026-12-16T23:54:58",
-   "msg_id": "1582908932060479530",
-   "link": "https://discord.com/channels/1558611504046153750/1567688556460244992/1582908932060479530"
   },
   {
    "servidor": "FRE",
@@ -9913,6 +9913,24 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "Raezer 🇻🇪  <@563072268830244864>",
+   "quien": "raezer9",
+   "discord_id": "400161083798716416",
+   "msg_id": "1583284037739352117",
+   "cuando": "2026-12-18T00:45:30"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📝」inscripciones",
+   "texto": "Blaxx🇨🇱",
+   "quien": "2026queseamejor",
+   "discord_id": "1152904598806335548",
+   "msg_id": "1583282656248856578",
+   "cuando": "2026-12-18T00:40:01"
+  },
   {
    "servidor": "FRZ",
    "canal": "➣「📝」inscripciones",
@@ -45894,24 +45912,6 @@
    "discord_id": "1150099153238630410",
    "msg_id": "1569536722646339665",
    "cuando": "2026-11-10T02:18:35"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "bicibandido 🇧🇴",
-   "quien": "ivanjajaa",
-   "discord_id": "639232575461654538",
-   "msg_id": "1569535943457771721",
-   "cuando": "2026-11-10T02:15:29"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Nc🇰🇷",
-   "quien": "nachonc_",
-   "discord_id": "1523082259870257315",
-   "msg_id": "1569534519923450070",
-   "cuando": "2026-11-10T02:09:50"
   }
  ]
 }

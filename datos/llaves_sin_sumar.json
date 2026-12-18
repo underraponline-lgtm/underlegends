@@ -2102,6 +2102,125 @@
    ]
   ]
  },
+ "122733845": {
+  "dia": "2026-12-17",
+  "escala": "4-7",
+  "fecha": "17/12",
+  "links": [
+   "https://discord.com/channels/1489848581203689535/1536574435761332334/1583277329222733845"
+  ],
+  "n": 122733845,
+  "nombre": "5 VIDAS 19:18",
+  "ns": 1,
+  "participantes": 6,
+  "personas": 6,
+  "pide": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Lord Viruzz",
+       "Vilca"
+      ],
+      "Lord Viruzz",
+      "batalla 1 · votos 1–0"
+     ],
+     [
+      [
+       "Dios",
+       "Lord Viruzz"
+      ],
+      "Dios",
+      "batalla 2 · siguió peleando"
+     ],
+     [
+      [
+       "Dios",
+       "Sin Limites"
+      ],
+      "Dios",
+      "batalla 3 · votos 1–0"
+     ],
+     [
+      [
+       "Dios",
+       "Artezzy"
+      ],
+      "Dios",
+      "batalla 4 · votos 1–0"
+     ],
+     [
+      [
+       "Dios",
+       "Lord Viruzz"
+      ],
+      "Dios",
+      "batalla 5 · votos 1–0"
+     ],
+     [
+      [
+       "Dios",
+       "Vilca"
+      ],
+      "Dios",
+      "batalla 6 · votos 1–0"
+     ],
+     [
+      [
+       "Dios",
+       "Sin Limites"
+      ],
+      "Dios",
+      "batalla 7 · votos 1–0"
+     ],
+     [
+      [
+       "Dios",
+       "ARTEZY"
+      ],
+      "Dios",
+      "batalla 8 · votos 1–0"
+     ]
+    ],
+    "r": "5 vidas"
+   }
+  ],
+  "sin_terminar": 1,
+  "sv": "FDS",
+  "tabla": [
+   [
+    "Dios",
+    "En pie",
+    0
+   ],
+   [
+    "ARTEZY",
+    "En pie",
+    0
+   ],
+   [
+    "Artezzy",
+    "En pie",
+    0
+   ],
+   [
+    "Lord Viruzz",
+    "En pie",
+    0
+   ],
+   [
+    "Sin Limites",
+    "En pie",
+    0
+   ],
+   [
+    "Vilca",
+    "En pie",
+    0
+   ]
+  ]
+ },
  "124704092": {
   "dia": "2026-10-21",
   "escala": "8-15",
