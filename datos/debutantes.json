@@ -138,6 +138,18 @@
    "vence": "2026-11-18T01:38:45+00:00",
    "vencido": false
   },
+  "> Shaggy": {
+   "avisado": "2026-12-17",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-17T23:49:03+00:00",
+   "did": "",
+   "evento": "REGIONAL LA HABANA CARIMEX T2",
+   "n": 804,
+   "sv": "UFLUC",
+   "vence": "2026-12-24T23:49:03+00:00",
+   "vencido": false
+  },
   "ADESONG": {
    "con": null,
    "cumplido": "",
@@ -433,6 +445,18 @@
    "n": 547,
    "sv": "FFA",
    "vence": "2026-11-06T20:59:18+00:00",
+   "vencido": false
+  },
+  "Alberion": {
+   "avisado": "2026-12-17",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-17T23:49:03+00:00",
+   "did": "816166131287064597",
+   "evento": "REGIONAL LA HABANA CARIMEX T2",
+   "n": 804,
+   "sv": "UFLUC",
+   "vence": "2026-12-24T23:49:03+00:00",
    "vencido": false
   },
   "Alessan": {
@@ -1904,19 +1928,6 @@
    "vence": "2026-11-29T00:47:24+00:00",
    "vencido": true
   },
-  "GARZXI": {
-   "avisado": "2026-11-23",
-   "chat": "2026-11-23",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-23T04:50:16+00:00",
-   "did": "",
-   "evento": "NEW GENESIS II",
-   "n": 678,
-   "sv": "FFA",
-   "vence": "2026-11-30T04:50:16+00:00",
-   "vencido": true
-  },
   "GGWAN": {
    "avisado": "2026-10-25",
    "chat": "2026-10-25",
@@ -2018,6 +2029,18 @@
    "n": 795,
    "sv": "WOF",
    "vence": "2026-12-21T21:42:22+00:00",
+   "vencido": false
+  },
+  "Garzxi": {
+   "avisado": "2026-12-17",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-17T23:49:03+00:00",
+   "did": "",
+   "evento": "REGIONAL LA HABANA CARIMEX T2",
+   "n": 804,
+   "sv": "UFLUC",
+   "vence": "2026-12-24T23:49:03+00:00",
    "vencido": false
   },
   "Gcnehitor": {
@@ -4183,6 +4206,7 @@
    "vencido": true
   },
   "REKE": {
+   "avisado": "2026-12-17",
    "chat": "2026-12-16",
    "con": null,
    "cumplido": "",
@@ -4787,6 +4811,18 @@
    "sv": "FFA",
    "vence": "2026-11-02T22:39:00+00:00",
    "vencido": true
+  },
+  "Subzero": {
+   "avisado": "2026-12-17",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-17T23:49:03+00:00",
+   "did": "",
+   "evento": "REGIONAL LA HABANA CARIMEX T2",
+   "n": 804,
+   "sv": "UFLUC",
+   "vence": "2026-12-24T23:49:03+00:00",
+   "vencido": false
   },
   "Surya": {
    "avisado": "2026-11-09",

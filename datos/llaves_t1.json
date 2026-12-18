@@ -84416,5 +84416,148 @@
    "min": 95,
    "v": 1
   }
+ },
+ "804": {
+  "dia": "2026-12-17",
+  "escala": "8-15",
+  "fecha": "17/12",
+  "links": [
+   "https://discord.com/channels/1538596086644736041/1540440885471477832/1583269832034357259"
+  ],
+  "n": 804,
+  "nombre": "REGIONAL LA HABANA CARIMEX T2",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Monet",
+       "Adriagner"
+      ],
+      "Monet",
+      ""
+     ],
+     [
+      [
+       "> Force 🇲🇽",
+       "Garzxi 🇲🇽"
+      ],
+      "> Force 🇲🇽",
+      ""
+     ],
+     [
+      [
+       "> Shaggy 🇵🇷",
+       "Subzero 🇳🇮"
+      ],
+      "> Shaggy 🇵🇷",
+      ""
+     ],
+     [
+      [
+       "Alberion",
+       "Leonart"
+      ],
+      "Alberion",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "> Force 🇲🇽",
+       "Monet"
+      ],
+      "> Force 🇲🇽",
+      ""
+     ],
+     [
+      [
+       "> Shaggy 🇵🇷",
+       "Alberion"
+      ],
+      "> Shaggy 🇵🇷",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Monet",
+       "Alberion"
+      ],
+      "Monet",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "> Force 🇲🇽",
+       "> Shaggy 🇵🇷"
+      ],
+      "> Force 🇲🇽",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "UFLUC",
+  "tabla": [
+   [
+    "> Force 🇲🇽",
+    "Campeón",
+    7500
+   ],
+   [
+    "> Shaggy 🇵🇷",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Monet",
+    "Tercero",
+    4000
+   ],
+   [
+    "Alberion",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Adriagner",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Garzxi 🇲🇽",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Leonart",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Subzero 🇳🇮",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "v": 1
+  }
  }
 }

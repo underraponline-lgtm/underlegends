@@ -78985,5 +78985,125 @@
    ]
   ],
   "v": 2
+ },
+ "804": {
+  "antes": {
+   "Adriagner": [
+    40,
+    43,
+    false
+   ],
+   "Leonart": [
+    61,
+    73,
+    false
+   ],
+   "Monet": [
+    304,
+    75,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Monet",
+    "Adriagner",
+    "Monet"
+   ],
+   [
+    "> Force 🇲🇽",
+    "Garzxi 🇲🇽",
+    "> Force 🇲🇽"
+   ],
+   [
+    "> Shaggy 🇵🇷",
+    "Subzero 🇳🇮",
+    "> Shaggy 🇵🇷"
+   ],
+   [
+    "Alberion",
+    "Leonart",
+    "Alberion"
+   ],
+   [
+    "> Force 🇲🇽",
+    "Monet",
+    "> Force 🇲🇽"
+   ],
+   [
+    "> Shaggy 🇵🇷",
+    "Alberion",
+    "> Shaggy 🇵🇷"
+   ],
+   [
+    "Monet",
+    "Alberion",
+    "Monet"
+   ],
+   [
+    "> Force 🇲🇽",
+    "> Shaggy 🇵🇷",
+    "> Force 🇲🇽"
+   ]
+  ],
+  "ev_antes": {
+   "Adriagner": 40,
+   "Leonart": 24,
+   "Monet": 20
+  },
+  "fecha": "17/12",
+  "noche": true,
+  "nombre": "REGIONAL LA HABANA CARIMEX T2",
+  "num": 804,
+  "participantes": 8,
+  "sello": {
+   "> Force 🇲🇽": ""
+  },
+  "sv": "UFLUC",
+  "t": "2026-12-17T23:55:10Z",
+  "tabla": [
+   [
+    "> Force 🇲🇽",
+    "Campeón",
+    7500
+   ],
+   [
+    "> Shaggy 🇵🇷",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Monet",
+    "Tercero",
+    4000
+   ],
+   [
+    "Alberion",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Adriagner",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Garzxi 🇲🇽",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Subzero 🇳🇮",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Leonart",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

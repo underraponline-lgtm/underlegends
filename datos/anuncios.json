@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-17T23:26:25+00:00",
+ "cuando": "2026-12-17T23:56:37+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -6218,6 +6218,35 @@
    "categoria_id": "1473458431955304498"
   },
   {
+   "nombre": "5 VIDAS",
+   "servidor": "FDS",
+   "canal": "🎉╏eventos",
+   "msg_id": "1583269824186941511",
+   "cuando": "2026-12-17T23:49:01",
+   "canal_id": "1536569364659044402",
+   "guild_id": "1489848581203689535",
+   "organizador": "@Cu?",
+   "orgs": [
+    {
+     "n": "Cu?",
+     "id": "1452005860493492335"
+    }
+   ],
+   "autor_h": "d637fa8d09166f5f",
+   "cupos_texto": "0/8-16",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "",
+   "fecha": "",
+   "premios": "",
+   "staff": {},
+   "autor": "Artezzy",
+   "staff_cuentas": {},
+   "categoria_id": "1489848582189224103"
+  },
+  {
    "nombre": "GG SANGRERAP",
    "servidor": "FDS",
    "canal": "🎉╏eventos",
@@ -9873,6 +9902,69 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "Showsero🇵🇪",
+   "quien": "loonywatch183737",
+   "discord_id": "846870712950194196",
+   "msg_id": "1583270299745521745",
+   "cuando": "2026-12-17T23:50:55"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "xervoe 🇨🇱",
+   "quien": "wisemindcuervo",
+   "discord_id": "1413322255047594015",
+   "msg_id": "1583270296662581288",
+   "cuando": "2026-12-17T23:50:54"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "Arterzy 🇵🇪",
+   "quien": "h6itam29",
+   "discord_id": "1435531540472795240",
+   "msg_id": "1583269980454133961",
+   "cuando": "2026-12-17T23:49:39"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "Sin límites 🇵🇪",
+   "quien": "sinlimites2026",
+   "discord_id": "1508623564285149357",
+   "msg_id": "1583269969515253952",
+   "cuando": "2026-12-17T23:49:36"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "Dios 🇲🇽",
+   "quien": "dan666._",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1583269964851445874",
+   "cuando": "2026-12-17T23:49:35"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "lord 🇨🇴",
+   "quien": "kidbuu02124",
+   "discord_id": "1323444294534828104",
+   "msg_id": "1583269960841560175",
+   "cuando": "2026-12-17T23:49:34"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "texto": "O.E.P 🇨🇴",
+   "quien": "puto_si_me_mencionas.",
+   "discord_id": "817432890807156756",
+   "msg_id": "1583269920538497147",
+   "cuando": "2026-12-17T23:49:24"
+  },
   {
    "servidor": "UFLUC",
    "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
@@ -45809,69 +45901,6 @@
    "discord_id": "727573835033083914",
    "msg_id": "1569526970859921460",
    "cuando": "2026-11-10T01:39:50"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Number 🇻🇪",
-   "quien": "numbyng",
-   "discord_id": "1310075576991875144",
-   "msg_id": "1569526963394314241",
-   "cuando": "2026-11-10T01:39:48"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "tam🇻🇪",
-   "quien": "tuabuelamuerta12",
-   "discord_id": "505444041719021569",
-   "msg_id": "1569526900156661931",
-   "cuando": "2026-11-10T01:39:33"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Guess 🇦🇷",
-   "quien": "sinergiabreak",
-   "discord_id": "1515482513106272366",
-   "msg_id": "1569526586083119267",
-   "cuando": "2026-11-10T01:38:18"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "delux🇦🇷",
-   "quien": "delux.13",
-   "discord_id": "729809358627536938",
-   "msg_id": "1569526542214627399",
-   "cuando": "2026-11-10T01:38:08"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "0223 🇧🇧",
-   "quien": "goksito_8",
-   "discord_id": "1325042155819106324",
-   "msg_id": "1569526377588195419",
-   "cuando": "2026-11-10T01:37:28"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "dyz🇨🇱",
-   "quien": "dyzzmc",
-   "discord_id": "1525996330042921081",
-   "msg_id": "1569526290044817590",
-   "cuando": "2026-11-10T01:37:07"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Kourier  🇲🇽",
-   "quien": "simplee3",
-   "discord_id": "330866571297685505",
-   "msg_id": "1569526038180929607",
-   "cuando": "2026-11-10T01:36:07"
   }
  ]
 }

@@ -7643,78 +7643,6 @@
 }
 },
 "noches": {
-"2026-12-02": {
-"tipo": "resnoche",
-"t": "2026-12-03T08:00:00Z",
-"dia": "2026-12-02",
-"eventos": 2,
-"part": 21,
-"campeones": [
-{
-"ev": "MUSSITO",
-"sv": "FFA",
-"ll": 743,
-"quien": [
-[
-"Agus",
-"agus"
-]
-]
-},
-{
-"ev": "- DEM BATTLES -",
-"sv": "FRZ",
-"ll": 744,
-"quien": [
-[
-"MCO",
-"mco"
-]
-]
-}
-],
-"suman": [
-{
-"n": "MCO",
-"k": "mco",
-"pts": 9500,
-"ev": 2
-},
-{
-"n": "Agus",
-"k": "agus",
-"pts": 7500,
-"ev": 1
-},
-{
-"n": "NZ",
-"k": "",
-"pts": 5000,
-"ev": 1
-}
-],
-"suben": [
-{
-"n": "Galaby",
-"k": "",
-"de": 691,
-"a": 448
-},
-{
-"n": "Luz",
-"k": "",
-"de": 249,
-"a": 194
-},
-{
-"n": "Xplicit",
-"k": "",
-"de": 164,
-"a": 152
-}
-],
-"sorpresas": []
-},
 "2026-12-03": {
 "tipo": "resnoche",
 "t": "2026-12-04T08:00:00Z",
@@ -8918,6 +8846,63 @@
 }
 ],
 "sorpresas": []
+},
+"2026-12-17": {
+"tipo": "resnoche",
+"t": "2026-12-18T08:00:00Z",
+"dia": "2026-12-17",
+"eventos": 1,
+"part": 8,
+"campeones": [
+{
+"ev": "REGIONAL LA HABANA CARIMEX T2",
+"sv": "UFLUC",
+"ll": 804,
+"quien": [
+[
+"> Force 🇲🇽",
+""
+]
+]
+}
+],
+"suman": [
+{
+"n": "> Force 🇲🇽",
+"k": "",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "> Shaggy 🇵🇷",
+"k": "",
+"pts": 5000,
+"ev": 1
+},
+{
+"n": "Monet",
+"k": "monet",
+"pts": 4000,
+"ev": 1
+}
+],
+"suben": [
+{
+"n": "> Force 🇲🇽",
+"k": "",
+"de": 450,
+"a": 391
+}
+],
+"sorpresas": [
+{
+"n": "> Force 🇲🇽",
+"k": "",
+"que": "primer",
+"ev": "REGIONAL LA HABANA CARIMEX T2",
+"desde": 450
+}
+]
 }
 },
 "extra": {
