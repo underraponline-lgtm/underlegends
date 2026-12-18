@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-18T02:35:24+00:00",
+ "cuando": "2026-12-18T02:56:35+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9642,6 +9642,24 @@
  ],
  "oficiales": [
   {
+   "servidor": "FRZ",
+   "canal": "➣「📩」anuncios",
+   "tit": "FINAL INTERNACIONAL 2026",
+   "tx": "🇦🇷 ESTARA PRESENTE EN LA FINAL INTERNACIONAL 2026 DE DICIEMBRE. LUEGO DE LA BAJA DE CEKO, BM QUE QUEDO PODIO EN LA ANTERIOR EDICION ESTARA SUSTITUYENDOLO.",
+   "cuando": "2026-12-18T02:54:37",
+   "msg_id": "1583316530051948578",
+   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1583316530051948578"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📩」anuncios",
+   "tit": "El flamante Campeón de Sudamérica 🏆",
+   "tx": "🇨🇱 se consagro Campeón de Sudamérica y competirá en la Final Internacional de Red Bull Batalla 2026 en Freestyle Zone el viernes 18 de diciembre",
+   "cuando": "2026-12-18T02:48:38",
+   "msg_id": "1583315023588229152",
+   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1583315023588229152"
+  },
+  {
    "servidor": "LKR",
    "canal": "╔📢FMS-Anuncios",
    "tit": "UN ANUNCIO PEQUEÑO SI ERES DE VENEZUELA 🇻🇪",
@@ -9687,24 +9705,6 @@
    "link": "https://discord.com/channels/1582837639525048483/1582843736218542212/1583201072837558293"
   },
   {
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "tit": "Finales Historicas de la Final Internacional en Freestyle Zone 🏆",
-   "tx": "🔜 ¿Quién se sumará a la lista mañana?",
-   "cuando": "2026-12-17T17:25:42",
-   "msg_id": "1583173358592331939",
-   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1583173358592331939"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "tit": "El finalista de la anterior edición estará presente 🇲🇽",
-   "tx": "🇲🇽 quien quedo subcampeón la anterior Final Internacional aseguro su cupo y competirá en la Final Internacional de Red Bull Batalla 2026 en Freestyle Zone el viernes 18 de diciembre",
-   "cuando": "2026-12-17T12:40:59",
-   "msg_id": "1583101708299403325",
-   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1583101708299403325"
-  },
-  {
    "servidor": "LKR",
    "canal": "╔📢FMS-Anuncios",
    "tit": "HOLAP CHICOS ACA LES DEJO EL LINK PARA LA PELÍCULA DE AVENGERS DOOMSDAY",
@@ -9734,8 +9734,8 @@
   {
    "servidor": "ACAD",
    "canal": "📢┇anuncios・",
-   "tit": "TENEMOS EL SEGUNDO CAMPEÓN DE LA LISTA",
-   "tx": "Es el campeón de la segunda edición de la O.E.P CUP Felicidades 🏆 Campeones ⚔️ Subcampeones (suplentes) @chuwin_ ¿¿QUIEN SERA EL SIGUIENTE??",
+   "tit": "TENEMOS OTROS 2 CAMPEONES QUE ENTRAN EN LA LISTA",
+   "tx": "y @the0g. Son los campeones de la 3ra y 4ta edición 🏆 Campeones @the0g. ⚔️ Subcampeones (suplentes) @chuwin_ ¿¿QUIEN SERA EL SIGUIENTE??",
    "cuando": "2026-12-16T18:08:32",
    "msg_id": "1582821748234133685",
    "link": "https://discord.com/channels/765045834647339038/922299202904653844/1582821748234133685"
