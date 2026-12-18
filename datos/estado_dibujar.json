@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-18T04:38:03Z",
+ "cuando": "2026-12-18T05:40:22Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 191.2,
+ "dur_s": 1778.8,
  "pasos": [
   {
    "n": "2f",
@@ -15,55 +15,73 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.0
+   "s": 1.1
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.4
+   "s": 0.5
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 17.6
+   "s": 17.2
+  },
+  {
+   "n": "4",
+   "que": "las caras, desde R2",
+   "ok": true,
+   "s": 39.0
+  },
+  {
+   "n": "5",
+   "que": "tanda 1 de 1 · 18 persona(s)",
+   "ok": true,
+   "s": 1479.0
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 171.2
+   "s": 158.8
+  },
+  {
+   "n": "6",
+   "que": "refrescar KV",
+   "ok": true,
+   "s": 81.6
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "805",
-  "nombre": "- RED BULL SUDAMÉRICA -",
-  "sv": "FRZ",
+  "n": "806",
+  "nombre": "LIGA FENIX",
+  "sv": "UFLUC",
   "dia": "2026-12-17"
  },
  "cuotas": {
   "kv": {
-   "write": 258,
-   "read": 10788
+   "write": 299,
+   "read": 12443
   },
   "objeto": {
-   "leidas": 1359379,
-   "escritas": 17312,
-   "pedidos": 9939
+   "leidas": 1672098,
+   "escritas": 21164,
+   "pedidos": 11177
   },
   "worker": {
-   "pedidos": 26241,
+   "pedidos": 25913,
    "errores": 0,
-   "sub": 33913,
+   "sub": 33597,
    "cortados": 0,
-   "p50_ms": 1.25,
-   "p99_ms": 19.53,
+   "p50_ms": 1.26,
+   "p99_ms": 19.71,
    "cpu": {
-    "total": 59814,
-    "objeto_10": 2669,
-    "worker_10": 1509
+    "total": 59153,
+    "objeto_10": 2649,
+    "worker_10": 1507
    }
   },
   "r2": {
