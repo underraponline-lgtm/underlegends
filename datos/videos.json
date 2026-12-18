@@ -1,17 +1,12 @@
 {
  "_leeme": "Las batallas en video de cada rapero, de los canales de YouTube de los socios (bot/videos.py). Dlx, 12/10/2026.",
  "cortos": [
-  "10TMZh1WcLY",
-  "7UfimtGYHZc",
-  "ZSubpERXNgw",
-  "a-Va_BBxx_M",
-  "dzFM6J5I1Vo",
-  "fmZaylJK29U",
-  "x5h7UMW5fL4",
   "-19bOPsQS6w",
+  "10TMZh1WcLY",
   "2PJj4wKWl8k",
   "5kTjIS3fgEc",
   "79nyrY1qg4o",
+  "7UfimtGYHZc",
   "BSuwmPz1ugo",
   "CVa50tzmpfI",
   "GXymA9Pj25A",
@@ -24,11 +19,16 @@
   "Ruay8MNgAV4",
   "VeDQF_rYTu4",
   "X_le8Er8a98",
+  "ZSubpERXNgw",
+  "a-Va_BBxx_M",
+  "dzFM6J5I1Vo",
+  "fmZaylJK29U",
   "mU_3Ki9ah7A",
   "pU6527iVFqU",
   "qfZP45XsPfM",
   "w4RqP96Z6hg",
   "x5MMGliOdnA",
+  "x5h7UMW5fL4",
   "HhlIbbuwYvM",
   "oIDCezL54RQ",
   "1DjOqF7m7jA",
@@ -4693,7 +4693,7 @@
  "meta": {
   "-19bOPsQS6w": [
    "2026-12-17T02:23:53Z",
-   63
+   72
   ],
   "-V3vLqKToPI": [
    "2026-12-13T16:23:43Z",
@@ -4929,7 +4929,7 @@
   ],
   "BSuwmPz1ugo": [
    "2026-12-18T02:23:30Z",
-   4
+   5
   ],
   "BZgJenPhqRs": [
    "2025-11-20T21:13:27Z",
@@ -5089,7 +5089,7 @@
   ],
   "MeN3EcdIbVc": [
    "2026-12-18T00:23:52Z",
-   4
+   8
   ],
   "MlUDY7ftGtU": [
    "2026-12-02T17:58:04Z",
@@ -5097,7 +5097,7 @@
   ],
   "N3FEUlrEb9o": [
    "2026-12-17T18:23:52Z",
-   22
+   34
   ],
   "NXaqIr4dx0A": [
    "2025-04-30T14:21:25Z",
@@ -5329,7 +5329,7 @@
   ],
   "bX3kHOUnZFs": [
    "2025-11-12T23:44:54Z",
-   1251
+   1252
   ],
   "cGFmn_00kS0": [
    "2026-11-20T03:42:25Z",
@@ -5497,7 +5497,7 @@
   ],
   "mU_3Ki9ah7A": [
    "2026-12-16T20:23:14Z",
-   80
+   82
   ],
   "mlzM1dL4ER0": [
    "2025-08-31T17:27:53Z",
@@ -5533,7 +5533,7 @@
   ],
   "pU6527iVFqU": [
    "2026-12-16T22:24:13Z",
-   41
+   47
   ],
   "pXUfYlkpEqs": [
    "2026-11-28T19:42:07Z",
@@ -5549,7 +5549,7 @@
   ],
   "qfZP45XsPfM": [
    "2026-12-16T18:23:26Z",
-   38
+   45
   ],
   "qz4AZbYhYIY": [
    "2025-11-09T01:35:46Z",
@@ -5621,7 +5621,7 @@
   ],
   "x5MMGliOdnA": [
    "2026-12-16T16:23:54Z",
-   47
+   48
   ],
   "x5h7UMW5fL4": [
    "2026-12-02T12:40:04Z",
@@ -11529,5 +11529,5 @@
    ]
   ]
  },
- "visto": "2026-12-18T06:58:41+00:00"
+ "visto": "2026-12-18T07:29:17+00:00"
 }
