@@ -13,6 +13,7 @@
   "HhlIbbuwYvM",
   "IlQp20nHneU",
   "JoGeHpRgdtk",
+  "MeN3EcdIbVc",
   "N3FEUlrEb9o",
   "PCS_Ir0IBNY",
   "Ruay8MNgAV4",
@@ -23,12 +24,12 @@
   "dzFM6J5I1Vo",
   "fmZaylJK29U",
   "mU_3Ki9ah7A",
-  "oIDCezL54RQ",
   "pU6527iVFqU",
   "qfZP45XsPfM",
   "w4RqP96Z6hg",
   "x5MMGliOdnA",
   "x5h7UMW5fL4",
+  "oIDCezL54RQ",
   "1DjOqF7m7jA",
   "GPNFQE43-Fo",
   "4rn7Jy6TSVc",
@@ -2413,6 +2414,10 @@
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
    [
+    "MeN3EcdIbVc",
+    "«Entiendes lo que es esto? Acuérdate, ignorante es el que critica al poeta» | Makmah vs Panchok"
+   ],
+   [
     "X_le8Er8a98",
     "«Mano, de conocer es venezolano, no le pidamos lo mismo muy» | Makmah vs KZAONE #batallasderap"
    ],
@@ -4683,7 +4688,7 @@
  "meta": {
   "-19bOPsQS6w": [
    "2026-12-17T02:23:53Z",
-   38
+   46
   ],
   "-V3vLqKToPI": [
    "2026-12-13T16:23:43Z",
@@ -4999,7 +5004,7 @@
   ],
   "HhlIbbuwYvM": [
    "2026-12-15T20:23:40Z",
-   51
+   52
   ],
   "Hm6CZUJAXns": [
    "2025-10-18T19:55:47Z",
@@ -5073,13 +5078,17 @@
    "2026-12-02T17:58:46Z",
    11
   ],
+  "MeN3EcdIbVc": [
+   "2026-12-18T00:23:52Z",
+   0
+  ],
   "MlUDY7ftGtU": [
    "2026-12-02T17:58:04Z",
    12
   ],
   "N3FEUlrEb9o": [
    "2026-12-17T18:23:52Z",
-   7
+   11
   ],
   "NXaqIr4dx0A": [
    "2025-04-30T14:21:25Z",
@@ -5099,7 +5108,7 @@
   ],
   "PCS_Ir0IBNY": [
    "2026-12-17T20:23:12Z",
-   9
+   13
   ],
   "PFLbVAhUmLQ": [
    "2025-11-30T04:01:41Z",
@@ -5191,7 +5200,7 @@
   ],
   "VeDQF_rYTu4": [
    "2026-12-17T00:24:06Z",
-   12
+   15
   ],
   "WWjRVL1-Eno": [
    "2025-10-18T19:15:54Z",
@@ -5207,7 +5216,7 @@
   ],
   "X_le8Er8a98": [
    "2026-12-17T22:23:24Z",
-   3
+   4
   ],
   "Xl8bE_rbaFU": [
    "2026-12-02T17:58:04Z",
@@ -5219,7 +5228,7 @@
   ],
   "Y7S-YKqzDls": [
    "2026-12-03T09:00:26Z",
-   44
+   45
   ],
   "YCGpNpr7yX8": [
    "2026-12-10T00:24:10Z",
@@ -5479,7 +5488,7 @@
   ],
   "mU_3Ki9ah7A": [
    "2026-12-16T20:23:14Z",
-   74
+   80
   ],
   "mlzM1dL4ER0": [
    "2025-08-31T17:27:53Z",
@@ -5515,7 +5524,7 @@
   ],
   "pU6527iVFqU": [
    "2026-12-16T22:24:13Z",
-   21
+   33
   ],
   "pXUfYlkpEqs": [
    "2026-11-28T19:42:07Z",
@@ -5531,7 +5540,7 @@
   ],
   "qfZP45XsPfM": [
    "2026-12-16T18:23:26Z",
-   29
+   34
   ],
   "qz4AZbYhYIY": [
    "2025-11-09T01:35:46Z",
@@ -5603,7 +5612,7 @@
   ],
   "x5MMGliOdnA": [
    "2026-12-16T16:23:54Z",
-   43
+   41
   ],
   "x5h7UMW5fL4": [
    "2026-12-02T12:40:04Z",
@@ -6110,6 +6119,7 @@
    "cwYSaukj44k"
   ],
   "Makmah": [
+   "MeN3EcdIbVc",
    "X_le8Er8a98",
    "PCS_Ir0IBNY",
    "wrUPeUkH3-g",
@@ -6231,6 +6241,7 @@
    "H1GK1VAB2AM"
   ],
   "Panchok": [
+   "MeN3EcdIbVc",
    "dgqNNM0FrO0",
    "oAg9Gp9em8Q",
    "rt4VPtfDQOU"
@@ -8362,6 +8373,14 @@
    "FRZ",
    [
     "Olaf"
+   ]
+  ],
+  "MeN3EcdIbVc": [
+   "«Entiendes lo que es esto? Acuérdate, ignorante es el que critica al poeta» | Makmah vs Panchok",
+   "DRA",
+   [
+    "Makmah",
+    "Panchok"
    ]
   ],
   "MtxTIHAaqUg": [
@@ -11491,5 +11510,5 @@
    ]
   ]
  },
- "visto": "2026-12-18T00:00:42+00:00"
+ "visto": "2026-12-18T00:26:07+00:00"
 }

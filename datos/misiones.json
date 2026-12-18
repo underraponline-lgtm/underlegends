@@ -11237,7 +11237,7 @@
      0,
      0
     ],
-    "GARZXI": [
+    "Garzxi": [
      1,
      0,
      8,
@@ -12304,7 +12304,7 @@
     "EIDP": 600,
     "Erian": 300,
     "Flash": 1000,
-    "GARZXI": 300,
+    "Garzxi": 300,
     "Geoka": 300,
     "Inhuman": 300,
     "Izaya": 300,
@@ -14247,12 +14247,6 @@
      null,
      0
     ],
-    "GARZXI": [
-     "Julda",
-     "escena",
-     null,
-     0
-    ],
     "Gal_Mc": [
      "Simon",
      "escena",
@@ -14268,6 +14262,12 @@
       "09/11",
       "octavos"
      ],
+     0
+    ],
+    "Garzxi": [
+     "Julda",
+     "escena",
+     null,
      0
     ],
     "Geoka": [
@@ -19563,12 +19563,6 @@
      null,
      0
     ],
-    "GARZXI": [
-     "LitKunai",
-     "escena",
-     null,
-     0
-    ],
     "Galaby": [
      "MCO",
      "revancha",
@@ -19578,6 +19572,12 @@
       "26/11",
       "cuartos"
      ],
+     0
+    ],
+    "Garzxi": [
+     "LitKunai",
+     "escena",
+     null,
      0
     ],
     "Geoka": [
@@ -30173,7 +30173,7 @@
      0,
      0
     ],
-    "Subzero 🇳🇮": [
+    "Subzero": [
      0,
      0,
      8,
@@ -30418,10 +30418,10 @@
   "Force🇲🇽": 1000,
   "Forza": 600,
   "Fritz": 600,
-  "GARZXI": 300,
   "GHV": 300,
   "Gamma": 300,
   "Ganador semifinal 1": 1000,
+  "Garzxi": 300,
   "Gcnehitor": 300,
   "Geoka": 7500,
   "Gero": 300,

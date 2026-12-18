@@ -2469,14 +2469,15 @@
      "WOF": 4,
      "DW": 1,
      "ACAD": 1,
-     "FFA": 2
+     "FFA": 2,
+     "UFLUC": 3
     },
     "gente": {
      "DW": 16,
      "LKR": 12,
      "WOF": 7,
      "ACAD": 7,
-     "UFLUC": 8,
+     "UFLUC": 15,
      "FRZ": 11,
      "FFA": 18
     },
@@ -2500,7 +2501,7 @@
     "LKR": 12,
     "SGR": 0,
     "SR": 0,
-    "UFLUC": 8,
+    "UFLUC": 15,
     "URBF": 0,
     "WOF": 7
    }
