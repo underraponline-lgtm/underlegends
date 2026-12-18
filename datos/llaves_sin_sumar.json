@@ -2112,8 +2112,8 @@
   "n": 122733845,
   "nombre": "5 VIDAS 19:18",
   "ns": 1,
-  "participantes": 6,
-  "personas": 6,
+  "participantes": 7,
+  "personas": 7,
   "pide": 8,
   "rondas": [
    {
@@ -2181,6 +2181,54 @@
       ],
       "Dios",
       "batalla 8 · votos 1–0"
+     ],
+     [
+      [
+       "Lord Viruzz",
+       "Dios"
+      ],
+      "Lord Viruzz",
+      "batalla 9 · votos 1–0"
+     ],
+     [
+      [
+       "Lord Viruzz",
+       "SHOWSERO"
+      ],
+      "Lord Viruzz",
+      "batalla 10 · votos 1–0"
+     ],
+     [
+      [
+       "Sin Limites",
+       "Lord Viruzz"
+      ],
+      "Sin Limites",
+      "batalla 11 · votos 1–0"
+     ],
+     [
+      [
+       "Artezzy",
+       "Sin Limites"
+      ],
+      "Artezzy",
+      "batalla 12 · votos 1–0"
+     ],
+     [
+      [
+       "Lord Viruzz",
+       "Artezzy"
+      ],
+      "Lord Viruzz",
+      "batalla 13 · votos 1–0"
+     ],
+     [
+      [
+       "Dios",
+       "Lord Viruzz"
+      ],
+      "Dios",
+      "batalla 14 · votos 1–0"
      ]
     ],
     "r": "5 vidas"
@@ -2190,12 +2238,17 @@
   "sv": "FDS",
   "tabla": [
    [
+    "ARTEZY",
+    "En pie",
+    0
+   ],
+   [
     "Dios",
     "En pie",
     0
    ],
    [
-    "ARTEZY",
+    "SHOWSERO",
     "En pie",
     0
    ],
@@ -2205,7 +2258,7 @@
     0
    ],
    [
-    "Lord Viruzz",
+    "Vilca",
     "En pie",
     0
    ],
@@ -2215,7 +2268,7 @@
     0
    ],
    [
-    "Vilca",
+    "Lord Viruzz",
     "En pie",
     0
    ]

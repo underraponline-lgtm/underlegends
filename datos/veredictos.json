@@ -287,8 +287,8 @@
    "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
    "g": "1489848581203689535",
    "pub": 1797553105321,
-   "ed": 1797555221998,
-   "n": 6,
+   "ed": 1797556877461,
+   "n": 7,
    "vidas": 5,
    "ronda": "5 vidas",
    "batallas": [
@@ -363,6 +363,60 @@
      "DIOS",
      "votos 1–0",
      "1583284787068805201"
+    ],
+    [
+     [
+      "DIOS",
+      "LORD"
+     ],
+     "LORD",
+     "votos 1–0",
+     "1583286140541079613"
+    ],
+    [
+     [
+      "LORD",
+      "SHOWSERO"
+     ],
+     "LORD",
+     "votos 1–0",
+     "1583287134415097978"
+    ],
+    [
+     [
+      "LORD",
+      "SIN LIMITES"
+     ],
+     "SIN LIMITES",
+     "votos 1–0",
+     "1583289088864292977"
+    ],
+    [
+     [
+      "SIN LIMITES",
+      "ARTEZZY"
+     ],
+     "ARTEZZY",
+     "votos 1–0",
+     "1583289267118153979"
+    ],
+    [
+     [
+      "LORD",
+      "ARTEZZY"
+     ],
+     "LORD",
+     "votos 1–0",
+     "1583291984427098124"
+    ],
+    [
+     [
+      "LORD",
+      "DIOS"
+     ],
+     "DIOS",
+     "votos 1–0",
+     "1583292865247711364"
     ]
    ],
    "terminada": false
@@ -15132,6 +15186,72 @@
    "pub": 1797554909246,
    "a": "DIOS",
    "b": "ARTEZY",
+   "ganador": "DIOS",
+   "votos": "1–0"
+  },
+  "1583286140541079613": {
+   "id": "1583286140541079613",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1797555231939,
+   "a": "DIOS",
+   "b": "LORD",
+   "ganador": "LORD",
+   "votos": "1–0"
+  },
+  "1583287134415097978": {
+   "id": "1583287134415097978",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1797555468897,
+   "a": "LORD",
+   "b": "SHOWSERO",
+   "ganador": "LORD",
+   "votos": "1–0"
+  },
+  "1583289088864292977": {
+   "id": "1583289088864292977",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1797555934874,
+   "a": "LORD",
+   "b": "SIN LIMITES",
+   "ganador": "SIN LIMITES",
+   "votos": "1–0"
+  },
+  "1583289267118153979": {
+   "id": "1583289267118153979",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1797555977373,
+   "a": "SIN LIMITES",
+   "b": "ARTEZZY",
+   "ganador": "ARTEZZY",
+   "votos": "1–0"
+  },
+  "1583291984427098124": {
+   "id": "1583291984427098124",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1797556625230,
+   "a": "LORD",
+   "b": "ARTEZZY",
+   "ganador": "LORD",
+   "votos": "1–0"
+  },
+  "1583292865247711364": {
+   "id": "1583292865247711364",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1797556835234,
+   "a": "LORD",
+   "b": "DIOS",
    "ganador": "DIOS",
    "votos": "1–0"
   }

@@ -2796,7 +2796,6 @@
 "ACAD",
 "FVS",
 "FRZ",
-"FDS",
 "LKR",
 "DDS",
 "DW",
@@ -14914,6 +14913,7 @@
 "DDF",
 "ACAD",
 "FRZ",
+"LKR",
 "CH",
 "WOF"
 ],
