@@ -156,7 +156,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "0da1a6d56abb2174",
+ "info_h": "2bc1c0a86ea4e04c",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "d57d32e0d8918924",
@@ -343,13 +343,13 @@
    "titulo": "[FRE] FMS Argentina"
   },
   "lkr-champions-league": {
-   "firma": "2a681398209d1049",
+   "firma": "33e10e9b24fbadfc",
    "hilo": "1580729889902825548",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrchampionsleague-6d035d13d0.png",
-   "img_h": "6d035d13d0",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrchampionsleague-fdfff00c4e.png",
+   "img_h": "fdfff00c4e",
    "mas": [],
    "msg": "1580729889902825548",
-   "t": "2026-12-18T20:36:06Z",
+   "t": "2026-12-18T21:37:50Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
@@ -680,13 +680,13 @@
    "titulo": "[SNK] Snake Rap"
   },
   "UFLUC": {
-   "firma": "ceb726594e411044",
+   "firma": "68e16248410814a7",
    "hilo": "1576365712090472458",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ufluc-73cb968477.png",
    "img_h": "73cb968477",
    "mas": [],
    "msg": "1576365712090472458",
-   "t": "2026-12-18T17:10:48Z",
+   "t": "2026-12-18T21:37:53Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -734,5 +734,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-18T20:36:09Z"
+ "t": "2026-12-18T21:37:54Z"
 }

@@ -438,6 +438,15 @@
 "rg": "C",
 "c": []
 },
+"keider": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "andres": {
 "rg": "C",
 "c": [
@@ -489,15 +498,6 @@
 },
 "marcos": {
 "rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"keider": {
-"rg": "C",
 "c": [
 "competitivo",
 "pais",
