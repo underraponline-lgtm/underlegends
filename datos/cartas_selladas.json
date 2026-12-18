@@ -1990,6 +1990,9 @@
    "servidor": "fe382c9cc536:d5821bf6a6ae:abdb4a",
    "temporada": "05e7d1734e90:fc80e10c1b4e"
   },
+  "ThaiXNova": {
+   "servidor": "40ed9106ecfc:d5821bf6a6ae:055f77"
+  },
   "Thiflow": {
    "servidor": "cd644a37ea2b:d5821bf6a6ae:aa8232"
   },
@@ -2457,5 +2460,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-18T04:19:53+00:00"
+ "cuando": "2026-12-18T04:25:59+00:00"
 }
