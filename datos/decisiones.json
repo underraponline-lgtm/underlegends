@@ -849,6 +849,23 @@
    "cuando": "2026-12-16 12:41 AM ET",
    "por": "el ciclo (R24)",
    "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
+  },
+  "(sin titulo) · LKR · 20/11": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "promedio": true,
+    "ronda": "final",
+    "batallas": [
+     [
+      "Last🇬🇶",
+      "agus🇦🇷"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-18 12:08 AM ET",
+   "por": "el ciclo (R24)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
   }
  },
  "no_rankear": {
@@ -2667,6 +2684,20 @@
    "batalla": "DISCORD TIENE LETRA BORN AGAIN IV · FFA · 16/12 · octavos · Julda🇨🇴 🆚 Nc🇰🇷",
    "cuando": "2026-12-17 11:22 AM ET",
    "por": "el organizador, con el menú (<@1574183742329852005>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "ligafenix|UFLUC|17/12|final|mayeutyk|thaniel": {
+   "ganador": "Thaniel🇻🇪",
+   "batalla": "LIGA FENIX · UFLUC · 17/12 · final · Thaniel🇻🇪 🆚 MaYeuTyK 🇺🇾",
+   "cuando": "2026-12-17 11:52 PM ET",
+   "por": "el organizador, con el menú (<@781971857519804417>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "ligafenix|UFLUC|17/12|cuartos|cinexfilolast|makmah": {
+   "ganador": "Makmah 🇻🇪",
+   "batalla": "LIGA FENIX · UFLUC · 17/12 · cuartos · Makmah 🇻🇪 🆚 Cinexfilo🇻🇪 + Last🇺🇾",
+   "cuando": "2026-12-17 11:52 PM ET",
+   "por": "el organizador, con el menú (<@781971857519804417>)",
    "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
   }
  },

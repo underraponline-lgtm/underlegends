@@ -28867,7 +28867,7 @@
      "Dios",
      "escena",
      null,
-     0
+     1
     ],
     "Magic": [
      "Gus",
@@ -29816,6 +29816,13 @@
      0,
      0
     ],
+    "Cinexfilo": [
+     1,
+     0,
+     8,
+     0,
+     0
+    ],
     "Colesito": [
      0,
      0,
@@ -29845,7 +29852,7 @@
      0
     ],
     "Dios": [
-     0,
+     1,
      0,
      2,
      0,
@@ -29853,6 +29860,13 @@
     ],
     "Dominick": [
      0,
+     0,
+     8,
+     0,
+     0
+    ],
+    "Drakm": [
+     1,
      0,
      8,
      0,
@@ -29992,7 +30006,7 @@
      0
     ],
     "LAST": [
-     0,
+     1,
      0,
      2,
      0,
@@ -30030,6 +30044,13 @@
      0,
      2,
      4,
+     0,
+     0
+    ],
+    "MaYeuTyK": [
+     1,
+     0,
+     2,
      0,
      0
     ],
@@ -30194,8 +30215,15 @@
      0,
      0
     ],
-    "Soulb": [
+    "Sosa": [
+     1,
      0,
+     8,
+     0,
+     0
+    ],
+    "Soulb": [
+     1,
      0,
      1,
      0,
@@ -30216,9 +30244,9 @@
      0
     ],
     "Thaniel": [
+     1,
      0,
-     0,
-     4,
+     1,
      0,
      0
     ],
@@ -30295,13 +30323,20 @@
    },
    "pts": {
     "CJ": 1000,
+    "Cinexfilo": 300,
     "Céim": 1000,
+    "Dios": 300,
+    "Drakm": 300,
     "Force🇲🇽": 1000,
     "Ganador semifinal 1": 1000,
     "Juasmio": 1000,
+    "LAST": 300,
+    "MaYeuTyK": 900,
     "OG": 1600,
     "PRAISERIZA": 1000,
-    "Soulb": 1000,
+    "Sosa": 300,
+    "Soulb": 1300,
+    "Thaniel": 1300,
     "TøKīØ🦠🧠": 1000,
     "Vandu": 1000
    }
@@ -30376,7 +30411,7 @@
   "Chase": 2200,
   "Chente": 900,
   "Chop": 5300,
-  "Cinexfilo": 2400,
+  "Cinexfilo": 2700,
   "Ciro": 300,
   "Colesito": 9100,
   "Corvo": 2000,
@@ -30402,10 +30437,10 @@
   "Denik": 300,
   "Desio": 600,
   "Deuxs": 2500,
-  "Dios": 7900,
+  "Dios": 8200,
   "Dominic 🇲🇽": 600,
   "Dominick": 7400,
-  "Drakm": 300,
+  "Drakm": 600,
   "Drelain": 300,
   "Drexx": 4900,
   "Drezz🇵🇪": 300,
@@ -30526,7 +30561,7 @@
   "Kusoh": 900,
   "Kyron": 300,
   "Kyss": 3500,
-  "LAST": 4800,
+  "LAST": 5100,
   "LEITAN": 1000,
   "LEOZ": 300,
   "LEWITO": 1600,
@@ -30562,7 +30597,7 @@
   "METRO": 300,
   "MHS": 300,
   "MTZ": 2800,
-  "MaYeuTyK": 4700,
+  "MaYeuTyK": 5600,
   "Mad dog": 600,
   "Magic": 900,
   "Majiztral": 6600,
@@ -30693,8 +30728,8 @@
   "Skala": 300,
   "Snow": 8300,
   "Soneto": 300,
-  "Sosa": 600,
-  "Soulb": 7100,
+  "Sosa": 900,
+  "Soulb": 7400,
   "Status": 300,
   "TEGO": 300,
   "THO": 2500,
@@ -30706,7 +30741,7 @@
   "Tenor": 8500,
   "Terry": 300,
   "Thakhedaa": 300,
-  "Thaniel": 3500,
+  "Thaniel": 4800,
   "Tier": 600,
   "Tmax Turbo [PN]": 300,
   "Tony": 1300,

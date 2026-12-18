@@ -3631,7 +3631,20 @@
     "ronda": "CUARTOS"
    }
   ],
-  "respondidas": {},
+  "resp": {
+   "0": {
+    "por": "otro",
+    "t": 1797567832270
+   },
+   "1": {
+    "por": "otro",
+    "t": 1797567823788
+   }
+  },
+  "respondidas": {
+   "0": "Thaniel🇻🇪",
+   "1": "Makmah 🇻🇪"
+  },
   "sin_permiso": false,
   "staff_probado": false,
   "sv": "UFLUC",

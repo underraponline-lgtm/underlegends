@@ -132,13 +132,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "14914e0d31e36edd",
+   "firma": "d0662ccfec8de59b",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-069b707cba.png",
    "img_h": "069b707cba",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-17T16:42:45Z",
+   "t": "2026-12-18T05:08:27Z",
    "tags": [
     "1576364129797546093"
    ],
@@ -156,7 +156,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "b8a191cb9a4c6e69",
+ "info_h": "886368c731f94e79",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "d57d32e0d8918924",
@@ -664,13 +664,13 @@
    "titulo": "[SNK] Snake Rap"
   },
   "UFLUC": {
-   "firma": "f4aa507710ff0141",
+   "firma": "32c216325536ee3a",
    "hilo": "1576365712090472458",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ufluc-73cb968477.png",
    "img_h": "73cb968477",
    "mas": [],
    "msg": "1576365712090472458",
-   "t": "2026-12-18T00:32:13Z",
+   "t": "2026-12-18T05:08:30Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -718,5 +718,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-18T04:05:47Z"
+ "t": "2026-12-18T05:08:32Z"
 }

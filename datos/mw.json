@@ -322,10 +322,22 @@
     "o": 31,
     "sv": "LKR",
     "cc": "uy",
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 5000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Subcampeón",
+    "valor": 5000,
+    "caza": {
+     "n": 806,
+     "evento": "LIGA FENIX",
+     "sv": "UFLUC",
+     "t": "2026-12-17T22:56:40Z",
+     "por": [
+      {
+       "n": "Thaniel",
+       "cobra": 10000
+      }
+     ]
+    }
    }
   ],
   "snap": {

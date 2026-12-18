@@ -3516,11 +3516,11 @@
    },
    "UFLUC": {
     "duelos": "",
-    "ev": 3,
+    "ev": 4,
     "oro": 0,
-    "ovr": 45,
+    "ovr": 46,
     "pod": 1,
-    "pts": 12966,
+    "pts": 14616,
     "racha": "0/1",
     "tg": {
      "fin": 1
@@ -4721,11 +4721,11 @@
    },
    "UFLUC": {
     "duelos": "",
-    "ev": 3,
+    "ev": 4,
     "oro": 0,
-    "ovr": 46,
+    "ovr": 47,
     "pod": 2,
-    "pts": 17050,
+    "pts": 20350,
     "racha": "0/2",
     "tg": {
      "fin": 2
@@ -4990,6 +4990,18 @@
     "pod": 0,
     "pts": 2000,
     "racha": "0/0"
+   },
+   "UFLUC": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3300,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "Drelain": {
@@ -10047,12 +10059,12 @@
    },
    "UFLUC": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 1,
-    "ovr": 44,
+    "ovr": 45,
     "pod": 1,
-    "pts": 6188,
-    "racha": "1/1",
+    "pts": 11963,
+    "racha": "0/1",
     "tg": {
      "fin": 1
     }
@@ -11931,12 +11943,15 @@
    },
    "UFLUC": {
     "duelos": "",
-    "ev": 4,
+    "ev": 5,
     "oro": 0,
-    "ovr": 45,
-    "pod": 0,
-    "pts": 15900,
-    "racha": "0/0"
+    "ovr": 47,
+    "pod": 1,
+    "pts": 24150,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1
+    }
    },
    "WOF": {
     "duelos": "",
@@ -13118,8 +13133,7 @@
     "racha": "0/2",
     "tg": {
      "fin": 3,
-     "fund": true,
-     "llave": true
+     "fund": true
     }
    },
    "URBF": {
@@ -18312,6 +18326,18 @@
      "fund": true
     }
    },
+   "UFLUC": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3300,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   },
    "WOF": {
     "duelos": "",
     "ev": 4,
@@ -18403,6 +18429,18 @@
      "dv": true,
      "fin": 4,
      "fund": true
+    }
+   },
+   "UFLUC": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 5775,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
     }
    },
    "WOF": {
@@ -18872,12 +18910,15 @@
    },
    "UFLUC": {
     "duelos": "",
-    "ev": 3,
-    "oro": 0,
-    "ovr": 44,
-    "pod": 0,
-    "pts": 11075,
-    "racha": "0/0"
+    "ev": 4,
+    "oro": 1,
+    "ovr": 46,
+    "pod": 1,
+    "pts": 23450,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1
+    }
    }
   },
   "Thebradty": {

@@ -9436,7 +9436,7 @@
    "Zignos": 19
   },
   "fecha": "12/10",
-  "firma": "0e4f89cd2cd628fc",
+  "firma": "e7cd59d82cb7efa7",
   "msg": "1559587802864295988",
   "nombre": "GODZ",
   "num": 460,
@@ -22549,7 +22549,7 @@
    "Zekha": 4
   },
   "fecha": "25/10",
-  "firma": "7a0f549973150a11",
+  "firma": "f235587922a65488",
   "msg": "1564056930748469309",
   "nombre": "REDBULL CREW ARGENTINA 2026",
   "num": 515,
@@ -23746,7 +23746,7 @@
    "Vilca": 1
   },
   "fecha": "04/10",
-  "firma": "48f2f266464a87e5",
+  "firma": "a13dce064df2b1e3",
   "msg": "1564147692089770025",
   "nombre": "- RED BULL NACIONAL PERÚ 2026 -",
   "num": 520,
@@ -24157,7 +24157,7 @@
    "Vandu": 35
   },
   "fecha": "20/10",
-  "firma": "e42318df47f62128",
+  "firma": "5c2ce6361472144d",
   "msg": "1564147704035151906",
   "nombre": "RAP SIN GROSERIAS 2",
   "num": 522,
@@ -24303,7 +24303,7 @@
    "Vilca": 1
   },
   "fecha": "21/10",
-  "firma": "846037f99d53d5af",
+  "firma": "d041fa26449b1648",
   "msg": "1564147707952758815",
   "nombre": "- RED BULL TORNEO DE PLAZAS 2026 -",
   "num": 523,
@@ -39964,7 +39964,7 @@
    "Vilca": 15
   },
   "fecha": "08/11",
-  "firma": "2958560e8653e323",
+  "firma": "2065ca8b67db048b",
   "msg": "1569508065508593856",
   "nombre": "RAP SIN GROSERIAS 4",
   "num": 591,
@@ -42234,7 +42234,7 @@
    "Vilca": 16
   },
   "fecha": "10/11",
-  "firma": "794b18dfeef58ff2",
+  "firma": "9f465f2bd27ae9e4",
   "msg": "1569848635271680124",
   "nombre": "MF DOOM Y MADLIB EDICION 1",
   "num": 604,
@@ -45947,7 +45947,7 @@
    "crakero": 8
   },
   "fecha": "12/11",
-  "firma": "1579c8ba207b5d6b",
+  "firma": "6e4449b2a6a68e2f",
   "msg": "1570581400896278600",
   "nombre": "- LIGA INMORTAL -",
   "num": 625,
@@ -56776,7 +56776,7 @@
    "Xubaru": 14
   },
   "fecha": "22/11",
-  "firma": "59c62857bb245ad8",
+  "firma": "a7584f3a92aba493",
   "msg": "1574226556270936128",
   "nombre": "INICIO DEL FIN VOL.1",
   "num": 677,
@@ -79246,6 +79246,151 @@
     "Mr.Kude",
     "Cuartos",
     2000
+   ]
+  ],
+  "v": 2
+ },
+ "806": {
+  "antes": {
+   "Cinexfilo": [
+    75,
+    94,
+    false
+   ],
+   "Dios": [
+    23,
+    23,
+    false
+   ],
+   "Drakm": [
+    175,
+    304,
+    false
+   ],
+   "LAST": [
+    48,
+    54,
+    false
+   ],
+   "MaYeuTyK": [
+    31,
+    32,
+    false
+   ],
+   "Sosa": [
+    140,
+    202,
+    false
+   ],
+   "Soulb": [
+    29,
+    30,
+    false
+   ],
+   "Thaniel": [
+    316,
+    115,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Thaniel",
+    "Sosa",
+    "Thaniel"
+   ],
+   [
+    "Soulb",
+    "Drakm",
+    "Soulb"
+   ],
+   [
+    "MaYeuTyK",
+    "Dios",
+    "MaYeuTyK"
+   ],
+   [
+    "Thaniel",
+    "Soulb",
+    "Thaniel"
+   ],
+   [
+    "MaYeuTyK",
+    "LAST",
+    "MaYeuTyK"
+   ],
+   [
+    "Makmah",
+    "Cinexfilo, LAST",
+    "Makmah"
+   ],
+   [
+    "Thaniel",
+    "MaYeuTyK",
+    "Thaniel"
+   ]
+  ],
+  "ev_antes": {
+   "Cinexfilo": 29,
+   "Dios": 44,
+   "Drakm": 5,
+   "LAST": 40,
+   "MaYeuTyK": 46,
+   "Sosa": 8,
+   "Soulb": 48,
+   "Thaniel": 13
+  },
+  "fecha": "17/12",
+  "noche": true,
+  "nombre": "LIGA FENIX",
+  "num": 806,
+  "participantes": 9,
+  "sello": {
+   "Thaniel": ""
+  },
+  "sv": "UFLUC",
+  "t": "2026-12-18T04:55:23Z",
+  "tabla": [
+   [
+    "Thaniel",
+    "Campeón",
+    7500
+   ],
+   [
+    "MaYeuTyK",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Soulb",
+    "Semifinal",
+    3500
+   ],
+   [
+    "LAST",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Sosa",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Drakm",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Cinexfilo",
+    "Cuartos",
+    1000
    ]
   ],
   "v": 2

@@ -221,6 +221,15 @@
 "temporada"
 ]
 },
+"soulb": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "sinlimites": {
 "rg": "D",
 "c": [
@@ -251,15 +260,6 @@
 "tam": {
 "rg": "B",
 "c": []
-},
-"soulb": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "bloody": {
 "rg": "B",
@@ -429,8 +429,8 @@
 "rg": "C",
 "c": []
 },
-"andres": {
-"rg": "C",
+"last": {
+"rg": "E",
 "c": [
 "competitivo",
 "pais",
@@ -438,8 +438,8 @@
 "temporada"
 ]
 },
-"last": {
-"rg": "E",
+"andres": {
+"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -717,19 +717,19 @@
 "temporada"
 ]
 },
-"sosaatr": {
-"rg": "D",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "cinexfilo": {
 "rg": "D",
 "c": [
 "competitivo",
 "pais",
+"servidor",
+"temporada"
+]
+},
+"sosaatr": {
+"rg": "D",
+"c": [
+"competitivo",
 "servidor",
 "temporada"
 ]
@@ -817,6 +817,10 @@
 "temporada"
 ]
 },
+"thaniel": {
+"rg": "",
+"c": []
+},
 "jeixder": {
 "rg": "D",
 "c": []
@@ -881,10 +885,6 @@
 "c": []
 },
 "mrkude": {
-"rg": "",
-"c": []
-},
-"thaniel": {
 "rg": "",
 "c": []
 },
@@ -1412,6 +1412,13 @@
 "servidor"
 ]
 },
+"sosa": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
 "berrun": {
 "rg": "",
 "c": []
@@ -1712,14 +1719,6 @@
 "kminant": {
 "rg": "",
 "c": []
-},
-"sosa": {
-"rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
 },
 "carlos": {
 "rg": "",
@@ -8857,9 +8856,20 @@
 "tipo": "resnoche",
 "t": "2026-12-18T08:00:00Z",
 "dia": "2026-12-17",
-"eventos": 2,
-"part": 16,
+"eventos": 3,
+"part": 25,
 "campeones": [
+{
+"ev": "LIGA FENIX",
+"sv": "UFLUC",
+"ll": 806,
+"quien": [
+[
+"Thaniel",
+"thaniel"
+]
+]
+},
 {
 "ev": "REGIONAL LA HABANA CARIMEX T2",
 "sv": "UFLUC",
@@ -8897,9 +8907,9 @@
 "ev": 1
 },
 {
-"n": "> Shaggy 🇵🇷",
-"k": "",
-"pts": 5000,
+"n": "Thaniel",
+"k": "thaniel",
+"pts": 7500,
 "ev": 1
 }
 ],
@@ -8924,6 +8934,13 @@
 }
 ],
 "sorpresas": [
+{
+"n": "Thaniel",
+"k": "thaniel",
+"que": "primer",
+"ev": "LIGA FENIX",
+"desde": 314
+},
 {
 "n": "> Force 🇲🇽",
 "k": "",
@@ -8952,7 +8969,8 @@
 "CEU": "motera",
 "DDS": "nxuz",
 "LKR": "mayeutyk",
-"CH": "yeyox"
+"CH": "yeyox",
+"WOF": "tmaxturbopn"
 },
 "tier": {
 "FFA": 1,
@@ -9068,11 +9086,11 @@
 "dominick": 0,
 "mathhias": 0,
 "tøkiø": 0,
-"mayeutyk": 0,
+"mayeutyk": 1,
 "dyzz": 0,
 "mats": 6,
 "numberve": 0,
-"soulb": 1,
+"soulb": 0,
 "bna": 2,
 "paria": 0,
 "last": 0,
@@ -9246,7 +9264,7 @@
 "fin": 1,
 "compare": 0,
 "matmc": 0,
-"thaniel": 0,
+"thaniel": 1,
 "refran": 0,
 "sanito": 0,
 "lambroggini": 2,
@@ -9258,7 +9276,8 @@
 "luzzano": 1,
 "sami": 1,
 "zanti": 1,
-"ceim": 2
+"ceim": 2,
+"sosa": 0
 },
 "sem": {
 "id": "2026-12-14",
