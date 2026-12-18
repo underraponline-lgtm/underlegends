@@ -7784,7 +7784,7 @@
   },
   "nac": {
    "evn": 5,
-   "evi": 21,
+   "evi": 22,
    "com": 1,
    "top": [
     1,
@@ -13944,18 +13944,22 @@
   "tg_c": {
    "bestia": 1,
    "clasico": 1,
-   "dg": 1,
-   "riv": 6,
-   "venc": 1
+   "dg": 2,
+   "riv": 7,
+   "venc": 2
   },
   "tg_p": {
-   "paises": 4,
-   "paisesg": 1
+   "paises": 5,
+   "paisesg": 2
   },
   "nac": {
    "evn": 2,
    "evi": 6,
-   "com": 1
+   "com": 1,
+   "top": [
+    8,
+    "ve"
+   ]
   }
  },
  {
