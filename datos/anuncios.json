@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-18T07:57:02+00:00",
+ "cuando": "2026-12-18T16:32:51+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4540,7 +4540,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "4bars pool",
+     "n": "Adriagner",
      "id": "1316490165836972104"
     }
    ],
@@ -4555,18 +4555,18 @@
    "premios": "SALON DE LA FAMA DE GDF",
    "staff": {
     "jurado": [
-     "4bars pool"
+     "Adriagner"
     ],
     "host": [
-     "4bars pool"
+     "Adriagner"
     ],
     "dj": [
-     "4bars pool"
+     "Adriagner"
     ]
    },
-   "autor": "4bars pool",
+   "autor": "Adriagner",
    "staff_cuentas": {
-    "4bars pool": "1316490165836972104"
+    "Adriagner": "1316490165836972104"
    },
    "categoria_id": "1469944166137073857"
   },
@@ -4581,7 +4581,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "4bars pool",
+     "n": "Adriagner",
      "id": "1316490165836972104"
     }
    ],
@@ -4596,18 +4596,18 @@
    "premios": "",
    "staff": {
     "jurado": [
-     "4bars pool"
+     "Adriagner"
     ],
     "host": [
-     "4bars pool"
+     "Adriagner"
     ],
     "dj": [
-     "4bars pool"
+     "Adriagner"
     ]
    },
-   "autor": "4bars pool",
+   "autor": "Adriagner",
    "staff_cuentas": {
-    "4bars pool": "1316490165836972104"
+    "Adriagner": "1316490165836972104"
    },
    "categoria_id": "1558257515525836950"
   },
@@ -4953,7 +4953,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "4bars pool",
+     "n": "Adriagner",
      "id": "1316490165836972104"
     }
    ],
@@ -4968,18 +4968,18 @@
    "premios": "AURA",
    "staff": {
     "jurado": [
-     "4bars pool"
+     "Adriagner"
     ],
     "host": [
-     "4bars pool"
+     "Adriagner"
     ],
     "dj": [
-     "4bars pool"
+     "Adriagner"
     ]
    },
-   "autor": "4bars pool",
+   "autor": "Adriagner",
    "staff_cuentas": {
-    "4bars pool": "1316490165836972104"
+    "Adriagner": "1316490165836972104"
    },
    "categoria_id": "1309234419525222477"
   },
@@ -9642,6 +9642,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "ACAD",
+   "canal": "📢┇anuncios・",
+   "tit": "ESTOS SON LOS PRIMEROS CAMPEONES DE LA O.E.P",
+   "tx": "1 PRIMER CAMPEÓN 🏆 El primer campeón de la compe fue ganandole la final a @chuwin_ 2 SEGUNDO CAMPEÓN 🏆 El segundo campeón fue aka Javier milei que le gana la final a uno de los bravos de discord como los es \"3 TERCER CAM",
+   "cuando": "2026-12-18T14:18:59",
+   "msg_id": "1583488759159193670",
+   "link": "https://discord.com/channels/765045834647339038/922299202904653844/1583488759159193670"
+  },
+  {
    "servidor": "FRZ",
    "canal": "➣「📩」anuncios",
    "tit": "FINAL INTERNACIONAL 2026",
@@ -9865,15 +9874,6 @@
    "cuando": "2026-12-05T23:12:50",
    "msg_id": "1578912062640357480",
    "link": "https://discord.com/channels/765045834647339038/922299202904653844/1578912062640357480"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📢┇anuncios・",
-   "tit": "TENEMOS CAMPEÓN!!!",
-   "tx": "DESPUÉS DE UNA EMOCIONANTE RBCW LATAM, EL MEXICANO KOURIER SE IMPONE A LA FINAL ANTE DANCOLL Y ES EL FLAMANTE CAMPEÓN DE LA COMPE!!! AMBOS ESTÁN CLASIFICADOS A LA INTERNACIONAL DE LA CREW, MUCHAS FELICITACIONES A AMBOS!!",
-   "cuando": "2026-12-05T23:03:32",
-   "msg_id": "1578909722067861735",
-   "link": "https://discord.com/channels/765045834647339038/922299202904653844/1578909722067861735"
   },
   {
    "servidor": "DDS",

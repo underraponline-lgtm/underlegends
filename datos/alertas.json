@@ -66,9 +66,9 @@
   "t": "2026-12-18T07:40:56.231648+00:00",
   "texto": "El ciclo, en «dibujar», se cortó antes de terminar (18/12 2:40 AM ET): llegó a su tiempo máximo o alguien la canceló. Lo que alcanzó a sellar queda; el resto sigue en la próxima corrida.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/50231705999"
  },
- "filas": {
-  "t": "2026-12-18T08:07:14.232744+00:00",
-  "texto": "El objeto lleva 2.0 millones de filas leídas hoy, de 5 millones, y a este ritmo se acaban cerca de las 18/12 3:08 PM ET (el día de Cloudflare se renueva a las 18/12 7:00 PM ET). Si se acaban se cae entrar con Discord, lo en vivo y los avisos. Lo que más lee: `python herramientas/uso.py`."
+ "ciclo:escuchar": {
+  "t": "2026-12-18T16:42:41.458671+00:00",
+  "texto": "El ciclo, en «escuchar», se cortó antes de terminar (18/12 11:42 AM ET): llegó a su tiempo máximo o alguien la canceló. Lo que alcanzó a sellar queda; el resto sigue en la próxima corrida.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/50337134259"
  },
  "grabaciones:FRZ": {
   "t": "2026-11-26T17:28:05.519425+00:00",
