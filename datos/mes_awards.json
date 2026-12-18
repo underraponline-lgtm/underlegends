@@ -11958,24 +11958,24 @@
      "mo": "2026-11-03T01:08:11Z",
      "staff": {
       "jurado": [
-       "4bars pool"
+       "Adriagner"
       ],
       "host": [
-       "4bars pool"
+       "Adriagner"
       ],
       "dj": [
-       "4bars pool"
+       "Adriagner"
       ]
      },
      "orgs": [
       {
-       "n": "4bars pool",
+       "n": "Adriagner",
        "id": "1316490165836972104"
       }
      ],
      "organizador": "",
      "cuentas": {
-      "4bars pool": "1316490165836972104"
+      "Adriagner": "1316490165836972104"
      }
     },
     "1567000630269186131": {
@@ -12260,24 +12260,24 @@
      "mo": "2026-11-08T18:38:30Z",
      "staff": {
       "jurado": [
-       "4bars pool"
+       "Adriagner"
       ],
       "host": [
-       "4bars pool"
+       "Adriagner"
       ],
       "dj": [
-       "4bars pool"
+       "Adriagner"
       ]
      },
      "orgs": [
       {
-       "n": "4bars pool",
+       "n": "Adriagner",
        "id": "1316490165836972104"
       }
      ],
      "organizador": "",
      "cuentas": {
-      "4bars pool": "1316490165836972104"
+      "Adriagner": "1316490165836972104"
      }
     },
     "1569080698541969603": {
@@ -12485,24 +12485,24 @@
      "mo": "2026-11-12T01:46:49Z",
      "staff": {
       "jurado": [
-       "4bars pool"
+       "Adriagner"
       ],
       "host": [
-       "4bars pool"
+       "Adriagner"
       ],
       "dj": [
-       "4bars pool"
+       "Adriagner"
       ]
      },
      "orgs": [
       {
-       "n": "4bars pool",
+       "n": "Adriagner",
        "id": "1316490165836972104"
       }
      ],
      "organizador": "",
      "cuentas": {
-      "4bars pool": "1316490165836972104"
+      "Adriagner": "1316490165836972104"
      }
     },
     "1570282524330950809": {
@@ -14505,7 +14505,7 @@
     "ACAD|2026-11-11": {
      "1316490165836972104": [
       "Adriagner [GDF]",
-      "4bars pool",
+      "Adriagner",
       "adriagner"
      ]
     },
@@ -14851,7 +14851,7 @@
      ],
      "1316490165836972104": [
       "! Adriagner",
-      "4bars pool",
+      "Adriagner",
       "adriagner"
      ],
      "734945161158852630": [
@@ -15338,7 +15338,7 @@
      ],
      "1316490165836972104": [
       "Adriagner [GDF]",
-      "4bars pool",
+      "Adriagner",
       "adriagner"
      ]
     },
@@ -15545,7 +15545,7 @@
      ],
      "1316490165836972104": [
       "! Adriagner",
-      "4bars pool",
+      "Adriagner",
       "adriagner"
      ]
     },
@@ -16187,6 +16187,14 @@
      ],
      "> Force 🇲🇽, campeón de REGIONAL LA HABANA CARIMEX T2",
      "2026-12-17T23:49:03Z"
+    ],
+    "8911540b1b9f": [
+     1,
+     [
+      "Thaniel"
+     ],
+     "Thaniel, campeón de LIGA FENIX",
+     "2026-12-17T22:56:40Z"
     ]
    },
    "an": {
@@ -17918,7 +17926,7 @@
   "2026-12": [
    [
     "1204164715350196284",
-    85
+    88
    ],
    [
     "781971857519804417",

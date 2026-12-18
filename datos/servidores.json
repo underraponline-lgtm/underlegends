@@ -1079,7 +1079,12 @@
     ]
    },
    "suma_aprobada": "2026-12-17T20:33Z",
-   "suma_avisada": "2026-12-17"
+   "suma_avisada": "2026-12-17",
+   "categorias_fuera": {
+    "ids": [
+     "1582844847872675914"
+    ]
+   }
   }
  },
  "_fuera_de_la_tabla": [
