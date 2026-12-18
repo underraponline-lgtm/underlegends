@@ -277,8 +277,8 @@
    "servidor": "c693437b0bfb:d5821bf6a6ae:e4fbfa"
   },
   "Calíz": {
-   "competitivo": "c148d3f4c20a:a8cac9f8e10a",
-   "pais": "38766c86b77a:0692d60fefa4",
+   "competitivo": "1f01756e4ec8:a8cac9f8e10a",
+   "pais": "ac3144b7e243:0692d60fefa4",
    "servidor": "0d2b06928c06:d5821bf6a6ae:26f01b",
    "temporada": "d58f64577cdb:fc80e10c1b4e"
   },
@@ -980,8 +980,8 @@
    "temporada": "a9ee779283fd:fc80e10c1b4e"
   },
   "Keider": {
-   "competitivo": "693cac43d478:a8cac9f8e10a",
-   "pais": "58306d62cedb:0692d60fefa4",
+   "competitivo": "df540bfcfad5:a8cac9f8e10a",
+   "pais": "d2e1d1c47420:0692d60fefa4",
    "servidor": "c61ee6f50380:d5821bf6a6ae:de63db",
    "temporada": "6d3cd7f25135:fc80e10c1b4e"
   },
@@ -2461,5 +2461,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-18T19:20:26+00:00"
+ "cuando": "2026-12-18T21:19:07+00:00"
 }
