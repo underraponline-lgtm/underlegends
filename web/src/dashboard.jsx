@@ -4485,6 +4485,30 @@ function Solas({ x, alListo }) {
   );
 }
 
+// ── 👁️ En vigilancia (19/12/2026): los nombres que el ciclo mira hasta saber de quién son (`bot/vigilancia.py`). Sólo se lee: cuando
+// alcanza, sale en «Lo que se resolvió solo» (R40, con Deshacer); lo que ya apareció 4 noches va primero, para que Dlx lo diga ──
+function Vigila({ x }) {
+  const [abierto, setAbierto] = useState(false);
+  const v = x.vigila || [];
+  if (!v.length) return null;
+  const ya = v.filter((y) => y.estado === 'pregunta').length;
+  const ver = abierto ? v : v.slice(0, 5);
+  return (
+    <div className="db-solas">
+      <h3>👁️ En vigilancia <small>{v.length} {v.length === 1 ? 'nombre' : 'nombres'}{ya ? ' · ' + ya + ' ya necesitan tu respuesta' : ''}</small></h3>
+      <ul>{ver.map((y) => (
+        <li key={y.id}>
+          <div className="db-l1"><span className="db-chip">{y.estado === 'pregunta' ? 'Dilo tú' : 'Mirando'}</span><small>{y.veces === 1 ? 'apareció 1 noche' : 'apareció ' + y.veces + ' noches'}</small></div>
+          <p className="db-dec-que">{y.que}</p>
+          <p className="db-solas-r"><b>Falta:</b> {y.falta}</p>
+          {(y.visto || []).length ? <details><summary>Lo que se vio</summary>{y.visto.map((z, i) => <p key={i} className="db-solas-r">{z}</p>)}</details> : null}
+        </li>
+      ))}</ul>
+      {v.length > 5 ? <button type="button" className="evp-lnk" onClick={() => setAbierto(!abierto)}>{abierto ? 'Ver menos' : 'Ver los ' + v.length}</button> : null}
+    </div>
+  );
+}
+
 function Decisiones({ dec, alCambiar, liga }) {
   const [f, setF, limpiar] = useFiltro('dec');
   const [q, setQ] = useState('');
@@ -5608,6 +5632,7 @@ function Bandeja({ d, liga, ve, cambiarD, sub }) {
       {filtro === 'quien' && !listaDec && (d.decidir || {}).preguntas && d.decidir.preguntas.length ? (
         <button type="button" className="dz-lnk" onClick={() => setListaDec(true)}>Ver todas las preguntas juntas (con filtros y para contestar varias a la vez)</button>
       ) : null}
+      {filtro === 'quien' ? <Vigila x={d.decidir || {}} /> : null}
       {/* lo que ya pasó por el filtro automático o se resolvió solo: para quitar o deshacer, plegado */}
       {(vivos.length || clv.length || ((d.decidir || {}).solas || []).length) ? (
         <details className="dz-plegado">

@@ -3401,6 +3401,7 @@ REGLAS = {
            'ninguna mal)',
     'R38': 'el modelo que aprendió de lo que contestó Dlx, por encima del umbral sin errores del examen',
     'R39': 'un Miembro de DRA que usó /card: entra a la Lista con su nombre en letras de siempre',
+    'R40': 'lo que se vio en vigilancia: dos noches distintas con una prueba firme de la misma persona y ninguna de otra',
     'IA': 'la IA, leyendo las pruebas dos veces, con dos pruebas independientes que el programa comprobó',
 }
 
@@ -4081,6 +4082,30 @@ def _pista_ia(p):
             return ''
         p['opciones'].insert(0, x['r'])
     return '🤖 Parece «%s»: %s' % (x['r'], str(x.get('porque') or '')[:360])
+
+
+def _vigilado(p):
+    """👁️ Lo que se lleva visto del nombre de esa pregunta (`bot/vigilancia.py`), o `{}` si no se mira."""
+    x = ((_datos('vigilancia') or {}).get('casos') or {}).get(p.get('id')) or {}
+    return x if x.get('que') and x.get('estado') in ('mira', 'pregunta') else {}
+
+
+def _pista_vigila(p):
+    x = _vigilado(p)
+    if not x:
+        return ''
+    import vigilancia as V
+    return V.pista(x)
+
+
+def vigila_web():
+    """`[{id, nombre, que, veces, estado, falta, visto, desde, hip}]` para «👁️ En vigilancia» del Dashboard: primero lo que ya hay que
+    contestar."""
+    xs = [dict(x, id=i) for i, x in ((_datos('vigilancia') or {}).get('casos') or {}).items() if x.get('que')]
+    xs.sort(key=lambda x: (x.get('estado') != 'pregunta', not str(x['id']).startswith('cq:'), -int(x.get('veces') or 0)))
+    return [{'id': x['id'], 'nombre': str(x.get('nombre') or '')[:60], 'que': x['que'][:160], 'veces': int(x.get('veces') or 0),
+             'estado': x['estado'], 'falta': str(x.get('falta') or '')[:220], 'visto': [str(v)[:180] for v in x.get('visto') or []][:6],
+             'desde': int(x.get('desde') or 0)} for x in xs[:120]]
 
 
 def quien_seguro(p, real, padron=None, akas=None, sigue=False):
@@ -7852,11 +7877,11 @@ def para_web(preguntas, staff=()):
             if not sug and _pista_ia(p):
                 sug = _propuestas()['sugiere'][p['id']]['r']
             out.append({'id': p['id'], 'tipo': p['tipo'], 'sec': str(tit)[:120], 'que': str(p.get('que') or '')[:400],
-                        'pistas': ('💡 ' + porque[:280] + '\n' + _pi(p))[:900] if porque else _pi(p)[:900],
+                        'pistas': '\n'.join(x for x in ('💡 ' + porque[:280] if porque else '', _pista_vigila(p), _pi(p)) if x)[:900],
                         'opciones': [str(x)[:80] for x in p.get('opciones') or []][:14],
                         'link': link if link.startswith('https://discord.com/') else '',
                         'libre': p['tipo'] == 'Nombre desconocido',
-                        'grupo': GRUPO.get(p['tipo'], (4, p['tipo']))[1], 'imp': IMPORTANCIA.get(p['tipo'], 'media'),
+                        'grupo': GRUPO.get(p['tipo'], (4, p['tipo']))[1], 'imp': 'baja' if _vigilado(p).get('estado') == 'mira' else IMPORTANCIA.get(p['tipo'], 'media'),
                         # 🧮 qué cobra cada uno con cada respuesta, y ⏳ cuándo se cierra sola (11/11/2026)
                         'efectos': {k[:80]: [[str(n)[:40], int(v)] for n, v in xs[:12]] for k, xs in ef.items()},
                         'igual': bool(ef) and igual, 'vence': vence_de(p, fin),
@@ -7909,7 +7934,7 @@ def publicar_web(preguntas, staff=()):
     la regla y la prueba, para «Deshacer»). El objeto borra lo contestado de las que ya no están (se aplicaron).
     `staff`: las que sólo ve el staff de su servidor (`solo_staff()`)."""
     w = para_web(preguntas, staff=staff)
-    d = _objeto('POST', '/avisos/decidir-estados', {'preguntas': w, 'solas': solas_web(), 'lista': lista_web()})
+    d = _objeto('POST', '/avisos/decidir-estados', {'preguntas': w, 'solas': solas_web(), 'lista': lista_web(), 'vigila': vigila_web()})
     n_st = sum(1 for x in w if x['staff'])
     print('   🌐 %s' % ('%d pregunta(s) en el Dashboard%s' % (len(w) - n_st, ' · %d sólo para el staff de su servidor' % n_st
                                                              if n_st else '') if d else

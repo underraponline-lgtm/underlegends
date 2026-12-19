@@ -326,7 +326,7 @@ def mirar(p, M, mod, t=None):
         vs.append((n, C, ps[0] if ps else (None, 0.0), tres_veces(C), dos_veces(C)))
     uno = lambda xs: xs[0] if xs and xs[0] and len(set(xs)) == 1 else None              # noqa: E731
     r = uno([v[2][0] for v in vs])
-    return {'n': str(vs[-1][0]), 'C': vs[-1][1], 'r': r, 'p': min(v[2][1] for v in vs) if r else 0.0,
+    return {'n': str(vs[-1][0]), 'C': vs[-1][1], 'Cs': [(v[0], v[1]) for v in vs], 'hip': [q for q, pp in probs(mod['w'], vs[-1][1])[:3] if pp >= .05] if mod else [], 'r': r, 'p': min(v[2][1] for v in vs) if r else 0.0,
             'r37': uno([v[3] for v in vs]), 'dos': uno([v[4] for v in vs])}
 
 
@@ -344,6 +344,23 @@ def contestar(x, mod):
     if x['dos'] and (not m or m == x['dos']):
         return x['dos'], 'R37', False
     return (m, 'R38', False) if m else (None, '', False)
+
+
+def _llamada(sv):
+    try:
+        import en_llamada as EN
+        return EN.leer(sv)
+    except Exception:                                    # noqa: BLE001
+        return {}
+
+
+#: pasados estos días, las pruebas nuevas son de otros eventos
+VIEJO_DIAS = 3
+
+
+def viejo(M, x, ahora):
+    de = M.ventana(x['n'])[0]
+    return de is not None and ahora - de > VIEJO_DIAS * 86400000
 
 
 def dos_nombres(p):
@@ -449,7 +466,8 @@ def corrida(ps, frenado, aplicar=False, log=print):
         except Exception as e:                           # noqa: BLE001
             log('   ⚠️ no pude estudiar (%s)' % str(e)[:80])
     # 3 · las abiertas
-    M, listas, sugiere, vivas = mundo_de_hoy(), {}, {}, set()
+    M, listas, sugiere, vivas, miro, lejos = mundo_de_hoy(), {}, {}, set(), [], {}
+    import vigilancia as V
     for p in ps:
         sola, por = dos_nombres(p)
         if sola and len(listas) < TOPE_CORRIDA:
@@ -466,16 +484,53 @@ def corrida(ps, frenado, aplicar=False, log=print):
             # ⚠️ la hora es la de la PRIMERA vez que se vieron ESAS pruebas
             sombra[p['id']] = vieja if vieja and {k: vieja.get(k) for k in s} == s else dict(s, t=ahora)
         r, regla, sola = contestar(x, mod)
+        miro.append((p, x))
+        # 🎯 pasados unos días, lo nuevo es de OTROS eventos: sólo vale si también dice algo de éste (`vigilancia.vale_aca()`). En
+        # la T1 vivida evento por evento, sin esto se resolvían 2 mal («VALLES-T» y «Vice», que los firman varios)
+        vale = not viejo(M, x, ahora) or all(V.vale_aca(C, r) for _n, C in x['Cs']) if r else True
         if not r:
             continue
+        lejos[p['id']] = not vale
         por = '%s: %s' % ('el modelo da %d de 100' % round(100 * x['p']) if regla == 'R38' else
                           'su cuenta se anotó sola con ese nombre %s veces y nunca coincidieron en una ronda' % ('3 o más' if sola else '2'),
                           porque(x, r))
-        no = frenado(p, r) if sola else ''
+        no = (frenado(p, r) or ('' if vale else 'la prueba es de otros eventos, y ese nombre lo puede usar más de uno')) if sola else ''
         if sola and not no and len(listas) < TOPE_CORRIDA:
             listas[p['id']] = {'r': D.es_en_evento(r, len(D._nums(p))), 'regla': regla, 'porque': por}
         elif not no or no.startswith('ya compitió'):
             sugiere[p['id']] = {'r': 'Es %s' % r, 'porque': por + (' (no la contesté sola: %s)' % no if no else '')}
+    # 👁️ lo que no se contestó, a vigilancia: qué se vio de cada nombre, qué falta, y lo que ya alcanza (R40)
+    por_id = {p['id']: (p, x) for p, x in miro if p['id'] not in listas}
+    try:
+        antes = _json(V.ESTADO, {}) or {}
+        alias = {a: b for a, b in ((D._datos('akas') or {}).get('alias') or {}).items()}
+        lista_k = {kr: r for r, _d, _i, _t, kr, _l in M.lista}
+        est, fichas, res = V.vigilar([{'id': i, 'nombre': p['detalle'], 'n': x['n'], 'hip': x['hip']} for i, (p, x) in por_id.items()], M,
+                                     (D._datos('inscritos_hist') or {}).get('filas') or [], antes, ahora,
+                                     real_de=lambda k: lista_k.get(k) or alias.get(k), llamada=None if D.SIN_RED else _llamada)
+        for i, (r, por) in res.items():
+            p, x = por_id[i]
+            if len(listas) >= TOPE_CORRIDA or not all(V.vale_aca(C, r) for _n, C in x['Cs']) or (x['r'] and x['p'] >= .8 and x['r'] != r):
+                continue
+            no = frenado(p, r)
+            if not no:
+                listas[i] = {'r': D.es_en_evento(r, len(D._nums(p))), 'regla': 'R40', 'porque': por}
+                sugiere.pop(i, None)
+                est['casos'].pop(i, None)
+                fichas.pop(i, None)
+        c = collections.Counter(f['estado'] for f in fichas.values())
+        log('   👁️ en vigilancia: %d nombre(s) (%d ya para preguntar) · %d se resolvieron con lo visto'
+            % (len(fichas), c.get('pregunta', 0), sum(1 for x in listas.values() if x['regla'] == 'R40')))
+        if aplicar:
+            for i, f in fichas.items():
+                est['casos'][i].update(que=f['que'], visto=f['visto'])
+            est['_leeme'] = ('Los nombres que bot/vigilancia.py mira hasta saber de quién son: la pregunta, en cuántas noches apareció, lo último '
+                             'que se vio y qué falta. Sólo nombres de rap y eventos. 19/12/2026.')
+            if est != antes:
+                _guardar(V.ESTADO, est)
+        D._DATOS['vigilancia'] = est
+    except Exception as e:                               # noqa: BLE001 — mirar nunca frena lo que ya se contestó
+        log('   ⚠️ la vigilancia no pudo (%s)' % str(e)[:100])
     for i in [i for i in sombra if i not in vivas and i not in filas]:
         sombra.pop(i)
     log('   🧠 ¿quién es?: %d mirada(s) · %d contestada(s) sola(s) · %d sugerida(s) · umbral %s'

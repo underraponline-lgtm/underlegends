@@ -3274,6 +3274,93 @@ def quien_por_bandera(nombre, padron, firmas):
     return cs[0][0]
 
 
+def _anotados_ese_dia(sv, fecha, ruta=None):
+    """Las cuentas que se anotaron en el servidor `sv` el día `fecha` («28/10», hora del este, hasta las 6 AM del otro)."""
+    memo = _POR_BANDERA.setdefault('anotados', {})
+    if (sv, fecha, ruta) not in memo:
+        out = set()
+        try:
+            from zoneinfo import ZoneInfo
+            et = ZoneInfo('America/New_York')
+            with io.open(ruta or os.path.join(BASE, 'datos', 'inscritos_hist.json'), encoding='utf-8') as fh:
+                for f in (json.load(fh) or {}).get('filas') or ():
+                    if len(f) >= 4 and f[1] == sv and str(f[0]).isdigit():
+                        t = datetime.datetime.fromtimestamp(((int(f[0]) >> 22) + 1420070400000) / 1000.0, et)
+                        if fecha in (t.strftime('%d/%m'), (t - datetime.timedelta(hours=6)).strftime('%d/%m')):
+                            out.add(str(f[2]))
+        except (OSError, ValueError, ImportError, KeyError):
+            pass
+        memo[(sv, fecha, ruta)] = out
+    return memo[(sv, fecha, ruta)]
+
+
+def de_dos_personas(filas, mapa=None, padron=None, anotados=None):
+    """Las filas de un evento con el nombre que es de DOS personas («dante») cambiado por la que corresponde.
+
+    🚩 Dlx, 19/12/2026: *«aquí dice Dante de Argentina, pero Dante es de México… lo anotó la cuenta de Delux, entonces es
+    Delux, ¿no?»*. Los nombres y sus países los dice `akas_a_mano.json` (`por_bandera`, ver `construir_akas.con_bandera()`):
+      1 · con UNA bandera, la persona de ese país («dante🇦🇷» es Delux, «Dante 🇲🇽» es Dantemx);
+      2 · sin bandera, la que ese evento ya escribió con bandera, si siempre es la misma;
+      3 · sin ninguna, la única de las dos cuya cuenta se anotó en ese servidor ese día (#616, DDS, 28/10: se anotó Delux y
+          Dantemx no). Si se anotaron las dos o ninguna, el nombre queda como está y se pregunta: no se elige.
+    ⚠️ «Dante🇨🇱» no es ninguno de los dos: queda como está."""
+    if mapa is None:
+        import construir_akas as AK
+        mapa = _POR_BANDERA.setdefault('dos', None) or AK.con_bandera()
+        _POR_BANDERA['dos'] = mapa
+    if not filas or not mapa:
+        return filas
+    from comun.claves import clave
+    mapa = {clave(k): v for k, v in mapa.items()}
+    vistos = collections.defaultdict(set)
+    for fila in filas:
+        for txt in _nombres_de_fila(fila):
+            for i, p in enumerate(re.split(_SEP_PARTES, str(txt or ''))):
+                if not i % 2 and clave(p) in mapa:
+                    bs = {_cc_de(b) for b in E._banderas(p)}
+                    vistos[clave(p)].add(next(iter(bs)) if len(bs) == 1 else ('?' if bs else ''))
+    if not vistos:
+        return filas
+    sin = {}
+    for k, ccs in vistos.items():
+        if '' not in ccs:
+            continue
+        otros = {mapa[k].get(c) for c in ccs - {''}}
+        if otros:
+            sin[k] = next(iter(otros)) if len(otros) == 1 else None
+            continue
+        pad = _datos_bandera()[0] if padron is None else padron
+        ese = _anotados_ese_dia(filas[0].get('servidor') or '', str(filas[0].get('fecha') or '')) if anotados is None else anotados
+        quienes = [r for r in mapa[k].values() if (pad.get(clave(r)) or ('', '', ''))[2] in ese]
+        sin[k] = quienes[0] if len(quienes) == 1 else None
+
+    def cambia(p):
+        k = clave(p)
+        if k not in mapa:
+            return p
+        bs = {_cc_de(b) for b in E._banderas(p)}
+        return (mapa[k].get(next(iter(bs))) if len(bs) == 1 else None if bs else sin.get(k)) or p
+    return sin_tercero_repetido(_en_cada_nombre(filas, cambia))
+
+
+def sin_tercero_repetido(filas):
+    """Sin la «semifinal» sin ganador que es la batalla por el 3.º entre los dos que ya perdieron las semis.
+
+    🥉 no se k poner style (#616, DDS, 28/10): `[ delux ] [ BASTY ]` en semis y `TERCER PUESTO [ dante ] [ criz ]`. Delux
+    firma «dante», así que son los dos perdedores; el lector, que no lo sabía (`escuchar._tercero_entre_semis()`), la dejó como
+    una tercera semifinal y cobraron cuatro personas donde había dos. Sin ganador escrito no se sabe quién fue tercero: los dos
+    cobran la semifinal, que ya es el promedio del 3.º y el 4.º."""
+    semis = [f for f in filas if str(f.get('ronda') or '').lower().startswith('semi')]
+    con = [f for f in semis if f.get('ganador')]
+    sin = [f for f in semis if not f.get('ganador')]
+    if len(con) != 2 or len(sin) != 1:
+        return filas
+    perd = [f['ladoB'] if E.norm(f['ganador']) == E.norm(f['ladoA']) else f['ladoA'] for f in con]
+    if E._lados_del_tercero([sin[0]['ladoA'], sin[0]['ladoB']], perd)[0] != 'si':
+        return filas
+    return [f for f in filas if f is not sin[0]]
+
+
 def por_bandera(filas, padron=None, firmas=None):
     """Las filas de un evento con «CARLOS🇪🇨» cambiado por Carlosss: ver `quien_por_bandera()`.
 
@@ -3287,6 +3374,7 @@ def por_bandera(filas, padron=None, firmas=None):
         return filas
     memo = None
     if padron is None or firmas is None:
+        filas = de_dos_personas(filas)
         padron, firmas = _datos_bandera()
         memo = _POR_BANDERA.setdefault('memo', {})
     if not padron:
@@ -7806,6 +7894,14 @@ def _self_check():
     _pb = por_bandera([{'ladoA': 'INN🇦🇷&CARLOS🇪🇨', 'ladoB': 'NUMBER🇻🇪', 'ganador': 'INN🇦🇷&CARLOS🇪🇨', 'notas': ''},
                        {'ladoA': 'CARLOS', 'ladoB': 'Y', 'ganador': 'CARLOS', 'notas': 'cobra: CARLOS 🇪🇨'}],
                       padron=_pb_pad, firmas=_pb_fir)
+    # 🚩 «dante» es de dos: la bandera lo dice; sin ella, la cuenta que se anotó ese día (Dlx, 19/12/2026)
+    _dd_m, _dd_p = {'dante': {'ar': 'Delux', 'mx': 'Dantemx'}}, {'delux': ('Delux', 'ar', '1'), 'dantemx': ('Dantemx', 'mx', '2')}
+    _dd = lambda a, quienes=(): de_dos_personas([{'ronda': 'octavos', 'ladoA': a, 'ladoB': 'X', 'ganador': a, 'notas': ''}],  # noqa: E731
+                                               _dd_m, _dd_p, set(quienes))[0]['ladoA']
+    _dd_616 = de_dos_personas([
+        {'ronda': 'semifinales', 'ladoA': 'nc', 'ladoB': 'crizj', 'ganador': 'nc', 'notas': ''},
+        {'ronda': 'semifinales', 'ladoA': 'delux', 'ladoB': 'BASTY', 'ganador': 'BASTY', 'notas': ''},
+        {'ronda': 'semifinales', 'ladoA': 'dante', 'ladoB': 'criz', 'ganador': '', 'notas': ''}], _dd_m, _dd_p, {'1'})
     _pb_guion = por_bandera([{'ladoA': 'okam🇨🇷 -sosa🇺🇾', 'ladoB': 'Scot 🇵🇪 - Sosa 🇺🇾', 'ganador': 'okam🇨🇷 -sosa🇺🇾',
                               'notas': ''}],
                             padron=dict(_pb_pad, sosa=('Sosa', 'ar', '9'), sosaatr=('.SosaATR', 'uy', '10')),
@@ -7842,6 +7938,12 @@ def _self_check():
          'sin bandera, como siempre',
          _oe_b[0]['ladoB'] == 'Provenza+Tenor+blitz🇦🇷' and _oe_b[0]['ladoA'] == 'Oasis🇨🇱+Over🇦🇷'
          and _oe_b1[0]['ladoB'] == 'Provenza+Provenza+blitz🇦🇷'),
+        ('«dante🇦🇷» es Delux y «Dante 🇲🇽» es Dantemx; «dante🇨🇱», ninguno; sin bandera, el único que se anotó ese día, y con los dos '
+         'anotados o ninguno queda como está',
+         [_dd('dante🇦🇷'), _dd('Dante 🇲🇽'), _dd('dante🇨🇱'), _dd('dante', '1'), _dd('dante', '12'), _dd('dante')]
+         == ['Delux', 'Dantemx', 'dante🇨🇱', 'Delux', 'dante', 'dante']),
+        ('la batalla por el 3.º «dante vs criz» entre los dos que perdieron las semis (delux y crizj) no es una tercera semi (#616)',
+         [f['ladoB'] for f in _dd_616] == ['crizj', 'BASTY']),
         ('los refuerzos que Dlx dijo quedan como pokémon en las filas de ESA ronda y de ninguna otra (#633)',
          _pk_si[1]['notas'] == 'Pokemon: Nacho; Pokemon: 7' and _pk_si[0]['notas'] == ''
          and all(f['notas'] == '' for f in _pk_no)),

@@ -649,7 +649,8 @@ def main():
     print('  cartas en R2 : %d' % len(d['cartas']))
     print('  claves de KV : %s' % (', '.join(d['kv']) or '—'))
     print('  espejo local : %d' % len(d['espejo']))
-    if not (d['fotos'] or d['cartas'] or d['kv'] or d['espejo']):
+    # 🗄️ sin fotos ni tarjetas igual puede tener pruebas guardadas (`pruebas_privadas.py`)
+    if not (d['fotos'] or d['cartas'] or d['kv'] or d['espejo']) and not (hacer and d['did']):
         return print('\n  no hay nada suyo guardado.\n')
     if not hacer:
         return print('\n  (nada tocado — corré con --hacer)\n')
@@ -675,6 +676,12 @@ def main():
             pass
     print('  espejo  : %d' % len(d['espejo']))
     anotar(d['did'], nom)
+    # 🗄️ y de las pruebas guardadas en privado (`pruebas_privadas.py`): sus apodos, la llamada, el micrófono y su nombre en las llaves
+    try:
+        import pruebas_privadas as PP
+        print('  pruebas : %d archivo(s) sin sus datos' % PP.borrar_persona(d['did'], [nom] + list(d['como'] or [])))
+    except Exception as e:                               # noqa: BLE001
+        print('  pruebas : 🔴 no pude (%s): volver a correr este comando' % str(e)[:80])
     print('  anotado en datos/olvidados.json — el portón ya no lo deja pasar.')
     # 🧠 Y SU FILA DEL OBJETO (revisión del 06/10/2026). /card lee los datos de cada persona del Durable Object
     # (`leerP()` en bot/worker.js): borrar la copia de KV ya no la saca. Se sube la lista entera (`completo`) ya sin

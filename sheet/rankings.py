@@ -367,7 +367,11 @@ def canon(quien):
         try:
             p = os.path.join(BASE, 'datos', 'akas.json')
             with io.open(p, encoding='utf-8') as f:
-                _ALIAS = {_kk(k): v for k, v in ((json.load(f) or {}).get('alias') or {}).items() if _kk(k)}
+                _ak = json.load(f) or {}
+            _ALIAS = {_kk(k): v for k, v in (_ak.get('alias') or {}).items() if _kk(k)}
+            # 🚩 «dante🇦🇷» es Delux y «dante🇲🇽» es Dantemx (Dlx, 19/12/2026): ver `construir_akas.con_bandera()`
+            _CON_BANDERA.clear()
+            _CON_BANDERA.update({_kk(k): v for k, v in (_ak.get('por_bandera') or {}).items() if _kk(k)})
         except (OSError, ValueError):
             # ⚠️ SIN MAPA SE SIGUE, con los nombres crudos. Quedarse sin
             # vitrinas porque falta un json es peor que no fusionar.
@@ -387,7 +391,7 @@ def canon(quien):
     # declarado mal en la hoja, y ocho de los nueve «enlaces» de hoy
     # son `bna -> BNA`, que apunta a sí mismo con otra caja: eso para
     # solo porque se compara la clave normalizada, no el texto.
-    vis, act = set(), quien or ''
+    vis, act = set(), _su_bandera(quien) or quien or ''
     for _ in range(8):
         k = _kk(act)
         if k in vis:
@@ -402,6 +406,18 @@ def canon(quien):
 
 
 _LETRAS = None
+#: `{nombre: {país: persona}}` de los nombres que son de dos personas (`datos/akas.json`, `por_bandera`)
+_CON_BANDERA = {}
+
+
+def _su_bandera(nombre):
+    """La persona de un nombre que es de DOS y que su única bandera separa («dante🇦🇷» -> Delux), o `None`."""
+    m = _CON_BANDERA.get(_kk(nombre or '')) if _CON_BANDERA else None
+    if not m:
+        return None
+    import letras
+    cc = letras.pais(nombre)
+    return m.get(next(iter(cc))) if len(cc) == 1 else None
 
 
 def _por_letras(nombre):
