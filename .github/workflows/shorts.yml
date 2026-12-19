@@ -19,7 +19,7 @@ concurrency:
 jobs:
   lanzar:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 35                 # 19/12/2026: con las historias y el reel de las noches, hasta 2 videos por vuelta
     permissions:
       contents: write     # commitea datos/shorts_eventos.json
       actions: write      # lanza procesar.yml
@@ -90,6 +90,14 @@ jobs:
       # 📸 Y A INSTAGRAM, CON SU CALENDARIO (Dlx, 26/11: «que se publiquen en diferentes horarios» y «generes ahí un
       # schedule»): reels a la 1 y las 9 PM ET (y a las 4 si hay cola), y a las 6 el carrusel del día —el lunes la semana
       # en la Liga, el resto las noches de ayer— (m/instagram_calendario.py). Público en el acto. Nunca hace fallar el trabajo
+      # ♫ ffmpeg, sólo si Dlx prendió algo que lo necesita (datos/ig_interruptores.json): el runner no lo trae
+      - name: ffmpeg, si hace falta
+        timeout-minutes: 5
+        continue-on-error: true
+        run: |
+          grep -qE '"(historias|noches_reel|semana_beat)": *true' datos/ig_interruptores.json || { echo "ffmpeg: no hace falta"; exit 0; }
+          command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; } > /dev/null 2>&1
+          command -v ffmpeg > /dev/null && echo "ffmpeg: listo" || echo "ffmpeg: no se pudo"
       - name: Instagram, si es su turno
         env:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
@@ -114,6 +122,23 @@ jobs:
         run: |
           export UL_RAIZ="$GITHUB_WORKSPACE"
           cd m && python publicar_rimas.py --pendientes 2>/dev/null | grep -E '^rimas:' || echo "rimas: no anduvo"
+      # 📲 LAS HISTORIAS CON BEAT Y LOS COMENTARIOS EN BORRADOR (Dlx, 19/12/2026: «que la IA suba automáticamente historias a
+      # Instagram o que responda automáticamente a los usuarios… que ponga beats»): m/historias_ig.py busca un hueco a 45 min o
+      # más de lo que suben YouTube e Instagram ese día (m/horario.py); m/responder_ig.py guarda qué respondería y NO publica.
+      # 🔴 Los dos apagados hasta que Dlx los prenda en datos/ig_interruptores.json. Nunca hacen fallar el trabajo
+      - name: historias de Instagram y comentarios en borrador
+        if: success() || failure()
+        timeout-minutes: 12
+        continue-on-error: true
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          [ -n "$INSTAGRAM_TOKEN" ] || { echo "instagram: sin permiso"; exit 0; }
+          export UL_RAIZ="$GITHUB_WORKSPACE"
+          cd m
+          python historias_ig.py --turno 2>/dev/null | grep -E '^instagram:' || echo "instagram: historias: no anduvo"
+          python responder_ig.py --borradores 2>/dev/null | grep -E '^instagram:' || echo "instagram: borradores: no anduvo"
       # 🚨 Y SI UNA DE LAS DOS SE TRABÓ, UN DM A DLX (Dlx, 13/12/2026: «Me gusta todo», sobre «una alarma si YouTube o
       # Instagram dejan de publicar»): los dos pasos de arriba no fallan a propósito, así que un permiso vencido dejaba el
       # trabajo en verde y sin publicar, sin que nadie se enterara. Una vez por día, de tarde (nunca de madrugada): si hay un

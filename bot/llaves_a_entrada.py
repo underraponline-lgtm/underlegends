@@ -9743,7 +9743,7 @@ def _self_check():
          and not any(f['ronda'] == 'octavos' and E.norm(f['ladoB']) == 'lvel' for f in _f648_dec)),
         ('por `filas_de()` entera, con sus inscripciones: en la CHOP COMPE (#648) Lvel cobra su octavo contra SOUL B, y en '
          'la semi de la #629 «Park ji sunk🇰🇷» es «Park-Ji Sung🇰🇷»',
-         any(f['ronda'] == 'octavos' and f['ganador'] == 'SOUL B' and E.norm(f['ladoB']) == 'lvel' for f in _f648)
+         any(f['ronda'] == 'octavos' and E.norm(f['ganador']) == E.norm('SOUL B') and E.norm(f['ladoB']) == 'lvel' for f in _f648)
          and any('Park-Ji Sung🇰🇷' in f['ladoB'] and 'Chuwin' in f['ladoB'] and 'sunk' not in f['ladoB']
                  for f in _f629 if f['ronda'] == 'semifinales')),
         ('… y las filas que suma ✅ Decidir pasan por lo mismo (`_con_grafias_de_grupo()`): «Mr Still Billin 🇧🇻» es Over',

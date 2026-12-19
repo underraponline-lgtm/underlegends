@@ -1092,7 +1092,9 @@ def _self_check():
     _pool = [c for c in (_j('datos', 'competitivo_pool.json') or []) if c.get('raw')]
     _casa = casa_sin_carta([c['raw'] for c in _pool])
     ok(all(v is None or v in SERVIDORES for v in _casa.values()), 'quien vive en un servidor sin carta usa una camiseta que sí existe, o ninguna')
-    ok(not [c['raw'] for c in _pool if c['raw'] in _casa and c.get('sv') in SERVIDORES], 'y quien tiene carta propia no entra ahí')
+    # dos personas con el mismo nombre y sin verificar (Force de FVS y Force 🇲🇽 de UFLUC, 19/12/2026) no tienen carta
+    _dos = {c['raw'] for c in _pool if sum(d['raw'] == c['raw'] for d in _pool) > 1}
+    ok(not [c['raw'] for c in _pool if c['raw'] in _casa and c.get('sv') in SERVIDORES and c['raw'] not in _dos], 'y quien tiene carta propia no entra ahí')
     ok(not [c['raw'] for c in _pool if c.get('sv') and c.get('sv') not in SERVIDORES and c['raw'] not in _casa], 'y no se escapa nadie: uno solo tumba a toda su llamada')
     print('')
     print('   %s' % ('todo bien' if not mal else '🔴 %d mal' % mal))

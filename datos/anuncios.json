@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-19T17:56:05+00:00",
+ "cuando": "2026-12-19T19:02:28+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9912,6 +9912,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "WALDO🇻🇪",
+   "quien": "waldo02712",
+   "discord_id": "1558882859677122713",
+   "msg_id": "1583907838927839357",
+   "cuando": "2026-12-19T18:04:16"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -45902,15 +45911,6 @@
    "discord_id": "1542676805826125926",
    "msg_id": "1569877061420458086",
    "cuando": "2026-11-11T00:50:58"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "El menor🇨🇱",
-   "quien": "min_g16m",
-   "discord_id": "950011515434573824",
-   "msg_id": "1569876985554010204",
-   "cuando": "2026-11-11T00:50:40"
   }
  ]
 }

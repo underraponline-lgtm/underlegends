@@ -194,7 +194,8 @@ def _cierre_de_nombre(f):
     r, por = str(f[6]).strip(), str(f[7]).strip()
     if r.startswith('repetida de la fila'):
         return 'copia'
-    if not por.startswith('el ciclo'):
+    # 🤖 y lo que contestó la IA (`decidir.POR_IA`): «Es X (en este evento)» vale sólo en ése
+    if not por.startswith(('el ciclo', 'la IA (')):
         return ''
     rl = r.lower()
     if '(en este evento)' in rl.split(' — ')[0]:

@@ -1772,7 +1772,7 @@ def _lo_barato(correr):
     paso('2d', 'lo contestado en ✅ Decidir, y los alias de la hoja AKAs')
     if not correr:
         print('      correría sheet/pendientes.py --barrer --aplicar, bot/reportes.py --aplicar, '
-              'sheet/decidir.py --aplicar, bot/a_mano.py --aplicar, sheet/construir_akas.py --a-la-grilla --aplicar y '
+              'bot/decidir_ia.py --aplicar, sheet/decidir.py --aplicar, bot/a_mano.py --aplicar, sheet/construir_akas.py --a-la-grilla --aplicar y '
               'sheet/construir_akas.py')
     else:
         # 🔴 PRIMERO SE CIERRA LO QUE SE ARREGLÓ SOLO, y ACÁ, antes de pintar
@@ -1788,6 +1788,10 @@ def _lo_barato(correr):
         # (Dlx, 28/09/2026: «ok»), antes de pintar: sale en ✅ Decidir en esta
         # misma corrida. Ver `bot/reportes.py`.
         corre(['bot/reportes.py', '--aplicar'], callado=False)
+        # 🤖 y las pruebas de lo que sigue abierto (19/12/2026): la llave como está hoy en Discord, lo que se grabó, y la IA para
+        # lo que las reglas no contestan. Deja sus propuestas en `datos/decidir_ia.json` y las aplica `decidir.py`, acá abajo.
+        # ⚠️ NO FRENA: si falla, `decidir.py` corre con las propuestas de antes, y vuelve a mirar cada una con la cola de hoy
+        corre(['bot/decidir_ia.py', '--aplicar'], callado=False)
         # 🗺️ con `eco`: la salida se ve igual y el mapa en vivo lee cuántas
         # preguntas quedaron (ver `_estado_final`)
         if corre(['sheet/decidir.py', '--aplicar'], callado=False, eco=True):

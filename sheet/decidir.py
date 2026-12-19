@@ -433,6 +433,10 @@ def armar(abiertas, eventos=None):
     for p in por.values():
         p['que'], p['sug'], p['opciones'] = _pregunta(p)
         p['pistas'] = _pistas(p)
+        # 🤖 y lo que `bot/decidir_ia.py` vio y no le alcanzó para contestarla sola
+        _ia = _pista_ia(p)
+        if _ia:
+            p['pistas'] = (p['pistas'] + '\n' if p['pistas'] != '—' else '') + _ia
         p['seccion'] = _seccion(p)
     return sorted(por.values(), key=lambda p: (p['grupo'][0], p['filas'][0]))
 
@@ -1498,7 +1502,21 @@ def _mic():
                         _DATOS['vivo'] = [tuple(f) for f in _j.get('pistas') or [] if len(f) >= 9]
             except Exception as e:                       # noqa: BLE001
                 print('   ⚠️ no pude leer los micrófonos: %s' % str(e)[:60])
+        _DATOS['mic'] = list(_DATOS['mic']) + mic_grabado(_datos('grabadas') or {})
     return _DATOS['mic']
+
+
+def mic_grabado(g):
+    """🎙️ `[(sv, lado, did, llave, batalla, t)]`, como `_mic()`, de lo que se GRABÓ (`datos/grabadas.json`, de
+    `bot/decidir_ia.py`): la pista de voz de cada cuenta que rapeó, en un lado de UNA persona. Lo del objeto vence a los 14
+    días y esto no (19/12/2026). Pura."""
+    out = []
+    for mid, L in (g.get('llaves') or {}).items():
+        for b in L.get('b') or []:
+            for lado, ids in zip(b.get('l') or [], b.get('voz') or []):
+                if len(ids or ()) == 1 and len(re.split(r'\s\+\s', str(lado))) == 1:
+                    out.append((L.get('sv') or '', lado, str(ids[0]), mid, b.get('c') or '', 0))
+    return out
 
 
 def _de_mic(nombre, sv):
@@ -3367,6 +3385,18 @@ REGLAS = {
     'R24': 'una final sin campeón, a los 28 días: los dos finalistas cobran el promedio de 1.º y 2.º',
     'R26': 'una llave que llega sólo a las semis, a los 28 días: los de las semis cobran la semifinal',
     'R25': 'una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»',
+    # 🧾 R27 a R36 y la IA (19/12/2026): las propone `bot/decidir_ia.py` y las aplica `aplicar_propuestas()`
+    'R27': 'la llave, como está hoy en Discord, ya dice quién ganó: la escribió su organizador',
+    'R28': 'la misma llave con un título que ya cambió: queda la pregunta del título de hoy',
+    'R29': 'la misma llave dos veces: la otra ya está cargada (Dlx, 01/12: se saca y se avisa)',
+    'R30': 'ya no es de alguien nuevo: quien la publicó tiene otra llave que cuenta',
+    'R31': 'el título dice que es una prueba',
+    'R32': 'no suma, y en 28 días nadie dijo que cuente: queda como está',
+    'R33': 'una semifinal sin ganador cuya final ya se jugó: la respuesta no cambia quién llegó',
+    'R34': 'alguien que usó /card, no compitió y no es de ninguna fila sin cuenta: no hay nada que decidir',
+    'R35': 'un choque de cuentas que ya no existe, o la cuenta de la Lista sigue siendo la que compite',
+    'R36': 'la llave lo hizo pasar de ronda con su otro nombre, y además se anotó a ese evento o se oyó su voz',
+    'IA': 'la IA, leyendo las pruebas dos veces, con dos pruebas independientes que el programa comprobó',
 }
 
 
@@ -3967,6 +3997,12 @@ def deshacer(ids, dry=True):
         with io.open(DECISIONES, 'w', encoding='utf-8', newline='\n') as f:
             json.dump(dd, f, ensure_ascii=False, indent=1)
             f.write('\n')
+    if any((x.get('escribio') or {}).get(k) for x in hay for k in ('campeon', 'evento')):
+        dd = _decisiones()
+        if deshacer_decisiones(dd, hay, _ahora_et()):
+            with io.open(DECISIONES, 'w', encoding='utf-8', newline='\n') as f:
+                json.dump(dd, f, ensure_ascii=False, indent=1)
+                f.write('\n')
     for x in hay:
         if (x.get('escribio') or {}).get('alta'):
             print('      ⚠️ %s entró a la Lista con %s: esa fila queda (sacala a mano si no va)'
@@ -3999,6 +4035,152 @@ def deshacer(ids, dry=True):
                                   | {_par_de(x) for x in hay if _par_de(x)})
     _guardar_solas(d)
     return sorted(nuevas)
+
+
+# ── 🤖 lo que propone bot/decidir_ia.py ─────────────────────────────────
+# 🔑 Dlx, 19/12/2026: «asegurarnos que esa IA tenga bastante evidencia… intenta resolver tú una cosa con la evidencia que
+# tenemos», y que sólo lo que la IA no sepa quede para una persona. El módulo junta las pruebas (la llave como está hoy en
+# Discord, lo que se grabó, las inscripciones) y deja sus propuestas en `datos/decidir_ia.json`; acá se aplican por la
+# MISMA puerta que las reglas (`resolver_solo()`), así que tienen su «Deshacer».
+PROPUESTAS = os.path.join(BASE, 'datos', 'decidir_ia.json')
+POR_IA = 'la IA (con pruebas)'
+#: lo único que una propuesta puede hacer. Unir a dos personas, dar de alta o mover una cuenta, NO: identidad la decide Dlx
+ACCIONES_IA = ('cerrar', 'campeon', 'evento', 'batalla', 'quien')
+
+
+def _propuestas():
+    if 'propuestas' not in _DATOS:
+        try:
+            with io.open(PROPUESTAS, encoding='utf-8') as f:
+                _DATOS['propuestas'] = json.load(f) or {}
+        except (OSError, ValueError):
+            _DATOS['propuestas'] = {}
+    return _DATOS['propuestas']
+
+
+def _pista_ia(p):
+    """🤖 «Parece «X»: por qué», de lo que no alcanzó para contestarse solo, o `''`."""
+    x = (_propuestas().get('sugiere') or {}).get(p.get('id')) or {}
+    if not x.get('r') or x['r'] not in (p.get('opciones') or []):
+        return ''
+    return '🤖 Parece «%s»: %s' % (x['r'], str(x.get('porque') or '')[:360])
+
+
+def quien_seguro(p, real, padron=None, akas=None, sigue=False):
+    """🎯 `({clave de quien: número}, '')` si «Es <real> (en este evento)» se puede escribir solo, o `({}, por qué no)`.
+    Los mismos frenos que `aplicar()`: AKAs no los separa acá, `real` no compitió ya en esa llave con su nombre, y nunca
+    fueron juntos ni en contra. `sigue` (R36): es el que pasó de ronda con otro nombre, así que su nombre ESTÁ en la llave;
+    lo que no puede es estar en la misma ronda."""
+    import construir_akas as AK
+    padron = _datos('padron') or [] if padron is None else padron
+    akas = (AK.cargar() or {}) if akas is None else akas
+    x = _persona(real, padron, akas)
+    if not x:
+        return {}, 'no está en la Lista'
+    real = x.get('raw') or x.get('full')
+    svs_q = _svs_pregunta(p)
+    if svs_q is None or alcance_alias(p['detalle'], real, akas, svs_q, _siglas()):
+        return {}, 'AKAs dice que son dos personas'
+    if (norm(_sin_bandera(p['detalle'])), norm(_sin_bandera(real))) in pares_deshechos():
+        return {}, 'Dlx deshizo esa unión'
+    claves = claves_quien_de(p)
+    if not claves:
+        return {}, 'no sé de qué evento es'
+    if sigue and _rondas_juntos(real, norm(_sin_bandera(p['detalle'])), _llaves_t1()):
+        return {}, 'van en la misma ronda de una llave'
+    for n in set(claves.values()) if not sigue else ():
+        if norm(_sin_bandera(real)) in _nombres_de_llave(_llaves_t1().get(str(n)) or {}):
+            return {}, 'ya compitió en el #%s con su nombre' % n
+    if _jugaron_juntos(real, p['detalle'], resultados=False):
+        return {}, 'compitieron juntos o en contra'
+    return claves, ''
+
+
+def aplicar_propuestas(preguntas, dry=True):
+    """🤖 Aplica lo que `bot/decidir_ia.py` dejó en `listas`: `{id: {r, regla, porque, releer}}`. Devuelve los ids.
+
+    ⚠️ LA RESPUESTA SE VUELVE A INTERPRETAR ACÁ, con la pregunta de HOY (`interpretar()`): si ya no es una de sus
+    opciones, no se aplica. ⚠️ Y SE ESCRIBE ANTES DE CERRAR, como R4 y R24: anotado como pendiente
+    (`anotar_pendientes()`), después la decisión, y la fila al final (`flush_solas()`). En `decisiones.json` va «por: el
+    ciclo (…)», que es lo que «Deshacer» sabe sacar; en `Pendientes` y en el Dashboard, la regla o la IA."""
+    listas = _propuestas().get('listas') or {}
+    camp, evs, bats, quien, releer, ids = {}, {}, {}, {}, [], set()
+    for p in preguntas:
+        x = listas.get(p['id'])
+        if not isinstance(x, dict) or not x.get('r') or x.get('regla') not in REGLAS:
+            continue
+        acc = ('cerrar', YA_NO) if x['r'] == YA_NO else interpretar(p, x['r'])
+        if not acc or acc[0] not in ACCIONES_IA:
+            continue
+        que, dato = acc
+        regla, porque, esc, claves = x['regla'], str(x.get('porque') or ''), {}, {}
+        if que == 'campeon':
+            esc = {'campeon': p['detalle']}
+            # ⚠️ `pendientes.reabrir_varios()` busca «ganó X … campeón»
+            porque = 'campeón: ' + porque
+        elif que == 'evento':
+            esc = {'evento': p['detalle']}
+        elif que == 'batalla':
+            esc = {'batalla': p['detalle']}
+        elif que == 'quien':
+            claves, por_no = quien_seguro(p, dato, sigue=x['regla'] == 'R36')
+            if not claves:
+                print('   🤖 «%s» no se aplica: %s' % (p['detalle'][:40], por_no))
+                continue
+            esc = {'quien': sorted(claves)}
+        if not resolver_solo(p, x['r'], regla, porque, por=POR_IA if regla == 'IA' else 'el ciclo', escribio=esc):
+            continue
+        ids.add(p['id'])
+        por = 'el ciclo (%s)' % regla
+        if que == 'campeon':
+            camp[p['detalle']] = (dato, por)
+        elif que == 'evento':
+            evs[p['detalle']] = {'decision': dato, 'por': por, 'nota': porque[:300]}
+        elif que == 'batalla':
+            bats[clave_batalla(p['detalle'])] = {'ganador': dato, 'batalla': p['detalle'], 'por': por, 'nota': porque[:300]}
+        elif que == 'quien':
+            for k in claves:
+                quien[k] = {'es': dato, 'antes': _sin_bandera(p['detalle']).strip(), 'por': por, 'nota': porque[:200]}
+        if que in ('campeon', 'batalla') or x.get('releer'):
+            releer.append(p)
+    if dry or not ids:
+        return ids
+    anotar_pendientes(ids, dry=False)
+    try:
+        if camp or evs or bats or quien:
+            d, t = _decisiones(), _ahora_et()
+            for det, (c, por) in camp.items():
+                poner_campeon(d.setdefault('eventos', {}), det, c, t, por)
+            # ⚠️ lo que ya decidió una persona no se pisa
+            for sec, xs in (('eventos', evs), ('batallas', bats), ('quien', quien)):
+                for k, v in xs.items():
+                    d.setdefault(sec, {}).setdefault(k, dict(v, cuando=t))
+            with io.open(DECISIONES, 'w', encoding='utf-8', newline='\n') as f:
+                json.dump(d, f, ensure_ascii=False, indent=1)
+                f.write('\n')
+    except Exception:
+        retirar_pendientes(ids, dry=False)
+        raise
+    releer_por_r24(releer, por='R27')
+    return ids
+
+
+def deshacer_decisiones(d, hay, cuando):
+    """↩️ Saca de `decisiones.json` el campeón y la decisión de evento que escribieron unas entradas de `SOLAS`, sólo si
+    siguen siendo del ciclo. Pura sobre `d`; devuelve cuántas. 🔴 Hasta el 19/12/2026 «Deshacer» reabría la pregunta de R24 y
+    de R26 y dejaba el campeón escrito: el lector lo seguía aplicando."""
+    n, evs = 0, d.setdefault('eventos', {})
+    for x in hay or ():
+        esc = x.get('escribio') or {}
+        if esc.get('campeon'):
+            _k, v = entrada_evento(evs, esc['campeon'])
+            if isinstance(v, dict) and v.get('campeon') and str(v.get('por') or '').startswith('el ciclo'):
+                sacar_campeon(evs, esc['campeon'], cuando, 'Dlx (Deshacer)')
+                n += 1
+        if esc.get('evento') and str((evs.get(esc['evento']) or {}).get('por') or '').startswith('el ciclo'):
+            evs.pop(esc['evento'])
+            n += 1
+    return n
 
 
 def claves_quien(hay):
@@ -6819,6 +7001,7 @@ def _respuestas():
 _PISTA_SISTEMA = re.compile(
     r'^(—|¿Será .*\?|Terminó .*\(.* pts\)|[^:]{1,40}: (le ganó a|perdió con) .*'
     r'|(La que tiene|La otra|Su cuenta|Esa cuenta|La que usó /card|La de la Lista): .*|[^:]{1,40}: .+ vs .+|En Discord .*|✍️ Se anotó así .*'
+    r'|(📜|📝|👥|⚔️|🎭|🕵️|🎙️|🔁|💡|🤖) .*|Cuentas con ese nombre: .*'
     r'|Ninguno aparece en la ronda siguiente.*|Es la última ronda.*)$')
 
 
@@ -8125,6 +8308,22 @@ def _dia_de_pregunta(p, eventos):
     return d if d <= hoy + datetime.timedelta(days=1) else datetime.date(hoy.year - 1, d.month, d.day)
 
 
+#: ⏳ a los 28 días, un «¿quién es?» cuya única pista es que hay cuentas que se llaman así (nadie se anotó con ese nombre, la
+#: llave no lo une a nadie) deja de mostrársele a Dlx (19/12/2026: «sólo si la IA no está segura quede para una persona»).
+#: NO SE CIERRA: sigue en `Pendientes`, conserva sus puntos con su nombre, y si un día su cuenta aparece se une sola
+#:
+#: 🔴 APAGADA HASTA QUE DLX DIGA, como `SOLO_STAFF_FUERA`: esconderle preguntas es cambiar lo que ve. Medido el 19/12/2026: con
+#: esto prendido deja de ver 13 nombres más
+SIN_PRUEBA_FUERA = False
+DIAS_SIN_PRUEBA = 28
+
+
+def sin_prueba_vieja(p, dia, nacio, fuente, hoy):
+    """⏳ ¿Ese «¿quién es?» lleva `DIAS_SIN_PRUEBA` días —desde el evento y desde que nació— sin más prueba que el nombre?"""
+    return bool(dia and (hoy - dia).days >= DIAS_SIN_PRUEBA and not (nacio and (hoy - nacio).days < DIAS_SIN_PRUEBA)
+                and fuente == 'Discord' and not p.get('_insc'))
+
+
 #: 🏟️ ¿la «¿quién es?» cuya ÚNICA cuenta no está en el servidor del evento va sólo al staff de ese servidor? (la auditoría
 #: de los lectores, punto 29, 19/11/2026). `False` se la vuelve a mostrar a Dlx, como antes. Ver `cuenta_fuera()`.
 #: 🔴 APAGADA HASTA QUE DLX DIGA (revisión del punto 29, 20/11/2026): esconderle preguntas es cambiar lo que Dlx ve, y
@@ -8253,6 +8452,9 @@ def para_dlx(preguntas, eventos, respuestas=None, hoy=None, nacidas=None):
                            for x in (d, (nacidas or {}).get(p.get('id'))))
             if not ids and not (p.get('match') and reciente) and not _parecido_a_la_vista(p, eventos):
                 continue
+            if (SIN_PRUEBA_FUERA and sin_prueba_vieja(p, d, (nacidas or {}).get(p.get('id')), _f, hoy)
+                    and not _parecido_a_la_vista(p, eventos)):
+                continue
         elif t in ('Batalla sin ganador', 'Bracket incompleto'):
             if d is not None and (hoy - d).days < DIAS_ORGANIZADOR:
                 continue
@@ -8298,6 +8500,12 @@ def correr(dry=True):
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ no pude correr las reglas (%s)' % str(e)[:80])
         rr = set()
+    preguntas = [p for p in preguntas if p['id'] not in rr]
+    # 🤖 Y LO QUE TRAE PRUEBAS DE `bot/decidir_ia.py` (19/12/2026): ver `aplicar_propuestas()`
+    try:
+        rr |= aplicar_propuestas([p for p in preguntas if p['id'] not in contestadas], dry=dry)
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ no pude aplicar las propuestas (%s)' % str(e)[:80])
     preguntas = [p for p in preguntas if p['id'] not in rr]
     # 🔑 PRIMERO LO QUE SE CONTESTA SOLO CON DISCORD: ver `por_discord()`
     try:

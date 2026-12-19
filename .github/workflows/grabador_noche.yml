@@ -1,0 +1,37 @@
+# 🌙 Las mejoras del grabador, solas a la madrugada (Dlx, 19/12/2026). Ver herramientas/grabador_noche.py: si hay cambios esperando
+# en la rama `grabador-espera`, ningún evento en vivo y ULAYA afuera de las llamadas, los junta a main y Railway lo reinicia.
+name: grabador de madrugada
+
+on:
+  schedule:
+    - cron: '30 10,11,12,13 * * *'     # 5:30, 6:30, 7:30 y 8:30 AM ET (hora estándar)
+  workflow_dispatch:
+
+concurrency:
+  group: grabador-noche
+  cancel-in-progress: false
+
+jobs:
+  subir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: ¿hay algo esperando?
+        id: hay
+        run: |
+          if git ls-remote --exit-code origin refs/heads/grabador-espera > /dev/null; then echo "si=1" >> "$GITHUB_OUTPUT"; else echo "🌙 nada esperando"; fi
+      - if: steps.hay.outputs.si == '1'
+        uses: ./.github/actions/preparar
+        with:
+          creds_json: ${{ secrets.CREDS_JSON }}
+          env_file: ${{ secrets.ENV_FILE }}
+      - if: steps.hay.outputs.si == '1'
+        name: subir si está todo quieto
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python herramientas/grabador_noche.py --subir
