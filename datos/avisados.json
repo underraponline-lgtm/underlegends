@@ -82395,5 +82395,144 @@
    ]
   ],
   "v": 2
+ },
+ "826": {
+  "antes": {
+   "Dominick": [
+    43,
+    46,
+    false
+   ],
+   "Fin": [
+    118,
+    162,
+    false
+   ],
+   "Julda": [
+    68,
+    83,
+    false
+   ],
+   "Krish": [
+    100,
+    130,
+    false
+   ],
+   "MCO": [
+    6,
+    6,
+    false
+   ],
+   "ONZASS": [
+    76,
+    95,
+    false
+   ],
+   "Panchok": [
+    5,
+    5,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Fin",
+    "MCO",
+    "Fin"
+   ],
+   [
+    "Panchok",
+    "Dominick",
+    "Panchok"
+   ],
+   [
+    "Julda",
+    "Dynovo 🇦🇷",
+    "Julda"
+   ],
+   [
+    "NC",
+    "Krish",
+    "NC"
+   ],
+   [
+    "Fin",
+    "Panchok",
+    "Fin"
+   ],
+   [
+    "Julda",
+    "ONZASS",
+    "Julda"
+   ],
+   [
+    "Fin",
+    "Julda",
+    "Fin"
+   ]
+  ],
+  "ev_antes": {
+   "Dominick": 70,
+   "Fin": 11,
+   "Julda": 19,
+   "Krish": 32,
+   "MCO": 77,
+   "ONZASS": 26,
+   "Panchok": 44
+  },
+  "fecha": "18/12",
+  "noche": true,
+  "nombre": "Opening Especial Pashion 5",
+  "num": 826,
+  "participantes": 9,
+  "sello": {
+   "Fin": "de9383fc4832:fc80e10c1b4e"
+  },
+  "sv": "ACAD",
+  "t": "2026-12-19T22:24:46Z",
+  "tabla": [
+   [
+    "Fin",
+    "Campeón",
+    7500
+   ],
+   [
+    "Julda",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Panchok",
+    "Semifinal",
+    3500
+   ],
+   [
+    "MCO",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dynovo 🇦🇷",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ONZASS",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "v": 2
  }
 }

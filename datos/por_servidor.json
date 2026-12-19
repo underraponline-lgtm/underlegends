@@ -4819,12 +4819,12 @@
   },
   "Dominick": {
    "ACAD": {
-    "duelos": "1/6",
-    "ev": 10,
+    "duelos": "1/7",
+    "ev": 11,
     "oro": 0,
     "ovr": 49,
     "pod": 0,
-    "pts": 35643,
+    "pts": 38943,
     "racha": "0/1"
    },
    "CEU": {
@@ -5217,6 +5217,20 @@
     "pod": 0,
     "pts": 9500,
     "racha": "0/1"
+   }
+  },
+  "Dynovo 🇦🇷": {
+   "ACAD": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3300,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "Dynx": {
@@ -6460,14 +6474,15 @@
   },
   "Fin": {
    "ACAD": {
-    "duelos": "0/1",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 2000,
-    "racha": "1/1",
+    "duelos": "3/4",
+    "ev": 2,
+    "oro": 1,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 14375,
+    "racha": "2/2",
     "tg": {
+     "fin": 1,
      "fund": true
     }
    },
@@ -8816,6 +8831,19 @@
    }
   },
   "Julda": {
+   "ACAD": {
+    "duelos": "2/3",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 8250,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
+   },
    "CH": {
     "duelos": "5/8",
     "ev": 5,
@@ -9735,12 +9763,12 @@
   },
   "Krish": {
    "ACAD": {
-    "duelos": "0/1",
-    "ev": 3,
+    "duelos": "0/2",
+    "ev": 4,
     "oro": 0,
-    "ovr": 43,
+    "ovr": 44,
     "pod": 0,
-    "pts": 5781,
+    "pts": 9081,
     "racha": "0/0"
    },
    "CEU": {
@@ -11634,13 +11662,13 @@
   },
   "MCO": {
    "ACAD": {
-    "duelos": "10/16",
-    "ev": 8,
+    "duelos": "10/17",
+    "ev": 9,
     "oro": 0,
-    "ovr": 50,
+    "ovr": 51,
     "pod": 2,
-    "pts": 78800,
-    "racha": "3/3",
+    "pts": 82100,
+    "racha": "0/3",
     "tg": {
      "fin": 1
     }
@@ -14935,12 +14963,12 @@
   },
   "ONZASS": {
    "ACAD": {
-    "duelos": "",
-    "ev": 1,
+    "duelos": "0/1",
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 938,
+    "pts": 3826,
     "racha": "0/0"
    },
    "CH": {
@@ -15375,13 +15403,13 @@
   },
   "Panchok": {
    "ACAD": {
-    "duelos": "27/32",
-    "ev": 12,
+    "duelos": "28/34",
+    "ev": 13,
     "oro": 6,
     "ovr": 64,
     "pod": 8,
-    "pts": 139612,
-    "racha": "4/7",
+    "pts": 145387,
+    "racha": "0/7",
     "tg": {
      "fin": 8
     }

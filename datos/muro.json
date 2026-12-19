@@ -588,6 +588,15 @@
 "temporada"
 ]
 },
+"julda": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "eidp": {
 "rg": "C",
 "c": []
@@ -651,15 +660,6 @@
 "1200": {
 "rg": "E",
 "c": []
-},
-"julda": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "cinexfilo": {
 "rg": "D",
@@ -869,6 +869,15 @@
 "temporada"
 ]
 },
+"fin": {
+"rg": "",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "numberve": {
 "rg": "D",
 "c": [
@@ -978,7 +987,7 @@
 "rg": "",
 "c": []
 },
-"jult": {
+"krish": {
 "rg": "E",
 "c": [
 "competitivo",
@@ -987,7 +996,7 @@
 "temporada"
 ]
 },
-"krish": {
+"jult": {
 "rg": "E",
 "c": [
 "competitivo",
@@ -1182,14 +1191,6 @@
 "bau": {
 "rg": "",
 "c": [
-"servidor",
-"temporada"
-]
-},
-"fin": {
-"rg": "",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -3038,23 +3039,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-10-31T03:34:17Z",
-"quien": [
-"Number"
-],
-"rg": "D",
-"primero": true
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-31T03:34:17Z",
-"quien": [
-"Number"
-],
-"carta": "competitivo"
-},
 {
 "tipo": "rango",
 "t": "2026-10-31T05:03:59Z",
@@ -6638,6 +6622,23 @@
 ],
 "rg": "D",
 "primero": false
+},
+{
+"tipo": "rango",
+"t": "2026-12-19T22:35:35Z",
+"quien": [
+"Julda"
+],
+"rg": "C",
+"primero": false
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-19T22:35:35Z",
+"quien": [
+"Fin"
+],
+"carta": "pais"
 }
 ],
 "noche_antes": {
@@ -9056,7 +9057,7 @@
 "six": 0,
 "verc": 0,
 "vandu": 2,
-"panchok": 12,
+"panchok": 1,
 "carlosss": 3,
 "liberia": 1,
 "colesito": 1,
@@ -9257,7 +9258,7 @@
 "sintext": 0,
 "rodrilp": 3,
 "flash": 3,
-"julda": 0,
+"julda": 1,
 "lalox": 0,
 "beneroo": 0,
 "yeyox": 3,

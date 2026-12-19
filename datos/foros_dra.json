@@ -67,26 +67,26 @@
    "titulo": "[KWS] Knowledge Sombrío"
   },
   "Los norteños": {
-   "firma": "7bdd513cb5a6d8fe",
+   "firma": "09b6651dd28fef03",
    "hilo": "1576720242493755402",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/losnortenos-f7cfaf2334.png",
    "img_h": "f7cfaf2334",
    "mas": [],
    "msg": "1576720242493755402",
-   "t": "2026-12-19T21:40:18Z",
+   "t": "2026-12-19T22:36:11Z",
    "tags": [
     "1576364129797546091"
    ],
    "titulo": "[LN] Los norteños"
   },
   "METRICOS": {
-   "firma": "79e0564ab4584835",
+   "firma": "283c19218162d030",
    "hilo": "1576364907388211304",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-bda603b308.png",
    "img_h": "bda603b308",
    "mas": [],
    "msg": "1576364907388211304",
-   "t": "2026-12-19T21:40:16Z",
+   "t": "2026-12-19T22:36:10Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -132,13 +132,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "d49416f0d24d073b",
+   "firma": "c42436a26126f76f",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-069b707cba.png",
    "img_h": "069b707cba",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-19T20:37:34Z",
+   "t": "2026-12-19T22:36:07Z",
    "tags": [
     "1576364129797546093"
    ],
@@ -156,7 +156,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "8bba42389f5b0012",
+ "info_h": "50f4dc2c847244ea",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "74ad8434f0b9ac27",
@@ -452,13 +452,13 @@
  "prendido": true,
  "sv": {
   "ACAD": {
-   "firma": "a9d1d62710c74eb5",
+   "firma": "d26fe507d8d48b66",
    "hilo": "1576365303242170518",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/acad-f06234e76c.png",
    "img_h": "f06234e76c",
    "mas": [],
    "msg": "1576365303242170518",
-   "t": "2026-12-19T20:37:46Z",
+   "t": "2026-12-19T22:36:13Z",
    "tags": [
     "1501024637276917831"
    ],
@@ -708,13 +708,13 @@
    "titulo": "[URB] Urban Freestyle"
   },
   "WOF": {
-   "firma": "d53c011e27eb5e46",
+   "firma": "ae007d0700c6e688",
    "hilo": "1576365633921359965",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/wof-f5509c7bbc.png",
    "img_h": "f5509c7bbc",
    "mas": [],
    "msg": "1576365633921359965",
-   "t": "2026-12-19T20:37:48Z",
+   "t": "2026-12-19T22:36:15Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -734,5 +734,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-19T21:40:21Z"
+ "t": "2026-12-19T22:36:17Z"
 }

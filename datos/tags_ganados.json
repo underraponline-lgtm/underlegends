@@ -7598,6 +7598,18 @@
   }
  },
  "fin": {
+  "pais": {
+   "DA LA CARA": [
+    "DA LA CARA",
+    "t1",
+    1797719819015
+   ],
+   "EMBAJADOR": [
+    "EMBAJADOR",
+    "t1",
+    1797719819015
+   ]
+  },
   "servidor": {
    "🪓 VERDUGO DEL DUEÑO": [
     "🪓 VERDUGO DEL DUEÑO",
@@ -7610,6 +7622,11 @@
     "🌍 TROTAMUNDOS",
     "t1",
     1794335521998
+   ],
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1797719819015
    ],
    "🔟 DOBLE DÍGITO": [
     "🔟 DOBLE DÍGITO",
@@ -9636,6 +9653,11 @@
     "t1",
     1795151460346
    ],
+   "🎖️ CURTIDO": [
+    "🎖️ CURTIDO",
+    "t1",
+    1797719819015
+   ],
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x1",
     "t1",
@@ -10385,6 +10407,11 @@
     "👥 FUNDADOR DE CREW",
     "t1",
     1794779478247
+   ],
+   "💯 CENTENARIO": [
+    "💯 CENTENARIO",
+    "t1",
+    1797719819015
    ],
    "📅 INFALTABLE": [
     "📅 INFALTABLE",

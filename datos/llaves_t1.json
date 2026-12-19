@@ -87783,5 +87783,136 @@
    "min": 26,
    "v": 1
   }
+ },
+ "826": {
+  "dia": "2026-12-18",
+  "escala": "8-15",
+  "fecha": "18/12",
+  "links": [
+   "https://discord.com/channels/765045834647339038/1309234583023124531/1583556200208007191"
+  ],
+  "n": 826,
+  "nombre": "Opening Especial Pashion 5",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Fin",
+       "MCO"
+      ],
+      "Fin",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "Dominick"
+      ],
+      "Panchok",
+      ""
+     ],
+     [
+      [
+       "Julda",
+       "Dynovo 🇦🇷"
+      ],
+      "Julda",
+      ""
+     ],
+     [
+      [
+       "NC",
+       "Krish"
+      ],
+      "NC",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Fin",
+       "Panchok"
+      ],
+      "Fin",
+      ""
+     ],
+     [
+      [
+       "Julda",
+       "ONZASS"
+      ],
+      "Julda",
+      "Walk-in 1: onzas.s 🇻🇪"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Fin",
+       "Julda"
+      ],
+      "Fin",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "ACAD",
+  "tabla": [
+   [
+    "Fin",
+    "Campeón",
+    7500
+   ],
+   [
+    "Julda",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Panchok",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dynovo 🇦🇷",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MCO",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ONZASS",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "ver": {
+   "min": 1648,
+   "v": 1
+  }
  }
 }

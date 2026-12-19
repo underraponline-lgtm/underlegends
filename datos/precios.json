@@ -527,16 +527,11 @@
   "Volk": 2400,
   "CJ": 1700,
   "Juasmio": 1700,
-  "TRAPMALOY": 6600
+  "TRAPMALOY": 6600,
+  "Fin": 8000
  },
  "rachas": {
   "activas": [
-   {
-    "cabeza": "Panchok",
-    "racha": 12,
-    "maxima": 12,
-    "monto": 8000
-   },
    {
     "cabeza": "mats",
     "racha": 6,
@@ -787,6 +782,24 @@
      "nombre": "Opening Especial Pashion 4",
      "sv": "ACAD",
      "t": "2026-12-17T18:49:52Z"
+    }
+   },
+   {
+    "cabeza": "Panchok",
+    "racha": 12,
+    "maxima": 12,
+    "monto": 8000,
+    "por": [
+     [
+      "Fin",
+      8000
+     ]
+    ],
+    "ev": {
+     "n": 826,
+     "nombre": "Opening Especial Pashion 5",
+     "sv": "ACAD",
+     "t": "2026-12-18T18:46:59Z"
     }
    }
   ]
