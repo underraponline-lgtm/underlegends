@@ -3717,5 +3717,52 @@
   "sv": "FFA",
   "t_pregunta": "2026-12-19T06:54:51+00:00"
  },
+ "1583887084706599034": {
+  "autor": "1564093948027215953",
+  "canal": "1558623675224293536",
+  "canal_pregunta": "1567205822239350945",
+  "cuando": "2026-12-19T16:41:48.193000+00:00",
+  "donde": "staff",
+  "evento": "COMPE DE FREESTYLE",
+  "fecha": "19/12",
+  "llave": "1583887084706599034",
+  "pregunta": "1583950828534759546",
+  "preguntada": "2026-12-19 3:55 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "Ganador",
+     "Ganador"
+    ],
+    "ronda": "SEMIFINALES"
+   },
+   {
+    "lados": [
+     "Ganador",
+     "Ganador"
+    ],
+    "ronda": "SEMIFINALES"
+   },
+   {
+    "lados": [
+     "Jaber🇪🇸",
+     "TMAX 🇪🇸"
+    ],
+    "ronda": "CUARTOS"
+   },
+   {
+    "lados": [
+     "FIN 🏳️‍⚧",
+     "Julda 🇨🇴"
+    ],
+    "ronda": "CUARTOS"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": false,
+  "staff_probado": true,
+  "sv": "WOF",
+  "t_pregunta": "2026-12-19T20:55:06+00:00"
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }

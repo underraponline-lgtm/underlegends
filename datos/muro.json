@@ -306,7 +306,7 @@
 ]
 },
 "zignos": {
-"rg": "B",
+"rg": "C",
 "c": [
 "competitivo",
 "servidor",
@@ -364,6 +364,15 @@
 "rg": "C",
 "c": []
 },
+"vilca": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "mats": {
 "rg": "A",
 "c": [
@@ -406,15 +415,6 @@
 },
 "last": {
 "rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"vilca": {
-"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -533,11 +533,11 @@
 "temporada"
 ]
 },
-"bna": {
+"xclusivo": {
 "rg": "C",
 "c": []
 },
-"xclusivo": {
+"bna": {
 "rg": "C",
 "c": []
 },
@@ -869,6 +869,15 @@
 "temporada"
 ]
 },
+"crakero": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "mrkude": {
 "rg": "",
 "c": []
@@ -907,15 +916,6 @@
 "rg": "E",
 "c": [
 "competitivo",
-"servidor",
-"temporada"
-]
-},
-"crakero": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -987,10 +987,6 @@
 "temporada"
 ]
 },
-"under": {
-"rg": "",
-"c": []
-},
 "krish": {
 "rg": "E",
 "c": [
@@ -999,6 +995,10 @@
 "servidor",
 "temporada"
 ]
+},
+"under": {
+"rg": "",
+"c": []
 },
 "leyenda": {
 "rg": "E",
@@ -1140,6 +1140,14 @@
 "temporada"
 ]
 },
+"bastyretro": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
 "xervoe": {
 "rg": "",
 "c": [
@@ -1228,14 +1236,6 @@
 "c": []
 },
 "zetryko": {
-"rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
-},
-"bastyretro": {
 "rg": "",
 "c": [
 "pais",
@@ -9147,7 +9147,7 @@
 "geoka": 0,
 "tenor": 1,
 "lrs": 0,
-"xclusivo": 1,
+"xclusivo": 2,
 "trot": 0,
 "adriagner": 0,
 "btrx": 2,

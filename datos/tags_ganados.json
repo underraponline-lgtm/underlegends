@@ -2973,6 +2973,11 @@
     "t1",
     1794261790120
    ],
+   "🎯 COMPLETO": [
+    "🎯 COMPLETO",
+    "t1",
+    1797714474894
+   ],
    "😈 BESTIA NEGRA": [
     "😈 BESTIA NEGRA",
     "t1",
@@ -3070,7 +3075,7 @@
     1794453370864
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x1",
+    "👑 CAMPEÓN x3",
     "t1",
     1793651614877
    ],
@@ -11004,7 +11009,7 @@
    "🎯 CAZARRECOMPENSAS": [
     "🎯 CAZARRECOMPENSAS",
     "t1",
-    1793770288705
+    1797714474894
    ]
   }
  },
@@ -21726,6 +21731,11 @@
    ]
   },
   "servidor": {
+   "🏛️ PILAR": [
+    "🏛️ PILAR",
+    "t1",
+    1797714474894
+   ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
     "t1",
@@ -23995,6 +24005,11 @@
     "t1",
     1793029252929
    ],
+   "🏛️ PILAR": [
+    "🏛️ PILAR",
+    "t1",
+    1797714474894
+   ],
    "🏟️ FINALISTA DE CASA": [
     "🏟️ FINALISTA DE CASA",
     "t1",
@@ -24046,6 +24061,11 @@
     "👑 CAMPEÓN x1",
     "t1",
     1793029252929
+   ],
+   "💯 BICENTENARIO": [
+    "💯 BICENTENARIO",
+    "t1",
+    1797714474894
    ],
    "💯 CENTENARIO": [
     "💯 CENTENARIO",
@@ -24436,20 +24456,6 @@
    ]
   }
  },
- "xclu": {
-  "temporada": {
-   "🌱 PROMESA": [
-    "🌱 PROMESA",
-    "t1",
-    1796185810343
-   ],
-   "🥉 AL PODIO": [
-    "🥉 AL PODIO",
-    "t1",
-    1796185810343
-   ]
-  }
- },
  "xclusivo": {
   "competitivo": {
    "⚔️ DUELISTA": [
@@ -24508,6 +24514,11 @@
    ]
   },
   "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1796185810343
+   ],
    "🎖️ CURTIDO": [
     "🎖️ CURTIDO",
     "t1",
@@ -25453,6 +25464,11 @@
     "t1",
     1793029252929
    ],
+   "🐉 MATADRAGONES": [
+    "🐉 MATADRAGONES",
+    "t1",
+    1797714474894
+   ],
    "🗡️ MATAGIGANTES": [
     "🗡️ MATAGIGANTES",
     "t1",
@@ -25504,6 +25520,11 @@
     "📆 HABITUÉ",
     "t1",
     1793029252929
+   ],
+   "📖 HISTORIA VIVA": [
+    "📖 HISTORIA VIVA",
+    "t1",
+    1797714474894
    ]
   },
   "temporada": {
@@ -25576,6 +25597,11 @@
     "🔟 DOBLE DÍGITO",
     "t1",
     1793029252929
+   ],
+   "🔺 REY DE LOS TRÍOS": [
+    "🔺 REY DE LOS TRÍOS",
+    "t1",
+    1797714474894
    ],
    "🗺️ CONQUISTADOR": [
     "🗺️ CONQUISTADOR",

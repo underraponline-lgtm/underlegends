@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-19T20:25:34+00:00",
+ "cuando": "2026-12-19T20:56:32+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4404,7 +4404,9 @@
    "staff": {},
    "autor": "Dark4all",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857"
+   "categoria_id": "1469944166137073857",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-19T20:40:50"
   },
   {
    "nombre": "ZONA MORTAL",
@@ -4428,7 +4430,9 @@
    "staff": {},
    "autor": "KEIDER",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857"
+   "categoria_id": "1469944166137073857",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-19T20:40:50"
   },
   {
    "nombre": "EL PARAISO DEL INFRAMUNDO",
@@ -4457,7 +4461,9 @@
    "staff": {},
    "autor": "Dark4all",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857"
+   "categoria_id": "1469944166137073857",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-19T20:40:50"
   },
   {
    "nombre": "COMPE PANDILLAS",
@@ -4502,7 +4508,9 @@
     "Dark4all": "1150099153238630410",
     "Lízeninn": "1474585358292222015"
    },
-   "categoria_id": "1469944166137073857"
+   "categoria_id": "1469944166137073857",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-19T20:40:50"
   },
   {
    "nombre": "RED BULL INTERNACIONAL",
@@ -4526,7 +4534,9 @@
    "staff": {},
    "autor": "Evan†geline",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857"
+   "categoria_id": "1469944166137073857",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-19T20:40:50"
   },
   {
    "nombre": "EL ULTIMO DIA DE DDF",
@@ -4567,7 +4577,9 @@
    "staff_cuentas": {
     "8Ball pool": "1316490165836972104"
    },
-   "categoria_id": "1469944166137073857"
+   "categoria_id": "1469944166137073857",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-19T20:40:50"
   },
   {
    "nombre": "GALACTICOS DEL FREESTYLE VOL.16",
@@ -4608,7 +4620,9 @@
    "staff_cuentas": {
     "8Ball pool": "1316490165836972104"
    },
-   "categoria_id": "1558257515525836950"
+   "categoria_id": "1558257515525836950",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-19T20:40:50"
   },
   {
    "nombre": "FAT BATTLES PALOOZA T.3 FECHA 4 🏆 ( DOMINGO - MAÑANA )",
@@ -9912,6 +9926,87 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "texto": "Dios 🇲🇽",
+   "quien": "dan666._",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1583949085415575573",
+   "cuando": "2026-12-19T20:48:10"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "texto": "Rapero de pacotilla 🇧🇩",
+   "quien": "numbyng",
+   "discord_id": "1310075576991875144",
+   "msg_id": "1583948553842065439",
+   "cuando": "2026-12-19T20:46:03"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "texto": "Krish 🇪🇸",
+   "quien": "krishsss11111",
+   "discord_id": "1513620494199558295",
+   "msg_id": "1583948053403144326",
+   "cuando": "2026-12-19T20:44:04"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "texto": "MCO y sus mcositos 🇦🇷",
+   "quien": "mcorap",
+   "discord_id": "1048744067313451050",
+   "msg_id": "1583947937422123041",
+   "cuando": "2026-12-19T20:43:36"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "texto": "MCNADIE 🇦🇷",
+   "quien": "mcnadie5",
+   "discord_id": "792195339717312512",
+   "msg_id": "1583947349787676675",
+   "cuando": "2026-12-19T20:41:16"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "texto": "VR🇨🇴",
+   "quien": "1mrvargas",
+   "discord_id": "1456416455405863038",
+   "msg_id": "1583947299481063425",
+   "cuando": "2026-12-19T20:41:04"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "texto": "Crk🇲🇽",
+   "quien": "user_mic",
+   "discord_id": "559068959845122048",
+   "msg_id": "1583947296960290937",
+   "cuando": "2026-12-19T20:41:03"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "texto": "No fue casualidad🇵🇾",
+   "quien": "walker2706",
+   "discord_id": "1247306019839938754",
+   "msg_id": "1583947266673344735",
+   "cuando": "2026-12-19T20:40:56"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "texto": "Dominick 🇵🇪",
+   "quien": "dominick_fnf777",
+   "discord_id": "1439048698142134436",
+   "msg_id": "1583947250176884908",
+   "cuando": "2026-12-19T20:40:52"
+  },
   {
    "servidor": "CH",
    "canal": "📜—inscripciones",
@@ -45830,87 +45925,6 @@
    "discord_id": "1548906948307451906",
    "msg_id": "1569887268942913612",
    "cuando": "2026-11-11T01:31:32"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Mecha🇦🇷",
-   "quien": "last5724",
-   "discord_id": "483070865081237505",
-   "msg_id": "1569887207248891966",
-   "cuando": "2026-11-11T01:31:17"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Pepe grillo 🇨🇱",
-   "quien": "lrs0378",
-   "discord_id": "1385452830684614697",
-   "msg_id": "1569879596357263591",
-   "cuando": "2026-11-11T01:01:02"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Mecha 🇦🇷",
-   "quien": "last5724",
-   "discord_id": "483070865081237505",
-   "msg_id": "1569879567420760075",
-   "cuando": "2026-11-11T01:00:55"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Pepe grillo🇨🇱",
-   "quien": "lrs0378",
-   "discord_id": "1385452830684614697",
-   "msg_id": "1569878938119962736",
-   "cuando": "2026-11-11T00:58:25"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "LOKILLO🇨🇴",
-   "quien": "tenacious_dragon_23394",
-   "discord_id": "1548906948307451906",
-   "msg_id": "1569877492490043392",
-   "cuando": "2026-11-11T00:52:41"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Letra🇻🇪",
-   "quien": "adriagner",
-   "discord_id": "1316490165836972104",
-   "msg_id": "1569877260071079947",
-   "cuando": "2026-11-11T00:51:45"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "AKAPELLA 🇻🇪",
-   "quien": "ismel_0555",
-   "discord_id": "1458603256292053037",
-   "msg_id": "1569877154068434965",
-   "cuando": "2026-11-11T00:51:20"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Sara Socas 🇪🇸",
-   "quien": "numbyng",
-   "discord_id": "1310075576991875144",
-   "msg_id": "1569877134556790838",
-   "cuando": "2026-11-11T00:51:15"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Valex🇲🇽",
-   "quien": "mcdl.",
-   "discord_id": "1542676805826125926",
-   "msg_id": "1569877061420458086",
-   "cuando": "2026-11-11T00:50:58"
   }
  ]
 }

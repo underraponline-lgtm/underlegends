@@ -965,12 +965,12 @@
    "chat": "2026-10-19",
    "con": null,
    "cumplido": "",
-   "debut": "2026-10-18T21:59:50+00:00",
+   "debut": "2026-10-29T03:04:48+00:00",
    "did": "",
-   "evento": "LA ISLA DE OKINAWA V.1",
-   "n": 485,
+   "evento": "QCYO RAPEEN 6",
+   "n": 542,
    "sv": "FFA",
-   "vence": "2026-10-25T21:59:50+00:00",
+   "vence": "2026-11-05T03:04:48+00:00",
    "vencido": true
   },
   "Cesar": {
@@ -1172,7 +1172,7 @@
    "con": null,
    "cumplido": "",
    "debut": "2026-12-16T18:46:55+00:00",
-   "did": "",
+   "did": "1244820483166437453",
    "evento": "Opening Especial Pashion 3",
    "n": 821,
    "sv": "ACAD",
@@ -1604,7 +1604,7 @@
    "con": null,
    "cumplido": "",
    "debut": "2026-12-16T20:46:55+00:00",
-   "did": "",
+   "did": "709227103576653895",
    "evento": "Darnbless vVSEfimero",
    "n": 822,
    "sv": "WOF",
@@ -1823,29 +1823,18 @@
    "vence": "2026-11-21T22:30:33+00:00",
    "vencido": true
   },
-  "Fix": {
-   "con": null,
-   "cumplido": "",
+  "Fix 17": {
+   "avisado": "2026-10-26",
+   "avisado_cumplido": "2026-10-26",
+   "con": 530,
+   "cumplido": "2026-10-26T22:03:17+00:00",
    "debut": "2026-10-25T04:08:34+00:00",
-   "did": "",
+   "did": "1079533414530678814",
    "evento": "GRISELDA RECORDS VOL. 6",
    "n": 511,
    "sv": "DDF",
    "vence": "2026-11-01T04:08:34+00:00",
-   "vencido": true
-  },
-  "Fix 17": {
-   "avisado": "2026-10-26",
-   "avisado_cumplido": "2026-10-26",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-26T22:03:17+00:00",
-   "did": "1079533414530678814",
-   "evento": "NOMBRE DE LA COMPETENCIA",
-   "n": 530,
-   "sv": "DDF",
-   "vence": "2026-11-02T22:03:17+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Flash": {
    "avisado": "2026-11-18",
@@ -3207,14 +3196,14 @@
   "Leopold sedar": {
    "avisado_cumplido": "2026-11-04",
    "chat": "2026-11-03",
-   "con": 565,
-   "cumplido": "2026-11-04T02:05:41+00:00",
-   "debut": "2026-11-03T02:50:33+00:00",
+   "con": 593,
+   "cumplido": "2026-11-09T03:16:00+00:00",
+   "debut": "2026-11-04T02:05:41+00:00",
    "did": "",
-   "evento": "qcyo rapeen",
-   "n": 563,
+   "evento": "qcyo rapeen 10",
+   "n": 565,
    "sv": "FFA",
-   "vence": "2026-11-10T02:50:33+00:00",
+   "vence": "2026-11-11T02:05:41+00:00",
    "vencido": false
   },
   "Lil supadrastro": {
@@ -4012,19 +4001,6 @@
    "sv": "FRZ",
    "vence": "2026-12-25T23:58:32+00:00",
    "vencido": false
-  },
-  "Olga de Kiev": {
-   "avisado": "2026-10-26",
-   "chat": "2026-10-27",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-26T22:39:00+00:00",
-   "did": "",
-   "evento": "DETALLES DEL EVENTO",
-   "n": 531,
-   "sv": "FFA",
-   "vence": "2026-11-02T22:39:00+00:00",
-   "vencido": true
   },
   "Omiwido": {
    "con": null,
@@ -5649,17 +5625,6 @@
    "vence": "2026-11-07T06:06:01+00:00",
    "vencido": true
   },
-  "bastty": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-29T00:50:11+00:00",
-   "did": "",
-   "evento": "no se k poner style",
-   "n": 616,
-   "sv": "DDS",
-   "vence": "2026-11-05T00:50:11+00:00",
-   "vencido": true
-  },
   "beneroo": {
    "avisado": "2026-11-17",
    "avisado_cumplido": "2026-11-20",
@@ -5723,17 +5688,6 @@
    "n": 716,
    "sv": "WOF",
    "vence": "2026-10-25T14:47:38+00:00",
-   "vencido": true
-  },
-  "botrax": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-28T01:58:48+00:00",
-   "did": "",
-   "evento": "SIX SEVEN STYLE",
-   "n": 582,
-   "sv": "DDS",
-   "vence": "2026-11-04T01:58:48+00:00",
    "vencido": true
   },
   "bri": {
@@ -5839,7 +5793,7 @@
    "con": null,
    "cumplido": "",
    "debut": "2026-11-26T20:10:56+00:00",
-   "did": "",
+   "did": "1341537603236921344",
    "evento": "Opening Especial Pashion 1",
    "n": 816,
    "sv": "ACAD",
@@ -6056,19 +6010,6 @@
    "vence": "2026-10-27T22:07:15+00:00",
    "vencido": true
   },
-  "kirsh": {
-   "avisado": "2026-12-19",
-   "chat": "2026-12-19",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-16T18:46:55+00:00",
-   "did": "",
-   "evento": "Opening Especial Pashion 3",
-   "n": 821,
-   "sv": "ACAD",
-   "vence": "2026-12-23T18:46:55+00:00",
-   "vencido": false
-  },
   "kychi": {
    "avisado": "2026-11-11",
    "avisado_cumplido": "2026-11-16",
@@ -6157,17 +6098,6 @@
    "vence": "2026-11-25T03:02:41+00:00",
    "vencido": true
   },
-  "mc DarnBless": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-28T19:26:17+00:00",
-   "did": "",
-   "evento": "𓆩 𓆪 WORLD OF FREE",
-   "n": 720,
-   "sv": "WOF",
-   "vence": "2026-11-04T19:26:17+00:00",
-   "vencido": true
-  },
   "mesaleelsemenrosa": {
    "con": null,
    "cumplido": "",
@@ -6183,7 +6113,7 @@
    "con": null,
    "cumplido": "",
    "debut": "2026-12-01T20:42:09+00:00",
-   "did": "",
+   "did": "702380909449576449",
    "evento": "Crisz vsMi lidel",
    "n": 818,
    "sv": "WOF",
@@ -6462,23 +6392,12 @@
    "chat": "2026-11-24",
    "con": null,
    "cumplido": "",
-   "debut": "2026-11-24T20:43:30+00:00",
+   "debut": "2026-12-12T18:35:47+00:00",
    "did": "",
-   "evento": "DESGRACIAS EN TOKYO VOL 35 1vs1",
-   "n": 690,
+   "evento": "HEINEKEN FREE",
+   "n": 786,
    "sv": "FFA",
-   "vence": "2026-12-01T20:43:30+00:00",
-   "vencido": true
-  },
-  "tomyhilfigher": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-09T03:16:00+00:00",
-   "did": "",
-   "evento": "QCYO RAPEEN 12",
-   "n": 593,
-   "sv": "FFA",
-   "vence": "2026-11-16T03:16:00+00:00",
+   "vence": "2026-12-19T18:35:47+00:00",
    "vencido": true
   },
   "viper": {
@@ -6526,19 +6445,6 @@
    "n": 550,
    "sv": "FFA",
    "vence": "2026-11-07T02:59:35+00:00",
-   "vencido": true
-  },
-  "xclu": {
-   "avisado": "2026-12-02",
-   "chat": "2026-12-01",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-02T02:56:28+00:00",
-   "did": "",
-   "evento": "qcyo rapeen",
-   "n": 739,
-   "sv": "FFA",
-   "vence": "2026-12-09T02:56:28+00:00",
    "vencido": true
   },
   "xr": {
