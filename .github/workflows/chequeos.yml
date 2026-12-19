@@ -216,6 +216,7 @@ jobs:
           python bot/roles_divisores.py --auto
           python bot/roles_top.py --auto
           python bot/roles_liga_dra.py --auto
+          python herramientas/grabador_noche.py --auto
           python bot/roles_niveles.py --auto
           python bot/cypher_convoca.py --auto
           python bot/avisos_diario.py --auto
