@@ -211,7 +211,6 @@
   [720, "𓆩 𓆪 WORLD OF FREE", "WOF", "28/10", 42, "16+", "✅"],
   [741, "SKIBIDI TOILET", "WOF", "29/10", 9, "8-15", "✅"],
   [719, "ESPECIAL HALLOWEEN", "WOF", "01/11", 12, "8-15", "✅"],
-  [745, "𓆩⚡𓆪 WORLD OF FREE", "WOF", "05/11", 12, "8-15", "✅"],
   [708, "ESPECIAL HALLOWEEN", "WOF", "07/11", 10, "8-15", "✅"],
   [709, "ESPECIAL HALLOWEEN", "WOF", "11/11", 10, "8-15", "✅"],
   [702, "OLIMTRICA", "WOF", "12/11", 21, "16+", "✅"],
@@ -247,12 +246,10 @@
   [788, "HUEVOVERSE YUPILAND 2", "WOF", "15/11", 13, "8-15", "✅"],
   [710, "OLIMTRICA", "WOF", "15/11", 17, "16+", "✅"],
   [795, "CUADRO DEL TORNEO", "WOF", "14/12", 14, "8-15", "✅"],
-  [789, "19 CUP DISCORD", "DDF", "06/12", 13, "8-15", "✅"],
   [491, "FATS BATTLES PALOOZA FECHA 7", "ACAD", "19/10", 32, "16+", "✅"],
   [792, "(sin titulo) 9:34 PM", "LKR", "16/11", 8, "8-15", "✅"],
   [728, "DISCORD TIENE LETRA BORN AGAIN II", "FFA", "29/11", 17, "16+", "✅"],
   [504, "FATS BATTLES PALOOZA FECHA 8", "ACAD", "23/10", 34, "16+", "✅"],
-  [801, "𓆩⚡𓆪 HUEVOVERSE YUPILAND 3", "WOF", "18/11", 8, "8-15", "✅"],
   [711, "DEBUT", "WOF", "19/11", 12, "8-15", "✅"],
   [515, "REDBULL CREW ARGENTINA 2026", "ACAD", "25/10", 16, "16+", "✅"],
   [735, "__ qcyo rapeen __", "FFA", "29/11", 20, "16+", "✅"],
@@ -435,7 +432,6 @@
   [810, "FACTS O NO FACTS", "UFLUC", "18/12", 9, "8-15", "✅"],
   [811, "HUZZ", "FFA", "18/12", 18, "16+", "✅"],
   [670, "VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS", "DW", "27/09", 12, "8-15", "✅"],
-  [732, "𓆩⚡𓆪 WORLD OF FREE", "WOF", "02/11", 8, "8-15", "✅"],
   [713, "TORNEO", "WOF", "18/11", 20, "16+", "✅"],
   [686, "GRAND THEFT AUTO", "UFLUC", "22/11", 13, "8-15", "✅"],
   [736, "DISCORD TIENE LETRA BORN AGAIN III", "FFA", "30/11", 20, "16+", "✅"],
@@ -444,6 +440,10 @@
   [784, "CELEBRITY DEATH MATCH Vol. VII", "CH", "11/12", 29, "16+", "✅"],
   [787, "RED BULL MINUTOS", "FVS", "12/12", 8, "8-15", "✅"],
   [798, "Opening Especial Pashion 2", "ACAD", "15/12", 8, "8-15", "✅"],
-  [804, "REGIONAL LA HABANA CARIMEX T2", "UFLUC", "17/12", 8, "8-15", "✅"]
+  [804, "REGIONAL LA HABANA CARIMEX T2", "UFLUC", "17/12", 8, "8-15", "✅"],
+  [732, "𓆩⚡𓆪 WORLD OF FREE", "WOF", "02/11", 8, "8-15", "✅"],
+  [745, "𓆩⚡𓆪 WORLD OF FREE", "WOF", "05/11", 12, "8-15", "✅"],
+  [801, "𓆩⚡𓆪 HUEVOVERSE YUPILAND 3", "WOF", "18/11", 8, "8-15", "✅"],
+  [789, "19 CUP DISCORD", "DDF", "06/12", 9, "8-15", "✅"]
  ]
 }

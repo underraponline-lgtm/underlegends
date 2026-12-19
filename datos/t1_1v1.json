@@ -1244,10 +1244,6 @@
   [726, "29/11", "FFA", "semifinales", "mito del coito 🇵🇦", "SOUTHSIDEFLAVA🇦🇪", "mito del coito 🇵🇦", "SOUTHSIDEFLAVA🇦🇪"],
   [726, "29/11", "FFA", "semifinales", "OG", "Deuxs", "OG", "Deuxs"],
   [726, "29/11", "FFA", "final", "OG", "mito del coito 🇵🇦", "OG", "mito del coito 🇵🇦"],
-  [789, "06/12", "DDF", "cuartos", "1", "Kuni", "1", "Kuni"],
-  [789, "06/12", "DDF", "cuartos", "3", "Leonart", "3", "Leonart"],
-  [789, "06/12", "DDF", "cuartos", "4", "Dominick", "4", "Dominick"],
-  [789, "06/12", "DDF", "final", "SF2", "SF1", "SF2", "SF1", "ganador: ✅ Decidir"],
   [728, "29/11", "FFA", "octavos", "Mito", "Leonart", "Mito", "Leonart"],
   [728, "29/11", "FFA", "octavos", "Xervoe", "Makmah", "Xervoe", "Makmah"],
   [728, "29/11", "FFA", "octavos", "Keider", "compare", "Keider", "compare"],
@@ -2169,6 +2165,12 @@
   [798, "15/12", "ACAD", "cuartos", "Zanti", "Keider", "Zanti", "Keider"],
   [798, "15/12", "ACAD", "semifinales", "Vandu", "Leonart", "Vandu", "Leonart"],
   [798, "15/12", "ACAD", "semifinales", "Zanti", "Jobaking", "Zanti", "Jobaking"],
-  [798, "15/12", "ACAD", "final", "Zanti", "Vandu", "Zanti", "Vandu"]
+  [798, "15/12", "ACAD", "final", "Zanti", "Vandu", "Zanti", "Vandu"],
+  [789, "06/12", "DDF", "cuartos", "Kuni", "JULIX", "Kuni", "JULIX"],
+  [789, "06/12", "DDF", "cuartos", "Carlosss", "Leonart", "Carlosss", "Leonart"],
+  [789, "06/12", "DDF", "cuartos", "Chop", "Dominick", "Chop", "Dominick"],
+  [789, "06/12", "DDF", "semifinales", "Walker", "Kuni", "Walker", "Kuni"],
+  [789, "06/12", "DDF", "semifinales", "Carlosss", "Chop", "Carlosss", "Chop"],
+  [789, "06/12", "DDF", "final", "Walker", "Carlosss", "Walker", "Carlosss"]
  ]
 }

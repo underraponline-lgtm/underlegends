@@ -72608,8 +72608,8 @@
        "Panchok",
        "LRS"
       ],
-      "",
-      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+      "Panchok",
+      ""
      ]
     ],
     "r": "Final"
@@ -72618,14 +72618,14 @@
   "sv": "WOF",
   "tabla": [
    [
-    "LRS",
-    "Subcampeón",
-    6250
+    "Panchok",
+    "Campeón",
+    7500
    ],
    [
-    "Panchok",
+    "LRS",
     "Subcampeón",
-    6250
+    5000
    ],
    [
     "Marcos",
@@ -74823,8 +74823,8 @@
        "Panchok",
        "Under"
       ],
-      "",
-      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+      "Panchok",
+      ""
      ]
     ],
     "r": "Final"
@@ -74834,13 +74834,13 @@
   "tabla": [
    [
     "Panchok",
-    "Subcampeón",
-    6250
+    "Campeón",
+    7500
    ],
    [
     "Under",
     "Subcampeón",
-    6250
+    5000
    ],
    [
     "Kaotico",
@@ -82141,41 +82141,41 @@
   ],
   "n": 789,
   "nombre": "19 CUP DISCORD",
-  "participantes": 13,
+  "participantes": 9,
   "rondas": [
    {
     "b": [
      [
       [
-       "1",
-       "Kuni"
+       "Kuni",
+       "JULIX"
       ],
-      "1",
+      "Kuni",
       ""
      ],
      [
       [
-       "2",
-       "Number VE",
-       "Walker"
+       "Walker",
+       "Dominick",
+       "Number VE"
       ],
-      "2",
-      "triple (3 bandas)"
+      "Walker",
+      "triple (3 bandas); Revivido: DOMINICK 🇵🇪"
      ],
      [
       [
-       "3",
+       "Carlosss",
        "Leonart"
       ],
-      "3",
+      "Carlosss",
       ""
      ],
      [
       [
-       "4",
+       "Chop",
        "Dominick"
       ],
-      "4",
+      "Chop",
       ""
      ]
     ],
@@ -82185,18 +82185,18 @@
     "b": [
      [
       [
-       "SF1, 1",
-       "2"
+       "Walker",
+       "Kuni"
       ],
-      "SF1, 1",
+      "Walker",
       ""
      ],
      [
       [
-       "SF2, 3",
-       "4"
+       "Carlosss",
+       "Chop"
       ],
-      "SF2, 3",
+      "Carlosss",
       ""
      ]
     ],
@@ -82206,11 +82206,11 @@
     "b": [
      [
       [
-       "SF2",
-       "SF1"
+       "Walker",
+       "Carlosss"
       ],
-      "SF2",
-      "ganador: ✅ Decidir"
+      "Walker",
+      ""
      ]
     ],
     "r": "Final"
@@ -82219,32 +82219,32 @@
   "sv": "DDF",
   "tabla": [
    [
-    "SF2",
+    "Walker",
     "Campeón",
     7500
    ],
    [
-    "SF1",
+    "Carlosss",
     "Subcampeón",
     5000
    ],
    [
-    "2",
+    "Chop",
     "Semifinal",
     3500
    ],
    [
-    "4",
+    "Kuni",
     "Semifinal",
     3500
    ],
    [
     "Dominick",
     "Cuartos",
-    2000
+    3000
    ],
    [
-    "Kuni",
+    "JULIX",
     "Cuartos",
     2000
    ],
@@ -82257,21 +82257,6 @@
     "Number VE",
     "Cuartos",
     2000
-   ],
-   [
-    "Walker",
-    "Cuartos",
-    2000
-   ],
-   [
-    "1",
-    "Semifinal",
-    1750
-   ],
-   [
-    "3",
-    "Semifinal",
-    1750
    ]
   ],
   "ver": {
@@ -84018,8 +84003,8 @@
        "1200",
        "Lord Viruzz"
       ],
-      "",
-      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+      "1200",
+      ""
      ]
     ],
     "r": "Final"
@@ -84029,13 +84014,13 @@
   "tabla": [
    [
     "1200",
-    "Subcampeón",
-    6250
+    "Campeón",
+    7500
    ],
    [
     "Lord Viruzz",
     "Subcampeón",
-    6250
+    5000
    ],
    [
     "Sosa",
