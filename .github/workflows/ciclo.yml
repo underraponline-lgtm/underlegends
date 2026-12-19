@@ -330,7 +330,7 @@ jobs:
     concurrency:
       group: escuchar
       cancel-in-progress: false
-    timeout-minutes: 20
+    timeout-minutes: 35
     permissions:
       contents: write
       actions: write    # 🎬 lanzaba `procesar` (2b8j); desde el 26/11 lo hace shorts.yml, a toda hora
